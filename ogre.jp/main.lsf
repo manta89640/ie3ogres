@@ -887,7 +887,8 @@ Overlay overlay101
 Overlay overlay102
 {
 	After overlay57
-	Object main.nef.p/asm_overlay102_overlay102.s.o
+	Object main.nef.p/src_ov102.cpp.o
+	Object main.nef.p/asm_ov102_data.s.o
 }
 Overlay overlay103
 {

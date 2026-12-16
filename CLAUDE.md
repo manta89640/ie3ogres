@@ -102,6 +102,11 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
   `.init` function and `.ctor` entry; mwld places it like the asm `.sinit`), and the vtable
   stays in `asm/ovNNN_data.s` listed after the cpp object in the lsf Overlay block. Its
   entries point at unnamed ov1 methods, so emitting it from C++ would need many renames.
+- In screen overlays, string literals that sit after the vtable in `.data` must stay in
+  `asm/ovNNN_data.s` too (the cpp object's `.data` links before the asm one); reference them
+  as `extern const char ovNNN_xxx[]`. Declaring the screen struct as
+  `struct UnkStruct_ovNNN_Screen : public CommonSubScreen { ... }` (fields from 0x04) gives
+  correct virtual calls (`screen->fadeIn()` = `ldr [vt,#0x4c]`) without emitting a vtable.
 - Member functions whose asm callers still use the unmangled `FUN_xxx` name can be declared
   as extern "C" free functions taking the object pointer first: codegen is identical and
   no asm renames are needed.

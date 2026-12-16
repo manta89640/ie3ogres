@@ -47,6 +47,7 @@ ie3ogre_cpp += files(
     'endrollscreen/CMainEndrollScreenInit.cpp',
     'endrollscreen/CSubEndrollScreenInit.cpp',
     'ov101.cpp',
+    'ov102.cpp',
     'ov116.cpp',
     'ov117.cpp',
     'ov130.cpp',
