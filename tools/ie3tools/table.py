@@ -15,17 +15,22 @@ SCALAR_FMTS = {
 }
 
 ARRAY_RE = re.compile(r"^([us](?:8|16|32))\[(\d+)\]$")
+SJIS_RE = re.compile(r"^sjis\[(\d+)\]$")
 
 
 def parse_field(field):
     name = field["name"]
     ftype = field["type"]
     if ftype in SCALAR_FMTS:
-        return name, "<" + SCALAR_FMTS[ftype], 1
+        return name, "scalar", "<" + SCALAR_FMTS[ftype], 1
     m = ARRAY_RE.match(ftype)
     if m:
         base, count = m.group(1), int(m.group(2))
-        return name, "<" + str(count) + SCALAR_FMTS[base], count
+        return name, "array", "<" + str(count) + SCALAR_FMTS[base], count
+    m = SJIS_RE.match(ftype)
+    if m:
+        size = int(m.group(1))
+        return name, "sjis", f"{size}s", size
     raise ValueError(f"Unsupported field type: {ftype}")
 
 
@@ -34,34 +39,44 @@ def compile_json(in_path: Path, out_path: Path):
     fields = [parse_field(f) for f in doc["schema"]]
     out = bytearray()
     for row in doc["entries"]:
-        for name, fmt, count in fields:
+        for name, kind, fmt, count in fields:
             val = row[name]
-            if count == 1:
+            if kind == "scalar":
                 out += struct.pack(fmt, val)
-            else:
+            elif kind == "array":
                 if len(val) != count:
                     raise ValueError(f"Field {name} expects {count} elements, got {len(val)}")
                 out += struct.pack(fmt, *val)
+            else:
+                enc = val.encode("cp932")
+                if len(enc) > count:
+                    raise ValueError(f"Field {name} exceeds {count} bytes: {val!r}")
+                out += enc + b"\x00" * (count - len(enc))
     out_path.write_bytes(out)
 
 
 def extract_dat(in_path: Path, out_path: Path, schema):
     data = in_path.read_bytes()
     fields = [parse_field(f) for f in schema]
-    rec_size = sum(struct.calcsize(fmt) for _, fmt, _ in fields)
+    rec_size = sum(struct.calcsize(fmt) for _, _, fmt, _ in fields)
     if len(data) % rec_size != 0:
         raise ValueError(f"{in_path}: size {len(data)} is not a multiple of record size {rec_size}")
     entries = []
     for off in range(0, len(data), rec_size):
         row = {}
         cur = off
-        for name, fmt, count in fields:
-            vals = struct.unpack_from(fmt, data, cur)
-            cur += struct.calcsize(fmt)
-            row[name] = vals[0] if count == 1 else list(vals)
+        for name, kind, fmt, count in fields:
+            if kind == "sjis":
+                raw = data[cur : cur + count]
+                cur += count
+                row[name] = raw.split(b"\x00", 1)[0].decode("cp932")
+            else:
+                vals = struct.unpack_from(fmt, data, cur)
+                cur += struct.calcsize(fmt)
+                row[name] = vals[0] if kind == "scalar" else list(vals)
         entries.append(row)
     doc = {"schema": schema, "entries": entries}
-    out_path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def main():

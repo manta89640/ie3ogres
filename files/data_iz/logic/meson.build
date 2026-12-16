@@ -11,6 +11,7 @@ logic_json_tables = files(
     'games.json',
     'gloveinfo.json',
     'item.json',
+    'lvup_command.json',
     'lvup_exp.json',
     'palglove.json',
     'palshoes.json',
@@ -23,10 +24,12 @@ logic_json_tables = files(
     'status_up.json',
     'tacticscmd.json',
     'teamtpmax.json',
+    'unitbase.json',
     'unitcalc.json',
     'unitchange.json',
     'unitno.json',
     'unitno_npc.json',
+    'unitstat.json',
     'uschool.json',
     'wearset.json',
 )
@@ -144,7 +147,6 @@ prebuilt_files = [
     'JinmyakuLV.dat',
     'JinmyakuTreasure.dat',
     'livetalk.dat',
-    'lvup_command.dat',
     'mapidx.dat',
     'missinfo.dat',
     'MLPass.bin',
@@ -235,9 +237,7 @@ prebuilt_files = [
     'TournamentTeam15.dat',
     'TournamentTeam16.dat',
     'TradeData.dat',
-    'unitbase.dat',
     'unitbase_npc.dat',
-    'unitstat.dat',
     'usearch.dat',
 ]
 
