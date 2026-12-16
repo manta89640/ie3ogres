@@ -458,9 +458,9 @@
 .public FUN_02050244
 .public FUN_ov16_020f0c30
 .public gPalSkinFaceFile
-.public FUN_ov16_020f2f7c
-.public FUN_ov16_020f2fa8
-.public FUN_ov16_020f2f20
+.public _Z13ClearCanvasesP7SCanvasi
+.public _Z12CreateCanvasP7SCanvasii
+.public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
@@ -491,7 +491,7 @@
 .public _ZN8Graphics12FadeSubBlackEl
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public _ZN14CBgMenuManager4drawE12EngineSelect
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public FUN_02054ad4
 .public FUN_020549c8

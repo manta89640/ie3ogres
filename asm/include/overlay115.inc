@@ -27,7 +27,7 @@
 .public gGameData
 .public FUN_ov132_02143c28
 .public gUtilGame
-.public FUN_ov16_020f2f20
+.public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_0207039c
@@ -40,13 +40,13 @@
 .public _ZN15CBgAnimeManager6updateEh
 .public _ZN14CBgMenuManager6setPosE12EngineSelectiii
 .public _ZN15CBgAnimeManager6createEv
-.public FUN_ov16_020f2fa8
+.public _Z12CreateCanvasP7SCanvasii
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public GXS_LoadBG2Scr
 .public _ZN7Archive5CloseEP9SFileDatai
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN15CommonSubScreen10updateKeysEtt

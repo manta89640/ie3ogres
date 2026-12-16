@@ -144,7 +144,7 @@ FUN_ov57_0211a04c: ; 0x0211A04C
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r3, r4, pc}
 	mov r0, r4
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	mov r0, #3
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -7917,7 +7917,7 @@ _02120C74:
 	add r0, r0, #0xc00
 	mov r1, #0x1c
 	mov r2, #6
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 _02120D58:
 	ldr r0, _02120E78 ; =0x020A0640
 	str r6, [r10, #0xc]
@@ -8672,7 +8672,7 @@ _021217A8:
 	add r0, r4, #0x3a8
 	add r0, r0, #0xc00
 	mov r1, #1
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 _02121820:
 	mov r8, #0
 	ldr r0, _02121954 ; =gBgMenuManager

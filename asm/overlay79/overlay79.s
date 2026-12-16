@@ -297,7 +297,7 @@ FUN_ov79_0211a300: ; 0x0211A300
 	mov r0, r5
 	mov r6, r2
 	mov r8, r3
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	add r4, sp, #0x1c
 	mov r0, r8
 	mov r1, r4
@@ -691,11 +691,11 @@ FUN_ov79_0211a820: ; 0x0211A820
 	mov r4, #1
 	mov r1, r4
 	add r0, r5, #0x2c
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	add r0, r5, #0x2c
 	mov r1, #0x18
 	mov r2, #6
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r5, #0x29
 	mov r1, r6
 	mov r2, r4
@@ -747,7 +747,7 @@ FUN_ov79_0211a90c: ; 0x0211A90C
 	bl _ZN18CBgMenuRadioButton8finalizeEv
 	add r0, r4, #0x2c
 	mov r1, #1
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldmfd sp!, {r4, pc}
 _0211A95C: .word gBgMenuManager
 _0211A960: .word unk_0209A070

@@ -329,7 +329,7 @@ _0211A300:
 	add r0, r0, #0x1000
 	mov r1, #0x1c
 	mov r2, #6
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _0211A3A8:
@@ -337,12 +337,12 @@ _0211A3A8:
 	add r0, r0, #0x1000
 	mov r1, #0x18
 	mov r2, #0xc
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r5, #0x184
 	add r0, r0, #0x1000
 	mov r1, #0xf
 	mov r2, #2
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _0211A3D8: .word gSprButtonCtrl
@@ -388,7 +388,7 @@ _0211A444:
 	add r0, r4, #0x15c
 	add r0, r0, #0x1000
 	mov r1, #3
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, _0211A4D4 ; =gBgMenuManager
 	mov r1, r5
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
@@ -3856,7 +3856,7 @@ _0211D3A0:
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r4, r5, pc}
 	mov r0, r5
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	add r0, r4, #0x1000
 	ldrb r0, [r0, #0x198]
 	mov r1, #3
@@ -4725,7 +4725,7 @@ FUN_ov41_0211df80: ; 0x0211DF80
 	bl _ZN12CFontManager10setSpacingEii
 _0211DFD8:
 	mov r0, r5
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldrb r0, [sp, #0x3c]
 	mov r1, #1
 	cmp r0, #0

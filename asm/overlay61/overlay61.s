@@ -3796,7 +3796,7 @@ _0211D370:
 	add r0, r6, #0x3c
 	mov r1, #0x1c
 	mov r2, #0x10
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	ldr r8, _0211D45C ; =gAllocator
 	mov r7, #0x80
 	b _0211D438
@@ -3956,7 +3956,7 @@ _0211D5F4:
 	bl _ZN18CBgMenuRadioButton8finalizeEv
 	add r0, r5, #0x3c
 	mov r1, #1
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r1, [r5, #0x200]
 	cmp r1, #0
 	beq _0211D640

@@ -4,7 +4,7 @@
 .public FUN_ov16_020f067c
 .public FUN_ov16_020f0a30
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
-.public FUN_ov16_020f2f20
+.public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public DC_FlushRange
 .public gSceneParams
@@ -202,7 +202,7 @@
 .public FUN_0206fb74
 .public FUN_0204d7fc
 .public _ZN14CBgMenuManager4initE12EngineSelect
-.public FUN_ov16_020f2fa8
+.public _Z12CreateCanvasP7SCanvasii
 .public FUN_020467c0
 .public FUN_020467ac
 .public FUN_02046e28
@@ -227,7 +227,7 @@
 .public FUN_020568a4
 .public FUN_02057c60
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public FUN_02073f08
 .public FUN_ov16_020eedb8

@@ -92,10 +92,10 @@
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti
 .public MIi_CpuCopyFast
-.public FUN_ov16_020f2ea8
+.public _Z16FillCanvasScreenPtii
 .public FUN_ov16_020f1ee4
 .public GX_LoadBG3Char
-.public FUN_ov16_020f2f20
+.public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN8Graphics17LoadBGPaletteMainEv
 .public gFont8
 .public gMainScreen2
@@ -110,9 +110,9 @@
 .public FUN_0206cc94
 .public FUN_ov16_020edf7c
 .public FUN_ov16_020edfc0
-.public FUN_ov16_020f2f7c
+.public _Z13ClearCanvasesP7SCanvasi
 .public FUN_02071fac
-.public FUN_ov16_020f2fa8
+.public _Z12CreateCanvasP7SCanvasii
 .public _ZN10CAllocator8allocateEmii
 .public _ZN10CAllocator8allocateEm
 .public MIi_CpuClear16
@@ -123,7 +123,7 @@
 .public GX_LoadBG3Scr
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN10CAllocator10deallocateEPv
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public FUN_02072020
 .public FUN_ov1_020be6f8
 .public FUN_02044644

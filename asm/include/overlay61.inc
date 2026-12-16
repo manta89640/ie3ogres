@@ -78,7 +78,7 @@
 .public GX_SetGraphicsMode
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _ZN18CBgMenuRadioButton4initEi
-.public FUN_ov16_020f2fa8
+.public _Z12CreateCanvasP7SCanvasii
 .public gAllocator
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public GX_LoadOAM
@@ -88,7 +88,7 @@
 .public FUN_ov16_0210e9d8
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZN18CBgMenuRadioButton8finalizeEv
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZN7Archive5CloseEP9SFileDatai
 .public unk_0209A0F0
 .public _ZN6Thread5SleepEi

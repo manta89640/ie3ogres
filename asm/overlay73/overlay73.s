@@ -2089,13 +2089,13 @@ FUN_ov73_0211bbec: ; 0x0211BBEC
 	mov r1, #1
 	add r0, r6, #0xb4
 	str r1, [r6, #0x914]
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	add r0, r6, #0xb4
 	mov r1, #0x1e
 	mov r2, #0xa
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r6, #0xb4
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	b _0211BC80
 _0211BC74:
 	add r0, r6, r7, lsl #2
@@ -2365,7 +2365,7 @@ FUN_ov73_0211c004: ; 0x0211C004
 	bl FUN_020465fc
 	add r0, r4, #0xb4
 	mov r1, #1
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, _0211C07C ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv

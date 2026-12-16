@@ -159,7 +159,7 @@
 .public ov1_020E9482
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public FUN_ov1_020dbe00
-.public FUN_ov16_020f2f20
+.public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
@@ -181,12 +181,12 @@
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public _ZN14CBgMenuManager4initE12EngineSelect
-.public FUN_ov16_020f2fa8
+.public _Z12CreateCanvasP7SCanvasii
 .public FUN_020467c0
 .public FUN_020467ac
 .public FUN_02046e28
 .public _ZN14CBgMenuManager4drawE12EngineSelect
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

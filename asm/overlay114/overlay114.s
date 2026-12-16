@@ -347,7 +347,7 @@ _0212519C:
 	ldr r0, [r4, #0x54]
 	mov r1, #0xf
 	mov r2, #2
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	ldr r0, [r4, #0x54]
 	add r2, r6, #1
 	mov r1, #0x3c
@@ -366,7 +366,7 @@ _021251E4:
 	ldr r0, [r4, #0x68]
 	mov r1, #0xf
 	mov r2, #2
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	ldr r0, [r4, #0x68]
 	add r2, r6, #1
 	mov r1, #0x3c
@@ -1279,7 +1279,7 @@ _02125EF0:
 	str r2, [r4, #0x20]
 	str r2, [r4, #0x24]
 	str r2, [r4, #0x28]
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	ldr r0, _02125FB4 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -1295,7 +1295,7 @@ _02125F3C:
 	add r0, r4, #0x54
 	mov r1, #0xf
 	mov r2, #2
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 _02125F5C:
 	mov r0, #1
 	bl FUN_ov1_020dc150
@@ -1304,18 +1304,18 @@ _02125F5C:
 	add r0, r4, #0x68
 	mov r1, #0xf
 	mov r2, #2
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 _02125F7C:
 	mov r6, #0xb
 	mov r5, #4
 	mov r1, r6
 	mov r2, r5
 	add r0, r4, #0x2c
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r1, r6
 	mov r2, r5
 	add r0, r4, #0x40
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r0, r4
 	mov r1, #1
 	bl FUN_ov114_02124dc4
@@ -1456,7 +1456,7 @@ FUN_ov114_02126148: ; 0x02126148
 	bl FUN_ov114_0212508c
 	add r0, r4, #0x2c
 	mov r1, #4
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldmfd sp!, {r4, pc}
 _02126190: .word gGameData
 _02126194: .word 0x04001000

@@ -2252,7 +2252,7 @@ FUN_ov38_0211bdc8: ; 0x0211BDC8
 	mov r9, r1
 	mov r8, r2
 	mov r7, r3
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldr r5, _0211BE68 ; =gFont12Manager
 	mov r6, #1
 	ldr r0, [r5]
@@ -3336,11 +3336,11 @@ _0211CD98:
 	bl _ZN18CBgMenuRadioButton4initEi
 	add r0, r4, #0x28c
 	mov r1, #1
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	add r0, r4, #0x28c
 	mov r1, #0x16
 	mov r2, #4
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	ldr r5, _0211CEB0 ; =gAllocator
 	mov r1, #0x2580
 	mov r0, r5
@@ -3577,7 +3577,7 @@ _0211D0D0:
 _0211D124:
 	add r0, r4, #0x28c
 	mov r1, #1
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _0211D138: .word gBgMenuManager

@@ -61,7 +61,7 @@
 .public DC_FlushRange
 .public FUN_ov1_020dc020
 .public FUN_ov16_020f068c
-.public FUN_ov16_020f2ea8
+.public _Z16FillCanvasScreenPtii
 .public _ZN8Graphics11SetupScreenEPvmii
 .public GX_LoadBG3Char
 .public _ZN8Graphics17LoadBGPaletteMainEv
@@ -86,12 +86,12 @@
 .public _ZN14CBgMenuManager11setBlinkingE12EngineSelecti
 .public FUN_ov1_020dbd38
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
-.public FUN_ov16_020f2f7c
+.public _Z13ClearCanvasesP7SCanvasi
 .public FUN_ov1_020db260
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN14CScreenManager12FUN_02042110E9SceneType
-.public FUN_ov16_020f2edc
-.public FUN_ov16_020f2fa8
+.public _Z17AllocCanvasScreenii
+.public _Z12CreateCanvasP7SCanvasii
 .public FUN_ov132_02145190
 .public _ZN11AudioPlayer12FUN_0202c314Eill
 .public FUN_ov132_02144f78
@@ -104,7 +104,7 @@
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN10CAllocator10deallocateEPv
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public gRNGStateA
 .public gRNGStateB
 .public gAllocator

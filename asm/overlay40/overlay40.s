@@ -364,7 +364,7 @@ FUN_ov40_0211a330: ; 0x0211A330
 	cmp r0, #0
 	beq _0211A3E8
 	add r0, r4, #0x60
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	mov r0, #3
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -2579,7 +2579,7 @@ _0211C1A0:
 	add r0, r6, #0x60
 	mov r1, #0x1c
 	mov r2, #6
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r0, r6
 	bl FUN_ov40_0211a330
 	ldr r1, _0211C2DC ; =0x0211CA6C
@@ -2867,7 +2867,7 @@ _0211C664:
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	add r0, r4, #0x60
 	mov r1, #1
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, _0211C6B8 ; =gBgMenuManager
 	mov r1, #0
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect

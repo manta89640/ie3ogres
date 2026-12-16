@@ -108,7 +108,7 @@
 .public _ZN8Graphics17LoadBGPaletteMainEv
 .public GX_LoadBG3Char
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
-.public FUN_ov16_020f2f20
+.public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN12CFontManager10setSpacingEii
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public _ZN12CFontManager12resetSpacingEv
@@ -117,15 +117,15 @@
 .public _ZN18CBgMenuRadioButton6createEhhhi
 .public _ZN14CBgMenuManager11updateRadioEv
 .public _ZN18CBgMenuRadioButton4initEi
-.public FUN_ov16_020f2f7c
-.public FUN_ov16_020f2fa8
+.public _Z13ClearCanvasesP7SCanvasi
+.public _Z12CreateCanvasP7SCanvasii
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZN18CBgMenuRadioButton8finalizeEv
 .public _ZN7Archive5CloseEP9SFileDatai
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN18CBgMenuRadioButton5resetEv
 .public _ZN14CBgMenuManager6showIDE12EngineSelecti

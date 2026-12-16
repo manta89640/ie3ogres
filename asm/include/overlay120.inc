@@ -15,9 +15,9 @@
 .public gSubScreen0
 .public FUN_ov1_020dbfdc
 .public _ZN7Archive10DeallocateEP9SFileData
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public FUN_ov1_020dc13c
-.public FUN_ov16_020f2ea8
+.public _Z16FillCanvasScreenPtii
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN8Graphics16LoadBGPaletteSubEv
 .public _ZN8Graphics14LoadBGXCharSubEiPvm
@@ -37,9 +37,9 @@
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public FUN_ov1_020dbccc
 .public MI_CpuFill8
-.public FUN_ov16_020f2f7c
+.public _Z13ClearCanvasesP7SCanvasi
 .public FUN_ov1_020db274
-.public FUN_ov16_020f2fa8
+.public _Z12CreateCanvasP7SCanvasii
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZdlPv
 .public FX_Sqrt

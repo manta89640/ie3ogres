@@ -2,12 +2,6 @@
 
 #include "init/arm9_init.hpp"
 
-/* TODO: Create header */ extern "C" u16 gKeysRepeated;
-/* TODO: Create header */ extern "C" void FUN_ov16_020f2f20(SCanvas *);
-/* TODO: Create header */ extern "C" void FUN_ov16_020f2f7c(SCanvas *, int);
-/* TODO: Create header */ extern "C" void FUN_ov16_020f2fa8(SCanvas *, int, int);
-/* TODO: Create header */ extern "C" void FUN_ov16_020f2fe4(SCanvas *, int);
-
 bool CMainMenuScreenEnterName::isPasswordUnit(int unitNo)
 {
     SLogicThink_7EC *v0 = gLogicThink.unk7EC;
@@ -631,7 +625,7 @@ void CMainMenuScreenEnterName::drawText(void)
         break;
     }
     case MODE_NGWORD:
-        FUN_ov16_020f2f20(&this->canvas);
+        ClearCanvasTiles(&this->canvas);
 
         gFont12Manager->setSpacing(1, 4);
         Graphics::DrawTextTileWithRuby(
@@ -654,7 +648,7 @@ void CMainMenuScreenEnterName::drawText(void)
         DC_FlushRange(this->canvas.tile, this->canvas.width * this->canvas.height * 32);
         break;
     case MODE_WRONG_PASSWORD:
-        FUN_ov16_020f2f20(&this->canvas);
+        ClearCanvasTiles(&this->canvas);
 
         gFont12Manager->setSpacing(1, 4);
         Graphics::DrawTextTileWithRuby(
@@ -677,7 +671,7 @@ void CMainMenuScreenEnterName::drawText(void)
         DC_FlushRange(this->canvas.tile, this->canvas.width * this->canvas.height * 32);
         break;
     case MODE_CORRECT_PASSWORD:
-        FUN_ov16_020f2f20(&this->canvas);
+        ClearCanvasTiles(&this->canvas);
 
         gFont12Manager->setSpacing(1, 4);
         Graphics::DrawTextTileWithRuby(
@@ -1598,8 +1592,8 @@ void CMainMenuScreenEnterName::init(void)
     gBgMenuManager.init(ENGINE_MAIN);
     gBgMenuManager.setScreens(ENGINE_MAIN, G2_GetBG3ScrPtr(), G2_GetBG1ScrPtr(), NULL);
 
-    FUN_ov16_020f2f7c(&this->canvas, 1);
-    FUN_ov16_020f2fa8(&this->canvas, 30, 7);
+    ClearCanvases(&this->canvas, 1);
+    CreateCanvas(&this->canvas, 30, 7);
 
     this->requestFiles();
 }
@@ -1682,7 +1676,7 @@ void CMainMenuScreenEnterName::close(void)
         this->ngWordLines = NULL;
     }
 
-    FUN_ov16_020f2fe4(&this->canvas, 1);
+    FreeCanvases(&this->canvas, 1);
     this->closeFiles();
     this->deallocateFiles();
 

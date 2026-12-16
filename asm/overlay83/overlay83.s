@@ -2303,7 +2303,7 @@ FUN_ov83_0211be60: ; 0x0211BE60
 	mov r9, r1
 	mov r8, r2
 	mov r7, r3
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldr r5, _0211BF00 ; =gFont12Manager
 	mov r6, #1
 	ldr r0, [r5]
@@ -3657,7 +3657,7 @@ FUN_ov83_0211d1fc: ; 0x0211D1FC
 	add r0, r6, #8
 	add r0, r0, #0x400
 	mov r1, #3
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	bl FUN_ov1_020db274
 	cmp r0, #0
 	beq _0211D318
@@ -3666,16 +3666,16 @@ FUN_ov83_0211d1fc: ; 0x0211D1FC
 	mov r1, r4
 	mov r2, r7
 	add r0, r0, #0x400
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r6, #0x1c
 	mov r1, r4
 	mov r2, r7
 	add r0, r0, #0x400
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r2, r7
 	add r0, r6, #0x430
 	mov r1, #0x18
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r0, r6
 	bl FUN_ov83_0211af60
 	mov r0, r6
@@ -3826,7 +3826,7 @@ FUN_ov83_0211d488: ; 0x0211D488
 	add r0, r5, #8
 	add r0, r0, #0x400
 	mov r1, #3
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r1, [r5, #0x44]
 	cmp r1, #0
 	beq _0211D4D8

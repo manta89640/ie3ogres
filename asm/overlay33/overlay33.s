@@ -936,7 +936,7 @@ FUN_ov33_0211ab44: ; 0x0211AB44
 	add r0, r4, #0x6c
 	mov r9, r1
 	mov r8, r2
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldr r5, _0211ABE0 ; =gFont12Manager
 	mov r7, #1
 	mov r6, #4
@@ -1465,11 +1465,11 @@ FUN_ov33_0211b25c: ; 0x0211B25C
 	add r0, r7, #0x6c
 	mov r1, #1
 	strneb r6, [r7, #0x30]
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	add r0, r7, #0x6c
 	mov r1, #0x16
 	mov r2, #0xc
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r0, r7
 	bl FUN_ov33_0211a6dc
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -1605,7 +1605,7 @@ FUN_ov33_0211b4ac: ; 0x0211B4AC
 	add r0, r5, #0x6c
 	strb r4, [r1, #0x1a]
 	mov r1, #1
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211B500: .word gBgMenuManager
 _0211B504: .word unk_0209A070

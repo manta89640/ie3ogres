@@ -22,7 +22,7 @@
 .public FUN_ov1_020dbfdc
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov1_020dc13c
-.public FUN_ov16_020f2ea8
+.public _Z16FillCanvasScreenPtii
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN8Graphics11SetupScreenEPvii
 .public _ZN8Graphics16LoadBGPaletteSubEv
@@ -44,12 +44,12 @@
 .public sprintf
 .public FUN_ov132_02143c28
 .public FUN_ov1_020dbccc
-.public FUN_ov16_020f2f7c
-.public FUN_ov16_020f2fa8
+.public _Z13ClearCanvasesP7SCanvasi
+.public _Z12CreateCanvasP7SCanvasii
 .public _ZN14CScreenManager15getCurSceneMainEv
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN7Archive5CloseEP9SFileDatai
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN15CommonSubScreen10updateKeysEtt

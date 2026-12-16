@@ -812,7 +812,7 @@ _02125864:
 	bl FUN_0207318c
 	mov r4, r0
 	add r0, r10, #0x18
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	mov r0, #3
 	str r0, [sp]
 	stmib sp, {r0, r11}
@@ -845,7 +845,7 @@ _021258DC:
 	cmp r0, #0
 	beq _021259E0
 	mov r0, r9
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	mov r0, r5
 	mov r1, r8
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -1398,17 +1398,17 @@ FUN_ov115_021260c8: ; 0x021260C8
 	add r0, r6, #0x18
 	mov r1, #0x1e
 	mov r2, #8
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r6, #0x2c
 	mov r5, #0xe
 	mov r1, r5
 	mov r4, #3
 	mov r2, r4
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r1, r5
 	mov r2, r4
 	add r0, r6, #0x40
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r0, r6
 	bl FUN_ov115_02124d00
 	ldmfd sp!, {r4, r5, r6, pc}
@@ -1516,7 +1516,7 @@ FUN_ov115_0212628c: ; 0x0212628C
 	bl FUN_ov115_02124da4
 	add r0, r4, #0x18
 	mov r1, #3
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, _021262C4 ; =gBgMenuManager
 	mov r1, #1
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect

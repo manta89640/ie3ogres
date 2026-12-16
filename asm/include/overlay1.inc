@@ -314,7 +314,7 @@
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _ZN18CBgMenuRadioButton4initEi
-.public FUN_ov16_020f2f7c
+.public _Z13ClearCanvasesP7SCanvasi
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public FUN_ov132_021491fc
 .public FUN_01ffb144
@@ -452,17 +452,17 @@
 .public _ZN18CBgMenuRadioButton10activateGxEh
 .public _ZN18CBgMenuRadioButton12deactivateGxEh
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
-.public FUN_ov16_020f2fa8
+.public _Z12CreateCanvasP7SCanvasii
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN7Archive10DeallocateEP9SFileData
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti
 .public _ZN8Graphics17LoadBGPaletteMainEv
 .public _ZN8Graphics15LoadBGXCharMainEiPvm
 .public GX_LoadBG1Char
 .public _ZN8Graphics11SetupScreenEPvii
-.public FUN_ov16_020f2ea8
+.public _Z16FillCanvasScreenPtii
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN14CBgMenuManager9hideGroupE12EngineSelecti
 .public _ZN14CBgMenuManager6showIDE12EngineSelecti
@@ -602,7 +602,7 @@
 .public GXS_LoadBG2Scr
 .public _ZN8Graphics19ApplyBGPalettePulseE12EngineSelect
 .public _ZN8Graphics16LoadBGPaletteSubEv
-.public FUN_ov16_020f2edc
+.public _Z17AllocCanvasScreenii
 .public FUN_02072a0c
 .public FUN_02072ac4
 .public FUN_02072a24
@@ -613,7 +613,7 @@
 .public FUN_02072af4
 .public _ZN12CFontManager12setSubColorsEii
 .public gFont12T
-.public FUN_ov16_020f2f20
+.public _Z16ClearCanvasTilesP7SCanvas
 .public FUN_ov132_02143c08
 .public FUN_020467c0
 .public FUN_ov126_021391b8

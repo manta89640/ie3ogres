@@ -14725,7 +14725,7 @@ FUN_ov0_020c9794: ; 0x020C9794
 	mov r1, #8
 	mov r11, #3
 	mov r4, #2
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	mov r9, #0
 	add r6, r10, #0x48
 _020C97BC:
@@ -14743,7 +14743,7 @@ _020C97BC:
 	mov r0, r8
 	mov r1, #6
 	mov r2, r4
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	ldr r0, [r6, r5]
 	cmp r0, #0
 	ldrne r0, [r8, #4]
@@ -14753,7 +14753,7 @@ _020C97BC:
 	cmp r0, #0
 	beq _020C9860
 	mov r0, r8
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	add r0, r7, #0x1c
 	stmia sp, {r0, r11}
 	str r4, [sp, #8]
@@ -14781,7 +14781,7 @@ _020C9860:
 	mov r7, #3
 	mov r4, r2
 	mov r6, #0
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	ldr r0, [r10, #0x98]
 	cmp r0, #0
 	ldrne r0, [r9, #4]
@@ -14791,7 +14791,7 @@ _020C9860:
 	cmp r0, #0
 	beq _020C9978
 	mov r0, r9
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldr r8, [r10, #0x30]
 	mov r3, #2
 	cmp r8, #0x3c
@@ -14848,7 +14848,7 @@ _020C9978:
 	mov r0, r5
 	mov r1, #0xb
 	mov r2, #2
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	ldr r0, [r10, #0xac]
 	cmp r0, #0
 	ldrne r0, [r5, #4]
@@ -14858,7 +14858,7 @@ _020C9978:
 	cmp r0, #0
 	beq _020C9A48
 	mov r0, r5
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldr r0, _020C9AF0 ; =0x020D5ED4
 	ldr r8, _020C9AE4 ; =gFont12Manager
 	stmia sp, {r0, r7}
@@ -14902,7 +14902,7 @@ _020C9A48:
 	mov r0, r4
 	mov r2, r5
 	mov r1, #2
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	ldr r0, [r10, #0xc0]
 	cmp r0, #0
 	ldrne r0, [r4, #4]
@@ -14911,7 +14911,7 @@ _020C9A48:
 	cmp r5, #0
 	beq _020C9AC4
 	mov r0, r4
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldr r0, _020C9AFC ; =0x020D5EE4
 	mov r2, #0
 	stmia sp, {r0, r7}
@@ -14932,7 +14932,7 @@ _020C9AC4:
 	add r0, r10, #0xd4
 	mov r1, #0xe
 	mov r2, #2
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add sp, sp, #0x30
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C9ADC: .word gFont8
@@ -14963,7 +14963,7 @@ FUN_ov0_020c9b00: ; 0x020C9B00
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r4
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	cmp r6, #0
 	beq _020C9B78
 	str r6, [sp]
@@ -16459,7 +16459,7 @@ FUN_ov0_020cb058: ; 0x020CB058
 	bl FUN_ov0_020c9e40
 	add r0, r5, #0x48
 	mov r1, #8
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	mov r4, #1
 	ldr r0, _020CB0B8 ; =gBgMenuManager
 	mov r1, r4

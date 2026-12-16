@@ -575,13 +575,13 @@ FUN_ov112_021254c8: ; 0x021254C8
 	bl _ZN14CBgMenuManager4initE12EngineSelect
 	add r0, r5, #0x110
 	mov r1, r4
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	mov r2, r6
 	add r0, r5, #0x110
 	mov r1, #0x20
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r5, #0x110
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	mov r7, #0
 	mov r0, r7
 	add r1, r5, #0x134
@@ -737,7 +737,7 @@ _0212570C:
 	blx r2
 	mov r1, r4
 	add r0, r5, #0x110
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_ov112_021256ac
 

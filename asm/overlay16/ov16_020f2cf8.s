@@ -131,8 +131,8 @@ _020F2EA0: .word 0x00000084
 _020F2EA4: .word 0x000005C8
 	arm_func_end FUN_ov16_020f2e2c
 
-	arm_func_start FUN_ov16_020f2ea8
-FUN_ov16_020f2ea8: ; 0x020F2EA8
+	arm_func_start _Z16FillCanvasScreenPtii
+_Z16FillCanvasScreenPtii: ; 0x020F2EA8
 	mul r2, r1, r2
 	cmp r2, #0
 	mov r3, #0
@@ -148,10 +148,10 @@ _020F2ECC:
 	mov r1, r2, lsl #1
 	bx r12
 _020F2ED8: .word DC_FlushRange
-	arm_func_end FUN_ov16_020f2ea8
+	arm_func_end _Z16FillCanvasScreenPtii
 
-	arm_func_start FUN_ov16_020f2edc
-FUN_ov16_020f2edc: ; 0x020F2EDC
+	arm_func_start _Z17AllocCanvasScreenii
+_Z17AllocCanvasScreenii: ; 0x020F2EDC
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -165,15 +165,15 @@ FUN_ov16_020f2edc: ; 0x020F2EDC
 	beq _020F2F14
 	mov r1, r6
 	mov r2, r5
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 _020F2F14:
 	mov r0, r4
 	ldmfd sp!, {r4, r5, r6, pc}
 _020F2F1C: .word gAllocator
-	arm_func_end FUN_ov16_020f2edc
+	arm_func_end _Z17AllocCanvasScreenii
 
-	arm_func_start FUN_ov16_020f2f20
-FUN_ov16_020f2f20: ; 0x020F2F20
+	arm_func_start _Z16ClearCanvasTilesP7SCanvas
+_Z16ClearCanvasTilesP7SCanvas: ; 0x020F2F20
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldrh r3, [r5, #0xc]
@@ -188,10 +188,10 @@ FUN_ov16_020f2f20: ; 0x020F2F20
 	mov r1, r4
 	bl DC_FlushRange
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov16_020f2f20
+	arm_func_end _Z16ClearCanvasTilesP7SCanvas
 
-	arm_func_start FUN_ov16_020f2f58
-FUN_ov16_020f2f58: ; 0x020F2F58
+	arm_func_start _Z16AllocCanvasTilesii
+_Z16AllocCanvasTilesii: ; 0x020F2F58
 	mul r1, r0, r1
 	ldr r0, _020F2F74 ; =gAllocator
 	ldr r12, _020F2F78 ; =_ZN10CAllocator8allocateEmii
@@ -201,10 +201,10 @@ FUN_ov16_020f2f58: ; 0x020F2F58
 	bx r12
 _020F2F74: .word gAllocator
 _020F2F78: .word _ZN10CAllocator8allocateEmii
-	arm_func_end FUN_ov16_020f2f58
+	arm_func_end _Z16AllocCanvasTilesii
 
-	arm_func_start FUN_ov16_020f2f7c
-FUN_ov16_020f2f7c: ; 0x020F2F7C
+	arm_func_start _Z13ClearCanvasesP7SCanvasi
+_Z13ClearCanvasesP7SCanvasi: ; 0x020F2F7C
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r2, #0x14
 	mul r4, r1, r2
@@ -216,29 +216,29 @@ FUN_ov16_020f2f7c: ; 0x020F2F7C
 	mov r1, r4
 	bl DC_FlushRange
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov16_020f2f7c
+	arm_func_end _Z13ClearCanvasesP7SCanvasi
 
-	arm_func_start FUN_ov16_020f2fa8
-FUN_ov16_020f2fa8: ; 0x020F2FA8
+	arm_func_start _Z12CreateCanvasP7SCanvasii
+_Z12CreateCanvasP7SCanvasii: ; 0x020F2FA8
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r1
 	mov r4, r2
 	mov r6, r0
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov16_020f2edc
+	bl _Z17AllocCanvasScreenii
 	str r0, [r6]
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov16_020f2f58
+	bl _Z16AllocCanvasTilesii
 	str r0, [r6, #4]
 	strh r5, [r6, #0xc]
 	strh r4, [r6, #0xe]
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_ov16_020f2fa8
+	arm_func_end _Z12CreateCanvasP7SCanvasii
 
-	arm_func_start FUN_ov16_020f2fe4
-FUN_ov16_020f2fe4: ; 0x020F2FE4
+	arm_func_start _Z12FreeCanvasesP7SCanvasi
+_Z12FreeCanvasesP7SCanvasi: ; 0x020F2FE4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r8, r1
 	cmp r8, #0
@@ -270,7 +270,7 @@ _020F303C:
 	blt _020F300C
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020F3050: .word gAllocator
-	arm_func_end FUN_ov16_020f2fe4
+	arm_func_end _Z12FreeCanvasesP7SCanvasi
 
     .rodata
 	.global ov16_0211789C

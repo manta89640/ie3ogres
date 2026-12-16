@@ -36,7 +36,7 @@
 .public _ZN8Graphics15LoadTempPaletteEP10GXBGPltt1612EngineSelecti
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti
-.public FUN_ov16_020f2ea8
+.public _Z16FillCanvasScreenPtii
 .public _ZN8Graphics16LoadBGPaletteSubEv
 .public _ZN8Graphics14LoadBGXCharSubEiPvm
 .public gSubScreen2
@@ -51,7 +51,7 @@
 .public FUN_ov1_020db260
 .public _ZN14CScreenManager17getLoadedSceneSubEv
 .public _ZN14CScreenManager12FUN_02042110E9SceneType
-.public FUN_ov16_020f2edc
+.public _Z17AllocCanvasScreenii
 .public ov1_020EAAAC
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CBgMenuManager4drawE12EngineSelect

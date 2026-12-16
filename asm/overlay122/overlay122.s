@@ -615,7 +615,7 @@ _02125524:
 	ldr r0, [r4, #0x24]
 	mov r1, #6
 	mov r2, #0xc
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	ldr r0, [r4, #0x24]
 	mov r3, r5
 	add r2, r7, #1
@@ -1043,7 +1043,7 @@ FUN_ov122_02125b18: ; 0x02125B18
 	ldrnesb r0, [r0]
 	strne r0, [r5, #0xc]
 	mov r0, #6
-	bl FUN_ov16_020f2edc
+	bl _Z17AllocCanvasScreenii
 	str r0, [r5, #0x24]
 	mov r0, r5
 	mov r1, #1

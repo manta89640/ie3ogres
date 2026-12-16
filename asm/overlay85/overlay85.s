@@ -1374,7 +1374,7 @@ _0211B174:
 	ldr r0, [r0, #0x3c]
 	mov r1, #0xf
 	mov r2, #2
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	mla r0, r9, r4, r10
 	ldr r0, [r0, #0x3c]
 	mov r1, #0x3c
@@ -1635,7 +1635,7 @@ _0211B4C8:
 	beq _0211B59C
 	mov r1, #6
 	mov r2, #0xc
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	ldr r0, [r10, #0x38]
 	mov r3, r4
 	add r2, r7, #1
@@ -1718,7 +1718,7 @@ _0211B688:
 	ldr r0, [r10, #0x3c]
 	mov r1, #0xf
 	mov r2, #2
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	ldr r0, [r10, #0x3c]
 	add r2, r7, #1
 	mov r1, #0x3c
@@ -2978,7 +2978,7 @@ FUN_ov85_0211c8a4: ; 0x0211C8A4
 	strb r6, [r4, #0x21]
 	str r7, [r4, #0x68]
 	str r7, [r4, #0x38]
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	add r0, r4, #0x34
 	mov r1, r7
 	add r0, r0, #0x400
@@ -3005,7 +3005,7 @@ FUN_ov85_0211c8a4: ; 0x0211C8A4
 	bl FUN_ov85_0211a930
 	mov r0, #6
 	mov r1, #0xc
-	bl FUN_ov16_020f2edc
+	bl _Z17AllocCanvasScreenii
 	ldr r1, _0211CA9C ; =0x020A0640
 	str r0, [r4, #0x38]
 	ldrb r0, [r1, #0x1a]
@@ -3020,11 +3020,11 @@ _0211C980:
 	mov r1, r6
 	mov r2, r5
 	add r0, r4, #0x3c
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r1, r6
 	mov r2, r5
 	add r0, r4, #0x50
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	b _0211CA74
 _0211C9AC:
 	ldr r5, _0211CAA0 ; 0x02099EF0
@@ -3300,7 +3300,7 @@ _0211CD20:
 _0211CD6C:
 	add r0, r4, #0x3c
 	mov r1, #2
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r1, _0211CDC4 ; =0x04000018
 	mov r2, #0
 	mov r0, r4

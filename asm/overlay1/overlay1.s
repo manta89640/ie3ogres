@@ -7766,7 +7766,7 @@ FUN_ov1_020c3574: ; 0x020C3574
 	bl _ZN18CBgMenuRadioButton4initEi
 	mov r1, r6
 	add r0, r7, #0x2cc
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	mov r6, #1
 	mov r0, r7
 	mov r1, r6
@@ -22914,7 +22914,7 @@ _020D03F4:
 	mla r0, r8, r4, r6
 	mov r1, #0xe
 	mov r2, #3
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mla r0, r8, r5, r6
 	mov r1, r9
 	bl FUN_ov1_020db4f0
@@ -23116,7 +23116,7 @@ _020D06AC:
 	blt _020D06AC
 	add r0, r7, #0x2cc
 	mov r1, #2
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov1_020d0698
 
@@ -23623,7 +23623,7 @@ _020D0E08:
 	ldr r0, [r0, #0x2cc]
 	mov r1, #0xe
 	mov r2, #3
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	mla r0, r9, r5, r10
 	ldr r0, [r0, #0x2cc]
 	mov r1, #0x54
@@ -33442,7 +33442,7 @@ _020D96C8:
 	beq _020D9728
 	mov r1, #6
 	mov r2, r1
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	ldr r0, [r4, #0x344]
 	add r2, r6, #1
 	mov r1, #0x48
@@ -35322,7 +35322,7 @@ _ZN21CSubPlayScreenEncount4initEv: ; 0x020DB194
 	str r3, [r4, #8]
 	str r2, [r4, #0x14]
 	str r3, [r4, #0x340]
-	bl FUN_ov16_020f2edc
+	bl _Z17AllocCanvasScreenii
 	str r0, [r4, #0x344]
 	mov r0, r4
 	ldr r1, [r0]
@@ -35687,7 +35687,7 @@ FUN_ov1_020db600: ; 0x020DB600
 	addeq sp, sp, #0x2c
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r5
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldr r1, _020DB95C ; =0x020E9014
 	add r0, sp, #0x28
 	bl sprintf

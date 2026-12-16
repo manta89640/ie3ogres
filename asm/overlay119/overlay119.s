@@ -343,7 +343,7 @@ FUN_ov119_02125124: ; 0x02125124
 	str r12, [sp, #0x1c]
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 	add r0, r7, #0x20
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldrb r0, [r7, #0x1c]
 	cmp r0, #0
 	addeq sp, sp, #0x20
@@ -538,11 +538,11 @@ FUN_ov119_0212543c: ; 0x0212543C
 	bl _ZN14CBgMenuManager4initE12EngineSelect
 	mov r1, r4
 	add r0, r5, #0x20
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	add r0, r5, #0x20
 	mov r1, #0x18
 	mov r2, #8
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r0, r5
 	bl FUN_ov119_02124d6c
 	ldmfd sp!, {r3, r4, r5, pc}
@@ -620,7 +620,7 @@ FUN_ov119_02125554: ; 0x02125554
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
 	mov r1, r4
 	add r0, r5, #0x20
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldmfd sp!, {r3, r4, r5, pc}
 _02125590: .word gBgMenuManager
 	arm_func_end FUN_ov119_02125554

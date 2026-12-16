@@ -1196,7 +1196,7 @@ FUN_ov74_0211aed0: ; 0x0211AED0
 	strb r8, [r6, #0x80]
 	strb r8, [r6, #0x81]
 	str r1, [r6, #0x88c]
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	b _0211AF88
 _0211AF7C:
 	add r0, r6, r8, lsl #2
@@ -1507,7 +1507,7 @@ FUN_ov74_0211b398: ; 0x0211B398
 	bl FUN_020465fc
 	add r0, r4, #0xa8
 	mov r1, #1
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, _0211B410 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv

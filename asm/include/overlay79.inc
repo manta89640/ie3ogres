@@ -21,7 +21,7 @@
 .public gBgMenuManager
 .public unk_0209A070
 .public gFont12Manager
-.public FUN_ov16_020f2f20
+.public _Z16ClearCanvasTilesP7SCanvas
 .public MI_CpuCopy8
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public _ZN14CBgMenuManager13isFlashActiveE12EngineSelect
@@ -51,8 +51,8 @@
 .public GX_LoadBG3Char
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN14CBgMenuManager4initE12EngineSelect
-.public FUN_ov16_020f2f7c
-.public FUN_ov16_020f2fa8
+.public _Z13ClearCanvasesP7SCanvasi
+.public _Z12CreateCanvasP7SCanvasii
 .public _ZN18CBgMenuRadioButton4initEi
 .public _ZN11AudioPlayer12FUN_0202c470El
 .public _ZN11AudioPlayer14stopAllEffectsEm
@@ -63,7 +63,7 @@
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZN18CBgMenuRadioButton8finalizeEv
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

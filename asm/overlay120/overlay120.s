@@ -190,7 +190,7 @@ _02124F80:
 	blt _02124F80
 	add r0, r7, #0x14
 	mov r1, #2
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov120_02124f6c
 
@@ -279,7 +279,7 @@ _021250A8:
 	ldr r0, [r4, #0x14]
 	mov r1, #0xc
 	mov r2, #2
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	ldr r0, [r4, #0x14]
 	add r2, r6, #1
 	mov r1, #0x30
@@ -302,7 +302,7 @@ _02125100:
 	ldr r0, [r4, #0x28]
 	mov r1, #0xc
 	mov r2, #2
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	ldr r0, [r4, #0x28]
 	add r2, r6, #1
 	mov r1, #0x30
@@ -925,7 +925,7 @@ FUN_ov120_021259ec: ; 0x021259EC
 	bl MI_CpuFill8
 	add r0, r4, #0x14
 	mov r1, #2
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	bl FUN_ov1_020db274
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
@@ -944,7 +944,7 @@ _02125A40:
 	add r0, r4, #0x14
 	mov r1, #0xc
 	mov r2, #2
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 _02125A60:
 	mov r0, #1
 	bl FUN_ov1_020dc150
@@ -953,7 +953,7 @@ _02125A60:
 	add r0, r4, #0x28
 	mov r1, #0xc
 	mov r2, #2
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 _02125A80:
 	mov r0, r4
 	mov r1, #1

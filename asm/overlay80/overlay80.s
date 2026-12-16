@@ -2416,7 +2416,7 @@ _0211C044:
 	mov r1, #2
 	mov r0, r7
 	mov r2, r1
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	mov r0, r7
 	mov r1, r9
 	add r2, r4, #1
@@ -2484,7 +2484,7 @@ _0211C114:
 	ldrh r1, [r7, #0xc]
 	ldrh r2, [r7, #0xe]
 	ldr r0, [r7]
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	ldrh r2, [r7, #0xc]
 	ldrh r1, [r7, #0xe]
 	mov r6, #0
@@ -2495,7 +2495,7 @@ _0211C114:
 	add r2, r4, #1
 	bl _ZN8Graphics11SetupScreenEPvmii
 	mov r0, r7
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	mov r9, #4
 	ldr r8, _0211C23C ; =gLogicThink
 	ldr r4, _0211C240 ; =gFont12Manager
@@ -2613,7 +2613,7 @@ _0211C2E4:
 	cmp r0, #0
 	beq _0211C3A4
 	mov r0, r8
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	mla r1, r9, r11, r10
 	ldr r0, [r1, #0xa4]
 	cmp r0, #0
@@ -3386,7 +3386,7 @@ FUN_ov80_0211cd70: ; 0x0211CD70
 	bl MIi_CpuClearFast
 	add r0, r5, #0x164
 	mov r1, #6
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	ldr r0, _0211CF18 ; =gLogicThink
 	bl FUN_02071fac
 	add r9, r5, #0x164
@@ -3398,7 +3398,7 @@ _0211CE2C:
 	mla r0, r4, r6, r9
 	mov r1, r8
 	mov r2, r7
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r4, r4, #1
 _0211CE40:
 	cmp r4, #4
@@ -3410,11 +3410,11 @@ _0211CE40:
 	mov r2, r4
 	add r0, r5, #0x1b4
 	mov r1, #2
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r2, r4
 	add r0, r5, #0x1c8
 	mov r1, #0x15
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 _0211CE78:
 	ldr r8, _0211CF1C ; =gAllocator
 	mov r9, #0
@@ -3615,7 +3615,7 @@ _0211D10C:
 _0211D128:
 	add r0, r4, #0x164
 	mov r1, #6
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, _0211D15C ; =gLogicThink
 	bl FUN_02072020
 	mov r0, r4

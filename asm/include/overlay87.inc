@@ -25,7 +25,7 @@
 .public gGameData
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public FUN_ov1_020dbe00
-.public FUN_ov16_020f2f20
+.public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public DC_FlushRange
 .public FUN_ov16_020eed18
@@ -90,7 +90,7 @@
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public FUN_020728c4
 .public _ZN14CBgMenuManager4initE12EngineSelect
-.public FUN_ov16_020f2fa8
+.public _Z12CreateCanvasP7SCanvasii
 .public FUN_020467c0
 .public FUN_020467ac
 .public FUN_02046e28
@@ -110,7 +110,7 @@
 .public _ZN7Archive5CloseEP9SFileDatai
 .public FUN_ov16_020eedb8
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZdlPv
 .public FX_Sqrt

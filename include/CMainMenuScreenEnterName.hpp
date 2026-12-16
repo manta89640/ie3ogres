@@ -18,16 +18,9 @@
 #include "SceneParams.hpp"
 #include "GameData.hpp"
 #include "unk_020A9C40.hpp"
+#include "Canvas.hpp"
+#include "gamemain.hpp"
 
-/* TODO: Create header */
-typedef struct {
-    u16 *screen;
-    u8 *tile;
-    u32 offset;
-    u16 width;
-    u16 height;
-    bool dirty;
-} SCanvas;
 
 typedef enum {
     KEY_TYPE_NONE    = 0,

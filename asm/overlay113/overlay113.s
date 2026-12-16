@@ -657,7 +657,7 @@ _021255F0:
 	str r12, [sp, #0x1c]
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 	mov r0, r6
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldr r10, _02125734 ; =gFont12Manager
 	mov r1, r5
 	ldr r0, [r10]
@@ -1882,37 +1882,37 @@ FUN_ov113_021266f4: ; 0x021266F4
 	bl _ZN14CBgMenuManager4initE12EngineSelect
 	add r0, r5, #0x5c
 	mov r1, #7
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	mov r2, r6
 	add r0, r5, #0x5c
 	mov r1, #0x1c
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r5, #0x70
 	mov r7, #0xe
 	mov r1, r7
 	mov r6, #3
 	mov r2, r6
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r5, #0x84
 	mov r1, r7
 	mov r2, r6
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r5, #0x98
 	mov r1, r7
 	mov r2, r6
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r5, #0xac
 	mov r1, r7
 	mov r2, r6
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r1, r7
 	mov r2, r6
 	add r0, r5, #0xc0
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r5, #0xd4
 	mov r1, #0x13
 	mov r2, #2
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r1, r9
 	add r0, r5, #0x1c4
 	mov r2, #0x64
@@ -2021,7 +2021,7 @@ FUN_ov113_02126930: ; 0x02126930
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
 	add r0, r5, #0x5c
 	mov r1, #7
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, [r5, #4]
 	mov r1, r4
 	ldr r2, [r0]

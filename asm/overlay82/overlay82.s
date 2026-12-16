@@ -765,7 +765,7 @@ _0211A908:
 	cmp r0, #0
 	beq _0211A998
 	mov r0, r8
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	str r6, [sp]
 	str r5, [sp, #4]
 	ldr r0, [r8, #4]
@@ -6099,7 +6099,7 @@ FUN_ov82_0211f4ec: ; 0x0211F4EC
 	addeq sp, sp, #0x5c
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
 	mov r0, r7
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	add r5, sp, #0x1c
 	mov r0, r4
 	mov r1, r5
@@ -6583,7 +6583,7 @@ _0211FBAC:
 	mla r0, r4, r6, r10
 	mov r1, r9
 	mov r2, r8
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r4, r4, #1
 _0211FBC0:
 	cmp r4, #4
@@ -6600,7 +6600,7 @@ _0211FBE4:
 	mla r0, r1, r6, r10
 	mov r1, r9
 	mov r2, r8
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r4, r4, #1
 _0211FBFC:
 	cmp r4, #5
@@ -6617,7 +6617,7 @@ _0211FC20:
 	add r0, r0, #0x400
 	mov r1, #0xe
 	mov r2, #3
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 _0211FC34:
 	ldr r0, _0211FD7C ; =gBgMenuManager
 	mov r1, #0
@@ -6753,7 +6753,7 @@ FUN_ov82_0211fd90: ; 0x0211FD90
 	add r0, r4, #0x58
 	add r0, r0, #0x400
 	mov r1, #0xa
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211FE2C: .word gGameData
 _0211FE30: .word g3DFieldSprite

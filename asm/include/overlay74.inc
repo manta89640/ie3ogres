@@ -43,7 +43,7 @@
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN18CBgMenuRadioButton5resetEv
 .public _ZN18CBgMenuRadioButton4initEi
-.public FUN_ov16_020f2f7c
+.public _Z13ClearCanvasesP7SCanvasi
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public FUN_ov16_020f47fc
 .public FUN_ov16_020f3f60
@@ -63,7 +63,7 @@
 .public _ZN18CBgMenuRadioButton8finalizeEv
 .public _ZN7Archive5CloseEP9SFileDatai
 .public FUN_020465fc
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public gWirelessUtil
 .public _ZN14CBgMenuManager6showIDE12EngineSelecti

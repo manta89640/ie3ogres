@@ -121,12 +121,12 @@
 .public FUN_ov16_020f51a8
 .public FUN_ov16_020f4894
 .public _ZN14CBgMenuManager4initE12EngineSelect
-.public FUN_ov16_020f2f7c
-.public FUN_ov16_020f2fa8
-.public FUN_ov16_020f2f20
+.public _Z13ClearCanvasesP7SCanvasi
+.public _Z12CreateCanvasP7SCanvasii
+.public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZdlPv
 .public MI_CpuCopy8
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_

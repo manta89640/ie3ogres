@@ -591,13 +591,13 @@ FUN_ov4_020bd310: ; 0x020BD310
 	bl _ZN14CBgMenuManager4initE12EngineSelect
 	mov r1, r4
 	add r0, r5, #0x34
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	add r0, r5, #0x34
 	mov r1, #0x1d
 	mov r2, #4
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r5, #0x34
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	str r4, [r5, #0x54]
 	mov r0, #0
 	str r0, [r5, #8]
@@ -714,7 +714,7 @@ _020BD4B0:
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
 	mov r1, r5
 	add r0, r4, #0x34
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	bl FUN_ov16_020f51a8
 	ldr r0, [r4, #4]
 	mov r1, r5
@@ -1061,7 +1061,7 @@ FUN_ov4_020bd8d8: ; 0x020BD8D8
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	add r0, r7, #0x20
 	strb r5, [r7, #0x1c]
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldr r0, _020BDAF0 ; =gFont12Manager
 	mov r1, r6
 	ldr r0, [r0]
@@ -1321,11 +1321,11 @@ FUN_ov4_020bdcdc: ; 0x020BDCDC
 	bl _ZN14CBgMenuManager4initE12EngineSelect
 	mov r1, r4
 	add r0, r5, #0x20
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	add r0, r5, #0x20
 	mov r1, #0x1e
 	mov r2, #0xe
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r0, r5
 	bl FUN_ov4_020bd56c
 	ldmfd sp!, {r3, r4, r5, pc}
@@ -1403,7 +1403,7 @@ FUN_ov4_020bde14: ; 0x020BDE14
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
 	mov r1, r4
 	add r0, r5, #0x20
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, [r5, #4]
 	mov r1, r4
 	ldr r2, [r0]
@@ -11750,7 +11750,7 @@ FUN_ov4_020c6b18: ; 0x020C6B18
 	bl _ZN12CFontManager10setSpacingEii
 _020C6B70:
 	mov r0, r5
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldrb r0, [sp, #0x3c]
 	mov r1, #1
 	cmp r0, #0
@@ -16187,7 +16187,7 @@ FUN_ov4_020cabb8: ; 0x020CABB8
 	add r0, r0, #0x400
 	mov r1, #0x18
 	mov r2, #0xc
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r4, #0xb4
 	mov r9, #1
 	add r8, r0, #0x400
@@ -16198,7 +16198,7 @@ _020CAC00:
 	mla r0, r9, r5, r8
 	mov r1, r7
 	mov r2, r6
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r9, r9, #1
 	cmp r9, #4
 	ble _020CAC00
@@ -16207,12 +16207,12 @@ _020CAC00:
 	mov r1, r5
 	mov r2, r6
 	add r0, r0, #0x400
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	add r0, r4, #0x12c
 	mov r1, r5
 	mov r2, r6
 	add r0, r0, #0x400
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_ov4_020cabb8
 
@@ -16634,7 +16634,7 @@ _020CB224:
 	mov r5, #7
 	mov r1, r5
 	add r0, r0, #0x400
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, _020CB3D8 ; =gSprButtonCtrl
 	ldr r0, [r0]
 	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
@@ -16797,7 +16797,7 @@ FUN_ov4_020cb438: ; 0x020CB438
 	mov r5, #7
 	add r0, r0, #0x400
 	mov r1, r5
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, _020CB52C ; =gSprButtonCtrl
 	ldr r0, [r0]
 	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
@@ -30483,7 +30483,7 @@ _020D766C:
 	mov r4, #0
 	add r0, r5, #0x20
 	strb r4, [r5, #0x1c]
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	ldr r0, _020D7738 ; =gFont12Manager
 	mov r1, #1
 	ldr r0, [r0]
@@ -30798,11 +30798,11 @@ FUN_ov4_020d7ab8: ; 0x020D7AB8
 	bl _ZN14CBgMenuManager4initE12EngineSelect
 	mov r1, r4
 	add r0, r5, #0x20
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	add r0, r5, #0x20
 	mov r1, #0x1a
 	mov r2, #8
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r0, r5
 	bl FUN_ov4_020d71dc
 	ldmfd sp!, {r3, r4, r5, pc}
@@ -30880,7 +30880,7 @@ FUN_ov4_020d7bec: ; 0x020D7BEC
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
 	mov r1, r4
 	add r0, r5, #0x20
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	bl FUN_ov16_020f51a8
 	ldr r0, [r5, #4]
 	bl _ZN14CScreenManager15getCurSceneMainEv

@@ -16,7 +16,7 @@
 .public FUN_ov16_020f09c0
 .public FUN_ov16_020f085c
 .public _ZN14CBgMenuManager4initE12EngineSelect
-.public FUN_ov16_020f2fa8
+.public _Z12CreateCanvasP7SCanvasii
 .public gSprButtonCtrl
 .public gSprAnimCtrl
 .public unk_0209A070
@@ -28,7 +28,7 @@
 .public gBgMenuManager
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZN18CBgMenuRadioButton8finalizeEv
 .public _ZN12C3DPlaneCtrl7releaseEv
@@ -144,7 +144,7 @@
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_02057c2c
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
-.public FUN_ov16_020f2f20
+.public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public FUN_ov16_020f5278
 .public FUN_ov16_020f57b0

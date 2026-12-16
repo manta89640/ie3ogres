@@ -44,7 +44,7 @@
 .public GX_LoadBG2Scr
 .public _ZN8Graphics17LoadBGPaletteMainEv
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
-.public FUN_ov16_020f2f20
+.public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN12CFontManager10setSpacingEii
 .public _ZN12CFontManager12resetSpacingEv
 .public gFont12Manager
@@ -60,8 +60,8 @@
 .public _ZN14CBgMenuManager11updateRadioEv
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN18CBgMenuRadioButton4initEi
-.public FUN_ov16_020f2f7c
-.public FUN_ov16_020f2fa8
+.public _Z13ClearCanvasesP7SCanvasi
+.public _Z12CreateCanvasP7SCanvasii
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public G2_GetBG3ScrPtr
 .public G2_GetBG1ScrPtr
@@ -78,7 +78,7 @@
 .public _ZN8Graphics12ClearBGXMainEi10CharFormat
 .public FUN_ov16_020f47fc
 .public FUN_ov16_020f3f60
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

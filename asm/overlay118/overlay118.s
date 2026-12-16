@@ -178,7 +178,7 @@ _02124F30:
 	blt _02124F30
 	add r0, r7, #0x14
 	mov r1, #2
-	bl FUN_ov16_020f2fe4
+	bl _Z12FreeCanvasesP7SCanvasi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov118_02124f1c
 
@@ -321,7 +321,7 @@ _02125128:
 	mov r1, #2
 	mov r0, r8
 	mov r2, r1
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	mov r0, r8
 	mov r1, r4
 	add r2, r5, #1
@@ -374,7 +374,7 @@ _021251C0:
 	ldrh r1, [r10, #0x34]
 	ldrh r2, [r10, #0x36]
 	ldr r0, [r10, #0x28]
-	bl FUN_ov16_020f2ea8
+	bl _Z16FillCanvasScreenPtii
 	ldrh r2, [r10, #0x34]
 	ldrh r1, [r10, #0x36]
 	mov r4, #0
@@ -385,7 +385,7 @@ _021251C0:
 	add r2, r5, #1
 	bl _ZN8Graphics11SetupScreenEPvmii
 	add r0, r10, #0x28
-	bl FUN_ov16_020f2f20
+	bl _Z16ClearCanvasTilesP7SCanvas
 	mov r8, #3
 	ldr r9, _02125414 ; =gLogicThink
 	ldr r5, _02125418 ; =gFont12Manager
@@ -1033,7 +1033,7 @@ FUN_ov118_02125ad8: ; 0x02125AD8
 	mov r6, #2
 	mov r1, r6
 	add r0, r4, #0x14
-	bl FUN_ov16_020f2f7c
+	bl _Z13ClearCanvasesP7SCanvasi
 	ldr r0, _02125B80 ; =gLogicThink
 	bl FUN_ov16_020eeca0
 	bl FUN_ov1_020db2ac
@@ -1043,11 +1043,11 @@ FUN_ov118_02125ad8: ; 0x02125AD8
 	mov r1, r6
 	mov r2, r5
 	add r0, r4, #0x14
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r2, r5
 	add r0, r4, #0x28
 	mov r1, #0x15
-	bl FUN_ov16_020f2fa8
+	bl _Z12CreateCanvasP7SCanvasii
 	mov r0, r4
 	mov r1, r7
 	bl FUN_ov118_02124d30

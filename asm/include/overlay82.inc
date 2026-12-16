@@ -38,7 +38,7 @@
 .public unk_0209A508
 .public _ZN14CScreenManager14getCurSceneSubEv
 .public FUN_ov16_020efa9c
-.public FUN_ov16_020f2f20
+.public _Z16ClearCanvasTilesP7SCanvas
 .public DC_FlushRange
 .public gFont8
 .public _ZN15CBgAnimeManager6createEv
@@ -197,7 +197,7 @@
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public FUN_ov1_020dbb44
 .public _ZN14CBgMenuManager4drawE12EngineSelect
-.public FUN_ov16_020f2fa8
+.public _Z12CreateCanvasP7SCanvasii
 .public FUN_ov126_02133b8c
 .public FUN_ov132_02147e9c
 .public FUN_ov126_02137644
@@ -207,7 +207,7 @@
 .public _ZN14CScreenManager16getNextSceneMainEv
 .public FUN_ov126_02135878
 .public _ZN7Archive5CloseEP9SFileDatai
-.public FUN_ov16_020f2fe4
+.public _Z12FreeCanvasesP7SCanvasi
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev
