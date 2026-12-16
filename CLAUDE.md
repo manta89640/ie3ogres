@@ -22,9 +22,11 @@ upstream's included, is ours to rename, restructure and rewrite. Goal: keep the 
   name: functions, globals, types, struct fields, virtuals, data labels. No address-based
   names (`FUN_xxx`, `unk_xxx`, `ovNNN_xxx`, `UnkStruct_xxx`, `vFUN_xx`, `unk_4c`). Derive
   the name from behavior: callers and callees, strings, SDK calls, how data is used. When
-  the evidence is thin, still choose the best descriptive name and add a short comment.
+  the evidence is thin, still choose the best descriptive name.
   Rename every reference: asm `.s`, `asm/include/*.inc` `.public` lists, data files,
   headers. Renames don't change the ROM, but a missed reference breaks the link.
+- **Comments are extremely rare and never more than 2 lines (user rule).** Names carry
+  the meaning. Comment only what's genuinely non-obvious, e.g. a pragma needed to match.
 - Log every attempt in `tools/fork/PROGRESS.md` (date, TU, result, commit or wip path).
 
 ## ByteMatch progress
