@@ -1612,7 +1612,7 @@ _0211B4AC: .word gAudioPlayer
 _0211B4B0: .word gMoviePlayer
 _0211B4B4: .word gSprAnimCtrl
 _0211B4B8: .word gSprButtonCtrl
-_0211B4BC: .word unk_020A0640
+_0211B4BC: .word gGameData
 _0211B4C0: .word unk_020A1640
 	arm_func_end FUN_ov37_0211b2c4
 
@@ -2040,7 +2040,7 @@ _0211BA48:
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211BAB4: .word gSprAnimCtrl
 _0211BAB8: .word gAudioPlayer
-_0211BABC: .word unk_020A0640
+_0211BABC: .word gGameData
 _0211BAC0: .word gDeltaTime
 _0211BAC4: .word g3DSpriteCtrl
 	arm_func_end FUN_ov37_0211b790
@@ -2112,7 +2112,7 @@ _0211BB80:
 	strb r1, [r0]
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211BB9C: .word gBgMenuManager
-_0211BBA0: .word unk_0209A454
+_0211BBA0: .word gSceneParams
 _0211BBA4: .word ov4_020DBEC1
 	arm_func_end FUN_ov37_0211bb1c
 

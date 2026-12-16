@@ -421,10 +421,10 @@ _0211A4AC:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211A4B4: .word gDeltaTime
 _0211A4B8: .word gSprAnimCtrl
-_0211A4BC: .word unk_020A0640
+_0211A4BC: .word gGameData
 _0211A4C0: .word gSprButtonCtrl
 _0211A4C4: .word g3DPlaneCtrl
-_0211A4C8: .word unk_0209A454
+_0211A4C8: .word gSceneParams
 	arm_func_end FUN_ov27_0211a1b4
 
 	arm_func_start FUN_ov27_0211a4cc

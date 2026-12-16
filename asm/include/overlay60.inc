@@ -7,7 +7,7 @@
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public MI_CpuFill8
-.public unk_020A0640
+.public gGameData
 .public unk_0209A11C
 .public gUnitMan
 .public gSprButtonCtrl
@@ -80,7 +80,7 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public _ZN8C2DGChar5resetEv
 .public FUN_020568c4
 .public FUN_02057be4

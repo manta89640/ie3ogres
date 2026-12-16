@@ -887,8 +887,7 @@ Overlay overlay101
 Overlay overlay102
 {
 	After overlay57
-	Object main.nef.p/src_ov102.cpp.o
-	Object main.nef.p/asm_ov102_data.s.o
+	Object main.nef.p/src_titlescreen_CSubTitleScreenPhone.cpp.o
 }
 Overlay overlay103
 {
@@ -913,8 +912,7 @@ Overlay overlay106
 Overlay overlay107
 {
 	After overlay57
-	Object main.nef.p/src_ov107.cpp.o
-	Object main.nef.p/asm_ov107_data.s.o
+	Object main.nef.p/src_menuscreen_CSubMenuScreenBackground.cpp.o
 }
 Overlay overlay108
 {

@@ -234,7 +234,7 @@ _02125030:
 _0212503C: .word ov114_02126350
 _02125040: .word ov114_0212635C
 _02125044: .word ov114_02126368
-_02125048: .word unk_020A0640
+_02125048: .word gGameData
 _0212504C: .word gUtilGame
 _02125050: .word gLogicThink
 _02125054: .word ov114_02126374
@@ -786,7 +786,7 @@ _02125830:
 	ldr r7, [r4, #0xe8]
 	cmp r7, #0
 	beq _02125870
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r1, [r7, #0xc]
 	cmp r0, #0
 	moveq r0, #2
@@ -818,7 +818,7 @@ _02125898:
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _021258B0: .word gSubScreen1
-_021258B4: .word unk_020A0640
+_021258B4: .word gGameData
 _021258B8: .word gDebugFont
 _021258BC: .word gSubScreen0
 	arm_func_end FUN_ov114_021250b4
@@ -1247,7 +1247,7 @@ _02125E6C:
 	bl FUN_ov1_020dbccc
 	add sp, sp, #0x58
 	ldmfd sp!, {r4, r5, r6, pc}
-_02125EB4: .word unk_020A0640
+_02125EB4: .word gGameData
 _02125EB8: .word 0x88888889
 _02125EBC: .word 0x0000176F
 _02125EC0: .word ov114_021263A4
@@ -1320,7 +1320,7 @@ _02125F7C:
 	mov r1, #1
 	bl FUN_ov114_02124dc4
 	ldmfd sp!, {r4, r5, r6, pc}
-_02125FB4: .word unk_020A0640
+_02125FB4: .word gGameData
 	arm_func_end FUN_ov114_02125ecc
 
 	arm_func_start FUN_ov114_02125fb8
@@ -1432,7 +1432,7 @@ _02126108:
 	mov r1, #0
 	bl GXS_LoadBG2Scr
 	ldmfd sp!, {r3, r4, r5, pc}
-_02126138: .word unk_020A0640
+_02126138: .word gGameData
 _0212613C: .word 0x04001040
 _02126140: .word 0x0000F0FF
 _02126144: .word gSubScreen0
@@ -1458,7 +1458,7 @@ FUN_ov114_02126148: ; 0x02126148
 	mov r1, #4
 	bl FUN_ov16_020f2fe4
 	ldmfd sp!, {r4, pc}
-_02126190: .word unk_020A0640
+_02126190: .word gGameData
 _02126194: .word 0x04001000
 	arm_func_end FUN_ov114_02126148
 

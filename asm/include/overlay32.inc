@@ -1,5 +1,5 @@
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public FUN_020455a0
 .public _Z11SetNextMode8GameMode
 .public unk_020A9C40
@@ -22,7 +22,7 @@
 .public unk_020A0B00
 .public unk_0209A460
 .public gRecordManager
-.public unk_020A0640
+.public gGameData
 .public g2DAdventureLogic
 .public g3DGameMapObject
 .public gLogicThink

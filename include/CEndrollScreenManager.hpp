@@ -72,7 +72,7 @@ private:
     u32 unk1E8;
     u8 unk1EC;
     BOOL unk1F0;
-    u8 unk1F4;
+    u8 fromMovieView;
     CScreenManager *manager;
     SEndrollScreenShared shared;
 };

@@ -116,11 +116,11 @@
 .public FUN_0204c778
 .public FUN_0204fb60
 .public FUN_ov16_020eea8c
-.public unk_020A0640
+.public gGameData
 .public FUN_0204d3c0
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_020724c8
 .public FUN_ov16_020efa04
 .public FUN_0206c158

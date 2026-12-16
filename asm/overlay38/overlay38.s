@@ -341,7 +341,7 @@ FUN_ov38_0211a2ec: ; 0x0211A2EC
 	bl _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, pc}
-_0211A358: .word unk_0209A454
+_0211A358: .word gSceneParams
 	arm_func_end FUN_ov38_0211a2ec
 
 	arm_func_start FUN_ov38_0211a35c
@@ -1135,7 +1135,7 @@ _0211AE58: .word gBgMenuManager
 _0211AE5C: .word gKeysRepeated
 _0211AE60: .word gAudioPlayer
 _0211AE64: .word 0x4EC4EC4F
-_0211AE68: .word unk_0209A454
+_0211AE68: .word gSceneParams
 _0211AE6C: .word 0x00004444
 _0211AE70: .word unk_0209A070
 	arm_func_end FUN_ov38_0211a958
@@ -3392,7 +3392,7 @@ _0211CD98:
 	mov r0, r4
 	bl FUN_ov38_0211b544
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211CEA8: .word unk_0209A454
+_0211CEA8: .word gSceneParams
 _0211CEAC: .word unk_0209A070
 _0211CEB0: .word gAllocator
 _0211CEB4: .word unk_020A0BB4

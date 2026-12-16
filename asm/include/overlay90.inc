@@ -11,7 +11,7 @@
 .public gUnitMan
 .public gAllocator
 .public gWirelessUtil
-.public unk_020A0640
+.public gGameData
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN10CAllocator10deallocateEPv

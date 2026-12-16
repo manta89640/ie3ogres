@@ -7,7 +7,7 @@
 .public gSprButtonCtrl
 .public gSprAnimCtrl
 .public gUnitMan
-.public unk_0209A454
+.public gSceneParams
 .public FUN_020552dc
 .public FUN_0205430c
 .public FUN_ov16_0210e9d8
@@ -136,7 +136,7 @@
 .public FUN_0204d354
 .public FUN_0204d3c0
 .public g2DGChar
-.public unk_020A0640
+.public gGameData
 .public sprintf
 .public FUN_ov16_020f55b4
 .public _Znam
@@ -145,7 +145,7 @@
 .public FUN_0204dea4
 .public FUN_0206c664
 .public unk_0209A11C
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_020731ec
 .public FUN_0204c92c
 .public FUN_ov16_020edfb0

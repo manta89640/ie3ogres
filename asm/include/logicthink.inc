@@ -17,7 +17,7 @@
 .public _Z7GetUniti
 .public FUN_0206cc00
 .public gUtilGame
-.public unk_020A0640
+.public gGameData
 .public FUN_0206d194
 .public _ZN9CUtilGame25getCurrentAntiShootRecordEv
 .public FUN_0206d5f0
@@ -56,7 +56,7 @@
 .public FUN_0206c788
 .public FUN_02071d74
 .public FUN_0206dca4
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public unk_0209A11C
 .public unk_020A108A
 .public unk_020A0DB0
@@ -93,7 +93,7 @@
 .public FUN_02056a88
 .public FUN_02056e04
 .public _ZN11CLogicThink12FUN_020731a4Ev
-.public unk_0209A454
+.public gSceneParams
 .public FUN_0206d634
 .public FUN_0206d620
 .public FUN_0206ed40

@@ -65,11 +65,11 @@
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN14CScreenManager8popSceneE12EngineSelect
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public FUN_ov16_0210e10c
-.public unk_020A0640
-.public unk_0209A454
+.public gGameData
+.public gSceneParams
 .public gDeltaTime
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8

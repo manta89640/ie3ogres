@@ -58,7 +58,7 @@
 .public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN12C3DPlaneCtrl6createEib
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_0204bd64
 .public FUN_ov16_020f0bcc

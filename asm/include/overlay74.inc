@@ -55,7 +55,7 @@
 .public STD_GetStringLength
 .public FUN_020460c0
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
-.public unk_0209A454
+.public gSceneParams
 .public unk_0209A460
 .public unk_020A9C40
 .public _ZN14CBgMenuManager4drawE12EngineSelect
@@ -69,7 +69,7 @@
 .public _ZN14CBgMenuManager6showIDE12EngineSelecti
 .public FUN_ov4_020bf4ac
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
-.public unk_020A0640
+.public gGameData
 .public _ZN14CScreenManager13fadeMainBlackEv
 .public FUN_ov131_021421f4
 .public unk_02099F44

@@ -1280,7 +1280,7 @@ _0211B024:
 	mov r3, r5
 	mov r1, r6
 	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211B280 ; =gLogicThink
 	bl FUN_020724c8
@@ -4520,7 +4520,7 @@ _0211DED8:
 	strb r4, [r0, #0x620]
 	add sp, sp, #0x18
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211DEE8: .word unk_020A0640
+_0211DEE8: .word gGameData
 _0211DEEC: .word gLogicThink
 _0211DEF0: .word unk_02099F44
 _0211DEF4: .word 0x00000FFF
@@ -4555,7 +4555,7 @@ _0211DF38:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211DF54: .word gLogicThink
 _0211DF58: .word 0x00000FFF
-_0211DF5C: .word unk_020A0640
+_0211DF5C: .word gGameData
 	arm_func_end FUN_ov50_0211def8
 
 	arm_func_start FUN_ov50_0211df60

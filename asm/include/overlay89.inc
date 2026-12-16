@@ -10,7 +10,7 @@
 .public gSprAnimCtrl
 .public gAllocator
 .public gWirelessUtil
-.public unk_020A0640
+.public gGameData
 .public FUN_ov16_020efa04
 .public FUN_0206c270
 .public FUN_ov16_0210e9d8

@@ -147,7 +147,7 @@ _0204658C:
 _020465EC: .word unk_020A18A0
 _020465F0: .word gAllocator
 _020465F4: .word FUN_02047150
-_020465F8: .word unk_020A0640
+_020465F8: .word gGameData
 	arm_func_end FUN_02046508
 
 	arm_func_start FUN_020465fc
@@ -1267,7 +1267,7 @@ _020473C4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020473D0: .word unk_0208C408
 _020473D4: .word unk_020A18A0
-_020473D8: .word unk_020A0640
+_020473D8: .word gGameData
 _020473DC: .word unk_0209AA60
 _020473E0: .word gWirelessUtil
 _020473E4: .word unk_0209A10C
@@ -1373,7 +1373,7 @@ _02047548:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02047554: .word unk_0208C418
 _02047558: .word unk_020A18A0
-_0204755C: .word unk_020A0640
+_0204755C: .word gGameData
 _02047560: .word unk_0209AA60
 _02047564: .word gWirelessUtil
 _02047568: .word unk_0209A10C

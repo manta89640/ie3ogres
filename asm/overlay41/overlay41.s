@@ -71,7 +71,7 @@ _02119FB0:
 	bl FUN_ov41_02119f14
 	strb r0, [r4, #0x7d]
 	ldmfd sp!, {r4, pc}
-_02119FD4: .word unk_020A0640
+_02119FD4: .word gGameData
 	arm_func_end FUN_ov41_02119f4c
 
 	arm_func_start FUN_ov41_02119fd8
@@ -347,7 +347,7 @@ _0211A3A8:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _0211A3D8: .word gSprButtonCtrl
 _0211A3DC: .word gSprAnimCtrl
-_0211A3E0: .word unk_020A0640
+_0211A3E0: .word gGameData
 _0211A3E4: .word unk_0209A070
 _0211A3E8: .word gLogicThink
 _0211A3EC: .word unk_020AF81C
@@ -1886,7 +1886,7 @@ _0211B8A8:
 	ldmfd sp!, {r4, pc}
 _0211B8C4: .word gBgMenuManager
 _0211B8C8: .word unk_0209A070
-_0211B8CC: .word unk_020A0640
+_0211B8CC: .word gGameData
 _0211B8D0: .word ov41_02121FE0
 _0211B8D4: .word ov41_02122048
 _0211B8D8: .word ov41_021220B8
@@ -2035,7 +2035,7 @@ _0211BAAC:
 	mov r0, r4
 	bl FUN_ov41_02121100
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211BAC8: .word unk_020A0640
+_0211BAC8: .word gGameData
 _0211BACC: .word gWirelessUtil
 _0211BAD0: .word gSprAnimCtrl
 _0211BAD4: .word gDeltaTime
@@ -2367,7 +2367,7 @@ _0211BF4C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211BF54: .word unk_0209A4E0
 _0211BF58: .word gWirelessUtil
-_0211BF5C: .word unk_020A0640
+_0211BF5C: .word gGameData
 	arm_func_end FUN_ov41_0211be70
 
 	arm_func_start FUN_ov41_0211bf60
@@ -2381,7 +2381,7 @@ FUN_ov41_0211bf60: ; 0x0211BF60
 	mov r0, r5
 	bl FUN_02046744
 	mov r8, r0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldrb r0, [r4, #0x80]
 	ldrb r9, [r5, #0x64]
 	cmp r0, #0xe
@@ -2601,7 +2601,7 @@ _0211C284:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211C28C: .word gWirelessUtil
 _0211C290: .word ov1_020E9482
-_0211C294: .word unk_020A0640
+_0211C294: .word gGameData
 _0211C298: .word unk_0209A4E0
 	arm_func_end FUN_ov41_0211bf60
 
@@ -2754,7 +2754,7 @@ FUN_ov41_0211c478: ; 0x0211C478
 	bl FUN_ov41_021216b0
 	mov r0, r4
 	bl FUN_ov41_021217d4
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	cmp r0, #1
 	ldmnefd sp!, {r4, pc}
 	mov r0, r4
@@ -2854,7 +2854,7 @@ _0211C5D8:
 	strh r7, [r4, #0x2a]
 	strh r7, [r4, #0x20]
 _0211C5E0:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	cmp r0, #1
 	bne _0211C640
 	add r9, sp, #0
@@ -3125,7 +3125,7 @@ _0211C968:
 	mov r1, r11
 	mov r2, #2
 	bl FUN_0204b9c4
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	cmp r0, #1
 	bne _0211C9CC
 	ldr r0, _0211CE3C ; =gLogicThink
@@ -3332,7 +3332,7 @@ _0211CC34:
 	ldreqh r1, [r0, #0x26]
 	ldr r0, _0211CE5C ; =0x0209A454
 	strh r1, [r0, #0x3e]
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r5, r0
 	ldr r0, _0211CE18 ; =0x0209AEC0
 	bl FUN_02046730
@@ -3341,7 +3341,7 @@ _0211CC34:
 	mov r5, #1
 	cmp r1, r0
 	movne r5, #0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r1, _0211CE5C ; =0x0209A454
 	mov r3, #1
 	strb r11, [r1, #0x29]
@@ -3440,7 +3440,7 @@ _0211CE10:
 	add sp, sp, #0x60
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211CE18: .word gWirelessUtil
-_0211CE1C: .word unk_020A0640
+_0211CE1C: .word gGameData
 _0211CE20: .word unk_0209A4E0
 _0211CE24: .word ov41_02121990
 _0211CE28: .word ov41_02121988
@@ -3456,7 +3456,7 @@ _0211CE4C: .word ov41_02121A18
 _0211CE50: .word ov41_021219D8
 _0211CE54: .word ov41_021219E8
 _0211CE58: .word ov41_021219F8
-_0211CE5C: .word unk_0209A454
+_0211CE5C: .word gSceneParams
 _0211CE60: .word unk_020A0670
 _0211CE64: .word gUtilGame
 	arm_func_end FUN_ov41_0211c664
@@ -5258,7 +5258,7 @@ _0211E74C:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
 _0211E78C: .word ov41_02122270
-_0211E790: .word unk_020A0640
+_0211E790: .word gGameData
 _0211E794: .word ov41_021222A0
 _0211E798: .word ov41_021222EC
 	arm_func_end FUN_ov41_0211e708
@@ -8619,7 +8619,7 @@ FUN_ov41_02121668: ; 0x02121668
 	arm_func_start FUN_ov41_021216b0
 FUN_ov41_021216b0: ; 0x021216B0
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r1, _021217C0 ; =0x020A0640
 	mov r4, r0
 	ldrb r0, [r1, #0x1b]
@@ -8694,7 +8694,7 @@ _021217B4:
 	cmp r10, #0x64
 	blt _02121714
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_021217C0: .word unk_020A0640
+_021217C0: .word gGameData
 _021217C4: .word gWirelessUtil
 _021217C8: .word unk_020A0676
 _021217CC: .word 0x00000FFF
@@ -8705,7 +8705,7 @@ _021217D0: .word unk_0209A11C
 FUN_ov41_021217d4: ; 0x021217D4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r7, #0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r1, _021218D0 ; =0x020A0640
 	mov r4, r0
 	ldrb r0, [r1, #0x1b]
@@ -8773,7 +8773,7 @@ _021218C4:
 	cmp r9, #0x10
 	blt _0212183C
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_021218D0: .word unk_020A0640
+_021218D0: .word gGameData
 _021218D4: .word gWirelessUtil
 _021218D8: .word unk_020A0676
 _021218DC: .word 0x00000FFF

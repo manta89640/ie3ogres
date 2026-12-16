@@ -17,7 +17,7 @@
 .public unk_02091300
 .public gAllocator
 .public unk_020A0B00
-.public unk_020A0640
+.public gGameData
 .public unk_02091310
 .public unk_02091328
 .public unk_0209133C
@@ -167,10 +167,10 @@
 .public FUN_0204d0b4
 .public unk_020916A0
 .public unk_020916BC
-.public unk_0209A454
+.public gSceneParams
 .public FUN_ov16_020efb6c
 .public unk_020916D8
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_0204f888
 .public unk_020916F4
 .public unk_02091710

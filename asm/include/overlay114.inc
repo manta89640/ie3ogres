@@ -15,7 +15,7 @@
 .public FUN_ov1_020dc150
 .public MIi_CpuClearFast
 .public DC_FlushRange
-.public unk_020A0640
+.public gGameData
 .public gLogicThink
 .public gSubScreen1
 .public gSubScreen0
@@ -33,7 +33,7 @@
 .public GXS_LoadBG0Scr
 .public _ZN8Graphics10ScreenCopyEiiiiPtS0_
 .public GXS_LoadBG1Scr
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public GXS_LoadBG2Scr
 .public gDebugFont
 .public MIi_CpuClear16

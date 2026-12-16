@@ -615,7 +615,7 @@ _0211A6CC:
 	add sp, sp, #0x4c
 	add sp, sp, #0x400
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211A714: .word unk_020A0640
+_0211A714: .word gGameData
 _0211A718: .word gWirelessUtil
 _0211A71C: .word unk_020A12C0
 _0211A720: .word ov88_0211D1E4
@@ -655,7 +655,7 @@ _0211A790:
 	bl FUN_ov88_0211a1a4
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A79C: .word gAudioPlayer
-_0211A7A0: .word unk_020A0640
+_0211A7A0: .word gGameData
 	arm_func_end FUN_ov88_0211a730
 
 	arm_func_start FUN_ov88_0211a7a4
@@ -954,7 +954,7 @@ _0211ABB8: .word ov88_0211D314
 FUN_ov88_0211abbc: ; 0x0211ABBC
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	cmp r0, #0
 	ldr r0, _0211AC48 ; =0x020A0640
 	mov r6, #1
@@ -987,7 +987,7 @@ FUN_ov88_0211abbc: ; 0x0211ABBC
 	mov r2, r4
 	bl FUN_0204bb48
 	ldmfd sp!, {r4, r5, r6, pc}
-_0211AC48: .word unk_020A0640
+_0211AC48: .word gGameData
 _0211AC4C: .word gLogicThink
 	arm_func_end FUN_ov88_0211abbc
 
@@ -3235,7 +3235,7 @@ _0211CB6C:
 _0211CB7C: .word gSprButtonCtrl
 _0211CB80: .word gSprAnimCtrl
 _0211CB84: .word g3DPlaneCtrl
-_0211CB88: .word unk_020A0640
+_0211CB88: .word gGameData
 _0211CB8C: .word gWirelessUtil
 _0211CB90: .word gLogicThink
 _0211CB94: .word gBgMenuManager
@@ -3401,7 +3401,7 @@ _0211CDB4:
 	add r0, r1, r0, ror #27
 	str r0, [r4, #0xc]
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211CDD0: .word unk_020A0640
+_0211CDD0: .word gGameData
 _0211CDD4: .word gWirelessUtil
 _0211CDD8: .word gSprAnimCtrl
 _0211CDDC: .word gDeltaTime
@@ -3514,7 +3514,7 @@ FUN_ov88_0211ce54: ; 0x0211CE54
 _0211CF58: .word gSprButtonCtrl
 _0211CF5C: .word gSprAnimCtrl
 _0211CF60: .word gLogicThink
-_0211CF64: .word unk_0209A454
+_0211CF64: .word gSceneParams
 _0211CF68: .word g3DPlaneCtrl
 _0211CF6C: .word gBgMenuManager
 	arm_func_end FUN_ov88_0211ce54

@@ -1,7 +1,7 @@
 .public FUN_02046cb4
 .public gWirelessUtil
 .public unk_0209A4E0
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public unk_0209A4E4
 .public gLogicThink
@@ -22,7 +22,7 @@
 .public unk_020A1640
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
-.public unk_020A0640
+.public gGameData
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public FUN_ov1_020dbe00
 .public FUN_ov16_020f2f20

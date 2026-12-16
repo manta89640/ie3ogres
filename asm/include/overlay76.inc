@@ -1,7 +1,7 @@
 .public FUN_ov126_02139144
 .public FUN_ov126_021390d0
 .public FUN_ov126_021391b8
-.public unk_020A0640
+.public gGameData
 .public gUtilGame
 .public _ZN8Graphics16FadeScreensBlackEl
 .public FUN_02044798

@@ -81,7 +81,7 @@
 .public OS_ResetSystem
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _Z11SetNextMode8GameMode
-.public unk_0209A454
+.public gSceneParams
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
 .public gBgMenuManager
 .public _ZN14CBgMenuManager11resetBoundsE12EngineSelect

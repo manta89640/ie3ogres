@@ -24,10 +24,10 @@
 .public FUN_02045938
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public FUN_02044e40
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public unk_020A9C40
-.public unk_0209A454
+.public gSceneParams
 .public g2DAdventureLogic
 .public unk_0208FCF8
 .public unk_020AF81C
@@ -111,7 +111,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN12C3DPlaneCtrl6setPosEiss
 .public unk_0208C36C
-.public unk_020A0640
+.public gGameData
 .public gAudioPlayer
 .public STD_CopyLString
 .public _ZN12CFontManager10setSpacingEii

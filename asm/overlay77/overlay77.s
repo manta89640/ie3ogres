@@ -66,7 +66,7 @@ FUN_ov77_02119f18: ; 0x02119F18
 	mov r1, #1
 	bl FUN_ov132_02143c94
 	ldmfd sp!, {r4, r5, r6, pc}
-_02119FE4: .word unk_020A0640
+_02119FE4: .word gGameData
 _02119FE8: .word gUtilGame
 	arm_func_end FUN_ov77_02119f18
 
@@ -123,7 +123,7 @@ FUN_ov77_0211a010: ; 0x0211A010
 	strb r0, [r4, #0x2a]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211A0A0: .word unk_0209A4E4
-_0211A0A4: .word unk_020A0640
+_0211A0A4: .word gGameData
 _0211A0A8: .word gUtilGame
 	arm_func_end FUN_ov77_0211a010
 

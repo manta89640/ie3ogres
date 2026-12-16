@@ -9,7 +9,7 @@
 .public FUN_ov16_0210ecb8
 .public MI_CpuFill8
 .public FUN_ov16_0210e980
-.public unk_020A0640
+.public gGameData
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
 .public _ZN7Archive5CloseEP9SFileDatai

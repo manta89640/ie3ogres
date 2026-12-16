@@ -15,8 +15,8 @@
 #include "CPhonePassword.hpp"
 #include "CLogicThink.hpp"
 #include "CRecordManager.hpp"
-#include "unk_0209A454.hpp"
-#include "unk_020A0640.hpp"
+#include "SceneParams.hpp"
+#include "GameData.hpp"
 #include "unk_020A9C40.hpp"
 
 /* TODO: Create header */

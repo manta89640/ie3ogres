@@ -26,7 +26,7 @@
 .public FUN_020729fc
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public FUN_ov1_020dbf50
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020efa9c
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
@@ -78,7 +78,7 @@
 .public FUN_ov132_02145190
 .public _ZN11AudioPlayer12FUN_0202c314Eill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
-.public unk_020A0640
+.public gGameData
 .public unk_020A0B00
 .public G2_GetBG1CharPtr
 .public MIi_CpuClearFast

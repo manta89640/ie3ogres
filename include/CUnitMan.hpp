@@ -133,3 +133,4 @@ private:
 
 Unit *GetUnit(int unitIdx);
 int GetUnitTeamIdx(int unitIdx);
+int GetUserTeamIdx(void);

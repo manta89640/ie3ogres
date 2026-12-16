@@ -205,7 +205,7 @@ _0211A174:
 	moveq r0, #0
 	movne r0, #1
 	bx lr
-_0211A194: .word unk_020A0640
+_0211A194: .word gGameData
 	arm_func_end FUN_ov83_0211a14c
 
 	arm_func_start FUN_ov83_0211a198
@@ -470,7 +470,7 @@ _0211A54C:
 	bl _ZN7Archive10DeallocateEP9SFileData
 	add sp, sp, #0xb8
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0211A570: .word unk_020A0640
+_0211A570: .word gGameData
 _0211A574: .word unk_020A0B40
 _0211A578: .word 0x0000270F
 _0211A57C: .word unk_020A0B00
@@ -566,7 +566,7 @@ FUN_ov83_0211a64c: ; 0x0211A64C
 	add sp, sp, #0x28
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211A698:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r4, _0211AA3C ; 0x02099EF0
 	mov r1, r0
 	ldr r0, [r4]
@@ -779,7 +779,7 @@ _0211A988:
 	bl _ZN11CLogicThink12FUN_020731a4Ev
 	cmp r0, #0
 	beq _0211A9F8
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r9
 	bl FUN_020724c8
@@ -815,7 +815,7 @@ _0211A9F8:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211AA3C: .word gUtilGame
 _0211AA40: .word unk_020A1640
-_0211AA44: .word unk_020A0640
+_0211AA44: .word gGameData
 _0211AA48: .word 0x00000808
 _0211AA4C: .word unk_020AF81C
 _0211AA50: .word unk_02099E91
@@ -849,7 +849,7 @@ _0211AAA0:
 	bl FUN_ov1_020db2ac
 	cmp r0, #0
 	beq _0211AAD8
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r2, _0211ACBC ; 0x02099EF0
 	mov r1, r0
 	ldr r0, [r2]
@@ -987,7 +987,7 @@ _0211AC8C:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211ACB4: .word gAudioPlayer
-_0211ACB8: .word unk_020A0640
+_0211ACB8: .word gGameData
 _0211ACBC: .word gUtilGame
 _0211ACC0: .word ov1_020E9485
 	arm_func_end FUN_ov83_0211aa5c
@@ -2547,7 +2547,7 @@ _0211C1E4:
 	add sp, sp, #0x38
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211C210: .word gBgMenuManager
-_0211C214: .word unk_020A0640
+_0211C214: .word gGameData
 _0211C218: .word unk_0209A070
 	arm_func_end FUN_ov83_0211bfcc
 
@@ -3622,7 +3622,7 @@ _0211D1E8:
 	str r0, [r4, #0x24]
 	ldmfd sp!, {r4, pc}
 _0211D1F4: .word gBgMenuManager
-_0211D1F8: .word unk_020A0640
+_0211D1F8: .word gGameData
 	arm_func_end FUN_ov83_0211d0e0
 
 	arm_func_start FUN_ov83_0211d1fc
@@ -3708,7 +3708,7 @@ _0211D324:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211D330: .word gBgMenuManager
 _0211D334: .word unk_0209A070
-_0211D338: .word unk_020A0640
+_0211D338: .word gGameData
 _0211D33C: .word gAudioPlayer
 _0211D340: .word ov1_020E9483
 	arm_func_end FUN_ov83_0211d1fc
@@ -3774,7 +3774,7 @@ _0211D400:
 _0211D40C:
 	bl FUN_ov83_0211d06c
 	ldmfd sp!, {r4, pc}
-_0211D414: .word unk_020A0640
+_0211D414: .word gGameData
 	arm_func_end FUN_ov83_0211d344
 
 	arm_func_start FUN_ov83_0211d418
@@ -3886,7 +3886,7 @@ _0211D57C:
 _0211D590: .word gAllocator
 _0211D594: .word gBgMenuManager
 _0211D598: .word unk_0209A070
-_0211D59C: .word unk_020A0640
+_0211D59C: .word gGameData
 	arm_func_end FUN_ov83_0211d488
 
 	arm_func_start FUN_ov83_0211d5a0

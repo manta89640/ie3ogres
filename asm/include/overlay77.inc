@@ -7,7 +7,7 @@
 .public FUN_ov132_02143b6c
 .public FUN_ov132_02143a28
 .public FUN_ov132_02143c94
-.public unk_020A0640
+.public gGameData
 .public gUtilGame
 .public FUN_ov1_020cbe38
 .public FUN_ov1_020cbeb0

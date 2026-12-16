@@ -1613,7 +1613,7 @@ FUN_0205dec8: ; 0x0205DEC8
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
 	beq _0205DF90
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r4, r0
 	mov r0, r6
 	bl FUN_ov16_020f085c
@@ -1662,7 +1662,7 @@ _0205DF90:
 	bl MTX_Concat43
 	add sp, sp, #0x48
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_0205E010: .word unk_020A0640
+_0205E010: .word gGameData
 _0205E014: .word unk_02089874
 _0205E018: .word FX_SinCosTable_
 	arm_func_end FUN_0205dec8

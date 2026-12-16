@@ -171,7 +171,7 @@ _020297C8:
 	mov r0, r4
 	bl FUN_ov16_020efa04
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020299D0: .word unk_020A0640
+_020299D0: .word gGameData
 _020299D4: .word 0x0000124C
 _020299D8: .word unk_020A0B00
 _020299DC: .word unk_020A1140
@@ -190,7 +190,7 @@ _02029A0C: .word unk_02099EA9
 _02029A10: .word unk_02099F6E
 _02029A14: .word unk_02099EAC
 _02029A18: .word unk_0209A090
-_02029A1C: .word unk_0209A454
+_02029A1C: .word gSceneParams
 _02029A20: .word gRecordManager
 	arm_func_end FUN_02029740
 

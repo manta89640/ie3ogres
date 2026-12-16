@@ -1666,7 +1666,7 @@ FUN_ov54_0211b584: ; 0x0211B584
 	ldmfd sp!, {r4, pc}
 _0211B5BC: .word gSprButtonCtrl
 _0211B5C0: .word gSprAnimCtrl
-_0211B5C4: .word unk_0209A454
+_0211B5C4: .word gSceneParams
 	arm_func_end FUN_ov54_0211b584
 
 	arm_func_start FUN_ov54_0211b5c8
@@ -1752,7 +1752,7 @@ FUN_ov54_0211b60c: ; 0x0211B60C
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211B6D4: .word ov54_0211CB8C
 _0211B6D8: .word ov54_0211C7DC
-_0211B6DC: .word unk_0209A454
+_0211B6DC: .word gSceneParams
 _0211B6E0: .word g3DPlaneCtrl
 	arm_func_end FUN_ov54_0211b60c
 
@@ -2452,7 +2452,7 @@ _0211C070:
 	ldr r1, _0211C2B0 ; =0x0000012D
 	mov r2, #1
 	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211C2B4 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -2606,7 +2606,7 @@ _0211C2AC: .word unk_020A9C40
 _0211C2B0: .word 0x0000012D
 _0211C2B4: .word gLogicThink
 _0211C2B8: .word unk_0209A460
-_0211C2BC: .word unk_0209A454
+_0211C2BC: .word gSceneParams
 	arm_func_end FUN_ov54_0211bf80
 
 	arm_func_start FUN_ov54_0211c2c0

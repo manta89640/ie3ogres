@@ -398,7 +398,7 @@ _02125248:
 	add r1, r1, #1
 	str r1, [r5, #0x10]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0212525C: .word unk_020A0640
+_0212525C: .word gGameData
 _02125260: .word gSubScreen2
 	arm_func_end FUN_ov123_02125130
 
@@ -524,7 +524,7 @@ _021253AC:
 	bl GXS_LoadBG2Scr
 	bl _ZN8Graphics16LoadBGPaletteSubEv
 	ldmfd sp!, {r4, r5, r6, pc}
-_0212541C: .word unk_020A0640
+_0212541C: .word gGameData
 _02125420: .word 0x04001040
 _02125424: .word 0x0000F0FF
 _02125428: .word gSubScreen2
@@ -597,7 +597,7 @@ _021254F0:
 	mov r0, r10
 	bl FUN_ov123_02125070
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02125510: .word unk_020A0640
+_02125510: .word gGameData
 _02125514: .word gAllocator
 _02125518: .word 0x04001000
 	arm_func_end FUN_ov123_02125464

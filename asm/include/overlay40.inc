@@ -23,7 +23,7 @@
 .public FUN_020728e8
 .public FUN_0206f9ec
 .public gLogicThink
-.public unk_020A0640
+.public gGameData
 .public FUN_ov16_0210e15c
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484

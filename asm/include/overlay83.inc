@@ -8,7 +8,7 @@
 .public FUN_ov1_020db97c
 .public FUN_ov1_020e6eac
 .public FUN_ov1_020e5328
-.public unk_020A0640
+.public gGameData
 .public FUN_ov16_020f067c
 .public FUN_02074758
 .public FUN_ov132_021447c8
@@ -30,7 +30,7 @@
 .public FUN_02044658
 .public unk_020AF81C
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_ov132_02145a44
 .public FUN_ov16_020f068c
 .public _ZN11CLogicThink12FUN_020731a4Ev

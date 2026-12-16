@@ -227,7 +227,7 @@ _0211A240: .word gSprAnimCtrl
 _0211A244: .word unk_02099F44
 _0211A248: .word unk_0209A134
 _0211A24C: .word unk_020A1640
-_0211A250: .word unk_020A0640
+_0211A250: .word gGameData
 	arm_func_end FUN_ov31_02119f00
 
 	arm_func_start FUN_ov31_0211a254
@@ -259,7 +259,7 @@ FUN_ov31_0211a254: ; 0x0211A254
 	ldr r0, _0211A2CC ; =gLogicThink
 	bl _ZN11CLogicThink12FUN_0204ec3cEv
 	ldmfd sp!, {r4, pc}
-_0211A2C0: .word unk_020A0640
+_0211A2C0: .word gGameData
 _0211A2C4: .word gSprButtonCtrl
 _0211A2C8: .word gSprAnimCtrl
 _0211A2CC: .word gLogicThink

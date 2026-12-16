@@ -59,7 +59,7 @@ FUN_ov87_02119f94: ; 0x02119F94
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r4, _0211A004 ; =0x0209A4E4
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211A008 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -719,7 +719,7 @@ _0211A87C:
 	bl FUN_ov87_0211a2c8
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A888: .word gAudioPlayer
-_0211A88C: .word unk_020A0640
+_0211A88C: .word gGameData
 	arm_func_end FUN_ov87_0211a81c
 
 	arm_func_start FUN_ov87_0211a890
@@ -804,7 +804,7 @@ _0211A9A0:
 	bl FUN_ov87_0211a2c8
 	add sp, sp, #0x1c
 	ldmfd sp!, {r4, r5, pc}
-_0211A9C4: .word unk_020A0640
+_0211A9C4: .word gGameData
 _0211A9C8: .word ov87_0211D124
 _0211A9CC: .word ov87_0211D140
 _0211A9D0: .word ov87_0211D150
@@ -1925,7 +1925,7 @@ _0211B8F8:
 	mov r1, #0
 	bl _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 	ldmfd sp!, {r4, pc}
-_0211B908: .word unk_020A0640
+_0211B908: .word gGameData
 _0211B90C: .word gBgMenuManager
 	arm_func_end FUN_ov87_0211b88c
 
@@ -3073,7 +3073,7 @@ _0211C8F4:
 	cmp r4, #0x64
 	blt _0211C8DC
 	ldmfd sp!, {r4, pc}
-_0211C900: .word unk_020A0640
+_0211C900: .word gGameData
 	arm_func_end FUN_ov87_0211c8c0
 
 	arm_func_start FUN_ov87_0211c904
@@ -3199,7 +3199,7 @@ _0211CAC8:
 _0211CAD8: .word gSprButtonCtrl
 _0211CADC: .word gSprAnimCtrl
 _0211CAE0: .word g3DPlaneCtrl
-_0211CAE4: .word unk_020A0640
+_0211CAE4: .word gGameData
 _0211CAE8: .word gWirelessUtil
 _0211CAEC: .word gLogicThink
 _0211CAF0: .word gBgMenuManager
@@ -3394,7 +3394,7 @@ _0211CD70:
 	add r0, r1, r0, ror #27
 	str r0, [r4, #0xc]
 	ldmfd sp!, {r4, r5, r6, pc}
-_0211CD8C: .word unk_020A0640
+_0211CD8C: .word gGameData
 _0211CD90: .word gWirelessUtil
 _0211CD94: .word gSprAnimCtrl
 _0211CD98: .word gDeltaTime

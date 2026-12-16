@@ -3912,7 +3912,7 @@ _0211D720:
 	blt _0211D538
 	add sp, sp, #0xd8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211D734: .word unk_0209A454
+_0211D734: .word gSceneParams
 _0211D738: .word gLogicThink
 	arm_func_end FUN_ov63_0211d404
 
@@ -5754,7 +5754,7 @@ _0211F268:
 _0211F2A4: .word g3DPlaneCtrl
 _0211F2A8: .word gLogicThink
 _0211F2AC: .word gUtilGame
-_0211F2B0: .word unk_0209A454
+_0211F2B0: .word gSceneParams
 _0211F2B4: .word 0x66666667
 _0211F2B8: .word ov63_021241CC
 	arm_func_end FUN_ov63_0211e9e4
@@ -6650,7 +6650,7 @@ _0211FEF0:
 _0211FF00:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
-_0211FF08: .word unk_0209A454
+_0211FF08: .word gSceneParams
 	arm_func_end FUN_ov63_0211fed0
 
 	arm_func_start FUN_ov63_0211ff0c
@@ -6826,7 +6826,7 @@ _02120160:
 	add sp, sp, #0x198
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0212016C: .word gLogicThink
-_02120170: .word unk_0209A454
+_02120170: .word gSceneParams
 	arm_func_end FUN_ov63_0211ffb8
 
 	arm_func_start FUN_ov63_02120174
@@ -6888,7 +6888,7 @@ FUN_ov63_021201fc: ; 0x021201FC
 	streq r1, [r0, #8]
 	moveq r0, #1
 	bx lr
-_02120224: .word unk_0209A454
+_02120224: .word gSceneParams
 	arm_func_end FUN_ov63_021201fc
 
 	arm_func_start FUN_ov63_02120228
@@ -7593,7 +7593,7 @@ _02120C74:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02120C80: .word gSprButtonCtrl
 _02120C84: .word 0x0000FFFE
-_02120C88: .word unk_020A0640
+_02120C88: .word gGameData
 _02120C8C: .word gLogicThink
 	arm_func_end FUN_ov63_02120778
 
@@ -10425,8 +10425,8 @@ _02123438: .word gKeysRepeated
 _0212343C: .word gSprButtonCtrl
 _02123440: .word gAudioPlayer
 _02123444: .word gLogicThink
-_02123448: .word unk_020A0640
-_0212344C: .word unk_0209A454
+_02123448: .word gGameData
+_0212344C: .word gSceneParams
 	arm_func_end FUN_ov63_02122564
 
 	arm_func_start FUN_ov63_02123450
@@ -10934,7 +10934,7 @@ _02123A6C:
 _02123B4C: .word gSprButtonCtrl
 _02123B50: .word gSprAnimCtrl
 _02123B54: .word gGraphicsModes
-_02123B58: .word unk_0209A454
+_02123B58: .word gSceneParams
 _02123B5C: .word g3DDevice
 _02123B60: .word 0x00002710
 _02123B64: .word g3DPlaneCtrl
@@ -10942,7 +10942,7 @@ _02123B68: .word g3DGameChar
 _02123B6C: .word gLogicThink
 _02123B70: .word ov63_02124B68
 _02123B74: .word gCameraCtrl
-_02123B78: .word unk_020A0640
+_02123B78: .word gGameData
 	arm_func_end FUN_ov63_02123874
 
 	arm_func_start FUN_ov63_02123b7c
@@ -11216,7 +11216,7 @@ _02123F38:
 _02123F6C: .word g3DGameChar
 _02123F70: .word gSprAnimCtrl
 _02123F74: .word gSprButtonCtrl
-_02123F78: .word unk_0209A454
+_02123F78: .word gSceneParams
 _02123F7C: .word gDeltaTime
 	arm_func_end FUN_ov63_02123b7c
 
@@ -11309,7 +11309,7 @@ _021240AC: .word g3DPlaneCtrl
 _021240B0: .word g3DGameChar
 _021240B4: .word gLogicThink
 _021240B8: .word gAllocator
-_021240BC: .word unk_0209A454
+_021240BC: .word gSceneParams
 _021240C0: .word g3DDevice
 	arm_func_end FUN_ov63_02123f84
 

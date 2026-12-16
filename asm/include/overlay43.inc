@@ -47,7 +47,7 @@
 .public g3DSpriteCtrl
 .public FUN_0205106c
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f078c
 .public FUN_0206fb74
 .public FUN_02050244
@@ -97,7 +97,7 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public FUN_ov16_0210fba4
 .public FUN_02054070
 .public _ZN10C3DSprFile11createTex16Ehh

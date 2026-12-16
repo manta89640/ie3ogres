@@ -13,7 +13,7 @@
 .public MI_CpuFill8
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
-.public unk_020A0640
+.public gGameData
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _ZN8Graphics11SetupScreenEPvii
 .public _ZN8Graphics15LoadBGXCharMainEiPvm

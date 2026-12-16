@@ -133,7 +133,7 @@ _02049710:
 	movne r0, r6
 	moveq r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02049728: .word unk_020A0640
+_02049728: .word gGameData
 _0204972C: .word unk_020A0648
 _02049730: .word unk_0209A2C0
 _02049734: .word gUtilGame

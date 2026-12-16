@@ -80,7 +80,7 @@ _0211A010:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A020: .word gSprButtonCtrl
 _0211A024: .word gSprAnimCtrl
-_0211A028: .word unk_020A0640
+_0211A028: .word gGameData
 	arm_func_end FUN_ov59_02119f00
 
 	arm_func_start FUN_ov59_0211a02c
@@ -406,8 +406,8 @@ _0211A474:
 	blt _0211A3D0
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211A484: .word unk_0209A454
-_0211A488: .word unk_020A0640
+_0211A484: .word gSceneParams
+_0211A488: .word gGameData
 _0211A48C: .word gLogicThink
 _0211A490: .word unk_02099E98
 	arm_func_end FUN_ov59_0211a238
@@ -531,7 +531,7 @@ _0211A604:
 _0211A63C: .word gAllocator
 _0211A640: .word ov59_0211EFAC
 _0211A644: .word gLogicThink
-_0211A648: .word unk_0209A454
+_0211A648: .word gSceneParams
 	arm_func_end FUN_ov59_0211a5b4
 
 	arm_func_start FUN_ov59_0211a64c
@@ -1099,7 +1099,7 @@ _0211ADEC:
 	mov r1, #1
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211AE0C: .word unk_0209A454
+_0211AE0C: .word gSceneParams
 	arm_func_end FUN_ov59_0211ad64
 
 	arm_func_start FUN_ov59_0211ae10
@@ -1147,7 +1147,7 @@ _0211AE94:
 	str r2, [r0, #0x7c]
 	str r3, [r0, #0xc]
 	bx lr
-_0211AEA8: .word unk_0209A454
+_0211AEA8: .word gSceneParams
 	arm_func_end FUN_ov59_0211ae78
 
 	arm_func_start FUN_ov59_0211aeac
@@ -3936,7 +3936,7 @@ _0211D5F0: .word g3DPlaneCtrl
 _0211D5F4: .word 0x021DAFE0 ; hardcoded?
 _0211D5F8: .word unk_020AF81C
 _0211D5FC: .word gLogicThink
-_0211D600: .word unk_020A0640
+_0211D600: .word gGameData
 _0211D604: .word ov59_0211EC58
 	arm_func_end FUN_ov59_0211d200
 
@@ -4015,7 +4015,7 @@ _0211D6F0:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211D6F8: .word gLogicThink
-_0211D6FC: .word unk_0209A454
+_0211D6FC: .word gSceneParams
 	arm_func_end FUN_ov59_0211d608
 
 	arm_func_start FUN_ov59_0211d700
@@ -4561,7 +4561,7 @@ _0211DE28:
 	mov r1, #4
 	bl _ZN11AudioPlayer10playEffectEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_0211DE50: .word unk_0209A454
+_0211DE50: .word gSceneParams
 _0211DE54: .word g3DPlaneCtrl
 _0211DE58: .word gAudioPlayer
 	arm_func_end FUN_ov59_0211dd30

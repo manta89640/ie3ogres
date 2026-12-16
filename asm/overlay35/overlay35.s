@@ -48,7 +48,7 @@ FUN_ov35_02119f38: ; 0x02119F38
 	mov r2, #0xf
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r4, r5, r6, pc}
-_02119F94: .word unk_0209A454
+_02119F94: .word gSceneParams
 _02119F98: .word ov35_0211BF2C
 	arm_func_end FUN_ov35_02119f38
 
@@ -75,7 +75,7 @@ FUN_ov35_02119f9c: ; 0x02119F9C
 	ldr r0, [r4, #4]
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r4, pc}
-_02119FF0: .word unk_0209A454
+_02119FF0: .word gSceneParams
 	arm_func_end FUN_ov35_02119f9c
 
 	arm_func_start FUN_ov35_02119ff4
@@ -1980,7 +1980,7 @@ _0211BA1C:
 _0211BA24: .word gWirelessUtil
 _0211BA28: .word 0x00001423
 _0211BA2C: .word ov35_0211C1B0
-_0211BA30: .word unk_020A0640
+_0211BA30: .word gGameData
 _0211BA34: .word unk_020A11DC
 _0211BA38: .word gBgMenuManager
 _0211BA3C: .word ov35_0211C1C4
@@ -2188,7 +2188,7 @@ _0211BCF0:
 	add sp, sp, #0x90
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211BD00: .word unk_0209B13C
-_0211BD04: .word unk_020A0640
+_0211BD04: .word gGameData
 _0211BD08: .word 0x00001423
 _0211BD0C: .word unk_02099F44
 _0211BD10: .word unk_020A9C40

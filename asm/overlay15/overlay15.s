@@ -2349,7 +2349,7 @@ FUN_ov15_020e11e0: ; 0x020E11E0
 	mov r0, r4
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r4, pc}
-_020E1218: .word unk_0209A454
+_020E1218: .word gSceneParams
 	arm_func_end FUN_ov15_020e11e0
 
 	arm_func_start FUN_ov15_020e121c
@@ -2369,7 +2369,7 @@ FUN_ov15_020e121c: ; 0x020E121C
 	mov r2, #0x16
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r4, pc}
-_020E1258: .word unk_0209A454
+_020E1258: .word gSceneParams
 	arm_func_end FUN_ov15_020e121c
 
 	arm_func_start FUN_ov15_020e125c
@@ -4381,7 +4381,7 @@ FUN_ov15_020e2dbc: ; 0x020E2DBC
 	mov r0, r4
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r4, pc}
-_020E2DF4: .word unk_0209A454
+_020E2DF4: .word gSceneParams
 	arm_func_end FUN_ov15_020e2dbc
 
 	arm_func_start FUN_ov15_020e2df8

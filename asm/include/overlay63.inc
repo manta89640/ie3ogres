@@ -75,7 +75,7 @@
 .public FUN_0204c3e0
 .public FUN_ov16_020f06bc
 .public FUN_0204b540
-.public unk_0209A454
+.public gSceneParams
 .public MIi_CpuClear16
 .public FUN_ov16_020ee0f8
 .public memset
@@ -120,7 +120,7 @@
 .public FUN_ov16_0210e7d0
 .public FUN_ov16_0210ebd4
 .public FUN_ov16_0210ee80
-.public unk_020A0640
+.public gGameData
 .public FUN_ov16_0210ec34
 .public FUN_ov16_0210ef88
 .public FUN_ov16_0210efac

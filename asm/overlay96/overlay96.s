@@ -914,7 +914,7 @@ FUN_ov96_021258d0: ; 0x021258D0
 	strneb r5, [r6, #0x11]
 	bl _ZN14CBgMenuManager4initE12EngineSelect
 	ldmfd sp!, {r4, r5, r6, pc}
-_02125960: .word unk_0209A454
+_02125960: .word gSceneParams
 _02125964: .word gBgMenuManager
 	arm_func_end FUN_ov96_021258d0
 

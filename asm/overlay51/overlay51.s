@@ -441,7 +441,7 @@ _0211A488:
 	mov r3, r5
 	mov r1, r7
 	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211A638 ; =gLogicThink
 	bl FUN_020724c8
@@ -638,7 +638,7 @@ _0211A778:
 	mov r3, r5
 	mov r1, r7
 	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211AA84 ; =gLogicThink
 	bl FUN_020724c8
@@ -921,7 +921,7 @@ _0211ABC0:
 	mov r3, r5
 	mov r1, r7
 	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211AECC ; =gLogicThink
 	bl FUN_020724c8
@@ -3449,7 +3449,7 @@ _0211CFB0:
 _0211CFD0: .word gSprButtonCtrl
 _0211CFD4: .word unk_02099F44
 _0211CFD8: .word unk_020A9C40
-_0211CFDC: .word unk_020A0640
+_0211CFDC: .word gGameData
 	arm_func_end FUN_ov51_0211ce90
 
 	arm_func_start FUN_ov51_0211cfe0
@@ -4626,7 +4626,7 @@ _0211E04C:
 	mov r1, r2, lsl #1
 	bl FUN_ov16_0210e10c
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211E068: .word unk_0209A454
+_0211E068: .word gSceneParams
 _0211E06C: .word gSprAnimCtrl
 _0211E070: .word unk_0209A460
 _0211E074: .word gDeltaTime

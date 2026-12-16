@@ -36,7 +36,7 @@ FUN_ov131_0213ad10: ; 0x0213AD10
 	ldr r0, _0213AD1C ; =0x020A0640
 	ldrb r0, [r0, #0x565]
 	bx lr
-_0213AD1C: .word unk_020A0640
+_0213AD1C: .word gGameData
 	arm_func_end FUN_ov131_0213ad10
 
 	arm_func_start FUN_ov131_0213ad20
@@ -87,7 +87,7 @@ _0213AD7C:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0213ADD0: .word gLogicThink
-_0213ADD4: .word unk_020A0640
+_0213ADD4: .word gGameData
 _0213ADD8: .word unk_020A0B00
 _0213ADDC: .word unk_020A0700
 	arm_func_end FUN_ov131_0213ad20
@@ -266,7 +266,7 @@ FUN_ov131_0213af98: ; 0x0213AF98
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0213B03C: .word gLogicThink
-_0213B040: .word unk_020A0640
+_0213B040: .word gGameData
 _0213B044: .word 0x51EB851F
 _0213B048: .word unk_020A0B00
 	arm_func_end FUN_ov131_0213af98
@@ -359,7 +359,7 @@ _0213B170:
 	mov r0, #1
 	bx lr
 _0213B178: .word unk_020A1140
-_0213B17C: .word unk_020A0640
+_0213B17C: .word gGameData
 	arm_func_end FUN_ov131_0213b0fc
 
 	arm_func_start FUN_ov131_0213b180
@@ -767,7 +767,7 @@ _0213B6C4:
 _0213B6CC:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0213B6D4: .word unk_020A0640
+_0213B6D4: .word gGameData
 	arm_func_end FUN_ov131_0213b638
 
 	arm_func_start FUN_ov131_0213b6d8
@@ -815,7 +815,7 @@ _0213B764:
 _0213B76C:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0213B774: .word unk_020A0640
+_0213B774: .word gGameData
 	arm_func_end FUN_ov131_0213b6d8
 
 	arm_func_start FUN_ov131_0213b778
@@ -1321,7 +1321,7 @@ _0213BE94: .word 0x00000FFF
 _0213BE98: .word ov131_0214C8DC
 _0213BE9C: .word ov131_0214C8E8
 _0213BEA0: .word unk_020A11DC
-_0213BEA4: .word unk_020A0640
+_0213BEA4: .word gGameData
 _0213BEA8: .word unk_0209C094
 _0213BEAC: .word unk_020A0C68
 	arm_func_end FUN_ov131_0213b7bc
@@ -1567,7 +1567,7 @@ _0213C1F8: .word gLogicThink
 _0213C1FC: .word gAllocator
 _0213C200: .word unk_020AF81C
 _0213C204: .word unk_0209C094
-_0213C208: .word unk_020A0640
+_0213C208: .word gGameData
 	arm_func_end FUN_ov131_0213bf70
 
 	arm_func_start FUN_ov131_0213c20c
@@ -8448,7 +8448,7 @@ _021421B4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _021421C0: .word 0x0000270F
 _021421C4: .word 0x36B06E71
-_021421C8: .word unk_020A0640
+_021421C8: .word gGameData
 _021421CC: .word 0x000003E7
 _021421D0: .word 0x91A2B3C5
 _021421D4: .word 0x88888889
@@ -9406,7 +9406,7 @@ _02142EF8: .word gLogicThink
 _02142EFC: .word unk_02099F44
 _02142F00: .word unk_02099E93
 _02142F04: .word unk_020A0B00
-_02142F08: .word unk_020A0640
+_02142F08: .word gGameData
 _02142F0C: .word gWirelessUtil
 _02142F10: .word ov131_0214C9CC
 _02142F14: .word ov131_0214C9D8
@@ -9739,7 +9739,7 @@ _021433B0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _021433C4: .word gWirelessUtil
 _021433C8: .word 0x0000084C
-_021433CC: .word unk_020A0640
+_021433CC: .word gGameData
 	arm_func_end FUN_ov131_02142fe8
 
 	arm_func_start FUN_ov131_021433d0
@@ -10150,7 +10150,7 @@ _02143990:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _021439A4: .word gWirelessUtil
 _021439A8: .word 0x0000084C
-_021439AC: .word unk_020A0640
+_021439AC: .word gGameData
 	arm_func_end FUN_ov131_021435d0
 
 	arm_func_start FUN_ov131_021439b0
@@ -12802,7 +12802,7 @@ _02145E2C:
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02145E44: .word unk_020AA044
-_02145E48: .word unk_020A0640
+_02145E48: .word gGameData
 	arm_func_end FUN_ov131_02145d18
 
 	arm_func_start FUN_ov131_02145e4c
@@ -14964,7 +14964,7 @@ FUN_ov131_02147bf4: ; 0x02147BF4
 	strb r1, [r4, #0xb]
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_02147C74: .word unk_0209A454
+_02147C74: .word gSceneParams
 _02147C78: .word unk_0209A460
 	arm_func_end FUN_ov131_02147bf4
 
@@ -15242,7 +15242,7 @@ _0214802C:
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148044: .word unk_020A0640
+_02148044: .word gGameData
 	arm_func_end FUN_ov131_02147fb4
 
 	arm_func_start FUN_ov131_02148048
@@ -15365,7 +15365,7 @@ FUN_ov131_0214818c: ; 0x0214818C
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_021481F8: .word unk_020A0640
+_021481F8: .word gGameData
 	arm_func_end FUN_ov131_0214818c
 
 	arm_func_start FUN_ov131_021481fc
@@ -15397,7 +15397,7 @@ FUN_ov131_021481fc: ; 0x021481FC
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148268: .word unk_020A0640
+_02148268: .word gGameData
 	arm_func_end FUN_ov131_021481fc
 
 	arm_func_start FUN_ov131_0214826c
@@ -15539,7 +15539,7 @@ FUN_ov131_021483f4: ; 0x021483F4
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148460: .word unk_020A0640
+_02148460: .word gGameData
 	arm_func_end FUN_ov131_021483f4
 
 	arm_func_start FUN_ov131_02148464
@@ -15999,7 +15999,7 @@ FUN_ov131_02148a3c: ; 0x02148A3C
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148AB8: .word unk_020A0640
+_02148AB8: .word gGameData
 _02148ABC: .word unk_020A0B00
 	arm_func_end FUN_ov131_02148a3c
 
@@ -16036,7 +16036,7 @@ FUN_ov131_02148ac0: ; 0x02148AC0
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148B3C: .word unk_020A0640
+_02148B3C: .word gGameData
 _02148B40: .word unk_020A0B00
 	arm_func_end FUN_ov131_02148ac0
 
@@ -17156,7 +17156,7 @@ _02149A8C:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02149AA0: .word ov131_0214CAB0
 _02149AA4: .word unk_0209A200
-_02149AA8: .word unk_020A0640
+_02149AA8: .word gGameData
 _02149AAC: .word ov131_0214CABC
 _02149AB0: .word ov131_0214CAC0
 _02149AB4: .word 0x45800000
@@ -18026,7 +18026,7 @@ FUN_ov131_0214a594: ; 0x0214A594
 	bl FUN_02044f78
 	add sp, sp, #0x50
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0214A740: .word unk_020A0640
+_0214A740: .word gGameData
 _0214A744: .word ov131_0214CC40
 _0214A748: .word ov131_0214CC44
 _0214A74C: .word ov131_0214CC54
@@ -18111,7 +18111,7 @@ FUN_ov131_0214a770: ; 0x0214A770
 	strh r6, [r9, #0xa4]
 	add sp, sp, #0x78
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_0214A884: .word unk_020A0640
+_0214A884: .word gGameData
 _0214A888: .word gLogicThink
 _0214A88C: .word ov131_0214CC98
 _0214A890: .word 0x00003002
@@ -18256,7 +18256,7 @@ _0214AAA4: .word ov131_0214CD04
 _0214AAA8: .word ov131_0214CD08
 _0214AAAC: .word 0x00003002
 _0214AAB0: .word ov131_0214CD0C
-_0214AAB4: .word unk_020A0640
+_0214AAB4: .word gGameData
 _0214AAB8: .word unk_020A0700
 	arm_func_end FUN_ov131_0214a894
 

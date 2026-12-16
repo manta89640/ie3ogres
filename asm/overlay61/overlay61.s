@@ -149,7 +149,7 @@ _0211A0A0:
 	mov r1, #0
 	bl _ZN14CScreenManager8popSceneE12EngineSelect
 	ldmfd sp!, {r4, pc}
-_0211A0B4: .word unk_0209A454
+_0211A0B4: .word gSceneParams
 	arm_func_end FUN_ov61_0211a070
 
 	arm_func_start FUN_ov61_0211a0b8
@@ -254,10 +254,10 @@ _0211A20C:
 _0211A210:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211A218: .word unk_020A0640
+_0211A218: .word gGameData
 _0211A21C: .word unk_02099E8F
 _0211A220: .word unk_0209A124
-_0211A224: .word unk_0209A454
+_0211A224: .word gSceneParams
 	arm_func_end FUN_ov61_0211a0b8
 
 	arm_func_start FUN_ov61_0211a228
@@ -420,7 +420,7 @@ _0211A414:
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A434: .word gRecordManager
 _0211A438: .word gAudioPlayer
-_0211A43C: .word unk_020A0640
+_0211A43C: .word gGameData
 	arm_func_end FUN_ov61_0211a358
 
 	arm_func_start FUN_ov61_0211a440
@@ -540,7 +540,7 @@ _0211A5B8:
 	mov r1, #8
 	bl FUN_ov61_0211a340
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211A5D4: .word unk_0209A454
+_0211A5D4: .word gSceneParams
 _0211A5D8: .word gRecordManager
 _0211A5DC: .word gAudioPlayer
 	arm_func_end FUN_ov61_0211a4f0
@@ -726,7 +726,7 @@ _0211A824:
 	cmp r1, r4
 	movne r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211A83C: .word unk_020A0640
+_0211A83C: .word gGameData
 	arm_func_end FUN_ov61_0211a688
 
 	arm_func_start FUN_ov61_0211a840
@@ -3539,7 +3539,7 @@ _0211CFE0:
 	bl _ZN18CBgMenuRadioButton13releaseButtonEib
 	add sp, sp, #0x30
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211D054: .word unk_0209A454
+_0211D054: .word gSceneParams
 _0211D058: .word gBgMenuManager
 _0211D05C: .word unk_0209A070
 	arm_func_end FUN_ov61_0211cbcc
@@ -3830,7 +3830,7 @@ _0211D468: .word ov61_0211F5E0
 _0211D46C: .word ov61_0211F600
 _0211D470: .word gSprButtonCtrl
 _0211D474: .word 0x04000008
-_0211D478: .word unk_0209A454
+_0211D478: .word gSceneParams
 _0211D47C: .word gBgMenuManager
 _0211D480: .word unk_0209A070
 	arm_func_end FUN_ov61_0211d1b8
@@ -4574,8 +4574,8 @@ _0211DE3C:
 _0211DE40:
 	bl _ZN6Thread5YieldEv
 	b _0211DE40
-_0211DE48: .word unk_0209A454
-_0211DE4C: .word unk_020A0640
+_0211DE48: .word gSceneParams
+_0211DE4C: .word gGameData
 _0211DE50: .word gRecordManager
 	arm_func_end FUN_ov61_0211da90
 
@@ -5133,7 +5133,7 @@ _0211E500:
 	mov r2, #0xa
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, pc}
-_0211E50C: .word unk_020A0640
+_0211E50C: .word gGameData
 	arm_func_end FUN_ov61_0211e4a4
 
 	arm_func_start FUN_ov61_0211e510
@@ -5212,8 +5212,8 @@ _0211E610:
 	mov r0, #3
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r4, r5, r6, pc}
-_0211E628: .word unk_020A0640
-_0211E62C: .word unk_0209A454
+_0211E628: .word gGameData
+_0211E62C: .word gSceneParams
 _0211E630: .word unk_020A9C40
 	arm_func_end FUN_ov61_0211e510
 

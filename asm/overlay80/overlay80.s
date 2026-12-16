@@ -407,7 +407,7 @@ _0211A408:
 	bl FUN_ov80_0211a30c
 	b _0211A608
 _0211A410:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211A620 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -996,7 +996,7 @@ _0211AC1C:
 	movle r0, #0x20
 	strle r0, [r4, #0x34]
 _0211AC5C:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r7, #0
 	ldr r0, _0211ADDC ; =gLogicThink
@@ -1170,7 +1170,7 @@ FUN_ov80_0211aeb8: ; 0x0211AEB8
 	mov r4, #0
 	mov r9, r0
 	mov r6, r4
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211B0D8 ; =gLogicThink
 	add r2, sp, #4
@@ -1519,7 +1519,7 @@ FUN_ov80_0211b390: ; 0x0211B390
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x1c
 	mov r10, r0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r9, #0
 	ldr r0, _0211B4C8 ; =gLogicThink
@@ -1779,7 +1779,7 @@ _0211B738:
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-_0211B764: .word unk_020A0640
+_0211B764: .word gGameData
 _0211B768: .word gLogicThink
 _0211B76C: .word unk_020A0B00
 _0211B770: .word gAudioPlayer
@@ -6692,7 +6692,7 @@ _0211FBEC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211FC18: .word unk_02099E99
 _0211FC1C: .word unk_02099EA0
-_0211FC20: .word unk_020A0640
+_0211FC20: .word gGameData
 _0211FC24: .word gLogicThink
 _0211FC28: .word unk_020A0B00
 _0211FC2C: .word gAudioPlayer
@@ -8218,7 +8218,7 @@ _021211D4:
 	add r0, r10, #0x78
 	mov r2, #0x300
 	bl MI_CpuFill8
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r2, #1
 	mov r1, r0
 	str r2, [sp]
@@ -8426,7 +8426,7 @@ FUN_ov80_021214c4: ; 0x021214C4
 	mov r4, #0
 	mov r9, r0
 	mov r6, r4
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r3, #1
 	str r3, [sp]
@@ -8576,7 +8576,7 @@ FUN_ov80_021216f8: ; 0x021216F8
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x38
 	mov r10, r0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r3, #1
 	str r3, [sp]
@@ -9241,7 +9241,7 @@ _02121F5C:
 	strhih r1, [r0, #0x52]
 	add sp, sp, #0x16c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-_02122048: .word unk_020A0640
+_02122048: .word gGameData
 _0212204C: .word gSprButtonCtrl
 _02122050: .word gSprAnimCtrl
 _02122054: .word gLogicThink
@@ -9534,7 +9534,7 @@ _02122450:
 	mov r0, r5
 	bl FUN_ov1_020be6f8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0212246C: .word unk_020A0640
+_0212246C: .word gGameData
 _02122470: .word gSprButtonCtrl
 _02122474: .word gSprAnimCtrl
 _02122478: .word gAllocator

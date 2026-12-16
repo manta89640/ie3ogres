@@ -221,7 +221,7 @@ _0211A1CC:
 	bl FUN_ov58_0211a3b0
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A1E4: .word gSprButtonCtrl
-_0211A1E8: .word unk_0209A454
+_0211A1E8: .word gSceneParams
 	arm_func_end FUN_ov58_0211a0d8
 
 	arm_func_start FUN_ov58_0211a1ec
@@ -346,7 +346,7 @@ _0211A39C:
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211A3A4: .word gSprButtonCtrl
-_0211A3A8: .word unk_0209A454
+_0211A3A8: .word gSceneParams
 _0211A3AC: .word gAudioPlayer
 	arm_func_end FUN_ov58_0211a1ec
 

@@ -1,6 +1,6 @@
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public FUN_ov16_020f5450
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020efa9c
 .public FUN_0206d6d8
@@ -39,7 +39,7 @@
 .public _ZN12C3DPlaneCtrl15setDepthStepAllEiii
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public FUN_020466c0
-.public unk_020A0640
+.public gGameData
 .public gWirelessUtil
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN12CFontManager10setSpacingEii
@@ -54,7 +54,7 @@
 .public FUN_ov16_020ee0f8
 .public MIi_CpuClear16
 .public FUN_0204b540
-.public unk_0209A454
+.public gSceneParams
 .public _s32_div_f
 .public MI_CpuFill8
 .public FUN_0206d64c

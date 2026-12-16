@@ -14,7 +14,7 @@
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public _ZN10C3DSprFile7releaseEi
 .public MI_CpuCopy8
-.public unk_020A0640
+.public gGameData
 .public _ZN10CAllocator8allocateEm
 .public MI_CpuFill8
 .public STD_CopyLString

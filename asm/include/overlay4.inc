@@ -79,7 +79,7 @@
 .public ov113_02126D30
 .public ov109_0212A6B8
 .public ov103_021256D4
-.public ov102_021250C0
+.public _ZTV20CSubTitleScreenPhone
 .public ov101_021250C0
 .public ov100_02125680
 .public ov99_021256DC
@@ -140,7 +140,7 @@
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _Z11SetNextMode8GameMode
-.public unk_0209A454
+.public gSceneParams
 .public GX_LoadBG0Scr
 .public GX_LoadBG0Char
 .public GX_BeginLoadBGExtPltt
@@ -165,7 +165,7 @@
 .public OS_Sleep
 .public _ZN11AudioPlayer12FUN_0202b7b4Ev
 .public _ZN11AudioPlayer12FUN_0202b7f0Ev
-.public unk_020A0640
+.public gGameData
 .public unk_020A0B00
 .public gAudioPlayer
 .public unk_0209A3E0
@@ -360,7 +360,7 @@
 .public FUN_020628dc
 .public _ZN6Thread5YieldEv
 .public FUN_02063248
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_02072b54
 .public FUN_020626f4
 .public unk_020A0A40

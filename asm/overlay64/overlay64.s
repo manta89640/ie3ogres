@@ -785,7 +785,7 @@ FUN_ov64_0211a93c: ; 0x0211A93C
 	mov r7, r1
 	bl FUN_ov16_020efa9c
 	mov r4, r0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r5, _0211ACA4 ; =gLogicThink
 	mov r1, r0
 	mov r0, r5

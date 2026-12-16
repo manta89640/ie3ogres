@@ -2247,7 +2247,7 @@ _0211BEA4: .word unk_0209A070
 _0211BEA8: .word g3DPlaneCtrl
 _0211BEAC: .word 0x0400000E
 _0211BEB0: .word unk_020A1540
-_0211BEB4: .word unk_020A0640
+_0211BEB4: .word gGameData
 _0211BEB8: .word unk_020A1640
 _0211BEBC: .word gUnitMan
 	arm_func_end FUN_ov73_0211bbec
@@ -2604,8 +2604,8 @@ FUN_ov73_0211c318: ; 0x0211C318
 	ldr r1, [r1, #0x50]
 	blx r1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211C3A4: .word unk_0209A454
-_0211C3A8: .word unk_020A0640
+_0211C3A4: .word gSceneParams
+_0211C3A8: .word gGameData
 	arm_func_end FUN_ov73_0211c318
 
 	arm_func_start FUN_ov73_0211c3ac

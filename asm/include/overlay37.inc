@@ -53,7 +53,7 @@
 .public _Z11SetNextMode8GameMode
 .public gKeysRepeated
 .public gMoviePlayer
-.public unk_020A0640
+.public gGameData
 .public unk_020A1640
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
@@ -87,7 +87,7 @@
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZdaPv
-.public unk_0209A454
+.public gSceneParams
 .public ov4_020DBEC1
 .public _ZdlPv
 .public FX_Sqrt

@@ -15,7 +15,7 @@
 .public g3DSpriteCtrl
 .public FUN_ov16_0210f468
 .public FUN_ov16_0210f400
-.public unk_0209A454
+.public gSceneParams
 .public FUN_ov16_0210ecb8
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484

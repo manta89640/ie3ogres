@@ -3,7 +3,7 @@
 .public MI_CpuFill8
 .public gSprButtonCtrl
 .public gSprAnimCtrl
-.public unk_020A0640
+.public gGameData
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public FUN_ov16_0210e10c
@@ -29,7 +29,7 @@
 .public FUN_0206cc94
 .public FUN_0206ccdc
 .public FUN_0206ccec
-.public unk_0209A454
+.public gSceneParams
 .public gLogicThink
 .public unk_02099E98
 .public FUN_0204b2f4

@@ -4,7 +4,7 @@
 .public gBgMenuManager
 .public _ZN14CScreenManager13fadeMainBlackEv
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN11AudioPlayer10playEffectEi

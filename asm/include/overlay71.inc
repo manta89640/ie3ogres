@@ -1,6 +1,6 @@
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public FUN_ov16_020f5450
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN10C3DSprFile11createTex16Ehh
 .public gLogicThink
@@ -27,7 +27,7 @@
 .public gFont12T
 .public gFont12Manager
 .public FUN_ov16_020f03fc
-.public unk_020A0640
+.public gGameData
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl15setDepthStepAllEiii
 .public _ZN12C3DPlaneCtrl6setTexEiih
@@ -39,7 +39,7 @@
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public FUN_ov16_0210fba4
-.public unk_0209A454
+.public gSceneParams
 .public gSprButtonCtrl
 .public FUN_ov16_0210e15c
 .public FUN_ov16_0210f468

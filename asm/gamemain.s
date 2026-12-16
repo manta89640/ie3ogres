@@ -112,7 +112,7 @@ _0202A780:
 	ldmfd sp!, {r3, r4, r5, pc}
 _0202A794: .word unk_0209A0F8
 _0202A798: .word gRecordManager
-_0202A79C: .word unk_020A0640
+_0202A79C: .word gGameData
 _0202A7A0: .word gWirelessUtil
 _0202A7A4: .word 0x04001000
 	arm_func_end FUN_0202a6e4
@@ -711,7 +711,7 @@ FUN_0202afa0: ; 0x0202AFA0
 	add r1, r2, r1
 	bx r12
 _0202AFC0: .word gDeltaTime
-_0202AFC4: .word unk_020A0640
+_0202AFC4: .word gGameData
 _0202AFC8: .word unk_020A0B00
 _0202AFCC: .word FUN_02074764
 	arm_func_end FUN_0202afa0

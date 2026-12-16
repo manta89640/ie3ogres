@@ -67,7 +67,7 @@
 .public FUN_ov16_0210ec34
 .public FUN_ov16_0210ef88
 .public FUN_ov16_0210ee80
-.public unk_0209A454
+.public gSceneParams
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public MI_CpuFill8

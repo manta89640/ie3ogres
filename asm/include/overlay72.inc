@@ -3,14 +3,14 @@
 .public unk_020A1640
 .public gLogicThink
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public unk_0209A0E0
 .public _ZN14CScreenManager13fadeMainBlackEv
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public FUN_0206c158
 .public FUN_ov16_020efa04
 .public FUN_02050dac
-.public unk_020A0640
+.public gGameData
 .public _ZN14CScreenManager14getCurSceneSubEv
 .public _ZN8Graphics12FadeSubBlackEl
 .public FUN_020466c0

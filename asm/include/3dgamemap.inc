@@ -93,11 +93,11 @@
 .public _ZN15CNsbResourceMan13getFromPathExEPKchimmbh
 .public FUN_ov16_020eff18
 .public FUN_ov16_020f0238
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f085c
 .public MTX_RotY43_
 .public MTX_Concat43
-.public unk_020A0640
+.public gGameData
 .public unk_02089874
 .public FX_SinCosTable_
 .public FUN_ov16_020fa4bc

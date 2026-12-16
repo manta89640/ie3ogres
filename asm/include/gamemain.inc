@@ -25,7 +25,7 @@
 .public PM_GoSleepMode
 .public unk_0209A0F8
 .public gRecordManager
-.public unk_020A0640
+.public gGameData
 .public _ZN11CCameraCtrl4initEv
 .public _ZN7CConfig8getParamEPKc
 .public gCameraCtrl

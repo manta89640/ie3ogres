@@ -1052,7 +1052,7 @@ FUN_ov118_02125ad8: ; 0x02125AD8
 	mov r1, r7
 	bl FUN_ov118_02124d30
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02125B7C: .word unk_020A0640
+_02125B7C: .word gGameData
 _02125B80: .word gLogicThink
 	arm_func_end FUN_ov118_02125ad8
 

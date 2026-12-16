@@ -35,7 +35,7 @@
 .public unk_0209A2C0
 .public gLogicThink
 .public g3DFieldSprite
-.public unk_020A0640
+.public gGameData
 .public FUN_0203fdf0
 .public FX_SinCosTable_
 .public FUN_02040a80
@@ -164,7 +164,7 @@
 .public FUN_ov16_020f078c
 .public _Z14GetUnitTeamIdxi
 .public FUN_0206d6b0
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_ov16_020efd94
 .public FUN_ov126_0212eab0
 .public FUN_ov126_0212ec50

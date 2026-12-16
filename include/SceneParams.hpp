@@ -4,12 +4,12 @@
 
 typedef struct {
     u32 unk0;
-    u32 unk4;
+    u32 entryMode;
     int entryLen;
     char entry[17];
     u8 unk1D;
-    u8 unk1E;
-    u8 unk1F;
+    u8 acceptPreset;
+    u8 clearOnCancel;
     u8 unk20;
     u8 unk21;
     u8 unk22;
@@ -36,8 +36,8 @@ typedef struct {
     u8 unk3B;
     u16 unk3C;
     u16 unk3E;
-    char unk40[32];
-    char unk60[32];
+    char subBgArchive[32];
+    char subBgFile[32];
     u8 unk80;
     u8 unk81;
     u8 unk82;
@@ -47,6 +47,6 @@ typedef struct {
     u8 unk89;
     u8 unk8A;
     u8 unk8B;
-} UnkStruct_0209A454;
+} SceneParams;
 
-extern UnkStruct_0209A454 unk_0209A454;
+extern SceneParams gSceneParams;

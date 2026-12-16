@@ -153,7 +153,7 @@ _02124F14:
 _02124F20: .word ov120_02125C48
 _02124F24: .word ov120_02125C54
 _02124F28: .word ov120_02125C60
-_02124F2C: .word unk_020A0640
+_02124F2C: .word gGameData
 _02124F30: .word gLogicThink
 _02124F34: .word ov120_02125C6C
 _02124F38: .word ov120_02125C78
@@ -693,7 +693,7 @@ _021256C0:
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _021256F0: .word gSubScreen1
-_021256F4: .word unk_020A0640
+_021256F4: .word gGameData
 _021256F8: .word gDebugFont
 _021256FC: .word gUtilGame
 _02125700: .word gSubScreen0
@@ -959,7 +959,7 @@ _02125A80:
 	mov r1, #1
 	bl FUN_ov120_02124d00
 	ldmfd sp!, {r4, pc}
-_02125A90: .word unk_020A0640
+_02125A90: .word gGameData
 	arm_func_end FUN_ov120_021259ec
 
 	arm_func_start FUN_ov120_02125a94

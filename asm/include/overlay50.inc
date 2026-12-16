@@ -59,7 +59,7 @@
 .public _ZN12C3DPlaneCtrl6setTexEiih
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_020724c8
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public FUN_ov16_020f52f4
@@ -118,7 +118,7 @@
 .public FUN_0204c778
 .public FUN_0204fb60
 .public FUN_ov16_020eea8c
-.public unk_020A0640
+.public gGameData
 .public FUN_0204d3c0
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0

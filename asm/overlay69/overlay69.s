@@ -1618,7 +1618,7 @@ _0211B56C:
 	str r2, [r0, #0xc]
 	mov r0, #1
 	bx lr
-_0211B584: .word unk_0209A454
+_0211B584: .word gSceneParams
 	arm_func_end FUN_ov69_0211b54c
 
 	arm_func_start FUN_ov69_0211b588

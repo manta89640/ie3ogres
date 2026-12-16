@@ -351,7 +351,7 @@ _0206F580: .word unk_02091300
 _0206F584: .word gAllocator
 _0206F588: .word 0x000004EC
 _0206F58C: .word unk_020A0B00
-_0206F590: .word unk_020A0640
+_0206F590: .word gGameData
 _0206F594: .word unk_02091310
 _0206F598: .word unk_02091328
 _0206F59C: .word unk_0209133C
@@ -424,7 +424,7 @@ _0206F694: .word unk_020A0700
 _0206F698: .word 0x000010BC
 _0206F69C: .word unk_020A0B00
 _0206F6A0: .word unk_020A1140
-_0206F6A4: .word unk_020A0640
+_0206F6A4: .word gGameData
 _0206F6A8: .word unk_020A17BC
 _0206F6AC: .word unk_020AF81C
 _0206F6B0: .word unk_020A1640
@@ -479,7 +479,7 @@ FUN_0206f6b4: ; 0x0206F6B4
 	bl FUN_02074794
 	add sp, sp, #0x18
 	ldmfd sp!, {r4, pc}
-_0206F770: .word unk_020A0640
+_0206F770: .word gGameData
 _0206F774: .word 0x02FFFC3C
 _0206F778: .word unk_020A0B00
 	arm_func_end FUN_0206f6b4
@@ -1357,7 +1357,7 @@ _02070374:
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02070394: .word gUnitMan
-_02070398: .word unk_020A0640
+_02070398: .word gGameData
 	arm_func_end FUN_020701c8
 
 	arm_func_start FUN_0207039c
@@ -2490,7 +2490,7 @@ _02071360:
 	add sp, sp, #0x400
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02071394: .word unk_020A1640
-_02071398: .word unk_020A0640
+_02071398: .word gGameData
 _0207139C: .word 0x00000808
 _020713A0: .word unk_020A06BC
 _020713A4: .word unk_020A9C40
@@ -4025,7 +4025,7 @@ _02072720:
 	movgt r4, #0x63
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-_02072738: .word unk_020A0640
+_02072738: .word gGameData
 	arm_func_end FUN_020726f8
 
 	arm_func_start FUN_0207273c
@@ -4171,7 +4171,7 @@ FUN_020728e8: ; 0x020728E8
 	ldr r0, _020728F4 ; =0x020A0640
 	ldrb r0, [r0, #0x504]
 	bx lr
-_020728F4: .word unk_020A0640
+_020728F4: .word gGameData
 	arm_func_end FUN_020728e8
 
 	arm_func_start FUN_020728f8
@@ -4854,7 +4854,7 @@ FUN_020731b4: ; 0x020731B4
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-_020731CC: .word unk_0209A454
+_020731CC: .word gSceneParams
 	arm_func_end FUN_020731b4
 
 	arm_func_start FUN_020731d0
@@ -4865,7 +4865,7 @@ FUN_020731d0: ; 0x020731D0
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-_020731E8: .word unk_0209A454
+_020731E8: .word gSceneParams
 	arm_func_end FUN_020731d0
 
 	arm_func_start FUN_020731ec
@@ -5015,7 +5015,7 @@ FUN_02073384: ; 0x02073384
 	mov r0, #1
 	str r0, [sp]
 _020733B4:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r10
 	bl FUN_020724c8
@@ -6308,7 +6308,7 @@ FUN_020743a0: ; 0x020743A0
 	str r12, [sp]
 	bl FUN_0207401c
 	ldmfd sp!, {r3, pc}
-_020743C4: .word unk_020A0640
+_020743C4: .word gGameData
 	arm_func_end FUN_020743a0
 
 	arm_func_start FUN_020743c8
@@ -6322,7 +6322,7 @@ FUN_020743c8: ; 0x020743C8
 	str r12, [sp]
 	bl FUN_02073fd0
 	ldmfd sp!, {r3, pc}
-_020743EC: .word unk_020A0640
+_020743EC: .word gGameData
 	arm_func_end FUN_020743c8
 
 	arm_func_start FUN_020743f0
@@ -6336,7 +6336,7 @@ FUN_020743f0: ; 0x020743F0
 	str r12, [sp]
 	bl FUN_0207401c
 	ldmfd sp!, {r3, pc}
-_02074414: .word unk_020A0640
+_02074414: .word gGameData
 	arm_func_end FUN_020743f0
 
 	arm_func_start FUN_02074418
@@ -6350,7 +6350,7 @@ FUN_02074418: ; 0x02074418
 	str r12, [sp]
 	bl FUN_02073fd0
 	ldmfd sp!, {r3, pc}
-_0207443C: .word unk_020A0640
+_0207443C: .word gGameData
 	arm_func_end FUN_02074418
 
 	arm_func_start FUN_02074440

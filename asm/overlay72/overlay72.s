@@ -193,7 +193,7 @@ FUN_ov72_0211a11c: ; 0x0211A11C
 	strb r4, [r0]
 	bl FUN_ov72_02119f00
 	ldmfd sp!, {r4, r5, r6, pc}
-_0211A178: .word unk_0209A454
+_0211A178: .word gSceneParams
 _0211A17C: .word ov72_021230CC
 _0211A180: .word unk_0209A0E0
 	arm_func_end FUN_ov72_0211a11c
@@ -219,7 +219,7 @@ FUN_ov72_0211a184: ; 0x0211A184
 	strb r4, [r0]
 	bl FUN_ov72_02119f00
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211A1D0: .word unk_0209A454
+_0211A1D0: .word gSceneParams
 _0211A1D4: .word unk_0209A0E0
 	arm_func_end FUN_ov72_0211a184
 
@@ -365,8 +365,8 @@ FUN_ov72_0211a2d4: ; 0x0211A2D4
 _0211A3CC: .word unk_020A1640
 _0211A3D0: .word 0x00000808
 _0211A3D4: .word gLogicThink
-_0211A3D8: .word unk_020A0640
-_0211A3DC: .word unk_0209A454
+_0211A3D8: .word gGameData
+_0211A3DC: .word gSceneParams
 _0211A3E0: .word unk_0209A0E0
 	arm_func_end FUN_ov72_0211a2d4
 
@@ -6496,7 +6496,7 @@ _0211FAEC: .word unk_0209A0FC
 _0211FAF0: .word unk_0209A104
 _0211FAF4: .word unk_0209A0D8
 _0211FAF8: .word 0x00000808
-_0211FAFC: .word unk_020A0640
+_0211FAFC: .word gGameData
 _0211FB00: .word gUnitMan
 _0211FB04: .word gBgMenuManager
 	arm_func_end FUN_ov72_0211f7a8
@@ -7533,7 +7533,7 @@ _02120978: .word gBgMenuManager
 _0212097C: .word ov72_0212346C
 _02120980: .word unk_0209A134
 _02120984: .word ov72_021234A4
-_02120988: .word unk_020A0640
+_02120988: .word gGameData
 _0212098C: .word ov72_021234A8
 _02120990: .word ov72_021234DC
 _02120994: .word ov72_02123518
@@ -8609,7 +8609,7 @@ _0212181C: .word unk_020A1640
 _02121820: .word unk_0209A134
 _02121824: .word unk_0209A0FC
 _02121828: .word unk_02099F44
-_0212182C: .word unk_020A0640
+_0212182C: .word gGameData
 _02121830: .word unk_0209A0D8
 _02121834: .word unk_02099E91
 _02121838: .word gAudioPlayer
@@ -8778,7 +8778,7 @@ _02121A68:
 	bl G2x_SetBlendBrightness_
 	ldmfd sp!, {r3, r4, r5, pc}
 _02121A7C: .word unk_0209A104
-_02121A80: .word unk_020A0640
+_02121A80: .word gGameData
 _02121A84: .word 0x04000050
 	arm_func_end FUN_ov72_021219f0
 

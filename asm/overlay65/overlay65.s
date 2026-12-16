@@ -1901,7 +1901,7 @@ _0211B898:
 	str r2, [r0, #0x7c]
 	str r3, [r0, #0xc]
 	bx lr
-_0211B8AC: .word unk_0209A454
+_0211B8AC: .word gSceneParams
 	arm_func_end FUN_ov65_0211b87c
 
 	arm_func_start FUN_ov65_0211b8b0

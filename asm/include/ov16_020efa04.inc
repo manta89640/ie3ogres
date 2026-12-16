@@ -17,7 +17,7 @@
 .public FUN_020731d0
 .public FUN_0204fed8
 .public FUN_0204fbe8
-.public unk_020A0640
+.public gGameData
 .public MI_CpuCopy8
 .public FUN_0206dcdc
 .public FUN_0206dcd4
@@ -43,7 +43,7 @@
 .public unk_0209D7C0
 .public unk_020A1640
 .public unk_0209A118
-.public unk_0209A454
+.public gSceneParams
 .public FUN_0206d6c4
 .public unk_020A0660
 .public unk_020A0672

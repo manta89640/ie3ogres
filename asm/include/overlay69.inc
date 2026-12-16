@@ -70,7 +70,7 @@
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public _ZN10C3DSprFile7releaseEi
 .public DC_FlushRange
-.public unk_0209A454
+.public gSceneParams
 .public FUN_ov16_0210e29c
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public FUN_ov16_0210f20c

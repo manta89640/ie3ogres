@@ -42,5 +42,5 @@
 .public unk_020B5AE0
 .public unk_0208F898
 .public gIsValidSave
-.public unk_020A0640
-.public unk_0209A454
+.public gGameData
+.public gSceneParams

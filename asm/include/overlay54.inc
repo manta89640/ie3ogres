@@ -61,7 +61,7 @@
 .public g3DSpriteCtrl
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
-.public unk_0209A454
+.public gSceneParams
 .public _ZdlPv
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
@@ -82,7 +82,7 @@
 .public FUN_ov16_02110a04
 .public FUN_ov16_02110b04
 .public FUN_ov16_02110b0c
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public STD_CopyLString
 .public STD_GetStringLength
 .public STD_CopyString

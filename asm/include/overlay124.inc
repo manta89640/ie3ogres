@@ -7,7 +7,7 @@
 .public _ZN7Archive10DeallocateEP9SFileData
 .public STD_TSPrintf
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
-.public unk_020A0640
+.public gGameData
 .public FUN_ov16_020f0810
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm

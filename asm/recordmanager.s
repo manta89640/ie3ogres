@@ -1988,7 +1988,7 @@ _02061B30: .word 0x00007F80
 _02061B34: .word unk_02090DB4
 _02061B38: .word unk_020A17F0
 _02061B3C: .word unk_020A11DC
-_02061B40: .word unk_020A0640
+_02061B40: .word gGameData
 	arm_func_end _ZN14CRecordManager10verifySaveEv
 
 	arm_func_start FUN_02061b44
@@ -2787,7 +2787,7 @@ _02062688: .word 0x0000FFC0
 _0206268C: .word unk_020A0700
 _02062690: .word unk_020A0B00
 _02062694: .word unk_020A0C3C
-_02062698: .word unk_020A0640
+_02062698: .word gGameData
 _0206269C: .word unk_020A0C68
 _020626A0: .word unk_020A0DB0
 _020626A4: .word unk_020A0EF8
@@ -2857,7 +2857,7 @@ FUN_020626f4: ; 0x020626F4
 	ldmfd sp!, {r3, r4, r5, pc}
 _02062798: .word 0x0000FFC0
 _0206279C: .word unk_020A1640
-_020627A0: .word unk_020A0640
+_020627A0: .word gGameData
 	arm_func_end FUN_020626f4
 
 	arm_func_start FUN_020627a4
@@ -3389,7 +3389,7 @@ _02062F20: .word 0x01F76394
 _02062F24: .word unk_020A0700
 _02062F28: .word unk_020A0B00
 _02062F2C: .word unk_020A0C3C
-_02062F30: .word unk_020A0640
+_02062F30: .word gGameData
 _02062F34: .word unk_020A0C68
 _02062F38: .word unk_020A0DB0
 _02062F3C: .word unk_020A0EF8

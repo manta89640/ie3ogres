@@ -3224,7 +3224,7 @@ _0211CC18:
 	str r2, [r0, #0xc]
 	mov r0, #1
 	bx lr
-_0211CC30: .word unk_0209A454
+_0211CC30: .word gSceneParams
 	arm_func_end FUN_ov62_0211cbf8
 
 	arm_func_start FUN_ov62_0211cc34
@@ -4659,7 +4659,7 @@ _0211E0CC:
 _0211E0F4:
 	mov r0, #0
 	str r0, [sp, #4]
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211E318 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -7494,7 +7494,7 @@ _0212096C:
 	bl FUN_ov16_020eeb24
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _021209A4: .word gLogicThink
-_021209A8: .word unk_0209A454
+_021209A8: .word gSceneParams
 	arm_func_end FUN_ov62_0212087c
 
 	arm_func_start FUN_ov62_021209ac

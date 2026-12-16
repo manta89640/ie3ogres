@@ -43,7 +43,7 @@
 .public unk_02090DB4
 .public unk_020A17F0
 .public unk_020A11DC
-.public unk_020A0640
+.public gGameData
 .public _ZN9CCardCtrl5writeEmmPv
 .public _ZN9CCardCtrl5readyEv
 .public STD_CopyString

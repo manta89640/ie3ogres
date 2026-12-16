@@ -18,7 +18,7 @@
 .public FUN_0203e26c
 .public unk_020A18A0
 .public gAllocator
-.public unk_020A0640
+.public gGameData
 .public FUN_0203e1d0
 .public FUN_0203e3f0
 .public FUN_0203e52c

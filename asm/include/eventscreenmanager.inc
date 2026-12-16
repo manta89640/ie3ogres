@@ -61,7 +61,7 @@
 .public FUN_0206d6b0
 .public _ZN14CScreenManager14getCurSceneSubEv
 .public gUtilGame
-.public unk_020A0640
+.public gGameData
 .public _ZN19CSceneScriptManager12findFunctionEP18SScriptInstructioniiPl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN10CAllocator8allocateEm

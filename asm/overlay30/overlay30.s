@@ -382,7 +382,7 @@ FUN_ov30_0211a3d8: ; 0x0211A3D8
 	stmfd sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r2, #0
 	ldr r1, _0211A43C ; =0x0209A454
 	mov r3, #1
@@ -404,7 +404,7 @@ FUN_ov30_0211a3d8: ; 0x0211A3D8
 	bl FUN_02044798
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
-_0211A43C: .word unk_0209A454
+_0211A43C: .word gSceneParams
 _0211A440: .word unk_020AF81C
 _0211A444: .word 0x0001000C
 	arm_func_end FUN_ov30_0211a3d8

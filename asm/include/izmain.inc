@@ -6,7 +6,7 @@
 .public _ZN14CRecordManager10verifySaveEv
 .public FUN_ov16_020f069c
 .public FUN_ov16_020efa04
-.public unk_020A0640
+.public gGameData
 .public unk_020A0B00
 .public unk_020A1140
 .public unk_02099E8C
@@ -24,7 +24,7 @@
 .public unk_02099F6E
 .public unk_02099EAC
 .public unk_0209A090
-.public unk_0209A454
+.public gSceneParams
 .public gRecordManager
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _Znwm

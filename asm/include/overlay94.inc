@@ -58,7 +58,7 @@
 .public FUN_0206d6c4
 .public FUN_0206d4fc
 .public unk_020A06BC
-.public unk_020A0640
+.public gGameData
 .public unk_020A1540
 .public MI_CpuCopy8
 .public FUN_0206ed40
@@ -97,7 +97,7 @@
 .public MIi_CpuCopy16
 .public FUN_0204b2f4
 .public FUN_0204b540
-.public unk_0209A454
+.public gSceneParams
 .public unk_02099E98
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _ZN7Archive11TryFinalizeEP9SFileDatai

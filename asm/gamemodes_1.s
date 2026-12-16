@@ -509,6 +509,6 @@ _0202A610: .word unk_0208F898
 _0202A614: .word unk_020B5AE0
 _0202A618: .word gIsValidSave
 _0202A61C: .word 0x02FFFC20
-_0202A620: .word unk_020A0640
-_0202A624: .word unk_0209A454
+_0202A620: .word gGameData
+_0202A624: .word gSceneParams
 	arm_func_end FUN_0202a4d4

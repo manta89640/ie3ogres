@@ -168,7 +168,7 @@ _02124F24:
 	bl FUN_ov125_021250dc
 	add sp, sp, #0x90
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_02124F4C: .word unk_020A0640
+_02124F4C: .word gGameData
 _02124F50: .word ov125_021263E4
 _02124F54: .word ov125_021263F4
 _02124F58: .word ov125_02126404

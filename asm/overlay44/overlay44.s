@@ -133,7 +133,7 @@ _0211A0E8: .word gLogicThink
 _0211A0EC: .word gSprButtonCtrl
 _0211A0F0: .word gSprAnimCtrl
 _0211A0F4: .word gUnitMan
-_0211A0F8: .word unk_0209A454
+_0211A0F8: .word gSceneParams
 	arm_func_end FUN_ov44_02119f00
 
 	arm_func_start FUN_ov44_0211a0fc
@@ -3782,7 +3782,7 @@ _0211D350:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211D378: .word gSprAnimCtrl
-_0211D37C: .word unk_0209A454
+_0211D37C: .word gSceneParams
 	arm_func_end FUN_ov44_0211cf98
 
 	arm_func_start FUN_ov44_0211d380
@@ -3844,7 +3844,7 @@ _0211D42C:
 	mov r1, #1
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r4, r5, r6, pc}
-_0211D44C: .word unk_0209A454
+_0211D44C: .word gSceneParams
 	arm_func_end FUN_ov44_0211d3b4
 
 	arm_func_start FUN_ov44_0211d450
@@ -3890,7 +3890,7 @@ _0211D4DC:
 	mov r0, #8
 	str r0, [r4, #0xc]
 	ldmfd sp!, {r4, pc}
-_0211D4E8: .word unk_0209A454
+_0211D4E8: .word gSceneParams
 	arm_func_end FUN_ov44_0211d450
 
 	arm_func_start FUN_ov44_0211d4ec
@@ -5081,7 +5081,7 @@ _0211E5A4: .word ov44_02121F9C
 _0211E5A8: .word g2DAdventureLogic
 _0211E5AC: .word gLogicThink
 _0211E5B0: .word g2DGChar
-_0211E5B4: .word unk_020A0640
+_0211E5B4: .word gGameData
 	arm_func_end FUN_ov44_0211de00
 
 	arm_func_start FUN_ov44_0211e5b8
@@ -8360,7 +8360,7 @@ _02121404:
 	ldr r3, [r0, #0x8c]
 	cmp r3, #0
 	bne _02121438
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r7
 	mov r2, r11
@@ -8450,7 +8450,7 @@ _02121514:
 	add r6, r8, #1
 	cmp r5, #0
 	bne _02121578
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _021215D8 ; =gLogicThink
 	mov r2, #2

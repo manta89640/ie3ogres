@@ -6,7 +6,7 @@
 .public FUN_ov126_02136e84
 .public gWirelessUtil
 .public gUtilGame
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public MI_CpuFill8
 .public unk_0209A4E0
 .public FUN_ov16_020f0944
@@ -15,7 +15,7 @@
 .public unk_0209A4E6
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public FUN_ov16_020f5450
-.public unk_020A0640
+.public gGameData
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020efa9c
 .public FUN_ov16_020f0bcc

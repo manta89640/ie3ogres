@@ -4594,7 +4594,7 @@ _0211E128:
 	str r2, [r0, #0xc]
 	mov r0, #1
 	bx lr
-_0211E140: .word unk_0209A454
+_0211E140: .word gSceneParams
 	arm_func_end FUN_ov68_0211e108
 
 	arm_func_start FUN_ov68_0211e144

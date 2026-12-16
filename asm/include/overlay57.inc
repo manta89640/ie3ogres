@@ -7,8 +7,8 @@
 .public FUN_ov16_020f2f20
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public DC_FlushRange
-.public unk_0209A454
-.public FUN_ov16_020f081c
+.public gSceneParams
+.public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f066c
 .public FUN_ov16_020f068c
 .public sprintf
@@ -60,7 +60,7 @@
 .public FUN_0206d484
 .public FUN_0206d454
 .public FUN_0206d494
-.public unk_020A0640
+.public gGameData
 .public FUN_0206d6d8
 .public FUN_ov126_0212ac54
 .public _ZN11AudioPlayer10playEffectEi

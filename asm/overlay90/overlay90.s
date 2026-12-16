@@ -82,7 +82,7 @@ _0211A01C: .word gSprAnimCtrl
 _0211A020: .word gUnitMan
 _0211A024: .word gAllocator
 _0211A028: .word gWirelessUtil
-_0211A02C: .word unk_020A0640
+_0211A02C: .word gGameData
 	arm_func_end FUN_ov90_02119f00
 
 	arm_func_start FUN_ov90_0211a030
@@ -565,7 +565,7 @@ _0211A69C:
 	tst r1, r0, lsl r2
 	moveq r0, #0
 	bx lr
-_0211A6B8: .word unk_020A0640
+_0211A6B8: .word gGameData
 _0211A6BC: .word unk_020A160C
 _0211A6C0: .word unk_020A1608
 	arm_func_end FUN_ov90_0211a670
@@ -585,7 +585,7 @@ FUN_ov90_0211a6c4: ; 0x0211A6C4
 	orr r0, r2, r0
 	strb r0, [r3, r1, asr #3]
 	bx lr
-_0211A6F8: .word unk_020A0640
+_0211A6F8: .word gGameData
 _0211A6FC: .word unk_020A160C
 _0211A700: .word unk_020A1608
 	arm_func_end FUN_ov90_0211a6c4
@@ -651,7 +651,7 @@ _0211A794:
 	str r0, [r4, #0x10]
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, pc}
-_0211A7E8: .word unk_020A0640
+_0211A7E8: .word gGameData
 _0211A7EC: .word gAllocator
 _0211A7F0: .word ov90_0211D6FC
 _0211A7F4: .word ov90_0211D724
@@ -750,7 +750,7 @@ _0211A8F8:
 	str r0, [r4, #0x10]
 	add sp, sp, #0xa4
 	ldmfd sp!, {r4, r5, pc}
-_0211A948: .word unk_020A0640
+_0211A948: .word gGameData
 _0211A94C: .word ov90_0211D790
 _0211A950: .word ov90_0211D4A0
 _0211A954: .word ov90_0211D7A4

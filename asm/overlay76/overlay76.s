@@ -59,7 +59,7 @@ FUN_ov76_02119f00: ; 0x02119F00
 	ldr r0, [r4]
 	bl FUN_ov126_021391b8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02119FD8: .word unk_020A0640
+_02119FD8: .word gGameData
 _02119FDC: .word gUtilGame
 	arm_func_end FUN_ov76_02119f00
 
@@ -152,7 +152,7 @@ FUN_ov76_0211a0d0: ; 0x0211A0D0
 	bl FUN_02071894
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A10C: .word gLogicThink
-_0211A110: .word unk_020A0640
+_0211A110: .word gGameData
 	arm_func_end FUN_ov76_0211a0d0
 
 	arm_func_start FUN_ov76_0211a114
@@ -195,7 +195,7 @@ _0211A190:
 	bl FUN_0204eb4c
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A1A0: .word gLogicThink
-_0211A1A4: .word unk_020A0640
+_0211A1A4: .word gGameData
 	arm_func_end FUN_ov76_0211a114
 
 	arm_func_start FUN_ov76_0211a1a8
@@ -329,7 +329,7 @@ _0211A360:
 	bl FUN_ov76_0211a07c
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A370: .word gUtilGame
-_0211A374: .word unk_020A0640
+_0211A374: .word gGameData
 _0211A378: .word gLogicThink
 	arm_func_end FUN_ov76_0211a2b4
 

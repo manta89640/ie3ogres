@@ -680,7 +680,7 @@ _021256A0:
 	bne _021255DC
 	add sp, sp, #0x34
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_021256B4: .word unk_020A0640
+_021256B4: .word gGameData
 _021256B8: .word 0x88888889
 _021256BC: .word 0x0000176F
 _021256C0: .word ov115_0212648C
@@ -862,7 +862,7 @@ _021258DC:
 	bl FUN_0207039c
 	cmp r0, #0
 	beq _021259C8
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	cmp r8, r0
 	mov r0, #3
 	mov r1, #4

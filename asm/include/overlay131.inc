@@ -2,7 +2,7 @@
 .public gConfig
 .public unk_020A0B00
 .public FUN_02074748
-.public unk_020A0640
+.public gGameData
 .public FUN_ov16_020ee034
 .public FUN_ov16_020edeb4
 .public FUN_ov16_020edf7c
@@ -224,7 +224,7 @@
 .public FUN_02055798
 .public FUN_020737f0
 .public unk_020A1740
-.public unk_0209A454
+.public gSceneParams
 .public unk_0209A460
 .public FUN_0206c158
 .public FUN_ov16_020efa04

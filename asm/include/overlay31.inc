@@ -11,7 +11,7 @@
 .public unk_02099F44
 .public unk_0209A134
 .public unk_020A1640
-.public unk_020A0640
+.public gGameData
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN11CLogicThink12FUN_0204ec3cEv

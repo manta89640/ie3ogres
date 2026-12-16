@@ -415,7 +415,7 @@ FUN_ov19_0211a424: ; 0x0211A424
 	strb r5, [r6, #0x1ca]
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A4BC: .word gSprButtonCtrl
-_0211A4C0: .word unk_020A0640
+_0211A4C0: .word gGameData
 	arm_func_end FUN_ov19_0211a424
 
 	arm_func_start FUN_ov19_0211a4c4
@@ -889,7 +889,7 @@ _0211AB2C:
 	mov r1, r5
 	bl _ZN11AudioPlayer15setEffectVolumeEt
 	ldmfd sp!, {r4, r5, r6, pc}
-_0211AB88: .word unk_020A0640
+_0211AB88: .word gGameData
 _0211AB8C: .word unk_020A1140
 _0211AB90: .word gAudioPlayer
 	arm_func_end FUN_ov19_0211ab04
@@ -1034,7 +1034,7 @@ _0211AD3C:
 	bl _ZN14CScreenManager8popSceneE12EngineSelect
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211AD80: .word ov93_021253E0
-_0211AD84: .word unk_020A0640
+_0211AD84: .word gGameData
 	arm_func_end FUN_ov19_0211ac08
 
 	arm_func_start FUN_ov19_0211ad88

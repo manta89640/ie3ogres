@@ -90,7 +90,7 @@ _0211A014:
 	bl FUN_0204eb4c
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211A038: .word gLogicThink
-_0211A03C: .word unk_020A0640
+_0211A03C: .word gGameData
 _0211A040: .word gWirelessUtil
 _0211A044: .word ov1_020E9490
 	arm_func_end FUN_ov75_02119f00
@@ -219,7 +219,7 @@ _0211A218: .word ov1_020EAAF0
 _0211A21C: .word ov1_020EAAEC
 _0211A220: .word ov1_020EAAE8
 _0211A224: .word gLogicThink
-_0211A228: .word unk_020A0640
+_0211A228: .word gGameData
 _0211A22C: .word ov1_020EAAA8
 _0211A230: .word ov1_020EAAF4
 _0211A234: .word ov1_020EAAD4
@@ -269,7 +269,7 @@ _0211A2C0:
 	mov r2, #0x20
 	bl STD_CopyLString
 _0211A2D8:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	bl FUN_ov16_020f09c0
 	cmp r0, #2
 	blt _0211A314
@@ -310,8 +310,8 @@ _0211A344:
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A370: .word unk_020AF81C
-_0211A374: .word unk_020A0640
-_0211A378: .word unk_0209A454
+_0211A374: .word gGameData
+_0211A378: .word gSceneParams
 _0211A37C: .word ov75_0211A4BC
 _0211A380: .word ov75_0211A4D0
 _0211A384: .word unk_0209A494

@@ -24,7 +24,7 @@
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
 .public _ZN12C3DPlaneCtrl6setPosEiss
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_020724c8
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public gLogicThink
@@ -80,7 +80,7 @@
 .public FUN_ov131_0213c4f4
 .public FUN_ov131_0213b778
 .public FUN_ov131_0213c4a0
-.public unk_020A0640
+.public gGameData
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public FUN_ov16_020f543c
@@ -101,7 +101,7 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public FUN_ov16_0210e10c
-.public unk_0209A454
+.public gSceneParams
 .public gDeltaTime
 .public _ZN8Graphics12ClearBGXMainEi10CharFormat
 .public FUN_ov16_0210e9d8

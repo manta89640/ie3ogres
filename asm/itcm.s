@@ -995,7 +995,7 @@ _01FF9324:
 	add sp, sp, #0x28
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _01FF9374: .word unk_0209A2C0
-_01FF9378: .word unk_020A0640
+_01FF9378: .word gGameData
 _01FF937C: .word g3DFieldSprite
 _01FF9380: .word unk_0209A720
 	arm_func_end FUN_01ff8c44
@@ -1228,7 +1228,7 @@ _01FF9690:
 	ldmfd sp!, {r4, r5, r6, pc}
 _01FF96B0: .word unk_020AF81C
 _01FF96B4: .word 0x00001019
-_01FF96B8: .word unk_020A0640
+_01FF96B8: .word gGameData
 _01FF96BC: .word unk_0209C120
 	arm_func_end FUN_01ff95b0
 
@@ -2533,7 +2533,7 @@ _01FFA880:
 	str r7, [r4, #0x4c8]
 	str r7, [r4, #0x4cc]
 	str r7, [r4, #0x4d0]
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r4
 	bl FUN_ov132_0215a0c4
@@ -2731,10 +2731,10 @@ _01FFAC1C: .word ov132_02160314
 _01FFAC20: .word 0x3C4CCCCD
 _01FFAC24: .word 0x45800000
 _01FFAC28: .word ov132_02160324
-_01FFAC2C: .word unk_020A0640
+_01FFAC2C: .word gGameData
 _01FFAC30: .word unk_0209A13C
 _01FFAC34: .word unk_0209A380
-_01FFAC38: .word unk_0209A454
+_01FFAC38: .word gSceneParams
 _01FFAC3C: .word unk_0209A320
 _01FFAC40: .word unk_02099E98
 _01FFAC44: .word unk_0209A2C0
@@ -2860,7 +2860,7 @@ _01FFAD00:
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _01FFAE0C: .word gLogicThink
-_01FFAE10: .word unk_0209A454
+_01FFAE10: .word gSceneParams
 _01FFAE14: .word unk_020A0B00
 _01FFAE18: .word unk_0209BE4C
 _01FFAE1C: .word unk_0209BEFC
@@ -2942,7 +2942,7 @@ _01FFAF20:
 	cmp r7, #0x20
 	blt _01FFAED4
 _01FFAF28:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r4
 	mov r2, #1
@@ -3072,7 +3072,7 @@ _01FFB0F8:
 	cmp r7, #0x20
 	blt _01FFAFE8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_01FFB104: .word unk_020A0640
+_01FFB104: .word gGameData
 _01FFB108: .word gLogicThink
 _01FFB10C: .word unk_0209A11C
 _01FFB110: .word unk_020A108A

@@ -367,7 +367,7 @@ _0211A38C:
 	cmp r0, #0
 	bne _0211A378
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211A39C: .word unk_020A0640
+_0211A39C: .word gGameData
 _0211A3A0: .word ov36_0211AB64
 _0211A3A4: .word ov36_0211ABA4
 	arm_func_end FUN_ov36_0211a30c
@@ -868,7 +868,7 @@ _0211AA48:
 	ldmfd sp!, {r4, pc}
 _0211AA74: .word gBgMenuManager
 _0211AA78: .word unk_0209A070
-_0211AA7C: .word unk_020A0640
+_0211AA7C: .word gGameData
 _0211AA80: .word ov36_0211AD90
 _0211AA84: .word ov36_0211ADF8
 _0211AA88: .word ov36_0211AE48

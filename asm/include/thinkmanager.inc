@@ -3,7 +3,7 @@
 .public FUN_ov132_02145838
 .public FUN_ov132_02145a44
 .public FUN_ov132_02144f4c
-.public unk_020A0640
+.public gGameData
 .public unk_020A0648
 .public unk_0209A2C0
 .public gUtilGame

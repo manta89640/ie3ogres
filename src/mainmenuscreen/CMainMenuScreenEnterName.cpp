@@ -3,7 +3,6 @@
 #include "init/arm9_init.hpp"
 
 /* TODO: Create header */ extern "C" u16 gKeysRepeated;
-/* TODO: Create header */ extern "C" int FUN_ov16_020f081c(void);
 /* TODO: Create header */ extern "C" void FUN_ov16_020f2f20(SCanvas *);
 /* TODO: Create header */ extern "C" void FUN_ov16_020f2f7c(SCanvas *, int);
 /* TODO: Create header */ extern "C" void FUN_ov16_020f2fa8(SCanvas *, int, int);
@@ -144,12 +143,12 @@ void CMainMenuScreenEnterName::confirmEntry(void)
 
     bool hasNgWord = false;
 
-    switch (unk_0209A454.unk4) {
+    switch (gSceneParams.entryMode) {
     case 0:
     case 2:
     case 3:
         hasNgWord = CMainMenuScreenEnterName::containsNgWord(
-            unk_0209A454.entry,
+            gSceneParams.entry,
             static_cast<u16 *>(this->files[FILE_FCODECK].data),
             this->files[FILE_FCODECK].size,
             this->ngWordLines,
@@ -158,14 +157,14 @@ void CMainMenuScreenEnterName::confirmEntry(void)
         break;
     }
 
-    switch (unk_0209A454.unk4) {
+    switch (gSceneParams.entryMode) {
     case 5:
     {
         char unused[17] = {0};
         SRecordHeader recordHeader;
         gRecordManager.getRecordHeader(&recordHeader);
 
-        unitNo = this->phonePassword.decode(recordHeader.username, unk_0209A454.entry);
+        unitNo = this->phonePassword.decode(recordHeader.username, gSceneParams.entry);
         
         if (CMainMenuScreenEnterName::isPasswordUnit(unitNo)) {
             unk_020A9C40.FUN_02045b40(unitNo, 5);
@@ -182,14 +181,14 @@ void CMainMenuScreenEnterName::confirmEntry(void)
     }
     case 6:
         correct = false;
-        if (STD_CompareString("‚ä‚¤‚«‚ª‚ ‚ê‚Î", unk_0209A454.entry) == 0) {
+        if (STD_CompareString("‚ä‚¤‚«‚ª‚ ‚ê‚Î", gSceneParams.entry) == 0) {
             correct = true;
         }
         if (correct) {
             this->setFlashButton(1);
             gAudioPlayer.playEffect(6);
             this->nextMode = MODE_CORRECT_PASSWORD;
-            unk_020A0640.saveGameData.movieLinkDownloadFlag |= 2;
+            gGameData.saveGameData.movieLinkDownloadFlag |= 2;
         } else {
             this->setFlashButton(1);
             gAudioPlayer.playEffect(AudioPlayer::SE_SELECT_FAIL);
@@ -215,13 +214,13 @@ void CMainMenuScreenEnterName::exitScreen(int param1)
 {
     this->state = 5;
 
-    if ((unk_0209A454.unk4 == 6) && (unk_020A0640.saveGameData.movieLinkDownloadFlag & 2)) {
+    if ((gSceneParams.entryMode == 6) && (gGameData.saveGameData.movieLinkDownloadFlag & 2)) {
         Graphics::FadeScreensBlack(6);
     } else {
         this->fadeBlack();
     }
 
-    if (unk_0209A454.unk4 == 5) {
+    if (gSceneParams.entryMode == 5) {
         if (param1) {
             this->manager->setNextScene(ENGINE_MAIN, SCENE_TITLE_PHONE);
         } else {
@@ -235,11 +234,11 @@ void CMainMenuScreenEnterName::exitScreen(int param1)
 
 void CMainMenuScreenEnterName::cancelEntry(void)
 {
-    if (!unk_0209A454.unk1F) {
-        STD_CopyString(unk_0209A454.entry, this->prevEntry);
+    if (!gSceneParams.clearOnCancel) {
+        STD_CopyString(gSceneParams.entry, this->prevEntry);
     } else {
-        unk_0209A454.entryLen = 0;
-        unk_0209A454.entry[0] = '\0';
+        gSceneParams.entryLen = 0;
+        gSceneParams.entry[0] = '\0';
     }
 
     this->setFlashButton(2);
@@ -280,7 +279,7 @@ void CMainMenuScreenEnterName::setKey(int x, u32 y, SKey *key)
 
 void CMainMenuScreenEnterName::typeCharacter(void)
 {
-    if (strlen(unk_0209A454.entry) >= ENTER_NAME_MAX) {
+    if (strlen(gSceneParams.entry) >= ENTER_NAME_MAX) {
         if ((this->keyActive.chara != KEYCODE_HANDAKU) && 
             (this->keyActive.chara != KEYCODE_DAKUTEN) && 
             (this->keyActive.chara != KEYCODE_DELETE) && 
@@ -309,13 +308,13 @@ void CMainMenuScreenEnterName::typeCharacter(void)
         break;
     case KEYCODE_HANDAKU: // Add Handakuten Mark
     {
-        if (unk_0209A454.entryLen < 2) {
+        if (gSceneParams.entryLen < 2) {
             break;
         }
 
         int i;
         bool addedMark = false;
-        u16 last_chara = ((u8)unk_0209A454.entry[unk_0209A454.entryLen - 2] | (unk_0209A454.entry[unk_0209A454.entryLen - 1] << 8));
+        u16 last_chara = ((u8)gSceneParams.entry[gSceneParams.entryLen - 2] | (gSceneParams.entry[gSceneParams.entryLen - 1] << 8));
 
         u8 *daku = static_cast<u8 *>(this->files[FILE_HANDAKU].data);
         if (!daku) {
@@ -333,8 +332,8 @@ void CMainMenuScreenEnterName::typeCharacter(void)
                     daku += 2;
                 }
                 u16 marked = read_u16(daku);
-                unk_0209A454.entry[unk_0209A454.entryLen - 2] = (char)(marked);
-                unk_0209A454.entry[unk_0209A454.entryLen - 1] = (char)(marked >> 8);
+                gSceneParams.entry[gSceneParams.entryLen - 2] = (char)(marked);
+                gSceneParams.entry[gSceneParams.entryLen - 1] = (char)(marked >> 8);
 
                 this->drawText();
 
@@ -344,20 +343,20 @@ void CMainMenuScreenEnterName::typeCharacter(void)
             i++;
             daku += 2;
         }
-        if ((strlen(unk_0209A454.entry) >= ENTER_NAME_MAX) && (!addedMark)) {
+        if ((strlen(gSceneParams.entry) >= ENTER_NAME_MAX) && (!addedMark)) {
             gAudioPlayer.playEffect(AudioPlayer::SE_SELECT_FAIL);
         }
         break;
     }
     case KEYCODE_DAKUTEN: // Add Dakuten Mark
     {
-        if (unk_0209A454.entryLen < 2) {
+        if (gSceneParams.entryLen < 2) {
             break;
         }
 
         int i;
         bool addedMark = false;
-        u16 last_chara = ((u8)unk_0209A454.entry[unk_0209A454.entryLen - 2] | (unk_0209A454.entry[unk_0209A454.entryLen - 1] << 8));
+        u16 last_chara = ((u8)gSceneParams.entry[gSceneParams.entryLen - 2] | (gSceneParams.entry[gSceneParams.entryLen - 1] << 8));
 
         u8 *daku = static_cast<u8 *>(this->files[FILE_DAKUTEN].data);
         if (!daku) {
@@ -375,8 +374,8 @@ void CMainMenuScreenEnterName::typeCharacter(void)
                     daku += 2;
                 }
                 u16 marked = read_u16(daku);
-                unk_0209A454.entry[unk_0209A454.entryLen - 2] = (char)(marked);
-                unk_0209A454.entry[unk_0209A454.entryLen - 1] = (char)(marked >> 8);
+                gSceneParams.entry[gSceneParams.entryLen - 2] = (char)(marked);
+                gSceneParams.entry[gSceneParams.entryLen - 1] = (char)(marked >> 8);
 
                 this->drawText();
 
@@ -386,31 +385,31 @@ void CMainMenuScreenEnterName::typeCharacter(void)
             i++;
             daku += 2;
         }
-        if ((strlen(unk_0209A454.entry) >= ENTER_NAME_MAX) && (!addedMark)) {
+        if ((strlen(gSceneParams.entry) >= ENTER_NAME_MAX) && (!addedMark)) {
             gAudioPlayer.playEffect(AudioPlayer::SE_SELECT_FAIL);
         }
         break;
     }
     case KEYCODE_DELETE: // Delete Character
-        if (unk_0209A454.entryLen > 0) {
+        if (gSceneParams.entryLen > 0) {
             gAudioPlayer.playEffect(AudioPlayer::SE_DENY);
-            unk_0209A454.entryLen -= 2; 
-            unk_0209A454.entry[unk_0209A454.entryLen] = '\0';
+            gSceneParams.entryLen -= 2; 
+            gSceneParams.entry[gSceneParams.entryLen] = '\0';
             this->drawText();
         }
         break;
     default:
-        if (unk_0209A454.entryLen < ENTER_NAME_MAX) {
+        if (gSceneParams.entryLen < ENTER_NAME_MAX) {
             gAudioPlayer.playEffect(AudioPlayer::SE_SELECT);
-            unk_0209A454.entry[unk_0209A454.entryLen++] = this->keyActive.chara;
-            unk_0209A454.entry[unk_0209A454.entryLen++] = this->keyActive.chara >> 8;
-            unk_0209A454.entry[unk_0209A454.entryLen] = '\0';
+            gSceneParams.entry[gSceneParams.entryLen++] = this->keyActive.chara;
+            gSceneParams.entry[gSceneParams.entryLen++] = this->keyActive.chara >> 8;
+            gSceneParams.entry[gSceneParams.entryLen] = '\0';
             this->drawText();
         }
         break;
     }
 
-    if (strlen(unk_0209A454.entry) >= ENTER_NAME_MAX) {
+    if (strlen(gSceneParams.entry) >= ENTER_NAME_MAX) {
         // Automatically move selection to confirm?
         if ((this->keyActive.chara != KEYCODE_DAKUTEN) &&
             (this->keyActive.chara != KEYCODE_HANDAKU) &&
@@ -445,7 +444,7 @@ void CMainMenuScreenEnterName::updateKeys(u16 pressed, u16 held)
                     c = this->getChara(x, y);
                 } while (c == KEYCODE_EMPTY);
                 if (c == 0) {
-                    if ((x < 11) || (unk_0209A454.unk4 == 2)) {
+                    if ((x < 11) || (gSceneParams.entryMode == 2)) {
                         this->keyActive.type = KEY_TYPE_CONFIRM;
                     } else {
                         this->keyActive.type = KEY_TYPE_CANCEL;
@@ -473,7 +472,7 @@ void CMainMenuScreenEnterName::updateKeys(u16 pressed, u16 held)
                 c = this->getChara(x, y);
             } while (c == KEYCODE_EMPTY);
             if ((c == 0) && (this->keyActive.type == 1)) {
-                if ((x < 11) || (unk_0209A454.unk4 == 2)) {
+                if ((x < 11) || (gSceneParams.entryMode == 2)) {
                     this->keyActive.type = KEY_TYPE_CONFIRM;
                 } else {
                     this->keyActive.type = KEY_TYPE_CANCEL;
@@ -492,7 +491,7 @@ void CMainMenuScreenEnterName::updateKeys(u16 pressed, u16 held)
                 gAudioPlayer.playEffect(AudioPlayer::SE_CURSOR);
                 this->setKey(x, y, &this->keyActive);
             } else if (this->keyActive.type == 3) {
-                if (unk_0209A454.unk4 != 2) {
+                if (gSceneParams.entryMode != 2) {
                     gAudioPlayer.playEffect(AudioPlayer::SE_CURSOR);
                     this->keyActive.type = KEY_TYPE_CANCEL;
                 }
@@ -510,7 +509,7 @@ void CMainMenuScreenEnterName::updateKeys(u16 pressed, u16 held)
                 gAudioPlayer.playEffect(AudioPlayer::SE_CURSOR);
                 this->setKey(x, y, &this->keyActive);
             } else if (this->keyActive.type == 3) {
-                if (unk_0209A454.unk4 != 2) {
+                if (gSceneParams.entryMode != 2) {
                     gAudioPlayer.playEffect(AudioPlayer::SE_CURSOR);
                     this->keyActive.type = KEY_TYPE_CANCEL;
                 }
@@ -524,9 +523,9 @@ void CMainMenuScreenEnterName::updateKeys(u16 pressed, u16 held)
                 this->typeCharacter();
                 break;
             case 3:
-                if (STD_GetStringLength(unk_0209A454.entry) <= 0) {
+                if (STD_GetStringLength(gSceneParams.entry) <= 0) {
                     gAudioPlayer.playEffect(AudioPlayer::SE_SELECT_FAIL);
-                } else if ((unk_0209A454.entryLen > 0) || (unk_0209A454.unk1E != 0)) {
+                } else if ((gSceneParams.entryLen > 0) || (gSceneParams.acceptPreset != 0)) {
                     this->confirmEntry();
                 }
                 break;
@@ -603,7 +602,7 @@ void CMainMenuScreenEnterName::drawText(void)
         MI_CpuClearFast(this->nameChars, 0x540);
 
         gFont12Manager->setSpacing(2, 1);
-        switch (unk_0209A454.unk4) {
+        switch (gSceneParams.entryMode) {
         case 4:
         case 5:
         case 6:
@@ -616,7 +615,7 @@ void CMainMenuScreenEnterName::drawText(void)
         gFont12Manager->drawTextTile4bpp(
             indentation,
             6,
-            unk_0209A454.entry,
+            gSceneParams.entry,
             3,
             CFontManager::ALIGNEMENT_LEFT,
             this->nameChars,
@@ -725,9 +724,9 @@ void CMainMenuScreenEnterName::onTouchRelease(void)
                 }
                 break;
             case 3:
-                if (STD_GetStringLength(unk_0209A454.entry) <= 0) {
+                if (STD_GetStringLength(gSceneParams.entry) <= 0) {
                     gAudioPlayer.playEffect(AudioPlayer::SE_SELECT_FAIL);
-                } else if ((unk_0209A454.entryLen > 0) || (unk_0209A454.unk1E != 0)) {
+                } else if ((gSceneParams.entryLen > 0) || (gSceneParams.acceptPreset != 0)) {
                     this->confirmEntry();
                 }
                 break;
@@ -829,7 +828,7 @@ void CMainMenuScreenEnterName::requestFiles(void)
 
     Archive::RequestNewRead("/data_iz/pic2d/menu/MMName.SPF_", &this->files[FILE_ARCHIVE]);
     
-    switch (unk_0209A454.unk4) {
+    switch (gSceneParams.entryMode) {
     case 1:
         Archive::RequestNewRead("/data_iz/pic2d/menu/scdn_bg00.pac_", &this->files[FILE_XXDN_BG]);
         break;
@@ -872,7 +871,7 @@ void CMainMenuScreenEnterName::readFiles(void)
 
     MI_CpuClearFast(filename, sizeof(filename));
 
-    switch (unk_0209A454.unk4) {
+    switch (gSceneParams.entryMode) {
     case 4:
     case 5:
     case 6:
@@ -1055,7 +1054,7 @@ void CMainMenuScreenEnterName::loadGraphics(void)
     }
 
     int idx;
-    if ((unk_0209A454.unk4 == 2) || (unk_0209A454.unk4 == 3)) {
+    if ((gSceneParams.entryMode == 2) || (gSceneParams.entryMode == 3)) {
         idx = FILE_BG06;
     } else {
         idx = FILE_BG03;
@@ -1279,7 +1278,7 @@ void CMainMenuScreenEnterName::setupMenu(void)
     SBgMenuElementInit init;
     
     bool singleButton;
-    if (unk_0209A454.unk4 == 2) {
+    if (gSceneParams.entryMode == 2) {
         singleButton = true;
     } else {
         singleButton = false;
@@ -1398,7 +1397,7 @@ void CMainMenuScreenEnterName::setupMenu(void)
             gBgMenuManager.addDynamic(ENGINE_MAIN, 1, 13, 0, &init, 0, 0, 0);
         }
 
-        if ((singleButton) || (unk_0209A454.unk4 == 3)) {
+        if ((singleButton) || (gSceneParams.entryMode == 3)) {
             void *bg06 = this->files[FILE_BG06].data;
             if (bg06) {
                 char *screen = static_cast<char *>(PAC_PSC_GetScreenPtr(bg06));
@@ -1474,7 +1473,7 @@ void CMainMenuScreenEnterName::setupMenu(void)
 
         if (this->screen) {
             int x;
-            switch (unk_0209A454.unk4) {
+            switch (gSceneParams.entryMode) {
             case 4:
             case 5:
             case 6:
@@ -1568,7 +1567,7 @@ void CMainMenuScreenEnterName::init(void)
     this->keyCur.y = 0;
     this->keyCur.chara = 0;
 
-    if ((unk_0209A454.unk4 == 2) || (unk_0209A454.unk4 == 3)) {
+    if ((gSceneParams.entryMode == 2) || (gSceneParams.entryMode == 3)) {
         this->keyboardLayout = 2;
     } else {
         this->keyboardLayout = 0;
@@ -1579,7 +1578,7 @@ void CMainMenuScreenEnterName::init(void)
     this->nameDirty = false;
     this->nameCharOffset = 0;
 
-    STD_CopyString(this->prevEntry, unk_0209A454.entry);
+    STD_CopyString(this->prevEntry, gSceneParams.entry);
 
     this->nameChars = static_cast<u8 *>(gAllocator.allocate(0x540));
     this->screen = static_cast<u16 *>(gAllocator.allocate(0x54));
@@ -1591,9 +1590,9 @@ void CMainMenuScreenEnterName::init(void)
 
     this->phonePassword.readFile(123456);
     
-    if (unk_0209A454.unk4 == 3) {
-        STD_CopyString(unk_0209A454.entry, gLogicThink.getTeamInfo(FUN_ov16_020f081c())->tir.nameWC);
-        unk_0209A454.entryLen = strlen(unk_0209A454.entry);
+    if (gSceneParams.entryMode == 3) {
+        STD_CopyString(gSceneParams.entry, gLogicThink.getTeamInfo(GetUserTeamIdx())->tir.nameWC);
+        gSceneParams.entryLen = strlen(gSceneParams.entry);
     }
 
     gBgMenuManager.init(ENGINE_MAIN);

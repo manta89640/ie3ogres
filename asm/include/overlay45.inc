@@ -70,7 +70,7 @@
 .public gKeysRepeated
 .public gSprAnimCtrl
 .public unk_020A1640
-.public unk_0209A454
+.public gSceneParams
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210e980
@@ -135,7 +135,7 @@
 .public FUN_0206d64c
 .public FUN_0206d6b0
 .public FUN_0206cbf8
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public MI_CpuCopy8
 .public FUN_0206ed40
 .public _ZN11AudioPlayer10stopEffectEim

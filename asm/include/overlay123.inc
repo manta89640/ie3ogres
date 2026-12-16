@@ -22,7 +22,7 @@
 .public _ZN8Graphics14LoadBGXCharSubEiPvm
 .public MIi_CpuCopyFast
 .public G2S_GetBG1CharPtr
-.public unk_020A0640
+.public gGameData
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
 .public FUN_ov1_020dbccc

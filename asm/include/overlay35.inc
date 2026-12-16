@@ -1,6 +1,6 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public FUN_020466c0
 .public gWirelessUtil
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
@@ -61,7 +61,7 @@
 .public FUN_02046508
 .public FUN_02046dd0
 .public _ZN14CBgMenuManager11resetBoundsE12EngineSelect
-.public unk_020A0640
+.public gGameData
 .public FUN_ov131_02140eb4
 .public FUN_02045b74
 .public unk_0209B13C

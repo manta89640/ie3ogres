@@ -1,6 +1,6 @@
 .public _ZN14CScreenManager13fadeMainBlackEv
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public FUN_02046370
 .public unk_020A9C40
 .public FUN_020466c0
@@ -59,7 +59,7 @@
 .public _ZN7Archive5CloseEP9SFileDatai
 .public FUN_020465fc
 .public FUN_ov16_020f2fe4
-.public unk_020A0640
+.public gGameData
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN18CBgMenuRadioButton5resetEv
 .public _ZN14CBgMenuManager6showIDE12EngineSelecti

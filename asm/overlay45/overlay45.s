@@ -1845,7 +1845,7 @@ _0211B82C: .word gSprAnimCtrl
 _0211B830: .word gSprButtonCtrl
 _0211B834: .word gAudioPlayer
 _0211B838: .word unk_020A1640
-_0211B83C: .word unk_0209A454
+_0211B83C: .word gSceneParams
 _0211B840: .word unk_020A9C40
 _0211B844: .word 0x00000162
 	arm_func_end FUN_ov45_0211b618
@@ -2016,7 +2016,7 @@ FUN_ov45_0211b918: ; 0x0211B918
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211BAAC: .word gSprButtonCtrl
 _0211BAB0: .word gSprAnimCtrl
-_0211BAB4: .word unk_0209A454
+_0211BAB4: .word gSceneParams
 _0211BAB8: .word g3DPlaneCtrl
 _0211BABC: .word unk_020A9C40
 _0211BAC0: .word 0x0000015E
@@ -4495,7 +4495,7 @@ _0211DB0C:
 	bl _ZN12C3DPlaneCtrl7acquireEv
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, pc}
-_0211DC8C: .word unk_0209A454
+_0211DC8C: .word gSceneParams
 _0211DC90: .word 0x000006C4
 _0211DC94: .word ov45_02120B8C
 _0211DC98: .word gSprButtonCtrl
@@ -6171,7 +6171,7 @@ _0211F3BC:
 	mov r2, #0x300
 	str r4, [r5, #0x24]
 	bl MI_CpuFill8
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, #1
 	str r0, [sp]
@@ -6350,7 +6350,7 @@ FUN_ov45_0211f634: ; 0x0211F634
 	mov r10, r0
 	str r11, [sp, #8]
 	mov r5, r11
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r6, #1
 	mov r1, r0
 	ldr r0, _0211F860 ; =gLogicThink
@@ -6498,7 +6498,7 @@ FUN_ov45_0211f868: ; 0x0211F868
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x38
 	mov r10, r0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r3, #1
 	str r3, [sp]

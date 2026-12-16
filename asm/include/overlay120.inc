@@ -9,7 +9,7 @@
 .public FUN_ov1_020dbefc
 .public MIi_CpuClearFast
 .public DC_FlushRange
-.public unk_020A0640
+.public gGameData
 .public gLogicThink
 .public gSubScreen1
 .public gSubScreen0

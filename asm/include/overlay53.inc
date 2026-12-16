@@ -43,7 +43,7 @@
 .public g3DSpriteCtrl
 .public g2DGChar
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f078c
 .public FUN_0206fb74
 .public _Z7GetUniti
@@ -111,7 +111,7 @@
 .public FUN_ov0_020be3f8
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public FUN_ov16_0210e674
 .public FUN_ov16_0210eab4
 .public FUN_ov16_0210eb3c
@@ -126,7 +126,7 @@
 .public FUN_02057020
 .public FUN_0204d354
 .public FUN_0204d3c0
-.public unk_020A0640
+.public gGameData
 .public _ZN12C3DPlaneCtrl8setAlphaEiih
 .public FUN_0204d2a4
 .public FUN_0204dea4

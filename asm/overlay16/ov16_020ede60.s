@@ -80,7 +80,7 @@ _020EDF3C:
 _020EDF40:
 	cmp r8, #0x64
 	blt _020EDF00
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, [sp]
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -101,7 +101,7 @@ FUN_ov16_020edf7c: ; 0x020EDF7C
 	ldr r0, _020EDF88 ; =0x020A0640
 	ldr r0, [r0, #0x4d4]
 	bx lr
-_020EDF88: .word unk_020A0640
+_020EDF88: .word gGameData
 	arm_func_end FUN_ov16_020edf7c
 
 	arm_func_start FUN_ov16_020edf8c
@@ -112,7 +112,7 @@ FUN_ov16_020edf8c: ; 0x020EDF8C
 	ldr r12, _020EDFAC ; =FUN_02074538
 	add r1, r2, r1
 	bx r12
-_020EDFA4: .word unk_020A0640
+_020EDFA4: .word gGameData
 _020EDFA8: .word unk_020A0B00
 _020EDFAC: .word FUN_02074538
 	arm_func_end FUN_ov16_020edf8c
@@ -122,7 +122,7 @@ FUN_ov16_020edfb0: ; 0x020EDFB0
 	ldr r0, _020EDFBC ; =0x020A0640
 	ldrb r0, [r0, #0x566]
 	bx lr
-_020EDFBC: .word unk_020A0640
+_020EDFBC: .word gGameData
 	arm_func_end FUN_ov16_020edfb0
 
 	arm_func_start FUN_ov16_020edfc0
@@ -130,7 +130,7 @@ FUN_ov16_020edfc0: ; 0x020EDFC0
 	ldr r0, _020EDFCC ; =0x020A0640
 	ldr r0, [r0, #0x4d8]
 	bx lr
-_020EDFCC: .word unk_020A0640
+_020EDFCC: .word gGameData
 	arm_func_end FUN_ov16_020edfc0
 
 	arm_func_start FUN_ov16_020edfd0
@@ -150,7 +150,7 @@ FUN_ov16_020edfe4: ; 0x020EDFE4
 	ldr r12, _020EE004 ; =FUN_020744f0
 	add r1, r2, r1
 	bx r12
-_020EDFFC: .word unk_020A0640
+_020EDFFC: .word gGameData
 _020EE000: .word unk_020A0B00
 _020EE004: .word FUN_020744f0
 	arm_func_end FUN_ov16_020edfe4

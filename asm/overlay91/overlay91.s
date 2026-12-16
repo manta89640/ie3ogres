@@ -677,7 +677,7 @@ _0211A828: .word ov91_0211CAE4
 FUN_ov91_0211a82c: ; 0x0211A82C
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r6, #1
 	cmp r0, #0
 	movne r6, #0
@@ -3002,7 +3002,7 @@ FUN_ov91_0211c770: ; 0x0211C770
 _0211C85C: .word gSprButtonCtrl
 _0211C860: .word gSprAnimCtrl
 _0211C864: .word gLogicThink
-_0211C868: .word unk_0209A454
+_0211C868: .word gSceneParams
 _0211C86C: .word g3DPlaneCtrl
 _0211C870: .word gBgMenuManager
 	arm_func_end FUN_ov91_0211c770

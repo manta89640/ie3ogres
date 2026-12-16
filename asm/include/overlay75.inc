@@ -6,7 +6,7 @@
 .public FUN_ov16_020f068c
 .public FUN_0204eb4c
 .public gLogicThink
-.public unk_020A0640
+.public gGameData
 .public gWirelessUtil
 .public ov1_020E9490
 .public _ZN9C3DDevice14setEdgeMarkingEi
@@ -37,10 +37,10 @@
 .public unk_020AF81C
 .public FUN_02044600
 .public STD_CopyLString
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public FUN_ov16_020f083c
-.public unk_0209A454
+.public gSceneParams
 .public unk_0209A494
 .public unk_0209A4B4
 .public _ZdlPv

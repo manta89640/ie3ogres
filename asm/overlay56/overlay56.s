@@ -171,7 +171,7 @@ _0211A128:
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A170: .word gSprButtonCtrl
 _0211A174: .word gSprAnimCtrl
-_0211A178: .word unk_0209A454
+_0211A178: .word gSceneParams
 _0211A17C: .word g3DDevice
 _0211A180: .word g3DPlaneCtrl
 	arm_func_end FUN_ov56_0211a050
@@ -413,8 +413,8 @@ _0211A474:
 	add r1, r4, #0x88
 	bl FUN_ov56_0211a4b8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_0211A4A8: .word unk_0209A454
-_0211A4AC: .word unk_020A0640
+_0211A4A8: .word gSceneParams
+_0211A4AC: .word gGameData
 _0211A4B0: .word gLogicThink
 _0211A4B4: .word unk_02099E98
 	arm_func_end FUN_ov56_0211a2e4
@@ -527,7 +527,7 @@ _0211A608:
 	bl MI_CpuCopy8
 	add sp, sp, #0x50
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0211A644: .word unk_0209A454
+_0211A644: .word gSceneParams
 _0211A648: .word gLogicThink
 	arm_func_end FUN_ov56_0211a4b8
 
@@ -569,7 +569,7 @@ _0211A698:
 _0211A6CC: .word gAllocator
 _0211A6D0: .word ov56_0212139C
 _0211A6D4: .word gLogicThink
-_0211A6D8: .word unk_0209A454
+_0211A6D8: .word gSceneParams
 	arm_func_end FUN_ov56_0211a64c
 
 	arm_func_start FUN_ov56_0211a6dc
@@ -948,7 +948,7 @@ _0211AC40:
 	add sp, sp, #0x18
 	add sp, sp, #0x800
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211AC54: .word unk_0209A454
+_0211AC54: .word gSceneParams
 _0211AC58: .word gLogicThink
 	arm_func_end FUN_ov56_0211a714
 
@@ -975,7 +975,7 @@ _0211AC98:
 	mov r1, #0
 	strh r1, [r0, #0x2c]
 	bx lr
-_0211ACA8: .word unk_0209A454
+_0211ACA8: .word gSceneParams
 	arm_func_end FUN_ov56_0211ac5c
 
 	arm_func_start FUN_ov56_0211acac
@@ -1474,7 +1474,7 @@ _0211B370:
 	mov r1, #1
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211B390: .word unk_0209A454
+_0211B390: .word gSceneParams
 	arm_func_end FUN_ov56_0211b2e8
 
 	arm_func_start FUN_ov56_0211b394
@@ -1492,7 +1492,7 @@ _0211B3B0:
 	str r2, [r0, #0x80]
 	str r3, [r0, #0xc]
 	bx lr
-_0211B3C4: .word unk_0209A454
+_0211B3C4: .word gSceneParams
 	arm_func_end FUN_ov56_0211b394
 
 	arm_func_start FUN_ov56_0211b3c8
@@ -3382,7 +3382,7 @@ _0211CDB0:
 	bl FUN_ov56_0211b970
 	add sp, sp, #0x38
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_0211CE78: .word unk_0209A454
+_0211CE78: .word gSceneParams
 _0211CE7C: .word gLogicThink
 	arm_func_end FUN_ov56_0211cd24
 
@@ -3649,7 +3649,7 @@ _0211D198:
 	bl FUN_ov56_0211b970
 	add sp, sp, #0x38
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_0211D25C: .word unk_0209A454
+_0211D25C: .word gSceneParams
 _0211D260: .word gLogicThink
 	arm_func_end FUN_ov56_0211d104
 
@@ -4300,7 +4300,7 @@ _0211DBB8:
 	bl FUN_ov56_0211c15c
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211DBC8: .word unk_0209A454
+_0211DBC8: .word gSceneParams
 _0211DBCC: .word gLogicThink
 _0211DBD0: .word g3DPlaneCtrl
 _0211DBD4: .word 0x66666667
@@ -4394,7 +4394,7 @@ _0211DCD0:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211DD08: .word gLogicThink
-_0211DD0C: .word unk_020A0640
+_0211DD0C: .word gGameData
 	arm_func_end FUN_ov56_0211dc58
 
 	arm_func_start FUN_ov56_0211dd10
@@ -4457,7 +4457,7 @@ _0211DDA4:
 	bl FUN_0204e79c
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0211DDF4: .word unk_0209A454
+_0211DDF4: .word gSceneParams
 _0211DDF8: .word gLogicThink
 	arm_func_end FUN_ov56_0211dd10
 
@@ -4532,7 +4532,7 @@ _0211DEA8:
 	bl _ZN11AudioPlayer10playEffectEi
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, pc}
-_0211DEF8: .word unk_0209A454
+_0211DEF8: .word gSceneParams
 _0211DEFC: .word gLogicThink
 _0211DF00: .word gAudioPlayer
 	arm_func_end FUN_ov56_0211ddfc
@@ -4993,13 +4993,13 @@ _0211E538:
 	bl FUN_ov16_0210fba4
 	add sp, sp, #0x5c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211E5B0: .word unk_0209A454
+_0211E5B0: .word gSceneParams
 _0211E5B4: .word gLogicThink
 _0211E5B8: .word g3DPlaneCtrl
 _0211E5BC: .word 0x000001AE
 _0211E5C0: .word ov56_02120FF8
 _0211E5C4: .word 0x000001AB
-_0211E5C8: .word unk_020A0640
+_0211E5C8: .word gGameData
 _0211E5CC: .word 0x000001AD
 _0211E5D0: .word 0x00000262
 _0211E5D4: .word gSprButtonCtrl
@@ -5397,7 +5397,7 @@ _0211EB4C:
 	bl _ZN12C3DPlaneCtrl6setPosEiiss
 	add sp, sp, #0x34
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211EB80: .word unk_0209A454
+_0211EB80: .word gSceneParams
 _0211EB84: .word gLogicThink
 _0211EB88: .word g3DPlaneCtrl
 	arm_func_end FUN_ov56_0211e8ac
@@ -5784,7 +5784,7 @@ _0211F0F0:
 _0211F0F8: .word g3DPlaneCtrl
 _0211F0FC: .word gLogicThink
 _0211F100: .word ov56_02120EF8
-_0211F104: .word unk_0209A454
+_0211F104: .word gSceneParams
 _0211F108: .word gAudioPlayer
 	arm_func_end FUN_ov56_0211eb8c
 
@@ -6280,7 +6280,7 @@ _0211F7A4:
 	bl _ZN11AudioPlayer10playEffectEi
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_0211F7C4: .word unk_0209A454
+_0211F7C4: .word gSceneParams
 _0211F7C8: .word gLogicThink
 _0211F7CC: .word gAudioPlayer
 	arm_func_end FUN_ov56_0211f61c

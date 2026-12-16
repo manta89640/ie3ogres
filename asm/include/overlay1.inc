@@ -49,7 +49,7 @@
 .public _ZN15CommonSubScreen9fadeWhiteEv
 .public _ZN15CommonSubScreen8isFadingEv
 .public _ZN15CommonSubScreen16isBrightAdjustedEv
-.public ov107_02125140
+.public _ZTV24CSubMenuScreenBackground
 .public ov122_02125E48
 .public ov120_02125BDC
 .public ov118_02125EA0
@@ -103,9 +103,9 @@
 .public FUN_02046b6c
 .public unk_0209A108
 .public gFileIO
-.public unk_020A0640
+.public gGameData
 .public unk_020AF81C
-.public unk_0209A454
+.public gSceneParams
 .public unk_0209A494
 .public unk_0209A4B4
 .public OS_GetTotalFreeSize
@@ -228,7 +228,7 @@
 .public FUN_ov126_021324dc
 .public FUN_ov126_0213252c
 .public _Z7GetUniti
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public unk_0209A2C0
 .public _ZN9CUtilGame21getCurrentShootRecordEv
 .public _Z14GetUnitTeamIdxi

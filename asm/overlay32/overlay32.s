@@ -63,7 +63,7 @@ FUN_ov32_02119f74: ; 0x02119F74
 	mov r2, #0x5f
 	bl _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r4, pc}
-_02119FC8: .word unk_0209A454
+_02119FC8: .word gSceneParams
 	arm_func_end FUN_ov32_02119f74
 
 	arm_func_start FUN_ov32_02119fcc
@@ -121,7 +121,7 @@ FUN_ov32_0211a044: ; 0x0211A044
 	mov r2, #0xa
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r4, pc}
-_0211A080: .word unk_0209A454
+_0211A080: .word gSceneParams
 	arm_func_end FUN_ov32_0211a044
 
 	arm_func_start FUN_ov32_0211a084
@@ -186,7 +186,7 @@ _0211A0A0:
 _0211A164: .word unk_020A0B00
 _0211A168: .word unk_0209A460
 _0211A16C: .word gRecordManager
-_0211A170: .word unk_020A0640
+_0211A170: .word gGameData
 _0211A174: .word g2DAdventureLogic
 _0211A178: .word g3DGameMapObject
 _0211A17C: .word gLogicThink
@@ -490,7 +490,7 @@ _0211A57C:
 	bl FUN_ov32_0211a280
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A588: .word unk_0209A460
-_0211A58C: .word unk_0209A454
+_0211A58C: .word gSceneParams
 _0211A590: .word unk_0209A0DC
 _0211A594: .word gLogicThink
 	arm_func_end FUN_ov32_0211a4bc

@@ -4,7 +4,7 @@
 #include <nitro.h>
 
 #include "CScreenManager.hpp"
-#include "unk_0209A454.hpp"
+#include "SceneParams.hpp"
 // clang-format on
 
 class C2DAdventureLogic;

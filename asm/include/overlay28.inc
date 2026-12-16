@@ -20,7 +20,7 @@
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public FUN_ov16_020f5450
 .public gAudioPlayer
-.public unk_020A0640
+.public gGameData
 .public gRecordManager
 .public gSprButtonCtrl
 .public gSprAnimCtrl
@@ -38,7 +38,7 @@
 .public _ZN11AudioPlayer10stopEffectEim
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gDeltaTime
-.public unk_0209A454
+.public gSceneParams
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov16_0210e9d8

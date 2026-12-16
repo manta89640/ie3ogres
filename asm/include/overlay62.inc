@@ -68,7 +68,7 @@
 .public FUN_ov16_0210e29c
 .public gSprAnimCtrl
 .public FUN_ov16_0210fd0c
-.public unk_0209A454
+.public gSceneParams
 .public FUN_ov16_021109a0
 .public FUN_ov16_0210ee78
 .public FUN_ov16_020f1f5c
@@ -96,7 +96,7 @@
 .public FUN_ov131_0213b0b0
 .public FUN_ov16_020ee58c
 .public FUN_02074a2c
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public MIi_CpuClear16
 .public FUN_ov131_0213ade0

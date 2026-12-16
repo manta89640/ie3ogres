@@ -87,7 +87,7 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public _s32_div_f
 .public FUN_020460fc
 .public FUN_ov131_021419ac

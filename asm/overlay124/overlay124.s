@@ -224,7 +224,7 @@ _02124FF8:
 	bne _02124FE4
 	add sp, sp, #0x118
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0212500C: .word unk_020A0640
+_0212500C: .word gGameData
 _02125010: .word ov124_02126A64
 _02125014: .word ov124_02126A74
 _02125018: .word ov124_02126A84
@@ -612,7 +612,7 @@ _02125534:
 	bl DC_FlushRange
 	add sp, sp, #0x5c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-_02125584: .word unk_020A0640
+_02125584: .word gGameData
 _02125588: .word gFont8
 _0212558C: .word gFont12Manager
 	arm_func_end FUN_ov124_02125338
@@ -903,7 +903,7 @@ _02125948:
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 	add sp, sp, #0x20
 	ldmfd sp!, {r4, pc}
-_021259AC: .word unk_020A0640
+_021259AC: .word gGameData
 _021259B0: .word gBgMenuManager
 	arm_func_end FUN_ov124_021258ac
 
@@ -1246,7 +1246,7 @@ _02125DCC:
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02125EAC: .word gLogicThink
-_02125EB0: .word unk_020A0640
+_02125EB0: .word gGameData
 	arm_func_end FUN_ov124_021259b4
 
 	arm_func_start FUN_ov124_02125eb4
@@ -1344,7 +1344,7 @@ _02125FB8:
 	bl FUN_ov124_02126024
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_02126020: .word unk_020A0640
+_02126020: .word gGameData
 	arm_func_end FUN_ov124_02125eb4
 
 	arm_func_start FUN_ov124_02126024

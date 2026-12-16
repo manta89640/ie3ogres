@@ -3,7 +3,7 @@
 .public MI_CpuFill8
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN6Random5RandBEm
-.public unk_020A0640
+.public gGameData
 .public gAllocator
 .public _ZN10CAllocator10deallocateEPv
 .public FUN_0207290c
@@ -384,7 +384,7 @@ _020F87B8:
 	str r1, [r0, #0x404]
 	add sp, sp, #0x34
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-_020F880C: .word unk_020A0640
+_020F880C: .word gGameData
 _020F8810: .word gAllocator
 _020F8814: .word 0x00000444
 _020F8818: .word ov16_021187D8

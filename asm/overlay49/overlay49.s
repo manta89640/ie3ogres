@@ -2513,7 +2513,7 @@ _0211C220:
 	bl _ZN14CScreenManager8popSceneE12EngineSelect
 	b _0211C290
 _0211C248:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r1, _0211C2C8 ; =0x0209A454
 	mov r2, #1
 	strb r2, [r1, #0x2e]
@@ -2545,8 +2545,8 @@ _0211C290:
 	bl FUN_ov49_0211c5e0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211C2C0: .word gSprAnimCtrl
-_0211C2C4: .word unk_020A0640
-_0211C2C8: .word unk_0209A454
+_0211C2C4: .word gGameData
+_0211C2C8: .word gSceneParams
 _0211C2CC: .word gDeltaTime
 	arm_func_end FUN_ov49_0211c050
 

@@ -287,7 +287,7 @@ _0211A2E4: .word ov46_02121554
 _0211A2E8: .word ov46_02121418
 _0211A2EC: .word g3DPlaneCtrl
 _0211A2F0: .word ov46_02121570
-_0211A2F4: .word unk_020A0640
+_0211A2F4: .word gGameData
 	arm_func_end FUN_ov46_0211a1d0
 
 	arm_func_start FUN_ov46_0211a2f8
@@ -6848,7 +6848,7 @@ FUN_ov46_0211fe34: ; 0x0211FE34
 	bl FUN_02072020
 	ldmfd sp!, {r4, pc}
 _0211FEAC: .word gUnitMan
-_0211FEB0: .word unk_020A0640
+_0211FEB0: .word gGameData
 _0211FEB4: .word gAudioPlayer
 _0211FEB8: .word gSprButtonCtrl
 _0211FEBC: .word gSprAnimCtrl

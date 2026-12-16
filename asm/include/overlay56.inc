@@ -8,7 +8,7 @@
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN10C3DSprFile7releaseEi
-.public unk_0209A454
+.public gSceneParams
 .public g3DPlaneCtrl
 .public FUN_0205a60c
 .public FUN_ov16_0210e10c
@@ -25,7 +25,7 @@
 .public FUN_0206d64c
 .public FUN_0204fbe8
 .public FUN_0206cbf8
-.public unk_020A0640
+.public gGameData
 .public gLogicThink
 .public unk_02099E98
 .public MI_CpuCopy8

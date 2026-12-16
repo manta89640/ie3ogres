@@ -4610,7 +4610,7 @@ _0211DFEC:
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211E014: .word gLogicThink
-_0211E018: .word unk_020A0640
+_0211E018: .word gGameData
 _0211E01C: .word unk_02099F44
 _0211E020: .word 0x00000FFF
 	arm_func_end FUN_ov20_0211de70
@@ -4644,7 +4644,7 @@ _0211E064:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211E080: .word gLogicThink
 _0211E084: .word 0x00000FFF
-_0211E088: .word unk_020A0640
+_0211E088: .word gGameData
 	arm_func_end FUN_ov20_0211e024
 
 	arm_func_start FUN_ov20_0211e08c
@@ -4711,7 +4711,7 @@ FUN_ov20_0211e118: ; 0x0211E118
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
 	blx r1
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211E294 ; =gLogicThink
 	bl FUN_020724c8

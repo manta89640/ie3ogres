@@ -56,7 +56,7 @@
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
 .public _ZN14CBgMenuManager8deleteIDE12EngineSelectit
 .public FUN_020466c0
-.public unk_020A0640
+.public gGameData
 .public gWirelessUtil
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public _ZN8Graphics11SetupScreenEPvmii

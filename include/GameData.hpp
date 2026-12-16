@@ -4,7 +4,7 @@
 
 #include "cnvdat.h"
 
-class UnkClass_020A0640
+class CGameData
 {
 public:
     /* 0x020630e8 */ void loadPassData(SRecordPass *recordPass);
@@ -66,7 +66,7 @@ public:
     s8 unkAC;
     u8 unkAD;
     u8 unkAE;
-    u8 unkAF;
+    u8 fromMovieView;
     u32 unkB0;
     u32 unkB4;
     u32 unkB8;
@@ -93,4 +93,4 @@ public:
     u32 unk1248;
 };
 
-extern UnkClass_020A0640 unk_020A0640;
+extern CGameData gGameData;

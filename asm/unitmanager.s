@@ -334,7 +334,7 @@ _0206C558:
 	mov r0, r4
 	add sp, sp, #0xb8
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0206C564: .word unk_020A0640
+_0206C564: .word gGameData
 _0206C568: .word gLogicThink
 	arm_func_end FUN_0206c300
 
@@ -549,7 +549,7 @@ FUN_0206c7dc: ; 0x0206C7DC
 	movne r0, #1
 	moveq r0, #0
 	ldmfd sp!, {r3, pc}
-_0206C814: .word unk_020A0640
+_0206C814: .word gGameData
 	arm_func_end FUN_0206c7dc
 
 	arm_func_start FUN_0206c818
@@ -1171,7 +1171,7 @@ _0206CE60:
 _0206CE9C:
 	mov r0, r5
 	ldmfd sp!, {r4, r5, r6, pc}
-_0206CEA4: .word unk_020A0640
+_0206CEA4: .word gGameData
 _0206CEA8: .word 0x00000FFF
 	arm_func_end FUN_0206ce24
 
@@ -1497,7 +1497,7 @@ _0206D2D0:
 _0206D300:
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_0206D308: .word unk_020A0640
+_0206D308: .word gGameData
 _0206D30C: .word gUtilGame
 _0206D310: .word gLogicThink
 	arm_func_end FUN_0206d1e4
@@ -1705,7 +1705,7 @@ FUN_0206d4fc: ; 0x0206D4FC
 _0206D548:
 	mov r0, r2
 	ldmfd sp!, {r3, pc}
-_0206D550: .word unk_020A0640
+_0206D550: .word gGameData
 	arm_func_end FUN_0206d4fc
 
 	arm_func_start FUN_0206d554

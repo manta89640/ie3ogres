@@ -11,14 +11,14 @@
 .public FUN_ov1_020e5030
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f0944
 .public _ZN11CLogicThink12FUN_020731a4Ev
 .public FUN_ov126_021355b4
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public ov1_020E9482
-.public unk_020A0640
-.public unk_0209A454
+.public gGameData
+.public gSceneParams
 .public gLogicThink
 .public gUtilGame
 .public _ZN11AudioPlayer12FUN_0202d594EiPKc

@@ -182,8 +182,6 @@ ie3ogre_asm += files(
     'izmain_0.s',
     'logicthink.s',
     'middleware.s',
-    'ov102_data.s',
-    'ov107_data.s',
     'recordmanager.s',
     'scenedirection.s',
     'thinkmanager.s',

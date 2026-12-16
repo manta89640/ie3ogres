@@ -1715,7 +1715,7 @@ _02126518:
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _0212652C:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r5, #4
 	ldr r0, _0212669C ; =gLogicThink
@@ -1815,7 +1815,7 @@ _0212668C:
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _02126694: .word unk_02099E98
-_02126698: .word unk_0209A454
+_02126698: .word gSceneParams
 _0212669C: .word gLogicThink
 	arm_func_end FUN_ov109_021263b0
 
@@ -2580,7 +2580,7 @@ _02127198: .word gBgMenuManager
 _0212719C: .word gLogicThink
 _021271A0: .word 0x00007FFF
 _021271A4: .word unk_020A06BC
-_021271A8: .word unk_020A0640
+_021271A8: .word gGameData
 _021271AC: .word unk_020A1540
 	arm_func_end FUN_ov109_02126a38
 
@@ -3007,7 +3007,7 @@ _02127800:
 	blt _021277BC
 	b _02127830
 _02127810:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _021278A4 ; =gLogicThink
 	add r2, sp, #4
@@ -3046,7 +3046,7 @@ _02127880:
 _02127894: .word unk_02099E98
 _02127898: .word ov109_0212A00C
 _0212789C: .word ov109_0212A01C
-_021278A0: .word unk_0209A454
+_021278A0: .word gSceneParams
 _021278A4: .word gLogicThink
 	arm_func_end FUN_ov109_0212775c
 
@@ -4461,7 +4461,7 @@ FUN_ov109_02128c9c: ; 0x02128C9C
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02128D44: .word unk_020A0640
+_02128D44: .word gGameData
 _02128D48: .word gBgMenuManager
 _02128D4C: .word gWirelessUtil
 	arm_func_end FUN_ov109_02128c9c
@@ -5458,8 +5458,8 @@ _02129B7C:
 	blt _02129B44
 	add sp, sp, #0x74
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02129B8C: .word unk_020A0640
-_02129B90: .word unk_0209A454
+_02129B8C: .word gGameData
+_02129B90: .word gSceneParams
 _02129B94: .word gLogicThink
 _02129B98: .word unk_02099E98
 	arm_func_end FUN_ov109_021298c4
@@ -5649,7 +5649,7 @@ _02129E2C:
 	mov r1, #1
 	bl FUN_ov109_0212561c
 	ldmfd sp!, {r4, pc}
-_02129E40: .word unk_020A0640
+_02129E40: .word gGameData
 _02129E44: .word 0x04001040
 _02129E48: .word 0x0000F0FF
 	arm_func_end FUN_ov109_02129cd0
@@ -5769,7 +5769,7 @@ _02129F98:
 	blx r2
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02129FD4: .word gAllocator
-_02129FD8: .word unk_020A0640
+_02129FD8: .word gGameData
 _02129FDC: .word 0x04001000
 _02129FE0: .word gBgMenuManager
 	arm_func_end FUN_ov109_02129e9c

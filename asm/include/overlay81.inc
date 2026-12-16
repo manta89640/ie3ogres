@@ -12,7 +12,7 @@
 .public _fadd
 .public _fsub
 .public _ffix
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f025c
 .public FUN_0206d554
 .public FUN_ov1_020db97c
@@ -34,7 +34,7 @@
 .public g3DFieldSprite
 .public unk_0209A128
 .public unk_0209A114
-.public unk_020A0640
+.public gGameData
 .public gUtilGame
 .public gBgMenuManager
 .public ov1_020E9482
@@ -44,7 +44,7 @@
 .public FUN_ov126_021355b4
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public gLogicThink
 .public _ZN11AudioPlayer12FUN_0202c470El
 .public FUN_020724c8

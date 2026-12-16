@@ -3222,7 +3222,7 @@ _0211CB18:
 	str r2, [r0, #0x78]
 	strb r3, [r0, #0x6c]
 	bx lr
-_0211CB2C: .word unk_0209A454
+_0211CB2C: .word gSceneParams
 	arm_func_end FUN_ov42_0211cafc
 
 	arm_func_start FUN_ov42_0211cb30
@@ -6624,7 +6624,7 @@ FUN_ov42_0211fac4: ; 0x0211FAC4
 	mov r2, #3
 	bl FUN_02050f4c
 	ldmfd sp!, {r4, pc}
-_0211FB04: .word unk_0209A454
+_0211FB04: .word gSceneParams
 _0211FB08: .word gLogicThink
 	arm_func_end FUN_ov42_0211fac4
 

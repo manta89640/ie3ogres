@@ -44,7 +44,7 @@
 .public unk_020AF81C
 .public g3DGameMapObject
 .public g3DGameMap
-.public unk_020A0640
+.public gGameData
 .public _ZN14CScreenManager12deleteScreenEP12CommonScreenP17ScreenLoadContext
 .public FUN_020443d4
 .public FUN_0205f1ec
@@ -172,7 +172,7 @@
 .public FUN_ov16_020f1f5c
 .public FUN_ov16_0210eb3c
 .public FUN_02045ce0
-.public unk_0209A454
+.public gSceneParams
 .public gSprButtonCtrl
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_ov16_020efa9c
@@ -255,7 +255,7 @@
 .public FUN_02053df0
 .public FUN_ov16_0210ec34
 .public FUN_ov16_0210ef88
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public unk_02099E94
 .public FUN_ov16_020fe47c

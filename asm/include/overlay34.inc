@@ -7,7 +7,7 @@
 .public G2x_SetBlendBrightness_
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gBgMenuManager
-.public unk_020A0640
+.public gGameData
 .public unk_0209A0E0
 .public unk_0209A134
 .public unk_0209A104
@@ -55,7 +55,7 @@
 .public _ZN18CBgMenuRadioButton4initEi
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public FUN_02044788
-.public unk_0209A454
+.public gSceneParams
 .public unk_020A9C40
 .public unk_020AF81C
 .public _ZN7Archive11TryFinalizeEP9SFileDatai

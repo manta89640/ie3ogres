@@ -195,7 +195,7 @@ _020EFC4C:
 	movne r0, r0, lsr #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020EFC64: .word gLogicThink
-_020EFC68: .word unk_020A0640
+_020EFC68: .word gGameData
 _020EFC6C: .word 0x00000FFF
 	arm_func_end FUN_ov16_020efb6c
 
@@ -938,7 +938,7 @@ _020F05F0:
 	add r1, r2, #1
 	strb r1, [r0]
 	ldmfd sp!, {r4, pc}
-_020F0620: .word unk_020A0640
+_020F0620: .word gGameData
 _020F0624: .word gWirelessUtil
 _020F0628: .word gAudioPlayer
 _020F062C: .word unk_0209A0E4
@@ -964,7 +964,7 @@ FUN_ov16_020f0650: ; 0x020F0650
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-_020F0668: .word unk_020A0640
+_020F0668: .word gGameData
 	arm_func_end FUN_ov16_020f0650
 
 	arm_func_start FUN_ov16_020f066c
@@ -972,7 +972,7 @@ FUN_ov16_020f066c: ; 0x020F066C
 	ldr r0, _020F0678 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	bx lr
-_020F0678: .word unk_020A0640
+_020F0678: .word gGameData
 	arm_func_end FUN_ov16_020f066c
 
 	arm_func_start FUN_ov16_020f067c
@@ -980,7 +980,7 @@ FUN_ov16_020f067c: ; 0x020F067C
 	ldr r0, _020F0688 ; =0x020A0640
 	ldrb r0, [r0, #0x8a]
 	bx lr
-_020F0688: .word unk_020A0640
+_020F0688: .word gGameData
 	arm_func_end FUN_ov16_020f067c
 
 	arm_func_start FUN_ov16_020f068c
@@ -1015,7 +1015,7 @@ FUN_ov16_020f06bc: ; 0x020F06BC
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-_020F06D4: .word unk_0209A454
+_020F06D4: .word gSceneParams
 	arm_func_end FUN_ov16_020f06bc
 
 	arm_func_start FUN_ov16_020f06d8
@@ -1091,7 +1091,7 @@ FUN_ov16_020f078c: ; 0x020F078C
 	moveq r0, #0
 	movne r0, #1
 	bx lr
-_020F07A4: .word unk_020A0640
+_020F07A4: .word gGameData
 	arm_func_end FUN_ov16_020f078c
 
 	arm_func_start FUN_ov16_020f07a8
@@ -1105,7 +1105,7 @@ FUN_ov16_020f07a8: ; 0x020F07A8
 	moveq r0, #0
 	movne r0, #1
 	ldmfd sp!, {r3, pc}
-_020F07CC: .word unk_020A0640
+_020F07CC: .word gGameData
 	arm_func_end FUN_ov16_020f07a8
 
 	arm_func_start FUN_ov16_020f07d0
@@ -1118,7 +1118,7 @@ FUN_ov16_020f07d0: ; 0x020F07D0
 	moveq r0, #0
 	movne r0, #1
 	ldmfd sp!, {r3, pc}
-_020F07F0: .word unk_020A0640
+_020F07F0: .word gGameData
 	arm_func_end FUN_ov16_020f07d0
 
 	arm_func_start _Z14GetUnitTeamIdxi
@@ -1139,8 +1139,8 @@ FUN_ov16_020f0810: ; 0x020F0810
 _020F0818: .word FUN_0206d5f0
 	arm_func_end FUN_ov16_020f0810
 
-	arm_func_start FUN_ov16_020f081c
-FUN_ov16_020f081c: ; 0x020F081C
+	arm_func_start _Z14GetUserTeamIdxv
+_Z14GetUserTeamIdxv: ; 0x020F081C
 	stmfd sp!, {r4, lr}
 	mov r4, #0
 	mov r0, r4
@@ -1149,7 +1149,7 @@ FUN_ov16_020f081c: ; 0x020F081C
 	moveq r4, #1
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov16_020f081c
+	arm_func_end _Z14GetUserTeamIdxv
 
 	arm_func_start FUN_ov16_020f083c
 FUN_ov16_020f083c: ; 0x020F083C
@@ -1174,15 +1174,15 @@ FUN_ov16_020f085c: ; 0x020F085C
 	ldmnefd sp!, {r3, pc}
 	cmp r0, #0
 	bne _020F0888
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldmfd sp!, {r3, pc}
 _020F0888:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	ldmfd sp!, {r3, pc}
-_020F089C: .word unk_020A0640
+_020F089C: .word gGameData
 _020F08A0: .word unk_020A0660
 	arm_func_end FUN_ov16_020f085c
 
@@ -1208,7 +1208,7 @@ FUN_ov16_020f08bc: ; 0x020F08BC
 	bne _020F08F8
 	bl FUN_0206d5f0
 	mov r4, r0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	cmp r4, r0
 	moveq r0, #1
 	movne r0, #0
@@ -1222,7 +1222,7 @@ _020F08F8:
 	moveq r0, #1
 	movne r0, #0
 	ldmfd sp!, {r4, pc}
-_020F0918: .word unk_020A0640
+_020F0918: .word gGameData
 _020F091C: .word gWirelessUtil
 	arm_func_end FUN_ov16_020f08bc
 
@@ -1235,7 +1235,7 @@ FUN_ov16_020f0920: ; 0x020F0920
 	andeq r0, r0, #0xff
 	ldrneb r0, [r1, r0]
 	bx lr
-_020F093C: .word unk_020A0640
+_020F093C: .word gGameData
 _020F0940: .word unk_020A0670
 	arm_func_end FUN_ov16_020f0920
 
@@ -1247,7 +1247,7 @@ FUN_ov16_020f0944: ; 0x020F0944
 	cmp r0, #0
 	moveq r0, #1
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	bl FUN_ov16_020f0920
 	mov r4, r0
 	ldr r0, _020F0984 ; =0x0209AEC0
@@ -1256,7 +1256,7 @@ FUN_ov16_020f0944: ; 0x020F0944
 	moveq r0, #1
 	movne r0, #0
 	ldmfd sp!, {r4, pc}
-_020F0980: .word unk_020A0640
+_020F0980: .word gGameData
 _020F0984: .word gWirelessUtil
 	arm_func_end FUN_ov16_020f0944
 
@@ -1275,7 +1275,7 @@ FUN_ov16_020f0988: ; 0x020F0988
 	moveq r0, #1
 	movne r0, #0
 	ldmfd sp!, {r4, pc}
-_020F09BC: .word unk_020A0640
+_020F09BC: .word gGameData
 	arm_func_end FUN_ov16_020f0988
 
 	arm_func_start FUN_ov16_020f09c0
@@ -1379,7 +1379,7 @@ _020F0AC4:
 	ldmfd sp!, {r3, pc}
 _020F0AE8: .word unk_0209A2C0
 _020F0AEC: .word gUtilGame
-_020F0AF0: .word unk_020A0640
+_020F0AF0: .word gGameData
 	arm_func_end FUN_ov16_020f0a94
 
 	arm_func_start FUN_ov16_020f0af4

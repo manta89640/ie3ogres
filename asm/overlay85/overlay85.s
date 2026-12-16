@@ -313,7 +313,7 @@ _0211A2DC:
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211A308:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r1, [r4, #0xc]
 	mov r5, r7
 	cmp r1, #1
@@ -387,8 +387,8 @@ _0211A36C:
 _0211A414: .word gWirelessUtil
 _0211A418: .word ov85_0211CDE8
 _0211A41C: .word ov1_020E9482
-_0211A420: .word unk_020A0640
-_0211A424: .word unk_0209A454
+_0211A420: .word gGameData
+_0211A424: .word gSceneParams
 _0211A428: .word gLogicThink
 _0211A42C: .word gUtilGame
 	arm_func_end FUN_ov85_0211a140
@@ -996,7 +996,7 @@ _0211AC8C:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211ACA0: .word ov85_0211D04C
 _0211ACA4: .word ov85_0211D058
-_0211ACA8: .word unk_020A0640
+_0211ACA8: .word gGameData
 _0211ACAC: .word ov85_0211D064
 _0211ACB0: .word gLogicThink
 _0211ACB4: .word ov85_0211D070
@@ -1312,7 +1312,7 @@ _0211B0B8:
 	bl FUN_ov85_0211a140
 	ldmfd sp!, {r4, pc}
 _0211B0C4: .word gAudioPlayer
-_0211B0C8: .word unk_020A0640
+_0211B0C8: .word gGameData
 	arm_func_end FUN_ov85_0211b044
 
 	arm_func_start FUN_ov85_0211b0cc
@@ -1507,7 +1507,7 @@ _0211B390:
 	mov r0, #1
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211B39C: .word unk_020A0640
+_0211B39C: .word gGameData
 	arm_func_end FUN_ov85_0211b0cc
 
 	arm_func_start FUN_ov85_0211b3a0
@@ -1733,7 +1733,7 @@ _0211B688:
 	add r0, r0, #0x3c0
 	str r0, [sp, #0x1c]
 _0211B6EC:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r1, [r10, #0xc]
 	cmp r1, #1
 	cmpeq r0, #0
@@ -1817,7 +1817,7 @@ _0211B80C:
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211B818: .word gFont8
-_0211B81C: .word unk_020A0640
+_0211B81C: .word gGameData
 	arm_func_end FUN_ov85_0211b3a0
 
 	arm_func_start FUN_ov85_0211b820
@@ -2426,7 +2426,7 @@ _0211C01C:
 	bl _ZN14CBgMenuManager11setBlinkingE12EngineSelecti
 	add sp, sp, #0x2c
 	ldmfd sp!, {r4, r5, r6, r7, pc}
-_0211C0DC: .word unk_020A0640
+_0211C0DC: .word gGameData
 _0211C0E0: .word gBgMenuManager
 	arm_func_end FUN_ov85_0211bf08
 
@@ -2625,7 +2625,7 @@ _0211C3A8:
 	str r8, [sp, #0x1c]
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 _0211C3B0:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	cmp r0, #0
 	moveq r1, #4
 	movne r1, #5
@@ -2783,7 +2783,7 @@ _0211C594:
 	str r12, [sp, #0x1c]
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 _0211C60C:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r1, [r10, #0xc]
 	cmp r1, #1
 	cmpeq r0, #0
@@ -2954,7 +2954,7 @@ _0211C7C4:
 	add sp, sp, #0x38
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211C89C: .word gBgMenuManager
-_0211C8A0: .word unk_020A0640
+_0211C8A0: .word gGameData
 	arm_func_end FUN_ov85_0211c144
 
 	arm_func_start FUN_ov85_0211c8a4
@@ -3090,7 +3090,7 @@ _0211CA74:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211CA94: .word gBgMenuManager
 _0211CA98: .word ov1_020EAAAC
-_0211CA9C: .word unk_020A0640
+_0211CA9C: .word gGameData
 _0211CAA0: .word gUtilGame
 _0211CAA4: .word gAudioPlayer
 _0211CAA8: .word ov1_020E9485
@@ -3214,7 +3214,7 @@ _0211CC34:
 	str r0, [r4, #0x68]
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211CC44: .word gBgMenuManager
-_0211CC48: .word unk_020A0640
+_0211CC48: .word gGameData
 _0211CC4C: .word 0x04000018
 	arm_func_end FUN_ov85_0211caac
 
@@ -3311,7 +3311,7 @@ _0211CD6C:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211CD98: .word 0x04000006
 _0211CD9C: .word 0x02FFFC3C
-_0211CDA0: .word unk_020A0640
+_0211CDA0: .word gGameData
 _0211CDA4: .word gRNGStateA
 _0211CDA8: .word 0x6C078965
 _0211CDAC: .word 0x5D588B65

@@ -52,7 +52,7 @@
 .public FUN_0206c270
 .public FUN_ov16_020efa04
 .public unk_020A1540
-.public unk_020A0640
+.public gGameData
 .public gUnitMan
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
@@ -67,7 +67,7 @@
 .public _ZN14CBgMenuManager6showIDE12EngineSelecti
 .public _ZN18CBgMenuRadioButton14getSelectedIdxEi
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public FUN_0206c158
 .public FUN_02050dac
 .public _ZN11CLogicThink11getTeamInfoEi

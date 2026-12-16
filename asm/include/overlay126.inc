@@ -106,7 +106,7 @@
 .public FUN_01ff8958
 .public FUN_ov132_02157aa4
 .public FUN_01ff89c0
-.public unk_020A0640
+.public gGameData
 .public FUN_02040840
 .public unk_0209A114
 .public FUN_ov132_021447ec
@@ -205,7 +205,7 @@
 .public FUN_ov132_02144b00
 .public FUN_01ff9904
 .public FUN_ov132_0213f644
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f0298
 .public FUN_ov16_020f078c
 .public unk_0209A87C

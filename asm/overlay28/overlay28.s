@@ -233,7 +233,7 @@ FUN_ov28_0211a08c: ; 0x0211A08C
 	add sp, sp, #0xac
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _0211A218: .word gAudioPlayer
-_0211A21C: .word unk_020A0640
+_0211A21C: .word gGameData
 _0211A220: .word gRecordManager
 _0211A224: .word 0x04000008
 _0211A228: .word gSprButtonCtrl
@@ -1024,10 +1024,10 @@ _0211ADB0: .word gSprAnimCtrl
 _0211ADB4: .word gSprButtonCtrl
 _0211ADB8: .word g3DPlaneCtrl
 _0211ADBC: .word gAudioPlayer
-_0211ADC0: .word unk_0209A454
+_0211ADC0: .word gSceneParams
 _0211ADC4: .word 0x00008385
 _0211ADC8: .word 0x00008386
-_0211ADCC: .word unk_020A0640
+_0211ADCC: .word gGameData
 	arm_func_end FUN_ov28_0211a240
 
 	arm_func_start FUN_ov28_0211add0
@@ -1094,7 +1094,7 @@ _0211AE68:
 _0211AEA4: .word gSprButtonCtrl
 _0211AEA8: .word gSprAnimCtrl
 _0211AEAC: .word g3DPlaneCtrl
-_0211AEB0: .word unk_020A0640
+_0211AEB0: .word gGameData
 	arm_func_end FUN_ov28_0211add0
 
 	arm_func_start FUN_ov28_0211aeb4
@@ -1682,9 +1682,9 @@ _0211B5E8:
 	mov r0, #3
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211B694: .word unk_020A0640
+_0211B694: .word gGameData
 _0211B698: .word unk_020A1640
-_0211B69C: .word unk_0209A454
+_0211B69C: .word gSceneParams
 _0211B6A0: .word unk_020A0B00
 _0211B6A4: .word ov28_0211B864
 _0211B6A8: .word unk_0209A460

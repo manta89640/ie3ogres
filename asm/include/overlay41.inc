@@ -1,4 +1,4 @@
-.public unk_020A0640
+.public gGameData
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _Znwm
@@ -98,7 +98,7 @@
 .public FUN_ov1_020e62c0
 .public FUN_ov1_020e6eac
 .public FUN_ov1_020e5328
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f0634
 .public ov1_020E9482
 .public unk_020A0676
@@ -125,7 +125,7 @@
 .public unk_020A9C40
 .public unk_0209BE2C
 .public unk_0209BEEC
-.public unk_0209A454
+.public gSceneParams
 .public gUtilGame
 .public FUN_0204dea4
 .public FUN_ov16_020efa9c

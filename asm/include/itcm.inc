@@ -66,7 +66,7 @@
 .public FUN_ov132_0214a708
 .public FUN_ov16_020f05c8
 .public FUN_ov132_0214f7f0
-.public unk_020A0640
+.public gGameData
 .public g3DFieldSprite
 .public FUN_ov126_0213a2cc
 .public FUN_ov132_02140b50
@@ -126,7 +126,7 @@
 .public FUN_ov1_020de558
 .public FUN_020724dc
 .public FUN_ov132_0215a094
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_ov132_0215a0c4
 .public FUN_ov16_020f083c
 .public FUN_ov16_020f0a30
@@ -152,7 +152,7 @@
 .public ov132_02160324
 .public unk_0209A13C
 .public unk_0209A380
-.public unk_0209A454
+.public gSceneParams
 .public unk_0209A320
 .public unk_02099E98
 .public unk_0209A114

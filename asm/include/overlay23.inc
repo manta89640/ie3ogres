@@ -66,7 +66,7 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN17UnkClass_020A9C4012FUN_02045b40Eii
 .public gDeltaTime
-.public unk_0209A454
+.public gSceneParams
 .public unk_020A9C40
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData

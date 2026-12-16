@@ -4,7 +4,7 @@
 .public _ZN7Archive10DeallocateEP9SFileData
 .public STD_TSPrintf
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
-.public unk_020A0640
+.public gGameData
 .public FUN_0204bd64
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi

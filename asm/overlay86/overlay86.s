@@ -236,7 +236,7 @@ _0211A214:
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A23C: .word unk_020A1640
 _0211A240: .word unk_02099E98
-_0211A244: .word unk_020A0640
+_0211A244: .word gGameData
 _0211A248: .word 0x00000808
 _0211A24C: .word gLogicThink
 _0211A250: .word 0x000001FD

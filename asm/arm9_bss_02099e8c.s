@@ -438,8 +438,8 @@ unk_0209A380:
 	.global unk_0209A3E0
 unk_0209A3E0:
 	.space 0x74
-	.global unk_0209A454
-unk_0209A454:
+	.global gSceneParams
+gSceneParams:
 	.space 0x0C
 	.global unk_0209A460
 unk_0209A460:
@@ -642,8 +642,8 @@ unk_0209E6C0:
 	.global gBgMenuManager
 gBgMenuManager:
 	.space 0x1080
-	.global unk_020A0640
-unk_020A0640:
+	.global gGameData
+gGameData:
 	.space 0x08
 	.global unk_020A0648
 unk_020A0648:

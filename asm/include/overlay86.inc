@@ -19,7 +19,7 @@
 .public _Z11SetNextMode8GameMode
 .public unk_020A1640
 .public unk_02099E98
-.public unk_020A0640
+.public gGameData
 .public gLogicThink
 .public MI_CpuFill8
 .public FUN_ov126_0212afec

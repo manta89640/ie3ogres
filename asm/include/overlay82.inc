@@ -5,7 +5,7 @@
 .public unk_0209A4E0
 .public FUN_ov1_020e62c0
 .public FUN_ov126_0213921c
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_0204b23c
 .public gUtilGame
 .public gLogicThink
@@ -32,7 +32,7 @@
 .public FUN_0204fbe8
 .public FUN_ov126_021363f4
 .public FUN_ov126_02135bfc
-.public unk_020A0640
+.public gGameData
 .public FUN_ov1_020e6eac
 .public FUN_ov1_020e5328
 .public unk_0209A508
@@ -102,7 +102,7 @@
 .public FUN_ov126_021355b4
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
-.public unk_0209A454
+.public gSceneParams
 .public _ZN11AudioPlayer12FUN_0202c470El
 .public FUN_020724c8
 .public FUN_ov132_0214609c

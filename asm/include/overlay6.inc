@@ -41,7 +41,7 @@
 .public _ZN11AudioPlayer12FUN_0202d594EiPKc
 .public _ZN8Graphics14IsScreenFadingE12EngineSelect
 .public _ZN8Graphics12FadeInScreenE12EngineSelectl
-.public unk_020A0640
+.public gGameData
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN10CAllocator8allocateEm
 .public DC_FlushRange

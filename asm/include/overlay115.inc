@@ -24,14 +24,14 @@
 .public gBgMenuManager
 .public sprintf
 .public _ZN8Graphics10ScreenCopyEiiiiPtS0_
-.public unk_020A0640
+.public gGameData
 .public FUN_ov132_02143c28
 .public gUtilGame
 .public FUN_ov16_020f2f20
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_0207039c
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN15CBgAnimeManager8addFrameEhssh
 .public gFont12Manager
 .public unk_020A3D14

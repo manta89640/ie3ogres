@@ -1435,7 +1435,7 @@ FUN_ov4_020bde7c: ; 0x020BDE7C
 	mov r0, r4
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r4, pc}
-_020BDEA8: .word unk_0209A454
+_020BDEA8: .word gSceneParams
 	arm_func_end FUN_ov4_020bde7c
 
 	arm_func_start FUN_ov4_020bdeac
@@ -2063,9 +2063,9 @@ _020BE69C:
 	mov r1, #0
 	bl MI_CpuFill8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020BE6D0: .word unk_0209A454
+_020BE6D0: .word gSceneParams
 _020BE6D4: .word ov4_020DBEC0
-_020BE6D8: .word unk_020A0640
+_020BE6D8: .word gGameData
 _020BE6DC: .word unk_020A0B00
 _020BE6E0: .word gAudioPlayer
 _020BE6E4: .word unk_0209A3E0
@@ -2110,7 +2110,7 @@ _020BE72C:
 	bic r1, r1, #0x40
 	strb r1, [r0, #0x83]
 	ldmfd sp!, {r4, pc}
-_020BE774: .word unk_0209A454
+_020BE774: .word gSceneParams
 	arm_func_end FUN_ov4_020be6ec
 
 	arm_func_start FUN_ov4_020be778
@@ -2694,7 +2694,7 @@ _020BEF44: .word ov109_0212A6B8
 _020BEF48: .word 0x000004D8
 _020BEF4C: .word ov113_02126D30
 _020BEF50: .word ov103_021256D4
-_020BEF54: .word ov102_021250C0 ; may be ov101 ; ov102(Mica)
+_020BEF54: .word _ZTV20CSubTitleScreenPhone+8
 _020BEF58: .word ov101_021250C0 ; may be ov102 ; ov101(Mica)
 _020BEF5C: .word ov99_021256DC
 _020BEF60: .word ov100_02125680
@@ -3668,9 +3668,9 @@ FUN_ov4_020bfbc0: ; 0x020BFBC0
 	strb r3, [r2, #0x8e]
 	strb r3, [r0, #0x31]
 	bx lr
-_020BFC3C: .word unk_020A0640
+_020BFC3C: .word gGameData
 _020BFC40: .word unk_020A1640
-_020BFC44: .word unk_0209A454
+_020BFC44: .word gSceneParams
 	arm_func_end FUN_ov4_020bfbc0
 
 	arm_func_start FUN_ov4_020bfc48
@@ -3706,7 +3706,7 @@ FUN_ov4_020bfc48: ; 0x020BFC48
 	ldmfd sp!, {r4, r5, r6, pc}
 _020BFCBC: .word gAudioPlayer
 _020BFCC0: .word ov4_020DBEC1
-_020BFCC4: .word unk_0209A454
+_020BFCC4: .word gSceneParams
 _020BFCC8: .word gLogicThink
 	arm_func_end FUN_ov4_020bfc48
 
@@ -3741,7 +3741,7 @@ FUN_ov4_020bfccc: ; 0x020BFCCC
 	ldmfd sp!, {r4, r5, r6, pc}
 _020BFD38: .word gAudioPlayer
 _020BFD3C: .word ov4_020DBEC1
-_020BFD40: .word unk_0209A454
+_020BFD40: .word gSceneParams
 	arm_func_end FUN_ov4_020bfccc
 
 	arm_func_start FUN_ov4_020bfd44
@@ -3774,7 +3774,7 @@ FUN_ov4_020bfd44: ; 0x020BFD44
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020BFDAC: .word gAudioPlayer
 _020BFDB0: .word ov4_020DBEC1
-_020BFDB4: .word unk_0209A454
+_020BFDB4: .word gSceneParams
 	arm_func_end FUN_ov4_020bfd44
 
 	arm_func_start FUN_ov4_020bfdb8
@@ -4905,7 +4905,7 @@ FUN_ov4_020c0cd0: ; 0x020C0CD0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020C0D30: .word gLogicThink
 _020C0D34: .word gAudioPlayer
-_020C0D38: .word unk_020A0640
+_020C0D38: .word gGameData
 	arm_func_end FUN_ov4_020c0cd0
 
 	arm_func_start FUN_ov4_020c0d3c
@@ -4946,7 +4946,7 @@ FUN_ov4_020c0d3c: ; 0x020C0D3C
 	ldmfd sp!, {r4, r5, r6, pc}
 _020C0DC4: .word gLogicThink
 _020C0DC8: .word ov4_020DBEC1
-_020C0DCC: .word unk_0209A454
+_020C0DCC: .word gSceneParams
 _020C0DD0: .word gBgMenuManager
 	arm_func_end FUN_ov4_020c0d3c
 
@@ -5035,7 +5035,7 @@ _020C0EE8:
 	bl _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 	ldmfd sp!, {r4, pc}
 _020C0F00: .word gBgMenuManager
-_020C0F04: .word unk_0209A454
+_020C0F04: .word gSceneParams
 	arm_func_end FUN_ov4_020c0dd4
 
 	arm_func_start FUN_ov4_020c0f08
@@ -5149,7 +5149,7 @@ _020C102C:
 	bl FUN_020466c0
 	str r0, [r4, #0x494]
 	ldmfd sp!, {r4, pc}
-_020C105C: .word unk_020A0640
+_020C105C: .word gGameData
 _020C1060: .word gWirelessUtil
 	arm_func_end FUN_ov4_020c0fc0
 
@@ -5211,7 +5211,7 @@ _020C10F8:
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C111C: .word gWirelessUtil
-_020C1120: .word unk_020A0640
+_020C1120: .word gGameData
 	arm_func_end FUN_ov4_020c10b8
 
 	arm_func_start FUN_ov4_020c1124
@@ -5283,8 +5283,8 @@ FUN_ov4_020c1174: ; 0x020C1174
 	mov r2, r6
 	bl _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020C1210: .word unk_020A0640
-_020C1214: .word unk_0209A454
+_020C1210: .word gGameData
+_020C1214: .word gSceneParams
 	arm_func_end FUN_ov4_020c1174
 
 	arm_func_start FUN_ov4_020c1218
@@ -5325,7 +5325,7 @@ _020C1280:
 	mov r2, #0x5f
 	bl _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C129C: .word unk_0209A454
+_020C129C: .word gSceneParams
 	arm_func_end FUN_ov4_020c1218
 
 	arm_func_start FUN_ov4_020c12a0
@@ -5346,7 +5346,7 @@ FUN_ov4_020c12a0: ; 0x020C12A0
 	mov r2, #0x64
 	bl _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C12E0: .word unk_020A0640
+_020C12E0: .word gGameData
 	arm_func_end FUN_ov4_020c12a0
 
 	arm_func_start FUN_ov4_020c12e4
@@ -5403,8 +5403,8 @@ FUN_ov4_020c1318: ; 0x020C1318
 	mov r2, r4
 	bl _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r4, r5, r6, pc}
-_020C13A4: .word unk_0209A454
-_020C13A8: .word unk_020A0640
+_020C13A4: .word gSceneParams
+_020C13A8: .word gGameData
 	arm_func_end FUN_ov4_020c1318
 
 	arm_func_start FUN_ov4_020c13ac
@@ -5435,7 +5435,7 @@ FUN_ov4_020c13ac: ; 0x020C13AC
 	mov r2, #0x7c
 	bl _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C1414: .word unk_020A0640
+_020C1414: .word gGameData
 _020C1418: .word ov4_020DA0F0
 	arm_func_end FUN_ov4_020c13ac
 
@@ -5467,7 +5467,7 @@ FUN_ov4_020c141c: ; 0x020C141C
 	mov r2, #0x75
 	bl _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C1484: .word unk_020A0640
+_020C1484: .word gGameData
 _020C1488: .word ov4_020DA13C
 	arm_func_end FUN_ov4_020c141c
 
@@ -5486,7 +5486,7 @@ FUN_ov4_020c148c: ; 0x020C148C
 	mov r2, #0x19
 	bl _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r4, pc}
-_020C14C0: .word unk_0209A454
+_020C14C0: .word gSceneParams
 	arm_func_end FUN_ov4_020c148c
 
 	arm_func_start FUN_ov4_020c14c4
@@ -5599,7 +5599,7 @@ _020C1608:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020C163C: .word gWirelessUtil
 _020C1640: .word gLogicThink
-_020C1644: .word unk_020A0640
+_020C1644: .word gGameData
 _020C1648: .word unk_020A1540
 	arm_func_end FUN_ov4_020c1520
 
@@ -5881,7 +5881,7 @@ _020C1A04:
 	strb r1, [r5, #0x5f]
 	strb r4, [r5, #0x67]
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C1A1C: .word unk_020A0640
+_020C1A1C: .word gGameData
 _020C1A20: .word gWirelessUtil
 	arm_func_end FUN_ov4_020c1930
 
@@ -6008,7 +6008,7 @@ _020C1B94:
 	strb r0, [r5, #0x31]
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020C1BC8: .word unk_020A0640
+_020C1BC8: .word gGameData
 _020C1BCC: .word unk_020A0672
 _020C1BD0: .word unk_020A0660
 _020C1BD4: .word unk_020A06BC
@@ -6512,7 +6512,7 @@ _020C2280:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C228C: .word gWirelessUtil
 _020C2290: .word 0x04000050
-_020C2294: .word unk_020A0640
+_020C2294: .word gGameData
 _020C2298: .word gLogicThink
 _020C229C: .word 0x00001423
 _020C22A0: .word 0x00001333
@@ -7219,7 +7219,7 @@ _020C2C34:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C2C3C: .word gWirelessUtil
 _020C2C40: .word unk_0209A108
-_020C2C44: .word unk_020A0640
+_020C2C44: .word gGameData
 _020C2C48: .word unk_020A1740
 _020C2C4C: .word gLogicThink
 	arm_func_end FUN_ov4_020c22a4
@@ -7614,7 +7614,7 @@ _020C3184:
 	bl FUN_ov4_020c10b8
 	ldmfd sp!, {r4, r5, r6, pc}
 _020C31A4: .word gWirelessUtil
-_020C31A8: .word unk_020A0640
+_020C31A8: .word gGameData
 	arm_func_end FUN_ov4_020c2eac
 
 	arm_func_start FUN_ov4_020c31ac
@@ -15587,7 +15587,7 @@ _020CA33C: .word gBgMenuManager
 _020CA340: .word unk_0209A070
 _020CA344: .word gSprButtonCtrl
 _020CA348: .word g3DPlaneCtrl
-_020CA34C: .word unk_020A0640
+_020CA34C: .word gGameData
 _020CA350: .word 0x04000050
 _020CA354: .word ov4_020DA3F4
 _020CA358: .word ov4_020DA444
@@ -16558,8 +16558,8 @@ _020CB118:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020CB128: .word unk_0209A460
 _020CB12C: .word unk_020A9C40
-_020CB130: .word unk_0209A454
-_020CB134: .word unk_020A0640
+_020CB130: .word gSceneParams
+_020CB134: .word gGameData
 _020CB138: .word g3DVramMan
 _020CB13C: .word 0x04000008
 _020CB140: .word gSprButtonCtrl
@@ -17390,7 +17390,7 @@ _020CBCAC:
 	ldrb r0, [r1, #0x8a]
 	cmp r0, #0
 	beq _020CBCEC
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _020CBE58 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -17492,7 +17492,7 @@ _020CBE28:
 	mov r0, #5
 	str r0, [r4, #8]
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_020CBE34: .word unk_020A0640
+_020CBE34: .word gGameData
 _020CBE38: .word unk_020A0B00
 _020CBE3C: .word unk_020A0A40
 _020CBE40: .word unk_020A0B34
@@ -17561,7 +17561,7 @@ FUN_ov4_020cbeec: ; 0x020CBEEC
 	mov r1, #4
 	str r1, [r0, #0x24]
 	ldmfd sp!, {r3, pc}
-_020CBF04: .word unk_0209A454
+_020CBF04: .word gSceneParams
 	arm_func_end FUN_ov4_020cbeec
 
 	arm_func_start FUN_ov4_020cbf08
@@ -18230,9 +18230,9 @@ FUN_ov4_020cc5dc: ; 0x020CC5DC
 	add r0, r10, #0x188
 	add r2, r7, #0x3d0
 	bl MI_CpuFill8
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	str r0, [r10, #0x67c]
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _020CD14C ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -18844,7 +18844,7 @@ _020CD020:
 	strh r6, [r0, #0x28]
 	add sp, sp, #0x1d4
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020CD148: .word unk_020A0640
+_020CD148: .word gGameData
 _020CD14C: .word gLogicThink
 _020CD150: .word ov4_020DB5F4
 _020CD154: .word ov4_020DB60C
@@ -18980,7 +18980,7 @@ _020CD328: .word g2DGChar
 _020CD32C: .word g3DSpriteCtrl
 _020CD330: .word gWirelessUtil
 _020CD334: .word gAllocator
-_020CD338: .word unk_020A0640
+_020CD338: .word gGameData
 	arm_func_end FUN_ov4_020cd1a0
 
 	arm_func_start FUN_ov4_020cd33c
@@ -19044,7 +19044,7 @@ FUN_ov4_020cd33c: ; 0x020CD33C
 	strne r0, [r5, #0x994]
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_020CD428: .word unk_020A0640
+_020CD428: .word gGameData
 _020CD42C: .word g3DPlaneCtrl
 	arm_func_end FUN_ov4_020cd33c
 
@@ -21882,7 +21882,7 @@ _020CFC80:
 _020CFD08: .word unk_020A0700
 _020CFD0C: .word unk_020A0B00
 _020CFD10: .word unk_020A0C3C
-_020CFD14: .word unk_020A0640
+_020CFD14: .word gGameData
 _020CFD18: .word unk_020A0C68
 _020CFD1C: .word unk_020A0DB0
 _020CFD20: .word unk_020A0EF8
@@ -22727,7 +22727,7 @@ _020D0984:
 _020D0990: .word unk_020A0700
 _020D0994: .word unk_020A0B00
 _020D0998: .word unk_020A0C3C
-_020D099C: .word unk_020A0640
+_020D099C: .word gGameData
 _020D09A0: .word unk_020A0C68
 _020D09A4: .word unk_020A0DB0
 _020D09A8: .word unk_020A0EF8
@@ -24015,7 +24015,7 @@ _020D1C14:
 _020D1C9C: .word unk_020A0700
 _020D1CA0: .word unk_020A0B00
 _020D1CA4: .word unk_020A0C3C
-_020D1CA8: .word unk_020A0640
+_020D1CA8: .word gGameData
 _020D1CAC: .word unk_020A0C68
 _020D1CB0: .word unk_020A0DB0
 _020D1CB4: .word unk_020A0EF8
@@ -25359,7 +25359,7 @@ _020D2F30: .word ov4_020DB91C
 _020D2F34: .word gAudioPlayer
 _020D2F38: .word ov4_020DB938
 _020D2F3C: .word gWirelessUtil
-_020D2F40: .word unk_020A0640
+_020D2F40: .word gGameData
 _020D2F44: .word ov4_020DB968
 _020D2F48: .word ov4_020DB988
 	arm_func_end FUN_ov4_020d2468
@@ -28224,7 +28224,7 @@ _020D5784:
 	bl FUN_ov4_020d2468
 	add sp, sp, #0x100
 	ldmfd sp!, {r4, r5, r6, pc}
-_020D57D0: .word unk_020A0640
+_020D57D0: .word gGameData
 _020D57D4: .word gAudioPlayer
 _020D57D8: .word ov4_020DBB80
 _020D57DC: .word g3DPlaneCtrl
@@ -30574,7 +30574,7 @@ FUN_ov4_020d773c: ; 0x020D773C
 	add sp, sp, #0x20
 	ldmfd sp!, {r4, pc}
 _020D77E0: .word gBgMenuManager
-_020D77E4: .word unk_020A0640
+_020D77E4: .word gGameData
 	arm_func_end FUN_ov4_020d773c
 
 	arm_func_start FUN_ov4_020d77e8

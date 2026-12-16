@@ -9,3 +9,4 @@
 | 2026-12-16 | overlay102/overlay102.s | match, first build (vtable + path string kept in asm/ov102_data.s) | decompile ov102.cpp |
 | 2026-12-16 | overlay107/overlay107.s | match, first build (vtable + format strings kept in asm/ov107_data.s) | decompile ov107.cpp |
 | 2026-12-16 | src/ov116.cpp, src/ov117.cpp rework | match: CSubPlayScreenShoot / CSubPlayScreenAntiShoot subclass CSubPlayScreenEncount (ov1); compiler emits vtables, D0/D1; asm/ov116_data.s, asm/ov117_data.s gone | rework ov116/ov117 as CSubPlayScreenEncount subclasses |
+| 2026-12-16 | src/ov102.cpp, src/ov107.cpp rework | match: CSubTitleScreenPhone (SCENE_TITLE_PHONE) and CSubMenuScreenBackground (SCENE_MENU_BG) as CommonSubScreen classes; compiler emits vtables, D0/D1 and the path literals; asm/ov102_data.s, asm/ov107_data.s gone | rework ov102/ov107 as CommonSubScreen classes |

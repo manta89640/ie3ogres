@@ -4,11 +4,11 @@
 .public _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
 .public _ZN14CBgMenuManager9setBoundsE12EngineSelectiiiii
 .public _ZN14CScreenManager8popSceneE12EngineSelect
-.public unk_0209A454
+.public gSceneParams
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN6Thread5YieldEv
-.public unk_020A0640
+.public gGameData
 .public unk_02099E8F
 .public unk_0209A124
 .public MI_CpuFill8

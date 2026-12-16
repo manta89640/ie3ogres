@@ -35,7 +35,7 @@
 .public FUN_ov16_020eeca0
 .public FUN_ov1_020db2ac
 .public FUN_ov16_020f2fa8
-.public unk_020A0640
+.public gGameData
 .public _ZN7Archive5CloseEP9SFileDatai
 .public FUN_ov16_020eedb8
 .public _ZdlPv

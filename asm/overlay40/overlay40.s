@@ -565,7 +565,7 @@ FUN_ov40_0211a5d0: ; 0x0211A5D0
 	bl FUN_0206f9ec
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A600: .word gLogicThink
-_0211A604: .word unk_020A0640
+_0211A604: .word gGameData
 	arm_func_end FUN_ov40_0211a5d0
 
 	arm_func_start FUN_ov40_0211a608
@@ -2589,7 +2589,7 @@ _0211C1A0:
 _0211C2C4: .word gSprButtonCtrl
 _0211C2C8: .word gSprAnimCtrl
 _0211C2CC: .word g3DPlaneCtrl
-_0211C2D0: .word unk_020A0640
+_0211C2D0: .word gGameData
 _0211C2D4: .word gWirelessUtil
 _0211C2D8: .word gBgMenuManager
 _0211C2DC: .word ov40_0211CA6C
@@ -2746,7 +2746,7 @@ _0211C4CC:
 	add r0, r1, r0, ror #27
 	str r0, [r4, #0x14]
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211C4FC: .word unk_020A0640
+_0211C4FC: .word gGameData
 _0211C500: .word gWirelessUtil
 _0211C504: .word gSprAnimCtrl
 _0211C508: .word gDeltaTime
@@ -2872,7 +2872,7 @@ _0211C664:
 	mov r1, #0
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
 	ldmfd sp!, {r4, r5, r6, pc}
-_0211C6A4: .word unk_020A0640
+_0211C6A4: .word gGameData
 _0211C6A8: .word gSprButtonCtrl
 _0211C6AC: .word gSprAnimCtrl
 _0211C6B0: .word gLogicThink

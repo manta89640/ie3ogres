@@ -30,8 +30,8 @@
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gDeltaTime
-.public unk_020A0640
-.public unk_0209A454
+.public gGameData
+.public gSceneParams
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov16_0210e9d8

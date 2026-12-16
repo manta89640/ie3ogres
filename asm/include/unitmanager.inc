@@ -12,7 +12,7 @@
 .public FUN_0204ea4c
 .public FUN_0204c078
 .public FUN_02073f10
-.public unk_020A0640
+.public gGameData
 .public MIi_CpuCopyFast
 .public FUN_02073d24
 .public FUN_0204fb60

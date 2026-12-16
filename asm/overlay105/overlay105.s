@@ -2287,7 +2287,7 @@ FUN_ov105_02126cc4: ; 0x02126CC4
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02126D6C: .word unk_020A0640
+_02126D6C: .word gGameData
 _02126D70: .word gBgMenuManager
 _02126D74: .word gWirelessUtil
 	arm_func_end FUN_ov105_02126cc4

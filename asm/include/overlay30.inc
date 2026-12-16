@@ -35,9 +35,9 @@
 .public FUN_0206c5d8
 .public unk_020A9C40
 .public unk_0209A11C
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_02044798
-.public unk_0209A454
+.public gSceneParams
 .public FUN_0204c778
 .public FUN_0206c718
 .public FUN_0206d6d8

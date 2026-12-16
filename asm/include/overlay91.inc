@@ -17,7 +17,7 @@
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public g3DPlaneCtrl
 .public _ZN10C3DSprFile7releaseEi
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f0a30
 .public FUN_02070530
 .public FUN_0204d7fc
@@ -95,7 +95,7 @@
 .public FUN_ov16_020eedb8
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
-.public unk_0209A454
+.public gSceneParams
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

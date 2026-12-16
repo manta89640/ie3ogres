@@ -971,7 +971,7 @@ _02030CC4:
 	add sp, sp, #0x40
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _02030CF4:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	strb r6, [r4, #0x2e]
 	strb r6, [r4, #0x2f]
 	mov r1, r5
@@ -1129,7 +1129,7 @@ _02030F38:
 	add sp, sp, #0x40
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _02030F40: .word unk_020A9C40
-_02030F44: .word unk_0209A454
+_02030F44: .word gSceneParams
 _02030F48: .word g2DAdventureLogic
 _02030F4C: .word unk_0208FCF8
 _02030F50: .word unk_020AF81C
@@ -4125,7 +4125,7 @@ _02033938:
 _02033984: .word g3DPlaneCtrl
 _02033988: .word unk_0208C364
 _0203398C: .word unk_0208C36C
-_02033990: .word unk_020A0640
+_02033990: .word gGameData
 _02033994: .word gAudioPlayer
 	arm_func_end FUN_02033148
 
@@ -10506,7 +10506,7 @@ FUN_020391a8: ; 0x020391A8
 	cmp r0, #0
 	beq _02039200
 _020391E0:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	cmp r0, #0
 	add r0, sp, #0x10
 	bne _020391F8
@@ -10535,7 +10535,7 @@ _02039214:
 	cmp r0, #0
 	beq _02039264
 _02039244:
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	cmp r0, #0
 	add r0, sp, #0x50
 	bne _0203925C
@@ -10747,7 +10747,7 @@ _02039544:
 	add sp, sp, #0x90
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0203956C: .word gLogicThink
-_02039570: .word unk_020A0640
+_02039570: .word gGameData
 _02039574: .word unk_0208FE24
 _02039578: .word unk_0208FE38
 _0203957C: .word unk_0208FE4C
@@ -11344,14 +11344,14 @@ _02039D38:
 	sub r0, r4, #2
 	cmp r11, r0
 	bne _02039E18
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r5, _02039F04 ; =gLogicThink
 	mov r1, r0
 	mov r0, r5
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r4, r0
 	ldrb r6, [r4, #0x43]
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 _02039DE8:
 	mov r1, r0
 	mov r0, r5
@@ -11549,13 +11549,13 @@ FUN_0203a058: ; 0x0203A058
 	sub r1, r6, #1
 	cmp r0, r1
 	bne _0203A0C0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r7, _0203A2F8 ; =gLogicThink
 	mov r1, r0
 	mov r0, r7
 	bl _ZN11CLogicThink11getTeamInfoEi
 	ldrb r6, [r0, #0x43]
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 _0203A0A8:
 	mov r1, r0
 	mov r0, r7
@@ -12211,7 +12211,7 @@ _0203AA2C: .word unk_0208C35C
 _0203AA30: .word gLogicThink
 _0203AA34: .word gUtilGame
 _0203AA38: .word 0x51EB851F
-_0203AA3C: .word unk_020A0640
+_0203AA3C: .word gGameData
 _0203AA40: .word g3DPlaneCtrl
 _0203AA44: .word unk_0208FEF4
 _0203AA48: .word unk_0209A200
@@ -15906,7 +15906,7 @@ _0203DC9C:
 	str r1, [r0, #0x3d0]
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-_0203DDC0: .word unk_020A0640
+_0203DDC0: .word gGameData
 _0203DDC4: .word gUtilGame
 _0203DDC8: .word unk_0209A200
 _0203DDCC: .word g3DPlaneCtrl
@@ -16031,7 +16031,7 @@ _0203DF2C:
 	str r1, [r0, #0x3d0]
 	ldmfd sp!, {r4, pc}
 _0203DF68: .word g3DPlaneCtrl
-_0203DF6C: .word unk_020A0640
+_0203DF6C: .word gGameData
 _0203DF70: .word gUtilGame
 _0203DF74: .word gAudioPlayer
 _0203DF78: .word 0x0000407D

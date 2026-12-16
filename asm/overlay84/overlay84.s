@@ -72,7 +72,7 @@ FUN_ov84_02119fc0: ; 0x02119FC0
 	mov r0, r4
 	bl FUN_02046730
 	mov r4, r0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	bl FUN_ov16_020f0920
 	cmp r0, r4
 	addeq sp, sp, #4
@@ -322,7 +322,7 @@ _0211A2F8:
 	bl FUN_ov84_0211a3f8
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
-_0211A314: .word unk_020A0640
+_0211A314: .word gGameData
 _0211A318: .word ov84_0211BE54
 _0211A31C: .word ov84_0211BC08
 _0211A320: .word ov84_0211BE74
@@ -334,7 +334,7 @@ FUN_ov84_0211a328: ; 0x0211A328
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #8
 	mov r10, r0
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211A3F0 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -709,7 +709,7 @@ _0211A7DC:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211A858: .word g3DPlaneCtrl
-_0211A85C: .word unk_020A0640
+_0211A85C: .word gGameData
 	arm_func_end FUN_ov84_0211a6ec
 
 	arm_func_start FUN_ov84_0211a860
@@ -1093,7 +1093,7 @@ _0211AD94:
 	ldr r0, [r4, #0xc8]
 	cmp r5, r0
 	blt _0211AD50
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	ldr r2, _0211AE30 ; 0x02099EF0
 	mov r1, r0
 	ldr r0, [r2]
@@ -1130,7 +1130,7 @@ _0211AD94:
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0211AE30: .word gUtilGame
-_0211AE34: .word unk_020A0640
+_0211AE34: .word gGameData
 _0211AE38: .word gSprAnimCtrl
 	arm_func_end FUN_ov84_0211ad38
 
@@ -1343,7 +1343,7 @@ FUN_ov84_0211af68: ; 0x0211AF68
 _0211B124: .word g2DGChar
 _0211B128: .word g3DSpriteCtrl
 _0211B12C: .word gSprAnimCtrl
-_0211B130: .word unk_020A0640
+_0211B130: .word gGameData
 _0211B134: .word g3DPlaneCtrl
 	arm_func_end FUN_ov84_0211af68
 
@@ -1462,7 +1462,7 @@ FUN_ov84_0211b2a0: ; 0x0211B2A0
 	mov r5, r0
 	ldr r0, [r4]
 	bl FUN_ov126_02136ac4
-	bl FUN_ov16_020f081c
+	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, [r4]
 	add r2, r5, #0xb0
@@ -2046,7 +2046,7 @@ _0211BA9C:
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211BAD4: .word g2DGChar
-_0211BAD8: .word unk_020A0640
+_0211BAD8: .word gGameData
 _0211BADC: .word gSprAnimCtrl
 _0211BAE0: .word gDeltaTime
 _0211BAE4: .word g3DSpriteCtrl

@@ -2232,7 +2232,7 @@ _0211BE70: .word gDeltaTime
 _0211BE74: .word gSprAnimCtrl
 _0211BE78: .word g3DPlaneCtrl
 _0211BE7C: .word gAudioPlayer
-_0211BE80: .word unk_0209A454
+_0211BE80: .word gSceneParams
 _0211BE84: .word unk_020A9C40
 	arm_func_end FUN_ov23_0211ba54
 

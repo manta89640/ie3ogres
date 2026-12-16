@@ -24,13 +24,13 @@
 #include "gamemodes.hpp"              // for SetNextMode, GAME_MODE_TITLE
 #include "graphics.hpp"               // for LoadTempPaletteFromPac, SetupScreen, ENGINE_MAIN, FadeInScreen, FadeScreensBlack, IsScreenFading, ENGINE_SUB
 #include "pac.hpp"                    // for PAC_PSC
-#include "unk_020A0640.hpp"           // for UnkClass_020A0640, unk_020A0640
+#include "GameData.hpp"               // for CGameData, gGameData
 #include "init/arm9_init.hpp"         // IWYU pragma: keep
 // clang-format on
 
 void CMainEndrollScreenInit::updateKeys(u16 pressed, u16 held)
 {
-    if (this->unk1F4) {
+    if (this->fromMovieView) {
         if (pressed & PAD_BUTTON_A) {
             this->returnToTitle();
         }
@@ -43,7 +43,7 @@ void CMainEndrollScreenInit::updateKeys(u16 pressed, u16 held)
 
 void CMainEndrollScreenInit::updateTP(TPData *tp)
 {
-    if (this->unk1F4) {
+    if (this->fromMovieView) {
         if ((this->state == STATE_FIN) && (tp->touch == TP_TOUCH_ON)) {
             this->returnToTitle();
         }
@@ -165,7 +165,7 @@ void CMainEndrollScreenInit::init(void)
     this->unk1E8 = 0;
     this->unk1F0 = FALSE;
     this->unk1EC = 0;
-    this->unk1F4 = 0;
+    this->fromMovieView = 0;
 
     MI_CpuClear8(&this->shared, sizeof(this->shared));
     this->shared.subFinished = FALSE;
@@ -182,7 +182,7 @@ void CMainEndrollScreenInit::update(BOOL param1)
 
     switch (this->state) {
     case STATE_INIT:
-        this->unk1F4 = unk_020A0640.unkAF;
+        this->fromMovieView = gGameData.fromMovieView;
 
         G2_SetBG1Offset(0, this->vOffsetB);
         G2_SetBG2Offset(0, this->vOffsetA);

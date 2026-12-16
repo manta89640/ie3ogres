@@ -1,10 +1,10 @@
 .public unk_020A0700
 .public FUN_0206c6fc
 .public FUN_0206cd90
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public gUnitMan
-.public unk_020A0640
+.public gGameData
 .public unk_020A0B00
 .public FUN_02074538
 .public FUN_020744f0

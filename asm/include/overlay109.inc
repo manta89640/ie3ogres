@@ -53,10 +53,10 @@
 .public FUN_0205107c
 .public FUN_0204fbe8
 .public FUN_0206cbf8
-.public FUN_ov16_020f081c
+.public _Z14GetUserTeamIdxv
 .public FUN_0204b2f4
 .public unk_02099E98
-.public unk_0209A454
+.public gSceneParams
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gBgMenuManager
 .public FUN_0206d9b0
@@ -74,7 +74,7 @@
 .public FUN_0206d6c4
 .public FUN_0206d4fc
 .public unk_020A06BC
-.public unk_020A0640
+.public gGameData
 .public unk_020A1540
 .public MI_CpuCopy8
 .public FUN_0206ed40

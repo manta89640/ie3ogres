@@ -2256,7 +2256,7 @@ _0211BFE8:
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211BFF0: .word 0x04000008
-_0211BFF4: .word unk_020A0640
+_0211BFF4: .word gGameData
 	arm_func_end FUN_ov24_0211ae6c
 
 	arm_func_start FUN_ov24_0211bff8
