@@ -23,9 +23,9 @@ FUN_ov89_02119f00: ; 0x02119F00
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
 	blx r1
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #0xc
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r6, #8
 	add r0, r4, #0x18
 	mov r1, r7
@@ -145,7 +145,7 @@ _0211A100:
 	mov r0, r4
 	mov r1, #2
 	bl FUN_ov89_0211ad74
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	ldr r0, [r4, #8]
 	mov r1, #0
 	ldr r2, [r0]

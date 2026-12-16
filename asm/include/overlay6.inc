@@ -13,10 +13,10 @@
 .public _ZN14CScreenManager15getCurSceneMainEv
 .public _ZN14CScreenManager15getNextSceneSubEv
 .public _ZN14CScreenManager14getCurSceneSubEv
-.public FUN_ov16_020f3f60
-.public FUN_ov16_020f4894
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f51a8
+.public _Z21SetupMainGraphicsModei
+.public _Z20SetupSubGraphicsModei
+.public _Z21ResetMainGraphicsModev
+.public _Z20ResetSubGraphicsModev
 .public MIi_CpuClearFast
 .public _ZN14CScreenManagerD2Ev
 .public _ZdlPv

@@ -17,8 +17,8 @@
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public FUN_ov16_02110558
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f3f60
+.public _Z21ResetMainGraphicsModev
+.public _Z21SetupMainGraphicsModei
 .public GX_SetGraphicsMode
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0

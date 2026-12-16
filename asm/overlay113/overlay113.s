@@ -1857,7 +1857,7 @@ FUN_ov113_021266f4: ; 0x021266F4
 	blx r2
 	mov r6, #6
 	mov r0, r6
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	mov r9, #0
 	sub r8, r9, #1
 	ldr r0, _02126840 ; =gBgMenuManager

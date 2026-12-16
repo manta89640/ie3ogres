@@ -2,7 +2,7 @@
 .public _ZN10C3DVramMan10getTexSizeE10GXTexSizeS10GXTexSizeT8GXTexFmt
 .public _ZN10C3DVramMan11getPlttSizeE8GXTexFmt
 .public _ZN10C3DVramMan13getResKeyAddrEP13SVRAMResourcePm
-.public FUN_02053a5c
+.public _Z16DepthFromScreenYl
 .public _ZN10C3DSprFile4initEi
 .public _ZN10C3DSprFile5clearEv
 .public _ZN10C3DSprFile11tryFinalizeEP11C3DSprSheet
@@ -14,7 +14,7 @@
 .public _ZN10C3DSprFile14getPaletteDataEP11C3DSprSheetPm
 .public _ZN10C3DSprFile11getMetadataEiPm
 .public _ZN10C3DSprFile11getMetadataEP11C3DSprSheetPm
-.public WorldToMatchCamera
+.public _Z18WorldToMatchCamerallPlS_
 .public FUN_ov16_020f7c34
 .public FX_SinCosTable_
 .public FX_Sqrt
@@ -527,14 +527,14 @@ _02115250:
 	mov r0, r1, asr #0xb
 	add r0, r1, r0, lsr #20
 	mov r0, r0, asr #0xc
-	bl FUN_02053a5c
+	bl _Z16DepthFromScreenYl
 	cmp r0, #0
 	ble _02115298
 	ldr r1, [sp, #0x120]
 	mov r0, r1, asr #0xb
 	add r0, r1, r0, lsr #20
 	mov r0, r0, asr #0xc
-	bl FUN_02053a5c
+	bl _Z16DepthFromScreenYl
 	mov r0, r0, lsl #0xc
 	bl _fflt
 	mov r1, r0
@@ -546,7 +546,7 @@ _02115298:
 	mov r0, r1, asr #0xb
 	add r0, r1, r0, lsr #20
 	mov r0, r0, asr #0xc
-	bl FUN_02053a5c
+	bl _Z16DepthFromScreenYl
 	mov r0, r0, lsl #0xc
 	bl _fflt
 	mov r1, #0x3f000000
@@ -568,7 +568,7 @@ _021152D0:
 	add r3, sp, #0x18
 	mov r0, r0, asr #0xc
 	mov r1, r1, asr #0xc
-	bl WorldToMatchCamera
+	bl _Z18WorldToMatchCamerallPlS_
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0
 	mov r0, r0, lsl #0xc

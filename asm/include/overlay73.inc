@@ -45,8 +45,8 @@
 .public _Z12CreateCanvasP7SCanvasii
 .public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f3f60
+.public _Z21ResetMainGraphicsModev
+.public _Z21SetupMainGraphicsModei
 .public GX_SetGraphicsMode
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public FUN_0206c270

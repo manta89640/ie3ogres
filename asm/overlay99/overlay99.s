@@ -499,7 +499,7 @@ FUN_ov99_021253c8: ; 0x021253C8
 	ldr r2, [r2, #0x28]
 	blx r2
 	mov r0, #6
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	ldr r0, _0212546C ; =gBgMenuManager
 	mov r1, r4
 	bl _ZN14CBgMenuManager4initE12EngineSelect

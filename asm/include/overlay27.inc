@@ -8,8 +8,8 @@
 .public _ZN10C3DSprFile8freeVramEi
 .public _ZN10C3DSprFile7releaseEi
 .public _ZdlPv
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f3f60
+.public _Z21ResetMainGraphicsModev
+.public _Z21SetupMainGraphicsModei
 .public GX_SetGraphicsMode
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0

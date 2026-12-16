@@ -14,7 +14,7 @@ FUN_ov60_02119f00: ; 0x02119F00
 	cmpeq r0, #0
 	beq _02119F28
 	mov r0, #6
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 _02119F28:
 	ldr r0, [r6, #4]
 	bl _ZN14CScreenManager18getLoadedSceneMainEv
@@ -198,9 +198,9 @@ _0211A1BC:
 _0211A1C4:
 	mov r0, r6
 _0211A1C8:
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r0, r5
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 _0211A1D4:
 	ldr r4, _0211A214 ; =gLogicThink
 	mov r1, #0

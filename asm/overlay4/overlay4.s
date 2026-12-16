@@ -582,9 +582,9 @@ FUN_ov4_020bd304: ; 0x020BD304
 FUN_ov4_020bd310: ; 0x020BD310
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 	mov r0, #0xc
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	mov r4, #1
 	ldr r0, _020BD374 ; =gBgMenuManager
 	mov r1, r4
@@ -715,7 +715,7 @@ _020BD4B0:
 	mov r1, r5
 	add r0, r4, #0x34
 	bl _Z12FreeCanvasesP7SCanvasi
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 	ldr r0, [r4, #4]
 	mov r1, r5
 	ldr r2, [r0]
@@ -1305,7 +1305,7 @@ FUN_ov4_020bdcdc: ; 0x020BDCDC
 	ldr r2, [r2, #0x28]
 	blx r2
 	mov r0, #6
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	mov r3, #0
 	sub r2, r3, #1
 	ldr r0, _020BDD60 ; =gBgMenuManager
@@ -1930,9 +1930,9 @@ _020BE474:
 	mov r1, r0, lsl #0x1d
 	movs r1, r1, lsr #0x1d
 	beq _020BE538
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, r5
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldr r0, _020BE6D8 ; =0x020A0640
 	mov r1, #3
 	strb r5, [r0, #0x1a]
@@ -1954,9 +1954,9 @@ _020BE538:
 	mov r0, r0, lsl #0x1a
 	movs r0, r0, lsr #0x1d
 	beq _020BE58C
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, r5
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldr r0, _020BE6D8 ; =0x020A0640
 	mov r2, #6
 	strb r6, [r0, #0x1a]
@@ -2990,13 +2990,13 @@ FUN_ov4_020bf35c: ; 0x020BF35C
 	cmpne r4, #2
 	bne _020BF374
 	mov r0, #1
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 _020BF374:
 	sub r0, r4, #1
 	cmp r0, #1
 	ldmhifd sp!, {r4, pc}
 	mov r0, #1
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov4_020bf35c
 
@@ -3006,12 +3006,12 @@ FUN_ov4_020bf38c: ; 0x020BF38C
 	movs r4, r1
 	cmpne r4, #2
 	bne _020BF3A0
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 _020BF3A0:
 	sub r0, r4, #1
 	cmp r0, #1
 	bhi _020BF3B0
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 _020BF3B0:
 	cmp r4, #2
 	ldmnefd sp!, {r4, pc}
@@ -3570,12 +3570,12 @@ FUN_ov4_020bfac0: ; 0x020BFAC0
 _020BFB04:
 	ldr r1, _020BFB2C ; =0x020D97A8
 	add r0, r4, #0x10
-	bl FUN_ov16_020f2a18
+	bl _ZN5Movie5StartEP10SMovieInfoPKc
 	ldmfd sp!, {r4, pc}
 _020BFB14:
 	ldr r1, _020BFB30 ; =0x020D97B0
 	add r0, r4, #0x10
-	bl FUN_ov16_020f2a18
+	bl _ZN5Movie5StartEP10SMovieInfoPKc
 	ldmfd sp!, {r4, pc}
 _020BFB24: .word gConfig
 _020BFB28: .word ov4_020D97A0
@@ -3593,11 +3593,11 @@ FUN_ov4_020bfb34: ; 0x020BFB34
 	cmp r0, #2
 	ldmnefd sp!, {r4, pc}
 _020BFB50:
-	bl FUN_ov16_020f2aa4
+	bl _ZN5Movie9GetStatusEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, pc}
 	add r0, r4, #0x10
-	bl FUN_ov16_020f2a74
+	bl _ZN5Movie9FreeStackEP10SMovieInfo
 	mov r1, #0
 	ldr r0, [r4, #4]
 	mov r2, #0xa
@@ -3608,9 +3608,9 @@ _020BFB50:
 
 	arm_func_start FUN_ov4_020bfb7c
 FUN_ov4_020bfb7c:
-	ldr r12, _020BFB84 ; =FUN_ov16_020f2ab4
+	ldr r12, _020BFB84 ; =_ZN5Movie6UpdateEv
 	bx r12
-_020BFB84: .word FUN_ov16_020f2ab4
+_020BFB84: .word _ZN5Movie6UpdateEv
 	arm_func_end FUN_ov4_020bfb7c
 
 	arm_func_start FUN_ov4_020bfb88
@@ -4881,10 +4881,10 @@ _020C0CCC: .word gBgMenuManager
 FUN_ov4_020c0cd0: ; 0x020C0CD0
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r7, #1
 	mov r0, r7
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldr r0, _020C0D30 ; =gLogicThink
 	bl FUN_0206f6b4
 	mov r6, #0
@@ -16350,10 +16350,10 @@ _020CAE00:
 	ldr r0, _020CB130 ; =0x0209A454
 	str r1, [r7, #0x48]
 	strb r5, [r0, #0x80]
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r6, #1
 	mov r0, r6
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldr r0, _020CB134 ; =0x020A0640
 	strb r5, [r0, #0x1a]
 	strb r5, [r7, #0x71]
@@ -16837,9 +16837,9 @@ FUN_ov4_020cb438: ; 0x020CB438
 	ldrb r0, [r4, #0x241]
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #4
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldmfd sp!, {r4, r5, r6, pc}
 _020CB524: .word gBgMenuManager
 _020CB528: .word unk_0209A070
@@ -18103,7 +18103,7 @@ FUN_ov4_020cc5dc: ; 0x020CC5DC
 	ldr r2, [r2, #0x28]
 	blx r2
 	mov r0, #6
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	add r0, r10, #0xc
 	mov r4, #8
 	ldr r2, _020CD148 ; =0x020A0640
@@ -18971,9 +18971,9 @@ _020CD2CC:
 	bl _ZN10CAllocator10deallocateEPv
 	ldr r0, _020CD338 ; =0x020A0640
 	strb r4, [r0, #0xad]
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #1
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020CD324: .word g3DPlaneCtrl
 _020CD328: .word g2DGChar
@@ -30783,7 +30783,7 @@ FUN_ov4_020d7ab8: ; 0x020D7AB8
 	ldr r2, [r2, #0x28]
 	blx r2
 	mov r0, #6
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	mov r3, #0
 	sub r2, r3, #1
 	ldr r0, _020D7B38 ; =gBgMenuManager
@@ -30881,7 +30881,7 @@ FUN_ov4_020d7bec: ; 0x020D7BEC
 	mov r1, r4
 	add r0, r5, #0x20
 	bl _Z12FreeCanvasesP7SCanvasi
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 	ldr r0, [r5, #4]
 	bl _ZN14CScreenManager15getCurSceneMainEv
 	cmp r0, #0x10

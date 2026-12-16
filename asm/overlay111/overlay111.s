@@ -934,7 +934,7 @@ FUN_ov111_0212595c: ; 0x0212595C
 	ldr r2, [r2, #0x28]
 	blx r2
 	mov r0, #6
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	mov r4, #0
 	mov r1, r4
 	add r0, r6, #0x130
@@ -1108,7 +1108,7 @@ _02125BB4:
 	ldr r0, _02125BF0 ; =gBgMenuManager
 	mov r1, r5
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 	ldr r0, [r4, #4]
 	mov r1, r5
 	ldr r2, [r0]

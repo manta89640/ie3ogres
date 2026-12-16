@@ -8,10 +8,10 @@
 #include "C3DVramMan.hpp"
 #include "C3DVramMan.hpp"
 #include "pac.hpp"
+#include "StringUtil.hpp"
 
 #include "init/arm9_init.hpp"
 
-/* TODO: Create header */ extern "C" void FUN_020538b0(char *dst, const char *src, size_t n);
 
 void CNsbResourceMan::increase(size_t size)
 {
@@ -116,7 +116,7 @@ u32 CNsbResourceMan::calcHash(const char *str, size_t offset, size_t size, u32 t
     SNsbResourceKey key;
 
     MI_CpuClearFast(&key, sizeof(key));
-    FUN_020538b0(key.name, str, sizeof(key.name));
+    CopyFileName(key.name, str, sizeof(key.name));
     key.offset = offset;
     key.size = size;
     key.type = type;

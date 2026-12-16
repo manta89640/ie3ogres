@@ -12,8 +12,8 @@
 .public FUN_ov16_02110578
 .public FUN_0206c110
 .public _ZdlPv
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f3f60
+.public _Z21ResetMainGraphicsModev
+.public _Z21SetupMainGraphicsModei
 .public GX_SetGraphicsMode
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0

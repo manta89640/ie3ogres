@@ -30,14 +30,14 @@
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public gSubScreen1
 .public gSubScreen0
-.public FUN_ov16_020f4894
+.public _Z20SetupSubGraphicsModei
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public gSceneParams
 .public _ZN8Graphics9FadeInSubEl
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
-.public FUN_ov16_020f51a8
+.public _Z20ResetSubGraphicsModev
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN15CommonSubScreen10updateKeysEtt

@@ -136,10 +136,10 @@ FUN_ov27_0211a08c: ; 0x0211A08C
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x24
 	mov r5, r0
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r6, #1
 	mov r0, r6
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r4, #0
 	mov r0, r6
 	mov r1, r4

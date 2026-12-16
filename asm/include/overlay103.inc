@@ -25,7 +25,7 @@
 .public _ZN8Graphics14LoadBGXCharSubEiPvm
 .public G2S_GetBG2CharPtr
 .public GXS_LoadBG2Char
-.public FUN_ov16_020f4894
+.public _Z20SetupSubGraphicsModei
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _Z13ClearCanvasesP7SCanvasi
 .public _Z12CreateCanvasP7SCanvasii
@@ -34,7 +34,7 @@
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _Z12FreeCanvasesP7SCanvasi
-.public FUN_ov16_020f51a8
+.public _Z20ResetSubGraphicsModev
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

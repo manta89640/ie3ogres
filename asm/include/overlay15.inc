@@ -34,10 +34,10 @@
 .public unk_020A9C40
 .public DWC_UpdateConnection
 .public DWC_NdProcess
-.public FUN_ov16_020f3f60
-.public FUN_ov16_020f4894
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f51a8
+.public _Z21SetupMainGraphicsModei
+.public _Z20SetupSubGraphicsModei
+.public _Z21ResetMainGraphicsModev
+.public _Z20ResetSubGraphicsModev
 .public MIi_CpuClearFast
 .public _ZN8Graphics15BlackOutScreensEv
 .public _ZN14CScreenManager8setSceneE12EngineSelect9SceneType

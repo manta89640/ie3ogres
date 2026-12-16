@@ -2114,9 +2114,9 @@ _0211BC80:
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7acquireEv
 	strb r5, [r6, #0x920]
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #1
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r0, r6
 	bl FUN_ov73_0211aa78
 	ldr r1, _0211BEAC ; =0x0400000E
@@ -2372,9 +2372,9 @@ FUN_ov73_0211c004: ; 0x0211C004
 	ldrb r0, [r4, #0x920]
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #4
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldmfd sp!, {r4, pc}
 _0211C070: .word gBgMenuManager
 _0211C074: .word unk_0209A070

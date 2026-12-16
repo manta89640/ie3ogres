@@ -887,7 +887,7 @@ FUN_ov96_021258d0: ; 0x021258D0
 	ldr r2, [r2, #0x28]
 	blx r2
 	mov r0, #0x10
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	mov r4, #0
 	mov r1, r4
 	add r0, r6, #0x24
@@ -1043,14 +1043,14 @@ _02125AF4:
 	ldr r0, _02125B2C ; =gBgMenuManager
 	mov r1, r4
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 	ldr r0, [r5, #4]
 	mov r1, r4
 	ldr r2, [r0]
 	ldr r2, [r2, #0xc]
 	blx r2
 	mov r0, #4
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	ldmfd sp!, {r3, r4, r5, pc}
 _02125B28: .word gAllocator
 _02125B2C: .word gBgMenuManager

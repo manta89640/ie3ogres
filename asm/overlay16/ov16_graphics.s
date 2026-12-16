@@ -1971,8 +1971,8 @@ _020F2710: .word gUtilGame
 _020F2714: .word FUN_ov132_02146218
 	arm_func_end FUN_ov16_020f2700
 
-	arm_func_start FUN_ov16_020f2718
-FUN_ov16_020f2718: ; 0x020F2718
+	arm_func_start _ZN5Movie4InitEv
+_ZN5Movie4InitEv: ; 0x020F2718
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r4, _020F285C ; =0x04000304
 	mov r0, #0xb
@@ -2058,16 +2058,16 @@ _020F282C:
 _020F285C: .word 0x04000304
 _020F2860: .word 0x00006884
 _020F2864: .word gMoviePlayer
-	arm_func_end FUN_ov16_020f2718
+	arm_func_end _ZN5Movie4InitEv
 
-	arm_func_start FUN_ov16_020f2868
-FUN_ov16_020f2868: ; 0x020F2868
+	arm_func_start _ZN5Movie4PlayEPv
+_ZN5Movie4PlayEPv: ; 0x020F2868
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x8c
 	ldr r5, _020F2A04 ; =0x02119ED4
 	mov r4, #0
 	ldr r8, [r5]
-	bl FUN_ov16_020f2718
+	bl _ZN5Movie4InitEv
 	ldr r0, _020F2A08 ; =0x02118474
 	mov r6, #1
 	ldr r0, [r0, #8]
@@ -2173,10 +2173,10 @@ _020F2A08: .word ov16_02118474
 _020F2A0C: .word gMoviePlayer
 _020F2A10: .word ov16_02118498
 _020F2A14: .word gAllocator
-	arm_func_end FUN_ov16_020f2868
+	arm_func_end _ZN5Movie4PlayEPv
 
-	arm_func_start FUN_ov16_020f2a18
-FUN_ov16_020f2a18: ; 0x020F2A18
+	arm_func_start _ZN5Movie5StartEP10SMovieInfoPKc
+_ZN5Movie5StartEP10SMovieInfoPKc: ; 0x020F2A18
 	stmfd sp!, {r4, lr}
 	ldr r4, _020F2A68 ; =0x02119ED4
 	str r0, [r4]
@@ -2190,7 +2190,7 @@ FUN_ov16_020f2a18: ; 0x020F2A18
 	ldr r1, [r0, #0x20]
 	cmp r1, #0
 	ldmeqfd sp!, {r4, pc}
-	ldr r0, _020F2A70 ; =FUN_ov16_020f2868
+	ldr r0, _020F2A70 ; =_ZN5Movie4PlayEPv
 	add r2, r1, #0x4000
 	mov r1, #0
 	bl _ZN6Thread6CreateEPFvPvES0_S0_
@@ -2199,11 +2199,11 @@ FUN_ov16_020f2a18: ; 0x020F2A18
 	ldmfd sp!, {r4, pc}
 _020F2A68: .word sMovieInfo
 _020F2A6C: .word gAllocator
-_020F2A70: .word FUN_ov16_020f2868
-	arm_func_end FUN_ov16_020f2a18
+_020F2A70: .word _ZN5Movie4PlayEPv
+	arm_func_end _ZN5Movie5StartEP10SMovieInfoPKc
 
-	arm_func_start FUN_ov16_020f2a74
-FUN_ov16_020f2a74: ; 0x020F2A74
+	arm_func_start _ZN5Movie9FreeStackEP10SMovieInfo
+_ZN5Movie9FreeStackEP10SMovieInfo: ; 0x020F2A74
 	stmfd sp!, {r3, lr}
 	cmp r0, #0
 	ldreq r0, _020F2A9C ; =0x02119ED4
@@ -2216,18 +2216,18 @@ FUN_ov16_020f2a74: ; 0x020F2A74
 	ldmfd sp!, {r3, pc}
 _020F2A9C: .word sMovieInfo
 _020F2AA0: .word gAllocator
-	arm_func_end FUN_ov16_020f2a74
+	arm_func_end _ZN5Movie9FreeStackEP10SMovieInfo
 
-	arm_func_start FUN_ov16_020f2aa4
-FUN_ov16_020f2aa4: ; 0x020F2AA4
+	arm_func_start _ZN5Movie9GetStatusEv
+_ZN5Movie9GetStatusEv: ; 0x020F2AA4
 	ldr r0, _020F2AB0 ; =0x02119ED4
 	ldr r0, [r0, #4]
 	bx lr
 _020F2AB0: .word sMovieInfo
-	arm_func_end FUN_ov16_020f2aa4
+	arm_func_end _ZN5Movie9GetStatusEv
 
-	arm_func_start FUN_ov16_020f2ab4
-FUN_ov16_020f2ab4: ; 0x020F2AB4
+	arm_func_start _ZN5Movie6UpdateEv
+_ZN5Movie6UpdateEv: ; 0x020F2AB4
 	stmfd sp!, {r4, r5, lr}
 	sub sp, sp, #0x1c
 	ldr r1, _020F2CC8 ; =0x04000006
@@ -2367,7 +2367,7 @@ _020F2CCC: .word gMoviePlayer
 _020F2CD0: .word sMovieInfo
 _020F2CD4: .word 0x10624DD3
 _020F2CD8: .word gFont12Manager
-	arm_func_end FUN_ov16_020f2ab4
+	arm_func_end _ZN5Movie6UpdateEv
 
 	arm_func_start FUN_ov16_020f2cdc
 FUN_ov16_020f2cdc: ; 0x020F2CDC

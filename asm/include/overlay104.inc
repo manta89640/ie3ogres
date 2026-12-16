@@ -22,7 +22,7 @@
 .public _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti
 .public GXS_LoadBG2Char
 .public _ZN8Graphics16LoadBGPaletteSubEv
-.public FUN_ov16_020f4894
+.public _Z20SetupSubGraphicsModei
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public MIi_CpuClearFast
@@ -35,7 +35,7 @@
 .public gSubScreen1
 .public gSubScreen2
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
-.public FUN_ov16_020f51a8
+.public _Z20ResetSubGraphicsModev
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN15CommonSubScreen10updateKeysEtt

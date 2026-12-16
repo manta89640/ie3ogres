@@ -10,8 +10,8 @@
 .public _ZdlPv
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
 .public _ZN14CRecordManager15getRecordHeaderEP13SRecordHeader
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f3f60
+.public _Z21ResetMainGraphicsModev
+.public _Z21SetupMainGraphicsModei
 .public GX_SetGraphicsMode
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0

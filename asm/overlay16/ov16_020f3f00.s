@@ -39,8 +39,8 @@ FUN_ov16_020f3f54: ; 0x020F3F54
 _020F3F5C: .word unk_0209A240
 	arm_func_end FUN_ov16_020f3f54
 
-	arm_func_start FUN_ov16_020f3f60
-FUN_ov16_020f3f60: ; 0x020F3F60
+	arm_func_start _Z21SetupMainGraphicsModei
+_Z21SetupMainGraphicsModei: ; 0x020F3F60
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	ldr r8, _020F47E0 ; =gGraphicsModes
 	mov r9, r0
@@ -608,10 +608,10 @@ _020F47EC: .word g3DVramMan
 _020F47F0: .word 0x0400000A
 _020F47F4: .word 0x0400000C
 _020F47F8: .word 0x04000304
-	arm_func_end FUN_ov16_020f3f60
+	arm_func_end _Z21SetupMainGraphicsModei
 
-	arm_func_start FUN_ov16_020f47fc
-FUN_ov16_020f47fc: ; 0x020F47FC
+	arm_func_start _Z21ResetMainGraphicsModev
+_Z21ResetMainGraphicsModev: ; 0x020F47FC
 	stmfd sp!, {r3, lr}
 	ldr r0, _020F488C ; =gGraphicsModes
 	ldr r0, [r0]
@@ -657,10 +657,10 @@ _020F4870:
 	ldmfd sp!, {r3, pc}
 _020F488C: .word gGraphicsModes
 _020F4890: .word unk_0209A22C
-	arm_func_end FUN_ov16_020f47fc
+	arm_func_end _Z21ResetMainGraphicsModev
 
-	arm_func_start FUN_ov16_020f4894
-FUN_ov16_020f4894: ; 0x020F4894
+	arm_func_start _Z20SetupSubGraphicsModei
+_Z20SetupSubGraphicsModei: ; 0x020F4894
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	ldr r9, _020F5180 ; =gSubGraphicsMode
 	ldr r6, _020F5184 ; =gBgMenuManager
@@ -1256,10 +1256,10 @@ _020F5198: .word 0xFFCFFFEF
 _020F519C: .word 0x00000688
 _020F51A0: .word 0x00001504
 _020F51A4: .word 0x04000304
-	arm_func_end FUN_ov16_020f4894
+	arm_func_end _Z20SetupSubGraphicsModei
 
-	arm_func_start FUN_ov16_020f51a8
-FUN_ov16_020f51a8: ; 0x020F51A8
+	arm_func_start _Z20ResetSubGraphicsModev
+_Z20ResetSubGraphicsModev: ; 0x020F51A8
 	stmfd sp!, {r3, lr}
 	ldr r0, _020F5240 ; =gGraphicsModes
 	ldr r0, [r0, #0x14]
@@ -1307,7 +1307,7 @@ _020F5224:
 	ldmfd sp!, {r3, pc}
 _020F5240: .word gGraphicsModes
 _020F5244: .word unk_0209A240
-	arm_func_end FUN_ov16_020f51a8
+	arm_func_end _Z20ResetSubGraphicsModev
 
 	arm_func_start FUN_ov16_020f5248
 FUN_ov16_020f5248: ; 0x020F5248

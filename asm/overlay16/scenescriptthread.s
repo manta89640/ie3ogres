@@ -42,9 +42,9 @@
 .public FUN_ov1_020df1dc
 .public FUN_ov1_020e3d74
 .public g3DFieldSprite
-.public FUN_ov16_020f2a18
-.public FUN_ov16_020f2aa4
-.public FUN_ov16_020f2a74
+.public _ZN5Movie5StartEP10SMovieInfoPKc
+.public _ZN5Movie9GetStatusEv
+.public _ZN5Movie9FreeStackEP10SMovieInfo
 .public FUN_020312d8
 .public FUN_02031a08
 .public FUN_02031554
@@ -4649,15 +4649,15 @@ _02101AC4:
 _02101AE0:
 	ldr r1, [r5, #0xc]
 	add r0, r6, #0x25c
-	bl FUN_ov16_020f2a18
+	bl _ZN5Movie5StartEP10SMovieInfoPKc
 	ldrsb r0, [r5, #0xb]
 	b _02101AB8
 _02101AF4:
-	bl FUN_ov16_020f2aa4
+	bl _ZN5Movie9GetStatusEv
 	cmp r0, #0
 	bne _02101B4C
 	add r0, r6, #0x25c
-	bl FUN_ov16_020f2a74
+	bl _ZN5Movie9FreeStackEP10SMovieInfo
 	ldr r0, [r5, #0x10]
 	cmp r0, #0
 	bne _02101B20

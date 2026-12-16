@@ -24,9 +24,9 @@ FUN_ov31_02119f00: ; 0x02119F00
 	cmp r0, #0x1d
 	bne _02119F5C
 _02119F48:
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #6
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	strb r6, [r4, #0x4e0]
 	b _02119F60
 _02119F5C:

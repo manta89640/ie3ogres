@@ -44,7 +44,7 @@
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public gSubScreen1
 .public gSubScreen2
-.public FUN_ov16_020f4894
+.public _Z20SetupSubGraphicsModei
 .public _ZN11AudioPlayer10playEffectEi
 .public gKeysRepeated
 .public gAudioPlayer

@@ -27,7 +27,7 @@
 .public FUN_0205afb4
 .public FUN_0205b04c
 .public _Z7GetUniti
-.public FUN_02053a5c
+.public _Z16DepthFromScreenYl
 .public FUN_ov16_020efe30
 .public _fflt
 .public _fadd

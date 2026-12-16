@@ -165,9 +165,9 @@ FUN_ov28_0211a08c: ; 0x0211A08C
 	movne r0, #1
 	moveq r0, #0
 	strb r0, [r5, #0x65]
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #2
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r0, #1
 	mov r1, r4
 	mov r2, r0

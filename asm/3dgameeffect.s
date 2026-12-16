@@ -488,7 +488,7 @@ _0205BB38:
 	mov r0, r1, asr #0xb
 	add r0, r1, r0, lsr #20
 	mov r0, r0, asr #0xc
-	bl FUN_02053a5c
+	bl _Z16DepthFromScreenYl
 	add r2, sp, #4
 	add r3, sp, #0
 	ldmia r6, {r0, r1}

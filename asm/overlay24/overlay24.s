@@ -157,12 +157,12 @@ FUN_ov24_0211a0d4: ; 0x0211A0D4
 	bne _0211A10C
 	ldr r1, _0211A11C ; =0x0211D7AC
 	add r0, r4, #0x90
-	bl FUN_ov16_020f2a18
+	bl _ZN5Movie5StartEP10SMovieInfoPKc
 	ldmfd sp!, {r4, pc}
 _0211A10C:
 	ldr r1, _0211A120 ; =0x0211D7B4
 	add r0, r4, #0x90
-	bl FUN_ov16_020f2a18
+	bl _ZN5Movie5StartEP10SMovieInfoPKc
 	ldmfd sp!, {r4, pc}
 _0211A11C: .word ov24_0211D7AC
 _0211A120: .word ov24_0211D7B4
@@ -176,7 +176,7 @@ FUN_ov24_0211a124: ; 0x0211A124
 	bl GX_ResetBankForTex
 	bl GX_ResetBankForTexPltt
 	mov r0, #2
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov24_0211a124
 
@@ -993,10 +993,10 @@ FUN_ov24_0211acec: ; 0x0211ACEC
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r4, #0
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r6, #2
 	mov r0, r6
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r5, #1
 	mov r7, r4
 	mov r0, r5
@@ -2141,12 +2141,12 @@ _0211BE10:
 	strb r0, [r5, #0x74]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211BE48:
-	bl FUN_ov16_020f2aa4
+	bl _ZN5Movie9GetStatusEv
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	add r0, r5, #0x90
-	bl FUN_ov16_020f2a74
+	bl _ZN5Movie9FreeStackEP10SMovieInfo
 	mov r0, #0x1a
 	add sp, sp, #8
 	strb r0, [r5, #0x74]
@@ -2164,9 +2164,9 @@ _0211BE88:
 	ldr r0, _0211BD48 ; =gSprButtonCtrl
 	ldr r0, [r0]
 	bl FUN_ov16_0210eb78
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, r9
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r0, r7
 	mov r1, r4
 	mov r2, r0
@@ -2202,9 +2202,9 @@ _0211BF14:
 	ldr r0, _0211BD48 ; =gSprButtonCtrl
 	ldr r0, [r0]
 	bl FUN_ov16_0210eb78
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, r9
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r0, r7
 	mov r1, r4
 	mov r2, r0
@@ -2265,7 +2265,7 @@ FUN_ov24_0211bff8: ; 0x0211BFF8
 	mov r4, r0
 	bl FUN_ov24_0211a144
 	mov r0, #1
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldr r0, _0211C034 ; =gUnitMan
 	bl FUN_ov16_020efa04
 	ldr r1, [r4, #0xd4]
@@ -2286,7 +2286,7 @@ FUN_ov24_0211c03c: ; 0x0211C03C
 	ldrb r0, [r0, #0x74]
 	cmp r0, #0x19
 	ldmnefd sp!, {r3, pc}
-	bl FUN_ov16_020f2ab4
+	bl _ZN5Movie6UpdateEv
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov24_0211c03c
 

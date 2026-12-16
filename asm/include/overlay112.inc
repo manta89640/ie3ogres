@@ -31,7 +31,7 @@
 .public G2S_GetBG2ScrPtr
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public GXS_LoadBG2Char
-.public FUN_ov16_020f4894
+.public _Z20SetupSubGraphicsModei
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _Z13ClearCanvasesP7SCanvasi
 .public _Z12CreateCanvasP7SCanvasii

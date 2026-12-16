@@ -6101,9 +6101,9 @@ FUN_ov72_0211f450: ; 0x0211F450
 	add r0, r6, #0x214
 	mov r1, r9
 	bl _Z13ClearCanvasesP7SCanvasi
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, r7
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r0, r7
 	mov r2, r7
 	mov r1, r5
@@ -6545,9 +6545,9 @@ FUN_ov72_0211fb38: ; 0x0211FB38
 	ldrb r0, [r4, #0xc15]
 	cmp r0, #0
 	beq _0211FBAC
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #4
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 _0211FBAC:
 	ldr r0, _0211FC38 ; =0x0209A0E0
 	ldrb r0, [r0]

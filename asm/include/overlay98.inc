@@ -1,10 +1,10 @@
-.public FUN_ov16_020f4894
+.public _Z20SetupSubGraphicsModei
 .public MI_CpuFill8
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public gBgMenuManager
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
-.public FUN_ov16_020f51a8
+.public _Z20ResetSubGraphicsModev
 .public gAllocator
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN8Graphics9FadeInSubEl

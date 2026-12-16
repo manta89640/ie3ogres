@@ -1267,10 +1267,10 @@ _0211B00C:
 	add r0, r1, #0x1000
 	ldrb r0, [r0, #0x958]
 	str r0, [r6, #0x54]
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r5, #1
 	mov r0, r5
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r0, r6
 	bl FUN_ov74_0211a580
 	mov r0, r5
@@ -1514,9 +1514,9 @@ FUN_ov74_0211b398: ; 0x0211B398
 	ldrb r0, [r4, #0x94c]
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #4
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldmfd sp!, {r4, pc}
 _0211B404: .word gBgMenuManager
 _0211B408: .word unk_0209A070

@@ -3571,9 +3571,9 @@ _0211D0D0:
 	ldrb r0, [r4, #0x288]
 	cmp r0, #0
 	beq _0211D124
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #4
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 _0211D124:
 	add r0, r4, #0x28c
 	mov r1, #1

@@ -118,8 +118,8 @@
 .public _ZN12CFontManager12resetSpacingEv
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public gFont12Manager
-.public FUN_ov16_020f51a8
-.public FUN_ov16_020f4894
+.public _Z20ResetSubGraphicsModev
+.public _Z20SetupSubGraphicsModei
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _Z13ClearCanvasesP7SCanvasi
 .public _Z12CreateCanvasP7SCanvasii
@@ -155,8 +155,8 @@
 .public FUN_ov16_020efa4c
 .public _ZN14CScreenManager5clearEv
 .public _ZN14CScreenManager8setSceneE12EngineSelect9SceneType
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f3f60
+.public _Z21ResetMainGraphicsModev
+.public _Z21SetupMainGraphicsModei
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public FUN_0207477c
 .public _ZN8Graphics15WhiteOutScreensEv
@@ -214,11 +214,11 @@
 .public _ZN11MoviePlayer12FUN_0202e958Ev
 .public gMoviePlayer
 .public _ZN7CConfig8getParamEPKc
-.public FUN_ov16_020f2a18
+.public _ZN5Movie5StartEP10SMovieInfoPKc
 .public gConfig
-.public FUN_ov16_020f2aa4
-.public FUN_ov16_020f2a74
-.public FUN_ov16_020f2ab4
+.public _ZN5Movie9GetStatusEv
+.public _ZN5Movie9FreeStackEP10SMovieInfo
+.public _ZN5Movie6UpdateEv
 .public GX_ResetBankForBG
 .public unk_020A1640
 .public _ZN11AudioPlayer10playEffectEi

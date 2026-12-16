@@ -52,7 +52,7 @@
 .public GXS_LoadBG1Scr
 .public GXS_LoadBG2Scr
 .public _ZN8Graphics16LoadBGPaletteSubEv
-.public FUN_ov16_020f4894
+.public _Z20SetupSubGraphicsModei
 .public MIi_CpuClear16
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public FUN_0205106c
@@ -66,7 +66,7 @@
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
-.public FUN_ov16_020f51a8
+.public _Z20ResetSubGraphicsModev
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

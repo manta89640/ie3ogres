@@ -1,4 +1,4 @@
-.public FUN_ov16_020f3f60
+.public _Z21SetupMainGraphicsModei
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public FUN_0206c9a0
 .public FUN_0206c8dc
@@ -18,7 +18,7 @@
 .public FUN_ov16_0210e0d8
 .public FUN_02045dec
 .public _ZN14CScreenManager16getNextSceneMainEv
-.public FUN_ov16_020f4894
+.public _Z20SetupSubGraphicsModei
 .public FUN_0204d0b4
 .public FUN_0204ce50
 .public unk_020AF81C

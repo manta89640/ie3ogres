@@ -1,4 +1,4 @@
-.public FUN_ov16_020f4894
+.public _Z20SetupSubGraphicsModei
 .public _ZN8Graphics12FadeSubBlackEl
 .public FUN_ov16_020efa9c
 .public FUN_ov16_020f0c30
@@ -104,7 +104,7 @@
 .public _ZN8Graphics9FadeInSubEl
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
-.public FUN_ov16_020f51a8
+.public _Z20ResetSubGraphicsModev
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

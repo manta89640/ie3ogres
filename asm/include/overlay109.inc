@@ -105,13 +105,13 @@
 .public MIi_CpuClear16
 .public MIi_CpuCopy16
 .public FUN_0204b540
-.public FUN_ov16_020f4894
+.public _Z20SetupSubGraphicsModei
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN8Graphics9FadeInSubEl
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
-.public FUN_ov16_020f51a8
+.public _Z20ResetSubGraphicsModev
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

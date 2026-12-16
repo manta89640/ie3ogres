@@ -7,10 +7,9 @@
 #include "CFileIO.hpp"
 #include "CUnitMan.hpp"
 #include "CAllocator.hpp"
+#include "StringUtil.hpp"
 // clang-format on
 
-/* TODO: Create Header */ extern "C" int FUN_ov16_020f0b58(int wearNo);
-/* TODO: Create Header */ extern "C" void FUN_02053914(char *dst, const char *src); // lowercase to uppercase
 
 namespace Archive
 {
@@ -215,8 +214,7 @@ BOOL PackHeaderRead(const char *path, u32 code, s32 *outOffset, size_t *outSize)
     return FALSE;
 }
 
-// UNSAFE: no bounds checking on data (header size or header->entryCount)
-// UNSAFE: min + max can overflow
+// UNSAFE: no bounds checks on the header size or entryCount; min + max can overflow
 // PORT: min, max, size and offset should be size_t
 BOOL PackHeaderGetOffsetAndSize(void *pkh, u32 code, s32 *outOffset, size_t *outSize)
 {
@@ -413,7 +411,7 @@ void GetBodyModelOffsetAndSize(void *pkh, Unit *unit, int wearNo, int wearType, 
     u8 bodyNo = unit->base.bodyNo;
 
     if ((unit->base.gender == GENDER_FEMALE) && ((wearType == 0) || (wearType == 2)) &&
-        (FUN_ov16_020f0b58(wearNo))) {
+        (IsFemaleVariantWear(wearNo))) {
         if (unit->base.bodyType == BODYTYPE_LARGE) {
             bodyNo = 6;
         }
@@ -562,7 +560,7 @@ BOOL SFPGetOffsetAndSize(char *filename, char *file, s32 *outOffset, size_t *out
     SFPHeader *header = reinterpret_cast<SFPHeader *>(file);
 
     char temp[256];
-    FUN_02053914(temp, filename); // lowercase to uppercase
+    CopyUpperCase(temp, filename);
     filename = strrchr(temp, '\\');
     if (!filename) {
         filename = strrchr(temp, '/');

@@ -45,8 +45,8 @@
 .public FUN_ov16_021108f0
 .public FUN_ov16_02110938
 .public FUN_ov16_02110a04
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f3f60
+.public _Z21ResetMainGraphicsModev
+.public _Z21SetupMainGraphicsModei
 .public GX_SetGraphicsMode
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
@@ -73,7 +73,7 @@
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_ov16_020f4894
+.public _Z20SetupSubGraphicsModei
 .public FUN_ov16_020efa04
 .public FUN_ov16_0210f468
 .public _ZN11AudioPlayer10playEffectEi

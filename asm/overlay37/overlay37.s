@@ -1307,7 +1307,7 @@ FUN_ov37_0211b098: ; 0x0211B098
 	mla r2, r1, r0, r2
 	add r0, r4, #0xc
 	add r1, r2, #2
-	bl FUN_ov16_020f2a18
+	bl _ZN5Movie5StartEP10SMovieInfoPKc
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov37_0211b098
 
@@ -1319,7 +1319,7 @@ FUN_ov37_0211b0d4: ; 0x0211B0D4
 	bl GX_ResetBankForTex
 	bl GX_ResetBankForTexPltt
 	mov r0, #0xc
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov37_0211b0d4
 
@@ -1687,9 +1687,9 @@ _0211B5A8:
 	and r0, r1, #1
 	add r0, r1, r0
 	str r0, [r6, #0x44]
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #0xc
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r5, #0
 	ldr r0, _0211B784 ; =gBgMenuManager
 	mov r1, r5
@@ -1935,11 +1935,11 @@ _0211B90C:
 	mov r0, #0xb
 	b _0211B8D0
 _0211B938:
-	bl FUN_ov16_020f2aa4
+	bl _ZN5Movie9GetStatusEv
 	cmp r0, #0
 	bne _0211BA04
 	add r0, r4, #0xc
-	bl FUN_ov16_020f2a74
+	bl _ZN5Movie9FreeStackEP10SMovieInfo
 	mov r0, #0xc
 	b _0211B8D0
 _0211B954:
@@ -1985,7 +1985,7 @@ _0211B9A4:
 	mov r2, #0xa
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 _0211B9EC:
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	ldr r0, [r4, #4]
 	mov r1, #0
 	ldr r2, [r0]
@@ -2051,7 +2051,7 @@ FUN_ov37_0211bac8: ; 0x0211BAC8
 	ldr r0, [r0, #8]
 	cmp r0, #0xb
 	ldmnefd sp!, {r3, pc}
-	bl FUN_ov16_020f2ab4
+	bl _ZN5Movie6UpdateEv
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov37_0211bac8
 

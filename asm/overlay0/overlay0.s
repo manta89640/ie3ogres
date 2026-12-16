@@ -1199,13 +1199,13 @@ FUN_ov0_020bdb64: ; 0x020BDB64
 	strh r0, [r2]
 	bne _020BDB8C
 	mov r0, #4
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 _020BDB8C:
 	sub r0, r4, #1
 	cmp r0, #1
 	ldmhifd sp!, {r4, pc}
 	mov r0, #4
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	ldmfd sp!, {r4, pc}
 _020BDBA4: .word 0x04000304
 	arm_func_end FUN_ov0_020bdb64
@@ -1216,12 +1216,12 @@ FUN_ov0_020bdba8: ; 0x020BDBA8
 	movs r4, r1
 	cmpne r4, #2
 	bne _020BDBBC
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 _020BDBBC:
 	sub r0, r4, #1
 	cmp r0, #1
 	bhi _020BDBCC
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 _020BDBCC:
 	cmp r4, #2
 	ldmnefd sp!, {r4, pc}
@@ -1313,9 +1313,9 @@ _020BDCB0: .word FUN_0204451c
 
 	arm_func_start FUN_ov0_020bdcb4
 FUN_ov0_020bdcb4: ; 0x020bdcb4
-	ldr r12, _020BDCBC ; =FUN_ov16_020f2ab4
+	ldr r12, _020BDCBC ; =_ZN5Movie6UpdateEv
 	bx r12
-_020BDCBC: .word FUN_ov16_020f2ab4
+_020BDCBC: .word _ZN5Movie6UpdateEv
 	arm_func_end FUN_ov0_020bdcb4
 
 	arm_func_start FUN_ov0_020bdcc0
@@ -16301,7 +16301,7 @@ FUN_ov0_020cae30: ; 0x020CAE30
 	ldr r2, [r2, #0x28]
 	blx r2
 	mov r0, #6
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	ldr r5, _020CAEF8 ; =gLogicThink
 	mov r4, #0
 	mov r0, r5
@@ -16464,7 +16464,7 @@ FUN_ov0_020cb058: ; 0x020CB058
 	ldr r0, _020CB0B8 ; =gBgMenuManager
 	mov r1, r4
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 	ldr r0, [r5, #4]
 	mov r1, r4
 	ldr r2, [r0]

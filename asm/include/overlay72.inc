@@ -77,8 +77,8 @@
 .public FUN_02044754
 .public _ZN18CBgMenuRadioButton4initEi
 .public _Z13ClearCanvasesP7SCanvasi
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f3f60
+.public _Z21ResetMainGraphicsModev
+.public _Z21SetupMainGraphicsModei
 .public GX_SetGraphicsMode
 .public _Z12CreateCanvasP7SCanvasii
 .public _ZN12C3DPlaneCtrl7acquireEv

@@ -98,7 +98,7 @@ namespace Movie
 void Init(void);
 void Play(void *arg);
 void Start(SMovieInfo *info, const char *name);
-void FUN_ov16_020f2a74(SMovieInfo *info);
+void FreeStack(SMovieInfo *info);
 EMovieStatus GetStatus(void);
 void Update(void);
 

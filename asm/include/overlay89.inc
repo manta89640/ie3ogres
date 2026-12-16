@@ -1,7 +1,7 @@
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f3f60
+.public _Z21ResetMainGraphicsModev
+.public _Z21SetupMainGraphicsModei
 .public MI_CpuFill8
 .public _ZN10CAllocator8allocateEm
 .public FUN_0206c158

@@ -88,8 +88,8 @@
 .public GX_LoadBG3Scr
 .public gMainScreen0
 .public _ZN14CScreenManager18getLoadedSceneMainEv
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f3f60
+.public _Z21ResetMainGraphicsModev
+.public _Z21SetupMainGraphicsModei
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _ZN12C3DPlaneCtrl7acquireEv

@@ -48,7 +48,7 @@ _02124D80:
 _02124D90:
 	mov r0, #6
 _02124D94:
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	mov r1, #0
 	ldr r0, [r4]
 	strb r1, [r4, #0xf]
@@ -4003,7 +4003,7 @@ FUN_ov94_021285c0: ; 0x021285C0
 	mov r1, r4
 	blx r2
 	mov r0, #6
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	mov r1, r5
 	add r0, r6, #0x98
 	mov r2, #0x90
@@ -4314,7 +4314,7 @@ _02128A34:
 	ldr r0, _02128A7C ; =gBgMenuManager
 	mov r1, r4
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 	ldr r0, [r10, #4]
 	bl _ZN14CScreenManager15getCurSceneMainEv
 	cmp r0, #0x10

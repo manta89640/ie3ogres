@@ -1511,13 +1511,13 @@ FUN_ov15_020e06f4: ; 0x020E06F4
 	cmpne r4, #2
 	bne _020E070C
 	mov r0, #1
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 _020E070C:
 	sub r0, r4, #1
 	cmp r0, #1
 	ldmhifd sp!, {r4, pc}
 	mov r0, #1
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov15_020e06f4
 
@@ -1527,12 +1527,12 @@ FUN_ov15_020e0724: ; 0x020E0724
 	movs r4, r1
 	cmpne r4, #2
 	bne _020E0738
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 _020E0738:
 	sub r0, r4, #1
 	cmp r0, #1
 	bhi _020E0748
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 _020E0748:
 	cmp r4, #2
 	ldmnefd sp!, {r4, pc}
@@ -1655,8 +1655,8 @@ _020E08DC:
 	ldr r1, [r1, #0x20]
 	blx r1
 _020E08F4:
-	bl FUN_ov16_020f47fc
-	bl FUN_ov16_020f51a8
+	bl _Z21ResetMainGraphicsModev
+	bl _Z20ResetSubGraphicsModev
 	ldr r0, [r4, #0x498]
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
@@ -5293,7 +5293,7 @@ FUN_ov15_020e3a10: ; 0x020E3A10
 	ldr r2, [r2, #0x28]
 	blx r2
 	mov r0, #6
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	mov r3, #0
 	sub r2, r3, #1
 	ldr r0, _020E3A98 ; =gBgMenuManager

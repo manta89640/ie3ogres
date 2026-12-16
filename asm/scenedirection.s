@@ -552,7 +552,7 @@ _020306A8:
 	bl _Z14GetCurrentModev
 	cmp r0, #2
 	bne _0203071C
-	bl FUN_ov16_020f2aa4
+	bl _ZN5Movie9GetStatusEv
 	cmp r0, #0
 	bne _0203071C
 	mov r0, r4

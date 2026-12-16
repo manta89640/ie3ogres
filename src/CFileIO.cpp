@@ -6,9 +6,9 @@
 
 #include "CAllocator.hpp"
 #include "archive.hpp"
+#include "StringUtil.hpp"
 // clang-format on
 
-/* TODO: Create header */ extern "C" void FUN_02053914(char *dst, const char *src); // lowercase to uppercase
 
 CFileIO::CFileIO()
 {
@@ -675,7 +675,7 @@ size_t CFileIO::readFromSFP(char *filename, void **dst, char *file)
         return 0;
     }
 
-    FUN_02053914(filename, filename); // lowercase to uppercase
+    CopyUpperCase(filename, filename);
 
     // remove subfolders: "path/to/file.SFP" -> "file.SFP"
     {

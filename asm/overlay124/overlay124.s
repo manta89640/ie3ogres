@@ -1667,9 +1667,9 @@ _02126478: .word ov124_021267AC
 FUN_ov124_0212647c: ; 0x0212647C
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 	mov r0, #0xc
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	ldr r3, _02126564 ; =0x04001008
 	mov r5, #0
 	ldrh r2, [r3]
@@ -1877,7 +1877,7 @@ _02126750:
 	ldr r0, _02126780 ; =gBgMenuManager
 	mov r1, r5
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 	ldr r0, [r4, #4]
 	mov r1, r5
 	ldr r2, [r0]

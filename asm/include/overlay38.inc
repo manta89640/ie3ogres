@@ -76,8 +76,8 @@
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN8Graphics12ClearBGXMainEi10CharFormat
-.public FUN_ov16_020f47fc
-.public FUN_ov16_020f3f60
+.public _Z21ResetMainGraphicsModev
+.public _Z21SetupMainGraphicsModei
 .public _Z12FreeCanvasesP7SCanvasi
 .public _ZdlPv
 .public FX_Sqrt

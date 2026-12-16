@@ -1830,13 +1830,13 @@ FUN_ov1_020be4a4: ; 0x020BE4A4
 	cmpne r4, #2
 	bne _020BE4BC
 	mov r0, #3
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 _020BE4BC:
 	sub r0, r4, #1
 	cmp r0, #1
 	ldmhifd sp!, {r4, pc}
 	mov r0, #3
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov1_020be4a4
 
@@ -1846,12 +1846,12 @@ FUN_ov1_020be4d4: ; 0x020BE4D4
 	movs r4, r1
 	cmpne r4, #2
 	bne _020BE4E8
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 _020BE4E8:
 	sub r0, r4, #1
 	cmp r0, #1
 	bhi _020BE4F8
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 _020BE4F8:
 	cmp r4, #2
 	ldmnefd sp!, {r4, pc}
@@ -31992,9 +31992,9 @@ _020D8444: .word FUN_0204451c
 
 	arm_func_start FUN_ov1_020d8448
 FUN_ov1_020d8448: ; 0x020D8448
-	ldr r12, _020D8450 ; =FUN_ov16_020f2ab4
+	ldr r12, _020D8450 ; =_ZN5Movie6UpdateEv
 	bx r12
-_020D8450: .word FUN_ov16_020f2ab4
+_020D8450: .word _ZN5Movie6UpdateEv
 	arm_func_end FUN_ov1_020d8448
 
 	arm_func_start FUN_ov1_020d8454

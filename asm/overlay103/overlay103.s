@@ -500,7 +500,7 @@ FUN_ov103_0212538c: ; 0x0212538C
 	ldr r2, [r2, #0x28]
 	blx r2
 	mov r0, #6
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	ldr r0, _02125414 ; =gBgMenuManager
 	mov r1, r4
 	bl _ZN14CBgMenuManager4initE12EngineSelect
@@ -636,7 +636,7 @@ FUN_ov103_02125570: ; 0x02125570
 	mov r1, r4
 	add r0, r5, #0x10
 	bl _Z12FreeCanvasesP7SCanvasi
-	bl FUN_ov16_020f51a8
+	bl _Z20ResetSubGraphicsModev
 	ldr r0, [r5, #4]
 	mov r1, r4
 	ldr r2, [r0]

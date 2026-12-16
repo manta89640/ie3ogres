@@ -41,11 +41,11 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_ov16_0210e7d0
 .public gAudioPlayer
-.public FUN_ov16_020f2a18
+.public _ZN5Movie5StartEP10SMovieInfoPKc
 .public GX_ResetBankForBG
 .public GX_ResetBankForTex
 .public GX_ResetBankForTexPltt
-.public FUN_ov16_020f3f60
+.public _Z21SetupMainGraphicsModei
 .public _ZN11MoviePlayer12FUN_0202e958Ev
 .public FUN_ov16_0210e15c
 .public FUN_ov16_0210f468
@@ -59,7 +59,7 @@
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
-.public FUN_ov16_020f47fc
+.public _Z21ResetMainGraphicsModev
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _Znam
 .public MI_CpuFill8
@@ -69,8 +69,8 @@
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN10FileSystem14IsArchiveReadyEi
 .public _ZN11AudioPlayer15isPlayingEffectEi
-.public FUN_ov16_020f2aa4
-.public FUN_ov16_020f2a74
+.public _ZN5Movie9GetStatusEv
+.public _ZN5Movie9FreeStackEP10SMovieInfo
 .public _ZN8Graphics12FadeSubBlackEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public FUN_ov16_0210e10c
@@ -81,7 +81,7 @@
 .public FUN_ov16_02116654
 .public gDeltaTime
 .public g3DSpriteCtrl
-.public FUN_ov16_020f2ab4
+.public _ZN5Movie6UpdateEv
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN12C3DPlaneCtrl7releaseEv

@@ -4,11 +4,10 @@
 
 #include "CAllocator.hpp"
 #include "pac.hpp"
+#include "ScreenProjection.hpp"
 
 #include "init/arm9_init.hpp"// IWYU pragma: keep
 
-/* TODO: Create Header */ extern "C" s32 FUN_02053a5c(s32);
-/* TODO: Create Header */ extern "C" void WorldToMatchCamera(s32 worldX, s32 worldY, s32 *matchX, s32 *matchY);
 
 void *C3DPlaneCtrl::FUN_ov16__021113cc(sfkey_t key)
 {
@@ -208,7 +207,7 @@ bool C3DPlaneCtrl::uploadMatrix(S3DPlaneSet *s, S3DPlanePart *p, bool foreground
     if (foreground) {
         if (p->flags & PLANE_FLAG_1000) {
             if (p->flags & PLANE_FLAG_2000) {
-                pos.z -= FX_F32_TO_FX32(FUN_02053a5c((pos.y / FX32_ONE) + p->texHeight));
+                pos.z -= FX_F32_TO_FX32(DepthFromScreenY((pos.y / FX32_ONE) + p->texHeight));
             }
             s32 matchX, matchY;
             WorldToMatchCamera(pos.x / FX32_ONE, pos.y / FX32_ONE, &matchX, &matchY);

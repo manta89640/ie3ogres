@@ -1854,10 +1854,10 @@ _0211B908: .word ov23_0211D010
 FUN_ov23_0211b90c: ; 0x0211B90C
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r5, #2
 	mov r0, r5
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r0, #1
 	mov r4, #0
 	mov r1, r4
@@ -2299,9 +2299,9 @@ _0211BF20:
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	mov r4, #1
 	mov r0, r4
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r0, r4
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	ldr r0, _0211BF88 ; =gUnitMan
 	bl FUN_ov16_020efa04
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}

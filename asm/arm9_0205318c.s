@@ -525,8 +525,8 @@ _020537AC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	arm_func_end FUN_0205361c
 
-	arm_func_start FUN_020538b0
-FUN_020538b0: ; 0x020538B0
+	arm_func_start _Z12CopyFileNamePcPKcm
+_Z12CopyFileNamePcPKcm: ; 0x020538B0
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	movs r6, r1
 	mov r7, r0
@@ -555,10 +555,10 @@ _02053900:
 	mov r2, r5
 	bl strncpy
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_020538b0
+	arm_func_end _Z12CopyFileNamePcPKcm
 
-	arm_func_start FUN_02053914
-FUN_02053914: ; 0x02053914
+	arm_func_start _Z13CopyUpperCasePcPKc
+_Z13CopyUpperCasePcPKc: ; 0x02053914
 	ldrsb r2, [r1]
 	mov r12, #0
 	cmp r2, #0
@@ -581,7 +581,7 @@ _02053950:
 	strb r1, [r0, r12]
 	bx lr
 _0205395C: .word __upper_mapC
-	arm_func_end FUN_02053914
+	arm_func_end _Z13CopyUpperCasePcPKc
 
 	arm_func_start PAC_GetOffset
 PAC_GetOffset: ; 0x02053960
@@ -669,14 +669,14 @@ _02053A38:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_020539e4
 
-	arm_func_start FUN_02053a5c
-FUN_02053a5c: ; 0x02053A5C
+	arm_func_start _Z16DepthFromScreenYl
+_Z16DepthFromScreenYl: ; 0x02053A5C
 	ldr r1, _02053A6C ; =0x00000F3C
 	add r0, r0, r0, lsl #1
 	sub r0, r1, r0
 	bx lr
 _02053A6C: .word 0x00000F3C
-	arm_func_end FUN_02053a5c
+	arm_func_end _Z16DepthFromScreenYl
 
 	arm_func_start FUN_02053a70
 FUN_02053a70: ; 0x02053A70

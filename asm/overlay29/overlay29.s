@@ -253,7 +253,7 @@ FUN_ov29_0211a228: ; 0x0211A228
 	mov r7, r0
 	bl FUN_ov16_020f1d64
 	mov r0, #0xe
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldr r5, _0211A620 ; =gAudioPlayer
 	mov r4, #2
 	mov r0, r5
@@ -629,7 +629,7 @@ _0211A71C:
 	mov r1, #2
 	bl _ZN11AudioPlayer12FUN_0202cf00Ei
 	mov r0, #6
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	bl FUN_ov16_020f1e14
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211A7E4: .word g3DPlaneCtrl

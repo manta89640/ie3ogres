@@ -1099,7 +1099,7 @@ FUN_ov39_0211ae20: ; 0x0211AE20
 	ldr r2, [r2, #0x28]
 	blx r2
 	mov r0, r4
-	bl FUN_ov16_020f4894
+	bl _Z20SetupSubGraphicsModei
 	cmp r4, #4
 	beq _0211AE64
 	cmp r4, #6

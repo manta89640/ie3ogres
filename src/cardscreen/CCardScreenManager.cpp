@@ -1,5 +1,5 @@
 // clang-format off
-#include "CCardScreenManager.hpp"       // for CCardScreenManager, CMainCardScreenInit, FUN_ov16_020f3f60, FUN_ov16_020f47fc, FUN_ov16_020f4894, FUN_ov16_020f51a8
+#include "CCardScreenManager.hpp"       // for CCardScreenManager, CMainCardScreenInit
 
 #include <cstddef>                      // for NULL
 
@@ -9,14 +9,11 @@
 
 #include "CScreenManager.hpp"           // for SCENE_NONE, SCENE_CARD_INIT, ScreenLoadContext, SceneType
 #include "CommonScreen.hpp"             // for CommonMainScreen, CommonSubScreen
+#include "GraphicsMode.hpp"             // for SetupMainGraphicsMode, ResetMainGraphicsMode
 #include "graphics.hpp"                 // for ENGINE_MAIN, ENGINE_SUB, WhiteOutScreens
 #include "init/arm9_init.hpp"           // IWYU pragma: keep
 // clang-format on
 
-/* TODO: Create Header */ extern "C" void FUN_ov16_020f3f60(int);
-/* TODO: Create Header */ extern "C" void FUN_ov16_020f4894(int);
-/* TODO: Create Header */ extern "C" void FUN_ov16_020f47fc(void);
-/* TODO: Create Header */ extern "C" void FUN_ov16_020f51a8(void);
 
 void CCardScreenManager::init(void)
 {
@@ -96,20 +93,20 @@ void CCardScreenManager::updateScene(void)
 void CCardScreenManager::startGraphics(u32 arg)
 {
     if ((arg == 0) || (arg == 2)) {
-        FUN_ov16_020f3f60(1);
+        SetupMainGraphicsMode(1);
     }
     if ((arg - 1) <= 1) {
-        FUN_ov16_020f4894(1);
+        SetupSubGraphicsMode(1);
     }
 }
 
 void CCardScreenManager::endGraphics(u32 arg)
 {
     if ((arg == 0) || (arg == 2)) {
-        FUN_ov16_020f47fc();
+        ResetMainGraphicsMode();
     }
     if ((arg - 1) <= 1) {
-        FUN_ov16_020f51a8();
+        ResetSubGraphicsMode();
     }
     if (arg == 2) {
         MI_CpuClearFast(reinterpret_cast<void *>(HW_LCDC_VRAM), HW_LCDC_VRAM_SIZE);

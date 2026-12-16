@@ -38,8 +38,8 @@
 .public _ZN8Graphics16LoadBGPaletteSubEv
 .public GXS_LoadOBJ
 .public GXS_LoadOBJPltt
-.public FUN_ov16_020f51a8
-.public FUN_ov16_020f4894
+.public _Z20ResetSubGraphicsModev
+.public _Z20SetupSubGraphicsModei
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public G2S_GetBG0ScrPtr
 .public G2S_GetBG1ScrPtr

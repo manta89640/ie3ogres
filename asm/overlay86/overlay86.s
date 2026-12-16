@@ -2960,9 +2960,9 @@ FUN_ov86_0211c7a0: ; 0x0211C7A0
 	bl _ZN14CScreenManager18getLoadedSceneMainEv
 	cmp r0, #0x1d
 	bne _0211C7C4
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #4
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 _0211C7C4:
 	mov r4, #0
 	mov r1, #3

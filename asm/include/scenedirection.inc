@@ -15,7 +15,7 @@
 .public g3DMagicCamera
 .public FUN_ov131_0214bdd0
 .public FUN_ov132_0213aefc
-.public FUN_ov16_020f2aa4
+.public _ZN5Movie9GetStatusEv
 .public gDeltaTime
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public FUN_ov0_020cd104

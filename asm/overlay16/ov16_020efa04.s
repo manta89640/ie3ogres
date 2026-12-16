@@ -393,8 +393,8 @@ _020EFEE0: .word unk_0209A12C
 _020EFEE4: .word unk_0209A140
 	arm_func_end FUN_ov16_020efe30
 
-	arm_func_start WorldToMatchCamera
-WorldToMatchCamera: ; 0x020EFEE8
+	arm_func_start _Z18WorldToMatchCamerallPlS_
+_Z18WorldToMatchCamerallPlS_: ; 0x020EFEE8
 	stmfd sp!, {r3, lr}
 	ldr lr, _020EFF10 ; =0x0209A12C
 	ldr r12, _020EFF14 ; =0x0209A140
@@ -407,7 +407,7 @@ WorldToMatchCamera: ; 0x020EFEE8
 	ldmfd sp!, {r3, pc}
 _020EFF10: .word unk_0209A12C
 _020EFF14: .word unk_0209A140
-	arm_func_end WorldToMatchCamera
+	arm_func_end _Z18WorldToMatchCamerallPlS_
 
 	arm_func_start FUN_ov16_020eff18
 FUN_ov16_020eff18: ; 0x020EFF18
@@ -1418,8 +1418,8 @@ _020F0B50:
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020f0b3c
 
-	arm_func_start FUN_ov16_020f0b58
-FUN_ov16_020f0b58: ; 0x020F0B58
+	arm_func_start _Z19IsFemaleVariantWeari
+_Z19IsFemaleVariantWeari: ; 0x020F0B58
 	ldr r2, _020F0B88 ; =0x021178A4
 	mov r3, #0
 _020F0B60:
@@ -1434,7 +1434,7 @@ _020F0B60:
 	mov r0, #0
 	bx lr
 _020F0B88: .word ov16_021178A4
-	arm_func_end FUN_ov16_020f0b58
+	arm_func_end _Z19IsFemaleVariantWeari
 
 	arm_func_start FUN_ov16_020f0b8c
 FUN_ov16_020f0b8c: ; 0x020F0B8C

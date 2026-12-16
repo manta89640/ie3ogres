@@ -156,9 +156,9 @@ FUN_ov26_0211a0dc: ; 0x0211A0DC
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x184
 	mov r6, r0
-	bl FUN_ov16_020f47fc
+	bl _Z21ResetMainGraphicsModev
 	mov r0, #0xf
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	mov r5, #1
 	mov r4, #0
 	mov r0, r5
@@ -1430,7 +1430,7 @@ _0211B3D4:
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	mov r0, #1
-	bl FUN_ov16_020f3f60
+	bl _Z21SetupMainGraphicsModei
 	ldr r0, _0211B430 ; =gUnitMan
 	bl FUN_ov16_020efa04
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
