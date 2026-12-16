@@ -1,12 +1,12 @@
 .public _Z13LoadPlayPic2dPKcP9SFileData
-.public FUN_ov1_020dbec4
+.public _Z17LoadPlayTeamPic2dPKcP9SFileData
 .public _Z16IsLocalLinkMatchv
-.public FUN_ov1_020dc150
+.public _Z16IsPlayCustomTeami
 .public FUN_ov1_020db4f0
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov1_020dc1f4
+.public _Z19GetPlayTeamEmblemIdi
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
-.public FUN_ov1_020dbefc
+.public _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 .public MIi_CpuClearFast
 .public DC_FlushRange
 .public gGameData
@@ -28,7 +28,7 @@
 .public _ZN8Graphics10ScreenCopyEiiiiPtS0_
 .public FUN_ov132_02143c28
 .public FUN_ov1_020db338
-.public FUN_ov126_02136e2c
+.public _ZN9CUtilGame10getPkStateEP8SPkState
 .public GXS_LoadBG1Scr
 .public GXS_LoadBG2Scr
 .public gDebugFont

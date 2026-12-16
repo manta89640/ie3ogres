@@ -19,7 +19,7 @@
 .public gAudioPlayer
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public _Z13LoadPlayPic2dPKcP9SFileData
-.public FUN_ov1_020dbec4
+.public _Z17LoadPlayTeamPic2dPKcP9SFileData
 .public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public DC_FlushRange

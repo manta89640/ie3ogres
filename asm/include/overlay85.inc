@@ -31,12 +31,12 @@
 .public gPalSkinFaceFile
 .public MIi_CpuCopy16
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov1_020dc1f4
+.public _Z19GetPlayTeamEmblemIdi
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
-.public FUN_ov1_020dbefc
-.public FUN_ov1_020dc150
+.public _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
+.public _Z16IsPlayCustomTeami
 .public _Z13LoadPlayPic2dPKcP9SFileData
-.public FUN_ov1_020dbec4
+.public _Z17LoadPlayTeamPic2dPKcP9SFileData
 .public FUN_ov16_020f0a30
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 .public FUN_ov1_020dbf50
@@ -84,7 +84,7 @@
 .public _ZN14CBgMenuManager8hideTempE12EngineSelectit
 .public _ZN8Graphics17SetBGPalettePulseE12EngineSelectii
 .public _ZN14CBgMenuManager11setBlinkingE12EngineSelecti
-.public FUN_ov1_020dbd38
+.public _Z22DrawPlayWirelessSignalii12EngineSelectiPvii
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public _Z13ClearCanvasesP7SCanvasi
 .public FUN_ov1_020db260

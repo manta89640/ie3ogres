@@ -1575,7 +1575,7 @@ _020BE118: .word ov122_02125E48
 _020BE11C: .word ov120_02125BDC
 _020BE120: .word ov118_02125EA0
 _020BE124: .word ov109_0212A6B8
-_020BE128: .word ov121_02125B10
+_020BE128: .word _ZTV16CSubPlayScreenPk+8
 _020BE12C: .word _ZTV16CSubPlayScreenWc+8
 _020BE130: .word ov114_021262E4
 _020BE134: .word ov115_02126410
@@ -19078,7 +19078,7 @@ _020CCDE8:
 	mov r0, r4
 	mov r11, #0xe
 	ldr r7, _020CD2AC ; =0x020EAB48
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	beq _020CCE60
 	and r1, r4, #1
@@ -19474,7 +19474,7 @@ _020CD348:
 	bl _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
 _020CD3B8:
 	ldr r0, [r10, #0x2bc]
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	beq _020CD430
 	ldr r1, [r10, #0x2bc]
@@ -22908,7 +22908,7 @@ _020D03F4:
 	cmp r8, #0
 	movne r9, r7
 	mov r0, r9
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	beq _020D042C
 	mla r0, r8, r4, r6
@@ -22933,14 +22933,14 @@ _020D0438:
 	beq _020D0464
 _020D0454:
 	bl _Z18GetOpponentTeamIdxv
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	bne _020D0474
 _020D0464:
 	add r1, r10, #0xa4
 	ldr r0, _020D0584 ; =0x020E87CC
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbec4
+	bl _Z17LoadPlayTeamPic2dPKcP9SFileData
 _020D0474:
 	ldr r0, _020D0588 ; =0x020E87D8
 	add r1, r10, #0x348
@@ -22956,7 +22956,7 @@ _020D049C:
 	mov r4, #0
 	mov r0, r4
 	ldr r5, [r10, #0x4a4]
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	bne _020D04FC
 	ldr r0, _020D0594 ; =gLogicThink
@@ -22976,10 +22976,10 @@ _020D049C:
 	ldr r3, [sp, #4]
 	ldr r0, _020D0598 ; =0x020E87FC
 	add r1, r10, #0x4b0
-	bl FUN_ov1_020dbefc
+	bl _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 _020D04FC:
 	mov r0, r7
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	bne _020D0558
 	ldr r0, _020D0594 ; =gLogicThink
@@ -23000,7 +23000,7 @@ _020D04FC:
 	ldr r3, [sp, #4]
 	ldr r0, _020D059C ; =0x020E8808
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbefc
+	bl _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 _020D0558:
 	add r0, r10, #0x348
 	add r0, r0, #0x15c
@@ -23191,7 +23191,7 @@ _020D07AC:
 	mov r0, r11
 	cmp r9, #0
 	movne r0, r6
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	beq _020D0800
 	mla r2, r9, r5, r10
@@ -23607,7 +23607,7 @@ _020D0E08:
 	mov r0, #0
 	cmp r9, #0
 	movne r0, #1
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	beq _020D0E74
 	mla r1, r9, r6, r10
@@ -36185,8 +36185,8 @@ _020DBD30: .word gGameData
 _020DBD34: .word gWirelessUtil
 	arm_func_end _Z22DrawWirelessSignalIconiiPvPt
 
-	arm_func_start FUN_ov1_020dbd38
-FUN_ov1_020dbd38: ; 0x020DBD38
+	arm_func_start _Z22DrawPlayWirelessSignalii12EngineSelectiPvii
+_Z22DrawPlayWirelessSignalii12EngineSelectiPvii: ; 0x020DBD38
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x20
 	ldr r4, _020DBDF4 ; =0x020A0640
@@ -36237,7 +36237,7 @@ FUN_ov1_020dbd38: ; 0x020DBD38
 _020DBDF4: .word gGameData
 _020DBDF8: .word gBgMenuManager
 _020DBDFC: .word gWirelessUtil
-	arm_func_end FUN_ov1_020dbd38
+	arm_func_end _Z22DrawPlayWirelessSignalii12EngineSelectiPvii
 
 	arm_func_start _Z13LoadPlayPic2dPKcP9SFileData
 _Z13LoadPlayPic2dPKcP9SFileData: ; 0x020DBE00
@@ -36300,8 +36300,8 @@ FUN_ov1_020dbe70: ; 0x020DBE70
 _020DBEC0: .word ov1_020E9050
 	arm_func_end FUN_ov1_020dbe70
 
-	arm_func_start FUN_ov1_020dbec4
-FUN_ov1_020dbec4: ; 0x020DBEC4
+	arm_func_start _Z17LoadPlayTeamPic2dPKcP9SFileData
+_Z17LoadPlayTeamPic2dPKcP9SFileData: ; 0x020DBEC4
 	stmfd sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x50
 	mov r5, r1
@@ -36316,10 +36316,10 @@ FUN_ov1_020dbec4: ; 0x020DBEC4
 	add sp, sp, #0x50
 	ldmfd sp!, {r3, r4, r5, pc}
 _020DBEF8: .word ov1_020E9068
-	arm_func_end FUN_ov1_020dbec4
+	arm_func_end _Z17LoadPlayTeamPic2dPKcP9SFileData
 
-	arm_func_start FUN_ov1_020dbefc
-FUN_ov1_020dbefc: ; 0x020DBEFC
+	arm_func_start _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
+_Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb: ; 0x020DBEFC
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x54
 	mov r7, r1
@@ -36341,7 +36341,7 @@ FUN_ov1_020dbefc: ; 0x020DBEFC
 	add sp, sp, #0x54
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _020DBF4C: .word ov1_020E9080
-	arm_func_end FUN_ov1_020dbefc
+	arm_func_end _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 
 	arm_func_start FUN_ov1_020dbf50
 FUN_ov1_020dbf50: ; 0x020DBF50
@@ -36464,8 +36464,8 @@ _020DC0CC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov1_020dc088
 
-	arm_func_start FUN_ov1_020dc0d4
-FUN_ov1_020dc0d4: ; 0x020DC0D4
+	arm_func_start _Z14SetupPlaySubBgPviiiPm
+_Z14SetupPlaySubBgPviiiPm: ; 0x020DC0D4
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r4, [sp, #0x18]
 	movs r8, r0
@@ -36494,19 +36494,19 @@ _020DC11C:
 _020DC134:
 	mov r0, r7
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov1_020dc0d4
+	arm_func_end _Z14SetupPlaySubBgPviiiPm
 
 	arm_func_start _Z14SetupPlaySubBgPvii
 _Z14SetupPlaySubBgPvii: ; 0x020DC13C
 	stmfd sp!, {r3, lr}
 	mov r3, #0
 	str r3, [sp]
-	bl FUN_ov1_020dc0d4
+	bl _Z14SetupPlaySubBgPviiiPm
 	ldmfd sp!, {r3, pc}
 	arm_func_end _Z14SetupPlaySubBgPvii
 
-	arm_func_start FUN_ov1_020dc150
-FUN_ov1_020dc150: ; 0x020DC150
+	arm_func_start _Z16IsPlayCustomTeami
+_Z16IsPlayCustomTeami: ; 0x020DC150
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, _020DC1EC ; =gLogicThink
@@ -36550,10 +36550,10 @@ _020DC1DC:
 	ldmfd sp!, {r3, r4, r5, pc}
 _020DC1EC: .word gLogicThink
 _020DC1F0: .word gGameData
-	arm_func_end FUN_ov1_020dc150
+	arm_func_end _Z16IsPlayCustomTeami
 
-	arm_func_start FUN_ov1_020dc1f4
-FUN_ov1_020dc1f4: ; 0x020DC1F4
+	arm_func_start _Z19GetPlayTeamEmblemIdi
+_Z19GetPlayTeamEmblemIdi: ; 0x020DC1F4
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, _020DC230 ; =gLogicThink
@@ -36561,7 +36561,7 @@ FUN_ov1_020dc1f4: ; 0x020DC1F4
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r4, r0
 	mov r0, r5
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	ldrneb r0, [r4, #0x2d]
 	ldmnefd sp!, {r3, r4, r5, pc}
@@ -36570,7 +36570,7 @@ FUN_ov1_020dc1f4: ; 0x020DC1F4
 	ldreqh r0, [r4, #0x20]
 	ldmfd sp!, {r3, r4, r5, pc}
 _020DC230: .word gLogicThink
-	arm_func_end FUN_ov1_020dc1f4
+	arm_func_end _Z19GetPlayTeamEmblemIdi
 
 	arm_func_start FUN_ov1_020dc234
 FUN_ov1_020dc234: ; 0x020DC234

@@ -1847,7 +1847,7 @@ _0211B85C:
 _0211B8E0:
 	ldr r0, [r7]
 	bl FUN_ov126_0213633c
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	beq _0211B9A0
 	ldr r0, [sp, #0x14]
@@ -5266,7 +5266,7 @@ _0211E910:
 	bl FUN_ov1_020dc088
 	mov r8, r0
 	bl _Z18GetOpponentTeamIdxv
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	bne _0211E990
 	str r6, [sp]
@@ -5760,14 +5760,14 @@ _0211F00C:
 	beq _0211F054
 _0211F044:
 	bl _Z18GetOpponentTeamIdxv
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	bne _0211F064
 _0211F054:
 	add r1, r10, #0x21c
 	ldr r0, _0211F2D4 ; =0x021201FC
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbec4
+	bl _Z17LoadPlayTeamPic2dPKcP9SFileData
 _0211F064:
 	mov r0, r10
 	bl FUN_ov82_0211cb5c
@@ -5897,7 +5897,7 @@ _0211F220:
 	beq _0211F2B8
 _0211F240:
 	bl _Z18GetOpponentTeamIdxv
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	bne _0211F2B8
 	ldr r4, [r10, #0x61c]
@@ -5925,7 +5925,7 @@ _0211F240:
 	ldr r3, [sp, #8]
 	ldr r0, _0211F2F8 ; =0x02120238
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbefc
+	bl _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 _0211F2B8:
 	mov r0, r10
 	mov r1, #1
@@ -6058,7 +6058,7 @@ _0211F494:
 	ldr r4, _0211F4E0 ; 0x02099EF0
 	ldr r0, [r4]
 	bl FUN_ov126_0213633c
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	addeq sp, sp, #0x64
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}

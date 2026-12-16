@@ -7,10 +7,10 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 .public _Z13LoadPlayPic2dPKcP9SFileData
-.public FUN_ov1_020dbec4
+.public _Z17LoadPlayTeamPic2dPKcP9SFileData
 .public FUN_ov1_020dbf50
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
-.public FUN_ov1_020dbefc
+.public _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public FUN_ov16_020f0bcc
 .public FUN_ov16_020f0b3c
@@ -46,7 +46,7 @@
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
 .public _ZN14CBgMenuManager11isAnimatingE12EngineSelect
 .public _ZN14CBgMenuManager6showIDE12EngineSelecti
-.public FUN_ov1_020dbd38
+.public _Z22DrawPlayWirelessSignalii12EngineSelectiPvii
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public FUN_ov1_020db260
 .public _ZN14CScreenManager17getLoadedSceneSubEv

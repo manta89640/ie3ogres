@@ -585,7 +585,7 @@ FUN_ov85_0211a694: ; 0x0211A694
 	mov r1, r5
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r0, r5
-	bl FUN_ov1_020dc1f4
+	bl _Z19GetPlayTeamEmblemIdi
 	mov r5, r0
 	ldr r0, [r4, #0x620]
 	add r2, sp, #8
@@ -601,10 +601,10 @@ FUN_ov85_0211a694: ; 0x0211A694
 	ldr r3, [sp, #4]
 	ldr r0, _0211A7F4 ; =0x0211CFF8
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbefc
+	bl _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 _0211A6F8:
 	mov r0, #0
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	bne _0211A744
 	ldr r0, [r4, #0x62c]
@@ -621,14 +621,14 @@ _0211A6F8:
 	ldr r3, [sp, #4]
 	ldr r0, _0211A7F8 ; =0x0211D004
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbefc
+	bl _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 _0211A744:
 	mov r5, #1
 	ldr r0, _0211A7F0 ; =gLogicThink
 	mov r1, r5
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r0, r5
-	bl FUN_ov1_020dc1f4
+	bl _Z19GetPlayTeamEmblemIdi
 	mov r6, r0
 	ldr r0, [r4, #0x620]
 	add r2, sp, #8
@@ -642,11 +642,11 @@ _0211A744:
 	ldr r3, [sp, #4]
 	ldr r0, _0211A7FC ; =0x0211D010
 	add r1, r4, #0x4d0
-	bl FUN_ov1_020dbefc
+	bl _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 _0211A794:
 	mov r5, #1
 	mov r0, r5
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	addne sp, sp, #0xc
 	ldmnefd sp!, {r3, r4, r5, r6, pc}
@@ -664,7 +664,7 @@ _0211A794:
 	ldr r3, [sp, #4]
 	ldr r0, _0211A800 ; =0x0211D01C
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbefc
+	bl _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _0211A7F0: .word gLogicThink
@@ -689,7 +689,7 @@ FUN_ov85_0211a804: ; 0x0211A804
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r6, r0
 	mov r0, r7
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	movne r8, #0xc9
 	bne _0211A854
@@ -710,10 +710,10 @@ _0211A854:
 	ldr r3, [sp, #4]
 	ldr r0, _0211A924 ; =0x0211D028
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbefc
+	bl _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 _0211A88C:
 	mov r0, r7
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	ldrneb r8, [r6, #0x2d]
 	ldr r0, [r4, #0x644]
@@ -728,7 +728,7 @@ _0211A88C:
 	ldr r3, [sp, #4]
 	ldr r0, _0211A928 ; =0x0211D034
 	add r1, r4, #0x500
-	bl FUN_ov1_020dbefc
+	bl _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 _0211A8D0:
 	ldr r0, [r4, #0xc]
 	mov r1, #1
@@ -747,7 +747,7 @@ _0211A8D0:
 	ldr r3, [sp, #4]
 	ldr r0, _0211A92C ; =0x0211D040
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbefc
+	bl _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211A920: .word gLogicThink
@@ -787,7 +787,7 @@ _0211A960:
 	bne _0211A9E4
 	ldr r0, _0211ACA4 ; =0x0211D058
 	add r1, r4, #0x620
-	bl FUN_ov1_020dbec4
+	bl _Z17LoadPlayTeamPic2dPKcP9SFileData
 	ldr r0, _0211ACA8 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -804,7 +804,7 @@ _0211A9D0:
 	add r1, r4, #0x22c
 	ldr r0, _0211ACAC ; =0x0211D064
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbec4
+	bl _Z17LoadPlayTeamPic2dPKcP9SFileData
 	b _0211AC8C
 _0211A9E4:
 	cmp r0, #1
@@ -825,14 +825,14 @@ _0211A9E4:
 	add r1, r4, #0x238
 	ldr r0, _0211ACB8 ; =0x0211D08C
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbec4
+	bl _Z17LoadPlayTeamPic2dPKcP9SFileData
 	add r1, r4, #0x244
 	ldr r0, _0211ACBC ; =0x0211D098
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbec4
+	bl _Z17LoadPlayTeamPic2dPKcP9SFileData
 	ldr r0, _0211ACC0 ; =0x0211D0A4
 	add r1, r4, #0x650
-	bl FUN_ov1_020dbec4
+	bl _Z17LoadPlayTeamPic2dPKcP9SFileData
 	add r0, r4, #0x1fc
 	add r1, r0, #0x400
 	ldr r0, _0211ACC4 ; =0x0211D0B0
@@ -1430,7 +1430,7 @@ _0211B1EC:
 	bl _Z15SetupPlayMainBgPviiiPm
 	mov r8, r0
 	mov r0, #0
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	bne _0211B2A8
 	str r6, [sp]
@@ -1442,7 +1442,7 @@ _0211B1EC:
 	mov r8, r0
 _0211B2A8:
 	mov r0, #1
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	bne _0211B308
 	add r0, sp, #4
@@ -2448,7 +2448,7 @@ FUN_ov85_0211c0e4: ; 0x0211C0E4
 	mov r3, r1
 	mov r0, #0x1e
 	str r12, [sp, #8]
-	bl FUN_ov1_020dbd38
+	bl _Z22DrawPlayWirelessSignalii12EngineSelectiPvii
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, pc}
 _0211C130:
@@ -2529,7 +2529,7 @@ _0211C224:
 _0211C240:
 	mov r9, #0
 	mov r0, r9
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	beq _0211C2B0
 	ldr r0, [r10, #0x3c]
@@ -2577,7 +2577,7 @@ _0211C2F0:
 _0211C2F4:
 	mov r0, r7
 	mov r9, #0x10
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	beq _0211C364
 	ldr r0, [r10, #0x50]
@@ -2762,7 +2762,7 @@ _0211C594:
 	beq _0211C60C
 	ldr r0, [r10, #0xc]
 	sub r0, r0, #1
-	bl FUN_ov1_020dc150
+	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	beq _0211C60C
 	ldr r12, [r10, #0x3c]

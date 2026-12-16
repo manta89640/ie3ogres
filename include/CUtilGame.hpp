@@ -40,6 +40,13 @@ struct MatchEventSyncRecord {
     u8 eventType;
 };
 
+struct SPkState {
+    int score[2];
+    int round;
+    int kickResult[2];
+    int reserved;
+};
+
 class CUtilGame
 {
 public:
@@ -78,6 +85,7 @@ public:
     void cleanupMatch(void);
     void setFieldScroll(int x, int y);
     struct Unit *getTeamUnit(int teamIdx, int memberIdx);
+    BOOL getPkState(SPkState *out);
 
 private:
     u8 gameData[0x5C4];

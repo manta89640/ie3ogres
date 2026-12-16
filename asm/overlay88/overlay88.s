@@ -681,7 +681,7 @@ FUN_ov88_0211a7a4: ; 0x0211A7A4
 	add r1, r5, #0x1e8
 	ldr r0, _0211A8D4 ; =0x0211D228
 	add r1, r1, #0x5000
-	bl FUN_ov1_020dbec4
+	bl _Z17LoadPlayTeamPic2dPKcP9SFileData
 _0211A7FC:
 	add r1, r5, #0x194
 	ldr r0, _0211A8D8 ; =0x0211D234

@@ -197,7 +197,7 @@ _02124F1C:
 	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _021251CC ; =0x02125EDC
 	add r1, r4, #0x184
-	bl FUN_ov1_020dbec4
+	bl _Z17LoadPlayTeamPic2dPKcP9SFileData
 	ldr r0, _021251D0 ; =0x02125EE8
 	add r1, r4, #0x160
 	bl FUN_ov1_020dbf50
@@ -236,7 +236,7 @@ _02124FC8:
 	ldr r3, [sp, #0x10]
 	ldr r0, _021251DC ; =0x02125F00
 	add r1, r4, #0x70
-	bl FUN_ov1_020dbefc
+	bl _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 	b _021251B0
 _02125024:
 	ldr r0, [r4, #0xc]
@@ -1001,7 +1001,7 @@ _02125AD4:
 	mov r3, r1
 	mov r0, #0x1e
 	str r4, [sp, #8]
-	bl FUN_ov1_020dbd38
+	bl _Z22DrawPlayWirelessSignalii12EngineSelectiPvii
 	ldr r0, _02125B14 ; =gBgMenuManager
 	mov r1, r4
 	bl _ZN14CBgMenuManager14updateGraphicsE12EngineSelect

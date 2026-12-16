@@ -17,7 +17,7 @@
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov1_020db338
-.public FUN_ov126_02136e2c
+.public _ZN9CUtilGame10getPkStateEP8SPkState
 .public FUN_020737f0
 .public unk_020A0B40
 .public unk_020A0B00

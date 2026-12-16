@@ -14054,8 +14054,8 @@ FUN_ov126_02136e08: ; 0x02136E08
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov126_02136e08
 
-	arm_func_start FUN_ov126_02136e2c
-FUN_ov126_02136e2c: ; 0x02136E2C
+	arm_func_start _ZN9CUtilGame10getPkStateEP8SPkState
+_ZN9CUtilGame10getPkStateEP8SPkState: ; 0x02136E2C
 	stmfd sp!, {r3, lr}
 	cmp r1, #0
 	moveq r0, #0
@@ -14065,7 +14065,7 @@ FUN_ov126_02136e2c: ; 0x02136E2C
 	bl MI_CpuCopy8
 	mov r0, #1
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov126_02136e2c
+	arm_func_end _ZN9CUtilGame10getPkStateEP8SPkState
 
 	arm_func_start FUN_ov126_02136e50
 FUN_ov126_02136e50: ; 0x02136E50

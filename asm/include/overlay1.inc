@@ -54,7 +54,7 @@
 .public ov120_02125BDC
 .public ov118_02125EA0
 .public ov109_0212A6B8
-.public ov121_02125B10
+.public _ZTV16CSubPlayScreenPk
 .public _ZTV16CSubPlayScreenWc
 .public ov114_021262E4
 .public ov115_02126410

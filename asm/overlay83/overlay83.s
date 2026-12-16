@@ -302,7 +302,7 @@ _0211A2B0:
 	ldr r0, _0211A580 ; 0x02099EF0
 	add r1, sp, #0x14
 	ldr r0, [r0]
-	bl FUN_ov126_02136e2c
+	bl _ZN9CUtilGame10getPkStateEP8SPkState
 	ldr r1, [sp, #0x14]
 	ldr r0, [sp, #0x18]
 	str r1, [sp]
@@ -599,7 +599,7 @@ _0211A698:
 	beq _0211A730
 	ldr r0, [r4]
 	add r1, sp, #0x10
-	bl FUN_ov126_02136e2c
+	bl _ZN9CUtilGame10getPkStateEP8SPkState
 	ldr r1, [sp, #0x10]
 	ldr r0, [sp, #0x14]
 	str r1, [sp]

@@ -68,7 +68,7 @@
 .public FUN_ov126_021362e4
 .public FUN_ov126_021362fc
 .public FUN_ov126_0213633c
-.public FUN_ov1_020dc150
+.public _Z16IsPlayCustomTeami
 .public GX_LoadBG3Char
 .public G2x_SetBlendBrightness_
 .public _ZN8Graphics13FadeMainBlackEl
@@ -162,7 +162,7 @@
 .public FUN_ov126_02138d98
 .public _ZN4Unit9isOnFieldEv
 .public _Z13LoadPlayPic2dPKcP9SFileData
-.public FUN_ov1_020dbec4
+.public _Z17LoadPlayTeamPic2dPKcP9SFileData
 .public FUN_ov1_020dbf50
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public FUN_ov1_020dbf88
@@ -171,7 +171,7 @@
 .public _ZN7Archive20GetBodyOffsetAndSizeEPvP4UnitiiPlPm
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
-.public FUN_ov1_020dbefc
+.public _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 .public FUN_ov126_02136308
 .public STD_CopyString
 .public STD_GetStringLength
