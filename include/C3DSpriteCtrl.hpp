@@ -61,6 +61,7 @@ public:
     virtual BOOL FUN_ov16_02116848(void);
 
     /* ov16 0x0211652c */ BOOL init(int texCount, int billboardCount);
+    void finalize(void);
     void acquire(void);
     void release(void);
 

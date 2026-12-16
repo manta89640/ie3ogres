@@ -7920,7 +7920,7 @@ _02120D70:
 	ldr r2, _02120DB0 ; =0x021216D4
 	mov r0, r4
 	mov r1, #0
-	bl _ZN11AudioPlayer12FUN_0202d594EiPKc
+	bl _ZN11AudioPlayer10playStreamEiPKc
 	mov r0, #1
 	strb r0, [r10, #0xa1c]
 	add sp, sp, #0x98

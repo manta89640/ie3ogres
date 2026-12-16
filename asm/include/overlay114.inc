@@ -3,7 +3,7 @@
 .public FUN_ov1_020db600
 .public gUtilGame
 .public MI_CpuFill8
-.public FUN_ov1_020dbe00
+.public _Z13LoadPlayPic2dPKcP9SFileData
 .public FUN_ov1_020dbec4
 .public _Z16IsLocalLinkMatchv
 .public FUN_ov1_020db4f0
@@ -19,7 +19,7 @@
 .public gLogicThink
 .public gSubScreen1
 .public gSubScreen0
-.public FUN_ov1_020dbfdc
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov1_020dc13c
 .public _Z16FillCanvasScreenPtii

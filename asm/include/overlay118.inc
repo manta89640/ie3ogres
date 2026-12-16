@@ -1,6 +1,6 @@
-.public FUN_ov1_020dbfdc
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public MIi_CpuClearFast
-.public FUN_ov1_020dbe00
+.public _Z13LoadPlayPic2dPKcP9SFileData
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public FUN_ov16_020ee034
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm

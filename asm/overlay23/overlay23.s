@@ -1114,7 +1114,7 @@ _0211AE9C:
 	ldr r0, _0211AF24 ; =gAudioPlayer
 	ldr r2, _0211AF28 ; =0x0211CD88
 	mov r1, r6
-	bl _ZN11AudioPlayer12FUN_0202d594EiPKc
+	bl _ZN11AudioPlayer10playStreamEiPKc
 	add sp, sp, #0x10
 	strb r4, [r9, #0xf8]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}

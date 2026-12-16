@@ -781,14 +781,14 @@ _020BD5F8:
 	ldr r4, _020BD7B8 ; =gAudioPlayer
 	mov r1, r6
 	mov r0, r4
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 	mov r0, r4
 	mov r1, r6
 	bl _ZN11AudioPlayer14stopAllEffectsEm
 	mov r0, r4
 	mov r1, r6
 	mov r2, r6
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 	mov r0, r4
 	mov r1, #2
 	mov r2, r6
@@ -1372,7 +1372,7 @@ _020BDE40: .word ov82_02120160
 _020BDE44: .word _ZTV19CMainPlayScreenInit+8
 _020BDE48: .word _ZTV24CMainPlayScreenBeginGame+8 ; may be ov77 ; ov76(Mica)
 _020BDE4C: .word _ZTV22CMainPlayScreenEvent3D+8 ; may be ov76 ; ov77(Mica)
-_020BDE50: .word ov79_0211AA48
+_020BDE50: .word _ZTV20CMainPlayScreenWcErr+8
 _020BDE54: .word ov1_020E8CAC
 _020BDE58: .word ov30_0211A740
 	arm_func_end FUN_ov1_020bd990
@@ -4420,7 +4420,7 @@ _020C0804:
 	mov r0, r9
 	mov r1, r4
 	mov r2, r8
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 	ldr r0, [r7]
 	mov r1, r4
 	bl FUN_ov132_02145190
@@ -4463,7 +4463,7 @@ _020C08BC:
 	ldr r0, _020C0A88 ; =gAudioPlayer
 	ldr r2, _020C0A8C ; =0x00000BB8
 	mov r1, #0
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 _020C08CC:
 	mov r0, r6
 	mov r5, #1
@@ -4697,7 +4697,7 @@ _020C0BD4:
 	bne _020C0BEC
 	ldr r0, _020C0CB4 ; =gAudioPlayer
 	mov r1, #0x3e8
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 _020C0BEC:
 	ldrb r0, [r5, #0x8c]
 	cmp r0, #0
@@ -4716,10 +4716,10 @@ _020C0BEC:
 	mov r0, r6
 	mov r2, r5
 	mov r1, #0
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 	mov r0, r6
 	mov r1, r5
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 _020C0C40:
 	ldr r0, _020C0CB8 ; =gLogicThink
 	bl _ZN11CLogicThink12FUN_020731a4Ev
@@ -4796,7 +4796,7 @@ FUN_ov1_020c0d18: ; 0x020C0D18
 	mov r0, r4
 	mov r1, r5
 	strb r5, [r3]
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 	ldr r0, [r7]
 	mov r1, r5
 	bl FUN_ov132_02145190
@@ -7849,7 +7849,7 @@ _020C3738:
 _020C3758: .word gUtilGame
 _020C375C: .word gPlaySelectedUnitIdx
 _020C3760: .word gBgMenuManager
-_020C3764: .word unk_0209A070
+_020C3764: .word gBgMenuRadioButton
 _020C3768: .word unk_0209A128
 _020C376C: .word unk_0209A114
 _020C3770: .word gGameData
@@ -7907,7 +7907,7 @@ _020C3824: .word unk_0209A128
 _020C3828: .word g3DFieldSprite
 _020C382C: .word g3DGameEffect
 _020C3830: .word gBgMenuManager
-_020C3834: .word unk_0209A070
+_020C3834: .word gBgMenuRadioButton
 _020C3838: .word gPlaySelectedUnitIdx
 	arm_func_end FUN_ov1_020c377c
 
@@ -20990,7 +20990,7 @@ _020CE924:
 	ldmfd sp!, {r3, r4, r5, pc}
 _020CE930: .word gUtilGame
 _020CE934: .word gBgMenuManager
-_020CE938: .word unk_0209A070
+_020CE938: .word gBgMenuRadioButton
 _020CE93C: .word gAudioPlayer
 	arm_func_end FUN_ov1_020ce4d0
 
@@ -22759,7 +22759,7 @@ _020D01BC:
 	str r1, [r6, #0x38]
 	str r1, [r6, #0x34]
 	str r2, [r6, #0x30]
-	bl _ZN18CBgMenuRadioButton10activateGxEh
+	bl _ZN18CBgMenuRadioButton10activateGxEi
 _020D01F0:
 	mov r0, r6
 	ldr r1, [r0]
@@ -22802,12 +22802,12 @@ _020D0250:
 	cmp r0, r1
 	bne _020D0290
 	ldr r0, _020D0360 ; =0x0209A070
-	bl _ZN18CBgMenuRadioButton10activateGxEh
+	bl _ZN18CBgMenuRadioButton10activateGxEi
 	ldmfd sp!, {r4, r5, r6, pc}
 _020D0290:
 	ldr r4, _020D0360 ; =0x0209A070
 	mov r0, r4
-	bl _ZN18CBgMenuRadioButton12deactivateGxEh
+	bl _ZN18CBgMenuRadioButton12deactivateGxEi
 	movs r1, r0
 	ldmmifd sp!, {r4, r5, r6, pc}
 	mov r0, r4
@@ -22844,7 +22844,7 @@ _020D02E8:
 	bne _020D033C
 	ldr r5, _020D0360 ; =0x0209A070
 	mov r0, r5
-	bl _ZN18CBgMenuRadioButton12deactivateGxEh
+	bl _ZN18CBgMenuRadioButton12deactivateGxEi
 	movs r1, r0
 	bmi _020D033C
 	mov r0, r5
@@ -22860,7 +22860,7 @@ _020D033C:
 	ldmfd sp!, {r4, r5, r6, pc}
 _020D0358: .word unk_0209A3E0
 _020D035C: .word gBgMenuManager
-_020D0360: .word unk_0209A070
+_020D0360: .word gBgMenuRadioButton
 	arm_func_end FUN_ov1_020d0114
 
 	arm_func_start FUN_ov1_020d0364
@@ -22944,7 +22944,7 @@ _020D0464:
 _020D0474:
 	ldr r0, _020D0588 ; =0x020E87D8
 	add r1, r10, #0x348
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _020D058C ; =0x020E87E4
 	add r1, r10, #0x390
 	bl FUN_ov1_020dbe38
@@ -23028,11 +23028,11 @@ FUN_ov1_020d05a0: ; 0x020D05A0
 	mov r1, r0
 	ldr r0, [r1, #0x348]
 	ldr r2, _020D05B8 ; =0x020E792C
-	ldr r12, _020D05BC ; =FUN_ov1_020dbfdc
+	ldr r12, _020D05BC ; =_Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	add r1, r1, #0x348
 	bx r12
 _020D05B8: .word ov1_020E792C
-_020D05BC: .word FUN_ov1_020dbfdc
+_020D05BC: .word _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	arm_func_end FUN_ov1_020d05a0
 
 	arm_func_start FUN_ov1_020d05c0
@@ -24297,11 +24297,11 @@ _020D17C8: .word gSceneParams
 FUN_ov1_020d17cc: ; 0x020D17CC
 	add r1, r0, #8
 	ldr r0, _020D17E0 ; =0x020E887C
-	ldr r12, _020D17E4 ; =FUN_ov1_020dbe00
+	ldr r12, _020D17E4 ; =_Z13LoadPlayPic2dPKcP9SFileData
 	add r1, r1, #0x400
 	bx r12
 _020D17E0: .word ov1_020E887C
-_020D17E4: .word FUN_ov1_020dbe00
+_020D17E4: .word _Z13LoadPlayPic2dPKcP9SFileData
 	arm_func_end FUN_ov1_020d17cc
 
 	arm_func_start FUN_ov1_020d17e8
@@ -24309,11 +24309,11 @@ FUN_ov1_020d17e8: ; 0x020D17E8
 	mov r1, r0
 	ldr r0, [r1, #0x408]
 	ldr r2, _020D1800 ; =0x020E7A7C
-	ldr r12, _020D1804 ; =FUN_ov1_020dbfdc
+	ldr r12, _020D1804 ; =_Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	add r1, r1, #0x348
 	bx r12
 _020D1800: .word ov1_020E7A7C
-_020D1804: .word FUN_ov1_020dbfdc
+_020D1804: .word _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	arm_func_end FUN_ov1_020d17e8
 
 	arm_func_start FUN_ov1_020d1808
@@ -27409,7 +27409,7 @@ FUN_ov1_020d4314: ; 0x020D4314
 	add sp, sp, #0x2c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020D4490: .word gBgMenuManager
-_020D4494: .word unk_0209A070
+_020D4494: .word gBgMenuRadioButton
 	arm_func_end FUN_ov1_020d4314
 
 	arm_func_start FUN_ov1_020d4498
@@ -27949,7 +27949,7 @@ _020D4BDC:
 _020D4BE4:
 	ldr r0, _020D4C14 ; =0x020E88E0
 	add r1, r10, #0x378
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	mov r0, r10
 	bl FUN_ov1_020d58b0
 	add sp, sp, #0x30
@@ -28052,7 +28052,7 @@ _020D4D4C:
 _020D4D58:
 	ldr r0, _020D4D7C ; =0x020E88FC
 	add r1, r10, #0x378
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	mov r0, r10
 	bl FUN_ov1_020d58b0
 	add sp, sp, #0x30
@@ -28198,17 +28198,17 @@ _020D4F70:
 	add r1, r10, #0x254
 	ldr r0, _020D4FC0 ; =0x020E8918
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _020D4FC4 ; =0x020E8924
 	add r1, r10, #0x660
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	add r1, r10, #0x26c
 	ldr r0, _020D4FC8 ; =0x020E8930
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _020D4FCC ; =0x020E893C
 	add r1, r10, #0x378
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	mov r0, r10
 	bl FUN_ov1_020d58b0
 	add sp, sp, #0x30
@@ -28251,11 +28251,11 @@ _020D501C:
 _020D502C:
 	ldr r0, _020D5068 ; =0x020E896C
 	add r1, r4, #0x378
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	add r1, r4, #0x1f4
 	add r0, sp, #0
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	add r1, r4, #0x2a8
 	ldr r0, _020D506C ; =0x020E897C
 	add r1, r1, #0x400
@@ -28335,7 +28335,7 @@ FUN_ov1_020d5104: ; 0x020D5104
 _020D5158:
 	ldr r0, _020D5190 ; =0x020E89A0
 	add r1, r5, #0x378
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	add r1, r5, #0x74
 	ldr r0, _020D5194 ; =0x020E89B0
 	add r1, r1, #0x400
@@ -28343,7 +28343,7 @@ _020D5158:
 	add r1, r5, #0x5c
 	ldr r0, _020D5198 ; =0x020E89C0
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, pc}
 _020D518C: .word ov1_020E8994
@@ -28357,11 +28357,11 @@ FUN_ov1_020d519c: ; 0x020D519C
 	mov r1, r0
 	ldr r0, [r1, #0x45c]
 	ldr r2, _020D51B4 ; =0x020E7ADC
-	ldr r12, _020D51B8 ; =FUN_ov1_020dbfdc
+	ldr r12, _020D51B8 ; =_Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	add r1, r1, #0x348
 	bx r12
 _020D51B4: .word ov1_020E7ADC
-_020D51B8: .word FUN_ov1_020dbfdc
+_020D51B8: .word _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	arm_func_end FUN_ov1_020d519c
 
 	arm_func_start FUN_ov1_020d51bc
@@ -28884,22 +28884,22 @@ FUN_ov1_020d58b0: ; 0x020D58B0
 	add r1, r4, #0x218
 	ldr r0, _020D590C ; =0x020E89D0
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	add r1, r4, #0x224
 	ldr r0, _020D5910 ; =0x020E89E0
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _020D5914 ; =0x020E89F0
 	add r1, r4, #0x630
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	add r1, r4, #0x23c
 	ldr r0, _020D5918 ; =0x020E8A00
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	add r1, r4, #0x248
 	ldr r0, _020D591C ; =0x020E8A10
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldmfd sp!, {r4, pc}
 _020D590C: .word ov1_020E89D0
 _020D5910: .word ov1_020E89E0
@@ -32051,7 +32051,7 @@ FUN_ov1_020d84a4: ; 0x020D84A4
 	ldr r1, _020D85AC ; =0x020A0640
 	mov r0, r5
 	ldrb r7, [r1, #0x1a]
-	bl FUN_020443e8
+	bl _ZN11CPlayLoader5resetEv
 	mov r4, #1
 	mov r0, r5
 	mov r1, r4
@@ -32226,14 +32226,14 @@ _020D870C:
 	mov r0, r4
 	mov r1, r5
 	str r5, [r2, #0x4d8]
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 	mov r0, r4
 	mov r1, r5
 	bl _ZN11AudioPlayer14stopAllEffectsEm
 	mov r0, r4
 	mov r1, r5
 	mov r2, r5
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 	ldr r0, _020D8798 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv
@@ -33146,7 +33146,7 @@ _020D927C:
 	bl DC_FlushRange
 	ldr r0, _020D9418 ; =0x020E8F98
 	add r1, r10, #0xc4
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _020D941C ; =0x020E8FA4
 	add r1, r10, #0x31c
 	bl FUN_ov1_020dbf50
@@ -33239,7 +33239,7 @@ FUN_ov1_020d942c: ; 0x020D942C
 	ldr r0, [r4, #0xc4]
 	ldr r2, _020D9478 ; =0x020E7B98
 	add r1, r4, #0xc4
-	bl FUN_ov1_020dbfdc
+	bl _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	ldr r0, _020D947C ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -33247,12 +33247,12 @@ FUN_ov1_020d942c: ; 0x020D942C
 	bne _020D9468
 	ldr r2, _020D9480 ; =0x020E7B18
 	add r1, r4, #0xc4
-	bl FUN_ov1_020dbfdc
+	bl _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	ldmfd sp!, {r4, pc}
 _020D9468:
 	ldr r2, _020D9484 ; =0x020E7B40
 	add r1, r4, #0xc4
-	bl FUN_ov1_020dbfdc
+	bl _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	ldmfd sp!, {r4, pc}
 _020D9478: .word ov1_020E7B98
 _020D947C: .word gGameData
@@ -36239,8 +36239,8 @@ _020DBDF8: .word gBgMenuManager
 _020DBDFC: .word gWirelessUtil
 	arm_func_end FUN_ov1_020dbd38
 
-	arm_func_start FUN_ov1_020dbe00
-FUN_ov1_020dbe00: ; 0x020DBE00
+	arm_func_start _Z13LoadPlayPic2dPKcP9SFileData
+_Z13LoadPlayPic2dPKcP9SFileData: ; 0x020DBE00
 	stmfd sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x50
 	mov r5, r1
@@ -36255,7 +36255,7 @@ FUN_ov1_020dbe00: ; 0x020DBE00
 	add sp, sp, #0x50
 	ldmfd sp!, {r3, r4, r5, pc}
 _020DBE34: .word ov1_020E9024
-	arm_func_end FUN_ov1_020dbe00
+	arm_func_end _Z13LoadPlayPic2dPKcP9SFileData
 
 	arm_func_start FUN_ov1_020dbe38
 FUN_ov1_020dbe38: ; 0x020DBE38
@@ -36386,8 +36386,8 @@ FUN_ov1_020dbf88: ; 0x020DBF88
 _020DBFD8: .word ov1_020E90AC
 	arm_func_end FUN_ov1_020dbf88
 
-	arm_func_start FUN_ov1_020dbfdc
-FUN_ov1_020dbfdc: ; 0x020DBFDC
+	arm_func_start _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
+_Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry: ; 0x020DBFDC
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	movs r7, r0
@@ -36406,10 +36406,10 @@ _020DC000:
 	cmp r0, #0
 	bne _020DC000
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_ov1_020dbfdc
+	arm_func_end _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 
-	arm_func_start FUN_ov1_020dc020
-FUN_ov1_020dc020: ; 0x020DC020
+	arm_func_start _Z15SetupPlayMainBgPviiiPm
+_Z15SetupPlayMainBgPviiiPm: ; 0x020DC020
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r4, [sp, #0x18]
 	movs r8, r0
@@ -36438,7 +36438,7 @@ _020DC068:
 _020DC080:
 	mov r0, r7
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov1_020dc020
+	arm_func_end _Z15SetupPlayMainBgPviiiPm
 
 	arm_func_start FUN_ov1_020dc088
 FUN_ov1_020dc088: ; 0x020DC088
@@ -51560,8 +51560,8 @@ ov1_020E9481:
 	.global ov1_020E9482
 ov1_020E9482:
 	.space 0x01
-	.global ov1_020E9483
-ov1_020E9483:
+	.global gPlaySubMenuActive
+gPlaySubMenuActive:
 	.space 0x02
 	.global ov1_020E9485
 ov1_020E9485:

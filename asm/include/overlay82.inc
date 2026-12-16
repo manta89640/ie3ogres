@@ -103,7 +103,7 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public gSceneParams
-.public _ZN11AudioPlayer12FUN_0202c470El
+.public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_ov132_0214609c
 .public FUN_ov132_02146014
@@ -161,7 +161,7 @@
 .public gPalSkinFaceFile
 .public FUN_ov126_02138d98
 .public _ZN4Unit9isOnFieldEv
-.public FUN_ov1_020dbe00
+.public _Z13LoadPlayPic2dPKcP9SFileData
 .public FUN_ov1_020dbec4
 .public FUN_ov1_020dbf50
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
@@ -180,7 +180,7 @@
 .public FUN_0206d9b0
 .public sprintf
 .public FUN_ov1_020db4f0
-.public FUN_ov1_020dbfdc
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov1_020e3b40
 .public FUN_ov1_020e3b48

@@ -813,7 +813,7 @@ _ZN16C3DGameMapObject4initEi: ; 0x0205ECD0
 	cmpne r0, #0
 	bne _0205ED84
 	mov r0, r10
-	bl FUN_0205ee28
+	bl _ZN16C3DGameMapObject8finalizeEv
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0205ED84:
@@ -862,8 +862,8 @@ _0205EE20: .word FUN_0205a2f0
 _0205EE24: .word gAllocator
 	arm_func_end _ZN16C3DGameMapObject4initEi
 
-	arm_func_start FUN_0205ee28
-FUN_0205ee28: ; 0x0205EE28
+	arm_func_start _ZN16C3DGameMapObject8finalizeEv
+_ZN16C3DGameMapObject8finalizeEv: ; 0x0205EE28
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
 	mvn r1, #0
@@ -938,7 +938,7 @@ _0205EF18:
 _0205EF24: .word gAllocator
 _0205EF28: .word FUN_020525e8
 _0205EF2C: .word FUN_020527d4
-	arm_func_end FUN_0205ee28
+	arm_func_end _ZN16C3DGameMapObject8finalizeEv
 
 	arm_func_start _ZN16C3DGameMapObject6updateEm
 _ZN16C3DGameMapObject6updateEm: ; 0x0205EF30
@@ -2163,7 +2163,7 @@ FUN_0205ff38: ; 0x0205FF38
 	ldr r1, _0205FF5C ; =0x02090BF8
 	mov r4, r0
 	str r1, [r4]
-	bl FUN_0205ee28
+	bl _ZN16C3DGameMapObject8finalizeEv
 	mov r0, r4
 	bl _ZdlPv
 	mov r0, r4
@@ -2177,7 +2177,7 @@ FUN_0205ff60: ; 0x0205FF60
 	ldr r1, _0205FF7C ; =0x02090BF8
 	mov r4, r0
 	str r1, [r4]
-	bl FUN_0205ee28
+	bl _ZN16C3DGameMapObject8finalizeEv
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _0205FF7C: .word _ZTV16C3DGameMapObject+0x8

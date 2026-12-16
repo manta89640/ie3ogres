@@ -78,7 +78,7 @@
 .public _ZTV19CMainPlayScreenInit
 .public _ZTV24CMainPlayScreenBeginGame
 .public _ZTV22CMainPlayScreenEvent3D
-.public ov79_0211AA48
+.public _ZTV20CMainPlayScreenWcErr
 .public ov30_0211A740
 .public FUN_ov61_0211d4dc
 .public FUN_ov61_0211d55c
@@ -162,9 +162,9 @@
 .public _ZN10CAllocator10deallocateEPv
 .public FUN_0204665c
 .public FUN_020443d4
-.public _ZN11AudioPlayer12FUN_0202c470El
+.public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN11AudioPlayer14stopAllEffectsEm
-.public _ZN11AudioPlayer12FUN_0202d774Eil
+.public _ZN11AudioPlayer10stopStreamEil
 .public _ZdlPv
 .public _ZN10FileSystem12CloseArchiveEi
 .public _ZN11C3DGameBase9closeFileEi
@@ -318,7 +318,7 @@
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public FUN_ov132_021491fc
 .public FUN_01ffb144
-.public unk_0209A070
+.public gBgMenuRadioButton
 .public FUN_0205c468
 .public _ZN18CBgMenuRadioButton8finalizeEv
 .public _ZN7Archive5CloseEP9SFileDatai
@@ -449,8 +449,8 @@
 .public FUN_ov132_021453cc
 .public _ZN14CBgMenuManager9setBoundsE12EngineSelectiiiii
 .public _ZN14CBgMenuManager13isFlashActiveE12EngineSelect
-.public _ZN18CBgMenuRadioButton10activateGxEh
-.public _ZN18CBgMenuRadioButton12deactivateGxEh
+.public _ZN18CBgMenuRadioButton10activateGxEi
+.public _ZN18CBgMenuRadioButton12deactivateGxEi
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public _Z12CreateCanvasP7SCanvasii
 .public _ZN11CLogicThink11getTeamInfoEi
@@ -519,7 +519,7 @@
 .public GX_ResetBankForBG
 .public FUN_ov16_020f1e14
 .public FUN_02073384
-.public FUN_020443e8
+.public _ZN11CPlayLoader5resetEv
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public FUN_ov16_020f2604
 .public FUN_02044690

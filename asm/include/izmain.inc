@@ -62,7 +62,7 @@
 .public _Z15InitCommonFilesv
 .public FUN_0202afd0
 .public _ZdlPv
-.public FUN_0205a504
+.public _ZN11C3DGameChar8finalizeEv
 .public _ZTV11C3DGameChar
 .public FUN_0203000c
 .public _ZN19CSceneScriptManagerD1Ev

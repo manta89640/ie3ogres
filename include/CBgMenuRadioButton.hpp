@@ -30,9 +30,9 @@ public:
     SRadioButton *get(rbkey_t key);
     s32 count();
     void deactivateButton(rbkey_t key);
-    int deactivateGx(u8 gx);
+    int deactivateGx(int gx);
     void activateButton(rbkey_t key);
-    int activateGx(u8 gx);
+    int activateGx(int gx);
     bool releaseButton(rbkey_t key, bool param_2);
     int getSelectedIdx(int group);
 

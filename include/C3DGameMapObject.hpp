@@ -39,6 +39,7 @@ public:
 
     /* 0x0205ecd0 */ bool init(int);
     /* 0x0205e5d8 */ void reset(void);
+    void finalize(void);
     void update(u32 delta);
 
     C3DGameMapObject_14 *unk14;

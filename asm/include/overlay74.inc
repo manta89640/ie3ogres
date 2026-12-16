@@ -6,10 +6,10 @@
 .public _s32_div_f
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public _ZN14CBgMenuManager13releaseButtonEi
-.public unk_0209A070
+.public gBgMenuRadioButton
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
-.public _ZN18CBgMenuRadioButton10activateGxEh
-.public _ZN18CBgMenuRadioButton12deactivateGxEh
+.public _ZN18CBgMenuRadioButton10activateGxEi
+.public _ZN18CBgMenuRadioButton12deactivateGxEi
 .public MI_CpuFill8
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_

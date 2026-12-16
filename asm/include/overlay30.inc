@@ -4,7 +4,7 @@
 .public MI_CpuFill8
 .public FUN_ov126_0213a418
 .public _ZN11AudioPlayer12FUN_0202d4c4EiPKca
-.public _ZN11AudioPlayer12FUN_0202d594EiPKc
+.public _ZN11AudioPlayer10playStreamEiPKc
 .public g3DFieldSprite
 .public gUtilGame
 .public gAudioPlayer

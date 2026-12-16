@@ -8,11 +8,11 @@ FUN_ov121_02124d00: ; 0x02124D00
 	mov r1, r0
 	ldr r0, [r1, #0x28]
 	ldr r2, _02124D18 ; =0x021259A8
-	ldr r12, _02124D1C ; = FUN_ov1_020dbfdc
+	ldr r12, _02124D1C ; = _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	add r1, r1, #0x28
 	bx r12
 _02124D18: .word ov121_021259A8
-_02124D1C: .word FUN_ov1_020dbfdc
+_02124D1C: .word _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	arm_func_end FUN_ov121_02124d00
 
 	arm_func_start FUN_ov121_02124d20
@@ -29,7 +29,7 @@ FUN_ov121_02124d20: ; 0x02124D20
 _02124D44:
 	ldr r0, _02124E40 ; =0x02125B7C
 	add r1, r10, #0x28
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _02124E44 ; =0x02125B88
 	add r1, r10, #0x64
 	bl FUN_ov1_020dbec4

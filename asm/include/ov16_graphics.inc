@@ -71,8 +71,8 @@
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm
 .public _ZN12CFontManager15drawTextTex4bppEPcPviiiiiPNS_11GlyphBoundsEiiNS_9AlignmentE
 .public _ZN10C3DSprFile9uploadTexEiPvmhii
-.public _ZN11AudioPlayer12FUN_0202c470El
-.public _ZN11AudioPlayer12FUN_0202d774Eil
+.public _ZN11AudioPlayer10stopAllBgmEl
+.public _ZN11AudioPlayer10stopStreamEil
 .public _ZN11AudioPlayer12FUN_0202b768Ev
 .public abs
 .public FUN_0204665c

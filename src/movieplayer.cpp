@@ -155,7 +155,7 @@ BOOL MoviePlayer::FUN_0202e78c(void)
     }
     if ((this->flags & MOVIE_HAS_SOUND) != 0) {
         if ((this->flags & 8) == 0) {
-            gAudioPlayer.FUN_0202d594(0, NULL);
+            gAudioPlayer.playStream(0, NULL);
             this->flags |= 0x408;
         }
         if (!gAudioPlayer.FUN_0202d6c4(0)) {
@@ -213,7 +213,7 @@ void MoviePlayer::sleep(void)
         this->flags |= 0x10;
         this->unk198 += unk_020B5B80.unk5;
         if ((this->flags & 8) != 0) {
-            gAudioPlayer.FUN_0202d774(0, 0x12C);
+            gAudioPlayer.stopStream(0, 0x12C);
         }
     }
 }

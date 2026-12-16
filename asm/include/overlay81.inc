@@ -46,7 +46,7 @@
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public gSceneParams
 .public gLogicThink
-.public _ZN11AudioPlayer12FUN_0202c470El
+.public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_ov132_0214609c
 .public FUN_ov132_02146014
@@ -90,12 +90,12 @@
 .public GX_LoadBG2Scr
 .public G2_GetBG1CharPtr
 .public G2_GetBG2CharPtr
-.public FUN_ov1_020dc020
+.public _Z15SetupPlayMainBgPviiiPm
 .public FUN_ov1_020dc088
 .public _ZN8Graphics17LoadBGPaletteMainEv
 .public gMainScreen0
-.public FUN_ov1_020dbe00
-.public FUN_ov1_020dbfdc
+.public _Z13LoadPlayPic2dPKcP9SFileData
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _Z14GetUnitTeamIdxi
 .public FUN_ov126_0212cbdc

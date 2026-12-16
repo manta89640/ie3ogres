@@ -18,14 +18,14 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
-.public FUN_ov1_020dbe00
+.public _Z13LoadPlayPic2dPKcP9SFileData
 .public FUN_ov1_020dbec4
 .public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public DC_FlushRange
 .public FUN_ov16_020eed18
 .public gLogicThink
-.public FUN_ov1_020dbfdc
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public FUN_ov16_020f5450
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public g3DPlaneCtrl
@@ -52,7 +52,7 @@
 .public FUN_ov16_0210e7d0
 .public G2_GetBG1CharPtr
 .public MIi_CpuClearFast
-.public FUN_ov1_020dc020
+.public _Z15SetupPlayMainBgPviiiPm
 .public _ZN8Graphics11SetupScreenEPvmii
 .public GX_LoadBG3Char
 .public _ZN8Graphics17LoadBGPaletteMainEv

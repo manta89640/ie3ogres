@@ -16,7 +16,7 @@
 #include "init/arm9_init.hpp"
 // clang-format on
 
-static char *unk_0208FA48[] = {
+static char *gBgmNameTable[] = {
     "",
     "SR_000.SMW",
     "J06.SMW",
@@ -34,7 +34,7 @@ extern const u32 dummy[3] = {0, 0, 0};
 static archandle_t sArcKey;
 static int sUnkIdx;
 
-BOOL AudioPlayer::FUN_0202b330(s32 fileIdx, void **data, BOOL withHandle, int param3, filekey_t *keyOut)
+BOOL AudioPlayer::loadSoundFile(s32 fileIdx, void **data, BOOL withHandle, int param3, filekey_t *keyOut)
 {
     if (!*data) {
         if ((param3 == 2) && (sUnkIdx >= 1)) {
@@ -73,7 +73,7 @@ AudioPlayer::~AudioPlayer()
     for (int i = 0; i < 2; i++) {
         this->FUN_0202cf00(i);
     }
-    this->FUN_0202d774(0, 0);
+    this->stopStream(0, 0);
     this->FUN_0202d578(0);
 }
 
@@ -109,45 +109,45 @@ void AudioPlayer::initDSE(CAllocator *allocator)
     this->bgmGain = 1000;
     this->effetGain = 1000;
 
-    MI_CpuClear8(&this->unk58, sizeof(this->unk58));
+    MI_CpuClear8(&this->fileSlots, sizeof(this->fileSlots));
 
     for (int i = 0; i < 5; i++) {
-        this->unk58[i].unk4 = -1;
+        this->fileSlots[i].fileIdx = -1;
     }
 
-    MI_CpuClear8(&this->unkBC, sizeof(this->unkBC));
-    MI_CpuClear8(&this->unkC0, sizeof(this->unkC0));
+    MI_CpuClear8(&this->effectSlots, sizeof(this->effectSlots));
+    MI_CpuClear8(&this->bgmChannel, sizeof(this->bgmChannel));
 
     for (int i = 0; i < 2; i++) {
-        this->unkC0[i].unk0 = -1;
+        this->bgmChannel[i].bgmIdx = -1;
     }
 
     MI_CpuClear8(&this->streamParam, sizeof(this->streamParam));
-    MI_CpuClear8(&this->unk108, sizeof(this->unk108));
-    MI_CpuClear8(&this->unk140, sizeof(this->unk140));
-    MI_CpuClear8(&this->unk178, sizeof(this->unk178));
-    MI_CpuClear8(&this->unk1B0, sizeof(this->unk1B0));
-    MI_CpuClear8(&this->unk1E8, sizeof(this->unk1E8));
-    MI_CpuClear8(&this->unk220, sizeof(this->unk220));
+    MI_CpuClear8(&this->bgmPrev, sizeof(this->bgmPrev));
+    MI_CpuClear8(&this->bgmCurrent, sizeof(this->bgmCurrent));
+    MI_CpuClear8(&this->bgmNext, sizeof(this->bgmNext));
+    MI_CpuClear8(&this->bgmSaved, sizeof(this->bgmSaved));
+    MI_CpuClear8(&this->bgmPending, sizeof(this->bgmPending));
+    MI_CpuClear8(&this->bgmFadeOut, sizeof(this->bgmFadeOut));
 
     for (int i = 0; i < 2; i++) {
-        this->unk108[i].idx = -1;
-        this->unk140[i].idx = -1;
-        this->unk178[i].idx = -1;
-        this->unk1B0[i].idx = -1;
-        this->unk1E8[i].idx = -1;
-        this->unk220[i].idx = -1;
+        this->bgmPrev[i].idx = -1;
+        this->bgmCurrent[i].idx = -1;
+        this->bgmNext[i].idx = -1;
+        this->bgmSaved[i].idx = -1;
+        this->bgmPending[i].idx = -1;
+        this->bgmFadeOut[i].idx = -1;
     }
 
     for (int i = 0; i < 2; i++) {
-        this->unkC0[i].unk3 = -1;
+        this->bgmChannel[i].active = -1;
     }
 
-    this->unk58[0].unk7 = 4;
+    this->fileSlots[0].flags = 4;
     void *data = this->allocator->allocate(0x64010, 4, 1);
-    this->unk58[0].data = data;
-    this->unk58[1].data = data;
-    this->unk58[1].unk7 = 5;
+    this->fileSlots[0].data = data;
+    this->fileSlots[1].data = data;
+    this->fileSlots[1].flags = 5;
 
     FileSystem::SetNextArena(2);
     sArcKey = FileSystem::OpenArchiveDirect(NULL, "sound/sound");
@@ -177,8 +177,8 @@ void AudioPlayer::FUN_0202b768(void)
     this->FUN_0202d7ec();
 
     for (int i = 0; i < 2; i++) {
-        if (this->unkBC[i].unk1) {
-            this->FUN_0202cc34(this->unkBC[i].unk0);
+        if (this->effectSlots[i].active) {
+            this->isFileSlotReady(this->effectSlots[i].slotIdx);
         }
     }
 }
@@ -188,7 +188,7 @@ BOOL AudioPlayer::FUN_0202b7b4(void)
     this->FUN_0202d228();
 
     for (int i = 0; i < 2; i++) {
-        if (this->unkC0[i].unk4 & 0x11) {
+        if (this->bgmChannel[i].flags & 0x11) {
             return FALSE;
         }
     }
@@ -199,8 +199,8 @@ BOOL AudioPlayer::FUN_0202b7b4(void)
 BOOL AudioPlayer::FUN_0202b7f0(void)
 {
     for (int i = 0; i < 2; i++) {
-        if (this->unkBC[i].unk1) {
-            if (!this->FUN_0202cc34(this->unkBC[i].unk0)) {
+        if (this->effectSlots[i].active) {
+            if (!this->isFileSlotReady(this->effectSlots[i].slotIdx)) {
                 return FALSE;
             }
         }
@@ -261,7 +261,7 @@ BOOL AudioPlayer::FUN_0202b838(int param1, int param2, int param3)
         if (prev == 5) {
             for (int i = 0; i < 2; i++) {
                 this->FUN_0202c364(i, 0, 0);
-                this->FUN_0202be18(&this->unk1E8[i]);
+                this->resetBgmSlot(&this->bgmPending[i]);
             }
         }
         break;
@@ -269,14 +269,14 @@ BOOL AudioPlayer::FUN_0202b838(int param1, int param2, int param3)
         char v1[32];
         if (param2) {
             sprintf(v1, "P%02d", param2);
-            this->FUN_0202bec0(0, v1, 1);
+            this->requestBgmByName(0, v1, 1);
         } else {
             this->FUN_0202bea4(0, 0);
         }
 
         if (param3) {
             sprintf(v1, "SR_%03d", param3);
-            this->FUN_0202bec0(1, v1, 1);
+            this->requestBgmByName(1, v1, 1);
         } else {
             this->FUN_0202bea4(1, 0);
         }
@@ -373,8 +373,8 @@ void AudioPlayer::updateBgmVolume(u16 gain)
     this->setPlayParamVolume(((this->bgmVolume * gain * this->unk258) >> 7) / 1000, 1000);
 
     for (int i = 0; i < 2; i++) {
-        if (this->unkC0[i].unk6 & 2) {
-            DSE_SsdSetSequenceParam(this->unk58[this->unkC0[i].unk3].sequence, &this->playParam);
+        if (this->bgmChannel[i].stateFlags & 2) {
+            DSE_SsdSetSequenceParam(this->fileSlots[this->bgmChannel[i].active].sequence, &this->playParam);
         }
     }
     if (this->streamParam[0].unk26 & 2) {
@@ -395,11 +395,11 @@ void AudioPlayer::setPlayParamVolume(s8 target, u32 ms)
 
 void AudioPlayer::FUN_0202bc6c(void)
 {
-    this->FUN_0202c470(0);
+    this->stopAllBgm(0);
     this->stopAllEffects(0);
 }
 
-void AudioPlayer::FUN_0202bc90(SSoundRecordData *record, AudioPlayer_108 *param2)
+void AudioPlayer::writeBgmRecord(SSoundRecordData *record, AudioPlayer_108 *param2)
 {
     record->bgmidx = param2->idx + 1;
     record->resume = param2->resume;
@@ -409,21 +409,21 @@ void AudioPlayer::FUN_0202bc90(SSoundRecordData *record, AudioPlayer_108 *param2
 void AudioPlayer::getSoundRecordData(SSoundRecordData *record)
 {
     for (int i = 0; i < 2; i++) {
-        if (this->unkBC[i].unk1) {
-            record->effidx[i] = this->unk58[this->unkBC[i].unk0].unk4 + 1;
+        if (this->effectSlots[i].active) {
+            record->effidx[i] = this->fileSlots[this->effectSlots[i].slotIdx].fileIdx + 1;
         } else {
             record->effidx[i] = 0;
         }
     }
 
-    if (this->unk220[0].unk12 != 0) {
-        this->FUN_0202bc90(record, this->unk220);
-    } else if (this->unk178[0].unk12 != 0) {
-        this->FUN_0202bc90(record, this->unk178);
-    } else if (this->unk140[0].unk12 != 0) {
-        this->FUN_0202bc90(record, this->unk140);
+    if (this->bgmFadeOut[0].trackType != 0) {
+        this->writeBgmRecord(record, this->bgmFadeOut);
+    } else if (this->bgmNext[0].trackType != 0) {
+        this->writeBgmRecord(record, this->bgmNext);
+    } else if (this->bgmCurrent[0].trackType != 0) {
+        this->writeBgmRecord(record, this->bgmCurrent);
     } else {
-        this->FUN_0202bc90(record, this->unk1E8);
+        this->writeBgmRecord(record, this->bgmPending);
     }
 }
 
@@ -435,31 +435,31 @@ void AudioPlayer::loadSoundRecordData(SSoundRecordData *record)
         }
     }
 
-    STD_TSPrintf(this->unk1E8[0].name, "<%3d>", record->bgmidx);
+    STD_TSPrintf(this->bgmPending[0].name, "<%3d>", record->bgmidx);
 
     if (FileSystem::GetFile(sArcKey, record->bgmidx - 1)) {
-        this->unk1E8[0].idx = record->bgmidx - 1;
+        this->bgmPending[0].idx = record->bgmidx - 1;
     } else {
-        this->unk1E8[0].idx = -1;
+        this->bgmPending[0].idx = -1;
     }
-    this->unk1E8[0].unk12 = 1;
-    this->unk1E8[0].resume = record->resume;
-    this->unk1E8[0].fade = record->fade;
+    this->bgmPending[0].trackType = 1;
+    this->bgmPending[0].resume = record->resume;
+    this->bgmPending[0].fade = record->fade;
 }
 
-void AudioPlayer::FUN_0202be18(AudioPlayer_108 *param1)
+void AudioPlayer::resetBgmSlot(AudioPlayer_108 *param1)
 {
     MI_CpuClear8(param1, sizeof(*param1));
     param1->idx = -1;
 }
 
-void AudioPlayer::FUN_0202be40(AudioPlayer_108 *param1, const char *name)
+void AudioPlayer::setBgmSlotName(AudioPlayer_108 *param1, const char *name)
 {
     char filename[128];
 
     STD_CopyString(param1->name, name);
 
-    if (param1->unk12 == 1) {
+    if (param1->trackType == 1) {
         STD_TSPrintf(filename, "%s.SMW", name);
         param1->idx = FileSystem::FindFileIdx(sArcKey, filename);
     }
@@ -467,10 +467,10 @@ void AudioPlayer::FUN_0202be40(AudioPlayer_108 *param1, const char *name)
 
 void AudioPlayer::FUN_0202bea4(int param1, int param2)
 {
-    this->FUN_0202bec0(param1, unk_0208FA48[param2], 0);
+    this->requestBgmByName(param1, gBgmNameTable[param2], 0);
 }
 
-void AudioPlayer::FUN_0202bec0(int param1, char *param2, s32 param3)
+void AudioPlayer::requestBgmByName(int param1, char *param2, s32 param3)
 {
     int v0 = 1;
     char *extension = strrchr(param2, '.');
@@ -478,15 +478,15 @@ void AudioPlayer::FUN_0202bec0(int param1, char *param2, s32 param3)
         v0 = 2;
     }
 
-    this->unk108[param1].unk12 = v0;
+    this->bgmPrev[param1].trackType = v0;
 
-    this->FUN_0202be40(&this->unk108[param1], param2);
+    this->setBgmSlotName(&this->bgmPrev[param1], param2);
     if (v0 == 1) {
-        if (this->unk140[param1].unk12 != 1) {
-            this->FUN_0202d020(param1, this->unk108[param1].idx);
-        } else if ((this->unkC0[param1].unk0 != this->unk108[param1].idx) && (param3 != 0)) {
+        if (this->bgmCurrent[param1].trackType != 1) {
+            this->setBgmSlotIdx(param1, this->bgmPrev[param1].idx);
+        } else if ((this->bgmChannel[param1].bgmIdx != this->bgmPrev[param1].idx) && (param3 != 0)) {
             this->FUN_0202c44c(param1, param3);
-            this->FUN_0202d020(param1, this->unk108[param1].idx);
+            this->setBgmSlotIdx(param1, this->bgmPrev[param1].idx);
         }
     }
 }
@@ -499,57 +499,57 @@ void AudioPlayer::FUN_0202bfb8(int param1, char *param2, s32 param3)
         v0 = 2;
     }
 
-    this->unk1E8[param1].unk12 = v0;
+    this->bgmPending[param1].trackType = v0;
 
-    this->FUN_0202be40(&this->unk1E8[param1], param2);
+    this->setBgmSlotName(&this->bgmPending[param1], param2);
     if (v0 == 1) {
-        if (this->unk140[param1].unk12 != 1) {
-            this->FUN_0202d020(param1, this->unk1E8[param1].idx);
-        } else if ((this->unkC0[param1].unk0 != this->unk1E8[param1].idx) && (param3 != 0)) {
+        if (this->bgmCurrent[param1].trackType != 1) {
+            this->setBgmSlotIdx(param1, this->bgmPending[param1].idx);
+        } else if ((this->bgmChannel[param1].bgmIdx != this->bgmPending[param1].idx) && (param3 != 0)) {
             this->FUN_0202c44c(param1, param3);
-            this->FUN_0202d020(param1, this->unk1E8[param1].idx);
+            this->setBgmSlotIdx(param1, this->bgmPending[param1].idx);
         }
     }
 }
 
-void AudioPlayer::FUN_0202c0b0(int param1, int param2, s32 param3, s32 param4)
+void AudioPlayer::requestBgmIdx(int param1, int param2, s32 param3, s32 param4)
 {
     if (param3 < 0) {
-        if (this->unk178[param1].unk12 != 0) {
-            this->unk220[param1].unk12 = 1;
-            this->unk220[param1].fade = param4;
-            this->unk220[param1].idx = param2;
-            STD_TSPrintf(this->unk220[param1].name, "s<%d>", param2);
+        if (this->bgmNext[param1].trackType != 0) {
+            this->bgmFadeOut[param1].trackType = 1;
+            this->bgmFadeOut[param1].fade = param4;
+            this->bgmFadeOut[param1].idx = param2;
+            STD_TSPrintf(this->bgmFadeOut[param1].name, "s<%d>", param2);
             return;
         }
     }
 
-    if (param2 == this->unk140[param1].idx) {
+    if (param2 == this->bgmCurrent[param1].idx) {
         this->updateBgmVolume(this->bgmGain);
         return;
     }
 
     if (param3 < 0) {
         param3 = 0;
-        if (this->unk140[param1].fade > 0) {
-            param3 = this->unk140[param1].fade;
+        if (this->bgmCurrent[param1].fade > 0) {
+            param3 = this->bgmCurrent[param1].fade;
         }
     }
 
-    this->unk140[param1].fade = param3;
-    this->unk178[param1].unk12 = 1;
-    this->unk178[param1].fade = param4;
-    this->unk178[param1].idx = param2;
+    this->bgmCurrent[param1].fade = param3;
+    this->bgmNext[param1].trackType = 1;
+    this->bgmNext[param1].fade = param4;
+    this->bgmNext[param1].idx = param2;
 
-    STD_TSPrintf(this->unk178[param1].name, "n<%d>", param2);
+    STD_TSPrintf(this->bgmNext[param1].name, "n<%d>", param2);
 }
 
 void AudioPlayer::FUN_0202c184(int param1, int param2, s32 param3, s32 param4)
 {
-    this->FUN_0202c1a4(param1, unk_0208FA48[param2], param3, param4);
+    this->requestBgmName(param1, gBgmNameTable[param2], param3, param4);
 }
 
-void AudioPlayer::FUN_0202c1a4(int param1, char *param2, s32 param3, s32 param4)
+void AudioPlayer::requestBgmName(int param1, char *param2, s32 param3, s32 param4)
 {
     if (*param2 == '\0') {
         return;
@@ -562,53 +562,53 @@ void AudioPlayer::FUN_0202c1a4(int param1, char *param2, s32 param3, s32 param4)
     }
 
     if (v0 == 1) {
-        this->FUN_0202c0b0(param1, FileSystem::FindFileIdx(sArcKey, param2), param3, param4);
+        this->requestBgmIdx(param1, FileSystem::FindFileIdx(sArcKey, param2), param3, param4);
         return;
     }
 
     if (param3 < 0) {
-        if (this->unk178[param1].unk12 != 0) {
-            this->unk220[param1].unk12 = v0;
-            this->unk220[param1].fade = param4;
-            this->FUN_0202be40(&this->unk220[param1], param2);
+        if (this->bgmNext[param1].trackType != 0) {
+            this->bgmFadeOut[param1].trackType = v0;
+            this->bgmFadeOut[param1].fade = param4;
+            this->setBgmSlotName(&this->bgmFadeOut[param1], param2);
             return;
         }
     }
 
-    if (STD_CompareString(this->unk140[param1].name, param2) == 0) {
+    if (STD_CompareString(this->bgmCurrent[param1].name, param2) == 0) {
         this->updateBgmVolume(this->bgmGain);
         return;
     }
 
     if (param3 < 0) {
         param3 = 0;
-        if (this->unk140[param1].fade > 0) {
-            param3 = this->unk140[param1].fade;
+        if (this->bgmCurrent[param1].fade > 0) {
+            param3 = this->bgmCurrent[param1].fade;
         }
     }
 
-    this->unk140[param1].fade = param3;
-    this->unk178[param1].unk12 = v0;
-    this->unk178[param1].fade = param4;
+    this->bgmCurrent[param1].fade = param3;
+    this->bgmNext[param1].trackType = v0;
+    this->bgmNext[param1].fade = param4;
 
-    this->FUN_0202be40(&this->unk178[param1], param2);
+    this->setBgmSlotName(&this->bgmNext[param1], param2);
 }
 
 void AudioPlayer::FUN_0202c314(int param1, s32 param2, s32 param3)
 {
-    if (this->unk108[param1].unk12 == 1) {
-        this->FUN_0202c0b0(param1, this->unk108[param1].idx, param2, param3);
+    if (this->bgmPrev[param1].trackType == 1) {
+        this->requestBgmIdx(param1, this->bgmPrev[param1].idx, param2, param3);
     } else {
-        this->FUN_0202c1a4(param1, this->unk108[param1].name, param2, param3);
+        this->requestBgmName(param1, this->bgmPrev[param1].name, param2, param3);
     }
 }
 
 void AudioPlayer::FUN_0202c364(int param1, s32 param2, s32 param3)
 {
-    if (this->unk1E8[param1].unk12 == 1) {
-        this->FUN_0202c0b0(param1, this->unk1E8[param1].idx, param2, param3);
+    if (this->bgmPending[param1].trackType == 1) {
+        this->requestBgmIdx(param1, this->bgmPending[param1].idx, param2, param3);
     } else {
-        this->FUN_0202c1a4(param1, this->unk1E8[param1].name, param2, param3);
+        this->requestBgmName(param1, this->bgmPending[param1].name, param2, param3);
     }
 }
 
@@ -619,10 +619,10 @@ void AudioPlayer::FUN_0202c3b4(int param1, s32 param2)
 
 void AudioPlayer::FUN_0202c3c8(int param1, int param2, s32 param3)
 {
-    this->FUN_0202c3e0(param1, unk_0208FA48[param2], param3);
+    this->playBgmByName(param1, gBgmNameTable[param2], param3);
 }
 
-void AudioPlayer::FUN_0202c3e0(int param1, char *param2, s32 param3)
+void AudioPlayer::playBgmByName(int param1, char *param2, s32 param3)
 {
     char filename[64];
 
@@ -632,17 +632,17 @@ void AudioPlayer::FUN_0202c3e0(int param1, char *param2, s32 param3)
         STD_CopyString(filename, param2);
     }
 
-    this->FUN_0202c1a4(param1, filename, 0, param3);
+    this->requestBgmName(param1, filename, 0, param3);
 }
 
 void AudioPlayer::FUN_0202c44c(int param1, s32 param2)
 {
-    this->unk140[param1].fade = param2;
-    this->unk178[param1].unk12 = -1;
-    this->unk178[param1].fade = 0;
+    this->bgmCurrent[param1].fade = param2;
+    this->bgmNext[param1].trackType = -1;
+    this->bgmNext[param1].fade = 0;
 }
 
-void AudioPlayer::FUN_0202c470(s32 param1)
+void AudioPlayer::stopAllBgm(s32 param1)
 {
     for (int i = 0; i < 2; i++) {
         this->FUN_0202c44c(i, param1);
@@ -651,22 +651,22 @@ void AudioPlayer::FUN_0202c470(s32 param1)
 
 void AudioPlayer::FUN_0202c4a0(s32 param1)
 {
-    this->FUN_0202c470(param1);
+    this->stopAllBgm(param1);
 }
 
 void AudioPlayer::FUN_0202c4ac(int param1, s32 param2)
 {
 #ifndef VSCODE_INTELLISENSE
-    this->unk178[param1].name = this->unk1B0[param1].name;
+    this->bgmNext[param1].name = this->bgmSaved[param1].name;
 #endif
-    this->unk178[param1].idx = this->unk1B0[param1].idx;
-    this->unk178[param1].unk12 = this->unk1B0[param1].unk12;
-    this->unk178[param1].resume = this->unk1B0[param1].resume;
-    this->unk178[param1].fade = this->unk1B0[param1].fade;
-    this->unk178[param1].resume = 1;
-    this->unk178[param1].fade = param2;
+    this->bgmNext[param1].idx = this->bgmSaved[param1].idx;
+    this->bgmNext[param1].trackType = this->bgmSaved[param1].trackType;
+    this->bgmNext[param1].resume = this->bgmSaved[param1].resume;
+    this->bgmNext[param1].fade = this->bgmSaved[param1].fade;
+    this->bgmNext[param1].resume = 1;
+    this->bgmNext[param1].fade = param2;
 
-    this->FUN_0202be18(&this->unk1B0[param1]);
+    this->resetBgmSlot(&this->bgmSaved[param1]);
 }
 
 void AudioPlayer::FUN_0202c530(s32 param1)
@@ -678,7 +678,7 @@ void AudioPlayer::FUN_0202c530(s32 param1)
 
 BOOL AudioPlayer::FUN_0202c560(int param1)
 {
-    switch (this->unk140[param1].unk12) {
+    switch (this->bgmCurrent[param1].trackType) {
     case 1:
         return this->FUN_0202d184(param1);
     case 2:
@@ -690,7 +690,7 @@ BOOL AudioPlayer::FUN_0202c560(int param1)
 
 BOOL AudioPlayer::FUN_0202c5a4(int param1)
 {
-    if (STD_CompareString(this->unk140[param1].name, this->unk108[param1].name) == 0) {
+    if (STD_CompareString(this->bgmCurrent[param1].name, this->bgmPrev[param1].name) == 0) {
         return this->FUN_0202c560(param1);
     }
 
@@ -700,41 +700,41 @@ BOOL AudioPlayer::FUN_0202c5a4(int param1)
 void AudioPlayer::FUN_0202c5e8(void)
 {
     for (int i = 0; i < 2; i++) {
-        if (this->unk178[i].unk12 == 0) {
+        if (this->bgmNext[i].trackType == 0) {
             continue;
         }
 
-        if (this->unk140[i].idx >= 0) {
-            if (this->unk58[this->unkC0[i].unk3].unk6 == 1) {
+        if (this->bgmCurrent[i].idx >= 0) {
+            if (this->fileSlots[this->bgmChannel[i].active].loadState == 1) {
                 OS_Sleep(1);
                 continue;
             }
 
 #ifndef VSCODE_INTELLISENSE
-            this->unk1B0[i].name = this->unk140[i].name;
+            this->bgmSaved[i].name = this->bgmCurrent[i].name;
 #endif
-            this->unk1B0[i].idx = this->unk140[i].idx;
-            this->unk1B0[i].unk12 = this->unk140[i].unk12;
-            this->unk1B0[i].resume = this->unk140[i].resume;
-            this->unk1B0[i].fade = this->unk140[i].fade;
-            this->unk140[i].idx = -1;
-            this->unk140[i].name[0] = '\0';
+            this->bgmSaved[i].idx = this->bgmCurrent[i].idx;
+            this->bgmSaved[i].trackType = this->bgmCurrent[i].trackType;
+            this->bgmSaved[i].resume = this->bgmCurrent[i].resume;
+            this->bgmSaved[i].fade = this->bgmCurrent[i].fade;
+            this->bgmCurrent[i].idx = -1;
+            this->bgmCurrent[i].name[0] = '\0';
         }
 
-        if (this->unk140[i].unk12 == 1) {
-            if ((this->unkC0[i].unk6 & 2)) {
-                if (this->unk140[i].fade >= 0) {
-                    this->FUN_0202d1ec(i, this->unk140[i].fade);
+        if (this->bgmCurrent[i].trackType == 1) {
+            if ((this->bgmChannel[i].stateFlags & 2)) {
+                if (this->bgmCurrent[i].fade >= 0) {
+                    this->fadeOutBgm(i, this->bgmCurrent[i].fade);
                 }
                 continue;
             }
-            if (this->unkC0[i].unk6 & 4) {
+            if (this->bgmChannel[i].stateFlags & 4) {
                 continue;
             }
-        } else if (this->unk140[i].unk12 == 2) {
+        } else if (this->bgmCurrent[i].trackType == 2) {
             if (this->streamParam[0].unk26 & 2) {
-                if (this->unk140[i].fade >= 0) {
-                    this->FUN_0202d774(0, this->unk140[i].fade);
+                if (this->bgmCurrent[i].fade >= 0) {
+                    this->stopStream(0, this->bgmCurrent[i].fade);
                 }
                 continue;
             }
@@ -743,55 +743,55 @@ void AudioPlayer::FUN_0202c5e8(void)
             }
         }
 
-        switch (this->unk178[i].unk12) {
+        switch (this->bgmNext[i].trackType) {
         case 1:
-            this->FUN_0202d020(i, this->unk178[i].idx);
-            if (this->unk178[i].resume) {
-                this->FUN_0202d148(i, this->unk178[i].fade);
+            this->setBgmSlotIdx(i, this->bgmNext[i].idx);
+            if (this->bgmNext[i].resume) {
+                this->resumeBgmSeq(i, this->bgmNext[i].fade);
             } else {
-                this->FUN_0202d10c(i, this->unk178[i].fade);
+                this->startBgmSeq(i, this->bgmNext[i].fade);
             }
             break;
         case 2:
-            if (this->unk178[i].resume) {
+            if (this->bgmNext[i].resume) {
                 this->FUN_0202d5d4(0, 0);
             } else {
-                this->FUN_0202d594(0, this->unk178[i].name);
+                this->playStream(0, this->bgmNext[i].name);
             }
             break;
         case -1:
-            this->unk178[i].unk12 = this->unk140[i].unk12;
+            this->bgmNext[i].trackType = this->bgmCurrent[i].trackType;
             break;
         default:
-            this->FUN_0202be18(&this->unk178[i]);
+            this->resetBgmSlot(&this->bgmNext[i]);
             break;
         }
 
 #ifndef VSCODE_INTELLISENSE
-        this->unk140[i].name = this->unk178[i].name;
+        this->bgmCurrent[i].name = this->bgmNext[i].name;
 #endif
-        this->unk140[i].idx = this->unk178[i].idx;
-        this->unk140[i].unk12 = this->unk178[i].unk12;
-        this->unk140[i].resume = this->unk178[i].resume;
-        this->unk140[i].fade = this->unk178[i].fade;
+        this->bgmCurrent[i].idx = this->bgmNext[i].idx;
+        this->bgmCurrent[i].trackType = this->bgmNext[i].trackType;
+        this->bgmCurrent[i].resume = this->bgmNext[i].resume;
+        this->bgmCurrent[i].fade = this->bgmNext[i].fade;
 
-        this->FUN_0202be18(&this->unk178[i]);
+        this->resetBgmSlot(&this->bgmNext[i]);
 
-        if (this->unk220[i].unk12 == 0) {
+        if (this->bgmFadeOut[i].trackType == 0) {
             continue;
         }
 
-        this->unk140[i].fade = -1;
+        this->bgmCurrent[i].fade = -1;
 
 #ifndef VSCODE_INTELLISENSE
-        this->unk178[i].name = this->unk220[i].name;
+        this->bgmNext[i].name = this->bgmFadeOut[i].name;
 #endif
-        this->unk178[i].idx = this->unk220[i].idx;
-        this->unk178[i].unk12 = this->unk220[i].unk12;
-        this->unk178[i].resume = this->unk220[i].resume;
-        this->unk178[i].fade = this->unk220[i].fade;
+        this->bgmNext[i].idx = this->bgmFadeOut[i].idx;
+        this->bgmNext[i].trackType = this->bgmFadeOut[i].trackType;
+        this->bgmNext[i].resume = this->bgmFadeOut[i].resume;
+        this->bgmNext[i].fade = this->bgmFadeOut[i].fade;
 
-        this->FUN_0202be18(&this->unk220[i]);
+        this->resetBgmSlot(&this->bgmFadeOut[i]);
     }
 }
 
@@ -799,11 +799,11 @@ s8 AudioPlayer::FUN_0202c8e4(int param1)
 {
     for (int i = 0; i < 5; i++) {
         if ((param1 != 4) && (param1 != 5)) {
-            if ((this->unk58[i].unk7 != 4) && (this->unk58[i].unk7 != 5)) {
-                if (this->unk58[i].unk6 == 0) return i;
+            if ((this->fileSlots[i].flags != 4) && (this->fileSlots[i].flags != 5)) {
+                if (this->fileSlots[i].loadState == 0) return i;
             }
         } else {
-            if (param1 == this->unk58[i].unk7) {
+            if (param1 == this->fileSlots[i].flags) {
                 return i;
             }
         }
@@ -812,121 +812,121 @@ s8 AudioPlayer::FUN_0202c8e4(int param1)
     return -1;
 }
 
-int AudioPlayer::FUN_0202c958(int param1, int param2)
+int AudioPlayer::loadBgmFileSync(int param1, int param2)
 {
     int v0 = this->FUN_0202c8e4(param1);
     if (v0 < 0) {
         return v0;
     }
 
-    switch (this->unk58[v0].unk6) {
+    switch (this->fileSlots[v0].loadState) {
     case 1:
     case 2:
-        if (param2 != this->unk58[v0].unk4) {
+        if (param2 != this->fileSlots[v0].fileIdx) {
             /* fallthrough */
         case 0:
-            this->unk58[v0].unk4 = param2;
-            int ret = this->FUN_0202b330(param2, &this->unk58[v0].data, FALSE, param1, NULL);
+            this->fileSlots[v0].fileIdx = param2;
+            int ret = this->loadSoundFile(param2, &this->fileSlots[v0].data, FALSE, param1, NULL);
             if (ret <= 0) {
                 return -1;
             }
-            this->unk58[v0].unk6 = 2;
+            this->fileSlots[v0].loadState = 2;
         }
         break;
     }
 
-    this->unk58[v0].unk7 = param1;
-    this->FUN_0202cc34(v0);
+    this->fileSlots[v0].flags = param1;
+    this->isFileSlotReady(v0);
 
     return v0;
 }
 
-void AudioPlayer::FUN_0202ca14(int param1)
+void AudioPlayer::unloadFileSlot(int param1)
 {
-    if (!this->unk58[param1].unk6) {
+    if (!this->fileSlots[param1].loadState) {
         return;
     }
 
-    if (this->unk58[param1].unk6 == 3) {
-        switch (this->unk58[param1].unk7) {
+    if (this->fileSlots[param1].loadState == 3) {
+        switch (this->fileSlots[param1].flags) {
         case 1:
         case 4:
-            DSE_SsdRemoveWaveData(this->unk58[param1].sequence);
+            DSE_SsdRemoveWaveData(this->fileSlots[param1].sequence);
             break;
         case 2:
-            DSE_SsdStopEffectByDataID(this->unk58[param1].sequence);
-            DSE_SsdRemoveWaveData(this->unk58[param1].bank);
-            DSE_SsdRemoveEffectData(this->unk58[param1].sequence);
+            DSE_SsdStopEffectByDataID(this->fileSlots[param1].sequence);
+            DSE_SsdRemoveWaveData(this->fileSlots[param1].bank);
+            DSE_SsdRemoveEffectData(this->fileSlots[param1].sequence);
             break;
         case 3:
         case 5:
-            DSE_SsdRemoveWaveData(this->unk58[param1].bank);
-            DSE_SsdRemoveSequenceData(this->unk58[param1].sequence);
+            DSE_SsdRemoveWaveData(this->fileSlots[param1].bank);
+            DSE_SsdRemoveSequenceData(this->fileSlots[param1].sequence);
             break;
         }
     }
 
-    if ((this->unk58[param1].unk7 != 4) && (this->unk58[param1].unk7 != 5)) {
-        if (this->unk58[param1].unk6 == 1) {
-            void *data = this->unk58[param1].data;
+    if ((this->fileSlots[param1].flags != 4) && (this->fileSlots[param1].flags != 5)) {
+        if (this->fileSlots[param1].loadState == 1) {
+            void *data = this->fileSlots[param1].data;
             if (this->allocator->fileIO) {
                 this->allocator->fileIO->close(data, FALSE);
             }
         }
 
-        this->allocator->deallocate(this->unk58[param1].data);
-        MI_CpuClear8(&this->unk58[param1], sizeof(this->unk58[param1]));
-        this->unk58[param1].unk4 = -1;
+        this->allocator->deallocate(this->fileSlots[param1].data);
+        MI_CpuClear8(&this->fileSlots[param1], sizeof(this->fileSlots[param1]));
+        this->fileSlots[param1].fileIdx = -1;
     } else {
-        this->unk58[param1].unk6 = 2;
-        if (this->unk58[param1].unk7 == 4) {
-            this->unk58[1].data = NULL;
+        this->fileSlots[param1].loadState = 2;
+        if (this->fileSlots[param1].flags == 4) {
+            this->fileSlots[1].data = NULL;
         }
     }
 }
 
-int AudioPlayer::FUN_0202cb64(int param1, int param2)
+int AudioPlayer::loadBgmFile(int param1, int param2)
 {
     int v0 = this->FUN_0202c8e4(param1);
     if (v0 < 0) {
         return v0;
     }
 
-    switch (this->unk58[v0].unk6) {
+    switch (this->fileSlots[v0].loadState) {
     case 1:
     case 2:
         void *data;
 
-        if (param2 != this->unk58[v0].unk4) {
-            data = this->unk58[v0].data;
+        if (param2 != this->fileSlots[v0].fileIdx) {
+            data = this->fileSlots[v0].data;
             if (this->allocator->fileIO) {
                 this->allocator->fileIO->close(data, FALSE);
             }
             /* fallthrough */
         case 0:
-            this->unk58[v0].unk4 = param2;
-            int ret = this->FUN_0202b330(param2, &this->unk58[v0].data, TRUE, param1, &this->unk58[v0].fileKey);
+            this->fileSlots[v0].fileIdx = param2;
+            int ret = this->loadSoundFile(param2, &this->fileSlots[v0].data, TRUE, param1, &this->fileSlots[v0].fileKey);
             if (ret <= 0) {
                 return -1;
             }
-            this->unk58[v0].unk6 = 1;
+            this->fileSlots[v0].loadState = 1;
         }
         break;
     }
 
-    this->unk58[v0].unk7 = param1;
+    this->fileSlots[v0].flags = param1;
 
     return v0;
 }
 
-BOOL AudioPlayer::FUN_0202cc34(int param1)
+BOOL AudioPlayer::isFileSlotReady(int param1)
 {
-    switch (this->unk58[param1].unk6) {
+    switch (this->fileSlots[param1].loadState) {
     case 1:
-        if (FileSystem::IsFileBusy(this->unk58[param1].fileKey)) {
+        if (FileSystem::IsFileBusy(this->fileSlots[param1].fileKey)) {
             return FALSE;
         }
-        this->unk58[param1].unk6 = 2;
+        this->fileSlots[param1].loadState = 2;
         break;
     case 2:
         break;
@@ -938,29 +938,29 @@ BOOL AudioPlayer::FUN_0202cc34(int param1)
 
     u8 *data;
     u32 *offsets;
-    switch (this->unk58[param1].unk7) {
+    switch (this->fileSlots[param1].flags) {
     case 1:
     case 4:
-        this->unk58[param1].sequence = DSE_SsdAddWaveData(this->unk58[param1].data, 0, NULL);
+        this->fileSlots[param1].sequence = DSE_SsdAddWaveData(this->fileSlots[param1].data, 0, NULL);
         break;
     case 2:
-        offsets = reinterpret_cast<u32 *>(this->unk58[param1].data);
-        data = reinterpret_cast<u8 *>(this->unk58[param1].data) + offsets[0];
-        this->unk58[param1].sequence = DSE_SsdAddEffectData(data);
-        data = reinterpret_cast<u8 *>(this->unk58[param1].data) + offsets[2];
-        this->unk58[param1].bank = DSE_SsdAddWaveData(data, 0, NULL);
+        offsets = reinterpret_cast<u32 *>(this->fileSlots[param1].data);
+        data = reinterpret_cast<u8 *>(this->fileSlots[param1].data) + offsets[0];
+        this->fileSlots[param1].sequence = DSE_SsdAddEffectData(data);
+        data = reinterpret_cast<u8 *>(this->fileSlots[param1].data) + offsets[2];
+        this->fileSlots[param1].bank = DSE_SsdAddWaveData(data, 0, NULL);
         break;
     case 3:
     case 5:
-        offsets = reinterpret_cast<u32 *>(this->unk58[param1].data);
-        data = reinterpret_cast<u8 *>(this->unk58[param1].data) + offsets[0];
-        this->unk58[param1].sequence = DSE_SsdAddSequenceData(data);
-        data = reinterpret_cast<u8 *>(this->unk58[param1].data) + offsets[2];
-        this->unk58[param1].bank = DSE_SsdAddWaveData(data, 0, NULL);
+        offsets = reinterpret_cast<u32 *>(this->fileSlots[param1].data);
+        data = reinterpret_cast<u8 *>(this->fileSlots[param1].data) + offsets[0];
+        this->fileSlots[param1].sequence = DSE_SsdAddSequenceData(data);
+        data = reinterpret_cast<u8 *>(this->fileSlots[param1].data) + offsets[2];
+        this->fileSlots[param1].bank = DSE_SsdAddWaveData(data, 0, NULL);
         break;
     }
 
-    this->unk58[param1].unk6 = 3;
+    this->fileSlots[param1].loadState = 3;
 
     return TRUE;
 }
@@ -973,18 +973,18 @@ BOOL AudioPlayer::FUN_0202cd48(int param1, int param2)
 
     sUnkIdx = param1;
 
-    if (param2 != this->unk58[this->unkBC[param1].unk0].unk4) {
-        if (this->unkBC[param1].unk1) {
-            this->FUN_0202ca14(this->unkBC[param1].unk0);
+    if (param2 != this->fileSlots[this->effectSlots[param1].slotIdx].fileIdx) {
+        if (this->effectSlots[param1].active) {
+            this->unloadFileSlot(this->effectSlots[param1].slotIdx);
         }
 
-        this->unkBC[param1].unk0 = this->FUN_0202c958(2, param2);
-        if (this->unkBC[param1].unk0 < 0) {
+        this->effectSlots[param1].slotIdx = this->loadBgmFileSync(2, param2);
+        if (this->effectSlots[param1].slotIdx < 0) {
             return FALSE;
         }
     }
 
-    this->unkBC[param1].unk1 = 1;
+    this->effectSlots[param1].active = 1;
 
     return TRUE;
 }
@@ -1006,18 +1006,18 @@ BOOL AudioPlayer::FUN_0202ce24(int param1, int param2)
 
     sUnkIdx = param1;
 
-    if (param2 != this->unk58[this->unkBC[param1].unk0].unk4) {
-        if (this->unkBC[param1].unk1) {
-            this->FUN_0202ca14(this->unkBC[param1].unk0);
+    if (param2 != this->fileSlots[this->effectSlots[param1].slotIdx].fileIdx) {
+        if (this->effectSlots[param1].active) {
+            this->unloadFileSlot(this->effectSlots[param1].slotIdx);
         }
 
-        this->unkBC[param1].unk0 = this->FUN_0202cb64(2, param2);
-        if (this->unkBC[param1].unk0 < 0) {
+        this->effectSlots[param1].slotIdx = this->loadBgmFile(2, param2);
+        if (this->effectSlots[param1].slotIdx < 0) {
             return FALSE;
         }
     }
 
-    this->unkBC[param1].unk1 = 1;
+    this->effectSlots[param1].active = 1;
 
     return TRUE;
 }
@@ -1037,9 +1037,9 @@ void AudioPlayer::FUN_0202cf00(int param1)
         param1 = 1;
     }
 
-    if (this->unkBC[param1].unk1) {
-        this->FUN_0202ca14(this->unkBC[param1].unk0);
-        this->unkBC[param1].unk1 = 0;
+    if (this->effectSlots[param1].active) {
+        this->unloadFileSlot(this->effectSlots[param1].slotIdx);
+        this->effectSlots[param1].active = 0;
     }
 }
 
@@ -1051,7 +1051,7 @@ s32 AudioPlayer::FUN_0202cf40(int param1)
         v0 = 1;
     }
 
-    return this->unk58[this->unkBC[v0].unk0].sequence + ((u32)(param1 << 18) >> 2);
+    return this->fileSlots[this->effectSlots[v0].slotIdx].sequence + ((u32)(param1 << 18) >> 2);
 }
 
 void AudioPlayer::playEffect(int param1)
@@ -1075,24 +1075,24 @@ int AudioPlayer::isPlayingEffect(int param1)
     return DSE_SsdIsPlayEffect(this->FUN_0202cf40(param1), 0);
 }
 
-void AudioPlayer::FUN_0202d020(int param1, int param2)
+void AudioPlayer::setBgmSlotIdx(int param1, int param2)
 {
-    if (param2 != this->unkC0[param1].unk0) {
-        this->unkC0[param1].unk0 = param2;
-        this->unkC0[param1].unk4 |= 0xC;
+    if (param2 != this->bgmChannel[param1].bgmIdx) {
+        this->bgmChannel[param1].bgmIdx = param2;
+        this->bgmChannel[param1].flags |= 0xC;
         if (param2 >= 0) {
-            this->unkC0[param1].unk4 |= 0x10;
+            this->bgmChannel[param1].flags |= 0x10;
         }
     }
 }
 
 BOOL AudioPlayer::FUN_0202d060(int param1)
 {
-    if (this->unkC0[param1].unk4 & 0x10) {
+    if (this->bgmChannel[param1].flags & 0x10) {
         return FALSE;
     }
 
-    if (this->unkC0[param1].unk6 & 0x1) {
+    if (this->bgmChannel[param1].stateFlags & 0x1) {
         return TRUE;
     }
 
@@ -1101,55 +1101,55 @@ BOOL AudioPlayer::FUN_0202d060(int param1)
 
 void AudioPlayer::FUN_0202d08c(int param1)
 {
-    if (!this->unkC0[param1].unk6) {
+    if (!this->bgmChannel[param1].stateFlags) {
         return;
     }
 
-    s32 id = this->unk58[this->unkC0[param1].unk3].sequence;
+    s32 id = this->fileSlots[this->bgmChannel[param1].active].sequence;
     if (DSE_SsdIsPlaySequence(id) > 0) {
         DSE_SsdStopSequence(id, 0);
     }
 
-    this->FUN_0202ca14(this->unkC0[param1].unk3);
-    this->unkC0[param1].unk3 = -1;
-    this->unkC0[param1].unk6 &= 0xFFFC;
+    this->unloadFileSlot(this->bgmChannel[param1].active);
+    this->bgmChannel[param1].active = -1;
+    this->bgmChannel[param1].stateFlags &= 0xFFFC;
 }
 
-void AudioPlayer::FUN_0202d10c(int param1, s32 param2)
+void AudioPlayer::startBgmSeq(int param1, s32 param2)
 {
-    this->unkC0[param1].unk4 &= 0xFFFB;
-    this->unkC0[param1].unk4 |= 0x2;
-    this->unkC0[param1].fadeTime = param2;
+    this->bgmChannel[param1].flags &= 0xFFFB;
+    this->bgmChannel[param1].flags |= 0x2;
+    this->bgmChannel[param1].fadeTime = param2;
 }
 
-void AudioPlayer::FUN_0202d148(int param1, s32 param2)
+void AudioPlayer::resumeBgmSeq(int param1, s32 param2)
 {
-    this->unkC0[param1].unk4 &= 0xFFFB;
-    this->unkC0[param1].unk4 |= 0x82;
-    this->unkC0[param1].fadeTime = param2;
+    this->bgmChannel[param1].flags &= 0xFFFB;
+    this->bgmChannel[param1].flags |= 0x82;
+    this->bgmChannel[param1].fadeTime = param2;
 }
 
 BOOL AudioPlayer::FUN_0202d184(int param1)
 {
-    if (this->unkC0[param1].unk6 & 0x4) {
+    if (this->bgmChannel[param1].stateFlags & 0x4) {
         return FALSE;
     }
 
-    if ((this->unkC0[param1].unk6 & 0x2) &&
-        (DSE_SsdIsPlaySequence(this->unk58[this->unkC0[param1].unk3].sequence) > 0)) {
+    if ((this->bgmChannel[param1].stateFlags & 0x2) &&
+        (DSE_SsdIsPlaySequence(this->fileSlots[this->bgmChannel[param1].active].sequence) > 0)) {
         return TRUE;
     }
 
-    this->unkC0[param1].unk6 &= 0xFFFD;
+    this->bgmChannel[param1].stateFlags &= 0xFFFD;
 
     return FALSE;
 }
 
-void AudioPlayer::FUN_0202d1ec(int param1, s32 param2)
+void AudioPlayer::fadeOutBgm(int param1, s32 param2)
 {
-    this->unkC0[param1].unk4 &= 0xFF7D;
-    this->unkC0[param1].unk4 |= 0x4;
-    this->unkC0[param1].fadeTime = param2;
+    this->bgmChannel[param1].flags &= 0xFF7D;
+    this->bgmChannel[param1].flags |= 0x4;
+    this->bgmChannel[param1].fadeTime = param2;
 }
 
 void AudioPlayer::FUN_0202d228(void)
@@ -1157,71 +1157,71 @@ void AudioPlayer::FUN_0202d228(void)
     s32 id;
 
     for (int i = 0; i < 2; i++) {
-        id = this->unk58[this->unkC0[i].unk3].sequence;
+        id = this->fileSlots[this->bgmChannel[i].active].sequence;
 
-        if (this->unkC0[i].unk4 & 0x4) {
+        if (this->bgmChannel[i].flags & 0x4) {
             if (DSE_SsdIsPlaySequence(id) > 0) {
-                DSE_SsdStopSequence(id, this->unkC0[i].fadeTime);
-                this->unkC0[i].unk6 |= 0x4;
-                this->unkC0[i].unk6 &= 0xFFFD;
+                DSE_SsdStopSequence(id, this->bgmChannel[i].fadeTime);
+                this->bgmChannel[i].stateFlags |= 0x4;
+                this->bgmChannel[i].stateFlags &= 0xFFFD;
             }
-            this->unkC0[i].fadeTime = 0;
-            this->unkC0[i].unk4 &= 0xFFFB;
+            this->bgmChannel[i].fadeTime = 0;
+            this->bgmChannel[i].flags &= 0xFFFB;
         }
-        if (this->unkC0[i].unk6 & 0x4) {
+        if (this->bgmChannel[i].stateFlags & 0x4) {
             if (DSE_SsdIsPlaySequence(id) > 0) {
                 break;
             }
-            this->unkC0[i].unk6 &= 0xFFFB;
+            this->bgmChannel[i].stateFlags &= 0xFFFB;
         }
-        if (this->unkC0[i].unk4 & 0x8) {
-            if (this->unkC0[i].unk6 & 0x1) {
+        if (this->bgmChannel[i].flags & 0x8) {
+            if (this->bgmChannel[i].stateFlags & 0x1) {
                 this->FUN_0202d08c(i);
             }
-            this->unkC0[i].unk6 &= 0xFFFE;
-            this->unkC0[i].unk4 &= 0xFFF7;
+            this->bgmChannel[i].stateFlags &= 0xFFFE;
+            this->bgmChannel[i].flags &= 0xFFF7;
         }
-        if (this->unkC0[i].unk4 & 0x10) {
-            this->unkC0[i].unk4 &= 0xFFEF;
+        if (this->bgmChannel[i].flags & 0x10) {
+            this->bgmChannel[i].flags &= 0xFFEF;
 
             if (i == 0) {
-                this->unkC0[i].unk3 = this->FUN_0202cb64(5, this->unkC0[i].unk0);
+                this->bgmChannel[i].active = this->loadBgmFile(5, this->bgmChannel[i].bgmIdx);
             } else {
-                this->unkC0[i].unk3 = this->FUN_0202cb64(3, this->unkC0[i].unk0);
+                this->bgmChannel[i].active = this->loadBgmFile(3, this->bgmChannel[i].bgmIdx);
             }
 
-            if (this->unkC0[i].unk3 < 0) {
+            if (this->bgmChannel[i].active < 0) {
                 continue;
             }
 
-            this->unkC0[i].unk6 |= 0x10;
-            this->unkC0[i].unk4 |= 0x1;
+            this->bgmChannel[i].stateFlags |= 0x10;
+            this->bgmChannel[i].flags |= 0x1;
         }
-        if (this->unkC0[i].unk4 & 0x1) {
-            if (!this->FUN_0202cc34(this->unkC0[i].unk3)) {
+        if (this->bgmChannel[i].flags & 0x1) {
+            if (!this->isFileSlotReady(this->bgmChannel[i].active)) {
                 continue;
             }
 
-            id = this->unk58[this->unkC0[i].unk3].sequence;
+            id = this->fileSlots[this->bgmChannel[i].active].sequence;
 
-            this->unkC0[i].unk4 &= 0xFFFE;
-            this->unkC0[i].unk6 |= 0x1;
+            this->bgmChannel[i].flags &= 0xFFFE;
+            this->bgmChannel[i].stateFlags |= 0x1;
         }
-        if (this->unkC0[i].unk4 & 0x2) {
-            if (this->unkC0[i].unk6 & 0x1) {
-                if ((this->unkC0[i].unk6 & 0x2) == FALSE) {
+        if (this->bgmChannel[i].flags & 0x2) {
+            if (this->bgmChannel[i].stateFlags & 0x1) {
+                if ((this->bgmChannel[i].stateFlags & 0x2) == FALSE) {
                     s8 v1 = 1;
-                    if (this->unkC0[i].unk4 & 0x80) {
+                    if (this->bgmChannel[i].flags & 0x80) {
                         v1 = 0;
                     }
                     this->setPlayParamVolume(((this->bgmVolume * this->bgmGain * this->unk258) >> 7) / 1000,
-                                             this->unkC0[i].fadeTime);
+                                             this->bgmChannel[i].fadeTime);
                     DSE_SsdPlaySequence(id, &this->playParam, v1);
                 }
-                this->unkC0[i].fadeTime = 0;
-                this->unkC0[i].unk6 |= 0x2;
+                this->bgmChannel[i].fadeTime = 0;
+                this->bgmChannel[i].stateFlags |= 0x2;
             }
-            this->unkC0[i].unk4 &= 0xFF7D;
+            this->bgmChannel[i].flags &= 0xFF7D;
         }
     }
 }
@@ -1255,7 +1255,7 @@ void AudioPlayer::FUN_0202d578(int param1)
     this->streamParam[param1].unk24 |= 0xC;
 }
 
-void AudioPlayer::FUN_0202d594(int param1, const char *filename)
+void AudioPlayer::playStream(int param1, const char *filename)
 {
     if ((!filename) || (this->FUN_0202d4c4(param1, filename, 0))) {
         this->streamParam[param1].unk24 |= 0x2;
@@ -1312,7 +1312,7 @@ BOOL AudioPlayer::FUN_0202d724(const char *name)
     return FALSE;
 }
 
-void AudioPlayer::FUN_0202d774(int param1, s32 param2)
+void AudioPlayer::stopStream(int param1, s32 param2)
 {
     this->streamParam[param1].unk2C = param2;
     this->streamParam[param1].unk24 |= 0x4;
@@ -1322,7 +1322,7 @@ void AudioPlayer::FUN_0202d798(const char *name, s32 param2)
 {
     for (int i = 0; i < 1; i++) {
         if (STD_CompareString(this->streamParam[i].name, name) == 0) {
-            this->FUN_0202d774(i, param2);
+            this->stopStream(i, param2);
             return;
         }
     }

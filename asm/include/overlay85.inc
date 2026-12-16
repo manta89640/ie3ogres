@@ -21,7 +21,7 @@
 .public gSceneParams
 .public gLogicThink
 .public gUtilGame
-.public _ZN11AudioPlayer12FUN_0202d594EiPKc
+.public _ZN11AudioPlayer10playStreamEiPKc
 .public _ZN11AudioPlayer12FUN_0202c3b4Eil
 .public gAudioPlayer
 .public FUN_ov16_020efabc
@@ -35,7 +35,7 @@
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public FUN_ov1_020dbefc
 .public FUN_ov1_020dc150
-.public FUN_ov1_020dbe00
+.public _Z13LoadPlayPic2dPKcP9SFileData
 .public FUN_ov1_020dbec4
 .public FUN_ov16_020f0a30
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
@@ -49,7 +49,7 @@
 .public FUN_ov1_020dbf88
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
 .public gFont12T
-.public FUN_ov1_020dbfdc
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public gBgMenuManager
@@ -59,7 +59,7 @@
 .public G2_GetBG3CharPtr
 .public MIi_CpuClearFast
 .public DC_FlushRange
-.public FUN_ov1_020dc020
+.public _Z15SetupPlayMainBgPviiiPm
 .public _Z16IsLocalLinkMatchv
 .public _Z16FillCanvasScreenPtii
 .public _ZN8Graphics11SetupScreenEPvmii

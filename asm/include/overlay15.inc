@@ -65,8 +65,8 @@
 .public DWC_StartUtility
 .public FUN_02029bf8
 .public OS_WaitVBlankIntr
-.public _ZN11AudioPlayer12FUN_0202c470El
-.public _ZN11AudioPlayer12FUN_0202d774Eil
+.public _ZN11AudioPlayer10stopAllBgmEl
+.public _ZN11AudioPlayer10stopStreamEil
 .public _ZN11AudioPlayer12FUN_0202b768Ev
 .public FUN_0204665c
 .public _ZN11AudioPlayer12FUN_0202bc6cEv
@@ -89,10 +89,10 @@
 .public _ZN14CBgMenuManager13isFlashActiveE12EngineSelect
 .public _ZN14CBgMenuManager13releaseButtonEi
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
-.public unk_0209A070
+.public gBgMenuRadioButton
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
-.public _ZN18CBgMenuRadioButton10activateGxEh
-.public _ZN18CBgMenuRadioButton12deactivateGxEh
+.public _ZN18CBgMenuRadioButton10activateGxEi
+.public _ZN18CBgMenuRadioButton12deactivateGxEi
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
 .public _ZN7Archive10DeallocateEP9SFileData

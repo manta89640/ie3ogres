@@ -389,7 +389,7 @@ _ZN11C3DGameCharD0Ev: ; 0x02029C7C
 	ldr r1, _02029CA0 ; =0x0208F6E0
 	mov r4, r0
 	str r1, [r4]
-	bl FUN_0205a504
+	bl _ZN11C3DGameChar8finalizeEv
 	mov r0, r4
 	bl _ZdlPv
 	mov r0, r4
@@ -403,7 +403,7 @@ _ZN11C3DGameCharD1Ev: ; 0x02029CA4
 	ldr r1, _02029CC0 ; =0x0208F6E0
 	mov r4, r0
 	str r1, [r4]
-	bl FUN_0205a504
+	bl _ZN11C3DGameChar8finalizeEv
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _02029CC0: .word _ZTV11C3DGameChar+0x8

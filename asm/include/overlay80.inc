@@ -19,8 +19,8 @@
 .public FUN_020736e8
 .public FUN_02073358
 .public _ZdlPv
-.public FUN_ov1_020dbfdc
-.public FUN_ov1_020dbe00
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
+.public _Z13LoadPlayPic2dPKcP9SFileData
 .public FUN_020732d8
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 .public FUN_020729fc
@@ -71,8 +71,8 @@
 .public FUN_02074538
 .public FUN_020744f0
 .public FUN_ov1_020db304
-.public _ZN11AudioPlayer12FUN_0202d774Eil
-.public _ZN11AudioPlayer12FUN_0202c470El
+.public _ZN11AudioPlayer10stopStreamEil
+.public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN11AudioPlayer14stopAllEffectsEm
 .public FUN_ov132_02145190

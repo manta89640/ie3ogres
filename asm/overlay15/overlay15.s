@@ -2209,12 +2209,12 @@ FUN_ov15_020e1058: ; 0x020E1058
 	mov r4, #0x3e8
 	mov r0, r5
 	mov r1, r4
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 	mov r6, #0
 	mov r0, r5
 	mov r1, r6
 	mov r2, r4
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 	b _020E1098
 _020E1088:
 	mov r0, r5
@@ -2795,7 +2795,7 @@ _020E17C4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020E17E8: .word gBgMenuManager
 _020E17EC: .word gAudioPlayer
-_020E17F0: .word unk_0209A070
+_020E17F0: .word gBgMenuRadioButton
 	arm_func_end FUN_ov15_020e1510
 
 	arm_func_start FUN_ov15_020e17f4
@@ -2826,9 +2826,9 @@ FUN_ov15_020e1814: ; 0x020E1814
 _020E1840:
 	ldr r1, [r4, #0x1c]
 	ldr r0, _020E1850 ; =0x0209A070
-	bl _ZN18CBgMenuRadioButton10activateGxEh
+	bl _ZN18CBgMenuRadioButton10activateGxEi
 	ldmfd sp!, {r4, pc}
-_020E1850: .word unk_0209A070
+_020E1850: .word gBgMenuRadioButton
 	arm_func_end FUN_ov15_020e1814
 
 	arm_func_start FUN_ov15_020e1854
@@ -2839,19 +2839,19 @@ FUN_ov15_020e1854: ; 0x020E1854
 	cmp r0, r1
 	bne _020E1874
 	ldr r0, _020E1898 ; =0x0209A070
-	bl _ZN18CBgMenuRadioButton10activateGxEh
+	bl _ZN18CBgMenuRadioButton10activateGxEi
 	ldmfd sp!, {r4, pc}
 _020E1874:
 	ldr r4, _020E1898 ; =0x0209A070
 	mov r0, r4
-	bl _ZN18CBgMenuRadioButton12deactivateGxEh
+	bl _ZN18CBgMenuRadioButton12deactivateGxEi
 	movs r1, r0
 	ldmmifd sp!, {r4, pc}
 	mov r0, r4
 	mov r2, #1
 	bl _ZN18CBgMenuRadioButton13releaseButtonEib
 	ldmfd sp!, {r4, pc}
-_020E1898: .word unk_0209A070
+_020E1898: .word gBgMenuRadioButton
 	arm_func_end FUN_ov15_020e1854
 
 	arm_func_start FUN_ov15_020e189c
@@ -2907,7 +2907,7 @@ _020E193C:
 	ldr r5, _020E1980 ; =0x0209A070
 	ldr r1, [r6, #0x1c]
 	mov r0, r5
-	bl _ZN18CBgMenuRadioButton12deactivateGxEh
+	bl _ZN18CBgMenuRadioButton12deactivateGxEi
 	movs r4, r0
 	bmi _020E1970
 	mov r0, r5
@@ -2922,7 +2922,7 @@ _020E1970:
 	str r0, [r6, #0x28]
 	ldmfd sp!, {r4, r5, r6, pc}
 _020E197C: .word gAudioPlayer
-_020E1980: .word unk_0209A070
+_020E1980: .word gBgMenuRadioButton
 _020E1984: .word gBgMenuManager
 	arm_func_end FUN_ov15_020e189c
 
@@ -3483,7 +3483,7 @@ _020E2120:
 	add sp, sp, #0x3c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020E2170: .word gBgMenuManager
-_020E2174: .word unk_0209A070
+_020E2174: .word gBgMenuRadioButton
 	arm_func_end FUN_ov15_020e1f78
 
 	arm_func_start FUN_ov15_020e2178
@@ -3813,7 +3813,7 @@ FUN_ov15_020e2574: ; 0x020E2574
 	bl FUN_ov15_020e1a78
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020E2624: .word unk_020A11DC
-_020E2628: .word unk_0209A070
+_020E2628: .word gBgMenuRadioButton
 	arm_func_end FUN_ov15_020e2574
 
 	arm_func_start FUN_ov15_020e262c
@@ -3932,7 +3932,7 @@ FUN_ov15_020e2774: ; 0x020E2774
 	bl _Z12FreeCanvasesP7SCanvasi
 	ldmfd sp!, {r4, pc}
 _020E27B4: .word gBgMenuManager
-_020E27B8: .word unk_0209A070
+_020E27B8: .word gBgMenuRadioButton
 	arm_func_end FUN_ov15_020e2774
 
 	arm_func_start FUN_ov15_020e27bc
@@ -4062,7 +4062,7 @@ _020E2960:
 	bl FUN_ov15_020e1ed8
 	ldmfd sp!, {r3, r4, r5, pc}
 _020E2988: .word gBgMenuManager
-_020E298C: .word unk_0209A070
+_020E298C: .word gBgMenuRadioButton
 _020E2990: .word ov15_020E6788
 _020E2994: .word ov15_020E67AC
 _020E2998: .word ov15_020E67E0
@@ -4217,7 +4217,7 @@ _020E2BB0:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020E2BC0: .word gBgMenuManager
-_020E2BC4: .word unk_0209A070
+_020E2BC4: .word gBgMenuRadioButton
 	arm_func_end FUN_ov15_020e29c0
 
 	arm_func_start FUN_ov15_020e2bc8

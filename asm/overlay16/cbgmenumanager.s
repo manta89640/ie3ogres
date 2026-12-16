@@ -11,7 +11,7 @@
 .public _ZN8Graphics19ApplyBGPalettePulseE12EngineSelect
 .public gBgMenuManager
 .public gMainScreen0
-.public unk_0209A070
+.public gBgMenuRadioButton
 
 	.include "/macros/function.inc"
 
@@ -705,7 +705,7 @@ _020F6368:
 	cmp r9, r8
 	blt _020F62A4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020F6378: .word unk_0209A070
+_020F6378: .word gBgMenuRadioButton
 	arm_func_end _ZN14CBgMenuManager11updateRadioEv
 
 	arm_func_start _ZN14CBgMenuManager8hideTempE12EngineSelectit
@@ -870,7 +870,7 @@ _ZN14CBgMenuManager13releaseButtonEi: ; 0x020F6530
 	mov r1, #0
 	bl _ZN14CBgMenuManager8setFlashE12EngineSelecthh
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020F6580: .word unk_0209A070
+_020F6580: .word gBgMenuRadioButton
 	arm_func_end _ZN14CBgMenuManager13releaseButtonEi
 
 	arm_func_start _ZN14CBgMenuManager13isFlashActiveE12EngineSelect

@@ -289,7 +289,7 @@ _0211A294:
 	bl _ZN14CBgMenuManager13releaseButtonEi
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A2C0: .word gBgMenuManager
-_0211A2C4: .word unk_0209A070
+_0211A2C4: .word gBgMenuRadioButton
 _0211A2C8: .word gAudioPlayer
 	arm_func_end FUN_ov74_0211a0a4
 
@@ -321,9 +321,9 @@ FUN_ov74_0211a2ec: ; 0x0211A2EC
 _0211A318:
 	ldr r1, [r4, #0x1c]
 	ldr r0, _0211A328 ; =0x0209A070
-	bl _ZN18CBgMenuRadioButton10activateGxEh
+	bl _ZN18CBgMenuRadioButton10activateGxEi
 	ldmfd sp!, {r4, pc}
-_0211A328: .word unk_0209A070
+_0211A328: .word gBgMenuRadioButton
 	arm_func_end FUN_ov74_0211a2ec
 
 	arm_func_start FUN_ov74_0211a32c
@@ -334,19 +334,19 @@ FUN_ov74_0211a32c: ; 0x0211A32C
 	cmp r0, r1
 	bne _0211A34C
 	ldr r0, _0211A370 ; =0x0209A070
-	bl _ZN18CBgMenuRadioButton10activateGxEh
+	bl _ZN18CBgMenuRadioButton10activateGxEi
 	ldmfd sp!, {r4, pc}
 _0211A34C:
 	ldr r4, _0211A370 ; =0x0209A070
 	mov r0, r4
-	bl _ZN18CBgMenuRadioButton12deactivateGxEh
+	bl _ZN18CBgMenuRadioButton12deactivateGxEi
 	movs r1, r0
 	ldmmifd sp!, {r4, pc}
 	mov r0, r4
 	mov r2, #1
 	bl _ZN18CBgMenuRadioButton13releaseButtonEib
 	ldmfd sp!, {r4, pc}
-_0211A370: .word unk_0209A070
+_0211A370: .word gBgMenuRadioButton
 	arm_func_end FUN_ov74_0211a32c
 
 	arm_func_start FUN_ov74_0211a374
@@ -415,7 +415,7 @@ _0211A444:
 	ldr r6, _0211A488 ; =0x0209A070
 	ldr r1, [r4, #0x1c]
 	mov r0, r6
-	bl _ZN18CBgMenuRadioButton12deactivateGxEh
+	bl _ZN18CBgMenuRadioButton12deactivateGxEi
 	movs r5, r0
 	bmi _0211A478
 	mov r0, r6
@@ -430,7 +430,7 @@ _0211A478:
 	str r0, [r4, #0x28]
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A484: .word gAudioPlayer
-_0211A488: .word unk_0209A070
+_0211A488: .word gBgMenuRadioButton
 _0211A48C: .word gBgMenuManager
 	arm_func_end FUN_ov74_0211a374
 
@@ -1101,7 +1101,7 @@ _0211AE20: .word ov74_0211C175
 _0211AE24: .word ov74_0211C17E
 _0211AE28: .word ov74_0211C190
 _0211AE2C: .word ov74_0211C199
-_0211AE30: .word unk_0209A070
+_0211AE30: .word gBgMenuRadioButton
 _0211AE34: .word gLogicThink
 _0211AE38: .word unk_020A0700
 _0211AE3C: .word unk_020A1640
@@ -1150,7 +1150,7 @@ _0211AEBC:
 	bl FUN_ov74_0211bae0
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211AEC8: .word gBgMenuManager
-_0211AECC: .word unk_0209A070
+_0211AECC: .word gBgMenuRadioButton
 	arm_func_end FUN_ov74_0211ae60
 
 	arm_func_start FUN_ov74_0211aed0
@@ -1296,7 +1296,7 @@ _0211B00C:
 	orr r0, r0, #3
 	strh r0, [r1]
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_0211B0F4: .word unk_0209A070
+_0211B0F4: .word gBgMenuRadioButton
 _0211B0F8: .word g3DPlaneCtrl
 _0211B0FC: .word 0x0400000E
 	arm_func_end FUN_ov74_0211aed0
@@ -1519,7 +1519,7 @@ FUN_ov74_0211b398: ; 0x0211B398
 	bl _Z21SetupMainGraphicsModei
 	ldmfd sp!, {r4, pc}
 _0211B404: .word gBgMenuManager
-_0211B408: .word unk_0209A070
+_0211B408: .word gBgMenuRadioButton
 _0211B40C: .word gWirelessUtil
 _0211B410: .word g3DPlaneCtrl
 	arm_func_end FUN_ov74_0211b398
@@ -2309,7 +2309,7 @@ _0211BF20: .word ov74_0211C08B
 _0211BF24: .word ov74_0211C094
 _0211BF28: .word ov74_0211C09D
 _0211BF2C: .word ov74_0211C0A6
-_0211BF30: .word unk_0209A070
+_0211BF30: .word gBgMenuRadioButton
 _0211BF34: .word gLogicThink
 _0211BF38: .word unk_020A0700
 _0211BF3C: .word unk_020A1640

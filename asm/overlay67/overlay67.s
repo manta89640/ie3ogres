@@ -4726,7 +4726,7 @@ FUN_ov67_0211e024: ; 0x0211E024
 _0211E06C:
 	ldr r0, _0211E13C ; =0x02122594
 	add r1, r4, #0x20
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 _0211E078:
 	ldr r0, _0211E140 ; =0x021225A4
 	add r1, r4, #0x2c
@@ -5806,13 +5806,13 @@ _0211EF54:
 	mov r1, r5
 	mov r2, r6
 	mov r3, r6
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r4, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x44]
 	mov r2, #2
 	mov r3, r6
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	mov r2, r0
 	ldr r0, [r10, #0x1ec]
 	add r4, r10, #0x1ec

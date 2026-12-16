@@ -6,7 +6,7 @@
 .public gPalSkinFaceFile
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
-.public FUN_ov1_020dbe00
+.public _Z13LoadPlayPic2dPKcP9SFileData
 .public FUN_ov1_020dbec4
 .public FUN_ov1_020dbf50
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
@@ -18,7 +18,7 @@
 .public FUN_ov1_020dbf88
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
 .public gLogicThink
-.public FUN_ov1_020dbfdc
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public _ZN7Archive10DeallocateEP9SFileData
 .public GXS_LoadBG2Char
 .public G2S_GetBG2CharPtr

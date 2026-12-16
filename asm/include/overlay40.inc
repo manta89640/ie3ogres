@@ -11,7 +11,7 @@
 .public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public DC_FlushRange
-.public FUN_ov1_020dbfdc
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public FUN_ov16_020f5450
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _ZN10C3DSprFile11tryFinalizeEi
@@ -40,7 +40,7 @@
 .public FUN_ov16_0210e7d0
 .public G2_GetBG1CharPtr
 .public MIi_CpuClearFast
-.public FUN_ov1_020dc020
+.public _Z15SetupPlayMainBgPviiiPm
 .public _ZN8Graphics11SetupScreenEPvmii
 .public GX_LoadBG3Char
 .public _ZN8Graphics17LoadBGPaletteMainEv

@@ -19,7 +19,7 @@
 .public _Z12CreateCanvasP7SCanvasii
 .public gSprButtonCtrl
 .public gSprAnimCtrl
-.public unk_0209A070
+.public gBgMenuRadioButton
 .public gLogicThink
 .public gPlayLoader
 .public unk_020A1740
@@ -59,8 +59,8 @@
 .public FUN_ov16_0210e6fc
 .public FUN_ov16_0210e720
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
-.public _ZN18CBgMenuRadioButton10activateGxEh
-.public _ZN18CBgMenuRadioButton12deactivateGxEh
+.public _ZN18CBgMenuRadioButton10activateGxEi
+.public _ZN18CBgMenuRadioButton12deactivateGxEi
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210f48c
@@ -87,7 +87,7 @@
 .public G2_GetBG1CharPtr
 .public MIi_CpuClearFast
 .public DC_FlushRange
-.public FUN_ov1_020dc020
+.public _Z15SetupPlayMainBgPviiiPm
 .public G2_GetBG3CharPtr
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN8Graphics17LoadBGPaletteMainEv
@@ -121,7 +121,7 @@
 .public _ZN8Graphics13FadeMainBlackEl
 .public FUN_0204da5c
 .public _ZN9CUtilGame14initMatchStateEv
-.public ov1_020E9483
+.public gPlaySubMenuActive
 .public unk_020A9C40
 .public unk_0209BE2C
 .public unk_0209BEEC

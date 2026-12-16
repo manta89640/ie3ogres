@@ -950,7 +950,7 @@ FUN_ov81_0211abc0: ; 0x0211ABC0
 	bl FUN_ov81_0211a720
 	ldr r0, _0211AC80 ; =gAudioPlayer
 	ldr r1, _0211AC84 ; =0x000005DC
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 	ldr r5, _0211AC88 ; =0x020A0640
 	mov r8, #1
 	strb r8, [r5, #0x9d]
@@ -2821,13 +2821,13 @@ FUN_ov81_0211c5bc: ; 0x0211C5BC
 	ldr r0, [r4, #0x404]
 	mov r2, r7
 	mov r3, r7
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r8, [sp]
 	mov r1, r0
 	ldr r0, [r4, #0x410]
 	mov r2, #3
 	mov r3, r7
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	mov r1, r0
 	ldr r0, _0211C748 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
@@ -2838,32 +2838,32 @@ FUN_ov81_0211c5bc: ; 0x0211C5BC
 	ldr r0, [r4, #0x41c]
 	mov r2, r6
 	mov r3, r7
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r8, [sp]
 	mov r1, r0
 	ldr r0, [r4, #0x428]
 	mov r2, r6
 	mov r3, r7
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	mov r5, #6
 	str r8, [sp]
 	mov r1, r0
 	ldr r0, [r4, #0x434]
 	mov r2, r5
 	mov r3, r7
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	mov r2, r5
 	str r8, [sp]
 	mov r1, r0
 	ldr r0, [r4, #0x440]
 	mov r3, r7
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r8, [sp]
 	mov r1, r0
 	ldr r0, [r4, #0x458]
 	mov r2, #7
 	mov r3, r7
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r8, [sp]
 	mov r2, r6
 	mov r3, r7
@@ -2888,7 +2888,7 @@ FUN_ov81_0211c74c: ; 0x0211C74C
 	bl MI_CpuFill8
 	ldr r0, _0211C780 ; =0x0211D28C
 	add r1, r4, #0x3f8
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	mov r0, r4
 	mov r1, #1
 	bl FUN_ov81_0211a720
@@ -2901,11 +2901,11 @@ FUN_ov81_0211c784: ; 0x0211C784
 	mov r1, r0
 	ldr r0, [r1, #0x3f8]
 	ldr r2, _0211C79C ; =0x0211D0D8
-	ldr r12, _0211C7A0 ; = FUN_ov1_020dbfdc
+	ldr r12, _0211C7A0 ; = _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	add r1, r1, #0x3f8
 	bx r12
 _0211C79C: .word ov81_0211D0D8
-_0211C7A0: .word FUN_ov1_020dbfdc
+_0211C7A0: .word _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	arm_func_end FUN_ov81_0211c784
 
 	arm_func_start FUN_ov81_0211c7a4

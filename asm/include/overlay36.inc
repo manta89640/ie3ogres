@@ -6,9 +6,9 @@
 .public gBgMenuManager
 .public gAudioPlayer
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
-.public unk_0209A070
-.public _ZN18CBgMenuRadioButton10activateGxEh
-.public _ZN18CBgMenuRadioButton12deactivateGxEh
+.public gBgMenuRadioButton
+.public _ZN18CBgMenuRadioButton10activateGxEi
+.public _ZN18CBgMenuRadioButton12deactivateGxEi
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public MI_CpuFill8
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData

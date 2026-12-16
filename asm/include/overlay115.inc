@@ -1,10 +1,10 @@
 .public MI_CpuFill8
-.public FUN_ov1_020dbe00
+.public _Z13LoadPlayPic2dPKcP9SFileData
 .public MIi_CpuClearFast
 .public DC_FlushRange
 .public gSubScreen1
 .public gSubScreen0
-.public FUN_ov1_020dbfdc
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _ZN14CScreenManager15getCurSceneMainEv
 .public _ZN11CLogicThink20getCurrentBattleInfoEv

@@ -45,7 +45,7 @@ FUN_ov30_02119f00: ; 0x02119F00
 	mov r0, r4
 	mov r1, r5
 	mov r2, r5
-	bl _ZN11AudioPlayer12FUN_0202d594EiPKc
+	bl _ZN11AudioPlayer10playStreamEiPKc
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02119FA8: .word g3DFieldSprite
 _02119FAC: .word gUtilGame

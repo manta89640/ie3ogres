@@ -1,5 +1,5 @@
-.public FUN_ov1_020dbfdc
-.public FUN_ov1_020dbe00
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
+.public _Z13LoadPlayPic2dPKcP9SFileData
 .public FUN_ov1_020dbec4
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov1_020dc1f4

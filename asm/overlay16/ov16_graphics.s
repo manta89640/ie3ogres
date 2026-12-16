@@ -1907,12 +1907,12 @@ FUN_ov16_020f2604: ; 0x020F2604
 	mov r4, #0x3e8
 	mov r0, r6
 	mov r1, r4
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 	mov r10, #0
 	mov r0, r6
 	mov r1, r10
 	mov r2, r4
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 	ldr r5, _020F26F4 ; =0x00008003
 	b _020F2694
 _020F265C:

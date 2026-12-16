@@ -25,12 +25,12 @@
 .public FUN_ov16_020f2604
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public _ZN14CBgMenuManager13releaseButtonEi
-.public unk_0209A070
+.public gBgMenuRadioButton
 .public _ZN14CBgMenuManager13isFlashActiveE12EngineSelect
 .public gKeysRepeated
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
-.public _ZN18CBgMenuRadioButton10activateGxEh
-.public _ZN18CBgMenuRadioButton12deactivateGxEh
+.public _ZN18CBgMenuRadioButton10activateGxEi
+.public _ZN18CBgMenuRadioButton12deactivateGxEi
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public gSprButtonCtrl

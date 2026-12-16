@@ -131,7 +131,7 @@
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
 .public _ZN11AudioPlayer12FUN_0202c4a0El
-.public _ZN11AudioPlayer12FUN_0202d594EiPKc
+.public _ZN11AudioPlayer10playStreamEiPKc
 .public FUN_0205107c
 .public FUN_0204fbe8
 .public FUN_0206cc34

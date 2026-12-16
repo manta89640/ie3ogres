@@ -21,7 +21,7 @@
 .public G2_GetBG3CharPtr
 .public DC_FlushRange
 .public _ZN8Graphics17LoadBGPaletteMainEv
-.public _ZN11AudioPlayer12FUN_0202c470El
+.public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN8Graphics15FadeScreenWhiteE12EngineSelectl
 .public GX_LoadBG0Scr
 .public GX_LoadBG1Scr
@@ -528,7 +528,7 @@ _020FDFEC:
 	mov r2, #6
 	ldr r1, _020FE0D0 ; =0x000005DC
 	str r2, [r7, #4]
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 	mov r8, #0x28
 	mov r1, r8
 	mov r0, #0

@@ -8,14 +8,14 @@ FUN_ov118_02124d00: ; 0x02124D00
 	mov r1, r0
 	ldrb r0, [r1, #0x10]
 	ldr r2, _02124D24 ; =0x02125BC8
-	ldr r12, _02124D28 ; = FUN_ov1_020dbfdc
+	ldr r12, _02124D28 ; = _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	cmp r0, #0
 	ldr r0, [r1, #0x40]
 	ldrne r2, _02124D2C ; =0x02125C30
 	add r1, r1, #0x40
 	bx r12
 _02124D24: .word ov118_02125BC8
-_02124D28: .word FUN_ov1_020dbfdc
+_02124D28: .word _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 _02124D2C: .word ov118_02125C30
 	arm_func_end FUN_ov118_02124d00
 
@@ -45,7 +45,7 @@ _02124D5C:
 	bl MIi_CpuClearFast
 	ldr r0, _02124E4C ; =0x02125F0C
 	add r1, r10, #0x40
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _02124E50 ; =0x02125F1C
 	add r1, r10, #0x100
 	bl _ZN7Archive14RequestNewReadEPKcP9SFileData

@@ -194,7 +194,7 @@ _02124F1C:
 	bl _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 	ldr r0, _021251C8 ; =0x02125ED0
 	add r1, r4, #0x40
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _021251CC ; =0x02125EDC
 	add r1, r4, #0x184
 	bl FUN_ov1_020dbec4
@@ -371,7 +371,7 @@ FUN_ov122_021251ec: ; 0x021251EC
 	ldmeqfd sp!, {r3, pc}
 	ldr r2, _02125210 ; =0x02125D80
 	add r1, r1, #0x40
-	bl FUN_ov1_020dbfdc
+	bl _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	ldmfd sp!, {r3, pc}
 _02125210: .word ov122_02125D80
 	arm_func_end FUN_ov122_021251ec

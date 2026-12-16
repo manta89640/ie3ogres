@@ -406,11 +406,11 @@ FUN_ov40_0211a408: ; 0x0211A408
 	mov r1, r0
 	ldr r0, [r1, #0x74]
 	ldr r2, _0211A420 ; =0x0211C6E0
-	ldr r12, _0211A424 ; = FUN_ov1_020dbfdc
+	ldr r12, _0211A424 ; = _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	add r1, r1, #0x74
 	bx r12
 _0211A420: .word ov40_0211C6E0
-_0211A424: .word FUN_ov1_020dbfdc
+_0211A424: .word _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	arm_func_end FUN_ov40_0211a408
 
 	arm_func_start FUN_ov40_0211a428
@@ -1014,13 +1014,13 @@ FUN_ov40_0211abd0: ; 0x0211ABD0
 	mov r1, r8
 	mov r2, r5
 	mov r3, r5
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r6, [sp]
 	mov r1, r0
 	ldr r0, [r4, #0xa4]
 	mov r2, #2
 	mov r3, r5
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r7, [sp, #4]
 	ldr r0, [r4, #0x60]
 	cmp r0, #0

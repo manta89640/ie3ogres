@@ -3696,7 +3696,7 @@ _0211D2D4:
 	ldr r2, _0211D31C ; =0x0211FB9C
 	mov r0, r6
 	mov r1, r5
-	bl _ZN11AudioPlayer12FUN_0202d594EiPKc
+	bl _ZN11AudioPlayer10playStreamEiPKc
 	add r0, r10, #0x1000
 	strb r4, [r0, #0x378]
 	strb r5, [r0, #0x379]

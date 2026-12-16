@@ -19,14 +19,14 @@
 .public _ZN14CBgMenuManager13releaseButtonEi
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public gKeysRepeated
-.public unk_0209A070
+.public gBgMenuRadioButton
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public MIi_CpuClearFast
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public DC_FlushRange
 .public _ZN14CScreenManager14getCurSceneSubEv
-.public _ZN18CBgMenuRadioButton12deactivateGxEh
-.public _ZN18CBgMenuRadioButton10activateGxEh
+.public _ZN18CBgMenuRadioButton12deactivateGxEi
+.public _ZN18CBgMenuRadioButton10activateGxEi
 .public MI_CpuFill8
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_

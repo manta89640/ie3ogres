@@ -621,7 +621,7 @@ _ZN13C3DGameEffect4initEi: ; 0x0205BCA4
 	cmpne r0, #0
 	bne _0205BD44
 	mov r0, r10
-	bl FUN_0205be20
+	bl _ZN13C3DGameEffect7destroyEv
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0205BD44:
@@ -684,8 +684,8 @@ _0205BE18: .word FUN_0205a2f0
 _0205BE1C: .word gAllocator
 	arm_func_end _ZN13C3DGameEffect4initEi
 
-	arm_func_start FUN_0205be20
-FUN_0205be20: ; 0x0205BE20
+	arm_func_start _ZN13C3DGameEffect7destroyEv
+_ZN13C3DGameEffect7destroyEv: ; 0x0205BE20
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
 	mvn r1, #0
@@ -754,7 +754,7 @@ _0205BEFC:
 _0205BF08: .word gAllocator
 _0205BF0C: .word FUN_020525e8
 _0205BF10: .word FUN_020527d4
-	arm_func_end FUN_0205be20
+	arm_func_end _ZN13C3DGameEffect7destroyEv
 
 	arm_func_start _ZN13C3DGameEffect6updateEm
 _ZN13C3DGameEffect6updateEm: ; 0x0205BF14
@@ -1544,7 +1544,7 @@ FUN_0205c954: ; 0x0205C954
 	ldr r1, _0205C978 ; =0x0209095C
 	mov r4, r0
 	str r1, [r4]
-	bl FUN_0205be20
+	bl _ZN13C3DGameEffect7destroyEv
 	mov r0, r4
 	bl _ZdlPv
 	mov r0, r4
@@ -1558,7 +1558,7 @@ FUN_0205c97c: ; 0x0205C97C
 	ldr r1, _0205C998 ; =0x0209095C
 	mov r4, r0
 	str r1, [r4]
-	bl FUN_0205be20
+	bl _ZN13C3DGameEffect7destroyEv
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _0205C998: .word _ZTV13C3DGameEffect+0x8

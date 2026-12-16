@@ -282,8 +282,8 @@ unk_0209A050:
 	.global unk_0209A060
 unk_0209A060:
 	.space 0x10
-	.global unk_0209A070
-unk_0209A070:
+	.global gBgMenuRadioButton
+gBgMenuRadioButton:
 	.space 0x10
 	.global unk_0209A080
 unk_0209A080:

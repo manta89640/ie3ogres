@@ -3089,7 +3089,7 @@ FUN_ov82_0211ca1c: ; 0x0211CA1C
 	bl FUN_ov82_0211bfc0
 	ldr r0, _0211CADC ; =gAudioPlayer
 	ldr r1, _0211CAE0 ; =0x000005DC
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 	ldr r5, _0211CAE4 ; =0x020A0640
 	mov r8, #1
 	strb r8, [r5, #0x9d]
@@ -5750,7 +5750,7 @@ _0211F00C:
 	bl MI_CpuFill8
 	ldr r0, _0211F2CC ; =0x021201F0
 	add r1, r10, #0x520
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _0211F2D0 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -6146,11 +6146,11 @@ FUN_ov82_0211f5d4: ; 0x0211F5D4
 	mov r1, r0
 	ldr r0, [r1, #0x520]
 	ldr r2, _0211F5EC ; =0x0211FEC0
-	ldr r12, _0211F5F0 ; = FUN_ov1_020dbfdc
+	ldr r12, _0211F5F0 ; = _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	add r1, r1, #0x520
 	bx r12
 _0211F5EC: .word ov82_0211FEC0
-_0211F5F0: .word FUN_ov1_020dbfdc
+_0211F5F0: .word _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	arm_func_end FUN_ov82_0211f5d4
 
 	arm_func_start FUN_ov82_0211f5f4

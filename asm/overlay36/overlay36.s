@@ -165,10 +165,10 @@ _0211A0F0: .word _ZN14CBgMenuManager6getHitE12EngineSelectii
 FUN_ov36_0211a0f4: ; 0x0211A0F4
 	ldr r1, [r0, #0x1c]
 	ldr r0, _0211A104 ; =0x0209A070
-	ldr r12, _0211A108 ; = _ZN18CBgMenuRadioButton10activateGxEh
+	ldr r12, _0211A108 ; = _ZN18CBgMenuRadioButton10activateGxEi
 	bx r12
-_0211A104: .word unk_0209A070
-_0211A108: .word _ZN18CBgMenuRadioButton10activateGxEh
+_0211A104: .word gBgMenuRadioButton
+_0211A108: .word _ZN18CBgMenuRadioButton10activateGxEi
 	arm_func_end FUN_ov36_0211a0f4
 
 	arm_func_start FUN_ov36_0211a10c
@@ -179,19 +179,19 @@ FUN_ov36_0211a10c: ; 0x0211A10C
 	cmp r0, r1
 	bne _0211A12C
 	ldr r0, _0211A150 ; =0x0209A070
-	bl _ZN18CBgMenuRadioButton10activateGxEh
+	bl _ZN18CBgMenuRadioButton10activateGxEi
 	ldmfd sp!, {r4, pc}
 _0211A12C:
 	ldr r4, _0211A150 ; =0x0209A070
 	mov r0, r4
-	bl _ZN18CBgMenuRadioButton12deactivateGxEh
+	bl _ZN18CBgMenuRadioButton12deactivateGxEi
 	movs r1, r0
 	ldmmifd sp!, {r4, pc}
 	mov r0, r4
 	mov r2, #1
 	bl _ZN18CBgMenuRadioButton13releaseButtonEib
 	ldmfd sp!, {r4, pc}
-_0211A150: .word unk_0209A070
+_0211A150: .word gBgMenuRadioButton
 	arm_func_end FUN_ov36_0211a10c
 
 	arm_func_start FUN_ov36_0211a154
@@ -221,7 +221,7 @@ _0211A19C:
 	ldr r5, _0211A1E0 ; =0x0209A070
 	ldr r1, [r6, #0x1c]
 	mov r0, r5
-	bl _ZN18CBgMenuRadioButton12deactivateGxEh
+	bl _ZN18CBgMenuRadioButton12deactivateGxEi
 	movs r4, r0
 	bmi _0211A1D0
 	mov r0, r5
@@ -236,7 +236,7 @@ _0211A1D0:
 	str r0, [r6, #0x28]
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A1DC: .word gAudioPlayer
-_0211A1E0: .word unk_0209A070
+_0211A1E0: .word gBgMenuRadioButton
 _0211A1E4: .word gBgMenuManager
 	arm_func_end FUN_ov36_0211a154
 
@@ -642,7 +642,7 @@ _0211A734:
 	add sp, sp, #0x2c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211A77C: .word gBgMenuManager
-_0211A780: .word unk_0209A070
+_0211A780: .word gBgMenuRadioButton
 	arm_func_end FUN_ov36_0211a5b8
 
 	arm_func_start FUN_ov36_0211a784
@@ -691,7 +691,7 @@ FUN_ov36_0211a798: ; 0x0211A798
 	strb r6, [r7, #0x49]
 	bl FUN_ov36_0211a2d8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211A824: .word unk_0209A070
+_0211A824: .word gBgMenuRadioButton
 	arm_func_end FUN_ov36_0211a798
 
 	arm_func_start FUN_ov36_0211a828
@@ -813,7 +813,7 @@ FUN_ov36_0211a974: ; 0x0211A974
 	bl FUN_ov36_0211a3a8
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A9B8: .word gBgMenuManager
-_0211A9BC: .word unk_0209A070
+_0211A9BC: .word gBgMenuRadioButton
 	arm_func_end FUN_ov36_0211a974
 
 	arm_func_start FUN_ov36_0211a9c0
@@ -867,7 +867,7 @@ _0211AA48:
 	bl FUN_ov36_02119f90
 	ldmfd sp!, {r4, pc}
 _0211AA74: .word gBgMenuManager
-_0211AA78: .word unk_0209A070
+_0211AA78: .word gBgMenuRadioButton
 _0211AA7C: .word gGameData
 _0211AA80: .word ov36_0211AD90
 _0211AA84: .word ov36_0211ADF8

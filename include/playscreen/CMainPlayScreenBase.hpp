@@ -4,6 +4,7 @@
 #include <nitro.h>
 #include "CommonScreen.hpp"
 #include "CScreenManager.hpp"
+#include "archive.hpp"
 // clang-format on
 
 struct SPlayHudPos {
@@ -11,9 +12,19 @@ struct SPlayHudPos {
     u16 y;
 };
 
+struct SPlaySfpEntry {
+    const char *name;
+    int index;
+};
+
+void LoadPlayPic2d(const char *name, SFileData *fileData);
+void UnpackPlaySfp(void *archiveData, SFileData *files, const SPlaySfpEntry *entries);
+int SetupPlayMainBg(void *pacData, int tileOffset, int paletteSlot, int bg, u32 *charOffset);
+
 class CPlayLoader
 {
 public:
+    void reset(void);
     void stepLoad(int mode);
     BOOL isFadeActive(void);
     BOOL isLoading(void);
@@ -60,3 +71,4 @@ extern u16 gPlayCounterValues[3];
 extern s32 gPlayGoalTimers[4];
 extern u32 gPlayFrameCount;
 extern u32 gPlayEventCount;
+extern u8 gPlaySubMenuActive;

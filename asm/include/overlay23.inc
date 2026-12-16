@@ -26,7 +26,7 @@
 .public gSprButtonCtrl
 .public FUN_ov16_0210e720
 .public FUN_ov16_0210e69c
-.public _ZN11AudioPlayer12FUN_0202d594EiPKc
+.public _ZN11AudioPlayer10playStreamEiPKc
 .public gAudioPlayer
 .public FUN_ov16_0210fc74
 .public FUN_ov16_0210e6fc

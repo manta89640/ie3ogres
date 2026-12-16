@@ -770,7 +770,7 @@ Overlay overlay78
 Overlay overlay79
 {
 	After overlay16
-	Object main.nef.p/asm_overlay79_overlay79.s.o
+	Object main.nef.p/src_playscreen_CMainPlayScreenWcErr.cpp.o
 }
 Overlay overlay80
 {

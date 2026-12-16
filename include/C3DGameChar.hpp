@@ -40,6 +40,7 @@ public:
 
     /* 0x02059fcc */ void reset(void);
     /* 0x0205a1bc */ void init(int char_count);
+    void finalize(void);
     void update(u32 delta);
     void openFiles(void);
     BOOL isLoading(void);

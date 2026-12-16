@@ -1906,7 +1906,7 @@ _0211BAB8:
 	ldr r0, _0211BD4C ; =gAudioPlayer
 	mov r1, r4
 	mov r3, r4
-	bl _ZN11AudioPlayer12FUN_0202c3e0EiPcl
+	bl _ZN11AudioPlayer13playBgmByNameEiPcl
 	ldr r0, [r5, #0x80]
 	ldr r2, [r5, #0x8c]
 	sub r3, r0, #0x14

@@ -737,11 +737,11 @@ FUN_ov87_0211a890: ; 0x0211A890
 _0211A8B8:
 	ldr r0, _0211A9CC ; =0x0211D140
 	add r1, r5, #0x4d0
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	add r1, r5, #0xdc
 	ldr r0, _0211A9D0 ; =0x0211D150
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldrb r0, [r5, #0x17]
 	cmp r0, #0
 	beq _0211A8F0
@@ -819,11 +819,11 @@ FUN_ov87_0211a9e4: ; 0x0211A9E4
 	add r1, r0, #0x94
 	ldr r0, [r0, #0x494]
 	ldr r2, _0211A9FC ; =0x0211CECC
-	ldr r12, _0211AA00 ; = FUN_ov1_020dbfdc
+	ldr r12, _0211AA00 ; = _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	add r1, r1, #0x400
 	bx r12
 _0211A9FC: .word ov87_0211CECC
-_0211AA00: .word FUN_ov1_020dbfdc
+_0211AA00: .word _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	arm_func_end FUN_ov87_0211a9e4
 
 	arm_func_start FUN_ov87_0211aa04
@@ -1530,13 +1530,13 @@ FUN_ov87_0211b328: ; 0x0211B328
 	mov r1, r7
 	mov r2, r5
 	mov r3, r5
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r4, [sp]
 	mov r1, r0
 	ldr r0, [r8, #0x4b8]
 	mov r2, #2
 	mov r3, r5
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r6, [sp, #4]
 	ldr r0, [r8, #0x480]
 	add r4, r8, #0x480

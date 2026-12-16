@@ -25,8 +25,8 @@
 .public gLogicThink
 .public unk_02099E8E
 .public unk_020A12C0
-.public FUN_ov1_020dbe00
-.public FUN_ov1_020dbfdc
+.public _Z13LoadPlayPic2dPKcP9SFileData
+.public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public FUN_02044658
 .public gPlayLoader
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
@@ -44,8 +44,8 @@
 .public FUN_ov1_020db3e0
 .public FUN_ov1_020db304
 .public FUN_ov1_020db2ac
-.public _ZN11AudioPlayer12FUN_0202d774Eil
-.public _ZN11AudioPlayer12FUN_0202c470El
+.public _ZN11AudioPlayer10stopStreamEil
+.public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN9CUtilGame16isCutsceneActiveEv
 .public FUN_ov132_02145140
 .public FUN_ov132_02145190
@@ -60,7 +60,7 @@
 .public _ZN14CBgMenuManager8deleteIDE12EngineSelectit
 .public _ZN8Graphics16FadeScreensBlackEl
 .public gBgMenuManager
-.public unk_0209A070
+.public gBgMenuRadioButton
 .public ov1_020E9482
 .public FUN_ov132_02143a40
 .public _ZN10CAllocator8allocateEmii
@@ -75,11 +75,11 @@
 .public _ZN14CBgMenuManager13releaseButtonEi
 .public gKeysRepeated
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
-.public _ZN18CBgMenuRadioButton10activateGxEh
-.public _ZN18CBgMenuRadioButton12deactivateGxEh
+.public _ZN18CBgMenuRadioButton10activateGxEi
+.public _ZN18CBgMenuRadioButton12deactivateGxEi
 .public G2_GetBG3CharPtr
 .public MIi_CpuClearFast
-.public FUN_ov1_020dc020
+.public _Z15SetupPlayMainBgPviiiPm
 .public _ZN8Graphics11SetupScreenEPvmii
 .public G2_GetBG1CharPtr
 .public GX_LoadBG2Scr
@@ -109,7 +109,7 @@
 .public _Z13ClearCanvasesP7SCanvasi
 .public FUN_ov1_020db274
 .public _Z12CreateCanvasP7SCanvasii
-.public ov1_020E9483
+.public gPlaySubMenuActive
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN7Archive5CloseEP9SFileDatai

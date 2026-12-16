@@ -81,7 +81,7 @@ _02124DF0:
 	bl MI_CpuFill8
 	ldr r0, _0212503C ; =0x02126350
 	add r1, r6, #0x94
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _02125040 ; =0x0212635C
 	add r1, r6, #0x130
 	bl FUN_ov1_020dbec4
@@ -250,11 +250,11 @@ FUN_ov114_0212506c: ; 0x0212506C
 	mov r1, r0
 	ldr r0, [r1, #0x94]
 	ldr r2, _02125084 ; =0x021261B0
-	ldr r12, _02125088 ; = FUN_ov1_020dbfdc
+	ldr r12, _02125088 ; = _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	add r1, r1, #0x94
 	bx r12
 _02125084: .word ov114_021261B0
-_02125088: .word FUN_ov1_020dbfdc
+_02125088: .word _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	arm_func_end FUN_ov114_0212506c
 
 	arm_func_start FUN_ov114_0212508c

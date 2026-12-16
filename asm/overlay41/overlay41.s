@@ -348,7 +348,7 @@ _0211A3A8:
 _0211A3D8: .word gSprButtonCtrl
 _0211A3DC: .word gSprAnimCtrl
 _0211A3E0: .word gGameData
-_0211A3E4: .word unk_0209A070
+_0211A3E4: .word gBgMenuRadioButton
 _0211A3E8: .word gLogicThink
 _0211A3EC: .word gPlayLoader
 _0211A3F0: .word 0x055D4A82
@@ -414,7 +414,7 @@ _0211A444:
 _0211A4CC: .word gSprButtonCtrl
 _0211A4D0: .word gSprAnimCtrl
 _0211A4D4: .word gBgMenuManager
-_0211A4D8: .word unk_0209A070
+_0211A4D8: .word gBgMenuRadioButton
 _0211A4DC: .word g3DPlaneCtrl
 	arm_func_end FUN_ov41_0211a40c
 
@@ -482,7 +482,7 @@ _0211A590:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211A5C8: .word gBgMenuManager
 _0211A5CC: .word gAudioPlayer
-_0211A5D0: .word unk_0209A070
+_0211A5D0: .word gBgMenuRadioButton
 	arm_func_end FUN_ov41_0211a4e0
 
 	arm_func_start FUN_ov41_0211a5d4
@@ -1212,10 +1212,10 @@ FUN_ov41_0211afb0: ; 0x0211AFB0
 	add r0, r0, #0x1000
 	ldr r1, [r0, #0x1a4]
 	ldr r0, _0211AFC4 ; =0x0209A070
-	ldr r12, _0211AFC8 ; = _ZN18CBgMenuRadioButton10activateGxEh
+	ldr r12, _0211AFC8 ; = _ZN18CBgMenuRadioButton10activateGxEi
 	bx r12
-_0211AFC4: .word unk_0209A070
-_0211AFC8: .word _ZN18CBgMenuRadioButton10activateGxEh
+_0211AFC4: .word gBgMenuRadioButton
+_0211AFC8: .word _ZN18CBgMenuRadioButton10activateGxEi
 	arm_func_end FUN_ov41_0211afb0
 
 	arm_func_start FUN_ov41_0211afcc
@@ -1227,19 +1227,19 @@ FUN_ov41_0211afcc: ; 0x0211AFCC
 	cmp r0, r1
 	bne _0211AFF0
 	ldr r0, _0211B014 ; =0x0209A070
-	bl _ZN18CBgMenuRadioButton10activateGxEh
+	bl _ZN18CBgMenuRadioButton10activateGxEi
 	ldmfd sp!, {r4, pc}
 _0211AFF0:
 	ldr r4, _0211B014 ; =0x0209A070
 	mov r0, r4
-	bl _ZN18CBgMenuRadioButton12deactivateGxEh
+	bl _ZN18CBgMenuRadioButton12deactivateGxEi
 	movs r1, r0
 	ldmmifd sp!, {r4, pc}
 	mov r0, r4
 	mov r2, #1
 	bl _ZN18CBgMenuRadioButton13releaseButtonEib
 	ldmfd sp!, {r4, pc}
-_0211B014: .word unk_0209A070
+_0211B014: .word gBgMenuRadioButton
 	arm_func_end FUN_ov41_0211afcc
 
 	arm_func_start FUN_ov41_0211b018
@@ -1285,7 +1285,7 @@ _0211B074:
 	bl _ZN14CBgMenuManager13releaseButtonEi
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211B0AC: .word gAudioPlayer
-_0211B0B0: .word unk_0209A070
+_0211B0B0: .word gBgMenuRadioButton
 _0211B0B4: .word gBgMenuManager
 	arm_func_end FUN_ov41_0211b018
 
@@ -1885,7 +1885,7 @@ _0211B8A8:
 	bl _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 	ldmfd sp!, {r4, pc}
 _0211B8C4: .word gBgMenuManager
-_0211B8C8: .word unk_0209A070
+_0211B8C8: .word gBgMenuRadioButton
 _0211B8CC: .word gGameData
 _0211B8D0: .word ov41_02121FE0
 _0211B8D4: .word ov41_02122048
@@ -2086,13 +2086,13 @@ FUN_ov41_0211bae0: ; 0x0211BAE0
 	mov r1, r8
 	mov r2, r4
 	mov r3, r4
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r6, [sp]
 	mov r1, r0
 	ldr r0, [r5, #0xef0]
 	mov r3, r4
 	mov r2, #2
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	b _0211BBD8
 _0211BBA4:
 	mov r9, #0xc
@@ -2104,7 +2104,7 @@ _0211BBAC:
 	ldr r0, [r0, #0xed8]
 	mov r1, r8
 	mov r3, r4
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	ldr r1, [r7, #8]!
 	mov r8, r0
 	cmp r1, r10
@@ -2136,7 +2136,7 @@ _0211BC24:
 	ldr r0, [r0, #0xed8]
 	mov r1, r4
 	mov r3, r6
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	ldr r1, [r8, #8]!
 	mov r4, r0
 	cmp r1, r10
@@ -3446,7 +3446,7 @@ _0211CE24: .word ov41_02121990
 _0211CE28: .word ov41_02121988
 _0211CE2C: .word ov1_020E9482
 _0211CE30: .word gAudioPlayer
-_0211CE34: .word ov1_020E9483
+_0211CE34: .word gPlaySubMenuActive
 _0211CE38: .word unk_020A9C40
 _0211CE3C: .word gLogicThink
 _0211CE40: .word unk_0209BE2C
@@ -4491,7 +4491,7 @@ _0211DC2C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211DC8C: .word gWirelessUtil
 _0211DC90: .word gBgMenuManager
-_0211DC94: .word unk_0209A070
+_0211DC94: .word gBgMenuRadioButton
 	arm_func_end FUN_ov41_0211db7c
 
 	arm_func_start FUN_ov41_0211dc98
@@ -5066,7 +5066,7 @@ FUN_ov41_0211e3f0: ; 0x0211E3F0
 	add sp, sp, #0x2c
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _0211E4E0: .word gBgMenuManager
-_0211E4E4: .word unk_0209A070
+_0211E4E4: .word gBgMenuRadioButton
 	arm_func_end FUN_ov41_0211e3f0
 
 	arm_func_start FUN_ov41_0211e4e8

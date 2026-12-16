@@ -336,11 +336,11 @@ FUN_ov80_0211a30c: ; 0x0211A30C
 	mov r1, r0
 	ldr r0, [r1, #0x1dc]
 	ldr r2, _0211A324 ; =0x021224B4
-	ldr r12, _0211A328 ; = FUN_ov1_020dbfdc
+	ldr r12, _0211A328 ; = _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	add r1, r1, #0x1dc
 	bx r12
 _0211A324: .word ov80_021224B4
-_0211A328: .word FUN_ov1_020dbfdc
+_0211A328: .word _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	arm_func_end FUN_ov80_0211a30c
 
 	arm_func_start FUN_ov80_0211a32c
@@ -363,7 +363,7 @@ _0211A34C: ; jump table
 _0211A364:
 	ldr r0, _0211A61C ; =0x021228A0
 	add r1, r4, #0x1dc
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _0211A620 ; =gLogicThink
 	bl FUN_020732d8
 	cmp r0, #0
@@ -1684,10 +1684,10 @@ _0211B5AC:
 	mov r0, r7
 	mov r2, r6
 	mov r1, #0
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 	mov r0, r7
 	mov r1, r6
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 _0211B60C:
 	ldrb r0, [r5, #0x3a0]
 	cmp r0, #0
@@ -1708,14 +1708,14 @@ _0211B644:
 	mov r6, #0x3e8
 	mov r0, r7
 	mov r1, r6
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 	mov r0, r7
 	mov r1, r4
 	bl _ZN11AudioPlayer14stopAllEffectsEm
 	mov r0, r7
 	mov r1, r4
 	mov r2, r6
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 	ldr r6, [r5, #4]
 	mov r5, #0x4f
 	mov r0, r6
@@ -6602,10 +6602,10 @@ _0211FA80:
 	mov r0, r7
 	mov r2, r5
 	mov r1, #0
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 	mov r0, r7
 	mov r1, r5
-	bl _ZN11AudioPlayer12FUN_0202c470El
+	bl _ZN11AudioPlayer10stopAllBgmEl
 _0211FAE0:
 	ldr r0, _0211FC20 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]

@@ -58,7 +58,7 @@
 .public FUN_ov16_020ee4b4
 .public FUN_ov16_020ede60
 .public _ZN11AudioPlayer12FUN_0202c4a0El
-.public _ZN11AudioPlayer12FUN_0202d594EiPKc
+.public _ZN11AudioPlayer10playStreamEiPKc
 .public gLogicThink
 .public _ZN8Graphics16FadeScreensBlackEl
 .public FUN_ov16_0210ee78

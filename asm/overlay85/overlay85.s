@@ -402,7 +402,7 @@ FUN_ov85_0211a430: ; 0x0211A430
 	ldr r0, _0211A490 ; =gAudioPlayer
 	ldr r2, _0211A494 ; =0x0211CFF0
 	mov r1, #0
-	bl _ZN11AudioPlayer12FUN_0202d594EiPKc
+	bl _ZN11AudioPlayer10playStreamEiPKc
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A454:
 	cmp r1, #1
@@ -781,7 +781,7 @@ _0211A960:
 	add r1, r4, #0x34
 	ldr r0, _0211ACA0 ; =0x0211D04C
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbe00
+	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	bne _0211A9E4
@@ -1022,7 +1022,7 @@ FUN_ov85_0211ace0: ; 0x0211ACE0
 	add r1, r1, #0x34
 	ldr r2, _0211AD08 ; =0x0211CDFC
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbfdc
+	bl _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 	ldmfd sp!, {r3, pc}
 _0211AD08: .word ov85_0211CDFC
 	arm_func_end FUN_ov85_0211ace0
@@ -1338,13 +1338,13 @@ FUN_ov85_0211b0cc: ; 0x0211B0CC
 	mov r1, r7
 	mov r2, r4
 	mov r3, r4
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r5, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x4d0]
 	mov r2, #4
 	mov r3, r4
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	mov r8, r0
 	ldr r0, _0211B39C ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
@@ -1402,32 +1402,32 @@ _0211B1EC:
 	mov r1, r8
 	mov r3, r5
 	mov r2, #7
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r6, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x470]
 	mov r3, r5
 	mov r2, #8
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r6, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x47c]
 	mov r2, #6
 	mov r3, r5
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	mov r4, #1
 	str r6, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x488]
 	mov r2, r4
 	mov r3, r5
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r6, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x494]
 	mov r2, r4
 	mov r3, r5
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	mov r8, r0
 	mov r0, #0
 	bl FUN_ov1_020dc150
@@ -1438,7 +1438,7 @@ _0211B1EC:
 	mov r1, r8
 	mov r3, r5
 	mov r2, #5
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	mov r8, r0
 _0211B2A8:
 	mov r0, #1
@@ -1459,14 +1459,14 @@ _0211B2D4:
 	mov r1, r8
 	mov r2, r6
 	mov r3, r4
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r5, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x4e8]
 	mov r2, r6
 	mov r3, r4
 _0211B304:
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 _0211B308:
 	mov r6, #0
 	add r5, sp, #4
@@ -1477,14 +1477,14 @@ _0211B308:
 	ldr r0, [r10, #0x440]
 	mov r1, r4
 	mov r3, r2
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r6, [sp, #4]
 	str r5, [sp]
 	ldr r0, [r10, #0x44c]
 	mov r1, r4
 	mov r2, #9
 	mov r3, #1
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	bl _ZN8Graphics17LoadBGPaletteMainEv
 	ldr r3, [r10, #0x440]
 	cmp r3, #0
@@ -1524,7 +1524,7 @@ FUN_ov85_0211b3a0: ; 0x0211B3A0
 	mov r3, r2
 	sub r1, r9, #1
 	mov r6, r9
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	bl G2_GetBG1CharPtr
 	mov r4, #0x20
 	mov r1, r0
@@ -1547,7 +1547,7 @@ FUN_ov85_0211b3a0: ; 0x0211B3A0
 	mov r1, r9
 	mov r2, #3
 	mov r3, #1
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	mov r7, r0
 	mov r4, #0x13
 	mov r11, #0xc
@@ -1610,19 +1610,19 @@ _0211B4C8:
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r7, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x4b8]
 	mov r2, r5
 	mov r3, r4
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r7, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x4a0]
 	mov r2, r5
 	mov r3, r4
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r7, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x4f4]
@@ -1756,19 +1756,19 @@ _0211B71C:
 	mov r1, r7
 	mov r3, r8
 	mov r2, #0
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r4, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x488]
 	mov r2, r5
 	mov r3, r8
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	str r4, [sp]
 	mov r1, r0
 	ldr r0, [r10, #0x494]
 	mov r2, r5
 	mov r3, r8
-	bl FUN_ov1_020dc020
+	bl _Z15SetupPlayMainBgPviiiPm
 	mov r7, r0
 _0211B774:
 	mov r4, #0x19

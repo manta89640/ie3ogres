@@ -222,10 +222,10 @@ void CMainEndrollScreenInit::update(BOOL param1)
         switch (gConfig.getParam("IZ_TYPE")) {
         default:
         case 0:
-            gAudioPlayer.FUN_0202d594(0, "end00f.SAD");
+            gAudioPlayer.playStream(0, "end00f.SAD");
             break;
         case 1:
-            gAudioPlayer.FUN_0202d594(0, "end00b.SAD");
+            gAudioPlayer.playStream(0, "end00b.SAD");
             break;
         }
 

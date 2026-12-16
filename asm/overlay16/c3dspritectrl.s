@@ -1886,8 +1886,8 @@ _02116598:
 _021165B0: .word gAllocator
 	arm_func_end _ZN13C3DSpriteCtrl4initEii
 
-	arm_func_start FUN_ov16_021165b4
-FUN_ov16_021165b4: ; 0x021165B4
+	arm_func_start _ZN13C3DSpriteCtrl8finalizeEv
+_ZN13C3DSpriteCtrl8finalizeEv: ; 0x021165B4
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x20]
@@ -1917,7 +1917,7 @@ _021165F8:
 	str r0, [r5, #0x2c]
 	ldmfd sp!, {r3, r4, r5, pc}
 _02116618: .word gAllocator
-	arm_func_end FUN_ov16_021165b4
+	arm_func_end _ZN13C3DSpriteCtrl8finalizeEv
 
 	arm_func_start _ZN13C3DSpriteCtrl7acquireEv
 _ZN13C3DSpriteCtrl7acquireEv: ; 0x0211661C

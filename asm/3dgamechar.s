@@ -197,7 +197,7 @@ _ZN11C3DGameChar4initEi: ; 0x0205A1BC
 	cmpne r0, #0
 	bne _0205A250
 	mov r0, r10
-	bl FUN_0205a504
+	bl _ZN11C3DGameChar8finalizeEv
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0205A250:
@@ -394,8 +394,8 @@ _0205A4FC: .word FUN_020527ac
 _0205A500: .word FUN_020527d4
 	arm_func_end FUN_0205a460
 
-	arm_func_start FUN_0205a504
-FUN_0205a504: ; 0x0205A504
+	arm_func_start _ZN11C3DGameChar8finalizeEv
+_ZN11C3DGameChar8finalizeEv: ; 0x0205A504
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
 	bl FUN_0205aac0
@@ -460,7 +460,7 @@ _0205A5D8: .word gAllocator
 _0205A5DC: .word FUN_020525e8
 _0205A5E0: .word 0x000009A4
 _0205A5E4: .word FUN_0205a460
-	arm_func_end FUN_0205a504
+	arm_func_end _ZN11C3DGameChar8finalizeEv
 
 	arm_func_start FUN_0205a5e8
 FUN_0205a5e8: ; 0x0205A5E8

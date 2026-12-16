@@ -559,8 +559,8 @@ FUN_020443d4: ; 0x020443D4
 _020443E4: .word FUN_020303bc
 	arm_func_end FUN_020443d4
 
-	arm_func_start FUN_020443e8
-FUN_020443e8: ; 0x020443E8
+	arm_func_start _ZN11CPlayLoader5resetEv
+_ZN11CPlayLoader5resetEv: ; 0x020443E8
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	add r0, r4, #0x6000
@@ -593,7 +593,7 @@ _0204441C:
 	ldrsb r0, [r0, #0xe9]
 	strb r0, [r1, #0x1e8]
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_020443e8
+	arm_func_end _ZN11CPlayLoader5resetEv
 
 	arm_func_start FUN_02044464
 FUN_02044464: ; 0x02044464

@@ -28,9 +28,9 @@ public:
 
     typedef struct {
         void *data;
-        s16 unk4;
-        u8 unk6;
-        u8 unk7;
+        s16 fileIdx;
+        u8 loadState;
+        u8 flags;
         filekey_t fileKey;
         u8 pad9;
         u8 padA;
@@ -40,16 +40,16 @@ public:
     } AudioPlayer_58;
 
     typedef struct {
-        s8 unk0;
-        u8 unk1;
+        s8 slotIdx;
+        u8 active;
     } AudioPlayer_BC;
 
     typedef struct {
-        s16 unk0;
-        u8 unk2;
-        s8 unk3;
-        u16 unk4;
-        u16 unk6;
+        s16 bgmIdx;
+        u8 slotIdx;
+        s8 active;
+        u16 flags;
+        u16 stateFlags;
         u32 fadeTime;
     } AudioPlayer_C0;
 
@@ -68,14 +68,14 @@ public:
     typedef struct {
         char name[16];
         s16 idx;
-        s16 unk12;
+        s16 trackType;
         s16 resume;
         u8 pad16;
         u8 pad17;
         s32 fade;
     } AudioPlayer_108;
 
-    static BOOL FUN_0202b330(s32 fileIdx, void **data, BOOL withHandle, int param3, filekey_t *keyOut);
+    static BOOL loadSoundFile(s32 fileIdx, void **data, BOOL withHandle, int param3, filekey_t *keyOut);
 
     /* 0x0202b3dc */ AudioPlayer();
     /* 0x0202b3e0 */ ~AudioPlayer();
@@ -96,24 +96,24 @@ public:
     /* 0x0202bbac */ void updateBgmVolume(u16 gain);
     /* 0x0202bc48 */ void setPlayParamVolume(s8 target, u32 ms);
     void FUN_0202bc6c(void);
-    void FUN_0202bc90(SSoundRecordData *record, AudioPlayer_108 *param2);
+    void writeBgmRecord(SSoundRecordData *record, AudioPlayer_108 *param2);
     /* 0x0202bcb0 */ void getSoundRecordData(SSoundRecordData *record);
     /* 0x0202bd54 */ void loadSoundRecordData(SSoundRecordData *record);
-    void FUN_0202be18(AudioPlayer_108 *param1);
-    void FUN_0202be40(AudioPlayer_108 *param1, const char *name);
+    void resetBgmSlot(AudioPlayer_108 *param1);
+    void setBgmSlotName(AudioPlayer_108 *param1, const char *name);
     void FUN_0202bea4(int param1, int param2);
-    void FUN_0202bec0(int param1, char *param2, s32 param3);
+    void requestBgmByName(int param1, char *param2, s32 param3);
     void FUN_0202bfb8(int param1, char *param2, s32 param3);
-    void FUN_0202c0b0(int param1, int param2, s32 param3, s32 param4);
+    void requestBgmIdx(int param1, int param2, s32 param3, s32 param4);
     void FUN_0202c184(int param1, int param2, s32 param3, s32 param4);
-    void FUN_0202c1a4(int param1, char *param2, s32 param3, s32 param4);
+    void requestBgmName(int param1, char *param2, s32 param3, s32 param4);
     void FUN_0202c314(int param1, s32 param2, s32 param3);
     void FUN_0202c364(int param1, s32 param2, s32 param3);
     void FUN_0202c3b4(int param1, s32 param2);
     void FUN_0202c3c8(int param1, int param2, s32 param3);
-    void FUN_0202c3e0(int param1, char *param2, s32 param3);
+    void playBgmByName(int param1, char *param2, s32 param3);
     void FUN_0202c44c(int param1, s32 param2);
-    void FUN_0202c470(s32 param1);
+    void stopAllBgm(s32 fadeTime);
     void FUN_0202c4a0(s32 param1);
     void FUN_0202c4ac(int param1, s32 param2);
     void FUN_0202c530(s32 param1);
@@ -121,10 +121,10 @@ public:
     BOOL FUN_0202c5a4(int param1);
     void FUN_0202c5e8(void);
     s8 FUN_0202c8e4(int param1);
-    int FUN_0202c958(int param1, int param2);
-    void FUN_0202ca14(int param1);
-    int FUN_0202cb64(int param1, int param2);
-    BOOL FUN_0202cc34(int param1);
+    int loadBgmFileSync(int param1, int param2);
+    void unloadFileSlot(int param1);
+    int loadBgmFile(int param1, int param2);
+    BOOL isFileSlotReady(int param1);
     BOOL FUN_0202cd48(int param1, int param2);
     BOOL FUN_0202cdd4(int param1, const char *param2);
     BOOL FUN_0202ce24(int param1, int param2);
@@ -135,21 +135,21 @@ public:
     /* 0x0202cfd8 */ void stopEffect(int param1, u32 fadeTime);
     /* 0x0202cff8 */ void stopAllEffects(u32 fadeTime);
     /* 0x0202d00c */ int isPlayingEffect(int param1);
-    void FUN_0202d020(int param1, int param2);
+    void setBgmSlotIdx(int param1, int param2);
     BOOL FUN_0202d060(int param1);
     void FUN_0202d08c(int param1);
-    void FUN_0202d10c(int param1, s32 param2);
-    void FUN_0202d148(int param1, s32 param2);
+    void startBgmSeq(int param1, s32 param2);
+    void resumeBgmSeq(int param1, s32 param2);
     BOOL FUN_0202d184(int param1);
-    void FUN_0202d1ec(int param1, s32 param2);
+    void fadeOutBgm(int param1, s32 param2);
     void FUN_0202d228(void);
     BOOL FUN_0202d4c4(int param1, const char *filename, s8 param3);
     void FUN_0202d578(int param1);
-    void FUN_0202d594(int param1, const char *filename);
+    void playStream(int param1, const char *filename);
     BOOL FUN_0202d5d4(int param1, int param2);
     BOOL FUN_0202d6c4(int param1);
     BOOL FUN_0202d724(const char *name);
-    void FUN_0202d774(int param1, s32 param2);
+    void stopStream(int slot, s32 fadeTime);
     void FUN_0202d798(const char *name, s32 param2);
     void FUN_0202d7ec(void);
     /* 0x0202db98 */ void sleep(u32 msec);
@@ -159,16 +159,16 @@ public:
     DSESsdStreamInitDataRec streamInit;
     u8 unk28[0x1C];
     DSESsdPlayNormalParamRecord playParam;
-    AudioPlayer_58 unk58[5];
-    AudioPlayer_BC unkBC[2];
-    AudioPlayer_C0 unkC0[2];
+    AudioPlayer_58 fileSlots[5];
+    AudioPlayer_BC effectSlots[2];
+    AudioPlayer_C0 bgmChannel[2];
     StreamParam streamParam[1];
-    AudioPlayer_108 unk108[2];
-    AudioPlayer_108 unk140[2];
-    AudioPlayer_108 unk178[2];
-    AudioPlayer_108 unk1B0[2];
-    AudioPlayer_108 unk1E8[2];
-    AudioPlayer_108 unk220[2];
+    AudioPlayer_108 bgmPrev[2];
+    AudioPlayer_108 bgmCurrent[2];
+    AudioPlayer_108 bgmNext[2];
+    AudioPlayer_108 bgmSaved[2];
+    AudioPlayer_108 bgmPending[2];
+    AudioPlayer_108 bgmFadeOut[2];
     u16 unk258;
     u16 bgmVolume;
     u16 effectVolume;

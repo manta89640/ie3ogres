@@ -112,12 +112,12 @@
 .public _ZN11AudioPlayer12FUN_0202c4acEil
 .public _ZN11AudioPlayer12FUN_0202c44cEil
 .public _ZN11AudioPlayer12FUN_0202c5a4Ei
-.public _ZN11AudioPlayer12FUN_0202bec0EiPcl
+.public _ZN11AudioPlayer16requestBgmByNameEiPcl
 .public _ZN11AudioPlayer12FUN_0202b7b4Ev
 .public _ZN11AudioPlayer12FUN_0202c314Eill
 .public _ZN11AudioPlayer12FUN_0202d4c4EiPKca
-.public _ZN11AudioPlayer12FUN_0202d594EiPKc
-.public _ZN11AudioPlayer12FUN_0202d774Eil
+.public _ZN11AudioPlayer10playStreamEiPKc
+.public _ZN11AudioPlayer10stopStreamEil
 .public _ZN11AudioPlayer12FUN_0202d6c4Ei
 .public FUN_02035c98
 .public FUN_020362b0
@@ -7379,7 +7379,7 @@ _021040AC:
 	ldr r0, _02104194 ; =gAudioPlayer
 	mov r2, r8
 	mov r3, r1
-	bl _ZN11AudioPlayer12FUN_0202bec0EiPcl
+	bl _ZN11AudioPlayer16requestBgmByNameEiPcl
 _021040DC:
 	ldr r2, [sp, #0x24]
 	cmp r2, #0
@@ -7392,7 +7392,7 @@ _021040DC:
 	mov r2, r8
 	mov r1, #1
 	mov r3, #0
-	bl _ZN11AudioPlayer12FUN_0202bec0EiPcl
+	bl _ZN11AudioPlayer16requestBgmByNameEiPcl
 _0210410C:
 	ldr r0, [r6, #0xc]
 	cmp r0, #0
@@ -7547,7 +7547,7 @@ _0210430C:
 	ldr r1, [r6, #0xc]
 	ldr r0, _02104378 ; =gAudioPlayer
 	mov r2, #0
-	bl _ZN11AudioPlayer12FUN_0202d594EiPKc
+	bl _ZN11AudioPlayer10playStreamEiPKc
 	ldrsb r0, [r6, #0xb]
 	add r0, r0, #1
 	strb r0, [r6, #0xb]
@@ -7613,7 +7613,7 @@ _021043F4:
 	ldr r1, [r5, #0xc]
 	ldr r2, [r5, #0x14]
 	ldr r0, _02104454 ; =gAudioPlayer
-	bl _ZN11AudioPlayer12FUN_0202d774Eil
+	bl _ZN11AudioPlayer10stopStreamEil
 	ldrsb r0, [r5, #0xb]
 	mov r1, #1
 	strb r1, [r5, #0xa]
@@ -17522,7 +17522,7 @@ _0210CC14:
 	mov r1, #0
 	ldr r0, _0210CC4C ; =gAudioPlayer
 	mov r2, r1
-	bl _ZN11AudioPlayer12FUN_0202d594EiPKc
+	bl _ZN11AudioPlayer10playStreamEiPKc
 _0210CC30:
 	cmp r5, #0
 	movne r0, #1

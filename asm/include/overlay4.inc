@@ -292,9 +292,9 @@
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public _ZN14CBgMenuManager13releaseButtonEi
 .public gUtilLogic
-.public unk_0209A070
-.public _ZN18CBgMenuRadioButton10activateGxEh
-.public _ZN18CBgMenuRadioButton12deactivateGxEh
+.public gBgMenuRadioButton
+.public _ZN18CBgMenuRadioButton10activateGxEi
+.public _ZN18CBgMenuRadioButton12deactivateGxEi
 .public _ZN7Archive19SFPGetOffsetAndSizeEPcS0_PlPm
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public g3DPlaneCtrl
@@ -523,7 +523,7 @@
 .public unk_0208BFB0
 .public FUN_0205019c
 .public _ZN11AudioPlayer15isPlayingEffectEi
-.public _ZN11AudioPlayer12FUN_0202d594EiPKc
+.public _ZN11AudioPlayer10playStreamEiPKc
 .public _ZN11AudioPlayer12FUN_0202d798EPKcl
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public STD_ConcatenateString

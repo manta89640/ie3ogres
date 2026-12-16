@@ -158,7 +158,7 @@
 .public unk_0209A490
 .public ov1_020E9482
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
-.public FUN_ov1_020dbe00
+.public _Z13LoadPlayPic2dPKcP9SFileData
 .public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
@@ -166,7 +166,7 @@
 .public _ZN12C3DPlaneCtrl17convertTilesToTexEii8GXTexFmt
 .public FUN_0205b264
 .public G2_GetBG1CharPtr
-.public FUN_ov1_020dc020
+.public _Z15SetupPlayMainBgPviiiPm
 .public _ZN8Graphics11SetupScreenEPvmii
 .public GX_LoadBG3Char
 .public _ZN8Graphics17LoadBGPaletteMainEv

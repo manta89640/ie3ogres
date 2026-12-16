@@ -60,7 +60,7 @@ void CBgMenuRadioButton::deactivateButton(rbkey_t key)
     this->list[key].state = RADIO_STATE_IDLE;
 }
 
-int CBgMenuRadioButton::deactivateGx(u8 gx)
+int CBgMenuRadioButton::deactivateGx(int gx)
 {
     if (!this->list) return -1;
     SRadioButton *btn = this->list;
@@ -95,7 +95,7 @@ void CBgMenuRadioButton::activateButton(rbkey_t key)
     }
 }
 
-int CBgMenuRadioButton::activateGx(u8 gx)
+int CBgMenuRadioButton::activateGx(int gx)
 {
     if (!this->list) return -1;
     SRadioButton *btn = this->list;
