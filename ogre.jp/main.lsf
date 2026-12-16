@@ -938,7 +938,7 @@ Overlay overlay111
 Overlay overlay112
 {
 	After overlay57
-	Object main.nef.p/asm_overlay112_overlay112.s.o
+	Object main.nef.p/src_menuscreen_CSubMenuScreenWazaBinder.cpp.o
 }
 Overlay overlay113
 {

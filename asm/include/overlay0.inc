@@ -4,7 +4,7 @@
 .public ov96_02125E40
 .public ov109_0212A6B8
 .public ov94_02128F7C
-.public ov112_0212589C
+.public _ZTV24CSubMenuScreenWazaBinder
 .public ov105_02127960
 .public ov95_021280B0
 .public _ZTV25CSubAdventureScreenConfig
