@@ -23,10 +23,10 @@
 .public gBall
 .public FUN_ov126_0212d608
 .public FUN_ov132_0214c034
-.public FUN_ov126_0212fbf4
+.public _ZN9BallState12setBallStateEi
 .public unk_0209A2E8
 .public FUN_ov132_02147c64
-.public FUN_ov132_02147e9c
+.public _ZN9CUtilGame17resetMatchRecordsEv
 .public FUN_02040a80
 .public FUN_ov132_0213f644
 .public _ZN9CUtilGame16isCutsceneActiveEv
@@ -140,7 +140,7 @@
 .public FUN_ov132_02151f70
 .public FUN_ov132_02144c80
 .public FUN_ov126_0213921c
-.public FUN_0204d7fc
+.public _ZN11CLogicThink17initTeamFormationEiii
 .public FUN_0204c5d0
 .public FUN_02073dec
 .public _ZN6Random5RandAEm

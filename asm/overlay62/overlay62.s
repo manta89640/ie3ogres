@@ -5839,7 +5839,7 @@ _0211F1DC:
 	ldr r0, [r1]
 	bl _ZN12C3DPlaneCtrl7acquireEv
 	ldr r0, _0211F254 ; =gLogicThink
-	bl FUN_ov16_020eeca0
+	bl _ZN11CLogicThink18initMatchResourcesEv
 	mov r4, #0
 	add r0, r5, #0x18
 	mov r1, r4
@@ -6059,7 +6059,7 @@ _0211F4F4:
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldr r0, _0211F524 ; =gLogicThink
-	bl FUN_ov16_020eedb8
+	bl _ZN11CLogicThink21releaseMatchResourcesEv
 	mov r0, r4
 	bl FUN_ov62_02120a1c
 	ldmfd sp!, {r3, r4, r5, pc}

@@ -11,7 +11,7 @@
 .public _ZN17C2DAdventureLogic5resetEv
 .public FUN_0205ff0c
 .public FUN_ov16_020efa4c
-.public FUN_02070530
+.public _ZN11CLogicThink13loadTeamUnitsEiti
 .public _ZN11CLogicThink11getTeamInfoEi
 .public sprintf
 .public _ZN7CConfig8getParamEPKc

@@ -486,7 +486,7 @@
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_0204c420
-.public FUN_0204d7fc
+.public _ZN11CLogicThink17initTeamFormationEiii
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _ZN8Graphics12FadeSubBlackEl
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect

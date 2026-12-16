@@ -975,13 +975,13 @@ FUN_ov16_020f066c: ; 0x020F066C
 _020F0678: .word gGameData
 	arm_func_end FUN_ov16_020f066c
 
-	arm_func_start FUN_ov16_020f067c
-FUN_ov16_020f067c: ; 0x020F067C
+	arm_func_start _Z16IsWirelessBattlev
+_Z16IsWirelessBattlev: ; 0x020F067C
 	ldr r0, _020F0688 ; =0x020A0640
 	ldrb r0, [r0, #0x8a]
 	bx lr
 _020F0688: .word gGameData
-	arm_func_end FUN_ov16_020f067c
+	arm_func_end _Z16IsWirelessBattlev
 
 	arm_func_start _Z16IsLocalLinkMatchv
 _Z16IsLocalLinkMatchv: ; 0x020F068C
@@ -1436,15 +1436,15 @@ _020F0B60:
 _020F0B88: .word ov16_021178A4
 	arm_func_end _Z19IsFemaleVariantWeari
 
-	arm_func_start FUN_ov16_020f0b8c
-FUN_ov16_020f0b8c: ; 0x020F0B8C
+	arm_func_start _Z14GetUniformInfot
+_Z14GetUniformInfot: ; 0x020F0B8C
 	ldr r2, _020F0BA0 ; =gWearSetFile
 	mov r1, #0xc
 	ldr r2, [r2]
 	mla r0, r1, r0, r2
 	bx lr
 _020F0BA0: .word gWearSetFile
-	arm_func_end FUN_ov16_020f0b8c
+	arm_func_end _Z14GetUniformInfot
 
 	arm_func_start FUN_ov16_020f0ba4
 FUN_ov16_020f0ba4: ; 0x020F0BA4

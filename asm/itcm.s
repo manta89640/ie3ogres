@@ -318,7 +318,7 @@ FUN_01ff8958: ; 0x01FF8958
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov126_0212fbf4
+	bl _ZN9BallState12setBallStateEi
 	ldmfd sp!, {r4, r5, r6, pc}
 _01FF89B8: .word gBall
 _01FF89BC: .word unk_0209A2E8
@@ -336,7 +336,7 @@ FUN_01ff89c0: ; 0x01FF89C0
 	mov r1, r6
 	bl FUN_ov132_02147c64
 	mov r0, r4
-	bl FUN_ov132_02147e9c
+	bl _ZN9CUtilGame17resetMatchRecordsEv
 	mov r0, r4
 	bl FUN_01ff9578
 	cmp r0, #0
@@ -1392,8 +1392,8 @@ _01FF98F0:
 _01FF9900: .word gLogicThink
 	arm_func_end FUN_01ff9700
 
-	arm_func_start FUN_01ff9904
-FUN_01ff9904: ; 0x01FF9904
+	arm_func_start _ZN9CUtilGame14initUnitModelsEv
+_ZN9CUtilGame14initUnitModelsEv: ; 0x01FF9904
 	stmfd sp!, {r4, r5, r6, lr}
 	ldr r0, _01FF9984 ; =0x0209A720
 	ldr r5, _01FF9988 ; =0x0209A2C0
@@ -1428,10 +1428,10 @@ FUN_01ff9904: ; 0x01FF9904
 	ldmfd sp!, {r4, r5, r6, pc}
 _01FF9984: .word unk_0209A720
 _01FF9988: .word gBall
-	arm_func_end FUN_01ff9904
+	arm_func_end _ZN9CUtilGame14initUnitModelsEv
 
-	arm_func_start FUN_01ff998c
-FUN_01ff998c: ; 0x01FF998C
+	arm_func_start _ZN9CUtilGame17initFieldEntitiesEv
+_ZN9CUtilGame17initFieldEntitiesEv: ; 0x01FF998C
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r5, _01FF9C04 ; =0x0209A720
 	ldr r6, [r5, #0xd4]
@@ -1591,7 +1591,7 @@ FUN_01ff998c: ; 0x01FF998C
 	str r0, [r5, #0x168]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _01FF9C04: .word unk_0209A720
-	arm_func_end FUN_01ff998c
+	arm_func_end _ZN9CUtilGame17initFieldEntitiesEv
 
 	arm_func_start FUN_01ff9c08
 FUN_01ff9c08: ; 0x01FF9C08
@@ -1980,8 +1980,8 @@ _01FFA0F8:
 _01FFA128: .word gLogicThink
 	arm_func_end FUN_01ff9c28
 
-	arm_func_start FUN_01ffa12c
-FUN_01ffa12c: ; 0x01FFA12C
+	arm_func_start _ZN9CUtilGame14initMatchStateEv
+_ZN9CUtilGame14initMatchStateEv: ; 0x01FFA12C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x18
 	ldr r6, _01FFAC10 ; =gLogicThink
@@ -2372,9 +2372,9 @@ _01FFA698:
 	ldr r2, [sp, #4]
 	mov r1, r8
 	str r2, [r0, #0x4c]
-	bl FUN_ov126_0212fbf4
+	bl _ZN9BallState12setBallStateEi
 	mov r0, r4
-	bl FUN_01ff9904
+	bl _ZN9CUtilGame14initUnitModelsEv
 	add r0, r4, #0x6c
 	strb r8, [r4, #0x36d]
 	bl FUN_020404cc
@@ -2409,7 +2409,7 @@ _01FFA698:
 	strb r8, [r4, #0x1a5]
 	bl MI_CpuFill8
 	mov r0, r4
-	bl FUN_ov132_02147e9c
+	bl _ZN9CUtilGame17resetMatchRecordsEv
 	ldr r0, [r4, #0x208]
 	mov r2, r5
 	mov r1, r8
@@ -2649,12 +2649,12 @@ _01FFAA94:
 	mov r2, r5
 	mov r3, r5
 	strb r8, [r4, #0x361]
-	bl FUN_0204d7fc
+	bl _ZN11CLogicThink17initTeamFormationEiii
 	mov r0, r6
 	mov r1, r5
 	mov r2, r5
 	mov r3, r5
-	bl FUN_0204d7fc
+	bl _ZN11CLogicThink17initTeamFormationEiii
 	mov r0, r6
 	mov r1, r7
 	bl FUN_0204c5d0
@@ -2744,7 +2744,7 @@ _01FFAC50: .word unk_0209A820
 _01FFAC54: .word unk_0208F6F0
 _01FFAC58: .word ov132_021602C0
 _01FFAC5C: .word unk_0209A0DC
-	arm_func_end FUN_01ffa12c
+	arm_func_end _ZN9CUtilGame14initMatchStateEv
 
 	arm_func_start FUN_01ffac60
 FUN_01ffac60: ; 0x01FFAC60
@@ -2988,7 +2988,7 @@ _01FFAFA0:
 	mov r1, r7
 	mov r2, r4
 	mov r3, r4
-	bl FUN_0204d7fc
+	bl _ZN11CLogicThink17initTeamFormationEiii
 	mov r5, #0x200
 	mov r4, r5
 	mov r11, #0x100

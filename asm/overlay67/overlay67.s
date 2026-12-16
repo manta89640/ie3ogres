@@ -4085,7 +4085,7 @@ _0211D7C4:
 	ldr r0, _0211DA14 ; =gLogicThink
 	mov r2, r4
 	mov r3, r5
-	bl FUN_0204d7fc
+	bl _ZN11CLogicThink17initTeamFormationEiii
 	mov r6, #0x1000
 	ldr r0, _0211DA18 ; =gAllocator
 	mov r1, r6
@@ -4210,7 +4210,7 @@ _0211D980:
 	mov r1, r5
 	bl FUN_0205a5e8
 	ldr r0, _0211DA14 ; =gLogicThink
-	bl FUN_ov16_020eeca0
+	bl _ZN11CLogicThink18initMatchResourcesEv
 	ldr r0, _0211DA28 ; =gCameraCtrl
 	mov r1, #4
 	ldr r6, [r0]
@@ -4439,7 +4439,7 @@ _0211DCB4:
 	ldr r0, [r5]
 	bl FUN_0205a5f4
 	ldr r0, _0211DD48 ; =gLogicThink
-	bl FUN_ov16_020eedb8
+	bl _ZN11CLogicThink21releaseMatchResourcesEv
 	ldrb r0, [r4, #0x13d]
 	cmp r0, #0
 	bne _0211DCF4
@@ -8902,7 +8902,7 @@ _021219CC:
 	mov r0, r6
 	bl FUN_ov67_0211f9b0
 	ldr r0, _02121BD8 ; =gLogicThink
-	bl FUN_ov16_020eeca0
+	bl _ZN11CLogicThink18initMatchResourcesEv
 	bl _Z14GetUserTeamIdxv
 	cmp r0, #0
 	moveq r8, #0x80
@@ -9207,7 +9207,7 @@ _02121F10:
 	ldr r0, _02121F8C ; =gLogicThink
 	mov r5, #0
 	str r5, [r6, #0x120]
-	bl FUN_ov16_020eedb8
+	bl _ZN11CLogicThink21releaseMatchResourcesEv
 	add r0, r6, #0x1ec
 	mov r1, #1
 	bl _Z12FreeCanvasesP7SCanvasi

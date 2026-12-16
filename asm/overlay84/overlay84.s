@@ -2090,7 +2090,7 @@ FUN_ov84_0211baec: ; 0x0211BAEC
 	str r0, [r4, #0x4c]
 	mov r0, r4
 	mov r1, r5
-	bl FUN_ov126_0212fbf4
+	bl _ZN9BallState12setBallStateEi
 	str r5, [r4, #0x34]
 	str r5, [r4, #0x38]
 	str r5, [r4, #0x3c]
@@ -2105,7 +2105,7 @@ FUN_ov84_0211baec: ; 0x0211BAEC
 	ldr r0, [r4]
 	bl FUN_ov126_02133b8c
 	ldr r0, [r4]
-	bl FUN_ov132_02148bac
+	bl _ZN9CUtilGame15startMatchClockEv
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211BBAC: .word gSprButtonCtrl
 _0211BBB0: .word gSprAnimCtrl

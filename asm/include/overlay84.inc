@@ -116,9 +116,9 @@
 .public FUN_020568a4
 .public FUN_02057c60
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_ov126_0212fbf4
+.public _ZN9BallState12setBallStateEi
 .public FUN_ov126_02133b8c
-.public FUN_ov132_02148bac
+.public _ZN9CUtilGame15startMatchClockEv
 .public gBall
 .public _ZdlPv
 .public FX_Sqrt

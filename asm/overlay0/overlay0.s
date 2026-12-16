@@ -16320,7 +16320,7 @@ FUN_ov0_020cae30: ; 0x020CAE30
 	mov r0, r5
 	mov r2, r4
 	mov r3, r4
-	bl FUN_0204d7fc
+	bl _ZN11CLogicThink17initTeamFormationEiii
 	str r4, [r7, #0x38]
 	ldr r0, _020CAF00 ; =gBgMenuManager
 	mov r1, r6

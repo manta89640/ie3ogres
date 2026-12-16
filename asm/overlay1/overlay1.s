@@ -363,7 +363,7 @@ _020BD034:
 	ldrb r0, [r4, #0x1a]
 	cmp r0, #0
 	beq _020BD04C
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _020BD068
 _020BD04C:
@@ -1370,7 +1370,7 @@ _020BDE38: .word 0x00000464
 _020BDE3C: .word 0x0000070C
 _020BDE40: .word ov82_02120160
 _020BDE44: .word _ZTV19CMainPlayScreenInit+8
-_020BDE48: .word ov76_0211A540 ; may be ov77 ; ov76(Mica)
+_020BDE48: .word _ZTV24CMainPlayScreenBeginGame+8 ; may be ov77 ; ov76(Mica)
 _020BDE4C: .word ov77_0211A540 ; may be ov76 ; ov77(Mica)
 _020BDE50: .word ov79_0211AA48
 _020BDE54: .word ov1_020E8CAC
@@ -2391,7 +2391,7 @@ _020BEBD8:
 _020BEBF0:
 	ldr r0, _020BED24 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02149238
+	bl _ZN9CUtilGame16resetMatchEventsEv
 _020BEBFC:
 	ldr r0, _020BED20 ; =0x020EAAD4
 	ldr r0, [r0]
@@ -2544,10 +2544,10 @@ _020BEDFC:
 	ldr r5, _020BEE30 ; 0x02099EF0
 	str r2, [r4, #0x4c]
 	ldr r0, [r5]
-	bl FUN_ov132_02148ad8
+	bl _ZN9CUtilGame14setMatchActiveEi
 	ldr r0, [r5]
 	mov r1, #2
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020BEE30: .word gUtilGame
 _020BEE34: .word g3DFieldSprite
@@ -2629,10 +2629,10 @@ _020BEF34:
 	mov r6, #2
 	ldr r0, [r4]
 	mov r1, r6
-	bl FUN_ov132_02148ad8
+	bl _ZN9CUtilGame14setMatchActiveEi
 	ldr r0, [r4]
 	mov r1, r6
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 _020BEF5C:
 	mov r0, r5
 	bl FUN_ov1_020d4a48
@@ -2754,10 +2754,10 @@ _020BF108:
 	mov r6, #2
 	ldr r0, [r4]
 	mov r1, r6
-	bl FUN_ov132_02148ad8
+	bl _ZN9CUtilGame14setMatchActiveEi
 	ldr r0, [r4]
 	mov r1, r6
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	b _020BF13C
 _020BF134:
 	mov r0, r5
@@ -2926,10 +2926,10 @@ _020BF364:
 	mov r8, #2
 	ldr r0, [r5]
 	mov r1, r8
-	bl FUN_ov132_02148ad8
+	bl _ZN9CUtilGame14setMatchActiveEi
 	ldr r0, [r5]
 	mov r1, r8
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r10
@@ -3096,10 +3096,10 @@ _020BF598:
 	ldr r4, _020BF670 ; 0x02099EF0
 	mov r1, r6
 	ldr r0, [r4]
-	bl FUN_ov132_02148ad8
+	bl _ZN9CUtilGame14setMatchActiveEi
 	ldr r0, [r4]
 	mov r1, r6
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	b _020BF5FC
 _020BF5F4:
 	mov r0, r5
@@ -3260,10 +3260,10 @@ _020BF81C:
 	mov r4, #2
 	ldr r0, [r7]
 	mov r1, r4
-	bl FUN_ov132_02148ad8
+	bl _ZN9CUtilGame14setMatchActiveEi
 	ldr r0, [r7]
 	mov r1, r4
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 _020BF840:
 	ldrb r0, [r6, #0x1a]
 	cmp r0, #0
@@ -3365,7 +3365,7 @@ FUN_ov1_020bf970: ; 0x020BF970
 	str r4, [r5, #0x4c]
 	ldr r0, [r6]
 	mov r1, r4
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldr r0, _020BF9E8 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -3509,7 +3509,7 @@ _020BFB78:
 _020BFBB0:
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFBC0:
 	strb r8, [r9, #0x1d]
@@ -3519,13 +3519,13 @@ _020BFBC0:
 	bl FUN_ov1_020e4968
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFBE4:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFBF8:
 	mov r1, r7
@@ -3565,13 +3565,13 @@ _020BFC38:
 _020BFC70:
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFC80:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFC94:
 	bl _Z14GetUserTeamIdxv
@@ -3590,7 +3590,7 @@ _020BFCBC:
 _020BFCC4:
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFCD4:
 	strb r8, [r9, #0x1d]
@@ -3600,7 +3600,7 @@ _020BFCD4:
 	bl FUN_ov1_020e4968
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFCF8:
 	strb r8, [r9, #0x1d]
@@ -3655,13 +3655,13 @@ _020BFD64:
 _020BFDB0:
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFDC0:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFDD4:
 	strb r8, [r9, #0x1d]
@@ -3703,13 +3703,13 @@ _020BFE20:
 _020BFE58:
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFE68:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFE7C:
 	strb r8, [r9, #0x1d]
@@ -3719,7 +3719,7 @@ _020BFE7C:
 	bl FUN_ov1_020e4968
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFEA0:
 	strb r8, [r9, #0x1d]
@@ -3743,13 +3743,13 @@ _020BFEC8:
 _020BFEE0:
 	ldr r0, [r5]
 	mov r1, #0
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFEF0:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFF04:
 	ldr r0, [r5]
@@ -3792,7 +3792,7 @@ _020BFF78:
 _020BFF80:
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFF90:
 	mov r1, r7
@@ -3800,13 +3800,13 @@ _020BFF90:
 	strb r1, [r9, #0x24]
 	str r6, [r9, #0x18]
 	ldr r0, [r5]
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFFAC:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFFC0: .word g3DFieldSprite
 _020BFFC4: .word gUtilGame
@@ -4061,13 +4061,13 @@ _020C030C:
 _020C0338:
 	ldr r0, [r5]
 	mov r1, #0
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	b _020C0564
 _020C0348:
 	mov r1, r6
 	str r1, [r8, #0x4c]
 	ldr r0, [r5]
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	strb r7, [r8, #0x1d]
 	str r7, [r8, #0x14]
 	ldr r0, [r5]
@@ -4082,7 +4082,7 @@ _020C0380:
 	mov r1, r6
 	str r1, [r8, #0x4c]
 	ldr r0, [r5]
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	strb r7, [r4, #0x8c]
 	strb r7, [r8, #0x1d]
 	str r7, [r8, #0x14]
@@ -4117,7 +4117,7 @@ _020C03F4:
 _020C0400:
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	mov r0, #0x3c
 	strb r7, [r8, #0x1d]
 	str r0, [r8, #0x14]
@@ -4858,7 +4858,7 @@ _020C0E1C:
 	b _020C0E34
 _020C0E28:
 	ldr r0, [r4]
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 	add r5, r5, #1
 _020C0E34:
 	cmp r5, #0x10
@@ -5761,7 +5761,7 @@ _020C1A64:
 	mov r1, #0
 _020C1A6C:
 	ldr r0, [r0]
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	mov r0, r4
 	bl FUN_ov1_020c1660
 	ldr r0, _020C1BE8 ; =0x020A0640
@@ -6778,9 +6778,9 @@ _020C2844:
 	bl FUN_ov126_02136c44
 	ldr r0, [r7]
 	mov r1, #1
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldr r0, [r7]
-	bl FUN_ov132_02148bac
+	bl _ZN9CUtilGame15startMatchClockEv
 	mov r0, r4
 	mov r1, #0x1c
 _020C2898:
@@ -7417,7 +7417,7 @@ _020C3144:
 	bgt _020C3170
 	ldr r0, _020C3194 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02148bac
+	bl _ZN9CUtilGame15startMatchClockEv
 _020C3170:
 	ldr r0, [sp, #4]
 	cmp r0, #0
@@ -7840,11 +7840,11 @@ _020C36D8:
 _020C3738:
 	ldr r0, [r4]
 	mov r1, #1
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldr r0, [r4]
-	bl FUN_ov132_02148bac
+	bl _ZN9CUtilGame15startMatchClockEv
 	ldr r0, [r4]
-	bl FUN_ov132_02149238
+	bl _ZN9CUtilGame16resetMatchEventsEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020C3758: .word gUtilGame
 _020C375C: .word gPlaySelectedUnitIdx
@@ -11679,7 +11679,7 @@ _020C6D24:
 	add r0, r6, #8
 	bl _ZN6Random9SetStateAEP17MATHRandContext32
 	ldr r0, [r4]
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 	mov r1, #0
 	strb r1, [r0, #0x2e]
 	ldr r0, [r4]
@@ -11865,9 +11865,9 @@ _020C6FC4:
 	cmp r6, #0xc
 	bne _020C7014
 	ldr r0, [r4]
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 	ldr r0, [r4]
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 _020C7014:
 	ldr r4, _020C70CC ; 0x02099EF0
 	ldr r2, [r7]
@@ -11983,7 +11983,7 @@ _020C7180:
 	cmpeq r1, r0
 	bne _020C71B8
 	ldr r0, [r4]
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 	mov r5, r0
 _020C71B8:
 	mov r1, r5
@@ -12777,15 +12777,15 @@ _020C7D04:
 	cmp r0, #1
 	bne _020C7D30
 	ldr r0, [r4]
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 	ldr r0, [r4]
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 _020C7D30:
 	ldr r0, [r8, #0x338]
 	cmp r0, #0x12
 	bne _020C7D54
 	ldr r0, [r4]
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 	mov r1, r0
 	add r0, r7, #0x40
 	bl FUN_ov1_020cbc70
@@ -20788,7 +20788,7 @@ _020CE684:
 _020CE6A4:
 	ldr r0, _020CE930 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02147e9c
+	bl _ZN9CUtilGame17resetMatchRecordsEv
 	b _020CE924
 _020CE6B4:
 	mov r0, r5
@@ -29977,7 +29977,7 @@ _020D6848:
 	mov r1, r0
 	mov r0, r4
 	sub r2, r7, #0xa
-	bl FUN_02044e40
+	bl _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 	mov r0, r6
 	mov r1, #0xd
 	bl FUN_ov1_020c05b0
@@ -30259,7 +30259,7 @@ _020D6C58:
 	mov r1, r0
 	mov r0, r4
 	sub r2, r5, #1
-	bl FUN_02044e40
+	bl _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 	ldrsb r0, [r7, #0x20]
 	bl _Z14GetUnitTeamIdxi
 	mov r4, r0
@@ -30354,7 +30354,7 @@ _020D6DB0:
 	mov r1, r0
 	mov r0, r4
 	sub r2, r5, #1
-	bl FUN_02044e40
+	bl _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 	mov r0, r6
 	mov r1, #0x19
 	bl FUN_ov1_020c05b0
@@ -31072,7 +31072,7 @@ FUN_ov1_020d7768: ; 0x020D7768
 	mov r0, r5
 	bl FUN_ov1_020d77d4
 	ldr r0, [r4]
-	bl FUN_ov132_02147e9c
+	bl _ZN9CUtilGame17resetMatchRecordsEv
 	mov r0, r5
 	mov r1, #0x38
 	bl FUN_ov1_020bea78
@@ -31369,10 +31369,10 @@ _020D7B94:
 	bl FUN_ov132_02147df8
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_ov132_02148ad8
+	bl _ZN9CUtilGame14setMatchActiveEi
 	ldr r0, [r5]
 	mov r1, #2
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 _020D7BF8:
 	mov r0, r4
 	mov r1, #0x47
@@ -31781,7 +31781,7 @@ _020D8154:
 	mov r1, r0
 	mov r0, r5
 	sub r2, r4, #1
-	bl FUN_02044e40
+	bl _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 	mov r0, r6
 	mov r1, #0xb
 	bl FUN_ov1_020c05b0
@@ -31934,7 +31934,7 @@ _020D8374:
 	mov r1, r0
 	mov r0, r7
 	sub r2, r4, #0xa
-	bl FUN_02044e40
+	bl _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 	mov r0, r6
 	mov r1, #0x17
 	bl FUN_ov1_020c05b0
@@ -32067,7 +32067,7 @@ FUN_ov1_020d84a4: ; 0x020D84A4
 	mov r3, r2
 	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	mov r5, r0
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	ldrneb r0, [r6, #0x64]
 	cmpne r0, #0
@@ -32544,7 +32544,7 @@ FUN_ov1_020d8aa8: ; 0x020D8AA8
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _020D8ADC:
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _020D8B10
 	ldr r1, [r7, #0x200]
@@ -32558,7 +32558,7 @@ _020D8ADC:
 	add r0, r0, #0x480
 	bl DC_FlushRange
 _020D8B10:
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	ldrne r0, _020D8DD8 ; =0x0209AEC0
 	ldrneb r0, [r0, #0x64]
@@ -36066,7 +36066,7 @@ FUN_ov1_020dbb44: ; 0x020DBB44
 	ldr r7, _020DBCC4 ; 0x02099EF0
 	mov r6, r0
 	ldr r0, [r7]
-	bl FUN_ov126_021391b8
+	bl _ZN9CUtilGame20initMultiPlayerTeamsEv
 	mov r0, r5
 	bl _Z18GetTeamPlayerCounti
 	str r0, [sp]
@@ -36085,7 +36085,7 @@ FUN_ov1_020dbb44: ; 0x020DBB44
 	mov r1, r5
 	mov r2, r4
 	strb r3, [r8, #0x96]
-	bl FUN_ov126_021390d0
+	bl _ZN9CUtilGame17setTeamCpuControlEii
 _020DBBE8:
 	ldr r0, [sp, #4]
 	cmp r0, #0
@@ -36101,7 +36101,7 @@ _020DBBE8:
 	mov r1, r4
 	mov r2, r4
 	strb r7, [r3, #0x97]
-	bl FUN_ov126_021390d0
+	bl _ZN9CUtilGame17setTeamCpuControlEii
 _020DBC24:
 	mov r10, #0
 	ldr r8, _020DBCC8 ; =0x020A0670

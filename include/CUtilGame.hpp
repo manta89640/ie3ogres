@@ -49,6 +49,18 @@ public:
     BOOL isCutsceneActive(void);
     int getMatchActionTimer(void);
     BOOL hasActiveShootOrEvent(int teamIdx, int timer);
+    void initMatchState(void);
+    void initFieldEntities(void);
+    void initUnitModels(void);
+    void setTeamUserControl(int teamIdx, BOOL isUser);
+    void setTeamCpuControl(int teamIdx, BOOL isCpu);
+    void initMultiPlayerTeams(void);
+    void resetMatchSlot(void);
+    void resetMatchRecords(void);
+    void setMatchActive(BOOL active);
+    void setMatchHudActive(BOOL active);
+    void startMatchClock(void);
+    void resetMatchEvents(void);
 
 private:
     u8 gameData[0x5C4];

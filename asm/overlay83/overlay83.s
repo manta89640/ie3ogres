@@ -216,7 +216,7 @@ FUN_ov83_0211a198: ; 0x0211A198
 	ldrb r0, [r0, #0x8c]
 	cmp r0, #0
 	beq _0211A1E4
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _0211A1E4
 	ldr r0, _0211A574 ; =0x020A0B40
@@ -245,7 +245,7 @@ _0211A1E4:
 	cmp r0, #0
 	addeq sp, sp, #0xb8
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	addeq sp, sp, #0xb8
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -665,7 +665,7 @@ _0211A7C8:
 	add sp, sp, #0x28
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211A80C:
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _0211A848
 	ldr r5, [r8, #4]
@@ -716,7 +716,7 @@ _0211A888:
 	add sp, sp, #0x28
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211A8CC:
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _0211A908
 	ldr r7, [r8, #4]
@@ -3166,7 +3166,7 @@ _0211CB50:
 	ldreq r5, _0211CC2C ; =0x0211D820
 	beq _0211CB90
 	mov r5, #1
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	ldrne r0, _0211CC30 ; =0x0209AEC0
 	ldrneb r0, [r0, #0x64]
@@ -3178,7 +3178,7 @@ _0211CB50:
 _0211CB90:
 	mov r6, #1
 	mov r7, r6
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	ldrne r0, _0211CC30 ; =0x0209AEC0
 	ldrneb r0, [r0, #0x64]
@@ -3199,7 +3199,7 @@ _0211CBC4:
 	add r3, r3, #6
 	bl FUN_ov83_0211be60
 	mov r5, r6
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	ldrne r0, _0211CC30 ; =0x0209AEC0
 	ldrneb r0, [r0, #0x64]

@@ -1,7 +1,7 @@
 .public FUN_020466c0
 .public gWirelessUtil
 .public FUN_ov1_020e62c0
-.public FUN_ov16_020f067c
+.public _Z16IsWirelessBattlev
 .public FUN_ov16_020f0a30
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _Z16ClearCanvasTilesP7SCanvas
@@ -197,10 +197,10 @@
 .public _ZN8C2DGChar5resetEv
 .public FUN_020568c4
 .public FUN_02057be4
-.public FUN_ov16_020eeca0
+.public _ZN11CLogicThink18initMatchResourcesEv
 .public FUN_ov16_020f078c
 .public FUN_0206fb74
-.public FUN_0204d7fc
+.public _ZN11CLogicThink17initTeamFormationEiii
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _Z12CreateCanvasP7SCanvasii
 .public FUN_020467c0
@@ -230,7 +230,7 @@
 .public _Z12FreeCanvasesP7SCanvasi
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public FUN_02073f08
-.public FUN_ov16_020eedb8
+.public _ZN11CLogicThink21releaseMatchResourcesEv
 .public FUN_ov4_020bf8e8
 .public unk_0209A4E0
 .public FUN_ov1_020e6eac

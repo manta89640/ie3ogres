@@ -88,7 +88,7 @@
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public FUN_020728c4
+.public _ZN11CLogicThink15getMatchFieldIdEv
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _Z12CreateCanvasP7SCanvasii
 .public FUN_020467c0
@@ -108,7 +108,7 @@
 .public FUN_ov16_0210e0d8
 .public FUN_020728a8
 .public _ZN7Archive5CloseEP9SFileDatai
-.public FUN_ov16_020eedb8
+.public _ZN11CLogicThink21releaseMatchResourcesEv
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _Z12FreeCanvasesP7SCanvasi
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect

@@ -146,7 +146,14 @@ int GetUserTeamIdx(void);
 int GetOpponentTeamIdx(void);
 int GetTeamByWirelessId(int aid);
 int GetTeamPlayerCount(int teamIdx);
+struct SUniformInfo {
+    u8 header[0x0A];
+    u8 kind;
+};
+
 BOOL IsLocalLinkMatch(void);
+BOOL IsWirelessBattle(void);
+SUniformInfo *GetUniformInfo(u16 wearNo);
 BOOL IsUserTeam(int teamIdx);
 BOOL IsSameTeam(int unitIdxA, int unitIdxB);
 BOOL IsFemaleVariantWear(int wearNo);

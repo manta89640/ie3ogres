@@ -31,6 +31,17 @@ class CLogicThink
 public:
     BOOL FUN_0204ec3c(void);
     void resetWirelessMatchState(int mode);
+    void initTeamFormation(int teamIdx, int arg2, int arg3);
+    void initAwayTeamUnits(void);
+    void setupMiniTeamMembers(int teamIdx, int count);
+    void setupMiniTeamPositions(int teamIdx, int count);
+    void loadFieldResource(u16 fieldId, void *fileData);
+    void loadTeamUnits(int teamIdx, u16 matchSeed, int matchType);
+    void loadFieldTexture(void *fileData);
+    void initMatchResources(void);
+    void releaseMatchResources(void);
+    int getMatchType(void);
+    u16 getMatchFieldId(void);
     int getUnitParam(Unit *unit, int param, int reserved);
     void FUN_0204eba0(void);
     void FUN_0206f1e0(void);
@@ -50,7 +61,9 @@ public:
 
     u8 pad0[0x7EC];
     SLogicThink_7EC *unk7EC;
-    u8 pad7F0[0x78];
+    u8 thinkBuffer[0x59];
+    u8 matchReadyFlag;
+    u8 readyBuffer[0x1E];
     s16 unk868;
     u16 unk86A;
     u8 logicState[0x24];

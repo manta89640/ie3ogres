@@ -3036,7 +3036,7 @@ _0211C7C4:
 	str r4, [r5, #0x6c]
 	strb r4, [r5, #0x70]
 	strb r4, [r5, #0x71]
-	bl FUN_020728c4
+	bl _ZN11CLogicThink15getMatchFieldIdEv
 	strh r0, [r5, #0x10]
 	ldr r0, _0211C954 ; =gBgMenuManager
 	mov r1, r4
@@ -3277,7 +3277,7 @@ _0211CBF8:
 	mov r0, r4
 	bl FUN_ov86_0211abbc
 	mov r0, r5
-	bl FUN_ov16_020eedb8
+	bl _ZN11CLogicThink21releaseMatchResourcesEv
 	ldr r0, _0211CC58 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv

@@ -79,7 +79,7 @@ public:
     u8 unk9D;
     u16 unk9E;
     u16 unkA0;
-    u16 unkA2;
+    u16 fieldId;
     u16 unkA4;
     u8 unkA6;
     u8 unkA7;

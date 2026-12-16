@@ -15,7 +15,8 @@ class CPlayLoader
 {
 public:
     BOOL isLoading(void);
-    void startLoad(int mode, int arg2, int arg3, CScreenManager *screenManager);
+    BOOL startLoad(int mode, int arg2, int arg3, CScreenManager *screenManager);
+    void setNextScenes(SceneType mainScene, SceneType subScene);
 };
 
 class CMainPlayScreenBase : public CommonMainScreen

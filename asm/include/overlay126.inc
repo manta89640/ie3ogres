@@ -132,7 +132,7 @@
 .public FUN_0206da78
 .public FUN_0206d6c4
 .public FUN_ov132_021448f4
-.public FUN_ov132_02147e9c
+.public _ZN9CUtilGame17resetMatchRecordsEv
 .public FUN_ov132_02143114
 .public FUN_ov132_02151210
 .public FUN_ov132_02150b54
@@ -203,7 +203,7 @@
 .public FUN_0206d1e4
 .public gAudioPlayer
 .public FUN_ov132_02144b00
-.public FUN_01ff9904
+.public _ZN9CUtilGame14initUnitModelsEv
 .public FUN_ov132_0213f644
 .public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f0298

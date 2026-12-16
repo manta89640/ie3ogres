@@ -690,21 +690,21 @@ FUN_ov91_0211a82c: ; 0x0211A82C
 	ldrh r3, [r4, #0xe]
 	mov r0, r5
 	mov r1, r6
-	bl FUN_02070530
+	bl _ZN11CLogicThink13loadTeamUnitsEiti
 	mov r2, #1
 	mov r0, r5
 	mov r1, r6
 	mov r3, r2
-	bl FUN_0204d7fc
+	bl _ZN11CLogicThink17initTeamFormationEiii
 	mov r4, #4
 	mov r0, r5
 	mov r1, r6
 	mov r2, r4
-	bl FUN_0204baf0
+	bl _ZN11CLogicThink20setupMiniTeamMembersEii
 	mov r0, r5
 	mov r1, r6
 	mov r2, r4
-	bl FUN_0204bb48
+	bl _ZN11CLogicThink22setupMiniTeamPositionsEii
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A8A8: .word gLogicThink
 	arm_func_end FUN_ov91_0211a82c
@@ -2767,7 +2767,7 @@ FUN_ov91_0211c418: ; 0x0211C418
 	sub r0, r0, #2
 	str r0, [r5, #0x64]
 	ldr r0, _0211C578 ; =gLogicThink
-	bl FUN_020728c4
+	bl _ZN11CLogicThink15getMatchFieldIdEv
 	strh r0, [r5, #0xc]
 	ldr r0, _0211C57C ; =gBgMenuManager
 	mov r1, r4
@@ -2989,7 +2989,7 @@ FUN_ov91_0211c770: ; 0x0211C770
 	mov r0, r4
 	bl FUN_ov91_0211aa34
 	ldr r0, _0211C864 ; =gLogicThink
-	bl FUN_ov16_020eedb8
+	bl _ZN11CLogicThink21releaseMatchResourcesEv
 	ldr r0, _0211C86C ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv

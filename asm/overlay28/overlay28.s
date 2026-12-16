@@ -1663,7 +1663,7 @@ _0211B5E8:
 	mov r7, #1
 	mov r2, r7
 	mov r3, r7
-	bl FUN_02070530
+	bl _ZN11CLogicThink13loadTeamUnitsEiti
 	mov r0, r6
 	mov r1, r5
 	bl _ZN11CLogicThink11getTeamInfoEi

@@ -2298,21 +2298,21 @@ FUN_ov82_0211bf0c: ; 0x0211BF0C
 	mov r5, #1
 	ldr r0, [r4]
 	mov r1, r5
-	bl FUN_ov132_02148ad8
+	bl _ZN9CUtilGame14setMatchActiveEi
 	ldr r0, [r4]
 	mov r1, r5
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldr r0, [r4]
-	bl FUN_ov132_02148bac
+	bl _ZN9CUtilGame15startMatchClockEv
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211BF48:
 	ldr r5, _0211BFB8 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r5]
-	bl FUN_ov132_02148ad8
+	bl _ZN9CUtilGame14setMatchActiveEi
 	ldr r0, [r5]
 	mov r1, #1
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldr r3, _0211BFBC ; =0x0209A720
 	ldr r1, [r3, #0xd4]
 	mov r0, r1, asr #0xb
@@ -2497,7 +2497,7 @@ _0211C1DC:
 	ldr r0, _0211C65C ; 0x02099EF0
 	mov r1, r7
 	ldr r0, [r0]
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	mov r0, r9
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
@@ -3280,7 +3280,7 @@ _0211CC80:
 	ldr r0, _0211CD18 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 _0211CCE8:
 	ldr r0, _0211CD18 ; 0x02099EF0
 	mov r1, r4
@@ -6684,11 +6684,11 @@ _0211FD00:
 	mov r6, #0
 	strb r6, [r0, #0x32b]
 	ldr r0, [r5]
-	bl FUN_ov132_02147e9c
+	bl _ZN9CUtilGame17resetMatchRecordsEv
 	b _0211FD3C
 _0211FD30:
 	ldr r0, [r5]
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 	add r6, r6, #1
 _0211FD3C:
 	cmp r6, #0x10

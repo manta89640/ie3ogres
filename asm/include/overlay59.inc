@@ -35,11 +35,11 @@
 .public FUN_0204b2f4
 .public FUN_0204b540
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
-.public FUN_ov16_020eeca0
-.public FUN_0204d7fc
+.public _ZN11CLogicThink18initMatchResourcesEv
+.public _ZN11CLogicThink17initTeamFormationEiii
 .public gAllocator
 .public _ZN10CAllocator10deallocateEPv
-.public FUN_ov16_020eedb8
+.public _ZN11CLogicThink21releaseMatchResourcesEv
 .public FUN_ov16_020ee084
 .public FUN_ov16_020ee034
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData

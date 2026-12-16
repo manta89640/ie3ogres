@@ -125,7 +125,7 @@
 .public _Znwm
 .public FUN_ov16_02110558
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public FUN_ov16_020eeca0
+.public _ZN11CLogicThink18initMatchResourcesEv
 .public gAllocator
 .public unk_020A9C40
 .public FUN_ov16_0210e10c
@@ -139,7 +139,7 @@
 .public FUN_ov16_0210e0d8
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_ov16_020eedb8
+.public _ZN11CLogicThink21releaseMatchResourcesEv
 .public FUN_0205107c
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv

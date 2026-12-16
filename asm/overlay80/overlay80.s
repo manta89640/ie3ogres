@@ -176,7 +176,7 @@ _0211A0E0:
 	mov r1, #0
 	ldr r0, [r0]
 	mov r2, #1
-	bl FUN_ov126_02139144
+	bl _ZN9CUtilGame18setTeamUserControlEii
 	bl FUN_ov1_020db2f0
 	cmp r0, #0
 	beq _0211A138

@@ -51,12 +51,12 @@
 .public FUN_ov16_0210e980
 .public MI_CpuFill8
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public FUN_ov16_020eeca0
+.public _ZN11CLogicThink18initMatchResourcesEv
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public FUN_ov16_0210e9d8
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_ov16_020eedb8
+.public _ZN11CLogicThink21releaseMatchResourcesEv
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

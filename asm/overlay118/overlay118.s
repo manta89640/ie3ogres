@@ -1035,7 +1035,7 @@ FUN_ov118_02125ad8: ; 0x02125AD8
 	add r0, r4, #0x14
 	bl _Z13ClearCanvasesP7SCanvasi
 	ldr r0, _02125B80 ; =gLogicThink
-	bl FUN_ov16_020eeca0
+	bl _ZN11CLogicThink18initMatchResourcesEv
 	bl FUN_ov1_020db2ac
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -1066,7 +1066,7 @@ FUN_ov118_02125b84: ; 0x02125B84
 	mov r0, r4
 	bl FUN_ov118_02124f1c
 	ldr r0, _02125BAC ; =gLogicThink
-	bl FUN_ov16_020eedb8
+	bl _ZN11CLogicThink21releaseMatchResourcesEv
 	ldmfd sp!, {r4, pc}
 _02125BAC: .word gLogicThink
 	arm_func_end FUN_ov118_02125b84

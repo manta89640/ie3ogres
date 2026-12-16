@@ -2438,8 +2438,8 @@ FUN_0204ba78: ; 0x0204BA78
 _0204BAA4: .word unk_02099E98
 	arm_func_end FUN_0204ba78
 
-	arm_func_start FUN_0204baa8
-FUN_0204baa8: ; 0x0204BAA8
+	arm_func_start _ZN11CLogicThink17initAwayTeamUnitsEv
+_ZN11CLogicThink17initAwayTeamUnitsEv: ; 0x0204BAA8
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, #0
 _0204BAB0:
@@ -2460,10 +2460,10 @@ _0204BAE0:
 	cmp r5, #0x64
 	blt _0204BAB0
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_0204baa8
+	arm_func_end _ZN11CLogicThink17initAwayTeamUnitsEv
 
-	arm_func_start FUN_0204baf0
-FUN_0204baf0: ; 0x0204BAF0
+	arm_func_start _ZN11CLogicThink20setupMiniTeamMembersEii
+_ZN11CLogicThink20setupMiniTeamMembersEii: ; 0x0204BAF0
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r1
 	mov r6, r2
@@ -2488,10 +2488,10 @@ _0204BB38:
 	cmp r5, #0x64
 	blt _0204BB00
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_0204baf0
+	arm_func_end _ZN11CLogicThink20setupMiniTeamMembersEii
 
-	arm_func_start FUN_0204bb48
-FUN_0204bb48: ; 0x0204BB48
+	arm_func_start _ZN11CLogicThink22setupMiniTeamPositionsEii
+_ZN11CLogicThink22setupMiniTeamPositionsEii: ; 0x0204BB48
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	cmp r2, #0
 	movle r4, #0
@@ -2524,7 +2524,7 @@ _0204BB80:
 	blt _0204BB80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0204BBBC: .word 0x00000FFF
-	arm_func_end FUN_0204bb48
+	arm_func_end _ZN11CLogicThink22setupMiniTeamPositionsEii
 
 	arm_func_start FUN_0204bbc0
 FUN_0204bbc0: ; 0x0204BBC0
@@ -4597,8 +4597,8 @@ _0204D7F4: .word g2DAdventureLogic
 _0204D7F8: .word g2DGChar
 	arm_func_end FUN_0204d6a8
 
-	arm_func_start FUN_0204d7fc
-FUN_0204d7fc: ; 0x0204D7FC
+	arm_func_start _ZN11CLogicThink17initTeamFormationEiii
+_ZN11CLogicThink17initTeamFormationEiii: ; 0x0204D7FC
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -4626,7 +4626,7 @@ _0204D834:
 	bl FUN_0204d8cc
 	ldmfd sp!, {r4, r5, r6, pc}
 _0204D860: .word gSceneParams
-	arm_func_end FUN_0204d7fc
+	arm_func_end _ZN11CLogicThink17initTeamFormationEiii
 
 	arm_func_start FUN_0204d864
 FUN_0204d864: ; 0x0204D864

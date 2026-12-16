@@ -3156,7 +3156,7 @@ FUN_ov87_0211c904: ; 0x0211C904
 	ldrneb r0, [r0, #0x64]
 	strneb r0, [r7, #0x17]
 	ldr r0, _0211CAEC ; =gLogicThink
-	bl FUN_020728c4
+	bl _ZN11CLogicThink15getMatchFieldIdEv
 	strh r0, [r7, #0x12]
 	mov r4, #0
 	ldr r0, _0211CAF0 ; =gBgMenuManager
@@ -3460,7 +3460,7 @@ FUN_ov87_0211ce10: ; 0x0211CE10
 	mov r0, r5
 	bl FUN_ov87_0211adf4
 	mov r0, r4
-	bl FUN_ov16_020eedb8
+	bl _ZN11CLogicThink21releaseMatchResourcesEv
 	ldr r0, _0211CEAC ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv

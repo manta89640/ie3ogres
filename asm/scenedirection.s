@@ -952,7 +952,7 @@ _02030C60:
 	ldr r0, _02030F50 ; =0x020AF81C
 	mov r1, r5
 	mov r2, r5
-	bl FUN_02044e40
+	bl _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 	add r0, r9, #0x1000
 	add sp, sp, #0x40
 	str r5, [r0, #0x3e8]
@@ -1035,7 +1035,7 @@ _02030DB0:
 	ldr r0, _02030F50 ; =0x020AF81C
 	mov r1, r4
 	mov r2, r4
-	bl FUN_02044e40
+	bl _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 	add r0, r9, #0x1000
 	add sp, sp, #0x40
 	str r4, [r0, #0x3e8]
@@ -1071,7 +1071,7 @@ _02030E40:
 	ldr r0, _02030F50 ; =0x020AF81C
 	mov r1, r6
 	mov r2, r6
-	bl FUN_02044e40
+	bl _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 	add r0, r9, #0x1000
 	str r6, [r0, #0x3e8]
 	strb r5, [r4, #0x34]
@@ -1172,7 +1172,7 @@ FUN_02030fa0: ; 0x02030FA0
 	mov r0, r4
 	mov r1, #0x3d
 	str r2, [r3, #0x220]
-	bl FUN_02044e40
+	bl _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 	ldmfd sp!, {r4, pc}
 _02030FD8: .word gPlayLoader
 _02030FDC: .word unk_020B581C

@@ -316,9 +316,9 @@ _0213B118:
 	mov r2, r1
 	bl FUN_ov132_02143598
 	mov r0, r10
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 	mov r0, r10
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0213B144:
@@ -386,7 +386,7 @@ _0213B1F8:
 	strb r6, [r0, #0x3a5]
 _0213B238:
 	mov r0, r10
-	bl FUN_ov132_02147e9c
+	bl _ZN9CUtilGame17resetMatchRecordsEv
 	strb r7, [r8, #0x5c]
 	b _0213B350
 _0213B248:
@@ -15127,7 +15127,7 @@ _02147BE8:
 	ldrsb r5, [r0, #0xd]
 	mov r0, r10
 	mov r6, r1, asr #0xc
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 	ldr r1, [sp, #0x4c]
 	strb r1, [r0, #0x20]
 	ldr r1, [sp, #0x48]
@@ -15340,8 +15340,8 @@ FUN_ov132_02147e90: ; 0x02147E90
 	bx lr
 	arm_func_end FUN_ov132_02147e90
 
-	arm_func_start FUN_ov132_02147e9c
-FUN_ov132_02147e9c: ; 0x02147E9C
+	arm_func_start _ZN9CUtilGame17resetMatchRecordsEv
+_ZN9CUtilGame17resetMatchRecordsEv: ; 0x02147E9C
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, #0
 	mov r5, r0
@@ -15353,7 +15353,7 @@ FUN_ov132_02147e9c: ; 0x02147E9C
 	mov r1, #1
 	bl FUN_ov132_02147e84
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov132_02147e9c
+	arm_func_end _ZN9CUtilGame17resetMatchRecordsEv
 
 	arm_func_start FUN_ov132_02147ec8
 FUN_ov132_02147ec8: ; 0x02147EC8
@@ -16221,8 +16221,8 @@ _02148AB8:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov132_02148978
 
-	arm_func_start FUN_ov132_02148ad8
-FUN_ov132_02148ad8: ; 0x02148AD8
+	arm_func_start _ZN9CUtilGame14setMatchActiveEi
+_ZN9CUtilGame14setMatchActiveEi: ; 0x02148AD8
 	stmfd sp!, {r4, r5, r6, lr}
 	movs r5, r1
 	mov r6, r0
@@ -16242,7 +16242,7 @@ FUN_ov132_02148ad8: ; 0x02148AD8
 	cmp r5, #2
 	streq r4, [r6, #0x380]
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_ov132_02148ad8
+	arm_func_end _ZN9CUtilGame14setMatchActiveEi
 
 	arm_func_start FUN_ov132_02148b24
 FUN_ov132_02148b24: ; 0x02148B24
@@ -16280,14 +16280,14 @@ _02148B9C: .word gPlayFrameCount
 _02148BA0: .word gPlayEventCount
 	arm_func_end FUN_ov132_02148b24
 
-	arm_func_start FUN_ov132_02148ba4
-FUN_ov132_02148ba4: ; 0x02148BA4
+	arm_func_start _ZN9CUtilGame17setMatchHudActiveEi
+_ZN9CUtilGame17setMatchHudActiveEi: ; 0x02148BA4
 	str r1, [r0, #0x378]
 	bx lr
-	arm_func_end FUN_ov132_02148ba4
+	arm_func_end _ZN9CUtilGame17setMatchHudActiveEi
 
-	arm_func_start FUN_ov132_02148bac
-FUN_ov132_02148bac: ; 0x02148BAC
+	arm_func_start _ZN9CUtilGame15startMatchClockEv
+_ZN9CUtilGame15startMatchClockEv: ; 0x02148BAC
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r4, _02148D4C ; 0x02099EF0
 	mov r8, r0
@@ -16329,7 +16329,7 @@ _02148C10:
 	str r0, [r8, #0x384]
 	mov r0, r8
 	mov r1, #1
-	bl FUN_ov132_02148ad8
+	bl _ZN9CUtilGame14setMatchActiveEi
 _02148C50:
 	ldr r1, [r8, #0x388]
 	ldr r0, [r8, #0x37c]
@@ -16403,7 +16403,7 @@ _02148D4C: .word gUtilGame
 _02148D50: .word gPlayFrameCount
 _02148D54: .word gPlayEventCount
 _02148D58: .word gBall
-	arm_func_end FUN_ov132_02148bac
+	arm_func_end _ZN9CUtilGame15startMatchClockEv
 
 	arm_func_start FUN_ov132_02148d5c
 FUN_ov132_02148d5c: ; 0x02148D5C
@@ -16776,8 +16776,8 @@ FUN_ov132_02149210: ; 0x02149210
 _02149234: .word unk_0209C120
 	arm_func_end FUN_ov132_02149210
 
-	arm_func_start FUN_ov132_02149238
-FUN_ov132_02149238: ; 0x02149238
+	arm_func_start _ZN9CUtilGame16resetMatchEventsEv
+_ZN9CUtilGame16resetMatchEventsEv: ; 0x02149238
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mvn r1, #0
@@ -16786,7 +16786,7 @@ FUN_ov132_02149238: ; 0x02149238
 	mov r1, #0
 	bl FUN_ov132_02149268
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov132_02149238
+	arm_func_end _ZN9CUtilGame16resetMatchEventsEv
 
 	arm_func_start FUN_ov132_02149258
 FUN_ov132_02149258: ; 0x02149258
@@ -18346,7 +18346,7 @@ _0214A780:
 	ldr r0, _0214A980 ; 0x02099EF0
 	mov r1, #2
 	ldr r0, [r0]
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0214A808:
 	ldrb r0, [r6, #0x330]
@@ -39290,7 +39290,7 @@ _0215D070:
 	ldr r0, [r10]
 	mov r1, #2
 	moveq r7, #8
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	str r6, [sp]
 	ldr r0, [r10]
 	ldr r1, [sp, #4]
@@ -42265,10 +42265,10 @@ _0215F9B4:
 	bne _0215FA5C
 	ldr r0, [r9]
 	mov r1, r4
-	bl FUN_ov132_02148ad8
+	bl _ZN9CUtilGame14setMatchActiveEi
 	ldr r0, [r9]
 	mov r1, #2
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldr r0, [r9]
 	mov r1, r4
 	bl FUN_ov132_02147df8

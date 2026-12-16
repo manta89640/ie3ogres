@@ -6,7 +6,7 @@
 .public MIi_CpuClear32
 .public FUN_ov16_020ef2bc
 .public FUN_ov16_020ef41c
-.public FUN_ov16_020eeca0
+.public _ZN11CLogicThink18initMatchResourcesEv
 .public _Znwm
 .public _ZN12CDistanceMapC2Ev
 .public _ZN12CDistanceMap4initEv
@@ -161,7 +161,7 @@
 .public FUN_0206e84c
 .public FUN_0206c62c
 .public FUN_0204bc4c
-.public FUN_ov16_020eedb8
+.public _ZN11CLogicThink21releaseMatchResourcesEv
 .public FUN_0206d9b0
 .public FUN_0204ce50
 .public FUN_0204d0b4

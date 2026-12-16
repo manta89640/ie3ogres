@@ -16480,7 +16480,7 @@ _020CAF8C:
 	add r0, r7, #0x57
 	mov r1, r8
 	bl MI_CpuFill8
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	movne r8, #1
 	tst r8, #0xff

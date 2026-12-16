@@ -32,12 +32,12 @@
 .public GXS_LoadBG2Scr
 .public MI_CpuFill8
 .public _Z13ClearCanvasesP7SCanvasi
-.public FUN_ov16_020eeca0
+.public _ZN11CLogicThink18initMatchResourcesEv
 .public FUN_ov1_020db2ac
 .public _Z12CreateCanvasP7SCanvasii
 .public gGameData
 .public _ZN7Archive5CloseEP9SFileDatai
-.public FUN_ov16_020eedb8
+.public _ZN11CLogicThink21releaseMatchResourcesEv
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN15CommonSubScreen10updateKeysEtt

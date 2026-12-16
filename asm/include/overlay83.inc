@@ -9,7 +9,7 @@
 .public FUN_ov1_020e6eac
 .public FUN_ov1_020e5328
 .public gGameData
-.public FUN_ov16_020f067c
+.public _Z16IsWirelessBattlev
 .public FUN_02074758
 .public FUN_ov132_021447c8
 .public FUN_020737fc

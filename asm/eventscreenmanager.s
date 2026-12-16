@@ -1393,13 +1393,13 @@ FUN_02044de0: ; 0x02044DE0
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_02044de0
 
-	arm_func_start FUN_02044e40
-FUN_02044e40: ; 0x02044E40
+	arm_func_start _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
+_ZN11CPlayLoader13setNextScenesE9SceneTypeS0_: ; 0x02044E40
 	add r0, r0, #0x6000
 	str r1, [r0, #0x1f0]
 	str r2, [r0, #0x1f4]
 	bx lr
-	arm_func_end FUN_02044e40
+	arm_func_end _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 
 	arm_func_start FUN_02044e50
 FUN_02044e50: ; 0x02044E50

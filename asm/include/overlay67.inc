@@ -116,7 +116,7 @@
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
-.public FUN_0204d7fc
+.public _ZN11CLogicThink17initTeamFormationEiii
 .public _ZN10CAllocator8allocateEm
 .public MIi_CpuClearFast
 .public _ZN9C3DDevice14setEdgeMarkingEi
@@ -125,7 +125,7 @@
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public FUN_0205b2b8
 .public FUN_0205a5e8
-.public FUN_ov16_020eeca0
+.public _ZN11CLogicThink18initMatchResourcesEv
 .public FUN_ov16_020f7be0
 .public FUN_ov16_020f7bf4
 .public g3DDevice
@@ -144,7 +144,7 @@
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public FUN_0205b398
 .public FUN_0205a5f4
-.public FUN_ov16_020eedb8
+.public _ZN11CLogicThink21releaseMatchResourcesEv
 .public _ZdlPv
 .public FUN_02046cb4
 .public unk_0209A4E0

@@ -234,7 +234,7 @@ FUN_ov30_0211a174: ; 0x0211A174
 	bl FUN_ov132_02148d74
 	ldr r0, [r4]
 	mov r1, #1
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A1DC: .word unk_0209A7FC
 _0211A1E0: .word gUtilGame

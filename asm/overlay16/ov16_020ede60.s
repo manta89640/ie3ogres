@@ -1101,8 +1101,8 @@ _020EEC98: .word 0x00000FFF
 _020EEC9C: .word gUnitMan
 	arm_func_end FUN_ov16_020eebb0
 
-	arm_func_start FUN_ov16_020eeca0
-FUN_ov16_020eeca0: ; 0x020EECA0
+	arm_func_start _ZN11CLogicThink18initMatchResourcesEv
+_ZN11CLogicThink18initMatchResourcesEv: ; 0x020EECA0
 	stmfd sp!, {r3, lr}
 	sub sp, sp, #0x10
 	mov r2, r0
@@ -1134,7 +1134,7 @@ _020EECFC:
 	ldmfd sp!, {r3, pc}
 _020EED10: .word gAllocator
 _020EED14: .word ov16_021183D8
-	arm_func_end FUN_ov16_020eeca0
+	arm_func_end _ZN11CLogicThink18initMatchResourcesEv
 
 	arm_func_start FUN_ov16_020eed18
 FUN_ov16_020eed18: ; 0x020EED18
@@ -1180,11 +1180,11 @@ _020EEDB0: .word gAllocator
 _020EEDB4: .word ov16_021183F4
 	arm_func_end FUN_ov16_020eed18
 
-	arm_func_start FUN_ov16_020eedb8
-FUN_ov16_020eedb8: ; 0x020EEDB8
+	arm_func_start _ZN11CLogicThink21releaseMatchResourcesEv
+_ZN11CLogicThink21releaseMatchResourcesEv: ; 0x020EEDB8
 	mov r0, #1
 	bx lr
-	arm_func_end FUN_ov16_020eedb8
+	arm_func_end _ZN11CLogicThink21releaseMatchResourcesEv
 
 	arm_func_start FUN_ov16_020eedc0
 FUN_ov16_020eedc0: ; 0x020EEDC0

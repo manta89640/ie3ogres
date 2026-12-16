@@ -4313,7 +4313,7 @@ _0212E698:
 	cmpne r8, #5
 	beq _0212E6CC
 	mov r0, r4
-	bl FUN_ov132_02147e9c
+	bl _ZN9CUtilGame17resetMatchRecordsEv
 	mov r0, r4
 	mov r1, #0
 	bl FUN_ov132_02143114
@@ -5803,7 +5803,7 @@ _0212FB40:
 	mov r3, r6
 	bl FUN_ov126_0212c3bc
 	mov r0, r4
-	bl FUN_ov132_02147e9c
+	bl _ZN9CUtilGame17resetMatchRecordsEv
 	strb r5, [r4, #0x36d]
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, pc}
@@ -5852,14 +5852,14 @@ FUN_ov126_0212fbe0: ; 0x0212FBE0
 _0212FBF0: .word FUN_ov126_0212fb8c
 	arm_func_end FUN_ov126_0212fbe0
 
-	arm_func_start FUN_ov126_0212fbf4
-FUN_ov126_0212fbf4: ; 0x0212FBF4
+	arm_func_start _ZN9BallState12setBallStateEi
+_ZN9BallState12setBallStateEi: ; 0x0212FBF4
 	ldr r12, _0212FC04 ; =FUN_ov126_0212fb8c
 	mov r2, r1
 	mov r1, #2
 	bx r12
 _0212FC04: .word FUN_ov126_0212fb8c
-	arm_func_end FUN_ov126_0212fbf4
+	arm_func_end _ZN9BallState12setBallStateEi
 
 	arm_func_start FUN_ov126_0212fc08
 FUN_ov126_0212fc08: ; 0x0212FC08
@@ -7206,7 +7206,7 @@ _02130E48:
 	bl FUN_ov126_021323b4
 	mov r10, r0
 	mov r0, r5
-	bl FUN_ov126_02137644
+	bl _ZN9CUtilGame14resetMatchSlotEv
 	strb r7, [r0, #0x2e]
 	mov r0, r5
 	mov r1, r4
@@ -9083,7 +9083,7 @@ FUN_ov126_02132824: ; 0x02132824
 	mov r0, r7
 	mov r1, r4
 	str r11, [r7, #0x4c]
-	bl FUN_ov126_0212fbf4
+	bl _ZN9BallState12setBallStateEi
 	strb r4, [r7, #0x5c]
 	strb r4, [r7, #0x5e]
 	strb r4, [r7, #0x59]
@@ -9104,7 +9104,7 @@ FUN_ov126_02132824: ; 0x02132824
 	str r4, [r7]
 	ldr r0, [r0]
 	str r4, [r7, #4]
-	bl FUN_ov132_02147e9c
+	bl _ZN9CUtilGame17resetMatchRecordsEv
 	mov r0, r9
 	bl FUN_ov132_02144780
 	cmp r0, #8
@@ -9122,7 +9122,7 @@ _02132908: ; jump table
 	b _021329E8 ; case 8
 _0213292C:
 	mov r0, r9
-	bl FUN_01ff9904
+	bl _ZN9CUtilGame14initUnitModelsEv
 	mov r0, r9
 	mov r1, r6
 	bl FUN_ov126_02135884
@@ -9168,7 +9168,7 @@ _02132958:
 	str r0, [r7, #4]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _021329E0:
-	bl FUN_01ff9904
+	bl _ZN9CUtilGame14initUnitModelsEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _021329E8:
 	str r10, [r7, #0x18]
@@ -13957,7 +13957,7 @@ _02136CB0:
 	mov r0, r5
 	mov r1, r6
 	str r2, [r5, #0x4c]
-	bl FUN_ov126_0212fbf4
+	bl _ZN9BallState12setBallStateEi
 	str r6, [r5, #0x34]
 	str r6, [r5, #0x38]
 	str r6, [r5, #0x3c]
@@ -14646,8 +14646,8 @@ _0213763C: .word gGameData
 _02137640: .word gWirelessUtil
 	arm_func_end _ZN9CUtilGame21getCurrentShootRecordEv
 
-	arm_func_start FUN_ov126_02137644
-FUN_ov126_02137644: ; 0x02137644
+	arm_func_start _ZN9CUtilGame14resetMatchSlotEv
+_ZN9CUtilGame14resetMatchSlotEv: ; 0x02137644
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r1, _02137774 ; =0x020A0640
 	mov r6, r0
@@ -14727,7 +14727,7 @@ _021376E0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02137774: .word gGameData
 _02137778: .word gWirelessUtil
-	arm_func_end FUN_ov126_02137644
+	arm_func_end _ZN9CUtilGame14resetMatchSlotEv
 
 	arm_func_start _ZN9CUtilGame25getCurrentAntiShootRecordEv
 _ZN9CUtilGame25getCurrentAntiShootRecordEv: ; 0x0213777C
@@ -16594,8 +16594,8 @@ FUN_ov126_021390b0: ; 0x021390B0
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov126_021390b0
 
-	arm_func_start FUN_ov126_021390d0
-FUN_ov126_021390d0: ; 0x021390D0
+	arm_func_start _ZN9CUtilGame17setTeamCpuControlEii
+_ZN9CUtilGame17setTeamCpuControlEii: ; 0x021390D0
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r4, #0x40
 	mov r9, r1
@@ -16628,10 +16628,10 @@ _02139134:
 	cmp r7, #0x64
 	blt _021390E8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-	arm_func_end FUN_ov126_021390d0
+	arm_func_end _ZN9CUtilGame17setTeamCpuControlEii
 
-	arm_func_start FUN_ov126_02139144
-FUN_ov126_02139144: ; 0x02139144
+	arm_func_start _ZN9CUtilGame18setTeamUserControlEii
+_ZN9CUtilGame18setTeamUserControlEii: ; 0x02139144
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r4, #0x20
 	mov r9, r1
@@ -16664,10 +16664,10 @@ _021391A8:
 	cmp r7, #0x64
 	blt _0213915C
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-	arm_func_end FUN_ov126_02139144
+	arm_func_end _ZN9CUtilGame18setTeamUserControlEii
 
-	arm_func_start FUN_ov126_021391b8
-FUN_ov126_021391b8: ; 0x021391B8
+	arm_func_start _ZN9CUtilGame20initMultiPlayerTeamsEv
+_ZN9CUtilGame20initMultiPlayerTeamsEv: ; 0x021391B8
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r4, #0x20
 	mov r7, #0
@@ -16696,7 +16696,7 @@ _0213920C:
 	cmp r7, #0x64
 	blt _021391C8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_ov126_021391b8
+	arm_func_end _ZN9CUtilGame20initMultiPlayerTeamsEv
 
 	arm_func_start FUN_ov126_0213921c
 FUN_ov126_0213921c: ; 0x0213921C

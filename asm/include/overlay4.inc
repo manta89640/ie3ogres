@@ -344,7 +344,7 @@
 .public FUN_ov16_0210e0a0
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public _ZN18CBgMenuRadioButton4initEi
-.public FUN_ov16_020f067c
+.public _Z16IsWirelessBattlev
 .public unk_0209A460
 .public unk_020A9C40
 .public g3DVramMan

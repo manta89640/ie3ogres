@@ -557,13 +557,13 @@ _0211A698:
 	mov r1, r2, lsr #1
 	mov r0, r4
 	strh r1, [r5, #0xc4]
-	bl FUN_ov16_020eeca0
+	bl _ZN11CLogicThink18initMatchResourcesEv
 	ldr r0, _0211A6D8 ; =0x0209A454
 	mov r2, #0
 	ldrb r1, [r0, #0x28]
 	mov r0, r4
 	mov r3, r2
-	bl FUN_0204d7fc
+	bl _ZN11CLogicThink17initTeamFormationEiii
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A6CC: .word gAllocator
@@ -585,7 +585,7 @@ FUN_ov56_0211a6dc: ; 0x0211A6DC
 	str r0, [r4, #0xc0]
 _0211A700:
 	ldr r0, _0211A710 ; =gLogicThink
-	bl FUN_ov16_020eedb8
+	bl _ZN11CLogicThink21releaseMatchResourcesEv
 	ldmfd sp!, {r4, pc}
 _0211A70C: .word gAllocator
 _0211A710: .word gLogicThink

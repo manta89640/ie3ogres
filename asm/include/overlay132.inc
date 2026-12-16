@@ -13,7 +13,7 @@
 .public _Z14GetUnitTeamIdxP4Unit
 .public FUN_0206d5f0
 .public FUN_020404cc
-.public FUN_ov126_02137644
+.public _ZN9CUtilGame14resetMatchSlotEv
 .public _ZN9CUtilGame21getCurrentShootRecordEv
 .public _ZN9CUtilGame25getCurrentAntiShootRecordEv
 .public FUN_ov126_02138638

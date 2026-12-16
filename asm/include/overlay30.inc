@@ -24,7 +24,7 @@
 .public gPlayLoader
 .public FX_Div
 .public FUN_ov132_02148d74
-.public FUN_ov132_02148ba4
+.public _ZN9CUtilGame17setMatchHudActiveEi
 .public unk_0209A7FC
 .public _Z7GetUniti
 .public FUN_ov16_020efd94

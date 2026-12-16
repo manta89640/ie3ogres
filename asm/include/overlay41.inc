@@ -5,7 +5,7 @@
 .public FUN_ov16_02110558
 .public MI_CpuFill8
 .public _ZN18CBgMenuRadioButton4initEi
-.public FUN_ov16_020f067c
+.public _Z16IsWirelessBattlev
 .public FUN_020727a8
 .public FUN_02044734
 .public FUN_020737f0
@@ -120,7 +120,7 @@
 .public FUN_0204c92c
 .public _ZN8Graphics13FadeMainBlackEl
 .public FUN_0204da5c
-.public FUN_01ffa12c
+.public _ZN9CUtilGame14initMatchStateEv
 .public ov1_020E9483
 .public unk_020A9C40
 .public unk_0209BE2C

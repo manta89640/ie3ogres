@@ -23,7 +23,7 @@
 .public FUN_020460f0
 .public FUN_02045938
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_02044e40
+.public _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 .public _Z14GetUserTeamIdxv
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public unk_020A9C40

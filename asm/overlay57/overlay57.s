@@ -73,7 +73,7 @@ FUN_ov57_02119fb4: ; 0x02119FB4
 	bl FUN_ov1_020e62c0
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _02119FF4
 	mov r1, #0x33
@@ -7883,7 +7883,7 @@ _02120C74:
 	bl FUN_02057be4
 	ldr r5, _02120E64 ; =gLogicThink
 	mov r0, r5
-	bl FUN_ov16_020eeca0
+	bl _ZN11CLogicThink18initMatchResourcesEv
 	add r1, r10, #0x308
 	add r2, r10, #0x30c
 	mov r0, r10
@@ -7905,7 +7905,7 @@ _02120C74:
 	mov r0, r5
 	mov r2, r7
 	mov r3, r7
-	bl FUN_0204d7fc
+	bl _ZN11CLogicThink17initTeamFormationEiii
 	ldr r0, _02120E74 ; =gBgMenuManager
 	strb r7, [r10, #0xfc1]
 	mov r1, r7
@@ -8692,7 +8692,7 @@ _02121820:
 	mov r2, r8
 	mov r0, r7
 	mov r3, r8
-	bl FUN_0204d7fc
+	bl _ZN11CLogicThink17initTeamFormationEiii
 	ldrb r0, [r5, #0x30]
 	cmp r0, #0
 	beq _021218B4
@@ -8713,7 +8713,7 @@ _02121820:
 	bl FUN_0206fb74
 _021218B4:
 	ldr r0, _02121958 ; =gLogicThink
-	bl FUN_ov16_020eedb8
+	bl _ZN11CLogicThink21releaseMatchResourcesEv
 	ldrb r0, [r4, #0x31]
 	cmp r0, #0
 	beq _021218DC
@@ -9016,7 +9016,7 @@ _02121CBC:
 	cmp r2, r0
 	beq _02121D54
 _02121CEC:
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _02121D10
 	mov r1, #0x33

@@ -72,9 +72,9 @@
 .public GX_LoadBG3Char
 .public G2x_SetBlendBrightness_
 .public _ZN8Graphics13FadeMainBlackEl
-.public FUN_ov132_02148ad8
-.public FUN_ov132_02148ba4
-.public FUN_ov132_02148bac
+.public _ZN9CUtilGame14setMatchActiveEi
+.public _ZN9CUtilGame17setMatchHudActiveEi
+.public _ZN9CUtilGame15startMatchClockEv
 .public FUN_ov132_02148d74
 .public unk_0209A720
 .public FUN_ov1_020e4304
@@ -199,8 +199,8 @@
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _Z12CreateCanvasP7SCanvasii
 .public FUN_ov126_02133b8c
-.public FUN_ov132_02147e9c
-.public FUN_ov126_02137644
+.public _ZN9CUtilGame17resetMatchRecordsEv
+.public _ZN9CUtilGame14resetMatchSlotEv
 .public FUN_ov1_020de1e8
 .public gPlayGoalTimers
 .public unk_0209A114

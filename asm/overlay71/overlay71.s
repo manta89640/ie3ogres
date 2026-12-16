@@ -913,7 +913,7 @@ FUN_ov71_0211ab68: ; 0x0211AB68
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7acquireEv
 	ldr r0, _0211ABE8 ; =gLogicThink
-	bl FUN_ov16_020eeca0
+	bl _ZN11CLogicThink18initMatchResourcesEv
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211ABE0: .word gSprButtonCtrl
 _0211ABE4: .word g3DPlaneCtrl
@@ -1020,7 +1020,7 @@ FUN_ov71_0211ad08: ; 0x0211AD08
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldr r0, _0211AD44 ; =gLogicThink
-	bl FUN_ov16_020eedb8
+	bl _ZN11CLogicThink21releaseMatchResourcesEv
 	ldmfd sp!, {r4, pc}
 _0211AD3C: .word gSprButtonCtrl
 _0211AD40: .word g3DPlaneCtrl

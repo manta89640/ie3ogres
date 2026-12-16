@@ -227,7 +227,7 @@ _0206F354:
 	mov r0, r6
 	bl FUN_02071458
 	mov r0, r6
-	bl FUN_ov16_020eeca0
+	bl _ZN11CLogicThink18initMatchResourcesEv
 	mov r0, r6
 	bl FUN_02071aac
 	mov r0, r6
@@ -580,8 +580,8 @@ _0206F8C8: .word gAllocator
 _0206F8CC: .word unk_0209136C
 	arm_func_end FUN_0206f834
 
-	arm_func_start FUN_0206f8d0
-FUN_0206f8d0: ; 0x0206F8D0
+	arm_func_start _ZN11CLogicThink17loadFieldResourceEtPv
+_ZN11CLogicThink17loadFieldResourceEtPv: ; 0x0206F8D0
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	cmp r2, #0
@@ -614,7 +614,7 @@ FUN_0206f8d0: ; 0x0206F8D0
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _0206F948: .word unk_0209A720
 _0206F94C: .word unk_02091388
-	arm_func_end FUN_0206f8d0
+	arm_func_end _ZN11CLogicThink17loadFieldResourceEtPv
 
 	arm_func_start FUN_0206f950
 FUN_0206f950: ; 0x0206F950
@@ -1470,8 +1470,8 @@ _02070528: .word unk_0209140C
 _0207052C: .word unk_02091424
 	arm_func_end FUN_0207039c
 
-	arm_func_start FUN_02070530
-FUN_02070530: ; 0x02070530
+	arm_func_start _ZN11CLogicThink13loadTeamUnitsEiti
+_ZN11CLogicThink13loadTeamUnitsEiti: ; 0x02070530
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x1b8
 	sub sp, sp, #0x400
@@ -1526,7 +1526,7 @@ _02070570:
 	strne r0, [sp, #0x18]
 	bne _0207060C
 	mov r0, r11
-	bl FUN_020726f8
+	bl _ZN11CLogicThink12getMatchTypeEv
 	str r0, [sp, #0x18]
 _0207060C:
 	mov r0, r11
@@ -2509,7 +2509,7 @@ _020713D4: .word unk_02091498
 _020713D8: .word unk_020914A4
 _020713DC: .word unk_020914B0
 _020713E0: .word 0x00000103
-	arm_func_end FUN_02070530
+	arm_func_end _ZN11CLogicThink13loadTeamUnitsEiti
 
 	arm_func_start FUN_020713e4
 FUN_020713e4: ; 0x020713E4
@@ -2860,8 +2860,8 @@ _0207188C: .word gAllocator
 _02071890: .word unk_0209157C
 	arm_func_end FUN_0207181c
 
-	arm_func_start FUN_02071894
-FUN_02071894: ; 0x02071894
+	arm_func_start _ZN11CLogicThink16loadFieldTextureEPv
+_ZN11CLogicThink16loadFieldTextureEPv: ; 0x02071894
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r8, r0
@@ -2902,7 +2902,7 @@ FUN_02071894: ; 0x02071894
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0207192C: .word gAllocator
 _02071930: .word unk_02091598
-	arm_func_end FUN_02071894
+	arm_func_end _ZN11CLogicThink16loadFieldTextureEPv
 
 	arm_func_start FUN_02071934
 FUN_02071934: ; 0x02071934
@@ -4006,8 +4006,8 @@ FUN_020726e4: ; 0x020726E4
 _020726F4: .word FUN_020726d0
 	arm_func_end FUN_020726e4
 
-	arm_func_start FUN_020726f8
-FUN_020726f8: ; 0x020726F8
+	arm_func_start _ZN11CLogicThink12getMatchTypeEv
+_ZN11CLogicThink12getMatchTypeEv: ; 0x020726F8
 	stmfd sp!, {r4, lr}
 	ldr r1, _02072738 ; =0x020A0640
 	ldrb r2, [r1, #0x505]
@@ -4026,7 +4026,7 @@ _02072720:
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _02072738: .word gGameData
-	arm_func_end FUN_020726f8
+	arm_func_end _ZN11CLogicThink12getMatchTypeEv
 
 	arm_func_start FUN_0207273c
 FUN_0207273c: ; 0x0207273C
@@ -4149,13 +4149,13 @@ _020728BC: .word unk_020A0B00
 _020728C0: .word FUN_020747a8
 	arm_func_end FUN_020728a8
 
-	arm_func_start FUN_020728c4
-FUN_020728c4: ; 0x020728C4
+	arm_func_start _ZN11CLogicThink15getMatchFieldIdEv
+_ZN11CLogicThink15getMatchFieldIdEv: ; 0x020728C4
 	ldr r0, _020728D0 ; =0x020A0A40
 	ldrh r0, [r0, #0xee]
 	bx lr
 _020728D0: .word unk_020A0A40
-	arm_func_end FUN_020728c4
+	arm_func_end _ZN11CLogicThink15getMatchFieldIdEv
 
 	arm_func_start FUN_020728d4
 FUN_020728d4: ; 0x020728D4
@@ -4729,7 +4729,7 @@ _0207302C:
 _0207303C:
 	ldr r0, _0207317C ; =gLogicThink
 	mov r4, #0
-	bl FUN_ov16_020eeca0
+	bl _ZN11CLogicThink18initMatchResourcesEv
 	add r0, r9, #0xbc
 	mov r6, r4
 	add r5, r0, #0x1000
@@ -4750,7 +4750,7 @@ _02073084:
 	cmp r6, #0x64
 	blt _0207305C
 	ldr r0, _0207317C ; =gLogicThink
-	bl FUN_ov16_020eedb8
+	bl _ZN11CLogicThink21releaseMatchResourcesEv
 	cmp r8, #0
 	beq _020730A8
 	ldr r0, _02073170 ; =gAllocator

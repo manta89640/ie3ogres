@@ -3497,7 +3497,7 @@ FUN_ov81_0211ced0: ; 0x0211CED0
 	ldr r0, _0211CFDC ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r0]
-	bl FUN_ov132_02148ba4
+	bl _ZN9CUtilGame17setMatchHudActiveEi
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211CFD8: .word gBgMenuManager
 _0211CFDC: .word gUtilGame

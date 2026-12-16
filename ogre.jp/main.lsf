@@ -756,7 +756,7 @@ Overlay overlay75
 Overlay overlay76
 {
 	After overlay16
-	Object main.nef.p/asm_overlay76_overlay76.s.o
+	Object main.nef.p/src_playscreen_CMainPlayScreenBeginGame.cpp.o
 }
 Overlay overlay77
 {

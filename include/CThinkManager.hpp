@@ -20,13 +20,28 @@ struct FieldRect {
 };
 
 struct BallState {
-    u8 stateData[0x48];
+    VecFx32 pos;
+    VecFx32 prevPos;
+    fx32 targetX;
+    fx32 targetZ;
+    u8 moveState[0x14];
+    VecFx32 vel;
+    u8 physicsState[0x08];
     int ownerUnitIdx;
     int lastOwnerUnitIdx;
-    u8 moveData[0x0B];
+    u8 kickState[4];
+    s16 spinTimer;
+    u8 spinPad[2];
+    u8 groundFlag;
+    u8 bounceFlag;
+    u8 flagPad;
     u8 stateFlags;
     u8 inFlight;
+    u8 flightPad;
+    u8 passFlag;
+    u8 shootFlag;
 
+    void setBallState(int state);
     BOOL isInSpecialState(void) const { return (stateFlags & 2) != 0; }
     BOOL isInFlight(void) const { return inFlight != 0; }
 };

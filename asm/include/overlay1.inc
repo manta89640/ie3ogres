@@ -76,7 +76,7 @@
 .public ov83_0211D788
 .public ov82_02120160
 .public _ZTV19CMainPlayScreenInit
-.public ov76_0211A540
+.public _ZTV24CMainPlayScreenBeginGame
 .public ov77_0211A540
 .public ov79_0211AA48
 .public ov30_0211A740
@@ -111,7 +111,7 @@
 .public OS_GetTotalFreeSize
 .public _ZN10CAllocator8allocateEm
 .public MI_CpuFill8
-.public FUN_ov16_020f067c
+.public _Z16IsWirelessBattlev
 .public FUN_020728e8
 .public FUN_0206f9dc
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
@@ -215,7 +215,7 @@
 .public FUN_ov132_021434f8
 .public FUN_ov132_0214a758
 .public FUN_ov126_02131c04
-.public FUN_ov132_02149238
+.public _ZN9CUtilGame16resetMatchEventsEv
 .public FUN_ov132_02159840
 .public FUN_ov132_02148d5c
 .public FUN_ov132_021447f4
@@ -223,8 +223,8 @@
 .public FUN_ov132_021458e4
 .public gBgMenuManager
 .public FUN_ov132_02145ff0
-.public FUN_ov132_02148ad8
-.public FUN_ov132_02148ba4
+.public _ZN9CUtilGame14setMatchActiveEi
+.public _ZN9CUtilGame17setMatchHudActiveEi
 .public FUN_ov126_021324dc
 .public FUN_ov126_0213252c
 .public _Z7GetUniti
@@ -273,7 +273,7 @@
 .public FUN_01ff9524
 .public _ZN9CUtilGame21hasActiveShootOrEventEii
 .public _ZN11AudioPlayer12FUN_0202d578Ei
-.public FUN_ov126_02137644
+.public _ZN9CUtilGame14resetMatchSlotEv
 .public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public FUN_ov132_02143c40
 .public FUN_ov126_0212d4b4
@@ -295,7 +295,7 @@
 .public _ZN14CBgMenuManager11updateRadioEv
 .public FUN_ov132_0214478c
 .public FUN_ov126_02136c44
-.public FUN_ov132_02148bac
+.public _ZN9CUtilGame15startMatchClockEv
 .public _ZN11AudioPlayer12FUN_0202c3c8Eiil
 .public _ZN11AudioPlayer12FUN_0202c3b4Eil
 .public FUN_ov132_0214a98c
@@ -429,7 +429,7 @@
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN18CBgMenuRadioButton5resetEv
 .public _ZN8Graphics12ResetBGPulseE12EngineSelect
-.public FUN_ov132_02147e9c
+.public _ZN9CUtilGame17resetMatchRecordsEv
 .public FUN_ov16_020fe47c
 .public FUN_ov132_02148d74
 .public FUN_ov132_02148b24
@@ -489,7 +489,7 @@
 .public FUN_ov132_02143da8
 .public FUN_ov126_02138654
 .public FUN_ov132_02143d10
-.public FUN_02044e40
+.public _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 .public FUN_ov132_02145280
 .public FUN_ov126_02130a98
 .public FUN_ov126_02131048
@@ -616,9 +616,9 @@
 .public _Z16ClearCanvasTilesP7SCanvas
 .public FUN_ov132_02143c08
 .public FUN_020467c0
-.public FUN_ov126_021391b8
+.public _ZN9CUtilGame20initMultiPlayerTeamsEv
 .public _Z18GetTeamPlayerCounti
-.public FUN_ov126_021390d0
+.public _ZN9CUtilGame17setTeamCpuControlEii
 .public FUN_ov16_020f0920
 .public FUN_020467ac
 .public unk_020A0670

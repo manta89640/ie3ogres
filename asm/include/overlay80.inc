@@ -5,7 +5,7 @@
 .public FUN_0206dcd4
 .public FUN_0206ed40
 .public FUN_ov16_020efa04
-.public FUN_ov126_02139144
+.public _ZN9CUtilGame18setTeamUserControlEii
 .public FUN_ov1_020db2f0
 .public _Znwm
 .public FUN_02073674

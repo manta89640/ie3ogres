@@ -141,7 +141,7 @@ _0211A088:
 	ldrb r0, [r5, #0x88]
 	cmp r0, #0
 	bne _0211A148
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	bne _0211A100
 	ldr r0, _0211A3E8 ; =gLogicThink
@@ -667,7 +667,7 @@ _0211A834:
 	bl FUN_ov41_0211af50
 	cmp r0, #0
 	bne _0211A884
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _0211A874
 	mov r0, r6
@@ -806,7 +806,7 @@ FUN_ov41_0211aa00: ; 0x0211AA00
 _0211AA20:
 	mov r1, #9
 	bl FUN_ov41_0211ae58
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _0211AAAC
 	ldrb r0, [r10, #0xe08]
@@ -3435,7 +3435,7 @@ _0211CDE8:
 	bl FUN_0204da5c
 	ldr r0, _0211CE64 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_01ffa12c
+	bl _ZN9CUtilGame14initMatchStateEv
 _0211CE10:
 	add sp, sp, #0x60
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -4298,7 +4298,7 @@ _0211D9C8:
 	ldreqb r0, [r7, #0x81]
 	cmpeq r0, #1
 	bne _0211DA04
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	bne _0211DA04
 	ldr r0, [r8]
@@ -5359,7 +5359,7 @@ _0211E874:
 	bl FUN_ov41_0211af50
 	cmp r0, #0
 	bne _0211E908
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	moveq r6, r9
 _0211E908:
@@ -5968,7 +5968,7 @@ _0211F1B4:
 	mvn r10, #0
 	cmp r0, #0
 	moveq r10, #3
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _0211F1F4
 	mov r0, r9
@@ -8365,7 +8365,7 @@ FUN_ov41_02121350: ; 0x02121350
 	movs r5, r0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _02121388
 	mov r0, r4
@@ -8492,7 +8492,7 @@ FUN_ov41_021214f0: ; 0x021214F0
 	cmn r0, #1
 	movne r0, #0
 	ldmnefd sp!, {r3, r4, r5, pc}
-	bl FUN_ov16_020f067c
+	bl _Z16IsWirelessBattlev
 	cmp r0, #0
 	beq _0212153C
 	mov r0, r5

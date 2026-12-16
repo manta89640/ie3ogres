@@ -139,7 +139,7 @@
 .public FUN_ov1_020dc3f0
 .public FUN_ov1_020dd834
 .public FUN_ov1_020df1dc
-.public FUN_ov132_02148ba4
+.public _ZN9CUtilGame17setMatchHudActiveEi
 .public FUN_ov1_020dc2f0
 .public _ZN14CScreenManager16getNextSceneMainEv
 .public FUN_ov1_020df110

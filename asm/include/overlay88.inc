@@ -32,10 +32,10 @@
 .public _ZN10C3DSprFile7releaseEi
 .public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f0a30
-.public FUN_02070530
-.public FUN_0204d7fc
-.public FUN_0204baf0
-.public FUN_0204bb48
+.public _ZN11CLogicThink13loadTeamUnitsEiti
+.public _ZN11CLogicThink17initTeamFormationEiii
+.public _ZN11CLogicThink20setupMiniTeamMembersEii
+.public _ZN11CLogicThink22setupMiniTeamPositionsEii
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
@@ -89,7 +89,7 @@
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public FUN_020728c4
+.public _ZN11CLogicThink15getMatchFieldIdEv
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _Z12CreateCanvasP7SCanvasii
 .public FUN_020467c0
@@ -109,7 +109,7 @@
 .public FUN_ov16_0210e0d8
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN7Archive5CloseEP9SFileDatai
-.public FUN_ov16_020eedb8
+.public _ZN11CLogicThink21releaseMatchResourcesEv
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _Z12FreeCanvasesP7SCanvasi
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect

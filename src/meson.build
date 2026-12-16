@@ -54,6 +54,7 @@ ie3ogre_cpp += files(
     'titlescreen/CSubTitleScreenPhone.cpp',
     'menuscreen/CSubMenuScreenBackground.cpp',
     'playscreen/CMainPlayScreenInit.cpp',
+    'playscreen/CMainPlayScreenBeginGame.cpp',
     'playscreen/CSubPlayScreenShoot.cpp',
     'playscreen/CSubPlayScreenAntiShoot.cpp',
     'ov130.cpp',
