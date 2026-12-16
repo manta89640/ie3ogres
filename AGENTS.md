@@ -77,6 +77,17 @@ report stays honest.
   build: the reference for `romdiff.py`. If it goes missing, rebuild it from a clean,
   matching tree.
 
+## Editable assets
+Binary assets in `files/` are committed uncompressed and unpacked, and meson rebuilds the original
+bytes (details and how to add an asset: `docs/fork/assets.md`).
+- 2D graphics: PNGs built by `tools/ie3tools/image` (+ `compression`, `archive.py`); tables: JSON.
+- 3D models and effects (`files/data_iz/model`, `effect3d`): each PKB/PKH archive is a directory
+  with a `pack.json` manifest and one NSBMD/NSBTX/NSBCA/... file per entry; pac containers are
+  directories of numbered slots. `tools/ie3tools/pack` repacks them and LZ10-compresses with the
+  game's exact encoder choices.
+- Convert more with `tools/fork/unpack_archives.py` (verifies byte-identical repacking before it
+  removes anything).
+
 ## Tools (tools/fork/)
 - `mwcc.sh in.cpp out.o` compiles a scratch file with the exact project flags. Put
   scratch headers next to the scratch .cpp and use relative includes; absolute
