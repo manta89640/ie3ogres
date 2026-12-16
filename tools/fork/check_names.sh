@@ -15,7 +15,7 @@ else
 fi
 # Comments: at most 2 lines per comment block in changed src/include files.
 files=$(git diff --name-only "$rev" -- src include; git diff --cached --name-only -- src include)
-long=$(for f in $(echo "$files" | sort -u); do [ -f "$f" ] && awk -v f="$f" '
+long=$(for f in $(echo "$files" | sort -u); do [ -f "$f" ] && LC_ALL=C awk -v f="$f" '
   /^[ \t]*\/\// { run++; if (run == 3) print f ":" NR; next }
   { run = 0 }
   /\/\*/ && !/\*\// { start = NR; inblk = 1 }

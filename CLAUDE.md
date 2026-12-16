@@ -107,19 +107,22 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
   objects listed before it in `main.lsf`, put the new `src_<Name>.cpp.o` at that init
   file's slot (init objects have no .text, so .text order is unchanged and .init/.ctor
   order is kept).
-- Screen overlays (`overlayNNN.s` with `.data` + `.init`/`.sinit`, e.g. ov116, ov117) follow
-  one pattern: `src/ovNNN.cpp` holds the extern "C" functions plus the shared fx32 table
-  (`const UnkStruct_ov116_02124EA0 ovNNN_xxx = ...(0x840800, ...)`, whose ctor becomes the
-  `.init` function and `.ctor` entry; mwld places it like the asm `.sinit`), and the vtable
-  stays in `asm/ovNNN_data.s` listed after the cpp object in the lsf Overlay block, for now.
-  Name its entries as you identify them.
-- In screen overlays, string literals that sit after the vtable in `.data` must stay in
-  `asm/ovNNN_data.s` too (the cpp object's `.data` links before the asm one); reference them
-  as `extern const char ovNNN_xxx[]`. Declaring the screen struct as
-  `struct UnkStruct_ovNNN_Screen : public CommonSubScreen { ... }` (fields from 0x04) gives
-  correct virtual calls (`screen->fadeIn()` = `ldr [vt,#0x4c]`) without emitting a vtable.
-- Member functions are real C++ members with mangled names. Rename the asm callers;
-  don't keep `FUN_xxx` through extern "C" shims.
+- Screen overlays (`overlayNNN.s`: a few functions, a vtable, `.init`/`.sinit`, e.g. ov102,
+  ov107, ov116, ov117) are one `CommonSubScreen`/`CommonMainScreen` subclass each. Write the
+  class in a header (`CSub<Mode>Screen<Scene>`, named from the scene table that maps the
+  `SceneType` to the overlay) with an inline `virtual ~X() {}` and the overrides, and define
+  the overrides in `src/<mode>screen/<Class>.cpp` with `#include "init/arm9_init.hpp"`.
+  The first non-inline virtual is the key function, so the TU emits the vtable (with its
+  8-byte header) and D0, D1 itself, in the original order: functions, D0, D1; the header's
+  six static fx32 constants land just before the vtable in `.data`, and string literals
+  just after it. No `asm/ovNNN_data.s` is needed; the zeros after the last string are overlay
+  alignment that mwld adds. Factories that `new` the screen reference
+  `_ZTV<len><Class>+8` in asm.
+- A subclass of a screen that lives in another overlay (e.g. `CSubPlayScreenShoot` of
+  overlay 1's `CSubPlayScreenEncount`) declares the base class with its real members and
+  virtuals; the base's methods get mangled names in the asm that still holds them.
+- Never write a destructor by hand (`_ZdlPv` + `return p`), and never declare members as
+  extern "C" free functions: give them mangled member names and rename the asm.
 - objcmp's `bl` words differ in the addend (`feffffeb` asm vs `000000eb` C); with the same
   reloc target that is fine. The first argument is the single new object and the rest are
   originals, so when part of a TU moves to a new `*_data.s`, objcmp shows the data as
