@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Merge agent branches into origin/main from the integration worktree, verify, push,
 # and upload the ByteMatch report.  Stops on a merge conflict or a red build.
-# Usage (from anywhere): tools/fork/integrate.sh [branch ...]   default: main wt/a wt/b
+# Usage (from anywhere): tools/fork/integrate.sh [branch ...]   default: main wt/a wt/b wt/c
 set -euo pipefail
 int="$(cd "$(dirname "$0")/../.." && pwd)"
 [ "$(basename "$int")" = int ] || int="$(dirname "$int")/ie3ogres-wt/int"
 cd "$int"
-branches=("$@"); [ ${#branches[@]} -gt 0 ] || branches=(main wt/a wt/b)
+branches=("$@"); [ ${#branches[@]} -gt 0 ] || branches=(main wt/a wt/b wt/c)
 git fetch -q origin
 git checkout -q -B wt/int origin/main
 for b in "${branches[@]}"; do
