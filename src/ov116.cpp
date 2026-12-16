@@ -2,6 +2,9 @@
 #include "ov116.hpp"
 
 #include <nitro.h>
+
+#include "CLogicThink.hpp"
+#include "CUtilGame.hpp"
 // clang-format on
 
 const UnkStruct_ov116_02124EA0 ov116_02124EA0 = UnkStruct_ov116_02124EA0(0x840800, 0x4e2000, 0x0000EA3C, 0x800, 0x00009CCD, 0x2000);
@@ -10,99 +13,55 @@ const UnkStruct_ov116_02124EA0 ov116_02124EA0 = UnkStruct_ov116_02124EA0(0x84080
 extern "C" {
 #endif
 
-extern void FUN_0204f02c(void);
-extern void FUN_ov16_020efa80(void);
-extern void FUN_ov16_020f07f4(void);
-extern void FUN_ov126_021375d4(void);
-extern void FUN_ov132_02141568(void);
+// These are member functions of classes whose asm still uses the unmangled names,
+// so they are declared as free functions taking the object first.
+extern void *FUN_0204f02c(CLogicThink *logicThink, void *unit, int param2, int param3);
+extern void *FUN_ov16_020efa80(int unitIdx);
+extern BOOL FUN_ov16_020f07f4(int idx);
+extern UnkStruct_ov126_021375d4 *FUN_ov126_021375d4(CUtilGame *utilGame);
+extern int FUN_ov132_02141568(CUtilGame *utilGame, void *unitA, void *unitB);
 
-extern void *gUtilGame;
-extern void *gLogicThink;
-
-#ifdef NONMATCHING
-
-#else  // NONMATCHING
-// clang-format off
-asm void FUN_ov116_02124d00(void *ptr)
+void FUN_ov116_02124d00(UnkStruct_ov116_Screen *screen)
 {
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r4, r0
-    mov r3, #1
-    mov r5, #0
-    mov r1, r5
-    add r0, r4, #0x1c
-    mov r2, #0xa8
-    strb r3, [r4, #0x19]
-    strb r3, [r4, #0x1a]
-    bl MI_CpuFill8
-    mvn r1, #0
-    mov r0, #0x1c
-_02124D30:
-    mla r2, r5, r0, r4
-    strh r1, [r2, #0x1c]
-    add r5, r5, #1
-    strh r1, [r2, #0x70]
-    cmp r5, #3
-    blt _02124D30
-    ldr r0, =gUtilGame
-    ldr r0, [r0]
-    bl FUN_ov126_021375d4
-    movs r5, r0
-    beq _02124D88
-    ldrsb r0, [r5, #0xc]
-    bl FUN_ov16_020f07f4
-    cmp r0, #0
-    ldreqsb r0, [r5, #0xc]
-    streqh r0, [r4, #0x1c]
-    ldreqsb r0, [r5, #0xd]
-    streqh r0, [r4, #0x70]
-    ldrnesb r0, [r5, #0xd]
-    strneh r0, [r4, #0x1c]
-    ldrnesb r0, [r5, #0xc]
-    strneh r0, [r4, #0x70]
-_02124D88:
-    ldrsh r0, [r4, #0x1c]
-    mvn r5, #0
-    mov r6, r5
-    bl FUN_ov16_020efa80
-    movs r1, r0
-    beq _02124DB4
-    ldr r0, =gLogicThink
-    mov r2, #0xf
-    mov r3, #0
-    bl FUN_0204f02c
-    mov r5, r0
-_02124DB4:
-    ldrsh r0, [r4, #0x70]
-    bl FUN_ov16_020efa80
-    movs r1, r0
-    beq _02124DD8
-    ldr r0, =gLogicThink
-    mov r2, #0xf
-    mov r3, #0
-    bl FUN_0204f02c
-    mov r6, r0
-_02124DD8:
-    ldr r0, =gUtilGame
-    mov r1, r5
-    ldr r0, [r0]
-    mov r2, r6
-    bl FUN_ov132_02141568
-    cmp r0, #0
-    movne r0, #1
-    strneb r0, [r4, #0x8b]
-    ldr r0, =gUtilGame
-    mov r1, r6
-    ldr r0, [r0]
-    mov r2, r5
-    bl FUN_ov132_02141568
-    cmp r0, #0
-    movne r0, #1
-    strneb r0, [r4, #0x37]
-    ldmfd sp!, {r4, r5, r6, pc}
+    screen->unk19 = 1;
+    screen->unk1A = 1;
+    MI_CpuFill8(screen->slots, 0, sizeof(screen->slots));
+    for (int i = 0; i < 3; i++) {
+        screen->slots[0][i].unitIdx = -1;
+        screen->slots[1][i].unitIdx = -1;
+    }
+
+    UnkStruct_ov126_021375d4 *info = FUN_ov126_021375d4(gUtilGame);
+    if (info != NULL) {
+        if (FUN_ov16_020f07f4(info->unkC) == 0) {
+            screen->slots[0][0].unitIdx = info->unkC;
+            screen->slots[1][0].unitIdx = info->unkD;
+        } else {
+            screen->slots[0][0].unitIdx = info->unkD;
+            screen->slots[1][0].unitIdx = info->unkC;
+        }
+    }
+
+    void *unitA = (void *)-1;
+    void *unitB = (void *)-1;
+    void *unit;
+
+    unit = FUN_ov16_020efa80(screen->slots[0][0].unitIdx);
+    if (unit != NULL) {
+        unitA = FUN_0204f02c(&gLogicThink, unit, 15, 0);
+    }
+    unit = FUN_ov16_020efa80(screen->slots[1][0].unitIdx);
+    if (unit != NULL) {
+        unitB = FUN_0204f02c(&gLogicThink, unit, 15, 0);
+    }
+
+    if (FUN_ov132_02141568(gUtilGame, unitA, unitB) != 0) {
+        screen->slots[1][0].unk1B = 1;
+    }
+    if (FUN_ov132_02141568(gUtilGame, unitB, unitA) != 0) {
+        screen->slots[0][0].unk1B = 1;
+    }
 }
-// clang-format on
-#endif // NONMATCHING
 
 extern void _ZdlPv(void *ptr);
 

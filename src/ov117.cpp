@@ -23,7 +23,7 @@ extern UnkStruct_ov126_0213777c *FUN_ov126_0213777c(CUtilGame *utilGame);
 extern UnkStruct_ov126_0213777c *FUN_ov126_021377f8(CUtilGame *utilGame, int param1);
 extern int FUN_ov132_02141568(CUtilGame *utilGame, void *unitA, void *unitB);
 
-void FUN_ov117_02124d00(UnkStruct_ov117_Screen *screen)
+void FUN_ov117_02124d00(UnkStruct_ov116_Screen *screen)
 {
     screen->unk19 = 1;
     screen->unk1A = 1;

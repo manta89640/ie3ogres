@@ -5,3 +5,4 @@
 | 2026-12-16 | commonscreen.s, commonsubscreen.s, commonmainscreen.s | wip: all methods match, CommonSubScreen D0/D1 placement unresolved | wip/CommonScreen |
 | 2026-12-16 | cameracontroller.s (+ init/arm9_init_020874b0.s) | match (needs `#pragma opt_propagation off` on setRpgPerspective) | decompile CameraController.cpp |
 | 2026-12-16 | overlay117/overlay117.s | match, first build (vtable + trailing pad kept in asm/ov117_data.s, like ov116) | decompile ov117.cpp |
+| 2026-12-16 | src/ov116.cpp FUN_ov116_02124d00 (was NONMATCHING asm fallback) | match; screen struct shared in ov116.hpp with ov117 | match FUN_ov116_02124d00 |
