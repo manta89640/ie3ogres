@@ -16,6 +16,13 @@ upstream `faade08d`; published as https://github.com/manta89640/ie3ogres (remote
   `wip/<Name>/` with a `NOTES.md` (what matches, what doesn't, hypotheses), revert the
   tree (`git checkout -- asm ogre.jp src include`, remove new src files) and commit
   only the `wip/` folder plus a progress-log line.
+- **Proper names only (user rule).** Every symbol you write or touch gets a descriptive
+  name: functions, globals, types, struct fields, virtuals, data labels. No address-based
+  names (`FUN_xxx`, `unk_xxx`, `ovNNN_xxx`, `UnkStruct_xxx`, `vFUN_xx`, `unk_4c`). Derive
+  the name from behavior: callers and callees, strings, SDK calls, how data is used. When
+  the evidence is thin, still choose the best descriptive name and add a short comment.
+  Rename every reference: asm `.s`, `asm/include/*.inc` `.public` lists, data files,
+  headers. Renames don't change the ROM, but a missed reference breaks the link.
 - Log every attempt in `tools/fork/PROGRESS.md` (date, TU, result, commit or wip path).
 
 ## ByteMatch progress
@@ -100,16 +107,15 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
   one pattern: `src/ovNNN.cpp` holds the extern "C" functions plus the shared fx32 table
   (`const UnkStruct_ov116_02124EA0 ovNNN_xxx = ...(0x840800, ...)`, whose ctor becomes the
   `.init` function and `.ctor` entry; mwld places it like the asm `.sinit`), and the vtable
-  stays in `asm/ovNNN_data.s` listed after the cpp object in the lsf Overlay block. Its
-  entries point at unnamed ov1 methods, so emitting it from C++ would need many renames.
+  stays in `asm/ovNNN_data.s` listed after the cpp object in the lsf Overlay block, for now.
+  Name its entries as you identify them.
 - In screen overlays, string literals that sit after the vtable in `.data` must stay in
   `asm/ovNNN_data.s` too (the cpp object's `.data` links before the asm one); reference them
   as `extern const char ovNNN_xxx[]`. Declaring the screen struct as
   `struct UnkStruct_ovNNN_Screen : public CommonSubScreen { ... }` (fields from 0x04) gives
   correct virtual calls (`screen->fadeIn()` = `ldr [vt,#0x4c]`) without emitting a vtable.
-- Member functions whose asm callers still use the unmangled `FUN_xxx` name can be declared
-  as extern "C" free functions taking the object pointer first: codegen is identical and
-  no asm renames are needed.
+- Member functions are real C++ members with mangled names. Rename the asm callers;
+  don't keep `FUN_xxx` through extern "C" shims.
 - objcmp's `bl` words differ in the addend (`feffffeb` asm vs `000000eb` C); with the same
   reloc target that is fine. The first argument is the single new object and the rest are
   originals, so when part of a TU moves to a new `*_data.s`, objcmp shows the data as
