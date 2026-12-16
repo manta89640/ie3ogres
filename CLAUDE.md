@@ -74,7 +74,8 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
 5. Fast loop: `ninja -C build main.nef.p/src_<Name>.cpp.o` then
    `.venv/bin/python tools/fork/objcmp.py src_<Name>.cpp.o asm_<x>.s.o`
    (asm objects stay in `build/` from the last full build even after removal from meson).
-6. Final check: `make`, then `romdiff.py` if anything fails.
+6. Final check: `make`, then `romdiff.py` if anything fails, then `tools/fork/check_names.sh`
+   (names and comment length). All must pass before committing.
 
 ## mwcc facts learned so far
 - Functions are emitted in **source order**, one section per function.
