@@ -14,7 +14,7 @@
 .public unk_020906E8
 .public _ZdlPv
 .public MI_CpuFill8
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _Z18FindActiveUnitByNoti
 .public FUN_0206dcd4
 .public FUN_0206de90

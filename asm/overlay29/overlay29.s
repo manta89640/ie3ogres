@@ -2074,7 +2074,7 @@ _0211BC74:
 	ldrh r1, [r1, #0xd8]
 	ldr r0, _0211C7A0 ; =gLogicThink
 	add r2, sp, #0x4c
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	ldrb r0, [r9, #0x201]
 	cmp r0, #1
 	bne _0211BD18

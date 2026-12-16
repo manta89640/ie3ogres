@@ -2976,7 +2976,7 @@ FUN_ov60_0211c850: ; 0x0211C850
 	mov r1, r1, lsl #0x10
 	add r2, sp, #0xc
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #1
 	addne sp, sp, #0x74
 	ldmnefd sp!, {r4, r5, r6, r7, pc}

@@ -794,7 +794,7 @@ FUN_ov64_0211a93c: ; 0x0211A93C
 	ldrh r1, [r10, #0x58]
 	mov r0, r5
 	add r2, sp, #0x1c
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0x84
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}

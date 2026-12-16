@@ -1114,7 +1114,7 @@ FUN_ov92_02125c2c: ; 0x02125C2C
 	add r8, sp, #0xa8
 	ldr r0, _02126054 ; =gLogicThink
 	mov r2, r8
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	add r3, sp, #0x10
 	mov r2, #0xe
 _02125C6C:
@@ -1248,7 +1248,7 @@ _02125E40:
 	add r7, sp, #0xa8
 	ldr r0, _02126054 ; =gLogicThink
 	mov r2, r7
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	add r3, sp, #0x10
 	mov r2, #0xe
 _02125E6C:
@@ -1737,7 +1737,7 @@ FUN_ov92_021264d0: ; 0x021264D0
 	add r5, sp, #0x98
 	ldr r0, _02126768 ; =gLogicThink
 	mov r2, r5
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	add r3, sp, #0
 	mov r2, #0xe
 _02126508:
@@ -1821,7 +1821,7 @@ _0212661C:
 	add r4, sp, #0x98
 	ldr r0, _02126768 ; =gLogicThink
 	mov r2, r4
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	add r3, sp, #0
 	mov r2, #0xe
 _02126648:

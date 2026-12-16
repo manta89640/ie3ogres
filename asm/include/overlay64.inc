@@ -60,7 +60,7 @@
 .public _ZN12C3DPlaneCtrl6createEib
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm

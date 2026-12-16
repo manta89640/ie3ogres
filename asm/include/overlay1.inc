@@ -62,7 +62,7 @@
 .public _ZTV23CSubPlayScreenAntiShoot
 .public _ZTV21CSubPlayScreenTactics
 .public ov124_021269B0
-.public ov125_02126360
+.public _ZTV25CSubPlayScreenPremiumItem
 .public ov56_02121330
 .public ov59_0211EF40
 .public ov85_0211CF74

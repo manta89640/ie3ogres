@@ -135,7 +135,7 @@
 .public unk_0209160C
 .public unk_0208C50C
 .public FUN_0206c300
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_0205107c
 .public FUN_0206def8
 .public gLogicThink

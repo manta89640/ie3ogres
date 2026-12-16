@@ -957,7 +957,7 @@ FUN_02055004: ; 0x02055004
 	mov r1, r4, lsl #0x10
 	add r2, sp, #0xc
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0x74
 	subeq r0, r5, #0x1000
@@ -1064,7 +1064,7 @@ FUN_020551a0: ; 0x020551A0
 	mov r1, r5, lsl #0x10
 	add r2, sp, #0
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0x68
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}

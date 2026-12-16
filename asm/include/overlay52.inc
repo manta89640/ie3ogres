@@ -129,7 +129,7 @@
 .public FUN_0206c62c
 .public FUN_0206c788
 .public FUN_0206c300
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_0206dcd4
 .public FUN_0206ed40
 .public FUN_0206cd70

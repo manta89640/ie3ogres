@@ -25,7 +25,7 @@
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public _ZN7Archive19ReadNewUncompressExEPKcP9SFileDatalmi
 .public _ZN7Archive20GetBodyOffsetAndSizeEPvP4UnitiiPlPm

@@ -738,7 +738,7 @@ FUN_02056b24: ; 0x02056B24
 	add r2, sp, #8
 	mov r6, r3
 	mov r8, #0
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0x70
 	moveq r0, r8
@@ -998,7 +998,7 @@ FUN_02056ed4: ; 0x02056ED4
 	mov r2, r7
 	mov r1, r1, lsr #0x10
 	mov r8, r3
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0x168
 	moveq r0, #0

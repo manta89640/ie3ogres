@@ -6828,7 +6828,7 @@ _0211FC10:
 	ldr r0, _0211FEF8 ; =gLogicThink
 	mov r1, r6
 	mov r2, r9
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	beq _0211FD94
 	mov r0, r9

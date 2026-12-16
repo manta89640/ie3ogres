@@ -76,7 +76,7 @@
 .public FUN_0206c300
 .public _ZN8CUnitMan12findUnitByNoEt
 .public MIi_CpuCopyFast
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_0206dcd4
 .public FUN_0206ecc4
 .public FUN_0206dd58

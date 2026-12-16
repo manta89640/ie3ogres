@@ -1476,7 +1476,7 @@ _0213C050:
 	ldrb r1, [r4, #0x26]
 	strb r1, [r3, #4]
 	ldrh r1, [r4, #0x24]
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	add r6, r6, #1
 _0213C0D0:
 	add r7, r7, #1
@@ -15496,7 +15496,7 @@ FUN_ov131_0214835c: ; 0x0214835C
 	ldr r0, _021483F0 ; =gLogicThink
 	mov r1, r1, lsl #0x10
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0x80
 	moveq r0, r4
@@ -15604,7 +15604,7 @@ FUN_ov131_021484cc: ; 0x021484CC
 	ldr r0, _02148584 ; =gLogicThink
 	add r2, sp, #0x80
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0xe8
 	moveq r0, r4
@@ -18052,7 +18052,7 @@ FUN_ov131_0214a770: ; 0x0214A770
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, _0214A888 ; =gLogicThink
 	add r2, sp, #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0x78
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -18356,7 +18356,7 @@ _0214ABFC:
 	ldr r0, _0214ACF4 ; =gLogicThink
 	add r2, sp, #4
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0x6c
 	moveq r0, r4
@@ -18368,7 +18368,7 @@ _0214AC20:
 	ldr r0, _0214ACF4 ; =gLogicThink
 	add r2, sp, #4
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0x6c
 	moveq r0, #0

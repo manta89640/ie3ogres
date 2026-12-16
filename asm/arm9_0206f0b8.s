@@ -3171,7 +3171,7 @@ _02071CA8:
 	ldrh r1, [r8, #4]
 	mov r0, r9
 	mov r2, r5
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 _02071CB8:
 	mov r0, r7, lsl #0x18
 	mov r2, r0, asr #0x18

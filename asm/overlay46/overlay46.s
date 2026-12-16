@@ -5021,7 +5021,7 @@ _0211E4E4:
 	mov r1, r8
 	mov r0, r4
 	mov r2, r5
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	beq _0211E564
 	mov r0, r5

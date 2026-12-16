@@ -61,7 +61,7 @@
 .public FUN_020326e0
 .public FUN_020326b4
 .public _Z18FindActiveUnitByNoti
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _Z14GetCurrentModev
 .public FUN_02045570
 .public FUN_0204557c
@@ -5356,7 +5356,7 @@ FUN_ov16_02102478: ; 0x02102478
 	ldr r0, _02102698 ; =gLogicThink
 	add r2, sp, #0
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	b _0210254C
 _021024BC:
 	add r3, sp, #0
@@ -5602,7 +5602,7 @@ _02102838:
 	mov r1, r1, lsl #0x10
 	add r2, sp, #0xe8
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	streqb r7, [r5, #0xa]
 	beq _02102B0C
@@ -13735,7 +13735,7 @@ FUN_ov16_02109800: ; 0x02109800
 	mov r1, r1, lsl #0x10
 	mov r1, r1, lsr #0x10
 	add r2, sp, #0
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	bne _02109880
 	cmp r5, #0

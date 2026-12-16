@@ -6297,7 +6297,7 @@ _0211F634:
 	ldr r0, _0211F770 ; =gLogicThink
 	add r2, sp, #0x38
 	mov r1, r10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0xa0
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}

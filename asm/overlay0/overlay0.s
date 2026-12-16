@@ -11300,7 +11300,7 @@ _020C6918:
 	mov r0, r10
 	mov r1, r1, lsr #0x10
 	add r2, sp, #0x18
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	mov r0, #0x32
 	str r0, [sp]
 	ldr r1, [r5, #0xa4]

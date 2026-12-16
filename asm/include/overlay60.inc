@@ -133,7 +133,7 @@
 .public FUN_0206cc84
 .public FUN_0206cc94
 .public unk_020A1664
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_02056ed4
 .public FUN_02056b24
 .public FUN_020571e0

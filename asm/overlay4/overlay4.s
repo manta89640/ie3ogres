@@ -22289,7 +22289,7 @@ _020D02F0:
 	mov r1, r0
 	ldr r0, _020D09D8 ; =gLogicThink
 	add r2, sp, #0x20
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit12getRawUnitIdEv
@@ -23325,7 +23325,7 @@ _020D1240:
 	mov r1, r0
 	add r2, sp, #0x24
 	mov r0, r8
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit12getRawUnitIdEv

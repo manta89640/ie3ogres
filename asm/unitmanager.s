@@ -241,7 +241,7 @@ _0206C3E8:
 	mov r1, r7
 	mov r0, r10
 	mov r2, r4
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0xb8
 	mov r0, r4

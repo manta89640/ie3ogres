@@ -478,7 +478,7 @@
 .public unk_020A1664
 .public unk_020A17A8
 .public gActiveUnitMan
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_0206d9b0
 .public FUN_0206cc34
 .public _ZN11CLogicThink11recruitUnitEitihib

@@ -1583,7 +1583,7 @@ _020BE138: .word _ZTV19CSubPlayScreenShoot+8
 _020BE13C: .word _ZTV23CSubPlayScreenAntiShoot+8
 _020BE140: .word _ZTV21CSubPlayScreenTactics+8
 _020BE144: .word ov124_021269B0
-_020BE148: .word ov125_02126360
+_020BE148: .word _ZTV25CSubPlayScreenPremiumItem+8
 	arm_func_end FUN_ov1_020bde5c
 
 	arm_func_start FUN_ov1_020be14c

@@ -152,7 +152,7 @@
 .public FUN_020501bc
 .public FUN_02050144
 .public FUN_0206dcd4
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_02055004
 .public FUN_02055890
 .public FUN_020552cc

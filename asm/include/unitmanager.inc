@@ -6,7 +6,7 @@
 .public gAllocator
 .public gLogicThink
 .public _ZN10CAllocator10deallocateEPv
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020eeb24
 .public FUN_0204ea4c

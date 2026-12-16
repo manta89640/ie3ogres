@@ -410,7 +410,7 @@
 .public FUN_020732d0
 .public FUN_ov16_020f88dc
 .public FUN_ov16_020f8a14
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_ov131_0214abb4
 .public FUN_ov131_0214afd8
 .public FUN_ov131_0214b15c

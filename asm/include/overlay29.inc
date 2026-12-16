@@ -82,7 +82,7 @@
 .public FUN_ov16_020f5738
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_ov16_020f5868
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_ov16_021109a0
 .public FUN_ov16_02110624
 .public FUN_ov16_02110864

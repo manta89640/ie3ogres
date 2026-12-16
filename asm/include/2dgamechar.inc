@@ -27,7 +27,7 @@
 .public gAllocator
 .public FUN_ov16_02116aa8
 .public _ZN10CAllocator10deallocateEPv
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _Z18FindActiveUnitByNoti
 .public FUN_ov16_020ee064
 .public FUN_ov16_020ee478

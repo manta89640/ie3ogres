@@ -1243,7 +1243,7 @@ FUN_ov31_0211aeec: ; 0x0211AEEC
 	ldrh r1, [r0, #0xc8]
 	ldr r0, _0211B614 ; =gLogicThink
 	add r2, sp, #0x7c
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	add r0, sp, #0x5c
 	beq _0211B048
@@ -1317,7 +1317,7 @@ _0211B0EC:
 	add r2, sp, #0x7c
 	add r5, sp, #0x18
 	mov r4, #8
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	add r0, sp, #0x5c
 	beq _0211B164
@@ -1690,7 +1690,7 @@ _0211B6CC:
 	ldrh r1, [r0, #0x20]
 	ldr r0, _0211BA7C ; =gLogicThink
 	add r2, sp, #0x84
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	mov r0, r11
 	beq _0211B718
@@ -1785,7 +1785,7 @@ _0211B830:
 	ldrh r1, [r0, #0x70]
 	ldr r0, _0211BA7C ; =gLogicThink
 	add r2, sp, #0x84
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	mov r0, r6
 	beq _0211B87C

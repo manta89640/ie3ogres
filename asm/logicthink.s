@@ -2661,8 +2661,8 @@ _0204BD5C: .word 0x00000FFF
 _0204BD60: .word unk_0209A130
 	arm_func_end FUN_0204bcd8
 
-	arm_func_start FUN_0204bd64
-FUN_0204bd64: ; 0x0204BD64
+	arm_func_start _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
+_ZN11CLogicThink11getUnitBaseEtP12st_unit_base: ; 0x0204BD64
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x68
 	movs r5, r2
@@ -2869,7 +2869,7 @@ _0204C068: .word 0x00000FFF
 _0204C06C: .word gAllocator
 _0204C070: .word unk_0209050C
 _0204C074: .word unk_02090528
-	arm_func_end FUN_0204bd64
+	arm_func_end _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 
 	arm_func_start FUN_0204c078
 FUN_0204c078: ; 0x0204C078
@@ -4420,7 +4420,7 @@ _0204D55C:
 	ldr r0, _0204D69C ; =gLogicThink
 	add r2, sp, #0x38
 	mov r1, r4
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	addeq sp, sp, #0xa0
 	moveq r0, r5
@@ -8343,7 +8343,7 @@ FUN_02050854: ; 0x02050854
 	add r2, sp, #0
 	mov r0, r5
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	ldrb r0, [sp, #0x4d]
 	cmp r0, #1
 	addne sp, sp, #0x68
@@ -8408,7 +8408,7 @@ FUN_02050930: ; 0x02050930
 	add r2, sp, #0
 	mov r0, r5
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	ldrb r0, [sp, #0x4d]
 	cmp r0, #1
 	addne sp, sp, #0x68
@@ -8473,7 +8473,7 @@ FUN_02050a0c: ; 0x02050A0C
 	add r2, sp, #0
 	mov r0, r6
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	ldrb r0, [sp, #0x4d]
 	mov r1, r9, lsl #0x10
 	mov r1, r1, lsr #0x10
@@ -8546,7 +8546,7 @@ FUN_02050b1c: ; 0x02050B1C
 	add r2, sp, #0
 	mov r0, r5
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	ldrb r1, [sp, #0x4d]
 	cmp r1, #1
 	bne _02050BB4

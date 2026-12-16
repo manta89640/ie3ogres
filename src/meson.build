@@ -68,6 +68,7 @@ ie3ogre_cpp += files(
     'menuscreen/CSubMenuScreenWazaBinder.cpp',
     'playscreen/CSubPlayScreenPeriodNormal.cpp',
     'playscreen/CSubPlayScreenPlayerIntro.cpp',
+    'playscreen/CSubPlayScreenPremiumItem.cpp',
     'playscreen/CSubPlayScreenAction.cpp',
     'playscreen/CSubPlayScreenActionMini.cpp',
     'playscreen/CSubPlayScreenClearMini.cpp',

@@ -37,7 +37,7 @@
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
-.public FUN_0204bd64
+.public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_ov16_020f55b4
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public gLogicThink

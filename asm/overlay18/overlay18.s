@@ -1194,7 +1194,7 @@ _0211AF70:
 	ldrh r1, [r0, #0xa4]
 	mov r0, r11
 	add r2, sp, #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	ldrh r0, [sp, #0x5e]
 	ldr r1, _0211B020 ; =0x0211BCD8
 	add r3, r10, #0xef0
@@ -1469,7 +1469,7 @@ _0211B318:
 	ldr r0, _0211B49C ; =gLogicThink
 	mov r2, r7
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bd64
+	bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 	cmp r0, #0
 	beq _0211B358
 	add r0, sp, #0x20
