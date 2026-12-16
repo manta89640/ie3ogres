@@ -1,7 +1,9 @@
 # ie3ogres fork: decomp workflow
 
 Fork of https://github.com/CacaBueno64/ie3ogres (remote `upstream`), forked at
-upstream `faade08d`; published as https://github.com/manta89640/ie3ogres (remote `origin`). Goal: keep the ROM **bytematching**
+upstream `faade08d`; published as https://github.com/manta89640/ie3ogres (remote `origin`).
+This is a true divergence: no PRs to upstream and no merging from it. All code,
+upstream's included, is ours to rename, restructure and rewrite. Goal: keep the ROM **bytematching**
 (`sha1 9380f1d7ee75e7c6ef24f1b76c88ecdc85088957`) while steadily replacing
 `asm/*.s` translation units with matching C++ in `src/`.
 
