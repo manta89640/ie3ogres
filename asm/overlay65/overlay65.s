@@ -996,7 +996,7 @@ _0211AC08:
 	bl _ZN4Unit9getUnitIdEv
 	strh r0, [r10, #0xb2]
 	mov r0, r7
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	strh r0, [r10, #0xb4]
 	mov r0, r7
 	bl FUN_0206d714
@@ -2245,7 +2245,7 @@ _0211BD04:
 	cmp r0, #9
 	bhi _0211BD68
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r0, [r0, #0x5d]
 	ldr r1, [r10, #0x80]
 	mov r0, r0, lsl #1

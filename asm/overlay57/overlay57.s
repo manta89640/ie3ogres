@@ -419,7 +419,7 @@ _0211A470:
 _0211A480:
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x4e4]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	tst r0, #0x8000
 	beq _0211A4E4
@@ -432,14 +432,14 @@ _0211A4A0:
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x4e4]
 	bne _0211A4D0
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	tst r0, #0x2000
 	beq _0211A4E4
 	mov r0, #1
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A4D0:
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	tst r0, #0x4000
 	movne r0, #1
@@ -496,13 +496,13 @@ _0211A584:
 	cmp r4, #0
 	ldr r0, [r0, #0x4e4]
 	beq _0211A5A4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, #0x8000
 _0211A59C:
 	bl FUN_0206e18c
 	b _0211A610
 _0211A5A4:
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, #0x8000
 	b _0211A60C
 _0211A5B0:
@@ -514,11 +514,11 @@ _0211A5B0:
 	cmp r4, #0
 	ldr r0, [r0, #0x4e4]
 	beq _0211A5DC
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, #0x2000
 	b _0211A59C
 _0211A5DC:
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, #0x2000
 	b _0211A60C
 _0211A5E8:
@@ -526,11 +526,11 @@ _0211A5E8:
 	cmp r4, #0
 	ldr r0, [r0, #0x4e4]
 	beq _0211A604
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, #0x4000
 	b _0211A59C
 _0211A604:
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, #0x4000
 _0211A60C:
 	bl FUN_0206e20c
@@ -885,7 +885,7 @@ _0211AA90:
 	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211AABC
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	tst r0, #1
 	addeq r7, r7, #1
@@ -919,7 +919,7 @@ _0211AB0C:
 	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211AB38
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	tst r0, #1
 	addeq r6, r6, #1
@@ -1274,7 +1274,7 @@ _0211AFFC:
 	cmp r6, #1
 	bne _0211B01C
 	mov r0, r5
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	tst r0, #1
 	movne r0, #8
@@ -7972,7 +7972,7 @@ _02120DFC:
 	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _02120E28
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	tst r0, #1
 	addeq r5, r5, #1

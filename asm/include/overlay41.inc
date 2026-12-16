@@ -133,7 +133,7 @@
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0204b754
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0206cd88
 .public _ZN8C2DGChar5resetEv
 .public FUN_020568c4
@@ -218,7 +218,7 @@
 .public gActiveUnitMan
 .public FUN_0206c664
 .public FUN_0206d4d4
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_0206e294
 .public FUN_0206c6ac
 .public _ZdlPv

@@ -57,9 +57,9 @@
 .public FUN_ov16_020f52f4
 .public FUN_0204ea4c
 .public FUN_0206cc84
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxTpEv
 .public FUN_0206ccdc
-.public FUN_0206ccec
+.public _ZN4Unit8getMaxStEv
 .public FUN_0204eb2c
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_ov16_020edfc0
@@ -114,7 +114,7 @@
 .public FUN_ov131_0213bf70
 .public FUN_ov131_0213c58c
 .public _ZN11CLogicThink11recruitUnitEitihib
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_ov16_020eea8c
 .public gGameData
 .public FUN_0204d3c0

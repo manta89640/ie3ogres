@@ -34,12 +34,12 @@
 .public gBgMenuManager
 .public FUN_0206d9b0
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0206ccdc
-.public FUN_0206ccec
+.public _ZN4Unit8getMaxStEv
 .public FUN_0206cc84
-.public FUN_0206cc94
-.public FUN_0206dcd4
+.public _ZN4Unit8getMaxTpEv
+.public _ZN4Unit11getSaveDataEv
 .public MI_CpuCopy8
 .public FUN_0206ed40
 .public _ZN4Unit10getTeamIdxEv

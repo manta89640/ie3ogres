@@ -3059,10 +3059,10 @@ _01FFB090:
 	mov r1, #8
 	bl FUN_0206d634
 	mov r0, r10
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r10, r0
 	mov r0, r8
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	mov r0, r10
 	bl FUN_0206ed40

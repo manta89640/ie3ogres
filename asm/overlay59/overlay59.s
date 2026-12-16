@@ -388,7 +388,7 @@ _0211A3D0:
 	mla r1, r8, r4, r10
 	strh r0, [r1, #0xa8]
 	mov r0, r6
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	mla r1, r8, r4, r10
 	strh r0, [r1, #0xaa]
 	mov r0, r6
@@ -396,7 +396,7 @@ _0211A3D0:
 	mla r1, r8, r4, r10
 	strh r0, [r1, #0xac]
 	mov r0, r6
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	mla r1, r8, r4, r10
 	strh r0, [r1, #0xae]
 _0211A470:

@@ -8,7 +8,7 @@
 .public unk_020A0B00
 .public FUN_02074538
 .public FUN_020744f0
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_020748c8
 .public FUN_0204e79c
 .public FUN_02050ce0
@@ -19,9 +19,9 @@
 .public _Z10IsUserTeami
 .public _Z14GetUnitTeamIdxP4Unit
 .public FUN_0206ccdc
-.public FUN_0206ccec
+.public _ZN4Unit8getMaxStEv
 .public FUN_0206cc84
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxTpEv
 .public FUN_0206cdf8
 .public FUN_0206cdbc
 .public FUN_0206cc9c

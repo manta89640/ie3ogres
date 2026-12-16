@@ -97,7 +97,7 @@
 .public STD_ConcatenateString
 .public FUN_ov16_020f066c
 .public _ZN4Unit9getUnitIdEv
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_0206ed40
 .public FUN_0206e7e4
 .public FUN_0206d434

@@ -388,16 +388,16 @@
 .public FUN_0205b438
 .public g3DGameChar
 .public _ZN4Unit8isActiveEv
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxTpEv
 .public FUN_0206ccdc
-.public FUN_0206ccec
+.public _ZN4Unit8getMaxStEv
 .public FUN_020725ac
 .public FUN_020724e8
 .public unk_02099E8E
 .public unk_020A1302
 .public FUN_0206f834
 .public FUN_02071d74
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_0206de90
 .public FUN_0206d9cc
 .public FUN_ov16_020eeb24
@@ -17580,13 +17580,13 @@ _0210CCC0:
 	bl FUN_0206cc84
 	mov r7, r0
 	mov r0, r8
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	mov r6, r0
 	mov r0, r8
 	bl FUN_0206ccdc
 	mov r5, r0
 	mov r0, r8
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	cmp r6, r7
 	cmple r0, r5
 	movgt r9, r4
@@ -17889,7 +17889,7 @@ _0210D0EC:
 	bl FUN_02071d74
 	movs r6, r0
 	beq _0210D164
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r1, [sp, #0xc]
 	bl FUN_0206de90
 	ldr r1, [sp, #0x10]
@@ -17996,7 +17996,7 @@ FUN_ov16_0210d25c: ; 0x0210D25C
 	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0210D2CC
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r5, [r0, #0x5d]
 _0210D2CC:
 	cmp r6, #0

@@ -999,7 +999,7 @@ _02125A4C:
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 _02125AB8:
 	mov r0, r8
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	cmp r0, #4
 	mvn r6, #0
 	addls pc, pc, r0, lsl #2
@@ -1115,7 +1115,7 @@ _02125C18:
 	str r7, [sp, #0x1c]
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 	mov r0, r8
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, #0x63
 	stmia sp, {r1, r10}
 	mov r1, #0xe
@@ -1170,7 +1170,7 @@ _02125C18:
 	str r4, [sp, #0xc]
 	bl FUN_ov97_0212561c
 	mov r0, r8
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	stmia sp, {r6, r10}
 	str r5, [sp, #8]
 	mov r3, r0
@@ -1221,7 +1221,7 @@ _02125C18:
 	str r4, [sp, #0xc]
 	bl FUN_ov97_0212561c
 	mov r0, r8
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	stmia sp, {r6, r10, r11}
 	mov r3, r0
 	mov r0, r9
@@ -1370,7 +1370,7 @@ FUN_ov97_02125ea4: ; 0x02125EA4
 	mov r0, r10
 	bl FUN_ov97_0212561c
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r1, _02126094 ; =0x000F423F
 	mov r2, r0
 	stmia sp, {r1, r7}

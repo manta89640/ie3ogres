@@ -6966,7 +6966,7 @@ _02130AE8:
 	bl FUN_ov126_021309c0
 	mov r5, r0
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r0, r0, r6
 	ldrb r2, [r0, #0x44]
 	mov r0, r4
@@ -13118,7 +13118,7 @@ _02136104:
 	mov r1, r4, lsl #0x18
 	mov r0, r9
 	mov r4, r1, asr #0x18
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	mul r1, r4, r0
 	ldr r10, _02136214 ; =0x66666667
 	mov r0, r1, lsr #0x1f
@@ -13126,7 +13126,7 @@ _02136104:
 	add r2, r0, r2, asr #2
 	mov r0, r9
 	mov r8, r2, lsl #0x10
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	ldr r2, _02136218 ; =0x55555556
 	sub r3, r6, #2
 	mul r0, r4, r0

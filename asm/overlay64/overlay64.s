@@ -395,11 +395,11 @@ _0211A418:
 	b _0211A438
 _0211A424:
 	mov r0, r6
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	b _0211A438
 _0211A430:
 	mov r0, r6
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 _0211A438:
 	str r0, [r4, #0x64]
 _0211A43C:
@@ -408,7 +408,7 @@ _0211A43C:
 	mov r0, r6
 	ldr r1, [r1, r2, lsl #3]
 	add r9, r8, r1
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r8, [r0, #0x5d]
 	ldr r5, _0211A624 ; =0x02099F44
 	ldr r1, [r4, #0x60]
@@ -487,11 +487,11 @@ _0211A558:
 	b _0211A578
 _0211A564:
 	mov r0, r6
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	b _0211A578
 _0211A570:
 	mov r0, r6
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 _0211A578:
 	str r0, [r4, #0x6c]
 _0211A57C:
@@ -528,7 +528,7 @@ _0211A5B0:
 	str r0, [r4, #0x68]
 	addlt r8, r8, #1
 	mov r0, r6
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	and r1, r8, #0xff
 	bl FUN_0206e9ec
 	add sp, sp, #0x10

@@ -60,7 +60,7 @@
 .public _ZN4Unit9getUnitIdEv
 .public _Z18FindActiveUnitByNoti
 .public FUN_0204b754
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0204fd68
 .public FUN_0205019c
 .public FUN_0206d454
@@ -151,7 +151,7 @@
 .public FUN_ov16_020edfb0
 .public FUN_020501bc
 .public FUN_02050144
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_02055004
 .public FUN_02055890

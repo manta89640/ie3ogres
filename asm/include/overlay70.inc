@@ -27,7 +27,7 @@
 .public _Z18FindActiveUnitByNoti
 .public FUN_0206cdf8
 .public FUN_0206cc34
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0204fca0
 .public FUN_0206d9b0
 .public FUN_0206d454

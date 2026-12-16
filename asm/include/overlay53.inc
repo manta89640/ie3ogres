@@ -53,7 +53,7 @@
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN4Unit9getUnitIdEv
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0206d8b8
 .public FUN_0206d8a8
 .public FUN_0206d714
@@ -138,7 +138,7 @@
 .public FUN_020731ec
 .public FUN_0204ca5c
 .public FUN_0206d968
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_02055004
 .public FUN_02055890

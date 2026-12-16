@@ -1178,7 +1178,7 @@ _0211AE54:
 	bl _ZN4Unit9getUnitIdEv
 	strh r0, [r10, #0xa6]
 	mov r0, r4
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	strh r0, [r10, #0xa8]
 	mov r0, r4
 	bl FUN_0206d8b8
@@ -5126,7 +5126,7 @@ FUN_ov53_0211e520: ; 0x0211E520
 	cmp r4, #0
 	ldrneh r8, [r4, #0xa8]
 	bne _0211E594
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r8, [r0, #0xe]
 	b _0211E594
 _0211E574:

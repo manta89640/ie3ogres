@@ -21,7 +21,7 @@
 .public _s32_div_f
 .public FUN_ov16_020eef40
 .public _Z7GetUniti
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public unk_020A0C3C
 .public FUN_0204eac8
 .public STD_GetStringLength

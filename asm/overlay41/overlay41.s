@@ -3557,7 +3557,7 @@ _0211CF18:
 	add r1, r1, #0x700
 	strh r0, [r1, #0xa0]
 	mov r0, r6
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	ldrb r2, [r10, #0xe08]
 	mla r1, r2, r4, r10
 	add r1, r1, #0x700
@@ -3619,7 +3619,7 @@ _0211CF18:
 	add r1, r1, #0x400
 	strh r0, [r1, #0x60]
 	mov r0, r6
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	ldrb r2, [r10, #0xe08]
 	mla r1, r2, r4, r10
 	add r1, r1, #0x400
@@ -8797,7 +8797,7 @@ _021218F0:
 	mov r1, r6
 	bl FUN_0206d4d4
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r6
 	bl FUN_0206e294
 _02121928:

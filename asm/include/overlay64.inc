@@ -37,9 +37,9 @@
 .public FUN_0206cd60
 .public FUN_0206cd20
 .public FUN_0206cd30
-.public FUN_0206ccec
-.public FUN_0206cc94
-.public FUN_0206dcd4
+.public _ZN4Unit8getMaxStEv
+.public _ZN4Unit8getMaxTpEv
+.public _ZN4Unit11getSaveDataEv
 .public FUN_ov131_021419ac
 .public FUN_ov131_02141784
 .public FUN_ov131_02141364

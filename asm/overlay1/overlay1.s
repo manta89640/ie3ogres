@@ -1582,7 +1582,7 @@ _020BE134: .word _ZTV24CSubPlayScreenActionMini+8
 _020BE138: .word _ZTV19CSubPlayScreenShoot+8
 _020BE13C: .word _ZTV23CSubPlayScreenAntiShoot+8
 _020BE140: .word _ZTV21CSubPlayScreenTactics+8
-_020BE144: .word ov124_021269B0
+_020BE144: .word _ZTV25CSubPlayScreenPremiumUnit+8
 _020BE148: .word _ZTV25CSubPlayScreenPremiumItem+8
 	arm_func_end FUN_ov1_020bde5c
 
@@ -34557,7 +34557,7 @@ FUN_ov1_020da6b0: ; 0x020DA6B0
 	movs r5, r0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	ldrsh r1, [r6, #2]
 	mov r3, #0x15
 	str r1, [sp]
@@ -34567,7 +34567,7 @@ FUN_ov1_020da6b0: ; 0x020DA6B0
 	mov r0, r7
 	bl FUN_ov1_020da4c4
 	mov r0, r5
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	ldrsh r1, [r6, #2]
 	ldr r4, _020DA7DC ; =0x020A8440
 	mov r3, #0x12
@@ -34579,7 +34579,7 @@ FUN_ov1_020da6b0: ; 0x020DA6B0
 	add r2, r2, #1
 	bl FUN_ov1_020da5c0
 	mov r0, r5
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	ldr r2, [r6, #8]
 	mov r3, #0x14
 	mov r1, r2, asr #0xb
@@ -34593,7 +34593,7 @@ FUN_ov1_020da6b0: ; 0x020DA6B0
 	add r2, r2, #3
 	bl FUN_ov1_020da4c4
 	mov r0, r5
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	ldr r2, [r6, #8]
 	mov r3, #0x11
 	mov r1, r2, asr #0xb
@@ -34607,7 +34607,7 @@ FUN_ov1_020da6b0: ; 0x020DA6B0
 	add r2, r2, #2
 	bl FUN_ov1_020da5c0
 	mov r0, r5
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	ldr r3, [r6, #0x10]
 	ldr r2, _020DA7E0 ; =0x020A8C40
 	mov r1, r3, asr #0xb
@@ -47412,17 +47412,17 @@ _020E59AC:
 	ldrb r1, [r9, #0x4a]
 	mov r0, r4
 	strb r1, [r7, #2]
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	strb r0, [r7, #3]
 	ldrb r1, [r4, #0x5a]
 	mov r0, r4
 	strb r1, [r7, #4]
 	ldrb r1, [r4, #0x62]
 	strb r1, [r7, #5]
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	strh r0, [r7, #6]
 	mov r0, r4
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	strh r0, [r7, #8]
 	ldr r6, _020E5B74 ; =gLogicThink
 	b _020E5A2C
@@ -47486,7 +47486,7 @@ _020E5AC0:
 	cmp r0, #0
 	bne _020E5AE0
 	mov r0, r6
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r1, r4, #0x98
 	bl FUN_0206ed40
 _020E5AE0:
@@ -47735,7 +47735,7 @@ _020E5E38:
 	ldr r1, [r7, #0x84]
 	mov r0, r7
 	strh r2, [r1, #0x16]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r1, [r9, #0x38]
 	bl FUN_0206e91c
 	mov r0, r4
@@ -47944,39 +47944,39 @@ _020E6110:
 	addne r9, r9, #0x3e
 	bne _020E6298
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9]
 	bl FUN_0206e50c
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #1]
 	bl FUN_0206e574
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #2]
 	bl FUN_0206e5dc
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #3]
 	bl FUN_0206e644
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #4]
 	bl FUN_0206e6ac
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #5]
 	bl FUN_0206e714
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #6]
 	bl FUN_0206e77c
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsh r1, [r9, #0xa]
 	bl FUN_0206df6c
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsh r1, [r9, #0xc]
 	bl FUN_0206dfd4
 	ldrsh r1, [r9, #0xe]
@@ -47989,14 +47989,14 @@ _020E6110:
 	b _020E6254
 _020E61F8:
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r10
 	mov r2, r5
 	add r3, r9, r10, lsl #2
 	ldrh r3, [r3, #0x12]
 	bl FUN_0206e03c
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r10
 	mov r2, r6
 	mov r3, r10, lsl #1
@@ -48005,7 +48005,7 @@ _020E61F8:
 	ldrh r3, [r3, #0x12]
 	bl FUN_0206e03c
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r10
 	add r2, r9, r10, lsl #1
 	ldrh r2, [r2, #0x2a]
@@ -48018,7 +48018,7 @@ _020E6254:
 	b _020E6280
 _020E6264:
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r1, r9, r10, lsl #1
 	ldrh r2, [r1, #0x36]
 	mov r1, r10
@@ -49075,7 +49075,7 @@ _020E7160:
 	cmp r0, #0
 	bne _020E7184
 	mov r0, r5
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	add r0, sp, #0x134
 	bl FUN_0206ed40
@@ -49173,7 +49173,7 @@ _020E7234:
 	ldr r1, [r5, #0x84]
 	ldrh r1, [r1, #0x16]
 	strh r1, [sp, #0x86]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r2, [r0, #0x5a]
 	mov r0, r5
 	mov r1, #1
@@ -49202,39 +49202,39 @@ _020E7334:
 	bl _ZN4Unit12getRawUnitIdEv
 	strh r0, [sp, #0x18]
 	mov r0, r5
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r0, #0x4f]
 	mov r0, r5
 	strb r1, [sp, #0x10]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r0, #0x50]
 	mov r0, r5
 	strb r1, [sp, #0x11]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r0, #0x51]
 	mov r0, r5
 	strb r1, [sp, #0x12]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r0, #0x52]
 	mov r0, r5
 	strb r1, [sp, #0x13]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r0, #0x53]
 	mov r0, r5
 	strb r1, [sp, #0x14]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r0, #0x54]
 	mov r0, r5
 	strb r1, [sp, #0x15]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r0, #0x55]
 	mov r0, r5
 	strb r1, [sp, #0x16]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsh r1, [r0, #0x18]
 	mov r0, r5
 	strh r1, [sp, #0x1a]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrsh r1, [r0, #0x1a]
 	mov r0, r5
 	strh r1, [sp, #0x1c]
@@ -49249,7 +49249,7 @@ _020E7334:
 	b _020E746C
 _020E7410:
 	mov r0, r5
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r8, lsl #1
 	add r2, r1, #0
 	add r0, r0, r2, lsl #1
@@ -49257,7 +49257,7 @@ _020E7410:
 	mov r1, r1, lsl #1
 	mov r0, r5
 	strh r2, [r7, r1]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r8, lsl #1
 	add r2, r1, #1
 	add r0, r0, r2, lsl #1
@@ -49265,7 +49265,7 @@ _020E7410:
 	mov r2, r2, lsl #1
 	mov r0, r5
 	strh r1, [r7, r2]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r0, r0, r8, lsl #1
 	mov r1, r8, lsl #1
 	ldrh r0, [r0, #0x38]
@@ -49279,7 +49279,7 @@ _020E746C:
 	b _020E749C
 _020E7480:
 	mov r0, r5
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r0, r0, r7, lsl #1
 	mov r1, r7, lsl #1
 	ldrh r0, [r0, #0x10]

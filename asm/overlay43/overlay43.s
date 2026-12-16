@@ -1389,7 +1389,7 @@ _0211B150:
 	add r1, r8, #0x600
 	strh r0, [r1, #0x54]
 	mov r0, r5
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	add r1, r8, #0x600
 	strh r0, [r1, #0x56]
 	mov r1, r4, lsl #1
@@ -1527,7 +1527,7 @@ _0211B36C:
 	add r1, r9, #0xc00
 	strh r0, [r1, #0x14]
 	mov r0, r5
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	add r1, r9, #0xc00
 	strh r0, [r1, #0x16]
 	mov r1, r4, lsl #1
@@ -6290,7 +6290,7 @@ FUN_ov43_0211f5e0: ; 0x0211F5E0
 	cmp r4, #0
 	ldrneh r8, [r4, #0xa8]
 	bne _0211F654
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r8, [r0, #0xe]
 	b _0211F654
 _0211F634:

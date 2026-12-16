@@ -1001,7 +1001,8 @@ Overlay overlay123
 Overlay overlay124
 {
 	After overlay57
-	Object main.nef.p/asm_overlay124_overlay124.s.o
+	Object main.nef.p/asm_overlay124_ov124_data.s.o
+	Object main.nef.p/src_playscreen_CSubPlayScreenPremiumUnit.cpp.o
 }
 Overlay overlay125
 {

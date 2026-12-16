@@ -2193,7 +2193,7 @@ _0211BCD4:
 	bl FUN_0204b754
 	strh r0, [r9, #0x84]
 	mov r0, r4
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	strh r0, [r9, #0x86]
 	mov r1, r5, lsl #1
 	ldrh r1, [r8, r1]
@@ -8505,7 +8505,7 @@ FUN_ov44_021215dc: ; 0x021215DC
 	cmp r4, #0
 	ldrneh r8, [r4, #0xa8]
 	bne _02121650
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r8, [r0, #0xe]
 	b _02121650
 _02121630:

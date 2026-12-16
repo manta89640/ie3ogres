@@ -998,7 +998,7 @@ FUN_ov69_0211ab5c: ; 0x0211AB5C
 	mov r3, r3, lsr #0x10
 	bl _ZN12C3DPlaneCtrl8setDepthEiij
 	mov r0, r11
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r3, [r0, #0x4a]
 	ldr r9, _0211AF30 ; =0x66666667
 	mov r0, r11
@@ -1008,7 +1008,7 @@ FUN_ov69_0211ab5c: ; 0x0211AB5C
 	mov r1, r2, lsl #0x10
 	mov r1, r1, asr #0x10
 	str r1, [sp, #0x14]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r2, [r0, #0x4a]
 	mov r1, #0x100
 	add r8, r1, #0xd6
@@ -1034,7 +1034,7 @@ FUN_ov69_0211ab5c: ; 0x0211AB5C
 	mov r3, #8
 	bl FUN_ov69_0211ca4c
 	mov r0, r11
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r0, [r0, #0x4a]
 	cmp r0, #0xa
 	blo _0211ADF4
@@ -1054,7 +1054,7 @@ FUN_ov69_0211ab5c: ; 0x0211AB5C
 	bl FUN_ov69_0211ca4c
 _0211ADF4:
 	mov r0, r11
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	cmp r0, #4
 	addls pc, pc, r0, lsl #2
 	b _0211AE38

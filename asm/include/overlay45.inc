@@ -112,8 +112,8 @@
 .public FUN_0206cd40
 .public FUN_0206cd20
 .public FUN_0206cd30
-.public FUN_0206ccec
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxStEv
+.public _ZN4Unit8getMaxTpEv
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN10CAllocator10deallocateEPv
 .public gUtilLogic
@@ -129,7 +129,7 @@
 .public FUN_0204a2c4
 .public FUN_0204e000
 .public _u32_div_f
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public _ZN12C3DPlaneCtrl11setTexScaleEiiss
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv

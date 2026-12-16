@@ -1546,7 +1546,7 @@ _0211B358:
 	add r1, r9, #0x600
 	strh r0, [r1, #0x14]
 	mov r0, r7
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	add r1, r9, #0x600
 	strh r0, [r1, #0x16]
 	str r4, [r9, #0x618]
@@ -1624,7 +1624,7 @@ _0211B48C:
 	add r1, r7, #0xb00
 	strh r0, [r1, #0x94]
 	mov r0, r4
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	add r1, r7, #0xb00
 	strh r0, [r1, #0x96]
 	mov r0, r4

@@ -1725,7 +1725,7 @@ _021264BC:
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 _0212652C:
 	mov r0, r4
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	cmp r0, #4
 	mvn r8, #0
 	addls pc, pc, r0, lsl #2
@@ -1783,13 +1783,13 @@ _021265EC:
 	bl FUN_0206ccdc
 	mov r9, r0
 	mov r0, r4
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	mov r11, r0
 	mov r0, r4
 	bl FUN_0206cc84
 	str r0, [sp, #0x24]
 	mov r0, r4
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	str r0, [sp, #0x20]
 	ldr r2, [r5, #0x1dc]
 	cmp r2, #0
@@ -1887,7 +1887,7 @@ _0212677C:
 	mov r6, #0xe
 	beq _021267B8
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r3, [r0, #0x4a]
 	mov r0, #0x63
 	mov r1, #0x19
@@ -2119,7 +2119,7 @@ _02126AB0:
 	mov r2, r6
 	bl MI_CpuCopy8
 	ldr r0, [r5, #0x78]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	ldr r0, [r5, #0x7c]
 	bl FUN_0206ed40
@@ -2393,7 +2393,7 @@ _02126D74:
 	mov r0, r5
 	bl FUN_ov94_02125f70
 	mov r0, r8
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r2, _02126F64 ; =0x000F423F
 	mov r3, r0
 	mov r1, #4

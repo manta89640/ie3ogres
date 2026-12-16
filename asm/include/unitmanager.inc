@@ -15,7 +15,7 @@
 .public gGameData
 .public MIi_CpuCopyFast
 .public FUN_02073d24
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0204fb6c
 .public FUN_0204a2c4
 .public FUN_0207217c

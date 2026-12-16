@@ -16045,7 +16045,7 @@ _020CAAA4:
 	bl FUN_0206ccdc
 	mov r8, r0
 	mov r0, r6
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	str r8, [sp]
 	str r0, [sp, #4]
 	mov r0, r7
@@ -16057,7 +16057,7 @@ _020CAAA4:
 	bl FUN_0206cc84
 	mov r8, r0
 	mov r0, r6
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	str r8, [sp]
 	str r0, [sp, #4]
 	mov r0, r7

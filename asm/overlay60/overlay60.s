@@ -504,7 +504,7 @@ _0211A564:
 	bl FUN_0204b754
 	strh r0, [r8, #0xa8]
 	mov r0, r4
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	strh r0, [r8, #0xaa]
 	mov r0, r4
 	bl FUN_0206d8b8
@@ -2830,7 +2830,7 @@ FUN_ov60_0211c54c: ; 0x0211C54C
 	bl _Z18FindActiveUnitByNoti
 	movs r5, r0
 	beq _0211C698
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r2, _0211C80C ; =0x020A1664
 	mov r1, #0x6c
 	mla r1, r9, r1, r2
@@ -2844,7 +2844,7 @@ FUN_ov60_0211c54c: ; 0x0211C54C
 	str r8, [sp, #4]
 	bl FUN_0204e79c
 	mov r0, r5
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r0, [r0, #0x4a]
 	str r0, [sp, #0xc]
 _0211C698:
@@ -2900,7 +2900,7 @@ _0211C698:
 	add r1, r4, #0x3100
 	strh r0, [r1, #0x80]
 	mov r0, r5
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	add r1, r4, #0x3100
 	strh r0, [r1, #0x82]
 	mov r0, r5
@@ -2923,7 +2923,7 @@ _0211C698:
 	add r1, r4, #0x3100
 	strh r0, [r1, #0x4e]
 	mov r0, r5
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	add r1, r4, #0x3100
 	strh r0, [r1, #0x50]
 	mov r0, r5
@@ -2931,7 +2931,7 @@ _0211C698:
 	add r1, r4, #0x3100
 	strh r0, [r1, #0x52]
 	mov r0, r5
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	add r1, r4, #0x3100
 	strh r0, [r1, #0x54]
 _0211C7F0:
@@ -3525,20 +3525,20 @@ _0211D03C:
 	bl FUN_02054398
 _0211D074:
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r1, [sp, #0x1c]
 	mov r6, #0
 	ldrh r2, [r1, #0x30]
 	mov r1, r6
 	bl FUN_0206def8
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r5, #1
 	mov r1, r5
 	mov r2, r6
 	bl FUN_0206def8
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, #2
 	mov r2, r6
 	bl FUN_0206def8

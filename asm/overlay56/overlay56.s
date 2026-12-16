@@ -1589,19 +1589,19 @@ _0211B504: ; jump table
 	b _0211B558 ; case 5
 _0211B51C:
 	mov r0, r1
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r5, [r0, #0x10]
 	mov r2, #0
 	b _0211B5A0
 _0211B530:
 	mov r0, r1
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r5, [r0, #0x12]
 	mov r2, #1
 	b _0211B5A0
 _0211B544:
 	mov r0, r1
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r5, [r0, #0x14]
 	mov r2, #2
 	b _0211B5A0
@@ -3327,7 +3327,7 @@ _0211CD40:
 	bgt _0211CDB0
 	ldrh r8, [r5, #0x30]
 	ldr r0, [r6]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
 	mov r2, r8
 	bl FUN_0206def8
@@ -4067,7 +4067,7 @@ _0211D794:
 	ldr r0, [sp, #0x20]
 	cmp r0, #0
 	beq _0211D860
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	tst r0, #2
 	movne r0, #9
@@ -4789,17 +4789,17 @@ _0211E2A0: ; jump table
 	b _0211E2E8 ; case 5
 _0211E2B8:
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r5, [r0, #0x10]
 	b _0211E2FC
 _0211E2C8:
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r5, [r0, #0x12]
 	b _0211E2FC
 _0211E2D8:
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r5, [r0, #0x14]
 	b _0211E2FC
 _0211E2E8:
@@ -5517,7 +5517,7 @@ _0211ED10:
 	cmp r0, #0
 	beq _0211ED4C
 	mov r0, r5
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r1, r7, r6, lsl #1
 	ldrh r2, [r0, #0x10]
 	add r0, r1, #0x1200
@@ -5553,7 +5553,7 @@ _0211ED90:
 	cmp r0, #0
 	beq _0211EE24
 	mov r0, r10
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r1, r0, r9, lsl #1
 	add r0, r7, r6, lsl #1
 	ldrh r1, [r1, #0x10]
@@ -5562,11 +5562,11 @@ _0211ED90:
 	strh r1, [r0, #0xc8]
 	mov r0, r10
 	bne _0211EDE8
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r1, r0, r8, lsl #1
 	b _0211EDF0
 _0211EDE8:
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r1, r0, r11, lsl #1
 _0211EDF0:
 	ldrh r1, [r1, #0x10]
@@ -6008,7 +6008,7 @@ _0211F3DC:
 	cmp r4, #0
 	beq _0211F5E8
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	tst r0, #2
 	beq _0211F5E8
@@ -6025,7 +6025,7 @@ _0211F430:
 	cmp r4, #0
 	beq _0211F470
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	tst r0, #2
 	beq _0211F470
@@ -6069,7 +6069,7 @@ _0211F4C4:
 	cmp r4, #0
 	beq _0211F514
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	tst r0, #2
 	beq _0211F514

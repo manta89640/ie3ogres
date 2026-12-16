@@ -18,7 +18,7 @@
 .public _ZN10C3DSprFile7releaseEi
 .public g3DPlaneCtrl
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_0206e18c
 .public FUN_0206e20c
 .public FUN_02056e94

@@ -197,7 +197,7 @@
 .public FUN_0206dcdc
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN8CUnitMan12findUnitByNoEt
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_0206ed40
 .public gActiveUnitMan
 .public unk_020A108A

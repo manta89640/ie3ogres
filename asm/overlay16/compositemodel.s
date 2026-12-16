@@ -44,7 +44,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _Z13GetUnitWearNoP4Uniti
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_ov16_020ee064
 .public FUN_0206d9b0
 .public _ZN7Archive25GetBodyModelOffsetAndSizeEPvP4UnitiiPlPm
@@ -1085,7 +1085,7 @@ FUN_ov16_020fbf60: ; 0x020FBF60
 	cmp r0, #0
 	bne _020FC000
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r9, [r0, #0xe]
 	mov r10, #0
 _020FC000:

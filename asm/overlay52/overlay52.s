@@ -6833,7 +6833,7 @@ _0211FC10:
 	beq _0211FD94
 	mov r0, r9
 	strh r6, [r9, #0x4e]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	str r0, [sp, #0xc]
 	mov r1, r0
 	add r0, sp, #0x18
@@ -6851,21 +6851,21 @@ _0211FC10:
 	str r0, [sp, #0x14]
 _0211FCC0:
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r6
 	bl FUN_0206dd58
 	ldrb r10, [r9, #0x4d]
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r10
 	bl FUN_0206e4a4
 	ldrh r10, [r9, #0x58]
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r10
 	bl FUN_0206de90
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r10, #1
 	mov r1, r10
 	bl FUN_0206e43c
@@ -6874,7 +6874,7 @@ _0211FCC0:
 	mov r2, r10
 	bl FUN_0206d9cc
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r10
 	bl FUN_0206e7e4
 	mov r0, r9
@@ -6901,7 +6901,7 @@ _0211FD60:
 	ldr r1, [sp, #0xc]
 	mov r0, r9
 	str r1, [r9, #0x68]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r1, sp, #0x18
 	bl FUN_0206ed40
 _0211FD94:

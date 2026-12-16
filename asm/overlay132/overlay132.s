@@ -7673,7 +7673,7 @@ _02141854:
 	str r0, [sp, #0x14]
 	cmp r0, #0
 	beq _02141A3C
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r0, [r0, #0x5a]
 	cmp r5, #0
 	beq _02141890
@@ -7692,7 +7692,7 @@ _021418A4:
 	beq _02141A3C
 _021418B4:
 	ldr r0, [sp, #0x14]
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 	b _02141A48
@@ -7829,7 +7829,7 @@ _02141A88:
 	cmp r8, r0
 	bne _02141ACC
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r1, r0, r4
 	ldrb r2, [r1, #0x44]
 	mov r0, r6
@@ -8266,7 +8266,7 @@ _0214209C:
 	movne r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	mov r0, r4
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -8274,7 +8274,7 @@ _0214209C:
 	bl FUN_0206cc84
 	mov r6, r0
 	mov r0, r4
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	mov r5, #0x64
 	mov r1, r0
 	smulbb r0, r6, r5
@@ -8704,7 +8704,7 @@ _021426D8:
 	cmp r0, #0
 	beq _02142724
 	mov r0, r10
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	mov r1, r0
 	mov r0, r10
 	bl FUN_0206cc44
@@ -8964,7 +8964,7 @@ _02142AAC:
 	bl FUN_0206ccdc
 	mov r5, r0
 	mov r0, r4
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	mov r1, #0x64
 	mov r2, #0x28
 	smulbb r1, r5, r1
@@ -13781,7 +13781,7 @@ FUN_ov132_02146950: ; 0x02146950
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r4, [r0, #0x60]
 	mov r0, r7
 	bl _Z14GetUnitTeamIdxP4Unit
@@ -13856,7 +13856,7 @@ FUN_ov132_02146a38: ; 0x02146A38
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 _02146A70:
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r4, [r0, #0x61]
 	mov r0, r7
 	bl _Z14GetUnitTeamIdxP4Unit
@@ -13920,7 +13920,7 @@ FUN_ov132_02146b48: ; 0x02146B48
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r4, [r0, #0x62]
 	mov r0, r7
 	bl _Z14GetUnitTeamIdxP4Unit
@@ -13984,7 +13984,7 @@ FUN_ov132_02146c30: ; 0x02146C30
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r4, [r0, #0x63]
 	mov r0, r7
 	bl _Z14GetUnitTeamIdxP4Unit
@@ -14070,7 +14070,7 @@ _02146D70:
 	b _02146D80
 _02146D78:
 	mov r0, r4
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 _02146D80:
 	mul r1, r0, r7
 	ldr r2, _02146DD0 ; =0x51EB851F
@@ -14082,7 +14082,7 @@ _02146D80:
 	mov r1, r0, lsl #0x10
 	mov r0, r4
 	mov r5, r1, asr #0x10
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	cmp r5, #0
 	movlt r5, #0
 	cmp r5, r0
@@ -14124,7 +14124,7 @@ _02146E2C:
 	b _02146E3C
 _02146E34:
 	mov r0, r4
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 _02146E3C:
 	mul r1, r0, r7
 	ldr r2, _02146E8C ; =0x51EB851F
@@ -14136,7 +14136,7 @@ _02146E3C:
 	mov r1, r0, lsl #0x10
 	mov r0, r4
 	mov r5, r1, asr #0x10
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	cmp r5, #0
 	movlt r5, #0
 	cmp r5, r0
@@ -14833,7 +14833,7 @@ _02147790:
 	b _02147A78
 _021477B8:
 	mov r0, r6
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r0, r0, r7, lsl #1
 	ldrh r9, [r0, #0x38]
 	cmp r9, #0
@@ -16906,7 +16906,7 @@ _02149358:
 	b _02149544
 _021493B8:
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r0, r0, r5, lsl #1
 	ldrh r6, [r0, #0x38]
 	ldr r2, [sp, #0x20]
@@ -17232,7 +17232,7 @@ _02149840:
 	b _02149964
 _02149848:
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	add r0, r0, r5, lsl #1
 	ldrh r6, [r0, #0x38]
 	ldr r2, [sp, #0x20]
@@ -19326,7 +19326,7 @@ FUN_ov132_0214b574: ; 0x0214B574
 	mov r0, r8
 	str r1, [sp, #0x14]
 	mov r4, #0
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r3, [r0, #0x63]
 	mov r0, #0xf000
 	ldr r1, _0214B814 ; =0x51EB851F
@@ -28096,7 +28096,7 @@ FUN_ov132_02153264: ; 0x02153264
 	cmp r0, #0
 	beq _02153584
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r9, [r0, #0x61]
 	mov r11, #0x64
 	mov r0, r11
@@ -28424,7 +28424,7 @@ FUN_ov132_02153744: ; 0x02153744
 	cmp r0, #0
 	beq _021539F0
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r10, [r0, #0x61]
 	mov r0, #0x64
 	bl _ZN6Random5RandBEm
@@ -28746,7 +28746,7 @@ FUN_ov132_02153c10: ; 0x02153C10
 	cmp r0, #0
 	beq _02153E68
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r10, [r0, #0x61]
 	mov r0, #0x64
 	bl _ZN6Random5RandBEm
@@ -29012,7 +29012,7 @@ FUN_ov132_0215400c: ; 0x0215400C
 	cmp r0, #0
 	beq _02154328
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r10, [r0, #0x61]
 	mov r11, #0x64
 	mov r0, r11
@@ -29319,7 +29319,7 @@ FUN_ov132_02154494: ; 0x02154494
 	cmp r0, #0
 	beq _0215479C
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r10, [r0, #0x61]
 	mov r11, #0x64
 	mov r0, r11
@@ -29634,7 +29634,7 @@ FUN_ov132_02154930: ; 0x02154930
 	cmp r0, #0
 	beq _02154C70
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r10, [r0, #0x61]
 	mov r11, #0x64
 	mov r0, r11
@@ -29948,7 +29948,7 @@ FUN_ov132_02154dd4: ; 0x02154DD4
 	cmp r0, #0
 	beq _02155024
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r8, [r0, #0x61]
 	mov r11, #0x64
 	mov r0, r11
@@ -32373,7 +32373,7 @@ _02157104:
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02157134:
 	mov r0, r9
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r4, [r0, #0x61]
 	mov r0, #0x64
 	bl _ZN6Random5RandBEm

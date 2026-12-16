@@ -5026,18 +5026,18 @@ _0211E4E4:
 	beq _0211E564
 	mov r0, r5
 	strh r8, [r5, #0x4e]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	bl FUN_0206ecc4
 	mov r0, r5
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r8
 	bl FUN_0206dd58
 	mov r0, r5
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r1, [r5, #0x4d]
 	bl FUN_0206e4a4
 	mov r0, r5
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrh r1, [r5, #0x58]
 	bl FUN_0206de90
 	mov r0, r5

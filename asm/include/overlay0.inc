@@ -479,9 +479,9 @@
 .public gBgMenuManager
 .public FUN_0206cc34
 .public FUN_0206ccdc
-.public FUN_0206ccec
+.public _ZN4Unit8getMaxStEv
 .public FUN_0206cc84
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxTpEv
 .public FUN_0204df64
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN11CLogicThink15getWirelessSeedEv

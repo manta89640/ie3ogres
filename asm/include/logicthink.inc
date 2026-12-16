@@ -67,7 +67,7 @@
 .public FUN_020731ec
 .public FUN_0206d968
 .public FUN_ov16_020edfb0
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public _ZN8CUnitMan15removeCompanionEs
 .public FUN_02055004
 .public FUN_02055890
@@ -133,9 +133,9 @@
 .public FUN_ov16_020ee468
 .public _ZN4Unit12isGoalkeeperEv
 .public FUN_0206ccdc
-.public FUN_0206ccec
+.public _ZN4Unit8getMaxStEv
 .public FUN_0206cc9c
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxTpEv
 .public FUN_0206cc44
 .public unk_020A0B00
 .public FUN_020747b8

@@ -983,7 +983,7 @@ FUN_02055004: ; 0x02055004
 	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _020550BC
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r7, lsl #0x10
 	mov r1, r1, lsr #0x10
 	bl FUN_0206de90

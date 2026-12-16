@@ -510,7 +510,7 @@ _0211A614:
 	mov r5, r0
 	mov r0, r6
 	mov r10, r1
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldrb r0, [r0, #0x4a]
 	bl _dfltu
 	mov r2, r5
@@ -575,7 +575,7 @@ _0211A70C:
 	mov r5, r0
 	mov r10, r1
 	mov r0, r6
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	bl _dflt
 	mov r2, r5
 	mov r3, r10
@@ -639,7 +639,7 @@ _0211A800:
 	mov r5, r0
 	mov r10, r1
 	mov r0, r6
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	bl _dflt
 	mov r2, r5
 	mov r3, r10

@@ -1769,14 +1769,14 @@ FUN_ov20_0211b710: ; 0x0211B710
 	bl FUN_0206cc84
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	cmp r4, r0
 	bne _0211B7C4
 	mov r0, r5
 	bl FUN_0206ccdc
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	cmp r4, r0
 	beq _0211B7D8
 _0211B7C4:
@@ -4586,7 +4586,7 @@ _0211DF50:
 	bl _Z18FindActiveUnitByNoti
 	movs r9, r0
 	beq _0211DFE8
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	cmp r0, #1
 	ldreqh r2, [r7, #0x32]
 	ldr r0, _0211E014 ; =gLogicThink

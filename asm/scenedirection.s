@@ -11386,7 +11386,7 @@ _02039E48:
 	bl FUN_0206cc84
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	mov r2, #0x64
 	mov r1, r0
 	smulbb r0, r4, r2
@@ -11583,7 +11583,7 @@ _0203A0EC:
 	bl FUN_0206cc84
 	mov r6, r0
 	mov r0, r8
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	mov r7, r0
 _0203A110:
 	add r0, r5, #0x1000

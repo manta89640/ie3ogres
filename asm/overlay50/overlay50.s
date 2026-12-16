@@ -4495,7 +4495,7 @@ _0211DE28:
 	bl _Z18FindActiveUnitByNoti
 	movs r9, r0
 	beq _0211DEB4
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	cmp r0, #1
 	ldreqh r2, [r7, #0x32]
 	ldr r0, _0211DEEC ; =gLogicThink

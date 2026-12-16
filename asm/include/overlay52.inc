@@ -130,7 +130,7 @@
 .public FUN_0206c788
 .public FUN_0206c300
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_0206ed40
 .public FUN_0206cd70
 .public FUN_0206dd58

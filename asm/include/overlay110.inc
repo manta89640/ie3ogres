@@ -22,7 +22,7 @@
 .public gFont12Manager
 .public _Z18FindActiveUnitByNoti
 .public MI_CpuCopy8
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_0206ed40
 .public FUN_ov16_020ee1e4
 .public FUN_ov16_020eea8c

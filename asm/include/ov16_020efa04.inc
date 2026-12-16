@@ -20,7 +20,7 @@
 .public gGameData
 .public MI_CpuCopy8
 .public FUN_0206dcdc
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_0206ed40
 .public _fflt
 .public _fadd

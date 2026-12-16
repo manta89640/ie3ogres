@@ -152,10 +152,10 @@ _0211A064:
 	cmp r0, #0
 	bne _0211A0E0
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r10, r0
 	mov r0, r6
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	mov r0, r10
 	bl FUN_0206ed40
@@ -292,10 +292,10 @@ _0211A244:
 	cmp r0, #0
 	bne _0211A2BC
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r7, r0
 	mov r0, r8
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	mov r0, r7
 	bl FUN_0206ed40
@@ -1034,7 +1034,7 @@ _0211ACD0:
 	mul r6, r7, r0
 	add r1, r4, r7, lsl #2
 	ldr r0, [r1, #0x150]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r2, [r4, #0x160]
 	mov r1, r0
 	add r0, r2, r6
@@ -1057,7 +1057,7 @@ _0211ACD0:
 	mov r6, r0
 _0211AD40:
 	mov r0, r8
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, #0x30
 	mla r3, r7, r1, r4
 	add r1, sp, #0x10
@@ -2993,7 +2993,7 @@ _0211C810:
 	bl FUN_0206ccdc
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	str r4, [sp]
 	str r0, [sp, #4]
 	ldr r11, _0211C9AC ; =0x020A6C40
@@ -3007,7 +3007,7 @@ _0211C810:
 	bl FUN_0206cc84
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	str r4, [sp]
 	stmib sp, {r0, r11}
 	mov r0, r10
@@ -7619,14 +7619,14 @@ _02120924:
 	cmp r9, r0
 	mov r0, r5
 	bls _0212095C
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r1, [r0]
 	mov r0, #0x64
 	sub r1, r1, r9
 	mul r0, r1, r0
 	b _02120970
 _0212095C:
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r1, [r0]
 	ldr r0, [r6, #4]
 	sub r1, r1, r0
@@ -8254,7 +8254,7 @@ _02121218:
 	bl MI_CpuCopy8
 	add r0, r10, r6, lsl #2
 	ldr r0, [r0, #0x378]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r2, [r10, #0x3b8]
 	mov r1, r0
 	mla r0, r6, r7, r2
@@ -8308,7 +8308,7 @@ _02121308:
 	add r7, r0, r7, asr #5
 _02121340:
 	mov r0, r4
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, #0x30
 	mla r1, r6, r1, r10
 	add r2, sp, #0x16

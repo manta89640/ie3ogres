@@ -49,12 +49,12 @@
 .public DC_FlushRange
 .public _dflt
 .public pow
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public _dfltu
 .public _ddiv
 .public _dfix
-.public FUN_0206ccec
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxStEv
+.public _ZN4Unit8getMaxTpEv
 .public FUN_0206cd70
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN10C3DSprFile10loadToVramEihi

@@ -4143,11 +4143,11 @@ _0211D730:
 	ldrsb r3, [r5, #0xd]
 	b _0211D670
 _0211D784:
-	bl FUN_0206ccec
+	bl _ZN4Unit8getMaxStEv
 	add r1, r9, r8, lsl #2
 	str r0, [r1, #0x50]
 	mov r0, r6
-	bl FUN_0206cc94
+	bl _ZN4Unit8getMaxTpEv
 	add r1, r9, r7, lsl #2
 	str r0, [r1, #0x50]
 	str r4, [sp]
@@ -5613,14 +5613,14 @@ _0211EBE8:
 	cmp r7, r0
 	mov r0, r8
 	bls _0211EC20
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r1, [r0]
 	mov r0, #0x64
 	sub r1, r1, r7
 	mul r0, r1, r0
 	b _0211EC34
 _0211EC20:
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r1, [r0]
 	ldr r0, [r9, #4]
 	sub r1, r1, r0
@@ -6207,7 +6207,7 @@ _0211F408:
 	add r0, r5, r4, lsl #2
 	mul r9, r4, r9
 	ldr r0, [r0, #0x328]
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r2, [r5, #0x368]
 	mov r1, r0
 	add r0, r2, r9
@@ -6223,7 +6223,7 @@ _0211F408:
 	bl FUN_ov45_0211fbb4
 	mov r9, r0
 	mov r0, r7
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	ldr r1, [r0]
 	mov r0, #0x30
 	mla r2, r4, r0, r5

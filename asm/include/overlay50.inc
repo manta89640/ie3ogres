@@ -116,7 +116,7 @@
 .public FUN_ov131_0213b778
 .public FUN_ov131_0213c4a0
 .public _ZN11CLogicThink11recruitUnitEitihib
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_ov16_020eea8c
 .public gGameData
 .public FUN_0204d3c0

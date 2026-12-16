@@ -297,7 +297,7 @@
 .public FUN_020724e8
 .public _Z18GetOpponentTeamIdxv
 .public FUN_0206cc84
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxTpEv
 .public unk_0208C374
 .public unk_0208FEA4
 .public FUN_ov132_021455b8

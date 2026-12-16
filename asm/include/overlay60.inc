@@ -45,7 +45,7 @@
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public FUN_0204b754
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0206d8b8
 .public FUN_0206d8a8
 .public FUN_0206d714
@@ -124,14 +124,14 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 .public _ZN11CLogicThink11recruitUnitEitihib
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_0206ed40
 .public FUN_0204e79c
 .public _ZN8CUnitMan12findUnitByNoEt
 .public FUN_0206ccdc
-.public FUN_0206ccec
+.public _ZN4Unit8getMaxStEv
 .public FUN_0206cc84
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxTpEv
 .public unk_020A1664
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_02056ed4

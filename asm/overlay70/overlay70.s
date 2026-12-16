@@ -1066,7 +1066,7 @@ _0211AE04:
 	mla r1, r2, r9, r8
 	strb r0, [r1, #0x1be]
 	mov r0, r4
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	ldrb r3, [r8, #0xec]
 	add r1, r8, r6, lsl #1
 	mla r2, r3, r9, r8

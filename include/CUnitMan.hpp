@@ -123,6 +123,9 @@ typedef struct Unit {
     void setTeamIdx(int teamIdx);
     BOOL isGoalkeeper(void);
     void addStatusFlags(u16 flags);
+    st_unit_save *getSaveData(void);
+    s16 getMaxSt(void);
+    s16 getMaxTp(void);
 } Unit;
 
 class CUnitMan
@@ -172,4 +175,5 @@ Unit *FindActiveUnitByNo(u16 unitNo, BOOL unused);
 Unit *FindFieldUnitByRole(int teamIdx, int role, int arg2);
 int GetUnitWearNo(Unit *unit, int defaultWearNo);
 int GetTeamUnitWearType(st_team_info *teamInfo, Unit *unit);
+int GetUnitPositionType(Unit *unit);
 void ApplyUnitFaceSkinPalette(Unit *unit, void *plttData, void *palSkinFace);

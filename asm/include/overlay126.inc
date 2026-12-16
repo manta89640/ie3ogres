@@ -177,7 +177,7 @@
 .public FUN_0204aba4
 .public gWirelessUtil
 .public FUN_ov132_02143058
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_ov132_02142df8
 .public FUN_0206cc84
 .public FUN_0204b114
@@ -253,8 +253,8 @@
 .public FUN_0204c4cc
 .public FUN_0204dea4
 .public FUN_0206cd70
-.public FUN_0206cc94
-.public FUN_0206ccec
+.public _ZN4Unit8getMaxTpEv
+.public _ZN4Unit8getMaxStEv
 .public FUN_0206ccdc
 .public unk_020A0648
 .public memcmp

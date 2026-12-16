@@ -368,7 +368,7 @@ _0211A330:
 	add r1, r1, r9
 	strh r0, [r1, #0x48]
 	mov r0, r4
-	bl FUN_0204fb60
+	bl _Z19GetUnitPositionTypeP4Unit
 	ldr r1, [r10, #0x2c]
 	add r1, r1, r9
 	strh r0, [r1, #0x4a]

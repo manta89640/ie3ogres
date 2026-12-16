@@ -26,9 +26,9 @@
 .public MI_CpuCopy8
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0206cc84
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxTpEv
 .public FUN_0206ccdc
-.public FUN_0206ccec
+.public _ZN4Unit8getMaxStEv
 .public gSceneParams
 .public gLogicThink
 .public unk_02099E98

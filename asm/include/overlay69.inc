@@ -51,8 +51,8 @@
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
-.public FUN_0206dcd4
-.public FUN_0204fb60
+.public _ZN4Unit11getSaveDataEv
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_ov16_020f5738
 .public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
 .public _ZN12C3DPlaneCtrl6setPosEiss

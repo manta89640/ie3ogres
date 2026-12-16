@@ -35,7 +35,7 @@
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0204b754
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0206d8b8
 .public FUN_0206d8a8
 .public FUN_02045de0

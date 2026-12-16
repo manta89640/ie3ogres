@@ -240,10 +240,10 @@ _020EFCE0:
 	cmp r0, #0
 	bne _020EFD20
 	mov r0, r5
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r4, r0
 	mov r0, r6
-	bl FUN_0206dcd4
+	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	mov r0, r4
 	bl FUN_0206ed40

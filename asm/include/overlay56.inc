@@ -61,7 +61,7 @@
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public MIi_CpuCopy16
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_ov16_020ee430
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData

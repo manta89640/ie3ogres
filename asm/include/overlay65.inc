@@ -46,7 +46,7 @@
 .public _Z18FindActiveUnitByNoti
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0206d714
 .public gLogicThink
 .public FUN_0204b2f4
@@ -96,7 +96,7 @@
 .public gUtilLogic
 .public FUN_ov16_020edf7c
 .public FUN_ov16_0210eb3c
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public sprintf
 .public FUN_ov16_0210fba4
 .public FUN_ov16_020edf8c

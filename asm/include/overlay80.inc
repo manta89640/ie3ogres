@@ -2,7 +2,7 @@
 .public FUN_0206dcdc
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN8CUnitMan12findUnitByNoEt
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_0206ed40
 .public FUN_ov16_020efa04
 .public _ZN9CUtilGame18setTeamUserControlEii
@@ -105,9 +105,9 @@
 .public gMainScreen1
 .public _ZN8Graphics10ScreenFillEiiiitPt
 .public FUN_0206ccdc
-.public FUN_0206ccec
+.public _ZN4Unit8getMaxStEv
 .public FUN_0206cc84
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxTpEv
 .public FUN_ov16_020edf7c
 .public FUN_ov16_020edfc0
 .public _Z13ClearCanvasesP7SCanvasi

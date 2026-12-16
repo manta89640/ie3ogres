@@ -61,7 +61,7 @@
 .public _ZTV19CSubPlayScreenShoot
 .public _ZTV23CSubPlayScreenAntiShoot
 .public _ZTV21CSubPlayScreenTactics
-.public ov124_021269B0
+.public _ZTV25CSubPlayScreenPremiumUnit
 .public _ZTV25CSubPlayScreenPremiumItem
 .public ov56_02121330
 .public ov59_0211EF40
@@ -593,8 +593,8 @@
 .public gPalSkinFaceFile
 .public sprintf
 .public _ZN8Graphics10ScreenFillEiiiitPt
-.public FUN_0206ccec
-.public FUN_0206cc94
+.public _ZN4Unit8getMaxStEv
+.public _ZN4Unit8getMaxTpEv
 .public FUN_0206d9b0
 .public _ffltu
 .public GXS_LoadBG0Scr
@@ -797,11 +797,11 @@
 .public unk_0209A550
 .public unk_0209A540
 .public FUN_02072188
-.public FUN_0204fb60
+.public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0206c300
 .public FUN_ov16_020efc70
 .public FUN_0206dcdc
-.public FUN_0206dcd4
+.public _ZN4Unit11getSaveDataEv
 .public FUN_0206ed40
 .public FUN_0206dbf0
 .public _ZN4Unit14addStatusFlagsEt
