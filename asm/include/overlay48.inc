@@ -32,7 +32,7 @@
 .public FUN_ov16_0210ee78
 .public FUN_ov16_0210e7d0
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_ov16_0210efac
 .public gSprAnimCtrl

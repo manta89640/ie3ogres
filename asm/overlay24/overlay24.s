@@ -2365,7 +2365,7 @@ _0211C13C:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r9, _0211C594 ; =gSprButtonCtrl
 	ldr r0, [r9]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211C17C
 	ldr r0, [r9]

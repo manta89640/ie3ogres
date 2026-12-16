@@ -161,10 +161,10 @@ void CMainMenuScreenEnterName::confirmEntry(void)
         unitNo = this->phonePassword.decode(recordHeader.username, gSceneParams.entry);
         
         if (CMainMenuScreenEnterName::isPasswordUnit(unitNo)) {
-            unk_020A9C40.FUN_02045b40(unitNo, 5);
+            gRpgWorld.setPendingJoinUnit(unitNo, 5);
             this->setFlashButton(1);
             gAudioPlayer.playEffect(6);
-            unk_020A9C40.FUN_020460a8(0, 1);
+            gRpgWorld.setScriptResult(0, 1);
             this->exitScreen(1);
         } else {
             this->setFlashButton(1);
@@ -197,7 +197,7 @@ void CMainMenuScreenEnterName::confirmEntry(void)
         } else {
             this->setFlashButton(1);
             gAudioPlayer.playEffect(6);
-            unk_020A9C40.FUN_020460a8(0, 1);
+            gRpgWorld.setScriptResult(0, 1);
             this->exitScreen(1);
         }
         break;
@@ -237,7 +237,7 @@ void CMainMenuScreenEnterName::cancelEntry(void)
 
     this->setFlashButton(2);
     gAudioPlayer.playEffect(AudioPlayer::SE_DENY);
-    unk_020A9C40.FUN_020460a8(0, 0);
+    gRpgWorld.setScriptResult(0, 0);
     this->exitScreen(0);
 }
 
@@ -538,7 +538,7 @@ void CMainMenuScreenEnterName::updateKeys(u16 pressed, u16 held)
         }
     } else if (this->mode == MODE_CORRECT_PASSWORD) {
         if (pressed & PAD_BUTTON_A) {
-            unk_020A9C40.FUN_020460a8(0, 1);
+            gRpgWorld.setScriptResult(0, 1);
             this->exitScreen(1);
             this->setFlashButton(3);
             this->keyActive.type = KEY_TYPE_CONFIRM;
@@ -734,7 +734,7 @@ void CMainMenuScreenEnterName::onTouchRelease(void)
         gAudioPlayer.playEffect(AudioPlayer::SE_CURSOR);
     } else if (this->keyStart.type == 11) {
         if (this->mode == MODE_CORRECT_PASSWORD) {
-            unk_020A9C40.FUN_020460a8(0, 1);
+            gRpgWorld.setScriptResult(0, 1);
             this->exitScreen(1);
             this->setFlashButton(3);
             this->keyActive.type = KEY_TYPE_CONFIRM;

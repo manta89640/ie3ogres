@@ -103,7 +103,7 @@
 .public gUtilLogic
 .public FUN_ov16_020edeb4
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public _0211E64C
 .public FUN_ov16_02110b0c
 .public FUN_ov16_02110b04
@@ -127,7 +127,7 @@
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public _ZN11CLogicThink18initMatchResourcesEv
 .public gAllocator
-.public unk_020A9C40
+.public gRpgWorld
 .public FUN_ov16_0210e10c
 .public FUN_ov16_020f5868
 .public _ZN8Graphics16FadeScreensBlackEl
@@ -143,7 +143,7 @@
 .public FUN_0205107c
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0204fca0
 .public MI_CpuCopy8
 .public FUN_0204b2f4

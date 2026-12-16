@@ -144,7 +144,7 @@ _0211A064:
 	bl FUN_0206cbf8
 	mov r1, r0
 	mov r0, r5
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	movs r4, r0
 	beq _0211A0E0
 	mov r0, r6
@@ -209,7 +209,7 @@ _0211A14C:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211A184: .word unk_02099E99
 _0211A188: .word gUnitMan
-_0211A18C: .word unk_0209A11C
+_0211A18C: .word gActiveUnitMan
 _0211A190: .word gUtilGame
 _0211A194: .word ov80_02122824
 _0211A198: .word 0x00000A88
@@ -285,7 +285,7 @@ _0211A244:
 	bl FUN_0206cbf8
 	mov r1, r0
 	ldr r0, [r6]
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	movs r8, r0
 	beq _0211A2BC
 	bl FUN_0206dcdc
@@ -313,7 +313,7 @@ _0211A2D0:
 	bl FUN_02073358
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211A2E8: .word unk_02099E99
-_0211A2EC: .word unk_0209A11C
+_0211A2EC: .word gActiveUnitMan
 _0211A2F0: .word gLogicThink
 	arm_func_end FUN_ov80_0211a1e4
 
@@ -1095,7 +1095,7 @@ _0211ADB4:
 	bl FUN_ov80_0211ade4
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211ADD4: .word unk_020A9C40
+_0211ADD4: .word gRpgWorld
 _0211ADD8: .word 0x51EB851F
 _0211ADDC: .word gLogicThink
 _0211ADE0: .word gUtilGame
@@ -3863,11 +3863,11 @@ FUN_ov80_0211d434: ; 0x0211D434
 	add r1, r1, #0x300
 	ldrh r1, [r1, #0xa4]
 	mov r2, #5
-	bl _ZN17UnkClass_020A9C4012FUN_02045b40Eii
+	bl _ZN9CRpgWorld18setPendingJoinUnitEii
 	mov r0, #1
 	strb r0, [r4, #0x3a0]
 	ldmfd sp!, {r4, pc}
-_0211D464: .word unk_020A9C40
+_0211D464: .word gRpgWorld
 	arm_func_end FUN_ov80_0211d434
 
 	arm_func_start FUN_ov80_0211d468
@@ -3928,7 +3928,7 @@ _0211D508:
 	bl FUN_0206c6fc
 	movs r7, r0
 	beq _0211D540
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r5, r4, lsl #4
 	add r1, r1, #0x300
 	strh r0, [r1, #0xa4]
@@ -7573,7 +7573,7 @@ _02120854:
 	cmp r5, #0
 	beq _0212098C
 	mov r0, r5
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	str r0, [sp, #0x10]
 	mov r0, r5
 	bl FUN_0206cc34

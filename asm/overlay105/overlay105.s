@@ -1717,7 +1717,7 @@ FUN_ov105_0212633c: ; 0x0212633C
 	ldr r1, [r10, #0x28]
 	mov r0, r9
 	str r2, [r1, #0x68]
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldrsh r3, [r10, #0x1e]
 	cmp r3, #4
 	bne _02126564

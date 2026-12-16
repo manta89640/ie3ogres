@@ -11,7 +11,7 @@
 .public FUN_0207273c
 .public FUN_0207039c
 .public FUN_0206c7dc
-.public unk_0209A11C
+.public gActiveUnitMan
 .public FX_Sqrt
 
 	.include "/macros/function.inc"
@@ -633,7 +633,7 @@ _020F8B30:
 	add sp, sp, #0x19c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020F8B4C: .word gLogicThink
-_020F8B50: .word unk_0209A11C
+_020F8B50: .word gActiveUnitMan
 _020F8B54: .word 0x00000FFF
 	arm_func_end FUN_ov16_020f8a14
 

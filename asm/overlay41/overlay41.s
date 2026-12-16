@@ -522,7 +522,7 @@ _0211A604:
 	orr r1, r1, r4
 	mov r1, r1, lsl #0x10
 	mov r7, r1, lsr #0x10
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #1
 	bne _0211A688
 	ldr r0, [r6]
@@ -3447,7 +3447,7 @@ _0211CE28: .word ov41_02121988
 _0211CE2C: .word ov1_020E9482
 _0211CE30: .word gAudioPlayer
 _0211CE34: .word gPlaySubMenuActive
-_0211CE38: .word unk_020A9C40
+_0211CE38: .word gRpgWorld
 _0211CE3C: .word gLogicThink
 _0211CE40: .word unk_0209BE2C
 _0211CE44: .word unk_0209BEEC
@@ -3544,7 +3544,7 @@ _0211CF18:
 	add r1, r1, #0x700
 	strh r0, [r1, #0x9c]
 	mov r0, r6
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	ldrb r3, [r10, #0xe08]
 	mov r1, r6
 	mla r2, r3, r4, r10
@@ -3606,7 +3606,7 @@ _0211CF18:
 	add r1, r1, #0x400
 	strh r0, [r1, #0x5c]
 	mov r0, r6
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	ldrb r3, [r10, #0xe08]
 	mov r1, r6
 	mla r2, r3, r4, r10
@@ -3999,7 +3999,7 @@ FUN_ov41_0211d5cc: ; 0x0211D5CC
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, pc}
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r5, #0xe30
 	bl FUN_ov16_020f5738
 	and r0, r0, #0xff
@@ -8665,7 +8665,7 @@ _02121740:
 	cmp r8, r0
 	bne _0212178C
 	mov r0, r6
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r7, lsl #1
 	ldrh r1, [r1, r5]
 	and r1, r1, r4
@@ -8673,7 +8673,7 @@ _02121740:
 	bne _0212178C
 	mov r0, r6
 	mov r1, r11
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	mov r9, #1
 	b _02121798
 _0212178C:
@@ -8687,7 +8687,7 @@ _02121798:
 	ldr r0, _021217D0 ; =0x0209A11C
 	mov r1, r10
 	ldr r0, [r0]
-	bl FUN_0206c5d8
+	bl _ZN8CUnitMan15removeCompanionEs
 _021217B0:
 	add r10, r10, #1
 _021217B4:
@@ -8698,7 +8698,7 @@ _021217C0: .word gGameData
 _021217C4: .word gWirelessUtil
 _021217C8: .word unk_020A0676
 _021217CC: .word 0x00000FFF
-_021217D0: .word unk_0209A11C
+_021217D0: .word gActiveUnitMan
 	arm_func_end FUN_ov41_021216b0
 
 	arm_func_start FUN_ov41_021217d4
@@ -8752,7 +8752,7 @@ _0212186C:
 	cmp r0, #0
 	beq _021218B4
 	mov r0, r5
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	cmp r8, r0
 	bne _021218B4
 	cmp r9, r10
@@ -8777,7 +8777,7 @@ _021218D0: .word gGameData
 _021218D4: .word gWirelessUtil
 _021218D8: .word unk_020A0676
 _021218DC: .word 0x00000FFF
-_021218E0: .word unk_0209A11C
+_021218E0: .word gActiveUnitMan
 	arm_func_end FUN_ov41_021217d4
 
 	arm_func_start FUN_ov41_021218e4
@@ -8821,7 +8821,7 @@ _02121944:
 	cmp r5, #0x10
 	blt _02121944
 	ldmfd sp!, {r3, r4, r5, pc}
-_02121964: .word unk_0209A11C
+_02121964: .word gActiveUnitMan
 	arm_func_end FUN_ov41_02121938
 
 	arm_func_start FUN_ov41_02121968

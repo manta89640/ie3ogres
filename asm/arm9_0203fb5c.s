@@ -824,7 +824,7 @@ FUN_020405ec: ; 0x020405EC
 _0204060C:
 	mov r0, r3
 	bx lr
-_02040614: .word unk_0209A7FC
+_02040614: .word gFieldBounds
 	arm_func_end FUN_020405ec
 
 	arm_func_start FUN_02040618
@@ -840,7 +840,7 @@ FUN_02040618: ; 0x02040618
 _02040638:
 	mov r0, r3
 	bx lr
-_02040640: .word unk_0209A7FC
+_02040640: .word gFieldBounds
 	arm_func_end FUN_02040618
 
 	arm_func_start FUN_02040644
@@ -871,7 +871,7 @@ _02040684:
 _02040698:
 	mov r0, r12
 	ldmfd sp!, {r4, pc}
-_020406A0: .word unk_0209A7FC
+_020406A0: .word gFieldBounds
 	arm_func_end FUN_02040644
 
 	arm_func_start FUN_020406a4
@@ -907,7 +907,7 @@ _02040708:
 	cmp r6, #0
 	movne r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02040718: .word unk_0209A7FC
+_02040718: .word gFieldBounds
 	arm_func_end FUN_020406a4
 
 	arm_func_start FUN_0204071c
@@ -1000,7 +1000,7 @@ _0204081C:
 _02040834:
 	mov r0, r4
 	ldmfd sp!, {r4, r5, r6, pc}
-_0204083C: .word unk_0209A7FC
+_0204083C: .word gFieldBounds
 	arm_func_end FUN_020407d0
 
 	arm_func_start FUN_02040840

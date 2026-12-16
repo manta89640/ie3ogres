@@ -109,7 +109,7 @@ _0211A000:
 	str r4, [r6, #0x10]
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A08C: .word gGameData
-_0211A090: .word unk_0209A11C
+_0211A090: .word gActiveUnitMan
 _0211A094: .word gUnitMan
 _0211A098: .word gSprButtonCtrl
 _0211A09C: .word gSprAnimCtrl
@@ -216,7 +216,7 @@ _0211A1FC: .word gUnitMan
 _0211A200: .word gPlayLoader
 _0211A204: .word gSprButtonCtrl
 _0211A208: .word gSprAnimCtrl
-_0211A20C: .word unk_020A9C40
+_0211A20C: .word gRpgWorld
 _0211A210: .word gGameData
 _0211A214: .word gLogicThink
 	arm_func_end FUN_ov60_0211a0a0
@@ -405,14 +405,14 @@ _0211A46C:
 	bl _Z7GetUniti
 	movs r7, r0
 	beq _0211A4B4
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_0204fca0
 	cmp r0, #0
 	beq _0211A4B4
 	mov r0, r7
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r5, lsl #1
 	strh r0, [r9, r1]
 	ldr r0, [r4]
@@ -497,7 +497,7 @@ _0211A564:
 	ldrh r1, [r0, r1]
 	mov r0, r4
 	strh r1, [r8, #0xa4]
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	strh r0, [r8, #0xa6]
 	ldr r0, _0211A79C ; =gLogicThink
 	mov r1, r4
@@ -519,7 +519,7 @@ _0211A564:
 	strb r0, [r8, #0xbb]
 	mov r0, r4
 	str r11, [r8, #0xb4]
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_0204fca0
@@ -2792,7 +2792,7 @@ FUN_ov60_0211c54c: ; 0x0211C54C
 	add r1, sp, #0x10
 	strb r3, [r0, #0x2c]
 	ldr r0, _0211C804 ; =0x020A9C40
-	bl FUN_02045b50
+	bl _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 	ldr r0, [sp, #0x10]
 	cmp r0, #0
 	moveq r0, #1
@@ -2813,7 +2813,7 @@ FUN_ov60_0211c54c: ; 0x0211C54C
 	mov r0, r6
 	mov r3, r8
 	mov r2, r2, lsr #0x10
-	bl FUN_0204c778
+	bl _ZN11CLogicThink11recruitUnitEitihib
 	ldr r1, _0211C808 ; =0x020A0640
 	sub r0, r7, #2
 	ldrsb r9, [r1, #0xac]
@@ -2870,7 +2870,7 @@ _0211C698:
 	add r0, r4, #0x33c0
 	mov r1, r1, lsl #0x10
 	mov r1, r1, lsr #0x10
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	movs r5, r0
 	beq _0211C7F0
 	add r1, r4, #0x158
@@ -2891,7 +2891,7 @@ _0211C698:
 	add r1, r4, #0x3100
 	strh r0, [r1, #0x7c]
 	mov r0, r5
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r4, #0x3100
 	strh r0, [r1, #0x7e]
 	mov r0, r7
@@ -2940,7 +2940,7 @@ _0211C7F0:
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _0211C800: .word gLogicThink
-_0211C804: .word unk_020A9C40
+_0211C804: .word gRpgWorld
 _0211C808: .word gGameData
 _0211C80C: .word unk_020A1664
 _0211C810: .word gPlayLoader
@@ -3440,7 +3440,7 @@ _0211CF2C:
 	ldr r0, [sp, #4]
 	mov r1, r10
 	add r0, r0, #0x33c0
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	ldr r5, _0211D12C ; =gUnitMan
 	mov r4, r0
 	mov r0, r5
@@ -4690,7 +4690,7 @@ _0211E134:
 	add r2, sp, #4
 	str r6, [sp, #8]
 	str r6, [sp, #4]
-	bl FUN_02045b50
+	bl _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 	ldr r2, [sp, #8]
 	ldr r1, _0211E5A8 ; =0x00000FFF
 	ldr r0, _0211E5AC ; =0x020A0DB0
@@ -5005,7 +5005,7 @@ _0211E578:
 _0211E598: .word ov60_0211F8E8
 _0211E59C: .word ov60_0211F8D8
 _0211E5A0: .word g3DPlaneCtrl
-_0211E5A4: .word unk_020A9C40
+_0211E5A4: .word gRpgWorld
 _0211E5A8: .word 0x00000FFF
 _0211E5AC: .word unk_020A0DB0
 _0211E5B0: .word gGameData
@@ -5112,7 +5112,7 @@ _0211E6E4:
 	orr r1, r1, r5
 	mov r1, r1, lsl #0x10
 	mov r7, r1, lsr #0x10
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #1
 	bne _0211E734
 	ldr r0, [r4]

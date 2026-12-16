@@ -162,14 +162,14 @@ _0211A140:
 	cmp r0, #0
 	beq _0211A18C
 	mov r0, r6
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r5
 	bl FUN_0204fca0
 	cmp r0, #0
 	beq _0211A18C
 	mov r0, r6
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r4, lsl #1
 	strh r0, [r8, r1]
 	add r4, r4, #1
@@ -195,7 +195,7 @@ _0211A1B0:
 	add r1, r7, r6, lsl #2
 	add r1, r1, #0x700
 	strh r2, [r1, #0x44]
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r7, r6, lsl #2
 	add r1, r1, #0x700
 	strh r0, [r1, #0x46]
@@ -2142,7 +2142,7 @@ _0211BC18:
 	orr r1, r1, r7
 	mov r1, r1, lsl #0x10
 	mov r6, r1, lsr #0x10
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211BC84
 	ldr r0, [r9]
@@ -2823,7 +2823,7 @@ FUN_ov69_0211c594: ; 0x0211C594
 	ldr r0, _0211C5F4 ; =0x020A9C40
 	ldr r1, _0211C5F8 ; =0x000001C3
 	mov r2, r4
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	b _0211C5E4
 _0211C5C8:
 	ldr r1, [r0, #0x798]
@@ -2838,7 +2838,7 @@ _0211C5E4:
 	mov r1, #4
 	bl _ZN11AudioPlayer10playEffectEi
 	ldmfd sp!, {r4, pc}
-_0211C5F4: .word unk_020A9C40
+_0211C5F4: .word gRpgWorld
 _0211C5F8: .word 0x000001C3
 _0211C5FC: .word gAudioPlayer
 	arm_func_end FUN_ov69_0211c594

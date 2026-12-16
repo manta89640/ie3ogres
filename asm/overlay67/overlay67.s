@@ -63,7 +63,7 @@ FUN_ov67_02119f84: ; 0x02119F84
 	bl FUN_ov16_020efa9c
 	cmp r0, #0
 	beq _02119FD0
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	movne r4, #1
 _02119FD0:
@@ -1002,14 +1002,14 @@ _0211AC7C:
 	beq _0211ACD4
 	cmp r6, #0
 	beq _0211ACA8
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	bne _0211ACC0
 _0211ACA8:
 	cmp r6, #0
 	bne _0211ACD4
 	mov r0, r10
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	bne _0211ACD4
 _0211ACC0:
@@ -1139,10 +1139,10 @@ FUN_ov67_0211ae20: ; 0x0211AE20
 	movs r7, r0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	mov r6, r0
 	mov r0, r7
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r6, r0
 	beq _0211AEA4
 	ldrb r1, [r5, #0x159]
@@ -3724,7 +3724,7 @@ FUN_ov67_0211d25c: ; 0x0211D25C
 	orr r1, r1, r9
 	mov r1, r1, lsl #0x10
 	mov r8, r1, lsr #0x10
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211D2E0
 	ldr r0, [r4]
@@ -4906,7 +4906,7 @@ FUN_ov67_0211e2ac: ; 0x0211E2AC
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	cmp r0, #0
 	beq _0211E2FC
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 _0211E2FC:
 	add r0, r5, r4
 	ldrb r0, [r0, #0xe6]
@@ -5144,14 +5144,14 @@ _0211E644:
 	beq _0211E69C
 	cmp r5, #0
 	beq _0211E670
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	bne _0211E688
 _0211E670:
 	cmp r5, #0
 	bne _0211E69C
 	mov r0, r9
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	bne _0211E69C
 _0211E688:
@@ -8544,7 +8544,7 @@ FUN_ov67_02121540: ; 0x02121540
 _02121590:
 	ldr r7, _02121804 ; =gSprButtonCtrl
 	ldr r0, [r7]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _021215C0
 	ldr r0, [r7]

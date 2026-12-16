@@ -2621,7 +2621,7 @@ _021271E0:
 	ldr r1, [r5, #0x78]
 	mov r0, r4
 	str r2, [r1, #0x68]
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldrb r0, [r5, #0x2c]
 	ldrsh r3, [r5, #0x22]
 	cmp r0, #0

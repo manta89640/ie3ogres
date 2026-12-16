@@ -267,6 +267,16 @@ Levers:
 - `#pragma opt_propagation off` around a function keeps constants and addresses in callee-saved registers across
   calls [T].
 - Literal pools dumped mid-function go after an unconditional branch [P].
+- **`rsb rN, rK, #imm` for a constant that is not an immediate** (`rsb r1, r6, #0x480` for `0x47F`, with `r6 = 1`):
+  mwcc derives the constant from a register that already holds a nearby constant, but only when that register's
+  value is defined before the call's arguments. With `#pragma opt_propagation off`, a local initialised first
+  (`BOOL loadCharacters = TRUE;` at the top, passed as the argument) does it and also gives the original colours
+  (0 in r5, 1 in r6). Without the pragma the local is folded and a literal load is emitted [ie3ogres ov30].
+- **A constant materialised before a call that does not use it** (`mov r6, #1` before `bl setEventCameraMode(0)`):
+  a `BOOL` local defined just before the call under `opt_propagation off`; the CSE'd literal constants take their
+  registers by first use instead [ie3ogres ov30].
+- **`ldm` load order of a global struct** (`ldr r3, [r1, #0xc]; ldmia r1, {r0, r2, r5}`): a
+  `const T *p = &gGlobal;` local plus `opt_propagation off`; reading the global directly gave other loads [ie3ogres ov30].
 - Constants: `(position.y + i * 20) << FX32_SHIFT` recomputed per pass vs `y += 20` strength-reduced [T].
 
 ---
@@ -421,6 +431,10 @@ in object order and dead-strips unreferenced weak ones.
 - An object nothing references in the ROM was referenced by a function the link stripped: keep it with an uncalled
   stand-in function (which the link drops again) [T].
 - Adding one referenced object reorders the whole sort: re-solve same-size permutations after any change [T].
+- The six `init/arm9_init.hpp` fx32 statics are declared in a shared header, so their slots can only move through
+  the other objects' sizes and positions. When no placement of the TU's own tables gives the ROM order (ov30: tables
+  before or after the include, 48+32 or 16+32+32 bytes), keep the tables, `.init`, `.sinit` and the 0x18-byte fx32
+  block in `asm/overlayNN/ovNN_data.s`, linked before the C object, and leave the include out [ie3ogres ov30].
 - Judge data layout only with the build's own compile: the same compiler under another host (wibo vs wine) gave
   another order of same-size objects [T].
 

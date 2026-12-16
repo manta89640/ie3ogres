@@ -208,7 +208,7 @@ _02086A84: .word gPlayLoader
 _02086A88: .word unk_0209007C
 _02086A8C: .word FUN_02029d18
 _02086A90: .word unk_02099FFC
-_02086A94: .word unk_020A9C40
+_02086A94: .word gRpgWorld
 _02086A98: .word FUN_02045458
 _02086A9C: .word unk_0209A008
 _02086AA0: .word gLogicThink

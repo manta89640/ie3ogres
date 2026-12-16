@@ -56,7 +56,7 @@
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public FUN_02044788
 .public gSceneParams
-.public unk_020A9C40
+.public gRpgWorld
 .public gPlayLoader
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect

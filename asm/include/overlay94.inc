@@ -22,7 +22,7 @@
 .public sprintf
 .public FUN_ov16_020ee034
 .public FUN_020460fc
-.public unk_020A9C40
+.public gRpgWorld
 .public MIi_CpuClearFast
 .public DC_FlushRange
 .public gSubScreen1
@@ -62,7 +62,7 @@
 .public unk_020A1540
 .public MI_CpuCopy8
 .public FUN_0206ed40
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_ov16_020eea8c
 .public FUN_ov16_020ee1e4
 .public FUN_0204a2c4

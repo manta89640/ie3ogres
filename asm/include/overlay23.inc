@@ -64,10 +64,10 @@
 .public _ZN11AudioPlayer12FUN_0202d578Ei
 .public _ZN8Graphics15FadeScreenBlackE12EngineSelectl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public _ZN17UnkClass_020A9C4012FUN_02045b40Eii
+.public _ZN9CRpgWorld18setPendingJoinUnitEii
 .public gDeltaTime
 .public gSceneParams
-.public unk_020A9C40
+.public gRpgWorld
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov16_0210e9d8
@@ -75,7 +75,7 @@
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _Z20SetupSubGraphicsModei
 .public FUN_ov16_020efa04
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_ov16_02110b04
 .public FUN_ov16_02110b0c

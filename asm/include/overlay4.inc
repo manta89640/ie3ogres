@@ -346,7 +346,7 @@
 .public _ZN18CBgMenuRadioButton4initEi
 .public _Z16IsWirelessBattlev
 .public unk_0209A460
-.public unk_020A9C40
+.public gRpgWorld
 .public g3DVramMan
 .public gSprAnimCtrl
 .public FUN_ov16_0210e9d8
@@ -477,12 +477,12 @@
 .public unk_020A1612
 .public unk_020A1664
 .public unk_020A17A8
-.public unk_0209A11C
+.public gActiveUnitMan
 .public FUN_0204bd64
 .public FUN_0206d9b0
 .public FUN_0206cc34
-.public FUN_0204c778
-.public FUN_0206d620
+.public _ZN11CLogicThink11recruitUnitEitihib
+.public _ZN4Unit14addStatusFlagsEt
 .public FUN_0204c92c
 .public FUN_0206df6c
 .public FUN_0206dfd4

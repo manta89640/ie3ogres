@@ -377,7 +377,7 @@ _0211A3D0:
 	mla r0, r8, r4, r10
 	strh r1, [r0, #0xa0]
 	mov r0, r6
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mla r1, r8, r4, r10
 	strh r0, [r1, #0xa2]
 	strh r7, [r1, #0xa4]
@@ -4301,7 +4301,7 @@ _0211DAAC:
 	orr r1, r1, r5
 	mov r1, r1, lsl #0x10
 	mov r7, r1, lsr #0x10
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #1
 	bne _0211DAFC
 	ldr r0, [r4]

@@ -143,7 +143,7 @@ public:
     BOOL FUN_0202d184(int param1);
     void fadeOutBgm(int param1, s32 param2);
     void FUN_0202d228(void);
-    BOOL FUN_0202d4c4(int param1, const char *filename, s8 param3);
+    BOOL openStream(int param1, const char *filename, s8 param3);
     void FUN_0202d578(int param1);
     void playStream(int param1, const char *filename);
     BOOL FUN_0202d5d4(int param1, int param2);

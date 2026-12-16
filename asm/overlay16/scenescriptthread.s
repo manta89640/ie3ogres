@@ -33,14 +33,14 @@
 .public FUN_02030f54
 .public gSceneParams
 .public FUN_020460d8
-.public unk_020A9C40
+.public gRpgWorld
 .public FUN_02030fa0
 .public _ZN8Graphics13FadeMainBlackEl
 .public FUN_02030fe0
 .public FUN_02031048
-.public FUN_ov1_020df110
-.public FUN_ov1_020df1dc
-.public FUN_ov1_020e3d74
+.public _ZN14C3DFieldSprite8finalizeEi
+.public _ZN14C3DFieldSprite9initFieldEii
+.public _ZN14C3DFieldSprite8isLoadedEv
 .public g3DFieldSprite
 .public _ZN5Movie5StartEP10SMovieInfoPKc
 .public _ZN5Movie9GetStatusEv
@@ -71,7 +71,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020f0ba4
 .public FUN_0204c2ec
-.public FUN_0206d6d8
+.public _ZN4Unit12isGoalkeeperEv
 .public FUN_ov16_020f0b3c
 .public _ZN7Archive11GetFaceCodeEP4Unith
 .public _ZN7Archive11GetBodyCodeEP4Unitii
@@ -115,7 +115,7 @@
 .public _ZN11AudioPlayer16requestBgmByNameEiPcl
 .public _ZN11AudioPlayer12FUN_0202b7b4Ev
 .public _ZN11AudioPlayer12FUN_0202c314Eill
-.public _ZN11AudioPlayer12FUN_0202d4c4EiPKca
+.public _ZN11AudioPlayer10openStreamEiPKca
 .public _ZN11AudioPlayer10playStreamEiPKc
 .public _ZN11AudioPlayer10stopStreamEil
 .public _ZN11AudioPlayer12FUN_0202d6c4Ei
@@ -277,8 +277,8 @@
 .public gConfig
 .public _Z18GetOpponentTeamIdxv
 .public _Z7GetUniti
-.public FUN_0206d5f0
-.public FUN_0206cc00
+.public _ZN4Unit10getTeamIdxEv
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0206cc44
 .public FUN_0206cc84
 .public FUN_0204a2c4
@@ -296,8 +296,8 @@
 .public FUN_0205107c
 .public FUN_0206c7dc
 .public FUN_0204fd68
-.public unk_0209A11C
-.public FUN_0204c778
+.public gActiveUnitMan
+.public _ZN11CLogicThink11recruitUnitEitihib
 .public FUN_0206cdf8
 .public FUN_02074a2c
 .public FUN_02055938
@@ -326,7 +326,7 @@
 .public _ZN4Unit9isOnFieldEv
 .public FUN_ov126_0212ab9c
 .public FUN_ov126_0212aa34
-.public FUN_ov132_021435c0
+.public _ZN9CUtilGame16updateFieldUnitsEii
 .public FUN_0204a318
 .public FUN_0204a918
 .public FUN_02049ea4
@@ -401,7 +401,7 @@
 .public FUN_0206de90
 .public FUN_0206d9cc
 .public FUN_ov16_020eeb24
-.public FUN_0206c5d8
+.public _ZN8CUnitMan15removeCompanionEs
 .public _ZN11CLogicThink12FUN_0204eba0Ev
 .public FUN_ov131_0213c738
 .public FUN_ov131_0213c3a8
@@ -4384,7 +4384,7 @@ _02101734:
 	moveq r0, #0
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_02101758: .word unk_020A9C40
+_02101758: .word gRpgWorld
 	arm_func_end FUN_ov16_021016a0
 
 	arm_func_start FUN_ov16_0210175c
@@ -4516,18 +4516,18 @@ _021018F8:
 	str r0, [r5, #4]
 	ldr r0, [r6]
 	mov r1, r7
-	bl FUN_ov1_020df110
+	bl _ZN14C3DFieldSprite8finalizeEi
 	ldr r0, [r6]
 	mov r2, r7
 	mov r1, #0x40
-	bl FUN_ov1_020df1dc
+	bl _ZN14C3DFieldSprite9initFieldEii
 	ldrsb r0, [r5, #0xb]
 	add r0, r0, #1
 	strb r0, [r5, #0xb]
 _0210193C:
 	ldr r0, _02101984 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e3d74
+	bl _ZN14C3DFieldSprite8isLoadedEv
 	cmp r0, #0
 	ldrnesb r0, [r5, #0xb]
 	movne r1, #1
@@ -4574,7 +4574,7 @@ _021019C8:
 	str r0, [r5, #4]
 	ldr r0, [r1]
 	mov r1, #1
-	bl FUN_ov1_020df110
+	bl _ZN14C3DFieldSprite8finalizeEi
 	ldrsb r0, [r5, #0xb]
 	add r0, r0, #1
 	strb r0, [r5, #0xb]
@@ -5446,7 +5446,7 @@ _021025B4:
 	mov r5, #0
 	moveq r5, #2
 	mov r0, r4
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	addne r5, r5, #1
 	b _0210261C
@@ -5485,7 +5485,7 @@ _0210261C:
 	add sp, sp, #0x98
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _02102698: .word gLogicThink
-_0210269C: .word unk_020A9C40
+_0210269C: .word gRpgWorld
 _021026A0: .word g2DAdventureLogic
 _021026A4: .word ov16_02119C40
 _021026A8: .word ov16_02119C4C
@@ -7533,7 +7533,7 @@ _021042C4:
 	mov r3, r1, lsl #0x18
 	mov r1, r4
 	mov r3, r3, asr #0x18
-	bl _ZN11AudioPlayer12FUN_0202d4c4EiPKca
+	bl _ZN11AudioPlayer10openStreamEiPKca
 	ldrsb r0, [r6, #0xb]
 	add r0, r0, #1
 	strb r0, [r6, #0xb]
@@ -13184,7 +13184,7 @@ FUN_ov16_02109060: ; 0x02109060
 	mov r0, #1
 	add sp, sp, #0x88
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_021090D8: .word unk_020A9C40
+_021090D8: .word gRpgWorld
 	arm_func_end FUN_ov16_02109060
 
 	arm_func_start FUN_ov16_021090dc
@@ -13219,7 +13219,7 @@ FUN_ov16_021090dc: ; 0x021090DC
 	mov r0, #1
 	add sp, sp, #0x88
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02109154: .word unk_020A9C40
+_02109154: .word gRpgWorld
 	arm_func_end FUN_ov16_021090dc
 
 	arm_func_start FUN_ov16_02109158
@@ -13381,14 +13381,14 @@ _02109374:
 	bl _Z7GetUniti
 	movs r8, r0
 	beq _021093B8
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r10, r0
 	beq _02109398
 	cmp r10, r7
 	bne _021093B8
 _02109398:
 	mov r0, r8
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	cmp r4, r0
 	bne _021093B8
 	mov r0, r8
@@ -13459,14 +13459,14 @@ _02109478:
 	bl _Z7GetUniti
 	movs r8, r0
 	beq _021094BC
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r10, r0
 	beq _0210949C
 	cmp r10, r7
 	bne _021094BC
 _0210949C:
 	mov r0, r8
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	cmp r4, r0
 	bne _021094BC
 	mov r0, r8
@@ -13544,14 +13544,14 @@ _02109598:
 	bl _Z7GetUniti
 	movs r5, r0
 	beq _0210960C
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r9, r0
 	beq _021095BC
 	cmp r9, r4
 	bne _0210960C
 _021095BC:
 	mov r0, r5
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	cmp r6, r0
 	bne _0210960C
 	ldr r0, _0210962C ; =gLogicThink
@@ -14042,7 +14042,7 @@ _02109C7C:
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _02109C90: .word gLogicThink
-_02109C94: .word unk_0209A11C
+_02109C94: .word gActiveUnitMan
 	arm_func_end FUN_ov16_02109bc4
 
 	arm_func_start FUN_ov16_02109c98
@@ -14084,7 +14084,7 @@ FUN_ov16_02109c98: ; 0x02109C98
 	mov r0, r6
 	mov r1, r4
 	mov r2, r2, lsr #0x10
-	bl FUN_0204c778
+	bl _ZN11CLogicThink11recruitUnitEitihib
 	ldr r0, [sp, #0x20]
 	cmp r0, #0
 	bne _02109D74
@@ -14230,7 +14230,7 @@ _02109F24:
 _02109F3C: .word gLogicThink
 _02109F40: .word g2DAdventureLogic
 _02109F44: .word g2DGChar
-_02109F48: .word unk_0209A11C
+_02109F48: .word gActiveUnitMan
 _02109F4C: .word gUnitMan
 	arm_func_end FUN_ov16_02109d90
 
@@ -14441,7 +14441,7 @@ FUN_ov16_0210a1c8: ; 0x0210A1C8
 	bl FUN_ov16_020efa9c
 	cmp r0, #0
 	beq _0210A244
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	bl _Z10IsUserTeami
 	mov r5, r4
 	cmp r0, #0
@@ -14690,7 +14690,7 @@ _0210A5A4:
 	beq _0210A5C0
 	mov r1, #1
 	mov r2, #0
-	bl FUN_ov132_021435c0
+	bl _ZN9CUtilGame16updateFieldUnitsEii
 _0210A5C0:
 	cmp r10, #0
 	strne r6, [r10]
@@ -15033,7 +15033,7 @@ _0210AA68:
 	cmp r8, #0
 	beq _0210AAA8
 	mov r0, r8
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	beq _0210AAA8
 	ldr r6, _0210AB00 ; 0x02099EF0
@@ -15284,7 +15284,7 @@ FUN_ov16_0210ad74: ; 0x0210AD74
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0210ADE0: .word unk_020A9C40
+_0210ADE0: .word gRpgWorld
 	arm_func_end FUN_ov16_0210ad74
 
 	arm_func_start FUN_ov16_0210ade4
@@ -15355,7 +15355,7 @@ FUN_ov16_0210ade4: ; 0x0210ADE4
 	add sp, sp, #0xdc
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0210AEE8: .word ov16_02119D20
-_0210AEEC: .word unk_020A9C40
+_0210AEEC: .word gRpgWorld
 	arm_func_end FUN_ov16_0210ade4
 
 	arm_func_start FUN_ov16_0210aef0
@@ -16345,11 +16345,11 @@ FUN_ov16_0210bbf8: ; 0x0210BBF8
 	ldr r5, _0210BC9C ; =g3DFieldSprite
 	mov r1, r7
 	ldr r0, [r5]
-	bl FUN_ov1_020df110
+	bl _ZN14C3DFieldSprite8finalizeEi
 	ldr r0, [r5]
 	ldr r1, _0210BCA0 ; =0x00007E7F
 	mov r2, r7
-	bl FUN_ov1_020df1dc
+	bl _ZN14C3DFieldSprite9initFieldEii
 _0210BC84:
 	mov r0, #1
 	str r0, [r4]
@@ -16391,7 +16391,7 @@ FUN_ov16_0210bca4: ; 0x0210BCA4
 	bl FUN_ov16_020efa9c
 	movs r6, r0
 	beq _0210BD50
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldr r5, _0210BD68 ; =gLogicThink
 	mov r1, r0
 	mov r0, r5
@@ -16399,7 +16399,7 @@ FUN_ov16_0210bca4: ; 0x0210BCA4
 	ldr r1, [sp]
 	strh r1, [r0, #0x2e]
 	mov r0, r6
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldr r2, [sp]
 	mov r1, r0
 	mov r2, r2, lsl #0x10
@@ -17190,7 +17190,7 @@ _0210C7CC:
 	ldmfd sp!, {r4, pc}
 _0210C7D4: .word gGameData
 _0210C7D8: .word gUtilGame
-_0210C7DC: .word unk_0209A11C
+_0210C7DC: .word gActiveUnitMan
 	arm_func_end FUN_ov16_0210c768
 
 	arm_func_start FUN_ov16_0210c7e0
@@ -17518,7 +17518,7 @@ _0210CC0C:
 _0210CC14:
 	mov r1, r4
 	mov r3, r4
-	bl _ZN11AudioPlayer12FUN_0202d4c4EiPKca
+	bl _ZN11AudioPlayer10openStreamEiPKca
 	mov r1, #0
 	ldr r0, _0210CC4C ; =gAudioPlayer
 	mov r2, r1
@@ -17915,7 +17915,7 @@ _0210D17C:
 	add sp, sp, #0x98
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0210D1A0: .word gLogicThink
-_0210D1A4: .word unk_0209A11C
+_0210D1A4: .word gActiveUnitMan
 	arm_func_end FUN_ov16_0210cffc
 
 	arm_func_start FUN_ov16_0210d1a8
@@ -17952,7 +17952,7 @@ FUN_ov16_0210d1a8: ; 0x0210D1A8
 	ldr r2, _0210D258 ; =0x0209A11C
 	ldrsh r1, [r0, #0x94]
 	ldr r0, [r2]
-	bl FUN_0206c5d8
+	bl _ZN8CUnitMan15removeCompanionEs
 _0210D22C:
 	ldrsb r1, [r5, #0xb]
 	mov r0, #1
@@ -17965,7 +17965,7 @@ _0210D22C:
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0210D254: .word gLogicThink
-_0210D258: .word unk_0209A11C
+_0210D258: .word gActiveUnitMan
 	arm_func_end FUN_ov16_0210d1a8
 
 	arm_func_start FUN_ov16_0210d25c

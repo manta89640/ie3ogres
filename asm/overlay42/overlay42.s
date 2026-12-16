@@ -276,7 +276,7 @@ FUN_ov42_0211a26c: ; 0x0211A26C
 	orr r1, r1, r4
 	mov r1, r1, lsl #0x10
 	mov r7, r1, lsr #0x10
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #1
 	bne _0211A324
 	ldr r0, [r6]
@@ -1537,7 +1537,7 @@ _0211B358:
 	add r1, r9, #0x600
 	strh r0, [r1, #0x10]
 	mov r0, r7
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r9, #0x600
 	strh r0, [r1, #0x12]
 	mov r0, r11
@@ -1615,7 +1615,7 @@ _0211B48C:
 	add r1, r7, #0xb00
 	mov r0, r4
 	strh r2, [r1, #0x90]
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r7, #0xb00
 	strh r0, [r1, #0x92]
 	mov r0, r11
@@ -2448,7 +2448,7 @@ FUN_ov42_0211c060: ; 0x0211C060
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, pc}
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r6, #0x36c
 	add r1, r1, #0x2c00
 	add r1, r1, r5, lsl #3
@@ -2469,7 +2469,7 @@ FUN_ov42_0211c0a4: ; 0x0211C0A4
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, pc}
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r6, #0x37c
 	add r1, r1, #0x2c00
 	add r1, r1, r5, lsl #3
@@ -5729,7 +5729,7 @@ _0211EE80:
 	cmp r0, #1
 	bne _0211EF18
 	mov r0, r6
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r9
 	bl FUN_0204fca0

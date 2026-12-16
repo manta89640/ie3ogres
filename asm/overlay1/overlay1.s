@@ -423,7 +423,7 @@ _020BD100:
 	movs r1, r0
 	beq _020BD130
 	mov r0, r4
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	movs r2, r0
 	beq _020BD130
 	mov r1, r6
@@ -535,7 +535,7 @@ _020BD288:
 	movs r1, r0
 	beq _020BD2B8
 	mov r0, r4
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	movs r2, r0
 	beq _020BD2B8
 	mov r1, r6
@@ -704,7 +704,7 @@ _020BD518: .word 0x0000019E
 _020BD51C: .word gUnitMan
 _020BD520: .word unk_02099E98
 _020BD524: .word gUtilGame
-_020BD528: .word unk_0209A11C
+_020BD528: .word gActiveUnitMan
 _020BD52C: .word ov1_020E9494
 _020BD530: .word ov1_020E9894
 _020BD534: .word g3DGameMap
@@ -889,7 +889,7 @@ _020BD7C4: .word g3DFieldSprite
 _020BD7C8: .word unk_0209A200
 _020BD7CC: .word g3DGameMap
 _020BD7D0: .word g3DGameMapObject
-_020BD7D4: .word unk_0209A11C
+_020BD7D4: .word gActiveUnitMan
 _020BD7D8: .word gUnitMan
 	arm_func_end FUN_ov1_020bd598
 
@@ -1374,7 +1374,7 @@ _020BDE48: .word _ZTV24CMainPlayScreenBeginGame+8 ; may be ov77 ; ov76(Mica)
 _020BDE4C: .word _ZTV22CMainPlayScreenEvent3D+8 ; may be ov76 ; ov77(Mica)
 _020BDE50: .word _ZTV20CMainPlayScreenWcErr+8
 _020BDE54: .word ov1_020E8CAC
-_020BDE58: .word ov30_0211A740
+_020BDE58: .word _ZTV24CMainPlayScreenJoinField+8
 	arm_func_end FUN_ov1_020bd990
 
 	arm_func_start FUN_ov1_020bde5c
@@ -2004,7 +2004,7 @@ FUN_ov1_020be6c8: ; 0x020BE6C8
 	mov r1, r2
 	add r2, sp, #4
 	add r3, sp, #0
-	bl FUN_ov16_020efd94 ; may be ov17 ; ov16(Mica)
+	bl _Z16ScreenToFieldPosiiPlS_ ; may be ov17 ; ov16(Mica)
 	ldr r0, [sp, #4]
 	ldr r1, [sp]
 	bl FUN_ov16_020f00d8
@@ -2447,7 +2447,7 @@ _020BECA0:
 	ldr r0, _020BED28 ; =g3DFieldSprite
 	ldr r1, _020BED30 ; =0x0000029E
 	ldr r0, [r0]
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020BECC8:
 	ldr r0, _020BED24 ; 0x02099EF0
@@ -2520,7 +2520,7 @@ _020BED9C:
 _020BEDB8:
 	ldr r5, _020BEE34 ; =g3DFieldSprite
 	ldr r0, [r5]
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	mov r7, #1
 	strb r7, [r4, #0x21]
 	ldr r0, [r6]
@@ -2529,11 +2529,11 @@ _020BEDB8:
 	bne _020BEDFC
 	ldr r0, [r5]
 	mov r1, #0x1000
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	strb r7, [r4, #0x22]
 	ldr r0, [r5]
 	mov r1, #0x4000
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	strb r7, [r4, #0x23]
 _020BEDFC:
 	mov r1, #1
@@ -6963,7 +6963,7 @@ _020C2AE8:
 	mov r1, #0
 	ldr r0, [r7]
 	mov r2, r1
-	bl FUN_ov132_021435c0
+	bl _ZN9CUtilGame16updateFieldUnitsEii
 _020C2B24:
 	mov r0, r4
 	bl FUN_ov1_020d80cc
@@ -6979,7 +6979,7 @@ _020C2B48:
 	ldr r0, [r7]
 	mov r1, #1
 	mov r2, #0
-	bl FUN_ov132_021435c0
+	bl _ZN9CUtilGame16updateFieldUnitsEii
 _020C2B58:
 	mov r0, r4
 	bl FUN_ov1_020c1a00
@@ -7017,7 +7017,7 @@ _020C2BAC:
 	ldr r0, [r7]
 	mov r1, r5
 	mov r2, r8
-	bl FUN_ov132_021435c0
+	bl _ZN9CUtilGame16updateFieldUnitsEii
 _020C2BD4:
 	ldr r6, _020C319C ; =0x020AF81C
 	mov r1, #1
@@ -7043,7 +7043,7 @@ _020C2C08:
 	mov r2, r8
 	mov r1, #1
 _020C2C2C:
-	bl FUN_ov132_021435c0
+	bl _ZN9CUtilGame16updateFieldUnitsEii
 _020C2C30:
 	mov r6, #0
 	mov r7, r6
@@ -7411,7 +7411,7 @@ _020C3144:
 	mov r1, #0
 	ldr r0, [r0]
 	mov r2, r1
-	bl FUN_ov132_021435c0
+	bl _ZN9CUtilGame16updateFieldUnitsEii
 	ldr r0, [r4, #0x4c]
 	cmp r0, #0
 	bgt _020C3170
@@ -7451,7 +7451,7 @@ FUN_ov1_020c31ac: ; 0x020C31AC
 _020C31D4:
 	ldr r0, _020C32B8 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e3d74
+	bl _ZN14C3DFieldSprite8isLoadedEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	add r0, r4, #0x348
@@ -7572,7 +7572,7 @@ _020C3378:
 	ldr r0, [r5]
 	mov r1, #1
 	mov r2, #0
-	bl FUN_ov132_021435c0
+	bl _ZN9CUtilGame16updateFieldUnitsEii
 _020C33A0:
 	ldr r0, _020C356C ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
@@ -7819,7 +7819,7 @@ _020C36D8:
 	ldr r0, [r8]
 	mov r2, r6
 	mov r1, r1, lsr #0x10
-	bl FUN_ov1_020df1dc
+	bl _ZN14C3DFieldSprite9initFieldEii
 	ldr r0, [r8]
 	mov r1, #1
 	bl FUN_ov1_020e3de4
@@ -7879,7 +7879,7 @@ _020C37B8:
 	ldr r0, _020C3828 ; =g3DFieldSprite
 	mov r1, r5
 	ldr r0, [r0]
-	bl FUN_ov1_020df110
+	bl _ZN14C3DFieldSprite8finalizeEi
 	ldr r0, _020C382C ; =0x02099F10
 	ldr r0, [r0]
 	bl FUN_0205c468
@@ -8530,7 +8530,7 @@ _020C40A4:
 	mov r1, #1
 	ldr r0, [r0]
 	mov r2, #0
-	bl FUN_ov132_021435c0
+	bl _ZN9CUtilGame16updateFieldUnitsEii
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C40C4: .word gWirelessUtil
 _020C40C8: .word gUtilGame
@@ -11034,7 +11034,7 @@ _020C63A8:
 	str r1, [sp]
 	ldr r0, [r0]
 	mov r1, r6
-	bl FUN_ov1_020e3c14
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020C6428: .word 0x00007FFF
@@ -18654,7 +18654,7 @@ _020CC7AC:
 	cmp r0, #0
 	beq _020CC888
 	mov r0, r5
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r8, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r8, r0
@@ -18901,7 +18901,7 @@ _020CCB44:
 	ldrb r2, [r5, #0x20]
 	ldr r0, [r6]
 	mov r1, r4
-	bl FUN_ov1_020e03b0
+	bl _ZN14C3DFieldSprite6updateEii
 	ldr r0, _020CCBF8 ; =g3DGameMapObject
 	ldr r1, _020CCBFC ; =gDeltaTime
 	ldr r0, [r0]
@@ -20136,7 +20136,7 @@ FUN_ov1_020cdcfc: ; 0x020CDCFC
 _020CDD34:
 	ldr r0, _020CDDBC ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	mov r1, #1
 	strb r1, [r4, #0x21]
 	ldr r0, _020CDDC0 ; =0x020EAAF0
@@ -20198,7 +20198,7 @@ FUN_ov1_020cddc8: ; 0x020CDDC8
 _020CDE18:
 	ldr r0, _020CDEA4 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	mov r1, #1
 	strb r1, [r4, #0x22]
 	ldr r0, _020CDEA8 ; =0x020EAAEC
@@ -20261,7 +20261,7 @@ FUN_ov1_020cdeb0: ; 0x020CDEB0
 _020CDF00:
 	ldr r0, _020CDF8C ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	mov r1, #1
 	strb r1, [r4, #0x23]
 	ldr r0, _020CDF90 ; =0x020EAAE8
@@ -21169,7 +21169,7 @@ _020CEB44:
 	tst r5, #0x82
 	ldr r0, [r0]
 	addne r2, r2, #8
-	bl FUN_ov132_02148d74
+	bl _ZN9CUtilGame14setFieldScrollEii
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020CEBB8:
 	ldrb r0, [r7, #0x2f]
@@ -21523,7 +21523,7 @@ _020CF0A0:
 	add r3, sp, #8
 	mov r0, r6
 	mov r1, r5
-	bl FUN_ov16_020efd94 ; may be ov17 ; ov16(Mica)
+	bl _Z16ScreenToFieldPosiiPlS_ ; may be ov17 ; ov16(Mica)
 	cmp r4, #0
 	ldr r1, [sp, #8]
 	movne r4, r8
@@ -22121,7 +22121,7 @@ FUN_ov1_020cf854: ; 0x020CF854
 	mov r9, r0
 _020CF8C4:
 	mov r0, r5
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	beq _020CF904
 	mov r0, r5
@@ -22175,7 +22175,7 @@ _020CF960:
 	mov r3, r4
 	str r7, [r8, #0x44]
 	str r6, [r8, #0x48]
-	bl FUN_ov16_020efd94 ; may be ov17 ; ov16(Mica)
+	bl _Z16ScreenToFieldPosiiPlS_ ; may be ov17 ; ov16(Mica)
 	str r10, [sp]
 	str r4, [sp, #4]
 	ldr r0, [r9]
@@ -25481,7 +25481,7 @@ _020D28CC:
 	add r3, sp, #0xc
 	mov r0, r9
 	mov r1, r8
-	bl FUN_ov16_020efd94 ; may be ov17 ; ov16(Mica)
+	bl _Z16ScreenToFieldPosiiPlS_ ; may be ov17 ; ov16(Mica)
 	ldr r0, [r6]
 	bl FUN_ov132_021452f8
 	cmp r0, #0
@@ -26397,7 +26397,7 @@ _020D35E0:
 	add r3, sp, #8
 	mov r0, r7
 	mov r1, r6
-	bl FUN_ov16_020efd94 ; may be ov17 ; ov16(Mica)
+	bl _Z16ScreenToFieldPosiiPlS_ ; may be ov17 ; ov16(Mica)
 	bl _Z14GetUserTeamIdxv
 	ldr r1, _020D36F0 ; =0x020EAB04
 	mov r2, r0
@@ -26593,10 +26593,10 @@ FUN_ov1_020d3828: ; 0x020D3828
 	strb r0, [r4, #0x29]
 _020D38B8:
 	mov r0, r6
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r4, r0
 	moveq r0, #0x3a
 	moveq r1, #0
@@ -28980,7 +28980,7 @@ FUN_ov1_020d59a8: ; 0x020D59A8
 	bl _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
 _020D5A1C:
 	mov r0, r9
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldr r4, _020D6190 ; 0x02099EF0
 	mov r1, r0
 	ldr r0, [r4]
@@ -30087,21 +30087,21 @@ _020D69D0:
 	bne _020D6A68
 	cmp r4, #0
 	beq _020D6A68
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	beq _020D6A68
 	ldr r0, [r8]
 	mov r1, r4
 	bl FUN_ov132_02145280
 	mov r0, r4
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_ov1_020d61a0
 	cmp r0, #0
 	beq _020D6A68
 	mov r0, r4
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r0, r0, lsl #1
 	ldrh r2, [r9, r0]
 	ldr r0, [r8]
@@ -30641,7 +30641,7 @@ FUN_ov1_020d71a8: ; 0x020D71A8
 	mov r7, r0
 	ldrsb r0, [r7, #0x20]
 	bl _Z7GetUniti
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r6, r0
 	bl FUN_ov16_020f0a30
 	cmp r0, #1
@@ -30740,7 +30740,7 @@ FUN_ov1_020d72f8: ; 0x020D72F8
 	ldrsb r0, [r4, #0xc]
 	bl _Z7GetUniti
 	mov r5, r0
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	add r0, r6, r0
 	ldrb r3, [r0, #0x2b4]
 	ldr r0, [r7]
@@ -30753,7 +30753,7 @@ FUN_ov1_020d72f8: ; 0x020D72F8
 	cmp r0, #0
 	bne _020D7378
 	mov r0, r5
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_ov1_020d61a0
@@ -30771,14 +30771,14 @@ _020D7378:
 	cmp r0, #0
 	beq _020D7438
 	mov r0, r5
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldr r7, _020D74BC ; =0x020EAAF4
 	mov r0, r0, lsl #1
 	ldrh r0, [r7, r0]
 	cmp r0, #0x14
 	beq _020D73C4
 	mov r0, r5
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r0, r0, lsl #1
 	ldrh r0, [r7, r0]
 	cmp r0, #0x16
@@ -30793,7 +30793,7 @@ _020D73C4:
 	and r1, r1, #0xff
 	orr r1, r1, #0x10
 	strb r1, [r4, #0xf]
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldr r2, _020D74B8 ; 0x02099EF0
 	mov r1, r0
 	ldr r0, [r2]
@@ -31059,7 +31059,7 @@ FUN_ov1_020d7768: ; 0x020D7768
 	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	ldrsb r0, [r0, #0xd]
 	bl _Z7GetUniti
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldr r1, _020D77D0 ; =0x020EAAF4
 	mov r0, r0, lsl #1
 	ldrh r0, [r1, r0]
@@ -31091,7 +31091,7 @@ FUN_ov1_020d77d4: ; 0x020D77D4
 	ldrsb r0, [r0, #0xd]
 	bl _Z7GetUniti
 	mov r4, r0
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldr r7, _020D7874 ; =0x020EAAF4
 	mov r0, r0, lsl #1
 	ldrh r1, [r7, r0]
@@ -31102,14 +31102,14 @@ FUN_ov1_020d77d4: ; 0x020D77D4
 	cmp r0, #0
 	bne _020D7854
 	mov r0, r4
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r1, r0
 	mov r0, r5
 	bl FUN_ov1_020d61a0
 	cmp r0, #0
 	beq _020D7854
 	mov r0, r4
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r0, r0, lsl #1
 	ldrh r2, [r7, r0]
 	ldr r0, [r6]
@@ -32136,9 +32136,9 @@ FUN_ov1_020d85c0: ; 0x020D85C0
 	bne _020D8614
 	ldr r4, _020D8780 ; 0x02099EF0
 	ldr r0, [r4]
-	bl FUN_ov126_0213a418
+	bl _ZN9CUtilGame21recordUserAppearancesEv
 	ldr r0, [r4]
-	bl FUN_01ffac60
+	bl _ZN9CUtilGame12cleanupMatchEv
 _020D8614:
 	ldr r0, _020D8784 ; =0x02099E98
 	ldrb r0, [r0]
@@ -32278,7 +32278,7 @@ FUN_ov1_020d87b8: ; 0x020D87B8
 	mov r1, #0
 	ldr r0, [r0]
 	mov r2, #1
-	bl FUN_ov1_020df1dc
+	bl _ZN14C3DFieldSprite9initFieldEii
 	ldmfd sp!, {r3, pc}
 _020D87E4: .word gLogicThink
 _020D87E8: .word g3DFieldSprite
@@ -32287,12 +32287,12 @@ _020D87E8: .word g3DFieldSprite
 	arm_func_start FUN_ov1_020d87ec
 FUN_ov1_020d87ec: ; 0x020D87EC
 	ldr r0, _020D8800 ; =g3DFieldSprite
-	ldr r12, _020D8804 ; =FUN_ov1_020df110
+	ldr r12, _020D8804 ; =_ZN14C3DFieldSprite8finalizeEi
 	ldr r0, [r0]
 	mov r1, #1
 	bx r12
 _020D8800: .word g3DFieldSprite
-_020D8804: .word FUN_ov1_020df110
+_020D8804: .word _ZN14C3DFieldSprite8finalizeEi
 	arm_func_end FUN_ov1_020d87ec
 
 	arm_func_start FUN_ov1_020d8808
@@ -32301,14 +32301,14 @@ FUN_ov1_020d8808: ; 0x020D8808
 	ldr r4, _020D887C ; =g3DFieldSprite
 	mov r6, r0
 	ldr r0, [r4]
-	bl FUN_ov1_020e3d74
+	bl _ZN14C3DFieldSprite8isLoadedEv
 	cmp r0, #0
 	beq _020D8848
 	mov r5, #0
 	ldr r0, [r4]
 	mov r1, r5
 	mov r2, r5
-	bl FUN_ov1_020e03b0
+	bl _ZN14C3DFieldSprite6updateEii
 	ldr r0, _020D8880 ; =g3DGameMapObject
 	mov r1, r5
 	ldr r0, [r0]
@@ -35850,7 +35850,7 @@ _020DB7EC:
 	ldr r8, [r8, #8]
 	blx r8
 	mov r0, r10
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r11, r0
 	mov r0, #3
 	mov r1, #0x30
@@ -39916,11 +39916,11 @@ _020DF0E0:
 	str r0, [r4, #0x218]
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020DF10C: .word unk_020A9C40
+_020DF10C: .word gRpgWorld
 	arm_func_end FUN_ov1_020df01c
 
-	arm_func_start FUN_ov1_020df110
-FUN_ov1_020df110: ; 0x020DF110
+	arm_func_start _ZN14C3DFieldSprite8finalizeEi
+_ZN14C3DFieldSprite8finalizeEi: ; 0x020DF110
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r1
 	mov r5, r0
@@ -39974,10 +39974,10 @@ _020DF1CC: .word g2DGChar
 _020DF1D0: .word g3DGameMapObject
 _020DF1D4: .word g3DPlaneCtrl
 _020DF1D8: .word g3DSpriteCtrl
-	arm_func_end FUN_ov1_020df110
+	arm_func_end _ZN14C3DFieldSprite8finalizeEi
 
-	arm_func_start FUN_ov1_020df1dc
-FUN_ov1_020df1dc: ; 0x020DF1DC
+	arm_func_start _ZN14C3DFieldSprite9initFieldEii
+_ZN14C3DFieldSprite9initFieldEii: ; 0x020DF1DC
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0xc
 	mov r5, r2
@@ -40037,9 +40037,9 @@ _020DF2AC:
 _020DF2B8: .word g3DDevice
 _020DF2BC: .word g3DSpriteCtrl
 _020DF2C0: .word g3DPlaneCtrl
-_020DF2C4: .word unk_020A9C40
+_020DF2C4: .word gRpgWorld
 _020DF2C8: .word g2DGChar
-	arm_func_end FUN_ov1_020df1dc
+	arm_func_end _ZN14C3DFieldSprite9initFieldEii
 
 	arm_func_start FUN_ov1_020df2cc
 FUN_ov1_020df2cc: ; 0x020DF2CC
@@ -41254,7 +41254,7 @@ _020E0388: .word g3DSpriteCtrl
 	arm_func_start FUN_ov1_020e038c
 FUN_ov1_020e038c: ; 0x020E038C
 	stmfd sp!, {r3, lr}
-	bl FUN_ov1_020e3d74
+	bl _ZN14C3DFieldSprite8isLoadedEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	ldr r0, _020E03AC ; =g2DGChar
@@ -41264,15 +41264,15 @@ FUN_ov1_020e038c: ; 0x020E038C
 _020E03AC: .word g2DGChar
 	arm_func_end FUN_ov1_020e038c
 
-	arm_func_start FUN_ov1_020e03b0
-FUN_ov1_020e03b0: ; 0x020E03B0
+	arm_func_start _ZN14C3DFieldSprite6updateEii
+_ZN14C3DFieldSprite6updateEii: ; 0x020E03B0
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	ldr r5, _020E0844 ; =g3DSpriteCtrl
 	mov r10, r0
 	mov r9, r1
 	mov r8, r2
 	mov r11, #0
-	bl FUN_ov1_020e3d74
+	bl _ZN14C3DFieldSprite8isLoadedEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	cmp r9, #0
@@ -41597,7 +41597,7 @@ _020E0848: .word gDeltaTime
 _020E084C: .word g3DPlaneCtrl
 _020E0850: .word g3DGameMapObject
 _020E0854: .word g2DGChar
-	arm_func_end FUN_ov1_020e03b0
+	arm_func_end _ZN14C3DFieldSprite6updateEii
 
 	arm_func_start FUN_ov1_020e0858
 FUN_ov1_020e0858: ; 0x020E0858
@@ -41978,7 +41978,7 @@ _020E0CCC:
 	bl FUN_ov16_020f08a4
 	str r0, [sp, #0x2c]
 	mov r0, r9
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldr r1, [sp, #0x28]
 	cmp r1, r0
 	mov r0, r9
@@ -44801,7 +44801,7 @@ _020E35FC:
 	mov r2, #1
 	str r9, [sp]
 _020E3620:
-	bl FUN_ov1_020e3c14
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 _020E3624:
 	add r6, r6, #1
 	add r5, r5, #8
@@ -45242,8 +45242,8 @@ _020E3C0C: .word g2DGChar
 _020E3C10: .word g3DSpriteCtrl
 	arm_func_end FUN_ov1_020e3bb4
 
-	arm_func_start FUN_ov1_020e3c14
-FUN_ov1_020e3c14: ; 0x020E3C14
+	arm_func_start _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+_ZN14C3DFieldSprite13setUnitMotionEP4Unitihb: ; 0x020E3C14
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r1
 	ldr r1, [r5, #0x84]
@@ -45294,7 +45294,7 @@ _020E3CB4:
 	ldr r0, [r5, #0x84]
 	strh r1, [r0, #0x10]
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_ov1_020e3c14
+	arm_func_end _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 
 	arm_func_start FUN_ov1_020e3cd0
 FUN_ov1_020e3cd0: ; 0x020E3CD0
@@ -45345,8 +45345,8 @@ _020E3D6C: .word g3DSpriteCtrl
 _020E3D70: .word FUN_ov16_02116d30
 	arm_func_end FUN_ov1_020e3d50
 
-	arm_func_start FUN_ov1_020e3d74
-FUN_ov1_020e3d74: ; 0x020E3D74
+	arm_func_start _ZN14C3DFieldSprite8isLoadedEv
+_ZN14C3DFieldSprite8isLoadedEv: ; 0x020E3D74
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #8]
@@ -45381,7 +45381,7 @@ _020E3DD4:
 _020E3DDC:
 	mov r0, #0
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov1_020e3d74
+	arm_func_end _ZN14C3DFieldSprite8isLoadedEv
 
 	arm_func_start FUN_ov1_020e3de4
 FUN_ov1_020e3de4: ; 0x020E3DE4
@@ -45519,12 +45519,12 @@ _020E3F44:
 	mov r6, r0
 	ldrsb r0, [r6, #0x24]
 	bl _Z7GetUniti
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r8, r0
 	ldrsb r0, [r6, #0x20]
 	ldrsh r5, [r6, #0x26]
 	bl _Z7GetUniti
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	ldr r4, _020E4034 ; =gLogicThink
 	mov r9, r0
 	mov r0, r4
@@ -45767,8 +45767,8 @@ _020E42FC: .word g3DSpriteCtrl
 _020E4300: .word 0x0000FFFE
 	arm_func_end FUN_ov1_020e41dc
 
-	arm_func_start FUN_ov1_020e4304
-FUN_ov1_020e4304: ; 0x020E4304
+	arm_func_start _ZN14C3DFieldSprite15setDisplayFlagsEi
+_ZN14C3DFieldSprite15setDisplayFlagsEi: ; 0x020E4304
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, _020E4324 ; =0x020A9C40
@@ -45777,11 +45777,11 @@ FUN_ov1_020e4304: ; 0x020E4304
 	cmp r0, #0
 	streq r4, [r5, #0x20]
 	ldmfd sp!, {r3, r4, r5, pc}
-_020E4324: .word unk_020A9C40
-	arm_func_end FUN_ov1_020e4304
+_020E4324: .word gRpgWorld
+	arm_func_end _ZN14C3DFieldSprite15setDisplayFlagsEi
 
-	arm_func_start FUN_ov1_020e4328
-FUN_ov1_020e4328: ; 0x020E4328
+	arm_func_start _ZN14C3DFieldSprite15addDisplayFlagsEi
+_ZN14C3DFieldSprite15addDisplayFlagsEi: ; 0x020E4328
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, _020E4350 ; =0x020A9C40
@@ -45792,8 +45792,8 @@ FUN_ov1_020e4328: ; 0x020E4328
 	orreq r0, r0, r4
 	streq r0, [r5, #0x20]
 	ldmfd sp!, {r3, r4, r5, pc}
-_020E4350: .word unk_020A9C40
-	arm_func_end FUN_ov1_020e4328
+_020E4350: .word gRpgWorld
+	arm_func_end _ZN14C3DFieldSprite15addDisplayFlagsEi
 
 	arm_func_start FUN_ov1_020e4354
 FUN_ov1_020e4354: ; 0x020E4354
@@ -45808,7 +45808,7 @@ FUN_ov1_020e4354: ; 0x020E4354
 	andeq r0, r1, r0
 	streq r0, [r5, #0x20]
 	ldmfd sp!, {r3, r4, r5, pc}
-_020E4380: .word unk_020A9C40
+_020E4380: .word gRpgWorld
 	arm_func_end FUN_ov1_020e4354
 
 	arm_func_start FUN_ov1_020e4384
@@ -47504,7 +47504,7 @@ _020E5AFC:
 	mov r0, r6
 	mov r1, #0x20
 	beq _020E5B1C
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	b _020E5B20
 _020E5B1C:
 	bl FUN_0206d634
@@ -47535,7 +47535,7 @@ _020E5B68: .word 0x000051C0
 _020E5B6C: .word ov1_020E948C
 _020E5B70: .word 0x00000FFF
 _020E5B74: .word gLogicThink
-_020E5B78: .word unk_0209A11C
+_020E5B78: .word gActiveUnitMan
 _020E5B7C: .word unk_020A0660
 	arm_func_end FUN_ov1_020e570c
 
@@ -47802,7 +47802,7 @@ _020E5EF0:
 	mov r0, r7
 	mov r1, #0x20
 	beq _020E5F54
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	b _020E5F58
 _020E5F54:
 	bl FUN_0206d634
@@ -47814,7 +47814,7 @@ _020E5F58:
 	bgt _020E5F7C
 	mov r0, r7
 	mov r1, #0x18
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	b _020E5F88
 _020E5F7C:
 	mov r0, r7
@@ -48844,14 +48844,14 @@ _020E6DE8:
 	mov r10, r0
 	mov r0, r8
 	mov r1, r6
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	cmp r10, #0
 	ble _020E6E4C
 	cmp r10, #0x10
 	bgt _020E6E4C
 	mov r0, r8
 	mov r1, r5
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 _020E6E4C:
 	cmp r10, #0
 	ble _020E6E6C
@@ -48859,7 +48859,7 @@ _020E6E4C:
 	bgt _020E6E6C
 	mov r0, r8
 	mov r1, r4
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	b _020E6E78
 _020E6E6C:
 	mov r0, r8
@@ -48872,7 +48872,7 @@ _020E6E78:
 	mov r0, r8
 	mov r1, #0x20
 	beq _020E6E98
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	b _020E6E9C
 _020E6E98:
 	bl FUN_0206d634

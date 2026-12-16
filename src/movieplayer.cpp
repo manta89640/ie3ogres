@@ -100,7 +100,7 @@ BOOL MoviePlayer::playMovie(const char *name, SMovieInfo *movieInfo, BOOL hasNoS
     unk_020B5B80.frameDisplayed = TRUE;
 
     STD_TSPrintf(filepath, "%s.sad", name);
-    if (((this->flags & MOVIE_HAS_NO_SOUND) == 0) && (gAudioPlayer.FUN_0202d4c4(0, filepath, 0))) {
+    if (((this->flags & MOVIE_HAS_NO_SOUND) == 0) && (gAudioPlayer.openStream(0, filepath, 0))) {
         this->flags |= MOVIE_HAS_SOUND;
     }
 

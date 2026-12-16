@@ -206,7 +206,7 @@ FUN_ov26_0211a0dc: ; 0x0211A0DC
 	ldr r0, _0211A2DC ; =0x020A9C40
 	add r1, sp, #8
 	add r2, sp, #4
-	bl FUN_02045b50
+	bl _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 	ldr r1, [sp, #8]
 	ldr r0, _0211A2E0 ; =gUnitMan
 	mov r1, r1, lsl #0x10
@@ -282,7 +282,7 @@ _0211A2CC: .word 0x04000008
 _0211A2D0: .word gSprButtonCtrl
 _0211A2D4: .word gSprAnimCtrl
 _0211A2D8: .word g3DPlaneCtrl
-_0211A2DC: .word unk_020A9C40
+_0211A2DC: .word gRpgWorld
 _0211A2E0: .word gUnitMan
 _0211A2E4: .word ov26_0211B97C
 _0211A2E8: .word ov26_0211B998

@@ -1435,7 +1435,7 @@ _0211B1F8:
 	cmp r9, #0
 	beq _0211B248
 	mov r0, r9
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	movne r0, #1
 	strneb r0, [r7, #0xf18]
@@ -1443,7 +1443,7 @@ _0211B248:
 	cmp r4, #0
 	beq _0211B264
 	mov r0, r4
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	movne r0, #1
 	strneb r0, [r7, #0xf18]
@@ -1523,7 +1523,7 @@ FUN_ov57_0211b338: ; 0x0211B338
 	bl FUN_0205106c
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r4
 	bl FUN_0205019c
@@ -2009,7 +2009,7 @@ _0211BA14:
 	cmp r0, #1
 	mov r0, r9
 	moveq r4, r9
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	cmp r0, #1
 	ldr r0, [r10, #0x674]
 	moveq r5, r9
@@ -4770,7 +4770,7 @@ _0211E0A4:
 	add r1, r10, r6, lsl #2
 	mov r5, r0
 	ldr r0, [r1, #0x4e4]
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r4, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r4, r0
@@ -6536,7 +6536,7 @@ FUN_ov57_0211f914: ; 0x0211F914
 	ldmgtfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r11, _02120234 ; =gSprButtonCtrl
 	ldr r0, [r11]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211F9C4
 	ldr r0, [r11]

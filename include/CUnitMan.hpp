@@ -117,6 +117,11 @@ typedef struct Unit {
 
     BOOL isActive(void);
     BOOL isOnField(void);
+    u16 getUnitId(void);
+    int getTeamIdx(void);
+    void setTeamIdx(int teamIdx);
+    BOOL isGoalkeeper(void);
+    void addStatusFlags(u16 flags);
 } Unit;
 
 class CUnitMan
@@ -124,6 +129,9 @@ class CUnitMan
 public:
     CUnitMan();
     virtual ~CUnitMan();
+
+    void removeCompanion(s16 companionIdx);
+    Unit *findUnitByNo(u16 unitNo);
 
 private:
     Unit *units;
@@ -153,6 +161,7 @@ struct SUniformInfo {
 
 BOOL IsLocalLinkMatch(void);
 BOOL IsWirelessBattle(void);
+extern CUnitMan *gActiveUnitMan;
 SUniformInfo *GetUniformInfo(u16 wearNo);
 BOOL IsUserTeam(int teamIdx);
 BOOL IsSameTeam(int unitIdxA, int unitIdxB);

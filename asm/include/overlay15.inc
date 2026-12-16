@@ -31,7 +31,7 @@
 .public FUN_02045b74
 .public MI_CpuCopy8
 .public gUtilLogic
-.public unk_020A9C40
+.public gRpgWorld
 .public DWC_UpdateConnection
 .public DWC_NdProcess
 .public _Z21SetupMainGraphicsModei

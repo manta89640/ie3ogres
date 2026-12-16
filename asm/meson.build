@@ -57,7 +57,7 @@ ie3ogre_asm += files(
     'overlay27/overlay27.s',
     'overlay28/overlay28.s',
     'overlay29/overlay29.s',
-    'overlay30/overlay30.s',
+    'overlay30/ov30_data.s',
     'overlay31/overlay31.s',
     'overlay32/overlay32.s',
     'overlay33/overlay33.s',

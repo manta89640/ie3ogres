@@ -65,13 +65,13 @@
 .public FUN_ov16_0210e7d0
 .public FUN_ov16_0210efac
 .public FUN_ov0_020cd110
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+.public _ZN9CRpgWorld15setScriptResultEii
 .public FUN_ov0_020cd104
-.public unk_020A9C40
+.public gRpgWorld
 .public FUN_ov16_0210f48c
 .public _Z17BuildPracticePathPcPKcii
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public gSprAnimCtrl
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
@@ -97,7 +97,7 @@
 .public FUN_ov16_0210e0d8
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public FUN_ov0_020cd0ec
-.public _ZN17UnkClass_020A9C4012FUN_02045b40Eii
+.public _ZN9CRpgWorld18setPendingJoinUnitEii
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

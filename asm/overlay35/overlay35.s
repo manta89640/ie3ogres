@@ -2191,7 +2191,7 @@ _0211BD00: .word unk_0209B13C
 _0211BD04: .word gGameData
 _0211BD08: .word 0x00001423
 _0211BD0C: .word gUtilLogic
-_0211BD10: .word unk_020A9C40
+_0211BD10: .word gRpgWorld
 _0211BD14: .word unk_020A1248
 _0211BD18: .word gWirelessUtil
 	arm_func_end FUN_ov35_0211ba44

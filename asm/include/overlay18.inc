@@ -19,7 +19,7 @@
 .public g3DPlaneCtrl
 .public gAllocator
 .public unk_020A1240
-.public unk_020A9C40
+.public gRpgWorld
 .public _ZN7Archive19SFPGetOffsetAndSizeEPcS0_PlPm
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public _ZN12C3DPlaneCtrl7destroyEi

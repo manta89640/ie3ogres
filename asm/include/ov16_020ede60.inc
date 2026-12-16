@@ -14,8 +14,8 @@
 .public FUN_02050ce0
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
-.public FUN_0206d5f0
-.public FUN_0206d6d8
+.public _ZN4Unit10getTeamIdxEv
+.public _ZN4Unit12isGoalkeeperEv
 .public _Z10IsUserTeami
 .public _Z14GetUnitTeamIdxP4Unit
 .public FUN_0206ccdc
@@ -30,7 +30,7 @@
 .public FUN_0206d0e8
 .public FUN_0206def8
 .public FUN_ov16_020efa9c
-.public FUN_0206c718
+.public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public gAllocator
 .public _ZN10CAllocator8allocateEm

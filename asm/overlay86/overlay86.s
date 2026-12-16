@@ -1122,7 +1122,7 @@ FUN_ov86_0211adc4: ; 0x0211ADC4
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r7, _0211B14C ; =gSprButtonCtrl
 	ldr r0, [r7]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211AE54
 	ldr r0, [r7]

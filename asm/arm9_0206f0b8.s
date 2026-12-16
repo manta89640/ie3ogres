@@ -840,13 +840,13 @@ FUN_0206fc44: ; 0x0206FC44
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r4
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmnefd sp!, {r3, r4, r5, pc}
 	mov r0, r4
 	mov r1, #0x80
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	mov r2, #3
 	mov r0, r5
 	mov r1, r4
@@ -868,7 +868,7 @@ FUN_0206fca4: ; 0x0206FCA4
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r4
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r3, r4, r5, pc}
@@ -1147,7 +1147,7 @@ _02070074:
 	cmp r1, #0
 	beq _020700EC
 	mov r1, r5
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	ldr r2, [sp, #0x14]
 	ldr r1, [sp, #0xc]
 	mov r0, r10
@@ -1207,7 +1207,7 @@ _02070148:
 	bne _02070180
 	ldr r0, [r6]
 	mov r1, r8
-	bl FUN_0206c5d8
+	bl _ZN8CUnitMan15removeCompanionEs
 _02070180:
 	add r8, r8, #1
 	cmp r8, #0x20
@@ -1226,7 +1226,7 @@ _02070180:
 	mov r2, #0x10
 	bl MI_CpuFill8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020701C4: .word unk_0209A11C
+_020701C4: .word gActiveUnitMan
 	arm_func_end FUN_02070134
 
 	arm_func_start FUN_020701c8
@@ -1319,7 +1319,7 @@ _020702B4:
 _0207030C:
 	mov r1, #0x40
 _02070310:
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	mov r0, r10
 	bl FUN_0206cbf8
 	mov r1, #1
@@ -2266,7 +2266,7 @@ _0207105C:
 	bl _Z7GetUniti
 	movs r8, r0
 	beq _020710B8
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r0, #1
 	bne _020710B8
 	mov r0, r8
@@ -2386,7 +2386,7 @@ _02071208:
 	cmp r0, #0
 	beq _02071254
 	mov r0, r6
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r0, #1
 	bne _02071254
 	ldr r0, [sp, #0x14]
@@ -2421,7 +2421,7 @@ _02071294:
 	bl _Z7GetUniti
 	movs r7, r0
 	beq _02071354
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r8, r4
 	mov r1, #0x6c
 	b _020712D0
@@ -2493,7 +2493,7 @@ _02071394: .word unk_020A1640
 _02071398: .word gGameData
 _0207139C: .word 0x00000808
 _020713A0: .word unk_020A06BC
-_020713A4: .word unk_020A9C40
+_020713A4: .word gRpgWorld
 _020713A8: .word unk_0209143C
 _020713AC: .word gAllocator
 _020713B0: .word unk_02091458
@@ -2503,7 +2503,7 @@ _020713BC: .word gUnitMan
 _020713C0: .word 0x00007FFF
 _020713C4: .word unk_020A06D2
 _020713C8: .word unk_02091488
-_020713CC: .word unk_0209A11C
+_020713CC: .word gActiveUnitMan
 _020713D0: .word unk_02091494
 _020713D4: .word unk_02091498
 _020713D8: .word unk_020914A4
@@ -3181,9 +3181,9 @@ _02071CB8:
 	bl FUN_0206d634
 	mov r0, r5
 	mov r1, #0x21
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	mov r0, r5
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r1, r0
 	ldr r0, _02071D70 ; =gLogicThink
 	bl FUN_0205107c
@@ -3198,7 +3198,7 @@ _02071CB8:
 	bne _02071D20
 	mov r0, r5
 	mov r1, #0x80
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 _02071D20:
 	mov r0, r5
 	bl FUN_0206dcd4
@@ -3218,7 +3218,7 @@ _02071D20:
 	mov r0, r6
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_02071D68: .word unk_0209A11C
+_02071D68: .word gActiveUnitMan
 _02071D6C: .word 0x0000FFFF
 _02071D70: .word gLogicThink
 	arm_func_end FUN_02071c20
@@ -3239,7 +3239,7 @@ FUN_02071d74: ; 0x02071D74
 	ldrneb r1, [sp, #0xc]
 	strneb r1, [r0, #0x83]
 	ldmfd sp!, {r3, pc}
-_02071DAC: .word unk_0209A11C
+_02071DAC: .word gActiveUnitMan
 	arm_func_end FUN_02071d74
 
 	arm_func_start FUN_02071db0
@@ -3935,7 +3935,7 @@ _020725EC:
 	bl FUN_0204fbe8
 	mov r1, r0
 	mov r0, r4
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	b _02072638
 _0207262C:
 	bl FUN_0204fbe8
@@ -4241,7 +4241,7 @@ _020729B4:
 	moveq r0, #0
 	add sp, sp, #0x2bc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-_020729D4: .word unk_0209A11C
+_020729D4: .word gActiveUnitMan
 _020729D8: .word 0x00000FFF
 	arm_func_end FUN_0207290c
 
@@ -4458,7 +4458,7 @@ _02072C58:
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _02072CC0
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r0, #0
 	bne _02072CC0
 	mov r0, r6
@@ -4505,7 +4505,7 @@ _02072CC4:
 	bl FUN_02074040
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02072D1C: .word unk_0209A11C
+_02072D1C: .word gActiveUnitMan
 _02072D20: .word gUnitMan
 _02072D24: .word unk_020A1640
 	arm_func_end FUN_02072b54
@@ -4809,7 +4809,7 @@ _02073124:
 	mov r0, #1
 	add sp, sp, #0x94
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02073168: .word unk_0209A11C
+_02073168: .word gActiveUnitMan
 _0207316C: .word unk_020916A0
 _02073170: .word gAllocator
 _02073174: .word unk_020916BC
@@ -6183,7 +6183,7 @@ _02074194:
 	mov r2, r6
 	bl MI_CpuFill8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_02074200: .word unk_0209A11C
+_02074200: .word gActiveUnitMan
 _02074204: .word 0x2F684BDB
 _02074208: .word unk_02091748
 	arm_func_end FUN_020740a4
@@ -6292,7 +6292,7 @@ _02074328:
 	mov r2, r6
 	bl MI_CpuFill8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02074394: .word unk_0209A11C
+_02074394: .word gActiveUnitMan
 _02074398: .word 0x2F684BDB
 _0207439C: .word unk_02091764
 	arm_func_end FUN_0207420c

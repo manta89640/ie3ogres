@@ -66,7 +66,7 @@
 .public FUN_02045b74
 .public unk_0209B13C
 .public gUtilLogic
-.public unk_020A9C40
+.public gRpgWorld
 .public unk_020A1248
 .public _ZdlPv
 .public FX_Sqrt

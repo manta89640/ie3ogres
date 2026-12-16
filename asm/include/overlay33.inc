@@ -2,7 +2,7 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gSceneParams
 .public FUN_02046370
-.public unk_020A9C40
+.public gRpgWorld
 .public FUN_020466c0
 .public gWirelessUtil
 .public _Z21GetWirelessRecvPacketii

@@ -48,7 +48,7 @@
 .public _Z21SetupMainGraphicsModei
 .public _ZN11MoviePlayer12FUN_0202e958Ev
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public STD_GetStringLength
 .public _Z11SetNextMode8GameMode
 .public gKeysRepeated

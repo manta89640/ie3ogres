@@ -1,15 +1,15 @@
 .public FUN_0207420c
 .public FUN_020740a4
-.public unk_0209A11C
+.public gActiveUnitMan
 .public gLogicThink
 .public FUN_0206c158
 .public FUN_0206c62c
 .public gUnitMan
 .public FUN_0206c6fc
-.public FUN_0206c718
+.public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9isOnFieldEv
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_0206d824
 .public FUN_0205107c
 .public FUN_0205106c
@@ -57,7 +57,7 @@
 .public gUtilGame
 .public ov16_021178A4
 .public gWearSetFile
-.public FUN_0206d6d8
+.public _ZN4Unit12isGoalkeeperEv
 .public FUN_0206d8b8
 .public MIi_CpuCopy16
 .public MIi_CpuClear16

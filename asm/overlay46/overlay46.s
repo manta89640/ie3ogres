@@ -5009,7 +5009,7 @@ FUN_ov46_0211e47c: ; 0x0211E47C
 	beq _0211E564
 	ldr r0, _0211E574 ; =gUnitMan
 	mov r1, r8
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	cmp r0, #0
 	beq _0211E4E4
 	mov r1, r5
@@ -5271,7 +5271,7 @@ _0211E848:
 	ldr r0, _0211E9E4 ; =0x020A9C40
 	mov r1, #0x66
 	mov r2, #0
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldr r0, _0211E9E0 ; =gAudioPlayer
 	mov r1, #6
 	bl _ZN11AudioPlayer10playEffectEi
@@ -5375,7 +5375,7 @@ _0211E9D0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211E9DC: .word gSprButtonCtrl
 _0211E9E0: .word gAudioPlayer
-_0211E9E4: .word unk_020A9C40
+_0211E9E4: .word gRpgWorld
 	arm_func_end FUN_ov46_0211e724
 
 	arm_func_start FUN_ov46_0211e9e8
@@ -6047,7 +6047,7 @@ _0211F2E0:
 	ldrh r2, [r2, #0xa]
 	ldr r6, _0211F394 ; =0x00000FFF
 	and r2, r2, r6
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldr r2, [r4, #0x4f8]
 	ldrb r3, [r4, #0x3d7]
 	mov r0, r4
@@ -6061,7 +6061,7 @@ _0211F2E0:
 _0211F384: .word gLogicThink
 _0211F388: .word gAudioPlayer
 _0211F38C: .word gSprButtonCtrl
-_0211F390: .word unk_020A9C40
+_0211F390: .word gRpgWorld
 _0211F394: .word 0x00000FFF
 _0211F398: .word unk_02099EA4
 	arm_func_end FUN_ov46_0211f2a4
@@ -6098,7 +6098,7 @@ FUN_ov46_0211f3d4: ; 0x0211F3D4
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, [r8]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211F428
 	ldr r0, [r8]
@@ -6262,7 +6262,7 @@ _0211F60C:
 	ldr r0, _0211F874 ; =0x020A9C40
 	mov r1, #0x66
 	mov r2, #0
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211F658:
 	ldr r0, [r8]
@@ -6412,7 +6412,7 @@ _0211F830:
 _0211F868: .word gSprAnimCtrl
 _0211F86C: .word gSprButtonCtrl
 _0211F870: .word gAudioPlayer
-_0211F874: .word unk_020A9C40
+_0211F874: .word gRpgWorld
 	arm_func_end FUN_ov46_0211f3d4
 
 	arm_func_start FUN_ov46_0211f878
@@ -8037,7 +8037,7 @@ _02120EF0:
 	bl FUN_0204fbe8
 	mov r1, r0
 	mov r0, r4
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	cmp r0, #0
 	beq _02120F30
 	bl FUN_0206cc34

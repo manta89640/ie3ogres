@@ -50,6 +50,7 @@ public:
     u16 getMatchFieldId(void);
     STacticsCmdInfo *getTacticsCmdInfo(u16 tacticsId);
     int getUnitParam(Unit *unit, int param, int reserved);
+    BOOL recruitUnit(int teamIdx, u16 unitNo, int positionIdx, u8 joinFlags, int level, bool silent);
     void FUN_0204eba0(void);
     void FUN_0206f1e0(void);
     void FUN_0206f244(void);

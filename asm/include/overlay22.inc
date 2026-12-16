@@ -118,14 +118,14 @@
 .public gPlayLoader
 .public gScriptFileCode
 .public unk_02099E8D
-.public unk_020A9C40
+.public gRpgWorld
 .public _ZN12C3DPlaneCtrl6createEib
 .public FUN_ov16_0210eab4
 .public FUN_0205107c
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0204fca0
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public FUN_0206cbf8

@@ -49,12 +49,12 @@ FUN_ov39_02119f58: ; 0x02119F58
 	ldr r0, [r6]
 	mov r4, r1
 	mov r7, r2
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r6]
 	mov r1, r4
-	bl FUN_ov16_0210f400
+	bl _ZN14CSprButtonCtrl10handleKeysEt
 	ldr r0, [r5, #0x24]
 	strh r7, [r5, #0xa]
 	cmp r0, #0

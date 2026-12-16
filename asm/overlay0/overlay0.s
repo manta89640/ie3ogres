@@ -1693,7 +1693,7 @@ _020BE190:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020BE1C0: .word g3DDevice
 _020BE1C4: .word gAudioPlayer
-_020BE1C8: .word unk_020A9C40
+_020BE1C8: .word gRpgWorld
 _020BE1CC: .word gPlayLoader
 	arm_func_end FUN_ov0_020be0dc
 
@@ -2601,7 +2601,7 @@ _020BEE74: .word ov0_020D58DC
 _020BEE78: .word ov0_020D58E0
 _020BEE7C: .word ov0_020D6100
 _020BEE80: .word gSprButtonCtrl
-_020BEE84: .word unk_020A9C40
+_020BEE84: .word gRpgWorld
 _020BEE88: .word ov0_020D58EC
 _020BEE8C: .word ov0_020D58F8
 _020BEE90: .word ov0_020D5930
@@ -3633,7 +3633,7 @@ _020BFC34:
 	ldmfd sp!, {r4, r5, r6, r7, r8, lr}
 	add sp, sp, #0x10
 	bx lr
-_020BFC50: .word unk_020A9C40
+_020BFC50: .word gRpgWorld
 	arm_func_end FUN_ov0_020bfbb4
 
 	arm_func_start FUN_ov0_020bfc54
@@ -4047,7 +4047,7 @@ _020C01D0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020C01DC: .word g2DAdventureLogic
 _020C01E0: .word 0x0000C350
-_020C01E4: .word unk_020A9C40
+_020C01E4: .word gRpgWorld
 	arm_func_end FUN_ov0_020c0044
 
 	arm_func_start FUN_ov0_020c01e8
@@ -4179,7 +4179,7 @@ _020C03A0:
 	mov r0, #0
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_020C03AC: .word unk_020A9C40
+_020C03AC: .word gRpgWorld
 _020C03B0: .word gCameraCtrl
 	arm_func_end FUN_ov0_020c0238
 
@@ -4232,7 +4232,7 @@ FUN_ov0_020c03b4: ; 0x020C03B4
 	add sp, sp, #0x24
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _020C046C: .word gCameraCtrl
-_020C0470: .word unk_020A9C40
+_020C0470: .word gRpgWorld
 	arm_func_end FUN_ov0_020c03b4
 
 	arm_func_start FUN_ov0_020c0474
@@ -4568,7 +4568,7 @@ _020C085C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020C08F8: .word g2DAdventureLogic
 _020C08FC: .word 0x88888889
-_020C0900: .word unk_020A9C40
+_020C0900: .word gRpgWorld
 	arm_func_end FUN_ov0_020c0788
 
 	arm_func_start FUN_ov0_020c0904
@@ -4713,7 +4713,7 @@ _020C0ADC:
 _020C0AE4: .word g2DAdventureLogic
 _020C0AE8: .word gPlayLoader
 _020C0AEC: .word gDungeonManager
-_020C0AF0: .word unk_020A9C40
+_020C0AF0: .word gRpgWorld
 	arm_func_end FUN_ov0_020c0904
 
 	arm_func_start FUN_ov0_020c0af4
@@ -5126,7 +5126,7 @@ _020C10F4:
 	add sp, sp, #0xe8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C1118: .word g2DAdventureLogic
-_020C111C: .word unk_020A9C40
+_020C111C: .word gRpgWorld
 _020C1120: .word ov0_020D4E9C
 _020C1124: .word gCameraCtrl
 	arm_func_end FUN_ov0_020c0af4
@@ -5387,7 +5387,7 @@ _020C149C:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C14B4: .word g2DAdventureLogic
-_020C14B8: .word unk_020A9C40
+_020C14B8: .word gRpgWorld
 	arm_func_end FUN_ov0_020c1360
 
 	arm_func_start FUN_ov0_020c14bc
@@ -6254,7 +6254,7 @@ _020C2118: .word gAudioPlayer
 _020C211C: .word unk_02099E94
 _020C2120: .word unk_020A1640
 _020C2124: .word gPlayLoader
-_020C2128: .word unk_020A9C40
+_020C2128: .word gRpgWorld
 	arm_func_end FUN_ov0_020c1850
 
 	arm_func_start FUN_ov0_020c212c
@@ -6392,7 +6392,7 @@ _020C22F8:
 	mov r0, r4
 	bl FUN_0204590c
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C2304: .word unk_020A9C40
+_020C2304: .word gRpgWorld
 _020C2308: .word g3DDevice
 _020C230C: .word unk_020AA044
 	arm_func_end FUN_ov0_020c2260
@@ -6875,7 +6875,7 @@ _020C29B8:
 	strb r0, [r10, #0x1f]
 	add sp, sp, #0x44
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020C29C8: .word unk_020A9C40
+_020C29C8: .word gRpgWorld
 _020C29CC: .word g2DAdventureLogic
 _020C29D0: .word 0x60DB9391
 _020C29D4: .word 0x000028BE
@@ -7601,7 +7601,7 @@ FUN_ov0_020c33a4: ; 0x020C33A4
 	bl FUN_ov0_020ccc20
 	ldmfd sp!, {r4, pc}
 _020C33E8: .word gDeltaTime
-_020C33EC: .word unk_020A9C40
+_020C33EC: .word gRpgWorld
 _020C33F0: .word g2DAdventureLogic
 	arm_func_end FUN_ov0_020c33a4
 
@@ -7672,9 +7672,9 @@ _020C34C4:
 	movls r0, #0
 	add sp, sp, #0x2ec
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020C34E4: .word unk_020A9C40
+_020C34E4: .word gRpgWorld
 _020C34E8: .word gLogicThink
-_020C34EC: .word unk_0209A11C
+_020C34EC: .word gActiveUnitMan
 	arm_func_end FUN_ov0_020c33f4
 
 	arm_func_start FUN_ov0_020c34f0
@@ -7784,7 +7784,7 @@ _020C3644:
 	bl FUN_ov0_020ccc20
 	ldmfd sp!, {r4, r5, r6, pc}
 _020C367C: .word gPlayLoader
-_020C3680: .word unk_020A9C40
+_020C3680: .word gRpgWorld
 _020C3684: .word gDeltaTime
 _020C3688: .word gConfig
 _020C368C: .word ov0_020D5AE0
@@ -7803,7 +7803,7 @@ FUN_ov0_020c369c: ; 0x020C369C
 	ldr r0, _020C36C0 ; =gLogicThink
 	bl FUN_020727a8
 	ldmfd sp!, {r3, pc}
-_020C36BC: .word unk_020A9C40
+_020C36BC: .word gRpgWorld
 _020C36C0: .word gLogicThink
 	arm_func_end FUN_ov0_020c369c
 
@@ -8163,7 +8163,7 @@ _020C3BC0: .word ov0_020D6100
 _020C3BC4: .word FUN_ov0_020c6dcc
 _020C3BC8: .word FUN_ov0_020c6dd8
 _020C3BCC: .word ov0_020D57DC
-_020C3BD0: .word unk_020A9C40
+_020C3BD0: .word gRpgWorld
 _020C3BD4: .word g3DDevice
 _020C3BD8: .word gSprButtonCtrl
 _020C3BDC: .word gSprAnimCtrl
@@ -9046,7 +9046,7 @@ _020C4838:
 _020C4874: .word ov0_020D6100
 _020C4878: .word gDeltaTime
 _020C487C: .word g2DGChar
-_020C4880: .word unk_020A9C40
+_020C4880: .word gRpgWorld
 _020C4884: .word g2DAdventureLogic
 _020C4888: .word g3DGameMapObject
 _020C488C: .word gPlayLoader
@@ -9586,7 +9586,7 @@ _020C4FF0: .word ov0_020D6100
 _020C4FF4: .word g3DDevice
 _020C4FF8: .word gSprButtonCtrl
 _020C4FFC: .word gSprAnimCtrl
-_020C5000: .word unk_020A9C40
+_020C5000: .word gRpgWorld
 _020C5004: .word ov0_020D619C
 _020C5008: .word g2DAdventureLogic
 _020C500C: .word 0x00000192
@@ -9665,7 +9665,7 @@ FUN_ov0_020c5054: ; 0x020C5054
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r7, _020C517C ; =gSprButtonCtrl
 	ldr r0, [r7]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _020C5144
 	ldr r0, [r7]
@@ -9686,7 +9686,7 @@ _020C5144:
 	mov r2, r4
 	bl FUN_ov0_020c1850
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020C516C: .word unk_020A9C40
+_020C516C: .word gRpgWorld
 _020C5170: .word gPlayLoader
 _020C5174: .word unk_0209A3E0
 _020C5178: .word gSprAnimCtrl
@@ -9982,7 +9982,7 @@ _020C55A8:
 	add sp, sp, #0x20
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _020C55C4: .word ov0_020D6100
-_020C55C8: .word unk_020A9C40
+_020C55C8: .word gRpgWorld
 _020C55CC: .word gPlayLoader
 _020C55D0: .word gSprAnimCtrl
 _020C55D4: .word unk_0209A3E0
@@ -11342,7 +11342,7 @@ _020C69DC:
 _020C69E4: .word ov0_020D581C
 _020C69E8: .word ov0_020D4EB4
 _020C69EC: .word gDungeonManager
-_020C69F0: .word unk_020A9C40
+_020C69F0: .word gRpgWorld
 _020C69F4: .word 0x000003E9
 _020C69F8: .word gPlayLoader
 _020C69FC: .word ov0_020D5B9C
@@ -11590,7 +11590,7 @@ _020C6D50:
 	mov r0, #0
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, pc}
-_020C6D5C: .word unk_020A9C40
+_020C6D5C: .word gRpgWorld
 _020C6D60: .word 0x00000192
 _020C6D64: .word gPlayLoader
 	arm_func_end FUN_ov0_020c6ca8
@@ -12763,7 +12763,7 @@ _020C7C88:
 	blt _020C7C88
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, pc}
-_020C7CE0: .word unk_020A9C40
+_020C7CE0: .word gRpgWorld
 _020C7CE4: .word 0x0000010A
 _020C7CE8: .word 0xC0004800
 	arm_func_end FUN_ov0_020c7b90
@@ -12833,7 +12833,7 @@ _020C7DCC:
 	blt _020C7D54
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020C7DE0: .word unk_020A9C40
+_020C7DE0: .word gRpgWorld
 _020C7DE4: .word 0x0000014A
 	arm_func_end FUN_ov0_020c7cec
 
@@ -14464,7 +14464,7 @@ _020C945C:
 	mov r0, #4
 	str r0, [r6, #0x14]
 	ldmfd sp!, {r4, r5, r6, pc}
-_020C946C: .word unk_020A9C40
+_020C946C: .word gRpgWorld
 _020C9470: .word 0x04001000
 _020C9474: .word gPlayLoader
 _020C9478: .word gGameData

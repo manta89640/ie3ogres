@@ -26,7 +26,7 @@
 .public _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 .public _Z14GetUserTeamIdxv
 .public _ZN14CScreenManager8popSceneE12EngineSelect
-.public unk_020A9C40
+.public gRpgWorld
 .public gSceneParams
 .public g2DAdventureLogic
 .public unk_0208FCF8
@@ -335,8 +335,8 @@
 .public FUN_ov126_0212fab8
 .public FUN_ov132_02148e5c
 .public FX_Atan2Idx
-.public FUN_ov1_020e3c14
-.public FUN_0206d5f0
+.public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_ov132_021488a0
 .public FUN_ov16_020efd3c
 .public g3DFieldSprite
@@ -351,7 +351,7 @@
 .public FUN_ov1_020e3b14
 .public FUN_0206da98
 .public FUN_ov132_02148610
-.public unk_0209A7FC
+.public gFieldBounds
 .public _Z7GetUniti
 .public FUN_ov1_020e2830
 .public FUN_ov126_0212f530
@@ -361,7 +361,7 @@
 .public FUN_ov126_02139c58
 .public FUN_ov16_020f07d0
 .public FUN_ov132_0213f368
-.public FUN_0206d6d8
+.public _ZN4Unit12isGoalkeeperEv
 .public _Z14GetUnitTeamIdxP4Unit
 .public FUN_ov132_02145c40
 .public unk_0208FF04

@@ -41,7 +41,7 @@ FUN_ov58_02119f00: ; 0x02119F00
 	ldmfd sp!, {r3, r4, r5, pc}
 _02119F88: .word gSprButtonCtrl
 _02119F8C: .word gSprAnimCtrl
-_02119F90: .word unk_020A9C40
+_02119F90: .word gRpgWorld
 _02119F94: .word 0x30C30C31
 	arm_func_end FUN_ov58_02119f00
 
@@ -156,12 +156,12 @@ FUN_ov58_0211a0d8: ; 0x0211A0D8
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r5, _0211A1E4 ; =gSprButtonCtrl
 	ldr r0, [r5]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_ov16_0210f400
+	bl _ZN14CSprButtonCtrl10handleKeysEt
 	ldr r0, _0211A1E8 ; =0x0209A454
 	ldr r0, [r0]
 	cmp r0, #1
@@ -1143,7 +1143,7 @@ _0211AE68:
 	blt _0211AE14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211AE78: .word 0x30C30C31
-_0211AE7C: .word unk_020A9C40
+_0211AE7C: .word gRpgWorld
 	arm_func_end FUN_ov58_0211ad68
 
 	arm_func_start FUN_ov58_0211ae80
@@ -1297,7 +1297,7 @@ _0211B074:
 	bl FUN_ov58_0211b3c4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211B088: .word gAudioPlayer
-_0211B08C: .word unk_020A9C40
+_0211B08C: .word gRpgWorld
 	arm_func_end FUN_ov58_0211ae80
 
 	arm_func_start FUN_ov58_0211b090
@@ -1326,7 +1326,7 @@ FUN_ov58_0211b0c4: ; 0x0211B0C4
 	ldr r0, [r5]
 	mov r6, #0
 	str r6, [sp, #8]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211B1A4
 	ldr r0, [r5]
@@ -1572,7 +1572,7 @@ FUN_ov58_0211b3c4: ; 0x0211B3C4
 	mov r2, #0x82
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211B40C: .word unk_020A9C40
+_0211B40C: .word gRpgWorld
 _0211B410: .word gPlayLoader
 	arm_func_end FUN_ov58_0211b3c4
 
@@ -1597,7 +1597,7 @@ _0211B428:
 	add sp, sp, #0x40
 	ldmfd sp!, {r3, pc}
 _0211B458: .word ov58_0211B7B0
-_0211B45C: .word unk_020A9C40
+_0211B45C: .word gRpgWorld
 	arm_func_end FUN_ov58_0211b414
 
 	arm_func_start FUN_ov58_0211b460

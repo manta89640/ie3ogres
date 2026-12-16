@@ -56,6 +56,7 @@ ie3ogre_cpp += files(
     'playscreen/CMainPlayScreenInit.cpp',
     'playscreen/CMainPlayScreenBeginGame.cpp',
     'playscreen/CMainPlayScreenEvent3D.cpp',
+    'playscreen/CMainPlayScreenJoinField.cpp',
     'playscreen/CMainPlayScreenWcErr.cpp',
     'playscreen/CSubPlayScreenShoot.cpp',
     'playscreen/CSubPlayScreenAntiShoot.cpp',

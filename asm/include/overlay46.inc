@@ -74,7 +74,7 @@
 .public FUN_0206c62c
 .public FUN_0206c788
 .public FUN_0206c300
-.public FUN_0206c718
+.public _ZN8CUnitMan12findUnitByNoEt
 .public MIi_CpuCopyFast
 .public FUN_0204bd64
 .public FUN_0206dcd4
@@ -88,8 +88,8 @@
 .public FUN_ov16_0210ee78
 .public FUN_ov16_0210e7d0
 .public FUN_ov16_0210efac
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
-.public unk_020A9C40
+.public _ZN9CRpgWorld15setScriptResultEii
+.public gRpgWorld
 .public FUN_ov16_0210f48c
 .public OS_GetTick
 .public _ll_udiv
@@ -98,7 +98,7 @@
 .public FUN_ov16_020edfd0
 .public unk_02099EA4
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public gSprAnimCtrl
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484

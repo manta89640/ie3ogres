@@ -11,7 +11,7 @@
 .public FUN_ov126_02138694
 .public FUN_ov126_021386cc
 .public _Z14GetUnitTeamIdxP4Unit
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_020404cc
 .public _ZN9CUtilGame14resetMatchSlotEv
 .public _ZN9CUtilGame21getCurrentShootRecordEv
@@ -29,7 +29,7 @@
 .public FUN_0204a2c4
 .public FUN_0206daf8
 .public FUN_01ffba50
-.public FUN_ov1_020e3c14
+.public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 .public FUN_020724dc
 .public unk_0209A114
 .public gBall
@@ -47,7 +47,7 @@
 .public unk_0209A2E0
 .public FUN_02040aa8
 .public FUN_0206dadc
-.public FUN_0206d620
+.public _ZN4Unit14addStatusFlagsEt
 .public FUN_0206da78
 .public FUN_ov16_020f066c
 .public gWirelessUtil
@@ -113,7 +113,7 @@
 .public FUN_ov126_021393a8
 .public FUN_ov126_021395f4
 .public FUN_01ffb1b0
-.public unk_0209A7FC
+.public gFieldBounds
 .public FUN_02040118
 .public FUN_01ffb9b0
 .public _ZN11CLogicThink12FUN_020731a4Ev
@@ -165,7 +165,7 @@
 .public _Z14GetUnitTeamIdxi
 .public FUN_0206d6b0
 .public _Z14GetUserTeamIdxv
-.public FUN_ov16_020efd94
+.public _Z16ScreenToFieldPosiiPlS_
 .public FUN_ov126_0212eab0
 .public FUN_ov126_0212ec50
 .public FUN_ov126_0212eca8
@@ -235,7 +235,7 @@
 .public unk_0209A80C
 .public unk_0209A81C
 .public _ZN9CUtilGame24getAntiShootRecordBeforeEi
-.public FUN_0206d6d8
+.public _ZN4Unit12isGoalkeeperEv
 .public FUN_0206da14
 .public FUN_ov1_020de240
 .public FUN_ov1_020de5dc
@@ -363,7 +363,7 @@
 .public FUN_ov126_02139c8c
 .public FUN_ov126_0213a17c
 .public FUN_ov126_02138d98
-.public FUN_ov126_0213939c
+.public _ZN9CUtilGame11getTeamUnitEii
 .public FUN_0203bbf0
 .public FUN_0203bd48
 .public FUN_0203bdcc
@@ -400,13 +400,13 @@
 .public FUN_0203ba04
 .public FUN_0204af94
 .public FUN_0204af64
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_02071c18
 .public FUN_02071bd8
 .public FUN_ov126_02139af0
 .public FUN_020463c4
-.public FUN_ov1_020e4304
-.public unk_020A9C40
+.public _ZN14C3DFieldSprite15setDisplayFlagsEi
+.public gRpgWorld
 .public FUN_020726c8
 .public FUN_0203cb74
 .public FUN_0203dc00

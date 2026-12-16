@@ -158,6 +158,11 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
   reloc target that is fine. The first argument is the single new object and the rest are
   originals, so when part of a TU moves to a new `*_data.s`, objcmp shows the data as
   mismatched; check `.text` with objcmp and let `make` verify the data.
+- A constant built as `rsb rN, rK, #imm` from a register holding 1 (or `mov rK, #1` hoisted above a call that
+  doesn't use it) means a `BOOL x = TRUE;` local under `#pragma opt_propagation off`, defined before the first call.
+  An `ldm` of a global struct in an odd order: `const T *p = &gGlobal;` under the same pragma.
+- If the `arm9_init.hpp` fx32 statics land in another order than the ROM and moving the TU's own tables doesn't
+  fix it, keep tables, `.init`/`.sinit` and the fx32 block in `asm/overlayNN/ovNN_data.s` before the C object.
 - The tree is shared with other sessions: don't `git rm` (it stages into the shared index,
   and another session's commit can pick it up). Use plain `rm` and stage by name at commit.
 

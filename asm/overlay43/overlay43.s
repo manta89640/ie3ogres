@@ -241,7 +241,7 @@ FUN_ov43_0211a1f0: ; 0x0211A1F0
 	orr r1, r1, r5
 	mov r1, r1, lsl #0x10
 	mov r4, r1, lsr #0x10
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	ldrne r0, [r7]
 	addne r0, r0, #0xf00
@@ -1266,21 +1266,21 @@ _0211AFEC:
 	cmp r0, #0
 	beq _0211B068
 	mov r0, r5
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	ldr r0, [sp, #4]
 	bl FUN_0204fca0
 	cmp r0, #0
 	beq _0211B068
 	mov r0, r5
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_020502a8
 	cmp r0, #0
 	bne _0211B068
 	mov r0, r5
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	ldrb r1, [r4, #0x15c]
 	add r9, r9, #1
 	mov r2, r1, lsl #1
@@ -1380,7 +1380,7 @@ _0211B150:
 	add r1, r8, #0x600
 	mov r0, r5
 	strh r2, [r1, #0x50]
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r8, #0x600
 	strh r0, [r1, #0x52]
 	ldr r0, _0211B6A8 ; =gLogicThink
@@ -1518,7 +1518,7 @@ _0211B36C:
 	add r1, r9, #0xc00
 	mov r0, r5
 	strh r2, [r1, #0x10]
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r9, #0xc00
 	strh r0, [r1, #0x12]
 	mov r0, r7
@@ -2425,7 +2425,7 @@ FUN_ov43_0211c040: ; 0x0211C040
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, pc}
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r6, #0x190
 	add r1, r1, #0x3000
 	add r1, r1, r5, lsl #3
@@ -2446,7 +2446,7 @@ FUN_ov43_0211c084: ; 0x0211C084
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, pc}
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r6, #0x1a0
 	add r1, r1, #0x3000
 	add r1, r1, r5, lsl #3
@@ -6160,7 +6160,7 @@ _0211F460:
 	cmp r9, #0x10
 	blt _0211F408
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211F470: .word unk_0209A11C
+_0211F470: .word gActiveUnitMan
 	arm_func_end FUN_ov43_0211f380
 
 	arm_func_start FUN_ov43_0211f474

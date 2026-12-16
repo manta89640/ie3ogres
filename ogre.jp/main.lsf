@@ -525,7 +525,8 @@ Overlay overlay29
 Overlay overlay30
 {
 	After overlay16
-	Object main.nef.p/asm_overlay30_overlay30.s.o
+	Object main.nef.p/asm_overlay30_ov30_data.s.o
+	Object main.nef.p/src_playscreen_CMainPlayScreenJoinField.cpp.o
 }
 Overlay overlay31
 {

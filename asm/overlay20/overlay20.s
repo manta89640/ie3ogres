@@ -542,7 +542,7 @@ _0211A634:
 	bl FUN_ov16_020efa9c
 	cmp r0, #0
 	beq _0211A674
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	str r8, [sp]
 	str r8, [sp, #4]
 	str r7, [sp, #8]
@@ -572,7 +572,7 @@ FUN_ov20_0211a690: ; 0x0211A690
 	bl FUN_ov16_020efa9c
 	cmp r0, #0
 	beq _0211A6C0
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r5, #0xa0
 	bl FUN_ov16_020f5738
 	and r4, r0, #0xff
@@ -771,7 +771,7 @@ _0211A90C:
 	ldr r2, [r5, #0xac]
 	ldr r0, _0211A9F4 ; =0x020A9C40
 	mov r1, #0xc9
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A958:
 	mov r0, r5
@@ -787,7 +787,7 @@ _0211A958:
 	ldrh r2, [r5, #0xdc]
 	ldr r0, _0211A9F4 ; =0x020A9C40
 	mov r1, #0xcc
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A994:
 	mov r0, r5
@@ -801,7 +801,7 @@ _0211A994:
 	ldr r0, _0211A9F4 ; =0x020A9C40
 	mov r1, #0xcf
 	mov r2, #0
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A9C8:
 	mov r2, #0
@@ -812,10 +812,10 @@ _0211A9C8:
 	ldrh r2, [r5, #0xdc]
 	ldr r0, _0211A9F4 ; =0x020A9C40
 	mov r1, #0xd2
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A9F0: .word gSprButtonCtrl
-_0211A9F4: .word unk_020A9C40
+_0211A9F4: .word gRpgWorld
 	arm_func_end FUN_ov20_0211a8d4
 
 	arm_func_start FUN_ov20_0211a9f8
@@ -3952,7 +3952,7 @@ FUN_ov20_0211d670: ; 0x0211D670
 	addne sp, sp, #4
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r0, [r4]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211D6EC
 	ldr r0, [r4]
@@ -4010,7 +4010,7 @@ _0211D724:
 	ldr r0, _0211DCA0 ; =0x020A9C40
 	mov r2, r6
 	mov r1, #0xd4
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	b _0211D8D0
 _0211D7A4:
 	ldr r0, _0211DCA4 ; =gAudioPlayer
@@ -4054,7 +4054,7 @@ _0211D824:
 	ldr r0, _0211DCA0 ; =0x020A9C40
 	mov r2, r6
 	mov r1, #0xca
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	mov r0, r9
 	mov r1, r6
 	bl FUN_ov20_0211c5b4
@@ -4159,7 +4159,7 @@ _0211D998:
 	ldr r0, _0211DCA0 ; =0x020A9C40
 	mov r1, #0xd0
 	mov r2, #0
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldr r0, _0211DCA8 ; =0x02099F44
 	ldr r0, [r0]
 	bl FUN_ov131_0213c5fc
@@ -4173,7 +4173,7 @@ _0211D9CC:
 	ldr r0, _0211DCA0 ; =0x020A9C40
 	mov r2, r6
 	mov r1, #0xd1
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	mov r0, r9
 	mov r1, r6
 	bl FUN_ov20_0211c5b4
@@ -4263,7 +4263,7 @@ _0211DAB8:
 	ldr r0, _0211DCA0 ; =0x020A9C40
 	and r2, r1, r5
 	mov r1, #0xce
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldr r0, [r4]
 	mov r1, #0xc
 	bl FUN_ov16_0210efac
@@ -4290,7 +4290,7 @@ _0211DB88:
 	ldr r0, _0211DCA0 ; =0x020A9C40
 	mov r1, #0xd3
 	mov r2, #0
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldr r0, [r4]
 	mov r1, #0xc
 	bl FUN_ov16_0210efac
@@ -4360,7 +4360,7 @@ _0211DC90: .word gSprAnimCtrl
 _0211DC94: .word gSprButtonCtrl
 _0211DC98: .word 0x00000FFF
 _0211DC9C: .word gUnitMan
-_0211DCA0: .word unk_020A9C40
+_0211DCA0: .word gRpgWorld
 _0211DCA4: .word gAudioPlayer
 _0211DCA8: .word gUtilLogic
 _0211DCAC: .word gLogicThink
@@ -4573,7 +4573,7 @@ _0211DF50:
 	mov r2, r2, lsl #0x10
 	mov r3, r4
 	mov r2, r2, lsr #0x10
-	bl FUN_0204c778
+	bl _ZN11CLogicThink11recruitUnitEitihib
 	cmp r0, #0
 	addeq r1, r10, r8, lsl #3
 	subeq r0, r6, #1
@@ -4784,15 +4784,15 @@ FUN_ov20_0211e118: ; 0x0211E118
 	ldr r0, _0211E2A0 ; =0x020A9C40
 	mov r1, #0xc8
 	mov r2, r7
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	str r7, [r4, #0x390]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211E28C: .word gSprButtonCtrl
 _0211E290: .word gSprAnimCtrl
 _0211E294: .word gLogicThink
-_0211E298: .word unk_0209A11C
+_0211E298: .word gActiveUnitMan
 _0211E29C: .word g3DPlaneCtrl
-_0211E2A0: .word unk_020A9C40
+_0211E2A0: .word gRpgWorld
 	arm_func_end FUN_ov20_0211e118
 
 	arm_func_start FUN_ov20_0211e2a4
@@ -5032,7 +5032,7 @@ FUN_ov20_0211e5a0: ; 0x0211E5A0
 	ldr r0, _0211E628 ; =0x020A9C40
 	mov r1, #0xcb
 	mov r2, #0
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldr r0, _0211E62C ; =gSprButtonCtrl
 	ldr r0, [r0]
 	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
@@ -5045,9 +5045,9 @@ FUN_ov20_0211e5a0: ; 0x0211E5A0
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldmfd sp!, {r4, pc}
-_0211E620: .word unk_0209A11C
+_0211E620: .word gActiveUnitMan
 _0211E624: .word gUnitMan
-_0211E628: .word unk_020A9C40
+_0211E628: .word gRpgWorld
 _0211E62C: .word gSprButtonCtrl
 _0211E630: .word gSprAnimCtrl
 _0211E634: .word g3DPlaneCtrl

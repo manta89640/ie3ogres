@@ -518,7 +518,7 @@ _0211A638: .word ov29_021236D8
 _0211A63C: .word unk_020A0700
 _0211A640: .word ov29_021236E4
 _0211A644: .word ov29_021236F0
-_0211A648: .word unk_020A9C40
+_0211A648: .word gRpgWorld
 _0211A64C: .word 0x66666667
 _0211A650: .word ov29_021236FC
 _0211A654: .word ov29_0212371C
@@ -778,7 +778,7 @@ _0211A9D8:
 	bl FUN_ov29_0211f2dc
 	mov r1, r8
 	add r0, r9, #0x1a0
-	bl FUN_0206c5d8
+	bl _ZN8CUnitMan15removeCompanionEs
 	add r0, r9, #0x100
 	ldrh r1, [r0, #0xd8]
 	cmp r1, #0
@@ -4383,11 +4383,11 @@ FUN_ov29_0211ddf8: ; 0x0211DDF8
 	mov r1, r4
 	strh r4, [r2, #0xd6]
 	mov r2, #1
-	bl _ZN17UnkClass_020A9C4012FUN_02045b40Eii
+	bl _ZN9CRpgWorld18setPendingJoinUnitEii
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211DE4C: .word gAudioPlayer
 _0211DE50: .word unk_020AF740
-_0211DE54: .word unk_020A9C40
+_0211DE54: .word gRpgWorld
 	arm_func_end FUN_ov29_0211ddf8
 
 	arm_func_start FUN_ov29_0211de58
@@ -5406,11 +5406,11 @@ FUN_ov29_0211ec2c: ; 0x0211EC2C
 	ldr r0, _0211EC8C ; =0x020A9C40
 	strh r1, [r2, #0xd6]
 	ldrb r2, [r5, #0x269]
-	bl _ZN17UnkClass_020A9C4012FUN_02045b40Eii
+	bl _ZN9CRpgWorld18setPendingJoinUnitEii
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211EC84: .word gAudioPlayer
 _0211EC88: .word unk_020AF740
-_0211EC8C: .word unk_020A9C40
+_0211EC8C: .word gRpgWorld
 	arm_func_end FUN_ov29_0211ec2c
 
 	arm_func_start FUN_ov29_0211ec90

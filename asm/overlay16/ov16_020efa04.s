@@ -21,7 +21,7 @@ FUN_ov16_020efa04: ; 0x020EFA04
 	str r7, [r4]
 	bl FUN_020740a4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020EFA44: .word unk_0209A11C
+_020EFA44: .word gActiveUnitMan
 _020EFA48: .word gLogicThink
 	arm_func_end FUN_ov16_020efa04
 
@@ -39,7 +39,7 @@ FUN_ov16_020efa4c: ; 0x020EFA4C
 	bl FUN_0206c62c
 	ldmfd sp!, {r4, pc}
 _020EFA78: .word gUnitMan
-_020EFA7C: .word unk_0209A11C
+_020EFA7C: .word gActiveUnitMan
 	arm_func_end FUN_ov16_020efa4c
 
 	arm_func_start _Z7GetUniti
@@ -49,7 +49,7 @@ _Z7GetUniti: ; 0x020EFA80
 	ldr r0, [r2]
 	ldr r12, _020EFA98 ; =FUN_0206c6fc
 	bx r12
-_020EFA94: .word unk_0209A11C
+_020EFA94: .word gActiveUnitMan
 _020EFA98: .word FUN_0206c6fc
 	arm_func_end _Z7GetUniti
 
@@ -58,11 +58,11 @@ FUN_ov16_020efa9c: ; 0x020EFA9C
 	ldr r2, _020EFAB4 ; =0x0209A11C
 	mov r1, r0, lsl #0x10
 	ldr r0, [r2]
-	ldr r12, _020EFAB8 ; =FUN_0206c718
+	ldr r12, _020EFAB8 ; =_ZN8CUnitMan12findUnitByNoEt
 	mov r1, r1, lsr #0x10
 	bx r12
-_020EFAB4: .word unk_0209A11C
-_020EFAB8: .word FUN_0206c718
+_020EFAB4: .word gActiveUnitMan
+_020EFAB8: .word _ZN8CUnitMan12findUnitByNoEt
 	arm_func_end FUN_ov16_020efa9c
 
 	arm_func_start FUN_ov16_020efabc
@@ -87,7 +87,7 @@ _020EFAD4:
 	cmp r0, #0
 	beq _020EFB2C
 	mov r0, r5
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r9, r0
 	bne _020EFB2C
 	mov r0, r5
@@ -102,7 +102,7 @@ _020EFB2C:
 	blt _020EFAD4
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_020EFB40: .word unk_0209A11C
+_020EFB40: .word gActiveUnitMan
 	arm_func_end FUN_ov16_020efabc
 
 	arm_func_start FUN_ov16_020efb44
@@ -292,8 +292,8 @@ _020EFD8C:
 	bx lr
 	arm_func_end FUN_ov16_020efd68
 
-	arm_func_start FUN_ov16_020efd94
-FUN_ov16_020efd94: ; 0x020EFD94
+	arm_func_start _Z16ScreenToFieldPosiiPlS_
+_Z16ScreenToFieldPosiiPlS_: ; 0x020EFD94
 	stmfd sp!, {r4, r5, r6, lr}
 	ldr r12, _020EFE28 ; =0x0209A12C
 	mov r4, r1
@@ -337,7 +337,7 @@ _020EFE1C:
 	ldmfd sp!, {r4, r5, r6, pc}
 _020EFE28: .word gPlayFrameCount
 _020EFE2C: .word gPlayEventCount
-	arm_func_end FUN_ov16_020efd94
+	arm_func_end _Z16ScreenToFieldPosiiPlS_
 
 	arm_func_start FUN_ov16_020efe30
 FUN_ov16_020efe30: ; 0x020EFE30
@@ -628,7 +628,7 @@ _020F0220:
 	blt _020F0190
 	mvn r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020F0234: .word unk_0209A11C
+_020F0234: .word gActiveUnitMan
 	arm_func_end FUN_ov16_020f00d8
 
 	arm_func_start FUN_ov16_020f0238
@@ -1032,10 +1032,10 @@ _Z10IsSameTeamii: ; 0x020F06D8
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r4
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r4, r0
 	moveq r0, #1
 	movne r0, #0
@@ -1046,10 +1046,10 @@ _Z10IsSameTeamii: ; 0x020F06D8
 FUN_ov16_020f0728: ; 0x020F0728
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r1
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r4, r0
 	moveq r0, #1
 	movne r0, #0
@@ -1098,7 +1098,7 @@ _020F07A4: .word gGameData
 FUN_ov16_020f07a8: ; 0x020F07A8
 	stmfd sp!, {r3, lr}
 	bl _Z7GetUniti
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldr r1, _020F07CC ; =0x020A0640
 	ldrb r1, [r1, #0x9a]
 	cmp r1, r0
@@ -1111,7 +1111,7 @@ _020F07CC: .word gGameData
 	arm_func_start FUN_ov16_020f07d0
 FUN_ov16_020f07d0: ; 0x020F07D0
 	stmfd sp!, {r3, lr}
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldr r1, _020F07F0 ; =0x020A0640
 	ldrb r1, [r1, #0x9a]
 	cmp r1, r0
@@ -1128,15 +1128,15 @@ _Z14GetUnitTeamIdxi: ; 0x020F07F4
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, pc}
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldmfd sp!, {r3, pc}
 	arm_func_end _Z14GetUnitTeamIdxi
 
 	arm_func_start _Z14GetUnitTeamIdxP4Unit
 _Z14GetUnitTeamIdxP4Unit: ; 0x020F0810
-	ldr r12, _020F0818 ; =FUN_0206d5f0
+	ldr r12, _020F0818 ; =_ZN4Unit10getTeamIdxEv
 	bx r12
-_020F0818: .word FUN_0206d5f0
+_020F0818: .word _ZN4Unit10getTeamIdxEv
 	arm_func_end _Z14GetUnitTeamIdxP4Unit
 
 	arm_func_start _Z14GetUserTeamIdxv
@@ -1206,7 +1206,7 @@ FUN_ov16_020f08bc: ; 0x020F08BC
 	ldrb r1, [r1, #0x1b]
 	cmp r1, #0
 	bne _020F08F8
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r4, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r4, r0
@@ -1477,7 +1477,7 @@ FUN_ov16_020f0bcc: ; 0x020F0BCC
 	cmp r0, #0
 	mov r0, r5
 	moveq r4, #2
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	bne _020F0C24
 	mov r0, r5
@@ -1535,7 +1535,7 @@ FUN_ov16_020f0c60: ; 0x020F0C60
 	bl MIi_CpuCopy16
 _020F0CB0:
 	mov r0, r7
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	beq _020F0CE8
 	cmp r6, #0

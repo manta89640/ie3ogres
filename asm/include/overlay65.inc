@@ -9,7 +9,7 @@
 .public FUN_ov16_0210e0d8
 .public _ZN10CAllocator10deallocateEPv
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
@@ -40,7 +40,7 @@
 .public FUN_0205107c
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0204fca0
 .public FUN_0206cbf8
 .public FUN_ov16_020efa9c
@@ -92,7 +92,7 @@
 .public FUN_020460fc
 .public FUN_ov131_021419ac
 .public FUN_ov131_02141528
-.public unk_020A9C40
+.public gRpgWorld
 .public gUtilLogic
 .public FUN_ov16_020edf7c
 .public FUN_ov16_0210eb3c
@@ -100,7 +100,7 @@
 .public sprintf
 .public FUN_ov16_0210fba4
 .public FUN_ov16_020edf8c
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+.public _ZN9CRpgWorld15setScriptResultEii
 .public FUN_02073a04
 .public _ZdlPv
 .public FX_Sqrt

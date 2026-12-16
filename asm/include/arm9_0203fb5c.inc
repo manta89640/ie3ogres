@@ -16,7 +16,7 @@
 .public unk_020A06D8
 .public _Z10IsSameTeamii
 .public gBall
-.public unk_0209A7FC
+.public gFieldBounds
 .public FUN_02073194
 .public gUtilGame
 .public gLogicThink

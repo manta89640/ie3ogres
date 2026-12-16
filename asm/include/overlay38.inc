@@ -10,8 +10,8 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public STD_CopyString
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
-.public unk_020A9C40
+.public _ZN9CRpgWorld15setScriptResultEii
+.public gRpgWorld
 .public strlen
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
 .public _ZN14CBgMenuManager6showIDE12EngineSelecti

@@ -422,12 +422,12 @@ FUN_ov38_0211a430: ; 0x0211A430
 	mov r1, #0
 	ldr r0, _0211A47C ; =0x020A9C40
 	mov r2, r1
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	mov r0, r4
 	bl FUN_ov38_0211a35c
 	ldmfd sp!, {r4, pc}
 _0211A478: .word gAudioPlayer
-_0211A47C: .word unk_020A9C40
+_0211A47C: .word gRpgWorld
 	arm_func_end FUN_ov38_0211a430
 
 	arm_func_start FUN_ov38_0211a480
@@ -2450,7 +2450,7 @@ _0211C080:
 	ldr r0, _0211C0F8 ; =0x020A9C40
 	mov r1, r5
 	mov r2, #1
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	mov r0, r4
 	bl FUN_ov38_0211a2ec
 	b _0211C0E4
@@ -2474,7 +2474,7 @@ _0211C0E4:
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211C0F0: .word gBgMenuManager
 _0211C0F4: .word unk_020A0BB4
-_0211C0F8: .word unk_020A9C40
+_0211C0F8: .word gRpgWorld
 	arm_func_end FUN_ov38_0211c034
 
 	arm_func_start FUN_ov38_0211c0fc

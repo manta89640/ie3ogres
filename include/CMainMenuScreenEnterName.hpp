@@ -17,7 +17,7 @@
 #include "CRecordManager.hpp"
 #include "SceneParams.hpp"
 #include "GameData.hpp"
-#include "unk_020A9C40.hpp"
+#include "CRpgWorld.hpp"
 #include "Canvas.hpp"
 #include "gamemain.hpp"
 

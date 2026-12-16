@@ -64,7 +64,7 @@ FUN_ov33_02119f74: ; 0x02119F74
 	mov r2, #0x12
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r4, pc}
-_02119FC4: .word unk_020A9C40
+_02119FC4: .word gRpgWorld
 _02119FC8: .word gSceneParams
 	arm_func_end FUN_ov33_02119f74
 
@@ -2260,7 +2260,7 @@ FUN_ov33_0211bdd4: ; 0x0211BDD4
 	mov r1, #3
 	bl FUN_ov33_0211b674
 	ldmfd sp!, {r4, pc}
-_0211BE04: .word unk_020A9C40
+_0211BE04: .word gRpgWorld
 	arm_func_end FUN_ov33_0211bdd4
 
 	arm_func_start FUN_ov33_0211be08

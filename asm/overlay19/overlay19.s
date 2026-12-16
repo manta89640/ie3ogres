@@ -50,7 +50,7 @@ FUN_ov19_02119f2c: ; 0x02119F2C
 	mov r1, r0, lsl #0x10
 	ldr r0, [r7]
 	mov r5, r1, lsr #0x10
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #1
 	ldreq r0, [r7]
 	addeq r0, r0, #0xf00

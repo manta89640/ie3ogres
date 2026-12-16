@@ -102,7 +102,7 @@
 .public _ZdlPv
 .public MI_CpuCopy8
 .public FUN_020455b8
-.public unk_020A9C40
+.public gRpgWorld
 .public FUN_020628dc
 .public FUN_020626f4
 .public FUN_ov16_020f2cdc

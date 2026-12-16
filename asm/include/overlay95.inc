@@ -48,7 +48,7 @@
 .public FUN_0206cc94
 .public FUN_0206dcd4
 .public FUN_0206ed40
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_ov16_020ee1e4
 .public FUN_ov16_020eea8c
 .public FUN_0204b0c4

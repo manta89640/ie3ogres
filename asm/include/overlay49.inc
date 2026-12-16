@@ -43,12 +43,12 @@
 .public _Z17BuildPracticePathPcPKcii
 .public unk_02099E8E
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_0210efac
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+.public _ZN9CRpgWorld15setScriptResultEii
 .public FUN_ov0_020cd0f8
 .public gSprAnimCtrl
-.public unk_020A9C40
+.public gRpgWorld
 .public g2DAdventureLogic
 .public unk_020A1740
 .public FUN_ov16_0210f20c

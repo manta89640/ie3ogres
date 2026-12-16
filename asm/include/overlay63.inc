@@ -139,7 +139,7 @@
 .public FUN_ov16_0210ee78
 .public FUN_ov16_0210e15c
 .public FUN_ov16_020f5868
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_0206cd88
 .public FUN_02049fc8
 .public FUN_ov16_02110b0c

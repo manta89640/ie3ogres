@@ -4622,7 +4622,7 @@ _0211DEBC:
 	add r1, r1, #0x4800
 	bl FUN_020455b8
 	ldmfd sp!, {r4, pc}
-_0211DED4: .word unk_020A9C40
+_0211DED4: .word gRpgWorld
 	arm_func_end FUN_ov61_0211de6c
 
 	arm_func_start FUN_ov61_0211ded8
@@ -5214,7 +5214,7 @@ _0211E610:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211E628: .word gGameData
 _0211E62C: .word gSceneParams
-_0211E630: .word unk_020A9C40
+_0211E630: .word gRpgWorld
 	arm_func_end FUN_ov61_0211e510
 
 	arm_func_start FUN_ov61_0211e634
@@ -5268,7 +5268,7 @@ _0211E6AC:
 	add r1, r1, #0x4800
 	bl FUN_020455b8
 	ldmfd sp!, {r4, pc}
-_0211E6C4: .word unk_020A9C40
+_0211E6C4: .word gRpgWorld
 	arm_func_end FUN_ov61_0211e660
 
 	arm_func_start FUN_ov61_0211e6c8

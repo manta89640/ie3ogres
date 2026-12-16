@@ -1838,7 +1838,7 @@ FUN_ov95_021264f8: ; 0x021264F8
 	ldr r1, [r10, #0x28]
 	mov r0, r9
 	str r2, [r1, #0x68]
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldrsh r3, [r10, #0x1e]
 	cmp r3, #4
 	bne _02126720

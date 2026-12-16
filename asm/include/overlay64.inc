@@ -46,7 +46,7 @@
 .public FUN_ov131_02141528
 .public FUN_0206e9ec
 .public gLogicThink
-.public unk_020A9C40
+.public gRpgWorld
 .public gUtilLogic
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
@@ -55,7 +55,7 @@
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN8Graphics16FadeScreensBlackEl
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+.public _ZN9CRpgWorld15setScriptResultEii
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN12C3DPlaneCtrl6createEib
 .public _Z14GetUserTeamIdxv

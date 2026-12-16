@@ -2444,7 +2444,7 @@ _0211C11C: .word unk_02099E9D
 _0211C120: .word unk_02099E99
 _0211C124: .word unk_02099EA0
 _0211C128: .word unk_02099E8D
-_0211C12C: .word unk_020A9C40
+_0211C12C: .word gRpgWorld
 	arm_func_end FUN_ov22_0211bc9c
 
 	arm_func_start FUN_ov22_0211c130
@@ -2694,7 +2694,7 @@ _0211C498:
 	cmp r0, #0
 	beq _0211C4EC
 	mov r0, r6
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r9
 	bl FUN_0204fca0
@@ -2771,7 +2771,7 @@ _0211C5BC:
 	cmp r0, #0
 	beq _0211C634
 	mov r0, r7
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r9
 	bl FUN_0204fca0

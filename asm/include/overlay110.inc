@@ -58,7 +58,7 @@
 .public FUN_0205106c
 .public FUN_0205107c
 .public _Z7GetUniti
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_020502a8
 .public FUN_0204fca0
 .public _ZN7Archive11TryFinalizeEP9SFileDatai

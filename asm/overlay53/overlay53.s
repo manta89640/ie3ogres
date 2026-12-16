@@ -163,7 +163,7 @@ _0211A12C:
 	orr r1, r1, r5
 	mov r1, r1, lsl #0x10
 	mov r7, r1, lsr #0x10
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #1
 	bne _0211A17C
 	ldr r0, [r4]
@@ -1175,7 +1175,7 @@ _0211AE54:
 	ldrh r1, [r9, r0]
 	mov r0, r4
 	strh r1, [r10, #0xa4]
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	strh r0, [r10, #0xa6]
 	mov r0, r4
 	bl FUN_0204fb60
@@ -5002,12 +5002,12 @@ _0211E3A4:
 _0211E3BC:
 	ldr r0, [r4]
 	mov r1, r10
-	bl FUN_0206c5d8
+	bl _ZN8CUnitMan15removeCompanionEs
 	add r10, r10, #1
 	cmp r10, #0x10
 	blt _0211E3BC
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0211E3D8: .word unk_0209A11C
+_0211E3D8: .word gActiveUnitMan
 	arm_func_end FUN_ov53_0211e2e0
 
 	arm_func_start FUN_ov53_0211e3dc

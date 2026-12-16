@@ -75,7 +75,7 @@
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public FUN_ov16_020efa04
 .public gUnitMan
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_02110b04
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer

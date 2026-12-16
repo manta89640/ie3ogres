@@ -42,7 +42,7 @@
 .public gSceneParams
 .public gSprButtonCtrl
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public _ZN11AudioPlayer10playEffectEi
 .public gSprAnimCtrl
 .public gAudioPlayer

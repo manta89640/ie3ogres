@@ -8,7 +8,7 @@
 .public FUN_ov16_0210e0a0
 .public MI_CpuFill8
 .public gGameData
-.public unk_0209A11C
+.public gActiveUnitMan
 .public gUnitMan
 .public gSprButtonCtrl
 .public gSprAnimCtrl
@@ -22,7 +22,7 @@
 .public FUN_0204d0b4
 .public FUN_0204ce50
 .public gPlayLoader
-.public unk_020A9C40
+.public gRpgWorld
 .public gLogicThink
 .public FUN_ov16_0210e10c
 .public _ffltu
@@ -37,7 +37,7 @@
 .public FUN_0205107c
 .public FUN_0205106c
 .public _Z7GetUniti
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0204fca0
 .public FUN_0206cbf8
 .public FUN_ov16_020efa9c
@@ -122,12 +122,12 @@
 .public FUN_ov16_0210fba4
 .public FUN_ov16_0210eb3c
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_02045b50
-.public FUN_0204c778
+.public _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
+.public _ZN11CLogicThink11recruitUnitEitihib
 .public FUN_0206dcd4
 .public FUN_0206ed40
 .public FUN_0204e79c
-.public FUN_0206c718
+.public _ZN8CUnitMan12findUnitByNoEt
 .public FUN_0206ccdc
 .public FUN_0206ccec
 .public FUN_0206cc84
@@ -182,7 +182,7 @@
 .public FUN_ov0_020cd0f8
 .public unk_02099E8E
 .public unk_020A12C0
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _s32_div_f
 .public FUN_ov16_0210fc74

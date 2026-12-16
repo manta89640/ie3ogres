@@ -63,7 +63,7 @@
 .public gAudioPlayer
 .public FUN_ov16_0210f48c
 .public FUN_ov16_0210ecb8
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_0210ec34
 .public FUN_ov16_0210ef88
 .public FUN_ov16_0210ee80
@@ -97,8 +97,8 @@
 .public FUN_ov16_020edf8c
 .public FUN_0206ceac
 .public FUN_0206d150
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
-.public unk_020A9C40
+.public _ZN9CRpgWorld15setScriptResultEii
+.public gRpgWorld
 .public FUN_02049fc8
 .public FUN_ov16_020ee034
 .public FUN_ov16_020eef40

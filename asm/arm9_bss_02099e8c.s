@@ -348,8 +348,8 @@ unk_0209A114:
 	.global unk_0209A118
 unk_0209A118:
 	.space 0x04
-	.global unk_0209A11C
-unk_0209A11C:
+	.global gActiveUnitMan
+gActiveUnitMan:
 	.space 0x04
 	.global unk_0209A120
 unk_0209A120:
@@ -525,8 +525,8 @@ unk_0209A7D6:
 	.global unk_0209A7F4
 unk_0209A7F4:
 	.space 0x08
-	.global unk_0209A7FC
-unk_0209A7FC:
+	.global gFieldBounds
+gFieldBounds:
 	.space 0x10
 	.global unk_0209A80C
 unk_0209A80C:
@@ -833,8 +833,8 @@ gSubScreen1:
 	.global gSubScreen2
 gSubScreen2:
 	.space 0x800
-	.global unk_020A9C40
-unk_020A9C40:
+	.global gRpgWorld
+gRpgWorld:
 	.space 0x404
 	.global unk_020AA044
 unk_020AA044:

@@ -83,7 +83,7 @@
 .public gAudioPlayer
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public FUN_ov16_020ede60
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _s32_div_f
 .public FUN_ov16_0210fc74

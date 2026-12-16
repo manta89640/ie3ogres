@@ -998,7 +998,7 @@ _020E0058:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020E007C: .word unk_020A11DC
 _020E0080: .word gUtilLogic
-_020E0084: .word unk_020A9C40
+_020E0084: .word gRpgWorld
 	arm_func_end FUN_ov15_020dfee8
 
 	arm_func_start FUN_ov15_020e0088

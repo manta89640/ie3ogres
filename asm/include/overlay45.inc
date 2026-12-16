@@ -40,8 +40,8 @@
 .public FUN_ov16_0210ec34
 .public FUN_ov16_0210ef88
 .public FUN_ov16_0210eb3c
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
-.public unk_020A9C40
+.public _ZN9CRpgWorld15setScriptResultEii
+.public gRpgWorld
 .public MI_CpuFill8
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public FUN_ov16_020f52f4
@@ -65,7 +65,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_020f53b0
 .public gKeysRepeated
 .public gSprAnimCtrl
@@ -100,7 +100,7 @@
 .public gLogicThink
 .public unk_020A1540
 .public _ZN12C3DPlaneCtrl9clearFlagEit
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0206cc34
 .public FUN_ov16_020f55b4
 .public FUN_ov16_020f8860

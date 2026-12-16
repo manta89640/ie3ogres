@@ -39,7 +39,7 @@
 .public FUN_02050740
 .public _ZN11CLogicThink12FUN_0204ec3cEv
 .public _ZN10CAllocator10deallocateEPv
-.public unk_0209A11C
+.public gActiveUnitMan
 .public unk_020A11DC
 .public unk_0209C094
 .public unk_020A0C68
@@ -127,7 +127,7 @@
 .public FUN_ov16_020ef430
 .public _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
 .public FUN_020463b8
-.public unk_020A9C40
+.public gRpgWorld
 .public FUN_020312d8
 .public FUN_02031a08
 .public FUN_02031554
@@ -193,8 +193,8 @@
 .public FUN_02045594
 .public FUN_02045a78
 .public FUN_02045a80
-.public _ZN17UnkClass_020A9C4012FUN_02045b40Eii
-.public FUN_02045b50
+.public _ZN9CRpgWorld18setPendingJoinUnitEii
+.public _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 .public FUN_02045d58
 .public FUN_02045df8
 .public FUN_02045e08
@@ -211,7 +211,7 @@
 .public FUN_ov0_020ccc70
 .public FUN_ov0_020ccd8c
 .public FUN_020551a0
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_0206def8
 .public FUN_0206c6fc
 .public gUnitMan

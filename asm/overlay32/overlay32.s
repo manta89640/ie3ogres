@@ -80,7 +80,7 @@ FUN_ov32_02119fcc: ; 0x02119FCC
 	mov r0, #3
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r3, pc}
-_02119FFC: .word unk_020A9C40
+_02119FFC: .word gRpgWorld
 	arm_func_end FUN_ov32_02119fcc
 
 	arm_func_start FUN_ov32_0211a000
@@ -194,7 +194,7 @@ _0211A180: .word ov32_0211A788
 _0211A184: .word gConfig
 _0211A188: .word ov32_0211A790
 _0211A18C: .word gPlayLoader
-_0211A190: .word unk_020A9C40
+_0211A190: .word gRpgWorld
 	arm_func_end FUN_ov32_0211a084
 
 	arm_func_start FUN_ov32_0211a194

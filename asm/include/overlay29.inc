@@ -38,7 +38,7 @@
 .public gSprAnimCtrl
 .public gConfig
 .public unk_020A0700
-.public unk_020A9C40
+.public gRpgWorld
 .public gLogicThink
 .public _ZN7Archive5CloseEP9SFileDatai
 .public FUN_ov16_021105c0
@@ -53,7 +53,7 @@
 .public gUnitMan
 .public FUN_ov16_0210e10c
 .public FUN_ov16_0210e15c
-.public FUN_0206c5d8
+.public _ZN8CUnitMan15removeCompanionEs
 .public FUN_0206c300
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN8Graphics15FadeScreenBlackE12EngineSelectl
@@ -108,7 +108,7 @@
 .public FUN_ov16_0210efac
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210f20c
-.public _ZN17UnkClass_020A9C4012FUN_02045b40Eii
+.public _ZN9CRpgWorld18setPendingJoinUnitEii
 .public unk_020AF740
 .public FX_Atan2Idx
 .public abs

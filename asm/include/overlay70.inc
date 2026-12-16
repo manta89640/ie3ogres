@@ -42,7 +42,7 @@
 .public gLogicThink
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_02074a2c
 .public FUN_0206cbf8
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
@@ -77,7 +77,7 @@
 .public gFont12Manager
 .public unk_020A1612
 .public FUN_ov16_020f5868
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_0210e15c
 .public gSprAnimCtrl
 .public FUN_ov16_0210f20c

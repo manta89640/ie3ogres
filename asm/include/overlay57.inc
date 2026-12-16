@@ -61,12 +61,12 @@
 .public FUN_0206d454
 .public FUN_0206d494
 .public gGameData
-.public FUN_0206d6d8
+.public _ZN4Unit12isGoalkeeperEv
 .public FUN_ov126_0212ac54
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN13CWirelessUtil11getLocalAidEv
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0205019c
 .public FUN_0206cbf8
 .public FUN_0204fd68
@@ -142,7 +142,7 @@
 .public FUN_0206d6c4
 .public FUN_0206d4fc
 .public FUN_ov16_020f08a4
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_0206d6b0
 .public _s32_div_f
 .public FUN_ov16_0210e10c
@@ -170,7 +170,7 @@
 .public unk_020A1656
 .public FUN_02073260
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public _Z14GetCurrentModev
 .public FUN_ov131_021422e4
 .public FUN_ov4_020bf6dc

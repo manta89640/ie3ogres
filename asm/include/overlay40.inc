@@ -30,7 +30,7 @@
 .public FUN_ov16_0210f48c
 .public gSprAnimCtrl
 .public gSprButtonCtrl
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_02110b0c
 .public FUN_ov16_0210efac
 .public _ZN11AudioPlayer10playEffectEi

@@ -23,7 +23,7 @@
 .public FUN_ov131_021422e4
 .public g2DAdventureLogic
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
@@ -58,7 +58,7 @@
 .public FUN_ov16_020efa9c
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0204b754
 .public FUN_0204fb60
 .public FUN_0206d714

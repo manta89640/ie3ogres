@@ -536,7 +536,7 @@ _0211A5B0:
 _0211A60C: .word gAllocator
 _0211A610: .word ov64_0211BA6C
 _0211A614: .word gLogicThink
-_0211A618: .word unk_020A9C40
+_0211A618: .word gRpgWorld
 _0211A61C: .word ov64_0211B82C
 _0211A620: .word ov64_0211B828
 _0211A624: .word gUtilLogic
@@ -714,11 +714,11 @@ FUN_ov64_0211a858: ; 0x0211A858
 	ldr r0, _0211A884 ; =0x020A9C40
 	ldr r1, _0211A888 ; =0x00000193
 	mov r2, #0
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	mov r0, #7
 	str r0, [r4, #0xc]
 	ldmfd sp!, {r4, pc}
-_0211A884: .word unk_020A9C40
+_0211A884: .word gRpgWorld
 _0211A888: .word 0x00000193
 	arm_func_end FUN_ov64_0211a858
 

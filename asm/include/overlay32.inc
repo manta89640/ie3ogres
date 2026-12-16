@@ -2,7 +2,7 @@
 .public gSceneParams
 .public FUN_020455a0
 .public _Z11SetNextMode8GameMode
-.public unk_020A9C40
+.public gRpgWorld
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public STD_CopyLString
 .public STD_GetStringLength

@@ -33,5 +33,5 @@
 .public FUN_ov16_020f0298
 .public FUN_02074088
 .public FUN_0207420c
-.public unk_0209A11C
+.public gActiveUnitMan
 .public MI_CpuCopy8

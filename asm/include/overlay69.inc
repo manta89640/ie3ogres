@@ -12,7 +12,7 @@
 .public FUN_0205107c
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0204fca0
 .public FUN_ov16_020efa9c
 .public MI_CpuCopy8
@@ -80,7 +80,7 @@
 .public gAudioPlayer
 .public FUN_ov16_0210f48c
 .public FUN_ov16_0210ecb8
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _ZN12C3DPlaneCtrl9setTexAllEih
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
@@ -99,8 +99,8 @@
 .public FUN_ov16_020f52c4
 .public FUN_ov16_0210f940
 .public FUN_ov16_0210e5f0
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
-.public unk_020A9C40
+.public _ZN9CRpgWorld15setScriptResultEii
+.public gRpgWorld
 .public FUN_020739e4
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public FUN_ov16_0210eb3c

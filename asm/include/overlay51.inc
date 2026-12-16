@@ -40,9 +40,9 @@
 .public _ZN8Graphics17LoadBGPaletteMainEv
 .public FUN_ov16_0210eb3c
 .public MI_CpuFill8
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+.public _ZN9CRpgWorld15setScriptResultEii
 .public gSprButtonCtrl
-.public unk_020A9C40
+.public gRpgWorld
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public FUN_ov16_020f52f4
 .public FUN_ov16_0210fbe8
@@ -87,7 +87,7 @@
 .public FUN_ov16_0210f48c
 .public FUN_ov16_020f53e8
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_020f53b0
 .public gKeysRepeated
 .public FUN_ov16_0210f20c

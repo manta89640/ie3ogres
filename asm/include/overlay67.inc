@@ -3,7 +3,7 @@
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020efa9c
-.public FUN_0206d6d8
+.public _ZN4Unit12isGoalkeeperEv
 .public FUN_0205aa80
 .public FUN_0205a828
 .public FUN_0205ab68
@@ -108,7 +108,7 @@
 .public gAudioPlayer
 .public FUN_ov16_0210f48c
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_02110b04
 .public FUN_ov16_02110b0c
 .public gKeysRepeated

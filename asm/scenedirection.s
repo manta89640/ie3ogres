@@ -1128,7 +1128,7 @@ _02030F10:
 _02030F38:
 	add sp, sp, #0x40
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_02030F40: .word unk_020A9C40
+_02030F40: .word gRpgWorld
 _02030F44: .word gSceneParams
 _02030F48: .word g2DAdventureLogic
 _02030F4C: .word unk_0208FCF8
@@ -12939,7 +12939,7 @@ _0203B490:
 	ldrb r2, [r0, #0x1d]
 	str r6, [sp]
 	ldr r0, [r4]
-	bl FUN_ov1_020e3c14
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 _0203B4DC:
 	ldrsh r2, [r7, #0x48]
 	mov r1, #0
@@ -13011,10 +13011,10 @@ _0203B5C4:
 	movs r6, r0
 	cmpne r6, r5
 	beq _0203B680
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r4, r0
 	beq _0203B680
 	ldr r0, [r6, #0x84]
@@ -13133,7 +13133,7 @@ _0203B754:
 	ldrb r2, [r0, #0x1d]
 	str r4, [sp]
 	ldr r0, [r6]
-	bl FUN_ov1_020e3c14
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 	ldrsh r0, [r7, #0x30]
 	cmp r0, #0
 	ldreqh r1, [r7, #0x16]
@@ -13154,7 +13154,7 @@ _0203B7C0:
 	str r4, [sp]
 	ldrb r2, [r7, #0x28]
 	ldr r0, [r6]
-	bl FUN_ov1_020e3c14
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 _0203B7F8:
 	ldrsh r1, [r7, #0x2a]
 	cmp r1, #0
@@ -13345,7 +13345,7 @@ _0203BA58:
 	mov r0, #0x64
 	strh r0, [r2, #0xf4]
 	mov r0, r7
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r8, r0
 	bne _0203BAD8
 	mov r0, #0x58
@@ -13364,7 +13364,7 @@ _0203BAD8:
 	mov r0, #0
 	strb r0, [r1, #0xac9]
 	mov r0, r7
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r0, #0
 	mov r0, #0x58
 	mla r0, r6, r0, r10
@@ -13870,7 +13870,7 @@ _0203C1F0:
 	str r2, [sp]
 	ldr r0, [r0]
 	mov r2, r5
-	bl FUN_ov1_020e3c14
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 	mov r0, r9
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -13998,7 +13998,7 @@ _0203C3D4:
 	bl FUN_0203cd48
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-_0203C3EC: .word unk_0209A7FC
+_0203C3EC: .word gFieldBounds
 _0203C3F0: .word gUtilGame
 _0203C3F4: .word 0x0000FFEF
 _0203C3F8: .word 0xB60B60B7
@@ -14844,7 +14844,7 @@ _0203CF10:
 _0203CF1C:
 	mov r0, r1
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_0203CF24: .word unk_0209A7FC
+_0203CF24: .word gFieldBounds
 _0203CF28: .word gUtilGame
 _0203CF2C: .word 0xB60B60B7
 _0203CF30: .word FX_SinCosTable_
@@ -14886,7 +14886,7 @@ FUN_0203cf34: ; 0x0203CF34
 	bl FUN_ov126_02139c58
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, pc}
-_0203CFBC: .word unk_0209A7FC
+_0203CFBC: .word gFieldBounds
 _0203CFC0: .word gUtilGame
 	arm_func_end FUN_0203cf34
 
@@ -15332,7 +15332,7 @@ _0203D5C0:
 	tst r4, #2
 	beq _0203D5E0
 	mov r0, r5
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	addne sp, sp, #8
 	movne r0, #1
@@ -15427,7 +15427,7 @@ _0203D71C:
 	mov r0, #0
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_0203D728: .word unk_0209A7FC
+_0203D728: .word gFieldBounds
 _0203D72C: .word gUtilGame
 _0203D730: .word gBall
 	arm_func_end FUN_0203d4fc
@@ -15670,7 +15670,7 @@ _0203DA38:
 	cmp r9, #0
 	bne _0203DA88
 	mov r0, r7
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	bne _0203DAB4
 _0203DA88:

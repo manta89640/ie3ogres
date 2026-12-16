@@ -34,7 +34,7 @@
 .public FUN_ov16_0210f48c
 .public gSprAnimCtrl
 .public gSprButtonCtrl
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public FUN_ov16_0210e7d0
 .public G2_GetBG1CharPtr

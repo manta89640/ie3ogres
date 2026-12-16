@@ -441,7 +441,7 @@ _020442A4:
 _020442B0: .word unk_0208C384
 _020442B4: .word gScreenFades
 _020442B8: .word 0x00001014
-_020442BC: .word unk_020A9C40
+_020442BC: .word gRpgWorld
 _020442C0: .word 0x00001002
 _020442C4: .word 0x00001023
 _020442C8: .word gMoviePlayer

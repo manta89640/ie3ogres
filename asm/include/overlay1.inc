@@ -79,7 +79,7 @@
 .public _ZTV24CMainPlayScreenBeginGame
 .public _ZTV22CMainPlayScreenEvent3D
 .public _ZTV20CMainPlayScreenWcErr
-.public ov30_0211A740
+.public _ZTV24CMainPlayScreenJoinField
 .public FUN_ov61_0211d4dc
 .public FUN_ov61_0211d55c
 .public MIi_CpuClearFast
@@ -121,7 +121,7 @@
 .public _ZN11CLogicThink12FUN_020731a4Ev
 .public FUN_0205106c
 .public FUN_02050244
-.public FUN_0206c718
+.public _ZN8CUnitMan12findUnitByNoEt
 .public FUN_0206c56c
 .public _Z16IsLocalLinkMatchv
 .public FUN_0204ba48
@@ -150,7 +150,7 @@
 .public gUnitMan
 .public unk_02099E98
 .public gUtilGame
-.public unk_0209A11C
+.public gActiveUnitMan
 .public g3DGameMap
 .public g3DGameMapObject
 .public unk_0209A200
@@ -206,7 +206,7 @@
 .public GX_LoadBG2Scr
 .public GX_LoadBG3Scr
 .public gMainScreen0
-.public FUN_ov16_020efd94
+.public _Z16ScreenToFieldPosiiPlS_
 .public FUN_ov16_020f00d8
 .public FUN_ov132_02159df0
 .public FUN_ov132_0215a3ec
@@ -300,7 +300,7 @@
 .public _ZN11AudioPlayer12FUN_0202c3b4Eil
 .public FUN_ov132_0214a98c
 .public FUN_ov132_0213c17c
-.public FUN_ov132_021435c0
+.public _ZN9CUtilGame16updateFieldUnitsEii
 .public FUN_ov132_02147e24
 .public _ZN11CPlayLoader8stepLoadEi
 .public _ZN11CPlayLoader9isLoadingEv
@@ -406,7 +406,7 @@
 .public FUN_ov126_0212cbdc
 .public FUN_ov126_0212aff8
 .public FUN_0206d660
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_ov132_02149260
 .public FUN_ov132_02149268
 .public _ZN16C3DGameMapObject6updateEm
@@ -431,7 +431,7 @@
 .public _ZN8Graphics12ResetBGPulseE12EngineSelect
 .public _ZN9CUtilGame17resetMatchRecordsEv
 .public FUN_ov16_020fe47c
-.public FUN_ov132_02148d74
+.public _ZN9CUtilGame14setFieldScrollEii
 .public FUN_ov132_02148b24
 .public gPlayFrameCount
 .public gPlayEventCount
@@ -444,7 +444,7 @@
 .public FUN_ov132_0213be70
 .public FUN_0206d6c4
 .public FUN_ov16_020f08bc
-.public FUN_0206d6d8
+.public _ZN4Unit12isGoalkeeperEv
 .public _Z14GetUnitTeamIdxP4Unit
 .public FUN_ov132_021453cc
 .public _ZN14CBgMenuManager9setBoundsE12EngineSelectiiiii
@@ -524,8 +524,8 @@
 .public FUN_ov16_020f2604
 .public FUN_02044690
 .public g3DPlaneCtrl
-.public FUN_ov126_0213a418
-.public FUN_01ffac60
+.public _ZN9CUtilGame21recordUserAppearancesEv
+.public _ZN9CUtilGame12cleanupMatchEv
 .public FUN_0204ba78
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public unk_020A1640
@@ -665,7 +665,7 @@
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
 .public FUN_020463d0
-.public unk_020A9C40
+.public gRpgWorld
 .public FUN_02056e94
 .public FUN_0205711c
 .public FUN_02057c60
@@ -782,7 +782,7 @@
 .public strcpy
 .public _ZN10C3DSprFile10uploadPlttEiPvmhii
 .public FUN_ov16_020efd54
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_02071c18
 .public FUN_02071bd8
 .public FUN_ov16_02117640
@@ -804,7 +804,7 @@
 .public FUN_0206dcd4
 .public FUN_0206ed40
 .public FUN_0206dbf0
-.public FUN_0206d620
+.public _ZN4Unit14addStatusFlagsEt
 .public unk_020A0660
 .public FUN_0206e91c
 .public FUN_0206d998

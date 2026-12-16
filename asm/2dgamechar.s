@@ -1920,7 +1920,7 @@ _02057B6C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02057B80: .word g2DAdventureLogic
 _02057B84: .word g3DSpriteCtrl
-_02057B88: .word unk_020A9C40
+_02057B88: .word gRpgWorld
 _02057B8C: .word gCameraCtrl
 	arm_func_end FUN_02057830
 

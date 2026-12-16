@@ -2960,7 +2960,7 @@ _0211C764:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _0211C7C0: .word 0x04000008
 _0211C7C4: .word gSceneParams
-_0211C7C8: .word unk_020A9C40
+_0211C7C8: .word gRpgWorld
 _0211C7CC: .word gBgMenuRadioButton
 _0211C7D0: .word gGameData
 _0211C7D4: .word gPlayLoader

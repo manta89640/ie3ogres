@@ -90,7 +90,7 @@
 .public FUN_ov16_0210f48c
 .public FUN_ov16_0210e6f4
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210e980

@@ -15,12 +15,12 @@
 .public FUN_ov132_02143088
 .public FUN_ov132_0213f1d8
 .public _Z7GetUniti
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public gUtilGame
 .public gGameData
 .public FUN_0206d194
 .public _ZN9CUtilGame25getCurrentAntiShootRecordEv
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_ov132_02145190
 .public gLogicThink
 .public FUN_ov16_020f066c
@@ -32,7 +32,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public DC_FlushRange
 .public FUN_02040138
-.public FUN_0206d600
+.public _ZN4Unit10setTeamIdxEi
 .public unk_02099E98
 .public FUN_0206cc1c
 .public FUN_0206d4d4
@@ -57,7 +57,7 @@
 .public FUN_02071d74
 .public FUN_0206dca4
 .public _Z14GetUserTeamIdxv
-.public unk_0209A11C
+.public gActiveUnitMan
 .public unk_020A108A
 .public unk_020A0DB0
 .public FUN_0206d9b0
@@ -68,7 +68,7 @@
 .public FUN_0206d968
 .public FUN_ov16_020edfb0
 .public FUN_0206dcd4
-.public FUN_0206c5d8
+.public _ZN8CUnitMan15removeCompanionEs
 .public FUN_02055004
 .public FUN_02055890
 .public FUN_020552cc
@@ -95,7 +95,7 @@
 .public _ZN11CLogicThink12FUN_020731a4Ev
 .public gSceneParams
 .public FUN_0206d634
-.public FUN_0206d620
+.public _ZN4Unit14addStatusFlagsEt
 .public FUN_0206ed40
 .public FUN_0206e84c
 .public FUN_0206e984
@@ -131,7 +131,7 @@
 .public FUN_ov16_020eef1c
 .public FUN_ov16_020eee80
 .public FUN_ov16_020ee468
-.public FUN_0206d6d8
+.public _ZN4Unit12isGoalkeeperEv
 .public FUN_0206ccdc
 .public FUN_0206ccec
 .public FUN_0206cc9c
@@ -165,7 +165,7 @@
 .public FUN_0206d8b8
 .public _ZN6Random5RandAEm
 .public gBall
-.public FUN_0206c718
+.public _ZN8CUnitMan12findUnitByNoEt
 .public _s32_div_f
 .public gUnitMan
 .public FUN_0207371c

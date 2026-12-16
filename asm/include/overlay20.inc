@@ -25,7 +25,7 @@
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public FUN_ov16_020f57b0
 .public FUN_ov16_020f52c4
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_ov16_020f55b4
 .public FUN_ov16_020f5738
 .public _ZN10C3DSprFile11tryFinalizeEi
@@ -38,9 +38,9 @@
 .public MI_CpuCopy8
 .public gPalSkinFaceFile
 .public FUN_ov16_0210eb3c
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+.public _ZN9CRpgWorld15setScriptResultEii
 .public gSprButtonCtrl
-.public unk_020A9C40
+.public gRpgWorld
 .public MI_CpuFill8
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public _ZN12C3DPlaneCtrl6setPosEiiss
@@ -97,7 +97,7 @@
 .public gAudioPlayer
 .public _ZN8CUnitManC1Ev
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_0206c7dc
 .public FUN_ov16_020f53b0
 .public FUN_ov131_0213c5fc
@@ -113,7 +113,7 @@
 .public FUN_ov131_0213c50c
 .public FUN_ov131_0213bf70
 .public FUN_ov131_0213c58c
-.public FUN_0204c778
+.public _ZN11CLogicThink11recruitUnitEitihib
 .public FUN_0204fb60
 .public FUN_ov16_020eea8c
 .public gGameData
@@ -127,7 +127,7 @@
 .public FUN_ov16_020f5278
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public unk_0209A11C
+.public gActiveUnitMan
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public FUN_ov16_020f5868
 .public _ZN8Graphics16FadeScreensBlackEl

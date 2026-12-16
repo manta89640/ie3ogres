@@ -50,7 +50,7 @@
 .public unk_0209007C
 .public FUN_02029d18
 .public unk_02099FFC
-.public unk_020A9C40
+.public gRpgWorld
 .public FUN_02045458
 .public unk_0209A008
 .public gLogicThink

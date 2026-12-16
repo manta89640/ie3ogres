@@ -16,9 +16,9 @@
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
 .public FUN_ov16_0210eb3c
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+.public _ZN9CRpgWorld15setScriptResultEii
 .public gSprButtonCtrl
-.public unk_020A9C40
+.public gRpgWorld
 .public MI_CpuFill8
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
@@ -70,7 +70,7 @@
 .public FUN_ov16_0210f48c
 .public FUN_ov16_020f53e8
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_0204c470
 .public FUN_ov131_0213c288
 .public FUN_02044754

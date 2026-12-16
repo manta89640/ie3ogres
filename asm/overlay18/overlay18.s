@@ -594,7 +594,7 @@ _0211A748: .word ov18_0211BB18
 _0211A74C: .word ov18_0211BC64
 _0211A750: .word ov18_0211B91C
 _0211A754: .word unk_020A1240
-_0211A758: .word unk_020A9C40
+_0211A758: .word gRpgWorld
 _0211A75C: .word 0x66666667
 _0211A760: .word ov18_0211BC84
 	arm_func_end FUN_ov18_0211a14c
@@ -916,7 +916,7 @@ _0211ABA4:
 	blt _0211AB88
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211ABB4: .word unk_020A9C40
+_0211ABB4: .word gRpgWorld
 _0211ABB8: .word 0x0000024E
 _0211ABBC: .word gAllocator
 _0211ABC0: .word ov18_0211BC9C
@@ -1306,7 +1306,7 @@ FUN_ov18_0211b04c: ; 0x0211B04C
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211B10C: .word 0x66666667
 _0211B110: .word g3DPlaneCtrl
-_0211B114: .word unk_020A9C40
+_0211B114: .word gRpgWorld
 	arm_func_end FUN_ov18_0211b04c
 
 	arm_func_start FUN_ov18_0211b118
@@ -1894,7 +1894,7 @@ _0211B89C:
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211B914: .word gAudioPlayer
-_0211B918: .word unk_020A9C40
+_0211B918: .word gRpgWorld
 	arm_func_end FUN_ov18_0211b6bc
 
 	.rodata

@@ -73,6 +73,11 @@ public:
     void setMatchHudActive(BOOL active);
     void startMatchClock(void);
     void resetMatchEvents(void);
+    void recordUserAppearances(void);
+    void updateFieldUnits(BOOL force, BOOL paused);
+    void cleanupMatch(void);
+    void setFieldScroll(int x, int y);
+    struct Unit *getTeamUnit(int teamIdx, int memberIdx);
 
 private:
     u8 gameData[0x5C4];

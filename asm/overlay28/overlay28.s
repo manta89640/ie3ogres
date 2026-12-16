@@ -1112,7 +1112,7 @@ FUN_ov28_0211aeb8: ; 0x0211AEB8
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r6, _0211AFB8 ; =gSprButtonCtrl
 	ldr r0, [r6]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211AF00
 	ldr r0, [r6]
@@ -1695,7 +1695,7 @@ _0211B6B8: .word gLogicThink
 _0211B6BC: .word ov28_0211B86C
 _0211B6C0: .word gPlayLoader
 _0211B6C4: .word 0x01DADA80
-_0211B6C8: .word unk_020A9C40
+_0211B6C8: .word gRpgWorld
 	arm_func_end FUN_ov28_0211b554
 
 	.rodata

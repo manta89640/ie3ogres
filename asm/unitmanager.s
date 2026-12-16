@@ -191,7 +191,7 @@ FUN_0206c300: ; 0x0206C300
 _0206C344:
 	mov r0, r5
 	mov r1, r8
-	bl FUN_0206c5d8
+	bl _ZN8CUnitMan15removeCompanionEs
 	mov r0, r5
 	bl FUN_0206ca34
 	movs r4, r0
@@ -234,7 +234,7 @@ _0206C3B8:
 _0206C3E4:
 	mov r1, #0x40
 _0206C3E8:
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 	cmp r7, #0
 	beq _0206C558
 	ldr r10, _0206C568 ; =gLogicThink
@@ -370,8 +370,8 @@ _0206C5D0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_0206c56c
 
-	arm_func_start FUN_0206c5d8
-FUN_0206c5d8: ; 0x0206C5D8
+	arm_func_start _ZN8CUnitMan15removeCompanionEs
+_ZN8CUnitMan15removeCompanionEs: ; 0x0206C5D8
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -393,7 +393,7 @@ FUN_0206c5d8: ; 0x0206C5D8
 	ldr r0, [r6, #8]
 	str r1, [r0, r5, lsl #2]
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_0206c5d8
+	arm_func_end _ZN8CUnitMan15removeCompanionEs
 
 	arm_func_start FUN_0206c62c
 FUN_0206c62c: ; 0x0206C62C
@@ -406,7 +406,7 @@ FUN_0206c62c: ; 0x0206C62C
 _0206C644:
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0206c5d8
+	bl _ZN8CUnitMan15removeCompanionEs
 	ldrh r0, [r5, #0x18]
 	add r4, r4, #1
 	cmp r4, r0
@@ -443,7 +443,7 @@ FUN_0206c6ac: ; 0x0206C6AC
 	mov r5, r1
 	mov r6, r0
 	mov r1, r4
-	bl FUN_0206c5d8
+	bl _ZN8CUnitMan15removeCompanionEs
 	ldr r12, [r6, #8]
 	mov r0, r6
 	ldr r3, [r12, r4, lsl #2]
@@ -452,7 +452,7 @@ FUN_0206c6ac: ; 0x0206C6AC
 	str r2, [r12, r4, lsl #2]
 	ldr r2, [r6, #8]
 	str r3, [r2, r5, lsl #2]
-	bl FUN_0206c5d8
+	bl _ZN8CUnitMan15removeCompanionEs
 	ldr r0, [r6, #8]
 	ldr r0, [r0, r4, lsl #2]
 	cmp r0, #0
@@ -471,8 +471,8 @@ FUN_0206c6fc: ; 0x0206C6FC
 	bx lr
 	arm_func_end FUN_0206c6fc
 
-	arm_func_start FUN_0206c718
-FUN_0206c718: ; 0x0206C718
+	arm_func_start _ZN8CUnitMan12findUnitByNoEt
+_ZN8CUnitMan12findUnitByNoEt: ; 0x0206C718
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	ldrh r0, [r5, #0x18]
@@ -504,7 +504,7 @@ _0206C768:
 _0206C780:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_0206c718
+	arm_func_end _ZN8CUnitMan12findUnitByNoEt
 
 	arm_func_start FUN_0206c788
 FUN_0206c788: ; 0x0206C788
@@ -541,7 +541,7 @@ FUN_0206c7dc: ; 0x0206C7DC
 	ldreqb r2, [r2, #0x1b]
 	cmpeq r2, #0
 	orreq r1, r1, #0x8000
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -896,8 +896,8 @@ FUN_0206cbf8: ; 0x0206CBF8
 	bx lr
 	arm_func_end FUN_0206cbf8
 
-	arm_func_start FUN_0206cc00
-FUN_0206cc00: ; 0x0206CC00
+	arm_func_start _ZN4Unit9getUnitIdEv
+_ZN4Unit9getUnitIdEv: ; 0x0206CC00
 	ldrh r1, [r0, #0x4e]
 	ldr r0, _0206CC18 ; =0x00000FFF
 	and r0, r1, r0
@@ -905,7 +905,7 @@ FUN_0206cc00: ; 0x0206CC00
 	mov r0, r0, lsr #0x10
 	bx lr
 _0206CC18: .word 0x00000FFF
-	arm_func_end FUN_0206cc00
+	arm_func_end _ZN4Unit9getUnitIdEv
 
 	arm_func_start FUN_0206cc1c
 FUN_0206cc1c: ; 0x0206CC1C
@@ -1165,7 +1165,7 @@ _0206CE60:
 	ands r5, r5, r0
 	beq _0206CE9C
 	mov r0, r4
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r0, #1
 	orreq r5, r5, #0x8000
 _0206CE9C:
@@ -1211,7 +1211,7 @@ _0206CEFC:
 	blt _0206CEFC
 	mov r0, r10
 	mov r6, #0
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r4, sp, #0
 	ldr r5, _0206CFCC ; =gLogicThink
 	mov r1, r0
@@ -1283,7 +1283,7 @@ _0206D010:
 	bne _0206D0CC
 	mov r0, r10
 	mov r7, #0
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r4, sp, #0
 	ldr r5, _0206D0E4 ; =gLogicThink
 	mov r1, r0
@@ -1751,7 +1751,7 @@ _0206D5D0: .word gWirelessUtil
 	arm_func_start FUN_0206d5d4
 FUN_0206d5d4: ; 0x0206D5D4
 	stmfd sp!, {r3, lr}
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldr r1, _0206D5EC ; =0x020A06D2
 	mov r0, r0, lsl #1
 	ldrh r0, [r1, r0]
@@ -1759,23 +1759,23 @@ FUN_0206d5d4: ; 0x0206D5D4
 _0206D5EC: .word unk_020A06D2
 	arm_func_end FUN_0206d5d4
 
-	arm_func_start FUN_0206d5f0
-FUN_0206d5f0: ; 0x0206D5F0
+	arm_func_start _ZN4Unit10getTeamIdxEv
+_ZN4Unit10getTeamIdxEv: ; 0x0206D5F0
 	stmfd sp!, {r3, lr}
 	bl FUN_0206dcd4
 	ldrb r0, [r0, #0x56]
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_0206d5f0
+	arm_func_end _ZN4Unit10getTeamIdxEv
 
-	arm_func_start FUN_0206d600
-FUN_0206d600: ; 0x0206D600
+	arm_func_start _ZN4Unit10setTeamIdxEi
+_ZN4Unit10setTeamIdxEi: ; 0x0206D600
 	stmfd sp!, {r4, lr}
 	mov r4, r1
 	bl FUN_0206dcd4
 	mov r1, r4
 	bl FUN_0206e7e4
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_0206d600
+	arm_func_end _ZN4Unit10setTeamIdxEi
 
 	arm_func_start FUN_0206d618
 FUN_0206d618: ; 0x0206D618
@@ -1783,14 +1783,14 @@ FUN_0206d618: ; 0x0206D618
 	bx lr
 	arm_func_end FUN_0206d618
 
-	arm_func_start FUN_0206d620
-FUN_0206d620: ; 0x0206D620
+	arm_func_start _ZN4Unit14addStatusFlagsEt
+_ZN4Unit14addStatusFlagsEt: ; 0x0206D620
 	ldrh r2, [r0, #0x8e]
 	mov r1, r1, lsl #0x10
 	orr r1, r2, r1, lsr #16
 	strh r1, [r0, #0x8e]
 	bx lr
-	arm_func_end FUN_0206d620
+	arm_func_end _ZN4Unit14addStatusFlagsEt
 
 	arm_func_start FUN_0206d634
 FUN_0206d634: ; 0x0206D634
@@ -1865,14 +1865,14 @@ FUN_0206d6c4: ; 0x0206D6C4
 	bx lr
 	arm_func_end FUN_0206d6c4
 
-	arm_func_start FUN_0206d6d8
-FUN_0206d6d8: ; 0x0206D6D8
+	arm_func_start _ZN4Unit12isGoalkeeperEv
+_ZN4Unit12isGoalkeeperEv: ; 0x0206D6D8
 	ldrh r0, [r0, #0x8e]
 	tst r0, #0x80
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_0206d6d8
+	arm_func_end _ZN4Unit12isGoalkeeperEv
 
 	arm_func_start FUN_0206d6ec
 FUN_0206d6ec: ; 0x0206D6EC
@@ -2389,7 +2389,7 @@ FUN_0206dbf0: ; 0x0206DBF0
 	bl FUN_0206d634
 	b _0206DC64
 _0206DC60:
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 _0206DC64:
 	mov r4, #0
 	b _0206DC7C
@@ -2475,7 +2475,7 @@ _0206DD30:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206DD50: .word gLogicThink
-_0206DD54: .word unk_0209A11C
+_0206DD54: .word gActiveUnitMan
 	arm_func_end FUN_0206dcf0
 
 	arm_func_start FUN_0206dd58
@@ -2507,7 +2507,7 @@ _0206DD98:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206DDB8: .word gLogicThink
-_0206DDBC: .word unk_0209A11C
+_0206DDBC: .word gActiveUnitMan
 	arm_func_end FUN_0206dd58
 
 	arm_func_start FUN_0206ddc0
@@ -2539,7 +2539,7 @@ _0206DE00:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206DE20: .word gLogicThink
-_0206DE24: .word unk_0209A11C
+_0206DE24: .word gActiveUnitMan
 	arm_func_end FUN_0206ddc0
 
 	arm_func_start FUN_0206de28
@@ -2571,7 +2571,7 @@ _0206DE68:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206DE88: .word gLogicThink
-_0206DE8C: .word unk_0209A11C
+_0206DE8C: .word gActiveUnitMan
 	arm_func_end FUN_0206de28
 
 	arm_func_start FUN_0206de90
@@ -2603,7 +2603,7 @@ _0206DED0:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206DEF0: .word gLogicThink
-_0206DEF4: .word unk_0209A11C
+_0206DEF4: .word gActiveUnitMan
 	arm_func_end FUN_0206de90
 
 	arm_func_start FUN_0206def8
@@ -2638,7 +2638,7 @@ _0206DF40:
 	bl FUN_020740a4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0206DF64: .word gLogicThink
-_0206DF68: .word unk_0209A11C
+_0206DF68: .word gActiveUnitMan
 	arm_func_end FUN_0206def8
 
 	arm_func_start FUN_0206df6c
@@ -2670,7 +2670,7 @@ _0206DFAC:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206DFCC: .word gLogicThink
-_0206DFD0: .word unk_0209A11C
+_0206DFD0: .word gActiveUnitMan
 	arm_func_end FUN_0206df6c
 
 	arm_func_start FUN_0206dfd4
@@ -2702,7 +2702,7 @@ _0206E014:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E034: .word gLogicThink
-_0206E038: .word unk_0209A11C
+_0206E038: .word gActiveUnitMan
 	arm_func_end FUN_0206dfd4
 
 	arm_func_start FUN_0206e03c
@@ -2740,7 +2740,7 @@ _0206E08C:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0206E0B4: .word gLogicThink
-_0206E0B8: .word unk_0209A11C
+_0206E0B8: .word gActiveUnitMan
 	arm_func_end FUN_0206e03c
 
 	arm_func_start FUN_0206e0bc
@@ -2772,7 +2772,7 @@ _0206E0FC:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E11C: .word gLogicThink
-_0206E120: .word unk_0209A11C
+_0206E120: .word gActiveUnitMan
 	arm_func_end FUN_0206e0bc
 
 	arm_func_start FUN_0206e124
@@ -2804,7 +2804,7 @@ _0206E164:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E184: .word gLogicThink
-_0206E188: .word unk_0209A11C
+_0206E188: .word gActiveUnitMan
 	arm_func_end FUN_0206e124
 
 	arm_func_start FUN_0206e18c
@@ -2842,7 +2842,7 @@ _0206E1D8:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E204: .word gLogicThink
-_0206E208: .word unk_0209A11C
+_0206E208: .word gActiveUnitMan
 	arm_func_end FUN_0206e18c
 
 	arm_func_start FUN_0206e20c
@@ -2882,7 +2882,7 @@ _0206E25C:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E28C: .word gLogicThink
-_0206E290: .word unk_0209A11C
+_0206E290: .word gActiveUnitMan
 	arm_func_end FUN_0206e20c
 
 	arm_func_start FUN_0206e294
@@ -2938,7 +2938,7 @@ _0206E318:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E34C: .word gLogicThink
-_0206E350: .word unk_0209A11C
+_0206E350: .word gActiveUnitMan
 	arm_func_end FUN_0206e294
 
 	arm_func_start FUN_0206e354
@@ -2973,7 +2973,7 @@ _0206E39C:
 	bl FUN_020740a4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0206E3C0: .word gLogicThink
-_0206E3C4: .word unk_0209A11C
+_0206E3C4: .word gActiveUnitMan
 	arm_func_end FUN_0206e354
 
 	arm_func_start FUN_0206e3c8
@@ -3008,7 +3008,7 @@ _0206E410:
 	bl FUN_020740a4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0206E434: .word gLogicThink
-_0206E438: .word unk_0209A11C
+_0206E438: .word gActiveUnitMan
 	arm_func_end FUN_0206e3c8
 
 	arm_func_start FUN_0206e43c
@@ -3040,7 +3040,7 @@ _0206E47C:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E49C: .word gLogicThink
-_0206E4A0: .word unk_0209A11C
+_0206E4A0: .word gActiveUnitMan
 	arm_func_end FUN_0206e43c
 
 	arm_func_start FUN_0206e4a4
@@ -3072,7 +3072,7 @@ _0206E4E4:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E504: .word gLogicThink
-_0206E508: .word unk_0209A11C
+_0206E508: .word gActiveUnitMan
 	arm_func_end FUN_0206e4a4
 
 	arm_func_start FUN_0206e50c
@@ -3104,7 +3104,7 @@ _0206E54C:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E56C: .word gLogicThink
-_0206E570: .word unk_0209A11C
+_0206E570: .word gActiveUnitMan
 	arm_func_end FUN_0206e50c
 
 	arm_func_start FUN_0206e574
@@ -3136,7 +3136,7 @@ _0206E5B4:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E5D4: .word gLogicThink
-_0206E5D8: .word unk_0209A11C
+_0206E5D8: .word gActiveUnitMan
 	arm_func_end FUN_0206e574
 
 	arm_func_start FUN_0206e5dc
@@ -3168,7 +3168,7 @@ _0206E61C:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E63C: .word gLogicThink
-_0206E640: .word unk_0209A11C
+_0206E640: .word gActiveUnitMan
 	arm_func_end FUN_0206e5dc
 
 	arm_func_start FUN_0206e644
@@ -3200,7 +3200,7 @@ _0206E684:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E6A4: .word gLogicThink
-_0206E6A8: .word unk_0209A11C
+_0206E6A8: .word gActiveUnitMan
 	arm_func_end FUN_0206e644
 
 	arm_func_start FUN_0206e6ac
@@ -3232,7 +3232,7 @@ _0206E6EC:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E70C: .word gLogicThink
-_0206E710: .word unk_0209A11C
+_0206E710: .word gActiveUnitMan
 	arm_func_end FUN_0206e6ac
 
 	arm_func_start FUN_0206e714
@@ -3264,7 +3264,7 @@ _0206E754:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E774: .word gLogicThink
-_0206E778: .word unk_0209A11C
+_0206E778: .word gActiveUnitMan
 	arm_func_end FUN_0206e714
 
 	arm_func_start FUN_0206e77c
@@ -3296,7 +3296,7 @@ _0206E7BC:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E7DC: .word gLogicThink
-_0206E7E0: .word unk_0209A11C
+_0206E7E0: .word gActiveUnitMan
 	arm_func_end FUN_0206e77c
 
 	arm_func_start FUN_0206e7e4
@@ -3328,7 +3328,7 @@ _0206E824:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E844: .word gLogicThink
-_0206E848: .word unk_0209A11C
+_0206E848: .word gActiveUnitMan
 	arm_func_end FUN_0206e7e4
 
 	arm_func_start FUN_0206e84c
@@ -3360,7 +3360,7 @@ _0206E88C:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E8AC: .word gLogicThink
-_0206E8B0: .word unk_0209A11C
+_0206E8B0: .word gActiveUnitMan
 	arm_func_end FUN_0206e84c
 
 	arm_func_start FUN_0206e8b4
@@ -3392,7 +3392,7 @@ _0206E8F4:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E914: .word gLogicThink
-_0206E918: .word unk_0209A11C
+_0206E918: .word gActiveUnitMan
 	arm_func_end FUN_0206e8b4
 
 	arm_func_start FUN_0206e91c
@@ -3424,7 +3424,7 @@ _0206E95C:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E97C: .word gLogicThink
-_0206E980: .word unk_0209A11C
+_0206E980: .word gActiveUnitMan
 	arm_func_end FUN_0206e91c
 
 	arm_func_start FUN_0206e984
@@ -3456,7 +3456,7 @@ _0206E9C4:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206E9E4: .word gLogicThink
-_0206E9E8: .word unk_0209A11C
+_0206E9E8: .word gActiveUnitMan
 	arm_func_end FUN_0206e984
 
 	arm_func_start FUN_0206e9ec
@@ -3488,7 +3488,7 @@ _0206EA2C:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206EA4C: .word gLogicThink
-_0206EA50: .word unk_0209A11C
+_0206EA50: .word gActiveUnitMan
 	arm_func_end FUN_0206e9ec
 
 	arm_func_start FUN_0206ea54
@@ -3520,7 +3520,7 @@ _0206EA94:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206EAB4: .word gLogicThink
-_0206EAB8: .word unk_0209A11C
+_0206EAB8: .word gActiveUnitMan
 	arm_func_end FUN_0206ea54
 
 	arm_func_start FUN_0206eabc
@@ -3552,7 +3552,7 @@ _0206EAFC:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206EB1C: .word gLogicThink
-_0206EB20: .word unk_0209A11C
+_0206EB20: .word gActiveUnitMan
 	arm_func_end FUN_0206eabc
 
 	arm_func_start FUN_0206eb24
@@ -3584,7 +3584,7 @@ _0206EB64:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206EB84: .word gLogicThink
-_0206EB88: .word unk_0209A11C
+_0206EB88: .word gActiveUnitMan
 	arm_func_end FUN_0206eb24
 
 	arm_func_start FUN_0206eb8c
@@ -3616,7 +3616,7 @@ _0206EBCC:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206EBEC: .word gLogicThink
-_0206EBF0: .word unk_0209A11C
+_0206EBF0: .word gActiveUnitMan
 	arm_func_end FUN_0206eb8c
 
 	arm_func_start FUN_0206ebf4
@@ -3648,7 +3648,7 @@ _0206EC34:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206EC54: .word gLogicThink
-_0206EC58: .word unk_0209A11C
+_0206EC58: .word gActiveUnitMan
 	arm_func_end FUN_0206ebf4
 
 	arm_func_start FUN_0206ec5c
@@ -3680,7 +3680,7 @@ _0206EC9C:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206ECBC: .word gLogicThink
-_0206ECC0: .word unk_0209A11C
+_0206ECC0: .word gActiveUnitMan
 	arm_func_end FUN_0206ec5c
 
 	arm_func_start FUN_0206ecc4
@@ -3717,7 +3717,7 @@ _0206ED0C:
 	bl FUN_020740a4
 	ldmfd sp!, {r3, r4, r5, pc}
 _0206ED38: .word gLogicThink
-_0206ED3C: .word unk_0209A11C
+_0206ED3C: .word gActiveUnitMan
 	arm_func_end FUN_0206ecc4
 
 	arm_func_start FUN_0206ed40
@@ -3755,7 +3755,7 @@ _0206ED8C:
 	bl FUN_020740a4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0206EDB8: .word gLogicThink
-_0206EDBC: .word unk_0209A11C
+_0206EDBC: .word gActiveUnitMan
 	arm_func_end FUN_0206ed40
 
 	.data

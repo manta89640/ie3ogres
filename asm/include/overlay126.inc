@@ -1,17 +1,17 @@
 .public FUN_0206d824
 .public FUN_0206d634
 .public FUN_0206d8d8
-.public FUN_0206d6d8
+.public _ZN4Unit12isGoalkeeperEv
 .public FUN_0206fca4
 .public FUN_0204bbc0
 .public FUN_ov16_020efa9c
 .public FUN_02040ac8
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_02072434
 .public FUN_0206fc44
 .public FUN_0206da98
 .public FUN_ov132_02144780
-.public FUN_0206d620
+.public _ZN4Unit14addStatusFlagsEt
 .public FUN_02040644
 .public gUtilGame
 .public FUN_ov16_020efb44
@@ -24,7 +24,7 @@
 .public FUN_0205107c
 .public FUN_0204fc28
 .public FUN_0204da5c
-.public FUN_ov132_021435c0
+.public _ZN9CUtilGame16updateFieldUnitsEii
 .public _Z7GetUniti
 .public _ZN14BattleRuleInfo20isSpecialRuleEnabledEv
 .public FUN_02073e14
@@ -79,7 +79,7 @@
 .public FUN_ov132_0213f65c
 .public FUN_020404dc
 .public FUN_ov16_020f05c8
-.public FUN_ov1_020e3c14
+.public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 .public FUN_ov132_0213c29c
 .public _Z14GetUnitTeamIdxP4Unit
 .public FUN_020724dc
@@ -94,7 +94,7 @@
 .public FUN_020403a8
 .public FUN_020405a4
 .public FUN_ov132_02150334
-.public unk_0209A7FC
+.public gFieldBounds
 .public FUN_01ff8bf4
 .public FUN_ov132_0213bdec
 .public FUN_ov132_0214f5b0
@@ -279,7 +279,7 @@
 .public FUN_0206cd40
 .public FUN_ov132_02146348
 .public FUN_01ffba18
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_ov132_021531f4
 .public FUN_02040b4c
 .public FUN_ov16_020f08bc

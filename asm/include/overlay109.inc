@@ -78,7 +78,7 @@
 .public unk_020A1540
 .public MI_CpuCopy8
 .public FUN_0206ed40
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_ov16_020eea8c
 .public FUN_ov16_020ee1e4
 .public FUN_0204b0c4

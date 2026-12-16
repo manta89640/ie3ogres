@@ -620,7 +620,7 @@ _02125540:
 _02125584: .word ov94_021290D4
 _02125588: .word gLogicThink
 _0212558C: .word ov94_021290F0
-_02125590: .word unk_020A9C40
+_02125590: .word gRpgWorld
 _02125594: .word 0x66666667
 _02125598: .word ov94_02129108
 	arm_func_end FUN_ov94_02125484
@@ -2127,7 +2127,7 @@ _02126AB0:
 	ldr r1, [r5, #0x78]
 	mov r0, r4
 	str r2, [r1, #0x68]
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	ldrb r0, [r5, #0x2c]
 	ldrsh r3, [r5, #0x22]
 	cmp r0, #0

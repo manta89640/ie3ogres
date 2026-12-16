@@ -83,7 +83,7 @@
 .public FX_Div
 .public FUN_ov16_02117818
 .public g2DAdventureLogic
-.public unk_020A9C40
+.public gRpgWorld
 .public gCameraCtrl
 .public unk_0209077C
 .public unk_0209078C

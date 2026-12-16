@@ -1126,15 +1126,15 @@ _0210F3F4:
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_ov16_0210f20c
 
-	arm_func_start FUN_ov16_0210f400
-FUN_ov16_0210f400: ; 0x0210F400
+	arm_func_start _ZN14CSprButtonCtrl10handleKeysEt
+_ZN14CSprButtonCtrl10handleKeysEt: ; 0x0210F400
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r4, #0
 	mov r6, r0
 	mov r5, r1
 	str r4, [sp]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	addne sp, sp, #4
 	movne r0, r4
@@ -1154,16 +1154,16 @@ FUN_ov16_0210f400: ; 0x0210F400
 	ldrh r0, [r0, #8]
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-	arm_func_end FUN_ov16_0210f400
+	arm_func_end _ZN14CSprButtonCtrl10handleKeysEt
 
-	arm_func_start FUN_ov16_0210f468
-FUN_ov16_0210f468: ; 0x0210F468
+	arm_func_start _ZN14CSprButtonCtrl6isBusyEv
+_ZN14CSprButtonCtrl6isBusyEv: ; 0x0210F468
 	ldrb r0, [r0, #0xf30]
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_ov16_0210f468
+	arm_func_end _ZN14CSprButtonCtrl6isBusyEv
 
 	arm_func_start FUN_ov16_0210f47c
 FUN_ov16_0210f47c: ; 0x0210F47C

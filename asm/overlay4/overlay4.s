@@ -16557,7 +16557,7 @@ _020CB118:
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020CB128: .word unk_0209A460
-_020CB12C: .word unk_020A9C40
+_020CB12C: .word gRpgWorld
 _020CB130: .word gSceneParams
 _020CB134: .word gGameData
 _020CB138: .word g3DVramMan
@@ -21899,7 +21899,7 @@ _020CFD48: .word unk_020A1664
 _020CFD4C: .word unk_020A17A8
 _020CFD50: .word gLogicThink
 _020CFD54: .word g2DAdventureLogic
-_020CFD58: .word unk_0209A11C
+_020CFD58: .word gActiveUnitMan
 _020CFD5C: .word gRecordManager
 	arm_func_end FUN_ov4_020cf0c4
 
@@ -22310,7 +22310,7 @@ _020D02F0:
 	ldr r1, [r10, #0x67c]
 	ldr r3, [r10, #0x97c]
 	mov r2, r6
-	bl FUN_0204c778
+	bl _ZN11CLogicThink11recruitUnitEitihib
 	cmp r0, #0
 	bne _020D036C
 	bl OS_Terminate
@@ -22323,7 +22323,7 @@ _020D036C:
 	cmp r0, #0
 	beq _020D0390
 	mov r1, #0x20
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 _020D0390:
 	add r0, r10, #0x374
 	add r0, r0, #0x400
@@ -23346,7 +23346,7 @@ _020D1240:
 	ldr r3, [r10, #0x97c]
 	mov r2, r7
 	mov r0, r8
-	bl FUN_0204c778
+	bl _ZN11CLogicThink11recruitUnitEitihib
 	cmp r0, #0
 	bne _020D12C4
 	bl OS_Terminate
@@ -23359,7 +23359,7 @@ _020D12C4:
 	cmp r0, #0
 	beq _020D12E8
 	mov r1, #0x20
-	bl FUN_0206d620
+	bl _ZN4Unit14addStatusFlagsEt
 _020D12E8:
 	add r0, r10, #0x374
 	add r0, r0, #0x400

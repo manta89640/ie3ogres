@@ -4270,7 +4270,7 @@ FUN_ov68_0211dc58: ; 0x0211DC58
 	ldmgtfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r5, _0211E074 ; =gSprButtonCtrl
 	ldr r0, [r5]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211DCE4
 	ldr r0, [r5]
@@ -5645,10 +5645,10 @@ _0211EF98:
 	ldr r0, _0211EFF0 ; =0x020A9C40
 	mov r2, r4
 	mov r1, #0x1c4
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211EFEC: .word gLogicThink
-_0211EFF0: .word unk_020A9C40
+_0211EFF0: .word gRpgWorld
 	arm_func_end FUN_ov68_0211ef44
 
 	arm_func_start FUN_ov68_0211eff4

@@ -1,7 +1,7 @@
 .public FUN_0206c6fc
 .public FUN_0206dcdc
 .public FUN_0206cbf8
-.public FUN_0206c718
+.public _ZN8CUnitMan12findUnitByNoEt
 .public FUN_0206dcd4
 .public FUN_0206ed40
 .public FUN_ov16_020efa04
@@ -12,7 +12,7 @@
 .public FUN_020732e0
 .public unk_02099E99
 .public gUnitMan
-.public unk_0209A11C
+.public gActiveUnitMan
 .public gUtilGame
 .public gLogicThink
 .public FUN_0206d6b0
@@ -55,7 +55,7 @@
 .public FUN_ov16_020ee4b4
 .public FUN_0204b2f4
 .public MI_CpuCopy8
-.public unk_020A9C40
+.public gRpgWorld
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN11AudioPlayer10stopEffectEim
 .public gAudioPlayer
@@ -132,11 +132,11 @@
 .public FUN_0206c7dc
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
-.public _ZN17UnkClass_020A9C4012FUN_02045b40Eii
+.public _ZN9CRpgWorld18setPendingJoinUnitEii
 .public _ZN11CLogicThink12FUN_0204eba0Ev
 .public _ZN11CLogicThink12FUN_0204ec3cEv
 .public unk_0209C220
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0206d6c4
 .public _Z14GetUnitTeamIdxP4Unit
 .public FUN_0206d824

@@ -4252,7 +4252,7 @@ _0211DA5C:
 	ldr r0, _0211DC24 ; =0x020A9C40
 	mov r1, #0xfc
 	mov r2, #0
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	b _0211DA9C
 _0211DA90:
 	ldr r0, [r4]
@@ -4370,7 +4370,7 @@ _0211DC08:
 _0211DC18: .word gSprButtonCtrl
 _0211DC1C: .word gAudioPlayer
 _0211DC20: .word g2DAdventureLogic
-_0211DC24: .word unk_020A9C40
+_0211DC24: .word gRpgWorld
 	arm_func_end FUN_ov47_0211d944
 
 	arm_func_start FUN_ov47_0211dc28
@@ -4877,7 +4877,7 @@ _0211E308:
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r0, [r4]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211E344
 	ldr r0, [r4]
@@ -5205,7 +5205,7 @@ _0211E784:
 	ldr r0, _0211EA58 ; =0x020A9C40
 	mov r1, #0xfc
 	mov r2, #0
-	bl _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+	bl _ZN9CRpgWorld15setScriptResultEii
 	b _0211E7E8
 _0211E7DC:
 	ldr r0, [r4]
@@ -5382,7 +5382,7 @@ _0211EA48: .word gSprButtonCtrl
 _0211EA4C: .word gSprAnimCtrl
 _0211EA50: .word gAudioPlayer
 _0211EA54: .word g2DAdventureLogic
-_0211EA58: .word unk_020A9C40
+_0211EA58: .word gRpgWorld
 	arm_func_end FUN_ov47_0211e2a8
 
 	arm_func_start FUN_ov47_0211ea5c
@@ -6070,12 +6070,12 @@ _0211F3E8:
 	mov r2, #1
 _0211F3EC:
 	ldr r0, _0211F404 ; =0x020A9C40
-	bl _ZN17UnkClass_020A9C4012FUN_02045b40Eii
+	bl _ZN9CRpgWorld18setPendingJoinUnitEii
 	mov r0, #6
 	bl _ZN8Graphics16FadeScreensBlackEl
 	ldmfd sp!, {r4, pc}
 _0211F400: .word g2DAdventureLogic
-_0211F404: .word unk_020A9C40
+_0211F404: .word gRpgWorld
 	arm_func_end FUN_ov47_0211f36c
 
 	arm_func_start FUN_ov47_0211f408

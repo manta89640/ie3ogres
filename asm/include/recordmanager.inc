@@ -79,7 +79,7 @@
 .public unk_020A1612
 .public unk_020A1664
 .public unk_020A17A8
-.public unk_020A9C40
+.public gRpgWorld
 .public gPlayLoader
 .public gAudioPlayer
 .public gLogicThink

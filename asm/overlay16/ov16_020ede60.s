@@ -390,11 +390,11 @@ _020EE2F0:
 	cmp r0, #0
 	beq _020EE34C
 	mov r0, r9
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r4, r0
 	bne _020EE34C
 	mov r0, r9
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	beq _020EE34C
 	str r8, [sp]
@@ -449,11 +449,11 @@ _020EE3C4:
 	cmp r0, #0
 	beq _020EE418
 	mov r0, r8
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r4, r0
 	bne _020EE418
 	mov r0, r8
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	beq _020EE418
 	mov r0, r5
@@ -478,7 +478,7 @@ FUN_ov16_020ee430: ; 0x020EE430
 	mov r4, r1
 	mov r5, r0
 	mov r0, r4
-	bl FUN_0206d6d8
+	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
@@ -1018,7 +1018,7 @@ FUN_ov16_020eeb24: ; 0x020EEB24
 	and r1, r8, r1
 	mov r1, r1, lsl #0x10
 	mov r1, r1, lsr #0x10
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	mov r2, r6
 	mov r3, r5
 	mov r1, r0
@@ -1075,7 +1075,7 @@ _020EEC30:
 	and r1, r6, r1
 	mov r1, r1, lsl #0x10
 	mov r1, r1, lsr #0x10
-	bl FUN_0206c718
+	bl _ZN8CUnitMan12findUnitByNoEt
 	movs r8, r0
 	beq _020EEC8C
 	bl FUN_0206dcd4

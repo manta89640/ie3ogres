@@ -57,7 +57,7 @@
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public gSceneParams
 .public unk_0209A460
-.public unk_020A9C40
+.public gRpgWorld
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZN18CBgMenuRadioButton8finalizeEv

@@ -2332,7 +2332,7 @@ _0211BF48:
 	mov r0, r0, asr #2
 	str r0, [r4, #0x70]
 	ldr r0, [r5]
-	bl FUN_ov132_02148d74
+	bl _ZN9CUtilGame14setFieldScrollEii
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211BFB8: .word gUtilGame
 _0211BFBC: .word gFieldEnvData
@@ -2379,7 +2379,7 @@ _0211BFF8: ; jump table
 _0211C04C:
 	ldr r0, [r4]
 	ldr r1, _0211C648 ; =0x00000269
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	bl FUN_ov1_020db318
 	cmp r0, #0
 	mov r1, r8
@@ -2398,11 +2398,11 @@ _0211C04C:
 _0211C094:
 	ldr r0, [r4]
 	mov r1, r8
-	bl FUN_ov1_020df110
+	bl _ZN14C3DFieldSprite8finalizeEi
 	ldr r0, [r4]
 	ldr r1, _0211C64C ; =0x00005A69
 	mov r2, r8
-	bl FUN_ov1_020df1dc
+	bl _ZN14C3DFieldSprite9initFieldEii
 	ldr r0, [r4]
 	str r8, [r0, #0x1e4]
 	str r7, [r0, #0x208]
@@ -2428,7 +2428,7 @@ _0211C0C0:
 	bl FUN_ov1_020e45b8
 	ldr r0, [r4]
 	ldr r1, _0211C648 ; =0x00000269
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	mov r0, r9
 	mov r1, r7
 	bl FUN_ov82_0211ecc0
@@ -2445,7 +2445,7 @@ _0211C0C0:
 _0211C148:
 	ldr r0, [r4]
 	ldr r1, _0211C648 ; =0x00000269
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	ldr r0, [r4]
 	mov r1, r7
 	bl FUN_ov1_020e45b8
@@ -2485,7 +2485,7 @@ _0211C1DC:
 	ldr r0, [r4]
 	ldr r1, _0211C648 ; =0x00000269
 	ldr r5, _0211C650 ; =0x020E9482
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	ldr r0, [r4]
 	mov r1, r8
 	bl FUN_ov1_020e45b8
@@ -2571,7 +2571,7 @@ _0211C2FC:
 	strb r7, [r9, #0x424]
 	ldr r0, [r4]
 	mov r1, r7
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	mov r0, r9
 	mov r1, r7
 	strb r8, [r9, #0x38]
@@ -2751,7 +2751,7 @@ _0211C574:
 	strb r8, [r9, #0x424]
 	ldr r0, [r4]
 	mov r1, r7
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	strb r8, [r9, #0x38]
 	mov r0, r9
 	mov r1, r7
@@ -2770,7 +2770,7 @@ _0211C5B4:
 	strb r8, [r9, #0x38]
 	ldr r0, [r4]
 	mov r1, r7
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211C5E8:
 	ldr r1, _0211C664 ; =0x0211FE80
@@ -2782,7 +2782,7 @@ _0211C5E8:
 	strb r8, [r9, #0x38]
 	ldr r0, [r4]
 	mov r1, r7
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211C614:
 	ldr r1, _0211C668 ; =0x0211FE64
@@ -2794,7 +2794,7 @@ _0211C614:
 	strb r8, [r9, #0x38]
 	ldr r0, [r4]
 	mov r1, r7
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211C640: .word gWirelessUtil
 _0211C644: .word g3DFieldSprite
@@ -3286,7 +3286,7 @@ _0211CCE8:
 	mov r1, r4
 	ldr r0, [r0]
 	mov r2, r5
-	bl FUN_ov132_02148d74
+	bl _ZN9CUtilGame14setFieldScrollEii
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211CD00: .word unk_0209A3E0
 _0211CD04: .word gGameData
@@ -3414,7 +3414,7 @@ _0211CEA4:
 	add r3, sp, #0x10
 	mov r0, r8
 	mov r1, r7
-	bl FUN_ov16_020efd94 ; may be ov17 ; ov16(Mica)
+	bl _Z16ScreenToFieldPosiiPlS_ ; may be ov17 ; ov16(Mica)
 	ldr r0, [sp, #0x10]
 	ldr r2, [sp, #0x14]
 	add r3, r0, #0xc000
@@ -3753,7 +3753,7 @@ FUN_ov82_0211d348: ; 0x0211D348
 _0211D378:
 	ldr r0, _0211D400 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	mov r1, #1
 	strb r1, [r4, #0x3f]
 	ldr r0, _0211D404 ; =0x020EAAF0
@@ -3814,7 +3814,7 @@ _0211D450:
 	ldr r0, _0211D4E0 ; =g3DFieldSprite
 	mov r1, #0x1000
 	ldr r0, [r0]
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	mov r1, #1
 	strb r1, [r4, #0x40]
 	ldr r0, _0211D4E4 ; =0x020EAAEC
@@ -3876,7 +3876,7 @@ _0211D530:
 	ldr r0, _0211D5C0 ; =g3DFieldSprite
 	mov r1, #0x4000
 	ldr r0, [r0]
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	mov r1, #1
 	strb r1, [r4, #0x41]
 	ldr r0, _0211D5C4 ; =0x020EAAE8
@@ -6225,7 +6225,7 @@ _0211F684:
 	ldr r0, [r5]
 	mov r1, r4
 	mov r2, r6
-	bl FUN_ov1_020e03b0
+	bl _ZN14C3DFieldSprite6updateEii
 	ldr r0, _0211F70C ; =g3DGameMapObject
 	ldr r1, _0211F710 ; =gDeltaTime
 	ldr r0, [r0]
@@ -6250,7 +6250,7 @@ FUN_ov82_0211f714: ; 0x0211F714
 	ldr r0, [r2]
 	mov r2, r4
 	mov r1, #1
-	bl FUN_ov132_021435c0
+	bl _ZN9CUtilGame16updateFieldUnitsEii
 	mov r0, r6
 	bl FUN_ov82_0211e620
 	ldr r0, _0211F760 ; =gBgMenuManager
@@ -6299,7 +6299,7 @@ _0211F780: ; jump table
 _0211F7D8:
 	ldr r0, _0211F9E0 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e3d74
+	bl _ZN14C3DFieldSprite8isLoadedEv
 	cmp r0, #0
 	beq _0211F9BC
 	add r0, r5, #0x520
@@ -6348,7 +6348,7 @@ _0211F878:
 _0211F87C:
 	ldr r0, _0211F9E0 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e3d74
+	bl _ZN14C3DFieldSprite8isLoadedEv
 	cmp r0, #0
 	beq _0211F9BC
 	ldr r0, _0211F9E4 ; 0x02099EF0
@@ -6365,7 +6365,7 @@ _0211F8B0:
 _0211F8B8:
 	ldr r0, _0211F9E0 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e3d74
+	bl _ZN14C3DFieldSprite8isLoadedEv
 	cmp r0, #0
 	beq _0211F9BC
 	mov r0, r5
@@ -6383,7 +6383,7 @@ _0211F8D8:
 	str r2, [r5, #0x6c]
 	ldr r0, [r0]
 	ldr r1, [r5, #0x68]
-	bl FUN_ov132_02148d74
+	bl _ZN9CUtilGame14setFieldScrollEii
 	b _0211F914
 _0211F90C:
 	mov r1, #0xd
@@ -6671,7 +6671,7 @@ _0211FCB4:
 	ldr r0, _0211FD84 ; =g3DFieldSprite
 	mov r1, r7
 	ldr r0, [r0]
-	bl FUN_ov1_020df110
+	bl _ZN14C3DFieldSprite8finalizeEi
 	mov r4, r7
 _0211FD00:
 	cmp r5, #0
@@ -6700,7 +6700,7 @@ _0211FD3C:
 	ldr r1, _0211FD8C ; =0x00005A69
 	ldr r0, [r5]
 	mov r2, r4
-	bl FUN_ov1_020df1dc
+	bl _ZN14C3DFieldSprite9initFieldEii
 	ldr r0, [r5]
 	str r7, [r0, #0x1e4]
 	str r11, [r0, #0x208]
@@ -6730,7 +6730,7 @@ FUN_ov82_0211fd90: ; 0x0211FD90
 	movne r5, #1
 	ldr r0, [r0]
 	mov r1, r5
-	bl FUN_ov1_020df110
+	bl _ZN14C3DFieldSprite8finalizeEi
 	mov r5, #0
 	ldr r0, _0211FE34 ; =gBgMenuManager
 	mov r1, r5

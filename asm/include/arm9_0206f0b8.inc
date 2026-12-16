@@ -46,8 +46,8 @@
 .public _ZN10CAllocator10deallocateEPv
 .public unk_020913DC
 .public unk_020913F4
-.public FUN_0206d6d8
-.public FUN_0206d620
+.public _ZN4Unit12isGoalkeeperEv
+.public _ZN4Unit14addStatusFlagsEt
 .public FUN_0204e79c
 .public FUN_0206d634
 .public FUN_ov126_0212ae80
@@ -60,8 +60,8 @@
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
 .public _Z14GetUnitTeamIdxP4Unit
-.public FUN_0206c5d8
-.public unk_0209A11C
+.public _ZN8CUnitMan15removeCompanionEs
+.public gActiveUnitMan
 .public FUN_0206c7dc
 .public FUN_ov16_020f0a30
 .public FUN_0206d9cc
@@ -87,7 +87,7 @@
 .public FUN_020502a8
 .public _s32_div_f
 .public FUN_020463dc
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_0206d824
 .public FUN_0204ee18
 .public FUN_0206c2f8
@@ -96,7 +96,7 @@
 .public STD_CopyString
 .public STD_ConcatenateString
 .public FUN_ov16_020f066c
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0206dcd4
 .public FUN_0206ed40
 .public FUN_0206e7e4
@@ -104,7 +104,7 @@
 .public FUN_0206d3c8
 .public FUN_0206d3fc
 .public unk_020A06BC
-.public unk_020A9C40
+.public gRpgWorld
 .public unk_0209143C
 .public unk_02091458
 .public unk_02091470
@@ -152,7 +152,7 @@
 .public _ZN12CDistanceMap15distanceBetweenEP7VecFx32S1_
 .public FUN_0204f7c0
 .public unk_02091664
-.public FUN_0206c718
+.public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public unk_02091684
 .public FUN_02044690

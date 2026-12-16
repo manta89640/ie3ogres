@@ -1,6 +1,5 @@
 // clang-format off
 #include "playscreen/CMainPlayScreenJoinField.hpp"
-#include "init/arm9_init.hpp"
 #include "playscreen/CMainPlayScreenBase.hpp"
 #include "AudioPlayer.hpp"
 #include "C3DFieldSprite.hpp"
@@ -19,26 +18,20 @@ struct SScreenPos {
     int y;
 };
 
-static const SScreenPos sJoinWalkPositions[2] = {
-    { 128, 88 },
-    { 128, 0 },
-};
+extern const SScreenPos gJoinFieldPositions[6];
+extern const SScreenPos gJoinPartyPositions[4];
 
-static const SScreenPos sPartyPositions[4] = {
-    { 188, 80 },
-    { 160, 112 },
-    { 96, 112 },
-    { 68, 80 },
-};
-
+#pragma opt_propagation off
 void CMainPlayScreenJoinField::init(void)
 {
+    BOOL loadCharacters = TRUE;
+
     this->joinUnitSlot = 0;
     this->phase = PHASE_LOADING;
     this->joinUnitX = 0;
     this->joinUnitY = 0;
 
-    g3DFieldSprite->initField(0x47F, TRUE);
+    g3DFieldSprite->initField(0x47F, loadCharacters);
     this->setupCamera();
     this->setupUnits();
     g3DFieldSprite->setDisplayFlags(0);
@@ -82,11 +75,13 @@ void CMainPlayScreenJoinField::update(BOOL param)
         return;
     }
 
+    BOOL animate = TRUE;
     gUtilGame->setEventCameraMode(FALSE);
-    g3DFieldSprite->update(TRUE, 0);
+    g3DFieldSprite->update(animate, 0);
     g3DGameMapObject->update(gDeltaTime);
     gUtilGame->updateFieldUnits(TRUE, FALSE);
 }
+#pragma opt_propagation reset
 
 void CMainPlayScreenJoinField::updateLate(void) {}
 
@@ -131,14 +126,20 @@ void CMainPlayScreenJoinField::stepExit(void)
     this->startExitLoad();
 }
 
+#pragma opt_propagation off
 void CMainPlayScreenJoinField::setupCamera(void)
 {
-    fx32 centerX = FX_Div(gFieldBounds.x1 - gFieldBounds.x0, FX32_CONST(2.0));
-    fx32 centerZ = FX_Div(gFieldBounds.z1 - gFieldBounds.z0, FX32_CONST(2.0));
+    const stRectFx32 *bounds = &gFieldBounds;
+    fx32 width = bounds->x1 - bounds->x0;
+    fx32 depth = bounds->z1 - bounds->z0;
+    fx32 centerX = FX_Div(width, FX32_CONST(2.0));
+    fx32 centerZ = FX_Div(depth, FX32_CONST(2.0));
     gUtilGame->setFieldScroll(centerX / FX32_ONE, centerZ / FX32_ONE);
     gUtilGame->setMatchHudActive(TRUE);
 }
+#pragma opt_propagation reset
 
+#ifdef NONMATCHING
 void CMainPlayScreenJoinField::setupUnits(void)
 {
     fx32 fieldX;
@@ -150,7 +151,7 @@ void CMainPlayScreenJoinField::setupUnits(void)
             break;
         }
 
-        ScreenToFieldPos(sPartyPositions[i].x, sPartyPositions[i].y, &fieldX, &fieldY);
+        ScreenToFieldPos(gJoinPartyPositions[i].x, gJoinPartyPositions[i].y, &fieldX, &fieldY);
 
         switch (i) {
         case 0:
@@ -179,8 +180,8 @@ void CMainPlayScreenJoinField::setupUnits(void)
     int level;
     gRpgWorld.getPendingJoinUnit(&unitNo, &level);
 
-    int startX = sJoinWalkPositions[1].x;
-    int startY = sJoinWalkPositions[1].y;
+    int startX = gJoinFieldPositions[1].x;
+    int startY = gJoinFieldPositions[1].y;
 
     for (int i = 0; i < 4; i++) {
         Unit *unit = gUtilGame->getTeamUnit(1, i);
@@ -207,6 +208,148 @@ void CMainPlayScreenJoinField::setupUnits(void)
         }
     }
 }
+#else // NONMATCHING
+// clang-format off
+extern "C" void _Z7GetUniti(void);
+extern "C" void _Z16ScreenToFieldPosiiPlS_(void);
+extern "C" void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+extern "C" void _ZN9CRpgWorld18getPendingJoinUnitEPiS0_(void);
+extern "C" void _ZN9CUtilGame11getTeamUnitEii(void);
+extern "C" void _ZN4Unit9getUnitIdEv(void);
+extern "C" void _ZN8CUnitMan15removeCompanionEs(void);
+
+asm void CMainPlayScreenJoinField::setupUnits(void)
+{
+    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
+    sub sp, sp, #0x14
+    mov r9, #0
+    mov r5, #6
+    mov r10, r0
+    ldr r7, =gJoinPartyPositions
+    mov r11, #2
+    mov r6, r5
+    mov r4, r9
+    b _partyLoopCond
+_partyLoop:
+    mov r0, r9
+    bl _Z7GetUniti
+    movs r8, r0
+    beq _findJoinUnit
+    add r1, r7, r9, lsl #3
+    add r2, sp, #0x10
+    add r3, sp, #0xc
+    ldmia r1, {r0, r1}
+    bl _Z16ScreenToFieldPosiiPlS_
+    cmp r9, #0
+    ldreq r0, [r8, #0x84]
+    streqb r6, [r0, #0x1a]
+    beq _partyPlace
+    cmp r9, #1
+    ldreq r0, [r8, #0x84]
+    streqb r5, [r0, #0x1a]
+    beq _partyPlace
+    cmp r9, #2
+    ldreq r0, [r8, #0x84]
+    streqb r11, [r0, #0x1a]
+    beq _partyPlace
+    cmp r9, #3
+    ldreq r1, [r8, #0x84]
+    moveq r0, #2
+    streqb r0, [r1, #0x1a]
+_partyPlace:
+    ldr r2, [sp, #0x10]
+    ldr r0, [r8, #0x84]
+    mov r1, r8
+    str r2, [r0]
+    ldr r3, [sp, #0xc]
+    ldr r0, [r8, #0x84]
+    mov r2, r4
+    str r3, [r0, #4]
+    ldr r0, [r8, #0x84]
+    strb r4, [r0, #0x1c]
+    strh r4, [r0, #0x12]
+    strh r4, [r0, #0x14]
+    ldr r0, [r8, #0x84]
+    ldrb r3, [r0, #0x1a]
+    ldr r0, =g3DFieldSprite
+    str r4, [sp]
+    ldr r0, [r0]
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    add r9, r9, #1
+_partyLoopCond:
+    cmp r9, #4
+    blt _partyLoop
+_findJoinUnit:
+    ldr r0, =gRpgWorld
+    add r1, sp, #8
+    add r2, sp, #4
+    bl _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
+    ldr r0, =gJoinFieldPositions
+    mov r9, #0
+    ldr r6, [r0, #8]
+    ldr r5, [r0, #0xc]
+    mov r7, r9
+    mov r4, #4
+    ldr r11, =gUtilGame
+    b _joinLoopCond
+_joinLoop:
+    ldr r0, [r11]
+    mov r1, #1
+    mov r2, r9
+    bl _ZN9CUtilGame11getTeamUnitEii
+    movs r8, r0
+    addeq sp, sp, #0x14
+    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
+    bl _ZN4Unit9getUnitIdEv
+    ldr r1, [sp, #8]
+    cmp r1, r0
+    beq _joinUnitFound
+    ldr r0, =gActiveUnitMan
+    ldrsh r1, [r8, #0x94]
+    ldr r0, [r0]
+    bl _ZN8CUnitMan15removeCompanionEs
+    b _joinNext
+_joinUnitFound:
+    mov r0, r6
+    str r7, [sp, #0x10]
+    str r7, [sp, #0xc]
+    mov r1, r5
+    add r2, sp, #0x10
+    add r3, sp, #0xc
+    str r9, [r10, #0x6c]
+    bl _Z16ScreenToFieldPosiiPlS_
+    str r6, [r10, #0x70]
+    str r5, [r10, #0x74]
+    ldr r2, [sp, #0x10]
+    ldr r0, [r8, #0x84]
+    mov r1, r8
+    str r2, [r0]
+    ldr r3, [sp, #0xc]
+    ldr r0, [r8, #0x84]
+    mov r2, r7
+    str r3, [r0, #4]
+    ldr r0, [r8, #0x84]
+    strb r4, [r0, #0x1a]
+    ldr r0, [r8, #0x84]
+    strb r7, [r0, #0x1c]
+    strh r7, [r0, #0x12]
+    strh r7, [r0, #0x14]
+    ldr r0, [r8, #0x84]
+    ldrb r3, [r0, #0x1a]
+    ldr r0, =g3DFieldSprite
+    str r7, [sp]
+    ldr r0, [r0]
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+_joinNext:
+    add r9, r9, #1
+_joinLoopCond:
+    cmp r9, #4
+    blt _joinLoop
+    add sp, sp, #0x14
+    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
+}
+// clang-format on
+#endif // NONMATCHING
 
 void CMainPlayScreenJoinField::startExitLoad(void)
 {
@@ -257,6 +400,7 @@ void CMainPlayScreenJoinField::stepWalkIn(void)
     this->walkJoinUnit();
 }
 
+#ifdef NONMATCHING
 void CMainPlayScreenJoinField::walkJoinUnit(void)
 {
     Unit *unit = gUtilGame->getTeamUnit(1, this->joinUnitSlot);
@@ -276,21 +420,72 @@ void CMainPlayScreenJoinField::walkJoinUnit(void)
     this->phase = PHASE_EXIT;
     g3DFieldSprite->setUnitMotion(unit, 0, unit->fieldPresence->direction, false);
 }
+#else // NONMATCHING
+// clang-format off
+extern "C" void _ZN9CUtilGame11getTeamUnitEii(void);
+extern "C" void _Z16ScreenToFieldPosiiPlS_(void);
+extern "C" void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+extern "C" void _ZN24CMainPlayScreenJoinField16hasReachedTargetEii(void);
+
+asm void CMainPlayScreenJoinField::walkJoinUnit(void)
+{
+    stmfd sp!, {r4, r5, r6, r7, lr}
+    sub sp, sp, #0xc
+    ldr r1, =gUtilGame
+    mov r6, r0
+    mov r7, #1
+    ldr r0, [r1]
+    ldr r2, [r6, #0x6c]
+    mov r1, r7
+    bl _ZN9CUtilGame11getTeamUnitEii
+    mov r4, #0
+    str r4, [sp, #8]
+    str r4, [sp, #4]
+    mov r5, r0
+    ldr r0, [r6, #0x74]
+    add r2, sp, #8
+    add r1, r0, #1
+    add r3, sp, #4
+    str r1, [r6, #0x74]
+    mov r0, #0x80
+    bl _Z16ScreenToFieldPosiiPlS_
+    mov r2, r7
+    ldr r1, [sp, #8]
+    ldr r0, [r5, #0x84]
+    ldr r7, =g3DFieldSprite
+    str r1, [r0]
+    ldr r3, [sp, #4]
+    ldr r0, [r5, #0x84]
+    mov r1, r5
+    str r3, [r0, #4]
+    ldr r0, [r5, #0x84]
+    ldrb r3, [r0, #0x1a]
+    str r4, [sp]
+    ldr r0, [r7]
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    ldr r1, [r6, #0x70]
+    ldr r2, [r6, #0x74]
+    mov r0, r6
+    bl _ZN24CMainPlayScreenJoinField16hasReachedTargetEii
+    cmp r0, #0
+    addeq sp, sp, #0xc
+    ldmeqfd sp!, {r4, r5, r6, r7, pc}
+    mov r0, #3
+    str r0, [r6, #0x68]
+    ldr r0, [r5, #0x84]
+    mov r1, r5
+    ldrb r3, [r0, #0x1a]
+    mov r2, r4
+    str r4, [sp]
+    ldr r0, [r7]
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    add sp, sp, #0xc
+    ldmfd sp!, {r4, r5, r6, r7, pc}
+}
+// clang-format on
+#endif // NONMATCHING
 
 BOOL CMainPlayScreenJoinField::hasReachedTarget(int x, int y)
 {
     return (x == 128 && y == 88) ? TRUE : FALSE;
-}
-
-void CMainPlayScreenJoinField::getPartyPosition(int slot, int *x, int *y)
-{
-    static const SScreenPos sPartySlotPositions[4] = {
-        { 188, 80 },
-        { 160, 112 },
-        { 96, 112 },
-        { 68, 80 },
-    };
-
-    *x = sPartySlotPositions[slot].x;
-    *y = sPartySlotPositions[slot].y;
 }

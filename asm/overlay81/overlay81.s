@@ -690,7 +690,7 @@ _0211A810:
 	strb r6, [r4, #0x3e8]
 	ldr r0, [r0]
 	mov r1, r6
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	ldr r0, _0211AA98 ; =0x0209A128
 	mov r1, r6
 	ldr r0, [r0]
@@ -714,12 +714,12 @@ _0211A864:
 	ldr r0, _0211AAA4 ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r0]
-	bl FUN_ov132_021435c0
+	bl _ZN9CUtilGame16updateFieldUnitsEii
 _0211A898:
 	ldr r7, _0211AA94 ; =g3DFieldSprite
 	ldr r1, _0211AAA8 ; =0x0000067F
 	ldr r0, [r7]
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	ldr r0, _0211AA98 ; =0x0209A128
 	mov r1, r5
 	ldr r0, [r0]
@@ -830,7 +830,7 @@ _0211AA08:
 	ldr r0, _0211AA94 ; =g3DFieldSprite
 	strb r5, [r4, #0x33]
 	ldr r0, [r0]
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	ldr r0, _0211AA98 ; =0x0209A128
 	mov r1, r6
 	ldr r0, [r0]
@@ -847,7 +847,7 @@ _0211AA50:
 	strb r5, [r4, #0x33]
 	ldr r0, [r0]
 	mov r1, r6
-	bl FUN_ov1_020e4304
+	bl _ZN14C3DFieldSprite15setDisplayFlagsEi
 	ldr r0, _0211AA98 ; =0x0209A128
 	mov r1, r6
 	ldr r0, [r0]
@@ -1149,7 +1149,7 @@ _0211AE5C:
 	tst r4, #0x82
 	ldr r0, [r0]
 	addne r2, r2, #8
-	bl FUN_ov132_02148d74
+	bl _ZN9CUtilGame14setFieldScrollEii
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211AEA8: .word unk_0209A3E0
 _0211AEAC: .word gGameData
@@ -1261,7 +1261,7 @@ _0211B020:
 	add r3, sp, #0
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov16_020efd94 ; may be ov17 ; ov16(Mica)
+	bl _Z16ScreenToFieldPosiiPlS_ ; may be ov17 ; ov16(Mica)
 	bl _Z14GetUserTeamIdxv
 	ldr r2, _0211B0B8 ; =0x020EAB04
 	mov r1, r0
@@ -1386,7 +1386,7 @@ _0211B1C4:
 	mov r3, r4
 	str r7, [r8, #0x24]
 	str r6, [r8, #0x28]
-	bl FUN_ov16_020efd94 ; may be ov17 ; ov16(Mica)
+	bl _Z16ScreenToFieldPosiiPlS_ ; may be ov17 ; ov16(Mica)
 	str r9, [sp]
 	str r4, [sp, #4]
 	ldr r0, _0211B280 ; 0x02099EF0
@@ -1636,7 +1636,7 @@ FUN_ov81_0211b538: ; 0x0211B538
 _0211B568:
 	ldr r0, _0211B5F0 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	mov r1, #1
 	strb r1, [r4, #0x30]
 	ldr r0, _0211B5F4 ; =0x020EAAF0
@@ -1697,7 +1697,7 @@ _0211B640:
 	ldr r0, _0211B6D0 ; =g3DFieldSprite
 	mov r1, #0x1000
 	ldr r0, [r0]
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	mov r1, #1
 	strb r1, [r4, #0x31]
 	ldr r0, _0211B6D4 ; =0x020EAAEC
@@ -1759,7 +1759,7 @@ _0211B720:
 	ldr r0, _0211B7B0 ; =g3DFieldSprite
 	mov r1, #0x4000
 	ldr r0, [r0]
-	bl FUN_ov1_020e4328
+	bl _ZN14C3DFieldSprite15addDisplayFlagsEi
 	mov r1, #1
 	strb r1, [r4, #0x32]
 	ldr r0, _0211B7B4 ; =0x020EAAE8
@@ -3070,7 +3070,7 @@ _0211C998:
 	cmp r0, #0
 	beq _0211CA70
 	mov r0, r6
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	mov r9, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r9, r0
@@ -3204,7 +3204,7 @@ _0211CB94:
 	ldr r0, [r5]
 	mov r1, r4
 	mov r2, #0
-	bl FUN_ov1_020e03b0
+	bl _ZN14C3DFieldSprite6updateEii
 	ldr r0, _0211CC14 ; =g3DGameMapObject
 	ldr r1, _0211CC18 ; =gDeltaTime
 	ldr r0, [r0]
@@ -3294,7 +3294,7 @@ _0211CCEC:
 _0211CCF0:
 	ldr r0, _0211CE4C ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e3d74
+	bl _ZN14C3DFieldSprite8isLoadedEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	add r0, r4, #0x3f8
@@ -3489,7 +3489,7 @@ FUN_ov81_0211ced0: ; 0x0211CED0
 	ldr r1, _0211CFEC ; =0x00005E7F
 	ldr r0, [r4]
 	mov r2, r6
-	bl FUN_ov1_020df1dc
+	bl _ZN14C3DFieldSprite9initFieldEii
 	mov r5, #1
 	ldr r0, [r4]
 	mov r1, r5
@@ -3526,7 +3526,7 @@ FUN_ov81_0211cff0: ; 0x0211CFF0
 	movne r5, #1
 	ldr r0, [r0]
 	mov r1, r5
-	bl FUN_ov1_020df110
+	bl _ZN14C3DFieldSprite8finalizeEi
 	mov r5, #0
 	ldr r0, _0211D08C ; =gBgMenuManager
 	mov r1, r5

@@ -24,7 +24,7 @@
 .public FUN_0204fbe8
 .public _ZN4Unit8isActiveEv
 .public MI_CpuCopy8
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0206cc84
 .public FUN_0206cc94
 .public FUN_0206ccdc
@@ -106,7 +106,7 @@
 .public FUN_ov16_020ee58c
 .public FUN_ov16_0210fd0c
 .public FUN_ov16_0210f48c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _s32_div_f
 .public FUN_ov16_0210fc74

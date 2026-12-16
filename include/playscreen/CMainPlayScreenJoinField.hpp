@@ -46,7 +46,6 @@ public:
     void recruitJoinUnit(void);
     void stepWalkIn(void);
     void walkJoinUnit(void);
-    void getPartyPosition(int slot, int *x, int *y);
     BOOL hasReachedTarget(int x, int y);
 
 private:

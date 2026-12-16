@@ -42,7 +42,7 @@
 .public FUN_0206dcd4
 .public MI_CpuCopy8
 .public FUN_0206ed40
-.public FUN_0206d5f0
+.public _ZN4Unit10getTeamIdxEv
 .public FUN_ov16_020ee1e4
 .public FUN_ov16_020eea8c
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit

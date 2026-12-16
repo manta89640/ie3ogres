@@ -10,7 +10,7 @@
 .public FUN_020542c8
 .public g2DAdventureLogic
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
@@ -52,7 +52,7 @@
 .public FUN_ov16_020efa9c
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0204fb60
 .public FUN_0206d8b8
 .public FUN_0206d8a8
@@ -131,8 +131,8 @@
 .public FUN_0204d2a4
 .public FUN_0204dea4
 .public FUN_0206c664
-.public FUN_0206c5d8
-.public unk_0209A11C
+.public _ZN8CUnitMan15removeCompanionEs
+.public gActiveUnitMan
 .public FUN_0204c92c
 .public FUN_ov16_020edfb0
 .public FUN_020731ec

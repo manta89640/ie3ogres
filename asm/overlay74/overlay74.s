@@ -1469,7 +1469,7 @@ _0211B350:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211B358: .word gSceneParams
 _0211B35C: .word unk_0209A460
-_0211B360: .word unk_020A9C40
+_0211B360: .word gRpgWorld
 _0211B364: .word gBgMenuManager
 	arm_func_end FUN_ov74_0211b100
 

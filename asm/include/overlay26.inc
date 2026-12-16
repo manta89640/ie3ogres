@@ -19,7 +19,7 @@
 .public FUN_ov16_0210e0a0
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public MI_CpuFill8
-.public FUN_02045b50
+.public _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 .public FUN_0206c7dc
 .public FUN_0206c158
 .public FUN_ov16_020efa04
@@ -31,7 +31,7 @@
 .public FUN_ov16_020f5450
 .public gSprButtonCtrl
 .public gSprAnimCtrl
-.public unk_020A9C40
+.public gRpgWorld
 .public gUnitMan
 .public FUN_0206c6fc
 .public FUN_ov16_0210e10c

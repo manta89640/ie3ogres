@@ -39,7 +39,7 @@
 .public _ZN14CBgMenuManager13releaseButtonEi
 .public gAudioPlayer
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public FUN_ov16_02110b0c
 .public FUN_ov16_02110b04
@@ -122,7 +122,7 @@
 .public FUN_0204da5c
 .public _ZN9CUtilGame14initMatchStateEv
 .public gPlaySubMenuActive
-.public unk_020A9C40
+.public gRpgWorld
 .public unk_0209BE2C
 .public unk_0209BEEC
 .public gSceneParams
@@ -131,7 +131,7 @@
 .public FUN_ov16_020efa9c
 .public _ZN4Unit8isActiveEv
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
-.public FUN_0206cc00
+.public _ZN4Unit9getUnitIdEv
 .public FUN_0204b754
 .public FUN_0204fb60
 .public FUN_0206cd88
@@ -213,9 +213,9 @@
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
 .public _ZN12C3DPlaneCtrl8setAlphaEiih
 .public _s32_div_f
-.public FUN_0206d620
-.public FUN_0206c5d8
-.public unk_0209A11C
+.public _ZN4Unit14addStatusFlagsEt
+.public _ZN8CUnitMan15removeCompanionEs
+.public gActiveUnitMan
 .public FUN_0206c664
 .public FUN_0206d4d4
 .public FUN_0206dcd4

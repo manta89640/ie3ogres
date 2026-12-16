@@ -33,7 +33,7 @@
 .public _ZN11MoviePlayer12FUN_0202e958Ev
 .public unk_0208C384
 .public gScreenFades
-.public unk_020A9C40
+.public gRpgWorld
 .public gMoviePlayer
 .public FUN_02030010
 .public FUN_0203003c

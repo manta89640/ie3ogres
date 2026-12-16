@@ -1,7 +1,7 @@
 .public _ZdlPv
 .public MI_CpuCopy8
-.public FUN_ov16_0210f468
-.public FUN_ov16_0210f400
+.public _ZN14CSprButtonCtrl6isBusyEv
+.public _ZN14CSprButtonCtrl10handleKeysEt
 .public FUN_ov16_0210ec34
 .public FUN_ov16_0210ef88
 .public gSprButtonCtrl

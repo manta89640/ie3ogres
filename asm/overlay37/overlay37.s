@@ -1500,7 +1500,7 @@ _0211B2F8:
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r8, _0211B4B8 ; =gSprButtonCtrl
 	ldr r0, [r8]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211B34C
 	ldr r0, [r8]

@@ -2,7 +2,7 @@
 .public FUN_ov16_0210e0a0
 .public gSprButtonCtrl
 .public gSprAnimCtrl
-.public unk_020A9C40
+.public gRpgWorld
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public FUN_ov16_0210e10c
@@ -13,8 +13,8 @@
 .public FUN_ov16_02116654
 .public gDeltaTime
 .public g3DSpriteCtrl
-.public FUN_ov16_0210f468
-.public FUN_ov16_0210f400
+.public _ZN14CSprButtonCtrl6isBusyEv
+.public _ZN14CSprButtonCtrl10handleKeysEt
 .public gSceneParams
 .public FUN_ov16_0210ecb8
 .public FUN_ov16_0210f20c

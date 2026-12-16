@@ -4991,7 +4991,7 @@ FUN_ov62_0211e544: ; 0x0211E544
 	addne sp, sp, #8
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r0, [r4]
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0211E5E4
 	ldr r0, [r4]
@@ -5869,7 +5869,7 @@ _0211F258: .word gSprButtonCtrl
 _0211F25C: .word gSprAnimCtrl
 _0211F260: .word gAudioPlayer
 _0211F264: .word gAllocator
-_0211F268: .word unk_020A9C40
+_0211F268: .word gRpgWorld
 _0211F26C: .word g3DPlaneCtrl
 	arm_func_end FUN_ov62_0211f044
 
@@ -6099,14 +6099,14 @@ _0211F570:
 	cmp r0, #0
 	beq _0211F5BC
 	mov r0, r7
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_0204fca0
 	cmp r0, #0
 	beq _0211F5BC
 	mov r0, r7
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r9, lsl #1
 	strh r0, [r5, r1]
 	add r9, r9, #1
@@ -6148,7 +6148,7 @@ _0211F5F8:
 	add r1, r10, #0x500
 	mov r0, r6
 	strh r2, [r1, #0x70]
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r10, #0x500
 	strh r0, [r1, #0x72]
 	str r11, [r10, #0x574]

@@ -44,7 +44,7 @@
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
@@ -73,7 +73,7 @@
 .public g3DGameMapObject
 .public gLogicThink
 .public gPlayLoader
-.public unk_020A9C40
+.public gRpgWorld
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev
 .public _ZN12CommonScreen17startWirelessSyncEv

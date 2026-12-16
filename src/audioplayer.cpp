@@ -1226,7 +1226,7 @@ void AudioPlayer::FUN_0202d228(void)
     }
 }
 
-BOOL AudioPlayer::FUN_0202d4c4(int param1, const char *filename, s8 param3)
+BOOL AudioPlayer::openStream(int param1, const char *filename, s8 param3)
 {
     FSFileID fileID;
     char path[32];
@@ -1257,7 +1257,7 @@ void AudioPlayer::FUN_0202d578(int param1)
 
 void AudioPlayer::playStream(int param1, const char *filename)
 {
-    if ((!filename) || (this->FUN_0202d4c4(param1, filename, 0))) {
+    if ((!filename) || (this->openStream(param1, filename, 0))) {
         this->streamParam[param1].unk24 |= 0x2;
     }
 }

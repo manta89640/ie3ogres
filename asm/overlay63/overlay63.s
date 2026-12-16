@@ -9432,7 +9432,7 @@ FUN_ov63_02122564: ; 0x02122564
 	mov r1, r0, lsl #0x10
 	ldr r0, [r10]
 	mov r6, r1, lsr #0x10
-	bl FUN_ov16_0210f468
+	bl _ZN14CSprButtonCtrl6isBusyEv
 	cmp r0, #0
 	beq _0212263C
 	ldr r0, [r10]

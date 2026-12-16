@@ -2122,14 +2122,14 @@ _02126AE4:
 	bl _Z7GetUniti
 	movs r7, r0
 	beq _02126B20
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r4
 	bl FUN_020502a8
 	cmp r0, #0
 	beq _02126B20
 	mov r0, r7
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r6, r5, lsl #1
 	strh r0, [r1, #0x34]
 	add r5, r5, #1
@@ -2147,21 +2147,21 @@ _02126B40:
 	bl _Z7GetUniti
 	movs r7, r0
 	beq _02126B98
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r8
 	bl FUN_0204fca0
 	cmp r0, #0
 	beq _02126B98
 	mov r0, r7
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r4
 	bl FUN_020502a8
 	cmp r0, #0
 	bne _02126B98
 	mov r0, r7
-	bl FUN_0206cc00
+	bl _ZN4Unit9getUnitIdEv
 	add r1, r6, r5, lsl #1
 	strh r0, [r1, #0x34]
 	add r5, r5, #1

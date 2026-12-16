@@ -1316,7 +1316,7 @@ _0213BE28:
 _0213BE84: .word gLogicThink
 _0213BE88: .word gAllocator
 _0213BE8C: .word 0x0000028E
-_0213BE90: .word unk_0209A11C
+_0213BE90: .word gActiveUnitMan
 _0213BE94: .word 0x00000FFF
 _0213BE98: .word ov131_0214C8DC
 _0213BE9C: .word ov131_0214C8E8
@@ -1970,7 +1970,7 @@ _0213C724:
 	mov r0, r6
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0213C72C: .word gLogicThink
-_0213C730: .word unk_0209A11C
+_0213C730: .word gActiveUnitMan
 _0213C734: .word unk_020A0C68
 	arm_func_end FUN_ov131_0213c608
 
@@ -10652,7 +10652,7 @@ _02144048:
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_02144070: .word unk_020A9C40
+_02144070: .word gRpgWorld
 	arm_func_end FUN_ov131_02143fb8
 
 	arm_func_start FUN_ov131_02144074
@@ -12383,7 +12383,7 @@ _02145858:
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, pc}
 _02145880: .word 0x00989680
-_02145884: .word unk_020A9C40
+_02145884: .word gRpgWorld
 	arm_func_end FUN_ov131_021457cc
 
 	arm_func_start FUN_ov131_02145888
@@ -12494,7 +12494,7 @@ FUN_ov131_02145994: ; 0x02145994
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02145A08: .word unk_020A9C40
+_02145A08: .word gRpgWorld
 	arm_func_end FUN_ov131_02145994
 
 	arm_func_start FUN_ov131_02145a0c
@@ -12555,7 +12555,7 @@ _02145AC8:
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02145AE0: .word 0x30C30C31
-_02145AE4: .word unk_020A9C40
+_02145AE4: .word gRpgWorld
 	arm_func_end FUN_ov131_02145a0c
 
 	arm_func_start FUN_ov131_02145ae8
@@ -12595,7 +12595,7 @@ FUN_ov131_02145af8: ; 0x02145AF8
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02145B64: .word unk_020A9C40
+_02145B64: .word gRpgWorld
 	arm_func_end FUN_ov131_02145af8
 
 	arm_func_start FUN_ov131_02145b68
@@ -12656,7 +12656,7 @@ _02145C1C:
 	add sp, sp, #0xc0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02145C38: .word ov131_0214CA64
-_02145C3C: .word unk_020A9C40
+_02145C3C: .word gRpgWorld
 	arm_func_end FUN_ov131_02145b68
 
 	arm_func_start FUN_ov131_02145c40
@@ -13108,7 +13108,7 @@ FUN_ov131_0214622c: ; 0x0214622C
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0214629C: .word unk_020A9C40
+_0214629C: .word gRpgWorld
 	arm_func_end FUN_ov131_0214622c
 
 	arm_func_start FUN_ov131_021462a0
@@ -13141,7 +13141,7 @@ FUN_ov131_021462a0: ; 0x021462A0
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146310: .word unk_020A9C40
+_02146310: .word gRpgWorld
 	arm_func_end FUN_ov131_021462a0
 
 	arm_func_start FUN_ov131_02146314
@@ -13196,7 +13196,7 @@ _021463B4:
 	mov r0, #1
 	add sp, sp, #0x8c
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-_021463D4: .word unk_020A9C40
+_021463D4: .word gRpgWorld
 _021463D8: .word g2DAdventureLogic
 	arm_func_end FUN_ov131_02146314
 
@@ -13230,7 +13230,7 @@ FUN_ov131_021463dc: ; 0x021463DC
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0214644C: .word unk_020A9C40
+_0214644C: .word gRpgWorld
 	arm_func_end FUN_ov131_021463dc
 
 	arm_func_start FUN_ov131_02146450
@@ -13263,7 +13263,7 @@ FUN_ov131_02146450: ; 0x02146450
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_021464C0: .word unk_020A9C40
+_021464C0: .word gRpgWorld
 	arm_func_end FUN_ov131_02146450
 
 	arm_func_start FUN_ov131_021464c4
@@ -13309,7 +13309,7 @@ FUN_ov131_021464c4: ; 0x021464C4
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_02146568: .word unk_020A9C40
+_02146568: .word gRpgWorld
 _0214656C: .word g2DAdventureLogic
 	arm_func_end FUN_ov131_021464c4
 
@@ -13467,7 +13467,7 @@ _0214679C:
 	add sp, sp, #0xb8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _021467B0: .word gLogicThink
-_021467B4: .word unk_0209A11C
+_021467B4: .word gActiveUnitMan
 _021467B8: .word g2DAdventureLogic
 	arm_func_end FUN_ov131_02146570
 
@@ -13593,7 +13593,7 @@ FUN_ov131_02146904: ; 0x02146904
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146970: .word unk_020A9C40
+_02146970: .word gRpgWorld
 	arm_func_end FUN_ov131_02146904
 
 	arm_func_start FUN_ov131_02146974
@@ -13625,7 +13625,7 @@ FUN_ov131_02146974: ; 0x02146974
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_021469E0: .word unk_020A9C40
+_021469E0: .word gRpgWorld
 	arm_func_end FUN_ov131_02146974
 
 	arm_func_start FUN_ov131_021469e4
@@ -13657,7 +13657,7 @@ FUN_ov131_021469e4: ; 0x021469E4
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146A50: .word unk_020A9C40
+_02146A50: .word gRpgWorld
 	arm_func_end FUN_ov131_021469e4
 
 	arm_func_start FUN_ov131_02146a54
@@ -13690,7 +13690,7 @@ FUN_ov131_02146a54: ; 0x02146A54
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146AC4: .word unk_020A9C40
+_02146AC4: .word gRpgWorld
 	arm_func_end FUN_ov131_02146a54
 
 	arm_func_start FUN_ov131_02146ac8
@@ -13727,7 +13727,7 @@ FUN_ov131_02146ac8: ; 0x02146AC8
 	mov r0, #1
 	add sp, sp, #0x84
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-_02146B48: .word unk_020A9C40
+_02146B48: .word gRpgWorld
 	arm_func_end FUN_ov131_02146ac8
 
 	arm_func_start FUN_ov131_02146b4c
@@ -13755,13 +13755,13 @@ FUN_ov131_02146b4c: ; 0x02146B4C
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
 	ldr r0, _02146BC0 ; =0x020A9C40
-	bl _ZN17UnkClass_020A9C4012FUN_02045b40Eii
+	bl _ZN9CRpgWorld18setPendingJoinUnitEii
 	cmp r5, #0
 	strne r4, [r5]
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146BC0: .word unk_020A9C40
+_02146BC0: .word gRpgWorld
 	arm_func_end FUN_ov131_02146b4c
 
 	arm_func_start FUN_ov131_02146bc4
@@ -13789,14 +13789,14 @@ FUN_ov131_02146bc4: ; 0x02146BC4
 	ldr r0, _02146C3C ; =0x020A9C40
 	add r1, sp, #4
 	add r2, sp, #0
-	bl FUN_02045b50
+	bl _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 	ldr r0, [sp, #4]
 	cmp r5, #0
 	strne r0, [r5]
 	mov r0, #1
 	add sp, sp, #0x88
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146C3C: .word unk_020A9C40
+_02146C3C: .word gRpgWorld
 	arm_func_end FUN_ov131_02146bc4
 
 	arm_func_start FUN_ov131_02146c40
@@ -13824,14 +13824,14 @@ FUN_ov131_02146c40: ; 0x02146C40
 	ldr r0, _02146CB8 ; =0x020A9C40
 	add r1, sp, #4
 	add r2, sp, #0
-	bl FUN_02045b50
+	bl _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 	ldr r0, [sp]
 	cmp r5, #0
 	strne r0, [r5]
 	mov r0, #1
 	add sp, sp, #0x88
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146CB8: .word unk_020A9C40
+_02146CB8: .word gRpgWorld
 	arm_func_end FUN_ov131_02146c40
 
 	arm_func_start FUN_ov131_02146cbc
@@ -13864,7 +13864,7 @@ FUN_ov131_02146cbc: ; 0x02146CBC
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146D2C: .word unk_020A9C40
+_02146D2C: .word gRpgWorld
 	arm_func_end FUN_ov131_02146cbc
 
 	arm_func_start FUN_ov131_02146d30
@@ -13898,7 +13898,7 @@ FUN_ov131_02146d30: ; 0x02146D30
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146DA4: .word unk_020A9C40
+_02146DA4: .word gRpgWorld
 	arm_func_end FUN_ov131_02146d30
 
 	arm_func_start FUN_ov131_02146da8
@@ -13932,7 +13932,7 @@ FUN_ov131_02146da8: ; 0x02146DA8
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146E1C: .word unk_020A9C40
+_02146E1C: .word gRpgWorld
 	arm_func_end FUN_ov131_02146da8
 
 	arm_func_start FUN_ov131_02146e20
@@ -13965,7 +13965,7 @@ FUN_ov131_02146e20: ; 0x02146E20
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146E90: .word unk_020A9C40
+_02146E90: .word gRpgWorld
 	arm_func_end FUN_ov131_02146e20
 
 	arm_func_start FUN_ov131_02146e94
@@ -14040,7 +14040,7 @@ FUN_ov131_02146f10: ; 0x02146F10
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02146F9C: .word unk_020A9C40
+_02146F9C: .word gRpgWorld
 	arm_func_end FUN_ov131_02146f10
 
 	arm_func_start FUN_ov131_02146fa0
@@ -14079,7 +14079,7 @@ FUN_ov131_02146fa0: ; 0x02146FA0
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02147028: .word unk_020A9C40
+_02147028: .word gRpgWorld
 	arm_func_end FUN_ov131_02146fa0
 
 	arm_func_start FUN_ov131_0214702c
@@ -14115,7 +14115,7 @@ FUN_ov131_0214702c: ; 0x0214702C
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_021470A8: .word unk_020A9C40
+_021470A8: .word gRpgWorld
 	arm_func_end FUN_ov131_0214702c
 
 	arm_func_start FUN_ov131_021470ac
@@ -14150,7 +14150,7 @@ FUN_ov131_021470ac: ; 0x021470AC
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02147124: .word unk_020A9C40
+_02147124: .word gRpgWorld
 	arm_func_end FUN_ov131_021470ac
 
 	arm_func_start FUN_ov131_02147128
@@ -14184,7 +14184,7 @@ FUN_ov131_02147128: ; 0x02147128
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0214719C: .word unk_020A9C40
+_0214719C: .word gRpgWorld
 	arm_func_end FUN_ov131_02147128
 
 	arm_func_start FUN_ov131_021471a0
@@ -14292,7 +14292,7 @@ FUN_ov131_021472a0: ; 0x021472A0
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02147314: .word unk_020A9C40
+_02147314: .word gRpgWorld
 	arm_func_end FUN_ov131_021472a0
 
 	arm_func_start FUN_ov131_02147318
@@ -14325,7 +14325,7 @@ FUN_ov131_02147318: ; 0x02147318
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02147388: .word unk_020A9C40
+_02147388: .word gRpgWorld
 	arm_func_end FUN_ov131_02147318
 
 	arm_func_start FUN_ov131_0214738c
@@ -14358,7 +14358,7 @@ FUN_ov131_0214738c: ; 0x0214738C
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_021473FC: .word unk_020A9C40
+_021473FC: .word gRpgWorld
 	arm_func_end FUN_ov131_0214738c
 
 	arm_func_start FUN_ov131_02147400
@@ -14576,7 +14576,7 @@ _021476F0:
 	bl _Z7GetUniti
 	movs r5, r0
 	beq _02147764
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r8, r0
 	bne _02147764
 	mov r0, r5
@@ -14620,7 +14620,7 @@ _02147790:
 	bl FUN_0206c6fc
 	movs r10, r0
 	beq _02147808
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r8, r0
 	bne _02147808
 	mov r0, r10
@@ -14673,7 +14673,7 @@ _02147858:
 	bl _Z7GetUniti
 	movs r9, r0
 	beq _02147890
-	bl FUN_0206d5f0
+	bl _ZN4Unit10getTeamIdxEv
 	cmp r8, r0
 	bne _02147890
 	str r7, [sp]
@@ -14697,7 +14697,7 @@ _021478A4:
 	add sp, sp, #0x1f4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _021478BC: .word gLogicThink
-_021478C0: .word unk_0209A11C
+_021478C0: .word gActiveUnitMan
 _021478C4: .word gUnitMan
 	arm_func_end FUN_ov131_02147630
 
@@ -14816,7 +14816,7 @@ _02147A3C:
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02147A60: .word gLogicThink
-_02147A64: .word unk_020A9C40
+_02147A64: .word gRpgWorld
 _02147A68: .word g2DAdventureLogic
 	arm_func_end FUN_ov131_02147944
 
@@ -16176,7 +16176,7 @@ FUN_ov131_02148cb8: ; 0x02148CB8
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148D2C: .word unk_020A9C40
+_02148D2C: .word gRpgWorld
 	arm_func_end FUN_ov131_02148cb8
 
 	arm_func_start FUN_ov131_02148d30
@@ -16242,7 +16242,7 @@ FUN_ov131_02148da0: ; 0x02148DA0
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148E14: .word unk_020A9C40
+_02148E14: .word gRpgWorld
 	arm_func_end FUN_ov131_02148da0
 
 	arm_func_start FUN_ov131_02148e18
@@ -16274,7 +16274,7 @@ FUN_ov131_02148e18: ; 0x02148E18
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148E84: .word unk_020A9C40
+_02148E84: .word gRpgWorld
 	arm_func_end FUN_ov131_02148e18
 
 	arm_func_start FUN_ov131_02148e88

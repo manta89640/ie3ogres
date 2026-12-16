@@ -145,7 +145,7 @@
 .public _ZN11AudioPlayer12FUN_0202b7f0Ev
 .public FUN_020455ac
 .public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
-.public unk_020A9C40
+.public gRpgWorld
 .public _ZN11CPlayLoader9isLoadingEv
 .public FUN_0205f1cc
 .public FUN_0205d5e8
@@ -311,7 +311,7 @@
 .public FUN_0207273c
 .public FUN_0207039c
 .public FUN_0206c7dc
-.public unk_0209A11C
+.public gActiveUnitMan
 .public FUN_02045d74
 .public FUN_02045db8
 .public FUN_02045e00
@@ -381,7 +381,7 @@
 .public FUN_ov131_02149b24
 .public FUN_020568a4
 .public FUN_02057c38
-.public FUN_ov16_0210f468
+.public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210ee78
 .public FUN_02045cf0

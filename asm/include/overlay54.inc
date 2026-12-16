@@ -37,10 +37,10 @@
 .public gAudioPlayer
 .public FUN_ov16_0210e7d0
 .public FUN_ov16_0210e15c
-.public FUN_ov16_0210f468
-.public _ZN17UnkClass_020A9C4012FUN_020460a8Eii
+.public _ZN14CSprButtonCtrl6isBusyEv
+.public _ZN9CRpgWorld15setScriptResultEii
 .public gKeysRepeated
-.public unk_020A9C40
+.public gRpgWorld
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210e980
