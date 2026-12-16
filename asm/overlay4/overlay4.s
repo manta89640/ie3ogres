@@ -2695,7 +2695,7 @@ _020BEF48: .word 0x000004D8
 _020BEF4C: .word ov113_02126D30
 _020BEF50: .word ov103_021256D4
 _020BEF54: .word _ZTV20CSubTitleScreenPhone+8
-_020BEF58: .word ov101_021250C0 ; may be ov102 ; ov101(Mica)
+_020BEF58: .word _ZTV28CSubTitleScreenPasswordIssue+8
 _020BEF5C: .word ov99_021256DC
 _020BEF60: .word ov100_02125680
 _020BEF64: .word ov98_02126430

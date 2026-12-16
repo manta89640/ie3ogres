@@ -46,7 +46,7 @@ ie3ogre_cpp += files(
     'endrollscreen/CEndrollScreenManager.cpp',
     'endrollscreen/CMainEndrollScreenInit.cpp',
     'endrollscreen/CSubEndrollScreenInit.cpp',
-    'ov101.cpp',
+    'titlescreen/CSubTitleScreenPasswordIssue.cpp',
     'titlescreen/CSubTitleScreenPhone.cpp',
     'menuscreen/CSubMenuScreenBackground.cpp',
     'playscreen/CSubPlayScreenShoot.cpp',

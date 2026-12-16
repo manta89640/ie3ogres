@@ -881,8 +881,7 @@ Overlay overlay100
 Overlay overlay101
 {
 	After overlay57
-	Object main.nef.p/asm_overlay101_overlay101.s.o
-	Object main.nef.p/src_ov101.cpp.o
+	Object main.nef.p/src_titlescreen_CSubTitleScreenPasswordIssue.cpp.o
 }
 Overlay overlay102
 {

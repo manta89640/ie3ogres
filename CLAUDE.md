@@ -111,7 +111,7 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
 - Screen overlays (`overlayNNN.s`: a few functions, a vtable, `.init`/`.sinit`, e.g. ov102,
   ov107, ov116, ov117) are one `CommonSubScreen`/`CommonMainScreen` subclass each. Write the
   class in a header (`CSub<Mode>Screen<Scene>`, named from the scene table that maps the
-  `SceneType` to the overlay) with an inline `virtual ~X() {}` and the overrides, and define
+  `SceneType` to the overlay; title sub screens: `ov4_020D95C4`, 16-byte rows {scene, 0, 1, overlay}) with an inline `virtual ~X() {}` and the overrides, and define
   the overrides in `src/<mode>screen/<Class>.cpp` with `#include "init/arm9_init.hpp"`.
   The first non-inline virtual is the key function, so the TU emits the vtable (with its
   8-byte header) and D0, D1 itself, in the original order: functions, D0, D1; the header's

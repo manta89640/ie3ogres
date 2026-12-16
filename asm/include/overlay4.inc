@@ -80,7 +80,7 @@
 .public ov109_0212A6B8
 .public ov103_021256D4
 .public _ZTV20CSubTitleScreenPhone
-.public ov101_021250C0
+.public _ZTV28CSubTitleScreenPasswordIssue
 .public ov100_02125680
 .public ov99_021256DC
 .public ov98_02126430
