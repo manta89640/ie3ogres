@@ -476,7 +476,7 @@ _0211A564:
 	bl FUN_ov16_020efa9c
 	movs r4, r0
 	beq _0211A6F0
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #1
 	bne _0211A6F0
 	mov r0, #0x3c

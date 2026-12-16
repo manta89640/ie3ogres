@@ -3066,7 +3066,7 @@ _0211C8DC:
 	bl _Z7GetUniti
 	cmp r0, #0
 	beq _0211C8F0
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 _0211C8F0:
 	add r4, r4, #1
 _0211C8F4:

@@ -58,7 +58,7 @@
 .public MI_CpuCopy8
 .public FUN_0204bbe0
 .public _Z7GetUniti
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public _Z14GetUnitTeamIdxP4Unit
 .public FUN_0206c5d8
 .public unk_0209A11C

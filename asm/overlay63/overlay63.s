@@ -3546,7 +3546,7 @@ _0211D20C:
 	cmp r4, #0
 	bne _0211D2D4
 	mov r0, r9
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	bne _0211D2D4
 	b _0211D2B8
@@ -6519,7 +6519,7 @@ _0211FD48:
 	blt _0211FD18
 _0211FD58:
 	mov r0, r9
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	movne r8, #0
 	b _0211FDF4

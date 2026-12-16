@@ -17,6 +17,7 @@ ie3ogre_cpp += files(
     'script/CSceneScriptManager.cpp',
     'script/CSceneScriptFileContext.cpp',
     'CThinkManagerMini.cpp',
+    'CThinkManager.cpp',
     'C3DDevice.cpp',
     'empty020871c8.cpp',
     'C3DVramMan.cpp',

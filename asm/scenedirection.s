@@ -10348,7 +10348,7 @@ _02038F94:
 	b _02039094
 _02038FBC:
 	ldr r0, [r7]
-	bl FUN_ov132_02144f4c
+	bl _ZN9CUtilGame16isCutsceneActiveEv
 	cmp r0, #0
 	ldr r0, [r7]
 	mov r1, r10
@@ -12585,7 +12585,7 @@ _0203AF44:
 	cmpne r0, #0
 	beq _0203B83C
 	mov r0, r5
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _0203B83C
 	mul r0, r11, r4
@@ -13183,7 +13183,7 @@ _0203B840:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0203B850: .word g3DFieldSprite
 _0203B854: .word gUtilGame
-_0203B858: .word unk_0209A2C0
+_0203B858: .word gBall
 _0203B85C: .word g2DGChar
 _0203B860: .word 0x51EB851F
 _0203B864: .word g3DSpriteCtrl
@@ -13331,7 +13331,7 @@ _0203BA58:
 	bl FUN_ov126_0213922c
 	movs r7, r0
 	beq _0203BB90
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _0203BB90
 	mov r0, #0x58
@@ -14201,7 +14201,7 @@ _0203C6B0:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0203C6B8: .word gUtilGame
-_0203C6BC: .word unk_0209A2C0
+_0203C6BC: .word gBall
 _0203C6C0: .word g3DFieldSprite
 	arm_func_end FUN_0203c5d4
 
@@ -14248,7 +14248,7 @@ _0203C730:
 	cmp r1, #0
 	moveq r0, #1
 	bx lr
-_0203C758: .word unk_0209A2C0
+_0203C758: .word gBall
 	arm_func_end FUN_0203c6c4
 
 	arm_func_start FUN_0203c75c
@@ -14290,7 +14290,7 @@ _0203C7B4:
 	bl FUN_ov126_0213922c
 	movs r8, r0
 	beq _0203C854
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _0203C854
 	ldrb r1, [r7, #8]
@@ -15429,7 +15429,7 @@ _0203D71C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0203D728: .word unk_0209A7FC
 _0203D72C: .word gUtilGame
-_0203D730: .word unk_0209A2C0
+_0203D730: .word gBall
 	arm_func_end FUN_0203d4fc
 
 	arm_func_start FUN_0203d734

@@ -273,7 +273,7 @@
 .public FUN_020530e0
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public unk_0208FC20
-.public FUN_ov132_02144f4c
+.public _ZN9CUtilGame16isCutsceneActiveEv
 .public FUN_ov132_02143c28
 .public FUN_ov132_02143c34
 .public FUN_ov132_02143c40
@@ -326,7 +326,7 @@
 .public FUN_ov1_020e19c0
 .public FUN_ov126_0213922c
 .public FUN_ov132_02143088
-.public FUN_0206d688
+.public _ZN4Unit9isOnFieldEv
 .public FUN_020571e0
 .public FUN_ov16_02116cb4
 .public FUN_ov16_02116d94
@@ -340,7 +340,7 @@
 .public FUN_ov132_021488a0
 .public FUN_ov16_020efd3c
 .public g3DFieldSprite
-.public unk_0209A2C0
+.public gBall
 .public g2DGChar
 .public FX_SinCosTable_
 .public FUN_0204fb20

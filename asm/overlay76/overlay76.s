@@ -272,7 +272,7 @@ _0211A284:
 	bl FUN_ov76_0211a07c
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211A2A8: .word gLogicThink
-_0211A2AC: .word unk_0209A2C0
+_0211A2AC: .word gBall
 _0211A2B0: .word gUtilGame
 	arm_func_end FUN_ov76_0211a1e0
 

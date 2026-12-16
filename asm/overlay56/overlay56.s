@@ -327,7 +327,7 @@ _0211A33C:
 	bl FUN_ov16_020efa9c
 	cmp r0, #0
 	beq _0211A3C0
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #1
 	bne _0211A3C0
 	add r0, r4, #0x1000
@@ -359,7 +359,7 @@ _0211A3C0:
 	bl FUN_ov16_020efa9c
 	movs r6, r0
 	beq _0211A474
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #1
 	bne _0211A474
 	mov r0, r6
@@ -383,7 +383,7 @@ _0211A420:
 	bl FUN_ov16_020efa9c
 	movs r9, r0
 	beq _0211A468
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #1
 	bne _0211A468
 	mov r0, r9
@@ -5513,7 +5513,7 @@ _0211ED10:
 	bl FUN_ov16_020efa9c
 	movs r5, r0
 	beq _0211ED4C
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211ED4C
 	mov r0, r5
@@ -5549,7 +5549,7 @@ _0211ED90:
 	bl FUN_ov16_020efa9c
 	movs r10, r0
 	beq _0211EE24
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211EE24
 	mov r0, r10
@@ -5611,7 +5611,7 @@ _0211EE74:
 	bl FUN_ov16_020efa9c
 	cmp r0, #0
 	beq _0211EEB4
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211EEB4
 	mov r2, r6, lsl #1
@@ -5639,7 +5639,7 @@ _0211EED4:
 	bl FUN_ov16_020efa9c
 	movs r8, r0
 	beq _0211EF10
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211EF10
 	mov r0, r5

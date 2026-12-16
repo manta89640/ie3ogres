@@ -386,7 +386,7 @@ _020EE2F0:
 	movs r9, r0
 	cmpne r9, #0
 	beq _020EE34C
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _020EE34C
 	mov r0, r9
@@ -445,7 +445,7 @@ _020EE3C4:
 	bl _Z7GetUniti
 	movs r8, r0
 	beq _020EE418
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _020EE418
 	mov r0, r8

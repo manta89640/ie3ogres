@@ -10,12 +10,35 @@ public:
     /* 0x020630e8 */ void loadPassData(SRecordPass *recordPass);
     /* 0x02063248 */ void getPassData(st_save_pass_short *savePassShort);
 
+    int getMatchPeriod(void) const
+    {
+        if (matchPhase <= 2) {
+            return 1;
+        }
+        if (matchPhase >= 3 && matchPhase <= 5) {
+            return 2;
+        }
+        if (matchPhase >= 6 && matchPhase <= 8) {
+            return 3;
+        }
+        if (matchPhase >= 9 && matchPhase <= 11) {
+            return 4;
+        }
+        if (matchPhase >= 12 && matchPhase <= 14) {
+            return 5;
+        }
+        return -1;
+    }
+
+    BOOL isHalfTimeUp(void) const
+    {
+        int period = getMatchPeriod();
+        return matchTime >= halfTimeLimits[period - 1];
+    }
+
     u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
+    u32 matchTime;
+    u32 halfTimeLimits[4];
     u8 unk18;
     u8 unk19;
     u8 unk1A;
@@ -43,7 +66,7 @@ public:
     u8 unk8C;
     u8 unk8D;
     u8 unk8E;
-    u8 unk8F;
+    u8 matchPhase;
     u8 unk90;
     u8 unk91;
     u16 unk92[2];

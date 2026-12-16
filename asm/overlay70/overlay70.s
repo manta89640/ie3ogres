@@ -1201,7 +1201,7 @@ _0211B034:
 	bl _Z7GetUniti
 	movs r5, r0
 	beq _0211B0B8
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211B0B8
 	mov r0, r5

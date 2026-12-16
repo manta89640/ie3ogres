@@ -571,7 +571,7 @@ _0211A698:
 	mov r1, r0
 	ldr r0, [r4]
 	mov r2, r5
-	bl FUN_ov132_02145a44
+	bl _ZN9CUtilGame21hasActiveShootOrEventEii
 	cmp r0, #0
 	beq _0211A8CC
 	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
@@ -854,7 +854,7 @@ _0211AAA0:
 	mov r1, r0
 	ldr r0, [r2]
 	mov r2, #1
-	bl FUN_ov132_02145a44
+	bl _ZN9CUtilGame21hasActiveShootOrEventEii
 	cmp r0, #0
 	bne _0211AAF8
 _0211AAD8:
@@ -890,7 +890,7 @@ _0211AB18:
 _0211AB44:
 	ldr r8, _0211ACBC ; 0x02099EF0
 	ldr r0, [r8]
-	bl FUN_ov132_02144f4c
+	bl _ZN9CUtilGame16isCutsceneActiveEv
 	cmp r0, #0
 	beq _0211AB7C
 	ldr r0, [r8]
@@ -905,7 +905,7 @@ _0211AB44:
 _0211AB7C:
 	ldr r0, _0211ACBC ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02144f4c
+	bl _ZN9CUtilGame16isCutsceneActiveEv
 	cmp r0, #0
 	beq _0211ABA0
 	ldr r0, _0211ACB4 ; =gAudioPlayer

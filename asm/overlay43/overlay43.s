@@ -1232,7 +1232,7 @@ _0211AF70:
 	bl FUN_ov16_020efa9c
 	cmp r0, #0
 	beq _0211AFC0
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211AFC0
 	mov r0, r6
@@ -1262,7 +1262,7 @@ _0211AFEC:
 	bl _Z7GetUniti
 	movs r5, r0
 	beq _0211B068
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211B068
 	mov r0, r5
@@ -1303,7 +1303,7 @@ _0211B088:
 	bl _Z7GetUniti
 	movs r7, r0
 	beq _0211B124
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211B124
 	add r4, r10, #0x3000
@@ -1359,7 +1359,7 @@ _0211B150:
 	bl FUN_ov16_020efa9c
 	movs r5, r0
 	beq _0211B300
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211B300
 	mov r0, #0x5c

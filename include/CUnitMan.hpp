@@ -94,6 +94,11 @@ typedef struct {
     u8 unk1F; // pad?
 } SUnitFieldPresence;
 
+typedef struct {
+    u8 stateData[0x2C];
+    u8 thinkSlot;
+} SUnitThinkState;
+
 typedef struct Unit {
     st_unit_base base;
     st_unit_save *save;
@@ -101,7 +106,7 @@ typedef struct Unit {
     u8 unk82;
     u8 unk83;
     SUnitFieldPresence *fieldPresence;
-    void *unk88;
+    SUnitThinkState *thinkState;
     u8 unk8C;
     u8 unk8D;
     u16 statusFlags;
@@ -109,6 +114,9 @@ typedef struct Unit {
     s16 companionIdx;
     u8 uniformNo;
     u8 unk97; // pad?
+
+    BOOL isActive(void);
+    BOOL isOnField(void);
 } Unit;
 
 class CUnitMan
@@ -136,4 +144,5 @@ int GetUnitTeamIdx(int unitIdx);
 int GetUnitTeamIdx(Unit *unit);
 int GetUserTeamIdx(void);
 BOOL IsUserTeam(int teamIdx);
+BOOL IsSameTeam(int unitIdxA, int unitIdxB);
 BOOL IsFemaleVariantWear(int wearNo);

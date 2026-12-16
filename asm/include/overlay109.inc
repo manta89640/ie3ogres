@@ -38,7 +38,7 @@
 .public FUN_ov16_020eef1c
 .public FUN_ov16_020eee80
 .public _ZN12CFontManager10setSpacingEii
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public _ZN12CFontManager12resetSpacingEv
 .public FUN_ov16_020ee064
 .public FUN_ov16_020ee008

@@ -57,7 +57,7 @@
 .public gSceneParams
 .public _s32_div_f
 .public MI_CpuFill8
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public FUN_0206d8c8
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN12C3DPlaneCtrl9setTexAllEih

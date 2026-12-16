@@ -139,9 +139,9 @@ FUN_02086768: ; 0x02086768
 	bl __register_global_object
 	ldr r4, _02086AAC ; =0x0209A320
 	mov r0, r4
-	bl FUN_020495b4
+	bl _ZN13CThinkManagerC1Ev
 	mov r0, r4
-	ldr r1, _02086AB0 ; =FUN_020495cc
+	ldr r1, _02086AB0 ; =_ZN13CThinkManagerD1Ev
 	ldr r2, _02086AB4 ; =0x0209A02C
 	bl __register_global_object
 	ldr r4, _02086AB8 ; =0x0209A380
@@ -215,7 +215,7 @@ _02086AA0: .word gLogicThink
 _02086AA4: .word FUN_0206f150
 _02086AA8: .word unk_0209A020
 _02086AAC: .word unk_0209A320
-_02086AB0: .word FUN_020495cc
+_02086AB0: .word _ZN13CThinkManagerD1Ev
 _02086AB4: .word unk_0209A02C
 _02086AB8: .word unk_0209A380
 _02086ABC: .word _ZN17CThinkManagerMiniD1Ev

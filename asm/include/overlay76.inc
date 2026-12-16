@@ -29,7 +29,7 @@
 .public FUN_ov132_02147e9c
 .public FUN_ov126_02137644
 .public FUN_ov132_02149238
-.public unk_0209A2C0
+.public gBall
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public FUN_01ff998c
 .public FUN_01ff9904

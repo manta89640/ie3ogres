@@ -767,7 +767,7 @@ _0204A460:
 	beq _0204A4B4
 	cmp r8, #0
 	beq _0204A48C
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _0204A4B4
 _0204A48C:
@@ -802,7 +802,7 @@ _0204A4C4:
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r10
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	addeq sp, sp, #0x74
 	moveq r0, #0
@@ -1021,7 +1021,7 @@ FUN_0204a798: ; 0x0204A798
 	cmp r0, #0
 	beq _0204A82C
 	mov r0, r8
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	moveq r0, #2
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -1843,7 +1843,7 @@ _0204B274:
 	bl _Z7GetUniti
 	movs r7, r0
 	beq _0204B2E0
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204B2E0
 	mov r0, r7
@@ -1998,7 +1998,7 @@ _0204B484:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204B508
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204B508
 	mov r0, r4
@@ -2152,7 +2152,7 @@ _0204B698:
 	bl _Z7GetUniti
 	movs r5, r0
 	beq _0204B71C
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204B71C
 	mov r0, r5
@@ -2346,7 +2346,7 @@ _0204B968:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204B9AC
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204B9AC
 	mov r0, r4
@@ -2447,7 +2447,7 @@ _0204BAB0:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204BAE0
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204BAE0
 	mov r0, r4
@@ -2473,7 +2473,7 @@ _0204BB00:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204BB38
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204BB38
 	mov r0, r4
@@ -2529,17 +2529,17 @@ _0204BBBC: .word 0x00000FFF
 	arm_func_start FUN_0204bbc0
 FUN_0204bbc0: ; 0x0204BBC0
 	ldr r0, [r0, #0x7bc]
-	ldr r12, _0204BBCC ; =FUN_02049738
+	ldr r12, _0204BBCC ; =_ZN13CThinkManager16rebuildUnitTableEv
 	bx r12
-_0204BBCC: .word FUN_02049738
+_0204BBCC: .word _ZN13CThinkManager16rebuildUnitTableEv
 	arm_func_end FUN_0204bbc0
 
 	arm_func_start FUN_0204bbd0
 FUN_0204bbd0: ; 0x0204BBD0
 	ldr r0, [r0, #0x7bc]
-	ldr r12, _0204BBDC ; =FUN_020497cc
+	ldr r12, _0204BBDC ; =_ZN13CThinkManager13getUnitBySlotEi
 	bx r12
-_0204BBDC: .word FUN_020497cc
+_0204BBDC: .word _ZN13CThinkManager13getUnitBySlotEi
 	arm_func_end FUN_0204bbd0
 
 	arm_func_start FUN_0204bbe0
@@ -2554,7 +2554,7 @@ _0204BBF4:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204BC38
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204BC38
 	mov r0, r4
@@ -3101,7 +3101,7 @@ _0204C380:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C3CC
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	bne _0204C3CC
 	mov r0, r4
@@ -3156,7 +3156,7 @@ _0204C430:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C45C
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204C45C
 	mov r0, r4
@@ -3183,7 +3183,7 @@ _0204C484:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C4B8
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204C4B8
 	mov r0, r4
@@ -3260,7 +3260,7 @@ _0204C574:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C5BC
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204C5BC
 	mov r0, r4
@@ -4686,7 +4686,7 @@ _0204D914:
 	bl _Z7GetUniti
 	movs r7, r0
 	beq _0204D990
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204D990
 	mov r0, r7
@@ -4728,7 +4728,7 @@ _0204D9AC:
 	bl _Z7GetUniti
 	movs r9, r0
 	beq _0204DA48
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204DA48
 	mov r0, r9
@@ -5125,7 +5125,7 @@ _0204DF04:
 	bl _Z7GetUniti
 	movs r5, r0
 	beq _0204DF50
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0204DF50
 	mov r0, r5
@@ -6936,7 +6936,7 @@ _0204F7B0:
 	mov r0, #0x80000000
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-_0204F7BC: .word unk_0209A2C0
+_0204F7BC: .word gBall
 	arm_func_end _ZN11CLogicThink12getUnitParamEP4Unitii
 
 	arm_func_start FUN_0204f7c0
@@ -8859,7 +8859,7 @@ _02050F80:
 	bl _Z7GetUniti
 	movs r5, r0
 	beq _02051058
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02051058
 	mov r0, r5

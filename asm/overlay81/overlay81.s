@@ -478,7 +478,7 @@ _0211A560:
 	add sp, sp, #0x24
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211A56C: .word gWirelessUtil
-_0211A570: .word unk_0209A2C0
+_0211A570: .word gBall
 _0211A574: .word ov1_020EAB04
 	arm_func_end FUN_ov81_0211a064
 
@@ -1295,7 +1295,7 @@ _0211B090:
 _0211B0A8: .word gBgMenuManager
 _0211B0AC: .word gAudioPlayer
 _0211B0B0: .word gGameData
-_0211B0B4: .word unk_0209A2C0
+_0211B0B4: .word gBall
 _0211B0B8: .word ov1_020EAB04
 	arm_func_end FUN_ov81_0211aec4
 
@@ -3029,7 +3029,7 @@ _0211C94C:
 	mov r0, r7
 	add sp, sp, #0xb0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_0211C958: .word unk_0209A2C0
+_0211C958: .word gBall
 _0211C95C: .word ov1_020EAB04
 _0211C960: .word gUtilGame
 _0211C964: .word unk_0209A128
@@ -3058,7 +3058,7 @@ _0211C998:
 	cmp r0, #0
 	beq _0211CA70
 	mov r0, r6
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _0211CA70
 	mov r0, r6

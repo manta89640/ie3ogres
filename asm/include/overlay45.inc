@@ -132,7 +132,7 @@
 .public FUN_0206dcd4
 .public _ZN12C3DPlaneCtrl11setTexScaleEiiss
 .public _Z7GetUniti
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public FUN_0206d6b0
 .public FUN_0206cbf8
 .public _Z14GetUserTeamIdxv

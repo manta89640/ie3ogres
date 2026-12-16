@@ -39,7 +39,7 @@
 .public g3DSpriteCtrl
 .public FUN_0205107c
 .public _Z7GetUniti
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public FUN_0206cc00
 .public FUN_0204fca0
 .public FUN_0206cbf8

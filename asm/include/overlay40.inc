@@ -105,7 +105,7 @@
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
-.public FUN_0207318c
+.public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public FUN_02073eb8
 .public FUN_02073ec8
 .public FUN_02073ee0

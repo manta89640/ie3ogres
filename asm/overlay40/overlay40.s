@@ -2816,7 +2816,7 @@ _0211C5B0:
 	movgt r0, #0
 	strgtb r0, [r5, #0x8e]
 	ldr r0, _0211C6B0 ; =gLogicThink
-	bl FUN_0207318c
+	bl _ZN11CLogicThink20getCurrentBattleInfoEv
 	ldr r2, [r4, #0x28]
 	mov r1, #0x3c
 	add r2, r2, #1

@@ -5,8 +5,8 @@
 .public FX_Div
 .public FUN_ov16_020f07d0
 .public _Z14GetUnitTeamIdxP4Unit
-.public unk_0209A83C
-.public unk_0209A82C
+.public gGoalAreaHome
+.public gGoalAreaAway
 .public unk_0209A80C
 .public unk_0209A85C
 .public unk_0209A84C
@@ -14,8 +14,8 @@
 .public unk_0209A87C
 .public FX_Sqrt
 .public unk_020A06D8
-.public FUN_ov16_020f06d8
-.public unk_0209A2C0
+.public _Z10IsSameTeamii
+.public gBall
 .public unk_0209A7FC
 .public FUN_02073194
 .public gUtilGame

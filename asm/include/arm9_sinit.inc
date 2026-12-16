@@ -15,7 +15,6 @@
 .public FUN_02086f2c
 .public FUN_02086f80
 .public FUN_02086fd4
-.public FUN_0208707c
 .public FUN_020870d0
 .public FUN_02087120
 .public FUN_02087174

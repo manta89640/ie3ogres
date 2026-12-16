@@ -13,7 +13,7 @@
 .public FUN_0204e79c
 .public FUN_02050ce0
 .public _Z7GetUniti
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public FUN_0206d5f0
 .public FUN_0206d6d8
 .public _Z10IsUserTeami

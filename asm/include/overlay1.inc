@@ -229,7 +229,7 @@
 .public FUN_ov126_0213252c
 .public _Z7GetUniti
 .public _Z14GetUserTeamIdxv
-.public unk_0209A2C0
+.public gBall
 .public _ZN9CUtilGame21getCurrentShootRecordEv
 .public _Z14GetUnitTeamIdxi
 .public _ZN9CUtilGame25getCurrentAntiShootRecordEv
@@ -263,7 +263,7 @@
 .public FUN_ov132_021447d0
 .public _ZN11AudioPlayer12FUN_0202c314Eill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
-.public FUN_ov132_02144f4c
+.public _ZN9CUtilGame16isCutsceneActiveEv
 .public FUN_0206d1e4
 .public FUN_ov132_02147df8
 .public FUN_ov132_02159960
@@ -271,7 +271,7 @@
 .public FUN_ov126_0212d668
 .public FUN_ov132_02147d68
 .public FUN_01ff9524
-.public FUN_ov132_02145a44
+.public _ZN9CUtilGame21hasActiveShootOrEventEii
 .public _ZN11AudioPlayer12FUN_0202d578Ei
 .public FUN_ov126_02137644
 .public FUN_02044798
@@ -338,7 +338,7 @@
 .public FUN_ov132_02152fdc
 .public FUN_ov132_02152f98
 .public FUN_ov132_021430b4
-.public FUN_0206d688
+.public _ZN4Unit9isOnFieldEv
 .public FUN_ov126_02139298
 .public FUN_0206ccdc
 .public FUN_0206cc84
@@ -791,7 +791,7 @@
 .public FUN_ov16_02117414
 .public _ZN10C3DSprFile12isUploadDoneEi
 .public _ZN12C3DPlaneCtrl12setPosAnchorEiihh
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public unk_0209A538
 .public unk_0209A53C
 .public unk_0209A550

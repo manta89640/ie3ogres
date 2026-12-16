@@ -1198,7 +1198,7 @@ _02070148:
 	bl _Z7GetUniti
 	movs r7, r0
 	beq _02070180
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02070180
 	mov r0, r7
@@ -2382,7 +2382,7 @@ _02071208:
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _02071254
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02071254
 	mov r0, r6
@@ -3285,7 +3285,7 @@ _02071E18:
 	movs r4, r0
 	moveq r0, r5
 	ldmeqfd sp!, {r4, r5, r6, pc}
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	bne _02071E4C
 	mov r0, r4
@@ -3334,7 +3334,7 @@ _02071EB8:
 	movs r4, r0
 	moveq r0, r5
 	ldmeqfd sp!, {r3, r4, r5, pc}
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	bne _02071EEC
 	mov r0, r4
@@ -3367,7 +3367,7 @@ _02071F24:
 	movs r4, r0
 	moveq r0, r5
 	ldmeqfd sp!, {r4, r5, r6, pc}
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	bne _02071F58
 	mov r0, r4
@@ -4824,11 +4824,11 @@ FUN_02073184: ; 0x02073184
 	bx lr
 	arm_func_end FUN_02073184
 
-	arm_func_start FUN_0207318c
-FUN_0207318c: ; 0x0207318C
+	arm_func_start _ZN11CLogicThink20getCurrentBattleInfoEv
+_ZN11CLogicThink20getCurrentBattleInfoEv: ; 0x0207318C
 	add r0, r0, #0x2ec
 	bx lr
-	arm_func_end FUN_0207318c
+	arm_func_end _ZN11CLogicThink20getCurrentBattleInfoEv
 
 	arm_func_start FUN_02073194
 FUN_02073194: ; 0x02073194
@@ -5866,23 +5866,23 @@ FUN_02073e40: ; 0x02073E40
 	bx lr
 	arm_func_end FUN_02073e40
 
-	arm_func_start FUN_02073e54
-FUN_02073e54: ; 0x02073E54
+	arm_func_start _ZN14BattleRuleInfo20isSpecialRuleEnabledEv
+_ZN14BattleRuleInfo20isSpecialRuleEnabledEv: ; 0x02073E54
 	ldrh r0, [r0, #6]
 	tst r0, #0x20
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_02073e54
+	arm_func_end _ZN14BattleRuleInfo20isSpecialRuleEnabledEv
 
-	arm_func_start FUN_02073e68
-FUN_02073e68: ; 0x02073E68
+	arm_func_start _ZN14BattleRuleInfo20isDefaultRuleEnabledEv
+_ZN14BattleRuleInfo20isDefaultRuleEnabledEv: ; 0x02073E68
 	ldrh r0, [r0, #6]
 	tst r0, #0x2000
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	arm_func_end FUN_02073e68
+	arm_func_end _ZN14BattleRuleInfo20isDefaultRuleEnabledEv
 
 	arm_func_start FUN_02073e7c
 FUN_02073e7c: ; 0x02073E7C

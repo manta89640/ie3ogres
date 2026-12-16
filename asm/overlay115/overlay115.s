@@ -93,7 +93,7 @@ FUN_ov115_02124e04: ; 0x02124E04
 	cmp r0, #0
 	bne _02124E60
 	ldr r0, _02124E74 ; =gLogicThink
-	bl FUN_0207318c
+	bl _ZN11CLogicThink20getCurrentBattleInfoEv
 	movs r5, r0
 	beq _02124E60
 	mov r1, #0
@@ -809,7 +809,7 @@ _02125864:
 	cmp r0, #0
 	beq _021258D0
 	ldr r0, _02125AF0 ; =gLogicThink
-	bl FUN_0207318c
+	bl _ZN11CLogicThink20getCurrentBattleInfoEv
 	mov r4, r0
 	add r0, r10, #0x18
 	bl _Z16ClearCanvasTilesP7SCanvas

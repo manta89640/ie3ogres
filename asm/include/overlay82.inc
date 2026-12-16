@@ -160,7 +160,7 @@
 .public FUN_ov16_020f0c30
 .public gPalSkinFaceFile
 .public FUN_ov126_02138d98
-.public FUN_0206d688
+.public _ZN4Unit9isOnFieldEv
 .public FUN_ov1_020dbe00
 .public FUN_ov1_020dbec4
 .public FUN_ov1_020dbf50

@@ -21,6 +21,11 @@ typedef struct {
     u8 unk2b;
 } SLogicThink_7EC;
 
+struct BattleRuleInfo {
+    BOOL isSpecialRuleEnabled(void);
+    BOOL isDefaultRuleEnabled(void);
+};
+
 class CLogicThink
 {
 public:
@@ -33,6 +38,7 @@ public:
     /* 0x020715b4 */ void readUnitNo(void);
     /* 0x0207249c */ st_team_info *getTeamInfo(int teamIdx);
     /* 0x020724b8 */ void updateKeys(u16 pressed, u16 held);
+    BattleRuleInfo *getCurrentBattleInfo(void);
     BOOL FUN_020731a4(void);
     /* 0x02074854 */ u16 calcCRC16(void *data, u32 size);
 

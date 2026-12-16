@@ -31,7 +31,7 @@
 .public unk_020AF81C
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _Z14GetUserTeamIdxv
-.public FUN_ov132_02145a44
+.public _ZN9CUtilGame21hasActiveShootOrEventEii
 .public FUN_ov16_020f068c
 .public _ZN11CLogicThink12FUN_020731a4Ev
 .public FUN_020724c8
@@ -46,7 +46,7 @@
 .public FUN_ov1_020db2ac
 .public _ZN11AudioPlayer12FUN_0202d774Eil
 .public _ZN11AudioPlayer12FUN_0202c470El
-.public FUN_ov132_02144f4c
+.public _ZN9CUtilGame16isCutsceneActiveEv
 .public FUN_ov132_02145140
 .public FUN_ov132_02145190
 .public _ZN11AudioPlayer12FUN_0202c314Eill

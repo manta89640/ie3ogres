@@ -158,7 +158,7 @@ _0211A140:
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211A18C
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211A18C
 	mov r0, r6

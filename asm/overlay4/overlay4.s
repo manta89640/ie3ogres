@@ -3098,7 +3098,7 @@ _020BF4C0:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _020BF4EC
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _020BF4EC
 	mov r0, r10
@@ -3259,7 +3259,7 @@ _020BF6F0:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _020BF728
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _020BF728
 	mov r0, r8
@@ -3413,7 +3413,7 @@ _020BF8FC:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _020BF928
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _020BF928
 	mov r0, r10

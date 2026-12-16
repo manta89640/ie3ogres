@@ -53,7 +53,7 @@
 .public gDeltaTime
 .public g3DSpriteCtrl
 .public FUN_0204b540
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public FUN_0204dea4
 .public FUN_ov16_020efa9c
 .public MI_CpuCopy8

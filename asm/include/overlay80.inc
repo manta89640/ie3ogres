@@ -49,8 +49,8 @@
 .public FUN_02073184
 .public FUN_ov132_021462fc
 .public _Z7GetUniti
-.public FUN_0206d688
-.public FUN_0206d64c
+.public _ZN4Unit9isOnFieldEv
+.public _ZN4Unit8isActiveEv
 .public _s32_div_f
 .public FUN_ov16_020ee4b4
 .public FUN_0204b2f4

@@ -3521,7 +3521,7 @@ _0211CF18:
 	bl FUN_ov16_020efa9c
 	movs r6, r0
 	beq _0211D120
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #1
 	bne _0211D120
 	ldrb r3, [r10, #0xe08]
@@ -8649,7 +8649,7 @@ _02121714:
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _021217B0
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _021217B0
 	mov r9, #0
@@ -8748,7 +8748,7 @@ _0212186C:
 	bl _Z7GetUniti
 	movs r5, r0
 	beq _021218B4
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _021218B4
 	mov r0, r5
@@ -8790,7 +8790,7 @@ _021218F0:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _02121928
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02121928
 	mov r0, r4

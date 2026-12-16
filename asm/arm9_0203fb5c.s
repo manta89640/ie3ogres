@@ -438,8 +438,8 @@ FUN_02040158: ; 0x02040158
 	ldreq r0, _02040168 ; =0x0209A83C
 	ldrne r0, _0204016C ; =0x0209A82C
 	bx lr
-_02040168: .word unk_0209A83C
-_0204016C: .word unk_0209A82C
+_02040168: .word gGoalAreaHome
+_0204016C: .word gGoalAreaAway
 	arm_func_end FUN_02040158
 
 	arm_func_start FUN_02040170
@@ -452,25 +452,25 @@ FUN_02040170: ; 0x02040170
 _02040184: .word unk_0209A80C
 	arm_func_end FUN_02040170
 
-	arm_func_start FUN_02040188
-FUN_02040188: ; 0x02040188
+	arm_func_start _Z14GetPenaltyAreai
+_Z14GetPenaltyAreai: ; 0x02040188
 	cmp r0, #0
 	ldreq r0, _02040198 ; =0x0209A85C
 	ldrne r0, _0204019C ; =0x0209A84C
 	bx lr
 _02040198: .word unk_0209A85C
 _0204019C: .word unk_0209A84C
-	arm_func_end FUN_02040188
+	arm_func_end _Z14GetPenaltyAreai
 
-	arm_func_start FUN_020401a0
-FUN_020401a0: ; 0x020401A0
+	arm_func_start _Z13GetGoalCenteri
+_Z13GetGoalCenteri: ; 0x020401A0
 	cmp r0, #0
 	ldreq r0, _020401B0 ; =0x0209A884
 	ldrne r0, _020401B4 ; =0x0209A87C
 	bx lr
 _020401B0: .word unk_0209A884
 _020401B4: .word unk_0209A87C
-	arm_func_end FUN_020401a0
+	arm_func_end _Z13GetGoalCenteri
 
 	arm_func_start FUN_020401b8
 FUN_020401b8: ; 0x020401B8
@@ -760,7 +760,7 @@ FUN_0204053c: ; 0x0204053C
 	cmp r0, #0
 	blt _0204056C
 	ldrsh r1, [r2, #0x94]
-	bl FUN_ov16_020f06d8
+	bl _Z10IsSameTeamii
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -768,7 +768,7 @@ FUN_0204053c: ; 0x0204053C
 _0204056C:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
-_02040574: .word unk_0209A2C0
+_02040574: .word gBall
 	arm_func_end FUN_0204053c
 
 	arm_func_start FUN_02040578
@@ -934,8 +934,8 @@ _02040754:
 	bx lr
 	arm_func_end FUN_0204071c
 
-	arm_func_start FUN_02040764
-FUN_02040764: ; 0x02040764
+	arm_func_start _Z17FieldRectContainsPK9FieldRectPK8FieldPos
+_Z17FieldRectContainsPK9FieldRectPK8FieldPos: ; 0x02040764
 	stmfd sp!, {r4, lr}
 	ldr r3, [r1]
 	mov r12, #0
@@ -966,7 +966,7 @@ _020407C0:
 	cmp r12, #0
 	moveq r0, #0
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_02040764
+	arm_func_end _Z17FieldRectContainsPK9FieldRectPK8FieldPos
 
 	arm_func_start FUN_020407d0
 FUN_020407d0: ; 0x020407D0
@@ -1194,7 +1194,7 @@ FUN_02040aa8: ; 0x02040AA8
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-_02040AC4: .word unk_0209A2C0
+_02040AC4: .word gBall
 	arm_func_end FUN_02040aa8
 
 	arm_func_start FUN_02040ac8

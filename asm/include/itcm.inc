@@ -7,7 +7,7 @@
 .public FUN_02040138
 .public FUN_ov132_02143cd0
 .public FUN_02040170
-.public FUN_0207318c
+.public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public _Z7GetUniti
 .public FUN_02073e40
 .public FUN_ov132_02145354
@@ -20,7 +20,7 @@
 .public FUN_ov132_02144778
 .public FUN_ov132_0214fda0
 .public gLogicThink
-.public unk_0209A2C0
+.public gBall
 .public FUN_ov126_0212d608
 .public FUN_ov132_0214c034
 .public FUN_ov126_0212fbf4
@@ -29,7 +29,7 @@
 .public FUN_ov132_02147e9c
 .public FUN_02040a80
 .public FUN_ov132_0213f644
-.public FUN_ov132_02144f4c
+.public _ZN9CUtilGame16isCutsceneActiveEv
 .public FUN_ov126_02136d84
 .public _ZN11CLogicThink12FUN_020731a4Ev
 .public FUN_ov126_0212d4b4
@@ -54,7 +54,7 @@
 .public FUN_ov132_0214f3cc
 .public FUN_ov132_02152ca8
 .public FUN_ov126_02138e80
-.public FUN_ov16_020f06d8
+.public _Z10IsSameTeamii
 .public FUN_ov126_021374a8
 .public FUN_ov126_02138ec0
 .public FUN_0206d6c4
@@ -83,7 +83,7 @@
 .public FUN_ov132_021491fc
 .public unk_020AF81C
 .public unk_0209C120
-.public FUN_0206d688
+.public _ZN4Unit9isOnFieldEv
 .public FUN_0204fb20
 .public FUN_0206d9f8
 .public FUN_ov132_0215215c
@@ -169,7 +169,7 @@
 .public FUN_020732d0
 .public FUN_020737d8
 .public FUN_020726c8
-.public FUN_ov132_02145a44
+.public _ZN9CUtilGame21hasActiveShootOrEventEii
 .public unk_020A0B00
 .public unk_0209BE4C
 .public unk_0209BEFC

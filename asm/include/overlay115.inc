@@ -7,7 +7,7 @@
 .public FUN_ov1_020dbfdc
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _ZN14CScreenManager15getCurSceneMainEv
-.public FUN_0207318c
+.public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public FUN_02073ea4
 .public gLogicThink
 .public FUN_ov1_020dc13c

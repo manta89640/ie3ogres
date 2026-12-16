@@ -2111,7 +2111,7 @@ _0211BBAC: .word gSprButtonCtrl
 _0211BBB0: .word gSprAnimCtrl
 _0211BBB4: .word g2DGChar
 _0211BBB8: .word g3DPlaneCtrl
-_0211BBBC: .word unk_0209A2C0
+_0211BBBC: .word gBall
 _0211BBC0: .word gUtilGame
 	arm_func_end FUN_ov84_0211baec
 

@@ -43,6 +43,9 @@ public:
     AntiShootRecord *getCurrentAntiShootRecord(void);
     AntiShootRecord *getAntiShootRecordBefore(int count);
     BOOL hasElementAdvantage(int element, int opponentElement);
+    BOOL isCutsceneActive(void);
+    int getMatchActionTimer(void);
+    BOOL hasActiveShootOrEvent(int teamIdx, int timer);
 };
 
 extern CUtilGame *gUtilGame;

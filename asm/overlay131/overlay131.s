@@ -8022,7 +8022,7 @@ _02141BBC:
 	bl _Z7GetUniti
 	movs r5, r0
 	beq _02141C10
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02141C10
 	mul r10, r4, r6
@@ -8498,7 +8498,7 @@ _0214226C:
 	bl _Z7GetUniti
 	movs r9, r0
 	beq _021422BC
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _021422BC
 	mov r0, r9
@@ -8563,7 +8563,7 @@ _02142350:
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _0214238C
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0214238C
 	mov r0, r6

@@ -12,6 +12,33 @@ struct FieldPos {
     fx32 z;
 };
 
+struct FieldRect {
+    fx32 minX;
+    fx32 minZ;
+    fx32 maxX;
+    fx32 maxZ;
+};
+
+struct BallState {
+    u8 stateData[0x48];
+    int ownerUnitIdx;
+    int lastOwnerUnitIdx;
+    u8 moveData[0x0B];
+    u8 stateFlags;
+    u8 inFlight;
+
+    BOOL isInSpecialState(void) const { return (stateFlags & 2) != 0; }
+    BOOL isInFlight(void) const { return inFlight != 0; }
+};
+
+extern BallState gBall;
+extern FieldRect gGoalAreaAway;
+extern FieldRect gGoalAreaHome;
+
+const FieldRect *GetPenaltyArea(int teamIdx);
+const FieldPos *GetGoalCenter(int teamIdx);
+BOOL FieldRectContains(const FieldRect *rect, const FieldPos *pos);
+
 class CThinkManager
 {
 public:

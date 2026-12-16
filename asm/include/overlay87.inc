@@ -84,7 +84,7 @@
 .public FUN_ov16_0210ec34
 .public FUN_ov16_0210ef88
 .public _Z7GetUniti
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _ZN12C3DPlaneCtrl7acquireEv

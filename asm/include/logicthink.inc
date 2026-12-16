@@ -11,7 +11,7 @@
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public gAllocator
 .public unk_020904D8
-.public FUN_0206d688
+.public _ZN4Unit9isOnFieldEv
 .public FUN_ov132_02143088
 .public FUN_ov132_0213f1d8
 .public _Z7GetUniti
@@ -24,7 +24,7 @@
 .public FUN_ov132_02145190
 .public gLogicThink
 .public FUN_ov16_020f066c
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public FUN_0206d660
 .public FUN_0206d824
 .public MI_CpuFill8
@@ -36,8 +36,8 @@
 .public unk_02099E98
 .public FUN_0206cc1c
 .public FUN_0206d4d4
-.public FUN_02049738
-.public FUN_020497cc
+.public _ZN13CThinkManager16rebuildUnitTableEv
+.public _ZN13CThinkManager13getUnitBySlotEi
 .public _Z14GetUnitTeamIdxP4Unit
 .public unk_0209A120
 .public unk_0209A130
@@ -164,7 +164,7 @@
 .public FUN_020723c4
 .public FUN_0206d8b8
 .public _ZN6Random5RandAEm
-.public unk_0209A2C0
+.public gBall
 .public FUN_0206c718
 .public _s32_div_f
 .public gUnitMan

@@ -486,7 +486,7 @@ _0206C734:
 	bl FUN_0206c6fc
 	movs r6, r0
 	beq _0206C768
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0206C768
 	mov r0, r6
@@ -760,7 +760,7 @@ _0206CA50:
 	mul r6, r5, r4
 	ldr r0, [r7, #4]
 	add r0, r0, r6
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	ldreq r0, [r7, #4]
 	addeq r0, r0, r6
@@ -1802,14 +1802,14 @@ FUN_0206d634: ; 0x0206D634
 	bx lr
 	arm_func_end FUN_0206d634
 
-	arm_func_start FUN_0206d64c
-FUN_0206d64c: ; 0x0206D64C
+	arm_func_start _ZN4Unit8isActiveEv
+_ZN4Unit8isActiveEv: ; 0x0206D64C
 	ldrh r0, [r0, #0x8e]
 	tst r0, #1
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_0206d64c
+	arm_func_end _ZN4Unit8isActiveEv
 
 	arm_func_start FUN_0206d660
 FUN_0206d660: ; 0x0206D660
@@ -1829,14 +1829,14 @@ FUN_0206d674: ; 0x0206D674
 	bx lr
 	arm_func_end FUN_0206d674
 
-	arm_func_start FUN_0206d688
-FUN_0206d688: ; 0x0206D688
+	arm_func_start _ZN4Unit9isOnFieldEv
+_ZN4Unit9isOnFieldEv: ; 0x0206D688
 	ldrh r0, [r0, #0x8e]
 	tst r0, #8
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_0206d688
+	arm_func_end _ZN4Unit9isOnFieldEv
 
 	arm_func_start FUN_0206d69c
 FUN_0206d69c: ; 0x0206D69C

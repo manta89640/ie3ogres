@@ -69,7 +69,7 @@
 .public FUN_0204a74c
 .public FUN_0206d824
 .public FUN_0206cbf8
-.public FUN_0206d688
+.public _ZN4Unit9isOnFieldEv
 .public _ZN11CLogicThink12FUN_020731a4Ev
 .public FUN_0206d150
 .public FUN_0204c3e0

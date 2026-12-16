@@ -862,7 +862,7 @@ _0211AA40:
 	cmp r0, #0
 	beq _0211AA78
 	mov r0, r9
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _0211AA78
 	ldr r0, [r9, #0x90]
@@ -883,7 +883,7 @@ _0211AA9C:
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211AB48
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211AB48
 	mov r0, r6
@@ -891,7 +891,7 @@ _0211AA9C:
 	cmp r0, #0
 	beq _0211AB48
 	mov r0, r6
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _0211AB48
 	ldr r0, [r6, #0x90]
@@ -1046,7 +1046,7 @@ _0211ACD0:
 	str r1, [r0, #0x68]
 	mov r0, r8
 	ldr r6, [r4, #0x74]
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _0211AD40
 	ldr r3, [r4, #0x3c]
@@ -1334,7 +1334,7 @@ _0211B114:
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211B224
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211B224
 	mov r0, r6
@@ -8000,7 +8000,7 @@ _02120EB0:
 	bl _Z7GetUniti
 	movs r8, r0
 	beq _02120EF8
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02120EF8
 	mov r0, r8
@@ -8008,7 +8008,7 @@ _02120EB0:
 	cmp r0, #0
 	beq _02120EF8
 	mov r0, r8
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _02120EF8
 	ldr r0, [r8, #0x90]
@@ -8030,7 +8030,7 @@ _02120F1C:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _02120FCC
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02120FCC
 	mov r0, r4
@@ -8038,7 +8038,7 @@ _02120F1C:
 	cmp r0, #0
 	beq _02120FCC
 	mov r0, r4
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _02120FCC
 	ldr r0, [r4, #0x90]
@@ -8682,7 +8682,7 @@ _0212187C:
 	bl _Z7GetUniti
 	movs r5, r0
 	beq _02121994
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02121994
 	mov r0, r5

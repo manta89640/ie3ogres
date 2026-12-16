@@ -41,7 +41,7 @@
 .public MI_CpuCopy8
 .public gLogicThink
 .public _Z7GetUniti
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public FUN_0206cc00
 .public FUN_02074a2c
 .public FUN_0206cbf8

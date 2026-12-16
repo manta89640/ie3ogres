@@ -414,8 +414,8 @@ unk_0209A240:
 	.global gAllocator
 gAllocator:
 	.space 0x70
-	.global unk_0209A2C0
-unk_0209A2C0:
+	.global gBall
+gBall:
 	.space 0x0C
 	.global unk_0209A2CC
 unk_0209A2CC:
@@ -537,14 +537,14 @@ unk_0209A81C:
 	.global unk_0209A820
 unk_0209A820:
 	.space 0x0C
-	.global unk_0209A82C
-unk_0209A82C:
+	.global gGoalAreaAway
+gGoalAreaAway:
 	.space 0x08
 	.global unk_0209A834
 unk_0209A834:
 	.space 0x08
-	.global unk_0209A83C
-unk_0209A83C:
+	.global gGoalAreaHome
+gGoalAreaHome:
 	.space 0x10
 	.global unk_0209A84C
 unk_0209A84C:

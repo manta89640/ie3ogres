@@ -3830,7 +3830,7 @@ _02128374:
 	bl FUN_ov16_020efa9c
 	movs r4, r0
 	beq _021283B4
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _021283B4
 	mov r0, r4
@@ -3861,7 +3861,7 @@ _021283E0:
 	bl FUN_ov16_020efa9c
 	movs r6, r0
 	beq _02128424
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02128424
 	mov r0, r6
@@ -3968,7 +3968,7 @@ _02128568:
 	bl FUN_ov16_020efa9c
 	cmp r0, #0
 	beq _0212859C
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	movne r0, r5, lsl #1
 	ldrneh r1, [r4, r0]

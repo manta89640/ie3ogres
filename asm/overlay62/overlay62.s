@@ -6095,7 +6095,7 @@ _0211F570:
 	bl _Z7GetUniti
 	movs r7, r0
 	beq _0211F5BC
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211F5BC
 	mov r0, r7
@@ -6133,7 +6133,7 @@ _0211F5F8:
 	bl FUN_ov16_020efa9c
 	movs r6, r0
 	beq _0211F664
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211F664
 	mov r0, #0x2c

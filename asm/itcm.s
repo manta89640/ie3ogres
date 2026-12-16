@@ -200,7 +200,7 @@ FUN_01ff87f8: ; 0x01FF87F8
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
 	ldr r0, _01FF894C ; =gLogicThink
-	bl FUN_0207318c
+	bl _ZN11CLogicThink20getCurrentBattleInfoEv
 	add r1, r4, #0x300
 	mov r5, r0
 	ldrsb r0, [r1, #0x32]
@@ -290,7 +290,7 @@ _01FF88FC:
 	strb r0, [r4, #0x333]
 	ldmfd sp!, {r4, r5, r6, pc}
 _01FF894C: .word gLogicThink
-_01FF8950: .word unk_0209A2C0
+_01FF8950: .word gBall
 _01FF8954: .word 0x00010008
 	arm_func_end FUN_01ff87f8
 
@@ -320,7 +320,7 @@ FUN_01ff8958: ; 0x01FF8958
 	mov r1, r4
 	bl FUN_ov126_0212fbf4
 	ldmfd sp!, {r4, r5, r6, pc}
-_01FF89B8: .word unk_0209A2C0
+_01FF89B8: .word gBall
 _01FF89BC: .word unk_0209A2E8
 	arm_func_end FUN_01ff8958
 
@@ -380,7 +380,7 @@ _01FF8A3C:
 	mov r0, r4
 	bl FUN_ov132_02144778
 	mov r0, r4
-	bl FUN_ov132_02144f4c
+	bl _ZN9CUtilGame16isCutsceneActiveEv
 	cmp r0, #0
 	beq _01FF8ABC
 	mov r0, r4
@@ -470,7 +470,7 @@ _01FF8BA0:
 	streq r0, [r4, #0x1c0]
 	streq r6, [r4, #0x1bc]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_01FF8BE8: .word unk_0209A2C0
+_01FF8BE8: .word gBall
 _01FF8BEC: .word unk_0209A720
 _01FF8BF0: .word gLogicThink
 	arm_func_end FUN_01ff89c0
@@ -826,7 +826,7 @@ _01FF90B4:
 	beq _01FF9124
 	mov r0, r5
 	mov r1, r9
-	bl FUN_ov16_020f06d8
+	bl _Z10IsSameTeamii
 	cmp r0, #0
 	bne _01FF9124
 	mov r0, r10
@@ -871,7 +871,7 @@ _01FF9194:
 	ldr r0, _01FF9374 ; =0x0209A2C0
 	mov r1, r5
 	ldr r0, [r0, #0x48]
-	bl FUN_ov16_020f06d8
+	bl _Z10IsSameTeamii
 	cmp r0, #0
 	bne _01FF91F4
 	ldr r1, [r6, #0x84]
@@ -994,7 +994,7 @@ _01FF9324:
 	bl FUN_ov1_020e3c14
 	add sp, sp, #0x28
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_01FF9374: .word unk_0209A2C0
+_01FF9374: .word gBall
 _01FF9378: .word gGameData
 _01FF937C: .word g3DFieldSprite
 _01FF9380: .word unk_0209A720
@@ -1109,7 +1109,7 @@ _01FF94E0:
 	ldr r0, [r0]
 	bl FUN_ov1_020e3c14
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_01FF951C: .word unk_0209A2C0
+_01FF951C: .word gBall
 _01FF9520: .word g3DFieldSprite
 	arm_func_end FUN_01ff9384
 
@@ -1266,7 +1266,7 @@ _01FF971C:
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _01FF98F0
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _01FF98F0
 	mov r0, r11
@@ -1427,7 +1427,7 @@ FUN_01ff9904: ; 0x01FF9904
 	strh r6, [r5, #0x54]
 	ldmfd sp!, {r4, r5, r6, pc}
 _01FF9984: .word unk_0209A720
-_01FF9988: .word unk_0209A2C0
+_01FF9988: .word gBall
 	arm_func_end FUN_01ff9904
 
 	arm_func_start FUN_01ff998c
@@ -1992,7 +1992,7 @@ FUN_01ffa12c: ; 0x01FFA12C
 	bl FUN_02073184
 	mov r9, r0
 	mov r0, r6
-	bl FUN_0207318c
+	bl _ZN11CLogicThink20getCurrentBattleInfoEv
 	mov r8, r10
 	mov r11, r0
 	mov r0, r6
@@ -2737,7 +2737,7 @@ _01FFAC34: .word unk_0209A380
 _01FFAC38: .word gSceneParams
 _01FFAC3C: .word unk_0209A320
 _01FFAC40: .word unk_02099E98
-_01FFAC44: .word unk_0209A2C0
+_01FFAC44: .word gBall
 _01FFAC48: .word unk_0209A114
 _01FFAC4C: .word unk_0209A720
 _01FFAC50: .word unk_0209A820
@@ -2753,7 +2753,7 @@ FUN_01ffac60: ; 0x01FFAC60
 	ldr r7, _01FFAE0C ; =gLogicThink
 	mov r5, r0
 	mov r0, r7
-	bl FUN_0207318c
+	bl _ZN11CLogicThink20getCurrentBattleInfoEv
 	mov r6, #0
 	ldr r2, _01FFAE10 ; =0x0209A454
 	mov r4, r0
@@ -2852,11 +2852,11 @@ _01FFAD00:
 	strb r6, [r5, #0x376]
 	mov r0, r5
 	mov r2, r6
-	bl FUN_ov132_02145a44
+	bl _ZN9CUtilGame21hasActiveShootOrEventEii
 	mov r0, r5
 	mov r1, r6
 	mov r2, r6
-	bl FUN_ov132_02145a44
+	bl _ZN9CUtilGame21hasActiveShootOrEventEii
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _01FFAE0C: .word gLogicThink
@@ -2946,7 +2946,7 @@ _01FFAF28:
 	mov r1, r0
 	mov r0, r4
 	mov r2, #1
-	bl FUN_ov132_02145a44
+	bl _ZN9CUtilGame21hasActiveShootOrEventEii
 	cmp r0, #0
 	beq _01FFAFA0
 	bl FUN_ov16_020f083c
@@ -3119,7 +3119,7 @@ _01FFB164:
 	cmp r0, #0
 	beq _01FFB198
 	mov r0, r4
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	bne _01FFB1A4
 _01FFB198:
@@ -3675,7 +3675,7 @@ FUN_01ffb93c: ; 0x01FFB93C
 	bl FUN_01ffb56c
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
-_01FFB95C: .word unk_0209A2C0
+_01FFB95C: .word gBall
 	arm_func_end FUN_01ffb93c
 
 	arm_func_start FUN_01ffb960
@@ -3689,7 +3689,7 @@ FUN_01ffb960: ; 0x01FFB960
 	cmp r0, #0
 	bne _01FFB9A8
 	mov r0, r4
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	beq _01FFB9A8
 	mov r0, r5
@@ -3952,7 +3952,7 @@ FUN_01ffbcb0: ; 0x01FFBCB0
 	ldr r0, [r2, #0x48]
 	cmp r0, #0
 	blt _01FFBCD8
-	bl FUN_ov16_020f06d8
+	bl _Z10IsSameTeamii
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -3961,7 +3961,7 @@ _01FFBCD8:
 	ldr r0, [r2, #0x4c]
 	cmp r0, #0
 	blt _01FFBCF8
-	bl FUN_ov16_020f06d8
+	bl _Z10IsSameTeamii
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -3969,5 +3969,5 @@ _01FFBCD8:
 _01FFBCF8:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
-_01FFBD00: .word unk_0209A2C0
+_01FFBD00: .word gBall
 	arm_func_end FUN_01ffbcb0

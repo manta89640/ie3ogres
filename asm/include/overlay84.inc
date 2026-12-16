@@ -119,7 +119,7 @@
 .public FUN_ov126_0212fbf4
 .public FUN_ov126_02133b8c
 .public FUN_ov132_02148bac
-.public unk_0209A2C0
+.public gBall
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

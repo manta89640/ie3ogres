@@ -16,7 +16,7 @@
 .public FUN_ov16_020f025c
 .public FUN_0206d554
 .public FUN_ov1_020db97c
-.public unk_0209A2C0
+.public gBall
 .public ov1_020EAB04
 .public FUN_ov1_020e6eac
 .public FUN_ov16_020f02d0
@@ -103,7 +103,7 @@
 .public FUN_ov1_020dc44c
 .public FUN_ov1_020dc708
 .public FUN_0206d660
-.public FUN_0206d688
+.public _ZN4Unit9isOnFieldEv
 .public FUN_0206d6b0
 .public FUN_0206d5f0
 .public FUN_ov1_020e3b40

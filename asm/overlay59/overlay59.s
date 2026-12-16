@@ -325,7 +325,7 @@ _0211A340:
 	bl FUN_ov16_020efa9c
 	movs r4, r0
 	beq _0211A37C
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _0211A37C
 	mov r0, r4
@@ -365,7 +365,7 @@ _0211A3D0:
 	bl FUN_ov16_020efa9c
 	movs r6, r0
 	beq _0211A470
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #1
 	bne _0211A470
 	mla r1, r8, r4, r5

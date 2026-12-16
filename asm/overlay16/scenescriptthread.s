@@ -232,7 +232,7 @@
 .public FUN_0203a47c
 .public FUN_ov132_02143114
 .public FUN_0203551c
-.public unk_0209A2C0
+.public gBall
 .public unk_0209A720
 .public FUN_020355f8
 .public FUN_ov16_020efd54
@@ -323,7 +323,7 @@
 .public FUN_0204fda4
 .public FUN_0204fbe8
 .public FUN_0204c92c
-.public FUN_0206d688
+.public _ZN4Unit9isOnFieldEv
 .public FUN_ov126_0212ab9c
 .public FUN_ov126_0212aa34
 .public FUN_ov132_021435c0
@@ -387,7 +387,7 @@
 .public FUN_02072b3c
 .public FUN_0205b438
 .public g3DGameChar
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public FUN_0206cc94
 .public FUN_0206ccdc
 .public FUN_0206ccec
@@ -11724,7 +11724,7 @@ _02107C94:
 	moveq r0, #0
 	add sp, sp, #0x98
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02107CB8: .word unk_0209A2C0
+_02107CB8: .word gBall
 _02107CBC: .word unk_0209A720
 _02107CC0: .word gUtilGame
 	arm_func_end FUN_ov16_02107b54
@@ -14620,7 +14620,7 @@ _0210A450:
 	mov r8, r0
 	beq _0210A4DC
 	mov r0, r6
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	ldrne r1, [r6, #0x84]
 	cmpne r1, #0
@@ -14632,7 +14632,7 @@ _0210A4DC:
 	cmp r7, #0
 	beq _0210A504
 	mov r0, r7
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	ldrne r1, [r7, #0x84]
 	cmpne r1, #0
@@ -17573,7 +17573,7 @@ _0210CCC0:
 	bl _Z7GetUniti
 	movs r8, r0
 	beq _0210CD14
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #1
 	bne _0210CD14
 	mov r0, r8

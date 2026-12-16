@@ -5709,7 +5709,7 @@ _0211EF88:
 	bl FUN_ov16_020efa9c
 	cmp r0, #0
 	beq _0211EFBC
-	bl FUN_0206d688
+	bl _ZN4Unit9isOnFieldEv
 	cmp r0, #0
 	movne r0, r7, lsl #1
 	ldrneh r1, [r5, r0]

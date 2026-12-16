@@ -89,7 +89,7 @@
 .public FUN_0204e01c
 .public unk_020A1540
 .public FUN_02074750
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public FUN_0204c420
 .public unk_020A0B40
 .public FUN_0205107c

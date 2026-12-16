@@ -22,7 +22,7 @@
 .public FUN_0206cbf8
 .public FUN_0205107c
 .public FUN_0204fbe8
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public MI_CpuCopy8
 .public FUN_0206cc00
 .public FUN_0206cc84

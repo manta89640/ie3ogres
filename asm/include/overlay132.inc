@@ -19,7 +19,7 @@
 .public FUN_ov126_02138638
 .public FUN_ov1_020de1ac
 .public _Z7GetUniti
-.public FUN_0206d688
+.public _ZN4Unit9isOnFieldEv
 .public FUN_ov126_02138654
 .public FUN_ov16_020f07a8
 .public FUN_ov126_02136a34
@@ -32,7 +32,7 @@
 .public FUN_ov1_020e3c14
 .public FUN_020724dc
 .public unk_0209A114
-.public unk_0209A2C0
+.public gBall
 .public gLogicThink
 .public g3DFieldSprite
 .public gGameData
@@ -70,7 +70,7 @@
 .public FUN_ov16_020f0728
 .public FUN_ov126_02139a30
 .public FUN_0206d9f8
-.public FUN_ov16_020f06d8
+.public _Z10IsSameTeamii
 .public FUN_0206db3c
 .public FUN_0204fb20
 .public FUN_0206db6c
@@ -81,8 +81,8 @@
 .public FUN_ov126_0213999c
 .public FUN_02040128
 .public FUN_01ffba98
-.public unk_0209A83C
-.public unk_0209A82C
+.public gGoalAreaHome
+.public gGoalAreaAway
 .public FUN_0206d728
 .public FUN_0206d75c
 .public FUN_0206db24
@@ -105,7 +105,7 @@
 .public FUN_02040c34
 .public unk_0209A720
 .public FUN_ov126_0212d63c
-.public FUN_0206d64c
+.public _ZN4Unit8isActiveEv
 .public FUN_02040170
 .public FUN_020408d8
 .public FUN_0206da84
@@ -124,7 +124,7 @@
 .public FUN_02040644
 .public FUN_01ffb56c
 .public FUN_01ffba68
-.public FUN_02040188
+.public _Z14GetPenaltyAreai
 .public FUN_01ffb43c
 .public FUN_ov126_02138cec
 .public FUN_0204ee94
@@ -134,7 +134,7 @@
 .public MI_CpuCopy8
 .public FUN_ov126_0212cbdc
 .public FUN_ov126_0212c1cc
-.public FUN_02040764
+.public _Z17FieldRectContainsPK9FieldRectPK8FieldPos
 .public FUN_ov126_0212d584
 .public FUN_020401b8
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
@@ -186,7 +186,7 @@
 .public FUN_0204b0ac
 .public gUtilGame
 .public FUN_ov126_02136e08
-.public FUN_0207318c
+.public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public FUN_02073eac
 .public FUN_02073ea4
 .public FUN_02073d9c

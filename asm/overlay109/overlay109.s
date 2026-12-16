@@ -1253,7 +1253,7 @@ _02125E50:
 	bl FUN_ov16_020efa9c
 	movs r6, r0
 	beq _02125EC4
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02125EC4
 	stmia sp, {r5, r7}
@@ -1314,7 +1314,7 @@ _02125F3C:
 	bl FUN_ov16_020efa9c
 	movs r6, r0
 	beq _02125FB0
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02125FB0
 	stmia sp, {r5, r7}
@@ -1693,7 +1693,7 @@ _021264C0:
 	bl FUN_ov16_020efa9c
 	movs r5, r0
 	beq _02126518
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02126518
 	mov r0, r5
@@ -2991,7 +2991,7 @@ _021277BC:
 	bl FUN_ov16_020efa9c
 	movs r10, r0
 	beq _02127800
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02127800
 	mov r0, r10
@@ -3599,7 +3599,7 @@ _021280B0:
 	bl FUN_ov16_020efa9c
 	movs r6, r0
 	beq _02128218
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02128218
 	mov r9, #0
@@ -5306,7 +5306,7 @@ _02129950:
 	bl FUN_ov16_020efa9c
 	movs r4, r0
 	beq _02129990
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02129990
 	mov r0, r4
@@ -5337,7 +5337,7 @@ _021299BC:
 	bl FUN_ov16_020efa9c
 	movs r6, r0
 	beq _02129A00
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _02129A00
 	mov r0, r6
@@ -5444,7 +5444,7 @@ _02129B44:
 	bl FUN_ov16_020efa9c
 	cmp r0, #0
 	beq _02129B78
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	movne r0, r5, lsl #1
 	ldrneh r1, [r4, r0]

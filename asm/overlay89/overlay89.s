@@ -333,7 +333,7 @@ _0211A330:
 	bl FUN_ov16_020efa9c
 	movs r4, r0
 	beq _0211A454
-	bl FUN_0206d64c
+	bl _ZN4Unit8isActiveEv
 	cmp r0, #1
 	bne _0211A454
 	mov r0, #0x58

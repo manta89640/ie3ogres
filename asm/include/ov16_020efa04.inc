@@ -7,8 +7,8 @@
 .public gUnitMan
 .public FUN_0206c6fc
 .public FUN_0206c718
-.public FUN_0206d64c
-.public FUN_0206d688
+.public _ZN4Unit8isActiveEv
+.public _ZN4Unit9isOnFieldEv
 .public FUN_0206d5f0
 .public FUN_0206d824
 .public FUN_0205107c
@@ -53,7 +53,7 @@
 .public FUN_02046744
 .public unk_020A06D6
 .public FUN_ov132_02144770
-.public unk_0209A2C0
+.public gBall
 .public gUtilGame
 .public ov16_021178A4
 .public gWearSetFile
