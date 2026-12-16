@@ -20,3 +20,6 @@ Makefile text eol=lf
 
 files/** -text
 tools/fork/PROGRESS.md merge=union
+TODO.md merge=union
+src/meson.build merge=union
+asm/meson.build merge=union
