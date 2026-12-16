@@ -1,10 +1,10 @@
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public MI_CpuFill8
-.public FUN_02046cb4
+.public _ZN13CWirelessUtil11setSyncModeEi
 .public gWirelessUtil
-.public unk_0209A4E0
+.public gWirelessSendPacket
 .public FUN_ov1_020e62c0
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public FUN_ov1_020db97c
 .public FUN_ov1_020e6eac
 .public FUN_ov1_020e5328

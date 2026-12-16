@@ -761,7 +761,7 @@ Overlay overlay76
 Overlay overlay77
 {
 	After overlay16
-	Object main.nef.p/asm_overlay77_overlay77.s.o
+	Object main.nef.p/src_playscreen_CMainPlayScreenEvent3D.cpp.o
 }
 Overlay overlay78
 {

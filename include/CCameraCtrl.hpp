@@ -57,6 +57,9 @@ public:
     /* ov16 0x020f74dc */ void updateView(int delta);
     /* ov16 0x020f77b0 */ void setPerspective(fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 near, fx32 far);
     /* ov16 0x020f77e4 */ void applyPerspective(void);
+    void setTarget(VecFx32 target, int mode, int arg3, fx32 speed);
+    void setRotation(VecFx32 rot, int mode, int arg3, fx32 speed);
+    void setDistance(fx32 distance, int mode, int arg3, fx32 speed);
 
     Camera cameras[5];
     int cameraIdx;

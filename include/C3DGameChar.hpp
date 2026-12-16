@@ -40,6 +40,10 @@ public:
 
     /* 0x02059fcc */ void reset(void);
     /* 0x0205a1bc */ void init(int char_count);
+    void update(u32 delta);
+    void openFiles(void);
+    BOOL isLoading(void);
+    void closeFiles(void);
 
     VecFx32 FUN_0205afb4(int param1);
     VecFx32 FUN_0205b04c(int param1);

@@ -104,7 +104,7 @@ _0211A030:
 	ldr r0, [r4]
 	mov r1, r5
 	mov r6, #1
-	bl FUN_01ff95b0
+	bl _ZN9CUtilGame18setEventCameraModeEi
 	ldr r0, _0211A09C ; =g3DFieldSprite
 	mov r1, r6
 	ldr r0, [r0]
@@ -114,7 +114,7 @@ _0211A030:
 	ldr r1, _0211A0A8 ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r1]
-	bl FUN_0205ef30
+	bl _ZN16C3DGameMapObject6updateEm
 	ldr r0, [r4]
 	mov r1, r6
 	mov r2, r5

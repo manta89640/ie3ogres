@@ -453,8 +453,8 @@ unk_0209A494:
 	.global unk_0209A4B4
 unk_0209A4B4:
 	.space 0x2C
-	.global unk_0209A4E0
-unk_0209A4E0:
+	.global gWirelessSendPacket
+gWirelessSendPacket:
 	.space 0x04
 	.global unk_0209A4E4
 unk_0209A4E4:
@@ -489,8 +489,8 @@ unk_0209A550:
 	.global gRecordManager
 gRecordManager:
 	.space 0x150
-	.global unk_0209A720
-unk_0209A720:
+	.global gFieldEnvData
+gFieldEnvData:
 	.space 0x10
 	.global unk_0209A730
 unk_0209A730:

@@ -1,11 +1,11 @@
-.public FUN_02046cb4
+.public _ZN13CWirelessUtil11setSyncModeEi
 .public gWirelessUtil
-.public unk_0209A4E0
+.public gWirelessSendPacket
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public unk_0209A4E4
 .public gLogicThink
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public FUN_02046744
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public _Z19GetTeamByWirelessIdi

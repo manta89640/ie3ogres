@@ -97,7 +97,7 @@
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_0205b398
+.public _ZN11C3DGameChar10closeFilesEv
 .public FUN_0205a5f4
 .public FUN_ov16_020efa04
 .public g3DGameChar

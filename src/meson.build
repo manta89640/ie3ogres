@@ -55,6 +55,7 @@ ie3ogre_cpp += files(
     'menuscreen/CSubMenuScreenBackground.cpp',
     'playscreen/CMainPlayScreenInit.cpp',
     'playscreen/CMainPlayScreenBeginGame.cpp',
+    'playscreen/CMainPlayScreenEvent3D.cpp',
     'playscreen/CSubPlayScreenShoot.cpp',
     'playscreen/CSubPlayScreenAntiShoot.cpp',
     'ov130.cpp',

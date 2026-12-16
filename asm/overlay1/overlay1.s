@@ -35,7 +35,7 @@ FUN_ov1_020bcb40: ; 0x020BCB40
 	ldr r1, [r1, #0x24]
 	blx r1
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020BCBB8: .word unk_0209A4E0
+_020BCBB8: .word gWirelessSendPacket
 _020BCBBC: .word gWirelessUtil
 _020BCBC0: .word ov1_020E9480
 	arm_func_end FUN_ov1_020bcb40
@@ -65,7 +65,7 @@ FUN_ov1_020bcbc4: ; 0x020BCBC4
 	ldr r1, [r1, #0x28]
 	blx r1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020BCC20: .word unk_0209A4E0
+_020BCC20: .word gWirelessSendPacket
 _020BCC24: .word gWirelessUtil
 	arm_func_end FUN_ov1_020bcbc4
 
@@ -100,7 +100,7 @@ FUN_ov1_020bcc28: ; 0x020BCC28
 	str r0, [sp, #4]
 	mov r0, r5
 	mov r1, r5
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r11, r0
 	mov r0, r4
 	mov r1, r11
@@ -182,7 +182,7 @@ _020BCDB4:
 _020BCDC4:
 	mov r0, r9
 	mov r1, r10
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r1, r0
 	mov r2, r7
 	cmp r9, #0
@@ -330,7 +330,7 @@ FUN_ov1_020bcf54: ; 0x020BCF54
 	ldmfd sp!, {r3, r4, r5, pc}
 _020BCFC8: .word gGameData
 _020BCFCC: .word gWirelessUtil
-_020BCFD0: .word unk_0209A4E0
+_020BCFD0: .word gWirelessSendPacket
 	arm_func_end FUN_ov1_020bcf54
 
 	arm_func_start FUN_ov1_020bcfd4
@@ -1371,7 +1371,7 @@ _020BDE3C: .word 0x0000070C
 _020BDE40: .word ov82_02120160
 _020BDE44: .word _ZTV19CMainPlayScreenInit+8
 _020BDE48: .word _ZTV24CMainPlayScreenBeginGame+8 ; may be ov77 ; ov76(Mica)
-_020BDE4C: .word ov77_0211A540 ; may be ov76 ; ov77(Mica)
+_020BDE4C: .word _ZTV22CMainPlayScreenEvent3D+8 ; may be ov76 ; ov77(Mica)
 _020BDE50: .word ov79_0211AA48
 _020BDE54: .word ov1_020E8CAC
 _020BDE58: .word ov30_0211A740
@@ -2374,7 +2374,7 @@ _020BEBA4:
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r5, _020BED24 ; 0x02099EF0
 	ldr r0, [r5]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldr r0, [r5]
 	beq _020BEBD8
@@ -2488,7 +2488,7 @@ FUN_ov1_020bed3c: ; 0x020BED3C
 	ldr r6, _020BEE30 ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r6]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _020BED9C
 	mov r0, #0x3c
@@ -3605,7 +3605,7 @@ _020BFCD4:
 _020BFCF8:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	mov r0, r9
@@ -3724,7 +3724,7 @@ _020BFE7C:
 _020BFEA0:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	mov r0, r9
@@ -3753,7 +3753,7 @@ _020BFEF0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFF04:
 	ldr r0, [r5]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020BFF20
 	ldr r0, [r4]
@@ -3772,7 +3772,7 @@ _020BFF30:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFF44:
 	ldr r0, [r5]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	mov r0, r9
@@ -4506,7 +4506,7 @@ _020C0954:
 	b _020C0A44
 _020C0958:
 	ldr r0, [r7]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020C09B0
 	ldr r0, [r7]
@@ -4539,7 +4539,7 @@ _020C09C4:
 	mov r1, #0x38
 	bl FUN_ov1_020bea78
 	ldr r0, [r7]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldr r0, [r7]
 	mov r1, r5
@@ -5221,7 +5221,7 @@ FUN_ov1_020c1304: ; 0x020C1304
 	strb r5, [r6, #0x345]
 	ldr r0, [r8]
 	mov r4, #1
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	movne r0, r5
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -5636,7 +5636,7 @@ _020C18AC:
 	ldr r0, _020C1908 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl FUN_01ff96c0
+	bl _ZN9CUtilGame14setEventUiModeEi
 	ldr r0, _020C1904 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -5649,7 +5649,7 @@ _020C18F0:
 	ldr r0, _020C1908 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl FUN_01ff95b0
+	bl _ZN9CUtilGame18setEventCameraModeEi
 	ldmfd sp!, {r3, pc}
 _020C1904: .word gGameData
 _020C1908: .word gUtilGame
@@ -5786,7 +5786,7 @@ _020C1AA0:
 _020C1AC0:
 	ldr r0, _020C1BE4 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, pc}
 	ldr r0, [r4, #0x340]
@@ -6912,7 +6912,7 @@ _020C2A44:
 	cmp r0, #0
 	bne _020C2C30
 	ldr r0, [r7]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020C2A7C
 	ldr r0, [r7]
@@ -7022,7 +7022,7 @@ _020C2BD4:
 	ldr r6, _020C319C ; =0x020AF81C
 	mov r1, #1
 	mov r0, r6
-	bl FUN_0204451c
+	bl _ZN11CPlayLoader8stepLoadEi
 	mov r0, r6
 	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
@@ -7488,7 +7488,7 @@ _020C322C:
 	ldr r1, _020C32C4 ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r1]
-	bl FUN_0205bf14
+	bl _ZN13C3DGameEffect6updateEm
 	mov r1, r5
 	mov r0, r4
 	bl FUN_ov1_020ccae4
@@ -7566,7 +7566,7 @@ _020C3378:
 	bl FUN_ov1_020d0864
 	ldr r5, _020C3568 ; 0x02099EF0
 	ldr r0, [r5]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020C33A0
 	ldr r0, [r5]
@@ -8191,7 +8191,7 @@ _020C3C24:
 	tst r4, r11, lsl r0
 	beq _020C3C70
 	mov r1, #0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r10, r0
 	ldrb r3, [r10, #3]
 	add r1, sp, #0x1c
@@ -8362,7 +8362,7 @@ _020C3E70:
 	bne _020C3EB0
 	ldr r0, _020C4048 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _020C3EB0
 	mov r2, #0x1a
@@ -8555,7 +8555,7 @@ FUN_ov1_020c40cc: ; 0x020C40CC
 	bl FUN_ov1_020caea8
 	ldr r0, _020C4180 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _020C4128
 	mov r0, r5
@@ -8839,7 +8839,7 @@ FUN_ov1_020c44d8: ; 0x020C44D8
 	ldr r0, [r0]
 	mov r5, r3
 	ldr r4, [r1, #0x88]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _020C4508
 	mov r0, r5
@@ -8971,7 +8971,7 @@ FUN_ov1_020c46a0: ; 0x020C46A0
 	ldr r0, _020C4BEC ; 0x02099EF0
 	mov r9, r1
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020C46D0
 	ldr r0, [r10, #8]
@@ -10122,7 +10122,7 @@ FUN_ov1_020c56e0: ; 0x020C56E0
 	str r3, [r7, #0x30]
 	bl MI_CpuCopy8
 	ldr r0, [r6]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _020C5774
 	ldr r0, [r6]
@@ -10166,7 +10166,7 @@ _020C57D8:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	str r3, [r7, #0x30]
 	ldr r0, [r6]
-	bl FUN_ov132_02143b6c
+	bl _ZN9CUtilGame20getActiveEventRecordEv
 	cmp r0, #0
 	bne _020C5824
 	mov r7, #0x10
@@ -10399,7 +10399,7 @@ FUN_ov1_020c5ae8: ; 0x020C5AE8
 	ldr r1, _020C5D74 ; =0x020A0640
 	mov r0, r5
 	ldrb r1, [r1, #0x8f]
-	bl FUN_ov1_020cbeb0
+	bl _ZN21SWirelessMatchPayload13setMatchPhaseEh
 	mov r0, r6
 	mov r1, r5
 	bl FUN_ov1_020c45c8
@@ -10453,7 +10453,7 @@ _020C5BD8:
 _020C5BE4:
 	mov r0, r5
 	mov r1, #1
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	mov r0, r6
 	add r1, r5, #0x24
 	bl FUN_ov1_020c4cec
@@ -10464,7 +10464,7 @@ _020C5BE4:
 _020C5C0C:
 	mov r0, r5
 	mov r1, #2
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	mov r0, r6
 	add r1, r5, #0x24
 	bl FUN_ov1_020c4e50
@@ -10475,7 +10475,7 @@ _020C5C0C:
 _020C5C34:
 	mov r0, r5
 	mov r1, #3
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	mov r0, r6
 	add r1, r5, #0x24
 	bl FUN_ov1_020c4fa4
@@ -10486,7 +10486,7 @@ _020C5C34:
 _020C5C5C:
 	mov r0, r5
 	mov r1, #4
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	mov r0, r6
 	add r1, r5, #0x24
 	bl FUN_ov1_020c5218
@@ -10497,7 +10497,7 @@ _020C5C5C:
 _020C5C84:
 	mov r0, r5
 	mov r1, #0xe
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	mov r0, r6
 	add r1, r5, #0x24
 	bl FUN_ov1_020c53ac
@@ -10508,7 +10508,7 @@ _020C5C84:
 _020C5CAC:
 	mov r0, r5
 	mov r1, #5
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	mov r0, r6
 	add r1, r5, #0x24
 	bl FUN_ov1_020c54f8
@@ -10519,7 +10519,7 @@ _020C5CAC:
 _020C5CD4:
 	mov r0, r5
 	mov r1, #6
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	mov r0, r6
 	add r1, r5, #0x24
 	bl FUN_ov1_020c56e0
@@ -10530,7 +10530,7 @@ _020C5CD4:
 _020C5CFC:
 	mov r0, r5
 	mov r1, #7
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	mov r0, r6
 	add r1, r5, #0x24
 	bl FUN_ov1_020c59cc
@@ -10538,7 +10538,7 @@ _020C5CFC:
 _020C5D18:
 	mov r0, r5
 	mov r1, #8
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	mov r0, r6
 	add r1, r5, #0x24
 	bl FUN_ov1_020c5a44
@@ -10546,7 +10546,7 @@ _020C5D18:
 _020C5D34:
 	mov r0, r5
 	mov r1, #9
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	mov r0, r6
 	add r1, r5, #0x24
 	bl FUN_ov1_020c5a78
@@ -10554,7 +10554,7 @@ _020C5D34:
 _020C5D50:
 	mov r0, r5
 	mov r1, #0xa
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	mov r0, r6
 	add r1, r5, #0x24
 	bl FUN_ov1_020c46a0
@@ -10570,7 +10570,7 @@ FUN_ov1_020c5d78: ; 0x020C5D78
 	ldr r4, _020C5E40 ; =0x0209A4E4
 	mov r5, r0
 	mov r0, r4
-	bl FUN_ov1_020ca880
+	bl _ZN21SWirelessMatchPayload14writeSyncUnitsEv
 	ldr r1, [r5, #8]
 	cmp r1, #0x22
 	bgt _020C5E00
@@ -10620,7 +10620,7 @@ _020C5E28:
 _020C5E30:
 	mov r0, r4
 	mov r1, #0xb
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C5E40: .word unk_0209A4E4
 	arm_func_end FUN_ov1_020c5d78
@@ -12358,7 +12358,7 @@ _020C76C4:
 	mov r0, r7
 	bl FUN_ov1_020c404c
 	ldr r0, [r4]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020C7734
 	mov r0, r7
@@ -12396,7 +12396,7 @@ FUN_ov1_020c777c: ; 0x020C777C
 	mov r0, r8
 	mov r1, r8
 	mov r6, r2
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r4, [r0, #3]
 	mov r0, r5
 	bl FUN_ov1_020cbfa0
@@ -12714,7 +12714,7 @@ _020C7C28:
 	bne _020C7DB8
 	ldrb r1, [r7, #6]
 	ldr r0, [r4]
-	bl FUN_ov132_02143a28
+	bl _ZN9CUtilGame19getEventRecordCountEh
 	ldrsb r1, [r7, #0xc]
 	cmp r1, r0
 	beq _020C7C90
@@ -12770,7 +12770,7 @@ _020C7CC0:
 	bl FUN_ov16_020f0298
 _020C7D04:
 	ldr r0, [r4]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _020C7D30
 	ldr r0, [r8, #0x338]
@@ -12810,7 +12810,7 @@ _020C7D74:
 	add r0, r7, #0x40
 	bl FUN_ov1_020cbc70
 	ldr r0, [r4]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, [r4]
@@ -13062,8 +13062,8 @@ _020C80F4:
 _020C8120: .word gPlayGoalTimers
 	arm_func_end FUN_ov1_020c80b0
 
-	arm_func_start FUN_ov1_020c8124
-FUN_ov1_020c8124: ; 0x020C8124
+	arm_func_start _ZN21SWirelessMatchPayload14applySyncUnitsEv
+_ZN21SWirelessMatchPayload14applySyncUnitsEv: ; 0x020C8124
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x20
 	mov r11, r0
@@ -13214,7 +13214,7 @@ _020C831C: .word gPlayCounterValues
 _020C8320: .word gUtilGame
 _020C8324: .word 0x000001F9
 _020C8328: .word ov1_020EAAFC
-	arm_func_end FUN_ov1_020c8124
+	arm_func_end _ZN21SWirelessMatchPayload14applySyncUnitsEv
 
 	arm_func_start FUN_ov1_020c832c
 FUN_ov1_020c832c: ; 0x020C832C
@@ -13245,7 +13245,7 @@ FUN_ov1_020c8370: ; 0x020C8370
 	mov r0, r5
 	mov r8, r1
 	ldr r4, _020C882C ; =0x020EAAE0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldr r1, _020C8830 ; =0x0209A4E0
 	ldrb r0, [r0, #2]
 	ldrb r1, [r1, #2]
@@ -13253,7 +13253,7 @@ FUN_ov1_020c8370: ; 0x020C8370
 	beq _020C83B8
 	mov r0, r5
 	mov r1, r8
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #2]
 	cmp r0, #0x36
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -13261,11 +13261,11 @@ _020C83B8:
 	mov r10, #0
 	mov r0, r10
 	mov r1, r8
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r6, r0
 	mov r0, r10
 	mov r1, r8
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r7, [r0, #3]
 	ldr r1, [r6, #4]
 	ldr r5, _020C8834 ; =0x020A0640
@@ -13273,13 +13273,13 @@ _020C83B8:
 	str r1, [r5]
 	ldr r1, [r6, #8]
 	str r1, [r5, #4]
-	bl FUN_ov1_020cbf70
+	bl _ZN21SWirelessMatchPayload13getMatchPhaseEv
 	strb r0, [r5, #0x8f]
 	add r0, r6, #4
-	bl FUN_ov1_020c8124
+	bl _ZN21SWirelessMatchPayload14applySyncUnitsEv
 	mov r0, r10
 	mov r1, r8
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldr r1, _020C8830 ; =0x0209A4E0
 	ldrb r0, [r0, #2]
 	ldrb r1, [r1, #2]
@@ -13315,7 +13315,7 @@ _020C8480:
 	cmp r1, r0
 	add r0, r6, #4
 	movlo r5, #0
-	bl FUN_ov1_020cbf30
+	bl _ZN21SWirelessMatchPayload11getSyncTypeEv
 	cmp r0, #0xe
 	addls pc, pc, r0, lsl #2
 	b _020C881C
@@ -13573,7 +13573,7 @@ _020C881C:
 	bl FUN_ov1_020c6438
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _020C882C: .word gPlayEventState
-_020C8830: .word unk_0209A4E0
+_020C8830: .word gWirelessSendPacket
 _020C8834: .word gGameData
 _020C8838: .word gUtilGame
 _020C883C: .word unk_0209A4E4
@@ -13604,7 +13604,7 @@ _020C8884:
 	beq _020C898C
 	mov r0, r6
 	mov r1, #0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldr r1, _020C89A4 ; =0x0209A108
 	ldrh r5, [r0]
 	ldr r0, [r1]
@@ -13616,7 +13616,7 @@ _020C8884:
 _020C88BC:
 	mov r0, r6
 	mov r1, r9
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r10, r0
 	ldrh r0, [r10]
 	cmp r0, r5
@@ -13697,7 +13697,7 @@ FUN_ov1_020c89b0: ; 0x020C89B0
 	mov r4, r0
 	mov r0, r5
 	mov r1, r8
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r8, r0
 	cmp r5, #0
 	beq _020C8A18
@@ -14389,7 +14389,7 @@ _020C93A8:
 	b _020C90FC
 _020C93AC:
 	ldr r0, [r7]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020C95B0
 	mov r0, r6
@@ -14556,13 +14556,13 @@ FUN_ov1_020c95e8: ; 0x020C95E8
 	mov r0, r5
 	mov r1, r7
 	ldr r4, _020C9D78 ; =0x0209AEC0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	add r6, r0, #4
 	bl _Z14GetUserTeamIdxv
 	mov r10, r0
 	mov r0, r5
 	mov r1, r7
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldr r1, _020C9D7C ; =0x0209A4E0
 	ldrb r0, [r0, #2]
 	ldrb r1, [r1, #2]
@@ -15082,7 +15082,7 @@ _020C9D60:
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C9D78: .word gWirelessUtil
-_020C9D7C: .word unk_0209A4E0
+_020C9D7C: .word gWirelessSendPacket
 _020C9D80: .word gPlayTeamBannerFlags
 _020C9D84: .word gUtilGame
 	arm_func_end FUN_ov1_020c95e8
@@ -15099,7 +15099,7 @@ FUN_ov1_020c9d88: ; 0x020C9D88
 	str r0, [sp, #0x10]
 	mov r0, #0
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldr r1, _020CA6C8 ; =0x0209A4E0
 	ldrb r0, [r0, #2]
 	ldrb r1, [r1, #2]
@@ -15108,7 +15108,7 @@ FUN_ov1_020c9d88: ; 0x020C9D88
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, #0
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	add r0, r0, #4
 	str r0, [sp, #8]
 	b _020CA24C
@@ -15737,7 +15737,7 @@ _020CA6BC:
 	add sp, sp, #0x24
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020CA6C4: .word gWirelessUtil
-_020CA6C8: .word unk_0209A4E0
+_020CA6C8: .word gWirelessSendPacket
 _020CA6CC: .word gPlayTeamBannerFlags
 	arm_func_end FUN_ov1_020c9d88
 
@@ -15756,7 +15756,7 @@ FUN_ov1_020ca6d0: ; 0x020CA6D0
 	strh r1, [r0, #0x82]
 	ldr r0, _020CA73C ; =0x0209AEC0
 	mov r1, #7
-	bl FUN_02046cb4
+	bl _ZN13CWirelessUtil11setSyncModeEi
 	bl FUN_ov1_020db338
 	cmp r0, #0
 	ldrne r0, _020CA740 ; =0x0209A4E0
@@ -15768,10 +15768,10 @@ FUN_ov1_020ca6d0: ; 0x020CA6D0
 	mov r1, #0
 	ldr r0, _020CA744 ; =0x0209A4E4
 	strb r1, [r2, #3]
-	bl FUN_ov1_020cbe38
+	bl _ZN21SWirelessMatchPayload10initHeaderEi
 	ldmfd sp!, {r3, pc}
 _020CA73C: .word gWirelessUtil
-_020CA740: .word unk_0209A4E0
+_020CA740: .word gWirelessSendPacket
 _020CA744: .word unk_0209A4E4
 	arm_func_end FUN_ov1_020ca6d0
 
@@ -15805,7 +15805,7 @@ _020CA794:
 	beq _020CA864
 	mov r0, r5
 	mov r1, #0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldr r1, _020CA87C ; =0x0209A108
 	ldrh r6, [r0]
 	ldr r0, [r1]
@@ -15817,7 +15817,7 @@ _020CA794:
 _020CA7D4:
 	mov r0, r5
 	mov r1, r8
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r9, r0
 	ldrh r0, [r9]
 	cmp r0, r6
@@ -15866,8 +15866,8 @@ _020CA878: .word gWirelessUtil
 _020CA87C: .word unk_0209A108
 	arm_func_end FUN_ov1_020ca748
 
-	arm_func_start FUN_ov1_020ca880
-FUN_ov1_020ca880: ; 0x020CA880
+	arm_func_start _ZN21SWirelessMatchPayload14writeSyncUnitsEv
+_ZN21SWirelessMatchPayload14writeSyncUnitsEv: ; 0x020CA880
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	ldr r1, _020CAA60 ; =0x020EAACC
 	mov r4, r0
@@ -16010,7 +16010,7 @@ _020CAA64: .word gPlayCounterValues
 _020CAA68: .word gUtilGame
 _020CAA6C: .word 0x000001F9
 _020CAA70: .word ov1_020EAAFC
-	arm_func_end FUN_ov1_020ca880
+	arm_func_end _ZN21SWirelessMatchPayload14writeSyncUnitsEv
 
 	arm_func_start FUN_ov1_020caa74
 FUN_ov1_020caa74: ; 0x020CAA74
@@ -16073,7 +16073,7 @@ _020CAB3C:
 _020CAB40:
 	bl FUN_ov1_020cbef0
 	mov r0, r4
-	bl FUN_ov1_020ca880
+	bl _ZN21SWirelessMatchPayload14writeSyncUnitsEv
 	ldr r0, _020CABE8 ; =0x020EAACC
 	ldr r0, [r0]
 	cmp r0, #2
@@ -16113,7 +16113,7 @@ _020CABC4:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
 _020CABCC: .word gWirelessUtil
-_020CABD0: .word unk_0209A4E0
+_020CABD0: .word gWirelessSendPacket
 _020CABD4: .word unk_0209A4E4
 _020CABD8: .word gPlayHudAlpha
 _020CABDC: .word gGameData
@@ -17862,8 +17862,8 @@ FUN_ov1_020cbe28: ; 0x020CBE28
 	bx lr
 	arm_func_end FUN_ov1_020cbe28
 
-	arm_func_start FUN_ov1_020cbe38
-FUN_ov1_020cbe38: ; 0x020CBE38
+	arm_func_start _ZN21SWirelessMatchPayload10initHeaderEi
+_ZN21SWirelessMatchPayload10initHeaderEi: ; 0x020CBE38
 	ldrb r2, [r0, #0x1b]
 	and r1, r1, #0xff
 	and r1, r1, #0xf
@@ -17871,7 +17871,7 @@ FUN_ov1_020cbe38: ; 0x020CBE38
 	orr r1, r2, r1
 	strb r1, [r0, #0x1b]
 	bx lr
-	arm_func_end FUN_ov1_020cbe38
+	arm_func_end _ZN21SWirelessMatchPayload10initHeaderEi
 
 	arm_func_start FUN_ov1_020cbe54
 FUN_ov1_020cbe54: ; 0x020CBE54
@@ -17908,8 +17908,8 @@ FUN_ov1_020cbe90: ; 0x020CBE90
 	bx lr
 	arm_func_end FUN_ov1_020cbe90
 
-	arm_func_start FUN_ov1_020cbeb0
-FUN_ov1_020cbeb0: ; 0x020CBEB0
+	arm_func_start _ZN21SWirelessMatchPayload13setMatchPhaseEh
+_ZN21SWirelessMatchPayload13setMatchPhaseEh: ; 0x020CBEB0
 	ldrh r2, [r0, #0x1e]
 	mov r1, r1, lsl #0x10
 	mov r1, r1, lsr #0x10
@@ -17918,7 +17918,7 @@ FUN_ov1_020cbeb0: ; 0x020CBEB0
 	orr r1, r2, r1, lsr #23
 	strh r1, [r0, #0x1e]
 	bx lr
-	arm_func_end FUN_ov1_020cbeb0
+	arm_func_end _ZN21SWirelessMatchPayload13setMatchPhaseEh
 
 	arm_func_start FUN_ov1_020cbed0
 FUN_ov1_020cbed0: ; 0x020CBED0
@@ -17956,13 +17956,13 @@ FUN_ov1_020cbf10: ; 0x020CBF10
 	bx lr
 	arm_func_end FUN_ov1_020cbf10
 
-	arm_func_start FUN_ov1_020cbf30
-FUN_ov1_020cbf30: ; 0x020CBF30
+	arm_func_start _ZN21SWirelessMatchPayload11getSyncTypeEv
+_ZN21SWirelessMatchPayload11getSyncTypeEv: ; 0x020CBF30
 	ldrb r0, [r0, #0x1b]
 	mov r0, r0, lsl #0x1c
 	mov r0, r0, lsr #0x1c
 	bx lr
-	arm_func_end FUN_ov1_020cbf30
+	arm_func_end _ZN21SWirelessMatchPayload11getSyncTypeEv
 
 	arm_func_start FUN_ov1_020cbf40
 FUN_ov1_020cbf40: ; 0x020CBF40
@@ -17988,13 +17988,13 @@ FUN_ov1_020cbf60: ; 0x020CBF60
 	bx lr
 	arm_func_end FUN_ov1_020cbf60
 
-	arm_func_start FUN_ov1_020cbf70
-FUN_ov1_020cbf70: ; 0x020CBF70
+	arm_func_start _ZN21SWirelessMatchPayload13getMatchPhaseEv
+_ZN21SWirelessMatchPayload13getMatchPhaseEv: ; 0x020CBF70
 	ldrh r0, [r0, #0x1e]
 	mov r0, r0, lsl #0x17
 	mov r0, r0, lsr #0x1c
 	bx lr
-	arm_func_end FUN_ov1_020cbf70
+	arm_func_end _ZN21SWirelessMatchPayload13getMatchPhaseEv
 
 	arm_func_start FUN_ov1_020cbf80
 FUN_ov1_020cbf80: ; 0x020CBF80
@@ -18906,13 +18906,13 @@ _020CCB44:
 	ldr r1, _020CCBFC ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r1]
-	bl FUN_0205ef30
+	bl _ZN16C3DGameMapObject6updateEm
 	ldr r0, _020CCC00 ; =gCameraCtrl
 	ldr r0, [r0]
 	bl FUN_ov16_020f7908
 	ldr r0, _020CCC04 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020CCBC4
 	ldr r0, _020CCC08 ; =0x0209A128
@@ -20562,7 +20562,7 @@ _020CE348:
 _020CE358:
 	ldr r0, _020CE4C8 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #0x44
 	ldmnefd sp!, {r3, r4, r5, r6, pc}
@@ -20669,7 +20669,7 @@ FUN_ov1_020ce4d0: ; 0x020CE4D0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _020CE930 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _020CE504
 	ldr r0, [r5, #8]
@@ -21259,7 +21259,7 @@ FUN_ov1_020cecd0: ; 0x020CECD0
 	ldr r4, _020CED58 ; 0x02099EF0
 	mov r5, r0
 	ldr r0, [r4]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _020CED5C ; =0x020A0640
@@ -21892,7 +21892,7 @@ FUN_ov1_020cf59c: ; 0x020CF59C
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _020CF638 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02143b6c
+	bl _ZN9CUtilGame20getActiveEventRecordEv
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
@@ -29515,7 +29515,7 @@ FUN_ov1_020d61f4: ; 0x020D61F4
 	stmfd sp!, {r3, lr}
 	ldr r0, _020D6238 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02143b6c
+	bl _ZN9CUtilGame20getActiveEventRecordEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	ldrsh r0, [r0, #4]
@@ -29567,7 +29567,7 @@ _020D6290:
 	ldmeqfd sp!, {r3, r4, pc}
 	ldr r0, _020D6318 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020D62D0
 	mov r0, r4
@@ -29742,7 +29742,7 @@ _020D64E0:
 	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	ldr r0, _020D6578 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020D6540
 	mov r0, r4
@@ -29950,7 +29950,7 @@ _020D67C4: ; jump table
 	b _020D6D64 ; case 20
 _020D6818:
 	ldr r0, [r8]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020D68B0
 	ldrb r0, [r7, #0x1a]
@@ -30012,7 +30012,7 @@ _020D68B0:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _020D6900:
 	ldr r0, [r8]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020D6940
 	ldrb r0, [r7, #0x1a]
@@ -30229,7 +30229,7 @@ _020D6C08:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _020D6C18:
 	ldr r0, [r8]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #0xc
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, pc}
@@ -30297,7 +30297,7 @@ _020D6D04:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _020D6D14:
 	ldr r0, [r8]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _020D6D34
 	ldr r0, [r8]
@@ -30329,7 +30329,7 @@ _020D6D64:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _020D6D84:
 	ldr r0, [r8]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _020D6DB0
 	mov r2, #0x1a
@@ -30449,7 +30449,7 @@ FUN_ov1_020d6ef8: ; 0x020D6EF8
 	beq _020D6F8C
 	ldr r0, _020D6F9C ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020D6F8C
 	mov r0, r5
@@ -30933,7 +30933,7 @@ FUN_ov1_020d759c: ; 0x020D759C
 	bl _Z7GetUniti
 	ldr r0, [r4]
 	ldrsb r8, [r6, #0x20]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #1
 	bne _020D75F4
 	ldrsb r1, [r6, #0x20]
@@ -30974,7 +30974,7 @@ _020D764C:
 	cmp r7, #0
 	beq _020D76F8
 	ldr r0, [r4]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020D7680
 	mov r0, r8
@@ -31187,7 +31187,7 @@ FUN_ov1_020d7930: ; 0x020D7930
 	bl FUN_ov132_02159df0
 	mov r4, r0
 	ldr r0, [r6]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020D7A08
 	ldrb r0, [r4, #4]
@@ -31269,7 +31269,7 @@ _020D7A58:
 _020D7A74:
 	ldr r6, _020D7B00 ; 0x02099EF0
 	ldr r0, [r6]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020D7AA0
 	ldr r2, _020D7B04 ; =0x020EAAF4
@@ -31293,7 +31293,7 @@ _020D7AA0:
 	bne _020D7AF4
 	ldr r0, _020D7B00 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020D7AF4
 	mov r0, r5
@@ -31325,7 +31325,7 @@ FUN_ov1_020d7b14: ; 0x020D7B14
 	bl FUN_0204b0ac
 	mov r6, r0
 	ldr r0, [r5]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _020D7B94
 	ldrb r0, [r6, #2]
@@ -31358,7 +31358,7 @@ _020D7B94:
 	beq _020D7C04
 	ldr r5, _020D7C1C ; 0x02099EF0
 	ldr r0, [r5]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldreqb r0, [r6, #2]
 	cmpeq r0, #1
@@ -31453,7 +31453,7 @@ FUN_ov1_020d7ce4: ; 0x020D7CE4
 	ldr r1, _020D7D88 ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	movne r0, #0
 	ldmnefd sp!, {r3, r4, r5, pc}
@@ -31504,7 +31504,7 @@ FUN_ov1_020d7d98: ; 0x020D7D98
 	ldr r1, _020D7E6C ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #8
 	movne r0, #0
@@ -31983,11 +31983,11 @@ FUN_ov1_020d840c: ; 0x020D840C
 	arm_func_start FUN_ov1_020d8430
 FUN_ov1_020d8430: ; 0x020D8430
 	ldr r0, _020D8440 ; =0x020AF81C
-	ldr r12, _020D8444 ; =FUN_0204451c
+	ldr r12, _020D8444 ; =_ZN11CPlayLoader8stepLoadEi
 	mov r1, #1
 	bx r12
 _020D8440: .word gPlayLoader
-_020D8444: .word FUN_0204451c
+_020D8444: .word _ZN11CPlayLoader8stepLoadEi
 	arm_func_end FUN_ov1_020d8430
 
 	arm_func_start FUN_ov1_020d8448
@@ -32055,7 +32055,7 @@ FUN_ov1_020d84a4: ; 0x020D84A4
 	mov r4, #1
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0204451c
+	bl _ZN11CPlayLoader8stepLoadEi
 	ldr r0, _020D85B0 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7acquireEv
@@ -32312,12 +32312,12 @@ FUN_ov1_020d8808: ; 0x020D8808
 	ldr r0, _020D8880 ; =g3DGameMapObject
 	mov r1, r5
 	ldr r0, [r0]
-	bl FUN_0205ef30
+	bl _ZN16C3DGameMapObject6updateEm
 _020D8848:
 	ldr r4, _020D8884 ; =0x020AF81C
 	mov r1, #1
 	mov r0, r4
-	bl FUN_0204451c
+	bl _ZN11CPlayLoader8stepLoadEi
 	mov r0, r4
 	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
@@ -35951,7 +35951,7 @@ _020DB9F8:
 	beq _020DBA70
 	mov r0, r8
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r2, [r0, #2]
 	ldrb r1, [r11, #2]
 	cmp r2, r1
@@ -35987,7 +35987,7 @@ _020DBA74:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020DBA84: .word gWirelessUtil
-_020DBA88: .word unk_0209A4E0
+_020DBA88: .word gWirelessSendPacket
 	arm_func_end FUN_ov1_020db9bc
 
 	arm_func_start FUN_ov1_020dba8c
@@ -36019,7 +36019,7 @@ _020DBAC4:
 	bne _020DBB28
 	mov r0, r7
 	mov r1, #0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldr r1, _020DBB40 ; =0x0209A4E0
 	ldrb r2, [r0, #2]
 	ldrb r1, [r1, #2]
@@ -36040,7 +36040,7 @@ _020DBB2C:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020DBB3C: .word gWirelessUtil
-_020DBB40: .word unk_0209A4E0
+_020DBB40: .word gWirelessSendPacket
 	arm_func_end FUN_ov1_020dba8c
 
 	arm_func_start FUN_ov1_020dbb44
@@ -39962,7 +39962,7 @@ _020DF198:
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldr r6, _020DF1D8 ; =g3DSpriteCtrl
 	ldr r0, [r6]
-	bl FUN_ov16_02116650
+	bl _ZN13C3DSpriteCtrl7releaseEv
 	ldr r0, [r6]
 	mov r1, #1
 	bl FUN_ov16_021176b0
@@ -39993,7 +39993,7 @@ FUN_ov1_020df1dc: ; 0x020DF1DC
 	bl _ZN9C3DDevice13setClearColorEthi
 	ldr r0, _020DF2BC ; =g3DSpriteCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0211661c
+	bl _ZN13C3DSpriteCtrl7acquireEv
 	ldr r0, _020DF2C0 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7acquireEv
@@ -40733,7 +40733,7 @@ _020DFC2C:
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _020DFC38: .word g3DGameMapObject
 _020DFC3C: .word ov1_020E93F8
-_020DFC40: .word unk_0209A720
+_020DFC40: .word gFieldEnvData
 	arm_func_end FUN_ov1_020dfb78
 
 	arm_func_start FUN_ov1_020dfc44
@@ -42132,7 +42132,7 @@ _020E1004:
 	bne _020E1020
 	ldr r0, _020E110C ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	moveq r8, #0
 _020E1020:
@@ -43548,7 +43548,7 @@ _020E2414:
 _020E247C: .word gLogicThink
 _020E2480: .word g3DPlaneCtrl
 _020E2484: .word g3DGameMapObject
-_020E2488: .word unk_0209A720
+_020E2488: .word gFieldEnvData
 _020E248C: .word gPlayEventCount
 _020E2490: .word gPlayFrameCount
 _020E2494: .word 0x0004CCCD
@@ -43566,7 +43566,7 @@ FUN_ov1_020e249c: ; 0x020E249C
 	ldr r1, _020E2508 ; 0x02099EF0
 	mov r6, r0
 	ldr r0, [r1]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldrne r1, [r6, #0x1fc]
 	ldrne r0, [r6, #0x200]
@@ -43674,7 +43674,7 @@ FUN_ov1_020e2600: ; 0x020E2600
 	bl FUN_ov132_02143e4c
 	mov r7, r0
 	ldr r0, [r6]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020E264C
 	ldr r0, _020E2760 ; =0x020AF81C
@@ -44691,7 +44691,7 @@ FUN_ov1_020e3468: ; 0x020E3468
 	mov r7, r0
 	ldr r0, [r2]
 	mov r4, r1
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _020E34B0
 	bl FUN_ov16_020f066c
@@ -45405,7 +45405,7 @@ FUN_ov1_020e3df4: ; 0x020E3DF4
 	bl FUN_ov132_02143114
 	mov r5, r0
 	ldr r0, [r4]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	movne r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
@@ -46731,7 +46731,7 @@ FUN_ov1_020e5030: ; 0x020E5030
 	mov r9, r0
 	mov r0, r6
 	mov r1, #6
-	bl FUN_02046cb4
+	bl _ZN13CWirelessUtil11setSyncModeEi
 	add r1, r4, r9, lsl #2
 	str r5, [r1, #4]
 	mov r0, #0xe
@@ -46963,7 +46963,7 @@ _020E537C:
 	cmp r5, #4
 	blt _020E5354
 	ldmfd sp!, {r3, r4, r5, pc}
-_020E5388: .word unk_0209A4E0
+_020E5388: .word gWirelessSendPacket
 _020E538C: .word unk_0209A538
 _020E5390: .word unk_0209A53C
 _020E5394: .word unk_0209A550
@@ -48110,7 +48110,7 @@ _020E6384:
 	beq _020E6464
 	mov r0, r5
 	mov r1, #0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r1, [r9, #0x3ac]
 	add r8, r0, #4
 	cmp r1, #0
@@ -48217,7 +48217,7 @@ FUN_ov1_020e64f0: ; 0x020E64F0
 	mov r9, r0
 	mov r0, r8
 	mov r1, r1
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	add r6, r0, #4
 	ldr r0, _020E6D9C ; =0x0209AEC0
 	bl _ZN13CWirelessUtil11getLocalAidEv

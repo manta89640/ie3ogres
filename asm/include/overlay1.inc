@@ -77,7 +77,7 @@
 .public ov82_02120160
 .public _ZTV19CMainPlayScreenInit
 .public _ZTV24CMainPlayScreenBeginGame
-.public ov77_0211A540
+.public _ZTV22CMainPlayScreenEvent3D
 .public ov79_0211AA48
 .public ov30_0211A740
 .public FUN_ov61_0211d4dc
@@ -86,11 +86,11 @@
 .public FUN_02046b54
 .public FUN_02046a20
 .public FUN_ov16_020f054c
-.public unk_0209A4E0
+.public gWirelessSendPacket
 .public gWirelessUtil
 .public FUN_02046744
 .public _ZN13CWirelessUtil11getLocalAidEv
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public FUN_02046950
 .public FUN_020466e4
 .public _ZN7CFileIO6isBusyEv
@@ -212,7 +212,7 @@
 .public FUN_ov132_0215a3ec
 .public FUN_ov132_02159afc
 .public _ZN14CScreenManager12fadeSubBlackEv
-.public FUN_ov132_021434f8
+.public _ZN9CUtilGame14isEventPlayingEv
 .public FUN_ov132_0214a758
 .public FUN_ov126_02131c04
 .public _ZN9CUtilGame16resetMatchEventsEv
@@ -282,8 +282,8 @@
 .public _Z18GetOpponentTeamIdxv
 .public FUN_ov132_02144d30
 .public FUN_ov132_02144f90
-.public FUN_01ff96c0
-.public FUN_01ff95b0
+.public _ZN9CUtilGame14setEventUiModeEi
+.public _ZN9CUtilGame18setEventCameraModeEi
 .public _s32_div_f
 .public unk_0209C120
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
@@ -302,12 +302,12 @@
 .public FUN_ov132_0213c17c
 .public FUN_ov132_021435c0
 .public FUN_ov132_02147e24
-.public FUN_0204451c
+.public _ZN11CPlayLoader8stepLoadEi
 .public _ZN11CPlayLoader9isLoadingEv
 .public FUN_ov132_02143ce0
 .public FUN_ov126_021378fc
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
-.public FUN_0205bf14
+.public _ZN13C3DGameEffect6updateEm
 .public FUN_01ff9700
 .public g3DGameEffect
 .public gDeltaTime
@@ -350,7 +350,7 @@
 .public FUN_020724dc
 .public FUN_0206cbf8
 .public FUN_ov126_0212fd10
-.public FUN_ov132_02143b6c
+.public _ZN9CUtilGame20getActiveEventRecordEv
 .public _ZN9CUtilGame24getAntiShootRecordBeforeEi
 .public FUN_ov132_02145374
 .public FUN_ov132_02145394
@@ -381,7 +381,7 @@
 .public FUN_ov132_0214731c
 .public FUN_ov132_02159d70
 .public FUN_ov16_020efa9c
-.public FUN_ov132_02143a28
+.public _ZN9CUtilGame19getEventRecordCountEh
 .public FUN_ov132_02143b2c
 .public FUN_ov126_021378c4
 .public FUN_ov126_02138638
@@ -400,7 +400,7 @@
 .public FUN_ov132_02144488
 .public _Z10IsUserTeami
 .public FUN_ov132_02144764
-.public FUN_02046cb4
+.public _ZN13CWirelessUtil11setSyncModeEi
 .public FUN_ov126_02136ec0
 .public gScreenFades
 .public FUN_ov126_0212cbdc
@@ -409,7 +409,7 @@
 .public FUN_0206d5f0
 .public FUN_ov132_02149260
 .public FUN_ov132_02149268
-.public FUN_0205ef30
+.public _ZN16C3DGameMapObject6updateEm
 .public FUN_ov16_020f7908
 .public FUN_ov16_020f792c
 .public gCameraCtrl
@@ -671,11 +671,11 @@
 .public FUN_02057c60
 .public FUN_020568a4
 .public FUN_0205f5ec
-.public FUN_ov16_02116650
+.public _ZN13C3DSpriteCtrl7releaseEv
 .public FUN_ov16_021176b0
 .public g2DGChar
 .public g3DSpriteCtrl
-.public FUN_ov16_0211661c
+.public _ZN13C3DSpriteCtrl7acquireEv
 .public _ZN8C2DGChar5resetEv
 .public FUN_020568c4
 .public FUN_02057be4
@@ -694,7 +694,7 @@
 .public FUN_0205e71c
 .public FUN_0205f26c
 .public FUN_0205fe34
-.public unk_0209A720
+.public gFieldEnvData
 .public FUN_0205f990
 .public FUN_0205f56c
 .public FUN_02057c2c

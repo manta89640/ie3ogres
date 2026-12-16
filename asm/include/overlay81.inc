@@ -1,10 +1,10 @@
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public MI_CpuFill8
-.public FUN_02046cb4
+.public _ZN13CWirelessUtil11setSyncModeEi
 .public gWirelessUtil
-.public unk_0209A4E0
+.public gWirelessSendPacket
 .public FUN_ov1_020e62c0
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public FUN_02046744
 .public _Z7GetUniti
 .public _Z19GetTeamByWirelessIdi
@@ -118,7 +118,7 @@
 .public FUN_ov1_020e3de4
 .public FUN_ov1_020e3e8c
 .public FUN_ov1_020e03b0
-.public FUN_0205ef30
+.public _ZN16C3DGameMapObject6updateEm
 .public FUN_ov16_020f7908
 .public FUN_ov1_020dc344
 .public FUN_ov1_020dd83c

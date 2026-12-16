@@ -4205,7 +4205,7 @@ _0211D980:
 	bl _ZN12C3DPlaneCtrl7acquireEv
 	ldr r6, _0211DA24 ; =g3DGameChar
 	ldr r0, [r6]
-	bl FUN_0205b2b8
+	bl _ZN11C3DGameChar9openFilesEv
 	ldr r0, [r6]
 	mov r1, r5
 	bl FUN_0205a5e8
@@ -4265,7 +4265,7 @@ _0211DA48: ; jump table
 _0211DA68:
 	ldr r0, _0211DC3C ; =g3DGameChar
 	ldr r0, [r0]
-	bl FUN_0205b340
+	bl _ZN11C3DGameChar9isLoadingEv
 	cmp r0, #1
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r4
@@ -4385,7 +4385,7 @@ _0211DC04:
 	ldr r4, _0211DC48 ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r4]
-	bl FUN_0205a60c
+	bl _ZN11C3DGameChar6updateEm
 	ldr r0, _0211DC40 ; =gSprAnimCtrl
 	ldr r1, [r4]
 	ldr r0, [r0]
@@ -4435,7 +4435,7 @@ _0211DCB4:
 	ldr r5, _0211DD44 ; =g3DGameChar
 	str r6, [r4, #0x160]
 	ldr r0, [r5]
-	bl FUN_0205b398
+	bl _ZN11C3DGameChar10closeFilesEv
 	ldr r0, [r5]
 	bl FUN_0205a5f4
 	ldr r0, _0211DD48 ; =gLogicThink
@@ -4529,7 +4529,7 @@ FUN_ov67_0211ddcc: ; 0x0211DDCC
 	stmfd sp!, {r3, lr}
 	ldr r0, _0211DDF4 ; =0x0209AEC0
 	mov r1, #3
-	bl FUN_02046cb4
+	bl _ZN13CWirelessUtil11setSyncModeEi
 	ldr r0, _0211DDF8 ; =0x0209A4E0
 	mov r1, #0x48
 	strb r1, [r0, #2]
@@ -4537,7 +4537,7 @@ FUN_ov67_0211ddcc: ; 0x0211DDCC
 	strb r1, [r0, #3]
 	ldmfd sp!, {r3, pc}
 _0211DDF4: .word gWirelessUtil
-_0211DDF8: .word unk_0209A4E0
+_0211DDF8: .word gWirelessSendPacket
 	arm_func_end FUN_ov67_0211ddcc
 
 	arm_func_start FUN_ov67_0211ddfc
@@ -4564,7 +4564,7 @@ FUN_ov67_0211ddfc: ; 0x0211DDFC
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211DE4C: .word unk_0209A4E4
 _0211DE50: .word gLogicThink
-_0211DE54: .word unk_0209A4E0
+_0211DE54: .word gWirelessSendPacket
 	arm_func_end FUN_ov67_0211ddfc
 
 	arm_func_start FUN_ov67_0211de58
@@ -4604,13 +4604,13 @@ _0211DEAC:
 	beq _0211DF44
 	mov r0, r8
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #2]
 	cmp r0, #0x48
 	bne _0211DF44
 	mov r0, r8
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrh r2, [r0, #4]
 	ldr r0, _0211DFEC ; =0x0209A490
 	mov r1, r9, lsl #1
@@ -4619,7 +4619,7 @@ _0211DEAC:
 	bne _0211DF44
 	mov r0, r8
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #3]
 	cmp r0, #6
 	bne _0211DF44
@@ -8915,7 +8915,7 @@ _021219CC:
 	bl _ZN12C3DPlaneCtrl7acquireEv
 	ldr r7, _02121BE0 ; =g3DGameChar
 	ldr r0, [r7]
-	bl FUN_0205b2b8
+	bl _ZN11C3DGameChar9openFilesEv
 	ldr r0, [r7]
 	mov r1, r5
 	bl FUN_0205a5e8
@@ -9023,7 +9023,7 @@ _02121C54: ; jump table
 _02121C7C:
 	ldr r0, _02121E78 ; =g3DGameChar
 	ldr r0, [r0]
-	bl FUN_0205b340
+	bl _ZN11C3DGameChar9isLoadingEv
 	cmp r0, #1
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r4
@@ -9148,7 +9148,7 @@ _02121E28:
 	ldr r4, _02121E84 ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r4]
-	bl FUN_0205a60c
+	bl _ZN11C3DGameChar6updateEm
 	ldr r0, _02121E7C ; =gSprAnimCtrl
 	ldr r1, [r4]
 	ldr r0, [r0]
@@ -9221,7 +9221,7 @@ _02121F10:
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldr r4, _02121F98 ; =g3DGameChar
 	ldr r0, [r4]
-	bl FUN_0205b398
+	bl _ZN11C3DGameChar10closeFilesEv
 	ldr r0, [r4]
 	bl FUN_0205a5f4
 	ldrb r0, [r6, #0xea]

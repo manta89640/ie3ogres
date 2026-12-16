@@ -131,7 +131,7 @@ _02124E98:
 	ldr r0, _0212504C ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r0]
-	bl FUN_ov132_02143c94
+	bl _ZN9CUtilGame15markEventSyncedEi
 	b _02125030
 _02124ECC:
 	ldr r0, _02125050 ; =gLogicThink
@@ -1075,7 +1075,7 @@ _02125C18:
 	ldr r0, _02125CB8 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl FUN_ov132_02143c94
+	bl _ZN9CUtilGame15markEventSyncedEi
 _02125C44:
 	ldr r1, [r7]
 	ldr r0, _02125CC0 ; =0x020A8440

@@ -95,7 +95,7 @@ FUN_ov33_0211a00c: ; 0x0211A00C
 	mov r4, r0
 	mov r0, r7
 	mov r1, r7
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r5, r0
 	ldr r0, _0211A0A0 ; =0x0209AEC0
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -146,7 +146,7 @@ FUN_ov33_0211a0a4: ; 0x0211A0A4
 	mov r0, #1
 	strb r1, [r4, #0x57]
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211A0D8: .word unk_0209A4E0
+_0211A0D8: .word gWirelessSendPacket
 	arm_func_end FUN_ov33_0211a0a4
 
 	arm_func_start FUN_ov33_0211a0dc

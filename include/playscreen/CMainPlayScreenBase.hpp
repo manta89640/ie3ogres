@@ -14,7 +14,10 @@ struct SPlayHudPos {
 class CPlayLoader
 {
 public:
+    void stepLoad(int mode);
+    BOOL isFadeActive(void);
     BOOL isLoading(void);
+    int getEventId(void);
     BOOL startLoad(int mode, int arg2, int arg3, CScreenManager *screenManager);
     void setNextScenes(SceneType mainScene, SceneType subScene);
 };

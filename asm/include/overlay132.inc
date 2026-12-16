@@ -103,7 +103,7 @@
 .public FUN_0206d6c4
 .public FUN_01ffb93c
 .public FUN_02040c34
-.public unk_0209A720
+.public gFieldEnvData
 .public FUN_ov126_0212d63c
 .public _ZN4Unit8isActiveEv
 .public FUN_02040170

@@ -31,7 +31,7 @@
 .public FX_Div
 .public _s32_div_f
 .public unk_0208F6F0
-.public unk_0209A720
+.public gFieldEnvData
 .public FUN_0206d660
 .public FUN_0206d6b0
 .public unk_0209A0D4

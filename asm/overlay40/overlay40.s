@@ -43,7 +43,7 @@ FUN_ov40_02119f64: ; 0x02119F64
 	stmfd sp!, {r3, lr}
 	ldr r0, _02119F8C ; =0x0209AEC0
 	mov r1, #5
-	bl FUN_02046cb4
+	bl _ZN13CWirelessUtil11setSyncModeEi
 	ldr r0, _02119F90 ; =0x0209A4E0
 	mov r1, #0x77
 	strb r1, [r0, #2]
@@ -51,7 +51,7 @@ FUN_ov40_02119f64: ; 0x02119F64
 	strb r1, [r0, #3]
 	ldmfd sp!, {r3, pc}
 _02119F8C: .word gWirelessUtil
-_02119F90: .word unk_0209A4E0
+_02119F90: .word gWirelessSendPacket
 	arm_func_end FUN_ov40_02119f64
 
 	arm_func_start FUN_ov40_02119f94
@@ -80,7 +80,7 @@ FUN_ov40_02119fc0: ; 0x02119FC0
 	ldmnefd sp!, {r3, r4, r5, pc}
 	mov r0, r4
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r1, [r0, #7]
 	ldr r2, [r5, #0x28]
 	str r1, [r5, #0x34]
@@ -113,7 +113,7 @@ FUN_ov40_0211a044: ; 0x0211A044
 	mov r4, r0
 	mov r0, r6
 	mov r1, r6
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldr r1, _0211A14C ; =0x0209AEC0
 	ldr r2, [r4, #4]
 	ldrb r7, [r0, #3]
@@ -205,7 +205,7 @@ _0211A174:
 	mov r0, #1
 	strb r2, [r1, #3]
 	ldmfd sp!, {r4, pc}
-_0211A190: .word unk_0209A4E0
+_0211A190: .word gWirelessSendPacket
 	arm_func_end FUN_ov40_0211a150
 
 	arm_func_start FUN_ov40_0211a194

@@ -9486,7 +9486,7 @@ FUN_ov131_02142fe8: ; 0x02142FE8
 	mov r1, r8
 	mov r4, r8
 	mov r5, #1
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r6, r0
 	ldr r0, _021433C4 ; =0x0209AEC0
 	mov r1, r6
@@ -9899,7 +9899,7 @@ FUN_ov131_021435d0: ; 0x021435D0
 	mov r1, r8
 	mov r4, r8
 	mov r5, #1
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r6, r0
 	ldr r0, _021439A4 ; =0x0209AEC0
 	mov r1, r6

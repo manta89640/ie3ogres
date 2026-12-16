@@ -724,8 +724,8 @@ FUN_02052dc8: ; 0x02052DC8
 	bx lr
 	arm_func_end FUN_02052dc8
 
-	arm_func_start FUN_02052de4
-FUN_02052de4: ; 0x02052DE4
+	arm_func_start _ZN14C3DMagicCamera5applyEv
+_ZN14C3DMagicCamera5applyEv: ; 0x02052DE4
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x24
 	mov r10, r0
@@ -796,7 +796,7 @@ _02052E6C:
 	stmib sp, {r4, r11}
 	mov r0, r9
 	ldmia r5, {r1, r2, r3}
-	bl FUN_ov16_020f79ec
+	bl _ZN11CCameraCtrl9setTargetE7VecFx32iil
 	ldrsh r1, [r10, #0x1a]
 	sub r0, r7, #2
 	cmp r1, r0
@@ -838,10 +838,10 @@ _02052F58:
 	add sp, sp, #0x24
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02052F98: .word gCameraCtrl
-	arm_func_end FUN_02052de4
+	arm_func_end _ZN14C3DMagicCamera5applyEv
 
-	arm_func_start FUN_02052f9c
-FUN_02052f9c: ; 0x02052F9C
+	arm_func_start _ZN14C3DMagicCamera6updateEm
+_ZN14C3DMagicCamera6updateEm: ; 0x02052F9C
 	stmfd sp!, {r4, lr}
 	ldr r2, _02053028 ; =g3DDevice
 	mov r4, r0
@@ -878,7 +878,7 @@ FUN_02052f9c: ; 0x02052F9C
 	bl FUN_ov16_020faf5c
 	ldmfd sp!, {r4, pc}
 _02053028: .word g3DDevice
-	arm_func_end FUN_02052f9c
+	arm_func_end _ZN14C3DMagicCamera6updateEm
 
 	arm_func_start FUN_0205302c
 FUN_0205302c: ; 0x0205302C

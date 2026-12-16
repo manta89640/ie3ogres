@@ -67,6 +67,8 @@ public:
     void clearFlags(int handle, u32 flags);
     u16 getFlags(int handle);
 
+    void update(u32 delta);
+
     inline SEffectInstance *getEffectAt(SEffectInstance *arr, int idx)
     {
         if ((idx < 0) || (idx >= this->modelCount) || (!arr)) {

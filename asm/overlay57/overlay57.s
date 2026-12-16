@@ -8826,7 +8826,7 @@ _02121A14:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02121A44: .word gSceneParams
 _02121A48: .word gWirelessUtil
-_02121A4C: .word unk_0209A4E0
+_02121A4C: .word gWirelessSendPacket
 	arm_func_end FUN_ov57_0212195c
 
 	arm_func_start FUN_ov57_02121a50
@@ -8863,7 +8863,7 @@ _02121ABC:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
 _02121AC4: .word gWirelessUtil
-_02121AC8: .word unk_0209A4E0
+_02121AC8: .word gWirelessSendPacket
 	arm_func_end FUN_ov57_02121a50
 
 	arm_func_start FUN_ov57_02121acc
@@ -8904,7 +8904,7 @@ _02121B20:
 	beq _02121C50
 	mov r0, r8
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r5, r0
 	ldr r0, _02121D88 ; =0x0209A4E0
 	ldrb r1, [r5, #2]
@@ -8981,11 +8981,11 @@ _02121C5C:
 	mov r4, #0
 	mov r0, r4
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r5, [r0, #3]
 	mov r0, r4
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldr r1, [r10, #0x20]
 	ldrb r2, [r0, #2]
 	cmp r1, #7
@@ -9062,7 +9062,7 @@ _02121D78:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02121D80: .word gWirelessUtil
 _02121D84: .word unk_020A0670
-_02121D88: .word unk_0209A4E0
+_02121D88: .word gWirelessSendPacket
 _02121D8C: .word gLogicThink
 _02121D90: .word gBgMenuManager
 	arm_func_end FUN_ov57_02121acc

@@ -112,7 +112,7 @@
 .public FUN_02046dd0
 .public unk_02099E93
 .public FUN_02046ed4
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public FUN_02046880
 .public FUN_02046a20
 .public FUN_02046fac

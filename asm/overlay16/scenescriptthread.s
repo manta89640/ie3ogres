@@ -233,7 +233,7 @@
 .public FUN_ov132_02143114
 .public FUN_0203551c
 .public gBall
-.public unk_0209A720
+.public gFieldEnvData
 .public FUN_020355f8
 .public FUN_ov16_020efd54
 .public FUN_02035758
@@ -250,7 +250,7 @@
 .public unk_0209A87C
 .public unk_0209A880
 .public gGameData
-.public FUN_ov132_021434f8
+.public _ZN9CUtilGame14isEventPlayingEv
 .public FUN_ov126_02139e4c
 .public FUN_02039598
 .public FUN_02039764
@@ -383,7 +383,7 @@
 .public FUN_ov132_021430b4
 .public FUN_ov131_02141b2c
 .public FUN_02044754
-.public FUN_ov132_02143b6c
+.public _ZN9CUtilGame20getActiveEventRecordEv
 .public FUN_02072b3c
 .public FUN_0205b438
 .public g3DGameChar
@@ -11725,7 +11725,7 @@ _02107C94:
 	add sp, sp, #0x98
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02107CB8: .word gBall
-_02107CBC: .word unk_0209A720
+_02107CBC: .word gFieldEnvData
 _02107CC0: .word gUtilGame
 	arm_func_end FUN_ov16_02107b54
 
@@ -12097,7 +12097,7 @@ _021081E8: .word gUtilGame
 _021081EC: .word unk_0209A87C
 _021081F0: .word unk_0209A880
 _021081F4: .word gGameData
-_021081F8: .word unk_0209A720
+_021081F8: .word gFieldEnvData
 	arm_func_end FUN_ov16_02107e98
 
 	arm_func_start FUN_ov16_021081fc
@@ -12128,7 +12128,7 @@ _0210823C:
 	ldr r0, [r1]
 	cmp r0, #0
 	beq _0210826C
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _02108280
 _0210826C:
@@ -17494,7 +17494,7 @@ FUN_ov16_0210cb6c: ; 0x0210CB6C
 	strb r2, [r6, #0xa]
 	str r0, [r6, #4]
 	ldr r0, [r1]
-	bl FUN_ov132_02143b6c
+	bl _ZN9CUtilGame20getActiveEventRecordEv
 	movs r6, r0
 	beq _0210CC30
 	bl _Z14GetUserTeamIdxv

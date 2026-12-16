@@ -443,7 +443,7 @@ FUN_ov126_0212af7c: ; 0x0212AF7C
 	add r0, r1, r0
 	mov r0, r0, asr #1
 	bx lr
-_0212AF94: .word unk_0209A720
+_0212AF94: .word gFieldEnvData
 	arm_func_end FUN_ov126_0212af7c
 
 	arm_func_start FUN_ov126_0212af98
@@ -454,7 +454,7 @@ FUN_ov126_0212af98: ; 0x0212AF98
 	add r0, r1, r0
 	mov r0, r0, asr #1
 	bx lr
-_0212AFB0: .word unk_0209A720
+_0212AFB0: .word gFieldEnvData
 	arm_func_end FUN_ov126_0212af98
 
 	arm_func_start FUN_ov126_0212afb4
@@ -1873,7 +1873,7 @@ FUN_ov126_0212c3bc: ; 0x0212C3BC
 	mov r7, r3
 	ldr r6, [sp, #0xc8]
 	ldr r11, _0212CA04 ; =0x0209A2C0
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _0212C3F4
 	mov r0, r10
@@ -2295,7 +2295,7 @@ _0212C9B0:
 _0212CA04: .word gBall
 _0212CA08: .word FX_SinCosTable_
 _0212CA0C: .word unk_0209A80C
-_0212CA10: .word unk_0209A720
+_0212CA10: .word gFieldEnvData
 _0212CA14: .word g3DFieldSprite
 _0212CA18: .word gLogicThink
 	arm_func_end FUN_ov126_0212c3bc
@@ -2309,7 +2309,7 @@ FUN_ov126_0212ca1c: ; 0x0212CA1C
 	mov r7, r1
 	mov r5, r2
 	mov r4, r3
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #0x20
 	movne r0, #0
@@ -2553,7 +2553,7 @@ FUN_ov126_0212cda0: ; 0x0212CDA0
 	mov r9, r2
 	mov r8, r3
 	mov r4, #0
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #0x24
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -4418,7 +4418,7 @@ FUN_ov126_0212e7f0: ; 0x0212E7F0
 	sub sp, sp, #4
 	mov r7, r0
 	mov r6, r1
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -5255,7 +5255,7 @@ _0212F3D0:
 _0212F3DC:
 	bl _ffix
 	ldmfd sp!, {r3, pc}
-_0212F3E4: .word unk_0209A720
+_0212F3E4: .word gFieldEnvData
 	arm_func_end FUN_ov126_0212f398
 
 	arm_func_start FUN_ov126_0212f3e8
@@ -6920,7 +6920,7 @@ FUN_ov126_02130a30: ; 0x02130A30
 	ldmeqfd sp!, {r3, r4, r5, pc}
 _02130A60:
 	mov r0, r5
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _02130A7C
 	mov r0, r5
@@ -6942,7 +6942,7 @@ FUN_ov126_02130a98: ; 0x02130A98
 	mov r4, r0
 	mov r7, r1
 	mov r5, r2
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	cmp r7, #0
@@ -7866,7 +7866,7 @@ _021317B8:
 	blt _0213177C
 	mov r0, r10
 	mov r7, #1
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _021317F8
 	ldr r0, _02131A00 ; =0x020A0640
@@ -8033,7 +8033,7 @@ FUN_ov126_02131a14: ; 0x02131A14
 	mov r8, #0
 	mov r10, r1
 	mov r9, r8
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldrsb r0, [r10, #4]
@@ -8221,7 +8221,7 @@ _02131CC8:
 	strb r2, [r5, #0x12]
 	bl FUN_ov132_021447d0
 	mov r0, r8
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	add sp, sp, #0x2c
 	streqb r4, [r8, #0x329]
@@ -8549,7 +8549,7 @@ _02132180:
 	strb r2, [r5, #0x12]
 	bl FUN_ov132_021447d0
 	mov r0, r8
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	streqb r4, [r8, #0x329]
 	add sp, sp, #0x2c
@@ -8766,7 +8766,7 @@ _ZN9CUtilGame23getCurrentEncountRecordEv: ; 0x0213246C
 	ldmeqfd sp!, {r3, r4, r5, pc}
 _021324A0:
 	mov r0, r5
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _021324BC
 	mov r0, r5
@@ -9320,7 +9320,7 @@ _02132C20: .word unk_0209A7FC
 _02132C24: .word gUtilGame
 _02132C28: .word unk_0209A87C
 _02132C2C: .word unk_0209A880
-_02132C30: .word unk_0209A720
+_02132C30: .word gFieldEnvData
 	arm_func_end FUN_ov126_02132824
 
 	arm_func_start FUN_ov126_02132c34
@@ -9453,7 +9453,7 @@ _02132E0C:
 	blt _02132D14
 	add sp, sp, #0x74
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02132E1C: .word unk_0209A720
+_02132E1C: .word gFieldEnvData
 _02132E20: .word ov126_0213A7B8
 _02132E24: .word ov126_0213A7E0
 _02132E28: .word gGameData
@@ -9552,7 +9552,7 @@ _02132F58:
 	bl _ZN12CDistanceMap12FUN_02043c5cEv
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, pc}
-_02132F6C: .word unk_0209A720
+_02132F6C: .word gFieldEnvData
 _02132F70: .word gLogicThink
 	arm_func_end FUN_ov126_02132ef0
 
@@ -9890,7 +9890,7 @@ _02133400:
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _02133418: .word gBall
-_0213341C: .word unk_0209A720
+_0213341C: .word gFieldEnvData
 _02133420: .word gLogicThink
 	arm_func_end FUN_ov126_02133344
 
@@ -10026,7 +10026,7 @@ _021335B0:
 	str r1, [r11, #4]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _021335D4: .word gBall
-_021335D8: .word unk_0209A720
+_021335D8: .word gFieldEnvData
 	arm_func_end FUN_ov126_02133424
 
 	arm_func_start FUN_ov126_021335dc
@@ -10771,7 +10771,7 @@ _02134078:
 	mov r0, #1
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02134084: .word unk_0209A720
+_02134084: .word gFieldEnvData
 	arm_func_end FUN_ov126_02133cbc
 
 	arm_func_start FUN_ov126_02134088
@@ -11566,7 +11566,7 @@ _02134BB8:
 	add sp, sp, #0x90
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02134BC8: .word FX_SinCosTable_
-_02134BCC: .word unk_0209A720
+_02134BCC: .word gFieldEnvData
 _02134BD0: .word 0x00010010
 	arm_func_end FUN_ov126_02134878
 
@@ -12597,7 +12597,7 @@ _02135A0C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02135A18: .word gLogicThink
 _02135A1C: .word unk_0209A87C
-_02135A20: .word unk_0209A720
+_02135A20: .word gFieldEnvData
 	arm_func_end FUN_ov126_02135884
 
 	arm_func_start FUN_ov126_02135a24
@@ -12608,7 +12608,7 @@ FUN_ov126_02135a24: ; 0x02135A24
 	add r0, r1, r0
 	mov r0, r0, asr #1
 	bx lr
-_02135A3C: .word unk_0209A720
+_02135A3C: .word gFieldEnvData
 	arm_func_end FUN_ov126_02135a24
 
 	arm_func_start FUN_ov126_02135a40
@@ -12619,7 +12619,7 @@ FUN_ov126_02135a40: ; 0x02135A40
 	add r0, r1, r0
 	mov r0, r0, asr #1
 	bx lr
-_02135A58: .word unk_0209A720
+_02135A58: .word gFieldEnvData
 	arm_func_end FUN_ov126_02135a40
 
 	arm_func_start FUN_ov126_02135a5c
@@ -12738,7 +12738,7 @@ _02135BE4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02135BF0: .word gLogicThink
 _02135BF4: .word unk_0209A880
-_02135BF8: .word unk_0209A720
+_02135BF8: .word gFieldEnvData
 	arm_func_end FUN_ov126_02135a5c
 
 	arm_func_start FUN_ov126_02135bfc
@@ -13461,7 +13461,7 @@ FUN_ov126_02136598: ; 0x02136598
 	mov r4, r3
 	mov r8, #0
 	mov r7, #1
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _02136608
 	mov r0, r9
@@ -13582,7 +13582,7 @@ FUN_ov126_02136754: ; 0x02136754
 	mov r9, r1
 	mov r11, r2
 	mov r8, r3
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #0x1c
 	movne r0, #0
@@ -13748,7 +13748,7 @@ _021369B4:
 	strneb r5, [r4, #0x11]
 _021369E4:
 	mov r0, r10
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _02136A04
 	mov r1, #1
@@ -14354,7 +14354,7 @@ FUN_ov126_021371c0: ; 0x021371C0
 	str r0, [sp, #8]
 	mov r0, r10
 	mov r7, #0
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #0x14
 	movne r0, r7
@@ -14490,7 +14490,7 @@ _021373F0:
 	streqb r0, [r4, #0xf]
 	mov r0, r10
 	strb r7, [r10, #0x36d]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _02137440
 	mov r0, r10
@@ -14629,7 +14629,7 @@ _ZN9CUtilGame21getCurrentShootRecordEv: ; 0x021375D4
 	ldmeqfd sp!, {r3, r4, r5, pc}
 _02137608:
 	mov r0, r5
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _02137624
 	mov r0, r5
@@ -14658,7 +14658,7 @@ _ZN9CUtilGame14resetMatchSlotEv: ; 0x02137644
 	ldrb r1, [r1, #0x64]
 	cmp r1, #0
 	bne _021376E0
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _021376E0
 	ldr r5, [r6, #0x208]
@@ -14743,13 +14743,13 @@ _ZN9CUtilGame25getCurrentAntiShootRecordEv: ; 0x0213777C
 	ldrb r1, [r1, #0x64]
 	cmp r1, #0
 	bne _021377BC
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldrne r0, [r5, #0x208]
 	ldmnefd sp!, {r3, r4, r5, pc}
 _021377BC:
 	mov r0, r5
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _021377D8
 	mov r0, r5
@@ -14781,13 +14781,13 @@ _ZN9CUtilGame24getAntiShootRecordBeforeEi: ; 0x021377F8
 	ldrb r1, [r1, #0x64]
 	cmp r1, #0
 	bne _0213783C
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldrne r0, [r4, #0x208]
 	ldmnefd sp!, {r4, r5, r6, pc}
 _0213783C:
 	mov r0, r4
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _02137858
 	mov r0, r4
@@ -14812,7 +14812,7 @@ FUN_ov126_02137884: ; 0x02137884
 	stmfd sp!, {r4, lr}
 	ldr r4, _021378B4 ; 0x02099EF0
 	ldr r0, [r4]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldr r0, [r4]
 	beq _021378A8
@@ -15007,7 +15007,7 @@ FUN_ov126_02137ab4: ; 0x02137AB4
 	bl FUN_0204a2c4
 	mov r11, r0
 	mov r0, r5
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldrneb r0, [r8, #0x29]
 	movne r0, r0, lsl #0x18
@@ -15621,7 +15621,7 @@ _02138408:
 	strh r1, [r0, #0xa]
 _02138418:
 	mov r0, r5
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _0213845C
 	mov r1, #1
@@ -15752,7 +15752,7 @@ FUN_ov126_021385cc: ; 0x021385CC
 	bl _Z7GetUniti
 	mov r4, r0
 	mov r0, r7
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	movne r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
@@ -17660,7 +17660,7 @@ FUN_ov126_02139e4c: ; 0x02139E4C
 	sub r8, r4, #1
 	mov r0, r10
 	mov r9, r8
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #0x1c
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}

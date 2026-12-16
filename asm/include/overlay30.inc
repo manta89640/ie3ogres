@@ -9,9 +9,9 @@
 .public gUtilGame
 .public gAudioPlayer
 .public FUN_ov1_020e3d74
-.public FUN_01ff95b0
+.public _ZN9CUtilGame18setEventCameraModeEi
 .public FUN_ov1_020e03b0
-.public FUN_0205ef30
+.public _ZN16C3DGameMapObject6updateEm
 .public FUN_ov132_021435c0
 .public g3DGameMapObject
 .public gDeltaTime

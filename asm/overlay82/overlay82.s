@@ -66,10 +66,10 @@ _02119FA8:
 	ldr r0, _02119FE4 ; =0x0209AEC0
 	mov r1, #6
 	strb r4, [r2, #3]
-	bl FUN_02046cb4
+	bl _ZN13CWirelessUtil11setSyncModeEi
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02119FE4: .word gWirelessUtil
-_02119FE8: .word unk_0209A4E0
+_02119FE8: .word gWirelessSendPacket
 	arm_func_end FUN_ov82_02119f00
 
 	arm_func_start FUN_ov82_02119fec
@@ -143,11 +143,11 @@ FUN_ov82_0211a098: ; 0x0211A098
 	str r0, [sp]
 	mov r0, r7
 	mov r1, r7
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r6, [r0, #3]
 	mov r0, r7
 	mov r1, r7
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r2, [r0, #2]
 	ldr r0, [r4, #8]
 	ldrb r1, [r8, #0x64]
@@ -250,7 +250,7 @@ _0211A238:
 	bl FUN_ov16_020f0920
 	mov r1, r7
 	mov r7, r0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #3]
 	cmp r0, #0xe
 	cmpne r0, #0x10
@@ -309,7 +309,7 @@ _0211A30C:
 	beq _0211A3AC
 	mov r0, r7
 	mov r1, r5
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #2]
 	ldr r1, [r4, #0x78]
 	cmp r1, r0
@@ -320,7 +320,7 @@ _0211A30C:
 	bne _0211A364
 	mov r0, r7
 	mov r1, r5
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #3]
 	cmp r0, #0x10
 	beq _0211A38C
@@ -331,7 +331,7 @@ _0211A364:
 	beq _0211A3AC
 	mov r0, r7
 	mov r1, r5
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #3]
 	cmp r0, #0xe
 	bne _0211A3AC
@@ -362,14 +362,14 @@ _0211A3C0:
 	beq _0211A55C
 	mov r0, r9
 	mov r1, #0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #2]
 	ldr r1, [r4, #0x78]
 	cmp r1, r0
 	bne _0211A55C
 	mov r0, r9
 	mov r1, #0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r5, r0
 	ldrb r6, [r5, #3]
 	cmp r6, #0x13
@@ -685,7 +685,7 @@ _0211A834:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211A848: .word gWirelessUtil
-_0211A84C: .word unk_0209A4E0
+_0211A84C: .word gWirelessSendPacket
 _0211A850: .word unk_0209A508
 _0211A854: .word gUtilGame
 _0211A858: .word gLogicThink
@@ -2335,7 +2335,7 @@ _0211BF48:
 	bl FUN_ov132_02148d74
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211BFB8: .word gUtilGame
-_0211BFBC: .word unk_0209A720
+_0211BFBC: .word gFieldEnvData
 	arm_func_end FUN_ov82_0211bf0c
 
 	arm_func_start FUN_ov82_0211bfc0
@@ -4702,7 +4702,7 @@ _0211E120:
 	mov r0, r9
 	mov r1, r4
 	mov r10, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #3]
 	ldr r1, [r5, #0xc]
 	mov r2, #2
@@ -4859,7 +4859,7 @@ _0211E36C:
 	beq _0211E3CC
 	mov r0, r8
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #3]
 	cmp r0, #0xf
 	cmpne r0, #0x10
@@ -4871,7 +4871,7 @@ _0211E36C:
 	bne _0211E3C4
 	mov r0, r8
 	mov r1, r9
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #2]
 	cmp r0, #0x37
 	beq _0211E3CC
@@ -6230,7 +6230,7 @@ _0211F684:
 	ldr r1, _0211F710 ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r1]
-	bl FUN_0205ef30
+	bl _ZN16C3DGameMapObject6updateEm
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211F6FC: .word g3DFieldSprite
 _0211F700: .word gPlayHudPos0

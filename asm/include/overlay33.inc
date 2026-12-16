@@ -5,11 +5,11 @@
 .public unk_020A9C40
 .public FUN_020466c0
 .public gWirelessUtil
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public FUN_02046880
 .public MIi_CpuClearFast
-.public unk_0209A4E0
+.public gWirelessSendPacket
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
 .public gBgMenuManager
 .public _ZN14CBgMenuManager13isFlashActiveE12EngineSelect

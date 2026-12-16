@@ -150,7 +150,7 @@
 .public FUN_02046b54
 .public FUN_02046a20
 .public FUN_ov16_020f054c
-.public unk_0209A4E0
+.public gWirelessSendPacket
 .public gWirelessUtil
 .public FUN_ov16_020efa4c
 .public _ZN14CScreenManager5clearEv
@@ -268,7 +268,7 @@
 .public FUN_02046818
 .public FUN_02046dd0
 .public FUN_02046ea8
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public FUN_02046950
 .public FUN_02046880
 .public FUN_020466e4
@@ -406,7 +406,7 @@
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm
 .public _ZN10C3DSprFile9uploadTexEiPvmhii
-.public FUN_ov16_0211661c
+.public _ZN13C3DSpriteCtrl7acquireEv
 .public _ZN8C2DGChar5resetEv
 .public FUN_020568c4
 .public FUN_02057be4
@@ -419,7 +419,7 @@
 .public FUN_02057c60
 .public FUN_020569c0
 .public FUN_020568a4
-.public FUN_ov16_02116650
+.public _ZN13C3DSpriteCtrl7releaseEv
 .public _ZN8Graphics17IsAnyScreenFadingEv
 .public FUN_02057c2c
 .public FUN_020571ac

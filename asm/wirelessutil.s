@@ -712,8 +712,8 @@ FUN_02046c98: ; 0x02046C98
 	bx lr
 	arm_func_end FUN_02046c98
 
-	arm_func_start FUN_02046cb4
-FUN_02046cb4: ; 0x02046CB4
+	arm_func_start _ZN13CWirelessUtil11setSyncModeEi
+_ZN13CWirelessUtil11setSyncModeEi: ; 0x02046CB4
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	cmp r1, #7
@@ -728,7 +728,7 @@ _02046CDC:
 	mov r0, r4
 	bl FUN_02046b90
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_02046cb4
+	arm_func_end _ZN13CWirelessUtil11setSyncModeEi
 
 	arm_func_start FUN_02046ce8
 FUN_02046ce8: ; 0x02046CE8

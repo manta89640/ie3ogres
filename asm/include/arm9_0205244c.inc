@@ -53,7 +53,7 @@
 .public unk_0208F6F0
 .public VEC_Add
 .public FUN_ov16_020f794c
-.public FUN_ov16_020f79ec
+.public _ZN11CCameraCtrl9setTargetE7VecFx32iil
 .public FUN_ov16_020f7bb0
 .public VEC_Subtract
 .public gCameraCtrl

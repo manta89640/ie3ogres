@@ -1,0 +1,64 @@
+#pragma once
+
+// clang-format off
+#include "playscreen/CMainPlayScreenBase.hpp"
+// clang-format on
+
+struct SWirelessMatchPayload {
+    u32 matchFlags;
+    u32 matchTime;
+    u8 syncState[0x1C];
+    u32 eventFlags;
+    s16 eventParam;
+    u8 eventType;
+    u8 eventPad;
+    s16 eventCount;
+
+    void initHeader(int syncType);
+    void setMatchPhase(u8 phase);
+    void writeSyncUnits(void);
+    void applySyncUnits(void);
+    u8 getMatchPhase(void);
+    int getSyncType(void);
+};
+
+struct SWirelessMatchPacket {
+    u8 headerBytes[2];
+    u8 sceneId;
+    u8 reserved;
+    SWirelessMatchPayload payload;
+};
+
+struct SFieldEnvData {
+    u8 envData[0xC6];
+    u16 clearColor;
+};
+
+extern SWirelessMatchPacket gWirelessSendPacket;
+extern SFieldEnvData gFieldEnvData;
+
+SWirelessMatchPacket *GetWirelessRecvPacket(int slot, int channel);
+
+class CMainPlayScreenEvent3D : public CMainPlayScreenBase
+{
+public:
+    virtual ~CMainPlayScreenEvent3D() {}
+    virtual void updateKeys(u16 pressed, u16 held) {}
+    virtual void updateTP(TPData *tp) {}
+    virtual void init(void);
+    virtual void update(BOOL param1);
+    virtual void updateLate(void) {}
+    virtual void close(void);
+    virtual void startWirelessSync(void);
+    virtual BOOL isWirelessSyncActive(void);
+    virtual BOOL receiveWirelessData(void);
+    virtual BOOL canSendWirelessData(void);
+    virtual BOOL writeWirelessData(void);
+
+    void applyReceivedSyncData(void);
+    void buildSendSyncData(void);
+
+private:
+    u32 reservedState;
+    u32 savedVisiblePlane;
+};

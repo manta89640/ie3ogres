@@ -32,7 +32,7 @@ _02119F3C:
 	tst r6, r5, lsl r0
 	beq _02119FA4
 	mov r1, r4
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r12, r4
 	ldrh r3, [r0, #4]
 	b _02119F8C
@@ -82,7 +82,7 @@ FUN_ov84_02119fc0: ; 0x02119FC0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r1, #0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r4, r0
 	ldrb r0, [r4, #3]
 	cmp r0, #4
@@ -185,7 +185,7 @@ _0211A140:
 	strb r4, [r0, #3]
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211A170: .word gWirelessUtil
-_0211A174: .word unk_0209A4E0
+_0211A174: .word gWirelessSendPacket
 	arm_func_end FUN_ov84_0211a098
 
 	arm_func_start FUN_ov84_0211a178
@@ -274,7 +274,7 @@ _0211A270:
 	blt _0211A25C
 	mov r0, #1
 	bx lr
-_0211A280: .word unk_0209A4E0
+_0211A280: .word gWirelessSendPacket
 _0211A284: .word unk_0209A4E6
 	arm_func_end FUN_ov84_0211a234
 

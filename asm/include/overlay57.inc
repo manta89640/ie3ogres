@@ -232,11 +232,11 @@
 .public FUN_02073f08
 .public _ZN11CLogicThink21releaseMatchResourcesEv
 .public FUN_ov4_020bf8e8
-.public unk_0209A4E0
+.public gWirelessSendPacket
 .public FUN_ov1_020e6eac
 .public FUN_ov1_020e5328
 .public FUN_02046744
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public unk_020A0670
 .public FUN_ov16_0210e3f0
 .public FUN_ov16_0210e5f0

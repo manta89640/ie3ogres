@@ -20,7 +20,7 @@
 .public FUN_0204a2c4
 .public FUN_0207217c
 .public FUN_0204b1dc
-.public FUN_ov132_021434f8
+.public _ZN9CUtilGame14isEventPlayingEv
 .public gUtilGame
 .public FUN_020721bc
 .public FUN_02046744

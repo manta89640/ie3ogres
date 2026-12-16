@@ -1873,7 +1873,7 @@ _ZN13C3DSpriteCtrl4initEii: ; 0x0211652C
 	str r1, [r7, #0x20]
 	bne _02116598
 	mov r0, r7
-	bl FUN_ov16_02116650
+	bl _ZN13C3DSpriteCtrl7releaseEv
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02116598:
@@ -1919,8 +1919,8 @@ _021165F8:
 _02116618: .word gAllocator
 	arm_func_end FUN_ov16_021165b4
 
-	arm_func_start FUN_ov16_0211661c
-FUN_ov16_0211661c: ; 0x0211661C
+	arm_func_start _ZN13C3DSpriteCtrl7acquireEv
+_ZN13C3DSpriteCtrl7acquireEv: ; 0x0211661C
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, _02116648 ; =gConfig
@@ -1934,12 +1934,12 @@ FUN_ov16_0211661c: ; 0x0211661C
 	ldmfd sp!, {r4, pc}
 _02116648: .word gConfig
 _0211664C: .word ov16_02119EA4
-	arm_func_end FUN_ov16_0211661c
+	arm_func_end _ZN13C3DSpriteCtrl7acquireEv
 
-	arm_func_start FUN_ov16_02116650
-FUN_ov16_02116650: ; 0x02116650
+	arm_func_start _ZN13C3DSpriteCtrl7releaseEv
+_ZN13C3DSpriteCtrl7releaseEv: ; 0x02116650
 	bx lr
-	arm_func_end FUN_ov16_02116650
+	arm_func_end _ZN13C3DSpriteCtrl7releaseEv
 
 	arm_func_start FUN_ov16_02116654
 FUN_ov16_02116654: ; 0x02116654

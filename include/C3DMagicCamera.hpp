@@ -12,6 +12,9 @@ public:
     /* 0x02052618 */ C3DMagicCamera();
     /* 0x02052820 */ virtual ~C3DMagicCamera();
 
+    void apply(void);
+    void update(u32 delta);
+
     SFileData cmrHeader;
     u32 unk10;
     u8 unk14;

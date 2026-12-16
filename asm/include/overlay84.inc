@@ -2,13 +2,13 @@
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public FUN_ov16_020f0a30
 .public FUN_ov16_020f0920
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public FUN_ov126_02136e84
 .public gWirelessUtil
 .public gUtilGame
 .public _Z14GetUserTeamIdxv
 .public MI_CpuFill8
-.public unk_0209A4E0
+.public gWirelessSendPacket
 .public FUN_ov16_020f0944
 .public FUN_ov1_020db97c
 .public ov1_020E9482

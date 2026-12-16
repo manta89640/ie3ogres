@@ -775,8 +775,8 @@ FUN_ov16_020f794c: ; 0x020F794C
 _020F79E8: .word 0x0000FFFE
 	arm_func_end FUN_ov16_020f794c
 
-	arm_func_start FUN_ov16_020f79ec
-FUN_ov16_020f79ec: ; 0x020F79EC
+	arm_func_start _ZN11CCameraCtrl9setTargetE7VecFx32iil
+_ZN11CCameraCtrl9setTargetE7VecFx32iil: ; 0x020F79EC
 	stmfd sp!, {r0, r1, r2, r3}
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r5, [sp, #0x18]
@@ -817,10 +817,10 @@ FUN_ov16_020f79ec: ; 0x020F79EC
 	add sp, sp, #0x10
 	bx lr
 _020F7A88: .word 0x0000FFFD
-	arm_func_end FUN_ov16_020f79ec
+	arm_func_end _ZN11CCameraCtrl9setTargetE7VecFx32iil
 
-	arm_func_start FUN_ov16_020f7a8c
-FUN_ov16_020f7a8c: ; 0x020F7A8C
+	arm_func_start _ZN11CCameraCtrl11setRotationE7VecFx32iil
+_ZN11CCameraCtrl11setRotationE7VecFx32iil: ; 0x020F7A8C
 	stmfd sp!, {r0, r1, r2, r3}
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r5, [sp, #0x18]
@@ -871,10 +871,10 @@ _020F7B28:
 	add sp, sp, #0x10
 	bx lr
 _020F7B4C: .word 0x0000FFFB
-	arm_func_end FUN_ov16_020f7a8c
+	arm_func_end _ZN11CCameraCtrl11setRotationE7VecFx32iil
 
-	arm_func_start FUN_ov16_020f7b50
-FUN_ov16_020f7b50: ; 0x020F7B50
+	arm_func_start _ZN11CCameraCtrl11setDistanceEliil
+_ZN11CCameraCtrl11setDistanceEliil: ; 0x020F7B50
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r2
 	mov r4, r1
@@ -899,7 +899,7 @@ FUN_ov16_020f7b50: ; 0x020F7B50
 	strne r1, [r0, #0x104]
 	ldmfd sp!, {r4, r5, r6, pc}
 _020F7BAC: .word 0x0000FFF7
-	arm_func_end FUN_ov16_020f7b50
+	arm_func_end _ZN11CCameraCtrl11setDistanceEliil
 
 	arm_func_start FUN_ov16_020f7bb0
 FUN_ov16_020f7bb0: ; 0x020F7BB0

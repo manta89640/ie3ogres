@@ -532,7 +532,7 @@ _020F0064:
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020F00D0: .word unk_0208F6F0
-_020F00D4: .word unk_0209A720
+_020F00D4: .word gFieldEnvData
 	arm_func_end FUN_ov16_020eff18
 
 	arm_func_start FUN_ov16_020f00d8
@@ -660,7 +660,7 @@ FUN_ov16_020f025c: ; 0x020F025C
 	rsb r0, r0, r2, lsl #1
 	str r0, [r1]
 	bx lr
-_020F0294: .word unk_0209A720
+_020F0294: .word gFieldEnvData
 	arm_func_end FUN_ov16_020f025c
 
 	arm_func_start FUN_ov16_020f0298
@@ -678,7 +678,7 @@ FUN_ov16_020f0298: ; 0x020F0298
 	rsb r1, r3, r1, lsl #1
 	str r1, [r0, #4]
 	bx lr
-_020F02CC: .word unk_0209A720
+_020F02CC: .word gFieldEnvData
 	arm_func_end FUN_ov16_020f0298
 
 	arm_func_start FUN_ov16_020f02d0
@@ -945,8 +945,8 @@ _020F062C: .word unk_0209A0E4
 _020F0630: .word unk_0209A0D4
 	arm_func_end FUN_ov16_020f05c8
 
-	arm_func_start FUN_ov16_020f0634
-FUN_ov16_020f0634: ; 0x020F0634
+	arm_func_start _Z21GetWirelessRecvPacketii
+_Z21GetWirelessRecvPacketii: ; 0x020F0634
 	ldr r3, _020F064C ; =0x0209D7C0
 	mov r2, #0x3c0
 	mla r2, r1, r2, r3
@@ -954,7 +954,7 @@ FUN_ov16_020f0634: ; 0x020F0634
 	mla r0, r1, r0, r2
 	bx lr
 _020F064C: .word unk_0209D7C0
-	arm_func_end FUN_ov16_020f0634
+	arm_func_end _Z21GetWirelessRecvPacketii
 
 	arm_func_start FUN_ov16_020f0650
 FUN_ov16_020f0650: ; 0x020F0650

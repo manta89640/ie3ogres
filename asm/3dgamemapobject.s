@@ -940,8 +940,8 @@ _0205EF28: .word FUN_020525e8
 _0205EF2C: .word FUN_020527d4
 	arm_func_end FUN_0205ee28
 
-	arm_func_start FUN_0205ef30
-FUN_0205ef30: ; 0x0205EF30
+	arm_func_start _ZN16C3DGameMapObject6updateEm
+_ZN16C3DGameMapObject6updateEm: ; 0x0205EF30
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r4, #0
 	mov r7, r1
@@ -1011,7 +1011,7 @@ _0205F018:
 	blt _0205EF74
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0205F028: .word g3DDevice
-	arm_func_end FUN_0205ef30
+	arm_func_end _ZN16C3DGameMapObject6updateEm
 
 	arm_func_start FUN_0205f02c
 FUN_0205f02c: ; 0x0205F02C

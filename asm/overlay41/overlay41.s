@@ -2264,13 +2264,13 @@ FUN_ov41_0211bde8: ; 0x0211BDE8
 	strb r1, [r2, #2]
 	mov r3, #0
 	ldr r0, _0211BE10 ; =0x0209AEC0
-	ldr r12, _0211BE14 ; =FUN_02046cb4
+	ldr r12, _0211BE14 ; =_ZN13CWirelessUtil11setSyncModeEi
 	mov r1, #6
 	strb r3, [r2, #3]
 	bx r12
-_0211BE0C: .word unk_0209A4E0
+_0211BE0C: .word gWirelessSendPacket
 _0211BE10: .word gWirelessUtil
-_0211BE14: .word FUN_02046cb4
+_0211BE14: .word _ZN13CWirelessUtil11setSyncModeEi
 	arm_func_end FUN_ov41_0211bde8
 
 	arm_func_start FUN_ov41_0211be18
@@ -2365,7 +2365,7 @@ _0211BF44:
 _0211BF4C:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211BF54: .word unk_0209A4E0
+_0211BF54: .word gWirelessSendPacket
 _0211BF58: .word gWirelessUtil
 _0211BF5C: .word gGameData
 	arm_func_end FUN_ov41_0211be70
@@ -2419,7 +2419,7 @@ _0211BFF4:
 	beq _0211C06C
 	mov r0, r10
 	mov r1, #0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	mov r6, r0
 	ldrb r0, [r6, #2]
 	cmp r0, #0x76
@@ -2456,7 +2456,7 @@ _0211C070:
 	bne _0211C0B8
 	mov r0, r5
 	mov r1, r0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #3]
 	cmp r0, #9
 	bne _0211C284
@@ -2560,13 +2560,13 @@ _0211C1F4:
 	bne _0211C240
 	mov r0, #0
 	mov r1, r0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r0, [r0, #3]
 	cmp r0, #0x11
 	beq _0211C234
 	mov r0, #0
 	mov r1, r0
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldr r1, _0211C298 ; =0x0209A4E0
 	ldrb r0, [r0, #2]
 	ldrb r1, [r1, #2]
@@ -2602,7 +2602,7 @@ _0211C284:
 _0211C28C: .word gWirelessUtil
 _0211C290: .word ov1_020E9482
 _0211C294: .word gGameData
-_0211C298: .word unk_0209A4E0
+_0211C298: .word gWirelessSendPacket
 	arm_func_end FUN_ov41_0211bf60
 
 	arm_func_start FUN_ov41_0211c29c
@@ -3441,7 +3441,7 @@ _0211CE10:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211CE18: .word gWirelessUtil
 _0211CE1C: .word gGameData
-_0211CE20: .word unk_0209A4E0
+_0211CE20: .word gWirelessSendPacket
 _0211CE24: .word ov41_02121990
 _0211CE28: .word ov41_02121988
 _0211CE2C: .word ov1_020E9482

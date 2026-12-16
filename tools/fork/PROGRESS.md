@@ -20,3 +20,4 @@
 | 2026-12-16 | overlay16/ov16_020f2cf8.s | match: split into original two TUs UtilLoader.cpp (BuildPracticePath, LoadUtilLogic, LoadUtilGame) and Canvas.cpp (7 SCanvas functions + static fx32 init) | decompile UtilLoader.cpp and Canvas.cpp |
 | 2026-12-16 | overlay75/overlay75.s | match: CMainPlayScreenInit subclassing CMainPlayScreenBase (ov1); update(), D0/D1, virtuals, vtable, strings, .init matched (initMatchTeams & init under NONMATCHING) | decompile CMainPlayScreenInit.cpp |
 | 2026-12-16 | overlay76/overlay76.s | match: CMainPlayScreenBeginGame subclassing CMainPlayScreenBase (ov1); 8/10 methods + D0/D1/state()/virtuals/vtable/.init matched (setupTeamControl & init under NONMATCHING) | decompile CMainPlayScreenBeginGame.cpp |
+| 2026-12-16 | overlay77/overlay77.s | match: CMainPlayScreenEvent3D subclassing CMainPlayScreenBase (ov1); 6/10 methods + D0/D1/virtuals/vtable/.init matched (4 methods under NONMATCHING) | decompile CMainPlayScreenEvent3D.cpp |

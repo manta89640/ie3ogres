@@ -1429,7 +1429,7 @@ FUN_0206d1e4: ; 0x0206D1E4
 	bne _0206D300
 	ldr r0, _0206D30C ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _0206D300
 	mov r0, r7

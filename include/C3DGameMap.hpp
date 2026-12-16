@@ -37,6 +37,7 @@ public:
     /* 0x0205d138 */ virtual ~C3DGameMap();
 
     /* 0x0205d180 */ bool init(int);
+    void update(u32 delta);
     VecFx32 FUN_0205e084(int param1);
     VecFx32 FUN_0205e0f4(int param1);
 

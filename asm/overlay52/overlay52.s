@@ -5290,7 +5290,7 @@ _0211E5DC:
 _0211E65C:
 	ldr r5, _0211E704 ; =g3DGameChar
 	ldr r0, [r5]
-	bl FUN_0205b2b8
+	bl _ZN11C3DGameChar9openFilesEv
 	mov r4, #0
 	ldr r0, [r5]
 	mov r1, r4
@@ -5346,7 +5346,7 @@ FUN_ov52_0211e70c: ; 0x0211E70C
 	bl FUN_0206c270
 	ldr r4, _0211E790 ; =g3DGameChar
 	ldr r0, [r4]
-	bl FUN_0205b398
+	bl _ZN11C3DGameChar10closeFilesEv
 	ldr r0, [r4]
 	bl FUN_0205a5f4
 	ldrb r0, [r5, #0x16d]
@@ -6681,7 +6681,7 @@ _0211FA04:
 _0211FA3C:
 	ldr r4, _0211FAFC ; =g3DGameChar
 	ldr r0, [r4]
-	bl FUN_0205b340
+	bl _ZN11C3DGameChar9isLoadingEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, pc}
 	ldr r1, [r5, #0x168]
@@ -6696,7 +6696,7 @@ _0211FA3C:
 	ldr r1, _0211FB00 ; =gDeltaTime
 	ldr r0, [r4]
 	ldr r1, [r1]
-	bl FUN_0205a60c
+	bl _ZN11C3DGameChar6updateEm
 	ldr r1, _0211FB04 ; =0x0209A0F0
 	ldr r0, _0211FB08 ; =0x0209A0E8
 	ldr r2, _0211FB0C ; =gKeysRepeated

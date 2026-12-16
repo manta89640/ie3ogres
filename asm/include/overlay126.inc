@@ -31,7 +31,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov132_02143cd0
 .public FUN_0206fb74
-.public unk_0209A720
+.public gFieldEnvData
 .public FX_Div
 .public _fflt
 .public _fadd
@@ -69,7 +69,7 @@
 .public FUN_0203fb5c
 .public FUN_0203fdf0
 .public FUN_ov132_02143ca4
-.public FUN_ov132_021434f8
+.public _ZN9CUtilGame14isEventPlayingEv
 .public FUN_ov132_02147c64
 .public FUN_ov132_021447c8
 .public FUN_ov132_021587a8

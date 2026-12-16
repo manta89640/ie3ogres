@@ -1,8 +1,8 @@
-.public FUN_02046cb4
+.public _ZN13CWirelessUtil11setSyncModeEi
 .public gWirelessUtil
-.public unk_0209A4E0
+.public gWirelessSendPacket
 .public unk_0209A4E4
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public FUN_ov1_020db97c
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN8Graphics13FadeMainBlackEl

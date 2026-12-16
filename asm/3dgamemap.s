@@ -737,8 +737,8 @@ _0205D340: .word gAllocator
 _0205D344: .word FUN_020527d4
 	arm_func_end FUN_0205d28c
 
-	arm_func_start FUN_0205d348
-FUN_0205d348: ; 0x0205D348
+	arm_func_start _ZN10C3DGameMap6updateEm
+_ZN10C3DGameMap6updateEm: ; 0x0205D348
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r6, r1
 	mov r1, #1
@@ -799,7 +799,7 @@ _0205D40C:
 	blt _0205D384
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0205D41C: .word g3DDevice
-	arm_func_end FUN_0205d348
+	arm_func_end _ZN10C3DGameMap6updateEm
 
 	arm_func_start FUN_0205d420
 FUN_0205d420: ; 0x0205D420

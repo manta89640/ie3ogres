@@ -575,7 +575,7 @@ _0206F8A8:
 	movne r0, #1
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, pc}
-_0206F8C4: .word unk_0209A720
+_0206F8C4: .word gFieldEnvData
 _0206F8C8: .word gAllocator
 _0206F8CC: .word unk_0209136C
 	arm_func_end FUN_0206f834
@@ -612,7 +612,7 @@ _ZN11CLogicThink17loadFieldResourceEtPv: ; 0x0206F8D0
 	movne r0, #1
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_0206F948: .word unk_0209A720
+_0206F948: .word gFieldEnvData
 _0206F94C: .word unk_02091388
 	arm_func_end _ZN11CLogicThink17loadFieldResourceEtPv
 
@@ -1181,7 +1181,7 @@ _02070114:
 	blt _02070074
 	add sp, sp, #0x2c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02070128: .word unk_0209A720
+_02070128: .word gFieldEnvData
 _0207012C: .word unk_0209CC10
 _02070130: .word 0x00000FAE
 	arm_func_end FUN_0206fe04
@@ -3731,7 +3731,7 @@ _020723AC:
 	ldr r1, [r1, #0xe0]
 	sub r0, r1, r0
 	ldmfd sp!, {r3, pc}
-_020723C0: .word unk_0209A720
+_020723C0: .word gFieldEnvData
 	arm_func_end FUN_0207238c
 
 	arm_func_start FUN_020723c4
@@ -3765,7 +3765,7 @@ _0207241C:
 	ldr r1, [r1, #0xf8]
 	sub r0, r1, r0
 	ldmfd sp!, {r4, r5, r6, pc}
-_02072430: .word unk_0209A720
+_02072430: .word gFieldEnvData
 	arm_func_end FUN_020723c4
 
 	arm_func_start FUN_02072434

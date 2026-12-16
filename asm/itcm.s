@@ -157,7 +157,7 @@ FUN_01ff8758: ; 0x01FF8758
 	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r4, r0
 	mov r0, r6
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	mov r0, r5
@@ -221,7 +221,7 @@ _01FF8844:
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	mov r0, r4
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r0, _01FF8950 ; =0x0209A2C0
@@ -471,7 +471,7 @@ _01FF8BA0:
 	streq r6, [r4, #0x1bc]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _01FF8BE8: .word gBall
-_01FF8BEC: .word unk_0209A720
+_01FF8BEC: .word gFieldEnvData
 _01FF8BF0: .word gLogicThink
 	arm_func_end FUN_01ff89c0
 
@@ -997,7 +997,7 @@ _01FF9324:
 _01FF9374: .word gBall
 _01FF9378: .word gGameData
 _01FF937C: .word g3DFieldSprite
-_01FF9380: .word unk_0209A720
+_01FF9380: .word gFieldEnvData
 	arm_func_end FUN_01ff8c44
 
 	arm_func_start FUN_01ff9384
@@ -1157,13 +1157,13 @@ _01FF95A8:
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_01ff9578
 
-	arm_func_start FUN_01ff95b0
-FUN_01ff95b0: ; 0x01FF95B0
+	arm_func_start _ZN9CUtilGame18setEventCameraModeEi
+_ZN9CUtilGame18setEventCameraModeEi: ; 0x01FF95B0
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	ldr r0, _01FF96B0 ; =0x020AF81C
 	mov r4, r1
-	bl FUN_0204462c
+	bl _ZN11CPlayLoader10getEventIdEv
 	ldr r1, _01FF96B4 ; =0x00001019
 	cmp r0, r1
 	bne _01FF95EC
@@ -1230,10 +1230,10 @@ _01FF96B0: .word gPlayLoader
 _01FF96B4: .word 0x00001019
 _01FF96B8: .word gGameData
 _01FF96BC: .word unk_0209C120
-	arm_func_end FUN_01ff95b0
+	arm_func_end _ZN9CUtilGame18setEventCameraModeEi
 
-	arm_func_start FUN_01ff96c0
-FUN_01ff96c0: ; 0x01FF96C0
+	arm_func_start _ZN9CUtilGame14setEventUiModeEi
+_ZN9CUtilGame14setEventUiModeEi: ; 0x01FF96C0
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldrb r2, [r5, #0x3b4]
@@ -1250,7 +1250,7 @@ FUN_01ff96c0: ; 0x01FF96C0
 	streq r0, [r5, #0x5c0]
 	ldmfd sp!, {r3, r4, r5, pc}
 _01FF96FC: .word unk_0209C120
-	arm_func_end FUN_01ff96c0
+	arm_func_end _ZN9CUtilGame14setEventUiModeEi
 
 	arm_func_start FUN_01ff9700
 FUN_01ff9700: ; 0x01FF9700
@@ -1426,7 +1426,7 @@ _ZN9CUtilGame14initUnitModelsEv: ; 0x01FF9904
 	strb r6, [r5, #0x5c]
 	strh r6, [r5, #0x54]
 	ldmfd sp!, {r4, r5, r6, pc}
-_01FF9984: .word unk_0209A720
+_01FF9984: .word gFieldEnvData
 _01FF9988: .word gBall
 	arm_func_end _ZN9CUtilGame14initUnitModelsEv
 
@@ -1590,7 +1590,7 @@ _ZN9CUtilGame17initFieldEntitiesEv: ; 0x01FF998C
 	add r0, r1, r0, lsl #12
 	str r0, [r5, #0x168]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_01FF9C04: .word unk_0209A720
+_01FF9C04: .word gFieldEnvData
 	arm_func_end _ZN9CUtilGame17initFieldEntitiesEv
 
 	arm_func_start FUN_01ff9c08
@@ -2739,7 +2739,7 @@ _01FFAC3C: .word unk_0209A320
 _01FFAC40: .word unk_02099E98
 _01FFAC44: .word gBall
 _01FFAC48: .word unk_0209A114
-_01FFAC4C: .word unk_0209A720
+_01FFAC4C: .word gFieldEnvData
 _01FFAC50: .word unk_0209A820
 _01FFAC54: .word unk_0208F6F0
 _01FFAC58: .word ov132_021602C0
@@ -3091,7 +3091,7 @@ FUN_01ffb118: ; 0x01FFB118
 	bx r12
 _01FFB138: .word unk_0209A13C
 _01FFB13C: .word FUN_ov132_021589d4
-_01FFB140: .word unk_0209A720
+_01FFB140: .word gFieldEnvData
 	arm_func_end FUN_01ffb118
 
 	arm_func_start FUN_01ffb144
@@ -3662,7 +3662,7 @@ _01FFB8FC:
 	movne r0, #0
 	add sp, sp, #0x40
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_01FFB938: .word unk_0209A720
+_01FFB938: .word gFieldEnvData
 	arm_func_end FUN_01ffb56c
 
 	arm_func_start FUN_01ffb93c

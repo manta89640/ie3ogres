@@ -55,7 +55,7 @@
 .public _ZN19CSceneScriptManager17requestUnloadSlotEi
 .public _ZN19CSceneScriptManager11requestLoadEilli
 .public _ZN19CSceneScriptManager9resetSoftEv
-.public FUN_ov132_021434f8
+.public _ZN9CUtilGame14isEventPlayingEv
 .public _ZN9CUtilGame21getCurrentShootRecordEv
 .public _Z7GetUniti
 .public FUN_0206d6b0

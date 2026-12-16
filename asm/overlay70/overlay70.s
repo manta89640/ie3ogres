@@ -5681,7 +5681,7 @@ FUN_ov70_0211ef44: ; 0x0211EF44
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldr r4, _0211EFA8 ; =g3DGameChar
 	ldr r0, [r4]
-	bl FUN_0205b398
+	bl _ZN11C3DGameChar10closeFilesEv
 	ldr r0, [r4]
 	bl FUN_0205a5f4
 	ldr r0, _0211EFAC ; =gUnitMan

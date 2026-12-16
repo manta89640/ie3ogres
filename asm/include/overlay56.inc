@@ -10,7 +10,7 @@
 .public _ZN10C3DSprFile7releaseEi
 .public gSceneParams
 .public g3DPlaneCtrl
-.public FUN_0205a60c
+.public _ZN11C3DGameChar6updateEm
 .public FUN_ov16_0210e10c
 .public _ffltu
 .public _fadd
@@ -46,7 +46,7 @@
 .public FUN_ov16_020f7be0
 .public FUN_ov16_020f7bf4
 .public gCameraCtrl
-.public FUN_0205b340
+.public _ZN11C3DGameChar9isLoadingEv
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public FUN_ov16_020f55b4
@@ -94,10 +94,10 @@
 .public _ZN12C3DPlaneCtrl6createEib
 .public FUN_ov16_0210e7d0
 .public FUN_ov16_0210fba4
-.public FUN_0205b2b8
+.public _ZN11C3DGameChar9openFilesEv
 .public FUN_0205a5e8
 .public FUN_0205aa80
-.public FUN_0205b398
+.public _ZN11C3DGameChar10closeFilesEv
 .public FUN_0205a5f4
 .public FUN_0205a828
 .public FUN_0205ab68

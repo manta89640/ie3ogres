@@ -756,8 +756,8 @@ _0205BF0C: .word FUN_020525e8
 _0205BF10: .word FUN_020527d4
 	arm_func_end FUN_0205be20
 
-	arm_func_start FUN_0205bf14
-FUN_0205bf14: ; 0x0205BF14
+	arm_func_start _ZN13C3DGameEffect6updateEm
+_ZN13C3DGameEffect6updateEm: ; 0x0205BF14
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	mov r9, r0
 	ldr r0, [r9, #0xc]
@@ -850,7 +850,7 @@ _0205C04C:
 	blt _0205BF74
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0205C05C: .word g3DDevice
-	arm_func_end FUN_0205bf14
+	arm_func_end _ZN13C3DGameEffect6updateEm
 
 	arm_func_start FUN_0205c060
 FUN_0205c060: ; 0x0205C060

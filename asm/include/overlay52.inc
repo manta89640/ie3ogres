@@ -92,7 +92,7 @@
 .public _fsub
 .public _ffix
 .public _ZN9C3DDevice14setEdgeMarkingEi
-.public FUN_0205b2b8
+.public _ZN11C3DGameChar9openFilesEv
 .public FUN_0205a5e8
 .public FUN_ov16_020f7be0
 .public FUN_ov16_020f7bf4
@@ -103,7 +103,7 @@
 .public g3DGameChar
 .public gCameraCtrl
 .public FUN_0206c270
-.public FUN_0205b398
+.public _ZN11C3DGameChar10closeFilesEv
 .public FUN_0205a5f4
 .public FUN_ov16_020f57b0
 .public FUN_ov16_020f52c4
@@ -120,9 +120,9 @@
 .public FUN_ov16_0210e69c
 .public FUN_0205aa80
 .public FUN_ov16_020f5868
-.public FUN_0205b340
+.public _ZN11C3DGameChar9isLoadingEv
 .public FUN_0205ac70
-.public FUN_0205a60c
+.public _ZN11C3DGameChar6updateEm
 .public unk_0209A0F0
 .public unk_0209A0E8
 .public gKeysRepeated

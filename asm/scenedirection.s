@@ -1198,7 +1198,7 @@ _02031010:
 	mov r4, #0
 	ldr r0, _02031044 ; =0x020AF81C
 	mov r1, r4
-	bl FUN_0204451c
+	bl _ZN11CPlayLoader8stepLoadEi
 	ldr r0, [r6]
 	mov r1, r4
 	mov r2, r5
@@ -1262,7 +1262,7 @@ _020310E0:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _020310FC
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _02031104
 _020310FC:
@@ -1281,7 +1281,7 @@ _02031118:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _02031134
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _0203113C
 _02031134:
@@ -1307,7 +1307,7 @@ _02031168:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _02031184
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _02031190
 _02031184:
@@ -1369,7 +1369,7 @@ _02031230:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0203124C
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _02031258
 _0203124C:
@@ -1393,7 +1393,7 @@ _0203127C:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _02031298
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	bne _020312A4
 _02031298:
@@ -8677,7 +8677,7 @@ _020378A4:
 	orr r0, r0, #0x10
 	strh r0, [r4, #0xe]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02037938: .word unk_0209A720
+_02037938: .word gFieldEnvData
 	arm_func_end FUN_02037818
 
 	arm_func_start FUN_0203793c
@@ -9951,7 +9951,7 @@ FUN_02038a30: ; 0x02038A30
 	add r1, sp, #0x14
 	ldr r0, [r0]
 	ldmia r1, {r1, r2, r3}
-	bl FUN_ov16_020f79ec
+	bl _ZN11CCameraCtrl9setTargetE7VecFx32iil
 	add sp, sp, #0xc
 	ldmia sp!, {lr}
 	add sp, sp, #0x10
@@ -9979,7 +9979,7 @@ FUN_02038a9c: ; 0x02038A9C
 	add r1, sp, #0x14
 	ldr r0, [r0]
 	ldmia r1, {r1, r2, r3}
-	bl FUN_ov16_020f7a8c
+	bl _ZN11CCameraCtrl11setRotationE7VecFx32iil
 	add sp, sp, #0xc
 	ldmia sp!, {lr}
 	add sp, sp, #0x10
@@ -9999,7 +9999,7 @@ FUN_02038afc: ; 0x02038AFC
 	ldr r0, [r0]
 	mov r2, r2, lsr #0x10
 	mov r3, r3, lsr #0x10
-	bl FUN_ov16_020f7b50
+	bl _ZN11CCameraCtrl11setDistanceEliil
 	ldmfd sp!, {r3, pc}
 _02038B2C: .word gCameraCtrl
 	arm_func_end FUN_02038afc
@@ -11211,7 +11211,7 @@ FUN_02039b70: ; 0x02039B70
 	cmp r0, #0
 	mov r6, #0
 	beq _02039BD8
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #0x94
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -11729,7 +11729,7 @@ FUN_0203a300: ; 0x0203A300
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -11826,7 +11826,7 @@ FUN_0203a47c: ; 0x0203A47C
 	ldr r0, [r1]
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	ldr r5, _0203A518 ; =g3DPlaneCtrl
@@ -11872,7 +11872,7 @@ FUN_0203a51c: ; 0x0203A51C
 	ldr r0, [r1]
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	add r1, r5, #0x1000
@@ -11990,7 +11990,7 @@ _0203A690:
 	add r1, r5, #0x1000
 	strb r0, [r1, #0x394]
 	ldr r0, [r6]
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	beq _0203A734
 	ldr r0, _0203AA3C ; =0x020A0640
@@ -14260,7 +14260,7 @@ FUN_0203c75c: ; 0x0203C75C
 	ldr r0, [r11]
 	mov r10, r1
 	mov r9, r2
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}

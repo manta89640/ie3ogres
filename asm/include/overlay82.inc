@@ -1,8 +1,8 @@
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public MI_CpuFill8
-.public FUN_02046cb4
+.public _ZN13CWirelessUtil11setSyncModeEi
 .public gWirelessUtil
-.public unk_0209A4E0
+.public gWirelessSendPacket
 .public FUN_ov1_020e62c0
 .public FUN_ov126_0213921c
 .public _Z14GetUserTeamIdxv
@@ -10,7 +10,7 @@
 .public gUtilGame
 .public gLogicThink
 .public FUN_02046744
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public FUN_ov1_020db97c
 .public FUN_ov1_020dba8c
 .public FUN_ov16_020f0920
@@ -76,7 +76,7 @@
 .public _ZN9CUtilGame17setMatchHudActiveEi
 .public _ZN9CUtilGame15startMatchClockEv
 .public FUN_ov132_02148d74
-.public unk_0209A720
+.public gFieldEnvData
 .public FUN_ov1_020e4304
 .public FUN_ov1_020db318
 .public FUN_ov1_020df110
@@ -188,7 +188,7 @@
 .public FUN_ov1_020e43e0
 .public FUN_ov1_020e443c
 .public FUN_ov1_020e03b0
-.public FUN_0205ef30
+.public _ZN16C3DGameMapObject6updateEm
 .public g3DGameMapObject
 .public gDeltaTime
 .public FUN_ov132_021435c0

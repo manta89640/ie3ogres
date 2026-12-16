@@ -1819,7 +1819,7 @@ FUN_ov4_020be2fc: ; 0x020BE2FC
 	ldr r1, [r1, #0x24]
 	blx r1
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020BE370: .word unk_0209A4E0
+_020BE370: .word gWirelessSendPacket
 _020BE374: .word gWirelessUtil
 _020BE378: .word ov4_020DBEC0
 	arm_func_end FUN_ov4_020be2fc
@@ -1849,7 +1849,7 @@ FUN_ov4_020be37c: ; 0x020BE37C
 	ldr r1, [r1, #0x28]
 	blx r1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020BE3D8: .word unk_0209A4E0
+_020BE3D8: .word gWirelessSendPacket
 _020BE3DC: .word gWirelessUtil
 	arm_func_end FUN_ov4_020be37c
 
@@ -1887,7 +1887,7 @@ FUN_ov4_020be400: ; 0x020BE400
 	bl FUN_02046a20
 	ldmfd sp!, {r3, r4, r5, pc}
 _020BE44C: .word gWirelessUtil
-_020BE450: .word unk_0209A4E0
+_020BE450: .word gWirelessSendPacket
 	arm_func_end FUN_ov4_020be400
 
 	arm_func_start FUN_ov4_020be454
@@ -6528,7 +6528,7 @@ FUN_ov4_020c22a4: ; 0x020C22A4
 	mov r4, #0xf0
 	ldr r11, _020C2C3C ; =0x0209AEC0
 	mov r10, #1
-	bl FUN_ov16_020f0634
+	bl _Z21GetWirelessRecvPacketii
 	ldrb r1, [r9, #0x71]
 	mov r6, r0
 	cmp r1, #0
@@ -7381,7 +7381,7 @@ _020C2E34:
 	bl MI_CpuCopy8
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_020C2E90: .word unk_0209A4E0
+_020C2E90: .word gWirelessSendPacket
 _020C2E94: .word gWirelessUtil
 _020C2E98: .word unk_020A18A0
 _020C2E9C: .word unk_0209A505
@@ -18721,7 +18721,7 @@ _020CCF50:
 	bl FUN_ov4_020cc370
 	ldr r0, _020CD188 ; =g3DSpriteCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0211661c
+	bl _ZN13C3DSpriteCtrl7acquireEv
 	ldr r4, _020CD18C ; =g2DGChar
 	ldr r0, [r4]
 	bl _ZN8C2DGChar5resetEv
@@ -18941,7 +18941,7 @@ _020CD24C:
 	bl FUN_020568a4
 	ldr r0, _020CD32C ; =g3DSpriteCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_02116650
+	bl _ZN13C3DSpriteCtrl7releaseEv
 	ldr r0, _020CD324 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv

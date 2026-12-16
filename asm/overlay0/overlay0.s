@@ -1304,11 +1304,11 @@ FUN_ov0_020bdc78: ; 0x020BDC78
 	arm_func_start FUN_ov0_020bdc9c
 FUN_ov0_020bdc9c: ; 0x020BDC9C
 	ldr r0, _020BDCAC ; =0x020AF81C
-	ldr r12, _020BDCB0 ; =FUN_0204451c
+	ldr r12, _020BDCB0 ; =_ZN11CPlayLoader8stepLoadEi
 	mov r1, #1
 	bx r12
 _020BDCAC: .word gPlayLoader
-_020BDCB0: .word FUN_0204451c
+_020BDCB0: .word _ZN11CPlayLoader8stepLoadEi
 	arm_func_end FUN_ov0_020bdc9c
 
 	arm_func_start FUN_ov0_020bdcb4
@@ -1383,7 +1383,7 @@ FUN_ov0_020bdcfc: ; 0x020BDCFC
 	bl _ZN9C3DDevice13setClearColorEthi
 	ldr r0, _020BDEA0 ; =g3DSpriteCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0211661c
+	bl _ZN13C3DSpriteCtrl7acquireEv
 	ldr r0, _020BDEA4 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7acquireEv
@@ -1399,7 +1399,7 @@ FUN_ov0_020bdcfc: ; 0x020BDCFC
 	mov r0, r8
 	str r5, [sp, #8]
 	ldmia r1, {r1, r2, r3}
-	bl FUN_ov16_020f79ec
+	bl _ZN11CCameraCtrl9setTargetE7VecFx32iil
 	mov r0, #0xf800
 	mov r4, #2
 	str r0, [sp, #0xc]
@@ -1411,16 +1411,16 @@ FUN_ov0_020bdcfc: ; 0x020BDCFC
 	mov r0, r8
 	str r5, [sp, #8]
 	ldmia r1, {r1, r2, r3}
-	bl FUN_ov16_020f7a8c
+	bl _ZN11CCameraCtrl11setRotationE7VecFx32iil
 	mov r0, r8
 	mov r1, #0x3c000
 	mov r2, r4
 	mov r3, r6
 	str r5, [sp]
-	bl FUN_ov16_020f7b50
+	bl _ZN11CCameraCtrl11setDistanceEliil
 	ldr r0, _020BDEAC ; =g3DGameChar
 	ldr r0, [r0]
-	bl FUN_0205b2b8
+	bl _ZN11C3DGameChar9openFilesEv
 	ldr r5, _020BDEB0 ; =g3DGameMapObject
 	mov r1, r6
 	ldr r0, [r5]
@@ -1447,7 +1447,7 @@ FUN_ov0_020bdcfc: ; 0x020BDCFC
 	add sp, sp, #0x24
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020BDE98: .word g3DDevice
-_020BDE9C: .word unk_0209A720
+_020BDE9C: .word gFieldEnvData
 _020BDEA0: .word g3DSpriteCtrl
 _020BDEA4: .word g3DPlaneCtrl
 _020BDEA8: .word gCameraCtrl
@@ -1461,7 +1461,7 @@ FUN_ov0_020bdeb8: ; 0x020BDEB8
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r0, _020BDF98 ; =g3DGameChar
 	ldr r0, [r0]
-	bl FUN_0205b340
+	bl _ZN11C3DGameChar9isLoadingEv
 	cmp r0, #1
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _020BDF9C ; =g3DGameMapObject
@@ -1479,9 +1479,9 @@ FUN_ov0_020bdeb8: ; 0x020BDEB8
 	ldr r4, _020BDFA4 ; =0x020AF81C
 	mov r1, #1
 	mov r0, r4
-	bl FUN_0204451c
+	bl _ZN11CPlayLoader8stepLoadEi
 	mov r0, r4
-	bl FUN_02044560
+	bl _ZN11CPlayLoader12isFadeActiveEv
 	cmp r0, #0
 	bne _020BDF38
 	ldr r0, _020BDFA8 ; =g3DDevice
@@ -1495,25 +1495,25 @@ _020BDF38:
 	ldr r5, _020BDFAC ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r5]
-	bl FUN_0205d348
+	bl _ZN10C3DGameMap6updateEm
 	ldr r0, _020BDFB0 ; =0x02099F10
 	ldr r1, [r5]
 	ldr r0, [r0]
-	bl FUN_0205bf14
+	bl _ZN13C3DGameEffect6updateEm
 	ldr r0, _020BDF98 ; =g3DGameChar
 	ldr r1, [r5]
 	ldr r0, [r0]
-	bl FUN_0205a60c
+	bl _ZN11C3DGameChar6updateEm
 	ldr r0, _020BDF9C ; =g3DGameMapObject
 	ldr r1, [r5]
 	ldr r0, [r0]
-	bl FUN_0205ef30
+	bl _ZN16C3DGameMapObject6updateEm
 	ldr r4, _020BDFB4 ; =g3DMagicCamera
 	ldr r1, [r5]
 	ldr r0, [r4]
-	bl FUN_02052f9c
+	bl _ZN14C3DMagicCamera6updateEm
 	ldr r0, [r4]
-	bl FUN_02052de4
+	bl _ZN14C3DMagicCamera5applyEv
 	ldmfd sp!, {r3, r4, r5, pc}
 _020BDF98: .word g3DGameChar
 _020BDF9C: .word g3DGameMapObject
@@ -1537,7 +1537,7 @@ FUN_ov0_020bdfb8: ; 0x020BDFB8
 	ldr r0, _020BE094 ; =g3DSpriteCtrl
 	str r2, [r1]
 	ldr r0, [r0]
-	bl FUN_ov16_02116650
+	bl _ZN13C3DSpriteCtrl7releaseEv
 	ldr r0, _020BE098 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv
@@ -1553,7 +1553,7 @@ FUN_ov0_020bdfb8: ; 0x020BDFB8
 	bl _ZN9C3DDevice13setClearColorEthi
 	ldr r0, _020BE0A0 ; =g3DGameChar
 	ldr r0, [r0]
-	bl FUN_0205b398
+	bl _ZN11C3DGameChar10closeFilesEv
 	mov r1, r6
 	ldr r4, _020BE0A4 ; =g3DGameMapObject
 	ldr r0, [r4]
@@ -1722,7 +1722,7 @@ _020BE218:
 	mov r8, #1
 	mov r0, r5
 	mov r1, r8
-	bl FUN_0204451c
+	bl _ZN11CPlayLoader8stepLoadEi
 	mov r0, r5
 	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
@@ -4206,7 +4206,7 @@ FUN_ov0_020c03b4: ; 0x020C03B4
 	str r4, [sp, #0x20]
 	str r7, [sp, #8]
 	ldmia r6, {r1, r2, r3}
-	bl FUN_ov16_020f79ec
+	bl _ZN11CCameraCtrl9setTargetE7VecFx32iil
 	ldr r6, _020C0470 ; =0x020A9C40
 	mov r0, r6
 	bl FUN_02045a60
@@ -4218,7 +4218,7 @@ FUN_ov0_020c03b4: ; 0x020C03B4
 	add r1, sp, #0xc
 	mov r0, r5
 	ldmia r1, {r1, r2, r3}
-	bl FUN_ov16_020f7a8c
+	bl _ZN11CCameraCtrl11setRotationE7VecFx32iil
 	mov r0, r6
 	bl FUN_02045a70
 	movs r1, r0
@@ -4228,7 +4228,7 @@ FUN_ov0_020c03b4: ; 0x020C03B4
 	mov r2, #2
 	mov r3, #0
 	str r4, [sp]
-	bl FUN_ov16_020f7b50
+	bl _ZN11CCameraCtrl11setDistanceEliil
 	add sp, sp, #0x24
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _020C046C: .word gCameraCtrl
@@ -4265,7 +4265,7 @@ _020C0498:
 	add r1, r2, #0x84
 	mov r0, r5
 	ldmia r1, {r1, r2, r3}
-	bl FUN_ov16_020f79ec
+	bl _ZN11CCameraCtrl9setTargetE7VecFx32iil
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, pc}
 _020C04EC: .word gPlayLoader
@@ -4346,7 +4346,7 @@ _020C05CC:
 	add r1, sp, #0xc
 	mov r0, r4
 	ldmia r1, {r1, r2, r3}
-	bl FUN_ov16_020f7a8c
+	bl _ZN11CCameraCtrl11setRotationE7VecFx32iil
 	add sp, sp, #0x18
 	ldmfd sp!, {r4, r5, r6, pc}
 _020C05F8: .word gCameraCtrl
@@ -4439,7 +4439,7 @@ _020C070C:
 	add r1, sp, #0xc
 	mov r0, r4
 	ldmia r1, {r1, r2, r3}
-	bl FUN_ov16_020f7a8c
+	bl _ZN11CCameraCtrl11setRotationE7VecFx32iil
 	add sp, sp, #0x18
 	ldmfd sp!, {r4, r5, r6, pc}
 _020C0738: .word gCameraCtrl
@@ -4631,7 +4631,7 @@ _020C09C4:
 	b _020C0A50
 _020C09D0:
 	mov r0, r8
-	bl FUN_02044560
+	bl _ZN11CPlayLoader12isFadeActiveEv
 	cmp r0, #0
 	movne r0, r5
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
@@ -5105,7 +5105,7 @@ _020C109C:
 	str r3, [sp, #0x4c]
 	str r2, [sp, #8]
 	ldmia r1, {r1, r2, r3}
-	bl FUN_ov16_020f7a8c
+	bl _ZN11CCameraCtrl11setRotationE7VecFx32iil
 	mov r1, #1
 	ldr r0, [sp, #0xc]
 	str r1, [sp, #0x24]
@@ -7206,7 +7206,7 @@ _020C2E28:
 	cmp r7, #0
 	bne _020C2E40
 	ldr r0, _020C3394 ; =0x020AF81C
-	bl FUN_02044560
+	bl _ZN11CPlayLoader12isFadeActiveEv
 	cmp r0, #0
 	moveq r4, #0
 _020C2E40:
@@ -7682,7 +7682,7 @@ FUN_ov0_020c34f0: ; 0x020C34F0
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
 	ldr r0, _020C367C ; =0x020AF81C
-	bl FUN_02044560
+	bl _ZN11CPlayLoader12isFadeActiveEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r5, _020C3680 ; =0x020A9C40
@@ -8129,10 +8129,10 @@ _020C3B3C:
 	ldr r0, _020C3BEC ; =0x020AF81C
 	mov r1, r4
 	str r4, [r7, #0xc]
-	bl FUN_0204451c
+	bl _ZN11CPlayLoader8stepLoadEi
 	ldr r0, _020C3BF0 ; =g3DSpriteCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0211661c
+	bl _ZN13C3DSpriteCtrl7acquireEv
 	ldr r0, _020C3BF4 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7acquireEv
@@ -8429,7 +8429,7 @@ _020C3F58:
 	ldr r4, _020C488C ; =0x020AF81C
 	mov r1, r5
 	mov r0, r4
-	bl FUN_0204451c
+	bl _ZN11CPlayLoader8stepLoadEi
 	mov r0, r4
 	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
@@ -8513,7 +8513,7 @@ _020C40A8:
 	cmp r0, #0
 	bne _020C40E8
 	ldr r0, _020C488C ; =0x020AF81C
-	bl FUN_02044560
+	bl _ZN11CPlayLoader12isFadeActiveEv
 	cmp r0, #0
 	bne _020C40E8
 	ldrb r0, [r9, #0x1f]
@@ -8713,7 +8713,7 @@ _020C4368:
 	bne _020C4458
 	mov r0, r7
 	ldr r7, _020C4884 ; =g2DAdventureLogic
-	bl FUN_02044560
+	bl _ZN11CPlayLoader12isFadeActiveEv
 	cmp r0, #0
 	ldreqb r0, [r9, #0x1f]
 	cmpeq r0, #0
@@ -8770,7 +8770,7 @@ _020C4458:
 	cmp r0, #0
 	bne _020C449C
 	mov r0, r10
-	bl FUN_02044560
+	bl _ZN11CPlayLoader12isFadeActiveEv
 	cmp r0, #0
 	moveq r7, #0
 _020C449C:
@@ -8850,7 +8850,7 @@ _020C45A8:
 	cmp r0, #0
 	bne _020C45D4
 	mov r0, r10
-	bl FUN_02044560
+	bl _ZN11CPlayLoader12isFadeActiveEv
 	cmp r0, #0
 	bne _020C45D4
 	ldrb r0, [r9, #0x1f]
@@ -8870,7 +8870,7 @@ _020C45EC:
 	cmp r0, #0
 	beq _020C46E0
 	mov r0, r10
-	bl FUN_0204462c
+	bl _ZN11CPlayLoader10getEventIdEv
 	cmp r0, #0
 	ldrne r2, [r9, #0x158]
 	cmpne r2, r0
@@ -8964,15 +8964,15 @@ _020C4740:
 	ldr r0, _020C48A8 ; =g3DGameMap
 	mov r1, r6
 	ldr r0, [r0]
-	bl FUN_0205d348
+	bl _ZN10C3DGameMap6updateEm
 	ldr r0, _020C48D4 ; =0x02099F10
 	mov r1, r6
 	ldr r0, [r0]
-	bl FUN_0205bf14
+	bl _ZN13C3DGameEffect6updateEm
 	ldr r0, _020C4888 ; =g3DGameMapObject
 	mov r1, r6
 	ldr r0, [r0]
-	bl FUN_0205ef30
+	bl _ZN16C3DGameMapObject6updateEm
 	cmp r6, #0
 	mov r0, r6, lsl #0xc
 	ble _020C4790
@@ -9002,9 +9002,9 @@ _020C479C:
 	mov r1, r6
 	ldr r4, _020C48DC ; =g3DMagicCamera
 	ldr r0, [r4]
-	bl FUN_02052f9c
+	bl _ZN14C3DMagicCamera6updateEm
 	ldr r0, [r4]
-	bl FUN_02052de4
+	bl _ZN14C3DMagicCamera5applyEv
 	mov r0, r9
 	bl FUN_ov0_020c2dcc
 _020C47F0:
@@ -9571,7 +9571,7 @@ _020C4F84:
 _020C4FBC:
 	ldr r0, _020C5024 ; =g3DSpriteCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_02116650
+	bl _ZN13C3DSpriteCtrl7releaseEv
 	ldr r0, _020C5028 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv
@@ -9648,7 +9648,7 @@ FUN_ov0_020c5054: ; 0x020C5054
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r7
-	bl FUN_02044560
+	bl _ZN11CPlayLoader12isFadeActiveEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, _020C5174 ; =0x0209A3E0
@@ -9739,7 +9739,7 @@ FUN_ov0_020c5180: ; 0x020C5180
 	addne sp, sp, #0x20
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r8
-	bl FUN_02044560
+	bl _ZN11CPlayLoader12isFadeActiveEv
 	cmp r0, #0
 	addne sp, sp, #0x20
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -11563,7 +11563,7 @@ FUN_ov0_020c6ca8: ; 0x020C6CA8
 	ldr r4, _020C6D64 ; =0x020AF81C
 	mov r1, #1
 	mov r0, r4
-	bl FUN_0204451c
+	bl _ZN11CPlayLoader8stepLoadEi
 	mov r0, r4
 	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
@@ -14336,7 +14336,7 @@ _020C9284:
 	cmp r0, #0
 	beq _020C92E8
 	ldr r0, _020C9474 ; =0x020AF81C
-	bl FUN_0204462c
+	bl _ZN11CPlayLoader10getEventIdEv
 	cmp r0, #0
 	bne _020C92E8
 	ldr r0, [r6, #0x10]

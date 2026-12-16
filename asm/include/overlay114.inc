@@ -7,7 +7,7 @@
 .public FUN_ov1_020dbec4
 .public _Z16IsLocalLinkMatchv
 .public FUN_ov1_020db4f0
-.public FUN_ov132_02143c94
+.public _ZN9CUtilGame15markEventSyncedEi
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov1_020dc1f4
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm

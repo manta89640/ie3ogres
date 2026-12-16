@@ -34,9 +34,9 @@
 .public _ZN8Graphics17IsAnyScreenFadingEv
 .public FUN_0204457c
 .public unk_020B581C
-.public FUN_0204451c
+.public _ZN11CPlayLoader8stepLoadEi
 .public _ZN14CScreenManager16getNextSceneMainEv
-.public FUN_ov132_021434f8
+.public _ZN9CUtilGame14isEventPlayingEv
 .public _ZN8Graphics15BlackOutScreensEv
 .public _ZN8Graphics12BlackOutMainEv
 .public _ZN8Graphics11BlackOutSubEv
@@ -242,7 +242,7 @@
 .public _fadd
 .public _fsub
 .public _ffix
-.public unk_0209A720
+.public gFieldEnvData
 .public FUN_ov16_02117454
 .public FUN_ov16_02117304
 .public FUN_ov16_02117390
@@ -260,9 +260,9 @@
 .public FUN_0205faf8
 .public FUN_ov16_020f794c
 .public gCameraCtrl
-.public FUN_ov16_020f79ec
-.public FUN_ov16_020f7a8c
-.public FUN_ov16_020f7b50
+.public _ZN11CCameraCtrl9setTargetE7VecFx32iil
+.public _ZN11CCameraCtrl11setRotationE7VecFx32iil
+.public _ZN11CCameraCtrl11setDistanceEliil
 .public FUN_ov16_020f7c24
 .public FUN_020529d8
 .public FUN_02052b20

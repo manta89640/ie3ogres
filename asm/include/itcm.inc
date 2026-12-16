@@ -3,7 +3,7 @@
 .public FX_Div
 .public FX_SinCosTable_
 .public _ZN9CUtilGame21getCurrentShootRecordEv
-.public FUN_ov132_021434f8
+.public _ZN9CUtilGame14isEventPlayingEv
 .public FUN_02040138
 .public FUN_ov132_02143cd0
 .public FUN_02040170
@@ -34,7 +34,7 @@
 .public _ZN11CLogicThink12FUN_020731a4Ev
 .public FUN_ov126_0212d4b4
 .public FUN_ov16_020f07d0
-.public unk_0209A720
+.public gFieldEnvData
 .public FUN_ov132_0214f5b0
 .public FUN_ov16_020f0728
 .public FUN_ov126_0212d500
@@ -76,7 +76,7 @@
 .public FUN_0206daf8
 .public FUN_ov132_02150900
 .public FUN_ov132_02145de0
-.public FUN_0204462c
+.public _ZN11CPlayLoader10getEventIdEv
 .public FUN_ov132_021491d4
 .public FUN_ov132_021449a4
 .public FUN_ov132_02149210

@@ -93,13 +93,13 @@
 .public _ZN8Graphics17LoadBGPaletteMainEv
 .public GX_LoadBG3Char
 .public _ZN14CBgMenuManager4drawE12EngineSelect
-.public unk_0209A4E0
-.public FUN_02046cb4
+.public gWirelessSendPacket
+.public _ZN13CWirelessUtil11setSyncModeEi
 .public FUN_ov1_020e62c0
 .public FUN_ov1_020e6eac
 .public FUN_ov1_020e5328
 .public _Z14GetUserTeamIdxv
-.public FUN_ov16_020f0634
+.public _Z21GetWirelessRecvPacketii
 .public ov1_020E9482
 .public unk_020A0676
 .public _ZN11CLogicThink11getTeamInfoEi

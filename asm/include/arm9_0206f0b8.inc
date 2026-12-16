@@ -34,7 +34,7 @@
 .public OS_GetMacAddress
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public unk_02091350
-.public unk_0209A720
+.public gFieldEnvData
 .public unk_0209136C
 .public _ZN7Archive13RequestReadExEPKcP9SFileDatalmi
 .public unk_02091388

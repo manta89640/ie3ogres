@@ -661,8 +661,8 @@ FUN_020444dc: ; 0x020444DC
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_020444dc
 
-	arm_func_start FUN_0204451c
-FUN_0204451c: ; 0x0204451C
+	arm_func_start _ZN11CPlayLoader8stepLoadEi
+_ZN11CPlayLoader8stepLoadEi: ; 0x0204451C
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	add r0, r7, #0x6000
@@ -681,10 +681,10 @@ _02044554:
 	add r0, r7, #0x6000
 	str r6, [r0, #0x20c]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_0204451c
+	arm_func_end _ZN11CPlayLoader8stepLoadEi
 
-	arm_func_start FUN_02044560
-FUN_02044560: ; 0x02044560
+	arm_func_start _ZN11CPlayLoader12isFadeActiveEv
+_ZN11CPlayLoader12isFadeActiveEv: ; 0x02044560
 	add r0, r0, #0x6100
 	ldrsb r1, [r0, #0xe9]
 	ldrsb r0, [r0, #0xe8]
@@ -692,7 +692,7 @@ FUN_02044560: ; 0x02044560
 	sub r0, r1, r0
 	and r0, r0, #7
 	bx lr
-	arm_func_end FUN_02044560
+	arm_func_end _ZN11CPlayLoader12isFadeActiveEv
 
 	arm_func_start FUN_0204457c
 FUN_0204457c: ; 0x0204457C
@@ -751,15 +751,15 @@ FUN_02044620: ; 0x02044620
 	bx lr
 	arm_func_end FUN_02044620
 
-	arm_func_start FUN_0204462c
-FUN_0204462c: ; 0x0204462C
+	arm_func_start _ZN11CPlayLoader10getEventIdEv
+_ZN11CPlayLoader10getEventIdEv: ; 0x0204462C
 	add r1, r0, #0x6100
 	ldrsb r1, [r1, #0xe8]
 	add r0, r0, r1, lsl #3
 	add r0, r0, #0x6100
 	ldrsh r0, [r0, #0xae]
 	bx lr
-	arm_func_end FUN_0204462c
+	arm_func_end _ZN11CPlayLoader10getEventIdEv
 
 	arm_func_start FUN_02044644
 FUN_02044644: ; 0x02044644
@@ -1011,7 +1011,7 @@ _02044944:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _02044968
-	bl FUN_ov132_021434f8
+	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
 	addne sp, sp, #0x80
 	movne r0, r5

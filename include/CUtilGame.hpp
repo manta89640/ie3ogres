@@ -34,6 +34,12 @@ struct AntiShootRecord {
     u8 keeperDuel;
 };
 
+struct MatchEventSyncRecord {
+    u32 eventFlags;
+    s16 eventParam;
+    u8 eventType;
+};
+
 class CUtilGame
 {
 public:
@@ -49,6 +55,12 @@ public:
     BOOL isCutsceneActive(void);
     int getMatchActionTimer(void);
     BOOL hasActiveShootOrEvent(int teamIdx, int timer);
+    void setEventCameraMode(BOOL enabled);
+    void setEventUiMode(BOOL enabled);
+    BOOL isEventPlaying(void);
+    int getEventRecordCount(u8 eventType);
+    MatchEventSyncRecord *getActiveEventRecord(void);
+    void markEventSynced(BOOL synced);
     void initMatchState(void);
     void initFieldEntities(void);
     void initUnitModels(void);

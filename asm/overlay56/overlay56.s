@@ -224,7 +224,7 @@ _0211A1FC:
 	ldr r4, _0211A2D4 ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r4]
-	bl FUN_0205a60c
+	bl _ZN11C3DGameChar6updateEm
 	ldr r0, _0211A2D8 ; =gSprAnimCtrl
 	ldr r1, [r4]
 	ldr r0, [r0]
@@ -1026,7 +1026,7 @@ FUN_ov56_0211ad34: ; 0x0211AD34
 	ldr r1, _0211AD7C ; =g3DGameChar
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_0205b340
+	bl _ZN11C3DGameChar9isLoadingEv
 	cmp r0, #1
 	ldmeqfd sp!, {r4, pc}
 	add r1, r4, #0x318
@@ -2442,7 +2442,7 @@ FUN_ov56_0211c0b4: ; 0x0211C0B4
 	str r5, [r0, #0x3f4]
 	str r5, [r0, #0x3f8]
 	ldr r0, [r4]
-	bl FUN_0205b2b8
+	bl _ZN11C3DGameChar9openFilesEv
 	ldr r0, [r4]
 	mov r1, r5
 	bl FUN_0205a5e8
@@ -2472,7 +2472,7 @@ _0211C124:
 _0211C140:
 	ldr r4, _0211C158 ; =g3DGameChar
 	ldr r0, [r4]
-	bl FUN_0205b398
+	bl _ZN11C3DGameChar10closeFilesEv
 	ldr r0, [r4]
 	bl FUN_0205a5f4
 	ldmfd sp!, {r4, pc}

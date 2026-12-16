@@ -10884,7 +10884,7 @@ _02123A6C:
 	bl FUN_ov63_0211a1a4
 	ldr r5, _02123B68 ; =g3DGameChar
 	ldr r0, [r5]
-	bl FUN_0205b2b8
+	bl _ZN11C3DGameChar9openFilesEv
 	mov r4, #0
 	ldr r0, [r5]
 	mov r1, r4
@@ -10968,7 +10968,7 @@ _02123BA0: ; jump table
 _02123BC0:
 	ldr r0, _02123F6C ; =g3DGameChar
 	ldr r0, [r0]
-	bl FUN_0205b340
+	bl _ZN11C3DGameChar9isLoadingEv
 	cmp r0, #1
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -11206,7 +11206,7 @@ _02123F38:
 	ldr r4, _02123F7C ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r4]
-	bl FUN_0205a60c
+	bl _ZN11C3DGameChar6updateEm
 	ldr r0, _02123F70 ; =gSprAnimCtrl
 	ldr r1, [r4]
 	ldr r0, [r0]
@@ -11265,7 +11265,7 @@ _02123FCC:
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldr r4, _021240B0 ; =g3DGameChar
 	ldr r0, [r4]
-	bl FUN_0205b398
+	bl _ZN11C3DGameChar10closeFilesEv
 	ldr r0, [r4]
 	bl FUN_0205a5f4
 	ldr r0, _021240B4 ; =gLogicThink

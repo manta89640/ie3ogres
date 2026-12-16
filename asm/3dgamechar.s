@@ -475,12 +475,12 @@ FUN_0205a5f4: ; 0x0205A5F4
 	mov r4, r0
 	bl FUN_0205aac0
 	mov r0, r4
-	bl FUN_0205b398
+	bl _ZN11C3DGameChar10closeFilesEv
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_0205a5f4
 
-	arm_func_start FUN_0205a60c
-FUN_0205a60c: ; 0x0205A60C
+	arm_func_start _ZN11C3DGameChar6updateEm
+_ZN11C3DGameChar6updateEm: ; 0x0205A60C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r9, r0
 	ldr r0, [r9, #4]
@@ -567,7 +567,7 @@ _0205A728:
 	blt _0205A66C
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0205A738: .word g3DDevice
-	arm_func_end FUN_0205a60c
+	arm_func_end _ZN11C3DGameChar6updateEm
 
 	arm_func_start FUN_0205a73c
 FUN_0205a73c: ; 0x0205A73C
@@ -677,7 +677,7 @@ FUN_0205a87c: ; 0x0205A87C
 	addeq sp, sp, #0x10
 	subeq r0, r10, #1
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-	bl FUN_0205b340
+	bl _ZN11C3DGameChar9isLoadingEv
 	cmp r0, #0
 	addne sp, sp, #0x10
 	subne r0, r10, #1
@@ -900,7 +900,7 @@ _0205ABA0:
 	sub r8, r0, #0x1c
 _0205ABAC:
 	mov r0, r10
-	bl FUN_0205b340
+	bl _ZN11C3DGameChar9isLoadingEv
 	cmp r0, #0
 	addne sp, sp, #0x10c
 	movne r0, #0
@@ -1471,8 +1471,8 @@ _0205B298:
 	bx lr
 	arm_func_end FUN_0205b264
 
-	arm_func_start FUN_0205b2b8
-FUN_0205b2b8: ; 0x0205B2B8
+	arm_func_start _ZN11C3DGameChar9openFilesEv
+_ZN11C3DGameChar9openFilesEv: ; 0x0205B2B8
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x128
 	ldr r6, _0205B338 ; =0x020908FC
@@ -1508,10 +1508,10 @@ _0205B2FC:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0205B338: .word unk_020908FC
 _0205B33C: .word unk_02090924
-	arm_func_end FUN_0205b2b8
+	arm_func_end _ZN11C3DGameChar9openFilesEv
 
-	arm_func_start FUN_0205b340
-FUN_0205b340: ; 0x0205B340
+	arm_func_start _ZN11C3DGameChar9isLoadingEv
+_ZN11C3DGameChar9isLoadingEv: ; 0x0205B340
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x90]
@@ -1536,10 +1536,10 @@ _0205B36C:
 _0205B390:
 	mvn r0, #0
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_0205b340
+	arm_func_end _ZN11C3DGameChar9isLoadingEv
 
-	arm_func_start FUN_0205b398
-FUN_0205b398: ; 0x0205B398
+	arm_func_start _ZN11C3DGameChar10closeFilesEv
+_ZN11C3DGameChar10closeFilesEv: ; 0x0205B398
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	add r0, r4, #0x18
@@ -1554,7 +1554,7 @@ _0205B3B4:
 	subs r5, r5, #1
 	bpl _0205B3B4
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_0205b398
+	arm_func_end _ZN11C3DGameChar10closeFilesEv
 
 	arm_func_start FUN_0205b3cc
 FUN_0205b3cc: ; 0x0205B3CC
