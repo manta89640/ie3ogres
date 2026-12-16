@@ -926,7 +926,7 @@ _0211ABCC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211ABFC: .word gSprButtonCtrl
 _0211AC00: .word ov19_0211C810
-_0211AC04: .word ov93_021253E0
+_0211AC04: .word gConfigPictureRequest
 	arm_func_end FUN_ov19_0211ab94
 
 	arm_func_start FUN_ov19_0211ac08
@@ -1033,7 +1033,7 @@ _0211AD3C:
 	mov r1, #1
 	bl _ZN14CScreenManager8popSceneE12EngineSelect
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211AD80: .word ov93_021253E0
+_0211AD80: .word gConfigPictureRequest
 _0211AD84: .word gGameData
 	arm_func_end FUN_ov19_0211ac08
 
@@ -1373,7 +1373,7 @@ _0211B208:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211B220: .word ov19_0211C820
 _0211B224: .word gAudioPlayer
-_0211B228: .word ov93_021253E0
+_0211B228: .word gConfigPictureRequest
 	arm_func_end FUN_ov19_0211b070
 
 	arm_func_start FUN_ov19_0211b22c

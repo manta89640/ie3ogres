@@ -31,7 +31,7 @@
 .public gAudioPlayer
 .public FUN_ov16_0210e7d0
 .public FUN_ov16_0210e694
-.public ov93_021253E0
+.public gConfigPictureRequest
 .public _ZN14CScreenManager14getCurSceneSubEv
 .public _ZN14CScreenManager15getCurSceneMainEv
 .public _ZN7Archive11TryFinalizeEP9SFileDatai

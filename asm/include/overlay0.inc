@@ -7,7 +7,7 @@
 .public ov112_0212589C
 .public ov105_02127960
 .public ov95_021280B0
-.public ov93_02125340
+.public _ZTV25CSubAdventureScreenConfig
 .public ov106_02125380
 .public ov98_02126430
 .public ov56_02121330

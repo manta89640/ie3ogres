@@ -842,7 +842,8 @@ Overlay overlay92
 Overlay overlay93
 {
 	After overlay57
-	Object main.nef.p/asm_overlay93_overlay93.s.o
+	Object main.nef.p/src_adventurescreen_CSubAdventureScreenConfig.cpp.o
+	Object main.nef.p/asm_overlay93_ov93_data.s.o
 }
 Overlay overlay94
 {

@@ -952,7 +952,7 @@ _020BD82C: .word ov112_0212589C
 _020BD830: .word ov105_02127960
 _020BD834: .word ov95_021280B0
 _020BD838: .word _ZTV25CMainMenuScreenTournament+8
-_020BD83C: .word ov93_02125340
+_020BD83C: .word _ZTV25CSubAdventureScreenConfig+8
 _020BD840: .word ov106_02125380
 _020BD844: .word ov98_02126430
 	arm_func_end FUN_ov0_020bd534
