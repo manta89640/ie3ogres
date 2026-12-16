@@ -386,7 +386,7 @@ _020F73F0:
 	mov r5, #1
 	mov r0, r4
 	mov r1, r5
-	bl _ZN11CCameraCtrl17FUN_ov16_020f74dcEi
+	bl _ZN11CCameraCtrl10updateViewEi
 	str r6, [r4, #0x5dc]
 	mov r0, r4
 	bl FUN_ov16_020f7bf4
@@ -401,7 +401,7 @@ _020F73F0:
 	bl FUN_ov16_020f7fc0
 	mov r0, r4
 	mov r1, r5
-	bl _ZN11CCameraCtrl17FUN_ov16_020f74dcEi
+	bl _ZN11CCameraCtrl10updateViewEi
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020F74C8: .word gConfig
@@ -411,8 +411,8 @@ _020F74D4: .word ov16_021187B0
 _020F74D8: .word 0x01001000
 	arm_func_end _ZN11CCameraCtrl4initEv
 
-	arm_func_start _ZN11CCameraCtrl17FUN_ov16_020f74dcEi
-_ZN11CCameraCtrl17FUN_ov16_020f74dcEi: ; 0x020F74DC
+	arm_func_start _ZN11CCameraCtrl10updateViewEi
+_ZN11CCameraCtrl10updateViewEi: ; 0x020F74DC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0x28
 	mov r9, r0
@@ -602,7 +602,7 @@ _020F77A0: .word 0x0000FFFD
 _020F77A4: .word 0x0000FFF7
 _020F77A8: .word NNS_G3dGlb
 _020F77AC: .word NNS_G3dGlb_cameraMtx
-	arm_func_end _ZN11CCameraCtrl17FUN_ov16_020f74dcEi
+	arm_func_end _ZN11CCameraCtrl10updateViewEi
 
 	arm_func_start _ZN11CCameraCtrl14setPerspectiveElllll
 _ZN11CCameraCtrl14setPerspectiveElllll: ; 0x020F77B0
@@ -643,7 +643,7 @@ _ZN11CCameraCtrl16applyPerspectiveEv: ; 0x020F77E4
 	mov r1, #0
 	bic r3, r3, #0x50
 	str r3, [r2, #0xfc]
-	bl _ZN11CCameraCtrl17FUN_ov16_020f74dcEi
+	bl _ZN11CCameraCtrl10updateViewEi
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, pc}
 _020F7840: .word NNS_G3dGlb_projMtx
@@ -699,7 +699,7 @@ FUN_ov16_020f7894: ; 0x020F7894
 	mov r1, #0
 	bic r3, r3, #0x50
 	str r3, [r2, #0xfc]
-	bl _ZN11CCameraCtrl17FUN_ov16_020f74dcEi
+	bl _ZN11CCameraCtrl10updateViewEi
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, pc}
 _020F7900: .word NNS_G3dGlb_projMtx

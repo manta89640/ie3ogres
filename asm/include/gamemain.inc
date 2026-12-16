@@ -49,7 +49,7 @@
 .public unk_020B5B00
 .public unk_020B5B40
 .public unk_020B5B08
-.public _Z23CameraController_updateP11CCameraCtrli
+.public _ZN16CameraController6UpdateEP11CCameraCtrli
 .public NNS_G3dGeFlushBuffer
 .public FUN_ov16_0211680c
 .public FUN_0205d420

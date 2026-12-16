@@ -5,7 +5,7 @@
 typedef struct {
     VecFx32 pos;
     VecFx32 target;
-    s32 unk18;
+    s32 distance;
     VecFx32 rot;
 } CameraTransform;
 
@@ -16,13 +16,13 @@ typedef struct {
 } CameraBlend;
 
 typedef struct {
-    s32 unk0;
-    VecFx32 unk4;
+    s32 active;
+    VecFx32 amplitude;
     s32 speed;
-    s32 unk14;
+    s32 fadeLength;
     s32 cur;
-    fx32 unk1C;
-} Camera_10C;
+    fx32 end;
+} CameraShake;
 
 typedef struct {
     fx32 fovySin;
@@ -37,8 +37,8 @@ typedef struct {
     fx32 orthoNear;
     fx32 orthoFar;
     VecFx32 camUp;
-    u16 unk38;
-    u16 blendFlags; /* 4: unk, 3: rotation, 2: target, 1:pos */
+    u16 orbitMode;
+    u16 blendFlags; /* 1: pos, 2: target, 4: rotation, 8: distance */
     CameraTransform final;
     CameraTransform base;
     CameraTransform end;
@@ -46,15 +46,15 @@ typedef struct {
     CameraBlend posBlend;
     CameraBlend targetBlend;
     CameraBlend rotBlend;
-    CameraBlend unk100;
-    Camera_10C unk10C;
+    CameraBlend distanceBlend;
+    CameraShake shake;
 } Camera;
 
 class CCameraCtrl
 {
 public:
     /* ov16 0x020f7374 */ void init(void);
-    /* ov16 0x020f74dc */ void FUN_ov16_020f74dc(int delta);
+    /* ov16 0x020f74dc */ void updateView(int delta);
     /* ov16 0x020f77b0 */ void setPerspective(fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 near, fx32 far);
     /* ov16 0x020f77e4 */ void applyPerspective(void);
 

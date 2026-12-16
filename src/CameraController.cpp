@@ -6,7 +6,7 @@
 #include "init/arm9_init.hpp" // IWYU pragma: keep
 // clang-format on
 
-void CameraController_setDefaultPerspective(void)
+void CameraController::SetDefaultPerspective(void)
 {
     fx32 far = FX32_CONST(gConfig.getParam("FARCLIP_LENGTH"));
     if (far == 0) {
@@ -18,7 +18,7 @@ void CameraController_setDefaultPerspective(void)
 // `near` has to stay in a register (mov r4, #0x1000 before the first call):
 // copy propagation must not fold it.
 #pragma opt_propagation off
-void CameraController_setRpgPerspective(void)
+void CameraController::SetRpgPerspective(void)
 {
     fx32 near = FX32_ONE;
     fx32 far  = FX32_CONST(gConfig.getParam("RPG_FARCLIP_LENGTH"));
@@ -40,8 +40,8 @@ void CameraController_setRpgPerspective(void)
 }
 #pragma opt_propagation reset
 
-void CameraController_update(CCameraCtrl *cameraCtrl, int delta)
+void CameraController::Update(CCameraCtrl *cameraCtrl, int delta)
 {
     cameraCtrl->applyPerspective();
-    cameraCtrl->FUN_ov16_020f74dc(delta);
+    cameraCtrl->updateView(delta);
 }

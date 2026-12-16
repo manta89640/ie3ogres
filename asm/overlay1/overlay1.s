@@ -657,7 +657,7 @@ _020BD414:
 	mov r1, #2
 	ldr r2, [r2, #0xc]
 	blx r2
-	bl _Z38CameraController_setDefaultPerspectivev
+	bl _ZN16CameraController21SetDefaultPerspectiveEv
 	ldr r0, _020BD564 ; =0x0209A3E0
 	mov r1, #3
 	str r1, [r0, #0x2c]

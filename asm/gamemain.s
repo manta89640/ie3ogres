@@ -553,7 +553,7 @@ FUN_0202ad64: ; 0x0202AD64
 	ldr r1, _0202AE1C ; =gDeltaTime
 	ldr r0, [r4]
 	ldr r1, [r1]
-	bl _Z23CameraController_updateP11CCameraCtrli
+	bl _ZN16CameraController6UpdateEP11CCameraCtrli
 	bl NNS_G3dGeFlushBuffer
 	ldr r9, _0202AE20 ; =g3DSpriteCtrl
 	ldr r0, [r9]
