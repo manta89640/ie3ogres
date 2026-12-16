@@ -1,0 +1,10 @@
+{
+    "format": "code_offset_size",
+    "compress": true,
+    "entries": [
+        {"code": 0, "file": "ball00000000.nsbmd"},
+        {"code": 1, "file": "ball00000001.nsbmd"},
+        {"code": 10, "file": "ball00000010.nsbmd"},
+        {"code": 11, "file": "ball00000011.nsbmd"}
+    ]
+}

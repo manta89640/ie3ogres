@@ -3,6 +3,8 @@
 #include <cstdlib>
 #include <cstdint>
 #include <cstring>
+#include <algorithm>
+#include <vector>
 
 bool IsCompressed(const void *data)
 {
@@ -199,29 +201,74 @@ void *Compress(void *src, size_t size, CompressionType type, size_t *compressedS
     }
 }
 
-static void FindBestBlockForwards(uint8_t *src, int srcPos, int srcSize, const int minDistance, int *outBestBlockDistance, int *outBestBlockSize)
-{
-    int blockStart = srcPos < 0x1000 ? 0 : srcPos - 0x1000;
-    while (blockStart != srcPos) {
-        int blockSize = 0;
+class ForwardMatchFinder {
+public:
+    ForwardMatchFinder(const uint8_t *src, int srcSize, int minDistance)
+        : src(src), srcSize(srcSize), minDistance(minDistance), head(1 << kHashBits, -1), prev(srcSize, -1)
+    {
+    }
 
-        while (blockSize < 18
-            && srcPos + blockSize < srcSize
-            && src[blockStart + blockSize] == src[srcPos + blockSize])
-            blockSize++;
+    // Same result as scanning the window from its far end: the longest match, ties going to the farthest one.
+    void Find(int srcPos, int *outBestBlockDistance, int *outBestBlockSize)
+    {
+        int maxBlockSize = std::min(18, srcSize - srcPos);
+        if (maxBlockSize < 3)
+            return;
 
-        if (blockSize > *outBestBlockSize
-            && srcPos - blockStart >= minDistance) {
-            *outBestBlockDistance = srcPos - blockStart;
-            *outBestBlockSize = blockSize;
+        while (inserted < srcPos)
+            Insert(inserted++);
 
-            if (blockSize == 18)
-                break;
+        int windowStart = srcPos < 0x1000 ? 0 : srcPos - 0x1000;
+        candidates.clear();
+        for (int blockStart = head[Hash(srcPos)]; blockStart >= windowStart; blockStart = prev[blockStart]) {
+            if (srcPos - blockStart >= minDistance)
+                candidates.push_back(blockStart);
         }
 
-        blockStart++;
+        for (auto it = candidates.rbegin(); it != candidates.rend(); ++it) {
+            int blockStart = *it;
+            int blockSize = 0;
+
+            while (blockSize < maxBlockSize && src[blockStart + blockSize] == src[srcPos + blockSize])
+                blockSize++;
+
+            if (blockSize > *outBestBlockSize) {
+                *outBestBlockDistance = srcPos - blockStart;
+                *outBestBlockSize = blockSize;
+
+                if (blockSize == maxBlockSize)
+                    break;
+            }
+        }
     }
-}
+
+private:
+    static constexpr int kHashBits = 15;
+
+    uint32_t Hash(int pos) const
+    {
+        uint32_t key = (src[pos] << 16) | (src[pos + 1] << 8) | src[pos + 2];
+        return (key * 2654435761u) >> (32 - kHashBits);
+    }
+
+    void Insert(int pos)
+    {
+        if (pos + 3 > srcSize)
+            return;
+
+        uint32_t hash = Hash(pos);
+        prev[pos] = head[hash];
+        head[hash] = pos;
+    }
+
+    const uint8_t *src;
+    int srcSize;
+    int minDistance;
+    int inserted = 0;
+    std::vector<int> head;
+    std::vector<int> prev;
+    std::vector<int> candidates;
+};
 
 static void FindBestBlockBackwards(uint8_t *src, int srcPos, int srcSize, const int minDistance, int *outBestBlockDistance, int *outBestBlockSize)
 {
@@ -247,8 +294,6 @@ static void FindBestBlockBackwards(uint8_t *src, int srcPos, int srcSize, const 
         blockDistance++;
     }
 }
-
-typedef void (*FindBestBlockFunc)(uint8_t *src, int srcPos, int srcSize, const int minDistance, int *outBestBlockDistance, int *outBestBlockSize);
 
 void *CompressLZ(uint8_t *src, int srcSize, int *compressedSize, const int minDistance, bool forwardIteration, bool pad)
 {
@@ -277,7 +322,7 @@ void *CompressLZ(uint8_t *src, int srcSize, int *compressedSize, const int minDi
 
     int srcPos = 0;
     int destPos = 4;
-    FindBestBlockFunc FindBestBlock = forwardIteration ? FindBestBlockForwards : FindBestBlockBackwards;
+    ForwardMatchFinder forwardFinder(src, srcSize, minDistance);
 
     for (;;) {
         uint8_t *flags = &dest[destPos++];
@@ -287,7 +332,10 @@ void *CompressLZ(uint8_t *src, int srcSize, int *compressedSize, const int minDi
             int bestBlockDistance = 0;
             int bestBlockSize = 0;
 
-            FindBestBlock(src, srcPos, srcSize, minDistance, &bestBlockDistance, &bestBlockSize);
+            if (forwardIteration)
+                forwardFinder.Find(srcPos, &bestBlockDistance, &bestBlockSize);
+            else
+                FindBestBlockBackwards(src, srcPos, srcSize, minDistance, &bestBlockDistance, &bestBlockSize);
 
             if (bestBlockSize >= 3) {
                 *flags |= (0x80 >> i);
@@ -315,95 +363,5 @@ void *CompressLZ(uint8_t *src, int srcSize, int *compressedSize, const int minDi
                 return dest;
             }
         }
-    }
-}
-
-// g++ -g ./tools/ie3tools/compression.cpp -std=c++20 -o ./tools/ie3tools/compression && ./tools/ie3tools/compression
-int main(int argc, char **argv)
-{
-    if (strcmp("-h", argv[1]) == 0) {
-show_help:
-        fprintf(stderr, "usage: compression [-h] (-d | -c) input output\n");
-        fprintf(stderr, "\nLZ compression methods.\n");
-        fprintf(stderr, "\noptions:\n");
-        fprintf(stderr, "\tinput\tInput path\n");
-        fprintf(stderr, "\toutput\tOutput path\n");
-        fprintf(stderr, "\t-h\tshow this help message and exit\n");
-        fprintf(stderr, "\t-d\tUncompress.\n");
-        fprintf(stderr, "\t-c\tCompress.\n");
-
-        return 0;
-    } else if (strcmp("-d", argv[1]) == 0) {
-        FILE *file = fopen(argv[2], "rb");
-        if (file == NULL) {
-            fprintf(stderr, "compression: could not open %s\n", argv[2]);
-            exit(-1);
-        }
-        fseek(file, 0, SEEK_END);
-        size_t size = ftell(file);
-        fseek(file, 0, SEEK_SET);
-
-        void *data = malloc(size);
-        if (!data) {
-            exit(-1);
-        }
-        fread(data, size, 1, file);
-        fclose(file);
-
-        size_t uncompSize = GetUncompressedSize(data);
-        void *uncompData = malloc(uncompSize);
-        if (!uncompData) {
-            exit(-1);
-        }
-        if (!Uncompress(uncompData, data)) {
-            fprintf(stderr, "compression: uncompression failed %s\n", argv[2]);
-            exit(-1);
-        }
-        free(data);
-
-        FILE *out = fopen(argv[3], "wb");
-        if (out == NULL) {
-            fprintf(stderr, "compression: could not open %s\n", argv[3]);
-            exit(-1);
-        }
-        fwrite(uncompData, uncompSize, 1, out);
-        fclose(out);
-
-        free(uncompData);
-
-        return 0;
-    } else if (strcmp("-c", argv[1]) == 0) {
-        FILE *file = fopen(argv[2], "rb");
-        if (file == NULL) {
-            fprintf(stderr, "compression: could not open %s\n", argv[4]);
-            exit(-1);
-        }
-        fseek(file, 0, SEEK_END);
-        size_t size = ftell(file);
-        fseek(file, 0, SEEK_SET);
-
-        void *data = malloc(size);
-        if (!data) {
-            exit(-1);
-        }
-        fread(data, size, 1, file);
-        fclose(file);
-
-        size_t compSize;
-        void *compData = Compress(data, size, COMPRESSION_LZ, &compSize);
-
-        FILE *out = fopen(argv[3], "wb");
-        if (out == NULL) {
-            fprintf(stderr, "compression: could not open %s\n", argv[3]);
-            exit(-1);
-        }
-        fwrite(compData, compSize, 1, out);
-        fclose(out);
-
-        free(compData);
-
-        return 0;
-    } else {
-        goto show_help;
     }
 }

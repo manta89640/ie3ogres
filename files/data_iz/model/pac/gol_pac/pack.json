@@ -1,0 +1,10 @@
+{
+    "format": "code_offset_size",
+    "compress": true,
+    "entries": [
+        {"code": 12000000, "file": "gol12000000.pac"},
+        {"code": 12000101, "file": "gol12000101.pac"},
+        {"code": 12000202, "file": "gol12000202.pac"},
+        {"code": 12000303, "file": "gol12000303.pac"}
+    ]
+}

@@ -1,18 +1,17 @@
-prebuilt_files = [
-    'bal_pac.pkb',
-    'bal_pac.pkh',
-    'cmr.pkb',
-    'cmr.pkh',
-    'gol_pac.pkb',
-    'gol_pac.pkh',
-    'mo_pac.pkb',
-    'mo_pac.pkh',
-    'mr_pac.pkb',
-    'mr_pac.pkh',
-    'mv_pac.pkb',
-    'mv_pac.pkh'
+archives = [
+    'bal_pac',
+    'cmr',
+    'gol_pac',
+    'mo_pac',
+    'mr_pac',
+    'mv_pac',
 ]
 
-foreach f : prebuilt_files
-    nitrofs_files += fs.copyfile(f)
+foreach name : archives
+    nitrofs_files += custom_target(name + '_pack',
+        input: name / 'pack.json',
+        output: [name + '.pkb', name + '.pkh'],
+        depfile: name + '.pkb.d',
+        command: [pack_exe, 'archive', '@INPUT@', '@OUTPUT0@', '@OUTPUT1@', '--depfile', '@DEPFILE@'],
+    )
 endforeach

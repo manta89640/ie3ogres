@@ -1,27 +1,27 @@
-prebuilt_files = [
-    'body_no.pac_',
-    'pbb.pkb',
-    'pbb.pkh',
-    'pbf.pkb',
-    'pbf.pkh',
-    'pbh.pkb',
-    'pbh.pkh',
-    'pbs.pkb',
-    'pbs.pkh',
-    'pcm.pkb',
-    'pcm.pkh',
-    'psb.pkb',
-    'psb.pkh',
-    'psf.pkb',
-    'psf.pkh',
-    'psh.pkb',
-    'psh.pkh',
-    'pss.pkb',
-    'pss.pkh',
-    'ptb.pkb',
-    'ptb.pkh'
+archives = [
+    'pbb',
+    'pbf',
+    'pbh',
+    'pbs',
+    'pcm',
+    'psb',
+    'psf',
+    'psh',
+    'pss',
+    'ptb',
 ]
 
-foreach f : prebuilt_files
-    nitrofs_files += fs.copyfile(f)
+foreach name : archives
+    nitrofs_files += custom_target(name + '_pack',
+        input: name / 'pack.json',
+        output: [name + '.pkb', name + '.pkh'],
+        depfile: name + '.pkb.d',
+        command: [pack_exe, 'archive', '@INPUT@', '@OUTPUT0@', '@OUTPUT1@', '--depfile', '@DEPFILE@'],
+    )
 endforeach
+
+nitrofs_files += custom_target('body_no_pack',
+    output: 'body_no.pac_',
+    depfile: 'body_no.pac_.d',
+    command: [pack_exe, 'file', meson.current_source_dir() / 'body_no.pac', '@OUTPUT@', '--compress', '--depfile', '@DEPFILE@'],
+)

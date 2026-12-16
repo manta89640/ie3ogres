@@ -1,6 +1,7 @@
 compression_exe = executable('compression',
     sources: [
         'compression.cpp',
+        'compression_main.cpp',
     ],
     cpp_args: [
         '-std=c++20',
@@ -17,6 +18,21 @@ image_exe = executable('image',
     ],
     cpp_args: [
         '-std=c++20',
+    ],
+    dependencies: [
+        zlib_dep,
+    ],
+    native: true
+)
+
+pack_exe = executable('pack',
+    sources: [
+        'compression.cpp',
+        'pack.cpp',
+    ],
+    cpp_args: [
+        '-std=c++20',
+        '-O2',
     ],
     dependencies: [
         zlib_dep,
