@@ -5146,7 +5146,7 @@ _020C102C:
 	bl FUN_ov4_020c0f88
 	strb r0, [r4, #0x49d]
 	ldr r0, _020C1060 ; =0x0209AEC0
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	str r0, [r4, #0x494]
 	ldmfd sp!, {r4, pc}
 _020C105C: .word gGameData
@@ -7556,7 +7556,7 @@ _020C30D0:
 	cmp r0, #0x12
 	bne _020C30F8
 	ldr r0, _020C31A4 ; =0x0209AEC0
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	cmp r0, #0
 	ldreq r0, [r4, #0x73c]
 	addeq r0, r0, #1
@@ -16731,7 +16731,7 @@ _020CB35C:
 	bl FUN_ov4_020c6024
 _020CB394:
 	ldr r0, _020CB3E4 ; =0x0209AEC0
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	str r0, [r4, #0x494]
 	ldr r0, [r4, #4]
 	add r1, r4, #0x8c
@@ -18825,7 +18825,7 @@ _020CD020:
 	strb r0, [sp, #0x35]
 	ldr r0, _020CD19C ; =0x0209AEC0
 	str r1, [sp, #0x28]
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	str r0, [sp, #0x2c]
 	ldr r0, [r10, #4]
 	add r1, sp, #0x24
@@ -19472,7 +19472,7 @@ _020CDA04:
 	str r1, [sp, #0x28]
 	strb r10, [sp, #0x2c]
 	ldr r5, _020CE350
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	str r0, [sp, #0x24]
 	ldr r0, [r4, #0x4]
 	add r1, sp, #0x1c
@@ -20198,7 +20198,7 @@ _020CE46C:
 	str r2, [sp, #0xC]
 	strb r1, [sp, #0x18]
 	strb r5, [sp, #0x19]
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	str r0, [sp, #0x10]
 	ldr r0, [r4, #0x4]
 	add r1, sp, #0x8

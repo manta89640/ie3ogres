@@ -972,7 +972,8 @@ Overlay overlay118
 Overlay overlay119
 {
 	After overlay57
-	Object main.nef.p/asm_overlay119_overlay119.s.o
+	Object main.nef.p/asm_overlay119_ov119_data.s.o
+	Object main.nef.p/src_playscreen_CSubPlayScreenWc.cpp.o
 }
 Overlay overlay120
 {

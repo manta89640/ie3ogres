@@ -62,5 +62,6 @@ ie3ogre_cpp += files(
     'playscreen/CSubPlayScreenShoot.cpp',
     'playscreen/CSubPlayScreenAntiShoot.cpp',
     'playscreen/CSubPlayScreenTactics.cpp',
+    'playscreen/CSubPlayScreenWc.cpp',
     'ov130.cpp',
 )

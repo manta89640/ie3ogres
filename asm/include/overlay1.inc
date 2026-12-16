@@ -55,7 +55,7 @@
 .public ov118_02125EA0
 .public ov109_0212A6B8
 .public ov121_02125B10
-.public ov119_021256A8
+.public _ZTV16CSubPlayScreenWc
 .public ov114_021262E4
 .public ov115_02126410
 .public _ZTV19CSubPlayScreenShoot
@@ -622,7 +622,7 @@
 .public FUN_ov16_020f0920
 .public FUN_020467ac
 .public unk_020A0670
-.public FUN_020466c0
+.public _ZN13CWirelessUtil14getSignalLevelEv
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi

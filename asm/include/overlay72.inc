@@ -13,7 +13,7 @@
 .public gGameData
 .public _ZN14CScreenManager14getCurSceneSubEv
 .public _ZN8Graphics12FadeSubBlackEl
-.public FUN_020466c0
+.public _ZN13CWirelessUtil14getSignalLevelEv
 .public gWirelessUtil
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
 .public gBgMenuManager

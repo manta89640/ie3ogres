@@ -6,6 +6,7 @@ class CWirelessUtil
 {
 public:
     int getLocalAid(void);
+    int getSignalLevel(void);
     void setSyncMode(int mode);
     void FUN_02047a10(void);
 

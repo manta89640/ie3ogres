@@ -38,7 +38,7 @@
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl15setDepthStepAllEiii
 .public _ZN12C3DPlaneCtrl7setFlagEitb
-.public FUN_020466c0
+.public _ZN13CWirelessUtil14getSignalLevelEv
 .public gGameData
 .public gWirelessUtil
 .public _ZN12C3DPlaneCtrl7setFlagEiitb

@@ -82,7 +82,7 @@ FUN_ov33_02119fcc: ; 0x02119FCC
 	bl FUN_ov33_02119f00
 	strb r0, [r4, #0x59]
 	ldr r0, _0211A008 ; =0x0209AEC0
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	str r0, [r4, #0x50]
 	ldmfd sp!, {r4, pc}
 _0211A008: .word gWirelessUtil
@@ -1522,7 +1522,7 @@ _0211B3C4:
 	mov r0, r4
 	bl FUN_ov33_0211b248
 	ldr r0, _0211B464 ; =0x0209AEC0
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	str r0, [r4, #0x50]
 	ldr r0, [r4, #4]
 	add r1, r4, #0x48

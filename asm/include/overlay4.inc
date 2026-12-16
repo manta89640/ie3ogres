@@ -247,7 +247,7 @@
 .public FUN_0206f6b4
 .public _ZN11AudioPlayer12setBgmVolumeEt
 .public _ZN11AudioPlayer15setEffectVolumeEt
-.public FUN_020466c0
+.public _ZN13CWirelessUtil14getSignalLevelEv
 .public FUN_0204fe00
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_020465fc

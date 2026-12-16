@@ -3,7 +3,7 @@
 .public gSceneParams
 .public FUN_02046370
 .public gRpgWorld
-.public FUN_020466c0
+.public _ZN13CWirelessUtil14getSignalLevelEv
 .public gWirelessUtil
 .public _Z21GetWirelessRecvPacketii
 .public _ZN13CWirelessUtil11getLocalAidEv

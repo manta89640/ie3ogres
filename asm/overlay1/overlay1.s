@@ -1576,7 +1576,7 @@ _020BE11C: .word ov120_02125BDC
 _020BE120: .word ov118_02125EA0
 _020BE124: .word ov109_0212A6B8
 _020BE128: .word ov121_02125B10
-_020BE12C: .word ov119_021256A8
+_020BE12C: .word _ZTV16CSubPlayScreenWc+8
 _020BE130: .word ov114_021262E4
 _020BE134: .word ov115_02126410
 _020BE138: .word _ZTV19CSubPlayScreenShoot+8
@@ -36170,7 +36170,7 @@ _Z22DrawWirelessSignalIconiiPvPt: ; 0x020DBCCC
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, _020DBD34 ; =0x0209AEC0
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	add r0, r5, r0, lsl #3
 	mov r2, #2
 	str r0, [sp]
@@ -36208,7 +36208,7 @@ FUN_ov1_020dbd38: ; 0x020DBD38
 	mov r3, r4
 	bl _ZN14CBgMenuManager8deleteIDE12EngineSelectit
 	ldr r0, _020DBDFC ; =0x0209AEC0
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	mov r1, r10, lsl #0x18
 	mov r10, r1, asr #0x18
 	mov r1, r9, lsl #0x18

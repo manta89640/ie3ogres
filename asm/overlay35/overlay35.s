@@ -92,7 +92,7 @@ FUN_ov35_02119ff4: ; 0x02119FF4
 	bl FUN_ov35_02119f00
 	strb r0, [r4, #0x45]
 	ldr r0, _0211A030 ; =0x0209AEC0
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	str r0, [r4, #0x3c]
 	ldmfd sp!, {r4, pc}
 _0211A030: .word gWirelessUtil

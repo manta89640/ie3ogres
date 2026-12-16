@@ -590,7 +590,7 @@ FUN_ov67_0211a6fc: ; 0x0211A6FC
 	mvneq r0, #0
 	ldmeqfd sp!, {r3, pc}
 	ldr r0, _0211A724 ; =0x0209AEC0
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	ldmfd sp!, {r3, pc}
 _0211A720: .word gGameData
 _0211A724: .word gWirelessUtil

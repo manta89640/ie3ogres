@@ -1,4 +1,4 @@
-.public FUN_020466c0
+.public _ZN13CWirelessUtil14getSignalLevelEv
 .public gWirelessUtil
 .public FUN_ov1_020e62c0
 .public _Z16IsWirelessBattlev

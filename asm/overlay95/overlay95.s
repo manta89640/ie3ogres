@@ -2588,7 +2588,7 @@ FUN_ov95_02127194: ; 0x02127194
 	mov r3, r4
 	bl _ZN14CBgMenuManager8deleteIDE12EngineSelectit
 	ldr r0, _02127244 ; =0x0209AEC0
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	ldr r3, [r7, #0x200]
 	cmp r3, #0
 	addeq sp, sp, #0x20

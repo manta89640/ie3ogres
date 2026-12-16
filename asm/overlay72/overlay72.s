@@ -437,7 +437,7 @@ FUN_ov72_0211a464: ; 0x0211A464
 	streq r0, [r4, #0x7c]
 	ldmeqfd sp!, {r4, pc}
 	ldr r0, _0211A4DC ; =0x0209AEC0
-	bl FUN_020466c0
+	bl _ZN13CWirelessUtil14getSignalLevelEv
 	str r0, [r4, #0x7c]
 	ldmfd sp!, {r4, pc}
 _0211A4DC: .word gWirelessUtil

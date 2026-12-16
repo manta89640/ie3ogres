@@ -226,8 +226,8 @@ _020466A8:
 	bx lr
 	arm_func_end FUN_020466a0
 
-	arm_func_start FUN_020466c0
-FUN_020466c0: ; 0x020466C0
+	arm_func_start _ZN13CWirelessUtil14getSignalLevelEv
+_ZN13CWirelessUtil14getSignalLevelEv: ; 0x020466C0
 	stmfd sp!, {r3, lr}
 	ldr r0, _020466E0 ; =0x020A18A0
 	bl FUN_0203e208
@@ -237,7 +237,7 @@ FUN_020466c0: ; 0x020466C0
 	movgt r0, #3
 	ldmfd sp!, {r3, pc}
 _020466E0: .word unk_020A18A0
-	arm_func_end FUN_020466c0
+	arm_func_end _ZN13CWirelessUtil14getSignalLevelEv
 
 	arm_func_start FUN_020466e4
 FUN_020466e4: ; 0x020466E4

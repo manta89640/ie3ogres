@@ -1,7 +1,7 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gSceneParams
-.public FUN_020466c0
+.public _ZN13CWirelessUtil14getSignalLevelEv
 .public gWirelessUtil
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
 .public gBgMenuManager

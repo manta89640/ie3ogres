@@ -47,7 +47,7 @@
 .public FUN_ov16_020eea8c
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
 .public _ZN14CBgMenuManager8deleteIDE12EngineSelectit
-.public FUN_020466c0
+.public _ZN13CWirelessUtil14getSignalLevelEv
 .public gGameData
 .public gWirelessUtil
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
