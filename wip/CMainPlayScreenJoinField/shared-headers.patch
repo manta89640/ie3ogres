@@ -1,0 +1,153 @@
+diff --git a/include/CLogicThink.hpp b/include/CLogicThink.hpp
+index 1b3b3185..255ac666 100644
+--- a/include/CLogicThink.hpp
++++ b/include/CLogicThink.hpp
+@@ -49,6 +49,7 @@ public:
+     int getMatchType(void);
+     u16 getMatchFieldId(void);
+     STacticsCmdInfo *getTacticsCmdInfo(u16 tacticsId);
++    void registerJoinUnit(int arg1, u16 unitNo, int arg3, int arg4, u32 level, int arg6);
+     int getUnitParam(Unit *unit, int param, int reserved);
+     void FUN_0204eba0(void);
+     void FUN_0206f1e0(void);
+diff --git a/include/CSprButtonCtrl.hpp b/include/CSprButtonCtrl.hpp
+index 7a589d68..29d9a69e 100644
+--- a/include/CSprButtonCtrl.hpp
++++ b/include/CSprButtonCtrl.hpp
+@@ -71,6 +71,8 @@ public:
+     SButton *FUN_ov16_0210e7d0(u16 param1);
+     SButton *FUN_ov16_0210fba4(u16 param1, u16 param2, int x, int y, s16 width, s16 height, u16 priority);
+     SButton *FUN_ov16_0210fbe8(u16 param1, u16 param2, pskey_t set, int priority);
++    void handleKeys(u16 pressed);
++    BOOL isBusy(void);
+ 
+     SButton buttons[50];
+     CSprButtonCtrl_E14 unkE14[34];
+diff --git a/include/CUnitMan.hpp b/include/CUnitMan.hpp
+index ca613893..869cdafa 100644
+--- a/include/CUnitMan.hpp
++++ b/include/CUnitMan.hpp
+@@ -117,6 +117,11 @@ typedef struct Unit {
+ 
+     BOOL isActive(void);
+     BOOL isOnField(void);
++    u32 getUnitId(void);
++    int getRecruitLevel(void);
++    void setRecruitLevel(int level);
++    void setStatusFlag(u32 flag);
++    BOOL hasSpecialFlag(void);
+ } Unit;
+ 
+ class CUnitMan
+@@ -125,6 +130,9 @@ public:
+     CUnitMan();
+     virtual ~CUnitMan();
+ 
++    void removeCompanion(s16 companionIdx);
++    Unit *findUnitByNo(u16 unitNo);
++
+ private:
+     Unit *units;
+     Unit **companions;
+@@ -153,6 +161,7 @@ struct SUniformInfo {
+ 
+ BOOL IsLocalLinkMatch(void);
+ BOOL IsWirelessBattle(void);
++extern CUnitMan *gUnitMan;
+ SUniformInfo *GetUniformInfo(u16 wearNo);
+ BOOL IsUserTeam(int teamIdx);
+ BOOL IsSameTeam(int unitIdxA, int unitIdxB);
+diff --git a/include/CUtilGame.hpp b/include/CUtilGame.hpp
+index 22d42dc8..9ae6cf4c 100644
+--- a/include/CUtilGame.hpp
++++ b/include/CUtilGame.hpp
+@@ -73,6 +73,11 @@ public:
+     void setMatchHudActive(BOOL active);
+     void startMatchClock(void);
+     void resetMatchEvents(void);
++    void resetJoinField(void);
++    void updateFieldState(int arg1, int arg2);
++    void clearFieldState(void);
++    void setCameraCenter(int x, int y);
++    struct Unit *getTeamUnit(int teamIdx, int slot);
+ 
+ private:
+     u8 gameData[0x5C4];
+diff --git a/include/SceneParams.hpp b/include/SceneParams.hpp
+index a710983c..0c19ebbd 100644
+--- a/include/SceneParams.hpp
++++ b/include/SceneParams.hpp
+@@ -15,17 +15,17 @@ typedef struct {
+     u8 unk22;
+     u8 unk23;
+     u32 unk24;
+-    u8 unk28;
+-    u8 unk29;
+-    u8 unk2A;
+-    u8 unk2B;
++    u8 joinTeamIdx;
++    u8 joinTeamSlot;
++    u8 joinParamA;
++    u8 joinParamB;
+     u16 unk2C;
+-    u8 unk2E;
+-    u8 unk2F;
++    u8 joinFlagA;
++    u8 joinFlagB;
+     u8 mini;
+     u8 wireless;
+-    u8 unk32;
+-    u8 unk33;
++    u8 joinFlagC;
++    u8 joinFlagD;
+     u8 unk34;
+     u8 unk35;
+     u8 unk36;
+diff --git a/include/audioplayer.hpp b/include/audioplayer.hpp
+index b44c5df7..be95b5bf 100644
+--- a/include/audioplayer.hpp
++++ b/include/audioplayer.hpp
+@@ -143,7 +143,7 @@ public:
+     BOOL FUN_0202d184(int param1);
+     void fadeOutBgm(int param1, s32 param2);
+     void FUN_0202d228(void);
+-    BOOL FUN_0202d4c4(int param1, const char *filename, s8 param3);
++    BOOL openStream(int param1, const char *filename, s8 param3);
+     void FUN_0202d578(int param1);
+     void playStream(int param1, const char *filename);
+     BOOL FUN_0202d5d4(int param1, int param2);
+diff --git a/src/audioplayer.cpp b/src/audioplayer.cpp
+index c9b7e8d0..551ff52f 100644
+--- a/src/audioplayer.cpp
++++ b/src/audioplayer.cpp
+@@ -1226,7 +1226,7 @@ void AudioPlayer::FUN_0202d228(void)
+     }
+ }
+ 
+-BOOL AudioPlayer::FUN_0202d4c4(int param1, const char *filename, s8 param3)
++BOOL AudioPlayer::openStream(int param1, const char *filename, s8 param3)
+ {
+     FSFileID fileID;
+     char path[32];
+@@ -1257,7 +1257,7 @@ void AudioPlayer::FUN_0202d578(int param1)
+ 
+ void AudioPlayer::playStream(int param1, const char *filename)
+ {
+-    if ((!filename) || (this->FUN_0202d4c4(param1, filename, 0))) {
++    if ((!filename) || (this->openStream(param1, filename, 0))) {
+         this->streamParam[param1].unk24 |= 0x2;
+     }
+ }
+diff --git a/src/movieplayer.cpp b/src/movieplayer.cpp
+index e59a99b9..bd14ed02 100644
+--- a/src/movieplayer.cpp
++++ b/src/movieplayer.cpp
+@@ -100,7 +100,7 @@ BOOL MoviePlayer::playMovie(const char *name, SMovieInfo *movieInfo, BOOL hasNoS
+     unk_020B5B80.frameDisplayed = TRUE;
+ 
+     STD_TSPrintf(filepath, "%s.sad", name);
+-    if (((this->flags & MOVIE_HAS_NO_SOUND) == 0) && (gAudioPlayer.FUN_0202d4c4(0, filepath, 0))) {
++    if (((this->flags & MOVIE_HAS_NO_SOUND) == 0) && (gAudioPlayer.openStream(0, filepath, 0))) {
+         this->flags |= MOVIE_HAS_SOUND;
+     }
+ 
