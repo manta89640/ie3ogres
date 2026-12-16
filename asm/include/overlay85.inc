@@ -97,7 +97,7 @@
 .public FUN_ov132_02144f78
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public gPlayActiveCutinId
-.public ov1_020E9485
+.public gPlayFeverActive
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public FUN_ov1_020dbb44

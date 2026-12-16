@@ -36,6 +36,7 @@ BOOL IsPlayMatchLost(void);
 BOOL IsPlayPeriodValid(void);
 BOOL IsPlayPeriodPk(void);
 void RenderPlayCustomTeamName(struct SCanvas *canvas, int teamIdx);
+void RenderPlayGoalHistory(struct SCanvas *canvas, int teamIdx, const int *indices, int count);
 
 class CPlayLoader
 {
@@ -90,3 +91,4 @@ extern u32 gPlayFrameCount;
 extern u32 gPlayEventCount;
 extern u8 gPlaySubMenuActive;
 extern u8 gPlayMiniHudInitialized;
+extern u8 gPlayFeverActive[2];

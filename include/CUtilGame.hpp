@@ -87,6 +87,10 @@ public:
     struct Unit *getTeamUnit(int teamIdx, int memberIdx);
     BOOL getPkState(SPkState *out);
     u8 getTeamScore(int teamIdx);
+    int getGoalHistoryHead(int teamIdx);
+    int getGoalHistoryCount(int teamIdx);
+    BOOL isGoalHistoryDirty(void);
+    int getFeverGaugeLevel(int teamIdx);
 
 private:
     u8 gameData[0x5C4];

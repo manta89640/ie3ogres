@@ -52,7 +52,7 @@
 .public _ZN11AudioPlayer12FUN_0202c314Eill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public gAudioPlayer
-.public ov1_020E9485
+.public gPlayFeverActive
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
 .public _ZN18CBgMenuRadioButton5resetEv
 .public FUN_ov1_020e5634
@@ -62,12 +62,12 @@
 .public gBgMenuManager
 .public gBgMenuRadioButton
 .public ov1_020E9482
-.public FUN_ov132_02143a40
+.public _ZN9CUtilGame19getGoalHistoryCountEi
 .public _ZN10CAllocator8allocateEmii
-.public FUN_ov132_02143a34
+.public _ZN9CUtilGame18getGoalHistoryHeadEi
 .public FUN_ov132_02143c08
 .public gAllocator
-.public FUN_ov1_020db600
+.public _Z21RenderPlayGoalHistoryP7SCanvasiPKii
 .public DC_FlushRange
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN18CBgMenuRadioButton13releaseButtonEib

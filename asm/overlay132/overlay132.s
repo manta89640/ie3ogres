@@ -10125,15 +10125,15 @@ _ZN9CUtilGame19getEventRecordCountEh: ; 0x02143A28
 	bx lr
 	arm_func_end _ZN9CUtilGame19getEventRecordCountEh
 
-	arm_func_start FUN_ov132_02143a34
-FUN_ov132_02143a34: ; 0x02143A34
+	arm_func_start _ZN9CUtilGame18getGoalHistoryHeadEi
+_ZN9CUtilGame18getGoalHistoryHeadEi: ; 0x02143A34
 	add r0, r0, r1, lsl #2
 	ldr r0, [r0, #0x1dc]
 	bx lr
-	arm_func_end FUN_ov132_02143a34
+	arm_func_end _ZN9CUtilGame18getGoalHistoryHeadEi
 
-	arm_func_start FUN_ov132_02143a40
-FUN_ov132_02143a40: ; 0x02143A40
+	arm_func_start _ZN9CUtilGame19getGoalHistoryCountEi
+_ZN9CUtilGame19getGoalHistoryCountEi: ; 0x02143A40
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	mov r10, r0
 	mov r9, r1
@@ -10174,7 +10174,7 @@ _02143A94:
 _02143AD0:
 	mov r0, r6
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-	arm_func_end FUN_ov132_02143a40
+	arm_func_end _ZN9CUtilGame19getGoalHistoryCountEi
 
 	arm_func_start FUN_ov132_02143ad8
 FUN_ov132_02143ad8: ; 0x02143AD8
@@ -10328,11 +10328,11 @@ _ZN9CUtilGame15markEventSyncedEi: ; 0x02143C94
 	bx lr
 	arm_func_end _ZN9CUtilGame15markEventSyncedEi
 
-	arm_func_start FUN_ov132_02143c9c
-FUN_ov132_02143c9c: ; 0x02143C9C
+	arm_func_start _ZN9CUtilGame18isGoalHistoryDirtyEv
+_ZN9CUtilGame18isGoalHistoryDirtyEv: ; 0x02143C9C
 	ldrb r0, [r0, #0x3b7]
 	bx lr
-	arm_func_end FUN_ov132_02143c9c
+	arm_func_end _ZN9CUtilGame18isGoalHistoryDirtyEv
 
 	arm_func_start FUN_ov132_02143ca4
 FUN_ov132_02143ca4: ; 0x02143CA4
@@ -11771,8 +11771,8 @@ FUN_ov132_02144f78: ; 0x02144F78
 	bx lr
 	arm_func_end FUN_ov132_02144f78
 
-	arm_func_start FUN_ov132_02144f90
-FUN_ov132_02144f90: ; 0x02144F90
+	arm_func_start _ZN9CUtilGame18getFeverGaugeLevelEi
+_ZN9CUtilGame18getFeverGaugeLevelEi: ; 0x02144F90
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -11792,7 +11792,7 @@ FUN_ov132_02144f90: ; 0x02144F90
 	cmp r0, #7
 	movgt r0, #7
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov132_02144f90
+	arm_func_end _ZN9CUtilGame18getFeverGaugeLevelEi
 
 	arm_func_start FUN_ov132_02144fdc
 FUN_ov132_02144fdc: ; 0x02144FDC

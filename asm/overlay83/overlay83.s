@@ -989,7 +989,7 @@ _0211AC8C:
 _0211ACB4: .word gAudioPlayer
 _0211ACB8: .word gGameData
 _0211ACBC: .word gUtilGame
-_0211ACC0: .word ov1_020E9485
+_0211ACC0: .word gPlayFeverActive
 	arm_func_end FUN_ov83_0211aa5c
 
 	arm_func_start FUN_ov83_0211acc4
@@ -1196,7 +1196,7 @@ _0211AF70:
 	ldr r0, _0211B078 ; 0x02099EF0
 	mov r1, r9
 	ldr r0, [r0]
-	bl FUN_ov132_02143a40
+	bl _ZN9CUtilGame19getGoalHistoryCountEi
 	movs r6, r0
 	add r0, r10, r9, lsl #2
 	str r6, [r0, #0x3c]
@@ -1216,7 +1216,7 @@ _0211AFC0:
 	ldr r4, _0211B078 ; 0x02099EF0
 	mov r1, r9
 	ldr r0, [r4]
-	bl FUN_ov132_02143a34
+	bl _ZN9CUtilGame18getGoalHistoryHeadEi
 	sub r1, r6, #1
 	mov r7, r0
 	add r8, r8, r1, lsl #2
@@ -1306,7 +1306,7 @@ _0211B114:
 	mov r0, r1
 	mov r1, r2
 	add r2, sp, #0
-	bl FUN_ov1_020db600
+	bl _Z21RenderPlayGoalHistoryP7SCanvasiPKii
 	add sp, sp, #0x18
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_ov83_0211b080

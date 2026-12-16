@@ -1577,7 +1577,7 @@ _020BE120: .word _ZTV23CSubPlayScreenClearMini+8
 _020BE124: .word ov109_0212A6B8
 _020BE128: .word _ZTV16CSubPlayScreenPk+8
 _020BE12C: .word _ZTV16CSubPlayScreenWc+8
-_020BE130: .word ov114_021262E4
+_020BE130: .word _ZTV20CSubPlayScreenAction+8
 _020BE134: .word _ZTV24CSubPlayScreenActionMini+8
 _020BE138: .word _ZTV19CSubPlayScreenShoot+8
 _020BE13C: .word _ZTV23CSubPlayScreenAntiShoot+8
@@ -4225,7 +4225,7 @@ _020C0564:
 _020C0574: .word gGameData
 _020C0578: .word gUtilGame
 _020C057C: .word gPlayActionTimer
-_020C0580: .word ov1_020E9485
+_020C0580: .word gPlayFeverActive
 _020C0584: .word gAudioPlayer
 _020C0588: .word ov1_020EAAD0
 _020C058C: .word 0x0000407A
@@ -5478,7 +5478,7 @@ FUN_ov1_020c1660: ; 0x020C1660
 	mov r5, #0
 	ldr r0, [r0]
 	mov r1, r5
-	bl FUN_ov132_02144f90
+	bl _ZN9CUtilGame18getFeverGaugeLevelEi
 	cmp r0, #0
 	bgt _020C16EC
 	ldr r1, [r4, #8]
@@ -5506,7 +5506,7 @@ _020C16EC:
 	mov r5, #1
 	ldr r0, [r0]
 	mov r1, r5
-	bl FUN_ov132_02144f90
+	bl _ZN9CUtilGame18getFeverGaugeLevelEi
 	cmp r0, #0
 	bgt _020C1750
 	ldr r1, [r4, #8]
@@ -5529,7 +5529,7 @@ _020C1750:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C1758: .word gBall
-_020C175C: .word ov1_020E9485
+_020C175C: .word gPlayFeverActive
 _020C1760: .word gUtilGame
 _020C1764: .word gGameData
 	arm_func_end FUN_ov1_020c1660
@@ -9128,7 +9128,7 @@ _020C48E8:
 	mov r11, #0
 	ldr r0, [r0]
 	mov r1, r11
-	bl FUN_ov132_02144f90
+	bl _ZN9CUtilGame18getFeverGaugeLevelEi
 	mov r1, r0, lsl #0x10
 	mov r0, r9
 	mov r1, r1, lsr #0x10
@@ -9136,7 +9136,7 @@ _020C48E8:
 	ldr r0, _020C4BEC ; 0x02099EF0
 	mov r1, #1
 	ldr r0, [r0]
-	bl FUN_ov132_02144f90
+	bl _ZN9CUtilGame18getFeverGaugeLevelEi
 	mov r0, r0, lsl #0x10
 	mov r1, r0, lsr #0x10
 	mov r0, r9
@@ -35668,8 +35668,8 @@ _020DB5F8: .word gLogicThink
 _020DB5FC: .word gFont12T
 	arm_func_end _Z24RenderPlayCustomTeamNameP7SCanvasi
 
-	arm_func_start FUN_ov1_020db600
-FUN_ov1_020db600: ; 0x020DB600
+	arm_func_start _Z21RenderPlayGoalHistoryP7SCanvasiPKii
+_Z21RenderPlayGoalHistoryP7SCanvasiPKii: ; 0x020DB600
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x2c
 	mov r5, r0
@@ -35905,7 +35905,7 @@ _020DB96C: .word 0x88888889
 _020DB970: .word 0x66666667
 _020DB974: .word ov1_020E9018
 _020DB978: .word ov1_020E901C
-	arm_func_end FUN_ov1_020db600
+	arm_func_end _Z21RenderPlayGoalHistoryP7SCanvasiPKii
 
 	arm_func_start FUN_ov1_020db97c
 FUN_ov1_020db97c: ; 0x020DB97C
@@ -51563,8 +51563,8 @@ ov1_020E9482:
 	.global gPlaySubMenuActive
 gPlaySubMenuActive:
 	.space 0x02
-	.global ov1_020E9485
-ov1_020E9485:
+	.global gPlayFeverActive
+gPlayFeverActive:
 	.space 0x03
 	.global ov1_020E9488
 ov1_020E9488:

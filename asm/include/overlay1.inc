@@ -56,7 +56,7 @@
 .public ov109_0212A6B8
 .public _ZTV16CSubPlayScreenPk
 .public _ZTV16CSubPlayScreenWc
-.public ov114_021262E4
+.public _ZTV20CSubPlayScreenAction
 .public _ZTV24CSubPlayScreenActionMini
 .public _ZTV19CSubPlayScreenShoot
 .public _ZTV23CSubPlayScreenAntiShoot
@@ -281,7 +281,7 @@
 .public FUN_ov132_02144eac
 .public _Z18GetOpponentTeamIdxv
 .public FUN_ov132_02144d30
-.public FUN_ov132_02144f90
+.public _ZN9CUtilGame18getFeverGaugeLevelEi
 .public _ZN9CUtilGame14setEventUiModeEi
 .public _ZN9CUtilGame18setEventCameraModeEi
 .public _s32_div_f

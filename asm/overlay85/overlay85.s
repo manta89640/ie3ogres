@@ -3093,7 +3093,7 @@ _0211CA98: .word gPlayActiveCutinId
 _0211CA9C: .word gGameData
 _0211CAA0: .word gUtilGame
 _0211CAA4: .word gAudioPlayer
-_0211CAA8: .word ov1_020E9485
+_0211CAA8: .word gPlayFeverActive
 	arm_func_end FUN_ov85_0211c8a4
 
 	arm_func_start FUN_ov85_0211caac
