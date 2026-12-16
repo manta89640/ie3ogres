@@ -65,7 +65,7 @@
 .public FUN_ov131_02140eb4
 .public FUN_02045b74
 .public unk_0209B13C
-.public unk_02099F44
+.public gUtilLogic
 .public unk_020A9C40
 .public unk_020A1248
 .public _ZdlPv

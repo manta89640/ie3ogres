@@ -31,6 +31,8 @@ ie3ogre_cpp += files(
     'random.cpp',
     'archive.cpp',
     'overlay.cpp',
+    'UtilLoader.cpp',
+    'Canvas.cpp',
     'CBgAnimeManager.cpp',
     'CBgMenuRadioButton.cpp',
     'CMotion.cpp',

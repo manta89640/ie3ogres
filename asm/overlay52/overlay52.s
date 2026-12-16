@@ -407,7 +407,7 @@ _0211A490: .word g3DPlaneCtrl
 _0211A494: .word gLogicThink
 _0211A498: .word ov52_02124624
 _0211A49C: .word ov52_02124644
-_0211A4A0: .word unk_02099F44
+_0211A4A0: .word gUtilLogic
 _0211A4A4: .word ov52_02124668
 _0211A4A8: .word ov52_02124684
 	arm_func_end FUN_ov52_0211a214
@@ -1727,7 +1727,7 @@ FUN_ov52_0211b674: ; 0x0211B674
 	bl FUN_ov131_0213dc68
 	mov r0, #1
 	ldmfd sp!, {r3, pc}
-_0211B6A4: .word unk_02099F44
+_0211B6A4: .word gUtilLogic
 	arm_func_end FUN_ov52_0211b674
 
 	arm_func_start FUN_ov52_0211b6a8
@@ -7988,7 +7988,7 @@ _02120C90:
 	bic r1, r1, #0x20
 	strh r1, [r5, #0xb4]
 	ldmfd sp!, {r3, r4, r5, pc}
-_02120CAC: .word unk_02099F44
+_02120CAC: .word gUtilLogic
 _02120CB0: .word 0xCCCCCCCD
 	arm_func_end FUN_ov52_02120be0
 
@@ -8104,7 +8104,7 @@ _02120E3C:
 	bic r1, r1, #0x20
 	strh r1, [r4, #0xb4]
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_02120E5C: .word unk_02099F44
+_02120E5C: .word gUtilLogic
 _02120E60: .word 0xCCCCCCCD
 _02120E64: .word 0x86186187
 	arm_func_end FUN_ov52_02120cb4
@@ -8137,7 +8137,7 @@ FUN_ov52_02120e68: ; 0x02120E68
 	streq r0, [r4, #0x148]
 	mov r0, #1
 	ldmfd sp!, {r4, pc}
-_02120ED0: .word unk_02099F44
+_02120ED0: .word gUtilLogic
 _02120ED4: .word 0xCCCCCCCD
 	arm_func_end FUN_ov52_02120e68
 
@@ -8190,7 +8190,7 @@ _02120F70:
 	bic r1, r1, #0x20
 	strh r1, [r4, #0xb4]
 	ldmfd sp!, {r4, pc}
-_02120F90: .word unk_02099F44
+_02120F90: .word gUtilLogic
 _02120F94: .word 0xCCCCCCCD
 	arm_func_end FUN_ov52_02120ed8
 

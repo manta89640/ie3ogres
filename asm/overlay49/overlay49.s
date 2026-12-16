@@ -1783,7 +1783,7 @@ _0211B7F4:
 	ldrb r2, [r0]
 	add r0, r4, #0xba0
 	mov r3, #1
-	bl FUN_ov16_020f2cf8
+	bl _Z17BuildPracticePathPcPKcii
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _0211B828: .word ov49_0211C940
@@ -2625,7 +2625,7 @@ _0211C3D0: .word g3DPlaneCtrl
 _0211C3D4: .word unk_02099E8F
 _0211C3D8: .word gLogicThink
 _0211C3DC: .word unk_020A1640
-_0211C3E0: .word unk_02099F44
+_0211C3E0: .word gUtilLogic
 	arm_func_end FUN_ov49_0211c2d4
 
 	arm_func_start FUN_ov49_0211c3e4
@@ -2847,7 +2847,7 @@ FUN_ov49_0211c6b0: ; 0x0211C6B0
 	and r1, r1, #0xff
 	bx r12
 _0211C6CC: .word unk_020A1640
-_0211C6D0: .word unk_02099F44
+_0211C6D0: .word gUtilLogic
 _0211C6D4: .word FUN_ov131_021421f4
 	arm_func_end FUN_ov49_0211c6b0
 

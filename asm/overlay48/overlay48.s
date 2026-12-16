@@ -25,7 +25,7 @@ _02119F3C:
 	mov r1, r8
 	mov r2, r10
 	mov r3, r7
-	bl FUN_ov16_020f2cf8
+	bl _Z17BuildPracticePathPcPKcii
 	mov r0, r9
 	mov r1, r6
 	bl _ZN7Archive17ReadNewUncompressEPKcP9SFileData

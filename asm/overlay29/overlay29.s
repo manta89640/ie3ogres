@@ -6139,7 +6139,7 @@ _0211F668:
 _0211F67C: .word gLogicThink
 _0211F680: .word unk_020A108A
 _0211F684: .word gUnitMan
-_0211F688: .word unk_02099F44
+_0211F688: .word gUtilLogic
 _0211F68C: .word unk_0209C220
 _0211F690: .word ov29_02123550
 _0211F694: .word 0xCCCCCCCD

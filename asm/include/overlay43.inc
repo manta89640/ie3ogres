@@ -72,7 +72,7 @@
 .public FUN_0206d4c4
 .public FUN_0204b2f4
 .public FUN_ov131_0213ad10
-.public unk_02099F44
+.public gUtilLogic
 .public _Znam
 .public _ZdaPv
 .public _ZN7Archive5CloseEP9SFileDatai

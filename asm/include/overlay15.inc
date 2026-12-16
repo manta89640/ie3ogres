@@ -30,7 +30,7 @@
 .public FUN_ov131_02140f30
 .public FUN_02045b74
 .public MI_CpuCopy8
-.public unk_02099F44
+.public gUtilLogic
 .public unk_020A9C40
 .public DWC_UpdateConnection
 .public DWC_NdProcess

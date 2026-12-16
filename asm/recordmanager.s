@@ -1757,7 +1757,7 @@ _ZN14CRecordManager10verifySaveEv: ; 0x020617D8
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0xc
 	mov r10, r0
-	bl FUN_ov16_020f2dac
+	bl _Z13LoadUtilLogicv
 	mov r5, #0
 	mov r1, r5
 	add r0, r10, #0x4c

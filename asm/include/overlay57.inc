@@ -178,7 +178,7 @@
 .public FUN_ov16_02110b0c
 .public FUN_ov16_02110b04
 .public gKeysRepeated
-.public unk_02099F44
+.public gUtilLogic
 .public FUN_ov16_020f53b0
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484

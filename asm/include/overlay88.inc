@@ -8,7 +8,7 @@
 .public _ZN8Graphics13FadeMainBlackEl
 .public ov1_020E9482
 .public MI_CpuFill8
-.public FUN_ov16_020f2cf8
+.public _Z17BuildPracticePathPcPKcii
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN7Archive10DeallocateEP9SFileData

@@ -4804,7 +4804,7 @@ _0211E308:
 	add sp, sp, #0x1000
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211E318: .word gLogicThink
-_0211E31C: .word unk_02099F44
+_0211E31C: .word gUtilLogic
 	arm_func_end FUN_ov62_0211de64
 
 	arm_func_start FUN_ov62_0211e320
@@ -5640,7 +5640,7 @@ _0211EF0C: .word gKeysRepeated
 _0211EF10: .word gSprAnimCtrl
 _0211EF14: .word gAudioPlayer
 _0211EF18: .word 0x000040A6
-_0211EF1C: .word unk_02099F44
+_0211EF1C: .word gUtilLogic
 _0211EF20: .word gLogicThink
 _0211EF24: .word ov62_02120C48
 	arm_func_end FUN_ov62_0211e544

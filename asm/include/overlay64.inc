@@ -47,7 +47,7 @@
 .public FUN_0206e9ec
 .public gLogicThink
 .public unk_020A9C40
-.public unk_02099F44
+.public gUtilLogic
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public FUN_ov16_020f5450

@@ -20,7 +20,7 @@
 .public FUN_0206d9b0
 .public FUN_0206d9cc
 .public g2DAdventureLogic
-.public unk_02099F44
+.public gUtilLogic
 .public FUN_ov16_0210e15c
 .public FUN_ov16_0210f468
 .public gKeysRepeated

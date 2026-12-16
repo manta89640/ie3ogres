@@ -224,7 +224,7 @@ _0211A208:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211A23C: .word gSprButtonCtrl
 _0211A240: .word gSprAnimCtrl
-_0211A244: .word unk_02099F44
+_0211A244: .word gUtilLogic
 _0211A248: .word unk_0209A134
 _0211A24C: .word unk_020A1640
 _0211A250: .word gGameData

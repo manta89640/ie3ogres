@@ -57,7 +57,7 @@
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
 .public FUN_ov16_0210efac
 .public FUN_ov131_0213c608
-.public unk_02099F44
+.public gUtilLogic
 .public FUN_ov16_0210ee78
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm

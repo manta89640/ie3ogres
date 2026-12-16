@@ -15,7 +15,7 @@
 .public gSprAnimCtrl
 .public g3DPlaneCtrl
 .public gLogicThink
-.public unk_02099F44
+.public gUtilLogic
 .public _ZN10C3DSprFile8freeVramEi
 .public _ZN10C3DSprFile7releaseEi
 .public _ZN12C3DPlaneCtrl7destroyEi

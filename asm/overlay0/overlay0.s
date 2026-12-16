@@ -1346,7 +1346,7 @@ FUN_ov0_020bdcfc: ; 0x020BDCFC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x24
 	mov r4, r0
-	bl FUN_ov16_020f2e2c
+	bl _Z12LoadUtilGamev
 	bl _ZN16CameraController21SetDefaultPerspectiveEv
 	mov r1, #0x4000000
 	ldr r0, [r1]
@@ -1580,7 +1580,7 @@ FUN_ov0_020bdfb8: ; 0x020BDFB8
 	ldr r0, [r0]
 	bl FUN_02052928
 	bl _ZN16CameraController17SetRpgPerspectiveEv
-	bl FUN_ov16_020f2dac
+	bl _Z13LoadUtilLogicv
 	ldmfd sp!, {r4, r5, r6, pc}
 _020BE094: .word g3DSpriteCtrl
 _020BE098: .word g3DPlaneCtrl
@@ -9150,7 +9150,7 @@ _020C49E8:
 	blt _020C499C
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-_020C49F8: .word unk_02099F44
+_020C49F8: .word gUtilLogic
 _020C49FC: .word gLogicThink
 _020C4A00: .word g2DGChar
 _020C4A04: .word g3DSpriteCtrl

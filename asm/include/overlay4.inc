@@ -291,7 +291,7 @@
 .public FUN_ov131_021421f4
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public _ZN14CBgMenuManager13releaseButtonEi
-.public unk_02099F44
+.public gUtilLogic
 .public unk_0209A070
 .public _ZN18CBgMenuRadioButton10activateGxEh
 .public _ZN18CBgMenuRadioButton12deactivateGxEh

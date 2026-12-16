@@ -1707,7 +1707,7 @@ _0211B660:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211B6A8: .word gLogicThink
 _0211B6AC: .word 0x00002560
-_0211B6B0: .word unk_02099F44
+_0211B6B0: .word gUtilLogic
 	arm_func_end FUN_ov43_0211ae84
 
 	arm_func_start FUN_ov43_0211b6b4

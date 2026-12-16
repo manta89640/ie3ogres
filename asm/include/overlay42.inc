@@ -12,7 +12,7 @@
 .public gLogicThink
 .public gSprButtonCtrl
 .public gSprAnimCtrl
-.public unk_02099F44
+.public gUtilLogic
 .public unk_020A1640
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public FUN_020552dc

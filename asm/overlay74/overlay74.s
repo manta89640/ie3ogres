@@ -1922,7 +1922,7 @@ _0211B968:
 	str r0, [r4, #0x28]
 	ldmfd sp!, {r4, pc}
 _0211B974: .word unk_020A1640
-_0211B978: .word unk_02099F44
+_0211B978: .word gUtilLogic
 	arm_func_end FUN_ov74_0211b800
 
 	arm_func_start FUN_ov74_0211b97c

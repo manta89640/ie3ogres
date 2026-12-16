@@ -8716,7 +8716,7 @@ _020C4100: ; jump table
 	b _020C4138 ; case 7
 _020C4120: .word gWirelessUtil
 _020C4124: .word gBgMenuManager
-_020C4128: .word unk_02099F44
+_020C4128: .word gUtilLogic
 _020C412C: .word gAudioPlayer
 _020C4130: .word unk_020A1640
 _020C4134: .word unk_0209A070
@@ -10229,7 +10229,7 @@ _020C55BC:
 	bl _ZN14CBgMenuManager13releaseButtonEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C55F8: .word gWirelessUtil
-_020C55FC: .word unk_02099F44
+_020C55FC: .word gUtilLogic
 _020C5600: .word unk_020A1640
 _020C5604: .word gAudioPlayer
 _020C5608: .word unk_0209A070
@@ -18863,7 +18863,7 @@ _020CD184: .word ov4_020D85D8
 _020CD188: .word g3DSpriteCtrl
 _020CD18C: .word g2DGChar
 _020CD190: .word 0x0000FFC0
-_020CD194: .word unk_02099F44
+_020CD194: .word gUtilLogic
 _020CD198: .word ov4_020DB69C
 _020CD19C: .word gWirelessUtil
 	arm_func_end FUN_ov4_020cc5dc

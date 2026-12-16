@@ -100,7 +100,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public MIi_CpuClear16
 .public FUN_ov131_0213ade0
-.public unk_02099F44
+.public gUtilLogic
 .public FUN_ov16_020edeb4
 .public FUN_ov16_0210e15c
 .public FUN_ov16_0210f468

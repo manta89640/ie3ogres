@@ -3148,7 +3148,7 @@ _0211CAFC: .word unk_020A9C40
 _0211CB00: .word g3DPlaneCtrl
 _0211CB04: .word 0x00004210
 _0211CB08: .word 0x2AAAAAAB
-_0211CB0C: .word unk_02099F44
+_0211CB0C: .word gUtilLogic
 _0211CB10: .word unk_020AF81C
 	arm_func_end FUN_ov21_0211c688
 
@@ -3522,7 +3522,7 @@ FUN_ov21_0211ce64: ; 0x0211CE64
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211D04C: .word gSprButtonCtrl
 _0211D050: .word gSprAnimCtrl
-_0211D054: .word unk_02099F44
+_0211D054: .word gUtilLogic
 _0211D058: .word g3DPlaneCtrl
 _0211D05C: .word unk_020A9C40
 	arm_func_end FUN_ov21_0211ce64

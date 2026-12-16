@@ -36,8 +36,8 @@
 .public _ZN8Graphics17IsAnyScreenFadingEv
 .public FUN_02029d64
 .public FS_UnloadOverlay
-.public FUN_ov16_020f2e2c
-.public FUN_ov16_020f2dac
+.public _Z12LoadUtilGamev
+.public _Z13LoadUtilLogicv
 .public FUN_02029d98
 .public unk_020B5AE0
 .public unk_0208F898

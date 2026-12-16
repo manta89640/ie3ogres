@@ -3,8 +3,8 @@
 	.include "/include/overlay131.inc"
 
 	.text
-	arm_func_start FUN_ov131_0213acc0
-FUN_ov131_0213acc0: ; 0x0213ACC0
+	arm_func_start _ZN10CUtilLogicC1Ev
+_ZN10CUtilLogicC1Ev: ; 0x0213ACC0
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r2, #0
@@ -20,7 +20,7 @@ FUN_ov131_0213acc0: ; 0x0213ACC0
 	ldmfd sp!, {r4, pc}
 _0213ACF4: .word gConfig
 _0213ACF8: .word ov131_0214C838
-	arm_func_end FUN_ov131_0213acc0
+	arm_func_end _ZN10CUtilLogicC1Ev
 
 	arm_func_start FUN_ov131_0213acfc
 FUN_ov131_0213acfc: ; 0x0213ACFC
@@ -3392,7 +3392,7 @@ _0213DA40:
 	add sp, sp, #0x18c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0213DA58: .word gLogicThink
-_0213DA5C: .word unk_02099F44
+_0213DA5C: .word gUtilLogic
 _0213DA60: .word unk_020A108A
 _0213DA64: .word unk_020A0DB0
 _0213DA68: .word unk_020A0EF8
@@ -3714,7 +3714,7 @@ _0213DEE4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0213DEF8: .word unk_0209C220
 _0213DEFC: .word gLogicThink
-_0213DF00: .word unk_02099F44
+_0213DF00: .word gUtilLogic
 _0213DF04: .word unk_020A108A
 _0213DF08: .word unk_020A0DB0
 _0213DF0C: .word 0x66666667
@@ -9403,7 +9403,7 @@ _02142EEC: .word 0x00000888
 _02142EF0: .word gAllocator
 _02142EF4: .word unk_020A0700
 _02142EF8: .word gLogicThink
-_02142EFC: .word unk_02099F44
+_02142EFC: .word gUtilLogic
 _02142F00: .word unk_02099E93
 _02142F04: .word unk_020A0B00
 _02142F08: .word gGameData
@@ -14219,7 +14219,7 @@ FUN_ov131_021471a0: ; 0x021471A0
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02147218: .word unk_02099F44
+_02147218: .word gUtilLogic
 	arm_func_end FUN_ov131_021471a0
 
 	arm_func_start FUN_ov131_0214721c
@@ -15465,7 +15465,7 @@ FUN_ov131_021482dc: ; 0x021482DC
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148358: .word unk_02099F44
+_02148358: .word gUtilLogic
 	arm_func_end FUN_ov131_021482dc
 
 	arm_func_start FUN_ov131_0214835c
@@ -16309,7 +16309,7 @@ FUN_ov131_02148e88: ; 0x02148E88
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148F00: .word unk_02099F44
+_02148F00: .word gUtilLogic
 	arm_func_end FUN_ov131_02148e88
 
 	arm_func_start FUN_ov131_02148f04

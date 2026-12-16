@@ -64,7 +64,7 @@
 .public unk_020A0DB0
 .public unk_020A0EF8
 .public MI_CpuFill
-.public unk_02099F44
+.public gUtilLogic
 .public MI_CpuCopy8
 .public _u32_div_f
 .public _ZdlPv

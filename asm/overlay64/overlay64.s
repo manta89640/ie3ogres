@@ -539,7 +539,7 @@ _0211A614: .word gLogicThink
 _0211A618: .word unk_020A9C40
 _0211A61C: .word ov64_0211B82C
 _0211A620: .word ov64_0211B828
-_0211A624: .word unk_02099F44
+_0211A624: .word gUtilLogic
 	arm_func_end FUN_ov64_0211a2e4
 
 	arm_func_start FUN_ov64_0211a628

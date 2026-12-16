@@ -93,7 +93,7 @@
 .public FUN_ov131_021419ac
 .public FUN_ov131_02141528
 .public unk_020A9C40
-.public unk_02099F44
+.public gUtilLogic
 .public FUN_ov16_020edf7c
 .public FUN_ov16_0210eb3c
 .public FUN_0206dcd4

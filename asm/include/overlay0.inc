@@ -104,7 +104,7 @@
 .public _ZN5Movie6UpdateEv
 .public GX_ResetBankForBG
 .public FUN_ov16_020f1e14
-.public FUN_ov16_020f2e2c
+.public _Z12LoadUtilGamev
 .public _ZN16CameraController21SetDefaultPerspectiveEv
 .public _ZN9C3DDevice14setEdgeMarkingEi
 .public _ZN9C3DDevice13setClearColorEthi
@@ -137,7 +137,7 @@
 .public FUN_0205b398
 .public _ZN11AudioPlayer12FUN_0202cf00Ei
 .public FUN_02052928
-.public FUN_ov16_020f2dac
+.public _Z13LoadUtilLogicv
 .public gAudioPlayer
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
 .public _ZN11AudioPlayer12FUN_0202b7b4Ev
@@ -370,7 +370,7 @@
 .public FUN_02056a88
 .public FUN_020571e0
 .public FUN_ov16_02116e94
-.public unk_02099F44
+.public gUtilLogic
 .public FUN_020535bc
 .public _ZN10FileSystem12CloseArchiveEi
 .public _ZN6Thread7DestroyEi

@@ -8608,7 +8608,7 @@ _02121818: .word unk_0209A104
 _0212181C: .word unk_020A1640
 _02121820: .word unk_0209A134
 _02121824: .word unk_0209A0FC
-_02121828: .word unk_02099F44
+_02121828: .word gUtilLogic
 _0212182C: .word gGameData
 _02121830: .word unk_0209A0D8
 _02121834: .word unk_02099E91

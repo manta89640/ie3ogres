@@ -4209,7 +4209,7 @@ _0211D860:
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211D878: .word gDungeonManager
-_0211D87C: .word unk_02099F44
+_0211D87C: .word gUtilLogic
 _0211D880: .word gAllocator
 _0211D884: .word ov45_02120ACC
 	arm_func_end FUN_ov45_0211d594

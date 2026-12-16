@@ -40,7 +40,7 @@
 .public FUN_ov16_0210e7d0
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
-.public FUN_ov16_020f2cf8
+.public _Z17BuildPracticePathPcPKcii
 .public unk_02099E8E
 .public FUN_ov16_0210e15c
 .public FUN_ov16_0210f468
@@ -77,7 +77,7 @@
 .public FUN_ov131_021422e4
 .public unk_02099E95
 .public unk_020A1640
-.public unk_02099F44
+.public gUtilLogic
 .public FUN_0205107c
 .public FUN_0204fbe8
 .public FUN_ov16_020efa9c

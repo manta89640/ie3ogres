@@ -90,7 +90,7 @@
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
-.public unk_02099F44
+.public gUtilLogic
 .public FUN_ov131_021421f4
 .public _ZdlPv
 .public FX_Sqrt

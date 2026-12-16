@@ -27,7 +27,7 @@
 .public gAllocator
 .public gFileIO
 .public unk_020B5C60
-.public FUN_ov16_020f2dac
+.public _Z13LoadUtilLogicv
 .public _ZN9CCardCtrl4initE14CARDBackupType
 .public _ZN9CCardCtrl4testEv
 .public _ZN10FileSystem8AllocateEii

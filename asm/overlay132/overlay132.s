@@ -3,8 +3,8 @@
 	.include "/include/overlay132.inc"
 
 	.text
-	arm_func_start FUN_ov132_0213acc0
-FUN_ov132_0213acc0: ; 0x0213ACC0
+	arm_func_start _ZN9CUtilGameC1Ev
+_ZN9CUtilGameC1Ev: ; 0x0213ACC0
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	ldr r2, _0213ADE8 ; =0x021602E8
@@ -87,7 +87,7 @@ _0213ADF4: .word 0x92492493
 _0213ADF8: .word gAllocator
 _0213ADFC: .word 0x00000F78
 _0213AE00: .word unk_0209A13C
-	arm_func_end FUN_ov132_0213acc0
+	arm_func_end _ZN9CUtilGameC1Ev
 
 	arm_func_start FUN_ov132_0213ae04
 FUN_ov132_0213ae04: ; 0x0213AE04

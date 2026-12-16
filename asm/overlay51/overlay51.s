@@ -2551,7 +2551,7 @@ _0211C380:
 	add r0, r9, #1
 	str r0, [r10, #0x11c]
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0211C3A4: .word unk_02099F44
+_0211C3A4: .word gUtilLogic
 	arm_func_end FUN_ov51_0211c30c
 
 	arm_func_start FUN_ov51_0211c3a8
@@ -3447,7 +3447,7 @@ _0211CFB0:
 	add sp, sp, #0x44
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _0211CFD0: .word gSprButtonCtrl
-_0211CFD4: .word unk_02099F44
+_0211CFD4: .word gUtilLogic
 _0211CFD8: .word unk_020A9C40
 _0211CFDC: .word gGameData
 	arm_func_end FUN_ov51_0211ce90

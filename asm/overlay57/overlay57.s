@@ -7152,7 +7152,7 @@ _02120230: .word gSceneParams
 _02120234: .word gSprButtonCtrl
 _02120238: .word gAudioPlayer
 _0212023C: .word unk_02099E98
-_02120240: .word unk_02099F44
+_02120240: .word gUtilLogic
 _02120244: .word unk_020A1640
 	arm_func_end FUN_ov57_0211f914
 
@@ -7991,7 +7991,7 @@ _02120E4C: .word gSprButtonCtrl
 _02120E50: .word gSceneParams
 _02120E54: .word gSprAnimCtrl
 _02120E58: .word unk_02099E98
-_02120E5C: .word unk_02099F44
+_02120E5C: .word gUtilLogic
 _02120E60: .word unk_020A1640
 _02120E64: .word gLogicThink
 _02120E68: .word ov57_02124BEC
@@ -8748,7 +8748,7 @@ _021218FC:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02121934: .word gSceneParams
 _02121938: .word unk_02099E98
-_0212193C: .word unk_02099F44
+_0212193C: .word gUtilLogic
 _02121940: .word unk_020A1640
 _02121944: .word g3DPlaneCtrl
 _02121948: .word gSprButtonCtrl

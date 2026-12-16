@@ -7,7 +7,7 @@
 .public g3DPlaneCtrl
 .public g3DSpriteCtrl
 .public FUN_ov131_0214bd84
-.public unk_02099F44
+.public gUtilLogic
 .public _ZN14CScreenManager15getCurSceneMainEv
 .public _Z14GetCurrentModev
 .public gUtilGame

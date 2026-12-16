@@ -262,13 +262,13 @@ _0211A230:
 	mov r0, r7
 	mov r2, r6
 	mov r3, r4
-	bl FUN_ov16_020f2cf8
+	bl _Z17BuildPracticePathPcPKcii
 	ldr r1, _0211A590 ; =0x02099E8E
 	add r0, sp, #0x38
 	ldrb r2, [r1]
 	ldr r1, _0211A594 ; =0x0211D80C
 	mov r3, r4
-	bl FUN_ov16_020f2cf8
+	bl _Z17BuildPracticePathPcPKcii
 	add r1, sp, #0x2c
 	mov r0, r7
 	bl _ZN7Archive17ReadNewUncompressEPKcP9SFileData

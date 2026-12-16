@@ -340,7 +340,7 @@ _020303F0:
 	mov r0, r4
 	bl FUN_0203ad60
 	ldmfd sp!, {r4, pc}
-_02030434: .word unk_02099F44
+_02030434: .word gUtilLogic
 	arm_func_end FUN_020303bc
 
 	arm_func_start FUN_02030438
@@ -492,7 +492,7 @@ _0203061C:
 	ldr r0, [r0]
 	bl FUN_02052928
 	ldmfd sp!, {r4, pc}
-_0203062C: .word unk_02099F44
+_0203062C: .word gUtilLogic
 _02030630: .word gUtilGame
 _02030634: .word g3DMagicCamera
 	arm_func_end FUN_02030584
@@ -565,7 +565,7 @@ _0203071C:
 	ldmfd sp!, {r4, pc}
 _02030730: .word gDeltaTime
 _02030734: .word 0x000003F3
-_02030738: .word unk_02099F44
+_02030738: .word gUtilLogic
 _0203073C: .word gUtilGame
 	arm_func_end FUN_02030638
 

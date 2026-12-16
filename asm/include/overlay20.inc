@@ -104,7 +104,7 @@
 .public FUN_ov16_020edfd0
 .public gKeysRepeated
 .public gUnitMan
-.public unk_02099F44
+.public gUtilLogic
 .public unk_02099EA4
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484

@@ -4264,7 +4264,7 @@ _0211DB54: .word 0x00000FFF
 _0211DB58: .word gUnitMan
 _0211DB5C: .word unk_020A9C40
 _0211DB60: .word gAudioPlayer
-_0211DB64: .word unk_02099F44
+_0211DB64: .word gUtilLogic
 _0211DB68: .word gLogicThink
 _0211DB6C: .word unk_020AF81C
 _0211DB70: .word unk_02099EA4
@@ -4522,7 +4522,7 @@ _0211DED8:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211DEE8: .word gGameData
 _0211DEEC: .word gLogicThink
-_0211DEF0: .word unk_02099F44
+_0211DEF0: .word gUtilLogic
 _0211DEF4: .word 0x00000FFF
 	arm_func_end FUN_ov50_0211dd28
 

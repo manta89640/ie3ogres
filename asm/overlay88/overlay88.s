@@ -311,7 +311,7 @@ _0211A2BC:
 	mov r2, r11
 	mov r3, r9
 	mla r6, r11, r4, r6
-	bl FUN_ov16_020f2cf8
+	bl _Z17BuildPracticePathPcPKcii
 	add r1, sp, #0x40
 	mov r0, r7
 	bl _ZN7Archive17ReadNewUncompressEPKcP9SFileData

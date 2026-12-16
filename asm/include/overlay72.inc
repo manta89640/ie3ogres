@@ -112,7 +112,7 @@
 .public _ZN18CBgMenuRadioButton14getSelectedIdxEi
 .public FUN_ov131_021421f4
 .public _ZN14CScreenManager8popSceneE12EngineSelect
-.public unk_02099F44
+.public gUtilLogic
 .public unk_02099E91
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE

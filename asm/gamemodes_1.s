@@ -379,10 +379,10 @@ _0202A450:
 	bne _0202A46C
 	cmp r0, #0
 	beq _0202A46C
-	bl FUN_ov16_020f2e2c
+	bl _Z12LoadUtilGamev
 	b _0202A46C
 _0202A468:
-	bl FUN_ov16_020f2dac
+	bl _Z13LoadUtilLogicv
 _0202A46C:
 	ldr r0, [r4, #4]
 	bl FUN_02029d64

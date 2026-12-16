@@ -137,7 +137,7 @@
 .public FUN_0206cc34
 .public FUN_ov131_0213c868
 .public FUN_ov131_021426bc
-.public unk_02099F44
+.public gUtilLogic
 .public unk_020A11DC
 .public FUN_ov131_0213c7e8
 .public FUN_ov131_02142694

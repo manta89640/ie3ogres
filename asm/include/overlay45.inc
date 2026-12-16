@@ -116,7 +116,7 @@
 .public FUN_0206cc94
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN10CAllocator10deallocateEPv
-.public unk_02099F44
+.public gUtilLogic
 .public gAllocator
 .public _Znwm
 .public FUN_0204b540

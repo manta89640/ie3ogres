@@ -77,7 +77,7 @@
 .public FUN_ov131_0213c5fc
 .public gKeysRepeated
 .public gLogicThink
-.public unk_02099F44
+.public gUtilLogic
 .public unk_020AF81C
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484

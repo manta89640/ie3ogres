@@ -1,5 +1,5 @@
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
-.public FUN_ov16_020f2cf8
+.public _Z17BuildPracticePathPcPKcii
 .public MI_CpuCopy8
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData

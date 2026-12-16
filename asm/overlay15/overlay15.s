@@ -997,7 +997,7 @@ _020E0058:
 	add sp, sp, #0xd4
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020E007C: .word unk_020A11DC
-_020E0080: .word unk_02099F44
+_020E0080: .word gUtilLogic
 _020E0084: .word unk_020A9C40
 	arm_func_end FUN_ov15_020dfee8
 

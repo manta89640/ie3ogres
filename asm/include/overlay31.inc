@@ -8,7 +8,7 @@
 .public MI_CpuCopy8
 .public gSprButtonCtrl
 .public gSprAnimCtrl
-.public unk_02099F44
+.public gUtilLogic
 .public unk_0209A134
 .public unk_020A1640
 .public gGameData

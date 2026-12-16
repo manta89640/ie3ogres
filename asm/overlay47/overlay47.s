@@ -4774,7 +4774,7 @@ FUN_ov47_0211e17c: ; 0x0211E17C
 	ldr r1, _0211E2A0 ; =0x0211FBA4
 	add r0, r0, #0x1300
 	mov r3, #1
-	bl FUN_ov16_020f2cf8
+	bl _Z17BuildPracticePathPcPKcii
 	mov r3, #0
 	ldr r1, _0211E2A4 ; =0x0211FBAC
 	add r0, r4, #0x1000

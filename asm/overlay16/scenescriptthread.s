@@ -3,7 +3,7 @@
 .public MI_CpuFill8
 .public _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
 .public gUtilGame
-.public unk_02099F44
+.public gUtilLogic
 .public _ZN18CSceneScriptThread22evaluateArgumentsClearEP12SScriptEventP15UScriptVariable
 .public _ZN19CSceneScriptManager12findFunctionEP18SScriptInstructioniiPl
 .public _ZN19CSceneScriptManager9getThreadEii
@@ -2305,7 +2305,7 @@ FUN_ov16_020ffa88: ; 0x020FFA88
 	streqb r0, [r1, #0xb]
 	moveq r0, #0
 	bx lr
-_020FFAB0: .word unk_02099F44
+_020FFAB0: .word gUtilLogic
 	arm_func_end FUN_ov16_020ffa88
 
 	arm_func_start _ZN18CSceneScriptThread15event_1xxx_2xxxEP12SScriptEventPl
@@ -17398,7 +17398,7 @@ FUN_ov16_0210ca04: ; 0x0210CA04
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0210CA78: .word unk_02099F44
+_0210CA78: .word gUtilLogic
 	arm_func_end FUN_ov16_0210ca04
 
 	arm_func_start FUN_ov16_0210ca7c
@@ -18130,7 +18130,7 @@ _0210D480:
 	add sp, sp, #0x100
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0210D498: .word gLogicThink
-_0210D49C: .word unk_02099F44
+_0210D49C: .word gUtilLogic
 _0210D4A0: .word ov16_02119D54
 _0210D4A4: .word ov16_02119D74
 _0210D4A8: .word gAllocator

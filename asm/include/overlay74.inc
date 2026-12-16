@@ -72,7 +72,7 @@
 .public gGameData
 .public _ZN14CScreenManager13fadeMainBlackEv
 .public FUN_ov131_021421f4
-.public unk_02099F44
+.public gUtilLogic
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
 .public _ZdlPv

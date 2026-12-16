@@ -13,6 +13,9 @@ struct SCanvas {
     bool dirty;
 };
 
+void BuildPracticePath(char *outPath, const char *name, int index, BOOL withVersion);
+void LoadUtilLogic(void);
+void LoadUtilGame(void);
 void FillCanvasScreen(u16 *screen, int width, int height);
 u16 *AllocCanvasScreen(int width, int height);
 void ClearCanvasTiles(SCanvas *canvas);

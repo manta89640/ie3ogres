@@ -37,6 +37,9 @@ struct AntiShootRecord {
 class CUtilGame
 {
 public:
+    CUtilGame();
+    virtual ~CUtilGame();
+
     bool FUN_ov132_02148398(void);
     EncountRecord *getCurrentEncountRecord(void);
     ShootRecord *getCurrentShootRecord(void);
@@ -46,7 +49,21 @@ public:
     BOOL isCutsceneActive(void);
     int getMatchActionTimer(void);
     BOOL hasActiveShootOrEvent(int teamIdx, int timer);
+
+private:
+    u8 gameData[0x5C4];
+};
+
+class CUtilLogic
+{
+public:
+    CUtilLogic();
+    ~CUtilLogic() {}
+
+private:
+    u8 logicData[0x38];
 };
 
 extern CUtilGame *gUtilGame;
+extern CUtilLogic *gUtilLogic;
 int GetMiniBattleRule(void);

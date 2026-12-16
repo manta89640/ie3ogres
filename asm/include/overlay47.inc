@@ -69,7 +69,7 @@
 .public FUN_ov0_020cd104
 .public unk_020A9C40
 .public FUN_ov16_0210f48c
-.public FUN_ov16_020f2cf8
+.public _Z17BuildPracticePathPcPKcii
 .public FUN_ov16_0210e15c
 .public FUN_ov16_0210f468
 .public gSprAnimCtrl

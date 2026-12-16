@@ -2100,7 +2100,7 @@ _0211BB4C:
 _0211BB58: .word g3DPlaneCtrl
 _0211BB5C: .word unk_020A9C40
 _0211BB60: .word ov65_0211CC8C
-_0211BB64: .word unk_02099F44
+_0211BB64: .word gUtilLogic
 _0211BB68: .word gAudioPlayer
 	arm_func_end FUN_ov65_0211b96c
 

@@ -8073,7 +8073,7 @@ FUN_ov46_02120f70: ; 0x02120F70
 	mov r0, r4
 	bl FUN_ov131_021426bc
 	ldmfd sp!, {r4, pc}
-_02120F94: .word unk_02099F44
+_02120F94: .word gUtilLogic
 _02120F98: .word unk_020A11DC
 	arm_func_end FUN_ov46_02120f70
 
@@ -8088,7 +8088,7 @@ FUN_ov46_02120f9c: ; 0x02120F9C
 	mov r0, r4
 	bl FUN_ov131_02142694
 	ldmfd sp!, {r4, pc}
-_02120FC0: .word unk_02099F44
+_02120FC0: .word gUtilLogic
 _02120FC4: .word unk_020A11DC
 	arm_func_end FUN_ov46_02120f9c
 

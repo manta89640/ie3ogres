@@ -150,7 +150,7 @@ _0211A110:
 _0211A11C: .word gLogicThink
 _0211A120: .word gSprButtonCtrl
 _0211A124: .word gSprAnimCtrl
-_0211A128: .word unk_02099F44
+_0211A128: .word gUtilLogic
 _0211A12C: .word unk_020A1640
 	arm_func_end FUN_ov42_02119f00
 
@@ -235,7 +235,7 @@ _0211A230:
 _0211A258: .word g2DAdventureLogic
 _0211A25C: .word gSprButtonCtrl
 _0211A260: .word gSprAnimCtrl
-_0211A264: .word unk_02099F44
+_0211A264: .word gUtilLogic
 _0211A268: .word unk_020A1640
 	arm_func_end FUN_ov42_0211a130
 
@@ -1727,7 +1727,7 @@ _0211B688:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211B6BC: .word ov42_0211FC64
 _0211B6C0: .word gLogicThink
-_0211B6C4: .word unk_02099F44
+_0211B6C4: .word gUtilLogic
 	arm_func_end FUN_ov42_0211b238
 
 	arm_func_start FUN_ov42_0211b6c8

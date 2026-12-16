@@ -189,8 +189,8 @@ gUpdateBrightness:
 	.global sArenaEnd
 sArenaEnd:
 	.space 0x04
-	.global unk_02099F44
-unk_02099F44:
+	.global gUtilLogic
+gUtilLogic:
 	.space 0x04
 	.global sArenaSize
 sArenaSize:

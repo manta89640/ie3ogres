@@ -3792,7 +3792,7 @@ FUN_ov73_0211d418: ; 0x0211D418
 	and r1, r1, #0xff
 	bx r12
 _0211D434: .word unk_020A1640
-_0211D438: .word unk_02099F44
+_0211D438: .word gUtilLogic
 _0211D43C: .word FUN_ov131_021421f4
 	arm_func_end FUN_ov73_0211d418
 

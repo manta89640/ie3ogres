@@ -119,7 +119,7 @@
 .public FUN_0206c7dc
 .public FUN_ov131_0213c764
 .public unk_020A108A
-.public unk_02099F44
+.public gUtilLogic
 .public unk_0209C220
 .public _Znwm
 .public printf

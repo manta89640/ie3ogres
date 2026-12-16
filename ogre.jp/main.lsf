@@ -346,7 +346,8 @@ Overlay overlay16
 	Object main.nef.p/src_random.cpp.o
 	Object main.nef.p/asm_overlay16_ov16_020efa04.s.o
 	Object main.nef.p/asm_overlay16_ov16_graphics.s.o
-	Object main.nef.p/asm_overlay16_ov16_020f2cf8.s.o
+	Object main.nef.p/src_UtilLoader.cpp.o
+	Object main.nef.p/src_Canvas.cpp.o
 	Object main.nef.p/asm_overlay16_ov16_rodata_021178a4.s.o
 	Object main.nef.p/asm_overlay16_archive_sti.s.o
 	Object main.nef.p/src_archive.cpp.o
