@@ -1,0 +1,1306 @@
+{
+  "schema": [
+    {
+      "name": "modelNo",
+      "type": "u8"
+    },
+    {
+      "name": "variant",
+      "type": "u8"
+    },
+    {
+      "name": "reserved",
+      "type": "u8[2]"
+    },
+    {
+      "name": "palettes",
+      "type": "u16[2]"
+    }
+  ],
+  "entries": [
+    {
+      "modelNo": 0,
+      "variant": 0,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        0,
+        0
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 1,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 2,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 3,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 4,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 5,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 6,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 7,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 8,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 9,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 10,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 11,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 12,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 13,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 14,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 24,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 26,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 16,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 15,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 19,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 25,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 1,
+      "variant": 21,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 28,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 3,
+      "variant": 23,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 20,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 18,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 27,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 2,
+      "variant": 22,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 17,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 29,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 30,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 31,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 32,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 33,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 34,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 35,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 36,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 37,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 38,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 39,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 40,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 41,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 42,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 43,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 44,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 45,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 46,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 47,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 48,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 49,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 50,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 51,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 52,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 53,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 54,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 55,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 56,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 57,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 58,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 59,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 60,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 61,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 62,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 63,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 64,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 65,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 66,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 67,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 68,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 69,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 70,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 71,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 72,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 73,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 74,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 75,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 76,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 77,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 78,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 79,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 80,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 81,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 82,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 83,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 84,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 85,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 86,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 87,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 88,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 89,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 90,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 91,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 92,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 93,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 94,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 95,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 96,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 97,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 98,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 0,
+      "variant": 99,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 4,
+      "variant": 1,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 5,
+      "variant": 2,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 6,
+      "variant": 3,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 7,
+      "variant": 4,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 8,
+      "variant": 5,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 9,
+      "variant": 6,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    },
+    {
+      "modelNo": 10,
+      "variant": 7,
+      "reserved": [
+        0,
+        0
+      ],
+      "palettes": [
+        7502,
+        17735
+      ]
+    }
+  ]
+}

@@ -8,8 +8,14 @@ logic_json_tables = files(
     'd_bonus_exp.json',
     'fmtsm.json',
     'gamerule.json',
+    'games.json',
+    'item.json',
+    'lvup_exp.json',
+    'pintro.json',
+    'shoesinfo.json',
     'tacticscmd.json',
     'unitcalc.json',
+    'wearset.json',
 )
 
 foreach json_file : logic_json_tables
@@ -62,7 +68,6 @@ prebuilt_files = [
     'fieldsel.dat',
     'fmt.pkb',
     'fmt.pkh',
-    'games.dat',
     'gloveinfo.dat',
     'gmap01_SPD.dat',
     'gmap02_SPD.dat',
@@ -117,7 +122,6 @@ prebuilt_files = [
     'gmap_load_info.dat',
     'HeadhuntData.dat',
     'HeadhuntList.dat',
-    'item.dat',
     'itemsortlist.dat',
     'item_md.dat',
     'item_pw_adhoc.dat',
@@ -129,7 +133,6 @@ prebuilt_files = [
     'JinmyakuTreasure.dat',
     'livetalk.dat',
     'lvup_command.dat',
-    'lvup_exp.dat',
     'mapidx.dat',
     'missinfo.dat',
     'MLPass.bin',
@@ -141,7 +144,6 @@ prebuilt_files = [
     'palskin3d.dat',
     'palskinface.dat',
     'phone_password.txt',
-    'pintro.dat',
     'PracticeDataF.dat',
     'PracticeGame0F.dat',
     'PracticeGame1F.dat',
@@ -164,7 +166,6 @@ prebuilt_files = [
     'ScoutSpCode.dat',
     'SetEndrollBG.dat',
     'SetRestPoint.dat',
-    'shoesinfo.dat',
     'shootchain.dat',
     'shop.dat',
     'ShopName.dat',
@@ -238,7 +239,6 @@ prebuilt_files = [
     'unitstat.dat',
     'uschool.dat',
     'usearch.dat',
-    'wearset.dat'
 ]
 
 foreach f : prebuilt_files
