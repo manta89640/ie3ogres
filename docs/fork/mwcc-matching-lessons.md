@@ -1,0 +1,567 @@
+# MWCC matching lessons (condensed from pokebw2 and tomocolle)
+
+A practical reference for matching ie3ogres' C++ (mwccarm 4.0-1027, `-wrap:sdk dsi/1.2p1`, ARM, `-O4,p -ipa file
+-inline on,noauto -enum int -char signed -str noreuse -RTTI off -Cpp_exceptions off`, linked by mwld through an
+LSF/LCF). It is organized by what a diff shows, then by lever. Every lesson is tagged with where it was proven:
+
+| Tag | Project | Compiler | Language / mode | Closeness to ie3ogres |
+| --- | --- | --- | --- | --- |
+| [P] | pokebw2 (`docs/matching.md`, `.claude/skills/match-function/levers.md`) | `dsi/1.1p1` = mwccarm **4.0 build 1024** (`mwcc_40_1024` on decomp.me) | C, mostly Thumb, `-O4,p -ipa file -inline on,noauto` | Same compiler generation and flags; pokebw2 found `dsi/1.1p1` to `dsi/1.3p1` give identical code on every game function tried, so its codegen rules should carry over. Thumb-only details (`movs`, `lsls`/`asrs` pairs) translate to ARM `mov`/`lsl`/`asr`. |
+| [T] | tomocolle (`docs/decompiling.md`, `docs/binary.md`) | `2.0/sp2p3` = mwccarm **3.0 build 138** | **C++**, ARM, the same flag set plus `-ipa file` | Older compiler, but the only C++ evidence: vtables, C1/C2, D0/D1/D2, `.sinit`, weak inline emission. |
+| [P-lib] | pokebw2 library code | `2.0/sp2p2`, `1.2/base` | C | Only for version-specific notes. |
+| [S] | sm64ds catalogue quoted by pokebw2 | another mwccarm | - | Untested hypotheses. |
+
+A rule from [T] is a hypothesis here until it moves 4.0-1027's output. Check it on a scratch file with
+`tools/fork/mwcc.sh` first.
+
+---
+
+## 0. Triage first, then fix in this order
+
+Classify the difference before touching code ([P] match-function skill):
+
+| Class | Looks like | Work on |
+| --- | --- | --- |
+| Structural | sizes differ by more than a few instructions; branches, loops, blocks differ | loop form, switch vs `if` chain, early returns, merged tails, inline helpers |
+| Extra or missing instruction | ±1 to 3 instructions: a narrowing shift, a reload, a `mov`, a recomputed address | types (`u8`/`u16`/`int`, signedness, enum), `const`, a value in a local or not |
+| Scheduling | same instructions in another order | `const` pointees, statement order, where locals are initialized, inline helpers |
+| Registers | same instructions, registers swapped | where a variable is first defined, declaration order, split or merged variables |
+| Stack | same code, other `sp` offsets or frame size | declaration order, block scope, by-value temporaries |
+| Bytes match, link or ROM fails | relocations, wrong callee, wrong C1/C2/D0/D1 variant, data in the wrong section | symbols, vtables, weak functions (section 10) |
+
+Fix structural first, then extra instructions, scheduling, registers and stack last: registers and stack slots move
+with every structural change. Before blaming registers, check every literal argument, mask and field offset against
+the asm. In pokebw2, 11 of 18 "register" leftovers of one file were a swapped argument pair, a wrong mask width, a
+struct 4 bytes too small, a `?:` that was two calls or a missing `case 0: break;` [P].
+
+objdiff-style comparison masks relocations, so a call to the wrong function or wrong ctor/dtor variant scores 100%.
+Check relocation targets too: `objcmp.py`'s `~` lines here, `check_relocs.py` in [T].
+
+---
+
+## 1. Registers swapped (same instructions)
+
+How the allocator decides ([T], read out of the 2.0 compiler's allocator and confirmed against the decompiled
+GameCube MWCC `Coloring.c`; [P] measured the same on 4.0):
+
+- Chaitin colouring over virtual registers numbered in creation order. Nodes removed in the first simplify pass are
+  coloured in reverse, so **the value defined last gets the lowest free register first**. Each takes the lowest free
+  scratch register, then callee-saved from r4 up.
+  `a = g(); b = g(); c = g(); h(); use(a,b,c);` gives c=r4, b=r5, a=r6.
+- So to move a value to a lower register, define it later, or define the value that holds that register earlier.
+  Declaration order, use count and range length matter much less than people think (measured in C on test files
+  [T]); in pokebw2's larger functions declaration order and use counts did move things [P]. Try both.
+- An indexed load creates its index register before the index's operands, so in `table[k][1]` the product `k * 20`
+  gets a lower number than `k` [T].
+- A local survives coalescing (keeps its own virtual register) only if it has another use [T].
+
+Levers, roughly in order of how often they paid off:
+
+- **Sweep the declaration order by script**, not by hand: move one declaration line to every position, keep the
+  best, repeat. Took NFL mesh functions from 18 differing instructions to 0 in four rounds; a brute-force over
+  permutations of `int x, endY, endX, dy, dx, px, y;` took `KeyboardCore_MoveCursor` from 153 differing lines to 0
+  [T]. Keep arrays and address-taken structs where they are, since they decide stack slots.
+- **Variables, not values, get colours.** A second loop with its own counter (`for (int i...)` per loop) colours
+  differently from reusing the first loop's counter. One counter reused across two loops keeps a callee-saved
+  register in a loop that calls nothing [T][P].
+- **Write the value at each use vs keep it in a local**: `(u16)(i * 2)` in both calls rather than
+  `int seq = i * 2;`; `mScene->x` at each use rather than a local copy of the pointer; `aid - 1` at each of three
+  uses rather than `int index = aid - 1;` [T][P]. Usually it is the reverse of what you first wrote.
+- **A pointer local vs indexing in place.** A pointer to an element (`T *e = &arr[i];`) costs a callee-saved
+  register; indexing each time does not. Either direction can be the fix [P][T].
+- **Split a variable that two exclusive paths share**, or merge two that should be one. A register per group of
+  assignments that reach the same uses [P].
+- **`MATH_CLAMP` / `MATH_MIN` / `MATH_MAX`** (a conditional expression yielding a fresh temporary) colours
+  differently from an if/else on the variable: try the SDK macros before permuting declarations [T].
+- **Signedness and width**: two offsets stepped alike swap registers between `u32` and `int`; an `int` index vs
+  `u32` index changes strength reduction and the hoisted zeros' registers [P][T].
+- **A cast in an initializer**: `NFLWork *work = (NFLWork *)sNFLWork;` took r4 where the plain initializer left it
+  last [T].
+- **Chained stores** `a = b = TRUE;` share one register; separate statements may not [P]. But see "block scheduled
+  twice" in section 3: chained assignment can also be the cause of a mismatch [T].
+- **A ternary vs default-then-override**: `x = k != 0 ? TRUE : FALSE;` allocates differently from
+  `x = FALSE; if (k) x = TRUE;` [P].
+- **Move code into a `static inline` helper** (or out of one), especially when a sibling function's shape is
+  already known: the helper's parameters are fresh variables [P][T].
+- **`const` on a pointer parameter of an inline or callee** changes which loads are reused and therefore which
+  values live in callee-saved registers [P].
+- When instructions are right but registers rotate in a clamp or a loop of inlined ctors and nothing moves it,
+  record it and move on (tomocolle's `AlbumScene` ctor stayed at 97.9%) [T].
+
+---
+
+## 2. An extra or missing instruction (`mov`, narrowing, reload, recomputed address)
+
+- **Narrowings** (`lsl #16; lsr #16`, `lsl #24; asr #24`) come from a `u8`/`u16`/`s16` local, parameter or return
+  type. A caller narrows arguments for narrow parameters, so an argument passed without them is for a wider one
+  [P]. A `u16` field set from an `int` needs the cast written: `mId = (u16)mChosenId` [T].
+- **An extra `mov` into a fresh register**: a product or shift assigned to its own variable goes to a new register
+  with its operand copied (`mov r2, r1; mul r2, r0`), while a product used in place multiplies into the operand's
+  register [P]. Same for `x <<= n` (in place) vs an inline returning `x << n` (new register) [P].
+- **A `mov` of a value into an argument register before a call and never used**: the prototype is missing a
+  parameter. A caller that leaves an argument register untouched across a call is passing it [P][T]. Read the
+  callee's prologue for `mov rN, r3`.
+- **A tail call (`ldr ip, =f; bx ip`) where ours saves lr and `bl`s**: the call has four register arguments, or the
+  result was kept in a local (`result = f(); return result;` kept a tail call out of the shared epilogue) [P][T].
+- **A reload after a store** that ours does not have: dsi/1.1 reused the stored register where later 4.0 builds
+  reload, so on 4.0-1027 that reload is the compiler, not `volatile` [P]. A field written then reused:
+  `mPrev = mHeld; mTrig = (mPrev ^ held) & held;` forwards the store; using `mHeld` twice loads it again [T].
+- **`const` table reads**: reads at a constant index are folded into immediates; reads inside a loop (even an
+  unrolled one) and reads through a pointer to the entry are not. `sTable[K].f` vs `const T *e = &sTable[K]; e->f`
+  differs by tens of bytes [P].
+- **A local `const` aggregate** is copied from `.rodata` with `ldm`/`stm`; a file `static const` of the same value
+  is folded into immediates [T].
+- **Two literals for one object** in a function: the object is a `static` of the file (one literal for the access,
+  one for the address passed on); an `extern` shares one literal [P].
+- **Address offsets folded into the literal** (`ldr r0, =table+0x2`): mwcc folds `&table[1]` and `table + 1`, but
+  not after a pointer cast (`(const u16 *)wide + 1`) or through an inline accessor returning `&arr[i]` [T].
+  `&this->mMember` is rematerialised at each use; `(u8 *)this + 0x2A49C` is kept in a register [T].
+- **A null check that the original has and ours does not** (`adds; addne`) is a pointer conversion to a base class.
+  Converting a reference instead (`Base &b = *d; return &b;`) has no test [T].
+- **Booleans materialised again and again** (`moveq #1; movne #0; cmp #0`) are nested inline functions returning
+  `BOOL`, each `&&` inside one [T]. `return (BOOL)(a >= b);` vs `if (a >= b) return TRUE; return FALSE;` changes
+  whether the 0/1 is materialised [P].
+- **Masks**: `x &= ~FLAG` gives `bic`; `x &= mask` on a narrow field narrows the mask, `x = x & mask` does not [P].
+- **Division**: read the shift after the magic multiply (`smull` by 0x2AAAAAAB then `asr #2` is `/ 24`, not `/ 6`)
+  [T]. Division and modulo call `_s32_div_f` / `_u32_div_f` by signedness; `u8`/`u16` promote to signed `int` [P].
+
+---
+
+## 3. Instructions in another order (scheduling)
+
+The scheduler ([T], read from the 2.0 binary, replayed cycle-exactly on >99% of blocks of several files):
+
+- Unit is the basic block; **a call does not end a block**, it is a barrier. A function without branches is one
+  block, and every call in it affects scheduling of every statement after it.
+- Ready instructions are taken in **source evaluation order**, overridden by, in order: critical path, "frees more
+  successors", longer latency path, then (pre-RA only) rank: copies < stores/compares/branches < ALU and calls <
+  loads < constants and addresses.
+- **Pressure mode**: once a running register-pressure counter reaches 14, the rules flip and ties go to source
+  order. Each call's argument set-up adds to the counter, so a long block with many calls flips mode part way
+  through. That is why a schedule changes with unrelated code earlier in the function.
+- Memory dependences come from alias analysis: two accesses through the same base at disjoint offsets are
+  independent; through different base expressions (even two different globals) they may alias and keep order.
+  **Writing a field through another pointer, or the global instead of a local pointer, adds ordering edges.**
+- Latencies (ARM9 model): `ldr` 2, `ldrb/ldrh/ldrsb/ldrsh` 3, `mul`/`mla` 6, long multiplies 7, branches/calls 3.
+
+Levers:
+
+- **A load moves above stores only when the pointee is `const`.** A load scheduled early in the original points to a
+  `const` parameter or a `const T *` in an inline [P]. mwcc silently accepts passing `const void *` to `T *`, so
+  hunt dropped `const`s with clang `-fsyntax-only` [P].
+- **Statement order is the first thing to try** for independent stores and loads; in initialization code the
+  original's store order is usually the source order. Brute-force all orders of 3 to 4 independent statements if
+  needed [P][T].
+- **Initializations are scheduled where they are written**: `int i = 0;` declared after a call vs `for (i = 0; ...)`
+  [P]. `int next; BOOL go; go = FALSE; next = 0x44;` orders differently from initialized declarations [T].
+- **Arithmetic in its own statement before the call** vs inside the argument list: `hour -= tens * 10; f(hour);`
+  rather than `f(hour - tens * 10)` [T].
+- **Operand order**: an addition generates its left operand first unless the right contains a call. `f(b) == f(a)`
+  calls in that order but compares the other way; assign both to locals to fix the `cmp` order. `value += step`
+  gives `add r5, r0, r5` where `get() + step` does not [T]. The operand order of `*` decides which is loaded first
+  [P].
+- **Inlined calls bind their arguments last to first, and a member call binds `this` last** [T]. So moving a pointer
+  from `this` to the last parameter of a static inline changes when it is read.
+- **A block scheduled twice**: a chained assignment (`mHAlign = mVAlign = 1;`) creates a copy that coalescing
+  removes, which makes the block get rescheduled after register allocation. Writing two statements matched four
+  scene `Init`s at once [T]. When the first-pass order is right but the output is not, look for a deletable copy.
+- **A nested call in another call's arguments** is made after the outer call's other arguments; if the original
+  makes it first, its result was a local [P].
+- A store before an argument load in a function full of calls: compare the pressure counter, not the source
+  [T]. That one has no fix yet.
+
+---
+
+## 4. Stack slots or frame size
+
+- Stack locals are laid out by declaration order, **the first declared at the highest address** [T][P]. Locals of
+  different sizes do not follow declaration order alone; by-value temporaries and inline locals sit below the
+  caller's own locals [T].
+- **Block-scoped locals sit below (in [T]) / above (in [P]) the function-scope ones**. Moving a declaration into or
+  out of a block is a strong slot lever either way.
+- **Dead copies of a by-value struct** (vectors, points) are the natural source of extra slots: `SetPos(FxVec(x, y))`
+  leaves two dead copies on the caller's stack; a by-value setter that copies its parameter into a local gives
+  three [T]. An inline that takes the struct by value gives fresh slots per call [T][P]. Pass `const T &` to remove
+  them, or by value to add them.
+- **A struct local whose address does not survive the optimizer is split into one variable per member** and its
+  members land in the lowest slots. An initializer, a real call with `&s`, or a pointer live across blocks keeps it
+  whole [P].
+- Spilled variables get slots in the order they are first assigned (small functions); in big switches declarations
+  count too [P].
+- A struct local keeps its slot even when it only passes through, so a frame bigger than the locals explain holds one
+  [P].
+- `ATTRIBUTE_ALIGN(32)` on a large static changes how functions address it [T].
+
+---
+
+## 5. Loops
+
+- **`while (cond)` is rotated**: a copy of the test before the loop, the test at the bottom. A loop that tests once
+  at its top is `for (;;)` / `while (TRUE)` with a `break` [P].
+- **A loop entered with a `b` to its bottom test** (not rotated) at `-O4`: the function was compiled at a lower
+  optimization level. In pokebw2 `#pragma optimization_level 1` reproduced the whole shape; in tomocolle
+  `#pragma optimization_level 2` around the function (then `#pragma optimization_level reset`) matched several
+  functions that no `volatile`, counter type or loop form could [P][T]. At `-O2,p` no loop is rotated [P].
+- **Strength reduction**: mwcc does not turn indexed loops into stepped pointers unless it can; when the original
+  recomputes `mla i, #10` per use but ours steps a pointer, index with `u32` (`arr[(u32)i]`) or through a static
+  inline taking `u32` [T]. A row pointer recomputed per pass: index as a 2D array `((u16 (*)[32])p)[y][x]` [T].
+- **A loop that runs once is unrolled** when counter and bound have the same signedness;
+  `int i < NELEMS(x)` (unsigned bound) keeps the loop [P]. A loop of one is often an array of one in C++
+  (`MessageWindow mWindow[1];`) [T].
+- **Bounds**: `i <= N - 1` computes the bound once and tests `ble`; `i < N` tests `blt`. `!=` gives `beq` before
+  and `bne` after [P]. A bound written in the `for` condition allocates differently from one in a local [P].
+- **Enum-typed counters**: mwcc does not propagate constants into enum-typed variables, so a constant-bound loop that
+  still tests before the first pass has an enum counter [P].
+- **Invariants**: a value an inner loop computes from the outer counter alone is hoisted into the inner preheader; a
+  load hoisted one level only was written in the middle loop's body [P]. A sum written into one local before the
+  loop schedules differently from two locals added inside it [T].
+- **Predicated search loops**: `while (x < t[i] && ++i < 7) {}` gives the original's `addlt; cmplt; blt` where
+  `while (x < t[i]) { if (++i >= 7) break; }` does not [T].
+- A count reloaded at the bottom of every pass but not before the first: the only form found was a `volatile`
+  read in the bottom test, accepted in [T] as a last resort with a comment.
+
+---
+
+## 6. Switches and branch layout
+
+- **Cases are laid out in source order**, compares stay sorted by value. A switch whose `default:` code comes first
+  had `default:` written first [P].
+- **Jump table vs compare tree depends on every case value, including empty cases.** A sparse switch needs its
+  empty case to keep the jump table: cases 0, 1, 3 compile to compares; add `case 2: break;` for the four-entry
+  table [T][P]. MWCC 2.0 emits a table only when every value of the range has a label [P-lib].
+- Tree builder ([P], 4.0): ranges built left to right while density (cases/span) > 0.4; a range of four or more is a
+  jump table; the tree is balanced with pivot at `(n - 1) / 2`.
+- **The density test runs in x87 floating point.** Under wibo 1.2.0 (64-bit precision) a range of density exactly
+  0.4 failed where the real compiler (53-bit, Win32 default) passed. ie3ogres runs mwccarm under **wine**, which
+  should start at the Win32 default; if a "gap of 4" switch refuses to match, suspect the host before the source
+  [P].
+- A jump table that takes `-1` in (`add r0, #1; cmp`) switches on a signed value; a `u32` switch tests `-1` apart
+  [P].
+- A case that ends in the same code as another is merged into it (its end moves); listing empty cases keeps a table
+  where identical bodies would merge [P].
+- `if/else if` chain vs `switch`: all the tests first (`cmp; beq` each) is a switch; a test before each body (`cmp;
+  bne`) is an `if` chain. `cmp #0; beq A; cmp #1; beq B` over a step counter is a two-case switch [P][T].
+- **A switch gives branches where if/else gives conditional moves** for small value-assigning cases [T].
+- **Blocks are laid out in source order.** `bne` over a `b` to the end at the top: the body is in an `if`, not after
+  an early return [P]. Two branches each ending with the same store and return: a `return;` in the first branch
+  keeps them apart, a shared tail merges them [T].
+- Identical statements in different branches are merged (cross-jumping), so a jump into the middle of another block
+  means the same code was written there [P].
+- A `default:` that holds a lone `b end` block (the IR chained jumps through it): `#pragma opt_dead_assignments off`
+  with a dead assignment in the default reproduced it [T].
+- A redundant `else if (x >= N)` after `if (x < N)` makes a conditional return (`poplt`) by reusing the first
+  compare [T].
+
+---
+
+## 7. Literal pool and address formation
+
+- Literal pool entries follow the order of first use in the scheduled code. Two pool entries for one address: one is
+  an object's end (`&keys[N]` = object + size) or the object is a file `static` (see section 2) [T][P].
+- A global's address loaded at entry into a callee-saved register and used across cases: a local pointer at the top
+  (`Camera *camera = &gCamera;`). A plain local pointer to a global may be propagated away;
+  `T *const p = &gGlobal;` keeps it, `T *p = &gGlobal;` is propagated [T].
+- Under `-ipa file`, a file's own statics of one section are reached from a shared anchor
+  (`ldr r0, =base; ldr r1, [r0, #0xc]`), another file's global by its own address. That tells file boundaries
+  [P][P-lib]. A static's base reloaded from the pool at each use means every callee-saved register was taken [P].
+- `#pragma opt_propagation off` around a function keeps constants and addresses in callee-saved registers across
+  calls [T].
+- Literal pools dumped mid-function go after an unconditional branch [P].
+- Constants: `(position.y + i * 20) << FX32_SHIFT` recomputed per pass vs `y += 20` strength-reduced [T].
+
+---
+
+## 8. Struct copies and by-value objects
+
+- **A struct assignment loads every field before storing any** (`ldr; ldr; str; str`), and copies with
+  `ldm`/`stm` when large enough. Separate `ldr`/`str` pairs per field are separate assignments; loads of z, y, x
+  first and then three stores is NitroSDK's `VEC_Set` [P].
+- A class's implicit assignment copies a base class field by field and a member struct as one block. A copy that
+  moves a prefix as a block then a few fields is a class holding the record as a member [T].
+- `mEye = GetEye();` copies from the call's return slot field by field; `VecFx32 eye = GetEye(); mEye = eye;` adds a
+  copy and a larger frame [T].
+- A struct argument split between r2/r3 and the stack is always copied through a temporary below `sp` first
+  (`sub r3, sp, #8; ldm; stm`). If the original loads it straight into r2/r3, the callee takes a smaller struct
+  plus a word [T].
+- Byte-by-byte `ldrb`/`strb` copies of a literal are `memcpy(p, "inf", 4)`; `strcpy` stays a call [T].
+- Bit fields are allocated from the low bit [T].
+- Pitfall: a zero-length padding array in a class made mwcc silently drop a member array's `__cxa_vec_cleanup` from
+  the implicit destructor [T].
+
+---
+
+## 9. Inline decisions (`-inline on,noauto`)
+
+- Only functions marked `inline` (or defined in the class body) are inlined; nothing is auto-inlined. An inline
+  constructor defined in the class **is always inlined into its caller**, however large. If the original calls a
+  constructor out of line, define it out of line in the `.cpp` [T].
+- An inline that the original calls out of line from one place (a static initializer) but inlines elsewhere:
+  `__attribute__((never_inline))` on the inline definition. The out-of-line copy is then emitted after the file's
+  implicit destructors, where a non-inline definition would come before them as C1 and C2 [T].
+- **An inline's argument is substituted at its uses when it has no side effects** (constants, addresses, reads of a
+  local whose address is never taken); other arguments are bound to temporaries, last argument first [T]. So
+  passing a local vs an expression into an inline changes evaluation order.
+- Static inline helpers are a natural lever, not a hack: the original code used many [P][T]. Typical signs of one:
+  a value spilled at the inline's entry, an argument loaded among the arguments of a call the inline makes, a field
+  read before a call that could change it, a load hoisted in one branch only [P].
+- **Inline accessors stop offset folding**: `GetText(1)->mName` is base + element size + field (three `add`s) where
+  `mTexts[1].mName` folds into one offset [T]. Keep an accessor wherever the original's offsets are not folded.
+- mwcc does not devirtualise calls through a direct member object: `mObj.Virt()` still goes through the table [T].
+- Look for an SDK inline the code was copied from: `NFLi_CopyToTexBank` matched as soon as it was written like
+  NitroSDK's `GX_LoadTexEx`, line for line [T]. SDK inlines take enums, which changes when arguments are loaded and
+  shifted [P].
+
+---
+
+## 10. C++: function order, weak functions, vtables, ctors, dtors, static init
+
+This is the area where [T]'s findings matter most. ie3ogres' own CLAUDE.md already notes: functions are emitted in
+source order, one section per function; a vtable is emitted GLOBAL in the TU defining the class's first non-inline
+virtual; inline D0/D1/D2 are weak (binding 13, `STB_LOPROC`) after the strong functions; mwld keeps the first copy
+in object order and dead-strips unreferenced weak ones.
+
+### Function emission order
+
+- Strong functions come out in source order [ie3ogres]. The C++ file holds its functions in address order.
+  (pokebw2's SPL library, built with `1.2/base`, emits a file's functions in **reverse** source order [P-lib]: a
+  version-dependent behaviour, so do not assume order is universal.)
+- **Inline functions** (in-class members, implicit or inline ctors/dtors, template instances) are emitted by every
+  TU that needs an out-of-line copy, **after the file's last strong function**, with binding 13 [T].
+- But [T] also measured inline/implicit ctors and dtors coming out **right after the function that needed them**:
+  in tomocolle's scene factory each out-of-line scene constructor is followed by the implicit ctors and dtors of the
+  member classes it passes to `__cxa_vec_ctor`, and several model classes have their **D1 right after the scene
+  constructor, but their D0 and vtable at the end of the file**. Out-of-line template instances (a clamp template
+  for `s16` and `u8`) follow the last function of the file that uses them [T]. So "weak functions all at the end" is
+  not the whole rule: when something is first needed seems to matter.
+- **The linker keeps the copy from the first object in link order**, and drops the rest, so the ROM's copy of a
+  weak function sits at the end of (or inside) the earliest TU that emitted it, not in the class's own TU [T]. The
+  ROM can therefore have a class's D1 in one TU and its D0 in another: tomocolle's `TestDrawMiiAnimModel` has D1 at
+  `0x0203E2E4` (right after a constructor in `SceneManager.cpp`) and D0 at `0x0204AD88` (the same file's end, with
+  the table), and overlay classes whose D1 is the main program's copy while the overlay keeps only D0 [T].
+- How mwld orders several multidef (binding 13) sections of one object is **an open question in [T] too**: four
+  weak vtables linked as InventoryItem, ClothesItem, Item, ItemModel where the ROM has Item, ClothesItem,
+  InventoryItem, ItemModel, and the object had a third order.
+
+### Destructors (D0 deleting, D1 complete, D2 base)
+
+- **A virtual destructor written in the class (inline)** comes out as **D0 then D1**, the derived class's pair
+  before its base's, with the base body inlined into D1 and **no D2**, after the file's last function [T].
+  That is what an inline destructor looks like in the ROM.
+- **A non-inline destructor** (`X::~X() {}` in the `.cpp`) is emitted once, global, at its place among the file's
+  functions, as **D1, D0, D2** (ie3ogres saw D1, D2, D0), and a derived class's destructor then calls the base's
+  D2 instead of inlining it. So making an inline destructor non-inline to stop TUs emitting it changes every derived
+  destructor: not the original's source [T].
+- An implicit destructor that destroys a member array of a class with a destructor calls `__cxa_vec_cleanup`;
+  an implicit destructor of a class holding an array member is itself emitted after the file's last function [T].
+- Deleting destructors (D0) found at the end of a file are a good file-boundary marker [T].
+
+### Constructors (C1 complete, C2 base)
+
+- Two byte-identical constructors in a row are **C2 then C1** [T].
+- Members, array elements, locals, `new` and static objects always call **C1**. A C2 call where the layout has a
+  member means a class derived from that one with an implicit constructor (whose inlined ctor calls the base's
+  C2). A C2 call at offset 0 of a part with fields before it is a second base [T].
+- An array of a class **with** a destructor is constructed by `__cxa_vec_ctor`; without one, by an inline loop. An
+  array of one compiles as a single object (several builds) unless it is a member array [T].
+- Members addressed from the end pointer of the previous loop (`add r0, r5, #0x174` with r5 the loop's end) form a
+  sub-object of their own; as plain members they would be addressed from `this` [T]. **An implicit constructor is a
+  probe of the member nesting**: introduce a wrapper class over a range of members and see if the inlined loops
+  recolour [T].
+- A class whose constructor stores only another class's tables holds that class as a member rather than deriving:
+  deriving makes the compiler emit its own table and destructors [T].
+- With RTTI off, MW writes 0 for a secondary vtable's offset-to-top [T].
+
+### Vtables
+
+- **Key function rule**: a class's vtable goes to the TU with its first non-inline virtual. A class without one
+  (all virtuals inline, or nothing virtual of its own, e.g. only a virtual base) gets its vtable **emitted weak in
+  every TU that constructs it**, and the ROM keeps the first in link order [T][ie3ogres].
+- A stand-in class that derives from a polymorphic class, where the real one holds it as a member, makes the TU emit
+  a weak vtable the original does not have, which shifts the size-sorted data layout of the whole file [T].
+- Weak vtables, VTTs and construction tables are emitted in **reverse order of the classes' declarations** [T]
+  (declare `ObjTextCanvas` before `BgTextCanvas` to get `BgTextCanvas`'s table first).
+- Objects point at a vtable +8 (after offset-to-top and the null type), or +0xC for virtual-base triples; a reloc to
+  `table + 8` is normal, a symbol placed at that address names the wrong thing [T].
+
+### Static initializers
+
+- A TU's dynamic initialization is `__sinit_<file>.cpp` in `.init`, with a pointer in `.ctor`; both local [T]. In
+  ie3ogres, `asm/init/arm9_init_*.s` are these per-TU initializers; remove the TU's init file when decompiling it.
+- An array of objects with a destructor is constructed through `__cxa_vec_ctor`; a single global object is registered
+  with `__register_global_object` (destructor + object + a chain record) [T].
+- A global of an empty class with an empty inline constructor gives an initializer that is a lone `bx lr` [T].
+- **The static initializer is compiled with the pragma settings in effect at the end of the file**: a
+  `#pragma opt_foldconstants off` as the file's last line made one match, while at the definition it did nothing [T].
+- A `const` aggregate whose initializer reads another constant is filled at run time by the initializer and stays in
+  `.data` as zeros; a non-`const` one goes to `.bss` [T].
+- A function-local static with a dynamic initializer gets a guard variable in `.bss`, and goes on the data list where
+  its declaration is parsed [T].
+
+### `-ipa file` effects
+
+- Without `-ipa file`, every object carried the static counter of an SDK inline in its own `.bss`; the game's C++
+  needs `-ipa file` [T]. C code (speech engine) matched only without it, so check per library [T].
+- With `-ipa file`, a TU's `.data`, `.rodata` and `.bss` objects are pooled into one section each, reached from one
+  base, and **unreferenced statics are dropped**; with `-ipa function` each object has its own literal and is kept,
+  laid out in reverse declaration order [P].
+- With `-ipa file` the functions are compiled at the end of the file, which is why local `const` scalars come after
+  all statics and the vtable in the data list [T].
+
+### Data layout (applies to every TU with statics)
+
+- One list of the TU's data objects (`.rodata`, `.data`, `.bss` alike), created where declared (C++: every static
+  where declared; an `int` scalar where first referenced), then the vtable of the class whose key function is in the
+  file, then local `const` objects. The list is **heap-sorted by size** (plain max-heap, ascending). The permutation
+  depends only on the sequence of sizes, so same-size objects can be reassigned by one compile: read where each
+  declaration landed, give each slot the declaration the ROM has there [T][P].
+- Four-byte-aligned objects are pooled; `u8`/`s8`/`char` arrays are never pooled. Build 138 keeps objects of 64
+  bytes or more out of the pool [T]; [P] saw the same 64-byte rule on 4.0.
+- String literals in function bodies follow the list in `.data`, in order of use [T]; `-str noreuse` keeps equal
+  literals apart.
+- An object nothing references in the ROM was referenced by a function the link stripped: keep it with an uncalled
+  stand-in function (which the link drops again) [T].
+- Adding one referenced object reorders the whole sort: re-solve same-size permutations after any change [T].
+- Judge data layout only with the build's own compile: the same compiler under another host (wibo vs wine) gave
+  another order of same-size objects [T].
+
+### Link-level checks before calling a TU done
+
+- `readelf -s` the object for binding-13 functions. For each that the ROM keeps elsewhere (an earlier TU), the
+  delinked or asm copy must also be weak, or the link fails with "multiply-defined", or keeps the wrong copy [T].
+  ie3ogres' `objcmp.py --with-weak` shows those sections.
+- Name C1/C2 and D0/D1/D2 correctly in the asm that references them: one copy survives in the ROM, and the call shows
+  which variant it is [T].
+- A file's `.text`, `.data`, `.rodata` and `.bss` are each one contiguous range, and TUs come in the same order in
+  every section [P]. Use the order of data to test proposed TU boundaries.
+
+---
+
+## 11. Pragmas that help (and how to use them)
+
+Evidence first, fix second: a pragma that is the only way to match is evidence of how the original was compiled,
+but [T] committed several when they were the only form that matched and a whole family of functions agreed.
+
+| Pragma | Effect seen | Where |
+| --- | --- | --- |
+| `#pragma optimization_level 2` (then `#pragma optimization_level reset`) | loops neither rotated nor strength-reduced, inside an `-O4` file | [T] several overlays; [P] level 1 reproduced a whole function |
+| `#pragma opt_common_subs off` (reset after; `optimization_level reset` does not reset it) | reloads a list link or a clamp's limits after calls instead of hoisting them | [T] `NFL_MakeFace`, `SetParameter` (72% to 99.3% with level 2) |
+| `#pragma opt_propagation off` | keeps constants and addresses in callee-saved registers across calls | [T] |
+| `#pragma opt_dead_assignments off` | keeps a dead local/assignment through the IR (local `zero` kept, a `default:` block with a lone `b`, stores into a never-read local array without `volatile`); also binds inline forwarder args last-to-first | [T] |
+| `#pragma opt_strength_reduction off` | gives per-use `mla`, but disables reduction the original did elsewhere | [T][S] |
+| `#pragma opt_foldconstants off` at the end of the file | changes the static initializer only | [T] |
+| `#pragma push` / `#pragma pop` | wrap a group of `opt_*` settings for one function | [T] |
+| `__attribute__((never_inline))` on an inline definition | out-of-line copy where the original calls it, still emitted after implicit dtors | [T] |
+
+- **`-w off` hides unknown pragmas**: a misspelt pragma is ignored without a word. Test on a scratch file with
+  `-w all`; `strings mwccarm.exe | grep ^opt_` lists the names the build knows [T].
+- **A family needs one setting**: tomocolle's seven NFL expression functions, first matched with three different
+  pragma sets, all still matched under the union. Try the union before contorting one member [T].
+- Diagnostic only: an empty `if (a && b && c) {}` (three or more operands) splits a basic block where it stands and
+  emits nothing; slide it through statements to find where the original had a block boundary (e.g. a compiled-out
+  debug print). Document, don't commit [P].
+
+---
+
+## 12. Open question from ie3ogres: CommonSubScreen's D0 at the start, D1 at the end
+
+Problem (`wip/CommonScreen/NOTES.md`): the ROM has `CommonSubScreen` D0 at `0x0202B210`, the first function of
+`asm/commonsubscreen.s`, and D1 (`bx lr`) at `0x0202B2AC`, its last. Our compile emits all methods strong in source
+order and then D0, D1 weak at the end. Out-of-line destructors at top or bottom give D1, D2, D0 together.
+
+### Evidence from the asm here (read for this doc, not yet tested)
+
+1. **Every function of the three ranges is in descending vtable-slot order.** The `CommonSubScreen` vtable
+   (`asm/gamemodes_0.s`, `unk_0208F904`) is, by slot: 0x00 D1, 0x04 D0, 0x08 `updateKeys`, 0x0C `updateTP`, 0x10
+   pure, 0x14 `vFUN_14`, 0x18-0x20 pure, 0x24..0x38 `vFUN_24`..`vFUN_38`, 0x3C..0x5C `fadeReset` ..
+   `isBrightAdjusted`, 0x60 `transfer`, 0x64 `signal`, 0x68 `state`. The ROM order is:
+   - CommonScreen: `state` (0x68), `signal` (0x64), `transfer` (0x60), `vFUN_38`, `34`, `30`, `2C`, `28`, `24`,
+     `14`: strictly descending.
+   - CommonSubScreen: **D0 (0x04)**, `isBrightAdjusted` (0x5C) .. `updateKeys` (0x08) descending, **D1 (0x00)**.
+   - CommonMainScreen: `isBrightAdjusted` .. `fadeReset` (0x5C..0x3C) descending, and no destructors at all.
+
+   So the only function out of the "reverse declaration order" pattern is D0. Whatever explains that pattern (the
+   original `.cpp` written in reverse declaration order, or the compiler emitting in reverse) probably explains the
+   destructors as well. The fact that it is the same in three TUs makes a compiler mechanism more likely than three
+   source files written backwards.
+2. **The vtable is probably not CommonSubScreen.cpp's.** `unk_0208F904` sits in `.data` between `unk_0208F898`
+   (used by `gamemodes_1.s`) and `unk_0208F978` / `unk_0208FA10` (used by `gamemain.s`). Its only code reference
+   is in `gamemodes_1.s` (`_0202A34C: .word unk_0208F904+0x8`), an inlined `CommonSubScreen` constructor that stores
+   the table and then overwrites it with an overlay 0 derived table. Link order is `gamemodes.cpp`,
+   `gamemodes_1.s`, `gamemain.s`, `commonscreen.s`, `commonsubscreen.s`, `commonmainscreen.s`. If TUs keep the same
+   order in every section [P], the kept vtable belongs to a TU **before** gamemain, i.e. a weak copy emitted by the
+   constructing TU. That fits a class with **no key function in CommonSubScreen.cpp**, which under MW's rule means
+   its virtuals there are inline, or the key-function rule differs in 4.0. (Caveat: the asm splitter's data
+   attribution is not authoritative.)
+3. Prior evidence that a class's D0 and D1 can be separated [T]: D1 comes right after the first function that needs
+   it, while D0 (needed only by the vtable) comes with the vtable at the end of the TU, and the linker keeps the
+   first copy in link order. tomocolle's `TestDrawMiiAnimModel` (D1 `0x0203E2E4`, D0 `0x0204AD88`) and the overlay
+   classes whose D1 is main's copy but D0 is the overlay's.
+
+### Hypotheses, cheapest test first
+
+- **H1, deferred-inline emission order.** If the virtuals were defined inline in the class body, the TU that emits
+  the vtable emits every referenced inline as weak, and the order may be the reverse of the vtable walk. That
+  matches everything except D0. Test: a scratch TU with a copy of the class hierarchy, all virtuals inline, and one
+  function that constructs a `CommonSubScreen` (or one non-inline key function). Compile with `mwcc.sh`, then list
+  weak sections in order with `readelf -S`/`objdump -h`. Then vary where the destructor is declared (first or last
+  in the class) and where the class's first use is. If the weak order is reversed slot order, the original source
+  had these methods inline. Also check whether such weak copies could still end up kept at 0x0202B1C8+, i.e. whether
+  a TU between gamemain and audioplayer is what really emits them.
+- **H2, D0 is the previous TU's weak copy** (the NOTES hypothesis). CommonScreen.cpp, linked first, would emit
+  `CommonSubScreen` D0 at its end only if it emits the CommonSubScreen vtable (constructing one, or having its key
+  function), and then it should also emit D1 unless D1 was already emitted (or inlined) elsewhere. Test: compile a
+  scratch CommonScreen.cpp that includes the header and references the derived class (e.g. a function that
+  `new`s or constructs a `CommonSubScreen`) and see which weak destructors it emits. Then link-order test: move D0
+  to the end of CommonScreen.cpp's object by renaming in asm and check the ROM.
+- **H3, first-need placement.** By [T]'s "D1 after the function that needs it", D0 would land first if its first
+  requester is before every strong function: e.g. the vtable is generated at the class definition or at the first
+  function of the TU in 4.0, while D1 is requested later or by something at the end. Test: in a scratch TU, put a
+  function at the top that forces the vtable (an inline ctor call, `new CommonSubScreen`) and one at the bottom that
+  calls D1 directly (`p->CommonSubScreen::~CommonSubScreen()`, or a local/member `CommonSubScreen`), and watch where
+  D0 and D1 go.
+- **H4, different compiler.** pokebw2's `1.2/base` emits in reverse source order [P-lib]. If 4.0-1027 under
+  `-ipa file` never reverses, but the original shows reverse order in three TUs, try these TUs with other mwccarm
+  builds (pokesxf's metroskrew has 2.0 builds 72-87, 3.0 builds 114-139, 4.0 builds 1018-1051 under wibo [T]).
+  Judge only with the real build, because wibo vs wine changed jump-table splits and data order in [T] and [P].
+
+Whatever the outcome, record the rule here and in `CLAUDE.md`'s "mwcc facts" after confirming it on a second class.
+
+---
+
+## 13. Workflow practices that paid off
+
+- **Stop rules** [P]: stop and document when three scored batches in a row did not improve the best score; when only
+  a register swap or slot rotation is left and a declaration-order sweep did not move it; after about 20 minutes on
+  one function or 45 on one file's leftovers; or when the only matching spelling is unnatural. The next pass often
+  brings a new lever.
+- **Scored batches** [P]: write 3 to 10 respellings at once, one idea per variant, and score them by differing
+  aligned lines. Keep the best natural one. [T] scripted declaration-order and statement-order sweeps the same way.
+- **Natural C/C++ only** [P][T]: reject inline asm, `volatile` without a hardware reason, unused or uninitialized
+  variables, address-taken temporaries for no reason, `do {} while (0)`, casts the types don't call for, splitting
+  one expression into pointless temporaries, code moved into the wrong branch, a type that clips a value. `goto` for
+  one shared exit and static inline helpers are fine. Pragmas count as evidence; commit one only when it is the only
+  match and a family agrees.
+- **The permuter is a hint generator, never source** [P]: run it in the background, time-boxed (check at 10-15 min,
+  stop after ~30 without a new best), and translate its winning change into what a programmer would write. **Always
+  cap its memory**: an uncapped `-j8` run took 32 GB plus swap and the OOM killer took down the whole terminal,
+  agent included, twice. On Linux pokebw2 forces `systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=0
+  ... permuter.py -j2`; on macOS use `-j1`/`-j2` and watch memory. Redirect its output to a file and read only the
+  tail: progress lines are full of backspaces. Stop it by its unit or PID, never `pkill -f` (it matches its own
+  shell).
+- **Document every non-match** [P]: keep the closest natural code in place (here: `wip/<Name>/` plus `NOTES.md`, and
+  `TODO.md`), with both sizes, how many bytes differ, what the original does differently in asm terms, and **what
+  was tried**, so the next attempt does not repeat it. "The permuter matched it only by storing X before Y" is
+  useful.
+- **Record a lesson only after it holds on a second function** [P]; otherwise write it as what one function needed.
+  When a recorded rule turns out wrong, correct it, don't add a contradicting bullet. Put lessons in the repo docs,
+  not only in memory files: pokebw2 lost most of its graphics work's lessons that way.
+- **Compare against your own previous compile, not only the original**, when refactoring shared headers: compile
+  before, change one thing, `objcmp` every function and `objdump -s` the data [T]. Adding inline members to a
+  widely included header renumbers anonymous `@` literals and can reorder data of every complete TU that includes
+  it [T].
+- **The compiler and flags are a hypothesis** until a function that depends on them matches; when a function will
+  not match, consider them (or another build) before contorting the source [T][P].
+- **Check the host**: the same compiler under wibo and wine differed on jump-table splitting and same-size data
+  order [T][P]. Use the build's own compile as the judge.
+- **Delegate one source file per agent** (scripts edit files in place) and brief it with the triage class and what
+  was tried [P].
