@@ -71,7 +71,7 @@
 .public gSceneParams
 .public FUN_ov16_021109a0
 .public FUN_ov16_0210ee78
-.public FUN_ov16_020f1f5c
+.public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public FUN_ov16_021105c0
 .public FUN_ov16_02110624
 .public FUN_ov16_02110864

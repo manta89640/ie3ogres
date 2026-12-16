@@ -92,7 +92,7 @@
 .public FUN_ov16_0210eb3c
 .public FUN_ov16_0210eab4
 .public sprintf
-.public FUN_ov16_020f1f5c
+.public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer

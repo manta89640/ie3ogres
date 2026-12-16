@@ -1205,7 +1205,7 @@ FUN_ov31_0211aeec: ; 0x0211AEEC
 	bl sprintf
 	add r0, sp, #0x3c
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0x23
 	str r0, [sp, #0x14]
 	add r9, r9, #1
@@ -1277,7 +1277,7 @@ _0211B04C:
 	bl sprintf
 	add r0, sp, #0x3c
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0x50
 	str r0, [sp, #0x10]
 	mov r0, #0x45
@@ -1351,7 +1351,7 @@ _0211B168:
 	bl sprintf
 	add r0, sp, #0x3c
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0x50
 	str r0, [sp, #0x10]
 	mov r0, #0x65
@@ -1390,7 +1390,7 @@ _0211B208:
 	bl sprintf
 	add r0, sp, #0x3c
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0x50
 	str r0, [sp, #0x10]
 	mov r0, #0x8c
@@ -1427,7 +1427,7 @@ _0211B208:
 	bl sprintf
 	add r0, sp, #0x3c
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0x50
 	str r0, [sp, #0x10]
 	mov r0, #0xa5
@@ -1463,7 +1463,7 @@ _0211B208:
 	bl sprintf
 	add r0, sp, #0x3c
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0x2d
 	mov r11, #0xd8
 	str r0, [sp, #0x14]
@@ -1500,7 +1500,7 @@ _0211B208:
 	bl sprintf
 	add r0, sp, #0x3c
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0xd0
 	str r0, [sp, #0x10]
 	mov r0, #0x45
@@ -1536,7 +1536,7 @@ _0211B208:
 	bl sprintf
 	add r0, sp, #0x3c
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0xd0
 	str r0, [sp, #0x10]
 	mov r0, #0x5d
@@ -1572,7 +1572,7 @@ _0211B208:
 	bl sprintf
 	add r0, sp, #0x3c
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0x75
 	str r0, [sp, #0x14]
 	add r9, r9, #1
@@ -1606,7 +1606,7 @@ _0211B208:
 	bl sprintf
 	add r0, sp, #0x3c
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0x8d
 	str r0, [sp, #0x14]
 	add r5, r9, #1
@@ -1710,7 +1710,7 @@ _0211B71C:
 	bl sprintf
 	mov r0, r6
 	mov r1, r5
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #6
 	str r0, [sp, #0x18]
 	mov r0, r9, lsl #4
@@ -1738,7 +1738,7 @@ _0211B71C:
 	bl sprintf
 	mov r0, r6
 	mov r1, r5
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0x52
 	str r0, [sp, #0x18]
 	mov r0, r9, lsl #4
@@ -1809,7 +1809,7 @@ _0211B880:
 	bl sprintf
 	mov r0, r5
 	mov r1, r11
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0x86
 	str r0, [sp, #0x18]
 	mov r0, r9, lsl #4
@@ -1837,7 +1837,7 @@ _0211B880:
 	bl sprintf
 	mov r0, r5
 	mov r1, r11
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #0xd2
 	str r0, [sp, #0x18]
 	mov r0, r9, lsl #4

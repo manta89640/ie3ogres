@@ -5326,7 +5326,7 @@ _0211EA24:
 	bl sprintf
 	mov r0, r4
 	mov r1, r10
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r2, #0xc
 	mla r2, r8, r2, r9
 	ldrb r12, [r2, #0x4f2]

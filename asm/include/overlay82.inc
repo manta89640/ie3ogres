@@ -176,7 +176,7 @@
 .public STD_CopyString
 .public STD_GetStringLength
 .public STD_ConcatenateString
-.public FUN_ov16_020f1f5c
+.public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public _ZN4Unit12getUniformNoEi
 .public sprintf
 .public _Z24RenderPlayCustomTeamNameP7SCanvasi

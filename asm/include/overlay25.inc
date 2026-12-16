@@ -61,7 +61,7 @@
 .public _ZN4Unit8getLevelEv
 .public memcpy
 .public sprintf
-.public FUN_ov16_020f1f5c
+.public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public FUN_ov16_021108d8
 .public _ZN8Graphics15FadeScreenBlackE12EngineSelectl
 .public FUN_0204fe90

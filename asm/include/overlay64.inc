@@ -89,7 +89,7 @@
 .public _ddiv
 .public _dfix
 .public _dfltu
-.public FUN_ov16_020f1f5c
+.public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss

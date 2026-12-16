@@ -286,7 +286,7 @@
 .public FUN_0205fb80
 .public FUN_ov16_020ede60
 .public STD_ConcatenateString
-.public FUN_ov16_020f1f5c
+.public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public FUN_ov16_020edf8c
 .public FUN_ov16_020edfe4
 .public g3DGameMapObject

@@ -877,7 +877,7 @@ Overlay overlay99
 Overlay overlay100
 {
 	After overlay57
-	Object main.nef.p/asm_overlay100_overlay100.s.o
+	Object main.nef.p/src_titlescreen_CSubTitleScreenCollection.cpp.o
 }
 Overlay overlay101
 {

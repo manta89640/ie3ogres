@@ -3342,7 +3342,7 @@ _0211CD64:
 	bl sprintf
 	add r1, sp, #0x8c
 	mov r0, r10
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 _0211CDD0:
 	ldr r0, [r9]
 	mov r1, r6
@@ -3520,7 +3520,7 @@ _0211D00C:
 	bl sprintf
 	add r1, sp, #0x8c
 	mov r0, r10
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 _0211D08C:
 	ldr r0, [r9]
 	mov r1, r6

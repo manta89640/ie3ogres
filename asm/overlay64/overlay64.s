@@ -1469,7 +1469,7 @@ _0211B36C:
 	add r0, sp, #0x34
 	mov r1, r6
 	mov r5, #0
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	ldr r0, [r4, #0x78]
 	add r3, sp, #0x44
 	cmp r0, #0

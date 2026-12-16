@@ -67,7 +67,7 @@
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public _ZN10C3DSprFile8isInVramEi
-.public FUN_ov16_020f1f5c
+.public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN8Graphics16FadeScreensBlackEl

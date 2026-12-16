@@ -17600,7 +17600,7 @@ _0214A0B4:
 	add r4, sp, #0x40
 	add r0, sp, #0x60
 	mov r1, r4
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	ldr r1, _0214A548 ; =0x0214CB8C
 	mov r0, r8
 	bl STD_ConcatenateString
@@ -17627,7 +17627,7 @@ _0214A11C:
 	add r4, sp, #0x40
 	add r0, sp, #0x60
 	mov r1, r4
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	ldr r1, _0214A558 ; =0x0214CBB0
 	mov r0, r8
 	bl STD_ConcatenateString
@@ -17939,7 +17939,7 @@ FUN_ov131_0214a594: ; 0x0214A594
 	add r5, sp, #0x10
 	mov r0, r6
 	mov r1, r5
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	ldr r0, [sp, #0xc]
 	ldr r1, _0214A748 ; =0x0214CC44
 	bl STD_ConcatenateString
@@ -17963,7 +17963,7 @@ FUN_ov131_0214a594: ; 0x0214A594
 	bl sprintf
 	mov r0, r6
 	mov r1, r5
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	ldr r0, [sp, #0xc]
 	ldr r1, _0214A75C ; =0x0214CC68
 	bl STD_ConcatenateString

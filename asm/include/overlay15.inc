@@ -143,7 +143,7 @@
 .public _ZN8Graphics16LoadBGPaletteSubEv
 .public GXS_LoadBG2Char
 .public sprintf
-.public FUN_ov16_020f1f5c
+.public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public STD_GetStringLength
 .public _Znam
 .public _ZdaPv

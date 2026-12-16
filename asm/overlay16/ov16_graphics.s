@@ -1408,8 +1408,8 @@ _020F1F48:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end _ZN8Graphics24ConvertBitmapToTiles4bppEPviiS0_
 
-	arm_func_start FUN_ov16_020f1f5c
-FUN_ov16_020f1f5c: ; 0x020F1F5C
+	arm_func_start _ZN8Graphics18ConvertToFullWidthEPcS0_
+_ZN8Graphics18ConvertToFullWidthEPcS0_: ; 0x020F1F5C
 	ldrsb r3, [r0]
 	cmp r3, #0
 	beq _020F2108
@@ -1537,7 +1537,7 @@ _020F2108:
 	strb r0, [r1]
 	bx lr
 _020F2114: .word gFullwidthAsciiTable
-	arm_func_end FUN_ov16_020f1f5c
+	arm_func_end _ZN8Graphics18ConvertToFullWidthEPcS0_
 
 	arm_func_start _ZN8Graphics18ApplyFontBlankCodeEPc
 _ZN8Graphics18ApplyFontBlankCodeEPc: ; 0x020F2118

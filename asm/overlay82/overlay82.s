@@ -6019,7 +6019,7 @@ _0211F3F8:
 	bl STD_ConcatenateString
 	mov r0, r8
 	add r1, r4, r10, lsl #4
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	add r10, r10, #1
 	cmp r10, #2
 	blt _0211F3B4
@@ -6103,7 +6103,7 @@ FUN_ov82_0211f4ec: ; 0x0211F4EC
 	add r5, sp, #0x1c
 	mov r0, r4
 	mov r1, r5
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, #3
 	str r0, [sp]
 	mov r4, #1

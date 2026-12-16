@@ -81,7 +81,7 @@
 .public _ZTV26CSubTitleScreenProfileEdit
 .public _ZTV20CSubTitleScreenPhone
 .public _ZTV28CSubTitleScreenPasswordIssue
-.public ov100_02125680
+.public _ZTV25CSubTitleScreenCollection
 .public ov99_021256DC
 .public ov98_02126430
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
@@ -131,7 +131,7 @@
 .public MI_CpuCopy8
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
 .public _ZN8Graphics14LoadBGXCharSubEiPvm
-.public FUN_ov16_020f1f5c
+.public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public STD_GetStringLength
 .public _Znam
 .public _ZdaPv

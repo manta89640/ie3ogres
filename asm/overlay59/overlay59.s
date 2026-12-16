@@ -2552,7 +2552,7 @@ _0211C148:
 	bl sprintf
 	add r0, sp, #0x50
 	add r1, sp, #0x40
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	add r0, r11, r9, lsl #6
 	ldr r1, _0211C4EC ; =0x0211F060
 	b _0211C28C
@@ -2580,7 +2580,7 @@ _0211C224:
 	bl sprintf
 	add r0, sp, #0x50
 	add r1, sp, #0x40
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	ldr r1, _0211C4F4 ; =0x0211F088
 	add r0, r11, r9, lsl #6
 _0211C28C:

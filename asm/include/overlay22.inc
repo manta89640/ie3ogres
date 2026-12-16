@@ -139,7 +139,7 @@
 .public _ZN12C3DPlaneCtrl12setRotAnchorEiihh
 .public _ZN12C3DPlaneCtrl11setRotationEiit
 .public _ZN11CLogicThink11getItemDataEt
-.public FUN_ov16_020f1f5c
+.public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public STD_CompareString
 .public FUN_ov16_020edeb4
 .public FUN_ov16_020eef64

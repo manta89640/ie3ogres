@@ -5052,7 +5052,7 @@ FUN_ov15_020e35cc: ; 0x020E35CC
 	add r4, sp, #0x26
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	ldr r0, [r8, #0x18]
 	bl STD_GetStringLength
 	add r0, r0, #0x28

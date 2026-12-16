@@ -169,7 +169,7 @@
 .public FUN_ov16_020edf7c
 .public sprintf
 .public FUN_ov16_020edfc0
-.public FUN_ov16_020f1f5c
+.public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public FUN_ov16_0210eb3c
 .public FUN_02045ce0
 .public gSceneParams

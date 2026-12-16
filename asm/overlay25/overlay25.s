@@ -1101,7 +1101,7 @@ _0211AE40:
 	bl MIi_CpuClearFast
 	mov r0, r10
 	mov r1, r8
-	bl FUN_ov16_020f1f5c
+	bl _ZN8Graphics18ConvertToFullWidthEPcS0_
 	mov r0, r10
 	mov r1, r5
 	mov r2, #0x100
