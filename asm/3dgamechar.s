@@ -545,7 +545,7 @@ _0205A6BC:
 _0205A6E8:
 	ldr r0, [r7]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r0
 	ldrb r2, [r7, #0xf]
 	ldr r0, [r7, #0x10]
@@ -648,7 +648,7 @@ FUN_0205a828: ; 0x0205A828
 	mov r1, #0
 	mov r5, r2
 	mov r4, r3
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	ldrb r2, [sp, #0x20]
 	mov r1, r0
 	ldrb r0, [sp, #0x24]
@@ -683,7 +683,7 @@ FUN_0205a87c: ; 0x0205A87C
 	subne r0, r10, #1
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r8
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	add r9, sp, #0xc
 	mov r1, r0
 	mov r0, r4
@@ -738,7 +738,7 @@ _0205A958:
 	mov r2, #8
 	bl FUN_ov16_020fbee8
 	mov r0, r8
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldr r2, [sp, #0xc]
 	ldrb r1, [sp, #0x30]
 	str r0, [r2]
@@ -918,7 +918,7 @@ _0205ABE4:
 	mov r7, #0
 	ldr r0, [r8]
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	add r5, sp, #0xc
 	add r4, sp, #0x8c
 	mov r1, r9

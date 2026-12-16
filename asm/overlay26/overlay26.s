@@ -365,7 +365,7 @@ _0211A3AC:
 _0211A404:
 	mov r0, r6
 	mov r1, r9
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r9, r0
 	add r1, sp, #0x38
 	str r1, [sp]
@@ -469,7 +469,7 @@ _0211A4D8:
 	ldr r1, [r9, #4]
 	ldr r2, [r0]
 	mov r0, r6
-	bl FUN_ov16_020f0c30 ; may be ov17 ; ov16(Mica)
+	bl _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_ ; may be ov17 ; ov16(Mica)
 	ldr r0, [r8]
 	ldr r1, [r4, #0x88]
 	mov r2, r5

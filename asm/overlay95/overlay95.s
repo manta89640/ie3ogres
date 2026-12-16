@@ -101,7 +101,7 @@ FUN_ov95_02124e38: ; 0x02124E38
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 _02124E60:
 	cmp r0, #0
 	ldrne r1, [r4, #0x2fc]
@@ -109,7 +109,7 @@ _02124E60:
 	ldmeqfd sp!, {r4, pc}
 	ldr r2, _02124E80 ; =gPalSkinFaceFile
 	ldr r2, [r2]
-	bl FUN_ov16_020f0c30 ; may be ov17 ; ov16(Mica)
+	bl _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_ ; may be ov17 ; ov16(Mica)
 	ldmfd sp!, {r4, pc}
 _02124E80: .word gPalSkinFaceFile
 	arm_func_end FUN_ov95_02124e38
@@ -225,7 +225,7 @@ FUN_ov95_02124fd0: ; 0x02124FD0
 	bne _02124FF8
 	ldrh r0, [r7, #0x18]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r6, r0
 _02124FF8:
 	cmp r6, #0
@@ -266,7 +266,7 @@ _02125038:
 _02125080:
 	mov r0, r5
 	mov r1, r6
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	ldrh r2, [r7, #0x18]
 	ldr r1, _02125198 ; =0x00000FFF
 	mov r4, r0
@@ -291,7 +291,7 @@ _021250D0:
 	mov r0, r6
 	cmp r1, #0
 	ldreqh r1, [r5, #0x26]
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r5, r0
 	ldr r0, [r7, #0x3c8]
 	cmp r0, #0
@@ -362,7 +362,7 @@ FUN_ov95_021251a4: ; 0x021251A4
 	bne _021251F0
 	ldrh r0, [r10, #0x18]
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r0
 _021251F0:
 	cmp r1, #0
@@ -454,7 +454,7 @@ _02125310:
 	bne _02125328
 	ldrh r0, [r4, #0x18]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 _02125328:
 	cmp r0, #0
 	addeq sp, sp, #4
@@ -1051,7 +1051,7 @@ FUN_ov95_02125b58: ; 0x02125B58
 	cmp r0, #0
 	beq _02125BA0
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	b _02125B9C
 _02125B9C:
 	mov r5, r0
@@ -2040,7 +2040,7 @@ FUN_ov95_021269d8: ; 0x021269D8
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r4, r0
 _02126A04:
 	cmp r4, #0
@@ -2075,7 +2075,7 @@ FUN_ov95_02126a38: ; 0x02126A38
 	addeq sp, sp, #0x30
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r1, r10
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	str r0, [sp, #0x20]
 _02126A7C:
 	ldr r0, [sp, #0x20]
@@ -2513,7 +2513,7 @@ FUN_ov95_021270bc: ; 0x021270BC
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r4, r0
 _021270E8:
 	cmp r4, #0

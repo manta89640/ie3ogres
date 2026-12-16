@@ -28,7 +28,7 @@
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN6Random5RandAEm
 .public FUN_02073a10
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_020460fc
 .public FUN_0206cd50
 .public FUN_0206cd10
@@ -61,10 +61,10 @@
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_0204bd64
-.public FUN_ov16_020f0bcc
+.public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
-.public FUN_ov16_020f0b3c
+.public _Z13GetUnitWearNoP4Uniti
 .public _ZN7Archive11GetBodyCodeEP4Unitii
 .public _ZN7Archive20GetBodyOffsetAndSizeEPvP4UnitiiPlPm
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
@@ -74,7 +74,7 @@
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN10C3DSprFile14getSpriteSheetEi
-.public FUN_ov16_020f0c30
+.public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public _ZN10C3DSprFile14getPaletteDataEiPm
 .public MI_CpuCopy8
 .public DC_FlushRange

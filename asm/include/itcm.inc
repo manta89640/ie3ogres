@@ -95,7 +95,7 @@
 .public FUN_ov126_0212fc1c
 .public FUN_020731b4
 .public FUN_0204b540
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_0206d824
 .public OS_Terminate
 .public FUN_ov126_02139ae4
@@ -195,7 +195,7 @@
 .public FUN_0206d6ec
 .public _ZN4Unit14addStatusFlagsEt
 .public FUN_0206dcdc
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public _ZN8CUnitMan12findUnitByNoEt
 .public FUN_0206dcd4
 .public FUN_0206ed40

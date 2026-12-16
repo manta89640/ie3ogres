@@ -3463,7 +3463,7 @@ FUN_ov81_0211ced0: ; 0x0211CED0
 	bl _ZN14CScreenManager18getLoadedSceneMainEv
 	mov r1, r0
 	ldr r0, [r6, #4]
-	bl _ZN14CScreenManager12FUN_02042110E9SceneType
+	bl _ZN14CScreenManager20isPlayPauseMenuSceneE9SceneType
 	ldr r1, _0211CFDC ; 0x02099EF0
 	strb r0, [r6, #0x36]
 	ldr r0, [r1]

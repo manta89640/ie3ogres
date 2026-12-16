@@ -141,7 +141,7 @@ _0211A064:
 	cmp r0, #0
 	bne _0211A0E0
 	mov r0, r6
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r5
 	bl _ZN8CUnitMan12findUnitByNoEt
@@ -282,7 +282,7 @@ _0211A244:
 	cmp r0, #0
 	beq _0211A2BC
 	mov r0, r7
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	ldr r0, [r6]
 	bl _ZN8CUnitMan12findUnitByNoEt
@@ -392,13 +392,13 @@ _0211A3A8:
 	bl _ZN7Archive14RequestNewReadEPKcP9SFileData
 	ldr r0, _0211A630 ; =0x02122904
 	add r1, r4, #0x320
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	ldr r0, _0211A634 ; =0x0212290C
 	add r1, r4, #0x32c
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	ldr r0, _0211A638 ; =0x02122914
 	add r1, r4, #0x338
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	ldr r0, _0211A63C ; =0x0212291C
 	add r1, r4, #0x38c
 	bl _ZN7Archive14RequestNewReadEPKcP9SFileData
@@ -421,7 +421,7 @@ _0211A42C:
 	cmp r0, #0
 	beq _0211A578
 	mov r1, r11
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r7, r0
 	beq _0211A578
 	ldr r0, [r4, #0x10]
@@ -450,13 +450,13 @@ _0211A42C:
 _0211A4AC:
 	mov r0, r8
 	mov r1, r7
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	ldrh r1, [r8, #0x28]
 	mov r6, r0
 	mov r0, r7
 	cmp r1, #0
 	ldreqh r1, [r8, #0x26]
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r10, r0
 	ldr r0, [r4, #0x32c]
 	cmp r0, #0
@@ -479,7 +479,7 @@ _0211A4AC:
 	ldr r0, _0211A644 ; =0x0212293C
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #0x10]
-	bl FUN_ov1_020dbf88
+	bl _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 _0211A52C:
 	ldr r0, [r4, #0x338]
 	cmp r0, #0
@@ -500,7 +500,7 @@ _0211A52C:
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #0x10]
 _0211A574:
-	bl FUN_ov1_020dbf88
+	bl _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 _0211A578:
 	add r9, r9, #1
 	cmp r9, #4
@@ -661,14 +661,14 @@ _0211A77C:
 	cmp r0, #0
 	beq _0211A7B0
 	mov r1, r9
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	mlane r1, r4, r6, r5
 	ldrne r1, [r1, #0x2f0]
 	cmpne r1, #0
 	beq _0211A7B0
 	ldr r2, [r8]
-	bl FUN_ov16_020f0c30 ; may be ov17 ; ov16(Mica)
+	bl _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_ ; may be ov17 ; ov16(Mica)
 _0211A7B0:
 	add r4, r4, #1
 	cmp r4, #4
@@ -1017,7 +1017,7 @@ _0211AC80:
 	cmpne r1, #0
 	beq _0211ADB4
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r8, r0
 	mov r2, #0x98
 	bne _0211ACD0
@@ -1193,7 +1193,7 @@ _0211AEEC:
 	mov r0, r8, lsl #1
 	ldrh r0, [r5, r0]
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211B0BC
 	add r0, r9, r8, lsl #2
@@ -1344,7 +1344,7 @@ _0211B114:
 	mov r10, r4
 _0211B14C:
 	mov r0, r6
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r5, r0
 	mov r0, r9
 	mov r1, r10
@@ -1369,7 +1369,7 @@ _0211B198:
 	mov r10, #0
 _0211B1A4:
 	mov r0, r6
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r5, r0
 	mov r0, r8
 	mov r1, r10
@@ -1543,7 +1543,7 @@ _0211B3BC:
 	ldrh r0, [r4, r0]
 	mov r8, #0
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211B4B4
 	add r1, r10, #0x8c
@@ -2036,7 +2036,7 @@ _0211BA8C:
 	ldrh r0, [r0, #0x8c]
 	mov r1, #0
 	mov r6, #8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211BAC8
 	bl FUN_0206d8a8
@@ -2103,7 +2103,7 @@ _0211BB90:
 	mla r0, r9, r0, r10
 	ldrh r0, [r0, #0x8c]
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211BBF0
 	stmia sp, {r6, r11}
@@ -2972,7 +2972,7 @@ _0211C7D4:
 _0211C810:
 	ldrh r0, [r6]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r5, r0
 	addne r0, r10, r7, lsl #2
 	ldrne r0, [r0, #0x150]
@@ -3293,7 +3293,7 @@ _0211CCA8:
 	mla r0, r9, r5, r10
 	ldrh r0, [r0, #0x8c]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211CD1C
 	mov r1, r8, lsr #0x1f
@@ -7416,7 +7416,7 @@ _02120624:
 	mla r0, r8, r4, r9
 	ldrh r0, [r0, #0x78]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	mlane r1, r8, r11, r9
 	addne r0, r0, #0x1c
@@ -8245,7 +8245,7 @@ _02121218:
 	adds r1, r2, r1
 	beq _021213B8
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	beq _021213B8
 	add r1, r10, r6, lsl #2
@@ -8452,7 +8452,7 @@ _02121504:
 	mov r0, r8, lsl #1
 	ldrh r0, [r5, r0]
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _021216D4
 	add r0, r9, r8, lsl #2
@@ -8603,7 +8603,7 @@ _02121730:
 	ldrh r0, [r4, r0]
 	mov r8, #0
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _02121828
 	add r1, r10, #0x78
@@ -8691,14 +8691,14 @@ _0212187C:
 	beq _02121994
 	mov r0, r5
 	mov r7, r9
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_0204fca0
 	cmp r0, #0
 	beq _02121960
 	mov r0, r5
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_0204fd68

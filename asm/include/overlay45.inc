@@ -95,7 +95,7 @@
 .public _ZdlPv
 .public FUN_ov16_020f57b0
 .public _s32_div_f
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_0204c078
 .public gLogicThink
 .public unk_020A1540
@@ -134,7 +134,7 @@
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
 .public FUN_0206d6b0
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public _Z14GetUserTeamIdxv
 .public MI_CpuCopy8
 .public FUN_0206ed40

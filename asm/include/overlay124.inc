@@ -1,5 +1,5 @@
-.public FUN_ov16_020efa9c
-.public FUN_ov16_020f0c30
+.public _Z18FindActiveUnitByNoti
+.public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public MI_CpuFill8
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
@@ -12,7 +12,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
-.public FUN_ov16_020f0b3c
+.public _Z13GetUnitWearNoP4Uniti
 .public _ZN7Archive20GetBodyOffsetAndSizeEPvP4UnitiiPlPm
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
 .public gLogicThink

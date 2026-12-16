@@ -1,6 +1,6 @@
 .public FUN_0205107c
 .public _Z7GetUniti
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204fca0
 .public FUN_0206d9cc
 .public FUN_0206d9b0
@@ -55,7 +55,7 @@
 .public FUN_0204b540
 .public _ZN4Unit8isActiveEv
 .public FUN_0204dea4
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN4Unit9getUnitIdEv

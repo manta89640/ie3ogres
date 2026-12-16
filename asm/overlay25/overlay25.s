@@ -959,26 +959,26 @@ _0211ABF8:
 	mov r7, r0
 	bl FUN_02050244
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r4, r6
 	str r0, [sp, #0x1c]
 	mov r0, r7
 	mov r1, r4
 	bl FUN_02050244
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	str r0, [sp, #0x20]
 	mov r0, r7
 	mov r1, r10
 	bl FUN_02050244
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	str r0, [sp, #0x24]
 	mov r0, r7
 	mov r1, #3
 	bl FUN_02050244
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	add r7, sp, #0x10
 	str r0, [sp, #0x28]
 	add r1, sp, #0x22c
@@ -990,26 +990,26 @@ _0211ABF8:
 	mov r2, r8
 	bl FUN_ov25_0211a304
 	ldr r0, [sp, #0x1c]
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r10, #0xc
 	mov r1, r0
 	mov r0, r7
 	mov r2, r10
 	bl FUN_ov25_0211a38c
 	ldr r0, [sp, #0x20]
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r7
 	mov r2, r10
 	bl FUN_ov25_0211a38c
 	ldr r0, [sp, #0x24]
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r7
 	mov r2, r10
 	bl FUN_ov25_0211a38c
 	ldr r0, [sp, #0x28]
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r2, r10
 	mov r0, r7

@@ -345,7 +345,7 @@ void CScreenManager::updateDisplayMapping(void)
     this->toggleDisplays = 0;
 }
 
-BOOL CScreenManager::FUN_02042110(SceneType scene)
+BOOL CScreenManager::isPlayPauseMenuScene(SceneType scene)
 {
     if ((scene == SCENE_MENU_FORMATION) ||
         (scene == SCENE_MENU_ITEM) ||

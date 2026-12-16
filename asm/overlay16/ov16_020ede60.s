@@ -1005,7 +1005,7 @@ FUN_ov16_020eeb24: ; 0x020EEB24
 	mov r1, r4
 	mov r6, r2
 	mov r5, r3
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	ldrb r2, [sp, #0x20]
 	mov r1, r0
 	mov r0, r7
@@ -1052,7 +1052,7 @@ _020EEBE0:
 	mov r9, #0
 	mov r0, r6
 	mov r1, r9
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r8, r0
 	beq _020EEC30
 	bl FUN_0206dcd4
@@ -1272,7 +1272,7 @@ FUN_ov16_020eeec0: ; 0x020EEEC0
 	mov r5, r2
 	mov r4, r3
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r0
 	mov r0, r6
 	mov r2, r5

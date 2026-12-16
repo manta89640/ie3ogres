@@ -55,7 +55,7 @@
 .public FUN_ov126_0213922c
 .public FUN_ov1_020e3b54
 .public FUN_ov126_02138cc8
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_01ff9384
 .public _s32_div_f
 .public FUN_ov126_0212fbe0
@@ -97,7 +97,7 @@
 .public FUN_01ffba18
 .public FUN_0204b754
 .public FUN_02040138
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_ov126_021345b0
 .public unk_0209A87C
 .public FUN_0206d6c4

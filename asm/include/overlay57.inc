@@ -26,8 +26,8 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public MI_CpuFill8
 .public FUN_ov16_020efb6c
-.public FUN_ov16_020efa9c
-.public FUN_ov16_020f0bcc
+.public _Z18FindActiveUnitByNoti
+.public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public FUN_02056ed4
 .public FUN_02056b24
 .public FUN_0204e79c
@@ -68,7 +68,7 @@
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0205019c
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204fd68
 .public FUN_ov16_0210eb3c
 .public FUN_ov16_021109a0

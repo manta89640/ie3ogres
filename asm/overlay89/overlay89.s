@@ -330,7 +330,7 @@ _0211A330:
 	mov r0, r7, lsl #1
 	ldrh r0, [r6, r0]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	beq _0211A454
 	bl _ZN4Unit8isActiveEv
@@ -468,7 +468,7 @@ _0211A56C:
 	ldrh r0, [r5]
 	mov r4, #0
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	bne _0211A718
 	ldr r0, _0211A754 ; =0x020E948C

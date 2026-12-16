@@ -29,7 +29,7 @@
 .public FUN_0206ceac
 .public FUN_0206d0e8
 .public FUN_0206def8
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public gAllocator

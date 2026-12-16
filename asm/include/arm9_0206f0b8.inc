@@ -65,7 +65,7 @@
 .public FUN_0206c7dc
 .public FUN_ov16_020f0a30
 .public FUN_0206d9cc
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204c92c
 .public _Z16IsLocalLinkMatchv
 .public FUN_0204d864
@@ -91,7 +91,7 @@
 .public FUN_0206d824
 .public FUN_0204ee18
 .public FUN_0206c2f8
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public STD_GetStringLength
 .public STD_CopyString
 .public STD_ConcatenateString

@@ -753,7 +753,7 @@ _0211A908:
 	add r0, r10, r9, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r7, r0
 	beq _0211A998
 	ldr r0, [r8]
@@ -1028,7 +1028,7 @@ _0211ACF0:
 	add r0, r10, r8, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	movne r0, #0xc
 	mlane r9, r8, r0, r10
@@ -1210,7 +1210,7 @@ _0211AFB0:
 	add r0, r10, r8, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211B024
 	ldr r1, [r9, #0xc]
@@ -1256,7 +1256,7 @@ _0211B05C:
 	add r0, r10, r8, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r5, r0
 	beq _0211B100
 	add r0, r10, r8, lsl #1
@@ -3167,7 +3167,7 @@ FUN_ov82_0211cb3c: ; 0x0211CB3C
 	bl _ZN14CScreenManager18getLoadedSceneMainEv
 	mov r1, r0
 	ldr r0, [r4, #4]
-	bl _ZN14CScreenManager12FUN_02042110E9SceneType
+	bl _ZN14CScreenManager20isPlayPauseMenuSceneE9SceneType
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov82_0211cb3c
 
@@ -5193,7 +5193,7 @@ _0211E844:
 	add r0, r10, r7, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211E8D4
 	add r1, r7, #0x21
@@ -5396,7 +5396,7 @@ _0211EB40:
 	add r0, r10, r7, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211EB7C
 	add r1, r7, #0x1d
@@ -5554,7 +5554,7 @@ _0211ED70:
 	add r0, r5, r4, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211EDB0
 	mov r0, r5
@@ -5665,14 +5665,14 @@ _0211EEFC:
 	add r0, r5, r4, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	mlane r1, r4, r6, r5
 	ldrne r1, [r1, #0x6dc]
 	cmpne r1, #0
 	beq _0211EF28
 	ldr r2, [r7]
-	bl FUN_ov16_020f0c30 ; may be ov17 ; ov16(Mica)
+	bl _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_ ; may be ov17 ; ov16(Mica)
 _0211EF28:
 	ldr r0, [r5, #0x48]
 	add r4, r4, #1
@@ -5706,7 +5706,7 @@ _0211EF88:
 	mov r0, r7, lsl #1
 	ldrh r0, [r5, r0]
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211EFBC
 	bl _ZN4Unit9isOnFieldEv
@@ -5776,14 +5776,14 @@ _0211F064:
 	add r1, r10, #0x258
 	ldr r0, _0211F2D8 ; =0x02120208
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	add r1, r10, #0x264
 	ldr r0, _0211F2DC ; =0x02120210
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	ldr r0, _0211F2E0 ; =0x02120218
 	add r1, r10, #0x670
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	b _0211F2B8
 _0211F0A4:
 	bl FUN_ov82_0211cb5c
@@ -5803,7 +5803,7 @@ _0211F0D8:
 	add r0, r10, r8, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r6, r0
 	beq _0211F20C
 	ldr r0, [r10, #0x658]
@@ -5825,17 +5825,17 @@ _0211F0D8:
 	ldr r0, _0211F2E8 ; =0x02120220
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #0x10]
-	bl FUN_ov1_020dbf88
+	bl _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 _0211F140:
 	mov r0, r7
 	mov r1, r6
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	ldrh r1, [r7, #0x28]
 	mov r5, r0
 	mov r0, r6
 	cmp r1, #0
 	ldreqh r1, [r7, #0x26]
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r9, r0
 	ldr r0, [r10, #0x664]
 	cmp r0, #0
@@ -5857,7 +5857,7 @@ _0211F140:
 	ldr r0, _0211F2EC ; =0x02120228
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #0x10]
-	bl FUN_ov1_020dbf88
+	bl _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 _0211F1BC:
 	ldr r0, [r10, #0x670]
 	cmp r0, #0
@@ -5878,7 +5878,7 @@ _0211F1BC:
 	ldr r0, _0211F2F0 ; =0x02120230
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #0x10]
-	bl FUN_ov1_020dbf88
+	bl _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 _0211F20C:
 	add r8, r8, #1
 _0211F210:

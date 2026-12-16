@@ -94,6 +94,7 @@ public:
 
 extern CFontManager *gFont12Manager;
 extern CFontManager *gFont8Manager;
+extern CFontManager *gFont8;
 extern CFontManager *gRubi8Manager;
 
 class CFontManager_2 : public CFontManager

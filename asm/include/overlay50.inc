@@ -10,7 +10,7 @@
 .public g3DPlaneCtrl
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN10CAllocator8allocateEm
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_0204ea4c
 .public gAllocator
 .public gLogicThink
@@ -32,7 +32,7 @@
 .public _ZN12C3DPlaneCtrl17convertTilesToTexEi
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN10C3DSprFile14getSpriteSheetEi
-.public FUN_ov16_020f0c30
+.public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public _ZN10C3DSprFile14getPaletteDataEiPm
 .public MI_CpuCopy8
 .public gPalSkinFaceFile
@@ -64,7 +64,7 @@
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public FUN_ov16_020f52f4
 .public FUN_0204eb2c
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_ov16_020edfc0
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public FUN_ov16_0210fbe8

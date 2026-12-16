@@ -54,11 +54,11 @@
 .public g3DSpriteCtrl
 .public FUN_0205107c
 .public FUN_0205106c
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204fca0
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9getUnitIdEv
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_0204b754
 .public FUN_0204fb60
 .public FUN_0204fd68

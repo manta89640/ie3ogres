@@ -1,9 +1,9 @@
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_ov16_020f0728
 .public FUN_0206cdf8
 .public FUN_0206d150
 .public FUN_0206ce24
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_0206cfd0
 .public FUN_0206ceac
 .public FUN_0206cc84

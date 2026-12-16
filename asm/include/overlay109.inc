@@ -1,6 +1,6 @@
 .public _ZN8Graphics12FadeSubBlackEl
-.public FUN_ov16_020efa9c
-.public FUN_ov16_020f0c30
+.public _Z18FindActiveUnitByNoti
+.public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public MI_CpuFill8
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
@@ -11,8 +11,8 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
-.public FUN_ov16_020f0bcc
-.public FUN_ov16_020f0b3c
+.public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
+.public _Z13GetUnitWearNoP4Uniti
 .public _ZN7Archive20GetBodyOffsetAndSizeEPvP4UnitiiPlPm
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
 .public gLogicThink
@@ -52,7 +52,7 @@
 .public STD_TSPrintf
 .public FUN_0205107c
 .public FUN_0204fbe8
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public _Z14GetUserTeamIdxv
 .public FUN_0204b2f4
 .public unk_02099E98

@@ -772,7 +772,7 @@ _02056BAC:
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r10
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r7, r0
 	beq _02056C14
 	ldr r0, _02056DFC ; =gLogicThink

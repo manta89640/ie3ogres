@@ -3122,7 +3122,7 @@ _020BF548:
 	cmp r1, #0
 	bne _020BF584
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r0
 	mov r0, r8
 	mov r2, r10
@@ -3171,7 +3171,7 @@ _020BF5E0:
 	mov r0, r10, lsl #2
 	ldrh r0, [r11, r0]
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r0
 	mov r0, r5
 	add r1, r1, #0x1c
@@ -7833,7 +7833,7 @@ _020C3714:
 	mov r0, r9, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r5
 	mov r6, r0
 	bl FUN_0206cd90
@@ -7883,7 +7883,7 @@ _020C37BC:
 	mov r0, r9, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r5
 	mov r6, r0
 	bl FUN_0206cd90
@@ -7934,7 +7934,7 @@ _020C3868:
 	mov r0, r9, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r5
 	mov r6, r0
 	bl FUN_0206cd90
@@ -14669,14 +14669,14 @@ _020C96E0:
 	cmp r0, #0
 	beq _020C9714
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	mlane r1, r7, r4, r8
 	ldrne r1, [r1, #0x1cc]
 	cmpne r1, #0
 	beq _020C9714
 	ldr r2, [r5]
-	bl FUN_ov16_020f0c30 ; may be ov17 ; ov16(Mica)
+	bl _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_ ; may be ov17 ; ov16(Mica)
 _020C9714:
 	add r7, r7, #1
 	cmp r7, #4
@@ -14734,7 +14734,7 @@ _020C97BC:
 	cmp r0, #0
 	beq _020C9860
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r7, r0
 	beq _020C9860
 	mov r0, #0x14
@@ -15051,7 +15051,7 @@ _020C9C64:
 	cmp r0, #0
 	beq _020C9DAC
 	mov r1, r11
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r6, r0
 	beq _020C9DAC
 	ldr r0, [r10, #0x1fc]
@@ -15078,13 +15078,13 @@ _020C9C64:
 _020C9CD8:
 	mov r0, r7
 	mov r1, r6
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	ldrh r1, [r7, #0x28]
 	mov r5, r0
 	mov r0, r6
 	cmp r1, #0
 	ldreqh r1, [r7, #0x26]
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r9, r0
 	ldr r0, [r10, #0x208]
 	cmp r0, #0
@@ -15236,7 +15236,7 @@ _020C9EF0:
 	cmp r0, #0
 	beq _020C9F94
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _020C9F94
 	mla r8, r7, r11, r10
@@ -15315,7 +15315,7 @@ _020CA014:
 	cmp r0, #0
 	beq _020CA064
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	mlane r0, r6, r8, r10
 	ldrne r9, [r0, #0x19c]
@@ -15507,7 +15507,7 @@ _020CA2D8:
 	cmp r0, #0
 	beq _020CA370
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _020CA370
 	mla r0, r8, r11, r10
@@ -15579,7 +15579,7 @@ _020CA3E4:
 	cmp r0, #0
 	beq _020CA420
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	mlane r0, r5, r7, r10
 	ldrne r1, [r0, #0x19c]
@@ -16119,7 +16119,7 @@ _020CABB0:
 	cmp r0, #0
 	beq _020CABDC
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r2, r0
 	beq _020CABDC
 	mov r0, r4

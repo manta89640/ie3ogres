@@ -117,6 +117,7 @@ typedef struct Unit {
 
     BOOL isActive(void);
     BOOL isOnField(void);
+    u16 getRawUnitId(void);
     u16 getUnitId(void);
     int getTeamIdx(void);
     void setTeamIdx(int teamIdx);
@@ -162,7 +163,13 @@ struct SUniformInfo {
 BOOL IsLocalLinkMatch(void);
 BOOL IsWirelessBattle(void);
 extern CUnitMan *gActiveUnitMan;
+extern void *gPalSkinFaceFile;
 SUniformInfo *GetUniformInfo(u16 wearNo);
 BOOL IsUserTeam(int teamIdx);
 BOOL IsSameTeam(int unitIdxA, int unitIdxB);
 BOOL IsFemaleVariantWear(int wearNo);
+Unit *FindActiveUnitByNo(u16 unitNo, BOOL unused);
+Unit *FindFieldUnitByRole(int teamIdx, int role, int arg2);
+int GetUnitWearNo(Unit *unit, int defaultWearNo);
+int GetTeamUnitWearType(st_team_info *teamInfo, Unit *unit);
+void ApplyUnitFaceSkinPalette(Unit *unit, void *plttData, void *palSkinFace);

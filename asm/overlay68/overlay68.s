@@ -192,7 +192,7 @@ FUN_ov68_0211a124: ; 0x0211A124
 	mov r4, #0
 	ldr r0, [r0, #0x1fc]
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	add r1, sp, #0x14
 	str r1, [sp]
 	mov r5, r0
@@ -226,7 +226,7 @@ _0211A1CC:
 	cmp r1, #0
 	ldreqh r1, [r0, #0x26]
 	mov r0, r5
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r6, r0
 	add r1, sp, #0x18
 	str r1, [sp]
@@ -358,7 +358,7 @@ _0211A390:
 	add r0, r10, r9, lsl #2
 	ldr r0, [r0, #0x1fc]
 	mov r1, r11
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r6, r0
 	beq _0211A448
 	adds r0, r10, #0xdc
@@ -373,7 +373,7 @@ _0211A390:
 	ldr r1, [r5, #4]
 	ldr r2, [r0]
 	mov r0, r6
-	bl FUN_ov16_020f0c30 ; may be ov17 ; ov16(Mica)
+	bl _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_ ; may be ov17 ; ov16(Mica)
 	ldr r0, [r4]
 	mov r1, r7
 	mov r2, r11
@@ -4671,7 +4671,7 @@ FUN_ov68_0211e158: ; 0x0211E158
 	str r0, [r9, #0x200]
 	ldr r0, [r9, #0x1fc]
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r4, r0
 	mov r1, r7
 	bl FUN_0206cdf8
@@ -4683,7 +4683,7 @@ FUN_ov68_0211e158: ; 0x0211E158
 	str r0, [r9, #0x208]
 	ldr r0, [r9, #0x200]
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r7
 	mov r7, r0
 	bl FUN_0206cdf8
@@ -5172,7 +5172,7 @@ FUN_ov68_0211e928: ; 0x0211E928
 	bne _0211EAA8
 	ldr r0, [r8, #0x1fc]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	ldr r7, [r8, #0x228]
 	mov r1, #4
 	bl FUN_0206cdf8
@@ -5614,7 +5614,7 @@ FUN_ov68_0211ef44: ; 0x0211EF44
 	mov r6, #0
 	ldr r0, [r7, #0x200]
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	ldr r1, [r7, #0x22c]
 	mov r5, r0
 	cmp r1, #0
@@ -5737,7 +5737,7 @@ FUN_ov68_0211f108: ; 0x0211F108
 	mov r6, #0
 	ldr r0, [r4, #0x200]
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r5, r0
 	ldr r0, [r4, #0x228]
 	moveq r0, r6
@@ -5764,7 +5764,7 @@ FUN_ov68_0211f164: ; 0x0211F164
 	mov r5, r0
 	ldr r0, [r5, #0x200]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	ldr r1, [r5, #0x228]
 	ldr r4, _0211F1AC ; =gLogicThink
 	add r1, r5, r1, lsl #2
@@ -5788,7 +5788,7 @@ FUN_ov68_0211f1b0: ; 0x0211F1B0
 	mov r4, #0
 	ldr r0, [r5, #0x1fc]
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	ldr r1, [r5, #0x228]
 	add r1, r1, #4
 	bl FUN_0206cdf8
@@ -6125,7 +6125,7 @@ _0211F648:
 	streq r5, [r1, #0x238]
 	ldr r0, [r4, #0x1fc]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	add r1, r7, #4
 	bl FUN_0206cdf8
 	mov r1, r0

@@ -42,8 +42,8 @@
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0204fca0
-.public FUN_0206cbf8
-.public FUN_ov16_020efa9c
+.public _ZN4Unit12getRawUnitIdEv
+.public _Z18FindActiveUnitByNoti
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public FUN_0204fb60

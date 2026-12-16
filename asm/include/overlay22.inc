@@ -128,7 +128,7 @@
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0204fca0
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public _ZN6Random5RandBEm
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_0207273c

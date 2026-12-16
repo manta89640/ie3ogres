@@ -6909,7 +6909,7 @@ _0211FD94:
 	mov r0, r6
 	mov r1, r7
 	mov r10, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r9, r0
 	beq _0211FDC0
 	bl FUN_0206cd70
@@ -8494,7 +8494,7 @@ FUN_ov52_02121384: ; 0x02121384
 	mov r1, r4
 	mov r6, r2
 	mov r5, r3
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -8721,7 +8721,7 @@ FUN_ov52_021216b8: ; 0x021216B8
 	mov r1, r4
 	mov r6, r2
 	mov r5, r3
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}

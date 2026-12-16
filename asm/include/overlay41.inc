@@ -114,7 +114,7 @@
 .public FUN_02045dec
 .public FUN_0204b9c4
 .public _Z7GetUniti
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204ca5c
 .public FUN_0206d8c8
 .public FUN_0204c92c
@@ -128,7 +128,7 @@
 .public gSceneParams
 .public gUtilGame
 .public FUN_0204dea4
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public _ZN4Unit8isActiveEv
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN4Unit9getUnitIdEv

@@ -50,7 +50,7 @@
 .public _ZN15CommonSubScreen8isFadingEv
 .public _ZN15CommonSubScreen16isBrightAdjustedEv
 .public _ZTV24CSubMenuScreenBackground
-.public ov122_02125E48
+.public _ZTV25CSubPlayScreenPlayerIntro
 .public _ZTV26CSubPlayScreenPeriodNormal
 .public ov118_02125EA0
 .public ov109_0212A6B8
@@ -348,7 +348,7 @@
 .public FUN_ov126_021392d4
 .public FUN_ov132_021471fc
 .public FUN_020724dc
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_ov126_0212fd10
 .public _ZN9CUtilGame20getActiveEventRecordEv
 .public _ZN9CUtilGame24getAntiShootRecordBeforeEi
@@ -380,7 +380,7 @@
 .public FUN_ov126_02137544
 .public FUN_ov132_0214731c
 .public FUN_ov132_02159d70
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public _ZN9CUtilGame19getEventRecordCountEh
 .public FUN_ov132_02143b2c
 .public FUN_ov126_021378c4
@@ -572,10 +572,10 @@
 .public FUN_ov61_0211d864
 .public FUN_ov61_0211a688
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
-.public FUN_ov16_020f0b3c
+.public _Z13GetUnitWearNoP4Uniti
 .public _ZN7Archive20GetBodyOffsetAndSizeEPvP4UnitiiPlPm
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
-.public FUN_ov16_020f0bcc
+.public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public gSubScreen2
 .public gSubScreen1
 .public gSubScreen0
@@ -589,7 +589,7 @@
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN9CUtilGame19hasElementAdvantageEii
 .public FUN_ov132_02142000
-.public FUN_ov16_020f0c30
+.public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public sprintf
 .public _ZN8Graphics10ScreenFillEiiiitPt

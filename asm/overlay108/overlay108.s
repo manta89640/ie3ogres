@@ -76,7 +76,7 @@ _02124DF8:
 	beq _02124E1C
 	mov r6, #0
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	moveq r0, r6
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -120,14 +120,14 @@ FUN_ov108_02124e8c: ; 0x02124E8C
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	ldrne r1, [r4, #0x144]
 	cmpne r1, #0
 	ldmeqfd sp!, {r4, pc}
 	ldr r2, _02124EC8 ; =gPalSkinFaceFile
 	ldr r2, [r2]
-	bl FUN_ov16_020f0c30 ; may be ov17 ; ov16(Mica)
+	bl _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_ ; may be ov17 ; ov16(Mica)
 	ldmfd sp!, {r4, pc}
 _02124EC8: .word gPalSkinFaceFile
 	arm_func_end FUN_ov108_02124e8c
@@ -237,7 +237,7 @@ FUN_ov108_02125014: ; 0x02125014
 	ldrh r0, [r6, #0x18]
 	mov r7, #0
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -269,7 +269,7 @@ _02125098:
 	mov r0, r4
 	cmp r1, #0
 	ldreqh r1, [r8, #0x26]
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r5, r0
 	ldr r0, [r6, #0x168]
 	cmp r0, #0
@@ -330,7 +330,7 @@ FUN_ov108_02125168: ; 0x02125168
 	ldrh r0, [r5, #0x18]
 	mov r4, #0
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	str r4, [sp]
@@ -578,7 +578,7 @@ FUN_ov108_021254a4: ; 0x021254A4
 	ldrh r0, [r6, #0x18]
 	mov r4, #0
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -1153,7 +1153,7 @@ FUN_ov108_02125d08: ; 0x02125D08
 	cmp r0, #0
 	beq _02125D40
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r4, r0
 _02125D40:
 	cmp r5, #1
@@ -1460,7 +1460,7 @@ FUN_ov108_02126170: ; 0x02126170
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r4, #0
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r5, r0
 	addeq sp, sp, #0x20
 	ldmeqfd sp!, {r4, r5, r6, pc}

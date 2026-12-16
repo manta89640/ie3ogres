@@ -3647,7 +3647,7 @@ _0211D20C:
 	add r0, r0, #0x500
 	ldrh r0, [r0, #0x70]
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r2, r0
 	ldr r1, _0211D3B0 ; =0x02121094
 	add r0, sp, #0x8c
@@ -6130,7 +6130,7 @@ _0211F5F8:
 	mov r0, r8, lsl #1
 	ldrh r0, [r7, r0]
 	mov r1, r11
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r6, r0
 	beq _0211F664
 	bl _ZN4Unit8isActiveEv
@@ -7425,7 +7425,7 @@ FUN_ov62_0212087c: ; 0x0212087C
 	mov r0, r5
 	mov r1, r7
 	sub r6, r2, #0x2d
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	sub r2, r8, #0x16
 	mov r1, r0
 	cmp r2, #3

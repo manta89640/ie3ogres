@@ -1571,7 +1571,7 @@ _020BE0F8:
 	str r0, [r4, #4]
 	ldmfd sp!, {r3, r4, r5, pc}
 _020BE114: .word _ZTV24CSubMenuScreenBackground+8
-_020BE118: .word ov122_02125E48
+_020BE118: .word _ZTV25CSubPlayScreenPlayerIntro+8
 _020BE11C: .word _ZTV26CSubPlayScreenPeriodNormal+8
 _020BE120: .word ov118_02125EA0
 _020BE124: .word ov109_0212A6B8
@@ -10078,7 +10078,7 @@ _020C55F8:
 	add r3, r8, #8
 	bl FUN_ov1_020c4578
 	mov r0, r6
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	strh r0, [r8, #0x10]
 	add r8, r8, #0x18
 	add r7, r7, #1
@@ -12506,7 +12506,7 @@ _020C7910:
 	cmp r0, #0
 	beq _020C7A50
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r6, r0
 	beq _020C7A50
 	ldrsh r1, [r6, #0x94]
@@ -13774,7 +13774,7 @@ _020C8ADC:
 	beq _020C95B0
 	bl FUN_0206da98
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	add r1, r6, r5, lsl #1
 	strh r0, [r1, #0x7c]
 	cmp r5, #0
@@ -13802,7 +13802,7 @@ _020C8B44:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _020C95B0
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	add r1, r6, r5, lsl #1
 	ldrh r1, [r1, #0x7c]
 	cmp r1, r0
@@ -13810,7 +13810,7 @@ _020C8B44:
 	mov r0, r4
 	bl FUN_0206da98
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	add r1, r6, r5, lsl #1
 	strh r0, [r1, #0x7c]
 _020C8B80:
@@ -14677,7 +14677,7 @@ _020C97B8:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _020C9D50
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	add r1, r9, r5, lsl #0x1
 	strh r0, [r1, #0x7c]
 	mov r0, r4
@@ -14698,7 +14698,7 @@ _020C9804:
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _020C9D50
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	add r1, r9, r5, lsl #0x1
 	ldrh r1, [r1, #0x7c]
 	cmp r1, r0
@@ -14706,7 +14706,7 @@ _020C9804:
 	mov r0, r6
 	bl FUN_0206da98
 	mov r0, r6
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	add r1, r9, r5, lsl #0x1
 	strh r0, [r1, #0x7c]
 _020C9840:
@@ -15209,7 +15209,7 @@ _020C9F34:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _020CA230
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	strh r0, [r5, #0x7c]
 	mov r0, r4
 	bl FUN_0206da98
@@ -15229,14 +15229,14 @@ _020C9F7C:
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _020CA230
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldrh r1, [r5, #0x7c]
 	cmp r1, r0
 	beq _020C9FB0
 	mov r0, r6
 	bl FUN_0206da98
 	mov r0, r6
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	strh r0, [r5, #0x7c]
 _020C9FB0:
 	ldr r0, [r6, #0x88]
@@ -15488,7 +15488,7 @@ _020CA31C:
 	movs r4, r0
 	addeq sp, sp, #0x24
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, #0
 	add r1, r9, r1, lsl #1
 	strh r0, [r1, #0x7c]
@@ -15514,7 +15514,7 @@ _020CA37C:
 	movs r6, r0
 	addeq sp, sp, #0x24
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, #0
 	add r1, r9, r1, lsl #1
 	ldrh r1, [r1, #0x7c]
@@ -15523,7 +15523,7 @@ _020CA37C:
 	mov r0, r6
 	bl FUN_0206da98
 	mov r0, r6
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, #0
 	add r1, r9, r1, lsl #1
 	strh r0, [r1, #0x7c]
@@ -33031,7 +33031,7 @@ FUN_ov1_020d90f4: ; 0x020D90F4
 	ldr r2, [sp, #8]
 	ldr r3, [sp, #4]
 	ldr r0, _020D9164 ; =0x020E8F80
-	bl FUN_ov1_020dbf88
+	bl _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, pc}
 _020D9164: .word ov1_020E8F80
@@ -33048,7 +33048,7 @@ FUN_ov1_020d9168: ; 0x020D9168
 	mov r0, r8
 	mov r1, r4
 	mov r5, r2
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r4, r0
 	ldr r0, [r7, #0x328]
 	cmp r0, #0
@@ -33071,7 +33071,7 @@ FUN_ov1_020d9168: ; 0x020D9168
 	ldr r2, [sp, #0xc]
 	ldr r3, [sp, #8]
 	ldr r0, _020D924C ; =0x020E8F88
-	bl FUN_ov1_020dbf88
+	bl _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 _020D91EC:
 	ldr r0, [r7, #0x334]
 	cmp r0, #0
@@ -33094,7 +33094,7 @@ _020D91EC:
 	ldr r2, [sp, #0xc]
 	ldr r3, [sp, #8]
 	ldr r0, _020D9250 ; =0x020E8F90
-	bl FUN_ov1_020dbf88
+	bl _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020D924C: .word ov1_020E8F88
@@ -33149,13 +33149,13 @@ _020D927C:
 	bl _Z13LoadPlayPic2dPKcP9SFileData
 	ldr r0, _020D941C ; =0x020E8FA4
 	add r1, r10, #0x31c
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	ldr r0, _020D9420 ; =0x020E8FAC
 	add r1, r10, #0x328
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	ldr r0, _020D9424 ; =0x020E8FB4
 	add r1, r10, #0x334
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	b _020D93FC
 _020D9328:
 	mov r5, #0
@@ -33190,13 +33190,13 @@ _020D935C:
 _020D9394:
 	mov r0, r8
 	mov r1, r7
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	ldrh r1, [r8, #0x28]
 	mov r6, r0
 	mov r0, r7
 	cmp r1, #0
 	ldreqh r1, [r8, #0x26]
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	stmia sp, {r0, r6}
 	mov r3, r7
 	mov r0, r10
@@ -34171,7 +34171,7 @@ _020DA154:
 	cmpne r1, #0
 	beq _020DA17C
 	ldr r2, [r5]
-	bl FUN_ov16_020f0c30 ; may be ov17 ; ov16(Mica)
+	bl _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_ ; may be ov17 ; ov16(Mica)
 _020DA17C:
 	ldrb r0, [r9, #0x19]
 	add r7, r7, #1
@@ -35374,14 +35374,14 @@ _ZN21CSubPlayScreenEncountD0Ev: ; 0x020DB24C
 	ldmfd sp!, {r4, pc}
 	arm_func_end _ZN21CSubPlayScreenEncountD0Ev
 
-	arm_func_start FUN_ov1_020db260
-FUN_ov1_020db260: ; 0x020DB260
+	arm_func_start _Z17IsPlayMatchActivev
+_Z17IsPlayMatchActivev: ; 0x020DB260
 	ldr r0, _020DB26C ; =gLogicThink
 	ldr r12, _020DB270 ; =FUN_02072a0c
 	bx r12
 _020DB26C: .word gLogicThink
 _020DB270: .word FUN_02072a0c
-	arm_func_end FUN_ov1_020db260
+	arm_func_end _Z17IsPlayMatchActivev
 
 	arm_func_start _Z17IsPlayPeriodValidv
 _Z17IsPlayPeriodValidv: ; 0x020DB274
@@ -36343,8 +36343,8 @@ _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb: ; 0x020DBEFC
 _020DBF4C: .word ov1_020E9080
 	arm_func_end _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
 
-	arm_func_start FUN_ov1_020dbf50
-FUN_ov1_020dbf50: ; 0x020DBF50
+	arm_func_start _Z14LoadPlayFace2dPKcP9SFileData
+_Z14LoadPlayFace2dPKcP9SFileData: ; 0x020DBF50
 	stmfd sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x50
 	mov r5, r1
@@ -36359,10 +36359,10 @@ FUN_ov1_020dbf50: ; 0x020DBF50
 	add sp, sp, #0x50
 	ldmfd sp!, {r3, r4, r5, pc}
 _020DBF84: .word ov1_020E9098
-	arm_func_end FUN_ov1_020dbf50
+	arm_func_end _Z14LoadPlayFace2dPKcP9SFileData
 
-	arm_func_start FUN_ov1_020dbf88
-FUN_ov1_020dbf88: ; 0x020DBF88
+	arm_func_start _Z16LoadPlayFace2dExPKcP9SFileDatalmb
+_Z16LoadPlayFace2dExPKcP9SFileDatalmb: ; 0x020DBF88
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x54
 	mov r7, r1
@@ -36384,7 +36384,7 @@ FUN_ov1_020dbf88: ; 0x020DBF88
 	add sp, sp, #0x54
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _020DBFD8: .word ov1_020E90AC
-	arm_func_end FUN_ov1_020dbf88
+	arm_func_end _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 
 	arm_func_start _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry: ; 0x020DBFDC
@@ -40167,13 +40167,13 @@ _020DF458:
 	beq _020DF4E8
 	mov r0, r9
 	mov r1, r8
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	ldrh r10, [r9, #0x28]
 	mov r6, r0
 	mov r0, r8
 	cmp r10, #0
 	ldreqh r10, [r9, #0x26]
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, #0
 	str r1, [sp]
 	mov r1, r0
@@ -40185,7 +40185,7 @@ _020DF458:
 	mov r0, r8
 	cmp r10, #0
 	ldreqh r10, [r9, #0x26]
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	str r10, [sp]
 	mov r1, #0
 	str r6, [sp, #4]
@@ -47938,7 +47938,7 @@ _020E6110:
 	bl _Z7GetUniti
 	movs r7, r0
 	beq _020E6294
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldrh r1, [r9, #8]
 	cmp r1, r0
 	addne r9, r9, #0x3e
@@ -48497,7 +48497,7 @@ _020E6928:
 	cmp r0, #0
 	beq _020E6A6C
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r8, r0
 	beq _020E6A6C
 	mla r0, r10, r5, r9
@@ -48997,7 +48997,7 @@ _020E7010:
 	cmp r0, #0
 	beq _020E70D4
 	mov r0, r5
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mla r1, r8, r4, r7
 	strh r0, [r1, #8]
 	mov r0, r5
@@ -49199,7 +49199,7 @@ _020E7334:
 	ldr r0, [r0, #0x18]
 	bl _Z7GetUniti
 	mov r5, r0
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	strh r0, [sp, #0x18]
 	mov r0, r5
 	bl FUN_0206dcd4

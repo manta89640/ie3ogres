@@ -17,8 +17,8 @@
 .public FUN_ov16_020f5450
 .public gGameData
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov16_020efa9c
-.public FUN_ov16_020f0bcc
+.public _Z18FindActiveUnitByNoti
+.public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public FUN_02056ed4
 .public FUN_02056af0
 .public gLogicThink

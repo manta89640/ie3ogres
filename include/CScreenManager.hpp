@@ -174,7 +174,7 @@ public:
     /* 0x02042054 */ SceneType getCurSceneSub(void);
     /* 0x02042084 */ SceneType getNextSceneSub(void);
     /* 0x020420b4 */ SceneType getLoadedSceneSub(void);
-    BOOL FUN_02042110(SceneType scene);
+    BOOL isPlayPauseMenuScene(SceneType scene);
 
     inline void setScenes(SceneType mainScene, SceneType subScene)
     {

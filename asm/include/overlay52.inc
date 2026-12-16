@@ -142,7 +142,7 @@
 .public FUN_0206fc44
 .public FUN_ov16_020ee278
 .public FUN_ov16_020eea8c
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_0205a87c
 .public FUN_0205ab68
 .public FUN_0205acb0

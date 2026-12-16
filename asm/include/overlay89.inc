@@ -29,7 +29,7 @@
 .public g2DGChar
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN11CLogicThink11recruitUnitEitihib
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public _ZN4Unit8isActiveEv
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii

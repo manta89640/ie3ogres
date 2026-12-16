@@ -459,10 +459,10 @@ _0211A4F4:
 	beq _0211A534
 	mov r0, r7
 	mov r2, r6
-	bl FUN_ov16_020efabc
+	bl _Z19FindFieldUnitByRoleiii
 	cmp r0, #0
 	beq _0211A534
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	add r1, r4, r8, lsl #2
 	add r1, r1, #0x400
 	strh r0, [r1, #0x1c]
@@ -531,14 +531,14 @@ _0211A5E8:
 	cmp r0, #0
 	beq _0211A620
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	mlane r1, r4, r6, r5
 	ldrne r1, [r1, #0x5a8]
 	cmpne r1, #0
 	beq _0211A620
 	ldr r2, [r7]
-	bl FUN_ov16_020f0c30 ; may be ov17 ; ov16(Mica)
+	bl _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_ ; may be ov17 ; ov16(Mica)
 _0211A620:
 	add r4, r4, #1
 	cmp r4, #6
@@ -836,15 +836,15 @@ _0211A9E4:
 	add r0, r4, #0x1fc
 	add r1, r0, #0x400
 	ldr r0, _0211ACC4 ; =0x0211D0B0
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	add r1, r4, #0x208
 	ldr r0, _0211ACC8 ; =0x0211D0B8
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	add r1, r4, #0x214
 	ldr r0, _0211ACCC ; =0x0211D0C0
 	add r1, r1, #0x400
-	bl FUN_ov1_020dbf50
+	bl _Z14LoadPlayFace2dPKcP9SFileData
 	b _0211AC8C
 _0211AA80:
 	ldr r0, _0211ACD0 ; =gFont12T
@@ -900,7 +900,7 @@ _0211AB28:
 	cmp r0, #0
 	beq _0211AC80
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r7, r0
 	beq _0211AC80
 	ldr r0, [r4, #0x14]
@@ -930,13 +930,13 @@ _0211AB28:
 _0211ABAC:
 	mov r0, r8
 	mov r1, r7
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	ldrh r1, [r8, #0x28]
 	mov r6, r0
 	mov r0, r7
 	cmp r1, #0
 	ldreqh r1, [r8, #0x26]
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r10, r0
 	ldr r0, [r4, #0x608]
 	cmp r0, #0
@@ -959,7 +959,7 @@ _0211ABAC:
 	ldr r0, _0211ACD8 ; =0x0211D0D0
 	ldr r2, [sp, #0x10]
 	ldr r3, [sp, #8]
-	bl FUN_ov1_020dbf88
+	bl _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 _0211AC2C:
 	ldr r0, [r4, #0x614]
 	cmp r0, #0
@@ -982,7 +982,7 @@ _0211AC2C:
 	ldr r2, [sp, #0x10]
 	ldr r3, [sp, #8]
 _0211AC7C:
-	bl FUN_ov1_020dbf88
+	bl _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 _0211AC80:
 	add r9, r9, #1
 _0211AC84:
@@ -1562,7 +1562,7 @@ _0211B440:
 	cmpne r8, #0
 	beq _0211B4BC
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211B4BC
 	add r1, r9, #0x1f
@@ -1664,7 +1664,7 @@ _0211B5B8:
 	add r0, r0, #0x400
 	ldrh r0, [r0, #0x1c]
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r5, r0
 	beq _0211B644
 	bl G2_GetBG3CharPtr
@@ -1866,7 +1866,7 @@ FUN_ov85_0211b86c: ; 0x0211B86C
 	add r0, r0, #0x400
 	ldrh r0, [r0, #0x1c]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	str r0, [sp, #0x14]
 	cmp r0, #0
 	addeq sp, sp, #0x30
@@ -2987,14 +2987,14 @@ FUN_ov85_0211c8a4: ; 0x0211C8A4
 	ldr r0, _0211CA94 ; =gBgMenuManager
 	mov r1, r7
 	bl _ZN14CBgMenuManager4initE12EngineSelect
-	bl FUN_ov1_020db260
+	bl _Z17IsPlayMatchActivev
 	cmp r0, #0
 	beq _0211C9AC
 	ldr r0, [r4, #4]
 	bl _ZN14CScreenManager18getLoadedSceneMainEv
 	mov r1, r0
 	ldr r0, [r4, #4]
-	bl _ZN14CScreenManager12FUN_02042110E9SceneType
+	bl _ZN14CScreenManager20isPlayPauseMenuSceneE9SceneType
 	strb r0, [r4, #0x10]
 	tst r0, #0xff
 	ldrne r0, _0211CA98 ; =0x020EAAAC

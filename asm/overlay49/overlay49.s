@@ -2707,7 +2707,7 @@ _0211C4D8:
 	mov r1, r9
 	bl FUN_0204fbe8
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	strne r0, [r7, r4, lsl #2]
 	add r9, r9, #1

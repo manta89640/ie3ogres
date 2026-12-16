@@ -1630,7 +1630,7 @@ _01FF9C74:
 	mov r0, r6, lsl #1
 	ldrh r0, [r5, r0]
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r9, r0
 	beq _01FF9CB4
 	mov r1, #0
@@ -3046,7 +3046,7 @@ _01FFB090:
 	cmp r0, #0
 	bne _01FFB0F4
 	mov r0, r8
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	ldr r0, _01FFB114 ; =gUnitMan
 	bl _ZN8CUnitMan12findUnitByNoEt

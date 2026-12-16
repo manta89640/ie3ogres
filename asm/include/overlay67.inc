@@ -2,7 +2,7 @@
 .public FUN_ov16_020f5450
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public _ZN4Unit12isGoalkeeperEv
 .public FUN_0205aa80
 .public FUN_0205a828

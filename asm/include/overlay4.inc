@@ -193,7 +193,7 @@
 .public _ZN14CScreenManager14getCurSceneSubEv
 .public gAllocator
 .public unk_020A11DC
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_0206dcd4
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
@@ -390,8 +390,8 @@
 .public FUN_ov61_0211d864
 .public FUN_ov61_0211a688
 .public FUN_0204fbe8
-.public FUN_ov16_020efa9c
-.public FUN_ov16_020f0bcc
+.public _Z18FindActiveUnitByNoti
+.public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public FUN_02056ed4
 .public FUN_02056af0
 .public g2DGChar
@@ -513,11 +513,11 @@
 .public _ZN12CFontManager15drawTextTex4bppEPcPviiiiiPNS_11GlyphBoundsEiiNS_9AlignmentE
 .public _ZN12C3DPlaneCtrl17convertTilesToTexEi
 .public _ZN10C3DSprFile14getSpriteSheetEi
-.public FUN_ov16_020f0c30
+.public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public _ZN10C3DSprFile14getPaletteDataEiPm
 .public gPalSkinFaceFile
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
-.public FUN_ov16_020f0b3c
+.public _Z13GetUnitWearNoP4Uniti
 .public _ZN7Archive20GetBodyOffsetAndSizeEPvP4UnitiiPlPm
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
 .public unk_0208BFB0

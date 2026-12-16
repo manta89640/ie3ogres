@@ -313,9 +313,9 @@ u32 GetFaceCode(Unit *unit, u8 expression)
     return (unit->base.faceNo * 100) + (expression);
 }
 
-void GetFaceOffsetAndSize(void *pkh, Unit *unit, u8 expression, s32 *outOffset, size_t *outSize)
+BOOL GetFaceOffsetAndSize(void *pkh, Unit *unit, u8 expression, s32 *outOffset, size_t *outSize)
 {
-    PackHeaderGetOffsetAndSize(pkh, GetFaceCode(unit, expression), outOffset, outSize);
+    return PackHeaderGetOffsetAndSize(pkh, GetFaceCode(unit, expression), outOffset, outSize);
 }
 
 u32 GetBodyCode(Unit *unit, int wearNo, int wearType)
@@ -327,9 +327,9 @@ u32 GetBodyCode(Unit *unit, int wearNo, int wearType)
     return (teamNo) + (type) + (unit->base.bodyType * 100) + (unit->base.bodyNo);
 }
 
-void GetBodyOffsetAndSize(void *pkh, Unit *unit, int wearNo, int wearType, s32 *outOffset, size_t *outSize)
+BOOL GetBodyOffsetAndSize(void *pkh, Unit *unit, int wearNo, int wearType, s32 *outOffset, size_t *outSize)
 {
-    PackHeaderGetOffsetAndSize(pkh, GetBodyCode(unit, wearNo, wearType), outOffset, outSize);
+    return PackHeaderGetOffsetAndSize(pkh, GetBodyCode(unit, wearNo, wearType), outOffset, outSize);
 }
 
 u32 GetBodyPlttCode(int wearNo, int wearType)
@@ -339,9 +339,9 @@ u32 GetBodyPlttCode(int wearNo, int wearType)
     return wearSet->palette;
 }
 
-void GetBodyPlttOffsetAndSize(void *pkh, int wearNo, int wearType, s32 *outOffset, size_t *outSize)
+BOOL GetBodyPlttOffsetAndSize(void *pkh, int wearNo, int wearType, s32 *outOffset, size_t *outSize)
 {
-    PackHeaderGetOffsetAndSize(pkh, GetBodyPlttCode(wearNo, wearType), outOffset, outSize);
+    return PackHeaderGetOffsetAndSize(pkh, GetBodyPlttCode(wearNo, wearType), outOffset, outSize);
 }
 
 void GetHairModelPath(Unit *unit, int quality, char *pkbOutPath, char *nsbmdOutName)

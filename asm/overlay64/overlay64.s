@@ -335,7 +335,7 @@ _0211A348:
 	strh r0, [r4, #0x58]
 	ldrh r0, [r4, #0x58]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r6, r0
 	ldr r0, _0211A618 ; =0x020A9C40
 	bl FUN_020460fc
@@ -783,7 +783,7 @@ FUN_ov64_0211a93c: ; 0x0211A93C
 	mov r1, #0
 	ldr r11, _0211ACA0 ; =g3DPlaneCtrl
 	mov r7, r1
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r4, r0
 	bl _Z14GetUserTeamIdxv
 	ldr r5, _0211ACA4 ; =gLogicThink
@@ -800,7 +800,7 @@ FUN_ov64_0211a93c: ; 0x0211A93C
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r6
 	mov r1, r4
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	ldrh r9, [r6, #0x28]
 	mov r5, r0
 	ldr r0, [r11]
@@ -839,7 +839,7 @@ FUN_ov64_0211a93c: ; 0x0211A93C
 _0211AA2C:
 	mov r0, r4
 	mov r1, r9
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r9, r0
 	mov r0, r4
 	mov r2, r5
@@ -947,7 +947,7 @@ _0211AB14:
 	ldr r1, [r9, #4]
 	ldr r2, [r0]
 	mov r0, r4
-	bl FUN_ov16_020f0c30 ; may be ov17 ; ov16(Mica)
+	bl _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_ ; may be ov17 ; ov16(Mica)
 	ldr r0, [r5]
 	ldr r1, [r10, #0xa0]
 	mov r2, r11
@@ -1019,7 +1019,7 @@ FUN_ov64_0211acc0: ; 0x0211ACC0
 	ldrh r0, [r8, #0x58]
 	mov r7, #0
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r4, #1
 	ldr r1, _0211AE20 ; =g3DPlaneCtrl
 	mov r6, r0
@@ -1318,7 +1318,7 @@ FUN_ov64_0211b13c: ; 0x0211B13C
 	ldrh r0, [r4, #0x58]
 	mov r8, #0
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r6, #1
 	ldr r1, _0211B4B4 ; =g3DPlaneCtrl
 	str r0, [sp, #0x18]

@@ -169,8 +169,8 @@
 .public FUN_0205e254
 .public FUN_0205de18
 .public FUN_0205cc5c
-.public FUN_ov16_020efa9c
-.public FUN_0206cbf8
+.public _Z18FindActiveUnitByNoti
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_0205a828
 .public g3DGameChar
 .public FUN_0205aa80

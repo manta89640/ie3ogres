@@ -80,7 +80,7 @@
 .public gUtilLogic
 .public FUN_0205107c
 .public FUN_0204fbe8
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_0204c50c
 .public FUN_02073808
 .public MI_CpuCopy8

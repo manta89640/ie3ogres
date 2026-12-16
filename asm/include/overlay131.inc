@@ -83,7 +83,7 @@
 .public FUN_0206e714
 .public FUN_0206e77c
 .public FUN_0204e79c
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204c078
 .public FUN_0206cc34
 .public FUN_0204e01c
@@ -230,7 +230,7 @@
 .public FUN_ov16_020efa04
 .public FUN_0206c270
 .public unk_020AEC40
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_0206e8b4
 .public unk_020A1664
 .public unk_020AF740

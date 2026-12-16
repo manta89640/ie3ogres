@@ -7519,7 +7519,7 @@ _02141494:
 	cmp r6, r0
 	movgt r6, r0
 	mov r0, r8
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldr r4, _02141524 ; =gLogicThink
 	mov r1, r0
 	add r2, sp, #8
@@ -7621,7 +7621,7 @@ _02141610:
 	cmp r7, r0
 	movgt r7, r0
 	mov r0, r9
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	ldr r0, _02141778 ; =gLogicThink
 	add r2, sp, #8
@@ -7747,7 +7747,7 @@ FUN_ov131_02141784: ; 0x02141784
 	cmp r7, r0
 	movgt r7, r0
 	mov r0, r9
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	ldr r0, _021418E0 ; =gLogicThink
 	add r2, sp, #0
@@ -7837,7 +7837,7 @@ _02141930:
 	rsb r6, r5, #0x32
 _02141944:
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	add r4, sp, #0
 	mov r1, r0
 	ldr r0, _021419A4 ; =gLogicThink
@@ -7910,7 +7910,7 @@ _021419F4:
 	ldmgefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r7
 	rsb r6, r6, #0x32
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldr r8, _02141B18 ; =gLogicThink
 	mov r1, r0
 	mov r0, r8
@@ -8028,7 +8028,7 @@ _02141BBC:
 	mul r10, r4, r6
 	mov r0, r5
 	add r8, r9, r10
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	strh r0, [r9, r10]
 	mov r0, r5
 	bl FUN_0206dcd4
@@ -8502,7 +8502,7 @@ _0214226C:
 	cmp r0, #0
 	beq _021422BC
 	mov r0, r9
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldrh r1, [r8, r4]
 	cmp r1, r0
 	mov r0, r9
@@ -8572,7 +8572,7 @@ _02142350:
 	tst r0, #0x8000
 	beq _0214238C
 	mov r0, r6
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	strh r0, [r5, r7]
 _0214238C:
 	add r4, r4, #1
@@ -15157,7 +15157,7 @@ FUN_ov131_02147eb4: ; 0x02147EB4
 	ldr r0, [sp, #4]
 	mov r1, r4
 	ldr r5, [sp]
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r10, r0
 	beq _02147F94
 	ldr r0, _02147FAC ; =gLogicThink
@@ -15597,7 +15597,7 @@ FUN_ov131_021484cc: ; 0x021484CC
 	strb r1, [r7, #0xb]
 	ldr r0, [sp]
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	ldr r1, [sp]
 	mov r6, r0
 	mov r1, r1, lsl #0x10
@@ -15834,7 +15834,7 @@ FUN_ov131_02148810: ; 0x02148810
 	strb r1, [r7, #0xb]
 	ldr r0, [sp]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _02148880
 	bl FUN_0206dcd4
@@ -18346,7 +18346,7 @@ FUN_ov131_0214abb4: ; 0x0214ABB4
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 	mov r0, r8
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0214ABFC
 	bl FUN_0206dcd4

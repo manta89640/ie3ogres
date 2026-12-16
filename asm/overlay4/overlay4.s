@@ -3031,7 +3031,7 @@ FUN_ov4_020bf3cc: ; 0x020BF3CC
 	mov r10, r1
 	mov r0, r10
 	add r7, r5, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	strh r0, [r5, r4]
 	mov r0, r10
 	bl FUN_0206dcd4
@@ -3175,7 +3175,7 @@ FUN_ov4_020bf5b4: ; 0x020BF5B4
 	mov r0, r4
 	add r8, r6, r5
 	mov r7, #0
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldrh r1, [r6, r5]
 	cmp r1, r0
 	movne r0, #1
@@ -17934,7 +17934,7 @@ _020CC3AC:
 	mov r1, r6
 	bl FUN_0204fbe8
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _020CC3E0
 	ldr r1, [r7, #0x8c8]
@@ -17968,7 +17968,7 @@ _020CC414:
 	beq _020CC47C
 	ldr r0, [r8, #0x680]
 	mov r1, r6
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	ldr r1, [r8, #0x680]
 	mov r5, r0
 	ldrh r2, [r1, #0x28]
@@ -21299,7 +21299,7 @@ _020CF418:
 	bl FUN_02055d68
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r2, r0
 	ldr r1, [r10, #0x67c]
 	mov r0, r4
@@ -21307,7 +21307,7 @@ _020CF418:
 	str r0, [r10, #0x974]
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r4, #0
 	mov r2, r0
 	mov r0, r10
@@ -21316,14 +21316,14 @@ _020CF418:
 	str r0, [r10, #0x97c]
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r10
 	bl FUN_ov4_020d6384
 	str r0, [r10, #0x980]
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r2, r0
 	mov r0, r10
 	mov r1, #2
@@ -21484,7 +21484,7 @@ _020CF6D4:
 	bl FUN_020501bc
 	mov r0, r4
 	mov r1, r11
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	add r4, sp, #0x20
 	mov r8, r0
 	mov r3, #0x1a
@@ -21547,7 +21547,7 @@ _020CF7E4:
 	bl FUN_0206dcd4
 	ldrh r6, [r0, #0xe]
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, #1
 	str r1, [sp]
 	mov r1, r0
@@ -22154,7 +22154,7 @@ _020D00AC:
 	bl FUN_02055d68
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r2, r0
 	ldr r1, [r10, #0x67c]
 	mov r0, r4
@@ -22162,7 +22162,7 @@ _020D00AC:
 	str r0, [r10, #0x974]
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r4, #0
 	mov r2, r0
 	mov r0, r10
@@ -22171,14 +22171,14 @@ _020D00AC:
 	str r0, [r10, #0x97c]
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r10
 	bl FUN_ov4_020d6384
 	str r0, [r10, #0x980]
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r2, r0
 	mov r0, r10
 	mov r1, #2
@@ -22227,7 +22227,7 @@ _020D0214:
 	bl FUN_0205545c
 	mov r6, r0
 	add r0, r4, #0x800
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldrh r1, [r6, #0x20]
 	cmp r1, r0
 	beq _020D0244
@@ -22274,7 +22274,7 @@ _020D02B4:
 	bl FUN_0204d354
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r2, r0
 	ldr r1, [r10, #0x67c]
 	ldr r0, _020D09D8 ; =gLogicThink
@@ -22285,14 +22285,14 @@ _020D02B4:
 _020D02F0:
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	ldr r0, _020D09D8 ; =gLogicThink
 	add r2, sp, #0x20
 	bl FUN_0204bd64
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r6, r0
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
@@ -22317,9 +22317,9 @@ _020D02F0:
 _020D036C:
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _020D0390
 	mov r1, #0x20
@@ -22327,7 +22327,7 @@ _020D036C:
 _020D0390:
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, #1
 	str r1, [sp]
 	mov r2, r0
@@ -22344,7 +22344,7 @@ _020D0390:
 	add r1, r10, #0x374
 	mov r4, r0
 	add r0, r1, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldr r1, [r10, #0x974]
 	mov r2, r0
 	ldr r3, [r10, #0x980]
@@ -22357,7 +22357,7 @@ _020D0390:
 	ldrh r4, [r0, #0xe]
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, #1
 	mov r3, r4
 	str r1, [sp]
@@ -22431,9 +22431,9 @@ _020D050C:
 	add r1, r10, #0x374
 	mov r11, r0
 	add r0, r1, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	add r1, r10, #0x374
 	mov r6, r0
 	add r0, r1, #0x400
@@ -22602,7 +22602,7 @@ _020D06AC:
 	bl FUN_0206e124
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	ldr r0, _020D09A4 ; =0x020A0DB0
 	bl FUN_02050854
@@ -22669,32 +22669,32 @@ _020D08BC:
 	mov r1, r7
 	bl FUN_0204fbe8
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	beq _020D0934
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	cmp r0, #1
 	orreq r8, r8, #1
 	beq _020D090C
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	cmp r0, #0x1e
 	orreq r8, r8, #2
 	beq _020D090C
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	cmp r0, #2
 	orreq r8, r8, #4
 _020D090C:
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r5
 	bl FUN_0204fd68
 	cmp r0, #1
 	bne _020D0934
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r6, r0
 _020D0934:
 	add r7, r7, #1
@@ -23320,7 +23320,7 @@ _020D1240:
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	mov r5, #1
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldr r8, _020D1CE4 ; =gLogicThink
 	mov r1, r0
 	add r2, sp, #0x24
@@ -23328,7 +23328,7 @@ _020D1240:
 	bl FUN_0204bd64
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r7, r0
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
@@ -23353,9 +23353,9 @@ _020D1240:
 _020D12C4:
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _020D12E8
 	mov r1, #0x20
@@ -23363,7 +23363,7 @@ _020D12C4:
 _020D12E8:
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	str r5, [sp]
 	mov r2, r0
 	ldr r3, [r10, #0x984]
@@ -23375,7 +23375,7 @@ _020D12E8:
 	beq _020D144C
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldr r1, [r10, #0x974]
 	mov r2, r0
 	ldr r3, [r10, #0x980]
@@ -23388,7 +23388,7 @@ _020D12E8:
 	ldrh r6, [r0, #0xe]
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	str r5, [sp]
 	mov r3, r6
 	mov r6, #0
@@ -23461,9 +23461,9 @@ _020D144C:
 	add r1, r10, #0x374
 	mov r11, r0
 	add r0, r1, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	add r1, r10, #0x374
 	mov r6, r0
 	add r0, r1, #0x400
@@ -23632,7 +23632,7 @@ _020D15EC:
 	bl FUN_0206e124
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	ldr r0, _020D1CB0 ; =0x020A0DB0
 	bl FUN_02050854
@@ -23699,32 +23699,32 @@ _020D17FC:
 	mov r1, r7
 	bl FUN_0204fbe8
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	beq _020D1874
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	cmp r0, #1
 	orreq r8, r8, #1
 	beq _020D184C
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	cmp r0, #0x1e
 	orreq r8, r8, #2
 	beq _020D184C
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	cmp r0, #2
 	orreq r8, r8, #4
 _020D184C:
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r5
 	bl FUN_0204fd68
 	cmp r0, #1
 	bne _020D1874
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r6, r0
 _020D1874:
 	add r7, r7, #1
@@ -24047,7 +24047,7 @@ FUN_ov4_020d1cf4: ; 0x020D1CF4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r9
 	add r6, r9, #0x6c
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	ldr r0, _020D1E2C ; =gLogicThink
 	add r2, sp, #8
@@ -27183,7 +27183,7 @@ _020D4900:
 	ldr r1, [r5, #4]
 	ldr r2, [r0]
 	mov r0, r7
-	bl FUN_ov16_020f0c30 ; may be ov17 ; ov16(Mica)
+	bl _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_ ; may be ov17 ; ov16(Mica)
 	ldr r0, [r4]
 	mov r1, r6
 	mov r2, #0
@@ -27298,7 +27298,7 @@ _020D4B18:
 	mov r0, r5
 	cmp r1, #0
 	ldreqh r1, [r4, #0x26]
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r4, r0
 	add r1, sp, #0x18
 	str r1, [sp]

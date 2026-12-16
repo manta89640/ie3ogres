@@ -1321,7 +1321,7 @@ _0207030C:
 _02070310:
 	bl _ZN4Unit14addStatusFlagsEt
 	mov r0, r10
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, #1
 	str r1, [sp]
 	add r3, r8, r9, lsl #3
@@ -2306,7 +2306,7 @@ _020710CC:
 	ldr r0, [sp, #0x34]
 	mov r1, #0
 	orr r0, r0, #0x8000
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	beq _020711C4
 	add r0, r4, #0x1c
@@ -3193,7 +3193,7 @@ _02071CB8:
 	bl FUN_0204fbe8
 	mov r6, r0
 	mov r0, r5
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	cmp r6, r0
 	bne _02071D20
 	mov r0, r5
@@ -3940,7 +3940,7 @@ _020725EC:
 _0207262C:
 	bl FUN_0204fbe8
 	mov r1, r11
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 _02072638:
 	movs r1, r0
 	beq _02072658
@@ -4537,7 +4537,7 @@ _02072D78:
 	add r0, r4, #0x7e0
 	bl FUN_0204fbe8
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _02072DB8
 	mla r10, r9, r5, r6

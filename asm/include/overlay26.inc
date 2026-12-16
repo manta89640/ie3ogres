@@ -38,12 +38,12 @@
 .public FUN_ov16_0210e15c
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
-.public FUN_ov16_020f0b3c
+.public _Z13GetUnitWearNoP4Uniti
 .public _ZN7Archive20GetBodyOffsetAndSizeEPvP4UnitiiPlPm
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
 .public _ZN12C3DPlaneCtrl17convertTilesToTexEi
 .public _ZN10C3DSprFile14getSpriteSheetEi
-.public FUN_ov16_020f0c30
+.public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public _ZN10C3DSprFile14getPaletteDataEiPm
 .public MI_CpuCopy8
 .public DC_FlushRange

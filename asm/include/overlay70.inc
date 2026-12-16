@@ -24,7 +24,7 @@
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public FUN_0205107c
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_0206cdf8
 .public FUN_0206cc34
 .public FUN_0204fb60
@@ -44,7 +44,7 @@
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9getUnitIdEv
 .public FUN_02074a2c
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public FUN_0204a2c4
 .public FUN_ov16_020edec4

@@ -351,11 +351,11 @@ _0211A360:
 	cmp r0, #0
 	beq _0211A3D8
 	mov r1, r11
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r1, r0
 	beq _0211A3D8
 	mov r0, r9
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	ldrh r2, [r9, #0x28]
 	mov r8, r0
 	add r0, r10, r7, lsl #1
@@ -1288,7 +1288,7 @@ FUN_ov84_0211af68: ; 0x0211AF68
 	add r0, r6, r5, lsl #1
 	ldrh r0, [r0, #0xb0]
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r8, r0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}

@@ -125,11 +125,11 @@ BOOL PackHeaderRead(const char *path, u32 code, s32 *outOffset, size_t *outSize)
 BOOL PackHeaderGetOffsetAndSize(void *pkh, u32 code, s32 *outOffset, size_t *outSize);
 
 u32 GetFaceCode(Unit *unit, u8 expression);
-void GetFaceOffsetAndSize(void *pkh, Unit *unit, u8 expression, s32 *outOffset, size_t *outSize);
+BOOL GetFaceOffsetAndSize(void *pkh, Unit *unit, u8 expression, s32 *outOffset, size_t *outSize);
 u32 GetBodyCode(Unit *unit, int wearNo, int wearType);
-void GetBodyOffsetAndSize(void *pkh, Unit *unit, int wearNo, int wearType, s32 *outOffset, size_t *outSize);
+BOOL GetBodyOffsetAndSize(void *pkh, Unit *unit, int wearNo, int wearType, s32 *outOffset, size_t *outSize);
 u32 GetBodyPlttCode(int wearNo, int wearType);
-void GetBodyPlttOffsetAndSize(void *pkh, int wearNo, int wearType, s32 *outOffset, size_t *outSize);
+BOOL GetBodyPlttOffsetAndSize(void *pkh, int wearNo, int wearType, s32 *outOffset, size_t *outSize);
 
 void GetHairModelPath(Unit *unit, int quality, char *pkbOutPath, char *nsbmdOutName);
 void GetFaceModelPath(Unit *unit, int quality, char *pkbOutPath, char *nsbmdOutName);

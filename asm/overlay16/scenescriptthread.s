@@ -60,7 +60,7 @@
 .public FUN_02032040
 .public FUN_020326e0
 .public FUN_020326b4
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_0204bd64
 .public _Z14GetCurrentModev
 .public FUN_02045570
@@ -72,7 +72,7 @@
 .public FUN_ov16_020f0ba4
 .public FUN_0204c2ec
 .public _ZN4Unit12isGoalkeeperEv
-.public FUN_ov16_020f0b3c
+.public _Z13GetUnitWearNoP4Uniti
 .public _ZN7Archive11GetFaceCodeEP4Unith
 .public _ZN7Archive11GetBodyCodeEP4Unitii
 .public _ZN7Archive15GetBodyPlttCodeEii
@@ -5349,7 +5349,7 @@ FUN_ov16_02102478: ; 0x02102478
 	mov r1, #0
 	mov r7, r2
 	mov r6, r3
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	bne _021024BC
 	mov r1, r8, lsl #0x10
@@ -5456,7 +5456,7 @@ _0210261C:
 	add r4, sp, #0
 	mov r1, r6
 	mov r0, r4
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r6, r0
 	mov r0, r4
 	and r1, r7, #0xff
@@ -5520,7 +5520,7 @@ _021026F8:
 	str r0, [r5, #4]
 	ldr r0, [sp, #0x6c]
 	mov r1, r8
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _02102838
 	add r7, sp, #0xe8
@@ -14090,7 +14090,7 @@ FUN_ov16_02109c98: ; 0x02109C98
 	bne _02109D74
 	ldr r0, [sp, #0xc]
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r7, r0
 	beq _02109D74
 _02109D50:
@@ -14151,7 +14151,7 @@ FUN_ov16_02109d90: ; 0x02109D90
 	mov r9, #0
 	mov r0, r5
 	mov r1, r9
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r8, r0
 	beq _02109E58
 	ldr r4, _02109F3C ; =gLogicThink
@@ -14438,7 +14438,7 @@ FUN_ov16_0210a1c8: ; 0x0210A1C8
 	str r0, [r7, #4]
 	ldr r0, [sp]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0210A244
 	bl _ZN4Unit10getTeamIdxEv
@@ -14606,11 +14606,11 @@ _0210A450:
 	mov r6, #0
 	mov r0, r9
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r6
 	mov r6, r0
 	mov r0, r11
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r7, r0
 	mov r0, #0x80000000
 	cmp r6, #0
@@ -14726,7 +14726,7 @@ FUN_ov16_0210a5dc: ; 0x0210A5DC
 	strb r1, [r7, #0xb]
 	ldr r0, [sp, #4]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r1, r0
 	beq _0210A654
 	ldr r2, [sp, #8]
@@ -14775,15 +14775,15 @@ FUN_ov16_0210a68c: ; 0x0210A68C
 	strb r1, [r7, #0xb]
 	ldr r0, [sp, #4]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r6, r0
 	ldr r0, [sp, #0xc]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r5
 	mov r5, r0
 	ldr r0, [sp, #0x10]
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r6, #0
 	beq _0210A72C
 	str r0, [sp]
@@ -14827,7 +14827,7 @@ FUN_ov16_0210a748: ; 0x0210A748
 	str r0, [r7, #4]
 	ldr r0, [sp]
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0210A7EC
 	ldr r0, [sp]
@@ -14881,7 +14881,7 @@ FUN_ov16_0210a808: ; 0x0210A808
 	strb r0, [r8, #0xb]
 	ldr r0, [sp, #8]
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r1, r0
 	ldr r0, [sp, #0xc]
 	cmp r0, #4
@@ -14969,7 +14969,7 @@ FUN_ov16_0210a934: ; 0x0210A934
 	strb r1, [r7, #0xb]
 	ldr r0, [sp]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r1, r0
 	beq _0210A9AC
 	ldr r2, [sp, #4]
@@ -15829,7 +15829,7 @@ FUN_ov16_0210b514: ; 0x0210B514
 	ldr r0, [sp]
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0210B5B0
 	ldr r1, [sp, #4]
@@ -16388,7 +16388,7 @@ FUN_ov16_0210bca4: ; 0x0210BCA4
 	ldr r0, [sp]
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r6, r0
 	beq _0210BD50
 	bl _ZN4Unit10getTeamIdxEv
@@ -17199,7 +17199,7 @@ FUN_ov16_0210c7e0: ; 0x0210C7E0
 	mov r4, #0
 	mov r0, r1
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0210C814
 	ldr r2, _0210C81C ; 0x02099EF0
@@ -17946,7 +17946,7 @@ FUN_ov16_0210d1a8: ; 0x0210D1A8
 	bl FUN_0204d354
 	mov r0, r7
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0210D22C
 	ldr r2, _0210D258 ; =0x0209A11C
@@ -17993,7 +17993,7 @@ FUN_ov16_0210d25c: ; 0x0210D25C
 	strb r1, [r7, #0xb]
 	ldr r0, [sp]
 	mov r1, r5
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0210D2CC
 	bl FUN_0206dcd4

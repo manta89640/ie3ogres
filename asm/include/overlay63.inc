@@ -37,7 +37,7 @@
 .public _ZN12C3DPlaneCtrl9setPosAllEiss
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_0206cdf8
 .public FUN_0204a2c4
 .public _ZN12C3DPlaneCtrl8setDepthEiij
@@ -68,7 +68,7 @@
 .public FUN_ov16_02110a04
 .public FUN_0204a74c
 .public FUN_0206d824
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public _ZN4Unit9isOnFieldEv
 .public _ZN11CLogicThink12FUN_020731a4Ev
 .public FUN_0206d150

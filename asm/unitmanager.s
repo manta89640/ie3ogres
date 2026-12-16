@@ -277,7 +277,7 @@ _0206C480:
 	mov r1, r9
 	bl FUN_0206cc1c
 	mov r0, r4
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldr r10, _0206C568 ; =gLogicThink
 	mov r7, r0
 	mov r0, r10
@@ -490,7 +490,7 @@ _0206C734:
 	cmp r0, #0
 	beq _0206C768
 	mov r0, r6
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	cmp r4, r0
 	moveq r0, r6
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -890,11 +890,11 @@ FUN_0206cbe0: ; 0x0206CBE0
 	bx lr
 	arm_func_end FUN_0206cbe0
 
-	arm_func_start FUN_0206cbf8
-FUN_0206cbf8: ; 0x0206CBF8
+	arm_func_start _ZN4Unit12getRawUnitIdEv
+_ZN4Unit12getRawUnitIdEv: ; 0x0206CBF8
 	ldrh r0, [r0, #0x4e]
 	bx lr
-	arm_func_end FUN_0206cbf8
+	arm_func_end _ZN4Unit12getRawUnitIdEv
 
 	arm_func_start _ZN4Unit9getUnitIdEv
 _ZN4Unit9getUnitIdEv: ; 0x0206CC00
@@ -1684,7 +1684,7 @@ FUN_0206d4d4: ; 0x0206D4D4
 	arm_func_start FUN_0206d4fc
 FUN_0206d4fc: ; 0x0206D4FC
 	stmfd sp!, {r3, lr}
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldr r1, _0206D550 ; =0x020A0640
 	mov r2, #0
 	ldrb r1, [r1, #0x1b]

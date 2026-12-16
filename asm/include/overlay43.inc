@@ -1,6 +1,6 @@
 .public FUN_0205107c
 .public _Z7GetUniti
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204fca0
 .public FUN_0206d9cc
 .public FUN_0206d9b0
@@ -51,7 +51,7 @@
 .public FUN_ov16_020f078c
 .public FUN_0206fb74
 .public FUN_02050244
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9getUnitIdEv
 .public FUN_020502a8

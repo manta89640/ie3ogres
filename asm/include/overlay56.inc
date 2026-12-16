@@ -21,10 +21,10 @@
 .public gDeltaTime
 .public g3DSpriteCtrl
 .public FUN_0205107c
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public _ZN4Unit8isActiveEv
 .public FUN_0204fbe8
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public gGameData
 .public gLogicThink
 .public unk_02099E98

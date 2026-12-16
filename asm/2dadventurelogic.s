@@ -980,7 +980,7 @@ FUN_02055004: ; 0x02055004
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r4
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _020550BC
 	bl FUN_0206dcd4
@@ -1086,7 +1086,7 @@ FUN_020551a0: ; 0x020551A0
 	mov r7, #0
 	mov r0, r5
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	mov r0, r6
 	mov r1, r8
 	mov r2, r7

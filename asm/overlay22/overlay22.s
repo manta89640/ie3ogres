@@ -2778,7 +2778,7 @@ _0211C5BC:
 	cmp r0, #0
 	beq _0211C634
 	mov r0, r7
-	bl FUN_0206cbf8
+	bl _ZN4Unit12getRawUnitIdEv
 	ldrh r1, [r8, r6]
 	cmp r1, r0
 	bne _0211C634

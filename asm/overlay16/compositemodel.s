@@ -42,8 +42,8 @@
 .public FUN_ov16_020faa8c
 .public _Z14GetUnitTeamIdxP4Unit
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov16_020f0b3c
-.public FUN_ov16_020f0bcc
+.public _Z13GetUnitWearNoP4Uniti
+.public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public FUN_0206dcd4
 .public FUN_ov16_020ee064
 .public FUN_0206d9b0
@@ -1072,11 +1072,11 @@ FUN_ov16_020fbf60: ; 0x020FBF60
 	mov r0, r7
 	cmp r1, #0
 	ldreqh r1, [r10, #0x26]
-	bl FUN_ov16_020f0b3c
+	bl _Z13GetUnitWearNoP4Uniti
 	mov r9, r0
 	mov r0, r10
 	mov r1, r7
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	ldrb r1, [sp, #0x23c]
 	mov r10, r0
 	ldrb r0, [sp, #0x240]
@@ -1279,7 +1279,7 @@ FUN_ov16_020fc288: ; 0x020FC288
 	mov r1, r10
 	cmp r9, #0
 	ldreqh r9, [r0, #0x26]
-	bl FUN_ov16_020f0bcc
+	bl _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 	cmp r4, #0
 	mov r11, r0
 	mov r4, #0

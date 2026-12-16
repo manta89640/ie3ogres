@@ -4,7 +4,7 @@
 .public _ZN4Unit12isGoalkeeperEv
 .public FUN_0206fca4
 .public FUN_0204bbc0
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_02040ac8
 .public _ZN4Unit10getTeamIdxEv
 .public FUN_02072434
@@ -210,7 +210,7 @@
 .public FUN_ov16_020f078c
 .public unk_0209A87C
 .public unk_0209A880
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public _Z19GetTeamByWirelessIdi
 .public FUN_ov132_0213ca8c
 .public FUN_ov16_020f07d0

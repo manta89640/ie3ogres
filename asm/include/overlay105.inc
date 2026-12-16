@@ -1,6 +1,6 @@
 .public _ZN8Graphics12FadeSubBlackEl
-.public FUN_ov16_020efa9c
-.public FUN_ov16_020f0c30
+.public _Z18FindActiveUnitByNoti
+.public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public MI_CpuFill8
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData

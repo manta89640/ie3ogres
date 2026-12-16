@@ -25,14 +25,14 @@
 .public _ZN10CAllocator10deallocateEPv
 .public __cxa_vec_delete
 .public FUN_ov16_020fb4f8
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public FUN_ov16_020fc288
 .public FUN_ov16_020fb504
 .public g3DDevice
 .public FUN_ov16_020fb564
 .public NNS_G3dGeBufferOP_N
 .public NNS_G3dGlbFlushP
-.public FUN_0206cbf8
+.public _ZN4Unit12getRawUnitIdEv
 .public FUN_ov16_020fbf60
 .public FUN_ov16_020fbe94
 .public FUN_ov16_020fbee8

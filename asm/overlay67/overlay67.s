@@ -60,7 +60,7 @@ FUN_ov67_02119f84: ; 0x02119F84
 	mov r5, r0
 	mov r0, r7
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _02119FD0
 	bl _ZN4Unit12isGoalkeeperEv
@@ -997,7 +997,7 @@ _0211AC7C:
 	mov r0, r4, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r10, r0
 	beq _0211ACD4
 	cmp r6, #0
@@ -1130,12 +1130,12 @@ FUN_ov67_0211ae20: ; 0x0211AE20
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r7, #0
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r6, r0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
 	mov r1, r7
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r7, r0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
@@ -1204,7 +1204,7 @@ _0211AF54:
 	mov r0, r7, lsl #1
 	ldrh r0, [r4, r0]
 	mov r1, r10
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r9, r0
 	beq _0211AF8C
 	bl _ZN4Unit8isActiveEv
@@ -4898,7 +4898,7 @@ FUN_ov67_0211e2ac: ; 0x0211E2AC
 	mov r6, r0
 	mov r0, r9
 	mov r1, #0
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	cmpne r6, #0
 	cmpne r7, #0
@@ -5139,7 +5139,7 @@ _0211E644:
 	mov r0, r4, lsl #1
 	ldrh r0, [r7, r0]
 	mov r1, r6
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	movs r9, r0
 	beq _0211E69C
 	cmp r5, #0
@@ -5180,7 +5180,7 @@ FUN_ov67_0211e6b8: ; 0x0211E6B8
 	mov r0, r2
 	mov r1, r5
 	mov r6, r3
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	cmpne r6, #0
 	moveq r0, #0

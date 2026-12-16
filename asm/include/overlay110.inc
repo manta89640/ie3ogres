@@ -20,7 +20,7 @@
 .public FUN_ov16_020eef1c
 .public FUN_ov16_020eee80
 .public gFont12Manager
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public MI_CpuCopy8
 .public FUN_0206dcd4
 .public FUN_0206ed40

@@ -86,7 +86,7 @@
 .public FUN_ov16_02110a04
 .public FUN_ov16_021108d8
 .public FUN_ov16_02110930
-.public FUN_ov16_020efa9c
+.public _Z18FindActiveUnitByNoti
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_ov16_0210f48c
 .public gAudioPlayer

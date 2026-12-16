@@ -53,8 +53,8 @@ _020EFA94: .word gActiveUnitMan
 _020EFA98: .word FUN_0206c6fc
 	arm_func_end _Z7GetUniti
 
-	arm_func_start FUN_ov16_020efa9c
-FUN_ov16_020efa9c: ; 0x020EFA9C
+	arm_func_start _Z18FindActiveUnitByNoti
+_Z18FindActiveUnitByNoti: ; 0x020EFA9C
 	ldr r2, _020EFAB4 ; =0x0209A11C
 	mov r1, r0, lsl #0x10
 	ldr r0, [r2]
@@ -63,10 +63,10 @@ FUN_ov16_020efa9c: ; 0x020EFA9C
 	bx r12
 _020EFAB4: .word gActiveUnitMan
 _020EFAB8: .word _ZN8CUnitMan12findUnitByNoEt
-	arm_func_end FUN_ov16_020efa9c
+	arm_func_end _Z18FindActiveUnitByNoti
 
-	arm_func_start FUN_ov16_020efabc
-FUN_ov16_020efabc: ; 0x020EFABC
+	arm_func_start _Z19FindFieldUnitByRoleiii
+_Z19FindFieldUnitByRoleiii: ; 0x020EFABC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	ldr r4, _020EFB40 ; =0x0209A11C
 	mov r9, r0
@@ -103,7 +103,7 @@ _020EFB2C:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020EFB40: .word gActiveUnitMan
-	arm_func_end FUN_ov16_020efabc
+	arm_func_end _Z19FindFieldUnitByRoleiii
 
 	arm_func_start FUN_ov16_020efb44
 FUN_ov16_020efb44: ; 0x020EFB44
@@ -115,7 +115,7 @@ FUN_ov16_020efb44: ; 0x020EFB44
 	mov r3, r4
 	bl FUN_ov16_020efb6c
 	mov r1, r4
-	bl FUN_ov16_020efa9c
+	bl _Z18FindActiveUnitByNoti
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov16_020efb44
 
@@ -1406,8 +1406,8 @@ _020F0B30:
 _020F0B38: .word ov16_021178A4
 	arm_func_end FUN_ov16_020f0af4
 
-	arm_func_start FUN_ov16_020f0b3c
-FUN_ov16_020f0b3c: ; 0x020F0B3C
+	arm_func_start _Z13GetUnitWearNoP4Uniti
+_Z13GetUnitWearNoP4Uniti: ; 0x020F0B3C
 	stmfd sp!, {r3, lr}
 	cmp r0, #0
 	beq _020F0B50
@@ -1416,7 +1416,7 @@ FUN_ov16_020f0b3c: ; 0x020F0B3C
 _020F0B50:
 	mov r0, r1
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov16_020f0b3c
+	arm_func_end _Z13GetUnitWearNoP4Uniti
 
 	arm_func_start _Z19IsFemaleVariantWeari
 _Z19IsFemaleVariantWeari: ; 0x020F0B58
@@ -1460,8 +1460,8 @@ FUN_ov16_020f0ba4: ; 0x020F0BA4
 _020F0BC8: .word gWearSetFile
 	arm_func_end FUN_ov16_020f0ba4
 
-	arm_func_start FUN_ov16_020f0bcc
-FUN_ov16_020f0bcc: ; 0x020F0BCC
+	arm_func_start _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
+_Z19GetTeamUnitWearTypeP12st_team_infoP4Unit: ; 0x020F0BCC
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	ldrh r0, [r4, #0x28]
@@ -1489,17 +1489,17 @@ _020F0C24:
 _020F0C28:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov16_020f0bcc
+	arm_func_end _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 
-	arm_func_start FUN_ov16_020f0c30
-FUN_ov16_020f0c30: ; 0x020F0C30
+	arm_func_start _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
+_Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_: ; 0x020F0C30
 	stmfd sp!, {r3, lr}
 	ldrb r0, [r0, #0x53]
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	bl FUN_ov16_020f0c48
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov16_020f0c30
+	arm_func_end _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 
 	arm_func_start FUN_ov16_020f0c48
 FUN_ov16_020f0c48: ; 0x020F0C48
