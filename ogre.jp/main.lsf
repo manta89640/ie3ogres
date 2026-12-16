@@ -990,7 +990,7 @@ Overlay overlay122
 Overlay overlay123
 {
 	After overlay57
-	Object main.nef.p/asm_overlay123_overlay123.s.o
+	Object main.nef.p/src_playscreen_CSubPlayScreenTactics.cpp.o
 }
 Overlay overlay124
 {

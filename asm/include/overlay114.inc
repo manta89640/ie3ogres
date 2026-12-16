@@ -21,7 +21,7 @@
 .public gSubScreen0
 .public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public _ZN7Archive10DeallocateEP9SFileData
-.public FUN_ov1_020dc13c
+.public _Z14SetupPlaySubBgPvii
 .public _Z16FillCanvasScreenPtii
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN8Graphics11SetupScreenEPvii
@@ -43,7 +43,7 @@
 .public ov1_020E9485
 .public sprintf
 .public FUN_ov132_02143c28
-.public FUN_ov1_020dbccc
+.public _Z22DrawWirelessSignalIconiiPvPt
 .public _Z13ClearCanvasesP7SCanvasi
 .public _Z12CreateCanvasP7SCanvasii
 .public _ZN14CScreenManager15getCurSceneMainEv

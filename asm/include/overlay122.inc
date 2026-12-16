@@ -32,7 +32,7 @@
 .public GXS_LoadBG2Scr
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZN14CBgMenuManager4initE12EngineSelect
-.public FUN_ov1_020dc13c
+.public _Z14SetupPlaySubBgPvii
 .public _ZN8Graphics15LoadTempPaletteEP10GXBGPltt1612EngineSelecti
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti

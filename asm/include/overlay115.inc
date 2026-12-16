@@ -10,7 +10,7 @@
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public FUN_02073ea4
 .public gLogicThink
-.public FUN_ov1_020dc13c
+.public _Z14SetupPlaySubBgPvii
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN8Graphics16LoadBGPaletteSubEv
 .public _ZN8Graphics14LoadBGXCharSubEiPvm

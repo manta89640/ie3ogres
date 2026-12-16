@@ -22,3 +22,4 @@
 | 2026-12-16 | overlay76/overlay76.s | match: CMainPlayScreenBeginGame subclassing CMainPlayScreenBase (ov1); 8/10 methods + D0/D1/state()/virtuals/vtable/.init matched (setupTeamControl & init under NONMATCHING) | decompile CMainPlayScreenBeginGame.cpp |
 | 2026-12-16 | overlay77/overlay77.s | match: CMainPlayScreenEvent3D subclassing CMainPlayScreenBase (ov1); 6/10 methods + D0/D1/virtuals/vtable/.init matched (4 methods under NONMATCHING) | decompile CMainPlayScreenEvent3D.cpp |
 | 2026-12-16 | overlay79/overlay79.s | match: CMainPlayScreenWcErr subclassing CMainPlayScreenBase (ov1); 20/20 functions + .rodata/.data/vtable/.init 100% matched | decompile CMainPlayScreenWcErr.cpp |
+| 2026-12-16 | overlay123/overlay123.s | match: CSubPlayScreenTactics subclassing CommonSubScreen; 14/16 functions + vtable/.data/.init matched (stepSetupGraphics & close under NONMATCHING) | decompile CSubPlayScreenTactics.cpp |

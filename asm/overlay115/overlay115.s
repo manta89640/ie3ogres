@@ -143,23 +143,23 @@ _02124EC0:
 	ldr r0, [r10, #0x60]
 	sub r1, r9, #1
 	mov r2, r8
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	ldr r0, [r10, #0x6c]
 	mov r1, r9
 	mov r2, r11
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r10, #0x84]
 	mov r2, #3
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r10, #0x90]
 	mov r2, r11
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r10, #0xa8]
 	mov r2, r11
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	ldr r1, _021254B8 ; =0x0209A144
 	ldr r0, [r10, #0x78]
 	ldr r1, [r1]
@@ -167,11 +167,11 @@ _02124EC0:
 	ldr r1, [r1, #0x18]
 	mov r1, r1, lsr #5
 	sub r1, r1, #1
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r10, #0x9c]
 	mov r2, r11
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r11, r0
 	add r5, r10, #0x18
 _02124F48:

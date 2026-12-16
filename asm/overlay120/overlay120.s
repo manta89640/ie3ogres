@@ -205,20 +205,20 @@ FUN_ov120_02124fa4: ; 0x02124FA4
 	ldr r7, _021256F0 ; =0x020A8C40
 	ldr r5, _021256F4 ; =0x020A0640
 	mov r8, r2
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r11, #0
 	ldr r0, [r4, #0x78]
 	mov r1, r11
 	mov r2, #2
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x90]
 	mov r2, #3
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x9c]
 	mov r2, #4
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r6, r0
 	mov r0, r11
 	bl FUN_ov1_020dc150
@@ -227,7 +227,7 @@ FUN_ov120_02124fa4: ; 0x02124FA4
 	ldr r0, [r4, #0xa8]
 	mov r1, r6
 	mov r2, #5
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r6, r0
 _02125028:
 	mov r0, #1
@@ -237,21 +237,21 @@ _02125028:
 	ldr r0, [r4, #0xb4]
 	mov r1, r6
 	mov r2, #6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r6, r0
 _0212504C:
 	ldr r0, [r4, #0x48]
 	mov r1, r6
 	mov r2, #7
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x54]
 	mov r2, #8
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x6c]
 	mov r2, #9
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	ldr r0, _021256F8 ; =0x0209A144
 	ldr r1, [r0]
 	ldrb r0, [r5, #0x1a]
@@ -316,7 +316,7 @@ _02125158:
 	ldr r0, [r4, #0x84]
 	mov r1, r6
 	mov r2, #0xa
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 _02125174:
 	bl _ZN8Graphics16LoadBGPaletteSubEv
 	ldr r1, [r4, #0x60]
@@ -871,7 +871,7 @@ _02125954:
 	ldr r3, _0212596C ; =0x020A8440
 	mov r0, #0x1e
 	mov r1, #0
-	bl FUN_ov1_020dbccc
+	bl _Z22DrawWirelessSignalIconiiPvPt
 	ldmfd sp!, {r4, pc}
 _0212596C: .word gSubScreen0
 	arm_func_end FUN_ov120_021258d4

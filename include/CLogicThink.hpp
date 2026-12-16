@@ -26,6 +26,12 @@ struct BattleRuleInfo {
     BOOL isDefaultRuleEnabled(void);
 };
 
+struct STacticsCmdInfo {
+    u8 data[0x0E];
+    u16 descStrIdx;
+    u8 tail[0x04];
+};
+
 class CLogicThink
 {
 public:
@@ -42,6 +48,7 @@ public:
     void releaseMatchResources(void);
     int getMatchType(void);
     u16 getMatchFieldId(void);
+    STacticsCmdInfo *getTacticsCmdInfo(u16 tacticsId);
     int getUnitParam(Unit *unit, int param, int reserved);
     void FUN_0204eba0(void);
     void FUN_0206f1e0(void);

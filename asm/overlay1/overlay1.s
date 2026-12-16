@@ -1581,7 +1581,7 @@ _020BE130: .word ov114_021262E4
 _020BE134: .word ov115_02126410
 _020BE138: .word _ZTV19CSubPlayScreenShoot+8
 _020BE13C: .word _ZTV23CSubPlayScreenAntiShoot+8
-_020BE140: .word ov123_021255C0
+_020BE140: .word _ZTV21CSubPlayScreenTactics+8
 _020BE144: .word ov124_021269B0
 _020BE148: .word ov125_02126360
 	arm_func_end FUN_ov1_020bde5c
@@ -27068,7 +27068,7 @@ _020D3F48:
 	mov r0, r6, lsl #1
 	ldrh r1, [r8, r0]
 	ldr r0, _020D4250 ; =gLogicThink
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	movs r7, r0
 	addeq sp, sp, #0xc0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -31322,7 +31322,7 @@ FUN_ov1_020d7b14: ; 0x020D7B14
 	bl FUN_ov132_0215a440
 	mov r1, r0
 	ldr r0, _020D7C20 ; =gLogicThink
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	mov r6, r0
 	ldr r0, [r5]
 	bl _ZN9CUtilGame14isEventPlayingEv
@@ -33299,7 +33299,7 @@ _020D94F0:
 	ldr r0, [r4, #0xd0]
 	mov r2, r6
 	sub r1, r1, #2
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	ldrb r2, [r4, #0x18]
 	mov r1, r0
 	cmp r2, #0
@@ -33310,32 +33310,32 @@ _020D951C:
 	ldr r0, [r4, #0xdc]
 _020D9520:
 	mov r2, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r8, r0
 	ldr r0, [r4, #0x118]
 	mov r1, r8
 	mov r2, #3
 	mov r11, #0xc
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x130]
 	mov r2, #3
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	ldrb r2, [r7, #0x1a]
 	mov r1, r0
 	cmp r2, #0
 	beq _020D958C
 	ldr r0, [r4, #0x148]
 	mov r2, #3
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x160]
 	mov r2, #3
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x178]
 	mov r2, #3
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 _020D958C:
 	mov r8, #0
 	str r8, [sp, #0x20]
@@ -33396,15 +33396,15 @@ _020D9644:
 	ldr r0, [r4, #0x1a8]
 	mov r1, r8
 	mov r2, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x124]
 	mov r2, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x13c]
 	mov r2, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r8, r0
 	ldr r0, _020D9DFC ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
@@ -33413,29 +33413,29 @@ _020D9644:
 	ldr r0, [r4, #0x154]
 	mov r1, r8
 	mov r2, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x16c]
 	mov r2, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r2, r6
 	mov r1, r0
 	ldr r0, [r4, #0x184]
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r8, r0
 _020D96C8:
 	ldr r0, [r4, #0xf4]
 	mov r1, r8
 	mov r2, #1
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x10c]
 	mov r2, #1
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x1e4]
 	mov r2, #1
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r6, r0
 	ldr r0, [r4, #0x344]
 	cmp r0, #0
@@ -33495,52 +33495,52 @@ _020D97B0:
 	ldr r0, [r4, #0x190]
 	mov r1, r8
 	mov r2, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x19c]
 	mov r2, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x1b4]
 	mov r2, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x1c0]
 	mov r2, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x208]
 	mov r5, #1
 	mov r2, r5
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x214]
 	mov r2, r5
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x220]
 	mov r2, r5
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x22c]
 	mov r2, r5
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r2, r6
 	mov r1, r0
 	ldr r0, [r4, #0x238]
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x100]
 	mov r2, r5
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x1cc]
 	mov r2, #2
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x1d8]
 	mov r2, r5
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, _020D9DFC ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
@@ -35221,7 +35221,7 @@ _020DB034:
 	ldr r3, _020DB058 ; =0x020A8440
 	mov r0, #0x16
 	mov r1, #0
-	bl FUN_ov1_020dbccc
+	bl _Z22DrawWirelessSignalIconiiPvPt
 	ldmfd sp!, {r4, pc}
 _020DB058: .word gSubScreen0
 	arm_func_end _ZN21CSubPlayScreenEncount6updateEi
@@ -36154,8 +36154,8 @@ _020DBCC4: .word gUtilGame
 _020DBCC8: .word unk_020A0670
 	arm_func_end FUN_ov1_020dbb44
 
-	arm_func_start FUN_ov1_020dbccc
-FUN_ov1_020dbccc: ; 0x020DBCCC
+	arm_func_start _Z22DrawWirelessSignalIconiiPvPt
+_Z22DrawWirelessSignalIconiiPvPt: ; 0x020DBCCC
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
 	ldr r12, _020DBD30 ; =0x020A0640
@@ -36183,7 +36183,7 @@ FUN_ov1_020dbccc: ; 0x020DBCCC
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020DBD30: .word gGameData
 _020DBD34: .word gWirelessUtil
-	arm_func_end FUN_ov1_020dbccc
+	arm_func_end _Z22DrawWirelessSignalIconiiPvPt
 
 	arm_func_start FUN_ov1_020dbd38
 FUN_ov1_020dbd38: ; 0x020DBD38
@@ -36496,14 +36496,14 @@ _020DC134:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_ov1_020dc0d4
 
-	arm_func_start FUN_ov1_020dc13c
-FUN_ov1_020dc13c: ; 0x020DC13C
+	arm_func_start _Z14SetupPlaySubBgPvii
+_Z14SetupPlaySubBgPvii: ; 0x020DC13C
 	stmfd sp!, {r3, lr}
 	mov r3, #0
 	str r3, [sp]
 	bl FUN_ov1_020dc0d4
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov1_020dc13c
+	arm_func_end _Z14SetupPlaySubBgPvii
 
 	arm_func_start FUN_ov1_020dc150
 FUN_ov1_020dc150: ; 0x020DC150

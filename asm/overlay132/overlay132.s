@@ -12467,7 +12467,7 @@ FUN_ov132_021457b8: ; 0x021457B8
 	mov r5, r0
 	mov r0, r6
 	mov r1, r5
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	cmp r0, #0
 	cmpne r5, #0
 	ldrneb r1, [r4, #0x43]
@@ -35035,12 +35035,12 @@ FUN_ov132_0215966c: ; 0x0215966C
 	str r6, [r2]
 	str r6, [r2, #4]
 	mov r4, r6
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	str r0, [sp, #0x18]
 	ldr r0, [sp, #0x10]
 	ldrsb r1, [r0, #1]
 	mov r0, r5
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	str r0, [sp, #0x14]
 _021596B8:
 	cmp r6, #0
@@ -35687,7 +35687,7 @@ FUN_ov132_02159f34: ; 0x02159F34
 	ldr r0, _02159F88 ; =gLogicThink
 	mov r5, r2
 	mov r4, r3
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	ldrb r1, [r0]
 	cmp r1, #1
 	bne _02159F60
@@ -35723,7 +35723,7 @@ FUN_ov132_02159f8c: ; 0x02159F8C
 	ldmlefd sp!, {r4, r5, r6, pc}
 	mov r0, r5
 	mov r1, r6
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	ldrb r1, [r4, #0x43]
 	ldrh r0, [r0, #4]
 	cmp r1, r0
@@ -36101,7 +36101,7 @@ FUN_ov132_0215a478: ; 0x0215A478
 	bl FUN_ov132_0215a440
 	mov r1, r0
 	ldr r0, _0215A490 ; =gLogicThink
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	ldmfd sp!, {r3, pc}
 _0215A490: .word gLogicThink
 	arm_func_end FUN_ov132_0215a478
@@ -42110,7 +42110,7 @@ FUN_ov132_0215f7b8: ; 0x0215F7B8
 	strb r0, [r7, #0xb]
 	ldr r1, [sp]
 	ldr r0, _0215F838 ; =gLogicThink
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	cmp r6, #0
 	beq _0215F82C
 	cmp r0, #0
@@ -42188,7 +42188,7 @@ FUN_ov132_0215f8c8: ; 0x0215F8C8
 	strb r0, [r7, #0xb]
 	ldr r1, [sp]
 	ldr r0, _0215F95C ; =gLogicThink
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	cmp r6, #0
 	beq _0215F950
 	cmp r0, #0
@@ -42259,7 +42259,7 @@ _0215F9B4:
 	bl FUN_ov132_021447d0
 	ldr r0, _0215FA8C ; =gLogicThink
 	mov r1, r5
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	ldrb r0, [r0, #2]
 	cmp r0, #1
 	bne _0215FA5C

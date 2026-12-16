@@ -257,7 +257,7 @@
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN10CAllocator10deallocateEPv
 .public gAllocator
-.public FUN_0204b0ac
+.public _ZN11CLogicThink17getTacticsCmdInfoEt
 .public FUN_ov16_020f5278
 .public FUN_ov16_020f57b0
 .public FUN_ov16_020f52c4

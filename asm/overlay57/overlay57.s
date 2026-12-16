@@ -10857,7 +10857,7 @@ _021236F8:
 	beq _0212391C
 	ldrh r1, [r7, #0x26]
 	ldr r0, _0212393C ; =gLogicThink
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	movs r6, r0
 	beq _0212391C
 	ldr r0, [r11]

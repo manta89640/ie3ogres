@@ -12,7 +12,7 @@
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _Z12FreeCanvasesP7SCanvasi
 .public FUN_ov1_020db2f0
-.public FUN_ov1_020dc13c
+.public _Z14SetupPlaySubBgPvii
 .public G2S_GetBG1CharPtr
 .public DC_FlushRange
 .public _Z16FillCanvasScreenPtii

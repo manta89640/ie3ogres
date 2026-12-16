@@ -639,7 +639,7 @@ _021255B0:
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
 	ldrh r1, [r0, #0x26]
 	mov r0, r5
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}

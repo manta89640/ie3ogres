@@ -183,7 +183,7 @@
 .public FUN_ov126_02131a14
 .public FUN_0206d744
 .public FUN_0204b114
-.public FUN_0204b0ac
+.public _ZN11CLogicThink17getTacticsCmdInfoEt
 .public gUtilGame
 .public FUN_ov126_02136e08
 .public _ZN11CLogicThink20getCurrentBattleInfoEv

@@ -227,7 +227,7 @@ FUN_ov118_02124fac: ; 0x02124FAC
 	mvn r1, #0
 	mov r2, #1
 	movne r7, r11
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	bl G2S_GetBG1CharPtr
 	mov r5, #0x20
 	mov r1, r0
@@ -247,12 +247,12 @@ _02125020:
 	ldr r0, [r10, #0xac]
 _02125024:
 	mov r1, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r5, r0
 	ldr r0, [r10, #0xb8]
 	mov r1, r5
 	mov r2, #2
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	cmp r7, #0
 	mov r2, #3
@@ -262,7 +262,7 @@ _02125024:
 _02125058:
 	ldr r0, [r10, #0xc4]
 _0212505C:
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	ldr r0, _0212540C ; =0x0209A144
 	mov r5, #6
 	ldr r1, [r0]
@@ -271,7 +271,7 @@ _0212505C:
 	mov r2, r5
 	mov r1, r1, lsr #5
 	sub r1, r1, #1
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	cmp r7, #0
 	beq _0212509C
@@ -281,12 +281,12 @@ _0212505C:
 _0212509C:
 	ldr r0, [r10, #0x64]
 	mov r2, r5
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r10, #0x70]
 	mov r2, r5
 _021250B4:
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r5, r0
 	ldrb r0, [r10, #0x10]
 	cmp r0, #0
@@ -298,11 +298,11 @@ _021250D0:
 	ldr r0, [r10, #0x7c]
 	mov r1, r5
 	mov r2, r4
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r10, #0x94]
 	mov r2, r4
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r5, r0
 	ldr r0, [r10, #0x14]
 	mov r1, #0

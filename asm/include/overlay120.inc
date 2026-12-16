@@ -16,7 +16,7 @@
 .public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _Z12FreeCanvasesP7SCanvasi
-.public FUN_ov1_020dc13c
+.public _Z14SetupPlaySubBgPvii
 .public _Z16FillCanvasScreenPtii
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN8Graphics16LoadBGPaletteSubEv
@@ -35,7 +35,7 @@
 .public gUtilGame
 .public MIi_CpuClear16
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
-.public FUN_ov1_020dbccc
+.public _Z22DrawWirelessSignalIconiiPvPt
 .public MI_CpuFill8
 .public _Z13ClearCanvasesP7SCanvasi
 .public FUN_ov1_020db274

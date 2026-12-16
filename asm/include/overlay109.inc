@@ -21,7 +21,7 @@
 .public sprintf
 .public FUN_ov16_020ee034
 .public FUN_0204a2c4
-.public FUN_0204b0ac
+.public _ZN11CLogicThink17getTacticsCmdInfoEt
 .public MIi_CpuClearFast
 .public DC_FlushRange
 .public gSubScreen1

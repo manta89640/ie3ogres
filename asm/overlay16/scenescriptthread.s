@@ -149,7 +149,7 @@
 .public FUN_ov132_0215a3ec
 .public _Z10IsUserTeami
 .public FUN_ov132_0215a440
-.public FUN_0204b0ac
+.public _ZN11CLogicThink17getTacticsCmdInfoEt
 .public FUN_02036c14
 .public FUN_02036d18
 .public FUN_02036f50
@@ -8953,7 +8953,7 @@ _021055FC:
 	bl FUN_ov132_0215a440
 	mov r1, r0
 	ldr r0, _0210570C ; =gLogicThink
-	bl FUN_0204b0ac
+	bl _ZN11CLogicThink17getTacticsCmdInfoEt
 	cmp r0, #0
 	ldrneb r0, [r0, #2]
 	cmpne r0, #2

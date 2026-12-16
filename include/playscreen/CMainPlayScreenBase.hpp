@@ -20,6 +20,8 @@ struct SPlaySfpEntry {
 void LoadPlayPic2d(const char *name, SFileData *fileData);
 void UnpackPlaySfp(void *archiveData, SFileData *files, const SPlaySfpEntry *entries);
 int SetupPlayMainBg(void *pacData, int tileOffset, int paletteSlot, int bg, u32 *charOffset);
+int SetupPlaySubBg(void *pacData, int tileOffset, int paletteSlot);
+void DrawWirelessSignalIcon(int x, int y, void *screen, u16 *dst);
 
 class CPlayLoader
 {

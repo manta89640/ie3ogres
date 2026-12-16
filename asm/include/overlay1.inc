@@ -60,7 +60,7 @@
 .public ov115_02126410
 .public _ZTV19CSubPlayScreenShoot
 .public _ZTV23CSubPlayScreenAntiShoot
-.public ov123_021255C0
+.public _ZTV21CSubPlayScreenTactics
 .public ov124_021269B0
 .public ov125_02126360
 .public ov56_02121330
@@ -479,7 +479,7 @@
 .public FUN_ov132_021408a4
 .public FUN_0206d554
 .public FUN_ov132_02149b64
-.public FUN_0204b0ac
+.public _ZN11CLogicThink17getTacticsCmdInfoEt
 .public FUN_ov132_02159f8c
 .public _ZN18CBgMenuRadioButton6createEhhhi
 .public FUN_ov132_0215a314

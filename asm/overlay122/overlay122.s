@@ -530,7 +530,7 @@ _02125418:
 	ldr r0, [r4, #0x4c]
 	sub r1, r6, #2
 	mov r2, #2
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r7, r11
 	mov r10, r11
 	mov r8, #5
@@ -598,11 +598,11 @@ _02125524:
 	ldr r0, [r4, #0x58]
 	mov r1, r7
 	mov r2, r6
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	mov r1, r0
 	ldr r0, [r4, #0x64]
 	mov r2, #2
-	bl FUN_ov1_020dc13c
+	bl _Z14SetupPlaySubBgPvii
 	ldr r1, [r4, #0x24]
 	mov r7, r0
 	cmp r1, #0
