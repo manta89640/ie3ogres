@@ -5,7 +5,7 @@
 .public gWirelessSendPacket
 .public FUN_ov1_020e62c0
 .public _Z21GetWirelessRecvPacketii
-.public FUN_02046744
+.public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public _Z7GetUniti
 .public _Z19GetTeamByWirelessIdi
 .public _fflt
@@ -14,7 +14,7 @@
 .public _ffix
 .public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f025c
-.public FUN_0206d554
+.public _ZN4Unit20getActiveWirelessAidEv
 .public FUN_ov1_020db97c
 .public gBall
 .public gPlayGoalTimers
@@ -65,7 +65,7 @@
 .public FUN_ov16_020f0a4c
 .public FUN_ov16_020f077c
 .public _Z16ScreenToFieldPosiiPlS_
-.public FUN_0206da98
+.public _ZN4Unit14clearWaypointsEv
 .public FUN_ov132_021453cc
 .public FUN_ov1_020be6c8
 .public _Z14IsPlayPeriodPkv
@@ -102,9 +102,9 @@
 .public FUN_ov126_0212aff8
 .public FUN_ov1_020dc44c
 .public FUN_ov1_020dc708
-.public FUN_0206d660
+.public _ZN4Unit13isStatusFlag2Ev
 .public _ZN4Unit9isOnFieldEv
-.public FUN_0206d6b0
+.public _ZN4Unit10isHomeSideEv
 .public _ZN4Unit10getTeamIdxEv
 .public FUN_ov1_020e3b40
 .public FUN_ov1_020e3b48

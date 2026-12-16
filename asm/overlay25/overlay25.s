@@ -1015,26 +1015,26 @@ _0211ABF8:
 	mov r0, r7
 	bl FUN_ov25_0211a38c
 	ldr r0, [sp, #0x1c]
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	mov r10, #7
 	mov r1, r0
 	mov r0, r7
 	mov r2, r10
 	bl FUN_ov25_0211a38c
 	ldr r0, [sp, #0x20]
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	mov r1, r0
 	mov r0, r7
 	mov r2, r10
 	bl FUN_ov25_0211a38c
 	ldr r0, [sp, #0x24]
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	mov r1, r0
 	mov r0, r7
 	mov r2, r10
 	bl FUN_ov25_0211a38c
 	ldr r0, [sp, #0x28]
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	mov r1, r0
 	mov r2, r10
 	mov r0, r7

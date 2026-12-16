@@ -11383,7 +11383,7 @@ _02039E48:
 	mov r1, #0
 	bl _Z18FindActiveUnitByNoti
 	mov r5, r0
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN4Unit8getMaxTpEv
@@ -11393,7 +11393,7 @@ _02039E48:
 	bl _s32_div_f
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	add r1, r10, #0x1000
 	str r0, [r1, #0x37c]
 _02039E8C:
@@ -11580,7 +11580,7 @@ _0203A0EC:
 	bl _Z18FindActiveUnitByNoti
 	movs r8, r0
 	beq _0203A110
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r6, r0
 	mov r0, r8
 	bl _ZN4Unit8getMaxTpEv
@@ -11943,7 +11943,7 @@ FUN_0203a5e4: ; 0x0203A5E4
 	mov r6, r2
 	strb r12, [sp, #0x15]
 	strb r7, [sp, #0x16]
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r7, r0
 	bne _0203A660
 	add r0, r5, #0x1300
@@ -12005,7 +12005,7 @@ _0203A690:
 	ldrb r2, [r0]
 	mov r0, r11
 	mov r1, r7
-	bl FUN_020721bc
+	bl _ZN11CLogicThink21getCommandGrowthGradeEP12SCommandInfoh
 	add r1, r5, #0x1000
 	strb r0, [r1, #0x394]
 _0203A734:
@@ -13271,7 +13271,7 @@ _0203B8C4:
 	beq _0203B9A8
 	mov r0, r8
 	mov r1, #0x100
-	bl FUN_0206dac4
+	bl _ZN4Unit13addFieldFlagsEt
 _0203B9A8:
 	mov r0, #0x80000000
 	str r0, [r9, #0x28]
@@ -13405,7 +13405,7 @@ _0203BB78:
 	strh r1, [r2, #0x1e]
 	mov r0, r7
 	mov r1, #0x100
-	bl FUN_0206dadc
+	bl _ZN4Unit16removeFieldFlagsEt
 _0203BB90:
 	add r6, r6, #1
 _0203BB94:
@@ -13609,7 +13609,7 @@ _0203BE18:
 	adds r10, r7, r0
 	beq _0203BF18
 	mov r0, r9
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	ldrh r0, [r10, #0x16]
 	ldr r4, [r9, #0x88]
 	mov r1, r8
@@ -13760,7 +13760,7 @@ _0203C050:
 	mvneq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, [sp, #8]
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	mov r1, #0x58
 	mul r0, r9, r1
 	add r2, r10, #0x3ac0
@@ -13908,7 +13908,7 @@ FUN_0203c230: ; 0x0203C230
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r6
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	sub r7, r8, #1
 	mvn r10, #0
 	b _0203C2D8
@@ -14193,7 +14193,7 @@ _0203C63C:
 	bne _0203C6B0
 _0203C69C:
 	mov r0, r6
-	bl FUN_0206d9f8
+	bl _ZN4Unit14isActionLockedEv
 	cmp r0, #0
 	moveq r0, r6
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -14868,7 +14868,7 @@ FUN_0203cf34: ; 0x0203CF34
 	cmpne r1, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	ldr r0, [sp, #0x20]
 	add r1, sp, #4
 	str r0, [sp]

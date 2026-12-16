@@ -46,7 +46,7 @@
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public _ZN4Unit11getSaveDataEv
 .public FUN_ov16_020ee064
-.public FUN_0206d9b0
+.public _ZN4Unit12getUniformNoEi
 .public _ZN7Archive25GetBodyModelOffsetAndSizeEPvP4UnitiiPlPm
 .public _ZN7Archive16GetBodyModelPathEP4UnitiiiPcS2_
 .public _ZN7Archive25GetHairModelOffsetAndSizeEPvP4UnitPlPm
@@ -1101,7 +1101,7 @@ _020FC000:
 _020FC024:
 	mov r0, r7
 	mov r1, #1
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	sub r0, r0, #1
 	str r0, [r8, #0x9a0]
 	mov r1, #4

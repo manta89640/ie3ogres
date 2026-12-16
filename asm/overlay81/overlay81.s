@@ -133,7 +133,7 @@ FUN_ov81_0211a064: ; 0x0211A064
 	str r0, [sp, #8]
 	mov r0, r4
 	str r1, [sp, #0x10]
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	str r0, [sp, #4]
 	mov r0, r4
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -268,7 +268,7 @@ _0211A278:
 	cmp r0, #0
 	beq _0211A29C
 _0211A290:
-	bl FUN_0206d554
+	bl _ZN4Unit20getActiveWirelessAidEv
 	cmp r4, r0
 	moveq r6, #1
 _0211A29C:
@@ -1371,7 +1371,7 @@ FUN_ov81_0211b144: ; 0x0211B144
 	ldmltfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	cmp r4, #0
 	beq _0211B1C4
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 _0211B1C4:
 	ldr r0, [r5, #0x88]
 	ldrb r0, [r0, #0x85]
@@ -2363,7 +2363,7 @@ FUN_ov81_0211bfcc: ; 0x0211BFCC
 	mov r6, r0
 	mov r0, r5
 	mov r4, #0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r11, r0
 	mov r0, r5
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -2543,7 +2543,7 @@ FUN_ov81_0211c274: ; 0x0211C274
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	ldr r4, _0211C30C ; =0x0209AEC0
 	mov r0, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r6, r0
 	mov r0, r4
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -3054,7 +3054,7 @@ _0211C998:
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211CA70
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _0211CA70
 	mov r0, r6
@@ -3062,7 +3062,7 @@ _0211C998:
 	cmp r0, #0
 	beq _0211CA70
 	mov r0, r6
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	bne _0211C9FC
 	ldr r0, _0211CA94 ; =0x020A0640
@@ -3082,7 +3082,7 @@ _0211C9FC:
 	cmp r10, r9
 	bhs _0211CA70
 	mov r0, r6
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	str r5, [sp]
 	cmp r0, #0
 	ldr r0, [r6, #0x84]

@@ -48,6 +48,29 @@ struct SItemData {
     u8 tail[0x08];
 };
 
+struct SCommandInfo {
+    u8 category;
+    u8 body[0x13];
+    u8 growthType;
+    u8 tail[0x0F];
+};
+
+struct SCommandGrowthTable {
+    u8 getInitialCount(u8 level);
+};
+
+struct SUnitLearnCmd {
+    u16 cmdId;
+    u8 flags;
+    u8 level;
+};
+
+struct SUnitStatData {
+    u8 rawStats[0x2C];
+    SUnitLearnCmd learnCmd[4];
+    u8 tail[0x0C];
+};
+
 class CLogicThink
 {
 public:
@@ -64,9 +87,12 @@ public:
     void releaseMatchResources(void);
     int getMatchType(void);
     u16 getMatchFieldId(void);
+    SCommandInfo *getCommandInfo(u16 cmdId);
     STacticsCmdInfo *getTacticsCmdInfo(u16 tacticsId);
     SItemData *getItemData(u16 itemId);
     BOOL getUnitBase(u16 unitNo, st_unit_base *out);
+    BOOL getUnitStatData(u16 unitNo, SUnitStatData *out);
+    void setUnitLevel(Unit *unit, int level, BOOL showMessage);
     int getUnitParam(Unit *unit, int param, int reserved);
     BOOL recruitUnit(int teamIdx, u16 unitNo, int positionIdx, u8 joinFlags, int level, bool silent);
     void FUN_0204eba0(void);
@@ -75,12 +101,21 @@ public:
     /* 0x0206f77c */ void initLiveTalk(void);
     BOOL loadTeamData(u16 teamNo, STeamData *outData);
     /* 0x020715b4 */ void readUnitNo(void);
+    SCommandGrowthTable *getCommandGrowthTable(u8 growthType);
+    u8 getCommandGrowthGrade(SCommandInfo *cmdInfo, u8 useCount);
     /* 0x0207249c */ st_team_info *getTeamInfo(int teamIdx);
     /* 0x020724b8 */ void updateKeys(u16 pressed, u16 held);
     u32 getWirelessSeed(void);
     u16 getMatchSeed(void);
     BattleRuleInfo *getCurrentBattleInfo(void);
     BOOL FUN_020731a4(void);
+    BOOL isWirelessBattleHost(void);
+    BOOL isWirelessBattleClient(void);
+    void applyUnitStatData(u16 unitIdx, SUnitStatData *statData);
+    BOOL isUnitSaveCrcDisabled(void);
+    void updateUnitSaveCrc(st_unit_save *save);
+    void verifyUnitSaveCrc(st_unit_save *save);
+    void equipUnitItemByNo(u16 unitNo, u16 itemId, int slot, BOOL flag);
     /* 0x02074854 */ u16 calcCRC16(void *data, u32 size);
 
     /* 0x02074784 */ static void SetRightHand(st_save_user *saveUser, u8 rightHand);

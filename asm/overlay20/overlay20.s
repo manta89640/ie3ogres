@@ -1761,19 +1761,19 @@ FUN_ov20_0211b710: ; 0x0211B710
 	ldrb r2, [r2, r1, lsl #2]
 	mov r1, r5
 	mov r3, r4
-	bl FUN_0204ea4c
+	bl _ZN11CLogicThink12setUnitLevelEP4Unitii
 	cmp r5, #0
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r5
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN4Unit8getMaxTpEv
 	cmp r4, r0
 	bne _0211B7C4
 	mov r0, r5
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN4Unit8getMaxStEv
@@ -4004,7 +4004,7 @@ _0211D724:
 	mov r1, r0, lsl #0x10
 	ldr r0, _0211DC9C ; =gUnitMan
 	mov r1, r1, lsr #0x10
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	beq _0211D7A4
 	ldr r0, _0211DCA0 ; =0x020A9C40
@@ -4724,7 +4724,7 @@ FUN_ov20_0211e118: ; 0x0211E118
 	ldr r0, _0211E298 ; =0x0209A11C
 	mov r1, #0x10
 	ldr r0, [r0]
-	bl FUN_0206c158
+	bl _ZN8CUnitMan4initEt
 	mov r0, r4
 	bl FUN_ov20_0211de70
 	add r0, r4, #0xa0
@@ -5017,7 +5017,7 @@ FUN_ov20_0211e5a0: ; 0x0211E5A0
 	ldr r1, _0211E620 ; =0x0209A11C
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_0206c270
+	bl _ZN8CUnitMan8finalizeEv
 	ldr r0, _0211E624 ; =gUnitMan
 	bl FUN_ov16_020efa04
 	mov r2, #0x4000000
@@ -5058,7 +5058,7 @@ FUN_ov20_0211e638: ; 0x0211E638
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x394
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	bl _ZdlPv
 	mov r0, r4
@@ -5070,7 +5070,7 @@ FUN_ov20_0211e658: ; 0x0211E658
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x394
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov20_0211e658

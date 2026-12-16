@@ -320,7 +320,7 @@ FUN_ov72_0211a2d4: ; 0x0211A2D4
 	add r6, r2, #8
 	ldrb r5, [r9, #0xbe3]
 	ldr r10, _0211A3D0 ; =0x00000808
-	bl FUN_0206c158
+	bl _ZN8CUnitMan4initEt
 	ldr r0, [r9, #4]
 	add r0, r0, #0x15c
 	add r0, r0, #0x1800
@@ -6433,7 +6433,7 @@ _0211FA0C:
 	ldr r0, [r6, #4]
 	add r0, r0, #0x15c
 	add r0, r0, #0x1800
-	bl FUN_0206c270
+	bl _ZN8CUnitMan8finalizeEv
 	ldr r0, _0211FB00 ; =gUnitMan
 	bl FUN_ov16_020efa04
 _0211FA24:

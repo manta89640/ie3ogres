@@ -886,7 +886,7 @@ _0211AB44:
 	cmp r1, #0
 	ble _0211ACD8
 	ldr r0, _0211AE7C ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r4, r0
 	ldrb r0, [r4]
 	cmp r0, #9
@@ -988,7 +988,7 @@ _0211ACD8:
 	cmp r1, #0
 	ble _0211AE60
 	ldr r0, _0211AE7C ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r9, r0
 	ldrb r0, [r9]
 	cmp r0, #9
@@ -1312,7 +1312,7 @@ _0211B1BC:
 	cmp r1, #0
 	ble _0211B34C
 	ldr r0, _0211B4F0 ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r8, r0
 	ldrb r0, [r8]
 	cmp r0, #9
@@ -1413,7 +1413,7 @@ _0211B34C:
 	cmp r1, #0
 	ble _0211B4D4
 	ldr r0, _0211B4F0 ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r8, r0
 	ldrb r0, [r8]
 	cmp r0, #9
@@ -1604,7 +1604,7 @@ _0211B624: .word g3DPlaneCtrl
 FUN_ov68_0211b628: ; 0x0211B628
 	stmfd sp!, {r3, lr}
 	ldr r0, _0211B69C ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	ldrb r0, [r0]
 	cmp r0, #9
 	addls pc, pc, r0, lsl #2
@@ -4674,23 +4674,23 @@ FUN_ov68_0211e158: ; 0x0211E158
 	bl _Z18FindActiveUnitByNoti
 	mov r4, r0
 	mov r1, r7
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	str r0, [r9, #0x204]
 	mov r0, r4
 	mov r4, #5
 	mov r1, r4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	str r0, [r9, #0x208]
 	ldr r0, [r9, #0x200]
 	mov r1, r8
 	bl _Z18FindActiveUnitByNoti
 	mov r1, r7
 	mov r7, r0
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	str r0, [r9, #0x20c]
 	mov r0, r7
 	mov r1, r4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	str r0, [r9, #0x210]
 	str r8, [r9, #0x228]
 	str r8, [r9, #0x22c]
@@ -5175,7 +5175,7 @@ FUN_ov68_0211e928: ; 0x0211E928
 	bl _Z18FindActiveUnitByNoti
 	ldr r7, [r8, #0x228]
 	mov r1, #4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r7, #0
 	cmpeq r0, #0
 	bne _0211E984
@@ -5631,12 +5631,12 @@ _0211EF98:
 	mov r1, r4
 	mov r2, r2, lsl #0x10
 	mov r2, r2, lsr #0x10
-	bl FUN_0206ceac
+	bl _ZN4Unit13setExtraSpCmdEiti
 	mov r0, r5
 	mov r1, r4
 	mov r2, r6
 	mov r3, r6
-	bl FUN_0206d150
+	bl _ZN4Unit16setSpCmdPartnersEitt
 	mov r4, #0
 	mov r0, r7
 	mov r1, r4
@@ -5746,7 +5746,7 @@ FUN_ov68_0211f108: ; 0x0211F108
 _0211F134:
 	mov r0, r5
 	mov r1, r6
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	ldr r1, [r4, #0x204]
 	cmp r0, r1
 	moveq r0, #1
@@ -5771,7 +5771,7 @@ FUN_ov68_0211f164: ; 0x0211F164
 	mov r5, r0
 	ldr r1, [r1, #0x204]
 	mov r0, r4
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r2, r0
 	mov r0, r4
 	mov r1, r5
@@ -5791,10 +5791,10 @@ FUN_ov68_0211f1b0: ; 0x0211F1B0
 	bl _Z18FindActiveUnitByNoti
 	ldr r1, [r5, #0x228]
 	add r1, r1, #4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	ldr r0, _0211F1F4 ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	ldrb r0, [r0]
 	cmp r0, #9
 	movne r4, #1
@@ -6127,10 +6127,10 @@ _0211F648:
 	mov r1, r5
 	bl _Z18FindActiveUnitByNoti
 	add r1, r7, #4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	ldr r0, _0211F7D4 ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	ldrb r0, [r0]
 	cmp r0, #9
 	addeq r1, r4, r7

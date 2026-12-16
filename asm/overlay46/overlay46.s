@@ -1802,13 +1802,13 @@ FUN_ov46_0211b748: ; 0x0211B748
 	mov r8, r1
 	mov r7, r2
 	mov r6, r5
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	cmp r0, #0
 	ble _0211B7A4
 _0211B770:
 	mov r0, r4
 	mov r1, r6
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	cmp r0, #0
 	beq _0211B790
 	ldrb r0, [r0, #0x62]
@@ -1817,7 +1817,7 @@ _0211B770:
 _0211B790:
 	mov r0, r4
 	add r6, r6, #1
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	cmp r6, r0
 	blt _0211B770
 _0211B7A4:
@@ -1849,7 +1849,7 @@ FUN_ov46_0211b7b8: ; 0x0211B7B8
 	mla r1, r4, r8, r1
 	ldrh r1, [r1, #0xa]
 	mov r2, #0
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	moveq r0, #1
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -2620,7 +2620,7 @@ _0211C268:
 	mla r0, r1, r7, r0
 	ldrh r1, [r0, #0xa]
 	ldr r0, _0211C46C ; =gUnitMan
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	beq _0211C2B0
 	add r0, r6, #0xf2
@@ -4995,16 +4995,16 @@ FUN_ov46_0211e47c: ; 0x0211E47C
 	add r0, r9, #0x78
 	mov r8, r1
 	mov r7, r2
-	bl FUN_0206c62c
+	bl _ZN8CUnitMan13clearAllUnitsEv
 	add r0, r9, #0x78
-	bl FUN_0206c788
+	bl _ZN8CUnitMan13findEmptySlotEv
 	mov r6, #0
 	mov r1, r0
 	add r0, r9, #0x78
 	mov r2, r6
 	mov r3, r6
 	str r6, [sp]
-	bl FUN_0206c300
+	bl _ZN8CUnitMan7addUnitEsiti
 	movs r5, r0
 	beq _0211E564
 	ldr r0, _0211E574 ; =gUnitMan
@@ -5027,28 +5027,28 @@ _0211E4E4:
 	mov r0, r5
 	strh r8, [r5, #0x4e]
 	bl _ZN4Unit11getSaveDataEv
-	bl FUN_0206ecc4
+	bl _Z13UnitSaveClearP12st_unit_save
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r8
-	bl FUN_0206dd58
+	bl _Z17UnitSaveSetUnitNoP12st_unit_savet
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	ldrb r1, [r5, #0x4d]
-	bl FUN_0206e4a4
+	bl _Z19UnitSaveSetSchoolNoP12st_unit_saveh
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	ldrh r1, [r5, #0x58]
-	bl FUN_0206de90
+	bl _Z17UnitSaveSetWearNoP12st_unit_savet
 	mov r0, r5
 	mov r1, r6
 	mov r2, #1
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 	mov r0, r4
 	mov r1, r5
 	mov r2, r7
 	mov r3, r6
-	bl FUN_0204ea4c
+	bl _ZN11CLogicThink12setUnitLevelEP4Unitii
 _0211E564:
 	add r0, r9, #0x300
 	strh r8, [r0, #0xde]
@@ -6533,7 +6533,7 @@ FUN_ov46_0211f920: ; 0x0211F920
 	bl FUN_02071fac
 	add r0, r6, #0x78
 	mov r1, #1
-	bl FUN_0206c158
+	bl _ZN8CUnitMan4initEt
 	add r0, r6, #0x1cc
 	mov r2, r4
 	add r0, r0, #0x800
@@ -6899,7 +6899,7 @@ FUN_ov46_0211fef8: ; 0x0211FEF8
 	ldrh r1, [r0, #0xa]
 	ldr r0, _02120118 ; =gUnitMan
 	mov r2, r5
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	str r5, [sp]
 	cmp r0, #0
 	ldr r0, [r4]
@@ -6969,7 +6969,7 @@ _0212003C:
 	ldrh r1, [r0, #0xa]
 	ldr r0, _02120118 ; =gUnitMan
 	mov r2, r5
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	str r5, [sp]
 	cmp r0, #0
 	ldr r0, [r4]
@@ -7171,7 +7171,7 @@ _0212030C:
 	mov r8, #0
 	ldr r0, _02120424 ; =gUnitMan
 	mov r2, r8
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	str r8, [sp]
 	cmp r0, #0
 	ldr r0, [r7]
@@ -7273,7 +7273,7 @@ _02120484:
 	mov r8, #0
 	ldr r0, _0212059C ; =gUnitMan
 	mov r2, r8
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	str r8, [sp]
 	cmp r0, #0
 	ldr r0, [r7]
@@ -7358,7 +7358,7 @@ _021205D8:
 	ldrh r1, [r1, #0xa]
 	ldr r0, _0212069C ; =gUnitMan
 	mov r2, #0
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	beq _02120600
 	ldr r0, _02120698 ; =gAudioPlayer
@@ -8040,7 +8040,7 @@ _02120EF0:
 	bl _ZN8CUnitMan12findUnitByNoEt
 	cmp r0, #0
 	beq _02120F30
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	add r7, r7, r0
 	add r6, r6, #1
 _02120F30:
@@ -8153,7 +8153,7 @@ FUN_ov46_02121088: ; 0x02121088
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x78
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov46_02121088
@@ -8163,7 +8163,7 @@ FUN_ov46_021210a0: ; 0x021210A0
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x78
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	bl _ZdlPv
 	mov r0, r4

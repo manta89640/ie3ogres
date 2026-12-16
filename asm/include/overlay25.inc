@@ -58,7 +58,7 @@
 .public FUN_02050244
 .public _Z18FindActiveUnitByNoti
 .public _ZN4Unit12getRawUnitIdEv
-.public FUN_0206cc34
+.public _ZN4Unit8getLevelEv
 .public memcpy
 .public sprintf
 .public FUN_ov16_020f1f5c

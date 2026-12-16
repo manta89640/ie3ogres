@@ -47,7 +47,7 @@
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _Z19GetUnitPositionTypeP4Unit
-.public FUN_0206d714
+.public _ZN4Unit15isStatusFlag400Ev
 .public gLogicThink
 .public FUN_0204b2f4
 .public FUN_0204b540
@@ -73,7 +73,7 @@
 .public _ZN12C3DPlaneCtrl11getTexWidthEi
 .public _ZN12C3DPlaneCtrl12getTexHeightEi
 .public _ZN12CFontManager10setSpacingEii
-.public FUN_0204c078
+.public _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
 .public _ZN12CFontManager15drawTextTex4bppEPcPviiiiiPNS_11GlyphBoundsEiiNS_9AlignmentE
 .public _ZN12CFontManager12resetSpacingEv
 .public _ZN10C3DSprFile9uploadTexEiPvmhii

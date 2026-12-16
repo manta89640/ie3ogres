@@ -698,7 +698,7 @@ _01FF8F18:
 	cmpne r6, #0
 	beq _01FF9004
 	mov r0, r6
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	beq _01FF9004
 	bl FUN_ov16_020f066c
@@ -854,7 +854,7 @@ _01FF913C:
 	cmp r0, #0
 	beq _01FF91F4
 	mov r0, r6
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	beq _01FF9194
 	mov r3, #0
@@ -877,7 +877,7 @@ _01FF9194:
 	ldr r1, [r6, #0x84]
 	mov r0, r6
 	ldrb r4, [r1, #0x1a]
-	bl FUN_0206da78
+	bl _ZN4Unit14getThinkActionEv
 	mov r1, #0
 	str r1, [sp, #0x10]
 	mov r1, r1
@@ -1092,7 +1092,7 @@ _01FF94C0:
 	mov r1, r0
 	mov r0, r6
 	mov r2, #0
-	bl FUN_0206daf8
+	bl _ZN4Unit12setDirectionEhi
 _01FF94E0:
 	ldr r0, [r6, #0x88]
 	mov r2, #0
@@ -1276,7 +1276,7 @@ _01FF971C:
 	cmp r9, #0
 	beq _01FF9790
 	mov r0, r6
-	bl FUN_0206d9f8
+	bl _ZN4Unit14isActionLockedEv
 	cmp r0, #0
 	beq _01FF9790
 	ldr r2, [r6, #0x88]
@@ -1284,7 +1284,7 @@ _01FF971C:
 	ldrh r1, [r2, #0x1e]
 	sub r1, r1, #1
 	strh r1, [r2, #0x1e]
-	bl FUN_0206d9f8
+	bl _ZN4Unit14isActionLockedEv
 	cmp r0, #0
 	bne _01FF9790
 	mov r0, r10
@@ -1324,7 +1324,7 @@ _01FF97D0:
 	bgt _01FF9810
 	mov r0, r6
 	mov r1, #0x100
-	bl FUN_0206dadc
+	bl _ZN4Unit16removeFieldFlagsEt
 _01FF9810:
 	ldr r1, [r6, #0x88]
 	ldrb r0, [r1, #0x30]
@@ -1333,7 +1333,7 @@ _01FF9810:
 	subne r0, r0, #1
 	strneb r0, [r1, #0x30]
 	mov r0, r6
-	bl FUN_0206d728
+	bl _ZN4Unit9isStunnedEv
 	cmp r0, #0
 	ldrne r1, [r6, #0x88]
 	ldrnesh r0, [r1, #0x22]
@@ -1349,7 +1349,7 @@ _01FF9810:
 	cmp r0, #0
 	beq _01FF9894
 	mov r0, r6
-	bl FUN_0206da78
+	bl _ZN4Unit14getThinkActionEv
 	mov r1, r0
 	mov r0, r10
 	bl FUN_ov132_02145300
@@ -1613,7 +1613,7 @@ FUN_01ff9c28: ; 0x01FF9C28
 	mov r4, r0
 	mov r0, r6
 	mov r7, r1
-	bl FUN_020731b4
+	bl _ZN11CLogicThink20isWirelessBattleHostEv
 	mov r8, #0
 	add r5, sp, #0x50
 	str r8, [sp]
@@ -1634,12 +1634,12 @@ _01FF9C74:
 	movs r9, r0
 	beq _01FF9CB4
 	mov r1, #0
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	cmp r0, #0
 	beq _01FF9CB4
 	mov r0, r9
 	mov r1, #0
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	cmp r0, #0xc
 	strlt r9, [r7, r8, lsl #2]
 	addlt r8, r8, #1
@@ -1687,13 +1687,13 @@ _01FF9D18:
 _01FF9D44:
 	ldr r1, [sp, #0xc]
 	mov r0, r9
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r7, r0
 	cmp r7, #0
 	ble _01FFA0F8
 	ldr r0, _01FFA128 ; =gLogicThink
 	mov r1, r7
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r0, #0
 	beq _01FFA0F8
 	ldrb r0, [r0]
@@ -2895,10 +2895,10 @@ FUN_01ffae20: ; 0x01FFAE20
 _01FFAE80:
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	movs r8, r0
 	beq _01FFAEB4
-	bl FUN_0206d69c
+	bl _ZN4Unit14isStatusFlag10Ev
 	cmp r0, #0
 	beq _01FFAEB4
 	mov r0, r8
@@ -2910,7 +2910,7 @@ _01FFAEB4:
 	add r7, r7, #1
 _01FFAEB8:
 	ldr r0, [r5]
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	cmp r7, r0
 	blt _01FFAE80
 	b _01FFAF28
@@ -2920,10 +2920,10 @@ _01FFAECC:
 _01FFAED4:
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	movs r8, r0
 	beq _01FFAF1C
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _01FFAF1C
 	mov r0, r8
@@ -2999,11 +2999,11 @@ _01FFAFE8:
 	bl _Z7GetUniti
 	movs r8, r0
 	beq _01FFB0F4
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	beq _01FFB024
 	mov r0, r8
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	bne _01FFB024
 	mov r0, r8
@@ -3023,15 +3023,15 @@ _01FFB034:
 	strh r6, [r1, #0x32]
 	ldr r1, [r8, #0x88]
 	strb r6, [r1, #0x88]
-	bl FUN_0206d700
+	bl _ZN4Unit15isStatusFlag200Ev
 	cmp r0, #0
 	beq _01FFB068
 	mov r0, r8
 	mov r1, r5
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 _01FFB068:
 	mov r0, r8
-	bl FUN_0206d6ec
+	bl _ZN4Unit15isStatusFlag100Ev
 	cmp r0, #0
 	beq _01FFB090
 	mov r0, r8
@@ -3039,10 +3039,10 @@ _01FFB068:
 	bl _ZN4Unit14addStatusFlagsEt
 	mov r0, r8
 	mov r1, r11
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 _01FFB090:
 	mov r0, r8
-	bl FUN_0206dcdc
+	bl _ZN4Unit13hasNoSaveDataEv
 	cmp r0, #0
 	bne _01FFB0F4
 	mov r0, r8
@@ -3052,12 +3052,12 @@ _01FFB090:
 	bl _ZN8CUnitMan12findUnitByNoEt
 	movs r10, r0
 	beq _01FFB0F4
-	bl FUN_0206dcdc
+	bl _ZN4Unit13hasNoSaveDataEv
 	cmp r0, #0
 	bne _01FFB0F4
 	mov r0, r10
 	mov r1, #8
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 	mov r0, r10
 	bl _ZN4Unit11getSaveDataEv
 	mov r10, r0
@@ -3065,7 +3065,7 @@ _01FFB090:
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	mov r0, r10
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 _01FFB0F4:
 	add r7, r7, #1
 _01FFB0F8:
@@ -3115,7 +3115,7 @@ _01FFB164:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _01FFB198
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _01FFB198
 	mov r0, r4
@@ -3349,7 +3349,7 @@ FUN_01ffb43c: ; 0x01FFB43C
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _01FFB4AC:
 	mov r0, r8
-	bl FUN_0206d9f8
+	bl _ZN4Unit14isActionLockedEv
 	cmp r0, #0
 	addne sp, sp, #8
 	movne r0, #0
@@ -3423,7 +3423,7 @@ FUN_01ffb56c: ; 0x01FFB56C
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, [sp, #0xc]
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	beq _01FFB5E0
 	mov r0, r10
@@ -3467,7 +3467,7 @@ _01FFB640:
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, [sp, #0xc]
-	bl FUN_0206d9f8
+	bl _ZN4Unit14isActionLockedEv
 	cmp r0, #0
 	addne sp, sp, #0x40
 	movne r0, #0
@@ -3685,7 +3685,7 @@ FUN_01ffb960: ; 0x01FFB960
 	mov r5, r0
 	beq _01FFB9A8
 	mov r0, r4
-	bl FUN_0206d9f8
+	bl _ZN4Unit14isActionLockedEv
 	cmp r0, #0
 	bne _01FFB9A8
 	mov r0, r4
@@ -3825,7 +3825,7 @@ FUN_01ffbaf4: ; 0x01FFBAF4
 	bl FUN_0204fb20
 	mov r4, r0
 	mov r0, r5
-	bl FUN_0206d9f8
+	bl _ZN4Unit14isActionLockedEv
 	cmp r0, #0
 	bne _01FFBB64
 	mov r0, r5
@@ -3869,7 +3869,7 @@ _01FFBB8C:
 	mov r0, r5
 	mov r1, #2
 	mov r2, #0x1e
-	bl FUN_0206dbb4
+	bl _ZN4Unit13setFieldStateEht
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _01FFBBBC:
 	mov r0, r6
@@ -3880,7 +3880,7 @@ _01FFBBBC:
 	mov r0, r5
 	mov r1, #8
 	mov r2, #0x1e
-	bl FUN_0206dbb4
+	bl _ZN4Unit13setFieldStateEht
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _01FFBBE4: .word gLogicThink
 	arm_func_end FUN_01ffbaf4
@@ -3929,7 +3929,7 @@ FUN_01ffbc60: ; 0x01FFBC60
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r4
-	bl FUN_0206d9f8
+	bl _ZN4Unit14isActionLockedEv
 	cmp r0, #0
 	movne r0, #0
 	ldmnefd sp!, {r3, r4, r5, pc}

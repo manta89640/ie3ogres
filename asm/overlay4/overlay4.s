@@ -3352,7 +3352,7 @@ FUN_ov4_020bf81c: ; 0x020BF81C
 	mov r0, r8
 	bl _ZN4Unit11getSaveDataEv
 	ldrh r1, [r5, #2]
-	bl FUN_0206de90
+	bl _Z17UnitSaveSetWearNoP12st_unit_savet
 	mov r4, #0
 _020BF844:
 	mov r0, r8
@@ -3360,7 +3360,7 @@ _020BF844:
 	add r1, r5, r4, lsl #1
 	ldrh r2, [r1, #6]
 	mov r1, r4
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	add r4, r4, #1
 	cmp r4, #4
 	blt _020BF844
@@ -3376,7 +3376,7 @@ _020BF878:
 	ldrh r3, [r1, #0xe]
 	mov r1, r7
 	mov r2, r6
-	bl FUN_0206e03c
+	bl _Z20UnitSaveSetPartnerNoP12st_unit_saveiit
 	add r6, r6, #1
 	cmp r6, #6
 	blt _020BF878
@@ -3390,14 +3390,14 @@ _020BF8B0:
 	add r1, r5, r4, lsl #1
 	ldrh r2, [r1, #0x26]
 	mov r1, r4
-	bl FUN_0206e354
+	bl _Z16UnitSaveSetSpCmdP12st_unit_saveit
 	add r4, r4, #1
 	cmp r4, #6
 	blt _020BF8B0
 	mov r0, r8
 	bl _ZN4Unit11getSaveDataEv
 	ldrh r1, [r5, #4]
-	bl FUN_0206e91c
+	bl _Z18UnitSaveSetLockFlgP12st_unit_savet
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_ov4_020bf81c
 
@@ -3484,7 +3484,7 @@ FUN_ov4_020bf9e4: ; 0x020BF9E4
 	bl FUN_ov4_020cc0c8
 	add r0, r4, #0x15c
 	add r0, r0, #0x1800
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	bl _ZN14CScreenManagerD2Ev
 	mov r0, r4
@@ -3502,7 +3502,7 @@ FUN_ov4_020bfa1c: ; 0x020BFA1C
 	bl FUN_ov4_020cc0c8
 	add r0, r4, #0x15c
 	add r0, r0, #0x1800
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	bl _ZN14CScreenManagerD2Ev
 	mov r0, r4
@@ -5859,7 +5859,7 @@ _020C19A0:
 	cmp r1, #0
 	beq _020C19F8
 	ldr r0, _020C1A20 ; =0x0209AEC0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r1, #1
 	b _020C19EC
 _020C19E0:
@@ -5975,7 +5975,7 @@ _020C1B48:
 	cmp r5, #4
 	blt _020C1B28
 	ldr r0, _020C1BD8 ; =0x0209AEC0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r5, #1
 	mov r6, #0
 	mov r3, r5
@@ -6021,7 +6021,7 @@ FUN_ov4_020c1bdc: ; 0x020C1BDC
 	mov r5, r0
 	ldr r0, _020C1C4C ; =0x0209AEC0
 	mov r4, r1
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldrb r1, [r5, #0x740]
 	cmp r1, #0
 	beq _020C1C0C
@@ -6704,7 +6704,7 @@ _020C2524:
 	b _020C2C28
 _020C2528:
 	mov r0, r11
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r7, r0
 	mov r0, r11
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -8388,7 +8388,7 @@ _020C3C50:
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _020C4120 ; =0x0209AEC0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldr r1, [r9, #0xac]
 	cmp r1, #1
 	ldmlefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -8570,7 +8570,7 @@ _020C3EF4:
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _020C4120 ; =0x0209AEC0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldr r1, [r9, #0xac]
 	cmp r1, #1
 	ldmlefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -12918,7 +12918,7 @@ FUN_ov4_020c7c90: ; 0x020C7C90
 	mov r0, r6
 	mov r4, #1
 	mov r5, #0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	str r0, [sp, #0x2c]
 	mov r0, r6
 	str r5, [sp, #0x28]
@@ -13421,7 +13421,7 @@ FUN_ov4_020c83f8: ; 0x020C83F8
 	mov r4, #0
 	mov r0, r5
 	mov r8, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	str r0, [sp, #0x24]
 	mov r0, r5
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -13604,7 +13604,7 @@ FUN_ov4_020c8698: ; 0x020C8698
 	mov r9, #2
 	mov r6, #1
 	mov r4, r5
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r0, r7
 	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r0, [r7, #0x5c]
@@ -15126,7 +15126,7 @@ _020C9C7C:
 	bl FUN_ov4_020c7c90
 	ldr r5, _020CA38C ; =0x0209AEC0
 	mov r0, r5
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldr r1, [r5, #0x5c]
 	cmp r1, #1
 	moveq r1, #1
@@ -15299,7 +15299,7 @@ _020C9E88:
 	b _020CA1A0
 _020C9F1C:
 	ldr r0, _020CA38C ; =0x0209AEC0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r8, r0
 	mov r9, #1
 	mov r10, #0
@@ -16062,7 +16062,7 @@ _020CAA0C:
 	cmp r0, #0
 	beq _020CAAD0
 	mov r0, r7
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r5, r0
 	mov r0, r7
 	bl FUN_020467a4
@@ -20597,7 +20597,7 @@ _020CE9EC:
 	str r1, [r4, #0x994]
 	bl _ZN4Unit11getSaveDataEv
 	add r1, sp, #0x1f4
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	ldrb r1, [sp, #0x23e]
 	ldr r0, [r4, #0xa18]
 	ldr r2, [r4, #0x70]
@@ -21353,7 +21353,7 @@ _020CF538:
 _020CF548:
 	mov r1, r5
 	add r0, r4, #0x800
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r11
 	bl FUN_02074a2c
@@ -21453,7 +21453,7 @@ _020CF6A0:
 	ldr r0, _020CFD58 ; =0x0209A11C
 	mov r2, #0
 	ldr r0, [r0]
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	bne _020CF7E0
 	mov r11, #0
@@ -21468,7 +21468,7 @@ _020CF6D4:
 	mov r1, r4
 	ldr r0, [r0]
 	mov r2, r11
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	cmpne r4, #0
 	beq _020CF7D4
@@ -22203,7 +22203,7 @@ _020D01BC:
 _020D01C8:
 	mov r1, r7
 	add r0, r4, #0x800
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	ldr r0, _020D09D8 ; =gLogicThink
 	bl FUN_02074a2c
@@ -22297,11 +22297,11 @@ _020D02F0:
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
 	mov r1, #1
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	mov r4, r0
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	str r4, [sp]
 	str r0, [sp, #4]
 	mov r0, #0
@@ -22442,7 +22442,7 @@ _020D050C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206df6c
+	bl _Z22UnitSaveSetStMaxAdjustP12st_unit_saves
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -22450,7 +22450,7 @@ _020D050C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206dfd4
+	bl _Z22UnitSaveSetTpMaxAdjustP12st_unit_saves
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -22458,7 +22458,7 @@ _020D050C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e50c
+	bl _Z22UnitSaveSetShootAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -22466,7 +22466,7 @@ _020D050C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e574
+	bl _Z24UnitSaveSetDribbleAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -22474,7 +22474,7 @@ _020D050C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e5dc
+	bl _Z24UnitSaveSetDefenseAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -22482,7 +22482,7 @@ _020D050C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e644
+	bl _Z21UnitSaveSetPassAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -22490,7 +22490,7 @@ _020D050C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e6ac
+	bl _Z22UnitSaveSetSpeedAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -22498,7 +22498,7 @@ _020D050C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e714
+	bl _Z21UnitSaveSetGutsAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -22506,7 +22506,7 @@ _020D050C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e77c
+	bl _Z21UnitSaveSetLuckAdjustP12st_unit_savea
 	add r4, r10, #0x374
 	b _020D06AC
 _020D0660:
@@ -22518,7 +22518,7 @@ _020D0660:
 	bl _ZN4Unit11getSaveDataEv
 	mov r2, r8
 	mov r1, r7
-	bl FUN_0206e354
+	bl _Z16UnitSaveSetSpCmdP12st_unit_saveit
 	add r0, r4, #0x400
 	bl _ZN4Unit11getSaveDataEv
 	add r0, r0, r7
@@ -22527,7 +22527,7 @@ _020D0660:
 	bl _ZN4Unit11getSaveDataEv
 	mov r2, r8
 	mov r1, r7
-	bl FUN_0206e3c8
+	bl _Z19UnitSaveSetSpCmdCntP12st_unit_saveih
 	add r7, r7, #1
 _020D06AC:
 	cmp r7, #6
@@ -22539,7 +22539,7 @@ _020D06AC:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e9ec
+	bl _Z24UnitSaveSetTrainingCountP12st_unit_saveh
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -22547,22 +22547,22 @@ _020D06AC:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206dcf0
+	bl _Z14UnitSaveSetExpP12st_unit_savem
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	ldrh r2, [r11, #0x30]
 	mov r1, #0
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, #1
 	mov r2, #0
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, #2
 	mov r2, #0
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	mov r0, #6
 	str r0, [sp]
 	mov r0, #0
@@ -22586,7 +22586,7 @@ _020D06AC:
 	add r1, r7, r4
 	mov r1, r1, lsl #0x10
 	mov r1, r1, asr #0x10
-	bl FUN_0206e0bc
+	bl _Z20UnitSaveSetStCurrentP12st_unit_saves
 	mov r0, r6
 	ldr r4, _020D09D8 ; =gLogicThink
 	bl _ZN4Unit11getSaveDataEv
@@ -22599,7 +22599,7 @@ _020D06AC:
 	add r1, r7, r8
 	mov r1, r1, lsl #0x10
 	mov r1, r1, asr #0x10
-	bl FUN_0206e124
+	bl _Z20UnitSaveSetTpCurrentP12st_unit_saves
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit12getRawUnitIdEv
@@ -22645,7 +22645,7 @@ _020D06AC:
 _020D086C:
 	mov r1, r7
 	add r0, r6, #0x400
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
 	bl FUN_02074a2c
@@ -23333,11 +23333,11 @@ _020D1240:
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
 	mov r1, r5
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	mov r6, r0
 	add r0, r10, #0x374
 	add r0, r0, #0x400
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	str r6, [sp]
 	str r0, [sp, #4]
 	mov r1, #0
@@ -23472,7 +23472,7 @@ _020D144C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
-	bl FUN_0206df6c
+	bl _Z22UnitSaveSetStMaxAdjustP12st_unit_saves
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -23480,7 +23480,7 @@ _020D144C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
-	bl FUN_0206dfd4
+	bl _Z22UnitSaveSetTpMaxAdjustP12st_unit_saves
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -23488,7 +23488,7 @@ _020D144C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
-	bl FUN_0206e50c
+	bl _Z22UnitSaveSetShootAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -23496,7 +23496,7 @@ _020D144C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
-	bl FUN_0206e574
+	bl _Z24UnitSaveSetDribbleAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -23504,7 +23504,7 @@ _020D144C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
-	bl FUN_0206e5dc
+	bl _Z24UnitSaveSetDefenseAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -23512,7 +23512,7 @@ _020D144C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
-	bl FUN_0206e644
+	bl _Z21UnitSaveSetPassAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -23520,7 +23520,7 @@ _020D144C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
-	bl FUN_0206e6ac
+	bl _Z22UnitSaveSetSpeedAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -23528,7 +23528,7 @@ _020D144C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
-	bl FUN_0206e714
+	bl _Z21UnitSaveSetGutsAdjustP12st_unit_savea
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -23536,7 +23536,7 @@ _020D144C:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
-	bl FUN_0206e77c
+	bl _Z21UnitSaveSetLuckAdjustP12st_unit_savea
 	add r5, r10, #0x374
 	b _020D15EC
 _020D15A0:
@@ -23548,7 +23548,7 @@ _020D15A0:
 	bl _ZN4Unit11getSaveDataEv
 	mov r2, r8
 	mov r1, r7
-	bl FUN_0206e354
+	bl _Z16UnitSaveSetSpCmdP12st_unit_saveit
 	add r0, r5, #0x400
 	bl _ZN4Unit11getSaveDataEv
 	add r0, r0, r7
@@ -23557,7 +23557,7 @@ _020D15A0:
 	bl _ZN4Unit11getSaveDataEv
 	mov r2, r8
 	mov r1, r7
-	bl FUN_0206e3c8
+	bl _Z19UnitSaveSetSpCmdCntP12st_unit_saveih
 	add r7, r7, #1
 _020D15EC:
 	cmp r7, #6
@@ -23569,7 +23569,7 @@ _020D15EC:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
-	bl FUN_0206e9ec
+	bl _Z24UnitSaveSetTrainingCountP12st_unit_saveh
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -23577,22 +23577,22 @@ _020D15EC:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
-	bl FUN_0206dcf0
+	bl _Z14UnitSaveSetExpP12st_unit_savem
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	ldrh r2, [r11, #0x30]
 	mov r1, #0
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, #1
 	mov r2, #0
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, #2
 	mov r2, #0
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	mov r0, #6
 	str r0, [sp]
 	mov r0, #0
@@ -23616,7 +23616,7 @@ _020D15EC:
 	add r1, r7, r5
 	mov r1, r1, lsl #0x10
 	mov r1, r1, asr #0x10
-	bl FUN_0206e0bc
+	bl _Z20UnitSaveSetStCurrentP12st_unit_saves
 	mov r0, r6
 	ldr r5, _020D1CE4 ; =gLogicThink
 	bl _ZN4Unit11getSaveDataEv
@@ -23629,7 +23629,7 @@ _020D15EC:
 	add r1, r7, r8
 	mov r1, r1, lsl #0x10
 	mov r1, r1, asr #0x10
-	bl FUN_0206e124
+	bl _Z20UnitSaveSetTpCurrentP12st_unit_saves
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit12getRawUnitIdEv
@@ -23675,7 +23675,7 @@ _020D15EC:
 _020D17AC:
 	mov r1, r7
 	add r0, r6, #0x400
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r5
 	bl FUN_02074a2c
@@ -24051,7 +24051,7 @@ FUN_ov4_020d1cf4: ; 0x020D1CF4
 	mov r1, r0
 	ldr r0, _020D1E2C ; =gLogicThink
 	add r2, sp, #8
-	bl FUN_0204c078
+	bl _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
 	mov r5, r4
 	b _020D1D44
 _020D1D34:
@@ -24201,43 +24201,43 @@ _020D1F0C:
 	mov r0, r1
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e50c
+	bl _Z22UnitSaveSetShootAdjustP12st_unit_savea
 	ldmfd sp!, {r4, pc}
 _020D1F20:
 	mov r0, r1
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e574
+	bl _Z24UnitSaveSetDribbleAdjustP12st_unit_savea
 	ldmfd sp!, {r4, pc}
 _020D1F34:
 	mov r0, r1
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e5dc
+	bl _Z24UnitSaveSetDefenseAdjustP12st_unit_savea
 	ldmfd sp!, {r4, pc}
 _020D1F48:
 	mov r0, r1
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e644
+	bl _Z21UnitSaveSetPassAdjustP12st_unit_savea
 	ldmfd sp!, {r4, pc}
 _020D1F5C:
 	mov r0, r1
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e6ac
+	bl _Z22UnitSaveSetSpeedAdjustP12st_unit_savea
 	ldmfd sp!, {r4, pc}
 _020D1F70:
 	mov r0, r1
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e714
+	bl _Z21UnitSaveSetGutsAdjustP12st_unit_savea
 	ldmfd sp!, {r4, pc}
 _020D1F84:
 	mov r0, r1
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206e77c
+	bl _Z21UnitSaveSetLuckAdjustP12st_unit_savea
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov4_020d1edc
 
@@ -27960,7 +27960,7 @@ _020D53CC:
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	add r0, sp, #0xc
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	add r1, sp, #0
 	mov r0, r5
 	bl FUN_ov4_020ce72c

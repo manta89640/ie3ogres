@@ -443,7 +443,7 @@ _021252F8:
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, pc}
 	ldr r0, _02125348 ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, pc}
@@ -1289,12 +1289,12 @@ FUN_ov105_02125e74: ; 0x02125E74
 _02125EE8:
 	mov r0, r4
 	mov r1, r10
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	cmp r0, #1
 	blo _02125F70
 	mov r0, r4
 	mov r1, r10
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	cmp r0, #0x10
 	bhi _02125F70
 	ldr r9, [r5, #0xfc]
@@ -1302,7 +1302,7 @@ _02125EE8:
 	beq _02125F70
 	mov r0, r4
 	mov r1, r10
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	ldr r1, [r9, #0xc]
 	sub r2, r0, #1
 	add r3, r9, r1
@@ -1473,7 +1473,7 @@ _02126138:
 	str r10, [sp, #0x1c]
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 	mov r0, r4
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	add r6, r7, #0x3e4
 	mov r3, r0
 	str r6, [sp]
@@ -1518,7 +1518,7 @@ _02126138:
 	mov r3, r2
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 	mov r0, r4
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r3, r0
 	mov r0, r5
 	mov r1, #0x19
@@ -1712,7 +1712,7 @@ FUN_ov105_0212633c: ; 0x0212633C
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	ldr r0, [r10, #0x2c]
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	ldr r2, [r10, #0x2c]
 	ldr r1, [r10, #0x28]
 	mov r0, r9
@@ -2063,7 +2063,7 @@ _021269EC:
 	add r1, r9, r7, lsl #2
 	ldr r0, _02126BE8 ; =gLogicThink
 	ldr r1, [r1, #0x30]
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	ldr r2, [r9, #0x1a4]
 	cmp r0, #0
 	cmpne r2, #0

@@ -235,7 +235,7 @@
 .public gBall
 .public gFieldEnvData
 .public FUN_020355f8
-.public FUN_ov16_020efd54
+.public _Z16DirectionToAngleh
 .public FUN_02035758
 .public FUN_02035988
 .public _Z14GetUserTeamIdxv
@@ -279,9 +279,9 @@
 .public _Z7GetUniti
 .public _ZN4Unit10getTeamIdxEv
 .public _ZN4Unit9getUnitIdEv
-.public FUN_0206cc44
-.public FUN_0206cc84
-.public FUN_0204a2c4
+.public _ZN4Unit12setCurrentTpEs
+.public _ZN4Unit12getCurrentTpEv
+.public _ZN11CLogicThink14getCommandInfoEt
 .public FUN_0204b0c4
 .public FUN_0204b114
 .public _ZN7Archive14PackHeaderReadEPKcmPlPm
@@ -294,11 +294,11 @@
 .public FUN_0204c420
 .public FUN_0204c3e0
 .public FUN_0205107c
-.public FUN_0206c7dc
+.public _ZN8CUnitMan7hasUnitEti
 .public FUN_0204fd68
 .public gActiveUnitMan
 .public _ZN11CLogicThink11recruitUnitEitihib
-.public FUN_0206cdf8
+.public _ZN4Unit8getSpCmdEi
 .public FUN_02074a2c
 .public FUN_02055938
 .public FUN_02055274
@@ -355,8 +355,8 @@
 .public gDungeonManager
 .public FUN_ov132_02146ef8
 .public FUN_ov132_02147000
-.public FUN_0206d3fc
-.public FUN_0206d3c8
+.public _ZN4Unit15removeLockFlagsEt
+.public _ZN4Unit12addLockFlagsEt
 .public FUN_020503c0
 .public FUN_02050324
 .public FUN_02050470
@@ -389,7 +389,7 @@
 .public g3DGameChar
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit8getMaxTpEv
-.public FUN_0206ccdc
+.public _ZN4Unit12getCurrentStEv
 .public _ZN4Unit8getMaxStEv
 .public FUN_020725ac
 .public FUN_020724e8
@@ -398,9 +398,9 @@
 .public FUN_0206f834
 .public FUN_02071d74
 .public _ZN4Unit11getSaveDataEv
-.public FUN_0206de90
-.public FUN_0206d9cc
-.public FUN_ov16_020eeb24
+.public _Z17UnitSaveSetWearNoP12st_unit_savet
+.public _ZN4Unit12setUniformNoEhi
+.public _ZN11CLogicThink17equipUnitItemByNoEttii
 .public _ZN8CUnitMan15removeCompanionEs
 .public _ZN11CLogicThink12FUN_0204eba0Ev
 .public FUN_ov131_0213c738
@@ -11825,7 +11825,7 @@ _02107DF8:
 	ldr r0, [sp, #8]
 	add r0, r0, #1
 	and r0, r0, #7
-	bl FUN_ov16_020efd54
+	bl _Z16DirectionToAngleh
 	str r4, [sp]
 	mov r3, r0
 	mov r1, #0x1680000
@@ -13393,7 +13393,7 @@ _02109398:
 	bne _021093B8
 	mov r0, r8
 	mov r1, r5
-	bl FUN_0206cc44
+	bl _ZN4Unit12setCurrentTpEs
 	b _021093C4
 _021093B8:
 	add r9, r9, #1
@@ -13470,7 +13470,7 @@ _0210949C:
 	cmp r4, r0
 	bne _021094BC
 	mov r0, r8
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r5, r0
 	b _021094C8
 _021094BC:
@@ -13556,7 +13556,7 @@ _021095BC:
 	bne _0210960C
 	ldr r0, _0210962C ; =gLogicThink
 	ldr r1, [sp]
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r0, #0
 	beq _02109618
 	cmp r10, #0
@@ -14019,7 +14019,7 @@ FUN_ov16_02109bc4: ; 0x02109BC4
 	mov r1, r1, lsl #0x10
 	mov r1, r1, lsr #0x10
 	mov r2, r5
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	beq _02109C78
 	ldr r1, [sp]
@@ -14096,7 +14096,7 @@ FUN_ov16_02109c98: ; 0x02109C98
 _02109D50:
 	mov r0, r7
 	mov r1, r4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r6
 	bl FUN_02074a2c
@@ -14159,7 +14159,7 @@ FUN_ov16_02109d90: ; 0x02109D90
 _02109E34:
 	mov r0, r8
 	mov r1, r9
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
 	bl FUN_02074a2c
@@ -15840,11 +15840,11 @@ FUN_ov16_0210b514: ; 0x0210B514
 	b _0210B5B0
 _0210B59C:
 	mov r1, #2
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	b _0210B5B0
 _0210B5A8:
 	mov r1, #2
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 _0210B5B0:
 	cmp r4, #0
 	movne r0, #1
@@ -17182,7 +17182,7 @@ _0210C7A4:
 	ldr r0, [r0]
 	mov r1, r1, lsr #0x10
 	mov r2, #1
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	orrne r4, r4, #0x8000
 _0210C7CC:
@@ -17577,13 +17577,13 @@ _0210CCC0:
 	cmp r0, #1
 	bne _0210CD14
 	mov r0, r8
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r7, r0
 	mov r0, r8
 	bl _ZN4Unit8getMaxTpEv
 	mov r6, r0
 	mov r0, r8
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	mov r5, r0
 	mov r0, r8
 	bl _ZN4Unit8getMaxStEv
@@ -17860,7 +17860,7 @@ _0210D0B4:
 	beq _0210D0EC
 	ldr r0, [r4]
 	mov r2, r5
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	beq _0210D0EC
 	add r8, r8, #1
@@ -17891,19 +17891,19 @@ _0210D0EC:
 	beq _0210D164
 	bl _ZN4Unit11getSaveDataEv
 	ldr r1, [sp, #0xc]
-	bl FUN_0206de90
+	bl _Z17UnitSaveSetWearNoP12st_unit_savet
 	ldr r1, [sp, #0x10]
 	mov r0, r6
 	mov r2, r5
 	and r1, r1, #0xff
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _0210D164:
 	ldr r0, _0210D1A0 ; =gLogicThink
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #8]
 	mov r3, #0
 	str r3, [sp]
-	bl FUN_ov16_020eeb24
+	bl _ZN11CLogicThink17equipUnitItemByNoEttii
 _0210D17C:
 	ldrsb r0, [r10, #0xb]
 	strb r4, [r10, #0xa]

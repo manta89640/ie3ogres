@@ -28,7 +28,7 @@ _02119F24:
 	mov r0, r6
 	mov r1, r4
 	mov r2, r4
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _02119F5C:
 	add r0, r8, #1
 	mov r0, r0, lsl #0x10
@@ -44,11 +44,11 @@ _02119F78:
 	movs r6, r0
 	beq _02119FA0
 	mov r1, r4
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	mov r1, r0
 	mov r0, r6
 	mov r2, r4
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _02119FA0:
 	add r0, r8, #1
 	mov r0, r0, lsl #0x10
@@ -1551,7 +1551,7 @@ _0211B358:
 	strh r0, [r1, #0x16]
 	str r4, [r9, #0x618]
 	mov r0, r7
-	bl FUN_0206d714
+	bl _ZN4Unit15isStatusFlag400Ev
 	strb r0, [r9, #0x621]
 	mov r0, #1
 	cmp r5, #0
@@ -1628,7 +1628,7 @@ _0211B48C:
 	add r1, r7, #0xb00
 	strh r0, [r1, #0x96]
 	mov r0, r4
-	bl FUN_0206d714
+	bl _ZN4Unit15isStatusFlag400Ev
 	add r1, r10, #0x3a4
 	add r1, r1, #0x800
 	strb r0, [r7, #0xba1]

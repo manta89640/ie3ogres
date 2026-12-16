@@ -9,7 +9,7 @@ FUN_ov84_02119f00: ; 0x02119F00
 	sub sp, sp, #0x18
 	ldr r4, _02119FB8 ; =0x0209AEC0
 	mov r0, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r6, r0
 	mov r0, r4
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -67,7 +67,7 @@ FUN_ov84_02119fc0: ; 0x02119FC0
 	ldr r4, _0211A090 ; =0x0209AEC0
 	mov r6, r0
 	mov r0, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r5, r0
 	mov r0, r4
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -1292,11 +1292,11 @@ FUN_ov84_0211af68: ; 0x0211AF68
 	movs r8, r0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-	bl FUN_0206d4fc
+	bl _ZN4Unit14getWirelessAidEv
 	bl FUN_ov16_020f08a4
 	mov r7, r0
 	mov r0, r8
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	sub r0, r10, #8
 	add r9, r7, #5

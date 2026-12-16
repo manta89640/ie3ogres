@@ -215,7 +215,7 @@ _0211A148:
 	strb r4, [r0, #0x198]
 	mov r0, r7
 	strb r6, [r5, #0xe09]
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r0, r7
 	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r1, sp, #4
@@ -2379,7 +2379,7 @@ FUN_ov41_0211bf60: ; 0x0211BF60
 	bl _ZN13CWirelessUtil11getLocalAidEv
 	str r0, [sp]
 	mov r0, r5
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r8, r0
 	bl _Z14GetUserTeamIdxv
 	ldrb r0, [r4, #0x80]
@@ -2695,7 +2695,7 @@ FUN_ov41_0211c3b0: ; 0x0211C3B0
 	ldr r5, _0211C470 ; =0x0209AEC0
 	mov r6, r0
 	mov r0, r5
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -3295,7 +3295,7 @@ _0211CBDC:
 	bl _ZN4Unit12getRawUnitIdEv
 	mov r5, r0
 	mov r0, r6
-	bl FUN_0206d8c8
+	bl _ZN4Unit20getClientPositionIdxEv
 	mov r1, #1
 	mov r3, r0
 	str r1, [sp]
@@ -3569,7 +3569,7 @@ _0211CF18:
 	ldrb r2, [r10, #0xe08]
 	mla r1, r2, r4, r10
 	str r7, [r1, #0x7ac]
-	bl FUN_0206cd88
+	bl _ZN4Unit10getElementEv
 	ldrb r2, [r10, #0xe08]
 	mla r1, r2, r4, r10
 	str r0, [r1, #0x7e4]
@@ -3631,7 +3631,7 @@ _0211CF18:
 	ldrb r2, [r10, #0xe08]
 	mla r1, r2, r4, r10
 	str r7, [r1, #0x46c]
-	bl FUN_0206cd88
+	bl _ZN4Unit10getElementEv
 	ldrb r2, [r10, #0xe08]
 	mla r1, r2, r4, r10
 	str r0, [r1, #0x4a4]
@@ -8760,7 +8760,7 @@ _0212186C:
 	ldr r0, [r4]
 	mov r1, r9
 	mov r2, r10
-	bl FUN_0206c664
+	bl _ZN8CUnitMan9swapUnitsEss
 	b _021218C0
 _021218B4:
 	add r10, r10, #1
@@ -8795,11 +8795,11 @@ _021218F0:
 	beq _02121928
 	mov r0, r4
 	mov r1, r6
-	bl FUN_0206d4d4
+	bl _ZN4Unit14setWirelessAidEi
 	mov r0, r4
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r6
-	bl FUN_0206e294
+	bl _Z30UnitSaveSetPartnersWirelessAidP12st_unit_savei
 _02121928:
 	add r5, r5, #1
 	cmp r5, #0x64
@@ -8816,7 +8816,7 @@ _02121944:
 	ldr r0, [r4]
 	mov r1, r5
 	add r2, r5, #0x10
-	bl FUN_0206c6ac
+	bl _ZN8CUnitMan8moveUnitEss
 	add r5, r5, #1
 	cmp r5, #0x10
 	blt _02121944

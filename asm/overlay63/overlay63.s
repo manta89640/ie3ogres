@@ -596,10 +596,10 @@ _0211A6BC:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	add r1, r9, #0x2000
 	ldrb r1, [r1, #0xa2]
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	ldr r0, _0211A9F8 ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r5, r0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldrb r0, [r5, #0xb]
@@ -3499,10 +3499,10 @@ _0211D0DC:
 	str r0, [sp, #0xc]
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	ldrb r1, [r7, #4]
 	cmp r1, #3
 	bne _0211D198
@@ -3516,7 +3516,7 @@ _0211D198:
 	mov r4, #0
 	mov r0, r9
 	mov r1, r4
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	cmp r0, #0
 	bne _0211D228
 	add r6, r5, #0x2000
@@ -3598,7 +3598,7 @@ _0211D2B8:
 	ldr r1, [sp, #0xc]
 	mov r3, r2
 	strh r2, [r7]
-	bl FUN_0206d150
+	bl _ZN4Unit16setSpCmdPartnersEitt
 _0211D2D4:
 	add r11, r11, #1
 	cmp r11, #2
@@ -3709,7 +3709,7 @@ _0211D41C:
 	bl _Z18FindActiveUnitByNoti
 	add r1, r10, #0x2000
 	ldrb r1, [r1, #0xa2]
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	ldr r1, _0211D734 ; =0x0209A454
 	mov r0, r0, lsl #0x10
 	ldrb r6, [r1, #0x28]
@@ -3782,7 +3782,7 @@ _0211D538:
 	ldr r0, _0211D738 ; =gLogicThink
 	ldr r1, [sp, #8]
 	strh r2, [r8]
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r6, r0
 	mov r0, r9, lsl #1
 	ldrh r0, [r7, r0]
@@ -4662,7 +4662,7 @@ _0211E210:
 	beq _0211E250
 	add r1, r9, #0x2000
 	ldrb r1, [r1, #0xa2]
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r6, r0
 _0211E250:
 	ldr r0, [r8, #0xd0]
@@ -5218,7 +5218,7 @@ _0211EA84:
 	ldmlefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _0211F2A8 ; =gLogicThink
 	mov r1, r5
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	ldr r1, _0211F2AC ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
@@ -6302,7 +6302,7 @@ FUN_ov63_0211fa30: ; 0x0211FA30
 _0211FA54:
 	mov r0, r4
 	mov r1, r5
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r6, r0
 	moveq r0, #1
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -6410,7 +6410,7 @@ FUN_ov63_0211fb94: ; 0x0211FB94
 	moveq r0, r7
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r1, r8
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, r7
@@ -6491,7 +6491,7 @@ FUN_ov63_0211fc6c: ; 0x0211FC6C
 	beq _0211FDF4
 	mov r0, r9
 	mov r1, r4
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	cmp r0, #0
 	bne _0211FD6C
 	add r6, r5, #0x2000
@@ -7021,7 +7021,7 @@ _021203EC:
 	ldr r1, [r2, #0x8c]
 	ldr r0, _0212074C ; =gLogicThink
 	strh r5, [r2, #0x7e]
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r0, #0
 	bne _0212042C
 	add r0, sp, #4
@@ -7374,7 +7374,7 @@ _02120930:
 	cmp r0, #0
 	beq _02120B5C
 	ldr r1, [r7]
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r0, #0
 	bne _02120B5C
 	add r1, r10, #0x2000
@@ -8270,7 +8270,7 @@ _02121588:
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r1, r6
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r4, r0
 	cmp r4, #0
 	cmple r6, #4
@@ -8297,7 +8297,7 @@ _021215EC:
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	add r1, r6, #4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r4, r0
 	b _02121628
 _02121620:
@@ -8331,7 +8331,7 @@ _0212165C:
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r1, r6
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r0, #0
 	cmple r6, #4
 	sublt r0, r4, #1
@@ -8438,7 +8438,7 @@ _021217C4:
 	beq _021217F0
 	mov r0, r7
 	mov r1, r6
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r5
 	bl FUN_ov63_0212169c
@@ -8514,7 +8514,7 @@ FUN_ov63_021218b8: ; 0x021218B8
 _021218D8:
 	mov r0, r4
 	mov r1, r5
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	cmp r1, #0
 	ble _021218F8
@@ -8878,7 +8878,7 @@ _02121DF4:
 	cmp r0, #0
 	beq _02121E28
 	ldr r1, [r7]
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r0, #0
 	bne _02121E28
 	ldr r0, _02121EE0 ; =gLogicThink
@@ -9532,7 +9532,7 @@ _02122728:
 	mov r1, r0, lsl #0x10
 	ldr r0, _02123444 ; =gLogicThink
 	mov r1, r1, lsr #0x10
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r0, #0
 	ldrneb r1, [r0, #0xa]
 	cmpne r1, #0
@@ -9758,7 +9758,7 @@ _02122A90:
 	add r2, r9, #0x2000
 	mov r1, r6
 	str r6, [r2, #0x8c]
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r10, r0
 	ldrh r1, [r9, #0x1c]
 	mov r0, r9
@@ -9782,7 +9782,7 @@ _02122AE8:
 	cmp r6, #0x51
 	bhi _02122B34
 	mov r0, r8
-	bl FUN_0206cd88
+	bl _ZN4Unit10getElementEv
 	add r0, r0, #0x4d
 	cmp r0, r6
 	bne _02122B78
@@ -9820,7 +9820,7 @@ _02122B78:
 	mov r0, r8
 	cmp r1, #0
 	beq _02122BC8
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _02123440 ; =gAudioPlayer
@@ -9837,7 +9837,7 @@ _02122B78:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02122BC8:
 	mov r1, r4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r0, #0
 	bne _02122C04
 	ldr r0, _02123440 ; =gAudioPlayer
@@ -9855,7 +9855,7 @@ _02122C04:
 	mov r6, #5
 	mov r0, r8
 	mov r1, r6
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r0, #0
 	mov r1, #1
 	bne _02122C48

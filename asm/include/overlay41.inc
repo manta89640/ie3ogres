@@ -12,7 +12,7 @@
 .public _ZN11CLogicThink12getMatchSeedEv
 .public FUN_02044690
 .public _ZN13CWirelessUtil11getLocalAidEv
-.public FUN_02046744
+.public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public _Z18GetTeamPlayerCounti
 .public _Z19GetTeamByWirelessIdi
 .public _ZN14CBgMenuManager4initE12EngineSelect
@@ -116,7 +116,7 @@
 .public _Z7GetUniti
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204ca5c
-.public FUN_0206d8c8
+.public _ZN4Unit20getClientPositionIdxEv
 .public FUN_0204c92c
 .public _ZN8Graphics13FadeMainBlackEl
 .public FUN_0204da5c
@@ -134,7 +134,7 @@
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0204b754
 .public _Z19GetUnitPositionTypeP4Unit
-.public FUN_0206cd88
+.public _ZN4Unit10getElementEv
 .public _ZN8C2DGChar5resetEv
 .public FUN_020568c4
 .public FUN_02057be4
@@ -216,11 +216,11 @@
 .public _ZN4Unit14addStatusFlagsEt
 .public _ZN8CUnitMan15removeCompanionEs
 .public gActiveUnitMan
-.public FUN_0206c664
-.public FUN_0206d4d4
+.public _ZN8CUnitMan9swapUnitsEss
+.public _ZN4Unit14setWirelessAidEi
 .public _ZN4Unit11getSaveDataEv
-.public FUN_0206e294
-.public FUN_0206c6ac
+.public _Z30UnitSaveSetPartnersWirelessAidP12st_unit_savei
+.public _ZN8CUnitMan8moveUnitEss
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

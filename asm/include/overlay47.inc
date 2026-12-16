@@ -47,7 +47,7 @@
 .public FUN_ov16_0210e674
 .public FUN_ov16_0210e6fc
 .public FUN_ov16_0210e720
-.public FUN_0206c7dc
+.public _ZN8CUnitMan7hasUnitEti
 .public FUN_ov16_020f52f4
 .public gUnitMan
 .public strcpy

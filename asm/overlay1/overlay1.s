@@ -93,7 +93,7 @@ FUN_ov1_020bcc28: ; 0x020BCC28
 	ldr r4, _020BCEC8 ; =0x0209AEC0
 	mov r5, r6
 	mov r0, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r8, r0
 	mov r0, r4
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -390,11 +390,11 @@ _020BD068:
 _020BD098:
 	mov r0, r6
 	mov r1, r8
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	cmp r0, #0
 	beq _020BD0B4
 	mov r1, r5
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 _020BD0B4:
 	add r0, r8, #1
 	mov r0, r0, lsl #0x10
@@ -404,7 +404,7 @@ _020BD0C0:
 	blo _020BD098
 	add r0, r10, #0x1200
 	mov r1, #0x20
-	bl FUN_0206c158
+	bl _ZN8CUnitMan4initEt
 	mov r0, r7
 	bl _ZN11CLogicThink12FUN_020731a4Ev
 	cmp r0, #0
@@ -428,7 +428,7 @@ _020BD100:
 	beq _020BD130
 	mov r1, r6
 	add r0, r10, #0x1200
-	bl FUN_0206c56c
+	bl _ZN8CUnitMan8copyUnitEsP4Unit
 _020BD130:
 	add r0, r6, #1
 	mov r0, r0, lsl #0x10
@@ -469,42 +469,42 @@ _020BD180:
 _020BD1B0:
 	mov r0, r7
 	mov r1, r9
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	movs r8, r0
 	beq _020BD23C
 	mov r1, r6
-	bl FUN_0206d434
+	bl _ZN4Unit12hasLockFlagsEt
 	cmp r0, #0
 	beq _020BD1E8
 	mov r0, r8
 	mov r1, r11
-	bl FUN_0206d434
+	bl _ZN4Unit12hasLockFlagsEt
 	cmp r0, #0
 	bne _020BD248
 _020BD1E8:
 	mov r0, r8
 	mov r1, r5
-	bl FUN_0206d434
+	bl _ZN4Unit12hasLockFlagsEt
 	cmp r0, #0
 	mov r0, r8
 	beq _020BD214
 	mov r1, r5
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	mov r0, r8
 	mov r1, #0x2000
 	b _020BD238
 _020BD214:
 	mov r1, r4
-	bl FUN_0206d434
+	bl _ZN4Unit12hasLockFlagsEt
 	cmp r0, #0
 	beq _020BD23C
 	mov r0, r8
 	mov r1, r4
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	mov r0, r8
 	mov r1, r5
 _020BD238:
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 _020BD23C:
 	add r9, r9, #1
 _020BD240:
@@ -540,7 +540,7 @@ _020BD288:
 	beq _020BD2B8
 	mov r1, r6
 	add r0, r10, #0x1200
-	bl FUN_0206c56c
+	bl _ZN8CUnitMan8copyUnitEsP4Unit
 _020BD2B8:
 	add r0, r6, #1
 	mov r0, r0, lsl #0x10
@@ -560,22 +560,22 @@ _020BD2CC:
 	str r1, [r0, #0x4d8]
 	ldr r0, [r4]
 	ldr r1, _020BD52C ; =0x020E9494
-	bl FUN_0206c940
+	bl _ZN8CUnitMan20attachFieldPresencesEP18SUnitFieldPresence
 	ldr r0, [r4]
 	ldr r1, _020BD530 ; =0x020E9894
-	bl FUN_0206c88c
+	bl _ZN8CUnitMan17attachThinkStatesEP15SUnitThinkState
 	mov r7, r5
 	b _020BD328
 _020BD310:
 	ldr r0, [r4]
 	mov r1, r7
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	add r0, r7, #1
 	mov r0, r0, lsl #0x10
 	mov r7, r0, lsr #0x10
 _020BD328:
 	ldr r0, [r4]
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	cmp r7, r0
 	blo _020BD310
 	ldr r7, _020BD534 ; =g3DGameMap
@@ -848,11 +848,11 @@ _020BD69C:
 	blx r2
 	ldr r6, _020BD7D4 ; =0x0209A11C
 	ldr r0, [r6]
-	bl FUN_0206c9a0
+	bl _ZN8CUnitMan20detachFieldPresencesEv
 	ldr r0, [r6]
-	bl FUN_0206c8dc
+	bl _ZN8CUnitMan17detachThinkStatesEv
 	add r0, r5, #0x1200
-	bl FUN_0206c270
+	bl _ZN8CUnitMan8finalizeEv
 	ldr r0, _020BD7D8 ; =gUnitMan
 	bl FUN_ov16_020efa04
 	ldr r6, _020BD7A0 ; =0x020E9480
@@ -1867,7 +1867,7 @@ FUN_ov1_020be514: ; 0x020BE514
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1200
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	bl _ZN14CScreenManagerD2Ev
 	mov r0, r4
@@ -1881,7 +1881,7 @@ FUN_ov1_020be53c: ; 0x020BE53C
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1200
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	bl _ZN14CScreenManagerD2Ev
 	mov r0, r4
@@ -3164,7 +3164,7 @@ FUN_ov1_020bf690: ; 0x020BF690
 	cmp r0, #0
 	bne _020BF714
 	ldr r0, _020BF8B8 ; =0x0209AEC0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	str r0, [sp]
 	bl FUN_ov16_020f0944 ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
@@ -4498,7 +4498,7 @@ _020C090C:
 	ldrsh r1, [r5, #0xa]
 	add r3, sp, #0xc
 	mov r2, #1
-	bl FUN_0206d1e4
+	bl _ZN4Unit16addSpCmdUseCountEthPh
 	b _020C0A68
 _020C0950:
 	b _020C0A4C
@@ -7121,7 +7121,7 @@ _020C2D28:
 	cmp r0, #0
 	beq _020C3144
 	ldr r0, _020C318C ; =0x0209AEC0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldr r1, [r4, #0xc]
 	mov r9, r0
 	cmp r1, #0xd
@@ -8182,7 +8182,7 @@ FUN_ov1_020c3bd4: ; 0x020C3BD4
 	strb r7, [r2, #1]
 	strb r7, [r2, #2]
 	movne r6, #3
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r4, r0
 	mov r5, #0
 	b _020C3C74
@@ -8715,7 +8715,7 @@ _020C42F8:
 	cmpne r0, #8
 	beq _020C4340
 	ldr r0, [sp]
-	bl FUN_0206da78
+	bl _ZN4Unit14getThinkActionEv
 	cmp r0, #0x2d
 	beq _020C4340
 	ldr r0, [r10, #8]
@@ -9354,7 +9354,7 @@ _020C4C1C:
 	ldrh r1, [r5, #0x18]
 	mov r0, r6
 	strh r1, [r8, #6]
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	mov r1, r0, lsl #0x10
 	mov r0, r8
 	mov r1, r1, lsr #0x10
@@ -9363,7 +9363,7 @@ _020C4C1C:
 	mov r0, r8
 	bl FUN_ov1_020cbb5c
 	mov r0, r6
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r0, r0, lsl #0x10
 	mov r1, r0, lsr #0x10
 	mov r0, r8
@@ -10046,13 +10046,13 @@ _020C55F8:
 	movs r5, r0
 	beq _020C56C8
 	mov r0, r6
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	mov r0, r0, lsl #0x10
 	mov r1, r0, lsr #0x10
 	mov r0, r8
 	bl FUN_ov1_020cbcfc
 	mov r0, r6
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r0, r0, lsl #0x10
 	mov r1, r0, lsr #0x10
 	mov r0, r8
@@ -10685,7 +10685,7 @@ _020C5EF8:
 	cmp r9, r0
 	beq _020C5F20
 	mov r0, r7
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 _020C5F20:
 	ldr r0, [r7]
 	str r0, [r5]
@@ -10742,7 +10742,7 @@ _020C5FC4:
 	cmp r9, r0
 	beq _020C5FEC
 	mov r0, r5
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 _020C5FEC:
 	mov r0, #0x1000
 	str r0, [r5, #0x14]
@@ -10755,10 +10755,10 @@ _020C5FF4:
 	strneb r0, [r5, #0x84]
 	bne _020C6018
 	mov r0, r8
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 _020C6018:
 	mov r0, r8
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	beq _020C6040
 	ldrb r1, [r5, #0x84]
@@ -10766,7 +10766,7 @@ _020C6018:
 	cmp r1, r0
 	blo _020C6040
 	mov r0, r8
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 _020C6040:
 	mov r0, r6
 	bl FUN_ov1_020caf30
@@ -10876,7 +10876,7 @@ FUN_ov1_020c6124: ; 0x020C6124
 	cmp r10, r0
 	beq _020C61D4
 	add r0, sp, #8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 _020C61D4:
 	ldr r0, [sp, #8]
 	tst r6, #0x1000
@@ -10964,10 +10964,10 @@ FUN_ov1_020c62dc: ; 0x020C62DC
 	strneb r0, [r7, #0x84]
 	bne _020C6314
 	mov r0, r6
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 _020C6314:
 	mov r0, r6
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	beq _020C633C
 	ldrb r1, [r7, #0x85]
@@ -10975,7 +10975,7 @@ _020C6314:
 	cmp r0, r1
 	blo _020C633C
 	mov r0, r6
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 _020C633C:
 	mov r0, r4
 	bl FUN_ov1_020cb090
@@ -11203,7 +11203,7 @@ _020C6658:
 	cmp r5, r0
 	beq _020C6688
 	mov r0, r7
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 _020C6688:
 	mov r0, r9
 	bl FUN_ov1_020cadcc
@@ -11318,7 +11318,7 @@ _020C6808:
 	cmp r5, r0
 	beq _020C6830
 	ldr r0, _020C6B64 ; =0x0209A2D8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 _020C6830:
 	mov r0, r9
 	bl FUN_ov1_020cae68
@@ -11592,13 +11592,13 @@ _020C6C0C:
 	mov r1, r0, lsl #0x10
 	mov r0, r6
 	mov r1, r1, asr #0x10
-	bl FUN_0206cc9c
+	bl _ZN4Unit12setCurrentStEs
 	mov r0, r8
 	bl FUN_ov1_020cbbcc
 	mov r0, r0, lsl #0x10
 	mov r1, r0, asr #0x10
 	mov r0, r6
-	bl FUN_0206cc44
+	bl _ZN4Unit12setCurrentTpEs
 	str r4, [sp]
 	ldr r2, [r6, #0x84]
 	mov r0, r9
@@ -11648,15 +11648,15 @@ _020C6CA8:
 	cmp r8, r0
 	beq _020C6D24
 	mov r0, r4
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C6DDC ; =0x0209A2CC
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C6DE0 ; =0x0209A2D8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C6DE4 ; =0x0209A2E0
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C6DE8 ; =0x0209A2E8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldrh r0, [r4, #0x52]
 	add r0, r0, #0x8000
 	strh r0, [r4, #0x52]
@@ -11769,13 +11769,13 @@ _020C6E90:
 	mov r1, r0, lsl #0x10
 	mov r0, r6
 	mov r1, r1, asr #0x10
-	bl FUN_0206cc9c
+	bl _ZN4Unit12setCurrentStEs
 	mov r0, r9
 	bl FUN_ov1_020cbbcc
 	mov r0, r0, lsl #0x10
 	mov r1, r0, asr #0x10
 	mov r0, r6
-	bl FUN_0206cc44
+	bl _ZN4Unit12setCurrentTpEs
 	ldrsh r1, [r6, #0x94]
 	ldr r0, [r4]
 	mov r2, #1
@@ -11832,15 +11832,15 @@ _020C6F48:
 	cmp r9, r0
 	beq _020C6FC4
 	mov r0, r4
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C70BC ; =0x0209A2CC
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C70C0 ; =0x0209A2D8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C70C4 ; =0x0209A2E0
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C70C8 ; =0x0209A2E8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldrh r0, [r4, #0x52]
 	add r0, r0, #0x8000
 	strh r0, [r4, #0x52]
@@ -11955,15 +11955,15 @@ _020C7104:
 	cmp r9, r0
 	beq _020C7180
 	mov r0, r5
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C73A0 ; =0x0209A2CC
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C73A4 ; =0x0209A2D8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C73A8 ; =0x0209A2E0
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C73AC ; =0x0209A2E8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldrh r0, [r5, #0x52]
 	add r0, r0, #0x8000
 	strh r0, [r5, #0x52]
@@ -12159,15 +12159,15 @@ _020C73EC:
 	cmp r8, r0
 	beq _020C7468
 	mov r0, r4
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C7554 ; =0x0209A2CC
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C7558 ; =0x0209A2D8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C755C ; =0x0209A2E0
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C7560 ; =0x0209A2E8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldrh r0, [r4, #0x52]
 	add r0, r0, #0x8000
 	strh r0, [r4, #0x52]
@@ -12277,15 +12277,15 @@ _020C75A0:
 	cmp r8, r0
 	beq _020C761C
 	mov r0, r4
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C7760 ; =0x0209A2CC
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C7764 ; =0x0209A2D8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C7768 ; =0x0209A2E0
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C776C ; =0x0209A2E8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldrh r0, [r4, #0x52]
 	add r0, r0, #0x8000
 	strh r0, [r4, #0x52]
@@ -12428,15 +12428,15 @@ _020C77D8:
 	cmp r6, r0
 	beq _020C784C
 	mov r0, r4
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C78DC ; =0x0209A2CC
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C78E0 ; =0x0209A2D8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C78E4 ; =0x0209A2E0
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C78E8 ; =0x0209A2E8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldrh r0, [r4, #0x52]
 	add r0, r0, #0x8000
 	strh r0, [r4, #0x52]
@@ -12561,13 +12561,13 @@ _020C79DC:
 	mov r0, r0, lsl #0x10
 	mov r1, r0, asr #0x10
 	mov r0, r6
-	bl FUN_0206cc9c
+	bl _ZN4Unit12setCurrentStEs
 	mov r0, r9
 	bl FUN_ov1_020cbd34
 	mov r0, r0, lsl #0x10
 	mov r1, r0, asr #0x10
 	mov r0, r6
-	bl FUN_0206cc44
+	bl _ZN4Unit12setCurrentTpEs
 	mov r0, r9
 	bl FUN_ov1_020cb0e0
 	mov r2, #1
@@ -12617,15 +12617,15 @@ FUN_ov1_020c7a64: ; 0x020C7A64
 	cmp r9, r0
 	beq _020C7AFC
 	mov r0, r5
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C7F2C ; =0x0209A2CC
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C7F30 ; =0x0209A2D8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C7F34 ; =0x0209A2E0
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C7F38 ; =0x0209A2E8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldrh r0, [r5, #0x52]
 	add r0, r0, #0x8000
 	strh r0, [r5, #0x52]
@@ -12688,9 +12688,9 @@ _020C7AFC:
 	cmp r6, r0
 	beq _020C7BFC
 	mov r0, r5
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	add r0, r5, #0xc
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldrh r0, [r5, #0x20]
 	add r0, r0, #0x8000
 	strh r0, [r5, #0x20]
@@ -12767,7 +12767,7 @@ _020C7CC0:
 	cmp r5, r0
 	beq _020C7D04
 	mov r0, r6
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 _020C7D04:
 	ldr r0, [r4]
 	bl _ZN9CUtilGame14isEventPlayingEv
@@ -12982,15 +12982,15 @@ FUN_ov1_020c7fc8: ; 0x020C7FC8
 	cmp r5, r0
 	beq _020C8040
 	mov r0, r6
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C8098 ; =0x0209A2CC
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C809C ; =0x0209A2D8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C80A0 ; =0x0209A2E0
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020C80A4 ; =0x0209A2E8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldrh r0, [r6, #0x52]
 	add r0, r0, #0x8000
 	strh r0, [r6, #0x52]
@@ -13590,7 +13590,7 @@ FUN_ov1_020c8844: ; 0x020C8844
 	cmp r0, #0
 	ldr r0, _020C89A0 ; =0x0209AEC0
 	movne r6, #3
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	add r1, r7, #0x200
 	mov r2, #0
 	mov r4, r0
@@ -13772,7 +13772,7 @@ _020C8ADC:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _020C95B0
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	mov r0, r4
 	bl _ZN4Unit12getRawUnitIdEv
 	add r1, r6, r5, lsl #1
@@ -13808,7 +13808,7 @@ _020C8B44:
 	cmp r1, r0
 	beq _020C8B80
 	mov r0, r4
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	mov r0, r4
 	bl _ZN4Unit12getRawUnitIdEv
 	add r1, r6, r5, lsl #1
@@ -14681,7 +14681,7 @@ _020C97B8:
 	add r1, r9, r5, lsl #0x1
 	strh r0, [r1, #0x7c]
 	mov r0, r4
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	b _020C9D50
 _020C97E0:
 	ldr r0, [r9, #0x8]
@@ -14704,7 +14704,7 @@ _020C9804:
 	cmp r1, r0
 	beq _020C9840
 	mov r0, r6
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	mov r0, r6
 	bl _ZN4Unit12getRawUnitIdEv
 	add r1, r9, r5, lsl #0x1
@@ -15095,7 +15095,7 @@ FUN_ov1_020c9d88: ; 0x020C9D88
 	ldr r0, _020CA6C4 ; =0x0209AEC0
 	mov r4, r1
 	mov r11, #3
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	str r0, [sp, #0x10]
 	mov r0, #0
 	mov r1, r4
@@ -15212,7 +15212,7 @@ _020C9F34:
 	bl _ZN4Unit12getRawUnitIdEv
 	strh r0, [r5, #0x7c]
 	mov r0, r4
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	b _020CA230
 _020C9F58:
 	ldr r0, [r9, #8]
@@ -15234,7 +15234,7 @@ _020C9F7C:
 	cmp r1, r0
 	beq _020C9FB0
 	mov r0, r6
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	mov r0, r6
 	bl _ZN4Unit12getRawUnitIdEv
 	strh r0, [r5, #0x7c]
@@ -15493,7 +15493,7 @@ _020CA31C:
 	add r1, r9, r1, lsl #1
 	strh r0, [r1, #0x7c]
 	mov r0, r4
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	add sp, sp, #0x24
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020CA354:
@@ -15521,7 +15521,7 @@ _020CA37C:
 	cmp r1, r0
 	beq _020CA3C8
 	mov r0, r6
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	mov r0, r6
 	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, #0
@@ -15789,7 +15789,7 @@ FUN_ov1_020ca748: ; 0x020CA748
 	b _020CA870
 _020CA770:
 	mov r0, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	str r0, [sp]
 	mov r0, r4
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -16085,7 +16085,7 @@ _020CAB40:
 	bne _020CABC4
 _020CAB70:
 	ldr r0, _020CABCC ; =0x0209AEC0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r12, #0
 	ldr r2, _020CABEC ; =0x020EAADC
 	mov r3, #1
@@ -18638,7 +18638,7 @@ _020CC7AC:
 	bl _Z7GetUniti
 	movs r5, r0
 	beq _020CC888
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _020CC888
 	mov r0, r5
@@ -18646,7 +18646,7 @@ _020CC7AC:
 	cmp r0, #0
 	beq _020CC888
 	mov r0, r5
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	bne _020CC810
 	ldr r0, _020CC8E0 ; =0x020A0640
@@ -18666,7 +18666,7 @@ _020CC810:
 	cmp r9, r8
 	bhs _020CC888
 	mov r0, r5
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	str r11, [sp]
 	cmp r0, #0
 	ldr r0, [r5, #0x84]
@@ -20413,7 +20413,7 @@ FUN_ov1_020ce120: ; 0x020CE120
 	ldr r4, _020CE280 ; =0x0209AEC0
 	mov r5, r0
 	mov r0, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r11, r0
 	mov r0, r4
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -21905,7 +21905,7 @@ FUN_ov1_020cf59c: ; 0x020CF59C
 	beq _020CF5FC
 	cmp r4, #0
 	beq _020CF604
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	beq _020CF604
 _020CF5FC:
@@ -22158,7 +22158,7 @@ _020CF904:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _020CF950:
 	mov r0, r5
-	bl FUN_0206da98
+	bl _ZN4Unit14clearWaypointsEv
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _020CF960:
@@ -25285,11 +25285,11 @@ _020D25E0:
 	bne _020D2698
 	ldr r0, _020D27F8 ; =gLogicThink
 	mov r1, r4
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r5, r0
 	beq _020D2684
 	mov r0, r7
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r4, r0
 	mov r0, r5
 	mov r1, r7
@@ -25328,7 +25328,7 @@ _020D26D8:
 	bl _ZN11AudioPlayer10playEffectEi
 	ldr r0, _020D27F8 ; =gLogicThink
 	mov r1, r4
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r5, r0
 	ldrsb r0, [r8, #0xc]
 	bl FUN_ov16_020f077c
@@ -25731,7 +25731,7 @@ _020D2C5C:
 _020D2CAC:
 	ldr r0, _020D2D40 ; =gLogicThink
 	mov r5, #0
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r7, r0
 	beq _020D2CCC
 	mov r1, r6
@@ -26146,7 +26146,7 @@ FUN_ov1_020d3260: ; 0x020D3260
 	bl _Z7GetUniti
 	cmp r0, #0
 	beq _020D328C
-	bl FUN_0206d554
+	bl _ZN4Unit20getActiveWirelessAidEv
 	cmp r4, r0
 	moveq r0, #1
 	ldmeqfd sp!, {r4, pc}
@@ -26156,7 +26156,7 @@ _020D328C:
 	bl _Z7GetUniti
 	cmp r0, #0
 	beq _020D32B0
-	bl FUN_0206d554
+	bl _ZN4Unit20getActiveWirelessAidEv
 	cmp r4, r0
 	moveq r0, #1
 	ldmeqfd sp!, {r4, pc}
@@ -26259,11 +26259,11 @@ _020D33B8:
 	bne _020D347C
 	ldr r0, _020D3510 ; =gLogicThink
 	mov r1, r4
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r5, r0
 	beq _020D3450
 	mov r0, r7
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r4, r0
 	mov r0, r5
 	mov r1, r7
@@ -26573,7 +26573,7 @@ FUN_ov1_020d3828: ; 0x020D3828
 	addeq sp, sp, #0x24
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r5
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	addne sp, sp, #0x24
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -26804,10 +26804,10 @@ _020D3B10:
 	bne _020D3C08
 	ldr r0, _020D3CD0 ; =gLogicThink
 	mov r1, r8
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r5, r0
 	mov r0, r7
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r4, r0
 	mov r0, r5
 	mov r1, r7
@@ -27606,7 +27606,7 @@ FUN_ov1_020d473c: ; 0x020D473C
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r4, _020D479C ; =0x0209AEC0
 	mov r0, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r5, r0
 	mov r0, r4
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -29388,7 +29388,7 @@ _020D5FE4:
 	mov r0, r0, lsl #0x10
 	mov r5, r0, lsr #0x10
 	ldr r0, _020D6198 ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r6, r0
 	beq _020D606C
 	ldr r1, [sp, #0x34]
@@ -29491,7 +29491,7 @@ FUN_ov1_020d61a0: ; 0x020D61A0
 	mov r1, r1, lsl #1
 	ldrh r1, [r0, r1]
 	ldr r0, _020D61F0 ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r0, #0
 	beq _020D61E4
 	ldrb r0, [r0]
@@ -30453,7 +30453,7 @@ FUN_ov1_020d6ef8: ; 0x020D6EF8
 	cmp r0, #0
 	bne _020D6F8C
 	mov r0, r5
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r5, #0
 	ldr r2, _020D6FA0 ; =0x020EAADC
 	mov r3, #1
@@ -32162,42 +32162,42 @@ _020D8614:
 _020D8660:
 	mov r0, r8
 	mov r1, r10
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	movs r9, r0
 	beq _020D86EC
 	mov r1, r7
-	bl FUN_0206d434
+	bl _ZN4Unit12hasLockFlagsEt
 	cmp r0, #0
 	beq _020D8698
 	mov r0, r9
 	mov r1, r6
-	bl FUN_0206d434
+	bl _ZN4Unit12hasLockFlagsEt
 	cmp r0, #0
 	bne _020D86F8
 _020D8698:
 	mov r0, r9
 	mov r1, r5
-	bl FUN_0206d434
+	bl _ZN4Unit12hasLockFlagsEt
 	cmp r0, #0
 	mov r0, r9
 	beq _020D86C4
 	mov r1, r5
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	mov r0, r9
 	mov r1, r11
 	b _020D86E8
 _020D86C4:
 	mov r1, r4
-	bl FUN_0206d434
+	bl _ZN4Unit12hasLockFlagsEt
 	cmp r0, #0
 	beq _020D86EC
 	mov r0, r9
 	mov r1, r4
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	mov r0, r9
 	mov r1, r5
 _020D86E8:
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 _020D86EC:
 	add r10, r10, #1
 _020D86F0:
@@ -34671,12 +34671,12 @@ _020DA870:
 	mov r0, r10
 	mov r1, #1
 	add r4, r8, r2
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	cmp r0, #1
 	blo _020DA900
 	mov r0, r10
 	mov r1, #1
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	cmp r0, #0x14
 	bhi _020DA900
 	ldr r11, [r9, #0xf4]
@@ -34684,7 +34684,7 @@ _020DA870:
 	beq _020DA900
 	mov r0, r10
 	mov r1, #1
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	ldr r2, [r11, #0xc]
 	ldr r1, [r11, #0x10]
 	add r2, r11, r2
@@ -34718,11 +34718,11 @@ _020DA900:
 	bl _ZN8Graphics10ScreenCopyEiiiiPtS0_
 _020DA938:
 	mov r0, r10
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	cmp r0, #0
 	mov r0, r10
 	ble _020DA968
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r0, r0, lsl #0xc
 	bl _fflt
 	mov r1, r0
@@ -34730,7 +34730,7 @@ _020DA938:
 	bl _fadd
 	b _020DA97C
 _020DA968:
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r0, r0, lsl #0xc
 	bl _fflt
 	mov r1, #0x3f000000
@@ -34742,7 +34742,7 @@ _020DA97C:
 	str r0, [r5, #0xc]
 	str r0, [r5, #0x10]
 	mov r0, r10
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	strh r0, [r5, #2]
 	add r0, r7, #4
 	strh r0, [r5, #0x18]
@@ -34756,7 +34756,7 @@ _020DA97C:
 	moveq r0, r6
 	beq _020DA9D4
 	mov r0, r10
-	bl FUN_0206d554
+	bl _ZN4Unit20getActiveWirelessAidEv
 	bl FUN_ov16_020f08a4
 _020DA9D4:
 	mov r11, r0, lsl #1
@@ -34963,11 +34963,11 @@ _020DAC9C:
 	movs r9, r0
 	beq _020DAE10
 	add r10, r5, r10
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	cmp r0, #0
 	mov r0, r9
 	ble _020DACE8
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r0, r0, lsl #0xc
 	bl _fflt
 	mov r1, r0
@@ -34975,7 +34975,7 @@ _020DAC9C:
 	bl _fadd
 	b _020DACFC
 _020DACE8:
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r0, r0, lsl #0xc
 	bl _fflt
 	mov r1, r8
@@ -35937,7 +35937,7 @@ FUN_ov1_020db9bc: ; 0x020DB9BC
 	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r6, r0
 	mov r0, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r8, #0
 	mov r7, r0
 	mov r4, r8
@@ -36001,7 +36001,7 @@ FUN_ov1_020dba8c: ; 0x020DBA8C
 	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r5, r0
 	mov r0, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r6, r0
 	mov r7, #0
 	mov r11, #1
@@ -36062,7 +36062,7 @@ FUN_ov1_020dbb44: ; 0x020DBB44
 	cmp r0, #0
 	beq _020DBCB0
 	mov r0, r6
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldr r7, _020DBCC4 ; 0x02099EF0
 	mov r6, r0
 	ldr r0, [r7]
@@ -40115,7 +40115,7 @@ _020DF3B0:
 	bl _Z7GetUniti
 	movs r7, r0
 	beq _020DF400
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _020DF400
 	mov r0, r7
@@ -41775,7 +41775,7 @@ _020E0AC0:
 	cmp r6, #0
 	beq _020E0AD8
 	mov r0, r9
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	moveq r7, #1
 _020E0AD8:
@@ -41974,7 +41974,7 @@ _020E0CCC:
 	mov r3, #2
 	bl _ZN12C3DPlaneCtrl7setFlagEiitb
 	mov r0, r9
-	bl FUN_0206d4fc
+	bl _ZN4Unit14getWirelessAidEv
 	bl FUN_ov16_020f08a4
 	str r0, [sp, #0x2c]
 	mov r0, r9
@@ -41983,7 +41983,7 @@ _020E0CCC:
 	cmp r1, r0
 	mov r0, r9
 	bne _020E0E10
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	ldreq r0, [sp, #0x2c]
 	addeq r3, r0, #5
@@ -41991,7 +41991,7 @@ _020E0CCC:
 	addne r3, r0, #1
 	b _020E0E24
 _020E0E10:
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	ldreq r0, [sp, #0x2c]
 	addeq r3, r0, #9
@@ -43926,7 +43926,7 @@ _020E2940:
 	and r3, r3, #0xff
 	bl _ZN12C3DPlaneCtrl6setTexEiih
 	mov r0, r8
-	bl FUN_0206cd88
+	bl _ZN4Unit10getElementEv
 	str r5, [sp]
 	sub r3, r0, #1
 	ldr r0, [r4]
@@ -44720,7 +44720,7 @@ _020E34D4:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _020E3624
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _020E3624
 	mov r0, r4
@@ -45257,7 +45257,7 @@ _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb: ; 0x020E3C14
 	cmp r1, #0
 	beq _020E3C54
 	mov r0, r3
-	bl FUN_ov16_020efd54
+	bl _Z16DirectionToAngleh
 	ldr r1, [r5, #0x84]
 	strh r0, [r1, #0x18]
 _020E3C54:
@@ -45473,7 +45473,7 @@ FUN_ov1_020e3e9c: ; 0x020E3E9C
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldrsh r1, [r0, #8]
 	ldr r0, _020E4034 ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r0, #0
 	moveq r0, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -46774,7 +46774,7 @@ _020E50D4:
 	cmp r0, #0
 	beq _020E5124
 	mov r0, r6
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _020E5124
 	mov r0, r6
@@ -46812,7 +46812,7 @@ _020E515C:
 	cmp r0, #0
 	beq _020E519C
 	mov r0, r6
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _020E519C
 	ldr r0, [r5, r9, lsl #2]
@@ -46846,7 +46846,7 @@ _020E51D4:
 	cmp r0, #0
 	beq _020E5228
 	mov r0, r6
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _020E5228
 	ldr r0, _020E52CC ; =0x020A0640
@@ -46885,7 +46885,7 @@ _020E5260:
 	cmp r0, #0
 	beq _020E52B0
 	mov r0, r6
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _020E52B0
 	mov r0, r6
@@ -47458,7 +47458,7 @@ _020E5A40:
 	ldr r0, [r0]
 	mov r3, r2
 	add r1, r8, r1
-	bl FUN_0206c300
+	bl _ZN8CUnitMan7addUnitEsiti
 	mov r6, r0
 _020E5A78:
 	cmp r6, #0
@@ -47482,13 +47482,13 @@ _020E5AA8:
 	bl MI_CpuCopy8
 _020E5AC0:
 	mov r0, r6
-	bl FUN_0206dcdc
+	bl _ZN4Unit13hasNoSaveDataEv
 	cmp r0, #0
 	bne _020E5AE0
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	add r1, r4, #0x98
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 _020E5AE0:
 	ldr r0, _020E5B7C ; =0x020A0660
 	ldr r0, [r0, r5, lsl #2]
@@ -47496,7 +47496,7 @@ _020E5AE0:
 	cmp r0, #0
 	bne _020E5AFC
 	mov r0, r6
-	bl FUN_0206dbf0
+	bl _ZN4Unit13flipFieldSideEv
 _020E5AFC:
 	mov r0, r6
 	bl FUN_ov16_020f08bc
@@ -47507,7 +47507,7 @@ _020E5AFC:
 	bl _ZN4Unit14addStatusFlagsEt
 	b _020E5B20
 _020E5B1C:
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 _020E5B20:
 	mov r0, r6
 	mov r1, #0x98
@@ -47737,14 +47737,14 @@ _020E5E38:
 	strh r2, [r1, #0x16]
 	bl _ZN4Unit11getSaveDataEv
 	ldrh r1, [r9, #0x38]
-	bl FUN_0206e91c
+	bl _Z18UnitSaveSetLockFlgP12st_unit_savet
 	mov r0, r4
 	bl _Z19GetTeamByWirelessIdi
 	bl _Z10IsUserTeami
 	cmp r0, #0
 	bne _020E5E7C
 	ldr r0, [r7, #0x84]
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 _020E5E7C:
 	add r0, r9, #0x2c
 	bl FUN_ov1_020cb158
@@ -47761,7 +47761,7 @@ _020E5EA8:
 	ldr r0, [r7, #0x88]
 	add r0, r0, #0x34
 	add r0, r0, r10, lsl #3
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	add r10, r10, #1
 _020E5EBC:
 	cmp r10, #0xa
@@ -47795,7 +47795,7 @@ _020E5EF0:
 	bl MI_CpuCopy8
 	ldrb r1, [r9, #0x3a]
 	mov r0, r7
-	bl FUN_0206d998
+	bl _ZN4Unit20setClientPositionIdxEh
 	mov r0, r7
 	bl FUN_ov16_020f08bc
 	cmp r0, #0
@@ -47805,7 +47805,7 @@ _020E5EF0:
 	bl _ZN4Unit14addStatusFlagsEt
 	b _020E5F58
 _020E5F54:
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 _020E5F58:
 	ldrb r0, [r9, #0x3a]
 	cmp r0, #0
@@ -47819,12 +47819,12 @@ _020E5F58:
 _020E5F7C:
 	mov r0, r7
 	mov r1, #8
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 _020E5F88:
 	ldrb r1, [r9, #0x3b]
 	mov r0, r7
 	mov r2, #1
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 	mov r0, r7
 	mov r1, #0x98
 	bl DC_FlushRange
@@ -47946,45 +47946,45 @@ _020E6110:
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9]
-	bl FUN_0206e50c
+	bl _Z22UnitSaveSetShootAdjustP12st_unit_savea
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #1]
-	bl FUN_0206e574
+	bl _Z24UnitSaveSetDribbleAdjustP12st_unit_savea
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #2]
-	bl FUN_0206e5dc
+	bl _Z24UnitSaveSetDefenseAdjustP12st_unit_savea
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #3]
-	bl FUN_0206e644
+	bl _Z21UnitSaveSetPassAdjustP12st_unit_savea
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #4]
-	bl FUN_0206e6ac
+	bl _Z22UnitSaveSetSpeedAdjustP12st_unit_savea
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #5]
-	bl FUN_0206e714
+	bl _Z21UnitSaveSetGutsAdjustP12st_unit_savea
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	ldrsb r1, [r9, #6]
-	bl FUN_0206e77c
+	bl _Z21UnitSaveSetLuckAdjustP12st_unit_savea
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	ldrsh r1, [r9, #0xa]
-	bl FUN_0206df6c
+	bl _Z22UnitSaveSetStMaxAdjustP12st_unit_saves
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	ldrsh r1, [r9, #0xc]
-	bl FUN_0206dfd4
+	bl _Z22UnitSaveSetTpMaxAdjustP12st_unit_saves
 	ldrsh r1, [r9, #0xe]
 	mov r0, r7
-	bl FUN_0206cc9c
+	bl _ZN4Unit12setCurrentStEs
 	ldrsh r1, [r9, #0x10]
 	mov r0, r7
-	bl FUN_0206cc44
+	bl _ZN4Unit12setCurrentTpEs
 	mov r10, #0
 	b _020E6254
 _020E61F8:
@@ -47994,7 +47994,7 @@ _020E61F8:
 	mov r2, r5
 	add r3, r9, r10, lsl #2
 	ldrh r3, [r3, #0x12]
-	bl FUN_0206e03c
+	bl _Z20UnitSaveSetPartnerNoP12st_unit_saveiit
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r10
@@ -48003,13 +48003,13 @@ _020E61F8:
 	add r3, r3, #1
 	add r3, r9, r3, lsl #1
 	ldrh r3, [r3, #0x12]
-	bl FUN_0206e03c
+	bl _Z20UnitSaveSetPartnerNoP12st_unit_saveiit
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r10
 	add r2, r9, r10, lsl #1
 	ldrh r2, [r2, #0x2a]
-	bl FUN_0206e354
+	bl _Z16UnitSaveSetSpCmdP12st_unit_saveit
 	add r10, r10, #1
 _020E6254:
 	cmp r10, #6
@@ -48022,7 +48022,7 @@ _020E6264:
 	add r1, r9, r10, lsl #1
 	ldrh r2, [r1, #0x36]
 	mov r1, r10
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	add r10, r10, #1
 _020E6280:
 	cmp r10, #4
@@ -48056,7 +48056,7 @@ FUN_ov1_020e62c0: ; 0x020E62C0
 	mov r0, r8
 	mov r7, #1
 	str r1, [sp]
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r11, r0
 	mov r5, #0
 	mov r6, r7
@@ -48331,7 +48331,7 @@ _020E6664:
 	bl _Z7GetUniti
 	cmp r0, #0
 	beq _020E66FC
-	bl FUN_0206d554
+	bl _ZN4Unit20getActiveWirelessAidEv
 	cmp r8, r0
 	bne _020E6D90
 	b _020E66FC
@@ -48342,7 +48342,7 @@ _020E66D8:
 	bl _Z7GetUniti
 	cmp r0, #0
 	beq _020E66FC
-	bl FUN_0206d554
+	bl _ZN4Unit20getActiveWirelessAidEv
 	cmp r8, r0
 	bne _020E6D90
 _020E66FC:
@@ -48424,15 +48424,15 @@ _020E67CC:
 	cmp r1, r0
 	beq _020E6860
 	mov r0, r4
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020E6DBC ; =0x0209A2CC
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020E6DC0 ; =0x0209A2D8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020E6DC4 ; =0x0209A2E0
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldr r0, _020E6DC8 ; =0x0209A2E8
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 	ldrh r0, [r4, #0x52]
 	add r0, r0, #0x8000
 	strh r0, [r4, #0x52]
@@ -48551,7 +48551,7 @@ _020E69DC:
 	cmp r1, r0
 	beq _020E6A08
 	ldr r0, [r8, #0x84]
-	bl FUN_ov16_020f0298
+	bl _Z17FlipFieldPositionPv
 _020E6A08:
 	mla r0, r10, r5, r9
 	bl FUN_ov1_020cb158
@@ -48835,12 +48835,12 @@ _020E6DE8:
 	cmp r0, #0
 	beq _020E6E9C
 	mov r0, r8
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _020E6E9C
 	mov r0, r8
 	mov r1, r7
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	mov r10, r0
 	mov r0, r8
 	mov r1, r6
@@ -48864,7 +48864,7 @@ _020E6E4C:
 _020E6E6C:
 	mov r0, r8
 	mov r1, r11
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 _020E6E78:
 	mov r0, r8
 	bl FUN_ov16_020f08bc
@@ -48875,7 +48875,7 @@ _020E6E78:
 	bl _ZN4Unit14addStatusFlagsEt
 	b _020E6E9C
 _020E6E98:
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 _020E6E9C:
 	add r9, r9, #1
 	cmp r9, #0x20
@@ -48989,11 +48989,11 @@ _020E7010:
 	cmp r0, #0
 	beq _020E70D4
 	mov r0, r5
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _020E70D4
 	mov r0, r5
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	beq _020E70D4
 	mov r0, r5
@@ -49001,7 +49001,7 @@ _020E7010:
 	mla r1, r8, r4, r7
 	strh r0, [r1, #8]
 	mov r0, r5
-	bl FUN_0206d8c8
+	bl _ZN4Unit20getClientPositionIdxEv
 	mla r1, r8, r4, r7
 	strb r0, [r1, #0xa]
 	ldr r0, [r5, #0x84]
@@ -49071,14 +49071,14 @@ _020E7148:
 	bl MI_CpuCopy8
 _020E7160:
 	mov r0, r5
-	bl FUN_0206dcdc
+	bl _ZN4Unit13hasNoSaveDataEv
 	cmp r0, #0
 	bne _020E7184
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	add r0, sp, #0x134
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 _020E7184:
 	add r0, sp, #0x9c
 	mov r1, r11
@@ -49130,7 +49130,7 @@ _020E7234:
 	cmp r2, #0xa
 	blt _020E71F4
 	mov r0, r5
-	bl FUN_0206d8c8
+	bl _ZN4Unit20getClientPositionIdxEv
 	strb r0, [sp, #0x8a]
 	ldr r0, [r5, #0x84]
 	add r1, sp, #4
@@ -49178,7 +49178,7 @@ _020E7234:
 	mov r0, r5
 	mov r1, #1
 	strh r2, [sp, #0x88]
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	strb r0, [sp, #0x8b]
 	add r0, sp, #0x50
 	mov r1, r11
@@ -49238,10 +49238,10 @@ _020E7334:
 	ldrsh r1, [r0, #0x1a]
 	mov r0, r5
 	strh r1, [sp, #0x1c]
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	strh r0, [sp, #0x1e]
 	mov r0, r5
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	strh r0, [sp, #0x20]
 	mov r8, #0
 	add r7, sp, #0x22

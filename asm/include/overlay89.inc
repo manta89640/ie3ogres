@@ -4,7 +4,7 @@
 .public _Z21SetupMainGraphicsModei
 .public MI_CpuFill8
 .public _ZN10CAllocator8allocateEm
-.public FUN_0206c158
+.public _ZN8CUnitMan4initEt
 .public FUN_0204665c
 .public gSprButtonCtrl
 .public gSprAnimCtrl
@@ -12,7 +12,7 @@
 .public gWirelessUtil
 .public gGameData
 .public FUN_ov16_020efa04
-.public FUN_0206c270
+.public _ZN8CUnitMan8finalizeEv
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN10CAllocator10deallocateEPv
@@ -36,8 +36,8 @@
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0204b754
 .public _Z19GetUnitPositionTypeP4Unit
-.public FUN_0206d8b8
-.public FUN_0206d8a8
+.public _ZN4Unit20getNormalPositionIdxEv
+.public _ZN4Unit18getHostPositionIdxEv
 .public FUN_02045de0
 .public gLogicThink
 .public gRpgWorld
@@ -114,7 +114,7 @@
 .public FUN_ov16_0210e7d0
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
-.public FUN_0206c110
+.public _ZN8CUnitManD1Ev
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

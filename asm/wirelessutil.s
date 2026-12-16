@@ -279,8 +279,8 @@ _0204673C: .word unk_020A18A0
 _02046740: .word FUN_0203E1DC
 	arm_func_end _ZN13CWirelessUtil11getLocalAidEv
 
-	arm_func_start FUN_02046744
-FUN_02046744: ; 0x02046744
+	arm_func_start _ZN13CWirelessUtil21getConnectedAidBitmapEv
+_ZN13CWirelessUtil21getConnectedAidBitmapEv: ; 0x02046744
 	stmfd sp!, {r3, lr}
 	ldrb r1, [r0, #0x65]
 	cmp r1, #0
@@ -306,7 +306,7 @@ _02046788:
 	mov r0, r0, lsr #0x10
 	ldmfd sp!, {r3, pc}
 _020467A0: .word unk_020A18A0
-	arm_func_end FUN_02046744
+	arm_func_end _ZN13CWirelessUtil21getConnectedAidBitmapEv
 
 	arm_func_start FUN_020467a4
 FUN_020467a4: ; 0x020467A4
@@ -318,7 +318,7 @@ FUN_020467a4: ; 0x020467A4
 FUN_020467ac: ; 0x020467AC
 	stmfd sp!, {r4, lr}
 	mov r4, r0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	strh r0, [r4, #0x6c]
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_020467ac
@@ -327,7 +327,7 @@ FUN_020467ac: ; 0x020467AC
 FUN_020467c0: ; 0x020467C0
 	stmfd sp!, {r4, lr}
 	mov r4, r0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldrh r1, [r4, #0x6c]
 	cmp r0, r1
 	movne r0, #1
@@ -338,7 +338,7 @@ FUN_020467c0: ; 0x020467C0
 	arm_func_start FUN_020467e0
 FUN_020467e0: ; 0x020467E0
 	stmfd sp!, {r3, lr}
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r1, #0
 	mov r3, r1
 	mov r2, #1
@@ -527,7 +527,7 @@ FUN_02046a20: ; 0x02046A20
 	cmp r0, #0
 	beq _02046AC0
 	mov r0, r5
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldr r6, _02046B08 ; =0x0209AA60
 	strb r0, [r6]
 	ldrb r0, [r5, #0x88]
@@ -658,7 +658,7 @@ FUN_02046bfc: ; 0x02046BFC
 	mov r5, r1
 	mov r4, r2
 	mov r7, #1
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldr r1, _02046C58 ; =0x020A3CA0
 	ldrh r1, [r1, #0x5e]
 	sub r2, r1, #1
@@ -1211,7 +1211,7 @@ _020472CC:
 	cmp r0, #0
 	beq _020473C4
 	ldr r0, _020473E0 ; =0x0209AEC0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldr r1, _020473E4 ; =0x0209A10C
 	mov r9, r0
 	ldr r0, [r1]
@@ -1317,7 +1317,7 @@ _02047460:
 	cmp r0, #0
 	beq _02047548
 	ldr r0, _02047564 ; =0x0209AEC0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldr r1, _02047568 ; =0x0209A10C
 	mov r9, r0
 	ldr r0, [r1]
@@ -1451,7 +1451,7 @@ _0204764C:
 	movne r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r10
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldrb r11, [r10, #0x88]
 	mov r8, r0
 	cmp r11, #0
@@ -1644,7 +1644,7 @@ _020478F4:
 	cmp r0, #0
 	beq _020479E8
 	mov r0, r10
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	ldrb r1, [r10, #0x94]
 	mov r7, r0
 	cmp r1, #0

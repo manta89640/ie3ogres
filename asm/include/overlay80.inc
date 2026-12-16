@@ -1,9 +1,9 @@
-.public FUN_0206c6fc
-.public FUN_0206dcdc
+.public _ZN8CUnitMan7getUnitEi
+.public _ZN4Unit13hasNoSaveDataEv
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN4Unit11getSaveDataEv
-.public FUN_0206ed40
+.public _Z12UnitSaveCopyP12st_unit_savePKS_
 .public FUN_ov16_020efa04
 .public _ZN9CUtilGame18setTeamUserControlEii
 .public _Z15IsPlayMatchLostv
@@ -15,7 +15,7 @@
 .public gActiveUnitMan
 .public gUtilGame
 .public gLogicThink
-.public FUN_0206d6b0
+.public _ZN4Unit10isHomeSideEv
 .public FUN_020736e8
 .public FUN_02073358
 .public _ZdlPv
@@ -42,7 +42,7 @@
 .public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public _ZN6Random5RandAEm
-.public FUN_0204a2c4
+.public _ZN11CLogicThink14getCommandInfoEt
 .public MI_CpuFill8
 .public _ZN6Random5RandBEm
 .public FUN_020463e8
@@ -59,7 +59,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN11AudioPlayer10stopEffectEim
 .public gAudioPlayer
-.public FUN_0206cc34
+.public _ZN4Unit8getLevelEv
 .public FUN_0204df64
 .public FUN_0204dfb8
 .public FUN_0205107c
@@ -85,7 +85,7 @@
 .public DC_FlushRange
 .public G2_GetBG2CharPtr
 .public G2_GetBG3CharPtr
-.public FUN_0206d8a8
+.public _ZN4Unit18getHostPositionIdxEv
 .public _ZN8Graphics11SetupScreenEPvii
 .public _ZN8Graphics15LoadBGXCharMainEiPvm
 .public _ZN8Graphics15LoadTempPaletteEP10GXBGPltt1612EngineSelecti
@@ -104,9 +104,9 @@
 .public gMainScreen0
 .public gMainScreen1
 .public _ZN8Graphics10ScreenFillEiiiitPt
-.public FUN_0206ccdc
+.public _ZN4Unit12getCurrentStEv
 .public _ZN4Unit8getMaxStEv
-.public FUN_0206cc84
+.public _ZN4Unit12getCurrentTpEv
 .public _ZN4Unit8getMaxTpEv
 .public FUN_ov16_020edf7c
 .public FUN_ov16_020edfc0
@@ -129,7 +129,7 @@
 .public FUN_02044644
 .public gPlayLoader
 .public _ZN11CLogicThink15getWirelessSeedEv
-.public FUN_0206c7dc
+.public _ZN8CUnitMan7hasUnitEti
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
 .public _ZN9CRpgWorld18setPendingJoinUnitEii
@@ -137,11 +137,11 @@
 .public _ZN11CLogicThink12FUN_0204ec3cEv
 .public unk_0209C220
 .public _ZN4Unit9getUnitIdEv
-.public FUN_0206d6c4
+.public _ZN4Unit10isAwaySideEv
 .public _Z14GetUnitTeamIdxP4Unit
-.public FUN_0206d824
+.public _ZN4Unit14getPositionIdxEi
 .public _u32_div_f
-.public FUN_0206cdf8
+.public _ZN4Unit8getSpCmdEi
 .public FUN_02074a2c
 .public printf
 .public abort

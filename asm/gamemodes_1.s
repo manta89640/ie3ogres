@@ -320,7 +320,7 @@ FUN_0202a384: ; 0x0202A384
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #8
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_0202a384

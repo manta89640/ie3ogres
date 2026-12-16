@@ -1051,7 +1051,7 @@ _0211ADE4:
 _0211AE04:
 	mov r0, r4
 	mov r1, r10
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r7, r0
 	bne _0211AFD4
 	ldrb r1, [r8, #0xec]
@@ -1061,7 +1061,7 @@ _0211AE04:
 	add r1, r0, #0x100
 	mov r0, r4
 	strh r2, [r1, #0xbc]
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	ldrb r2, [r8, #0xec]
 	mla r1, r2, r9, r8
 	strb r0, [r1, #0x1be]
@@ -1078,7 +1078,7 @@ _0211AE04:
 	beq _0211AE88
 	mov r0, r4
 	mov r1, #1
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	ldrb r2, [r8, #0xec]
 	mla r1, r2, r9, r8
 	strb r0, [r1, #0x1c0]
@@ -1093,7 +1093,7 @@ _0211AE88:
 	mla r1, r2, r9, r8
 	mov r2, #0
 	str r2, [r1, #0x1c4]
-	bl FUN_0206d454
+	bl _ZN4Unit12isLockFlag20Ev
 	cmp r0, #0
 	ldrneb r0, [r8, #0xec]
 	mlane r1, r0, r9, r8
@@ -1101,7 +1101,7 @@ _0211AE88:
 	orrne r0, r0, #0x20
 	strne r0, [r1, #0x1c4]
 	mov r0, r4
-	bl FUN_0206d464
+	bl _ZN4Unit12isLockFlag40Ev
 	cmp r0, #0
 	ldrneb r0, [r8, #0xec]
 	mlane r1, r0, r9, r8
@@ -1109,7 +1109,7 @@ _0211AE88:
 	orrne r0, r0, #0x40
 	strne r0, [r1, #0x1c4]
 	mov r0, r4
-	bl FUN_0206d474
+	bl _ZN4Unit12isLockFlag80Ev
 	cmp r0, #0
 	ldrneb r0, [r8, #0xec]
 	mlane r1, r0, r9, r8
@@ -1117,7 +1117,7 @@ _0211AE88:
 	orrne r0, r0, #0x80
 	strne r0, [r1, #0x1c4]
 	mov r0, r4
-	bl FUN_0206d484
+	bl _ZN4Unit13isLockFlag100Ev
 	cmp r0, #0
 	ldrneb r0, [r8, #0xec]
 	mlane r1, r0, r9, r8
@@ -1125,7 +1125,7 @@ _0211AE88:
 	orrne r0, r0, #0x100
 	strne r0, [r1, #0x1c4]
 	mov r0, r4
-	bl FUN_0206d494
+	bl _ZN4Unit13isLockFlag200Ev
 	cmp r0, #0
 	ldrneb r0, [r8, #0xec]
 	mlane r1, r0, r9, r8
@@ -1133,7 +1133,7 @@ _0211AE88:
 	orrne r0, r0, #0x200
 	strne r0, [r1, #0x1c4]
 	mov r0, r4
-	bl FUN_0206d4a4
+	bl _ZN4Unit13isLockFlag400Ev
 	cmp r0, #0
 	ldrneb r0, [r8, #0xec]
 	mlane r1, r0, r9, r8
@@ -1141,7 +1141,7 @@ _0211AE88:
 	orrne r0, r0, #0x400
 	strne r0, [r1, #0x1c4]
 	mov r0, r4
-	bl FUN_0206d4b4
+	bl _ZN4Unit13isLockFlag800Ev
 	cmp r0, #0
 	ldrneb r0, [r8, #0xec]
 	mlane r1, r0, r9, r8
@@ -1149,7 +1149,7 @@ _0211AE88:
 	orrne r0, r0, #0x800
 	strne r0, [r1, #0x1c4]
 	mov r0, r4
-	bl FUN_0206d4c4
+	bl _ZN4Unit14isLockFlag1000Ev
 	cmp r0, #0
 	ldrneb r0, [r8, #0xec]
 	mov r2, #0x10
@@ -1225,7 +1225,7 @@ _0211B090:
 _0211B094:
 	mov r0, r5
 	mov r1, r9
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
 	bl FUN_02074a2c
@@ -1331,7 +1331,7 @@ _0211B1E4:
 	add r7, r7, #0xc
 	str r0, [sp, #0x18]
 	ldr r0, _0211B4A0 ; =gLogicThink
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r6, r0
 	beq _0211B378
 	ldrb r0, [r6]
@@ -1451,17 +1451,17 @@ _0211B3C4:
 	movs r5, r0
 	beq _0211B440
 	mov r1, #4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r7, r0
 	mov r0, r5
 	mov r1, #5
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r8, r0
 	mov r9, r11
 _0211B3FC:
 	mov r0, r5
 	mov r1, r9
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r0, r7
 	cmpne r0, r8
 	ldrneb r1, [r4, r0]

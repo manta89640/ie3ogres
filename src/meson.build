@@ -25,6 +25,7 @@ ie3ogre_cpp += files(
     'C3DSprFile.cpp',
     'CameraController.cpp',
     'CCardCtrl.cpp',
+    'CUnitMan.cpp',
     'thread.cpp',
     'filesystem.cpp',
     'Shadow.cpp',

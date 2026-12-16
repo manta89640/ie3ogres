@@ -10,7 +10,7 @@
 .public _ZN8CUnitManC1Ev
 .public FUN_ov16_02110558
 .public FUN_ov16_02110578
-.public FUN_0206c110
+.public _ZN8CUnitManD1Ev
 .public _ZdlPv
 .public _Z21ResetMainGraphicsModev
 .public _Z21SetupMainGraphicsModei
@@ -20,10 +20,10 @@
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public MI_CpuFill8
 .public _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
-.public FUN_0206c7dc
-.public FUN_0206c158
+.public _ZN8CUnitMan7hasUnitEti
+.public _ZN8CUnitMan4initEt
 .public FUN_ov16_020efa04
-.public FUN_0206c300
+.public _ZN8CUnitMan7addUnitEsiti
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public MIi_CpuCopyFast
@@ -33,7 +33,7 @@
 .public gSprAnimCtrl
 .public gRpgWorld
 .public gUnitMan
-.public FUN_0206c6fc
+.public _ZN8CUnitMan7getUnitEi
 .public FUN_ov16_0210e10c
 .public FUN_ov16_0210e15c
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
@@ -55,7 +55,7 @@
 .public _dfix
 .public _ZN4Unit8getMaxStEv
 .public _ZN4Unit8getMaxTpEv
-.public FUN_0206cd70
+.public _ZN4Unit15getPositionTypeEv
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss

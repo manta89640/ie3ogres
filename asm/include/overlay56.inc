@@ -113,12 +113,12 @@
 .public FUN_ov16_0210eab4
 .public _s32_div_f
 .public FUN_0204e79c
-.public FUN_0206d8a8
-.public FUN_0206def8
+.public _ZN4Unit18getHostPositionIdxEv
+.public _Z17UnitSaveSetItemIdP12st_unit_saveit
 .public FUN_ov16_020ee278
 .public FUN_ov16_0210eb3c
 .public FUN_ov16_020eebb0
-.public FUN_ov16_020eeb24
+.public _ZN11CLogicThink17equipUnitItemByNoEttii
 .public _Z10IsUserTeami
 .public FUN_ov16_020ee364
 .public _ZN11AudioPlayer10playEffectEi

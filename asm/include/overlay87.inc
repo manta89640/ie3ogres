@@ -6,7 +6,7 @@
 .public unk_0209A4E4
 .public gLogicThink
 .public _Z21GetWirelessRecvPacketii
-.public FUN_02046744
+.public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public _Z19GetTeamByWirelessIdi
 .public unk_020A0670

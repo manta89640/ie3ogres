@@ -55,10 +55,10 @@
 .public FUN_ov16_0210fc74
 .public FUN_ov16_0210e674
 .public FUN_ov16_020f52f4
-.public FUN_0204ea4c
-.public FUN_0206cc84
+.public _ZN11CLogicThink12setUnitLevelEP4Unitii
+.public _ZN4Unit12getCurrentTpEv
 .public _ZN4Unit8getMaxTpEv
-.public FUN_0206ccdc
+.public _ZN4Unit12getCurrentStEv
 .public _ZN4Unit8getMaxStEv
 .public FUN_0204eb2c
 .public _ZN4Unit12getRawUnitIdEv
@@ -98,7 +98,7 @@
 .public _ZN8CUnitManC1Ev
 .public FUN_ov16_0210e15c
 .public _ZN14CSprButtonCtrl6isBusyEv
-.public FUN_0206c7dc
+.public _ZN8CUnitMan7hasUnitEti
 .public FUN_ov16_020f53b0
 .public FUN_ov131_0213c5fc
 .public FUN_ov16_020edfd0
@@ -123,7 +123,7 @@
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_ov16_020efa04
-.public FUN_0206c158
+.public _ZN8CUnitMan4initEt
 .public FUN_ov16_020f5278
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN12C3DPlaneCtrl7acquireEv
@@ -135,12 +135,12 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public FUN_ov16_0210e10c
 .public gDeltaTime
-.public FUN_0206c270
+.public _ZN8CUnitMan8finalizeEv
 .public _ZN8Graphics12ClearBGXMainEi10CharFormat
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_0206c110
+.public _ZN8CUnitManD1Ev
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

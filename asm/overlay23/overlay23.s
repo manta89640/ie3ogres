@@ -200,7 +200,7 @@ FUN_ov23_0211a140: ; 0x0211A140
 _0211A170:
 	ldr r0, _0211A198 ; =gUnitMan
 	mov r2, #0
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	ldmfd sp!, {r3, pc}
 _0211A180:
 	ldr r1, _0211A19C ; =0x020A1640

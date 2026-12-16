@@ -31,7 +31,7 @@
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public FUN_ov16_020edf7c
-.public FUN_0204a2c4
+.public _ZN11CLogicThink14getCommandInfoEt
 .public FUN_0204b0c4
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN10C3DSprFile11createTex16Ehh
@@ -74,7 +74,7 @@
 .public FUN_ov16_020f5278
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public FUN_020739f4
-.public FUN_0206cdf8
+.public _ZN4Unit8getSpCmdEi
 .public FUN_0207181c
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public FUN_ov16_020f5868
@@ -95,8 +95,8 @@
 .public FUN_ov16_0210e29c
 .public _ZN12C3DPlaneCtrl8setAlphaEiih
 .public FUN_ov16_020edf8c
-.public FUN_0206ceac
-.public FUN_0206d150
+.public _ZN4Unit13setExtraSpCmdEiti
+.public _ZN4Unit16setSpCmdPartnersEitt
 .public _ZN9CRpgWorld15setScriptResultEii
 .public gRpgWorld
 .public FUN_02049fc8

@@ -126,7 +126,7 @@ FUN_ov87_0211a00c: ; 0x0211A00C
 _0211A08C:
 	ldr r4, _0211A144 ; =0x0209AEC0
 	mov r0, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r8, r0
 	mov r0, r4
 	bl _ZN13CWirelessUtil11getLocalAidEv

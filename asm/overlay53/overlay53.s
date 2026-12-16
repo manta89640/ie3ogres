@@ -1181,60 +1181,60 @@ _0211AE54:
 	bl _Z19GetUnitPositionTypeP4Unit
 	strh r0, [r10, #0xa8]
 	mov r0, r4
-	bl FUN_0206d8b8
+	bl _ZN4Unit20getNormalPositionIdxEv
 	str r0, [r10, #0xac]
 	mov r0, r4
-	bl FUN_0206d8a8
+	bl _ZN4Unit18getHostPositionIdxEv
 	str r0, [r10, #0xb0]
 	mov r0, r4
-	bl FUN_0206d714
+	bl _ZN4Unit15isStatusFlag400Ev
 	strb r0, [r10, #0xb9]
 	strb r11, [r10, #0xba]
 	str r8, [r10, #0xb4]
 	mov r0, r4
-	bl FUN_0206d454
+	bl _ZN4Unit12isLockFlag20Ev
 	cmp r0, #0
 	ldrne r0, [r10, #0xb4]
 	orrne r0, r0, #0x20
 	strne r0, [r10, #0xb4]
 	mov r0, r4
-	bl FUN_0206d464
+	bl _ZN4Unit12isLockFlag40Ev
 	cmp r0, #0
 	ldrne r0, [r10, #0xb4]
 	orrne r0, r0, #0x40
 	strne r0, [r10, #0xb4]
 	mov r0, r4
-	bl FUN_0206d474
+	bl _ZN4Unit12isLockFlag80Ev
 	cmp r0, #0
 	ldrne r0, [r10, #0xb4]
 	orrne r0, r0, #0x80
 	strne r0, [r10, #0xb4]
 	mov r0, r4
-	bl FUN_0206d484
+	bl _ZN4Unit13isLockFlag100Ev
 	cmp r0, #0
 	ldrne r0, [r10, #0xb4]
 	orrne r0, r0, #0x100
 	strne r0, [r10, #0xb4]
 	mov r0, r4
-	bl FUN_0206d494
+	bl _ZN4Unit13isLockFlag200Ev
 	cmp r0, #0
 	ldrne r0, [r10, #0xb4]
 	orrne r0, r0, #0x200
 	strne r0, [r10, #0xb4]
 	mov r0, r4
-	bl FUN_0206d4a4
+	bl _ZN4Unit13isLockFlag400Ev
 	cmp r0, #0
 	ldrne r0, [r10, #0xb4]
 	orrne r0, r0, #0x400
 	strne r0, [r10, #0xb4]
 	mov r0, r4
-	bl FUN_0206d4b4
+	bl _ZN4Unit13isLockFlag800Ev
 	cmp r0, #0
 	ldrne r0, [r10, #0xb4]
 	orrne r0, r0, #0x800
 	strne r0, [r10, #0xb4]
 	mov r0, r4
-	bl FUN_0206d4c4
+	bl _ZN4Unit14isLockFlag1000Ev
 	cmp r0, #0
 	ldrne r0, [r10, #0xb4]
 	orrne r0, r0, #0x1000
@@ -4962,7 +4962,7 @@ _0211E310:
 	mov r1, r9
 	ldr r0, [r0]
 	mov r2, r10
-	bl FUN_0206c664
+	bl _ZN8CUnitMan9swapUnitsEss
 	add r10, r10, #1
 	b _0211E354
 _0211E348:
@@ -4985,7 +4985,7 @@ _0211E360:
 	mov r1, r9
 	ldr r0, [r0]
 	mov r2, r10
-	bl FUN_0206c664
+	bl _ZN8CUnitMan9swapUnitsEss
 	add r10, r10, #1
 	b _0211E3A4
 _0211E398:
@@ -5092,7 +5092,7 @@ _0211E4C4:
 	mov r1, r11
 	bl _Z18FindActiveUnitByNoti
 	mov r1, r6
-	bl FUN_0206d968
+	bl _ZN4Unit18setHostPositionIdxEh
 	mov r1, r5
 	mov r0, r10
 	bl FUN_ov53_0211e520

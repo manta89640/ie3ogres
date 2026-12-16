@@ -9,7 +9,7 @@
 .public _ZN10C3DSprFile7releaseEi
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN10C3DSprFile11tryFinalizeEi
-.public FUN_0206c7dc
+.public _ZN8CUnitMan7hasUnitEti
 .public gUnitMan
 .public unk_020A1640
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih

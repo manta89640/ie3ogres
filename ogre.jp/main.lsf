@@ -120,8 +120,6 @@ Static main
 	Object main.nef.p/asm_init_arm9_init_020875a8.s.o
 	Object main.nef.p/asm_init_arm9_init_020875fc.s.o
 	Object main.nef.p/asm_init_arm9_init_02087650.s.o
-	Object main.nef.p/asm_init_arm9_init_020876a4.s.o
-	Object main.nef.p/asm_init_arm9_init_020876f8.s.o
 
 	Object main.nef.p/asm_3dgamechar.s.o
 	Object main.nef.p/asm_3dgameeffect.s.o
@@ -134,7 +132,8 @@ Static main
 	Object main.nef.p/lib_TwlSystem_asm_g3d_libnnsg3d.s.o
 
 	Object main.nef.p/asm_fontmanager_2.s.o
-	Object main.nef.p/asm_unitmanager.s.o
+	Object main.nef.p/src_CUnitMan.cpp.o
+	Object main.nef.p/asm_init_arm9_init_020876f8.s.o
 	Object main.nef.p/src_thread.cpp.o
 	Object main.nef.p/asm_arm9_0206f0b8.s.o
 

@@ -69,8 +69,13 @@ public:
     u8 matchPhase;
     u8 unk90;
     u8 unk91;
-    u16 matchTeamId;
-    u16 matchSeed;
+    union {
+        struct {
+            u16 matchTeamId;
+            u16 matchSeed;
+        };
+        u16 teamMatchIds[2];
+    };
     u8 teamControl[2];
     u8 teamScores[2];
     u8 home_team;

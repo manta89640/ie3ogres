@@ -45,7 +45,7 @@ FUN_ov89_02119f00: ; 0x02119F00
 	bl MI_CpuFill8
 	add r0, r4, #0x1dc
 	mov r1, #0x100
-	bl FUN_0206c158
+	bl _ZN8CUnitMan4initEt
 	mov r0, #1
 	strb r0, [r4, #0x1c8]
 	mov r2, r6
@@ -101,7 +101,7 @@ FUN_ov89_0211a03c: ; 0x0211A03C
 	str r2, [r1]
 	bl FUN_ov16_020efa04
 	add r0, r4, #0x1dc
-	bl FUN_0206c270
+	bl _ZN8CUnitMan8finalizeEv
 	ldr r0, _0211A12C ; =gSprButtonCtrl
 	ldr r0, [r0]
 	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
@@ -373,12 +373,12 @@ _0211A330:
 	add r1, r1, r9
 	strh r0, [r1, #0x4a]
 	mov r0, r4
-	bl FUN_0206d8b8
+	bl _ZN4Unit20getNormalPositionIdxEv
 	ldr r1, [r10, #0x2c]
 	add r1, r1, r9
 	str r0, [r1, #0x4c]
 	mov r0, r4
-	bl FUN_0206d8a8
+	bl _ZN4Unit18getHostPositionIdxEv
 	ldr r1, [r10, #0x2c]
 	add r1, r1, r9
 	str r0, [r1, #0x50]
@@ -3883,7 +3883,7 @@ FUN_ov89_0211d470: ; 0x0211D470
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1dc
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	bl _ZdlPv
 	mov r0, r4
@@ -3895,7 +3895,7 @@ FUN_ov89_0211d490: ; 0x0211D490
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1dc
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov89_0211d490

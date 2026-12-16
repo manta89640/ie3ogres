@@ -10,7 +10,7 @@
 .public gLogicThink
 .public FUN_0207273c
 .public _ZN11CLogicThink12loadTeamDataEtP9STeamData
-.public FUN_0206c7dc
+.public _ZN8CUnitMan7hasUnitEti
 .public gActiveUnitMan
 .public FX_Sqrt
 
@@ -590,7 +590,7 @@ _020F8A94:
 	beq _020F8AC0
 	ldr r0, [r4]
 	mov r2, r7
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	addeq r8, r8, #1
 _020F8AC0:
@@ -614,7 +614,7 @@ _020F8AE8:
 	ldr r0, [r5]
 	mov r1, r8
 	mov r2, r7
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	bne _020F8B24
 	cmp r9, #0

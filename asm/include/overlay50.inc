@@ -11,7 +11,7 @@
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN10CAllocator8allocateEm
 .public _Z18FindActiveUnitByNoti
-.public FUN_0204ea4c
+.public _ZN11CLogicThink12setUnitLevelEP4Unitii
 .public gAllocator
 .public gLogicThink
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
@@ -99,7 +99,7 @@
 .public _ZN8CUnitManC1Ev
 .public FUN_ov16_0210e15c
 .public _ZN14CSprButtonCtrl6isBusyEv
-.public FUN_0206c7dc
+.public _ZN8CUnitMan7hasUnitEti
 .public FUN_ov16_020f53b0
 .public FUN_ov131_0213c4f4
 .public FUN_ov16_020edfd0
@@ -122,7 +122,7 @@
 .public FUN_0204d3c0
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
-.public FUN_0206c158
+.public _ZN8CUnitMan4initEt
 .public FUN_ov16_020efa04
 .public FUN_ov16_020f5278
 .public _ZN14CScreenManager18getLoadedSceneMainEv
@@ -134,12 +134,12 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public FUN_ov16_0210e10c
 .public gDeltaTime
-.public FUN_0206c270
+.public _ZN8CUnitMan8finalizeEv
 .public _ZN8Graphics12ClearBGXMainEi10CharFormat
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_0206c110
+.public _ZN8CUnitManD1Ev
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

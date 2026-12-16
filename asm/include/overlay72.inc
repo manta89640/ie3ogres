@@ -7,7 +7,7 @@
 .public unk_0209A0E0
 .public _ZN14CScreenManager13fadeMainBlackEv
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
-.public FUN_0206c158
+.public _ZN8CUnitMan4initEt
 .public FUN_ov16_020efa04
 .public FUN_02050dac
 .public gGameData
@@ -93,7 +93,7 @@
 .public FUN_ov131_02143f84
 .public FUN_ov131_02142a50
 .public FUN_ov131_02143f70
-.public FUN_0206c270
+.public _ZN8CUnitMan8finalizeEv
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public unk_02099E93
 .public unk_0209A0D8

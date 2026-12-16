@@ -2218,7 +2218,7 @@ _0211BE38:
 	ldr r0, [r6, #4]
 	add r0, r0, #0x15c
 	add r0, r0, #0x1800
-	bl FUN_0206c270
+	bl _ZN8CUnitMan8finalizeEv
 	ldr r0, _0211BEBC ; =gUnitMan
 	bl FUN_ov16_020efa04
 	ldr r0, [r6, #4]
@@ -2679,7 +2679,7 @@ _0211C434:
 	ldr r0, [r4, #4]
 	add r0, r0, #0x15c
 	add r0, r0, #0x1800
-	bl FUN_0206c158
+	bl _ZN8CUnitMan4initEt
 	ldr r0, [r4, #4]
 	add r0, r0, #0x15c
 	add r0, r0, #0x1800

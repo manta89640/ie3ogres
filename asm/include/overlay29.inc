@@ -12,7 +12,7 @@
 .public _ZN10C3DSprFile7releaseEi
 .public FUN_ov16_02110558
 .public _ZN8CUnitManC1Ev
-.public FUN_0206c110
+.public _ZN8CUnitManD1Ev
 .public FUN_ov16_02110578
 .public _ZdlPv
 .public FUN_ov16_020f1d64
@@ -31,7 +31,7 @@
 .public FUN_ov16_020f5278
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN11CLogicThink12FUN_0204eba0Ev
-.public FUN_0206c158
+.public _ZN8CUnitMan4initEt
 .public FUN_ov16_020efa04
 .public gAudioPlayer
 .public gSprButtonCtrl
@@ -54,7 +54,7 @@
 .public FUN_ov16_0210e10c
 .public FUN_ov16_0210e15c
 .public _ZN8CUnitMan15removeCompanionEs
-.public FUN_0206c300
+.public _ZN8CUnitMan7addUnitEsiti
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN8Graphics15FadeScreenBlackE12EngineSelectl
 .public _ZN10C3DSprFile8isInVramEi
@@ -116,7 +116,7 @@
 .public FUN_ov16_02110b0c
 .public FUN_0204bc4c
 .public FUN_020509d8
-.public FUN_0206c7dc
+.public _ZN8CUnitMan7hasUnitEti
 .public FUN_ov131_0213c764
 .public unk_020A108A
 .public gUtilLogic

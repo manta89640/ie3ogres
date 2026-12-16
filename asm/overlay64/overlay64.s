@@ -367,31 +367,31 @@ _0211A38C: ; jump table
 	b _0211A418 ; case 16
 _0211A3D0:
 	mov r0, r6
-	bl FUN_0206cd50
+	bl _ZN4Unit8getShootEv
 	b _0211A438
 _0211A3DC:
 	mov r0, r6
-	bl FUN_0206cd10
+	bl _ZN4Unit10getDribbleEv
 	b _0211A438
 _0211A3E8:
 	mov r0, r6
-	bl FUN_0206cd40
+	bl _ZN4Unit7getPassEv
 	b _0211A438
 _0211A3F4:
 	mov r0, r6
-	bl FUN_0206cd00
+	bl _ZN4Unit10getDefenseEv
 	b _0211A438
 _0211A400:
 	mov r0, r6
-	bl FUN_0206cd60
+	bl _ZN4Unit8getSpeedEv
 	b _0211A438
 _0211A40C:
 	mov r0, r6
-	bl FUN_0206cd20
+	bl _ZN4Unit7getGutsEv
 	b _0211A438
 _0211A418:
 	mov r0, r6
-	bl FUN_0206cd30
+	bl _ZN4Unit7getLuckEv
 	b _0211A438
 _0211A424:
 	mov r0, r6
@@ -459,31 +459,31 @@ _0211A4CC: ; jump table
 	b _0211A558 ; case 16
 _0211A510:
 	mov r0, r6
-	bl FUN_0206cd50
+	bl _ZN4Unit8getShootEv
 	b _0211A578
 _0211A51C:
 	mov r0, r6
-	bl FUN_0206cd10
+	bl _ZN4Unit10getDribbleEv
 	b _0211A578
 _0211A528:
 	mov r0, r6
-	bl FUN_0206cd40
+	bl _ZN4Unit7getPassEv
 	b _0211A578
 _0211A534:
 	mov r0, r6
-	bl FUN_0206cd00
+	bl _ZN4Unit10getDefenseEv
 	b _0211A578
 _0211A540:
 	mov r0, r6
-	bl FUN_0206cd60
+	bl _ZN4Unit8getSpeedEv
 	b _0211A578
 _0211A54C:
 	mov r0, r6
-	bl FUN_0206cd20
+	bl _ZN4Unit7getGutsEv
 	b _0211A578
 _0211A558:
 	mov r0, r6
-	bl FUN_0206cd30
+	bl _ZN4Unit7getLuckEv
 	b _0211A578
 _0211A564:
 	mov r0, r6
@@ -530,7 +530,7 @@ _0211A5B0:
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	and r1, r8, #0xff
-	bl FUN_0206e9ec
+	bl _Z24UnitSaveSetTrainingCountP12st_unit_saveh
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211A60C: .word gAllocator

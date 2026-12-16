@@ -3196,7 +3196,7 @@ _0211CB24:
 	cmp r0, #0
 	bne _0211CC1C
 	mov r0, r4
-	bl FUN_0206d8a8
+	bl _ZN4Unit18getHostPositionIdxEv
 	cmp r0, #1
 	bne _0211CC1C
 	add r0, r10, #0x1000
@@ -3330,7 +3330,7 @@ _0211CD40:
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
 	mov r2, r8
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 _0211CDB0:
 	ldr r0, _0211CE7C ; =gLogicThink
 	mov r1, r8
@@ -4390,7 +4390,7 @@ _0211DCD0:
 	mov r2, r5
 	mov r3, r4
 	str r7, [sp]
-	bl FUN_ov16_020eeb24
+	bl _ZN11CLogicThink17equipUnitItemByNoEttii
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211DD08: .word gLogicThink

@@ -9,7 +9,7 @@
 .public FUN_0204b23c
 .public gUtilGame
 .public gLogicThink
-.public FUN_02046744
+.public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public _Z21GetWirelessRecvPacketii
 .public FUN_ov1_020db97c
 .public FUN_ov1_020dba8c
@@ -21,7 +21,7 @@
 .public FUN_0204fb8c
 .public _Z19GetTeamByWirelessIdi
 .public FUN_ov126_0213922c
-.public FUN_0206d554
+.public _ZN4Unit20getActiveWirelessAidEv
 .public _fflt
 .public _fadd
 .public _fsub
@@ -177,7 +177,7 @@
 .public STD_GetStringLength
 .public STD_ConcatenateString
 .public FUN_ov16_020f1f5c
-.public FUN_0206d9b0
+.public _ZN4Unit12getUniformNoEi
 .public sprintf
 .public _Z24RenderPlayCustomTeamNameP7SCanvasi
 .public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry

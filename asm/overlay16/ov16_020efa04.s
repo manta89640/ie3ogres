@@ -15,11 +15,11 @@ FUN_ov16_020efa04: ; 0x020EFA04
 	mov r5, #0
 	mov r0, r6
 	mov r1, r5
-	bl FUN_0207420c
+	bl _ZN11CLogicThink17verifyUnitSaveCrcEP12st_unit_save
 	mov r0, r6
 	mov r1, r5
 	str r7, [r4]
-	bl FUN_020740a4
+	bl _ZN11CLogicThink17updateUnitSaveCrcEP12st_unit_save
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020EFA44: .word gActiveUnitMan
 _020EFA48: .word gLogicThink
@@ -31,12 +31,12 @@ FUN_ov16_020efa4c: ; 0x020EFA4C
 	ldr r4, _020EFA78 ; =gUnitMan
 	mov r1, #0x64
 	mov r0, r4
-	bl FUN_0206c158
+	bl _ZN8CUnitMan4initEt
 	mov r0, r4
 	bl FUN_ov16_020efa04
 	ldr r0, _020EFA7C ; =0x0209A11C
 	ldr r0, [r0]
-	bl FUN_0206c62c
+	bl _ZN8CUnitMan13clearAllUnitsEv
 	ldmfd sp!, {r4, pc}
 _020EFA78: .word gUnitMan
 _020EFA7C: .word gActiveUnitMan
@@ -47,10 +47,10 @@ _Z7GetUniti: ; 0x020EFA80
 	ldr r2, _020EFA94 ; =0x0209A11C
 	mov r1, r0
 	ldr r0, [r2]
-	ldr r12, _020EFA98 ; =FUN_0206c6fc
+	ldr r12, _020EFA98 ; =_ZN8CUnitMan7getUnitEi
 	bx r12
 _020EFA94: .word gActiveUnitMan
-_020EFA98: .word FUN_0206c6fc
+_020EFA98: .word _ZN8CUnitMan7getUnitEi
 	arm_func_end _Z7GetUniti
 
 	arm_func_start _Z18FindActiveUnitByNoti
@@ -76,7 +76,7 @@ _Z19FindFieldUnitByRoleiii: ; 0x020EFABC
 _020EFAD4:
 	ldr r0, [r4]
 	mov r1, r6
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	movs r5, r0
 	beq _020EFB2C
 	bl _ZN4Unit8isActiveEv
@@ -92,7 +92,7 @@ _020EFAD4:
 	bne _020EFB2C
 	mov r0, r5
 	mov r1, r7
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	cmp r8, r0
 	moveq r0, r5
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -155,12 +155,12 @@ _020EFBC8:
 _020EFBD4:
 	ldr r7, _020EFC64 ; =gLogicThink
 	mov r0, r7
-	bl FUN_020731b4
+	bl _ZN11CLogicThink20isWirelessBattleHostEv
 	cmp r0, #0
 	movne r3, #2
 	bne _020EFC14
 	mov r0, r7
-	bl FUN_020731d0
+	bl _ZN11CLogicThink22isWirelessBattleClientEv
 	cmp r0, #0
 	beq _020EFC10
 	ldr r0, _020EFC68 ; =0x020A0640
@@ -232,11 +232,11 @@ _020EFCC4:
 	bl MI_CpuCopy8
 _020EFCE0:
 	mov r0, r6
-	bl FUN_0206dcdc
+	bl _ZN4Unit13hasNoSaveDataEv
 	cmp r0, #0
 	bne _020EFD20
 	mov r0, r5
-	bl FUN_0206dcdc
+	bl _ZN4Unit13hasNoSaveDataEv
 	cmp r0, #0
 	bne _020EFD20
 	mov r0, r5
@@ -246,7 +246,7 @@ _020EFCE0:
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	mov r0, r4
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 _020EFD20:
 	ldrh r0, [r6, #0x8e]
 	strh r0, [r5, #0x8e]
@@ -267,14 +267,14 @@ FUN_ov16_020efd3c: ; 0x020EFD3C
 	bx lr
 	arm_func_end FUN_ov16_020efd3c
 
-	arm_func_start FUN_ov16_020efd54
-FUN_ov16_020efd54: ; 0x020EFD54
+	arm_func_start _Z16DirectionToAngleh
+_Z16DirectionToAngleh: ; 0x020EFD54
 	mov r0, r0, lsl #0xd
 	add r0, r0, #0xc000
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
 	bx lr
-	arm_func_end FUN_ov16_020efd54
+	arm_func_end _Z16DirectionToAngleh
 
 	arm_func_start FUN_ov16_020efd68
 FUN_ov16_020efd68: ; 0x020EFD68
@@ -545,14 +545,14 @@ FUN_ov16_020f00d8: ; 0x020F00D8
 _020F00EC:
 	ldr r0, [r7]
 	mov r1, r4
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	movs r8, r0
 	beq _020F017C
 	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _020F017C
 	mov r0, r8
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _020F017C
 	mov r0, r8
@@ -560,7 +560,7 @@ _020F00EC:
 	cmp r0, #0
 	beq _020F017C
 	mov r0, r8
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	beq _020F017C
 	ldr r2, [r8, #0x84]
@@ -588,14 +588,14 @@ _020F017C:
 _020F0190:
 	ldr r0, [r7]
 	mov r1, r4
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	movs r8, r0
 	beq _020F0220
 	bl _ZN4Unit8isActiveEv
 	cmp r0, #0
 	beq _020F0220
 	mov r0, r8
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _020F0220
 	mov r0, r8
@@ -603,7 +603,7 @@ _020F0190:
 	cmp r0, #0
 	beq _020F0220
 	mov r0, r8
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	bne _020F0220
 	ldr r2, [r8, #0x84]
@@ -663,8 +663,8 @@ FUN_ov16_020f025c: ; 0x020F025C
 _020F0294: .word gFieldEnvData
 	arm_func_end FUN_ov16_020f025c
 
-	arm_func_start FUN_ov16_020f0298
-FUN_ov16_020f0298: ; 0x020F0298
+	arm_func_start _Z17FlipFieldPositionPv
+_Z17FlipFieldPositionPv: ; 0x020F0298
 	ldr r12, [r0]
 	cmp r12, #0x80000000
 	ldrne r3, [r0, #4]
@@ -679,7 +679,7 @@ FUN_ov16_020f0298: ; 0x020F0298
 	str r1, [r0, #4]
 	bx lr
 _020F02CC: .word gFieldEnvData
-	arm_func_end FUN_ov16_020f0298
+	arm_func_end _Z17FlipFieldPositionPv
 
 	arm_func_start FUN_ov16_020f02d0
 FUN_ov16_020f02d0: ; 0x020F02D0
@@ -1060,7 +1060,7 @@ FUN_ov16_020f0728: ; 0x020F0728
 FUN_ov16_020f0750: ; 0x020F0750
 	stmfd sp!, {r3, lr}
 	bl _Z7GetUniti
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -1071,7 +1071,7 @@ FUN_ov16_020f0750: ; 0x020F0750
 FUN_ov16_020f076c: ; 0x020F076C
 	stmfd sp!, {r3, lr}
 	bl _Z7GetUniti
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020f076c
 
@@ -1079,7 +1079,7 @@ FUN_ov16_020f076c: ; 0x020F076C
 FUN_ov16_020f077c: ; 0x020F077C
 	stmfd sp!, {r3, lr}
 	bl _Z7GetUniti
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020f077c
 
@@ -1214,7 +1214,7 @@ FUN_ov16_020f08bc: ; 0x020F08BC
 	movne r0, #0
 	ldmfd sp!, {r4, pc}
 _020F08F8:
-	bl FUN_0206d554
+	bl _ZN4Unit20getActiveWirelessAidEv
 	mov r4, r0
 	ldr r0, _020F091C ; =0x0209AEC0
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -1283,7 +1283,7 @@ _Z18GetTeamPlayerCounti: ; 0x020F09C0
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	ldr r0, _020F0A10 ; =0x0209AEC0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r6, #0
 	mov r5, r0
 	mov r7, r6
@@ -1481,7 +1481,7 @@ _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit: ; 0x020F0BCC
 	cmp r0, #0
 	bne _020F0C24
 	mov r0, r5
-	bl FUN_0206d8b8
+	bl _ZN4Unit20getNormalPositionIdxEv
 	cmp r0, #1
 	bne _020F0C28
 _020F0C24:

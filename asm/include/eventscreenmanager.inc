@@ -58,7 +58,7 @@
 .public _ZN9CUtilGame14isEventPlayingEv
 .public _ZN9CUtilGame21getCurrentShootRecordEv
 .public _Z7GetUniti
-.public FUN_0206d6b0
+.public _ZN4Unit10isHomeSideEv
 .public _ZN14CScreenManager14getCurSceneSubEv
 .public gUtilGame
 .public gGameData
@@ -71,7 +71,7 @@
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public FUN_ov132_02143114
 .public FUN_ov132_021447ec
-.public FUN_0204a2c4
+.public _ZN11CLogicThink14getCommandInfoEt
 .public gLogicThink
 .public unk_020AF818
 .public FUN_0203000c

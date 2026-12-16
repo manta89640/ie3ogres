@@ -1246,7 +1246,7 @@ FUN_ov0_020bdbf8: ; 0x020BDBF8
 	mov r4, r0
 	add r0, r4, #0x148
 	add r0, r0, #0xc00
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	add r0, r4, #0x2a0
 	bl FUN_ov0_020d182c
 	mov r0, r4
@@ -1263,7 +1263,7 @@ FUN_ov0_020bdc2c: ; 0x020BDC2C
 	mov r4, r0
 	add r0, r4, #0x148
 	add r0, r0, #0xc00
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	add r0, r4, #0x2a0
 	bl FUN_ov0_020d182c
 	mov r0, r4
@@ -7654,7 +7654,7 @@ _020C3484:
 	ldr r0, [r4]
 	mov r2, r5
 	mov r1, r1, lsr #0x10
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	addeq r0, r10, #1
 	moveq r0, r0, lsl #0x10
@@ -7836,12 +7836,12 @@ _020C3714:
 	bl _Z18FindActiveUnitByNoti
 	mov r1, r5
 	mov r6, r0
-	bl FUN_0206cd90
+	bl _ZN4Unit9getItemIdEi
 	cmp r0, r4
 	beq _020C374C
 	mov r0, r6
 	mov r1, r11
-	bl FUN_0206cd90
+	bl _ZN4Unit9getItemIdEi
 	cmp r0, r4
 	bne _020C3758
 _020C374C:
@@ -7886,12 +7886,12 @@ _020C37BC:
 	bl _Z18FindActiveUnitByNoti
 	mov r1, r5
 	mov r6, r0
-	bl FUN_0206cd90
+	bl _ZN4Unit9getItemIdEi
 	cmp r0, #0x104
 	beq _020C37F4
 	mov r0, r6
 	mov r1, r4
-	bl FUN_0206cd90
+	bl _ZN4Unit9getItemIdEi
 	cmp r0, #0x104
 	bne _020C37FC
 _020C37F4:
@@ -7937,12 +7937,12 @@ _020C3868:
 	bl _Z18FindActiveUnitByNoti
 	mov r1, r5
 	mov r6, r0
-	bl FUN_0206cd90
+	bl _ZN4Unit9getItemIdEi
 	cmp r0, r4
 	beq _020C38A0
 	mov r0, r6
 	mov r1, r11
-	bl FUN_0206cd90
+	bl _ZN4Unit9getItemIdEi
 	cmp r0, r4
 	bne _020C38AC
 _020C38A0:
@@ -16007,7 +16007,7 @@ _020CA99C:
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 _020CAA1C:
 	mov r0, r6
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	mov r3, r0
 	mov r0, r7
 	add r1, r5, #0xb
@@ -16042,7 +16042,7 @@ _020CAA1C:
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 _020CAAA4:
 	mov r0, r6
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	mov r8, r0
 	mov r0, r6
 	bl _ZN4Unit8getMaxStEv
@@ -16054,7 +16054,7 @@ _020CAAA4:
 	mov r3, #5
 	bl FUN_ov0_020ca764
 	mov r0, r6
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r8, r0
 	mov r0, r6
 	bl _ZN4Unit8getMaxTpEv
@@ -16479,7 +16479,7 @@ FUN_ov0_020cb0bc: ; 0x020CB0BC
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #8
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	bl _ZdlPv
 	mov r0, r4

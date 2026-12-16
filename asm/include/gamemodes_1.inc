@@ -32,7 +32,7 @@
 .public ov0_020D5D10
 .public ov0_020D5E48
 .public FUN_ov0_020d182c
-.public FUN_0206c110
+.public _ZN8CUnitManD1Ev
 .public _ZN8Graphics17IsAnyScreenFadingEv
 .public FUN_02029d64
 .public FS_UnloadOverlay

@@ -384,7 +384,7 @@ _0211A3D0:
 	mov r0, #1
 	strh r0, [r1, #0xa6]
 	mov r0, r6
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mla r1, r8, r4, r10
 	strh r0, [r1, #0xa8]
 	mov r0, r6
@@ -392,7 +392,7 @@ _0211A3D0:
 	mla r1, r8, r4, r10
 	strh r0, [r1, #0xaa]
 	mov r0, r6
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	mla r1, r8, r4, r10
 	strh r0, [r1, #0xac]
 	mov r0, r6

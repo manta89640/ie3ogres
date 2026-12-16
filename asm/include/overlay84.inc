@@ -1,4 +1,4 @@
-.public FUN_02046744
+.public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public FUN_ov16_020f0a30
 .public FUN_ov16_020f0920
@@ -76,9 +76,9 @@
 .public g3DSpriteCtrl
 .public FUN_ov16_021174ac
 .public FUN_ov16_0210e29c
-.public FUN_0206d4fc
+.public _ZN4Unit14getWirelessAidEv
 .public FUN_ov16_020f08a4
-.public FUN_0206d6b0
+.public _ZN4Unit10isHomeSideEv
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public FUN_ov126_02136ac4

@@ -499,7 +499,7 @@ _0211A584:
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, #0x8000
 _0211A59C:
-	bl FUN_0206e18c
+	bl _Z20UnitSaveAddLockFlagsP12st_unit_savet
 	b _0211A610
 _0211A5A4:
 	bl _ZN4Unit11getSaveDataEv
@@ -533,7 +533,7 @@ _0211A604:
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, #0x4000
 _0211A60C:
-	bl FUN_0206e20c
+	bl _Z23UnitSaveRemoveLockFlagsP12st_unit_savet
 _0211A610:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -1256,7 +1256,7 @@ FUN_ov57_0211af3c: ; 0x0211AF3C
 	cmp r6, #0xc
 	blt _0211AFD8
 	mov r0, r5
-	bl FUN_0206d484
+	bl _ZN4Unit13isLockFlag100Ev
 	cmp r0, #0
 	movne r0, #0xa
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
@@ -1266,7 +1266,7 @@ _0211AFD8:
 	cmp r6, #0xb
 	bgt _0211AFFC
 	mov r0, r5
-	bl FUN_0206d454
+	bl _ZN4Unit12isLockFlag20Ev
 	cmp r0, #0
 	movne r0, #0xb
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
@@ -1281,7 +1281,7 @@ _0211AFFC:
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 _0211B01C:
 	mov r0, r5
-	bl FUN_0206d494
+	bl _ZN4Unit13isLockFlag200Ev
 	cmp r0, #0
 	movne r0, #9
 	moveq r0, #0
@@ -2742,7 +2742,7 @@ FUN_ov57_0211c3b4: ; 0x0211C3B4
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r0, _0211C4C8 ; =gLogicThink
-	bl FUN_020731d0
+	bl _ZN11CLogicThink22isWirelessBattleClientEv
 	cmp r0, #0
 	ldreq r0, _0211C4CC ; =0x02099E98
 	ldreqb r0, [r0]
@@ -2756,7 +2756,7 @@ _0211C410:
 	ldr r0, [r0, #0x4e4]
 	cmp r0, #0
 	beq _0211C42C
-	bl FUN_0206d714
+	bl _ZN4Unit15isStatusFlag400Ev
 	cmp r0, #0
 	bne _0211C438
 _0211C42C:
@@ -4720,7 +4720,7 @@ _0211E004:
 	cmp r1, r0
 	add r0, r10, r6, lsl #2
 	ldr r0, [r0, #0x4e4]
-	bl FUN_0206d714
+	bl _ZN4Unit15isStatusFlag400Ev
 	cmp r0, #0
 	beq _0211E0A4
 	cmp r7, #0
@@ -4760,12 +4760,12 @@ _0211E0A4:
 	beq _0211E188
 	add r0, r10, r6, lsl #2
 	ldr r0, [r0, #0x4e4]
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	bne _0211E188
 	add r0, r10, r6, lsl #2
 	ldr r0, [r0, #0x4e4]
-	bl FUN_0206d4fc
+	bl _ZN4Unit14getWirelessAidEv
 	bl FUN_ov16_020f08a4
 	add r1, r10, r6, lsl #2
 	mov r5, r0
@@ -4777,13 +4777,13 @@ _0211E0A4:
 	add r0, r10, r6, lsl #2
 	ldr r0, [r0, #0x4e4]
 	bne _0211E114
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	addeq r11, r5, #5
 	addne r11, r5, #1
 	b _0211E120
 _0211E114:
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	addeq r11, r5, #9
 _0211E120:
@@ -7649,15 +7649,15 @@ _0212091C:
 	mov r0, r6
 	mov r1, r7
 	mov r2, r7
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _02120954:
 	mov r0, r6
 	mov r1, r7
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	mov r1, r0
 	mov r0, r6
 	mov r2, r7
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _02120970:
 	add r0, r9, #1
 	mov r0, r0, lsl #0x10
@@ -7678,7 +7678,7 @@ _02120994:
 	movs r6, r0
 	beq _021209E0
 	mov r1, r5
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	cmp r0, #0
 	bne _021209E0
 	mov r0, r4
@@ -7688,7 +7688,7 @@ _02120994:
 	mov r1, r0
 	mov r0, r6
 	mov r2, r5
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _021209E0:
 	add r0, r9, #1
 	mov r0, r0, lsl #0x10
@@ -8876,7 +8876,7 @@ FUN_ov57_02121acc: ; 0x02121ACC
 	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r11, r0
 	mov r0, r5
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r6, r0
 	bl _Z14GetUserTeamIdxv
 	mov r7, r0

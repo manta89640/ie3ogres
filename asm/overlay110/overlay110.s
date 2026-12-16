@@ -490,7 +490,7 @@ _0212536C:
 	mov r1, r0
 	ldr r0, [r9, #0x30]
 	add r0, r0, r7
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0
 	ldr r0, [r9, #0x30]
@@ -1369,7 +1369,7 @@ _0212603C:
 _0212605C:
 	mov r0, r6
 	mov r1, r8
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r9, r0
 	bne _021260DC
 	ldr r1, [r5, #0x88]
@@ -1425,7 +1425,7 @@ _0212610C:
 _0212612C:
 	mov r0, r6
 	mov r1, r8
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r9, r0
 	bne _021261AC
 	ldr r1, [r5, #0x88]

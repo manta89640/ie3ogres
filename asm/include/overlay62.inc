@@ -156,7 +156,7 @@
 .public FUN_ov16_020eee4c
 .public FUN_ov16_020ee278
 .public FUN_ov16_020eebb0
-.public FUN_ov16_020eeb24
+.public _ZN11CLogicThink17equipUnitItemByNoEttii
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public unk_020A1612
 .public _ZdlPv

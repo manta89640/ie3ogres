@@ -19,7 +19,6 @@ ie3ogre_asm += files(
     'init/arm9_init_020875a8.s',
     'init/arm9_init_020875fc.s',
     'init/arm9_init_02087650.s',
-    'init/arm9_init_020876a4.s',
     'init/arm9_init_020876f8.s',
     'init/arm9_init_020877a0.s',
     'overlay0/overlay0.s',
@@ -170,6 +169,5 @@ ie3ogre_asm += files(
     'middleware.s',
     'recordmanager.s',
     'scenedirection.s',
-    'unitmanager.s',
     'wirelessutil.s'
 )

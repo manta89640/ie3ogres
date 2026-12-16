@@ -104,7 +104,7 @@
 .public FUN_020739e4
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public FUN_ov16_0210eb3c
-.public FUN_0206cdf8
+.public _ZN4Unit8getSpCmdEi
 .public FUN_ov16_0210e3f0
 .public _ZdlPv
 .public FX_Sqrt

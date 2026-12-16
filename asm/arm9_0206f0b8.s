@@ -874,7 +874,7 @@ FUN_0206fca4: ; 0x0206FCA4
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r4
 	mov r1, #0x80
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 	mov r2, #3
 	mov r0, r5
 	mov r1, r4
@@ -1165,7 +1165,7 @@ _020700E8:
 _020700EC:
 	mov r0, r7
 	mov r1, r4
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 	mov r0, r10
 	mov r1, r7
 _02070100:
@@ -1268,7 +1268,7 @@ _02070214:
 	ldrh r1, [r8, r0]
 	ldr r0, _02070394 ; =gUnitMan
 	mov r2, #0
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	bne _0207033C
 _02070260:
@@ -1310,7 +1310,7 @@ _020702B4:
 	ldrb r1, [r1, #3]
 	mov r10, r0
 	mov r2, #0
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 	cmp r4, #0
 	mov r0, r10
 	beq _0207030C
@@ -1925,7 +1925,7 @@ _02070B58:
 	mov r1, r10, lsl #0x10
 	mov r1, r1, lsr #0x10
 	mov r2, #0
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	beq _02070BB4
 	ldr r0, [sp, #0x3c]
@@ -2271,13 +2271,13 @@ _0207105C:
 	bne _020710B8
 	mov r0, r8
 	mov r1, r7
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	cmp r0, #0
 	beq _020710B8
 	ldrh r1, [r8, #0x4e]
 	ldr r0, [r4]
 	mov r2, r7
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	beq _020710B8
 	mov r0, r11
@@ -2289,7 +2289,7 @@ _020710B8:
 	add r9, r9, #1
 _020710BC:
 	ldr r0, [r4]
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	cmp r9, r0
 	blt _0207105C
 _020710CC:
@@ -2446,22 +2446,22 @@ _020712DC:
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r9
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r8
-	bl FUN_0206e7e4
+	bl _Z18UnitSaveSetTeamIdxP12st_unit_savei
 	mov r0, r7
 	mov r1, #0x8000
-	bl FUN_0206d434
+	bl _ZN4Unit12hasLockFlagsEt
 	cmp r0, #0
 	mov r0, r7
 	mov r1, #0x2000
 	beq _02071334
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 	b _02071338
 _02071334:
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 _02071338:
 	str r4, [sp]
 	mov r0, r11
@@ -3155,11 +3155,11 @@ FUN_02071c20: ; 0x02071C20
 	ldr r0, [r0]
 	mov r1, r7
 	mov r3, r2
-	bl FUN_0206c300
+	bl _ZN8CUnitMan7addUnitEsiti
 	mov r5, r0
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r8
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	cmp r6, #0
 	beq _02071CA8
 	mov r0, r6
@@ -3178,7 +3178,7 @@ _02071CB8:
 	ldr r1, _02071D6C ; =0x0000FFFF
 	mov r0, r5
 	strh r2, [r5, #0x94]
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 	mov r0, r5
 	mov r1, #0x21
 	bl _ZN4Unit14addStatusFlagsEt
@@ -3204,7 +3204,7 @@ _02071D20:
 	bl _ZN4Unit11getSaveDataEv
 	mov r2, r4
 	mov r1, #3
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	mov r0, #4
 	mov r6, #1
 	str r0, [sp]
@@ -3234,7 +3234,7 @@ FUN_02071d74: ; 0x02071D74
 	mov r2, r3
 	ldr r0, [r0]
 	mov r3, r12
-	bl FUN_0206c300
+	bl _ZN8CUnitMan7addUnitEsiti
 	cmp r0, #0
 	ldrneb r1, [sp, #0xc]
 	strneb r1, [r0, #0x83]
@@ -3289,7 +3289,7 @@ _02071E18:
 	cmp r0, #0
 	bne _02071E4C
 	mov r0, r4
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	moveq r0, r5
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -3303,7 +3303,7 @@ _02071E4C:
 _02071E64:
 	mov r0, r4
 	bl _Z7GetUniti
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -3338,7 +3338,7 @@ _02071EB8:
 	cmp r0, #0
 	bne _02071EEC
 	mov r0, r4
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	moveq r0, r5
 	ldmeqfd sp!, {r3, r4, r5, pc}
@@ -3371,7 +3371,7 @@ _02071F24:
 	cmp r0, #0
 	bne _02071F58
 	mov r0, r4
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	moveq r0, r5
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -3385,7 +3385,7 @@ _02071F58:
 _02071F70:
 	mov r0, r4
 	bl _Z7GetUniti
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -3543,12 +3543,12 @@ _02072174:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_02072118
 
-	arm_func_start FUN_0207217c
-FUN_0207217c: ; 0x0207217C
+	arm_func_start _ZN11CLogicThink21getCommandGrowthTableEh
+_ZN11CLogicThink21getCommandGrowthTableEh: ; 0x0207217C
 	ldr r12, _02072184 ; =FUN_02072118
 	bx r12
 _02072184: .word FUN_02072118
-	arm_func_end FUN_0207217c
+	arm_func_end _ZN11CLogicThink21getCommandGrowthTableEh
 
 	arm_func_start FUN_02072188
 FUN_02072188: ; 0x02072188
@@ -3556,19 +3556,19 @@ FUN_02072188: ; 0x02072188
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r0, r6
 	mov r1, r5
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r1, r0
 	mov r0, r6
 	mov r2, r4
-	bl FUN_020721bc
+	bl _ZN11CLogicThink21getCommandGrowthGradeEP12SCommandInfoh
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_02072188
 
-	arm_func_start FUN_020721bc
-FUN_020721bc: ; 0x020721BC
+	arm_func_start _ZN11CLogicThink21getCommandGrowthGradeEP12SCommandInfoh
+_ZN11CLogicThink21getCommandGrowthGradeEP12SCommandInfoh: ; 0x020721BC
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r3, [r0, #0x83c]
 	mov r4, r2
@@ -3589,7 +3589,7 @@ _020721FC:
 	add r1, r7, #2
 	mov r0, r6
 	and r1, r1, #0xff
-	bl FUN_0204b1dc
+	bl _ZN19SCommandGrowthTable15getInitialCountEh
 	cmp r0, #0xff
 	beq _0207221C
 	cmp r4, r0
@@ -3609,7 +3609,7 @@ _0207223C:
 	moveq r5, #0x14
 	mov r0, r5
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_020721bc
+	arm_func_end _ZN11CLogicThink21getCommandGrowthGradeEP12SCommandInfoh
 
 	arm_func_start FUN_0207224c
 FUN_0207224c: ; 0x0207224C
@@ -3624,7 +3624,7 @@ FUN_0207224c: ; 0x0207224C
 _0207226C:
 	mov r0, r6
 	mov r1, r4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r5, r0
 	bne _020722A0
 	mov r0, r6
@@ -3648,7 +3648,7 @@ FUN_020722b4: ; 0x020722B4
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
-	bl FUN_020721bc
+	bl _ZN11CLogicThink21getCommandGrowthGradeEP12SCommandInfoh
 	movs r4, r0
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -4229,7 +4229,7 @@ _02072988:
 	beq _020729B4
 	ldr r0, [r8]
 	mov r2, r9
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	addeq r6, r6, #1
 _020729B4:
@@ -4478,7 +4478,7 @@ _02072C58:
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	mla r0, r8, r4, r5
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	add r8, r8, #1
 _02072CC0:
 	add r7, r7, #1
@@ -4544,11 +4544,11 @@ _02072D78:
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	mov r0, r10
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	ldrb r1, [r10, #0x57]
 	mov r0, r10
 	add r9, r9, #1
-	bl FUN_0206e84c
+	bl _Z22UnitSaveSetPositionIdxP12st_unit_saveh
 _02072DB8:
 	add r8, r8, #1
 	cmp r8, #0x10
@@ -4568,7 +4568,7 @@ FUN_02072dcc: ; 0x02072DCC
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _02073168 ; =0x0209A11C
 	ldr r0, [r0]
-	bl FUN_0206c62c
+	bl _ZN8CUnitMan13clearAllUnitsEv
 	add r0, r9, #0x2ec
 	add r0, r0, #0x3800
 	add r1, r10, #0x24
@@ -4618,7 +4618,7 @@ FUN_02072dcc: ; 0x02072DCC
 	mov r6, #0
 	mov r0, r10
 	mov r1, r6
-	bl FUN_020740a4
+	bl _ZN11CLogicThink17updateUnitSaveCrcEP12st_unit_save
 	add r8, sp, #0x4c
 	mov r0, r8
 	mov r7, r6
@@ -4713,7 +4713,7 @@ _02072FA8:
 	mov r1, r0, lsr #0x10
 	mla r2, r6, r4, r8
 	ldr r0, _0207317C ; =gLogicThink
-	bl FUN_02073f10
+	bl _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData
 _0207301C:
 	add r6, r6, #1
 _02073020:
@@ -4784,11 +4784,11 @@ _020730F8:
 	movs r5, r0
 	beq _02073120
 	mov r1, r4
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	mov r1, r0
 	mov r0, r5
 	mov r2, r4
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _02073120:
 	add r6, r6, #1
 _02073124:
@@ -4846,8 +4846,8 @@ _ZN11CLogicThink12FUN_020731a4Ev: ; 0x020731A4
 _020731B0: .word FUN_02073e7c
 	arm_func_end _ZN11CLogicThink12FUN_020731a4Ev
 
-	arm_func_start FUN_020731b4
-FUN_020731b4: ; 0x020731B4
+	arm_func_start _ZN11CLogicThink20isWirelessBattleHostEv
+_ZN11CLogicThink20isWirelessBattleHostEv: ; 0x020731B4
 	ldr r0, _020731CC ; =0x0209A454
 	ldrb r0, [r0, #0x30]
 	cmp r0, #0
@@ -4855,10 +4855,10 @@ FUN_020731b4: ; 0x020731B4
 	moveq r0, #0
 	bx lr
 _020731CC: .word gSceneParams
-	arm_func_end FUN_020731b4
+	arm_func_end _ZN11CLogicThink20isWirelessBattleHostEv
 
-	arm_func_start FUN_020731d0
-FUN_020731d0: ; 0x020731D0
+	arm_func_start _ZN11CLogicThink22isWirelessBattleClientEv
+_ZN11CLogicThink22isWirelessBattleClientEv: ; 0x020731D0
 	ldr r0, _020731E8 ; =0x0209A454
 	ldrb r0, [r0, #0x31]
 	cmp r0, #0
@@ -4866,7 +4866,7 @@ FUN_020731d0: ; 0x020731D0
 	moveq r0, #0
 	bx lr
 _020731E8: .word gSceneParams
-	arm_func_end FUN_020731d0
+	arm_func_end _ZN11CLogicThink22isWirelessBattleClientEv
 
 	arm_func_start FUN_020731ec
 FUN_020731ec: ; 0x020731EC
@@ -4878,7 +4878,7 @@ FUN_020731ec: ; 0x020731EC
 	beq _02073218
 	cmp r7, #0
 	bne _0207321C
-	bl FUN_020731b4
+	bl _ZN11CLogicThink20isWirelessBattleHostEv
 	cmp r0, #0
 	beq _0207321C
 _02073218:
@@ -5453,7 +5453,7 @@ _02073958:
 	cmp r1, #0
 	beq _020739B8
 	mov r0, r4
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r0, #0
 	beq _020739B8
 	cmp r5, #9
@@ -5749,8 +5749,8 @@ _02073D1C: .word 0x000082ED
 _02073D20: .word 0x0000838E
 	arm_func_end FUN_02073a1c
 
-	arm_func_start FUN_02073d24
-FUN_02073d24: ; 0x02073D24
+	arm_func_start _ZN15SUnitThinkState4initEi
+_ZN15SUnitThinkState4initEi: ; 0x02073D24
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r4, #0
@@ -5777,7 +5777,7 @@ FUN_02073d24: ; 0x02073D24
 	strb r5, [r6, #0x2f]
 	strb r4, [r6, #0x8a]
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_02073d24
+	arm_func_end _ZN15SUnitThinkState4initEi
 
 	arm_func_start FUN_02073d8c
 FUN_02073d8c: ; 0x02073D8C
@@ -5957,8 +5957,8 @@ FUN_02073f08: ; 0x02073F08
 	bx lr
 	arm_func_end FUN_02073f08
 
-	arm_func_start FUN_02073f10
-FUN_02073f10: ; 0x02073F10
+	arm_func_start _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData
+_ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData: ; 0x02073F10
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x6c
 	mov r0, r1
@@ -5973,7 +5973,7 @@ FUN_02073f10: ; 0x02073F10
 	add r4, sp, #0
 	mov r1, r6
 	mov r0, r4
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	mov r0, r5
 	str r4, [r5, #0x68]
 	bl _ZN4Unit11getSaveDataEv
@@ -5983,32 +5983,32 @@ FUN_02073f10: ; 0x02073F10
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, #1
-	bl FUN_0206eabc
+	bl _Z19UnitSaveSetRateFlagP12st_unit_saveh
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	ldrb r1, [r7, #0x3e]
-	bl FUN_0206eb24
+	bl _Z23UnitSaveSetShootPercentP12st_unit_saveh
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	ldrb r1, [r7, #0x40]
-	bl FUN_0206eb8c
+	bl _Z22UnitSaveSetPassPercentP12st_unit_saveh
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	ldrb r1, [r7, #0x42]
-	bl FUN_0206ebf4
+	bl _Z23UnitSaveSetSkillPercentP12st_unit_saveh
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	ldrb r1, [r7, #0x44]
-	bl FUN_0206ec5c
+	bl _Z22UnitSaveSetMovePercentP12st_unit_saveh
 _02073FB4:
 	mov r0, r5
 	str r6, [r5, #0x68]
 	bl _ZN4Unit11getSaveDataEv
 	add r1, sp, #0
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	add sp, sp, #0x6c
 	ldmfd sp!, {r4, r5, r6, r7, pc}
-	arm_func_end FUN_02073f10
+	arm_func_end _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData
 
 	arm_func_start FUN_02073fd0
 FUN_02073fd0: ; 0x02073FD0
@@ -6080,8 +6080,8 @@ FUN_02074078: ; 0x02074078
 _02074084: .word unk_020A1640
 	arm_func_end FUN_02074078
 
-	arm_func_start FUN_02074088
-FUN_02074088: ; 0x02074088
+	arm_func_start _ZN11CLogicThink21isUnitSaveCrcDisabledEv
+_ZN11CLogicThink21isUnitSaveCrcDisabledEv: ; 0x02074088
 	ldr r0, _020740A0 ; =0x020A1640
 	ldrb r0, [r0, #0x178]
 	cmp r0, #0
@@ -6089,10 +6089,10 @@ FUN_02074088: ; 0x02074088
 	moveq r0, #0
 	bx lr
 _020740A0: .word unk_020A1640
-	arm_func_end FUN_02074088
+	arm_func_end _ZN11CLogicThink21isUnitSaveCrcDisabledEv
 
-	arm_func_start FUN_020740a4
-FUN_020740a4: ; 0x020740A4
+	arm_func_start _ZN11CLogicThink17updateUnitSaveCrcEP12st_unit_save
+_ZN11CLogicThink17updateUnitSaveCrcEP12st_unit_save: ; 0x020740A4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	ldr r6, _02074200 ; =0x0209A11C
 	mov r5, r0
@@ -6100,22 +6100,22 @@ FUN_020740a4: ; 0x020740A4
 	mov r4, r1
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, [r6]
-	bl FUN_0206c884
+	bl _ZN8CUnitMan7getCrcsEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	cmp r4, #0
 	ldr r0, [r6]
 	beq _0207413C
 	mov r1, r4
-	bl FUN_0206c820
+	bl _ZN8CUnitMan13isManagedSaveEP12st_unit_save
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, [r6]
-	bl FUN_0206c818
+	bl _ZN8CUnitMan13getSavesStartEv
 	sub r2, r4, r0
 	ldr r1, _02074204 ; =0x2F684BDB
 	mov r0, r5
@@ -6129,14 +6129,14 @@ FUN_020740a4: ; 0x020740A4
 	mov r2, r0
 	ldr r0, [r6]
 	mov r1, r7
-	bl FUN_0206c86c
+	bl _ZN8CUnitMan6setCrcEim
 	b _02074194
 _0207413C:
-	bl FUN_0206c818
+	bl _ZN8CUnitMan13getSavesStartEv
 	mov r8, r0
 	ldr r0, [r6]
 	mov r9, #0
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	cmp r0, #0
 	ble _02074194
 	mov r7, #0x6c
@@ -6149,22 +6149,22 @@ _02074160:
 	mov r2, r0
 	ldr r0, [r6]
 	mov r1, r9
-	bl FUN_0206c86c
+	bl _ZN8CUnitMan6setCrcEim
 	ldr r0, [r6]
 	add r9, r9, #1
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	cmp r9, r0
 	blt _02074160
 _02074194:
 	ldr r4, _02074200 ; =0x0209A11C
 	ldr r0, [r4]
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	mov r8, r0, lsl #2
 	ldr r0, [r4]
-	bl FUN_0206c884
+	bl _ZN8CUnitMan7getCrcsEv
 	mov r7, r0
 	ldr r0, [r4]
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	add r1, r7, r0, lsl #2
 	mov r6, #0x1a
 	ldr r0, _02074208 ; =0x02091748
@@ -6177,7 +6177,7 @@ _02074194:
 	mov r2, r7
 	bl FUN_0207401c
 	ldr r0, [r4]
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	add r0, r7, r0, lsl #2
 	mov r1, r5
 	mov r2, r6
@@ -6186,10 +6186,10 @@ _02074194:
 _02074200: .word gActiveUnitMan
 _02074204: .word 0x2F684BDB
 _02074208: .word unk_02091748
-	arm_func_end FUN_020740a4
+	arm_func_end _ZN11CLogicThink17updateUnitSaveCrcEP12st_unit_save
 
-	arm_func_start FUN_0207420c
-FUN_0207420c: ; 0x0207420C
+	arm_func_start _ZN11CLogicThink17verifyUnitSaveCrcEP12st_unit_save
+_ZN11CLogicThink17verifyUnitSaveCrcEP12st_unit_save: ; 0x0207420C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	ldr r5, _02074394 ; =0x0209A11C
 	mov r10, r0
@@ -6197,22 +6197,22 @@ FUN_0207420c: ; 0x0207420C
 	mov r6, r1
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, [r5]
-	bl FUN_0206c884
+	bl _ZN8CUnitMan7getCrcsEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	cmp r6, #0
 	ldr r0, [r5]
 	beq _020742B8
 	mov r1, r6
-	bl FUN_0206c820
+	bl _ZN8CUnitMan13isManagedSaveEP12st_unit_save
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, [r5]
-	bl FUN_0206c818
+	bl _ZN8CUnitMan13getSavesStartEv
 	sub r2, r6, r0
 	ldr r1, _02074398 ; =0x2F684BDB
 	mov r0, r10
@@ -6226,7 +6226,7 @@ FUN_0207420c: ; 0x0207420C
 	mov r6, r0
 	ldr r0, [r5]
 	mov r1, r4
-	bl FUN_0206c878
+	bl _ZN8CUnitMan6getCrcEi
 	cmp r6, r0
 	beq _02074328
 	mov r0, r10
@@ -6234,11 +6234,11 @@ FUN_0207420c: ; 0x0207420C
 	bl FUN_02074044
 	b _02074328
 _020742B8:
-	bl FUN_0206c818
+	bl _ZN8CUnitMan13getSavesStartEv
 	mov r8, r0
 	ldr r0, [r5]
 	mov r9, #0
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	cmp r0, #0
 	ble _02074328
 	mov r7, #0x6c
@@ -6252,7 +6252,7 @@ _020742E0:
 	mov r6, r0
 	ldr r0, [r5]
 	mov r1, r9
-	bl FUN_0206c878
+	bl _ZN8CUnitMan6getCrcEi
 	cmp r6, r0
 	beq _02074314
 	mov r0, r10
@@ -6261,19 +6261,19 @@ _020742E0:
 _02074314:
 	ldr r0, [r5]
 	add r9, r9, #1
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	cmp r9, r0
 	blt _020742E0
 _02074328:
 	ldr r4, _02074394 ; =0x0209A11C
 	ldr r0, [r4]
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	mov r5, r0, lsl #2
 	ldr r0, [r4]
-	bl FUN_0206c884
+	bl _ZN8CUnitMan7getCrcsEv
 	mov r7, r0
 	ldr r0, [r4]
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	add r1, r7, r0, lsl #2
 	mov r6, #0x1a
 	ldr r0, _0207439C ; =0x02091764
@@ -6286,7 +6286,7 @@ _02074328:
 	mov r2, r7
 	bl FUN_02073fd0
 	ldr r0, [r4]
-	bl FUN_0206c2f8
+	bl _ZN8CUnitMan12getUnitCountEv
 	add r0, r7, r0, lsl #2
 	mov r1, r5
 	mov r2, r6
@@ -6295,7 +6295,7 @@ _02074328:
 _02074394: .word gActiveUnitMan
 _02074398: .word 0x2F684BDB
 _0207439C: .word unk_02091764
-	arm_func_end FUN_0207420c
+	arm_func_end _ZN11CLogicThink17verifyUnitSaveCrcEP12st_unit_save
 
 	arm_func_start FUN_020743a0
 FUN_020743a0: ; 0x020743A0
@@ -6384,7 +6384,7 @@ FUN_02074478: ; 0x02074478
 	bl FUN_02074078
 	mov r0, r5
 	mov r1, r4
-	bl FUN_020740a4
+	bl _ZN11CLogicThink17updateUnitSaveCrcEP12st_unit_save
 	mov r0, r5
 	bl FUN_020743a0
 	mov r0, r5
@@ -6403,7 +6403,7 @@ FUN_020744b4: ; 0x020744B4
 	bl FUN_02074078
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0207420c
+	bl _ZN11CLogicThink17verifyUnitSaveCrcEP12st_unit_save
 	mov r0, r5
 	bl FUN_020743c8
 	mov r0, r5

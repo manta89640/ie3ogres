@@ -58,7 +58,7 @@
 .public _s32_div_f
 .public MI_CpuFill8
 .public _ZN4Unit8isActiveEv
-.public FUN_0206d8c8
+.public _ZN4Unit20getClientPositionIdxEv
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN12C3DPlaneCtrl9setTexAllEih
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
@@ -150,7 +150,7 @@
 .public gWirelessSendPacket
 .public unk_0209A4E4
 .public _ZN13CWirelessUtil11getLocalAidEv
-.public FUN_02046744
+.public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public FUN_ov16_020f0a30
 .public _Z21GetWirelessRecvPacketii
 .public FUN_ov1_020db97c

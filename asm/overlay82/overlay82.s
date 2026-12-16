@@ -135,7 +135,7 @@ FUN_ov82_0211a098: ; 0x0211A098
 	mov r4, r0
 	mov r0, r8
 	mov r5, #0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	str r0, [sp, #4]
 	mov r0, r8
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -425,7 +425,7 @@ _0211A4AC:
 	ldrne r1, [r7, #0x84]
 	cmpne r1, #0
 	beq _0211A550
-	bl FUN_0206d554
+	bl _ZN4Unit20getActiveWirelessAidEv
 	cmp r9, r0
 	bne _0211A550
 	add r1, r5, r10, lsl #2
@@ -4662,7 +4662,7 @@ FUN_ov82_0211e090: ; 0x0211E090
 	mov r6, r0
 	mov r0, r5
 	mov r4, #0
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r11, r0
 	mov r0, r5
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -4842,7 +4842,7 @@ FUN_ov82_0211e338: ; 0x0211E338
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	ldr r4, _0211E3E0 ; =0x0209AEC0
 	mov r0, r4
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r6, r0
 	mov r0, r4
 	bl _ZN13CWirelessUtil11getLocalAidEv
@@ -6026,11 +6026,11 @@ _0211F3F8:
 	mov r5, #1
 	ldr r0, [sp, #0x14]
 	mov r1, r5
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	mov r6, r0
 	ldr r0, [sp, #0xc]
 	mov r1, r5
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	str r0, [sp]
 	add r1, sp, #0x3c
 	add r5, sp, #0x4c

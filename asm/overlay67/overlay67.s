@@ -1211,7 +1211,7 @@ _0211AF54:
 	cmp r0, #1
 	bne _0211AF8C
 	mov r0, r9
-	bl FUN_0206d8c8
+	bl _ZN4Unit20getClientPositionIdxEv
 	cmp r0, #1
 	ldreqh r5, [r9, #0x4e]
 	beq _0211AF98
@@ -4577,7 +4577,7 @@ FUN_ov67_0211de58: ; 0x0211DE58
 	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r5, r0
 	mov r0, r6
-	bl FUN_02046744
+	bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
 	mov r6, r0
 	bl _Z14GetUserTeamIdxv
 	ldr r1, [r10, #0xc]

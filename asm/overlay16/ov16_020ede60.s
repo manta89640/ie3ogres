@@ -60,7 +60,7 @@ _020EDEE4:
 _020EDF00:
 	mov r0, r5
 	mov r1, r8
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	movs r6, r0
 	beq _020EDF3C
 	mov r9, r4
@@ -68,7 +68,7 @@ _020EDF00:
 _020EDF1C:
 	mov r0, r6
 	mov r1, r9
-	bl FUN_0206cd90
+	bl _ZN4Unit9getItemIdEi
 	cmp r10, r0
 	addeq r7, r7, #1
 	add r9, r9, #1
@@ -678,7 +678,7 @@ _020EE654: ; jump table
 	b _020EE82C ; case 30
 _020EE6D0:
 	mov r0, r5
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN4Unit8getMaxStEv
@@ -689,7 +689,7 @@ _020EE6D0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020EE6F8:
 	mov r0, r5
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN4Unit8getMaxTpEv
@@ -700,14 +700,14 @@ _020EE6F8:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020EE720:
 	mov r0, r5
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN4Unit8getMaxStEv
 	cmp r4, r0
 	blt _020EE758
 	mov r0, r5
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN4Unit8getMaxTpEv
@@ -751,7 +751,7 @@ _020EE7AC:
 _020EE7CC:
 	mov r0, r5
 	mov r1, r6
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r7, r0
 	moveq r0, #8
 	streq r0, [r4]
@@ -766,7 +766,7 @@ _020EE7CC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020EE808:
 	mov r0, r5
-	bl FUN_0206cdbc
+	bl _ZN4Unit16getExtraCmdCountEv
 	cmp r0, #0
 	moveq r0, #0xf
 	streq r0, [r4]
@@ -824,7 +824,7 @@ _020EE890: ; jump table
 	b _020EE9C4 ; case 16
 _020EE8D4:
 	mov r0, r7
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	mov r5, r0
 	mov r0, r4
 	bl FUN_ov16_020eef40
@@ -832,11 +832,11 @@ _020EE8D4:
 	mov r1, r0, lsl #0x10
 	mov r0, r7
 	mov r1, r1, asr #0x10
-	bl FUN_0206cc9c
+	bl _ZN4Unit12setCurrentStEs
 	b _020EEA58
 _020EE900:
 	mov r0, r7
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r5, r0
 	mov r0, r4
 	bl FUN_ov16_020eef40
@@ -845,11 +845,11 @@ _020EE900:
 	mov r0, r7
 	mov r1, r1, asr #0x10
 _020EE924:
-	bl FUN_0206cc44
+	bl _ZN4Unit12setCurrentTpEs
 	b _020EEA58
 _020EE92C:
 	mov r0, r7
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	mov r5, r0
 	mov r0, r4
 	bl FUN_ov16_020eef40
@@ -857,9 +857,9 @@ _020EE92C:
 	mov r1, r0, lsl #0x10
 	mov r0, r7
 	mov r1, r1, asr #0x10
-	bl FUN_0206cc9c
+	bl _ZN4Unit12setCurrentStEs
 	mov r0, r7
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r5, r0
 	mov r0, r4
 	bl FUN_ov16_020eef40
@@ -883,7 +883,7 @@ _020EE994:
 	add r1, r5, #4
 	mov r2, r2, lsr #0x10
 	mov r3, #1
-	bl FUN_0206ceac
+	bl _ZN4Unit13setExtraSpCmdEiti
 	cmp r0, #0
 	bne _020EEA58
 	add sp, sp, #4
@@ -892,7 +892,7 @@ _020EE994:
 _020EE9C4:
 	mov r0, r7
 	add r1, r5, #4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	movs r6, r0
 	addeq sp, sp, #4
 	moveq r0, #0xf
@@ -920,7 +920,7 @@ _020EEA18:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r7
 	add r1, r5, #4
-	bl FUN_0206d0e8
+	bl _ZN4Unit16removeExtraSpCmdEi
 	mov r0, r8
 	mov r1, r4
 	mov r2, #1
@@ -971,7 +971,7 @@ _020EEABC:
 	mov r2, r5, lsl #0x10
 	mov r1, r4
 	mov r2, r2, lsr #0x10
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	ldrb r0, [sp, #0x20]
 	cmp r0, #0
 	beq _020EEB18
@@ -994,8 +994,8 @@ _020EEB18:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov16_020eea8c
 
-	arm_func_start FUN_ov16_020eeb24
-FUN_ov16_020eeb24: ; 0x020EEB24
+	arm_func_start _ZN11CLogicThink17equipUnitItemByNoEttii
+_ZN11CLogicThink17equipUnitItemByNoEttii: ; 0x020EEB24
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r8, r1
@@ -1031,7 +1031,7 @@ FUN_ov16_020eeb24: ; 0x020EEB24
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020EEBA8: .word gUnitMan
 _020EEBAC: .word 0x00000FFF
-	arm_func_end FUN_ov16_020eeb24
+	arm_func_end _ZN11CLogicThink17equipUnitItemByNoEttii
 
 	arm_func_start FUN_ov16_020eebb0
 FUN_ov16_020eebb0: ; 0x020EEBB0
@@ -1058,7 +1058,7 @@ _020EEBE0:
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r5
 	mov r2, r9
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	cmp r4, #0
 	beq _020EEC30
 	mov r0, #3
@@ -1082,7 +1082,7 @@ _020EEC30:
 	mov r6, #0
 	mov r1, r5
 	mov r2, r6
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 	cmp r4, #0
 	beq _020EEC8C
 	mov r0, #3

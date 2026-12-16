@@ -2,8 +2,8 @@
 .public _Z7GetUniti
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204fca0
-.public FUN_0206d9cc
-.public FUN_0206d9b0
+.public _ZN4Unit12setUniformNoEhi
+.public _ZN4Unit12getUniformNoEi
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
@@ -61,7 +61,7 @@
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0204b754
 .public _Z19GetUnitPositionTypeP4Unit
-.public FUN_0206d714
+.public _ZN4Unit15isStatusFlag400Ev
 .public FUN_ov131_0213ad10
 .public _Znam
 .public _ZdaPv

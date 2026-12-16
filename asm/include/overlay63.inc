@@ -38,8 +38,8 @@
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
 .public _Z18FindActiveUnitByNoti
-.public FUN_0206cdf8
-.public FUN_0204a2c4
+.public _ZN4Unit8getSpCmdEi
+.public _ZN11CLogicThink14getCommandInfoEt
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public gLogicThink
@@ -67,11 +67,11 @@
 .public FUN_ov16_02110938
 .public FUN_ov16_02110a04
 .public FUN_0204a74c
-.public FUN_0206d824
+.public _ZN4Unit14getPositionIdxEi
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN4Unit9isOnFieldEv
 .public _ZN11CLogicThink12FUN_020731a4Ev
-.public FUN_0206d150
+.public _ZN4Unit16setSpCmdPartnersEitt
 .public FUN_0204c3e0
 .public FUN_ov16_020f06bc
 .public FUN_0204b540
@@ -140,7 +140,7 @@
 .public FUN_ov16_0210e15c
 .public FUN_ov16_020f5868
 .public _ZN14CSprButtonCtrl6isBusyEv
-.public FUN_0206cd88
+.public _ZN4Unit10getElementEv
 .public FUN_02049fc8
 .public FUN_ov16_02110b0c
 .public FUN_ov16_02110b04

@@ -228,7 +228,7 @@ FUN_02049d0c: ; 0x02049D0C
 	beq _02049D48
 	mov r0, r4
 	mov r1, r8
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r6, r0
 	beq _02049D50
 _02049D48:
@@ -239,10 +239,10 @@ _02049D50:
 	mov r1, r8
 	mov r2, r7
 	mov r3, r7
-	bl FUN_0206d150
+	bl _ZN4Unit16setSpCmdPartnersEitt
 	mov r0, r9
 	mov r1, r6
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r0, #0
 	moveq r0, r7
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -255,24 +255,24 @@ _02049D8C:
 	beq _02049DEC
 	mov r0, r4
 	mov r1, r7
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r6, r0
 	bne _02049DEC
 	mov r0, r4
 	mov r1, r7
 	mov r2, #0
-	bl FUN_0206ce24
+	bl _ZN4Unit12getPartnerNoEii
 	mov r5, #1
 	mov r6, r0
 	mov r0, r4
 	mov r1, r7
 	mov r2, r5
-	bl FUN_0206ce24
+	bl _ZN4Unit12getPartnerNoEii
 	mov r3, r0
 	mov r0, r4
 	mov r1, r8
 	mov r2, r6
-	bl FUN_0206d150
+	bl _ZN4Unit16setSpCmdPartnersEitt
 	mov r0, r5
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _02049DEC:
@@ -283,7 +283,7 @@ _02049DEC:
 	ldrh r3, [sp, #2]
 	mov r0, r4
 	mov r1, r8
-	bl FUN_0206d150
+	bl _ZN4Unit16setSpCmdPartnersEitt
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_02049d0c
@@ -307,7 +307,7 @@ FUN_02049e14: ; 0x02049E14
 _02049E4C:
 	mov r0, r8
 	mov r1, r5
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r0, r7
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -363,7 +363,7 @@ FUN_02049ee8: ; 0x02049EE8
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	mov r1, r5
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r2, r0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -380,14 +380,14 @@ FUN_02049ee8: ; 0x02049EE8
 	mov r1, r5, lsl #0x10
 	mov r0, r6
 	mov r1, r1, lsr #0x10
-	bl FUN_0206cfd0
+	bl _ZN4Unit10learnSpCmdEt
 	movs r9, r0
 	beq _02049FA0
 	mov r8, #0
 _02049F5C:
 	mov r0, r6
 	mov r1, r8
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r5, r0
 	moveq r4, r8
 	beq _02049FA0
@@ -401,7 +401,7 @@ _02049F84:
 	mov r1, r4
 	mov r2, r2, lsr #0x10
 	mov r3, #1
-	bl FUN_0206ceac
+	bl _ZN4Unit13setExtraSpCmdEiti
 	mov r9, r0
 _02049FA0:
 	cmp r9, #0
@@ -493,7 +493,7 @@ FUN_0204a0b4: ; 0x0204A0B4
 	mov r1, r6
 	mov r8, r0
 	mov r9, #0
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r4, r0
 	cmp r5, #0
 	movne r0, #1
@@ -521,7 +521,7 @@ _0204A118:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _0204A130:
 	mov r0, r7
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r10, r0
 	mov r0, r4
 	mov r1, r7
@@ -542,7 +542,7 @@ _0204A168:
 _0204A178:
 	mov r0, r7
 	mov r1, r4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r6, r0
 	bne _0204A1C0
 	add r3, sp, #0
@@ -637,15 +637,15 @@ FUN_0204a2a0: ; 0x0204A2A0
 	bx lr
 	arm_func_end FUN_0204a2a0
 
-	arm_func_start FUN_0204a2c4
-FUN_0204a2c4: ; 0x0204A2C4
+	arm_func_start _ZN11CLogicThink14getCommandInfoEt
+_ZN11CLogicThink14getCommandInfoEt: ; 0x0204A2C4
 	cmp r1, #0x200
 	movhs r0, #0
 	ldrlo r2, [r0, #0x7d4]
 	movlo r0, #0x24
 	mlalo r0, r1, r0, r2
 	bx lr
-	arm_func_end FUN_0204a2c4
+	arm_func_end _ZN11CLogicThink14getCommandInfoEt
 
 	arm_func_start FUN_0204a2dc
 FUN_0204a2dc: ; 0x0204A2DC
@@ -656,10 +656,10 @@ FUN_0204a2dc: ; 0x0204A2DC
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r1
 	mov r1, r2
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r0, #0
 	ldrneb r0, [r0, #0xa]
 	moveq r0, #0
@@ -681,7 +681,7 @@ FUN_0204a318: ; 0x0204A318
 _0204A340:
 	mov r0, r7
 	mov r1, r4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r6, r0
 	beq _0204A360
 	add r4, r4, #1
@@ -722,11 +722,11 @@ FUN_0204a394: ; 0x0204A394
 	ldr r1, [sp, #0xc]
 	strneh r0, [r9]
 	mov r0, r10
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	str r0, [sp, #0x18]
 	ldr r1, [sp, #0x18]
 	mov r0, r11
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r5, r0
 	addeq sp, sp, #0x74
 	moveq r0, #0
@@ -743,7 +743,7 @@ _0204A41C:
 	ldr r1, [sp, #0xc]
 	mov r0, r10
 	mov r2, r7
-	bl FUN_0206ce24
+	bl _ZN4Unit12getPartnerNoEii
 	cmp r0, #0
 	beq _0204A4B4
 	ldrb r3, [r5, #0xa]
@@ -972,7 +972,7 @@ FUN_0204a74c: ; 0x0204A74C
 	mov r0, r5
 	mov r1, r2
 	mov r4, r3
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	ldrb r1, [sp, #0x18]
 	mov r2, r0
 	ldr r12, [sp, #0x1c]
@@ -1009,7 +1009,7 @@ FUN_0204a798: ; 0x0204A798
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r9
 	mov r1, r10
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r4, r0
 	moveq r0, #6
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -1107,7 +1107,7 @@ FUN_0204a918: ; 0x0204A918
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	mov r1, r6
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r4, r0
 	addeq sp, sp, #8
 	moveq r0, r9
@@ -1163,14 +1163,14 @@ _0204AA0C:
 _0204AA14:
 	mov r0, r7
 	mov r1, r8
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r6, r0
 	bne _0204AA40
 	mov r0, r7
 	mov r1, r8
 	mov r2, r5
 	mov r3, r4
-	bl FUN_0206d150
+	bl _ZN4Unit16setSpCmdPartnersEitt
 	add r9, r9, #1
 _0204AA40:
 	add r8, r8, #1
@@ -1195,7 +1195,7 @@ FUN_0204aa60: ; 0x0204AA60
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
 	mov r0, r5
 	mov r1, r2
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	ldr r12, [sp, #0x18]
 	mov r2, r0
 	mov r0, r6
@@ -1256,7 +1256,7 @@ _0204AB48:
 _0204AB4C:
 	mov r0, r11
 	mov r1, r6
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r4, r9
 	strlt r0, [r10, r4, lsl #2]
 	add r6, r6, #1
@@ -1268,7 +1268,7 @@ _0204AB4C:
 _0204AB78:
 	mov r0, r11
 	mov r1, r6
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r5, r7
 	strlt r0, [r8, r5, lsl #2]
 	add r6, r6, #1
@@ -1439,19 +1439,19 @@ FUN_0204ad5c: ; 0x0204AD5C
 _0204AD8C:
 	mov r0, r10
 	mov r1, r5
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	movs r6, r0
 	beq _0204AE94
 	ldr r0, [sp]
 	mov r1, r6
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	movs r7, r0
 	beq _0204AE94
 	cmp r9, #0
 	bne _0204ADD0
 	mov r0, r10
 	mov r1, r5
-	bl FUN_0206d194
+	bl _ZN4Unit18getSpCmdSlotUnusedEi
 	cmp r0, #0
 	bne _0204AE94
 _0204ADD0:
@@ -1638,7 +1638,7 @@ FUN_0204afd0: ; 0x0204AFD0
 _0204B004:
 	mov r0, r5
 	mov r1, r6
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r0, #0
 	beq _0204B044
 	ldr r3, [r5, #0x88]
@@ -1660,7 +1660,7 @@ _0204B044:
 _0204B054:
 	mov r0, r5
 	mov r1, r6
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r4, r0
 	bne _0204B09C
 	ldr r3, [r5, #0x88]
@@ -1741,7 +1741,7 @@ _0204B154:
 	beq _0204B170
 	ldr r0, _0204B1B0 ; =gLogicThink
 	mov r1, #0x3c
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	ldrb r5, [r0, #6]
 _0204B170:
 	ldr r0, [r8, #0x90]
@@ -1786,8 +1786,8 @@ FUN_0204b1d4: ; 0x0204B1D4
 	bx lr
 	arm_func_end FUN_0204b1d4
 
-	arm_func_start FUN_0204b1dc
-FUN_0204b1dc: ; 0x0204B1DC
+	arm_func_start _ZN19SCommandGrowthTable15getInitialCountEh
+_ZN19SCommandGrowthTable15getInitialCountEh: ; 0x0204B1DC
 	cmp r1, #0
 	beq _0204B1EC
 	cmp r1, #0x14
@@ -1802,7 +1802,7 @@ _0204B1F4:
 	addne r0, r0, r1, lsl #1
 	ldrneb r0, [r0, #1]
 	bx lr
-	arm_func_end FUN_0204b1dc
+	arm_func_end _ZN19SCommandGrowthTable15getInitialCountEh
 
 	arm_func_start FUN_0204b20c
 FUN_0204b20c: ; 0x0204B20C
@@ -1847,7 +1847,7 @@ _0204B274:
 	cmp r0, #0
 	beq _0204B2E0
 	mov r0, r7
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _0204B2E0
 	mov r0, r7
@@ -1856,7 +1856,7 @@ _0204B274:
 	bne _0204B2E0
 	mov r0, r7
 	mov r1, r6
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	movs r5, r0
 	beq _0204B2E0
 	mov r0, r7
@@ -2209,7 +2209,7 @@ FUN_0204b754: ; 0x0204B754
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r5
 	mov r1, #0
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	mov r4, r0
 	mov r0, r5
 	bl FUN_ov16_020f07d0
@@ -2454,7 +2454,7 @@ _0204BAB0:
 	bl _ZN4Unit10getTeamIdxEv
 	mov r1, r0
 	mov r0, r4
-	bl FUN_0206cc1c
+	bl _ZN4Unit12setEnemyFlagEi
 _0204BAE0:
 	add r5, r5, #1
 	cmp r5, #0x64
@@ -2482,7 +2482,7 @@ _0204BB00:
 	bne _0204BB38
 	mov r0, r4
 	mov r1, r6
-	bl FUN_0206d4d4
+	bl _ZN4Unit14setWirelessAidEi
 _0204BB38:
 	add r5, r5, #1
 	cmp r5, #0x64
@@ -2563,7 +2563,7 @@ _0204BBF4:
 	bne _0204BC38
 	mov r0, r4
 	mov r1, r6
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	cmp r7, r0
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -2871,8 +2871,8 @@ _0204C070: .word unk_0209050C
 _0204C074: .word unk_02090528
 	arm_func_end _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 
-	arm_func_start FUN_0204c078
-FUN_0204c078: ; 0x0204C078
+	arm_func_start _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
+_ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData: ; 0x0204C078
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x78
 	mov r5, r2
@@ -2956,14 +2956,14 @@ _0204C168:
 	mov r0, r7
 	mov r2, r5
 	mov r1, r1, lsr #0x10
-	bl FUN_02073f10
+	bl _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData
 	mov r0, #1
 	add sp, sp, #0x78
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0204C1C8: .word unk_0208C444
 _0204C1CC: .word gAudioPlayer
 _0204C1D0: .word gAllocator
-	arm_func_end FUN_0204c078
+	arm_func_end _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
 
 	arm_func_start FUN_0204c1d4
 FUN_0204c1d4: ; 0x0204C1D4
@@ -3087,7 +3087,7 @@ _0204C354:
 	beq _0204C370
 	cmp r6, #0
 	bne _0204C37C
-	bl FUN_020731b4
+	bl _ZN11CLogicThink20isWirelessBattleHostEv
 	cmp r0, #0
 	beq _0204C37C
 _0204C370:
@@ -3112,7 +3112,7 @@ _0204C380:
 	beq _0204C3CC
 	mov r0, r4
 	mov r1, r6
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	cmp r7, r0
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -3269,7 +3269,7 @@ _0204C574:
 	bne _0204C5BC
 	mov r0, r4
 	mov r1, r7
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	cmp r0, #1
 	blt _0204C5BC
 	cmp r0, #0xb
@@ -3293,7 +3293,7 @@ _0204C5E0:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C60C
-	bl FUN_0206d674
+	bl _ZN4Unit13isStatusFlag4Ev
 	cmp r0, #0
 	beq _0204C60C
 	mov r0, r4
@@ -3319,7 +3319,7 @@ _0204C630:
 	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C66C
-	bl FUN_0206d69c
+	bl _ZN4Unit14isStatusFlag10Ev
 	cmp r0, #0
 	beq _0204C66C
 	mov r0, r4
@@ -3327,7 +3327,7 @@ _0204C630:
 	cmp r7, r0
 	bne _0204C66C
 	mov r0, r4
-	bl FUN_0206d6ec
+	bl _ZN4Unit15isStatusFlag100Ev
 	cmp r0, #0
 	addne r6, r6, #1
 _0204C66C:
@@ -3435,7 +3435,7 @@ _ZN11CLogicThink11recruitUnitEitihib: ; 0x0204C778
 	strh r6, [sp, #8]
 	strb r4, [sp, #0xa]
 	strb r12, [sp, #0xb]
-	bl FUN_0206c788
+	bl _ZN8CUnitMan13findEmptySlotEv
 	ldr r1, [sp, #0x34]
 	mov r2, r0
 	stmia sp, {r1, r4}
@@ -3447,7 +3447,7 @@ _ZN11CLogicThink11recruitUnitEitihib: ; 0x0204C778
 	addeq sp, sp, #0x10
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-	bl FUN_0206dca4
+	bl _ZN4Unit8fullHealEv
 	ldr r0, _0204C860 ; =0x020A0640
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
@@ -3514,7 +3514,7 @@ _0204C8B0:
 	cmp r0, #0
 	beq _0204C8E8
 	mov r1, r9
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	cmp r0, #0
 	addne r0, r6, r0
 	strneb r4, [r0, #-1]
@@ -3595,7 +3595,7 @@ _0204C9F0:
 	mov r0, r6
 	mov r2, r7
 	mov r1, #0
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _0204CA00:
 	mov r0, r5
 	mov r1, r8
@@ -3603,7 +3603,7 @@ _0204CA00:
 	bl FUN_0204fb8c
 	mov r0, r6
 	mov r1, r7
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	cmp r0, #0
 	bne _0204CA50
 	ldrb r0, [sp, #0x20]
@@ -3616,7 +3616,7 @@ _0204CA00:
 	mov r1, r0
 	mov r0, r6
 	mov r2, r7
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _0204CA50:
 	mov r0, #1
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -3653,7 +3653,7 @@ _0204CAB8:
 	mov r1, r7
 	ldr r0, [r0]
 	mov r2, r8
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	addeq sp, sp, #0x20
 	moveq r0, #0
@@ -3696,7 +3696,7 @@ _0204CAB8:
 	cmp r6, #0
 	mov r0, r11
 	strneh r7, [r6]
-	bl FUN_0206d8a8
+	bl _ZN4Unit18getHostPositionIdxEv
 	cmp r0, #0
 	bne _0204CBC0
 	mov r4, #2
@@ -3715,7 +3715,7 @@ _0204CAB8:
 _0204CBB4:
 	mov r0, r11
 	mov r1, r5
-	bl FUN_0206d968
+	bl _ZN4Unit18setHostPositionIdxEh
 _0204CBC0:
 	add sp, sp, #0x20
 	mov r0, #1
@@ -3747,7 +3747,7 @@ _0204CC08:
 	mov r1, #0
 	bl _Z18FindActiveUnitByNoti
 	str r0, [sp, #0x18]
-	bl FUN_0206d8a8
+	bl _ZN4Unit18getHostPositionIdxEv
 	str r0, [sp, #0x1c]
 	ldr r2, [sp, #0x10]
 	mov r0, r9
@@ -3774,13 +3774,13 @@ _0204CC08:
 	beq _0204CCA0
 	ldr r0, [sp, #0x18]
 	ldr r1, [sp, #0x1c]
-	bl FUN_0206d968
+	bl _ZN4Unit18setHostPositionIdxEh
 _0204CCA0:
 	cmp r6, #0
 	ldrne r0, [sp, #0x10]
 	strneh r0, [r6]
 	mov r0, r11
-	bl FUN_0206d8a8
+	bl _ZN4Unit18getHostPositionIdxEv
 	cmp r0, #0
 	bne _0204CCFC
 	mov r4, #2
@@ -3799,7 +3799,7 @@ _0204CCA0:
 _0204CCF0:
 	mov r0, r11
 	mov r1, r5
-	bl FUN_0206d968
+	bl _ZN4Unit18setHostPositionIdxEh
 _0204CCFC:
 	add sp, sp, #0x20
 	mov r0, #1
@@ -3818,7 +3818,7 @@ _0204CD0C:
 	mov r3, #0
 	bl FUN_020501bc
 	mov r0, r11
-	bl FUN_0206d8a8
+	bl _ZN4Unit18getHostPositionIdxEv
 	cmp r0, #0
 	bne _0204CD84
 	mov r4, #2
@@ -3837,7 +3837,7 @@ _0204CD0C:
 _0204CD78:
 	mov r0, r11
 	mov r1, r5
-	bl FUN_0206d968
+	bl _ZN4Unit18setHostPositionIdxEh
 _0204CD84:
 	add sp, sp, #0x20
 	mov r0, #1
@@ -3865,7 +3865,7 @@ _0204CD90:
 	cmp r6, #0
 	mov r0, r11
 	strneh r10, [r6]
-	bl FUN_0206d8a8
+	bl _ZN4Unit18getHostPositionIdxEv
 	cmp r0, #0
 	bne _0204CE34
 	mov r4, #2
@@ -3884,7 +3884,7 @@ _0204CD90:
 _0204CE28:
 	mov r0, r11
 	mov r1, r5
-	bl FUN_0206d968
+	bl _ZN4Unit18setHostPositionIdxEh
 _0204CE34:
 	add sp, sp, #0x20
 	mov r0, #1
@@ -3921,7 +3921,7 @@ _0204CE90:
 	mov r1, r0
 	ldr r0, [r4]
 	mov r2, #0
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	bne _0204CF34
 	mov r9, #1
@@ -3933,7 +3933,7 @@ _0204CEB8:
 	ldr r0, [r4]
 	mov r1, r6
 	mov r2, r5
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	cmpne r6, #0
 	beq _0204CF20
@@ -3977,7 +3977,7 @@ _0204CF50:
 	mov r1, r4
 	ldr r0, [r0]
 	mov r2, r5
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	moveq r4, r5
 _0204CF84:
@@ -4086,7 +4086,7 @@ _0204D0D4:
 	mov r1, r7
 	ldr r0, [r0]
 	mov r2, r4
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	moveq r7, r4
 _0204D104:
@@ -4165,7 +4165,7 @@ _0204D1E0:
 	mov r1, r6
 	ldr r0, [r0]
 	mov r2, r4
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	moveq r6, r4
 _0204D220:
@@ -4251,7 +4251,7 @@ _0204D304:
 	cmp r0, #0
 	beq _0204D344
 	mov r1, r5
-	bl FUN_0206d968
+	bl _ZN4Unit18setHostPositionIdxEh
 _0204D344:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -4373,7 +4373,7 @@ _0204D498:
 	cmp r0, #0
 	beq _0204D4D8
 	mov r1, r5
-	bl FUN_0206d968
+	bl _ZN4Unit18setHostPositionIdxEh
 _0204D4D8:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -4645,7 +4645,7 @@ _0204D878:
 	bne _0204D8A0
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 _0204D8A0:
 	add r6, r6, #1
 	cmp r6, #0x64
@@ -4695,10 +4695,10 @@ _0204D914:
 	bne _0204D990
 	mov r0, r7
 	mov r1, r5
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	mov r9, r0
 	mov r0, r7
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	cmpne r9, #0
 	ble _0204D970
@@ -4714,7 +4714,7 @@ _0204D980:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r11
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _0204D990:
 	add r8, r8, #1
 	cmp r8, #0x64
@@ -4736,17 +4736,17 @@ _0204D9AC:
 	cmp r10, r0
 	bne _0204DA48
 	mov r0, r9
-	bl FUN_0206d660
+	bl _ZN4Unit13isStatusFlag2Ev
 	cmp r0, #0
 	beq _0204DA48
 	mov r0, r9
 	mov r1, r11
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	cmp r0, #0
 	beq _0204DA10
 	mov r0, r9
 	mov r1, r11
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	cmp r0, #0x14
 	bls _0204DA48
 _0204DA10:
@@ -4759,7 +4759,7 @@ _0204DA14:
 	mov r0, r9
 	mov r2, r4
 	and r1, r1, #0xff
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 	strb r4, [r5, r7]
 	b _0204DA48
 _0204DA3C:
@@ -4809,36 +4809,36 @@ _0204DAAC:
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r0
 	mov r0, r8
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	mov r0, r9
 	mov r1, r7
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 	mov r0, r8
 	mov r1, r4
-	bl FUN_0206e84c
+	bl _Z22UnitSaveSetPositionIdxP12st_unit_saveh
 	mov r0, r8
 	mov r1, r4
-	bl FUN_0206e984
+	bl _Z26UnitSaveSetHostPositionIdxP12st_unit_saveh
 	mov r0, r8
 	mov r1, r4
-	bl FUN_0206ea54
+	bl _Z28UnitSaveSetClientPositionIdxP12st_unit_saveh
 	mov r0, r9
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r8
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	ldrb r0, [r6]
 	cmp r0, #0
 	beq _0204DB34
 	mov r0, r9
 	mov r1, r11
-	bl FUN_0206dadc
+	bl _ZN4Unit16removeFieldFlagsEt
 _0204DB34:
 	add r5, r5, #1
 _0204DB38:
 	cmp r5, #0x64
 	blt _0204DAAC
 	ldr r0, [sp, #8]
-	bl FUN_020731b4
+	bl _ZN11CLogicThink20isWirelessBattleHostEv
 	cmp r0, #0
 	beq _0204DC70
 	ldr r0, [sp, #8]
@@ -4884,7 +4884,7 @@ _0204DBD0:
 	cmpne r9, #0
 	beq _0204DC5C
 	mov r1, r9
-	bl FUN_0206d968
+	bl _ZN4Unit18setHostPositionIdxEh
 	mov r0, r7
 	mov r1, #0xe
 	bl _ZN4Unit14addStatusFlagsEt
@@ -4894,7 +4894,7 @@ _0204DBD0:
 	mov r1, #0x80
 	bl _ZN4Unit14addStatusFlagsEt
 	mov r0, r7
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	beq _0204DC3C
 	mov r0, r7
@@ -4902,7 +4902,7 @@ _0204DBD0:
 	ldr r2, [sp, #0xc]
 	mov r1, r4
 	ldrh r2, [r2, #0x32]
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 _0204DC3C:
 	mov r0, #7
 	stmia sp, {r0, r4}
@@ -4926,7 +4926,7 @@ _0204DC70:
 	cmp r0, #0
 	bne _0204DC94
 	ldr r0, [sp, #8]
-	bl FUN_020731d0
+	bl _ZN11CLogicThink22isWirelessBattleClientEv
 	cmp r0, #0
 	movne r5, #1
 _0204DC94:
@@ -5001,10 +5001,10 @@ _0204DD74:
 	mov r0, r7
 	mov r1, r10
 	bne _0204DD94
-	bl FUN_0206d998
+	bl _ZN4Unit20setClientPositionIdxEh
 	b _0204DD98
 _0204DD94:
-	bl FUN_0206d980
+	bl _ZN4Unit20setNormalPositionIdxEh
 _0204DD98:
 	mov r0, r7
 	mov r1, #2
@@ -5021,14 +5021,14 @@ _0204DDB8:
 	mov r1, #0x80
 	bl _ZN4Unit14addStatusFlagsEt
 	mov r0, r7
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	beq _0204DDF0
 	mov r0, r7
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
 	ldrh r2, [r11, #0x32]
-	bl FUN_0206def8
+	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
 _0204DDF0:
 	mov r0, #7
 	stmia sp, {r0, r4}
@@ -5045,12 +5045,12 @@ _0204DDF0:
 	cmpne r0, #0
 	beq _0204DE44
 	mov r0, r7
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	beq _0204DE44
 	mov r0, r7
 	mov r1, #0x4000
-	bl FUN_0206dac4
+	bl _ZN4Unit13addFieldFlagsEt
 _0204DE44:
 	add r6, r6, #1
 _0204DE48:
@@ -5134,7 +5134,7 @@ _0204DF04:
 	bne _0204DF50
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	cmp r7, r0
 	bne _0204DF50
 	mov r0, r5
@@ -5187,7 +5187,7 @@ FUN_0204dfb8: ; 0x0204DFB8
 	bl _ZN4Unit11getSaveDataEv
 	ldr r1, [r4]
 	add r1, r6, r1
-	bl FUN_0206dcf0
+	bl _Z14UnitSaveSetExpP12st_unit_savem
 	mov r0, r8
 	mov r1, r7
 	mov r2, r5
@@ -5300,7 +5300,7 @@ FUN_0204e118: ; 0x0204E118
 	bl MI_CpuFill8
 _0204E154:
 	mov r0, r9
-	bl FUN_0206dcdc
+	bl _ZN4Unit13hasNoSaveDataEv
 	cmp r0, #0
 	addne sp, sp, #0xc8
 	movne r0, #0
@@ -5311,7 +5311,7 @@ _0204E154:
 	str r0, [sp]
 	mov r1, r0
 	mov r0, r4
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	str r4, [r9, #0x68]
 	ldrb r5, [sp, #0xa6]
 	mov r7, #1
@@ -5329,7 +5329,7 @@ _0204E154:
 	bl FUN_0204e000
 	mov r1, r0
 	mov r0, r4
-	bl FUN_0206dcf0
+	bl _Z14UnitSaveSetExpP12st_unit_savem
 _0204E1D0:
 	cmp r5, #0x63
 	bge _0204E314
@@ -5344,7 +5344,7 @@ _0204E1D8:
 	add r1, r5, #1
 	mov r0, r4
 	and r1, r1, #0xff
-	bl FUN_0206e43c
+	bl _Z13UnitSaveSetLvP12st_unit_saveh
 	add r6, sp, #4
 	mov r0, r10
 	mov r1, r9
@@ -5382,7 +5382,7 @@ _0204E268:
 	mov r1, r0
 	add r2, sp, #0x14
 	mov r0, r10
-	bl FUN_0204c078
+	bl _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
 	cmp r0, #0
 	beq _0204E308
 	ldrsb r1, [r4, #0x60]
@@ -5408,13 +5408,13 @@ _0204E268:
 	mov r0, r4
 	and r1, r1, #0xff
 	movge r7, #0x64
-	bl FUN_0206eb24
+	bl _Z23UnitSaveSetShootPercentP12st_unit_saveh
 	mov r0, r4
 	and r1, r6, #0xff
-	bl FUN_0206eb8c
+	bl _Z22UnitSaveSetPassPercentP12st_unit_saveh
 	mov r0, r4
 	and r1, r7, #0xff
-	bl FUN_0206ebf4
+	bl _Z23UnitSaveSetSkillPercentP12st_unit_saveh
 _0204E308:
 	add r5, r5, #1
 	cmp r5, #0x63
@@ -5425,7 +5425,7 @@ _0204E314:
 	str r1, [r9, #0x68]
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r4
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	ldrb r0, [r4, #0x4a]
 	cmp r11, r0
 	addeq sp, sp, #0xc8
@@ -5509,7 +5509,7 @@ FUN_0204e420: ; 0x0204E420
 	bl _ZN4Unit11getSaveDataEv
 	mov r5, r0
 	mov r0, r9
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	ldr r1, _0204E794 ; =0x020A1540
 	ldrb r2, [r8, #0x46]
 	ldrh r1, [r1, #0xd0]
@@ -5625,7 +5625,7 @@ _0204E5FC:
 	cmp r0, #7
 	blt _0204E5E8
 	mov r0, r9
-	bl FUN_0206d6c4
+	bl _ZN4Unit10isAwaySideEv
 	cmp r0, #0
 	bne _0204E780
 	ldrsb r0, [r5, #0x4f]
@@ -5640,7 +5640,7 @@ _0204E5FC:
 	bl FUN_0204e384
 	ldrsb r1, [sp, #0x24]
 	mov r0, r5
-	bl FUN_0206e50c
+	bl _Z22UnitSaveSetShootAdjustP12st_unit_savea
 	ldrsb r2, [r5, #0x50]
 	add r1, r6, #1
 	mov r0, r10
@@ -5653,7 +5653,7 @@ _0204E5FC:
 	bl FUN_0204e384
 	ldrsb r1, [sp, #0x24]
 	mov r0, r5
-	bl FUN_0206e574
+	bl _Z24UnitSaveSetDribbleAdjustP12st_unit_savea
 	ldrsb r2, [r5, #0x51]
 	add r1, r6, #3
 	mov r0, r10
@@ -5666,7 +5666,7 @@ _0204E5FC:
 	bl FUN_0204e384
 	ldrsb r1, [sp, #0x24]
 	mov r0, r5
-	bl FUN_0206e5dc
+	bl _Z24UnitSaveSetDefenseAdjustP12st_unit_savea
 	ldrsb r2, [r5, #0x52]
 	add r1, r6, #2
 	mov r0, r10
@@ -5679,7 +5679,7 @@ _0204E5FC:
 	bl FUN_0204e384
 	ldrsb r1, [sp, #0x24]
 	mov r0, r5
-	bl FUN_0206e644
+	bl _Z21UnitSaveSetPassAdjustP12st_unit_savea
 	ldrsb r2, [r5, #0x53]
 	add r1, r6, #4
 	mov r0, r10
@@ -5692,7 +5692,7 @@ _0204E5FC:
 	bl FUN_0204e384
 	ldrsb r1, [sp, #0x24]
 	mov r0, r5
-	bl FUN_0206e6ac
+	bl _Z22UnitSaveSetSpeedAdjustP12st_unit_savea
 	ldrsb r2, [r5, #0x54]
 	add r1, r6, #6
 	mov r0, r10
@@ -5705,7 +5705,7 @@ _0204E5FC:
 	bl FUN_0204e384
 	ldrsb r1, [sp, #0x24]
 	mov r0, r5
-	bl FUN_0206e714
+	bl _Z21UnitSaveSetGutsAdjustP12st_unit_savea
 	ldrsb r0, [r5, #0x55]
 	add r3, r6, #5
 	ldr r2, [sp, #0x3c]
@@ -5718,7 +5718,7 @@ _0204E5FC:
 	bl FUN_0204e384
 	ldrsb r1, [sp, #0x24]
 	mov r0, r5
-	bl FUN_0206e77c
+	bl _Z21UnitSaveSetLuckAdjustP12st_unit_savea
 _0204E780:
 	add r0, r9, #0x6c
 	bl FUN_02050cb4
@@ -5762,7 +5762,7 @@ _0204E7FC:
 	mov r1, r0
 	add r2, sp, #0x80
 	mov r0, r10
-	bl FUN_0204c078
+	bl _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
 	cmp r0, #0
 	addeq sp, sp, #0xc8
 	moveq r0, #0
@@ -5774,7 +5774,7 @@ _0204E824:
 	str r0, [sp]
 	mov r1, r0
 	mov r0, r5
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	str r5, [r9, #0x68]
 	tst r4, #1
 	bne _0204E878
@@ -5801,7 +5801,7 @@ _0204E880:
 	add r5, sp, #0x80
 _0204E898:
 	mov r0, r9
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	add r2, r5, r7, lsl #2
 	ldrb r1, [r2, #0x2e]
 	cmp r0, r1
@@ -5827,7 +5827,7 @@ _0204E8E8:
 _0204E8F0:
 	mov r0, r9
 	mov r1, r6
-	bl FUN_0206cd90
+	bl _ZN4Unit9getItemIdEi
 	movs r1, r0
 	beq _0204E944
 	mov r0, r10
@@ -5882,7 +5882,7 @@ _0204E944:
 	bl FUN_02050ce0
 _0204E9C8:
 	mov r0, r9
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	mov r4, r0
 	mov r0, r9
 	bl _ZN4Unit8getMaxStEv
@@ -5892,10 +5892,10 @@ _0204E9C8:
 	bl _ZN4Unit8getMaxStEv
 	mov r1, r0
 	mov r0, r9
-	bl FUN_0206cc9c
+	bl _ZN4Unit12setCurrentStEs
 _0204E9F8:
 	mov r0, r9
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	mov r4, r0
 	mov r0, r9
 	bl _ZN4Unit8getMaxTpEv
@@ -5905,21 +5905,21 @@ _0204E9F8:
 	bl _ZN4Unit8getMaxTpEv
 	mov r1, r0
 	mov r0, r9
-	bl FUN_0206cc44
+	bl _ZN4Unit12setCurrentTpEs
 _0204EA28:
 	ldr r1, [sp]
 	mov r0, r9
 	str r1, [r9, #0x68]
 	bl _ZN4Unit11getSaveDataEv
 	add r1, sp, #0x14
-	bl FUN_0206ed40
+	bl _Z12UnitSaveCopyP12st_unit_savePKS_
 	mov r0, #1
 	add sp, sp, #0xc8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	arm_func_end FUN_0204e79c
 
-	arm_func_start FUN_0204ea4c
-FUN_0204ea4c: ; 0x0204EA4C
+	arm_func_start _ZN11CLogicThink12setUnitLevelEP4Unitii
+_ZN11CLogicThink12setUnitLevelEP4Unitii: ; 0x0204EA4C
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	movs r7, r1
 	mov r8, r0
@@ -5946,13 +5946,13 @@ _0204EA78:
 	bl FUN_0204e000
 	mov r1, r0
 	mov r0, r4
-	bl FUN_0206dcf0
+	bl _Z14UnitSaveSetExpP12st_unit_savem
 	mov r0, r8
 	mov r1, r7
 	mov r2, r5
 	bl FUN_0204e118
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_0204ea4c
+	arm_func_end _ZN11CLogicThink12setUnitLevelEP4Unitii
 
 	arm_func_start FUN_0204eac8
 FUN_0204eac8: ; 0x0204EAC8
@@ -6000,7 +6000,7 @@ FUN_0204eb2c: ; 0x0204EB2C
 	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
-	bl FUN_0206dca4
+	bl _ZN4Unit8fullHealEv
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_0204eb2c
 
@@ -6019,7 +6019,7 @@ _0204EB5C:
 	cmp r6, r0
 	bne _0204EB80
 	mov r0, r4
-	bl FUN_0206dca4
+	bl _ZN4Unit8fullHealEv
 _0204EB80:
 	add r5, r5, #1
 	cmp r5, #0x64
@@ -6540,7 +6540,7 @@ _0204F248:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F258:
 	mov r0, r6
-	bl FUN_0206d5d4
+	bl _ZN4Unit14getTeamMatchIdEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F268:
@@ -6559,17 +6559,17 @@ _0204F288:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F294:
 	mov r0, r6
-	bl FUN_0206cd70
+	bl _ZN4Unit15getPositionTypeEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F2A4:
 	mov r0, r6
-	bl FUN_0206cd7c
+	bl _ZN4Unit11getRoleTypeEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F2B4:
 	mov r0, r6
-	bl FUN_0206cd88
+	bl _ZN4Unit10getElementEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F2C4:
@@ -6578,7 +6578,7 @@ _0204F2C4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F2D0:
 	mov r0, r6
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F2E0:
@@ -6588,7 +6588,7 @@ _0204F2E0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F2F0:
 	mov r0, r6
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F300:
@@ -6598,42 +6598,42 @@ _0204F300:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F310:
 	mov r0, r6
-	bl FUN_0206cd50
+	bl _ZN4Unit8getShootEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F320:
 	mov r0, r6
-	bl FUN_0206cd10
+	bl _ZN4Unit10getDribbleEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F330:
 	mov r0, r6
-	bl FUN_0206cd00
+	bl _ZN4Unit10getDefenseEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F340:
 	mov r0, r6
-	bl FUN_0206cd40
+	bl _ZN4Unit7getPassEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F350:
 	mov r0, r6
-	bl FUN_0206cd60
+	bl _ZN4Unit8getSpeedEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F360:
 	mov r0, r6
-	bl FUN_0206cd20
+	bl _ZN4Unit7getGutsEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F370:
 	mov r0, r6
-	bl FUN_0206cd30
+	bl _ZN4Unit7getLuckEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F380:
 	mov r0, r6
-	bl FUN_0206cc34
+	bl _ZN4Unit8getLevelEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F390:
@@ -6671,13 +6671,13 @@ _0204F3E4:
 	ldmhsfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r6
 	mov r1, r3
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F408:
 	mov r0, r6
 	mov r1, r3
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	movs r4, r0
 	beq _0204F440
 	mov r0, r7
@@ -6782,17 +6782,17 @@ _0204F560:
 _0204F580:
 	mov r0, r6
 	mov r1, r4
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F594:
 	mov r0, r6
-	bl FUN_0206d8b8
+	bl _ZN4Unit20getNormalPositionIdxEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F5A4:
 	mov r0, r6
-	bl FUN_0206d8a8
+	bl _ZN4Unit18getHostPositionIdxEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F5B4:
@@ -6884,7 +6884,7 @@ _0204F6EC:
 _0204F6F8:
 	mov r0, r6
 	mov r1, r4
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	movs r4, r0
 	moveq r4, #0x20
 	add sp, sp, #0xc
@@ -6893,7 +6893,7 @@ _0204F6F8:
 _0204F718:
 	mov r0, r6
 	mov r1, #1
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	movs r4, r0
 	moveq r4, #0x20
 	add sp, sp, #0xc
@@ -6902,7 +6902,7 @@ _0204F718:
 _0204F738:
 	mov r0, r6
 	mov r1, #2
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	movs r4, r0
 	moveq r4, #0x20
 	add sp, sp, #0xc
@@ -6911,7 +6911,7 @@ _0204F738:
 _0204F758:
 	mov r0, r6
 	mov r1, #3
-	bl FUN_0206d824
+	bl _ZN4Unit14getPositionIdxEi
 	movs r4, r0
 	moveq r4, #0x20
 	add sp, sp, #0xc
@@ -7223,12 +7223,12 @@ _Z19GetUnitPositionTypeP4Unit: ; 0x0204FB60
 	bx lr
 	arm_func_end _Z19GetUnitPositionTypeP4Unit
 
-	arm_func_start FUN_0204fb6c
-FUN_0204fb6c: ; 0x0204FB6C
+	arm_func_start _Z15GetUnitRoleTypeP4Unit
+_Z15GetUnitRoleTypeP4Unit: ; 0x0204FB6C
 	ldrb r0, [r0, #0x5d]
 	and r0, r0, #0x1f
 	bx lr
-	arm_func_end FUN_0204fb6c
+	arm_func_end _Z15GetUnitRoleTypeP4Unit
 
 	arm_func_start FUN_0204fb78
 FUN_0204fb78: ; 0x0204FB78
@@ -7855,7 +7855,7 @@ FUN_020502dc: ; 0x020502DC
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	mov r1, #0x20
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_020502dc
 
@@ -7868,7 +7868,7 @@ FUN_02050300: ; 0x02050300
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	mov r1, #0x20
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02050300
 
@@ -7883,12 +7883,12 @@ FUN_02050324: ; 0x02050324
 	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	bl FUN_0206d4b4
+	bl _ZN4Unit13isLockFlag800Ev
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
 	mov r1, #0x40
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 	mov r0, r7
 	mov r1, r5
 	mov r2, r6
@@ -7903,7 +7903,7 @@ FUN_02050324: ; 0x02050324
 	mov r0, r4
 	mov r1, r5
 	mov r2, r5
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 	mov r1, r5
 	mov r0, r7
 	bl FUN_0204d0b4
@@ -7924,7 +7924,7 @@ FUN_020503c0: ; 0x020503C0
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	mov r1, #0x40
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_020503c0
 
@@ -7948,24 +7948,24 @@ FUN_020503e4: ; 0x020503E4
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r5
-	bl FUN_0206d4a4
+	bl _ZN4Unit13isLockFlag400Ev
 	cmp r0, #0
 	beq _02050444
 	mov r0, r5
 	mov r1, #0x400
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 _02050444:
 	mov r0, r5
-	bl FUN_0206d484
+	bl _ZN4Unit13isLockFlag100Ev
 	cmp r0, #0
 	beq _02050460
 	mov r0, r5
 	mov r1, #0x100
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 _02050460:
 	mov r0, r5
 	mov r1, #0x80
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_020503e4
 
@@ -7978,7 +7978,7 @@ FUN_02050470: ; 0x02050470
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	mov r1, #0x80
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02050470
 
@@ -7990,16 +7990,16 @@ FUN_02050494: ; 0x02050494
 	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_0206d474
+	bl _ZN4Unit12isLockFlag80Ev
 	cmp r0, #0
 	beq _020504C4
 	mov r0, r4
 	mov r1, #0x80
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 _020504C4:
 	mov r0, r4
 	mov r1, #0x100
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_02050494
 
@@ -8012,7 +8012,7 @@ FUN_020504d4: ; 0x020504D4
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	mov r1, #0x100
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_020504d4
 
@@ -8024,12 +8024,12 @@ FUN_020504f8: ; 0x020504F8
 	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_0206d484
+	bl _ZN4Unit13isLockFlag100Ev
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r4
 	mov r1, #0x200
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_020504f8
 
@@ -8042,7 +8042,7 @@ FUN_0205052c: ; 0x0205052C
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	mov r1, #0x200
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_0205052c
 
@@ -8054,12 +8054,12 @@ FUN_02050550: ; 0x02050550
 	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_0206d484
+	bl _ZN4Unit13isLockFlag100Ev
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r4
 	mov r1, #1
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_02050550
 
@@ -8072,7 +8072,7 @@ FUN_02050584: ; 0x02050584
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	mov r1, #1
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02050584
 
@@ -8096,16 +8096,16 @@ FUN_020505a8: ; 0x020505A8
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r5
-	bl FUN_0206d474
+	bl _ZN4Unit12isLockFlag80Ev
 	cmp r0, #0
 	beq _02050608
 	mov r0, r5
 	mov r1, #0x80
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 _02050608:
 	mov r0, r5
 	mov r1, #0x400
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_020505a8
 
@@ -8118,7 +8118,7 @@ FUN_02050618: ; 0x02050618
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	mov r1, #0x400
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02050618
 
@@ -8130,12 +8130,12 @@ FUN_0205063c: ; 0x0205063C
 	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_0206d4a4
+	bl _ZN4Unit13isLockFlag400Ev
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r4
 	mov r1, #0x800
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_0205063c
 
@@ -8148,7 +8148,7 @@ FUN_02050670: ; 0x02050670
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	mov r1, #0x800
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02050670
 
@@ -8161,7 +8161,7 @@ FUN_02050694: ; 0x02050694
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	mov r1, #0x1000
-	bl FUN_0206d3c8
+	bl _ZN4Unit12addLockFlagsEt
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02050694
 
@@ -8174,7 +8174,7 @@ FUN_020506b8: ; 0x020506B8
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	mov r1, #0x1000
-	bl FUN_0206d3fc
+	bl _ZN4Unit15removeLockFlagsEt
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_020506b8
 
@@ -8813,20 +8813,20 @@ _02050ED8:
 	bl FUN_02071c20
 	ldr r0, [r4]
 	mov r1, r8
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	movs r5, r0
 	beq _02050F30
 	mov r1, r9
 	bl _ZN4Unit10setTeamIdxEi
 	mov r0, r5
 	mov r1, r9
-	bl FUN_0206cc1c
+	bl _ZN4Unit12setEnemyFlagEi
 	mov r0, r5
 	mov r1, r11
 	bl _ZN4Unit14addStatusFlagsEt
 	mov r0, r5
 	mov r1, #0x20
-	bl FUN_0206d634
+	bl _ZN4Unit17removeStatusFlagsEt
 _02050F30:
 	add r8, r8, #1
 	add r7, r7, #0x6c
@@ -8909,7 +8909,7 @@ _02051040:
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r7
-	bl FUN_0206e20c
+	bl _Z23UnitSaveRemoveLockFlagsP12st_unit_savet
 	b _02051058
 _02051054:
 	mov r6, #1

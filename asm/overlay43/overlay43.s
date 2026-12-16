@@ -28,7 +28,7 @@ _02119F24:
 	mov r0, r6
 	mov r1, r4
 	mov r2, r4
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _02119F5C:
 	add r0, r8, #1
 	mov r0, r0, lsl #0x10
@@ -44,11 +44,11 @@ _02119F78:
 	movs r6, r0
 	beq _02119FA0
 	mov r1, r4
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	mov r1, r0
 	mov r0, r6
 	mov r2, r4
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _02119FA0:
 	add r0, r8, #1
 	mov r0, r0, lsl #0x10
@@ -1403,7 +1403,7 @@ _0211B150:
 	bl FUN_0205019c
 	str r0, [r8, #0x65c]
 	mov r0, r5
-	bl FUN_0206d714
+	bl _ZN4Unit15isStatusFlag400Ev
 	strb r0, [r8, #0x666]
 	mov r0, #1
 	strb r0, [r8, #0x667]
@@ -1411,52 +1411,52 @@ _0211B150:
 	str r0, [r8, #0x660]
 	mov r0, r5
 	mov r1, #0
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	strb r0, [r8, #0x664]
 	mov r0, r5
-	bl FUN_0206d454
+	bl _ZN4Unit12isLockFlag20Ev
 	cmp r0, #0
 	ldrne r0, [r8, #0x660]
 	orrne r0, r0, #0x20
 	strne r0, [r8, #0x660]
 	mov r0, r5
-	bl FUN_0206d464
+	bl _ZN4Unit12isLockFlag40Ev
 	cmp r0, #0
 	ldrne r0, [r8, #0x660]
 	orrne r0, r0, #0x40
 	strne r0, [r8, #0x660]
 	mov r0, r5
-	bl FUN_0206d474
+	bl _ZN4Unit12isLockFlag80Ev
 	cmp r0, #0
 	ldrne r0, [r8, #0x660]
 	orrne r0, r0, #0x80
 	strne r0, [r8, #0x660]
 	mov r0, r5
-	bl FUN_0206d484
+	bl _ZN4Unit13isLockFlag100Ev
 	cmp r0, #0
 	ldrne r0, [r8, #0x660]
 	orrne r0, r0, #0x100
 	strne r0, [r8, #0x660]
 	mov r0, r5
-	bl FUN_0206d494
+	bl _ZN4Unit13isLockFlag200Ev
 	cmp r0, #0
 	ldrne r0, [r8, #0x660]
 	orrne r0, r0, #0x200
 	strne r0, [r8, #0x660]
 	mov r0, r5
-	bl FUN_0206d4a4
+	bl _ZN4Unit13isLockFlag400Ev
 	cmp r0, #0
 	ldrne r0, [r8, #0x660]
 	orrne r0, r0, #0x400
 	strne r0, [r8, #0x660]
 	mov r0, r5
-	bl FUN_0206d4b4
+	bl _ZN4Unit13isLockFlag800Ev
 	cmp r0, #0
 	ldrne r0, [r8, #0x660]
 	orrne r0, r0, #0x800
 	strne r0, [r8, #0x660]
 	mov r0, r5
-	bl FUN_0206d4c4
+	bl _ZN4Unit14isLockFlag1000Ev
 	cmp r0, #0
 	ldrne r0, [r8, #0x660]
 	orrne r0, r0, #0x1000
@@ -1541,55 +1541,55 @@ _0211B36C:
 	bl FUN_0205019c
 	str r0, [r9, #0xc1c]
 	mov r0, r5
-	bl FUN_0206d714
+	bl _ZN4Unit15isStatusFlag400Ev
 	strb r0, [r9, #0xc26]
 	mov r0, #1
 	strb r0, [r9, #0xc27]
 	str r8, [r9, #0xc20]
 	mov r0, r5
-	bl FUN_0206d454
+	bl _ZN4Unit12isLockFlag20Ev
 	cmp r0, #0
 	ldrne r0, [r9, #0xc20]
 	orrne r0, r0, #0x20
 	strne r0, [r9, #0xc20]
 	mov r0, r5
-	bl FUN_0206d464
+	bl _ZN4Unit12isLockFlag40Ev
 	cmp r0, #0
 	ldrne r0, [r9, #0xc20]
 	orrne r0, r0, #0x40
 	strne r0, [r9, #0xc20]
 	mov r0, r5
-	bl FUN_0206d474
+	bl _ZN4Unit12isLockFlag80Ev
 	cmp r0, #0
 	ldrne r0, [r9, #0xc20]
 	orrne r0, r0, #0x80
 	strne r0, [r9, #0xc20]
 	mov r0, r5
-	bl FUN_0206d484
+	bl _ZN4Unit13isLockFlag100Ev
 	cmp r0, #0
 	ldrne r0, [r9, #0xc20]
 	orrne r0, r0, #0x100
 	strne r0, [r9, #0xc20]
 	mov r0, r5
-	bl FUN_0206d494
+	bl _ZN4Unit13isLockFlag200Ev
 	cmp r0, #0
 	ldrne r0, [r9, #0xc20]
 	orrne r0, r0, #0x200
 	strne r0, [r9, #0xc20]
 	mov r0, r5
-	bl FUN_0206d4a4
+	bl _ZN4Unit13isLockFlag400Ev
 	cmp r0, #0
 	ldrne r0, [r9, #0xc20]
 	orrne r0, r0, #0x400
 	strne r0, [r9, #0xc20]
 	mov r0, r5
-	bl FUN_0206d4b4
+	bl _ZN4Unit13isLockFlag800Ev
 	cmp r0, #0
 	ldrne r0, [r9, #0xc20]
 	orrne r0, r0, #0x800
 	strne r0, [r9, #0xc20]
 	mov r0, r5
-	bl FUN_0206d4c4
+	bl _ZN4Unit14isLockFlag1000Ev
 	cmp r0, #0
 	ldrne r0, [r9, #0xc20]
 	ldr r1, [sp, #0x10]
@@ -6083,7 +6083,7 @@ _0211F328:
 	beq _0211F36C
 	mov r1, r7
 	mov r2, r7
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _0211F36C:
 	add r4, r4, #1
 	cmp r4, #0x10
@@ -6121,7 +6121,7 @@ _0211F39C:
 	ldrsh r1, [r6, #0x94]
 	ldrsh r2, [r0, #0x94]
 	ldr r0, [r5]
-	bl FUN_0206c664
+	bl _ZN8CUnitMan9swapUnitsEss
 _0211F3EC:
 	add r9, r9, #1
 	cmp r9, #0x10
@@ -6148,7 +6148,7 @@ _0211F420:
 	ldr r0, [r5]
 	mov r1, r8
 	mov r2, r7
-	bl FUN_0206c664
+	bl _ZN8CUnitMan9swapUnitsEss
 	add r7, r7, #1
 	b _0211F460
 _0211F454:
@@ -6197,7 +6197,7 @@ _0211F4D0:
 	beq _0211F4F0
 	mov r1, r9
 	mov r2, r11
-	bl FUN_0206d9cc
+	bl _ZN4Unit12setUniformNoEhi
 _0211F4F0:
 	ldr r0, _0211F51C ; =gLogicThink
 	mov r2, r4

@@ -94,7 +94,7 @@
 .public _Z21ResetMainGraphicsModev
 .public _Z20ResetSubGraphicsModev
 .public MIi_CpuClearFast
-.public FUN_0206c110
+.public _ZN8CUnitManD1Ev
 .public _ZN14CScreenManagerD2Ev
 .public _ZdlPv
 .public _ZN11MoviePlayer12FUN_0202e958Ev
@@ -310,7 +310,7 @@
 .public FUN_02045ed0
 .public FUN_0207273c
 .public _ZN11CLogicThink12loadTeamDataEtP9STeamData
-.public FUN_0206c7dc
+.public _ZN8CUnitMan7hasUnitEti
 .public gActiveUnitMan
 .public FUN_02045d74
 .public FUN_02045db8
@@ -321,7 +321,7 @@
 .public FUN_02045edc
 .public FUN_020727a8
 .public FUN_0204b2f4
-.public FUN_0206cd90
+.public _ZN4Unit9getItemIdEi
 .public _ZN10FileSystem8AllocateEii
 .public _ZN6Thread6CreateEPFvPvES0_S0_
 .public FUN_ov16_020f5248
@@ -477,10 +477,10 @@
 .public GXS_LoadBG2Char
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gBgMenuManager
-.public FUN_0206cc34
-.public FUN_0206ccdc
+.public _ZN4Unit8getLevelEv
+.public _ZN4Unit12getCurrentStEv
 .public _ZN4Unit8getMaxStEv
-.public FUN_0206cc84
+.public _ZN4Unit12getCurrentTpEv
 .public _ZN4Unit8getMaxTpEv
 .public FUN_0204df64
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt

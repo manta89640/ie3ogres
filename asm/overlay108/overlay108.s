@@ -790,7 +790,7 @@ _021257CC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _021257E4:
 	mov r0, r6
-	bl FUN_0206cd70
+	bl _ZN4Unit15getPositionTypeEv
 	cmp r0, #0
 	blt _021257FC
 	cmp r0, #4

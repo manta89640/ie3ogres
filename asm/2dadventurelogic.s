@@ -986,7 +986,7 @@ FUN_02055004: ; 0x02055004
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r7, lsl #0x10
 	mov r1, r1, lsr #0x10
-	bl FUN_0206de90
+	bl _Z17UnitSaveSetWearNoP12st_unit_savet
 _020550BC:
 	mov r5, #0
 	mov r0, r8

@@ -1024,7 +1024,7 @@ _02044968:
 	bl _Z7GetUniti
 	cmp r0, #0
 	beq _02044994
-	bl FUN_0206d6b0
+	bl _ZN4Unit10isHomeSideEv
 	cmp r0, #0
 	ldrne r6, _02044C70 ; =0x0000100C
 	bne _02044B5C
@@ -1645,11 +1645,11 @@ FUN_02045124: ; 0x02045124
 	bne _02045214
 	ldrsh r1, [r8]
 	mov r0, r7
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	mov r4, r0
 	ldrsh r1, [r8, #2]
 	mov r0, r7
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r4, #0
 	beq _020451E4
 	ldrb r1, [r4]
@@ -1679,7 +1679,7 @@ _02045214:
 	cmpne r1, #0
 	beq _02045254
 	mov r0, r7
-	bl FUN_0204a2c4
+	bl _ZN11CLogicThink14getCommandInfoEt
 	cmp r0, #0
 	beq _02045254
 	ldrb r0, [r0]

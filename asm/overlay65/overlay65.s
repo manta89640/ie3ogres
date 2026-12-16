@@ -999,7 +999,7 @@ _0211AC08:
 	bl _Z19GetUnitPositionTypeP4Unit
 	strh r0, [r10, #0xb4]
 	mov r0, r7
-	bl FUN_0206d714
+	bl _ZN4Unit15isStatusFlag400Ev
 	strb r0, [r10, #0xb6]
 	mov r0, #1
 	strb r0, [r10, #0xb7]
@@ -1482,7 +1482,7 @@ FUN_ov65_0211b1c8: ; 0x0211B1C8
 	ldrh r1, [r1, #0xb0]
 	ldr r0, _0211B49C ; =gLogicThink
 	add r2, sp, #0x3c
-	bl FUN_0204c078
+	bl _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
 	ldr r0, _0211B4A0 ; =0x020A1540
 	ldrh r3, [sp, #0x78]
 	ldrb r10, [sp, #0x82]

@@ -7491,7 +7491,7 @@ _0212096C:
 	mov r2, r4
 	mov r3, r6
 	str r7, [sp]
-	bl FUN_ov16_020eeb24
+	bl _ZN11CLogicThink17equipUnitItemByNoEttii
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _021209A4: .word gLogicThink
 _021209A8: .word gSceneParams

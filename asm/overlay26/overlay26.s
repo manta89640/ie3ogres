@@ -132,7 +132,7 @@ FUN_ov26_0211a094: ; 0x0211A094
 	add r0, r4, #0xec
 	bl FUN_ov16_02110578
 	add r0, r4, #0xa4
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov26_0211a094
@@ -144,7 +144,7 @@ FUN_ov26_0211a0b4: ; 0x0211A0B4
 	add r0, r4, #0xec
 	bl FUN_ov16_02110578
 	add r0, r4, #0xa4
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	mov r0, r4
 	bl _ZdlPv
 	mov r0, r4
@@ -212,11 +212,11 @@ FUN_ov26_0211a0dc: ; 0x0211A0DC
 	mov r1, r1, lsl #0x10
 	mov r2, r4
 	mov r1, r1, lsr #0x10
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	strb r0, [r6, #0x160]
 	mov r1, r5
 	add r0, r6, #0xa4
-	bl FUN_0206c158
+	bl _ZN8CUnitMan4initEt
 	add r0, r6, #0xa4
 	bl FUN_ov16_020efa04
 	ldr r1, [sp, #4]
@@ -227,7 +227,7 @@ FUN_ov26_0211a0dc: ; 0x0211A0DC
 	mov r3, r3, lsl #0x10
 	mov r2, r4
 	mov r3, r3, lsr #0x10
-	bl FUN_0206c300
+	bl _ZN8CUnitMan7addUnitEsiti
 	strb r4, [r6, #0x161]
 	mov r4, r0
 	ldr r0, _0211A2E4 ; =0x0211B97C
@@ -304,7 +304,7 @@ FUN_ov26_0211a304: ; 0x0211A304
 	add r0, r4, #0xa4
 	mov r11, #1
 	mov r8, r5
-	bl FUN_0206c6fc
+	bl _ZN8CUnitMan7getUnitEi
 	ldr r1, _0211B2C4 ; =gDeltaTime
 	ldr r7, _0211B2C8 ; =gSprAnimCtrl
 	mov r6, r0
@@ -678,7 +678,7 @@ _0211A8AC:
 	blo _0211A800
 	mov r0, r6
 	mov r9, #0
-	bl FUN_0206cd70
+	bl _ZN4Unit15getPositionTypeEv
 	mov r1, #0xc0
 	str r1, [sp]
 	mov r8, #0x38

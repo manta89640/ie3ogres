@@ -217,7 +217,7 @@ FUN_ov29_0211a1c0: ; 0x0211A1C0
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1a0
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	add r0, r4, #0x124
 	bl FUN_ov16_02110578
 	add r0, r4, #0x10c
@@ -233,7 +233,7 @@ FUN_ov29_0211a1f0: ; 0x0211A1F0
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1a0
-	bl FUN_0206c110
+	bl _ZN8CUnitManD1Ev
 	add r0, r4, #0x124
 	bl FUN_ov16_02110578
 	add r0, r4, #0x10c
@@ -421,7 +421,7 @@ _0211A410:
 	bl _ZN11CLogicThink12FUN_0204eba0Ev
 	add r0, r7, #0x1a0
 	mov r1, r4
-	bl FUN_0206c158
+	bl _ZN8CUnitMan4initEt
 	add r0, r7, #0x1a0
 	bl FUN_ov16_020efa04
 	add r0, r7, #0xf4
@@ -789,7 +789,7 @@ _0211A9D8:
 	str r3, [sp]
 	ldrh r3, [r0, #0xd8]
 	add r0, r9, #0x1a0
-	bl FUN_0206c300
+	bl _ZN8CUnitMan7addUnitEsiti
 _0211AA30:
 	b _0211ABB4
 _0211AA34:
@@ -5919,7 +5919,7 @@ _0211F328:
 	mov r8, #0
 	ldr r0, _0211F684 ; =gUnitMan
 	mov r2, r8
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	bne _0211F43C
 	ldrb r0, [r4, #0x2b]

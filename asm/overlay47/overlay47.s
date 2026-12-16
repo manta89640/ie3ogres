@@ -2920,7 +2920,7 @@ _0211C724:
 	mov r1, r0, lsr #0x10
 	ldr r0, _0211CA30 ; =gUnitMan
 	mov r2, #0
-	bl FUN_0206c7dc
+	bl _ZN8CUnitMan7hasUnitEti
 	cmp r0, #0
 	bne _0211C820
 	mov r0, #0x4a

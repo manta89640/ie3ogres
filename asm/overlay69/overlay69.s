@@ -3062,7 +3062,7 @@ _0211C90C:
 	beq _0211C93C
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0206cdf8
+	bl _ZN4Unit8getSpCmdEi
 	cmp r0, #4
 	addgt sp, sp, #0x18
 	movgt r0, #1

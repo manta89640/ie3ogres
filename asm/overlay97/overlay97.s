@@ -1055,17 +1055,17 @@ _02125B64:
 	cmp r0, #0
 	beq _02125C18
 	mov r1, #1
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	sub r6, r0, #1
 	ldr r0, [sp, #0x20]
 	mov r1, #1
 	ldr r7, [r9, #0x1f0]
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	cmp r0, #1
 	blo _02125C18
 	ldr r0, [sp, #0x20]
 	mov r1, #1
-	bl FUN_0206d9b0
+	bl _ZN4Unit12getUniformNoEi
 	cmp r0, #0x14
 	bhi _02125C18
 	cmp r7, #0
@@ -1159,7 +1159,7 @@ _02125C18:
 	mov r3, #0
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 	mov r0, r8
-	bl FUN_0206ccdc
+	bl _ZN4Unit12getCurrentStEv
 	add r6, r6, #0x3d8
 	stmia sp, {r6, r10}
 	str r5, [sp, #8]
@@ -1212,7 +1212,7 @@ _02125C18:
 	mov r2, r10
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 	mov r0, r8
-	bl FUN_0206cc84
+	bl _ZN4Unit12getCurrentTpEv
 	stmia sp, {r6, r10, r11}
 	mov r3, r0
 	mov r1, #0x19

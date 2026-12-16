@@ -49,7 +49,7 @@
 .public _Z21SetupMainGraphicsModei
 .public GX_SetGraphicsMode
 .public _ZN14CScreenManager18getLoadedSceneMainEv
-.public FUN_0206c270
+.public _ZN8CUnitMan8finalizeEv
 .public FUN_ov16_020efa04
 .public unk_020A1540
 .public gGameData
@@ -68,7 +68,7 @@
 .public _ZN18CBgMenuRadioButton14getSelectedIdxEi
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public gSceneParams
-.public FUN_0206c158
+.public _ZN8CUnitMan4initEt
 .public FUN_02050dac
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_0204c50c

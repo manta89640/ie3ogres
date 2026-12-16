@@ -63,7 +63,7 @@
 .public _ZN17CThinkManagerMiniD1Ev
 .public unk_0209A038
 .public gUnitMan
-.public FUN_0206c110
+.public _ZN8CUnitManD1Ev
 .public unk_0209A044
 .public unk_020A18A0
 .public FUN_0203df84
@@ -105,6 +105,5 @@
 .public unk_020909B0
 .public unk_02090B3C
 .public unk_02090DB4
-.public unk_020912B0
 .public unk_020912D8
 .public unk_020938A0

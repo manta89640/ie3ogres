@@ -23,7 +23,7 @@
 .public _Z18FindActiveUnitByNoti
 .public MI_CpuCopy8
 .public _ZN4Unit11getSaveDataEv
-.public FUN_0206ed40
+.public _Z12UnitSaveCopyP12st_unit_savePKS_
 .public FUN_ov16_020ee1e4
 .public FUN_ov16_020eea8c
 .public strcat
@@ -34,7 +34,7 @@
 .public gBgMenuManager
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public FUN_ov16_020ee430
-.public FUN_0206cdf8
+.public _ZN4Unit8getSpCmdEi
 .public FUN_ov16_020eef40
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
