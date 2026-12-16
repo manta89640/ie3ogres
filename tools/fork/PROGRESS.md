@@ -26,3 +26,4 @@
 | 2026-12-16 | overlay119/overlay119.s | wip: CSubPlayScreenWc (14/16 funcs matched; .init fx32 offset order & sPackEntries len-13 string order differ) | wip/CSubPlayScreenWc/ |
 | 2026-12-16 | (SCENE_PLAY_JOIN_FIELD) | wip: unfinished draft saved from interrupted session; overlay not yet identified | wip/CMainPlayScreenJoinField/ |
 | 2026-12-16 | overlay30/overlay30.s (SCENE_PLAY_JOIN_FIELD) | wip: overlay identified via ov1 factory case 29; draft renamed (symbol rename script + headers); 12/17 funcs, .rodata match; init/update 0/1 register swap blocks init (string literal prevents asm fallback) | wip/CMainPlayScreenJoinField/ |
+| 2026-12-16 | overlay119/overlay119.s retry | wip: file-scope sPackEntries does not change string or .init order; notes updated | wip/CSubPlayScreenWc/ |
