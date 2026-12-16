@@ -27,3 +27,4 @@
 | 2026-12-16 | (SCENE_PLAY_JOIN_FIELD) | wip: unfinished draft saved from interrupted session; overlay not yet identified | wip/CMainPlayScreenJoinField/ |
 | 2026-12-16 | overlay30/overlay30.s (SCENE_PLAY_JOIN_FIELD) | wip: overlay identified via ov1 factory case 29; draft renamed (symbol rename script + headers); 12/17 funcs, .rodata match; init/update 0/1 register swap blocks init (string literal prevents asm fallback) | wip/CMainPlayScreenJoinField/ |
 | 2026-12-16 | overlay119/overlay119.s retry | wip: file-scope sPackEntries does not change string or .init order; notes updated | wip/CSubPlayScreenWc/ |
+| 2026-12-16 | overlay112/overlay112.s (SCENE_MENU_WAZA_BINDER) | match: CSubMenuScreenWazaBinder (CommonSubScreen); 10/13 functions + vtable/.data/.rodata/.init matched (setupScreens, drawDescText, unpackFiles under NONMATCHING) | decompile CSubMenuScreenWazaBinder.cpp |
