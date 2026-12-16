@@ -315,7 +315,7 @@ Levers:
 
 ## 10. C++: function order, weak functions, vtables, ctors, dtors, static init
 
-This is the area where [T]'s findings matter most. ie3ogres' own CLAUDE.md already notes: functions are emitted in
+This is the area where [T]'s findings matter most. ie3ogres' own AGENTS.md already notes: functions are emitted in
 source order, one section per function; a vtable is emitted GLOBAL in the TU defining the class's first non-inline
 virtual; inline D0/D1/D2 are weak (binding 13, `STB_LOPROC`) after the strong functions; mwld keeps the first copy
 in object order and dead-strips unreferenced weak ones.
@@ -524,7 +524,7 @@ order and then D0, D1 weak at the end. Out-of-line destructors at top or bottom 
   builds (pokesxf's metroskrew has 2.0 builds 72-87, 3.0 builds 114-139, 4.0 builds 1018-1051 under wibo [T]).
   Judge only with the real build, because wibo vs wine changed jump-table splits and data order in [T] and [P].
 
-Whatever the outcome, record the rule here and in `CLAUDE.md`'s "mwcc facts" after confirming it on a second class.
+Whatever the outcome, record the rule here and in `AGENTS.md`'s "mwcc facts" after confirming it on a second class.
 
 ---
 

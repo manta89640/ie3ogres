@@ -7,36 +7,61 @@ upstream's included, is ours to rename, restructure and rewrite. Goal: keep the 
 (`sha1 9380f1d7ee75e7c6ef24f1b76c88ecdc85088957`) while steadily replacing
 `asm/*.s` translation units with matching C++ in `src/`.
 
+## Autonomy & workflow preferences
+- **Keep going autonomously:** continue to the obvious next step and commit as each unit is
+  done. Don't end a turn with a menu of options when the next step is obvious; ask only real
+  decisions (such as scope changes or placement with no evidence). Always answer any mid-turn
+  messages from the user.
+- **Commit & push:** commit and push to `origin` (the fork) autonomously once verified; never
+  force-push, and never push to or open anything on `upstream`. Subagents commit only; the
+  coordinating session verifies `make` (3/3 checksums), reviews diffs, runs
+  `tools/fork/check_names.sh`, and pushes to `origin`.
+- **Context discipline:** never dump whole `.s` files or long logs into context; run long jobs
+  in the background.
+
 ## Hard rules
 - Never commit a tree where `make` doesn't report `Ok: 3 / Fail: 0` (SBIN, ROM and
-  filesystem checksums).
+  filesystem checksums). "Done" means the build check passes, not that the code looks right.
 - One TU (or one tightly coupled group of TUs) per commit. Message: `decompile <Name>.cpp`.
-  Commit and push to `origin` (the fork) are allowed autonomously; never force-push,
-  and never push to or open anything on `upstream`. Subagents commit only; the
-  coordinating session verifies HEAD and pushes.
 - If a TU can't be fully matched, don't commit a non-matching build. Put the attempt in
   `wip/<Name>/` with a `NOTES.md` (what matches, what doesn't, hypotheses), revert the
   tree (`git checkout -- asm ogre.jp src include`, remove new src files) and commit
   only the `wip/` folder plus a progress-log line.
+- **Natural C/C++ only:** no inline asm, permuter noise, unexplained `volatile`, pointer tricks,
+  or meaningless temporaries. A function that won't match keeps the closest natural code with
+  `#ifdef NONMATCHING` + `asm` fallback, plus a `TODO.md` row documenting what differs and what
+  was tried.
+- **Model real C++:** use proper classes, inline virtual dtors, compiler-emitted vtables, and
+  member functions. Never write deleting dtors by hand (`_ZdlPv` + `return p`), never call
+  mangled runtime names, and never declare members as `extern "C"` free-function shims.
 - **Proper names only (user rule).** Every symbol you write or touch gets a descriptive
   name: functions, globals, types, struct fields, virtuals, data labels. No address-based
   names (`FUN_xxx`, `unk_xxx`, `ovNNN_xxx`, `UnkStruct_xxx`, `vFUN_xx`, `unk_4c`). Derive
   the name from behavior: callers and callees, strings, SDK calls, how data is used. When
   the evidence is thin, still choose the best descriptive name.
   Rename every reference: asm `.s`, `asm/include/*.inc` `.public` lists, data files,
-  headers. Renames don't change the ROM, but a missed reference breaks the link.
-- **Comments are extremely rare and never more than 2 lines (user rule).** Names carry
-  the meaning. Comment only what's genuinely non-obvious, e.g. a pragma needed to match.
+  headers. Renames don't change the ROM, but a missed reference breaks the link. Also clean up
+  address names you touch in surrounding asm or headers.
+- **Comments are extremely rare and never more than 2 lines (user rule).** Default to none:
+  names carry the meaning. Comment only what's genuinely non-obvious, e.g. a compiler pragma
+  needed to match or a weak naming guess (1 short line at most). Trim long comments in code we
+  touch.
+- **Clean room & original work:** write from the asm. Other decomps are references for names
+  and structure only, never code to copy. Never read or draw on `~/Projects/wbsvn`.
+- **Record lessons:** when a new matching trick works, record it in
+  `docs/fork/mwcc-matching-lessons.md` and in the "mwcc facts" section below.
 - Log every attempt in `tools/fork/PROGRESS.md` (date, TU, result, commit or wip path).
 
 ## ByteMatch progress
+"bytematch" refers to **ByteMatch** (https://bytematch.dev), the decomp progress site.
 `tools/fork/bytematch_report.py` writes an objdiff-format `build/report.json` from the
 link map of a matching build. Units compiled from C/C++ count as matched, except `asm`
 fallbacks inside `#ifdef NONMATCHING ... #else`; asm units count as unmatched. CI
 (`.github/workflows/build.yml`) builds without a ROM and uploads the `jp_report`
 artifact that ByteMatch reads. `tools/fork/upload_report.py build/report.json` sends a
-local report instead; it needs a token in `.bytematch-token`. Keep the NONMATCHING
-convention, so the report stays honest.
+local report instead (gzipped body, `Authorization: Bearer <token>`, non-default User-Agent);
+it needs a token in `.bytematch-token` (gitignored). Keep the `NONMATCHING` convention, so the
+report stays honest.
 
 ## Environment (macOS, already set up)
 - `make` builds `build/ie3ogre.jp.nds` and runs the checksum tests. Incremental build ≈ 50 s.
@@ -61,6 +86,8 @@ convention, so the report stays honest.
 - `romdiff.py` diffs `build/*.sbin` against `baseline/` and maps the first differing
   bytes to symbols and objects via the xMAPs. Use it after `make` fails.
   Overlay symbol lookup can name the wrong overlay, because overlays share addresses.
+- `check_names.sh` verifies no address-based names or >2-line comment blocks were added
+  in `src/` or `include/`.
 
 ## How a TU is swapped in
 Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
@@ -78,6 +105,7 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
    (names and comment length). All must pass before committing.
 
 ## mwcc facts learned so far
+See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - Functions are emitted in **source order**, one section per function.
 - Vtables use a key-function rule: a vtable is emitted (GLOBAL) in the TU that defines
   the class's first non-inline virtual. Inline dtors (D0 deleting, D1 complete, D2 base)
@@ -122,8 +150,6 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
 - A subclass of a screen that lives in another overlay (e.g. `CSubPlayScreenShoot` of
   overlay 1's `CSubPlayScreenEncount`) declares the base class with its real members and
   virtuals; the base's methods get mangled names in the asm that still holds them.
-- Never write a destructor by hand (`_ZdlPv` + `return p`), and never declare members as
-  extern "C" free functions: give them mangled member names and rename the asm.
 - objcmp's `bl` words differ in the addend (`feffffeb` asm vs `000000eb` C); with the same
   reloc target that is fine. The first argument is the single new object and the rest are
   originals, so when part of a TU moves to a new `*_data.s`, objcmp shows the data as
