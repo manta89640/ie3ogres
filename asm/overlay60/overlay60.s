@@ -143,7 +143,7 @@ _0211A0F8:
 	ldr r0, _0211A200 ; =0x020AF81C
 	mov r1, #0x11
 _0211A100:
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	mov r1, #0
 	str r1, [r0]
 _0211A10C:
@@ -2860,7 +2860,7 @@ _0211C698:
 	ldr r0, _0211C810 ; =0x020AF81C
 	str r2, [r1, #0x148]
 	mov r1, #0x28
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldr r2, [r0]
 	add r1, r4, #0x3000
 	strb r2, [r1, #0x14c]

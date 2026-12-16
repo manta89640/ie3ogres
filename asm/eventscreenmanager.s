@@ -770,13 +770,13 @@ FUN_02044644: ; 0x02044644
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02044644
 
-	arm_func_start FUN_02044658
-FUN_02044658: ; 0x02044658
+	arm_func_start _ZN11CPlayLoader20getGlobalVariablePtrEi
+_ZN11CPlayLoader20getGlobalVariablePtrEi: ; 0x02044658
 	ldr r12, _02044664 ; =_ZN19CSceneScriptManager17getGlobalVariableEi
 	add r0, r0, #0x90
 	bx r12
 _02044664: .word _ZN19CSceneScriptManager17getGlobalVariableEi
-	arm_func_end FUN_02044658
+	arm_func_end _ZN11CPlayLoader20getGlobalVariablePtrEi
 
 	arm_func_start FUN_02044668
 FUN_02044668: ; 0x02044668

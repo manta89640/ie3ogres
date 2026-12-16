@@ -1,6 +1,6 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
-.public FUN_02044658
+.public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public sprintf
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public gPlayLoader

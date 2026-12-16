@@ -31,6 +31,7 @@ public:
     BOOL isFadeActive(void);
     BOOL isLoading(void);
     int getEventId(void);
+    s32 *getGlobalVariablePtr(int idx);
     BOOL startLoad(int mode, int arg2, int arg3, CScreenManager *screenManager);
     void setNextScenes(SceneType mainScene, SceneType subScene);
 };

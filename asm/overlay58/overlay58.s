@@ -1609,11 +1609,11 @@ FUN_ov58_0211b460: ; 0x0211B460
 	mov r1, #0x19
 	mov r4, #0x13
 	mov r5, #0x14
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldr r6, [r0]
 	mov r0, r8
 	mov r1, #0xd
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldr r3, [r0]
 	ldr r2, _0211B610 ; =0x30C30C31
 	ldrb r8, [r7, #0x10e]

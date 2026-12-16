@@ -449,12 +449,12 @@ _0211A4B4:
 	ldr r4, _0211A7F4 ; =0x020AF81C
 	mov r1, #0x22
 	mov r0, r4
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldr r1, [r0]
 	mov r0, r4
 	str r1, [sp, #0x28]
 	mov r1, #0x23
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldr r0, [r0]
 	str r0, [sp, #0x2c]
 	b _0211A7C8

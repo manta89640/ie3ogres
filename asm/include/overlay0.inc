@@ -18,7 +18,7 @@
 .public ov70_0211F288
 .public ov64_0211BA00
 .public ov65_0211CEC0
-.public ov66_0211A480
+.public _ZTV25CMainMenuScreenTournament
 .public ov53_0211EA50
 .public _ZTV24CMainMenuScreenEnterName
 .public ov61_0211F2D0

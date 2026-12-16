@@ -202,6 +202,9 @@ Levers:
   optimization level. In pokebw2 `#pragma optimization_level 1` reproduced the whole shape; in tomocolle
   `#pragma optimization_level 2` around the function (then `#pragma optimization_level reset`) matched several
   functions that no `volatile`, counter type or loop form could [P][T]. At `-O2,p` no loop is rotated [P].
+- **A one-iteration `for (i = 0; i < 1; i++)` kept as a loop** (`b` to the test, `blt` back): `-O4` peels it even
+  with `opt_unroll_loops off`; `#pragma optimization_level 2` plus one counter declared at the top and reused by both
+  loops matched (a `for (int i...)` per loop rotated the registers) [ie3ogres ov66].
 - **Strength reduction**: mwcc does not turn indexed loops into stepped pointers unless it can; when the original
   recomputes `mla i, #10` per use but ours steps a pointer, index with `u32` (`arr[(u32)i]`) or through a static
   inline taking `u32` [T]. A row pointer recomputed per pass: index as a 2D array `((u16 (*)[32])p)[y][x]` [T].

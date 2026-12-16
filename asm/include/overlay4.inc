@@ -428,7 +428,7 @@
 .public _ZN8Graphics11IsSubFadingEv
 .public FUN_0204b650
 .public FUN_02055388
-.public FUN_02044658
+.public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public _ZN14CScreenManager12fadeSubBlackEv
 .public FUN_ov16_0210e10c
 .public _ffltu

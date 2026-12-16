@@ -1937,7 +1937,7 @@ _0211B918:
 	bhi _0211B948
 	ldr r0, _0211B95C ; =0x020AF81C
 	mov r1, #0x25
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldr r0, [r0]
 	cmp r5, r0
 	movle r0, #1
@@ -6554,7 +6554,7 @@ FUN_ov46_0211f920: ; 0x0211F920
 	strb r5, [r6, #0xa1c]
 	strb r5, [r6, #0xa1d]
 	mov r1, #0xf
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldr r2, [r0]
 	ldr r1, _0211FAB8 ; =0x02099EA4
 	add r0, r6, #0x78

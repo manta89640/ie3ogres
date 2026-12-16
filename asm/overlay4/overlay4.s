@@ -19576,7 +19576,7 @@ _020CDB98:
 	strb r1, [sp, #0x4b4]
 	ldr r0, _020CE368 
 	mov r1, #0xf
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldr r3, [r0, #0x0]
 	add r2, sp, #0x400
 	add r2, r2, #0x8
@@ -20140,7 +20140,7 @@ _020CE3B0:
 	strb r1, [sp, #0x4b4]
 	ldr r0, _020CE368 ; =020AF81Ch
 	mov r1, #0xf
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldr r3, [r0, #0x0]
 	add r2, sp, #0x400
 	add r2, r2, #0x8

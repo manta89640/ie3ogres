@@ -533,7 +533,7 @@ FUN_ov83_0211a61c: ; 0x0211A61C
 	stmfd sp!, {r3, lr}
 	ldr r0, _0211A648 ; =0x020AF81C
 	mov r1, #0x40
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldr r1, [r0]
 	mov r2, #0
 	str r2, [r0]
@@ -649,7 +649,7 @@ _0211A7A8:
 _0211A7C8:
 	ldr r0, _0211AA4C ; =0x020AF81C
 	mov r1, #0x2d
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	str r6, [r0]
 	cmp r6, #1
 	bne _0211A80C
@@ -769,7 +769,7 @@ _0211A958:
 _0211A988:
 	ldr r0, _0211AA4C ; =0x020AF81C
 	mov r1, #0x2d
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldr r1, [r0]
 	tst r1, #0xff
 	str r6, [r0]

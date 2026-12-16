@@ -45,7 +45,7 @@
 .public FUN_0206c7dc
 .public FUN_ov16_020edfc0
 .public FUN_ov16_020edf7c
-.public FUN_02044658
+.public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public gLogicThink
 .public unk_020A0B00
 .public gPlayLoader

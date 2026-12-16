@@ -707,7 +707,8 @@ Overlay overlay65
 Overlay overlay66
 {
 	After overlay16
-	Object main.nef.p/asm_overlay66_overlay66.s.o
+	Object main.nef.p/src_mainmenuscreen_CMainMenuScreenTournament.cpp.o
+	Object main.nef.p/asm_overlay66_ov66_data.s.o
 }
 Overlay overlay67
 {

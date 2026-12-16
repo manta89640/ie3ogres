@@ -58,7 +58,7 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gPlayLoader
 .public FUN_02045938
-.public FUN_02044658
+.public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

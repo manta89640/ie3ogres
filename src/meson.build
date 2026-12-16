@@ -40,6 +40,7 @@ ie3ogre_cpp += files(
     'script/CSceneScriptThread.cpp',
     'C3DPlaneCtrl.cpp',
     'mainmenuscreen/CMainMenuScreenEnterName.cpp',
+    'mainmenuscreen/CMainMenuScreenTournament.cpp',
     'CPhonePassword.cpp',
     'cardscreen/CCardScreenManager.cpp',
     'cardscreen/CMainCardScreenInit.cpp',

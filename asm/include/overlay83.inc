@@ -27,7 +27,7 @@
 .public unk_020A12C0
 .public _Z13LoadPlayPic2dPKcP9SFileData
 .public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
-.public FUN_02044658
+.public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public gPlayLoader
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _Z14GetUserTeamIdxv

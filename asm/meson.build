@@ -92,7 +92,7 @@ ie3ogre_asm += files(
     'overlay63/overlay63.s',
     'overlay64/overlay64.s',
     'overlay65/overlay65.s',
-    'overlay66/overlay66.s',
+    'overlay66/ov66_data.s',
     'overlay67/overlay67.s',
     'overlay68/overlay68.s',
     'overlay69/overlay69.s',

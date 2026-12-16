@@ -1448,7 +1448,7 @@ _0213C008:
 _0213C050:
 	ldr r0, _0213C200 ; =0x020AF81C
 	mov r1, #0xf
-	bl FUN_02044658
+	bl _ZN11CPlayLoader20getGlobalVariablePtrEi
 	ldrh r1, [r4, #0x24]
 	ldr r0, [r0]
 	cmp r1, r0

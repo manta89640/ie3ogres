@@ -13,7 +13,7 @@
 .public gSprButtonCtrl
 .public gSprAnimCtrl
 .public FUN_0206c270
-.public FUN_02044658
+.public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public FUN_02045dec

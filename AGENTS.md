@@ -161,6 +161,8 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - A constant built as `rsb rN, rK, #imm` from a register holding 1 (or `mov rK, #1` hoisted above a call that
   doesn't use it) means a `BOOL x = TRUE;` local under `#pragma opt_propagation off`, defined before the first call.
   An `ldm` of a global struct in an odd order: `const T *p = &gGlobal;` under the same pragma.
+- A `for (i = 0; i < 1; i++)` loop the original keeps (mwcc -O4 peels it even with `opt_unroll_loops off`):
+  `#pragma optimization_level 2` around the function, one counter declared at the top.
 - If the `arm9_init.hpp` fx32 statics land in another order than the ROM and moving the TU's own tables doesn't
   fix it, keep tables, `.init`/`.sinit` and the fx32 block in `asm/overlayNN/ovNN_data.s` before the C object.
 - The tree is shared with other sessions: don't `git rm` (it stages into the shared index,

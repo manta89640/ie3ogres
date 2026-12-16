@@ -26,7 +26,7 @@
 .public FUN_ov16_0210ee78
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _Znam
-.public FUN_02044658
+.public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public _ZN10CAllocator10deallocateEPv
 .public gAllocator
 .public gPlayLoader
