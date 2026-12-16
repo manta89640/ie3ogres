@@ -16,8 +16,8 @@
 .public FUN_0206d64c
 .public FUN_0206d5f0
 .public FUN_0206d6d8
-.public FUN_ov16_020f0a14
-.public FUN_ov16_020f0810
+.public _Z10IsUserTeami
+.public _Z14GetUnitTeamIdxP4Unit
 .public FUN_0206ccdc
 .public FUN_0206ccec
 .public FUN_0206cc84

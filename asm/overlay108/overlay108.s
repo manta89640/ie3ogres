@@ -241,7 +241,7 @@ FUN_ov108_02125014: ; 0x02125014
 	movs r4, r0
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	ldr r0, _02125158 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi

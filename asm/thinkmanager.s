@@ -3,15 +3,15 @@
 	.include "/include/thinkmanager.inc"
 
     .text
-	arm_func_start FUN_0204959c
-FUN_0204959c: ; 0x0204959C
+	arm_func_start _ZN13CThinkManagerC2Ev
+_ZN13CThinkManagerC2Ev: ; 0x0204959C
 	ldr r2, _020495B0 ; =0x02090484
 	mov r1, #0
 	str r2, [r0]
 	str r1, [r0, #4]
 	bx lr
 _020495B0: .word unk_02090484
-	arm_func_end FUN_0204959c
+	arm_func_end _ZN13CThinkManagerC2Ev
 
 	arm_func_start FUN_020495b4
 FUN_020495b4: ; 0x020495B4
@@ -37,13 +37,13 @@ FUN_020495d0: ; 0x020495D0
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_020495d0
 
-	arm_func_start FUN_020495e4
-FUN_020495e4: ; 0x020495E4
+	arm_func_start _ZN13CThinkManagerD2Ev
+_ZN13CThinkManagerD2Ev: ; 0x020495E4
 	bx lr
-	arm_func_end FUN_020495e4
+	arm_func_end _ZN13CThinkManagerD2Ev
 
-	arm_func_start FUN_020495e8
-FUN_020495e8: ; 0x020495E8
+	arm_func_start _ZN13CThinkManager15isThinkDisabledEii
+_ZN13CThinkManager15isThinkDisabledEii: ; 0x020495E8
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r0, _02049728 ; =0x020A0640
 	mov r6, #0
@@ -137,7 +137,7 @@ _02049728: .word gGameData
 _0204972C: .word unk_020A0648
 _02049730: .word unk_0209A2C0
 _02049734: .word gUtilGame
-	arm_func_end FUN_020495e8
+	arm_func_end _ZN13CThinkManager15isThinkDisabledEii
 
 	arm_func_start FUN_02049738
 FUN_02049738: ; 0x02049738
@@ -164,7 +164,7 @@ _02049760:
 	cmp r0, #0
 	beq _020497BC
 	mov r0, r8
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r0, #0
 	moveq r1, r6
 	addne r1, r7, #0xb
@@ -198,45 +198,45 @@ FUN_020497d8: ; 0x020497D8
 	bx lr
 	arm_func_end FUN_020497d8
 
-	arm_func_start FUN_020497ec
-FUN_020497ec: ; 0x020497EC
+	arm_func_start _ZN13CThinkManager10clearUnitsEv
+_ZN13CThinkManager10clearUnitsEv: ; 0x020497EC
 	ldr r12, _02049800 ; =MI_CpuFill8
 	add r0, r0, #8
 	mov r1, #0
 	mov r2, #0x58
 	bx r12
 _02049800: .word MI_CpuFill8
-	arm_func_end FUN_020497ec
+	arm_func_end _ZN13CThinkManager10clearUnitsEv
 
-	arm_func_start FUN_02049804
-FUN_02049804: ; 0x02049804
+	arm_func_start _ZN13CThinkManager20isSpecialRuleEnabledEv
+_ZN13CThinkManager20isSpecialRuleEnabledEv: ; 0x02049804
 	stmfd sp!, {r3, lr}
 	ldr r0, [r0, #4]
 	bl FUN_0207318c
 	bl FUN_02073e54
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_02049804
+	arm_func_end _ZN13CThinkManager20isSpecialRuleEnabledEv
 
-	arm_func_start FUN_02049818
-FUN_02049818: ; 0x02049818
+	arm_func_start _ZN13CThinkManager20isDefaultRuleEnabledEv
+_ZN13CThinkManager20isDefaultRuleEnabledEv: ; 0x02049818
 	stmfd sp!, {r3, lr}
 	ldr r0, [r0, #4]
 	bl FUN_0207318c
 	bl FUN_02073e68
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_02049818
+	arm_func_end _ZN13CThinkManager20isDefaultRuleEnabledEv
 
-	arm_func_start FUN_0204982c
-FUN_0204982c: ; 0x0204982C
+	arm_func_start _ZN13CThinkManager22isSecondaryRuleEnabledEv
+_ZN13CThinkManager22isSecondaryRuleEnabledEv: ; 0x0204982C
 	stmfd sp!, {r3, lr}
 	ldr r1, [r0]
 	ldr r1, [r1, #0x10]
 	blx r1
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_0204982c
+	arm_func_end _ZN13CThinkManager22isSecondaryRuleEnabledEv
 
-	arm_func_start FUN_02049840
-FUN_02049840: ; 0x02049840
+	arm_func_start _ZN13CThinkManager15isAttackingUnitEP4Unit
+_ZN13CThinkManager15isAttackingUnitEP4Unit: ; 0x02049840
 	stmfd sp!, {r3, lr}
 	ldr r2, _02049898 ; =0x0209A2C0
 	ldr r0, [r2, #0x48]
@@ -262,10 +262,10 @@ _02049890:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
 _02049898: .word unk_0209A2C0
-	arm_func_end FUN_02049840
+	arm_func_end _ZN13CThinkManager15isAttackingUnitEP4Unit
 
-	arm_func_start FUN_0204989c
-FUN_0204989c: ; 0x0204989C
+	arm_func_start _ZN13CThinkManager15isInPenaltyAreaEiPK8FieldPos
+_ZN13CThinkManager15isInPenaltyAreaEiPK8FieldPos: ; 0x0204989C
 	stmfd sp!, {r4, lr}
 	mov r4, r2
 	mov r0, r1
@@ -273,10 +273,10 @@ FUN_0204989c: ; 0x0204989C
 	mov r1, r4
 	bl FUN_02040764
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_0204989c
+	arm_func_end _ZN13CThinkManager15isInPenaltyAreaEiPK8FieldPos
 
-	arm_func_start FUN_020498b8
-FUN_020498b8: ; 0x020498B8
+	arm_func_start _ZN13CThinkManager23clampOutsidePenaltyAreaEiPK8FieldPosPS0_
+_ZN13CThinkManager23clampOutsidePenaltyAreaEiPK8FieldPosPS0_: ; 0x020498B8
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r1
 	mov r5, r2
@@ -324,10 +324,10 @@ _0204995C:
 _02049964:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_020498b8
+	arm_func_end _ZN13CThinkManager23clampOutsidePenaltyAreaEiPK8FieldPosPS0_
 
-	arm_func_start FUN_0204996c
-FUN_0204996c: ; 0x0204996C
+	arm_func_start _ZN13CThinkManager17isWithinGoalRangeEiPK8FieldPosi
+_ZN13CThinkManager17isWithinGoalRangeEiPK8FieldPosi: ; 0x0204996C
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, r2
 	mov r0, r1
@@ -366,10 +366,10 @@ FUN_0204996c: ; 0x0204996C
 	ldmfd sp!, {r3, r4, r5, pc}
 _020499FC: .word 0x00036E66
 _02049A00: .word 0x51EB851F
-	arm_func_end FUN_0204996c
+	arm_func_end _ZN13CThinkManager17isWithinGoalRangeEiPK8FieldPosi
 
-	arm_func_start FUN_02049a04
-FUN_02049a04: ; 0x02049A04
+	arm_func_start _ZN13CThinkManager12isInGoalAreaEiPK8FieldPos
+_ZN13CThinkManager12isInGoalAreaEiPK8FieldPos: ; 0x02049A04
 	ldr r0, _02049A1C ; =0x0209A83C
 	cmp r1, #0
 	ldrne r0, _02049A20 ; =0x0209A82C
@@ -379,7 +379,7 @@ FUN_02049a04: ; 0x02049A04
 _02049A1C: .word unk_0209A83C
 _02049A20: .word unk_0209A82C
 _02049A24: .word FUN_02040764
-	arm_func_end FUN_02049a04
+	arm_func_end _ZN13CThinkManager12isInGoalAreaEiPK8FieldPos
 
 	arm_func_start FUN_02049a28
 FUN_02049a28: ; 0x02049A28
@@ -387,11 +387,11 @@ FUN_02049a28: ; 0x02049A28
 	bx lr
 	arm_func_end FUN_02049a28
 
-	arm_func_start FUN_02049a30
-FUN_02049a30: ; 0x02049A30
+	arm_func_start _ZN13CThinkManager13setLogicThinkEP11CLogicThink
+_ZN13CThinkManager13setLogicThinkEP11CLogicThink: ; 0x02049A30
 	str r1, [r0, #4]
 	bx lr
-	arm_func_end FUN_02049a30
+	arm_func_end _ZN13CThinkManager13setLogicThinkEP11CLogicThink
 
 	arm_func_start FUN_02049a38
 FUN_02049a38: ; 0x02049A38
@@ -409,16 +409,16 @@ unk_02090464:
 unk_02090484:
 	.word FUN_020495cc
 	.word FUN_020495d0
-	.word FUN_020495e8
-	.word FUN_020497ec
-	.word FUN_02049804
-	.word FUN_02049818
-	.word FUN_0204982c
+	.word _ZN13CThinkManager15isThinkDisabledEii
+	.word _ZN13CThinkManager10clearUnitsEv
+	.word _ZN13CThinkManager20isSpecialRuleEnabledEv
+	.word _ZN13CThinkManager20isDefaultRuleEnabledEv
+	.word _ZN13CThinkManager22isSecondaryRuleEnabledEv
 	.word FUN_02049a38
-	.word FUN_0204989c
-	.word FUN_0204996c
-	.word FUN_020498b8
-	.word FUN_02049a04
-	.word FUN_02049840
+	.word _ZN13CThinkManager15isInPenaltyAreaEiPK8FieldPos
+	.word _ZN13CThinkManager17isWithinGoalRangeEiPK8FieldPosi
+	.word _ZN13CThinkManager23clampOutsidePenaltyAreaEiPK8FieldPosPS0_
+	.word _ZN13CThinkManager12isInGoalAreaEiPK8FieldPos
+	.word _ZN13CThinkManager15isAttackingUnitEP4Unit
 	.word FUN_02049a28
-	.word FUN_02049a30
+	.word _ZN13CThinkManager13setLogicThinkEP11CLogicThink

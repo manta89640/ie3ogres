@@ -398,7 +398,7 @@
 .public FUN_ov132_02150af8
 .public FUN_ov126_0212d498
 .public FUN_ov132_02144488
-.public FUN_ov16_020f0a14
+.public _Z10IsUserTeami
 .public FUN_ov132_02144764
 .public FUN_02046cb4
 .public FUN_ov126_02136ec0
@@ -445,7 +445,7 @@
 .public FUN_0206d6c4
 .public FUN_ov16_020f08bc
 .public FUN_0206d6d8
-.public FUN_ov16_020f0810
+.public _Z14GetUnitTeamIdxP4Unit
 .public FUN_ov132_021453cc
 .public _ZN14CBgMenuManager9setBoundsE12EngineSelectiiiii
 .public _ZN14CBgMenuManager13isFlashActiveE12EngineSelect

@@ -3007,7 +3007,7 @@ _01FFAFE8:
 	cmp r0, #0
 	bne _01FFB024
 	mov r0, r8
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r0, #1
 	bne _01FFB034
 _01FFB024:
@@ -3274,7 +3274,7 @@ _01FFB394:
 	tst r6, #0x100
 	bne _01FFB3F0
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	bl FUN_02040138
 	mvn r1, #0
 	str r1, [sp]
@@ -3374,7 +3374,7 @@ _01FFB500:
 	tst r6, #0x100000
 	beq _01FFB548
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r10
 	bl FUN_ov132_02143cd0
@@ -3434,7 +3434,7 @@ FUN_01ffb56c: ; 0x01FFB56C
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _01FFB5E0:
 	ldr r0, [sp, #0xc]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	ldr r0, [r10, #0x198]
 	ldr r2, [r0]

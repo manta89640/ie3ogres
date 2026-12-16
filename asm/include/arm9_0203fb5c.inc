@@ -4,7 +4,7 @@
 .public MI_CpuFill8
 .public FX_Div
 .public FUN_ov16_020f07d0
-.public FUN_ov16_020f0810
+.public _Z14GetUnitTeamIdxP4Unit
 .public unk_0209A83C
 .public unk_0209A82C
 .public unk_0209A80C

@@ -375,7 +375,7 @@ _02125200:
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	ldr r0, _0212533C ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -1953,7 +1953,7 @@ _02126850:
 _02126880:
 	mov r0, r4
 	ldrb r4, [sp, #0x6e]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldr r1, _02126A74 ; =0x020A06BC
 	mov r0, r0, lsl #1
 	ldrh r0, [r1, r0]
@@ -2098,7 +2098,7 @@ FUN_ov94_02126a80: ; 0x02126A80
 	mov r5, r0
 	mov r0, r4
 	ldr r7, _02126F54 ; =gLogicThink
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldr r0, [r5, #0x18]
 	cmp r0, #3
 	beq _02126AB0

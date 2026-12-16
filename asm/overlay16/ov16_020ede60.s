@@ -427,7 +427,7 @@ FUN_ov16_020ee364: ; 0x020EE364
 	moveq r0, r9
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r4
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	beq _020EE3B0
 	mov r0, r5
@@ -483,7 +483,7 @@ FUN_ov16_020ee430: ; 0x020EE430
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	bl FUN_ov16_020ee468
@@ -503,7 +503,7 @@ FUN_ov16_020ee478: ; 0x020EE478
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r0, r1
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r4
 	bl FUN_ov16_020ee498
@@ -933,8 +933,8 @@ _020EEA4C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020EEA58:
 	mov r0, r7
-	bl FUN_ov16_020f0810
-	bl FUN_ov16_020f0a14
+	bl _Z14GetUnitTeamIdxP4Unit
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	beq _020EEA80
 	mov r2, #1

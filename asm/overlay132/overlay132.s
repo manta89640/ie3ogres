@@ -246,7 +246,7 @@ _0213B018:
 	mov r0, r9
 	mov r4, #1
 	mov r6, #0
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r10
 	bl FUN_ov132_02145190
@@ -595,7 +595,7 @@ _0213B4D4:
 	ldr r1, [r0, #0x84]
 	ldr r1, [r1, #4]
 	str r1, [sp, #0x10]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	ldr r2, [sp, #0x10]
 	mov r0, r10
@@ -743,7 +743,7 @@ _0213B748:
 	bl FUN_ov132_02143cd0
 	mov r4, r0
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	ldr r0, _0213B890 ; =gLogicThink
 	bl FUN_020724dc
@@ -4641,7 +4641,7 @@ _0213EE50:
 	addeq sp, sp, #0x20
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	mov r0, r6
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	add r0, r7, r0, lsl #2
 	ldr r0, [r0, #0x28c]
 	tst r0, #1
@@ -5595,7 +5595,7 @@ FUN_ov132_0213fb08: ; 0x0213FB08
 	movne r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r6
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	str r0, [sp, #0x18]
 	mov r4, #0
 	b _0213FDB8
@@ -5774,7 +5774,7 @@ _0213FDD8:
 	cmp r0, #0
 	beq _0213FECC
 	mov r0, r6
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldrsh r3, [r6, #0x94]
 	mov r1, r8
 	mov r2, r9
@@ -5988,7 +5988,7 @@ FUN_ov132_0214011c: ; 0x0214011C
 	str r3, [sp, #0x10]
 	ldr r8, [sp, #0x70]
 	mvn r6, #0
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r0, r9
 	bl FUN_ov16_020f07d0
 	ldr r1, _0214043C ; =0x0209A720
@@ -6207,7 +6207,7 @@ FUN_ov132_0214044c: ; 0x0214044C
 	mov r0, r7
 	mov r6, r2
 	mov r5, r3
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldr r0, _021404C0 ; =0x00060001
 	add r4, sp, #0xc
 	str r0, [sp]
@@ -6241,7 +6241,7 @@ FUN_ov132_021404c4: ; 0x021404C4
 	mov r0, r8
 	mov r7, r2
 	mov r6, r3
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldr r0, _0214058C ; =0x00060010
 	add r4, sp, #0xc
 	str r0, [sp]
@@ -7901,7 +7901,7 @@ _02141B98:
 	add r4, r4, r2, lsr #5
 _02141BA8:
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r10
 	bl FUN_ov132_02145190
@@ -8010,7 +8010,7 @@ _02141D00:
 	add r4, r0, r4, asr #5
 _02141D48:
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r10
 	bl FUN_ov132_02145190
@@ -9034,7 +9034,7 @@ _02142B50:
 	mov r0, r6
 	ldr r4, [r1, #4]
 	ldr r5, [r1]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	bl FUN_02040138
 	ldrsh r1, [r6, #0x94]
 	mov r6, #1
@@ -12262,7 +12262,7 @@ _02145508: ; jump table
 	b _021455A0 ; case 8
 _0214552C:
 	mov r0, r5
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r0, r5
 	bl FUN_ov16_020f07d0
 	mov r6, r0
@@ -12339,7 +12339,7 @@ FUN_ov132_021455e8: ; 0x021455E8
 	cmp r7, #0
 	beq _0214564C
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	bl FUN_020724dc
@@ -12403,7 +12403,7 @@ FUN_ov132_021456d0: ; 0x021456D0
 	cmp r7, #0
 	beq _02145734
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	bl FUN_020724dc
@@ -13784,7 +13784,7 @@ FUN_ov132_02146950: ; 0x02146950
 	bl FUN_0206dcd4
 	ldrb r4, [r0, #0x60]
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldr r6, _02146A2C ; =gLogicThink
 	mov r1, r0
 	mov r0, r6
@@ -13859,7 +13859,7 @@ _02146A70:
 	bl FUN_0206dcd4
 	ldrb r4, [r0, #0x61]
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldr r6, _02146B3C ; =gLogicThink
 	mov r1, r0
 	mov r0, r6
@@ -13923,7 +13923,7 @@ FUN_ov132_02146b48: ; 0x02146B48
 	bl FUN_0206dcd4
 	ldrb r4, [r0, #0x62]
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldr r6, _02146C24 ; =gLogicThink
 	mov r1, r0
 	mov r0, r6
@@ -13987,7 +13987,7 @@ FUN_ov132_02146c30: ; 0x02146C30
 	bl FUN_0206dcd4
 	ldrb r4, [r0, #0x63]
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldr r6, _02146D0C ; =gLogicThink
 	mov r1, r0
 	mov r0, r6
@@ -16144,7 +16144,7 @@ FUN_ov132_02148978: ; 0x02148978
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	bl FUN_ov132_0215a3ec
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
@@ -18659,7 +18659,7 @@ _0214AC24:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0214AC64:
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r10
 	bl FUN_ov132_021472b4
@@ -19372,7 +19372,7 @@ FUN_ov132_0214b574: ; 0x0214B574
 	cmp r0, r10
 	bgt _0214B6E8
 	mov r0, r8
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	str r10, [sp]
 	str r0, [sp, #4]
 	mov r1, #0
@@ -19918,7 +19918,7 @@ _0214BE5C:
 	bl FUN_01ffba80
 	str r0, [sp, #0x64]
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	bl FUN_02040138
 	ldrsh r1, [r9, #0x94]
 	mov r3, #1
@@ -19949,7 +19949,7 @@ _0214BE5C:
 	bl FUN_ov132_02142cfc
 	strh r0, [sp, #0x6c]
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	str r0, [sp]
 	mov r0, #0
 	str r0, [sp, #4]
@@ -23829,7 +23829,7 @@ _0214F620:
 	cmp r0, #0
 	bne _0214F6A8
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r10
 	bl FUN_ov126_02139a54
@@ -24262,7 +24262,7 @@ _0214FC20:
 	mov r0, r5
 	add r1, r1, #1
 	strb r1, [r4, #0xa]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r8, r0
 	bne _0214FD0C
 	mov r0, r5
@@ -24395,7 +24395,7 @@ FUN_ov132_0214fe34: ; 0x0214FE34
 	cmp r9, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r8, r0
 	mov r11, #0x1000
 	mov r4, #0x3000
@@ -25184,7 +25184,7 @@ _021509D4:
 	mov r0, r8
 	ldr r6, [r1, #4]
 	ldr r7, [r1]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	bl FUN_02040138
 	ldrsh r1, [r8, #0x94]
 	mov r4, #1
@@ -25454,7 +25454,7 @@ _02150D7C:
 	bl _Z14GetUnitTeamIdxi
 	mov r4, r0
 	mov r0, r5
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r7, r0
 	mov r0, r6
 	mov r1, r5
@@ -26075,7 +26075,7 @@ FUN_ov132_02151638: ; 0x02151638
 	bl _Z7GetUniti
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	ldr r0, _02151694 ; =gLogicThink
 	bl FUN_020724dc
@@ -27707,7 +27707,7 @@ FUN_ov132_02152d44: ; 0x02152D44
 	mov r0, r6
 	ldr r7, [r1, #4]
 	ldr r8, [r1]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldrsh r2, [r6, #0x94]
 	add r12, sp, #0x10
 	mov r1, r8
@@ -28125,7 +28125,7 @@ _0215334C:
 	ldr r1, [r4, #0x84]
 	mov r0, r4
 	ldr r6, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	mov r2, r6
@@ -28167,7 +28167,7 @@ _021533CC:
 	cmp r0, #0
 	beq _02153584
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r2, #0x10000
 	mov r1, r0
 	str r2, [sp]
@@ -28194,7 +28194,7 @@ _02153454:
 	ldr r1, [r4, #0x84]
 	mov r0, r4
 	ldr r7, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	mov r2, r7
@@ -28211,7 +28211,7 @@ _02153454:
 	cmp r0, #0
 	beq _021534D4
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldrsh r2, [r4, #0x94]
 	add r1, sp, #0x1c
 	mov r3, #0x10
@@ -28327,7 +28327,7 @@ _0215362C:
 	ldr r1, [r4, #0x84]
 	mov r0, r4
 	ldr r8, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	mov r2, r8
@@ -28457,7 +28457,7 @@ _0215381C:
 	cmp r0, #0
 	beq _021539C0
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	str r7, [sp]
 	mov r0, #0x40000
@@ -28483,7 +28483,7 @@ _0215389C:
 	ldr r1, [r4, #0x84]
 	mov r0, r4
 	ldr r6, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	mov r2, r6
@@ -28501,7 +28501,7 @@ _0215389C:
 	cmp r0, #0
 	beq _02153920
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldrsh r2, [r4, #0x94]
 	add r1, sp, #0x1c
 	mov r3, #0x10
@@ -28625,7 +28625,7 @@ _02153A94:
 	ldr r1, [r4, #0x84]
 	mov r0, r4
 	ldr r6, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	mov r2, r6
@@ -28791,7 +28791,7 @@ _02153D14:
 	cmp r0, #0
 	beq _02153E68
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	str r4, [sp]
 	mov r0, #0x30000
@@ -28817,7 +28817,7 @@ _02153D90:
 	ldr r1, [r7, #0x84]
 	mov r0, r7
 	ldr r5, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r8
 	mov r2, r5
@@ -28835,7 +28835,7 @@ _02153D90:
 	cmp r0, #0
 	beq _02153E14
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldrsh r2, [r7, #0x94]
 	add r1, sp, #0x1c
 	mov r3, #0x10
@@ -28923,7 +28923,7 @@ _02153F00:
 	ldr r1, [r7, #0x84]
 	mov r0, r7
 	ldr r4, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r8
 	mov r2, r4
@@ -29074,7 +29074,7 @@ _02154134:
 	beq _021542E8
 	mov r0, r4
 	ldr r11, _02154490 ; =0x00060002
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, #0x10000
 	str r0, [sp]
@@ -29101,7 +29101,7 @@ _021541BC:
 	ldr r1, [r4, #0x84]
 	mov r0, r4
 	ldr r8, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r2, r8
 	mov r0, r5
@@ -29117,7 +29117,7 @@ _021541BC:
 	cmp r0, #0
 	beq _02154238
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldrsh r2, [r4, #0x94]
 	add r1, sp, #0x1c
 	mov r3, #0x10
@@ -29232,7 +29232,7 @@ _0215438C:
 	ldr r1, [r4, #0x84]
 	mov r0, r4
 	ldr r7, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	mov r2, r7
@@ -29357,7 +29357,7 @@ _02154568:
 	cmp r0, #0
 	beq _0215472C
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	str r7, [sp]
 	mov r0, #0x40000
@@ -29383,7 +29383,7 @@ _021545E8:
 	ldr r1, [r4, #0x84]
 	mov r0, r4
 	ldr r6, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	mov r2, r6
@@ -29400,7 +29400,7 @@ _021545E8:
 	cmp r0, #0
 	beq _02154668
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldrsh r2, [r4, #0x94]
 	add r1, sp, #0x1c
 	mov r3, #0x10
@@ -29533,7 +29533,7 @@ _02154800:
 	ldr r1, [r4, #0x84]
 	mov r0, r4
 	ldr r7, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	mov r2, r7
@@ -29690,7 +29690,7 @@ _02154A34:
 	cmp r0, #0
 	mov r0, r4
 	beq _02154B8C
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r2, #0x20000
 	mov r1, r0
 	str r2, [sp]
@@ -29724,7 +29724,7 @@ _02154ADC:
 	cmp r0, #0
 	beq _02154B34
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldrsh r2, [r4, #0x94]
 	add r1, sp, #0x1c
 	mov r3, #0x10
@@ -29760,7 +29760,7 @@ _02154B34:
 	add sp, sp, #0x2c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02154B8C:
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	str r7, [sp]
 	mov r0, #0x40000
@@ -29875,7 +29875,7 @@ _02154D14:
 	ldr r1, [r4, #0x84]
 	mov r0, r4
 	ldr r7, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
 	mov r2, r7
@@ -29996,7 +29996,7 @@ _02154EDC:
 	beq _02155024
 	mov r0, r9
 	ldr r4, _021551C4 ; =0x0005000F
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	str r8, [sp]
 	mov r0, #0x50000
@@ -30029,7 +30029,7 @@ _02154F5C:
 	cmp r0, #0
 	beq _02154FB4
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldrsh r2, [r9, #0x94]
 	add r1, sp, #0x1c
 	mov r3, #0x10
@@ -30124,7 +30124,7 @@ _021550BC:
 	ldr r1, [r9, #0x84]
 	mov r0, r9
 	ldr r5, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r10
 	mov r2, r5
@@ -30546,7 +30546,7 @@ _021556BC:
 	b _021557B8
 _02155724:
 	mov r0, r8
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	bl FUN_02040138
 	sub r1, r4, #2
 	str r1, [sp]
@@ -30820,7 +30820,7 @@ FUN_ov132_02155ae8: ; 0x02155AE8
 	bl _Z7GetUniti
 	mov r4, r0
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r10
 	bl FUN_ov132_02144854
@@ -31181,7 +31181,7 @@ _02156004:
 	b _021560FC
 _02156080:
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	ldrsh r2, [r5, #0x94]
 	add r1, sp, #0x1c
 	mov r3, #0x10
@@ -31789,7 +31789,7 @@ FUN_ov132_021568d8: ; 0x021568D8
 	ldr r1, [r5, #0x84]
 	mov r0, r5
 	ldr r4, [r1, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r6
 	mov r2, r4
@@ -31885,7 +31885,7 @@ FUN_ov132_02156a60: ; 0x02156A60
 	mov r4, r3
 	ldr r7, [r12, #4]
 	ldr r8, [r12]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	bl FUN_02040138
 	mov r1, r8
 	mov r2, r7
@@ -32016,7 +32016,7 @@ FUN_ov132_02156c10: ; 0x02156C10
 	mov r0, r5
 	mov r4, r2
 	ldr r8, [r5, #0x84]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	bl FUN_02040138
 	ldrsh r2, [r5, #0x94]
 	add r1, sp, #0x10
@@ -32149,7 +32149,7 @@ FUN_ov132_02156dbc: ; 0x02156DBC
 	cmp r0, #0
 	mov r0, r4
 	movne r7, #1
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	add r0, r5, r0, lsl #2
 	ldr r0, [r0, #0x28c]
 	tst r0, #1
@@ -32469,7 +32469,7 @@ FUN_ov132_02157258: ; 0x02157258
 	bl FUN_ov16_020f07d0
 	mov r5, r0
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r8, r0
 	mov r0, r5
 	mov r6, r7
@@ -33084,7 +33084,7 @@ _02157B94:
 	cmp r9, r0
 	beq _02157BC4
 	mov r0, r5
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 _02157BB4:
 	mov r1, r0
 	mov r0, r7
@@ -33296,7 +33296,7 @@ _02157E74:
 	cmp r0, #0
 	bne _02157F20
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	str r0, [sp]
 	mov r0, #0
 	str r0, [sp, #4]
@@ -33370,7 +33370,7 @@ FUN_ov132_02157f68: ; 0x02157F68
 	bl FUN_ov16_020f0a4c
 	mov r10, r0
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r10, r0
 	addeq sp, sp, #0x1c
 	moveq r0, r11
@@ -33385,7 +33385,7 @@ _02157FD4:
 	bl FUN_ov16_020f0a4c
 	mov r10, r0
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r10, r0
 	addeq sp, sp, #0x1c
 	moveq r0, #0
@@ -36564,7 +36564,7 @@ _0215AA74:
 	cmp r0, #0
 	beq _0215AAD4
 	bl FUN_ov132_0215a3ec
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	addeq r0, r5, #4
 	moveq r1, r0, lsr #0x1f
@@ -37379,7 +37379,7 @@ FUN_ov132_0215b574: ; 0x0215B574
 	cmp r0, #0
 	beq _0215B5F0
 	ldrb r0, [r0, #6]
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	mov r4, r7
 	cmp r0, #0
 	moveq r4, #2
@@ -38003,11 +38003,11 @@ FUN_ov132_0215be1c: ; 0x0215BE1C
 	movs r5, r0
 	beq _0215BF7C
 	mov r7, r6
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r8, r0
 	mov r0, r5
-	bl FUN_ov16_020f0810
-	bl FUN_ov16_020f0a14
+	bl _Z14GetUnitTeamIdxP4Unit
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	beq _0215BEC8
 	ldr r0, [sp, #0xc4]
@@ -38260,7 +38260,7 @@ _0215C1E4:
 	cmp r0, #0
 	beq _0215C24C
 	bl FUN_ov132_0215a3ec
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	addeq r0, r8, #4
 	moveq r1, r0, lsr #0x1f
@@ -38316,7 +38316,7 @@ FUN_ov132_0215c264: ; 0x0215C264
 	cmp r0, #0
 	beq _0215C318
 	bl FUN_ov132_0215a3ec
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	addeq r0, r4, #4
 	moveq r1, r0, lsr #0x1f
@@ -38614,7 +38614,7 @@ FUN_ov132_0215c6ac: ; 0x0215C6AC
 	cmp r0, #0
 	beq _0215C750
 	bl FUN_ov132_0215a3ec
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	bne _0215C750
 	ldr r0, [sp, #4]
@@ -40767,7 +40767,7 @@ _0215E540:
 	cmp r0, #0
 	beq _0215E59C
 	bl FUN_ov132_0215a3ec
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	bne _0215E59C
 	ldr r0, [sp, #8]
@@ -40917,7 +40917,7 @@ FUN_ov132_0215e6fc: ; 0x0215E6FC
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r4, #0
 	mov r0, r4
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	moveq r4, #1
 	ldr r0, [sp, #0x64]
@@ -42151,7 +42151,7 @@ FUN_ov132_0215f83c: ; 0x0215F83C
 	cmp r0, #0
 	beq _0215F8B0
 	bl FUN_ov132_0215a3ec
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	moveq r5, #2
 _0215F8B0:

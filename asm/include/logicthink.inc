@@ -38,7 +38,7 @@
 .public FUN_0206d4d4
 .public FUN_02049738
 .public FUN_020497cc
-.public FUN_ov16_020f0810
+.public _Z14GetUnitTeamIdxP4Unit
 .public unk_0209A120
 .public unk_0209A130
 .public MIi_CpuCopyFast

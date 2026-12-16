@@ -46,3 +46,4 @@ public:
 };
 
 extern CUtilGame *gUtilGame;
+int GetMiniBattleRule(void);

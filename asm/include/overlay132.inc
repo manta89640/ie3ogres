@@ -10,7 +10,7 @@
 .public FUN_02040148
 .public FUN_ov126_02138694
 .public FUN_ov126_021386cc
-.public FUN_ov16_020f0810
+.public _Z14GetUnitTeamIdxP4Unit
 .public FUN_0206d5f0
 .public FUN_020404cc
 .public FUN_ov126_02137644
@@ -254,7 +254,7 @@
 .public _fsub
 .public _ffix
 .public FUN_020406a4
-.public FUN_ov16_020f0a14
+.public _Z10IsUserTeami
 .public FUN_ov16_020f025c
 .public FUN_ov16_020f0a94
 .public unk_0209A12C

@@ -251,7 +251,7 @@ _02125054:
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r9
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	ldr r0, _02125198 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi

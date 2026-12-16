@@ -119,7 +119,7 @@
 .public FUN_ov16_0210eb3c
 .public FUN_ov16_020eebb0
 .public FUN_ov16_020eeb24
-.public FUN_ov16_020f0a14
+.public _Z10IsUserTeami
 .public FUN_ov16_020ee364
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer

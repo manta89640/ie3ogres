@@ -2558,7 +2558,7 @@ _0204BBF4:
 	cmp r0, #0
 	beq _0204BC38
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r8, r0
 	bne _0204BC38
 	mov r0, r4
@@ -3053,7 +3053,7 @@ FUN_0204c2ec: ; 0x0204C2EC
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r0, r1
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r4
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -3264,7 +3264,7 @@ _0204C574:
 	cmp r0, #0
 	beq _0204C5BC
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r8, r0
 	bne _0204C5BC
 	mov r0, r4
@@ -3297,7 +3297,7 @@ _0204C5E0:
 	cmp r0, #0
 	beq _0204C60C
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r7, r0
 	addeq r6, r6, #1
 _0204C60C:
@@ -3323,7 +3323,7 @@ _0204C630:
 	cmp r0, #0
 	beq _0204C66C
 	mov r0, r4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r7, r0
 	bne _0204C66C
 	mov r0, r4

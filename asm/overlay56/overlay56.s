@@ -4427,7 +4427,7 @@ FUN_ov56_0211dd10: ; 0x0211DD10
 	addne sp, sp, #8
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r8
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	beq _0211DDA4
 	mov r0, r4

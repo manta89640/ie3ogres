@@ -133,5 +133,7 @@ private:
 
 Unit *GetUnit(int unitIdx);
 int GetUnitTeamIdx(int unitIdx);
+int GetUnitTeamIdx(Unit *unit);
 int GetUserTeamIdx(void);
+BOOL IsUserTeam(int teamIdx);
 BOOL IsFemaleVariantWear(int wearNo);

@@ -427,7 +427,7 @@ FUN_02040138: ; 0x02040138
 	arm_func_start FUN_02040148
 FUN_02040148: ; 0x02040148
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	bl FUN_02040138
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02040148

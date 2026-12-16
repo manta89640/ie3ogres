@@ -326,7 +326,7 @@ _0206F520:
 	ldr r7, _0206F5A0 ; =0x0209A320
 	mov r1, r6
 	mov r0, r7
-	bl FUN_02049a30
+	bl _ZN13CThinkManager13setLogicThinkEP11CLogicThink
 	ldr r0, _0206F5A4 ; =0x0209A380
 	mov r1, r6
 	ldr r2, [r0]
@@ -1202,7 +1202,7 @@ _02070148:
 	cmp r0, #0
 	beq _02070180
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r4, r0
 	bne _02070180
 	ldr r0, [r6]

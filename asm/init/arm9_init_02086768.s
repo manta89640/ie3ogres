@@ -146,9 +146,9 @@ FUN_02086768: ; 0x02086768
 	bl __register_global_object
 	ldr r4, _02086AB8 ; =0x0209A380
 	mov r0, r4
-	bl FUN_0204947c
+	bl _ZN17CThinkManagerMiniC1Ev
 	mov r0, r4
-	ldr r1, _02086ABC ; =FUN_0204949c
+	ldr r1, _02086ABC ; =_ZN17CThinkManagerMiniD1Ev
 	ldr r2, _02086AC0 ; =0x0209A038
 	bl __register_global_object
 	ldr r4, _02086AC4 ; =gUnitMan
@@ -218,7 +218,7 @@ _02086AAC: .word unk_0209A320
 _02086AB0: .word FUN_020495cc
 _02086AB4: .word unk_0209A02C
 _02086AB8: .word unk_0209A380
-_02086ABC: .word FUN_0204949c
+_02086ABC: .word _ZN17CThinkManagerMiniD1Ev
 _02086AC0: .word unk_0209A038
 _02086AC4: .word gUnitMan
 _02086AC8: .word FUN_0206c110

@@ -14470,7 +14470,7 @@ _020C94AC:
 	beq _020C94FC
 	mov r0, r4
 	strb r9, [r6, #0x58]
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	bne _020C9518
 	bl FUN_ov16_020f0944 ; may be ov17 ; ov16(Mica)
@@ -18484,7 +18484,7 @@ FUN_ov1_020cc56c: ; 0x020CC56C
 	cmp r0, #0
 	blt _020CC5A8
 	bl _Z14GetUnitTeamIdxi
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	beq _020CC5A8
 _020CC598:
@@ -18499,7 +18499,7 @@ _020CC5A8:
 	cmp r0, #0
 	blt _020CC5CC
 	bl _Z14GetUnitTeamIdxi
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	beq _020CC5CC
 	b _020CC598
@@ -18509,7 +18509,7 @@ _020CC5CC:
 	cmp r0, #0
 	blt _020CC5F4
 	bl _Z14GetUnitTeamIdxi
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	beq _020CC5F4
 	ldr r0, [r4, #0x48]
@@ -20048,7 +20048,7 @@ FUN_ov1_020cdbbc: ; 0x020CDBBC
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	ldr r0, [r4]
 	bl FUN_ov132_02144770
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	ldr r1, _020CDCF0 ; =0x020A0640
 	mov r6, r0
 	ldrb r0, [r1, #0x1a]
@@ -21005,7 +21005,7 @@ FUN_ov1_020ce940: ; 0x020CE940
 	str r5, [r12, r1, lsl #3]
 	add r1, r12, r1, lsl #3
 	str r4, [r1, #4]
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	ldr r0, _020CE998 ; =g3DFieldSprite
@@ -21031,7 +21031,7 @@ FUN_ov1_020ce99c: ; 0x020CE99C
 	str r3, [r2, r1, lsl #3]
 	add r1, r2, r1, lsl #3
 	str r3, [r1, #4]
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	ldr r0, _020CE9E4 ; =g3DFieldSprite
@@ -21924,7 +21924,7 @@ _020CF620:
 	ldmfd sp!, {r3, r4, r5, pc}
 _020CF628:
 	ldrb r0, [r0, #6]
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	ldmfd sp!, {r3, r4, r5, pc}
 _020CF634: .word gGameData
 _020CF638: .word gUtilGame
@@ -22125,7 +22125,7 @@ _020CF8C4:
 	cmp r0, #0
 	beq _020CF904
 	mov r0, r5
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r9, r0
 	beq _020CF904
 	ldr r0, [r8, #8]
@@ -26339,7 +26339,7 @@ FUN_ov1_020d351c: ; 0x020D351C
 	mov r4, r1
 	bl FUN_ov1_020ce99c
 	mov r0, r4
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	ldr r0, _020D3548 ; =gAudioPlayer
@@ -26358,7 +26358,7 @@ FUN_ov1_020d354c: ; 0x020D354C
 	str r12, [sp]
 	bl FUN_ov1_020ce940
 	mov r0, r4
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, pc}
@@ -26769,7 +26769,7 @@ _020D3B10:
 	mov r5, r0
 	ldrsb r0, [r5, #0x24]
 	bl _Z14GetUnitTeamIdxi
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #1
 	ldreqsb r0, [r5, #0x28]
 	ldrnesb r0, [r5, #0x24]
@@ -27796,7 +27796,7 @@ _020D49C8:
 	bne _020D4A08
 	ldr r0, _020D4A40 ; =0x020EAAD0
 	ldr r0, [r0]
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	ldr r0, [r6, #0x2ac]
 	mov r1, r7
@@ -27862,7 +27862,7 @@ _020D4A8C:
 	bl FUN_ov16_020f077c
 	b _020D4ACC
 _020D4AB4:
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r5, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r5, r0
@@ -40123,7 +40123,7 @@ _020DF3B0:
 	cmp r0, #0
 	beq _020DF400
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r0, #0
 	addeq r0, r6, r9, lsl #3
 	addne r0, r8, #0xb
@@ -47492,7 +47492,7 @@ _020E5AC0:
 _020E5AE0:
 	ldr r0, _020E5B7C ; =0x020A0660
 	ldr r0, [r0, r5, lsl #2]
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	bne _020E5AFC
 	mov r0, r6
@@ -47740,7 +47740,7 @@ _020E5E38:
 	bl FUN_0206e91c
 	mov r0, r4
 	bl FUN_ov16_020f085c
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	bne _020E5E7C
 	ldr r0, [r7, #0x84]
@@ -47752,7 +47752,7 @@ _020E5E7C:
 	strb r0, [r1, #0x1d]
 	mov r0, r4
 	bl FUN_ov16_020f085c
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	bne _020E5EE0
 	mov r10, #0

@@ -81,7 +81,7 @@
 .public FUN_ov16_020f05c8
 .public FUN_ov1_020e3c14
 .public FUN_ov132_0213c29c
-.public FUN_ov16_020f0810
+.public _Z14GetUnitTeamIdxP4Unit
 .public FUN_020724dc
 .public FUN_ov132_0214a444
 .public FUN_ov132_0214f3cc
@@ -188,7 +188,7 @@
 .public FUN_0206dc98
 .public FUN_0204af50
 .public _ffltu
-.public FUN_ov16_020f0a14
+.public _Z10IsUserTeami
 .public FUN_ov132_02149128
 .public FUN_0206d6b0
 .public unk_0209A0DC

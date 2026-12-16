@@ -13,7 +13,7 @@
 .public FUN_020453e0
 .public FUN_0206f0b8
 .public FUN_020495b4
-.public FUN_0204947c
+.public _ZN17CThinkManagerMiniC1Ev
 .public _ZN8CUnitManC1Ev
 .public FUN_0203df80
 .public unk_0208F680
@@ -60,7 +60,7 @@
 .public FUN_020495cc
 .public unk_0209A02C
 .public unk_0209A380
-.public FUN_0204949c
+.public _ZN17CThinkManagerMiniD1Ev
 .public unk_0209A038
 .public gUnitMan
 .public FUN_0206c110
@@ -88,7 +88,6 @@
 .public unk_020901D0
 .public unk_02090224
 .public unk_020902D0
-.public unk_02090408
 .public unk_02090464
 .public unk_020904C0
 .public unk_020904F4

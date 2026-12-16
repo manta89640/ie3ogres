@@ -11,7 +11,7 @@
 .public _Z7GetUniti
 .public FUN_0206d64c
 .public FUN_0206d688
-.public FUN_ov16_020f0810
+.public _Z14GetUnitTeamIdxP4Unit
 .public FUN_0207318c
 .public FUN_02073e54
 .public FUN_02073e68

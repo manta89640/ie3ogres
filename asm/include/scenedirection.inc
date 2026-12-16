@@ -362,6 +362,6 @@
 .public FUN_ov16_020f07d0
 .public FUN_ov132_0213f368
 .public FUN_0206d6d8
-.public FUN_ov16_020f0810
+.public _Z14GetUnitTeamIdxP4Unit
 .public FUN_ov132_02145c40
 .public unk_0208FF04

@@ -188,7 +188,7 @@
 .public FUN_02050930
 .public _ZN11CLogicThink12FUN_0204ec3cEv
 .public FUN_0206f9dc
-.public FUN_ov16_020f0810
+.public _Z14GetUnitTeamIdxP4Unit
 .public FUN_0206c5d8
 .public FUN_0206d700
 .public FUN_0206d634

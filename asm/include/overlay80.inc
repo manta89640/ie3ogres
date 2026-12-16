@@ -138,7 +138,7 @@
 .public unk_0209C220
 .public FUN_0206cc00
 .public FUN_0206d6c4
-.public FUN_ov16_020f0810
+.public _Z14GetUnitTeamIdxP4Unit
 .public FUN_0206d824
 .public _u32_div_f
 .public FUN_0206cdf8

@@ -40,7 +40,7 @@
 .public FUN_ov16_020faa4c
 .public FUN_ov16_020faa7c
 .public FUN_ov16_020faa8c
-.public FUN_ov16_020f0810
+.public _Z14GetUnitTeamIdxP4Unit
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020f0b3c
 .public FUN_ov16_020f0bcc
@@ -1060,7 +1060,7 @@ FUN_ov16_020fbf60: ; 0x020FBF60
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r7
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	ldr r0, _020FC284 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -1267,7 +1267,7 @@ FUN_ov16_020fc288: ; 0x020FC288
 	mov r5, r0
 	mov r0, r10
 	mov r4, r2
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	ldr r0, _020FC474 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi

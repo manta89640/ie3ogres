@@ -3980,7 +3980,7 @@ _0211D59C:
 	cmp r0, #0
 	bne _0211D5E4
 	ldr r0, [sp, #4]
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r0, #1
 	bne _0211D630
 _0211D5E4:

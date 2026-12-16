@@ -89,12 +89,11 @@ Static main
 	Object main.nef.p/src_script_CSceneScriptManager.cpp.o
 	Object main.nef.p/src_script_CSceneScriptFileContext.cpp.o
 
-	Object main.nef.p/asm_init_arm9_init_02087028.s.o
+	Object main.nef.p/src_CThinkManagerMini.cpp.o
 	Object main.nef.p/asm_init_arm9_init_0208707c.s.o
 	Object main.nef.p/asm_init_arm9_init_020870d0.s.o
 	Object main.nef.p/asm_init_arm9_init_02087120.s.o
 	
-	Object main.nef.p/asm_thinkmanager_mini.s.o
 	Object main.nef.p/asm_thinkmanager.s.o
 	Object main.nef.p/asm_logicthink.s.o
 	Object main.nef.p/src_C3DDevice.cpp.o

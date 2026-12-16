@@ -1006,7 +1006,7 @@ FUN_ov81_0211ac94: ; 0x0211AC94
 	str r5, [r12, r1, lsl #3]
 	add r1, r12, r1, lsl #3
 	str r4, [r1, #4]
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _0211ACE0 ; =g3DFieldSprite
@@ -1029,7 +1029,7 @@ FUN_ov81_0211ace4: ; 0x0211ACE4
 	str r3, [r2, r1, lsl #3]
 	add r1, r2, r1, lsl #3
 	str r3, [r1, #4]
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	ldr r0, _0211AD20 ; =g3DFieldSprite
@@ -1046,7 +1046,7 @@ FUN_ov81_0211ad24: ; 0x0211AD24
 	mov r4, r1
 	bl FUN_ov81_0211ace4
 	mov r0, r4
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	ldr r0, _0211AD50 ; =gAudioPlayer
@@ -1065,7 +1065,7 @@ FUN_ov81_0211ad54: ; 0x0211AD54
 	str r12, [sp]
 	bl FUN_ov81_0211ac94
 	mov r0, r4
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, pc}
@@ -1227,7 +1227,7 @@ _0211AF90:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211AFAC:
 	bl FUN_ov16_020f0a4c
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -3238,7 +3238,7 @@ FUN_ov81_0211cc28: ; 0x0211CC28
 	mov r5, r0
 	bl FUN_ov16_020f0a4c
 	mov r4, r0
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	ldrne r2, _0211CCA0 ; =0x020EAB04
 	ldrne r1, [r2, r4, lsl #3]

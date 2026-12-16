@@ -15661,10 +15661,10 @@ _0203DA38:
 	ldrnesh r1, [r6, #0x94]
 	cmpne r2, r1
 	beq _0203DAB4
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	mov r5, r0
 	mov r0, r6
-	bl FUN_ov16_020f0810
+	bl _Z14GetUnitTeamIdxP4Unit
 	cmp r5, r0
 	beq _0203DAB4
 	cmp r9, #0

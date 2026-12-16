@@ -51,7 +51,7 @@
 .public FUN_ov132_0214609c
 .public FUN_ov132_02146014
 .public gAudioPlayer
-.public FUN_ov16_020f0a14
+.public _Z10IsUserTeami
 .public FUN_ov1_020e3a24
 .public FUN_ov1_020e3b14
 .public _ZN11AudioPlayer10playEffectEi

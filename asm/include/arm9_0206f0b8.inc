@@ -11,7 +11,7 @@
 .public _ZN12CDistanceMapC2Ev
 .public _ZN12CDistanceMap4initEv
 .public _ZN12CDistanceMap12calcDistanceEv
-.public FUN_02049a30
+.public _ZN13CThinkManager13setLogicThinkEP11CLogicThink
 .public FUN_0205072c
 .public gConfig
 .public unk_02091300
@@ -59,7 +59,7 @@
 .public FUN_0204bbe0
 .public _Z7GetUniti
 .public FUN_0206d64c
-.public FUN_ov16_020f0810
+.public _Z14GetUnitTeamIdxP4Unit
 .public FUN_0206c5d8
 .public unk_0209A11C
 .public FUN_0206c7dc

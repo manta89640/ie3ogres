@@ -1132,19 +1132,19 @@ _Z14GetUnitTeamIdxi: ; 0x020F07F4
 	ldmfd sp!, {r3, pc}
 	arm_func_end _Z14GetUnitTeamIdxi
 
-	arm_func_start FUN_ov16_020f0810
-FUN_ov16_020f0810: ; 0x020F0810
+	arm_func_start _Z14GetUnitTeamIdxP4Unit
+_Z14GetUnitTeamIdxP4Unit: ; 0x020F0810
 	ldr r12, _020F0818 ; =FUN_0206d5f0
 	bx r12
 _020F0818: .word FUN_0206d5f0
-	arm_func_end FUN_ov16_020f0810
+	arm_func_end _Z14GetUnitTeamIdxP4Unit
 
 	arm_func_start _Z14GetUserTeamIdxv
 _Z14GetUserTeamIdxv: ; 0x020F081C
 	stmfd sp!, {r4, lr}
 	mov r4, #0
 	mov r0, r4
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	moveq r4, #1
 	mov r0, r4
@@ -1156,7 +1156,7 @@ FUN_ov16_020f083c: ; 0x020F083C
 	stmfd sp!, {r4, lr}
 	mov r4, #0
 	mov r0, r4
-	bl FUN_ov16_020f0a14
+	bl _Z10IsUserTeami
 	cmp r0, #0
 	movne r4, #1
 	mov r0, r4
@@ -1306,8 +1306,8 @@ _020F0A00:
 _020F0A10: .word gWirelessUtil
 	arm_func_end FUN_ov16_020f09c0
 
-	arm_func_start FUN_ov16_020f0a14
-FUN_ov16_020f0a14: ; 0x020F0A14
+	arm_func_start _Z10IsUserTeami
+_Z10IsUserTeami: ; 0x020F0A14
 	ldr r1, _020F0A2C ; =0x020A06D6
 	ldrb r0, [r1, r0]
 	cmp r0, #0
@@ -1315,7 +1315,7 @@ FUN_ov16_020f0a14: ; 0x020F0A14
 	movne r0, #0
 	bx lr
 _020F0A2C: .word unk_020A06D6
-	arm_func_end FUN_ov16_020f0a14
+	arm_func_end _Z10IsUserTeami
 
 	arm_func_start FUN_ov16_020f0a30
 FUN_ov16_020f0a30: ; 0x020F0A30
