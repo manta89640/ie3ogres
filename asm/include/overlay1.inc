@@ -140,7 +140,7 @@
 .public _ZN10FileSystem17OpenArchiveDirectEPvPKc
 .public _ZN10CAllocator8allocateEmii
 .public _Znwm
-.public FUN_02059d9c
+.public _Z38CameraController_setDefaultPerspectivev
 .public _ZN14CScreenManager8setSceneE12EngineSelect9SceneType
 .public FUN_020443c0
 .public FUN_02044e98

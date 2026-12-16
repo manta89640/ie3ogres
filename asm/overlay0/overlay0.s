@@ -12,7 +12,7 @@ FUN_ov0_020bcb40: ; 0x020BCB40
 	mov r1, r7
 	mov r8, r0
 	blx r2
-	bl FUN_02059e58
+	bl _Z34CameraController_setRpgPerspectivev
 	mov r6, #0
 	mov r1, r6
 	add r0, r8, #0x104
@@ -1347,7 +1347,7 @@ FUN_ov0_020bdcfc: ; 0x020BDCFC
 	sub sp, sp, #0x24
 	mov r4, r0
 	bl FUN_ov16_020f2e2c
-	bl FUN_02059d9c
+	bl _Z38CameraController_setDefaultPerspectivev
 	mov r1, #0x4000000
 	ldr r0, [r1]
 	ldr r5, _020BDE98 ; =g3DDevice
@@ -1579,7 +1579,7 @@ FUN_ov0_020bdfb8: ; 0x020BDFB8
 	ldr r0, _020BE0B0 ; =g3DMagicCamera
 	ldr r0, [r0]
 	bl FUN_02052928
-	bl FUN_02059e58
+	bl _Z34CameraController_setRpgPerspectivev
 	bl FUN_ov16_020f2dac
 	ldmfd sp!, {r4, r5, r6, pc}
 _020BE094: .word g3DSpriteCtrl

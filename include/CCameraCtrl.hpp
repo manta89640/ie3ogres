@@ -54,6 +54,9 @@ class CCameraCtrl
 {
 public:
     /* ov16 0x020f7374 */ void init(void);
+    /* ov16 0x020f74dc */ void FUN_ov16_020f74dc(int delta);
+    /* ov16 0x020f77b0 */ void setPerspective(fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 near, fx32 far);
+    /* ov16 0x020f77e4 */ void applyPerspective(void);
 
     Camera cameras[5];
     int cameraIdx;

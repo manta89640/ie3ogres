@@ -115,7 +115,8 @@ Static main
 	Object main.nef.p/asm_2dgamechar.s.o
 	Object main.nef.p/src_C3DSprFile.cpp.o
 
-	Object main.nef.p/asm_init_arm9_init_020874b0.s.o
+	Object main.nef.p/src_CameraController.cpp.o
+
 	Object main.nef.p/asm_init_arm9_init_02087500.s.o
 	Object main.nef.p/asm_init_arm9_init_02087554.s.o
 	Object main.nef.p/asm_init_arm9_init_020875a8.s.o
@@ -124,7 +125,6 @@ Static main
 	Object main.nef.p/asm_init_arm9_init_020876a4.s.o
 	Object main.nef.p/asm_init_arm9_init_020876f8.s.o
 
-	Object main.nef.p/asm_cameracontroller.s.o
 	Object main.nef.p/asm_3dgamechar.s.o
 	Object main.nef.p/asm_3dgameeffect.s.o
 	Object main.nef.p/asm_3dgamemap.s.o

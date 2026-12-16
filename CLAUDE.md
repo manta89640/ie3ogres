@@ -67,6 +67,23 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
   `.ctor` slot they occupy. When decompiling a TU that owns one, remove its init file too
   (see upstream commit `0d507e52`).
 - Non-matching functions are tracked in `TODO.md` with decomp.me scratches.
+- A constant-initialised local that the original keeps in a callee-saved register
+  (`mov r4, #0x1000` before the first call, then `add r3, r5, r4` instead of an
+  immediate add) means copy propagation was off: wrap the function in
+  `#pragma opt_propagation off` / `#pragma opt_propagation reset`. Literal-folding
+  tricks (inline fns, FX_Mul, static const, address-free copies) all get folded;
+  taking `&var` keeps the register but adds a stack slot.
+- String literals are emitted as one `.data` section each with align 1; mwld pads them
+  to 4, so objcmp's `.data` size/tail mismatch on lumped strings is not real. The same
+  literal used N times is emitted N times (no pooling): 3 copies of one string next to
+  each other usually means `FX32_CONST(gConfig.getParam("X"))` (macro expands x 3 times).
+- Removing an asm file from `asm/meson.build` makes ninja delete its `.s.o` on the next
+  reconfigure. For objcmp, re-assemble it into a scratch dir with the command from
+  `ninja -C build -t commands main.nef.p/asm_<other>.s.o` (swap input/output paths).
+- When a TU owns an `asm/init/arm9_init_*.s` that sits at the head of a group of init
+  objects listed before it in `main.lsf`, put the new `src_<Name>.cpp.o` at that init
+  file's slot (init objects have no .text, so .text order is unchanged and .init/.ctor
+  order is kept).
 
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small

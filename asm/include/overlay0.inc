@@ -31,7 +31,7 @@
 .public FUN_ov16_0210f98c
 .public FUN_ov16_0210fa70
 .public FUN_ov16_0210fb60
-.public FUN_02059e58
+.public _Z34CameraController_setRpgPerspectivev
 .public _ZN14CScreenManager8setSceneE12EngineSelect9SceneType
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public FUN_02044464
@@ -105,7 +105,7 @@
 .public GX_ResetBankForBG
 .public FUN_ov16_020f1e14
 .public FUN_ov16_020f2e2c
-.public FUN_02059d9c
+.public _Z38CameraController_setDefaultPerspectivev
 .public _ZN9C3DDevice14setEdgeMarkingEi
 .public _ZN9C3DDevice13setClearColorEthi
 .public FUN_ov16_0211661c
