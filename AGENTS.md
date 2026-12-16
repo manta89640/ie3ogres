@@ -18,6 +18,10 @@ upstream's included, is ours to rename, restructure and rewrite. Goal: keep the 
   `tools/fork/check_names.sh`, and pushes to `origin`.
 - **Context discipline:** never dump whole `.s` files or long logs into context; run long jobs
   in the background.
+- **Current priorities:** focus decompilation on match/football-related code (play screens, match
+  logic, AI/physics) and convert binary game assets into freely editable formats (`.png`, `.json`,
+  `.csv`) built bytematching via meson. After every matching push to `origin/main`, regenerate and
+  upload `build/report.json` to ByteMatch (`bytematch_report.py` + `upload_report.py`).
 
 ## Hard rules
 - Never commit a tree where `make` doesn't report `Ok: 3 / Fail: 0` (SBIN, ROM and
