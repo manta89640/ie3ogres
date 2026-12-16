@@ -68,7 +68,7 @@
 .public FUN_0206da98
 .public FUN_ov132_021453cc
 .public FUN_ov1_020be6c8
-.public FUN_ov1_020db338
+.public _Z14IsPlayPeriodPkv
 .public FUN_ov1_020e4354
 .public _ZN14C3DFieldSprite15addDisplayFlagsEi
 .public _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii

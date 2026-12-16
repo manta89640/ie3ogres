@@ -860,7 +860,7 @@ _0211AA80:
 	bl FUN_ov85_0211a694
 	mov r1, r5
 	add r0, r4, #0x3c
-	bl FUN_ov1_020db4f0
+	bl _Z24RenderPlayCustomTeamNameP7SCanvasi
 	add r0, r4, #0x50
 	mov r1, #1
 	b _0211AADC
@@ -872,7 +872,7 @@ _0211AAC4:
 	mov r1, r5
 	add r0, r4, #0x3c
 _0211AADC:
-	bl FUN_ov1_020db4f0
+	bl _Z24RenderPlayCustomTeamNameP7SCanvasi
 	b _0211AC8C
 _0211AAE4:
 	ldr r0, [r4, #0xc]

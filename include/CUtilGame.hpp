@@ -86,6 +86,7 @@ public:
     void setFieldScroll(int x, int y);
     struct Unit *getTeamUnit(int teamIdx, int memberIdx);
     BOOL getPkState(SPkState *out);
+    u8 getTeamScore(int teamIdx);
 
 private:
     u8 gameData[0x5C4];

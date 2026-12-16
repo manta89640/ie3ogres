@@ -274,7 +274,7 @@
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public unk_0208FC20
 .public _ZN9CUtilGame16isCutsceneActiveEv
-.public FUN_ov132_02143c28
+.public _ZN9CUtilGame12getTeamScoreEi
 .public FUN_ov132_02143c34
 .public FUN_ov132_02143c40
 .public _ZN11CLogicThink11getTeamInfoEi

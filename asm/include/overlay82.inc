@@ -122,7 +122,7 @@
 .public _Z16ScreenToFieldPosiiPlS_
 .public FUN_ov126_02133c70
 .public FUN_ov132_0213c074
-.public FUN_ov1_020db338
+.public _Z14IsPlayPeriodPkv
 .public FUN_ov1_020e4354
 .public _ZN14C3DFieldSprite15addDisplayFlagsEi
 .public gPlayHudPos0
@@ -179,7 +179,7 @@
 .public FUN_ov16_020f1f5c
 .public FUN_0206d9b0
 .public sprintf
-.public FUN_ov1_020db4f0
+.public _Z24RenderPlayCustomTeamNameP7SCanvasi
 .public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov1_020e3b40

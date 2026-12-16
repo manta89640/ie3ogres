@@ -706,7 +706,7 @@ FUN_ov115_021256cc: ; 0x021256CC
 	ldr r0, [r0]
 	mov r1, r4
 	add r9, r3, r2
-	bl FUN_ov132_02143c28
+	bl _ZN9CUtilGame12getTeamScoreEi
 	mov r8, r0
 	cmp r8, #0x63
 	movgt r8, #0x63

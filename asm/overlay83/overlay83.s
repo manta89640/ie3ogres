@@ -296,7 +296,7 @@ _0211A2B0:
 	str r2, [sp]
 	str r1, [sp, #4]
 	beq _0211A340
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	beq _0211A30C
 	ldr r0, _0211A580 ; 0x02099EF0
@@ -594,7 +594,7 @@ _0211A698:
 	str r6, [r3, #4]
 	str r2, [sp, #8]
 	str r0, [sp, #0xc]
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	beq _0211A730
 	ldr r0, [r4]
@@ -3658,7 +3658,7 @@ FUN_ov83_0211d1fc: ; 0x0211D1FC
 	add r0, r0, #0x400
 	mov r1, #3
 	bl _Z13ClearCanvasesP7SCanvasi
-	bl FUN_ov1_020db274
+	bl _Z17IsPlayPeriodValidv
 	cmp r0, #0
 	beq _0211D318
 	add r0, r6, #8

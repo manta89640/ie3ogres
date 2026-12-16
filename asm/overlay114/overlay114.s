@@ -106,7 +106,7 @@ _02124E40:
 	beq _02124E6C
 	add r0, r6, #0x54
 	mov r1, #0
-	bl FUN_ov1_020db4f0
+	bl _Z24RenderPlayCustomTeamNameP7SCanvasi
 _02124E6C:
 	ldr r0, [r6, #0x68]
 	mov r1, #0
@@ -118,7 +118,7 @@ _02124E6C:
 	beq _02124E98
 	add r0, r6, #0x68
 	mov r1, #1
-	bl FUN_ov1_020db4f0
+	bl _Z24RenderPlayCustomTeamNameP7SCanvasi
 _02124E98:
 	mov r0, r6
 	mov r2, r5
@@ -1204,7 +1204,7 @@ _02125E04:
 	ldr r0, _02125EC8 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl FUN_ov132_02143c28
+	bl _ZN9CUtilGame12getTeamScoreEi
 	ldr r1, [r6, #0x84]
 	mov r3, r0
 	cmp r1, r3
@@ -1218,7 +1218,7 @@ _02125E38:
 	ldr r0, _02125EC8 ; 0x02099EF0
 	mov r1, #1
 	ldr r0, [r0]
-	bl FUN_ov132_02143c28
+	bl _ZN9CUtilGame12getTeamScoreEi
 	ldr r1, [r6, #0x88]
 	mov r3, r0
 	cmp r1, r3

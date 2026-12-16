@@ -10283,12 +10283,12 @@ FUN_ov132_02143c08: ; 0x02143C08
 	bx lr
 	arm_func_end FUN_ov132_02143c08
 
-	arm_func_start FUN_ov132_02143c28
-FUN_ov132_02143c28: ; 0x02143C28
+	arm_func_start _ZN9CUtilGame12getTeamScoreEi
+_ZN9CUtilGame12getTeamScoreEi: ; 0x02143C28
 	add r0, r0, r1
 	ldrb r0, [r0, #0x320]
 	bx lr
-	arm_func_end FUN_ov132_02143c28
+	arm_func_end _ZN9CUtilGame12getTeamScoreEi
 
 	arm_func_start FUN_ov132_02143c34
 FUN_ov132_02143c34: ; 0x02143C34

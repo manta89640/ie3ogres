@@ -6,7 +6,7 @@
 .public _Z13LoadPlayPic2dPKcP9SFileData
 .public _Z17LoadPlayTeamPic2dPKcP9SFileData
 .public _Z16IsLocalLinkMatchv
-.public FUN_ov1_020db4f0
+.public _Z24RenderPlayCustomTeamNameP7SCanvasi
 .public _ZN9CUtilGame15markEventSyncedEi
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _Z19GetPlayTeamEmblemIdi
@@ -42,7 +42,7 @@
 .public FUN_ov132_02143c9c
 .public ov1_020E9485
 .public sprintf
-.public FUN_ov132_02143c28
+.public _ZN9CUtilGame12getTeamScoreEi
 .public _Z22DrawWirelessSignalIconiiPvPt
 .public _Z13ClearCanvasesP7SCanvasi
 .public _Z12CreateCanvasP7SCanvasii

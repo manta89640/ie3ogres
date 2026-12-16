@@ -25,7 +25,7 @@
 .public sprintf
 .public _ZN8Graphics10ScreenCopyEiiiiPtS0_
 .public gGameData
-.public FUN_ov132_02143c28
+.public _ZN9CUtilGame12getTeamScoreEi
 .public gUtilGame
 .public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE

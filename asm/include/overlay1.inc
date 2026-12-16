@@ -51,7 +51,7 @@
 .public _ZN15CommonSubScreen16isBrightAdjustedEv
 .public _ZTV24CSubMenuScreenBackground
 .public ov122_02125E48
-.public ov120_02125BDC
+.public _ZTV26CSubPlayScreenPeriodNormal
 .public ov118_02125EA0
 .public ov109_0212A6B8
 .public _ZTV16CSubPlayScreenPk
@@ -584,7 +584,7 @@
 .public G2S_GetBG1CharPtr
 .public MIi_CpuCopyFast
 .public _ZN8Graphics10ScreenCopyEiiiiPtS0_
-.public FUN_ov132_02143c28
+.public _ZN9CUtilGame12getTeamScoreEi
 .public gFont8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN9CUtilGame19hasElementAdvantageEii

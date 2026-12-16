@@ -41,7 +41,7 @@
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 .public FUN_ov1_020dbf50
 .public _ZN12CFontManager10setSpacingEii
-.public FUN_ov1_020db4f0
+.public _Z24RenderPlayCustomTeamNameP7SCanvasi
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public FUN_ov16_020f0bcc
 .public FUN_ov16_020f0b3c

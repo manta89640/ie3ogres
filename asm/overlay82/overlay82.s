@@ -3741,7 +3741,7 @@ FUN_ov82_0211d348: ; 0x0211D348
 	stmfd sp!, {r3, r4, lr}
 	sub sp, sp, #0x2c
 	mov r4, r0
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	mov r1, #0x800
 	beq _0211D378
@@ -3800,7 +3800,7 @@ FUN_ov82_0211d40c: ; 0x0211D40C
 	bl FUN_ov132_02145ff0
 	cmp r0, #0
 	beq _0211D438
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	beq _0211D450
 _0211D438:
@@ -3862,7 +3862,7 @@ FUN_ov82_0211d4ec: ; 0x0211D4EC
 	bl FUN_ov132_02145ff0
 	cmp r0, #0
 	beq _0211D518
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	beq _0211D530
 _0211D518:
@@ -6068,7 +6068,7 @@ _0211F494:
 	add r2, r1, #0x10c
 	mov r1, r0
 	add r0, r2, #0x400
-	bl FUN_ov1_020db4f0
+	bl _Z24RenderPlayCustomTeamNameP7SCanvasi
 	ldr r0, [sp, #8]
 	mov r1, #1
 	strb r1, [r0, #0x51c]

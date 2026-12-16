@@ -1624,7 +1624,7 @@ FUN_ov81_0211b538: ; 0x0211B538
 	stmfd sp!, {r3, r4, lr}
 	sub sp, sp, #0x2c
 	mov r4, r0
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	mov r1, #0x800
 	beq _0211B568
@@ -1683,7 +1683,7 @@ FUN_ov81_0211b5fc: ; 0x0211B5FC
 	bl FUN_ov132_02145ff0
 	cmp r0, #0
 	beq _0211B628
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	beq _0211B640
 _0211B628:
@@ -1745,7 +1745,7 @@ FUN_ov81_0211b6dc: ; 0x0211B6DC
 	bl FUN_ov132_02145ff0
 	cmp r0, #0
 	beq _0211B708
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	beq _0211B720
 _0211B708:

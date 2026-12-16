@@ -1572,7 +1572,7 @@ _020BE0F8:
 	ldmfd sp!, {r3, r4, r5, pc}
 _020BE114: .word _ZTV24CSubMenuScreenBackground+8
 _020BE118: .word ov122_02125E48
-_020BE11C: .word ov120_02125BDC
+_020BE11C: .word _ZTV26CSubPlayScreenPeriodNormal+8
 _020BE120: .word ov118_02125EA0
 _020BE124: .word ov109_0212A6B8
 _020BE128: .word _ZTV16CSubPlayScreenPk+8
@@ -2283,7 +2283,7 @@ FUN_ov1_020bea78: ; 0x020BEA78
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, pc}
 	bl FUN_ov1_020db2d8
@@ -2457,7 +2457,7 @@ _020BECC8:
 	mov r7, #1
 	cmp r0, #0
 	moveq r7, r6
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	orrs r0, r7, r0
 	beq _020BED00
 	ldr r0, _020BED38 ; =gLogicThink
@@ -2510,7 +2510,7 @@ _020BED6C:
 	strb r6, [r4, #0x23]
 	b _020BEDFC
 _020BED9C:
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	mov r1, #0x800
 	beq _020BEDB8
@@ -4705,7 +4705,7 @@ _020C0BEC:
 	bl FUN_ov1_020db304
 	cmp r0, #0
 	beq _020C0C40
-	bl FUN_ov1_020db274
+	bl _Z17IsPlayPeriodValidv
 	cmp r0, #0
 	bne _020C0C40
 	bl FUN_ov1_020db2ac
@@ -4954,7 +4954,7 @@ FUN_ov1_020c0f4c: ; 0x020C0F4C
 	beq _020C1000
 	mov r0, #1
 	str r0, [r4, #0x33c]
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	beq _020C0FF0
 	ldr r5, _020C109C ; 0x02099EF0
@@ -4990,7 +4990,7 @@ _020C0FF0:
 	bl FUN_ov1_020c05b0
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C1000:
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	beq _020C1070
 	ldr r5, _020C109C ; 0x02099EF0
@@ -5063,7 +5063,7 @@ FUN_ov1_020c10a4: ; 0x020C10A4
 	beq _020C1144
 	mov r0, #2
 	str r0, [r4, #0x33c]
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	beq _020C1130
 	ldr r0, [r5]
@@ -5080,7 +5080,7 @@ _020C1130:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _020C1144:
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	beq _020C11C0
 	ldr r5, _020C11D4 ; 0x02099EF0
@@ -7803,7 +7803,7 @@ _020C368C:
 	bl FUN_ov132_021458e4
 	cmp r0, #0
 	bne _020C36C4
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	beq _020C36D8
 _020C36C4:
@@ -7832,7 +7832,7 @@ _020C36D8:
 	mov r1, #0x4000
 	bl FUN_ov1_020e4354
 	strb r5, [r7, #0x23]
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	bne _020C3738
 	ldr r0, [r4]
@@ -15757,7 +15757,7 @@ FUN_ov1_020ca6d0: ; 0x020CA6D0
 	ldr r0, _020CA73C ; =0x0209AEC0
 	mov r1, #7
 	bl _ZN13CWirelessUtil11setSyncModeEi
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	ldrne r0, _020CA740 ; =0x0209A4E0
 	movne r1, #0x46
@@ -16027,7 +16027,7 @@ _020CAA94:
 _020CAA98:
 	mov r0, r5
 	bl FUN_ov1_020c3b44
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	ldrne r0, _020CABD0 ; =0x0209A4E0
 	movne r1, #0x46
@@ -20122,7 +20122,7 @@ FUN_ov1_020cdcfc: ; 0x020CDCFC
 	stmfd sp!, {r3, r4, lr}
 	sub sp, sp, #0x2c
 	mov r4, r0
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	mov r1, #0x800
 	beq _020CDD34
@@ -20184,7 +20184,7 @@ FUN_ov1_020cddc8: ; 0x020CDDC8
 	cmp r0, #0
 	addeq sp, sp, #0x2c
 	ldmeqfd sp!, {r3, r4, pc}
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	mov r1, #0x1000
 	beq _020CDE18
@@ -20247,7 +20247,7 @@ FUN_ov1_020cdeb0: ; 0x020CDEB0
 	cmp r0, #0
 	addeq sp, sp, #0x2c
 	ldmeqfd sp!, {r3, r4, pc}
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	mov r1, #0x4000
 	beq _020CDF00
@@ -22917,7 +22917,7 @@ _020D03F4:
 	bl _Z12CreateCanvasP7SCanvasii
 	mla r0, r8, r5, r6
 	mov r1, r9
-	bl FUN_ov1_020db4f0
+	bl _Z24RenderPlayCustomTeamNameP7SCanvasi
 _020D042C:
 	add r8, r8, #1
 _020D0430:
@@ -25984,7 +25984,7 @@ FUN_ov1_020d2f9c: ; 0x020D2F9C
 	str r12, [sp, #0x10]
 	bl _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
 _020D3048:
-	bl FUN_ov1_020db338
+	bl _Z14IsPlayPeriodPkv
 	cmp r0, #0
 	bne _020D3080
 	ldr r0, [r4, #8]
@@ -33896,7 +33896,7 @@ _020D9D8C:
 	ldr r6, _020D9E0C ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r6]
-	bl FUN_ov132_02143c28
+	bl _ZN9CUtilGame12getTeamScoreEi
 	mov r3, r0
 	mov r0, r4
 	mov r2, r5
@@ -33904,7 +33904,7 @@ _020D9D8C:
 	bl FUN_ov1_020da404
 	ldr r0, [r6]
 	mov r1, #1
-	bl FUN_ov132_02143c28
+	bl _ZN9CUtilGame12getTeamScoreEi
 	mov r3, r0
 	mov r2, r5
 	mov r0, r4
@@ -35383,8 +35383,8 @@ _020DB26C: .word gLogicThink
 _020DB270: .word FUN_02072a0c
 	arm_func_end FUN_ov1_020db260
 
-	arm_func_start FUN_ov1_020db274
-FUN_ov1_020db274: ; 0x020DB274
+	arm_func_start _Z17IsPlayPeriodValidv
+_Z17IsPlayPeriodValidv: ; 0x020DB274
 	stmfd sp!, {r3, lr}
 	ldr r0, _020DB2A4 ; =0x020A0640
 	ldrb r1, [r0, #0x8c]
@@ -35400,7 +35400,7 @@ _020DB294:
 	ldmfd sp!, {r3, pc}
 _020DB2A4: .word gGameData
 _020DB2A8: .word gLogicThink
-	arm_func_end FUN_ov1_020db274
+	arm_func_end _Z17IsPlayPeriodValidv
 
 	arm_func_start FUN_ov1_020db2ac
 FUN_ov1_020db2ac: ; 0x020DB2AC
@@ -35461,8 +35461,8 @@ FUN_ov1_020db318: ; 0x020DB318
 _020DB334: .word gLogicThink
 	arm_func_end FUN_ov1_020db318
 
-	arm_func_start FUN_ov1_020db338
-FUN_ov1_020db338: ; 0x020DB338
+	arm_func_start _Z14IsPlayPeriodPkv
+_Z14IsPlayPeriodPkv: ; 0x020DB338
 	ldr r0, _020DB3C8 ; =0x020A0640
 	ldrb r0, [r0, #0x8f]
 	cmp r0, #2
@@ -35505,7 +35505,7 @@ _020DB3B8:
 	movne r0, #0
 	bx lr
 _020DB3C8: .word gGameData
-	arm_func_end FUN_ov1_020db338
+	arm_func_end _Z14IsPlayPeriodPkv
 
 	arm_func_start FUN_ov1_020db3cc
 FUN_ov1_020db3cc: ; 0x020DB3CC
@@ -35594,8 +35594,8 @@ _020DB4E8: .word gGameData
 _020DB4EC: .word gUtilGame
 	arm_func_end FUN_ov1_020db3e0
 
-	arm_func_start FUN_ov1_020db4f0
-FUN_ov1_020db4f0: ; 0x020DB4F0
+	arm_func_start _Z24RenderPlayCustomTeamNameP7SCanvasi
+_Z24RenderPlayCustomTeamNameP7SCanvasi: ; 0x020DB4F0
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x1c
 	ldr r2, _020DB5F4 ; =0x020A0640
@@ -35666,7 +35666,7 @@ _020DB5D4:
 _020DB5F4: .word gGameData
 _020DB5F8: .word gLogicThink
 _020DB5FC: .word gFont12T
-	arm_func_end FUN_ov1_020db4f0
+	arm_func_end _Z24RenderPlayCustomTeamNameP7SCanvasi
 
 	arm_func_start FUN_ov1_020db600
 FUN_ov1_020db600: ; 0x020DB600

@@ -16,7 +16,7 @@
 .public _Z17BuildPracticePathPcPKcii
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive10DeallocateEP9SFileData
-.public FUN_ov1_020db338
+.public _Z14IsPlayPeriodPkv
 .public _ZN9CUtilGame10getPkStateEP8SPkState
 .public FUN_020737f0
 .public unk_020A0B40
@@ -107,7 +107,7 @@
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _ZN18CBgMenuRadioButton4initEi
 .public _Z13ClearCanvasesP7SCanvasi
-.public FUN_ov1_020db274
+.public _Z17IsPlayPeriodValidv
 .public _Z12CreateCanvasP7SCanvasii
 .public gPlaySubMenuActive
 .public _ZN7Archive11TryFinalizeEP9SFileDatai

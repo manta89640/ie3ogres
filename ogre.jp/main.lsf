@@ -979,7 +979,7 @@ Overlay overlay119
 Overlay overlay120
 {
 	After overlay57
-	Object main.nef.p/asm_overlay120_overlay120.s.o
+	Object main.nef.p/src_playscreen_CSubPlayScreenPeriodNormal.cpp.o
 }
 Overlay overlay121
 {

@@ -28,6 +28,9 @@ void DrawWirelessSignalIcon(int x, int y, void *screen, u16 *dst);
 void DrawPlayWirelessSignal(int x, int y, EngineSelect engine, int bg, void *pacData, int id, int paletteSlot);
 BOOL IsPlayCustomTeam(int teamIdx);
 int GetPlayTeamEmblemId(int teamIdx);
+BOOL IsPlayPeriodValid(void);
+BOOL IsPlayPeriodPk(void);
+void RenderPlayCustomTeamName(struct SCanvas *canvas, int teamIdx);
 
 class CPlayLoader
 {

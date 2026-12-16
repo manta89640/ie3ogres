@@ -10353,7 +10353,7 @@ _02038FBC:
 	ldr r0, [r7]
 	mov r1, r10
 	bne _02038FDC
-	bl FUN_ov132_02143c28
+	bl _ZN9CUtilGame12getTeamScoreEi
 	b _02038FE0
 _02038FDC:
 	bl FUN_ov132_02143c34
