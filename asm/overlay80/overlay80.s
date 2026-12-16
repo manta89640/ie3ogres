@@ -177,7 +177,7 @@ _0211A0E0:
 	ldr r0, [r0]
 	mov r2, #1
 	bl _ZN9CUtilGame18setTeamUserControlEii
-	bl FUN_ov1_020db2f0
+	bl _Z15IsPlayMatchLostv
 	cmp r0, #0
 	beq _0211A138
 	mov r0, #0x3e4
@@ -520,7 +520,7 @@ _0211A5A4:
 	cmp r1, #0
 	beq _0211A608
 	mov r0, r9
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211A5FC
 	ldrh r1, [r0, #0x22]
@@ -613,7 +613,7 @@ _0211A6E0:
 	bl _ZN7Archive10DeallocateEP9SFileData
 	add r0, r4, #0x338
 	bl _ZN7Archive10DeallocateEP9SFileData
-	bl FUN_ov1_020db2ac
+	bl _Z21IsPlayMiniBattleReadyv
 	cmp r0, #0
 	mov r0, r4
 	beq _0211A72C
@@ -968,7 +968,7 @@ _0211AB8C:
 _0211ABEC:
 	ldrh r1, [r0, #0xa]
 	ldr r0, _0211ADDC ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	ldrh r1, [r0, #0x20]
 	ldrb r0, [r10, #0x13]
 	mul r0, r1, r0
@@ -2451,7 +2451,7 @@ _0211C090:
 	add r0, r7, r0
 	mov r2, r1
 	mov r3, r8
-	bl FUN_ov16_020f1ee4
+	bl _ZN8Graphics24ConvertBitmapToTiles4bppEPviiS0_
 	add r8, r8, #0x80
 _0211C0DC:
 	ldr r0, [r7, #0xc]
@@ -2506,7 +2506,7 @@ _0211C184:
 	cmp r1, #0
 	beq _0211C1FC
 	mov r0, r8
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	movs r3, r0
 	beq _0211C1F0
 	mov r0, #3
@@ -3403,7 +3403,7 @@ _0211CE2C:
 _0211CE40:
 	cmp r4, #4
 	blt _0211CE2C
-	bl FUN_ov1_020db2ac
+	bl _Z21IsPlayMiniBattleReadyv
 	cmp r0, #0
 	beq _0211CE78
 	mov r4, #6
@@ -3504,7 +3504,7 @@ _0211CF78:
 	bl FUN_ov80_0211b4cc
 	ldmfd sp!, {r4, pc}
 _0211CFB0:
-	bl FUN_ov1_020db2ac
+	bl _Z21IsPlayMiniBattleReadyv
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r4
@@ -3547,7 +3547,7 @@ _0211D02C:
 	bl FUN_ov80_0211b4cc
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211D040:
-	bl FUN_ov1_020db2ac
+	bl _Z21IsPlayMiniBattleReadyv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r4
@@ -8188,7 +8188,7 @@ _02121118:
 _02121178:
 	ldrh r1, [r0, #0xa]
 	mov r0, r4
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	add r1, r6, r9
 	ldrh r2, [r0, #0x20]
 	ldrb r0, [r1, #0x13]
@@ -9351,7 +9351,7 @@ _02122184:
 	bl FUN_ov80_0211f9c0
 	ldmfd sp!, {r3, r4, r5, pc}
 _021221D0:
-	bl FUN_ov1_020db2ac
+	bl _Z21IsPlayMiniBattleReadyv
 	cmp r0, #0
 	mov r0, r4
 	beq _02122218

@@ -100,7 +100,7 @@
 .public _ZN9CRpgWorld15setScriptResultEii
 .public gRpgWorld
 .public FUN_02049fc8
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020eef40
 .public FUN_ov16_0210f940
 .public FUN_ov16_0210e5f0

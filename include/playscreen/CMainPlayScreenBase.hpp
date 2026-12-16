@@ -31,6 +31,8 @@ void DrawPlayWirelessSignal(int x, int y, EngineSelect engine, int bg, void *pac
 BOOL IsPlayCustomTeam(int teamIdx);
 int GetPlayTeamEmblemId(int teamIdx);
 BOOL IsPlayMatchActive(void);
+BOOL IsPlayMiniBattleReady(void);
+BOOL IsPlayMatchLost(void);
 BOOL IsPlayPeriodValid(void);
 BOOL IsPlayPeriodPk(void);
 void RenderPlayCustomTeamName(struct SCanvas *canvas, int teamIdx);

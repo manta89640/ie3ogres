@@ -585,7 +585,7 @@ _021254CC:
 _02125500:
 	ldrh r1, [r4, #0x20]
 	ldr r0, _02125588 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, pc}

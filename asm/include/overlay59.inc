@@ -41,7 +41,7 @@
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN11CLogicThink21releaseMatchResourcesEv
 .public FUN_ov16_020ee084
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public FUN_ov16_020f55b4

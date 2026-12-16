@@ -156,6 +156,7 @@ int SetupScreen(void *data, int tileIdx, int plttIdx);
 
 void ScreenCopy(int x, int y, int width, int height, u16 *src, u16 *dst);
 void ScreenFill(int x, int y, int width, int height, u16 data, u16 *dst);
+void ConvertBitmapToTiles4bpp(void *src, int wTiles, int hTiles, void *dst);
 
 u32 LoadBGXCharMain(int bg, void *data, u32 offset);
 u32 LoadBGXCharSub(int bg, void *data, u32 offset);
@@ -175,13 +176,4 @@ int FUN_ov16_020f24e8(char *src, char *dst, CFontManager::RubyBlock *ruby);
 
 } /* namespace Graphics */
 
-extern u16 unk_0208F728[]; /* = {
-    0x4081, 0x4981, 0x6881, 0x9481,
-    0x9081, 0x9381, 0x9581, 0x6681,
-    0x6981, 0x6A81, 0x9681, 0x7B81,
-    0x4381, 0x7C81, 0x4481, 0x5E81,
-    0x4681, 0x4781, 0x8381, 0x8181,
-    0x8481, 0x4881, 0x9781, 0x6D81,
-    0x8F81, 0x6E81, 0x4F81, 0x5181,
-    0x6F81, 0x6281, 0x7081, 0x6081
-}; */
+extern u16 gFullwidthAsciiTable[];

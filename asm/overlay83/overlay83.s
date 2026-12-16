@@ -846,7 +846,7 @@ _0211AAA0:
 	bl FUN_ov1_020db304
 	cmp r0, #0
 	beq _0211AAF8
-	bl FUN_ov1_020db2ac
+	bl _Z21IsPlayMiniBattleReadyv
 	cmp r0, #0
 	beq _0211AAD8
 	bl _Z14GetUserTeamIdxv

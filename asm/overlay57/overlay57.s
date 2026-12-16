@@ -2086,7 +2086,7 @@ FUN_ov57_0211bb24: ; 0x0211BB24
 	add r0, r0, #0x600
 	ldrh r1, [r0, #0x88]
 	ldr r0, _0211BB58 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	ldrneh r0, [r0, #0x26]
 	moveq r0, #0
@@ -2112,7 +2112,7 @@ _0211BB88:
 	add r0, r0, #0x600
 	ldrh r1, [r0, #0x88]
 	mov r0, r4
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211BBB4
 	ldrh r0, [r0, #0x26]
@@ -2146,7 +2146,7 @@ FUN_ov57_0211bbd0: ; 0x0211BBD0
 _0211BBFC:
 	mov r0, r4
 	mov r1, r5
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211BC20
 	ldrh r0, [r0, #0x26]
@@ -2176,7 +2176,7 @@ FUN_ov57_0211bc38: ; 0x0211BC38
 _0211BC58:
 	mov r0, r5
 	mov r1, r6
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211BCA0
 	ldrb r0, [r0, #0x1d]
@@ -5353,7 +5353,7 @@ FUN_ov57_0211e8b0: ; 0x0211E8B0
 	movs r1, r0
 	bmi _0211E8F8
 	ldr r0, _0211E9C8 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	mov r5, r0
 _0211E8F8:
 	ldr r8, _0211E9CC ; =g3DPlaneCtrl
@@ -5452,7 +5452,7 @@ _0211EA3C:
 	add r0, r0, #0x600
 	ldrh r1, [r0, #0x88]
 	ldr r0, _0211EB34 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	movs r5, r0
 	beq _0211EAD8
 	cmp r8, #0
@@ -10852,7 +10852,7 @@ _021236F8:
 	cmp r1, #0
 	beq _0212391C
 	ldr r0, _0212393C ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	movs r7, r0
 	beq _0212391C
 	ldrh r1, [r7, #0x26]

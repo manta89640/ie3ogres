@@ -46,7 +46,7 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public gAudioPlayer
 .public _s32_div_f
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public STD_GetStringLength
 .public _ZN12CFontManager12getTextWidthEPc
 .public STD_ConcatenateString

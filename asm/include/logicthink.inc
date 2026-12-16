@@ -127,7 +127,7 @@
 .public FUN_0206e77c
 .public unk_020A1540
 .public FUN_0206cd90
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020eef1c
 .public FUN_ov16_020eee80
 .public FUN_ov16_020ee468

@@ -32,6 +32,12 @@ struct STacticsCmdInfo {
     u8 tail[0x04];
 };
 
+struct SItemData {
+    char name[0x22];
+    u16 iconId;
+    u8 tail[0x08];
+};
+
 class CLogicThink
 {
 public:
@@ -49,6 +55,7 @@ public:
     int getMatchType(void);
     u16 getMatchFieldId(void);
     STacticsCmdInfo *getTacticsCmdInfo(u16 tacticsId);
+    SItemData *getItemData(u16 itemId);
     int getUnitParam(Unit *unit, int param, int reserved);
     BOOL recruitUnit(int teamIdx, u16 unitNo, int positionIdx, u8 joinFlags, int level, bool silent);
     void FUN_0204eba0(void);

@@ -39,7 +39,7 @@
 .public _ZN11CLogicThink21releaseMatchResourcesEv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020eee4c
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020ee084
 .public FUN_ov16_020edec4
 .public FUN_ov16_020edeb4

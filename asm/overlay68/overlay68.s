@@ -6079,7 +6079,7 @@ _0211F58C:
 _0211F5A8:
 	ldr r1, [sp]
 	ldr r0, _0211F7D4 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	mov r6, r0
 	ldrb r0, [r6, #0x1d]
 	cmp r0, #0xf

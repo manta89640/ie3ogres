@@ -79,7 +79,7 @@
 .public MIi_CpuClear16
 .public FUN_ov16_020ee0f8
 .public memset
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020eef40
 .public FUN_ov16_020edec4
 .public FUN_ov16_0210fba4

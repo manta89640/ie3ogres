@@ -138,7 +138,7 @@
 .public _ZN12C3DPlaneCtrl11setTexScaleEiiss
 .public _ZN12C3DPlaneCtrl12setRotAnchorEiihh
 .public _ZN12C3DPlaneCtrl11setRotationEiit
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020f1f5c
 .public STD_CompareString
 .public FUN_ov16_020edeb4

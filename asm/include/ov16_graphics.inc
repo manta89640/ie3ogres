@@ -59,7 +59,7 @@
 .public OS_WaitVBlankIntr
 .public FUN_02057250
 .public _ZN10C3DSprFile11restoreVramEv
-.public unk_0208F728
+.public gFullwidthAsciiTable
 .public gFontBlankCode
 .public _ZN12CFontManager10setSpacingEii
 .public _ZN12CFontManager12resetSpacingEv

@@ -17,7 +17,7 @@
 .public _ZN10CAllocator8allocateEm
 .public gAllocator
 .public gFont8
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public _ZN12CFontManager12getTextWidthEPc
 .public gFont12Manager
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv

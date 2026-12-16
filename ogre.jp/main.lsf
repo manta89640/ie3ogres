@@ -968,7 +968,7 @@ Overlay overlay117
 Overlay overlay118
 {
 	After overlay57
-	Object main.nef.p/asm_overlay118_overlay118.s.o
+	Object main.nef.p/src_playscreen_CSubPlayScreenClearMini.cpp.o
 }
 Overlay overlay119
 {

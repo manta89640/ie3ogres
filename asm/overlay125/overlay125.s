@@ -629,7 +629,7 @@ FUN_ov125_02125568: ; 0x02125568
 	mov r6, r1
 	ldr r0, _0212564C ; =gLogicThink
 	mov r1, r2
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	movs r4, r0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -822,7 +822,7 @@ FUN_ov125_02125818: ; 0x02125818
 	addeq sp, sp, #0x20
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _02125988 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	addeq sp, sp, #0x20
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}

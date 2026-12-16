@@ -185,7 +185,7 @@
 .public FUN_02038554
 .public _ZN7CFileIO12readDeferredEPKcPPvP10CAllocatorlmih
 .public _ZN7CFileIO11tryFinalizeEPv
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public _ZN10CAllocator10deallocateEPv
@@ -10381,7 +10381,7 @@ _021069E0:
 	cmp r1, #0x400
 	bge _02106A08
 	ldr r0, _02106CAC ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	ldrneh r9, [r0, #0x22]
 _02106A08:
@@ -14305,7 +14305,7 @@ FUN_ov16_02109fc8: ; 0x02109FC8
 	beq _0210A07C
 	ldr r1, [sp]
 	mov r0, r6
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0210A07C
 	ldrb r0, [r0, #0x1d]

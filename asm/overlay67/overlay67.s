@@ -664,7 +664,7 @@ _0211A800:
 	beq _0211A830
 	ldrh r1, [r0]
 	mov r0, r5
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211A830
 	strne r0, [r6, r8, lsl #2]
@@ -726,7 +726,7 @@ _0211A8DC:
 	mov r0, r9, lsl #2
 	ldrh r1, [r1, r0]
 	ldr r0, _0211A994 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	movs r1, r0
 	beq _0211A940
 	mov r0, #0xc
@@ -878,7 +878,7 @@ _0211AAF0:
 	mov r0, r10, lsl #1
 	ldrh r1, [r7, r0]
 	mov r0, r8
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211AB2C
 	mov r0, r10, lsl #1
@@ -905,7 +905,7 @@ _0211AB44: .word gLogicThink
 FUN_ov67_0211ab48: ; 0x0211AB48
 	stmfd sp!, {r3, lr}
 	ldr r0, _0211AB64 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	ldrneh r0, [r0, #0x26]
 	moveq r0, #0
@@ -930,7 +930,7 @@ _0211AB90:
 	cmp r1, #0
 	beq _0211ABC8
 	mov r0, r4
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211ABC8
 	ldrh r0, [r0, #0x26]
@@ -6400,7 +6400,7 @@ _0211F7E4:
 	beq _0211F814
 	ldrh r1, [r0]
 	mov r0, r5
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211F814
 	strne r0, [r6, r8, lsl #2]
@@ -6462,7 +6462,7 @@ _0211F8C0:
 	mov r0, r9, lsl #2
 	ldrh r1, [r1, r0]
 	ldr r0, _0211F978 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	movs r1, r0
 	beq _0211F924
 	mov r0, #0xc
@@ -6614,7 +6614,7 @@ _0211FAD4:
 	mov r0, r10, lsl #1
 	ldrh r1, [r7, r0]
 	mov r0, r8
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211FB10
 	mov r0, r10, lsl #1
@@ -6641,7 +6641,7 @@ _0211FB28: .word gLogicThink
 FUN_ov67_0211fb2c: ; 0x0211FB2C
 	stmfd sp!, {r3, lr}
 	ldr r0, _0211FB48 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	ldrneh r0, [r0, #0x26]
 	moveq r0, #0
@@ -6666,7 +6666,7 @@ _0211FB74:
 	cmp r1, #0
 	beq _0211FBAC
 	mov r0, r4
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211FBAC
 	ldrh r0, [r0, #0x26]

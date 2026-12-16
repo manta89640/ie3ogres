@@ -52,7 +52,7 @@
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm
 .public _ZN12C3DPlaneCtrl12getTexHeightEi
 .public _ZN12CFontManager10setSpacingEii
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public _ZN12CFontManager15drawTextTex4bppEPcPviiiiiPNS_11GlyphBoundsEiiNS_9AlignmentE
 .public DC_FlushRange
 .public _ZN12CFontManager12resetSpacingEv

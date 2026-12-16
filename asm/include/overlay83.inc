@@ -43,7 +43,7 @@
 .public _ZN14CScreenManager15getCurSceneMainEv
 .public FUN_ov1_020db3e0
 .public FUN_ov1_020db304
-.public FUN_ov1_020db2ac
+.public _Z21IsPlayMiniBattleReadyv
 .public _ZN11AudioPlayer10stopStreamEil
 .public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN9CUtilGame16isCutsceneActiveEv

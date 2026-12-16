@@ -133,7 +133,6 @@ ie3ogre_asm += files(
     'overlay113/overlay113.s',
     'overlay114/overlay114.s',
     'overlay115/overlay115.s',
-    'overlay118/overlay118.s',
     'overlay119/ov119_data.s',
     'overlay124/overlay124.s',
     'overlay125/overlay125.s',

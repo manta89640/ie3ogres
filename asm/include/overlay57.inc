@@ -81,7 +81,7 @@
 .public FUN_ov16_02110a04
 .public FUN_0204b540
 .public FUN_ov16_020ee0f8
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_0210e7d0
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl6setTexEiih

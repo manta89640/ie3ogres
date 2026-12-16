@@ -288,7 +288,7 @@ _0211A2C8:
 	mov r0, r7, lsl #1
 	ldrh r1, [r6, r0]
 	mov r0, r11
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	movs r4, r0
 	beq _0211A394
 	mov r1, #0x3c

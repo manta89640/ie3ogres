@@ -6,7 +6,7 @@
 .public FUN_0206ed40
 .public FUN_ov16_020efa04
 .public _ZN9CUtilGame18setTeamUserControlEii
-.public FUN_ov1_020db2f0
+.public _Z15IsPlayMatchLostv
 .public _Znwm
 .public FUN_02073674
 .public FUN_020732e0
@@ -35,10 +35,10 @@
 .public _ZN7Archive20GetBodyOffsetAndSizeEPvP4UnitiiPlPm
 .public _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN7Archive10DeallocateEP9SFileData
-.public FUN_ov1_020db2ac
+.public _Z21IsPlayMiniBattleReadyv
 .public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public _ZN6Random5RandAEm
@@ -93,7 +93,7 @@
 .public _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti
 .public MIi_CpuCopyFast
 .public _Z16FillCanvasScreenPtii
-.public FUN_ov16_020f1ee4
+.public _ZN8Graphics24ConvertBitmapToTiles4bppEPviiS0_
 .public GX_LoadBG3Char
 .public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN8Graphics17LoadBGPaletteMainEv

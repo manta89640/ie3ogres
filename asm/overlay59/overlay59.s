@@ -598,7 +598,7 @@ _0211A70C:
 	cmp r0, r1
 	bne _0211A75C
 	mov r0, r11
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211A75C
 	ldrb r1, [r0, #0x1d]
@@ -734,7 +734,7 @@ _0211A8F0:
 	add r0, r0, #0x300
 	ldrh r1, [r0, #0x80]
 	mov r0, r7
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211A930
 	str r6, [sp]
@@ -2097,7 +2097,7 @@ _0211BB68:
 	ldrh r1, [r1, #0x80]
 	ldr r0, _0211BDB4 ; =gLogicThink
 	mov r7, r8, lsl #4
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	str r0, [sp, #0x18]
 	cmp r0, #0
 	beq _0211BD94
@@ -3201,7 +3201,7 @@ FUN_ov59_0211cb5c: ; 0x0211CB5C
 	ldr r4, _0211CBA8 ; =gLogicThink
 	mov r5, r1
 	mov r0, r4
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
@@ -3955,7 +3955,7 @@ FUN_ov59_0211d608: ; 0x0211D608
 	mov r0, r7
 	mov r1, r8
 	mov r4, #0
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	mov r5, r0
 	cmp r9, #5
 	addls pc, pc, r9, lsl #2

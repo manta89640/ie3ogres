@@ -4016,7 +4016,7 @@ _0211D878:
 	mov r0, r9, lsl #1
 	ldrh r1, [r6, r0]
 	mov r0, r11
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211D8D8
 	bl FUN_ov16_020eef40

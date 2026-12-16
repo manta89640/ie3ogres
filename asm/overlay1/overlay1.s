@@ -1573,7 +1573,7 @@ _020BE0F8:
 _020BE114: .word _ZTV24CSubMenuScreenBackground+8
 _020BE118: .word _ZTV25CSubPlayScreenPlayerIntro+8
 _020BE11C: .word _ZTV26CSubPlayScreenPeriodNormal+8
-_020BE120: .word ov118_02125EA0
+_020BE120: .word _ZTV23CSubPlayScreenClearMini+8
 _020BE124: .word ov109_0212A6B8
 _020BE128: .word _ZTV16CSubPlayScreenPk+8
 _020BE12C: .word _ZTV16CSubPlayScreenWc+8
@@ -4708,7 +4708,7 @@ _020C0BEC:
 	bl _Z17IsPlayPeriodValidv
 	cmp r0, #0
 	bne _020C0C40
-	bl FUN_ov1_020db2ac
+	bl _Z21IsPlayMiniBattleReadyv
 	cmp r0, #0
 	bne _020C0C40
 	ldr r6, _020C0CB4 ; =gAudioPlayer
@@ -35402,14 +35402,14 @@ _020DB2A4: .word gGameData
 _020DB2A8: .word gLogicThink
 	arm_func_end _Z17IsPlayPeriodValidv
 
-	arm_func_start FUN_ov1_020db2ac
-FUN_ov1_020db2ac: ; 0x020DB2AC
+	arm_func_start _Z21IsPlayMiniBattleReadyv
+_Z21IsPlayMiniBattleReadyv: ; 0x020DB2AC
 	ldr r0, _020DB2B8 ; =gLogicThink
 	ldr r12, _020DB2BC ; =FUN_02072adc
 	bx r12
 _020DB2B8: .word gLogicThink
 _020DB2BC: .word FUN_02072adc
-	arm_func_end FUN_ov1_020db2ac
+	arm_func_end _Z21IsPlayMiniBattleReadyv
 
 	arm_func_start FUN_ov1_020db2c0
 FUN_ov1_020db2c0: ; 0x020DB2C0
@@ -35431,14 +35431,14 @@ _020DB2E8: .word gUtilGame
 _020DB2EC: .word FUN_ov132_021462a0 ; may be ov131 ; ov132(Mica)
 	arm_func_end FUN_ov1_020db2d8
 
-	arm_func_start FUN_ov1_020db2f0
-FUN_ov1_020db2f0: ; 0x020DB2F0
+	arm_func_start _Z15IsPlayMatchLostv
+_Z15IsPlayMatchLostv: ; 0x020DB2F0
 	ldr r0, _020DB2FC ; =gLogicThink
 	ldr r12, _020DB300 ; =_ZN11CLogicThink12FUN_020731a4Ev
 	bx r12
 _020DB2FC: .word gLogicThink
 _020DB300: .word _ZN11CLogicThink12FUN_020731a4Ev
-	arm_func_end FUN_ov1_020db2f0
+	arm_func_end _Z15IsPlayMatchLostv
 
 	arm_func_start FUN_ov1_020db304
 FUN_ov1_020db304: ; 0x020DB304

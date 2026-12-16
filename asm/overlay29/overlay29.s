@@ -1774,7 +1774,7 @@ _0211B874:
 	add r0, r9, #0x100
 	ldrh r1, [r0, #0xe4]
 	ldr r0, _0211C7A0 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	str r10, [sp]
 	str r10, [sp, #4]
 	mov r1, #1
@@ -1833,7 +1833,7 @@ _0211B914:
 	bne _0211B9A8
 	ldrh r1, [r0, #0xe4]
 	ldr r0, _0211C7A0 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	ldrh r0, [r0, #0x22]
 	add r1, r9, #0x198
 	bl FUN_ov16_020f5738
@@ -2320,7 +2320,7 @@ _0211C080:
 	add r1, r9, #0x100
 	ldrh r1, [r1, #0xe4]
 	ldr r0, _0211C7A0 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	mov r2, r0
 	ldr r1, _0211C800 ; =0x02123B40
 	mov r0, r7

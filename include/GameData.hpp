@@ -64,7 +64,7 @@ public:
     u8 unk8A;
     u8 unk8B;
     u8 matchSubPhase;
-    u8 unk8D;
+    u8 isBonusDrop;
     u8 unk8E;
     u8 matchPhase;
     u8 unk90;

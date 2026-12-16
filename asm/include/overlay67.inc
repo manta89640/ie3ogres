@@ -43,7 +43,7 @@
 .public gWirelessUtil
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN12CFontManager10setSpacingEii
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public gFont12Manager
 .public _ZN12C3DPlaneCtrl11getTexWidthEi
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm

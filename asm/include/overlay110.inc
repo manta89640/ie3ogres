@@ -5,7 +5,7 @@
 .public sprintf
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
 .public unk_020A1640
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 .public gLogicThink
 .public MIi_CpuClearFast

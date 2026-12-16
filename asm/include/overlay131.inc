@@ -3,7 +3,7 @@
 .public unk_020A0B00
 .public FUN_02074748
 .public gGameData
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020edeb4
 .public FUN_ov16_020edf7c
 .public FUN_02074538

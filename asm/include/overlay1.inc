@@ -52,7 +52,7 @@
 .public _ZTV24CSubMenuScreenBackground
 .public _ZTV25CSubPlayScreenPlayerIntro
 .public _ZTV26CSubPlayScreenPeriodNormal
-.public ov118_02125EA0
+.public _ZTV23CSubPlayScreenClearMini
 .public ov109_0212A6B8
 .public _ZTV16CSubPlayScreenPk
 .public _ZTV16CSubPlayScreenWc

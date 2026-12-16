@@ -2784,7 +2784,7 @@ _0211C4E4:
 	mov r0, r7, lsl #1
 	ldrh r1, [r4, r0]
 	mov r0, r5
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211C514
 	ldrh r1, [r0, #0x26]

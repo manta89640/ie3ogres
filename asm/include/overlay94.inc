@@ -20,7 +20,7 @@
 .public FUN_0204aae8
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public sprintf
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public FUN_020460fc
 .public gRpgWorld
 .public MIi_CpuClearFast

@@ -15,7 +15,7 @@
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public gLogicThink
 .public sprintf
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public FUN_0204a2c4
 .public MIi_CpuClearFast
 .public DC_FlushRange

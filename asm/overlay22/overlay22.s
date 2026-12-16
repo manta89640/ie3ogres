@@ -5299,7 +5299,7 @@ _0211EA04:
 	add r0, r1, #0x400
 	ldrh r1, [r0, #0xec]
 	ldr r0, _0211EB98 ; =gLogicThink
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	movs r1, r0
 	beq _0211EAE8
 	mov r0, r5
@@ -5538,7 +5538,7 @@ _0211ED54:
 	ldrh r8, [r0, #0xec]
 	mov r0, r6
 	mov r1, r8
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	cmp r0, #0
 	beq _0211EE00
 	mov r1, r11

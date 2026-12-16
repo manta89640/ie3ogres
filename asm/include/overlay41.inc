@@ -104,7 +104,7 @@
 .public unk_020A0676
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020ee0f8
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020f0a30
 .public FUN_0204b7b0
 .public FUN_ov1_020e5634

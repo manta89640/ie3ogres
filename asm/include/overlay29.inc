@@ -77,7 +77,7 @@
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public gDeltaTime
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
-.public FUN_ov16_020ee034
+.public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020f55b4
 .public FUN_ov16_020f5738
 .public _ZN11AudioPlayer10playEffectEi

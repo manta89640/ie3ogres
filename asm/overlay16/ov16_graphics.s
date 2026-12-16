@@ -1369,8 +1369,8 @@ _020F1EDC: .word g3DSpriteCtrl
 _020F1EE0: .word g3DPlaneCtrl
 	arm_func_end FUN_ov16_020f1e14
 
-	arm_func_start FUN_ov16_020f1ee4
-FUN_ov16_020f1ee4: ; 0x020F1EE4
+	arm_func_start _ZN8Graphics24ConvertBitmapToTiles4bppEPviiS0_
+_ZN8Graphics24ConvertBitmapToTiles4bppEPviiS0_: ; 0x020F1EE4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r9, r3
 	mov r6, r2
@@ -1406,7 +1406,7 @@ _020F1F48:
 	mov r1, r2, lsl #5
 	bl DC_FlushRange
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-	arm_func_end FUN_ov16_020f1ee4
+	arm_func_end _ZN8Graphics24ConvertBitmapToTiles4bppEPviiS0_
 
 	arm_func_start FUN_ov16_020f1f5c
 FUN_ov16_020f1f5c: ; 0x020F1F5C
@@ -1536,7 +1536,7 @@ _020F2108:
 	mov r0, #0
 	strb r0, [r1]
 	bx lr
-_020F2114: .word unk_0208F728
+_020F2114: .word gFullwidthAsciiTable
 	arm_func_end FUN_ov16_020f1f5c
 
 	arm_func_start FUN_ov16_020f2118

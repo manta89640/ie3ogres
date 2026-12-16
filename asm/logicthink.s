@@ -5831,7 +5831,7 @@ _0204E8F0:
 	movs r1, r0
 	beq _0204E944
 	mov r0, r10
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	movs r5, r0
 	beq _0204E944
 	bl FUN_ov16_020eef1c
@@ -5865,7 +5865,7 @@ _0204E944:
 	beq _0204E9C8
 	mov r0, r10
 	mov r1, r4
-	bl FUN_ov16_020ee034
+	bl _ZN11CLogicThink11getItemDataEt
 	mov r5, r0
 	bl FUN_ov16_020eef1c
 	cmp r0, #0
