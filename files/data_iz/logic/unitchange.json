@@ -1,0 +1,46 @@
+{
+  "schema": [
+    {
+      "name": "fromUnitNo",
+      "type": "u16"
+    },
+    {
+      "name": "toUnitNo",
+      "type": "u16"
+    }
+  ],
+  "entries": [
+    {
+      "fromUnitNo": 2329,
+      "toUnitNo": 2337
+    },
+    {
+      "fromUnitNo": 2352,
+      "toUnitNo": 2357
+    },
+    {
+      "fromUnitNo": 2121,
+      "toUnitNo": 2132
+    },
+    {
+      "fromUnitNo": 0,
+      "toUnitNo": 0
+    },
+    {
+      "fromUnitNo": 0,
+      "toUnitNo": 0
+    },
+    {
+      "fromUnitNo": 0,
+      "toUnitNo": 0
+    },
+    {
+      "fromUnitNo": 0,
+      "toUnitNo": 0
+    },
+    {
+      "fromUnitNo": 0,
+      "toUnitNo": 0
+    }
+  ]
+}

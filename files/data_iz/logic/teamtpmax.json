@@ -1,0 +1,310 @@
+{
+  "schema": [
+    {
+      "name": "maxTp",
+      "type": "u16"
+    }
+  ],
+  "entries": [
+    {
+      "maxTp": 0
+    },
+    {
+      "maxTp": 75
+    },
+    {
+      "maxTp": 76
+    },
+    {
+      "maxTp": 77
+    },
+    {
+      "maxTp": 78
+    },
+    {
+      "maxTp": 79
+    },
+    {
+      "maxTp": 80
+    },
+    {
+      "maxTp": 81
+    },
+    {
+      "maxTp": 82
+    },
+    {
+      "maxTp": 83
+    },
+    {
+      "maxTp": 84
+    },
+    {
+      "maxTp": 85
+    },
+    {
+      "maxTp": 86
+    },
+    {
+      "maxTp": 88
+    },
+    {
+      "maxTp": 89
+    },
+    {
+      "maxTp": 90
+    },
+    {
+      "maxTp": 91
+    },
+    {
+      "maxTp": 92
+    },
+    {
+      "maxTp": 93
+    },
+    {
+      "maxTp": 94
+    },
+    {
+      "maxTp": 95
+    },
+    {
+      "maxTp": 96
+    },
+    {
+      "maxTp": 97
+    },
+    {
+      "maxTp": 98
+    },
+    {
+      "maxTp": 99
+    },
+    {
+      "maxTp": 101
+    },
+    {
+      "maxTp": 102
+    },
+    {
+      "maxTp": 103
+    },
+    {
+      "maxTp": 104
+    },
+    {
+      "maxTp": 105
+    },
+    {
+      "maxTp": 106
+    },
+    {
+      "maxTp": 107
+    },
+    {
+      "maxTp": 108
+    },
+    {
+      "maxTp": 109
+    },
+    {
+      "maxTp": 110
+    },
+    {
+      "maxTp": 111
+    },
+    {
+      "maxTp": 112
+    },
+    {
+      "maxTp": 113
+    },
+    {
+      "maxTp": 115
+    },
+    {
+      "maxTp": 116
+    },
+    {
+      "maxTp": 117
+    },
+    {
+      "maxTp": 118
+    },
+    {
+      "maxTp": 119
+    },
+    {
+      "maxTp": 120
+    },
+    {
+      "maxTp": 121
+    },
+    {
+      "maxTp": 122
+    },
+    {
+      "maxTp": 123
+    },
+    {
+      "maxTp": 124
+    },
+    {
+      "maxTp": 125
+    },
+    {
+      "maxTp": 126
+    },
+    {
+      "maxTp": 128
+    },
+    {
+      "maxTp": 129
+    },
+    {
+      "maxTp": 130
+    },
+    {
+      "maxTp": 131
+    },
+    {
+      "maxTp": 132
+    },
+    {
+      "maxTp": 133
+    },
+    {
+      "maxTp": 134
+    },
+    {
+      "maxTp": 135
+    },
+    {
+      "maxTp": 136
+    },
+    {
+      "maxTp": 137
+    },
+    {
+      "maxTp": 138
+    },
+    {
+      "maxTp": 139
+    },
+    {
+      "maxTp": 140
+    },
+    {
+      "maxTp": 142
+    },
+    {
+      "maxTp": 143
+    },
+    {
+      "maxTp": 144
+    },
+    {
+      "maxTp": 145
+    },
+    {
+      "maxTp": 146
+    },
+    {
+      "maxTp": 147
+    },
+    {
+      "maxTp": 148
+    },
+    {
+      "maxTp": 149
+    },
+    {
+      "maxTp": 150
+    },
+    {
+      "maxTp": 151
+    },
+    {
+      "maxTp": 152
+    },
+    {
+      "maxTp": 153
+    },
+    {
+      "maxTp": 155
+    },
+    {
+      "maxTp": 156
+    },
+    {
+      "maxTp": 157
+    },
+    {
+      "maxTp": 158
+    },
+    {
+      "maxTp": 159
+    },
+    {
+      "maxTp": 160
+    },
+    {
+      "maxTp": 161
+    },
+    {
+      "maxTp": 162
+    },
+    {
+      "maxTp": 163
+    },
+    {
+      "maxTp": 164
+    },
+    {
+      "maxTp": 165
+    },
+    {
+      "maxTp": 166
+    },
+    {
+      "maxTp": 167
+    },
+    {
+      "maxTp": 169
+    },
+    {
+      "maxTp": 170
+    },
+    {
+      "maxTp": 171
+    },
+    {
+      "maxTp": 172
+    },
+    {
+      "maxTp": 173
+    },
+    {
+      "maxTp": 174
+    },
+    {
+      "maxTp": 175
+    },
+    {
+      "maxTp": 176
+    },
+    {
+      "maxTp": 177
+    },
+    {
+      "maxTp": 178
+    },
+    {
+      "maxTp": 179
+    },
+    {
+      "maxTp": 180
+    }
+  ]
+}
