@@ -30,3 +30,5 @@ private:
     u8 cur;
     SBgAnimation anim[16];
 };
+
+extern CBgAnimeManager gBgAnimeManager;

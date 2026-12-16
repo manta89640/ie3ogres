@@ -810,8 +810,8 @@ unk_020A18A0:
 	.global unk_020A3CA0
 unk_020A3CA0:
 	.space 0x74
-	.global unk_020A3D14
-unk_020A3D14:
+	.global gBgAnimeManager
+gBgAnimeManager:
 	.space 0x2F2C
 	.global gScreens
 gScreens:

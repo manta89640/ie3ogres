@@ -22,8 +22,18 @@ typedef struct {
 } SLogicThink_7EC;
 
 struct BattleRuleInfo {
+    u8 conditions[0x20];
+    char description[0x40];
+
     BOOL isSpecialRuleEnabled(void);
     BOOL isDefaultRuleEnabled(void);
+    u8 getConditionType(int idx);
+};
+
+struct STeamData {
+    st_team_info info;
+    u8 members[0x100];
+    u8 extra[0x20];
 };
 
 struct STacticsCmdInfo {
@@ -62,6 +72,7 @@ public:
     void FUN_0206f1e0(void);
     void FUN_0206f244(void);
     /* 0x0206f77c */ void initLiveTalk(void);
+    BOOL loadTeamData(u16 teamNo, STeamData *outData);
     /* 0x020715b4 */ void readUnitNo(void);
     /* 0x0207249c */ st_team_info *getTeamInfo(int teamIdx);
     /* 0x020724b8 */ void updateKeys(u16 pressed, u16 held);

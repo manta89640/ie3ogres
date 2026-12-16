@@ -43,7 +43,7 @@
 .public gFont8
 .public _ZN15CBgAnimeManager6createEv
 .public _ZN15CBgAnimeManager8addFrameEhssh
-.public unk_020A3D14
+.public gBgAnimeManager
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
 .public STD_CompareString

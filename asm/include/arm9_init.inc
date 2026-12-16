@@ -39,7 +39,7 @@
 .public _ZN11MoviePlayerD1Ev
 .public unk_02099FF0
 .public _ZTV15CBgAnimeManager
-.public unk_020A3D14
+.public gBgAnimeManager
 .public _ZTV14CBgMenuManager
 .public gBgMenuManager
 .public _ZTV18CBgMenuRadioButton

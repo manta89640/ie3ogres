@@ -9,7 +9,7 @@
 .public FUN_0207290c
 .public gLogicThink
 .public FUN_0207273c
-.public FUN_0207039c
+.public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public FUN_0206c7dc
 .public gActiveUnitMan
 .public FX_Sqrt
@@ -572,7 +572,7 @@ FUN_ov16_020f8a14: ; 0x020F8A14
 	add r5, sp, #0x30
 	mov r0, r4
 	mov r2, r5
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	addeq sp, sp, #0x19c
 	moveq r0, r7

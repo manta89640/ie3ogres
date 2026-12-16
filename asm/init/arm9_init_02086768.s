@@ -197,7 +197,7 @@ _02086A58: .word gMoviePlayer
 _02086A5C: .word _ZN11MoviePlayerD1Ev
 _02086A60: .word unk_02099FF0
 _02086A64: .word _ZTV15CBgAnimeManager+0x8
-_02086A68: .word unk_020A3D14
+_02086A68: .word gBgAnimeManager
 _02086A6C: .word _ZTV14CBgMenuManager+0x8
 _02086A70: .word gBgMenuManager
 _02086A74: .word _ZTV18CBgMenuRadioButton+0x8

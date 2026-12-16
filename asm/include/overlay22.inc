@@ -88,7 +88,7 @@
 .public _ZN10C3DSprFile8isInVramEi
 .public FS_InitFile
 .public FS_OpenFile
-.public FUN_0207039c
+.public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN10C3DSprFile12loadFromFileEP6FSFileiPKcbPvmm
 .public FS_CloseFile

@@ -1335,7 +1335,7 @@ _0211B188:
 	beq _0211B1C4
 	mov r0, r6
 	add r2, sp, #0x18
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	beq _0211B214
 	ldrh r1, [sp, #0x42]
@@ -3415,7 +3415,7 @@ _0211CF18:
 	ldrneh r1, [r0, #0x50]
 	ldr r0, _0211D0F4 ; =gLogicThink
 	mov r2, r4
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	mov r0, r4
 	add r1, r6, r8, lsl #5
 	mov r2, #0x20
@@ -3693,7 +3693,7 @@ _0211D32C:
 	ldrneh r1, [r0, #0xc]
 	mov r0, r6
 	mov r2, r8
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	mov r0, r8
 	mov r2, r4
 	add r1, r5, r9, lsl #5

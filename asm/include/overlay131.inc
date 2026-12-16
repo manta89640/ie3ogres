@@ -47,7 +47,7 @@
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _ZN11CPlayLoader20getGlobalVariablePtrEi
-.public FUN_0207039c
+.public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public FUN_0204bd64
 .public gPlayLoader
 .public unk_020A0C64

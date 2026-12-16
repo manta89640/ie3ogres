@@ -8,7 +8,7 @@
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
-.public FUN_0207039c
+.public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit

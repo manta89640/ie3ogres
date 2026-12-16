@@ -21,7 +21,7 @@
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData
-.public FUN_0207039c
+.public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN7Archive19ReadNewUncompressExEPKcP9SFileDatalmi
 .public gLogicThink

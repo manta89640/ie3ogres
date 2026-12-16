@@ -1456,7 +1456,7 @@ _0213C050:
 	ldrb r1, [r4, #0x2a]
 	mov r0, r11
 	add r2, sp, #0x70
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	ldrh r1, [r4, #0x24]
 	mov r0, r11
 	bl FUN_0204bc4c
@@ -3037,7 +3037,7 @@ FUN_ov131_0213d4fc: ; 0x0213D4FC
 	add r2, sp, #0x1a
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	addeq sp, sp, #0x188
 	moveq r0, #0
@@ -3154,7 +3154,7 @@ FUN_ov131_0213d6ac: ; 0x0213D6AC
 	mov r1, r4
 	ldr r11, _0213D854 ; =0x020A0EF8
 	mov r6, #0
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	addeq sp, sp, #0x188
 	moveq r0, r6
@@ -3271,7 +3271,7 @@ FUN_ov131_0213d864: ; 0x0213D864
 	mov r0, r5
 	mov r1, r4
 	str r3, [sp]
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	addeq sp, sp, #0x18c
 	moveq r0, #0
@@ -3408,7 +3408,7 @@ FUN_ov131_0213da70: ; 0x0213DA70
 	add r2, sp, #0x1e
 	mov r0, r4
 	mov r11, #0
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	addeq sp, sp, #0x18c
 	moveq r0, r11
@@ -14560,7 +14560,7 @@ FUN_ov131_02147630: ; 0x02147630
 	add r2, sp, #8
 	mov r0, r5
 	mov r1, r7
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	beq _021478A4
 	strh r7, [r9, #0x20]

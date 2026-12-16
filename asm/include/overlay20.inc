@@ -12,7 +12,7 @@
 .public _ZN10CAllocator8allocateEm
 .public gAllocator
 .public _Z18FindActiveUnitByNoti
-.public FUN_0207039c
+.public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public _Z13GetUnitWearNoP4Uniti

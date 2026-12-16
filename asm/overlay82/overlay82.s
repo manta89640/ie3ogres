@@ -1000,7 +1000,7 @@ _0211AC70:
 	blt _0211ABDC
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211ACA0: .word unk_020A3D14
+_0211ACA0: .word gBgAnimeManager
 _0211ACA4: .word ov82_0211FE5D
 	arm_func_end FUN_ov82_0211a9b8
 
@@ -1640,7 +1640,7 @@ _0211B5A8:
 _0211B5E4:
 	add sp, sp, #0x18
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211B5EC: .word unk_020A3D14
+_0211B5EC: .word gBgAnimeManager
 _0211B5F0: .word gBgMenuManager
 	arm_func_end FUN_ov82_0211b1b8
 
@@ -2209,7 +2209,7 @@ _0211BE08:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211BE40: .word gUtilGame
 _0211BE44: .word gBgMenuManager
-_0211BE48: .word unk_020A3D14
+_0211BE48: .word gBgAnimeManager
 _0211BE4C: .word ov82_02120260
 _0211BE50: .word 0x00000AAA
 _0211BE54: .word ov82_02120270

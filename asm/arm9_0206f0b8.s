@@ -1360,8 +1360,8 @@ _02070394: .word gUnitMan
 _02070398: .word gGameData
 	arm_func_end FUN_020701c8
 
-	arm_func_start FUN_0207039c
-FUN_0207039c: ; 0x0207039C
+	arm_func_start _ZN11CLogicThink12loadTeamDataEtP9STeamData
+_ZN11CLogicThink12loadTeamDataEtP9STeamData: ; 0x0207039C
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x180
 	mov r6, #0
@@ -1468,7 +1468,7 @@ _02070518:
 _02070524: .word gAllocator
 _02070528: .word unk_0209140C
 _0207052C: .word unk_02091424
-	arm_func_end FUN_0207039c
+	arm_func_end _ZN11CLogicThink12loadTeamDataEtP9STeamData
 
 	arm_func_start _ZN11CLogicThink13loadTeamUnitsEiti
 _ZN11CLogicThink13loadTeamUnitsEiti: ; 0x02070530
@@ -2198,7 +2198,7 @@ _02070F54:
 	ldr r1, [sp, #0x14]
 	mov r0, r11
 	mov r2, r4
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	addeq sp, sp, #0x1b8
 	addeq sp, sp, #0x400
@@ -4211,7 +4211,7 @@ FUN_0207290c: ; 0x0207290C
 	add r4, sp, #0x30
 	mov r0, r5
 	mov r2, r4
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	addeq sp, sp, #0x2bc
 	moveq r0, r9
@@ -5902,11 +5902,11 @@ FUN_02073e90: ; 0x02073E90
 	bx lr
 	arm_func_end FUN_02073e90
 
-	arm_func_start FUN_02073ea4
-FUN_02073ea4: ; 0x02073EA4
+	arm_func_start _ZN14BattleRuleInfo16getConditionTypeEi
+_ZN14BattleRuleInfo16getConditionTypeEi: ; 0x02073EA4
 	ldrb r0, [r0, r1, lsl #1]
 	bx lr
-	arm_func_end FUN_02073ea4
+	arm_func_end _ZN14BattleRuleInfo16getConditionTypeEi
 
 	arm_func_start FUN_02073eac
 FUN_02073eac: ; 0x02073EAC

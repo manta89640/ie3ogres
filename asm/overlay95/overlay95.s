@@ -238,7 +238,7 @@ _02124FF8:
 	beq _02125038
 	ldr r0, _02125190 ; =gLogicThink
 	mov r2, r5
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}

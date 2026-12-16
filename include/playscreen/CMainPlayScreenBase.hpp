@@ -89,3 +89,4 @@ extern s32 gPlayGoalTimers[4];
 extern u32 gPlayFrameCount;
 extern u32 gPlayEventCount;
 extern u8 gPlaySubMenuActive;
+extern u8 gPlayMiniHudInitialized;

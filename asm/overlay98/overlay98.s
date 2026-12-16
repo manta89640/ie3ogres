@@ -518,7 +518,7 @@ _021253F8:
 	beq _02125424
 	mov r0, r6
 	add r2, sp, #0xc
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	beq _0212545C
 	ldrh r1, [sp, #0x36]

@@ -188,7 +188,7 @@
 .public FUN_ov126_02136e08
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public FUN_02073eac
-.public FUN_02073ea4
+.public _ZN14BattleRuleInfo16getConditionTypeEi
 .public FUN_02073d9c
 .public FUN_02073db0
 .public FUN_02073dc4

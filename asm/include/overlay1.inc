@@ -57,7 +57,7 @@
 .public _ZTV16CSubPlayScreenPk
 .public _ZTV16CSubPlayScreenWc
 .public ov114_021262E4
-.public ov115_02126410
+.public _ZTV24CSubPlayScreenActionMini
 .public _ZTV19CSubPlayScreenShoot
 .public _ZTV23CSubPlayScreenAntiShoot
 .public _ZTV21CSubPlayScreenTactics
@@ -418,7 +418,7 @@
 .public _ZN15CBgAnimeManager8addFrameEhssh
 .public _ZN15CBgAnimeManager6updateEh
 .public _ZN14CBgMenuManager6setPosE12EngineSelectiii
-.public unk_020A3D14
+.public gBgAnimeManager
 .public FUN_ov132_02145c40
 .public _ZN8Graphics17SetBGPalettePulseE12EngineSelectii
 .public FUN_ov126_0212f530

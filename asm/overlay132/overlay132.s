@@ -12612,7 +12612,7 @@ FUN_ov132_021459c0: ; 0x021459C0
 	mov r5, r0
 	mov r0, r4
 	mov r1, r7
-	bl FUN_02073ea4
+	bl _ZN14BattleRuleInfo16getConditionTypeEi
 	cmp r0, #1
 	movne r0, #0
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
@@ -12698,7 +12698,7 @@ _02145B04:
 _02145B28:
 	mov r0, r5
 	mov r1, r8
-	bl FUN_02073ea4
+	bl _ZN14BattleRuleInfo16getConditionTypeEi
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 	b _02145C30
@@ -12721,7 +12721,7 @@ _02145B6C:
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r5
 	mov r1, r4
-	bl FUN_02073ea4
+	bl _ZN14BattleRuleInfo16getConditionTypeEi
 	cmp r0, #7
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}

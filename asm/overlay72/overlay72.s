@@ -9567,7 +9567,7 @@ _02122580:
 	ldrneh r1, [r0, #0x1c]
 	mov r0, r11
 	mov r2, r7
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	mov r0, r7
 	mov r2, #0x20
 	add r1, r4, r8, lsl #5

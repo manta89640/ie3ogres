@@ -7643,7 +7643,7 @@ _020C3464:
 	beq _020C34C4
 	ldr r0, _020C34E8 ; =gLogicThink
 	mov r2, r6
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	mov r9, r5
 _020C3484:
 	add r0, r6, r9, lsl #3

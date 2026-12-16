@@ -953,7 +953,8 @@ Overlay overlay114
 Overlay overlay115
 {
 	After overlay57
-	Object main.nef.p/asm_overlay115_overlay115.s.o
+	Object main.nef.p/src_playscreen_CSubPlayScreenActionMini.cpp.o
+	Object main.nef.p/asm_overlay115_ov115_data.s.o
 }
 Overlay overlay116
 {

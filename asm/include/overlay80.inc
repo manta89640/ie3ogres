@@ -193,7 +193,7 @@
 .public FUN_ov16_0210e0a0
 .public FUN_ov16_020f5278
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public FUN_0207039c
+.public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public gSprAnimCtrl
 .public FUN_ov16_020f5868
 .public FUN_ov16_0210e10c

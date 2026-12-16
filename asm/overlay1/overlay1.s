@@ -37,7 +37,7 @@ FUN_ov1_020bcb40: ; 0x020BCB40
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020BCBB8: .word gWirelessSendPacket
 _020BCBBC: .word gWirelessUtil
-_020BCBC0: .word ov1_020E9480
+_020BCBC0: .word gPlayMiniHudInitialized
 	arm_func_end FUN_ov1_020bcb40
 
 	arm_func_start FUN_ov1_020bcbc4
@@ -253,7 +253,7 @@ _020BCEA8:
 	blx r1
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020BCEC4: .word ov1_020E9480
+_020BCEC4: .word gPlayMiniHudInitialized
 _020BCEC8: .word gWirelessUtil
 _020BCECC: .word unk_0209A108
 _020BCED0: .word gFileIO
@@ -294,7 +294,7 @@ _020BCF3C:
 	strb r1, [r0, #1]
 	ldmfd sp!, {r4, pc}
 _020BCF4C: .word gGameData
-_020BCF50: .word ov1_020E9480
+_020BCF50: .word gPlayMiniHudInitialized
 	arm_func_end FUN_ov1_020bcef0
 
 	arm_func_start FUN_ov1_020bcf54
@@ -697,7 +697,7 @@ _020BD414:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020BD504: .word gLogicThink
 _020BD508: .word gGameData
-_020BD50C: .word ov1_020E9480
+_020BD50C: .word gPlayMiniHudInitialized
 _020BD510: .word gAllocator
 _020BD514: .word gAudioPlayer
 _020BD518: .word 0x0000019E
@@ -876,7 +876,7 @@ _020BD76C:
 	mov r0, r4
 	bl _ZN10CAllocator10deallocateEPv
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020BD7A0: .word ov1_020E9480
+_020BD7A0: .word gPlayMiniHudInitialized
 _020BD7A4: .word gAllocator
 _020BD7A8: .word unk_0209A3E0
 _020BD7AC: .word gWirelessUtil
@@ -1578,7 +1578,7 @@ _020BE124: .word ov109_0212A6B8
 _020BE128: .word _ZTV16CSubPlayScreenPk+8
 _020BE12C: .word _ZTV16CSubPlayScreenWc+8
 _020BE130: .word ov114_021262E4
-_020BE134: .word ov115_02126410
+_020BE134: .word _ZTV24CSubPlayScreenActionMini+8
 _020BE138: .word _ZTV19CSubPlayScreenShoot+8
 _020BE13C: .word _ZTV23CSubPlayScreenAntiShoot+8
 _020BE140: .word _ZTV21CSubPlayScreenTactics+8
@@ -19399,7 +19399,7 @@ _020CD26C:
 _020CD29C: .word gUtilGame
 _020CD2A0: .word ov1_020EAAD0
 _020CD2A4: .word gBgMenuManager
-_020CD2A8: .word unk_020A3D14
+_020CD2A8: .word gBgAnimeManager
 _020CD2AC: .word ov1_020EAB48
 _020CD2B0: .word gAudioPlayer
 _020CD2B4: .word 0x00004080
@@ -19805,7 +19805,7 @@ _020CD864:
 	add sp, sp, #0x2c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020CD894: .word gBgMenuManager
-_020CD898: .word unk_020A3D14
+_020CD898: .word gBgAnimeManager
 _020CD89C: .word ov1_020EAB48
 _020CD8A0: .word gAudioPlayer
 _020CD8A4: .word 0x00004081
@@ -51551,8 +51551,8 @@ ov1_020E9454:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 
 	.bss
-	.global ov1_020E9480
-ov1_020E9480:
+	.global gPlayMiniHudInitialized
+gPlayMiniHudInitialized:
 	.space 0x01
 	.global ov1_020E9481
 ov1_020E9481:

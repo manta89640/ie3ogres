@@ -309,7 +309,7 @@
 .public memset
 .public FUN_02045ed0
 .public FUN_0207273c
-.public FUN_0207039c
+.public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public FUN_0206c7dc
 .public gActiveUnitMan
 .public FUN_02045d74

@@ -226,7 +226,7 @@ FUN_ov20_0211a1b4: ; 0x0211A1B4
 	ldrb r1, [r4, #0x4d]
 	ldr r0, _0211A3B4 ; =gLogicThink
 	mov r2, r5
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	cmp r0, #0
 	addeq sp, sp, #0x188
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}

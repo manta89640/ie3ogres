@@ -9226,7 +9226,7 @@ _02121F5C:
 	mov r0, r7
 	mov r2, r5
 	mov r1, #1
-	bl FUN_0207039c
+	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	add r1, r6, #0x16c
 	mov r0, r5
 	add r1, r1, #0x800
