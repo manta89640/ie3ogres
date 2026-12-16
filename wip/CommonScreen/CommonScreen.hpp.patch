@@ -1,0 +1,44 @@
+diff --git a/include/CommonScreen.hpp b/include/CommonScreen.hpp
+index 78746ce9..bd33dc79 100644
+--- a/include/CommonScreen.hpp
++++ b/include/CommonScreen.hpp
+@@ -15,10 +15,10 @@ public:
+     virtual void close(void);
+     /* 0x0202b204 */ virtual void vFUN_24();
+     /* 0x0202b200 */ virtual void vFUN_28();
+-    /* 0x0202b1f8 */ virtual void vFUN_2C();
+-    /* 0x0202b1f0 */ virtual void vFUN_30();
+-    /* 0x0202b1e8 */ virtual void vFUN_34();
+-    /* 0x0202b1e0 */ virtual void vFUN_38();
++    /* 0x0202b1f8 */ virtual BOOL vFUN_2C();
++    /* 0x0202b1f0 */ virtual BOOL vFUN_30();
++    /* 0x0202b1e8 */ virtual BOOL vFUN_34();
++    /* 0x0202b1e0 */ virtual BOOL vFUN_38();
+     virtual void fadeReset(void);
+     virtual void fadeUpdate(void);
+     virtual void blackOut(void);
+@@ -27,7 +27,7 @@ public:
+     virtual void fadeBlack(void);
+     virtual void fadeWhite(void);
+     virtual BOOL isFading(void);
+-    virtual void isBrightAdjusted(void);
++    virtual BOOL isBrightAdjusted(void);
+     /* 0x0202b1d8 */ virtual int transfer(void *arg);
+     /* 0x0202b1d0 */ virtual int signal(int arg);
+     /* 0x0202b1c8 */ virtual int state(void);
+@@ -47,7 +47,7 @@ public:
+     /* 0x0202b2d8 */ virtual void fadeBlack(void);
+     /* 0x0202b2c8 */ virtual void fadeWhite(void);
+     /* 0x0202b2bc */ virtual BOOL isFading(void);
+-    /* 0x0202b2b0 */ virtual void isBrightAdjusted(void);
++    /* 0x0202b2b0 */ virtual BOOL isBrightAdjusted(void);
+ };
+ 
+ class CommonSubScreen : public CommonScreen
+@@ -64,5 +64,5 @@ public:
+     /* 0x0202b24c */ virtual void fadeBlack(void);
+     /* 0x0202b23c */ virtual void fadeWhite(void);
+     /* 0x0202b230 */ virtual BOOL isFading(void);
+-    /* 0x0202b224 */ virtual void isBrightAdjusted(void);
++    /* 0x0202b224 */ virtual BOOL isBrightAdjusted(void);
+ };

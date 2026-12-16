@@ -128,3 +128,4 @@ objdiff/**
 
 # nonmatchings
 *.cxx
+baseline/
