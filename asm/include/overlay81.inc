@@ -6,7 +6,7 @@
 .public FUN_ov1_020e62c0
 .public FUN_ov16_020f0634
 .public FUN_02046744
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_ov16_020f085c
 .public _fflt
 .public _fadd
@@ -97,7 +97,7 @@
 .public FUN_ov1_020dbe00
 .public FUN_ov1_020dbfdc
 .public _ZN7Archive10DeallocateEP9SFileData
-.public FUN_ov16_020f07f4
+.public _Z14GetUnitTeamIdxi
 .public FUN_ov126_0212cbdc
 .public FUN_ov126_0212aff8
 .public FUN_ov1_020dc44c

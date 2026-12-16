@@ -287,8 +287,8 @@
 .public unk_0208FE70
 .public unk_0208FE84
 .public unk_0208FE94
-.public FUN_ov126_0213246c
-.public FUN_ov16_020f07f4
+.public _ZN9CUtilGame23getCurrentEncountRecordEv
+.public _Z14GetUnitTeamIdxi
 .public FUN_ov126_02132718
 .public FUN_ov126_02132730
 .public _ZN6Random5RandBEm
@@ -352,7 +352,7 @@
 .public FUN_0206da98
 .public FUN_ov132_02148610
 .public unk_0209A7FC
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_ov1_020e2830
 .public FUN_ov126_0212f530
 .public FUN_0206d9f8

@@ -123,11 +123,11 @@
 .public FUN_ov16_0210eab4
 .public FUN_0205107c
 .public FUN_020724c8
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d64c
 .public FUN_0206cc00
 .public FUN_0204fca0
-.public FUN_0204f02c
+.public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public FUN_0206cbf8
 .public _ZN6Random5RandBEm
 .public _ZN11CLogicThink11getTeamInfoEi

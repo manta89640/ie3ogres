@@ -195,7 +195,7 @@
 .public unk_020A11DC
 .public FUN_0206cbf8
 .public FUN_0206dcd4
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d64c
 .public FUN_0205107c
 .public gLogicThink

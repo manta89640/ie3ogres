@@ -6092,7 +6092,7 @@ FUN_ov62_0211f528: ; 0x0211F528
 	mov r8, r9
 _0211F570:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r7, r0
 	beq _0211F5BC
 	bl FUN_0206d64c

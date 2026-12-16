@@ -180,7 +180,7 @@ _0211A13C:
 	ldrsb r7, [r0, #0x28]
 	add r5, r0, #0x28
 	mov r0, r7
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r6, r0
 	mov r0, r4
 	bl FUN_ov16_020f085c
@@ -256,7 +256,7 @@ _0211A254:
 	ldr r0, [r1, #0x48]
 	cmp r0, #0
 	blt _0211A278
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	beq _0211A29C
 	b _0211A290
@@ -264,7 +264,7 @@ _0211A278:
 	ldr r0, [r1, #0x4c]
 	cmp r0, #0
 	blt _0211A29C
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	beq _0211A29C
 _0211A290:
@@ -532,7 +532,7 @@ _0211A5EC:
 	strb r0, [r6]
 	cmp r0, #0
 	blt _0211A684
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r7, r0
 	beq _0211A684
 	ldr r0, [r7, #0x88]
@@ -1356,7 +1356,7 @@ FUN_ov81_0211b144: ; 0x0211B144
 	ldr r0, [r8, #0x10]
 	strlt r3, [r8, #0x18]
 	movlt r4, #1
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -2932,13 +2932,13 @@ FUN_ov81_0211c7cc: ; 0x0211C7CC
 	ldr r0, [r8, #0x48]
 	cmp r0, #0
 	blt _0211C80C
-	bl FUN_ov16_020f07f4
+	bl _Z14GetUnitTeamIdxi
 	mov r4, r0
 	bl FUN_ov16_020f081c
 	cmp r4, r0
 	bne _0211C80C
 	ldr r0, [r8, #0x48]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r4, r0
 	b _0211C818
 _0211C80C:
@@ -3051,7 +3051,7 @@ FUN_ov81_0211c96c: ; 0x0211C96C
 	b _0211CA74
 _0211C998:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211CA70
 	bl FUN_0206d660

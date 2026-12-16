@@ -10770,11 +10770,11 @@ FUN_02039598: ; 0x02039598
 	str r1, [sp, #8]
 	str r3, [sp, #0x10]
 	str r3, [sp, #0xc]
-	bl FUN_ov126_0213246c
+	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	movs r4, r0
 	beq _02039604
 	ldrsb r0, [r4, #4]
-	bl FUN_ov16_020f07f4
+	bl _Z14GetUnitTeamIdxi
 	cmp r0, #0
 	mov r0, r4
 	bne _020395F0
@@ -11062,12 +11062,12 @@ _02039994:
 _020399A4:
 	ldr r0, _02039B6C ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0213246c
+	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	mov r5, r0
 	mov r1, r11
 	ldrsb r0, [r5, #4]
 	str r1, [sp, #0x10]
-	bl FUN_ov16_020f07f4
+	bl _Z14GetUnitTeamIdxi
 	cmp r0, #0
 	mov r0, r5
 	mov r1, r4
@@ -14151,7 +14151,7 @@ FUN_0203c5d4: ; 0x0203C5D4
 	mov r4, #1
 	ldr r0, [r0, #0x4c]
 	sub r5, r4, #2
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r1, r0
 	beq _0203C63C
 	ldr r0, _0203C6C0 ; =g3DFieldSprite
@@ -14170,7 +14170,7 @@ _0203C63C:
 	ldr r0, _0203C6B8 ; 0x02099EF0
 	ldr r0, [r0]
 	bl FUN_ov126_0212f530
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0203C6B0
 	ldr r0, _0203C6C0 ; =g3DFieldSprite

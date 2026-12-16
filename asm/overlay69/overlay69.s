@@ -155,7 +155,7 @@ FUN_ov69_0211a0f4: ; 0x0211A0F4
 	mov r9, r4
 _0211A140:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211A18C
 	bl FUN_0206d64c

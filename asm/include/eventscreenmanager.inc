@@ -56,8 +56,8 @@
 .public _ZN19CSceneScriptManager11requestLoadEilli
 .public _ZN19CSceneScriptManager9resetSoftEv
 .public FUN_ov132_021434f8
-.public FUN_ov126_021375d4
-.public FUN_ov16_020efa80
+.public _ZN9CUtilGame21getCurrentShootRecordEv
+.public _Z7GetUniti
 .public FUN_0206d6b0
 .public _ZN14CScreenManager14getCurSceneSubEv
 .public gUtilGame
@@ -68,7 +68,7 @@
 .public gAllocator
 .public _ZN19CSceneScriptManager13loadRawScriptEiPvi
 .public _ZN11CLogicThink12FUN_020731a4Ev
-.public FUN_ov126_0213246c
+.public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public FUN_ov132_02143114
 .public FUN_ov132_021447ec
 .public FUN_0204a2c4

@@ -14,11 +14,11 @@
 .public FUN_0206d5f0
 .public FUN_020404cc
 .public FUN_ov126_02137644
-.public FUN_ov126_021375d4
-.public FUN_ov126_0213777c
+.public _ZN9CUtilGame21getCurrentShootRecordEv
+.public _ZN9CUtilGame25getCurrentAntiShootRecordEv
 .public FUN_ov126_02138638
 .public FUN_ov1_020de1ac
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d688
 .public FUN_ov126_02138654
 .public FUN_ov16_020f07a8
@@ -137,7 +137,7 @@
 .public FUN_02040764
 .public FUN_ov126_0212d584
 .public FUN_020401b8
-.public FUN_ov126_0213246c
+.public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public memcpy
 .public FUN_020731b4
 .public FUN_020731d0
@@ -162,7 +162,7 @@
 .public MIi_CpuCopy32
 .public FUN_020404bc
 .public FUN_ov16_020f078c
-.public FUN_ov16_020f07f4
+.public _Z14GetUnitTeamIdxi
 .public FUN_0206d6b0
 .public FUN_ov16_020f081c
 .public FUN_ov16_020efd94
@@ -234,7 +234,7 @@
 .public FUN_ov1_020dd8fc
 .public unk_0209A80C
 .public unk_0209A81C
-.public FUN_ov126_021377f8
+.public _ZN9CUtilGame24getAntiShootRecordBeforeEi
 .public FUN_0206d6d8
 .public FUN_0206da14
 .public FUN_ov1_020de240

@@ -6132,7 +6132,7 @@ _0211F338:
 	mov r8, #0
 _0211F348:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0211F3B0
 	bl FUN_0206d64c
@@ -6598,7 +6598,7 @@ FUN_ov45_0211f9b8: ; 0x0211F9B8
 	mov r4, #0x32
 _0211F9E0:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211FA88
 	bl FUN_0206d64c

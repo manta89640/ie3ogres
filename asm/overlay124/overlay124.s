@@ -926,7 +926,7 @@ FUN_ov124_021259b4: ; 0x021259B4
 	mov r2, #0xf
 	mov r3, r9
 	ldrb r6, [r7, #0x5a]
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [sp, #0x18]
 	mov r0, r7
 	bl FUN_0206ccec

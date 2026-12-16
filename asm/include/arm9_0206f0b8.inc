@@ -54,10 +54,10 @@
 .public unk_0209CC10
 .public FUN_ov126_0212af7c
 .public FUN_ov126_0212af98
-.public FUN_ov16_020f07f4
+.public _Z14GetUnitTeamIdxi
 .public MI_CpuCopy8
 .public FUN_0204bbe0
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d64c
 .public FUN_ov16_020f0810
 .public FUN_0206c5d8
@@ -153,7 +153,7 @@
 .public FUN_0204f7c0
 .public unk_02091664
 .public FUN_0206c718
-.public FUN_0204f02c
+.public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public unk_02091684
 .public FUN_02044690
 .public unk_020A0A40

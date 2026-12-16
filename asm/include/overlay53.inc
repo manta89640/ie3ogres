@@ -46,12 +46,12 @@
 .public FUN_ov16_020f081c
 .public FUN_ov16_020f078c
 .public FUN_0206fb74
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d64c
 .public FUN_0206cbf8
 .public FUN_ov16_020efa9c
 .public MI_CpuCopy8
-.public FUN_0204f02c
+.public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public FUN_0206cc00
 .public FUN_0204fb60
 .public FUN_0206d8b8

@@ -7637,7 +7637,7 @@ _021208CC:
 	b _0212097C
 _0212091C:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _02120970
 	bl FUN_0206cbf8

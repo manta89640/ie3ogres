@@ -131,7 +131,7 @@
 .public _u32_div_f
 .public FUN_0206dcd4
 .public _ZN12C3DPlaneCtrl11setTexScaleEiiss
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d64c
 .public FUN_0206d6b0
 .public FUN_0206cbf8

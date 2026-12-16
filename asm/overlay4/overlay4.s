@@ -3095,7 +3095,7 @@ FUN_ov4_020bf4ac: ; 0x020BF4AC
 	b _020BF4F4
 _020BF4C0:
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _020BF4EC
 	bl FUN_0206d64c
@@ -3256,7 +3256,7 @@ FUN_ov4_020bf6dc: ; 0x020BF6DC
 	b _020BF730
 _020BF6F0:
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _020BF728
 	bl FUN_0206d64c
@@ -3410,7 +3410,7 @@ FUN_ov4_020bf8e8: ; 0x020BF8E8
 	b _020BF930
 _020BF8FC:
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _020BF928
 	bl FUN_0206d64c

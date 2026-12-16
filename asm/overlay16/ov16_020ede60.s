@@ -382,7 +382,7 @@ _020EE2B4:
 	mov r6, #1
 _020EE2F0:
 	mov r0, r10
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r9, r0
 	cmpne r9, #0
 	beq _020EE34C
@@ -442,7 +442,7 @@ _020EE3B0:
 	mov r6, #1
 _020EE3C4:
 	mov r0, r10
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r8, r0
 	beq _020EE418
 	bl FUN_0206d64c

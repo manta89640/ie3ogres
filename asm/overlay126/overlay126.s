@@ -325,7 +325,7 @@ FUN_ov126_0212adfc: ; 0x0212ADFC
 	mov r4, r7
 _0212AE0C:
 	mov r0, r7
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0212AE70
 	bl FUN_0206d688
@@ -779,7 +779,7 @@ FUN_ov126_0212b3b0: ; 0x0212B3B0
 	mov r6, #1
 	mov r0, r10
 	moveq r6, #0
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	ldrb r1, [r11, #0x5c]
 	mov r4, r0
 	mov r0, #1
@@ -1200,7 +1200,7 @@ _0212BA20:
 	b _0212BBA4
 _0212BA2C:
 	mov r0, r7
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r8, r0
 	ldr r2, [sp, #0x6c]
 	mov r0, r7
@@ -1660,7 +1660,7 @@ FUN_ov126_0212c040: ; 0x0212C040
 	cmp r0, #0
 	beq _0212C0CC
 	mov r0, r10
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	cmp r0, #0
 	ldrnesb r5, [r0, #0xc]
 _0212C0CC:
@@ -1889,7 +1889,7 @@ _0212C3F4:
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0212C410:
 	ldr r0, [r11, #0x48]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	addeq sp, sp, #0xa4
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -1916,7 +1916,7 @@ _0212C464:
 	bne _0212C464
 	mov r0, r10
 	mov r5, #0
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r0, r10
 	mov r1, r6
 	bl FUN_ov132_0214532c
@@ -2203,7 +2203,7 @@ _0212C888:
 	str r5, [sp, #4]
 	bl FUN_ov132_0213c29c
 	ldr r0, [r8, #0x48]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	ldr r1, [sp, #0x20]
 	mov r2, r0
 	mov r1, r1, lsl #0x10
@@ -2445,7 +2445,7 @@ FUN_ov126_0212cbdc: ; 0x0212CBDC
 	cmp r5, #0
 	bne _0212CC48
 	mov r0, r1
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	addeq sp, sp, #0x28
 	moveq r0, #0
@@ -2519,7 +2519,7 @@ _0212CCF8:
 	str r9, [sp, #0x10]
 	bl FUN_ov126_0212b684
 	ldr r0, [r6, #0x48]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r1, r8, lsl #0x10
 	mov r1, r1, lsr #0x10
 	str r1, [sp]
@@ -2593,12 +2593,12 @@ FUN_ov126_0212cda0: ; 0x0212CDA0
 	strne r0, [r10, #0x4c]
 	bne _0212CE84
 	ldr r0, [r10, #0x4c]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r9, r0
 	bne _0212CE84
 	ldr r0, [r10, #0x48]
 	str r0, [r10, #0x4c]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r9, r0
 	mov r8, #0x10000
 _0212CE84:
@@ -2868,11 +2868,11 @@ FUN_ov126_0212d278: ; 0x0212D278
 	sub sp, sp, #0x18
 	mov r10, r0
 	mov r9, r1
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	ldr r4, _0212D460 ; =0x0209A2C0
 	mov r5, r0
 	ldr r0, [r4, #0x4c]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r8, r0
 	mov r0, r10
 	mov r1, r9
@@ -3234,7 +3234,7 @@ FUN_ov126_0212d6d8: ; 0x0212D6D8
 	mov r0, r5
 	bl FUN_ov126_0212fc30
 	ldr r0, [r5, #0x48]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	ldrb r1, [r4, #0x36d]
 	mov r5, r0
 	cmp r1, #0
@@ -3356,7 +3356,7 @@ FUN_ov126_0212d82c: ; 0x0212D82C
 	cmp r0, #0
 	beq _0212D8CC
 	mov r0, r10
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	cmp r0, #0
 	ldrnesb r6, [r0, #0xc]
 _0212D8CC:
@@ -3532,7 +3532,7 @@ _0212DAE0:
 	bl FUN_ov132_02147c64
 _0212DB60:
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	beq _0212DB84
 	bl FUN_0206d5f0
@@ -3720,10 +3720,10 @@ _0212DDB4:
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0212DE04:
 	mov r0, r4
-	bl FUN_ov126_0213777c
+	bl _ZN9CUtilGame25getCurrentAntiShootRecordEv
 	mov r9, r0
 	ldrsb r0, [r9, #0x20]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	ldrsb r1, [r9, #0x20]
 	mov r7, r0
 	cmp r1, r11
@@ -3899,7 +3899,7 @@ _0212E038:
 	cmpeq r0, #0
 	beq _0212E094
 	mov r0, r4
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r5, r0
 	mov r0, r4
 	bl FUN_ov126_02137544
@@ -3963,7 +3963,7 @@ _0212E14C:
 	subne r8, r0, #1
 	ldr r0, [r9, #0x1c]
 	ldrsb r0, [r0, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r11, r0
 	addeq sp, sp, #0x38
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -3996,10 +3996,10 @@ _0212E14C:
 _0212E1DC:
 	mov r0, r4
 	ldr r9, _0212E7E4 ; =gLogicThink
-	bl FUN_ov126_0213777c
+	bl _ZN9CUtilGame25getCurrentAntiShootRecordEv
 	mov r5, r0
 	ldrsb r0, [r5, #0x20]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	ldrsb r1, [r5, #0x20]
 	mov r7, r0
 	cmn r1, #1
@@ -4139,7 +4139,7 @@ _0212E400:
 	mov r1, r6
 	bl FUN_ov126_0212f550
 	mov r9, r0
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r7, r0
 	addeq sp, sp, #0x38
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -4251,7 +4251,7 @@ _0212E5B0:
 	ldr r5, _0212E7DC ; =0x0209A2C0
 	bne _0212E60C
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r1, r0
 	ldr r2, [sp, #0x24]
 	mov r0, r4
@@ -4272,7 +4272,7 @@ _0212E5F0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0212E60C:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r7, r0
 	addeq sp, sp, #0x38
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -4512,7 +4512,7 @@ FUN_ov126_0212e92c: ; 0x0212E92C
 	mvn r4, #0
 	ldr r0, [r0, #0x48]
 	mov r5, #0x1f4000
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r1, r0
 	mov r0, r9
 	bl FUN_ov132_0213c448
@@ -4530,7 +4530,7 @@ FUN_ov126_0212e92c: ; 0x0212E92C
 _0212E994:
 	ldr r10, _0212EAAC ; =0x0209A2C0
 	ldr r0, [r10, #0x48]
-	bl FUN_ov16_020f07f4
+	bl _Z14GetUnitTeamIdxi
 	bl FUN_02040138
 	mov r7, r0
 	mov r8, #0xa
@@ -4857,13 +4857,13 @@ FUN_ov126_0212ed74: ; 0x0212ED74
 	bne _0212EEA4
 	ldr r0, _0212EF60 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r4, r0
 	ldrsb r0, [r4, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r6, r0
 	ldrsb r0, [r4, #0xd]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r4, #0
 	mov r7, r0
 	cmpne r6, #0
@@ -5000,13 +5000,13 @@ _0212EFD4:
 	bne _0212F0B0
 	ldr r0, _0212F134 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r4, r0
 	ldrsb r0, [r4, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r5, r0
 	ldrsb r0, [r4, #0xd]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r4, #0
 	mov r6, r0
 	cmpne r5, #0
@@ -5084,7 +5084,7 @@ FUN_ov126_0212f140: ; 0x0212F140
 	ldrh r1, [r9, #0x52]
 	str r1, [sp, #0x1c]
 	ldrb r7, [r9, #0x58]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	str r0, [sp, #0x20]
 	ldr r1, [sp, #0x48]
 	mov r0, r10
@@ -5142,13 +5142,13 @@ _0212F220:
 	bne _0212F2C8
 	ldr r0, _0212F360 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r6, r0
 	ldrsb r0, [r6, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r7, r0
 	ldrsb r0, [r6, #0xd]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r6, #0
 	mov r6, r0
 	cmpne r7, #0
@@ -5440,7 +5440,7 @@ _0212F634:
 	ldr r6, [r0]
 _0212F648:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0212F768
 	bl FUN_0206d660
@@ -5939,10 +5939,10 @@ FUN_ov126_0212fca8: ; 0x0212FCA8
 	mov r5, r1
 	mov r6, r0
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r4, r0
 	ldr r0, [r6, #0x4c]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r4, #0
 	cmpne r0, #0
 	moveq r0, #0
@@ -6030,7 +6030,7 @@ FUN_ov126_0212fdc0: ; 0x0212FDC0
 	mov r8, r3
 	ldr r9, [sp, #0x54]
 	mov r4, #0
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r11, r0
 	mov r0, r10
 	bl FUN_ov16_020f0810
@@ -6647,7 +6647,7 @@ _02130694:
 	cmp r9, #0x15
 	bne _02130714
 	ldr r0, [sp, #0x14]
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	moveq r0, #0
@@ -7089,7 +7089,7 @@ _02130C78:
 	b _02130DA8
 _02130CB0:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r10, r0
 	beq _02130DA4
 	bl FUN_0206d64c
@@ -7161,7 +7161,7 @@ _02130DA8:
 	b _02130E48
 _02130DBC:
 	ldr r0, [r8, r9, lsl #2]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	sub r1, r9, #1
 	ldr r3, [r8, r1, lsl #2]
 	ldr r2, [r8, r9, lsl #2]
@@ -7180,7 +7180,7 @@ _02130DF4:
 	str r0, [r8, r9, lsl #2]
 _02130E00:
 	ldr r0, [r10, r9, lsl #2]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	sub r1, r9, #1
 	ldr r3, [r10, r1, lsl #2]
 	ldr r2, [r10, r9, lsl #2]
@@ -7298,10 +7298,10 @@ _02130F9C:
 	cmp r9, #3
 	blt _02130EC8
 	ldrsb r0, [r10, #4]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r8, r0
 	ldrsb r0, [r10, #7]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r6, #0
 	mov r4, #1
 	mov r7, r0
@@ -7347,7 +7347,7 @@ FUN_ov126_02131048: ; 0x02131048
 	mov r10, r0
 	mov r4, r1
 	mov r9, r2
-	bl FUN_ov126_0213246c
+	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	ldrb r0, [r0, #0x12]
 	mov r11, #1
 	tst r0, #8
@@ -7360,26 +7360,26 @@ FUN_ov126_02131048: ; 0x02131048
 	str r0, [sp, #0xc]
 	mov r0, r10
 	bl FUN_ov126_021324dc
-	bl FUN_ov16_020f07f4
+	bl _Z14GetUnitTeamIdxi
 	cmp r4, r0
 	mov r0, r10
 	bne _021310C4
 	bl FUN_ov126_021324dc
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r5, r0
 	mov r0, r10
 	bl FUN_ov126_0213252c
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r2, r0
 	mov r6, #0
 	b _021310E4
 _021310C4:
 	bl FUN_ov126_0213252c
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r5, r0
 	mov r0, r10
 	bl FUN_ov126_021324dc
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r2, r0
 	mov r6, #1
 _021310E4:
@@ -7732,13 +7732,13 @@ FUN_ov126_021315d4: ; 0x021315D4
 	mov r10, r0
 	mov r9, r1
 	mov r8, r3
-	bl FUN_ov126_0213246c
+	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	mov r4, r0
 	ldrsb r0, [r4, #4]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r11, r0
 	ldrsb r0, [r4, #7]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	ldr r6, _021319FC ; =gLogicThink
 	str r0, [sp, #8]
 	mov r0, r6
@@ -8037,10 +8037,10 @@ FUN_ov126_02131a14: ; 0x02131A14
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldrsb r0, [r10, #4]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r4, r0
 	ldrsb r0, [r10, #7]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	ldrsh r1, [r10]
 	ldr r11, _02131BFC ; =gLogicThink
 	mov r5, r0
@@ -8166,7 +8166,7 @@ FUN_ov126_02131c04: ; 0x02131C04
 	sub sp, sp, #0x2c
 	mov r8, r0
 	str r1, [sp, #8]
-	bl FUN_ov126_0213246c
+	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	mov r1, #0
 	str r1, [sp, #0x14]
 	ldr r2, [sp, #0x14]
@@ -8181,10 +8181,10 @@ FUN_ov126_02131c04: ; 0x02131C04
 	beq _02131C80
 	mov r0, r7
 	str r6, [sp, #0x20]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r11, r0
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	str r0, [sp, #0x1c]
 	ldrsh r1, [r5]
 	ldr r0, _021321B0 ; =gLogicThink
@@ -8202,10 +8202,10 @@ _02131C80:
 	beq _02131CC8
 	mov r0, r6
 	str r7, [sp, #0x20]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r11, r0
 	mov r0, r7
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	str r0, [sp, #0x1c]
 	ldrsh r1, [r5, #2]
 	ldr r0, _021321B0 ; =gLogicThink
@@ -8321,7 +8321,7 @@ _02131E30:
 	ldrsb r9, [r0, #7]
 _02131E48:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r4, r0
 	ldr r0, [sp, #0x20]
 	mov r1, r9
@@ -8569,7 +8569,7 @@ FUN_ov126_021321c8: ; 0x021321C8
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r7, #5
 	mov r0, r7
 	bl _ZN6Random5RandAEm
@@ -8664,10 +8664,10 @@ FUN_ov126_02132330: ; 0x02132330
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r2
 	mov r0, r1
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r4, r0
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r4, #0
 	cmpne r0, #0
 	moveq r0, #0
@@ -8749,8 +8749,8 @@ _02132464: .word unk_020A0640
 _02132468: .word gWirelessUtil
 	arm_func_end FUN_ov126_021323b4
 
-	arm_func_start FUN_ov126_0213246c
-FUN_ov126_0213246c: ; 0x0213246C
+	arm_func_start _ZN9CUtilGame23getCurrentEncountRecordEv
+_ZN9CUtilGame23getCurrentEncountRecordEv: ; 0x0213246C
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r1, _021324D4 ; =0x020A0640
 	mov r5, r0
@@ -8781,7 +8781,7 @@ _021324BC:
 	ldmfd sp!, {r3, r4, r5, pc}
 _021324D4: .word unk_020A0640
 _021324D8: .word gWirelessUtil
-	arm_func_end FUN_ov126_0213246c
+	arm_func_end _ZN9CUtilGame23getCurrentEncountRecordEv
 
 	arm_func_start FUN_ov126_021324dc
 FUN_ov126_021324dc: ; 0x021324DC
@@ -10065,7 +10065,7 @@ FUN_ov126_021335dc: ; 0x021335DC
 	b _021337F0
 _0213365C:
 	mov r0, r7
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _021337EC
 	ldr r1, [r4, #0x88]
@@ -10814,7 +10814,7 @@ FUN_ov126_02134088: ; 0x02134088
 	b _02134304
 _02134118:
 	mov r0, r4
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _02134300
 	bl FUN_0206d660
@@ -10979,7 +10979,7 @@ _02134360:
 	b _02134510
 _0213437C:
 	mov r0, r4
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0213450C
 	bl FUN_0206d660
@@ -11270,7 +11270,7 @@ _02134764:
 	cmp r0, #0
 	beq _021347A4
 	ldrsh r0, [r10, #0x94]
-	bl FUN_ov16_020f07f4
+	bl _Z14GetUnitTeamIdxi
 	cmp r6, r0
 	beq _021347F8
 _021347A4:
@@ -11312,7 +11312,7 @@ FUN_ov126_02134808: ; 0x02134808
 	mov r5, r1
 	cmp r5, #5
 	moveq r4, #0x20000
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r1, r0
 	bne _02134854
 	mov r0, r6
@@ -11500,7 +11500,7 @@ _02134A90:
 	b _02134AF8
 _02134ADC:
 	ldr r0, [r4, r11, lsl #2]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	beq _02134AF4
 	ldr r0, [r0, #0x84]
@@ -12285,7 +12285,7 @@ FUN_ov126_021355b4: ; 0x021355B4
 	mov r4, #0
 _021355E4:
 	mov r0, r4
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r8, r0
 	beq _02135644
 	bl FUN_0206d64c
@@ -13465,12 +13465,12 @@ FUN_ov126_02136598: ; 0x02136598
 	cmp r0, #0
 	beq _02136608
 	mov r0, r9
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	movs r7, r0
 	moveq r0, r8
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldrsb r0, [r7, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	bl FUN_ov16_020f0810
 	cmp r6, r0
 	ldreqsh r0, [r7, #8]
@@ -13507,11 +13507,11 @@ _02136650:
 	ldr r7, _0213673C ; =0x0209A2C0
 	str r8, [r4]
 	ldr r0, [r7, #0x48]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	bne _02136674
 	ldr r0, [r7, #0x4c]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 _02136674:
 	cmp r0, #0
 	moveq r0, #0
@@ -13588,15 +13588,15 @@ FUN_ov126_02136754: ; 0x02136754
 	movne r0, #0
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r10
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	ldr r1, _02136A10 ; =0x0209A2C0
 	mov r4, r0
 	ldr r6, [r1, #0x4c]
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r5, r0
 	mov r0, r6
-	bl FUN_ov16_020f07f4
+	bl _Z14GetUnitTeamIdxi
 	mov r6, r0
 	mov r0, r5
 	bl FUN_02040148
@@ -14140,11 +14140,11 @@ FUN_ov126_02136ee4: ; 0x02136EE4
 	ldr r4, _021371B8 ; =0x0209A2C0
 	mov r8, r0
 	ldr r0, [r4, #0x48]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	bne _02136F24
 	ldr r0, [r4, #0x4c]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r5, r0
 _02136F24:
 	mov r0, r5
@@ -14335,13 +14335,13 @@ FUN_ov126_021371c0: ; 0x021371C0
 	mov r9, r1
 	mov r11, r2
 	str r3, [sp]
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r4, r0
 	ldrsb r0, [r4, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r5, r0
 	ldrsb r0, [r4, #0xd]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	ldr r7, _021374A0 ; =gLogicThink
 	mov r6, r0
 	mov r0, r7
@@ -14361,7 +14361,7 @@ FUN_ov126_021371c0: ; 0x021371C0
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _021374A4 ; =0x0209A2C0
 	ldr r0, [r0, #0x4c]
-	bl FUN_ov16_020f07f4
+	bl _Z14GetUnitTeamIdxi
 	str r0, [sp, #4]
 	cmp r0, #0
 	bne _02137270
@@ -14612,8 +14612,8 @@ _021375CC: .word unk_020A0640
 _021375D0: .word gWirelessUtil
 	arm_func_end FUN_ov126_02137544
 
-	arm_func_start FUN_ov126_021375d4
-FUN_ov126_021375d4: ; 0x021375D4
+	arm_func_start _ZN9CUtilGame21getCurrentShootRecordEv
+_ZN9CUtilGame21getCurrentShootRecordEv: ; 0x021375D4
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r1, _0213763C ; =0x020A0640
 	mov r5, r0
@@ -14644,7 +14644,7 @@ _02137624:
 	ldmfd sp!, {r3, r4, r5, pc}
 _0213763C: .word unk_020A0640
 _02137640: .word gWirelessUtil
-	arm_func_end FUN_ov126_021375d4
+	arm_func_end _ZN9CUtilGame21getCurrentShootRecordEv
 
 	arm_func_start FUN_ov126_02137644
 FUN_ov126_02137644: ; 0x02137644
@@ -14729,8 +14729,8 @@ _02137774: .word unk_020A0640
 _02137778: .word gWirelessUtil
 	arm_func_end FUN_ov126_02137644
 
-	arm_func_start FUN_ov126_0213777c
-FUN_ov126_0213777c: ; 0x0213777C
+	arm_func_start _ZN9CUtilGame25getCurrentAntiShootRecordEv
+_ZN9CUtilGame25getCurrentAntiShootRecordEv: ; 0x0213777C
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r1, _021377F0 ; =0x020A0640
 	mov r5, r0
@@ -14764,10 +14764,10 @@ _021377D8:
 	ldmfd sp!, {r3, r4, r5, pc}
 _021377F0: .word unk_020A0640
 _021377F4: .word gWirelessUtil
-	arm_func_end FUN_ov126_0213777c
+	arm_func_end _ZN9CUtilGame25getCurrentAntiShootRecordEv
 
-	arm_func_start FUN_ov126_021377f8
-FUN_ov126_021377f8: ; 0x021377F8
+	arm_func_start _ZN9CUtilGame24getAntiShootRecordBeforeEi
+_ZN9CUtilGame24getAntiShootRecordBeforeEi: ; 0x021377F8
 	stmfd sp!, {r4, r5, r6, lr}
 	ldr r2, _0213787C ; =0x020A0640
 	mov r4, r0
@@ -14805,7 +14805,7 @@ _02137858:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0213787C: .word unk_020A0640
 _02137880: .word gWirelessUtil
-	arm_func_end FUN_ov126_021377f8
+	arm_func_end _ZN9CUtilGame24getAntiShootRecordBeforeEi
 
 	arm_func_start FUN_ov126_02137884
 FUN_ov126_02137884: ; 0x02137884
@@ -14816,11 +14816,11 @@ FUN_ov126_02137884: ; 0x02137884
 	cmp r0, #0
 	ldr r0, [r4]
 	beq _021378A8
-	bl FUN_ov126_0213777c
+	bl _ZN9CUtilGame25getCurrentAntiShootRecordEv
 	ldmfd sp!, {r4, pc}
 _021378A8:
 	mov r1, #1
-	bl FUN_ov126_021377f8
+	bl _ZN9CUtilGame24getAntiShootRecordBeforeEi
 	ldmfd sp!, {r4, pc}
 _021378B4: .word gUtilGame
 	arm_func_end FUN_ov126_02137884
@@ -14860,9 +14860,9 @@ FUN_ov126_021378fc: ; 0x021378FC
 	sub sp, sp, #0x1c
 	mov r4, r0
 	mov r8, r1
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	ldrsb r0, [r0, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r5, r0
 	mov r0, r8
 	bl FUN_0206d5f0
@@ -14912,15 +14912,15 @@ FUN_ov126_021379b4: ; 0x021379B4
 	sub sp, sp, #0x1c
 	mov r8, r0
 	mov r6, r2
-	bl FUN_ov126_0213777c
+	bl _ZN9CUtilGame25getCurrentAntiShootRecordEv
 	mov r5, r0
 	ldrsb r0, [r5, #0x20]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r4, r0
 	mov r0, r8
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	ldrsb r0, [r0, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	ldr r1, [r8, #0x3b0]
 	mov r2, r0
 	cmp r1, #0
@@ -14984,18 +14984,18 @@ FUN_ov126_02137ab4: ; 0x02137AB4
 	mov r5, r0
 	mov r6, r1
 	str r2, [sp, #0x10]
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r7, r0
 	mov r0, r5
-	bl FUN_ov126_0213777c
+	bl _ZN9CUtilGame25getCurrentAntiShootRecordEv
 	mov r8, r0
 	ldr r0, [sp, #0x10]
 	strh r0, [r8, #0x22]
 	ldrsb r0, [r7, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	str r0, [sp, #0x24]
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	ldr r6, _02138468 ; =gLogicThink
 	mov r9, r0
 	ldrsh r1, [r7, #8]
@@ -15049,7 +15049,7 @@ FUN_ov126_02137ab4: ; 0x02137AB4
 	b _02138034
 _02137BC4:
 	ldrsb r0, [r8, #0x20]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r4, r0
 	ldrsh r1, [r8, #0x22]
 	ldr r0, _02138468 ; =gLogicThink
@@ -15364,7 +15364,7 @@ _02138040: ; jump table
 	b _021382D4 ; case 5
 _02138058:
 	ldrsb r0, [r8, #0x20]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r3, #0
 	mov r6, #0x1e
 	mov r1, r0
@@ -15393,7 +15393,7 @@ _021380B4:
 	b _021380AC
 _021380C0:
 	ldrsb r0, [r7, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r2, #0
 	mov r1, r0
 	mov r0, r5
@@ -15411,7 +15411,7 @@ _021380C0:
 	b _021382EC
 _02138104:
 	ldrsb r0, [r7, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r10, #1
 	mov r6, #0
 	mov r11, #0x1e
@@ -15422,7 +15422,7 @@ _02138104:
 	mov r3, r10
 	bl FUN_ov132_0213c29c
 	ldrsb r0, [r8, #0x20]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r1, r0
 	mov r0, r5
 	mov r2, r11
@@ -15436,7 +15436,7 @@ _02138104:
 	mov r1, r10
 	bl FUN_ov132_02147cfc
 	mov r0, r5
-	bl FUN_ov126_0213246c
+	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	ldrsb r1, [r8, #0x20]
 	mov r6, r0
 	mov r11, #4
@@ -15463,7 +15463,7 @@ _02138104:
 	b _021382F0
 _021381D0:
 	ldrsb r0, [r7, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r10, #0
 	mov r6, #1
 	str r10, [sp]
@@ -15502,7 +15502,7 @@ _0213823C:
 	mov r1, r10
 	bl FUN_ov132_02147cfc
 	mov r0, r5
-	bl FUN_ov126_0213246c
+	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	ldrsb r1, [r8, #0x20]
 	mov r6, r0
 	mov r3, #4
@@ -15554,9 +15554,9 @@ _021382F0:
 	bne _02138418
 _02138328:
 	mov r0, r5
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	ldrsb r0, [r0, #0xd]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r7, r0
 	beq _02138418
 	bl FUN_0206d6c4
@@ -15616,7 +15616,7 @@ _02138404:
 	str r0, [sp, #0x18]
 _02138408:
 	mov r0, r5
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	ldr r1, [sp, #0x18]
 	strh r1, [r0, #0xa]
 _02138418:
@@ -15660,11 +15660,11 @@ FUN_ov126_0213847c: ; 0x0213847C
 	ldr r4, _021385C4 ; =0x0209A2C0
 	mov r7, r0
 	ldr r0, [r4, #0x48]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	bne _021384BC
 	ldr r0, [r4, #0x4c]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r6, r0
 _021384BC:
 	mov r0, r6
@@ -15746,10 +15746,10 @@ FUN_ov126_021385cc: ; 0x021385CC
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r5, r0
 	ldrsb r0, [r5, #0xd]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r4, r0
 	mov r0, r7
 	bl FUN_ov132_021434f8
@@ -16037,7 +16037,7 @@ _021389CC:
 	mov r1, #0
 	bl FUN_ov132_02147cfc
 	mov r0, r10
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	mov r6, r0
 	strb r5, [r6, #0xc]
 	mov r1, #0x32
@@ -16349,7 +16349,7 @@ _02138DD0:
 	cmp r6, r8
 	bge _02138E50
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _02138E44
 	bl FUN_0206d64c
@@ -16604,7 +16604,7 @@ FUN_ov126_021390d0: ; 0x021390D0
 	mov r5, r4
 _021390E8:
 	mov r0, r7
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _02139134
 	bl FUN_0206d64c
@@ -16640,7 +16640,7 @@ FUN_ov126_02139144: ; 0x02139144
 	mov r5, r4
 _0213915C:
 	mov r0, r7
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _021391A8
 	bl FUN_0206d64c
@@ -16674,7 +16674,7 @@ FUN_ov126_021391b8: ; 0x021391B8
 	mov r5, r4
 _021391C8:
 	mov r0, r7
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0213920C
 	bl FUN_0206d64c
@@ -16725,7 +16725,7 @@ FUN_ov126_02139248: ; 0x02139248
 	mov r6, r5
 _02139258:
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _02139284
 	bl FUN_0206d5f0
@@ -17344,7 +17344,7 @@ FUN_ov126_02139a54: ; 0x02139A54
 	mov r5, r6
 _02139A64:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _02139A90
 	bl FUN_0206d688
@@ -17436,7 +17436,7 @@ _02139B60:
 	b _02139BB8
 _02139B84:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	beq _02139BB4
 	ldr r2, [r0, #0x84]
@@ -17671,7 +17671,7 @@ FUN_ov126_02139e4c: ; 0x02139E4C
 	mov r0, r10
 	ldrsh r4, [r6, #0x94]
 	ldrsh r5, [r7, #0x94]
-	bl FUN_ov126_0213246c
+	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	movs r11, r0
 	beq _02139ED8
 	bl FUN_ov126_021326a0
@@ -17906,7 +17906,7 @@ FUN_ov126_0213a1c4: ; 0x0213A1C4
 	mov r5, #1
 _0213A20C:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0213A2A8
 	bl FUN_0206d64c
@@ -18083,7 +18083,7 @@ FUN_ov126_0213a418: ; 0x0213A418
 	mov r5, #0
 _0213A444:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0213A47C
 	bl FUN_0206d69c

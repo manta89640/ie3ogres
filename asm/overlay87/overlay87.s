@@ -3063,7 +3063,7 @@ FUN_ov87_0211c8c0: ; 0x0211C8C0
 	b _0211C8F4
 _0211C8DC:
 	mov r0, r4
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	beq _0211C8F0
 	bl FUN_0206d64c

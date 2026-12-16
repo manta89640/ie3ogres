@@ -3406,7 +3406,7 @@ _0211CEA4:
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
 	blt _0211CF58
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	ldrne r0, [r4, #0x84]
 	add r2, sp, #0x14

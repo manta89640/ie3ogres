@@ -840,7 +840,7 @@ _021258A4:
 	ldr r1, [sp, #0x14]
 	mov r3, r4
 	mov r2, #0xf
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	cmp r0, #4
 	addls pc, pc, r0, lsl #2
 	b _02125904

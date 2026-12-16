@@ -40,7 +40,7 @@
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gBgMenuManager
 .public FUN_0206d9b0
-.public FUN_0204f02c
+.public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public FUN_0204fb60
 .public FUN_0206ccdc
 .public FUN_0206ccec

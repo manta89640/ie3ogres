@@ -184,8 +184,6 @@ ie3ogre_asm += files(
     'middleware.s',
     'ov102_data.s',
     'ov107_data.s',
-    'ov116_data.s',
-    'ov117_data.s',
     'recordmanager.s',
     'scenedirection.s',
     'thinkmanager.s',

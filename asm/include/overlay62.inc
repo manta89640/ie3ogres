@@ -141,7 +141,7 @@
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public FUN_ov16_020eedb8
 .public FUN_0205107c
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d64c
 .public FUN_0206cc00
 .public FUN_0204fca0

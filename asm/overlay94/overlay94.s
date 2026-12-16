@@ -1669,7 +1669,7 @@ _0212645C:
 	mov r3, r8
 	mov r2, #0xf
 	sub r9, r8, #1
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	cmp r0, #4
 	addls pc, pc, r0, lsl #2
 	b _021264BC
@@ -2163,13 +2163,13 @@ _02126B68:
 	mov r1, r4
 	mov r2, r10
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	mov r9, r0
 	ldr r1, [r5, #0x78]
 	mov r0, r7
 	mov r2, r10
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	sub r0, r0, r9
 	mul r3, r8, r0
 	mov r0, r5
@@ -2181,13 +2181,13 @@ _02126B68:
 	mov r1, r4
 	mov r2, r9
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	mov r2, r9
 	mov r9, r0
 	ldr r1, [r5, #0x78]
 	mov r0, r7
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	sub r0, r0, r9
 	ldr r9, _02126F58 ; =0x02128CC0
 	mul r3, r8, r0
@@ -2200,13 +2200,13 @@ _02126B68:
 	mov r1, r4
 	mov r2, r10
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	mov r2, r10
 	mov r10, r0
 	ldr r1, [r5, #0x78]
 	mov r0, r7
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	sub r0, r0, r10
 	mul r3, r8, r0
 	ldrsh r1, [r9, #0x10]
@@ -2218,13 +2218,13 @@ _02126B68:
 	mov r1, r4
 	mov r2, r10
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	mov r2, r10
 	mov r10, r0
 	ldr r1, [r5, #0x78]
 	mov r0, r7
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	sub r0, r0, r10
 	mul r3, r8, r0
 	ldrsh r1, [r9, #0x30]
@@ -2236,13 +2236,13 @@ _02126B68:
 	mov r1, r4
 	mov r2, r10
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	mov r2, r10
 	mov r10, r0
 	ldr r1, [r5, #0x78]
 	mov r0, r7
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	sub r0, r0, r10
 	mul r3, r8, r0
 	ldrsh r1, [r9]
@@ -2254,13 +2254,13 @@ _02126B68:
 	mov r1, r4
 	mov r2, r10
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	mov r2, r10
 	mov r10, r0
 	ldr r1, [r5, #0x78]
 	mov r0, r7
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	sub r0, r0, r10
 	mul r3, r8, r0
 	ldrsh r1, [r9, #0x14]
@@ -2272,13 +2272,13 @@ _02126B68:
 	mov r1, r4
 	mov r2, r10
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	mov r3, r6
 	mov r6, r0
 	ldr r1, [r5, #0x78]
 	mov r2, r10
 	mov r0, r7
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	sub r0, r0, r6
 	mul r3, r8, r0
 	ldrsh r1, [r9, #0x1c]
@@ -2303,7 +2303,7 @@ _02126D74:
 	mov r1, r8
 	mov r3, r6
 	mov r2, #0x1e
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	ldr r4, _02126F60 ; =0x000003E7
 	mov r3, r0
 	str r4, [sp]
@@ -2317,7 +2317,7 @@ _02126D74:
 	mov r1, r8
 	mov r2, #0x1f
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r4, [sp]
 	ldr r1, [sp, #0xc]
 	mov r3, r0
@@ -2331,7 +2331,7 @@ _02126D74:
 	mov r1, r8
 	mov r2, #0x21
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r4, [sp]
 	ldr r1, [sp, #0x10]
 	mov r3, r0
@@ -2344,7 +2344,7 @@ _02126D74:
 	mov r1, r8
 	mov r2, #0x20
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r4, [sp]
 	ldr r1, [sp, #0x14]
 	mov r3, r0
@@ -2357,7 +2357,7 @@ _02126D74:
 	mov r1, r8
 	mov r2, #0x22
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r4, [sp]
 	ldr r1, [sp, #0x18]
 	mov r3, r0
@@ -2370,7 +2370,7 @@ _02126D74:
 	mov r1, r8
 	mov r2, #0x24
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r4, [sp]
 	ldr r1, [sp, #0x1c]
 	mov r3, r0
@@ -2383,7 +2383,7 @@ _02126D74:
 	mov r3, r6
 	mov r1, r8
 	mov r2, #0x23
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r4, [sp]
 	ldr r1, [sp, #0x20]
 	mov r3, r0

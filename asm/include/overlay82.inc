@@ -118,7 +118,7 @@
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public FUN_ov1_020be6c8
 .public FUN_ov16_020f077c
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_ov16_020efd94
 .public FUN_ov126_02133c70
 .public FUN_ov132_0213c074

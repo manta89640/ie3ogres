@@ -959,14 +959,12 @@ Overlay overlay115
 Overlay overlay116
 {
 	After overlay57
-	Object main.nef.p/src_ov116.cpp.o
-	Object main.nef.p/asm_ov116_data.s.o
+	Object main.nef.p/src_playscreen_CSubPlayScreenShoot.cpp.o
 }
 Overlay overlay117
 {
 	After overlay57
-	Object main.nef.p/src_ov117.cpp.o
-	Object main.nef.p/asm_ov117_data.s.o
+	Object main.nef.p/src_playscreen_CSubPlayScreenAntiShoot.cpp.o
 }
 Overlay overlay118
 {

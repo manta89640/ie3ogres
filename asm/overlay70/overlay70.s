@@ -1198,7 +1198,7 @@ FUN_ov70_0211aff8: ; 0x0211AFF8
 	mov r11, r7
 _0211B034:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	beq _0211B0B8
 	bl FUN_0206d64c
@@ -1240,7 +1240,7 @@ _0211B0B8:
 	mov r4, r8
 _0211B0CC:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211B138
 	ldrb r0, [r10, #0xed]

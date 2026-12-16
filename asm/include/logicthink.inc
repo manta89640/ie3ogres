@@ -14,12 +14,12 @@
 .public FUN_0206d688
 .public FUN_ov132_02143088
 .public FUN_ov132_0213f1d8
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206cc00
 .public gUtilGame
 .public unk_020A0640
 .public FUN_0206d194
-.public FUN_ov126_0213777c
+.public _ZN9CUtilGame25getCurrentAntiShootRecordEv
 .public FUN_0206d5f0
 .public FUN_ov132_02145190
 .public gLogicThink

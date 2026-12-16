@@ -1019,9 +1019,9 @@ _02044944:
 _02044968:
 	ldr r0, _02044C6C ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	ldrsb r0, [r0, #0xc]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	beq _02044994
 	bl FUN_0206d6b0
@@ -1628,7 +1628,7 @@ FUN_02045124: ; 0x02045124
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r4, _020452DC ; 0x02099EF0
 	ldr r0, [r4]
-	bl FUN_ov126_0213246c
+	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	movs r8, r0
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -1673,7 +1673,7 @@ _02045214:
 	cmp r1, #0x3a
 	bne _02045254
 	ldr r0, [r4]
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	cmp r0, #0
 	ldrnesh r1, [r0, #8]
 	cmpne r1, #0

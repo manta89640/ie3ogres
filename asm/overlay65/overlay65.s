@@ -931,7 +931,7 @@ FUN_ov65_0211ab28: ; 0x0211AB28
 	str r0, [r5, #0x358]
 _0211AB80:
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r8, r0
 	beq _0211ABD4
 	bl FUN_0206d64c
@@ -987,7 +987,7 @@ _0211AC08:
 	mov r1, r7
 	mov r2, #0x25
 	mov r3, r11
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r10, #0xac]
 	mov r0, r4, lsl #1
 	ldrh r1, [r8, r0]

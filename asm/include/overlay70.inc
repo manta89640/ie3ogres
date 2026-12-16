@@ -40,7 +40,7 @@
 .public FUN_0206d4c4
 .public MI_CpuCopy8
 .public gLogicThink
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d64c
 .public FUN_0206cc00
 .public FUN_02074a2c

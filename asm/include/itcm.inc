@@ -2,13 +2,13 @@
 .public MI_CpuFill8
 .public FX_Div
 .public FX_SinCosTable_
-.public FUN_ov126_021375d4
+.public _ZN9CUtilGame21getCurrentShootRecordEv
 .public FUN_ov132_021434f8
 .public FUN_02040138
 .public FUN_ov132_02143cd0
 .public FUN_02040170
 .public FUN_0207318c
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_02073e40
 .public FUN_ov132_02145354
 .public FUN_ov132_021447c8

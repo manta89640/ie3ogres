@@ -153,7 +153,7 @@ FUN_02049738: ; 0x02049738
 	mov r5, r6
 _02049760:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r8, r0
 	beq _020497BC
 	bl FUN_0206d64c

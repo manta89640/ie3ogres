@@ -8,3 +8,4 @@
 | 2026-12-16 | src/ov116.cpp FUN_ov116_02124d00 (was NONMATCHING asm fallback) | match; screen struct shared in ov116.hpp with ov117 | match FUN_ov116_02124d00 |
 | 2026-12-16 | overlay102/overlay102.s | match, first build (vtable + path string kept in asm/ov102_data.s) | decompile ov102.cpp |
 | 2026-12-16 | overlay107/overlay107.s | match, first build (vtable + format strings kept in asm/ov107_data.s) | decompile ov107.cpp |
+| 2026-12-16 | src/ov116.cpp, src/ov117.cpp rework | match: CSubPlayScreenShoot / CSubPlayScreenAntiShoot subclass CSubPlayScreenEncount (ov1); compiler emits vtables, D0/D1; asm/ov116_data.s, asm/ov117_data.s gone | rework ov116/ov117 as CSubPlayScreenEncount subclasses |

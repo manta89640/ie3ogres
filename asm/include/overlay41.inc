@@ -113,7 +113,7 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public FUN_02045dec
 .public FUN_0204b9c4
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206cbf8
 .public FUN_0204ca5c
 .public FUN_0206d8c8
@@ -130,7 +130,7 @@
 .public FUN_0204dea4
 .public FUN_ov16_020efa9c
 .public FUN_0206d64c
-.public FUN_0204f02c
+.public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public FUN_0206cc00
 .public FUN_0204b754
 .public FUN_0204fb60

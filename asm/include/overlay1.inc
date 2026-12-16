@@ -37,7 +37,7 @@
 .public FUN_ov61_0211a04c
 .public FUN_ov61_0211a070
 .public FUN_ov61_0211a228
-.public FUN_0202a284
+.public _ZN21CSubPlayScreenEncountD1Ev
 .public _ZN15CommonSubScreen10updateKeysEtt
 .public _ZN15CommonSubScreen8updateTPEP6TPData
 .public _ZN15CommonSubScreen9fadeResetEv
@@ -58,8 +58,8 @@
 .public ov119_021256A8
 .public ov114_021262E4
 .public ov115_02126410
-.public ov116_02124EC0
-.public ov117_02124F20
+.public _ZTV19CSubPlayScreenShoot
+.public _ZTV23CSubPlayScreenAntiShoot
 .public ov123_021255C0
 .public ov124_021269B0
 .public ov125_02126360
@@ -227,12 +227,12 @@
 .public FUN_ov132_02148ba4
 .public FUN_ov126_021324dc
 .public FUN_ov126_0213252c
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_ov16_020f081c
 .public unk_0209A2C0
-.public FUN_ov126_021375d4
-.public FUN_ov16_020f07f4
-.public FUN_ov126_0213777c
+.public _ZN9CUtilGame21getCurrentShootRecordEv
+.public _Z14GetUnitTeamIdxi
+.public _ZN9CUtilGame25getCurrentAntiShootRecordEv
 .public FUN_ov16_020f076c
 .public FUN_ov132_02149258
 .public FUN_ov132_02149720
@@ -342,7 +342,7 @@
 .public FUN_ov126_02139298
 .public FUN_0206ccdc
 .public FUN_0206cc84
-.public FUN_ov126_0213246c
+.public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public _ZN6Random9GetStateAEP17MATHRandContext32
 .public FUN_ov132_02144fdc
 .public FUN_ov126_021392d4
@@ -351,7 +351,7 @@
 .public FUN_0206cbf8
 .public FUN_ov126_0212fd10
 .public FUN_ov132_02143b6c
-.public FUN_ov126_021377f8
+.public _ZN9CUtilGame24getAntiShootRecordBeforeEi
 .public FUN_ov132_02145374
 .public FUN_ov132_02145394
 .public FUN_ov132_02144770
@@ -586,8 +586,8 @@
 .public _ZN8Graphics10ScreenCopyEiiiiPtS0_
 .public FUN_ov132_02143c28
 .public gFont8
-.public FUN_0204f02c
-.public FUN_ov132_02141568
+.public _ZN11CLogicThink12getUnitParamEP4Unitii
+.public _ZN9CUtilGame19hasElementAdvantageEii
 .public FUN_ov132_02142000
 .public FUN_ov16_020f0c30
 .public gPalSkinFaceFile

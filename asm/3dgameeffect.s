@@ -480,7 +480,7 @@ _0205BB34:
 	b _0205BC28
 _0205BB38:
 	ldr r0, [r5, #4]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0205BC88
 	ldr r6, [r4, #0x84]

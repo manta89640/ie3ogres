@@ -95,21 +95,21 @@ _02049B64:
 	ldmfd sp!, {r3, r4, r5, pc}
 _02049B6C:
 	ldr r3, [sp, #0x10]
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	cmp r5, r0
 	movle r0, #1
 	movgt r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
 _02049B84:
 	ldr r3, [sp, #0x10]
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	cmp r5, r0
 	movle r0, #1
 	movgt r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
 _02049B9C:
 	ldr r3, [sp, #0x10]
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	cmp r5, r0
 	moveq r0, #1
 	movne r0, #0
@@ -196,7 +196,7 @@ _02049CC0:
 	mov r0, r6
 	mov r1, r5
 	mov r3, r7
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	mov r2, r0
 	mov r0, r6
 	mov r1, r5
@@ -852,7 +852,7 @@ _0204A55C:
 	ble _0204A5D0
 _0204A5B8:
 	ldr r0, [r7, r4, lsl #2]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	ldr r0, [sp, #0x14]
 	add r4, r4, #1
 	cmp r4, r0
@@ -874,7 +874,7 @@ _0204A5FC:
 	ldr r0, [sp, #0x10]
 	add r1, sp, #0x48
 	ldr r0, [r1, r0, lsl #2]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r8, r0
 	beq _0204A71C
 	bl FUN_0206cc00
@@ -1044,7 +1044,7 @@ _0204A84C:
 	mov r1, r8
 	mov r2, r5
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	mov r7, #1
 	cmp r0, #0
 	moveq r7, #0
@@ -1069,7 +1069,7 @@ _0204A8B8:
 	mov r1, r8
 	mov r2, r5
 	mov r3, r4
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	cmp r6, r0
 	moveq r7, #1
 	beq _0204A908
@@ -1083,7 +1083,7 @@ _0204A8E8:
 	mov r1, r8
 	mov r2, r5
 	mov r3, r7
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	cmp r0, r6
 	movge r7, #1
 _0204A908:
@@ -1459,7 +1459,7 @@ _0204ADD0:
 	beq _0204AE38
 	ldr r0, _0204AEAC ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0213777c
+	bl _ZN9CUtilGame25getCurrentAntiShootRecordEv
 	ldrb r1, [r0, #0x2f]
 	ldrb r0, [r0, #0x2e]
 	cmp r0, #1
@@ -1840,7 +1840,7 @@ FUN_0204b23c: ; 0x0204B23C
 	mov r6, #1
 _0204B274:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r7, r0
 	beq _0204B2E0
 	bl FUN_0206d64c
@@ -1995,7 +1995,7 @@ _0204B484:
 	cmp r6, r8
 	bge _0204B514
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204B508
 	bl FUN_0206d64c
@@ -2149,7 +2149,7 @@ _0204B698:
 	cmp r7, r8
 	bge _0204B728
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	beq _0204B71C
 	bl FUN_0206d64c
@@ -2343,7 +2343,7 @@ FUN_0204b7b0: ; 0x0204B7B0
 	b _0204B9B0
 _0204B968:
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204B9AC
 	bl FUN_0206d64c
@@ -2444,7 +2444,7 @@ FUN_0204baa8: ; 0x0204BAA8
 	mov r5, #0
 _0204BAB0:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204BAE0
 	bl FUN_0206d64c
@@ -2470,7 +2470,7 @@ FUN_0204baf0: ; 0x0204BAF0
 	mov r5, #0
 _0204BB00:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204BB38
 	bl FUN_0206d64c
@@ -2551,7 +2551,7 @@ FUN_0204bbe0: ; 0x0204BBE0
 	mov r5, #0
 _0204BBF4:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204BC38
 	bl FUN_0206d64c
@@ -3098,7 +3098,7 @@ _0204C37C:
 	mov r5, #0
 _0204C380:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C3CC
 	bl FUN_0206d64c
@@ -3153,7 +3153,7 @@ FUN_0204c420: ; 0x0204C420
 	mov r5, r6
 _0204C430:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C45C
 	bl FUN_0206d64c
@@ -3180,7 +3180,7 @@ FUN_0204c470: ; 0x0204C470
 	mov r5, r6
 _0204C484:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C4B8
 	bl FUN_0206d64c
@@ -3257,7 +3257,7 @@ FUN_0204c560: ; 0x0204C560
 	mov r5, r6
 _0204C574:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C5BC
 	bl FUN_0206d64c
@@ -3290,7 +3290,7 @@ FUN_0204c5d0: ; 0x0204C5D0
 	mov r5, r6
 _0204C5E0:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C60C
 	bl FUN_0206d674
@@ -3316,7 +3316,7 @@ FUN_0204c620: ; 0x0204C620
 	mov r5, r6
 _0204C630:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204C66C
 	bl FUN_0206d69c
@@ -4637,7 +4637,7 @@ FUN_0204d864: ; 0x0204D864
 	mov r4, #0x400
 _0204D878:
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	beq _0204D8A0
 	bl FUN_0206d5f0
@@ -4683,7 +4683,7 @@ _0204D8E8:
 	mov r11, r5
 _0204D914:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r7, r0
 	beq _0204D990
 	bl FUN_0206d64c
@@ -4725,7 +4725,7 @@ _0204D990:
 	mov r4, r11
 _0204D9AC:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r9, r0
 	beq _0204DA48
 	bl FUN_0206d64c
@@ -4799,7 +4799,7 @@ _0204DA78:
 	b _0204DB38
 _0204DAAC:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r9, r0
 	beq _0204DB34
 	bl FUN_0206d5f0
@@ -5122,7 +5122,7 @@ _0204DEFC:
 	mov r4, r6
 _0204DF04:
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	beq _0204DF50
 	bl FUN_0206d64c
@@ -6012,7 +6012,7 @@ FUN_0204eb4c: ; 0x0204EB4C
 	mov r5, #0
 _0204EB5C:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0204EB80
 	bl FUN_0206d5f0
@@ -6299,7 +6299,7 @@ _0204EEEC:
 	mov r0, r10
 	mov r2, r11
 	mov r3, r4
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r5]
 _0204EF20:
 	add r7, r7, #1
@@ -6386,8 +6386,8 @@ _0204F024:
 	bx lr
 	arm_func_end FUN_0204ef90
 
-	arm_func_start FUN_0204f02c
-FUN_0204f02c: ; 0x0204F02C
+	arm_func_start _ZN11CLogicThink12getUnitParamEP4Unitii
+_ZN11CLogicThink12getUnitParamEP4Unitii: ; 0x0204F02C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	movs r6, r1
@@ -6937,7 +6937,7 @@ _0204F7B0:
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F7BC: .word unk_0209A2C0
-	arm_func_end FUN_0204f02c
+	arm_func_end _ZN11CLogicThink12getUnitParamEP4Unitii
 
 	arm_func_start FUN_0204f7c0
 FUN_0204f7c0: ; 0x0204F7C0
@@ -6978,7 +6978,7 @@ _0204F834:
 	mov r0, r10
 	mov r2, r9
 	mov r3, r8
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	add r6, r6, r0
 	add r5, r5, #1
 _0204F854:
@@ -8856,7 +8856,7 @@ _02050F74:
 	mov r11, #2
 _02050F80:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	beq _02051058
 	bl FUN_0206d64c

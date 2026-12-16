@@ -32,7 +32,7 @@
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gBgMenuManager
-.public FUN_0204f02c
+.public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public FUN_ov16_020ee430
 .public FUN_0206cdf8
 .public FUN_ov16_020eef40
@@ -57,7 +57,7 @@
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public FUN_0205106c
 .public FUN_0205107c
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206cc00
 .public FUN_020502a8
 .public FUN_0204fca0

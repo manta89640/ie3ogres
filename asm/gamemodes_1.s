@@ -194,7 +194,7 @@ _0202A25C: .word ov1_020E8C0C
 _0202A260: .word ov1_020E8AE4
 _0202A264: .word ov1_020E8B80
 _0202A268: .word ov1_020E8A58
-_0202A26C: .word ov1_020E8F10
+_0202A26C: .word _ZTV21CSubPlayScreenEncount+8
 	arm_func_end FUN_0202a1a0
 
 	arm_func_start FUN_0202a270
@@ -222,10 +222,10 @@ FUN_0202a280: ; 0x0202A280
 	bx lr
 	arm_func_end FUN_0202a280
 
-	arm_func_start FUN_0202a284
-FUN_0202a284: ; 0x0202A284
+	arm_func_start _ZN21CSubPlayScreenEncountD1Ev
+_ZN21CSubPlayScreenEncountD1Ev: ; 0x0202A284
 	bx lr
-	arm_func_end FUN_0202a284
+	arm_func_end _ZN21CSubPlayScreenEncountD1Ev
 
 	arm_func_start FUN_0202a288
 FUN_0202a288: ; 0x0202A288

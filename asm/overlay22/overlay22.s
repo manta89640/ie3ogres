@@ -2687,7 +2687,7 @@ _0211C47C:
 	mov r4, #0x25
 _0211C498:
 	mov r0, r10
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211C4EC
 	bl FUN_0206d64c
@@ -2704,7 +2704,7 @@ _0211C498:
 	mov r1, r6
 	mov r2, r4
 	mov r3, r11
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	cmp r8, r0
 	movlt r8, r0
 _0211C4EC:
@@ -2764,7 +2764,7 @@ _0211C5B0:
 	mov r6, r0, lsl #1
 _0211C5BC:
 	mov r0, r10
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r7, r0
 	beq _0211C634
 	bl FUN_0206d64c
@@ -2786,7 +2786,7 @@ _0211C5BC:
 	mov r0, r5
 	mov r2, r4
 	mov r3, r11
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	ldrh r1, [sp, #0x40]
 	cmp r0, r1
 	ldrge r0, [sp, #0xc]

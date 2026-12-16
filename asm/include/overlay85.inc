@@ -76,7 +76,7 @@
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
-.public FUN_0204f02c
+.public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN14CBgMenuManager8deleteIDE12EngineSelectit
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
 .public _ZN14CBgMenuManager6showIDE12EngineSelecti

@@ -8,7 +8,7 @@
 .public unk_0209A2C0
 .public gUtilGame
 .public MI_CpuFill8
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d64c
 .public FUN_0206d688
 .public FUN_ov16_020f0810

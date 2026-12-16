@@ -25,7 +25,7 @@
 .public FUN_0204fc28
 .public FUN_0204da5c
 .public FUN_ov132_021435c0
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_02073e54
 .public FUN_02073e14
 .public _ZN11CLogicThink11getTeamInfoEi
@@ -144,7 +144,7 @@
 .public FUN_ov132_02151094
 .public FUN_01ff9578
 .public FUN_ov132_0213c448
-.public FUN_ov16_020f07f4
+.public _Z14GetUnitTeamIdxi
 .public FUN_0206d660
 .public FUN_0206da14
 .public _fdiv

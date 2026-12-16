@@ -16,7 +16,7 @@ FUN_ov43_02119f00: ; 0x02119F00
 	b _02119F68
 _02119F24:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _02119F5C
 	bl FUN_0206cbf8
@@ -40,7 +40,7 @@ _02119F68:
 	b _02119FAC
 _02119F78:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _02119FA0
 	mov r1, r4
@@ -1259,7 +1259,7 @@ _0211AFC0:
 	add r4, r10, #0x3000
 _0211AFEC:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	beq _0211B068
 	bl FUN_0206d64c
@@ -1300,7 +1300,7 @@ _0211B068:
 	str r0, [sp, #8]
 _0211B088:
 	mov r0, r11
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r7, r0
 	beq _0211B124
 	bl FUN_0206d64c
@@ -1373,7 +1373,7 @@ _0211B150:
 	mov r1, r5
 	mov r2, #0x25
 	mov r3, #0
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r8, #0x64c]
 	mov r0, r4, lsl #1
 	ldrh r2, [r7, r0]
@@ -1511,7 +1511,7 @@ _0211B36C:
 	mov r1, r5
 	mov r2, #0x25
 	mov r3, r8
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r9, #0xc0c]
 	mov r0, r4, lsl #1
 	ldrh r2, [r11, r0]
@@ -1606,49 +1606,49 @@ _0211B36C:
 	mov r1, r5
 	mov r2, #0x1e
 	mov r3, r8
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	add r1, r9, #0xc00
 	strh r0, [r1, #0x48]
 	mov r0, r7
 	mov r1, r5
 	mov r2, #0x1f
 	mov r3, r8
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	add r1, r9, #0xc00
 	strh r0, [r1, #0x4a]
 	mov r0, r7
 	mov r1, r5
 	mov r2, #0x21
 	mov r3, r8
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	add r1, r9, #0xc00
 	strh r0, [r1, #0x4c]
 	mov r0, r7
 	mov r1, r5
 	mov r2, #0x20
 	mov r3, r8
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	add r1, r9, #0xc00
 	strh r0, [r1, #0x4e]
 	mov r0, r7
 	mov r1, r5
 	mov r2, #0x22
 	mov r3, r8
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	add r1, r9, #0xc00
 	strh r0, [r1, #0x50]
 	mov r0, r7
 	mov r1, r5
 	mov r2, #0x24
 	mov r3, r8
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	add r2, r9, #0xc00
 	strh r0, [r2, #0x52]
 	mov r1, r5
 	mov r0, r7
 	mov r2, #0x23
 	mov r3, r8
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	add r1, r9, #0xc00
 	strh r0, [r1, #0x54]
 _0211B5E4:
@@ -6139,7 +6139,7 @@ _0211F408:
 	mov r8, r11
 _0211F420:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	beq _0211F454
 	bl FUN_0206cbf8

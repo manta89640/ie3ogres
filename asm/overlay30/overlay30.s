@@ -254,7 +254,7 @@ FUN_ov30_0211a1e4: ; 0x0211A1E4
 	b _0211A2BC
 _0211A20C:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r8, r0
 	beq _0211A2C4
 	add r1, r7, r9, lsl #3

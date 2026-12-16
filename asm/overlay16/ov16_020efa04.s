@@ -42,8 +42,8 @@ _020EFA78: .word gUnitMan
 _020EFA7C: .word unk_0209A11C
 	arm_func_end FUN_ov16_020efa4c
 
-	arm_func_start FUN_ov16_020efa80
-FUN_ov16_020efa80: ; 0x020EFA80
+	arm_func_start _Z7GetUniti
+_Z7GetUniti: ; 0x020EFA80
 	ldr r2, _020EFA94 ; =0x0209A11C
 	mov r1, r0
 	ldr r0, [r2]
@@ -51,7 +51,7 @@ FUN_ov16_020efa80: ; 0x020EFA80
 	bx r12
 _020EFA94: .word unk_0209A11C
 _020EFA98: .word FUN_0206c6fc
-	arm_func_end FUN_ov16_020efa80
+	arm_func_end _Z7GetUniti
 
 	arm_func_start FUN_ov16_020efa9c
 FUN_ov16_020efa9c: ; 0x020EFA9C
@@ -1022,10 +1022,10 @@ _020F06D4: .word unk_0209A454
 FUN_ov16_020f06d8: ; 0x020F06D8
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r1
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r4, r0
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	mov r5, r0
 	cmp r4, #0
 	cmpne r5, #0
@@ -1059,7 +1059,7 @@ FUN_ov16_020f0728: ; 0x020F0728
 	arm_func_start FUN_ov16_020f0750
 FUN_ov16_020f0750: ; 0x020F0750
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	bl FUN_0206d6c4
 	cmp r0, #0
 	moveq r0, #1
@@ -1070,7 +1070,7 @@ FUN_ov16_020f0750: ; 0x020F0750
 	arm_func_start FUN_ov16_020f076c
 FUN_ov16_020f076c: ; 0x020F076C
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	bl FUN_0206d6c4
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020f076c
@@ -1078,7 +1078,7 @@ FUN_ov16_020f076c: ; 0x020F076C
 	arm_func_start FUN_ov16_020f077c
 FUN_ov16_020f077c: ; 0x020F077C
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	bl FUN_0206d6b0
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020f077c
@@ -1097,7 +1097,7 @@ _020F07A4: .word unk_020A0640
 	arm_func_start FUN_ov16_020f07a8
 FUN_ov16_020f07a8: ; 0x020F07A8
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	bl FUN_0206d5f0
 	ldr r1, _020F07CC ; =0x020A0640
 	ldrb r1, [r1, #0x9a]
@@ -1121,16 +1121,16 @@ FUN_ov16_020f07d0: ; 0x020F07D0
 _020F07F0: .word unk_020A0640
 	arm_func_end FUN_ov16_020f07d0
 
-	arm_func_start FUN_ov16_020f07f4
-FUN_ov16_020f07f4: ; 0x020F07F4
+	arm_func_start _Z14GetUnitTeamIdxi
+_Z14GetUnitTeamIdxi: ; 0x020F07F4
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, pc}
 	bl FUN_0206d5f0
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov16_020f07f4
+	arm_func_end _Z14GetUnitTeamIdxi
 
 	arm_func_start FUN_ov16_020f0810
 FUN_ov16_020f0810: ; 0x020F0810
@@ -1335,13 +1335,13 @@ FUN_ov16_020f0a4c: ; 0x020F0A4C
 	ldr r0, [r1, #0x48]
 	cmp r0, #0
 	blt _020F0A68
-	bl FUN_ov16_020f07f4
+	bl _Z14GetUnitTeamIdxi
 	ldmfd sp!, {r3, pc}
 _020F0A68:
 	ldr r0, [r1, #0x4c]
 	cmp r0, #0
 	blt _020F0A7C
-	bl FUN_ov16_020f07f4
+	bl _Z14GetUnitTeamIdxi
 	ldmfd sp!, {r3, pc}
 _020F0A7C:
 	ldr r0, _020F0A90 ; 0x02099EF0

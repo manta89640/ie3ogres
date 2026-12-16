@@ -219,7 +219,7 @@ FUN_ov44_0211a0fc: ; 0x0211A0FC
 	b _0211A26C
 _0211A238:
 	mov r0, r7
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211A260
 	mov r1, r5
@@ -2042,7 +2042,7 @@ FUN_ov44_0211ba44: ; 0x0211BA44
 	str r4, [r0, #0x364]
 _0211BAEC:
 	mov r0, r4
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211BB24
 	bl FUN_0206cbf8
@@ -2062,7 +2062,7 @@ _0211BB24:
 	mov r6, #0
 _0211BB34:
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0211BB5C
 	mov r1, r5
@@ -2084,7 +2084,7 @@ _0211BB5C:
 	add r7, sp, #0x1c
 _0211BB84:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0211BBE8
 	bl FUN_0206d64c
@@ -2119,7 +2119,7 @@ _0211BBE8:
 	add r5, sp, #0x1c
 _0211BC08:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r8, r0
 	beq _0211BC88
 	add r4, r10, #0x9000
@@ -2281,49 +2281,49 @@ _0211BD7C:
 	mov r1, r4
 	mov r2, #0x25
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r9, #0xcc]
 	mov r0, r7
 	mov r1, r4
 	mov r2, #0x1e
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r9, #0xd0]
 	mov r0, r7
 	mov r1, r4
 	mov r2, #0x1f
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r9, #0xd4]
 	mov r0, r7
 	mov r1, r4
 	mov r2, #0x21
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r9, #0xd8]
 	mov r0, r7
 	mov r1, r4
 	mov r2, #0x20
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r9, #0xdc]
 	mov r0, r7
 	mov r1, r4
 	mov r2, #0x22
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r9, #0xe0]
 	mov r0, r7
 	mov r1, r4
 	mov r2, #0x24
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r9, #0xe4]
 	mov r1, r4
 	mov r0, r7
 	mov r2, #0x23
 	mov r3, r6
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r0, [r9, #0xe8]
 _0211BF30:
 	add r5, r5, #1
@@ -2455,7 +2455,7 @@ _0211C0B8:
 	add r11, sp, #8
 _0211C100:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r4, r0
 	beq _0211C14C
 	bl FUN_0206d64c
@@ -8314,7 +8314,7 @@ _0212136C:
 	mov r9, #0
 _02121380:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	beq _021213B4
 	bl FUN_0206cbf8

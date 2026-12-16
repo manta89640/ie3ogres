@@ -20,7 +20,7 @@
 .public ov1_020E8AE4
 .public ov1_020E8B80
 .public ov1_020E8A58
-.public ov1_020E8F10
+.public _ZTV21CSubPlayScreenEncount
 .public FUN_ov0_020bff3c
 .public FUN_ov0_020d17c8
 .public ov0_020D5540

@@ -16,7 +16,7 @@
 .public FUN_020542c8
 .public FUN_0204ce50
 .public FUN_0204d0b4
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d9b0
 .public FUN_0206d9cc
 .public g2DAdventureLogic
@@ -72,7 +72,7 @@
 .public FUN_0206d4b4
 .public FUN_0206d4c4
 .public MI_CpuCopy8
-.public FUN_0204f02c
+.public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public FUN_0204b2f4
 .public FUN_02050244
 .public _ZN7Archive5CloseEP9SFileDatai

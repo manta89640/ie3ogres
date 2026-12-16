@@ -49,7 +49,7 @@ ie3ogre_cpp += files(
     'ov101.cpp',
     'ov102.cpp',
     'ov107.cpp',
-    'ov116.cpp',
-    'ov117.cpp',
+    'playscreen/CSubPlayScreenShoot.cpp',
+    'playscreen/CSubPlayScreenAntiShoot.cpp',
     'ov130.cpp',
 )

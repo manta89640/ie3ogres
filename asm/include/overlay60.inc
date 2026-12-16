@@ -36,14 +36,14 @@
 .public g2DGChar
 .public FUN_0205107c
 .public FUN_0205106c
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206cc00
 .public FUN_0204fca0
 .public FUN_0206cbf8
 .public FUN_ov16_020efa9c
 .public FUN_0206d64c
 .public MI_CpuCopy8
-.public FUN_0204f02c
+.public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public FUN_0204b754
 .public FUN_0204fb60
 .public FUN_0206d8b8

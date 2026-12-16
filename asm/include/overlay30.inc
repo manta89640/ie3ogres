@@ -26,7 +26,7 @@
 .public FUN_ov132_02148d74
 .public FUN_ov132_02148ba4
 .public unk_0209A7FC
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_ov16_020efd94
 .public FUN_ov1_020e3c14
 .public FUN_02045b50

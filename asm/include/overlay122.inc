@@ -42,7 +42,7 @@
 .public gSubScreen2
 .public gBgMenuManager
 .public _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
-.public FUN_0204f02c
+.public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
 .public _ZN14CBgMenuManager11isAnimatingE12EngineSelect
 .public _ZN14CBgMenuManager6showIDE12EngineSelecti

@@ -2,11 +2,11 @@
 
 #include <nitro.h>
 
-static inline fx32 init_dummy(fx32 v) { return v; }
+static inline fx32 RuntimeFx32(fx32 v) { return v; }
 
-static const fx32 init_var0 = FX_Sqrt(0x2000);
-static const fx32 init_var1 = FX_Sqrt(0x9ccd);
-static const fx32 init_var2 = init_dummy(0x800);
-static const fx32 init_var3 = init_dummy(0xea3c);
-static const fx32 init_var4 = init_dummy(0x4e2000);
-static const fx32 init_var5 = init_dummy(0x840800);
+static const fx32 kSqrtTwo = FX_Sqrt(FX32_CONST(2.0));
+static const fx32 kSqrtGravity = FX_Sqrt(FX32_CONST(9.8));
+static const fx32 kHalf = RuntimeFx32(FX32_CONST(0.5));
+static const fx32 kBallisticScale = RuntimeFx32(0xEA3C);
+static const fx32 kHalfSpeedSquaredSlow = RuntimeFx32(FX32_CONST(1250.0));
+static const fx32 kHalfSpeedSquaredFast = RuntimeFx32(FX32_CONST(2112.5));

@@ -10,7 +10,7 @@
 .public gSprAnimCtrl
 .public g3DPlaneCtrl
 .public FUN_0205107c
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d64c
 .public FUN_0206cc00
 .public FUN_0204fca0

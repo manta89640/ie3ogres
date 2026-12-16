@@ -276,7 +276,7 @@
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
 .public FUN_ov16_020f083c
-.public FUN_ov16_020efa80
+.public _Z7GetUniti
 .public FUN_0206d5f0
 .public FUN_0206cc00
 .public FUN_0206cc44
@@ -333,9 +333,9 @@
 .public FUN_0204aba4
 .public FUN_0207224c
 .public FUN_ov126_0212d4b4
-.public FUN_ov126_021375d4
-.public FUN_ov126_0213246c
-.public FUN_ov16_020f07f4
+.public _ZN9CUtilGame21getCurrentShootRecordEv
+.public _ZN9CUtilGame23getCurrentEncountRecordEv
+.public _Z14GetUnitTeamIdxi
 .public FUN_02036118
 .public FUN_020728a8
 .public FUN_0207287c
@@ -13378,7 +13378,7 @@ _0210936C:
 	mvn r7, #0
 _02109374:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r8, r0
 	beq _021093B8
 	bl FUN_0206d5f0
@@ -13456,7 +13456,7 @@ _02109470:
 	mvn r7, #0
 _02109478:
 	mov r0, r9
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r8, r0
 	beq _021094BC
 	bl FUN_0206d5f0
@@ -13541,7 +13541,7 @@ _02109590:
 	mvn r4, #0
 _02109598:
 	mov r0, r8
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	beq _0210960C
 	bl FUN_0206d5f0
@@ -15015,7 +15015,7 @@ FUN_ov16_0210a9c4: ; 0x0210A9C4
 	bl FUN_ov132_02143114
 	mov r7, r0
 	ldrsh r0, [r7, #0x1c]
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	ldrb r9, [r7, #0x25]
 	mov r8, r0
 	ldr r0, [r6]
@@ -15044,16 +15044,16 @@ _0210AA68:
 	beq _0210AAA8
 _0210AA98:
 	ldr r0, [r6]
-	bl FUN_ov126_021375d4
+	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	ldrsb r0, [r0, #0xc]
 	b _0210AAB8
 _0210AAA8:
 	ldr r0, _0210AB00 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0213246c
+	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	ldrsb r0, [r0, #4]
 _0210AAB8:
-	bl FUN_ov16_020f07f4
+	bl _Z14GetUnitTeamIdxi
 	ldr r1, [sp, #4]
 	cmp r1, #1
 	bne _0210AADC
@@ -17570,7 +17570,7 @@ FUN_ov16_0210cca8: ; 0x0210CCA8
 	mov r4, r10
 _0210CCC0:
 	mov r0, r10
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r8, r0
 	beq _0210CD14
 	bl FUN_0206d64c
@@ -17839,7 +17839,7 @@ FUN_ov16_0210cffc: ; 0x0210CFFC
 	str r0, [sp, #0x10]
 _0210D084:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	cmp r0, #0
 	moveq r11, r5
 	beq _0210D0A4

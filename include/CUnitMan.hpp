@@ -130,3 +130,6 @@ private:
     u16 unk24;
     u8 unk26[0x2]; // pad?
 };
+
+Unit *GetUnit(int unitIdx);
+int GetUnitTeamIdx(int unitIdx);

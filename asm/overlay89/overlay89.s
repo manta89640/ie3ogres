@@ -347,7 +347,7 @@ _0211A330:
 	mov r1, r4
 	mov r2, #0x25
 	mov r3, r5
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	ldr r2, [r10, #0x2c]
 	mov r1, r7, lsl #1
 	add r2, r2, r9

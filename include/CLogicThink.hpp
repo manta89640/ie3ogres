@@ -2,7 +2,12 @@
 
 #include <nitro.h>
 
+#include "CUnitMan.hpp"
 #include "cnvdat.h"
+
+typedef enum {
+    UNIT_PARAM_ELEMENT = 15,
+} UnitParam;
 
 typedef struct {
     char unk0[16];
@@ -20,6 +25,7 @@ class CLogicThink
 {
 public:
     BOOL FUN_0204ec3c(void);
+    int getUnitParam(Unit *unit, int param, int reserved);
     void FUN_0204eba0(void);
     void FUN_0206f1e0(void);
     void FUN_0206f244(void);

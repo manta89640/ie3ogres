@@ -944,7 +944,7 @@ _021259DC:
 	mov r3, r6
 	mov r2, #0xf
 	sub r7, r6, #1
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	cmp r0, #4
 	addls pc, pc, r0, lsl #2
 	b _02125A4C
@@ -1270,7 +1270,7 @@ FUN_ov97_02125ea4: ; 0x02125EA4
 	mov r3, #0
 	mov r2, #0x1e
 	mov r9, r1
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	ldr r8, _0212608C ; =0x000003E7
 	mov r3, r0
 	str r8, [sp]
@@ -1288,7 +1288,7 @@ FUN_ov97_02125ea4: ; 0x02125EA4
 	mov r1, r9
 	mov r2, #0x1f
 	mov r3, #0
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r8, [sp]
 	str r7, [sp, #4]
 	str r6, [sp, #8]
@@ -1303,7 +1303,7 @@ FUN_ov97_02125ea4: ; 0x02125EA4
 	mov r1, r9
 	mov r2, #0x21
 	mov r3, #0
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r8, [sp]
 	str r7, [sp, #4]
 	str r6, [sp, #8]
@@ -1317,7 +1317,7 @@ FUN_ov97_02125ea4: ; 0x02125EA4
 	mov r1, r9
 	mov r2, #0x20
 	mov r3, #0
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r8, [sp]
 	str r7, [sp, #4]
 	str r6, [sp, #8]
@@ -1331,7 +1331,7 @@ FUN_ov97_02125ea4: ; 0x02125EA4
 	mov r1, r9
 	mov r3, #0
 	mov r2, #0x22
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r8, [sp]
 	str r7, [sp, #4]
 	str r6, [sp, #8]
@@ -1345,7 +1345,7 @@ FUN_ov97_02125ea4: ; 0x02125EA4
 	mov r1, r9
 	mov r2, #0x24
 	mov r3, #0
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r8, [sp]
 	str r7, [sp, #4]
 	str r6, [sp, #8]
@@ -1359,7 +1359,7 @@ FUN_ov97_02125ea4: ; 0x02125EA4
 	mov r3, #0
 	mov r1, r9
 	mov r2, #0x23
-	bl FUN_0204f02c
+	bl _ZN11CLogicThink12getUnitParamEP4Unitii
 	str r8, [sp]
 	str r7, [sp, #4]
 	str r6, [sp, #8]

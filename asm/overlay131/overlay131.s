@@ -643,7 +643,7 @@ _0213B520:
 	ble _0213B57C
 _0213B530:
 	mov r0, r7
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r8, r0
 	beq _0213B57C
 	mov r9, r5
@@ -698,7 +698,7 @@ _0213B5D4:
 	ble _0213B620
 _0213B5E4:
 	mov r0, r6
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r7, r0
 	beq _0213B620
 	mov r8, r5
@@ -8019,7 +8019,7 @@ FUN_ov131_02141b58: ; 0x02141B58
 	mov r7, r4
 _02141BBC:
 	mov r0, r7
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	beq _02141C10
 	bl FUN_0206d64c
@@ -8495,7 +8495,7 @@ FUN_ov131_021421f4: ; 0x021421F4
 	b _021422C0
 _0214226C:
 	mov r0, r5
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r9, r0
 	beq _021422BC
 	bl FUN_0206d64c
@@ -8560,7 +8560,7 @@ FUN_ov131_021422e4: ; 0x021422E4
 	b _02142390
 _02142350:
 	mov r0, r4
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r6, r0
 	beq _0214238C
 	bl FUN_0206d64c
@@ -14573,7 +14573,7 @@ FUN_ov131_02147630: ; 0x02147630
 	strh r0, [r9, #0x26]
 _021476F0:
 	mov r0, r7
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r5, r0
 	beq _02147764
 	bl FUN_0206d5f0
@@ -14670,7 +14670,7 @@ _0214781C:
 	strh r0, [r9, #0x34]
 _02147858:
 	mov r0, r10
-	bl FUN_ov16_020efa80
+	bl _Z7GetUniti
 	movs r9, r0
 	beq _02147890
 	bl FUN_0206d5f0
