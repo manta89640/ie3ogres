@@ -96,6 +96,21 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
   objects listed before it in `main.lsf`, put the new `src_<Name>.cpp.o` at that init
   file's slot (init objects have no .text, so .text order is unchanged and .init/.ctor
   order is kept).
+- Screen overlays (`overlayNNN.s` with `.data` + `.init`/`.sinit`, e.g. ov116, ov117) follow
+  one pattern: `src/ovNNN.cpp` holds the extern "C" functions plus the shared fx32 table
+  (`const UnkStruct_ov116_02124EA0 ovNNN_xxx = ...(0x840800, ...)`, whose ctor becomes the
+  `.init` function and `.ctor` entry; mwld places it like the asm `.sinit`), and the vtable
+  stays in `asm/ovNNN_data.s` listed after the cpp object in the lsf Overlay block. Its
+  entries point at unnamed ov1 methods, so emitting it from C++ would need many renames.
+- Member functions whose asm callers still use the unmangled `FUN_xxx` name can be declared
+  as extern "C" free functions taking the object pointer first: codegen is identical and
+  no asm renames are needed.
+- objcmp's `bl` words differ in the addend (`feffffeb` asm vs `000000eb` C); with the same
+  reloc target that is fine. The first argument is the single new object and the rest are
+  originals, so when part of a TU moves to a new `*_data.s`, objcmp shows the data as
+  mismatched; check `.text` with objcmp and let `make` verify the data.
+- The tree is shared with other sessions: don't `git rm` (it stages into the shared index,
+  and another session's commit can pick it up). Use plain `rm` and stage by name at commit.
 
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small

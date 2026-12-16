@@ -1,14 +1,6 @@
-.public MI_CpuFill8
-.public FUN_ov126_0213777c
-.public FUN_ov126_021377f8
-.public FUN_ov16_020f07f4
-.public FUN_ov16_020efa80
-.public FUN_0204f02c
-.public FUN_ov132_02141568
-.public gUtilGame
-.public gLogicThink
-.public _ZdlPv
-.public FX_Sqrt
+.public FUN_ov117_02124d00
+.public FUN_ov117_02124e88
+.public FUN_ov117_02124e9c
 .public _ZN15CommonSubScreen10updateKeysEtt
 .public _ZN15CommonSubScreen8updateTPEP6TPData
 .public FUN_ov1_020db194
