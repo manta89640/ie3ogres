@@ -1,41 +1,55 @@
 diff --git a/include/CLogicThink.hpp b/include/CLogicThink.hpp
-index 1b3b3185..255ac666 100644
+index 1b3b3185..f3f5a36a 100644
 --- a/include/CLogicThink.hpp
 +++ b/include/CLogicThink.hpp
-@@ -49,6 +49,7 @@ public:
-     int getMatchType(void);
+@@ -50,6 +50,7 @@ public:
      u16 getMatchFieldId(void);
      STacticsCmdInfo *getTacticsCmdInfo(u16 tacticsId);
-+    void registerJoinUnit(int arg1, u16 unitNo, int arg3, int arg4, u32 level, int arg6);
      int getUnitParam(Unit *unit, int param, int reserved);
++    BOOL recruitUnit(int teamIdx, u16 unitNo, int positionIdx, u8 joinFlags, int level, bool silent);
      void FUN_0204eba0(void);
      void FUN_0206f1e0(void);
+     void FUN_0206f244(void);
+diff --git a/include/CMainMenuScreenEnterName.hpp b/include/CMainMenuScreenEnterName.hpp
+index 4f708db6..50e353f8 100644
+--- a/include/CMainMenuScreenEnterName.hpp
++++ b/include/CMainMenuScreenEnterName.hpp
+@@ -17,7 +17,7 @@
+ #include "CRecordManager.hpp"
+ #include "SceneParams.hpp"
+ #include "GameData.hpp"
+-#include "unk_020A9C40.hpp"
++#include "CRpgWorld.hpp"
+ #include "Canvas.hpp"
+ #include "gamemain.hpp"
+ 
 diff --git a/include/CSprButtonCtrl.hpp b/include/CSprButtonCtrl.hpp
-index 7a589d68..29d9a69e 100644
+index 7a589d68..f1c715a1 100644
 --- a/include/CSprButtonCtrl.hpp
 +++ b/include/CSprButtonCtrl.hpp
-@@ -71,6 +71,8 @@ public:
-     SButton *FUN_ov16_0210e7d0(u16 param1);
+@@ -72,6 +72,9 @@ public:
      SButton *FUN_ov16_0210fba4(u16 param1, u16 param2, int x, int y, s16 width, s16 height, u16 priority);
      SButton *FUN_ov16_0210fbe8(u16 param1, u16 param2, pskey_t set, int priority);
-+    void handleKeys(u16 pressed);
-+    BOOL isBusy(void);
  
++    u16 handleKeys(u16 pressed);
++    BOOL isBusy(void);
++
      SButton buttons[50];
      CSprButtonCtrl_E14 unkE14[34];
+     s32 unkF24;
 diff --git a/include/CUnitMan.hpp b/include/CUnitMan.hpp
-index ca613893..869cdafa 100644
+index ca613893..50fc8a5b 100644
 --- a/include/CUnitMan.hpp
 +++ b/include/CUnitMan.hpp
 @@ -117,6 +117,11 @@ typedef struct Unit {
  
      BOOL isActive(void);
      BOOL isOnField(void);
-+    u32 getUnitId(void);
-+    int getRecruitLevel(void);
-+    void setRecruitLevel(int level);
-+    void setStatusFlag(u32 flag);
-+    BOOL hasSpecialFlag(void);
++    u16 getUnitId(void);
++    int getTeamIdx(void);
++    void setTeamIdx(int teamIdx);
++    BOOL isGoalkeeper(void);
++    void addStatusFlags(u16 flags);
  } Unit;
  
  class CUnitMan
@@ -53,28 +67,28 @@ index ca613893..869cdafa 100644
  
  BOOL IsLocalLinkMatch(void);
  BOOL IsWirelessBattle(void);
-+extern CUnitMan *gUnitMan;
++extern CUnitMan *gActiveUnitMan;
  SUniformInfo *GetUniformInfo(u16 wearNo);
  BOOL IsUserTeam(int teamIdx);
  BOOL IsSameTeam(int unitIdxA, int unitIdxB);
 diff --git a/include/CUtilGame.hpp b/include/CUtilGame.hpp
-index 22d42dc8..9ae6cf4c 100644
+index 22d42dc8..30283e7e 100644
 --- a/include/CUtilGame.hpp
 +++ b/include/CUtilGame.hpp
 @@ -73,6 +73,11 @@ public:
      void setMatchHudActive(BOOL active);
      void startMatchClock(void);
      void resetMatchEvents(void);
-+    void resetJoinField(void);
-+    void updateFieldState(int arg1, int arg2);
-+    void clearFieldState(void);
-+    void setCameraCenter(int x, int y);
-+    struct Unit *getTeamUnit(int teamIdx, int slot);
++    void recordUserAppearances(void);
++    void updateFieldUnits(BOOL force, BOOL paused);
++    void cleanupMatch(void);
++    void setFieldScroll(int x, int y);
++    struct Unit *getTeamUnit(int teamIdx, int memberIdx);
  
  private:
      u8 gameData[0x5C4];
 diff --git a/include/SceneParams.hpp b/include/SceneParams.hpp
-index a710983c..0c19ebbd 100644
+index a710983c..0a7fd484 100644
 --- a/include/SceneParams.hpp
 +++ b/include/SceneParams.hpp
 @@ -15,17 +15,17 @@ typedef struct {
@@ -85,24 +99,33 @@ index a710983c..0c19ebbd 100644
 -    u8 unk29;
 -    u8 unk2A;
 -    u8 unk2B;
-+    u8 joinTeamIdx;
-+    u8 joinTeamSlot;
-+    u8 joinParamA;
-+    u8 joinParamB;
++    u8 menuTeamIdx;
++    u8 menuLocked;
++    u8 menuStartPage;
++    u8 menuStartCursor;
      u16 unk2C;
 -    u8 unk2E;
 -    u8 unk2F;
-+    u8 joinFlagA;
-+    u8 joinFlagB;
++    u8 menuAllowEdit;
++    u8 menuAllowSwap;
      u8 mini;
      u8 wireless;
 -    u8 unk32;
 -    u8 unk33;
-+    u8 joinFlagC;
-+    u8 joinFlagD;
++    u8 menuLoadExtras;
++    u8 menuLinkMode;
      u8 unk34;
      u8 unk35;
      u8 unk36;
+diff --git a/include/ScreenProjection.hpp b/include/ScreenProjection.hpp
+index e890627e..24a76154 100644
+--- a/include/ScreenProjection.hpp
++++ b/include/ScreenProjection.hpp
+@@ -6,3 +6,4 @@
+ 
+ void WorldToMatchCamera(s32 worldX, s32 worldY, s32 *matchX, s32 *matchY);
+ s32 DepthFromScreenY(s32 y);
++void ScreenToFieldPos(int screenX, int screenY, fx32 *fieldX, fx32 *fieldY);
 diff --git a/include/audioplayer.hpp b/include/audioplayer.hpp
 index b44c5df7..be95b5bf 100644
 --- a/include/audioplayer.hpp
@@ -116,6 +139,22 @@ index b44c5df7..be95b5bf 100644
      void FUN_0202d578(int param1);
      void playStream(int param1, const char *filename);
      BOOL FUN_0202d5d4(int param1, int param2);
+diff --git a/include/unk_020A9C40.hpp b/include/unk_020A9C40.hpp
+deleted file mode 100644
+index f9070d00..00000000
+--- a/include/unk_020A9C40.hpp
++++ /dev/null
+@@ -1,10 +0,0 @@
+-#include <nitro.h>
+-
+-class UnkClass_020A9C40
+-{
+-public:
+-    void FUN_02045b40(int, int);
+-    void FUN_020460a8(int, int);
+-};
+-
+-extern UnkClass_020A9C40 unk_020A9C40;
 diff --git a/src/audioplayer.cpp b/src/audioplayer.cpp
 index c9b7e8d0..551ff52f 100644
 --- a/src/audioplayer.cpp
@@ -138,6 +177,71 @@ index c9b7e8d0..551ff52f 100644
          this->streamParam[param1].unk24 |= 0x2;
      }
  }
+diff --git a/src/mainmenuscreen/CMainMenuScreenEnterName.cpp b/src/mainmenuscreen/CMainMenuScreenEnterName.cpp
+index 175435e7..90378be6 100644
+--- a/src/mainmenuscreen/CMainMenuScreenEnterName.cpp
++++ b/src/mainmenuscreen/CMainMenuScreenEnterName.cpp
+@@ -161,10 +161,10 @@ void CMainMenuScreenEnterName::confirmEntry(void)
+         unitNo = this->phonePassword.decode(recordHeader.username, gSceneParams.entry);
+         
+         if (CMainMenuScreenEnterName::isPasswordUnit(unitNo)) {
+-            unk_020A9C40.FUN_02045b40(unitNo, 5);
++            gRpgWorld.setPendingJoinUnit(unitNo, 5);
+             this->setFlashButton(1);
+             gAudioPlayer.playEffect(6);
+-            unk_020A9C40.FUN_020460a8(0, 1);
++            gRpgWorld.setScriptResult(0, 1);
+             this->exitScreen(1);
+         } else {
+             this->setFlashButton(1);
+@@ -197,7 +197,7 @@ void CMainMenuScreenEnterName::confirmEntry(void)
+         } else {
+             this->setFlashButton(1);
+             gAudioPlayer.playEffect(6);
+-            unk_020A9C40.FUN_020460a8(0, 1);
++            gRpgWorld.setScriptResult(0, 1);
+             this->exitScreen(1);
+         }
+         break;
+@@ -237,7 +237,7 @@ void CMainMenuScreenEnterName::cancelEntry(void)
+ 
+     this->setFlashButton(2);
+     gAudioPlayer.playEffect(AudioPlayer::SE_DENY);
+-    unk_020A9C40.FUN_020460a8(0, 0);
++    gRpgWorld.setScriptResult(0, 0);
+     this->exitScreen(0);
+ }
+ 
+@@ -538,7 +538,7 @@ void CMainMenuScreenEnterName::updateKeys(u16 pressed, u16 held)
+         }
+     } else if (this->mode == MODE_CORRECT_PASSWORD) {
+         if (pressed & PAD_BUTTON_A) {
+-            unk_020A9C40.FUN_020460a8(0, 1);
++            gRpgWorld.setScriptResult(0, 1);
+             this->exitScreen(1);
+             this->setFlashButton(3);
+             this->keyActive.type = KEY_TYPE_CONFIRM;
+@@ -734,7 +734,7 @@ void CMainMenuScreenEnterName::onTouchRelease(void)
+         gAudioPlayer.playEffect(AudioPlayer::SE_CURSOR);
+     } else if (this->keyStart.type == 11) {
+         if (this->mode == MODE_CORRECT_PASSWORD) {
+-            unk_020A9C40.FUN_020460a8(0, 1);
++            gRpgWorld.setScriptResult(0, 1);
+             this->exitScreen(1);
+             this->setFlashButton(3);
+             this->keyActive.type = KEY_TYPE_CONFIRM;
+diff --git a/src/meson.build b/src/meson.build
+index b35a3cb4..f1d9b08c 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -56,6 +56,7 @@ ie3ogre_cpp += files(
+     'playscreen/CMainPlayScreenInit.cpp',
+     'playscreen/CMainPlayScreenBeginGame.cpp',
+     'playscreen/CMainPlayScreenEvent3D.cpp',
++    'playscreen/CMainPlayScreenJoinField.cpp',
+     'playscreen/CMainPlayScreenWcErr.cpp',
+     'playscreen/CSubPlayScreenShoot.cpp',
+     'playscreen/CSubPlayScreenAntiShoot.cpp',
 diff --git a/src/movieplayer.cpp b/src/movieplayer.cpp
 index e59a99b9..bd14ed02 100644
 --- a/src/movieplayer.cpp

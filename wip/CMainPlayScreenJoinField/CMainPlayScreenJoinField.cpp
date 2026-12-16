@@ -5,11 +5,12 @@
 #include "AudioPlayer.hpp"
 #include "C3DFieldSprite.hpp"
 #include "C3DGameMapObject.hpp"
-#include "CJoinScoutCtrl.hpp"
 #include "CLogicThink.hpp"
+#include "CRpgWorld.hpp"
 #include "CSprButtonCtrl.hpp"
 #include "CUtilGame.hpp"
 #include "SceneParams.hpp"
+#include "ScreenProjection.hpp"
 #include "graphics.hpp"
 // clang-format on
 
@@ -18,9 +19,12 @@ struct SScreenPos {
     int y;
 };
 
-static const SScreenPos sJoinTargetPositions[6] = {
+static const SScreenPos sJoinWalkPositions[2] = {
     { 128, 88 },
     { 128, 0 },
+};
+
+static const SScreenPos sPartyPositions[4] = {
     { 188, 80 },
     { 160, 112 },
     { 96, 112 },
@@ -30,50 +34,48 @@ static const SScreenPos sJoinTargetPositions[6] = {
 void CMainPlayScreenJoinField::init(void)
 {
     this->joinUnitSlot = 0;
-    this->phase = 0;
+    this->phase = PHASE_LOADING;
     this->joinUnitX = 0;
     this->joinUnitY = 0;
 
-    g3DFieldSprite->initField(0x47F, 1);
+    g3DFieldSprite->initField(0x47F, TRUE);
     this->setupCamera();
     this->setupUnits();
-    g3DFieldSprite->setFieldMode(0);
-    g3DFieldSprite->setFieldParam(0x41);
+    g3DFieldSprite->setDisplayFlags(0);
+    g3DFieldSprite->addDisplayFlags(0x41);
 
-    MI_CpuFill8(&this->transferData, 0, sizeof(this->transferData));
-    this->transferData.state = 1;
+    MI_CpuFill8(&this->panelData, 0, sizeof(this->panelData));
+    this->panelData.mode = 1;
 
-    gUtilGame->resetJoinField();
+    gUtilGame->recordUserAppearances();
     gAudioPlayer.openStream(0, "J21.SAD", 0);
     gAudioPlayer.playStream(0, NULL);
 }
 
-void CMainPlayScreenJoinField::update(int param)
+void CMainPlayScreenJoinField::update(BOOL param)
 {
-    (void)param;
-
     switch (this->phase) {
-    case 0:
+    case PHASE_LOADING:
         break;
-    case 1:
-        this->updatePhase1();
+    case PHASE_START:
+        this->stepStart();
         break;
-    case 2:
-        this->updatePhase2();
+    case PHASE_WALK_IN:
+        this->stepWalkIn();
         break;
-    case 3:
-        this->updatePhase3();
+    case PHASE_EXIT:
+        this->stepExit();
         break;
-    case 4:
-        this->updatePhase4();
+    case PHASE_CLOSING:
+        this->stepClosing();
         break;
-    case 5:
-        this->updatePhase5();
+    case PHASE_CLOSED:
+        this->stepClosed();
         break;
     }
 
-    if (this->phase == 0 && g3DFieldSprite->isReady()) {
-        this->phase = 1;
+    if (this->phase == PHASE_LOADING && g3DFieldSprite->isLoaded()) {
+        this->phase = PHASE_START;
     }
 
     if (this->isFading()) {
@@ -81,26 +83,22 @@ void CMainPlayScreenJoinField::update(int param)
     }
 
     gUtilGame->setEventCameraMode(FALSE);
-    g3DFieldSprite->update(1, 0);
+    g3DFieldSprite->update(TRUE, 0);
     g3DGameMapObject->update(gDeltaTime);
-    gUtilGame->updateFieldState(1, 0);
+    gUtilGame->updateFieldUnits(TRUE, FALSE);
 }
 
-void CMainPlayScreenJoinField::updateLate(void)
-{
-}
+void CMainPlayScreenJoinField::updateLate(void) {}
 
 void CMainPlayScreenJoinField::close(void)
 {
-    g3DFieldSprite->finalize(1);
-    gUtilGame->clearFieldState();
+    g3DFieldSprite->finalize(TRUE);
+    gUtilGame->cleanupMatch();
 }
 
 void CMainPlayScreenJoinField::updateKeys(u16 pressed, u16 held)
 {
-    (void)held;
-
-    if (this->phase != 3) {
+    if (this->phase != PHASE_EXIT) {
         return;
     }
 
@@ -111,27 +109,20 @@ void CMainPlayScreenJoinField::updateKeys(u16 pressed, u16 held)
     gSprButtonCtrl->handleKeys(pressed);
 }
 
-void CMainPlayScreenJoinField::updateTP(TPData *tp)
-{
-    (void)tp;
-}
+void CMainPlayScreenJoinField::updateTP(TPData *tp) {}
 
-void CMainPlayScreenJoinField::updatePhase4(void)
-{
-}
+void CMainPlayScreenJoinField::stepClosing(void) {}
 
-void CMainPlayScreenJoinField::updatePhase5(void)
-{
-}
+void CMainPlayScreenJoinField::stepClosed(void) {}
 
-void CMainPlayScreenJoinField::updatePhase1(void)
+void CMainPlayScreenJoinField::stepStart(void)
 {
-    this->sendJoinUnitInfo();
+    this->recruitJoinUnit();
     this->fadeIn();
-    this->phase = 2;
+    this->phase = PHASE_WALK_IN;
 }
 
-void CMainPlayScreenJoinField::updatePhase3(void)
+void CMainPlayScreenJoinField::stepExit(void)
 {
     if (gPlayLoader.isLoading()) {
         return;
@@ -142,20 +133,14 @@ void CMainPlayScreenJoinField::updatePhase3(void)
 
 void CMainPlayScreenJoinField::setupCamera(void)
 {
-    fx32 centerX = FX_Div(gFieldBounds.maxX - gFieldBounds.minX, FX32_CONST(2.0));
-    fx32 centerY = FX_Div(gFieldBounds.maxY - gFieldBounds.minY, FX32_CONST(2.0));
-    gUtilGame->setCameraCenter(centerX / FX32_ONE, centerY / FX32_ONE);
+    fx32 centerX = FX_Div(gFieldBounds.x1 - gFieldBounds.x0, FX32_CONST(2.0));
+    fx32 centerZ = FX_Div(gFieldBounds.z1 - gFieldBounds.z0, FX32_CONST(2.0));
+    gUtilGame->setFieldScroll(centerX / FX32_ONE, centerZ / FX32_ONE);
     gUtilGame->setMatchHudActive(TRUE);
 }
 
 void CMainPlayScreenJoinField::setupUnits(void)
 {
-    static const SScreenPos sPartyPositions[4] = {
-        { 188, 80 },
-        { 160, 112 },
-        { 96, 112 },
-        { 68, 80 },
-    };
     fx32 fieldX;
     fx32 fieldY;
 
@@ -187,15 +172,15 @@ void CMainPlayScreenJoinField::setupUnits(void)
         unit->fieldPresence->state = 0;
         unit->fieldPresence->stateTimer = 0;
         unit->fieldPresence->stateTime = 0;
-        g3DFieldSprite->setUnitAnim(unit, 0, unit->fieldPresence->direction, 0);
+        g3DFieldSprite->setUnitMotion(unit, 0, unit->fieldPresence->direction, false);
     }
 
-    u32 unitNo;
-    u32 level;
-    gScoutJoinCtrl.getPendingJoinUnit(&unitNo, &level);
+    int unitNo;
+    int level;
+    gRpgWorld.getPendingJoinUnit(&unitNo, &level);
 
-    int startX = sJoinTargetPositions[1].x;
-    int startY = sJoinTargetPositions[1].y;
+    int startX = sJoinWalkPositions[1].x;
+    int startY = sJoinWalkPositions[1].y;
 
     for (int i = 0; i < 4; i++) {
         Unit *unit = gUtilGame->getTeamUnit(1, i);
@@ -204,9 +189,9 @@ void CMainPlayScreenJoinField::setupUnits(void)
         }
 
         if (unitNo == unit->getUnitId()) {
-            this->joinUnitSlot = i;
             fieldX = 0;
             fieldY = 0;
+            this->joinUnitSlot = i;
             ScreenToFieldPos(startX, startY, &fieldX, &fieldY);
             this->joinUnitX = startX;
             this->joinUnitY = startY;
@@ -216,9 +201,9 @@ void CMainPlayScreenJoinField::setupUnits(void)
             unit->fieldPresence->state = 0;
             unit->fieldPresence->stateTimer = 0;
             unit->fieldPresence->stateTime = 0;
-            g3DFieldSprite->setUnitAnim(unit, 0, unit->fieldPresence->direction, 0);
+            g3DFieldSprite->setUnitMotion(unit, 0, unit->fieldPresence->direction, false);
         } else {
-            gUnitMan->removeCompanion(unit->companionIdx);
+            gActiveUnitMan->removeCompanion(unit->companionIdx);
         }
     }
 }
@@ -227,52 +212,52 @@ void CMainPlayScreenJoinField::startExitLoad(void)
 {
     int teamIdx = GetUserTeamIdx();
 
-    gSceneParams.joinFlagA = 1;
-    gSceneParams.joinFlagB = 1;
+    gSceneParams.menuAllowEdit = 1;
+    gSceneParams.menuAllowSwap = 1;
     gSceneParams.mini = 0;
     gSceneParams.wireless = 0;
-    gSceneParams.joinFlagC = 0;
-    gSceneParams.joinFlagD = 0;
-    gSceneParams.joinTeamIdx = static_cast<u8>(teamIdx);
-    gSceneParams.joinTeamSlot = 0;
-    gSceneParams.joinParamA = 0;
-    gSceneParams.joinParamB = 0;
+    gSceneParams.menuLoadExtras = 0;
+    gSceneParams.menuLinkMode = 0;
+    gSceneParams.menuTeamIdx = teamIdx;
+    gSceneParams.menuLocked = 0;
+    gSceneParams.menuStartPage = 0;
+    gSceneParams.menuStartCursor = 0;
 
     gPlayLoader.startLoad(0x1000C, 0, 0, this->screenManager);
 }
 
-void CMainPlayScreenJoinField::sendJoinUnitInfo(void)
+void CMainPlayScreenJoinField::recruitJoinUnit(void)
 {
     Unit *unit = gUtilGame->getTeamUnit(1, this->joinUnitSlot);
-    u32 unitNo;
-    u32 level;
+    int unitNo;
+    int level;
 
-    gScoutJoinCtrl.getPendingJoinUnit(&unitNo, &level);
+    gRpgWorld.getPendingJoinUnit(&unitNo, &level);
 
-    this->transferData.state = 2;
-    this->transferData.unitNo = static_cast<u16>(unitNo & 0xFFF);
+    this->panelData.mode = 2;
+    this->panelData.unitNo = unitNo & 0xFFF;
 
-    gLogicThink.registerJoinUnit(0, static_cast<u16>(unitNo & 0xFFF), 0, 0, level, 1);
+    gLogicThink.recruitUnit(0, unitNo & 0xFFF, 0, 0, level, true);
 
-    this->transferData.unit = gUnitMan->findUnitByNo(static_cast<u16>(unitNo & 0xFFF));
-    if (unit->hasSpecialFlag()) {
-        this->transferData.unit->setStatusFlag(0x80);
+    this->panelData.unit = gActiveUnitMan->findUnitByNo(unitNo & 0xFFF);
+    if (unit->isGoalkeeper()) {
+        this->panelData.unit->addStatusFlags(0x80);
     }
-    this->transferData.unit->setRecruitLevel(unit->getRecruitLevel());
+    this->panelData.unit->setTeamIdx(unit->getTeamIdx());
 
-    this->screenManager->transferSub(&this->transferData);
+    this->screenManager->transferSub(&this->panelData);
 }
 
-void CMainPlayScreenJoinField::updatePhase2(void)
+void CMainPlayScreenJoinField::stepWalkIn(void)
 {
     if (this->isFading()) {
         return;
     }
 
-    this->stepJoinUnitWalk();
+    this->walkJoinUnit();
 }
 
-void CMainPlayScreenJoinField::stepJoinUnitWalk(void)
+void CMainPlayScreenJoinField::walkJoinUnit(void)
 {
     Unit *unit = gUtilGame->getTeamUnit(1, this->joinUnitSlot);
     fx32 fieldX = 0;
@@ -282,18 +267,30 @@ void CMainPlayScreenJoinField::stepJoinUnitWalk(void)
     ScreenToFieldPos(128, this->joinUnitY, &fieldX, &fieldY);
     unit->fieldPresence->pos.x = fieldX;
     unit->fieldPresence->pos.y = fieldY;
-    g3DFieldSprite->setUnitAnim(unit, 1, unit->fieldPresence->direction, 0);
+    g3DFieldSprite->setUnitMotion(unit, 1, unit->fieldPresence->direction, false);
 
-    if (this->isAtTargetPos(this->joinUnitX, this->joinUnitY)) {
-        this->phase = 3;
-        g3DFieldSprite->setUnitAnim(unit, 0, unit->fieldPresence->direction, 0);
+    if (!this->hasReachedTarget(this->joinUnitX, this->joinUnitY)) {
+        return;
     }
+
+    this->phase = PHASE_EXIT;
+    g3DFieldSprite->setUnitMotion(unit, 0, unit->fieldPresence->direction, false);
 }
 
-BOOL CMainPlayScreenJoinField::isAtTargetPos(int x, int y)
+BOOL CMainPlayScreenJoinField::hasReachedTarget(int x, int y)
 {
-    if (x == 128 && y == 88) {
-        return TRUE;
-    }
-    return FALSE;
+    return (x == 128 && y == 88) ? TRUE : FALSE;
+}
+
+void CMainPlayScreenJoinField::getPartyPosition(int slot, int *x, int *y)
+{
+    static const SScreenPos sPartySlotPositions[4] = {
+        { 188, 80 },
+        { 160, 112 },
+        { 96, 112 },
+        { 68, 80 },
+    };
+
+    *x = sPartySlotPositions[slot].x;
+    *y = sPartySlotPositions[slot].y;
 }

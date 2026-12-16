@@ -7,43 +7,51 @@
 #include "CUnitMan.hpp"
 // clang-format on
 
-struct SJoinTransferData {
-    int state;
+struct SUnitInfoPanelData {
+    int mode;
     u16 unitNo;
-    u16 pad6;
-    u32 reserved8;
-    u32 reservedC;
+    u8 displayParams[0xA];
     Unit *unit;
-    u8 tail[0x4C];
+    u8 displayData[0x4C];
 };
 
 class CMainPlayScreenJoinField : public CommonMainScreen
 {
 public:
+    enum {
+        PHASE_LOADING = 0,
+        PHASE_START = 1,
+        PHASE_WALK_IN = 2,
+        PHASE_EXIT = 3,
+        PHASE_CLOSING = 4,
+        PHASE_CLOSED = 5,
+    };
+
     virtual ~CMainPlayScreenJoinField() {}
 
     virtual void updateKeys(u16 pressed, u16 held);
     virtual void updateTP(TPData *tp);
     virtual void init(void);
-    virtual void update(int param);
+    virtual void update(BOOL param);
     virtual void updateLate(void);
     virtual void close(void);
 
-    void updatePhase4(void);
-    void updatePhase5(void);
-    void updatePhase1(void);
-    void updatePhase3(void);
+    void stepClosing(void);
+    void stepClosed(void);
+    void stepStart(void);
+    void stepExit(void);
     void setupCamera(void);
     void setupUnits(void);
     void startExitLoad(void);
-    void sendJoinUnitInfo(void);
-    void updatePhase2(void);
-    void stepJoinUnitWalk(void);
-    BOOL isAtTargetPos(int x, int y);
+    void recruitJoinUnit(void);
+    void stepWalkIn(void);
+    void walkJoinUnit(void);
+    void getPartyPosition(int slot, int *x, int *y);
+    BOOL hasReachedTarget(int x, int y);
 
 private:
     CScreenManager *screenManager;
-    SJoinTransferData transferData;
+    SUnitInfoPanelData panelData;
     int phase;
     int joinUnitSlot;
     int joinUnitX;

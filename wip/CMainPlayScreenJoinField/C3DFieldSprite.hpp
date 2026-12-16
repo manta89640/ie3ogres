@@ -3,28 +3,20 @@
 // clang-format off
 #include <nitro.h>
 #include "CUnitMan.hpp"
+#include "cnvdat.h"
 // clang-format on
-
-struct SFieldBounds {
-    fx32 minX;
-    fx32 minY;
-    fx32 maxX;
-    fx32 maxY;
-};
 
 class C3DFieldSprite
 {
 public:
-    void finalize(int mode);
-    void initField(int flags, int mode);
-    void update(int arg1, int arg2);
-    void setUnitAnim(Unit *unit, int anim, u8 dir, int arg4);
-    BOOL isReady(void);
-    void setFieldMode(int mode);
-    void setFieldParam(int param);
+    void initField(int displayFlags, BOOL loadCharacters);
+    void finalize(BOOL releaseCharacters);
+    void update(BOOL animate, int mode);
+    void setUnitMotion(Unit *unit, int motionNo, u8 direction, bool syncAngle);
+    BOOL isLoaded(void);
+    void setDisplayFlags(int flags);
+    void addDisplayFlags(int flags);
 };
 
 extern C3DFieldSprite *g3DFieldSprite;
-extern SFieldBounds gFieldBounds;
-
-void ScreenToFieldPos(int screenX, int screenY, fx32 *outX, fx32 *outY);
+extern stRectFx32 gFieldBounds;
