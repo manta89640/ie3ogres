@@ -1,0 +1,1050 @@
+{
+  "schema": [
+    {
+      "name": "condType",
+      "type": "u8"
+    },
+    {
+      "name": "param1",
+      "type": "u8"
+    },
+    {
+      "name": "param2",
+      "type": "u8"
+    },
+    {
+      "name": "param3",
+      "type": "u8"
+    },
+    {
+      "name": "extra",
+      "type": "u8[8]"
+    }
+  ],
+  "entries": [
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 65,
+      "param2": 0,
+      "param3": 1,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 7,
+      "param1": 33,
+      "param2": 10,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 7,
+      "param1": 33,
+      "param2": 10,
+      "param3": 0,
+      "extra": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 7,
+      "param1": 33,
+      "param2": 10,
+      "param3": 0,
+      "extra": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 6,
+      "param1": 33,
+      "param2": 10,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 6,
+      "param1": 33,
+      "param2": 10,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 6,
+      "param1": 33,
+      "param2": 10,
+      "param3": 0,
+      "extra": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 7,
+      "param1": 65,
+      "param2": 10,
+      "param3": 2,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 7,
+      "param1": 65,
+      "param2": 10,
+      "param3": 2,
+      "extra": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 7,
+      "param1": 65,
+      "param2": 10,
+      "param3": 2,
+      "extra": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 65,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 65,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 65,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 12,
+      "param1": 65,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 1,
+      "param3": 0,
+      "extra": [
+        10,
+        0,
+        13,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 65,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        3,
+        0,
+        22,
+        0,
+        105,
+        0,
+        15,
+        1
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 1,
+      "param3": 0,
+      "extra": [
+        1,
+        0,
+        10,
+        0,
+        73,
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 65,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        1,
+        0,
+        10,
+        0,
+        73,
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 14,
+      "param3": 0,
+      "extra": [
+        162,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 66,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        1,
+        0,
+        10,
+        0,
+        173,
+        8,
+        183,
+        8
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 65,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        41,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 65,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        42,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 66,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        1,
+        0,
+        73,
+        4,
+        68,
+        4,
+        67,
+        9
+      ]
+    },
+    {
+      "condType": 6,
+      "param1": 66,
+      "param2": 10,
+      "param3": 1,
+      "extra": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 66,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        1,
+        0,
+        68,
+        4,
+        162,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 66,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        170,
+        0,
+        171,
+        0,
+        169,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 66,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        1,
+        0,
+        10,
+        0,
+        34,
+        9,
+        103,
+        8
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 66,
+      "param2": 1,
+      "param3": 1,
+      "extra": [
+        3,
+        0,
+        5,
+        0,
+        6,
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 1,
+      "param3": 0,
+      "extra": [
+        77,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 16,
+      "param3": 0,
+      "extra": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 15,
+      "param3": 0,
+      "extra": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 15,
+      "param3": 0,
+      "extra": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 16,
+      "param3": 0,
+      "extra": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 11,
+      "param3": 0,
+      "extra": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 11,
+      "param3": 0,
+      "extra": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 11,
+      "param3": 0,
+      "extra": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 11,
+      "param3": 0,
+      "extra": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 11,
+      "param3": 0,
+      "extra": [
+        2,
+        0,
+        3,
+        0,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 1,
+      "param3": 0,
+      "extra": [
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 33,
+      "param2": 1,
+      "param3": 0,
+      "extra": [
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 0,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 2,
+      "param1": 32,
+      "param2": 30,
+      "param3": 0,
+      "extra": [
+        50,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 4,
+      "param1": 32,
+      "param2": 1,
+      "param3": 0,
+      "extra": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "condType": 0,
+      "param1": 66,
+      "param2": 0,
+      "param3": 0,
+      "extra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

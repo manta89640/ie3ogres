@@ -1,20 +1,37 @@
+logic_json_tables = files(
+    'action.json',
+    'calcbase.json',
+    'cmd_cond.json',
+    'command_price.json',
+    'd_bonus_exp.json',
+    'tacticscmd.json',
+)
+
+foreach json_file : logic_json_tables
+    nitrofs_files += custom_target('logic_' + fs.name(json_file).replace('.json', '.dat'),
+        input: json_file,
+        output: '@BASENAME@.dat',
+        command: [
+            table_py,
+            '-c',
+            '@INPUT@',
+            '@OUTPUT@',
+        ],
+    )
+endforeach
+
 prebuilt_files = [
-    'action.dat',
     'BattleRouteTitle.dat',
     'bgm_collection.bin',
     'BinderData_AREA.dat',
     'BinderData_O.dat',
-    'calcbase.dat',
     'CapsuleComment.dat',
     'CapsulePoint.dat',
     'clbonus.dat',
     'ClearCondition.dat',
     'clubinfo.dat',
-    'cmd_cond.dat',
     'command.dat',
     'command.STR',
-    'command_price.dat',
-    'd_bonus_exp.dat',
     'ed_option_f.dat',
     'fieldinf.dat',
     'fieldsel.dat',
@@ -135,7 +152,6 @@ prebuilt_files = [
     'sp_binder.STR',
     'status_up.dat',
     'SystemMenuOrder.dat',
-    'tacticscmd.dat',
     'tacticscmd.STR',
     'team.pkb',
     'team.pkh',

@@ -1,0 +1,1258 @@
+{
+  "schema": [
+    {
+      "name": "category",
+      "type": "u8"
+    },
+    {
+      "name": "zone",
+      "type": "u8"
+    },
+    {
+      "name": "target",
+      "type": "u8"
+    },
+    {
+      "name": "tpCost",
+      "type": "u8"
+    },
+    {
+      "name": "power",
+      "type": "u8"
+    },
+    {
+      "name": "params",
+      "type": "u8[7]"
+    },
+    {
+      "name": "nameStrIdx",
+      "type": "u16"
+    },
+    {
+      "name": "descStrIdx",
+      "type": "u16"
+    },
+    {
+      "name": "tacticsCode",
+      "type": "u32"
+    }
+  ],
+  "entries": [
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 0,
+      "descStrIdx": 1,
+      "tacticsCode": 0
+    },
+    {
+      "category": 2,
+      "zone": 2,
+      "target": 1,
+      "tpCost": 20,
+      "power": 40,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 2,
+      "descStrIdx": 3,
+      "tacticsCode": 400000
+    },
+    {
+      "category": 3,
+      "zone": 2,
+      "target": 1,
+      "tpCost": 40,
+      "power": 40,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 6,
+      "descStrIdx": 7,
+      "tacticsCode": 400001
+    },
+    {
+      "category": 2,
+      "zone": 2,
+      "target": 1,
+      "tpCost": 28,
+      "power": 45,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 10,
+      "descStrIdx": 11,
+      "tacticsCode": 400002
+    },
+    {
+      "category": 3,
+      "zone": 1,
+      "target": 1,
+      "tpCost": 25,
+      "power": 40,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 14,
+      "descStrIdx": 15,
+      "tacticsCode": 400003
+    },
+    {
+      "category": 3,
+      "zone": 1,
+      "target": 1,
+      "tpCost": 35,
+      "power": 50,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 18,
+      "descStrIdx": 19,
+      "tacticsCode": 400004
+    },
+    {
+      "category": 2,
+      "zone": 2,
+      "target": 1,
+      "tpCost": 40,
+      "power": 50,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 22,
+      "descStrIdx": 23,
+      "tacticsCode": 400005
+    },
+    {
+      "category": 3,
+      "zone": 2,
+      "target": 1,
+      "tpCost": 45,
+      "power": 50,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 27,
+      "descStrIdx": 28,
+      "tacticsCode": 400006
+    },
+    {
+      "category": 1,
+      "zone": 1,
+      "target": 2,
+      "tpCost": 20,
+      "power": 60,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 31,
+      "descStrIdx": 32,
+      "tacticsCode": 400007
+    },
+    {
+      "category": 2,
+      "zone": 2,
+      "target": 1,
+      "tpCost": 35,
+      "power": 50,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 35,
+      "descStrIdx": 36,
+      "tacticsCode": 400008
+    },
+    {
+      "category": 2,
+      "zone": 1,
+      "target": 1,
+      "tpCost": 24,
+      "power": 50,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 40,
+      "descStrIdx": 41,
+      "tacticsCode": 400009
+    },
+    {
+      "category": 2,
+      "zone": 1,
+      "target": 1,
+      "tpCost": 28,
+      "power": 50,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 44,
+      "descStrIdx": 45,
+      "tacticsCode": 400010
+    },
+    {
+      "category": 3,
+      "zone": 2,
+      "target": 1,
+      "tpCost": 36,
+      "power": 55,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 49,
+      "descStrIdx": 50,
+      "tacticsCode": 400011
+    },
+    {
+      "category": 2,
+      "zone": 2,
+      "target": 1,
+      "tpCost": 38,
+      "power": 55,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 53,
+      "descStrIdx": 54,
+      "tacticsCode": 400012
+    },
+    {
+      "category": 3,
+      "zone": 2,
+      "target": 1,
+      "tpCost": 33,
+      "power": 60,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 58,
+      "descStrIdx": 59,
+      "tacticsCode": 400013
+    },
+    {
+      "category": 1,
+      "zone": 1,
+      "target": 1,
+      "tpCost": 18,
+      "power": 60,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 62,
+      "descStrIdx": 63,
+      "tacticsCode": 400014
+    },
+    {
+      "category": 1,
+      "zone": 1,
+      "target": 1,
+      "tpCost": 18,
+      "power": 60,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 67,
+      "descStrIdx": 68,
+      "tacticsCode": 400015
+    },
+    {
+      "category": 1,
+      "zone": 1,
+      "target": 1,
+      "tpCost": 18,
+      "power": 65,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 71,
+      "descStrIdx": 72,
+      "tacticsCode": 400016
+    },
+    {
+      "category": 1,
+      "zone": 1,
+      "target": 1,
+      "tpCost": 18,
+      "power": 65,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 75,
+      "descStrIdx": 76,
+      "tacticsCode": 400017
+    },
+    {
+      "category": 2,
+      "zone": 3,
+      "target": 1,
+      "tpCost": 35,
+      "power": 40,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 79,
+      "descStrIdx": 80,
+      "tacticsCode": 400018
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 50,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 84,
+      "descStrIdx": 85,
+      "tacticsCode": 0
+    },
+    {
+      "category": 4,
+      "zone": 1,
+      "target": 2,
+      "tpCost": 60,
+      "power": 40,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 86,
+      "descStrIdx": 87,
+      "tacticsCode": 400020
+    },
+    {
+      "category": 4,
+      "zone": 1,
+      "target": 2,
+      "tpCost": 67,
+      "power": 40,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 90,
+      "descStrIdx": 91,
+      "tacticsCode": 400021
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 94,
+      "descStrIdx": 95,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 96,
+      "descStrIdx": 97,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 98,
+      "descStrIdx": 99,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 100,
+      "descStrIdx": 101,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 102,
+      "descStrIdx": 103,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 104,
+      "descStrIdx": 105,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 106,
+      "descStrIdx": 107,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 108,
+      "descStrIdx": 109,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 110,
+      "descStrIdx": 111,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 112,
+      "descStrIdx": 113,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 114,
+      "descStrIdx": 115,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 116,
+      "descStrIdx": 117,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 118,
+      "descStrIdx": 119,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 120,
+      "descStrIdx": 121,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 122,
+      "descStrIdx": 123,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 124,
+      "descStrIdx": 125,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 126,
+      "descStrIdx": 127,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 128,
+      "descStrIdx": 129,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 130,
+      "descStrIdx": 131,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 132,
+      "descStrIdx": 133,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 134,
+      "descStrIdx": 135,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 136,
+      "descStrIdx": 137,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 138,
+      "descStrIdx": 139,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 140,
+      "descStrIdx": 141,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 142,
+      "descStrIdx": 143,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 144,
+      "descStrIdx": 145,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 146,
+      "descStrIdx": 147,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 148,
+      "descStrIdx": 149,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 150,
+      "descStrIdx": 151,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 152,
+      "descStrIdx": 153,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 154,
+      "descStrIdx": 155,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 156,
+      "descStrIdx": 157,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 158,
+      "descStrIdx": 159,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 160,
+      "descStrIdx": 161,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 162,
+      "descStrIdx": 163,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 164,
+      "descStrIdx": 165,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 166,
+      "descStrIdx": 167,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 168,
+      "descStrIdx": 169,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 170,
+      "descStrIdx": 171,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 172,
+      "descStrIdx": 173,
+      "tacticsCode": 0
+    },
+    {
+      "category": 0,
+      "zone": 0,
+      "target": 0,
+      "tpCost": 0,
+      "power": 0,
+      "params": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 174,
+      "descStrIdx": 175,
+      "tacticsCode": 0
+    }
+  ]
+}

@@ -27,3 +27,4 @@ image_exe = executable('image',
 archive_py = find_program('archive.py', native: true)
 compression_py = find_program('compression.py', native: true)
 image_py = find_program('image.py', native: true)
+table_py = find_program('table.py', native: true)
