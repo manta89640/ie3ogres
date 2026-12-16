@@ -45,3 +45,4 @@
 | 2026-12-16 | overlay126/overlay126.s (TU 7: Shoot / Anti-Shoot / Shoot Chain) | match: 17/27 shoot & shoot-chain engine functions matched (10 under NONMATCHING) | decompile CUtilGameShoot.cpp |
 | 2026-12-16 | overlay106/overlay106.s (SCENE_ADVENTURE_TUTORIAL) | wip: CSubAdventureScreenTutorial; all but loadSprite green (3 asm fallbacks); loadSprite arg scheduling blocks it, and its literal rules out a fallback | wip/CSubAdventureScreenTutorial/ |
 | 2026-12-16 | overlay103/overlay103.s (SCENE_TITLE_PROFILE_EDIT_SUB) | match: CSubTitleScreenProfileEdit (CommonSubScreen); 18/18 functions + vtable/.data/.rodata/.init matched (canvas check needs a non-const `SCanvas *` inline parameter) | decompile CSubTitleScreenProfileEdit.cpp |
+| 2026-12-16 | overlay111/overlay111.s (SCENE_MENU_WAZA_DEN) | wip: CSubMenuScreenWazaDen; 28/33 C matches + 4 asm fallbacks; blocked on .data order of two 13-byte table literals | wip/CSubMenuScreenWazaDen/ |
