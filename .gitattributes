@@ -19,3 +19,4 @@ Makefile text eol=lf
 *.inc linguist-language=Assembly
 
 files/** -text
+tools/fork/PROGRESS.md merge=union
