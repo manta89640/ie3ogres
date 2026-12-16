@@ -6,6 +6,7 @@ subdir('team')
 subdir('title')
 
 match_spf_names = [
+    'MMSWic',
     'MPSAct',
     'MPSActPk',
     'MPSActSPow',
@@ -19,6 +20,12 @@ match_spf_names = [
     'MPSPrd',
     'MPSWic',
     'MPSWip',
+    'MTSPi',
+    'MTSWfDL',
+    'MTSWic',
+    'MTSWiM',
+    'MTSWip',
+    'MTSWis',
     'SPSAct',
     'SPSActM',
     'SPSClrM',
@@ -28,6 +35,9 @@ match_spf_names = [
     'SPSPk',
     'SPSPrd',
     'SPSPu',
+    'SRSCmd',
+    'SRSSru',
+    'STSWic',
 ]
 
 foreach spf_name : match_spf_names
@@ -35,6 +45,7 @@ foreach spf_name : match_spf_names
 endforeach
 
 match_spf_archives = {
+    'MMSWic': MMSWic_files,
     'MPSAct': MPSAct_files,
     'MPSActPk': MPSActPk_files,
     'MPSActSPow': MPSActSPow_files,
@@ -48,6 +59,12 @@ match_spf_archives = {
     'MPSPrd': MPSPrd_files,
     'MPSWic': MPSWic_files,
     'MPSWip': MPSWip_files,
+    'MTSPi': MTSPi_files,
+    'MTSWfDL': MTSWfDL_files,
+    'MTSWic': MTSWic_files,
+    'MTSWiM': MTSWiM_files,
+    'MTSWip': MTSWip_files,
+    'MTSWis': MTSWis_files,
     'SPSAct': SPSAct_files,
     'SPSActM': SPSActM_files,
     'SPSClrM': SPSClrM_files,
@@ -57,6 +74,9 @@ match_spf_archives = {
     'SPSPk': SPSPk_files,
     'SPSPrd': SPSPrd_files,
     'SPSPu': SPSPu_files,
+    'SRSCmd': SRSCmd_files,
+    'SRSSru': SRSSru_files,
+    'STSWic': STSWic_files,
 }
 
 foreach spf_name, spf_entries : match_spf_archives
@@ -92,44 +112,63 @@ foreach spf_name, spf_entries : match_spf_archives
     nitrofs_files += spf_comp
 endforeach
 
+pic2d_png_files = files(
+    'csup_w00.png',
+    'gmdn_c00.png',
+    'gmdn_c01.png',
+    'gmdn_c02.png',
+    'mbd_bu01.png',
+    'mbd_bu02.png',
+    'mbd_bu03.png',
+    'mbd_bu04.png',
+    'mbd_c04.png',
+    'mbd_c10.png',
+    'mbd_c11.png',
+    'mbd_c19.png',
+    'mbd_c21.png',
+    'mbd_c23.png',
+    'mbd_z01.png',
+    'mbd_z02.png',
+    'mbd_z03.png',
+    'mbd_z04.png',
+    'mbd_z05.png',
+    'mbup_u01.png',
+    'po_w04.png',
+    'sb_g01.png',
+    'sb_g02.png',
+    'sb_n01.png',
+    'wc_level.png',
+)
+
+foreach pic2d_png : pic2d_png_files
+    pac = custom_target('pic2d_' + fs.name(pic2d_png).replace('.png', '.pac'),
+        input: pic2d_png,
+        output: '@BASENAME@.pac',
+        command: [
+            image_exe,
+            '-c',
+            '@INPUT@',
+            '@OUTPUT@',
+            '--type', 'PSC',
+            '--opt', 'true',
+        ],
+    )
+    comp = custom_target('pic2d_' + fs.name(pic2d_png).replace('.png', '.pac_'),
+        input: pac,
+        output: '@PLAINNAME@' + '_',
+        command: [
+            compression_exe,
+            '-c',
+            '@INPUT@',
+            '@OUTPUT@',
+        ],
+    )
+    nitrofs_files += comp
+endforeach
+
 prebuilt_files = [
-    'csup_w00.pac_',
     'debfont8.pac',
-    'gmdn_c00.pac_',
-    'gmdn_c01.pac_',
-    'gmdn_c02.pac_',
-    'mbd_bu01.pac_',
-    'mbd_bu02.pac_',
-    'mbd_bu03.pac_',
-    'mbd_bu04.pac_',
-    'mbd_c04.pac_',
-    'mbd_c10.pac_',
-    'mbd_c11.pac_',
-    'mbd_c19.pac_',
-    'mbd_c21.pac_',
-    'mbd_c23.pac_',
-    'mbd_z01.pac_',
-    'mbd_z02.pac_',
-    'mbd_z03.pac_',
-    'mbd_z04.pac_',
-    'mbd_z05.pac_',
-    'mbup_u01.pac_',
-    'MMSWic.SPF_',
-    'MTSPi.SPF_',
     'MTSSrd.SPF_',
-    'MTSWfDL.SPF_',
-    'MTSWic.SPF_',
-    'MTSWiM.SPF_',
-    'MTSWip.SPF_',
-    'MTSWis.SPF_',
-    'po_w04.pac_',
-    'sb_g01.pac_',
-    'sb_g02.pac_',
-    'sb_n01.pac_',
-    'SRSCmd.SPF_',
-    'SRSSru.SPF_',
-    'STSWic.SPF_',
-    'wc_level.pac_'
 ]
 
 foreach f : prebuilt_files
