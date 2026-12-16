@@ -1,0 +1,55 @@
+name: Build
+
+# Builds the ROM from this repository alone (it needs no base ROM), checks the SHA1 of
+# every module, the ROM and the filesystem, and uploads the progress report that
+# ByteMatch (https://bytematch.dev) reads: an artifact named <version>_report from
+# successful runs on main.  See tools/fork/bytematch_report.py.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build jp
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y bison flex g++ gcc-arm-none-eabi binutils-arm-none-eabi git make \
+            ninja-build pkg-config wget unzip python3 xz-utils nasm libc6:i386
+
+      - name: Cache SDK downloads
+        uses: actions/cache@v6
+        with:
+          path: ~/twl-sdk
+          key: twl-sdk-${{ hashFiles('tools/fork/get_sdk_headers.sh') }}
+
+      - name: Install SDK headers
+        run: tools/fork/get_sdk_headers.sh ~/twl-sdk
+
+      - name: Cache toolchain and subprojects
+        uses: actions/cache@v6
+        with:
+          path: |
+            tools/metroskrew
+            subprojects/meson-*
+            subprojects/packagecache
+          key: tools-${{ runner.os }}-${{ hashFiles('Makefile', 'subprojects/*.wrap') }}
+
+      - name: Build and check
+        run: make -j"$(nproc)"
+
+      - name: Write the progress report
+        run: python3 tools/fork/bytematch_report.py -o build/report.json
+
+      - name: Upload the progress report
+        uses: actions/upload-artifact@v7
+        with:
+          name: jp_report
+          path: build/report.json

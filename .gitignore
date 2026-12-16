@@ -129,3 +129,4 @@ objdiff/**
 # nonmatchings
 *.cxx
 baseline/
+.bytematch-token

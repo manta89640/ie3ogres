@@ -1,7 +1,7 @@
 # ie3ogres fork: decomp workflow
 
 Fork of https://github.com/CacaBueno64/ie3ogres (remote `upstream`), forked at
-upstream `faade08d`. Goal: keep the ROM **bytematching**
+upstream `faade08d`; published as https://github.com/manta89640/ie3ogres (remote `origin`). Goal: keep the ROM **bytematching**
 (`sha1 9380f1d7ee75e7c6ef24f1b76c88ecdc85088957`) while steadily replacing
 `asm/*.s` translation units with matching C++ in `src/`.
 
@@ -9,17 +9,29 @@ upstream `faade08d`. Goal: keep the ROM **bytematching**
 - Never commit a tree where `make` doesn't report `Ok: 3 / Fail: 0` (SBIN, ROM and
   filesystem checksums).
 - One TU (or one tightly coupled group of TUs) per commit. Message: `decompile <Name>.cpp`.
-  Commit locally only. Never push, and never touch `upstream`.
+  Commit and push to `origin` (the fork) are allowed autonomously; never force-push,
+  and never push to or open anything on `upstream`. Subagents commit only; the
+  coordinating session verifies HEAD and pushes.
 - If a TU can't be fully matched, don't commit a non-matching build. Put the attempt in
   `wip/<Name>/` with a `NOTES.md` (what matches, what doesn't, hypotheses), revert the
   tree (`git checkout -- asm ogre.jp src include`, remove new src files) and commit
   only the `wip/` folder plus a progress-log line.
 - Log every attempt in `tools/fork/PROGRESS.md` (date, TU, result, commit or wip path).
 
+## ByteMatch progress
+`tools/fork/bytematch_report.py` writes an objdiff-format `build/report.json` from the
+link map of a matching build. Units compiled from C/C++ count as matched, except `asm`
+fallbacks inside `#ifdef NONMATCHING ... #else`; asm units count as unmatched. CI
+(`.github/workflows/build.yml`) builds without a ROM and uploads the `jp_report`
+artifact that ByteMatch reads. `tools/fork/upload_report.py build/report.json` sends a
+local report instead; it needs a token in `.bytematch-token`. Keep the NONMATCHING
+convention, so the report stays honest.
+
 ## Environment (macOS, already set up)
 - `make` builds `build/ie3ogre.jp.nds` and runs the checksum tests. Incremental build ≈ 50 s.
 - Toolchain: `tools/metroskrew` (mwccarm 4.0-1027 via wine, `-wrap:sdk dsi/1.2p1`).
-- SDK headers are copied into `lib/Twl*/include` (gitignored).
+- SDK headers are copied into `lib/Twl*/include` (gitignored); `tools/fork/get_sdk_headers.sh`
+  reinstalls them.
 - Python helpers need the venv: `.venv/bin/python` (pyelftools + capstone).
 - `baseline/` (gitignored) holds the matching `*.sbin` and `main.nef.xMAP` from a clean
   build: the reference for `romdiff.py`. If it goes missing, rebuild it from a clean,
