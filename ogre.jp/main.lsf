@@ -913,7 +913,8 @@ Overlay overlay106
 Overlay overlay107
 {
 	After overlay57
-	Object main.nef.p/asm_overlay107_overlay107.s.o
+	Object main.nef.p/src_ov107.cpp.o
+	Object main.nef.p/asm_ov107_data.s.o
 }
 Overlay overlay108
 {
