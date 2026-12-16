@@ -1572,12 +1572,12 @@ ov114_021262E4:
 	.word FUN_ov114_02125fb8
 	.word FUN_ov114_0212604c
 	.word FUN_ov114_02126148
-	.word _ZN12CommonScreen7vFUN_24Ev
-	.word _ZN12CommonScreen7vFUN_28Ev
-	.word _ZN12CommonScreen7vFUN_2CEv
-	.word _ZN12CommonScreen7vFUN_30Ev
-	.word _ZN12CommonScreen7vFUN_34Ev
-	.word _ZN12CommonScreen7vFUN_38Ev
+	.word _ZN12CommonScreen17startWirelessSyncEv
+	.word _ZN12CommonScreen15endWirelessSyncEv
+	.word _ZN12CommonScreen20isWirelessSyncActiveEv
+	.word _ZN12CommonScreen19receiveWirelessDataEv
+	.word _ZN12CommonScreen19canSendWirelessDataEv
+	.word _ZN12CommonScreen17writeWirelessDataEv
 	.word _ZN15CommonSubScreen9fadeResetEv
 	.word _ZN15CommonSubScreen10fadeUpdateEv
 	.word _ZN15CommonSubScreen8blackOutEv

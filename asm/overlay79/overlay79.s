@@ -841,12 +841,12 @@ ov79_0211AA48:
 	.word FUN_ov79_0211a630
 	.word FUN_ov79_0211a78c
 	.word FUN_ov79_0211a90c
-	.word _ZN12CommonScreen7vFUN_24Ev
-	.word _ZN12CommonScreen7vFUN_28Ev
-	.word _ZN12CommonScreen7vFUN_2CEv
-	.word _ZN12CommonScreen7vFUN_30Ev
-	.word _ZN12CommonScreen7vFUN_34Ev
-	.word _ZN12CommonScreen7vFUN_38Ev
+	.word _ZN12CommonScreen17startWirelessSyncEv
+	.word _ZN12CommonScreen15endWirelessSyncEv
+	.word _ZN12CommonScreen20isWirelessSyncActiveEv
+	.word _ZN12CommonScreen19receiveWirelessDataEv
+	.word _ZN12CommonScreen19canSendWirelessDataEv
+	.word _ZN12CommonScreen17writeWirelessDataEv
 	.word _ZN16CommonMainScreen9fadeResetEv
 	.word _ZN16CommonMainScreen10fadeUpdateEv
 	.word _ZN16CommonMainScreen8blackOutEv

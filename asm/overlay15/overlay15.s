@@ -5966,12 +5966,12 @@ ov15_020E6698:
 	.word FUN_ov15_020e262c
 	.word FUN_ov15_020e2744
 	.word FUN_ov15_020e2774
-	.word _ZN12CommonScreen7vFUN_24Ev
-	.word _ZN12CommonScreen7vFUN_28Ev
-	.word _ZN12CommonScreen7vFUN_2CEv
-	.word _ZN12CommonScreen7vFUN_30Ev
-	.word _ZN12CommonScreen7vFUN_34Ev
-	.word _ZN12CommonScreen7vFUN_38Ev
+	.word _ZN12CommonScreen17startWirelessSyncEv
+	.word _ZN12CommonScreen15endWirelessSyncEv
+	.word _ZN12CommonScreen20isWirelessSyncActiveEv
+	.word _ZN12CommonScreen19receiveWirelessDataEv
+	.word _ZN12CommonScreen19canSendWirelessDataEv
+	.word _ZN12CommonScreen17writeWirelessDataEv
 	.word _ZN16CommonMainScreen9fadeResetEv
 	.word _ZN16CommonMainScreen10fadeUpdateEv
 	.word _ZN16CommonMainScreen8blackOutEv
@@ -6131,12 +6131,12 @@ ov15_020E6B64:
 	.word FUN_ov15_020e30f4
 	.word FUN_ov15_020e3198
 	.word FUN_ov15_020e31dc
-	.word _ZN12CommonScreen7vFUN_24Ev
-	.word _ZN12CommonScreen7vFUN_28Ev
-	.word _ZN12CommonScreen7vFUN_2CEv
-	.word _ZN12CommonScreen7vFUN_30Ev
-	.word _ZN12CommonScreen7vFUN_34Ev
-	.word _ZN12CommonScreen7vFUN_38Ev
+	.word _ZN12CommonScreen17startWirelessSyncEv
+	.word _ZN12CommonScreen15endWirelessSyncEv
+	.word _ZN12CommonScreen20isWirelessSyncActiveEv
+	.word _ZN12CommonScreen19receiveWirelessDataEv
+	.word _ZN12CommonScreen19canSendWirelessDataEv
+	.word _ZN12CommonScreen17writeWirelessDataEv
 	.word _ZN16CommonMainScreen9fadeResetEv
 	.word _ZN16CommonMainScreen10fadeUpdateEv
 	.word _ZN16CommonMainScreen8blackOutEv
@@ -6206,12 +6206,12 @@ ov15_020E6C98:
 	.word FUN_ov15_020e3a9c
 	.word FUN_ov15_020e3b14
 	.word FUN_ov15_020e3b6c
-	.word _ZN12CommonScreen7vFUN_24Ev
-	.word _ZN12CommonScreen7vFUN_28Ev
-	.word _ZN12CommonScreen7vFUN_2CEv
-	.word _ZN12CommonScreen7vFUN_30Ev
-	.word _ZN12CommonScreen7vFUN_34Ev
-	.word _ZN12CommonScreen7vFUN_38Ev
+	.word _ZN12CommonScreen17startWirelessSyncEv
+	.word _ZN12CommonScreen15endWirelessSyncEv
+	.word _ZN12CommonScreen20isWirelessSyncActiveEv
+	.word _ZN12CommonScreen19receiveWirelessDataEv
+	.word _ZN12CommonScreen19canSendWirelessDataEv
+	.word _ZN12CommonScreen17writeWirelessDataEv
 	.word _ZN15CommonSubScreen9fadeResetEv
 	.word _ZN15CommonSubScreen10fadeUpdateEv
 	.word _ZN15CommonSubScreen8blackOutEv

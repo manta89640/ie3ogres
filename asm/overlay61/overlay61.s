@@ -6186,12 +6186,12 @@ ov61_0211F2D0:
 	.word FUN_ov61_0211d484
 	.word FUN_ov61_0211d4dc
 	.word FUN_ov61_0211d55c
-	.word _ZN12CommonScreen7vFUN_24Ev
-	.word _ZN12CommonScreen7vFUN_28Ev
-	.word _ZN12CommonScreen7vFUN_2CEv
-	.word _ZN12CommonScreen7vFUN_30Ev
-	.word _ZN12CommonScreen7vFUN_34Ev
-	.word _ZN12CommonScreen7vFUN_38Ev
+	.word _ZN12CommonScreen17startWirelessSyncEv
+	.word _ZN12CommonScreen15endWirelessSyncEv
+	.word _ZN12CommonScreen20isWirelessSyncActiveEv
+	.word _ZN12CommonScreen19receiveWirelessDataEv
+	.word _ZN12CommonScreen19canSendWirelessDataEv
+	.word _ZN12CommonScreen17writeWirelessDataEv
 	.word _ZN16CommonMainScreen9fadeResetEv
 	.word _ZN16CommonMainScreen10fadeUpdateEv
 	.word _ZN16CommonMainScreen8blackOutEv
@@ -6247,12 +6247,12 @@ ov61_0211F3D8:
 	.word FUN_ov61_0211e1a0
 	.word FUN_ov61_0211e1b8
 	.word FUN_ov61_0211e1c4
-	.word _ZN12CommonScreen7vFUN_24Ev
-	.word _ZN12CommonScreen7vFUN_28Ev
-	.word _ZN12CommonScreen7vFUN_2CEv
-	.word _ZN12CommonScreen7vFUN_30Ev
-	.word _ZN12CommonScreen7vFUN_34Ev
-	.word _ZN12CommonScreen7vFUN_38Ev
+	.word _ZN12CommonScreen17startWirelessSyncEv
+	.word _ZN12CommonScreen15endWirelessSyncEv
+	.word _ZN12CommonScreen20isWirelessSyncActiveEv
+	.word _ZN12CommonScreen19receiveWirelessDataEv
+	.word _ZN12CommonScreen19canSendWirelessDataEv
+	.word _ZN12CommonScreen17writeWirelessDataEv
 	.word _ZN16CommonMainScreen9fadeResetEv
 	.word _ZN16CommonMainScreen10fadeUpdateEv
 	.word _ZN16CommonMainScreen8blackOutEv
@@ -6293,12 +6293,12 @@ ov61_0211F494:
 	.word FUN_ov61_0211d484
 	.word FUN_ov61_0211d4dc
 	.word FUN_ov61_0211d55c
-	.word _ZN12CommonScreen7vFUN_24Ev
-	.word _ZN12CommonScreen7vFUN_28Ev
-	.word _ZN12CommonScreen7vFUN_2CEv
-	.word _ZN12CommonScreen7vFUN_30Ev
-	.word _ZN12CommonScreen7vFUN_34Ev
-	.word _ZN12CommonScreen7vFUN_38Ev
+	.word _ZN12CommonScreen17startWirelessSyncEv
+	.word _ZN12CommonScreen15endWirelessSyncEv
+	.word _ZN12CommonScreen20isWirelessSyncActiveEv
+	.word _ZN12CommonScreen19receiveWirelessDataEv
+	.word _ZN12CommonScreen19canSendWirelessDataEv
+	.word _ZN12CommonScreen17writeWirelessDataEv
 	.word _ZN16CommonMainScreen9fadeResetEv
 	.word _ZN16CommonMainScreen10fadeUpdateEv
 	.word _ZN16CommonMainScreen8blackOutEv
@@ -6336,12 +6336,12 @@ ov61_0211F544:
 	.word FUN_ov61_0211e9c0
 	.word FUN_ov61_0211e9d8
 	.word FUN_ov61_0211e9e4
-	.word _ZN12CommonScreen7vFUN_24Ev
-	.word _ZN12CommonScreen7vFUN_28Ev
-	.word _ZN12CommonScreen7vFUN_2CEv
-	.word _ZN12CommonScreen7vFUN_30Ev
-	.word _ZN12CommonScreen7vFUN_34Ev
-	.word _ZN12CommonScreen7vFUN_38Ev
+	.word _ZN12CommonScreen17startWirelessSyncEv
+	.word _ZN12CommonScreen15endWirelessSyncEv
+	.word _ZN12CommonScreen20isWirelessSyncActiveEv
+	.word _ZN12CommonScreen19receiveWirelessDataEv
+	.word _ZN12CommonScreen19canSendWirelessDataEv
+	.word _ZN12CommonScreen17writeWirelessDataEv
 	.word _ZN16CommonMainScreen9fadeResetEv
 	.word _ZN16CommonMainScreen10fadeUpdateEv
 	.word _ZN16CommonMainScreen8blackOutEv

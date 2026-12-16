@@ -13,12 +13,12 @@ public:
     virtual void update(BOOL param1);
     virtual void updateLate(void);
     virtual void close(void);
-    /* 0x0202b204 */ virtual void vFUN_24();
-    /* 0x0202b200 */ virtual void vFUN_28();
-    /* 0x0202b1f8 */ virtual void vFUN_2C();
-    /* 0x0202b1f0 */ virtual void vFUN_30();
-    /* 0x0202b1e8 */ virtual void vFUN_34();
-    /* 0x0202b1e0 */ virtual void vFUN_38();
+    /* 0x0202b204 */ virtual void startWirelessSync(void);
+    /* 0x0202b200 */ virtual void endWirelessSync(void);
+    /* 0x0202b1f8 */ virtual BOOL isWirelessSyncActive(void);
+    /* 0x0202b1f0 */ virtual BOOL receiveWirelessData(void);
+    /* 0x0202b1e8 */ virtual BOOL canSendWirelessData(void);
+    /* 0x0202b1e0 */ virtual BOOL writeWirelessData(void);
     virtual void fadeReset(void);
     virtual void fadeUpdate(void);
     virtual void blackOut(void);

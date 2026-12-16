@@ -6991,7 +6991,7 @@ ov82_02120160:
 	.word FUN_ov82_0211f9f0
 	.word FUN_ov82_0211fd90
 	.word FUN_ov82_02119f00
-	.word _ZN12CommonScreen7vFUN_28Ev
+	.word _ZN12CommonScreen15endWirelessSyncEv
 	.word FUN_ov82_0211a870
 	.word FUN_ov82_0211a098
 	.word FUN_ov82_0211a85c

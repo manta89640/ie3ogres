@@ -2396,11 +2396,11 @@ ov33_0211BFC0:
 	.word FUN_ov33_0211b33c
 	.word FUN_ov33_0211b46c
 	.word FUN_ov33_0211b4ac
-	.word _ZN12CommonScreen7vFUN_24Ev
-	.word _ZN12CommonScreen7vFUN_28Ev
-	.word _ZN12CommonScreen7vFUN_2CEv
+	.word _ZN12CommonScreen17startWirelessSyncEv
+	.word _ZN12CommonScreen15endWirelessSyncEv
+	.word _ZN12CommonScreen20isWirelessSyncActiveEv
 	.word FUN_ov33_0211a00c
-	.word _ZN12CommonScreen7vFUN_34Ev
+	.word _ZN12CommonScreen19canSendWirelessDataEv
 	.word FUN_ov33_0211a0a4
 	.word _ZN16CommonMainScreen9fadeResetEv
 	.word _ZN16CommonMainScreen10fadeUpdateEv

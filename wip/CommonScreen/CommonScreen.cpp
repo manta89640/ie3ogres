@@ -19,29 +19,29 @@ int CommonScreen::transfer(void *arg)
     return -1;
 }
 
-BOOL CommonScreen::vFUN_38()
+BOOL CommonScreen::writeWirelessData()
 {
     return FALSE;
 }
 
-BOOL CommonScreen::vFUN_34()
+BOOL CommonScreen::canSendWirelessData()
 {
     return FALSE;
 }
 
-BOOL CommonScreen::vFUN_30()
+BOOL CommonScreen::receiveWirelessData()
 {
     return FALSE;
 }
 
-BOOL CommonScreen::vFUN_2C()
+BOOL CommonScreen::isWirelessSyncActive()
 {
     return TRUE;
 }
 
-void CommonScreen::vFUN_28() {}
+void CommonScreen::endWirelessSync() {}
 
-void CommonScreen::vFUN_24() {}
+void CommonScreen::startWirelessSync() {}
 
 BOOL CommonScreen::vFUN_14()
 {

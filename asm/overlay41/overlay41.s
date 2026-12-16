@@ -9175,7 +9175,7 @@ ov41_02121EB4:
 	.word FUN_ov41_0211bcf0
 	.word FUN_ov41_0211a40c
 	.word FUN_ov41_0211bde8
-	.word _ZN12CommonScreen7vFUN_28Ev
+	.word _ZN12CommonScreen15endWirelessSyncEv
 	.word FUN_ov41_0211c2cc
 	.word FUN_ov41_0211bf60
 	.word FUN_ov41_0211c29c

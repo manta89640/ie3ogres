@@ -12001,7 +12001,7 @@ ov57_021247F8:
 	.word FUN_ov57_021216a8
 	.word FUN_ov57_021216e0
 	.word FUN_ov57_0212195c
-	.word _ZN12CommonScreen7vFUN_28Ev
+	.word _ZN12CommonScreen15endWirelessSyncEv
 	.word FUN_ov57_02121dc4
 	.word FUN_ov57_02121acc
 	.word FUN_ov57_02121d94

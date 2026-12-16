@@ -9448,12 +9448,12 @@ ov67_02122280:
 	.word FUN_ov67_0211da2c
 	.word FUN_ov67_0211dc4c
 	.word FUN_ov67_0211dc50
-	.word _ZN12CommonScreen7vFUN_24Ev
-	.word _ZN12CommonScreen7vFUN_28Ev
-	.word _ZN12CommonScreen7vFUN_2CEv
-	.word _ZN12CommonScreen7vFUN_30Ev
-	.word _ZN12CommonScreen7vFUN_34Ev
-	.word _ZN12CommonScreen7vFUN_38Ev
+	.word _ZN12CommonScreen17startWirelessSyncEv
+	.word _ZN12CommonScreen15endWirelessSyncEv
+	.word _ZN12CommonScreen20isWirelessSyncActiveEv
+	.word _ZN12CommonScreen19receiveWirelessDataEv
+	.word _ZN12CommonScreen19canSendWirelessDataEv
+	.word _ZN12CommonScreen17writeWirelessDataEv
 	.word _ZN16CommonMainScreen9fadeResetEv
 	.word _ZN16CommonMainScreen10fadeUpdateEv
 	.word _ZN16CommonMainScreen8blackOutEv
@@ -9577,7 +9577,7 @@ ov67_02122508:
 	.word FUN_ov67_02121e88
 	.word FUN_ov67_02121ec0
 	.word FUN_ov67_0211ddcc
-	.word _ZN12CommonScreen7vFUN_28Ev
+	.word _ZN12CommonScreen15endWirelessSyncEv
 	.word FUN_ov67_0211e00c
 	.word FUN_ov67_0211de58
 	.word FUN_ov67_0211dff4

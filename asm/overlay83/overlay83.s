@@ -4031,7 +4031,7 @@ ov83_0211D788:
 	.word FUN_ov83_0211d418
 	.word FUN_ov83_0211d488
 	.word FUN_ov83_02119f00
-	.word _ZN12CommonScreen7vFUN_28Ev
+	.word _ZN12CommonScreen15endWirelessSyncEv
 	.word FUN_ov83_0211a14c
 	.word FUN_ov83_0211a01c
 	.word FUN_ov83_0211a138

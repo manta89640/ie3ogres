@@ -3054,7 +3054,7 @@ ov40_0211C948:
 	.word FUN_ov40_0211c510
 	.word FUN_ov40_0211c580
 	.word FUN_ov40_02119f64
-	.word _ZN12CommonScreen7vFUN_28Ev
+	.word _ZN12CommonScreen15endWirelessSyncEv
 	.word FUN_ov40_0211a1a8
 	.word FUN_ov40_0211a044
 	.word FUN_ov40_0211a194

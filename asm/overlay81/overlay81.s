@@ -3677,7 +3677,7 @@ ov81_0211D210:
 	.word FUN_ov81_0211ce58
 	.word FUN_ov81_0211cff0
 	.word FUN_ov81_02119f1c
-	.word _ZN12CommonScreen7vFUN_28Ev
+	.word _ZN12CommonScreen15endWirelessSyncEv
 	.word FUN_ov81_0211a70c
 	.word FUN_ov81_0211a064
 	.word FUN_ov81_0211a6f8

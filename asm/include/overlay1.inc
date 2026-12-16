@@ -9,7 +9,7 @@
 .public _ZN14CScreenManager9stateMainEv
 .public _ZN14CScreenManager8stateSubEv
 .public FUN_0202a270
-.public _ZN12CommonScreen7vFUN_28Ev
+.public _ZN12CommonScreen15endWirelessSyncEv
 .public _ZN16CommonMainScreen9fadeResetEv
 .public _ZN16CommonMainScreen10fadeUpdateEv
 .public _ZN16CommonMainScreen8blackOutEv
@@ -23,11 +23,11 @@
 .public _ZN12CommonScreen6signalEi
 .public FUN_0202a280
 .public _ZN12CommonScreen7vFUN_14Ev
-.public _ZN12CommonScreen7vFUN_24Ev
-.public _ZN12CommonScreen7vFUN_2CEv
-.public _ZN12CommonScreen7vFUN_30Ev
-.public _ZN12CommonScreen7vFUN_34Ev
-.public _ZN12CommonScreen7vFUN_38Ev
+.public _ZN12CommonScreen17startWirelessSyncEv
+.public _ZN12CommonScreen20isWirelessSyncActiveEv
+.public _ZN12CommonScreen19receiveWirelessDataEv
+.public _ZN12CommonScreen19canSendWirelessDataEv
+.public _ZN12CommonScreen17writeWirelessDataEv
 .public _ZN12CommonScreen5stateEv
 .public FUN_0202a278
 .public FUN_0202a27c

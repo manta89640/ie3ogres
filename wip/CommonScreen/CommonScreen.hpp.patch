@@ -4,16 +4,16 @@ index 78746ce9..bd33dc79 100644
 +++ b/include/CommonScreen.hpp
 @@ -15,10 +15,10 @@ public:
      virtual void close(void);
-     /* 0x0202b204 */ virtual void vFUN_24();
-     /* 0x0202b200 */ virtual void vFUN_28();
--    /* 0x0202b1f8 */ virtual void vFUN_2C();
--    /* 0x0202b1f0 */ virtual void vFUN_30();
--    /* 0x0202b1e8 */ virtual void vFUN_34();
--    /* 0x0202b1e0 */ virtual void vFUN_38();
-+    /* 0x0202b1f8 */ virtual BOOL vFUN_2C();
-+    /* 0x0202b1f0 */ virtual BOOL vFUN_30();
-+    /* 0x0202b1e8 */ virtual BOOL vFUN_34();
-+    /* 0x0202b1e0 */ virtual BOOL vFUN_38();
+     /* 0x0202b204 */ virtual void startWirelessSync();
+     /* 0x0202b200 */ virtual void endWirelessSync();
+-    /* 0x0202b1f8 */ virtual void isWirelessSyncActive();
+-    /* 0x0202b1f0 */ virtual void receiveWirelessData();
+-    /* 0x0202b1e8 */ virtual void canSendWirelessData();
+-    /* 0x0202b1e0 */ virtual void writeWirelessData();
++    /* 0x0202b1f8 */ virtual BOOL isWirelessSyncActive();
++    /* 0x0202b1f0 */ virtual BOOL receiveWirelessData();
++    /* 0x0202b1e8 */ virtual BOOL canSendWirelessData();
++    /* 0x0202b1e0 */ virtual BOOL writeWirelessData();
      virtual void fadeReset(void);
      virtual void fadeUpdate(void);
      virtual void blackOut(void);

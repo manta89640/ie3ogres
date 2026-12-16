@@ -472,10 +472,10 @@ order and then D0, D1 weak at the end. Out-of-line destructors at top or bottom 
 
 1. **Every function of the three ranges is in descending vtable-slot order.** The `CommonSubScreen` vtable
    (`asm/gamemodes_0.s`, `unk_0208F904`) is, by slot: 0x00 D1, 0x04 D0, 0x08 `updateKeys`, 0x0C `updateTP`, 0x10
-   pure, 0x14 `vFUN_14`, 0x18-0x20 pure, 0x24..0x38 `vFUN_24`..`vFUN_38`, 0x3C..0x5C `fadeReset` ..
+   pure, 0x14 `vFUN_14`, 0x18-0x20 pure, 0x24..0x38 `startWirelessSync`..`writeWirelessData`, 0x3C..0x5C `fadeReset` ..
    `isBrightAdjusted`, 0x60 `transfer`, 0x64 `signal`, 0x68 `state`. The ROM order is:
-   - CommonScreen: `state` (0x68), `signal` (0x64), `transfer` (0x60), `vFUN_38`, `34`, `30`, `2C`, `28`, `24`,
-     `14`: strictly descending.
+   - CommonScreen: `state` (0x68), `signal` (0x64), `transfer` (0x60), `writeWirelessData` (0x38) .. `startWirelessSync` (0x24),
+     `vFUN_14`: strictly descending.
    - CommonSubScreen: **D0 (0x04)**, `isBrightAdjusted` (0x5C) .. `updateKeys` (0x08) descending, **D1 (0x00)**.
    - CommonMainScreen: `isBrightAdjusted` .. `fadeReset` (0x5C..0x3C) descending, and no destructors at all.
 

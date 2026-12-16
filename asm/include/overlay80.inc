@@ -207,7 +207,7 @@
 .public ov1_020EAA9D
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev
-.public _ZN12CommonScreen7vFUN_28Ev
+.public _ZN12CommonScreen15endWirelessSyncEv
 .public _ZN16CommonMainScreen9fadeResetEv
 .public _ZN16CommonMainScreen10fadeUpdateEv
 .public _ZN16CommonMainScreen8blackOutEv
@@ -222,9 +222,9 @@
 .public FUN_ov1_020be55c
 .public FUN_ov1_020be5bc
 .public FUN_ov1_020be5e0
-.public _ZN12CommonScreen7vFUN_24Ev
-.public _ZN12CommonScreen7vFUN_2CEv
-.public _ZN12CommonScreen7vFUN_30Ev
-.public _ZN12CommonScreen7vFUN_34Ev
-.public _ZN12CommonScreen7vFUN_38Ev
+.public _ZN12CommonScreen17startWirelessSyncEv
+.public _ZN12CommonScreen20isWirelessSyncActiveEv
+.public _ZN12CommonScreen19receiveWirelessDataEv
+.public _ZN12CommonScreen19canSendWirelessDataEv
+.public _ZN12CommonScreen17writeWirelessDataEv
 .public _ZN12CommonScreen6signalEi

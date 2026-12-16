@@ -478,7 +478,7 @@ ov77_0211A540:
 	.word FUN_ov77_0211a4a0
 	.word FUN_ov77_0211a3e0
 	.word FUN_ov77_02119f00
-	.word _ZN12CommonScreen7vFUN_28Ev
+	.word _ZN12CommonScreen15endWirelessSyncEv
 	.word FUN_ov77_0211a0e8
 	.word FUN_ov77_02119fec
 	.word FUN_ov77_0211a0e0

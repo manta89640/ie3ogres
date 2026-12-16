@@ -2,7 +2,7 @@
 
 Status: all non-dtor functions match byte-for-byte when split into three TUs
 (CommonScreen.cpp, CommonSubScreen.cpp, CommonMainScreen.cpp).  Header patch makes
-vFUN_2C/30/34/38 and isBrightAdjusted return BOOL.
+isWirelessSyncActive, receiveWirelessData, canSendWirelessData, writeWirelessData and isBrightAdjusted return BOOL.
 
 Remaining problem: the CommonSubScreen destructors.
   orig: 0x0202B210 D0 (deleting, 0x14)  | Sub methods 0x224..0x2a8 | 0x0202B2AC D1 (bx lr)

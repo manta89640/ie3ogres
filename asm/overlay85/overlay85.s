@@ -3461,7 +3461,7 @@ ov85_0211CF74:
 	.word FUN_ov85_0211cc50
 	.word FUN_ov85_0211cca8
 	.word FUN_ov85_02119f00
-	.word _ZN12CommonScreen7vFUN_28Ev
+	.word _ZN12CommonScreen15endWirelessSyncEv
 	.word FUN_ov85_0211a12c
 	.word FUN_ov85_0211a010
 	.word FUN_ov85_0211a118
