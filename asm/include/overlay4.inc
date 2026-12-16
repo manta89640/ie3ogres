@@ -78,7 +78,7 @@
 .public ov31_0211BEE0
 .public ov113_02126D30
 .public ov109_0212A6B8
-.public ov103_021256D4
+.public _ZTV26CSubTitleScreenProfileEdit
 .public _ZTV20CSubTitleScreenPhone
 .public _ZTV28CSubTitleScreenPasswordIssue
 .public ov100_02125680

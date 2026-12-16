@@ -425,7 +425,7 @@
 .public G2S_GetBG0CharPtr
 .public _ZN8Graphics18SetBGPaletteDirectE12EngineSelectiit
 .public FUN_020539e4
-.public FUN_ov16_020f2118
+.public _ZN8Graphics18ApplyFontBlankCodeEPc
 .public _ZN12CFontManager10setSpacingEii
 .public _ZN12CFontManager12resetSpacingEv
 .public gFont12Manager

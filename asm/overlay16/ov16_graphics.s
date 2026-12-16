@@ -1539,8 +1539,8 @@ _020F2108:
 _020F2114: .word gFullwidthAsciiTable
 	arm_func_end FUN_ov16_020f1f5c
 
-	arm_func_start FUN_ov16_020f2118
-FUN_ov16_020f2118: ; 0x020F2118
+	arm_func_start _ZN8Graphics18ApplyFontBlankCodeEPc
+_ZN8Graphics18ApplyFontBlankCodeEPc: ; 0x020F2118
 	ldrsb r2, [r0]
 	cmp r2, #0
 	bxeq lr
@@ -1572,7 +1572,7 @@ _020F2170:
 	bne _020F2128
 	bx lr
 _020F2180: .word gFontBlankCode
-	arm_func_end FUN_ov16_020f2118
+	arm_func_end _ZN8Graphics18ApplyFontBlankCodeEPc
 
 	arm_func_start _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE: ; 0x020F2184

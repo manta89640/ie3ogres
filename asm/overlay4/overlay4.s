@@ -2693,7 +2693,7 @@ _020BEF28:
 _020BEF44: .word ov109_0212A6B8
 _020BEF48: .word 0x000004D8
 _020BEF4C: .word ov113_02126D30
-_020BEF50: .word ov103_021256D4
+_020BEF50: .word _ZTV26CSubTitleScreenProfileEdit+8
 _020BEF54: .word _ZTV20CSubTitleScreenPhone+8
 _020BEF58: .word _ZTV28CSubTitleScreenPasswordIssue+8
 _020BEF5C: .word ov99_021256DC

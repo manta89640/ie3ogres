@@ -44,3 +44,4 @@
 | 2026-12-16 | overlay126/overlay126.s (TU 8: CUtilGame match utils) | match: 47/59 core football match engine functions matched (12 under NONMATCHING) | decompile CUtilGameMatchUtil.cpp |
 | 2026-12-16 | overlay126/overlay126.s (TU 7: Shoot / Anti-Shoot / Shoot Chain) | match: 17/27 shoot & shoot-chain engine functions matched (10 under NONMATCHING) | decompile CUtilGameShoot.cpp |
 | 2026-12-16 | overlay106/overlay106.s (SCENE_ADVENTURE_TUTORIAL) | wip: CSubAdventureScreenTutorial; all but loadSprite green (3 asm fallbacks); loadSprite arg scheduling blocks it, and its literal rules out a fallback | wip/CSubAdventureScreenTutorial/ |
+| 2026-12-16 | overlay103/overlay103.s (SCENE_TITLE_PROFILE_EDIT_SUB) | match: CSubTitleScreenProfileEdit (CommonSubScreen); 18/18 functions + vtable/.data/.rodata/.init matched (canvas check needs a non-const `SCanvas *` inline parameter) | decompile CSubTitleScreenProfileEdit.cpp |

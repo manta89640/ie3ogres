@@ -12079,7 +12079,7 @@ FUN_ov0_020c72d4: ; 0x020C72D4
 	add r0, r6, #0xea
 	add r0, r0, #0x100
 	strb r4, [r6, #0x212]
-	bl FUN_ov16_020f2118
+	bl _ZN8Graphics18ApplyFontBlankCodeEPc
 	ldr r7, _020C73B8 ; =gFont12Manager
 	mov r1, #1
 	ldr r0, [r7]

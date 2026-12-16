@@ -892,7 +892,7 @@ Overlay overlay102
 Overlay overlay103
 {
 	After overlay57
-	Object main.nef.p/asm_overlay103_overlay103.s.o
+	Object main.nef.p/src_titlescreen_CSubTitleScreenProfileEdit.cpp.o
 }
 Overlay overlay104
 {
