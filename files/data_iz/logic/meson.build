@@ -25,6 +25,29 @@ foreach json_file : logic_json_tables
     )
 endforeach
 
+logic_str_tables = files(
+    'command.str.json',
+    'games.str.json',
+    'item.str.json',
+    'rpgtitle.str.json',
+    'tacticscmd.str.json',
+    'unitbase.str.json',
+)
+
+foreach str_json : logic_str_tables
+    str_out = fs.name(str_json).replace('.str.json', '.STR')
+    nitrofs_files += custom_target('logic_' + str_out,
+        input: str_json,
+        output: str_out,
+        command: [
+            strtable_py,
+            '-c',
+            '@INPUT@',
+            '@OUTPUT@',
+        ],
+    )
+endforeach
+
 prebuilt_files = [
     'BattleRouteTitle.dat',
     'bgm_collection.bin',
@@ -34,14 +57,12 @@ prebuilt_files = [
     'CapsulePoint.dat',
     'ClearCondition.dat',
     'clubinfo.dat',
-    'command.STR',
     'ed_option_f.dat',
     'fieldinf.dat',
     'fieldsel.dat',
     'fmt.pkb',
     'fmt.pkh',
     'games.dat',
-    'games.STR',
     'gloveinfo.dat',
     'gmap01_SPD.dat',
     'gmap02_SPD.dat',
@@ -97,7 +118,6 @@ prebuilt_files = [
     'HeadhuntData.dat',
     'HeadhuntList.dat',
     'item.dat',
-    'item.STR',
     'itemsortlist.dat',
     'item_md.dat',
     'item_pw_adhoc.dat',
@@ -139,7 +159,6 @@ prebuilt_files = [
     'premium_item.dat',
     'premium_item_hurri.dat',
     'rpgtitle.dat',
-    'rpgtitle.STR',
     'schinfo.dat',
     'ScoutData.dat',
     'ScoutSpCode.dat',
@@ -153,7 +172,6 @@ prebuilt_files = [
     'sp_binder.STR',
     'status_up.dat',
     'SystemMenuOrder.dat',
-    'tacticscmd.STR',
     'team.pkb',
     'team.pkh',
     'teamtitle.dat',
@@ -213,7 +231,6 @@ prebuilt_files = [
     'TournamentTeam16.dat',
     'TradeData.dat',
     'unitbase.dat',
-    'unitbase.STR',
     'unitbase_npc.dat',
     'unitchange.dat',
     'unitno.dat',
