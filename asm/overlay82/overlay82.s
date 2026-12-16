@@ -22,7 +22,7 @@ FUN_ov82_02119f00: ; 0x02119F00
 	b _02119F58
 _02119F3C:
 	mov r0, r8
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r5, r0
 	add r0, r6, r5, lsl #2
 	streq r4, [r0, #0x90]
@@ -37,7 +37,7 @@ _02119F58:
 	b _02119F8C
 _02119F70:
 	mov r0, r7
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r8, r0
 	add r0, r6, r8, lsl #2
 	streq r4, [r0, #0xa0]
@@ -138,7 +138,7 @@ FUN_ov82_0211a098: ; 0x0211A098
 	bl FUN_02046744
 	str r0, [sp, #4]
 	mov r0, r8
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r7, r5
 	str r0, [sp]
 	mov r0, r7
@@ -383,7 +383,7 @@ _0211A3C0:
 	bl FUN_ov82_0211bfc0
 	b _0211A568
 _0211A434:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	bl FUN_ov16_020f0920
 	cmp r9, r0
 	bne _0211A480
@@ -410,7 +410,7 @@ _0211A480:
 	ldr r11, _0211A6DC ; 0x02099EF0
 	bne _0211A55C
 	mov r0, r9
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r6, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r6, r0
@@ -494,7 +494,7 @@ _0211A568:
 	str r0, [r4, #0x430]
 	cmp r0, #0
 	bgt _0211A6CC
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r5, r0
 	bl FUN_ov16_020f0a30
 	cmp r0, #0
@@ -2533,7 +2533,7 @@ _0211C270:
 	b _0211C2B4
 _0211C298:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r10, r0
 	add r0, r9, r10, lsl #2
 	streq r7, [r0, #0x90]
@@ -2546,7 +2546,7 @@ _0211C2B4:
 	b _0211C2E0
 _0211C2C4:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r10, r0
 	add r0, r9, r10, lsl #2
 	streq r7, [r0, #0xa0]
@@ -2596,7 +2596,7 @@ _0211C348:
 	b _0211C390
 _0211C374:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r10, r0
 	add r0, r9, r10, lsl #2
 	streq r7, [r0, #0x90]
@@ -2609,7 +2609,7 @@ _0211C390:
 	b _0211C3BC
 _0211C3A0:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r10, r0
 	add r0, r9, r10, lsl #2
 	streq r7, [r0, #0xa0]
@@ -2656,7 +2656,7 @@ _0211C41C:
 	b _0211C464
 _0211C448:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r10, r0
 	add r0, r9, r10, lsl #2
 	streq r7, [r0, #0x90]
@@ -2669,7 +2669,7 @@ _0211C464:
 	b _0211C490
 _0211C474:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r10, r0
 	add r0, r9, r10, lsl #2
 	streq r7, [r0, #0xa0]
@@ -2712,7 +2712,7 @@ _0211C4E4:
 	b _0211C528
 _0211C50C:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r10, r0
 	add r0, r9, r10, lsl #2
 	streq r7, [r0, #0x90]
@@ -2726,7 +2726,7 @@ _0211C528:
 	b _0211C558
 _0211C53C:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r10, r0
 	add r0, r9, r10, lsl #2
 	streq r7, [r0, #0xa0]
@@ -2802,7 +2802,7 @@ _0211C648: .word 0x00000269
 _0211C64C: .word 0x00005A69
 _0211C650: .word ov1_020E9482
 _0211C654: .word gBgMenuManager
-_0211C658: .word ov1_020EAAA8
+_0211C658: .word gPlayCameraMode
 _0211C65C: .word gUtilGame
 _0211C660: .word ov82_0211FE90
 _0211C664: .word ov82_0211FE80
@@ -3001,7 +3001,7 @@ FUN_ov82_0211c864: ; 0x0211C864
 	ldr r0, [r4]
 	bl FUN_01ff9c08
 	ldmfd sp!, {r4, r5, r6, pc}
-_0211C900: .word ov1_020EAA94
+_0211C900: .word gPlayHudVisible
 _0211C904: .word gUtilGame
 _0211C908: .word gLogicThink
 	arm_func_end FUN_ov82_0211c864
@@ -3097,7 +3097,7 @@ FUN_ov82_0211ca1c: ; 0x0211CA1C
 	ldr r7, _0211CAE8 ; =gLogicThink
 	mov r1, r0
 	mov r0, r7
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r1, r0
 	ldr r4, _0211CAEC ; 0x02099EF0
 	mov r6, #0
@@ -3108,7 +3108,7 @@ FUN_ov82_0211ca1c: ; 0x0211CA1C
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r7
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r1, r0
 	ldr r0, [r4]
 	mov r2, r6
@@ -3182,7 +3182,7 @@ FUN_ov82_0211cb5c: ; 0x0211CB5C
 	movne r0, #1
 	moveq r0, #0
 	ldmfd sp!, {r3, pc}
-_0211CB80: .word ov1_020EAA94
+_0211CB80: .word gPlayHudVisible
 	arm_func_end FUN_ov82_0211cb5c
 
 	arm_func_start FUN_ov82_0211cb84
@@ -3292,8 +3292,8 @@ _0211CD00: .word unk_0209A3E0
 _0211CD04: .word gGameData
 _0211CD08: .word gAudioPlayer
 _0211CD0C: .word 0x00000CF3
-_0211CD10: .word unk_0209A12C
-_0211CD14: .word unk_0209A140
+_0211CD10: .word gPlayFrameCount
+_0211CD14: .word gPlayEventCount
 _0211CD18: .word gUtilGame
 	arm_func_end FUN_ov82_0211cb84
 
@@ -3786,7 +3786,7 @@ _0211D378:
 	add sp, sp, #0x2c
 	ldmfd sp!, {r3, r4, pc}
 _0211D400: .word g3DFieldSprite
-_0211D404: .word ov1_020EAAF0
+_0211D404: .word gPlayHudPos0
 _0211D408: .word gBgMenuManager
 	arm_func_end FUN_ov82_0211d348
 
@@ -3848,7 +3848,7 @@ _0211D450:
 	ldmfd sp!, {r3, r4, pc}
 _0211D4DC: .word gUtilGame
 _0211D4E0: .word g3DFieldSprite
-_0211D4E4: .word ov1_020EAAEC
+_0211D4E4: .word gPlayHudPos1
 _0211D4E8: .word gBgMenuManager
 	arm_func_end FUN_ov82_0211d40c
 
@@ -3910,7 +3910,7 @@ _0211D530:
 	ldmfd sp!, {r3, r4, pc}
 _0211D5BC: .word gUtilGame
 _0211D5C0: .word g3DFieldSprite
-_0211D5C4: .word ov1_020EAAE8
+_0211D5C4: .word gPlayHudPos2
 _0211D5C8: .word gBgMenuManager
 	arm_func_end FUN_ov82_0211d4ec
 
@@ -3936,7 +3936,7 @@ FUN_ov82_0211d5cc: ; 0x0211D5CC
 _0211D610:
 	mov r0, #0
 	bx lr
-_0211D618: .word ov1_020EAAF0
+_0211D618: .word gPlayHudPos0
 	arm_func_end FUN_ov82_0211d5cc
 
 	arm_func_start FUN_ov82_0211d61c
@@ -3961,7 +3961,7 @@ FUN_ov82_0211d61c: ; 0x0211D61C
 _0211D660:
 	mov r0, #0
 	bx lr
-_0211D668: .word ov1_020EAAEC
+_0211D668: .word gPlayHudPos1
 	arm_func_end FUN_ov82_0211d61c
 
 	arm_func_start FUN_ov82_0211d66c
@@ -3986,7 +3986,7 @@ FUN_ov82_0211d66c: ; 0x0211D66C
 _0211D6B0:
 	mov r0, #0
 	bx lr
-_0211D6B8: .word ov1_020EAAE8
+_0211D6B8: .word gPlayHudPos2
 	arm_func_end FUN_ov82_0211d66c
 
 	arm_func_start FUN_ov82_0211d6bc
@@ -4076,9 +4076,9 @@ _0211D7B8:
 	bl _ZN14CBgMenuManager9setBoundsE12EngineSelectiiiii
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_0211D80C: .word ov1_020EAAEC
-_0211D810: .word ov1_020EAAE8
-_0211D814: .word ov1_020EAAF0
+_0211D80C: .word gPlayHudPos1
+_0211D810: .word gPlayHudPos2
+_0211D814: .word gPlayHudPos0
 _0211D818: .word gBgMenuManager
 	arm_func_end FUN_ov82_0211d6bc
 
@@ -4170,9 +4170,9 @@ _0211D878:
 	bl _ZN14CBgMenuManager9setBoundsE12EngineSelectiiiii
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_0211D96C: .word ov1_020EAAF0
-_0211D970: .word ov1_020EAAE8
-_0211D974: .word ov1_020EAAEC
+_0211D96C: .word gPlayHudPos0
+_0211D970: .word gPlayHudPos2
+_0211D974: .word gPlayHudPos1
 _0211D978: .word gBgMenuManager
 	arm_func_end FUN_ov82_0211d81c
 
@@ -4264,9 +4264,9 @@ _0211D9D8:
 	bl _ZN14CBgMenuManager9setBoundsE12EngineSelectiiiii
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_0211DACC: .word ov1_020EAAF0
-_0211DAD0: .word ov1_020EAAEC
-_0211DAD4: .word ov1_020EAAE8
+_0211DACC: .word gPlayHudPos0
+_0211DAD0: .word gPlayHudPos1
+_0211DAD4: .word gPlayHudPos2
 _0211DAD8: .word gBgMenuManager
 	arm_func_end FUN_ov82_0211d97c
 
@@ -4665,7 +4665,7 @@ FUN_ov82_0211e090: ; 0x0211E090
 	bl FUN_02046744
 	mov r11, r0
 	mov r0, r5
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r5, [r6, #0x568]
 	mov r7, r0
 	cmp r5, #0
@@ -4845,7 +4845,7 @@ FUN_ov82_0211e338: ; 0x0211E338
 	bl FUN_02046744
 	mov r6, r0
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r8, #0
 	mov r7, r0
 	mov r4, r8
@@ -5265,7 +5265,7 @@ _0211E910:
 	mov r3, r4
 	bl FUN_ov1_020dc088
 	mov r8, r0
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	bl FUN_ov1_020dc150
 	cmp r0, #0
 	bne _0211E990
@@ -5281,7 +5281,7 @@ _0211E990:
 	bl FUN_ov16_020f066c
 	cmp r0, #0
 	bne _0211E9AC
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211E9FC
 _0211E9AC:
@@ -5755,11 +5755,11 @@ _0211F00C:
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
 	bne _0211F044
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211F054
 _0211F044:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	bl FUN_ov1_020dc150
 	cmp r0, #0
 	bne _0211F064
@@ -5896,14 +5896,14 @@ _0211F220:
 	cmp r0, #0
 	beq _0211F2B8
 _0211F240:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	bl FUN_ov1_020dc150
 	cmp r0, #0
 	bne _0211F2B8
 	ldr r4, [r10, #0x61c]
 	cmp r4, #0
 	beq _0211F2B8
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r1, r0
 	ldr r0, _0211F2E4 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -6233,9 +6233,9 @@ _0211F684:
 	bl FUN_0205ef30
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211F6FC: .word g3DFieldSprite
-_0211F700: .word ov1_020EAAF0
-_0211F704: .word ov1_020EAAEC
-_0211F708: .word ov1_020EAAE8
+_0211F700: .word gPlayHudPos0
+_0211F704: .word gPlayHudPos1
+_0211F708: .word gPlayHudPos2
 _0211F70C: .word g3DGameMapObject
 _0211F710: .word gDeltaTime
 	arm_func_end FUN_ov82_0211f654
@@ -6450,7 +6450,7 @@ _0211F9BC:
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211F9E0: .word g3DFieldSprite
 _0211F9E4: .word gUtilGame
-_0211F9E8: .word ov1_020EAAA8
+_0211F9E8: .word gPlayCameraMode
 _0211F9EC: .word gGameData
 	arm_func_end FUN_ov82_0211f764
 
@@ -6609,7 +6609,7 @@ _0211FBFC:
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
 	bne _0211FC20
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211FC34
 _0211FC20:
@@ -6705,7 +6705,7 @@ _0211FD3C:
 	str r7, [r0, #0x1e4]
 	str r11, [r0, #0x208]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211FD74: .word ov1_020EAB04
+_0211FD74: .word gPlayGoalTimers
 _0211FD78: .word gGameData
 _0211FD7C: .word gBgMenuManager
 _0211FD80: .word gUtilGame
@@ -7008,10 +7008,10 @@ ov82_02120160:
 	.word _ZN12CommonScreen8transferEPv
 	.word FUN_ov82_0211a884
 	.word FUN_ov82_0211fe50
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov82_021201DC
 ov82_021201DC:
 	.byte 0x83, 0x74, 0x83, 0x40

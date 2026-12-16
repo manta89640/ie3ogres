@@ -86,7 +86,7 @@
 .public unk_0209A0DC
 .public unk_0208FA10
 .public unk_0209A3E0
-.public unk_020AF81C
+.public gPlayLoader
 .public gAllocator
 .public gLogicThink
 .public unk_020A0B00

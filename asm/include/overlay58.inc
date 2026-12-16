@@ -56,7 +56,7 @@
 .public FUN_02046304
 .public FUN_02044734
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public unk_020AF81C
+.public gPlayLoader
 .public FUN_02045938
 .public FUN_02044658
 .public _ZdlPv

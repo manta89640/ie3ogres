@@ -5,7 +5,7 @@
 .public MI_CpuFill8
 .public FUN_ov1_020dbe00
 .public FUN_ov1_020dbec4
-.public FUN_ov16_020f068c
+.public _Z16IsLocalLinkMatchv
 .public FUN_ov1_020db4f0
 .public FUN_ov132_02143c94
 .public _ZN11CLogicThink11getTeamInfoEi

@@ -1723,14 +1723,14 @@ FUN_0206d554: ; 0x0206D554
 	mov r1, #1
 	tst r5, r1, lsl r6
 	bne _0206D5C8
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r7, r0
 	mov r8, #0
 	mov r4, #1
 	b _0206D5C0
 _0206D59C:
 	mov r0, r8
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r7, r0
 	bne _0206D5BC
 	tst r5, r4, lsl r8

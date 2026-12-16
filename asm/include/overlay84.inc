@@ -1,5 +1,5 @@
 .public FUN_02046744
-.public FUN_02046730
+.public _ZN13CWirelessUtil11getLocalAidEv
 .public FUN_ov16_020f0a30
 .public FUN_ov16_020f0920
 .public FUN_ov16_020f0634
@@ -136,7 +136,7 @@
 .public _ZN12CommonScreen8transferEPv
 .public _ZN12CommonScreen6signalEi
 .public _ZN12CommonScreen5stateEv
-.public FUN_ov1_020be600
-.public FUN_ov1_020be55c
-.public FUN_ov1_020be5bc
-.public FUN_ov1_020be5e0
+.public _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+.public _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+.public _ZN19CMainPlayScreenBase11setPlayBgIdEh
+.public _ZN19CMainPlayScreenBase13setPlayModeIdEh

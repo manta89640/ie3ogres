@@ -1,4 +1,4 @@
-.public FUN_02046730
+.public _ZN13CWirelessUtil11getLocalAidEv
 .public MI_CpuFill8
 .public FUN_02046cb4
 .public gWirelessUtil
@@ -7,7 +7,7 @@
 .public FUN_ov16_020f0634
 .public FUN_02046744
 .public _Z7GetUniti
-.public FUN_ov16_020f085c
+.public _Z19GetTeamByWirelessIdi
 .public _fflt
 .public _fadd
 .public _fsub
@@ -17,7 +17,7 @@
 .public FUN_0206d554
 .public FUN_ov1_020db97c
 .public gBall
-.public ov1_020EAB04
+.public gPlayGoalTimers
 .public FUN_ov1_020e6eac
 .public FUN_ov16_020f02d0
 .public FUN_ov1_020e5328
@@ -47,7 +47,7 @@
 .public gSceneParams
 .public gLogicThink
 .public _ZN11AudioPlayer12FUN_0202c470El
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_ov132_0214609c
 .public FUN_ov132_02146014
 .public gAudioPlayer
@@ -58,8 +58,8 @@
 .public FUN_ov16_020fe47c
 .public FUN_ov132_02148d74
 .public unk_0209A3E0
-.public unk_0209A12C
-.public unk_0209A140
+.public gPlayFrameCount
+.public gPlayEventCount
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public FUN_ov16_020f0944
 .public FUN_ov16_020f0a4c
@@ -72,10 +72,10 @@
 .public FUN_ov1_020e4354
 .public FUN_ov1_020e4328
 .public _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
-.public ov1_020EAAF0
+.public gPlayHudPos0
 .public FUN_ov132_02145ff0
-.public ov1_020EAAEC
-.public ov1_020EAAE8
+.public gPlayHudPos1
+.public gPlayHudPos2
 .public FUN_ov1_020be8c4
 .public _ZN14CBgMenuManager9setBoundsE12EngineSelectiiiii
 .public FUN_ov1_020db3cc
@@ -159,7 +159,7 @@
 .public _ZN16CommonMainScreen16isBrightAdjustedEv
 .public _ZN12CommonScreen8transferEPv
 .public _ZN12CommonScreen6signalEi
-.public FUN_ov1_020be600
-.public FUN_ov1_020be55c
-.public FUN_ov1_020be5bc
-.public FUN_ov1_020be5e0
+.public _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+.public _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+.public _ZN19CMainPlayScreenBase11setPlayBgIdEh
+.public _ZN19CMainPlayScreenBase13setPlayModeIdEh

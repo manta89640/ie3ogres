@@ -49,7 +49,7 @@
 .public FUN_02044658
 .public FUN_0207039c
 .public FUN_0204bd64
-.public unk_020AF81C
+.public gPlayLoader
 .public unk_020A0C64
 .public FUN_0205076c
 .public unk_020A12B4
@@ -104,7 +104,7 @@
 .public gWirelessUtil
 .public unk_0208BFB0
 .public FUN_0207371c
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_02072d28
 .public FUN_02046508
 .public FUN_02046d60

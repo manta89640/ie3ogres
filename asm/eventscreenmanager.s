@@ -368,7 +368,7 @@ _020441A0:
 	beq _020441FC
 	cmp r1, #1
 	bne _020441DC
-	bl FUN_ov16_020f068c
+	bl _Z16IsLocalLinkMatchv
 	cmp r0, #0
 	moveq r0, #0x12
 	movne r0, #0x15
@@ -732,8 +732,8 @@ _020445B8:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_0204457c
 
-	arm_func_start FUN_02044600
-FUN_02044600: ; 0x02044600
+	arm_func_start _ZN11CPlayLoader9isLoadingEv
+_ZN11CPlayLoader9isLoadingEv: ; 0x02044600
 	add r0, r0, #0x6000
 	ldr r1, [r0, #0x210]
 	cmp r1, #0
@@ -742,7 +742,7 @@ FUN_02044600: ; 0x02044600
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_02044600
+	arm_func_end _ZN11CPlayLoader9isLoadingEv
 
 	arm_func_start FUN_02044620
 FUN_02044620: ; 0x02044620
@@ -883,8 +883,8 @@ FUN_02044788: ; 0x02044788
 _02044794: .word _ZN19CSceneScriptManager9resetSoftEv
 	arm_func_end FUN_02044788
 
-	arm_func_start FUN_02044798
-FUN_02044798: ; 0x02044798
+	arm_func_start _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
+_ZN11CPlayLoader9startLoadEiiiP14CScreenManager: ; 0x02044798
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x80
 	mov r4, #0x80
@@ -1301,7 +1301,7 @@ _02044CF0: .word 0x0000101F
 _02044CF4: .word 0x0000102E
 _02044CF8: .word 0x0000102F
 _02044CFC: .word 0x00001002
-	arm_func_end FUN_02044798
+	arm_func_end _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 
 	arm_func_start FUN_02044d00
 FUN_02044d00: ; 0x02044D00

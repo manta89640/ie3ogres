@@ -6004,8 +6004,8 @@ FUN_0204eb2c: ; 0x0204EB2C
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_0204eb2c
 
-	arm_func_start FUN_0204eb4c
-FUN_0204eb4c: ; 0x0204EB4C
+	arm_func_start _ZN11CLogicThink23resetWirelessMatchStateEi
+_ZN11CLogicThink23resetWirelessMatchStateEi: ; 0x0204EB4C
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -6029,7 +6029,7 @@ _0204EB80:
 	mov r2, #1
 	bl FUN_02072560
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_0204eb4c
+	arm_func_end _ZN11CLogicThink23resetWirelessMatchStateEi
 
 	arm_func_start _ZN11CLogicThink12FUN_0204eba0Ev
 _ZN11CLogicThink12FUN_0204eba0Ev: ; 0x0204EBA0

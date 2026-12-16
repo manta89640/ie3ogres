@@ -1283,7 +1283,7 @@ _0211B024:
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211B280 ; =gLogicThink
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r7, r0
 	cmp r7, #0x63
 	movgt r7, #0x63
@@ -4266,7 +4266,7 @@ _0211DB5C: .word unk_020A9C40
 _0211DB60: .word gAudioPlayer
 _0211DB64: .word gUtilLogic
 _0211DB68: .word gLogicThink
-_0211DB6C: .word unk_020AF81C
+_0211DB6C: .word gPlayLoader
 _0211DB70: .word unk_02099EA4
 	arm_func_end FUN_ov50_0211d550
 

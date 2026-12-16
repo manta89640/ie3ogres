@@ -22,7 +22,7 @@ FUN_ov85_02119f00: ; 0x02119F00
 	b _02119F58
 _02119F3C:
 	mov r0, r8
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r5, r0
 	add r0, r6, r5, lsl #2
 	streq r4, [r0, #0x84]
@@ -37,7 +37,7 @@ _02119F58:
 	b _02119F8C
 _02119F70:
 	mov r0, r7
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r8, r0
 	add r0, r6, r8, lsl #2
 	streq r4, [r0, #0x94]
@@ -227,7 +227,7 @@ _0211A1A0:
 	b _0211A1EC
 _0211A1D0:
 	mov r0, r5
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r8, r0
 	add r0, r4, r8, lsl #2
 	streq r6, [r0, #0x84]
@@ -242,7 +242,7 @@ _0211A1EC:
 	b _0211A220
 _0211A204:
 	mov r0, r5
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r8, r0
 	add r0, r4, r8, lsl #2
 	streq r6, [r0, #0x94]
@@ -1350,7 +1350,7 @@ FUN_ov85_0211b0cc: ; 0x0211B0CC
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
 	bne _0211B15C
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211B2D4
 _0211B15C:
@@ -1703,7 +1703,7 @@ _0211B660:
 	mov r11, #0
 	cmp r0, #0
 	bne _0211B688
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211B774
 _0211B688:
@@ -2523,7 +2523,7 @@ _0211C224:
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
 	bne _0211C240
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211C484
 _0211C240:
@@ -2748,7 +2748,7 @@ _0211C578:
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
 	bne _0211C594
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211C694
 _0211C594:
@@ -3011,7 +3011,7 @@ FUN_ov85_0211c8a4: ; 0x0211C8A4
 	ldrb r0, [r1, #0x1a]
 	cmp r0, #0
 	bne _0211C980
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211CA74
 _0211C980:
@@ -3089,7 +3089,7 @@ _0211CA74:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211CA94: .word gBgMenuManager
-_0211CA98: .word ov1_020EAAAC
+_0211CA98: .word gPlayActiveCutinId
 _0211CA9C: .word gGameData
 _0211CAA0: .word gUtilGame
 _0211CAA4: .word gAudioPlayer
@@ -3249,7 +3249,7 @@ _0211CCA4: .word gBgMenuManager
 FUN_ov85_0211cca8: ; 0x0211CCA8
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211CD20
 	ldr r0, _0211CD98 ; =0x04000006
@@ -3317,7 +3317,7 @@ _0211CDA8: .word 0x6C078965
 _0211CDAC: .word 0x5D588B65
 _0211CDB0: .word 0x00269EC3
 _0211CDB4: .word gRNGStateB
-_0211CDB8: .word ov1_020EAAAC
+_0211CDB8: .word gPlayActiveCutinId
 _0211CDBC: .word gBgMenuManager
 _0211CDC0: .word gAllocator
 _0211CDC4: .word 0x04000018
@@ -3478,10 +3478,10 @@ ov85_0211CF74:
 	.word _ZN12CommonScreen8transferEPv
 	.word FUN_ov85_0211a498
 	.word FUN_ov85_0211cddc
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov85_0211CFF0
 ov85_0211CFF0:
 	.byte 0x4A, 0x30, 0x32, 0x2E, 0x53, 0x41, 0x44, 0x00

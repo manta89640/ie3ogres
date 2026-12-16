@@ -18,3 +18,4 @@
 | 2026-12-16 | thinkmanager_mini.s (+ init/arm9_init_02087028.s) | match, first build: CThinkManagerMini subclassing CThinkManager; compiler emits vtable, C1/D1/D0, static fx32 init | decompile CThinkManagerMini.cpp |
 | 2026-12-16 | thinkmanager.s (+ init/arm9_init_0208707c.s) | match (20/21 C++ matched, isThinkDisabled kept under NONMATCHING asm fallback); compiler emits vtable, C1/C2/D0/D1/D2, static fx32 init | decompile CThinkManager.cpp |
 | 2026-12-16 | overlay16/ov16_020f2cf8.s | match: split into original two TUs UtilLoader.cpp (BuildPracticePath, LoadUtilLogic, LoadUtilGame) and Canvas.cpp (7 SCanvas functions + static fx32 init) | decompile UtilLoader.cpp and Canvas.cpp |
+| 2026-12-16 | overlay75/overlay75.s | match: CMainPlayScreenInit subclassing CMainPlayScreenBase (ov1); update(), D0/D1, virtuals, vtable, strings, .init matched (initMatchTeams & init under NONMATCHING) | decompile CMainPlayScreenInit.cpp |

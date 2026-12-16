@@ -9425,7 +9425,7 @@ _02132D68:
 	cmp r0, #0
 	beq _02132DD4
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r10, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r10, r0
@@ -16250,7 +16250,7 @@ _02138C94:
 	bl _Z14GetUserTeamIdxv
 	mov r5, r0
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r5, r0
 	beq _02138CB4
 _02138CAC:

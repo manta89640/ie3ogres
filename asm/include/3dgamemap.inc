@@ -94,7 +94,7 @@
 .public FUN_ov16_020eff18
 .public FUN_ov16_020f0238
 .public _Z14GetUserTeamIdxv
-.public FUN_ov16_020f085c
+.public _Z19GetTeamByWirelessIdi
 .public MTX_RotY43_
 .public MTX_Concat43
 .public gGameData

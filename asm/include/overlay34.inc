@@ -57,7 +57,7 @@
 .public FUN_02044788
 .public gSceneParams
 .public unk_020A9C40
-.public unk_020AF81C
+.public gPlayLoader
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public _ZN14CBgMenuManager4drawE12EngineSelect

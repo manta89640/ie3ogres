@@ -58,7 +58,7 @@
 .public FUN_020560b4
 .public FUN_0205feb8
 .public DC_FlushRange
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_0204c4cc
 .public FUN_0204c420
 .public FUN_ov16_020edf7c
@@ -80,7 +80,7 @@
 .public unk_020A1664
 .public unk_020A17A8
 .public unk_020A9C40
-.public unk_020AF81C
+.public gPlayLoader
 .public gAudioPlayer
 .public gLogicThink
 .public g2DAdventureLogic

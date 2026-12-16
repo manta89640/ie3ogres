@@ -43,7 +43,7 @@
 .public FUN_0204462c
 .public FUN_01ff95b0
 .public FUN_01ff96c0
-.public unk_020AF81C
+.public gPlayLoader
 .public g3DGameMap
 .public gDeltaTime
 .public g3DGameEffect
@@ -68,7 +68,7 @@
 .public _ZN12CommonScreen8transferEPv
 .public _ZN12CommonScreen6signalEi
 .public _ZN12CommonScreen5stateEv
-.public FUN_ov1_020be600
-.public FUN_ov1_020be55c
-.public FUN_ov1_020be5bc
-.public FUN_ov1_020be5e0
+.public _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+.public _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+.public _ZN19CMainPlayScreenBase11setPlayBgIdEh
+.public _ZN19CMainPlayScreenBase13setPlayModeIdEh

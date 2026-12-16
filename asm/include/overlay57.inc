@@ -10,7 +10,7 @@
 .public gSceneParams
 .public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f066c
-.public FUN_ov16_020f068c
+.public _Z16IsLocalLinkMatchv
 .public sprintf
 .public FUN_ov16_020f5450
 .public unk_02099E98
@@ -65,7 +65,7 @@
 .public FUN_ov126_0212ac54
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
-.public FUN_02046730
+.public _ZN13CWirelessUtil11getLocalAidEv
 .public FUN_0206cc00
 .public FUN_0205019c
 .public FUN_0206cbf8
@@ -113,7 +113,7 @@
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public FUN_ov16_0210e674
 .public FUN_02072560
-.public FUN_ov16_020f083c
+.public _Z18GetOpponentTeamIdxv
 .public FUN_020725ac
 .public FUN_020724e8
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
@@ -209,7 +209,7 @@
 .public FUN_020466e4
 .public FUN_02057c2c
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
-.public FUN_ov16_020f09c0
+.public _Z18GetTeamPlayerCounti
 .public FUN_ov1_020db97c
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect

@@ -240,7 +240,7 @@
 .public FUN_02035988
 .public _Z14GetUserTeamIdxv
 .public FUN_ov126_02139800
-.public FUN_ov16_020f085c
+.public _Z19GetTeamByWirelessIdi
 .public unk_0209A760
 .public unk_0209A790
 .public unk_0209A740
@@ -268,14 +268,14 @@
 .public FUN_020443a4
 .public _ZN19CSceneScriptManager17requestUnloadSlotEi
 .public _ZN19CSceneScriptManager11requestLoadEilli
-.public unk_020AF81C
+.public gPlayLoader
 .public FUN_0203247c
 .public FUN_02038d70
 .public FUN_020460c0
 .public _ZN11AudioPlayer10setBgmGainEt
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
-.public FUN_ov16_020f083c
+.public _Z18GetOpponentTeamIdxv
 .public _Z7GetUniti
 .public FUN_0206d5f0
 .public FUN_0206cc00
@@ -311,7 +311,7 @@
 .public FUN_0204ce50
 .public g2DGChar
 .public gUnitMan
-.public FUN_0204eb4c
+.public _ZN11CLogicThink23resetWirelessMatchStateEi
 .public FUN_ov16_020ede60
 .public FUN_ov132_0215a0c4
 .public FUN_0207467c
@@ -408,7 +408,7 @@
 .public FUN_ov131_0213c50c
 .public _ZN11CLogicThink12FUN_0204ec3cEv
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public FX_Sqrt
 .public FUN_ov16_020fe4f0
 .public FUN_ov16_020fe4c8
@@ -11971,7 +11971,7 @@ _02107FC8:
 	bl _Z14GetUserTeamIdxv
 	mov r6, r0
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r6, r0
 	beq _02108060
 	ldr r0, _021081F8 ; =0x0209A720
@@ -12004,7 +12004,7 @@ _02108084:
 	bl _Z14GetUserTeamIdxv
 	mov r6, r0
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r6, r0
 	beq _021080D0
 	ldr r0, _021081F8 ; =0x0209A720
@@ -12907,7 +12907,7 @@ _02108CE8:
 	mov r0, #1
 	add sp, sp, #0x84
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-_02108D00: .word unk_020AF81C
+_02108D00: .word gPlayLoader
 	arm_func_end FUN_ov16_02108c54
 
 	arm_func_start FUN_ov16_02108d04
@@ -13369,7 +13369,7 @@ _02109354:
 	mov r10, r0, asr #0x18
 	b _0210936C
 _02109360:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	b _02109354
 _02109368:
 	sub r10, r3, #2
@@ -13447,7 +13447,7 @@ _02109458:
 	mov r10, r0, asr #0x18
 	b _02109470
 _02109464:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	b _02109458
 _0210946C:
 	sub r10, r2, #2
@@ -13532,7 +13532,7 @@ _02109578:
 	mov r9, r0, asr #0x18
 	b _02109590
 _02109584:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	b _02109578
 _0210958C:
 	sub r9, r7, #1
@@ -14259,7 +14259,7 @@ FUN_ov16_02109f50: ; 0x02109F50
 	ldr r0, _02109FC4 ; =gLogicThink
 	mov r1, r5
 	strb r4, [r7, #0xa]
-	bl FUN_0204eb4c
+	bl _ZN11CLogicThink23resetWirelessMatchStateEi
 	cmp r6, #0
 	strne r4, [r6]
 	mov r0, #1
@@ -15563,7 +15563,7 @@ _0210B19C:
 	bgt _0210B19C
 	b _0210B240
 _0210B1CC:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	ldr r2, _0210B258 ; 0x02099EF0
 	stmia sp, {r4, r6}
 	mov r1, r0
@@ -17432,7 +17432,7 @@ FUN_ov16_0210ca7c: ; 0x0210CA7C
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0210CAF0: .word unk_020AF81C
+_0210CAF0: .word gPlayLoader
 	arm_func_end FUN_ov16_0210ca7c
 
 	arm_func_start FUN_ov16_0210caf4
@@ -17466,7 +17466,7 @@ FUN_ov16_0210caf4: ; 0x0210CAF4
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0210CB68: .word unk_020AF81C
+_0210CB68: .word gPlayLoader
 	arm_func_end FUN_ov16_0210caf4
 
 	arm_func_start FUN_ov16_0210cb6c
@@ -18256,7 +18256,7 @@ _0210D644:
 	mov r9, #0
 	ldr r0, _0210D6C8 ; =gLogicThink
 	mov r1, r9
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r8, r0
 	cmp r10, #0
 	mov r0, #0x32

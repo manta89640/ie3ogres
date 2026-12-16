@@ -75,7 +75,7 @@
 .public ov40_0211C948
 .public ov83_0211D788
 .public ov82_02120160
-.public ov75_0211A440
+.public _ZTV19CMainPlayScreenInit
 .public ov76_0211A540
 .public ov77_0211A540
 .public ov79_0211AA48
@@ -89,7 +89,7 @@
 .public unk_0209A4E0
 .public gWirelessUtil
 .public FUN_02046744
-.public FUN_02046730
+.public _ZN13CWirelessUtil11getLocalAidEv
 .public FUN_ov16_020f0634
 .public FUN_02046950
 .public FUN_020466e4
@@ -104,7 +104,7 @@
 .public unk_0209A108
 .public gFileIO
 .public gGameData
-.public unk_020AF81C
+.public gPlayLoader
 .public gSceneParams
 .public unk_0209A494
 .public unk_0209A4B4
@@ -123,7 +123,7 @@
 .public FUN_02050244
 .public FUN_0206c718
 .public FUN_0206c56c
-.public FUN_ov16_020f068c
+.public _Z16IsLocalLinkMatchv
 .public FUN_0204ba48
 .public FUN_0206d434
 .public FUN_0206d3fc
@@ -240,7 +240,7 @@
 .public FUN_ov132_021492b0
 .public FUN_ov132_021492a4
 .public FUN_ov16_020f0944
-.public FUN_ov16_020f085c
+.public _Z19GetTeamByWirelessIdi
 .public FUN_ov16_020f0a30
 .public FUN_ov132_02159fd8
 .public FUN_ov132_0214314c
@@ -274,12 +274,12 @@
 .public _ZN9CUtilGame21hasActiveShootOrEventEii
 .public _ZN11AudioPlayer12FUN_0202d578Ei
 .public FUN_ov126_02137644
-.public FUN_02044798
+.public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public FUN_ov132_02143c40
 .public FUN_ov126_0212d4b4
 .public _ZN8Graphics25IsAnyScreenBrightAdjustedEv
 .public FUN_ov132_02144eac
-.public FUN_ov16_020f083c
+.public _Z18GetOpponentTeamIdxv
 .public FUN_ov132_02144d30
 .public FUN_ov132_02144f90
 .public FUN_01ff96c0
@@ -303,7 +303,7 @@
 .public FUN_ov132_021435c0
 .public FUN_ov132_02147e24
 .public FUN_0204451c
-.public FUN_02044600
+.public _ZN11CPlayLoader9isLoadingEv
 .public FUN_ov132_02143ce0
 .public FUN_ov126_021378fc
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
@@ -433,8 +433,8 @@
 .public FUN_ov16_020fe47c
 .public FUN_ov132_02148d74
 .public FUN_ov132_02148b24
-.public unk_0209A12C
-.public unk_0209A140
+.public gPlayFrameCount
+.public gPlayEventCount
 .public FUN_ov126_0212d47c
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public FUN_ov132_02159aa4
@@ -539,7 +539,7 @@
 .public gRecordManager
 .public FUN_02063248
 .public FUN_ov16_020eef64
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_0204c4cc
 .public FUN_0204c420
 .public FUN_02072b54
@@ -617,7 +617,7 @@
 .public FUN_ov132_02143c08
 .public FUN_020467c0
 .public FUN_ov126_021391b8
-.public FUN_ov16_020f09c0
+.public _Z18GetTeamPlayerCounti
 .public FUN_ov126_021390d0
 .public FUN_ov16_020f0920
 .public FUN_020467ac

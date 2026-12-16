@@ -29,7 +29,7 @@
 .public FUN_02044658
 .public _ZN10CAllocator10deallocateEPv
 .public gAllocator
-.public unk_020AF81C
+.public gPlayLoader
 .public FUN_ov16_0210e674
 .public FUN_ov16_0210e9d8
 .public _ZdaPv

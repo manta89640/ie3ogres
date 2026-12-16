@@ -30,6 +30,7 @@ class CLogicThink
 {
 public:
     BOOL FUN_0204ec3c(void);
+    void resetWirelessMatchState(int mode);
     int getUnitParam(Unit *unit, int param, int reserved);
     void FUN_0204eba0(void);
     void FUN_0206f1e0(void);
@@ -38,6 +39,8 @@ public:
     /* 0x020715b4 */ void readUnitNo(void);
     /* 0x0207249c */ st_team_info *getTeamInfo(int teamIdx);
     /* 0x020724b8 */ void updateKeys(u16 pressed, u16 held);
+    u32 getWirelessSeed(void);
+    u16 getMatchSeed(void);
     BattleRuleInfo *getCurrentBattleInfo(void);
     BOOL FUN_020731a4(void);
     /* 0x02074854 */ u16 calcCRC16(void *data, u32 size);
@@ -50,6 +53,8 @@ public:
     u8 pad7F0[0x78];
     s16 unk868;
     u16 unk86A;
+    u8 logicState[0x24];
+    u8 cameraViewMode;
 };
 
 extern CLogicThink gLogicThink;

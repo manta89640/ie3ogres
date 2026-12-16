@@ -679,7 +679,7 @@ _01FF8ED8:
 	bl FUN_0206d5f0
 	mov r4, r0
 	mov r0, r7
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	beq _01FF8F0C
 	mov r0, r10
@@ -1226,7 +1226,7 @@ _01FF9690:
 	subgt r0, r0, #1
 	strgt r0, [r5, #0x1e4]
 	ldmfd sp!, {r4, r5, r6, pc}
-_01FF96B0: .word unk_020AF81C
+_01FF96B0: .word gPlayLoader
 _01FF96B4: .word 0x00001019
 _01FF96B8: .word gGameData
 _01FF96BC: .word unk_0209C120
@@ -2540,12 +2540,12 @@ _01FFA880:
 	ldrb r0, [r5, #0x1a]
 	cmp r0, #0
 	beq _01FFA964
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	bl FUN_ov16_020f0a30
 	cmp r0, #0
 	beq _01FFA974
 _01FFA964:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r1, r0
 	mov r0, r4
 	bl FUN_ov132_0215a0f8
@@ -2949,7 +2949,7 @@ _01FFAF28:
 	bl _ZN9CUtilGame21hasActiveShootOrEventEii
 	cmp r0, #0
 	beq _01FFAFA0
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r1, r0
 	ldr r0, _01FFB108 ; =gLogicThink
 	bl FUN_0205107c

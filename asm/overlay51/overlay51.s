@@ -444,7 +444,7 @@ _0211A488:
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211A638 ; =gLogicThink
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r6, r0
 	cmp r6, #0x63
 	movgt r6, #0x63
@@ -641,7 +641,7 @@ _0211A778:
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211AA84 ; =gLogicThink
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r6, r0
 	cmp r6, #0x63
 	movgt r6, #0x63
@@ -924,7 +924,7 @@ _0211ABC0:
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211AECC ; =gLogicThink
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r6, r0
 	cmp r6, #0x63
 	movgt r6, #0x63

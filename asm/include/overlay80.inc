@@ -125,10 +125,10 @@
 .public _ZN10CAllocator10deallocateEPv
 .public _Z12FreeCanvasesP7SCanvasi
 .public FUN_02072020
-.public FUN_ov1_020be6f8
+.public _ZN19CMainPlayScreenBase20resetScoreboardStateEv
 .public FUN_02044644
-.public unk_020AF81C
-.public FUN_020724c8
+.public gPlayLoader
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_0206c7dc
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
@@ -158,7 +158,7 @@
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN14CScreenManager8popSceneE12EngineSelect
-.public FUN_ov16_020f068c
+.public _Z16IsLocalLinkMatchv
 .public unk_02099EA0
 .public FUN_ov16_0210eb3c
 .public gSprButtonCtrl
@@ -218,10 +218,10 @@
 .public _ZN16CommonMainScreen8isFadingEv
 .public _ZN16CommonMainScreen16isBrightAdjustedEv
 .public _ZN12CommonScreen8transferEPv
-.public FUN_ov1_020be600
-.public FUN_ov1_020be55c
-.public FUN_ov1_020be5bc
-.public FUN_ov1_020be5e0
+.public _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+.public _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+.public _ZN19CMainPlayScreenBase11setPlayBgIdEh
+.public _ZN19CMainPlayScreenBase13setPlayModeIdEh
 .public _ZN12CommonScreen17startWirelessSyncEv
 .public _ZN12CommonScreen20isWirelessSyncActiveEv
 .public _ZN12CommonScreen19receiveWirelessDataEv

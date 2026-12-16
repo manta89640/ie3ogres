@@ -26,8 +26,8 @@
 .public _fadd
 .public _fsub
 .public _ffix
-.public unk_0209A12C
-.public unk_0209A140
+.public gPlayFrameCount
+.public gPlayEventCount
 .public FX_Div
 .public _s32_div_f
 .public unk_0208F6F0
@@ -48,7 +48,7 @@
 .public unk_020A0660
 .public unk_020A0672
 .public FUN_0206d554
-.public FUN_02046730
+.public _ZN13CWirelessUtil11getLocalAidEv
 .public unk_020A0670
 .public FUN_02046744
 .public unk_020A06D6

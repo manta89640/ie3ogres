@@ -3,7 +3,7 @@
 .public FUN_02044658
 .public sprintf
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
-.public unk_020AF81C
+.public gPlayLoader
 .public g3DPlaneCtrl
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public _ZN10C3DSprFile7releaseEi

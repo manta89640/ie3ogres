@@ -270,14 +270,14 @@ _02046728: .word unk_020A18A0
 _0204672C: .word FUN_0203E1FC
 	arm_func_end FUN_0204671c
 
-	arm_func_start FUN_02046730
-FUN_02046730: ; 0x02046730
+	arm_func_start _ZN13CWirelessUtil11getLocalAidEv
+_ZN13CWirelessUtil11getLocalAidEv: ; 0x02046730
 	ldr r0, _0204673C ; =0x020A18A0
 	ldr r12, _02046740 ; =FUN_0203E1DC
 	bx r12
 _0204673C: .word unk_020A18A0
 _02046740: .word FUN_0203E1DC
-	arm_func_end FUN_02046730
+	arm_func_end _ZN13CWirelessUtil11getLocalAidEv
 
 	arm_func_start FUN_02046744
 FUN_02046744: ; 0x02046744

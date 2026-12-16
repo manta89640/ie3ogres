@@ -253,9 +253,9 @@
 .public FUN_020465fc
 .public FUN_ov16_020f2604
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
-.public FUN_02046730
+.public _ZN13CWirelessUtil11getLocalAidEv
 .public FUN_ov16_020f03fc
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public unk_020A1540
 .public FUN_02046744
 .public unk_020A0672
@@ -311,7 +311,7 @@
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public _ZN10C3DSprFile7releaseEi
 .public FUN_02044754
-.public unk_020AF81C
+.public gPlayLoader
 .public _ZN8Graphics11SetupScreenEPvii
 .public _ZN8Graphics15LoadBGXCharMainEiPvm
 .public FUN_ov16_020f3f48

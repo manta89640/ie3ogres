@@ -213,7 +213,7 @@ _0211A1D4:
 	bl FUN_0204ce50
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A1FC: .word gUnitMan
-_0211A200: .word unk_020AF81C
+_0211A200: .word gPlayLoader
 _0211A204: .word gSprButtonCtrl
 _0211A208: .word gSprAnimCtrl
 _0211A20C: .word unk_020A9C40
@@ -2943,7 +2943,7 @@ _0211C800: .word gLogicThink
 _0211C804: .word unk_020A9C40
 _0211C808: .word gGameData
 _0211C80C: .word unk_020A1664
-_0211C810: .word unk_020AF81C
+_0211C810: .word gPlayLoader
 _0211C814: .word gUnitMan
 	arm_func_end FUN_ov60_0211c54c
 

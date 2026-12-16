@@ -86,7 +86,7 @@
 .public MI_CpuCopy8
 .public FUN_ov131_021426e8
 .public _ZN14CScreenManager18getLoadedSceneMainEv
-.public unk_020AF81C
+.public gPlayLoader
 .public unk_0209A0FC
 .public unk_0209A104
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
@@ -131,7 +131,7 @@
 .public FUN_0204c50c
 .public strlen
 .public sprintf
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_0207273c
 .public FUN_0207039c
 .public MI_CpuCopy

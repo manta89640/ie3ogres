@@ -59,7 +59,7 @@
 .public _ZN11AudioPlayer12FUN_0202d774Eil
 .public FUN_020443e8
 .public ov1_020E9483
-.public unk_020AF81C
+.public gPlayLoader
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZN18CBgMenuRadioButton8finalizeEv
@@ -84,7 +84,7 @@
 .public _ZN16CommonMainScreen16isBrightAdjustedEv
 .public _ZN12CommonScreen8transferEPv
 .public _ZN12CommonScreen6signalEi
-.public FUN_ov1_020be600
-.public FUN_ov1_020be55c
-.public FUN_ov1_020be5bc
-.public FUN_ov1_020be5e0
+.public _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+.public _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+.public _ZN19CMainPlayScreenBase11setPlayBgIdEh
+.public _ZN19CMainPlayScreenBase13setPlayModeIdEh

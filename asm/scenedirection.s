@@ -1132,7 +1132,7 @@ _02030F40: .word unk_020A9C40
 _02030F44: .word gSceneParams
 _02030F48: .word g2DAdventureLogic
 _02030F4C: .word unk_0208FCF8
-_02030F50: .word unk_020AF81C
+_02030F50: .word gPlayLoader
 	arm_func_end FUN_02030790
 
 	arm_func_start FUN_02030f54
@@ -1174,7 +1174,7 @@ FUN_02030fa0: ; 0x02030FA0
 	str r2, [r3, #0x220]
 	bl FUN_02044e40
 	ldmfd sp!, {r4, pc}
-_02030FD8: .word unk_020AF81C
+_02030FD8: .word gPlayLoader
 _02030FDC: .word unk_020B581C
 	arm_func_end FUN_02030fa0
 
@@ -1208,7 +1208,7 @@ _02031010:
 	ldr r1, [r1, #0x34]
 	blx r1
 	ldmfd sp!, {r4, r5, r6, pc}
-_02031044: .word unk_020AF81C
+_02031044: .word gPlayLoader
 	arm_func_end FUN_02030fe0
 
 	arm_func_start FUN_02031048
@@ -10502,7 +10502,7 @@ FUN_020391a8: ; 0x020391A8
 	ldrb r0, [r1, #0x1a]
 	cmp r0, #0
 	bne _020391E0
-	bl FUN_ov16_020f068c
+	bl _Z16IsLocalLinkMatchv
 	cmp r0, #0
 	beq _02039200
 _020391E0:
@@ -10531,7 +10531,7 @@ _02039214:
 	ldrb r0, [r1, #0x1a]
 	cmp r0, #0
 	bne _02039244
-	bl FUN_ov16_020f068c
+	bl _Z16IsLocalLinkMatchv
 	cmp r0, #0
 	beq _02039264
 _02039244:
@@ -11369,14 +11369,14 @@ _02039E18:
 	sub r0, r4, #3
 	cmp r11, r0
 	bne _02039E48
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	ldr r5, _02039F04 ; =gLogicThink
 	mov r1, r0
 	mov r0, r5
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r4, r0
 	ldrb r6, [r4, #0x43]
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	b _02039DE8
 _02039E48:
 	mov r0, r11
@@ -11567,13 +11567,13 @@ _0203A0C0:
 	sub r1, r6, #2
 	cmp r0, r1
 	bne _0203A0EC
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	ldr r7, _0203A2F8 ; =gLogicThink
 	mov r1, r0
 	mov r0, r7
 	bl _ZN11CLogicThink11getTeamInfoEi
 	ldrb r6, [r0, #0x43]
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	b _0203A0A8
 _0203A0EC:
 	mov r1, r6

@@ -1040,7 +1040,7 @@ _0211ABF0:
 	bl strcpy
 	mov r0, r11
 	mov r1, r8
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r1, r6
 	strb r0, [r4, #0x8d8]
 	ldr r3, [r5, #0x248]
@@ -2251,7 +2251,7 @@ _0211BD20:
 	bl strcpy
 	mov r0, r5
 	mov r1, r6
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r1, r10
 	strb r0, [r4, #0x8d8]
 	ldr r3, [r9, #0x248]

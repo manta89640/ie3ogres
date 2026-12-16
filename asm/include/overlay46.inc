@@ -48,7 +48,7 @@
 .public FUN_02044658
 .public gLogicThink
 .public unk_020A0B00
-.public unk_020AF81C
+.public gPlayLoader
 .public _s32_div_f
 .public abs
 .public _ZN11AudioPlayer10playEffectEi

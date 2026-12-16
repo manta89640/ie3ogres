@@ -2963,7 +2963,7 @@ _0211C7C4: .word gSceneParams
 _0211C7C8: .word unk_020A9C40
 _0211C7CC: .word unk_0209A070
 _0211C7D0: .word gGameData
-_0211C7D4: .word unk_020AF81C
+_0211C7D4: .word gPlayLoader
 	arm_func_end FUN_ov34_0211c4ac
 
 	arm_func_start FUN_ov34_0211c7d8

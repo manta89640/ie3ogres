@@ -149,7 +149,7 @@
 .public FUN_02046cb4
 .public unk_0209A4E0
 .public unk_0209A4E4
-.public FUN_02046730
+.public _ZN13CWirelessUtil11getLocalAidEv
 .public FUN_02046744
 .public FUN_ov16_020f0a30
 .public FUN_ov16_020f0634

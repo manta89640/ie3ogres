@@ -21,7 +21,7 @@
 .public _Z20SetupSubGraphicsModei
 .public FUN_0204d0b4
 .public FUN_0204ce50
-.public unk_020AF81C
+.public gPlayLoader
 .public unk_020A9C40
 .public gLogicThink
 .public FUN_ov16_0210e10c

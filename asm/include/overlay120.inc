@@ -1,6 +1,6 @@
 .public FUN_ov1_020dbe00
 .public FUN_ov1_020dbec4
-.public FUN_ov16_020f068c
+.public _Z16IsLocalLinkMatchv
 .public FUN_ov1_020dc150
 .public FUN_ov1_020db4f0
 .public _ZN11CLogicThink11getTeamInfoEi

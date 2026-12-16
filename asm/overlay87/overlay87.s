@@ -129,7 +129,7 @@ _0211A08C:
 	bl FUN_02046744
 	mov r8, r0
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r10, #0
 	mov r9, r0
 	mov r5, r10
@@ -140,7 +140,7 @@ _0211A0B8:
 	cmpne r9, r10
 	beq _0211A134
 	mov r0, r10
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r6, r0
 	ldr r0, _0211A148 ; =0x020A0670
 	ldrb r0, [r0, r6]
@@ -3635,10 +3635,10 @@ ov87_0211D0A8:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word _ZN12CommonScreen5stateEv
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov87_0211D124
 ov87_0211D124:
 	.byte 0x2F, 0x64, 0x61, 0x74, 0x61, 0x5F, 0x69, 0x7A, 0x2F, 0x70, 0x69, 0x63

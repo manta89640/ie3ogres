@@ -41,7 +41,7 @@
 .public FUN_0205d56c
 .public _ZN11C3DGameBase8openFileEib
 .public unk_0209A3E0
-.public unk_020AF81C
+.public gPlayLoader
 .public g3DGameMapObject
 .public g3DGameMap
 .public gGameData
@@ -144,9 +144,9 @@
 .public OS_Sleep
 .public _ZN11AudioPlayer12FUN_0202b7f0Ev
 .public FUN_020455ac
-.public FUN_02044798
+.public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public unk_020A9C40
-.public FUN_02044600
+.public _ZN11CPlayLoader9isLoadingEv
 .public FUN_0205f1cc
 .public FUN_0205d5e8
 .public FUN_0204c3e0
@@ -484,7 +484,7 @@
 .public FUN_0206cc94
 .public FUN_0204df64
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_0204c420
 .public FUN_0204d7fc
 .public _ZN14CBgMenuManager4initE12EngineSelect

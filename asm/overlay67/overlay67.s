@@ -4574,7 +4574,7 @@ FUN_ov67_0211de58: ; 0x0211DE58
 	mov r10, r0
 	mov r0, r6
 	mov r4, #0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r5, r0
 	mov r0, r6
 	bl FUN_02046744

@@ -25,7 +25,7 @@
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
 .public _ZN12C3DPlaneCtrl6setPosEiss
 .public _Z14GetUserTeamIdxv
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public gLogicThink
 .public G2_GetBG3CharPtr

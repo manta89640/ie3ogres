@@ -3623,7 +3623,7 @@ _0211D128:
 	ldr r1, [r1, #0x6c]
 	blx r1
 	mov r0, r4
-	bl FUN_ov1_020be6f8
+	bl _ZN19CMainPlayScreenBase20resetScoreboardStateEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211D158: .word gAllocator
 _0211D15C: .word gLogicThink
@@ -3667,7 +3667,7 @@ FUN_ov80_0211d160: ; 0x0211D160
 	bl FUN_ov80_0211d434
 	ldmfd sp!, {r4, pc}
 _0211D1EC: .word gLogicThink
-_0211D1F0: .word unk_020AF81C
+_0211D1F0: .word gPlayLoader
 	arm_func_end FUN_ov80_0211d160
 
 	arm_func_start FUN_ov80_0211d1f4
@@ -3677,7 +3677,7 @@ FUN_ov80_0211d1f4: ; 0x0211D1F4
 	mov r4, #0
 	ldr r0, _0211D240 ; =gLogicThink
 	mov r1, r4
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r2, r4
 _0211D210:
 	add r1, r5, r2, lsl #4
@@ -6611,7 +6611,7 @@ _0211FAE0:
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
 	bne _0211FAFC
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211FB2C
 _0211FAFC:
@@ -8078,7 +8078,7 @@ _02120FD0:
 	add r0, r11, r8
 	str r0, [r10, #0x28]
 	ldr r4, _021213D4 ; =gLogicThink
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _02121008
 	mov r0, #0
@@ -8100,7 +8100,7 @@ _02121008:
 	movne r0, r0, lsl #1
 	str r0, [r10, #0x60]
 	ldr r7, [r6]
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	mov r8, #0
 	beq _02121108
@@ -9216,7 +9216,7 @@ _02121F5C:
 	mov r0, r7
 	mov r1, r4
 	strh r3, [r2, #0x54]
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	add r5, sp, #0
 	strb r0, [r6, #0x964]
 	mov r0, r5
@@ -9532,7 +9532,7 @@ _02122450:
 	ldr r1, [r1, #0x6c]
 	blx r1
 	mov r0, r5
-	bl FUN_ov1_020be6f8
+	bl _ZN19CMainPlayScreenBase20resetScoreboardStateEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0212246C: .word gGameData
 _02122470: .word gSprButtonCtrl
@@ -9726,10 +9726,10 @@ ov80_02122680:
 	.word _ZN12CommonScreen8transferEPv
 	.word FUN_ov80_02119fb0
 	.word FUN_ov80_02119fd4
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov80_021226FC
 ov80_021226FC:
 	.byte 0x00, 0x00, 0x00, 0x00
@@ -9819,10 +9819,10 @@ ov80_02122824:
 	.word _ZN12CommonScreen8transferEPv
 	.word FUN_ov80_0211b7b8
 	.word FUN_ov80_0211d718
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov80_021228A0
 ov80_021228A0:
 	.byte 0x4D, 0x50, 0x53, 0x43, 0x6C, 0x72, 0x4D, 0x2E, 0x53, 0x50, 0x46, 0x5F, 0x00, 0x00, 0x00, 0x00
@@ -9995,10 +9995,10 @@ ov80_02122AE0:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word FUN_ov80_021224a8
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov80_02122B5C
 ov80_02122B5C:
 	.byte 0x2F, 0x64, 0x61, 0x74

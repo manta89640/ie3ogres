@@ -426,7 +426,7 @@ _0206F69C: .word unk_020A0B00
 _0206F6A0: .word unk_020A1140
 _0206F6A4: .word gGameData
 _0206F6A8: .word unk_020A17BC
-_0206F6AC: .word unk_020AF81C
+_0206F6AC: .word gPlayLoader
 _0206F6B0: .word unk_020A1640
 	arm_func_end FUN_0206f5a8
 
@@ -1340,7 +1340,7 @@ _02070348:
 	cmp r5, #1
 	ldrh r4, [r0, #0x2e]
 	orreq r4, r4, #0x8000
-	bl FUN_ov16_020f068c
+	bl _Z16IsLocalLinkMatchv
 	cmp r0, #0
 	bne _02070374
 	mov r0, r6
@@ -1482,7 +1482,7 @@ FUN_02070530: ; 0x02070530
 	str r2, [sp, #0x14]
 	str r3, [sp, #0x18]
 	mov r4, r4
-	bl FUN_ov16_020f068c
+	bl _Z16IsLocalLinkMatchv
 	cmp r0, #0
 	beq _02070570
 	ldr r0, [sp, #0x10]
@@ -3824,14 +3824,14 @@ _ZN11CLogicThink10updateKeysEtt: ; 0x020724B8
 	bx lr
 	arm_func_end _ZN11CLogicThink10updateKeysEtt
 
-	arm_func_start FUN_020724c8
-FUN_020724c8: ; 0x020724C8
+	arm_func_start _ZN11CLogicThink15getWirelessSeedEv
+_ZN11CLogicThink15getWirelessSeedEv: ; 0x020724C8
 	ldr r12, _020724D8 ; =FUN_0204f7c0
 	mov r2, #0x25
 	mov r3, #0
 	bx r12
 _020724D8: .word FUN_0204f7c0
-	arm_func_end FUN_020724c8
+	arm_func_end _ZN11CLogicThink15getWirelessSeedEv
 
 	arm_func_start FUN_020724dc
 FUN_020724dc: ; 0x020724DC
@@ -4016,7 +4016,7 @@ FUN_020726f8: ; 0x020726F8
 	cmp r2, #0
 	bne _02072720
 	mov r1, #0
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	add r4, r4, r0
 _02072720:
 	cmp r4, #0
@@ -4116,7 +4116,7 @@ _0207286C:
 	mov r0, #1
 	add sp, sp, #0x34
 	ldmfd sp!, {r4, r5, pc}
-_02072878: .word unk_020AF81C
+_02072878: .word gPlayLoader
 	arm_func_end FUN_020727a8
 
 	arm_func_start FUN_0207287c
@@ -4130,13 +4130,13 @@ _02072890: .word unk_020A0B00
 _02072894: .word FUN_020747a0
 	arm_func_end FUN_0207287c
 
-	arm_func_start FUN_02072898
-FUN_02072898: ; 0x02072898
+	arm_func_start _ZN11CLogicThink12getMatchSeedEv
+_ZN11CLogicThink12getMatchSeedEv: ; 0x02072898
 	ldr r0, _020728A4 ; =0x020A0A40
 	ldrh r0, [r0, #0xf0]
 	bx lr
 _020728A4: .word unk_020A0A40
-	arm_func_end FUN_02072898
+	arm_func_end _ZN11CLogicThink12getMatchSeedEv
 
 	arm_func_start FUN_020728a8
 FUN_020728a8: ; 0x020728A8
@@ -5018,7 +5018,7 @@ _020733B4:
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r10
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r6, r0
 	cmp r6, #0x63
 	movgt r6, #0x63

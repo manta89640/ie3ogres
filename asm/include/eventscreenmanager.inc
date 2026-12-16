@@ -23,7 +23,7 @@
 .public _ZN19CSceneScriptManager13arePKHsLoadedEv
 .public _ZN19CSceneScriptManager15processRequestsEv
 .public _ZN19CSceneScriptManager13isScriptReadyEi
-.public FUN_ov16_020f068c
+.public _Z16IsLocalLinkMatchv
 .public FUN_ov16_020f2604
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _Z11SetNextMode8GameMode

@@ -27,7 +27,7 @@
 .public unk_020A0700
 .public unk_020A1140
 .public unk_020A17BC
-.public unk_020AF81C
+.public gPlayLoader
 .public unk_020A1640
 .public srand
 .public rand
@@ -67,7 +67,7 @@
 .public FUN_0206d9cc
 .public FUN_0206cbf8
 .public FUN_0204c92c
-.public FUN_ov16_020f068c
+.public _Z16IsLocalLinkMatchv
 .public FUN_0204d864
 .public gUnitMan
 .public MIi_CpuClearFast

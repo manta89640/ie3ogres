@@ -55,8 +55,8 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_02044600
-.public unk_020AF81C
+.public _ZN11CPlayLoader9isLoadingEv
+.public gPlayLoader
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov16_020f5278
@@ -99,7 +99,7 @@
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public FUN_02044754
 .public FUN_02044690
-.public FUN_02044798
+.public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public FUN_ov16_020eeec0
 .public FUN_ov16_020ee16c
 .public FUN_ov16_020eef40

@@ -360,8 +360,8 @@ unk_0209A124:
 	.global unk_0209A128
 unk_0209A128:
 	.space 0x04
-	.global unk_0209A12C
-unk_0209A12C:
+	.global gPlayFrameCount
+gPlayFrameCount:
 	.space 0x04
 	.global unk_0209A130
 unk_0209A130:
@@ -375,8 +375,8 @@ unk_0209A138:
 	.global unk_0209A13C
 unk_0209A13C:
 	.space 0x04
-	.global unk_0209A140
-unk_0209A140:
+	.global gPlayEventCount
+gPlayEventCount:
 	.space 0x04
 	.global gDebugFont
 gDebugFont:
@@ -848,8 +848,8 @@ unk_020AF740:
 	.global unk_020AF818
 unk_020AF818:
 	.space 0x04
-	.global unk_020AF81C
-unk_020AF81C:
+	.global gPlayLoader
+gPlayLoader:
 	.space 0x90
 	.global unk_020AF8AC
 unk_020AF8AC:

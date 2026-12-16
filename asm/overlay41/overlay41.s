@@ -161,7 +161,7 @@ _0211A100:
 	mov r0, r8
 	bl FUN_020737f0
 	mov r0, r8
-	bl FUN_02072898
+	bl _ZN11CLogicThink12getMatchSeedEv
 	ldr r2, _0211A3E0 ; =0x020A0640
 	mov r1, r6
 	strh r0, [r2, #0x94]
@@ -186,7 +186,7 @@ _0211A148:
 	str r4, [r5, #0x84]
 	str r4, [r5, #0x440]
 	str r4, [r5, #0x444]
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r1, r8, lsl r0
 	mov r6, #0x80
 	add r0, r5, #0x1000
@@ -217,16 +217,16 @@ _0211A148:
 	strb r6, [r5, #0xe09]
 	bl FUN_02046744
 	mov r0, r7
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r1, sp, #4
 	mov r9, r0
 	mov r0, r4
 	str r4, [r1]
 	str r4, [r1, #4]
-	bl FUN_ov16_020f09c0
+	bl _Z18GetTeamPlayerCounti
 	str r0, [sp, #4]
 	mov r0, r8
-	bl FUN_ov16_020f09c0
+	bl _Z18GetTeamPlayerCounti
 	mov r7, #1
 	ldr r1, [sp, #4]
 	sub r6, r7, #2
@@ -242,7 +242,7 @@ _0211A148:
 	str r4, [r5, #0x78]
 	strb r4, [r5, #0x7c]
 	strb r4, [r5, #0x7d]
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	add r1, sp, #4
 	ldr r1, [r1, r0, lsl #2]
 	cmp r1, #4
@@ -350,7 +350,7 @@ _0211A3DC: .word gSprAnimCtrl
 _0211A3E0: .word gGameData
 _0211A3E4: .word unk_0209A070
 _0211A3E8: .word gLogicThink
-_0211A3EC: .word unk_020AF81C
+_0211A3EC: .word gPlayLoader
 _0211A3F0: .word 0x055D4A82
 _0211A3F4: .word unk_020A1740
 _0211A3F8: .word gWirelessUtil
@@ -702,7 +702,7 @@ _0211A884:
 	b _0211A8E4
 _0211A8BC:
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mla r1, r5, r7, r6
 	add r1, r1, #0x400
 	add r0, r6, r0, lsl #5
@@ -2311,7 +2311,7 @@ FUN_ov41_0211be70: ; 0x0211BE70
 	ldr r7, _0211BF54 ; =0x0209A4E0
 	ldr r0, _0211BF58 ; =0x0209AEC0
 	add r4, r7, #4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r5, #0
 	mov r0, r5
 	mov r1, r7
@@ -2376,7 +2376,7 @@ FUN_ov41_0211bf60: ; 0x0211BF60
 	ldr r5, _0211C28C ; =0x0209AEC0
 	mov r4, r0
 	mov r0, r5
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	str r0, [sp]
 	mov r0, r5
 	bl FUN_02046744
@@ -2698,7 +2698,7 @@ FUN_ov41_0211c3b0: ; 0x0211C3B0
 	bl FUN_02046744
 	mov r4, r0
 	mov r0, r5
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r0, sp, #0
 	mov r5, #0
 	str r5, [r0]
@@ -2709,7 +2709,7 @@ _0211C3E8:
 	tst r4, r0, lsl r5
 	beq _0211C45C
 	mov r0, r5
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	ldr r2, _0211C474 ; =0x020A0676
 	mov r8, #0
 	add r3, r2, r0, lsl #5
@@ -2824,7 +2824,7 @@ FUN_ov41_0211c538: ; 0x0211C538
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r5, r0
 	ldr r0, _0211C660 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r0, #0
 	beq _0211C5A0
 	sub r0, r0, #1
@@ -2880,7 +2880,7 @@ _0211C5E0:
 	bl MI_CpuCopy8
 _0211C640:
 	ldr r0, _0211C660 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_ov41_021218e4
@@ -2935,7 +2935,7 @@ _0211C6B8:
 	b _0211C71C
 _0211C700:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r7, r0
 	add r0, r4, r7, lsl #2
 	streq r11, [r0, #0xa4]
@@ -2948,7 +2948,7 @@ _0211C71C:
 	b _0211C748
 _0211C72C:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r7, r0
 	add r0, r4, r7, lsl #2
 	streq r11, [r0, #0xb4]
@@ -2990,7 +2990,7 @@ _0211C784:
 	b _0211C7D8
 _0211C7BC:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r7, r0
 	add r0, r4, r7, lsl #2
 	streq r11, [r0, #0xa4]
@@ -3003,7 +3003,7 @@ _0211C7D8:
 	b _0211C804
 _0211C7E8:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r7, r0
 	add r0, r4, r7, lsl #2
 	streq r11, [r0, #0xb4]
@@ -3033,7 +3033,7 @@ _0211C82C:
 	b _0211C868
 _0211C84C:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r7, r0
 	add r0, r4, r7, lsl #2
 	streq r11, [r0, #0xa4]
@@ -3046,7 +3046,7 @@ _0211C868:
 	b _0211C894
 _0211C878:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r7, r0
 	add r0, r4, r7, lsl #2
 	streq r11, [r0, #0xb4]
@@ -3174,7 +3174,7 @@ _0211CA40:
 	b _0211CC34
 _0211CA48:
 	mov r0, r7
-	bl FUN_ov16_020f09c0
+	bl _Z18GetTeamPlayerCounti
 	ldr r2, _0211CE40 ; =0x0209BE2C
 	str r0, [sp, #0xc]
 	add r0, r2, r7, lsl #5
@@ -3335,7 +3335,7 @@ _0211CC34:
 	bl _Z14GetUserTeamIdxv
 	mov r5, r0
 	ldr r0, _0211CE18 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r1, _0211CE60 ; =0x020A0670
 	ldrb r1, [r1, r5]
 	mov r5, #1
@@ -4437,7 +4437,7 @@ FUN_ov41_0211db7c: ; 0x0211DB7C
 	b _0211DBE8
 _0211DBC0:
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mla r1, r5, r7, r6
 	add r1, r1, #0x400
 	add r0, r6, r0, lsl #5
@@ -4956,7 +4956,7 @@ FUN_ov41_0211e300: ; 0x0211E300
 	cmp r0, #0
 	addeq sp, sp, #0x20
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r1, r0
 	ldr r0, _0211E3E4 ; =gLogicThink
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -8628,11 +8628,11 @@ FUN_ov41_021216b0: ; 0x021216B0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r5, _021217C4 ; =0x0209AEC0
 	mov r0, r5
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r0, #0
 	beq _02121700
 	mov r0, r5
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	sub r0, r0, #1
 	mov r1, #0x1000
 	mov r0, r1, lsl r0
@@ -8713,11 +8713,11 @@ FUN_ov41_021217d4: ; 0x021217D4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r5, _021218D4 ; =0x0209AEC0
 	mov r0, r5
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r0, #0
 	beq _02121824
 	mov r0, r5
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	sub r0, r0, #1
 	mov r1, #0x1000
 	mov r0, r1, lsl r0

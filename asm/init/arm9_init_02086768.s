@@ -204,7 +204,7 @@ _02086A74: .word _ZTV18CBgMenuRadioButton+0x8
 _02086A78: .word unk_02099E8C
 _02086A7C: .word unk_0209A3E0
 _02086A80: .word ov16_02118988
-_02086A84: .word unk_020AF81C
+_02086A84: .word gPlayLoader
 _02086A88: .word unk_0209007C
 _02086A8C: .word FUN_02029d18
 _02086A90: .word unk_02099FFC

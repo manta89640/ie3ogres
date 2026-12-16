@@ -3149,7 +3149,7 @@ _0211CB00: .word g3DPlaneCtrl
 _0211CB04: .word 0x00004210
 _0211CB08: .word 0x2AAAAAAB
 _0211CB0C: .word gUtilLogic
-_0211CB10: .word unk_020AF81C
+_0211CB10: .word gPlayLoader
 	arm_func_end FUN_ov21_0211c688
 
 	arm_func_start FUN_ov21_0211cb14

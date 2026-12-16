@@ -78,7 +78,7 @@
 .public gKeysRepeated
 .public gLogicThink
 .public gUtilLogic
-.public unk_020AF81C
+.public gPlayLoader
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210e980

@@ -104,7 +104,7 @@
 .public FUN_020727a8
 .public FUN_020726e4
 .public FUN_020729dc
-.public FUN_0204eb4c
+.public _ZN11CLogicThink23resetWirelessMatchStateEi
 .public FUN_02044668
 .public FUN_02044ea4
 .public FUN_02045064
@@ -115,14 +115,14 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public FUN_020455a0
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
-.public unk_020AF81C
+.public gPlayLoader
 .public gScriptFileCode
 .public unk_02099E8D
 .public unk_020A9C40
 .public _ZN12C3DPlaneCtrl6createEib
 .public FUN_ov16_0210eab4
 .public FUN_0205107c
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
 .public FUN_0206cc00

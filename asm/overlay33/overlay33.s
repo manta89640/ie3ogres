@@ -98,7 +98,7 @@ FUN_ov33_0211a00c: ; 0x0211A00C
 	bl FUN_ov16_020f0634
 	mov r5, r0
 	ldr r0, _0211A0A0 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r0, #0
 	moveq r7, #1
 	mov r0, #0xf0

@@ -52,7 +52,7 @@
 .public FUN_0206dcd4
 .public FUN_0206cbf8
 .public FUN_0204c078
-.public FUN_ov16_020f068c
+.public _Z16IsLocalLinkMatchv
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN14CScreenManager15getCurSceneMainEv
 .public FUN_0206d6c4

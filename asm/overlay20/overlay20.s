@@ -4714,7 +4714,7 @@ FUN_ov20_0211e118: ; 0x0211E118
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211E294 ; =gLogicThink
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	str r0, [r4, #0xb0]
 	cmp r0, #0x63
 	movgt r0, #0x63

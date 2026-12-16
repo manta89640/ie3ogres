@@ -22,7 +22,7 @@ FUN_ov83_02119f00: ; 0x02119F00
 	b _02119F58
 _02119F3C:
 	mov r0, r8
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r5, r0
 	add r0, r6, r5, lsl #2
 	streq r4, [r0, #0x70]
@@ -37,7 +37,7 @@ _02119F58:
 	b _02119F8C
 _02119F70:
 	mov r0, r7
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r8, r0
 	add r0, r6, r8, lsl #2
 	streq r4, [r0, #0x80]
@@ -541,7 +541,7 @@ FUN_ov83_0211a61c: ; 0x0211A61C
 	moveq r2, #1
 	mov r0, r2
 	ldmfd sp!, {r3, pc}
-_0211A648: .word unk_020AF81C
+_0211A648: .word gPlayLoader
 	arm_func_end FUN_ov83_0211a61c
 
 	arm_func_start FUN_ov83_0211a64c
@@ -574,7 +574,7 @@ _0211A698:
 	bl _ZN9CUtilGame21hasActiveShootOrEventEii
 	cmp r0, #0
 	beq _0211A8CC
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211A7C8
 	ldr r0, _0211AA40 ; =0x020A1640
@@ -736,7 +736,7 @@ _0211A908:
 	ldrb r0, [r7, #0x1a]
 	cmp r0, #0
 	bne _0211A924
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211A988
 _0211A924:
@@ -782,7 +782,7 @@ _0211A988:
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r9
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r9, r0
 	ldr r0, [r4]
 	mov r1, r9
@@ -817,7 +817,7 @@ _0211AA3C: .word gUtilGame
 _0211AA40: .word unk_020A1640
 _0211AA44: .word gGameData
 _0211AA48: .word 0x00000808
-_0211AA4C: .word unk_020AF81C
+_0211AA4C: .word gPlayLoader
 _0211AA50: .word unk_02099E91
 _0211AA54: .word unk_02099E8C
 _0211AA58: .word gLogicThink
@@ -1045,7 +1045,7 @@ _0211AD54:
 	b _0211AD9C
 _0211AD80:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r8, r0
 	add r0, r9, r8, lsl #2
 	streq r4, [r0, #0x70]
@@ -1060,7 +1060,7 @@ _0211AD9C:
 	b _0211ADD0
 _0211ADB4:
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r7, r0
 	add r0, r9, r7, lsl #2
 	streq r4, [r0, #0x80]
@@ -3854,9 +3854,9 @@ _0211D4F4:
 	ldr r1, [r1, #0x6c]
 	blx r1
 	mov r0, r5
-	bl FUN_ov1_020be6f8
+	bl _ZN19CMainPlayScreenBase20resetScoreboardStateEv
 	mov r0, r5
-	bl FUN_ov1_020be73c
+	bl _ZN19CMainPlayScreenBase15resetTimerStateEv
 	ldr r0, _0211D59C ; =0x020A0640
 	ldrb r1, [r0, #0x8c]
 	cmp r1, #0
@@ -4048,10 +4048,10 @@ ov83_0211D788:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word FUN_ov83_0211d5b4
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov83_0211D804
 ov83_0211D804:
 	.byte 0x44, 0x61, 0x74, 0x61, 0x00, 0x00, 0x00, 0x00

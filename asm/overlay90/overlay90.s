@@ -4062,10 +4062,10 @@ ov90_0211D680:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word _ZN12CommonScreen5stateEv
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov90_0211D6FC
 ov90_0211D6FC:
 	.byte 0x2F, 0x64, 0x61, 0x74

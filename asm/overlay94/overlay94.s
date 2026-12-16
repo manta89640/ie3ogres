@@ -1943,7 +1943,7 @@ _02126850:
 	ldrh r8, [sp, #0x64]
 	cmp r8, #0
 	ldreq r8, _02126A70 ; =0x00007FFF
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	bne _02126880
 	ldr r0, [r5, #4]

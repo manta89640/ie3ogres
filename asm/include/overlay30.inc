@@ -20,8 +20,8 @@
 .public FUN_ov16_0210f468
 .public FUN_ov16_0210f400
 .public gSprButtonCtrl
-.public FUN_02044600
-.public unk_020AF81C
+.public _ZN11CPlayLoader9isLoadingEv
+.public gPlayLoader
 .public FX_Div
 .public FUN_ov132_02148d74
 .public FUN_ov132_02148ba4
@@ -36,7 +36,7 @@
 .public unk_020A9C40
 .public unk_0209A11C
 .public _Z14GetUserTeamIdxv
-.public FUN_02044798
+.public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public gSceneParams
 .public FUN_0204c778
 .public FUN_0206c718

@@ -199,13 +199,13 @@ FUN_ov30_0211a14c: ; 0x0211A14C
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, _0211A170 ; =0x020AF81C
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, pc}
 	mov r0, r4
 	bl FUN_ov30_0211a3d8
 	ldmfd sp!, {r4, pc}
-_0211A170: .word unk_020AF81C
+_0211A170: .word gPlayLoader
 	arm_func_end FUN_ov30_0211a14c
 
 	arm_func_start FUN_ov30_0211a174
@@ -401,11 +401,11 @@ FUN_ov30_0211a3d8: ; 0x0211A3D8
 	ldr r1, _0211A444 ; =0x0001000C
 	mov r3, r2
 	str r12, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
 _0211A43C: .word gSceneParams
-_0211A440: .word unk_020AF81C
+_0211A440: .word gPlayLoader
 _0211A444: .word 0x0001000C
 	arm_func_end FUN_ov30_0211a3d8
 

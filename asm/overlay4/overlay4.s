@@ -5547,7 +5547,7 @@ FUN_ov4_020c1520: ; 0x020C1520
 	addne r7, r8, #0x2b8
 	bne _020C1590
 	ldr r0, _020C163C ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r2, r8, #0x244
 	mov r1, #0x74
 	mla r7, r0, r1, r2
@@ -5584,7 +5584,7 @@ _020C1590:
 _020C1604:
 	mov r1, #2
 _020C1608:
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	strb r0, [r7, #0x27]
 	ldrb r0, [r6, #0x2d]
 	strb r0, [r7, #0x41]
@@ -5872,7 +5872,7 @@ _020C19EC:
 	b _020C1A04
 _020C19F8:
 	ldr r0, _020C1A20 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r1, r0
 _020C1A04:
 	mov r0, #0x74
@@ -6166,7 +6166,7 @@ _020C1DC8:
 	mov r10, r0
 	mov r0, r11
 	mov r1, r8
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	ldrb r2, [r9, #0x71]
 	mov r1, r0
 	cmp r2, #0
@@ -6180,11 +6180,11 @@ _020C1DC8:
 	cmp r0, #0
 	mov r0, r11
 	beq _020C1E2C
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r1, r0
 	b _020C1E38
 _020C1E2C:
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r1, r0
 	strb r8, [r5, #0x302]
 _020C1E38:
@@ -6295,14 +6295,14 @@ _020C1F84:
 	mov r10, r0
 	mov r0, r11
 	mov r1, r8
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	ldrb r2, [r9, #0x71]
 	mov r1, r0
 	cmp r2, #0
 	beq _020C2000
 	mov r0, r11
 	mov r1, r6
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r2, #1
 	mov r1, r0
 	str r2, [sp]
@@ -6359,12 +6359,12 @@ _020C208C:
 	b _020C2084
 _020C2090:
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	and r1, r0, #1
 	mov r0, r4
 	str r1, [r9, #0x40]
 	str r1, [r9, #0x44]
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r2, r5, lsl r0
 	mov r4, #0
 	mov r0, r9
@@ -6410,14 +6410,14 @@ _020C2134:
 	cmp r0, #0
 	bne _020C2158
 	ldr r0, _020C228C ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r1, #0x74
 	mla r1, r0, r1, r9
 	strb r6, [r1, #0x286]
 	b _020C216C
 _020C2158:
 	ldr r0, _020C228C ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r1, #0x74
 	mla r1, r0, r1, r9
 	strb r5, [r1, #0x286]
@@ -6458,7 +6458,7 @@ _020C21E0:
 	b _020C2084
 _020C21E4:
 	ldr r0, _020C228C ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r2, r5, lsl r0
 	mov r0, r9
 	mov r1, #0
@@ -6612,13 +6612,13 @@ _020C23D8:
 	cmp r0, #0
 	beq _020C2528
 	ldr r0, _020C2C3C ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r0, #0
 	mov r1, #1
 	movne r1, #0
 	ldr r0, _020C2C3C ; =0x0209AEC0
 	mla r5, r1, r4, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r1, [r9, #0xc]
 	mla r2, r0, r4, r6
 	cmp r1, #0x12
@@ -6707,7 +6707,7 @@ _020C2528:
 	bl FUN_02046744
 	mov r7, r0
 	mov r0, r11
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r1, [r9, #0xc]
 	mov r8, r0
 	cmp r1, #0x12
@@ -7280,7 +7280,7 @@ _020C2D08:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020C2D14:
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r3, [r4, #0x5c]
 	add r2, r7, #0x244
 	mov r1, #0x74
@@ -10680,7 +10680,7 @@ _020C5BD8:
 	bl FUN_02044754
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020C5BF4: .word g3DPlaneCtrl
-_020C5BF8: .word unk_020AF81C
+_020C5BF8: .word gPlayLoader
 	arm_func_end FUN_ov4_020c5b2c
 
 	arm_func_start FUN_ov4_020c5bfc
@@ -12863,7 +12863,7 @@ FUN_ov4_020c7bd0: ; 0x020C7BD0
 	sub sp, sp, #0x20
 	mov r4, r0
 	ldr r0, _020C7C88 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r6, [r4, #0x624]
 	cmp r6, #0
 	addeq sp, sp, #0x20
@@ -12922,7 +12922,7 @@ FUN_ov4_020c7c90: ; 0x020C7C90
 	str r0, [sp, #0x2c]
 	mov r0, r6
 	str r5, [sp, #0x28]
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r7, r0
 	mov r0, r10
 	mov r1, r5
@@ -13424,7 +13424,7 @@ FUN_ov4_020c83f8: ; 0x020C83F8
 	bl FUN_02046744
 	str r0, [sp, #0x24]
 	mov r0, r5
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	str r0, [sp, #0x20]
 	add r0, r10, #0xb4
 	mov r5, #1
@@ -13606,7 +13606,7 @@ FUN_ov4_020c8698: ; 0x020C8698
 	mov r4, r5
 	bl FUN_02046744
 	mov r0, r7
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r0, [r7, #0x5c]
 	ldr r7, [r10, #0x5ac]
 	cmp r0, #1
@@ -20112,7 +20112,7 @@ _020CE358: .word ov4_020DB79C
 _020CE35C: .word gLogicThink
 _020CE360: .word 0x000001C7
 _020CE364: .word g2DAdventureLogic
-_020CE368: .word unk_020AF81C
+_020CE368: .word gPlayLoader
 _020CE36C: .word 0x00000301
 _020CE370: .word gSprAnimCtrl
 _020CE374: .word gDeltaTime

@@ -36,13 +36,13 @@ public:
         return matchTime >= halfTimeLimits[period - 1];
     }
 
-    u32 unk0;
+    u32 matchFlags;
     u32 matchTime;
     u32 halfTimeLimits[4];
     u8 unk18;
     u8 unk19;
-    u8 unk1A;
-    u8 unk1B;
+    u8 isWirelessMatch;
+    u8 isMultiPlayer;
     u8 unk1C;
     u8 unk1D;
     u8 unk1E;
@@ -53,25 +53,26 @@ public:
     u16 unk36[2][16];
     u8 unk76;
     u8 unk77;
-    u32 unk78;
+    u32 matchScoreState;
     u16 unk7C[4];
     u8 unk84;
     u8 unk85;
     u8 unk86;
-    u8 unk87;
-    u8 unk88;
+    u8 wirelessFlagA;
+    u8 wirelessFlagB;
     u8 superLinkNumber; // 0: ie2, 1: ie3
     u8 unk8A;
     u8 unk8B;
-    u8 unk8C;
+    u8 matchSubPhase;
     u8 unk8D;
     u8 unk8E;
     u8 matchPhase;
     u8 unk90;
     u8 unk91;
-    u16 unk92[2];
-    u8 unk96[2];
-    u8 unk98[2];
+    u16 matchTeamId;
+    u16 matchSeed;
+    u8 teamControl[2];
+    u8 teamScores[2];
     u8 home_team;
     u8 unk9B;
     u8 unk9C;
@@ -93,7 +94,7 @@ public:
     u32 unkB0;
     u32 unkB4;
     u32 unkB8;
-    u32 unkBC;
+    u32 matchResultFlags;
     st_save_game_data saveGameData;
     st_save_practice savePractice;
     u8 unk11AC;

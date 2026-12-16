@@ -1,0 +1,58 @@
+#pragma once
+
+// clang-format off
+#include <nitro.h>
+#include "CommonScreen.hpp"
+#include "CScreenManager.hpp"
+// clang-format on
+
+struct SPlayHudPos {
+    u16 x;
+    u16 y;
+};
+
+class CPlayLoader
+{
+public:
+    BOOL isLoading(void);
+    void startLoad(int mode, int arg2, int arg3, CScreenManager *screenManager);
+};
+
+class CMainPlayScreenBase : public CommonMainScreen
+{
+public:
+    virtual ~CMainPlayScreenBase() {}
+    virtual void clearPlayBgVram(void);
+    virtual void updatePlayHudCycle(void);
+    virtual void setPlayBgId(u8 bgId);
+    virtual void setPlayModeId(u8 modeId);
+
+    void resetScoreboardState(void);
+    void resetTimerState(void);
+
+protected:
+    CScreenManager *screenManager;
+};
+
+extern CPlayLoader gPlayLoader;
+extern u32 gPlayMatchSeed;
+extern u8 gPlayHudVisible;
+extern u8 gPlayHudAlertFlag;
+extern u32 gPlayCameraMode;
+extern s8 gPlayActiveCutinId;
+extern u8 gPlayHudEnabled;
+extern s32 gPlaySelectedUnitIdx;
+extern u8 gPlayTeamBannerFlags[2];
+extern u32 gPlayHudAlpha;
+extern u32 gPlayMarkerTimer;
+extern u32 gPlayActionTimer;
+extern u32 gPlayEffectTimer;
+extern u8 gPlayStatusFlags[4];
+extern u32 gPlayEventState;
+extern SPlayHudPos gPlayHudPos2;
+extern SPlayHudPos gPlayHudPos1;
+extern SPlayHudPos gPlayHudPos0;
+extern u16 gPlayCounterValues[3];
+extern s32 gPlayGoalTimers[4];
+extern u32 gPlayFrameCount;
+extern u32 gPlayEventCount;

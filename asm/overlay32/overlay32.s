@@ -193,7 +193,7 @@ _0211A17C: .word gLogicThink
 _0211A180: .word ov32_0211A788
 _0211A184: .word gConfig
 _0211A188: .word ov32_0211A790
-_0211A18C: .word unk_020AF81C
+_0211A18C: .word gPlayLoader
 _0211A190: .word unk_020A9C40
 	arm_func_end FUN_ov32_0211a084
 

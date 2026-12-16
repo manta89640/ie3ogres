@@ -60,7 +60,7 @@
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _Z14GetUserTeamIdxv
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public FUN_ov16_020f52f4
 .public FUN_0204eb2c
@@ -107,7 +107,7 @@
 .public gKeysRepeated
 .public gUnitMan
 .public gUtilLogic
-.public unk_020AF81C
+.public gPlayLoader
 .public unk_02099EA4
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484

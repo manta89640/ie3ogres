@@ -177,7 +177,7 @@
 .public unk_0209A84C
 .public FUN_ov126_0212afc8
 .public FUN_02046744
-.public FUN_ov16_020f085c
+.public _Z19GetTeamByWirelessIdi
 .public FUN_0204071c
 .public FUN_02040bdc
 .public FUN_ov126_02131a14
@@ -257,8 +257,8 @@
 .public _Z10IsUserTeami
 .public FUN_ov16_020f025c
 .public FUN_ov16_020f0a94
-.public unk_0209A12C
-.public unk_0209A140
+.public gPlayFrameCount
+.public gPlayEventCount
 .public FUN_ov16_020f0a4c
 .public FX_AsinIdx
 .public unk_0209C120
@@ -345,7 +345,7 @@
 .public FUN_ov126_0212fbcc
 .public FUN_ov126_0212fc94
 .public FUN_ov1_020e39b8
-.public FUN_ov16_020f083c
+.public _Z18GetOpponentTeamIdxv
 .public FUN_ov16_020ef430
 .public FUN_020724ac
 .public _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
@@ -371,7 +371,7 @@
 .public FUN_0203cb90
 .public FUN_0203bf6c
 .public FUN_ov126_02136ee4
-.public ov1_020EAB04
+.public gPlayGoalTimers
 .public FUN_0203c3fc
 .public FUN_0203c6c4
 .public FUN_0203c4e4

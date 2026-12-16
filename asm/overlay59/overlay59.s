@@ -1107,7 +1107,7 @@ FUN_ov59_0211ae10: ; 0x0211AE10
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, _0211AE74 ; =0x020AF81C
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, pc}
 	mov r0, r4
@@ -1129,7 +1129,7 @@ FUN_ov59_0211ae10: ; 0x0211AE10
 	mov r0, #7
 	str r0, [r4, #0xc]
 	ldmfd sp!, {r4, pc}
-_0211AE74: .word unk_020AF81C
+_0211AE74: .word gPlayLoader
 	arm_func_end FUN_ov59_0211ae10
 
 	arm_func_start FUN_ov59_0211ae78
@@ -3820,7 +3820,7 @@ _0211D3B0:
 	mov r1, #0x19
 	mov r2, r4
 	mov r3, r4
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	add sp, sp, #0x40
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211D458:
@@ -3934,7 +3934,7 @@ _0211D5E8: .word ov59_0211ECA4
 _0211D5EC: .word ov59_0211EC94
 _0211D5F0: .word g3DPlaneCtrl
 _0211D5F4: .word 0x021DAFE0 ; hardcoded?
-_0211D5F8: .word unk_020AF81C
+_0211D5F8: .word gPlayLoader
 _0211D5FC: .word gLogicThink
 _0211D600: .word gGameData
 _0211D604: .word ov59_0211EC58

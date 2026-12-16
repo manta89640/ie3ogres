@@ -345,7 +345,7 @@ _0211A39C:
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A3B8: .word g3DGameChar
 _0211A3BC: .word g3DGameMapObject
-_0211A3C0: .word unk_020AF81C
+_0211A3C0: .word gPlayLoader
 _0211A3C4: .word g3DDevice
 _0211A3C8: .word g3DGameMap
 _0211A3CC: .word gDeltaTime
@@ -495,8 +495,8 @@ ov77_0211A540:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word _ZN12CommonScreen5stateEv
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.byte 0x00, 0x00, 0x00, 0x00

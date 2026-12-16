@@ -33,7 +33,7 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN11CLogicThink11getTeamInfoEi
 .public strcpy
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_020735a0
 .public FUN_0207371c
 .public gLogicThink

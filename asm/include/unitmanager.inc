@@ -24,7 +24,7 @@
 .public gUtilGame
 .public FUN_020721bc
 .public FUN_02046744
-.public FUN_ov16_020f085c
+.public _Z19GetTeamByWirelessIdi
 .public gWirelessUtil
 .public unk_020A06D2
 .public FUN_020731b4

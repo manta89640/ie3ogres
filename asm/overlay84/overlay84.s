@@ -12,7 +12,7 @@ FUN_ov84_02119f00: ; 0x02119F00
 	bl FUN_02046744
 	mov r6, r0
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r8, #0
 	mov r7, r0
 	add r10, sp, #0
@@ -70,7 +70,7 @@ FUN_ov84_02119fc0: ; 0x02119FC0
 	bl FUN_02046744
 	mov r5, r0
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r4, r0
 	bl _Z14GetUserTeamIdxv
 	bl FUN_ov16_020f0920
@@ -141,7 +141,7 @@ FUN_ov84_0211a098: ; 0x0211A098
 	b _0211A0F0
 _0211A0D4:
 	mov r0, r8
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r5, r0
 	add r0, r6, r5, lsl #2
 	streq r4, [r0, #0xec]
@@ -156,7 +156,7 @@ _0211A0F0:
 	b _0211A124
 _0211A108:
 	mov r0, r7
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r8, r0
 	add r0, r6, r8, lsl #2
 	streq r4, [r0, #0xfc]
@@ -2271,10 +2271,10 @@ ov84_0211BDB8:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word _ZN12CommonScreen5stateEv
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov84_0211BE34
 ov84_0211BE34:
 	.byte 0x2F, 0x64, 0x61, 0x74, 0x61, 0x5F, 0x69, 0x7A, 0x2F, 0x70, 0x69, 0x63

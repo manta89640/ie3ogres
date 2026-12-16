@@ -121,7 +121,7 @@
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _Z14GetUserTeamIdxv
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_ov16_020efa04
 .public FUN_0206c158
 .public FUN_ov16_020f5278

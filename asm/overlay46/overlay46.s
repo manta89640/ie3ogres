@@ -1949,7 +1949,7 @@ _0211B948:
 _0211B950: .word gUnitMan
 _0211B954: .word gLogicThink
 _0211B958: .word unk_020A0B00
-_0211B95C: .word unk_020AF81C
+_0211B95C: .word gPlayLoader
 	arm_func_end FUN_ov46_0211b7b8
 
 	arm_func_start FUN_ov46_0211b960
@@ -6567,7 +6567,7 @@ _0211FAA4: .word gSprButtonCtrl
 _0211FAA8: .word gSprAnimCtrl
 _0211FAAC: .word g3DPlaneCtrl
 _0211FAB0: .word gLogicThink
-_0211FAB4: .word unk_020AF81C
+_0211FAB4: .word gPlayLoader
 _0211FAB8: .word unk_02099EA4
 	arm_func_end FUN_ov46_0211f920
 

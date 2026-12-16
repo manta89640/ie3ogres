@@ -724,7 +724,7 @@ _0211A8F8: .word ov1_020E9483
 _0211A8FC: .word gBgMenuManager
 _0211A900: .word unk_0209A070
 _0211A904: .word gAudioPlayer
-_0211A908: .word unk_020AF81C
+_0211A908: .word gPlayLoader
 	arm_func_end FUN_ov79_0211a820
 
 	arm_func_start FUN_ov79_0211a90c
@@ -859,10 +859,10 @@ ov79_0211AA48:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word FUN_ov79_0211a978
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov79_0211AAC4
 ov79_0211AAC4:
 	.byte 0x4D, 0x50, 0x53, 0x57, 0x69, 0x63, 0x2E, 0x53, 0x50, 0x46, 0x5F, 0x00

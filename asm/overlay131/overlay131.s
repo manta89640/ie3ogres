@@ -1565,7 +1565,7 @@ _0213C1D4:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0213C1F8: .word gLogicThink
 _0213C1FC: .word gAllocator
-_0213C200: .word unk_020AF81C
+_0213C200: .word gPlayLoader
 _0213C204: .word unk_0209C094
 _0213C208: .word gGameData
 	arm_func_end FUN_ov131_0213bf70
@@ -9148,7 +9148,7 @@ FUN_ov131_02142a60: ; 0x02142A60
 	strh r0, [r7, #0x12]
 	mov r0, r4
 	mov r1, r11
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	strb r0, [r7, #2]
 	mov r0, r4
 	bl FUN_ov16_020edf7c
@@ -16065,7 +16065,7 @@ FUN_ov131_02148b44: ; 0x02148B44
 	ldr r0, _02148BB8 ; =gLogicThink
 	mov r1, r4
 	strb r2, [r7, #0xa]
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	cmp r6, #0
 	strne r0, [r6]
 	mov r0, #1

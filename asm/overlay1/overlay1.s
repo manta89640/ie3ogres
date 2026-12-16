@@ -96,7 +96,7 @@ FUN_ov1_020bcc28: ; 0x020BCC28
 	bl FUN_02046744
 	mov r8, r0
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	str r0, [sp, #4]
 	mov r0, r5
 	mov r1, r5
@@ -258,7 +258,7 @@ _020BCEC8: .word gWirelessUtil
 _020BCECC: .word unk_0209A108
 _020BCED0: .word gFileIO
 _020BCED4: .word gGameData
-_020BCED8: .word unk_020AF81C
+_020BCED8: .word gPlayLoader
 _020BCEDC: .word gSceneParams
 _020BCEE0: .word ov1_020E8450
 _020BCEE4: .word ov1_020E8464
@@ -450,13 +450,13 @@ _020BD164:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _020BD180
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _020BD248
 _020BD180:
 	ldr r0, _020BD504 ; =gLogicThink
 	bl FUN_0204ba48
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	bne _020BD248
 	mov r11, #0x2000
@@ -720,7 +720,7 @@ _020BD558: .word 0x0000E508
 _020BD55C: .word unk_0209A128
 _020BD560: .word unk_0209A114
 _020BD564: .word unk_0209A3E0
-_020BD568: .word unk_020AF81C
+_020BD568: .word gPlayLoader
 	arm_func_end FUN_ov1_020bcfd4
 
 	arm_func_start FUN_ov1_020bd56c
@@ -881,7 +881,7 @@ _020BD7A4: .word gAllocator
 _020BD7A8: .word unk_0209A3E0
 _020BD7AC: .word gWirelessUtil
 _020BD7B0: .word gGameData
-_020BD7B4: .word unk_020AF81C
+_020BD7B4: .word gPlayLoader
 _020BD7B8: .word gAudioPlayer
 _020BD7BC: .word unk_0209A114
 _020BD7C0: .word unk_0209A128
@@ -1369,7 +1369,7 @@ _020BDE34: .word 0x00000484
 _020BDE38: .word 0x00000464
 _020BDE3C: .word 0x0000070C
 _020BDE40: .word ov82_02120160
-_020BDE44: .word ov75_0211A440
+_020BDE44: .word _ZTV19CMainPlayScreenInit+8
 _020BDE48: .word ov76_0211A540 ; may be ov77 ; ov76(Mica)
 _020BDE4C: .word ov77_0211A540 ; may be ov76 ; ov77(Mica)
 _020BDE50: .word ov79_0211AA48
@@ -1888,8 +1888,8 @@ FUN_ov1_020be53c: ; 0x020BE53C
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov1_020be53c
 
-	arm_func_start FUN_ov1_020be55c
-FUN_ov1_020be55c: ; 0x020BE55C
+	arm_func_start _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+_ZN19CMainPlayScreenBase18updatePlayHudCycleEv: ; 0x020BE55C
 	stmfd sp!, {r3, lr}
 	ldr r2, _020BE5B4 ; =0x020EAA9C
 	ldr r0, _020BE5B8 ; =0x020A0640
@@ -1902,7 +1902,7 @@ FUN_ov1_020be55c: ; 0x020BE55C
 	str r0, [r2, #0xc]
 	cmp r3, #0
 	bne _020BE598
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 _020BE598:
@@ -1915,10 +1915,10 @@ _020BE598:
 	ldmfd sp!, {r3, pc}
 _020BE5B4: .word ov1_020EAA9C
 _020BE5B8: .word gGameData
-	arm_func_end FUN_ov1_020be55c
+	arm_func_end _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
 
-	arm_func_start FUN_ov1_020be5bc
-FUN_ov1_020be5bc:
+	arm_func_start _ZN19CMainPlayScreenBase11setPlayBgIdEh
+_ZN19CMainPlayScreenBase11setPlayBgIdEh:
 	ldr r2, _020BE5D4 ; =0x020A0640
 	and r3, r1, #0xff
 	ldr r0, _020BE5D8 ; =gLogicThink
@@ -1928,10 +1928,10 @@ FUN_ov1_020be5bc:
 _020BE5D4: .word gGameData
 _020BE5D8: .word gLogicThink
 _020BE5DC: .word FUN_0206f834
-	arm_func_end FUN_ov1_020be5bc
+	arm_func_end _ZN19CMainPlayScreenBase11setPlayBgIdEh
 
-	arm_func_start FUN_ov1_020be5e0
-FUN_ov1_020be5e0:
+	arm_func_start _ZN19CMainPlayScreenBase13setPlayModeIdEh
+_ZN19CMainPlayScreenBase13setPlayModeIdEh:
 	ldr r2, _020BE5F4 ; =0x020A0640
 	ldr r0, _020BE5F8 ; =gLogicThink
 	ldr r12, _020BE5FC ; =FUN_0206f9dc
@@ -1940,10 +1940,10 @@ FUN_ov1_020be5e0:
 _020BE5F4: .word gGameData
 _020BE5F8: .word gLogicThink
 _020BE5FC: .word FUN_0206f9dc
-	arm_func_end FUN_ov1_020be5e0
+	arm_func_end _ZN19CMainPlayScreenBase13setPlayModeIdEh
 
-	arm_func_start FUN_ov1_020be600
-FUN_ov1_020be600: ; 0x020BE600
+	arm_func_start _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+_ZN19CMainPlayScreenBase15clearPlayBgVramEv: ; 0x020BE600
 	stmfd sp!, {r4, r5, r6, lr}
 	bl G2_GetBG1CharPtr
 	mov r4, #0x20
@@ -1994,7 +1994,7 @@ FUN_ov1_020be600: ; 0x020BE600
 	bl GX_LoadBG3Scr
 	ldmfd sp!, {r4, r5, r6, pc}
 _020BE6C4: .word gMainScreen0
-	arm_func_end FUN_ov1_020be600
+	arm_func_end _ZN19CMainPlayScreenBase15clearPlayBgVramEv
 
 	arm_func_start FUN_ov1_020be6c8
 FUN_ov1_020be6c8: ; 0x020BE6C8
@@ -2012,8 +2012,8 @@ FUN_ov1_020be6c8: ; 0x020BE6C8
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov1_020be6c8
 
-	arm_func_start FUN_ov1_020be6f8
-FUN_ov1_020be6f8: ; 0x020BE6F8
+	arm_func_start _ZN19CMainPlayScreenBase20resetScoreboardStateEv
+_ZN19CMainPlayScreenBase20resetScoreboardStateEv: ; 0x020BE6F8
 	ldr r0, _020BE710 ; =0x020EAA9C
 	mvn r1, #0
 	str r1, [r0, #8]
@@ -2021,7 +2021,7 @@ FUN_ov1_020be6f8: ; 0x020BE6F8
 	strb r1, [r0, #1]
 	bx lr
 _020BE710: .word ov1_020EAA9C
-	arm_func_end FUN_ov1_020be6f8
+	arm_func_end _ZN19CMainPlayScreenBase20resetScoreboardStateEv
 
 	arm_func_start FUN_ov1_020be714
 FUN_ov1_020be714: ; 0x020BE714
@@ -2037,8 +2037,8 @@ _020BE734: .word gUtilGame
 _020BE738: .word ov1_020EAA9C
 	arm_func_end FUN_ov1_020be714
 
-	arm_func_start FUN_ov1_020be73c
-FUN_ov1_020be73c: ; 0x020BE73C
+	arm_func_start _ZN19CMainPlayScreenBase15resetTimerStateEv
+_ZN19CMainPlayScreenBase15resetTimerStateEv: ; 0x020BE73C
 	ldr r0, _020BE754 ; =0x020EAA9C
 	mvn r1, #0
 	str r1, [r0, #4]
@@ -2046,7 +2046,7 @@ FUN_ov1_020be73c: ; 0x020BE73C
 	strb r1, [r0]
 	bx lr
 _020BE754: .word ov1_020EAA9C
-	arm_func_end FUN_ov1_020be73c
+	arm_func_end _ZN19CMainPlayScreenBase15resetTimerStateEv
 
 	arm_func_start FUN_ov1_020be758
 FUN_ov1_020be758: ; 0x020BE758
@@ -2325,9 +2325,9 @@ FUN_ov1_020bead0: ; 0x020BEAD0
 	strb r12, [r2, #1]
 	strb r12, [r2]
 	bx lr
-_020BEB18: .word ov1_020EAAF4
-_020BEB1C: .word ov1_020EAACC
-_020BEB20: .word ov1_020EAADC
+_020BEB18: .word gPlayCounterValues
+_020BEB1C: .word gPlayMarkerTimer
+_020BEB20: .word gPlayStatusFlags
 	arm_func_end FUN_ov1_020bead0
 
 	arm_func_start FUN_ov1_020beb24
@@ -2473,7 +2473,7 @@ _020BED00:
 	strb r6, [r4, #0x22]
 	strb r6, [r4, #0x23]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020BED20: .word ov1_020EAAD4
+_020BED20: .word gPlayActionTimer
 _020BED24: .word gUtilGame
 _020BED28: .word g3DFieldSprite
 _020BED2C: .word gBgMenuManager
@@ -2551,7 +2551,7 @@ _020BEDFC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020BEE30: .word gUtilGame
 _020BEE34: .word g3DFieldSprite
-_020BEE38: .word ov1_020EAACC
+_020BEE38: .word gPlayMarkerTimer
 	arm_func_end FUN_ov1_020bed3c
 
 	arm_func_start FUN_ov1_020bee3c
@@ -2660,9 +2660,9 @@ _020BEF5C:
 _020BEFB8: .word gUtilGame
 _020BEFBC: .word ov1_020EAAC8
 _020BEFC0: .word ov1_020EAAE4
-_020BEFC4: .word ov1_020EAB04
+_020BEFC4: .word gPlayGoalTimers
 _020BEFC8: .word gGameData
-_020BEFCC: .word ov1_020EAACC
+_020BEFCC: .word gPlayMarkerTimer
 _020BEFD0: .word gBall
 _020BEFD4: .word g3DFieldSprite
 _020BEFD8: .word ov1_020E9482
@@ -2796,9 +2796,9 @@ _020BF15C:
 _020BF1B0: .word gUtilGame
 _020BF1B4: .word ov1_020EAAC8
 _020BF1B8: .word ov1_020EAAE4
-_020BF1BC: .word ov1_020EAACC
+_020BF1BC: .word gPlayMarkerTimer
 _020BF1C0: .word g3DFieldSprite
-_020BF1C4: .word ov1_020EAB04
+_020BF1C4: .word gPlayGoalTimers
 _020BF1C8: .word gGameData
 _020BF1CC: .word gBall
 _020BF1D0: .word ov1_020E9482
@@ -2871,8 +2871,8 @@ _020BF274:
 _020BF2BC: .word gUtilGame
 _020BF2C0: .word ov1_020EAAC8
 _020BF2C4: .word ov1_020EAAE4
-_020BF2C8: .word ov1_020EAB04
-_020BF2CC: .word ov1_020EAACC
+_020BF2C8: .word gPlayGoalTimers
+_020BF2CC: .word gPlayMarkerTimer
 _020BF2D0: .word gGameData
 _020BF2D4: .word ov1_020E9482
 	arm_func_end FUN_ov1_020bf1d4
@@ -3014,9 +3014,9 @@ _020BF4B0:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _020BF4C0: .word gUtilGame
 _020BF4C4: .word ov1_020EAAC0
-_020BF4C8: .word ov1_020EAACC
-_020BF4CC: .word ov1_020EAAF4
-_020BF4D0: .word ov1_020EAADC
+_020BF4C8: .word gPlayMarkerTimer
+_020BF4CC: .word gPlayCounterValues
+_020BF4D0: .word gPlayStatusFlags
 _020BF4D4: .word gGameData
 _020BF4D8: .word ov1_020E9482
 _020BF4DC: .word g3DFieldSprite
@@ -3138,7 +3138,7 @@ _020BF61C:
 _020BF670: .word gUtilGame
 _020BF674: .word ov1_020EAAC8
 _020BF678: .word ov1_020EAAE4
-_020BF67C: .word ov1_020EAACC
+_020BF67C: .word gPlayMarkerTimer
 _020BF680: .word g3DFieldSprite
 _020BF684: .word gGameData
 _020BF688: .word gBall
@@ -3170,7 +3170,7 @@ FUN_ov1_020bf690: ; 0x020BF690
 	cmp r0, #0
 	beq _020BF714
 	ldrh r0, [r5, #0x5a]
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r9, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r9, r0
@@ -3299,8 +3299,8 @@ _020BF8B0: .word gUtilGame
 _020BF8B4: .word gGameData
 _020BF8B8: .word gWirelessUtil
 _020BF8BC: .word ov1_020EAAD0
-_020BF8C0: .word ov1_020EAADC
-_020BF8C4: .word ov1_020EAACC
+_020BF8C0: .word gPlayStatusFlags
+_020BF8C4: .word gPlayMarkerTimer
 _020BF8C8: .word ov1_020E9482
 	arm_func_end FUN_ov1_020bf690
 
@@ -3347,7 +3347,7 @@ _020BF924:
 	ldmfd sp!, {r4, pc}
 _020BF95C: .word gGameData
 _020BF960: .word gWirelessUtil
-_020BF964: .word ov1_020EAA98
+_020BF964: .word gPlayHudAlertFlag
 _020BF968: .word gUtilGame
 _020BF96C: .word g3DFieldSprite
 	arm_func_end FUN_ov1_020bf8cc
@@ -3387,7 +3387,7 @@ _020BF9E0: .word 0x0000029E
 _020BF9E4: .word gUtilGame
 _020BF9E8: .word gGameData
 _020BF9EC: .word gWirelessUtil
-_020BF9F0: .word ov1_020EAA98
+_020BF9F0: .word gPlayHudAlertFlag
 	arm_func_end FUN_ov1_020bf970
 
 	arm_func_start FUN_ov1_020bf9f4
@@ -3812,7 +3812,7 @@ _020BFFC0: .word g3DFieldSprite
 _020BFFC4: .word gUtilGame
 _020BFFC8: .word gGameData
 _020BFFCC: .word ov1_020EAAC0
-_020BFFD0: .word ov1_020EAAF4
+_020BFFD0: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020bf9f4
 
 	arm_func_start FUN_ov1_020bffd4
@@ -4127,7 +4127,7 @@ _020C041C:
 	cmp r0, #0
 	beq _020C0440
 	ldrh r0, [r8, #0x56]
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r4, r0
@@ -4224,7 +4224,7 @@ _020C0564:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020C0574: .word gGameData
 _020C0578: .word gUtilGame
-_020C057C: .word ov1_020EAAD4
+_020C057C: .word gPlayActionTimer
 _020C0580: .word ov1_020E9485
 _020C0584: .word gAudioPlayer
 _020C0588: .word ov1_020EAAD0
@@ -4234,9 +4234,9 @@ _020C0594: .word gLogicThink
 _020C0598: .word 0x0000407C
 _020C059C: .word gWirelessUtil
 _020C05A0: .word ov1_020E9482
-_020C05A4: .word ov1_020EAAF4
+_020C05A4: .word gPlayCounterValues
 _020C05A8: .word unk_0209A114
-_020C05AC: .word ov1_020EAAC4
+_020C05AC: .word gPlayHudAlpha
 	arm_func_end FUN_ov1_020bffd4
 
 	arm_func_start FUN_ov1_020c05b0
@@ -4252,8 +4252,8 @@ FUN_ov1_020c05b0: ; 0x020C05B0
 	ldr r0, _020C05E0 ; =0x020EAAD8
 	str r4, [r0]
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C05DC: .word unk_020AF81C
-_020C05E0: .word ov1_020EAAD8
+_020C05DC: .word gPlayLoader
+_020C05E0: .word gPlayEffectTimer
 	arm_func_end FUN_ov1_020c05b0
 
 	arm_func_start FUN_ov1_020c05e4
@@ -4293,7 +4293,7 @@ _020C064C:
 	bl FUN_ov1_020bffd4
 	ldmfd sp!, {r4, pc}
 _020C0664: .word gUtilGame
-_020C0668: .word ov1_020EAAB8
+_020C0668: .word gPlaySelectedUnitIdx
 	arm_func_end FUN_ov1_020c05e4
 
 	arm_func_start FUN_ov1_020c066c
@@ -4589,14 +4589,14 @@ _020C0A68:
 	str r4, [r6, #0x338]
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_020C0A74: .word ov1_020EAAD8
+_020C0A74: .word gPlayEffectTimer
 _020C0A78: .word gUtilGame
 _020C0A7C: .word gGameData
 _020C0A80: .word gWirelessUtil
 _020C0A84: .word g3DFieldSprite
 _020C0A88: .word gAudioPlayer
 _020C0A8C: .word 0x00000BB8
-_020C0A90: .word ov1_020EAB04
+_020C0A90: .word gPlayGoalTimers
 _020C0A94: .word gBall
 	arm_func_end FUN_ov1_020c066c
 
@@ -4779,7 +4779,7 @@ FUN_ov1_020c0cc0: ; 0x020C0CC0
 	mov r2, #0x3e
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r4, pc}
-_020C0D14: .word ov1_020EAB04
+_020C0D14: .word gPlayGoalTimers
 	arm_func_end FUN_ov1_020c0cc0
 
 	arm_func_start FUN_ov1_020c0d18
@@ -4866,7 +4866,7 @@ _020C0E34:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020C0E40: .word gUtilGame
 _020C0E44: .word gAudioPlayer
-_020C0E48: .word ov1_020EAA98
+_020C0E48: .word gPlayHudAlertFlag
 _020C0E4C: .word 0x00000BB8
 _020C0E50: .word gGameData
 _020C0E54: .word gWirelessUtil
@@ -4888,7 +4888,7 @@ FUN_ov1_020c0e58: ; 0x020C0E58
 	mov r3, r2
 	mov r1, #7
 	str r12, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020C0EB8
 	mov r2, #3
@@ -4910,7 +4910,7 @@ _020C0EB8:
 	ldr r1, _020C0F44 ; =0x00010008
 	mov r3, r2
 	str r12, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020C0F0C
 	mov r2, #4
@@ -4934,7 +4934,7 @@ _020C0F0C:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
 _020C0F3C: .word gUtilGame
-_020C0F40: .word unk_020AF81C
+_020C0F40: .word gPlayLoader
 _020C0F44: .word 0x00010008
 _020C0F48: .word gGameData
 	arm_func_end FUN_ov1_020c0e58
@@ -4949,7 +4949,7 @@ FUN_ov1_020c0f4c: ; 0x020C0F4C
 	mov r3, r2
 	mov r1, #6
 	str r5, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020C1000
 	mov r0, #1
@@ -5031,7 +5031,7 @@ _020C1070:
 	mov r0, r4
 	bl FUN_ov1_020c0a98
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C1098: .word unk_020AF81C
+_020C1098: .word gPlayLoader
 _020C109C: .word gUtilGame
 _020C10A0: .word gGameData
 	arm_func_end FUN_ov1_020c0f4c
@@ -5058,7 +5058,7 @@ FUN_ov1_020c10a4: ; 0x020C10A4
 	mov r3, r6
 	mov r1, #7
 	str r12, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020C1144
 	mov r0, #2
@@ -5121,7 +5121,7 @@ _020C11C0:
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _020C11D4: .word gUtilGame
 _020C11D8: .word gBall
-_020C11DC: .word unk_020AF81C
+_020C11DC: .word gPlayLoader
 _020C11E0: .word gGameData
 	arm_func_end FUN_ov1_020c10a4
 
@@ -5242,7 +5242,7 @@ FUN_ov1_020c1304: ; 0x020C1304
 	ldr r7, _020C14D8 ; =0x0209AEC0
 	mov r9, r0
 	mov r0, r7
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r1, r0
 	and r2, r1, #0xff
 	ldr r0, [r8]
@@ -5262,17 +5262,17 @@ _020C13B8:
 	ldrb r0, [r7, #0x64]
 	cmp r0, #0
 	beq _020C1410
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	bl FUN_ov16_020f0a30
 	cmp r0, #0
 	beq _020C1410
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r1, r0
 	ldr r0, [r8]
 	bl FUN_ov132_02144d30
 	cmp r0, #0
 	beq _020C1410
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r2, r0
 	mov r0, r6
 	mov r3, r4
@@ -5434,7 +5434,7 @@ _020C15E0:
 	ldr r0, _020C165C ; =0x020AF81C
 	ldr r1, [r1, #0x1bc]
 	mov r3, r2
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020C1638
 	ldr r1, [r5]
@@ -5455,7 +5455,7 @@ _020C1644:
 	bl FUN_ov132_021447d0
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C1658: .word gUtilGame
-_020C165C: .word unk_020AF81C
+_020C165C: .word gPlayLoader
 	arm_func_end FUN_ov1_020c14dc
 
 	arm_func_start FUN_ov1_020c1660
@@ -5609,7 +5609,7 @@ _020C1830:
 	strb r2, [r5]
 	bl _ZN11AudioPlayer10playEffectEi
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C1874: .word ov1_020EAB04
+_020C1874: .word gPlayGoalTimers
 _020C1878: .word ov1_020EAA9D
 _020C187C: .word gAudioPlayer
 _020C1880: .word ov1_020EAA9C
@@ -5851,7 +5851,7 @@ _020C1B74:
 	mov r3, r5
 	mov r1, #4
 	str r12, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	mov r0, r4
 	mov r1, #0x65
@@ -5867,7 +5867,7 @@ _020C1BE4: .word gUtilGame
 _020C1BE8: .word gGameData
 _020C1BEC: .word gWirelessUtil
 _020C1BF0: .word gBgMenuManager
-_020C1BF4: .word unk_020AF81C
+_020C1BF4: .word gPlayLoader
 	arm_func_end FUN_ov1_020c1a00
 
 	arm_func_start FUN_ov1_020c1bf8
@@ -6498,7 +6498,7 @@ _020C2448:
 	ldrb r0, [r0, #0x64]
 	cmp r0, #0
 	beq _020C24B4
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	bl FUN_ov16_020f0a30
 	cmp r0, #0
 	beq _020C24B4
@@ -7024,7 +7024,7 @@ _020C2BD4:
 	mov r0, r6
 	bl FUN_0204451c
 	mov r0, r6
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	bne _020C2C30
 	mov r0, r4
@@ -7287,7 +7287,7 @@ _020C2F7C:
 	cmp r0, #0
 	beq _020C309C
 	ldrh r0, [r4, #0x5a]
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r7, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r7, r0
@@ -7430,7 +7430,7 @@ _020C318C: .word gWirelessUtil
 _020C3190: .word gGameData
 _020C3194: .word gUtilGame
 _020C3198: .word gAudioPlayer
-_020C319C: .word unk_020AF81C
+_020C319C: .word gPlayLoader
 _020C31A0: .word ov1_020EAAC8
 _020C31A4: .word ov1_020EAAE4
 _020C31A8: .word ov1_020EAAC0
@@ -7847,7 +7847,7 @@ _020C3738:
 	bl FUN_ov132_02149238
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020C3758: .word gUtilGame
-_020C375C: .word ov1_020EAAB8
+_020C375C: .word gPlaySelectedUnitIdx
 _020C3760: .word gBgMenuManager
 _020C3764: .word unk_0209A070
 _020C3768: .word unk_0209A128
@@ -7908,7 +7908,7 @@ _020C3828: .word g3DFieldSprite
 _020C382C: .word g3DGameEffect
 _020C3830: .word gBgMenuManager
 _020C3834: .word unk_0209A070
-_020C3838: .word ov1_020EAAB8
+_020C3838: .word gPlaySelectedUnitIdx
 	arm_func_end FUN_ov1_020c377c
 
 	arm_func_start FUN_ov1_020c383c
@@ -7935,7 +7935,7 @@ FUN_ov1_020c383c: ; 0x020C383C
 	bl FUN_ov1_020cbdf0
 	ldr r0, _020C38DC ; =0x0209AEC0
 	strb r5, [r4, #0x10]
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r2, r7, #0x8c
 	add r2, r2, r0, lsl #7
 	ldrb r1, [r4, #0x13]
@@ -7952,7 +7952,7 @@ FUN_ov1_020c383c: ; 0x020C383C
 	strb r0, [r3, #7]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020C38D4: .word unk_0209A4E4
-_020C38D8: .word ov1_020EAAB0
+_020C38D8: .word gPlayHudEnabled
 _020C38DC: .word gWirelessUtil
 	arm_func_end FUN_ov1_020c383c
 
@@ -7996,11 +7996,11 @@ _020C3950:
 	streqb r0, [r4, #0x12]
 _020C396C:
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r5, r0
 	ldr r0, _020C3A20 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r5, r0
 	beq _020C3998
 	add r0, sp, #0x2c
@@ -8019,7 +8019,7 @@ _020C3998:
 	add r0, r4, #0xc
 	bl FUN_ov1_020cbdd0
 	ldr r0, _020C3A20 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r2, r7, #0x8c
 	add r2, r2, r0, lsl #7
 	ldrb r1, [r4, #0x13]
@@ -8039,7 +8039,7 @@ _020C3998:
 	add sp, sp, #0x10
 	bx lr
 _020C3A14: .word unk_0209A4E4
-_020C3A18: .word ov1_020EAAB0
+_020C3A18: .word gPlayHudEnabled
 _020C3A1C: .word gUtilGame
 _020C3A20: .word gWirelessUtil
 	arm_func_end FUN_ov1_020c38e0
@@ -8071,7 +8071,7 @@ FUN_ov1_020c3a24: ; 0x020C3A24
 	add r0, r4, #0xc
 	bl FUN_ov1_020cbd94
 	ldr r0, _020C3AF4 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r2, r7, #0x8c
 	add r2, r2, r0, lsl #7
 	ldrb r1, [r4, #0x13]
@@ -8097,7 +8097,7 @@ FUN_ov1_020c3a24: ; 0x020C3A24
 	streqb r6, [r7, #0x89]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020C3AEC: .word unk_0209A4E4
-_020C3AF0: .word ov1_020EAAB0
+_020C3AF0: .word gPlayHudEnabled
 _020C3AF4: .word gWirelessUtil
 	arm_func_end FUN_ov1_020c3a24
 
@@ -8137,7 +8137,7 @@ FUN_ov1_020c3b44: ; 0x020C3B44
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, _020C3BD0 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r2, r4, #0x8c
 	ldrb r1, [r4, #0x88]
 	add r0, r2, r0, lsl #7
@@ -8493,7 +8493,7 @@ _020C401C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C403C: .word gGameData
 _020C4040: .word gWirelessUtil
-_020C4044: .word ov1_020EAAC4
+_020C4044: .word gPlayHudAlpha
 _020C4048: .word gUtilGame
 	arm_func_end FUN_ov1_020c3bd4
 
@@ -9484,7 +9484,7 @@ _020C4E00:
 _020C4E34: .word ov1_020EAB14
 _020C4E38: .word gBall
 _020C4E3C: .word gUtilGame
-_020C4E40: .word ov1_020EAAC4
+_020C4E40: .word gPlayHudAlpha
 	arm_func_end FUN_ov1_020c4cec
 
 	arm_func_start FUN_ov1_020c4e44
@@ -9584,7 +9584,7 @@ _020C4F60:
 _020C4F94: .word ov1_020EAB14
 _020C4F98: .word gBall
 _020C4F9C: .word gUtilGame
-_020C4FA0: .word ov1_020EAAC4
+_020C4FA0: .word gPlayHudAlpha
 	arm_func_end FUN_ov1_020c4e50
 
 	arm_func_start FUN_ov1_020c4fa4
@@ -9754,7 +9754,7 @@ _020C51F0:
 _020C5204: .word ov1_020EAB14
 _020C5208: .word gBall
 _020C520C: .word gUtilGame
-_020C5210: .word ov1_020EAAC4
+_020C5210: .word gPlayHudAlpha
 _020C5214: .word g3DFieldSprite
 	arm_func_end FUN_ov1_020c4fa4
 
@@ -9863,8 +9863,8 @@ _020C5368:
 _020C5398: .word ov1_020EAB14
 _020C539C: .word gBall
 _020C53A0: .word gUtilGame
-_020C53A4: .word ov1_020EAAF4
-_020C53A8: .word ov1_020EAAC4
+_020C53A4: .word gPlayCounterValues
+_020C53A8: .word gPlayHudAlpha
 	arm_func_end FUN_ov1_020c5218
 
 	arm_func_start FUN_ov1_020c53ac
@@ -9955,7 +9955,7 @@ _020C54B4:
 _020C54E8: .word ov1_020EAB14
 _020C54EC: .word gBall
 _020C54F0: .word gUtilGame
-_020C54F4: .word ov1_020EAAC4
+_020C54F4: .word gPlayHudAlpha
 	arm_func_end FUN_ov1_020c53ac
 
 	arm_func_start FUN_ov1_020c54f8
@@ -10014,7 +10014,7 @@ _020C555C:
 	ldmfd sp!, {r4, r5, r6, pc}
 _020C55C4: .word ov1_020EAB14
 _020C55C8: .word gBall
-_020C55CC: .word ov1_020EAAC4
+_020C55CC: .word gPlayHudAlpha
 _020C55D0: .word gLogicThink
 	arm_func_end FUN_ov1_020c54f8
 
@@ -10294,7 +10294,7 @@ _020C5988:
 _020C59BC: .word ov1_020EAB14
 _020C59C0: .word gUtilGame
 _020C59C4: .word gBall
-_020C59C8: .word ov1_020EAAC4
+_020C59C8: .word gPlayHudAlpha
 	arm_func_end FUN_ov1_020c56e0
 
 	arm_func_start FUN_ov1_020c59cc
@@ -10328,7 +10328,7 @@ FUN_ov1_020c59cc: ; 0x020C59CC
 	str r1, [r0]
 	ldmfd sp!, {r4, r5, r6, pc}
 _020C5A3C: .word gUtilGame
-_020C5A40: .word ov1_020EAAC4
+_020C5A40: .word gPlayHudAlpha
 	arm_func_end FUN_ov1_020c59cc
 
 	arm_func_start FUN_ov1_020c5a44
@@ -10345,7 +10345,7 @@ FUN_ov1_020c5a44: ; 0x020C5A44
 	add r1, r1, #1
 	str r1, [r0]
 	bx lr
-_020C5A74: .word ov1_020EAAC4
+_020C5A74: .word gPlayHudAlpha
 	arm_func_end FUN_ov1_020c5a44
 
 	arm_func_start FUN_ov1_020c5a78
@@ -10377,7 +10377,7 @@ FUN_ov1_020c5a78: ; 0x020C5A78
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C5ADC: .word gBall
 _020C5AE0: .word gUtilGame
-_020C5AE4: .word ov1_020EAAC4
+_020C5AE4: .word gPlayHudAlpha
 	arm_func_end FUN_ov1_020c5a78
 
 	arm_func_start FUN_ov1_020c5ae8
@@ -10679,7 +10679,7 @@ _020C5EF8:
 	bl _ffix
 	str r0, [r7, #4]
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r9, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r9, r0
@@ -10736,7 +10736,7 @@ _020C5FC4:
 	bl _ffix
 	str r0, [r5, #4]
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r9, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r9, r0
@@ -10811,11 +10811,11 @@ FUN_ov1_020c60b4: ; 0x020C60B4
 	bl FUN_ov1_020cafd0
 	and r7, r0, #0xff
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r6, r0
 	ldr r0, _020C6120 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r6, r0
 	addne r0, r7, #4
 	movne r1, r0, lsr #0x1f
@@ -10868,11 +10868,11 @@ FUN_ov1_020c6124: ; 0x020C6124
 	bl FUN_ov1_020c4204
 	str r0, [sp, #0xc]
 	mov r0, r4
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r10, r0
 	ldr r0, _020C62D0 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r10, r0
 	beq _020C61D4
 	add r0, sp, #8
@@ -11009,11 +11009,11 @@ _020C63A8:
 	bl FUN_ov1_020cb0d0
 	and r8, r0, #0xff
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r7, r0
 	ldr r0, _020C6430 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r7, r0
 	addne r0, r8, #4
 	movne r1, r0, lsr #0x1f
@@ -11195,11 +11195,11 @@ _020C6658:
 	bl _ffix
 	str r0, [r7, #4]
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r5, r0
 	ldr r0, _020C6B60 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r5, r0
 	beq _020C6688
 	mov r0, r7
@@ -11245,7 +11245,7 @@ _020C66D0:
 	mov r1, r0, lsl #8
 	mov r0, #0
 	strh r1, [r7, #0x52]
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r5, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r5, r0
@@ -11312,7 +11312,7 @@ _020C6808:
 	bl _ffix
 	str r0, [r7, #0x1c]
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r5, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r5, r0
@@ -11563,7 +11563,7 @@ _020C6B94:
 	movs r6, r0
 	beq _020C6C68
 	mov r0, r5
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r10, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r10, r0
@@ -11642,7 +11642,7 @@ _020C6CA8:
 	mov r1, r4
 	bl FUN_ov1_020cb5f4
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r8, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r8, r0
@@ -11740,7 +11740,7 @@ _020C6E18:
 	movs r6, r0
 	beq _020C6F04
 	mov r0, r11
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r5, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r5, r0
@@ -11826,7 +11826,7 @@ _020C6F48:
 	mov r1, r4
 	bl FUN_ov1_020cb5f4
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r9, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r9, r0
@@ -11949,7 +11949,7 @@ _020C7104:
 	mov r1, r5
 	bl FUN_ov1_020cb5f4
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r9, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r9, r0
@@ -12124,7 +12124,7 @@ _020C73A4: .word unk_0209A2D8
 _020C73A8: .word unk_0209A2E0
 _020C73AC: .word unk_0209A2E8
 _020C73B0: .word ov1_020EAAC0
-_020C73B4: .word ov1_020EAAF4
+_020C73B4: .word gPlayCounterValues
 _020C73B8: .word g3DFieldSprite
 _020C73BC: .word unk_0209A4E4
 	arm_func_end FUN_ov1_020c70d4
@@ -12153,7 +12153,7 @@ _020C73EC:
 	mov r1, r4
 	bl FUN_ov1_020cb5f4
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r8, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r8, r0
@@ -12243,7 +12243,7 @@ _020C755C: .word unk_0209A2E0
 _020C7560: .word unk_0209A2E8
 _020C7564: .word gUtilGame
 _020C7568: .word ov1_020EAAC0
-_020C756C: .word ov1_020EAAF4
+_020C756C: .word gPlayCounterValues
 _020C7570: .word unk_0209A4E4
 	arm_func_end FUN_ov1_020c73c0
 
@@ -12271,7 +12271,7 @@ _020C75A0:
 	mov r1, r4
 	bl FUN_ov1_020cb5f4
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r8, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r8, r0
@@ -12299,7 +12299,7 @@ _020C761C:
 	ldrb r1, [r6, #0x20]
 	ldr r0, _020C7774 ; =0x0209AEC0
 	strh r1, [r7, #0x5a]
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldrb r1, [r6, #0x20]
 	cmp r1, r0
 	moveq r0, #1
@@ -12308,7 +12308,7 @@ _020C761C:
 	tst r0, #0xff
 	bne _020C767C
 	ldrh r0, [r7, #0x5a]
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r4, r0
@@ -12420,11 +12420,11 @@ _020C77D8:
 	mov r1, r4
 	bl FUN_ov1_020cb5f4
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r6, r0
 	ldr r0, _020C78D8 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r6, r0
 	beq _020C784C
 	mov r0, r4
@@ -12536,7 +12536,7 @@ _020C7910:
 	bl FUN_ov132_021430b4
 	mov r8, r0
 	mov r0, r5
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r4, r0
@@ -12609,11 +12609,11 @@ FUN_ov1_020c7a64: ; 0x020C7A64
 	mov r1, r5
 	bl FUN_ov1_020cb5f4
 	mov r0, r6
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r9, r0
 	ldr r0, _020C7F28 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r9, r0
 	beq _020C7AFC
 	mov r0, r5
@@ -12680,11 +12680,11 @@ _020C7AFC:
 	mov r2, #0x2c
 	bl MI_CpuCopy8
 	mov r0, r6
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r6, r0
 	ldr r0, _020C7F28 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r6, r0
 	beq _020C7BFC
 	mov r0, r5
@@ -12759,11 +12759,11 @@ _020C7CC0:
 	add r0, r7, #0x28
 	bl FUN_ov1_020cb97c
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r5, r0
 	ldr r0, _020C7F28 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r5, r0
 	beq _020C7D04
 	mov r0, r6
@@ -12921,7 +12921,7 @@ _020C7F30: .word unk_0209A2D8
 _020C7F34: .word unk_0209A2E0
 _020C7F38: .word unk_0209A2E8
 _020C7F3C: .word gGameData
-_020C7F40: .word ov1_020EAAF4
+_020C7F40: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020c7a64
 
 	arm_func_start FUN_ov1_020c7f44
@@ -12955,7 +12955,7 @@ FUN_ov1_020c7f90: ; 0x020C7F90
 	mov r5, r0
 	ldr r0, _020C7FC4 ; =0x0209AEC0
 	strh r1, [r5, #0x56]
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldrb r1, [r4]
 	cmp r1, r0
 	moveq r0, #1
@@ -12974,11 +12974,11 @@ FUN_ov1_020c7fc8: ; 0x020C7FC8
 	mov r1, r6
 	bl FUN_ov1_020cb5f4
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r5, r0
 	ldr r0, _020C8094 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r5, r0
 	beq _020C8040
 	mov r0, r6
@@ -13059,7 +13059,7 @@ _020C80F4:
 	streq r1, [r0]
 	streq r1, [r0, #4]
 	ldmfd sp!, {r4, pc}
-_020C8120: .word ov1_020EAB04
+_020C8120: .word gPlayGoalTimers
 	arm_func_end FUN_ov1_020c80b0
 
 	arm_func_start FUN_ov1_020c8124
@@ -13210,7 +13210,7 @@ _020C8300:
 	str r1, [r0, #4]
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020C831C: .word ov1_020EAAF4
+_020C831C: .word gPlayCounterValues
 _020C8320: .word gUtilGame
 _020C8324: .word 0x000001F9
 _020C8328: .word ov1_020EAAFC
@@ -13234,7 +13234,7 @@ FUN_ov1_020c832c: ; 0x020C832C
 	moveq r1, #1
 	streqb r1, [r0, #0x1d]
 	bx lr
-_020C836C: .word ov1_020EAADC
+_020C836C: .word gPlayStatusFlags
 	arm_func_end FUN_ov1_020c832c
 
 	arm_func_start FUN_ov1_020c8370
@@ -13572,7 +13572,7 @@ _020C881C:
 	add r1, r6, #4
 	bl FUN_ov1_020c6438
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_020C882C: .word ov1_020EAAE0
+_020C882C: .word gPlayEventState
 _020C8830: .word unk_0209A4E0
 _020C8834: .word gGameData
 _020C8838: .word gUtilGame
@@ -13681,7 +13681,7 @@ _020C899C: .word gGameData
 _020C89A0: .word gWirelessUtil
 _020C89A4: .word unk_0209A108
 _020C89A8: .word unk_0209A4E4
-_020C89AC: .word ov1_020EAABC
+_020C89AC: .word gPlayTeamBannerFlags
 	arm_func_end FUN_ov1_020c8844
 
 	arm_func_start FUN_ov1_020c89b0
@@ -13711,7 +13711,7 @@ FUN_ov1_020c89b0: ; 0x020C89B0
 	b _020C8A18
 _020C8A0C:
 	mov r0, r5
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 _020C8A18:
 	ldr r1, _020C95CC ; =0x020EAABC
@@ -14405,7 +14405,7 @@ _020C93AC:
 	cmp r7, #0
 	str r0, [r6, #0x2b8]
 	beq _020C93F8
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r4, r0
 _020C93F8:
 	and r2, r5, #0xff
@@ -14455,7 +14455,7 @@ _020C9480:
 	movne r10, #0
 	cmp r10, #0
 	beq _020C94AC
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r4, r0
 _020C94AC:
 	ldr r0, [r7]
@@ -14537,8 +14537,8 @@ _020C95B0:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C95C4: .word gUtilGame
 _020C95C8: .word gGameData
-_020C95CC: .word ov1_020EAABC
-_020C95D0: .word ov1_020EAAF4
+_020C95CC: .word gPlayTeamBannerFlags
+_020C95D0: .word gPlayCounterValues
 _020C95D4: .word ov1_020EAAC0
 _020C95D8: .word 0x000001F6
 _020C95DC: .word 0x000001F9
@@ -14572,10 +14572,10 @@ FUN_ov1_020c95e8: ; 0x020C95E8
 	cmp r5, #0
 	bne _020C9688
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r5, r0
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	sub r0, r0, #1
 	add r0, r6, r0
 	ldrb r1, [r0, #0x14]
@@ -14630,7 +14630,7 @@ _020C9710:
 	cmp r2, r8
 	blt _020C9700
 	ldr r0, _020C9D78 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r1, r9, #0x8c
 	add r0, r1, r0, lsl #7
 	add r7, r0, r4, lsl #3
@@ -14753,11 +14753,11 @@ _020C98D0:
 	bl _ffix
 	str r0, [sp, #0x8]
 	mov r0, #0x0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	ldr r0, _020C9D78 ; = 0209AEC0h
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	beq _020C9904
 	add r0, sp, #0xc
@@ -14845,11 +14845,11 @@ _020C9A24:
 	bl _ffix
 	str r0, [sp, #0x8]
 	mov r0, #0x0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	ldr r0, _020C9D78 ; =0209AEC0h
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	beq _020C9A58
 	add r0, sp, #0xc
@@ -14915,11 +14915,11 @@ _020C9B20:
 	bl _ffix
 	str r0, [sp, #0x8]
 	mov r0, #0x0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	ldr r0, _020C9D78 ; = 0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	beq _020C9B54
 	add r0, sp, #0xc
@@ -14975,11 +14975,11 @@ _020C9BF8:
 	bl _ffix
 	str r0, [sp, #0x8]
 	mov r0, #0x0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	ldr r0, _020C9D78 ; = 0209AEC0h
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	beq _020C9C2C
 	add r0, sp, #0xc
@@ -15050,7 +15050,7 @@ _020C9D04:
 	bl _ffix
 	str r0, [sp, #0x8]
 	mov r0, r4
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r10, r0
 	beq _020C9D2C
 	add r0, sp, #0xc
@@ -15083,7 +15083,7 @@ _020C9D60:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C9D78: .word gWirelessUtil
 _020C9D7C: .word unk_0209A4E0
-_020C9D80: .word ov1_020EAABC
+_020C9D80: .word gPlayTeamBannerFlags
 _020C9D84: .word gUtilGame
 	arm_func_end FUN_ov1_020c95e8
 
@@ -15118,7 +15118,7 @@ _020C9DE4:
 	tst r1, r0, lsl r11
 	beq _020CA248
 	ldr r0, _020CA6C4 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r11, r0
 	beq _020CA248
 	ldr r0, [sp, #8]
@@ -15132,7 +15132,7 @@ _020C9DE4:
 	mov r1, r2, asr #4
 	and r1, r1, #0xff
 	str r1, [sp, #4]
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	ldr r2, _020CA6CC ; =0x020EAABC
 	str r0, [sp, #0xc]
 	ldrb r1, [r2, r11]
@@ -15286,11 +15286,11 @@ _020CA050:
 	bl _ffix
 	str r0, [sp, #0x1c]
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	ldr r0, _020CA6C4 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	beq _020CA084
 	add r0, sp, #0x20
@@ -15379,11 +15379,11 @@ _020CA1A4:
 	bl _ffix
 	str r0, [sp, #0x1c]
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	ldr r0, _020CA6C4 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	beq _020CA1D8
 	add r0, sp, #0x20
@@ -15432,7 +15432,7 @@ _020CA24C:
 	mov r0, #0
 	ldrb r1, [r1, #0x13]
 	str r1, [sp, #0x14]
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	ldr r3, _020CA6CC ; =0x020EAABC
 	mov r0, #0
@@ -15584,11 +15584,11 @@ _020CA48C:
 	bl _ffix
 	str r0, [sp, #0x1c]
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	ldr r0, _020CA6C4 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	beq _020CA4C0
 	add r0, sp, #0x20
@@ -15695,11 +15695,11 @@ _020CA624:
 	bl _ffix
 	str r0, [sp, #0x1c]
 	mov r0, #0
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r5, r0
 	ldr r0, _020CA6C4 ; =0x0209AEC0
-	bl FUN_02046730
-	bl FUN_ov16_020f085c
+	bl _ZN13CWirelessUtil11getLocalAidEv
+	bl _Z19GetTeamByWirelessIdi
 	cmp r5, r0
 	beq _020CA658
 	add r0, sp, #0x20
@@ -15738,7 +15738,7 @@ _020CA6BC:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020CA6C4: .word gWirelessUtil
 _020CA6C8: .word unk_0209A4E0
-_020CA6CC: .word ov1_020EAABC
+_020CA6CC: .word gPlayTeamBannerFlags
 	arm_func_end FUN_ov1_020c9d88
 
 	arm_func_start FUN_ov1_020ca6d0
@@ -15792,7 +15792,7 @@ _020CA770:
 	bl FUN_02046744
 	str r0, [sp]
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r11, r0
 	mov r5, #3
 	mov r4, #0
@@ -16005,8 +16005,8 @@ _020CAA38:
 	ldr r0, [r0, #4]
 	strb r0, [r4, #0x1a]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020CAA60: .word ov1_020EAACC
-_020CAA64: .word ov1_020EAAF4
+_020CAA60: .word gPlayMarkerTimer
+_020CAA64: .word gPlayCounterValues
 _020CAA68: .word gUtilGame
 _020CAA6C: .word 0x000001F9
 _020CAA70: .word ov1_020EAAFC
@@ -16115,12 +16115,12 @@ _020CABC4:
 _020CABCC: .word gWirelessUtil
 _020CABD0: .word unk_0209A4E0
 _020CABD4: .word unk_0209A4E4
-_020CABD8: .word ov1_020EAAC4
+_020CABD8: .word gPlayHudAlpha
 _020CABDC: .word gGameData
-_020CABE0: .word ov1_020EAAE0
-_020CABE4: .word ov1_020EAB04
-_020CABE8: .word ov1_020EAACC
-_020CABEC: .word ov1_020EAADC
+_020CABE0: .word gPlayEventState
+_020CABE4: .word gPlayGoalTimers
+_020CABE8: .word gPlayMarkerTimer
+_020CABEC: .word gPlayStatusFlags
 	arm_func_end FUN_ov1_020caa74
 
 	arm_func_start FUN_ov1_020cabf0
@@ -18606,7 +18606,7 @@ _020CC738:
 _020CC744: .word ov1_020EAAC8
 _020CC748: .word ov1_020EAAE4
 _020CC74C: .word gBall
-_020CC750: .word ov1_020EAB04
+_020CC750: .word gPlayGoalTimers
 _020CC754: .word gUtilGame
 _020CC758: .word unk_0209A128
 _020CC75C: .word 0x00007FE0
@@ -18621,7 +18621,7 @@ FUN_ov1_020cc760: ; 0x020CC760
 	ldr r0, [r4]
 	bl FUN_ov1_020dc708
 	ldr r0, _020CC8DC ; =0x020AF81C
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	addne sp, sp, #0x18
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -18714,7 +18714,7 @@ _020CC8C4:
 	add sp, sp, #0x18
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020CC8D8: .word unk_0209A128
-_020CC8DC: .word unk_020AF81C
+_020CC8DC: .word gPlayLoader
 _020CC8E0: .word gGameData
 _020CC8E4: .word 0x0000319F
 	arm_func_end FUN_ov1_020cc760
@@ -18856,9 +18856,9 @@ _020CCA38:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020CCAD0: .word g3DFieldSprite
 _020CCAD4: .word gUtilGame
-_020CCAD8: .word ov1_020EAAF0
-_020CCADC: .word ov1_020EAAEC
-_020CCAE0: .word ov1_020EAAE8
+_020CCAD8: .word gPlayHudPos0
+_020CCADC: .word gPlayHudPos1
+_020CCAE0: .word gPlayHudPos2
 	arm_func_end FUN_ov1_020cc964
 
 	arm_func_start FUN_ov1_020ccae4
@@ -20169,7 +20169,7 @@ _020CDD34:
 	add sp, sp, #0x2c
 	ldmfd sp!, {r3, r4, pc}
 _020CDDBC: .word g3DFieldSprite
-_020CDDC0: .word ov1_020EAAF0
+_020CDDC0: .word gPlayHudPos0
 _020CDDC4: .word gBgMenuManager
 	arm_func_end FUN_ov1_020cdcfc
 
@@ -20232,7 +20232,7 @@ _020CDE18:
 	ldmfd sp!, {r3, r4, pc}
 _020CDEA0: .word gUtilGame
 _020CDEA4: .word g3DFieldSprite
-_020CDEA8: .word ov1_020EAAEC
+_020CDEA8: .word gPlayHudPos1
 _020CDEAC: .word gBgMenuManager
 	arm_func_end FUN_ov1_020cddc8
 
@@ -20295,7 +20295,7 @@ _020CDF00:
 	ldmfd sp!, {r3, r4, pc}
 _020CDF88: .word gUtilGame
 _020CDF8C: .word g3DFieldSprite
-_020CDF90: .word ov1_020EAAE8
+_020CDF90: .word gPlayHudPos2
 _020CDF94: .word gBgMenuManager
 	arm_func_end FUN_ov1_020cdeb0
 
@@ -20416,7 +20416,7 @@ FUN_ov1_020ce120: ; 0x020CE120
 	bl FUN_02046744
 	mov r11, r0
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r6, [r5, #0x564]
 	mov r8, r0
 	cmp r6, #0
@@ -20500,7 +20500,7 @@ _020CE270:
 	add sp, sp, #0x2c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020CE280: .word gWirelessUtil
-_020CE284: .word ov1_020EAADC
+_020CE284: .word gPlayStatusFlags
 _020CE288: .word gBgMenuManager
 	arm_func_end FUN_ov1_020ce120
 
@@ -21017,7 +21017,7 @@ FUN_ov1_020ce940: ; 0x020CE940
 	mov r0, #0x1e
 	str r0, [r6, #0x50]
 	ldmfd sp!, {r4, r5, r6, pc}
-_020CE994: .word ov1_020EAB04
+_020CE994: .word gPlayGoalTimers
 _020CE998: .word g3DFieldSprite
 	arm_func_end FUN_ov1_020ce940
 
@@ -21040,7 +21040,7 @@ FUN_ov1_020ce99c: ; 0x020CE99C
 	mov r0, #0
 	str r0, [r4, #0x50]
 	ldmfd sp!, {r4, pc}
-_020CE9E0: .word ov1_020EAB04
+_020CE9E0: .word gPlayGoalTimers
 _020CE9E4: .word g3DFieldSprite
 	arm_func_end FUN_ov1_020ce99c
 
@@ -21123,7 +21123,7 @@ _020CEAF4:
 	tst r5, #0x300
 	beq _020CEB40
 	ldr r0, _020CEBE0 ; =0x020AF81C
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	ldreq r0, [r7, #0x2c4]
 	addeq r0, r0, #1
@@ -21182,11 +21182,11 @@ _020CEBB8:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020CEBD8: .word unk_0209A3E0
 _020CEBDC: .word gAudioPlayer
-_020CEBE0: .word unk_020AF81C
+_020CEBE0: .word gPlayLoader
 _020CEBE4: .word gUtilGame
 _020CEBE8: .word 0x00000CF3
-_020CEBEC: .word unk_0209A12C
-_020CEBF0: .word unk_0209A140
+_020CEBEC: .word gPlayFrameCount
+_020CEBF0: .word gPlayEventCount
 	arm_func_end FUN_ov1_020cea38
 
 	arm_func_start FUN_ov1_020cebf4
@@ -21248,7 +21248,7 @@ _020CECB8:
 	cmp r9, #2
 	blt _020CEC14
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020CECC4: .word ov1_020EAB04
+_020CECC4: .word gPlayGoalTimers
 _020CECC8: .word gBall
 _020CECCC: .word gUtilGame
 	arm_func_end FUN_ov1_020cebf4
@@ -22260,7 +22260,7 @@ FUN_ov1_020cfa80: ; 0x020CFA80
 _020CFAC4:
 	mov r0, #0
 	bx lr
-_020CFACC: .word ov1_020EAAF0
+_020CFACC: .word gPlayHudPos0
 	arm_func_end FUN_ov1_020cfa80
 
 	arm_func_start FUN_ov1_020cfad0
@@ -22350,9 +22350,9 @@ _020CFBCC:
 	bl _ZN14CBgMenuManager9setBoundsE12EngineSelectiiiii
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_020CFC20: .word ov1_020EAAEC
-_020CFC24: .word ov1_020EAAE8
-_020CFC28: .word ov1_020EAAF0
+_020CFC20: .word gPlayHudPos1
+_020CFC24: .word gPlayHudPos2
+_020CFC28: .word gPlayHudPos0
 _020CFC2C: .word gBgMenuManager
 	arm_func_end FUN_ov1_020cfad0
 
@@ -22378,7 +22378,7 @@ FUN_ov1_020cfc30: ; 0x020CFC30
 _020CFC74:
 	mov r0, #0
 	bx lr
-_020CFC7C: .word ov1_020EAAEC
+_020CFC7C: .word gPlayHudPos1
 	arm_func_end FUN_ov1_020cfc30
 
 	arm_func_start FUN_ov1_020cfc80
@@ -22403,7 +22403,7 @@ FUN_ov1_020cfc80: ; 0x020CFC80
 _020CFCC4:
 	mov r0, #0
 	bx lr
-_020CFCCC: .word ov1_020EAAE8
+_020CFCCC: .word gPlayHudPos2
 	arm_func_end FUN_ov1_020cfc80
 
 	arm_func_start FUN_ov1_020cfcd0
@@ -22494,9 +22494,9 @@ _020CFD2C:
 	bl _ZN14CBgMenuManager9setBoundsE12EngineSelectiiiii
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_020CFE20: .word ov1_020EAAF0
-_020CFE24: .word ov1_020EAAE8
-_020CFE28: .word ov1_020EAAEC
+_020CFE20: .word gPlayHudPos0
+_020CFE24: .word gPlayHudPos2
+_020CFE28: .word gPlayHudPos1
 _020CFE2C: .word gBgMenuManager
 	arm_func_end FUN_ov1_020cfcd0
 
@@ -22588,9 +22588,9 @@ _020CFE8C:
 	bl _ZN14CBgMenuManager9setBoundsE12EngineSelectiiiii
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_020CFF80: .word ov1_020EAAF0
-_020CFF84: .word ov1_020EAAEC
-_020CFF88: .word ov1_020EAAE8
+_020CFF80: .word gPlayHudPos0
+_020CFF84: .word gPlayHudPos1
+_020CFF88: .word gPlayHudPos2
 _020CFF8C: .word gBgMenuManager
 	arm_func_end FUN_ov1_020cfe30
 
@@ -22893,7 +22893,7 @@ _020D038C:
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
 	bne _020D03DC
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _020D0438
 _020D03DC:
@@ -22928,11 +22928,11 @@ _020D0438:
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
 	bne _020D0454
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _020D0464
 _020D0454:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	bl FUN_ov1_020dc150
 	cmp r0, #0
 	bne _020D0474
@@ -23764,7 +23764,7 @@ _020D0FF8: .word 0x000001F9
 _020D0FFC: .word gAudioPlayer
 _020D1000: .word gGameData
 _020D1004: .word ov1_020EAAFC
-_020D1008: .word ov1_020EAAF4
+_020D1008: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020d0ecc
 
 	arm_func_start FUN_ov1_020d100c
@@ -25405,7 +25405,7 @@ _020D27F0: .word gUtilGame
 _020D27F4: .word gAudioPlayer
 _020D27F8: .word gLogicThink
 _020D27FC: .word gGameData
-_020D2800: .word ov1_020EAAF4
+_020D2800: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020d24d8
 
 	arm_func_start FUN_ov1_020d2804
@@ -25868,7 +25868,7 @@ _020D2E68:
 	ldmfd sp!, {r3, r4, r5, pc}
 _020D2EA0: .word gBgMenuManager
 _020D2EA4: .word gGameData
-_020D2EA8: .word ov1_020EAAF4
+_020D2EA8: .word gPlayCounterValues
 _020D2EAC: .word gAudioPlayer
 	arm_func_end FUN_ov1_020d2d44
 
@@ -26330,7 +26330,7 @@ _020D3508: .word gUtilGame
 _020D350C: .word gAudioPlayer
 _020D3510: .word gLogicThink
 _020D3514: .word gGameData
-_020D3518: .word ov1_020EAAF4
+_020D3518: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020d32c0
 
 	arm_func_start FUN_ov1_020d351c
@@ -26465,7 +26465,7 @@ _020D36C0:
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D36EC: .word gBgMenuManager
-_020D36F0: .word ov1_020EAB04
+_020D36F0: .word gPlayGoalTimers
 _020D36F4: .word gGameData
 	arm_func_end FUN_ov1_020d3590
 
@@ -26877,7 +26877,7 @@ _020D3C9C:
 _020D3CBC: .word gUtilGame
 _020D3CC0: .word gAudioPlayer
 _020D3CC4: .word gGameData
-_020D3CC8: .word ov1_020EAAF4
+_020D3CC8: .word gPlayCounterValues
 _020D3CCC: .word ov1_020EAAC0
 _020D3CD0: .word gLogicThink
 	arm_func_end FUN_ov1_020d3974
@@ -27581,7 +27581,7 @@ _020D46F4: .word gUtilGame
 _020D46F8: .word gBgMenuManager
 _020D46FC: .word gAudioPlayer
 _020D4700: .word gGameData
-_020D4704: .word ov1_020EAAF4
+_020D4704: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020d4498
 
 	arm_func_start FUN_ov1_020d4708
@@ -27609,7 +27609,7 @@ FUN_ov1_020d473c: ; 0x020D473C
 	bl FUN_02046744
 	mov r5, r0
 	mov r0, r4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r4, #0
 	ldr r2, _020D47A0 ; =0x020EAADC
 	mov r3, #1
@@ -27631,7 +27631,7 @@ _020D478C:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
 _020D479C: .word gWirelessUtil
-_020D47A0: .word ov1_020EAADC
+_020D47A0: .word gPlayStatusFlags
 	arm_func_end FUN_ov1_020d473c
 
 	arm_func_start FUN_ov1_020d47a4
@@ -28373,7 +28373,7 @@ FUN_ov1_020d51bc: ; 0x020D51BC
 	ldr r12, _020D51DC ; =FUN_ov0_020e4c08
 	bx r12
 _020D51D4: .word g3DFieldSprite
-_020D51D8: .word ov1_020EAAF4
+_020D51D8: .word gPlayCounterValues
 _020D51DC: .word FUN_ov0_020e4c08
 	arm_func_end FUN_ov1_020d51bc
 
@@ -29506,7 +29506,7 @@ FUN_ov1_020d61a0: ; 0x020D61A0
 _020D61E4:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
-_020D61EC: .word ov1_020EAAF4
+_020D61EC: .word gPlayCounterValues
 _020D61F0: .word gLogicThink
 	arm_func_end FUN_ov1_020d61a0
 
@@ -29527,10 +29527,10 @@ FUN_ov1_020d61f4: ; 0x020D61F4
 	ldr r1, _020D6240 ; =0x00010006
 	mov r3, r2
 	str r2, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	ldmfd sp!, {r3, pc}
 _020D6238: .word gUtilGame
-_020D623C: .word unk_020AF81C
+_020D623C: .word gPlayLoader
 _020D6240: .word 0x00010006
 	arm_func_end FUN_ov1_020d61f4
 
@@ -29561,7 +29561,7 @@ _020D6290:
 	ldr r1, _020D6314 ; =0x00010005
 	mov r3, r2
 	str r2, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, pc}
@@ -29590,7 +29590,7 @@ _020D6300:
 	bl FUN_ov1_020c05b0
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
-_020D6310: .word unk_020AF81C
+_020D6310: .word gPlayLoader
 _020D6314: .word 0x00010005
 _020D6318: .word gUtilGame
 _020D631C: .word gGameData
@@ -29648,7 +29648,7 @@ _020D63C4:
 	ldr r1, _020D6440 ; =0x00010003
 	mov r3, r2
 	str r2, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, _020D6444 ; =0x020A0640
@@ -29675,7 +29675,7 @@ _020D6418:
 	bl FUN_ov1_020e39b8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D6438: .word gUtilGame
-_020D643C: .word unk_020AF81C
+_020D643C: .word gPlayLoader
 _020D6440: .word 0x00010003
 _020D6444: .word gGameData
 _020D6448: .word gWirelessUtil
@@ -29731,7 +29731,7 @@ _020D64E0:
 	mov r2, r7
 	mov r3, r7
 	str r7, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
@@ -29739,7 +29739,7 @@ _020D64E0:
 	mov r3, r7
 	add r1, r5, #2
 	str r7, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	ldr r0, _020D6578 ; 0x02099EF0
 	ldr r0, [r0]
 	bl FUN_ov132_021434f8
@@ -29764,7 +29764,7 @@ _020D656C:
 	bl FUN_ov1_020c05b0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D6578: .word gUtilGame
-_020D657C: .word unk_020AF81C
+_020D657C: .word gPlayLoader
 _020D6580: .word 0x00010003
 _020D6584: .word gGameData
 _020D6588: .word gWirelessUtil
@@ -29785,7 +29785,7 @@ FUN_ov1_020d658c: ; 0x020D658C
 	mov r2, r7
 	mov r3, r7
 	str r7, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -29836,7 +29836,7 @@ _020D6670:
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _020D6680: .word gUtilGame
-_020D6684: .word unk_020AF81C
+_020D6684: .word gPlayLoader
 _020D6688: .word 0x0001000A
 _020D668C: .word gGameData
 _020D6690: .word gWirelessUtil
@@ -29861,7 +29861,7 @@ FUN_ov1_020d6694: ; 0x020D6694
 	mov r3, r7
 	cmp r6, #0
 	str r7, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -29902,7 +29902,7 @@ _020D6760:
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _020D6770: .word gUtilGame
-_020D6774: .word unk_020AF81C
+_020D6774: .word gPlayLoader
 _020D6778: .word 0x00010004
 _020D677C: .word gGameData
 _020D6780: .word gWirelessUtil
@@ -29969,7 +29969,7 @@ _020D6848:
 	mov r2, r5
 	mov r3, r5
 	str r8, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020D689C
 	ldr r0, [r6, #4]
@@ -30074,7 +30074,7 @@ _020D69D0:
 	mov r2, r5
 	mov r3, r5
 	str r5, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, pc}
@@ -30144,7 +30144,7 @@ _020D6AC8:
 	mov r3, r9
 	moveq r5, #1
 	str r9, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, pc}
@@ -30192,7 +30192,7 @@ _020D6B6C:
 	mov r2, r5
 	mov r3, r5
 	str r5, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, pc}
@@ -30251,7 +30251,7 @@ _020D6C58:
 	mov r2, r5
 	mov r3, r5
 	str r8, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #1
 	bne _020D6CD4
 	ldr r0, [r6, #4]
@@ -30346,7 +30346,7 @@ _020D6DB0:
 	mov r2, r5
 	mov r3, r5
 	str r7, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020D6E00
 	ldr r0, [r6, #4]
@@ -30368,8 +30368,8 @@ _020D6E0C:
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _020D6E14: .word g3DFieldSprite
-_020D6E18: .word ov1_020EAAF4
-_020D6E1C: .word unk_020AF81C
+_020D6E18: .word gPlayCounterValues
+_020D6E1C: .word gPlayLoader
 _020D6E20: .word gUtilGame
 _020D6E24: .word gGameData
 _020D6E28: .word ov1_020EAAFC
@@ -30386,7 +30386,7 @@ FUN_ov1_020d6e3c: ; 0x020D6E3C
 	ldr r0, _020D6E84 ; =0x0209A2C0
 	ldr r0, [r0, #0x48]
 	bl _Z14GetUnitTeamIdxi
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r4, r0
 	ldr r0, _020D6E88 ; 0x02099EF0
 	add r2, sp, #0
@@ -30401,7 +30401,7 @@ FUN_ov1_020d6e3c: ; 0x020D6E3C
 	ldmfd sp!, {r3, r4, pc}
 _020D6E84: .word gBall
 _020D6E88: .word gUtilGame
-_020D6E8C: .word ov1_020EAAF4
+_020D6E8C: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020d6e3c
 
 	arm_func_start FUN_ov1_020d6e90
@@ -30415,7 +30415,7 @@ FUN_ov1_020d6e90: ; 0x020D6E90
 	ldr r1, _020D6EF0 ; =0x00010001
 	mov r3, r2
 	str r12, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	mov r0, r4
 	beq _020D6ED0
@@ -30431,7 +30431,7 @@ _020D6ED8:
 	bl FUN_ov1_020e39b8
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
-_020D6EEC: .word unk_020AF81C
+_020D6EEC: .word gPlayLoader
 _020D6EF0: .word 0x00010001
 _020D6EF4: .word g3DFieldSprite
 	arm_func_end FUN_ov1_020d6e90
@@ -30484,7 +30484,7 @@ _020D6F8C:
 _020D6F94: .word gGameData
 _020D6F98: .word gWirelessUtil
 _020D6F9C: .word gUtilGame
-_020D6FA0: .word ov1_020EAADC
+_020D6FA0: .word gPlayStatusFlags
 	arm_func_end FUN_ov1_020d6ef8
 
 	arm_func_start FUN_ov1_020d6fa4
@@ -30603,9 +30603,9 @@ _020D7140:
 	bl FUN_ov1_020d6e90
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-_020D7150: .word ov1_020EAAF4
+_020D7150: .word gPlayCounterValues
 _020D7154: .word gBall
-_020D7158: .word ov1_020EAB04
+_020D7158: .word gPlayGoalTimers
 _020D715C: .word gUtilGame
 _020D7160: .word gGameData
 	arm_func_end FUN_ov1_020d6fa4
@@ -30614,7 +30614,7 @@ _020D7160: .word gGameData
 FUN_ov1_020d7164: ; 0x020D7164
 	stmfd sp!, {r3, r4, lr}
 	sub sp, sp, #4
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r4, r0
 	ldr r0, _020D71A0 ; 0x02099EF0
 	add r2, sp, #0
@@ -30628,7 +30628,7 @@ FUN_ov1_020d7164: ; 0x020D7164
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
 _020D71A0: .word gUtilGame
-_020D71A4: .word ov1_020EAAF4
+_020D71A4: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020d7164
 
 	arm_func_start FUN_ov1_020d71a8
@@ -30664,7 +30664,7 @@ FUN_ov1_020d71a8: ; 0x020D71A8
 	bl FUN_ov1_020bf9f4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D7220: .word gUtilGame
-_020D7224: .word ov1_020EAAF4
+_020D7224: .word gPlayCounterValues
 _020D7228: .word gGameData
 	arm_func_end FUN_ov1_020d71a8
 
@@ -30672,7 +30672,7 @@ _020D7228: .word gGameData
 FUN_ov1_020d722c: ; 0x020D722C
 	stmfd sp!, {r3, r4, lr}
 	sub sp, sp, #4
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r4, r0
 	ldr r0, _020D7268 ; 0x02099EF0
 	add r2, sp, #0
@@ -30686,7 +30686,7 @@ FUN_ov1_020d722c: ; 0x020D722C
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
 _020D7268: .word gUtilGame
-_020D726C: .word ov1_020EAAF4
+_020D726C: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020d722c
 
 	arm_func_start FUN_ov1_020d7270
@@ -30724,7 +30724,7 @@ _020D72D0:
 	bl FUN_ov1_020d72f8
 	ldmfd sp!, {r4, pc}
 _020D72E8: .word ov1_020EAAE4
-_020D72EC: .word ov1_020EAAF4
+_020D72EC: .word gPlayCounterValues
 _020D72F0: .word ov1_020EAAC8
 _020D72F4: .word gUtilGame
 	arm_func_end FUN_ov1_020d7270
@@ -30820,7 +30820,7 @@ _020D7438:
 	ldr r1, _020D74D0 ; =0x00010003
 	mov r3, r2
 	str r2, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020D748C
 	ldr r0, _020D74C0 ; =0x020A0640
@@ -30852,11 +30852,11 @@ _020D7498:
 	bl FUN_ov1_020e39b8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D74B8: .word gUtilGame
-_020D74BC: .word ov1_020EAAF4
+_020D74BC: .word gPlayCounterValues
 _020D74C0: .word gGameData
 _020D74C4: .word g3DFieldSprite
 _020D74C8: .word gWirelessUtil
-_020D74CC: .word unk_020AF81C
+_020D74CC: .word gPlayLoader
 _020D74D0: .word 0x00010003
 	arm_func_end FUN_ov1_020d72f8
 
@@ -30911,7 +30911,7 @@ _020D751C:
 	bl FUN_ov1_020bea78
 	ldmfd sp!, {r4, r5, r6, pc}
 _020D7590: .word gUtilGame
-_020D7594: .word ov1_020EAAF4
+_020D7594: .word gPlayCounterValues
 _020D7598: .word g3DFieldSprite
 	arm_func_end FUN_ov1_020d74d4
 
@@ -30990,7 +30990,7 @@ _020D7680:
 	mov r2, r5
 	mov r3, r5
 	str r5, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020D76D8
 	ldr r0, _020D775C ; =0x020A0640
@@ -31041,10 +31041,10 @@ _020D7724:
 	bl FUN_ov1_020e4968
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020D7748: .word gUtilGame
-_020D774C: .word ov1_020EAAF4
+_020D774C: .word gPlayCounterValues
 _020D7750: .word 0x00010001
 _020D7754: .word 0x00010003
-_020D7758: .word unk_020AF81C
+_020D7758: .word gPlayLoader
 _020D775C: .word gGameData
 _020D7760: .word gWirelessUtil
 _020D7764: .word g3DFieldSprite
@@ -31078,7 +31078,7 @@ FUN_ov1_020d7768: ; 0x020D7768
 	bl FUN_ov1_020bea78
 	ldmfd sp!, {r3, r4, r5, pc}
 _020D77CC: .word gUtilGame
-_020D77D0: .word ov1_020EAAF4
+_020D77D0: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020d7768
 
 	arm_func_start FUN_ov1_020d77d4
@@ -31124,7 +31124,7 @@ _020D7854:
 	bl FUN_ov1_020e39b8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D7870: .word gUtilGame
-_020D7874: .word ov1_020EAAF4
+_020D7874: .word gPlayCounterValues
 _020D7878: .word gGameData
 _020D787C: .word g3DFieldSprite
 	arm_func_end FUN_ov1_020d77d4
@@ -31134,7 +31134,7 @@ FUN_ov1_020d7880: ; 0x020D7880
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0xc
 	mov r5, r0
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r4, r0
 	ldr r6, _020D791C ; 0x02099EF0
 	add r2, sp, #8
@@ -31174,8 +31174,8 @@ _020D7904:
 _020D791C: .word gUtilGame
 _020D7920: .word gGameData
 _020D7924: .word ov1_020EAAD0
-_020D7928: .word ov1_020EAB04
-_020D792C: .word ov1_020EAAF4
+_020D7928: .word gPlayGoalTimers
+_020D792C: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020d7880
 
 	arm_func_start FUN_ov1_020d7930
@@ -31305,10 +31305,10 @@ _020D7AF4:
 	bl FUN_ov1_020d7b14
 	ldmfd sp!, {r4, r5, r6, pc}
 _020D7B00: .word gUtilGame
-_020D7B04: .word ov1_020EAAF4
-_020D7B08: .word ov1_020EAB04
+_020D7B04: .word gPlayCounterValues
+_020D7B08: .word gPlayGoalTimers
 _020D7B0C: .word gGameData
-_020D7B10: .word ov1_020EAAB8
+_020D7B10: .word gPlaySelectedUnitIdx
 	arm_func_end FUN_ov1_020d7930
 
 	arm_func_start FUN_ov1_020d7b14
@@ -31353,7 +31353,7 @@ _020D7B94:
 	ldr r1, _020D7C30 ; =0x0001000B
 	mov r3, r2
 	str r2, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020D7C04
 	ldr r5, _020D7C1C ; 0x02099EF0
@@ -31387,8 +31387,8 @@ _020D7C04:
 _020D7C1C: .word gUtilGame
 _020D7C20: .word gLogicThink
 _020D7C24: .word gGameData
-_020D7C28: .word ov1_020EAAB8
-_020D7C2C: .word unk_020AF81C
+_020D7C28: .word gPlaySelectedUnitIdx
+_020D7C2C: .word gPlayLoader
 _020D7C30: .word 0x0001000B
 	arm_func_end FUN_ov1_020d7b14
 
@@ -31449,7 +31449,7 @@ _020D7CE0: .word gUtilGame
 FUN_ov1_020d7ce4: ; 0x020D7CE4
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	ldr r1, _020D7D88 ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
@@ -31500,7 +31500,7 @@ FUN_ov1_020d7d98: ; 0x020D7D98
 	stmfd sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	ldr r1, _020D7E6C ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
@@ -31555,7 +31555,7 @@ _020D7E6C: .word gUtilGame
 _020D7E70: .word gGameData
 _020D7E74: .word gWirelessUtil
 _020D7E78: .word ov1_020EAA9C
-_020D7E7C: .word ov1_020EAB04
+_020D7E7C: .word gPlayGoalTimers
 	arm_func_end FUN_ov1_020d7d98
 
 	arm_func_start FUN_ov1_020d7e80
@@ -31582,7 +31582,7 @@ _020D7EBC:
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r4, pc}
 _020D7ED0:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r4, r0
 	ldr r0, _020D7F1C ; 0x02099EF0
 	add r2, sp, #4
@@ -31603,7 +31603,7 @@ _020D7F14: .word gGameData
 _020D7F18: .word gWirelessUtil
 _020D7F1C: .word gUtilGame
 _020D7F20: .word ov1_020EAAFC
-_020D7F24: .word ov1_020EAAF4
+_020D7F24: .word gPlayCounterValues
 	arm_func_end FUN_ov1_020d7e80
 
 	arm_func_start FUN_ov1_020d7f28
@@ -31627,7 +31627,7 @@ FUN_ov1_020d7f28: ; 0x020D7F28
 	mov r0, r4
 	bl FUN_ov1_020d7f7c
 	ldmfd sp!, {r4, pc}
-_020D7F74: .word ov1_020EAAF4
+_020D7F74: .word gPlayCounterValues
 _020D7F78: .word ov1_020EAAFC
 	arm_func_end FUN_ov1_020d7f28
 
@@ -31651,7 +31651,7 @@ FUN_ov1_020d7f7c: ; 0x020D7F7C
 	ldr r1, _020D803C ; =0x00010009
 	mov r3, r2
 	str r2, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, pc}
@@ -31680,9 +31680,9 @@ _020D8008:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
 _020D802C: .word ov1_020EAAFC
-_020D8030: .word ov1_020EAAF4
+_020D8030: .word gPlayCounterValues
 _020D8034: .word gUtilGame
-_020D8038: .word unk_020AF81C
+_020D8038: .word gPlayLoader
 _020D803C: .word 0x00010009
 _020D8040: .word gGameData
 _020D8044: .word gWirelessUtil
@@ -31699,7 +31699,7 @@ FUN_ov1_020d804c: ; 0x020D804C
 	ldr r1, _020D80C0 ; =0x00010002
 	mov r3, r2
 	str r2, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, pc}
@@ -31720,7 +31720,7 @@ _020D80AC:
 	bl FUN_ov1_020c05b0
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
-_020D80BC: .word unk_020AF81C
+_020D80BC: .word gPlayLoader
 _020D80C0: .word 0x00010002
 _020D80C4: .word gGameData
 _020D80C8: .word gWirelessUtil
@@ -31773,7 +31773,7 @@ _020D8154:
 	mov r3, r4
 	mov r1, #8
 	str r7, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020D81A8
 	ldr r0, [r6, #4]
@@ -31878,7 +31878,7 @@ _020D82BC:
 	ldr r0, _020D83E0 ; =0x020AF81C
 	mov r3, r2
 	str r5, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020D8310
 	ldr r1, [r4]
@@ -31926,7 +31926,7 @@ _020D8374:
 	mov r2, r5
 	mov r3, r5
 	str r12, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _020D83C8
 	ldr r0, [r6, #4]
@@ -31946,7 +31946,7 @@ _020D83C8:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D83D8: .word gUtilGame
 _020D83DC: .word gGameData
-_020D83E0: .word unk_020AF81C
+_020D83E0: .word gPlayLoader
 _020D83E4: .word unk_0209A114
 _020D83E8: .word gWirelessUtil
 	arm_func_end FUN_ov1_020d80cc
@@ -31986,7 +31986,7 @@ FUN_ov1_020d8430: ; 0x020D8430
 	ldr r12, _020D8444 ; =FUN_0204451c
 	mov r1, #1
 	bx r12
-_020D8440: .word unk_020AF81C
+_020D8440: .word gPlayLoader
 _020D8444: .word FUN_0204451c
 	arm_func_end FUN_ov1_020d8430
 
@@ -32065,7 +32065,7 @@ FUN_ov1_020d84a4: ; 0x020D84A4
 	mov r0, r5
 	mov r1, #5
 	mov r3, r2
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	mov r5, r0
 	bl FUN_ov16_020f067c
 	cmp r0, #0
@@ -32100,10 +32100,10 @@ _020D8570:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020D85A0: .word gLogicThink
 _020D85A4: .word gWirelessUtil
-_020D85A8: .word unk_020AF81C
+_020D85A8: .word gPlayLoader
 _020D85AC: .word gGameData
 _020D85B0: .word g3DPlaneCtrl
-_020D85B4: .word ov1_020EAAA8
+_020D85B4: .word gPlayCameraMode
 	arm_func_end FUN_ov1_020d84a4
 
 	arm_func_start FUN_ov1_020d85b8
@@ -32149,7 +32149,7 @@ _020D8614:
 	mov r1, r10
 	mov r2, #2
 	bl FUN_0204b9c4
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	bne _020D86F8
 	mov r6, #0x2000
@@ -32319,7 +32319,7 @@ _020D8848:
 	mov r0, r4
 	bl FUN_0204451c
 	mov r0, r4
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	mov r0, r6
@@ -32329,7 +32329,7 @@ _020D8848:
 	ldmfd sp!, {r4, r5, r6, pc}
 _020D887C: .word g3DFieldSprite
 _020D8880: .word g3DGameMapObject
-_020D8884: .word unk_020AF81C
+_020D8884: .word gPlayLoader
 	arm_func_end FUN_ov1_020d8808
 
 	arm_func_start FUN_ov1_020d8888
@@ -32575,7 +32575,7 @@ _020D8B10:
 	add r0, r0, #0xc40
 	bl DC_FlushRange
 _020D8B50:
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _020D8BC0
 	ldr r1, [r7, #0x200]
@@ -32620,7 +32620,7 @@ _020D8BDC:
 	ldr r6, [r7, #0x200]
 	mov r0, r4
 	mov r1, r5
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	strb r0, [r6, #0x15]
 	mov r0, r4
 	mov r1, r5
@@ -32967,7 +32967,7 @@ _020D905C:
 _020D908C:
 	mov r0, #4
 	bl _ZN6Thread5SleepEi
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	ldreq r0, _020D90D8 ; =0x020A0640
 	ldreqb r1, [r0, #0x87]
@@ -35604,7 +35604,7 @@ FUN_ov1_020db4f0: ; 0x020DB4F0
 	mov r4, r1
 	cmp r0, #0
 	bne _020DB520
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -35934,7 +35934,7 @@ FUN_ov1_020db9bc: ; 0x020DB9BC
 	mov r10, r0
 	mov r0, r4
 	mov r9, r1
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r6, r0
 	mov r0, r4
 	bl FUN_02046744
@@ -35998,7 +35998,7 @@ FUN_ov1_020dba8c: ; 0x020DBA8C
 	mov r0, r4
 	mov r9, r1
 	mov r8, r2
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r5, r0
 	mov r0, r4
 	bl FUN_02046744
@@ -36014,7 +36014,7 @@ _020DBAC4:
 	bl _Z14GetUserTeamIdxv
 	mov r4, r0
 	mov r0, r7
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	bne _020DBB28
 	mov r0, r7
@@ -36068,10 +36068,10 @@ FUN_ov1_020dbb44: ; 0x020DBB44
 	ldr r0, [r7]
 	bl FUN_ov126_021391b8
 	mov r0, r5
-	bl FUN_ov16_020f09c0
+	bl _Z18GetTeamPlayerCounti
 	str r0, [sp]
 	mov r0, r4
-	bl FUN_ov16_020f09c0
+	bl _Z18GetTeamPlayerCounti
 	ldr r1, [sp]
 	str r0, [sp, #4]
 	cmp r1, #0
@@ -36125,7 +36125,7 @@ _020DBC68:
 	tst r6, r4, lsl r9
 	beq _020DBC84
 	mov r0, r9
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r7, r0
 	streqb r9, [r8, r7]
 	beq _020DBC90
@@ -36513,7 +36513,7 @@ FUN_ov1_020dc150: ; 0x020DC150
 	mov r1, r5
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r4, r0
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -36695,8 +36695,8 @@ _020DC3B8:
 	blt _020DC3B8
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020DC3E0: .word unk_0209A12C
-_020DC3E4: .word unk_0209A140
+_020DC3E0: .word gPlayFrameCount
+_020DC3E4: .word gPlayEventCount
 	arm_func_end FUN_ov1_020dc344
 
 	arm_func_start FUN_ov1_020dc3e8
@@ -38183,8 +38183,8 @@ _020DD8E0:
 	blt _020DD88C
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020DD8F4: .word unk_0209A12C
-_020DD8F8: .word unk_0209A140
+_020DD8F4: .word gPlayFrameCount
+_020DD8F8: .word gPlayEventCount
 	arm_func_end FUN_ov1_020dd83c
 
 	arm_func_start FUN_ov1_020dd8fc
@@ -40507,7 +40507,7 @@ _020DF8E0:
 	mov r1, r5
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r4, r0
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	bne _020DF968
 	ldr r0, _020DFA38 ; =0x020A0640
@@ -40539,7 +40539,7 @@ _020DF97C:
 	mov r1, r5
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r4, r0
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	bne _020DF9DC
 	ldr r0, _020DFA38 ; =0x020A0640
@@ -41768,7 +41768,7 @@ _020E0A34:
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
 	bne _020E0AC0
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	moveq r6, r7
 _020E0AC0:
@@ -42089,7 +42089,7 @@ _020E0F74: .word g3DSpriteCtrl
 _020E0F78: .word gUtilGame
 _020E0F7C: .word 0x55555556
 _020E0F80: .word gGameData
-_020E0F84: .word ov1_020EAAA8
+_020E0F84: .word gPlayCameraMode
 	arm_func_end FUN_ov1_020e096c
 
 	arm_func_start FUN_ov1_020e0f88
@@ -42115,7 +42115,7 @@ _020E0FCC:
 	cmp r2, #0
 	bne _020E0FE4
 	ldr r0, _020E1108 ; =0x020AF81C
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	moveq r10, #0
 _020E0FE4:
@@ -42195,7 +42195,7 @@ _020E10C8:
 	mov r0, r9
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-_020E1108: .word unk_020AF81C
+_020E1108: .word gPlayLoader
 _020E110C: .word gUtilGame
 _020E1110: .word g3DPlaneCtrl
 	arm_func_end FUN_ov1_020e0f88
@@ -42220,7 +42220,7 @@ FUN_ov1_020e1114: ; 0x020E1114
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _020E1388 ; =0x020AF81C
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	addne sp, sp, #0xc
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -42365,7 +42365,7 @@ _020E12E4:
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020E1384: .word gLogicThink
-_020E1388: .word unk_020AF81C
+_020E1388: .word gPlayLoader
 _020E138C: .word g3DPlaneCtrl
 _020E1390: .word 0x66666667
 _020E1394: .word g2DGChar
@@ -42469,7 +42469,7 @@ _020E1478:
 	bl _ZN12C3DPlaneCtrl8setAlphaEiih
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-_020E150C: .word ov1_020EAAA8
+_020E150C: .word gPlayCameraMode
 _020E1510: .word g3DPlaneCtrl
 _020E1514: .word g2DGChar
 _020E1518: .word g3DSpriteCtrl
@@ -43549,8 +43549,8 @@ _020E247C: .word gLogicThink
 _020E2480: .word g3DPlaneCtrl
 _020E2484: .word g3DGameMapObject
 _020E2488: .word unk_0209A720
-_020E248C: .word unk_0209A140
-_020E2490: .word unk_0209A12C
+_020E248C: .word gPlayEventCount
+_020E2490: .word gPlayFrameCount
 _020E2494: .word 0x0004CCCD
 	arm_func_end FUN_ov1_020e22c0
 
@@ -43678,7 +43678,7 @@ FUN_ov1_020e2600: ; 0x020E2600
 	cmp r0, #0
 	bne _020E264C
 	ldr r0, _020E2760 ; =0x020AF81C
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	bne _020E264C
 	cmp r7, #0
@@ -43754,7 +43754,7 @@ _020E266C:
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _020E275C: .word gUtilGame
-_020E2760: .word unk_020AF81C
+_020E2760: .word gPlayLoader
 _020E2764: .word g3DPlaneCtrl
 	arm_func_end FUN_ov1_020e2600
 
@@ -45428,13 +45428,13 @@ FUN_ov1_020e3df4: ; 0x020E3DF4
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	ldr r0, _020E3E88 ; =0x020AF81C
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	ldmfd sp!, {r4, r5, r6, pc}
 _020E3E84: .word gUtilGame
-_020E3E88: .word unk_020AF81C
+_020E3E88: .word gPlayLoader
 	arm_func_end FUN_ov1_020e3df4
 
 	arm_func_start FUN_ov1_020e3e8c
@@ -46727,7 +46727,7 @@ FUN_ov1_020e5030: ; 0x020E5030
 	mov r4, r0
 	mov r0, r6
 	mov r5, r1
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r9, r0
 	mov r0, r6
 	mov r1, #6
@@ -46917,7 +46917,7 @@ FUN_ov1_020e52d0: ; 0x020E52D0
 	add r2, r5, r4, lsl #2
 	ldr r0, _020E5324 ; =0x0209AEC0
 	str r1, [r2, #4]
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r4, r0
 	mov r2, r4
 	add r3, r5, r4, lsl #2
@@ -46976,7 +46976,7 @@ FUN_ov1_020e539c: ; 0x020E539C
 	mov r6, r0
 	ldr r0, _020E55A4 ; =0x0209AEC0
 	mov r5, r1
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r4, r0
 	add r1, r6, #0x28
 	ldr r0, [r1, r4, lsl #2]
@@ -47124,7 +47124,7 @@ FUN_ov1_020e55a8: ; 0x020E55A8
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r1, r7, r0, lsl #2
 	mov r2, #0
 	str r2, [r1, #0x28]
@@ -47271,9 +47271,9 @@ _020E5780:
 	ldr r6, _020E5B60 ; =0x0209AEC0
 	and r4, r1, #0xff
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r2, r8, r5, lsl #2
 	cmp r5, r0
 	ldr r0, [r2, #0x28]
@@ -47549,9 +47549,9 @@ FUN_ov1_020e5b80: ; 0x020E5B80
 	mov r5, r2
 	mov r4, r3
 	mov r9, #1
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r2, r8, r4, lsl #2
 	cmp r4, r0
 	mov r7, r4
@@ -47739,7 +47739,7 @@ _020E5E38:
 	ldrh r1, [r9, #0x38]
 	bl FUN_0206e91c
 	mov r0, r4
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	bl _Z10IsUserTeami
 	cmp r0, #0
 	bne _020E5E7C
@@ -47751,7 +47751,7 @@ _020E5E7C:
 	ldr r1, [r7, #0x84]
 	strb r0, [r1, #0x1d]
 	mov r0, r4
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	bl _Z10IsUserTeami
 	cmp r0, #0
 	bne _020E5EE0
@@ -47854,9 +47854,9 @@ FUN_ov1_020e5fd0: ; 0x020E5FD0
 	mov r11, r2
 	mov r4, r3
 	mov r8, #1
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r0, r5
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r1, r6, r4, lsl #2
 	cmp r4, r0
 	mov r7, r4
@@ -48063,7 +48063,7 @@ FUN_ov1_020e62c0: ; 0x020E62C0
 	b _020E6344
 _020E62F0:
 	mov r0, r8
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r5, r0
 	beq _020E6340
 	tst r11, r6, lsl r5
@@ -48072,7 +48072,7 @@ _020E62F0:
 	cmp r0, #0
 	beq _020E632C
 	mov r0, r5
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	bl _Z14GetUserTeamIdxv
 	cmp r4, r0
@@ -48093,7 +48093,7 @@ _020E6344:
 	movne r0, #1
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _020E64EC ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r6, r0
 	add r0, r9, r6, lsl #2
 	ldr r7, [r0, #4]
@@ -48118,7 +48118,7 @@ _020E6384:
 	bl _Z14GetUserTeamIdxv
 	mov r4, r0
 	mov r0, r5
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	bne _020E6464
 _020E63CC:
@@ -48220,13 +48220,13 @@ FUN_ov1_020e64f0: ; 0x020E64F0
 	bl FUN_ov16_020f0634
 	add r6, r0, #4
 	ldr r0, _020E6D9C ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r4, _020E6D9C ; =0x0209AEC0
 	cmp r8, r0
 	mov r7, r8
 	mov r0, r4
 	subge r7, r8, #1
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r2, r6, r8
 	add r1, r9, r8, lsl #2
 	ldrb r5, [r2, #0x54]
@@ -48322,7 +48322,7 @@ _020E6664:
 	mov r0, r4
 	bl DC_FlushRange
 	mov r0, r8
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	ldr r1, _020E6DAC ; =0x0209A2C0
 	mov r4, r0
 	ldr r0, [r1, #0x48]
@@ -48386,7 +48386,7 @@ _020E674C:
 _020E6788:
 	bl _Z14GetUserTeamIdxv
 	mov r0, r8
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r4, r0
 	mov r3, #0
 	str r3, [sp]
@@ -48418,7 +48418,7 @@ _020E67CC:
 	mov r1, r4
 	bl FUN_ov1_020cb5f4
 	ldr r0, _020E6D9C ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r1, [r5, #0x20]
 	ldr r0, [r7, r0, lsl #2]
 	cmp r1, r0
@@ -48545,7 +48545,7 @@ _020E69DC:
 	ldr r1, [r8, #0x84]
 	str r0, [r1, #4]
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r0, [r4, r0, lsl #2]
 	ldr r1, [r7, #0x20]
 	cmp r1, r0
@@ -48558,7 +48558,7 @@ _020E6A08:
 	ldr r1, [r8, #0x84]
 	strb r0, [r1, #0x1d]
 	mov r0, r6
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r0, [r4, r0, lsl #2]
 	ldr r1, [r7, #0x20]
 	cmp r1, r0
@@ -48620,7 +48620,7 @@ _020E6AD4:
 	ldrb r1, [r1, #0x6c]
 	mov r11, #1
 	str r1, [r2, #0x28]
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r10, #0
 	cmp r0, #0
 	movne r10, #0x10
@@ -48638,7 +48638,7 @@ _020E6AD4:
 	bl _Z14GetUserTeamIdxv
 	mov r4, r0
 	and r0, r8, #0xff
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	bne _020E6B58
 	and r0, r8, #0xff
@@ -48668,7 +48668,7 @@ _020E6B88:
 	ldrb r1, [r1, #0x6c]
 	mov r11, #1
 	str r1, [r2, #0x28]
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	mov r10, #0
 	cmp r0, #0
 	movne r10, #0x10
@@ -48686,7 +48686,7 @@ _020E6B88:
 	bl _Z14GetUserTeamIdxv
 	mov r4, r0
 	and r0, r8, #0xff
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	bne _020E6C0C
 	and r0, r8, #0xff
@@ -48808,7 +48808,7 @@ _020E6DA0: .word unk_020A0660
 _020E6DA4: .word unk_020A0670
 _020E6DA8: .word gLogicThink
 _020E6DAC: .word gBall
-_020E6DB0: .word ov1_020EAB04
+_020E6DB0: .word gPlayGoalTimers
 _020E6DB4: .word gGameData
 _020E6DB8: .word gUtilGame
 _020E6DBC: .word unk_0209A2CC
@@ -48892,7 +48892,7 @@ FUN_ov1_020e6eac: ; 0x020E6EAC
 	mov r6, r1
 	mov r4, #0xc
 	ldr r11, _020E7594 ; =0x0209A4E4
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r7, r0
 	add r0, r5, r7, lsl #2
 	ldr r0, [r0, #4]
@@ -49358,7 +49358,7 @@ _020E7598: .word gBall
 _020E759C: .word gGameData
 _020E75A0: .word gUtilGame
 _020E75A4: .word gLogicThink
-_020E75A8: .word ov1_020EAB04
+_020E75A8: .word gPlayGoalTimers
 	arm_func_end FUN_ov1_020e6eac
 
 	.rodata
@@ -50588,10 +50588,10 @@ ov1_020E871C:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word FUN_ov1_020d0ebc
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.word FUN_ov1_020cc2c4
 	.global ov1_020E879C
 ov1_020E879C:
@@ -50842,10 +50842,10 @@ ov1_020E8AE4:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word _ZN12CommonScreen5stateEv
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov1_020E8B60
 ov1_020E8B60:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -50913,10 +50913,10 @@ ov1_020E8C0C:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word FUN_ov1_020d0ebc
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.word FUN_ov1_020d88a8
 	.global ov1_020E8C8C
 ov1_020E8C8C:
@@ -51572,8 +51572,8 @@ ov1_020E9488:
 	.global ov1_020E948C
 ov1_020E948C:
 	.space 0x04
-	.global ov1_020E9490
-ov1_020E9490:
+	.global gPlayMatchSeed
+gPlayMatchSeed:
 	.space 0x04
 	.global ov1_020E9494
 ov1_020E9494:
@@ -51581,11 +51581,11 @@ ov1_020E9494:
 	.global ov1_020E9894
 ov1_020E9894:
 	.space 0x1200
-	.global ov1_020EAA94
-ov1_020EAA94:
+	.global gPlayHudVisible
+gPlayHudVisible:
 	.space 0x04
-	.global ov1_020EAA98
-ov1_020EAA98:
+	.global gPlayHudAlertFlag
+gPlayHudAlertFlag:
 	.space 0x04
 	.global ov1_020EAA9C
 ov1_020EAA9C:
@@ -51599,71 +51599,71 @@ ov1_020EAAA0:
 	.global ov1_020EAAA4
 ov1_020EAAA4:
 	.space 0x04
-	.global ov1_020EAAA8
-ov1_020EAAA8:
+	.global gPlayCameraMode
+gPlayCameraMode:
 	.space 0x04
-	.global ov1_020EAAAC
-ov1_020EAAAC:
+	.global gPlayActiveCutinId
+gPlayActiveCutinId:
 	.space 0x04
-	.global ov1_020EAAB0
-ov1_020EAAB0:
+	.global gPlayHudEnabled
+gPlayHudEnabled:
 	.space 0x04
 	.global ov1_020EAAB4
 ov1_020EAAB4:
 	.space 0x04
-	.global ov1_020EAAB8
-ov1_020EAAB8:
+	.global gPlaySelectedUnitIdx
+gPlaySelectedUnitIdx:
 	.space 0x04
-	.global ov1_020EAABC
-ov1_020EAABC:
+	.global gPlayTeamBannerFlags
+gPlayTeamBannerFlags:
 	.space 0x04
 	.global ov1_020EAAC0
 ov1_020EAAC0:
 	.space 0x04
-	.global ov1_020EAAC4
-ov1_020EAAC4:
+	.global gPlayHudAlpha
+gPlayHudAlpha:
 	.space 0x04
 	.global ov1_020EAAC8
 ov1_020EAAC8:
 	.space 0x04
-	.global ov1_020EAACC
-ov1_020EAACC:
+	.global gPlayMarkerTimer
+gPlayMarkerTimer:
 	.space 0x04
 	.global ov1_020EAAD0
 ov1_020EAAD0:
 	.space 0x04
-	.global ov1_020EAAD4
-ov1_020EAAD4:
+	.global gPlayActionTimer
+gPlayActionTimer:
 	.space 0x04
-	.global ov1_020EAAD8
-ov1_020EAAD8:
+	.global gPlayEffectTimer
+gPlayEffectTimer:
 	.space 0x04
-	.global ov1_020EAADC
-ov1_020EAADC:
+	.global gPlayStatusFlags
+gPlayStatusFlags:
 	.space 0x04
-	.global ov1_020EAAE0
-ov1_020EAAE0:
+	.global gPlayEventState
+gPlayEventState:
 	.space 0x04
 	.global ov1_020EAAE4
 ov1_020EAAE4:
 	.space 0x04
-	.global ov1_020EAAE8
-ov1_020EAAE8:
+	.global gPlayHudPos2
+gPlayHudPos2:
 	.space 0x04
-	.global ov1_020EAAEC
-ov1_020EAAEC:
+	.global gPlayHudPos1
+gPlayHudPos1:
 	.space 0x04
-	.global ov1_020EAAF0
-ov1_020EAAF0:
+	.global gPlayHudPos0
+gPlayHudPos0:
 	.space 0x04
-	.global ov1_020EAAF4
-ov1_020EAAF4:
+	.global gPlayCounterValues
+gPlayCounterValues:
 	.space 0x08
 	.global ov1_020EAAFC
 ov1_020EAAFC:
 	.space 0x08
-	.global ov1_020EAB04
-ov1_020EAB04:
+	.global gPlayGoalTimers
+gPlayGoalTimers:
 	.space 0x10
 	.global ov1_020EAB14
 ov1_020EAB14:

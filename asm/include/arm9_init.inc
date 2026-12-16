@@ -46,7 +46,7 @@
 .public unk_02099E8C
 .public unk_0209A3E0
 .public ov16_02118988
-.public unk_020AF81C
+.public gPlayLoader
 .public unk_0209007C
 .public FUN_02029d18
 .public unk_02099FFC

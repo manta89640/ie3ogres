@@ -27,7 +27,7 @@
 .public g3DGameMapObject
 .public gLogicThink
 .public gConfig
-.public unk_020AF81C
+.public gPlayLoader
 .public MI_CpuFill8
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public MIi_CpuClearFast

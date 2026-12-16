@@ -52,7 +52,7 @@
 .public _ZN14CScreenManager17getLoadedSceneSubEv
 .public _ZN14CScreenManager12FUN_02042110E9SceneType
 .public _Z17AllocCanvasScreenii
-.public ov1_020EAAAC
+.public gPlayActiveCutinId
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN7Archive5CloseEP9SFileDatai

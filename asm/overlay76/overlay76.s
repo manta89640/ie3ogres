@@ -78,7 +78,7 @@ FUN_ov76_02119fe0: ; 0x02119FE0
 	mov r3, r5
 	mov r1, #3
 	str r12, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	cmp r0, #0
 	beq _0211A048
 	mov r1, #0x34
@@ -104,7 +104,7 @@ _0211A048:
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_0211A078: .word unk_020AF81C
+_0211A078: .word gPlayLoader
 	arm_func_end FUN_ov76_02119fe0
 
 	arm_func_start FUN_ov76_0211a07c
@@ -192,7 +192,7 @@ _0211A16C:
 _0211A190:
 	ldr r0, _0211A1A0 ; =gLogicThink
 	mov r1, #1
-	bl FUN_0204eb4c
+	bl _ZN11CLogicThink23resetWirelessMatchStateEi
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A1A0: .word gLogicThink
 _0211A1A4: .word gGameData
@@ -391,7 +391,7 @@ FUN_ov76_0211a380: ; 0x0211A380
 	sub r0, r0, #2
 	strh r0, [r5, #0x28]
 _0211A448:
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	mov r0, #1
 	bne _0211A46C
@@ -503,8 +503,8 @@ ov76_0211A540:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word FUN_ov76_0211a498
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.byte 0x00, 0x00, 0x00, 0x00

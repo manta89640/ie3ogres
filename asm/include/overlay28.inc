@@ -72,7 +72,7 @@
 .public g2DAdventureLogic
 .public g3DGameMapObject
 .public gLogicThink
-.public unk_020AF81C
+.public gPlayLoader
 .public unk_020A9C40
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev

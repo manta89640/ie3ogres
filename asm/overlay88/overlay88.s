@@ -2329,7 +2329,7 @@ FUN_ov88_0211bea4: ; 0x0211BEA4
 	movgt r2, #0x63
 	mov r0, r2
 	bx lr
-_0211BECC: .word ov1_020E9490
+_0211BECC: .word gPlayMatchSeed
 	arm_func_end FUN_ov88_0211bea4
 
 	arm_func_start FUN_ov88_0211bed0
@@ -3675,10 +3675,10 @@ ov88_0211D168:
 	.word _ZN12CommonScreen8transferEPv
 	.word _ZN12CommonScreen6signalEi
 	.word _ZN12CommonScreen5stateEv
-	.word FUN_ov1_020be600
-	.word FUN_ov1_020be55c
-	.word FUN_ov1_020be5bc
-	.word FUN_ov1_020be5e0
+	.word _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
+	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
 	.global ov88_0211D1E4
 ov88_0211D1E4:
 	.byte 0x47, 0x61, 0x6D, 0x65, 0x00, 0x00, 0x00, 0x00

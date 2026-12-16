@@ -642,7 +642,7 @@ _0211A7C8:
 _0211A7E8: .word gSprButtonCtrl
 _0211A7EC: .word gAllocator
 _0211A7F0: .word ov39_0211BD84
-_0211A7F4: .word unk_020AF81C
+_0211A7F4: .word gPlayLoader
 _0211A7F8: .word 0x55555556
 	arm_func_end FUN_ov39_0211a45c
 

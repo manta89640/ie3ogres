@@ -91,7 +91,7 @@ FUN_ov0_020bcb40: ; 0x020BCB40
 	strb r7, [r0, #0x97]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BCC94: .word unk_0209A3E0
-_020BCC98: .word unk_020AF81C
+_020BCC98: .word gPlayLoader
 _020BCC9C: .word g3DGameMapObject
 _020BCCA0: .word g3DGameMap
 _020BCCA4: .word gGameData
@@ -174,7 +174,7 @@ _020BCD10:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020BCDC0: .word unk_02099E91
 _020BCDC4: .word unk_0209A3E0
-_020BCDC8: .word unk_020AF81C
+_020BCDC8: .word gPlayLoader
 _020BCDCC: .word g3DGameMapObject
 _020BCDD0: .word g3DGameMap
 _020BCDD4: .word gAllocator
@@ -1307,7 +1307,7 @@ FUN_ov0_020bdc9c: ; 0x020BDC9C
 	ldr r12, _020BDCB0 ; =FUN_0204451c
 	mov r1, #1
 	bx r12
-_020BDCAC: .word unk_020AF81C
+_020BDCAC: .word gPlayLoader
 _020BDCB0: .word FUN_0204451c
 	arm_func_end FUN_ov0_020bdc9c
 
@@ -1518,7 +1518,7 @@ _020BDF38:
 _020BDF98: .word g3DGameChar
 _020BDF9C: .word g3DGameMapObject
 _020BDFA0: .word g3DGameMap
-_020BDFA4: .word unk_020AF81C
+_020BDFA4: .word gPlayLoader
 _020BDFA8: .word g3DDevice
 _020BDFAC: .word gDeltaTime
 _020BDFB0: .word g3DGameEffect
@@ -1689,12 +1689,12 @@ _020BE190:
 	mov r3, r2
 	mov r1, #2
 	str r4, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020BE1C0: .word g3DDevice
 _020BE1C4: .word gAudioPlayer
 _020BE1C8: .word unk_020A9C40
-_020BE1CC: .word unk_020AF81C
+_020BE1CC: .word gPlayLoader
 	arm_func_end FUN_ov0_020be0dc
 
 	arm_func_start FUN_ov0_020be1d0
@@ -1724,7 +1724,7 @@ _020BE218:
 	mov r1, r8
 	bl FUN_0204451c
 	mov r0, r5
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r5, _020BE308 ; =g3DGameMapObject
@@ -1777,7 +1777,7 @@ _020BE218:
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020BE300: .word unk_02099E91
-_020BE304: .word unk_020AF81C
+_020BE304: .word gPlayLoader
 _020BE308: .word g3DGameMapObject
 _020BE30C: .word g3DGameMap
 	arm_func_end FUN_ov0_020be1d0
@@ -4242,7 +4242,7 @@ FUN_ov0_020c0474: ; 0x020C0474
 	cmp r1, #0
 	beq _020C0498
 	ldr r0, _020C04EC ; =0x020AF81C
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	addne sp, sp, #0xc
 	ldmnefd sp!, {r4, r5, pc}
@@ -4268,7 +4268,7 @@ _020C0498:
 	bl FUN_ov16_020f79ec
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, pc}
-_020C04EC: .word unk_020AF81C
+_020C04EC: .word gPlayLoader
 _020C04F0: .word g2DAdventureLogic
 _020C04F4: .word gCameraCtrl
 	arm_func_end FUN_ov0_020c0474
@@ -4711,7 +4711,7 @@ _020C0ADC:
 	mov r0, #1
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020C0AE4: .word g2DAdventureLogic
-_020C0AE8: .word unk_020AF81C
+_020C0AE8: .word gPlayLoader
 _020C0AEC: .word gDungeonManager
 _020C0AF0: .word unk_020A9C40
 	arm_func_end FUN_ov0_020c0904
@@ -5642,7 +5642,7 @@ FUN_ov0_020c1814: ; 0x020C1814
 	ldr r12, [r5, #4]
 	ldr r0, _020C184C ; =0x020AF81C
 	str r12, [sp]
-	bl FUN_02044798
+	bl _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 	movs r4, r0
 	beq _020C1844
 	mov r1, #0
@@ -5652,7 +5652,7 @@ FUN_ov0_020c1814: ; 0x020C1814
 _020C1844:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C184C: .word unk_020AF81C
+_020C184C: .word gPlayLoader
 	arm_func_end FUN_ov0_020c1814
 
 	arm_func_start FUN_ov0_020c1850
@@ -6253,7 +6253,7 @@ _020C2114: .word gSceneParams
 _020C2118: .word gAudioPlayer
 _020C211C: .word unk_02099E94
 _020C2120: .word unk_020A1640
-_020C2124: .word unk_020AF81C
+_020C2124: .word gPlayLoader
 _020C2128: .word unk_020A9C40
 	arm_func_end FUN_ov0_020c1850
 
@@ -6909,7 +6909,7 @@ FUN_ov0_020c29d8: ; 0x020C29D8
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C2A38: .word g2DGChar
 _020C2A3C: .word g2DAdventureLogic
-_020C2A40: .word unk_020AF81C
+_020C2A40: .word gPlayLoader
 _020C2A44: .word g3DGameMap
 _020C2A48: .word g3DGameEffect
 _020C2A4C: .word g3DGameMapObject
@@ -7159,7 +7159,7 @@ FUN_ov0_020c2d18: ; 0x020C2D18
 	bl FUN_ov0_020c2c10
 	add sp, sp, #0x1c
 	ldmfd sp!, {r4, r5, r6, r7, pc}
-_020C2DA0: .word unk_020AF81C
+_020C2DA0: .word gPlayLoader
 _020C2DA4: .word g3DGameMapObject
 	arm_func_end FUN_ov0_020c2d18
 
@@ -7187,7 +7187,7 @@ FUN_ov0_020c2dcc: ; 0x020C2DCC
 	mov r8, r4
 	ldr r5, _020C3398 ; =gSprButtonCtrl
 	mov r6, r4
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	bne _020C2E14
 	mov r0, r10
@@ -7575,7 +7575,7 @@ _020C337C:
 	blt _020C32DC
 	add sp, sp, #0x34
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020C3394: .word unk_020AF81C
+_020C3394: .word gPlayLoader
 _020C3398: .word gSprButtonCtrl
 _020C339C: .word g2DAdventureLogic
 _020C33A0: .word g3DPlaneCtrl
@@ -7783,7 +7783,7 @@ _020C3644:
 	ldr r0, [r0]
 	bl FUN_ov0_020ccc20
 	ldmfd sp!, {r4, r5, r6, pc}
-_020C367C: .word unk_020AF81C
+_020C367C: .word gPlayLoader
 _020C3680: .word unk_020A9C40
 _020C3684: .word gDeltaTime
 _020C3688: .word gConfig
@@ -8170,7 +8170,7 @@ _020C3BDC: .word gSprAnimCtrl
 _020C3BE0: .word ov0_020D5B1C
 _020C3BE4: .word g2DGChar
 _020C3BE8: .word g2DAdventureLogic
-_020C3BEC: .word unk_020AF81C
+_020C3BEC: .word gPlayLoader
 _020C3BF0: .word g3DSpriteCtrl
 _020C3BF4: .word g3DPlaneCtrl
 _020C3BF8: .word g3DGameMap
@@ -8431,7 +8431,7 @@ _020C3F58:
 	mov r0, r4
 	bl FUN_0204451c
 	mov r0, r4
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	bne _020C4304
 	ldr r1, [r9, #4]
@@ -8479,7 +8479,7 @@ _020C3FFC:
 _020C4048:
 	ldr r0, _020C488C ; =0x020AF81C
 	mov r4, #0xd
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	bne _020C4304
 	ldrb r0, [r9, #0x1f]
@@ -8509,7 +8509,7 @@ _020C40A8:
 	bl FUN_020552dc
 	mov r7, r0
 	ldr r0, _020C488C ; =0x020AF81C
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	bne _020C40E8
 	ldr r0, _020C488C ; =0x020AF81C
@@ -8642,7 +8642,7 @@ _020C428C:
 _020C42A0:
 	ldr r0, _020C488C ; =0x020AF81C
 	ldr r4, _020C4884 ; =g2DAdventureLogic
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	ldr r0, [r4]
 	mov r2, r5
@@ -8708,7 +8708,7 @@ _020C4368:
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r7
 	strb r5, [r9, #0x108]
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	bne _020C4458
 	mov r0, r7
@@ -8766,7 +8766,7 @@ _020C4458:
 	bne _020C47F0
 	mov r0, r10
 	mov r7, #1
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	bne _020C449C
 	mov r0, r10
@@ -8800,7 +8800,7 @@ _020C44DC:
 	cmp r0, #0xd
 	bne _020C45A8
 	ldr r0, _020C488C ; =0x020AF81C
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	ldr r0, [r7]
 	mov r2, #1
@@ -8846,7 +8846,7 @@ _020C456C:
 	bl FUN_ov0_020c0788
 _020C45A8:
 	mov r0, r10
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	bne _020C45D4
 	mov r0, r10
@@ -8866,7 +8866,7 @@ _020C45D4:
 _020C45EC:
 	mov r0, r10
 	ldr r7, _020C48C0 ; =0x020AA044
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	beq _020C46E0
 	mov r0, r10
@@ -9049,7 +9049,7 @@ _020C487C: .word g2DGChar
 _020C4880: .word unk_020A9C40
 _020C4884: .word g2DAdventureLogic
 _020C4888: .word g3DGameMapObject
-_020C488C: .word unk_020AF81C
+_020C488C: .word gPlayLoader
 _020C4890: .word gConfig
 _020C4894: .word ov0_020D5B54
 _020C4898: .word ov0_020D5B64
@@ -9590,7 +9590,7 @@ _020C5000: .word unk_020A9C40
 _020C5004: .word ov0_020D619C
 _020C5008: .word g2DAdventureLogic
 _020C500C: .word 0x00000192
-_020C5010: .word unk_020AF81C
+_020C5010: .word gPlayLoader
 _020C5014: .word g3DGameMapObject
 _020C5018: .word g3DGameMap
 _020C501C: .word g3DGameEffect
@@ -9644,7 +9644,7 @@ FUN_ov0_020c5054: ; 0x020C5054
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r7, _020C5170 ; =0x020AF81C
 	mov r0, r7
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r7
@@ -9687,7 +9687,7 @@ _020C5144:
 	bl FUN_ov0_020c1850
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020C516C: .word unk_020A9C40
-_020C5170: .word unk_020AF81C
+_020C5170: .word gPlayLoader
 _020C5174: .word unk_0209A3E0
 _020C5178: .word gSprAnimCtrl
 _020C517C: .word gSprButtonCtrl
@@ -9734,7 +9734,7 @@ FUN_ov0_020c5180: ; 0x020C5180
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r8, _020C55CC ; =0x020AF81C
 	mov r0, r8
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	addne sp, sp, #0x20
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -9983,7 +9983,7 @@ _020C55A8:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _020C55C4: .word ov0_020D6100
 _020C55C8: .word unk_020A9C40
-_020C55CC: .word unk_020AF81C
+_020C55CC: .word gPlayLoader
 _020C55D0: .word gSprAnimCtrl
 _020C55D4: .word unk_0209A3E0
 _020C55D8: .word gSprButtonCtrl
@@ -10858,7 +10858,7 @@ _020C6294:
 	add sp, sp, #0x60
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C62B0: .word 0x000051F4
-_020C62B4: .word unk_020AF81C
+_020C62B4: .word gPlayLoader
 _020C62B8: .word ov0_020D5B94
 _020C62BC: .word unk_0209A200
 _020C62C0: .word 0x4BB834C8
@@ -11344,7 +11344,7 @@ _020C69E8: .word ov0_020D4EB4
 _020C69EC: .word gDungeonManager
 _020C69F0: .word unk_020A9C40
 _020C69F4: .word 0x000003E9
-_020C69F8: .word unk_020AF81C
+_020C69F8: .word gPlayLoader
 _020C69FC: .word ov0_020D5B9C
 _020C6A00: .word 0x0000052E
 _020C6A04: .word ov0_020D5BA0
@@ -11565,7 +11565,7 @@ FUN_ov0_020c6ca8: ; 0x020C6CA8
 	mov r0, r4
 	bl FUN_0204451c
 	mov r0, r4
-	bl FUN_02044600
+	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	ldreqb r0, [r6, #0x1f]
 	cmpeq r0, #0
@@ -11592,7 +11592,7 @@ _020C6D50:
 	ldmfd sp!, {r4, r5, r6, pc}
 _020C6D5C: .word unk_020A9C40
 _020C6D60: .word 0x00000192
-_020C6D64: .word unk_020AF81C
+_020C6D64: .word gPlayLoader
 	arm_func_end FUN_ov0_020c6ca8
 
 	arm_func_start FUN_ov0_020c6d68
@@ -14466,7 +14466,7 @@ _020C945C:
 	ldmfd sp!, {r4, r5, r6, pc}
 _020C946C: .word unk_020A9C40
 _020C9470: .word 0x04001000
-_020C9474: .word unk_020AF81C
+_020C9474: .word gPlayLoader
 _020C9478: .word gGameData
 _020C947C: .word unk_020AA044
 _020C9480: .word 0x00001023
@@ -16306,7 +16306,7 @@ FUN_ov0_020cae30: ; 0x020CAE30
 	mov r4, #0
 	mov r0, r5
 	mov r1, r4
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	str r0, [r7, #0x30]
 	mov r0, r5
 	mov r1, r4

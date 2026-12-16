@@ -62,7 +62,7 @@
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _s32_div_f
 .public FUN_0207273c
-.public ov1_020E9490
+.public gPlayMatchSeed
 .public FUN_ov16_0210fba4
 .public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
 .public FUN_ov16_0210fc74

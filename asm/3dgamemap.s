@@ -1616,7 +1616,7 @@ FUN_0205dec8: ; 0x0205DEC8
 	bl _Z14GetUserTeamIdxv
 	mov r4, r0
 	mov r0, r6
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	beq _0205DF90
 	ldr r0, _0205E014 ; =0x02089874

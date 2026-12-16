@@ -1573,7 +1573,7 @@ FUN_ov58_0211b3c4: ; 0x0211B3C4
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211B40C: .word unk_020A9C40
-_0211B410: .word unk_020AF81C
+_0211B410: .word gPlayLoader
 	arm_func_end FUN_ov58_0211b3c4
 
 	arm_func_start FUN_ov58_0211b414
@@ -1726,7 +1726,7 @@ _0211B5FC:
 	streq r12, [r7, #0x114]
 	strne r4, [r7, #0x114]
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_0211B60C: .word unk_020AF81C
+_0211B60C: .word gPlayLoader
 _0211B610: .word 0x30C30C31
 	arm_func_end FUN_ov58_0211b460
 

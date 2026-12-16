@@ -30,7 +30,7 @@
 .public gSceneParams
 .public g2DAdventureLogic
 .public unk_0208FCF8
-.public unk_020AF81C
+.public gPlayLoader
 .public _ZN8Graphics17IsAnyScreenFadingEv
 .public FUN_0204457c
 .public unk_020B581C
@@ -278,7 +278,7 @@
 .public FUN_ov132_02143c34
 .public FUN_ov132_02143c40
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov16_020f068c
+.public _Z16IsLocalLinkMatchv
 .public gLogicThink
 .public unk_0208FE24
 .public unk_0208FE38
@@ -295,7 +295,7 @@
 .public FUN_ov126_021327b8
 .public FUN_ov132_02159df0
 .public FUN_020724e8
-.public FUN_ov16_020f083c
+.public _Z18GetOpponentTeamIdxv
 .public FUN_0206cc84
 .public FUN_0206cc94
 .public unk_0208C374

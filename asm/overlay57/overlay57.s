@@ -212,7 +212,7 @@ _0211A1BC:
 	bl FUN_ov16_020f066c
 	cmp r0, #0
 	bne _0211A1D4
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211A1DC
 _0211A1D4:
@@ -392,7 +392,7 @@ FUN_ov57_0211a404: ; 0x0211A404
 	ldreqb r0, [r6, #0x31]
 	cmpeq r0, #0
 	bne _0211A480
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	ldrne r0, _0211A4F0 ; =0x02099E98
 	ldrneb r0, [r0]
@@ -403,7 +403,7 @@ FUN_ov57_0211a404: ; 0x0211A404
 	cmp r6, r0
 	beq _0211A480
 _0211A450:
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211A470
 	ldr r0, _0211A4EC ; =0x0209A454
@@ -467,7 +467,7 @@ FUN_ov57_0211a4f8: ; 0x0211A4F8
 	ldreqb r0, [r7, #0x31]
 	cmpeq r0, #0
 	bne _0211A584
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	ldrne r0, _0211A61C ; =0x02099E98
 	ldrneb r0, [r0]
@@ -478,7 +478,7 @@ FUN_ov57_0211a4f8: ; 0x0211A4F8
 	cmp r7, r0
 	beq _0211A584
 _0211A554:
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211A574
 	ldr r0, _0211A618 ; =0x0209A454
@@ -1240,7 +1240,7 @@ FUN_ov57_0211af3c: ; 0x0211AF3C
 	cmp r0, #0
 	movne r0, r4
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	movne r0, r4
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
@@ -1481,7 +1481,7 @@ FUN_ov57_0211b29c: ; 0x0211B29C
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _0211B330 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r1, r4, #0x324
 	add r3, r1, #0xc00
 	ldr r1, [r3, r0, lsl #2]
@@ -2738,7 +2738,7 @@ FUN_ov57_0211c3b4: ; 0x0211C3B4
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r0, _0211C4C8 ; =gLogicThink
@@ -3352,7 +3352,7 @@ _0211CC7C:
 	ldrb r0, [r0, #0x22]
 	cmp r0, #0x63
 	bne _0211CCA4
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r5, r0
 	ldr r0, _0211CE08 ; =gLogicThink
 	mov r1, r5
@@ -6646,11 +6646,11 @@ _0211FAD4:
 	bl _Z14GetCurrentModev
 	cmp r0, #1
 	beq _0211FB34
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _0211FB70
 	ldrb r5, [r4, #0x28]
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	cmp r5, r0
 	bne _0211FB70
 _0211FB34:
@@ -7171,7 +7171,7 @@ FUN_ov57_02120248: ; 0x02120248
 	cmp r0, #0
 	beq _021202AC
 	ldr r0, _02120370 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r1, r4, #0x324
 	add r3, r1, #0xc00
 	ldr r1, [r3, r0, lsl #2]
@@ -7607,11 +7607,11 @@ FUN_ov57_02120830: ; 0x02120830
 	bl _Z14GetCurrentModev
 	cmp r0, #1
 	beq _021208CC
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _021209F4
 	ldrb r4, [r4, #0x28]
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	cmp r4, r0
 	bne _021209F4
 _021208CC:
@@ -8030,7 +8030,7 @@ _02120ECC:
 	ldr r0, _02120F24 ; =0x0209AEC0
 	mov r5, #0
 	str r5, [r4, #0x28]
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	add r1, r4, #0x324
 	add r3, r1, #0xc00
 	ldr r2, [r3, r0, lsl #2]
@@ -8247,7 +8247,7 @@ _021211C0:
 	cmp r0, #0
 	movne r6, r5
 	mov r0, r6
-	bl FUN_ov16_020f09c0
+	bl _Z18GetTeamPlayerCounti
 	cmp r0, #0
 	beq _02121230
 	mov r0, #7
@@ -8609,11 +8609,11 @@ FUN_ov57_021216e0: ; 0x021216E0
 	bl _Z14GetCurrentModev
 	cmp r0, #1
 	beq _0212174C
-	bl FUN_ov16_020f068c ; may be ov17 ; ov16(Mica)
+	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
 	cmp r0, #0
 	beq _02121770
 	ldrb r5, [r5, #0x28]
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	cmp r5, r0
 	bne _02121770
 _0212174C:
@@ -8781,7 +8781,7 @@ FUN_ov57_0212195c: ; 0x0212195C
 	b _021219C4
 _021219A8:
 	mov r0, r8
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r5, r0
 	add r0, r6, r5, lsl #2
 	streq r4, [r0, #0x4c]
@@ -8796,7 +8796,7 @@ _021219C4:
 	b _021219F8
 _021219DC:
 	mov r0, r7
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r8, r0
 	add r0, r6, r8, lsl #2
 	streq r4, [r0, #0x5c]
@@ -8835,7 +8835,7 @@ FUN_ov57_02121a50: ; 0x02121A50
 	mov r5, r0
 	ldr r0, _02121AC4 ; =0x0209AEC0
 	ldr r4, _02121AC8 ; =0x0209A4E0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	ldr r2, [r5, #0x20]
 	cmp r2, #8
 	beq _02121AA4
@@ -8873,7 +8873,7 @@ FUN_ov57_02121acc: ; 0x02121ACC
 	mov r10, r0
 	mov r0, r5
 	mov r4, #0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	mov r11, r0
 	mov r0, r5
 	bl FUN_02046744

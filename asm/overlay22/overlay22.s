@@ -2256,7 +2256,7 @@ _0211BE2C:
 	beq _0211BE68
 	mov r0, r9
 	mov r1, #0
-	bl FUN_0204eb4c
+	bl _ZN11CLogicThink23resetWirelessMatchStateEi
 _0211BE68:
 	ldrb r0, [r10]
 	cmp r0, #0
@@ -2297,7 +2297,7 @@ _0211BEE8:
 	beq _0211BF00
 	ldr r0, _0211C0F4 ; =gLogicThink
 	mov r1, r4
-	bl FUN_0204eb4c
+	bl _ZN11CLogicThink23resetWirelessMatchStateEi
 _0211BF00:
 	ldr r12, _0211C0E4 ; =0x02099E91
 	ldr r7, _0211C0F0 ; =0x02099E90
@@ -2427,7 +2427,7 @@ _0211C0B8:
 _0211C0DC: .word unk_02099E97
 _0211C0E0: .word unk_02099E8C
 _0211C0E4: .word unk_02099E91
-_0211C0E8: .word unk_020AF81C
+_0211C0E8: .word gPlayLoader
 _0211C0EC: .word gScriptFileCode
 _0211C0F0: .word unk_02099E90
 _0211C0F4: .word gLogicThink
@@ -2652,7 +2652,7 @@ FUN_ov22_0211c3d4: ; 0x0211C3D4
 	mov r9, r0
 	mov r0, r7
 	mov r1, r6
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	ldr r1, [sp]
 	mov r7, r0
 	ldr r0, _0211C734 ; =0x02122CF0
@@ -3134,7 +3134,7 @@ _0211CAC0:
 	mov r0, r10
 	mov r1, r6
 	strh r3, [r2, #0xc]
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	strb r0, [r5, #0x31c]
 	add r8, sp, #0x138
 	add r7, sp, #8
@@ -3353,7 +3353,7 @@ _0211CD64:
 	add r2, r4, #0x500
 	ldr r0, _0211D0F4 ; =gLogicThink
 	strh r3, [r2, #0x50]
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	strb r0, [r4, #0x560]
 	add r4, sp, #0x37c
 	add r5, sp, #0xc4
@@ -3560,7 +3560,7 @@ FUN_ov22_0211d110: ; 0x0211D110
 	ldr r0, _0211D2F4 ; =gLogicThink
 	mov r1, r6
 	strh r3, [r2, #0xc]
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	mov r1, #0x18c
 	mul r1, r11, r1
 	str r1, [sp, #4]

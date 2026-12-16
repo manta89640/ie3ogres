@@ -2725,7 +2725,7 @@ _02062554:
 	mov r0, r9
 	mov r1, r8
 	strb r2, [r4, #0x14]
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	strb r0, [r4, #0x15]
 	mov r0, r9
 	mov r1, r8
@@ -2803,7 +2803,7 @@ _020626C8: .word unk_020A1640
 _020626CC: .word unk_020A1664
 _020626D0: .word unk_020A17A8
 _020626D4: .word unk_020A9C40
-_020626D8: .word unk_020AF81C
+_020626D8: .word gPlayLoader
 _020626DC: .word gAudioPlayer
 _020626E0: .word gLogicThink
 _020626E4: .word g2DAdventureLogic
@@ -3407,7 +3407,7 @@ _02062F68: .word unk_020A17A8
 _02062F6C: .word unk_020A1740
 _02062F70: .word unk_020A17C1
 _02062F74: .word unk_020A9C40
-_02062F78: .word unk_020AF81C
+_02062F78: .word gPlayLoader
 _02062F7C: .word gAudioPlayer
 _02062F80: .word gLogicThink
 _02062F84: .word g2DAdventureLogic

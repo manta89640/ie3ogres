@@ -4,10 +4,10 @@
 .public gGameData
 .public gUtilGame
 .public _ZN8Graphics16FadeScreensBlackEl
-.public FUN_02044798
+.public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public FUN_02044e40
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public unk_020AF81C
+.public gPlayLoader
 .public FUN_01ffa12c
 .public FUN_020728c4
 .public FUN_0206f8d0
@@ -20,7 +20,7 @@
 .public FUN_0204baa8
 .public FUN_0204baf0
 .public FUN_0204bb48
-.public FUN_0204eb4c
+.public _ZN11CLogicThink23resetWirelessMatchStateEi
 .public FUN_ov16_020eedb8
 .public _ZN7Archive10DeallocateEP9SFileData
 .public MI_CpuFill8
@@ -39,7 +39,7 @@
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020f0b8c
-.public FUN_ov16_020f068c
+.public _Z16IsLocalLinkMatchv
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen7vFUN_14Ev
@@ -60,7 +60,7 @@
 .public _ZN16CommonMainScreen16isBrightAdjustedEv
 .public _ZN12CommonScreen8transferEPv
 .public _ZN12CommonScreen6signalEi
-.public FUN_ov1_020be600
-.public FUN_ov1_020be55c
-.public FUN_ov1_020be5bc
-.public FUN_ov1_020be5e0
+.public _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+.public _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+.public _ZN19CMainPlayScreenBase11setPlayBgIdEh
+.public _ZN19CMainPlayScreenBase13setPlayModeIdEh

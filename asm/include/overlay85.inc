@@ -1,4 +1,4 @@
-.public FUN_02046730
+.public _ZN13CWirelessUtil11getLocalAidEv
 .public MI_CpuFill8
 .public gWirelessUtil
 .public unk_0209A4E0
@@ -60,7 +60,7 @@
 .public MIi_CpuClearFast
 .public DC_FlushRange
 .public FUN_ov1_020dc020
-.public FUN_ov16_020f068c
+.public _Z16IsLocalLinkMatchv
 .public _Z16FillCanvasScreenPtii
 .public _ZN8Graphics11SetupScreenEPvmii
 .public GX_LoadBG3Char
@@ -96,7 +96,7 @@
 .public _ZN11AudioPlayer12FUN_0202c314Eill
 .public FUN_ov132_02144f78
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
-.public ov1_020EAAAC
+.public gPlayActiveCutinId
 .public ov1_020E9485
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
@@ -122,7 +122,7 @@
 .public _ZN16CommonMainScreen8isFadingEv
 .public _ZN16CommonMainScreen16isBrightAdjustedEv
 .public _ZN12CommonScreen8transferEPv
-.public FUN_ov1_020be600
-.public FUN_ov1_020be55c
-.public FUN_ov1_020be5bc
-.public FUN_ov1_020be5e0
+.public _ZN19CMainPlayScreenBase15clearPlayBgVramEv
+.public _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
+.public _ZN19CMainPlayScreenBase11setPlayBgIdEh
+.public _ZN19CMainPlayScreenBase13setPlayModeIdEh

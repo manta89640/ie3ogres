@@ -33,7 +33,7 @@
 .public _ZN12C3DPlaneCtrl6setTexEiih
 .public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
 .public _ZN12C3DPlaneCtrl6setPosEiiss
-.public FUN_020724c8
+.public _ZN11CLogicThink15getWirelessSeedEv
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss

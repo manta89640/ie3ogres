@@ -11890,7 +11890,7 @@ _021450FC:
 	tst r6, r5, lsl r7
 	beq _0214511C
 	mov r0, r7
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r8, r0
 	ldreqb r0, [r4, r7]
 	addeq r0, r0, #1
@@ -16276,8 +16276,8 @@ FUN_ov132_02148b24: ; 0x02148B24
 	str r1, [r0, #0x380]
 	ldmfd sp!, {r4, pc}
 _02148B98: .word gBall
-_02148B9C: .word unk_0209A12C
-_02148BA0: .word unk_0209A140
+_02148B9C: .word gPlayFrameCount
+_02148BA0: .word gPlayEventCount
 	arm_func_end FUN_ov132_02148b24
 
 	arm_func_start FUN_ov132_02148ba4
@@ -16400,8 +16400,8 @@ _02148D38:
 	bl FUN_ov132_02148d74
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02148D4C: .word gUtilGame
-_02148D50: .word unk_0209A12C
-_02148D54: .word unk_0209A140
+_02148D50: .word gPlayFrameCount
+_02148D54: .word gPlayEventCount
 _02148D58: .word gBall
 	arm_func_end FUN_ov132_02148bac
 
@@ -16474,9 +16474,9 @@ _02148E18:
 	str r2, [r0]
 	mov r0, #1
 	bx lr
-_02148E50: .word unk_0209A12C
+_02148E50: .word gPlayFrameCount
 _02148E54: .word unk_0209A720
-_02148E58: .word unk_0209A140
+_02148E58: .word gPlayEventCount
 	arm_func_end FUN_ov132_02148d74
 
 	arm_func_start FUN_ov132_02148e5c
@@ -25731,7 +25731,7 @@ _021511BC:
 	bl FUN_0206d5f0
 	mov r4, r0
 	mov r0, r5
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r4, r0
 	beq _021511F0
 	mov r0, r7
@@ -35447,7 +35447,7 @@ FUN_ov132_02159c0c: ; 0x02159C0C
 	stmfd sp!, {r4, lr}
 	bl _Z14GetUserTeamIdxv
 	mov r4, r0
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	ldr r2, _02159C58 ; =0x020A06D8
 	ldrb r1, [r2, r4]
 	ldrb r0, [r2, r0]
@@ -38913,7 +38913,7 @@ _0215CB40:
 	b _0215CC5C
 _0215CB50:
 	mov r8, r2
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	str r5, [sp]
 	add r10, sp, #8
 	ldr r7, _0215CC74 ; 0x02099EF0
@@ -39055,7 +39055,7 @@ _0215CD48:
 	str r0, [r5, #0xc]
 	mov r8, #0
 _0215CD54:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	mov r1, r0
 	ldr r0, [r7]
 	mov r2, r8
@@ -39561,7 +39561,7 @@ _0215D48C:
 _0215D498: .word gUtilGame
 _0215D49C: .word gBall
 _0215D4A0: .word gLogicThink
-_0215D4A4: .word ov1_020EAB04
+_0215D4A4: .word gPlayGoalTimers
 _0215D4A8: .word FX_SinCosTable_
 _0215D4AC: .word gGameData
 _0215D4B0: .word gWirelessUtil
@@ -40285,7 +40285,7 @@ _0215DEB4:
 	sub r1, r1, #1
 	cmp r0, r1
 	bne _0215DEC8
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 _0215DEC4:
 	mov r5, r0
 _0215DEC8:
@@ -41301,7 +41301,7 @@ FUN_ov132_0215ec7c: ; 0x0215EC7C
 	ldr r1, [sp, #0x2c]
 	cmp r1, r0
 	bne _0215ED58
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 	str r8, [sp]
 	ldr r2, _0215EDA0 ; 0x02099EF0
 	str r4, [sp, #4]
@@ -42231,7 +42231,7 @@ FUN_ov132_0215f960: ; 0x0215F960
 	bl _Z14GetUserTeamIdxv
 	b _0215F9B4
 _0215F9B0:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 _0215F9B4:
 	mov r4, r0
 	ldr r0, _0215FA88 ; 0x02099EF0
@@ -42665,7 +42665,7 @@ FUN_ov132_0215ff74: ; 0x0215FF74
 	bl _Z14GetUserTeamIdxv
 	b _0215FFBC
 _0215FFB8:
-	bl FUN_ov16_020f083c
+	bl _Z18GetOpponentTeamIdxv
 _0215FFBC:
 	ldr r2, [sp, #4]
 	mov r1, r0

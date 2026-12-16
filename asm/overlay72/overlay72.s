@@ -6244,7 +6244,7 @@ _0211F76C:
 _0211F77C:
 	str r4, [r6, #0xc44]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_0211F784: .word unk_020AF81C
+_0211F784: .word gPlayLoader
 _0211F788: .word unk_020A1640
 _0211F78C: .word unk_0209A070
 _0211F790: .word g3DPlaneCtrl
@@ -9509,7 +9509,7 @@ FUN_ov72_021223a8: ; 0x021223A8
 	add r2, sp, #0x400
 	ldr r0, _021227E4 ; =gLogicThink
 	strh r3, [r2]
-	bl FUN_020724c8
+	bl _ZN11CLogicThink15getWirelessSeedEv
 	strb r0, [sp, #0x410]
 	add r5, sp, #0x364
 	add r4, sp, #0x3e4

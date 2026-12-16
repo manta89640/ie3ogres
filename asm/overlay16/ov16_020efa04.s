@@ -335,8 +335,8 @@ _020EFE1C:
 	bl _ffix
 	str r0, [r5]
 	ldmfd sp!, {r4, r5, r6, pc}
-_020EFE28: .word unk_0209A12C
-_020EFE2C: .word unk_0209A140
+_020EFE28: .word gPlayFrameCount
+_020EFE2C: .word gPlayEventCount
 	arm_func_end FUN_ov16_020efd94
 
 	arm_func_start FUN_ov16_020efe30
@@ -389,8 +389,8 @@ _020EFEC4:
 	mov r0, r0, asr #0xc
 	str r0, [r4]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020EFEE0: .word unk_0209A12C
-_020EFEE4: .word unk_0209A140
+_020EFEE0: .word gPlayFrameCount
+_020EFEE4: .word gPlayEventCount
 	arm_func_end FUN_ov16_020efe30
 
 	arm_func_start _Z18WorldToMatchCamerallPlS_
@@ -405,8 +405,8 @@ _Z18WorldToMatchCamerallPlS_: ; 0x020EFEE8
 	sub r0, r1, r0
 	str r0, [r3]
 	ldmfd sp!, {r3, pc}
-_020EFF10: .word unk_0209A12C
-_020EFF14: .word unk_0209A140
+_020EFF10: .word gPlayFrameCount
+_020EFF14: .word gPlayEventCount
 	arm_func_end _Z18WorldToMatchCamerallPlS_
 
 	arm_func_start FUN_ov16_020eff18
@@ -983,13 +983,13 @@ FUN_ov16_020f067c: ; 0x020F067C
 _020F0688: .word gGameData
 	arm_func_end FUN_ov16_020f067c
 
-	arm_func_start FUN_ov16_020f068c
-FUN_ov16_020f068c: ; 0x020F068C
+	arm_func_start _Z16IsLocalLinkMatchv
+_Z16IsLocalLinkMatchv: ; 0x020F068C
 	ldr r0, _020F0698 ; =0x020A1640
 	ldrb r0, [r0, #0x245]
 	bx lr
 _020F0698: .word unk_020A1640
-	arm_func_end FUN_ov16_020f068c
+	arm_func_end _Z16IsLocalLinkMatchv
 
 	arm_func_start FUN_ov16_020f069c
 FUN_ov16_020f069c: ; 0x020F069C
@@ -1151,8 +1151,8 @@ _Z14GetUserTeamIdxv: ; 0x020F081C
 	ldmfd sp!, {r4, pc}
 	arm_func_end _Z14GetUserTeamIdxv
 
-	arm_func_start FUN_ov16_020f083c
-FUN_ov16_020f083c: ; 0x020F083C
+	arm_func_start _Z18GetOpponentTeamIdxv
+_Z18GetOpponentTeamIdxv: ; 0x020F083C
 	stmfd sp!, {r4, lr}
 	mov r4, #0
 	mov r0, r4
@@ -1161,10 +1161,10 @@ FUN_ov16_020f083c: ; 0x020F083C
 	movne r4, #1
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov16_020f083c
+	arm_func_end _Z18GetOpponentTeamIdxv
 
-	arm_func_start FUN_ov16_020f085c
-FUN_ov16_020f085c: ; 0x020F085C
+	arm_func_start _Z19GetTeamByWirelessIdi
+_Z19GetTeamByWirelessIdi: ; 0x020F085C
 	stmfd sp!, {r3, lr}
 	ldr r1, _020F089C ; =0x020A0640
 	ldrb r1, [r1, #0x1b]
@@ -1184,7 +1184,7 @@ _020F0888:
 	ldmfd sp!, {r3, pc}
 _020F089C: .word gGameData
 _020F08A0: .word unk_020A0660
-	arm_func_end FUN_ov16_020f085c
+	arm_func_end _Z19GetTeamByWirelessIdi
 
 	arm_func_start FUN_ov16_020f08a4
 FUN_ov16_020f08a4: ; 0x020F08A4
@@ -1217,7 +1217,7 @@ _020F08F8:
 	bl FUN_0206d554
 	mov r4, r0
 	ldr r0, _020F091C ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r4, r0
 	moveq r0, #1
 	movne r0, #0
@@ -1251,7 +1251,7 @@ FUN_ov16_020f0944: ; 0x020F0944
 	bl FUN_ov16_020f0920
 	mov r4, r0
 	ldr r0, _020F0984 ; =0x0209AEC0
-	bl FUN_02046730
+	bl _ZN13CWirelessUtil11getLocalAidEv
 	cmp r4, r0
 	moveq r0, #1
 	movne r0, #0
@@ -1269,7 +1269,7 @@ FUN_ov16_020f0988: ; 0x020F0988
 	cmp r1, #0
 	moveq r0, #1
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	bl FUN_ov16_020f0920
 	cmp r4, r0
 	moveq r0, #1
@@ -1278,8 +1278,8 @@ FUN_ov16_020f0988: ; 0x020F0988
 _020F09BC: .word gGameData
 	arm_func_end FUN_ov16_020f0988
 
-	arm_func_start FUN_ov16_020f09c0
-FUN_ov16_020f09c0: ; 0x020F09C0
+	arm_func_start _Z18GetTeamPlayerCounti
+_Z18GetTeamPlayerCounti: ; 0x020F09C0
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	ldr r0, _020F0A10 ; =0x0209AEC0
@@ -1293,7 +1293,7 @@ _020F09E4:
 	tst r5, r4, lsl r7
 	beq _020F09FC
 	mov r0, r7
-	bl FUN_ov16_020f085c
+	bl _Z19GetTeamByWirelessIdi
 	cmp r8, r0
 	addeq r6, r6, #1
 _020F09FC:
@@ -1304,7 +1304,7 @@ _020F0A00:
 	mov r0, r6
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020F0A10: .word gWirelessUtil
-	arm_func_end FUN_ov16_020f09c0
+	arm_func_end _Z18GetTeamPlayerCounti
 
 	arm_func_start _Z10IsUserTeami
 _Z10IsUserTeami: ; 0x020F0A14

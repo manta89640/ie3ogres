@@ -46,7 +46,7 @@
 .public FUN_ov132_021513d4
 .public FUN_ov132_021447fc
 .public FUN_020404cc
-.public FUN_ov16_020f085c
+.public _Z19GetTeamByWirelessIdi
 .public FUN_ov132_02144808
 .public FUN_0206d6b0
 .public FUN_ov16_020f066c
@@ -81,7 +81,7 @@
 .public FUN_ov132_021449a4
 .public FUN_ov132_02149210
 .public FUN_ov132_021491fc
-.public unk_020AF81C
+.public gPlayLoader
 .public unk_0209C120
 .public _ZN4Unit9isOnFieldEv
 .public FUN_0204fb20
@@ -128,7 +128,7 @@
 .public FUN_ov132_0215a094
 .public _Z14GetUserTeamIdxv
 .public FUN_ov132_0215a0c4
-.public FUN_ov16_020f083c
+.public _Z18GetOpponentTeamIdxv
 .public FUN_ov16_020f0a30
 .public FUN_ov132_0215a0f8
 .public FUN_ov126_0213629c

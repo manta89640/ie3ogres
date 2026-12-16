@@ -1693,7 +1693,7 @@ _0211B6B0: .word g2DAdventureLogic
 _0211B6B4: .word g3DGameMapObject
 _0211B6B8: .word gLogicThink
 _0211B6BC: .word ov28_0211B86C
-_0211B6C0: .word unk_020AF81C
+_0211B6C0: .word gPlayLoader
 _0211B6C4: .word 0x01DADA80
 _0211B6C8: .word unk_020A9C40
 	arm_func_end FUN_ov28_0211b554

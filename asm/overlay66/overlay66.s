@@ -86,7 +86,7 @@ FUN_ov66_02119fa8: ; 0x02119FA8
 	str r0, [r6, #0x10]
 	add sp, sp, #0x114
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_0211A020: .word unk_020AF81C
+_0211A020: .word gPlayLoader
 _0211A024: .word ov66_0211A4EC
 _0211A028: .word ov66_0211A508
 _0211A02C: .word g3DPlaneCtrl

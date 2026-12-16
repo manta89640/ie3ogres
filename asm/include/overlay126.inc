@@ -211,7 +211,7 @@
 .public unk_0209A87C
 .public unk_0209A880
 .public FUN_0206cbf8
-.public FUN_ov16_020f085c
+.public _Z19GetTeamByWirelessIdi
 .public FUN_ov132_0213ca8c
 .public FUN_ov16_020f07d0
 .public FUN_01ffb1b0
