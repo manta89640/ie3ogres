@@ -4,6 +4,14 @@ name: Build
 # every module, the ROM and the filesystem, and uploads the progress report that
 # ByteMatch (https://bytematch.dev) reads: an artifact named <version>_report from
 # successful runs on main.  See tools/fork/bytematch_report.py.
+#
+# The Twl SDK headers can't live in this repository, and their download site refuses CI
+# runners, so the job runs only once the repository has
+#   - the variable SDK_HEADERS_REPO: a private repository (owner/name) whose root holds
+#     TwlSDK/include, TwlSystem/include, TwlWiFi/include and TwlDWC_dl/include, as
+#     tools/fork/get_sdk_headers.sh installs them under lib/
+#   - the secret SDK_HEADERS_DEPLOY_KEY: a read-only deploy key of that repository
+# Until then, upload reports from a local build with tools/fork/upload_report.py.
 on:
   push:
     branches: [main]
@@ -13,6 +21,9 @@ on:
 jobs:
   build:
     name: Build jp
+    if: >-
+      vars.SDK_HEADERS_REPO != '' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -24,14 +35,17 @@ jobs:
           sudo apt-get install -y bison flex g++ gcc-arm-none-eabi binutils-arm-none-eabi git make \
             ninja-build pkg-config wget unzip python3 xz-utils nasm libc6:i386
 
-      - name: Cache SDK downloads
-        uses: actions/cache@v6
+      - name: Check out the SDK headers
+        uses: actions/checkout@v7
         with:
-          path: ~/twl-sdk
-          key: twl-sdk-${{ hashFiles('tools/fork/get_sdk_headers.sh') }}
+          repository: ${{ vars.SDK_HEADERS_REPO }}
+          ssh-key: ${{ secrets.SDK_HEADERS_DEPLOY_KEY }}
+          path: sdk-headers
 
       - name: Install SDK headers
-        run: tools/fork/get_sdk_headers.sh ~/twl-sdk
+        run: |
+          for lib in TwlSDK TwlSystem TwlWiFi TwlDWC_dl; do cp -R "sdk-headers/$lib/include" "lib/$lib/include"; done
+          rm -rf sdk-headers
 
       - name: Cache toolchain and subprojects
         uses: actions/cache@v6
