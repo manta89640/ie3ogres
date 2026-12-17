@@ -13,6 +13,7 @@ EDITOR = Path(__file__).resolve().parent
 sys.path.insert(0, str(EDITOR))
 
 import animation  # noqa: E402
+from nitro import nitro, nsbca  # noqa: E402
 from gamedata import ROOT, GameData  # noqa: E402
 
 TABLE_PY = ROOT / "tools" / "ie3tools" / "table.py"
@@ -94,11 +95,35 @@ def check_ctb():
     print(f"ok: {count} CTB files parse and re-serialize byte-identically")
 
 
+def check_nsbca():
+    count = nsbca.verify_tree(ROOT / "files" / "data_iz")
+    print(f"ok: {count} NSBCA files parse to JSON and re-serialize byte-identically")
+
+
+def check_nitro_dicts():
+    import struct
+
+    count = 0
+    for path in sorted((ROOT / "files" / "data_iz" / "model").rglob("*.nsbtx")):
+        data = path.read_bytes()
+        for block in nitro.read_header(data, b"BTX0")["blocks"]:
+            for offset in (struct.unpack_from("<H", data, block + 0xE)[0], struct.unpack_from("<I", data, block + 0x34)[0]):
+                pos = block + offset
+                entries = nitro.read_dict_raw(data, pos)
+                size = struct.unpack_from("<H", data, pos + 2)[0]
+                if nitro.build_dict([n for n, _ in entries], [e for _, e in entries]) != data[pos : pos + size]:
+                    raise AssertionError(f"{path}: dictionary at {pos:#x} does not rebuild")
+                count += 1
+    print(f"ok: {count} NSBTX resource dictionaries rebuild byte-identically")
+
+
 def main():
     with tempfile.TemporaryDirectory() as temp:
         check_roundtrip(Path(temp) / "a")
         check_edits(Path(temp) / "b")
     check_ctb()
+    check_nsbca()
+    check_nitro_dicts()
 
 
 if __name__ == "__main__":
