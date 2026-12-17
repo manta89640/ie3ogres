@@ -19,6 +19,7 @@ import animation  # noqa: E402
 from actscript import api as act_api  # noqa: E402
 import fields  # noqa: E402
 import mockup.routes  # noqa: E402
+from nitro import api as nitro_api  # noqa: E402
 from gamedata import ROOT, GameData, ValidationError  # noqa: E402
 from jsonio import unencodable_chars  # noqa: E402
 
@@ -66,6 +67,8 @@ class EditorHandler(SimpleHTTPRequestHandler):
                     self.send_json({"errors": ["unknown endpoint"]}, HTTPStatus.NOT_FOUND)
             elif url.path.startswith("/api/act/"):
                 self.send_json(act_api.handle_get(url.path[len("/api/act/"):], query))
+            elif url.path.startswith("/api/nitro/"):
+                self.send_bytes(*nitro_api.handle_get(url.path[len("/api/nitro/"):], query))
             else:
                 super().do_GET()
         except (KeyError, ValueError, FileNotFoundError) as error:
@@ -86,12 +89,33 @@ class EditorHandler(SimpleHTTPRequestHandler):
                     self.send_json(run_build())
                 elif url.path.startswith("/api/act/"):
                     self.send_json(act_api.handle_post(url.path[len("/api/act/"):], body))
+                elif url.path.startswith("/api/nitro/"):
+                    self.send_json(nitro_api.handle_post(url.path[len("/api/nitro/"):], body))
                 else:
                     self.send_json({"errors": ["unknown endpoint"]}, HTTPStatus.NOT_FOUND)
         except ValidationError as error:
             self.send_json({"errors": error.args[0]}, HTTPStatus.BAD_REQUEST)
         except (KeyError, ValueError, TypeError) as error:
             self.send_json({"errors": [f"{type(error).__name__}: {error}"]}, HTTPStatus.BAD_REQUEST)
+
+    def send_header(self, keyword, value):
+        if keyword == "Cache-Control":
+            self.cache_header_sent = True
+        super().send_header(keyword, value)
+
+    def end_headers(self):
+        if not getattr(self, "cache_header_sent", False):
+            super().send_header("Cache-Control", "no-cache")
+        self.cache_header_sent = False
+        super().end_headers()
+
+    def send_bytes(self, content_type, data):
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
 
     def send_asset(self, rel):
         data = animation.asset_path(rel).read_bytes()

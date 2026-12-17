@@ -46,10 +46,36 @@ the 8 hissatsu tactics (`team.json`, built into `team.pkb`/`team.pkh`).
 - the camera rig, effects, ball and player motions, shown as a timeline of their CTB clips;
 - drag a clip to move it, drag an edge to resize it, or edit the name, start, end and speed exactly;
 - add or delete clips; **Save clip tables** writes the `.ctb` files;
-- a camera preview decodes the rig's NSBCA (eye and look-at paths) and plays the clips;
+- a 3D preview plays the camera rig, ball and a player (one who learns the move, or any unitNo) along the
+  clips, through the game camera or a free orbit camera. **Edit player motion** opens that motion in the Motion tab;
 - the act script that sequences the clips is listed read-only.
 
-The formats are described in `docs/fork/hissatsu-animation.md` and `docs/fork/game-data.md`.
+**Motion.** A pose and keyframe editor for NSBCA joint animations: player motions (`pcm`, shown on any
+player's model), the camera rig (`cmr`) and the ball (`bal`).
+
+- The 3D view draws the player's textured body, hair, face and shoes with the kit the game picks, and the skeleton.
+- Select a joint in the list or click it in the view. Set its rotation (Euler degrees) and position at the current frame,
+  or Shift-drag in the view to rotate it. Edits apply to this frame, a smooth falloff around it, the rest of the
+  motion, or every frame. Copy and paste poses, or reset a joint to its bind pose.
+- The curves show the joint's rotation and position over time; drag a curve to reshape it.
+- Keys: mark key frames, pose them, then **Interpolate between keys** regenerates the frames in between. Keys can be
+  moved a frame at a time and deleted.
+- Insert or delete frames to change the length.
+- **Save motion** rewrites only the edited joints' tracks; files you don't edit stay byte-identical.
+
+The formats are described in `docs/fork/hissatsu-animation.md`, `docs/fork/game-data.md` and `docs/fork/nitro-3d.md`.
+
+### Scene3D API
+
+`static/scene3d/scene3d.js` defines `window.Scene3D`, a WebGL scene of Nitro models:
+
+- `new Scene3D(canvas)`, `await scene.addEntity(id, [nsbmdPaths], [extraTexturePaths])`, `await scene.addPlayer(id, unitNo)`.
+- `scene.setMotion(id, anim)` with an animation from `await Scene3D.loadMotion(nsbcaPath)`, then `scene.setFrame(f)` or
+  `scene.setEntityFrame(id, f)`.
+- `scene.jointWorld(id, joint)` returns a joint's world matrix (4x3 row-vector, translation in elements 9-11).
+- `scene.setGameCamera(eye, target)`, or `null` for the orbit camera.
+- Effect hook: `scene.addObject({ draw(scene, viewProj) })` draws after the models each frame. The Animation tab's
+  scene is `ANIM.scene`.
 
 ## Saving and building
 
@@ -62,6 +88,7 @@ The formats are described in `docs/fork/hissatsu-animation.md` and `docs/fork/ga
 ## Limits
 
 - Act scripts (`act.pkb`) are read-only, so renamed clips must keep the names the script plays.
-- The camera preview draws the camera path and a ground grid, not the effect or player models.
+- The 3D preview doesn't draw hissatsu effects or the stadium, and shows one player per hissatsu.
+- Motion editing bakes poses per frame (every edited joint is saved at one sample per frame), so edited files grow a little.
 - References inside scripts and other binary tables (`ScoutData.dat`, `usearch.dat`, save data) are not scanned or updated. New players are not added to the `usearch.dat` search index.
 - Moving player rows (deleting, or renumbering a unitNo across others) shifts per-row flags in existing save files.

@@ -28,6 +28,7 @@ async function loadAnimation(cmd) {
   ANIM.tracks = [];
   ANIM.selected = null;
   ANIM.camera = null;
+  ANIM.sceneKey = null;
   ANIM.frame = 0;
   for (const asset of ANIM.list.assets) {
     const slot = asset.slots.find(s => s.name.endsWith(".ctb"));
@@ -39,8 +40,8 @@ async function loadAnimation(cmd) {
   const nsbca = cam && cam.slots.find(s => s.name.endsWith(".nsbca"));
   if (nsbca) {
     try {
-      const buf = await (await fetch(`/api/anim/asset?path=${encodeURIComponent(nsbca.path)}`)).arrayBuffer();
-      ANIM.camera = decodeCameraAnimation(buf);
+      ANIM.camera = await Scene3D.loadMotion(nsbca.path);
+      ANIM.camera.frames = ANIM.camera.anims[0].frames;
     } catch (e) { ANIM.camera = { error: String(e) }; }
   }
   const camTrack = ANIM.tracks.find(t => t.asset.kind === "camera");
@@ -236,60 +237,108 @@ function scriptPanel() {
   return box;
 }
 
-/* ---------- camera preview (NSBCA translation tracks of the eye / lookat nodes) ---------- */
+/* ---------- 3D preview: camera rig, ball and player motion played along the clip timeline ---------- */
 
-function decodeCameraAnimation(buffer) {
-  const v = new DataView(buffer);
-  const magic = String.fromCharCode(...new Uint8Array(buffer, 0, 4));
-  if (magic !== "BCA0") throw new Error("not an NSBCA");
-  const jnt = v.getUint32(0x10, true);
-  const dict = jnt + 8;
-  const treeSize = v.getUint16(dict + 6, true);
-  const dataOff = dict + treeSize;
-  const anim = jnt + v.getUint32(dataOff + 4, true);
-  const frames = v.getUint16(anim + 4, true);
-  const nodes = v.getUint16(anim + 6, true);
-  const tracks = [];
-  for (let n = 0; n < nodes; n++) {
-    let p = anim + v.getUint16(anim + 0x14 + 2 * n, true);
-    const flags = v.getUint16(p, true);
-    p += 4;
-    const axes = [];
-    if (!(flags & 1) && !(flags & 2)) {
-      for (let a = 0; a < 3; a++) {
-        if (flags & (8 << a)) { const c = v.getInt32(p, true) / FX; axes.push(() => c); p += 4; continue; }
-        const info = v.getUint32(p, true), off = anim + v.getUint32(p + 4, true);
-        p += 8;
-        const start = info & 0xffff, end = (info >>> 16) & 0xfff, fx16 = (info >>> 29) & 1, rate = (info >>> 30) & 3;
-        const count = (end - start) >> rate;
-        const values = [];
-        for (let i = 0; i < count; i++) values.push((fx16 ? v.getInt16(off + 2 * i, true) : v.getInt32(off + 4 * i, true)) / FX);
-        axes.push(f => {
-          const i = Math.min(count - 1, Math.max(0, (f - start) >> rate));
-          return values[i] ?? 0;
-        });
-      }
-    }
-    tracks.push(axes.length ? f => axes.map(fn => fn(f)) : null);
-  }
-  const eye = tracks[1], lookat = tracks[3];
-  if (!eye || !lookat) throw new Error("camera rig without animated eye/lookat");
-  return { frames, eye, lookat };
+function previewCanvas() {
+  if (!ANIM.canvas) ANIM.canvas = el("canvas", { id: "scene-preview" });
+  return ANIM.canvas;
+}
+
+function defaultPreviewUnit() {
+  const p = S.data.players.find(p => p.unitNo && [0, 1, 2, 3].some(k => p[`learn${k}Command`] === ANIM.cmd));
+  return p ? p.unitNo : 5;
 }
 
 function previewPanel() {
-  const box = el("fieldset", {}, el("legend", {}, "Camera preview"));
+  const box = el("fieldset", {}, el("legend", {}, "3D preview"));
   if (!ANIM.camera) { box.append(el("p", { class: "note" }, "No camera animation for this hissatsu.")); return box; }
   if (ANIM.camera.error) { box.append(el("p", { class: "warn" }, ANIM.camera.error)); return box; }
-  const canvas = el("canvas", { id: "preview", width: 640, height: 300 });
-  const slider = el("input", { type: "range", min: 0, max: ANIM.camera.frames - 1, value: ANIM.frame, style: "flex:1" });
-  const label = el("span", { id: "frame-label" }, `frame ${ANIM.frame}`);
+  if (ANIM.unitNo === undefined || ANIM.unitCmd !== ANIM.cmd) { ANIM.unitNo = defaultPreviewUnit(); ANIM.unitCmd = ANIM.cmd; }
+  const slider = el("input", { type: "range", min: 0, max: maxFrame(), value: ANIM.frame, style: "flex:1" });
   slider.addEventListener("input", () => setFrame(Number(slider.value)));
-  box.append(canvas, el("div", { class: "preview-controls" },
-    el("button", { onclick: () => playClip(null) }, "Play"), el("button", { onclick: () => { ANIM.playing = false; } }, "Stop"), slider, label),
-    el("p", { class: "note" }, "Left: through the camera (pitch grid, origin = kick point). Right: top view of the eye (blue) and look-at (orange) paths."));
-  requestAnimationFrame(drawPreview);
+  const view = el("select", { onchange: () => { ANIM.view = view.value; updatePreview(); } },
+    el("option", { value: "game", selected: ANIM.view !== "free" }, "Game camera"), el("option", { value: "free", selected: ANIM.view === "free" }, "Free orbit"));
+  const unit = el("input", { type: "number", value: ANIM.unitNo, style: "width:64px", title: "unitNo of the player shown" });
+  unit.addEventListener("change", () => { ANIM.unitNo = Number(unit.value); ANIM.sceneKey = null; buildPreviewScene(); });
+  box.append(previewCanvas(), el("div", { class: "preview-controls" },
+    el("button", { onclick: () => playClip(null) }, "Play"), el("button", { onclick: () => { ANIM.playing = false; } }, "Stop"),
+    slider, el("span", { id: "frame-label" }, `frame ${ANIM.frame}`), view, "Player", unit,
+    el("button", { id: "edit-motion", onclick: () => { S.motionLink = ANIM.previewMotion; switchTab("motion"); }, disabled: !ANIM.previewMotion }, "Edit player motion")),
+    el("p", { class: "note" }, "The camera rig, ball and player motions play their clip NN together while the playhead is inside the camera's clip NN. Free orbit: drag to orbit, right-drag to pan, wheel to zoom."));
+  requestAnimationFrame(buildPreviewScene);
   return box;
+}
+
+async function buildPreviewScene() {
+  const canvas = previewCanvas();
+  if (!canvas.isConnected) return;
+  if (!ANIM.scene) ANIM.scene = new Scene3D(canvas);
+  const key = `${ANIM.cmd}|${ANIM.unitNo}`;
+  if (ANIM.sceneKey === key) { updatePreview(); return; }
+  ANIM.sceneKey = key;
+  const scene = ANIM.scene;
+  for (const id of [...scene.entities.keys()]) scene.remove(id);
+  const slotOf = (kind, pred = () => true) => ANIM.list.assets.filter(a => a.kind === kind && pred(a));
+  try {
+    const cam = slotOf("camera")[0];
+    if (cam) {
+      const rig = await scene.addEntity("camera", [cam.slots.find(x => x.name.endsWith(".nsbmd")).path]);
+      rig.visible = false;
+      scene.setMotion("camera", ANIM.camera.anims[0]);
+      ANIM.rigJoints = { eye: rig.models[0].nodes.findIndex(n => n.name === "eye"), lookat: rig.models[0].nodes.findIndex(n => n.name === "lookat") };
+      ANIM.cameraPac = cam.pac;
+    }
+    const ball = slotOf("ball")[0];
+    if (ball) {
+      await scene.addEntity("ball", ["model/obj/ball0010.nsbmd"]);
+      scene.setMotion("ball", (await Scene3D.loadMotion(ball.slots.find(x => x.name.endsWith(".nsbca")).path)).anims[0]);
+      ANIM.ballPac = ball.pac;
+    }
+    const player = await scene.addPlayer("player", ANIM.unitNo);
+    const motions = slotOf("motion");
+    const mot = motions.find(a => a.index === player.player.bodyType) || motions[0];
+    ANIM.previewMotion = null;
+    if (mot) {
+      const path = mot.slots.find(x => x.name.endsWith(".nsbca")).path;
+      scene.setMotion("player", (await Scene3D.loadMotion(path)).anims[0]);
+      ANIM.playerPac = mot.pac;
+      ANIM.previewMotion = { path, unitNo: ANIM.unitNo };
+    }
+  } catch (e) {
+    setStatus(e.message, "error");
+  }
+  const edit = document.getElementById("edit-motion");
+  if (edit) edit.disabled = !ANIM.previewMotion;
+  updatePreview();
+}
+
+/* Frame of another track's NSBCA for a camera-track frame: same clip number, same offset into the clip. */
+function trackFrame(pac, f) {
+  const camTrack = ANIM.tracks.find(t => t.asset.kind === "camera");
+  const track = ANIM.tracks.find(t => t.asset.pac === pac);
+  if (!camTrack || !track || track === camTrack) return f;
+  const clip = clipRecords(camTrack).find(r => f >= r.args[1] / FX && f < r.args[2] / FX);
+  if (!clip) return f;
+  const nn = clip.args[0].split("_")[0];
+  const other = clipRecords(track).find(r => r.args[0].split("_")[0] === nn);
+  if (!other) return f;
+  const offset = ((f - clip.args[1] / FX) * other.args[3]) / (clip.args[3] || FX);
+  return Math.min(other.args[2] / FX - 1, Math.floor(other.args[1] / FX + offset));
+}
+
+function updatePreview() {
+  const scene = ANIM.scene;
+  if (!scene) return;
+  const f = ANIM.frame;
+  if (scene.entities.has("camera")) scene.setEntityFrame("camera", f);
+  if (scene.entities.has("ball")) scene.setEntityFrame("ball", trackFrame(ANIM.ballPac, f));
+  if (scene.entities.has("player")) scene.setEntityFrame("player", trackFrame(ANIM.playerPac, f));
+  if (ANIM.view !== "free" && ANIM.rigJoints && ANIM.rigJoints.eye >= 0) {
+    const eye = scene.jointWorld("camera", ANIM.rigJoints.eye), at = scene.jointWorld("camera", ANIM.rigJoints.lookat);
+    scene.setGameCamera(eye.slice(9), at.slice(9));
+  } else {
+    scene.setGameCamera(null);
+  }
 }
 
 function setFrame(f) {
@@ -300,14 +349,14 @@ function setFrame(f) {
   if (label) label.textContent = `frame ${f}`;
   const slider = document.querySelector(".preview-controls input[type=range]");
   if (slider) slider.value = f;
-  drawPreview();
+  updatePreview();
 }
 
 function playClip(rec) {
   if (!ANIM.camera || ANIM.camera.error) return;
   const camTrack = ANIM.tracks.find(t => t.asset.kind === "camera");
   const ranges = rec ? [rec.args] : clipRecords(camTrack || { ctb: { records: [] } }).map(r => r.args);
-  if (!ranges.length) ranges.push(["all", 0, ANIM.camera.frames * FX, FX / 4]);
+  if (!ranges.length) ranges.push(["all", 0, ANIM.camera.frames * FX, FX]);
   ANIM.playing = true;
   let i = 0, frame = ranges[0][1] / FX, last = performance.now();
   const tick = now => {
@@ -324,78 +373,4 @@ function playClip(rec) {
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
-}
-
-function drawPreview() {
-  const canvas = document.getElementById("preview");
-  if (!canvas || !ANIM.camera || ANIM.camera.error) return;
-  const ctx = canvas.getContext("2d");
-  const W = canvas.width, H = canvas.height, half = W / 2;
-  ctx.fillStyle = "#1c1e22";
-  ctx.fillRect(0, 0, W, H);
-  const f = ANIM.frame;
-  const eye = ANIM.camera.eye(f), at = ANIM.camera.lookat(f);
-
-  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  const norm = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
-  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  const fwd = norm(sub(at, eye));
-  const right = norm(cross(fwd, [0, 1, 0]));
-  const up = cross(right, fwd);
-  const focal = half / Math.tan((30 * Math.PI) / 180);
-  const project = p => {
-    const d = sub(p, eye), z = dot(d, fwd);
-    if (z < 1) return null;
-    return [half / 2 + (dot(d, right) / z) * focal * 0.5, H / 2 - (dot(d, up) / z) * focal * 0.5];
-  };
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(0, 0, half, H);
-  ctx.clip();
-  ctx.strokeStyle = "#3d6b45";
-  for (let i = -400; i <= 400; i += 40) {
-    for (const [a, b] of [[[i, 0, -400], [i, 0, 400]], [[-400, 0, i], [400, 0, i]]]) {
-      const steps = 20;
-      ctx.beginPath();
-      let started = false;
-      for (let s = 0; s <= steps; s++) {
-        const q = project(a.map((x, k) => x + ((b[k] - x) * s) / steps));
-        if (!q) { started = false; continue; }
-        if (started) ctx.lineTo(...q); else { ctx.moveTo(...q); started = true; }
-      }
-      ctx.stroke();
-    }
-  }
-  const o = project([0, 0, 0]);
-  if (o) { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(o[0], o[1], 4, 0, 7); ctx.fill(); }
-  const target = project(at);
-  if (target) { ctx.strokeStyle = "#e8964a"; ctx.strokeRect(target[0] - 5, target[1] - 5, 10, 10); }
-  ctx.restore();
-
-  ctx.strokeStyle = "#444";
-  ctx.beginPath(); ctx.moveTo(half, 0); ctx.lineTo(half, H); ctx.stroke();
-  const pts = [];
-  for (let k = 0; k < ANIM.camera.frames; k++) pts.push(ANIM.camera.eye(k), ANIM.camera.lookat(k));
-  const xs = pts.map(p => p[0]), zs = pts.map(p => p[2]);
-  const minX = Math.min(...xs, 0), maxX = Math.max(...xs, 0), minZ = Math.min(...zs, 0), maxZ = Math.max(...zs, 0);
-  const sc = Math.min((half - 30) / (maxX - minX || 1), (H - 30) / (maxZ - minZ || 1));
-  const top = p => [half + 15 + (p[0] - minX) * sc, 15 + (p[2] - minZ) * sc];
-  const path = (fn, color) => {
-    ctx.strokeStyle = color;
-    ctx.beginPath();
-    for (let k = 0; k < ANIM.camera.frames; k++) { const q = top(fn(k)); if (k) ctx.lineTo(...q); else ctx.moveTo(...q); }
-    ctx.stroke();
-  };
-  path(ANIM.camera.eye, "#5b8fe0");
-  path(ANIM.camera.lookat, "#e8964a");
-  const e2 = top(eye), a2 = top(at), o2 = top([0, 0, 0]);
-  ctx.strokeStyle = "#fff";
-  ctx.beginPath(); ctx.moveTo(...e2); ctx.lineTo(...a2); ctx.stroke();
-  ctx.fillStyle = "#5b8fe0"; ctx.beginPath(); ctx.arc(e2[0], e2[1], 5, 0, 7); ctx.fill();
-  ctx.fillStyle = "#e8964a"; ctx.beginPath(); ctx.arc(a2[0], a2[1], 4, 0, 7); ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(o2[0], o2[1], 3, 0, 7); ctx.fill();
-  ctx.fillStyle = "#aaa";
-  ctx.font = "11px system-ui";
-  ctx.fillText(`eye ${eye.map(x => x.toFixed(0)).join(", ")}  lookat ${at.map(x => x.toFixed(0)).join(", ")}`, 6, H - 8);
 }

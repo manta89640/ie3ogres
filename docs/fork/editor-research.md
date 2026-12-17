@@ -3,33 +3,12 @@
 Findings from the editor agents that are not in code yet. Move each part into the code or the
 format docs once it is built.
 
-## 3D models and motion (`tools/editor/nitro/`)
+## 3D models and motion
 
-Player model lookup (from `src/archive.cpp`): `q` is `s` or `b` (two quality sets); `wearset` is
-the `defaultWearNo` row of `wearset.json`.
-- Body `p{q}b{wearset.param8:02}{bodyType:02}{bodyNo:02}`; female players in some kits use bodyNo 6
-  (body type L) or 7 (S).
-- Hair `p{q}h00{faceNo:04}00`, face `p{q}f00{faceNo:04}00`.
-- Kit textures `ptb00{teamNo:02}{param9:02}.nsbtx` (uni00/01, pants00, socks00, no00, sch00). Body
-  models carry no textures.
-- Shoes `p{q}s{modelNo:02}{bodyType:02}{variant:02}` from a `shoesinfo.json` row; which row a
-  player uses is still unknown.
-
-Player motions: each pcm pac `NN` (NN = body type) holds one 22-joint NSBCA matching the body
-skeleton. CTB clips `NN_at_s0` / `NN_at_b0` / `NN_at_b1`; camera clips `NN_cm`, ball `NN_bl`, same
-clip numbers.
-
-Compressed NSBCA rotations:
-- 3-value: low 4 bits of the first value = pivot index; 0x10 negates the pivot, 0x20/0x40 negate the
-  third/fourth entries (SDK pivot table; all ~288k samples give determinant +1).
-- 5-value: the five values `>> 3` give matrix row 0 and two entries of row 1; how the sixth entry is
-  packed in the low 3 bits is unsolved.
-
-Bug: `static/animation.js` misreads the camera track info word. The low 16 bits are always 0;
-bits 16..28 are the last interpolated frame.
-
-`tools/editor/nitro/nsbca.py` (canonical) and `tools/editor/effects/nsbca.py` duplicate each other;
-the effects copy fails on 8 model `mr_pac` files. Merge them into the nitro one.
+Model lookup, the rotation encodings and the viewer are done (`nitro-3d.md`). Still open: which
+`shoesinfo.json` row a player uses (the viewer uses row 1), the camera `roll` joint and field of view, and
+merging `tools/editor/effects/nsbca.py` into `tools/editor/nitro/nsbca.py` (the effects copy fails on 8
+model `mr_pac` files).
 
 ## Effects (`tools/editor/effects/`)
 

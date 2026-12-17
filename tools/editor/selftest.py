@@ -14,7 +14,7 @@ EDITOR = Path(__file__).resolve().parent
 sys.path.insert(0, str(EDITOR))
 
 import animation  # noqa: E402
-from nitro import nitro, nsbca  # noqa: E402
+from nitro import api as nitro_api, motion, nitro, nsbca  # noqa: E402
 from actscript import build as act_build, ssd, text  # noqa: E402
 from actscript.store import Store  # noqa: E402
 from gamedata import ROOT, GameData  # noqa: E402
@@ -155,6 +155,44 @@ def check_act_scripts(temp: Path):
     print("ok: act.pkb and act.pkh rebuild byte-identical to the original game files (LZ10 included)")
 
 
+def check_motion_editing():
+    """Every stored rotation decodes to a rotation matrix and re-encodes to it; a re-encoded motion keeps its poses."""
+    worst, count = 0.0, 0
+    for path in sorted((ROOT / "files" / "data_iz" / "model").rglob("*.nsbca")):
+        for anim in nsbca.parse(path.read_bytes())["anims"]:
+            for node in anim["nodes"]:
+                r = node.get("r")
+                for raw in ([r["const"]] if r and "const" in r else r["values"] if r else []):
+                    m = motion.rotation_matrix(raw)
+                    back = motion.rotation_matrix(motion.encode_rotation(m))
+                    rows = [m[0:3], m[3:6], m[6:9]]
+                    ortho = max(abs(sum(a * b for a, b in zip(rows[i], rows[j])) - (i == j)) for i in range(3) for j in range(3))
+                    worst = max(worst, ortho, max(abs(a - b) for a, b in zip(m, back)))
+                    count += 1
+    if worst > 0.003:
+        raise AssertionError(f"rotation decode/encode error {worst}")
+    print(f"ok: {count} NSBCA rotations decode to orthonormal matrices and re-encode within {worst:.4f}")
+
+    data = (ROOT / "files" / "data_iz" / "model" / "char" / "pcm" / "pcm01000002.pac" / "02.nsbca").read_bytes()
+    anim = motion.decode(data)["anims"][0]
+    edits = {i: {"t": j["t"], "r": j["r"]} for i, j in enumerate(anim["joints"])}
+    for frames in (anim["frames"], anim["frames"] + 5):
+        again = motion.decode(motion.apply_edits(data, 0, frames, dict(edits)))["anims"][0]
+        for a, b in zip(anim["joints"], again["joints"]):
+            for key in ("t", "r"):
+                if isinstance(a[key], list):
+                    err = max(abs(x - y) for fa, fb in zip(a[key], b[key]) for x, y in zip(fa, fb))
+                    if err > 0.002 or len(b[key]) != frames:
+                        raise AssertionError(f"re-encoded motion drifts by {err} ({frames} frames)")
+    print("ok: a motion re-encoded from its decoded poses (same and longer length) keeps every pose")
+
+    player = nitro_api.player_parts(5)
+    for part in player["parts"]:
+        model = nitro_api.model_json(part["path"], [player["kit"]])
+        if not model["meshes"] or any(m["material"] is not None and not model["materials"][m["material"]]["texture"] for m in model["meshes"]):
+            raise AssertionError(f"{part['path']}: missing meshes or textures")
+    print(f"ok: player 5's {len(player['parts'])} model parts load with textures")
+
 
 def main():
     with tempfile.TemporaryDirectory() as temp:
@@ -163,6 +201,7 @@ def main():
     check_ctb()
     check_nsbca()
     check_nitro_dicts()
+    check_motion_editing()
     with tempfile.TemporaryDirectory() as temp:
         check_act_scripts(Path(temp))
 
