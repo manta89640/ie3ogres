@@ -16,6 +16,7 @@ EDITOR = Path(__file__).resolve().parent
 sys.path.insert(0, str(EDITOR))
 
 import animation  # noqa: E402
+from actscript import api as act_api  # noqa: E402
 import fields  # noqa: E402
 import mockup.routes  # noqa: E402
 from gamedata import ROOT, GameData, ValidationError  # noqa: E402
@@ -63,6 +64,8 @@ class EditorHandler(SimpleHTTPRequestHandler):
             elif url.path.startswith("/api/mockup/"):
                 if not mockup.routes.handle_get(self, url.path, query):
                     self.send_json({"errors": ["unknown endpoint"]}, HTTPStatus.NOT_FOUND)
+            elif url.path.startswith("/api/act/"):
+                self.send_json(act_api.handle_get(url.path[len("/api/act/"):], query))
             else:
                 super().do_GET()
         except (KeyError, ValueError, FileNotFoundError) as error:
@@ -81,6 +84,8 @@ class EditorHandler(SimpleHTTPRequestHandler):
                     self.send_json(sjis_info(body["text"]))
                 elif url.path == "/api/build":
                     self.send_json(run_build())
+                elif url.path.startswith("/api/act/"):
+                    self.send_json(act_api.handle_post(url.path[len("/api/act/"):], body))
                 else:
                     self.send_json({"errors": ["unknown endpoint"]}, HTTPStatus.NOT_FOUND)
         except ValidationError as error:

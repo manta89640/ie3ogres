@@ -1,15 +1,10 @@
 """Finds a hissatsu's animation archives, reads/writes their CTB clip tables and lists its act script."""
 
-import importlib.util
-import struct
 from pathlib import Path
 
 import ctb
+from actscript.store import Store
 from gamedata import ROOT
-
-_spec = importlib.util.spec_from_file_location("ie3_compression", ROOT / "tools" / "ie3tools" / "compression.py")
-compression = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(compression)
 
 DATA = ROOT / "files" / "data_iz"
 ASSET_DIRS = {
@@ -17,12 +12,6 @@ ASSET_DIRS = {
     "effect": ("eff", DATA / "effect3d" / "eff"),
     "ball": ("bal", DATA / "model" / "pac" / "bal_pac"),
     "motion": ("pcm", DATA / "model" / "char" / "pcm"),
-}
-
-OP_NAMES = {
-    0x3025: "load player motion", 0x3026: "play player clip", 0x3029: "load ball model", 0x302D: "load ball clips",
-    0x302E: "play ball clip", 0x3031: "load effect", 0x3033: "place effect", 0x3038: "play effect clip",
-    0x3047: "load camera", 0x3048: "play camera clip", 0x304A: "set act code", 0x6001: "flow control",
 }
 
 
@@ -72,49 +61,9 @@ def verify_all_ctb() -> int:
     return count
 
 
-_act_index = None
-
-
 def act_index():
-    global _act_index
-    if _act_index is None:
-        pkh = (DATA / "script" / "act.pkh").read_bytes()
-        count = struct.unpack_from("<H", pkh, 0x16)[0]
-        _act_index = {}
-        for i in range(count):
-            code, offset, size = struct.unpack_from("<III", pkh, 0x30 + 12 * i)
-            _act_index[code] = (offset, size)
-    return _act_index
+    return set(Store().codes())
 
 
 def act_script(code: int):
-    offset, size = act_index()[code]
-    with open(DATA / "script" / "act.pkb", "rb") as f:
-        f.seek(offset)
-        raw = f.read(size)
-    data = compression.lz_uncompress(raw) if raw[:1] == b"\x10" else raw
-    return {"act": code, "ops": parse_ssd(data)}
-
-
-def parse_ssd(data: bytes):
-    _, _, _, inst_count, str_count, _, _ = struct.unpack_from("<4sIIhhII", data)
-    off, ops = 0x20, []
-    for _ in range(inst_count):
-        num, size, op, argc, wait = struct.unpack_from("<HhHBB", data, off)
-        type_words = (argc + 7) // 8
-        words = struct.unpack_from(f"<{type_words}I", data, off + 8)
-        types = [(words[n // 8] >> ((n & 7) * 4)) & 0xF for n in range(argc)]
-        values = list(struct.unpack_from(f"<{argc}i", data, off + 8 + 4 * type_words))
-        ops.append({"num": num, "op": op, "name": OP_NAMES.get(op, ""), "wait": wait, "types": types, "args": values})
-        off += size
-    by_num = {o["num"]: o for o in ops}
-    for _ in range(str_count):
-        num, slot, size = struct.unpack_from("<hBB", data, off)
-        text = data[off + 4 : off + size].split(b"\0", 1)[0].decode("cp932", "replace")
-        op = by_num.get(num)
-        if op is not None:
-            index = slot - (len(op["types"]) + 7) // 8
-            if 0 <= index < len(op["args"]):
-                op["args"][index] = text
-        off += size
-    return ops
+    return {"act": code, "ops": Store().load(code)["flat"]}
