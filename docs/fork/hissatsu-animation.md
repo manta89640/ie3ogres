@@ -1,0 +1,97 @@
+# Hissatsu animation data
+
+A hissatsu cutscene is directed by an **act script** (SSD bytecode in `files/data_iz/script/act.pkb`,
+LZ10-packed, code-indexed). The script loads a camera rig, effects, the ball and the players'
+motions from pac archives, then plays named clips on each of them step by step. Each archive has a
+**CTB clip table** that cuts named frame ranges out of its single NSBCA animation.
+
+## IDs
+
+- A command's act script is `command.json` `actCode` (0x1C; `actCodeAlt` 0x20 for the shoot-block /
+  chain version). All 363 non-zero codes exist in act.pkb.
+  - Example: グランドファイア (259) uses act 104270.
+  - The code is not derived from the ID: act 102590 belongs to グレイブストーン (221).
+  - The last digit is a variant: the scripts `act..act+9` (e.g. block outcomes) reuse the assets of the base code.
+- Asset names are derived from the act code set by op `0x304A`:
+
+| asset | dir | name | loaded by |
+|---|---|---|---|
+| camera | `model/pac/cmr` | `cmr` + act*100 (`cmr10427000`) | op 0x3047, `FUN_020529d8` |
+| effect | `effect3d/eff` | `eff` + act*100 + n (`eff10427001`) | op 0x3031 (slot, n, base), `loadEffect` |
+| ball | `model/pac/bal_pac` | `bal%06d%02d` act, ball no. | op 0x302D, `FUN_0203681c` |
+| player motion | `model/char/pcm` | `pcm%06d%02d` act, body type 0/1/2 | op 0x3025, `GetCharacterMotionSizeAndOffset` |
+
+- `eff00000100`..`eff00000600` are shared effects, loaded with base 1..6.
+- Other prefixes belong to non-hissatsu acts: tactics are `40`, goals `12`.
+
+## Pac contents
+
+| kind | slots |
+|---|---|
+| eff | 00 `.efct`: 32 bytes, `"EFCT_20070702"` and zeros, never read. 01 nsbmd, 02 ctb, 03 nsbca, then nsbma/nsbta/nsbtp or empty |
+| cmr | 00 nsbmd: camera rig, nodes `eye`, `roll`, `lookat`. 01 nsbca, 02 ctb |
+| bal / pcm | 00 empty, 01 ctb, 02 nsbca, 03-05 empty |
+
+## CTB
+
+CTB uses the `CSceneScriptData` V3 container (`src/script/CSceneScriptData.cpp`) with the magic `"CTB\0"`.
+Unlike SSD, its records have no argument-type words. All values are little-endian.
+
+Header (0x20 bytes):
+
+| off | field |
+|---|---|
+| 0x00 | `"CTB\0"` |
+| 0x04 | version 0x00030001 (the game checks the high half is 3) |
+| 0x08 | file size |
+| 0x0C | s16 record count, s16 string count |
+| 0x10 | u32 records size, u32 strings size, 8 zero bytes |
+
+- **Record:** u16 index, s16 size (8 + 4*argc), u16 id, u8 argc, u8 wait, s32 args[argc].
+- **String entry:** s16 record index, u8 arg slot, u8 entry size (align4(4 + len + 1)), text, NUL, padding.
+  - In the file, a string argument holds the file offset of its text. `initFile` turns it into a pointer.
+  - Some files have stale bytes in the padding; the editor keeps them.
+
+| id | args | meaning |
+|---|---|---|
+| 0x3E8 | count | clip list header |
+| 0x3E9 | name, start fx32, end fx32, speed fx32 | clip |
+| 0x3EA | - | end of clips |
+| 0x3EB / 0x3EC | 0 / - | sound group block; never read by the game |
+
+- `CModelCfg` (overlay 16) reads `count` clips **by position** after the 0x3E8 record. Clip ids are never checked.
+- Lookup is by name (`FUN_ov16_020fb110`).
+- Each tick adds `vblanks * speed` to the frame, so speed is animation frames per 1/60 s. 0.25 is typical.
+- At the end frame the clip holds, loops or chains, depending on the end mode passed by the script.
+- An orphan string `SE_GROUP_ID` (record index = record count) appears in most files and is never bound.
+
+## Act script ops used by hissatsu
+
+| op | args | action |
+|---|---|---|
+| 0x3048 | name | camera: clear the clip queue and play `NN_cm` |
+| 0x3038 | slot, name, end mode | effect clip `NN_ef` |
+| 0x302E | slot, name | ball clip `NN_bl` |
+| 0x3026 | unit, ?, name | player clip `NN_at_sK` (attacker) / `NN_df_sK` (defender) |
+
+A script plays clip `00` on every object, waits with 0x6xxx ops, then plays `01`, and so on. Renaming
+a clip therefore needs the act script to change too. `tools/editor` shows the act script but
+does not edit it yet. SSD records carry argument-type nibbles (1 int, 2 fx32, 3 string, 4 label,
+5 variable, 6 pointer), and their string slot is typeWords + argIndex.
+
+## Camera rig animation (NSBCA)
+
+The JNT0 block holds one animation: `"J\0AC"`, u16 frames, u16 nodes, u32 flags, the rotation table
+offsets, then a u16 offset per node. Each node track starts with u16 flags:
+
+| bit | meaning |
+|---|---|
+| 0 | the node is not animated |
+| 1 | identity translation |
+| 3-5 | constant x/y/z |
+| 6 | identity rotation |
+| 9 | identity scale |
+
+- A constant axis is one fx32.
+- An animated axis is `info` + a data offset. `info` packs: start frame (bits 0..15), end frame (16..27), fx16 data (29), step 1/2/4 (30..31).
+- The editor's preview reads the `eye` (node 1) and `lookat` (node 3) translations.
