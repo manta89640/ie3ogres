@@ -206,10 +206,34 @@ def unpack_loose(path: Path) -> Path:
     return path.with_name(name)
 
 
+def texture_png(path: Path, pack_exe: Path) -> Path | None:
+    """Converts a loose texture pac (bitmap, palette, cells) to PNG if image -c rebuilds it exactly."""
+    image_exe = pack_exe.with_name("image")
+    png = path.with_name(path.name.rstrip("_").rsplit(".", 1)[0] + ".png")
+    with tempfile.TemporaryDirectory() as temp:
+        raw = Path(temp) / "in.pac"
+        rebuilt = Path(temp) / "out.pac"
+        raw.write_bytes(lz_uncompress(path.read_bytes()))
+        decoded = subprocess.run([sys.executable, ROOT / "tools" / "ie3tools" / "image.py", "-d", raw, png],
+                                 capture_output=True)
+        if decoded.returncode == 0:
+            subprocess.run([image_exe, "-c", png, rebuilt, "--type", "BPM"], capture_output=True)
+            if rebuilt.exists() and rebuilt.read_bytes() == raw.read_bytes():
+                return png
+    png.unlink(missing_ok=True)
+    png.with_suffix(".json").unlink(missing_ok=True)
+    return None
+
+
 def verify(original: Path, unpacked: Path, pack_exe: Path) -> bool:
     with tempfile.TemporaryDirectory() as temp:
         temp = Path(temp)
-        if original.suffix == ".pkb":
+        if unpacked.suffix == ".png":
+            image_exe = pack_exe.with_name("image")
+            subprocess.run([image_exe, "-c", unpacked, temp / "out.pac", "--type", "BPM"], check=True, capture_output=True)
+            command = [pack_exe, "file", temp / "out.pac", temp / "out", "--compress"]
+            pairs = [(original, temp / "out")]
+        elif original.suffix == ".pkb":
             command = [pack_exe, "archive", unpacked / "pack.json", temp / "out.pkb", temp / "out.pkh"]
             pairs = [(original, temp / "out.pkb"), (original.with_suffix(".pkh"), temp / "out.pkh")]
         else:
@@ -219,8 +243,10 @@ def verify(original: Path, unpacked: Path, pack_exe: Path) -> bool:
         return all(a.read_bytes() == b.read_bytes() for a, b in pairs)
 
 
-def convert(path: Path, pack_exe: Path, remove: bool) -> str:
-    unpacked = unpack_archive(path) if path.suffix == ".pkb" else unpack_loose(path)
+def convert(path: Path, pack_exe: Path, remove: bool, png: bool) -> str:
+    unpacked = texture_png(path, pack_exe) if png and path.suffix != ".pkb" else None
+    if unpacked is None:
+        unpacked = unpack_archive(path) if path.suffix == ".pkb" else unpack_loose(path)
     if not verify(path, unpacked, pack_exe):
         return f"MISMATCH {path} (unpacked to {unpacked}, original kept)"
     if remove:
@@ -235,10 +261,12 @@ def main():
     parser.add_argument("paths", nargs="+", type=Path, help=".pkb archives or loose LZ files such as foo.nsbmd_")
     parser.add_argument("--pack", type=Path, default=ROOT / "build" / "tools" / "ie3tools" / "pack")
     parser.add_argument("--remove", action="store_true", help="delete originals that repack byte for byte")
+    parser.add_argument("--png", action="store_true", help="convert loose texture pacs to PNG where exact")
     args = parser.parse_args()
 
     with ProcessPoolExecutor() as pool:
-        results = pool.map(convert, args.paths, [args.pack] * len(args.paths), [args.remove] * len(args.paths))
+        count = len(args.paths)
+        results = pool.map(convert, args.paths, [args.pack] * count, [args.remove] * count, [args.png] * count)
         failed = False
         for result in results:
             print(result)

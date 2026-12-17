@@ -652,8 +652,18 @@ def convert_PAC_PSCM_to_image(path: Path, outpath: Path):
     image = convert_tex_to_image(texture, palette, (8 << meta_data.s), (8 << meta_data.t), meta_data.fmt)
     
     image.save(outpath, format="PNG")
-    if (meta_data.count > 1):
+    if meta_data.write() != default_BPM_metadata(image.width, image.height, meta_data.fmt).write():
         meta_data.write_config(outpath.with_suffix(".json"))
+
+def default_BPM_metadata(width: int, height: int, fmt: int) -> PACMetaData:
+    """The metadata image -c --type BPM writes when there is no .json config."""
+    meta_data = PACMetaData()
+    meta_data.count = 1
+    meta_data.s = max(width - 1, 7).bit_length() - 3
+    meta_data.t = max(height - 1, 7).bit_length() - 3
+    meta_data.fmt = fmt
+    meta_data.cells = [PACMetaData.Cell(0, 0, width, height)]
+    return meta_data
 
 def convert_PAC_PSC_to_image(path: Path, outpath: Path, width: int):
     with open(path, "rb") as file:
@@ -697,8 +707,18 @@ def convert_PAC_BPM_to_image(path: Path, outpath: Path):
     image = convert_tex_to_image(texture, palette, width, height, meta_data.fmt)
     
     image.save(outpath, format="PNG")
-    if (meta_data.count > 1):
+    if meta_data.write() != default_BPM_metadata(image.width, image.height, meta_data.fmt).write():
         meta_data.write_config(outpath.with_suffix(".json"))
+
+def default_BPM_metadata(width: int, height: int, fmt: int) -> PACMetaData:
+    """The metadata image -c --type BPM writes when there is no .json config."""
+    meta_data = PACMetaData()
+    meta_data.count = 1
+    meta_data.s = max(width - 1, 7).bit_length() - 3
+    meta_data.t = max(height - 1, 7).bit_length() - 3
+    meta_data.fmt = fmt
+    meta_data.cells = [PACMetaData.Cell(0, 0, width, height)]
+    return meta_data
 
 def convert_PAC_CP_to_image(path: Path, outpath: Path, width: int):
     with open(path, "rb") as file:
