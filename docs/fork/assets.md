@@ -73,3 +73,22 @@ CRC names because no name reproduces their hash yet.
 repacks each with `build/tools/ie3tools/pack` and only deletes the original (`--remove`) when the
 repacked bytes are identical. Hashed names come from built-in patterns plus `--names`. Then write
 the `meson.build` and run `make`.
+
+## Logic tables
+
+`files/data_iz/logic/*.json` are fixed-record tables built by `tools/ie3tools/table.py` (`*.str.json`
+string tables by `strtable.py`). Each JSON holds a `schema` (field name and type: `u8`..`s32`,
+arrays like `u16[4]`, `sjis[N]` Shift-JIS text, or `struct[N]` with nested `fields`) and the
+`entries`. The `.dat` is the records back to back, so adding or removing entries changes the file
+size; whether the game accepts a new count depends on the reader (see `docs/fork/game-data.md`).
+
+Fixed-record packs (PackNum type 3, `PACK_TYPE_C`: every record has the same size and the PKH
+holds only the sorted codes) are converted the same way with `--pkh`: the JSON adds
+`record_size`, `alignment` and a `code` per entry. `team.json` is built into `team.pkb` + `team.pkh`
+this way.
+
+A `.STR` table is its strings back to back, each NUL-terminated and zero-padded to `align` bytes;
+tables reference a string by slot (offset / align). The `slot` values in `*.str.json` are
+informational: the compiler lays the strings out in order, so a string that grows past its slots
+moves every later slot and the referencing fields (`descriptionIdx`, `nameStrIdx`, ...) must be
+renumbered. `tools/editor` does this on save.

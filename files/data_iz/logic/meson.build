@@ -47,6 +47,19 @@ foreach json_file : logic_json_tables
     )
 endforeach
 
+nitrofs_files += custom_target('logic_team.pkb',
+    input: 'team.json',
+    output: ['team.pkb', 'team.pkh'],
+    command: [
+        table_py,
+        '-c',
+        '--pkh',
+        '@OUTPUT1@',
+        '@INPUT@',
+        '@OUTPUT0@',
+    ],
+)
+
 logic_str_tables = files(
     'command.str.json',
     'games.str.json',
@@ -180,8 +193,6 @@ prebuilt_files = [
     'sp_binder.dat',
     'sp_binder.STR',
     'SystemMenuOrder.dat',
-    'team.pkb',
-    'team.pkh',
     'teamtitle.dat',
     'TokkunData.dat',
     'TournamentItem01.dat',
