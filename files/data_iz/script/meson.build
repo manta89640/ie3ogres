@@ -1,6 +1,4 @@
 prebuilt_files = [
-    'act.pkb',
-    'act.pkh',
     'blogpost.dat',
     'blogres.dat',
     'dgncrs.dat',
@@ -27,3 +25,11 @@ prebuilt_files = [
 foreach f : prebuilt_files
     nitrofs_files += fs.copyfile(f)
 endforeach
+
+nitrofs_files += custom_target('act_pack',
+    input: 'act' / 'pack.json',
+    output: ['act.pkb', 'act.pkh'],
+    depfile: 'act.pkb.d',
+    command: [python3, files('../../../tools/editor/actscript/build.py'), 'compile', '@INPUT@', '@OUTPUT0@', '@OUTPUT1@',
+              '--pack', pack_exe, '--depfile', '@DEPFILE@'],
+)

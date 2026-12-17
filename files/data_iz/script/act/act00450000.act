@@ -1,0 +1,24 @@
+function 1, 4097 {
+    load_se_bank 2, "2D_000"
+    load_sprite 0, op_40d8("tcv_c%03d", op_40ee(op_410e()))
+    load_sprite 1, "mbv_c010"
+    set_sprite_pos 0, 256, 64
+    set_sprite_pos 1, 256, 96
+    show_sprite 0, 1
+    show_sprite 1, 1
+    play_se 2, 129 &
+    move_sprite 0, 0, 64, 20
+    move_sprite 1, 48, 96, 20
+    timeline 0 {
+        at_frame 40 {
+        }
+        at_frame 20 {
+            move_sprite 0, -256, 64, 20
+        }
+        at_frame 20 {
+            move_sprite 1, -256, 96, 20
+        }
+    }
+    free_sprite 0
+    free_sprite 1
+}

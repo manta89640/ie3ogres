@@ -1,12 +1,115 @@
-"""Act script opcode names, argument signatures and notes (docs/fork/act-script.md)."""
+"""Act script opcode names, argument specs and notes (docs/fork/act-script.md).
+
+An argument spec is "name:kind" with an optional "?" (may be left out) or "..." (repeats). Kinds: int,
+fixed, str, frames, unit, slot, var, ptr, cond, any, clip_camera, clip_effect, clip_ball, clip_player, code.
+"""
+
+GROUPS = ["flow", "expression", "script", "screen", "sprite", "sound", "camera", "player", "ball", "effect", "match", "query", "other"]
 
 OPCODES: dict[int, dict] = {}
-_BY_NAME: dict[str, int] = {}
 
 
-def mnemonic(op: int) -> str:
-    entry = OPCODES.get(op)
-    return entry["name"] if entry else f"op_{op:04x}"
+def op(code: int, name: str, group: str, args: str = "", doc: str = "", expr: bool = False):
+    OPCODES[code] = {"name": name, "group": group, "args": [a.strip() for a in args.split(",") if a.strip()],
+                     "doc": doc, "expr": expr}
+
+
+op(0x3001, "function", "flow", "index:int, number:int, param:int...", "Function header: number 0x1001 is the act entry point, 0x2000+n a subroutine; call args are copied into the listed locals.")
+op(0x6001, "block_begin", "flow", "depth:int, partner:int", "Raw block start; the text form writes { instead.")
+op(0x6002, "block_end", "flow", "depth:int, partner:int", "Raw block end; the text form writes } instead.")
+op(0x6008, "if", "flow", "cond:cond", "Runs the next block when cond is nonzero; the condition is evaluated once.")
+op(0x6009, "while", "flow", "cond:cond", "Repeats the next block while cond is nonzero.")
+op(0x600A, "for", "flow", "var:ptr, init:int, limit:int, step:int", "for (*var = init; *var <= limit; *var += step), limit inclusive (>= when step < 0).")
+op(0x600B, "switch", "flow", "value:int", "Jumps to the matching case in the next block, else default; cases fall through until break.")
+op(0x600C, "else", "flow", "depth:int", "Follows an if block; `else N` then `if cond {` is else-if.")
+op(0x600D, "case", "flow", "depth:int, value:int...", "Switch case label (depth = its own nesting depth).")
+op(0x600E, "break", "flow", "depth:int", "Leaves the innermost while/for/switch/timeline/at_frame block (depth = its own nesting depth).")
+op(0x600F, "continue", "flow", "depth:int", "Restarts the innermost while/for.")
+op(0x6010, "return", "flow", "value:int", "Sets the return value and cancels every statement that has not started yet.")
+op(0x6011, "default", "flow", "depth:int", "Switch default label.")
+op(0x6012, "guard", "flow", "value:int...", "Right after a function header: that overload is used only when all values are nonzero.")
+op(0x6013, "timeline", "flow", "start:frames", "Scene: starts a local clock and runs its at_frame children against it; blocks until all of them finish.")
+op(0x6014, "at_frame", "flow", "frame:frames", "Inside a timeline: runs its block once the timeline clock reaches frame (1/60 s ticks); siblings run in parallel.")
+op(0x6FFF, "native", "flow", "function:int, arg:any...", "Calls a native function pointer every frame (not used by act scripts).")
+
+op(0x7001, "set", "expression", "var:ptr, value:int", "*var = value; waits for multi-frame queries in value.")
+op(0x7002, "not", "expression", "a:int", "a == 0", True)
+op(0x7003, "eq", "expression", "a:int, b:int", "a == b", True)
+op(0x7004, "ne", "expression", "a:int, b:int", "a != b", True)
+op(0x7005, "lt", "expression", "a:int, b:int", "a < b", True)
+op(0x7006, "le", "expression", "a:int, b:int", "a <= b", True)
+op(0x7007, "gt", "expression", "a:int, b:int", "a > b", True)
+op(0x7008, "ge", "expression", "a:int, b:int", "a >= b", True)
+op(0x7009, "add", "expression", "a:int, b:int", "a + b", True)
+op(0x700A, "sub", "expression", "a:int, b:int", "a - b", True)
+op(0x700B, "mul", "expression", "a:int, b:int", "a * b", True)
+op(0x700C, "div", "expression", "a:int, b:int", "a / b, truncated", True)
+op(0x700D, "mod", "expression", "a:int, b:int", "a % b", True)
+op(0x700E, "or", "expression", "a:int, b:int...", "Bitwise OR of all arguments.", True)
+op(0x700F, "and", "expression", "a:int, b:int...", "Bitwise AND of all arguments.", True)
+op(0x7010, "rand", "expression", "min:int, max:int", "Random integer in [min, max].", True)
+op(0x7011, "streq", "expression", "a:str, b:str", "String equality.", True)
+op(0x7012, "int_to_fx", "expression", "a:int", "a << 12", True)
+op(0x7013, "fx_to_int", "expression", "a:fixed", "a >> 12", True)
+
+op(0x2003, "call_2003", "script", "arg:any...", "Runs the function with header number 0x2003 in this file and waits for it.")
+op(0x2009, "call_2009", "script", "arg:any...", "Runs the function with header number 0x2009 in this file and waits for it.")
+op(0x3002, "wait", "script", "frames:frames, keys:int?", "Waits frames ticks (1/60 s); a key in the mask ends it early; negative waits for a key.")
+op(0x3003, "call_external", "script", "type:int, code:code, function:int, arg:any...", "Loads another script file, runs one of its functions and waits.")
+op(0x30F0, "setup_begin", "script", "", "Sets the thread's setup flag (thread+0x290) around the name plate set-up.")
+op(0x30F1, "setup_end", "script", "", "Clears the thread's setup flag.")
+
+op(0x3004, "fade_in", "screen", "mode:int, duration:frames?", "Fades in (mode 0 both, 1 main, 2 sub screen; +0x10 from black, +0x20 from white); waits for the fade (8 frames when 0).")
+op(0x3005, "fade_out", "screen", "mode:int, duration:frames?", "Fades out (mode 0 both, 1 main, 2 sub; +0x10 black, +0x20 white); waits for the fade.")
+op(0x30FB, "nameplate_create", "screen", "style:int, unit:unit, command:int", "Builds the hissatsu name plate (move name and grade) for a unit's command.")
+op(0x30FC, "nameplate_show", "screen", "visible:int", "Shows (1) or hides (0) the name plate.")
+op(0x30FD, "nameplate_destroy", "screen", "", "Frees the name plate.")
+
+op(0x3008, "load_sprite", "sprite", "slot:slot, file:str, cell:int?, vram:int?", "Loads a 2D sprite into slot 0..7 (mbv_*: hissatsu name banner, tcv_*, else pic3d/script/NAME.pac_); waits for the upload.")
+op(0x3009, "free_sprite", "sprite", "slot:slot", "Frees a 2D sprite slot.")
+op(0x300A, "set_sprite_pos", "sprite", "slot:slot, x:int, y:int", "Puts a sprite at screen pixels (x, y).")
+op(0x300B, "move_sprite", "sprite", "slot:slot, x:int, y:int, frames:frames", "Moves a sprite linearly to (x, y) pixels over frames ticks; waits until it arrives.")
+op(0x300C, "set_sprite_scale", "sprite", "slot:slot, sx:int, sy:int", "Sprite scale in percent.")
+op(0x300E, "show_sprite", "sprite", "slot:slot, visible:int", "Shows or hides a sprite (waits for its upload).")
+op(0x300F, "sprite_fullscreen", "sprite", "slot:slot", "Makes a sprite a 256x192 full-screen background.")
+
+op(0x3013, "stop_bgm", "sound", "channel:int, delay:frames, fade:int", "Stops BGM channel 0/1 after delay ticks with a fade (1000 or 1500 in the data).")
+op(0x3014, "load_se_bank", "sound", "bank:int, name:str", "Loads NAME.SEW as sound-effect bank (2 -> the hissatsu bank); waits until it is ready.")
+op(0x3015, "play_se", "sound", "bank:int, index:int, delay:frames?, interval:frames?, count:int?", "Plays sound effect index of bank (0 common, 2 the hissatsu .SEW) after delay, count times every interval ticks.")
+op(0x30F2, "play_result_jingle", "sound", "", "Plays J06/J18/J19.SAD depending on the match result.")
+
+op(0x301F, "create_player", "player", "unit:unit, sub:int, quality:int", "Creates a player model slot for a unit (quality 1 = ps* high-detail models).")
+op(0x3020, "free_player", "player", "unit:unit, sub:int", "Releases a player model slot.")
+op(0x3021, "set_player_pos", "player", "unit:unit, sub:int, x:fixed, y:fixed, z:fixed", "Puts a player at a world position.")
+op(0x3022, "move_player", "player", "unit:unit, sub:int, x:fixed, y:fixed, z:fixed, frames:frames", "Moves a player linearly over frames ticks; waits until it arrives.")
+op(0x3023, "set_player_rot_y", "player", "unit:unit, sub:int, angle:fixed, frames:frames?", "Turns a player to angle degrees (tweened over frames).")
+op(0x3025, "load_player_motion", "player", "unit:unit, sub:int, unused:int?, act:code?", "Loads the unit's motion pac pcm<act><body type> (act defaults to set_act_code); waits for the load.")
+op(0x3026, "play_player_clip", "player", "unit:unit, sub:int, clip:clip_player, end:int?", "Plays a motion clip by name; end 0 holds/chains, 1 loops. Waits for the clip end unless looping.")
+op(0x30F3, "wait_chars_loaded", "player", "", "Completes once every active character model is loaded.")
+
+op(0x3029, "load_ball", "ball", "slot:slot, model:int?", "Loads ball model ball%04d into a ball slot.")
+op(0x302A, "free_ball", "ball", "slot:slot", "Releases a ball slot.")
+op(0x302B, "set_ball_pos", "ball", "slot:slot, x:fixed, y:fixed, z:fixed", "Puts the ball at a world position.")
+op(0x302D, "load_ball_motion", "ball", "slot:slot, unused:int?, act:code?", "Loads the ball clip pac bal<act><model>.")
+op(0x302E, "play_ball_clip", "ball", "slot:slot, clip:clip_ball, end:int?", "Plays a ball clip by name; waits for the clip end unless looping.")
+
+op(0x3031, "load_effect", "effect", "slot:slot, n:int, act:code?", "Loads effect eff<act*100+n> into an effect slot (act defaults to set_act_code; 0 with n 1..6 = shared effects).")
+op(0x3032, "free_effect", "effect", "slot:slot", "Releases an effect slot.")
+op(0x3033, "set_effect_pos", "effect", "slot:slot, x:fixed, y:fixed, z:fixed, frames:frames?", "Effect position (world units, or screen pixels in mode 4); tweened over frames.")
+op(0x3035, "set_effect_rot", "effect", "slot:slot, rx:fixed, ry:fixed, rz:fixed, frames:frames?", "Effect rotation in degrees; tweened over frames.")
+op(0x3037, "set_effect_scale", "effect", "slot:slot, scale:fixed, sy:fixed?, sz:fixed?", "Effect scale (uniform with one value).")
+op(0x3038, "play_effect_clip", "effect", "slot:slot, clip:clip_effect, end:int?", "Plays an effect clip by name; end 2 plays once and holds, 1 loops. Waits for the clip end unless looping.")
+op(0x303B, "set_effect_mode", "effect", "slot:slot, mode:int, unit:unit?, sub:int?, own_rot:int?, flip:int?", "Effect space: 0 hidden, 1 world, 2 camera-relative, 3 attached to a player, 4 screen pixels.")
+
+op(0x3FFF, "load_item_icon", "other", "target:int, item:int", "Loads an item icon texture into a model (not used by act scripts).")
+
+_BY_NAME = {entry["name"]: code for code, entry in OPCODES.items()}
+assert len(_BY_NAME) == len(OPCODES), "duplicate mnemonic"
+
+
+def mnemonic(code: int) -> str:
+    entry = OPCODES.get(code)
+    return entry["name"] if entry else f"op_{code:04x}"
 
 
 def opcode_of(name: str) -> int | None:
@@ -18,3 +121,7 @@ def opcode_of(name: str) -> int | None:
         except ValueError:
             return None
     return None
+
+
+def catalog() -> dict:
+    return {"groups": GROUPS, "ops": [{"op": code, **entry} for code, entry in sorted(OPCODES.items())]}

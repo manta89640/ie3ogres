@@ -1,0 +1,74 @@
+function 1, 4097 {
+    wait 30
+    load_se_bank 2, "3D_9015"
+    load_sprite 0, "tcv_c016"
+    set_sprite_pos 0, 256, 162
+    show_sprite 0, 1
+    if eq(op_40f0(), 1) {
+        op_3078 -1
+    }
+    else 1 {
+        op_3078 -2
+    }
+    op_3079
+    set &L1, op_40f0()
+    load_effect 0, 1, 400015
+    set_effect_mode 0, 4
+    set_effect_scale 0, 10.0
+    op_40fc 1
+    op_3070 "■たくてぃくす1"
+    timeline 0 {
+        at_frame 15 {
+            play_se 2, 1 &
+        }
+        at_frame 15 {
+            move_sprite 0, 0, 162, 20
+        }
+        at_frame 15 {
+            op_306a 0, 0.0, 1.0, 15
+        }
+        at_frame 30 {
+            op_3077 4 &
+        }
+        at_frame 30 {
+            set_effect_pos 0, 128.0, 96.0, -3900.0
+            play_effect_clip 0, "00_ef", 2 &
+        }
+        at_frame 45 {
+            set_effect_pos 0, 160.0, 50.0, -3900.0
+            play_effect_clip 0, "02_ef", 2 &
+        }
+        at_frame 60 {
+            set_effect_pos 0, 60.0, 140.0, -3900.0
+            play_effect_clip 0, "01_ef", 2 &
+        }
+        at_frame 75 {
+            set_effect_pos 0, 225.0, 155.0, -3900.0
+            play_effect_clip 0, "02_ef", 2 &
+        }
+        at_frame 90 {
+            set_effect_pos 0, 40.0, 130.0, -3900.0
+            play_effect_clip 0, "00_ef", 2 &
+        }
+        at_frame 105 {
+            set_effect_pos 0, 200.0, 70.0, -3900.0
+            play_effect_clip 0, "01_ef", 2 &
+        }
+        at_frame 120 {
+            set_effect_pos 0, 55.0, 145.0, -3900.0
+            play_effect_clip 0, "02_ef", 2 &
+            wait 30
+            move_sprite 0, -256, 162, 20
+        }
+    }
+    if eq(L1, 1) {
+        op_40fb -2, 8, 50, 300
+    }
+    else 1 {
+        op_40fb -1, 8, 50, 300
+    }
+    free_effect 0
+    free_sprite 0
+    op_304c
+    load_se_bank 2, "2D_000"
+}

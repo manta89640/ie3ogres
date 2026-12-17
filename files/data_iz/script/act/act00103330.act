@@ -1,0 +1,150 @@
+function 1, 4097 {
+    set &L1, op_401b()
+    set &L4, op_400c()
+    if ne(op_400d(), 0) {
+        set &L2, 0
+        load_se_bank 2, "3D_3330"
+    }
+    else 1 {
+        set &L2, 1
+        load_se_bank 2, "3D_3330"
+    }
+    fade_out 1
+    op_304a 103330
+    op_3047
+    if eq(op_4003(L1), 2) {
+        op_3074 5
+    }
+    create_player L1, 0, 1
+    load_player_motion L1, 0
+    set_player_pos L1, 0, 0.0, 0.0, 0.0
+    load_ball 0, 1
+    load_ball_motion 0
+    set_ball_pos 0, 0.0, 0.0, 0.0
+    load_effect 0, 0, 4
+    set_effect_mode 0, 4
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 8.0
+    play_effect_clip 0, "00", 1
+    load_effect 2, 10
+    set_effect_pos 2, 0.0, 0.0, 0.0
+    load_effect 1, 1
+    set_effect_pos 1, 0.0, 0.0, 0.0
+    setup_begin &
+    load_sprite 0, "mbv_c411"
+    set_sprite_pos 0, 360, 162
+    show_sprite 0, 1
+    op_3087 0, 50, 0
+    op_3078 L1
+    op_3079
+    nameplate_create 0, L1, L4
+    nameplate_show 1
+    setup_end &
+    switch L2 {
+        case 2, 0
+        set &L3, sub(op_4005("03_cm"), 10)
+        fade_in 1 &
+        play_se 2, 1 &
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L1, 0, "00_df_s0" &
+                play_ball_clip 0, "00_bl" &
+                play_effect_clip 1, "00_ef", 2 &
+                play_effect_clip 2, "00_ef", 2 &
+                op_3048 "00_cm" &
+            }
+            at_frame 20 {
+                move_sprite 0, 128, 162, 20
+            }
+        }
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L1, 0, "01_df_s0" &
+                play_ball_clip 0, "01_bl" &
+                play_effect_clip 1, "01_ef", 2 &
+                play_effect_clip 2, "01_ef", 2 &
+                op_3048 "01_cm" &
+            }
+        }
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L1, 0, "02_df_s0" &
+                play_ball_clip 0, "02_bl" &
+                play_effect_clip 1, "02_ef", 2 &
+                play_effect_clip 2, "02_ef", 2 &
+                op_3048 "02_cm" &
+            }
+            at_frame 10 {
+                op_3077 2 &
+            }
+        }
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L1, 0, "03_df_s0" &
+                play_ball_clip 0, "03_bl" &
+                play_effect_clip 1, "03_ef", 2 &
+                play_effect_clip 2, "03_ef", 2 &
+                op_3048 "03_cm" &
+            }
+            at_frame 20 {
+                move_sprite 0, -104, 162, 20
+            }
+            at_frame L3 {
+                fade_out 1
+            }
+        }
+        break 2
+        case 2, 1
+        set &L3, sub(op_4005("03_cm_1"), 10)
+        fade_in 1 &
+        play_se 2, 2 &
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L1, 0, "00_df_s0" &
+                play_ball_clip 0, "00_bl" &
+                play_effect_clip 1, "00_ef", 2 &
+                play_effect_clip 2, "00_ef", 2 &
+                op_3048 "00_cm" &
+            }
+            at_frame 20 {
+                move_sprite 0, 128, 162, 20
+            }
+        }
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L1, 0, "01_df_s0" &
+                play_ball_clip 0, "01_bl" &
+                play_effect_clip 1, "01_ef", 2 &
+                play_effect_clip 2, "01_ef", 2 &
+                op_3048 "01_cm" &
+            }
+        }
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L1, 0, "03_df_s0_1" &
+                play_ball_clip 0, "03_bl_1" &
+                play_effect_clip 1, "03_ef_1", 2 &
+                play_effect_clip 2, "03_ef_1", 2 &
+                op_3048 "03_cm_1" &
+            }
+            at_frame 0 {
+                op_3077 2 &
+            }
+            at_frame 20 {
+                move_sprite 0, -104, 162, 20
+            }
+            at_frame L3 {
+                fade_out 1
+            }
+        }
+        break 2
+    }
+    free_player L1, 0
+    free_ball 0
+    free_effect 0
+    free_effect 1
+    free_effect 2
+    free_sprite 0
+    nameplate_destroy
+    op_304c
+}

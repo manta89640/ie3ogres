@@ -1,0 +1,88 @@
+function 1, 4097 {
+    if eq(op_400b(), 501) {
+        set &L2, 2
+    }
+    else 1 {
+        set &L2, 1
+    }
+    fade_out 1
+    op_304a 120001
+    op_3047
+    if eq(op_4025(), 1) {
+        op_3056 2, 4
+    }
+    else 1 {
+        op_3056 1, 4
+    }
+    load_se_bank 2, "3D_000"
+    load_ball 0
+    load_ball_motion 0
+    set_ball_pos 0, 0.0, 0.0, 0.0
+    load_effect 0, 0, 4
+    set_effect_mode 0, 4
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 8.0
+    play_effect_clip 0, "00", 1 &
+    fade_in 1 &
+    switch L2 {
+        case 2, 1
+        set &L1, sub(op_4005("goal00_c0"), 10)
+        timeline 0 {
+            at_frame 0 {
+                op_3043 16, "goal00" &
+                play_ball_clip 0, "goal00" &
+            }
+            if rand(0, 1) {
+                at_frame 0 {
+                    op_3048 "goal00_c0" &
+                }
+            }
+            else 3 {
+                at_frame 0 {
+                    op_3048 "goal00_c1" &
+                }
+            }
+            at_frame 20 {
+                play_se 2, 306 &
+            }
+            at_frame 40 {
+                stop_bgm 0, 0, 1500 &
+            }
+            at_frame L1 {
+                fade_out 1
+            }
+        }
+        break 2
+        case 2, 2
+        set &L1, sub(op_4005("goal01_c1"), 10)
+        timeline 0 {
+            at_frame 0 {
+                op_3043 16, "goal01" &
+                play_ball_clip 0, "goal01" &
+            }
+            if rand(0, 1) {
+                at_frame 0 {
+                    op_3048 "goal01_c0" &
+                }
+            }
+            else 3 {
+                at_frame 0 {
+                    op_3048 "goal01_c1" &
+                }
+            }
+            at_frame 20 {
+                play_se 2, 298 &
+            }
+            at_frame 55 {
+                stop_bgm 0, 0, 1500 &
+            }
+            at_frame L1 {
+                fade_out 1
+            }
+        }
+        break 2
+    }
+    free_ball 0
+    free_effect 0
+    op_304c
+}

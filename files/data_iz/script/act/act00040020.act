@@ -1,0 +1,43 @@
+function 1, 4097 {
+    set &L1, op_401c()
+    fade_out 1
+    op_304a 40020
+    op_3047
+    op_304b
+    create_player L1, 0, 1
+    load_player_motion L1, 0
+    set_player_pos L1, 0, 0.0, 0.0, 0.0
+    load_effect 0, 0, 4
+    set_effect_mode 0, 4
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 8.0
+    play_effect_clip 0, "00", 1 &
+    load_ball 0
+    load_ball_motion 0
+    set_ball_pos 0, 0.0, 0.0, 0.0
+    fade_in 1 &
+    set &L3, sub(op_4005("c000"), 10)
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "m0l0" &
+            play_ball_clip 0, "m0l0" &
+        }
+        if rand(0, 1) {
+            at_frame 0 {
+                op_3048 "c000" &
+            }
+        }
+        else 2 {
+            at_frame 0 {
+                op_3048 "c010" &
+            }
+        }
+        at_frame L3 {
+            fade_out 1
+        }
+    }
+    free_player L1, 0
+    free_ball 0
+    free_effect 0
+    op_304c
+}

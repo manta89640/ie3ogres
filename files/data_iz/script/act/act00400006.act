@@ -1,0 +1,274 @@
+function 1, 4097 {
+    fade_out 1
+    load_se_bank 2, "3D_9006"
+    load_sprite 0, "tcv_c007"
+    set_sprite_pos 0, 256, 162
+    show_sprite 0, 1
+    if eq(op_40f0(), 1) {
+        op_3078 -1
+    }
+    else 1 {
+        op_3078 -2
+    }
+    op_3079
+    set &L7, op_40f0()
+    set &L1, op_401c()
+    set &L2, op_400e(L1, 4, L7)
+    set &L3, op_400e(L1, 1, L7)
+    set &L4, op_400e(L1, 2, L7)
+    set &L5, op_400e(L1, 3, L7)
+    set &L6, op_400e(L1, 0, L7)
+    set &L9, op_400e(L1, 5, L7)
+    load_effect 0, 1, 400006
+    set_effect_mode 0, 3, L9, 1
+    set_effect_pos 0, 128.0, 96.0, -3950.0
+    set_effect_scale 0, 10.0
+    load_effect 1, 2, 400006
+    set_effect_mode 1, 3, L1, 1
+    set_effect_pos 1, 128.0, 96.0, -100.0
+    set_effect_scale 1, 10.0
+    op_40fd 1, 0, -80, 1
+    op_4105 L1, 5, -50, 0
+    op_4105 L2, -150, 80, 0
+    op_4105 L3, -115, 120, 0
+    op_4105 L4, 150, 80, 0
+    op_4105 L5, 115, 120, 0
+    op_4105 L6, 0, 150, 0
+    op_4105 L9, 0, 90, 0
+    op_40f7 L1, 150
+    op_40f7 L2, 300
+    op_40f7 L3, 290
+    op_40f7 L4, 330
+    op_40f7 L5, 320
+    op_40f7 L6, 100
+    op_3100 -1, -1, 0
+    op_3100 -2, -1, 0
+    op_3100 L1, 1, 0
+    op_3100 L2, 1, 0
+    op_3100 L3, 1, 0
+    op_3100 L4, 1, 0
+    op_3100 L5, 1, 0
+    op_3100 L6, 1, 0
+    op_40f6 0
+    op_40fc 1
+    op_3070 "■たくてぃくす1"
+    timeline 0 {
+        at_frame 0 {
+            fade_in 1
+        }
+        at_frame 0 {
+            play_se 2, 1 &
+        }
+        at_frame 0 {
+            op_40fd 1, 0, 10, 300
+        }
+        at_frame 15 {
+            move_sprite 0, 0, 162, 20
+        }
+        at_frame 15 {
+            op_306a 0, 0.0, 1.0, 15
+            op_3070 "■たくてぃくす2"
+        }
+        at_frame 0 {
+            op_310e L6, 1, -1
+        }
+        at_frame 0 {
+            op_3101 L6, 0, 90, 0
+            op_310e L6, 0, -1
+        }
+        at_frame 0 {
+            op_310e L1, 1, -1
+        }
+        at_frame 0 {
+            op_3101 L1, -20, -10, 0
+            op_310e L1, 0, -1
+        }
+        at_frame 0 {
+            op_310e L2, 1, -1
+        }
+        at_frame 0 {
+            op_310e L3, 1, -1
+        }
+        at_frame 0 {
+            op_3101 L2, -70, -10, 0
+        }
+        at_frame 0 {
+            op_3101 L3, -35, 40, 0
+            op_310e L2, 0, -1
+            op_310e L3, 0, -1
+        }
+        at_frame 60 {
+            op_310d L2, 720, 20, 0 &
+        }
+        at_frame 65 {
+            op_310d L3, 720, 20, 0 &
+        }
+        at_frame 60 {
+            op_310f L2, 20.0, 20 &
+        }
+        at_frame 65 {
+            op_310f L3, 20.0, 20 &
+        }
+        at_frame 80 {
+            op_40e6 L2, 3
+        }
+        at_frame 85 {
+            op_40e6 L3, 2
+            op_3070 "■たくてぃくす3"
+        }
+        at_frame 70 {
+            op_310f L1, 20.0, 10 &
+        }
+        at_frame 80 {
+            op_310e L1, 1, -1
+        }
+        at_frame 80 {
+            op_3101 L1, 15, 0, 0
+            op_310e L1, 0, -1
+        }
+        at_frame 65 {
+            op_310e L4, 1, -1
+        }
+        at_frame 65 {
+            op_310e L5, 1, -1
+        }
+        at_frame 65 {
+            op_3101 L4, 70, -10, 0
+        }
+        at_frame 65 {
+            op_3101 L5, 35, 40, 0
+            op_310e L4, 0, -1
+            op_310e L5, 0, -1
+        }
+        at_frame 120 {
+            op_310d L4, 720, 20, 0 &
+        }
+        at_frame 125 {
+            op_310d L5, 720, 20, 0 &
+        }
+        at_frame 120 {
+            op_310f L4, 20.0, 20 &
+        }
+        at_frame 125 {
+            op_310f L5, 20.0, 20 &
+        }
+        at_frame 140 {
+            op_40e6 L4, 7
+        }
+        at_frame 145 {
+            op_40e6 L5, 8
+            op_3070 "■たくてぃくす4"
+        }
+        at_frame 140 {
+            play_effect_clip 0, "00_ef", 2 &
+        }
+        at_frame 130 {
+            op_310f L1, 20.0, 10 &
+        }
+        at_frame 140 {
+            op_310e L1, 1, -1
+        }
+        at_frame 140 {
+            op_3101 L1, 0, 10, 0
+            op_310e L1, 0, 1 &
+            set &L8, 1
+            while eq(L8, 1) {
+                wait 15
+                op_40e6 L1, 4
+                wait 15
+                op_40e6 L1, 6
+            }
+        }
+        at_frame 240 {
+            set &L8, 0
+            op_3070 "■たくてぃくす5"
+        }
+        at_frame 250 {
+            op_40f7 L6, 1000
+        }
+        at_frame 270 {
+            op_40f7 L6, 200
+        }
+        at_frame 255 {
+            op_310d L1, 720, 20, 0 &
+        }
+        at_frame 255 {
+            op_310f L1, 40.0, 20 &
+        }
+        at_frame 275 {
+            op_40e6 L1, 5
+        }
+        at_frame 250 {
+            op_40fd 1, 0, -50, 5
+        }
+        at_frame 250 {
+            op_310e L6, 1, -1
+        }
+        at_frame 250 {
+            op_3101 L6, 0, -50, 0
+            op_310e L6, 0, -1
+        }
+        at_frame 255 {
+            play_effect_clip 1, "00_ef", 2 &
+        }
+        at_frame 255 {
+            op_3104 -1, 10 &
+        }
+        at_frame 254 {
+            op_40fd 1, -10, -55, 2
+        }
+        at_frame 256 {
+            op_40fd 1, 5, -45, 2
+        }
+        at_frame 258 {
+            op_40fd 1, -10, -55, 2
+        }
+        at_frame 260 {
+            op_40fd 1, 0, -50, 2
+        }
+        at_frame 262 {
+            op_40fd 1, 10, -40, 2
+        }
+        at_frame 264 {
+            op_40fd 1, -10, -55, 2
+        }
+        at_frame 266 {
+            op_40fd 1, 5, -45, 2
+        }
+        at_frame 268 {
+            op_40fd 1, -10, -55, 2
+        }
+        at_frame 270 {
+            op_40fd 1, 0, -50, 2
+        }
+        at_frame 250 {
+            op_3077 4 &
+            op_406b L1, 70, 1
+        }
+        at_frame 290 {
+            op_40e6 L6, 5
+        }
+        at_frame 300 {
+            move_sprite 0, -256, 162, 20
+        }
+        at_frame 350 {
+            fade_out 1
+        }
+    }
+    free_effect 0
+    free_sprite 0
+    op_3100 -1, 1, 0
+    op_3100 -2, 1, 0
+    op_309d
+    set &L10, op_4103(L1, 0, 0, 0)
+    set &L11, op_4104(L1, 0, 0, 0)
+    op_3101 L6, L10, L11, 0
+    op_4060 L6
+    op_3104 1, 10
+    op_4114 L6, 100.0, 0
+    op_40fd 0, 0, -50
+    op_3070 "■たくてぃくすおわり"
+    op_304c
+    load_se_bank 2, "2D_000"
+    fade_in 1
+}

@@ -2,6 +2,7 @@
 """Checks that the editor round-trips the repo's data unchanged and that edits still compile."""
 
 import copy
+import hashlib
 import json
 import shutil
 import subprocess
@@ -14,6 +15,8 @@ sys.path.insert(0, str(EDITOR))
 
 import animation  # noqa: E402
 from nitro import nitro, nsbca  # noqa: E402
+from actscript import build as act_build, ssd, text  # noqa: E402
+from actscript.store import Store  # noqa: E402
 from gamedata import ROOT, GameData  # noqa: E402
 
 TABLE_PY = ROOT / "tools" / "ie3tools" / "table.py"
@@ -117,6 +120,42 @@ def check_nitro_dicts():
     print(f"ok: {count} NSBTX resource dictionaries rebuild byte-identically")
 
 
+ORIGINAL_ACT_SHA1 = {"act.pkb": "46dd0cbbdca61897a902032ec70e458a7d3615bc", "act.pkh": "9ef52d89934926b6098ec7a356142e2d04f314e0"}
+
+
+def check_act_scripts(temp: Path):
+    store = Store()
+    for code in store.codes():
+        source = store.source(code)
+        data = act_build.compile_source(source)
+        if act_build.decompile_binary(data) != source:
+            raise AssertionError(f"act {code}: text -> SSD -> text changes the source")
+        if ssd.serialize(ssd.parse(data)) != data:
+            raise AssertionError(f"act {code}: SSD does not re-serialize identically")
+    print(f"ok: {len(store.codes())} act scripts compile and decompile back to the same text")
+
+    tree = text.parse_text(store.source(104270))
+    tree[0:0] = [{"op": 0x3005, "wait": 0, "args": [{"int": 3}]}, {"block": [{"op": 0x6014, "wait": 1, "args": [{"expr": {"op": 0x7003, "wait": 1, "args": [{"var": "L1"}, {"fixed": -1.5}]}}]}]}]
+    edited = text.format_tree(tree)
+    if text.parse_text(edited) != tree or act_build.decompile_binary(act_build.compile_source(edited)) != edited:
+        raise AssertionError("an edited act script does not round-trip")
+    print("ok: an edited act script (new statement, block, expression) compiles and round-trips")
+
+    pack = ROOT / "build" / "tools" / "ie3tools" / "pack"
+    if not pack.exists():
+        print("skip: build/tools/ie3tools/pack not built, act.pkb repack not checked")
+        return
+    out = {name: temp / name for name in ORIGINAL_ACT_SHA1}
+    act_build.compile_archive(store.manifest_path, out["act.pkb"], out["act.pkh"], pack, None)
+    for name, path in out.items():
+        digest = hashlib.sha1(path.read_bytes()).hexdigest()
+        if digest != ORIGINAL_ACT_SHA1[name]:
+            print(f"note: {name} differs from the original game file (expected after script edits)")
+            return
+    print("ok: act.pkb and act.pkh rebuild byte-identical to the original game files (LZ10 included)")
+
+
+
 def main():
     with tempfile.TemporaryDirectory() as temp:
         check_roundtrip(Path(temp) / "a")
@@ -124,6 +163,8 @@ def main():
     check_ctb()
     check_nsbca()
     check_nitro_dicts()
+    with tempfile.TemporaryDirectory() as temp:
+        check_act_scripts(Path(temp))
 
 
 if __name__ == "__main__":

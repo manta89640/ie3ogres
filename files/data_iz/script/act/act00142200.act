@@ -1,0 +1,33 @@
+function 1, 4097 {
+    fade_out 1
+    op_304a 142200
+    op_3047
+    load_sprite 0, "mbv_c921"
+    set_sprite_pos 0, 48, 70
+    show_sprite 0, 1
+    set &L1, sub(op_4005("02_cm"), 10)
+    fade_in 1 &
+    timeline 0 {
+        at_frame 0 {
+            op_3048 "00_cm" &
+        }
+        at_frame 0 {
+            set_sprite_scale 0, 100, 100
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_3048 "01_cm" &
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_3048 "02_cm" &
+        }
+        at_frame L1 {
+            fade_out 1
+        }
+    }
+    free_sprite 0
+    op_304c
+}

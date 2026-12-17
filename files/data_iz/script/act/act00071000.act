@@ -1,0 +1,603 @@
+function 1, 8192, 1, 2, 3 {
+    load_sprite 0, L2
+    sprite_fullscreen 0
+    show_sprite 0, 1
+    op_306a 0, 1.0, 1.0, 1
+    fade_in 1
+    wait L3, 16385
+    fade_out 1
+    free_sprite 0
+}
+function 2, 8193, 1, 2, 4 {
+    load_sprite L4, L2
+    sprite_fullscreen L4
+    show_sprite L4, 1
+    op_306a L4, 1.0, 1.0, 1
+    fade_in 1
+}
+function 3, 8194, 1, 4 {
+    fade_out 1
+    free_sprite 0
+}
+function 4, 8195, 1, 2, 4, 5, 6, 3, 7 {
+    load_sprite L4, L2, L7
+    set_sprite_pos L4, L5, L6
+    show_sprite L4, 1
+    op_306a L4, 0.0, 1.0, 30
+    wait L3, 16385
+    op_306a L4, 1.0, 0.0, 30
+    free_sprite L4
+}
+function 5, 8196, 1, 2, 4, 5, 6, 3 {
+    call_2003 L1, L2, L4, L5, L6, L3, 0
+}
+function 6, 8197, 1, 2, 4, 5, 6 {
+    load_sprite L4, L2
+    set_sprite_pos L4, L5, L6
+    show_sprite L4, 1
+    op_306a L4, 0.0, 1.0, 30
+}
+function 7, 8198, 1, 4 {
+    op_306a L4, 1.0, 0.0, 30
+    free_sprite L4
+}
+function 8, 8199, 1, 2, 4, 5, 6, 3 {
+    load_sprite L4, L2
+    set_sprite_pos L4, sub(L5, 256), L6
+    show_sprite L4, 1
+    move_sprite L4, L5, L6, L3
+}
+function 9, 8200, 1, 4, 5, 6, 3 {
+    move_sprite L4, add(L5, 256), L6, L3
+    free_sprite L4
+}
+function 10, 8201, 8 {
+    set &G2, add(L8, 4)
+    if gt(G2, 8) {
+        set &G2, sub(G2, 8)
+    }
+}
+function 11, 8202, 9, 10, 11, 12 {
+    set &L14, 0
+    for &L13, 0, sub(op_4043(), 1), 1 {
+        set &L14, op_4045(L13)
+        if or(or(eq(L14, L10), eq(L14, L11)), eq(L14, L12)) {
+        }
+        else 2
+        if eq(L9, 0) {
+            break 3
+        }
+        else 2 {
+            set &L9, sub(L9, 1)
+        }
+        set &L14, 0
+    }
+    return L14
+}
+function 12, 8203 {
+    set &F1, op_407b()
+}
+function 13, 8204, 3 {
+    set &F1, op_407b()
+    if ne(F1, int_to_fx(0)) {
+        op_3073 2, 0.0, 1, int_to_fx(L3)
+    }
+}
+function 14, 8205, 3 {
+    if ne(F1, op_407b()) {
+        op_3073 2, F1, 1, int_to_fx(L3)
+    }
+}
+function 15, 4097 {
+    set &L15, op_401b()
+    set &L17, mul(op_4039(), 100)
+    set &L18, mul(op_4038(), 10)
+    if eq(0, op_400d()) {
+        set &L19, 1
+    }
+    else 1 {
+        set &L19, 0
+    }
+    set &L16, add(L16, L17)
+    set &L16, add(L16, L18)
+    set &L16, add(L16, L19)
+    if eq(1, op_40f2()) {
+        set &L16, 1000
+        set &L16, add(L16, L19)
+        op_3070 "PK CheckVal: %d", L16
+        fade_out 1
+        op_304a 71010
+        load_se_bank 2, "3D_776"
+    }
+    else 1 {
+        op_3070 "PK CheckVal: %d", L16
+        fade_out 1
+        op_304a 71000
+        load_se_bank 2, "3D_000"
+    }
+    op_3047
+    if eq(op_4003(L15), 2) {
+        op_3074 5
+    }
+    create_player L15, 0, 1
+    load_player_motion L15, 0
+    set_player_pos L15, 0, 0.0, 0.0, 0.0
+    set_player_rot_y L15, 0, 0.0
+    load_effect 0, 0, 4
+    set_effect_mode 0, 4
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 8.0
+    play_effect_clip 0, "00", 1 &
+    load_effect 1, 1
+    set_effect_pos 1, 0.0, 0.0, 0.0
+    load_ball 0, 0
+    load_ball_motion 0
+    set_ball_pos 0, 0.0, 0.0, 0.0
+    fade_in 1 &
+    switch L16 {
+        case 2, 330
+        set &L20, sub(op_4005("c_l"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "c_l" &
+                play_ball_clip 0, "c_l" &
+                play_effect_clip 1, "c_l" &
+                op_3048 "c_l" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame 30 {
+                play_se 2, 304 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK左ボール左×"
+            }
+        }
+        break 2
+        case 2, 331
+        set &L20, sub(op_4005("t_l"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "t_l" &
+                play_ball_clip 0, "t_l" &
+                play_effect_clip 1, "t_l" &
+                op_3048 "t_l" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK左ボール左○"
+            }
+        }
+        break 2
+        case 2, 320
+        set &L20, sub(op_4005("s_l"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "s_l" &
+                play_ball_clip 0, "s_l" &
+                play_effect_clip 1, "s_l" &
+                op_3048 "s_l" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 20 {
+                play_se 2, 303 &
+            }
+            at_frame 50 {
+                play_se 2, 304 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK左ボール中×"
+            }
+        }
+        break 2
+        case 2, 321
+        set &L20, sub(op_4005("a_l"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "a_l" &
+                play_ball_clip 0, "a_l" &
+                play_effect_clip 1, "a_l" &
+                op_3048 "a_l" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK左ボール中○"
+            }
+        }
+        break 2
+        case 2, 310
+        set &L20, sub(op_4005("s_l"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "s_l" &
+                play_ball_clip 0, "s_l" &
+                play_effect_clip 1, "s_l" &
+                op_3048 "s_l" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 20 {
+                play_se 2, 303 &
+            }
+            at_frame 50 {
+                play_se 2, 304 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK左ボール右×"
+            }
+        }
+        break 2
+        case 2, 311
+        set &L20, sub(op_4005("a_l"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "a_l" &
+                play_ball_clip 0, "a_l" &
+                play_effect_clip 1, "a_l" &
+                op_3048 "a_l" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK左ボール右○"
+            }
+        }
+        break 2
+        case 2, 230
+        set &L20, sub(op_4005("s_fr_l"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "s_fr_l" &
+                play_ball_clip 0, "s_fr_l" &
+                play_effect_clip 1, "s_fr_l" &
+                op_3048 "s_fr_l" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 20 {
+                play_se 2, 303 &
+            }
+            at_frame 50 {
+                play_se 2, 304 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK中ボール左×"
+            }
+        }
+        break 2
+        case 2, 231
+        set &L20, sub(op_4005("a_fr_l"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "a_fr_l" &
+                play_ball_clip 0, "a_fr_l" &
+                play_effect_clip 1, "a_fr_l" &
+                op_3048 "a_fr_l" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK中ボール左○"
+            }
+        }
+        break 2
+        case 2, 220
+        set &L20, sub(op_4005("c_fr"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "c_fr" &
+                play_ball_clip 0, "c_fr" &
+                play_effect_clip 1, "c_fr" &
+                op_3048 "c_fr" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame 40 {
+                play_se 2, 304 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK中ボール中×"
+            }
+        }
+        break 2
+        case 2, 221
+        set &L20, sub(op_4005("t_fr"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "t_fr" &
+                play_ball_clip 0, "t_fr" &
+                play_effect_clip 1, "t_fr" &
+                op_3048 "t_fr" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame 40 {
+                play_se 2, 304 &
+            }
+            at_frame 55 {
+                play_se 2, 305 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK中ボール中○"
+            }
+        }
+        break 2
+        case 2, 210
+        set &L20, sub(op_4005("s_fr_r"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "s_fr_r" &
+                play_ball_clip 0, "s_fr_r" &
+                play_effect_clip 1, "s_fr_r" &
+                op_3048 "s_fr_r" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 20 {
+                play_se 2, 303 &
+            }
+            at_frame 50 {
+                play_se 2, 304 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK中ボール右×"
+            }
+        }
+        break 2
+        case 2, 211
+        set &L20, sub(op_4005("a_fr_r"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "a_fr_r" &
+                play_ball_clip 0, "a_fr_r" &
+                play_effect_clip 1, "a_fr_r" &
+                op_3048 "a_fr_r" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK中ボール右○"
+            }
+        }
+        break 2
+        case 2, 130
+        set &L20, sub(op_4005("s_r"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "s_r" &
+                play_ball_clip 0, "s_r" &
+                play_effect_clip 1, "s_r" &
+                op_3048 "s_r" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 20 {
+                play_se 2, 303 &
+            }
+            at_frame 50 {
+                play_se 2, 304 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK右ボール左×"
+            }
+        }
+        break 2
+        case 2, 131
+        set &L20, sub(op_4005("a_r"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "a_r" &
+                play_ball_clip 0, "a_r" &
+                play_effect_clip 1, "a_r" &
+                op_3048 "a_r" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK右ボール左○"
+            }
+        }
+        break 2
+        case 2, 120
+        set &L20, sub(op_4005("s_r"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "s_r" &
+                play_ball_clip 0, "s_r" &
+                play_effect_clip 1, "s_r" &
+                op_3048 "s_r" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 20 {
+                play_se 2, 303 &
+            }
+            at_frame 50 {
+                play_se 2, 304 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK右ボール中×"
+            }
+        }
+        break 2
+        case 2, 121
+        set &L20, sub(op_4005("a_r"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "a_r" &
+                play_ball_clip 0, "a_r" &
+                play_effect_clip 1, "a_r" &
+                op_3048 "a_r" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK右ボール中○"
+            }
+        }
+        break 2
+        case 2, 110
+        set &L20, sub(op_4005("c_r"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "c_r" &
+                play_ball_clip 0, "c_r" &
+                play_effect_clip 1, "c_r" &
+                op_3048 "c_r" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame 30 {
+                play_se 2, 304 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK右ボール右×"
+            }
+        }
+        break 2
+        case 2, 111
+        set &L20, sub(op_4005("t_r"), 10)
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "t_r" &
+                play_ball_clip 0, "t_r" &
+                play_effect_clip 1, "t_r" &
+                op_3048 "t_r" &
+            }
+            at_frame 0 {
+                play_se 0, 51 &
+            }
+            at_frame 16 {
+                play_se 2, 303 &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GK右ボール右○"
+            }
+        }
+        break 2
+        case 2, 1000
+        set &L20, sub(op_4005("01_cm"), 10)
+        play_se 2, 1 &
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "00_df_s0" &
+                play_ball_clip 0, "00_bl" &
+                play_effect_clip 1, "00_ef" &
+                op_3048 "00_cm" &
+            }
+        }
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "01_df_s0" &
+                play_ball_clip 0, "01_bl" &
+                play_effect_clip 1, "01_ef" &
+                op_3048 "01_cm" &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GKパワーアップ×"
+            }
+        }
+        break 2
+        case 2, 1001
+        set &L20, sub(op_4005("01_cm_1"), 10)
+        play_se 2, 2 &
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "00_df_s0" &
+                play_ball_clip 0, "00_bl" &
+                play_effect_clip 1, "00_ef" &
+                op_3048 "00_cm" &
+            }
+        }
+        timeline 0 {
+            at_frame 0 {
+                play_player_clip L15, 0, "01_df_s0_1" &
+                play_ball_clip 0, "01_bl_1" &
+                play_effect_clip 1, "01_ef_1" &
+                op_3048 "01_cm_1" &
+            }
+            at_frame L20 {
+                fade_out 1
+                op_3070 "PK GKパワーアップ○"
+            }
+        }
+        break 2
+    }
+    free_player L15, 0
+    free_ball 0
+    free_effect 0
+    free_effect 1
+    op_304c
+}

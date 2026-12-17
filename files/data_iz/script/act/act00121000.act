@@ -1,0 +1,62 @@
+function 1, 4097 {
+    fade_out 1
+    op_304a 121000
+    op_3047
+    op_3074 5
+    op_3071 0.0, 0.0, 180.0, 0.0 &
+    if eq(op_4025(), 1) {
+        op_3056 1
+    }
+    else 1 {
+        op_3056 1
+    }
+    load_se_bank 2, "3D_000_b"
+    create_player 3, 0, 1
+    load_player_motion 3, 0
+    set_player_pos 3, 0, 0.0, 0.0, 0.0
+    load_ball 0
+    load_ball_motion 0
+    set_ball_pos 0, 0.0, 0.0, 0.0
+    load_effect 0, 0, 4
+    set_effect_mode 0, 4
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 8.0
+    play_effect_clip 0, "00", 1 &
+    load_effect 1, 1
+    set_effect_pos 1, 0.0, 0.0, 0.0
+    set &L1, sub(op_4005("goal00"), 10)
+    fade_in 1 &
+    timeline 0 {
+        at_frame 0 {
+            play_effect_clip 1, "goal00", 2 &
+            play_player_clip 3, 0, "goal00" &
+            play_ball_clip 0, "goal00" &
+        }
+        at_frame 0 {
+            op_3048 "goal00" &
+        }
+        at_frame 15 {
+            play_se 2, 295 &
+        }
+        at_frame 30 {
+            play_se 2, 298 &
+        }
+        at_frame 55 {
+            play_se 2, 296 &
+        }
+        at_frame 90 {
+            play_se 2, 304 &
+        }
+        at_frame 40 {
+            stop_bgm 0, 0, 1500 &
+        }
+        at_frame L1 {
+            fade_out 1
+        }
+    }
+    free_ball 0
+    free_effect 0
+    free_effect 1
+    free_player 3, 0
+    op_304c
+}

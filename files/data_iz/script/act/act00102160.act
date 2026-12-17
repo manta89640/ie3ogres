@@ -1,0 +1,128 @@
+function 1, 4097 {
+    set &L1, op_4011(1, 0)
+    set &L2, op_4011(2, 0)
+    set &L3, op_408b(L2, 137, 0)
+    set &L4, op_408b(L2, 137, 1)
+    set &L6, op_4012(2)
+    fade_out 1
+    op_304a 102160
+    op_3047
+    load_se_bank 2, "3D_093"
+    if eq(op_4003(L1), 1) {
+        op_3074 5
+    }
+    create_player L1, 0, 2
+    load_player_motion L1, 0
+    set_player_pos L1, 0, 0.0, 0.0, 0.0
+    create_player L2, 0, 2
+    load_player_motion L2, 0
+    set_player_pos L2, 0, 0.0, 0.0, 0.0
+    create_player L3, 1, 2
+    load_player_motion L3, 1
+    set_player_pos L3, 1, 0.0, 0.0, 0.0
+    create_player L4, 2, 2
+    load_player_motion L4, 2
+    set_player_pos L4, 2, 0.0, 0.0, 0.0
+    load_ball 0, 0
+    load_ball_motion 0
+    set_ball_pos 0, 0.0, 0.0, 0.0
+    load_effect 0, 0, 4
+    set_effect_mode 0, 4
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 8.0
+    play_effect_clip 0, "00", 1
+    load_effect 1, 1
+    set_effect_pos 1, 0.0, 0.0, 0.0
+    setup_begin &
+    load_sprite 0, "mbv_c137"
+    set_sprite_pos 0, 360, 162
+    show_sprite 0, 1
+    op_3087 0, 50, 0
+    op_3078 L2
+    op_3079
+    nameplate_create 0, L2, L6
+    nameplate_show 1
+    setup_end &
+    set &L5, sub(op_4005("03_cm"), 10)
+    fade_in 1 &
+    play_se 2, 533 &
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "00_at_s0" &
+            play_player_clip L2, 0, "00_df_s1" &
+            play_player_clip L3, 1, "00_df_s2" &
+            play_player_clip L4, 2, "00_df_s3" &
+            play_ball_clip 0, "00_bl" &
+            op_3048 "00_cm" &
+        }
+        at_frame 20 {
+            move_sprite 0, 128, 162, 20
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "01_at_s0" &
+            play_player_clip L2, 0, "01_df_s1" &
+            play_player_clip L3, 1, "01_df_s2" &
+            play_player_clip L4, 2, "01_df_s3" &
+            play_ball_clip 0, "01_bl" &
+            op_3048 "01_cm" &
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "02_at_s0" &
+            play_player_clip L2, 0, "02_df_s1" &
+            play_player_clip L3, 1, "02_df_s2" &
+            play_player_clip L4, 2, "02_df_s3" &
+            play_ball_clip 0, "02_bl" &
+            op_3048 "02_cm" &
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "03_at_s0" &
+            play_player_clip L2, 0, "03_df_s2" &
+            play_player_clip L3, 1, "03_df_s1" &
+            play_player_clip L4, 2, "03_df_s3" &
+            play_ball_clip 0, "03_bl" &
+            play_effect_clip 1, "03_ef", 2 &
+            op_3048 "03_cm" &
+            op_3083 L1, 0, 0 &
+            op_3083 L2, 0, 0 &
+            op_3083 L3, 1, 0 &
+            op_3083 L4, 2, 0 &
+            op_3081 0, 0 &
+        }
+        at_frame 30 {
+            op_3077 1 &
+        }
+        at_frame 50 {
+            move_sprite 0, -104, 162, 20
+        }
+        at_frame L5 {
+            fade_out 1
+        }
+    }
+    if eq(op_4013(), 1) {
+        play_se 0, 31 &
+    }
+    else 1 {
+        play_se 0, 32 &
+    }
+    free_player L1, 0
+    free_player L2, 0
+    free_player L3, 1
+    free_player L4, 2
+    free_ball 0
+    free_effect 0
+    free_effect 1
+    free_sprite 0
+    nameplate_destroy
+    switch op_401a() {
+        case 2, 1, 2, 8
+        op_304d L1, L2
+        break 2
+    }
+    op_304c
+}
