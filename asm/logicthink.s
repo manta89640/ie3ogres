@@ -1732,7 +1732,7 @@ FUN_0204b114: ; 0x0204B114
 	bl _ZN4Unit10getTeamIdxEv
 	mov r1, r0
 	ldr r0, [r7]
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	movne r4, #1
 _0204B154:
@@ -2038,7 +2038,7 @@ _0204B514:
 	mov r2, r6
 	mov r3, #0x80
 	str r4, [sp]
-	bl FUN_0204ee94
+	bl _ZN11CLogicThink14sortUnitIdListEPtiii
 	mov r0, r6
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -2117,7 +2117,7 @@ _0204B620:
 	mov r1, r9
 	mov r2, r6
 	str r4, [sp]
-	bl FUN_0204ee94
+	bl _ZN11CLogicThink14sortUnitIdListEPtiii
 	mov r0, r6
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -2193,15 +2193,15 @@ _0204B728:
 	mov r2, r7
 	mov r3, #0x80
 	str r4, [sp]
-	bl FUN_0204ee94
+	bl _ZN11CLogicThink14sortUnitIdListEPtiii
 	mov r0, r7
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0204B750: .word gGameData
 	arm_func_end FUN_0204b650
 
-	arm_func_start FUN_0204b754
-FUN_0204b754: ; 0x0204B754
+	arm_func_start _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
+_ZN11CLogicThink23getUnitFormationPosTypeEP4Unit: ; 0x0204B754
 	stmfd sp!, {r4, r5, r6, lr}
 	movs r5, r1
 	mov r6, r0
@@ -2212,7 +2212,7 @@ FUN_0204b754: ; 0x0204B754
 	bl _ZN4Unit14getPositionIdxEi
 	mov r4, r0
 	mov r0, r5
-	bl FUN_ov16_020f07d0
+	bl _Z16GetUnitPitchSideP4Unit
 	cmp r4, #0
 	ble _0204B790
 	cmp r4, #0xb
@@ -2227,7 +2227,7 @@ _0204B798:
 	add r0, r6, r0
 	ldrb r0, [r0, #0x84a]
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_0204b754
+	arm_func_end _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 
 	arm_func_start FUN_0204b7b0
 FUN_0204b7b0: ; 0x0204B7B0
@@ -3484,8 +3484,8 @@ _0204C864: .word unk_020A108A
 _0204C868: .word unk_020A0DB0
 	arm_func_end _ZN11CLogicThink11recruitUnitEitihib
 
-	arm_func_start FUN_0204c86c
-FUN_0204c86c: ; 0x0204C86C
+	arm_func_start _ZN11CLogicThink19findUnusedUniformNoEii
+_ZN11CLogicThink19findUnusedUniformNoEii: ; 0x0204C86C
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0x14
 	add r6, sp, #0
@@ -3537,7 +3537,7 @@ _0204C8FC:
 	mov r0, #0
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-	arm_func_end FUN_0204c86c
+	arm_func_end _ZN11CLogicThink19findUnusedUniformNoEii
 
 	arm_func_start FUN_0204c92c
 FUN_0204c92c: ; 0x0204C92C
@@ -3612,7 +3612,7 @@ _0204CA00:
 	ldr r0, _0204CA58 ; =gLogicThink
 	mov r1, r10
 	mov r2, r7
-	bl FUN_0204c86c
+	bl _ZN11CLogicThink19findUnusedUniformNoEii
 	mov r1, r0
 	mov r0, r6
 	mov r2, r7
@@ -6263,8 +6263,8 @@ _0204EE8C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_0204ee18
 
-	arm_func_start FUN_0204ee94
-FUN_0204ee94: ; 0x0204EE94
+	arm_func_start _ZN11CLogicThink14sortUnitIdListEPtiii
+_ZN11CLogicThink14sortUnitIdListEPtiii: ; 0x0204EE94
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	movs r9, r1
 	mov r8, r2
@@ -6333,7 +6333,7 @@ _0204EF78:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0204EF8C: .word gAllocator
-	arm_func_end FUN_0204ee94
+	arm_func_end _ZN11CLogicThink14sortUnitIdListEPtiii
 
 	arm_func_start FUN_0204ef90
 FUN_0204ef90: ; 0x0204EF90

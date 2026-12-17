@@ -3551,7 +3551,7 @@ _0211CF18:
 	add r2, r2, #0x700
 	strh r0, [r2, #0x9e]
 	mov r0, r8
-	bl FUN_0204b754
+	bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 	ldrb r2, [r10, #0xe08]
 	mla r1, r2, r4, r10
 	add r1, r1, #0x700
@@ -3613,7 +3613,7 @@ _0211CF18:
 	add r2, r2, #0x400
 	strh r0, [r2, #0x5e]
 	mov r0, r8
-	bl FUN_0204b754
+	bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 	ldrb r2, [r10, #0xe08]
 	mla r1, r2, r4, r10
 	add r1, r1, #0x400

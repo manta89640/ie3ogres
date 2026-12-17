@@ -951,7 +951,7 @@ _020BD874:
 	b _020BD8C0
 _020BD888:
 	ldr r0, _020BD92C ; =gLogicThink
-	bl FUN_02073184
+	bl _ZN11CLogicThink18getMatchRuleConfigEv
 	cmp r0, #0
 	ldrneb r4, [r0, #0x12]
 	ldrneb r6, [r0, #0x13]
@@ -4005,12 +4005,12 @@ _020C025C:
 	bl FUN_ov132_02145140
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _020C02B0
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _020C02B0
 	ldr r0, _020C0584 ; =gAudioPlayer
@@ -4159,7 +4159,7 @@ _020C046C:
 _020C0490:
 	ldr r0, [r5]
 	mov r1, r9
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	ldrne r0, [r0, #0x88]
 	add r9, r9, #1
@@ -4423,12 +4423,12 @@ _020C0804:
 	bl _ZN11AudioPlayer10stopStreamEil
 	ldr r0, [r7]
 	mov r1, r4
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _020C0884
 	ldr r0, [r7]
 	mov r1, r5
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _020C0884
 	mov r7, #0x7d0
@@ -4799,13 +4799,13 @@ FUN_ov1_020c0d18: ; 0x020C0D18
 	bl _ZN11AudioPlayer10stopStreamEil
 	ldr r0, [r7]
 	mov r1, r5
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _020C0DAC
 	mov r9, #1
 	ldr r0, [r7]
 	mov r1, r9
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _020C0DAC
 	mov r8, #0x7d0
@@ -6837,12 +6837,12 @@ _020C2930:
 	bl FUN_ov1_020c1768
 	ldr r0, [r7]
 	mov r1, r8
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _020C2C30
 	ldr r0, [r7]
 	mov r1, #1
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _020C2C30
 	ldr r0, _020C3198 ; =gAudioPlayer
@@ -8510,7 +8510,7 @@ FUN_ov1_020c404c: ; 0x020C404C
 _020C406C:
 	ldr r0, [r4]
 	mov r1, r5
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	ldrne r2, [r0, #0x84]
 	cmpne r2, #0
@@ -8687,7 +8687,7 @@ FUN_ov1_020c4224: ; 0x020C4224
 	mov r4, r0
 	ldr r0, [r1]
 	mov r5, #0
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #0
 	cmpne r0, #4
 	cmpne r0, #8
@@ -9177,7 +9177,7 @@ _020C48E8:
 	ldr r0, _020C4BEC ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r0]
-	bl FUN_ov126_02139298
+	bl _ZN9CUtilGame17findThinkUnitSlotEP4Unit
 	cmp r0, #0
 	blt _020C4A08
 	str r11, [sp]
@@ -9204,7 +9204,7 @@ _020C4A24:
 	movge r5, #0
 	ldr r0, [r0]
 	mov r1, r5
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r4, r0
 	ldrnesh r1, [r4, #0x94]
 	cmpne r1, r6
@@ -9258,7 +9258,7 @@ _020C4A9C:
 	ldr r0, _020C4BEC ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r0]
-	bl FUN_ov126_02139298
+	bl _ZN9CUtilGame17findThinkUnitSlotEP4Unit
 	cmp r0, #0
 	blt _020C4B48
 	ldr r2, [r9, #0xa8]
@@ -9289,7 +9289,7 @@ _020C4B64:
 	movge r5, #0
 	ldr r0, [r0]
 	mov r1, r5
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r4, r0
 	ldrnesh r1, [r4, #0x94]
 	cmpne r1, r6
@@ -9342,7 +9342,7 @@ _020C4C1C:
 	add r0, r10, r9
 	ldrb r1, [r0, #0x28c]
 	ldr r0, [r4]
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r6, r0
 	beq _020C4CD4
 	ldrsh r1, [r6, #0x94]
@@ -9446,7 +9446,7 @@ _020C4D1C:
 	bl FUN_ov1_020cc44c
 	ldr r0, [r7]
 	add r1, r6, #0x28c
-	bl FUN_ov126_021392d4
+	bl _ZN9CUtilGame23sortUnitsByBallDistanceEPh
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020C4DBC:
 	cmp r3, #2
@@ -9542,7 +9542,7 @@ _020C4E80:
 	bl FUN_ov1_020cc44c
 	ldr r0, [r6]
 	add r1, r5, #0x28c
-	bl FUN_ov126_021392d4
+	bl _ZN9CUtilGame23sortUnitsByBallDistanceEPh
 	ldr r0, _020C4FA0 ; =0x020EAAC4
 	ldr r1, [r0]
 	add r1, r1, #1
@@ -9631,7 +9631,7 @@ FUN_ov1_020c4fa4: ; 0x020C4FA4
 	strh r0, [r4, #0x44]
 	ldr r0, [r6]
 	add r1, r5, #0x28c
-	bl FUN_ov126_021392d4
+	bl _ZN9CUtilGame23sortUnitsByBallDistanceEPh
 	ldr r0, _020C5210 ; =0x020EAAC4
 	ldr r1, [r0]
 	add r1, r1, #1
@@ -9805,7 +9805,7 @@ FUN_ov1_020c5218: ; 0x020C5218
 	strh r0, [r4, #0x44]
 	ldr r0, [r6]
 	add r1, r5, #0x28c
-	bl FUN_ov126_021392d4
+	bl _ZN9CUtilGame23sortUnitsByBallDistanceEPh
 	ldr r0, _020C53A8 ; =0x020EAAC4
 	ldr r1, [r0]
 	add r1, r1, #1
@@ -9913,7 +9913,7 @@ _020C53DC:
 	add r1, r5, #0x28c
 	strb r0, [r4, #0x20]
 	ldr r0, [r6]
-	bl FUN_ov126_021392d4
+	bl _ZN9CUtilGame23sortUnitsByBallDistanceEPh
 	ldr r0, _020C54F4 ; =0x020EAAC4
 	ldr r1, [r0]
 	add r1, r1, #1
@@ -10392,7 +10392,7 @@ FUN_ov1_020c5ae8: ; 0x020C5AE8
 	mov r0, r5
 	bl FUN_ov1_020cbe70
 	ldr r0, [r4]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	mov r1, r0
 	mov r0, r5
 	bl FUN_ov1_020cbe90
@@ -10918,7 +10918,7 @@ _020C6258:
 	ldr r0, _020C62D4 ; 0x02099EF0
 	mov r4, #0
 	ldr r0, [r0]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #0
 	cmpne r0, #4
 	cmpne r0, #8
@@ -11409,7 +11409,7 @@ _020C6930:
 	ldr r0, _020C6B70 ; 0x02099EF0
 	mov r1, r4
 	ldr r0, [r0]
-	bl FUN_ov126_02139298
+	bl _ZN9CUtilGame17findThinkUnitSlotEP4Unit
 	cmp r0, #0
 	blt _020C69B4
 	str r6, [sp]
@@ -11442,7 +11442,7 @@ _020C69D4:
 	ldr r0, _020C6B70 ; 0x02099EF0
 	mov r1, r4
 	ldr r0, [r0]
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r1, r0
 	ldrne r0, [r1, #0x84]
 	cmpne r0, #0
@@ -11480,7 +11480,7 @@ _020C6A50:
 	beq _020C6AC4
 	ldr r0, [r11]
 	mov r1, r4
-	bl FUN_ov126_02139298
+	bl _ZN9CUtilGame17findThinkUnitSlotEP4Unit
 	cmp r0, #0
 	blt _020C6AC4
 	ldr r2, [r9, #0xa8]
@@ -11512,7 +11512,7 @@ _020C6ADC:
 	sub r4, r0, r2
 	ldr r0, [r11]
 	mov r1, r4
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r1, r0
 	beq _020C6B48
 	ldr r2, [r9, #0xa8]
@@ -13295,7 +13295,7 @@ _020C83B8:
 	ldr r0, [r5]
 	bl FUN_ov132_02144778
 	ldr r0, [r5]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	mov r8, r0
 	add r0, r6, #4
 	bl FUN_ov1_020cbf60
@@ -13964,7 +13964,7 @@ _020C8D7C:
 	b _020C8B08
 _020C8D9C:
 	ldr r0, [r7]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #0
 	bne _020C95B0
 	add r0, r8, #0x10
@@ -14156,7 +14156,7 @@ _020C9044:
 	cmp r0, #4
 	bne _020C95B0
 	ldr r0, [r7]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #0
 	bne _020C95B0
 	ldrb r0, [r8, #0x14]
@@ -14869,7 +14869,7 @@ _020C9A5C:
 _020C9A7C:
 	ldr r0, _020C9D84 ; = 02099EF0h
 	ldr r0, [r0, #0x0] ; =_02099ef0
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #0x0
 	bne _020C9D50
 	mov r0, r7
@@ -15003,7 +15003,7 @@ _020C9C54:
 	bne _020C9D50
 	ldr r0, _020C9D84 ; = 02099EF0h
 	ldr r0, [r0, #0x0] ; =_02099ef0
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #0x0
 	bne _020C9D50
 	mov r0, r7
@@ -18073,7 +18073,7 @@ FUN_ov1_020cc010: ; 0x020CC010
 	stmfd sp!, {r3, lr}
 	ldr r0, _020CC030 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -20037,7 +20037,7 @@ FUN_ov1_020cdbbc: ; 0x020CDBBC
 	mov r8, r0
 	ldr r0, [r4]
 	mov r7, r1
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	movs r5, r0
 	cmpne r5, #4
 	cmpne r5, #8
@@ -21415,7 +21415,7 @@ _020CEEEC:
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, _020CF0E8 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #0
 	addne sp, sp, #0x20
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
@@ -21455,7 +21455,7 @@ _020CEF84:
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, _020CF0E8 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #0
 	addne sp, sp, #0x20
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
@@ -21493,7 +21493,7 @@ _020CF018:
 	ldr r4, _020CF0E8 ; 0x02099EF0
 	mov r5, r0
 	ldr r0, [r4]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	mov r2, r0
 	ldr r0, [r4]
 	mov r1, r5
@@ -21581,7 +21581,7 @@ FUN_ov1_020cf150: ; 0x020CF150
 	mov r6, r2
 	mov r5, r3
 	mov r4, #0
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	mov r2, r0
 	cmp r2, #4
 	bne _020CF19C
@@ -21759,7 +21759,7 @@ FUN_ov1_020cf3d0: ; 0x020CF3D0
 	ldr r0, [r6]
 	mov r8, r1
 	mov r7, r2
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #0
 	beq _020CF414
 	cmp r0, #4
@@ -21844,7 +21844,7 @@ _020CF504:
 	mov r4, #0
 	ldr r0, [r10]
 	mov r5, r4
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	movs r6, r0
 	beq _020CF544
 	ldr r0, [r10]
@@ -21916,7 +21916,7 @@ _020CF604:
 	mov r5, #0
 	beq _020CF620
 	mov r0, r4
-	bl FUN_ov16_020f08bc
+	bl _Z20IsUnitUserControlledP4Unit
 	cmp r0, #0
 	movne r5, #1
 _020CF620:
@@ -22140,7 +22140,7 @@ _020CF904:
 	ldr r9, _020CFA78 ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r9]
-	bl FUN_ov126_02139298
+	bl _ZN9CUtilGame17findThinkUnitSlotEP4Unit
 	cmp r4, #0
 	beq _020CF960
 	ldr r0, _020CFA7C ; =0x020A0640
@@ -23359,7 +23359,7 @@ FUN_ov1_020d0864: ; 0x020D0864
 	mov r7, r0
 	ldr r0, _020D0EA4 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #5
 	bne _020D0A6C
 	ldr r6, [r10, #0x5ac]
@@ -25231,7 +25231,7 @@ _020D256C:
 	ldr r4, _020D27F0 ; 0x02099EF0
 	mov r1, r6
 	ldr r0, [r4]
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	mov r11, r0
 	cmp r9, #4
 	bne _020D25E0
@@ -26204,7 +26204,7 @@ _020D3330:
 	mov r6, r0
 	ldr r0, [r11]
 	mov r1, r6
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	mov r4, r0
 	cmp r9, #4
 	bne _020D33B8
@@ -26789,7 +26789,7 @@ _020D3B10:
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, [r4]
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	str r11, [sp]
 	str r6, [sp, #4]
 	str r0, [sp, #8]
@@ -27426,7 +27426,7 @@ FUN_ov1_020d4498: ; 0x020D4498
 	mov r4, r0
 	ldr r0, [r7]
 	mov r1, r5
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r8, #0x10
 	beq _020D44DC
 	cmp r8, #0x11
@@ -28984,7 +28984,7 @@ _020D5A1C:
 	ldr r4, _020D6190 ; 0x02099EF0
 	mov r1, r0
 	ldr r0, [r4]
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	str r0, [sp, #0x48]
 	ldr r1, [sp, #0x150]
 	add r0, sp, #0xf0
@@ -35578,7 +35578,7 @@ _020DB47C:
 	bl FUN_ov132_02145c40 ; may be ov131 ; ov132(Mica)
 	strb r0, [r5, #0x8f]
 	ldr r0, [r4]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #1
 	ldreqb r0, [r5, #0x8f]
 	cmpeq r0, #0xc
@@ -43344,7 +43344,7 @@ FUN_ov1_020e216c: ; 0x020E216C
 	ldr r4, _020E22B4 ; 0x02099EF0
 	mov r5, r0
 	ldr r0, [r4]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	ldr r0, [r4]
 	mov r1, #1
 	bl FUN_ov132_02143114
@@ -46778,7 +46778,7 @@ _020E50D4:
 	cmp r0, #0
 	beq _020E5124
 	mov r0, r6
-	bl FUN_ov16_020f08bc
+	bl _Z20IsUnitUserControlledP4Unit
 	cmp r0, #0
 	bne _020E5124
 	ldr r0, [r5, r9, lsl #2]
@@ -46889,7 +46889,7 @@ _020E5260:
 	cmp r0, #0
 	beq _020E52B0
 	mov r0, r6
-	bl FUN_ov16_020f08bc
+	bl _Z20IsUnitUserControlledP4Unit
 	cmp r0, #0
 	beq _020E52B0
 	ldr r0, [r5, r9, lsl #2]
@@ -47499,7 +47499,7 @@ _020E5AE0:
 	bl _ZN4Unit13flipFieldSideEv
 _020E5AFC:
 	mov r0, r6
-	bl FUN_ov16_020f08bc
+	bl _Z20IsUnitUserControlledP4Unit
 	cmp r0, #0
 	mov r0, r6
 	mov r1, #0x20
@@ -47797,7 +47797,7 @@ _020E5EF0:
 	mov r0, r7
 	bl _ZN4Unit20setClientPositionIdxEh
 	mov r0, r7
-	bl FUN_ov16_020f08bc
+	bl _Z20IsUnitUserControlledP4Unit
 	cmp r0, #0
 	mov r0, r7
 	mov r1, #0x20
@@ -48867,7 +48867,7 @@ _020E6E6C:
 	bl _ZN4Unit17removeStatusFlagsEt
 _020E6E78:
 	mov r0, r8
-	bl FUN_ov16_020f08bc
+	bl _Z20IsUnitUserControlledP4Unit
 	cmp r0, #0
 	mov r0, r8
 	mov r1, #0x20
@@ -48946,7 +48946,7 @@ _020E6F48:
 	bl FUN_ov132_02144770
 	strb r0, [r11, #0x3a]
 	ldr r0, [r4]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	mov r1, #0x3c
 	add sp, sp, #0x250
 	strb r0, [r11, #0x3b]
@@ -49326,7 +49326,7 @@ _020E7508:
 	str r0, [r11]
 	ldr r0, [r1]
 	mov r1, r4
-	bl FUN_ov132_02146348
+	bl _ZN9CUtilGame18getTeamTacticsModeEi
 	mov r1, #8
 	add sp, sp, #0x250
 	str r0, [r11, #4]

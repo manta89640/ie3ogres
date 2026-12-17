@@ -91,7 +91,7 @@
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN12C3DPlaneCtrl11getTexWidthEi
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
-.public FUN_ov132_02145190
+.public _ZN9CUtilGame17isTeamFeverActiveEi
 .public FUN_0204b0c4
 .public FUN_0207224c
 .public gUtilGame

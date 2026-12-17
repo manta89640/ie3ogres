@@ -499,7 +499,7 @@
 .public FX_SinCosTable_
 .public VEC_Subtract
 .public FX_Atan2Idx
-.public FUN_ov16_020efd3c
+.public _Z16AngleToDirectiont
 .public FUN_02054b04
 .public FUN_02054938
 .public FUN_02054a70

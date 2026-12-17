@@ -50,9 +50,21 @@ struct SItemData {
 
 struct SCommandInfo {
     u8 category;
-    u8 body[0x13];
+    u8 tpCost;
+    u8 body[0x12];
     u8 growthType;
     u8 tail[0x0F];
+};
+
+struct SThinkActionData {
+    u8 actionHeader[0x12];
+    u16 flags;
+    u8 actionTail[0x04];
+};
+
+struct SMatchRuleConfig {
+    u8 ruleData[0x0E];
+    u8 matchKind;
 };
 
 struct SCommandGrowthTable {
@@ -90,6 +102,9 @@ public:
     SCommandInfo *getCommandInfo(u16 cmdId);
     STacticsCmdInfo *getTacticsCmdInfo(u16 tacticsId);
     SItemData *getItemData(u16 itemId);
+    u8 getUnitFormationPosType(Unit *unit);
+    u8 findUnusedUniformNo(int teamIdx, BOOL useCached);
+    int sortUnitIdList(u16 *unitIds, int count, int sortMode, BOOL ascending);
     BOOL getUnitBase(u16 unitNo, st_unit_base *out);
     BOOL getUnitStatData(u16 unitNo, SUnitStatData *out);
     void setUnitLevel(Unit *unit, int level, BOOL showMessage);
@@ -108,6 +123,7 @@ public:
     u32 getWirelessSeed(void);
     u16 getMatchSeed(void);
     BattleRuleInfo *getCurrentBattleInfo(void);
+    SMatchRuleConfig *getMatchRuleConfig(void);
     BOOL FUN_020731a4(void);
     BOOL isWirelessBattleHost(void);
     BOOL isWirelessBattleClient(void);
@@ -121,14 +137,18 @@ public:
     /* 0x02074784 */ static void SetRightHand(st_save_user *saveUser, u8 rightHand);
     /* 0x0207478c */ static void SetRpgTitleIdx(st_save_user *saveUser, s8 idx);
 
-    u8 pad0[0x7EC];
+    u8 headerData[0x7D0];
+    SThinkActionData *actionTable;
+    u8 tablePointers[0x18];
     SLogicThink_7EC *unk7EC;
     u8 thinkBuffer[0x59];
     u8 matchReadyFlag;
     u8 readyBuffer[0x1E];
     s16 unk868;
     u16 unk86A;
-    u8 logicState[0x24];
+    u8 logicStateHead[0x15];
+    u8 teamFreezeFlags;
+    u8 logicStateTail[0x0E];
     u8 cameraViewMode;
 };
 

@@ -15876,7 +15876,7 @@ FUN_ov131_02148894: ; 0x02148894
 	ldr r0, [r0]
 	mov r1, r1, lsr #0x10
 	and r2, r2, #0xff
-	bl FUN_ov126_0213a1c4
+	bl _ZN9CUtilGame19assignUnitUniformNoEth
 	cmp r4, #0
 	strne r5, [r4]
 	mov r0, #1

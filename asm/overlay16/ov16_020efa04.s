@@ -257,15 +257,15 @@ _020EFD20:
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_ov16_020efc70
 
-	arm_func_start FUN_ov16_020efd3c
-FUN_ov16_020efd3c: ; 0x020EFD3C
+	arm_func_start _Z16AngleToDirectiont
+_Z16AngleToDirectiont: ; 0x020EFD3C
 	add r0, r0, #0xff
 	add r0, r0, #0xf00
 	mov r0, r0, asr #0xd
 	add r0, r0, #2
 	and r0, r0, #7
 	bx lr
-	arm_func_end FUN_ov16_020efd3c
+	arm_func_end _Z16AngleToDirectiont
 
 	arm_func_start _Z16DirectionToAngleh
 _Z16DirectionToAngleh: ; 0x020EFD54
@@ -1094,8 +1094,8 @@ FUN_ov16_020f078c: ; 0x020F078C
 _020F07A4: .word gGameData
 	arm_func_end FUN_ov16_020f078c
 
-	arm_func_start FUN_ov16_020f07a8
-FUN_ov16_020f07a8: ; 0x020F07A8
+	arm_func_start _Z21GetUnitPitchSideByIdxi
+_Z21GetUnitPitchSideByIdxi: ; 0x020F07A8
 	stmfd sp!, {r3, lr}
 	bl _Z7GetUniti
 	bl _ZN4Unit10getTeamIdxEv
@@ -1106,10 +1106,10 @@ FUN_ov16_020f07a8: ; 0x020F07A8
 	movne r0, #1
 	ldmfd sp!, {r3, pc}
 _020F07CC: .word gGameData
-	arm_func_end FUN_ov16_020f07a8
+	arm_func_end _Z21GetUnitPitchSideByIdxi
 
-	arm_func_start FUN_ov16_020f07d0
-FUN_ov16_020f07d0: ; 0x020F07D0
+	arm_func_start _Z16GetUnitPitchSideP4Unit
+_Z16GetUnitPitchSideP4Unit: ; 0x020F07D0
 	stmfd sp!, {r3, lr}
 	bl _ZN4Unit10getTeamIdxEv
 	ldr r1, _020F07F0 ; =0x020A0640
@@ -1119,7 +1119,7 @@ FUN_ov16_020f07d0: ; 0x020F07D0
 	movne r0, #1
 	ldmfd sp!, {r3, pc}
 _020F07F0: .word gGameData
-	arm_func_end FUN_ov16_020f07d0
+	arm_func_end _Z16GetUnitPitchSideP4Unit
 
 	arm_func_start _Z14GetUnitTeamIdxi
 _Z14GetUnitTeamIdxi: ; 0x020F07F4
@@ -1196,8 +1196,8 @@ FUN_ov16_020f08a4: ; 0x020F08A4
 _020F08B8: .word unk_020A0672
 	arm_func_end FUN_ov16_020f08a4
 
-	arm_func_start FUN_ov16_020f08bc
-FUN_ov16_020f08bc: ; 0x020F08BC
+	arm_func_start _Z20IsUnitUserControlledP4Unit
+_Z20IsUnitUserControlledP4Unit: ; 0x020F08BC
 	stmfd sp!, {r4, lr}
 	cmp r0, #0
 	moveq r0, #0
@@ -1224,7 +1224,7 @@ _020F08F8:
 	ldmfd sp!, {r4, pc}
 _020F0918: .word gGameData
 _020F091C: .word gWirelessUtil
-	arm_func_end FUN_ov16_020f08bc
+	arm_func_end _Z20IsUnitUserControlledP4Unit
 
 	arm_func_start FUN_ov16_020f0920
 FUN_ov16_020f0920: ; 0x020F0920
@@ -1359,13 +1359,13 @@ FUN_ov16_020f0a94: ; 0x020F0A94
 	ldr r0, [r1, #0x48]
 	cmp r0, #0
 	blt _020F0AB0
-	bl FUN_ov16_020f07a8
+	bl _Z21GetUnitPitchSideByIdxi
 	ldmfd sp!, {r3, pc}
 _020F0AB0:
 	ldr r0, [r1, #0x4c]
 	cmp r0, #0
 	blt _020F0AC4
-	bl FUN_ov16_020f07a8
+	bl _Z21GetUnitPitchSideByIdxi
 	ldmfd sp!, {r3, pc}
 _020F0AC4:
 	ldr r0, _020F0AEC ; 0x02099EF0

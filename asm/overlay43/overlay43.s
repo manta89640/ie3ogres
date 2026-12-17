@@ -1385,7 +1385,7 @@ _0211B150:
 	strh r0, [r1, #0x52]
 	ldr r0, _0211B6A8 ; =gLogicThink
 	mov r1, r5
-	bl FUN_0204b754
+	bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 	add r1, r8, #0x600
 	strh r0, [r1, #0x54]
 	mov r0, r5
@@ -1523,7 +1523,7 @@ _0211B36C:
 	strh r0, [r1, #0x12]
 	mov r0, r7
 	mov r1, r5
-	bl FUN_0204b754
+	bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 	add r1, r9, #0xc00
 	strh r0, [r1, #0x14]
 	mov r0, r5

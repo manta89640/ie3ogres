@@ -240,7 +240,7 @@
 .public FUN_020542b0
 .public FUN_020727a8
 .public _ZN19CSceneScriptManager13requestUnloadEll
-.public FUN_ov126_0213a1c4
+.public _ZN9CUtilGame19assignUnitUniformNoEth
 .public gUtilGame
 .public FUN_0204fff8
 .public FUN_02050144

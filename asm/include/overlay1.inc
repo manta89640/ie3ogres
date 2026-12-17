@@ -171,7 +171,7 @@
 .public _ZN8CUnitMan20detachFieldPresencesEv
 .public _ZN8CUnitMan17detachThinkStatesEv
 .public _ZN8CUnitMan8finalizeEv
-.public FUN_02073184
+.public _ZN11CLogicThink18getMatchRuleConfigEv
 .public _ZN11AudioPlayer12FUN_0202b7b4Ev
 .public OS_Sleep
 .public _ZN11AudioPlayer12FUN_0202b7f0Ev
@@ -252,12 +252,12 @@
 .public FUN_ov132_021450a0
 .public _ZN11AudioPlayer12FUN_0202c44cEil
 .public FUN_ov132_02145140
-.public FUN_ov132_02145190
+.public _ZN9CUtilGame17isTeamFeverActiveEi
 .public FUN_ov132_021447c8
 .public FUN_ov132_021491bc
 .public FUN_ov132_0214538c
 .public _ZN11AudioPlayer10playEffectEi
-.public FUN_ov126_0213922c
+.public _ZN9CUtilGame18getThinkUnitBySlotEi
 .public FUN_02044de0
 .public FUN_ov132_02149c88
 .public FUN_ov132_021447d0
@@ -328,7 +328,7 @@
 .public FUN_ov16_020f02f0
 .public FUN_02046e28
 .public FUN_ov16_020f02d0
-.public FUN_ov132_02144780
+.public _ZN9CUtilGame14getBallZoneIdxEv
 .public _ZN4Unit14getThinkActionEv
 .public VEC_Distance
 .public FX_Div
@@ -339,13 +339,13 @@
 .public FUN_ov132_02152f98
 .public FUN_ov132_021430b4
 .public _ZN4Unit9isOnFieldEv
-.public FUN_ov126_02139298
+.public _ZN9CUtilGame17findThinkUnitSlotEP4Unit
 .public _ZN4Unit12getCurrentStEv
 .public _ZN4Unit12getCurrentTpEv
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public _ZN6Random9GetStateAEP17MATHRandContext32
 .public FUN_ov132_02144fdc
-.public FUN_ov126_021392d4
+.public _ZN9CUtilGame23sortUnitsByBallDistanceEPh
 .public FUN_ov132_021471fc
 .public FUN_020724dc
 .public _ZN4Unit12getRawUnitIdEv
@@ -443,7 +443,7 @@
 .public FUN_ov126_0212c3bc
 .public FUN_ov132_0213be70
 .public _ZN4Unit10isAwaySideEv
-.public FUN_ov16_020f08bc
+.public _Z20IsUnitUserControlledP4Unit
 .public _ZN4Unit12isGoalkeeperEv
 .public _Z14GetUnitTeamIdxP4Unit
 .public FUN_ov132_021453cc
@@ -827,4 +827,4 @@
 .public _ZN4Unit14getPositionIdxEi
 .public _ZN4Unit20getClientPositionIdxEv
 .public FUN_ov126_0212af50
-.public FUN_ov132_02146348
+.public _ZN9CUtilGame18getTeamTacticsModeEi

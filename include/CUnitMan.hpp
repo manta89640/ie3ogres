@@ -83,7 +83,7 @@ typedef struct {
     fx32 y;
 } SVec2Fx32;
 
-typedef struct {
+typedef struct SUnitFieldPresence {
     VecFx32 pos;
     fx32 animFrame;
     u16 animNo;
@@ -100,7 +100,10 @@ typedef struct {
 } SUnitFieldPresence;
 
 typedef struct SUnitThinkState {
-    u8 header[0x1C];
+    SVec2Fx32 targetPos;
+    u8 motionHeader[0x08];
+    fx32 moveSpeed;
+    u8 speedTail[0x08];
     u16 thinkAction;
     u16 stateLock;
     u16 actionSubState;

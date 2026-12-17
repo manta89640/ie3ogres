@@ -925,12 +925,12 @@ _0211ABC0:
 	ldr r8, _0211ACBC ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r8]
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _0211AC1C
 	ldr r0, [r8]
 	mov r1, r4
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _0211AC1C
 	mov r8, #0x7d0

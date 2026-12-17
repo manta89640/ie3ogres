@@ -3,7 +3,7 @@
 .public FUN_01ff852c
 .public MI_CpuFill8
 .public FX_Div
-.public FUN_ov16_020f07d0
+.public _Z16GetUnitPitchSideP4Unit
 .public _Z14GetUnitTeamIdxP4Unit
 .public gGoalAreaHome
 .public gGoalAreaAway

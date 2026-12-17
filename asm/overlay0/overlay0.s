@@ -16672,7 +16672,7 @@ FUN_ov0_020cb314: ; 0x020CB314
 	add r0, r1, r0
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl FUN_ov16_020efd3c
+	bl _Z16AngleToDirectiont
 	mov r1, #0
 	strb r0, [r4, #0x64]
 	strb r1, [r4, #0x69]

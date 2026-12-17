@@ -48,7 +48,7 @@
 .public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN9CUtilGame16isCutsceneActiveEv
 .public FUN_ov132_02145140
-.public FUN_ov132_02145190
+.public _ZN9CUtilGame17isTeamFeverActiveEi
 .public _ZN11AudioPlayer12FUN_0202c314Eill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public gAudioPlayer

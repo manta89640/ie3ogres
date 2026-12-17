@@ -57,7 +57,7 @@
 .public FUN_020502a8
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
-.public FUN_0204b754
+.public _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 .public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0204fd68
 .public FUN_0205019c

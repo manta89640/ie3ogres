@@ -132,7 +132,7 @@
 .public _ZN4Unit8isActiveEv
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN4Unit9getUnitIdEv
-.public FUN_0204b754
+.public _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 .public _Z19GetUnitPositionTypeP4Unit
 .public _ZN4Unit10getElementEv
 .public _ZN8C2DGChar5resetEv

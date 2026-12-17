@@ -21,14 +21,14 @@
 .public _ZN4Unit18getSpCmdSlotUnusedEi
 .public _ZN9CUtilGame25getCurrentAntiShootRecordEv
 .public _ZN4Unit10getTeamIdxEv
-.public FUN_ov132_02145190
+.public _ZN9CUtilGame17isTeamFeverActiveEi
 .public gLogicThink
 .public FUN_ov16_020f066c
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit13isStatusFlag2Ev
 .public _ZN4Unit14getPositionIdxEi
 .public MI_CpuFill8
-.public FUN_ov16_020f07d0
+.public _Z16GetUnitPitchSideP4Unit
 .public _ZN11CLogicThink11getTeamInfoEi
 .public DC_FlushRange
 .public FUN_02040138

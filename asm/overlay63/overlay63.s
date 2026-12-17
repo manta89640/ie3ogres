@@ -5227,7 +5227,7 @@ _0211EA84:
 	beq _0211EAE0
 	ldr r1, _0211F2B0 ; =0x0209A454
 	ldrb r1, [r1, #0x28]
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	mov r8, r0
 _0211EAE0:
 	mov r11, #0x64

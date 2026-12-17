@@ -180,7 +180,7 @@
 .public _ZN11CLogicThink12FUN_0204ec3cEv
 .public unk_020A0DB0
 .public unk_0208C504
-.public FUN_020404cc
+.public _Z18InvalidateFieldPosPv
 .public _Z19UnitSaveSetRateFlagP12st_unit_saveh
 .public _Z23UnitSaveSetShootPercentP12st_unit_saveh
 .public _Z22UnitSaveSetPassPercentP12st_unit_saveh

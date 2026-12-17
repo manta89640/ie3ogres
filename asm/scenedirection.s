@@ -6100,7 +6100,7 @@ FUN_0203551c: ; 0x0203551C
 	bl FUN_ov132_021430b4
 	ldrb r5, [r0, #0x1a]
 	mov r0, r7
-	bl FUN_ov16_020f07a8
+	bl _Z21GetUnitPitchSideByIdxi
 _02035590:
 	ldr r1, [sp, #0x28]
 	mov r2, #0
@@ -12574,7 +12574,7 @@ _0203AF44:
 	ldr r0, _0203B854 ; 0x02099EF0
 	mov r1, r11
 	ldr r0, [r0]
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	mov r5, r0
 	ldr r0, _0203B854 ; 0x02099EF0
 	mov r1, r11
@@ -12721,7 +12721,7 @@ _0203B158:
 _0203B198:
 	ldrsb r1, [r7, #0x50]
 	ldr r0, [r8]
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	addeq sp, sp, #0x24
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -12803,7 +12803,7 @@ _0203B2AC:
 	beq _0203B318
 	ldrsb r1, [r7]
 	ldr r0, [r0]
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203B328
 	ldr r2, [r0, #0x84]
@@ -13007,7 +13007,7 @@ _0203B5C4:
 	ldr r0, _0203B854 ; 0x02099EF0
 	mov r1, r8
 	ldr r0, [r0]
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r6, r0
 	cmpne r6, r5
 	beq _0203B680
@@ -13124,7 +13124,7 @@ _0203B754:
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
 	strh r0, [r1, #0x18]
-	bl FUN_ov16_020efd3c
+	bl _Z16AngleToDirectiont
 	ldr r2, [r5, #0x84]
 	mov r1, r5
 	strb r0, [r2, #0x1a]
@@ -13249,7 +13249,7 @@ _0203B8C4:
 	ldr r0, _0203B9FC ; 0x02099EF0
 	mov r1, r6
 	ldr r0, [r0]
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r8, r0
 	beq _0203B9BC
 	ldr r1, [r8, #0x84]
@@ -13328,7 +13328,7 @@ _0203BA58:
 	ldr r0, _0203BBE4 ; 0x02099EF0
 	mov r1, r6
 	ldr r0, [r0]
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r7, r0
 	beq _0203BB90
 	bl _ZN4Unit9isOnFieldEv
@@ -13460,7 +13460,7 @@ FUN_0203bbf0: ; 0x0203BBF0
 _0203BC44:
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	ldrnesh r1, [r0, #0x94]
 	cmpne r1, r4
@@ -13597,7 +13597,7 @@ FUN_0203bdcc: ; 0x0203BDCC
 _0203BE18:
 	ldr r0, [r6]
 	mov r1, r8
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	ldrnesh r1, [r0, #0x94]
 	cmpne r1, r5
@@ -13739,7 +13739,7 @@ _0203C018:
 	ldr r0, _0203C224 ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r0]
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	ldrnesh r1, [r0, #0x94]
 	cmpne r1, r4
@@ -13915,7 +13915,7 @@ FUN_0203c230: ; 0x0203C230
 _0203C2AC:
 	ldr r0, [r5]
 	mov r1, r8
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	ldrnesh r1, [r0, #0x94]
 	cmpne r1, r10
@@ -14025,7 +14025,7 @@ FUN_0203c3fc: ; 0x0203C3FC
 _0203C43C:
 	ldr r0, [r4]
 	mov r1, r6
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r5, r0
 	beq _0203C470
 	bl _ZN4Unit12getRawUnitIdEv
@@ -14090,7 +14090,7 @@ FUN_0203c4e4: ; 0x0203C4E4
 _0203C520:
 	ldr r0, [r5]
 	mov r1, r8
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203C5B8
 	bl _ZN4Unit12getRawUnitIdEv
@@ -14287,7 +14287,7 @@ _0203C7B4:
 	beq _0203C854
 	ldr r0, [r11]
 	mov r1, r6
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r8, r0
 	beq _0203C854
 	bl _ZN4Unit9isOnFieldEv
@@ -14444,7 +14444,7 @@ _0203C9F0:
 _0203C9F4:
 	ldr r0, [r7]
 	mov r1, r8
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203CA24
 	bl _ZN4Unit12getRawUnitIdEv
@@ -14629,7 +14629,7 @@ _0203CC24:
 _0203CC2C:
 	ldr r0, [r4]
 	mov r1, r8
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203CC60
 	bl _ZN4Unit12getRawUnitIdEv
@@ -14687,7 +14687,7 @@ _0203CCEC:
 _0203CCF4:
 	ldr r0, [r9]
 	mov r1, r4
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203CD2C
 	bl _ZN4Unit12getRawUnitIdEv
@@ -14883,7 +14883,7 @@ FUN_0203cf34: ; 0x0203CF34
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #8]
 	mov r1, r7
-	bl FUN_ov126_02139c58
+	bl _ZN9CUtilGame19setUnitFieldPosByNoEtll
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0203CFBC: .word gFieldBounds
@@ -14923,7 +14923,7 @@ _0203D028:
 _0203D02C:
 	ldr r0, [r9]
 	mov r1, r4
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203D068
 	bl _ZN4Unit12getRawUnitIdEv
@@ -15015,7 +15015,7 @@ _0203D148:
 	ldr r0, _0203D2D4 ; 0x02099EF0
 	mov r1, r4
 	ldr r0, [r0]
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203D1E0
 	cmp r7, #0
@@ -15056,7 +15056,7 @@ _0203D1F0:
 _0203D1F8:
 	ldr r0, [r11]
 	mov r1, r5
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r4, r0
 	beq _0203D2B4
 	bl _ZN4Unit12getRawUnitIdEv
@@ -15188,7 +15188,7 @@ _0203D3B0:
 	bne _0203D40C
 	ldr r0, [r11]
 	mov r1, r6
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203D40C
 	add r1, r7, #0x3a00
@@ -15214,7 +15214,7 @@ _0203D41C:
 _0203D424:
 	ldr r0, [r6]
 	mov r1, r5
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203D494
 	bl _ZN4Unit12getRawUnitIdEv
@@ -15298,7 +15298,7 @@ FUN_0203d4fc: ; 0x0203D4FC
 	moveq r0, r6
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	mov r0, r5
-	bl FUN_ov16_020f07d0
+	bl _Z16GetUnitPitchSideP4Unit
 	cmp r0, #0
 	ldr r0, _0203D72C ; 0x02099EF0
 	ldr r2, [r8]
@@ -15511,7 +15511,7 @@ _0203D834:
 	bne _0203D880
 	ldr r0, [r11]
 	mov r1, r8
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203D880
 	add r0, r6, #0x3000
@@ -15533,7 +15533,7 @@ _0203D894:
 _0203D898:
 	ldr r0, [r4]
 	mov r1, r8
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203D8F4
 	bl _ZN4Unit12getRawUnitIdEv
@@ -15620,7 +15620,7 @@ FUN_0203d998: ; 0x0203D998
 _0203D9BC:
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r6, r0
 	beq _0203D9DC
 	bl _ZN4Unit12getRawUnitIdEv
@@ -15655,7 +15655,7 @@ _0203DA2C:
 _0203DA38:
 	ldr r0, [r4]
 	mov r1, r8
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r7, r0
 	ldrnesh r2, [r7, #0x94]
 	ldrnesh r1, [r6, #0x94]
@@ -15750,7 +15750,7 @@ _0203DB78:
 	bne _0203DBA4
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	addne r0, r8, #0x3000
 	strneb r7, [r0, #0xac9]
@@ -15765,7 +15765,7 @@ _0203DBB4:
 _0203DBBC:
 	ldr r0, [r4]
 	mov r1, r5
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	beq _0203DBEC
 	bl _ZN4Unit12getRawUnitIdEv

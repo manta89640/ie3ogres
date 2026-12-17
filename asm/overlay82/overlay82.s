@@ -113,7 +113,7 @@ FUN_ov82_0211a044: ; 0x0211A044
 	ldmeqfd sp!, {r4, pc}
 	ldr r0, _0211A090 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0213921c
+	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211A094 ; =gLogicThink
@@ -274,7 +274,7 @@ _0211A270:
 	bl FUN_ov126_0213636c
 _0211A2A4:
 	ldr r0, [r5]
-	bl FUN_ov126_0213921c
+	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211A6E4 ; =gLogicThink
@@ -420,7 +420,7 @@ _0211A480:
 _0211A4AC:
 	ldr r0, [r11]
 	add r1, r10, r8
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	movs r7, r0
 	ldrne r1, [r7, #0x84]
 	cmpne r1, #0
@@ -638,7 +638,7 @@ _0211A76C:
 _0211A79C:
 	ldr r0, [r4]
 	add r1, r7, r5
-	bl FUN_ov126_0213922c
+	bl _ZN9CUtilGame18getThinkUnitBySlotEi
 	cmp r0, #0
 	ldrne r0, [r0, #0x84]
 	cmpne r0, #0
@@ -2854,7 +2854,7 @@ _0211C6E8:
 	beq _0211C778
 	ldr r5, _0211C7E8 ; 0x02099EF0
 	ldr r0, [r5]
-	bl FUN_ov126_0213921c
+	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
 	bl _Z14GetUserTeamIdxv
 	ldr r6, _0211C7F4 ; =gLogicThink
 	mov r1, r0
@@ -2991,7 +2991,7 @@ FUN_ov82_0211c864: ; 0x0211C864
 	ldr r4, _0211C904 ; 0x02099EF0
 	strb r5, [r0]
 	ldr r0, [r4]
-	bl FUN_ov126_0213921c
+	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211C908 ; =gLogicThink
@@ -3141,7 +3141,7 @@ FUN_ov82_0211caf0: ; 0x0211CAF0
 	ldr r1, _0211CB38 ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #1
 	bne _0211CB28
 	bl FUN_ov1_020db318
@@ -4466,11 +4466,11 @@ _0211DD54:
 _0211DDC4:
 	ldr r5, _0211DE7C ; 0x02099EF0
 	ldr r0, [r5]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #4
 	beq _0211DDE8
 	ldr r0, [r5]
-	bl FUN_ov132_02144780
+	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #8
 	bne _0211DE54
 _0211DDE8:
@@ -5697,7 +5697,7 @@ FUN_ov82_0211ef40: ; 0x0211EF40
 	mov r2, r5
 	mov r1, #1
 	mov r3, #0x10
-	bl FUN_ov126_02138d98
+	bl _ZN9CUtilGame22collectTeamRosterUnitsEiPtiii
 	mov r6, r0
 	mov r7, r8
 	mov r4, r8

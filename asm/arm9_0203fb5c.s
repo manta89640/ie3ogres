@@ -110,7 +110,7 @@ FUN_0203fc98: ; 0x0203FC98
 	cmp r0, #0
 	bne _0203FCDC
 	mov r0, r6
-	bl FUN_020404cc
+	bl _Z18InvalidateFieldPosPv
 	add sp, sp, #0x20
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -411,7 +411,7 @@ FUN_02040118: ; 0x02040118
 	arm_func_start FUN_02040128
 FUN_02040128: ; 0x02040128
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020f07d0
+	bl _Z16GetUnitPitchSideP4Unit
 	bl FUN_02040118
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02040128
@@ -715,13 +715,13 @@ FUN_020404bc: ; 0x020404BC
 _020404C8: .word unk_020A06D8
 	arm_func_end FUN_020404bc
 
-	arm_func_start FUN_020404cc
-FUN_020404cc: ; 0x020404CC
+	arm_func_start _Z18InvalidateFieldPosPv
+_Z18InvalidateFieldPosPv: ; 0x020404CC
 	mov r1, #0x80000000
 	str r1, [r0]
 	str r1, [r0, #4]
 	bx lr
-	arm_func_end FUN_020404cc
+	arm_func_end _Z18InvalidateFieldPosPv
 
 	arm_func_start FUN_020404dc
 FUN_020404dc: ; 0x020404DC
@@ -1171,8 +1171,8 @@ FUN_020409d4: ; 0x020409D4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_020409d4
 
-	arm_func_start FUN_02040a80
-FUN_02040a80: ; 0x02040A80
+	arm_func_start _Z17IsFieldPosInvalidPKv
+_Z17IsFieldPosInvalidPKv: ; 0x02040A80
 	ldr r1, [r0]
 	cmp r1, #0x80000000
 	ldrne r0, [r0, #4]
@@ -1183,7 +1183,7 @@ FUN_02040a80: ; 0x02040A80
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_02040a80
+	arm_func_end _Z17IsFieldPosInvalidPKv
 
 	arm_func_start FUN_02040aa8
 FUN_02040aa8: ; 0x02040AA8
@@ -1244,8 +1244,8 @@ FUN_02040b28: ; 0x02040B28
 	bx lr
 	arm_func_end FUN_02040b28
 
-	arm_func_start FUN_02040b4c
-FUN_02040b4c: ; 0x02040B4C
+	arm_func_start _Z16UnitHasWaypointsPK4Unit
+_Z16UnitHasWaypointsPK4Unit: ; 0x02040B4C
 	ldr r0, [r0, #0x88]
 	ldrb r1, [r0, #0x84]
 	ldrb r0, [r0, #0x85]
@@ -1253,7 +1253,7 @@ FUN_02040b4c: ; 0x02040B4C
 	movlo r0, #1
 	movhs r0, #0
 	bx lr
-	arm_func_end FUN_02040b4c
+	arm_func_end _Z16UnitHasWaypointsPK4Unit
 
 	arm_func_start FUN_02040b68
 FUN_02040b68: ; 0x02040B68

@@ -157,7 +157,7 @@
 .public FUN_0205dea8
 .public FUN_0205e164
 .public FUN_ov132_021430b4
-.public FUN_ov16_020f07a8
+.public _Z21GetUnitPitchSideByIdxi
 .public FUN_0205e084
 .public VEC_Add
 .public VEC_Distance
@@ -324,7 +324,7 @@
 .public FUN_ov126_0212e7f0
 .public FUN_ov1_020e1a50
 .public FUN_ov1_020e19c0
-.public FUN_ov126_0213922c
+.public _ZN9CUtilGame18getThinkUnitBySlotEi
 .public FUN_ov132_02143088
 .public _ZN4Unit9isOnFieldEv
 .public FUN_020571e0
@@ -338,7 +338,7 @@
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 .public _ZN4Unit10getTeamIdxEv
 .public FUN_ov132_021488a0
-.public FUN_ov16_020efd3c
+.public _Z16AngleToDirectiont
 .public g3DFieldSprite
 .public gBall
 .public g2DGChar
@@ -358,8 +358,8 @@
 .public _ZN4Unit14isActionLockedEv
 .public FUN_ov132_02151958
 .public FUN_ov132_021483b0
-.public FUN_ov126_02139c58
-.public FUN_ov16_020f07d0
+.public _ZN9CUtilGame19setUnitFieldPosByNoEtll
+.public _Z16GetUnitPitchSideP4Unit
 .public FUN_ov132_0213f368
 .public _ZN4Unit12isGoalkeeperEv
 .public _Z14GetUnitTeamIdxP4Unit

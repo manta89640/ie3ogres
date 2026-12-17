@@ -46,7 +46,7 @@
 .public MI_CpuFill8
 .public _ZN6Random5RandBEm
 .public FUN_020463e8
-.public FUN_02073184
+.public _ZN11CLogicThink18getMatchRuleConfigEv
 .public FUN_ov132_021462fc
 .public _Z7GetUniti
 .public _ZN4Unit9isOnFieldEv
@@ -75,7 +75,7 @@
 .public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN11AudioPlayer14stopAllEffectsEm
-.public FUN_ov132_02145190
+.public _ZN9CUtilGame17isTeamFeverActiveEi
 .public _ZN11AudioPlayer12FUN_0202c314Eill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public gGameData

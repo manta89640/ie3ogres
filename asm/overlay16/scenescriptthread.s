@@ -239,7 +239,7 @@
 .public FUN_02035758
 .public FUN_02035988
 .public _Z14GetUserTeamIdxv
-.public FUN_ov126_02139800
+.public _ZN9CUtilGame18findTeamGoalkeeperEi
 .public _Z19GetTeamByWirelessIdi
 .public unk_0209A760
 .public unk_0209A790
@@ -251,7 +251,7 @@
 .public unk_0209A880
 .public gGameData
 .public _ZN9CUtilGame14isEventPlayingEv
-.public FUN_ov126_02139e4c
+.public _ZN9CUtilGame22separateEncounterUnitsEtt
 .public FUN_02039598
 .public FUN_02039764
 .public FUN_02039750
@@ -343,10 +343,10 @@
 .public unk_020A06D2
 .public FUN_02045950
 .public FUN_02046380
-.public FUN_ov126_02139248
+.public _ZN9CUtilGame19countTeamFieldUnitsEi
 .public FUN_ov132_02146dd4
 .public FUN_ov132_02146d18
-.public FUN_ov126_02138d98
+.public _ZN9CUtilGame22collectTeamRosterUnitsEiPtiii
 .public FUN_0204afd0
 .public FUN_ov132_02146e90
 .public FUN_020745d8
@@ -376,7 +376,7 @@
 .public FUN_02050300
 .public FUN_020502dc
 .public FUN_0204da5c
-.public FUN_ov126_0213921c
+.public _ZN9CUtilGame21rebuildThinkUnitTableEv
 .public FUN_0204d864
 .public _s32_div_f
 .public _ZN6Random5RandAEm
@@ -11952,7 +11952,7 @@ _02107FC8:
 	ldr r6, [sp, #0x14]
 	ldr r0, [r0]
 	mov r1, r6
-	bl FUN_ov126_02139800
+	bl _ZN9CUtilGame18findTeamGoalkeeperEi
 	cmp r0, #0
 	ldrnesh r4, [r0, #0x94]
 	ldr r2, [sp, #0x14]
@@ -12136,7 +12136,7 @@ _0210826C:
 	ldr r1, [sp]
 	ldr r0, [r0]
 	ldr r2, [sp, #4]
-	bl FUN_ov126_02139e4c
+	bl _ZN9CUtilGame22separateEncounterUnitsEtt
 _02108280:
 	ldrsb r0, [r5, #0xb]
 	add r0, r0, #1
@@ -15424,7 +15424,7 @@ _0210AFC8:
 _0210AFD0:
 	ldr r0, _0210AFF0 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_02139248
+	bl _ZN9CUtilGame19countTeamFieldUnitsEi
 	cmp r5, #0
 	strne r0, [r5]
 	mov r0, #1
@@ -15544,7 +15544,7 @@ FUN_ov16_0210b0f4: ; 0x0210B0F4
 	ldr r0, [r2]
 	mov r2, r7
 	mov r3, #0x10
-	bl FUN_ov126_02138d98
+	bl _ZN9CUtilGame22collectTeamRosterUnitsEiPtiii
 	mov r8, r0
 	cmp r8, #0
 	ble _0210B240
@@ -15571,7 +15571,7 @@ _0210B1CC:
 	ldr r0, [r2]
 	mov r2, r7
 	mov r3, #0x10
-	bl FUN_ov126_02138d98
+	bl _ZN9CUtilGame22collectTeamRosterUnitsEiPtiii
 	mov r8, r0
 	cmp r8, #0
 	ble _0210B240
@@ -16338,7 +16338,7 @@ FUN_ov16_0210bbf8: ; 0x0210BBF8
 	mov r1, r7
 	bl FUN_0204da5c
 	ldr r0, [r5]
-	bl FUN_ov126_0213921c
+	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
 	ldr r0, [sp]
 	cmp r0, #0
 	bne _0210BC84

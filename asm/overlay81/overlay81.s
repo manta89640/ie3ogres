@@ -3467,7 +3467,7 @@ FUN_ov81_0211ced0: ; 0x0211CED0
 	ldr r1, _0211CFDC ; 0x02099EF0
 	strb r0, [r6, #0x36]
 	ldr r0, [r1]
-	bl FUN_ov126_0213921c
+	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
 	mov r0, r6
 	bl FUN_ov81_0211c74c
 	ldr r4, _0211CFE0 ; =0x0209A128
@@ -3533,7 +3533,7 @@ FUN_ov81_0211cff0: ; 0x0211CFF0
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
 	ldr r0, _0211D090 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0213921c
+	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x6c]

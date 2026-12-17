@@ -1530,7 +1530,7 @@ _02070570:
 	str r0, [sp, #0x18]
 _0207060C:
 	mov r0, r11
-	bl FUN_02073184
+	bl _ZN11CLogicThink18getMatchRuleConfigEv
 	ldrb r0, [r0, #0xf]
 	cmp r0, #0
 	ldreq r0, _02071398 ; =0x020A0640
@@ -4818,11 +4818,11 @@ _0207317C: .word gLogicThink
 _02073180: .word unk_020A1640
 	arm_func_end FUN_02072dcc
 
-	arm_func_start FUN_02073184
-FUN_02073184: ; 0x02073184
+	arm_func_start _ZN11CLogicThink18getMatchRuleConfigEv
+_ZN11CLogicThink18getMatchRuleConfigEv: ; 0x02073184
 	add r0, r0, #0x2bc
 	bx lr
-	arm_func_end FUN_02073184
+	arm_func_end _ZN11CLogicThink18getMatchRuleConfigEv
 
 	arm_func_start _ZN11CLogicThink20getCurrentBattleInfoEv
 _ZN11CLogicThink20getCurrentBattleInfoEv: ; 0x0207318C
@@ -5769,9 +5769,9 @@ _ZN15SUnitThinkState4initEi: ; 0x02073D24
 	strb r4, [r6, #0x30]
 	strh r4, [r6, #0x32]
 	strb r4, [r6, #0x88]
-	bl FUN_020404cc
+	bl _Z18InvalidateFieldPosPv
 	add r0, r6, #8
-	bl FUN_020404cc
+	bl _Z18InvalidateFieldPosPv
 	sub r0, r4, #1
 	strb r0, [r6, #0x2e]
 	strb r5, [r6, #0x2f]

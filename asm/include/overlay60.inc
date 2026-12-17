@@ -44,7 +44,7 @@
 .public _ZN4Unit8isActiveEv
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
-.public FUN_0204b754
+.public _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 .public _Z19GetUnitPositionTypeP4Unit
 .public _ZN4Unit20getNormalPositionIdxEv
 .public _ZN4Unit18getHostPositionIdxEv

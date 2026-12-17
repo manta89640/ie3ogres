@@ -1542,7 +1542,7 @@ _0211B358:
 	strh r0, [r1, #0x12]
 	mov r0, r11
 	mov r1, r7
-	bl FUN_0204b754
+	bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 	add r1, r9, #0x600
 	strh r0, [r1, #0x14]
 	mov r0, r7
@@ -1620,7 +1620,7 @@ _0211B48C:
 	strh r0, [r1, #0x92]
 	mov r0, r11
 	mov r1, r4
-	bl FUN_0204b754
+	bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 	add r1, r7, #0xb00
 	strh r0, [r1, #0x94]
 	mov r0, r4

@@ -59,7 +59,7 @@
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9getUnitIdEv
 .public _Z18FindActiveUnitByNoti
-.public FUN_0204b754
+.public _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 .public _Z19GetUnitPositionTypeP4Unit
 .public FUN_0204fd68
 .public FUN_0205019c

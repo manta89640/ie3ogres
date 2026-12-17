@@ -7684,7 +7684,7 @@ _02120994:
 	mov r0, r4
 	mov r1, r11
 	mov r2, r5
-	bl FUN_0204c86c
+	bl _ZN11CLogicThink19findUnusedUniformNoEii
 	mov r1, r0
 	mov r0, r6
 	mov r2, r5

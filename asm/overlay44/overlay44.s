@@ -2190,7 +2190,7 @@ _0211BCD4:
 	ldr r2, _0211C03C ; =0x00000FFF
 	and r2, r3, r2
 	strh r2, [r9, #0x82]
-	bl FUN_0204b754
+	bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 	strh r0, [r9, #0x84]
 	mov r0, r4
 	bl _Z19GetUnitPositionTypeP4Unit

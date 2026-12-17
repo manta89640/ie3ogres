@@ -59,7 +59,7 @@
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN4Unit9getUnitIdEv
-.public FUN_0204b754
+.public _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 .public _Z19GetUnitPositionTypeP4Unit
 .public _ZN4Unit15isStatusFlag400Ev
 .public FUN_ov131_0213ad10

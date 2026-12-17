@@ -4,7 +4,7 @@
 .public gWirelessUtil
 .public gWirelessSendPacket
 .public FUN_ov1_020e62c0
-.public FUN_ov126_0213921c
+.public _ZN9CUtilGame21rebuildThinkUnitTableEv
 .public _Z14GetUserTeamIdxv
 .public FUN_0204b23c
 .public gUtilGame
@@ -20,7 +20,7 @@
 .public _Z18GetOpponentTeamIdxv
 .public FUN_0204fb8c
 .public _Z19GetTeamByWirelessIdi
-.public FUN_ov126_0213922c
+.public _ZN9CUtilGame18getThinkUnitBySlotEi
 .public _ZN4Unit20getActiveWirelessAidEv
 .public _fflt
 .public _fadd
@@ -107,7 +107,7 @@
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_ov132_0214609c
 .public FUN_ov132_02146014
-.public FUN_ov132_02144780
+.public _ZN9CUtilGame14getBallZoneIdxEv
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN14CScreenManager20isPlayPauseMenuSceneE9SceneType
 .public FUN_ov1_020db2d8
@@ -159,7 +159,7 @@
 .public _ZN8Graphics17LoadBGPaletteMainEv
 .public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
-.public FUN_ov126_02138d98
+.public _ZN9CUtilGame22collectTeamRosterUnitsEiPtiii
 .public _ZN4Unit9isOnFieldEv
 .public _Z13LoadPlayPic2dPKcP9SFileData
 .public _Z17LoadPlayTeamPic2dPKcP9SFileData

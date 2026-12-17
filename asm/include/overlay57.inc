@@ -189,7 +189,7 @@
 .public FUN_0204fca0
 .public _ZN4Unit12setUniformNoEhi
 .public _ZN4Unit12getUniformNoEi
-.public FUN_0204c86c
+.public _ZN11CLogicThink19findUnusedUniformNoEii
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _Znwm
 .public FUN_ov16_02110558

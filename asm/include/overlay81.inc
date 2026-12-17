@@ -133,7 +133,7 @@
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN14CScreenManager20isPlayPauseMenuSceneE9SceneType
-.public FUN_ov126_0213921c
+.public _ZN9CUtilGame21rebuildThinkUnitTableEv
 .public FUN_ov1_020dc268
 .public FUN_ov1_020dc3e8
 .public FUN_ov1_020dc3f0

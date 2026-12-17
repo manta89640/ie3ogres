@@ -823,7 +823,7 @@ _0211A9A4:
 	bl FUN_ov80_0211a7c4
 	str r0, [r4, #0x68]
 	ldr r0, _0211ADDC ; =gLogicThink
-	bl FUN_02073184
+	bl _ZN11CLogicThink18getMatchRuleConfigEv
 	cmp r0, #0
 	ldrneb r0, [r0, #0x1c]
 	mov r11, #0
@@ -1732,12 +1732,12 @@ _0211B6A4:
 	ldr r6, _0211B774 ; 0x02099EF0
 	mov r1, r4
 	ldr r0, [r6]
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _0211B704
 	ldr r0, [r6]
 	mov r1, r8
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _0211B704
 	ldr r7, _0211B770 ; =gAudioPlayer
@@ -6643,12 +6643,12 @@ _0211FB58:
 	ldr r7, _0211FC30 ; 0x02099EF0
 	mov r1, r4
 	ldr r0, [r7]
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _0211FBB8
 	ldr r0, [r7]
 	mov r1, r5
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _0211FBB8
 	ldr r8, _0211FC2C ; =gAudioPlayer
@@ -7962,7 +7962,7 @@ _02120E18:
 	bl FUN_ov80_02120d6c
 	str r0, [r10, #0x54]
 	ldr r0, _021213D4 ; =gLogicThink
-	bl FUN_02073184
+	bl _ZN11CLogicThink18getMatchRuleConfigEv
 	cmp r0, #0
 	ldrneb r0, [r0, #0x1c]
 	mov r8, #0

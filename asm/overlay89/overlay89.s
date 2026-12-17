@@ -363,7 +363,7 @@ _0211A330:
 	add r2, r2, r9
 	strh r0, [r2, #0x46]
 	mov r0, r11
-	bl FUN_0204b754
+	bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 	ldr r1, [r10, #0x2c]
 	add r1, r1, r9
 	strh r0, [r1, #0x48]

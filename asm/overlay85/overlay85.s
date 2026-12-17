@@ -3030,12 +3030,12 @@ _0211C9AC:
 	ldr r5, _0211CAA0 ; 0x02099EF0
 	mov r1, r7
 	ldr r0, [r5]
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _0211CA08
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_ov132_02145190
+	bl _ZN9CUtilGame17isTeamFeverActiveEi
 	cmp r0, #0
 	bne _0211CA08
 	ldr r5, _0211CAA4 ; =gAudioPlayer
