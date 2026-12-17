@@ -79,6 +79,21 @@ public:
     BOOL event_default(SScriptEvent *event, s32 *result);
     BOOL event_1xxx_2xxx(SScriptEvent *event, s32 *result);
 
+    BOOL scriptGetTacticsUserSide(SScriptEvent *event, s32 *result);
+    BOOL scriptIsDefenseTactics(SScriptEvent *event, s32 *result);
+    BOOL scriptStartTacticsEvent(SScriptEvent *event, s32 *result);
+    BOOL scriptEndTacticsEvent(SScriptEvent *event, s32 *result);
+    BOOL scriptWaitMatchDialog(SScriptEvent *event, s32 *result);
+    BOOL scriptSetEventCameraFlag(SScriptEvent *event, s32 *result);
+    BOOL scriptIsEncountBothSpecial(SScriptEvent *event, s32 *result);
+    BOOL scriptGetBallTeamShootFlag(SScriptEvent *event, s32 *result);
+    BOOL scriptGetKeeperShootFlag(SScriptEvent *event, s32 *result);
+    BOOL scriptIsPrevShootResult5(SScriptEvent *event, s32 *result);
+    BOOL scriptGetAntiShootOutcome(SScriptEvent *event, s32 *result);
+    BOOL scriptSetTeamTacticsState(SScriptEvent *event, s32 *result);
+    BOOL scriptSetDirectionFlag(SScriptEvent *event, s32 *result);
+    BOOL scriptSetEventUiFlag(SScriptEvent *event, s32 *result);
+
     CSceneDirection *direction;
     CSceneScriptManager *manager;
     CSceneScriptFileContext *fileContext;

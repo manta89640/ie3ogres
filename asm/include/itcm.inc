@@ -144,7 +144,7 @@
 .public FUN_0204c5d0
 .public FUN_02073dec
 .public _ZN6Random5RandAEm
-.public FUN_ov132_02147df8
+.public _ZN9CUtilGame18setTacticsUiHiddenEi
 .public FUN_ov132_021491b0
 .public gConfig
 .public ov132_02160304

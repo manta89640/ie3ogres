@@ -11231,7 +11231,7 @@ _02039BF8:
 	cmp r0, #0
 	beq _02039C38
 	ldr r0, [r4]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	cmp r0, #0
 	beq _02039C38
 	ldrb r0, [r0, #4]
@@ -13313,10 +13313,10 @@ FUN_0203ba04: ; 0x0203BA04
 	bl MI_CpuFill8
 	ldr r0, _0203BBE4 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	cmp r0, #0
 	beq _0203BA44
-	bl FUN_ov132_0215a3ec
+	bl _ZN13STacticsState10getTeamIdxEv
 	mov r8, r0
 _0203BA44:
 	add r0, r10, #0xd6
@@ -14563,8 +14563,8 @@ FUN_0203cb5c: ; 0x0203CB5C
 	bx lr
 	arm_func_end FUN_0203cb5c
 
-	arm_func_start FUN_0203cb74
-FUN_0203cb74: ; 0x0203CB74
+	arm_func_start _ZN15CSceneDirection17setMatchSceneFlagEi
+_ZN15CSceneDirection17setMatchSceneFlagEi: ; 0x0203CB74
 	add r0, r0, #0x1000
 	cmp r1, #0
 	ldrb r1, [r0, #0x3c0]
@@ -14572,7 +14572,7 @@ FUN_0203cb74: ; 0x0203CB74
 	andeq r1, r1, #0xef
 	strb r1, [r0, #0x3c0]
 	bx lr
-	arm_func_end FUN_0203cb74
+	arm_func_end _ZN15CSceneDirection17setMatchSceneFlagEi
 
 	arm_func_start FUN_0203cb90
 FUN_0203cb90: ; 0x0203CB90
@@ -15783,8 +15783,8 @@ _0203DBEC:
 _0203DBFC: .word gUtilGame
 	arm_func_end FUN_0203db34
 
-	arm_func_start FUN_0203dc00
-FUN_0203dc00: ; 0x0203DC00
+	arm_func_start _ZN15CSceneDirection16startMatchDialogEv
+_ZN15CSceneDirection16startMatchDialogEv: ; 0x0203DC00
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	ldr r1, _0203DDC0 ; =0x020A0640
@@ -15911,10 +15911,10 @@ _0203DDC4: .word gUtilGame
 _0203DDC8: .word unk_0209A200
 _0203DDCC: .word g3DPlaneCtrl
 _0203DDD0: .word unk_0208FF04
-	arm_func_end FUN_0203dc00
+	arm_func_end _ZN15CSceneDirection16startMatchDialogEv
 
-	arm_func_start FUN_0203ddd4
-FUN_0203ddd4: ; 0x0203DDD4
+	arm_func_start _ZN15CSceneDirection16closeMatchDialogEv
+_ZN15CSceneDirection16closeMatchDialogEv: ; 0x0203DDD4
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x1000
@@ -15944,17 +15944,17 @@ FUN_0203ddd4: ; 0x0203DDD4
 	bl MI_CpuFill8
 	ldmfd sp!, {r3, r4, r5, pc}
 _0203DE44: .word g3DPlaneCtrl
-	arm_func_end FUN_0203ddd4
+	arm_func_end _ZN15CSceneDirection16closeMatchDialogEv
 
-	arm_func_start FUN_0203de48
-FUN_0203de48: ; 0x0203DE48
+	arm_func_start _ZN15CSceneDirection17isMatchDialogDoneEv
+_ZN15CSceneDirection17isMatchDialogDoneEv: ; 0x0203DE48
 	add r0, r0, #0x1000
 	ldr r0, [r0, #0x3d0]
 	cmp r0, #0xa
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	arm_func_end FUN_0203de48
+	arm_func_end _ZN15CSceneDirection17isMatchDialogDoneEv
 
 	arm_func_start FUN_0203de60
 FUN_0203de60: ; 0x0203DE60

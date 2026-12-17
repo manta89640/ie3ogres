@@ -293,7 +293,7 @@
 .public FUN_ov126_02132730
 .public _ZN6Random5RandBEm
 .public FUN_ov126_021327b8
-.public FUN_ov132_02159df0
+.public _ZN9CUtilGame21getActiveTacticsStateEv
 .public FUN_020724e8
 .public _Z18GetOpponentTeamIdxv
 .public _ZN4Unit12getCurrentTpEv
@@ -345,7 +345,7 @@
 .public FX_SinCosTable_
 .public FUN_0204fb20
 .public _ZN4Unit13addFieldFlagsEt
-.public FUN_ov132_0215a3ec
+.public _ZN13STacticsState10getTeamIdxEv
 .public _ZN4Unit16removeFieldFlagsEt
 .public FUN_ov132_02149b0c
 .public FUN_ov1_020e3b14

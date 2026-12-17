@@ -1683,15 +1683,15 @@ _0204B09C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_0204afd0
 
-	arm_func_start _ZN11CLogicThink17getTacticsCmdInfoEt
-_ZN11CLogicThink17getTacticsCmdInfoEt: ; 0x0204B0AC
+	arm_func_start _ZN11CLogicThink17getTacticsCmdInfoEm
+_ZN11CLogicThink17getTacticsCmdInfoEm: ; 0x0204B0AC
 	cmp r1, #0x40
 	movhs r0, #0
 	ldrlo r2, [r0, #0x80c]
 	movlo r0, #0x14
 	mlalo r0, r1, r0, r2
 	bx lr
-	arm_func_end _ZN11CLogicThink17getTacticsCmdInfoEt
+	arm_func_end _ZN11CLogicThink17getTacticsCmdInfoEm
 
 	arm_func_start FUN_0204b0c4
 FUN_0204b0c4: ; 0x0204B0C4

@@ -45,9 +45,11 @@ struct STeamData {
 };
 
 struct STacticsCmdInfo {
-    u8 data[0x0E];
+    u8 header[2];
+    u8 tacticsType;
+    u8 body[0x0B];
     u16 descStrIdx;
-    u8 tail[0x04];
+    u32 tacticsFlags;
 };
 
 struct SItemData {
@@ -124,7 +126,7 @@ public:
     int getMatchType(void);
     u16 getMatchFieldId(void);
     SCommandInfo *getCommandInfo(int cmdId);
-    STacticsCmdInfo *getTacticsCmdInfo(u16 tacticsId);
+    STacticsCmdInfo *getTacticsCmdInfo(u32 tacticsId);
     SItemData *getItemData(u16 itemId);
     int selectKeeperBaseCmd(Unit *unit, int randBit, int reserved);
     int selectBestUnitCmd(Unit *unit, int category, int arg3, int maxRange, int arg5);

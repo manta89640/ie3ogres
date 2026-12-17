@@ -2718,7 +2718,7 @@ _01FFABE4:
 	strb r7, [r4, #0x3b4]
 	strb r7, [r4, #0x3b5]
 	strb r7, [r4, #0x3b6]
-	bl FUN_ov132_02147df8
+	bl _ZN9CUtilGame18setTacticsUiHiddenEi
 	mov r0, r4
 	bl FUN_ov132_021491b0
 	strb r7, [r4, #0x5b1]

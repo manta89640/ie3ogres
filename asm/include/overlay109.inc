@@ -21,7 +21,7 @@
 .public sprintf
 .public _ZN11CLogicThink11getItemDataEt
 .public _ZN11CLogicThink14getCommandInfoEi
-.public _ZN11CLogicThink17getTacticsCmdInfoEt
+.public _ZN11CLogicThink17getTacticsCmdInfoEm
 .public MIi_CpuClearFast
 .public DC_FlushRange
 .public gSubScreen1

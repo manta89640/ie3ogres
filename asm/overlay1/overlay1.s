@@ -2053,9 +2053,9 @@ FUN_ov1_020be758: ; 0x020BE758
 	stmfd sp!, {r4, lr}
 	ldr r0, _020BE7E4 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	mov r4, r0
-	bl FUN_ov132_0215a3ec
+	bl _ZN13STacticsState10getTeamIdxEv
 	ldr r0, _020BE7E8 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -2419,7 +2419,7 @@ _020BEC3C:
 	bne _020BEC94
 	ldr r5, _020BED24 ; 0x02099EF0
 	ldr r0, [r5]
-	bl FUN_ov132_02159840
+	bl _ZN9CUtilGame19finishActiveTacticsEv
 	str r6, [sp]
 	ldr r0, [r5]
 	mov r1, r6
@@ -2430,7 +2430,7 @@ _020BEC3C:
 	bl FUN_ov1_020be758
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_ov132_021447f4
+	bl _ZN9CUtilGame17setMatchEventModeEi
 	mov r0, r4
 	mov r1, #0x38
 	bl FUN_ov1_020bea78
@@ -3154,7 +3154,7 @@ FUN_ov1_020bf690: ; 0x020BF690
 	mov r4, r1
 	mov r8, #1
 	mov r11, #0
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	ldr r6, _020BF8B4 ; =0x020A0640
 	mov r10, r0
 	ldrb r0, [r6, #0x1a]
@@ -4021,7 +4021,7 @@ _020C02B0:
 	b _020C02D8
 _020C02B4:
 	ldr r0, [r5]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	ldrsb r2, [r0, #2]
 	ldr r1, _020C0588 ; =0x020EAAD0
 	mov r0, r8
@@ -4511,7 +4511,7 @@ _020C0958:
 	bne _020C09B0
 	ldr r0, [r7]
 	mov r1, #0
-	bl FUN_ov132_02147df8
+	bl _ZN9CUtilGame18setTacticsUiHiddenEi
 	ldr r0, [r7]
 	bl FUN_ov132_02159960
 	ldr r0, [r7]
@@ -4522,10 +4522,10 @@ _020C0958:
 	bl FUN_ov1_020cebf4
 _020C0994:
 	ldr r0, [r7]
-	bl FUN_ov132_02159840
+	bl _ZN9CUtilGame19finishActiveTacticsEv
 	ldr r0, [r7]
 	mov r1, #0
-	bl FUN_ov132_021447f4
+	bl _ZN9CUtilGame17setMatchEventModeEi
 	mov r0, r6
 	bl FUN_ov1_020be758
 _020C09B0:
@@ -6534,7 +6534,7 @@ _020C24FC:
 	bne _020C253C
 _020C2514:
 	ldr r0, [r5]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	mov r5, r0
 	bl _Z14GetUserTeamIdxv
 	ldrb r2, [r5, #4]
@@ -9895,7 +9895,7 @@ _020C53DC:
 	bl FUN_ov1_020cb4a0
 	ldr r6, _020C54F0 ; 0x02099EF0
 	ldr r0, [r6]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	add r1, r4, #0x24
 	mov r2, #8
 	bl MI_CpuCopy8
@@ -10224,7 +10224,7 @@ _020C58BC:
 	cmp r0, #0x14
 	bne _020C58D8
 	ldr r0, [r6]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	add r1, r4, #0x40
 	mov r2, #8
 	bl MI_CpuCopy8
@@ -12320,7 +12320,7 @@ _020C761C:
 _020C767C:
 	ldr r4, _020C7770 ; 0x02099EF0
 	ldr r0, [r4]
-	bl FUN_ov132_02159d70
+	bl _ZN9CUtilGame17allocTacticsStateEv
 	mov r1, r0
 	add r0, r6, #0x24
 	mov r2, #8
@@ -12351,7 +12351,7 @@ _020C76C4:
 	ldr r4, _020C7770 ; 0x02099EF0
 	str r1, [r7, #0x338]
 	ldr r0, [r4]
-	bl FUN_ov132_021447f4
+	bl _ZN9CUtilGame17setMatchEventModeEi
 	ldr r0, [r4]
 	mov r1, #6
 	bl _ZN9CUtilGame17setMatchPlayStateEh
@@ -12794,7 +12794,7 @@ _020C7D54:
 	cmp r0, #0x14
 	bne _020C7D74
 	ldr r0, [r4]
-	bl FUN_ov132_02159d70
+	bl _ZN9CUtilGame17allocTacticsStateEv
 	mov r1, r0
 	add r0, r7, #0x40
 	mov r2, #8
@@ -12828,7 +12828,7 @@ _020C7DB8:
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, [r4]
 	ldr r1, [r8, #0x338]
-	bl FUN_ov132_021447f4
+	bl _ZN9CUtilGame17setMatchEventModeEi
 	ldr r0, [r4]
 	mov r1, #6
 	bl _ZN9CUtilGame17setMatchPlayStateEh
@@ -12902,7 +12902,7 @@ _020C7EEC:
 	cmp r0, #0x14
 	bne _020C7F14
 	ldr r0, [r4]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	mov r0, r8
 	bl FUN_ov1_020d7930
 	mov r0, r8
@@ -13138,7 +13138,7 @@ _020C8208:
 _020C8228:
 	ldr r0, _020C8320 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	mov r3, #0
 _020C8238:
 	mov r2, r3, lsl #1
@@ -14285,7 +14285,7 @@ _020C920C:
 	bl FUN_ov1_020cbda0
 	mov r10, r0
 	ldr r0, [r7]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	cmp r10, #0x6e
 	mov r1, r4, lsl #1
 	beq _020C9268
@@ -14459,7 +14459,7 @@ _020C9480:
 	mov r4, r0
 _020C94AC:
 	ldr r0, [r7]
-	bl FUN_ov132_02159d70
+	bl _ZN9CUtilGame17allocTacticsStateEv
 	strb r4, [r0, #2]
 	cmp r10, #0
 	moveq r0, r5, lsl #0x10
@@ -14490,7 +14490,7 @@ _020C9518:
 	mov r1, #0x14
 	str r1, [r6, #0x338]
 	ldr r0, [r7]
-	bl FUN_ov132_021447f4
+	bl _ZN9CUtilGame17setMatchEventModeEi
 	ldr r0, [r7]
 	mov r1, #6
 	bl _ZN9CUtilGame17setMatchPlayStateEh
@@ -15912,7 +15912,7 @@ _020CA908:
 _020CA914:
 	ldr r0, _020CAA68 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	mov r1, #1
 	mov r2, #0
 	mov r8, r1
@@ -27068,7 +27068,7 @@ _020D3F48:
 	mov r0, r6, lsl #1
 	ldrh r1, [r8, r0]
 	ldr r0, _020D4250 ; =gLogicThink
-	bl _ZN11CLogicThink17getTacticsCmdInfoEt
+	bl _ZN11CLogicThink17getTacticsCmdInfoEm
 	movs r7, r0
 	addeq sp, sp, #0xc0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -27422,7 +27422,7 @@ FUN_ov1_020d4498: ; 0x020D4498
 	ldr r7, _020D46F4 ; 0x02099EF0
 	mov r5, r0
 	ldr r0, [r7]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	mov r4, r0
 	ldr r0, [r7]
 	mov r1, r5
@@ -31184,7 +31184,7 @@ FUN_ov1_020d7930: ; 0x020D7930
 	ldr r6, _020D7B00 ; 0x02099EF0
 	mov r5, r0
 	ldr r0, [r6]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	mov r4, r0
 	ldr r0, [r6]
 	bl _ZN9CUtilGame14isEventPlayingEv
@@ -31318,11 +31318,11 @@ FUN_ov1_020d7b14: ; 0x020D7B14
 	ldr r5, _020D7C1C ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r5]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	bl FUN_ov132_0215a440
 	mov r1, r0
 	ldr r0, _020D7C20 ; =gLogicThink
-	bl _ZN11CLogicThink17getTacticsCmdInfoEt
+	bl _ZN11CLogicThink17getTacticsCmdInfoEm
 	mov r6, r0
 	ldr r0, [r5]
 	bl _ZN9CUtilGame14isEventPlayingEv
@@ -31366,7 +31366,7 @@ _020D7B94:
 	mov r6, #1
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_ov132_02147df8
+	bl _ZN9CUtilGame18setTacticsUiHiddenEi
 	ldr r0, [r5]
 	mov r1, r6
 	bl _ZN9CUtilGame14setMatchActiveEi
@@ -31432,11 +31432,11 @@ FUN_ov1_020d7c70: ; 0x020D7C70
 _020D7CB0:
 	ldr r4, _020D7CE0 ; 0x02099EF0
 	ldr r0, [r4]
-	bl FUN_ov132_02159d70
+	bl _ZN9CUtilGame17allocTacticsStateEv
 	strb r5, [r0, #2]
 	ldr r0, [r4]
 	mov r1, #0x14
-	bl FUN_ov132_021447f4
+	bl _ZN9CUtilGame17setMatchEventModeEi
 	ldr r0, [r4]
 	mov r1, #6
 	bl _ZN9CUtilGame17setMatchPlayStateEh

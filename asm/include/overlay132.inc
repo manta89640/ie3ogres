@@ -183,7 +183,7 @@
 .public FUN_ov126_02131a14
 .public _ZN4Unit15isFieldFlag4000Ev
 .public FUN_0204b114
-.public _ZN11CLogicThink17getTacticsCmdInfoEt
+.public _ZN11CLogicThink17getTacticsCmdInfoEm
 .public gUtilGame
 .public _ZN9CUtilGame17getCurrentPkStateEP8SPkState
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
@@ -408,9 +408,9 @@
 .public _ZN14C3DFieldSprite15setDisplayFlagsEi
 .public gRpgWorld
 .public FUN_020726c8
-.public FUN_0203cb74
-.public FUN_0203dc00
-.public FUN_0203de48
-.public FUN_0203ddd4
+.public _ZN15CSceneDirection17setMatchSceneFlagEi
+.public _ZN15CSceneDirection16startMatchDialogEv
+.public _ZN15CSceneDirection17isMatchDialogDoneEv
+.public _ZN15CSceneDirection16closeMatchDialogEv
 .public _ZN9CUtilGame16getShootTeamFlagEi
 .public _ZN9CUtilGame14getShootResultEv

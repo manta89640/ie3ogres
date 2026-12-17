@@ -52,3 +52,4 @@
 | 2026-12-17 | overlay126/overlay126.s (TU 6: Penalty Kick engine) | match: 12/12 PK engine functions matched 100% in pure C++ (0 NONMATCHING, 0 asm) | decompile CUtilGamePk.cpp |
 | 2026-12-17 | overlay126/overlay126.s (TU 5: Substitution Queue) | match: 9/9 substitution queue functions matched 100% in pure C++ (0 NONMATCHING, 0 asm) | decompile CUtilGameSub.cpp |
 | 2026-12-17 | overlay126/overlay126.s (TU 1: CLogicThink Roster) | match: 12/12 CLogicThink match roster/formation functions matched 100% in pure C++ (0 NONMATCHING, 0 asm) | decompile CLogicThinkRoster.cpp |
+| 2026-12-17 | overlay132/overlay132.s (Match Script Events tail) | match: 14/14 match tactics/shoot/encount script handlers matched 100% in pure C++ (0 NONMATCHING, 0 asm) | decompile MatchScriptEvents.cpp |

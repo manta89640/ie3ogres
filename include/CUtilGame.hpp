@@ -20,6 +20,16 @@ struct SThinkActionData;
 struct SCommandInfo;
 struct STeamRoster;
 
+struct STacticsState {
+    u8 tacticsId;
+    u8 stateReserved;
+    u8 teamIdx;
+    u8 activeFlag;
+    u8 stateFlags;
+
+    int getTeamIdx(void);
+};
+
 struct SFormationSlot {
     u8 isActive;
     u8 slotHeader[7];
@@ -73,6 +83,8 @@ struct EncountRecord {
 
     int getAttackerIdx(void);
     int getDefenderIdx(void);
+    BOOL isAttackerSpecial(void) const { return (encountFlags & 1) != 0; }
+    BOOL isDefenderSpecial(void) const { return (encountFlags & 2) != 0; }
 };
 
 struct ShootRecord {
@@ -295,6 +307,16 @@ public:
     fx32 calcFieldDistance(void *posA, void *posB);
     BOOL isUnitInSkillZone(Unit *unit);
     BOOL calcFormationZonePos(int zoneIdx, int sideIdx, SFormationSlot *slot, int teamIdx, BOOL isGk, FieldPos *outPos);
+    STacticsState *getActiveTacticsState(void);
+    STacticsState *allocTacticsState(void);
+    void setMatchEventMode(int mode);
+    void setTacticsUiHidden(BOOL hidden);
+    void finishActiveTactics(void);
+    void clearTeamTactics(int teamIdx, BOOL immediate);
+    void startTeamTactics(int teamIdx, int tacticsId, BOOL immediate);
+    void setEventReplayFlag(BOOL enabled);
+    void setEventCameraFlag(u8 flag) { this->eventCameraFlag = flag; }
+
     void refreshTeamFormationSlots(int teamIdx);
     void updateFormationPositions(void);
     int getFormationSlotIdx(int teamIdx, int posIdx);
@@ -386,7 +408,9 @@ private:
     u8 matchRecordsDisabled;
     u8 midDataC[0x06];
     u8 ballControlFlag;
-    u8 tailDataA[0x36];
+    u8 tailDataA1[0x08];
+    u8 eventCameraFlag;
+    u8 tailDataA2[0x2D];
     u8 shootTeamFlag[2];
     u8 shootTeamFlagPad[2];
     int shootSelectedCmd[2];
@@ -402,6 +426,9 @@ private:
     u8 tailDataB2[0x2C];
 };
 
+BOOL IsUserTeam(int teamIdx);
+int GetUserTeamIdx(void);
+int GetOpponentTeamIdx(void);
 Unit *FindUnitByTeamAndPos(int teamIdx, int posIdx, int mode);
 BOOL IsPosInFieldBounds(fx32 x, fx32 y);
 extern SFormationSlot gFormationSlots[22];

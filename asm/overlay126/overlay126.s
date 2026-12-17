@@ -3435,7 +3435,7 @@ _0212E038:
 	bl _ZN9CUtilGame17setMatchPlayStateEh
 	mov r0, r4
 	mov r1, #0x12
-	bl FUN_ov132_021447f4
+	bl _ZN9CUtilGame17setMatchEventModeEi
 	mov r0, r4
 	mov r1, #0
 	bl _ZN9CUtilGame23finalizeAntiShootRecordEi
@@ -3665,7 +3665,7 @@ _0212E2B0:
 	bl _ZN9CUtilGame17setMatchPlayStateEh
 	mov r0, r4
 	mov r1, #0x13
-	bl FUN_ov132_021447f4
+	bl _ZN9CUtilGame17setMatchEventModeEi
 	add sp, sp, #0x38
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0212E3D8:
@@ -3676,7 +3676,7 @@ _0212E3D8:
 	bl _ZN9CUtilGame17setMatchPlayStateEh
 	mov r0, r4
 	mov r1, #0x13
-	bl FUN_ov132_021447f4
+	bl _ZN9CUtilGame17setMatchEventModeEi
 	add sp, sp, #0x38
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0212E400:

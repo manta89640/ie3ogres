@@ -81,6 +81,7 @@ ie3ogre_cpp += files(
     'match/CUtilGamePk.cpp',
     'match/CUtilGameShoot.cpp',
     'match/CUtilGameMatchUtil.cpp',
+    'match/MatchScriptEvents.cpp',
     'titlescreen/CSubTitleScreenProfileEdit.cpp',
     'ov130.cpp',
 )

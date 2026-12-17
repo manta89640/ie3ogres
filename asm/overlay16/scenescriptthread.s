@@ -145,11 +145,11 @@
 .public FUN_02036bd0
 .public FUN_02036b8c
 .public FUN_ov132_02148398
-.public FUN_ov132_02159df0
-.public FUN_ov132_0215a3ec
+.public _ZN9CUtilGame21getActiveTacticsStateEv
+.public _ZN13STacticsState10getTeamIdxEv
 .public _Z10IsUserTeami
 .public FUN_ov132_0215a440
-.public _ZN11CLogicThink17getTacticsCmdInfoEt
+.public _ZN11CLogicThink17getTacticsCmdInfoEm
 .public FUN_02036c14
 .public FUN_02036d18
 .public FUN_02036f50
@@ -451,9 +451,9 @@
 .public FUN_ov131_02143fb8
 .public FUN_ov131_02145554
 .public FUN_ov132_0215eab8
-.public FUN_ov132_0215f960
-.public FUN_ov132_0215fa90
-.public FUN_ov132_0215fb30
+.public _ZN18CSceneScriptThread23scriptStartTacticsEventEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptEndTacticsEventEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptWaitMatchDialogEP12SScriptEventPl
 .public FUN_ov131_02147c7c
 .public FUN_ov131_02147cd8
 .public FUN_ov131_02147494
@@ -532,7 +532,7 @@
 .public FUN_ov131_021457cc
 .public FUN_ov131_02145994
 .public FUN_ov131_02146f10
-.public FUN_ov132_0215fc28
+.public _ZN18CSceneScriptThread26scriptIsEncountBothSpecialEP12SScriptEventPl
 .public FUN_ov131_0214622c
 .public FUN_ov131_02145648
 .public FUN_ov132_0215c9a4
@@ -563,7 +563,7 @@
 .public FUN_ov131_021456bc
 .public FUN_ov131_02146060
 .public FUN_ov132_0215b298
-.public FUN_ov132_0215ff74
+.public _ZN18CSceneScriptThread25scriptSetTeamTacticsStateEP12SScriptEventPl
 .public FUN_ov131_021472a0
 .public FUN_ov132_0215c3c4
 .public FUN_ov131_021471a0
@@ -613,9 +613,9 @@
 .public FUN_ov131_02147528
 .public FUN_ov132_0215f740
 .public FUN_ov132_0215f7b8
-.public FUN_ov132_0215f83c
-.public FUN_ov132_0215fcc8
-.public FUN_ov132_0215fd4c
+.public _ZN18CSceneScriptThread24scriptGetTacticsUserSideEP12SScriptEventPl
+.public _ZN18CSceneScriptThread26scriptGetBallTeamShootFlagEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptGetKeeperShootFlagEP12SScriptEventPl
 .public FUN_ov131_02147630
 .public FUN_ov132_0215cf08
 .public FUN_ov132_0215d734
@@ -637,19 +637,19 @@
 .public FUN_ov132_0215e468
 .public FUN_ov131_021478c8
 .public FUN_ov132_0215ad60
-.public FUN_ov132_0215f8c8
+.public _ZN18CSceneScriptThread22scriptIsDefenseTacticsEP12SScriptEventPl
 .public FUN_ov132_0215ade0
 .public FUN_ov131_02148f74
 .public FUN_ov131_0214826c
 .public FUN_ov131_021482dc
 .public FUN_ov131_02147b58
-.public FUN_ov132_0215fbc0
+.public _ZN18CSceneScriptThread24scriptSetEventCameraFlagEP12SScriptEventPl
 .public FUN_ov132_0215d7c0
 .public FUN_ov132_0215d8bc
 .public FUN_ov132_0215d844
 .public FUN_ov131_02147bf4
-.public FUN_ov132_0215fde4
-.public FUN_ov132_0215fed0
+.public _ZN18CSceneScriptThread24scriptIsPrevShootResult5EP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptGetAntiShootOutcomeEP12SScriptEventPl
 .public FUN_ov131_02146bc4
 .public FUN_ov131_02146c40
 .public FUN_ov132_0215ebe8
@@ -659,13 +659,13 @@
 .public FUN_ov132_0215b964
 .public FUN_ov131_021481fc
 .public AntiPiracyCheck
-.public FUN_ov132_02160020
+.public _ZN18CSceneScriptThread22scriptSetDirectionFlagEP12SScriptEventPl
 .public FUN_ov131_02147d34
 .public FUN_ov131_02147db8
 .public FUN_ov131_02147e40
 .public FUN_ov131_02147eb4
 .public FUN_ov131_02147fb4
-.public FUN_ov132_02160080
+.public _ZN18CSceneScriptThread20scriptSetEventUiFlagEP12SScriptEventPl
 
 	.include "/macros/function.inc"
 
@@ -8942,10 +8942,10 @@ _021055FC:
 	cmp r0, #0
 	beq _02105690
 	ldr r0, [r7]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	movs r7, r0
 	beq _02105690
-	bl FUN_ov132_0215a3ec
+	bl _ZN13STacticsState10getTeamIdxEv
 	bl _Z10IsUserTeami
 	cmp r0, #0
 	bne _02105690
@@ -8953,7 +8953,7 @@ _021055FC:
 	bl FUN_ov132_0215a440
 	mov r1, r0
 	ldr r0, _0210570C ; =gLogicThink
-	bl _ZN11CLogicThink17getTacticsCmdInfoEt
+	bl _ZN11CLogicThink17getTacticsCmdInfoEm
 	cmp r0, #0
 	ldrneb r0, [r0, #2]
 	cmpne r0, #2
@@ -9297,10 +9297,10 @@ _02105AD4:
 	cmp r0, #0
 	beq _02105B58
 	ldr r0, [r10]
-	bl FUN_ov132_02159df0
+	bl _ZN9CUtilGame21getActiveTacticsStateEv
 	cmp r0, #0
 	beq _02105B58
-	bl FUN_ov132_0215a3ec
+	bl _ZN13STacticsState10getTeamIdxEv
 	bl _Z10IsUserTeami
 	cmp r0, #0
 	bne _02105B58
@@ -18751,11 +18751,11 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov132_0215eab8
 	.word 0
-	.word FUN_ov132_0215f960
+	.word _ZN18CSceneScriptThread23scriptStartTacticsEventEP12SScriptEventPl
 	.word 0
-	.word FUN_ov132_0215fa90
+	.word _ZN18CSceneScriptThread21scriptEndTacticsEventEP12SScriptEventPl
 	.word 0
-	.word FUN_ov132_0215fb30
+	.word _ZN18CSceneScriptThread21scriptWaitMatchDialogEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02147c7c
 	.word 0
@@ -19026,7 +19026,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_02146f10
 	.word 0
-	.word FUN_ov132_0215fc28
+	.word _ZN18CSceneScriptThread26scriptIsEncountBothSpecialEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_0214622c
 	.word 0
@@ -19120,7 +19120,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov132_0215b298
 	.word 0
-	.word FUN_ov132_0215ff74
+	.word _ZN18CSceneScriptThread25scriptSetTeamTacticsStateEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_021472a0
 	.word 0
@@ -19332,11 +19332,11 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov132_0215f7b8
 	.word 0
-	.word FUN_ov132_0215f83c
+	.word _ZN18CSceneScriptThread24scriptGetTacticsUserSideEP12SScriptEventPl
 	.word 0
-	.word FUN_ov132_0215fcc8
+	.word _ZN18CSceneScriptThread26scriptGetBallTeamShootFlagEP12SScriptEventPl
 	.word 0
-	.word FUN_ov132_0215fd4c
+	.word _ZN18CSceneScriptThread24scriptGetKeeperShootFlagEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02147630
 	.word 0
@@ -19390,7 +19390,7 @@ ov16_021192C4:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov132_0215f8c8
+	.word _ZN18CSceneScriptThread22scriptIsDefenseTacticsEP12SScriptEventPl
 	.word 0
 	.word FUN_ov132_0215ade0
 	.word 0
@@ -19402,7 +19402,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_02147b58
 	.word 0
-	.word FUN_ov132_0215fbc0
+	.word _ZN18CSceneScriptThread24scriptSetEventCameraFlagEP12SScriptEventPl
 	.word 0
 	.word FUN_ov132_0215d7c0
 	.word 0
@@ -19412,9 +19412,9 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_02147bf4
 	.word 0
-	.word FUN_ov132_0215fde4
+	.word _ZN18CSceneScriptThread24scriptIsPrevShootResult5EP12SScriptEventPl
 	.word 0
-	.word FUN_ov132_0215fed0
+	.word _ZN18CSceneScriptThread25scriptGetAntiShootOutcomeEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02146bc4
 	.word 0
@@ -19438,7 +19438,7 @@ ov16_021192C4:
 	.word 0
 	.word AntiPiracyCheck
 	.word 0
-	.word FUN_ov132_02160020
+	.word _ZN18CSceneScriptThread22scriptSetDirectionFlagEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02147d34
 	.word 0
@@ -19452,7 +19452,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov16_0210b374
 	.word 0
-	.word FUN_ov132_02160080
+	.word _ZN18CSceneScriptThread20scriptSetEventUiFlagEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_0210b514
 	.word 0

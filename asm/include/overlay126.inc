@@ -114,7 +114,7 @@
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public _ZN9CUtilGame17setMatchPlayStateEh
-.public FUN_ov132_021447f4
+.public _ZN9CUtilGame17setMatchEventModeEi
 .public _ZN9CUtilGame23finalizeAntiShootRecordEi
 .public MI_CpuCopy8
 .public _ZN11CLogicThink14getCommandInfoEi
