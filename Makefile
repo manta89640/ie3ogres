@@ -8,6 +8,7 @@
 	debug         \
 	format        \
 	meson         \
+	mod           \
 	purge         \
 	release       \
 	rom           \
@@ -98,6 +99,11 @@ debug: setup_debug rom
 
 check: rom
 	$(MESON) test -C $(BUILD)
+
+# Modded data: build the ROM and only check that the code (SBIN) still matches.
+mod: release
+	$(MESON) test -C $(BUILD) "SBIN Checksum"
+	@echo "Modded ROM: $(BUILD)/ie3ogre.jp.nds (ROM and filesystem checksums are expected to differ)"
 
 rom: $(BUILD)/build.ninja
 	$(NINJA) -C $(BUILD) ie3ogre.jp.nds

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IE3 data editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>IE3 editor</h1>
+  <nav id="tabs">
+    <button data-tab="players" class="active">Players</button>
+    <button data-tab="commands">Hissatsu</button>
+    <button data-tab="teams">Teams</button>
+    <button data-tab="animation">Animation</button>
+  </nav>
+  <div class="spacer"></div>
+  <span id="status"></span>
+  <button id="save" disabled>Save</button>
+  <button id="build" title="Save first, then run make mod (builds the ROM without checksum tests)">Build ROM</button>
+</header>
+<main>
+  <section id="list-pane">
+    <div class="list-tools">
+      <input id="search" type="search" placeholder="Search name, ID...">
+      <div id="filters"></div>
+      <div class="list-actions">
+        <button id="add">Add</button>
+        <button id="duplicate">Duplicate</button>
+        <button id="delete" class="danger">Delete</button>
+      </div>
+    </div>
+    <div id="count"></div>
+    <ul id="list"></ul>
+  </section>
+  <section id="detail"></section>
+</main>
+<dialog id="dialog">
+  <form method="dialog">
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-body"></div>
+    <menu>
+      <button value="cancel">Cancel</button>
+      <button id="dialog-ok" value="ok" class="danger">OK</button>
+    </menu>
+  </form>
+</dialog>
+<script src="app.js"></script>
+<script src="animation.js"></script>
+</body>
+</html>
