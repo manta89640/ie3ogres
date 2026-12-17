@@ -8,6 +8,7 @@ from .nftr import FONT_NAMES, decode_font
 
 DATA_IZ = Path(__file__).resolve().parents[3] / "files" / "data_iz"
 ASSET_ROOTS = ("pic2d", "face2d", "obj2d", "map2d")
+LOGIC_TABLES = ("status_up", "fmtsm", "wearset", "item")
 
 
 def asset_file(rel):
@@ -41,6 +42,10 @@ def handle_get(handler, path, query):
         send(handler, json.dumps(FONT_NAMES).encode("utf-8"), "application/json")
     elif path == "/api/mockup/png":
         send(handler, asset_file(query["path"]).read_bytes(), "image/png", cache=False)
+    elif path == "/api/mockup/table":
+        if query["name"] not in LOGIC_TABLES:
+            raise ValueError(f"table not served: {query['name']}")
+        send(handler, (DATA_IZ / "logic" / f"{query['name']}.json").read_bytes(), "application/json", cache=False)
     elif path == "/api/mockup/list":
         send(handler, json.dumps(asset_listing(query["dir"])).encode("utf-8"), "application/json")
     else:
