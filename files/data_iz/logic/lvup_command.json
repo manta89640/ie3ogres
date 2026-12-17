@@ -5,414 +5,784 @@
       "type": "u8"
     },
     {
-      "name": "thresholds",
-      "type": "u8[40]"
+      "name": "grades",
+      "type": "struct[20]",
+      "fields": [
+        {
+          "name": "usesNeeded",
+          "type": "u8"
+        },
+        {
+          "name": "powerBonus",
+          "type": "u8"
+        }
+      ]
     }
   ],
   "entries": [
     {
       "growthType": 1,
-      "thresholds": [
-        20,
-        3,
-        40,
-        8,
-        60,
-        12,
-        90,
-        16,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        0,
-        0
+      "grades": [
+        {
+          "usesNeeded": 20,
+          "powerBonus": 3
+        },
+        {
+          "usesNeeded": 40,
+          "powerBonus": 8
+        },
+        {
+          "usesNeeded": 60,
+          "powerBonus": 12
+        },
+        {
+          "usesNeeded": 90,
+          "powerBonus": 16
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 0,
+          "powerBonus": 0
+        }
       ]
     },
     {
       "growthType": 2,
-      "thresholds": [
-        15,
-        2,
-        35,
-        6,
-        55,
-        10,
-        80,
-        14,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        0,
-        0
+      "grades": [
+        {
+          "usesNeeded": 15,
+          "powerBonus": 2
+        },
+        {
+          "usesNeeded": 35,
+          "powerBonus": 6
+        },
+        {
+          "usesNeeded": 55,
+          "powerBonus": 10
+        },
+        {
+          "usesNeeded": 80,
+          "powerBonus": 14
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 0,
+          "powerBonus": 0
+        }
       ]
     },
     {
       "growthType": 3,
-      "thresholds": [
-        20,
-        4,
-        45,
-        10,
-        70,
-        14,
-        100,
-        18,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        0,
-        0
+      "grades": [
+        {
+          "usesNeeded": 20,
+          "powerBonus": 4
+        },
+        {
+          "usesNeeded": 45,
+          "powerBonus": 10
+        },
+        {
+          "usesNeeded": 70,
+          "powerBonus": 14
+        },
+        {
+          "usesNeeded": 100,
+          "powerBonus": 18
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 0,
+          "powerBonus": 0
+        }
       ]
     },
     {
       "growthType": 101,
-      "thresholds": [
-        9,
-        3,
-        27,
-        10,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        0,
-        0
+      "grades": [
+        {
+          "usesNeeded": 9,
+          "powerBonus": 3
+        },
+        {
+          "usesNeeded": 27,
+          "powerBonus": 10
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 0,
+          "powerBonus": 0
+        }
       ]
     },
     {
       "growthType": 102,
-      "thresholds": [
-        6,
-        2,
-        21,
-        8,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        0,
-        0
+      "grades": [
+        {
+          "usesNeeded": 6,
+          "powerBonus": 2
+        },
+        {
+          "usesNeeded": 21,
+          "powerBonus": 8
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 0,
+          "powerBonus": 0
+        }
       ]
     },
     {
       "growthType": 103,
-      "thresholds": [
-        15,
-        5,
-        33,
-        12,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        0,
-        0
+      "grades": [
+        {
+          "usesNeeded": 15,
+          "powerBonus": 5
+        },
+        {
+          "usesNeeded": 33,
+          "powerBonus": 12
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 0,
+          "powerBonus": 0
+        }
       ]
     },
     {
       "growthType": 201,
-      "thresholds": [
-        9,
-        3,
-        27,
-        10,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        0,
-        0
+      "grades": [
+        {
+          "usesNeeded": 9,
+          "powerBonus": 3
+        },
+        {
+          "usesNeeded": 27,
+          "powerBonus": 10
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 0,
+          "powerBonus": 0
+        }
       ]
     },
     {
       "growthType": 202,
-      "thresholds": [
-        6,
-        2,
-        21,
-        8,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        0,
-        0
+      "grades": [
+        {
+          "usesNeeded": 6,
+          "powerBonus": 2
+        },
+        {
+          "usesNeeded": 21,
+          "powerBonus": 8
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 0,
+          "powerBonus": 0
+        }
       ]
     },
     {
       "growthType": 203,
-      "thresholds": [
-        15,
-        5,
-        33,
-        12,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        0,
-        0
+      "grades": [
+        {
+          "usesNeeded": 15,
+          "powerBonus": 5
+        },
+        {
+          "usesNeeded": 33,
+          "powerBonus": 12
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 0,
+          "powerBonus": 0
+        }
       ]
     }
   ]
