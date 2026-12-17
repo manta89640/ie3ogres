@@ -54,7 +54,7 @@
 .public FUN_0205076c
 .public unk_020A12B4
 .public _ZN11CLogicThink12FUN_0204eba0Ev
-.public unk_0209C220
+.public gPkDebugInput
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_020509d8
 .public FUN_020508fc

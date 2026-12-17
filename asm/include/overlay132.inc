@@ -22,7 +22,7 @@
 .public _ZN4Unit9isOnFieldEv
 .public _ZN11ShootRecord16isFirstShootStepEv
 .public _Z21GetUnitPitchSideByIdxi
-.public FUN_ov126_02136a34
+.public _ZN9CUtilGame15calcPkTargetPosEP4UnitP8FieldPosii
 .public _Z16GetUnitPitchSideP4Unit
 .public FUN_ov126_0212d534
 .public _Z16UnitHasWaypointsPK4Unit
@@ -96,7 +96,7 @@
 .public _ZN4Unit14setThinkActionEi
 .public _ZN9CUtilGame15isAttackingUnitEP4Unit
 .public _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
-.public FUN_02040138
+.public _Z23GetOpponentTeamIdxByIdxi
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_ov126_021345b0
 .public unk_0209A87C
@@ -109,7 +109,7 @@
 .public _Z17GetTeamGoalBoundsi
 .public FUN_020408d8
 .public _ZN4Unit12setStunTimerEs
-.public unk_0209C220
+.public gPkDebugInput
 .public _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
 .public _ZN9CUtilGame22isEventUnitFilteredOutEP4UnitmS1_PK10SBallEvent
 .public FUN_01ffb1b0
@@ -185,7 +185,7 @@
 .public FUN_0204b114
 .public _ZN11CLogicThink17getTacticsCmdInfoEt
 .public gUtilGame
-.public FUN_ov126_02136e08
+.public _ZN9CUtilGame17getCurrentPkStateEP8SPkState
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public FUN_02073eac
 .public _ZN14BattleRuleInfo16getConditionTypeEi
@@ -272,7 +272,7 @@
 .public _ZN9CUtilGame16assignBallToUnitEiiiii
 .public FUN_ov126_0213257c
 .public FUN_ov126_0212f790
-.public FUN_ov126_02136d84
+.public _ZN9CUtilGame18recordPkKickResultEi
 .public FUN_01ff8758
 .public FUN_ov126_0212fce8
 .public _ZN9CUtilGame21rebuildThinkUnitTableEv

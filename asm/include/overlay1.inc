@@ -220,7 +220,7 @@
 .public FUN_ov132_02148d5c
 .public FUN_ov132_021447f4
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
-.public FUN_ov132_021458e4
+.public _ZN9CUtilGame12isPkFinishedEv
 .public gBgMenuManager
 .public FUN_ov132_02145ff0
 .public _ZN9CUtilGame14setMatchActiveEi
@@ -275,7 +275,7 @@
 .public _ZN11AudioPlayer12FUN_0202d578Ei
 .public _ZN9CUtilGame14resetMatchSlotEv
 .public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
-.public FUN_ov132_02143c40
+.public _ZN9CUtilGame17updatePkTurnStateEv
 .public FUN_ov126_0212d4b4
 .public _ZN8Graphics25IsAnyScreenBrightAdjustedEv
 .public FUN_ov132_02144eac
@@ -293,8 +293,8 @@
 .public FUN_ov132_0215a168
 .public FUN_ov132_0215a2c0
 .public _ZN14CBgMenuManager11updateRadioEv
-.public FUN_ov132_0214478c
-.public FUN_ov126_02136c44
+.public _ZN9CUtilGame10setPkPhaseEi
+.public _ZN9CUtilGame17prepareNextPkKickEv
 .public _ZN9CUtilGame15startMatchClockEv
 .public _ZN11AudioPlayer12FUN_0202c3c8Eiil
 .public _ZN11AudioPlayer12FUN_0202c3b4Eil
@@ -385,14 +385,14 @@
 .public FUN_ov132_02143b2c
 .public _ZN9CUtilGame17updateShootResultEPK15AntiShootRecord
 .public _ZN11ShootRecord17isSpecialShoot502Ev
-.public FUN_ov126_02136d50
+.public _ZN9CUtilGame27recordPkKickResultFromShootEP11ShootRecord
 .public FUN_ov132_0214539c
 .public FUN_ov132_0214537c
 .public FUN_ov132_021453ac
 .public FUN_ov132_021453bc
 .public FUN_ov132_021453c4
-.public FUN_ov126_02136eb4
-.public FUN_ov132_02144778
+.public _ZN9CUtilGame16setShootTeamFlagEii
+.public _ZN9CUtilGame15setPkActiveTeamEi
 .public FUN_ov132_0213bd7c
 .public _ZN9CUtilGame22setTeamShootChainStateEii
 .public FUN_ov132_02150af8
@@ -509,8 +509,8 @@
 .public FUN_ov132_0215a440
 .public FUN_ov132_02159b28
 .public FUN_ov132_02159c5c
-.public FUN_ov126_02136598
-.public FUN_ov126_02136754
+.public _ZN9CUtilGame18selectCpuPkCommandEiPiS0_
+.public _ZN9CUtilGame17resolvePkCommandsEttii
 .public FUN_ov132_021447ec
 .public _ZN11MoviePlayer12FUN_0202e958Ev
 .public gMoviePlayer

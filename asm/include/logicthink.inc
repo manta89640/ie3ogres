@@ -31,7 +31,7 @@
 .public _Z16GetUnitPitchSideP4Unit
 .public _ZN11CLogicThink11getTeamInfoEi
 .public DC_FlushRange
-.public FUN_02040138
+.public _Z23GetOpponentTeamIdxByIdxi
 .public _ZN4Unit10setTeamIdxEi
 .public unk_02099E98
 .public _ZN4Unit12setEnemyFlagEi

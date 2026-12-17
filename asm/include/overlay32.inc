@@ -48,7 +48,7 @@
 .public _ZN8Graphics17LoadBGPaletteMainEv
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public FUN_ov16_020ef160
-.public unk_0209A0DC
+.public gPkDebugEnable
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZdlPv
 .public FX_Sqrt

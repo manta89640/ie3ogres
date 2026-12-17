@@ -48,7 +48,7 @@ _02119F8C:
 	ldr r0, [r9]
 	mov r1, r8
 	mov r2, r10
-	bl FUN_ov126_02136e84
+	bl _ZN9CUtilGame15setPkKickerListEiPKti
 _02119FA4:
 	add r8, r8, #1
 _02119FA8:
@@ -1099,7 +1099,7 @@ _0211AD94:
 	ldr r0, [r2]
 	ldr r3, [r4, #0xc8]
 	add r2, r4, #0xb0
-	bl FUN_ov126_02136e84
+	bl _ZN9CUtilGame15setPkKickerListEiPKti
 	ldr r0, _0211AE34 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -1461,13 +1461,13 @@ FUN_ov84_0211b2a0: ; 0x0211B2A0
 	ldr r4, _0211B2D4 ; 0x02099EF0
 	mov r5, r0
 	ldr r0, [r4]
-	bl FUN_ov126_02136ac4
+	bl _ZN9CUtilGame14initPkShootoutEv
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, [r4]
 	add r2, r5, #0xb0
 	mov r3, #0xb
-	bl FUN_ov126_02136e50
+	bl _ZN9CUtilGame15getPkKickerListEiPti
 	str r0, [r5, #0xc8]
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211B2D4: .word gUtilGame
@@ -2103,7 +2103,7 @@ FUN_ov84_0211baec: ; 0x0211BAEC
 	mov r1, r5
 	ldr r4, _0211BBC0 ; 0x02099EF0
 	ldr r0, [r4]
-	bl FUN_ov126_02133b8c
+	bl _ZN9CUtilGame17resetPkRoundStateEi
 	ldr r0, [r4]
 	bl _ZN9CUtilGame15startMatchClockEv
 	ldmfd sp!, {r3, r4, r5, pc}

@@ -39,7 +39,7 @@
 .public _ffix
 .public FX_SinCosTable_
 .public _Z18GetOpponentTeamIdxP4Unit
-.public FUN_ov132_02144854
+.public _ZN9CUtilGame15getPkGoalkeeperEi
 .public FUN_ov132_021408a4
 .public _ZN9CUtilGame22getTeamShootChainStateEi
 .public FUN_ov132_02140a44
@@ -47,7 +47,7 @@
 .public _ZN9CUtilGame22setTeamShootChainStateEii
 .public FUN_ov132_0214532c
 .public FUN_ov132_02140b68
-.public FUN_ov132_021461e8
+.public _ZN9CUtilGame24isPkKeeperGuaranteedSaveEi
 .public FUN_01ffb1c0
 .public gBall
 .public gLogicThink
@@ -102,7 +102,7 @@
 .public FUN_ov132_021447fc
 .public FUN_ov132_02144808
 .public FUN_ov132_02145340
-.public FUN_ov132_0214478c
+.public _ZN9CUtilGame10setPkPhaseEi
 .public FUN_01ff8958
 .public FUN_ov132_02157aa4
 .public FUN_01ff89c0
@@ -122,7 +122,7 @@
 .public FUN_ov132_02141778
 .public FUN_ov1_020de5dc
 .public FX_Sqrt
-.public FUN_02040138
+.public _Z23GetOpponentTeamIdxByIdxi
 .public FUN_ov132_0214c60c
 .public FUN_ov132_0214eecc
 .public FUN_ov132_02149eb8
@@ -191,8 +191,8 @@
 .public _Z10IsUserTeami
 .public FUN_ov132_02149128
 .public _ZN4Unit10isHomeSideEv
-.public unk_0209A0DC
-.public unk_0209C220
+.public gPkDebugEnable
+.public gPkDebugInput
 .public _ZN4Unit15isFieldFlag4000Ev
 .public _ZN4Unit12setCurrentTpEs
 .public _Z21IsUnitOnHomeSideByIdxi
@@ -224,7 +224,7 @@
 .public FUN_ov132_0213f55c
 .public _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl
 .public _ZN9CUtilGame16isCutsceneActiveEv
-.public FUN_ov132_02143c40
+.public _ZN9CUtilGame17updatePkTurnStateEv
 .public FUN_ov132_0214352c
 .public FUN_ov132_02145354
 .public FUN_ov132_0213ef94
@@ -264,8 +264,8 @@
 .public _s32_div_f
 .public _ZN9CUtilGame19setCommandPauseFlagEii
 .public _ZN11CLogicThink14sortUnitIdListEPtiii
-.public FUN_ov132_021458e4
-.public FUN_ov132_02144778
+.public _ZN9CUtilGame12isPkFinishedEv
+.public _ZN9CUtilGame15setPkActiveTeamEi
 .public _ZN9CUtilGame17getMatchCalcParamEi
 .public _Z19IsWirelessMatchModev
 .public _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos
@@ -328,3 +328,5 @@
 .public _ZN11ShootRecord16isFirstShootStepEv
 .public _ZN11ShootRecord15setShooterPowerEi
 .public _ZN11ShootRecord14setKeeperPowerEi
+.public _ZN9CUtilGame18recordPkKickResultEi
+.public _ZN9CUtilGame15getPkKickerListEiPti

@@ -2355,7 +2355,7 @@ _0204B968:
 	beq _0204B9AC
 	mov r0, r4
 	bl _ZN4Unit10getTeamIdxEv
-	bl FUN_02040138
+	bl _Z23GetOpponentTeamIdxByIdxi
 	mov r1, r0
 	mov r0, r4
 	bl _ZN4Unit10setTeamIdxEi

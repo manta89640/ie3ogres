@@ -300,8 +300,8 @@ unk_0209A0D4:
 	.global unk_0209A0D8
 unk_0209A0D8:
 	.space 0x04
-	.global unk_0209A0DC
-unk_0209A0DC:
+	.global gPkDebugEnable
+gPkDebugEnable:
 	.space 0x04
 	.global unk_0209A0E0
 unk_0209A0E0:
@@ -612,8 +612,8 @@ unk_0209C094:
 	.global unk_0209C120
 unk_0209C120:
 	.space 0x100
-	.global unk_0209C220
-unk_0209C220:
+	.global gPkDebugInput
+gPkDebugInput:
 	.space 0xA4
 	.global gFileIO
 gFileIO:

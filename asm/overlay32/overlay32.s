@@ -491,7 +491,7 @@ _0211A57C:
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A588: .word unk_0209A460
 _0211A58C: .word gSceneParams
-_0211A590: .word unk_0209A0DC
+_0211A590: .word gPkDebugEnable
 _0211A594: .word gLogicThink
 	arm_func_end FUN_ov32_0211a4bc
 

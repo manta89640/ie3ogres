@@ -28,7 +28,7 @@
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public _ZNSsD1Ev
 .public _ZN4Unit15getPositionTypeEv
-.public unk_0209C220
+.public gPkDebugInput
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gBgMenuManager
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit

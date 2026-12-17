@@ -198,7 +198,7 @@
 .public FUN_ov1_020dbb44
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public _Z12CreateCanvasP7SCanvasii
-.public FUN_ov126_02133b8c
+.public _ZN9CUtilGame17resetPkRoundStateEi
 .public _ZN9CUtilGame17resetMatchRecordsEv
 .public _ZN9CUtilGame14resetMatchSlotEv
 .public FUN_ov1_020de1e8

@@ -25,7 +25,7 @@ void _Z23SetEncountAttackerPowerPvi(void);
 void _Z23SetEncountDefenderPowerPvi(void);
 void _Z7GetUniti(void);
 void _ZN11AudioPlayer10playEffectEi(void);
-void _ZN11CLogicThink14getCommandInfoEt(void);
+void _ZN11CLogicThink14getCommandInfoEi(void);
 void _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii(void);
 void _ZN11CLogicThink19selectKeeperBaseCmdEP4Unitii(void);
 void _ZN11CLogicThink22getCommandActionOffsetEi(void);
@@ -51,7 +51,7 @@ void _ZN9CUtilGame17setMatchPlayStateEh(void);
 void _ZN9CUtilGame18addShootChainBonusEs(void);
 void _ZN9CUtilGame18calcCpuCommandRateEP4Uniti(void);
 void _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos(void);
-void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg(void);
+void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame18findTeamGoalkeeperEi(void);
 void _ZN9CUtilGame18getEventPacketDataEi(void);
 void _ZN9CUtilGame18getShootChainBonusEv(void);
@@ -59,18 +59,18 @@ void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
 void _ZN9CUtilGame18setUnitAngleAndDirEP4Unitt(void);
 void _ZN9CUtilGame19setCommandPauseFlagEii(void);
 void _ZN9CUtilGame20launchDeflectedShootEP15AntiShootRecordP4UnitPK12SCommandInfoi(void);
-void _ZN9CUtilGame21applyShootChainEffectEP4Unitiii(void);
-void _ZN9CUtilGame21consumeCommandStaminaEP4Unit15SCommandCostArg(void);
+void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
+void _ZN9CUtilGame21consumeCommandStaminaEP4Unitsz(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame22applyShootCommandBonusEP4UnitPK12SCommandInfo(void);
 void _ZN9CUtilGame22getTeamShootChainStateEi(void);
 void _ZN9CUtilGame22setTeamShootChainStateEii(void);
 void _ZN9CUtilGame23finalizeAntiShootRecordEi(void);
 void _ZN9CUtilGame23getCurrentEncountRecordEv(void);
-void _ZN9CUtilGame23updateCommandEventStateEii(void);
+void _ZN9CUtilGame23updateCommandEventStateEP4Uniti(void);
 void _ZN9CUtilGame24collectAvailableCommandsEP4UnitS1_iiPii(void);
 void _ZN9CUtilGame25getCurrentAntiShootRecordEv(void);
-void _ZN9CUtilGame25triggerShootChainCutsceneEP4UnitS1_iii(void);
+void _ZN9CUtilGame25triggerShootChainCutsceneEiiiii(void);
 void _u32_div_f(void);
 }
 #endif
@@ -376,7 +376,6 @@ asm void CUtilGame::selectCpuShootCommand(int teamIdx, int *outCmd)
 }
 #endif
 
-#ifdef NONMATCHING
 int CUtilGame::applyShootCommands(u16 homeCmd, u16 awayCmd, u8 shootMode)
 {
     ShootRecord *rec = getCurrentShootRecord();
@@ -454,205 +453,6 @@ int CUtilGame::applyShootCommands(u16 homeCmd, u16 awayCmd, u8 shootMode)
     }
     return 0;
 }
-#else
-asm int CUtilGame::applyShootCommands(u16 homeCmd, u16 awayCmd, u8 shootMode)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x14
-    mov r10, r0
-    mov r9, r1
-    mov r11, r2
-    str r3, [sp]
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    mov r4, r0
-    ldrsb r0, [r4, #0xc]
-    bl _Z7GetUniti
-    mov r5, r0
-    ldrsb r0, [r4, #0xd]
-    bl _Z7GetUniti
-    ldr r7, =gLogicThink
-    mov r6, r0
-    mov r0, r7
-    mov r1, r9
-    bl _ZN11CLogicThink14getCommandInfoEt
-    mov r8, r0
-    mov r0, r7
-    mov r1, r11
-    bl _ZN11CLogicThink14getCommandInfoEt
-    str r0, [sp, #8]
-    mov r0, r10
-    mov r7, #0
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    addne sp, sp, #0x14
-    movne r0, r7
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    ldr r0, =gBall
-    ldr r0, [r0, #0x4c]
-    bl _Z14GetUnitTeamIdxi
-    str r0, [sp, #4]
-    cmp r0, #0
-    bne L_7270
-    cmp r8, #0
-    beq L_7264
-    ldrb r0, [r8]
-    cmp r0, #7
-    moveq r7, #1
-    L_7264:
-    strh r11, [r4, #0xa]
-    strh r9, [r4, #8]
-    b L_7290
-    L_7270:
-    ldr r0, [sp, #8]
-    cmp r0, #0
-    beq L_7288
-    ldrb r0, [r0]
-    cmp r0, #7
-    moveq r7, #1
-    L_7288:
-    strh r9, [r4, #0xa]
-    strh r11, [r4, #8]
-    L_7290:
-    ldr r0, [sp]
-    strb r0, [r4, #0x12]
-    bl _Z19IsWirelessMatchModev
-    cmp r0, #0
-    bne L_7304
-    mov r0, r5
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq L_7304
-    ldrsh r0, [r4, #8]
-    cmp r0, #0x15
-    bne L_7304
-    mov r0, r5
-    bl _ZN4Unit19getFieldActionParamEv
-    mov r9, r0
-    ldrsh r1, [r4, #8]
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink22getCommandActionOffsetEi
-    add r9, r9, r0
-    mov r0, r6
-    bl _ZN4Unit19getFieldActionParamEv
-    mov r11, r0
-    ldrsh r1, [r4, #0xa]
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink22getCommandActionOffsetEi
-    add r0, r11, r0
-    cmp r9, r0
-    movgt r0, #0x14
-    strgth r0, [r4, #8]
-    L_7304:
-    mov r0, r5
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq L_7378
-    cmp r7, #0
-    bne L_7334
-    ldrb r0, [r4, #0xf]
-    tst r0, #1
-    movne r0, #1
-    moveq r0, #0
-    cmp r0, #0
-    beq L_7378
-    L_7334:
-    ldrb r0, [r4, #0xf]
-    add r7, sp, #0xc
-    mov r1, r5
-    tst r0, #0x20
-    movne r2, #2
-    moveq r2, #0
-    mov r0, r10
-    mov r3, r7
-    orr r2, r2, #0xe00
-    bl _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos
-    mov r0, r7
-    bl _Z17IsFieldPosInvalidPKv
-    cmp r0, #0
-    ldreq r0, [sp, #0xc]
-    streq r0, [r10, #0x6c]
-    ldreq r0, [sp, #0x10]
-    streq r0, [r10, #0x70]
-    L_7378:
-    ldr r0, [sp, #4]
-    mov r1, r5
-    cmp r0, #0
-    ldrne r8, [sp, #8]
-    mov r0, r10
-    mov r2, r8
-    bl _ZN9CUtilGame22applyShootCommandBonusEP4UnitPK12SCommandInfo
-    ldrsh r0, [r4, #8]
-    cmp r0, #0x15
-    bne L_73F0
-    cmp r6, #0
-    beq L_73F0
-    mov r0, r6
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq L_73F0
-    bl _Z19IsWirelessMatchModev
-    cmp r0, #0
-    ldreqsh r0, [r4, #0xa]
-    cmpeq r0, #0x1e
-    bne L_73F0
-    mov r0, #0x64
-    bl _ZN6Random5RandAEm
-    mov r7, r0
-    mov r0, r10
-    mov r1, #0x15
-    bl _ZN9CUtilGame17getMatchCalcParamEi
-    cmp r7, r0
-    movlo r0, #0x1f
-    strloh r0, [r4, #0xa]
-    L_73F0:
-    ldrsh r0, [r4, #8]
-    mov r7, #1
-    cmp r0, #0x15
-    ldreqb r0, [r4, #0xf]
-    orreq r0, r0, #4
-    streqb r0, [r4, #0xf]
-    ldrsh r0, [r4, #8]
-    cmp r0, #0x17
-    ldreqb r0, [r4, #0xf]
-    orreq r0, r0, #2
-    streqb r0, [r4, #0xf]
-    mov r0, r10
-    strb r7, [r10, #0x36d]
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    bne L_7440
-    mov r0, r10
-    mov r1, r7
-    mov r2, r7
-    bl _ZN9CUtilGame19setCommandPauseFlagEii
-    L_7440:
-    mov r7, #0x1e
-    mov r0, r10
-    mov r1, r7
-    mov r2, r5
-    add r3, r4, #8
-    bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
-    ldrsh r2, [r4, #8]
-    mov r0, r10
-    mov r1, r5
-    bl _ZN9CUtilGame21consumeCommandStaminaEP4Unit15SCommandCostArg
-    cmp r6, #0
-    beq L_7494
-    ldrsh r2, [r4, #0xa]
-    mov r0, r10
-    mov r1, r6
-    bl _ZN9CUtilGame21consumeCommandStaminaEP4Unit15SCommandCostArg
-    mov r0, r10
-    mov r1, r7
-    mov r2, r6
-    add r3, r4, #0xa
-    bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
-    L_7494:
-    mov r0, #0
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
 
 ShootRecord *CUtilGame::advanceShootChainRecord(ShootRecord *rec, u8 chainStep, u8 chainFlags)
 {
@@ -825,7 +625,6 @@ void CUtilGame::selectCpuAntiShootDecision(Unit *blocker)
     cpuAntiShootDecision = 0;
 }
 
-#ifdef NONMATCHING
 void CUtilGame::selectCpuAntiShootCommand(int teamIdx, int *outCmd)
 {
     (void)teamIdx;
@@ -849,77 +648,6 @@ void CUtilGame::selectCpuAntiShootCommand(int teamIdx, int *outCmd)
         break;
     }
 }
-#else
-asm void CUtilGame::selectCpuAntiShootCommand(int teamIdx, int *outCmd)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x1c
-    mov r8, r0
-    mov r6, r2
-    bl _ZN9CUtilGame25getCurrentAntiShootRecordEv
-    mov r5, r0
-    ldrsb r0, [r5, #0x20]
-    bl _Z7GetUniti
-    mov r4, r0
-    mov r0, r8
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    ldrsb r0, [r0, #0xc]
-    bl _Z7GetUniti
-    ldr r1, [r8, #0x3b0]
-    mov r2, r0
-    cmp r1, #0
-    beq L_7A10
-    cmp r1, #1
-    beq L_7A20
-    cmp r1, #2
-    beq L_7A7C
-    add sp, sp, #0x1c
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-    L_7A10:
-    mov r0, #0
-    add sp, sp, #0x1c
-    str r0, [r6]
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-    L_7A20:
-    mov r0, #1
-    str r0, [sp]
-    add r7, sp, #0xc
-    mov r0, r8
-    mov r1, r4
-    str r7, [sp, #4]
-    mov r5, #4
-    mov r3, #2
-    str r5, [sp, #8]
-    bl _ZN9CUtilGame24collectAvailableCommandsEP4UnitS1_iiPii
-    mov r5, r0
-    mov r0, #0x64
-    bl _ZN6Random5RandBEm
-    mov r1, r5
-    bl _u32_div_f
-    ldr r1, [r7, r1, lsl #2]
-    ldr r0, =gUtilGame
-    str r1, [r6]
-    ldr r0, [r0]
-    mov r1, r4
-    bl _ZN9CUtilGame15stopAndFaceBallEP4Unit
-    add sp, sp, #0x1c
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-    L_7A7C:
-    mov r0, #0
-    str r0, [r6]
-    ldrb r1, [r5, #0x29]
-    mov r0, r1, lsl #0x1c
-    mov r0, r0, lsr #0x1c
-    orr r0, r0, #2
-    and r0, r0, #0xff
-    bic r1, r1, #0xf
-    and r0, r0, #0xf
-    orr r0, r1, r0
-    strb r0, [r5, #0x29]
-    add sp, sp, #0x1c
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 static inline BOOL isCommandHissatsu(const SCommandInfo *info)
@@ -1183,11 +911,11 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     mov r9, r0
     ldrsh r1, [r7, #8]
     mov r0, r6
-    bl _ZN11CLogicThink14getCommandInfoEt
+    bl _ZN11CLogicThink14getCommandInfoEi
     mov r10, r0
     ldrsh r1, [r8, #0x22]
     mov r0, r6
-    bl _ZN11CLogicThink14getCommandInfoEt
+    bl _ZN11CLogicThink14getCommandInfoEi
     mov r11, r0
     mov r0, r5
     bl _ZN9CUtilGame14isEventPlayingEv
@@ -1228,7 +956,7 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     mov r0, r5
     mov r3, r4
     sub r2, r4, #2
-    bl _ZN9CUtilGame25triggerShootChainCutsceneEP4UnitS1_iii
+    bl _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
     b L_8034
     L_7BC4:
     ldrsb r0, [r8, #0x20]
@@ -1237,7 +965,7 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     ldrsh r1, [r8, #0x22]
     ldr r0, =gLogicThink
     mov r6, #0
-    bl _ZN11CLogicThink14getCommandInfoEt
+    bl _ZN11CLogicThink14getCommandInfoEi
     mov r2, #1
     ldrb r1, [r0]
     mov r10, r2
@@ -1270,7 +998,7 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     ldrh r2, [r8, #0x22]
     ldr r0, [r0]
     mov r1, r4
-    bl _ZN9CUtilGame23updateCommandEventStateEii
+    bl _ZN9CUtilGame23updateCommandEventStateEP4Uniti
     L_7C5C:
     mov r0, r5
     mov r1, #0
@@ -1423,7 +1151,7 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     ldr r1, [sp, #0x24]
     mov r3, #4
     L_7E94:
-    bl _ZN9CUtilGame21applyShootChainEffectEP4Unitiii
+    bl _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
     mov r6, r0
     mov r0, r5
     bl _ZN9CUtilGame18getShootChainBonusEv
@@ -1452,7 +1180,7 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     mov r0, r5
     mov r2, r11
     mov r3, #0x20
-    bl _ZN9CUtilGame21applyShootChainEffectEP4Unitiii
+    bl _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
     mov r4, r0
     mov r0, #1
     str r0, [sp, #0x20]
@@ -1476,7 +1204,7 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     str r3, [sp, #0xc]
     mov r2, r11
     mov r3, #0x1c
-    bl _ZN9CUtilGame21applyShootChainEffectEP4Unitiii
+    bl _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
     mov r4, r0
     L_7F6C:
     ldr r0, [sp, #0x14]
@@ -1815,11 +1543,11 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     mov r2, r9
     add r3, r8, #0x22
     mov r1, #0x1e
-    bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
+    bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
     ldrsh r2, [r8, #0x26]
     mov r0, r5
     mov r1, r9
-    bl _ZN9CUtilGame21consumeCommandStaminaEP4Unit15SCommandCostArg
+    bl _ZN9CUtilGame21consumeCommandStaminaEP4Unitsz
     L_845C:
     mov r0, r4
     add sp, sp, #0x3c
@@ -1971,7 +1699,7 @@ int CUtilGame::applyKeeperCommand(u16 keeperCmd)
     rec->keeperCmd = (s16)keeperCmd;
     setCommandPauseFlag(TRUE, TRUE);
     if (keeper != NULL) {
-        consumeUnitStamina(0x1E, keeper, (const SCommandCostArg *)&rec->keeperCmd);
+        consumeUnitStamina(0x1E, keeper, &rec->keeperCmd);
     }
     return 0;
 }
@@ -1986,40 +1714,16 @@ BOOL ShootRecord::isFirstShootStep(void)
     return chainStep == 0;
 }
 
-#ifdef NONMATCHING
 int ShootRecord::getShooterPower(void)
 {
     return (((powerHiBits & 0x0C) >> 2) << 8) | shooterPowerLo;
 }
-#else
-asm int ShootRecord::getShooterPower(void)
-{
-    ldrb r1, [r0, #0x17]
-    ldrb r0, [r0, #0x15]
-    and r1, r1, #0xc
-    mov r1, r1, asr #2
-    orr r0, r0, r1, lsl #8
-    bx lr
-}
-#endif
 
-#ifdef NONMATCHING
 int ShootRecord::getKeeperPower(void)
 {
     return ((powerHiBits & 0x03) << 8) | keeperPowerLo;
 }
-#else
-asm int ShootRecord::getKeeperPower(void)
-{
-    ldrb r1, [r0, #0x17]
-    ldrb r0, [r0, #0x16]
-    mov r1, r1, lsl #0x1e
-    orr r0, r0, r1, lsr #22
-    bx lr
-}
-#endif
 
-#ifdef NONMATCHING
 void ShootRecord::setShooterPower(int power)
 {
     if (power < 1) {
@@ -2031,26 +1735,7 @@ void ShootRecord::setShooterPower(int power)
     powerHiBits = (((power & 0x300) >> 8) << 2) | (powerHiBits & 0xF3);
     shooterPowerLo = (u8)power;
 }
-#else
-asm void ShootRecord::setShooterPower(int power)
-{
-    ldr r2, =0x000003E7
-    cmp r1, #1
-    movlt r1, #1
-    cmp r1, r2
-    movgt r1, r2
-    ldrb r2, [r0, #0x17]
-    and r3, r1, #0x300
-    mov r3, r3, asr #8
-    and r2, r2, #0xf3
-    orr r2, r2, r3, lsl #2
-    strb r2, [r0, #0x17]
-    strb r1, [r0, #0x15]
-    bx lr
-}
-#endif
 
-#ifdef NONMATCHING
 void ShootRecord::setKeeperPower(int power)
 {
     if (power < 1) {
@@ -2062,25 +1747,7 @@ void ShootRecord::setKeeperPower(int power)
     keeperPowerLo = (u8)power;
     powerHiBits = ((power & 0x300) >> 8) | (powerHiBits & 0xFC);
 }
-#else
-asm void ShootRecord::setKeeperPower(int power)
-{
-    ldr r2, =0x000003E7
-    cmp r1, #1
-    movlt r1, #1
-    cmp r1, r2
-    movgt r1, r2
-    ldrb r2, [r0, #0x17]
-    and r3, r1, #0x300
-    strb r1, [r0, #0x16]
-    and r1, r2, #0xfc
-    orr r1, r1, r3, asr #8
-    strb r1, [r0, #0x17]
-    bx lr
-}
-#endif
 
-#ifdef NONMATCHING
 #pragma opt_propagation off
 void CUtilGame::launchDeflectedShoot(AntiShootRecord *rec, Unit *unit, const SCommandInfo *cmdInfo, int deflectType)
 {
@@ -2158,207 +1825,3 @@ void CUtilGame::launchDeflectedShoot(AntiShootRecord *rec, Unit *unit, const SCo
     shootRec->setKeeperPower(40);
 }
 #pragma opt_propagation reset
-#else
-asm void CUtilGame::launchDeflectedShoot(AntiShootRecord *rec, Unit *unit, const SCommandInfo *cmdInfo, int deflectType)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x14
-    mov r8, r2
-    movs r9, r1
-    mov r7, r3
-    cmpne r8, #0
-    cmpne r7, #0
-    mov r10, r0
-    addeq sp, sp, #0x14
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    ldr r0, [sp, #0x38]
-    cmp r0, #2
-    bne L_8750
-    ldr r4, =gConfig
-    ldr r1, =sMatchSbsGosaAngleMax
-    mov r0, r4
-    bl _ZN7CConfig8getParamEPKc
-    mov r2, r0, lsl #0x10
-    ldr r1, =sMatchSbsGosaAngleMin
-    b L_8774
-    L_8750:
-    cmp r0, #3
-    addne sp, sp, #0x14
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    ldr r4, =gConfig
-    ldr r1, =sMatchScGosaAngleMax
-    mov r0, r4
-    bl _ZN7CConfig8getParamEPKc
-    ldr r1, =sMatchScGosaAngleMin
-    mov r2, r0, lsl #0x10
-    L_8774:
-    mov r0, r4
-    mov r6, r2, lsr #0x10
-    bl _ZN7CConfig8getParamEPKc
-    mov r0, r0, lsl #0x10
-    mov r11, r0, lsr #0x10
-    mov r4, #0
-    str r4, [sp]
-    str r4, [sp, #4]
-    ldrsb r1, [r9, #0x20]
-    mov r0, r10
-    mov r2, r4
-    mov r3, #1
-    bl _ZN9CUtilGame16assignBallToUnitEiiiii
-    ldr r3, [r8, #0x84]
-    ldr r2, =gBall
-    ldr r1, [r3]
-    mov r0, r10
-    str r1, [r2]
-    ldr r3, [r3, #4]
-    mov r1, r4
-    stmib r2, {r3, r4}
-    str r4, [r2, #0x30]
-    bl _ZN9CUtilGame17setMatchPlayStateEh
-    mov r0, r8
-    bl _Z20GetOpponentPitchSideP4Unit
-    mov r4, r0
-    bl _Z17GetTeamGoalBoundsi
-    cmp r4, #1
-    ldreq r5, [r0, #4]
-    ldr r2, [r0]
-    ldr r1, [r0, #8]
-    ldrne r5, [r0, #0xc]
-    add r3, r2, r1
-    ldr r1, =gBall
-    mov r0, r8
-    ldr r2, [r1]
-    ldr r1, [r1, #4]
-    rsb r4, r2, r3, asr #1
-    sub r5, r5, r1
-    bl _ZN4Unit7getPassEv
-    mov r0, r0, lsl #0x10
-    mov r2, r0, lsr #0x10
-    cmp r2, #0x64
-    movhi r2, #0x64
-    sub r0, r6, r11
-    mul r1, r2, r0
-    ldr r2, =0x51EB851F
-    mov r0, r1, lsr #0x1f
-    smull r1, r3, r2, r1
-    add r3, r0, r3, asr #5
-    mov r0, r3, lsl #0x10
-    sub r0, r6, r0, lsr #16
-    mov r0, r0, lsl #0x10
-    mov r1, r0, lsr #0x10
-    add r0, r1, r1, lsr #31
-    mov r11, r0, asr #1
-    add r0, r1, #1
-    mvn r6, #0
-    bl _ZN6Random5RandAEm
-    mla r1, r11, r6, r0
-    ldr r0, =0x6C16C16D
-    mov r2, r1, lsl #0x10
-    umull r0, r3, r2, r0
-    rsb r0, r3, r1, lsl #16
-    add r3, r3, r0, lsr #1
-    mov r0, r3, lsl #8
-    mov r0, r0, lsr #0x10
-    mov r0, r0, asr #4
-    mov r2, r0, lsl #1
-    add r0, r2, #1
-    ldr r1, =FX_SinCosTable_
-    mov r2, r2, lsl #1
-    mov r0, r0, lsl #1
-    ldrsh r12, [r1, r2]
-    ldrsh r0, [r1, r0]
-    ldr lr, =gBall
-    smull r1, r6, r5, r12
-    smull r3, r2, r4, r0
-    adds r11, r1, #0x800
-    smull r1, r0, r5, r0
-    smull r12, r5, r4, r12
-    adc r4, r6, #0
-    adds r3, r3, #0x800
-    mov r6, r11, lsr #0xc
-    adc r2, r2, #0
-    mov r3, r3, lsr #0xc
-    orr r6, r6, r4, lsl #20
-    orr r3, r3, r2, lsl #20
-    sub r2, r3, r6
-    adds r1, r1, #0x800
-    str r2, [sp, #0x10]
-    adc r0, r0, #0
-    mov r2, r1, lsr #0xc
-    adds r1, r12, #0x800
-    orr r2, r2, r0, lsl #20
-    adc r0, r5, #0
-    mov r1, r1, lsr #0xc
-    orr r1, r1, r0, lsl #20
-    ldrb r0, [r7]
-    add r5, r1, r2
-    mov r1, #0
-    cmp r0, #7
-    ldmia lr, {r4, r11}
-    mov r6, #4
-    bne L_8924
-    ldrb r0, [r7, #0x13]
-    tst r0, #1
-    movne r1, #1
-    L_8924:
-    cmp r1, #1
-    bne L_8948
-    mov r0, r8
-    bl _ZN4Unit10getTeamIdxEv
-    mov r1, r0
-    mov r0, r10
-    mov r2, #2
-    bl _ZN9CUtilGame22setTeamShootChainStateEii
-    mov r6, #5
-    L_8948:
-    mov r0, r10
-    bl _ZN9CUtilGame14getBallZoneIdxEv
-    str r0, [sp]
-    mov r7, #0
-    ldr r1, [sp, #0x10]
-    str r7, [sp, #4]
-    str r7, [sp, #8]
-    mov r0, r10
-    mov r3, r6
-    add r1, r4, r1
-    add r2, r11, r5
-    str r7, [sp, #0xc]
-    bl _ZN9CUtilGame15launchShootBallElliiiii
-    ldr r0, =gGameData
-    ldrsh r4, [r9, #0x22]
-    ldrb r0, [r0, #0x1a]
-    ldrsb r5, [r9, #0x20]
-    cmp r0, #1
-    ldreq r0, =gWirelessUtil
-    ldreqb r0, [r0, #0x64]
-    cmpeq r0, #0
-    bne L_89CC
-    mov r0, r10
-    mov r1, r7
-    bl _ZN9CUtilGame18getEventPacketDataEi
-    ldrb r2, [r0, #0x25]
-    ldr r6, =gBall
-    mov r0, r10
-    mov r1, r7
-    strb r2, [r6, #0x58]
-    bl _ZN9CUtilGame18getEventPacketDataEi
-    ldrb r0, [r0, #0x26]
-    strb r0, [r6, #0x59]
-    L_89CC:
-    mov r0, r10
-    mov r1, #0
-    bl _ZN9CUtilGame23finalizeAntiShootRecordEi
-    mov r0, r10
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    mov r6, r0
-    strb r5, [r6, #0xc]
-    mov r1, #0x32
-    strh r4, [r6, #8]
-    bl _ZN11ShootRecord15setShooterPowerEi
-    mov r0, r6
-    mov r1, #0x28
-    bl _ZN11ShootRecord14setKeeperPowerEi
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif

@@ -6679,7 +6679,7 @@ _0211FD00:
 	mov r1, #1
 	ldr r0, [r5]
 	moveq r1, #0
-	bl FUN_ov126_02133b8c
+	bl _ZN9CUtilGame17resetPkRoundStateEi
 	ldr r0, [r5]
 	mov r6, #0
 	strb r6, [r0, #0x32b]

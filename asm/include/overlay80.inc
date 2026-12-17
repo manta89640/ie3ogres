@@ -135,7 +135,7 @@
 .public _ZN9CRpgWorld18setPendingJoinUnitEii
 .public _ZN11CLogicThink12FUN_0204eba0Ev
 .public _ZN11CLogicThink12FUN_0204ec3cEv
-.public unk_0209C220
+.public gPkDebugInput
 .public _ZN4Unit9getUnitIdEv
 .public _ZN4Unit10isAwaySideEv
 .public _Z14GetUnitTeamIdxP4Unit

@@ -161,7 +161,7 @@ FUN_01ff8758: ; 0x01FF8758
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	mov r0, r5
-	bl FUN_02040138
+	bl _Z23GetOpponentTeamIdxByIdxi
 	mov r1, r0
 	mov r0, r6
 	bl FUN_ov132_02143cd0
@@ -269,7 +269,7 @@ _01FF88E4:
 _01FF88F8:
 	mov r1, #3
 _01FF88FC:
-	bl FUN_ov132_0214478c
+	bl _ZN9CUtilGame10setPkPhaseEi
 	mov r0, r4
 	mov r1, #7
 	bl _ZN9CUtilGame17setMatchPlayStateEh
@@ -277,7 +277,7 @@ _01FF88FC:
 	bl _Z18GetOpponentTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r4
-	bl FUN_ov132_02144778
+	bl _ZN9CUtilGame15setPkActiveTeamEi
 	mov r5, #4
 	ldr r2, _01FF8954 ; =0x00010008
 	mov r0, r4
@@ -378,19 +378,19 @@ _01FF8A3C:
 	bl _Z18GetOpponentTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r4
-	bl FUN_ov132_02144778
+	bl _ZN9CUtilGame15setPkActiveTeamEi
 	mov r0, r4
 	bl _ZN9CUtilGame16isCutsceneActiveEv
 	cmp r0, #0
 	beq _01FF8ABC
 	mov r0, r4
 	mov r1, #2
-	bl FUN_ov126_02136d84
+	bl _ZN9CUtilGame18recordPkKickResultEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _01FF8AB0:
 	mov r0, r4
 	mov r1, #0
-	bl FUN_ov132_02144778
+	bl _ZN9CUtilGame15setPkActiveTeamEi
 _01FF8ABC:
 	ldr r0, _01FF8BEC ; =0x0209A720
 	ldr r1, [r0, #0xe0]
@@ -407,7 +407,7 @@ _01FF8ABC:
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
 	mov r1, #5
-	bl FUN_ov132_0214478c
+	bl _ZN9CUtilGame10setPkPhaseEi
 	mov r0, r4
 	mov r1, #2
 	bl _ZN9CUtilGame17setMatchPlayStateEh
@@ -438,7 +438,7 @@ _01FF8B2C:
 _01FF8B64:
 	mov r0, r4
 	mov r1, #6
-	bl FUN_ov132_0214478c
+	bl _ZN9CUtilGame10setPkPhaseEi
 	mov r6, #3
 	mov r0, r4
 	mov r1, r6
@@ -455,7 +455,7 @@ _01FF8BA0:
 	mov r6, #7
 	mov r0, r4
 	mov r1, r6
-	bl FUN_ov132_0214478c
+	bl _ZN9CUtilGame10setPkPhaseEi
 	mov r0, r4
 	mov r1, #4
 	bl _ZN9CUtilGame17setMatchPlayStateEh
@@ -2314,7 +2314,7 @@ _01FFA594:
 	mov r0, r4
 	beq _01FFA620
 	mov r1, r5
-	bl FUN_ov132_0214478c
+	bl _ZN9CUtilGame10setPkPhaseEi
 	ldrb r0, [r11, #4]
 	cmp r0, #1
 	mov r0, r4
@@ -2325,12 +2325,12 @@ _01FFA618:
 	b _01FFA630
 _01FFA620:
 	mov r1, #8
-	bl FUN_ov132_0214478c
+	bl _ZN9CUtilGame10setPkPhaseEi
 	mov r0, r4
 _01FFA62C:
 	mov r1, r7
 _01FFA630:
-	bl FUN_ov132_02144778
+	bl _ZN9CUtilGame15setPkActiveTeamEi
 	mov r8, #0
 	mov r0, r4
 	mov r1, r8
@@ -2743,7 +2743,7 @@ _01FFAC4C: .word gFieldEnvData
 _01FFAC50: .word unk_0209A820
 _01FFAC54: .word unk_0208F6F0
 _01FFAC58: .word ov132_021602C0
-_01FFAC5C: .word unk_0209A0DC
+_01FFAC5C: .word gPkDebugEnable
 	arm_func_end _ZN9CUtilGame14initMatchStateEv
 
 	arm_func_start _ZN9CUtilGame12cleanupMatchEv
@@ -3275,7 +3275,7 @@ _01FFB394:
 	bne _01FFB3F0
 	mov r0, r9
 	bl _Z14GetUnitTeamIdxP4Unit
-	bl FUN_02040138
+	bl _Z23GetOpponentTeamIdxByIdxi
 	mvn r1, #0
 	str r1, [sp]
 	stmib sp, {r0, r11}
@@ -3517,7 +3517,7 @@ _01FFB6F4:
 	bl _Z18GetOpponentTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r10
-	bl FUN_ov132_02144854
+	bl _ZN9CUtilGame15getPkGoalkeeperEi
 	str r0, [sp, #0x20]
 	cmp r0, #0
 	ldrne r0, [r0, #0x84]

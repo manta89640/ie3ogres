@@ -2453,7 +2453,7 @@ _020BECC8:
 	ldr r0, _020BED24 ; 0x02099EF0
 	ldr r5, _020BED34 ; =0x00005810
 	ldr r0, [r0]
-	bl FUN_ov132_021458e4
+	bl _ZN9CUtilGame12isPkFinishedEv
 	mov r7, #1
 	cmp r0, #0
 	moveq r7, r6
@@ -4412,7 +4412,7 @@ _020C07E8:
 	b _020C0A64
 _020C0804:
 	ldr r0, [r7]
-	bl FUN_ov132_021458e4
+	bl _ZN9CUtilGame12isPkFinishedEv
 	cmp r0, #0
 	bne _020C08BC
 	ldr r9, _020C0A88 ; =gAudioPlayer
@@ -4959,11 +4959,11 @@ FUN_ov1_020c0f4c: ; 0x020C0F4C
 	beq _020C0FF0
 	ldr r5, _020C109C ; 0x02099EF0
 	ldr r0, [r5]
-	bl FUN_ov132_021458e4
+	bl _ZN9CUtilGame12isPkFinishedEv
 	cmp r0, #0
 	beq _020C0FE0
 	ldr r0, [r5]
-	bl FUN_ov132_02143c40
+	bl _ZN9CUtilGame17updatePkTurnStateEv
 	ldr r0, [r5]
 	mov r1, #0xc
 	bl _ZN9CUtilGame17setMatchPlayStateEh
@@ -4995,11 +4995,11 @@ _020C1000:
 	beq _020C1070
 	ldr r5, _020C109C ; 0x02099EF0
 	ldr r0, [r5]
-	bl FUN_ov132_021458e4
+	bl _ZN9CUtilGame12isPkFinishedEv
 	cmp r0, #0
 	beq _020C1060
 	ldr r0, [r5]
-	bl FUN_ov132_02143c40
+	bl _ZN9CUtilGame17updatePkTurnStateEv
 	ldr r0, [r5]
 	mov r1, #0xc
 	bl _ZN9CUtilGame17setMatchPlayStateEh
@@ -5067,7 +5067,7 @@ FUN_ov1_020c10a4: ; 0x020C10A4
 	cmp r0, #0
 	beq _020C1130
 	ldr r0, [r5]
-	bl FUN_ov132_02143c40
+	bl _ZN9CUtilGame17updatePkTurnStateEv
 	mov r0, r4
 	mov r1, #0x1b
 	bl FUN_ov1_020c05b0
@@ -5085,9 +5085,9 @@ _020C1144:
 	beq _020C11C0
 	ldr r5, _020C11D4 ; 0x02099EF0
 	ldr r0, [r5]
-	bl FUN_ov132_02143c40
+	bl _ZN9CUtilGame17updatePkTurnStateEv
 	ldr r0, [r5]
-	bl FUN_ov132_021458e4
+	bl _ZN9CUtilGame12isPkFinishedEv
 	cmp r0, #0
 	beq _020C11AC
 	ldr r0, [r5]
@@ -6770,12 +6770,12 @@ _020C2844:
 	bne _020C2C30
 	ldr r0, [r7]
 	mov r1, #8
-	bl FUN_ov132_0214478c
+	bl _ZN9CUtilGame10setPkPhaseEi
 	ldr r0, [r7]
 	mov r1, r8
 	bl _ZN9CUtilGame17setMatchPlayStateEh
 	ldr r0, [r7]
-	bl FUN_ov126_02136c44
+	bl _ZN9CUtilGame17prepareNextPkKickEv
 	ldr r0, [r7]
 	mov r1, #1
 	bl _ZN9CUtilGame17setMatchHudActiveEi
@@ -7800,7 +7800,7 @@ _020C368C:
 	cmp r0, #0
 	ldr r0, [r4]
 	movne r6, #1
-	bl FUN_ov132_021458e4
+	bl _ZN9CUtilGame12isPkFinishedEv
 	cmp r0, #0
 	bne _020C36C4
 	bl _Z14IsPlayPeriodPkv
@@ -12873,7 +12873,7 @@ _020C7E50:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, [r4]
 	mov r1, r5
-	bl FUN_ov126_02136d50
+	bl _ZN9CUtilGame27recordPkKickResultFromShootEP11ShootRecord
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020C7E98:
 	cmp r0, #0x12
@@ -13197,7 +13197,7 @@ _020C82E8:
 	ldr r0, [r4]
 	mov r2, r7
 _020C82F0:
-	bl FUN_ov126_02136eb4
+	bl _ZN9CUtilGame16setShootTeamFlagEii
 _020C82F4:
 	add r9, r9, #1
 	cmp r9, #2
@@ -13293,7 +13293,7 @@ _020C83B8:
 	ldr r5, _020C8838 ; 0x02099EF0
 	mov r1, r0
 	ldr r0, [r5]
-	bl FUN_ov132_02144778
+	bl _ZN9CUtilGame15setPkActiveTeamEi
 	ldr r0, [r5]
 	bl _ZN9CUtilGame14getBallZoneIdxEv
 	mov r8, r0
@@ -13305,7 +13305,7 @@ _020C83B8:
 	bl FUN_ov1_020cbf60
 	mov r1, r0
 	ldr r0, [r5]
-	bl FUN_ov132_0214478c
+	bl _ZN9CUtilGame10setPkPhaseEi
 	mov r0, #1
 	strb r0, [r9, #0x1d]
 _020C8480:
@@ -14371,7 +14371,7 @@ _020C936C:
 	mov r1, r4
 	mov r2, #1
 _020C9374:
-	bl FUN_ov126_02136eb4
+	bl _ZN9CUtilGame16setShootTeamFlagEii
 	add r0, r8, #0x10
 	bl FUN_ov1_020cbda8
 	ldr r1, _020C95E0 ; =0x020EAAFC
@@ -21852,7 +21852,7 @@ _020CF504:
 	cmp r1, #0
 	bne _020CF538
 	mov r1, r4
-	bl FUN_ov132_0214478c
+	bl _ZN9CUtilGame10setPkPhaseEi
 _020CF538:
 	mov r4, #1
 	strb r4, [r9, #0x1d]
@@ -23887,7 +23887,7 @@ _020D1150:
 	ldr r0, [r5]
 	mov r1, r6
 	mov r2, r7
-	bl FUN_ov126_02136eb4
+	bl _ZN9CUtilGame16setShootTeamFlagEii
 	b _020D11C8
 _020D11BC:
 	ldr r0, _020D1218 ; =gAudioPlayer
@@ -31589,7 +31589,7 @@ _020D7ED0:
 	ldr r0, [r0]
 	add r3, sp, #0
 	mov r1, r4
-	bl FUN_ov126_02136598
+	bl _ZN9CUtilGame18selectCpuPkCommandEiPiS0_
 	ldr r12, [sp, #4]
 	ldr r1, [sp]
 	ldr r0, _020D7F20 ; =0x020EAAFC
@@ -31645,7 +31645,7 @@ FUN_ov1_020d7f7c: ; 0x020D7F7C
 	ldr r0, [r3]
 	ldrh r2, [r2, #2]
 	ldr r3, [r12]
-	bl FUN_ov126_02136754
+	bl _ZN9CUtilGame17resolvePkCommandsEttii
 	mov r2, #0
 	ldr r0, _020D8038 ; =0x020AF81C
 	ldr r1, _020D803C ; =0x00010009
@@ -35585,7 +35585,7 @@ _020DB47C:
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r0, [r4]
 	mov r1, #8
-	bl FUN_ov132_0214478c
+	bl _ZN9CUtilGame10setPkPhaseEi
 	ldr r0, [r4]
 	mov r1, r6
 	bl _ZN9CUtilGame17setMatchPlayStateEh
@@ -48453,10 +48453,10 @@ _020E6860:
 	ldrb r1, [r6, #0x39]
 	strb r1, [r5, #0x99]
 	ldrb r1, [r6, #0x3a]
-	bl FUN_ov132_02144778
+	bl _ZN9CUtilGame15setPkActiveTeamEi
 	ldrb r1, [r6, #0x3b]
 	ldr r0, [r4]
-	bl FUN_ov132_0214478c
+	bl _ZN9CUtilGame10setPkPhaseEi
 	b _020E6D90
 _020E68A8:
 	add r0, r6, r8

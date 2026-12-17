@@ -1127,7 +1127,7 @@ _02125B58:
 	bl DC_FlushRange
 	add sp, sp, #0x118
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02125CE0: .word unk_0209C220
+_02125CE0: .word gPkDebugInput
 _02125CE4: .word gLogicThink
 _02125CE8: .word ov108_021272E4
 _02125CEC: .word ov108_02127350

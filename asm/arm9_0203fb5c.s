@@ -416,19 +416,19 @@ _Z20GetOpponentPitchSideP4Unit: ; 0x02040128
 	ldmfd sp!, {r3, pc}
 	arm_func_end _Z20GetOpponentPitchSideP4Unit
 
-	arm_func_start FUN_02040138
-FUN_02040138: ; 0x02040138
+	arm_func_start _Z23GetOpponentTeamIdxByIdxi
+_Z23GetOpponentTeamIdxByIdxi: ; 0x02040138
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	arm_func_end FUN_02040138
+	arm_func_end _Z23GetOpponentTeamIdxByIdxi
 
 	arm_func_start _Z18GetOpponentTeamIdxP4Unit
 _Z18GetOpponentTeamIdxP4Unit: ; 0x02040148
 	stmfd sp!, {r3, lr}
 	bl _Z14GetUnitTeamIdxP4Unit
-	bl FUN_02040138
+	bl _Z23GetOpponentTeamIdxByIdxi
 	ldmfd sp!, {r3, pc}
 	arm_func_end _Z18GetOpponentTeamIdxP4Unit
 

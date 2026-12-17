@@ -75,7 +75,8 @@ struct ShootRecord {
     u8 chainFlags;
     u8 chainStep;
     u8 shootMode;
-    u8 extra[2];
+    u8 keeperDir;
+    u8 extraPad;
     u8 shooterPowerLo;
     u8 keeperPowerLo;
     u8 powerHiBits;
@@ -216,6 +217,25 @@ public:
     void consumeUnitStamina(int costType, Unit *unit, const void *arg);
     void consumeCommandStamina(Unit *unit, s16 cmdId, ...);
 
+    BOOL selectCpuPkCommand(int teamIdx, int *outCmd, int *outDir);
+    int resolvePkCommands(u16 homeCmd, u16 awayCmd, int homeDir, int awayDir);
+    void calcPkTargetPos(Unit *keeper, FieldPos *outPos, int goalSide, int kickDir);
+    void initPkShootout(void);
+    BOOL prepareNextPkKick(void);
+    void recordPkKickResultFromShoot(ShootRecord *shootRec);
+    void recordPkKickResult(int result);
+    BOOL getCurrentPkState(SPkState *outState);
+    int getPkKickerList(int teamIdx, u16 *outUnitIds, int maxCount);
+    BOOL setPkKickerList(int teamIdx, const u16 *unitIds, int count);
+    void setShootTeamFlag(int teamIdx, int flag);
+    Unit *getPkGoalkeeper(int teamIdx);
+    BOOL isPkKeeperGuaranteedSave(int teamIdx);
+    void resetPkRoundState(int arg);
+    void updatePkTurnState(void);
+    BOOL isPkFinished(void);
+    void setPkActiveTeam(int teamIdx);
+    void setPkPhase(int phase);
+
     u8 getShootTeamFlag(int teamIdx);
     void setShootSelectedCmd(int teamIdx, int cmdId);
     int getShootSelectedCmd(int teamIdx);
@@ -280,7 +300,9 @@ private:
     fx32 shootTargetPos[2];
     u8 headerDataB[0x40];
     fx32 unitTargetPos[22][2];
-    u8 midDataA[0x34];
+    SPkState pkState;
+    SPkState prevPkState;
+    u8 midDataA[0x04];
     CThinkManager *thinkManager;
     u8 midDataB1[0x03];
     s8 shootRecordIdx;
@@ -290,9 +312,14 @@ private:
     ShootRecord *shootRecords;
     u32 shootRecordPad;
     AntiShootRecord *antiShootRecords;
-    u8 midDataB4[0x110];
+    u8 midDataB4a[0xE0];
+    u16 pkKickerIds[22];
+    u8 midDataB4b[0x04];
     int shootResult;
-    u8 midDataB5[0x46];
+    u8 midDataB5a[0x42];
+    u8 pkKickerCount;
+    u8 pkKickerIdx;
+    u8 midDataB5b[0x02];
     u8 matchRecordsDisabled;
     u8 midDataC[0x06];
     u8 ballControlFlag;
@@ -304,6 +331,7 @@ private:
     u8 tailDataB[0x214];
 };
 
+int GetOpponentTeamIdxByIdx(int teamIdx);
 int GetOpponentPitchSide(Unit *unit);
 int GetOpponentTeamIdx(Unit *unit);
 const fx32 *GetTeamGoalBounds(int sideIdx);

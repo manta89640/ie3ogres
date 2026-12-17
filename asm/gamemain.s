@@ -687,7 +687,7 @@ _0202AF38:
 _0202AF68: .word gDeltaTime
 _0202AF6C: .word unk_0209A0F8
 _0202AF70: .word gDebugFont
-_0202AF74: .word unk_0209A0DC
+_0202AF74: .word gPkDebugEnable
 _0202AF78: .word unk_0208FA10
 _0202AF7C: .word unk_020B5B08
 _0202AF80: .word unk_0209A3E0

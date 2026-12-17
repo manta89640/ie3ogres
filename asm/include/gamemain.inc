@@ -83,7 +83,7 @@
 .public FUN_0202a4d4
 .public FUN_0206f29c
 .public gDebugFont
-.public unk_0209A0DC
+.public gPkDebugEnable
 .public unk_0208FA10
 .public unk_0209A3E0
 .public gPlayLoader

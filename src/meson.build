@@ -76,6 +76,7 @@ ie3ogre_cpp += files(
     'playscreen/CSubPlayScreenAction.cpp',
     'playscreen/CSubPlayScreenActionMini.cpp',
     'playscreen/CSubPlayScreenClearMini.cpp',
+    'match/CUtilGamePk.cpp',
     'match/CUtilGameShoot.cpp',
     'match/CUtilGameMatchUtil.cpp',
     'titlescreen/CSubTitleScreenProfileEdit.cpp',

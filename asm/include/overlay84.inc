@@ -3,7 +3,7 @@
 .public _Z19IsTeamCpuControlledi
 .public FUN_ov16_020f0920
 .public _Z21GetWirelessRecvPacketii
-.public FUN_ov126_02136e84
+.public _ZN9CUtilGame15setPkKickerListEiPKti
 .public gWirelessUtil
 .public gUtilGame
 .public _Z14GetUserTeamIdxv
@@ -81,8 +81,8 @@
 .public _ZN4Unit10isHomeSideEv
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN12C3DPlaneCtrl8setDepthEiij
-.public FUN_ov126_02136ac4
-.public FUN_ov126_02136e50
+.public _ZN9CUtilGame14initPkShootoutEv
+.public _ZN9CUtilGame15getPkKickerListEiPti
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_ov16_0210f47c
 .public gAudioPlayer
@@ -117,7 +117,7 @@
 .public FUN_02057c60
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _ZN9BallState12setBallStateEi
-.public FUN_ov126_02133b8c
+.public _ZN9CUtilGame17resetPkRoundStateEi
 .public _ZN9CUtilGame15startMatchClockEv
 .public gBall
 .public _ZdlPv

@@ -120,7 +120,7 @@
 .public FUN_ov131_0213c764
 .public unk_020A108A
 .public gUtilLogic
-.public unk_0209C220
+.public gPkDebugInput
 .public _Znwm
 .public printf
 .public abort

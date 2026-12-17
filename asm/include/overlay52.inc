@@ -49,7 +49,7 @@
 .public FUN_0204bc4c
 .public FS_CloseFile
 .public _ZN10CAllocator10deallocateEPv
-.public unk_0209C220
+.public gPkDebugInput
 .public gAllocator
 .public FUN_020509d8
 .public FUN_020508fc

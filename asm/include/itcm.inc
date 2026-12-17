@@ -4,7 +4,7 @@
 .public FX_SinCosTable_
 .public _ZN9CUtilGame21getCurrentShootRecordEv
 .public _ZN9CUtilGame14isEventPlayingEv
-.public FUN_02040138
+.public _Z23GetOpponentTeamIdxByIdxi
 .public FUN_ov132_02143cd0
 .public _Z17GetTeamGoalBoundsi
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
@@ -14,10 +14,10 @@
 .public FUN_ov132_021447c8
 .public FUN_ov132_02145374
 .public _ZN9CUtilGame14getBallZoneIdxEv
-.public FUN_ov132_0214478c
+.public _ZN9CUtilGame10setPkPhaseEi
 .public _ZN9CUtilGame17setMatchPlayStateEh
 .public _Z18GetOpponentTeamIdxP4Unit
-.public FUN_ov132_02144778
+.public _ZN9CUtilGame15setPkActiveTeamEi
 .public FUN_ov132_0214fda0
 .public gLogicThink
 .public gBall
@@ -30,7 +30,7 @@
 .public _Z17IsFieldPosInvalidPKv
 .public FUN_ov132_0213f644
 .public _ZN9CUtilGame16isCutsceneActiveEv
-.public FUN_ov126_02136d84
+.public _ZN9CUtilGame18recordPkKickResultEi
 .public _ZN11CLogicThink12FUN_020731a4Ev
 .public FUN_ov126_0212d4b4
 .public _Z16GetUnitPitchSideP4Unit
@@ -159,7 +159,7 @@
 .public unk_0209A820
 .public unk_0208F6F0
 .public ov132_021602C0
-.public unk_0209A0DC
+.public gPkDebugEnable
 .public FUN_ov132_02152b58
 .public FUN_020726d0
 .public FUN_02074580
@@ -214,7 +214,7 @@
 .public FUN_ov132_0214496c
 .public FUN_ov132_0213f5d4
 .public FUN_ov126_0212f36c
-.public FUN_ov132_02144854
+.public _ZN9CUtilGame15getPkGoalkeeperEi
 .public FUN_ov132_021408a4
 .public _Z21GetUnitPitchSideByIdxi
 .public _ZN12CDistanceMap15distanceBetweenEP7VecFx32S1_

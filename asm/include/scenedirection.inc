@@ -276,7 +276,7 @@
 .public _ZN9CUtilGame16isCutsceneActiveEv
 .public _ZN9CUtilGame12getTeamScoreEi
 .public FUN_ov132_02143c34
-.public FUN_ov132_02143c40
+.public _ZN9CUtilGame17updatePkTurnStateEv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _Z16IsLocalLinkMatchv
 .public gLogicThink
