@@ -6,10 +6,10 @@ import { commandScreens } from "./hissatsu.js";
 import { teamScreens } from "./team.js";
 
 const SCREENS = { players: playerScreens, commands: commandScreens, teams: teamScreens };
-const prefs = Object.assign({ open: true, scale: 2, layout: "stack", view: {} }, JSON.parse(localStorage.getItem("ie3-mockup") || "{}"));
+const prefs = Object.assign({ open: true, scale: 2, layout: "stack", view: {}, level: 50 }, JSON.parse(localStorage.getItem("ie3-mockup") || "{}"));
 const savePrefs = () => localStorage.setItem("ie3-mockup", JSON.stringify(prefs));
 
-let pane, canvases, viewSelect, note, drawn = { top: null, bottom: null };
+let pane, canvases, viewSelect, levelInput, note, drawn = { top: null, bottom: null };
 let pending = false, drawing = Promise.resolve();
 
 function make(tag, attrs = {}, ...children) {
@@ -27,6 +27,9 @@ function buildPane() {
   canvases = { top: make("canvas", { width: WIDTH, height: HEIGHT, title: "Top screen" }),
     bottom: make("canvas", { width: WIDTH, height: HEIGHT, title: "Bottom screen" }) };
   viewSelect = make("select", { onchange: () => { prefs.view[S.tab] = viewSelect.value; savePrefs(); schedule(); } });
+  levelInput = make("input", { type: "number", min: 1, max: 99, title: "Level the stats are shown at", class: "mockup-level",
+    onchange: () => { prefs.level = Math.max(1, Math.min(99, Number(levelInput.value) || 1)); levelInput.value = prefs.level; savePrefs(); schedule(); } });
+  levelInput.value = prefs.level;
   const scale = make("select", { title: "Pixel scale", onchange: () => { prefs.scale = Number(scale.value); savePrefs(); applyPrefs(); } },
     ...[1, 2, 3, 4].map(n => make("option", { value: n }, `${n}x`)));
   scale.value = prefs.scale;
@@ -39,7 +42,8 @@ function buildPane() {
   const screens = make("div", { class: "mockup-screens" },
     make("div", { class: "mockup-screen top" }, canvases.top), make("div", { class: "mockup-screen bottom" }, canvases.bottom));
   pane = make("aside", { id: "mockup-pane" },
-    make("div", { class: "mockup-bar" }, toggle, make("span", { class: "mockup-title" }, "In-game mockup"), viewSelect, scale, layout),
+    make("div", { class: "mockup-bar" }, toggle, make("span", { class: "mockup-title" }, "In-game mockup"), viewSelect,
+      make("label", { class: "mockup-level-label" }, "Lv", levelInput), scale, layout),
     screens, note);
   for (const [name, canvas] of Object.entries(canvases)) {
     canvas.addEventListener("click", e => clickScreen(name, e));
@@ -120,9 +124,10 @@ async function draw() {
   if (!list || !list.length || !prefs.open) return;
   const view = syncViews(list);
   const item = currentItem();
+  levelInput.parentNode.style.display = view.usesLevel ? "" : "none";
   const top = new Screen(), bottom = new Screen();
   try {
-    note.textContent = item ? (await view.draw(top, bottom, item)) || "" : "Select an entry.";
+    note.textContent = item ? (await view.draw(top, bottom, item, { level: prefs.level })) || "" : "Select an entry.";
   } catch (error) {
     note.textContent = `Mockup error: ${error.message}`;
     console.error(error);

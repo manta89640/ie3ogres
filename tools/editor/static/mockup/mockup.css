@@ -12,3 +12,5 @@
 #mockup-pane.closed .mockup-bar > :not(.mockup-toggle), #mockup-pane.closed .mockup-screens, #mockup-pane.closed .mockup-note { display: none; }
 .field.mockup-flash { animation: mockup-flash 1.2s ease-out; }
 @keyframes mockup-flash { from { background: #ffe58a; box-shadow: 0 0 0 4px #ffe58a; } to { background: transparent; box-shadow: 0 0 0 4px transparent; } }
+#mockup-pane .mockup-level-label { display: flex; align-items: center; gap: 3px; font-size: 12px; }
+#mockup-pane .mockup-level { width: 48px; font: inherit; font-size: 12px; padding: 2px 4px; border-radius: 3px; border: 1px solid #555; background: #3a3f47; color: #eee; }
