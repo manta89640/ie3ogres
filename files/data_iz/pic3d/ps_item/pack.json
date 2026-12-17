@@ -1,0 +1,21 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "PIDN_B00.PAC_", "file": "PIDN_B00.png"},
+        {"name": "PIDN_B01.PAC_", "file": "PIDN_B01.png"},
+        {"name": "PIDN_B03.PAC_", "file": "PIDN_B03.png"},
+        {"name": "PIDN_B04.PAC_", "file": "PIDN_B04.png"},
+        {"name": "PIDN_B06.PAC_", "file": "PIDN_B06.png"},
+        {"name": "PIDN_BG00.PAC_", "file": "PIDN_BG00.png"},
+        {"name": "PIDN_BG01.PAC_", "file": "PIDN_BG01.png"},
+        {"name": "PIDN_C00.PAC_", "file": "PIDN_C00.png"},
+        {"name": "PIDN_N00.PAC_", "file": "PIDN_N00.png"},
+        {"name": "PIDN_N01.PAC_", "file": "PIDN_N01.png"},
+        {"name": "PIDN_N02.PAC_", "file": "PIDN_N02.png"},
+        {"name": "PIDN_N03.PAC_", "file": "PIDN_N03.png"},
+        {"name": "PIDN_W00.PAC_", "file": "PIDN_W00.png"},
+        {"name": "PIDN_W20.PAC_", "file": "PIDN_W20.png"},
+        {"name": "PIDN_W21.PAC_", "file": "PIDN_W21.png"},
+        {"name": "PIDN_W22.PAC_", "file": "PIDN_W22.png"}
+    ]
+}

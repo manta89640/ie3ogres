@@ -1,0 +1,28 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "INDN_B00.PAC_", "file": "INDN_B00.png"},
+        {"name": "INDN_B01.PAC_", "file": "INDN_B01.png"},
+        {"name": "INDN_B02.PAC_", "file": "INDN_B02.png"},
+        {"name": "INDN_B03.PAC_", "file": "INDN_B03.png"},
+        {"name": "INDN_B04.PAC_", "file": "INDN_B04.png"},
+        {"name": "INDN_B05.PAC_", "file": "INDN_B05.png"},
+        {"name": "INDN_B06.PAC_", "file": "INDN_B06.png"},
+        {"name": "INDN_B08.PAC_", "file": "INDN_B08.png"},
+        {"name": "INDN_BG00.PAC_", "file": "INDN_BG00.png"},
+        {"name": "INDN_BG01.PAC_", "file": "INDN_BG01.png"},
+        {"name": "INDN_N00.PAC_", "file": "INDN_N00.png"},
+        {"name": "INDN_N01.PAC_", "file": "INDN_N01.png"},
+        {"name": "INDN_N02.PAC_", "file": "INDN_N02.png"},
+        {"name": "INDN_T01.PAC_", "file": "INDN_T01.png"},
+        {"name": "INDN_W00.PAC_", "file": "INDN_W00.png"},
+        {"name": "INDN_W01.PAC_", "file": "INDN_W01.png"},
+        {"name": "INDN_W02.PAC_", "file": "INDN_W02.png"},
+        {"name": "INDN_W03.PAC_", "file": "INDN_W03.png"},
+        {"name": "INDN_W04.PAC_", "file": "INDN_W04.png"},
+        {"name": "INDN_W05.PAC_", "file": "INDN_W05.png"},
+        {"name": "INDN_W06.PAC_", "file": "INDN_W06.png"},
+        {"name": "INDN_W08.PAC_", "file": "INDN_W08.png"},
+        {"name": "INDN_Y00.PAC_", "file": "INDN_Y00.png"}
+    ]
+}

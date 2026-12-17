@@ -1,0 +1,14 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "MADNC001.PAC_", "file": "MADNC001.png"},
+        {"name": "MADNE001.PAC_", "file": "MADNE001.png"},
+        {"name": "MADNG024.PAC_", "file": "MADNG024.png"},
+        {"name": "MADNP221.PAC_", "file": "MADNP221.png"},
+        {"name": "MADNP222.PAC_", "file": "MADNP222.png"},
+        {"name": "MADNP223.PAC_", "file": "MADNP223.png"},
+        {"name": "MADNP224.PAC_", "file": "MADNP224.png"},
+        {"name": "MADNP225.PAC_", "file": "MADNP225.png"},
+        {"name": "MADNR002.PAC_", "file": "MADNR002.png"}
+    ]
+}

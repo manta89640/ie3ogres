@@ -8,7 +8,10 @@ NitroFS bytes at build time. The "Filesystem Checksums" test verifies every rebu
 | Container | Layout | Built by |
 |---|---|---|
 | PKB/PKH, code-indexed (`PackNum 20080626`, type 0) | 0x30-byte header, `(code, offset, size)` sorted by code; entries 0xFF-padded to 16; header field 0x1C = largest packed entry rounded to 16 | `pack archive` |
-| PKB/PKH, hashed names (no header) | `(crc32(lowercase name), offset, size, LZ header or 0)` sorted by CRC; pkb holds entries in case-insensitive name order | `pack archive` |
+| PKB/PKH, code + size (type 2) | same header with a fixed `entry_size` stride: entry `i` sits at `i * entry_size`, 0xFF-padded | `pack archive` |
+| PKB/PKH, hashed names (no header) | `(crc32(lowercase name), offset, size, LZ header or 0)` sorted by CRC; the pkb holds entries in manifest order | `pack archive` |
+| SFP pair (`.SPD` data + `.SPL` names) | SPL: 0x20 header, `(name offset, size, offset / 0x20, 0)` records, NUL-terminated names, unpadded; SPD: zeros up to 0x400, entries 0x20-aligned with zero padding | `pack archive` |
+| texture pac (bitmap, palette, cells) | pac of 3: 4bpp or 8bpp texels, BGR555 palette, cell metadata (`count, s, t, format`, `x, y, w, h` per cell, optional trailer) | PNG + optional `.json`, `image -c --type BPM` |
 | pac | `count`, `count` x `(offset, size)`, then total minus header size; header 0xFF-padded to 0x20; each file starts at the next 0x20 boundary, the last one is not padded | `pack` (directory source) |
 | LZ10 (`0x10`) | Nintendo LZ77: 4096-byte window, matches 3..18 bytes | `CompressLZ` |
 
@@ -21,20 +24,36 @@ it exactly with hash chains. Every LZ entry in model and effect3d round-trips by
 
 An archive `dir/name.pkb` + `name.pkh` becomes the directory `dir/name/` with:
 
-- `pack.json`: `"format"` (`code_offset_size` or `hashed_names`), `"compress"` (code-indexed
-  archives) or a trailing `_` on each name (hashed archives, as in the game's `foo.nsbmd_`), the
-  map-name hash parameters `name_mask`/`name_size` when the header has them, and one entry per
-  line: `{"code": ..., "file": ...}` or `{"name": ..., "file": ...}`.
+- `pack.json`: `"format"` (`code_offset_size`, `code_size`, `hashed_names` or `sfp_pair`),
+  `"compress"` (code-indexed archives) or a trailing `_` on each name (named archives, as in the
+  game's `foo.nsbmd_`), the header values the game does not derive (`entry_size`, `name_mask`,
+  `name_size`, `unused_header_value`), and one entry per line: `{"code": ..., "file": ...}` or
+  `{"name": ..., "file": ...}`. Hashed entries whose name could not be recovered are stored as
+  `{"code": ..., "file": "<crc>.png", "compress": true}`; an SFP record with no data is
+  `{"name": ""}`.
 - one uncompressed file per entry, named after the game's own pattern (`pcm%06d%02d`,
   `p%cb%02d%02d%02d`, `mo%04d`, ...), with an extension from its magic: `.nsbmd`, `.nsbtx`,
-  `.nsbca`, `.nsbma`, `.nsbta`, `.nsbtp`, `.ctb`, `.efct`, `.bcd`.
+  `.nsbca`, `.nsbma`, `.nsbta`, `.nsbtp`, `.ctb`, `.efct`, `.bcd`; texture pacs are `.png`.
 - a pac entry is a directory `foo.pac/` of numbered slots `00.ctb`, `01.nsbca`, ...; empty slots
   are zero-length `NN.bin` files and must be kept, because the slot index is what the game reads.
 
 A loose compressed file (`body_no.pac_`, `ball0010.nsbmd_`) is stored the same way without the
-trailing `_` and built with `pack file SOURCE OUTPUT --compress`.
+trailing `_` and built with `pack file SOURCE OUTPUT --compress`; a loose texture pac is a PNG
+built by `image -c --type BPM`, then `compression -c`.
 
-Converted so far: `files/data_iz/model/{char,obj,pac}` and `files/data_iz/effect3d`.
+Textures are indexed PNGs whose palette is the texture's palette, entry for entry. A `.json` next
+to the PNG holds the cell metadata (`GXTexSizeS/T`, `GXTexFmt`, `Cells`, optional `Trailer`) and is
+only written when it differs from what the encoder infers (one cell covering the whole image, 8bpp
+when the palette has more than 16 colors). Keep the palette size and format when editing.
+
+Converted so far: `files/data_iz/model/{char,obj,pac}`, `files/data_iz/effect3d` and
+`files/data_iz/pic3d` (with `pic3d/script`).
+
+Kept as raw pac directories because no PNG reproduces them: `pic3d/script/pdn_b03.pac` (32 bytes of
+texels under a 256x256 header), four `pic3d/gmap01|gmap02` entries with an empty metadata slot,
+`explain/EXDN_B00`, `menu_equip/SBD_N05`, `phone/KLDN_F01` and `replaceunit/fb8951e9`. 29 hashed
+entries (all 27 of `pic3d/replaceunit`, one each in `pic3d/common` and `pic3d/script/mbv_c`) keep
+CRC names because no name reproduces their hash yet.
 
 ## Adding or editing an asset
 
@@ -49,6 +68,8 @@ Converted so far: `files/data_iz/model/{char,obj,pac}` and `files/data_iz/effect
 
 ## Converting more archives
 
-`tools/fork/unpack_archives.py PATH... [--remove]` unpacks `.pkb` archives and loose LZ files,
+`tools/fork/unpack_archives.py PATH... [--png] [--names FILE] [--remove]` unpacks `.pkb` and
+`.SPD` archives and loose LZ files, writes texture pacs as PNG where that is exact (`--png`),
 repacks each with `build/tools/ie3tools/pack` and only deletes the original (`--remove`) when the
-repacked bytes are identical. Then write the `meson.build` and run `make`.
+repacked bytes are identical. Hashed names come from built-in patterns plus `--names`. Then write
+the `meson.build` and run `make`.

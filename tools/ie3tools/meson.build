@@ -14,6 +14,7 @@ zlib_dep = dependency('zlib', native: true)
 image_exe = executable('image',
     sources: [
         'image.cpp',
+        'image_main.cpp',
         'spng/spng.c',
     ],
     cpp_args: [
@@ -28,7 +29,9 @@ image_exe = executable('image',
 pack_exe = executable('pack',
     sources: [
         'compression.cpp',
+        'image.cpp',
         'pack.cpp',
+        'spng/spng.c',
     ],
     cpp_args: [
         '-std=c++20',

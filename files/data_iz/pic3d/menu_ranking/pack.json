@@ -1,0 +1,13 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "RCDN_B01.PAC_", "file": "RCDN_B01.png"},
+        {"name": "RCDN_B02.PAC_", "file": "RCDN_B02.png"},
+        {"name": "RCDN_B03.PAC_", "file": "RCDN_B03.png"},
+        {"name": "RCDN_BG01.PAC_", "file": "RCDN_BG01.png"},
+        {"name": "RCDN_BG02.PAC_", "file": "RCDN_BG02.png"},
+        {"name": "RCDN_BG03.PAC_", "file": "RCDN_BG03.png"},
+        {"name": "RCDN_T01.PAC_", "file": "RCDN_T01.png"},
+        {"name": "RCDN_T02.PAC_", "file": "RCDN_T02.png"}
+    ]
+}

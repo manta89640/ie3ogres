@@ -1,0 +1,23 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "PSDN_B03.PAC_", "file": "PSDN_B03.png"},
+        {"name": "PSDN_B04.PAC_", "file": "PSDN_B04.png"},
+        {"name": "PSDN_B05.PAC_", "file": "PSDN_B05.png"},
+        {"name": "PSDN_B06.PAC_", "file": "PSDN_B06.png"},
+        {"name": "PSDN_B07.PAC_", "file": "PSDN_B07.png"},
+        {"name": "PSDN_BG01.PAC_", "file": "PSDN_BG01.png"},
+        {"name": "PSDN_BG02.PAC_", "file": "PSDN_BG02.png"},
+        {"name": "PSDN_C15.PAC_", "file": "PSDN_C15.png"},
+        {"name": "PSDN_F10.PAC_", "file": "PSDN_F10.png"},
+        {"name": "PSDN_F12.PAC_", "file": "PSDN_F12.png"},
+        {"name": "PSDN_I00.PAC_", "file": "PSDN_I00.png"},
+        {"name": "PSDN_T01.PAC_", "file": "PSDN_T01.png"},
+        {"name": "PSDN_T02.PAC_", "file": "PSDN_T02.png"},
+        {"name": "PSDN_W15.PAC_", "file": "PSDN_W15.png"},
+        {"name": "PSDN_W16.PAC_", "file": "PSDN_W16.png"},
+        {"name": "PSDN_W20.PAC_", "file": "PSDN_W20.png"},
+        {"name": "PSDN_W21.PAC_", "file": "PSDN_W21.png"},
+        {"name": "PSDN_W22.PAC_", "file": "PSDN_W22.png"}
+    ]
+}

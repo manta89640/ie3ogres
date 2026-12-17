@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <iostream>
 #include <bit>
+#include <vector>
 
 #include "spng/spng.h"
 
@@ -57,7 +58,7 @@ inline void GetTexSizeST(int width, int height, TexSizeS *s, TexSizeT *t) {
     *t = static_cast<TexSizeT>(std::countr_zero(std::bit_ceil(static_cast<unsigned>(std::max(height, 8)))) - 3);
 }
 
-TexFmt GetTexFmt(int count) {
+inline TexFmt GetTexFmt(int count) {
     // only pltt16 and pltt256 are supported by the game right now (and pltt4 but i never saw any)
     if (count > 16) {
         return TEXFMT_PLTT256;
@@ -176,4 +177,5 @@ bool ImageToPac(Image *image,
                 uint16_t *screen, size_t screen_size,
                 PAC::Metadata *metadata, size_t metadata_size,
                 PAC::Type type, void *&dest, size_t *dest_size);
+bool PngToTexturePac(const char *path, std::vector<uint8_t> &pac);
 

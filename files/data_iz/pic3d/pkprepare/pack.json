@@ -1,0 +1,12 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "PKDN_B00.PAC_", "file": "PKDN_B00.png"},
+        {"name": "PKDN_BG00.PAC_", "file": "PKDN_BG00.png"},
+        {"name": "PKDN_BG01.PAC_", "file": "PKDN_BG01.png"},
+        {"name": "PKDN_C03.PAC_", "file": "PKDN_C03.png"},
+        {"name": "PKDN_W00.PAC_", "file": "PKDN_W00.png"},
+        {"name": "PLY_S00.PAC_", "file": "PLY_S00.png"},
+        {"name": "WC_MSG.PAC_", "file": "WC_MSG.png"}
+    ]
+}

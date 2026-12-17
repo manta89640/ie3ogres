@@ -1,0 +1,17 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "ELDN_B01.PAC_", "file": "ELDN_B01.png"},
+        {"name": "ELDN_B02.PAC_", "file": "ELDN_B02.png"},
+        {"name": "ELDN_B04.PAC_", "file": "ELDN_B04.png"},
+        {"name": "ELDN_BG01.PAC_", "file": "ELDN_BG01.png"},
+        {"name": "ELDN_C00.PAC_", "file": "ELDN_C00.png"},
+        {"name": "ELDN_F01.PAC_", "file": "ELDN_F01.png"},
+        {"name": "ELDN_N00.PAC_", "file": "ELDN_N00.png"},
+        {"name": "ELDN_W00.PAC_", "file": "ELDN_W00.png"},
+        {"name": "ELDN_W01.PAC_", "file": "ELDN_W01.png"},
+        {"name": "ELDN_W02.PAC_", "file": "ELDN_W02.png"},
+        {"name": "ELDN_W03.PAC_", "file": "ELDN_W03.png"},
+        {"name": "ELDN_W04.PAC_", "file": "ELDN_W04.png"}
+    ]
+}

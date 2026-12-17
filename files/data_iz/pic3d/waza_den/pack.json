@@ -1,0 +1,22 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "MMDN_B00.PAC_", "file": "MMDN_B00.png"},
+        {"name": "MMDN_B02.PAC_", "file": "MMDN_B02.png"},
+        {"name": "MMDN_B03.PAC_", "file": "MMDN_B03.png"},
+        {"name": "WDDN_BG00.PAC_", "file": "WDDN_BG00.png"},
+        {"name": "WDDN_C00.PAC_", "file": "WDDN_C00.png"},
+        {"name": "WDDN_C01.PAC_", "file": "WDDN_C01.png"},
+        {"name": "WDDN_I00.PAC_", "file": "WDDN_I00.png"},
+        {"name": "WDDN_N00.PAC_", "file": "WDDN_N00.png"},
+        {"name": "WDDN_W00.PAC_", "file": "WDDN_W00.png"},
+        {"name": "WDDN_W01.PAC_", "file": "WDDN_W01.png"},
+        {"name": "WDDN_W02.PAC_", "file": "WDDN_W02.png"},
+        {"name": "WDDN_W03.PAC_", "file": "WDDN_W03.png"},
+        {"name": "WDDN_W04.PAC_", "file": "WDDN_W04.png"},
+        {"name": "WDDN_W05.PAC_", "file": "WDDN_W05.png"},
+        {"name": "WDDN_W06.PAC_", "file": "WDDN_W06.png"},
+        {"name": "WDDN_Z00.PAC_", "file": "WDDN_Z00.png"},
+        {"name": "WDDN_Z01.PAC_", "file": "WDDN_Z01.png"}
+    ]
+}

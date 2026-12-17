@@ -1,0 +1,30 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "SBD_A00.PAC_", "file": "SBD_A00.png"},
+        {"name": "SBD_B00.PAC_", "file": "SBD_B00.png"},
+        {"name": "SBD_B02.PAC_", "file": "SBD_B02.png"},
+        {"name": "SBD_B05.PAC_", "file": "SBD_B05.png"},
+        {"name": "SBD_B07.PAC_", "file": "SBD_B07.png"},
+        {"name": "SBD_B08.PAC_", "file": "SBD_B08.png"},
+        {"name": "SBD_B09.PAC_", "file": "SBD_B09.png"},
+        {"name": "SBD_B10.PAC_", "file": "SBD_B10.png"},
+        {"name": "SBD_B30.PAC_", "file": "SBD_B30.png"},
+        {"name": "SBD_C00.PAC_", "file": "SBD_C00.png"},
+        {"name": "SBD_C10.PAC_", "file": "SBD_C10.png"},
+        {"name": "SBD_C20.PAC_", "file": "SBD_C20.png"},
+        {"name": "SBD_I00.PAC_", "file": "SBD_I00.png"},
+        {"name": "SBD_I01.PAC_", "file": "SBD_I01.png"},
+        {"name": "SBD_I02.PAC_", "file": "SBD_I02.png"},
+        {"name": "SBD_N02.PAC_", "file": "SBD_N02.png"},
+        {"name": "SBD_N03.PAC_", "file": "SBD_N03.png"},
+        {"name": "SBD_N04.PAC_", "file": "SBD_N04.png"},
+        {"name": "SBD_N05.PAC_", "file": "SBD_N05.pac"},
+        {"name": "SBD_W00.PAC_", "file": "SBD_W00.png"},
+        {"name": "SBD_W01.PAC_", "file": "SBD_W01.png"},
+        {"name": "SBD_W10.PAC_", "file": "SBD_W10.png"},
+        {"name": "SBD_W11.PAC_", "file": "SBD_W11.png"},
+        {"name": "SBD_W20.PAC_", "file": "SBD_W20.png"},
+        {"name": "SBD_W30.PAC_", "file": "SBD_W30.png"}
+    ]
+}

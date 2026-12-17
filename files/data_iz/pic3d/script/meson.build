@@ -293,15 +293,18 @@ foreach png : png_files
     )
 endforeach
 
-prebuilt_files = [
-    'mbv_c.pkb',
-    'mbv_c.pkh',
-    'tcv_c.pkb',
-    'tcv_c.pkh',
+pack_archives = [
+    'mbv_c',
+    'tcv_c',
 ]
 
-foreach f : prebuilt_files
-    nitrofs_files += fs.copyfile(f)
+foreach name : pack_archives
+    nitrofs_files += custom_target(name + '_pack',
+        input: name / 'pack.json',
+        output: [name + '.pkb', name + '.pkh'],
+        depfile: name + '.pkb.d',
+        command: [pack_exe, 'archive', '@INPUT@', '@OUTPUT0@', '@OUTPUT1@', '--depfile', '@DEPFILE@'],
+    )
 endforeach
 
 nitrofs_files += custom_target('pdn_b03_pack',

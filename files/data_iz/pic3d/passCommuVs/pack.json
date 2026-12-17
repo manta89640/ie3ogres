@@ -1,0 +1,7 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "SRD_B21.PAC_", "file": "SRD_B21.png"},
+        {"name": "SRD_C40.PAC_", "file": "SRD_C40.png"}
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "TKDN_B00.PAC_", "file": "TKDN_B00.png"},
+        {"name": "TKDN_B10.PAC_", "file": "TKDN_B10.png"},
+        {"name": "TKDN_B11.PAC_", "file": "TKDN_B11.png"},
+        {"name": "TKDN_C00.PAC_", "file": "TKDN_C00.png"},
+        {"name": "TKDN_C01.PAC_", "file": "TKDN_C01.png"},
+        {"name": "TKDN_I00.PAC_", "file": "TKDN_I00.png"},
+        {"name": "TKDN_N04.PAC_", "file": "TKDN_N04.png"},
+        {"name": "TKDN_N05.PAC_", "file": "TKDN_N05.png"},
+        {"name": "TKDN_T00.PAC_", "file": "TKDN_T00.png"},
+        {"name": "TKDN_W03.PAC_", "file": "TKDN_W03.png"},
+        {"name": "TKDN_W04.PAC_", "file": "TKDN_W04.png"},
+        {"name": "TKDN_W10.PAC_", "file": "TKDN_W10.png"},
+        {"name": "TKDN_W11.PAC_", "file": "TKDN_W11.png"},
+        {"name": "TKDN_W12.PAC_", "file": "TKDN_W12.png"},
+        {"name": "WDDN_N00.PAC_", "file": "WDDN_N00.png"}
+    ]
+}

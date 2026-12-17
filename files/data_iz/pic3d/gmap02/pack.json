@@ -1,0 +1,22 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "MADNC001.PAC_", "file": "MADNC001.png"},
+        {"name": "MADNC01.PAC_", "file": "MADNC01.pac"},
+        {"name": "MADNE001.PAC_", "file": "MADNE001.png"},
+        {"name": "MADNE01.PAC_", "file": "MADNE01.pac"},
+        {"name": "MADNG002.PAC_", "file": "MADNG002.png"},
+        {"name": "MADNP011.PAC_", "file": "MADNP011.png"},
+        {"name": "MADNP012.PAC_", "file": "MADNP012.png"},
+        {"name": "MADNP013.PAC_", "file": "MADNP013.png"},
+        {"name": "MADNP014.PAC_", "file": "MADNP014.png"},
+        {"name": "MADNP015.PAC_", "file": "MADNP015.png"},
+        {"name": "MADNP016.PAC_", "file": "MADNP016.png"},
+        {"name": "MADNP017.PAC_", "file": "MADNP017.png"},
+        {"name": "MADNP018.PAC_", "file": "MADNP018.png"},
+        {"name": "MADNP019.PAC_", "file": "MADNP019.png"},
+        {"name": "MADNP025.PAC_", "file": "MADNP025.png"},
+        {"name": "MADNR001.PAC_", "file": "MADNR001.png"},
+        {"name": "MADNR01.PAC_", "file": "MADNR01.pac"}
+    ]
+}

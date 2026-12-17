@@ -1,0 +1,9 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "MVDN_B01.PAC_", "file": "MVDN_B01.png"},
+        {"name": "MVDN_B02.PAC_", "file": "MVDN_B02.png"},
+        {"name": "MVDN_BG1.PAC_", "file": "MVDN_BG1.png"},
+        {"name": "MVDN_C01.PAC_", "file": "MVDN_C01.png"}
+    ]
+}

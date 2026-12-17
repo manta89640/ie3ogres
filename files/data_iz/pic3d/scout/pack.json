@@ -1,0 +1,30 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "HKDN_B00.PAC_", "file": "HKDN_B00.png"},
+        {"name": "HKDN_N00.PAC_", "file": "HKDN_N00.png"},
+        {"name": "HKDN_W00.PAC_", "file": "HKDN_W00.png"},
+        {"name": "HKDN_W01.PAC_", "file": "HKDN_W01.png"},
+        {"name": "HKDN_W02.PAC_", "file": "HKDN_W02.png"},
+        {"name": "HKDN_W03.PAC_", "file": "HKDN_W03.png"},
+        {"name": "SCDN_B00.PAC_", "file": "SCDN_B00.png"},
+        {"name": "SCDN_B02.PAC_", "file": "SCDN_B02.png"},
+        {"name": "SCDN_B05.PAC_", "file": "SCDN_B05.png"},
+        {"name": "SCDN_B06.PAC_", "file": "SCDN_B06.png"},
+        {"name": "SCDN_BG00.PAC_", "file": "SCDN_BG00.png"},
+        {"name": "SCDN_C00.PAC_", "file": "SCDN_C00.png"},
+        {"name": "SCDN_C02.PAC_", "file": "SCDN_C02.png"},
+        {"name": "SCDN_N00.PAC_", "file": "SCDN_N00.png"},
+        {"name": "SCDN_T00.PAC_", "file": "SCDN_T00.png"},
+        {"name": "SCDN_W02.PAC_", "file": "SCDN_W02.png"},
+        {"name": "SCDN_W03.PAC_", "file": "SCDN_W03.png"},
+        {"name": "SCDN_W04.PAC_", "file": "SCDN_W04.png"},
+        {"name": "SCDN_W05.PAC_", "file": "SCDN_W05.png"},
+        {"name": "SCDN_W07.PAC_", "file": "SCDN_W07.png"},
+        {"name": "SCDN_W08.PAC_", "file": "SCDN_W08.png"},
+        {"name": "SCDN_W09.PAC_", "file": "SCDN_W09.png"},
+        {"name": "SCDN_W10.PAC_", "file": "SCDN_W10.png"},
+        {"name": "SCDN_W12.PAC_", "file": "SCDN_W12.png"},
+        {"name": "SCDN_W14.PAC_", "file": "SCDN_W14.png"}
+    ]
+}

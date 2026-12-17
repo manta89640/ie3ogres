@@ -1,0 +1,24 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "ITD_A00.PAC_", "file": "ITD_A00.png"},
+        {"name": "ITD_B00.PAC_", "file": "ITD_B00.png"},
+        {"name": "ITD_B02.PAC_", "file": "ITD_B02.png"},
+        {"name": "ITD_B03.PAC_", "file": "ITD_B03.png"},
+        {"name": "ITD_B06.PAC_", "file": "ITD_B06.png"},
+        {"name": "ITD_B07.PAC_", "file": "ITD_B07.png"},
+        {"name": "ITD_B08.PAC_", "file": "ITD_B08.png"},
+        {"name": "ITD_C00.PAC_", "file": "ITD_C00.png"},
+        {"name": "ITD_C10.PAC_", "file": "ITD_C10.png"},
+        {"name": "ITD_C20.PAC_", "file": "ITD_C20.png"},
+        {"name": "ITD_C30.PAC_", "file": "ITD_C30.png"},
+        {"name": "ITD_N00.PAC_", "file": "ITD_N00.png"},
+        {"name": "ITD_N01.PAC_", "file": "ITD_N01.png"},
+        {"name": "ITD_N02.PAC_", "file": "ITD_N02.png"},
+        {"name": "ITD_W10.PAC_", "file": "ITD_W10.png"},
+        {"name": "ITD_W20.PAC_", "file": "ITD_W20.png"},
+        {"name": "ITD_W41.PAC_", "file": "ITD_W41.png"},
+        {"name": "ITD_W42.PAC_", "file": "ITD_W42.png"},
+        {"name": "WDDN_N00.PAC_", "file": "WDDN_N00.png"}
+    ]
+}

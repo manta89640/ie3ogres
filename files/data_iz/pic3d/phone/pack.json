@@ -1,0 +1,22 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "KLDN_B01.PAC_", "file": "KLDN_B01.png"},
+        {"name": "KLDN_B02.PAC_", "file": "KLDN_B02.png"},
+        {"name": "KLDN_BG03.PAC_", "file": "KLDN_BG03.png"},
+        {"name": "KLDN_F01.PAC_", "file": "KLDN_F01.pac"},
+        {"name": "KLDN_F03.PAC_", "file": "KLDN_F03.png"},
+        {"name": "KLDN_F04.PAC_", "file": "KLDN_F04.png"},
+        {"name": "KLDN_F05.PAC_", "file": "KLDN_F05.png"},
+        {"name": "KLDN_F08.PAC_", "file": "KLDN_F08.png"},
+        {"name": "KLDN_F09.PAC_", "file": "KLDN_F09.png"},
+        {"name": "KLDN_F10.PAC_", "file": "KLDN_F10.png"},
+        {"name": "KLDN_W01.PAC_", "file": "KLDN_W01.png"},
+        {"name": "KLDN_W02.PAC_", "file": "KLDN_W02.png"},
+        {"name": "KLDN_W03.PAC_", "file": "KLDN_W03.png"},
+        {"name": "KLDN_Z01.PAC_", "file": "KLDN_Z01.png"},
+        {"name": "KLDN_Z02.PAC_", "file": "KLDN_Z02.png"},
+        {"name": "KLDN_Z03.PAC_", "file": "KLDN_Z03.png"},
+        {"name": "KLDN_Z04.PAC_", "file": "KLDN_Z04.png"}
+    ]
+}

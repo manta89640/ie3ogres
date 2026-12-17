@@ -1,0 +1,28 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "SHDN_B08.PAC_", "file": "SHDN_B08.png"},
+        {"name": "SHDN_B09.PAC_", "file": "SHDN_B09.png"},
+        {"name": "SHDN_B10.PAC_", "file": "SHDN_B10.png"},
+        {"name": "SHDN_W03.PAC_", "file": "SHDN_W03.png"},
+        {"name": "WHD_A00.PAC_", "file": "WHD_A00.png"},
+        {"name": "WHD_A01.PAC_", "file": "WHD_A01.png"},
+        {"name": "WHD_A02.PAC_", "file": "WHD_A02.png"},
+        {"name": "WHD_A03.PAC_", "file": "WHD_A03.png"},
+        {"name": "WHD_B00.PAC_", "file": "WHD_B00.png"},
+        {"name": "WHD_B01.PAC_", "file": "WHD_B01.png"},
+        {"name": "WHD_B02.PAC_", "file": "WHD_B02.png"},
+        {"name": "WHD_B03.PAC_", "file": "WHD_B03.png"},
+        {"name": "WHD_B04.PAC_", "file": "WHD_B04.png"},
+        {"name": "WHD_B05.PAC_", "file": "WHD_B05.png"},
+        {"name": "WHD_B06.PAC_", "file": "WHD_B06.png"},
+        {"name": "WHD_C00.PAC_", "file": "WHD_C00.png"},
+        {"name": "WHD_C01.PAC_", "file": "WHD_C01.png"},
+        {"name": "WHD_I00.PAC_", "file": "WHD_I00.png"},
+        {"name": "WHD_I01.PAC_", "file": "WHD_I01.png"},
+        {"name": "WHD_N00.PAC_", "file": "WHD_N00.png"},
+        {"name": "WHD_T00.PAC_", "file": "WHD_T00.png"},
+        {"name": "WHD_W00.PAC_", "file": "WHD_W00.png"},
+        {"name": "WMD_BG00.PAC_", "file": "WMD_BG00.png"}
+    ]
+}

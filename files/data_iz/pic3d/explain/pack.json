@@ -1,0 +1,8 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "EXDN_B00.PAC_", "file": "EXDN_B00.pac"},
+        {"name": "EXDN_BG00.PAC_", "file": "EXDN_BG00.png"},
+        {"name": "EXDN_BG01.PAC_", "file": "EXDN_BG01.png"}
+    ]
+}

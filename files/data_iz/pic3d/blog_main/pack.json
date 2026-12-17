@@ -1,0 +1,16 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "BLDN_B00.PAC_", "file": "BLDN_B00.png"},
+        {"name": "BLDN_BG00.PAC_", "file": "BLDN_BG00.png"},
+        {"name": "BLDN_BG01.PAC_", "file": "BLDN_BG01.png"},
+        {"name": "BLDN_I00.PAC_", "file": "BLDN_I00.png"},
+        {"name": "BLDN_I01.PAC_", "file": "BLDN_I01.png"},
+        {"name": "BLDN_I02.PAC_", "file": "BLDN_I02.png"},
+        {"name": "BLDN_I03.PAC_", "file": "BLDN_I03.png"},
+        {"name": "BLDN_I04.PAC_", "file": "BLDN_I04.png"},
+        {"name": "BLDN_I05.PAC_", "file": "BLDN_I05.png"},
+        {"name": "BLDN_I06.PAC_", "file": "BLDN_I06.png"},
+        {"name": "BLDN_N00.PAC_", "file": "BLDN_N00.png"}
+    ]
+}

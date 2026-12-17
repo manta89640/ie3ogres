@@ -1,0 +1,10 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "WTD_B00.PAC_", "file": "WTD_B00.png"},
+        {"name": "WTD_C00.PAC_", "file": "WTD_C00.png"},
+        {"name": "WTD_C01.PAC_", "file": "WTD_C01.png"},
+        {"name": "WTD_I00.PAC_", "file": "WTD_I00.png"},
+        {"name": "WTD_W03.PAC_", "file": "WTD_W03.png"}
+    ]
+}

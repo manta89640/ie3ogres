@@ -1,0 +1,19 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "MMD_A01.PAC_", "file": "MMD_A01.png"},
+        {"name": "MMD_I02.PAC_", "file": "MMD_I02.png"},
+        {"name": "WAZA_B00.PAC_", "file": "WAZA_B00.png"},
+        {"name": "WAZA_B01.PAC_", "file": "WAZA_B01.png"},
+        {"name": "WAZA_BG00.PAC_", "file": "WAZA_BG00.png"},
+        {"name": "WAZA_BG01.PAC_", "file": "WAZA_BG01.png"},
+        {"name": "WAZA_BG02.PAC_", "file": "WAZA_BG02.png"},
+        {"name": "WAZA_C00.PAC_", "file": "WAZA_C00.png"},
+        {"name": "WAZA_I00.PAC_", "file": "WAZA_I00.png"},
+        {"name": "WAZA_I01.PAC_", "file": "WAZA_I01.png"},
+        {"name": "WAZA_I10.PAC_", "file": "WAZA_I10.png"},
+        {"name": "WAZA_I11.PAC_", "file": "WAZA_I11.png"},
+        {"name": "WAZA_N10.PAC_", "file": "WAZA_N10.png"},
+        {"name": "WAZA_T00.PAC_", "file": "WAZA_T00.png"}
+    ]
+}

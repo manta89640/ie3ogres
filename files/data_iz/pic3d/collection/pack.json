@@ -1,0 +1,25 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "BGMDN_B00.PAC_", "file": "BGMDN_B00.png"},
+        {"name": "BGMDN_B04.PAC_", "file": "BGMDN_B04.png"},
+        {"name": "BGMDN_BG00.PAC_", "file": "BGMDN_BG00.png"},
+        {"name": "BGMDN_BG01.PAC_", "file": "BGMDN_BG01.png"},
+        {"name": "BGMDN_C00.PAC_", "file": "BGMDN_C00.png"},
+        {"name": "BGMDN_I01.PAC_", "file": "BGMDN_I01.png"},
+        {"name": "BGMDN_I02.PAC_", "file": "BGMDN_I02.png"},
+        {"name": "BGMDN_I03.PAC_", "file": "BGMDN_I03.png"},
+        {"name": "BGMDN_I04.PAC_", "file": "BGMDN_I04.png"},
+        {"name": "BGMDN_N01.PAC_", "file": "BGMDN_N01.png"},
+        {"name": "CLDN_B00.PAC_", "file": "CLDN_B00.png"},
+        {"name": "CLDN_B01.PAC_", "file": "CLDN_B01.png"},
+        {"name": "CLDN_B02.PAC_", "file": "CLDN_B02.png"},
+        {"name": "CLDN_B03.PAC_", "file": "CLDN_B03.png"},
+        {"name": "CLDN_B04.PAC_", "file": "CLDN_B04.png"},
+        {"name": "CLDN_B05.PAC_", "file": "CLDN_B05.png"},
+        {"name": "CLDN_B06.PAC_", "file": "CLDN_B06.png"},
+        {"name": "CLDN_BG01.PAC_", "file": "CLDN_BG01.png"},
+        {"name": "CLDN_N00.PAC_", "file": "CLDN_N00.png"},
+        {"name": "CLDN_W00.PAC_", "file": "CLDN_W00.png"}
+    ]
+}

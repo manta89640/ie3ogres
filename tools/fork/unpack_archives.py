@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-# One-time conversion of committed PKB/PKH archives and loose LZ files into the editable layout that
-# tools/ie3tools/pack rebuilds; each result is repacked and compared before the original is removed.
+# One-time conversion of committed PKB/PKH and SPD/SPL archives and loose LZ files into the editable
+# layout that tools/ie3tools/pack rebuilds; each result is repacked and compared before removal.
 
 import argparse
+import contextlib
+import functools
 import importlib.util
+import io
 import json
 import struct
 import subprocess
@@ -14,15 +17,29 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-_spec = importlib.util.spec_from_file_location("ie3_compression", ROOT / "tools" / "ie3tools" / "compression.py")
-_compression = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_compression)
-lz_uncompress = _compression.lz_uncompress
+IE3TOOLS = ROOT / "tools" / "ie3tools"
+
+
+def load_module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+lz_uncompress = load_module("ie3_compression", IE3TOOLS / "compression.py").lz_uncompress
+
+
+@functools.cache
+def image_module():
+    return load_module("ie3_image", IE3TOOLS / "image.py")
 
 PACKNUM = b"PackNum 20080626"
 PACK_HEADER = struct.Struct("<16sHHHHIIIHH8x")
-CODE_OFFSET_SIZE = struct.Struct("<III")
-HASHED_NAME = struct.Struct("<IIII")
+HASHED_RECORD = struct.Struct("<IIII")
+SFP_RECORD = struct.Struct("<IIII")
+TYPE_CODE_OFFSET_SIZE = 0
+TYPE_CODE_SIZE = 2
 
 MAGIC_EXTENSIONS = {
     b"BMD0": ".nsbmd",
@@ -37,8 +54,8 @@ MAGIC_EXTENSIONS = {
     b"BCD\0": ".bcd",
 }
 
-# Digits of the game's sprintf names, e.g. "p%cb%02d%02d%02d.nsbmd_" and "pcb%08d.pac_".
-CODE_DIGITS = {"pbb": 6, "psb": 6, "pbs": 6, "pss": 6, "ptb": 6}
+# Digits of the game's sprintf names, e.g. "p%cb%02d%02d%02d.nsbmd_", "io%04d.pac_" and "pcb%08d.pac_".
+CODE_DIGITS = {"pbb": 6, "psb": 6, "pbs": 6, "pss": 6, "ptb": 6, "ih": 4, "io": 4}
 
 
 def align(size: int, alignment: int) -> int:
@@ -77,15 +94,50 @@ def extension_of(data: bytes) -> str:
     return MAGIC_EXTENSIONS.get(data[:4], ".bin")
 
 
-def write_payload(path_without_extension: Path, data: bytes) -> str:
-    """Writes a pac as a directory of numbered slots, anything else as one file; returns the name used."""
+def claim(path: Path) -> Path:
+    if path.exists():
+        raise FileExistsError(f"{path} already exists (names that differ only in case or extension)")
+    return path
+
+
+def write_texture_png(base: Path, data: bytes, image_exe: Path) -> str | None:
+    """Writes a texture pac (bitmap, palette, cells) as PNG if image -c rebuilds it exactly."""
+    image = image_module()
+    png = claim(base.with_name(base.name + ".png"))
+    with tempfile.TemporaryDirectory() as temp:
+        raw = Path(temp) / "in.pac"
+        rebuilt = Path(temp) / "out.pac"
+        raw.write_bytes(data)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                if image.find_PAC_type(raw) != "BPM":
+                    return None
+                image.convert_PAC_BPM_to_image(raw, png)
+        except Exception:
+            pass
+        if png.exists():
+            subprocess.run([image_exe, "-c", png, rebuilt, "--type", "BPM"], capture_output=True)
+            if rebuilt.exists() and rebuilt.read_bytes() == data:
+                return png.name
+    png.unlink(missing_ok=True)
+    png.with_suffix(".json").unlink(missing_ok=True)
+    return None
+
+
+def write_payload(base: Path, data: bytes, image_exe: Path | None) -> str:
+    """Writes a payload as PNG, as a pac directory of numbered slots, or as one file; returns the name."""
     slots = split_pac(data)
     if slots is None:
-        path = path_without_extension.with_name(path_without_extension.name + extension_of(data))
+        path = claim(base.with_name(base.name + extension_of(data)))
         path.write_bytes(data)
         return path.name
 
-    directory = path_without_extension.with_name(path_without_extension.name + ".pac")
+    if image_exe and len(slots) == 3:
+        with_png = write_texture_png(base, data, image_exe)
+        if with_png:
+            return with_png
+
+    directory = claim(base.with_name(base.name + ".pac"))
     directory.mkdir()
     for i, slot in enumerate(slots):
         (directory / f"{i:02d}{extension_of(slot) if slot else '.bin'}").write_bytes(slot)
@@ -103,48 +155,34 @@ def decode_map_name(code: int, mask: int, size: int) -> str:
     return "".join(reversed(chars))
 
 
-def map_name_candidates() -> list[str]:
-    suffixes = ["a"] + [f"dt{i}" for i in range(10)] + [f"mdt{i}" for i in range(10)] + [f"m{i:02d}" for i in range(100)]
-    names = [f"mo{i:04d}" for i in range(10000)]
+def name_candidates(extra: list[str]):
+    model_suffixes = ["a"] + [f"dt{i}" for i in range(10)] + [f"mdt{i}" for i in range(10)]
+    model_suffixes += [f"m{i:02d}" for i in range(100)]
+    bases = [f"mo{i:04d}" for i in range(10000)]
     for area in range(100):
         for kind in "bdi":
             for number in range(100):
-                base = f"mr{area:02d}{kind}{number:02d}"
-                names += [base + suffix for suffix in suffixes]
-    return names
+                bases += [f"mr{area:02d}{kind}{number:02d}{suffix}" for suffix in model_suffixes]
+    bases += [f"mbd_g0{number}" for number in range(10)]
+    for number in range(1000):
+        bases += [f"mbv_c{number:03d}", f"tcv_c{number:03d}"]
+        bases += [f"mbd_s{number:03d}{side}{part}" for side in "lr" for part in ("", "p1", "p2", "p3")]
+    for area in range(100):
+        bases += [f"mf{area:02d}gm{number:02d}" for number in range(100)]
+
+    for base in bases:
+        for extension in (".nsbmd_", ".nsbtx_", ".bcd", ".pac_"):
+            yield base + extension
+    yield from extra
 
 
-def hashed_entry_extension(stem: str) -> str:
-    kind = stem.rsplit("_", 1)[-1]
-    return {"nsbmd": ".nsbmd_", "nsbtx": ".nsbtx_", "bcd": ".bcd", "pac": ".pac_"}[kind]
-
-
-def resolve_hashed_names(stem: str, codes: set[int]) -> dict[int, str]:
-    extension = hashed_entry_extension(stem)
+def resolve_hashed_names(codes: set[int], candidates) -> dict[int, str]:
     names = {}
-    for base in map_name_candidates():
-        name = base + extension
+    for name in candidates:
         code = zlib.crc32(name.lower().encode())
-        if code in codes:
+        if code in codes and code not in names:
             names[code] = name
-    missing = codes - names.keys()
-    if missing:
-        raise ValueError(f"{stem}: {len(missing)} unresolved names, e.g. {hex(min(missing))}")
     return names
-
-
-def read_entries(pkh: bytes, pkb: bytes):
-    if pkh[:16] == PACKNUM:
-        _, _, kind, _, count, _, _, mask, name_size, _ = PACK_HEADER.unpack_from(pkh)
-        if kind != 0:
-            raise ValueError(f"unsupported pack type {kind}")
-        for i in range(count):
-            code, offset, size = CODE_OFFSET_SIZE.unpack_from(pkh, PACK_HEADER.size + i * CODE_OFFSET_SIZE.size)
-            yield code, pkb[offset : offset + size], None
-    else:
-        for i in range(len(pkh) // HASHED_NAME.size):
-            code, offset, size, compression = HASHED_NAME.unpack_from(pkh, i * HASHED_NAME.size)
-            yield code, pkb[offset : offset + size], compression
 
 
 def write_manifest(path: Path, header: dict, entries: list[dict]):
@@ -157,85 +195,131 @@ def write_manifest(path: Path, header: dict, entries: list[dict]):
     path.write_text("\n".join(lines))
 
 
-def unpack_archive(pkb_path: Path) -> Path:
-    pkh = pkb_path.with_suffix(".pkh").read_bytes()
-    pkb = pkb_path.read_bytes()
-    stem = pkb_path.stem
-    out = pkb_path.with_suffix("")
+def code_name(prefix: str, code: int, mask: int, name_size: int) -> str:
+    if name_size:
+        return prefix + decode_map_name(code, mask, name_size)
+    return f"{prefix}{code:0{CODE_DIGITS.get(prefix, 8)}d}"
+
+
+def unpack_code_indexed(pkh: bytes, pkb: bytes, stem: str, out: Path, image_exe: Path | None):
+    _, _, kind, unused_header_value, count, _, entry_size, mask, name_size, _ = PACK_HEADER.unpack_from(pkh)
+    records = []
+    for i in range(count):
+        if kind == TYPE_CODE_OFFSET_SIZE:
+            code, offset, size = struct.unpack_from("<III", pkh, PACK_HEADER.size + 12 * i)
+        elif kind == TYPE_CODE_SIZE:
+            code, size = struct.unpack_from("<II", pkh, PACK_HEADER.size + 8 * i)
+            offset = i * entry_size
+        else:
+            raise ValueError(f"{stem}: unsupported pack type {kind}")
+        records.append((code, pkb[offset : offset + size]))
+
+    compressed = {data[:1] == b"\x10" for _, data in records}
+    if len(compressed) != 1:
+        raise ValueError(f"{stem}: mixed compressed and raw entries")
+
+    if kind == TYPE_CODE_OFFSET_SIZE:
+        header = {"format": "code_offset_size"}
+    else:
+        header = {"format": "code_size", "entry_size": entry_size}
+    if mask or name_size:
+        header |= {"name_mask": mask, "name_size": name_size}
+    if unused_header_value != 1:
+        header["unused_header_value"] = unused_header_value
+    header["compress"] = compressed.pop()
+
+    prefix = stem.split("_")[0]
+    entries = []
+    for code, data in records:
+        if header["compress"]:
+            data = lz_uncompress(data)
+        name = code_name(prefix, code, mask, name_size)
+        entries.append({"code": code, "file": write_payload(out / name, data, image_exe)})
+    return header, entries
+
+
+def unpack_hashed(pkh: bytes, pkb: bytes, out: Path, image_exe: Path | None, extra_names: list[str]):
+    records = sorted((HASHED_RECORD.unpack_from(pkh, i) for i in range(0, len(pkh), HASHED_RECORD.size)),
+                     key=lambda record: record[1])
+    names = resolve_hashed_names({record[0] for record in records}, name_candidates(extra_names))
+
+    entries = []
+    for code, offset, size, compression in records:
+        data = pkb[offset : offset + size]
+        if compression:
+            data = lz_uncompress(data)
+        if code in names:
+            name = names[code]
+            base = name.rstrip("_").rsplit(".", 1)[0]
+            entries.append({"name": name, "file": write_payload(out / base, data, image_exe)})
+        else:
+            file = write_payload(out / f"{code:08x}", data, image_exe)
+            entries.append({"code": code, "file": file, "compress": bool(compression)})
+    return {"format": "hashed_names"}, entries
+
+
+def unpack_sfp_pair(spl: bytes, spd: bytes, out: Path, image_exe: Path | None):
+    first_name = struct.unpack_from("<I", spl, 0x20)[0]
+    entries = []
+    for record in range(0x20, first_name, SFP_RECORD.size):
+        name_offset, size, chunk, _ = SFP_RECORD.unpack_from(spl, record)
+        if name_offset == 0:
+            entries.append({"name": ""})
+            continue
+        name = spl[name_offset : spl.index(0, name_offset)].decode("shift-jis")
+        data = spd[chunk * 0x20 : chunk * 0x20 + size]
+        if name.endswith("_"):
+            data = lz_uncompress(data)
+        base = name.rstrip("_").rsplit(".", 1)[0]
+        entries.append({"name": name, "file": write_payload(out / base, data, image_exe)})
+    return {"format": "sfp_pair"}, entries
+
+
+def archive_pair(path: Path) -> tuple[Path, Path]:
+    if path.suffix in (".SPD", ".SPL"):
+        return path.with_suffix(".SPD"), path.with_suffix(".SPL")
+    return path.with_suffix(".pkb"), path.with_suffix(".pkh")
+
+
+def unpack_archive(path: Path, image_exe: Path | None, extra_names: list[str]) -> Path:
+    first, second = archive_pair(path)
+    out = path.with_suffix("")
     out.mkdir()
 
-    if pkh[:16] == PACKNUM:
-        _, _, _, _, _, _, _, mask, name_size, _ = PACK_HEADER.unpack_from(pkh)
-        prefix = stem.split("_")[0]
-        header = {"format": "code_offset_size"}
-        if mask or name_size:
-            header |= {"name_mask": mask, "name_size": name_size}
-        compressed = {data[:1] == b"\x10" for _, data, _ in read_entries(pkh, pkb)}
-        if len(compressed) != 1:
-            raise ValueError(f"{stem}: mixed compressed and raw entries")
-        header["compress"] = compressed.pop()
-
-        entries = []
-        for code, data, _ in read_entries(pkh, pkb):
-            if header["compress"]:
-                data = lz_uncompress(data)
-            if name_size:
-                name = prefix + decode_map_name(code, mask, name_size)
-            else:
-                name = f"{prefix}{code:0{CODE_DIGITS.get(prefix, 8)}d}"
-            entries.append({"code": code, "file": write_payload(out / name, data)})
+    if path.suffix in (".SPD", ".SPL"):
+        header, entries = unpack_sfp_pair(second.read_bytes(), first.read_bytes(), out, image_exe)
+    elif second.read_bytes()[:16] == PACKNUM:
+        header, entries = unpack_code_indexed(second.read_bytes(), first.read_bytes(), path.stem, out, image_exe)
     else:
-        header = {"format": "hashed_names"}
-        names = resolve_hashed_names(stem, {code for code, _, _ in read_entries(pkh, pkb)})
-        entries = []
-        for code, data, compression in read_entries(pkh, pkb):
-            name = names[code]
-            if compression:
-                data = lz_uncompress(data)
-            base = name.rstrip("_").rsplit(".", 1)[0]
-            entries.append({"name": name, "file": write_payload(out / base, data)})
-        entries.sort(key=lambda entry: entry["name"].lower())
+        header, entries = unpack_hashed(second.read_bytes(), first.read_bytes(), out, image_exe, extra_names)
 
     write_manifest(out / "pack.json", header, entries)
     return out
 
 
-def unpack_loose(path: Path) -> Path:
+def unpack_loose(path: Path, image_exe: Path | None) -> Path:
     data = lz_uncompress(path.read_bytes())
-    name = write_payload(path.with_name(path.name.rstrip("_").rsplit(".", 1)[0]), data)
+    name = write_payload(path.with_name(path.name.rstrip("_").rsplit(".", 1)[0]), data, image_exe)
     return path.with_name(name)
 
 
-def texture_png(path: Path, pack_exe: Path) -> Path | None:
-    """Converts a loose texture pac (bitmap, palette, cells) to PNG if image -c rebuilds it exactly."""
-    image_exe = pack_exe.with_name("image")
-    png = path.with_name(path.name.rstrip("_").rsplit(".", 1)[0] + ".png")
-    with tempfile.TemporaryDirectory() as temp:
-        raw = Path(temp) / "in.pac"
-        rebuilt = Path(temp) / "out.pac"
-        raw.write_bytes(lz_uncompress(path.read_bytes()))
-        decoded = subprocess.run([sys.executable, ROOT / "tools" / "ie3tools" / "image.py", "-d", raw, png],
-                                 capture_output=True)
-        if decoded.returncode == 0:
-            subprocess.run([image_exe, "-c", png, rebuilt, "--type", "BPM"], capture_output=True)
-            if rebuilt.exists() and rebuilt.read_bytes() == raw.read_bytes():
-                return png
-    png.unlink(missing_ok=True)
-    png.with_suffix(".json").unlink(missing_ok=True)
-    return None
+def is_archive(path: Path) -> bool:
+    return path.suffix in (".pkb", ".SPD", ".SPL")
 
 
 def verify(original: Path, unpacked: Path, pack_exe: Path) -> bool:
     with tempfile.TemporaryDirectory() as temp:
         temp = Path(temp)
-        if unpacked.suffix == ".png":
-            image_exe = pack_exe.with_name("image")
-            subprocess.run([image_exe, "-c", unpacked, temp / "out.pac", "--type", "BPM"], check=True, capture_output=True)
-            command = [pack_exe, "file", temp / "out.pac", temp / "out", "--compress"]
+        if is_archive(original):
+            command = [pack_exe, "archive", unpacked / "pack.json", temp / "first", temp / "second"]
+            first, second = archive_pair(original)
+            pairs = [(first, temp / "first"), (second, temp / "second")]
+        elif unpacked.suffix == ".png":
+            texture = temp / "texture.pac"
+            subprocess.run([pack_exe.with_name("image"), "-c", unpacked, texture, "--type", "BPM"],
+                           check=True, capture_output=True)
+            command = [pack_exe, "file", texture, temp / "out", "--compress"]
             pairs = [(original, temp / "out")]
-        elif original.suffix == ".pkb":
-            command = [pack_exe, "archive", unpacked / "pack.json", temp / "out.pkb", temp / "out.pkh"]
-            pairs = [(original, temp / "out.pkb"), (original.with_suffix(".pkh"), temp / "out.pkh")]
         else:
             command = [pack_exe, "file", unpacked, temp / "out", "--compress"]
             pairs = [(original, temp / "out")]
@@ -243,30 +327,36 @@ def verify(original: Path, unpacked: Path, pack_exe: Path) -> bool:
         return all(a.read_bytes() == b.read_bytes() for a, b in pairs)
 
 
-def convert(path: Path, pack_exe: Path, remove: bool, png: bool) -> str:
-    unpacked = texture_png(path, pack_exe) if png and path.suffix != ".pkb" else None
-    if unpacked is None:
-        unpacked = unpack_archive(path) if path.suffix == ".pkb" else unpack_loose(path)
+def convert(path: Path, pack_exe: Path, remove: bool, png: bool, extra_names: list[str]) -> str:
+    image_exe = pack_exe.with_name("image") if png else None
+    if is_archive(path):
+        unpacked = unpack_archive(path, image_exe, extra_names)
+    else:
+        unpacked = unpack_loose(path, image_exe)
     if not verify(path, unpacked, pack_exe):
         return f"MISMATCH {path} (unpacked to {unpacked}, original kept)"
     if remove:
-        path.unlink()
-        if path.suffix == ".pkb":
-            path.with_suffix(".pkh").unlink()
+        for original in archive_pair(path) if is_archive(path) else (path,):
+            original.unlink()
     return f"ok {path} -> {unpacked.name}"
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Unpack PKB archives and loose LZ files to editable form.")
-    parser.add_argument("paths", nargs="+", type=Path, help=".pkb archives or loose LZ files such as foo.nsbmd_")
+    parser = argparse.ArgumentParser(description="Unpack archives and loose LZ files to editable form.")
+    parser.add_argument("paths", nargs="+", type=Path,
+                        help=".pkb or .SPD archives, or loose LZ files such as foo.nsbmd_")
     parser.add_argument("--pack", type=Path, default=ROOT / "build" / "tools" / "ie3tools" / "pack")
     parser.add_argument("--remove", action="store_true", help="delete originals that repack byte for byte")
-    parser.add_argument("--png", action="store_true", help="convert loose texture pacs to PNG where exact")
+    parser.add_argument("--png", action="store_true", help="store texture pacs as PNG where exact")
+    parser.add_argument("--names", type=Path, help="extra candidate entry names for hashed archives, one per line")
     args = parser.parse_args()
 
+    extra_names = args.names.read_text().split() if args.names else []
+    paths = [path for path in args.paths if path.suffix != ".SPL" or not path.with_suffix(".SPD").exists()]
+    count = len(paths)
     with ProcessPoolExecutor() as pool:
-        count = len(args.paths)
-        results = pool.map(convert, args.paths, [args.pack] * count, [args.remove] * count, [args.png] * count)
+        results = pool.map(convert, paths, [args.pack] * count, [args.remove] * count, [args.png] * count,
+                           [extra_names] * count)
         failed = False
         for result in results:
             print(result)

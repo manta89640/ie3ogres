@@ -1,0 +1,21 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "WMD_BG00.PAC_", "file": "WMD_BG00.png"},
+        {"name": "WRD_B00.PAC_", "file": "WRD_B00.png"},
+        {"name": "WRD_B01.PAC_", "file": "WRD_B01.png"},
+        {"name": "WRD_B10.PAC_", "file": "WRD_B10.png"},
+        {"name": "WRD_B11.PAC_", "file": "WRD_B11.png"},
+        {"name": "WRD_C00.PAC_", "file": "WRD_C00.png"},
+        {"name": "WRD_C10.PAC_", "file": "WRD_C10.png"},
+        {"name": "WRD_C11.PAC_", "file": "WRD_C11.png"},
+        {"name": "WRD_N00.PAC_", "file": "WRD_N00.png"},
+        {"name": "WRD_N01.PAC_", "file": "WRD_N01.png"},
+        {"name": "WRD_N10.PAC_", "file": "WRD_N10.png"},
+        {"name": "WRD_N11.PAC_", "file": "WRD_N11.png"},
+        {"name": "WTD_B01.PAC_", "file": "WTD_B01.png"},
+        {"name": "WTD_B02.PAC_", "file": "WTD_B02.png"},
+        {"name": "WTD_B04.PAC_", "file": "WTD_B04.png"},
+        {"name": "WTD_W01.PAC_", "file": "WTD_W01.png"}
+    ]
+}

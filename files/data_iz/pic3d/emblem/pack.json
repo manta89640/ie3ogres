@@ -1,0 +1,10 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "EMDN_B00.PAC_", "file": "EMDN_B00.png"},
+        {"name": "EMDN_B01.PAC_", "file": "EMDN_B01.png"},
+        {"name": "EMDN_BG00.PAC_", "file": "EMDN_BG00.png"},
+        {"name": "EMDN_C00.PAC_", "file": "EMDN_C00.png"},
+        {"name": "EMDN_C01.PAC_", "file": "EMDN_C01.png"}
+    ]
+}

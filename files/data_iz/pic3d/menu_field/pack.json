@@ -1,0 +1,13 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "WGD_B00.PAC_", "file": "WGD_B00.png"},
+        {"name": "WGD_B03.PAC_", "file": "WGD_B03.png"},
+        {"name": "WGD_B04.PAC_", "file": "WGD_B04.png"},
+        {"name": "WGD_BG04.PAC_", "file": "WGD_BG04.png"},
+        {"name": "WGD_C01.PAC_", "file": "WGD_C01.png"},
+        {"name": "WGD_E01.PAC_", "file": "WGD_E01.png"},
+        {"name": "WMDN_B03.PAC_", "file": "WMDN_B03.png"},
+        {"name": "WMDN_W00.PAC_", "file": "WMDN_W00.png"}
+    ]
+}

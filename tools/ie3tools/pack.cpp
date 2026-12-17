@@ -1,4 +1,5 @@
 #include "compression.hpp"
+#include "image.hpp"
 
 #include <algorithm>
 #include <atomic>
@@ -9,6 +10,7 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <map>
 #include <string>
 #include <thread>
 #include <vector>
@@ -22,14 +24,24 @@ using Bytes = std::vector<uint8_t>;
 
 static constexpr char kPackNum[] = "PackNum 20080626";
 static constexpr size_t kPackHeaderSize = 0x30;
+static constexpr size_t kSfpHeaderSize = 0x20;
+static constexpr size_t kSfpDataStart = 0x400;
 static constexpr uint8_t kPadByte = 0xFF;
 
+enum class Format {
+    CodeOffsetSize,
+    CodeSize,
+    HashedNames,
+    SfpPair,
+};
+
 struct Entry {
-    uint32_t code;
+    uint32_t code = 0;
     std::string name;
     fs::path source;
-    bool compress;
+    bool compress = false;
     Bytes data;
+    std::vector<fs::path> dependencies;
 };
 
 [[noreturn]] static void Fail(const std::string &message)
@@ -43,9 +55,9 @@ static size_t Align(size_t size, size_t alignment)
     return (size + alignment - 1) & ~(alignment - 1);
 }
 
-static void PadTo(Bytes &data, size_t alignment)
+static void PadTo(Bytes &data, size_t alignment, uint8_t value = kPadByte)
 {
-    data.resize(Align(data.size(), alignment), kPadByte);
+    data.resize(Align(data.size(), alignment), value);
 }
 
 static void Put32(Bytes &data, size_t offset, uint32_t value)
@@ -58,6 +70,11 @@ static void Put16(Bytes &data, size_t offset, uint16_t value)
 {
     data[offset] = static_cast<uint8_t>(value);
     data[offset + 1] = static_cast<uint8_t>(value >> 8);
+}
+
+static uint32_t Get32(const Bytes &data, size_t offset)
+{
+    return data[offset] | (data[offset + 1] << 8) | (data[offset + 2] << 16) | (data[offset + 3] << 24);
 }
 
 static Bytes ReadFile(const fs::path &path)
@@ -79,6 +96,12 @@ static std::string Lowercase(std::string text)
 {
     std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return std::tolower(c); });
     return text;
+}
+
+static uint32_t NameHash(const std::string &name)
+{
+    std::string key = Lowercase(name);
+    return crc32(0, reinterpret_cast<const Bytef *>(key.data()), key.size());
 }
 
 // A pac is a count, (offset, size) pairs and the data size, then each file aligned to 0x20.
@@ -109,10 +132,25 @@ static Bytes BuildPac(const fs::path &dir, std::vector<fs::path> &dependencies)
     return pac;
 }
 
+static Bytes BuildTexturePac(const fs::path &png, std::vector<fs::path> &dependencies)
+{
+    Bytes pac;
+    if (!PngToTexturePac(png.c_str(), pac))
+        Fail("cannot convert " + png.string());
+
+    dependencies.push_back(png);
+    fs::path config = fs::path(png).replace_extension(".json");
+    if (fs::exists(config))
+        dependencies.push_back(config);
+    return pac;
+}
+
 static Bytes LoadSource(const fs::path &source, std::vector<fs::path> &dependencies)
 {
     if (fs::is_directory(source))
         return BuildPac(source, dependencies);
+    if (source.extension() == ".png")
+        return BuildTexturePac(source, dependencies);
 
     dependencies.push_back(source);
     return ReadFile(source);
@@ -130,13 +168,17 @@ static Bytes Compressed(Bytes data)
     return result;
 }
 
-static void CompressEntries(std::vector<Entry> &entries)
+static void LoadAndCompress(std::vector<Entry> &entries)
 {
     std::atomic<size_t> next = 0;
     auto worker = [&]() {
         for (size_t i = next++; i < entries.size(); i = next++) {
-            if (entries[i].compress)
-                entries[i].data = Compressed(std::move(entries[i].data));
+            Entry &entry = entries[i];
+            if (entry.source.empty())
+                continue;
+            entry.data = LoadSource(entry.source, entry.dependencies);
+            if (entry.compress)
+                entry.data = Compressed(std::move(entry.data));
         }
     };
 
@@ -148,39 +190,79 @@ static void CompressEntries(std::vector<Entry> &entries)
         thread.join();
 }
 
-static std::vector<Entry> LoadEntries(const nlohmann::json &manifest, const fs::path &root, bool hashedNames,
-                                      std::vector<fs::path> &dependencies)
+static Format ParseFormat(const std::string &name)
 {
-    bool compressAll = manifest.value("compress", false);
+    static const std::map<std::string, Format> formats = {
+        {"code_offset_size", Format::CodeOffsetSize},
+        {"code_size", Format::CodeSize},
+        {"hashed_names", Format::HashedNames},
+        {"sfp_pair", Format::SfpPair},
+    };
+    auto it = formats.find(name);
+    if (it == formats.end())
+        Fail("unknown archive format " + name);
+    return it->second;
+}
+
+static std::vector<Entry> LoadEntries(const nlohmann::json &manifest, const fs::path &root, Format format)
+{
+    bool named = format == Format::HashedNames || format == Format::SfpPair;
     std::vector<Entry> entries;
 
     for (const auto &item : manifest.at("entries")) {
         Entry entry;
-        entry.source = root / item.at("file").get<std::string>();
-        if (hashedNames) {
-            entry.name = item.at("name").get<std::string>();
-            std::string key = Lowercase(entry.name);
-            entry.code = crc32(0, reinterpret_cast<const Bytef *>(key.data()), key.size());
-            entry.compress = entry.name.back() == '_';
-        } else {
+        entry.name = item.value("name", "");
+        if (item.contains("file"))
+            entry.source = root / item.at("file").get<std::string>();
+        else if (format != Format::SfpPair)
+            Fail("entry without a file in " + root.string());
+
+        if (item.contains("code"))
             entry.code = item.at("code").get<uint32_t>();
-            entry.compress = compressAll;
-        }
-        entry.data = LoadSource(entry.source, dependencies);
+        else if (format == Format::HashedNames)
+            entry.code = NameHash(entry.name);
+
+        if (item.contains("compress"))
+            entry.compress = item.at("compress").get<bool>();
+        else if (named)
+            entry.compress = !entry.name.empty() && entry.name.back() == '_';
+        else
+            entry.compress = manifest.value("compress", false);
+
         entries.push_back(std::move(entry));
     }
 
-    std::sort(entries.begin(), entries.end(), [](const Entry &a, const Entry &b) { return a.code < b.code; });
-    for (size_t i = 1; i < entries.size(); i++) {
-        if (entries[i].code == entries[i - 1].code)
-            Fail("duplicate entry code " + std::to_string(entries[i].code) + ": " + entries[i].source.string());
+    if (format != Format::SfpPair) {
+        std::vector<uint32_t> codes;
+        for (const auto &entry : entries)
+            codes.push_back(entry.code);
+        std::sort(codes.begin(), codes.end());
+        auto duplicate = std::adjacent_find(codes.begin(), codes.end());
+        if (duplicate != codes.end())
+            Fail("duplicate entry code " + std::to_string(*duplicate) + " in " + root.string());
     }
+    if (format == Format::CodeOffsetSize || format == Format::CodeSize)
+        std::sort(entries.begin(), entries.end(), [](const Entry &a, const Entry &b) { return a.code < b.code; });
 
-    CompressEntries(entries);
+    LoadAndCompress(entries);
     return entries;
 }
 
-static void BuildCodeOffsetSize(const nlohmann::json &manifest, std::vector<Entry> &entries, Bytes &pkb, Bytes &pkh)
+static void WritePackHeader(Bytes &pkh, uint16_t type, size_t count, size_t entrySize, const nlohmann::json &manifest)
+{
+    PadTo(pkh, 16);
+    memcpy(pkh.data(), kPackNum, 16);
+    Put16(pkh, 0x10, pkh.size());
+    Put16(pkh, 0x12, type);
+    Put16(pkh, 0x14, manifest.value("unused_header_value", 1));
+    Put16(pkh, 0x16, count);
+    Put32(pkh, 0x18, 16);
+    Put32(pkh, 0x1C, entrySize);
+    Put32(pkh, 0x20, manifest.value("name_mask", 0));
+    Put16(pkh, 0x24, manifest.value("name_size", 0));
+}
+
+static void BuildCodeOffsetSize(const nlohmann::json &manifest, const std::vector<Entry> &entries, Bytes &pkb, Bytes &pkh)
 {
     size_t largest = 0;
     pkh.assign(kPackHeaderSize, 0);
@@ -196,46 +278,85 @@ static void BuildCodeOffsetSize(const nlohmann::json &manifest, std::vector<Entr
         PadTo(pkb, 16);
         largest = std::max(largest, entry.data.size());
     }
-    PadTo(pkh, 16);
-
-    memcpy(pkh.data(), kPackNum, 16);
-    Put16(pkh, 0x10, pkh.size());
-    Put16(pkh, 0x12, 0);
-    Put16(pkh, 0x14, 1);
-    Put16(pkh, 0x16, entries.size());
-    Put32(pkh, 0x18, 16);
-    Put32(pkh, 0x1C, Align(largest, 16));
-    Put32(pkh, 0x20, manifest.value("name_mask", 0));
-    Put16(pkh, 0x24, manifest.value("name_size", 0));
+    WritePackHeader(pkh, 0, entries.size(), Align(largest, 16), manifest);
 }
 
-static void BuildHashedNames(std::vector<Entry> &entries, Bytes &pkb, Bytes &pkh)
+static void BuildCodeSize(const nlohmann::json &manifest, const std::vector<Entry> &entries, Bytes &pkb, Bytes &pkh)
 {
-    std::vector<Entry *> byName;
-    for (auto &entry : entries)
-        byName.push_back(&entry);
-    std::sort(byName.begin(), byName.end(),
-              [](const Entry *a, const Entry *b) { return Lowercase(a->name) < Lowercase(b->name); });
+    size_t entrySize = manifest.at("entry_size").get<size_t>();
+    pkh.assign(kPackHeaderSize, 0);
 
-    std::vector<size_t> offsets(entries.size());
-    for (Entry *entry : byName) {
-        offsets[entry - entries.data()] = pkb.size();
-        pkb.insert(pkb.end(), entry->data.begin(), entry->data.end());
+    for (const auto &entry : entries) {
+        if (entry.data.size() > entrySize)
+            Fail(entry.source.string() + " does not fit entry_size " + std::to_string(entrySize));
+
+        size_t offset = pkh.size();
+        pkh.resize(offset + 8);
+        Put32(pkh, offset, entry.code);
+        Put32(pkh, offset + 4, entry.data.size());
+
+        pkb.insert(pkb.end(), entry.data.begin(), entry.data.end());
+        pkb.resize(pkb.size() + entrySize - entry.data.size(), kPadByte);
+    }
+    WritePackHeader(pkh, 2, entries.size(), entrySize, manifest);
+}
+
+static void BuildHashedNames(const std::vector<Entry> &entries, Bytes &pkb, Bytes &pkh)
+{
+    std::vector<size_t> offsets;
+    for (const auto &entry : entries) {
+        offsets.push_back(pkb.size());
+        pkb.insert(pkb.end(), entry.data.begin(), entry.data.end());
         PadTo(pkb, 16);
     }
 
+    std::vector<size_t> byCode(entries.size());
+    for (size_t i = 0; i < byCode.size(); i++)
+        byCode[i] = i;
+    std::sort(byCode.begin(), byCode.end(), [&](size_t a, size_t b) { return entries[a].code < entries[b].code; });
+
     pkh.assign(entries.size() * 16, 0);
+    for (size_t row = 0; row < byCode.size(); row++) {
+        const Entry &entry = entries[byCode[row]];
+        Put32(pkh, row * 16, entry.code);
+        Put32(pkh, row * 16 + 4, offsets[byCode[row]]);
+        Put32(pkh, row * 16 + 8, entry.data.size());
+        Put32(pkh, row * 16 + 12, entry.compress ? Get32(entry.data, 0) : 0);
+    }
+}
+
+static void WriteSfpHeader(Bytes &data)
+{
+    memcpy(data.data(), "SFP", 4);
+    Put32(data, 8, 5);
+    Put32(data, 12, 0x20);
+    Put32(data, 16, data.size());
+}
+
+// SPL: header, (name offset, size, offset / 0x20, 0) records, names; SPD: data from 0x400 in 0x20 steps.
+static void BuildSfpPair(const std::vector<Entry> &entries, Bytes &spd, Bytes &spl)
+{
+    size_t namesStart = kSfpHeaderSize + 16 * entries.size();
+    spl.assign(namesStart, 0);
+    spd.assign(kSfpDataStart, 0);
+
     for (size_t i = 0; i < entries.size(); i++) {
         const Entry &entry = entries[i];
-        uint32_t compressionHeader = 0;
-        if (entry.compress)
-            compressionHeader = entry.data[0] | (entry.data[1] << 8) | (entry.data[2] << 16) | (entry.data[3] << 24);
+        if (entry.source.empty())
+            continue;
 
-        Put32(pkh, i * 16, entry.code);
-        Put32(pkh, i * 16 + 4, offsets[i]);
-        Put32(pkh, i * 16 + 8, entry.data.size());
-        Put32(pkh, i * 16 + 12, compressionHeader);
+        size_t record = kSfpHeaderSize + 16 * i;
+        Put32(spl, record, spl.size());
+        Put32(spl, record + 4, entry.data.size());
+        Put32(spl, record + 8, spd.size() / 0x20);
+        spl.insert(spl.end(), entry.name.begin(), entry.name.end());
+        spl.push_back(0);
+
+        spd.insert(spd.end(), entry.data.begin(), entry.data.end());
+        PadTo(spd, 0x20, 0);
     }
+    WriteSfpHeader(spd);
+    WriteSfpHeader(spl);
 }
 
 static void WriteDepfile(const fs::path &path, const fs::path &target, const std::vector<fs::path> &dependencies)
@@ -247,7 +368,7 @@ static void WriteDepfile(const fs::path &path, const fs::path &target, const std
     file << "\n";
 }
 
-static int PackArchive(const fs::path &manifestPath, const fs::path &pkbPath, const fs::path &pkhPath,
+static int PackArchive(const fs::path &manifestPath, const fs::path &firstPath, const fs::path &secondPath,
                        const fs::path &depfilePath)
 {
     std::ifstream manifestFile(manifestPath);
@@ -255,24 +376,33 @@ static int PackArchive(const fs::path &manifestPath, const fs::path &pkbPath, co
         Fail("cannot read " + manifestPath.string());
     nlohmann::json manifest = nlohmann::json::parse(manifestFile);
 
-    std::string format = manifest.at("format").get<std::string>();
-    if (format != "code_offset_size" && format != "hashed_names")
-        Fail("unknown archive format " + format);
+    Format format = ParseFormat(manifest.at("format").get<std::string>());
+    std::vector<Entry> entries = LoadEntries(manifest, manifestPath.parent_path(), format);
 
-    bool hashedNames = format == "hashed_names";
-    std::vector<fs::path> dependencies;
-    std::vector<Entry> entries = LoadEntries(manifest, manifestPath.parent_path(), hashedNames, dependencies);
+    Bytes first, second;
+    switch (format) {
+    case Format::CodeOffsetSize:
+        BuildCodeOffsetSize(manifest, entries, first, second);
+        break;
+    case Format::CodeSize:
+        BuildCodeSize(manifest, entries, first, second);
+        break;
+    case Format::HashedNames:
+        BuildHashedNames(entries, first, second);
+        break;
+    case Format::SfpPair:
+        BuildSfpPair(entries, first, second);
+        break;
+    }
 
-    Bytes pkb, pkh;
-    if (hashedNames)
-        BuildHashedNames(entries, pkb, pkh);
-    else
-        BuildCodeOffsetSize(manifest, entries, pkb, pkh);
-
-    WriteFile(pkbPath, pkb);
-    WriteFile(pkhPath, pkh);
-    if (!depfilePath.empty())
-        WriteDepfile(depfilePath, pkbPath, dependencies);
+    WriteFile(firstPath, first);
+    WriteFile(secondPath, second);
+    if (!depfilePath.empty()) {
+        std::vector<fs::path> dependencies;
+        for (const auto &entry : entries)
+            dependencies.insert(dependencies.end(), entry.dependencies.begin(), entry.dependencies.end());
+        WriteDepfile(depfilePath, firstPath, dependencies);
+    }
     return 0;
 }
 
@@ -289,9 +419,11 @@ static int PackFile(const fs::path &source, const fs::path &output, bool compres
 static int Usage()
 {
     fprintf(stderr, "usage: pack archive MANIFEST PKB PKH [--depfile PATH]\n");
+    fprintf(stderr, "       pack archive MANIFEST SPD SPL [--depfile PATH]   (format sfp_pair)\n");
     fprintf(stderr, "       pack file SOURCE OUTPUT [--compress] [--depfile PATH]\n");
-    fprintf(stderr, "\nBuild PKB/PKH archives from a pack.json manifest, or one file.\n");
-    fprintf(stderr, "A directory source is packed as a pac of its files in name order.\n");
+    fprintf(stderr, "\nBuild archives from a pack.json manifest, or one file.\n");
+    fprintf(stderr, "A directory source is packed as a pac of its files in name order,\n");
+    fprintf(stderr, "a .png source as a texture pac (bitmap, palette, cells).\n");
     return 1;
 }
 

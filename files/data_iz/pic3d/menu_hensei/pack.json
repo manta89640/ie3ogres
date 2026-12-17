@@ -1,0 +1,29 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "HMD_A00.PAC_", "file": "HMD_A00.png"},
+        {"name": "HMD_A02.PAC_", "file": "HMD_A02.png"},
+        {"name": "HMD_A04.PAC_", "file": "HMD_A04.png"},
+        {"name": "HMD_A05.PAC_", "file": "HMD_A05.png"},
+        {"name": "HMD_A06.PAC_", "file": "HMD_A06.png"},
+        {"name": "HMD_B00.PAC_", "file": "HMD_B00.png"},
+        {"name": "HMD_B01.PAC_", "file": "HMD_B01.png"},
+        {"name": "HMD_B02.PAC_", "file": "HMD_B02.png"},
+        {"name": "HMD_B03.PAC_", "file": "HMD_B03.png"},
+        {"name": "HMD_B04.PAC_", "file": "HMD_B04.png"},
+        {"name": "HMD_B05.PAC_", "file": "HMD_B05.png"},
+        {"name": "HMD_B06.PAC_", "file": "HMD_B06.png"},
+        {"name": "HMD_B07.PAC_", "file": "HMD_B07.png"},
+        {"name": "HMD_B08.PAC_", "file": "HMD_B08.png"},
+        {"name": "HMD_C00.PAC_", "file": "HMD_C00.png"},
+        {"name": "HMD_C03.PAC_", "file": "HMD_C03.png"},
+        {"name": "HMD_I00.PAC_", "file": "HMD_I00.png"},
+        {"name": "HMD_I01.PAC_", "file": "HMD_I01.png"},
+        {"name": "HMD_I02.PAC_", "file": "HMD_I02.png"},
+        {"name": "HMD_I04.PAC_", "file": "HMD_I04.png"},
+        {"name": "HMD_N00.PAC_", "file": "HMD_N00.png"},
+        {"name": "HMD_N01.PAC_", "file": "HMD_N01.png"},
+        {"name": "HMD_T00.PAC_", "file": "HMD_T00.png"},
+        {"name": "HMD_W01.PAC_", "file": "HMD_W01.png"}
+    ]
+}

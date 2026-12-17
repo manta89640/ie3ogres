@@ -1,0 +1,12 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "MADNC001.PAC_", "file": "MADNC001.png"},
+        {"name": "MADNE001.PAC_", "file": "MADNE001.png"},
+        {"name": "MADNG019.PAC_", "file": "MADNG019.png"},
+        {"name": "MADNP171.PAC_", "file": "MADNP171.png"},
+        {"name": "MADNP172.PAC_", "file": "MADNP172.png"},
+        {"name": "MADNP174.PAC_", "file": "MADNP174.png"},
+        {"name": "MADNR002.PAC_", "file": "MADNR002.png"}
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "CHDN_BG01.PAC_", "file": "CHDN_BG01.png"},
+        {"name": "MSDN_B00.PAC_", "file": "MSDN_B00.png"},
+        {"name": "MSDN_B01.PAC_", "file": "MSDN_B01.png"},
+        {"name": "MSDN_B23.PAC_", "file": "MSDN_B23.png"},
+        {"name": "MSDN_B24.PAC_", "file": "MSDN_B24.png"},
+        {"name": "MSDN_B25.PAC_", "file": "MSDN_B25.png"},
+        {"name": "MSDN_C01.PAC_", "file": "MSDN_C01.png"},
+        {"name": "MSDN_W14.PAC_", "file": "MSDN_W14.png"}
+    ]
+}

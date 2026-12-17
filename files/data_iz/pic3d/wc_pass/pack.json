@@ -1,0 +1,13 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "SRD_I40.PAC_", "file": "SRD_I40.png"},
+        {"name": "SRD_O20.PAC_", "file": "SRD_O20.png"},
+        {"name": "SRD_O60.PAC_", "file": "SRD_O60.png"},
+        {"name": "SRD_T20.PAC_", "file": "SRD_T20.png"},
+        {"name": "SRD_T21.PAC_", "file": "SRD_T21.png"},
+        {"name": "SRD_W33.PAC_", "file": "SRD_W33.png"},
+        {"name": "SRU_I01.PAC_", "file": "SRU_I01.png"},
+        {"name": "SRU_I02.PAC_", "file": "SRU_I02.png"}
+    ]
+}

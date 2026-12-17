@@ -1,0 +1,17 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "PRRD_B01.PAC_", "file": "PRRD_B01.png"},
+        {"name": "PRRD_B02.PAC_", "file": "PRRD_B02.png"},
+        {"name": "PRRD_BG02.PAC_", "file": "PRRD_BG02.png"},
+        {"name": "PRRD_C00.PAC_", "file": "PRRD_C00.png"},
+        {"name": "PRRD_C01.PAC_", "file": "PRRD_C01.png"},
+        {"name": "PRRD_C02.PAC_", "file": "PRRD_C02.png"},
+        {"name": "PRRD_C03.PAC_", "file": "PRRD_C03.png"},
+        {"name": "PRRD_M00.PAC_", "file": "PRRD_M00.png"},
+        {"name": "PRRD_W00.PAC_", "file": "PRRD_W00.png"},
+        {"name": "PRRD_W01.PAC_", "file": "PRRD_W01.png"},
+        {"name": "PRRD_W03.PAC_", "file": "PRRD_W03.png"},
+        {"name": "PRRD_W04.PAC_", "file": "PRRD_W04.png"}
+    ]
+}

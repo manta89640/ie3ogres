@@ -1,0 +1,9 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "OPDN_B00.PAC_", "file": "OPDN_B00.png"},
+        {"name": "OPDN_B01.PAC_", "file": "OPDN_B01.png"},
+        {"name": "OPDN_B02.PAC_", "file": "OPDN_B02.png"},
+        {"name": "OPDN_BG00.PAC_", "file": "OPDN_BG00.png"}
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "WC_LEVEL.PAC_", "file": "WC_LEVEL.png"},
+        {"name": "WHDN_B00.PAC_", "file": "WHDN_B00.png"},
+        {"name": "WHDN_B01.PAC_", "file": "WHDN_B01.png"},
+        {"name": "WHDN_B02.PAC_", "file": "WHDN_B02.png"},
+        {"name": "WHDN_B03.PAC_", "file": "WHDN_B03.png"},
+        {"name": "WHDN_B04.PAC_", "file": "WHDN_B04.png"},
+        {"name": "WHDN_B05.PAC_", "file": "WHDN_B05.png"},
+        {"name": "WHDN_BG00.PAC_", "file": "WHDN_BG00.png"},
+        {"name": "WHDN_C00.PAC_", "file": "WHDN_C00.png"},
+        {"name": "WHDN_C02.PAC_", "file": "WHDN_C02.png"},
+        {"name": "WHDN_C04.PAC_", "file": "WHDN_C04.png"},
+        {"name": "WHDN_W00.PAC_", "file": "WHDN_W00.png"},
+        {"name": "WHDN_W01.PAC_", "file": "WHDN_W01.png"},
+        {"name": "WHDN_W02.PAC_", "file": "WHDN_W02.png"},
+        {"name": "WMDN_B03.PAC_", "file": "WMDN_B03.png"},
+        {"name": "WMDN_W00.PAC_", "file": "WMDN_W00.png"},
+        {"name": "WUDN_B00.PAC_", "file": "WUDN_B00.png"},
+        {"name": "WUDN_B01.PAC_", "file": "WUDN_B01.png"},
+        {"name": "WUDN_BG00.PAC_", "file": "WUDN_BG00.png"},
+        {"name": "WUDN_BG01.PAC_", "file": "WUDN_BG01.png"},
+        {"name": "WUDN_I00.PAC_", "file": "WUDN_I00.png"},
+        {"name": "WUDN_I01.PAC_", "file": "WUDN_I01.png"},
+        {"name": "WUDN_W00.PAC_", "file": "WUDN_W00.png"},
+        {"name": "WUDN_W01.PAC_", "file": "WUDN_W01.png"},
+        {"name": "WUDN_W02.PAC_", "file": "WUDN_W02.png"},
+        {"name": "WUDN_W03.PAC_", "file": "WUDN_W03.png"}
+    ]
+}

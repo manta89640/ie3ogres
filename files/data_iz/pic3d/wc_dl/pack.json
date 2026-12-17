@@ -1,0 +1,7 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "SLDN_T00.PAC_", "file": "SLDN_T00.png"},
+        {"name": "SLDN_T01.PAC_", "file": "SLDN_T01.png"}
+    ]
+}

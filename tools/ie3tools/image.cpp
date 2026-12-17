@@ -7,6 +7,7 @@
 #include <filesystem>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 #include "spng/spng.h"
 #include "nlohmann/json.hpp"
@@ -184,6 +185,16 @@ bool LoadConfig(const char *path, Image *image, PAC::Metadata *&dest, size_t *de
     }
 
     *dest_size = sizeof(PAC::Metadata) + sizeof(PAC::MetadataCell) * count;
+
+    if (config.contains("Trailer")) {
+        size_t trailer_size = config["Trailer"].size();
+        dest = static_cast<PAC::Metadata *>(realloc(dest, *dest_size + trailer_size));
+        uint8_t *trailer = reinterpret_cast<uint8_t *>(dest) + *dest_size;
+        for (auto &byte : config["Trailer"]) {
+            *trailer++ = byte;
+        }
+        *dest_size += trailer_size;
+    }
 
     return true;
 }
@@ -462,133 +473,83 @@ bool ImageToPac(Image *image,
     return true;
 }
 
-// g++ -g -std=c++20 tools/ie3tools/image.cpp -x c tools/ie3tools/spng/spng.c -x none -lz -o tools/ie3tools/image
-int main(int argc, char **argv)
+
+// Texels in the texture's own format: PNGs of any bit depth are repacked to 4 or 8 bpp.
+static bool PackTexels(const Image *image, GX::TexFmt format, std::vector<uint8_t> &texels)
 {
-    if ((strcmp("-h", argv[1]) == 0)) {
-show_help:
-        fprintf(stderr, "usage: image [-h] (-d | -c) input output --type TYPE [--opt true|false]\n");
-        fprintf(stderr, "\nImage data conversion.\n");
-        fprintf(stderr, "\noptions:\n");
-        fprintf(stderr, "\tinput\tInput path\n");
-        fprintf(stderr, "\toutput\tOutput path\n");
-        fprintf(stderr, "\t-h\tShow this help message and exit\n");
-        fprintf(stderr, "\t-d\tDecode\n");
-        fprintf(stderr, "\t-c\tEncode\n");
-        fprintf(stderr, "\t--type\tData type: (CP | PSC | PSCM | BPM)\n");
-        fprintf(stderr, "\t--opt\tTile optimisation (set to false by default)\n");
-        return 1;
-    } else if (strcmp("-d", argv[1]) == 0) {
-        fprintf(stderr, "image: decoding is not supported, use the python script instead\n");
-        return 1;
-    } else if ((argc > 5) && (strcmp("-c", argv[1]) == 0) && (strcmp("--type", argv[4]) == 0)) {
-        PAC::Type type;
-        if (strcmp("BPM", argv[5]) == 0) {
-            type = PAC::TYPE_BPM;
-        } else if (strcmp("CP", argv[5]) == 0) {
-            type = PAC::TYPE_CP;
-        } else if (strcmp("PSC", argv[5]) == 0) {
-            type = PAC::TYPE_PSC;
-        } else if (strcmp("PSCM", argv[5]) == 0) {
-            type = PAC::TYPE_PSCM;
+    size_t pixel_count = static_cast<size_t>(image->width) * image->height;
+    int depth = static_cast<int>(image->bitmapSize * 8 / pixel_count);
+    const uint8_t *bitmap = static_cast<const uint8_t *>(image->bitmap);
+
+    std::vector<uint8_t> indices(pixel_count);
+    for (size_t i = 0; i < pixel_count; i++) {
+        if (depth == 8) {
+            indices[i] = bitmap[i];
+        } else if (depth == 4) {
+            indices[i] = (bitmap[i / 2] >> ((i % 2) * 4)) & 0xF;
+        } else if (depth == 2 || depth == 1) {
+            int shift = 8 - depth - static_cast<int>((i * depth) % 8);
+            indices[i] = (bitmap[i * depth / 8] >> shift) & ((1 << depth) - 1);
         } else {
-            fprintf(stderr, "image: unknown type: %s\n", argv[5]);
-            return 1;
+            fprintf(stderr, "image: PackTexels() failed: unsupported bit depth %d\n", depth);
+            return false;
         }
-
-        Image *image = LoadPng(argv[2]);
-        if (image == NULL) {
-            return 1;
-        }
-
-        PAC::Metadata *metadata = NULL;
-        size_t metadata_size = 0;
-        if (type == PAC::TYPE_BPM || type == PAC::TYPE_PSCM) {
-            if (!LoadConfig(argv[2], image, metadata, &metadata_size)) {
-                return 1;
-            }
-        }
-
-        bool ret;
-        uint8_t *chara = NULL;
-        size_t chara_size = 0;
-        uint16_t *screen = NULL;
-        size_t screen_size = 0;
-        bool opt = (image->width >= 256) && (image->height >= 192);
-        if ((argc > 7) && (strcmp("--opt", argv[6]) == 0)) {
-            if (strcmp("true", argv[7]) == 0) {
-                opt = true;
-            } else if (strcmp("false", argv[7]) == 0) {
-                opt = false;
-            } else {
-                fprintf(stderr, "image: --opt expects true or false, got: %s\n", argv[7]);
-                FreeImage(image);
-                if (metadata) free(metadata);
-                return 1;
-            }
-        }
-        if (type == PAC::TYPE_CP) {
-            opt = false;
-        }
-        if (opt) {
-            ret = BmpToCharAndScreenOpt(image, chara, screen, &chara_size, &screen_size);
-        } else {
-            ret = BmpToCharAndScreen(image, chara, screen, &chara_size, &screen_size);
-        }
-        if (!ret) {
-            FreeImage(image);
-            if (metadata) free(metadata);
-            return 1;
-        }
-        uint16_t *palette = NULL;
-        size_t palette_size = 0;
-        if (!PaletteToBGR555(image->palette, image->format, palette, &palette_size)) {
-            FreeImage(image);
-            free(chara);
-            free(screen);
-            if (metadata) free(metadata);
-            return 1;
-        }
-        void *pac = NULL;
-        size_t pac_size = 0;
-        if (!ImageToPac(image,
-                        palette, palette_size,
-                        chara, chara_size,
-                        screen, screen_size,
-                        metadata, metadata_size,
-                        type, pac, &pac_size))
-        {
-            FreeImage(image);
-            free(palette);
-            free(chara);
-            free(screen);
-            if (metadata) free(metadata);
-            return 1;
-        }
-
-        FILE *out = fopen(argv[3], "wb");
-        if (!out) {
-            FreeImage(image);
-            free(palette);
-            free(chara);
-            free(screen);
-            if (metadata) free(metadata);
-            return 1;
-        }
-        fwrite(pac, pac_size, 1, out);
-        fclose(out);
-
-        FreeImage(image);
-        free(palette);
-        free(chara);
-        free(screen);
-        if (metadata) free(metadata);
-        return 0;
-    } else if ((strcmp("-c", argv[1]) == 0) && (strcmp("--type", argv[4]) != 0)) {
-        fprintf(stderr, "image: data type flag missing (--type)\n");
-        goto show_help;
-    } else {
-        goto show_help;
     }
-    return 0;
+
+    if (format == GX::TEXFMT_PLTT256) {
+        texels = std::move(indices);
+    } else if (format == GX::TEXFMT_PLTT16) {
+        texels.assign(pixel_count / 2, 0);
+        for (size_t i = 0; i < pixel_count; i++) {
+            if (indices[i] > 0xF) {
+                fprintf(stderr, "image: PackTexels() failed: index %d in a 16-color texture\n", indices[i]);
+                return false;
+            }
+            texels[i / 2] |= indices[i] << ((i % 2) * 4);
+        }
+    } else {
+        fprintf(stderr, "image: PackTexels() failed: unsupported texture format %d\n", format);
+        return false;
+    }
+    return true;
+}
+
+bool PngToTexturePac(const char *path, std::vector<uint8_t> &pac)
+{
+    Image *image = LoadPng(path);
+    if (!image) {
+        return false;
+    }
+
+    PAC::Metadata *metadata = NULL;
+    size_t metadata_size = 0;
+    uint16_t *palette = NULL;
+    size_t palette_size = 0;
+    std::vector<uint8_t> texels;
+    bool ok = LoadConfig(path, image, metadata, &metadata_size) &&
+              PackTexels(image, metadata->fmt, texels) &&
+              PaletteToBGR555(image->palette, image->format, palette, &palette_size);
+
+    if (ok) {
+        PAC::HeaderBPM header;
+        header.count = 3;
+        header.bmpOffs = sizeof(PAC::HeaderBPM);
+        header.bmpSize = texels.size();
+        header.plttOffs = header.bmpOffs + ROUND32(texels.size());
+        header.plttSize = palette_size;
+        header.metaOffs = header.plttOffs + ROUND32(palette_size);
+        header.metaSize = metadata_size;
+        header.dataSize = header.metaOffs + metadata_size - sizeof(PAC::HeaderBPM);
+
+        pac.assign(header.metaOffs + metadata_size, 0xFF);
+        memcpy(pac.data(), &header, sizeof(header));
+        memcpy(pac.data() + header.bmpOffs, texels.data(), texels.size());
+        memcpy(pac.data() + header.plttOffs, palette, palette_size);
+        memcpy(pac.data() + header.metaOffs, metadata, metadata_size);
+    }
+
+    FreeImage(image);
+    free(metadata);
+    free(palette);
+    return ok;
 }

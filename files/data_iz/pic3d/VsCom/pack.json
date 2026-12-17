@@ -1,0 +1,11 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "WGD_B00.PAC_", "file": "WGD_B00.png"},
+        {"name": "WGD_B03.PAC_", "file": "WGD_B03.png"},
+        {"name": "WGD_B04.PAC_", "file": "WGD_B04.png"},
+        {"name": "WGD_BG00.PAC_", "file": "WGD_BG00.png"},
+        {"name": "WGD_C00.PAC_", "file": "WGD_C00.png"},
+        {"name": "WGD_E00.PAC_", "file": "WGD_E00.png"}
+    ]
+}

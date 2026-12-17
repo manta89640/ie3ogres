@@ -1,0 +1,11 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "WMDN_BG00.PAC_", "file": "WMDN_BG00.png"},
+        {"name": "WSDN_N00.PAC_", "file": "WSDN_N00.png"},
+        {"name": "WSDN_N01.PAC_", "file": "WSDN_N01.png"},
+        {"name": "WSDN_N02.PAC_", "file": "WSDN_N02.png"},
+        {"name": "WSDN_T00.PAC_", "file": "WSDN_T00.png"},
+        {"name": "WSDN_W00.PAC_", "file": "WSDN_W00.png"}
+    ]
+}

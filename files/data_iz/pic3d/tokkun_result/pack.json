@@ -1,0 +1,16 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "TKRDN_BG00.PAC_", "file": "TKRDN_BG00.png"},
+        {"name": "TKRDN_BG01.PAC_", "file": "TKRDN_BG01.png"},
+        {"name": "TKRDN_I00.PAC_", "file": "TKRDN_I00.png"},
+        {"name": "TKRDN_I01.PAC_", "file": "TKRDN_I01.png"},
+        {"name": "TKRDN_I02.PAC_", "file": "TKRDN_I02.png"},
+        {"name": "TKRDN_N00.PAC_", "file": "TKRDN_N00.png"},
+        {"name": "TKRDN_N01.PAC_", "file": "TKRDN_N01.png"},
+        {"name": "TKRDN_N02.PAC_", "file": "TKRDN_N02.png"},
+        {"name": "TKRDN_W00.PAC_", "file": "TKRDN_W00.png"},
+        {"name": "TKRDN_W01.PAC_", "file": "TKRDN_W01.png"},
+        {"name": ""}
+    ]
+}

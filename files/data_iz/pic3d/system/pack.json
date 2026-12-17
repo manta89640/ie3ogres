@@ -1,0 +1,14 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "SYDN_B00.PAC_", "file": "SYDN_B00.png"},
+        {"name": "SYDN_B01.PAC_", "file": "SYDN_B01.png"},
+        {"name": "SYDN_B02.PAC_", "file": "SYDN_B02.png"},
+        {"name": "SYDN_B03.PAC_", "file": "SYDN_B03.png"},
+        {"name": "SYDN_B04.PAC_", "file": "SYDN_B04.png"},
+        {"name": "SYDN_BG00.PAC_", "file": "SYDN_BG00.png"},
+        {"name": "SYDN_C00.PAC_", "file": "SYDN_C00.png"},
+        {"name": "SYDN_T00.PAC_", "file": "SYDN_T00.png"},
+        {"name": "SYDN_W00.PAC_", "file": "SYDN_W00.png"}
+    ]
+}

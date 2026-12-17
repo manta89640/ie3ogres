@@ -1,0 +1,19 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "HMD_C03.PAC_", "file": "HMD_C03.png"},
+        {"name": "WDDN_B00.PAC_", "file": "WDDN_B00.png"},
+        {"name": "WDDN_B02.PAC_", "file": "WDDN_B02.png"},
+        {"name": "WDDN_B03.PAC_", "file": "WDDN_B03.png"},
+        {"name": "WDDN_BG00.PAC_", "file": "WDDN_BG00.png"},
+        {"name": "WDDN_C02.PAC_", "file": "WDDN_C02.png"},
+        {"name": "WDDN_C03.PAC_", "file": "WDDN_C03.png"},
+        {"name": "WDDN_C04.PAC_", "file": "WDDN_C04.png"},
+        {"name": "WDDN_I01.PAC_", "file": "WDDN_I01.png"},
+        {"name": "WDDN_N00.PAC_", "file": "WDDN_N00.png"},
+        {"name": "WDDN_N01.PAC_", "file": "WDDN_N01.png"},
+        {"name": "WDDN_T00.PAC_", "file": "WDDN_T00.png"},
+        {"name": "WDDN_W03.PAC_", "file": "WDDN_W03.png"},
+        {"name": "WDDN_W07.PAC_", "file": "WDDN_W07.png"}
+    ]
+}

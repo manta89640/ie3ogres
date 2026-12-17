@@ -1,0 +1,18 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "CSDN_B00.PAC_", "file": "CSDN_B00.png"},
+        {"name": "CSDN_B01.PAC_", "file": "CSDN_B01.png"},
+        {"name": "CSDN_B02.PAC_", "file": "CSDN_B02.png"},
+        {"name": "CSDN_BG00.PAC_", "file": "CSDN_BG00.png"},
+        {"name": "CSDN_C00.PAC_", "file": "CSDN_C00.png"},
+        {"name": "CSDN_C01.PAC_", "file": "CSDN_C01.png"},
+        {"name": "CSDN_C02.PAC_", "file": "CSDN_C02.png"},
+        {"name": "CSDN_H00.PAC_", "file": "CSDN_H00.png"},
+        {"name": "CSDN_I00.PAC_", "file": "CSDN_I00.png"},
+        {"name": "CSDN_N00.PAC_", "file": "CSDN_N00.png"},
+        {"name": "CSDN_W00.PAC_", "file": "CSDN_W00.png"},
+        {"name": "CSDN_W01.PAC_", "file": "CSDN_W01.png"},
+        {"name": "CSDN_W02.PAC_", "file": "CSDN_W02.png"}
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "GXTexSizeS": 5,
+    "GXTexSizeT": 4,
+    "GXTexFmt": 3,
+    "Cells": [
+        {
+            "x": 0,
+            "y": 0,
+            "w": 192,
+            "h": 96
+        }
+    ]
+}

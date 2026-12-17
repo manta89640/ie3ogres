@@ -1,0 +1,33 @@
+{
+    "format": "sfp_pair",
+    "entries": [
+        {"name": "PSDN_B00.PAC_", "file": "PSDN_B00.png"},
+        {"name": "PSDN_B01.PAC_", "file": "PSDN_B01.png"},
+        {"name": "PSDN_B02.PAC_", "file": "PSDN_B02.png"},
+        {"name": "PSDN_B03.PAC_", "file": "PSDN_B03.png"},
+        {"name": "PSDN_B04.PAC_", "file": "PSDN_B04.png"},
+        {"name": "PSDN_BG00.PAC_", "file": "PSDN_BG00.png"},
+        {"name": "PSDN_BG01.PAC_", "file": "PSDN_BG01.png"},
+        {"name": "PSDN_C00.PAC_", "file": "PSDN_C00.png"},
+        {"name": "PSDN_C10.PAC_", "file": "PSDN_C10.png"},
+        {"name": "PSDN_F00.PAC_", "file": "PSDN_F00.png"},
+        {"name": "PSDN_F01.PAC_", "file": "PSDN_F01.png"},
+        {"name": "PSDN_F02.PAC_", "file": "PSDN_F02.png"},
+        {"name": "PSDN_F03.PAC_", "file": "PSDN_F03.png"},
+        {"name": "PSDN_F10.PAC_", "file": "PSDN_F10.png"},
+        {"name": "PSDN_F11.PAC_", "file": "PSDN_F11.png"},
+        {"name": "PSDN_F12.PAC_", "file": "PSDN_F12.png"},
+        {"name": "PSDN_I00.PAC_", "file": "PSDN_I00.png"},
+        {"name": "PSDN_I01.PAC_", "file": "PSDN_I01.png"},
+        {"name": "PSDN_I02.PAC_", "file": "PSDN_I02.png"},
+        {"name": "PSDN_I03.PAC_", "file": "PSDN_I03.png"},
+        {"name": "PSDN_T00.PAC_", "file": "PSDN_T00.png"},
+        {"name": "PSDN_T01.PAC_", "file": "PSDN_T01.png"},
+        {"name": "PSDN_W00.PAC_", "file": "PSDN_W00.png"},
+        {"name": "PSDN_W10.PAC_", "file": "PSDN_W10.png"},
+        {"name": "PSDN_W11.PAC_", "file": "PSDN_W11.png"},
+        {"name": "PSDN_W12.PAC_", "file": "PSDN_W12.png"},
+        {"name": "PSDN_W13.PAC_", "file": "PSDN_W13.png"},
+        {"name": "PSDN_W20.PAC_", "file": "PSDN_W20.png"}
+    ]
+}

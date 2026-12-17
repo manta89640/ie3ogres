@@ -57,6 +57,7 @@ class PACMetaData:
         self.t = 0
         self.fmt = 0
         self.cells: list[PACMetaData.Cell] = [PACMetaData.Cell(0, 0, 0, 0)]
+        self.trailer = b""
     
     def set_st(self, width: int, height: int):
         self.s, self.t = get_st(width, height)
@@ -70,6 +71,7 @@ class PACMetaData:
             self.cells.append(
                 PACMetaData.Cell(*unpack_from(PAC_METADATA_CELL.format, data, PAC_METADATA.size + (i * PAC_METADATA_CELL.size)))
             )
+        self.trailer = data[PAC_METADATA.size + self.count * PAC_METADATA_CELL.size :]
     
     def write(self) -> bytes:
         output = b""
@@ -77,7 +79,7 @@ class PACMetaData:
         for i in range(self.count):
             output += pack(PAC_METADATA_CELL.format, self.cells[i].s, self.cells[i].t, self.cells[i].w, self.cells[i].h)
         
-        return output
+        return output + self.trailer
     
     def read_config(self, path: Path):
         if not path.exists():
@@ -116,6 +118,8 @@ class PACMetaData:
                 "w": self.cells[i].w,
                 "h": self.cells[i].h,
             })
+        if self.trailer:
+            output["Trailer"] = list(self.trailer)
         
         with open(outpath, "wt") as out:
             out.write(json.dumps(output, indent=4))
@@ -652,16 +656,16 @@ def convert_PAC_PSCM_to_image(path: Path, outpath: Path):
     image = convert_tex_to_image(texture, palette, (8 << meta_data.s), (8 << meta_data.t), meta_data.fmt)
     
     image.save(outpath, format="PNG")
-    if meta_data.write() != default_BPM_metadata(image.width, image.height, meta_data.fmt).write():
+    if meta_data.write() != default_BPM_metadata(image.width, image.height, len(palette)).write():
         meta_data.write_config(outpath.with_suffix(".json"))
 
-def default_BPM_metadata(width: int, height: int, fmt: int) -> PACMetaData:
+def default_BPM_metadata(width: int, height: int, palette_count: int) -> PACMetaData:
     """The metadata image -c --type BPM writes when there is no .json config."""
     meta_data = PACMetaData()
     meta_data.count = 1
     meta_data.s = max(width - 1, 7).bit_length() - 3
     meta_data.t = max(height - 1, 7).bit_length() - 3
-    meta_data.fmt = fmt
+    meta_data.fmt = GX_TEXFMT_PLTT256 if palette_count > 16 else GX_TEXFMT_PLTT16
     meta_data.cells = [PACMetaData.Cell(0, 0, width, height)]
     return meta_data
 
@@ -707,16 +711,16 @@ def convert_PAC_BPM_to_image(path: Path, outpath: Path):
     image = convert_tex_to_image(texture, palette, width, height, meta_data.fmt)
     
     image.save(outpath, format="PNG")
-    if meta_data.write() != default_BPM_metadata(image.width, image.height, meta_data.fmt).write():
+    if meta_data.write() != default_BPM_metadata(image.width, image.height, len(palette)).write():
         meta_data.write_config(outpath.with_suffix(".json"))
 
-def default_BPM_metadata(width: int, height: int, fmt: int) -> PACMetaData:
+def default_BPM_metadata(width: int, height: int, palette_count: int) -> PACMetaData:
     """The metadata image -c --type BPM writes when there is no .json config."""
     meta_data = PACMetaData()
     meta_data.count = 1
     meta_data.s = max(width - 1, 7).bit_length() - 3
     meta_data.t = max(height - 1, 7).bit_length() - 3
-    meta_data.fmt = fmt
+    meta_data.fmt = GX_TEXFMT_PLTT256 if palette_count > 16 else GX_TEXFMT_PLTT16
     meta_data.cells = [PACMetaData.Cell(0, 0, width, height)]
     return meta_data
 
@@ -754,7 +758,7 @@ def find_PAC_type(path: Path) -> str:
         meta_offset, meta_size = unpack_from("<II", data, 0x14)
         count = unpack_from("<H", data, meta_offset)[0]
         size = PAC_METADATA.size + (PAC_METADATA_CELL.size * count)
-        if meta_size == size:
+        if size <= meta_size <= size + PAC_METADATA_CELL.size:
             print("gfx: PAC type is BPM")
             return "BPM"
         else:

@@ -81,10 +81,10 @@ report stays honest.
 Binary assets in `files/` are committed uncompressed and unpacked, and meson rebuilds the original
 bytes (details and how to add an asset: `docs/fork/assets.md`).
 - 2D graphics: PNGs built by `tools/ie3tools/image` (+ `compression`, `archive.py`); tables: JSON.
-- 3D models and effects (`files/data_iz/model`, `effect3d`): each PKB/PKH archive is a directory
-  with a `pack.json` manifest and one NSBMD/NSBTX/NSBCA/... file per entry; pac containers are
-  directories of numbered slots. `tools/ie3tools/pack` repacks them and LZ10-compresses with the
-  game's exact encoder choices.
+- 3D models, effects and textures (`files/data_iz/model`, `effect3d`, `pic3d`): each PKB/PKH or
+  SPD/SPL archive is a directory with a `pack.json` manifest and one NSBMD/NSBTX/NSBCA/... file or
+  texture PNG per entry; pac containers are directories of numbered slots. `tools/ie3tools/pack`
+  repacks them and LZ10-compresses with the game's exact encoder choices.
 - Convert more with `tools/fork/unpack_archives.py` (verifies byte-identical repacking before it
   removes anything).
 
