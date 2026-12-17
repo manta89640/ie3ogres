@@ -55,6 +55,8 @@ Placement and timing come from act script ops (meanings partly guessed):
 
 ## Screen mockups (`tools/editor/static/mockup/`)
 
+Full raw layout notes, including the hissatsu and team screens: `screen-layouts.md`.
+
 Status screen: drawn by overlay 105; overlays 109, 94 and 95 have their own copies of the header.
 Top background `pic2d/menu/msup_bg02.png`, parts from `SMStat.SPF`. Static tiles: PNG tile k
 (row-major, source stride = width) = screen entry k.
