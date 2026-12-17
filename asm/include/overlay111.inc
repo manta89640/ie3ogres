@@ -26,7 +26,7 @@
 .public _ZN8Graphics14LoadBGXCharSubEiPvm
 .public _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti
 .public GXS_LoadBG2Char
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 .public gLogicThink
 .public GXS_LoadBG0Char

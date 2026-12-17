@@ -100,7 +100,7 @@ public:
     void releaseMatchResources(void);
     int getMatchType(void);
     u16 getMatchFieldId(void);
-    SCommandInfo *getCommandInfo(u16 cmdId);
+    SCommandInfo *getCommandInfo(int cmdId);
     STacticsCmdInfo *getTacticsCmdInfo(u16 tacticsId);
     SItemData *getItemData(u16 itemId);
     int selectKeeperBaseCmd(Unit *unit, int randBit, int reserved);
@@ -152,7 +152,9 @@ public:
     u16 unk86A;
     u8 logicStateHead[0x15];
     u8 teamFreezeFlags;
-    u8 logicStateTail[0x0E];
+    u8 logicStateMid[5];
+    u8 shootChainCutsceneFlag;
+    u8 logicStateTail[8];
     u8 cameraViewMode;
 };
 

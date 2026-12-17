@@ -31,7 +31,7 @@
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public FUN_ov16_020edf7c
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_0204b0c4
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN10C3DSprFile11createTex16Ehh

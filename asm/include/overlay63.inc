@@ -39,7 +39,7 @@
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
 .public _Z18FindActiveUnitByNoti
 .public _ZN4Unit8getSpCmdEi
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public gLogicThink

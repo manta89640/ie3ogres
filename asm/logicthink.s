@@ -242,7 +242,7 @@ _02049D50:
 	bl _ZN4Unit16setSpCmdPartnersEitt
 	mov r0, r9
 	mov r1, r6
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	moveq r0, r7
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -363,7 +363,7 @@ FUN_02049ee8: ; 0x02049EE8
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	mov r1, r5
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r2, r0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -493,7 +493,7 @@ FUN_0204a0b4: ; 0x0204A0B4
 	mov r1, r6
 	mov r8, r0
 	mov r9, #0
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r4, r0
 	cmp r5, #0
 	movne r0, #1
@@ -637,15 +637,15 @@ FUN_0204a2a0: ; 0x0204A2A0
 	bx lr
 	arm_func_end FUN_0204a2a0
 
-	arm_func_start _ZN11CLogicThink14getCommandInfoEt
-_ZN11CLogicThink14getCommandInfoEt: ; 0x0204A2C4
+	arm_func_start _ZN11CLogicThink14getCommandInfoEi
+_ZN11CLogicThink14getCommandInfoEi: ; 0x0204A2C4
 	cmp r1, #0x200
 	movhs r0, #0
 	ldrlo r2, [r0, #0x7d4]
 	movlo r0, #0x24
 	mlalo r0, r1, r0, r2
 	bx lr
-	arm_func_end _ZN11CLogicThink14getCommandInfoEt
+	arm_func_end _ZN11CLogicThink14getCommandInfoEi
 
 	arm_func_start FUN_0204a2dc
 FUN_0204a2dc: ; 0x0204A2DC
@@ -659,7 +659,7 @@ FUN_0204a2dc: ; 0x0204A2DC
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	ldrneb r0, [r0, #0xa]
 	moveq r0, #0
@@ -726,7 +726,7 @@ FUN_0204a394: ; 0x0204A394
 	str r0, [sp, #0x18]
 	ldr r1, [sp, #0x18]
 	mov r0, r11
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r5, r0
 	addeq sp, sp, #0x74
 	moveq r0, #0
@@ -1009,7 +1009,7 @@ FUN_0204a798: ; 0x0204A798
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r9
 	mov r1, r10
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r4, r0
 	moveq r0, #6
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -1107,7 +1107,7 @@ FUN_0204a918: ; 0x0204A918
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	mov r1, r6
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r4, r0
 	addeq sp, sp, #8
 	moveq r0, r9
@@ -1444,7 +1444,7 @@ _0204AD8C:
 	beq _0204AE94
 	ldr r0, [sp]
 	mov r1, r6
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r7, r0
 	beq _0204AE94
 	cmp r9, #0
@@ -1741,7 +1741,7 @@ _0204B154:
 	beq _0204B170
 	ldr r0, _0204B1B0 ; =gLogicThink
 	mov r1, #0x3c
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r5, [r0, #6]
 _0204B170:
 	ldr r0, [r8, #0x90]

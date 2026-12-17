@@ -20,7 +20,7 @@
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public sprintf
 .public _ZN11CLogicThink11getItemDataEt
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public MIi_CpuClearFast
 .public DC_FlushRange
 .public gSubScreen1

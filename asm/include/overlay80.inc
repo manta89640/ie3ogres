@@ -42,7 +42,7 @@
 .public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public _ZN6Random5RandAEm
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public MI_CpuFill8
 .public _ZN6Random5RandBEm
 .public FUN_020463e8

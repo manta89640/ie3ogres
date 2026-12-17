@@ -44,6 +44,22 @@ struct SCommandCostArg {
 };
 
 struct EncountRecord {
+    s16 attackerCmd;
+    s16 defenderCmd;
+    s8 attackerIdx;
+    u8 reserved5[2];
+    s8 defenderIdx;
+    u8 reserved8[2];
+    u8 encountType;
+    u8 reservedB[2];
+    u8 encountPhase;
+    u8 reservedE[2];
+    u8 attackerFlag;
+    u8 defenderFlag;
+    u8 encountFlags;
+    u8 reserved13[2];
+    u8 resultType;
+
     int getAttackerIdx(void);
     int getDefenderIdx(void);
 };
@@ -197,8 +213,8 @@ public:
     BOOL isUnitForward(Unit *unit);
     BOOL isUnitMidfielder(Unit *unit);
     int getUnitPositionGroup(Unit *unit);
-    void consumeUnitStamina(int costType, Unit *unit, const SCommandCostArg *arg);
-    void consumeCommandStamina(Unit *unit, SCommandCostArg arg);
+    void consumeUnitStamina(int costType, Unit *unit, const void *arg);
+    void consumeCommandStamina(Unit *unit, s16 cmdId, ...);
 
     u8 getShootTeamFlag(int teamIdx);
     void setShootSelectedCmd(int teamIdx, int cmdId);
@@ -242,8 +258,8 @@ public:
     void calcShootTargetPos(Unit *unit, u32 flags, FieldPos *outPos);
     void launchShootBall(fx32 targetX, fx32 targetY, int shootType, int zoneIdx, int arg5, int arg6, int arg7);
     int collectAvailableCommands(Unit *unit, Unit *opponent, int mode, BOOL isDefense, int *outCmds, int maxCount);
-    void updateCommandEventState(int arg1, int arg2);
-    void applyShootChainEffect(Unit *unit, int arg2, int arg3, int arg4);
+    void updateCommandEventState(Unit *unit, int cmdId);
+    int applyShootChainEffect(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags);
     u8 *getActiveRecordIndices(void);
     u8 *getEventPacketData(int idx);
     void setCommandPauseFlag(BOOL paused, BOOL setFlag);
@@ -256,7 +272,7 @@ public:
     void setTeamShootChainState(int teamIdx, int state);
     int getTeamShootChainState(int teamIdx);
     void stopAndFaceBall(Unit *unit);
-    void triggerShootChainCutscene(Unit *shooter, Unit *blocker, int arg3, int arg4, int arg5);
+    void triggerShootChainCutscene(int unitNo, int param2, int param3, int param4, int param5);
     int calcCpuCommandRate(Unit *unit, int cmdCount);
 
 private:

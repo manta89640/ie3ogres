@@ -3556,10 +3556,10 @@ FUN_02072188: ; 0x02072188
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r0, r6
 	mov r1, r5
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r1, r0
 	mov r0, r6
 	mov r2, r4
@@ -5453,7 +5453,7 @@ _02073958:
 	cmp r1, #0
 	beq _020739B8
 	mov r0, r4
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	beq _020739B8
 	cmp r5, #9

@@ -6,11 +6,11 @@
 #include "CUnitMan.hpp"
 #include "CWirelessUtil.hpp"
 #include "GameData.hpp"
+#include "audioplayer.hpp"
 #include "random.hpp"
 // clang-format on
 
 #ifndef NONMATCHING
-#include "audioplayer.hpp"
 extern "C" {
 void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z14GetUnitTeamIdxi(void);
@@ -96,22 +96,30 @@ int CUtilGame::getShootSelectedCmd(int teamIdx)
 }
 
 #ifdef NONMATCHING
+#pragma optimization_level 2
+#pragma opt_common_subs off
 void CUtilGame::selectCpuShootCommand(int teamIdx, int *outCmd)
 {
+    int cmds[4];
+    Unit *gk;
+    Unit *ballUnit;
+    int cmdCount;
+    int i;
+    int rate;
     u32 roll = Random::RandB(100);
-    Unit *ballUnit = GetUnit(gBall.ownerUnitIdx);
+    ballUnit = GetUnit(gBall.ownerUnitIdx);
     if (ballUnit == NULL) {
         ballUnit = GetUnit(gBall.lastOwnerUnitIdx);
     }
 
     if (GetUnitTeamIdx(ballUnit) == teamIdx) {
         Unit *oppGk = findTeamGoalkeeper(GetOpponentTeamIdx(ballUnit));
-        int cmds[4];
-        int cmdCount = collectAvailableCommands(ballUnit, oppGk, 1, FALSE, cmds, 4);
-        int rate = calcCpuCommandRate(ballUnit, cmdCount);
+        cmdCount = collectAvailableCommands(ballUnit, oppGk, 1, FALSE, cmds, 4);
+        rate = calcCpuCommandRate(ballUnit, cmdCount);
         if (ballUnit->thinkState->forcedCmdId != 0) {
-            for (int i = 0; i < cmdCount; i++) {
-                if (cmds[i] == ballUnit->thinkState->forcedCmdId) {
+            for (i = 0; i < cmdCount; i++) {
+                int forced = ballUnit->thinkState->forcedCmdId;
+                if (forced == cmds[i]) {
                     *outCmd = cmds[i];
                     return;
                 }
@@ -132,26 +140,26 @@ void CUtilGame::selectCpuShootCommand(int teamIdx, int *outCmd)
         if (!isSpecialBall) {
             if (Random::RandB(100) < (u32)getMatchCalcParam(0x16)) {
                 *outCmd = 0x15;
-            } else {
-                *outCmd = 0x14;
+                return;
             }
+            *outCmd = 0x14;
             return;
         }
         if (roll & 1) {
             *outCmd = 0x16;
-        } else {
-            *outCmd = 0x17;
+            return;
         }
+        *outCmd = 0x17;
         return;
     }
 
-    Unit *gk = findTeamGoalkeeper(teamIdx);
-    int cmds[4];
-    int cmdCount = collectAvailableCommands(gk, ballUnit, 1, TRUE, cmds, 4);
-    int rate = calcCpuCommandRate(gk, cmdCount);
+    gk = findTeamGoalkeeper(teamIdx);
+    cmdCount = collectAvailableCommands(gk, ballUnit, 1, TRUE, cmds, 4);
+    rate = calcCpuCommandRate(gk, cmdCount);
     if (gk->thinkState->forcedCmdId != 0) {
-        for (int i = 0; i < cmdCount; i++) {
-            if (cmds[i] == gk->thinkState->forcedCmdId) {
+        for (i = 0; i < cmdCount; i++) {
+            int forced = gk->thinkState->forcedCmdId;
+            if (forced == cmds[i]) {
                 *outCmd = cmds[i];
                 return;
             }
@@ -167,6 +175,8 @@ void CUtilGame::selectCpuShootCommand(int teamIdx, int *outCmd)
     }
     *outCmd = gLogicThink.selectKeeperBaseCmd(gk, Random::RandB(2), 0);
 }
+#pragma opt_common_subs reset
+#pragma optimization_level reset
 #else
 asm void CUtilGame::selectCpuShootCommand(int teamIdx, int *outCmd)
 {
@@ -395,16 +405,17 @@ int CUtilGame::applyShootCommands(u16 homeCmd, u16 awayCmd, u8 shootMode)
     rec->shootMode = shootMode;
 
     if (!IsWirelessMatchMode() && shooter->isAwaySide() && rec->shooterCmd == 0x15) {
-        int shooterScore = shooter->getFieldActionParam() + gLogicThink.getCommandActionOffset(rec->shooterCmd);
-        int keeperScore = keeper->getFieldActionParam() + gLogicThink.getCommandActionOffset(rec->keeperCmd);
+        int shooterScore = shooter->getFieldActionParam();
+        shooterScore += gLogicThink.getCommandActionOffset(rec->shooterCmd);
+        int keeperScore = keeper->getFieldActionParam();
+        keeperScore += gLogicThink.getCommandActionOffset(rec->keeperCmd);
         if (shooterScore > keeperScore) {
             rec->shooterCmd = 0x14;
         }
     }
 
     if (shooter->isAwaySide()) {
-        BOOL hasFlag1 = (rec->shootFlags & 1) != 0;
-        if (isBlockable || hasFlag1) {
+        if (isBlockable || ((rec->shootFlags & 1) ? TRUE : FALSE)) {
             FieldPos targetPos;
             u32 flags = (rec->shootFlags & 0x20) ? 2 : 0;
             calcShootTargetPos(shooter, flags | 0xE00, &targetPos);
@@ -435,15 +446,11 @@ int CUtilGame::applyShootCommands(u16 homeCmd, u16 awayCmd, u8 shootMode)
         setCommandPauseFlag(TRUE, TRUE);
     }
 
-    consumeUnitStamina(0x1E, shooter, (const SCommandCostArg *)&rec->shooterCmd);
-    SCommandCostArg shooterArg;
-    shooterArg.cmdId = rec->shooterCmd;
-    consumeCommandStamina(shooter, shooterArg);
+    consumeUnitStamina(0x1E, shooter, &rec->shooterCmd);
+    consumeCommandStamina(shooter, rec->shooterCmd);
     if (keeper != NULL) {
-        SCommandCostArg keeperArg;
-        keeperArg.cmdId = rec->keeperCmd;
-        consumeCommandStamina(keeper, keeperArg);
-        consumeUnitStamina(0x1E, keeper, (const SCommandCostArg *)&rec->keeperCmd);
+        consumeCommandStamina(keeper, rec->keeperCmd);
+        consumeUnitStamina(0x1E, keeper, &rec->keeperCmd);
     }
     return 0;
 }
@@ -838,7 +845,7 @@ void CUtilGame::selectCpuAntiShootCommand(int teamIdx, int *outCmd)
     }
     case 2:
         *outCmd = 0;
-        antiRec->resultFlagsLo |= 2;
+        antiRec->resultFlagsLo = (u8)(antiRec->resultFlagsLo | 2);
         break;
     }
 }
@@ -915,11 +922,242 @@ asm void CUtilGame::selectCpuAntiShootCommand(int teamIdx, int *outCmd)
 #endif
 
 #ifdef NONMATCHING
-int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
+static inline BOOL isCommandHissatsu(const SCommandInfo *info)
 {
-    (void)homeCmd;
-    (void)awayCmd;
-    return 0;
+    BOOL a = (info->category == 5 || info->category == 6) ? TRUE : FALSE;
+    BOOL b = (a || info->category == 7) ? TRUE : FALSE;
+    return (b || info->category == 8) ? TRUE : FALSE;
+}
+
+int CUtilGame::resolveAntiShootCommands(u16 unitIdx, u16 cmdId)
+{
+    ShootRecord *shootRec = getCurrentShootRecord();
+    AntiShootRecord *antiRec = getCurrentAntiShootRecord();
+    antiRec->shooterSkill = cmdId;
+    Unit *shooter = GetUnit(shootRec->shooterIdx);
+    Unit *blocker = GetUnit(unitIdx);
+    SCommandInfo *shootInfo = gLogicThink.getCommandInfo(shootRec->shooterCmd);
+    SCommandInfo *antiInfo = gLogicThink.getCommandInfo(antiRec->shooterSkill);
+    int result;
+
+    if (isEventPlaying()) {
+        result = antiRec->resultType;
+    } else {
+        if (antiRec->keeperDuel == 1 && ((antiInfo->chainFlags & 8) ? TRUE : FALSE) == TRUE) {
+            if (gLogicThink.shootChainCutsceneFlag == 1 &&
+                ((blocker->fieldPresence->flags & 0x1000) ? TRUE : FALSE) == TRUE) {
+                result = 1;
+                antiRec->resultType = 1;
+                triggerShootChainCutscene(blocker->companionIdx, -1, 1, 1, 1);
+                goto dispatch_result;
+            } else {
+                Unit *antiUnit = GetUnit(antiRec->shooterIdx);
+                SCommandInfo *info = gLogicThink.getCommandInfo(antiRec->shooterSkill);
+                if (isCommandHissatsu(info) && gGameData.isWirelessMatch == 0) {
+                    gUtilGame->updateCommandEventState(antiUnit, (u16)antiRec->shooterSkill);
+                }
+                finalizeAntiShootRecord(0);
+                result = 5;
+                antiRec->resultType = (u8)result;
+            }
+        } else {
+            int shootScore = shooter->getFieldActionParam() + gLogicThink.getCommandActionOffset(shootRec->shooterCmd);
+            int blockScore = blocker->getFieldActionParam() + gLogicThink.getCommandActionOffset(antiRec->shooterSkill);
+            int advantage;
+            if (shootScore > blockScore) {
+                advantage = -1;
+            } else if (shootScore < blockScore) {
+                advantage = 1;
+            } else {
+                int lvDiff = shooter->getLevel() - blocker->getLevel();
+                int rate;
+                if (lvDiff >= 20) {
+                    rate = 90;
+                } else if (lvDiff >= 18) {
+                    rate = 50;
+                } else if (lvDiff >= 16) {
+                    rate = 40;
+                } else if (lvDiff >= 14) {
+                    rate = 30;
+                } else if (lvDiff >= 12) {
+                    rate = 20;
+                } else if (lvDiff >= 10) {
+                    rate = 10;
+                } else if (lvDiff >= 8) {
+                    rate = 8;
+                } else if (lvDiff >= 6) {
+                    rate = 5;
+                } else {
+                    rate = 0;
+                }
+                if (Random::RandA(100) < (u32)rate) {
+                    advantage = -1;
+                } else {
+                    advantage = 0;
+                }
+            }
+
+            if (advantage == -1) {
+                result = 0;
+            } else {
+                int chainMode = (shootRec->shootMode != 0) ? (shootRec->shootMode - 1) : 0;
+                int shootPower;
+                if (isCommandHissatsu(shootInfo)) {
+                    shootPower = applyShootChainEffect(shooter, shootInfo, 9, chainMode, 2, blocker, 0);
+                } else if ((shootRec->shootFlags & 1) ? TRUE : FALSE) {
+                    shootPower = applyShootChainEffect(shooter, shootInfo, 6, chainMode, 2, blocker, 0);
+                } else if ((shootRec->shootFlags & 4) ? TRUE : FALSE) {
+                    shootPower = applyShootChainEffect(shooter, shootInfo, 5, chainMode, 2, blocker, 0);
+                } else {
+                    shootPower = applyShootChainEffect(shooter, shootInfo, 4, chainMode, 2, blocker, 0);
+                }
+                shootPower += (shootPower * getShootChainBonus()) / 100;
+                if (shootPower < 1) {
+                    shootPower = 1;
+                }
+
+                int blockPower;
+                int isShootBlock;
+                if (((antiInfo->chainFlags & 4) ? TRUE : FALSE) != FALSE) {
+                    blockPower = applyShootChainEffect(blocker, antiInfo, 0x20, 0, 2, shooter, 0);
+                    isShootBlock = 1;
+                }
+                if (((antiInfo->chainFlags & 2) ? TRUE : FALSE) != FALSE) {
+                    isShootBlock = 0;
+                    blockPower = applyShootChainEffect(blocker, antiInfo, 0x1C, 0, 2, shooter, 0);
+                }
+                if (blockPower < 1) {
+                    blockPower = 1;
+                }
+                if (advantage == 1) {
+                    shootPower = 1;
+                    if (blockPower < 3) {
+                        blockPower = (int)Random::RandA(5) + 3;
+                    }
+                }
+                if (isShootBlock == 1) {
+                    if (shootPower >= blockPower) {
+                        result = 0;
+                    } else {
+                        finalizeAntiShootRecord(0);
+                        result = 2;
+                    }
+                } else {
+                    if ((shootPower * 75) / 100 >= blockPower) {
+                        result = 0;
+                    } else if ((shootPower * 125) / 100 > blockPower) {
+                        finalizeAntiShootRecord(1);
+                        result = 3;
+                    } else {
+                        finalizeAntiShootRecord(1);
+                        result = 4;
+                    }
+                }
+            }
+            antiRec->resultType = (u8)result;
+        }
+    }
+
+dispatch_result:
+    switch (result) {
+    case 0:
+        setUnitActionState(GetUnit(antiRec->shooterIdx), 0x1E, 1, 0, 1);
+        blocker->setFieldState(3, 0x1E);
+        if (IsUnitOnHomeSideByIdx(antiRec->shooterIdx)) {
+            gAudioPlayer.playEffect(0x20);
+        } else {
+            gAudioPlayer.playEffect(0x1F);
+        }
+        break;
+    case 2:
+        setUnitActionState(GetUnit(shootRec->shooterIdx), 0x0F, 1, 0, 1);
+        launchDeflectedShoot(antiRec, blocker, antiInfo, 2);
+        break;
+    case 3: {
+        setUnitActionState(GetUnit(shootRec->shooterIdx), 0x1E, 1, 0, 1);
+        setUnitActionState(GetUnit(antiRec->shooterIdx), 0x1E, 1, 0, 1);
+        addShootChainBonus(-50);
+        finalizeAntiShootRecord(1);
+        EncountRecord *enc = getCurrentEncountRecord();
+        enc->defenderIdx = antiRec->shooterIdx;
+        enc->attackerIdx = shootRec->shooterIdx;
+        enc->encountPhase = 4;
+        enc->encountType = 3;
+        enc->encountFlags |= 9;
+        enc->attackerCmd = 1;
+        enc->defenderCmd = cmdId;
+        enc->attackerFlag = 1;
+        enc->defenderFlag = 1;
+        SetEncountAttackerPower(enc, 40);
+        SetEncountDefenderPower(enc, 50);
+        enc->resultType = 4;
+        break;
+    }
+    case 4: {
+        setUnitActionState(GetUnit(shootRec->shooterIdx), 0x1E, 1, 0, 1);
+        assignBallToUnit(antiRec->shooterIdx, 0, 1, 0, 0);
+        int side = GetUnitPitchSide(blocker);
+        u16 angle;
+        if (side == 1) {
+            angle = 0x4000;
+        } else if (side == 0) {
+            angle = 0xC000;
+        }
+        setUnitAngleAndDir(blocker, angle);
+        stopUnitMovement(blocker);
+        finalizeAntiShootRecord(1);
+        EncountRecord *enc = getCurrentEncountRecord();
+        enc->defenderIdx = antiRec->shooterIdx;
+        enc->attackerIdx = shootRec->shooterIdx;
+        enc->encountPhase = 4;
+        enc->encountType = 3;
+        enc->encountFlags |= 9;
+        enc->attackerCmd = 1;
+        enc->defenderCmd = cmdId;
+        enc->attackerFlag = 1;
+        enc->defenderFlag = 1;
+        SetEncountAttackerPower(enc, 40);
+        SetEncountDefenderPower(enc, 50);
+        enc->resultType = 2;
+        break;
+    }
+    case 5:
+        launchDeflectedShoot(antiRec, blocker, antiInfo, 3);
+        break;
+    }
+
+    antiRec->resultFlagsLo = (u8)(antiRec->resultFlagsLo | 4);
+    if (result == 2 || result == 5) {
+        Unit *keeper = GetUnit(getCurrentShootRecord()->keeperIdx);
+        if (keeper != NULL && keeper->isAwaySide() == TRUE) {
+            int cmds[4];
+            int cmdCount = collectAvailableCommands(keeper, blocker, 1, TRUE, cmds, 4);
+            u32 roll = Random::RandA(100);
+            int rate = calcCpuCommandRate(keeper, cmdCount);
+            int chosenCmd;
+            if (keeper->thinkState->forcedCmdId != 0) {
+                for (int i = 0; i < cmdCount; i++) {
+                    if (cmds[i] == keeper->thinkState->forcedCmdId) {
+                        chosenCmd = cmds[i];
+                    }
+                }
+            } else {
+                if (cmdCount > 0 && roll < (u32)rate) {
+                    chosenCmd = cmds[roll % (u32)cmdCount];
+                } else {
+                    chosenCmd = gLogicThink.selectKeeperBaseCmd(keeper, Random::RandA(2), 0);
+                }
+            }
+            getCurrentShootRecord()->keeperCmd = (s16)chosenCmd;
+        }
+    }
+
+    if (!isEventPlaying()) {
+        setCommandPauseFlag(TRUE, TRUE);
+        consumeUnitStamina(0x1E, blocker, &antiRec->shooterSkill);
+        consumeCommandStamina(blocker, antiRec->blockerSkill);
+    }
+    return result;
 }
 #else
 asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
@@ -1590,23 +1828,29 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
 #endif
 
 #ifdef NONMATCHING
+#pragma optimization_level 2
+#pragma opt_common_subs off
 void CUtilGame::selectCpuKeeperCommand(int teamIdx, int *outCmd)
 {
+    int cmds[4];
+    Unit *gk;
+    Unit *ballUnit;
+    int cmdCount;
     u32 roll = Random::RandB(100);
-    Unit *ballUnit = GetUnit(gBall.ownerUnitIdx);
+    ballUnit = GetUnit(gBall.ownerUnitIdx);
     if (ballUnit == NULL) {
         ballUnit = GetUnit(gBall.lastOwnerUnitIdx);
     }
     if (GetUnitTeamIdx(ballUnit) == teamIdx) {
         return;
     }
-    Unit *gk = findTeamGoalkeeper(teamIdx);
-    int cmds[4];
-    int cmdCount = collectAvailableCommands(gk, ballUnit, 1, TRUE, cmds, 4);
+    gk = findTeamGoalkeeper(teamIdx);
+    cmdCount = collectAvailableCommands(gk, ballUnit, 1, TRUE, cmds, 4);
     int rate = calcCpuCommandRate(gk, cmdCount);
     if (gk->thinkState->forcedCmdId != 0) {
         for (int i = 0; i < cmdCount; i++) {
-            if (cmds[i] == gk->thinkState->forcedCmdId) {
+            int forced = gk->thinkState->forcedCmdId;
+            if (forced == cmds[i]) {
                 *outCmd = cmds[i];
                 return;
             }
@@ -1622,6 +1866,8 @@ void CUtilGame::selectCpuKeeperCommand(int teamIdx, int *outCmd)
     }
     *outCmd = gLogicThink.selectKeeperBaseCmd(gk, Random::RandB(2), 0);
 }
+#pragma opt_common_subs reset
+#pragma optimization_level reset
 #else
 asm void CUtilGame::selectCpuKeeperCommand(int teamIdx, int *outCmd)
 {
@@ -1743,9 +1989,7 @@ BOOL ShootRecord::isFirstShootStep(void)
 #ifdef NONMATCHING
 int ShootRecord::getShooterPower(void)
 {
-    int val = shooterPowerLo;
-    val |= ((powerHiBits & 0x0C) >> 2) << 8;
-    return val;
+    return (((powerHiBits & 0x0C) >> 2) << 8) | shooterPowerLo;
 }
 #else
 asm int ShootRecord::getShooterPower(void)
@@ -1762,9 +2006,7 @@ asm int ShootRecord::getShooterPower(void)
 #ifdef NONMATCHING
 int ShootRecord::getKeeperPower(void)
 {
-    int val = keeperPowerLo;
-    val |= (powerHiBits & 0x03) << 8;
-    return val;
+    return ((powerHiBits & 0x03) << 8) | keeperPowerLo;
 }
 #else
 asm int ShootRecord::getKeeperPower(void)
@@ -1786,8 +2028,7 @@ void ShootRecord::setShooterPower(int power)
     if (power > 999) {
         power = 999;
     }
-    powerHiBits &= 0xF3;
-    powerHiBits |= (u8)(((power & 0x300) >> 8) << 2);
+    powerHiBits = (((power & 0x300) >> 8) << 2) | (powerHiBits & 0xF3);
     shooterPowerLo = (u8)power;
 }
 #else
@@ -1819,8 +2060,7 @@ void ShootRecord::setKeeperPower(int power)
         power = 999;
     }
     keeperPowerLo = (u8)power;
-    powerHiBits &= 0xFC;
-    powerHiBits |= (u8)((power & 0x300) >> 8);
+    powerHiBits = ((power & 0x300) >> 8) | (powerHiBits & 0xFC);
 }
 #else
 asm void ShootRecord::setKeeperPower(int power)
@@ -1841,13 +2081,16 @@ asm void ShootRecord::setKeeperPower(int power)
 #endif
 
 #ifdef NONMATCHING
+#pragma opt_propagation off
 void CUtilGame::launchDeflectedShoot(AntiShootRecord *rec, Unit *unit, const SCommandInfo *cmdInfo, int deflectType)
 {
     if (rec == NULL || unit == NULL || cmdInfo == NULL) {
         return;
     }
-    u16 maxAngle;
+    fx32 dx;
+    fx32 dy;
     u16 minAngle;
+    u16 maxAngle;
     if (deflectType == 2) {
         maxAngle = (u16)gConfig.getParam(sMatchSbsGosaAngleMax);
         minAngle = (u16)gConfig.getParam(sMatchSbsGosaAngleMin);
@@ -1862,40 +2105,44 @@ void CUtilGame::launchDeflectedShoot(AntiShootRecord *rec, Unit *unit, const SCo
     gBall.pos.x = unit->fieldPresence->pos.x;
     gBall.pos.y = unit->fieldPresence->pos.y;
     gBall.pos.z = 0;
-    gBall.vel.x = 0;
+    gBall.flightHeight = 0;
     setMatchPlayState(0);
 
     int oppSide = GetOpponentPitchSide(unit);
     const fx32 *goalBounds = GetTeamGoalBounds(oppSide);
-    fx32 goalY = (oppSide == 1) ? goalBounds[1] : goalBounds[3];
     fx32 goalCenterX = (goalBounds[0] + goalBounds[2]) >> 1;
-    fx32 dx = goalCenterX - gBall.pos.x;
-    fx32 dy = goalY - gBall.pos.y;
+    fx32 goalY = (oppSide == 1) ? goalBounds[1] : goalBounds[3];
+    dx = goalCenterX - gBall.pos.x;
+    dy = goalY - gBall.pos.y;
 
-    u16 passStat = unit->getPass();
+    u16 passStat = (u16)(unit->getPass() & 0xFFFF);
     if (passStat > 100) {
         passStat = 100;
     }
-    u16 spread = (u16)(maxAngle - (u16)((passStat * (maxAngle - minAngle)) / 100));
+    int spread = (u16)(maxAngle - (u16)((passStat * (maxAngle - minAngle)) / 100));
     int halfSpread = spread / 2;
-    int deg = (int)Random::RandA((u32)(spread + 1)) - halfSpread;
-    u16 angleIdx = (u16)((u32)(deg * 0x10000) / 360);
+    int sign = -1;
+    u16 angleIdx = (u16)((u32)((halfSpread * sign + (int)Random::RandA((u32)(spread + 1))) * 0x10000) / 360);
     fx32 sinVal = FX_SinIdx(angleIdx);
     fx32 cosVal = FX_CosIdx(angleIdx);
+    fx32 baseY;
+    fx32 baseX;
     fx32 rotX = FX_Mul(dx, cosVal) - FX_Mul(dy, sinVal);
     fx32 rotY = FX_Mul(dx, sinVal) + FX_Mul(dy, cosVal);
+    baseX = gBall.pos.x;
+    baseY = gBall.pos.y;
 
     int shootType = 4;
     BOOL isLongShoot = FALSE;
-    if (cmdInfo->category == 7 && (cmdInfo->chainFlags & 1)) {
-        isLongShoot = TRUE;
+    if (cmdInfo->category == 7) {
+        isLongShoot = (cmdInfo->chainFlags & 1) ? TRUE : FALSE;
     }
-    if (isLongShoot) {
+    if (isLongShoot == TRUE) {
         setTeamShootChainState(unit->getTeamIdx(), 2);
         shootType = 5;
     }
 
-    launchShootBall(gBall.pos.x + rotX, gBall.pos.y + rotY, shootType, getBallZoneIdx(), 0, 0, 0);
+    launchShootBall(baseX + rotX, baseY + rotY, shootType, getBallZoneIdx(), 0, 0, 0);
 
     s16 skillId = rec->shooterSkill;
     s8 shooterIdx = rec->shooterIdx;
@@ -1910,6 +2157,7 @@ void CUtilGame::launchDeflectedShoot(AntiShootRecord *rec, Unit *unit, const SCo
     shootRec->setShooterPower(50);
     shootRec->setKeeperPower(40);
 }
+#pragma opt_propagation reset
 #else
 asm void CUtilGame::launchDeflectedShoot(AntiShootRecord *rec, Unit *unit, const SCommandInfo *cmdInfo, int deflectType)
 {

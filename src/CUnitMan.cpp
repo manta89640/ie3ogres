@@ -39,7 +39,7 @@ void _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData(void);
 void _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN4Unit13findSpCmdSlotEt(void);
-void _ZN11CLogicThink14getCommandInfoEt(void);
+void _ZN11CLogicThink14getCommandInfoEi(void);
 void _ZN4Unit15willSpCmdEvolveEthh(void);
 void _ZN4Unit13setFieldStateEht(void);
 void _Z19UnitSaveSetSpCmdCntP12st_unit_saveih(void);
@@ -967,7 +967,7 @@ asm BOOL Unit::addSpCmdUseCount(u16 cmdId, u8 delta, u8 *outSlot)
     bhs _retFalse
     ldr r0, =gLogicThink
     mov r1, r6
-    bl _ZN11CLogicThink14getCommandInfoEt
+    bl _ZN11CLogicThink14getCommandInfoEi
     cmp r0, #0
     beq _retFalseEarly
     ldrb r1, [r0]

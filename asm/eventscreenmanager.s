@@ -1645,11 +1645,11 @@ FUN_02045124: ; 0x02045124
 	bne _02045214
 	ldrsh r1, [r8]
 	mov r0, r7
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r4, r0
 	ldrsh r1, [r8, #2]
 	mov r0, r7
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r4, #0
 	beq _020451E4
 	ldrb r1, [r4]
@@ -1679,7 +1679,7 @@ _02045214:
 	cmpne r1, #0
 	beq _02045254
 	mov r0, r7
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	beq _02045254
 	ldrb r0, [r0]

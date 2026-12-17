@@ -97,7 +97,7 @@
 .public gFieldBounds
 .public FUN_01ff8bf4
 .public FUN_ov132_0213bdec
-.public _ZN9CUtilGame25triggerShootChainCutsceneEP4UnitS1_iii
+.public _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 .public FUN_ov132_02152ec4
 .public FUN_ov132_021447fc
 .public FUN_ov132_02144808
@@ -117,8 +117,8 @@
 .public FUN_ov132_021447f4
 .public _ZN9CUtilGame23finalizeAntiShootRecordEi
 .public MI_CpuCopy8
-.public _ZN11CLogicThink14getCommandInfoEt
-.public _ZN9CUtilGame21applyShootChainEffectEP4Unitiii
+.public _ZN11CLogicThink14getCommandInfoEi
+.public _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
 .public FUN_ov132_02141778
 .public FUN_ov1_020de5dc
 .public FX_Sqrt
@@ -316,8 +316,8 @@
 .public _ZN9CUtilGame20countActiveTeamUnitsEi
 .public _ZN9CUtilGame13isUnitForwardEP4Unit
 .public _ZN9CUtilGame16isUnitMidfielderEP4Unit
-.public _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
-.public _ZN9CUtilGame21consumeCommandStaminaEP4Unit15SCommandCostArg
+.public _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
+.public _ZN9CUtilGame21consumeCommandStaminaEP4Unitsz
 .public _ZN9CUtilGame16getShootTeamFlagEi
 .public _ZN9CUtilGame19setShootSelectedCmdEii
 .public _ZN9CUtilGame19getShootSelectedCmdEi

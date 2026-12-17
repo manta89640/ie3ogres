@@ -2226,7 +2226,7 @@ _0212C888:
 	mov r2, r4
 	mov r3, r9
 	mov r1, #0x1a
-	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
+	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
 	mov r0, r4
 	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
@@ -2267,7 +2267,7 @@ _0212C974:
 	mov r2, r4
 	mov r3, r6
 	mov r1, #0x1b
-	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
+	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
 	add sp, sp, #0xa4
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0212C9B0:
@@ -2900,7 +2900,7 @@ FUN_ov126_0212d278: ; 0x0212D278
 	ldrsh r1, [r9, #0x94]
 	mov r0, r10
 	sub r2, r3, #2
-	bl _ZN9CUtilGame25triggerShootChainCutsceneEP4UnitS1_iii
+	bl _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 _0212D30C:
 	ldr r0, _0212D460 ; =0x0209A2C0
 	ldr r4, [r0, #0x38]
@@ -3912,7 +3912,7 @@ _0212E094:
 	ldr r0, _0212E7E4 ; =gLogicThink
 	ldrsh r1, [r1, #8]
 	mov r8, #0
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldr r1, [r9, #0x1c]
 	mov r5, r0
 	cmp r1, #0
@@ -3975,7 +3975,7 @@ _0212E14C:
 	mov r2, r5
 	mov r3, r6
 	str r10, [sp, #0xc]
-	bl _ZN9CUtilGame21applyShootChainEffectEP4Unitiii
+	bl _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
 	mov r1, r0
 	ldr r0, [r9, #0x1c]
 	bl _ZN11ShootRecord15setShooterPowerEi
@@ -4044,7 +4044,7 @@ _0212E1DC:
 	ldrsh r1, [r7, #0x94]
 	mov r0, r4
 	sub r2, r3, #2
-	bl _ZN9CUtilGame25triggerShootChainCutsceneEP4UnitS1_iii
+	bl _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 	add sp, sp, #0x38
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0212E2B0:
@@ -6251,7 +6251,7 @@ FUN_ov126_021300d8: ; 0x021300D8
 	ldr r8, [sp, #0x40]
 	ldr r11, [sp, #0x44]
 	ldr r7, [sp, #0x4c]
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r1, #1
 	mov r5, r0
 	ldrb r0, [r5]
@@ -6936,8 +6936,8 @@ _02130A90: .word gGameData
 _02130A94: .word gWirelessUtil
 	arm_func_end FUN_ov126_02130a30
 
-	arm_func_start _ZN9CUtilGame23updateCommandEventStateEii
-_ZN9CUtilGame23updateCommandEventStateEii: ; 0x02130A98
+	arm_func_start _ZN9CUtilGame23updateCommandEventStateEP4Uniti
+_ZN9CUtilGame23updateCommandEventStateEP4Uniti: ; 0x02130A98
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
 	mov r7, r1
@@ -6976,7 +6976,7 @@ _02130AE8:
 	ldrb r1, [r4, #0x1a4]
 	strb r1, [r0, #8]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end _ZN9CUtilGame23updateCommandEventStateEii
+	arm_func_end _ZN9CUtilGame23updateCommandEventStateEP4Uniti
 
 	arm_func_start _ZN9CUtilGame17isUnitInSkillZoneEP4Unit
 _ZN9CUtilGame17isUnitInSkillZoneEP4Unit: ; 0x02130B28
@@ -6994,7 +6994,7 @@ _02130B48:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r7
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r6, r0
 	beq _02130BC4
 	mov r0, r9
@@ -7571,7 +7571,7 @@ _02131380:
 	mov r3, #1
 _02131398:
 	str r11, [sp, #0xc]
-	bl _ZN9CUtilGame21applyShootChainEffectEP4Unitiii
+	bl _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
 	str r0, [sp, #0x18]
 	ldrb r0, [r5]
 	mov r4, #0
@@ -7595,7 +7595,7 @@ _021313E8:
 	mov r3, #3
 _021313F0:
 	str r4, [sp, #0xc]
-	bl _ZN9CUtilGame21applyShootChainEffectEP4Unitiii
+	bl _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
 	ldr r1, [sp, #0x18]
 	str r0, [sp, #0x14]
 	cmp r1, #1
@@ -7743,11 +7743,11 @@ FUN_ov126_021315d4: ; 0x021315D4
 	str r0, [sp, #8]
 	mov r0, r6
 	mov r1, r9
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r5, r0
 	mov r0, r6
 	mov r1, r8
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r6, r0
 	mov r0, r11
 	bl _Z14GetUnitTeamIdxP4Unit
@@ -8001,20 +8001,20 @@ _021319A0:
 	mov r1, r5
 	mov r2, r11
 	mov r3, r4
-	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
+	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
 	ldr r2, [sp, #8]
 	mov r0, r10
 	mov r1, r5
 	add r3, r4, #2
-	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
+	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
 	ldrsh r2, [r4]
 	mov r0, r10
 	mov r1, r11
-	bl _ZN9CUtilGame21consumeCommandStaminaEP4Unit15SCommandCostArg
+	bl _ZN9CUtilGame21consumeCommandStaminaEP4Unitsz
 	ldrsh r2, [r4, #2]
 	ldr r1, [sp, #8]
 	mov r0, r10
-	bl _ZN9CUtilGame21consumeCommandStaminaEP4Unit15SCommandCostArg
+	bl _ZN9CUtilGame21consumeCommandStaminaEP4Unitsz
 	ldr r0, _02131A08 ; =0x0213ACA0
 	ldr r0, [r0]
 	add sp, sp, #0x34
@@ -8045,11 +8045,11 @@ FUN_ov126_02131a14: ; 0x02131A14
 	ldr r11, _02131BFC ; =gLogicThink
 	mov r5, r0
 	mov r0, r11
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r6, r0
 	ldrsh r1, [r10, #2]
 	mov r0, r11
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r7, r0
 	cmp r4, #0
 	beq _02131A8C
@@ -8188,7 +8188,7 @@ FUN_ov126_02131c04: ; 0x02131C04
 	str r0, [sp, #0x1c]
 	ldrsh r1, [r5]
 	ldr r0, _021321B0 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	str r0, [sp, #0x18]
 	ldrsh r0, [r5]
 _02131C78:
@@ -8209,7 +8209,7 @@ _02131C80:
 	str r0, [sp, #0x1c]
 	ldrsh r1, [r5, #2]
 	ldr r0, _021321B0 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	str r0, [sp, #0x18]
 	ldrsh r0, [r5, #2]
 	b _02131C78
@@ -8253,7 +8253,7 @@ _02131D34:
 	mov r1, r6
 	mov r2, r7
 	mov r3, #2
-	bl _ZN9CUtilGame25triggerShootChainCutsceneEP4UnitS1_iii
+	bl _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 	str r0, [sp, #0x14]
 _02131D60:
 	ldr r0, _021321B4 ; =0x020A0640
@@ -8279,7 +8279,7 @@ _02131D8C:
 	beq _02131DD0
 	ldr r0, _021321B0 ; =gLogicThink
 	mov r1, #0x39
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldr r1, [sp, #0x18]
 	ldrb r0, [r0, #6]
 	ldrb r1, [r1, #1]
@@ -8298,7 +8298,7 @@ _02131DD0:
 	ldrsh r1, [r11, #0x94]
 	ldrsh r2, [r2, #0x94]
 	mov r0, r8
-	bl _ZN9CUtilGame25triggerShootChainCutsceneEP4UnitS1_iii
+	bl _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 	str r0, [sp, #0x14]
 _02131E08:
 	mov r7, #0
@@ -8434,7 +8434,7 @@ _02131FE8:
 	mov r0, r8
 	mov r1, #0x1c
 	mov r3, #0
-	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
+	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
 _02131FFC:
 	add r7, r7, #1
 _02132000:
@@ -12901,7 +12901,7 @@ _02135E24:
 	cmp r1, #0
 	ble _02135E78
 	mov r0, r4
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	beq _02135E78
 	add r1, r8, #1
@@ -13637,7 +13637,7 @@ _021367F8:
 	ldrsh r1, [r4, #8]
 	ldr r0, _02136A14 ; =gLogicThink
 	mov r9, #4
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r2, r0
 	str r11, [sp]
 	mov r1, #2
@@ -13646,11 +13646,11 @@ _021367F8:
 	str r11, [sp, #0xc]
 	mov r0, r10
 	mov r1, r5
-	bl _ZN9CUtilGame21applyShootChainEffectEP4Unitiii
+	bl _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
 	mov r9, r0
 	ldrsh r1, [r4, #0xa]
 	ldr r0, _02136A14 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r2, r0
 	str r11, [sp]
 	mov r1, #2
@@ -13659,7 +13659,7 @@ _021367F8:
 	mov r0, r10
 	mov r1, r7
 	str r11, [sp, #0xc]
-	bl _ZN9CUtilGame21applyShootChainEffectEP4Unitiii
+	bl _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
 	add r1, r9, r0
 	mov r0, #0x64
 	mul r0, r9, r0

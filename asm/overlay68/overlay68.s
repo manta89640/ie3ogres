@@ -886,7 +886,7 @@ _0211AB44:
 	cmp r1, #0
 	ble _0211ACD8
 	ldr r0, _0211AE7C ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r4, r0
 	ldrb r0, [r4]
 	cmp r0, #9
@@ -988,7 +988,7 @@ _0211ACD8:
 	cmp r1, #0
 	ble _0211AE60
 	ldr r0, _0211AE7C ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r9, r0
 	ldrb r0, [r9]
 	cmp r0, #9
@@ -1312,7 +1312,7 @@ _0211B1BC:
 	cmp r1, #0
 	ble _0211B34C
 	ldr r0, _0211B4F0 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r8, r0
 	ldrb r0, [r8]
 	cmp r0, #9
@@ -1413,7 +1413,7 @@ _0211B34C:
 	cmp r1, #0
 	ble _0211B4D4
 	ldr r0, _0211B4F0 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r8, r0
 	ldrb r0, [r8]
 	cmp r0, #9
@@ -1604,7 +1604,7 @@ _0211B624: .word g3DPlaneCtrl
 FUN_ov68_0211b628: ; 0x0211B628
 	stmfd sp!, {r3, lr}
 	ldr r0, _0211B69C ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r0, [r0]
 	cmp r0, #9
 	addls pc, pc, r0, lsl #2
@@ -5771,7 +5771,7 @@ FUN_ov68_0211f164: ; 0x0211F164
 	mov r5, r0
 	ldr r1, [r1, #0x204]
 	mov r0, r4
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r2, r0
 	mov r0, r4
 	mov r1, r5
@@ -5794,7 +5794,7 @@ FUN_ov68_0211f1b0: ; 0x0211F1B0
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	ldr r0, _0211F1F4 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r0, [r0]
 	cmp r0, #9
 	movne r4, #1
@@ -6130,7 +6130,7 @@ _0211F648:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	ldr r0, _0211F7D4 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r0, [r0]
 	cmp r0, #9
 	addeq r1, r4, r7

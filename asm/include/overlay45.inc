@@ -126,7 +126,7 @@
 .public FUN_ov16_020f52c4
 .public FUN_ov16_020f882c
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_0204e000
 .public _u32_div_f
 .public _ZN4Unit11getSaveDataEv

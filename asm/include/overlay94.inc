@@ -65,7 +65,7 @@
 .public _ZN4Unit10getTeamIdxEv
 .public FUN_ov16_020eea8c
 .public FUN_ov16_020ee1e4
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_0204b0c4
 .public FUN_0207224c
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit

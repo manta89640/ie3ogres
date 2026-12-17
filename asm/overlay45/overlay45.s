@@ -5420,7 +5420,7 @@ _0211E8E8:
 	beq _0211E950
 	ldr r1, [r1, #0x30]
 	ldr r0, _0211EA94 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	ldrne r1, [r9, #0x390]
 	cmpne r1, #0

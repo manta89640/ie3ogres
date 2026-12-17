@@ -281,7 +281,7 @@
 .public _ZN4Unit9getUnitIdEv
 .public _ZN4Unit12setCurrentTpEs
 .public _ZN4Unit12getCurrentTpEv
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_0204b0c4
 .public FUN_0204b114
 .public _ZN7Archive14PackHeaderReadEPKcmPlPm
@@ -13556,7 +13556,7 @@ _021095BC:
 	bne _0210960C
 	ldr r0, _0210962C ; =gLogicThink
 	ldr r1, [sp]
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	beq _02109618
 	cmp r10, #0

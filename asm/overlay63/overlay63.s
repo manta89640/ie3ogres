@@ -599,7 +599,7 @@ _0211A6BC:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	ldr r0, _0211A9F8 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r5, r0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldrb r0, [r5, #0xb]
@@ -3502,7 +3502,7 @@ _0211D0DC:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r1, [r7, #4]
 	cmp r1, #3
 	bne _0211D198
@@ -3782,7 +3782,7 @@ _0211D538:
 	ldr r0, _0211D738 ; =gLogicThink
 	ldr r1, [sp, #8]
 	strh r2, [r8]
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r6, r0
 	mov r0, r9, lsl #1
 	ldrh r0, [r7, r0]
@@ -5218,7 +5218,7 @@ _0211EA84:
 	ldmlefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _0211F2A8 ; =gLogicThink
 	mov r1, r5
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldr r1, _0211F2AC ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
@@ -7021,7 +7021,7 @@ _021203EC:
 	ldr r1, [r2, #0x8c]
 	ldr r0, _0212074C ; =gLogicThink
 	strh r5, [r2, #0x7e]
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	bne _0212042C
 	add r0, sp, #4
@@ -9532,7 +9532,7 @@ _02122728:
 	mov r1, r0, lsl #0x10
 	ldr r0, _02123444 ; =gLogicThink
 	mov r1, r1, lsr #0x10
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	ldrneb r1, [r0, #0xa]
 	cmpne r1, #0
@@ -9758,7 +9758,7 @@ _02122A90:
 	add r2, r9, #0x2000
 	mov r1, r6
 	str r6, [r2, #0x8c]
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r10, r0
 	ldrh r1, [r9, #0x1c]
 	mov r0, r9

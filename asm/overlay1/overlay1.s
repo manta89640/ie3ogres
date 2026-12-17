@@ -25285,7 +25285,7 @@ _020D25E0:
 	bne _020D2698
 	ldr r0, _020D27F8 ; =gLogicThink
 	mov r1, r4
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r5, r0
 	beq _020D2684
 	mov r0, r7
@@ -25328,7 +25328,7 @@ _020D26D8:
 	bl _ZN11AudioPlayer10playEffectEi
 	ldr r0, _020D27F8 ; =gLogicThink
 	mov r1, r4
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r5, r0
 	ldrsb r0, [r8, #0xc]
 	bl _Z21IsUnitOnHomeSideByIdxi
@@ -25731,7 +25731,7 @@ _020D2C5C:
 _020D2CAC:
 	ldr r0, _020D2D40 ; =gLogicThink
 	mov r5, #0
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r7, r0
 	beq _020D2CCC
 	mov r1, r6
@@ -26259,7 +26259,7 @@ _020D33B8:
 	bne _020D347C
 	ldr r0, _020D3510 ; =gLogicThink
 	mov r1, r4
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r5, r0
 	beq _020D3450
 	mov r0, r7
@@ -26804,7 +26804,7 @@ _020D3B10:
 	bne _020D3C08
 	ldr r0, _020D3CD0 ; =gLogicThink
 	mov r1, r8
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r5, r0
 	mov r0, r7
 	bl _ZN4Unit12getCurrentTpEv
@@ -29388,7 +29388,7 @@ _020D5FE4:
 	mov r0, r0, lsl #0x10
 	mov r5, r0, lsr #0x10
 	ldr r0, _020D6198 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r6, r0
 	beq _020D606C
 	ldr r1, [sp, #0x34]
@@ -29491,7 +29491,7 @@ FUN_ov1_020d61a0: ; 0x020D61A0
 	mov r1, r1, lsl #1
 	ldrh r1, [r0, r1]
 	ldr r0, _020D61F0 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	beq _020D61E4
 	ldrb r0, [r0]
@@ -30106,7 +30106,7 @@ _020D69D0:
 	ldrh r2, [r9, r0]
 	ldr r0, [r8]
 	mov r1, r4
-	bl _ZN9CUtilGame23updateCommandEventStateEii
+	bl _ZN9CUtilGame23updateCommandEventStateEP4Uniti
 _020D6A68:
 	ldrb r0, [r7, #0x1a]
 	cmp r0, #0
@@ -30581,7 +30581,7 @@ _020D70BC:
 	ldrh r2, [r1, r2]
 	ldr r0, [r0]
 	mov r1, r4
-	bl _ZN9CUtilGame23updateCommandEventStateEii
+	bl _ZN9CUtilGame23updateCommandEventStateEP4Uniti
 _020D7104:
 	mov r0, r6
 	mov r1, #0
@@ -30762,7 +30762,7 @@ FUN_ov1_020d72f8: ; 0x020D72F8
 	ldrh r2, [r4, #8]
 	ldr r0, [r7]
 	mov r1, r5
-	bl _ZN9CUtilGame23updateCommandEventStateEii
+	bl _ZN9CUtilGame23updateCommandEventStateEP4Uniti
 _020D7378:
 	ldrb r0, [r4, #0xf]
 	tst r0, #0x20
@@ -31114,7 +31114,7 @@ FUN_ov1_020d77d4: ; 0x020D77D4
 	ldrh r2, [r7, r0]
 	ldr r0, [r6]
 	mov r1, r4
-	bl _ZN9CUtilGame23updateCommandEventStateEii
+	bl _ZN9CUtilGame23updateCommandEventStateEP4Uniti
 _020D7854:
 	mov r0, r5
 	mov r1, #4
@@ -45473,7 +45473,7 @@ FUN_ov1_020e3e9c: ; 0x020E3E9C
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldrsh r1, [r0, #8]
 	ldr r0, _020E4034 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	moveq r0, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}

@@ -472,7 +472,7 @@
 .public FUN_ov126_0212fdc0
 .public FUN_ov126_02130898
 .public FUN_ov126_021300d8
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_0204b114
 .public FUN_ov126_0212d470
 .public FUN_ov132_021452f8
@@ -491,7 +491,7 @@
 .public FUN_ov132_02143d10
 .public _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 .public FUN_ov132_02145280
-.public _ZN9CUtilGame23updateCommandEventStateEii
+.public _ZN9CUtilGame23updateCommandEventStateEP4Uniti
 .public FUN_ov126_02131048
 .public FUN_ov16_020f0750
 .public FUN_ov126_021315d4

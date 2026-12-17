@@ -309,7 +309,7 @@
 .public unk_0208FEB4
 .public unk_0208FECC
 .public unk_0208FEE4
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_0207224c
 .public FUN_ov126_02130a30
 .public _ZN11CLogicThink21getCommandGrowthGradeEP12SCommandInfoh

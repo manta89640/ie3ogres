@@ -71,7 +71,7 @@
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public _ZN9CUtilGame18getEventPacketDataEi
 .public FUN_ov132_021447ec
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public gLogicThink
 .public unk_020AF818
 .public FUN_0203000c

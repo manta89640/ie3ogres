@@ -144,7 +144,7 @@
 .public unk_0209162C
 .public unk_02091648
 .public FUN_0204b1d4
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN19SCommandGrowthTable15getInitialCountEh
 .public _ZN4Unit8getSpCmdEi
 .public FUN_0204b20c

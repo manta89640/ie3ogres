@@ -35,7 +35,7 @@
 .public FUN_ov126_0212d4b4
 .public _Z16GetUnitPitchSideP4Unit
 .public gFieldEnvData
-.public _ZN9CUtilGame25triggerShootChainCutsceneEP4UnitS1_iii
+.public _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 .public FUN_ov16_020f0728
 .public FUN_ov126_0212d500
 .public FUN_ov126_0212d4dc
@@ -101,7 +101,7 @@
 .public _ZN9CUtilGame19clearUnitSkillFlagsEP4Unit
 .public _ZN9CUtilGame20getUnitPositionGroupEP4Unit
 .public _ZN4Unit8getSpCmdEi
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN9CUtilGame17addUnitSkillFlagsEP4Unitm
 .public _ZN9CUtilGame18addUnitsSkillFlagsEPP4Unitim
 .public _ZN11CLogicThink18getMatchRuleConfigEv
@@ -221,7 +221,7 @@
 .public _ZN12CDistanceMap20distanceBetweenUnitsEP4UnitS1_
 .public _ZN12CDistanceMap14approxDistanceEll
 .public FX_Sqrt
-.public _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
+.public _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
 .public _ZN9CUtilGame21isUnitStaminaCriticalEP4Unit
 .public _ZN4Unit13setFieldStateEht
 .public _ZN9CUtilGame16isUnitStaminaLowEP4Unit

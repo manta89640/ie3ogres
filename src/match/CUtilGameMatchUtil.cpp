@@ -18,7 +18,7 @@ void _Z17IsFieldPosInvalidPKv(void);
 void _Z18FindActiveUnitByNoti(void);
 void _Z19GetTeamByWirelessIdi(void);
 void _Z7GetUniti(void);
-void _ZN11CLogicThink14getCommandInfoEt(void);
+void _ZN11CLogicThink14getCommandInfoEi(void);
 void _ZN11CLogicThink14sortUnitIdListEPtiii(void);
 void _ZN13EncountRecord14getAttackerIdxEv(void);
 void _ZN13EncountRecord14getDefenderIdxEv(void);
@@ -43,7 +43,7 @@ void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame17stepUnitAlongPathEP4UnitP8FieldPosPiS4_(void);
 void _ZN9CUtilGame17swapUnitPositionsEP18SUnitFieldPresenceS1_(void);
 void _ZN9CUtilGame18checkUnitCollisionEP4UnitS1_Pl(void);
-void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg(void);
+void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN9CUtilGame20calcFormationZonePosEiiP14SFormationSlotiiP8FieldPos(void);
 void _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit(void);
@@ -113,7 +113,6 @@ fx32 *CUtilGame::getTeamDefenseFormPos(int teamIdx, SFormationSlot *slot)
     }
 }
 
-#ifdef NONMATCHING
 BOOL CUtilGame::getUnitHomePosition(Unit *unit, FieldPos *outPos, BOOL ignoreOverride)
 {
     if (!unit->isOnField()) {
@@ -136,8 +135,10 @@ BOOL CUtilGame::getUnitHomePosition(Unit *unit, FieldPos *outPos, BOOL ignoreOve
             } else {
                 pos = getTeamDefenseFormPos(unit->getTeamIdx(), slot);
             }
-            outPos->x = pos[0];
-            outPos->z = pos[1];
+            fx32 x = pos[0];
+            fx32 z = pos[1];
+            outPos->x = x;
+            outPos->z = z;
         }
     }
 
@@ -152,129 +153,19 @@ BOOL CUtilGame::getUnitHomePosition(Unit *unit, FieldPos *outPos, BOOL ignoreOve
     }
     return TRUE;
 }
-#else
-asm BOOL CUtilGame::getUnitHomePosition(Unit *unit, FieldPos *outPos, BOOL ignoreOverride)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
-    sub sp, sp, #0xc
-    mov r5, r1
-    mov r6, r0
-    mov r0, r5
-    mov r4, r2
-    mov r8, r3
-    bl _ZN4Unit9isOnFieldEv
-    cmp r0, #0
-    addeq sp, sp, #0xc
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-    mov r0, r6
-    mov r1, r5
-    bl _ZN9CUtilGame23getUnitFormationSlotIdxEP4Unit
-    mov r7, r0
-    cmp r8, #0
-    bne L_8BB0
-    add r0, r6, #0xb4
-    add r0, r0, r7, lsl #3
-    bl _Z17IsFieldPosInvalidPKv
-    cmp r0, #0
-    bne L_8BB0
-    add r1, r6, r7, lsl #3
-    ldr r0, [r1, #0xb4]
-    str r0, [r4]
-    ldr r0, [r1, #0xb8]
-    str r0, [r4, #4]
-    b L_8C64
-    L_8BB0:
-    mov r0, r6
-    mov r1, r5
-    bl _ZN9CUtilGame20getUnitFormationSlotEP4Unit
-    mov r10, r0
-    mov r0, r6
-    bl _ZN9CUtilGame14getBallZoneIdxEv
-    mov r9, r0
-    mov r0, r5
-    bl _Z16GetUnitPitchSideP4Unit
-    mov r8, r0
-    mov r0, r5
-    bl _ZN4Unit10getTeamIdxEv
-    mov r7, r0
-    mov r0, r6
-    mov r1, r5
-    bl _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
-    str r7, [sp]
-    stmib sp, {r0, r4}
-    mov r1, r9
-    mov r2, r8
-    mov r0, r6
-    mov r3, r10
-    bl _ZN9CUtilGame20calcFormationZonePosEiiP14SFormationSlotiiP8FieldPos
-    cmp r0, #0
-    bne L_8C64
-    mov r0, r6
-    mov r1, r5
-    bl _ZN9CUtilGame15isAttackingUnitEP4Unit
-    cmp r0, #0
-    mov r0, r5
-    beq L_8C44
-    bl _ZN4Unit10getTeamIdxEv
-    mov r1, r0
-    mov r0, r6
-    mov r2, r10
-    bl _ZN9CUtilGame21getTeamOffenseFormPosEiP14SFormationSlot
-    b L_8C58
-    L_8C44:
-    bl _ZN4Unit10getTeamIdxEv
-    mov r1, r0
-    mov r0, r6
-    mov r2, r10
-    bl _ZN9CUtilGame21getTeamDefenseFormPosEiP14SFormationSlot
-    L_8C58:
-    ldr r1, [r0, #4]
-    ldr r0, [r0]
-    stmia r4, {r0, r1}
-    L_8C64:
-    ldr r0, =gGameData
-    ldrb r1, [r0, #0x1b]
-    cmp r1, #0
-    bne L_8C94
-    ldrb r0, [r0, #0x1a]
-    cmp r0, #0
-    beq L_8CB4
-    ldr r0, =gWirelessUtil
-    ldrb r0, [r0, #0x64]
-    cmp r0, #0
-    bne L_8CB4
-    b L_8CAC
-    L_8C94:
-    bl _Z14GetUserTeamIdxv
-    mov r5, r0
-    mov r0, #0
-    bl _Z19GetTeamByWirelessIdi
-    cmp r5, r0
-    beq L_8CB4
-    L_8CAC:
-    mov r0, r4
-    bl _Z17FlipFieldPositionPv
-    L_8CB4:
-    mov r0, #1
-    add sp, sp, #0xc
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-}
-#endif
 
 SThinkActionData *CUtilGame::getUnitThinkActionData(Unit *unit)
 {
     return &gLogicThink.actionTable[unit->getThinkAction()];
 }
 
-#ifdef NONMATCHING
 int CUtilGame::collectActiveMatchUnits(Unit *refUnit, u16 *outUnitIds, int maxCount, u32 filterFlags, BOOL stripFlags)
 {
     int i;
-    int count = 0;
     if (outUnitIds == NULL) {
         return 0;
     }
+    int count = 0;
     MI_CpuFill8(outUnitIds, 0, maxCount * sizeof(u16));
     for (i = 0; i < 22; i++) {
         if (count >= maxCount) {
@@ -292,68 +183,14 @@ int CUtilGame::collectActiveMatchUnits(Unit *refUnit, u16 *outUnitIds, int maxCo
     }
     return count;
 }
-#else
-asm int CUtilGame::collectActiveMatchUnits(Unit *refUnit, u16 *outUnitIds, int maxCount, u32 filterFlags, BOOL stripFlags)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    ldr r11, [sp, #0x28]
-    ldr r7, [sp, #0x2c]
-    movs r9, r2
-    mov r10, r0
-    mov r8, r3
-    str r1, [sp]
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    mov r6, #0
-    mov r0, r9
-    mov r1, r6
-    mov r2, r8, lsl #1
-    bl MI_CpuFill8
-    mov r5, r6
-    L_8D28:
-    cmp r6, r8
-    bge L_8D90
-    mov r0, r10
-    mov r1, r5
-    bl _ZN9CUtilGame18getThinkUnitBySlotEi
-    movs r4, r0
-    beq L_8D84
-    ldr r3, [sp]
-    mov r0, r10
-    mov r1, r4
-    mov r2, r11
-    bl _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
-    cmp r0, #0
-    bne L_8D84
-    cmp r7, #0
-    mov r0, r4
-    beq L_8D74
-    bl _ZN4Unit9getUnitIdEv
-    b L_8D78
-    L_8D74:
-    bl _ZN4Unit12getRawUnitIdEv
-    L_8D78:
-    mov r1, r6, lsl #1
-    strh r0, [r9, r1]
-    add r6, r6, #1
-    L_8D84:
-    add r5, r5, #1
-    cmp r5, #0x16
-    blt L_8D28
-    L_8D90:
-    mov r0, r6
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 int CUtilGame::collectTeamRosterUnits(int teamIdx, u16 *outUnitIds, int maxCount, BOOL stripFlags, int sortMode)
 {
     int i;
-    int count = 0;
     if (outUnitIds == NULL) {
         return 0;
     }
+    int count = 0;
     MI_CpuFill8(outUnitIds, 0, maxCount * sizeof(u16));
     for (i = 0; i < UNIT_PARTY_NUMBER; i++) {
         if (count >= maxCount) {
@@ -377,74 +214,6 @@ int CUtilGame::collectTeamRosterUnits(int teamIdx, u16 *outUnitIds, int maxCount
     }
     return count;
 }
-#else
-asm int CUtilGame::collectTeamRosterUnits(int teamIdx, u16 *outUnitIds, int maxCount, BOOL stripFlags, int sortMode)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    ldr r7, [sp, #0x28]
-    movs r9, r2
-    mov r10, r1
-    mov r8, r3
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    mov r6, #0
-    mov r0, r9
-    mov r1, r6
-    mov r2, r8, lsl #1
-    bl MI_CpuFill8
-    mov r5, r6
-    mov r11, r6
-    L_8DD0:
-    cmp r6, r8
-    bge L_8E50
-    mov r0, r5
-    bl _Z7GetUniti
-    movs r4, r0
-    beq L_8E44
-    bl _ZN4Unit8isActiveEv
-    cmp r0, #0
-    beq L_8E44
-    mov r0, r4
-    bl _ZN4Unit10getTeamIdxEv
-    cmp r10, r0
-    bne L_8E44
-    mov r0, r4
-    mov r1, r11
-    bl _ZN4Unit14getPositionIdxEi
-    cmp r0, #0
-    ble L_8E44
-    cmp r0, #0x10
-    bgt L_8E44
-    cmp r7, #0
-    mov r0, r4
-    beq L_8E34
-    bl _ZN4Unit9getUnitIdEv
-    b L_8E38
-    L_8E34:
-    bl _ZN4Unit12getRawUnitIdEv
-    L_8E38:
-    mov r1, r6, lsl #1
-    strh r0, [r9, r1]
-    add r6, r6, #1
-    L_8E44:
-    add r5, r5, #1
-    cmp r5, #0x64
-    blt L_8DD0
-    L_8E50:
-    ldr r3, [sp, #0x2c]
-    cmp r3, #0
-    beq L_8E74
-    ldr r0, =gLogicThink
-    mov r4, #1
-    mov r1, r9
-    mov r2, r6
-    str r4, [sp]
-    bl _ZN11CLogicThink14sortUnitIdListEPtiii
-    L_8E74:
-    mov r0, r6
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
 
 BOOL CUtilGame::isEffectiveGoalkeeper(Unit *unit)
 {
@@ -622,18 +391,20 @@ int CUtilGame::findThinkUnitSlot(Unit *unit)
 #pragma optimization_level 2
 void CUtilGame::sortUnitsByBallDistance(u8 *outSlots)
 {
+    int i;
+    int j;
     fx32 dists[22];
-    for (int i = 0; i < 22; i++) {
+    for (i = 0; i < 22; i++) {
         Unit *unit = getThinkUnitBySlot(i);
-        if (unit == NULL) {
-            dists[i] = FX32_CONST(10000.0);
-        } else {
+        if (unit != NULL) {
             dists[i] = calcFieldDistance(unit->fieldPresence, &gBall.pos);
+        } else {
+            dists[i] = FX32_CONST(10000.0);
         }
         outSlots[i] = (u8)i;
     }
-    for (int i = 0; i < 21; i++) {
-        for (int j = i + 1; j < 22; j++) {
+    for (i = 0; i < 21; i++) {
+        for (j = i + 1; j < 22; j++) {
             if (dists[outSlots[i]] > dists[outSlots[j]]) {
                 u8 tmp = outSlots[i];
                 outSlots[i] = outSlots[j];
@@ -941,7 +712,7 @@ void CUtilGame::clearUnitSkillFlags(Unit *unit)
     unit->skillsFlags = 0;
 }
 
-#ifdef NONMATCHING
+#pragma optimization_level 2
 BOOL CUtilGame::giveBallToUnitByNo(u16 unitNo)
 {
     Unit *unit = FindActiveUnitByNo(unitNo, FALSE);
@@ -951,12 +722,12 @@ BOOL CUtilGame::giveBallToUnitByNo(u16 unitNo)
     if (unit->fieldPresence != NULL) {
         unit->fieldPresence->flags &= 0xEFFF;
     }
-    if (unit->fieldPresence == NULL) {
-        gBall.pos.x = 0;
-        gBall.pos.y = 0;
-    } else {
+    if (unit->fieldPresence != NULL) {
         gBall.pos.x = unit->fieldPresence->pos.x;
         gBall.pos.y = unit->fieldPresence->pos.y;
+    } else {
+        gBall.pos.x = 0;
+        gBall.pos.y = 0;
     }
     if (gBall.ownerUnitIdx != unit->companionIdx) {
         ballControlFlag = 0;
@@ -972,83 +743,8 @@ BOOL CUtilGame::giveBallToUnitByNo(u16 unitNo)
     assignBallToUnit(unit->companionIdx, 0, 1, 0, 0);
     return TRUE;
 }
-#else
-asm BOOL CUtilGame::giveBallToUnitByNo(u16 unitNo)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    sub sp, sp, #8
-    mov r5, #0
-    mov r6, r0
-    mov r0, r1
-    mov r1, r5
-    bl _Z18FindActiveUnitByNoti
-    movs r4, r0
-    addeq sp, sp, #8
-    moveq r0, r5
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    ldr r2, [r4, #0x84]
-    cmp r2, #0
-    ldrneh r1, [r2, #0x16]
-    ldrne r0, =0x0000EFFF
-    andne r0, r1, r0
-    strneh r0, [r2, #0x16]
-    ldr r0, [r4, #0x84]
-    cmp r0, #0
-    ldreq r0, =gBall
-    moveq r1, #0
-    streq r1, [r0]
-    beq L_9B60
-    ldr r1, [r0]
-    ldr r0, =gBall
-    str r1, [r0]
-    ldr r1, [r4, #0x84]
-    ldr r1, [r1, #4]
-    L_9B60:
-    str r1, [r0, #4]
-    ldr r0, =gBall
-    ldrsh r1, [r4, #0x94]
-    ldr r0, [r0, #0x48]
-    cmp r0, r1
-    beq L_9BC0
-    mov r5, #0
-    strb r5, [r6, #0x36d]
-    b L_9BB8
-    L_9B84:
-    mov r0, r5
-    bl _Z7GetUniti
-    cmp r0, #0
-    beq L_9BB4
-    ldr r2, [r0, #0x84]
-    ldr r1, [r0, #0x88]
-    ldr r2, [r2]
-    str r2, [r1]
-    ldr r1, [r0, #0x84]
-    ldr r0, [r0, #0x88]
-    ldr r1, [r1, #4]
-    str r1, [r0, #4]
-    L_9BB4:
-    add r5, r5, #1
-    L_9BB8:
-    cmp r5, #0x20
-    blt L_9B84
-    L_9BC0:
-    ldr r0, =gBall
-    mov r2, #0
-    str r2, [r0, #8]
-    str r2, [sp]
-    str r2, [sp, #4]
-    ldrsh r1, [r4, #0x94]
-    mov r4, #1
-    mov r0, r6
-    mov r3, r4
-    bl _ZN9CUtilGame16assignBallToUnitEiiiii
-    mov r0, r4
-    add sp, sp, #8
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
+#pragma optimization_level reset
 
-#ifdef NONMATCHING
 void CUtilGame::setUnitFieldPos(Unit *unit, fx32 x, fx32 y)
 {
     BallState *ball = &gBall;
@@ -1060,129 +756,43 @@ void CUtilGame::setUnitFieldPos(Unit *unit, fx32 x, fx32 y)
     unit->fieldPresence->pos.x = x;
     unit->fieldPresence->pos.y = y;
     if (ball->ownerUnitIdx == unit->companionIdx) {
-        fx32 newBx = ball->pos.x + (x - oldX);
-        fx32 newBy = ball->pos.y + (y - oldY);
-        ball->pos.x = newBx;
-        ball->pos.y = newBy;
+        ball->pos.x += x - oldX;
+        ball->pos.y += y - oldY;
     }
 }
-#else
-asm void CUtilGame::setUnitFieldPos(Unit *unit, fx32 x, fx32 y)
-{
-    stmfd sp!, {r4, lr}
-    cmp r1, #0
-    ldr r0, =gBall
-    ldmeqfd sp!, {r4, pc}
-    ldr r12, [r1, #0x84]
-    ldmia r12, {r4, lr}
-    str r2, [r12]
-    ldr r12, [r1, #0x84]
-    str r3, [r12, #4]
-    ldrsh r1, [r1, #0x94]
-    ldr r12, [r0, #0x48]
-    cmp r12, r1
-    ldmnefd sp!, {r4, pc}
-    ldr r12, [r0]
-    sub r1, r2, r4
-    add r12, r12, r1
-    ldr r2, [r0, #4]
-    sub r1, r3, lr
-    add r1, r2, r1
-    str r12, [r0]
-    str r1, [r0, #4]
-    ldmfd sp!, {r4, pc}
-}
-#endif
 
 void CUtilGame::setUnitFieldPosByNo(u16 unitNo, fx32 x, fx32 y)
 {
     setUnitFieldPos(FindActiveUnitByNo(unitNo, FALSE), x, y);
 }
 
-#ifdef NONMATCHING
+#pragma opt_common_subs off
 void CUtilGame::setUnitFieldPosPercent(u16 unitNo, int xPct, int yPct)
 {
+    const stRectFx32 *bounds = &gFieldBounds;
     Unit *unit = FindActiveUnitByNo(unitNo, FALSE);
     if (unit == NULL) {
         return;
     }
-    fx32 x;
+    fx32 x = bounds->x0;
+    fx32 y = bounds->z0;
     if (xPct >= 0) {
-        x = gFieldBounds.x0 + (xPct * (gFieldBounds.x1 - gFieldBounds.x0)) / 100;
+        x += (xPct * (bounds->x1 - bounds->x0)) / 100;
     } else {
-        x = gFieldBounds.x0 - ((-xPct) * (gFieldBounds.x1 - gFieldBounds.x0)) / 100;
+        x -= ((-xPct) * (bounds->x1 - bounds->x0)) / 100;
     }
-    fx32 y;
     if (yPct >= 0) {
-        y = gFieldBounds.z0 + (yPct * (gFieldBounds.z1 - gFieldBounds.z0)) / 100;
+        y += (yPct * (bounds->z1 - bounds->z0)) / 100;
     } else {
-        y = gFieldBounds.z0 - ((-yPct) * (gFieldBounds.z1 - gFieldBounds.z0)) / 100;
+        y -= ((-yPct) * (bounds->z1 - bounds->z0)) / 100;
     }
     setUnitFieldPos(unit, x, y);
 }
-#else
-asm void CUtilGame::setUnitFieldPosPercent(u16 unitNo, int xPct, int yPct)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    ldr r4, =gFieldBounds
-    mov r7, r0
-    mov r0, r1
-    mov r1, #0
-    mov r6, r2
-    mov r5, r3
-    bl _Z18FindActiveUnitByNoti
-    movs r1, r0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    cmp r6, #0
-    ldmia r4, {r0, r3}
-    ldr r2, [r4, #8]
-    ldr r12, =0x51EB851F
-    blt L_9CE4
-    sub r2, r2, r0
-    mul lr, r6, r2
-    smull r2, r6, r12, lr
-    mov r2, lr, lsr #0x1f
-    add r6, r2, r6, asr #5
-    add r2, r0, r6
-    b L_9D00
-    L_9CE4:
-    rsb r6, r6, #0
-    sub r2, r2, r0
-    mul lr, r6, r2
-    mov r2, lr, lsr #0x1f
-    smull r6, lr, r12, lr
-    add lr, r2, lr, asr #5
-    sub r2, r0, lr
-    L_9D00:
-    cmp r5, #0
-    ldr r6, [r4, #0xc]
-    ldr r0, [r4, #4]
-    blt L_9D30
-    sub r0, r6, r0
-    mul r6, r5, r0
-    ldr r4, =0x51EB851F
-    smull r0, r5, r4, r6
-    mov r0, r6, lsr #0x1f
-    add r5, r0, r5, asr #5
-    add r3, r3, r5
-    b L_9D50
-    L_9D30:
-    rsb r4, r5, #0
-    sub r0, r6, r0
-    mul r6, r4, r0
-    ldr r5, =0x51EB851F
-    mov r0, r6, lsr #0x1f
-    smull r4, r6, r5, r6
-    add r6, r0, r6, asr #5
-    sub r3, r3, r6
-    L_9D50:
-    mov r0, r7
-    bl _ZN9CUtilGame15setUnitFieldPosEP4Unitll
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
+#pragma opt_common_subs reset
 
 #ifdef NONMATCHING
+#pragma optimization_level 2
+#pragma opt_common_subs off
 int CUtilGame::getUnitFieldPosXPct(u16 unitNo)
 {
     const stRectFx32 *bounds = &gFieldBounds;
@@ -1197,6 +807,8 @@ int CUtilGame::getUnitFieldPosXPct(u16 unitNo)
     }
     return (offset * 100) / width;
 }
+#pragma opt_common_subs reset
+#pragma optimization_level reset
 #else
 asm int CUtilGame::getUnitFieldPosXPct(u16 unitNo)
 {
@@ -1232,6 +844,8 @@ asm int CUtilGame::getUnitFieldPosXPct(u16 unitNo)
 #endif
 
 #ifdef NONMATCHING
+#pragma optimization_level 2
+#pragma opt_common_subs off
 int CUtilGame::getUnitFieldPosYPct(u16 unitNo)
 {
     const stRectFx32 *bounds = &gFieldBounds;
@@ -1246,6 +860,8 @@ int CUtilGame::getUnitFieldPosYPct(u16 unitNo)
     }
     return (offset * 100) / height;
 }
+#pragma opt_common_subs reset
+#pragma optimization_level reset
 #else
 asm int CUtilGame::getUnitFieldPosYPct(u16 unitNo)
 {
@@ -1280,11 +896,12 @@ asm int CUtilGame::getUnitFieldPosYPct(u16 unitNo)
 }
 #endif
 
-#ifdef NONMATCHING
 void CUtilGame::separateEncounterUnits(u16 unitNoA, u16 unitNoB)
 {
     Unit *unitA = FindActiveUnitByNo(unitNoA, FALSE);
     Unit *unitB = FindActiveUnitByNo(unitNoB, FALSE);
+    int idxA;
+    int idxB;
     int attackerIdx = -1;
     int defenderIdx = -1;
     if (isEventPlaying()) {
@@ -1293,8 +910,8 @@ void CUtilGame::separateEncounterUnits(u16 unitNoA, u16 unitNoB)
     if (unitA == NULL || unitB == NULL) {
         return;
     }
-    int idxA = unitA->companionIdx;
-    int idxB = unitB->companionIdx;
+    idxA = unitA->companionIdx;
+    idxB = unitB->companionIdx;
     EncountRecord *rec = getCurrentEncountRecord();
     if (rec != NULL) {
         attackerIdx = rec->getAttackerIdx();
@@ -1322,8 +939,8 @@ void CUtilGame::separateEncounterUnits(u16 unitNoA, u16 unitNoB)
     setUnitFieldPos(unitB, unitA->fieldPresence->pos.x, unitA->fieldPresence->pos.y);
 
     fx32 prevX = unitA->fieldPresence->pos.x;
-    fx32 prevY = unitA->fieldPresence->pos.y;
     fx32 savedSpeed = unitA->thinkState->moveSpeed;
+    fx32 prevY = unitA->fieldPresence->pos.y;
     fx32 dummyDist;
     while (UnitHasWaypoints(unitA) && checkUnitCollision(unitA, unitB, &dummyDist)) {
         FieldPos nextPos;
@@ -1349,239 +966,23 @@ void CUtilGame::separateEncounterUnits(u16 unitNoA, u16 unitNoB)
     }
     if (checkUnitCollision(unitA, unitB, &dummyDist)) {
         u16 angle;
+        fx32 bx;
+        fx32 ax;
         SUnitFieldPresence *fpB = unitB->fieldPresence;
         SUnitFieldPresence *fpA = unitA->fieldPresence;
-        if (fpA->pos.x == fpB->pos.x && fpA->pos.y == fpB->pos.y) {
+        bx = fpB->pos.x;
+        ax = fpA->pos.x;
+        if (ax == bx && fpA->pos.y == fpB->pos.y) {
             angle = fpA->angle;
         } else {
-            angle = FX_Atan2Idx(fpA->pos.y - fpB->pos.y, fpA->pos.x - fpB->pos.x);
+            angle = FX_Atan2Idx(fpA->pos.y - fpB->pos.y, ax - bx);
         }
         fx32 dx = FX_Mul(FX_CosIdx(angle), FX32_CONST(12.0));
         fx32 dy = FX_Mul(FX_SinIdx(angle), FX32_CONST(12.0));
-        unitA->fieldPresence->pos.x = unitB->fieldPresence->pos.x + dx;
-        unitA->fieldPresence->pos.y = unitB->fieldPresence->pos.y + dy;
+        unitA->fieldPresence->pos.x = dx + unitB->fieldPresence->pos.x;
+        unitA->fieldPresence->pos.y = dy + unitB->fieldPresence->pos.y;
     }
 }
-#else
-asm void CUtilGame::separateEncounterUnits(u16 unitNoA, u16 unitNoB)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x1c
-    mov r4, #0
-    mov r10, r0
-    mov r0, r1
-    mov r5, r2
-    mov r1, r4
-    bl _Z18FindActiveUnitByNoti
-    mov r6, r0
-    mov r0, r5
-    mov r1, r4
-    bl _Z18FindActiveUnitByNoti
-    mov r7, r0
-    sub r8, r4, #1
-    mov r0, r10
-    mov r9, r8
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    addne sp, sp, #0x1c
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    cmp r6, #0
-    cmpne r7, #0
-    addeq sp, sp, #0x1c
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    mov r0, r10
-    ldrsh r4, [r6, #0x94]
-    ldrsh r5, [r7, #0x94]
-    bl _ZN9CUtilGame23getCurrentEncountRecordEv
-    movs r11, r0
-    beq L_9ED8
-    bl _ZN13EncountRecord14getAttackerIdxEv
-    mov r8, r0
-    mov r0, r11
-    bl _ZN13EncountRecord14getDefenderIdxEv
-    mov r9, r0
-    L_9ED8:
-    cmp r8, r4
-    bne L_9EE8
-    cmp r9, r5
-    beq L_9F0C
-    L_9EE8:
-    cmp r8, r5
-    cmpeq r9, r4
-    beq L_9F0C
-    ldr r1, [r6, #0x84]
-    ldr r2, [r7, #0x84]
-    mov r0, r10
-    bl _ZN9CUtilGame17swapUnitPositionsEP18SUnitFieldPresenceS1_
-    add sp, sp, #0x1c
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    L_9F0C:
-    cmp r4, r9
-    bne L_9F20
-    mov r0, r10
-    mov r1, r6
-    bl _ZN9CUtilGame16stopUnitMovementEP4Unit
-    L_9F20:
-    cmp r5, r9
-    bne L_9F34
-    mov r0, r10
-    mov r1, r7
-    bl _ZN9CUtilGame16stopUnitMovementEP4Unit
-    L_9F34:
-    mov r0, r6
-    bl _Z16UnitHasWaypointsPK4Unit
-    cmp r0, #0
-    bne L_9F6C
-    mov r0, r7
-    bl _Z16UnitHasWaypointsPK4Unit
-    cmp r0, #0
-    bne L_9F6C
-    ldr r1, [r6, #0x84]
-    ldr r2, [r7, #0x84]
-    mov r0, r10
-    bl _ZN9CUtilGame17swapUnitPositionsEP18SUnitFieldPresenceS1_
-    add sp, sp, #0x1c
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    L_9F6C:
-    mov r0, r7
-    bl _Z16UnitHasWaypointsPK4Unit
-    cmp r0, #0
-    movne r0, r7
-    movne r7, r6
-    movne r6, r0
-    ldr r1, [r6, #0x84]
-    mov r0, r10
-    ldmia r1, {r2, r3}
-    mov r1, r7
-    bl _ZN9CUtilGame15setUnitFieldPosEP4Unitll
-    ldr r1, [r6, #0x84]
-    ldr r0, [r6, #0x88]
-    ldr r8, [r1]
-    ldr r0, [r0, #0x10]
-    ldr r9, [r1, #4]
-    str r0, [sp, #4]
-    mov r5, #0x1000
-    add r4, sp, #8
-    add r11, sp, #0x10
-    b L_A03C
-    L_9FC0:
-    ldr r1, [r6, #0x88]
-    mov r0, r10
-    str r5, [r1, #0x10]
-    mov r1, r6
-    str r4, [sp]
-    mov r2, r11
-    add r3, sp, #0xc
-    bl _ZN9CUtilGame17stepUnitAlongPathEP4UnitP8FieldPosPiS4_
-    ldr r0, [sp, #0x10]
-    cmp r8, r0
-    ldreq r0, [sp, #0x14]
-    cmpeq r9, r0
-    bne L_A004
-    mov r0, r10
-    mov r1, r6
-    bl _ZN9CUtilGame16stopUnitMovementEP4Unit
-    b L_A068
-    L_A004:
-    ldr r8, [sp, #0x10]
-    ldr r1, [r6, #0x84]
-    mov r0, r6
-    str r8, [r1]
-    ldr r9, [sp, #0x14]
-    ldr r1, [r6, #0x84]
-    mov r2, #0
-    str r9, [r1, #4]
-    ldr r1, [sp, #0xc]
-    and r1, r1, #7
-    bl _ZN4Unit12setDirectionEhi
-    ldr r1, [sp, #8]
-    ldr r0, [r6, #0x88]
-    strb r1, [r0, #0x84]
-    L_A03C:
-    mov r0, r6
-    bl _Z16UnitHasWaypointsPK4Unit
-    cmp r0, #0
-    beq L_A068
-    mov r0, r10
-    mov r1, r6
-    mov r2, r7
-    add r3, sp, #0x18
-    bl _ZN9CUtilGame18checkUnitCollisionEP4UnitS1_Pl
-    cmp r0, #0
-    bne L_9FC0
-    L_A068:
-    ldr r2, [r6, #0x88]
-    ldr r1, [sp, #4]
-    mov r0, r6
-    str r1, [r2, #0x10]
-    bl _Z16UnitHasWaypointsPK4Unit
-    cmp r0, #0
-    bne L_A090
-    mov r0, r10
-    mov r1, r6
-    bl _ZN9CUtilGame16stopUnitMovementEP4Unit
-    L_A090:
-    add r3, sp, #0x18
-    mov r0, r10
-    mov r1, r6
-    mov r2, r7
-    bl _ZN9CUtilGame18checkUnitCollisionEP4UnitS1_Pl
-    cmp r0, #0
-    addeq sp, sp, #0x1c
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    ldr r5, [r7, #0x84]
-    ldr r2, [r6, #0x84]
-    ldr r3, [r5]
-    ldr r4, [r2]
-    cmp r4, r3
-    ldreq r1, [r2, #4]
-    ldreq r0, [r5, #4]
-    cmpeq r1, r0
-    ldreqh r0, [r2, #0x18]
-    beq L_A0EC
-    ldr r2, [r2, #4]
-    ldr r0, [r5, #4]
-    sub r1, r4, r3
-    sub r0, r2, r0
-    bl FX_Atan2Idx
-    L_A0EC:
-    mov r0, r0, asr #4
-    mov r1, r0, lsl #1
-    add r0, r1, #1
-    ldr r3, =FX_SinCosTable_
-    mov r0, r0, lsl #1
-    ldrsh r2, [r3, r0]
-    mov r0, #0xc000
-    mov r1, r1, lsl #1
-    umull r8, r5, r2, r0
-    ldrsh r1, [r3, r1]
-    mov r2, r2, asr #0x1f
-    ldr r4, [r7, #0x84]
-    adds r8, r8, #0x800
-    mla r5, r2, r0, r5
-    umull r3, r2, r1, r0
-    mov r1, r1, asr #0x1f
-    adc r5, r5, #0
-    mov r8, r8, lsr #0xc
-    adds r3, r3, #0x800
-    mla r2, r1, r0, r2
-    ldr r1, [r4]
-    orr r8, r8, r5, lsl #20
-    ldr r0, [r6, #0x84]
-    add r1, r8, r1
-    str r1, [r0]
-    ldr r0, [r7, #0x84]
-    adc r2, r2, #0
-    mov r3, r3, lsr #0xc
-    ldr r1, [r0, #4]
-    orr r3, r3, r2, lsl #20
-    ldr r0, [r6, #0x84]
-    add r1, r3, r1
-    str r1, [r0, #4]
-    add sp, sp, #0x1c
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
 
 BOOL CUtilGame::setUnitActionParamByNo(u16 unitNo, int param)
 {
@@ -1689,8 +1090,7 @@ void CUtilGame::recordUserAppearances(void)
     }
 }
 
-#ifdef NONMATCHING
-void CUtilGame::consumeUnitStamina(int costType, Unit *unit, const SCommandCostArg *arg)
+void CUtilGame::consumeUnitStamina(int costType, Unit *unit, const void *arg)
 {
     if (unit == NULL || costType < 0x17 || costType > 0x1F) {
         return;
@@ -1714,9 +1114,16 @@ void CUtilGame::consumeUnitStamina(int costType, Unit *unit, const SCommandCostA
     case 0x17:
         cost = baseCost;
         break;
+    case 0x18:
+    case 0x19:
+    case 0x1A:
+    case 0x1B:
+    case 0x1C:
+    case 0x1D:
+        break;
     case 0x1E:
         if (arg != NULL) {
-            SCommandInfo *cmdInfo = gLogicThink.getCommandInfo((u16)arg->cmdId);
+            SCommandInfo *cmdInfo = gLogicThink.getCommandInfo(*(const int *)arg);
             if (cmdInfo != NULL && cmdInfo->tpCost != 0) {
                 fx32 extra = FX_Mul(FX32_CONST(cmdInfo->tpCost), 0x19A);
                 cost = (s16)(cost + (extra + FX32_HALF) / FX32_ONE);
@@ -1725,177 +1132,17 @@ void CUtilGame::consumeUnitStamina(int costType, Unit *unit, const SCommandCostA
         break;
     case 0x1F:
         if (arg != NULL) {
-            fx32 extra = FX_Mul(FX32_CONST(arg->staminaModifier), 0x19A);
+            fx32 extra = FX_Mul(FX32_CONST(((const s8 *)arg)[6]), 0x19A);
             cost = (s16)(cost + (extra + FX32_HALF) / FX32_ONE);
         }
         break;
     }
     unit->setCurrentSt((s16)(unit->getCurrentSt() - cost));
 }
-#else
-asm void CUtilGame::consumeUnitStamina(int costType, Unit *unit, const SCommandCostArg *arg)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    movs r7, r2
-    mov r9, r0
-    mov r8, r1
-    mov r6, r3
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    cmp r8, #0x17
-    ldmltfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    cmp r8, #0x1f
-    ldmgtfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    bl _ZN9CUtilGame17getMatchCalcParamEi
-    movs r4, r0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    cmp r8, #0x17
-    beq L_A594
-    mov r0, r9
-    mov r2, r7
-    mov r1, #7
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    cmp r0, #0
-    mov r0, r0, lsl #0xc
-    ble L_A4FC
-    bl _fflt
-    mov r1, r0
-    mov r0, #0x3f000000
-    bl _fadd
-    b L_A508
-    L_A4FC:
-    bl _fflt
-    mov r1, #0x3f000000
-    bl _fsub
-    L_A508:
-    bl _ffix
-    mvn r2, #0
-    sub r1, r2, #0xd
-    umull r5, r3, r0, r1
-    mla r3, r0, r2, r3
-    mov r0, r0, asr #0x1f
-    mla r3, r0, r1, r3
-    adds r2, r5, #0x800
-    adc r0, r3, #0
-    mov r1, r2, lsr #0xc
-    orr r1, r1, r0, lsl #20
-    add r0, r1, #0xe
-    add r5, r0, #0x1000
-    cmp r4, #0
-    mov r0, r4, lsl #0xc
-    ble L_A55C
-    bl _fflt
-    mov r1, r0
-    mov r0, #0x3f000000
-    bl _fadd
-    b L_A568
-    L_A55C:
-    bl _fflt
-    mov r1, #0x3f000000
-    bl _fsub
-    L_A568:
-    bl _ffix
-    smull r2, r1, r0, r5
-    adds r2, r2, #0x800
-    adc r0, r1, #0
-    mov r1, r2, lsr #0xc
-    orr r1, r1, r0, lsl #20
-    add r1, r1, #0x800
-    mov r0, r1, asr #0xb
-    add r0, r1, r0, lsr #20
-    mov r0, r0, lsl #4
-    mov r5, r0, asr #0x10
-    L_A594:
-    sub r0, r8, #0x17
-    cmp r5, #0
-    movle r5, #1
-    cmp r0, #8
-    addls pc, pc, r0, lsl #2
-    b L_A6A0
-    L_A5AC:
-    b L_A5D0
-    b L_A6A0
-    b L_A6A0
-    b L_A6A0
-    b L_A6A0
-    b L_A6A0
-    b L_A6A0
-    b L_A5D8
-    b L_A62C
-    L_A5D0:
-    mov r5, r4
-    b L_A6A0
-    L_A5D8:
-    cmp r6, #0
-    beq L_A6A0
-    ldr r1, [r6]
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink14getCommandInfoEt
-    cmp r0, #0
-    ldrneb r0, [r0, #1]
-    cmpne r0, #0
-    beq L_A6A0
-    cmp r0, #0
-    mov r0, r0, lsl #0xc
-    beq L_A61C
-    bl _fflt
-    mov r1, r0
-    mov r0, #0x3f000000
-    bl _fadd
-    b L_A628
-    L_A61C:
-    bl _fflt
-    mov r1, #0x3f000000
-    bl _fsub
-    L_A628:
-    b L_A664
-    L_A62C:
-    cmp r6, #0
-    beq L_A6A0
-    ldrsb r0, [r6, #6]
-    cmp r0, #0
-    mov r0, r0, lsl #0xc
-    ble L_A658
-    bl _fflt
-    mov r1, r0
-    mov r0, #0x3f000000
-    bl _fadd
-    b L_A664
-    L_A658:
-    bl _fflt
-    mov r1, #0x3f000000
-    bl _fsub
-    L_A664:
-    bl _ffix
-    ldr r1, =0x0000019A
-    mov r2, r0, asr #0x1f
-    umull r4, r3, r0, r1
-    mla r3, r2, r1, r3
-    adds r4, r4, #0x800
-    adc r0, r3, #0
-    mov r1, r4, lsr #0xc
-    orr r1, r1, r0, lsl #20
-    add r1, r1, #0x800
-    mov r0, r1, asr #0xb
-    add r0, r1, r0, lsr #20
-    add r0, r5, r0, asr #12
-    mov r0, r0, lsl #0x10
-    mov r5, r0, asr #0x10
-    L_A6A0:
-    mov r0, r7
-    bl _ZN4Unit12getCurrentStEv
-    sub r0, r0, r5
-    mov r1, r0, lsl #0x10
-    mov r0, r7
-    mov r1, r1, asr #0x10
-    bl _ZN4Unit12setCurrentStEs
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-}
-#endif
 
-#ifdef NONMATCHING
-void CUtilGame::consumeCommandStamina(Unit *unit, SCommandCostArg arg)
+void CUtilGame::consumeCommandStamina(Unit *unit, s16 cmdId, ...)
 {
-    SCommandInfo *cmdInfo = gLogicThink.getCommandInfo(arg.cmdId);
+    SCommandInfo *cmdInfo = gLogicThink.getCommandInfo(cmdId);
     if (unit == NULL || cmdInfo == NULL) {
         return;
     }
@@ -1903,64 +1150,8 @@ void CUtilGame::consumeCommandStamina(Unit *unit, SCommandCostArg arg)
     if (!isHissatsu) {
         return;
     }
-    consumeUnitStamina(0x1F, unit, &arg);
+    consumeUnitStamina(0x1F, unit, &cmdId);
     if ((unit->skillsFlags & 0x04000000) && unit->getCurrentSt() >= getMatchCalcParam(0x18)) {
         consumeUnitStamina(0x18, unit, NULL);
     }
 }
-#else
-asm void CUtilGame::consumeCommandStamina(Unit *unit, SCommandCostArg arg)
-{
-    stmfd sp!, {r0, r1, r2, r3}
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    mov r4, r1
-    mov r5, r0
-    ldrsh r1, [sp, #0x20]
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink14getCommandInfoEt
-    cmp r4, #0
-    cmpne r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, lr}
-    addeq sp, sp, #0x10
-    bxeq lr
-    ldrb r0, [r0]
-    add r0, r0, #0xfb
-    and r0, r0, #0xff
-    cmp r0, #3
-    movls r0, #1
-    movhi r0, #0
-    cmp r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, lr}
-    addeq sp, sp, #0x10
-    bxeq lr
-    add r3, sp, #0x20
-    mov r0, r5
-    mov r2, r4
-    mov r1, #0x1f
-    bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
-    ldr r0, [r4, #0x90]
-    tst r0, #0x4000000
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, lr}
-    addeq sp, sp, #0x10
-    bxeq lr
-    mov r0, r4
-    bl _ZN4Unit12getCurrentStEv
-    mov r6, #0x18
-    mov r7, r0
-    mov r0, r5
-    mov r1, r6
-    bl _ZN9CUtilGame17getMatchCalcParamEi
-    cmp r7, r0
-    ldmltfd sp!, {r3, r4, r5, r6, r7, lr}
-    addlt sp, sp, #0x10
-    bxlt lr
-    mov r0, r5
-    mov r1, r6
-    mov r2, r4
-    mov r3, #0
-    bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
-    ldmfd sp!, {r3, r4, r5, r6, r7, lr}
-    add sp, sp, #0x10
-    bx lr
-}
-#endif

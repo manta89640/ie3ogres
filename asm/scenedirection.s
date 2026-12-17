@@ -11943,7 +11943,7 @@ FUN_0203a5e4: ; 0x0203A5E4
 	mov r6, r2
 	strb r12, [sp, #0x15]
 	strb r7, [sp, #0x16]
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r7, r0
 	bne _0203A660
 	add r0, r5, #0x1300

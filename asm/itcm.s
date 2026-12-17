@@ -494,7 +494,7 @@ FUN_01ff8bf4: ; 0x01FF8BF4
 	sub r2, r12, #2
 	mov r3, #4
 	str r12, [sp, #4]
-	bl _ZN9CUtilGame25triggerShootChainCutsceneEP4UnitS1_iii
+	bl _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_01ff8bf4
@@ -1693,7 +1693,7 @@ _01FF9D44:
 	ble _01FFA0F8
 	ldr r0, _01FFA128 ; =gLogicThink
 	mov r1, r7
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	beq _01FFA0F8
 	ldrb r0, [r0]
@@ -3844,7 +3844,7 @@ FUN_01ffbaf4: ; 0x01FFBAF4
 	mov r2, r5
 	mov r3, r7
 	mov r1, #0x17
-	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
+	bl _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
 	strh r7, [r4, #0x18]
 _01FFBB64:
 	ldr r2, [r5, #0x84]

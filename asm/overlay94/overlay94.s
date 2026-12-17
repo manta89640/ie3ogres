@@ -2606,7 +2606,7 @@ _021271FC:
 	movne r8, r0, asr #0x10
 	ldr r0, _02127744 ; =gLogicThink
 	ldr r1, [r1, #0x80]
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r4, r0
 	ldr r1, [sp, #0x2c]
 	mov r0, #0xc

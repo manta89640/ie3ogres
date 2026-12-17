@@ -26,7 +26,7 @@
 .public _Z16GetUnitPitchSideP4Unit
 .public FUN_ov126_0212d534
 .public _Z16UnitHasWaypointsPK4Unit
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN4Unit12setDirectionEhi
 .public _ZN9CUtilGame17calcFieldDistanceEPvS0_
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
@@ -172,7 +172,7 @@
 .public _ZN4Unit19getFieldActionParamEv
 .public MI_CpuFill8
 .public _ZN4Unit13setFieldStateEht
-.public _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPK15SCommandCostArg
+.public _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
 .public _ZN4Unit20getActiveWirelessAidEv
 .public unk_0209A84C
 .public FUN_ov126_0212afc8
@@ -312,7 +312,7 @@
 .public FUN_ov126_0212d278
 .public _ZN9CUtilGame23advanceShootChainRecordEP11ShootRecordhh
 .public _ZN9CUtilGame15stunUnitOnPitchEP4Unit
-.public _ZN9CUtilGame23updateCommandEventStateEii
+.public _ZN9CUtilGame23updateCommandEventStateEP4Uniti
 .public FUN_ov126_0212fc80
 .public FUN_ov126_0212fca8
 .public FUN_ov126_0212fc30

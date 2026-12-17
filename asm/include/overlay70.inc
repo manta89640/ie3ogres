@@ -46,7 +46,7 @@
 .public FUN_02074a2c
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
-.public _ZN11CLogicThink14getCommandInfoEt
+.public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_ov16_020edec4
 .public FUN_0204b0c4
 .public _ZN10CAllocator10deallocateEPv

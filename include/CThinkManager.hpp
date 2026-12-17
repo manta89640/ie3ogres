@@ -24,7 +24,8 @@ struct BallState {
     VecFx32 prevPos;
     fx32 targetX;
     fx32 targetZ;
-    u8 moveState[0x14];
+    u8 moveState[0x10];
+    fx32 flightHeight;
     VecFx32 vel;
     u8 physicsState[0x08];
     int ownerUnitIdx;

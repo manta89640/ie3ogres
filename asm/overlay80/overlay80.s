@@ -705,7 +705,7 @@ FUN_ov80_0211a7f8: ; 0x0211A7F8
 	beq _0211A838
 	ldr r0, _0211A874 ; =gLogicThink
 	mov r1, #0x3f
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r0, [r0, #6]
 	ldr r1, _0211A878 ; =0x51EB851F
 	mul r2, r5, r0
@@ -719,7 +719,7 @@ _0211A838:
 	beq _0211A86C
 	ldr r0, _0211A874 ; =gLogicThink
 	mov r1, #0x40
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r0, [r0, #6]
 	ldr r1, _0211A878 ; =0x51EB851F
 	mul r2, r5, r0
@@ -899,7 +899,7 @@ _0211AA9C:
 	beq _0211AB48
 	ldr r0, _0211ADDC ; =gLogicThink
 	mov r1, #0x40
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r0, [r0, #6]
 	ldr r2, [sp, #4]
 	mov r1, r8
@@ -2620,7 +2620,7 @@ _0211C2E4:
 	beq _0211C3A4
 	ldr r1, [r1, #0x94]
 	ldr r0, _0211C3C0 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	ldrne r3, [r10, #0x350]
 	cmpne r3, #0
@@ -7426,7 +7426,7 @@ _02120624:
 	beq _0212068C
 	ldr r1, [r1, #0x80]
 	ldr r0, _021207D0 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	ldrne r1, [r9, #0x790]
 	cmpne r1, #0
@@ -8046,7 +8046,7 @@ _02120F1C:
 	beq _02120FCC
 	ldr r0, _021213D4 ; =gLogicThink
 	mov r1, #0x40
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r4, r0
 	ldrb r0, [r4, #6]
 	ldr r2, [sp, #8]
@@ -8284,7 +8284,7 @@ _02121218:
 	beq _02121308
 	ldr r0, _021213D4 ; =gLogicThink
 	mov r1, #0x3f
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r0, [r0, #6]
 	ldr r1, _021213DC ; =0x51EB851F
 	mul r2, r7, r0
@@ -8299,7 +8299,7 @@ _02121308:
 	beq _02121340
 	ldr r0, _021213D4 ; =gLogicThink
 	mov r1, #0x40
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r0, [r0, #6]
 	ldr r1, _021213DC ; =0x51EB851F
 	mul r2, r7, r0
@@ -8713,7 +8713,7 @@ _0212187C:
 	beq _02121924
 	mov r0, r4
 	mov r1, #0x3f
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r0, [r0, #6]
 	mul r2, r9, r0
 	ldr r0, _021219A8 ; =0x51EB851F
@@ -8728,7 +8728,7 @@ _02121924:
 	beq _02121964
 	mov r0, r4
 	mov r1, #0x40
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	ldrb r0, [r0, #6]
 	mul r2, r7, r0
 	ldr r0, _021219A8 ; =0x51EB851F

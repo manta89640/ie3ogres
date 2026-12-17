@@ -492,7 +492,7 @@ _0212539C:
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, pc}
 	ldr r0, _021253EC ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, pc}
@@ -2149,7 +2149,7 @@ _02126B68:
 	movne r8, r0, asr #0x10
 	ldr r0, _021270B0 ; =gLogicThink
 	ldr r1, [r1, #0x1a0]
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	mov r4, r0
 	ldr r1, [sp, #0x2c]
 	mov r0, #0xc

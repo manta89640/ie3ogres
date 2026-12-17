@@ -1331,7 +1331,7 @@ _0211B1E4:
 	add r7, r7, #0xc
 	str r0, [sp, #0x18]
 	ldr r0, _0211B4A0 ; =gLogicThink
-	bl _ZN11CLogicThink14getCommandInfoEt
+	bl _ZN11CLogicThink14getCommandInfoEi
 	movs r6, r0
 	beq _0211B378
 	ldrb r0, [r6]
