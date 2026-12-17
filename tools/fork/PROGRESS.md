@@ -42,3 +42,4 @@
 | 2026-12-16 | overlay124/overlay124.s (SCENE_PLAY_PREMIUM_UNIT) | match: CSubPlayScreenPremiumUnit (CommonSubScreen); 25/34 functions + vtable/12 post-vtable strings matched (9 methods under NONMATCHING; tables, .init/.sinit, fx32 and 9 pre-vtable strings in `asm/overlay124/ov124_data.s`) | decompile CSubPlayScreenPremiumUnit.cpp |
 | 2026-12-16 | unitmanager.s + init/arm9_init_020876a4.s | match: CUnitMan, Unit, UnitSave* CRC setters; 174/177 functions + vtable/.data/.init/.ctor matched (3 methods under NONMATCHING) | decompile CUnitMan.cpp |
 | 2026-12-16 | overlay126/overlay126.s (TU 8: CUtilGame match utils) | match: 47/59 core football match engine functions matched (12 under NONMATCHING) | decompile CUtilGameMatchUtil.cpp |
+| 2026-12-16 | overlay126/overlay126.s (TU 7: Shoot / Anti-Shoot / Shoot Chain) | match: 17/27 shoot & shoot-chain engine functions matched (10 under NONMATCHING) | decompile CUtilGameShoot.cpp |

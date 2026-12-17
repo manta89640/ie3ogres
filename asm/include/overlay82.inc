@@ -27,7 +27,7 @@
 .public _fsub
 .public _ffix
 .public FUN_ov1_020db9bc
-.public FUN_ov16_020f0a30
+.public _Z19IsTeamCpuControlledi
 .public FUN_0205107c
 .public FUN_0204fbe8
 .public FUN_ov126_021363f4
@@ -117,7 +117,7 @@
 .public gPlayEventCount
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public FUN_ov1_020be6c8
-.public FUN_ov16_020f077c
+.public _Z21IsUnitOnHomeSideByIdxi
 .public _Z7GetUniti
 .public _Z16ScreenToFieldPosiiPlS_
 .public FUN_ov126_02133c70
@@ -148,7 +148,7 @@
 .public FUN_ov1_020dc088
 .public _ZN8Graphics11SetupScreenEPvmii
 .public GX_LoadBG1Char
-.public FUN_ov16_020f066c
+.public _Z19IsWirelessMatchModev
 .public _Z16IsLocalLinkMatchv
 .public gMainScreen2
 .public gMainScreen1

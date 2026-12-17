@@ -963,7 +963,7 @@ FUN_ov88_0211abbc: ; 0x0211ABBC
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r6
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	ldr r5, _0211AC4C ; =gLogicThink

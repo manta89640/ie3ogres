@@ -408,13 +408,13 @@ FUN_02040118: ; 0x02040118
 	bx lr
 	arm_func_end FUN_02040118
 
-	arm_func_start FUN_02040128
-FUN_02040128: ; 0x02040128
+	arm_func_start _Z20GetOpponentPitchSideP4Unit
+_Z20GetOpponentPitchSideP4Unit: ; 0x02040128
 	stmfd sp!, {r3, lr}
 	bl _Z16GetUnitPitchSideP4Unit
 	bl FUN_02040118
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_02040128
+	arm_func_end _Z20GetOpponentPitchSideP4Unit
 
 	arm_func_start FUN_02040138
 FUN_02040138: ; 0x02040138
@@ -424,13 +424,13 @@ FUN_02040138: ; 0x02040138
 	bx lr
 	arm_func_end FUN_02040138
 
-	arm_func_start FUN_02040148
-FUN_02040148: ; 0x02040148
+	arm_func_start _Z18GetOpponentTeamIdxP4Unit
+_Z18GetOpponentTeamIdxP4Unit: ; 0x02040148
 	stmfd sp!, {r3, lr}
 	bl _Z14GetUnitTeamIdxP4Unit
 	bl FUN_02040138
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_02040148
+	arm_func_end _Z18GetOpponentTeamIdxP4Unit
 
 	arm_func_start FUN_02040158
 FUN_02040158: ; 0x02040158
@@ -442,15 +442,15 @@ _02040168: .word gGoalAreaHome
 _0204016C: .word gGoalAreaAway
 	arm_func_end FUN_02040158
 
-	arm_func_start FUN_02040170
-FUN_02040170: ; 0x02040170
+	arm_func_start _Z17GetTeamGoalBoundsi
+_Z17GetTeamGoalBoundsi: ; 0x02040170
 	stmfd sp!, {r3, lr}
 	bl FUN_02040118
 	ldr r1, _02040184 ; =0x0209A80C
 	add r0, r1, r0, lsl #4
 	ldmfd sp!, {r3, pc}
 _02040184: .word unk_0209A80C
-	arm_func_end FUN_02040170
+	arm_func_end _Z17GetTeamGoalBoundsi
 
 	arm_func_start _Z14GetPenaltyAreai
 _Z14GetPenaltyAreai: ; 0x02040188
@@ -1023,7 +1023,7 @@ _0204086C:
 	cmp r0, #0
 	beq _020408BC
 	mov r0, r5
-	bl FUN_02040170
+	bl _Z17GetTeamGoalBoundsi
 	ldr r1, [r0]
 	cmp r7, r1
 	ble _020408BC

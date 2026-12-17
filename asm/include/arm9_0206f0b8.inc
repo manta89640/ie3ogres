@@ -63,7 +63,7 @@
 .public _ZN8CUnitMan15removeCompanionEs
 .public gActiveUnitMan
 .public _ZN8CUnitMan7hasUnitEti
-.public FUN_ov16_020f0a30
+.public _Z19IsTeamCpuControlledi
 .public _ZN4Unit12setUniformNoEhi
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204c92c
@@ -95,7 +95,7 @@
 .public STD_GetStringLength
 .public STD_CopyString
 .public STD_ConcatenateString
-.public FUN_ov16_020f066c
+.public _Z19IsWirelessMatchModev
 .public _ZN4Unit9getUnitIdEv
 .public _ZN4Unit11getSaveDataEv
 .public _Z12UnitSaveCopyP12st_unit_savePKS_

@@ -230,7 +230,7 @@
 .public FUN_020397b4
 .public FUN_02039f08
 .public FUN_0203a47c
-.public FUN_ov132_02143114
+.public _ZN9CUtilGame18getEventPacketDataEi
 .public FUN_0203551c
 .public gBall
 .public gFieldEnvData
@@ -11691,7 +11691,7 @@ _02107BB0:
 	ldr r0, _02107CC0 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl FUN_ov132_02143114
+	bl _ZN9CUtilGame18getEventPacketDataEi
 	ldrsh r3, [r0, #0x1c]
 	add r2, sp, #0xc
 	mov r1, #0
@@ -15012,7 +15012,7 @@ FUN_ov16_0210a9c4: ; 0x0210A9C4
 	ldr r0, [r6]
 	mov r1, r7
 	ldr r4, [sp]
-	bl FUN_ov132_02143114
+	bl _ZN9CUtilGame18getEventPacketDataEi
 	mov r7, r0
 	ldrsh r0, [r7, #0x1c]
 	bl _Z7GetUniti

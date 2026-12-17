@@ -22,7 +22,7 @@ FUN_ov84_02119f00: ; 0x02119F00
 	b _02119FA8
 _02119F3C:
 	mov r0, r8
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _02119FA4
 	mov r0, r8
@@ -1009,7 +1009,7 @@ _0211AC88: .word g3DPlaneCtrl
 FUN_ov84_0211ac8c: ; 0x0211AC8C
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	ldr r0, [r6, #0x48]

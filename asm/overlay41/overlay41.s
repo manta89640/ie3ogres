@@ -2837,11 +2837,11 @@ FUN_ov41_0211c538: ; 0x0211C538
 _0211C5A0:
 	mov r7, #0
 	mov r0, r7
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _0211C5C4
 	mov r0, #1
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	beq _0211C5D8
 _0211C5C4:

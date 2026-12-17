@@ -2,14 +2,14 @@
 .public gWirelessUtil
 .public FUN_ov1_020e62c0
 .public _Z16IsWirelessBattlev
-.public FUN_ov16_020f0a30
+.public _Z19IsTeamCpuControlledi
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _Z16ClearCanvasTilesP7SCanvas
 .public _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9AlignmentE
 .public DC_FlushRange
 .public gSceneParams
 .public _Z14GetUserTeamIdxv
-.public FUN_ov16_020f066c
+.public _Z19IsWirelessMatchModev
 .public _Z16IsLocalLinkMatchv
 .public sprintf
 .public FUN_ov16_020f5450

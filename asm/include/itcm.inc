@@ -6,7 +6,7 @@
 .public _ZN9CUtilGame14isEventPlayingEv
 .public FUN_02040138
 .public FUN_ov132_02143cd0
-.public FUN_02040170
+.public _Z17GetTeamGoalBoundsi
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public _Z7GetUniti
 .public FUN_02073e40
@@ -15,8 +15,8 @@
 .public FUN_ov132_02145374
 .public _ZN9CUtilGame14getBallZoneIdxEv
 .public FUN_ov132_0214478c
-.public FUN_ov132_021447d0
-.public FUN_02040148
+.public _ZN9CUtilGame17setMatchPlayStateEh
+.public _Z18GetOpponentTeamIdxP4Unit
 .public FUN_ov132_02144778
 .public FUN_ov132_0214fda0
 .public gLogicThink
@@ -35,7 +35,7 @@
 .public FUN_ov126_0212d4b4
 .public _Z16GetUnitPitchSideP4Unit
 .public gFieldEnvData
-.public FUN_ov132_0214f5b0
+.public _ZN9CUtilGame25triggerShootChainCutsceneEP4UnitS1_iii
 .public FUN_ov16_020f0728
 .public FUN_ov126_0212d500
 .public FUN_ov126_0212d4dc
@@ -49,13 +49,13 @@
 .public _Z19GetTeamByWirelessIdi
 .public FUN_ov132_02144808
 .public _ZN4Unit10isHomeSideEv
-.public FUN_ov16_020f066c
+.public _Z19IsWirelessMatchModev
 .public FUN_ov132_02151f58
 .public FUN_ov132_0214f3cc
 .public FUN_ov132_02152ca8
 .public _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
 .public _Z10IsSameTeamii
-.public FUN_ov126_021374a8
+.public _ZN9CUtilGame23advanceShootChainRecordEP11ShootRecordhh
 .public _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit
 .public _ZN4Unit10isAwaySideEv
 .public _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
@@ -129,7 +129,7 @@
 .public _Z14GetUserTeamIdxv
 .public FUN_ov132_0215a0c4
 .public _Z18GetOpponentTeamIdxv
-.public FUN_ov16_020f0a30
+.public _Z19IsTeamCpuControlledi
 .public FUN_ov132_0215a0f8
 .public FUN_ov126_0213629c
 .public FUN_ov132_02144a10
@@ -209,7 +209,7 @@
 .public FUN_ov132_0214ec84
 .public FUN_ov132_0214c60c
 .public FUN_ov132_0213f55c
-.public FUN_02040128
+.public _Z20GetOpponentPitchSideP4Unit
 .public FUN_ov132_021461f8
 .public FUN_ov132_0214496c
 .public FUN_ov132_0213f5d4

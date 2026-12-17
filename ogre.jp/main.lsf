@@ -1013,6 +1013,7 @@ Overlay overlay126
 {
 	After overlay109
 	Object main.nef.p/asm_overlay126_overlay126.s.o
+	Object main.nef.p/src_match_CUtilGameShoot.cpp.o
 	Object main.nef.p/src_match_CUtilGameMatchUtil.cpp.o
 }
 Overlay overlay127

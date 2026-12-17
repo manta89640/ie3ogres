@@ -1,6 +1,6 @@
 .public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public _ZN13CWirelessUtil11getLocalAidEv
-.public FUN_ov16_020f0a30
+.public _Z19IsTeamCpuControlledi
 .public FUN_ov16_020f0920
 .public _Z21GetWirelessRecvPacketii
 .public FUN_ov126_02136e84
@@ -62,7 +62,7 @@
 .public FUN_ov16_0210e720
 .public FUN_ov16_0210fba4
 .public _ZN12C3DPlaneCtrl15setPosAnchorAllEihh
-.public FUN_ov16_020f066c
+.public _Z19IsWirelessMatchModev
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
 .public FUN_ov16_0210e5f0
 .public FUN_ov16_0210e4f0

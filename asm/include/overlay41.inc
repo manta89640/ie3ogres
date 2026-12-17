@@ -105,7 +105,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020ee0f8
 .public _ZN11CLogicThink11getItemDataEt
-.public FUN_ov16_020f0a30
+.public _Z19IsTeamCpuControlledi
 .public FUN_0204b7b0
 .public FUN_ov1_020e5634
 .public FUN_ov1_020e5030

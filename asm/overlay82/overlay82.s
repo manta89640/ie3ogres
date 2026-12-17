@@ -496,7 +496,7 @@ _0211A568:
 	bgt _0211A6CC
 	bl _Z18GetOpponentTeamIdxv
 	mov r5, r0
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _0211A644
 	ldr r0, _0211A6DC ; 0x02099EF0
@@ -3368,7 +3368,7 @@ _0211CDA8:
 	bl FUN_ov1_020be6c8
 	movs r9, r0
 	bmi _0211CE38
-	bl FUN_ov16_020f077c
+	bl _Z21IsUnitOnHomeSideByIdxi
 	cmp r0, #0
 	strne r9, [r4, #0x18]
 _0211CE38:
@@ -5278,7 +5278,7 @@ _0211E910:
 	mov r8, r0
 _0211E990:
 	mov r5, #0
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	bne _0211E9AC
 	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
@@ -5887,7 +5887,7 @@ _0211F210:
 	blt _0211F0D8
 	b _0211F2B8
 _0211F220:
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	bne _0211F240
 	ldr r0, _0211F2F4 ; 0x02099EF0

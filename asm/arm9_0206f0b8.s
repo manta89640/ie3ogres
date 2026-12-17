@@ -1290,7 +1290,7 @@ _02070260:
 	cmp r0, #0
 	beq _020702B4
 	mov r0, r5
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	movne r4, #0
 _020702B4:
@@ -2368,7 +2368,7 @@ _020711C4:
 	ldrb r0, [r11, #0x88a]
 	cmp r0, #0
 	beq _02071260
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	ldreq r0, [sp, #0x10]
 	cmpeq r0, #1

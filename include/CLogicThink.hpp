@@ -51,7 +51,8 @@ struct SItemData {
 struct SCommandInfo {
     u8 category;
     u8 tpCost;
-    u8 body[0x12];
+    u8 body[0x11];
+    u8 chainFlags;
     u8 growthType;
     u8 tail[0x0F];
 };
@@ -102,6 +103,9 @@ public:
     SCommandInfo *getCommandInfo(u16 cmdId);
     STacticsCmdInfo *getTacticsCmdInfo(u16 tacticsId);
     SItemData *getItemData(u16 itemId);
+    int selectKeeperBaseCmd(Unit *unit, int randBit, int reserved);
+    int selectBestUnitCmd(Unit *unit, int category, int arg3, int maxRange, int arg5);
+    s8 getCommandActionOffset(int cmdId);
     u8 getUnitFormationPosType(Unit *unit);
     u8 findUnusedUniformNo(int teamIdx, BOOL useCached);
     int sortUnitIdList(u16 *unitIds, int count, int sortMode, BOOL ascending);

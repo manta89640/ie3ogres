@@ -31,7 +31,7 @@
 .public g3DPlaneCtrl
 .public _ZN10C3DSprFile7releaseEi
 .public _Z14GetUserTeamIdxv
-.public FUN_ov16_020f0a30
+.public _Z19IsTeamCpuControlledi
 .public _ZN11CLogicThink13loadTeamUnitsEiti
 .public _ZN11CLogicThink17initTeamFormationEiii
 .public _ZN11CLogicThink20setupMiniTeamMembersEii

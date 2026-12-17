@@ -17,6 +17,7 @@ struct SUnitFieldPresence;
 struct Unit;
 class CThinkManager;
 struct SThinkActionData;
+struct SCommandInfo;
 
 struct SFormationSlot {
     u8 slotHeader[0x18];
@@ -48,9 +49,27 @@ struct EncountRecord {
 };
 
 struct ShootRecord {
-    u8 shotInfo[0xC];
+    u8 shotInfo[8];
+    s16 shooterCmd;
+    s16 keeperCmd;
     s8 shooterIdx;
     s8 keeperIdx;
+    u8 recordParam;
+    u8 shootFlags;
+    u8 chainFlags;
+    u8 chainStep;
+    u8 shootMode;
+    u8 extra[2];
+    u8 shooterPowerLo;
+    u8 keeperPowerLo;
+    u8 powerHiBits;
+
+    BOOL isSpecialShoot502(void);
+    BOOL isFirstShootStep(void);
+    int getShooterPower(void);
+    int getKeeperPower(void);
+    void setShooterPower(int power);
+    void setKeeperPower(int power);
 };
 
 struct AntiShootRecord {
@@ -60,7 +79,8 @@ struct AntiShootRecord {
     s8 blockerIdx;
     s16 blockerSkill;
     s8 keeperIdx;
-    u8 resultFlags;
+    u8 resultFlagsLo : 4;
+    u8 resultType : 4;
     s16 fieldX;
     s16 fieldZ;
     u8 blockerDuel;
@@ -107,7 +127,7 @@ public:
     void setTeamUserControl(int teamIdx, BOOL isUser);
     void setTeamCpuControl(int teamIdx, BOOL isCpu);
     void initMultiPlayerTeams(void);
-    void resetMatchSlot(void);
+    AntiShootRecord *resetMatchSlot(void);
     void resetMatchRecords(void);
     void setMatchActive(BOOL active);
     void setMatchHudActive(BOOL active);
@@ -180,6 +200,24 @@ public:
     void consumeUnitStamina(int costType, Unit *unit, const SCommandCostArg *arg);
     void consumeCommandStamina(Unit *unit, SCommandCostArg arg);
 
+    u8 getShootTeamFlag(int teamIdx);
+    void setShootSelectedCmd(int teamIdx, int cmdId);
+    int getShootSelectedCmd(int teamIdx);
+    void selectCpuShootCommand(int teamIdx, int *outCmd);
+    int applyShootCommands(u16 homeCmd, u16 awayCmd, u8 shootMode);
+    ShootRecord *advanceShootChainRecord(ShootRecord *rec, u8 chainStep, u8 chainFlags);
+    ShootRecord *allocShootRecord(void);
+    AntiShootRecord *getActiveAntiShootRecord(void);
+    void resetShootResult(void);
+    void updateShootResult(const AntiShootRecord *rec);
+    int getShootResult(void);
+    void selectCpuAntiShootDecision(Unit *blocker);
+    void selectCpuAntiShootCommand(int teamIdx, int *outCmd);
+    int resolveAntiShootCommands(u16 homeCmd, u16 awayCmd);
+    void selectCpuKeeperCommand(int teamIdx, int *outCmd);
+    int applyKeeperCommand(u16 keeperCmd);
+    void launchDeflectedShoot(AntiShootRecord *rec, Unit *unit, const SCommandInfo *cmdInfo, int deflectType);
+
     void assignBallToUnit(int unitIdx, int arg2, int arg3, int arg4, int arg5);
     void releaseBallFromUnit(Unit *unit, BOOL flag);
     BOOL isPosAheadOfUnit(Unit *unit, fx32 y);
@@ -201,18 +239,63 @@ public:
     u8 getTeamTacticsMode(int teamIdx);
     int getUnitEffectiveStat(int statType, Unit *unit);
     BOOL isMiniBattleActive(void);
+    void calcShootTargetPos(Unit *unit, u32 flags, FieldPos *outPos);
+    void launchShootBall(fx32 targetX, fx32 targetY, int shootType, int zoneIdx, int arg5, int arg6, int arg7);
+    int collectAvailableCommands(Unit *unit, Unit *opponent, int mode, BOOL isDefense, int *outCmds, int maxCount);
+    void updateCommandEventState(int arg1, int arg2);
+    void applyShootChainEffect(Unit *unit, int arg2, int arg3, int arg4);
+    u8 *getActiveRecordIndices(void);
+    u8 *getEventPacketData(int idx);
+    void setCommandPauseFlag(BOOL paused, BOOL setFlag);
+    void setMatchPlayState(u8 state);
+    void setUnitAngleAndDir(Unit *unit, u16 angle);
+    void applyShootCommandBonus(Unit *unit, const SCommandInfo *cmdInfo);
+    s16 getShootChainBonus(void);
+    void addShootChainBonus(s16 delta);
+    void finalizeAntiShootRecord(int arg1);
+    void setTeamShootChainState(int teamIdx, int state);
+    int getTeamShootChainState(int teamIdx);
+    void stopAndFaceBall(Unit *unit);
+    void triggerShootChainCutscene(Unit *shooter, Unit *blocker, int arg3, int arg4, int arg5);
+    int calcCpuCommandRate(Unit *unit, int cmdCount);
 
 private:
-    u8 headerData[0xB0];
+    u8 headerDataA[0x68];
+    fx32 shootTargetPos[2];
+    u8 headerDataB[0x40];
     fx32 unitTargetPos[22][2];
     u8 midDataA[0x34];
     CThinkManager *thinkManager;
-    u8 midDataB[0x1CA];
+    u8 midDataB1[0x03];
+    s8 shootRecordIdx;
+    u8 midDataB2[0x03];
+    s8 antiShootRecordIdx;
+    u8 midDataB3[0x5C];
+    ShootRecord *shootRecords;
+    u32 shootRecordPad;
+    AntiShootRecord *antiShootRecords;
+    u8 midDataB4[0x110];
+    int shootResult;
+    u8 midDataB5[0x46];
     u8 matchRecordsDisabled;
     u8 midDataC[0x06];
     u8 ballControlFlag;
-    u8 tailData[0x25A];
+    u8 tailDataA[0x36];
+    u8 shootTeamFlag[2];
+    u8 shootTeamFlagPad[2];
+    int shootSelectedCmd[2];
+    int cpuAntiShootDecision;
+    u8 tailDataB[0x214];
 };
+
+int GetOpponentPitchSide(Unit *unit);
+int GetOpponentTeamIdx(Unit *unit);
+const fx32 *GetTeamGoalBounds(int sideIdx);
+BOOL IsWirelessMatchMode(void);
+BOOL IsUnitOnHomeSideByIdx(int unitIdx);
+BOOL IsTeamCpuControlled(int teamIdx);
+void SetEncountAttackerPower(void *rec, int power);
+void SetEncountDefenderPower(void *rec, int power);
 
 void InvalidateFieldPos(void *pos);
 BOOL IsFieldPosInvalid(const void *pos);

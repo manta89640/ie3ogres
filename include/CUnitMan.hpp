@@ -113,7 +113,8 @@ typedef struct SUnitThinkState {
     u16 actionParamA;
     u16 actionParamB;
     u8 thinkSlot;
-    u8 extraFlags[7];
+    u8 extraFlags[5];
+    u16 forcedCmdId;
     SVec2Fx32 waypoints[10];
     u8 waypointIdx;
     u8 waypointCount;

@@ -55,7 +55,7 @@
 .public DC_FlushRange
 .public FUN_ov16_020f52f4
 .public _ZN10C3DSprFile11createTex16Ehh
-.public FUN_ov16_020f066c
+.public _Z19IsWirelessMatchModev
 .public FUN_02073f08
 .public FUN_ov16_021109fc
 .public FUN_ov16_021108c0

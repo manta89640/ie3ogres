@@ -69,7 +69,7 @@
 .public _ZN19CSceneScriptManager13loadRawScriptEiPvi
 .public _ZN11CLogicThink12FUN_020731a4Ev
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
-.public FUN_ov132_02143114
+.public _ZN9CUtilGame18getEventPacketDataEi
 .public FUN_ov132_021447ec
 .public _ZN11CLogicThink14getCommandInfoEt
 .public gLogicThink

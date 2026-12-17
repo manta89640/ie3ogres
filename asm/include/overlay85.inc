@@ -37,7 +37,7 @@
 .public _Z16IsPlayCustomTeami
 .public _Z13LoadPlayPic2dPKcP9SFileData
 .public _Z17LoadPlayTeamPic2dPKcP9SFileData
-.public FUN_ov16_020f0a30
+.public _Z19IsTeamCpuControlledi
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 .public _Z14LoadPlayFace2dPKcP9SFileData
 .public _ZN12CFontManager10setSpacingEii

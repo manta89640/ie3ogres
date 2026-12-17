@@ -23,7 +23,7 @@
 .public _ZN4Unit10getTeamIdxEv
 .public _ZN9CUtilGame17isTeamFeverActiveEi
 .public gLogicThink
-.public FUN_ov16_020f066c
+.public _Z19IsWirelessMatchModev
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit13isStatusFlag2Ev
 .public _ZN4Unit14getPositionIdxEi
@@ -160,7 +160,7 @@
 .public _ZN4Unit7getGutsEv
 .public _ZN4Unit7getLuckEv
 .public FUN_0207237c
-.public FUN_02040128
+.public _Z20GetOpponentPitchSideP4Unit
 .public FUN_020723c4
 .public _ZN4Unit20getNormalPositionIdxEv
 .public _ZN6Random5RandAEm

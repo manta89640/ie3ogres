@@ -1635,7 +1635,7 @@ FUN_02045124: ; 0x02045124
 	mov r9, #0
 	ldr r0, [r4]
 	mov r1, r9
-	bl FUN_ov132_02143114
+	bl _ZN9CUtilGame18getEventPacketDataEi
 	ldr r0, [r4]
 	bl FUN_ov132_021447ec
 	add r1, r10, #0x6000

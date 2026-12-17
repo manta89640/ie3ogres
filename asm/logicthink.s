@@ -1312,7 +1312,7 @@ _0204ABF8:
 	mov r3, lr
 	mov r2, #0
 	str r12, [sp, #4]
-	bl FUN_0204ad5c
+	bl _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 _0204AC20:
@@ -1348,7 +1348,7 @@ _0204AC70:
 	mov r2, r5
 	mov r3, r8
 	str r6, [sp, #4]
-	bl FUN_0204ad5c
+	bl _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 	movs r2, r0
 	addeq sp, sp, #0xc
 	moveq r0, r6
@@ -1414,16 +1414,16 @@ _0204AD3C:
 	bx lr
 	arm_func_end FUN_0204ad24
 
-	arm_func_start FUN_0204ad4c
-FUN_0204ad4c: ; 0x0204AD4C
+	arm_func_start _ZN11CLogicThink19selectKeeperBaseCmdEP4Unitii
+_ZN11CLogicThink19selectKeeperBaseCmdEP4Unitii: ; 0x0204AD4C
 	mov r0, #0x1e
 	cmp r2, #0
 	movne r0, #0x1f
 	bx lr
-	arm_func_end FUN_0204ad4c
+	arm_func_end _ZN11CLogicThink19selectKeeperBaseCmdEP4Unitii
 
-	arm_func_start FUN_0204ad5c
-FUN_0204ad5c: ; 0x0204AD5C
+	arm_func_start _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
+_ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii: ; 0x0204AD5C
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0xc
 	ldr r6, [sp, #0x30]
@@ -1518,7 +1518,7 @@ _0204AE94:
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0204AEAC: .word gUtilGame
-	arm_func_end FUN_0204ad5c
+	arm_func_end _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 
 	arm_func_start FUN_0204aeb0
 FUN_0204aeb0: ; 0x0204AEB0
@@ -1529,7 +1529,7 @@ FUN_0204aeb0: ; 0x0204AEB0
 	mov r3, r2
 	mov r2, #5
 	str r12, [sp, #4]
-	bl FUN_0204ad5c
+	bl _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_0204aeb0
@@ -1543,7 +1543,7 @@ FUN_0204aed8: ; 0x0204AED8
 	mov r3, r2
 	mov r2, #6
 	str r12, [sp, #4]
-	bl FUN_0204ad5c
+	bl _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_0204aed8
@@ -1557,7 +1557,7 @@ FUN_0204af00: ; 0x0204AF00
 	mov r3, r2
 	mov r2, #7
 	str r12, [sp, #4]
-	bl FUN_0204ad5c
+	bl _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_0204af00
@@ -1571,19 +1571,19 @@ FUN_0204af28: ; 0x0204AF28
 	mov r3, r2
 	mov r2, #8
 	str r12, [sp, #4]
-	bl FUN_0204ad5c
+	bl _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_0204af28
 
-	arm_func_start FUN_0204af50
-FUN_0204af50: ; 0x0204AF50
+	arm_func_start _ZN11CLogicThink22getCommandActionOffsetEi
+_ZN11CLogicThink22getCommandActionOffsetEi: ; 0x0204AF50
 	ldr r0, [r0, #0x810]
 	cmp r0, #0
 	ldrnesb r0, [r0, r1]
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_0204af50
+	arm_func_end _ZN11CLogicThink22getCommandActionOffsetEi
 
 	arm_func_start FUN_0204af64
 FUN_0204af64: ; 0x0204AF64
@@ -1829,7 +1829,7 @@ FUN_0204b23c: ; 0x0204B23C
 	mov r4, r1
 	add r0, r0, #0x400
 	add r8, r0, r4, lsl #5
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -6751,7 +6751,7 @@ _0204F508:
 	ldr r1, [r6, #0x84]
 	mov r0, r6
 	ldr r5, [r1, #4]
-	bl FUN_02040128
+	bl _Z20GetOpponentPitchSideP4Unit
 	mov r1, r0
 	mov r0, r7
 	mov r2, r4
@@ -6761,7 +6761,7 @@ _0204F508:
 	mov r0, r6
 	ldr r5, [r1, #4]
 	bpl _0204F560
-	bl FUN_02040128
+	bl _Z20GetOpponentPitchSideP4Unit
 	mov r1, r0
 	mov r0, r7
 	mov r2, r4
@@ -6771,7 +6771,7 @@ _0204F508:
 	rsb r0, r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0204F560:
-	bl FUN_02040128
+	bl _Z20GetOpponentPitchSideP4Unit
 	mov r1, r0
 	mov r0, r7
 	mov r2, r4

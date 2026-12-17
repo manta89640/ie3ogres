@@ -31,7 +31,7 @@
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public _ZN10C3DSprFile7releaseEi
-.public FUN_ov16_020f066c
+.public _Z19IsWirelessMatchModev
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl6setTexEiih
 .public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
@@ -151,7 +151,7 @@
 .public unk_0209A4E4
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public _ZN13CWirelessUtil21getConnectedAidBitmapEv
-.public FUN_ov16_020f0a30
+.public _Z19IsTeamCpuControlledi
 .public _Z21GetWirelessRecvPacketii
 .public FUN_ov1_020db97c
 .public unk_020A0670

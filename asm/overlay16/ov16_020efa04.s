@@ -967,13 +967,13 @@ FUN_ov16_020f0650: ; 0x020F0650
 _020F0668: .word gGameData
 	arm_func_end FUN_ov16_020f0650
 
-	arm_func_start FUN_ov16_020f066c
-FUN_ov16_020f066c: ; 0x020F066C
+	arm_func_start _Z19IsWirelessMatchModev
+_Z19IsWirelessMatchModev: ; 0x020F066C
 	ldr r0, _020F0678 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	bx lr
 _020F0678: .word gGameData
-	arm_func_end FUN_ov16_020f066c
+	arm_func_end _Z19IsWirelessMatchModev
 
 	arm_func_start _Z16IsWirelessBattlev
 _Z16IsWirelessBattlev: ; 0x020F067C
@@ -1075,13 +1075,13 @@ FUN_ov16_020f076c: ; 0x020F076C
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020f076c
 
-	arm_func_start FUN_ov16_020f077c
-FUN_ov16_020f077c: ; 0x020F077C
+	arm_func_start _Z21IsUnitOnHomeSideByIdxi
+_Z21IsUnitOnHomeSideByIdxi: ; 0x020F077C
 	stmfd sp!, {r3, lr}
 	bl _Z7GetUniti
 	bl _ZN4Unit10isHomeSideEv
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov16_020f077c
+	arm_func_end _Z21IsUnitOnHomeSideByIdxi
 
 	arm_func_start FUN_ov16_020f078c
 FUN_ov16_020f078c: ; 0x020F078C
@@ -1317,8 +1317,8 @@ _Z10IsUserTeami: ; 0x020F0A14
 _020F0A2C: .word unk_020A06D6
 	arm_func_end _Z10IsUserTeami
 
-	arm_func_start FUN_ov16_020f0a30
-FUN_ov16_020f0a30: ; 0x020F0A30
+	arm_func_start _Z19IsTeamCpuControlledi
+_Z19IsTeamCpuControlledi: ; 0x020F0A30
 	ldr r1, _020F0A48 ; =0x020A06D6
 	ldrb r0, [r1, r0]
 	cmp r0, #2
@@ -1326,7 +1326,7 @@ FUN_ov16_020f0a30: ; 0x020F0A30
 	movne r0, #0
 	bx lr
 _020F0A48: .word unk_020A06D6
-	arm_func_end FUN_ov16_020f0a30
+	arm_func_end _Z19IsTeamCpuControlledi
 
 	arm_func_start FUN_ov16_020f0a4c
 FUN_ov16_020f0a4c: ; 0x020F0A4C

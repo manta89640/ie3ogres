@@ -793,11 +793,11 @@ _0211A960:
 	cmp r0, #0
 	beq _0211A9D0
 	mov r0, r5
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _0211A9D0
 	mov r0, #1
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	beq _0211AC8C
 _0211A9D0:

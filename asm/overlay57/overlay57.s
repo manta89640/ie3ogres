@@ -85,11 +85,11 @@ FUN_ov57_02119fb4: ; 0x02119FB4
 _02119FF4:
 	mov r4, #0
 	mov r0, r4
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _0211A018
 	mov r0, #1
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	beq _0211A030
 _0211A018:
@@ -200,7 +200,7 @@ FUN_ov57_0211a158: ; 0x0211A158
 	ldreqb r0, [r0]
 	cmpeq r0, #0
 	bne _0211A1AC
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	beq _0211A1DC
 _0211A1AC:
@@ -209,7 +209,7 @@ _0211A1AC:
 	ldrb r7, [r0, #0x22]
 	b _0211A1DC
 _0211A1BC:
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	bne _0211A1D4
 	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
@@ -322,7 +322,7 @@ FUN_ov57_0211a304: ; 0x0211A304
 	add r3, r3, #0x400
 	bl FUN_ov16_020f5450
 	add r5, r5, r0
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	str r4, [sp]
 	cmp r0, #0
 	add r3, r6, #0x38
@@ -386,7 +386,7 @@ FUN_ov57_0211a404: ; 0x0211A404
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r1
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	ldreq r6, _0211A4EC ; =0x0209A454
 	ldreqb r0, [r6, #0x31]
@@ -461,7 +461,7 @@ FUN_ov57_0211a4f8: ; 0x0211A4F8
 	mov r4, r2
 	movhi r0, #0
 	ldmhifd sp!, {r3, r4, r5, r6, r7, pc}
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	ldreq r7, _0211A618 ; =0x0209A454
 	ldreqb r0, [r7, #0x31]
@@ -1972,7 +1972,7 @@ FUN_ov57_0211b9a4: ; 0x0211B9A4
 	ldrb r0, [r1, #0x31]
 	cmp r0, #0
 	beq _0211B9CC
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	beq _0211B9D8
 _0211B9CC:
@@ -2731,7 +2731,7 @@ FUN_ov57_0211c3b4: ; 0x0211C3B4
 	ldr r1, _0211C4C0 ; =0x0209A454
 	mov r4, r0
 	ldrb r0, [r1, #0x28]
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _0211C408
 	ldr r0, _0211C4C4 ; =0x020A0640
@@ -2896,7 +2896,7 @@ _0211C5F8: .word g3DPlaneCtrl
 FUN_ov57_0211c5fc: ; 0x0211C5FC
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	ldr r0, [r6, #0x56c]
@@ -3144,7 +3144,7 @@ FUN_ov57_0211c97c: ; 0x0211C97C
 	sub r0, r0, #1
 	cmp r0, #1
 	movhi r4, #0
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	mov r0, r0, lsl #4
 	rsb r0, r0, #0x68
 	str r0, [sp]
@@ -3177,7 +3177,7 @@ FUN_ov57_0211c9f4: ; 0x0211C9F4
 	mov r4, #0
 	cmp r0, #0
 	movne r4, #2
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	mov r0, r0, lsl #4
 	rsb r0, r0, #0xd0
 	str r0, [sp]
@@ -3306,7 +3306,7 @@ FUN_ov57_0211cbcc: ; 0x0211CBCC
 	cmp r0, #4
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r3, r4, pc}
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	mov r0, r0, lsl #4
 	rsb r0, r0, #0x98
 	mov r1, #5
@@ -6635,7 +6635,7 @@ _0211FAD4:
 	ldr r0, _02120238 ; =gAudioPlayer
 	mov r1, #4
 	bl _ZN11AudioPlayer10playEffectEi
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	ldreqb r0, [r4, #0x31]
 	cmpeq r0, #0
@@ -7596,7 +7596,7 @@ FUN_ov57_02120830: ; 0x02120830
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
 	blx r1
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	ldreqb r0, [r4, #0x31]
 	cmpeq r0, #0
@@ -8597,7 +8597,7 @@ FUN_ov57_021216e0: ; 0x021216E0
 	bic r0, r0, #0x1f00
 	orr r0, r0, r2, lsl #8
 	str r0, [r1]
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	ldreq r5, _02121934 ; =0x0209A454
 	ldreqb r0, [r5, #0x31]
@@ -8892,7 +8892,7 @@ _02121B18:
 	b _02121C54
 _02121B20:
 	mov r0, r9
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _02121C50
 	ldr r0, _02121D84 ; =0x020A0670
@@ -9029,11 +9029,11 @@ _02121D08:
 	b _02121D78
 _02121D10:
 	mov r0, r4
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _02121D30
 	mov r0, #1
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	beq _02121D40
 _02121D30:
@@ -9641,7 +9641,7 @@ FUN_ov57_02122554: ; 0x02122554
 	str r1, [r10, #0xf90]
 	mov r8, #0
 	mov r4, #0x78
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	movne r0, #0x70
 	strne r0, [r10, #0xf8c]
@@ -9685,7 +9685,7 @@ _02122634:
 	mov r6, #0x80
 	mov r5, #0
 	mov r9, #0x50
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	subne r6, r6, #0x10
 	stmia sp, {r5, r6, r9}
@@ -10214,7 +10214,7 @@ FUN_ov57_02122dcc: ; 0x02122DCC
 	mov r8, #1
 	mov r5, #5
 	mov r6, #0x80
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	ldr r0, [r7, #0xf60]
 	subne r6, r6, #0x10

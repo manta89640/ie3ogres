@@ -63,7 +63,7 @@
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public FUN_ov16_020f0944
 .public FUN_ov16_020f0a4c
-.public FUN_ov16_020f077c
+.public _Z21IsUnitOnHomeSideByIdxi
 .public _Z16ScreenToFieldPosiiPlS_
 .public _ZN4Unit14clearWaypointsEv
 .public FUN_ov132_021453cc

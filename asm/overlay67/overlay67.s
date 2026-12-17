@@ -503,7 +503,7 @@ FUN_ov67_0211a5b4: ; 0x0211A5B4
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, pc}
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	mov r4, #1
 	ldr r7, _0211A6F4 ; =g3DPlaneCtrl
 	cmp r0, #0
@@ -548,7 +548,7 @@ FUN_ov67_0211a5b4: ; 0x0211A5B4
 	mov r0, r6
 	sub r1, r8, #1
 	bl FUN_ov67_0211a728
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	bne _0211A6C0
 	ldr r3, [r6, #0x40]
@@ -4593,7 +4593,7 @@ _0211DEA0:
 	b _0211DF48
 _0211DEAC:
 	mov r0, r9
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _0211DF44
 	ldrb r8, [r11, r9]
@@ -4716,11 +4716,11 @@ FUN_ov67_0211e024: ; 0x0211E024
 	cmp r0, #0
 	beq _0211E078
 	mov r0, #0
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _0211E06C
 	mov r0, #1
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	beq _0211E078
 _0211E06C:
@@ -4809,7 +4809,7 @@ _0211E198:
 	cmp r8, #0
 	movne r9, r11
 	mov r0, r9
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _0211E1C8
 	ldr r0, [r4]
@@ -5721,7 +5721,7 @@ FUN_ov67_0211ec6c: ; 0x0211EC6C
 	b _0211EF34
 _0211EE50:
 	mov r0, r9
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	bne _0211EE78
 	add r0, r9, #0xb
@@ -5759,7 +5759,7 @@ _0211EE78:
 	mov r3, r11
 	bl _ZN12C3DPlaneCtrl8setTexWHEiiss
 	mov r0, r9
-	bl FUN_ov16_020f0a30
+	bl _Z19IsTeamCpuControlledi
 	cmp r0, #0
 	mov r0, r9, lsl #7
 	addeq r0, r0, #0x10

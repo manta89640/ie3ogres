@@ -2629,7 +2629,7 @@ _0211C464:
 	mla r0, r8, r0, r5
 	strh r0, [r1, #0x84]
 	bne _0211C498
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	bne _0211C4EC
 _0211C498:
@@ -3620,7 +3620,7 @@ FUN_ov63_0211d2ec: ; 0x0211D2EC
 	add r4, sp, #4
 	ldmia r1, {r0, r1, r2, r3}
 	stmia r4, {r0, r1, r2, r3}
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	movne r0, #0x29
 	moveq r0, #0x28
@@ -6601,7 +6601,7 @@ FUN_ov63_0211fe48: ; 0x0211FE48
 	beq _0211FEB4
 	b _0211FEC4
 _0211FE6C:
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	bne _0211FE94
 	ldrh r0, [r4, #0x1c]
@@ -9310,7 +9310,7 @@ FUN_ov63_02122410: ; 0x02122410
 	ldr r0, [r4]
 	cmp r0, #0
 	bne _02122444
-	bl FUN_ov16_020f066c
+	bl _Z19IsWirelessMatchModev
 	cmp r0, #0
 	bne _02122474
 _02122444:

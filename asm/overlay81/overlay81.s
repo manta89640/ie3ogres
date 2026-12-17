@@ -1239,7 +1239,7 @@ _0211AFAC:
 	ldr r0, [r0, #0x48]
 	cmp r0, #0
 	blt _0211AFEC
-	bl FUN_ov16_020f077c
+	bl _Z21IsUnitOnHomeSideByIdxi
 	cmp r0, #0
 	bne _0211B020
 _0211AFEC:
@@ -1252,7 +1252,7 @@ _0211AFEC:
 	cmp r0, #0
 	addlt sp, sp, #8
 	ldmltfd sp!, {r4, r5, r6, pc}
-	bl FUN_ov16_020f077c
+	bl _Z21IsUnitOnHomeSideByIdxi
 	cmp r0, #0
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -1483,7 +1483,7 @@ _0211B2DC:
 	bl FUN_ov1_020be6c8
 	movs r7, r0
 	bmi _0211B37C
-	bl FUN_ov16_020f077c
+	bl _Z21IsUnitOnHomeSideByIdxi
 	cmp r0, #0
 	movne r0, #1
 	strne r7, [r6, #0x14]
