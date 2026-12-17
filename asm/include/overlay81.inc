@@ -99,7 +99,7 @@
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _Z14GetUnitTeamIdxi
 .public FUN_ov126_0212cbdc
-.public FUN_ov126_0212aff8
+.public _ZN9CUtilGame23sampleBallTrajectoryArcEP8FieldPosiP9BallStatei
 .public FUN_ov1_020dc44c
 .public FUN_ov1_020dc708
 .public _ZN4Unit13isStatusFlag2Ev

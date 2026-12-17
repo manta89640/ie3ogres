@@ -11511,7 +11511,7 @@ _02144BDC:
 _02144BE8:
 	mov r0, r4
 	mov r1, #1
-	bl FUN_ov126_0212afc8
+	bl _ZN13SFieldEnvData12hasPitchWallEi
 	cmp r0, #0
 	ldrne r1, [r4, #0x150]
 	ldrne r0, [r7, #4]
@@ -11520,7 +11520,7 @@ _02144BE8:
 	strgt r1, [r7, #4]
 	mov r0, r4
 	mov r1, #3
-	bl FUN_ov126_0212afc8
+	bl _ZN13SFieldEnvData12hasPitchWallEi
 	cmp r0, #0
 	ldrne r1, [r4, #0x158]
 	ldrne r0, [r7, #0xc]
@@ -11529,7 +11529,7 @@ _02144BE8:
 	strlt r1, [r7, #0xc]
 	mov r0, r4
 	mov r1, #0
-	bl FUN_ov126_0212afc8
+	bl _ZN13SFieldEnvData12hasPitchWallEi
 	cmp r0, #0
 	ldrne r1, [r4, #0x14c]
 	ldrne r0, [r7]
@@ -11538,7 +11538,7 @@ _02144BE8:
 	strgt r1, [r7]
 	mov r0, r4
 	mov r1, #2
-	bl FUN_ov126_0212afc8
+	bl _ZN13SFieldEnvData12hasPitchWallEi
 	cmp r0, #0
 	ldrne r1, [r4, #0x154]
 	ldrne r0, [r7, #8]
@@ -20143,7 +20143,7 @@ _0214C144:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0214C1E8:
 	ldr r0, _0214C41C ; =0x0209A720
-	bl FUN_ov126_0212afb4
+	bl _ZN13SFieldEnvData15hasAnyPitchWallEv
 	cmp r0, #0
 	addne sp, sp, #0x20
 	movne r0, #0
@@ -34123,7 +34123,7 @@ FUN_ov132_021589dc: ; 0x021589DC
 	mov r10, r2
 	mov r9, r3
 	mov r11, #1
-	bl FUN_ov126_0212afb4
+	bl _ZN13SFieldEnvData15hasAnyPitchWallEv
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -34152,7 +34152,7 @@ FUN_ov132_021589dc: ; 0x021589DC
 	ldrh r5, [r5, #0x52]
 	mov r6, #0
 	movlt r8, #0x8000
-	bl FUN_ov126_0212afc8
+	bl _ZN13SFieldEnvData12hasPitchWallEi
 	cmp r0, #0
 	beq _02158A9C
 	ldr r0, [sp]
@@ -34166,7 +34166,7 @@ FUN_ov132_021589dc: ; 0x021589DC
 _02158A9C:
 	ldr r0, _02158BA8 ; =0x0209A720
 	mov r1, #2
-	bl FUN_ov126_0212afc8
+	bl _ZN13SFieldEnvData12hasPitchWallEi
 	cmp r0, #0
 	beq _02158AE4
 	ldr r0, [sp]
@@ -34186,7 +34186,7 @@ _02158ACC:
 _02158AE4:
 	ldr r0, _02158BA8 ; =0x0209A720
 	mov r1, r11
-	bl FUN_ov126_0212afc8
+	bl _ZN13SFieldEnvData12hasPitchWallEi
 	cmp r0, #0
 	beq _02158B28
 	ldr r0, [sp, #4]
@@ -34204,7 +34204,7 @@ _02158AE4:
 _02158B28:
 	ldr r0, _02158BA8 ; =0x0209A720
 	mov r1, #3
-	bl FUN_ov126_0212afc8
+	bl _ZN13SFieldEnvData12hasPitchWallEi
 	cmp r0, #0
 	beq _02158B70
 	ldr r0, [sp, #4]

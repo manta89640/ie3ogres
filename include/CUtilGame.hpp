@@ -20,6 +20,8 @@ struct SThinkActionData;
 struct SCommandInfo;
 struct STeamRoster;
 
+struct BallState;
+
 struct STacticsState {
     u8 tacticsId;
     u8 stateReserved;
@@ -307,6 +309,9 @@ public:
     fx32 calcFieldDistance(void *posA, void *posB);
     BOOL isUnitInSkillZone(Unit *unit);
     BOOL calcFormationZonePos(int zoneIdx, int sideIdx, SFormationSlot *slot, int teamIdx, BOOL isGk, FieldPos *outPos);
+    BOOL sampleBallTrajectoryArc(FieldPos *outPoints, int segments, BallState *ball, BOOL applyHeight);
+    BOOL hasNoOpponentGoalkeeper(Unit *unit);
+
     STacticsState *getActiveTacticsState(void);
     STacticsState *allocTacticsState(void);
     void setMatchEventMode(int mode);

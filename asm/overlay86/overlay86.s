@@ -272,10 +272,10 @@ FUN_ov86_0211a254: ; 0x0211A254
 	b _0211A390
 _0211A2BC:
 	mov r0, r5
-	bl FUN_ov126_0212afec
+	bl _ZN15SPackedBytePair10getLowByteEv
 	mov r6, r0
 	mov r0, r5
-	bl FUN_ov126_0212afdc
+	bl _ZN15SPackedBytePair11getHighByteEv
 	mov r7, r0
 	cmp r6, #0
 	cmpne r7, #0

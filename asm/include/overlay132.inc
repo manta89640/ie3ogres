@@ -175,7 +175,7 @@
 .public _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
 .public _ZN4Unit20getActiveWirelessAidEv
 .public unk_0209A84C
-.public FUN_ov126_0212afc8
+.public _ZN13SFieldEnvData12hasPitchWallEi
 .public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public _Z19GetTeamByWirelessIdi
 .public FUN_0204071c
@@ -292,7 +292,7 @@
 .public FUN_0203fc70
 .public FUN_0203fbd4
 .public FUN_01ff852c
-.public FUN_ov126_0212afb4
+.public _ZN13SFieldEnvData15hasAnyPitchWallEv
 .public FUN_ov126_0212d55c
 .public FUN_0204047c
 .public FUN_0203fc98

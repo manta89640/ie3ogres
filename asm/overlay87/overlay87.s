@@ -387,10 +387,10 @@ FUN_ov87_0211a37c: ; 0x0211A37C
 	b _0211A4D4
 _0211A3FC:
 	mov r0, r4
-	bl FUN_ov126_0212afec
+	bl _ZN15SPackedBytePair10getLowByteEv
 	mov r5, r0
 	mov r0, r4
-	bl FUN_ov126_0212afdc
+	bl _ZN15SPackedBytePair11getHighByteEv
 	mov r6, r0
 	cmp r5, #0
 	cmpne r6, #0

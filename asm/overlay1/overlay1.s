@@ -18553,7 +18553,7 @@ _020CC624:
 	mov r1, r9
 	mov r3, r5
 	mov r2, #6
-	bl FUN_ov126_0212aff8
+	bl _ZN9CUtilGame23sampleBallTrajectoryArcEP8FieldPosiP9BallStatei
 	cmp r0, #0
 	beq _020CC6CC
 	stmia sp, {r6, r9}
@@ -18580,7 +18580,7 @@ _020CC6CC:
 	add r3, sp, #0x50
 	mov r1, r4
 	mov r2, #6
-	bl FUN_ov126_0212aff8
+	bl _ZN9CUtilGame23sampleBallTrajectoryArcEP8FieldPosiP9BallStatei
 	cmp r0, #0
 	beq _020CC738
 	mov r2, #0

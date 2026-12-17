@@ -404,7 +404,7 @@
 .public _ZN9CUtilGame16getShootTeamFlagEi
 .public gScreenFades
 .public FUN_ov126_0212cbdc
-.public FUN_ov126_0212aff8
+.public _ZN9CUtilGame23sampleBallTrajectoryArcEP8FieldPosiP9BallStatei
 .public _ZN4Unit13isStatusFlag2Ev
 .public _ZN4Unit10getTeamIdxEv
 .public FUN_ov132_02149260

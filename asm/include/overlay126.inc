@@ -332,3 +332,4 @@
 .public _ZN9CUtilGame15getPkKickerListEiPti
 .public _ZN9CUtilGame19addSubstitutionPairEP4UnitS1_
 .public _ZN11CLogicThink19swapTeamRosterSlotsEihh
+.public _ZN9CUtilGame23hasNoOpponentGoalkeeperEP4Unit

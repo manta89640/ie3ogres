@@ -15,8 +15,8 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public ov1_020E9482
 .public MI_CpuFill8
-.public FUN_ov126_0212afec
-.public FUN_ov126_0212afdc
+.public _ZN15SPackedBytePair10getLowByteEv
+.public _ZN15SPackedBytePair11getHighByteEv
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public unk_020A0B6C
 .public unk_020A1640

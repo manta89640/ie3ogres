@@ -22,8 +22,8 @@
 .public gGameData
 .public gLogicThink
 .public MI_CpuFill8
-.public FUN_ov126_0212afec
-.public FUN_ov126_0212afdc
+.public _ZN15SPackedBytePair10getLowByteEv
+.public _ZN15SPackedBytePair11getHighByteEv
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public unk_020A0B6C
 .public _ZN11AudioPlayer10playEffectEi

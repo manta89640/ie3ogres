@@ -2979,7 +2979,7 @@ _0211C838:
 	mov r1, r9
 	mov r3, r5
 	mov r2, #6
-	bl FUN_ov126_0212aff8
+	bl _ZN9CUtilGame23sampleBallTrajectoryArcEP8FieldPosiP9BallStatei
 	cmp r0, #0
 	beq _0211C8E0
 	stmia sp, {r6, r9}
@@ -3006,7 +3006,7 @@ _0211C8E0:
 	add r3, sp, #0x50
 	mov r1, r4
 	mov r2, #6
-	bl FUN_ov126_0212aff8
+	bl _ZN9CUtilGame23sampleBallTrajectoryArcEP8FieldPosiP9BallStatei
 	cmp r0, #0
 	beq _0211C94C
 	mov r2, #0
