@@ -207,12 +207,11 @@ def blank_command(commands):
 
 def blank_team(teams):
     team = copy.deepcopy(teams[0])
-    empty_member = {k: 0 for k in team["members"][0]}
     for key, value in team.items():
         if isinstance(value, int):
             team[key] = 0
         elif isinstance(value, list):
-            team[key] = [copy.deepcopy(empty_member) if isinstance(v, dict) else 0 for v in value]
+            team[key] = [{k: 0 for k in v} if isinstance(v, dict) else 0 for v in value]
     team["name"] = ""
     return team
 
