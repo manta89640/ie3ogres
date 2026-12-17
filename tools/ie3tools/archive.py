@@ -451,7 +451,7 @@ class SFP:
 
                 self.entries[filepath.name] = filepath.read_bytes()
         
-        self.count = len(self.entries)
+        self.count = len(self.fnt) if self.fnt else len(self.entries)
         
         return self
     
@@ -535,9 +535,16 @@ class SFP:
 
         fnt_offset = SFP.HEADER.size + (SFP.ENTRY.size * self.count)
         chunk_size = 0x20
-        for filename, filedata in self.entries.items():
+        occurrences = {}
+        for filename in self.fnt or list(self.entries):
+            filedata = self.entries[filename]
             offset = len(data)
-            filename_offset = filename_table.find(filename.encode("shift-jis")) + fnt_offset
+            encoded = filename.encode("shift-jis")
+            name_position = filename_table.find(encoded)
+            for _ in range(occurrences.get(filename, 0)):
+                name_position = filename_table.find(encoded, name_position + 1)
+            occurrences[filename] = occurrences.get(filename, 0) + 1
+            filename_offset = name_position + fnt_offset
 
             header += SFP.ENTRY.pack(filename_offset, len(filedata), offset // chunk_size, 0)
             

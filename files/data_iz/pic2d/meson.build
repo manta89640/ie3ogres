@@ -21,6 +21,7 @@ match_spf_names = [
     'MPSWic',
     'MPSWip',
     'MTSPi',
+    'MTSSrd',
     'MTSWfDL',
     'MTSWic',
     'MTSWiM',
@@ -60,6 +61,7 @@ match_spf_archives = {
     'MPSWic': MPSWic_files,
     'MPSWip': MPSWip_files,
     'MTSPi': MTSPi_files,
+    'MTSSrd': MTSSrd_files,
     'MTSWfDL': MTSWfDL_files,
     'MTSWic': MTSWic_files,
     'MTSWiM': MTSWiM_files,
@@ -79,11 +81,16 @@ match_spf_archives = {
     'STSWic': STSWic_files,
 }
 
+spf_entry_names = {
+    'MTSSrd': MTSSrd_entry_names,
+}
+
 foreach spf_name, spf_entries : match_spf_archives
     spf_filenames = []
     foreach spf_entry : spf_entries
         spf_filenames += fs.name(spf_entry.full_path())
     endforeach
+    spf_filenames = spf_entry_names.get(spf_name, spf_filenames)
 
     spf = custom_target(spf_name + '.SPF',
         input: spf_entries,
@@ -168,7 +175,6 @@ endforeach
 
 prebuilt_files = [
     'debfont8.pac',
-    'MTSSrd.SPF_',
 ]
 
 foreach f : prebuilt_files
