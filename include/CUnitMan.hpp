@@ -103,7 +103,8 @@ typedef struct SUnitThinkState {
     SVec2Fx32 targetPos;
     u8 motionHeader[0x08];
     fx32 moveSpeed;
-    u8 speedTail[0x08];
+    fx32 displaySpeed;
+    u8 speedTail[0x04];
     u16 thinkAction;
     u16 stateLock;
     u16 actionSubState;
@@ -113,7 +114,8 @@ typedef struct SUnitThinkState {
     u16 actionParamA;
     u16 actionParamB;
     u8 thinkSlot;
-    u8 extraFlags[5];
+    u8 stridePhase;
+    u8 extraFlags[4];
     u16 forcedCmdId;
     SVec2Fx32 waypoints[10];
     u8 waypointIdx;

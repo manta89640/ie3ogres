@@ -158,7 +158,7 @@
 .public unk_0209A114
 .public unk_0209A820
 .public unk_0208F6F0
-.public ov132_021602C0
+.public gMatchPhysicsConsts
 .public gPkDebugEnable
 .public FUN_ov132_02152b58
 .public FUN_020726d0

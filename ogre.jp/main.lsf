@@ -1051,5 +1051,9 @@ Overlay overlay132
 {
 	After overlay126
 	Object main.nef.p/asm_overlay132_overlay132.s.o
+	Object main.nef.p/src_match_PlayerMovementSpeed.cpp.o
+	Object main.nef.p/asm_overlay132_overlay132_mid.s.o
+	Object main.nef.p/src_match_PlayerMovementAccel.cpp.o
+	Object main.nef.p/asm_overlay132_overlay132_tail.s.o
 	Object main.nef.p/src_match_MatchScriptEvents.cpp.o
 }

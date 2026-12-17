@@ -350,6 +350,15 @@ public:
     BOOL checkUnitCollision(Unit *a, Unit *b, fx32 *outDist);
     void setUnitActionState(Unit *unit, int duration, int arg3, int arg4, int arg5);
     void stepUnitAlongPath(Unit *unit, FieldPos *outPos, int *outDir, int *outWaypointIdx);
+    BOOL isBallChaseAction(const SThinkActionData *actionData);
+    u16 turnAngleWithSpeedCost(int curAngle, int targetAngle, fx32 *ioSpeed);
+    fx32 applyUnitTurnCost(Unit *unit, int targetAngle, fx32 speed);
+    void setUnitMoveSpeed(Unit *unit, fx32 speed);
+    fx32 updateUnitStrideSpeed(Unit *unit);
+    BOOL isUnitFacingNearBall(Unit *unit, u16 maxAngleDiff);
+    fx32 calcUnitAccelStep(fx32 maxSpeed);
+    fx32 calcAcceleratedUnitSpeed(Unit *unit);
+    fx32 calcUnitMaxMoveSpeed(Unit *unit, BOOL forceSprint);
     BOOL isInPenaltyArea(int sideIdx, SUnitFieldPresence *fp);
     void swapUnitPositions(SUnitFieldPresence *a, SUnitFieldPresence *b);
     BOOL stopUnitMovement(Unit *unit);

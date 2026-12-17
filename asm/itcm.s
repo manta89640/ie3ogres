@@ -2742,7 +2742,7 @@ _01FFAC48: .word unk_0209A114
 _01FFAC4C: .word gFieldEnvData
 _01FFAC50: .word unk_0209A820
 _01FFAC54: .word unk_0208F6F0
-_01FFAC58: .word ov132_021602C0
+_01FFAC58: .word gMatchPhysicsConsts
 _01FFAC5C: .word gPkDebugEnable
 	arm_func_end _ZN9CUtilGame14initMatchStateEv
 
