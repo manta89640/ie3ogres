@@ -56,6 +56,7 @@ ie3ogre_cpp += files(
     'titlescreen/CSubTitleScreenCollection.cpp',
     'titlescreen/CSubTitleScreenPasswordIssue.cpp',
     'titlescreen/CSubTitleScreenPhone.cpp',
+    'titlescreen/CSubTitleScreenMovieLink.cpp',
     'menuscreen/CSubMenuScreenBackground.cpp',
     'playscreen/CMainPlayScreenInit.cpp',
     'playscreen/CMainPlayScreenBeginGame.cpp',

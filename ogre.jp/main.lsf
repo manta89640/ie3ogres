@@ -872,7 +872,9 @@ Overlay overlay98
 Overlay overlay99
 {
 	After overlay57
-	Object main.nef.p/asm_overlay99_overlay99.s.o
+	Object main.nef.p/asm_overlay99_ov99_init.s.o
+	Object main.nef.p/src_titlescreen_CSubTitleScreenMovieLink.cpp.o
+	Object main.nef.p/asm_overlay99_ov99_data.s.o
 }
 Overlay overlay100
 {

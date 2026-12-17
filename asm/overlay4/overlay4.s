@@ -2696,7 +2696,7 @@ _020BEF4C: .word ov113_02126D30
 _020BEF50: .word _ZTV26CSubTitleScreenProfileEdit+8
 _020BEF54: .word _ZTV20CSubTitleScreenPhone+8
 _020BEF58: .word _ZTV28CSubTitleScreenPasswordIssue+8
-_020BEF5C: .word ov99_021256DC
+_020BEF5C: .word _ZTV24CSubTitleScreenMovieLink+8
 _020BEF60: .word _ZTV25CSubTitleScreenCollection+8
 _020BEF64: .word ov98_02126430
 	arm_func_end FUN_ov4_020bed70

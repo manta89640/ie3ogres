@@ -82,7 +82,7 @@
 .public _ZTV20CSubTitleScreenPhone
 .public _ZTV28CSubTitleScreenPasswordIssue
 .public _ZTV25CSubTitleScreenCollection
-.public ov99_021256DC
+.public _ZTV24CSubTitleScreenMovieLink
 .public ov98_02126430
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
