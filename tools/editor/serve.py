@@ -17,6 +17,7 @@ sys.path.insert(0, str(EDITOR))
 
 import animation  # noqa: E402
 import fields  # noqa: E402
+import mockup.routes  # noqa: E402
 from gamedata import ROOT, GameData, ValidationError  # noqa: E402
 from jsonio import unencodable_chars  # noqa: E402
 
@@ -59,6 +60,9 @@ class EditorHandler(SimpleHTTPRequestHandler):
                 self.send_json(animation.read_ctb(query["path"]))
             elif url.path == "/api/anim/asset":
                 self.send_asset(query["path"])
+            elif url.path.startswith("/api/mockup/"):
+                if not mockup.routes.handle_get(self, url.path, query):
+                    self.send_json({"errors": ["unknown endpoint"]}, HTTPStatus.NOT_FOUND)
             else:
                 super().do_GET()
         except (KeyError, ValueError, FileNotFoundError) as error:

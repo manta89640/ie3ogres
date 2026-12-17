@@ -1,0 +1,14 @@
+#mockup-pane { flex: none; overflow-y: auto; border-left: 1px solid var(--line); background: #2a2d33; color: #ddd; padding: 8px 10px 20px; }
+#mockup-pane .mockup-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+#mockup-pane .mockup-title { font-weight: 600; margin-right: auto; }
+#mockup-pane select { font: inherit; font-size: 12px; padding: 2px 4px; border-radius: 3px; border: 1px solid #555; background: #3a3f47; color: #eee; }
+#mockup-pane .mockup-toggle { background: #3a3f47; color: #fff; border-color: #555; font-weight: 600; padding: 2px 8px; }
+#mockup-pane .mockup-screens { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+#mockup-pane[data-layout="side"] .mockup-screens { flex-direction: row; }
+#mockup-pane[data-layout="top"] .mockup-screen.bottom, #mockup-pane[data-layout="bottom"] .mockup-screen.top { display: none; }
+#mockup-pane canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; background: #000; box-shadow: 0 0 0 2px #111; }
+#mockup-pane .mockup-note { margin-top: 8px; font-size: 11px; color: #aaa; max-width: 520px; white-space: pre-line; }
+#mockup-pane.closed { padding: 8px 6px; }
+#mockup-pane.closed .mockup-bar > :not(.mockup-toggle), #mockup-pane.closed .mockup-screens, #mockup-pane.closed .mockup-note { display: none; }
+.field.mockup-flash { animation: mockup-flash 1.2s ease-out; }
+@keyframes mockup-flash { from { background: #ffe58a; box-shadow: 0 0 0 4px #ffe58a; } to { background: transparent; box-shadow: 0 0 0 4px transparent; } }
