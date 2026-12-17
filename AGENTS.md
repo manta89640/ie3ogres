@@ -85,6 +85,9 @@ bytes (details and how to add an asset: `docs/fork/assets.md`).
   SPD/SPL archive is a directory with a `pack.json` manifest and one NSBMD/NSBTX/NSBCA/... file or
   texture PNG per entry; pac containers are directories of numbered slots. `tools/ie3tools/pack`
   repacks them and LZ10-compresses with the game's exact encoder choices.
+- Player, hissatsu and team tables (`files/data_iz/logic`, team.pkb as `team.json`) are edited with
+  `python3 tools/editor/serve.py`; formats in `docs/fork/game-data.md` and `hissatsu-animation.md`.
+  `make mod` builds a modded ROM without the ROM/filesystem checksum tests.
 - Convert more with `tools/fork/unpack_archives.py` (verifies byte-identical repacking before it
   removes anything).
 
