@@ -67,7 +67,7 @@
 .public _ZN10CAllocator8allocateEm
 .public gAllocator
 .public _ZN19CSceneScriptManager13loadRawScriptEiPvi
-.public _ZN11CLogicThink12FUN_020731a4Ev
+.public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public _ZN9CUtilGame18getEventPacketDataEi
 .public FUN_ov132_021447ec

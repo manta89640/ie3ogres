@@ -274,7 +274,7 @@ FUN_ov59_0211a238: ; 0x0211A238
 _0211A29C:
 	ldr r4, _0211A48C ; =gLogicThink
 	mov r0, r4
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	beq _0211A328
 	mov r0, r4
@@ -283,7 +283,7 @@ _0211A29C:
 	beq _0211A328
 	mov r0, r4
 	mov r1, r6
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r4, r0
 	mov r8, #0
 	b _0211A31C
@@ -1903,7 +1903,7 @@ FUN_ov59_0211b8ac: ; 0x0211B8AC
 	cmp r0, #0
 	beq _0211B8E8
 	mov r0, r4
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	bne _0211B8E8
 	ldrb r0, [r4, #0x849]
@@ -3850,7 +3850,7 @@ _0211D468:
 	cmp r0, #0
 	beq _0211D510
 	mov r0, r6
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	bne _0211D510
 	ldrb r0, [r6, #0x849]

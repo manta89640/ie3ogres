@@ -18837,7 +18837,7 @@ _020CD020:
 	ldr r4, _020CD14C ; =gLogicThink
 	mov r1, r6
 	mov r0, r4
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	mov r0, r4
 	mov r1, r6
 	bl _ZN11CLogicThink11getTeamInfoEi
@@ -21441,7 +21441,7 @@ _020CF664:
 	mov r5, r0
 	ldr r1, [r10, #0x67c]
 	mov r0, r11
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r6, r0
 	ldr r7, [sp, #4]
 	b _020CF7E4
@@ -22340,7 +22340,7 @@ _020D0390:
 	beq _020D050C
 	ldr r1, [r10, #0x67c]
 	ldr r0, _020D09D8 ; =gLogicThink
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	add r1, r10, #0x374
 	mov r4, r0
 	add r0, r1, #0x400
@@ -22656,7 +22656,7 @@ _020D0888:
 	mov r6, #0
 	mov r0, r5
 	mov r1, r6
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	mov r0, r5
 	mov r1, r6
 	bl _ZN11CLogicThink13getTeamRosterEi
@@ -23253,7 +23253,7 @@ _020D10F0:
 	bl FUN_02055d68
 	ldr r1, [r10, #0x67c]
 	mov r0, r5
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	ldr r1, [r10, #0x974]
 	str r0, [sp, #0xc]
 	cmp r1, #0
@@ -23686,7 +23686,7 @@ _020D17C8:
 	mov r6, #0
 	mov r0, r4
 	mov r1, r6
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	mov r0, r4
 	mov r1, r6
 	bl _ZN11CLogicThink13getTeamRosterEi
@@ -29078,7 +29078,7 @@ FUN_ov4_020d6384: ; 0x020D6384
 	ldr r0, _020D63A4 ; =gLogicThink
 	mov r4, r1
 	mov r1, #0
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r1, r4
 	bl FUN_0205019c
 	ldmfd sp!, {r4, pc}

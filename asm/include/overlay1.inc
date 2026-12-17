@@ -118,8 +118,8 @@
 .public _ZN8CUnitMan7getUnitEi
 .public _ZN4Unit17removeStatusFlagsEt
 .public _ZN8CUnitMan4initEt
-.public _ZN11CLogicThink12FUN_020731a4Ev
-.public FUN_0205106c
+.public _ZN11CLogicThink12isMiniBattleEv
+.public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public FUN_02050244
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN8CUnitMan8copyUnitEsP4Unit
@@ -129,7 +129,7 @@
 .public _ZN4Unit15removeLockFlagsEt
 .public _ZN4Unit12addLockFlagsEt
 .public FUN_0204b9c4
-.public FUN_0204da5c
+.public _ZN11CLogicThink23syncTeamRosterPositionsEi
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN11STeamRoster9getUnitNoEi
 .public FUN_ov16_020efa04
@@ -821,10 +821,10 @@
 .public _Z20UnitSaveSetPartnerNoP12st_unit_saveiit
 .public _Z16UnitSaveSetSpCmdP12st_unit_saveit
 .public _Z17UnitSaveSetItemIdP12st_unit_saveit
-.public FUN_ov126_0212aebc
+.public _ZN11CLogicThink18setTeamFormationIdEitibb
 .public FUN_ov132_0214635c
 .public FUN_ov16_020f0988
 .public _ZN4Unit14getPositionIdxEi
 .public _ZN4Unit20getClientPositionIdxEv
-.public FUN_ov126_0212af50
+.public _ZN11CLogicThink18getTeamFormationIdEiii
 .public _ZN9CUtilGame18getTeamTacticsModeEi

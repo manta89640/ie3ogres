@@ -70,7 +70,7 @@
 .public _ZN4Unit14getPositionIdxEi
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN4Unit9isOnFieldEv
-.public _ZN11CLogicThink12FUN_020731a4Ev
+.public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN4Unit16setSpCmdPartnersEitt
 .public FUN_0204c3e0
 .public FUN_ov16_020f06bc

@@ -63,7 +63,7 @@
 .public FUN_0204df64
 .public FUN_0204dfb8
 .public _ZN11CLogicThink13getTeamRosterEi
-.public FUN_0205106c
+.public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public FUN_02050244
 .public _ZN11STeamRoster9getUnitNoEi
 .public _ZN8Graphics16FadeScreensBlackEl

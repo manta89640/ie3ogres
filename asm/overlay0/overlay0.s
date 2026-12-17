@@ -14605,7 +14605,7 @@ FUN_ov0_020c9604: ; 0x020C9604
 	mov r7, #0
 	ldr r0, _020C96C4 ; =gLogicThink
 	mov r1, r7
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r5, r0
 	mov r1, r7
 	add r0, r4, #0x40

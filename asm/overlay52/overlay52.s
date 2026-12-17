@@ -6883,7 +6883,7 @@ _0211FCC0:
 	bne _0211FD60
 	ldr r0, _0211FEF8 ; =gLogicThink
 	mov r1, r9
-	bl FUN_0206fc44
+	bl _ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit
 	ldrh r0, [r7, #0x32]
 	ldrh r2, [r7, #0x34]
 	mov r1, r10

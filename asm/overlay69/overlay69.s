@@ -16,7 +16,7 @@ FUN_ov69_02119f00: ; 0x02119F00
 	mov r0, r4
 	mov r1, r6
 	str r2, [r5, #0x788]
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	ldr r0, _0211A0E4 ; =gSprButtonCtrl
 	ldr r0, [r0]
 	bl FUN_ov16_0210e980

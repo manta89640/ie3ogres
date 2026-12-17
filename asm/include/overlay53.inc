@@ -45,7 +45,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f078c
-.public FUN_0206fb74
+.public _ZN11CLogicThink18applyFormationDataEtiPb
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit12getRawUnitIdEv

@@ -50,10 +50,10 @@
 .public _ZN4Unit14addStatusFlagsEt
 .public FUN_0204e79c
 .public _ZN4Unit17removeStatusFlagsEt
-.public FUN_ov126_0212ae80
+.public _ZN11CLogicThink20isTeamKeeperRequiredEi
 .public unk_0209CC10
-.public FUN_ov126_0212af7c
-.public FUN_ov126_0212af98
+.public _ZN11CLogicThink15getFieldCenterXEv
+.public _ZN11CLogicThink15getFieldCenterYEv
 .public _Z14GetUnitTeamIdxi
 .public MI_CpuCopy8
 .public FUN_0204bbe0
@@ -83,7 +83,7 @@
 .public FS_SeekFile
 .public FS_ReadFile
 .public FS_CloseFile
-.public FUN_0205106c
+.public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public FUN_020502a8
 .public _s32_div_f
 .public FUN_020463dc

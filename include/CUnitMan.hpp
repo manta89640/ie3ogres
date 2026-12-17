@@ -129,7 +129,7 @@ typedef struct Unit {
     st_unit_save *save;
     st_unit_stats stats;
     u8 statFlagsA;
-    u8 statFlagsB;
+    u8 cpuSubRule;
     SUnitFieldPresence *fieldPresence;
     SUnitThinkState *thinkState;
     u8 fieldRole;

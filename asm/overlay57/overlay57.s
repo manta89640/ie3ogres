@@ -824,7 +824,7 @@ FUN_ov57_0211a9ac: ; 0x0211A9AC
 	mov r0, r9
 	mov r4, #3
 	mov r5, #0
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	ldrb r1, [r7, #0x31]
 	mov r6, r0
 	cmp r1, #0
@@ -1453,7 +1453,7 @@ _0211B264:
 	ldrb r1, [r1, #0x28]
 	mov r2, r6
 	mov r3, r5
-	bl FUN_ov126_0212ac54
+	bl _ZN11CLogicThink19swapTeamRosterSlotsEihh
 	ldr r0, _0211B298 ; =gAudioPlayer
 	mov r1, #1
 	bl _ZN11AudioPlayer10playEffectEi
@@ -1520,7 +1520,7 @@ FUN_ov57_0211b338: ; 0x0211B338
 	beq _0211B380
 	ldrb r1, [r0, #0x28]
 	ldr r0, _0211B3E0 ; =gLogicThink
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r4, r0
 	mov r0, r5
 	bl _ZN4Unit9getUnitIdEv
@@ -6397,7 +6397,7 @@ FUN_ov57_0211f77c: ; 0x0211F77C
 	str r1, [sp, #4]
 	ldrb r1, [r0, #0x28]
 	ldr r0, _0211F7E4 ; =gLogicThink
-	bl FUN_ov126_0212aebc
+	bl _ZN11CLogicThink18setTeamFormationIdEitibb
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 _0211F7E0: .word gSceneParams
@@ -7900,7 +7900,7 @@ _02120C74:
 	mov r1, r8
 	mov r0, r5
 	mov r3, r7
-	bl FUN_0206fb74
+	bl _ZN11CLogicThink18applyFormationDataEtiPb
 	ldrb r1, [r4, #0x28]
 	mov r0, r5
 	mov r2, r7
@@ -8710,7 +8710,7 @@ _02121820:
 	ldrh r1, [r6, #0x22]
 	mov r0, r7
 	mov r3, r8
-	bl FUN_0206fb74
+	bl _ZN11CLogicThink18applyFormationDataEtiPb
 _021218B4:
 	ldr r0, _02121958 ; =gLogicThink
 	bl _ZN11CLogicThink21releaseMatchResourcesEv

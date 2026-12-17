@@ -1616,7 +1616,7 @@ FUN_02045124: ; 0x02045124
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r7, _020452D8 ; =gLogicThink
 	mov r0, r7
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}

@@ -776,7 +776,7 @@ _0211A988:
 	bne _0211A9F8
 	ldr r9, _0211AA58 ; =gLogicThink
 	mov r0, r9
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	beq _0211A9F8
 	bl _Z14GetUserTeamIdxv

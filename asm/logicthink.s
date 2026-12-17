@@ -2526,13 +2526,13 @@ _0204BB80:
 _0204BBBC: .word 0x00000FFF
 	arm_func_end _ZN11CLogicThink22setupMiniTeamPositionsEii
 
-	arm_func_start FUN_0204bbc0
-FUN_0204bbc0: ; 0x0204BBC0
+	arm_func_start _ZN11CLogicThink18rebuildRosterCacheEv
+_ZN11CLogicThink18rebuildRosterCacheEv: ; 0x0204BBC0
 	ldr r0, [r0, #0x7bc]
 	ldr r12, _0204BBCC ; =_ZN13CThinkManager16rebuildUnitTableEv
 	bx r12
 _0204BBCC: .word _ZN13CThinkManager16rebuildUnitTableEv
-	arm_func_end FUN_0204bbc0
+	arm_func_end _ZN11CLogicThink18rebuildRosterCacheEv
 
 	arm_func_start FUN_0204bbd0
 FUN_0204bbd0: ; 0x0204BBD0
@@ -3903,7 +3903,7 @@ FUN_0204ce50: ; 0x0204CE50
 	mov r11, r0
 	mov r1, r10
 	mov r5, r10
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r7, r0
 	mov r0, r11
 	mov r1, r10
@@ -4605,7 +4605,7 @@ _ZN11CLogicThink17initTeamFormationEiii: ; 0x0204D7FC
 	mov r4, r3
 	cmp r2, #0
 	beq _0204D834
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	ldrne r0, _0204D860 ; =0x0209A454
 	movne r1, #1
@@ -4620,7 +4620,7 @@ _0204D834:
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r6
 	mov r1, r5
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	mov r0, r6
 	mov r1, r5
 	bl FUN_0204d8cc
@@ -4774,8 +4774,8 @@ _0204DA48:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	arm_func_end FUN_0204d8cc
 
-	arm_func_start FUN_0204da5c
-FUN_0204da5c: ; 0x0204DA5C
+	arm_func_start _ZN11CLogicThink23syncTeamRosterPositionsEi
+_ZN11CLogicThink23syncTeamRosterPositionsEi: ; 0x0204DA5C
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x9c
 	str r0, [sp, #8]
@@ -4843,7 +4843,7 @@ _0204DB38:
 	beq _0204DC70
 	ldr r0, [sp, #8]
 	mov r1, r10
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r11, r0
 	ldr r0, [sp, #8]
 	mov r1, r10
@@ -5065,7 +5065,7 @@ _0204DE60: .word unk_02099E91
 _0204DE64: .word gLogicThink
 _0204DE68: .word gGameData
 _0204DE6C: .word unk_02099E97
-	arm_func_end FUN_0204da5c
+	arm_func_end _ZN11CLogicThink23syncTeamRosterPositionsEi
 
 	arm_func_start FUN_0204de70
 FUN_0204de70: ; 0x0204DE70
@@ -6958,7 +6958,7 @@ _0204F7E8:
 	cmp r0, #0
 	beq _0204F854
 	mov r0, r11
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	mov r0, r7
 	mov r1, r4
@@ -7292,8 +7292,8 @@ FUN_0204fbfc: ; 0x0204FBFC
 _0204FC24: .word 0x00000FFF
 	arm_func_end FUN_0204fbfc
 
-	arm_func_start FUN_0204fc28
-FUN_0204fc28: ; 0x0204FC28
+	arm_func_start _ZN11STeamRoster9swapSlotsEii
+_ZN11STeamRoster9swapSlotsEii: ; 0x0204FC28
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	sub r4, r1, #1
 	mov r7, r0
@@ -7324,7 +7324,7 @@ FUN_0204fc28: ; 0x0204FC28
 	bl FUN_0204fb8c
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_0204fc28
+	arm_func_end _ZN11STeamRoster9swapSlotsEii
 
 	arm_func_start FUN_0204fca0
 FUN_0204fca0: ; 0x0204FCA0
@@ -7641,8 +7641,8 @@ _0205003C:
 	bx lr
 	arm_func_end FUN_02050038
 
-	arm_func_start FUN_02050064
-FUN_02050064: ; 0x02050064
+	arm_func_start _ZN19SWirelessTeamRoster9swapSlotsEii
+_ZN19SWirelessTeamRoster9swapSlotsEii: ; 0x02050064
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mvn r4, #0
 	mov r7, r1
@@ -7705,7 +7705,7 @@ _02050128:
 _0205013C:
 	mov r0, #1
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_02050064
+	arm_func_end _ZN19SWirelessTeamRoster9swapSlotsEii
 
 	arm_func_start FUN_02050144
 FUN_02050144: ; 0x02050144
@@ -7729,7 +7729,7 @@ FUN_02050144: ; 0x02050144
 	ldrb r1, [r0, #0xa]
 	mov r0, r6
 	mov r2, r4
-	bl FUN_02050064
+	bl _ZN19SWirelessTeamRoster9swapSlotsEii
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_02050144
 
@@ -8088,7 +8088,7 @@ FUN_020505a8: ; 0x020505A8
 	mov r5, r0
 	mov r0, r7
 	mov r1, r4
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	cmp r5, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r1, r6
@@ -8921,13 +8921,13 @@ _02051058:
 _02051068: .word gLogicThink
 	arm_func_end FUN_02050f4c
 
-	arm_func_start FUN_0205106c
-FUN_0205106c: ; 0x0205106C
+	arm_func_start _ZN11CLogicThink21getWirelessTeamRosterEi
+_ZN11CLogicThink21getWirelessTeamRosterEi: ; 0x0205106C
 	add r0, r0, #0xcc
 	add r0, r0, #0x400
 	add r0, r0, r1, lsl #4
 	bx lr
-	arm_func_end FUN_0205106c
+	arm_func_end _ZN11CLogicThink21getWirelessTeamRosterEi
 
 	arm_func_start _ZN11CLogicThink13getTeamRosterEi
 _ZN11CLogicThink13getTeamRosterEi: ; 0x0205107C

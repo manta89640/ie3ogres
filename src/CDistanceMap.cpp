@@ -67,7 +67,7 @@ fx32 CDistanceMap::distanceBetween(VecFx32 *a, VecFx32 *b)
 }
 
 // probably a debugging thing?
-void CDistanceMap::FUN_02043c5c(void)
+void CDistanceMap::refreshCache(void)
 {
     this->FUN_02043c68();
 }

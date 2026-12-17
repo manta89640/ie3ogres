@@ -1325,7 +1325,7 @@ FUN_ov80_0211b0e0: ; 0x0211B0E0
 	mov r8, r0
 	ldr r0, _0211B238 ; =gLogicThink
 	mov r1, r11
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r9, r0
 _0211B114:
 	mov r0, r11

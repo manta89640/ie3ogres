@@ -414,7 +414,7 @@
 .public _ZN10CAllocator8allocateEm
 .public FUN_ov131_02140e38
 .public FUN_ov131_02140fac
-.public FUN_0204da5c
+.public _ZN11CLogicThink23syncTeamRosterPositionsEi
 .public FUN_02056e94
 .public FUN_02057c60
 .public FUN_020569c0
@@ -453,7 +453,7 @@
 .public FUN_02055274
 .public FUN_0204d354
 .public FUN_0204d3c0
-.public FUN_0205106c
+.public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public FUN_02050244
 .public _ZN8CUnitMan7hasUnitEti
 .public FUN_020502a8

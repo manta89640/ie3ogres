@@ -1120,7 +1120,7 @@ FUN_ov53_0211ad5c: ; 0x0211AD5C
 	ldrh r1, [r7, #0x22]
 	mov r0, r9
 	mov r3, r5
-	bl FUN_0206fb74
+	bl _ZN11CLogicThink18applyFormationDataEtiPb
 _0211ADF0:
 	mov r0, r5
 	bl _Z7GetUniti

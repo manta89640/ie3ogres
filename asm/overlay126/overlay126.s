@@ -3,460 +3,6 @@
 	.include "/include/overlay126.inc"
 
 	.text
-	arm_func_start FUN_ov126_0212a9c0
-FUN_ov126_0212a9c0: ; 0x0212A9C0
-	stmfd sp!, {r4, r5, r6, r7, r8, lr}
-	movs r7, r1
-	mov r8, r0
-	mov r6, r2
-	moveq r0, #0
-	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
-	mov r4, #0
-	mov r0, r7
-	mov r1, r4
-	bl _ZN4Unit14getPositionIdxEi
-	mov r5, r0
-	mov r0, r7
-	mov r1, #8
-	bl _ZN4Unit17removeStatusFlagsEt
-	mov r0, r7
-	mov r1, r6
-	mov r2, r4
-	bl _ZN4Unit14setPositionIdxEhi
-	mov r0, r7
-	bl _ZN4Unit12isGoalkeeperEv
-	cmp r0, #0
-	beq _0212AA24
-	mov r0, r8
-	mov r1, r7
-	bl FUN_0206fca4
-_0212AA24:
-	mov r0, r8
-	bl FUN_0204bbc0
-	mov r0, r5
-	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov126_0212a9c0
-
-	arm_func_start FUN_ov126_0212aa34
-FUN_ov126_0212aa34: ; 0x0212AA34
-	stmfd sp!, {r3, r4, r5, lr}
-	mov r5, r0
-	mov r0, r1
-	mov r4, r2
-	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
-	mov r1, r0
-	mov r0, r5
-	mov r2, r4
-	bl FUN_ov126_0212a9c0
-	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov126_0212aa34
-
-	arm_func_start FUN_ov126_0212aa60
-FUN_ov126_0212aa60: ; 0x0212AA60
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	sub sp, sp, #8
-	mov r7, r2
-	mov r5, r0
-	mov r0, r7
-	mov r4, r1
-	mov r6, r3
-	bl FUN_02040ac8
-	cmp r0, #0
-	addeq sp, sp, #8
-	moveq r0, #0
-	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	cmp r4, #0
-	addeq sp, sp, #8
-	moveq r0, #0
-	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	mov r0, r4
-	bl _ZN4Unit10getTeamIdxEv
-	mov r1, r0
-	mov r0, r5
-	mov r2, r7
-	mov r3, #0
-	bl FUN_02072434
-	cmp r0, #0
-	mov r0, r5
-	mov r1, r4
-	beq _0212AAD4
-	bl FUN_0206fc44
-	b _0212AAD8
-_0212AAD4:
-	bl FUN_0206fca4
-_0212AAD8:
-	mov r0, r4
-	bl _ZN4Unit14clearWaypointsEv
-	ldr r0, _0212AB98 ; 0x02099EF0
-	mov r5, #0
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _0212AAFC
-	bl _ZN9CUtilGame14getBallZoneIdxEv
-	mov r5, r0
-_0212AAFC:
-	mov r0, r4
-	mov r1, #8
-	bl _ZN4Unit14addStatusFlagsEt
-	mov r0, r4
-	mov r1, r7
-	mov r2, #0
-	bl _ZN4Unit14setPositionIdxEhi
-	ldr r1, [sp, #0x20]
-	mov r0, r6
-	bl FUN_02040644
-	cmp r0, #0
-	bne _0212AB3C
-	cmp r5, #5
-	beq _0212AB3C
-	cmp r5, #7
-	bne _0212AB50
-_0212AB3C:
-	ldr r0, [r4, #0x84]
-	cmp r0, #0
-	strne r6, [r0]
-	ldrne r1, [sp, #0x20]
-	b _0212AB84
-_0212AB50:
-	ldr r0, _0212AB98 ; 0x02099EF0
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _0212AB70
-	add r2, sp, #0
-	mov r1, r4
-	mov r3, #1
-	bl _ZN9CUtilGame19getUnitHomePositionEP4UnitP8FieldPosi
-_0212AB70:
-	ldr r1, [r4, #0x84]
-	cmp r1, #0
-	ldrne r0, [sp]
-	strne r0, [r1]
-	ldrne r1, [sp, #4]
-_0212AB84:
-	ldrne r0, [r4, #0x84]
-	strne r1, [r0, #4]
-	mov r0, #1
-	add sp, sp, #8
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0212AB98: .word gUtilGame
-	arm_func_end FUN_ov126_0212aa60
-
-	arm_func_start FUN_ov126_0212ab9c
-FUN_ov126_0212ab9c: ; 0x0212AB9C
-	stmfd sp!, {r3, r4, r5, r6, lr}
-	sub sp, sp, #4
-	mov r6, r0
-	mov r0, r1
-	mov r1, #0
-	mov r5, r2
-	mov r4, r3
-	bl _Z18FindActiveUnitByNoti
-	ldr r12, [sp, #0x18]
-	mov r1, r0
-	mov r0, r6
-	mov r2, r5
-	mov r3, r4
-	str r12, [sp]
-	bl FUN_ov126_0212aa60
-	add sp, sp, #4
-	ldmfd sp!, {r3, r4, r5, r6, pc}
-	arm_func_end FUN_ov126_0212ab9c
-
-	arm_func_start FUN_ov126_0212abe0
-FUN_ov126_0212abe0: ; 0x0212ABE0
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	movs r6, r1
-	mov r7, r0
-	mov r5, r2
-	mov r4, r3
-	moveq r0, #0
-	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	mov r0, r6
-	mov r1, r5
-	mov r2, #0
-	bl _ZN4Unit14setPositionIdxEhi
-	mov r0, r5
-	bl FUN_02040ac8
-	cmp r0, #0
-	beq _0212AC3C
-	ldr r12, [sp, #0x18]
-	mov r0, r7
-	mov r1, r6
-	mov r2, r5
-	mov r3, r4
-	str r12, [sp]
-	bl FUN_ov126_0212aa60
-	b _0212AC4C
-_0212AC3C:
-	mov r0, r7
-	mov r1, r6
-	mov r2, r5
-	bl FUN_ov126_0212a9c0
-_0212AC4C:
-	mov r0, #1
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_ov126_0212abe0
-
-	arm_func_start FUN_ov126_0212ac54
-FUN_ov126_0212ac54: ; 0x0212AC54
-	stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
-	sub sp, sp, #0x14
-	mov r8, r1
-	mov r7, r2
-	mov r5, #0
-	mov r9, r0
-	mov r6, r3
-	mov r0, r8
-	mov r1, r7
-	mov r2, r5
-	bl FUN_ov16_020efb44
-	mov r4, r0
-	mov r0, r8
-	mov r1, r6
-	mov r2, r5
-	bl FUN_ov16_020efb44
-	mov r5, r0
-	add r0, sp, #0xc
-	bl _Z18InvalidateFieldPosPv
-	add r0, sp, #4
-	bl _Z18InvalidateFieldPosPv
-	cmp r4, #0
-	beq _0212ACD4
-	mov r0, r4
-	bl _ZN4Unit9isOnFieldEv
-	cmp r0, #0
-	ldrne r1, [r4, #0x84]
-	cmpne r1, #0
-	ldrne r0, [r1]
-	strne r0, [sp, #0xc]
-	ldrne r0, [r1, #4]
-	strne r0, [sp, #0x10]
-_0212ACD4:
-	cmp r5, #0
-	beq _0212AD00
-	mov r0, r5
-	bl _ZN4Unit9isOnFieldEv
-	cmp r0, #0
-	ldrne r1, [r5, #0x84]
-	cmpne r1, #0
-	ldrne r0, [r1]
-	strne r0, [sp, #4]
-	ldrne r0, [r1, #4]
-	strne r0, [sp, #8]
-_0212AD00:
-	cmp r4, #0
-	cmpeq r5, #0
-	addeq sp, sp, #0x14
-	moveq r0, #0
-	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-	cmp r4, #0
-	beq _0212AD38
-	ldr r1, [sp, #8]
-	mov r0, r9
-	str r1, [sp]
-	ldr r3, [sp, #4]
-	mov r1, r4
-	mov r2, r6
-	bl FUN_ov126_0212abe0
-_0212AD38:
-	cmp r5, #0
-	beq _0212AD5C
-	ldr r1, [sp, #0x10]
-	mov r0, r9
-	str r1, [sp]
-	ldr r3, [sp, #0xc]
-	mov r1, r5
-	mov r2, r7
-	bl FUN_ov126_0212abe0
-_0212AD5C:
-	mov r0, r9
-	bl _ZN11CLogicThink20isWirelessBattleHostEv
-	cmp r0, #0
-	mov r0, r9
-	beq _0212AD88
-	mov r1, r8
-	bl FUN_0205106c
-	mov r1, r7
-	mov r2, r6
-	bl FUN_02050064
-	b _0212ADB4
-_0212AD88:
-	bl _ZN11CLogicThink22isWirelessBattleClientEv
-	cmp r0, #0
-	mov r0, r9
-	beq _0212ADA0
-	mov r1, #2
-	b _0212ADA4
-_0212ADA0:
-	mov r1, r8
-_0212ADA4:
-	bl _ZN11CLogicThink13getTeamRosterEi
-	mov r1, r7
-	mov r2, r6
-	bl FUN_0204fc28
-_0212ADB4:
-	mov r0, r9
-	mov r1, r8
-	bl FUN_0204da5c
-	mov r0, r9
-	bl FUN_0204bbc0
-	mov r0, r9
-	bl FUN_ov126_0212adfc
-	ldr r0, _0212ADF8 ; 0x02099EF0
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _0212ADEC
-	mov r1, #1
-	mov r2, #0
-	bl _ZN9CUtilGame16updateFieldUnitsEii
-_0212ADEC:
-	mov r0, #1
-	add sp, sp, #0x14
-	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-_0212ADF8: .word gUtilGame
-	arm_func_end FUN_ov126_0212ac54
-
-	arm_func_start FUN_ov126_0212adfc
-FUN_ov126_0212adfc: ; 0x0212ADFC
-	stmfd sp!, {r4, r5, r6, r7, r8, lr}
-	mov r7, #0
-	mov r8, r0
-	mov r4, r7
-_0212AE0C:
-	mov r0, r7
-	bl _Z7GetUniti
-	movs r6, r0
-	beq _0212AE70
-	bl _ZN4Unit9isOnFieldEv
-	cmp r0, #0
-	beq _0212AE70
-	mov r0, r6
-	bl _ZN4Unit10getTeamIdxEv
-	mov r5, r0
-	mov r0, r6
-	mov r1, r4
-	bl _ZN4Unit14getPositionIdxEi
-	mov r2, r0
-	mov r1, r5
-	mov r0, r8
-	mov r3, r4
-	bl FUN_02072434
-	cmp r0, #0
-	mov r0, r8
-	mov r1, r6
-	beq _0212AE6C
-	bl FUN_0206fc44
-	b _0212AE70
-_0212AE6C:
-	bl FUN_0206fca4
-_0212AE70:
-	add r7, r7, #1
-	cmp r7, #0x20
-	blt _0212AE0C
-	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov126_0212adfc
-
-	arm_func_start FUN_ov126_0212ae80
-FUN_ov126_0212ae80: ; 0x0212AE80
-	stmfd sp!, {r3, r4, r5, lr}
-	mov r5, r0
-	add r0, r5, #0x2ec
-	mov r4, r1
-	bl _ZN14BattleRuleInfo20isSpecialRuleEnabledEv
-	cmp r0, #0
-	beq _0212AEB4
-	mov r1, r4
-	add r0, r5, #0x2ec
-	bl FUN_02073e14
-	cmp r0, #0
-	movne r0, #1
-	ldmnefd sp!, {r3, r4, r5, pc}
-_0212AEB4:
-	mov r0, #0
-	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov126_0212ae80
-
-	arm_func_start FUN_ov126_0212aebc
-FUN_ov126_0212aebc: ; 0x0212AEBC
-	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
-	sub sp, sp, #4
-	mov r6, r3
-	mov r8, r0
-	mov r5, r1
-	mov r4, r2
-	bl _ZN11CLogicThink11getTeamInfoEi
-	cmp r6, #0
-	addne r7, r0, #0x24
-	bne _0212AEF4
-	ldrb r1, [sp, #0x20]
-	add r7, r0, #0x48
-	cmp r1, #0
-	addeq r7, r0, #0x22
-_0212AEF4:
-	ldr r6, _0212AF4C ; 0x02099EF0
-	ldr r0, [r6]
-	cmp r0, #0
-	beq _0212AF40
-	mov r1, r5
-	bl FUN_ov132_02143cd0
-	mov r2, r0
-	add r3, sp, #0
-	mov r0, r8
-	mov r1, r4
-	bl FUN_0206fb74
-	ldrb r0, [sp, #0x24]
-	cmp r0, #0
-	ldrneb r0, [sp]
-	cmpne r0, #0
-	beq _0212AF40
-	ldr r0, [r6]
-	mov r1, r5
-	bl FUN_ov126_021335dc
-_0212AF40:
-	strh r4, [r7]
-	add sp, sp, #4
-	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-_0212AF4C: .word gUtilGame
-	arm_func_end FUN_ov126_0212aebc
-
-	arm_func_start FUN_ov126_0212af50
-FUN_ov126_0212af50: ; 0x0212AF50
-	stmfd sp!, {r3, r4, r5, lr}
-	mov r5, r2
-	mov r4, r3
-	bl _ZN11CLogicThink11getTeamInfoEi
-	cmp r5, #0
-	ldrneh r0, [r0, #0x24]
-	ldmnefd sp!, {r3, r4, r5, pc}
-	cmp r4, #0
-	ldrneh r0, [r0, #0x48]
-	ldreqh r0, [r0, #0x22]
-	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov126_0212af50
-
-	arm_func_start FUN_ov126_0212af7c
-FUN_ov126_0212af7c: ; 0x0212AF7C
-	ldr r0, _0212AF94 ; =0x0209A720
-	ldr r1, [r0, #0xdc]
-	ldr r0, [r0, #0xe4]
-	add r0, r1, r0
-	mov r0, r0, asr #1
-	bx lr
-_0212AF94: .word gFieldEnvData
-	arm_func_end FUN_ov126_0212af7c
-
-	arm_func_start FUN_ov126_0212af98
-FUN_ov126_0212af98: ; 0x0212AF98
-	ldr r0, _0212AFB0 ; =0x0209A720
-	ldr r1, [r0, #0xe0]
-	ldr r0, [r0, #0xe8]
-	add r0, r1, r0
-	mov r0, r0, asr #1
-	bx lr
-_0212AFB0: .word gFieldEnvData
-	arm_func_end FUN_ov126_0212af98
-
 	arm_func_start FUN_ov126_0212afb4
 FUN_ov126_0212afb4: ; 0x0212AFB4
 	ldrsh r0, [r0, #0xc4]
@@ -3675,7 +3221,7 @@ FUN_ov126_0212dd28: ; 0x0212DD28
 	mov r8, #9
 	beq _0212DD74
 	ldmia r6, {r0, r1}
-	bl FUN_02040644
+	bl _Z18IsPosInFieldBoundsll
 	cmp r0, #0
 	addeq sp, sp, #0x38
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -3745,7 +3291,7 @@ _0212DE04:
 	cmp r0, #0
 	bne _0212E1DC
 	ldr r0, _0212E7E4 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	bne _0212E038
 	ldrb r0, [r5, #0x8f]
@@ -5411,7 +4957,7 @@ _0212F5C4:
 	beq _0212F600
 	mov r0, r11
 	mov r1, r7
-	bl FUN_02040644
+	bl _Z18IsPosInFieldBoundsll
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	subeq r0, r4, #0xb
@@ -5455,7 +5001,7 @@ _0212F648:
 	cmp r0, #0
 	bne _0212F768
 	ldr r0, _0212F78C ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	bne _0212F6AC
 	ldr r1, [sp, #0xc]
@@ -9062,7 +8608,7 @@ FUN_ov126_02132824: ; 0x02132824
 	mov r1, r6
 	ldr r7, _02132C1C ; =0x0209A2C0
 	ldr r8, _02132C20 ; =0x0209A7FC
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	bl FUN_02040118
 	mov r2, r0
 	mov r0, r9
@@ -9549,7 +9095,7 @@ _02132F48:
 _02132F58:
 	ldr r0, _02132F70 ; =gLogicThink
 	ldr r0, [r0, #0x860]
-	bl _ZN12CDistanceMap12FUN_02043c5cEv
+	bl _ZN12CDistanceMap12refreshCacheEv
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, pc}
 _02132F6C: .word gFieldEnvData
@@ -9618,7 +9164,7 @@ FUN_ov126_0213302c: ; 0x0213302C
 	mov r10, r0
 	str r1, [sp]
 	ldr r5, [r2, #4]
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	mov r7, r0
 	mov r6, #0
 	mov r0, r10
@@ -9719,7 +9265,7 @@ FUN_ov126_02133194: ; 0x02133194
 	mov r10, r0
 	str r1, [sp]
 	ldr r5, [r4, #4]
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	mov r7, r0
 	mov r0, r10
 	mov r1, r7
@@ -9885,7 +9431,7 @@ _021333AC:
 _02133400:
 	ldr r0, _02133420 ; =gLogicThink
 	ldr r0, [r0, #0x860]
-	bl _ZN12CDistanceMap12FUN_02043c5cEv
+	bl _ZN12CDistanceMap12refreshCacheEv
 	mov r0, r4
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -10029,8 +9575,8 @@ _021335D4: .word gBall
 _021335D8: .word gFieldEnvData
 	arm_func_end _ZN9CUtilGame20calcFormationZonePosEiiP14SFormationSlotiiP8FieldPos
 
-	arm_func_start FUN_ov126_021335dc
-FUN_ov126_021335dc: ; 0x021335DC
+	arm_func_start _ZN9CUtilGame25refreshTeamFormationSlotsEi
+_ZN9CUtilGame25refreshTeamFormationSlotsEi: ; 0x021335DC
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x34
 	mov r10, r0
@@ -10056,7 +9602,7 @@ FUN_ov126_021335dc: ; 0x021335DC
 	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
 	ldr r1, [sp, #0xc]
 	mov r0, r10
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	cmp r0, #0
 	movne r0, #4
 	strne r0, [sp, #0x18]
@@ -10174,7 +9720,7 @@ _021337F0:
 	ldr r0, _02133AF8 ; =gLogicThink
 	ldr r0, [r0, #0x860]
 	str r0, [sp, #0x1c]
-	bl _ZN12CDistanceMap12FUN_02043c5cEv
+	bl _ZN12CDistanceMap12refreshCacheEv
 	mov r0, r10
 	bl FUN_ov132_02144770
 	ldr r1, [sp, #0xc]
@@ -10311,7 +9857,7 @@ _021339D8:
 	bl FUN_ov126_02132c34
 _021339EC:
 	ldr r0, [sp, #0x1c]
-	bl _ZN12CDistanceMap12FUN_02043c5cEv
+	bl _ZN12CDistanceMap12refreshCacheEv
 	cmp r9, #8
 	addeq sp, sp, #0x34
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -10380,14 +9926,14 @@ _02133AE0:
 	blt _02133A48
 _02133AE8:
 	ldr r0, [sp, #0x1c]
-	bl _ZN12CDistanceMap12FUN_02043c5cEv
+	bl _ZN12CDistanceMap12refreshCacheEv
 	add sp, sp, #0x34
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02133AF8: .word gLogicThink
 _02133AFC: .word gFieldBounds
 _02133B00: .word g3DFieldSprite
 _02133B04: .word gBall
-	arm_func_end FUN_ov126_021335dc
+	arm_func_end _ZN9CUtilGame25refreshTeamFormationSlotsEi
 
 	arm_func_start FUN_ov126_02133b08
 FUN_ov126_02133b08: ; 0x02133B08
@@ -10400,10 +9946,10 @@ FUN_ov126_02133b08: ; 0x02133B08
 	mov r5, r0
 	mov r0, r6
 	mov r1, #0
-	bl FUN_ov126_021335dc
+	bl _ZN9CUtilGame25refreshTeamFormationSlotsEi
 	mov r0, r6
 	mov r1, #1
-	bl FUN_ov126_021335dc
+	bl _ZN9CUtilGame25refreshTeamFormationSlotsEi
 	mov r0, r6
 	mov r1, r4
 	bl FUN_ov132_02145318
@@ -10447,7 +9993,7 @@ _ZN9CUtilGame17resetPkRoundStateEi: ; 0x02133B8C
 _02133BC4:
 	ldr r4, _02133C6C ; =gLogicThink
 	ldr r0, [r4, #0x860]
-	bl _ZN12CDistanceMap12FUN_02043c5cEv
+	bl _ZN12CDistanceMap12refreshCacheEv
 	mov r5, #0
 	strb r5, [r6, #0x328]
 	mov r1, #1
@@ -10558,7 +10104,7 @@ _02133D3C:
 	bne _02133DF0
 	mov r0, r10
 	mov r1, r4
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	str r0, [sp, #8]
 	bl _Z13GetGoalCenteri
 	ldr r2, [r0, #4]
@@ -10601,7 +10147,7 @@ _02133DF0:
 	bne _02133EB0
 	ldr r1, [sp, #4]
 	mov r0, r10
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	str r0, [sp]
 	mov r0, r11
 	bl _Z14GetUnitTeamIdxP4Unit
@@ -10609,7 +10155,7 @@ _02133DF0:
 	bne _02133E4C
 	mov r0, r9
 	mov r1, r8
-	bl FUN_02040644
+	bl _Z18IsPosInFieldBoundsll
 	cmp r0, #0
 	bne _02133E4C
 	cmp r6, #0
@@ -10716,7 +10262,7 @@ _02133F90:
 _02133FAC:
 	mov r0, r9
 	mov r1, r8
-	bl FUN_02040644
+	bl _Z18IsPosInFieldBoundsll
 	cmp r0, #0
 	bne _0213402C
 	cmp r6, #0
@@ -10733,7 +10279,7 @@ _02133FAC:
 _02133FEC:
 	mov r0, r9
 	mov r1, r8
-	bl FUN_02040644
+	bl _Z18IsPosInFieldBoundsll
 	cmp r0, #0
 	bne _0213402C
 	cmp r6, #0
@@ -10787,7 +10333,7 @@ FUN_ov126_02134088: ; 0x02134088
 	str r0, [sp, #8]
 	ldr r1, [sp, #8]
 	mov r0, r9
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	mov r11, r0
 	bl _Z13GetGoalCenteri
 	mov r7, r0
@@ -11146,7 +10692,7 @@ FUN_ov126_021345b0: ; 0x021345B0
 	mov r8, r3
 	sub r5, r2, #0x80000001
 	ldr r7, [r6, #0x860]
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	str r0, [sp]
 	mov r6, r4
 _021345EC:
@@ -11204,7 +10750,7 @@ FUN_ov126_0213468c: ; 0x0213468C
 	bl _Z23GetOpponentTeamIdxByIdxi
 	mov r0, r7
 	mov r1, r6
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	mov r9, r0
 	bl _Z14GetPenaltyAreai
 	mov r10, r0
@@ -11248,7 +10794,7 @@ FUN_ov126_02134734: ; 0x02134734
 	mov r7, r0
 	mov r6, r1
 	mov r11, r2
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	mov r8, r0
 	bl _Z14GetPenaltyAreai
 	mov r9, r0
@@ -11442,7 +10988,7 @@ _02134940:
 _02134A08:
 	ldr r0, [sp, #0x1c]
 	mov r1, r9
-	bl FUN_02040644
+	bl _Z18IsPosInFieldBoundsll
 	cmp r0, #0
 	beq _02134A34
 	ldr r1, [r4, #0x84]
@@ -11583,7 +11129,7 @@ FUN_ov126_02134bd4: ; 0x02134BD4
 	addeq sp, sp, #8
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	mov r11, r0
 	mov r0, r9
 	mov r1, r4
@@ -11902,7 +11448,7 @@ FUN_ov126_021350a0: ; 0x021350A0
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, #0
 	sub r5, r2, #1
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	cmp r0, #1
 	moveq r4, #1
 	cmp r4, #0
@@ -12014,7 +11560,7 @@ FUN_ov126_021351e0: ; 0x021351E0
 	bl _Z23GetOpponentTeamIdxByIdxi
 	mov r1, r0
 	mov r0, r7
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	mov r1, r0
 	str r4, [sp]
 	mov r3, #1
@@ -12053,7 +11599,7 @@ FUN_ov126_021351e0: ; 0x021351E0
 	mov r9, r0
 	ldr r1, [sp, #0xc]
 	mov r0, r7
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	cmp r0, #0
 	movne r0, #4
 	strne r0, [sp, #0x14]
@@ -12159,7 +11705,7 @@ _021353E0:
 _02135424:
 	mov r0, r10
 	mov r1, r4
-	bl FUN_02040644
+	bl _Z18IsPosInFieldBoundsll
 	cmp r0, #0
 	beq _02135490
 	str r11, [sp]
@@ -12196,7 +11742,7 @@ _02135494:
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _021354D0 ; =gLogicThink
 	ldr r0, [r0, #0x860]
-	bl _ZN12CDistanceMap12FUN_02043c5cEv
+	bl _ZN12CDistanceMap12refreshCacheEv
 	add sp, sp, #0x24
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _021354C4: .word gBall
@@ -12262,7 +11808,7 @@ _0213558C:
 	blt _0213554C
 	ldr r0, _021355B0 ; =gLogicThink
 	ldr r0, [r0, #0x860]
-	bl _ZN12CDistanceMap12FUN_02043c5cEv
+	bl _ZN12CDistanceMap12refreshCacheEv
 	mov r0, r6
 	add sp, sp, #0xb0
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -12278,7 +11824,7 @@ FUN_ov126_021355b4: ; 0x021355B4
 	mov r2, #0x40
 	bl MI_CpuFill8
 	ldr r0, _02135654 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	mov r5, #2
 	cmp r0, #0
 	moveq r5, #1
@@ -12328,7 +11874,7 @@ FUN_ov126_02135658: ; 0x02135658
 	beq _02135690
 	mov r0, r4
 	mov r1, r5
-	bl FUN_02073e14
+	bl _ZN14BattleRuleInfo20isTeamKeeperRequiredEi
 	cmp r0, #0
 	movne r0, #1
 	ldmnefd sp!, {r3, r4, r5, pc}
@@ -12420,7 +11966,7 @@ FUN_ov126_0213571c: ; 0x0213571C
 	ldmltfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	mov r0, r6
 	mov r1, r4
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	mov r1, r0
 	mov r0, r6
 	bl FUN_ov126_02135658
@@ -12447,7 +11993,7 @@ _021357FC:
 	beq _02135824
 	mov r1, r7
 	bl _ZN4Unit14getPositionIdxEi
-	bl FUN_02040ac8
+	bl _Z18IsFieldPositionIdxi
 _02135824:
 	add r4, r4, #1
 	cmp r4, #0x10
@@ -12506,7 +12052,7 @@ _021358B4: ; jump table
 _021358D0:
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	ldrb r1, [r8, #5]
 	mov r10, r0
 	cmp r1, #4
@@ -12572,7 +12118,7 @@ _021359B0:
 _021359BC:
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	bl FUN_02040118
 	mov r2, r0
 	mov r0, r5
@@ -12587,7 +12133,7 @@ _021359EC:
 	bl _Z23GetOpponentTeamIdxByIdxi
 	mov r1, r0
 	mov r0, r5
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	ldr r1, _02135A1C ; =0x0209A87C
 	ldr r0, [r1, r0, lsl #3]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -12647,7 +12193,7 @@ _02135A8C: ; jump table
 _02135AA8:
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	ldrb r1, [r8, #5]
 	mov r10, r0
 	cmp r1, #4
@@ -12712,7 +12258,7 @@ _02135B84:
 _02135B90:
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	bl FUN_02040118
 	mov r4, r0
 	mov r0, r5
@@ -12728,7 +12274,7 @@ _02135BC4:
 	bl _Z23GetOpponentTeamIdxByIdxi
 	mov r1, r0
 	mov r0, r5
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	ldr r1, _02135BF4 ; =0x0209A880
 	ldr r0, [r1, r0, lsl #3]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -12754,7 +12300,7 @@ FUN_ov126_02135bfc: ; 0x02135BFC
 	mov r1, r0, lsl #0x18
 	mov r0, r11
 	mov r8, r1, asr #0x18
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	bne _02135C3C
 	cmp r8, #0
@@ -12817,7 +12363,7 @@ _02135CA4:
 	add r2, r2, #1
 	add r3, r6, #0xc
 	strb r5, [r4, #0x83]
-	bl FUN_ov126_0212ac54
+	bl _ZN11CLogicThink19swapTeamRosterSlotsEihh
 	mov r0, r5
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02135D20:

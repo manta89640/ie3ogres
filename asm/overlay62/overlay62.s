@@ -5734,7 +5734,7 @@ FUN_ov62_0211f044: ; 0x0211F044
 	mov r4, #0
 	ldr r0, _0211F254 ; =gLogicThink
 	mov r1, r4
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	mov r0, #0x4000000
 	ldr r1, [r0]
 	ldr r0, _0211F258 ; =gSprButtonCtrl

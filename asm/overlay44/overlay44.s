@@ -11,7 +11,7 @@ FUN_ov44_02119f00: ; 0x02119F00
 	mov r4, #0
 	ldr r0, _0211A0E8 ; =gLogicThink
 	mov r1, r4
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	mov r0, #0x4000000
 	ldr r1, [r0]
 	ldr r0, _0211A0EC ; =gSprButtonCtrl
@@ -2010,7 +2010,7 @@ FUN_ov44_0211ba44: ; 0x0211BA44
 	str r0, [sp, #8]
 	mov r0, r6
 	mov r1, r4
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	str r0, [sp, #4]
 	add r0, sp, #0x1c
 	mov r1, r4
@@ -2431,7 +2431,7 @@ FUN_ov44_0211c040: ; 0x0211C040
 	bl MI_CpuCopy8
 	ldr r0, _0211C288 ; =gLogicThink
 	mov r1, r5
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r7, r0
 	mov r8, r5
 _0211C0B8:
@@ -8390,7 +8390,7 @@ FUN_ov44_02121464: ; 0x02121464
 	mov r10, r0
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r7, r0
 	mov r0, r5
 	mov r1, r4

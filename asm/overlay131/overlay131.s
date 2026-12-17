@@ -8522,7 +8522,7 @@ _021422C0:
 	blt _0214226C
 	ldr r0, _021422D8 ; =gLogicThink
 	mov r1, #0
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _021422D8: .word gLogicThink
 _021422DC: .word unk_020A1656
@@ -13348,7 +13348,7 @@ FUN_ov131_02146570: ; 0x02146570
 _021465E8:
 	ldr r0, _021467B0 ; =gLogicThink
 	mov r1, r7
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	ldr r1, [sp, #0x38]
 	ldr r2, _021467B4 ; =0x0209A11C
 	mov r8, r0
@@ -15910,7 +15910,7 @@ FUN_ov131_0214891c: ; 0x0214891C
 	ldr r0, _021489C8 ; =gLogicThink
 	mov r1, r4
 	strb r7, [r8, #0xa]
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	ldr r1, [sp]
 	mov r6, r0
 	mov r1, r1, lsl #0x10

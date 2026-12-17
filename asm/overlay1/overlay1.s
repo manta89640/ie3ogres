@@ -406,13 +406,13 @@ _020BD0C0:
 	mov r1, #0x20
 	bl _ZN8CUnitMan4initEt
 	mov r0, r7
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	beq _020BD148
 	mov r6, #0
 	mov r0, r7
 	mov r1, r6
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r5, r0
 	ldr r4, _020BD51C ; =gUnitMan
 	b _020BD13C
@@ -519,7 +519,7 @@ _020BD248:
 	bl FUN_0204b9c4
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 _020BD26C:
 	mov r6, #0
 	ldr r0, _020BD504 ; =gLogicThink
@@ -2461,7 +2461,7 @@ _020BECC8:
 	orrs r0, r7, r0
 	beq _020BED00
 	ldr r0, _020BED38 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	orreq r5, r5, #0x400
 _020BED00:
@@ -4091,7 +4091,7 @@ _020C0380:
 	cmp r0, #0
 	beq _020C0564
 	ldr r0, _020C0594 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	bne _020C03C8
 	ldr r0, _020C0584 ; =gAudioPlayer
@@ -4099,7 +4099,7 @@ _020C0380:
 	bl _ZN11AudioPlayer10playEffectEi
 _020C03C8:
 	ldr r0, _020C0594 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	movne r0, #0x1e
 	strne r0, [r8, #0x14]
@@ -4722,7 +4722,7 @@ _020C0BEC:
 	bl _ZN11AudioPlayer10stopAllBgmEl
 _020C0C40:
 	ldr r0, _020C0CB8 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	beq _020C0C7C
 	bl _Z14GetUserTeamIdxv
@@ -7808,7 +7808,7 @@ _020C368C:
 	beq _020C36D8
 _020C36C4:
 	ldr r0, _020C3774 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	mov r9, #0x10
 	cmp r0, #0
 	moveq r9, #0x410
@@ -19884,7 +19884,7 @@ _020CD960:
 	cmp r0, #0x2b
 	bne _020CD9B0
 	ldr r0, _020CDA30 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	addne sp, sp, #0x2c
 	ldmnefd sp!, {r4, r5, r6, r7, pc}
@@ -32271,7 +32271,7 @@ FUN_ov1_020d87b4: ; 0x020D87B4
 FUN_ov1_020d87b8: ; 0x020D87B8
 	stmfd sp!, {r3, lr}
 	ldr r0, _020D87E4 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, pc}
 	ldr r0, _020D87E8 ; =g3DFieldSprite
@@ -35434,10 +35434,10 @@ _020DB2EC: .word FUN_ov132_021462a0 ; may be ov131 ; ov132(Mica)
 	arm_func_start _Z15IsPlayMatchLostv
 _Z15IsPlayMatchLostv: ; 0x020DB2F0
 	ldr r0, _020DB2FC ; =gLogicThink
-	ldr r12, _020DB300 ; =_ZN11CLogicThink12FUN_020731a4Ev
+	ldr r12, _020DB300 ; =_ZN11CLogicThink12isMiniBattleEv
 	bx r12
 _020DB2FC: .word gLogicThink
-_020DB300: .word _ZN11CLogicThink12FUN_020731a4Ev
+_020DB300: .word _ZN11CLogicThink12isMiniBattleEv
 	arm_func_end _Z15IsPlayMatchLostv
 
 	arm_func_start FUN_ov1_020db304
@@ -35453,7 +35453,7 @@ _020DB314: .word FUN_02072b0c
 FUN_ov1_020db318: ; 0x020DB318
 	stmfd sp!, {r3, lr}
 	ldr r0, _020DB334 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -40046,7 +40046,7 @@ FUN_ov1_020df2cc: ; 0x020DF2CC
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, _020DF2F4 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, pc}
 	ldr r0, _020DF2F8 ; =0x020E9388
@@ -40500,7 +40500,7 @@ _020DF8E0:
 	ldr r4, _020DFA34 ; =gLogicThink
 	str r0, [r10, #0xa4]
 	mov r0, r4
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	bne _020DFA08
 	mov r0, r4
@@ -42212,7 +42212,7 @@ FUN_ov1_020e1114: ; 0x020E1114
 	ldr r6, [sp, #0x30]
 	mov r11, #1
 	mov r4, #0
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	ldrb r0, [r8, #0x1c]
 	bne _020E11A4
@@ -46020,7 +46020,7 @@ FUN_ov1_020e45cc: ; 0x020E45CC
 	mov r3, r4
 	bl _ZN12C3DPlaneCtrl6setPosEiiss
 	ldr r0, _020E4780 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	beq _020E4694
 	mov r4, #2
@@ -48394,7 +48394,7 @@ _020E6788:
 	ldr r2, [r6]
 	ldr r0, _020E6DA8 ; =gLogicThink
 	mov r1, r4
-	bl FUN_ov126_0212aebc
+	bl _ZN11CLogicThink18setTeamFormationIdEitibb
 	mov r1, r4
 	ldr r2, [r6, #4]
 	ldr r0, _020E6DB8 ; 0x02099EF0
@@ -49321,7 +49321,7 @@ _020E7508:
 	ldr r0, _020E75A4 ; =gLogicThink
 	mov r1, r4
 	mov r3, r2
-	bl FUN_ov126_0212af50
+	bl _ZN11CLogicThink18getTeamFormationIdEiii
 	ldr r1, _020E75A0 ; 0x02099EF0
 	str r0, [r11]
 	ldr r0, [r1]

@@ -843,8 +843,8 @@ _02040638:
 _02040640: .word gFieldBounds
 	arm_func_end FUN_02040618
 
-	arm_func_start FUN_02040644
-FUN_02040644: ; 0x02040644
+	arm_func_start _Z18IsPosInFieldBoundsll
+_Z18IsPosInFieldBoundsll: ; 0x02040644
 	stmfd sp!, {r4, lr}
 	ldr r3, _020406A0 ; =0x0209A7FC
 	mov r12, #0
@@ -872,7 +872,7 @@ _02040698:
 	mov r0, r12
 	ldmfd sp!, {r4, pc}
 _020406A0: .word gFieldBounds
-	arm_func_end FUN_02040644
+	arm_func_end _Z18IsPosInFieldBoundsll
 
 	arm_func_start FUN_020406a4
 FUN_020406a4: ; 0x020406A4
@@ -1197,8 +1197,8 @@ FUN_02040aa8: ; 0x02040AA8
 _02040AC4: .word gBall
 	arm_func_end FUN_02040aa8
 
-	arm_func_start FUN_02040ac8
-FUN_02040ac8: ; 0x02040AC8
+	arm_func_start _Z18IsFieldPositionIdxi
+_Z18IsFieldPositionIdxi: ; 0x02040AC8
 	cmp r0, #1
 	blt _02040ADC
 	cmp r0, #0xb
@@ -1207,7 +1207,7 @@ FUN_02040ac8: ; 0x02040AC8
 _02040ADC:
 	mov r0, #0
 	bx lr
-	arm_func_end FUN_02040ac8
+	arm_func_end _Z18IsFieldPositionIdxi
 
 	arm_func_start FUN_02040ae4
 FUN_02040ae4: ; 0x02040AE4

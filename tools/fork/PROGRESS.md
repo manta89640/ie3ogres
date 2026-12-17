@@ -51,3 +51,4 @@
 | 2026-12-17 | CUtilGameShoot.cpp & CUtilGameMatchUtil.cpp | match: matched 16 previously NONMATCHING functions in pure C++ (CUtilGameShoot 24/27, CUtilGameMatchUtil 56/59) and removed their asm fallbacks | match CUtilGameShoot.cpp and CUtilGameMatchUtil.cpp |
 | 2026-12-17 | overlay126/overlay126.s (TU 6: Penalty Kick engine) | match: 12/12 PK engine functions matched 100% in pure C++ (0 NONMATCHING, 0 asm) | decompile CUtilGamePk.cpp |
 | 2026-12-17 | overlay126/overlay126.s (TU 5: Substitution Queue) | match: 9/9 substitution queue functions matched 100% in pure C++ (0 NONMATCHING, 0 asm) | decompile CUtilGameSub.cpp |
+| 2026-12-17 | overlay126/overlay126.s (TU 1: CLogicThink Roster) | match: 12/12 CLogicThink match roster/formation functions matched 100% in pure C++ (0 NONMATCHING, 0 asm) | decompile CLogicThinkRoster.cpp |

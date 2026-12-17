@@ -41,7 +41,7 @@
 .public FUN_020576a0
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
-.public FUN_0205106c
+.public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0204fe48
 .public _ZN11STeamRoster9getUnitNoEi
@@ -62,7 +62,7 @@
 .public _ZN4Unit13isLockFlag200Ev
 .public gGameData
 .public _ZN4Unit12isGoalkeeperEv
-.public FUN_ov126_0212ac54
+.public _ZN11CLogicThink19swapTeamRosterSlotsEihh
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN13CWirelessUtil11getLocalAidEv
@@ -166,7 +166,7 @@
 .public FUN_ov16_0210f48c
 .public FUN_ov16_0210ecb8
 .public FUN_ov16_0210efac
-.public FUN_ov126_0212aebc
+.public _ZN11CLogicThink18setTeamFormationIdEitibb
 .public unk_020A1656
 .public FUN_02073260
 .public FUN_ov16_0210e15c
@@ -199,7 +199,7 @@
 .public FUN_02057be4
 .public _ZN11CLogicThink18initMatchResourcesEv
 .public FUN_ov16_020f078c
-.public FUN_0206fb74
+.public _ZN11CLogicThink18applyFormationDataEtiPb
 .public _ZN11CLogicThink17initTeamFormationEiii
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _Z12CreateCanvasP7SCanvasii

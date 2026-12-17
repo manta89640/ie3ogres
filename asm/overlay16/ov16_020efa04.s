@@ -105,8 +105,8 @@ _020EFB2C:
 _020EFB40: .word gActiveUnitMan
 	arm_func_end _Z19FindFieldUnitByRoleiii
 
-	arm_func_start FUN_ov16_020efb44
-FUN_ov16_020efb44: ; 0x020EFB44
+	arm_func_start _Z20FindUnitByTeamAndPosiii
+_Z20FindUnitByTeamAndPosiii: ; 0x020EFB44
 	stmfd sp!, {r4, lr}
 	cmp r2, #0
 	movne r2, #1
@@ -117,7 +117,7 @@ FUN_ov16_020efb44: ; 0x020EFB44
 	mov r1, r4
 	bl _Z18FindActiveUnitByNoti
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov16_020efb44
+	arm_func_end _Z20FindUnitByTeamAndPosiii
 
 	arm_func_start FUN_ov16_020efb6c
 FUN_ov16_020efb6c: ; 0x020EFB6C
@@ -145,7 +145,7 @@ _020EFBA8:
 _020EFBB4:
 	ldr r0, _020EFC64 ; =gLogicThink
 	mov r1, r6
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r8, r0
 	b _020EFC28
 _020EFBC8:

@@ -14,9 +14,9 @@
 .public FUN_ov16_02116654
 .public gDeltaTime
 .public g3DSpriteCtrl
-.public _ZN11CLogicThink12FUN_020731a4Ev
+.public _ZN11CLogicThink12isMiniBattleEv
 .public FUN_02073f08
-.public FUN_0205106c
+.public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public FUN_02050244
 .public _Z18FindActiveUnitByNoti
 .public _ZN4Unit12getRawUnitIdEv

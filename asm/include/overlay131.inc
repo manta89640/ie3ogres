@@ -95,7 +95,7 @@
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _Z20UnitSaveAddLockFlagsP12st_unit_savet
 .public _Z23UnitSaveRemoveLockFlagsP12st_unit_savet
-.public FUN_0204da5c
+.public _ZN11CLogicThink23syncTeamRosterPositionsEi
 .public unk_020A1656
 .public unk_020A165C
 .public RTC_GetTime
@@ -172,7 +172,7 @@
 .public FUN_02045550
 .public FUN_02055890
 .public FUN_020559c0
-.public FUN_0205106c
+.public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public FUN_02050038
 .public FUN_02050244
 .public FUN_02055938

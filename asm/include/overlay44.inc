@@ -1,4 +1,4 @@
-.public FUN_0204da5c
+.public _ZN11CLogicThink23syncTeamRosterPositionsEi
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public FUN_ov16_020efa04
@@ -53,7 +53,7 @@
 .public gDeltaTime
 .public g3DSpriteCtrl
 .public _ZN11CLogicThink13getTeamRosterEi
-.public FUN_0205106c
+.public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204fca0
 .public _ZN4Unit8isActiveEv

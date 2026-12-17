@@ -33,7 +33,7 @@
 .public _Z14GetUserTeamIdxv
 .public _ZN9CUtilGame21hasActiveShootOrEventEii
 .public _Z16IsLocalLinkMatchv
-.public _ZN11CLogicThink12FUN_020731a4Ev
+.public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_ov132_0214609c
 .public FUN_ov132_02146014

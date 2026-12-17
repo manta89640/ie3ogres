@@ -324,8 +324,8 @@
 .public _ZN11STeamRoster9getUnitNoEi
 .public FUN_0204c92c
 .public _ZN4Unit9isOnFieldEv
-.public FUN_ov126_0212ab9c
-.public FUN_ov126_0212aa34
+.public _ZN11CLogicThink21deployUnitToFieldByNoEthll
+.public _ZN11CLogicThink13benchUnitByNoEth
 .public _ZN9CUtilGame16updateFieldUnitsEii
 .public FUN_0204a318
 .public FUN_0204a918
@@ -375,7 +375,7 @@
 .public FUN_02050694
 .public FUN_02050300
 .public FUN_020502dc
-.public FUN_0204da5c
+.public _ZN11CLogicThink23syncTeamRosterPositionsEi
 .public _ZN9CUtilGame21rebuildThinkUnitTableEv
 .public FUN_0204d864
 .public _s32_div_f
@@ -14653,13 +14653,13 @@ _0210A504:
 	mov r1, r9
 	mov r2, r4
 	str r8, [sp]
-	bl FUN_ov126_0212ab9c
+	bl _ZN11CLogicThink21deployUnitToFieldByNoEthll
 	b _0210A550
 _0210A540:
 	ldr r0, _0210A5D4 ; =gLogicThink
 	mov r1, r9
 	mov r2, r4
-	bl FUN_ov126_0212aa34
+	bl _ZN11CLogicThink13benchUnitByNoEth
 _0210A550:
 	cmp r7, #0
 	ldrne r0, [r7, #0x88]
@@ -14676,13 +14676,13 @@ _0210A550:
 	mov r1, r11
 	mov r2, r5
 	str r4, [sp]
-	bl FUN_ov126_0212ab9c
+	bl _ZN11CLogicThink21deployUnitToFieldByNoEthll
 	b _0210A5A4
 _0210A594:
 	ldr r0, _0210A5D4 ; =gLogicThink
 	mov r1, r11
 	mov r2, r5
-	bl FUN_ov126_0212aa34
+	bl _ZN11CLogicThink13benchUnitByNoEth
 _0210A5A4:
 	ldr r0, _0210A5D8 ; 0x02099EF0
 	ldr r0, [r0]
@@ -16333,10 +16333,10 @@ FUN_ov16_0210bbf8: ; 0x0210BBF8
 	ldr r6, _0210BC98 ; =gLogicThink
 	mov r1, #0
 	mov r0, r6
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	mov r0, r6
 	mov r1, r7
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	ldr r0, [r5]
 	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
 	ldr r0, [sp]

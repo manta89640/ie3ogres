@@ -35,7 +35,7 @@
 .public g3DSpriteCtrl
 .public g2DGChar
 .public _ZN11CLogicThink13getTeamRosterEi
-.public FUN_0205106c
+.public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public _Z7GetUniti
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0204fca0

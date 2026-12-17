@@ -5,7 +5,7 @@
 .public _ZN9CUtilGame21getCurrentShootRecordEv
 .public _ZN9CUtilGame14isEventPlayingEv
 .public _Z23GetOpponentTeamIdxByIdxi
-.public FUN_ov132_02143cd0
+.public _ZN9CUtilGame16getTeamPitchSideEi
 .public _Z17GetTeamGoalBoundsi
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public _Z7GetUniti
@@ -31,7 +31,7 @@
 .public FUN_ov132_0213f644
 .public _ZN9CUtilGame16isCutsceneActiveEv
 .public _ZN9CUtilGame18recordPkKickResultEi
-.public _ZN11CLogicThink12FUN_020731a4Ev
+.public _ZN11CLogicThink12isMiniBattleEv
 .public FUN_ov126_0212d4b4
 .public _Z16GetUnitPitchSideP4Unit
 .public gFieldEnvData
@@ -118,10 +118,10 @@
 .public FUN_ov132_02147dec
 .public FUN_020725ac
 .public FUN_02072560
-.public FUN_0206fb74
+.public _ZN11CLogicThink18applyFormationDataEtiPb
 .public FUN_0204fb58
 .public FUN_ov132_0214352c
-.public _ZN12CDistanceMap12FUN_02043c5cEv
+.public _ZN12CDistanceMap12refreshCacheEv
 .public _ZN11CLogicThink10updateKeysEtt
 .public FUN_ov1_020de558
 .public FUN_020724dc

@@ -139,7 +139,7 @@
 .public _Z13UnitSaveSetLvP12st_unit_saveh
 .public _ZN4Unit12setUniformNoEhi
 .public _Z18UnitSaveSetTeamIdxP12st_unit_savei
-.public FUN_0206fc44
+.public _ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit
 .public FUN_ov16_020ee278
 .public FUN_ov16_020eea8c
 .public _Z18FindActiveUnitByNoti

@@ -45,11 +45,11 @@
 .public FUN_ov16_02116654
 .public gDeltaTime
 .public g3DSpriteCtrl
-.public FUN_0205106c
+.public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _Z14GetUserTeamIdxv
 .public FUN_ov16_020f078c
-.public FUN_0206fb74
+.public _ZN11CLogicThink18applyFormationDataEtiPb
 .public FUN_02050244
 .public _Z18FindActiveUnitByNoti
 .public _ZN4Unit8isActiveEv

@@ -3429,10 +3429,10 @@ _0211CDE8:
 	bl _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 	ldr r0, _0211CE3C ; =gLogicThink
 	mov r1, #0
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	ldr r0, _0211CE3C ; =gLogicThink
 	mov r1, #1
-	bl FUN_0204da5c
+	bl _ZN11CLogicThink23syncTeamRosterPositionsEi
 	ldr r0, _0211CE64 ; 0x02099EF0
 	ldr r0, [r0]
 	bl _ZN9CUtilGame14initMatchStateEv

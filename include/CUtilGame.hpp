@@ -21,7 +21,11 @@ struct SCommandInfo;
 struct STeamRoster;
 
 struct SFormationSlot {
-    u8 slotHeader[0x18];
+    u8 isActive;
+    u8 slotHeader[7];
+    fx32 posX;
+    fx32 posY;
+    u8 slotMidA[8];
     fx32 offensePos[2];
     fx32 defensePos[2];
     u8 slotMid[0x30];
@@ -29,6 +33,12 @@ struct SFormationSlot {
     fx32 defensePosAlt1[2];
     fx32 offensePosAlt2[2];
     fx32 defensePosAlt2[2];
+    u8 slotTail[0x10];
+
+    BOOL isSlotActive(void) const
+    {
+        return this->isActive != 0;
+    }
 };
 
 struct SBallEvent {
@@ -218,6 +228,19 @@ public:
     void consumeUnitStamina(int costType, Unit *unit, const void *arg);
     void consumeCommandStamina(Unit *unit, s16 cmdId, ...);
 
+    void snapshotActiveRosterIds(void);
+    BOOL isTeamKeeperRequired(int sideIdx);
+    int getMaxTeamPlayers(int teamIdx);
+    int getMinTeamPlayers(int teamIdx);
+    int validateTeamRoster(int teamIdx);
+    void resetSetPieceUnit(void);
+    fx32 getMatchRuleTargetX(int teamIdx);
+    fx32 getFieldCenterX(void);
+    fx32 getFieldCenterY(void);
+    fx32 getMatchRuleTargetY(int teamIdx);
+    BOOL tryCpuAutoSubstitution(int teamIdx);
+    BOOL checkCpuSubCondition(Unit *unit, Unit *outUnit, BOOL isIncoming);
+
     BOOL addSubstitutionPair(Unit *outUnit, Unit *inUnit);
     void clearSubstitutionQueue(void);
     BOOL hasPendingSubstitutions(void);
@@ -272,8 +295,31 @@ public:
     fx32 calcFieldDistance(void *posA, void *posB);
     BOOL isUnitInSkillZone(Unit *unit);
     BOOL calcFormationZonePos(int zoneIdx, int sideIdx, SFormationSlot *slot, int teamIdx, BOOL isGk, FieldPos *outPos);
+    void refreshTeamFormationSlots(int teamIdx);
+    void updateFormationPositions(void);
+    int getFormationSlotIdx(int teamIdx, int posIdx);
     int getUnitFormationSlotIdx(Unit *unit);
+    SFormationSlot *getFormationSlot(int teamIdx, int posIdx);
     SFormationSlot *getUnitFormationSlot(Unit *unit);
+    void syncKickoffTargetPositions(int zoneIdx);
+    void applyTeamFormationJitter(int zoneIdx, int teamIdx);
+    BOOL resolveUnitSeparations(int zoneIdx);
+
+    void updateFormationLineups(void);
+    void updateFieldOffsideLines(void);
+    fx32 getOffsideLimitY(int sideIdx, fx32 offset, int arg3, int arg4);
+    int getPossessionTeamIdx(void);
+    Unit *findNearestSetPieceUnit(int teamIdx, fx32 x, fx32 y);
+    fx32 calcPointDistance(fx32 x1, fx32 y1, fx32 x2, fx32 y2);
+    BOOL canPlaceUnitAtPos(Unit *unit, fx32 x, fx32 y, int zoneIdx, int arg5, int arg6);
+    BOOL calcUnitSeparationDelta(Unit *unit, int zoneIdx, FieldPos *outDelta);
+
+    int getTeamPitchSide(int teamIdx);
+    fx32 *getFieldAreaBounds(int areaType, int sideIdx);
+    BOOL isZoneThrowInOrCorner(int zoneIdx);
+    BOOL isZoneFreeKickOrGoalKick(int zoneIdx);
+    void setupSetPieceUnits(int zoneIdx);
+    BOOL isYCoordAheadOnSide(fx32 yA, fx32 yB, int sideIdx);
     BOOL checkUnitCollision(Unit *a, Unit *b, fx32 *outDist);
     void setUnitActionState(Unit *unit, int duration, int arg3, int arg4, int arg5);
     void stepUnitAlongPath(Unit *unit, FieldPos *outPos, int *outDir, int *outWaypointIdx);
@@ -323,11 +369,17 @@ private:
     ShootRecord *shootRecords;
     u32 shootRecordPad;
     AntiShootRecord *antiShootRecords;
-    u8 midDataB4a[0xE0];
+    u8 midDataB4a1[0x8C];
+    u16 activeRosterIds[32];
+    u8 midDataB4a2[0x14];
     u16 pkKickerIds[22];
     u8 midDataB4b[0x04];
     int shootResult;
-    u8 midDataB5a[0x42];
+    u8 midDataB5a1[0x06];
+    u8 minTeamPlayers[2];
+    u8 midDataB5a2[0x0C];
+    s8 setPieceUnitIdx;
+    u8 midDataB5a3[0x2D];
     u8 pkKickerCount;
     u8 pkKickerIdx;
     u8 midDataB5b[0x02];
@@ -350,6 +402,12 @@ private:
     u8 tailDataB2[0x2C];
 };
 
+Unit *FindUnitByTeamAndPos(int teamIdx, int posIdx, int mode);
+BOOL IsPosInFieldBounds(fx32 x, fx32 y);
+extern SFormationSlot gFormationSlots[22];
+
+int GetOppositePitchSide(int sideIdx);
+BOOL IsFieldPositionIdx(int posIdx);
 int GetOpponentTeamIdxByIdx(int teamIdx);
 int GetOpponentPitchSide(Unit *unit);
 int GetOpponentTeamIdx(Unit *unit);

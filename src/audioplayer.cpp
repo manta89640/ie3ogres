@@ -231,7 +231,7 @@ BOOL AudioPlayer::FUN_0202b838(int param1, int param2, int param3)
         break;
     case 3:
         BOOL v0;
-        if (gLogicThink.FUN_020731a4()) {
+        if (gLogicThink.isMiniBattle()) {
             v0 = this->FUN_0202cdd4(0, "SY_000");
         } else {
             v0 = this->FUN_0202cdd4(0, "SY_002");

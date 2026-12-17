@@ -375,7 +375,7 @@ FUN_ov60_0211a3d8: ; 0x0211A3D8
 	mov r6, r0
 	mov r0, r4
 	mov r1, r5
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	add r9, sp, #0xc
 	mov r1, r5
 	mov r0, r9
@@ -3336,7 +3336,7 @@ _0211CD8C:
 	str r0, [sp, #0xc]
 	mov r0, r6
 	mov r1, r8
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r1, r9
 	bl FUN_0205019c
 	mov r5, #1
@@ -3466,7 +3466,7 @@ _0211CF84:
 	mov r8, #0
 	ldr r0, _0211D128 ; =gLogicThink
 	mov r1, r8
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r5, r0
 	bl FUN_02050038
 	mov r1, r0

@@ -116,12 +116,12 @@
 .public gFieldBounds
 .public FUN_02040118
 .public FUN_01ffb9b0
-.public _ZN11CLogicThink12FUN_020731a4Ev
+.public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN6Random5RandBEm
 .public _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl
 .public _ZN9CUtilGame14isUnitDefenderEP4Unit
 .public FUN_ov126_02130914
-.public FUN_02040644
+.public _Z18IsPosInFieldBoundsll
 .public FUN_01ffb56c
 .public FUN_01ffba68
 .public _Z14GetPenaltyAreai
@@ -208,7 +208,7 @@
 .public FUN_0204bc4c
 .public FUN_020508fc
 .public unk_020A0DB0
-.public FUN_02073e14
+.public _ZN14BattleRuleInfo20isTeamKeeperRequiredEi
 .public FUN_02073e90
 .public unk_020A0B8C
 .public unk_020A0B00
@@ -221,7 +221,7 @@
 .public _ZN4Unit12setCurrentStEs
 .public _ZN11STeamRoster9getUnitNoEi
 .public FUN_0204fd20
-.public FUN_ov126_0212ac54
+.public _ZN11CLogicThink19swapTeamRosterSlotsEihh
 .public unk_0209CC10
 .public unk_0209CC11
 .public unk_0209CC12
@@ -321,7 +321,7 @@
 .public _ZN9CUtilGame20getUnitFormationSlotEP4Unit
 .public _ZN9CUtilGame21getTeamOffenseFormPosEiP14SFormationSlot
 .public _ZN9CUtilGame16setUnitTargetPosEP4Unitll
-.public _ZN12CDistanceMap12FUN_02043c5cEv
+.public _ZN12CDistanceMap12refreshCacheEv
 .public FUN_01ffbaf4
 .public _ZN9CUtilGame16getUnitMoveSpeedEP4Unit
 .public _ZN9CUtilGame16isAngleClockwiseEii

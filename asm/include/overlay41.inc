@@ -119,7 +119,7 @@
 .public _ZN4Unit20getClientPositionIdxEv
 .public FUN_0204c92c
 .public _ZN8Graphics13FadeMainBlackEl
-.public FUN_0204da5c
+.public _ZN11CLogicThink23syncTeamRosterPositionsEi
 .public _ZN9CUtilGame14initMatchStateEv
 .public gPlaySubMenuActive
 .public gRpgWorld

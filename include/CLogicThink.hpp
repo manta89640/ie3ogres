@@ -5,6 +5,8 @@
 #include "CUnitMan.hpp"
 #include "cnvdat.h"
 
+class CDistanceMap;
+
 typedef enum {
     UNIT_PARAM_ELEMENT = 15,
 } UnitParam;
@@ -22,11 +24,17 @@ typedef struct {
 } SLogicThink_7EC;
 
 struct BattleRuleInfo {
-    u8 conditions[0x20];
+    u8 ruleHeader[5];
+    u8 targetPosRule;
+    u16 ruleFlags;
+    u8 ruleBody[4];
+    u8 maxTeamPlayers[2];
+    u8 ruleTail[0x12];
     char description[0x40];
 
     BOOL isSpecialRuleEnabled(void);
     BOOL isDefaultRuleEnabled(void);
+    BOOL isTeamKeeperRequired(int sideIdx);
     u8 getConditionType(int idx);
 };
 
@@ -55,6 +63,8 @@ struct SCommandInfo {
     u8 chainFlags;
     u8 growthType;
     u8 tail[0x0F];
+
+    int calcEffectiveTpCost(Unit *unit);
 };
 
 struct SThinkActionData {
@@ -76,6 +86,13 @@ struct STeamRoster {
     u16 unitIds[16];
 
     u16 getUnitNo(int slot);
+    void swapSlots(int posA, int posB);
+};
+
+struct SWirelessTeamRoster {
+    u8 data[0x20];
+
+    void swapSlots(int posA, int posB);
 };
 
 struct SUnitLearnCmd {
@@ -133,9 +150,33 @@ public:
     /* 0x020724b8 */ void updateKeys(u16 pressed, u16 held);
     u32 getWirelessSeed(void);
     u16 getMatchSeed(void);
+    int benchUnit(Unit *unit, u8 posIdx);
+    int benchUnitByNo(u16 unitNo, u8 posIdx);
+    BOOL deployUnitToField(Unit *unit, u8 posIdx, fx32 x, fx32 y);
+    BOOL deployUnitToFieldByNo(u16 unitNo, u8 posIdx, fx32 x, fx32 y);
+    BOOL assignUnitPosition(Unit *unit, u8 posIdx, fx32 x, fx32 y);
+    BOOL swapTeamRosterSlots(int teamIdx, u8 posA, u8 posB);
+    void refreshAllGoalkeeperFlags(void);
+    BOOL isTeamKeeperRequired(int sideIdx);
+    void setTeamFormationId(int teamIdx, u16 formationId, BOOL isMini, bool isWc, bool applyNow);
+    u16 getTeamFormationId(int teamIdx, BOOL isMini, BOOL isWc);
+    fx32 getFieldCenterX(void);
+    fx32 getFieldCenterY(void);
+
+    void setUnitGoalkeeperFlag(Unit *unit);
+    void clearUnitGoalkeeperFlag(Unit *unit);
+    void rebuildRosterCache(void);
+    BOOL isGoalkeeperPosition(int teamIdx, int posIdx, int mode);
+    SWirelessTeamRoster *getWirelessTeamRoster(int teamIdx);
+    void syncTeamRosterPositions(int teamIdx);
+    void applyFormationData(u16 formationId, int sideIdx, bool *outChanged);
+
     BattleRuleInfo *getCurrentBattleInfo(void);
     SMatchRuleConfig *getMatchRuleConfig(void);
-    BOOL FUN_020731a4(void);
+    BOOL isMiniBattle(void);
+    int countTeamRosterUnits(int teamIdx);
+    int countInjuredTeamUnits(int teamIdx);
+    u16 getTeamRosterUnitNo(int teamIdx, int posIdx);
     BOOL isWirelessBattleHost(void);
     BOOL isWirelessBattleClient(void);
     void applyUnitStatData(u16 unitIdx, SUnitStatData *statData);
@@ -148,18 +189,24 @@ public:
     /* 0x02074784 */ static void SetRightHand(st_save_user *saveUser, u8 rightHand);
     /* 0x0207478c */ static void SetRpgTitleIdx(st_save_user *saveUser, s8 idx);
 
-    u8 headerData[0x7D0];
+    u8 headerDataA[0x2EC];
+    BattleRuleInfo battleRuleInfo;
+    u8 headerDataB[0x484];
     SThinkActionData *actionTable;
     u8 tablePointers[0x18];
     SLogicThink_7EC *unk7EC;
     u8 thinkBuffer[0x59];
     u8 matchReadyFlag;
-    u8 readyBuffer[0x1E];
+    u8 readyBufferA[0x16];
+    CDistanceMap *distanceMap;
+    u8 readyBufferB[0x04];
     s16 unk868;
     u16 unk86A;
     u8 logicStateHead[0x15];
     u8 teamFreezeFlags;
-    u8 logicStateMid[5];
+    u8 logicStateMidA[3];
+    u8 ignoreMinPlayersFlag;
+    u8 logicStateMidB;
     u8 shootChainCutsceneFlag;
     u8 logicStateTail[8];
     u8 cameraViewMode;

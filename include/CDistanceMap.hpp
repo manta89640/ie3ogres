@@ -19,7 +19,7 @@ public:
     fx32 approxDistance(fx32 diffX, fx32 diffY);
     fx32 approxDistanceAbs(fx32 diffX, fx32 diffY);
     fx32 distanceBetween(VecFx32 *a, VecFx32 *b);
-    void FUN_02043c5c(void);
+    void refreshCache(void);
     void FUN_02043c68(void);
     fx32 distanceBetweenUnits(Unit *a, Unit *b);
 };

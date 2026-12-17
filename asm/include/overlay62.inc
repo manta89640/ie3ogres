@@ -114,7 +114,7 @@
 .public gKeysRepeated
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
-.public FUN_0204da5c
+.public _ZN11CLogicThink23syncTeamRosterPositionsEi
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _ZN11AudioPlayer12FUN_0202b838Eiii

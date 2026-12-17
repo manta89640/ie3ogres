@@ -774,8 +774,8 @@ _0206FB6C: .word unk_020913F4
 _0206FB70: .word 0x00000618
 	arm_func_end FUN_0206fa44
 
-	arm_func_start FUN_0206fb74
-FUN_0206fb74: ; 0x0206FB74
+	arm_func_start _ZN11CLogicThink18applyFormationDataEtiPb
+_ZN11CLogicThink18applyFormationDataEtiPb: ; 0x0206FB74
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x218
 	sub sp, sp, #0x400
@@ -829,10 +829,10 @@ _0206FBD8:
 	add sp, sp, #0x218
 	add sp, sp, #0x400
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_0206fb74
+	arm_func_end _ZN11CLogicThink18applyFormationDataEtiPb
 
-	arm_func_start FUN_0206fc44
-FUN_0206fc44: ; 0x0206FC44
+	arm_func_start _ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit
+_ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit: ; 0x0206FC44
 	stmfd sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
 	movs r4, r1
@@ -857,10 +857,10 @@ FUN_0206fc44: ; 0x0206FC44
 	bl FUN_0204e79c
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_0206fc44
+	arm_func_end _ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit
 
-	arm_func_start FUN_0206fca4
-FUN_0206fca4: ; 0x0206FCA4
+	arm_func_start _ZN11CLogicThink23clearUnitGoalkeeperFlagEP4Unit
+_ZN11CLogicThink23clearUnitGoalkeeperFlagEP4Unit: ; 0x0206FCA4
 	stmfd sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
 	movs r4, r1
@@ -885,7 +885,7 @@ FUN_0206fca4: ; 0x0206FCA4
 	bl FUN_0204e79c
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_0206fca4
+	arm_func_end _ZN11CLogicThink23clearUnitGoalkeeperFlagEP4Unit
 
 	arm_func_start FUN_0206fd04
 FUN_0206fd04: ; 0x0206FD04
@@ -897,7 +897,7 @@ FUN_0206fd04: ; 0x0206FD04
 	mov r4, r0
 	add r6, r5, #0xb
 	bne _0206FD60
-	bl FUN_ov126_0212ae80
+	bl _ZN11CLogicThink20isTeamKeeperRequiredEi
 	cmp r0, #0
 	beq _0206FD60
 	cmp r5, r6
@@ -918,7 +918,7 @@ _0206FD60:
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
 	mov r0, r4
 	mov r1, r8
-	bl FUN_ov126_0212ae80
+	bl _ZN11CLogicThink20isTeamKeeperRequiredEi
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	cmp r5, r6
@@ -977,10 +977,10 @@ FUN_0206fe04: ; 0x0206FE04
 	str r2, [sp, #4]
 	ldrsh r4, [r3, #0xae]
 	str r1, [sp, #0x1c]
-	bl FUN_ov126_0212af7c
+	bl _ZN11CLogicThink15getFieldCenterXEv
 	str r0, [sp, #0x18]
 	mov r0, r10
-	bl FUN_ov126_0212af98
+	bl _ZN11CLogicThink15getFieldCenterYEv
 	mov r5, r0
 	ldr r0, [sp]
 	bl _Z14GetUnitTeamIdxi
@@ -1153,12 +1153,12 @@ _02070074:
 	mov r0, r10
 	add r2, r2, #1
 	mov r3, r6
-	bl FUN_02072434
+	bl _ZN11CLogicThink20isGoalkeeperPositionEiii
 	cmp r0, #0
 	mov r0, r10
 	mov r1, r7
 	beq _020700E8
-	bl FUN_0206fc44
+	bl _ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit
 	b _02070104
 _020700E8:
 	b _02070100
@@ -1169,7 +1169,7 @@ _020700EC:
 	mov r0, r10
 	mov r1, r7
 _02070100:
-	bl FUN_0206fca4
+	bl _ZN11CLogicThink23clearUnitGoalkeeperFlagEP4Unit
 _02070104:
 	ldr r0, [sp, #0x14]
 	add r8, r8, #1
@@ -1261,7 +1261,7 @@ _02070214:
 	cmp r5, #1
 	bne _02070260
 	mov r0, r6
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	bne _02070260
 	mov r0, r9, lsl #3
@@ -1635,7 +1635,7 @@ _02070778:
 	b _02070FA0
 _02070784:
 	mov r0, r11
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	beq _02070F54
 	ldr r0, [sp, #0x10]
@@ -1939,7 +1939,7 @@ _02070BB8:
 	beq _02070C04
 	mov r0, r11
 	mov r1, #0
-	bl FUN_0205106c
+	bl _ZN11CLogicThink21getWirelessTeamRosterEi
 	mov r1, r10, lsl #0x10
 	mov r1, r1, lsr #0x10
 	bl FUN_020502a8
@@ -2251,7 +2251,7 @@ _02070FA0:
 	mov r0, r11
 	mov r5, #1
 	mov r7, #0
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	beq _020710CC
 	ldrb r0, [r11, #0x886]
@@ -2300,7 +2300,7 @@ _020710CC:
 	cmp r0, #1
 	bne _02071170
 	mov r0, r11
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	beq _02071170
 	ldr r0, [sp, #0x34]
@@ -2477,7 +2477,7 @@ _02071358:
 	blt _02071294
 _02071360:
 	mov r0, r11
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	addne sp, sp, #0x1b8
 	addne sp, sp, #0x400
@@ -3768,8 +3768,8 @@ _0207241C:
 _02072430: .word gFieldEnvData
 	arm_func_end FUN_020723c4
 
-	arm_func_start FUN_02072434
-FUN_02072434: ; 0x02072434
+	arm_func_start _ZN11CLogicThink20isGoalkeeperPositionEiii
+_ZN11CLogicThink20isGoalkeeperPositionEiii: ; 0x02072434
 	stmfd sp!, {r3, r4, r5, lr}
 	sub lr, r2, #1
 	mov r12, #0xb
@@ -3799,7 +3799,7 @@ _02072484:
 	moveq r0, #1
 	movne r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_02072434
+	arm_func_end _ZN11CLogicThink20isGoalkeeperPositionEiii
 
 	arm_func_start _ZN11CLogicThink11getTeamInfoEi
 _ZN11CLogicThink11getTeamInfoEi: ; 0x0207249C
@@ -3887,7 +3887,7 @@ FUN_02072560: ; 0x02072560
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r4, r0
 	mov r0, r7
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	cmp r5, #0
@@ -3907,7 +3907,7 @@ FUN_020725ac: ; 0x020725AC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r10, r0
 	str r1, [sp]
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r1, [sp]
@@ -3927,7 +3927,7 @@ _020725EC:
 	cmp r0, #0
 	beq _02072658
 	mov r0, r5
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	mov r0, r9
 	mov r1, r6
@@ -4832,19 +4832,19 @@ _ZN11CLogicThink20getCurrentBattleInfoEv: ; 0x0207318C
 
 	arm_func_start FUN_02073194
 FUN_02073194: ; 0x02073194
-	ldr r12, _020731A0 ; =FUN_02073e14
+	ldr r12, _020731A0 ; =_ZN14BattleRuleInfo20isTeamKeeperRequiredEi
 	add r0, r0, #0x2ec
 	bx r12
-_020731A0: .word FUN_02073e14
+_020731A0: .word _ZN14BattleRuleInfo20isTeamKeeperRequiredEi
 	arm_func_end FUN_02073194
 
-	arm_func_start _ZN11CLogicThink12FUN_020731a4Ev
-_ZN11CLogicThink12FUN_020731a4Ev: ; 0x020731A4
+	arm_func_start _ZN11CLogicThink12isMiniBattleEv
+_ZN11CLogicThink12isMiniBattleEv: ; 0x020731A4
 	ldr r12, _020731B0 ; =FUN_02073e7c
 	add r0, r0, #0x2ec
 	bx r12
 _020731B0: .word FUN_02073e7c
-	arm_func_end _ZN11CLogicThink12FUN_020731a4Ev
+	arm_func_end _ZN11CLogicThink12isMiniBattleEv
 
 	arm_func_start _ZN11CLogicThink20isWirelessBattleHostEv
 _ZN11CLogicThink20isWirelessBattleHostEv: ; 0x020731B4
@@ -4917,7 +4917,7 @@ FUN_02073260: ; 0x02073260
 	blt _0207329C
 	cmp r2, #0x10
 	bgt _0207329C
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -5841,8 +5841,8 @@ FUN_02073e00: ; 0x02073E00
 	bx lr
 	arm_func_end FUN_02073e00
 
-	arm_func_start FUN_02073e14
-FUN_02073e14: ; 0x02073E14
+	arm_func_start _ZN14BattleRuleInfo20isTeamKeeperRequiredEi
+_ZN14BattleRuleInfo20isTeamKeeperRequiredEi: ; 0x02073E14
 	cmp r1, #0
 	ldrh r0, [r0, #6]
 	bne _02073E30
@@ -5855,7 +5855,7 @@ _02073E30:
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	arm_func_end FUN_02073e14
+	arm_func_end _ZN14BattleRuleInfo20isTeamKeeperRequiredEi
 
 	arm_func_start FUN_02073e40
 FUN_02073e40: ; 0x02073E40

@@ -164,7 +164,7 @@ FUN_01ff8758: ; 0x01FF8758
 	bl _Z23GetOpponentTeamIdxByIdxi
 	mov r1, r0
 	mov r0, r6
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	cmp r0, #1
 	bne _01FF87C0
 	mov r0, #1
@@ -402,7 +402,7 @@ _01FF8ABC:
 	movge r7, #1
 	bge _01FF8B2C
 	ldr r0, _01FF8BF0 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
@@ -426,7 +426,7 @@ _01FF8B2C:
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, _01FF8BF0 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	cmp r6, #0
@@ -2182,7 +2182,7 @@ _01FFA3F0:
 	mov r0, r6
 	mov r5, #1
 	mov r7, #0
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	beq _01FFA458
 	ldr r0, _01FFAC30 ; =0x0209A13C
@@ -2257,20 +2257,20 @@ _01FFA4EC:
 	ldrlth r0, [r9, #0x1a]
 	strlt r0, [sp, #0xc]
 	mov r0, r4
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	mov r2, r0
 	ldr r1, [sp, #8]
 	mov r0, r6
 	mov r3, r8
-	bl FUN_0206fb74
+	bl _ZN11CLogicThink18applyFormationDataEtiPb
 	mov r0, r4
 	mov r1, #1
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	mov r2, r0
 	ldr r1, [sp, #0xc]
 	mov r0, r6
 	mov r3, r8
-	bl FUN_0206fb74
+	bl _ZN11CLogicThink18applyFormationDataEtiPb
 	ldr r6, _01FFAC2C ; =0x020A0640
 	mov r5, #1
 	add r2, sp, #0x10
@@ -2382,7 +2382,7 @@ _01FFA698:
 	bl FUN_ov132_0214352c
 	ldr r0, _01FFAC10 ; =gLogicThink
 	ldr r0, [r0, #0x860]
-	bl _ZN12CDistanceMap12FUN_02043c5cEv
+	bl _ZN12CDistanceMap12refreshCacheEv
 	ldr r0, _01FFAC10 ; =gLogicThink
 	mov r1, r8
 	mov r2, r8
@@ -2768,7 +2768,7 @@ _ZN9CUtilGame12cleanupMatchEv: ; 0x01FFAC60
 	str r0, [sp, #4]
 	mov r0, r7
 	strb r6, [r5, #0x344]
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	beq _01FFACC4
 	mov r0, r5
@@ -2886,7 +2886,7 @@ FUN_01ffae20: ; 0x01FFAE20
 	cmp r0, #0
 	bne _01FFAFA0
 	mov r0, r5
-	bl _ZN11CLogicThink12FUN_020731a4Ev
+	bl _ZN11CLogicThink12isMiniBattleEv
 	cmp r0, #0
 	mov r7, r6
 	beq _01FFAECC
@@ -3377,7 +3377,7 @@ _01FFB500:
 	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r10
-	bl FUN_ov132_02143cd0
+	bl _ZN9CUtilGame16getTeamPitchSideEi
 	cmp r0, #0
 	ldreq r1, [r9, #0x84]
 	ldreq r0, [r8, #0x84]
@@ -3892,7 +3892,7 @@ FUN_01ffbbe8: ; 0x01FFBBE8
 	bl FUN_ov132_0213be1c
 	ldr r0, _01FFBC5C ; =gLogicThink
 	ldr r0, [r0, #0x860]
-	bl _ZN12CDistanceMap12FUN_02043c5cEv
+	bl _ZN12CDistanceMap12refreshCacheEv
 	mov r6, #0
 _01FFBC04:
 	mov r0, r7

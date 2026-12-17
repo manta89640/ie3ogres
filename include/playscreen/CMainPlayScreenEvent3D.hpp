@@ -32,6 +32,11 @@ struct SWirelessMatchPacket {
 struct SFieldEnvData {
     u8 envData[0xC6];
     u16 clearColor;
+    u8 envMid[0x0C];
+    fx32 fieldOrigin[2];
+    fx32 fieldBounds[4];
+    u8 envAreas[0x70];
+    fx32 goalCenterPos[2][2];
 };
 
 extern SWirelessMatchPacket gWirelessSendPacket;

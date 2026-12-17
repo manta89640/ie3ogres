@@ -92,7 +92,7 @@
 .public FUN_02055274
 .public FUN_02056a88
 .public FUN_02056e04
-.public _ZN11CLogicThink12FUN_020731a4Ev
+.public _ZN11CLogicThink12isMiniBattleEv
 .public gSceneParams
 .public _ZN4Unit17removeStatusFlagsEt
 .public _ZN4Unit14addStatusFlagsEt
