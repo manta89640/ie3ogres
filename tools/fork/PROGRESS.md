@@ -54,3 +54,4 @@
 | 2026-12-17 | overlay126/overlay126.s (TU 1: CLogicThink Roster) | match: 12/12 CLogicThink match roster/formation functions matched 100% in pure C++ (0 NONMATCHING, 0 asm) | decompile CLogicThinkRoster.cpp |
 | 2026-12-17 | overlay132/overlay132.s (Match Script Events tail) | match: 14/14 match tactics/shoot/encount script handlers matched 100% in pure C++ (0 NONMATCHING, 0 asm) | decompile MatchScriptEvents.cpp |
 | 2026-12-17 | overlay126/overlay126.s (Ball Physics: Trajectory Arc) | match: 6/6 functions matched 100% in pure C++ (0 NONMATCHING, 0 asm), incl. 908B parabolic ball trajectory arc sampler | decompile BallPhysics.cpp |
+| 2026-12-17 | overlay132/overlay132.s (unit movement speed) | wip: seven movement routines drafted from Gemini scratch and C++ object compiles; integration blocked by 119 cross-split assembly imports, including address-named symbols | wip/CUtilGameMovement/ |
