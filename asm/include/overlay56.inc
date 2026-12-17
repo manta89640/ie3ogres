@@ -20,10 +20,10 @@
 .public g3DGameChar
 .public gDeltaTime
 .public g3DSpriteCtrl
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public _Z18FindActiveUnitByNoti
 .public _ZN4Unit8isActiveEv
-.public FUN_0204fbe8
+.public _ZN11STeamRoster9getUnitNoEi
 .public _ZN4Unit12getRawUnitIdEv
 .public gGameData
 .public gLogicThink

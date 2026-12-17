@@ -74,7 +74,7 @@
 .public unk_0209140C
 .public unk_02091424
 .public memset
-.public FUN_0204fbe8
+.public _ZN11STeamRoster9getUnitNoEi
 .public FUN_ov16_020ef5b8
 .public FUN_02045ed0
 .public _ZN6Random5RandBEm
@@ -136,7 +136,7 @@
 .public unk_0208C50C
 .public _ZN8CUnitMan7addUnitEsiti
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public _Z17UnitSaveSetItemIdP12st_unit_saveit
 .public gLogicThink
 .public FUN_0204c420

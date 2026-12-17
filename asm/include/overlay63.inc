@@ -110,9 +110,9 @@
 .public FUN_0204a2dc
 .public FUN_0204a394
 .public FUN_ov16_020f0650
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0204b2f4
-.public FUN_0204fbe8
+.public _ZN11STeamRoster9getUnitNoEi
 .public FUN_ov16_0210eb3c
 .public FUN_ov16_021109a0
 .public sprintf

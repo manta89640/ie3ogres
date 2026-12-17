@@ -197,7 +197,7 @@
 .public _ZN4Unit11getSaveDataEv
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public gLogicThink
 .public unk_020A165C
 .public unk_020A1656
@@ -389,7 +389,7 @@
 .public FUN_ov61_0211d730
 .public FUN_ov61_0211d864
 .public FUN_ov61_0211a688
-.public FUN_0204fbe8
+.public _ZN11STeamRoster9getUnitNoEi
 .public _Z18FindActiveUnitByNoti
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public FUN_02056ed4

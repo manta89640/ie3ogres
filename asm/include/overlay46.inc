@@ -132,8 +132,8 @@
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
 .public _ZN11AudioPlayer12FUN_0202c4a0El
 .public _ZN11AudioPlayer10playStreamEiPKc
-.public FUN_0205107c
-.public FUN_0204fbe8
+.public _ZN11CLogicThink13getTeamRosterEi
+.public _ZN11STeamRoster9getUnitNoEi
 .public _ZN4Unit8getLevelEv
 .public FUN_ov131_0213c868
 .public FUN_ov131_021426bc

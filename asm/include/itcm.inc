@@ -131,7 +131,7 @@
 .public _Z18GetOpponentTeamIdxv
 .public _Z19IsTeamCpuControlledi
 .public FUN_ov132_0215a0f8
-.public FUN_ov126_0213629c
+.public _ZN9CUtilGame22clearSubstitutionQueueEv
 .public FUN_ov132_02144a10
 .public FUN_ov126_0212d6b0
 .public FUN_ov132_0213bdec
@@ -182,8 +182,8 @@
 .public _ZN8CUnitMan12getUnitCountEv
 .public _ZN4Unit13isStatusFlag2Ev
 .public FUN_ov132_02146158
-.public FUN_0205107c
-.public FUN_0204fbe8
+.public _ZN11CLogicThink13getTeamRosterEi
+.public _ZN11STeamRoster9getUnitNoEi
 .public FUN_0204fbfc
 .public FUN_02050930
 .public _ZN11CLogicThink12FUN_0204ec3cEv

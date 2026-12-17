@@ -11,12 +11,12 @@
 .public _ZN4Unit9isOnFieldEv
 .public _ZN4Unit10getTeamIdxEv
 .public _ZN4Unit14getPositionIdxEi
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0205106c
 .public _ZN11CLogicThink20isWirelessBattleHostEv
 .public _ZN11CLogicThink22isWirelessBattleClientEv
 .public FUN_0204fed8
-.public FUN_0204fbe8
+.public _ZN11STeamRoster9getUnitNoEi
 .public gGameData
 .public MI_CpuCopy8
 .public _ZN4Unit13hasNoSaveDataEv

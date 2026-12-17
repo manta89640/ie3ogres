@@ -140,7 +140,7 @@
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _ZN11CLogicThink21releaseMatchResourcesEv
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9getUnitIdEv

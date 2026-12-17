@@ -1321,7 +1321,7 @@ FUN_ov80_0211b0e0: ; 0x0211B0E0
 	str r1, [sp, #8]
 	ldr r0, _0211B238 ; =gLogicThink
 	mov r1, r11
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r8, r0
 	ldr r0, _0211B238 ; =gLogicThink
 	mov r1, r11
@@ -1373,7 +1373,7 @@ _0211B1A4:
 	mov r5, r0
 	mov r0, r8
 	mov r1, r10
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	cmp r5, r0
 	moveq r4, #2
 	beq _0211B1D4
@@ -8669,7 +8669,7 @@ FUN_ov80_02121840: ; 0x02121840
 	mov r9, r1
 	mov r0, r4
 	mov r1, r8
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r1, #0x32
 	mul r3, r9, r1
 	ldr r1, _021219A8 ; =0x51EB851F

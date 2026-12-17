@@ -140,7 +140,7 @@ FUN_ov69_0211a0f4: ; 0x0211A0F4
 	mov r4, #0
 	ldr r0, _0211A200 ; =gLogicThink
 	mov r1, r4
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	add r8, sp, #0
 	mov r5, r0
 	mov r0, r8

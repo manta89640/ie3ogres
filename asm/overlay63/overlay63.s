@@ -6738,7 +6738,7 @@ _02120000:
 	beq _0212003C
 	ldr r0, _0212016C ; =gLogicThink
 	mov r1, #2
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r8, r0
 	b _0212007C
 _0212003C:
@@ -6747,7 +6747,7 @@ _0212003C:
 	ldrb r6, [r0, #0x28]
 	mov r0, r4
 	mov r1, r6
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	add r2, r7, #0xec
 	mov r8, r0
 	mov r0, r4
@@ -6765,7 +6765,7 @@ _0212007C:
 _02120088:
 	mov r0, r8
 	mov r1, r6
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r5
 	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0

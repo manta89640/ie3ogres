@@ -524,14 +524,14 @@ _020BD26C:
 	mov r6, #0
 	ldr r0, _020BD504 ; =gLogicThink
 	mov r1, r6
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r5, r0
 	ldr r4, _020BD51C ; =gUnitMan
 	b _020BD2C4
 _020BD288:
 	mov r0, r5
 	mov r1, r6
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	movs r1, r0
 	beq _020BD2B8
 	mov r0, r4

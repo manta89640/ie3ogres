@@ -2115,7 +2115,7 @@ FUN_ov110_02126ab4: ; 0x02126AB4
 	mov r4, r0
 	mov r0, r7
 	mov r1, r5
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r8, r5
 _02126AE4:
 	mov r0, r8
@@ -2140,7 +2140,7 @@ _02126B20:
 	mov r9, #0
 	ldr r0, _02126BA8 ; =gLogicThink
 	mov r1, r9
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r8, r0
 _02126B40:
 	mov r0, r9

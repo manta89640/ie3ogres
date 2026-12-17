@@ -62,10 +62,10 @@
 .public _ZN4Unit8getLevelEv
 .public FUN_0204df64
 .public FUN_0204dfb8
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0205106c
 .public FUN_02050244
-.public FUN_0204fbe8
+.public _ZN11STeamRoster9getUnitNoEi
 .public _ZN8Graphics16FadeScreensBlackEl
 .public FUN_ov16_020ede60
 .public FUN_02074538

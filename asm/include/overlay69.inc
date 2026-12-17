@@ -9,7 +9,7 @@
 .public gSprButtonCtrl
 .public gSprAnimCtrl
 .public g3DPlaneCtrl
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9getUnitIdEv

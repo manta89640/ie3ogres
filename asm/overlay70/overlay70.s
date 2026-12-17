@@ -1037,7 +1037,7 @@ FUN_ov70_0211adb0: ; 0x0211ADB0
 	bl MI_CpuFill8
 	ldr r0, _0211AFF4 ; =gLogicThink
 	mov r1, r6
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r5, r0
 _0211ADE4:
 	add r0, r8, r6, lsl #1
@@ -1192,7 +1192,7 @@ FUN_ov70_0211aff8: ; 0x0211AFF8
 	mov r1, r7
 	mov r0, r4
 	strb r7, [r10, #0xed]
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r6, r0
 	mov r8, r7
 	mov r11, r7

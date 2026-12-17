@@ -47,7 +47,7 @@ FUN_ov34_02119f70: ; 0x02119F70
 	mov r4, #0
 	ldr r0, _02119F98 ; =gLogicThink
 	mov r1, r4
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	bl FUN_0204fe48
 	cmp r0, #0xb
 	movhs r4, #1
@@ -121,7 +121,7 @@ FUN_ov34_0211a070: ; 0x0211A070
 	mov r4, #0
 	ldr r0, _0211A098 ; =gLogicThink
 	mov r1, r4
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	bl FUN_0204fe48
 	cmp r0, #0xc
 	movhs r4, #1

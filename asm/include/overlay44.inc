@@ -52,7 +52,7 @@
 .public FUN_ov16_02116654
 .public gDeltaTime
 .public g3DSpriteCtrl
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0205106c
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204fca0

@@ -313,14 +313,14 @@ _0211A31C:
 _0211A328:
 	ldr r0, _0211A48C ; =gLogicThink
 	mov r1, r6
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r6, r0
 	mov r8, #0
 	b _0211A380
 _0211A340:
 	mov r0, r6
 	mov r1, r8
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r7
 	bl _Z18FindActiveUnitByNoti
 	movs r4, r0

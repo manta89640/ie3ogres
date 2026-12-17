@@ -1,4 +1,4 @@
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public _Z7GetUniti
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204fca0
@@ -150,7 +150,7 @@
 .public FUN_02055324
 .public FUN_02056ed4
 .public FUN_02056b24
-.public FUN_0204fbe8
+.public _ZN11STeamRoster9getUnitNoEi
 .public FUN_0204d864
 .public _ZdlPv
 .public FX_Sqrt

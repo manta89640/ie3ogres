@@ -2576,7 +2576,7 @@ _01FFA9C0:
 	cmp r5, #5
 	blt _01FFA9AC
 	mov r0, r4
-	bl FUN_ov126_0213629c
+	bl _ZN9CUtilGame22clearSubstitutionQueueEv
 	mov r0, r4
 	bl FUN_ov132_02145354
 	mov r0, r4
@@ -2952,7 +2952,7 @@ _01FFAF28:
 	bl _Z18GetOpponentTeamIdxv
 	mov r1, r0
 	ldr r0, _01FFB108 ; =gLogicThink
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	movs r4, r0
 	ldr r5, _01FFB110 ; =0x020A108A
 	beq _01FFAFA0
@@ -2961,7 +2961,7 @@ _01FFAF28:
 _01FFAF68:
 	mov r0, r4
 	mov r1, r7
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	cmp r0, #0
 	beq _01FFAF94
 	mov r0, r4

@@ -78,8 +78,8 @@
 .public unk_02099E95
 .public unk_020A1640
 .public gUtilLogic
-.public FUN_0205107c
-.public FUN_0204fbe8
+.public _ZN11CLogicThink13getTeamRosterEi
+.public _ZN11STeamRoster9getUnitNoEi
 .public _Z18FindActiveUnitByNoti
 .public FUN_0204c50c
 .public FUN_02073808

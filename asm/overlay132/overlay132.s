@@ -13559,7 +13559,7 @@ _02146624:
 	mov r0, r5
 	mov r1, r4
 	strb r2, [r7, #0x4e8]
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	add r1, r7, #0xc8
 	add r1, r1, #0x400
 	mov r2, #0x20
@@ -13714,7 +13714,7 @@ _02146860:
 	mov r2, r0
 	mov r1, #1
 	strb r3, [r2, #0x849]
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r8, r0
 	add r11, r7, #0xc8
 	mov r9, #0
@@ -13724,11 +13724,11 @@ _02146860:
 _02146898:
 	mov r0, r8
 	mov r1, r9
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	strh r0, [sp]
 	mov r1, r9
 	add r0, r11, #0x400
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	strh r0, [sp, #2]
 	ldrh r0, [sp]
 	ldrh r1, [sp, #2]

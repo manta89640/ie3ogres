@@ -2698,14 +2698,14 @@ _0211C4B4:
 _0211C4C0:
 	ldr r0, _0211C5BC ; =gLogicThink
 	mov r1, r5
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r10, r0
 	mov r9, #0
 	add r7, sp, #0
 _0211C4D8:
 	mov r0, r10
 	mov r1, r9
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r8
 	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0

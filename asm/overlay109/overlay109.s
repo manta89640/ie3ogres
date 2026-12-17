@@ -1681,14 +1681,14 @@ _02126490:
 	ldr r1, _02126698 ; =0x0209A454
 	ldr r0, _0212669C ; =gLogicThink
 	ldrb r1, [r1, #0x28]
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r7, r0
 	mov r9, r8
 	add r10, sp, #4
 _021264C0:
 	mov r0, r7
 	mov r1, r9
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r6
 	bl _Z18FindActiveUnitByNoti
 	movs r5, r0
@@ -2978,7 +2978,7 @@ FUN_ov109_0212775c: ; 0x0212775C
 	ldr r1, _021278A0 ; =0x0209A454
 	ldr r0, _021278A4 ; =gLogicThink
 	ldrb r1, [r1, #0x28]
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r6, r0
 	mov r7, r8
 	add r9, sp, #4
@@ -2986,7 +2986,7 @@ FUN_ov109_0212775c: ; 0x0212775C
 _021277BC:
 	mov r0, r6
 	mov r1, r7
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r5
 	bl _Z18FindActiveUnitByNoti
 	movs r10, r0
@@ -5295,13 +5295,13 @@ _02129928:
 _0212993C:
 	ldr r0, _02129B94 ; =gLogicThink
 	mov r1, #2
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r9, r0
 	b _02129994
 _02129950:
 	mov r0, r9
 	mov r1, r5
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r6
 	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
@@ -5325,14 +5325,14 @@ _02129994:
 _021299A4:
 	ldr r0, _02129B94 ; =gLogicThink
 	ldr r1, [sp, #8]
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r9, r0
 	mov r5, #0
 	b _02129A04
 _021299BC:
 	mov r0, r9
 	mov r1, r5
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r8
 	bl _Z18FindActiveUnitByNoti
 	movs r6, r0

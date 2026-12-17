@@ -142,7 +142,7 @@
 .public _ZN4Unit13hasNoSaveDataEv
 .public FUN_0204df64
 .public FUN_0204dfb8
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0204fca0
 .public FUN_0204fd68
 .public _ZN4Unit8getSpCmdEi

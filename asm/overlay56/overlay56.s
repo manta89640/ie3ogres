@@ -315,7 +315,7 @@ FUN_ov56_0211a2e4: ; 0x0211A2E4
 _0211A33C:
 	ldr r0, _0211A4B0 ; =gLogicThink
 	mov r1, r6
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r9, #0
 	add r1, r4, #0x1000
 	strb r9, [r1, #0x612]
@@ -337,7 +337,7 @@ _0211A33C:
 _0211A390:
 	mov r0, r8
 	mov r1, r9
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	cmp r6, r0
 	bne _0211A3B4
 	cmp r6, #0
@@ -378,7 +378,7 @@ _0211A418:
 _0211A420:
 	mov r0, r8
 	mov r1, r6
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r5
 	bl _Z18FindActiveUnitByNoti
 	movs r9, r0

@@ -34,7 +34,7 @@
 .public gDeltaTime
 .public g3DSpriteCtrl
 .public g2DGChar
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0205106c
 .public _Z7GetUniti
 .public _ZN4Unit9getUnitIdEv

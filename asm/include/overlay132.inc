@@ -217,9 +217,9 @@
 .public FUN_ov126_02132730
 .public _ZN11ShootRecord15getShooterPowerEv
 .public _ZN11ShootRecord14getKeeperPowerEv
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN4Unit12setCurrentStEs
-.public FUN_0204fbe8
+.public _ZN11STeamRoster9getUnitNoEi
 .public FUN_0204fd20
 .public FUN_ov126_0212ac54
 .public unk_0209CC10

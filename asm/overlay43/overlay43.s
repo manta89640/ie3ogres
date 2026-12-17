@@ -11,7 +11,7 @@ FUN_ov43_02119f00: ; 0x02119F00
 	ldr r0, _0211A0E8 ; =gLogicThink
 	mov r1, r8
 	mov r4, r8
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r7, r0
 	b _02119F68
 _02119F24:
@@ -1173,7 +1173,7 @@ FUN_ov43_0211ae84: ; 0x0211AE84
 	mov r0, r4
 	mov r1, r9
 	mov r11, r9
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r0, r4
 	mov r1, r9
 	bl FUN_0205106c
@@ -1252,7 +1252,7 @@ _0211AFC0:
 	mov r8, #0
 	ldr r0, _0211B6A8 ; =gLogicThink
 	mov r1, r8
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	str r0, [sp, #4]
 	add r0, r10, #0x15c
 	add r7, r0, #0x3000
@@ -6171,7 +6171,7 @@ FUN_ov43_0211f474: ; 0x0211F474
 	mov r5, r0
 	ldr r0, _0211F51C ; =gLogicThink
 	mov r1, r5
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r7, #0
 	mov r8, r0
 	mov r11, r7
@@ -6386,7 +6386,7 @@ FUN_ov43_0211f778: ; 0x0211F778
 	mov r0, r5
 	mov r1, r8
 	mov r4, r8
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r6, r0
 	mov r0, r5
 	mov r1, r8
@@ -6397,7 +6397,7 @@ FUN_ov43_0211f778: ; 0x0211F778
 _0211F7B0:
 	mov r0, r6
 	mov r1, r9
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r4
 	bl _Z18FindActiveUnitByNoti
 	movs r5, r0

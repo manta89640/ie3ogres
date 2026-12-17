@@ -91,8 +91,8 @@
 .public _ZN8Graphics15LoadTempPaletteEP10GXBGPltt1612EngineSelecti
 .public _ZN8Graphics16LoadBGPaletteSubEv
 .public MIi_CpuClear16
-.public FUN_0205107c
-.public FUN_0204fbe8
+.public _ZN11CLogicThink13getTeamRosterEi
+.public _ZN11STeamRoster9getUnitNoEi
 .public _ZN4Unit8isActiveEv
 .public MIi_CpuCopy16
 .public FUN_0204b2f4

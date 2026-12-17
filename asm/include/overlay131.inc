@@ -92,7 +92,7 @@
 .public _ZN4Unit8isActiveEv
 .public FUN_0204c420
 .public unk_020A0B40
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public _Z20UnitSaveAddLockFlagsP12st_unit_savet
 .public _Z23UnitSaveRemoveLockFlagsP12st_unit_savet
 .public FUN_0204da5c

@@ -267,11 +267,11 @@ _0211A270:
 	cmp r0, #0
 	bne _0211A2A4
 	ldr r0, [r5]
-	bl FUN_ov126_0213629c
+	bl _ZN9CUtilGame22clearSubstitutionQueueEv
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, [r5]
-	bl FUN_ov126_0213636c
+	bl _ZN9CUtilGame22saveTeamRosterSnapshotEi
 _0211A2A4:
 	ldr r0, [r5]
 	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
@@ -501,14 +501,14 @@ _0211A568:
 	bne _0211A644
 	ldr r0, _0211A6DC ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0213629c
+	bl _ZN9CUtilGame22clearSubstitutionQueueEv
 	ldr r0, _0211A6DC ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r0]
-	bl FUN_ov126_0213636c
+	bl _ZN9CUtilGame22saveTeamRosterSnapshotEi
 	ldr r0, _0211A6E4 ; =gLogicThink
 	mov r1, r5
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r6, r0
 	mov r7, #0
 	add r5, r4, #0x34
@@ -516,7 +516,7 @@ _0211A568:
 _0211A604:
 	mov r1, r7
 	add r0, r5, #0x400
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r2, r0
 	mov r0, r6
 	mov r1, r7
@@ -527,7 +527,7 @@ _0211A624:
 	blt _0211A604
 	ldr r0, _0211A6DC ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_021363f4
+	bl _ZN9CUtilGame30buildSubstitutionQueueFromDiffEv
 	cmp r0, #0
 	beq _0211A694
 	b _0211A678
@@ -538,7 +538,7 @@ _0211A644:
 	beq _0211A694
 	ldr r0, _0211A6DC ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0213629c
+	bl _ZN9CUtilGame22clearSubstitutionQueueEv
 	ldr r0, _0211A6DC ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r0]
@@ -662,14 +662,14 @@ _0211A7E8:
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, _0211A858 ; =gLogicThink
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r4, r0
 	mov r5, #0
 	b _0211A824
 _0211A80C:
 	mov r0, r4
 	mov r1, r5
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	add r1, r6, r5, lsl #1
 	strh r0, [r1, #0x2c]
 	add r5, r5, #1
@@ -1734,7 +1734,7 @@ FUN_ov82_0211b6e8: ; 0x0211B6E8
 	mov r1, #0
 	bl _ZN14CBgMenuManager4initE12EngineSelect
 	ldr r0, [r4]
-	bl FUN_ov126_021362e4
+	bl _ZN9CUtilGame23hasPendingSubstitutionsEv
 	cmp r0, #0
 	addeq sp, sp, #0x30
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -1775,7 +1775,7 @@ _0211B7BC:
 	beq _0211B85C
 	ldr r0, [r4]
 	mov r9, #0
-	bl FUN_ov126_021362fc
+	bl _ZN9CUtilGame27getPendingSubstitutionCountEv
 	cmp r0, #0
 	ble _0211B85C
 	mov r8, #0x16
@@ -1807,7 +1807,7 @@ _0211B7F4:
 	bl _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
 	ldr r0, [r4]
 	add r9, r9, #1
-	bl FUN_ov126_021362fc
+	bl _ZN9CUtilGame27getPendingSubstitutionCountEv
 	cmp r9, r0
 	blt _0211B7F4
 _0211B85C:
@@ -1846,7 +1846,7 @@ _0211B85C:
 	bl _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
 _0211B8E0:
 	ldr r0, [r7]
-	bl FUN_ov126_0213633c
+	bl _ZN9CUtilGame22getSubstitutionTeamIdxEv
 	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	beq _0211B9A0
@@ -1927,7 +1927,7 @@ _0211BA10:
 	add r11, sp, #0x18
 	ldr r0, [r0]
 	mov r9, #0
-	bl FUN_ov126_021362fc
+	bl _ZN9CUtilGame27getPendingSubstitutionCountEv
 	cmp r0, #0
 	ble _0211BB00
 	ldr r0, [sp, #0x14]
@@ -1982,7 +1982,7 @@ _0211BAE8:
 	ldr r0, _0211BE40 ; 0x02099EF0
 	add r9, r9, #1
 	ldr r0, [r0]
-	bl FUN_ov126_021362fc
+	bl _ZN9CUtilGame27getPendingSubstitutionCountEv
 	cmp r9, r0
 	blt _0211BA40
 _0211BB00:
@@ -2000,7 +2000,7 @@ _0211BB10:
 	ldr r0, _0211BE40 ; 0x02099EF0
 	mov r10, #0
 	ldr r0, [r0]
-	bl FUN_ov126_021362fc
+	bl _ZN9CUtilGame27getPendingSubstitutionCountEv
 	cmp r0, #0
 	ble _0211BBC0
 	ldr r4, _0211BE50 ; =0x00000AAA
@@ -2034,7 +2034,7 @@ _0211BB64:
 	ldr r0, _0211BE40 ; 0x02099EF0
 	add r10, r10, #1
 	ldr r0, [r0]
-	bl FUN_ov126_021362fc
+	bl _ZN9CUtilGame27getPendingSubstitutionCountEv
 	cmp r10, r0
 	blt _0211BB48
 _0211BBC0:
@@ -2043,7 +2043,7 @@ _0211BBC0:
 	ldr r0, [r0]
 	mov r5, #1
 	mov r7, #0
-	bl FUN_ov126_021362fc
+	bl _ZN9CUtilGame27getPendingSubstitutionCountEv
 	cmp r0, #0
 	ble _0211BC6C
 	ldr r4, _0211BE50 ; =0x00000AAA
@@ -2080,7 +2080,7 @@ _0211BC10:
 	ldr r0, _0211BE40 ; 0x02099EF0
 	add r7, r7, #1
 	ldr r0, [r0]
-	bl FUN_ov126_021362fc
+	bl _ZN9CUtilGame27getPendingSubstitutionCountEv
 	cmp r7, r0
 	blt _0211BBE8
 _0211BC6C:
@@ -2815,7 +2815,7 @@ FUN_ov82_0211c66c: ; 0x0211C66C
 	ldr r1, _0211C7E8 ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov126_021362e4
+	bl _ZN9CUtilGame23hasPendingSubstitutionsEv
 	cmp r0, #0
 	beq _0211C698
 	mov r0, r4
@@ -2870,7 +2870,7 @@ _0211C6E8:
 	cmp r1, r0
 	bne _0211C758
 	ldr r0, [r5]
-	bl FUN_ov126_021363ac
+	bl _ZN9CUtilGame20hasTeamRosterChangedEv
 	cmp r0, #0
 	beq _0211C768
 _0211C758:
@@ -3058,11 +3058,11 @@ FUN_ov82_0211c90c: ; 0x0211C90C
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, [r4]
-	bl FUN_ov126_0213629c
+	bl _ZN9CUtilGame22clearSubstitutionQueueEv
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, [r4]
-	bl FUN_ov126_0213636c
+	bl _ZN9CUtilGame22saveTeamRosterSnapshotEi
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r6
@@ -3709,7 +3709,7 @@ _0211D2D0:
 	beq _0211D330
 	ldr r0, _0211D344 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0213629c
+	bl _ZN9CUtilGame22clearSubstitutionQueueEv
 	mov r0, r6
 	mov r1, #3
 	b _0211D32C
@@ -3722,7 +3722,7 @@ _0211D300:
 	beq _0211D330
 	ldr r0, _0211D344 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0213629c
+	bl _ZN9CUtilGame22clearSubstitutionQueueEv
 	mov r0, r6
 	mov r1, #0xa
 _0211D32C:
@@ -5621,7 +5621,7 @@ _0211EDF0:
 _0211EE68:
 	ldr r0, _0211EED4 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_021362e4
+	bl _ZN9CUtilGame23hasPendingSubstitutionsEv
 	cmp r0, #0
 	beq _0211EEC0
 	mov r4, #0xe
@@ -5892,7 +5892,7 @@ _0211F220:
 	bne _0211F240
 	ldr r0, _0211F2F4 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_021362e4
+	bl _ZN9CUtilGame23hasPendingSubstitutionsEv
 	cmp r0, #0
 	beq _0211F2B8
 _0211F240:
@@ -5954,7 +5954,7 @@ FUN_ov82_0211f2fc: ; 0x0211F2FC
 	str r0, [sp, #8]
 	ldr r0, [r1]
 	mov r9, #0
-	bl FUN_ov126_021362fc
+	bl _ZN9CUtilGame27getPendingSubstitutionCountEv
 	cmp r0, #0
 	ble _0211F494
 _0211F320:
@@ -5977,12 +5977,12 @@ _0211F320:
 	mov r1, r9
 	ldr r0, [r4]
 	mov r2, r10
-	bl FUN_ov126_02136308
+	bl _ZN9CUtilGame19getSubstitutionUnitEii
 	str r0, [sp, #0x14]
 	ldr r0, [r4]
 	mov r1, r9
 	mov r2, #1
-	bl FUN_ov126_02136308
+	bl _ZN9CUtilGame19getSubstitutionUnitEii
 	ldr r1, [sp, #0x14]
 	str r0, [sp, #0xc]
 	cmp r1, #0
@@ -6051,19 +6051,19 @@ _0211F47C:
 	ldr r0, _0211F4E0 ; 0x02099EF0
 	add r9, r9, #1
 	ldr r0, [r0]
-	bl FUN_ov126_021362fc
+	bl _ZN9CUtilGame27getPendingSubstitutionCountEv
 	cmp r9, r0
 	blt _0211F320
 _0211F494:
 	ldr r4, _0211F4E0 ; 0x02099EF0
 	ldr r0, [r4]
-	bl FUN_ov126_0213633c
+	bl _ZN9CUtilGame22getSubstitutionTeamIdxEv
 	bl _Z16IsPlayCustomTeami
 	cmp r0, #0
 	addeq sp, sp, #0x64
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, [r4]
-	bl FUN_ov126_0213633c
+	bl _ZN9CUtilGame22getSubstitutionTeamIdxEv
 	ldr r1, [sp, #8]
 	add r2, r1, #0x10c
 	mov r1, r0
@@ -6353,7 +6353,7 @@ _0211F87C:
 	beq _0211F9BC
 	ldr r0, _0211F9E4 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_021363f4
+	bl _ZN9CUtilGame30buildSubstitutionQueueFromDiffEv
 	cmp r0, #0
 	mov r0, r5
 	beq _0211F8B0
@@ -6633,7 +6633,7 @@ _0211FC34:
 _0211FC60:
 	ldr r0, _0211FD80 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0213629c
+	bl _ZN9CUtilGame22clearSubstitutionQueueEv
 _0211FC6C:
 	mov r4, #1
 	mov r0, r5

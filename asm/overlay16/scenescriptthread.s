@@ -293,7 +293,7 @@
 .public FUN_0204c4cc
 .public FUN_0204c420
 .public FUN_0204c3e0
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN8CUnitMan7hasUnitEti
 .public FUN_0204fd68
 .public gActiveUnitMan
@@ -321,7 +321,7 @@
 .public FUN_0204b438
 .public FUN_0204eb00
 .public FUN_0204fda4
-.public FUN_0204fbe8
+.public _ZN11STeamRoster9getUnitNoEi
 .public FUN_0204c92c
 .public _ZN4Unit9isOnFieldEv
 .public FUN_ov126_0212ab9c
@@ -13996,7 +13996,7 @@ FUN_ov16_02109bc4: ; 0x02109BC4
 	mov r8, r1
 	mov r1, r5
 	mov r7, r2
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	add r6, sp, #0
 	mov r4, r0
 	mov r0, r6
@@ -14576,7 +14576,7 @@ FUN_ov16_0210a3a4: ; 0x0210A3A4
 	movne r6, r4
 	ldr r0, _0210A5D4 ; =gLogicThink
 	mov r1, r6
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	ldr r1, [sp, #0x10]
 	mov r8, r0
 	mov r0, r1, lsl #0x10
@@ -14595,7 +14595,7 @@ FUN_ov16_0210a3a4: ; 0x0210A3A4
 _0210A450:
 	mov r0, r8
 	sub r1, r4, #1
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r11, r0
 	ldr r0, _0210A5D4 ; =gLogicThink
 	mov r1, r6

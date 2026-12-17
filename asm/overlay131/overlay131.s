@@ -8472,11 +8472,11 @@ FUN_ov131_021421f4: ; 0x021421F4
 	ldmgtfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r6, _021422D8 ; =gLogicThink
 	mov r0, r6
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r4, r0
 	mov r0, r6
 	mov r1, #2
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r1, r0
 	mov r0, r4
 	mov r2, #0x20
@@ -8540,11 +8540,11 @@ FUN_ov131_021422e4: ; 0x021422E4
 	ldmgtfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r5, _0214239C ; =gLogicThink
 	mov r0, r5
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r4, r0
 	mov r0, r5
 	mov r1, #2
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r1, r4
 	mov r2, #0x20
 	bl MI_CpuCopy8

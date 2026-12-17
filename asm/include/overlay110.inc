@@ -56,7 +56,7 @@
 .public MIi_CpuClear16
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public FUN_0205106c
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public _Z7GetUniti
 .public _ZN4Unit9getUnitIdEv
 .public FUN_020502a8

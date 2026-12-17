@@ -121,7 +121,7 @@
 .public gRpgWorld
 .public _ZN12C3DPlaneCtrl6createEib
 .public FUN_ov16_0210eab4
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv

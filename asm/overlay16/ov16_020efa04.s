@@ -139,7 +139,7 @@ _020EFBA0:
 	ldr r0, _020EFC64 ; =gLogicThink
 	mov r1, r6
 _020EFBA8:
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r7, r0
 	b _020EFC28
 _020EFBB4:
@@ -186,7 +186,7 @@ _020EFC28:
 _020EFC40:
 	mov r0, r7
 	sub r1, r5, #1
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 _020EFC4C:
 	cmp r4, #0
 	ldrne r1, _020EFC6C ; =0x00000FFF

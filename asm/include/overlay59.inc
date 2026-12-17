@@ -20,8 +20,8 @@
 .public FUN_02050244
 .public _Z18FindActiveUnitByNoti
 .public _ZN4Unit12getRawUnitIdEv
-.public FUN_0205107c
-.public FUN_0204fbe8
+.public _ZN11CLogicThink13getTeamRosterEi
+.public _ZN11STeamRoster9getUnitNoEi
 .public _ZN4Unit8isActiveEv
 .public MI_CpuCopy8
 .public _ZN4Unit9getUnitIdEv

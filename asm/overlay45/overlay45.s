@@ -6592,7 +6592,7 @@ FUN_ov45_0211f9b8: ; 0x0211F9B8
 	mov r10, r0
 	mov r0, r11
 	mov r1, r9
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	ldr r5, _0211FA9C ; =0x51EB851F
 	mov r7, r0
 	mov r4, #0x32

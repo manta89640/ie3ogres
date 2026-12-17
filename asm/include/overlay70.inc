@@ -23,7 +23,7 @@
 .public _ZN12C3DPlaneCtrl8setAlphaEiih
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public _Z18FindActiveUnitByNoti
 .public _ZN4Unit8getSpCmdEi
 .public _ZN4Unit8getLevelEv

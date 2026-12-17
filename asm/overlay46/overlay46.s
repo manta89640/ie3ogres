@@ -8021,7 +8021,7 @@ FUN_ov46_02120ec8: ; 0x02120EC8
 	mov r9, r1
 	ldr r0, _02120F68 ; =gLogicThink
 	mov r1, r7
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	ldr r4, _02120F6C ; =gUnitMan
 	mov r8, r0
 	mov r6, r7
@@ -8029,12 +8029,12 @@ FUN_ov46_02120ec8: ; 0x02120EC8
 _02120EF0:
 	mov r0, r8
 	mov r1, r5
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	cmp r0, #0
 	beq _02120F30
 	mov r0, r8
 	mov r1, r5
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r0
 	mov r0, r4
 	bl _ZN8CUnitMan12findUnitByNoEt

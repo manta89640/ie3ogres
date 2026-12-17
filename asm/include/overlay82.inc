@@ -15,8 +15,8 @@
 .public FUN_ov1_020dba8c
 .public FUN_ov16_020f0920
 .public FUN_ov16_020f0944
-.public FUN_ov126_0213629c
-.public FUN_ov126_0213636c
+.public _ZN9CUtilGame22clearSubstitutionQueueEv
+.public _ZN9CUtilGame22saveTeamRosterSnapshotEi
 .public _Z18GetOpponentTeamIdxv
 .public FUN_0204fb8c
 .public _Z19GetTeamByWirelessIdi
@@ -28,9 +28,9 @@
 .public _ffix
 .public FUN_ov1_020db9bc
 .public _Z19IsTeamCpuControlledi
-.public FUN_0205107c
-.public FUN_0204fbe8
-.public FUN_ov126_021363f4
+.public _ZN11CLogicThink13getTeamRosterEi
+.public _ZN11STeamRoster9getUnitNoEi
+.public _ZN9CUtilGame30buildSubstitutionQueueFromDiffEv
 .public FUN_ov126_02135bfc
 .public gGameData
 .public FUN_ov1_020e6eac
@@ -65,9 +65,9 @@
 .public gAudioPlayer
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZN14CBgMenuManager4initE12EngineSelect
-.public FUN_ov126_021362e4
-.public FUN_ov126_021362fc
-.public FUN_ov126_0213633c
+.public _ZN9CUtilGame23hasPendingSubstitutionsEv
+.public _ZN9CUtilGame27getPendingSubstitutionCountEv
+.public _ZN9CUtilGame22getSubstitutionTeamIdxEv
 .public _Z16IsPlayCustomTeami
 .public GX_LoadBG3Char
 .public G2x_SetBlendBrightness_
@@ -89,7 +89,7 @@
 .public gPlayCameraMode
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov126_021363ac
+.public _ZN9CUtilGame20hasTeamRosterChangedEv
 .public ov1_020EAAB4
 .public FUN_ov126_02134088
 .public _ZN14CScreenManager15getCurSceneMainEv
@@ -172,7 +172,7 @@
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _Z19LoadPlayTeamPic2dExPKcP9SFileDatalmb
-.public FUN_ov126_02136308
+.public _ZN9CUtilGame19getSubstitutionUnitEii
 .public STD_CopyString
 .public STD_GetStringLength
 .public STD_ConcatenateString

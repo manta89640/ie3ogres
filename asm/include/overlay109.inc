@@ -50,8 +50,8 @@
 .public _ZN4Unit7getLuckEv
 .public _ZN4Unit7getGutsEv
 .public STD_TSPrintf
-.public FUN_0205107c
-.public FUN_0204fbe8
+.public _ZN11CLogicThink13getTeamRosterEi
+.public _ZN11STeamRoster9getUnitNoEi
 .public _ZN4Unit12getRawUnitIdEv
 .public _Z14GetUserTeamIdxv
 .public FUN_0204b2f4

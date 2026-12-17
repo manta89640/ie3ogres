@@ -913,7 +913,7 @@ FUN_ov65_0211ab28: ; 0x0211AB28
 	mov r9, #0
 	ldr r0, _0211ACAC ; =gLogicThink
 	mov r1, r9
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r6, #0x20
 	add r4, sp, #0
 	mov r7, r0

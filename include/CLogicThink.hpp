@@ -72,6 +72,12 @@ struct SCommandGrowthTable {
     u8 getInitialCount(u8 level);
 };
 
+struct STeamRoster {
+    u16 unitIds[16];
+
+    u16 getUnitNo(int slot);
+};
+
 struct SUnitLearnCmd {
     u16 cmdId;
     u8 flags;
@@ -122,6 +128,7 @@ public:
     /* 0x020715b4 */ void readUnitNo(void);
     SCommandGrowthTable *getCommandGrowthTable(u8 growthType);
     u8 getCommandGrowthGrade(SCommandInfo *cmdInfo, u8 useCount);
+    STeamRoster *getTeamRoster(int teamIdx);
     /* 0x0207249c */ st_team_info *getTeamInfo(int teamIdx);
     /* 0x020724b8 */ void updateKeys(u16 pressed, u16 held);
     u32 getWirelessSeed(void);

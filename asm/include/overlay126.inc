@@ -21,7 +21,7 @@
 .public FUN_0205106c
 .public FUN_02050064
 .public _ZN11CLogicThink22isWirelessBattleClientEv
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0204fc28
 .public FUN_0204da5c
 .public _ZN9CUtilGame16updateFieldUnitsEii
@@ -258,7 +258,7 @@
 .public _ZN4Unit12getCurrentStEv
 .public unk_020A0648
 .public memcmp
-.public FUN_0204fbe8
+.public _ZN11STeamRoster9getUnitNoEi
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
 .public _s32_div_f
@@ -330,3 +330,4 @@
 .public _ZN11ShootRecord14setKeeperPowerEi
 .public _ZN9CUtilGame18recordPkKickResultEi
 .public _ZN9CUtilGame15getPkKickerListEiPti
+.public _ZN9CUtilGame19addSubstitutionPairEP4UnitS1_

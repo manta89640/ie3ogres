@@ -130,8 +130,8 @@
 .public _ZN4Unit12addLockFlagsEt
 .public FUN_0204b9c4
 .public FUN_0204da5c
-.public FUN_0205107c
-.public FUN_0204fbe8
+.public _ZN11CLogicThink13getTeamRosterEi
+.public _ZN11STeamRoster9getUnitNoEi
 .public FUN_ov16_020efa04
 .public _ZN8CUnitMan20attachFieldPresencesEP18SUnitFieldPresence
 .public _ZN8CUnitMan17attachThinkStatesEP15SUnitThinkState

@@ -18,6 +18,7 @@ struct Unit;
 class CThinkManager;
 struct SThinkActionData;
 struct SCommandInfo;
+struct STeamRoster;
 
 struct SFormationSlot {
     u8 slotHeader[0x18];
@@ -217,6 +218,16 @@ public:
     void consumeUnitStamina(int costType, Unit *unit, const void *arg);
     void consumeCommandStamina(Unit *unit, s16 cmdId, ...);
 
+    BOOL addSubstitutionPair(Unit *outUnit, Unit *inUnit);
+    void clearSubstitutionQueue(void);
+    BOOL hasPendingSubstitutions(void);
+    int getPendingSubstitutionCount(void);
+    Unit *getSubstitutionUnit(int idx, BOOL isIncoming);
+    int getSubstitutionTeamIdx(void);
+    BOOL saveTeamRosterSnapshot(int teamIdx);
+    BOOL hasTeamRosterChanged(void);
+    BOOL buildSubstitutionQueueFromDiff(void);
+
     BOOL selectCpuPkCommand(int teamIdx, int *outCmd, int *outDir);
     int resolvePkCommands(u16 homeCmd, u16 awayCmd, int homeDir, int awayDir);
     void calcPkTargetPos(Unit *keeper, FieldPos *outPos, int goalSide, int kickDir);
@@ -328,7 +339,15 @@ private:
     u8 shootTeamFlagPad[2];
     int shootSelectedCmd[2];
     int cpuAntiShootDecision;
-    u8 tailDataB[0x214];
+    u8 tailDataB1[0x198];
+    Unit *subOutUnits[5];
+    Unit *subInUnits[5];
+    s8 subPairCount;
+    u8 subQueueFlag;
+    u8 subPad[2];
+    int subTeamIdx;
+    u16 savedTeamRoster[16];
+    u8 tailDataB2[0x2C];
 };
 
 int GetOpponentTeamIdxByIdx(int teamIdx);

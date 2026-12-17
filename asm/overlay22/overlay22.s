@@ -2648,7 +2648,7 @@ FUN_ov22_0211c3d4: ; 0x0211C3D4
 	ldr r7, _0211C730 ; =gLogicThink
 	mov r1, r6
 	mov r0, r7
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r9, r0
 	mov r0, r7
 	mov r1, r6

@@ -3819,13 +3819,13 @@ _0212834C:
 _02128360:
 	ldr r0, _021285B8 ; =gLogicThink
 	mov r1, #2
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r9, r0
 	b _021283B8
 _02128374:
 	mov r0, r9
 	mov r1, r5
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r6
 	bl _Z18FindActiveUnitByNoti
 	movs r4, r0
@@ -3849,14 +3849,14 @@ _021283B8:
 _021283C8:
 	ldr r0, _021285B8 ; =gLogicThink
 	ldr r1, [sp, #8]
-	bl FUN_0205107c
+	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r9, r0
 	mov r5, #0
 	b _02128428
 _021283E0:
 	mov r0, r9
 	mov r1, r5
-	bl FUN_0204fbe8
+	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r8
 	bl _Z18FindActiveUnitByNoti
 	movs r6, r0

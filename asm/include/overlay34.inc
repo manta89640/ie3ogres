@@ -1,4 +1,4 @@
-.public FUN_0205107c
+.public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0204fe48
 .public gLogicThink
 .public _ZN14CBgMenuManager11resetBoundsE12EngineSelect
