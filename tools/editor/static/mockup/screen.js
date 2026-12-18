@@ -63,7 +63,7 @@ export class Screen {
     const colors = [null, color, ...(subColors || [color, color])];
     for (const box of boxes) {
       font.drawGlyph(box.glyph, box.x, box.y, (px, py, value) => {
-        if (px >= maxWidth || py >= maxHeight) return;
+        if (px >= maxWidth || py >= maxHeight || colors[value] === false) return;
         this.plot(originX + px, originY + py, colors[value] || color);
       });
     }

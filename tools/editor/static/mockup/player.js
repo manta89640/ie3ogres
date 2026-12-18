@@ -1,6 +1,6 @@
 // Player screens of the match pause menu: status (overlay 105/109, SMStat) and hissatsu list (overlay 95, SMSpCmd).
 
-import { loadFont } from "./font.js";
+import { ALIGN_CENTER, loadFont } from "./font.js";
 import { loadPng } from "./png.js";
 import { statAt } from "./gamedata.js";
 import { tiles } from "./screen.js";
@@ -15,7 +15,6 @@ const STAT_GRID = [
 ];
 
 const png = name => loadPng(name).catch(() => null);
-const withoutRuby = text => text.replace(/\[([^/\]]*)\/[^\]]*\]/g, "$1");
 
 /* Right-aligned digits ending at tile column `right`; each digit is entries 2d, 2d+1 (1x2 tiles), or 1 tile when small. */
 function digits(screen, image, right, ty, value, max, small = false) {
@@ -46,10 +45,61 @@ async function portrait(screen, player) {
   screen.region(8, 8, 64, 64, "faceNo2D", "2D face");
 }
 
-async function name(screen, player) {
-  const font = await loadFont("FONT12");
-  screen.text(font, player.nickname || player.fullname, { originX: 72, originY: 10, maxWidth: 96, maxHeight: 16 });
-  screen.region(72, 8, 96, 16, "nickname", "Name");
+const KANJI = /[\u4E00-\u9FFF]/;
+const SPACE = "\u3000";
+const MAIN_ONLY = [false, false];
+
+/* CFontManager::getNameFurigana: each half of the furigana is kept only if that half of the name has kanji. */
+function nameFurigana(furigana, fullname) {
+  const cut = fullname.indexOf(SPACE);
+  const family = cut < 0 ? fullname : fullname.slice(0, cut), given = cut < 0 ? "" : fullname.slice(cut + 1);
+  const keepFamily = KANJI.test(family), keepGiven = cut >= 0 && KANJI.test(given);
+  const split = furigana.indexOf(SPACE);
+  const blank = text => SPACE.repeat([...text].length);
+  if (split < 0) return keepFamily ? furigana : blank(furigana);
+  const head = furigana.slice(0, split), tail = furigana.slice(split + 1);
+  return (keepFamily ? head : blank(head)) + SPACE + (keepGiven ? tail : blank(tail));
+}
+
+/* Status page (overlay 105): furigana, full name and nickname centred in a 96x40 canvas at tile (9,1), colour 3. */
+async function statusName(screen, player, palette) {
+  const [small, large] = [await loadFont("FONT8"), await loadFont("FONT12")];
+  const opts = { originX: 72, originY: 8, align: ALIGN_CENTER, maxWidth: 96, maxHeight: 40, color: palette[3], subColors: MAIN_ONLY };
+  screen.text(small, player.furiganaName, { ...opts, y: 1 });
+  screen.text(large, player.fullname, { ...opts, y: 11 });
+  screen.text(large, player.nickname, { ...opts, y: 25 });
+  screen.region(72, 8, 96, 40, "fullname", "Name");
+}
+
+/* Hissatsu page (overlay 95): lines indented to centre in 96 px, or at 3 px when the full name has 8+ characters. */
+async function hissatsuName(screen, player, palette) {
+  const [small, large] = [await loadFont("FONT8"), await loadFont("FONT12")];
+  const long = [...player.fullname].length >= 8;
+  const centre = (font, text) => (long ? 3 : Math.trunc((96 - font.textWidth(text)) / 2));
+  const opts = { originX: 72, originY: 8, maxWidth: 160, maxHeight: 40, color: palette[3], subColors: MAIN_ONLY };
+  const furigana = nameFurigana(player.furiganaName, player.fullname);
+  screen.text(small, furigana, { ...opts, y: 0, indent: centre(small, player.furiganaName) });
+  screen.text(large, player.fullname, { ...opts, y: 12, indent: centre(large, player.fullname) });
+  screen.text(large, player.nickname, { ...opts, y: 28, indent: Math.trunc((96 - large.textWidth(player.nickname)) / 2) });
+  screen.region(72, 8, 96, 40, "fullname", "Name");
+}
+
+/* Graphics::DrawTextTileWithRuby as overlay 105 calls it: left-aligned from (4,2), ruby centred over its kanji. */
+async function rubyText(screen, text, originX, originY, width, height, color) {
+  const [small, large] = [await loadFont("FONT8"), await loadFont("FONT12")];
+  const lineHeight = small.cellHeight + large.cellHeight + 2;
+  text.split("\n").forEach((line, row) => {
+    let x = 4;
+    const y = 2 + row * lineHeight;
+    for (const part of line.matchAll(/\[([^/\]]*)\/([^\]]*)\]|([^[]+)/g)) {
+      const base = part[1] ?? part[3], ruby = part[2];
+      const opts = { originX, originY, maxWidth: width, maxHeight: height, color, subColors: MAIN_ONLY };
+      screen.text(large, base, { ...opts, indent: x, y: y + small.cellHeight });
+      const w = large.textWidth(base) + 1;
+      if (ruby) screen.text(small, ruby, { ...opts, indent: Math.max(0, x + Math.trunc((w - small.textWidth(ruby)) / 2)), y });
+      x += w;
+    }
+  });
 }
 
 async function gpTp(screen, player, level, labels, gpDigits, tpDigits) {
@@ -70,7 +120,7 @@ async function drawStatus(screen, player, level) {
   ]);
   screen.blit(bg, { opaque: true });
   await portrait(screen, player);
-  await name(screen, player);
+  await statusName(screen, player, bg.palette);
   if (POSITION_CELL[player.position] !== undefined) tiles(screen, f09, POSITION_CELL[player.position] * 8, 26, 0, 4, 2);
   screen.region(208, 0, 32, 16, "position", "Position");
   tiles(screen, f12, player.gender === 2 ? 4 : 0, 21, 2, 2, 2);
@@ -87,9 +137,8 @@ async function drawStatus(screen, player, level) {
     screen.region((right - 11) * 8, ty * 8, 96, 16, `${key}Lv1`, label);
   }
   if (player.description) {
-    const font = await loadFont("FONT12");
-    screen.text(font, withoutRuby(player.description), { originX: 12, originY: 150, maxWidth: 232, maxHeight: 40, lineSpacing: 2 });
-    screen.region(8, 144, 240, 44, "description", "Description");
+    await rubyText(screen, player.description, 16, 144, 224, 48, bg.palette[3]);
+    screen.region(16, 144, 224, 48, "description", "Description");
   }
 }
 
@@ -99,7 +148,7 @@ async function drawHissatsu(screen, player, level) {
   const element = player.element >= 1 && player.element <= 4 ? await png(`${CMD}Z0${player.element - 1}.png`) : null;
   screen.blit(img.BG00, { opaque: true });
   await portrait(screen, player);
-  await name(screen, player);
+  await hissatsuName(screen, player, img.BG00.palette);
   tiles(screen, img.I00, 0, 22, 0, 2, 2);
   digits(screen, img.N02, 25, 0, level, 99);
   if (POSITION_CELL[player.position] !== undefined) tiles(screen, img.I03, POSITION_CELL[player.position] * 8, 26, 0, 4, 2);
