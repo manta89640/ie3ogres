@@ -4,8 +4,8 @@ from pathlib import Path
 
 LOGIC = Path(__file__).resolve().parents[2] / "files" / "data_iz" / "logic"
 
-STAT_NAMES = [("shoot", "Shoot"), ("dribble", "Dribble"), ("defense", "Defense"), ("pass", "Pass"),
-              ("speed", "Speed"), ("guts", "Guts"), ("luck", "Luck")]
+STAT_NAMES = [("shoot", "Kick"), ("dribble", "Body"), ("defense", "Guard"), ("pass", "Control"),
+              ("speed", "Speed"), ("guts", "Guts"), ("luck", "Stamina")]
 
 
 def _stat_schema():

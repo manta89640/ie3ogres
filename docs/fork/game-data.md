@@ -39,7 +39,7 @@ Each player is one row in four parallel tables: `unitno.json`, `unitbase.json`, 
 |---|---|
 | 0x00 | GP: u16 Lv1, u16 Lv99, u8 curve, 3 pad |
 | 0x08 | TP: same |
-| 0x10 | 7 stats (shoot, dribble, defense, pass, speed, guts, luck): u8 Lv1, u8 Lv99, u8 curve, pad |
+| 0x10 | 7 stats (shoot, dribble, defense, pass, speed, guts, luck = on screen Kick, Body, Guard, Control, Speed, Guts, Stamina): u8 Lv1, u8 Lv99, u8 curve, pad |
 | 0x2C | 4 learned hissatsu: u16 command, u8 level (1..99; 100 = event only; 0 = empty), u8 start grade |
 | 0x3C | u16 training cap on the stat total (0 = none) |
 | 0x3E | AI shoot/pass/skill/move rates, each followed by a signed per-level step (move has pad) |
