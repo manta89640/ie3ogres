@@ -17,14 +17,16 @@ sys.path.insert(0, str(EDITOR))
 
 from actscript.store import Store  # noqa: E402
 from gamedata import GameData  # noqa: E402
-from nitro import api, author  # noqa: E402
+from nitro import api, author, nsbmd  # noqa: E402
 
 DATA = ROOT / "files" / "data_iz"
 ACT = 109990
 NAME = "技テスト１"
 DESCRIPTION = "けりあげたボールを青い[流星/りゅうせい]に\n変え、ドラゴンとペンギンをしたがえてシュート！"
-FRAMES = 200
-CUTS = [("00", 0, 60), ("01", 60, 110), ("02", 110, 200)]
+FRAMES = 140
+CUTS = [("00", 0, 30), ("01", 30, 66), ("02", 66, 96), ("03", 96, 140)]
+# Beats: flick contact, leap, ignition, strike contact, hit-stop end, impact in the goal.
+FLICK, LEAP, IGNITE, STRIKE, RELEASE, IMPACT = 13, 31, 44, 70, 76, 112
 GOAL_Z = 420.0
 
 # Effect pacs of this act: eff<act*100+n>, and the meshes they borrow.
@@ -35,24 +37,32 @@ MESH_SOURCES = {METEOR: "eff10050001", DRAGON: "eff10005010", PENGUINS: "eff1006
 # ---------------------------------------------------------------- choreography
 
 def ball_path(f):
-    """World position of the ball centre at frame f: at the right foot, flicked up at 19, struck at 116."""
+    """World position of the ball centre at frame f."""
     rest = [-2.3, 2.2, 3.0]
     apex = [-1.2, 70.0, 4.0]
-    if f <= 19:
+    goal = [1.5, 9.0, GOAL_Z]
+    if f <= FLICK:
         return rest
-    if f <= 60:
-        u = (f - 19) / 41
-        rise = 1 - (1 - u) ** 2
-        return [rest[0] + (apex[0] - rest[0]) * u, rest[1] + (apex[1] - rest[1]) * rise, rest[2] + (apex[2] - rest[2]) * u]
-    if f <= 116:
-        return [apex[0], apex[1] + 1.5 * math.sin((f - 60) / 9), apex[2]]
-    u = min(1.0, (f - 116) / 54)
-    return [apex[0] + 3 * math.sin(u * math.pi), apex[1] + (8 - apex[1]) * u + 20 * math.sin(u * math.pi) * (1 - u), apex[2] + (GOAL_Z - apex[2]) * u]
+    if f <= 30:
+        u = 1 - (1 - (f - FLICK) / (30 - FLICK)) ** 3
+        return [rest[k] + (apex[k] - rest[k]) * u for k in range(3)]
+    if f <= RELEASE:
+        bob = 1.2 * math.sin((min(f, STRIKE) - 30) / 6)
+        return [apex[0], apex[1] + bob, apex[2]]
+    if f <= IMPACT:
+        u = (f - RELEASE) / (IMPACT - RELEASE)
+        start = [apex[0], apex[1] + 1.2 * math.sin((STRIKE - 30) / 6), apex[2]]
+        return [start[k] + (goal[k] - start[k]) * u + (6 * math.sin(u * math.pi) if k == 1 else 0) for k in range(3)]
+    return [goal[0], goal[1], goal[2] + 12 * (1 - 0.5 ** ((f - IMPACT) / 3))]
 
 
 def ball_track():
     t = [ball_path(f) for f in range(FRAMES)]
-    spin = [author.euler([(-14 * max(0, f - 22)) % 360, 0, 0]) for f in range(FRAMES)]
+    angle, spin = 0.0, []
+    for f in range(FRAMES):
+        speed = 0 if f < FLICK or STRIKE <= f < RELEASE or f >= IMPACT else 30 if f >= RELEASE else 16
+        angle -= speed
+        spin.append(author.euler([angle % 360, 0, 0]))
     return t, spin
 
 
@@ -66,35 +76,36 @@ STANCE = {
 # (frame, waist height offset, {joint: euler}): joints not named keep the previous key's value.
 POSE_KEYS = [
     (0, -0.8, {}),
-    (10, -0.8, {}),
-    (16, -0.6, {"leg1R": [25, 0, -4], "leg2R": [55, 0, 0], "leg3R": [-5, 0, 0], "chest": [0, 0, 0],
-                "arm1L": [0, 10, -35], "arm1R": [0, -10, 35], "head": [-5, 0, 0]}),
-    (19, -0.4, {"leg1R": [-40, 0, -4], "leg2R": [20, 0, 0], "leg3R": [-30, 0, 0]}),
-    (23, -0.3, {"leg1R": [-75, 0, -4], "leg2R": [20, 0, 0], "leg3R": [-40, 0, 0], "chest": [-8, 0, 0], "head": [-25, 0, 0]}),
-    (34, -0.8, {"leg1R": [-15, 0, -4], "leg2R": [25, 0, 0], "leg3R": [-10, 0, 0], "chest": [-5, 0, 0], "head": [-40, 0, 0],
-                "arm1L": [0, 10, -65], "arm1R": [0, -10, 65]}),
-    (48, -1.2, {"head": [-45, 0, 0]}),
-    (58, -3.5, {"waist": [20, 0, 0], "chest": [15, 0, 0], "leg1L": [-55, 0, 4], "leg2L": [95, 0, 0], "leg3L": [-40, 0, 0],
-                "leg1R": [-55, 0, -4], "leg2R": [95, 0, 0], "leg3R": [-40, 0, 0], "arm1L": [0, 45, -55], "arm1R": [0, -45, 55],
-                "head": [-25, 0, 0]}),
-    (66, 16, {"waist": [-5, 0, 0], "chest": [-10, 0, 0], "leg1L": [10, 0, 2], "leg2L": [5, 0, 0], "leg3L": [20, 0, 0],
-              "leg1R": [10, 0, -2], "leg2R": [5, 0, 0], "leg3R": [20, 0, 0], "arm1L": [0, -10, 60], "arm1R": [0, 10, -60],
+    (6, -0.8, {}),
+    (10, -0.6, {"leg1R": [25, 0, -4], "leg2R": [55, 0, 0], "leg3R": [-5, 0, 0], "chest": [0, 0, 0],
+                "arm1L": [0, 10, -35], "arm1R": [0, -10, 35]}),
+    (FLICK, -0.4, {"leg1R": [-40, 0, -4], "leg2R": [20, 0, 0], "leg3R": [-30, 0, 0]}),
+    (16, -0.3, {"leg1R": [-75, 0, -4], "leg2R": [20, 0, 0], "leg3R": [-40, 0, 0], "chest": [-8, 0, 0], "head": [-25, 0, 0]}),
+    (22, -1.5, {"leg1R": [-20, 0, -4], "leg2R": [40, 0, 0], "leg3R": [-15, 0, 0], "head": [-40, 0, 0],
+                "arm1L": [0, 10, -60], "arm1R": [0, -10, 60]}),
+    (29, -4.0, {"waist": [22, 0, 0], "chest": [18, 0, 0], "leg1L": [-60, 0, 4], "leg2L": [100, 0, 0], "leg3L": [-45, 0, 0],
+                "leg1R": [-60, 0, -4], "leg2R": [100, 0, 0], "leg3R": [-45, 0, 0], "arm1L": [0, 50, -50], "arm1R": [0, -50, 50],
+                "head": [-30, 0, 0]}),
+    (LEAP, -3.8, {}),
+    (36, 22, {"waist": [-5, 0, 0], "chest": [-10, 0, 0], "leg1L": [10, 0, 2], "leg2L": [5, 0, 0], "leg3L": [25, 0, 0],
+              "leg1R": [10, 0, -2], "leg2R": [5, 0, 0], "leg3R": [25, 0, 0], "arm1L": [0, -10, 70], "arm1R": [0, 10, -70],
               "head": [-35, 0, 0]}),
-    (84, 46, {"waist": [-10, 0, 0], "leg1L": [-60, 0, 6], "leg2L": [100, 0, 0], "leg1R": [-60, 0, -6], "leg2R": [100, 0, 0],
-              "arm1L": [0, 0, 25], "arm1R": [0, 0, -25], "head": [-30, 0, 0]}),
-    (98, 48, {"waist": [-35, 0, 0], "leg1L": [-70, 0, 6], "leg2L": [40, 0, 0], "leg1R": [20, 0, -6], "leg2R": [50, 0, 0],
+    (IGNITE, 47, {"waist": [-10, 0, 0], "leg1L": [-60, 0, 6], "leg2L": [100, 0, 0], "leg1R": [-60, 0, -6], "leg2R": [100, 0, 0],
+                  "arm1L": [0, 0, 25], "arm1R": [0, 0, -25], "head": [-30, 0, 0]}),
+    (54, 48, {"waist": [-35, 0, 0], "leg1L": [-70, 0, 6], "leg2L": [40, 0, 0], "leg1R": [20, 0, -6], "leg2R": [50, 0, 0],
               "arm1L": [0, 0, -20], "arm1R": [0, 0, 20]}),
-    (108, 49, {"waist": [-80, 0, 0], "leg1L": [-100, 0, 6], "leg2L": [10, 0, 0], "leg1R": [25, 0, -6], "leg2R": [70, 0, 0],
-               "arm1L": [0, 0, -50], "arm1R": [0, 0, 50], "head": [10, 0, 0]}),
-    (113, 50, {"waist": [-100, 0, 0], "leg1L": [10, 0, 6], "leg2L": [30, 0, 0], "leg1R": [-25, 0, -6], "leg2R": [35, 0, 0]}),
-    (116, 50, {"waist": [-110, 0, 0], "leg1R": [-55, 0, -6], "leg2R": [0, 0, 0], "leg3R": [-20, 0, 0]}),
-    (122, 48, {"waist": [-125, 0, 0], "leg1R": [-75, 0, -6], "leg2R": [10, 0, 0]}),
-    (140, 22, {"waist": [-60, 0, 0], "leg1R": [-30, 0, -4], "leg2R": [30, 0, 0], "leg1L": [-30, 0, 4], "leg2L": [30, 0, 0],
-               "head": [-10, 0, 0]}),
-    (156, -2.5, {"waist": [15, 0, 0], "chest": [15, 0, 0], "leg1L": [-50, 0, 4], "leg2L": [90, 0, 0], "leg3L": [-35, 0, 0],
+    (63, 49, {"waist": [-80, 0, 0], "leg1L": [-100, 0, 6], "leg2L": [10, 0, 0], "leg1R": [25, 0, -6], "leg2R": [70, 0, 0],
+              "arm1L": [0, 0, -50], "arm1R": [0, 0, 50], "head": [10, 0, 0]}),
+    (67, 50, {"waist": [-100, 0, 0], "leg1L": [10, 0, 6], "leg2L": [30, 0, 0], "leg1R": [-25, 0, -6], "leg2R": [35, 0, 0]}),
+    (STRIKE, 50, {"waist": [-110, 0, 0], "leg1R": [-55, 0, -6], "leg2R": [0, 0, 0], "leg3R": [-20, 0, 0]}),
+    (RELEASE, 50, {}),
+    (82, 47, {"waist": [-125, 0, 0], "leg1R": [-75, 0, -6], "leg2R": [10, 0, 0]}),
+    (96, 22, {"waist": [-60, 0, 0], "leg1R": [-30, 0, -4], "leg2R": [30, 0, 0], "leg1L": [-30, 0, 4], "leg2L": [30, 0, 0],
+              "head": [-10, 0, 0]}),
+    (108, -2.5, {"waist": [15, 0, 0], "chest": [15, 0, 0], "leg1L": [-50, 0, 4], "leg2L": [90, 0, 0], "leg3L": [-35, 0, 0],
                  "leg1R": [-50, 0, -4], "leg2R": [90, 0, 0], "leg3R": [-35, 0, 0], "arm1L": [0, 20, -50], "arm1R": [0, -20, 50],
                  "head": [0, 0, 0]}),
-    (172, -0.8, dict(STANCE, head=[0, 0, 0])),
+    (122, -0.8, dict(STANCE, head=[0, 0, 0])),
 ]
 
 
@@ -126,23 +137,44 @@ def player_nsbca(body_nodes):
     return author.build_nsbca("pcm", FRAMES, joints)
 
 
+def orbit(f, start, end, a0, a1, radius, height, centre):
+    u = author.smooth((f - start) / (end - start))
+    a = math.radians(a0 + (a1 - a0) * u)
+    return [centre[0] + radius * math.sin(a), height, centre[2] + radius * math.cos(a)]
+
+
 def camera_nsbca(rig_nodes):
+    """Four cuts: feet close-up tilting after the ball, worm's-eye leap and orbit, strike close-up and chase,
+    reverse shot from the goal mouth."""
     ball = [ball_path(f) for f in range(FRAMES)]
-    eye_keys = [(0, [26, 7, 30]), (12, [16, 4, 22]), (24, [14, 6, 22]), (40, [24, 14, 28]), (59, [26, 22, 28]),
-                (60, [-26, 4, -26]), (108, [-18, 8, -32]),
-                (110, [30, 74, -12]), (118, [28, 76, -10])]
-    look_keys = [(0, [0, 9, 0]), (12, [-2, 4, 2]), (24, [-2, 8, 3]), (40, [0, 30, 4]), (59, [0, 56, 4]),
-                 (60, [0, 48, 4]), (108, [0, 72, 4]),
-                 (110, [0, 68, 2]), (118, [0, 70, 6])]
-    eye = author.track(eye_keys, FRAMES)
-    look = author.track(look_keys, FRAMES)
-    for f in range(118, FRAMES):
+    eye, look = [], []
+    for f in range(FRAMES):
         b = ball[f]
-        u = author.smooth(min(1.0, (f - 118) / 12))
-        chase_eye = [b[0] + 30, b[1] + 22, b[2] - 85] if f < 168 else [40, 26, GOAL_Z - 120]
-        chase_look = [b[0], b[1], b[2] + 40] if f < 168 else [0, 10, GOAL_Z + 10]
-        eye[f] = [a + (c - a) * u for a, c in zip(eye[117], chase_eye)]
-        look[f] = [a + (c - a) * u for a, c in zip(look[117], chase_look)]
+        if f < 30:
+            u = author.smooth(max(0.0, (f - 14) / 16))
+            eye.append([16 + 6 * u, 4 + 8 * u, 22 + 6 * u])
+            look.append([-2, 4 + (b[1] - 4) * u * 0.8, 2 + 2 * u])
+        elif f < IGNITE:
+            u = author.smooth((f - 30) / (IGNITE - 30))
+            eye.append([-20 + 4 * u, 3 + 10 * u, -18 - 4 * u])
+            look.append([0, 26 + 42 * u, 4])
+        elif f < 66:
+            eye.append(orbit(f, IGNITE, 66, -150, -70, 42, 60 + 8 * author.smooth((f - IGNITE) / 22), [0, 0, 4]))
+            look.append([-1, 66, 4])
+        elif f < RELEASE:
+            u = (f - 66) / (RELEASE - 66)
+            eye.append([28 - 6 * u, 74, -8 + 2 * u])
+            look.append([-1, 69, 4])
+        elif f < 96:
+            u = author.smooth(min(1.0, (f - RELEASE) / 6))
+            near = [22, 75, -6]
+            chase = [b[0] + 24, b[1] + 14, b[2] - 60]
+            eye.append([near[k] + (chase[k] - near[k]) * u for k in range(3)])
+            look.append([b[0], b[1], b[2] + 30 * u])
+        else:
+            eye.append([-16, 12, GOAL_Z + 34])
+            target = b if f <= IMPACT else ball[IMPACT]
+            look.append([target[0], target[1] + 2, target[2]])
     joints = []
     for node in rig_nodes:
         if node["name"] == "eye":
@@ -155,13 +187,29 @@ def camera_nsbca(rig_nodes):
 
 
 HIDDEN = [0.0, 0.0, 0.0]
+WHITE_TEXTURES = {"eff100500_03", "eff100500_06", "eff100500_10"}
 GLOW = 12 | 20 << 5 | 31 << 10  # light blue emission (BGR555) on the meteor's materials
 
 
+def meteor_size(f):
+    """Ignition pop at the leap's peak, a pulse on the strike, gone on impact."""
+    if f < IGNITE or f >= IMPACT + 4:
+        return 0.0
+    if f < IGNITE + 6:
+        return 1.3 * (f - IGNITE) / 6
+    if f < IGNITE + 10:
+        return 1.3 - 0.3 * (f - IGNITE - 6) / 4
+    if STRIKE <= f < RELEASE:
+        return 1.0 + 0.35 * math.sin(math.pi * (f - STRIKE) / (RELEASE - STRIKE))
+    if f >= IMPACT:
+        return 1.0 + (f - IMPACT) * 0.6
+    return 1.0
+
+
 def meteor_nsbca(nodes):
-    """Blue sphere on the ball from the leap's peak, flares around it, stars flung out behind it."""
+    """Blue sphere on the ball from the ignition, flares around it, stars streaming behind it in flight."""
     ball = [ball_path(f) for f in range(FRAMES)]
-    grow = author.track([(0, 0.0), (78, 0.0), (96, 1.0)], FRAMES)
+    grow = [meteor_size(f) for f in range(FRAMES)]
     joints = []
     star_index = 0
     for i, node in enumerate(nodes):
@@ -171,63 +219,107 @@ def meteor_nsbca(nodes):
             s = [[1.0, 1.0, 1.0]] * FRAMES
         elif name == "a_16_space_01":
             t = ball
-            r = [author.euler([0, (f * 7) % 360, (f * 3) % 360]) for f in range(FRAMES)]
-            s = [[0.026 * g * (1 + 0.06 * math.sin(f / 3))] * 3 for f, g in enumerate(grow)]
+            r = [author.euler([0, (f * 9) % 360, (f * 4) % 360]) for f in range(FRAMES)]
+            s = [[0.026 * g * (1 + 0.06 * math.sin(f / 2))] * 3 for f, g in enumerate(grow)]
         elif name.startswith("c_") and node["s"][0] < 0.5:
             t = ball
-            r = [author.euler([0, 0, (f * (5 + i) + i * 40) % 360]) for f in range(FRAMES)]
+            r = [author.euler([0, 0, (f * (7 + i) + i * 40) % 360]) for f in range(FRAMES)]
             s = [[0.4 * g] * 3 for g in grow]
         elif name.startswith("s_"):
             k = star_index
             star_index += 1
-            out = []
-            sizes = []
+            out, sizes = [], []
             for f in range(FRAMES):
-                age = (f - 96 - 7 * k) % 36 if f >= 96 + 7 * k else None
-                if age is None:
+                life = 24
+                if f < RELEASE or f >= IMPACT + life:
                     out.append(ball[f])
                     sizes.append(HIDDEN)
                     continue
-                born = ball[max(0, f - age)]
+                age = (f - RELEASE + 2 * k) % life
+                born = ball[max(RELEASE, min(IMPACT, f - age))]
                 ang = k * 2.4
-                out.append([born[0] + math.cos(ang) * age * 0.9, born[1] + math.sin(ang) * age * 0.9 + 2, born[2] - age * 1.2])
-                sizes.append([5.0 * (1 - age / 36) ** 0.5] * 3)
+                out.append([born[0] + math.cos(ang) * age * 1.1, born[1] + math.sin(ang) * age * 1.1 + 2, born[2] - age * 0.6])
+                sizes.append([5.0 * (1 - age / life) ** 0.5] * 3)
             t, s = out, sizes
             r = [author.euler([0, 0, (f * 9 + k * 30) % 360]) for f in range(FRAMES)]
         elif name == "b_star_a01":
             t = ball
-            r = [author.euler([0, (f * 4) % 360, 0]) for f in range(FRAMES)]
-            s = [[0.28 * g] * 3 if f >= 110 else HIDDEN for f, g in enumerate(grow)]
+            r = [author.euler([0, (f * 6) % 360, 0]) for f in range(FRAMES)]
+            s = [HIDDEN] * FRAMES
         joints.append({"t": t, "r": r, "s": s})
     return author.build_nsbca("meteor", FRAMES, joints)
 
 
+def swap_red_blue(c):
+    return (c & 0x83E0) | (c & 31) << 10 | (c >> 10) & 31
+
+
+def blue_flares(model_bytes: bytes) -> bytes:
+    """Swaps red and blue in every palette but the sphere's (orange fire becomes blue), once per palette range."""
+    from nitro import nsbtx
+
+    data = bytearray(model_bytes)
+    tex0 = nsbtx.read_tex0(bytes(data), nsbtx.find_tex0(bytes(data)))
+    starts = sorted(set(tex0["palettes"].values())) + [tex0["palSize"]]
+    sphere = tex0["palettes"]["s_cross_01"]
+    for begin, end in zip(starts, starts[1:]):
+        if begin == sphere:
+            continue
+        for at in range(tex0["palData"] + begin, tex0["palData"] + end, 2):
+            struct.pack_into("<H", data, at, swap_red_blue(struct.unpack_from("<H", data, at)[0]))
+    for model in nsbmd.parse(bytes(data))["models"]:
+        for shape in model["shapes"]:
+            pos, dl = 0, shape["dl"]
+            while pos + 4 <= len(dl):
+                ops = dl[pos : pos + 4]
+                pos += 4
+                for op in ops:
+                    if op == 0x20:
+                        at = shape["dlAt"] + pos
+                        struct.pack_into("<I", data, at, swap_red_blue(struct.unpack_from("<I", data, at)[0] & 0x7FFF))
+                    pos += 4 * nsbmd.GX_ARGS[op]
+    return bytes(data)
+
+
 def opaque_materials(source_pac: Path) -> bytes:
-    """The source's NSBMA with every material held at full alpha and its own colours, over our frame count."""
+    """The source's NSBMA held at full alpha with a light blue glow; materials on white palettes, which take
+    their colour from the material, get red and blue swapped too."""
     from effects import nsbma
 
+    model = api.model_json(str((source_pac / "01.nsbmd").relative_to(DATA)))
+    white = {m["name"] for m in model["materials"] if m["texture"] and m["texture"]["name"] in WHITE_TEXTURES}
     doc = nsbma.decode((source_pac / "04.nsbma").read_bytes())
     anim = doc["anims"][0]
     anim["frames"] = FRAMES
     for mat in anim["materials"]:
         for channel in ("diffuse", "ambient", "specular", "emission", "alpha"):
             track = mat[channel]
-            value = 31 if channel == "alpha" else track.get("const", (track.get("data") or [0])[0])
-            if channel == "emission":
-                value = GLOW
+            value = 31 if channel == "alpha" else GLOW if channel == "emission" else track.get("const", (track.get("data") or [0])[0])
+            if channel in ("diffuse", "ambient") and mat["name"] in white:
+                value = swap_red_blue(value)
             mat[channel] = {"info": 0x2000 | FRAMES, "const": value}
     return nsbma.encode(doc)
 
 
 def follow(f, offset, lag):
-    b = ball_path(max(116, f - lag))
+    b = ball_path(min(IMPACT, max(RELEASE, f - lag)))
     return [b[0] + offset[0], b[1] + offset[1], b[2] + offset[2]]
 
 
+def burst(f, start, size):
+    """Pops out with an overshoot after the release and vanishes at the impact."""
+    if f < start or f >= IMPACT:
+        return 0.0
+    u = (f - start) / 6
+    if u < 1:
+        return size * 1.2 * u
+    return size * max(1.0, 1.2 - 0.4 * (u - 1))
+
+
 def dragon_nsbca(nodes):
-    appear = author.track([(0, 0.0), (114, 0.0), (126, 0.55), (172, 0.55), (180, 0.0)], FRAMES)
+    appear = [burst(f, RELEASE + 2, 0.55) for f in range(FRAMES)]
     joints = []
-    for i, node in enumerate(nodes):
+    for node in nodes:
         name = node["name"]
         t, r = [node["t"]] * FRAMES, [node["r"]] * FRAMES
         s = [[1.0, 1.0, 1.0]] * FRAMES
@@ -236,9 +328,9 @@ def dragon_nsbca(nodes):
             s = [[a, a, a] for a in appear]
         elif name.startswith("c") and name[1:].isdigit() and name != "c0":
             n = int(name[1:])
-            r = [author.mul3(author.euler([0, 18 * math.sin(f / 5 - n * 0.9), 0]), node["r"]) for f in range(FRAMES)]
+            r = [author.mul3(author.euler([0, 18 * math.sin(f / 3 - n * 0.9), 0]), node["r"]) for f in range(FRAMES)]
         elif name == "jaw":
-            r = [author.mul3(author.euler([0, 0, -20 - 15 * math.sin(f / 4)]), node["r"]) for f in range(FRAMES)]
+            r = [author.mul3(author.euler([0, 0, -20 - 15 * math.sin(f / 3)]), node["r"]) for f in range(FRAMES)]
         elif name == "move_back":
             s = [HIDDEN] * FRAMES
         joints.append({"t": t, "r": r, "s": s})
@@ -250,7 +342,7 @@ FLOCK = {"penguin6": [-12, -8, 2], "penguin1": [-6, -10, -8], "penguin2": [-20, 
 
 
 def penguin_nsbca(nodes):
-    appear = author.track([(0, 0.0), (118, 0.0), (128, 1.3), (172, 1.3), (180, 0.0)], FRAMES)
+    appear = [burst(f, RELEASE + 5, 1.3) for f in range(FRAMES)]
     joints = []
     for node in nodes:
         name = node["name"]
@@ -261,11 +353,11 @@ def penguin_nsbca(nodes):
         elif name in FLOCK:
             k = list(FLOCK).index(name)
             off = FLOCK[name]
-            t = [[v / max(a, 0.01) for v in follow(f, [off[0], off[1] + 1.5 * math.sin(f / 4 + k), off[2]], 1)]
+            t = [[v / max(a, 0.01) for v in follow(f, [off[0], off[1] + 1.5 * math.sin(f / 3 + k), off[2]], 1)]
                  for f, a in enumerate(appear)]
-            r = [author.euler([90, 0, 8 * math.sin(f / 3 + k)]) for f in range(FRAMES)]
+            r = [author.euler([90, 0, 8 * math.sin(f / 2 + k)]) for f in range(FRAMES)]
         elif name == "kuchi":
-            r = [author.mul3(author.euler([-25 * max(0, math.sin(f / 3)), 0, 0]), node["r"]) for f in range(FRAMES)]
+            r = [author.mul3(author.euler([-25 * max(0, math.sin(f / 2)), 0, 0]), node["r"]) for f in range(FRAMES)]
         joints.append({"t": t, "r": r, "s": s})
     return author.build_nsbca("penguins", FRAMES, joints)
 
@@ -337,7 +429,10 @@ def build_effect_pacs():
         code = ACT * 100 + n
         pac = DATA / "effect3d" / "eff" / f"eff{code:08d}.pac"
         materials = ("04.nsbma", opaque_materials(src)) if (src / "04.nsbma").exists() else ("04.bin", b"")
-        write_pac(pac, [("00.efct", (src / "00.efct").read_bytes()), ("01.nsbmd", (src / "01.nsbmd").read_bytes()),
+        model = (src / "01.nsbmd").read_bytes()
+        if n == METEOR:
+            model = blue_flares(model)
+        write_pac(pac, [("00.efct", (src / "00.efct").read_bytes()), ("01.nsbmd", model),
                         ("02.ctb", clips("ef")), ("03.nsbca", builders[n](nodes)),
                         materials, ("05.bin", b""), ("06.bin", b"")])
         entries.append({"code": code, "file": pac.name})
@@ -381,7 +476,7 @@ def act_script(command_id):
     nameplate_create 0, L1, L3
     nameplate_show 1
     setup_end &
-    set &L2, sub(op_4005("02_cm"), 10)
+    set &L2, sub(op_4005("03_cm"), 12)
     fade_in 1 &
     play_se 2, 415 &
     timeline 0 {{
@@ -390,8 +485,8 @@ def act_script(command_id):
             play_ball_clip 0, "00_bl" &
             op_3048 "00_cm" &
         }}
-        at_frame 24 {{
-            move_sprite 0, 128, 162, 20
+        at_frame 8 {{
+            move_sprite 0, 128, 162, 14
         }}
     }}
     timeline 0 {{
@@ -412,8 +507,18 @@ def act_script(command_id):
             play_effect_clip 3, "02_ef", 2 &
             op_3048 "02_cm" &
         }}
-        at_frame 60 {{
-            move_sprite 0, -104, 162, 20
+    }}
+    timeline 0 {{
+        at_frame 0 {{
+            play_player_clip L1, 0, "03_at_s0" &
+            play_ball_clip 0, "03_bl" &
+            play_effect_clip 1, "03_ef", 2 &
+            play_effect_clip 2, "03_ef", 2 &
+            play_effect_clip 3, "03_ef", 2 &
+            op_3048 "03_cm" &
+        }}
+        at_frame 4 {{
+            move_sprite 0, -104, 162, 12
         }}
         at_frame L2 {{
             fade_out 1
