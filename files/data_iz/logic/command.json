@@ -215,16 +215,16 @@
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 40,
+      "power": 60,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 1,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -234,7 +234,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 201,
       "reserved15": [
         0,
         0,
@@ -242,38 +242,7 @@
       ],
       "nameStrIdx": 8,
       "descStrIdx": 9,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 10,
-      "descStrIdx": 11,
-      "actCode": 0,
+      "actCode": 109990,
       "actCodeAlt": 0
     },
     {
@@ -401,6 +370,37 @@
       "actCodeAlt": 0
     },
     {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 20,
+      "descStrIdx": 21,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
       "category": 2,
       "stCost": 5,
       "reserved02": [
@@ -426,8 +426,8 @@
         0,
         0
       ],
-      "nameStrIdx": 20,
-      "descStrIdx": 21,
+      "nameStrIdx": 22,
+      "descStrIdx": 23,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -457,45 +457,14 @@
         0,
         0
       ],
-      "nameStrIdx": 22,
-      "descStrIdx": 23,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 2,
-      "stCost": 5,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
       "nameStrIdx": 24,
       "descStrIdx": 25,
       "actCode": 0,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 2,
+      "stCost": 5,
       "reserved02": [
         0,
         0
@@ -711,7 +680,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 3,
+      "category": 0,
       "stCost": 0,
       "reserved02": [
         0,
@@ -738,6 +707,37 @@
       ],
       "nameStrIdx": 40,
       "descStrIdx": 41,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 3,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 42,
+      "descStrIdx": 43,
       "actCode": 20000,
       "actCodeAlt": 0
     },
@@ -767,8 +767,8 @@
         0,
         0
       ],
-      "nameStrIdx": 42,
-      "descStrIdx": 43,
+      "nameStrIdx": 44,
+      "descStrIdx": 45,
       "actCode": 20010,
       "actCodeAlt": 0
     },
@@ -798,8 +798,8 @@
         0,
         0
       ],
-      "nameStrIdx": 44,
-      "descStrIdx": 45,
+      "nameStrIdx": 46,
+      "descStrIdx": 47,
       "actCode": 20020,
       "actCodeAlt": 0
     },
@@ -829,40 +829,9 @@
         0,
         0
       ],
-      "nameStrIdx": 46,
-      "descStrIdx": 47,
-      "actCode": 20030,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
       "nameStrIdx": 48,
       "descStrIdx": 49,
-      "actCode": 0,
+      "actCode": 20030,
       "actCodeAlt": 0
     },
     {
@@ -1021,6 +990,37 @@
       "actCodeAlt": 0
     },
     {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 60,
+      "descStrIdx": 61,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
       "category": 4,
       "stCost": 0,
       "reserved02": [
@@ -1046,8 +1046,8 @@
         0,
         0
       ],
-      "nameStrIdx": 60,
-      "descStrIdx": 61,
+      "nameStrIdx": 62,
+      "descStrIdx": 63,
       "actCode": 21000,
       "actCodeAlt": 0
     },
@@ -1077,40 +1077,9 @@
         0,
         0
       ],
-      "nameStrIdx": 62,
-      "descStrIdx": 63,
-      "actCode": 21010,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
       "nameStrIdx": 64,
       "descStrIdx": 65,
-      "actCode": 0,
+      "actCode": 21010,
       "actCodeAlt": 0
     },
     {
@@ -1672,15 +1641,15 @@
       "actCodeAlt": 0
     },
     {
-      "category": 9,
+      "category": 0,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
       "tpCost": 0,
-      "power": 110,
-      "conditionIdx": 34,
+      "power": 0,
+      "conditionIdx": 0,
       "element": 0,
       "basicParam": 0,
       "partnerCount": 0,
@@ -1711,6 +1680,37 @@
       ],
       "tpCost": 0,
       "power": 110,
+      "conditionIdx": 34,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 104,
+      "descStrIdx": 105,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 9,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 110,
       "conditionIdx": 38,
       "element": 0,
       "basicParam": 0,
@@ -1728,8 +1728,8 @@
         0,
         0
       ],
-      "nameStrIdx": 105,
-      "descStrIdx": 106,
+      "nameStrIdx": 107,
+      "descStrIdx": 108,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -1759,8 +1759,8 @@
         0,
         0
       ],
-      "nameStrIdx": 108,
-      "descStrIdx": 109,
+      "nameStrIdx": 110,
+      "descStrIdx": 111,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -1790,8 +1790,8 @@
         0,
         0
       ],
-      "nameStrIdx": 111,
-      "descStrIdx": 112,
+      "nameStrIdx": 113,
+      "descStrIdx": 114,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -1821,8 +1821,8 @@
         0,
         0
       ],
-      "nameStrIdx": 114,
-      "descStrIdx": 115,
+      "nameStrIdx": 116,
+      "descStrIdx": 117,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -1852,8 +1852,8 @@
         0,
         0
       ],
-      "nameStrIdx": 117,
-      "descStrIdx": 118,
+      "nameStrIdx": 119,
+      "descStrIdx": 120,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -1883,8 +1883,8 @@
         0,
         0
       ],
-      "nameStrIdx": 121,
-      "descStrIdx": 122,
+      "nameStrIdx": 123,
+      "descStrIdx": 124,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -1914,8 +1914,8 @@
         0,
         0
       ],
-      "nameStrIdx": 124,
-      "descStrIdx": 125,
+      "nameStrIdx": 126,
+      "descStrIdx": 127,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -1945,8 +1945,8 @@
         0,
         0
       ],
-      "nameStrIdx": 128,
-      "descStrIdx": 129,
+      "nameStrIdx": 130,
+      "descStrIdx": 131,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -1976,8 +1976,8 @@
         0,
         0
       ],
-      "nameStrIdx": 132,
-      "descStrIdx": 133,
+      "nameStrIdx": 134,
+      "descStrIdx": 135,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2007,8 +2007,8 @@
         0,
         0
       ],
-      "nameStrIdx": 136,
-      "descStrIdx": 137,
+      "nameStrIdx": 138,
+      "descStrIdx": 139,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2038,8 +2038,8 @@
         0,
         0
       ],
-      "nameStrIdx": 140,
-      "descStrIdx": 141,
+      "nameStrIdx": 142,
+      "descStrIdx": 143,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2069,8 +2069,8 @@
         0,
         0
       ],
-      "nameStrIdx": 143,
-      "descStrIdx": 144,
+      "nameStrIdx": 145,
+      "descStrIdx": 146,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2100,8 +2100,8 @@
         0,
         0
       ],
-      "nameStrIdx": 148,
-      "descStrIdx": 149,
+      "nameStrIdx": 150,
+      "descStrIdx": 151,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2131,8 +2131,8 @@
         0,
         0
       ],
-      "nameStrIdx": 152,
-      "descStrIdx": 153,
+      "nameStrIdx": 154,
+      "descStrIdx": 155,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2162,8 +2162,8 @@
         0,
         0
       ],
-      "nameStrIdx": 155,
-      "descStrIdx": 156,
+      "nameStrIdx": 157,
+      "descStrIdx": 158,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2193,8 +2193,8 @@
         0,
         0
       ],
-      "nameStrIdx": 159,
-      "descStrIdx": 160,
+      "nameStrIdx": 161,
+      "descStrIdx": 162,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2224,8 +2224,8 @@
         0,
         0
       ],
-      "nameStrIdx": 163,
-      "descStrIdx": 164,
+      "nameStrIdx": 165,
+      "descStrIdx": 166,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2255,8 +2255,8 @@
         0,
         0
       ],
-      "nameStrIdx": 167,
-      "descStrIdx": 168,
+      "nameStrIdx": 169,
+      "descStrIdx": 170,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2286,8 +2286,8 @@
         0,
         0
       ],
-      "nameStrIdx": 170,
-      "descStrIdx": 171,
+      "nameStrIdx": 172,
+      "descStrIdx": 173,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2317,8 +2317,8 @@
         0,
         0
       ],
-      "nameStrIdx": 174,
-      "descStrIdx": 175,
+      "nameStrIdx": 176,
+      "descStrIdx": 177,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2348,8 +2348,8 @@
         0,
         0
       ],
-      "nameStrIdx": 178,
-      "descStrIdx": 179,
+      "nameStrIdx": 180,
+      "descStrIdx": 181,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2379,8 +2379,8 @@
         0,
         0
       ],
-      "nameStrIdx": 182,
-      "descStrIdx": 183,
+      "nameStrIdx": 184,
+      "descStrIdx": 185,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2410,8 +2410,8 @@
         0,
         0
       ],
-      "nameStrIdx": 186,
-      "descStrIdx": 187,
+      "nameStrIdx": 188,
+      "descStrIdx": 189,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2441,8 +2441,8 @@
         0,
         0
       ],
-      "nameStrIdx": 191,
-      "descStrIdx": 192,
+      "nameStrIdx": 193,
+      "descStrIdx": 194,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2472,8 +2472,8 @@
         0,
         0
       ],
-      "nameStrIdx": 196,
-      "descStrIdx": 197,
+      "nameStrIdx": 198,
+      "descStrIdx": 199,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2503,8 +2503,8 @@
         0,
         0
       ],
-      "nameStrIdx": 199,
-      "descStrIdx": 200,
+      "nameStrIdx": 201,
+      "descStrIdx": 202,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2534,8 +2534,8 @@
         0,
         0
       ],
-      "nameStrIdx": 203,
-      "descStrIdx": 204,
+      "nameStrIdx": 205,
+      "descStrIdx": 206,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2565,8 +2565,8 @@
         0,
         0
       ],
-      "nameStrIdx": 207,
-      "descStrIdx": 208,
+      "nameStrIdx": 209,
+      "descStrIdx": 210,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2596,8 +2596,8 @@
         0,
         0
       ],
-      "nameStrIdx": 211,
-      "descStrIdx": 212,
+      "nameStrIdx": 213,
+      "descStrIdx": 214,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -2627,39 +2627,8 @@
         0,
         0
       ],
-      "nameStrIdx": 214,
-      "descStrIdx": 215,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 218,
-      "descStrIdx": 219,
+      "nameStrIdx": 216,
+      "descStrIdx": 217,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -3191,7 +3160,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 5,
+      "category": 0,
       "stCost": 0,
       "reserved02": [
         0,
@@ -3223,6 +3192,37 @@
     },
     {
       "category": 5,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 256,
+      "descStrIdx": 257,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 5,
       "stCost": 1,
       "reserved02": [
         0,
@@ -3247,8 +3247,8 @@
         0,
         0
       ],
-      "nameStrIdx": 256,
-      "descStrIdx": 257,
+      "nameStrIdx": 258,
+      "descStrIdx": 259,
       "actCode": 101000,
       "actCodeAlt": 0
     },
@@ -3278,8 +3278,8 @@
         0,
         0
       ],
-      "nameStrIdx": 259,
-      "descStrIdx": 260,
+      "nameStrIdx": 261,
+      "descStrIdx": 262,
       "actCode": 101010,
       "actCodeAlt": 0
     },
@@ -3309,8 +3309,8 @@
         0,
         0
       ],
-      "nameStrIdx": 263,
-      "descStrIdx": 264,
+      "nameStrIdx": 265,
+      "descStrIdx": 266,
       "actCode": 101020,
       "actCodeAlt": 0
     },
@@ -3340,8 +3340,8 @@
         0,
         0
       ],
-      "nameStrIdx": 266,
-      "descStrIdx": 267,
+      "nameStrIdx": 268,
+      "descStrIdx": 269,
       "actCode": 101030,
       "actCodeAlt": 0
     },
@@ -3371,8 +3371,8 @@
         0,
         0
       ],
-      "nameStrIdx": 269,
-      "descStrIdx": 270,
+      "nameStrIdx": 271,
+      "descStrIdx": 272,
       "actCode": 101040,
       "actCodeAlt": 0
     },
@@ -3402,8 +3402,8 @@
         0,
         0
       ],
-      "nameStrIdx": 272,
-      "descStrIdx": 273,
+      "nameStrIdx": 274,
+      "descStrIdx": 275,
       "actCode": 101050,
       "actCodeAlt": 0
     },
@@ -3433,8 +3433,8 @@
         0,
         0
       ],
-      "nameStrIdx": 275,
-      "descStrIdx": 276,
+      "nameStrIdx": 277,
+      "descStrIdx": 278,
       "actCode": 101060,
       "actCodeAlt": 0
     },
@@ -3464,8 +3464,8 @@
         0,
         0
       ],
-      "nameStrIdx": 278,
-      "descStrIdx": 279,
+      "nameStrIdx": 280,
+      "descStrIdx": 281,
       "actCode": 101070,
       "actCodeAlt": 0
     },
@@ -3495,8 +3495,8 @@
         0,
         0
       ],
-      "nameStrIdx": 281,
-      "descStrIdx": 282,
+      "nameStrIdx": 283,
+      "descStrIdx": 284,
       "actCode": 101080,
       "actCodeAlt": 0
     },
@@ -3526,8 +3526,8 @@
         0,
         0
       ],
-      "nameStrIdx": 284,
-      "descStrIdx": 285,
+      "nameStrIdx": 286,
+      "descStrIdx": 287,
       "actCode": 101090,
       "actCodeAlt": 0
     },
@@ -3557,8 +3557,8 @@
         0,
         0
       ],
-      "nameStrIdx": 287,
-      "descStrIdx": 288,
+      "nameStrIdx": 289,
+      "descStrIdx": 290,
       "actCode": 101100,
       "actCodeAlt": 0
     },
@@ -3588,8 +3588,8 @@
         0,
         0
       ],
-      "nameStrIdx": 291,
-      "descStrIdx": 292,
+      "nameStrIdx": 293,
+      "descStrIdx": 294,
       "actCode": 101110,
       "actCodeAlt": 0
     },
@@ -3619,8 +3619,8 @@
         0,
         0
       ],
-      "nameStrIdx": 294,
-      "descStrIdx": 295,
+      "nameStrIdx": 296,
+      "descStrIdx": 297,
       "actCode": 101120,
       "actCodeAlt": 0
     },
@@ -3650,8 +3650,8 @@
         0,
         0
       ],
-      "nameStrIdx": 297,
-      "descStrIdx": 298,
+      "nameStrIdx": 299,
+      "descStrIdx": 300,
       "actCode": 101130,
       "actCodeAlt": 0
     },
@@ -3681,8 +3681,8 @@
         0,
         0
       ],
-      "nameStrIdx": 300,
-      "descStrIdx": 301,
+      "nameStrIdx": 302,
+      "descStrIdx": 303,
       "actCode": 101140,
       "actCodeAlt": 0
     },
@@ -3712,8 +3712,8 @@
         0,
         0
       ],
-      "nameStrIdx": 303,
-      "descStrIdx": 304,
+      "nameStrIdx": 305,
+      "descStrIdx": 306,
       "actCode": 101150,
       "actCodeAlt": 0
     },
@@ -3743,8 +3743,8 @@
         0,
         0
       ],
-      "nameStrIdx": 306,
-      "descStrIdx": 307,
+      "nameStrIdx": 308,
+      "descStrIdx": 309,
       "actCode": 101160,
       "actCodeAlt": 0
     },
@@ -3774,8 +3774,8 @@
         0,
         0
       ],
-      "nameStrIdx": 309,
-      "descStrIdx": 310,
+      "nameStrIdx": 311,
+      "descStrIdx": 312,
       "actCode": 101170,
       "actCodeAlt": 0
     },
@@ -3805,8 +3805,8 @@
         0,
         0
       ],
-      "nameStrIdx": 312,
-      "descStrIdx": 313,
+      "nameStrIdx": 314,
+      "descStrIdx": 315,
       "actCode": 101180,
       "actCodeAlt": 0
     },
@@ -3836,8 +3836,8 @@
         0,
         0
       ],
-      "nameStrIdx": 315,
-      "descStrIdx": 316,
+      "nameStrIdx": 317,
+      "descStrIdx": 318,
       "actCode": 102000,
       "actCodeAlt": 102009
     },
@@ -3867,8 +3867,8 @@
         0,
         0
       ],
-      "nameStrIdx": 319,
-      "descStrIdx": 320,
+      "nameStrIdx": 321,
+      "descStrIdx": 322,
       "actCode": 102530,
       "actCodeAlt": 102539
     },
@@ -3898,8 +3898,8 @@
         0,
         0
       ],
-      "nameStrIdx": 323,
-      "descStrIdx": 324,
+      "nameStrIdx": 325,
+      "descStrIdx": 326,
       "actCode": 102010,
       "actCodeAlt": 0
     },
@@ -3929,8 +3929,8 @@
         0,
         0
       ],
-      "nameStrIdx": 326,
-      "descStrIdx": 327,
+      "nameStrIdx": 328,
+      "descStrIdx": 329,
       "actCode": 102020,
       "actCodeAlt": 0
     },
@@ -3960,8 +3960,8 @@
         0,
         0
       ],
-      "nameStrIdx": 329,
-      "descStrIdx": 330,
+      "nameStrIdx": 331,
+      "descStrIdx": 332,
       "actCode": 102030,
       "actCodeAlt": 0
     },
@@ -3991,8 +3991,8 @@
         0,
         0
       ],
-      "nameStrIdx": 333,
-      "descStrIdx": 334,
+      "nameStrIdx": 335,
+      "descStrIdx": 336,
       "actCode": 102040,
       "actCodeAlt": 0
     },
@@ -4022,8 +4022,8 @@
         0,
         0
       ],
-      "nameStrIdx": 337,
-      "descStrIdx": 338,
+      "nameStrIdx": 339,
+      "descStrIdx": 340,
       "actCode": 102050,
       "actCodeAlt": 0
     },
@@ -4053,8 +4053,8 @@
         0,
         0
       ],
-      "nameStrIdx": 340,
-      "descStrIdx": 341,
+      "nameStrIdx": 342,
+      "descStrIdx": 343,
       "actCode": 102060,
       "actCodeAlt": 0
     },
@@ -4084,8 +4084,8 @@
         0,
         0
       ],
-      "nameStrIdx": 343,
-      "descStrIdx": 344,
+      "nameStrIdx": 345,
+      "descStrIdx": 346,
       "actCode": 102070,
       "actCodeAlt": 0
     },
@@ -4115,8 +4115,8 @@
         0,
         0
       ],
-      "nameStrIdx": 346,
-      "descStrIdx": 347,
+      "nameStrIdx": 348,
+      "descStrIdx": 349,
       "actCode": 102080,
       "actCodeAlt": 0
     },
@@ -4146,8 +4146,8 @@
         0,
         0
       ],
-      "nameStrIdx": 349,
-      "descStrIdx": 350,
+      "nameStrIdx": 351,
+      "descStrIdx": 352,
       "actCode": 102090,
       "actCodeAlt": 0
     },
@@ -4177,8 +4177,8 @@
         0,
         0
       ],
-      "nameStrIdx": 353,
-      "descStrIdx": 354,
+      "nameStrIdx": 355,
+      "descStrIdx": 356,
       "actCode": 102100,
       "actCodeAlt": 102109
     },
@@ -4208,8 +4208,8 @@
         0,
         0
       ],
-      "nameStrIdx": 356,
-      "descStrIdx": 357,
+      "nameStrIdx": 358,
+      "descStrIdx": 359,
       "actCode": 102110,
       "actCodeAlt": 0
     },
@@ -4239,8 +4239,8 @@
         0,
         0
       ],
-      "nameStrIdx": 359,
-      "descStrIdx": 360,
+      "nameStrIdx": 361,
+      "descStrIdx": 362,
       "actCode": 102120,
       "actCodeAlt": 102129
     },
@@ -4270,8 +4270,8 @@
         0,
         0
       ],
-      "nameStrIdx": 362,
-      "descStrIdx": 363,
+      "nameStrIdx": 364,
+      "descStrIdx": 365,
       "actCode": 102130,
       "actCodeAlt": 0
     },
@@ -4301,8 +4301,8 @@
         0,
         0
       ],
-      "nameStrIdx": 365,
-      "descStrIdx": 366,
+      "nameStrIdx": 367,
+      "descStrIdx": 368,
       "actCode": 102140,
       "actCodeAlt": 0
     },
@@ -4332,8 +4332,8 @@
         0,
         0
       ],
-      "nameStrIdx": 368,
-      "descStrIdx": 369,
+      "nameStrIdx": 370,
+      "descStrIdx": 371,
       "actCode": 102150,
       "actCodeAlt": 0
     },
@@ -4363,8 +4363,8 @@
         0,
         0
       ],
-      "nameStrIdx": 371,
-      "descStrIdx": 372,
+      "nameStrIdx": 373,
+      "descStrIdx": 374,
       "actCode": 102160,
       "actCodeAlt": 0
     },
@@ -4394,8 +4394,8 @@
         0,
         0
       ],
-      "nameStrIdx": 374,
-      "descStrIdx": 375,
+      "nameStrIdx": 376,
+      "descStrIdx": 377,
       "actCode": 102170,
       "actCodeAlt": 0
     },
@@ -4425,8 +4425,8 @@
         0,
         0
       ],
-      "nameStrIdx": 377,
-      "descStrIdx": 378,
+      "nameStrIdx": 379,
+      "descStrIdx": 380,
       "actCode": 102180,
       "actCodeAlt": 102189
     },
@@ -4456,8 +4456,8 @@
         0,
         0
       ],
-      "nameStrIdx": 380,
-      "descStrIdx": 381,
+      "nameStrIdx": 382,
+      "descStrIdx": 383,
       "actCode": 100000,
       "actCodeAlt": 100009
     },
@@ -4487,8 +4487,8 @@
         0,
         0
       ],
-      "nameStrIdx": 384,
-      "descStrIdx": 385,
+      "nameStrIdx": 386,
+      "descStrIdx": 387,
       "actCode": 100050,
       "actCodeAlt": 100059
     },
@@ -4518,8 +4518,8 @@
         0,
         0
       ],
-      "nameStrIdx": 387,
-      "descStrIdx": 388,
+      "nameStrIdx": 389,
+      "descStrIdx": 390,
       "actCode": 100010,
       "actCodeAlt": 0
     },
@@ -4549,8 +4549,8 @@
         0,
         0
       ],
-      "nameStrIdx": 390,
-      "descStrIdx": 391,
+      "nameStrIdx": 392,
+      "descStrIdx": 393,
       "actCode": 100020,
       "actCodeAlt": 100029
     },
@@ -4580,8 +4580,8 @@
         0,
         0
       ],
-      "nameStrIdx": 393,
-      "descStrIdx": 394,
+      "nameStrIdx": 395,
+      "descStrIdx": 396,
       "actCode": 100030,
       "actCodeAlt": 100039
     },
@@ -4611,8 +4611,8 @@
         0,
         0
       ],
-      "nameStrIdx": 396,
-      "descStrIdx": 397,
+      "nameStrIdx": 398,
+      "descStrIdx": 399,
       "actCode": 100040,
       "actCodeAlt": 100049
     },
@@ -4642,8 +4642,8 @@
         0,
         0
       ],
-      "nameStrIdx": 399,
-      "descStrIdx": 400,
+      "nameStrIdx": 401,
+      "descStrIdx": 402,
       "actCode": 100060,
       "actCodeAlt": 0
     },
@@ -4673,8 +4673,8 @@
         0,
         0
       ],
-      "nameStrIdx": 402,
-      "descStrIdx": 403,
+      "nameStrIdx": 404,
+      "descStrIdx": 405,
       "actCode": 100070,
       "actCodeAlt": 0
     },
@@ -4704,8 +4704,8 @@
         0,
         0
       ],
-      "nameStrIdx": 405,
-      "descStrIdx": 406,
+      "nameStrIdx": 407,
+      "descStrIdx": 408,
       "actCode": 100080,
       "actCodeAlt": 100089
     },
@@ -4735,8 +4735,8 @@
         0,
         0
       ],
-      "nameStrIdx": 408,
-      "descStrIdx": 409,
+      "nameStrIdx": 410,
+      "descStrIdx": 411,
       "actCode": 100090,
       "actCodeAlt": 100099
     },
@@ -4766,8 +4766,8 @@
         0,
         0
       ],
-      "nameStrIdx": 412,
-      "descStrIdx": 413,
+      "nameStrIdx": 414,
+      "descStrIdx": 415,
       "actCode": 100100,
       "actCodeAlt": 0
     },
@@ -4797,8 +4797,8 @@
         0,
         0
       ],
-      "nameStrIdx": 415,
-      "descStrIdx": 416,
+      "nameStrIdx": 417,
+      "descStrIdx": 418,
       "actCode": 100110,
       "actCodeAlt": 100119
     },
@@ -4828,8 +4828,8 @@
         0,
         0
       ],
-      "nameStrIdx": 418,
-      "descStrIdx": 419,
+      "nameStrIdx": 420,
+      "descStrIdx": 421,
       "actCode": 100120,
       "actCodeAlt": 100129
     },
@@ -4859,8 +4859,8 @@
         0,
         0
       ],
-      "nameStrIdx": 421,
-      "descStrIdx": 422,
+      "nameStrIdx": 423,
+      "descStrIdx": 424,
       "actCode": 100130,
       "actCodeAlt": 0
     },
@@ -4890,8 +4890,8 @@
         0,
         0
       ],
-      "nameStrIdx": 424,
-      "descStrIdx": 425,
+      "nameStrIdx": 426,
+      "descStrIdx": 427,
       "actCode": 100140,
       "actCodeAlt": 100149
     },
@@ -4921,8 +4921,8 @@
         0,
         0
       ],
-      "nameStrIdx": 427,
-      "descStrIdx": 428,
+      "nameStrIdx": 429,
+      "descStrIdx": 430,
       "actCode": 100150,
       "actCodeAlt": 100159
     },
@@ -4952,8 +4952,8 @@
         0,
         0
       ],
-      "nameStrIdx": 430,
-      "descStrIdx": 431,
+      "nameStrIdx": 432,
+      "descStrIdx": 433,
       "actCode": 100160,
       "actCodeAlt": 100169
     },
@@ -4983,8 +4983,8 @@
         0,
         0
       ],
-      "nameStrIdx": 433,
-      "descStrIdx": 434,
+      "nameStrIdx": 435,
+      "descStrIdx": 436,
       "actCode": 100170,
       "actCodeAlt": 0
     },
@@ -5014,8 +5014,8 @@
         0,
         0
       ],
-      "nameStrIdx": 436,
-      "descStrIdx": 437,
+      "nameStrIdx": 438,
+      "descStrIdx": 439,
       "actCode": 100180,
       "actCodeAlt": 0
     },
@@ -5045,8 +5045,8 @@
         0,
         0
       ],
-      "nameStrIdx": 439,
-      "descStrIdx": 440,
+      "nameStrIdx": 441,
+      "descStrIdx": 442,
       "actCode": 100190,
       "actCodeAlt": 0
     },
@@ -5076,8 +5076,8 @@
         0,
         0
       ],
-      "nameStrIdx": 442,
-      "descStrIdx": 443,
+      "nameStrIdx": 444,
+      "descStrIdx": 445,
       "actCode": 104000,
       "actCodeAlt": 0
     },
@@ -5107,8 +5107,8 @@
         0,
         0
       ],
-      "nameStrIdx": 445,
-      "descStrIdx": 446,
+      "nameStrIdx": 447,
+      "descStrIdx": 448,
       "actCode": 103090,
       "actCodeAlt": 0
     },
@@ -5138,8 +5138,8 @@
         0,
         0
       ],
-      "nameStrIdx": 448,
-      "descStrIdx": 449,
+      "nameStrIdx": 450,
+      "descStrIdx": 451,
       "actCode": 103000,
       "actCodeAlt": 0
     },
@@ -5169,8 +5169,8 @@
         0,
         0
       ],
-      "nameStrIdx": 451,
-      "descStrIdx": 452,
+      "nameStrIdx": 453,
+      "descStrIdx": 454,
       "actCode": 103010,
       "actCodeAlt": 0
     },
@@ -5200,8 +5200,8 @@
         0,
         0
       ],
-      "nameStrIdx": 454,
-      "descStrIdx": 455,
+      "nameStrIdx": 456,
+      "descStrIdx": 457,
       "actCode": 103020,
       "actCodeAlt": 0
     },
@@ -5231,8 +5231,8 @@
         0,
         0
       ],
-      "nameStrIdx": 457,
-      "descStrIdx": 458,
+      "nameStrIdx": 459,
+      "descStrIdx": 460,
       "actCode": 103030,
       "actCodeAlt": 0
     },
@@ -5262,8 +5262,8 @@
         0,
         0
       ],
-      "nameStrIdx": 461,
-      "descStrIdx": 462,
+      "nameStrIdx": 463,
+      "descStrIdx": 464,
       "actCode": 103040,
       "actCodeAlt": 0
     },
@@ -5293,8 +5293,8 @@
         0,
         0
       ],
-      "nameStrIdx": 465,
-      "descStrIdx": 466,
+      "nameStrIdx": 467,
+      "descStrIdx": 468,
       "actCode": 103050,
       "actCodeAlt": 0
     },
@@ -5324,8 +5324,8 @@
         0,
         0
       ],
-      "nameStrIdx": 469,
-      "descStrIdx": 470,
+      "nameStrIdx": 471,
+      "descStrIdx": 472,
       "actCode": 103060,
       "actCodeAlt": 0
     },
@@ -5355,8 +5355,8 @@
         0,
         0
       ],
-      "nameStrIdx": 472,
-      "descStrIdx": 473,
+      "nameStrIdx": 474,
+      "descStrIdx": 475,
       "actCode": 103070,
       "actCodeAlt": 0
     },
@@ -5386,8 +5386,8 @@
         0,
         0
       ],
-      "nameStrIdx": 475,
-      "descStrIdx": 476,
+      "nameStrIdx": 477,
+      "descStrIdx": 478,
       "actCode": 103080,
       "actCodeAlt": 0
     },
@@ -5417,8 +5417,8 @@
         0,
         0
       ],
-      "nameStrIdx": 478,
-      "descStrIdx": 479,
+      "nameStrIdx": 480,
+      "descStrIdx": 481,
       "actCode": 103100,
       "actCodeAlt": 0
     },
@@ -5448,8 +5448,8 @@
         0,
         0
       ],
-      "nameStrIdx": 481,
-      "descStrIdx": 482,
+      "nameStrIdx": 483,
+      "descStrIdx": 484,
       "actCode": 103110,
       "actCodeAlt": 0
     },
@@ -5479,8 +5479,8 @@
         0,
         0
       ],
-      "nameStrIdx": 484,
-      "descStrIdx": 485,
+      "nameStrIdx": 486,
+      "descStrIdx": 487,
       "actCode": 103120,
       "actCodeAlt": 0
     },
@@ -5510,8 +5510,8 @@
         0,
         0
       ],
-      "nameStrIdx": 488,
-      "descStrIdx": 489,
+      "nameStrIdx": 490,
+      "descStrIdx": 491,
       "actCode": 103130,
       "actCodeAlt": 0
     },
@@ -5541,8 +5541,8 @@
         0,
         0
       ],
-      "nameStrIdx": 491,
-      "descStrIdx": 492,
+      "nameStrIdx": 493,
+      "descStrIdx": 494,
       "actCode": 103140,
       "actCodeAlt": 0
     },
@@ -5572,8 +5572,8 @@
         0,
         0
       ],
-      "nameStrIdx": 494,
-      "descStrIdx": 495,
+      "nameStrIdx": 496,
+      "descStrIdx": 497,
       "actCode": 103150,
       "actCodeAlt": 0
     },
@@ -5603,8 +5603,8 @@
         0,
         0
       ],
-      "nameStrIdx": 497,
-      "descStrIdx": 498,
+      "nameStrIdx": 499,
+      "descStrIdx": 500,
       "actCode": 103160,
       "actCodeAlt": 0
     },
@@ -5634,8 +5634,8 @@
         0,
         0
       ],
-      "nameStrIdx": 500,
-      "descStrIdx": 501,
+      "nameStrIdx": 502,
+      "descStrIdx": 503,
       "actCode": 103170,
       "actCodeAlt": 0
     },
@@ -5665,8 +5665,8 @@
         0,
         0
       ],
-      "nameStrIdx": 503,
-      "descStrIdx": 504,
+      "nameStrIdx": 505,
+      "descStrIdx": 506,
       "actCode": 103180,
       "actCodeAlt": 0
     },
@@ -5696,8 +5696,8 @@
         0,
         0
       ],
-      "nameStrIdx": 507,
-      "descStrIdx": 508,
+      "nameStrIdx": 509,
+      "descStrIdx": 510,
       "actCode": 103190,
       "actCodeAlt": 0
     },
@@ -5727,8 +5727,8 @@
         0,
         0
       ],
-      "nameStrIdx": 511,
-      "descStrIdx": 512,
+      "nameStrIdx": 513,
+      "descStrIdx": 514,
       "actCode": 103200,
       "actCodeAlt": 0
     },
@@ -5758,8 +5758,8 @@
         0,
         0
       ],
-      "nameStrIdx": 514,
-      "descStrIdx": 515,
+      "nameStrIdx": 516,
+      "descStrIdx": 517,
       "actCode": 103210,
       "actCodeAlt": 0
     },
@@ -5789,8 +5789,8 @@
         0,
         0
       ],
-      "nameStrIdx": 517,
-      "descStrIdx": 518,
+      "nameStrIdx": 519,
+      "descStrIdx": 520,
       "actCode": 103220,
       "actCodeAlt": 0
     },
@@ -5820,8 +5820,8 @@
         0,
         0
       ],
-      "nameStrIdx": 520,
-      "descStrIdx": 521,
+      "nameStrIdx": 522,
+      "descStrIdx": 523,
       "actCode": 102540,
       "actCodeAlt": 0
     },
@@ -5851,8 +5851,8 @@
         0,
         0
       ],
-      "nameStrIdx": 523,
-      "descStrIdx": 524,
+      "nameStrIdx": 525,
+      "descStrIdx": 526,
       "actCode": 102550,
       "actCodeAlt": 102559
     },
@@ -5882,8 +5882,8 @@
         0,
         0
       ],
-      "nameStrIdx": 526,
-      "descStrIdx": 527,
+      "nameStrIdx": 528,
+      "descStrIdx": 529,
       "actCode": 103470,
       "actCodeAlt": 0
     },
@@ -5913,8 +5913,8 @@
         0,
         0
       ],
-      "nameStrIdx": 530,
-      "descStrIdx": 531,
+      "nameStrIdx": 532,
+      "descStrIdx": 533,
       "actCode": 103480,
       "actCodeAlt": 0
     },
@@ -5944,8 +5944,8 @@
         0,
         0
       ],
-      "nameStrIdx": 534,
-      "descStrIdx": 535,
+      "nameStrIdx": 536,
+      "descStrIdx": 537,
       "actCode": 102560,
       "actCodeAlt": 102569
     },
@@ -5975,8 +5975,8 @@
         0,
         0
       ],
-      "nameStrIdx": 537,
-      "descStrIdx": 538,
+      "nameStrIdx": 539,
+      "descStrIdx": 540,
       "actCode": 102570,
       "actCodeAlt": 0
     },
@@ -6006,8 +6006,8 @@
         0,
         0
       ],
-      "nameStrIdx": 540,
-      "descStrIdx": 541,
+      "nameStrIdx": 542,
+      "descStrIdx": 543,
       "actCode": 100200,
       "actCodeAlt": 100209
     },
@@ -6037,8 +6037,8 @@
         0,
         0
       ],
-      "nameStrIdx": 543,
-      "descStrIdx": 544,
+      "nameStrIdx": 545,
+      "descStrIdx": 546,
       "actCode": 100210,
       "actCodeAlt": 100219
     },
@@ -6068,8 +6068,8 @@
         0,
         0
       ],
-      "nameStrIdx": 546,
-      "descStrIdx": 547,
+      "nameStrIdx": 548,
+      "descStrIdx": 549,
       "actCode": 100220,
       "actCodeAlt": 0
     },
@@ -6099,8 +6099,8 @@
         0,
         0
       ],
-      "nameStrIdx": 549,
-      "descStrIdx": 550,
+      "nameStrIdx": 551,
+      "descStrIdx": 552,
       "actCode": 100230,
       "actCodeAlt": 100239
     },
@@ -6130,8 +6130,8 @@
         0,
         0
       ],
-      "nameStrIdx": 552,
-      "descStrIdx": 553,
+      "nameStrIdx": 554,
+      "descStrIdx": 555,
       "actCode": 100240,
       "actCodeAlt": 0
     },
@@ -6161,8 +6161,8 @@
         0,
         0
       ],
-      "nameStrIdx": 555,
-      "descStrIdx": 556,
+      "nameStrIdx": 557,
+      "descStrIdx": 558,
       "actCode": 100250,
       "actCodeAlt": 0
     },
@@ -6192,8 +6192,8 @@
         0,
         0
       ],
-      "nameStrIdx": 558,
-      "descStrIdx": 559,
+      "nameStrIdx": 560,
+      "descStrIdx": 561,
       "actCode": 100260,
       "actCodeAlt": 100269
     },
@@ -6223,8 +6223,8 @@
         0,
         0
       ],
-      "nameStrIdx": 561,
-      "descStrIdx": 562,
+      "nameStrIdx": 563,
+      "descStrIdx": 564,
       "actCode": 100270,
       "actCodeAlt": 0
     },
@@ -6254,8 +6254,8 @@
         0,
         0
       ],
-      "nameStrIdx": 564,
-      "descStrIdx": 565,
+      "nameStrIdx": 566,
+      "descStrIdx": 567,
       "actCode": 100280,
       "actCodeAlt": 0
     },
@@ -6285,8 +6285,8 @@
         0,
         0
       ],
-      "nameStrIdx": 567,
-      "descStrIdx": 568,
+      "nameStrIdx": 569,
+      "descStrIdx": 570,
       "actCode": 100290,
       "actCodeAlt": 0
     },
@@ -6316,8 +6316,8 @@
         0,
         0
       ],
-      "nameStrIdx": 570,
-      "descStrIdx": 571,
+      "nameStrIdx": 572,
+      "descStrIdx": 573,
       "actCode": 100300,
       "actCodeAlt": 0
     },
@@ -6347,8 +6347,8 @@
         0,
         0
       ],
-      "nameStrIdx": 573,
-      "descStrIdx": 574,
+      "nameStrIdx": 575,
+      "descStrIdx": 576,
       "actCode": 100310,
       "actCodeAlt": 100319
     },
@@ -6378,8 +6378,8 @@
         0,
         0
       ],
-      "nameStrIdx": 576,
-      "descStrIdx": 577,
+      "nameStrIdx": 578,
+      "descStrIdx": 579,
       "actCode": 100320,
       "actCodeAlt": 100329
     },
@@ -6409,8 +6409,8 @@
         0,
         0
       ],
-      "nameStrIdx": 579,
-      "descStrIdx": 580,
+      "nameStrIdx": 581,
+      "descStrIdx": 582,
       "actCode": 100330,
       "actCodeAlt": 0
     },
@@ -6440,8 +6440,8 @@
         0,
         0
       ],
-      "nameStrIdx": 582,
-      "descStrIdx": 583,
+      "nameStrIdx": 584,
+      "descStrIdx": 585,
       "actCode": 100340,
       "actCodeAlt": 0
     },
@@ -6471,8 +6471,8 @@
         0,
         0
       ],
-      "nameStrIdx": 586,
-      "descStrIdx": 587,
+      "nameStrIdx": 588,
+      "descStrIdx": 589,
       "actCode": 100350,
       "actCodeAlt": 100359
     },
@@ -6502,8 +6502,8 @@
         0,
         0
       ],
-      "nameStrIdx": 589,
-      "descStrIdx": 590,
+      "nameStrIdx": 591,
+      "descStrIdx": 592,
       "actCode": 100360,
       "actCodeAlt": 0
     },
@@ -6533,8 +6533,8 @@
         0,
         0
       ],
-      "nameStrIdx": 592,
-      "descStrIdx": 593,
+      "nameStrIdx": 594,
+      "descStrIdx": 595,
       "actCode": 100370,
       "actCodeAlt": 0
     },
@@ -6564,8 +6564,8 @@
         0,
         0
       ],
-      "nameStrIdx": 595,
-      "descStrIdx": 596,
+      "nameStrIdx": 597,
+      "descStrIdx": 598,
       "actCode": 100380,
       "actCodeAlt": 0
     },
@@ -6595,8 +6595,8 @@
         0,
         0
       ],
-      "nameStrIdx": 598,
-      "descStrIdx": 599,
+      "nameStrIdx": 600,
+      "descStrIdx": 601,
       "actCode": 100390,
       "actCodeAlt": 0
     },
@@ -6626,8 +6626,8 @@
         0,
         0
       ],
-      "nameStrIdx": 601,
-      "descStrIdx": 602,
+      "nameStrIdx": 603,
+      "descStrIdx": 604,
       "actCode": 101190,
       "actCodeAlt": 0
     },
@@ -6657,8 +6657,8 @@
         0,
         0
       ],
-      "nameStrIdx": 604,
-      "descStrIdx": 605,
+      "nameStrIdx": 606,
+      "descStrIdx": 607,
       "actCode": 101200,
       "actCodeAlt": 0
     },
@@ -6688,8 +6688,8 @@
         0,
         0
       ],
-      "nameStrIdx": 607,
-      "descStrIdx": 608,
+      "nameStrIdx": 609,
+      "descStrIdx": 610,
       "actCode": 101210,
       "actCodeAlt": 0
     },
@@ -6719,8 +6719,8 @@
         0,
         0
       ],
-      "nameStrIdx": 610,
-      "descStrIdx": 611,
+      "nameStrIdx": 612,
+      "descStrIdx": 613,
       "actCode": 101220,
       "actCodeAlt": 0
     },
@@ -6750,8 +6750,8 @@
         0,
         0
       ],
-      "nameStrIdx": 613,
-      "descStrIdx": 614,
+      "nameStrIdx": 615,
+      "descStrIdx": 616,
       "actCode": 101230,
       "actCodeAlt": 0
     },
@@ -6781,8 +6781,8 @@
         0,
         0
       ],
-      "nameStrIdx": 616,
-      "descStrIdx": 617,
+      "nameStrIdx": 618,
+      "descStrIdx": 619,
       "actCode": 100400,
       "actCodeAlt": 0
     },
@@ -6812,8 +6812,8 @@
         0,
         0
       ],
-      "nameStrIdx": 619,
-      "descStrIdx": 620,
+      "nameStrIdx": 621,
+      "descStrIdx": 622,
       "actCode": 100410,
       "actCodeAlt": 0
     },
@@ -6843,8 +6843,8 @@
         0,
         0
       ],
-      "nameStrIdx": 622,
-      "descStrIdx": 623,
+      "nameStrIdx": 624,
+      "descStrIdx": 625,
       "actCode": 100420,
       "actCodeAlt": 100429
     },
@@ -6874,8 +6874,8 @@
         0,
         0
       ],
-      "nameStrIdx": 625,
-      "descStrIdx": 626,
+      "nameStrIdx": 627,
+      "descStrIdx": 628,
       "actCode": 100000,
       "actCodeAlt": 0
     },
@@ -6905,8 +6905,8 @@
         0,
         0
       ],
-      "nameStrIdx": 629,
-      "descStrIdx": 630,
+      "nameStrIdx": 631,
+      "descStrIdx": 632,
       "actCode": 100370,
       "actCodeAlt": 0
     },
@@ -6936,8 +6936,8 @@
         0,
         0
       ],
-      "nameStrIdx": 632,
-      "descStrIdx": 633,
+      "nameStrIdx": 634,
+      "descStrIdx": 635,
       "actCode": 102580,
       "actCodeAlt": 0
     },
@@ -6967,8 +6967,8 @@
         0,
         0
       ],
-      "nameStrIdx": 635,
-      "descStrIdx": 636,
+      "nameStrIdx": 637,
+      "descStrIdx": 638,
       "actCode": 102590,
       "actCodeAlt": 0
     },
@@ -6998,8 +6998,8 @@
         0,
         0
       ],
-      "nameStrIdx": 638,
-      "descStrIdx": 639,
+      "nameStrIdx": 640,
+      "descStrIdx": 641,
       "actCode": 102600,
       "actCodeAlt": 0
     },
@@ -7029,8 +7029,8 @@
         0,
         0
       ],
-      "nameStrIdx": 641,
-      "descStrIdx": 642,
+      "nameStrIdx": 643,
+      "descStrIdx": 644,
       "actCode": 102610,
       "actCodeAlt": 102619
     },
@@ -7060,8 +7060,8 @@
         0,
         0
       ],
-      "nameStrIdx": 644,
-      "descStrIdx": 645,
+      "nameStrIdx": 646,
+      "descStrIdx": 647,
       "actCode": 102620,
       "actCodeAlt": 0
     },
@@ -7091,8 +7091,8 @@
         0,
         0
       ],
-      "nameStrIdx": 647,
-      "descStrIdx": 648,
+      "nameStrIdx": 649,
+      "descStrIdx": 650,
       "actCode": 102630,
       "actCodeAlt": 102639
     },
@@ -7122,8 +7122,8 @@
         0,
         0
       ],
-      "nameStrIdx": 650,
-      "descStrIdx": 651,
+      "nameStrIdx": 652,
+      "descStrIdx": 653,
       "actCode": 102640,
       "actCodeAlt": 0
     },
@@ -7153,8 +7153,8 @@
         0,
         0
       ],
-      "nameStrIdx": 653,
-      "descStrIdx": 654,
+      "nameStrIdx": 655,
+      "descStrIdx": 656,
       "actCode": 102650,
       "actCodeAlt": 0
     },
@@ -7184,8 +7184,8 @@
         0,
         0
       ],
-      "nameStrIdx": 656,
-      "descStrIdx": 657,
+      "nameStrIdx": 658,
+      "descStrIdx": 659,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -7215,8 +7215,8 @@
         0,
         0
       ],
-      "nameStrIdx": 658,
-      "descStrIdx": 659,
+      "nameStrIdx": 660,
+      "descStrIdx": 661,
       "actCode": 102670,
       "actCodeAlt": 0
     },
@@ -7246,8 +7246,8 @@
         0,
         0
       ],
-      "nameStrIdx": 661,
-      "descStrIdx": 662,
+      "nameStrIdx": 663,
+      "descStrIdx": 664,
       "actCode": 102190,
       "actCodeAlt": 0
     },
@@ -7277,8 +7277,8 @@
         0,
         0
       ],
-      "nameStrIdx": 665,
-      "descStrIdx": 666,
+      "nameStrIdx": 667,
+      "descStrIdx": 668,
       "actCode": 102200,
       "actCodeAlt": 0
     },
@@ -7308,8 +7308,8 @@
         0,
         0
       ],
-      "nameStrIdx": 668,
-      "descStrIdx": 669,
+      "nameStrIdx": 670,
+      "descStrIdx": 671,
       "actCode": 102210,
       "actCodeAlt": 0
     },
@@ -7339,8 +7339,8 @@
         0,
         0
       ],
-      "nameStrIdx": 671,
-      "descStrIdx": 672,
+      "nameStrIdx": 673,
+      "descStrIdx": 674,
       "actCode": 104010,
       "actCodeAlt": 0
     },
@@ -7370,8 +7370,8 @@
         0,
         0
       ],
-      "nameStrIdx": 674,
-      "descStrIdx": 675,
+      "nameStrIdx": 676,
+      "descStrIdx": 677,
       "actCode": 104020,
       "actCodeAlt": 0
     },
@@ -7401,8 +7401,8 @@
         0,
         0
       ],
-      "nameStrIdx": 677,
-      "descStrIdx": 678,
+      "nameStrIdx": 679,
+      "descStrIdx": 680,
       "actCode": 104030,
       "actCodeAlt": 0
     },
@@ -7432,8 +7432,8 @@
         0,
         0
       ],
-      "nameStrIdx": 680,
-      "descStrIdx": 681,
+      "nameStrIdx": 682,
+      "descStrIdx": 683,
       "actCode": 104040,
       "actCodeAlt": 104049
     },
@@ -7463,8 +7463,8 @@
         0,
         0
       ],
-      "nameStrIdx": 683,
-      "descStrIdx": 684,
+      "nameStrIdx": 685,
+      "descStrIdx": 686,
       "actCode": 104050,
       "actCodeAlt": 0
     },
@@ -7494,8 +7494,8 @@
         0,
         0
       ],
-      "nameStrIdx": 686,
-      "descStrIdx": 687,
+      "nameStrIdx": 688,
+      "descStrIdx": 689,
       "actCode": 104060,
       "actCodeAlt": 0
     },
@@ -7525,8 +7525,8 @@
         0,
         0
       ],
-      "nameStrIdx": 690,
-      "descStrIdx": 691,
+      "nameStrIdx": 692,
+      "descStrIdx": 693,
       "actCode": 104070,
       "actCodeAlt": 104079
     },
@@ -7556,8 +7556,8 @@
         0,
         0
       ],
-      "nameStrIdx": 693,
-      "descStrIdx": 694,
+      "nameStrIdx": 695,
+      "descStrIdx": 696,
       "actCode": 104080,
       "actCodeAlt": 0
     },
@@ -7587,8 +7587,8 @@
         0,
         0
       ],
-      "nameStrIdx": 696,
-      "descStrIdx": 697,
+      "nameStrIdx": 698,
+      "descStrIdx": 699,
       "actCode": 104090,
       "actCodeAlt": 0
     },
@@ -7618,8 +7618,8 @@
         0,
         0
       ],
-      "nameStrIdx": 699,
-      "descStrIdx": 700,
+      "nameStrIdx": 701,
+      "descStrIdx": 702,
       "actCode": 104100,
       "actCodeAlt": 0
     },
@@ -7649,8 +7649,8 @@
         0,
         0
       ],
-      "nameStrIdx": 702,
-      "descStrIdx": 703,
+      "nameStrIdx": 704,
+      "descStrIdx": 705,
       "actCode": 104110,
       "actCodeAlt": 104119
     },
@@ -7680,8 +7680,8 @@
         0,
         0
       ],
-      "nameStrIdx": 705,
-      "descStrIdx": 706,
+      "nameStrIdx": 707,
+      "descStrIdx": 708,
       "actCode": 104120,
       "actCodeAlt": 0
     },
@@ -7711,8 +7711,8 @@
         0,
         0
       ],
-      "nameStrIdx": 708,
-      "descStrIdx": 709,
+      "nameStrIdx": 710,
+      "descStrIdx": 711,
       "actCode": 104130,
       "actCodeAlt": 0
     },
@@ -7742,8 +7742,8 @@
         0,
         0
       ],
-      "nameStrIdx": 711,
-      "descStrIdx": 712,
+      "nameStrIdx": 713,
+      "descStrIdx": 714,
       "actCode": 104140,
       "actCodeAlt": 0
     },
@@ -7773,8 +7773,8 @@
         0,
         0
       ],
-      "nameStrIdx": 714,
-      "descStrIdx": 715,
+      "nameStrIdx": 716,
+      "descStrIdx": 717,
       "actCode": 104150,
       "actCodeAlt": 0
     },
@@ -7804,8 +7804,8 @@
         0,
         0
       ],
-      "nameStrIdx": 717,
-      "descStrIdx": 718,
+      "nameStrIdx": 719,
+      "descStrIdx": 720,
       "actCode": 104160,
       "actCodeAlt": 0
     },
@@ -7835,8 +7835,8 @@
         0,
         0
       ],
-      "nameStrIdx": 721,
-      "descStrIdx": 722,
+      "nameStrIdx": 723,
+      "descStrIdx": 724,
       "actCode": 104170,
       "actCodeAlt": 0
     },
@@ -7866,8 +7866,8 @@
         0,
         0
       ],
-      "nameStrIdx": 724,
-      "descStrIdx": 725,
+      "nameStrIdx": 726,
+      "descStrIdx": 727,
       "actCode": 104180,
       "actCodeAlt": 104189
     },
@@ -7897,8 +7897,8 @@
         0,
         0
       ],
-      "nameStrIdx": 727,
-      "descStrIdx": 728,
+      "nameStrIdx": 729,
+      "descStrIdx": 730,
       "actCode": 104190,
       "actCodeAlt": 0
     },
@@ -7928,8 +7928,8 @@
         0,
         0
       ],
-      "nameStrIdx": 730,
-      "descStrIdx": 731,
+      "nameStrIdx": 732,
+      "descStrIdx": 733,
       "actCode": 104200,
       "actCodeAlt": 0
     },
@@ -7959,8 +7959,8 @@
         0,
         0
       ],
-      "nameStrIdx": 733,
-      "descStrIdx": 734,
+      "nameStrIdx": 735,
+      "descStrIdx": 736,
       "actCode": 104210,
       "actCodeAlt": 0
     },
@@ -7990,8 +7990,8 @@
         0,
         0
       ],
-      "nameStrIdx": 736,
-      "descStrIdx": 737,
+      "nameStrIdx": 738,
+      "descStrIdx": 739,
       "actCode": 104220,
       "actCodeAlt": 104229
     },
@@ -8021,8 +8021,8 @@
         0,
         0
       ],
-      "nameStrIdx": 739,
-      "descStrIdx": 740,
+      "nameStrIdx": 741,
+      "descStrIdx": 742,
       "actCode": 104230,
       "actCodeAlt": 104239
     },
@@ -8052,8 +8052,8 @@
         0,
         0
       ],
-      "nameStrIdx": 742,
-      "descStrIdx": 743,
+      "nameStrIdx": 744,
+      "descStrIdx": 745,
       "actCode": 104240,
       "actCodeAlt": 104249
     },
@@ -8083,8 +8083,8 @@
         0,
         0
       ],
-      "nameStrIdx": 745,
-      "descStrIdx": 746,
+      "nameStrIdx": 747,
+      "descStrIdx": 748,
       "actCode": 104250,
       "actCodeAlt": 104259
     },
@@ -8114,8 +8114,8 @@
         0,
         0
       ],
-      "nameStrIdx": 748,
-      "descStrIdx": 749,
+      "nameStrIdx": 750,
+      "descStrIdx": 751,
       "actCode": 104260,
       "actCodeAlt": 0
     },
@@ -8145,8 +8145,8 @@
         0,
         0
       ],
-      "nameStrIdx": 751,
-      "descStrIdx": 752,
+      "nameStrIdx": 753,
+      "descStrIdx": 754,
       "actCode": 104270,
       "actCodeAlt": 0
     },
@@ -8176,8 +8176,8 @@
         0,
         0
       ],
-      "nameStrIdx": 754,
-      "descStrIdx": 755,
+      "nameStrIdx": 756,
+      "descStrIdx": 757,
       "actCode": 104280,
       "actCodeAlt": 0
     },
@@ -8207,8 +8207,8 @@
         0,
         0
       ],
-      "nameStrIdx": 757,
-      "descStrIdx": 758,
+      "nameStrIdx": 759,
+      "descStrIdx": 760,
       "actCode": 100430,
       "actCodeAlt": 0
     },
@@ -8238,8 +8238,8 @@
         0,
         0
       ],
-      "nameStrIdx": 760,
-      "descStrIdx": 761,
+      "nameStrIdx": 762,
+      "descStrIdx": 763,
       "actCode": 100440,
       "actCodeAlt": 0
     },
@@ -8269,8 +8269,8 @@
         0,
         0
       ],
-      "nameStrIdx": 763,
-      "descStrIdx": 764,
+      "nameStrIdx": 765,
+      "descStrIdx": 766,
       "actCode": 100450,
       "actCodeAlt": 0
     },
@@ -8300,8 +8300,8 @@
         0,
         0
       ],
-      "nameStrIdx": 766,
-      "descStrIdx": 767,
+      "nameStrIdx": 768,
+      "descStrIdx": 769,
       "actCode": 100460,
       "actCodeAlt": 0
     },
@@ -8331,8 +8331,8 @@
         0,
         0
       ],
-      "nameStrIdx": 769,
-      "descStrIdx": 770,
+      "nameStrIdx": 771,
+      "descStrIdx": 772,
       "actCode": 100470,
       "actCodeAlt": 0
     },
@@ -8362,8 +8362,8 @@
         0,
         0
       ],
-      "nameStrIdx": 772,
-      "descStrIdx": 773,
+      "nameStrIdx": 774,
+      "descStrIdx": 775,
       "actCode": 100480,
       "actCodeAlt": 0
     },
@@ -8393,8 +8393,8 @@
         0,
         0
       ],
-      "nameStrIdx": 775,
-      "descStrIdx": 776,
+      "nameStrIdx": 777,
+      "descStrIdx": 778,
       "actCode": 100490,
       "actCodeAlt": 0
     },
@@ -8424,8 +8424,8 @@
         0,
         0
       ],
-      "nameStrIdx": 778,
-      "descStrIdx": 779,
+      "nameStrIdx": 780,
+      "descStrIdx": 781,
       "actCode": 100520,
       "actCodeAlt": 100529
     },
@@ -8455,8 +8455,8 @@
         0,
         0
       ],
-      "nameStrIdx": 781,
-      "descStrIdx": 782,
+      "nameStrIdx": 783,
+      "descStrIdx": 784,
       "actCode": 100530,
       "actCodeAlt": 100539
     },
@@ -8486,8 +8486,8 @@
         0,
         0
       ],
-      "nameStrIdx": 784,
-      "descStrIdx": 785,
+      "nameStrIdx": 786,
+      "descStrIdx": 787,
       "actCode": 100550,
       "actCodeAlt": 100559
     },
@@ -8517,8 +8517,8 @@
         0,
         0
       ],
-      "nameStrIdx": 787,
-      "descStrIdx": 788,
+      "nameStrIdx": 789,
+      "descStrIdx": 790,
       "actCode": 100560,
       "actCodeAlt": 100569
     },
@@ -8548,8 +8548,8 @@
         0,
         0
       ],
-      "nameStrIdx": 790,
-      "descStrIdx": 791,
+      "nameStrIdx": 792,
+      "descStrIdx": 793,
       "actCode": 100570,
       "actCodeAlt": 0
     },
@@ -8579,8 +8579,8 @@
         0,
         0
       ],
-      "nameStrIdx": 793,
-      "descStrIdx": 794,
+      "nameStrIdx": 795,
+      "descStrIdx": 796,
       "actCode": 100580,
       "actCodeAlt": 100589
     },
@@ -8610,8 +8610,8 @@
         0,
         0
       ],
-      "nameStrIdx": 796,
-      "descStrIdx": 797,
+      "nameStrIdx": 798,
+      "descStrIdx": 799,
       "actCode": 100590,
       "actCodeAlt": 100599
     },
@@ -8641,8 +8641,8 @@
         0,
         0
       ],
-      "nameStrIdx": 799,
-      "descStrIdx": 800,
+      "nameStrIdx": 801,
+      "descStrIdx": 802,
       "actCode": 100600,
       "actCodeAlt": 0
     },
@@ -8672,8 +8672,8 @@
         0,
         0
       ],
-      "nameStrIdx": 802,
-      "descStrIdx": 803,
+      "nameStrIdx": 804,
+      "descStrIdx": 805,
       "actCode": 100610,
       "actCodeAlt": 0
     },
@@ -8703,8 +8703,8 @@
         0,
         0
       ],
-      "nameStrIdx": 805,
-      "descStrIdx": 806,
+      "nameStrIdx": 807,
+      "descStrIdx": 808,
       "actCode": 100620,
       "actCodeAlt": 0
     },
@@ -8734,8 +8734,8 @@
         0,
         0
       ],
-      "nameStrIdx": 808,
-      "descStrIdx": 809,
+      "nameStrIdx": 810,
+      "descStrIdx": 811,
       "actCode": 100630,
       "actCodeAlt": 100639
     },
@@ -8765,8 +8765,8 @@
         0,
         0
       ],
-      "nameStrIdx": 811,
-      "descStrIdx": 812,
+      "nameStrIdx": 813,
+      "descStrIdx": 814,
       "actCode": 100640,
       "actCodeAlt": 0
     },
@@ -8796,8 +8796,8 @@
         0,
         0
       ],
-      "nameStrIdx": 815,
-      "descStrIdx": 816,
+      "nameStrIdx": 817,
+      "descStrIdx": 818,
       "actCode": 100650,
       "actCodeAlt": 100659
     },
@@ -8827,8 +8827,8 @@
         0,
         0
       ],
-      "nameStrIdx": 818,
-      "descStrIdx": 819,
+      "nameStrIdx": 820,
+      "descStrIdx": 821,
       "actCode": 100680,
       "actCodeAlt": 0
     },
@@ -8858,8 +8858,8 @@
         0,
         0
       ],
-      "nameStrIdx": 821,
-      "descStrIdx": 822,
+      "nameStrIdx": 823,
+      "descStrIdx": 824,
       "actCode": 100690,
       "actCodeAlt": 0
     },
@@ -8889,8 +8889,8 @@
         0,
         0
       ],
-      "nameStrIdx": 824,
-      "descStrIdx": 825,
+      "nameStrIdx": 826,
+      "descStrIdx": 827,
       "actCode": 100700,
       "actCodeAlt": 0
     },
@@ -8920,8 +8920,8 @@
         0,
         0
       ],
-      "nameStrIdx": 827,
-      "descStrIdx": 828,
+      "nameStrIdx": 829,
+      "descStrIdx": 830,
       "actCode": 100710,
       "actCodeAlt": 0
     },
@@ -8951,8 +8951,8 @@
         0,
         0
       ],
-      "nameStrIdx": 830,
-      "descStrIdx": 831,
+      "nameStrIdx": 832,
+      "descStrIdx": 833,
       "actCode": 100740,
       "actCodeAlt": 0
     },
@@ -8982,8 +8982,8 @@
         0,
         0
       ],
-      "nameStrIdx": 833,
-      "descStrIdx": 834,
+      "nameStrIdx": 835,
+      "descStrIdx": 836,
       "actCode": 100760,
       "actCodeAlt": 0
     },
@@ -9013,8 +9013,8 @@
         0,
         0
       ],
-      "nameStrIdx": 837,
-      "descStrIdx": 838,
+      "nameStrIdx": 839,
+      "descStrIdx": 840,
       "actCode": 100770,
       "actCodeAlt": 100779
     },
@@ -9044,8 +9044,8 @@
         0,
         0
       ],
-      "nameStrIdx": 841,
-      "descStrIdx": 842,
+      "nameStrIdx": 843,
+      "descStrIdx": 844,
       "actCode": 100780,
       "actCodeAlt": 100789
     },
@@ -9075,8 +9075,8 @@
         0,
         0
       ],
-      "nameStrIdx": 844,
-      "descStrIdx": 845,
+      "nameStrIdx": 846,
+      "descStrIdx": 847,
       "actCode": 100790,
       "actCodeAlt": 0
     },
@@ -9106,8 +9106,8 @@
         0,
         0
       ],
-      "nameStrIdx": 847,
-      "descStrIdx": 848,
+      "nameStrIdx": 849,
+      "descStrIdx": 850,
       "actCode": 100800,
       "actCodeAlt": 100809
     },
@@ -9137,8 +9137,8 @@
         0,
         0
       ],
-      "nameStrIdx": 850,
-      "descStrIdx": 851,
+      "nameStrIdx": 852,
+      "descStrIdx": 853,
       "actCode": 100810,
       "actCodeAlt": 0
     },
@@ -9168,8 +9168,8 @@
         0,
         0
       ],
-      "nameStrIdx": 854,
-      "descStrIdx": 855,
+      "nameStrIdx": 856,
+      "descStrIdx": 857,
       "actCode": 100820,
       "actCodeAlt": 100829
     },
@@ -9199,8 +9199,8 @@
         0,
         0
       ],
-      "nameStrIdx": 858,
-      "descStrIdx": 859,
+      "nameStrIdx": 860,
+      "descStrIdx": 861,
       "actCode": 100840,
       "actCodeAlt": 0
     },
@@ -9230,8 +9230,8 @@
         0,
         0
       ],
-      "nameStrIdx": 861,
-      "descStrIdx": 862,
+      "nameStrIdx": 863,
+      "descStrIdx": 864,
       "actCode": 100850,
       "actCodeAlt": 0
     },
@@ -9261,8 +9261,8 @@
         0,
         0
       ],
-      "nameStrIdx": 864,
-      "descStrIdx": 865,
+      "nameStrIdx": 866,
+      "descStrIdx": 867,
       "actCode": 100860,
       "actCodeAlt": 0
     },
@@ -9292,8 +9292,8 @@
         0,
         0
       ],
-      "nameStrIdx": 867,
-      "descStrIdx": 868,
+      "nameStrIdx": 869,
+      "descStrIdx": 870,
       "actCode": 100870,
       "actCodeAlt": 0
     },
@@ -9323,8 +9323,8 @@
         0,
         0
       ],
-      "nameStrIdx": 870,
-      "descStrIdx": 871,
+      "nameStrIdx": 872,
+      "descStrIdx": 873,
       "actCode": 100880,
       "actCodeAlt": 0
     },
@@ -9354,8 +9354,8 @@
         0,
         0
       ],
-      "nameStrIdx": 874,
-      "descStrIdx": 875,
+      "nameStrIdx": 876,
+      "descStrIdx": 877,
       "actCode": 100750,
       "actCodeAlt": 0
     },
@@ -9385,8 +9385,8 @@
         0,
         0
       ],
-      "nameStrIdx": 878,
-      "descStrIdx": 879,
+      "nameStrIdx": 880,
+      "descStrIdx": 881,
       "actCode": 100900,
       "actCodeAlt": 0
     },
@@ -9416,8 +9416,8 @@
         0,
         0
       ],
-      "nameStrIdx": 881,
-      "descStrIdx": 882,
+      "nameStrIdx": 883,
+      "descStrIdx": 884,
       "actCode": 100910,
       "actCodeAlt": 0
     },
@@ -9447,8 +9447,8 @@
         0,
         0
       ],
-      "nameStrIdx": 884,
-      "descStrIdx": 885,
+      "nameStrIdx": 886,
+      "descStrIdx": 887,
       "actCode": 100920,
       "actCodeAlt": 0
     },
@@ -9478,8 +9478,8 @@
         0,
         0
       ],
-      "nameStrIdx": 887,
-      "descStrIdx": 888,
+      "nameStrIdx": 889,
+      "descStrIdx": 890,
       "actCode": 100930,
       "actCodeAlt": 0
     },
@@ -9509,8 +9509,8 @@
         0,
         0
       ],
-      "nameStrIdx": 890,
-      "descStrIdx": 891,
+      "nameStrIdx": 892,
+      "descStrIdx": 893,
       "actCode": 100940,
       "actCodeAlt": 0
     },
@@ -9540,8 +9540,8 @@
         0,
         0
       ],
-      "nameStrIdx": 893,
-      "descStrIdx": 894,
+      "nameStrIdx": 895,
+      "descStrIdx": 896,
       "actCode": 100950,
       "actCodeAlt": 100959
     },
@@ -9571,8 +9571,8 @@
         0,
         0
       ],
-      "nameStrIdx": 896,
-      "descStrIdx": 897,
+      "nameStrIdx": 898,
+      "descStrIdx": 899,
       "actCode": 100960,
       "actCodeAlt": 100969
     },
@@ -9602,8 +9602,8 @@
         0,
         0
       ],
-      "nameStrIdx": 899,
-      "descStrIdx": 900,
+      "nameStrIdx": 901,
+      "descStrIdx": 902,
       "actCode": 100500,
       "actCodeAlt": 100509
     },
@@ -9633,8 +9633,8 @@
         0,
         0
       ],
-      "nameStrIdx": 902,
-      "descStrIdx": 903,
+      "nameStrIdx": 904,
+      "descStrIdx": 905,
       "actCode": 100660,
       "actCodeAlt": 0
     },
@@ -9664,8 +9664,8 @@
         0,
         0
       ],
-      "nameStrIdx": 905,
-      "descStrIdx": 906,
+      "nameStrIdx": 907,
+      "descStrIdx": 908,
       "actCode": 100830,
       "actCodeAlt": 100839
     },
@@ -9695,8 +9695,8 @@
         0,
         0
       ],
-      "nameStrIdx": 908,
-      "descStrIdx": 909,
+      "nameStrIdx": 910,
+      "descStrIdx": 911,
       "actCode": 100970,
       "actCodeAlt": 100979
     },
@@ -9726,8 +9726,8 @@
         0,
         0
       ],
-      "nameStrIdx": 911,
-      "descStrIdx": 912,
+      "nameStrIdx": 913,
+      "descStrIdx": 914,
       "actCode": 100980,
       "actCodeAlt": 0
     },
@@ -9757,8 +9757,8 @@
         0,
         0
       ],
-      "nameStrIdx": 914,
-      "descStrIdx": 915,
+      "nameStrIdx": 916,
+      "descStrIdx": 917,
       "actCode": 100990,
       "actCodeAlt": 0
     },
@@ -9788,8 +9788,8 @@
         0,
         0
       ],
-      "nameStrIdx": 918,
-      "descStrIdx": 919,
+      "nameStrIdx": 920,
+      "descStrIdx": 921,
       "actCode": 100890,
       "actCodeAlt": 0
     },
@@ -9819,8 +9819,8 @@
         0,
         0
       ],
-      "nameStrIdx": 921,
-      "descStrIdx": 922,
+      "nameStrIdx": 923,
+      "descStrIdx": 924,
       "actCode": 100510,
       "actCodeAlt": 100519
     },
@@ -9850,8 +9850,8 @@
         0,
         0
       ],
-      "nameStrIdx": 923,
-      "descStrIdx": 924,
+      "nameStrIdx": 925,
+      "descStrIdx": 926,
       "actCode": 104290,
       "actCodeAlt": 0
     },
@@ -9881,8 +9881,8 @@
         0,
         0
       ],
-      "nameStrIdx": 926,
-      "descStrIdx": 927,
+      "nameStrIdx": 928,
+      "descStrIdx": 929,
       "actCode": 104300,
       "actCodeAlt": 104309
     },
@@ -9912,8 +9912,8 @@
         0,
         0
       ],
-      "nameStrIdx": 929,
-      "descStrIdx": 930,
+      "nameStrIdx": 931,
+      "descStrIdx": 932,
       "actCode": 104310,
       "actCodeAlt": 0
     },
@@ -9943,8 +9943,8 @@
         0,
         0
       ],
-      "nameStrIdx": 932,
-      "descStrIdx": 933,
+      "nameStrIdx": 934,
+      "descStrIdx": 935,
       "actCode": 104320,
       "actCodeAlt": 104329
     },
@@ -9974,8 +9974,8 @@
         0,
         0
       ],
-      "nameStrIdx": 935,
-      "descStrIdx": 936,
+      "nameStrIdx": 937,
+      "descStrIdx": 938,
       "actCode": 104330,
       "actCodeAlt": 0
     },
@@ -10005,8 +10005,8 @@
         0,
         0
       ],
-      "nameStrIdx": 938,
-      "descStrIdx": 939,
+      "nameStrIdx": 940,
+      "descStrIdx": 941,
       "actCode": 104340,
       "actCodeAlt": 0
     },
@@ -10036,8 +10036,8 @@
         0,
         0
       ],
-      "nameStrIdx": 941,
-      "descStrIdx": 942,
+      "nameStrIdx": 943,
+      "descStrIdx": 944,
       "actCode": 104350,
       "actCodeAlt": 0
     },
@@ -10067,8 +10067,8 @@
         0,
         0
       ],
-      "nameStrIdx": 944,
-      "descStrIdx": 945,
+      "nameStrIdx": 946,
+      "descStrIdx": 947,
       "actCode": 101240,
       "actCodeAlt": 0
     },
@@ -10098,8 +10098,8 @@
         0,
         0
       ],
-      "nameStrIdx": 947,
-      "descStrIdx": 948,
+      "nameStrIdx": 949,
+      "descStrIdx": 950,
       "actCode": 101250,
       "actCodeAlt": 0
     },
@@ -10129,8 +10129,8 @@
         0,
         0
       ],
-      "nameStrIdx": 950,
-      "descStrIdx": 951,
+      "nameStrIdx": 952,
+      "descStrIdx": 953,
       "actCode": 101260,
       "actCodeAlt": 0
     },
@@ -10160,8 +10160,8 @@
         0,
         0
       ],
-      "nameStrIdx": 953,
-      "descStrIdx": 954,
+      "nameStrIdx": 955,
+      "descStrIdx": 956,
       "actCode": 101270,
       "actCodeAlt": 0
     },
@@ -10191,8 +10191,8 @@
         0,
         0
       ],
-      "nameStrIdx": 956,
-      "descStrIdx": 957,
+      "nameStrIdx": 958,
+      "descStrIdx": 959,
       "actCode": 101280,
       "actCodeAlt": 0
     },
@@ -10222,8 +10222,8 @@
         0,
         0
       ],
-      "nameStrIdx": 959,
-      "descStrIdx": 960,
+      "nameStrIdx": 961,
+      "descStrIdx": 962,
       "actCode": 101290,
       "actCodeAlt": 0
     },
@@ -10253,8 +10253,8 @@
         0,
         0
       ],
-      "nameStrIdx": 962,
-      "descStrIdx": 963,
+      "nameStrIdx": 964,
+      "descStrIdx": 965,
       "actCode": 101300,
       "actCodeAlt": 0
     },
@@ -10284,8 +10284,8 @@
         0,
         0
       ],
-      "nameStrIdx": 965,
-      "descStrIdx": 966,
+      "nameStrIdx": 967,
+      "descStrIdx": 968,
       "actCode": 101310,
       "actCodeAlt": 0
     },
@@ -10315,8 +10315,8 @@
         0,
         0
       ],
-      "nameStrIdx": 968,
-      "descStrIdx": 969,
+      "nameStrIdx": 970,
+      "descStrIdx": 971,
       "actCode": 101320,
       "actCodeAlt": 0
     },
@@ -10346,8 +10346,8 @@
         0,
         0
       ],
-      "nameStrIdx": 972,
-      "descStrIdx": 973,
+      "nameStrIdx": 974,
+      "descStrIdx": 975,
       "actCode": 101330,
       "actCodeAlt": 0
     },
@@ -10377,8 +10377,8 @@
         0,
         0
       ],
-      "nameStrIdx": 976,
-      "descStrIdx": 977,
+      "nameStrIdx": 978,
+      "descStrIdx": 979,
       "actCode": 101340,
       "actCodeAlt": 0
     },
@@ -10408,8 +10408,8 @@
         0,
         0
       ],
-      "nameStrIdx": 979,
-      "descStrIdx": 980,
+      "nameStrIdx": 981,
+      "descStrIdx": 982,
       "actCode": 101350,
       "actCodeAlt": 0
     },
@@ -10439,8 +10439,8 @@
         0,
         0
       ],
-      "nameStrIdx": 982,
-      "descStrIdx": 983,
+      "nameStrIdx": 984,
+      "descStrIdx": 985,
       "actCode": 101360,
       "actCodeAlt": 0
     },
@@ -10470,8 +10470,8 @@
         0,
         0
       ],
-      "nameStrIdx": 985,
-      "descStrIdx": 986,
+      "nameStrIdx": 987,
+      "descStrIdx": 988,
       "actCode": 101370,
       "actCodeAlt": 0
     },
@@ -10501,8 +10501,8 @@
         0,
         0
       ],
-      "nameStrIdx": 989,
-      "descStrIdx": 990,
+      "nameStrIdx": 991,
+      "descStrIdx": 992,
       "actCode": 101380,
       "actCodeAlt": 0
     },
@@ -10532,8 +10532,8 @@
         0,
         0
       ],
-      "nameStrIdx": 992,
-      "descStrIdx": 993,
+      "nameStrIdx": 994,
+      "descStrIdx": 995,
       "actCode": 101390,
       "actCodeAlt": 0
     },
@@ -10563,8 +10563,8 @@
         0,
         0
       ],
-      "nameStrIdx": 995,
-      "descStrIdx": 996,
+      "nameStrIdx": 997,
+      "descStrIdx": 998,
       "actCode": 101400,
       "actCodeAlt": 0
     },
@@ -10594,8 +10594,8 @@
         0,
         0
       ],
-      "nameStrIdx": 998,
-      "descStrIdx": 999,
+      "nameStrIdx": 1000,
+      "descStrIdx": 1001,
       "actCode": 101410,
       "actCodeAlt": 0
     },
@@ -10625,8 +10625,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1001,
-      "descStrIdx": 1002,
+      "nameStrIdx": 1003,
+      "descStrIdx": 1004,
       "actCode": 101420,
       "actCodeAlt": 0
     },
@@ -10656,8 +10656,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1004,
-      "descStrIdx": 1005,
+      "nameStrIdx": 1006,
+      "descStrIdx": 1007,
       "actCode": 101430,
       "actCodeAlt": 0
     },
@@ -10687,8 +10687,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1008,
-      "descStrIdx": 1009,
+      "nameStrIdx": 1010,
+      "descStrIdx": 1011,
       "actCode": 101440,
       "actCodeAlt": 0
     },
@@ -10718,8 +10718,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1011,
-      "descStrIdx": 1012,
+      "nameStrIdx": 1013,
+      "descStrIdx": 1014,
       "actCode": 101450,
       "actCodeAlt": 0
     },
@@ -10749,8 +10749,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1014,
-      "descStrIdx": 1015,
+      "nameStrIdx": 1016,
+      "descStrIdx": 1017,
       "actCode": 101460,
       "actCodeAlt": 0
     },
@@ -10780,8 +10780,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1017,
-      "descStrIdx": 1018,
+      "nameStrIdx": 1019,
+      "descStrIdx": 1020,
       "actCode": 101470,
       "actCodeAlt": 0
     },
@@ -10811,8 +10811,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1020,
-      "descStrIdx": 1021,
+      "nameStrIdx": 1022,
+      "descStrIdx": 1023,
       "actCode": 101480,
       "actCodeAlt": 0
     },
@@ -10842,8 +10842,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1023,
-      "descStrIdx": 1024,
+      "nameStrIdx": 1025,
+      "descStrIdx": 1026,
       "actCode": 101490,
       "actCodeAlt": 0
     },
@@ -10873,8 +10873,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1026,
-      "descStrIdx": 1027,
+      "nameStrIdx": 1028,
+      "descStrIdx": 1029,
       "actCode": 101500,
       "actCodeAlt": 0
     },
@@ -10904,8 +10904,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1029,
-      "descStrIdx": 1030,
+      "nameStrIdx": 1031,
+      "descStrIdx": 1032,
       "actCode": 101510,
       "actCodeAlt": 0
     },
@@ -10935,8 +10935,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1032,
-      "descStrIdx": 1033,
+      "nameStrIdx": 1034,
+      "descStrIdx": 1035,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -10966,8 +10966,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1035,
-      "descStrIdx": 1036,
+      "nameStrIdx": 1037,
+      "descStrIdx": 1038,
       "actCode": 101530,
       "actCodeAlt": 0
     },
@@ -10997,8 +10997,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1038,
-      "descStrIdx": 1039,
+      "nameStrIdx": 1040,
+      "descStrIdx": 1041,
       "actCode": 101540,
       "actCodeAlt": 0
     },
@@ -11028,8 +11028,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1041,
-      "descStrIdx": 1042,
+      "nameStrIdx": 1043,
+      "descStrIdx": 1044,
       "actCode": 101550,
       "actCodeAlt": 0
     },
@@ -11059,8 +11059,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1044,
-      "descStrIdx": 1045,
+      "nameStrIdx": 1046,
+      "descStrIdx": 1047,
       "actCode": 101560,
       "actCodeAlt": 0
     },
@@ -11090,8 +11090,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1047,
-      "descStrIdx": 1048,
+      "nameStrIdx": 1049,
+      "descStrIdx": 1050,
       "actCode": 101570,
       "actCodeAlt": 0
     },
@@ -11121,8 +11121,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1050,
-      "descStrIdx": 1051,
+      "nameStrIdx": 1052,
+      "descStrIdx": 1053,
       "actCode": 101580,
       "actCodeAlt": 0
     },
@@ -11152,8 +11152,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1053,
-      "descStrIdx": 1054,
+      "nameStrIdx": 1055,
+      "descStrIdx": 1056,
       "actCode": 101590,
       "actCodeAlt": 0
     },
@@ -11183,8 +11183,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1056,
-      "descStrIdx": 1057,
+      "nameStrIdx": 1058,
+      "descStrIdx": 1059,
       "actCode": 101600,
       "actCodeAlt": 0
     },
@@ -11214,8 +11214,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1060,
-      "descStrIdx": 1061,
+      "nameStrIdx": 1062,
+      "descStrIdx": 1063,
       "actCode": 101610,
       "actCodeAlt": 0
     },
@@ -11245,8 +11245,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1063,
-      "descStrIdx": 1064,
+      "nameStrIdx": 1065,
+      "descStrIdx": 1066,
       "actCode": 101620,
       "actCodeAlt": 0
     },
@@ -11276,8 +11276,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1066,
-      "descStrIdx": 1067,
+      "nameStrIdx": 1068,
+      "descStrIdx": 1069,
       "actCode": 101630,
       "actCodeAlt": 0
     },
@@ -11307,8 +11307,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1069,
-      "descStrIdx": 1070,
+      "nameStrIdx": 1071,
+      "descStrIdx": 1072,
       "actCode": 102220,
       "actCodeAlt": 102229
     },
@@ -11338,8 +11338,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1072,
-      "descStrIdx": 1073,
+      "nameStrIdx": 1074,
+      "descStrIdx": 1075,
       "actCode": 102230,
       "actCodeAlt": 0
     },
@@ -11369,8 +11369,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1075,
-      "descStrIdx": 1076,
+      "nameStrIdx": 1077,
+      "descStrIdx": 1078,
       "actCode": 102240,
       "actCodeAlt": 0
     },
@@ -11400,8 +11400,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1078,
-      "descStrIdx": 1079,
+      "nameStrIdx": 1080,
+      "descStrIdx": 1081,
       "actCode": 102250,
       "actCodeAlt": 0
     },
@@ -11431,8 +11431,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1081,
-      "descStrIdx": 1082,
+      "nameStrIdx": 1083,
+      "descStrIdx": 1084,
       "actCode": 102260,
       "actCodeAlt": 102269
     },
@@ -11462,8 +11462,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1084,
-      "descStrIdx": 1085,
+      "nameStrIdx": 1086,
+      "descStrIdx": 1087,
       "actCode": 102270,
       "actCodeAlt": 102279
     },
@@ -11493,8 +11493,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1088,
-      "descStrIdx": 1089,
+      "nameStrIdx": 1090,
+      "descStrIdx": 1091,
       "actCode": 102280,
       "actCodeAlt": 0
     },
@@ -11524,8 +11524,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1091,
-      "descStrIdx": 1092,
+      "nameStrIdx": 1093,
+      "descStrIdx": 1094,
       "actCode": 102290,
       "actCodeAlt": 102299
     },
@@ -11555,8 +11555,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1094,
-      "descStrIdx": 1095,
+      "nameStrIdx": 1096,
+      "descStrIdx": 1097,
       "actCode": 102300,
       "actCodeAlt": 0
     },
@@ -11586,8 +11586,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1097,
-      "descStrIdx": 1098,
+      "nameStrIdx": 1099,
+      "descStrIdx": 1100,
       "actCode": 102310,
       "actCodeAlt": 102319
     },
@@ -11617,8 +11617,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1101,
-      "descStrIdx": 1102,
+      "nameStrIdx": 1103,
+      "descStrIdx": 1104,
       "actCode": 102320,
       "actCodeAlt": 0
     },
@@ -11648,8 +11648,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1104,
-      "descStrIdx": 1105,
+      "nameStrIdx": 1106,
+      "descStrIdx": 1107,
       "actCode": 102330,
       "actCodeAlt": 102339
     },
@@ -11679,8 +11679,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1107,
-      "descStrIdx": 1108,
+      "nameStrIdx": 1109,
+      "descStrIdx": 1110,
       "actCode": 102350,
       "actCodeAlt": 102359
     },
@@ -11710,8 +11710,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1111,
-      "descStrIdx": 1112,
+      "nameStrIdx": 1113,
+      "descStrIdx": 1114,
       "actCode": 102360,
       "actCodeAlt": 0
     },
@@ -11741,8 +11741,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1114,
-      "descStrIdx": 1115,
+      "nameStrIdx": 1116,
+      "descStrIdx": 1117,
       "actCode": 102370,
       "actCodeAlt": 0
     },
@@ -11772,8 +11772,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1117,
-      "descStrIdx": 1118,
+      "nameStrIdx": 1119,
+      "descStrIdx": 1120,
       "actCode": 102380,
       "actCodeAlt": 0
     },
@@ -11803,8 +11803,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1120,
-      "descStrIdx": 1121,
+      "nameStrIdx": 1122,
+      "descStrIdx": 1123,
       "actCode": 102390,
       "actCodeAlt": 0
     },
@@ -11834,8 +11834,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1123,
-      "descStrIdx": 1124,
+      "nameStrIdx": 1125,
+      "descStrIdx": 1126,
       "actCode": 102400,
       "actCodeAlt": 0
     },
@@ -11865,8 +11865,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1126,
-      "descStrIdx": 1127,
+      "nameStrIdx": 1128,
+      "descStrIdx": 1129,
       "actCode": 102410,
       "actCodeAlt": 102419
     },
@@ -11896,8 +11896,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1130,
-      "descStrIdx": 1131,
+      "nameStrIdx": 1132,
+      "descStrIdx": 1133,
       "actCode": 102420,
       "actCodeAlt": 0
     },
@@ -11927,8 +11927,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1133,
-      "descStrIdx": 1134,
+      "nameStrIdx": 1135,
+      "descStrIdx": 1136,
       "actCode": 102430,
       "actCodeAlt": 0
     },
@@ -11958,8 +11958,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1136,
-      "descStrIdx": 1137,
+      "nameStrIdx": 1138,
+      "descStrIdx": 1139,
       "actCode": 102440,
       "actCodeAlt": 102449
     },
@@ -11989,8 +11989,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1140,
-      "descStrIdx": 1141,
+      "nameStrIdx": 1142,
+      "descStrIdx": 1143,
       "actCode": 102450,
       "actCodeAlt": 102459
     },
@@ -12020,8 +12020,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1144,
-      "descStrIdx": 1145,
+      "nameStrIdx": 1146,
+      "descStrIdx": 1147,
       "actCode": 102460,
       "actCodeAlt": 0
     },
@@ -12051,8 +12051,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1148,
-      "descStrIdx": 1149,
+      "nameStrIdx": 1150,
+      "descStrIdx": 1151,
       "actCode": 102470,
       "actCodeAlt": 0
     },
@@ -12082,8 +12082,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1151,
-      "descStrIdx": 1152,
+      "nameStrIdx": 1153,
+      "descStrIdx": 1154,
       "actCode": 102480,
       "actCodeAlt": 0
     },
@@ -12113,8 +12113,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1154,
-      "descStrIdx": 1155,
+      "nameStrIdx": 1156,
+      "descStrIdx": 1157,
       "actCode": 102490,
       "actCodeAlt": 102499
     },
@@ -12144,8 +12144,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1157,
-      "descStrIdx": 1158,
+      "nameStrIdx": 1159,
+      "descStrIdx": 1160,
       "actCode": 102500,
       "actCodeAlt": 0
     },
@@ -12175,8 +12175,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1160,
-      "descStrIdx": 1161,
+      "nameStrIdx": 1162,
+      "descStrIdx": 1163,
       "actCode": 102510,
       "actCodeAlt": 0
     },
@@ -12206,8 +12206,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1163,
-      "descStrIdx": 1164,
+      "nameStrIdx": 1165,
+      "descStrIdx": 1166,
       "actCode": 102340,
       "actCodeAlt": 102349
     },
@@ -12237,8 +12237,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1167,
-      "descStrIdx": 1168,
+      "nameStrIdx": 1169,
+      "descStrIdx": 1170,
       "actCode": 102520,
       "actCodeAlt": 0
     },
@@ -12268,8 +12268,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1171,
-      "descStrIdx": 1172,
+      "nameStrIdx": 1173,
+      "descStrIdx": 1174,
       "actCode": 102680,
       "actCodeAlt": 102689
     },
@@ -12299,8 +12299,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1175,
-      "descStrIdx": 1176,
+      "nameStrIdx": 1177,
+      "descStrIdx": 1178,
       "actCode": 102690,
       "actCodeAlt": 0
     },
@@ -12330,8 +12330,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1178,
-      "descStrIdx": 1179,
+      "nameStrIdx": 1180,
+      "descStrIdx": 1181,
       "actCode": 102700,
       "actCodeAlt": 0
     },
@@ -12361,40 +12361,9 @@
         0,
         0
       ],
-      "nameStrIdx": 1181,
-      "descStrIdx": 1182,
+      "nameStrIdx": 1183,
+      "descStrIdx": 1184,
       "actCode": 102710,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1184,
-      "descStrIdx": 1185,
-      "actCode": 0,
       "actCodeAlt": 0
     },
     {
@@ -12522,6 +12491,37 @@
       "actCodeAlt": 0
     },
     {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1194,
+      "descStrIdx": 1195,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
       "category": 8,
       "stCost": 0,
       "reserved02": [
@@ -12547,8 +12547,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1194,
-      "descStrIdx": 1195,
+      "nameStrIdx": 1196,
+      "descStrIdx": 1197,
       "actCode": 103230,
       "actCodeAlt": 0
     },
@@ -12578,8 +12578,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1198,
-      "descStrIdx": 1199,
+      "nameStrIdx": 1200,
+      "descStrIdx": 1201,
       "actCode": 103240,
       "actCodeAlt": 0
     },
@@ -12609,8 +12609,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1201,
-      "descStrIdx": 1202,
+      "nameStrIdx": 1203,
+      "descStrIdx": 1204,
       "actCode": 103250,
       "actCodeAlt": 0
     },
@@ -12640,8 +12640,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1204,
-      "descStrIdx": 1205,
+      "nameStrIdx": 1206,
+      "descStrIdx": 1207,
       "actCode": 103260,
       "actCodeAlt": 0
     },
@@ -12671,8 +12671,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1207,
-      "descStrIdx": 1208,
+      "nameStrIdx": 1209,
+      "descStrIdx": 1210,
       "actCode": 103270,
       "actCodeAlt": 0
     },
@@ -12702,8 +12702,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1211,
-      "descStrIdx": 1212,
+      "nameStrIdx": 1213,
+      "descStrIdx": 1214,
       "actCode": 103280,
       "actCodeAlt": 0
     },
@@ -12733,8 +12733,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1214,
-      "descStrIdx": 1215,
+      "nameStrIdx": 1216,
+      "descStrIdx": 1217,
       "actCode": 103290,
       "actCodeAlt": 0
     },
@@ -12764,8 +12764,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1217,
-      "descStrIdx": 1218,
+      "nameStrIdx": 1219,
+      "descStrIdx": 1220,
       "actCode": 103300,
       "actCodeAlt": 0
     },
@@ -12795,8 +12795,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1220,
-      "descStrIdx": 1221,
+      "nameStrIdx": 1222,
+      "descStrIdx": 1223,
       "actCode": 103310,
       "actCodeAlt": 0
     },
@@ -12826,8 +12826,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1224,
-      "descStrIdx": 1225,
+      "nameStrIdx": 1226,
+      "descStrIdx": 1227,
       "actCode": 103500,
       "actCodeAlt": 0
     },
@@ -12857,8 +12857,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1228,
-      "descStrIdx": 1229,
+      "nameStrIdx": 1230,
+      "descStrIdx": 1231,
       "actCode": 103330,
       "actCodeAlt": 0
     },
@@ -12888,8 +12888,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1232,
-      "descStrIdx": 1233,
+      "nameStrIdx": 1234,
+      "descStrIdx": 1235,
       "actCode": 103340,
       "actCodeAlt": 0
     },
@@ -12919,8 +12919,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1236,
-      "descStrIdx": 1237,
+      "nameStrIdx": 1238,
+      "descStrIdx": 1239,
       "actCode": 103350,
       "actCodeAlt": 0
     },
@@ -12950,8 +12950,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1239,
-      "descStrIdx": 1240,
+      "nameStrIdx": 1241,
+      "descStrIdx": 1242,
       "actCode": 103360,
       "actCodeAlt": 0
     },
@@ -12981,8 +12981,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1243,
-      "descStrIdx": 1244,
+      "nameStrIdx": 1245,
+      "descStrIdx": 1246,
       "actCode": 103370,
       "actCodeAlt": 0
     },
@@ -13012,8 +13012,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1246,
-      "descStrIdx": 1247,
+      "nameStrIdx": 1248,
+      "descStrIdx": 1249,
       "actCode": 103380,
       "actCodeAlt": 0
     },
@@ -13043,8 +13043,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1249,
-      "descStrIdx": 1250,
+      "nameStrIdx": 1251,
+      "descStrIdx": 1252,
       "actCode": 103390,
       "actCodeAlt": 0
     },
@@ -13074,8 +13074,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1253,
-      "descStrIdx": 1254,
+      "nameStrIdx": 1255,
+      "descStrIdx": 1256,
       "actCode": 103400,
       "actCodeAlt": 0
     },
@@ -13105,8 +13105,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1257,
-      "descStrIdx": 1258,
+      "nameStrIdx": 1259,
+      "descStrIdx": 1260,
       "actCode": 103410,
       "actCodeAlt": 0
     },
@@ -13136,8 +13136,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1261,
-      "descStrIdx": 1262,
+      "nameStrIdx": 1263,
+      "descStrIdx": 1264,
       "actCode": 103420,
       "actCodeAlt": 0
     },
@@ -13167,8 +13167,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1265,
-      "descStrIdx": 1266,
+      "nameStrIdx": 1267,
+      "descStrIdx": 1268,
       "actCode": 103430,
       "actCodeAlt": 0
     },
@@ -13198,8 +13198,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1268,
-      "descStrIdx": 1269,
+      "nameStrIdx": 1270,
+      "descStrIdx": 1271,
       "actCode": 103440,
       "actCodeAlt": 0
     },
@@ -13229,8 +13229,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1272,
-      "descStrIdx": 1273,
+      "nameStrIdx": 1274,
+      "descStrIdx": 1275,
       "actCode": 103450,
       "actCodeAlt": 0
     },
@@ -13260,8 +13260,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1275,
-      "descStrIdx": 1276,
+      "nameStrIdx": 1277,
+      "descStrIdx": 1278,
       "actCode": 103460,
       "actCodeAlt": 0
     },
@@ -13291,8 +13291,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1278,
-      "descStrIdx": 1279,
+      "nameStrIdx": 1280,
+      "descStrIdx": 1281,
       "actCode": 103510,
       "actCodeAlt": 0
     },
@@ -13322,8 +13322,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1281,
-      "descStrIdx": 1282,
+      "nameStrIdx": 1283,
+      "descStrIdx": 1284,
       "actCode": 103520,
       "actCodeAlt": 0
     },
@@ -13353,8 +13353,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1284,
-      "descStrIdx": 1285,
+      "nameStrIdx": 1286,
+      "descStrIdx": 1287,
       "actCode": 103530,
       "actCodeAlt": 0
     },
@@ -13384,8 +13384,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1287,
-      "descStrIdx": 1288,
+      "nameStrIdx": 1289,
+      "descStrIdx": 1290,
       "actCode": 103540,
       "actCodeAlt": 0
     },
@@ -13415,8 +13415,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1291,
-      "descStrIdx": 1292,
+      "nameStrIdx": 1293,
+      "descStrIdx": 1294,
       "actCode": 103550,
       "actCodeAlt": 0
     },
@@ -13446,8 +13446,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1294,
-      "descStrIdx": 1295,
+      "nameStrIdx": 1296,
+      "descStrIdx": 1297,
       "actCode": 103560,
       "actCodeAlt": 0
     },
@@ -13477,8 +13477,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1297,
-      "descStrIdx": 1298,
+      "nameStrIdx": 1299,
+      "descStrIdx": 1300,
       "actCode": 103570,
       "actCodeAlt": 0
     },
@@ -13508,8 +13508,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1300,
-      "descStrIdx": 1301,
+      "nameStrIdx": 1302,
+      "descStrIdx": 1303,
       "actCode": 103580,
       "actCodeAlt": 0
     },
@@ -13539,8 +13539,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1303,
-      "descStrIdx": 1304,
+      "nameStrIdx": 1305,
+      "descStrIdx": 1306,
       "actCode": 103590,
       "actCodeAlt": 0
     },
@@ -13570,8 +13570,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1306,
-      "descStrIdx": 1307,
+      "nameStrIdx": 1308,
+      "descStrIdx": 1309,
       "actCode": 103600,
       "actCodeAlt": 0
     },
@@ -13601,8 +13601,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1310,
-      "descStrIdx": 1311,
+      "nameStrIdx": 1312,
+      "descStrIdx": 1313,
       "actCode": 103610,
       "actCodeAlt": 0
     },
@@ -13632,8 +13632,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1313,
-      "descStrIdx": 1314,
+      "nameStrIdx": 1315,
+      "descStrIdx": 1316,
       "actCode": 103620,
       "actCodeAlt": 0
     },
@@ -13663,8 +13663,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1317,
-      "descStrIdx": 1318,
+      "nameStrIdx": 1319,
+      "descStrIdx": 1320,
       "actCode": 103630,
       "actCodeAlt": 0
     },
@@ -13694,8 +13694,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1321,
-      "descStrIdx": 1322,
+      "nameStrIdx": 1323,
+      "descStrIdx": 1324,
       "actCode": 103640,
       "actCodeAlt": 0
     },
@@ -13725,8 +13725,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1324,
-      "descStrIdx": 1325,
+      "nameStrIdx": 1326,
+      "descStrIdx": 1327,
       "actCode": 103650,
       "actCodeAlt": 0
     },
@@ -13756,8 +13756,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1328,
-      "descStrIdx": 1329,
+      "nameStrIdx": 1330,
+      "descStrIdx": 1331,
       "actCode": 103660,
       "actCodeAlt": 0
     },
@@ -13787,8 +13787,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1331,
-      "descStrIdx": 1332,
+      "nameStrIdx": 1333,
+      "descStrIdx": 1334,
       "actCode": 103670,
       "actCodeAlt": 0
     },
@@ -13818,8 +13818,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1335,
-      "descStrIdx": 1336,
+      "nameStrIdx": 1337,
+      "descStrIdx": 1338,
       "actCode": 103680,
       "actCodeAlt": 0
     },
@@ -13849,8 +13849,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1339,
-      "descStrIdx": 1340,
+      "nameStrIdx": 1341,
+      "descStrIdx": 1342,
       "actCode": 103690,
       "actCodeAlt": 0
     },
@@ -13880,8 +13880,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1342,
-      "descStrIdx": 1343,
+      "nameStrIdx": 1344,
+      "descStrIdx": 1345,
       "actCode": 103700,
       "actCodeAlt": 0
     },
@@ -13911,8 +13911,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1345,
-      "descStrIdx": 1346,
+      "nameStrIdx": 1347,
+      "descStrIdx": 1348,
       "actCode": 103710,
       "actCodeAlt": 0
     },
@@ -13942,8 +13942,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1348,
-      "descStrIdx": 1349,
+      "nameStrIdx": 1350,
+      "descStrIdx": 1351,
       "actCode": 103720,
       "actCodeAlt": 0
     },
@@ -13973,40 +13973,9 @@
         0,
         0
       ],
-      "nameStrIdx": 1352,
-      "descStrIdx": 1353,
+      "nameStrIdx": 1354,
+      "descStrIdx": 1355,
       "actCode": 103730,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1355,
-      "descStrIdx": 1356,
-      "actCode": 0,
       "actCodeAlt": 0
     },
     {
@@ -14072,6 +14041,37 @@
       "actCodeAlt": 0
     },
     {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1361,
+      "descStrIdx": 1362,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
       "category": 7,
       "stCost": 0,
       "reserved02": [
@@ -14097,8 +14097,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1361,
-      "descStrIdx": 1362,
+      "nameStrIdx": 1363,
+      "descStrIdx": 1364,
       "actCode": 104360,
       "actCodeAlt": 0
     },
@@ -14128,8 +14128,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1364,
-      "descStrIdx": 1365,
+      "nameStrIdx": 1366,
+      "descStrIdx": 1367,
       "actCode": 104370,
       "actCodeAlt": 0
     },
@@ -14159,8 +14159,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1367,
-      "descStrIdx": 1368,
+      "nameStrIdx": 1369,
+      "descStrIdx": 1370,
       "actCode": 104380,
       "actCodeAlt": 104389
     },
@@ -14190,8 +14190,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1370,
-      "descStrIdx": 1371,
+      "nameStrIdx": 1372,
+      "descStrIdx": 1373,
       "actCode": 104390,
       "actCodeAlt": 0
     },
@@ -14221,8 +14221,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1373,
-      "descStrIdx": 1374,
+      "nameStrIdx": 1375,
+      "descStrIdx": 1376,
       "actCode": 104400,
       "actCodeAlt": 0
     },
@@ -14252,8 +14252,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1376,
-      "descStrIdx": 1377,
+      "nameStrIdx": 1378,
+      "descStrIdx": 1379,
       "actCode": 104410,
       "actCodeAlt": 104419
     },
@@ -14283,8 +14283,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1379,
-      "descStrIdx": 1380,
+      "nameStrIdx": 1381,
+      "descStrIdx": 1382,
       "actCode": 104420,
       "actCodeAlt": 104429
     },
@@ -14314,8 +14314,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1382,
-      "descStrIdx": 1383,
+      "nameStrIdx": 1384,
+      "descStrIdx": 1385,
       "actCode": 104430,
       "actCodeAlt": 0
     },
@@ -14345,8 +14345,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1385,
-      "descStrIdx": 1386,
+      "nameStrIdx": 1387,
+      "descStrIdx": 1388,
       "actCode": 104440,
       "actCodeAlt": 0
     },
@@ -14376,8 +14376,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1388,
-      "descStrIdx": 1389,
+      "nameStrIdx": 1390,
+      "descStrIdx": 1391,
       "actCode": 104450,
       "actCodeAlt": 0
     },
@@ -14407,8 +14407,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1391,
-      "descStrIdx": 1392,
+      "nameStrIdx": 1393,
+      "descStrIdx": 1394,
       "actCode": 104460,
       "actCodeAlt": 0
     },
@@ -14438,8 +14438,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1394,
-      "descStrIdx": 1395,
+      "nameStrIdx": 1396,
+      "descStrIdx": 1397,
       "actCode": 104470,
       "actCodeAlt": 104479
     },
@@ -14469,8 +14469,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1397,
-      "descStrIdx": 1398,
+      "nameStrIdx": 1399,
+      "descStrIdx": 1400,
       "actCode": 104480,
       "actCodeAlt": 0
     },
@@ -14500,40 +14500,9 @@
         0,
         0
       ],
-      "nameStrIdx": 1400,
-      "descStrIdx": 1401,
+      "nameStrIdx": 1402,
+      "descStrIdx": 1403,
       "actCode": 104490,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1403,
-      "descStrIdx": 1404,
-      "actCode": 0,
       "actCodeAlt": 0
     },
     {
@@ -14692,6 +14661,37 @@
       "actCodeAlt": 0
     },
     {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1415,
+      "descStrIdx": 1416,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
       "category": 5,
       "stCost": 1,
       "reserved02": [
@@ -14717,8 +14717,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1415,
-      "descStrIdx": 1416,
+      "nameStrIdx": 1417,
+      "descStrIdx": 1418,
       "actCode": 101640,
       "actCodeAlt": 0
     },
@@ -14748,8 +14748,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1418,
-      "descStrIdx": 1419,
+      "nameStrIdx": 1420,
+      "descStrIdx": 1421,
       "actCode": 101650,
       "actCodeAlt": 0
     },
@@ -14762,37 +14762,6 @@
       ],
       "tpCost": 15,
       "power": 30,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1421,
-      "descStrIdx": 1422,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
       "conditionIdx": 0,
       "element": 0,
       "basicParam": 0,
@@ -15498,7 +15467,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 20,
+      "category": 0,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15560,7 +15529,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 20,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15622,7 +15591,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 20,
+      "category": 0,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15649,7 +15618,7 @@
       ],
       "nameStrIdx": 1477,
       "descStrIdx": 1478,
-      "actCode": 20000,
+      "actCode": 0,
       "actCodeAlt": 0
     },
     {
@@ -15680,11 +15649,11 @@
       ],
       "nameStrIdx": 1479,
       "descStrIdx": 1480,
-      "actCode": 0,
+      "actCode": 20000,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 20,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15746,7 +15715,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 20,
+      "category": 0,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15794,7 +15763,7 @@
       "reserved0E": 0,
       "partner2Param": 0,
       "partner2Value": 0,
-      "catchType": 1,
+      "catchType": 0,
       "flags": 0,
       "growthType": 0,
       "reserved15": [
@@ -15808,7 +15777,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 20,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15825,7 +15794,7 @@
       "reserved0E": 0,
       "partner2Param": 0,
       "partner2Value": 0,
-      "catchType": 0,
+      "catchType": 1,
       "flags": 0,
       "growthType": 0,
       "reserved15": [
@@ -15959,6 +15928,37 @@
       ],
       "nameStrIdx": 1497,
       "descStrIdx": 1498,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1499,
+      "descStrIdx": 1500,
       "actCode": 0,
       "actCodeAlt": 0
     }
