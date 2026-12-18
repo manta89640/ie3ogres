@@ -490,11 +490,4 @@ function jumpToClip(script, node) {
   renderDetail();
 }
 
-/* Playback stand-in until scripts are interpreted: plays the camera clips in order through the 3D preview. */
-const ActPlayer = {
-  invalidate() {},
-  play() { playClip(null); },
-  trackFor() { return null; },
-};
-
 window.ActEditor = ActEditor;

@@ -223,11 +223,28 @@ async function saveAnimation() {
   }
 }
 
-/* ---------- 3D preview: camera rig, ball and player motion played along the clip timeline ---------- */
+/* ---------- 3D preview: the act script's schedule played on the camera rig, players, ball and effects ---------- */
 
 function previewCanvas() {
-  if (!ANIM.canvas) ANIM.canvas = el("canvas", { id: "scene-preview" });
-  return ANIM.canvas;
+  if (!ANIM.stage) {
+    ANIM.canvas = el("canvas", { id: "scene-preview" });
+    ANIM.fade = el("div", { class: "stage-fade" });
+    ANIM.spriteLayer = el("div", { class: "stage-sprites" });
+    ANIM.stage = el("div", { class: "preview-stage" }, ANIM.canvas, ANIM.spriteLayer, ANIM.fade);
+  }
+  return ANIM.stage;
+}
+
+/* Partners as the preview picks them: unitNo conditions, then other learners of the move, then teammates. */
+function partnersOf(cmd, shooter) {
+  const c = S.data.commands[cmd] || {};
+  const out = [];
+  for (const k of [1, 2]) if (c[`partner${k}Param`] === 1 && c[`partner${k}Value`] > 0) out.push(c[`partner${k}Value`]);
+  const learners = S.data.players.filter(p => p.unitNo && p.unitNo !== shooter && [0, 1, 2, 3].some(k => p[`learn${k}Command`] === cmd));
+  for (const p of learners) if (!out.includes(p.unitNo)) out.push(p.unitNo);
+  const team = (S.data.teams || []).find(t => t.members?.some(m => m.unitNo === shooter));
+  for (const m of team?.members || []) if (m.unitNo && m.unitNo !== shooter && !out.includes(m.unitNo)) out.push(m.unitNo);
+  return out;
 }
 
 function defaultPreviewUnit() {
@@ -240,64 +257,113 @@ function previewPanel() {
   if (!ANIM.camera) { box.append(el("p", { class: "note" }, "No camera animation for this hissatsu.")); return box; }
   if (ANIM.camera.error) { box.append(el("p", { class: "warn" }, ANIM.camera.error)); return box; }
   if (ANIM.unitNo === undefined || ANIM.unitCmd !== ANIM.cmd) { ANIM.unitNo = defaultPreviewUnit(); ANIM.unitCmd = ANIM.cmd; }
-  const slider = el("input", { type: "range", min: 0, max: maxFrame(), value: ANIM.frame, style: "flex:1" });
-  slider.addEventListener("input", () => setFrame(Number(slider.value)));
+  const total = ANIM.schedule?.total || maxFrame();
+  const slider = el("input", { type: "range", id: "preview-slider", min: 0, max: total, value: ANIM.time || 0, style: "flex:1" });
+  slider.addEventListener("input", () => setPreviewTime(Number(slider.value)));
   const view = el("select", { onchange: () => { ANIM.view = view.value; updatePreview(); } },
     el("option", { value: "game", selected: ANIM.view !== "free" }, "Game camera"), el("option", { value: "free", selected: ANIM.view === "free" }, "Free orbit"));
-  const unit = el("input", { type: "number", value: ANIM.unitNo, style: "width:64px", title: "unitNo of the player shown" });
-  unit.addEventListener("change", () => { ANIM.unitNo = Number(unit.value); ANIM.sceneKey = null; buildPreviewScene(); });
+  const unit = el("input", { type: "number", value: ANIM.unitNo, style: "width:64px", title: "unitNo of the main player (the first one the script creates)" });
+  unit.addEventListener("change", () => { ANIM.unitNo = Number(unit.value); ANIM.partnerChoice = null; ANIM.sceneKey = null; buildPreviewScene(); });
+  const partners = el("input", { type: "text", value: (ANIM.partnerChoice || []).join(", "), placeholder: "auto", style: "width:80px",
+    title: "unitNos of the partners (L2, L3), comma separated; empty picks other learners of the move, then teammates" });
+  partners.addEventListener("change", () => {
+    ANIM.partnerChoice = partners.value.split(/[ ,]+/).map(Number).filter(n => n > 0);
+    ANIM.sceneKey = null;
+    buildPreviewScene();
+  });
   box.append(previewCanvas(), el("div", { class: "preview-controls" },
-    el("button", { onclick: () => playClip(null) }, "Play"), el("button", { onclick: () => { ANIM.playing = false; } }, "Stop"),
-    slider, el("span", { id: "frame-label" }, `frame ${ANIM.frame}`), view, "Player", unit,
+    el("button", { onclick: playScript }, "Play"), el("button", { onclick: () => { ANIM.playing = false; } }, "Stop"),
+    slider, el("span", { id: "frame-label" }, `frame ${ANIM.time || 0}`), view, "Player", unit, "Partners", partners,
     el("label", {}, el("input", { type: "checkbox", checked: ANIM.showEffects !== false, onchange: e => { ANIM.showEffects = e.target.checked; updatePreview(); } }), " Effects"),
     el("button", { id: "edit-motion", onclick: () => { S.motionLink = ANIM.previewMotion; switchTab("motion"); }, disabled: !ANIM.previewMotion }, "Edit player motion")),
-    el("p", { class: "note" }, "The camera rig, ball, effects and player motions play their clip NN together while the playhead is inside the camera's clip NN. Free orbit: drag to orbit, right-drag to pan, wheel to zoom."));
+    el("p", { class: "note", id: "preview-note" }, ANIM.schedule ? scheduleSummary() : "Runs the act script: its timelines start the players', ball's, effects' and camera's clips; frames count script time (1/60 s)."));
   requestAnimationFrame(buildPreviewScene);
   return box;
 }
 
+function scheduleSummary() {
+  const s = ANIM.schedule;
+  const names = [...s.players.values()].map(p => S.data.players.find(x => x.unitNo === p.unit)?.nickname || p.unit).join(", ");
+  return `Script time ${s.total} frames: players ${names}; ${s.effects.size} effects, ${s.camera.length} camera clips. ` +
+    "Free orbit: drag to orbit, right-drag to pan, wheel to zoom.";
+}
+
+async function currentActTree() {
+  await ActEditor.ensureCatalog();
+  const code = ANIM.list.scripts.some(s => s.act === ANIM.list.act) ? ANIM.list.act : ANIM.list.scripts[0]?.act;
+  if (code === undefined) return null;
+  const edited = ACT.scripts.get(code);
+  if (edited) return edited.tree;
+  return (await api(`/api/act/script?code=${code}`)).tree;
+}
+
 async function buildPreviewScene() {
-  const canvas = previewCanvas();
-  if (!canvas.isConnected) return;
-  if (!ANIM.scene) ANIM.scene = new Scene3D(canvas);
-  const key = `${ANIM.cmd}|${ANIM.unitNo}`;
+  const stage = previewCanvas();
+  if (!stage.isConnected) return;
+  if (!ANIM.scene) ANIM.scene = new Scene3D(ANIM.canvas);
+  const key = `${ANIM.cmd}|${ANIM.unitNo}|${ANIM.partnerChoice}|${ACT.scripts.get(ANIM.list.act)?.text?.length ?? ""}`;
   if (ANIM.sceneKey === key) { updatePreview(); return; }
   ANIM.sceneKey = key;
+  const build = (ANIM.build = (ANIM.build || 0) + 1);
+  const stale = () => build !== ANIM.build;
   const scene = ANIM.scene;
   for (const id of [...scene.entities.keys()]) scene.remove(id);
-  const slotOf = (kind, pred = () => true) => ANIM.list.assets.filter(a => a.kind === kind && pred(a));
   try {
-    const cam = slotOf("camera")[0];
+    const tree = await currentActTree();
+    if (!tree) throw new Error("This hissatsu has no act script to run.");
+    const sched = await compileActScript(tree, { unitNo: ANIM.unitNo, partners: [...(ANIM.partnerChoice || []), ...partnersOf(ANIM.cmd, ANIM.unitNo)], act: ANIM.list.act });
+    if (stale()) return;
+    ANIM.schedule = sched;
+    const cam = ANIM.list.assets.find(a => a.kind === "camera");
     if (cam) {
       const rig = await scene.addEntity("camera", [cam.slots.find(x => x.name.endsWith(".nsbmd")).path]);
       rig.visible = false;
       scene.setMotion("camera", ANIM.camera.anims[0]);
       ANIM.rigJoints = { eye: rig.models[0].nodes.findIndex(n => n.name === "eye"), lookat: rig.models[0].nodes.findIndex(n => n.name === "lookat") };
-      ANIM.cameraPac = cam.pac;
     }
-    const ball = slotOf("ball")[0];
-    if (ball) {
+    const actors = [];
+    ANIM.actors = actors;
+    let first = true;
+    for (const [key, p] of sched.players) {
+      const id = `player:${key}`;
+      const entity = await scene.addPlayer(id, p.unit);
+      const motion = motionPacFor(p.unit);
+      if (motion) {
+        const path = motion.pac.slots.find(x => x.name.endsWith(".nsbca")).path;
+        scene.setMotion(id, (await Scene3D.loadMotion(path)).anims[0]);
+        if (first) ANIM.previewMotion = { path, unitNo: p.unit };
+        first = false;
+        actors.push({ id, clips: p.clips, records: await pacClips(motion.path), placement: M43.fromTRS(p.pos, Rot.fromEuler([0, 0, 0]), [1, 1, 1]) });
+      }
+      entity.visible = false;
+    }
+    if (sched.ball?.pac) {
       await scene.addEntity("ball", ["model/obj/ball0010.nsbmd"]);
-      scene.setMotion("ball", (await Scene3D.loadMotion(ball.slots.find(x => x.name.endsWith(".nsbca")).path)).anims[0]);
-      ANIM.ballPac = ball.pac;
+      const path = sched.ball.pac.slots[0].path.replace(/\/[^/]+$/, "");
+      scene.setMotion("ball", (await Scene3D.loadMotion(`${path}/02.nsbca`)).anims[0]);
+      actors.push({ id: "ball", clips: sched.ball.clips, records: await pacClips(path), placement: M43.fromTRS(sched.ball.pos, Rot.fromEuler([0, 0, 0]), [1, 1, 1]) });
     }
-    ANIM.effectPacs = [];
-    for (const eff of slotOf("effect")) {
-      const pacPath = eff.slots[0].path.replace(/\/[^/]+$/, "");
-      await scene.addEffect(`effect:${eff.pac}`, pacPath);
-      ANIM.effectPacs.push(eff.pac);
+    for (const [slot, e] of sched.effects) {
+      if (!e.pac) continue;
+      const id = `effect:${slot}`;
+      try {
+        const entity = await scene.addEffect(id, e.pac);
+        entity.screen = e.mode === 4;
+        const pos = entity.screen ? [e.pos[0], -e.pos[1], e.pos[2]] : e.pos;
+        actors.push({ id, effect: e, clips: e.clips, records: await pacClips(e.pac), placement: M43.fromTRS(pos, Rot.fromEuler(e.rot), e.scale) });
+      } catch (err) {
+        console.warn(err);
+      }
     }
-    const player = await scene.addPlayer("player", ANIM.unitNo);
-    const motions = slotOf("motion");
-    const mot = motions.find(a => a.index === player.player.bodyType) || motions[0];
-    ANIM.previewMotion = null;
-    if (mot) {
-      const path = mot.slots.find(x => x.name.endsWith(".nsbca")).path;
-      scene.setMotion("player", (await Scene3D.loadMotion(path)).anims[0]);
-      ANIM.playerPac = mot.pac;
-      ANIM.previewMotion = { path, unitNo: ANIM.unitNo };
-    }
+    if (stale()) return;
+    ANIM.camActor = { clips: sched.camera, records: sched.cameraClips };
+    await loadSprites(sched);
+    const slider = document.getElementById("preview-slider");
+    if (slider) slider.max = sched.total;
+    const note = document.getElementById("preview-note");
+    if (note) note.textContent = scheduleSummary();
   } catch (e) {
+    ANIM.schedule = null;
     setStatus(e.message, "error");
   }
   const edit = document.getElementById("edit-motion");
@@ -305,72 +371,123 @@ async function buildPreviewScene() {
   updatePreview();
 }
 
-/* Frame of another track's NSBCA for a camera-track frame: same clip number, same offset into the clip.
-   Without a clip of that number: the camera frame, or null when strict (effects are hidden then). */
-function trackFrame(pac, f, strict = false) {
-  const camTrack = ANIM.tracks.find(t => t.asset.kind === "camera");
-  const track = ANIM.tracks.find(t => t.asset.pac === pac);
-  if (!camTrack || !track || track === camTrack) return f;
-  const clip = clipRecords(camTrack).find(r => f >= r.args[1] / FX && f < r.args[2] / FX);
-  if (!clip) return strict ? null : f;
-  const nn = clip.args[0].split("_")[0];
-  const other = clipRecords(track).find(r => r.args[0].split("_")[0] === nn);
-  if (!other) return strict ? null : f;
-  const offset = ((f - clip.args[1] / FX) * other.args[3]) / (clip.args[3] || FX);
-  return Math.min(other.args[2] / FX - 1, Math.floor(other.args[1] / FX + offset));
+async function loadSprites(sched) {
+  ANIM.spriteLayer.replaceChildren();
+  ANIM.sprites = [];
+  for (const [slot, sp] of sched.sprites) {
+    if (!sp.file) continue;
+    const dir = sp.file.startsWith("mbv_c") ? "mbv_c/" : "";
+    const base = `pic3d/script/${dir}${sp.file}`;
+    const meta = await fetch(`/api/anim/asset?path=${encodeURIComponent(base + ".json")}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const cell = meta?.Cells?.[0] || { x: 0, y: 0, w: 64, h: 32 };
+    const node = el("div", { class: "stage-sprite" });
+    node.style.backgroundImage = `url("/api/nitro/sprite?path=${encodeURIComponent(base + ".png")}")`;
+    Object.assign(node.dataset, { w: cell.w, h: cell.h, cx: cell.x, cy: cell.y });
+    ANIM.spriteLayer.append(node);
+    ANIM.sprites.push({ node, sp, cell });
+  }
+}
+
+function spriteState(sp, T) {
+  let x = 0, y = 0;
+  for (const k of sp.keys) {
+    if (k.t > T) break;
+    if (!k.frames || T >= k.t + k.frames) { x = k.x; y = k.y; continue; }
+    const u = (T - k.t) / k.frames;
+    x += (k.x - x) * u; y += (k.y - y) * u;
+  }
+  let shown = false;
+  for (const s of sp.shown) if (s.t <= T) shown = s.on;
+  return { x, y, shown };
+}
+
+function fadeLevel(T) {
+  let level = 1;
+  for (const f of ANIM.schedule?.fades || []) {
+    if (f.t > T) break;
+    const u = Math.min(1, (T - f.t) / f.frames);
+    level = f.out ? u : 1 - u;
+  }
+  return level;
 }
 
 function updatePreview() {
   const scene = ANIM.scene;
-  if (!scene) return;
-  const f = ANIM.frame;
-  if (scene.entities.has("camera")) scene.setEntityFrame("camera", f);
-  if (scene.entities.has("ball")) scene.setEntityFrame("ball", trackFrame(ANIM.ballPac, f));
-  if (scene.entities.has("player")) scene.setEntityFrame("player", trackFrame(ANIM.playerPac, f));
-  for (const pac of ANIM.effectPacs || []) {
-    const id = `effect:${pac}`, ef = trackFrame(pac, f, true), entity = scene.entities.get(id);
+  if (!scene || !ANIM.schedule) return;
+  const T = ANIM.time || 0;
+  const camFrame = actorFrame(ANIM.camActor.clips, ANIM.camActor.records, T);
+  if (scene.entities.has("camera")) scene.setEntityFrame("camera", camFrame ?? 0);
+  for (const actor of ANIM.actors) {
+    const entity = scene.entities.get(actor.id);
     if (!entity) continue;
-    entity.visible = ANIM.showEffects !== false && ef !== null;
-    if (ef !== null) scene.setEntityFrame(id, ef);
+    const f = actorFrame(actor.clips, actor.records, T);
+    entity.visible = f !== null && (!actor.effect || (ANIM.showEffects !== false && actor.effect.mode !== 0));
+    entity.placement = actor.placement;
+    if (f !== null) scene.setEntityFrame(actor.id, f);
   }
   if (ANIM.view !== "free" && ANIM.rigJoints && ANIM.rigJoints.eye >= 0) {
     const eye = scene.jointWorld("camera", ANIM.rigJoints.eye), at = scene.jointWorld("camera", ANIM.rigJoints.lookat);
     scene.setGameCamera(eye.slice(9), at.slice(9));
+    scene.showGrid = false;
   } else {
     scene.setGameCamera(null);
+    scene.showGrid = true;
+  }
+  const k = ANIM.canvas.clientWidth / 256;
+  for (const { node, sp, cell } of ANIM.sprites || []) {
+    const st = spriteState(sp, T);
+    node.style.display = st.shown ? "" : "none";
+    Object.assign(node.style, {
+      width: `${cell.w * k}px`, height: `${cell.h * k}px`, left: `${(st.x - cell.w / 2) * k}px`, top: `${(st.y - cell.h / 2) * k}px`,
+      backgroundPosition: `${-cell.x * k}px ${-cell.y * k}px`, backgroundSize: `${256 * k}px auto`,
+    });
+  }
+  ANIM.fade.style.opacity = String(fadeLevel(T));
+  if (camFrame !== null) {
+    ANIM.frame = camFrame;
+    const ph = document.getElementById("playhead");
+    if (ph) ph.style.left = `${120 + camFrame * ANIM.scale}px`;
   }
 }
 
+function setPreviewTime(T) {
+  ANIM.time = Math.max(0, Math.min(ANIM.schedule?.total ?? T, T));
+  const label = document.getElementById("frame-label");
+  if (label) label.textContent = `frame ${ANIM.time}`;
+  const slider = document.getElementById("preview-slider");
+  if (slider) slider.value = ANIM.time;
+  updatePreview();
+}
+
+/* Timeline clicks give a camera-file frame: jump to the first script time that shows it. */
 function setFrame(f) {
   ANIM.frame = f;
   const ph = document.getElementById("playhead");
   if (ph) ph.style.left = `${120 + f * ANIM.scale}px`;
-  const label = document.getElementById("frame-label");
-  if (label) label.textContent = `frame ${f}`;
-  const slider = document.querySelector(".preview-controls input[type=range]");
-  if (slider) slider.value = f;
-  updatePreview();
+  if (!ANIM.schedule) return;
+  for (let T = 0; T <= ANIM.schedule.total; T++) {
+    if (actorFrame(ANIM.camActor.clips, ANIM.camActor.records, T) === f) { setPreviewTime(T); return; }
+  }
 }
 
-function playClip(rec) {
-  if (!ANIM.camera || ANIM.camera.error) return;
-  const camTrack = ANIM.tracks.find(t => t.asset.kind === "camera");
-  const ranges = rec ? [rec.args] : clipRecords(camTrack || { ctb: { records: [] } }).map(r => r.args);
-  if (!ranges.length) ranges.push(["all", 0, ANIM.camera.frames * FX, FX]);
+function playScript() {
+  if (!ANIM.schedule) return;
   ANIM.playing = true;
-  let i = 0, frame = ranges[0][1] / FX, last = performance.now();
+  let T = (ANIM.time || 0) >= ANIM.schedule.total ? 0 : ANIM.time || 0, last = performance.now();
   const tick = now => {
     if (!ANIM.playing || S.tab !== "animation") return;
-    const vblanks = (now - last) / (1000 / 60);
+    T += (now - last) / (1000 / 60);
     last = now;
-    frame += vblanks * (ranges[i][3] / FX);
-    if (frame >= ranges[i][2] / FX) {
-      i++;
-      if (i >= ranges.length) { ANIM.playing = false; return; }
-      frame = ranges[i][1] / FX;
-    }
-    setFrame(Math.floor(frame));
+    if (T >= ANIM.schedule.total) { ANIM.playing = false; setPreviewTime(ANIM.schedule.total); return; }
+    setPreviewTime(Math.floor(T));
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+}
+
+function playClip(rec) {
+  if (!rec) { playScript(); return; }
+  const camTrack = ANIM.tracks.find(t => t.asset.kind === "camera");
+  if (camTrack && ANIM.tracks.find(t => t.asset.kind === "camera" && clipRecords(t).includes(rec))) setFrame(rec.args[1] / FX);
+  playScript();
 }

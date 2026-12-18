@@ -52,8 +52,11 @@ part of a screen to jump to its field. Hissatsu names come from the game's pre-r
 - the camera rig, effects, ball and player motions, shown as a timeline of their CTB clips;
 - drag a clip to move it, drag an edge to resize it, or edit the name, start, end and speed exactly;
 - add or delete clips; **Save clip tables** writes the `.ctb` files;
-- a 3D preview plays the camera rig, ball, effects and a player (one who learns the move, or any unitNo) along the
-  clips, through the game camera or a free orbit camera. **Edit player motion** opens that motion in the Motion tab;
+- a 3D preview runs the act script: its timelines start each player's, the ball's, the effects' and the camera's clips,
+  with the script's effect slots (position, rotation, scale, screen-space effects), the hissatsu name banner sprite
+  and fades, on a 4:3 screen through the game camera or a free orbit camera. The main player is one who learns the
+  move (or any unitNo); partners come from the move's partner conditions, other learners, or the Partners field.
+  **Edit player motion** opens that motion in the Motion tab;
 - the act script that sequences the clips is editable: a structured view (op menu with search, typed argument
   fields checked against the clip names, wait flags, insert, block, move, duplicate and delete) and a text view.
   Clip statements jump to their clip on the timeline. **New script...** creates a script for a new act code.
@@ -100,8 +103,9 @@ The formats are described in `docs/fork/hissatsu-animation.md`, `docs/fork/game-
 
 ## Limits
 
-- **Play script** plays the camera clips in order; it doesn't interpret the script yet. 102 opcodes are still
-  unnamed (`op_XXXX`); see `docs/fork/editor-research.md`.
+- The preview interprets the flow, timeline, clip, effect, sprite and fade ops; others (sounds, nameplates, unnamed
+  `op_XXXX` such as camera settings) are skipped, and players wear their default field kit. 102 opcodes are still
+  unnamed; see `docs/fork/editor-research.md`.
 - The 3D preview doesn't draw the stadium and shows one player per hissatsu. Effects sit at the kick point;
   act-script placement ops (0x3033) are not applied yet.
 - Motion editing bakes poses per frame (every edited joint is saved at one sample per frame), so edited files grow a little.

@@ -247,6 +247,20 @@ def save_effect(body):
     return written
 
 
+def sprite_png(rel: str) -> bytes:
+    """A 2D sprite PNG with palette index 0 made transparent, as the DS draws it."""
+    import struct
+    import zlib
+
+    data = read(rel)
+    if not rel.endswith(".png") or b"PLTE" not in data or b"tRNS" in data:
+        return data
+    at = data.index(b"PLTE") - 4
+    end = at + 12 + struct.unpack(">I", data[at : at + 4])[0]
+    trns = struct.pack(">I", 1) + b"tRNS" + b"\0" + struct.pack(">I", zlib.crc32(b"tRNS\0"))
+    return data[:end] + trns + data[end:]
+
+
 def handle_get(route: str, query):
     """Returns (content type, body bytes) for /api/nitro/<route>."""
     if route == "model":
@@ -260,6 +274,8 @@ def handle_get(route: str, query):
         return "application/json", json.dumps(motion_json(query["path"])).encode()
     if route == "effect":
         return "application/json", json.dumps(effect_json(query["pac"])).encode()
+    if route == "sprite":
+        return "image/png", sprite_png(query["path"])
     if route == "motions":
         return "application/json", json.dumps(list_motions(query["kind"], query.get("bodyType"))).encode()
     raise ValueError(f"unknown endpoint {route}")

@@ -483,9 +483,15 @@ class Scene3D {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
     const vp = this.viewProjection();
-    this.drawLines(this.grid.pos, this.grid.col, gl.LINES, vp);
+    if (this.showGrid !== false) this.drawLines(this.grid.pos, this.grid.col, gl.LINES, vp);
     for (const translucent of [false, true])
-      for (const e of this.entities.values()) if (e.visible) for (const m of e.models) if (m.visible) this.drawModel(m, vp, translucent, e);
+      for (const e of this.entities.values()) if (e.visible && !e.screen) for (const m of e.models) if (m.visible) this.drawModel(m, vp, translucent, e);
+    const screen = [...this.entities.values()].filter(e => e.visible && e.screen);
+    if (screen.length) {
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      const ortho = new Float32Array([1 / 128, 0, 0, 0, 0, 1 / 96, 0, 0, 0, 0, -1 / 4000, 0, -1, 1, 0, 1]);
+      for (const translucent of [false, true]) for (const e of screen) for (const m of e.models) this.drawModel(m, ortho, translucent, e);
+    }
     if (this.showJoints) this.drawSkeletons(vp);
     for (const o of this.objects) o.draw?.(this, vp);
   }
