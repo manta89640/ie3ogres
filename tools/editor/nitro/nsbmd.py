@@ -178,6 +178,8 @@ def run_sbc(model):
             if dest is not None:
                 slots[dest] = {"node": node}
                 current_slot = dest
+            else:
+                current_slot = None
         elif cmd in (0x07, 0x08):
             pos += 1 + (1 if op & 0x20 else 0) + (1 if op & 0x40 else 0)
         elif cmd == 0x09:

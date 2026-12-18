@@ -121,9 +121,7 @@ def decode_anim(anim):
             joints.append(joint)
             continue
         if tag & nsbca.IDENTITY_T:
-            joint["t"] = None
-        elif tag & nsbca.BASE_T:
-            joint["t"] = "base"
+            joint["t"] = "base" if tag & nsbca.BASE_T else None
         else:
             axes = []
             for chan in node["t"]:
@@ -133,9 +131,7 @@ def decode_anim(anim):
                     axes.append(sample_track([v / FX for v in chan["values"]], frames, chan["step"], chan["lastInterp"], lerp))
             joint["t"] = [list(v) for v in zip(*axes)]
         if tag & nsbca.IDENTITY_R:
-            joint["r"] = None
-        elif tag & nsbca.BASE_R:
-            joint["r"] = "base"
+            joint["r"] = "base" if tag & nsbca.BASE_R else None
         elif "const" in node["r"]:
             joint["r"] = [rotation_matrix(node["r"]["const"])] * frames
         else:
@@ -143,9 +139,7 @@ def decode_anim(anim):
             mats = [rotation_matrix(v) for v in chan["values"]]
             joint["r"] = [orthonormalize(m) for m in sample_track(mats, frames, chan["step"], chan["lastInterp"], lerp)]
         if tag & nsbca.IDENTITY_S:
-            joint["s"] = None
-        elif tag & nsbca.BASE_S:
-            joint["s"] = "base"
+            joint["s"] = "base" if tag & nsbca.BASE_S else None
         else:
             axes = []
             for chan in node["s"]:
@@ -175,7 +169,7 @@ def encode_joint(node, joint, frames):
     if t is None:
         tag |= nsbca.IDENTITY_T
     elif t == "base":
-        tag |= nsbca.BASE_T
+        tag |= nsbca.IDENTITY_T | nsbca.BASE_T
     else:
         out["t"] = []
         for axis, bit in enumerate(nsbca.CONST_T):
@@ -188,7 +182,7 @@ def encode_joint(node, joint, frames):
     if r is None:
         tag |= nsbca.IDENTITY_R
     elif r == "base":
-        tag |= nsbca.BASE_R
+        tag |= nsbca.IDENTITY_R | nsbca.BASE_R
     else:
         raws = [encode_rotation(m) for m in r]
         if all(raw == raws[0] for raw in raws):
