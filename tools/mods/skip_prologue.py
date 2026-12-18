@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Mod recipe: New Game skips the opening and drops straight into a match (event script 31120000 becomes the chapter 1
-script whose start trigger first calls the match starter for QUICK_MATCH). Usage: skip_prologue.py; then make mod."""
+"""Mod recipe: New Game skips the opening and goes straight to the match 1 event (event script 31120000 becomes the
+chapter 1 script, started at that event's story flag and map). Usage: skip_prologue.py; then make mod."""
 
 import json
 import subprocess
@@ -17,23 +17,22 @@ from actscript.build import read_archive  # noqa: E402
 SCRIPTS = ROOT / "files" / "data_iz" / "script"
 PACK = ROOT / "build" / "tools" / "ie3tools" / "pack"
 PROLOGUE, CHAPTER_1 = 31120000, 31010000
-QUICK_MATCH = 1
 ORIGINAL = "cb735369"
-START_MATCH = 0x2026
-WAIT = 0x3002
+STORY_FLAG, CHANGE_MAP = 0x201B, 0x4019
 CHAPTER_START_MARK = (0x7001, [65543, 35080000])
+OPENING = (10010, "mr88b41")
+MATCH_1_EVENT = (11100, "mr02b09")
 
 
 def quick_match_script(chapter_script: bytes) -> bytes:
-    """The chapter 1 script whose start trigger calls the match starter (0x2026) and waits, as story events do, before
-    the chapter setup; it replaces the redundant re-adds of units 1 and 2 so jump targets stay valid."""
+    """The chapter 1 script whose start trigger sets the story flag and map of the match 1 event (32011100) instead of
+    the opening's, so arriving on the map runs the game's own match event."""
     insts = ssd.parse(chapter_script, strict=False)
     mark = next(i for i, ins in enumerate(insts) if (ins.op, [v for _, v in ins.args]) == CHAPTER_START_MARK)
-    slot = next(i for i in range(mark, len(insts)) if insts[i].op == 0x403F and [v for _, v in insts[i].args] == [1, 1])
-    if insts[slot + 1].op != 0x403F or [v for _, v in insts[slot + 1].args] != [2, 1]:
-        raise SystemExit("unexpected chapter start trigger layout")
-    insts[slot] = ssd.Inst(START_MATCH, 1, [(ssd.T_INT, QUICK_MATCH)])
-    insts[slot + 1] = ssd.Inst(WAIT, 1, [(ssd.T_INT, 60)])
+    flag = next(i for i in range(mark, len(insts)) if insts[i].op == STORY_FLAG and insts[i].args == [(ssd.T_INT, OPENING[0])])
+    move = next(i for i in range(mark, len(insts)) if insts[i].op == CHANGE_MAP and insts[i].args == [(ssd.T_STRING, OPENING[1])])
+    insts[flag] = ssd.Inst(STORY_FLAG, insts[flag].wait, [(ssd.T_INT, MATCH_1_EVENT[0])])
+    insts[move] = ssd.Inst(CHANGE_MAP, insts[move].wait, [(ssd.T_STRING, MATCH_1_EVENT[1])])
     return ssd.serialize(insts)
 
 
