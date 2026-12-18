@@ -204,8 +204,9 @@ class Scene3D {
     return entity;
   }
 
-  async addPlayer(id, unitNo) {
-    const res = await fetch(`/api/nitro/player?unit=${unitNo}`);
+  async addPlayer(id, unitNo, kit = null) {
+    const wear = kit ? `&wear=${kit.wearNo}&wearType=${kit.wearType}` : "";
+    const res = await fetch(`/api/nitro/player?unit=${unitNo}${wear}`);
     const info = await res.json();
     if (!res.ok) throw new Error((info.errors || ["player failed"]).join("\n"));
     const entity = await this.addEntity(id, info.parts.map(p => p.path), info.kit ? [info.kit] : []);

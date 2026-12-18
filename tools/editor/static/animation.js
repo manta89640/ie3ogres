@@ -247,6 +247,14 @@ function partnersOf(cmd, shooter) {
   return out;
 }
 
+/* The home kit of the player's first team, keeper kit for goalkeepers (wearset rows: field, keeper, away, away keeper). */
+function matchKit(unitNo) {
+  const team = (S.data.teams || []).find(t => t.code && t.members?.some(m => m.unitNo === unitNo));
+  const player = S.data.players.find(p => p.unitNo === unitNo);
+  if (!team || !player) return null;
+  return { wearNo: team.wearNoNext || team.wearNo, wearType: player.position === 1 ? 1 : 0 };
+}
+
 function defaultPreviewUnit() {
   const p = S.data.players.find(p => p.unitNo && [0, 1, 2, 3].some(k => p[`learn${k}Command`] === ANIM.cmd));
   return p ? p.unitNo : 5;
@@ -326,7 +334,7 @@ async function buildPreviewScene() {
     let first = true;
     for (const [key, p] of sched.players) {
       const id = `player:${key}`;
-      const entity = await scene.addPlayer(id, p.unit);
+      const entity = await scene.addPlayer(id, p.unit, matchKit(p.unit));
       const motion = motionPacFor(p.unit);
       if (motion) {
         const path = motion.pac.slots.find(x => x.name.endsWith(".nsbca")).path;

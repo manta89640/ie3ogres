@@ -104,12 +104,13 @@ def logic_rows(name):
     return json.loads((DATA / "logic" / f"{name}.json").read_text(encoding="utf-8"))["entries"]
 
 
-def player_parts(unit_no: int, quality: str = "b", wear_type: int = 0):
-    """The body, hair, face and shoes models and the kit texture file of a player, as the game picks them."""
+def player_parts(unit_no: int, quality: str = "b", wear_type: int = 0, wear_no=None):
+    """The body, hair, face and shoes models and the kit texture file of a player, as the game picks them.
+    wear_no is a team's kit (team.json wearNo), wear_type 0/1 home field/keeper, 2/3 away; default: the unit's own."""
     unit = next((u for u in logic_rows("unitbase") if u["unitNo"] == unit_no), None)
     if unit is None:
         raise ValueError(f"no player with unitNo {unit_no}")
-    wear = logic_rows("wearset")[unit["defaultWearNo"] + wear_type]
+    wear = logic_rows("wearset")[(unit["defaultWearNo"] if wear_no is None else wear_no) + wear_type]
     body_type, body_no = unit["bodyType"], unit["bodyNo"]
     shoes = logic_rows("shoesinfo")[DEFAULT_SHOES_ROW]
     names = {
@@ -269,7 +270,9 @@ def handle_get(route: str, query):
     if route == "texture":
         return "image/png", texture_png(query["path"], query["name"], query.get("pal"))
     if route == "player":
-        return "application/json", json.dumps(player_parts(int(query["unit"]), query.get("quality", "b"))).encode()
+        wear_no = int(query["wear"]) if query.get("wear") else None
+        parts = player_parts(int(query["unit"]), query.get("quality", "b"), int(query.get("wearType", 0)), wear_no)
+        return "application/json", json.dumps(parts).encode()
     if route == "motion":
         return "application/json", json.dumps(motion_json(query["path"])).encode()
     if route == "effect":

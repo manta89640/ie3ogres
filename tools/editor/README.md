@@ -104,7 +104,7 @@ The formats are described in `docs/fork/hissatsu-animation.md`, `docs/fork/game-
 ## Limits
 
 - The preview interprets the flow, timeline, clip, effect, sprite and fade ops; others (sounds, nameplates, unnamed
-  `op_XXXX` such as camera settings) are skipped, and players wear their default field kit. 102 opcodes are still
+  `op_XXXX` such as camera settings) are skipped, and players wear their first team's home kit (keeper kit for GKs). 102 opcodes are still
   unnamed; see `docs/fork/editor-research.md`.
 - The 3D preview doesn't draw the stadium and shows one player per hissatsu. Effects sit at the kick point;
   act-script placement ops (0x3033) are not applied yet.
