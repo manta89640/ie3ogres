@@ -22,15 +22,22 @@ STORY_FLAG, CHANGE_MAP = 0x201B, 0x4019
 CHAPTER_START_MARK = (0x7001, [65543, 35080000])
 OPENING = (10010, "mr88b41")
 MATCH_1_EVENT = (11100, "mr02b09")
+SHOW_CARD, HIDE_CARD, WAIT = 0x202F, 0x2030, 0x3002
+TITLE_CARDS = ("atdn_02", "mpd_m00")
 
 
 def quick_match_script(chapter_script: bytes) -> bytes:
-    """The chapter 1 script whose start trigger sets the story flag and map of the match 1 event (32011100) instead of
-    the opening's, so arriving on the map runs the game's own match event."""
+    """The chapter 1 script whose start trigger skips the disclaimer and title cards and sets the story flag and map of
+    the match 1 event (32011100) instead of the opening's, so arriving on the map runs the game's own match event."""
     insts = ssd.parse(chapter_script, strict=False)
     mark = next(i for i, ins in enumerate(insts) if (ins.op, [v for _, v in ins.args]) == CHAPTER_START_MARK)
     flag = next(i for i in range(mark, len(insts)) if insts[i].op == STORY_FLAG and insts[i].args == [(ssd.T_INT, OPENING[0])])
     move = next(i for i in range(mark, len(insts)) if insts[i].op == CHANGE_MAP and insts[i].args == [(ssd.T_STRING, OPENING[1])])
+    cards = [i for i in range(mark, flag + 80) if insts[i].op == SHOW_CARD and insts[i].args[1][1] in TITLE_CARDS]
+    for first in cards:
+        last = next(i for i in range(first, first + 6) if insts[i].op == HIDE_CARD)
+        for i in range(first, last + 1):
+            insts[i] = ssd.Inst(WAIT, 1, [(ssd.T_INT, 1)])
     insts[flag] = ssd.Inst(STORY_FLAG, insts[flag].wait, [(ssd.T_INT, MATCH_1_EVENT[0])])
     insts[move] = ssd.Inst(CHANGE_MAP, insts[move].wait, [(ssd.T_STRING, MATCH_1_EVENT[1])])
     return ssd.serialize(insts)
