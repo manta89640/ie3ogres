@@ -93,6 +93,7 @@ class NitroModel {
     this.placement = M43.identity();
     this.visible = true;
     this.overrides = null;
+    this.version = 1;
     this.world = this.computeWorld(0);
   }
 
@@ -660,3 +661,4 @@ class Scene3D {
 window.Scene3D = Scene3D;
 window.M43 = M43;
 window.Rot = Rot;
+window.NitroModel = NitroModel;

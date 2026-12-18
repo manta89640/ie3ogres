@@ -346,7 +346,7 @@ async function buildPreviewScene() {
       entity.visible = false;
     }
     if (sched.ball?.pac) {
-      await scene.addEntity("ball", ["model/obj/ball0010.nsbmd"]);
+      await scene.addEntity("ball", [`model/obj/ball_nsbmd/ball${String(sched.ball.model).padStart(8, "0")}.nsbmd`]);
       const path = sched.ball.pac.slots[0].path.replace(/\/[^/]+$/, "");
       scene.setMotion("ball", (await Scene3D.loadMotion(`${path}/02.nsbca`)).anims[0]);
       actors.push({ id: "ball", clips: sched.ball.clips, records: await pacClips(path), placement: M43.fromTRS(sched.ball.pos, Rot.fromEuler([0, 0, 0]), [1, 1, 1]) });

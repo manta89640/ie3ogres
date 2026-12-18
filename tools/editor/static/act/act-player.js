@@ -140,7 +140,7 @@ async function compileActScript(tree, ctx) {
         clipEnds(end);
         return waits ? end : t;
       }
-      case OP.load_ball: sched.ball = sched.ball || { clips: [], pos: [0, 0, 0], pac: actPacs.ball }; return t;
+      case OP.load_ball: sched.ball = sched.ball || { clips: [], pos: [0, 0, 0], pac: actPacs.ball, model: a[1] ?? 0 }; return t;
       case OP.set_ball_pos: if (sched.ball) sched.ball.pos = a.slice(1, 4); return t;
       case OP.play_ball_clip: if (sched.ball) sched.ball.clips.push({ t, name: a[1] }); return t;
       case OP.load_effect: {
