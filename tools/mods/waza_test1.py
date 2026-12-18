@@ -17,7 +17,6 @@ sys.path.insert(0, str(EDITOR))
 
 from actscript.store import Store  # noqa: E402
 from gamedata import GameData  # noqa: E402
-from mockup.nftr import decode_font  # noqa: E402
 from nitro import api, author  # noqa: E402
 
 DATA = ROOT / "files" / "data_iz"
@@ -36,17 +35,19 @@ MESH_SOURCES = {METEOR: "eff10050001", DRAGON: "eff10005010", PENGUINS: "eff1006
 # ---------------------------------------------------------------- choreography
 
 def ball_path(f):
-    """World position of the ball centre at frame f."""
-    foot = [-2.5, 2.0, 5.0]
-    if f <= 22:
-        return foot
+    """World position of the ball centre at frame f: at the right foot, flicked up at 19, struck at 116."""
+    rest = [-2.3, 2.2, 3.0]
+    apex = [-1.2, 70.0, 4.0]
+    if f <= 19:
+        return rest
     if f <= 60:
-        u = author.smooth((f - 22) / 38)
-        return [foot[0] * (1 - u), 2 + 76 * (1 - (1 - u) ** 2), foot[2] * (1 - u) + 4 * u]
+        u = (f - 19) / 41
+        rise = 1 - (1 - u) ** 2
+        return [rest[0] + (apex[0] - rest[0]) * u, rest[1] + (apex[1] - rest[1]) * rise, rest[2] + (apex[2] - rest[2]) * u]
     if f <= 116:
-        return [0.0, 78 + 2 * math.sin((f - 60) / 9), 4.0]
+        return [apex[0], apex[1] + 1.5 * math.sin((f - 60) / 9), apex[2]]
     u = min(1.0, (f - 116) / 54)
-    return [3 * math.sin(u * math.pi), 80 + (8 - 80) * u + 25 * math.sin(u * math.pi) * (1 - u), 4 + (GOAL_Z - 4) * u]
+    return [apex[0] + 3 * math.sin(u * math.pi), apex[1] + (8 - apex[1]) * u + 20 * math.sin(u * math.pi) * (1 - u), apex[2] + (GOAL_Z - apex[2]) * u]
 
 
 def ball_track():
@@ -62,35 +63,38 @@ STANCE = {
     "leg1R": [-15, 0, -4], "leg2R": [25, 0, 0], "leg3R": [-10, 0, 0],
 }
 
-# (frame, waist height offset, {joint: euler}) — joints not named keep the previous key's value.
+# (frame, waist height offset, {joint: euler}): joints not named keep the previous key's value.
 POSE_KEYS = [
     (0, -0.8, {}),
-    (12, -0.8, {}),
-    (17, -0.4, {"leg1R": [-45, 0, -4], "leg2R": [70, 0, 0], "leg3R": [-20, 0, 0], "arm1L": [0, 10, -40], "arm1R": [0, -10, 40]}),
-    (22, -0.2, {"leg1R": [-25, 0, -4], "leg2R": [5, 0, 0], "leg3R": [-50, 0, 0], "head": [-15, 0, 0]}),
-    (32, -0.8, {"leg1R": [-15, 0, -4], "leg2R": [25, 0, 0], "leg3R": [-10, 0, 0], "head": [-35, 0, 0], "chest": [-5, 0, 0],
+    (10, -0.8, {}),
+    (16, -0.6, {"leg1R": [25, 0, -4], "leg2R": [55, 0, 0], "leg3R": [-5, 0, 0], "chest": [0, 0, 0],
+                "arm1L": [0, 10, -35], "arm1R": [0, -10, 35], "head": [-5, 0, 0]}),
+    (19, -0.4, {"leg1R": [-40, 0, -4], "leg2R": [20, 0, 0], "leg3R": [-30, 0, 0]}),
+    (23, -0.3, {"leg1R": [-75, 0, -4], "leg2R": [20, 0, 0], "leg3R": [-40, 0, 0], "chest": [-8, 0, 0], "head": [-25, 0, 0]}),
+    (34, -0.8, {"leg1R": [-15, 0, -4], "leg2R": [25, 0, 0], "leg3R": [-10, 0, 0], "chest": [-5, 0, 0], "head": [-40, 0, 0],
                 "arm1L": [0, 10, -65], "arm1R": [0, -10, 65]}),
-    (50, -1.5, {"head": [-40, 0, 0]}),
-    (60, -3.5, {"waist": [20, 0, 0], "chest": [15, 0, 0], "leg1L": [-55, 0, 4], "leg2L": [95, 0, 0], "leg3L": [-40, 0, 0],
+    (48, -1.2, {"head": [-45, 0, 0]}),
+    (58, -3.5, {"waist": [20, 0, 0], "chest": [15, 0, 0], "leg1L": [-55, 0, 4], "leg2L": [95, 0, 0], "leg3L": [-40, 0, 0],
                 "leg1R": [-55, 0, -4], "leg2R": [95, 0, 0], "leg3R": [-40, 0, 0], "arm1L": [0, 45, -55], "arm1R": [0, -45, 55],
                 "head": [-25, 0, 0]}),
-    (68, 18, {"waist": [-5, 0, 0], "chest": [-10, 0, 0], "leg1L": [10, 0, 2], "leg2L": [5, 0, 0], "leg3L": [20, 0, 0],
+    (66, 16, {"waist": [-5, 0, 0], "chest": [-10, 0, 0], "leg1L": [10, 0, 2], "leg2L": [5, 0, 0], "leg3L": [20, 0, 0],
               "leg1R": [10, 0, -2], "leg2R": [5, 0, 0], "leg3R": [20, 0, 0], "arm1L": [0, -10, 60], "arm1R": [0, 10, -60],
               "head": [-35, 0, 0]}),
-    (84, 46, {"waist": [-25, 0, 0], "leg1L": [-70, 0, 6], "leg2L": [110, 0, 0], "leg1R": [-70, 0, -6], "leg2R": [110, 0, 0],
-              "arm1L": [0, 0, 20], "arm1R": [0, 0, -20]}),
-    (100, 48, {"waist": [-45, 0, 0]}),
-    (110, 48, {"waist": [-70, 0, 0], "leg1R": [40, 0, -6], "leg2R": [60, 0, 0], "leg1L": [-40, 0, 6], "leg2L": [40, 0, 0],
-               "arm1L": [0, 0, -10], "arm1R": [0, 0, 10]}),
-    (116, 50, {"waist": [-110, 0, 0], "leg1R": [-150, 0, -6], "leg2R": [0, 0, 0], "leg3R": [-30, 0, 0],
-               "leg1L": [20, 0, 6], "leg2L": [30, 0, 0], "arm1L": [0, 0, -45], "arm1R": [0, 0, 45], "head": [10, 0, 0]}),
-    (124, 44, {"waist": [-120, 0, 0], "leg1R": [-110, 0, -6]}),
-    (150, 10, {"waist": [-40, 0, 0], "leg1R": [-30, 0, -4], "leg2R": [30, 0, 0], "leg1L": [-30, 0, 4], "leg2L": [30, 0, 0],
+    (84, 46, {"waist": [-10, 0, 0], "leg1L": [-60, 0, 6], "leg2L": [100, 0, 0], "leg1R": [-60, 0, -6], "leg2R": [100, 0, 0],
+              "arm1L": [0, 0, 25], "arm1R": [0, 0, -25], "head": [-30, 0, 0]}),
+    (98, 48, {"waist": [-35, 0, 0], "leg1L": [-70, 0, 6], "leg2L": [40, 0, 0], "leg1R": [20, 0, -6], "leg2R": [50, 0, 0],
+              "arm1L": [0, 0, -20], "arm1R": [0, 0, 20]}),
+    (108, 49, {"waist": [-80, 0, 0], "leg1L": [-100, 0, 6], "leg2L": [10, 0, 0], "leg1R": [25, 0, -6], "leg2R": [70, 0, 0],
+               "arm1L": [0, 0, -50], "arm1R": [0, 0, 50], "head": [10, 0, 0]}),
+    (113, 50, {"waist": [-100, 0, 0], "leg1L": [10, 0, 6], "leg2L": [30, 0, 0], "leg1R": [-25, 0, -6], "leg2R": [35, 0, 0]}),
+    (116, 50, {"waist": [-110, 0, 0], "leg1R": [-55, 0, -6], "leg2R": [0, 0, 0], "leg3R": [-20, 0, 0]}),
+    (122, 48, {"waist": [-125, 0, 0], "leg1R": [-75, 0, -6], "leg2R": [10, 0, 0]}),
+    (140, 22, {"waist": [-60, 0, 0], "leg1R": [-30, 0, -4], "leg2R": [30, 0, 0], "leg1L": [-30, 0, 4], "leg2L": [30, 0, 0],
                "head": [-10, 0, 0]}),
-    (162, -2.5, {"waist": [15, 0, 0], "chest": [15, 0, 0], "leg1L": [-50, 0, 4], "leg2L": [90, 0, 0], "leg3L": [-35, 0, 0],
+    (156, -2.5, {"waist": [15, 0, 0], "chest": [15, 0, 0], "leg1L": [-50, 0, 4], "leg2L": [90, 0, 0], "leg3L": [-35, 0, 0],
                  "leg1R": [-50, 0, -4], "leg2R": [90, 0, 0], "leg3R": [-35, 0, 0], "arm1L": [0, 20, -50], "arm1R": [0, -20, 50],
                  "head": [0, 0, 0]}),
-    (180, -0.8, dict(STANCE, head=[0, 0, 0])),
+    (172, -0.8, dict(STANCE, head=[0, 0, 0])),
 ]
 
 
@@ -124,12 +128,12 @@ def player_nsbca(body_nodes):
 
 def camera_nsbca(rig_nodes):
     ball = [ball_path(f) for f in range(FRAMES)]
-    eye_keys = [(0, [32, 9, 36]), (40, [30, 16, 32]), (59, [28, 24, 30]),
+    eye_keys = [(0, [26, 7, 30]), (12, [16, 4, 22]), (24, [14, 6, 22]), (40, [24, 14, 28]), (59, [26, 22, 28]),
                 (60, [-26, 4, -26]), (108, [-18, 8, -32]),
-                (110, [38, 76, -16]), (118, [36, 78, -12])]
-    look_keys = [(0, [0, 8, 0]), (22, [0, 9, 2]), (59, [0, 52, 4]),
+                (110, [30, 74, -12]), (118, [28, 76, -10])]
+    look_keys = [(0, [0, 9, 0]), (12, [-2, 4, 2]), (24, [-2, 8, 3]), (40, [0, 30, 4]), (59, [0, 56, 4]),
                  (60, [0, 48, 4]), (108, [0, 72, 4]),
-                 (110, [0, 72, 4]), (118, [0, 78, 6])]
+                 (110, [0, 68, 2]), (118, [0, 70, 6])]
     eye = author.track(eye_keys, FRAMES)
     look = author.track(look_keys, FRAMES)
     for f in range(118, FRAMES):
@@ -187,13 +191,13 @@ def meteor_nsbca(nodes):
                 born = ball[max(0, f - age)]
                 ang = k * 2.4
                 out.append([born[0] + math.cos(ang) * age * 0.9, born[1] + math.sin(ang) * age * 0.9 + 2, born[2] - age * 1.2])
-                sizes.append([3.0 * (1 - age / 36)] * 3)
+                sizes.append([5.0 * (1 - age / 36) ** 0.5] * 3)
             t, s = out, sizes
             r = [author.euler([0, 0, (f * 9 + k * 30) % 360]) for f in range(FRAMES)]
         elif name == "b_star_a01":
             t = ball
             r = [author.euler([0, (f * 4) % 360, 0]) for f in range(FRAMES)]
-            s = [[0.2 * g] * 3 if f >= 110 else HIDDEN for f, g in enumerate(grow)]
+            s = [[0.28 * g] * 3 if f >= 110 else HIDDEN for f, g in enumerate(grow)]
         joints.append({"t": t, "r": r, "s": s})
     return author.build_nsbca("meteor", FRAMES, joints)
 
@@ -442,57 +446,85 @@ def write_png(path: Path, width, height, indices, palette):
                      + chunk(b"PLTE", plte) + chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
 
 
-def read_palette(path: Path):
+BANNER_TEXT = "わざテスト１"
+# Glyph cells cut from the game's own name banners: character -> (hissatsu whose banner has it, its text).
+GLYPH_SOURCES = {"わ": (173, "まきわりチョップ"), "ざ": (116, "ざんぞう"), "テ": (150, "メテオアタック"),
+                 "ス": (122, "キラースライド"), "ト": (131, "ホーントレイン"), "１": (145, "イナズマ１ごう")}
+GLYPH_WIDTH = 20
+
+
+def read_png(path: Path):
     data = path.read_bytes()
-    at = data.index(b"PLTE") - 4
-    size = struct.unpack(">I", data[at : at + 4])[0]
-    raw = data[at + 8 : at + 8 + size]
-    return [tuple(raw[i : i + 3]) for i in range(0, size, 3)]
+    pos, idat, palette = 8, b"", []
+    while pos < len(data):
+        size, kind = struct.unpack(">I4s", data[pos : pos + 8])
+        body = data[pos + 8 : pos + 8 + size]
+        if kind == b"IHDR":
+            width, height, depth = struct.unpack(">IIB", body[:9])
+        elif kind == b"PLTE":
+            palette = [tuple(body[i : i + 3]) for i in range(0, size, 3)]
+        elif kind == b"IDAT":
+            idat += body
+        pos += 12 + size
+    raw = zlib.decompress(idat)
+    stride = (width * depth + 7) // 8
+    rows, prev, at = [], bytearray(stride), 0
+    for _ in range(height):
+        kind, line = raw[at], bytearray(raw[at + 1 : at + 1 + stride])
+        at += 1 + stride
+        for x in range(stride):
+            a, b, c = (line[x - 1] if x else 0), prev[x], (prev[x - 1] if x else 0)
+            if kind == 1:
+                line[x] = (line[x] + a) & 255
+            elif kind == 2:
+                line[x] = (line[x] + b) & 255
+            elif kind == 3:
+                line[x] = (line[x] + (a + b) // 2) & 255
+            elif kind == 4:
+                pa, pb, pc = abs(b - c), abs(a - c), abs(a + b - 2 * c)
+                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        rows.append([(line[x >> 1] >> (0 if x & 1 else 4)) & 15 for x in range(width)])
+        prev = line
+    return width, height, rows, palette
+
+
+def glyph_cell(command_id, text, char):
+    """The columns of one character in a banner, assuming the text fills its ink span in equal cells."""
+    path = DATA / "pic3d" / "script" / "mbv_c" / f"mbv_c{command_id:03d}.png"
+    width, height, rows, palette = read_png(path)
+    cell_w = json.loads(path.with_suffix(".json").read_text())["Cells"][0]["w"]
+    ink = [x for x in range(min(cell_w, width)) if any(rows[y][x] for y in range(height))]
+    x0, x1 = ink[0], ink[-1] + 1
+    step = (x1 - x0) / len(text)
+    i = text.index(char)
+    a, b = round(x0 + i * step) - 2, round(x0 + (i + 1) * step) + 2
+    inked = [x for x in range(a, b) if any(rows[y][x] for y in range(height))]
+    runs, start = [], inked[0]
+    for prev, x in zip(inked, inked[1:] + [None]):
+        if x != prev + 1:
+            runs.append((start, prev + 1))
+            start = x
+    a, b = max(runs, key=lambda r: r[1] - r[0])
+    if b - a > step * 1.15:
+        a, b = round(x0 + i * step) + 1, round(x0 + (i + 1) * step)
+    return [[palette[rows[y][x]] if rows[y][x] else None for x in range(a, b)] for y in range(height)]
 
 
 def build_banner(command_id):
-    """The 160x32 name banner (in a 256x32 sheet): the name in FONT12 at 2x, white with a dark outline."""
-    import base64
-
-    font = decode_font("FONT12")
-    bits = base64.b64decode(font["bitmaps"])
-    width, height = 256, 32
-    ink = [[0] * 160 for _ in range(32)]
-    x = 0
-    glyphs = []
-    for ch in NAME:
-        entry = font["chars"].get(ch)
-        index = entry[0] if entry else font["alterIndex"]
-        left, glyph_w, char_w = font["widths"][index]
-        glyphs.append((index, left, char_w))
-        x += char_w + 1
-    x = max(0, (80 - x) // 2)
-    row_bits = font["cellWidth"] * font["bpp"]
-    for index, left, char_w in glyphs:
-        base = index * font["cellSize"] * 8
-        for py in range(font["cellHeight"]):
-            for px in range(char_w - left):
-                bit = base + py * row_bits + px * font["bpp"]
-                value = (bits[bit >> 3] >> (8 - font["bpp"] - (bit & 7))) & ((1 << font["bpp"]) - 1)
-                if value:
-                    for dy in (0, 1):
-                        for dx in (0, 1):
-                            yy, xx = 4 + py * 2 + dy, (x + left + px) * 2 + dx
-                            if 0 <= yy < 32 and 0 <= xx < 160:
-                                ink[yy][xx] = 1
-        x += char_w + 1
+    """The name banner in the game's banner lettering: わざテスト１ composed from glyphs of existing banners."""
     template = DATA / "pic3d" / "script" / "mbv_c" / "mbv_c150.png"
-    palette = read_palette(template)
-    white = min(range(1, len(palette)), key=lambda i: -sum(palette[i]))
-    dark = min(range(1, len(palette)), key=lambda i: sum(palette[i]))
+    _, _, _, palette = read_png(template)
+    nearest = lambda rgb: min(range(1, len(palette)), key=lambda i: sum((p - q) ** 2 for p, q in zip(palette[i], rgb)))
+    width, height = 256, 32
     pixels = [0] * (width * height)
-    for yy in range(32):
-        for xx in range(160):
-            if ink[yy][xx]:
-                pixels[yy * width + xx] = white
-            elif any(0 <= yy + dy < 32 and 0 <= xx + dx < 160 and ink[yy + dy][xx + dx]
-                     for dy in (-2, -1, 0, 1, 2) for dx in (-2, -1, 0, 1, 2)):
-                pixels[yy * width + xx] = dark
+    left = (160 - GLYPH_WIDTH * len(BANNER_TEXT)) // 2
+    for k, char in enumerate(BANNER_TEXT):
+        cell = glyph_cell(*GLYPH_SOURCES[char], char)
+        offset = left + k * GLYPH_WIDTH + (GLYPH_WIDTH - len(cell[0])) // 2
+        for y in range(height):
+            for x, rgb in enumerate(cell[y]):
+                if rgb is not None and 0 <= offset + x < 160:
+                    pixels[y * width + offset + x] = nearest(rgb)
     out = DATA / "pic3d" / "script" / "mbv_c" / f"mbv_c{command_id:03d}.png"
     write_png(out, width, height, pixels, palette + [(0, 0, 0)] * (16 - len(palette)))
     meta = json.loads(template.with_suffix(".json").read_text())
@@ -507,7 +539,8 @@ def add_hissatsu(give):
     game = GameData()
     doc = game.load()
     commands = doc["commands"]
-    free = next(c for c in commands if c["id"] and not c["name"] and not c["category"] and not c["actCode"])
+    free = next((c for c in commands if c["actCode"] == ACT), None) or next(
+        c for c in commands if c["id"] and not c["name"] and not c["category"] and not c["actCode"])
     slot = free["id"]
     template = next(c for c in commands if c["id"] == 150)
     entry = dict(template)
