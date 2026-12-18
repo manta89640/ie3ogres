@@ -5,13 +5,14 @@
 const MOT = {
   scene: null, source: "player", unitNo: 5, path: null, files: [], motion: null, anim: null, model: null,
   frame: 0, joint: 2, edited: new Set(), keys: new Map(), scope: "falloff", radius: 6, playing: false, lengthDirty: false,
-  clipboard: null, curveChannel: null,
+  clipboard: null, curveChannel: null, editedMats: new Map(), material: null,
 };
 
 const SOURCES = {
   player: { label: "Player motion", kind: "player" },
   camera: { label: "Camera rig", kind: "camera" },
   ball: { label: "Ball", kind: "ball" },
+  effect: { label: "Hissatsu effect", kind: "effect" },
 };
 
 TABS.motion = {
@@ -27,7 +28,7 @@ TABS.motion = {
   },
 };
 
-const motionDirty = () => MOT.edited.size > 0 || MOT.lengthDirty;
+const motionDirty = () => MOT.edited.size > 0 || MOT.lengthDirty || MOT.editedMats.size > 0;
 
 async function loadMotionList() {
   try {
@@ -51,6 +52,7 @@ async function loadMotionFile() {
   MOT.anim = MOT.motion.anims[0];
   MOT.sceneKey = null;
   MOT.edited.clear();
+  MOT.editedMats.clear();
   MOT.keys.clear();
   MOT.lengthDirty = false;
   MOT.frame = 0;
@@ -75,6 +77,8 @@ async function buildMotionScene() {
   let entity;
   if (MOT.source === "player") {
     entity = await scene.addPlayer("subject", MOT.unitNo);
+  } else if (MOT.source === "effect") {
+    entity = await scene.addEffect("subject", MOT.path.replace(/\/[^/]+$/, ""));
   } else if (MOT.source === "camera") {
     const pac = MOT.path.replace(/\/[^/]+$/, "");
     entity = await scene.addEntity("subject", [`${pac}/00.nsbmd`]);
@@ -85,9 +89,10 @@ async function buildMotionScene() {
   scene.setMotion("subject", MOT.anim);
   scene.selectedJoint = { entity: "subject", joint: MOT.joint };
   renderDetail();
-  if (MOT.cameraSource !== MOT.source) {
+  if (MOT.cameraSource !== MOT.source || MOT.source !== "player") {
     MOT.cameraSource = MOT.source;
-    Object.assign(scene.camera, MOT.source === "player" ? { distance: 60, target: [0, 12, 0] } : MOT.source === "ball" ? { distance: 40, target: [0, 5, 0] } : { distance: 600, target: [0, 20, 0] });
+    if (MOT.source === "player") Object.assign(scene.camera, { distance: 60, target: [0, 12, 0] });
+    else scene.frameEntity("subject");
   }
   setMotionFrame(MOT.frame);
 }
@@ -103,9 +108,10 @@ function renderMotion(root) {
     head.append(el("label", {}, "Player ", unit, " ", MOT.player ? `${MOT.player.name} (body type ${MOT.player.bodyType})` : ""));
   }
   const fileSel = el("select", { onchange: async () => { if (!(await confirmDiscardMotion())) { fileSel.value = MOT.path; return; } MOT.path = fileSel.value; loadMotionFile(); } },
-    MOT.files.map(f => el("option", { value: f, selected: f === MOT.path }, f.replace(/^model\/(char|pac)\//, ""))));
+    MOT.files.map(f => el("option", { value: f, selected: f === MOT.path }, f.replace(/^(model\/(char|pac)|effect3d\/eff)\//, ""))));
   head.append(el("label", {}, "Motion ", fileSel));
-  head.append(el("button", { onclick: saveMotion, disabled: !motionDirty() }, "Save motion"),
+  head.append(el("button", { onclick: () => MOT.scene?.frameEntity("subject") }, "Frame view"),
+    el("button", { id: "save-motion", onclick: saveMotion, disabled: !motionDirty() }, "Save motion"),
     el("button", { onclick: async () => { if (await confirmDiscardMotion()) loadMotionFile(); } }, "Revert"));
   root.append(head);
 
@@ -119,7 +125,7 @@ function renderMotion(root) {
   const view = el("div", { class: "motion-view" }, canvas, controls,
     el("canvas", { id: "motion-curves", height: 160 }),
     el("p", { class: "note" }, "Drag: orbit. Right-drag or Alt-drag: pan. Wheel: zoom. Click a joint to select it; Shift-drag rotates the selected joint (horizontal: around the view's up axis, vertical: around its right axis). Click or drag in the curves to set the highlighted channel; diamonds are keys."));
-  const side = el("div", { class: "motion-side" }, jointPanel(), posePanel(), keyPanel(), lengthPanel());
+  const side = el("div", { class: "motion-side" }, MOT.source === "effect" ? effectPanel() : null, jointPanel(), posePanel(), keyPanel(), lengthPanel());
   root.append(el("div", { class: "motion-layout" }, view, side));
   if (!MOT.anim) { root.append(el("p", { class: "note" }, "Loading...")); return; }
   requestAnimationFrame(() => { buildMotionScene(); drawCurves(); bindCurves(); });
@@ -198,7 +204,7 @@ function afterEdit() {
   MOT.scene.setMotion("subject", MOT.anim);
   updatePoseInputs();
   drawCurves();
-  const save = document.querySelector(".motion-head button");
+  const save = document.getElementById("save-motion");
   if (save) save.disabled = !motionDirty();
   setStatus("Unsaved motion edits", "dirty");
 }
@@ -394,6 +400,20 @@ function setMotionFrame(f) {
   if (slider) { slider.max = MOT.anim.frames - 1; slider.value = MOT.frame; }
   updatePoseInputs();
   drawCurves();
+  drawMaterialCurves();
+  updateMaterialInputs();
+}
+
+function updateMaterialInputs() {
+  const ma = effectAnim();
+  if (!ma || MOT.source !== "effect") return;
+  const color = ma.material?.materials[MOT.material], srt = ma.srt?.materials[MOT.material];
+  for (const input of document.querySelectorAll("[data-mat],[data-srt]")) {
+    if (document.activeElement === input) continue;
+    if (input.dataset.mat === "alpha" && color) input.value = Math.round(color.alpha[Math.min(MOT.frame, color.alpha.length - 1)] * 31);
+    else if (input.dataset.mat === "diffuse" && color) input.value = "#" + color.diffuse[Math.min(MOT.frame, color.diffuse.length - 1)].map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
+    else if (input.dataset.srt && srt) input.value = srt[Math.min(MOT.frame, srt.length - 1)][Number(input.dataset.srt)].toFixed(3);
+  }
 }
 
 function playMotion() {
@@ -518,10 +538,128 @@ async function saveMotion() {
   const joints = {};
   for (const i of MOT.edited) joints[i] = { t: MOT.anim.joints[i].t, r: MOT.anim.joints[i].r };
   try {
-    const res = await api("/api/nitro/motion", { path: MOT.path, anim: 0, frames: MOT.anim.frames, joints });
-    setStatus(res.written.length ? `Saved ${res.written.join(", ")}` : "Motion unchanged");
+    const written = [];
+    if (MOT.edited.size || MOT.lengthDirty) {
+      written.push(...(await api("/api/nitro/motion", { path: MOT.path, anim: 0, frames: MOT.anim.frames, joints })).written);
+    }
+    if (MOT.editedMats.size) {
+      const ma = effectAnim(), body = { pac: MOT.path.replace(/\/[^/]+$/, ""), material: {}, srt: {} };
+      for (const [name, kinds] of MOT.editedMats) {
+        if (kinds.has("material")) body.material[name] = ma.material.materials[name];
+        if (kinds.has("srt")) body.srt[name] = ma.srt.materials[name];
+      }
+      written.push(...(await api("/api/nitro/effect", body)).written);
+    }
+    setStatus(written.length ? `Saved ${written.join(", ")}` : "Motion unchanged");
     await loadMotionFile();
   } catch (e) {
     await confirmDialog("Saving the motion failed", el("p", {}, e.message), "OK");
   }
+}
+
+/* ---------- effect materials: fade, colour and texture scroll ---------- */
+
+const effectAnim = () => MOT.scene?.entities.get("subject")?.matAnim;
+
+function effectPanel() {
+  const box = el("fieldset", {}, el("legend", {}, "Effect materials"));
+  const ma = effectAnim();
+  if (!ma || !MOT.model) return box;
+  const names = MOT.model.json.materials.map(m => m.name).filter(n => ma.material?.materials[n] || ma.srt?.materials[n]);
+  if (!names.length) { box.append(el("p", { class: "note" }, "This effect has no material or texture animations.")); return box; }
+  if (!names.includes(MOT.material)) MOT.material = names[0];
+  const pick = el("select", { onchange: () => { MOT.material = pick.value; renderDetail(); } },
+    names.map(n => { const tex = MOT.model.json.materials.find(m => m.name === n)?.texture?.name; return el("option", { value: n, selected: n === MOT.material }, `${n}${tex ? ` (${tex})` : ""}${MOT.editedMats.has(n) ? " *" : ""}`); }));
+  box.append(el("div", { class: "row" }, "Material ", pick));
+  const color = ma.material?.materials[MOT.material], srt = ma.srt?.materials[MOT.material];
+  const f = () => Math.min(MOT.frame, (color ? ma.material.frames : ma.srt.frames) - 1);
+  const grid = el("div", { class: "pose-grid" });
+  if (color) {
+    const alpha = el("input", { type: "number", min: 0, max: 31, step: 1, value: Math.round(color.alpha[f()] * 31), "data-mat": "alpha" });
+    alpha.addEventListener("change", () => editMaterial("material", (k, w) => { color.alpha[k] += (Number(alpha.value) / 31 - color.alpha[k]) * w; }));
+    const hex = c => "#" + c.map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
+    const tint = el("input", { type: "color", value: hex(color.diffuse[f()]), "data-mat": "diffuse" });
+    tint.addEventListener("change", () => {
+      const rgb = [1, 3, 5].map(i => parseInt(tint.value.slice(i, i + 2), 16) / 255);
+      editMaterial("material", (k, w) => { color.diffuse[k] = color.diffuse[k].map((v, i) => v + (rgb[i] - v) * w); });
+    });
+    grid.append(el("span", {}, "Fade"), el("label", { title: "Alpha 0-31 at this frame" }, "α", alpha), el("label", { title: "Diffuse colour at this frame" }, "colour", tint), el("span"));
+  }
+  if (srt) {
+    for (const [label, pair, step] of [["Scroll", [4, 5], 0.01], ["Scale", [0, 1], 0.05]]) {
+      grid.append(el("span", {}, label));
+      for (const [axis, index] of [["S", pair[0]], ["T", pair[1]]]) {
+        const input = el("input", { type: "number", step, value: srt[f()][index].toFixed(3), "data-srt": index });
+        input.addEventListener("change", () => editMaterial("srt", (k, w) => { srt[k][index] += (Number(input.value) - srt[k][index]) * w; }));
+        grid.append(el("label", {}, axis, input));
+      }
+      grid.append(el("span"));
+    }
+  }
+  box.append(grid, el("canvas", { id: "material-curves", height: 90, style: "width:100%;display:block;border-radius:4px" }),
+    el("p", { class: "note" }, "Values apply over the edit range set under Pose. Fade is the material's alpha (0 hides it); scroll moves its texture per frame. The curve shows alpha (white) and scroll S/T (orange/blue); drag it to draw the fade."));
+  requestAnimationFrame(() => { drawMaterialCurves(); bindMaterialCurves(); });
+  return box;
+}
+
+function editMaterial(kind, apply) {
+  for (const [k, w] of scopeWeights()) apply(k, w);
+  if (!MOT.editedMats.has(MOT.material)) MOT.editedMats.set(MOT.material, new Set());
+  MOT.editedMats.get(MOT.material).add(kind);
+  const e = MOT.scene.entities.get("subject");
+  MOT.scene.setEntityFrame("subject", e.frame);
+  drawMaterialCurves();
+  const save = document.getElementById("save-motion");
+  if (save) save.disabled = false;
+  setStatus("Unsaved effect edits", "dirty");
+}
+
+function drawMaterialCurves() {
+  const canvas = document.getElementById("material-curves");
+  const ma = effectAnim();
+  if (!canvas || !ma) return;
+  canvas.width = canvas.clientWidth;
+  const ctx = canvas.getContext("2d"), W = canvas.width, H = canvas.height;
+  ctx.fillStyle = "#1c1e22";
+  ctx.fillRect(0, 0, W, H);
+  const color = ma.material?.materials[MOT.material], srt = ma.srt?.materials[MOT.material];
+  const n = color ? color.alpha.length : srt ? srt.length : 1;
+  const x = k => 4 + (k / Math.max(1, n - 1)) * (W - 8);
+  const line = (values, lo, hi, stroke) => {
+    ctx.strokeStyle = stroke;
+    ctx.beginPath();
+    values.forEach((v, k) => { const y = H - 4 - ((v - lo) / (hi - lo || 1)) * (H - 8); if (k) ctx.lineTo(x(k), y); else ctx.moveTo(x(k), y); });
+    ctx.stroke();
+  };
+  if (srt) for (const [i, c] of [[4, "#e8a050"], [5, "#6c9ce0"]]) {
+    const v = srt.map(r => r[i]);
+    line(v, Math.min(...v), Math.max(...v), c);
+  }
+  if (color) line(color.alpha, 0, 1, "#fff");
+  ctx.strokeStyle = "#f0d060";
+  ctx.beginPath(); ctx.moveTo(x(MOT.frame), 0); ctx.lineTo(x(MOT.frame), H); ctx.stroke();
+}
+
+function bindMaterialCurves() {
+  const canvas = document.getElementById("material-curves");
+  if (!canvas || canvas.bound) return;
+  canvas.bound = true;
+  let down = false;
+  const set = e => {
+    const color = effectAnim()?.material?.materials[MOT.material];
+    if (!color) return;
+    const r = canvas.getBoundingClientRect();
+    const k = Math.max(0, Math.min(color.alpha.length - 1, Math.round(((e.clientX - r.left - 4) / (r.width - 8)) * (color.alpha.length - 1))));
+    const value = Math.max(0, Math.min(1, 1 - (e.clientY - r.top - 4) / (r.height - 8)));
+    color.alpha[k] = Math.round(value * 31) / 31;
+    if (!MOT.editedMats.has(MOT.material)) MOT.editedMats.set(MOT.material, new Set());
+    MOT.editedMats.get(MOT.material).add("material");
+    setMotionFrame(k);
+    drawMaterialCurves();
+    const save = document.getElementById("save-motion");
+    if (save) save.disabled = false;
+  };
+  canvas.addEventListener("mousedown", e => { down = true; set(e); });
+  canvas.addEventListener("mousemove", e => { if (down) set(e); });
+  window.addEventListener("mouseup", () => { down = false; });
 }

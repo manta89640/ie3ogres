@@ -2,7 +2,7 @@
 
 import struct
 
-from g3d import align, block, decode_name, name_bytes, read_dict, read_file_header, u32, write_dict, write_file
+from .g3d import align, block, decode_name, name_bytes, read_dict, read_file_header, u32, write_dict, write_file
 
 
 def decode_anim(data, anim, end):

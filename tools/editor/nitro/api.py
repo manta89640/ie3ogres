@@ -4,7 +4,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from . import motion, nsbmd, nsbtx
+from . import matanim, motion, nsbmd, nsbtx
 
 DATA = Path(__file__).resolve().parents[3] / "files" / "data_iz"
 CHAR = DATA / "model" / "char"
@@ -58,7 +58,7 @@ def model_json(rel: str, extra_textures=()):
             src_rel, tex0 = sources[tex]
             info = tex0["textures"][tex]
             pal = mat["palette"] if mat["palette"] in tex0["palettes"] else None
-            entry["texture"] = {"path": src_rel, "name": tex, "palette": pal, "width": info["width"], "height": info["height"]}
+            entry["texture"] = {"path": src_rel, "name": tex, "palette": pal, "width": info["width"], "height": info["height"], "format": info["format"]}
         materials.append(entry)
     bindings, binding_index = [], {}
     meshes = []
@@ -165,7 +165,12 @@ def save_motion(body):
 
 
 def list_motions(kind: str, body_type=None):
-    folders = {"player": CHAR / "pcm", "camera": DATA / "model" / "pac" / "cmr", "ball": DATA / "model" / "pac" / "bal_pac"}
+    folders = {
+        "player": CHAR / "pcm",
+        "camera": DATA / "model" / "pac" / "cmr",
+        "ball": DATA / "model" / "pac" / "bal_pac",
+        "effect": DATA / "effect3d" / "eff",
+    }
     out = []
     for pac in sorted(folders[kind].glob("*.pac")):
         if kind == "player" and body_type is not None and not pac.stem.endswith(f"{int(body_type):02}"):
@@ -173,6 +178,73 @@ def list_motions(kind: str, body_type=None):
         for slot in sorted(pac.glob("*.nsbca")):
             out.append(rel_path(slot))
     return out
+
+
+def effect_json(pac_rel: str):
+    """An effect pac's model, joint motion and material/texture animations, by slot extension."""
+    pac = (DATA / pac_rel).resolve()
+    if not pac.is_relative_to(DATA.resolve()) or not pac.is_dir():
+        raise ValueError(f"no such pac: {pac_rel}")
+    slots = {p.suffix: rel_path(p) for p in sorted(pac.iterdir()) if p.stat().st_size}
+    if ".nsbmd" not in slots:
+        raise ValueError(f"{pac_rel} has no model")
+    out = {"model": slots[".nsbmd"], "motion": slots.get(".nsbca")}
+    readers = {".nsbma": ("material", matanim.material_tracks), ".nsbta": ("srt", matanim.srt_tracks), ".nsbtp": ("pattern", matanim.pattern_tracks)}
+    for suffix, (key, reader) in readers.items():
+        if suffix in slots:
+            out[key] = rounded(reader(read(slots[suffix])))
+    return out
+
+
+def bgr555(rgb):
+    r, g, b = (max(0, min(31, round(c * 31))) for c in rgb)
+    return r | g << 5 | b << 10
+
+
+def colour_track(values, frames):
+    if len(set(values)) == 1:
+        return {"info": 0x2000 | frames, "const": values[0]}
+    return {"info": frames, "data": list(values)}
+
+
+def srt_track(values, frames):
+    if len(set(values)) == 1:
+        return {"last": frames, "flags": 0x20, "const": values[0] & 0xFFFFFFFF}
+    return {"last": frames, "flags": 0, "data": list(values)}
+
+
+def save_effect(body):
+    """Writes edited material alpha/colour (NSBMA) and texture scroll (NSBTA) tracks of an effect pac."""
+    from effects import nsbma, nsbta
+
+    pac = body["pac"]
+    written = []
+    for suffix, key, codec in ((".nsbma", "material", nsbma), (".nsbta", "srt", nsbta)):
+        edits = body.get(key) or {}
+        if not edits:
+            continue
+        path = next((p for p in data_file(pac + "/01.nsbmd").parent.iterdir() if p.suffix == suffix), None)
+        if path is None:
+            raise ValueError(f"{pac} has no {suffix}")
+        doc = codec.decode(path.read_bytes())
+        anim = doc["anims"][0]
+        frames = anim["frames"]
+        for mat in anim["materials"]:
+            edit = edits.get(mat["name"])
+            if not edit:
+                continue
+            if key == "material":
+                mat["alpha"] = colour_track([max(0, min(31, round(a * 31))) for a in edit["alpha"]][:frames], frames)
+                mat["diffuse"] = colour_track([bgr555(c) for c in edit["diffuse"]][:frames], frames)
+            else:
+                for index, channel in ((4, "transS"), (5, "transT"), (0, "scaleS"), (1, "scaleT")):
+                    mat[channel] = srt_track([round(row[index] * 4096) for row in edit][:frames], frames)
+        data = codec.encode(doc)
+        codec.decode(data)
+        if data != path.read_bytes():
+            path.write_bytes(data)
+            written.append(rel_path(path))
+    return written
 
 
 def handle_get(route: str, query):
@@ -186,6 +258,8 @@ def handle_get(route: str, query):
         return "application/json", json.dumps(player_parts(int(query["unit"]), query.get("quality", "b"))).encode()
     if route == "motion":
         return "application/json", json.dumps(motion_json(query["path"])).encode()
+    if route == "effect":
+        return "application/json", json.dumps(effect_json(query["pac"])).encode()
     if route == "motions":
         return "application/json", json.dumps(list_motions(query["kind"], query.get("bodyType"))).encode()
     raise ValueError(f"unknown endpoint {route}")
@@ -194,4 +268,6 @@ def handle_get(route: str, query):
 def handle_post(route: str, body):
     if route == "motion":
         return {"written": save_motion(body)}
+    if route == "effect":
+        return {"written": save_effect(body)}
     raise ValueError(f"unknown endpoint {route}")

@@ -124,6 +124,7 @@ class NitroModel {
 
   setFrame(frame) {
     this.frame = frame;
+    this.version = (this.version || 0) + 1;
     if (this.follow) {
       const { master, map } = this.follow;
       this.world = map.map(k => master.world[k]);
@@ -212,6 +213,17 @@ class Scene3D {
     return entity;
   }
 
+  /* An effect pac: model, joint motion and material/texture animations (see /api/nitro/effect). */
+  async addEffect(id, pacPath) {
+    const res = await fetch(`/api/nitro/effect?pac=${encodeURIComponent(pacPath)}`);
+    const info = await res.json();
+    if (!res.ok) throw new Error((info.errors || ["effect failed"]).join("\n"));
+    const entity = await this.addEntity(id, [info.model]);
+    entity.matAnim = info;
+    if (info.motion) this.setMotion(id, (await Scene3D.loadMotion(info.motion)).anims[0]);
+    return entity;
+  }
+
   remove(id) {
     this.entities.delete(id);
     this.requestDraw();
@@ -248,6 +260,21 @@ class Scene3D {
   addObject(obj) { this.objects.push(obj); this.requestDraw(); }
   removeObject(obj) { this.objects = this.objects.filter(o => o !== obj); this.requestDraw(); }
 
+  /* Points the orbit camera at an entity's joints over its whole animation. */
+  frameEntity(id) {
+    const e = this.entities.get(id);
+    const m = e?.models[0];
+    if (!m) return;
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    const frames = e.anim ? e.anim.frames : 1;
+    for (let f = 0; f < frames; f += Math.max(1, Math.floor(frames / 12))) {
+      for (const w of m.computeWorld(f)) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], w[9 + k]); hi[k] = Math.max(hi[k], w[9 + k]); }
+    }
+    const size = Math.max(20, Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]));
+    Object.assign(this.camera, { mode: "orbit", target: lo.map((v, k) => (v + hi[k]) / 2), distance: size * 1.6 });
+    this.requestDraw();
+  }
+
   jointWorld(id, joint) {
     const e = this.entities.get(id);
     return e?.models[0]?.world[joint];
@@ -277,20 +304,23 @@ class Scene3D {
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     const loc = {};
     for (const n of ["pos", "uv", "color", "normal"]) loc[n] = gl.getAttribLocation(p, n);
-    for (const n of ["viewProj", "tex", "useTex", "alpha", "light"]) loc[n] = gl.getUniformLocation(p, n);
+    for (const n of ["viewProj", "tex", "useTex", "alpha", "light", "uvScaleRot", "uvTrans", "tint", "shade"]) loc[n] = gl.getUniformLocation(p, n);
     return { p, loc };
   }
 
   makeProgram() {
     return this.compile(
       `attribute vec3 pos; attribute vec2 uv; attribute vec3 color; attribute vec3 normal;
-       uniform mat4 viewProj; varying vec2 vUv; varying vec3 vColor; varying float vShade; uniform vec3 light;
-       void main() { gl_Position = viewProj * vec4(pos, 1.0); vUv = uv; vColor = color;
+       uniform mat4 viewProj; uniform vec3 light; uniform vec4 uvScaleRot; uniform vec2 uvTrans;
+       varying vec2 vUv; varying vec3 vColor; varying float vShade;
+       void main() { gl_Position = viewProj * vec4(pos, 1.0); vColor = color;
+         vec2 s = uv * uvScaleRot.xy;
+         vUv = vec2(s.x * uvScaleRot.w - s.y * uvScaleRot.z, s.x * uvScaleRot.z + s.y * uvScaleRot.w) - uvTrans;
          vShade = 0.65 + 0.35 * max(dot(normalize(normal), light), 0.0); }`,
       `precision mediump float; varying vec2 vUv; varying vec3 vColor; varying float vShade;
-       uniform sampler2D tex; uniform bool useTex; uniform float alpha;
-       void main() { vec4 c = useTex ? texture2D(tex, vUv) : vec4(1.0); if (c.a < 0.5) discard;
-         gl_FragColor = vec4(c.rgb * vColor * vShade, c.a * alpha); }`);
+       uniform sampler2D tex; uniform bool useTex; uniform float alpha; uniform vec3 tint; uniform float shade;
+       void main() { vec4 c = useTex ? texture2D(tex, vUv) : vec4(1.0); float a = c.a * alpha; if (a < 0.02) discard;
+         gl_FragColor = vec4(c.rgb * vColor * tint * mix(1.0, vShade, shade), a); }`);
   }
 
   makeLineProgram() {
@@ -454,7 +484,8 @@ class Scene3D {
     gl.enable(gl.DEPTH_TEST);
     const vp = this.viewProjection();
     this.drawLines(this.grid.pos, this.grid.col, gl.LINES, vp);
-    for (const e of this.entities.values()) if (e.visible) for (const m of e.models) if (m.visible) this.drawModel(m, vp);
+    for (const translucent of [false, true])
+      for (const e of this.entities.values()) if (e.visible) for (const m of e.models) if (m.visible) this.drawModel(m, vp, translucent, e);
     if (this.showJoints) this.drawSkeletons(vp);
     for (const o of this.objects) o.draw?.(this, vp);
   }
@@ -479,17 +510,22 @@ class Scene3D {
     if (!depth) gl.enable(gl.DEPTH_TEST);
   }
 
-  drawModel(model, vp) {
-    const gl = this.gl, { p, loc } = this.program;
-    gl.useProgram(p);
-    gl.uniformMatrix4fv(loc.viewProj, false, vp);
-    gl.uniform3f(loc.light, 0.3, 0.8, 0.5);
+  /* Skins the model's vertices on the CPU when its pose changed since the last upload. */
+  uploadSkin(model) {
+    const gl = this.gl;
+    if (!model.buffers) model.buffers = model.json.meshes.map(mesh => {
+      const b = { pos: gl.createBuffer(), nrm: gl.createBuffer(), uv: gl.createBuffer(), col: gl.createBuffer() };
+      gl.bindBuffer(gl.ARRAY_BUFFER, b.uv);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.uvs), gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, b.col);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.colors), gl.STATIC_DRAW);
+      return b;
+    });
+    if (model.uploaded === model.version) return;
+    model.uploaded = model.version;
     const mats = model.bindingMatrices();
-    if (!model.buffers) model.buffers = model.json.meshes.map(() => ({ pos: gl.createBuffer(), nrm: gl.createBuffer(), uv: gl.createBuffer(), col: gl.createBuffer(), static: false }));
     model.json.meshes.forEach((mesh, k) => {
-      const buf = model.buffers[k];
       const n = mesh.bind.length;
-      if (!n) return;
       const pos = new Float32Array(n * 3), nrm = new Float32Array(n * 3);
       for (let v = 0; v < n; v++) {
         const m = mats[mesh.bind[v]];
@@ -500,29 +536,56 @@ class Scene3D {
           nrm[v * 3 + j] = nx * m[j] + ny * m[3 + j] + nz * m[6 + j];
         }
       }
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf.pos);
+      gl.bindBuffer(gl.ARRAY_BUFFER, model.buffers[k].pos);
       gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
-      gl.enableVertexAttribArray(loc.pos);
-      gl.vertexAttribPointer(loc.pos, 3, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf.nrm);
+      gl.bindBuffer(gl.ARRAY_BUFFER, model.buffers[k].nrm);
       gl.bufferData(gl.ARRAY_BUFFER, nrm, gl.DYNAMIC_DRAW);
-      gl.enableVertexAttribArray(loc.normal);
-      gl.vertexAttribPointer(loc.normal, 3, gl.FLOAT, false, 0, 0);
-      if (!buf.static) {
-        gl.bindBuffer(gl.ARRAY_BUFFER, buf.uv);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.uvs), gl.STATIC_DRAW);
-        gl.bindBuffer(gl.ARRAY_BUFFER, buf.col);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.colors), gl.STATIC_DRAW);
-        buf.static = true;
-      }
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf.uv);
-      gl.enableVertexAttribArray(loc.uv);
-      gl.vertexAttribPointer(loc.uv, 2, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf.col);
-      gl.enableVertexAttribArray(loc.color);
-      gl.vertexAttribPointer(loc.color, 3, gl.FLOAT, false, 0, 0);
+    });
+  }
+
+  /* Alpha, tint, texture SRT and texture of a material at the entity's frame, from its material animations. */
+  materialState(model, mat, entity) {
+    const ma = entity?.matAnim;
+    const at = (track, frames) => track[Math.max(0, Math.min(frames - 1, entity.frame))];
+    let alpha = ((mat.polyAttr >> 16) & 31) / 31 || 1, tint = [1, 1, 1], srt = null, texture = mat.texture;
+    const color = ma?.material?.materials[mat.name];
+    if (color) {
+      alpha = at(color.alpha, ma.material.frames);
+      const d = at(color.diffuse, ma.material.frames), e = at(color.emission, ma.material.frames);
+      tint = d.map((v, i) => Math.min(1, v + e[i]));
+    }
+    const s = ma?.srt?.materials[mat.name];
+    if (s) srt = at(s, ma.srt.frames);
+    const p = ma?.pattern?.materials[mat.name];
+    if (p && mat.texture) {
+      const [name, palette] = at(p, ma.pattern.frames);
+      texture = { ...mat.texture, name, palette: palette || mat.texture.palette };
+    }
+    const translucent = alpha < 0.999 || (texture && (texture.format === 1 || texture.format === 6));
+    return { alpha, tint, srt, texture, translucent, lit: !color };
+  }
+
+  drawModel(model, vp, translucent, entity) {
+    const gl = this.gl, { p, loc } = this.program;
+    this.uploadSkin(model);
+    gl.useProgram(p);
+    gl.uniformMatrix4fv(loc.viewProj, false, vp);
+    gl.uniform3f(loc.light, 0.3, 0.8, 0.5);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    model.json.meshes.forEach((mesh, k) => {
+      const n = mesh.bind.length;
       const mat = model.json.materials[mesh.material];
-      const tex = mat?.texture ? this.texture(mat.texture) : null;
+      if (!n || !mat) return;
+      const state = this.materialState(model, mat, entity);
+      if (state.translucent !== translucent || state.alpha <= 0) return;
+      const buf = model.buffers[k];
+      for (const [attr, b, size] of [[loc.pos, buf.pos, 3], [loc.normal, buf.nrm, 3], [loc.uv, buf.uv, 2], [loc.color, buf.col, 3]]) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        gl.enableVertexAttribArray(attr);
+        gl.vertexAttribPointer(attr, size, gl.FLOAT, false, 0, 0);
+      }
+      const tex = state.texture ? this.texture(state.texture) : null;
       gl.uniform1i(loc.useTex, tex && tex.ready ? 1 : 0);
       if (tex && tex.ready) {
         gl.activeTexture(gl.TEXTURE0);
@@ -533,18 +596,21 @@ class Scene3D {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap(tp & (1 << 17), tp & (1 << 19)));
         gl.uniform1i(loc.tex, 0);
       }
-      const alpha = mat ? ((mat.polyAttr >> 16) & 31) / 31 : 1;
-      gl.uniform1f(loc.alpha, alpha || 1);
-      const back = mat ? mat.polyAttr & 0x40 : 0x40, front = mat ? mat.polyAttr & 0x80 : 0x80;
+      const [ss, st, sin, cos, ts, tt] = state.srt || [1, 1, 0, 1, 0, 0];
+      gl.uniform4f(loc.uvScaleRot, ss, st, sin, cos);
+      gl.uniform2f(loc.uvTrans, ts, tt);
+      gl.uniform1f(loc.alpha, state.alpha);
+      gl.uniform3f(loc.tint, ...state.tint);
+      gl.uniform1f(loc.shade, state.lit ? 1 : 0);
+      const back = mat.polyAttr & 0x40, front = mat.polyAttr & 0x80;
       if (back && front) gl.disable(gl.CULL_FACE);
       else { gl.enable(gl.CULL_FACE); gl.cullFace(front ? gl.FRONT : gl.BACK); gl.frontFace(gl.CW); }
-      if (alpha < 1 && alpha > 0) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); }
+      gl.depthMask(!translucent);
       gl.drawArrays(gl.TRIANGLES, 0, n);
-      gl.disable(gl.BLEND);
-      gl.disableVertexAttribArray(loc.normal);
-      gl.disableVertexAttribArray(loc.uv);
-      gl.disableVertexAttribArray(loc.color);
+      for (const attr of [loc.normal, loc.uv, loc.color]) gl.disableVertexAttribArray(attr);
     });
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
     gl.disable(gl.CULL_FACE);
   }
 

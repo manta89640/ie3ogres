@@ -193,6 +193,11 @@ def check_motion_editing():
             raise AssertionError(f"{part['path']}: missing meshes or textures")
     print(f"ok: player 5's {len(player['parts'])} model parts load with textures")
 
+    effects = sorted((ROOT / "files" / "data_iz" / "effect3d" / "eff").glob("*.pac"))
+    for pac in effects:
+        nitro_api.effect_json(str(pac.relative_to(ROOT / "files" / "data_iz")))
+    print(f"ok: {len(effects)} effect pacs decode (model, motion, material, texture SRT and pattern animations)")
+
 
 def main():
     with tempfile.TemporaryDirectory() as temp:

@@ -263,8 +263,9 @@ function previewPanel() {
   box.append(previewCanvas(), el("div", { class: "preview-controls" },
     el("button", { onclick: () => playClip(null) }, "Play"), el("button", { onclick: () => { ANIM.playing = false; } }, "Stop"),
     slider, el("span", { id: "frame-label" }, `frame ${ANIM.frame}`), view, "Player", unit,
+    el("label", {}, el("input", { type: "checkbox", checked: ANIM.showEffects !== false, onchange: e => { ANIM.showEffects = e.target.checked; updatePreview(); } }), " Effects"),
     el("button", { id: "edit-motion", onclick: () => { S.motionLink = ANIM.previewMotion; switchTab("motion"); }, disabled: !ANIM.previewMotion }, "Edit player motion")),
-    el("p", { class: "note" }, "The camera rig, ball and player motions play their clip NN together while the playhead is inside the camera's clip NN. Free orbit: drag to orbit, right-drag to pan, wheel to zoom."));
+    el("p", { class: "note" }, "The camera rig, ball, effects and player motions play their clip NN together while the playhead is inside the camera's clip NN. Free orbit: drag to orbit, right-drag to pan, wheel to zoom."));
   requestAnimationFrame(buildPreviewScene);
   return box;
 }
@@ -294,6 +295,12 @@ async function buildPreviewScene() {
       scene.setMotion("ball", (await Scene3D.loadMotion(ball.slots.find(x => x.name.endsWith(".nsbca")).path)).anims[0]);
       ANIM.ballPac = ball.pac;
     }
+    ANIM.effectPacs = [];
+    for (const eff of slotOf("effect")) {
+      const pacPath = eff.slots[0].path.replace(/\/[^/]+$/, "");
+      await scene.addEffect(`effect:${eff.pac}`, pacPath);
+      ANIM.effectPacs.push(eff.pac);
+    }
     const player = await scene.addPlayer("player", ANIM.unitNo);
     const motions = slotOf("motion");
     const mot = motions.find(a => a.index === player.player.bodyType) || motions[0];
@@ -312,16 +319,17 @@ async function buildPreviewScene() {
   updatePreview();
 }
 
-/* Frame of another track's NSBCA for a camera-track frame: same clip number, same offset into the clip. */
-function trackFrame(pac, f) {
+/* Frame of another track's NSBCA for a camera-track frame: same clip number, same offset into the clip.
+   Without a clip of that number: the camera frame, or null when strict (effects are hidden then). */
+function trackFrame(pac, f, strict = false) {
   const camTrack = ANIM.tracks.find(t => t.asset.kind === "camera");
   const track = ANIM.tracks.find(t => t.asset.pac === pac);
   if (!camTrack || !track || track === camTrack) return f;
   const clip = clipRecords(camTrack).find(r => f >= r.args[1] / FX && f < r.args[2] / FX);
-  if (!clip) return f;
+  if (!clip) return strict ? null : f;
   const nn = clip.args[0].split("_")[0];
   const other = clipRecords(track).find(r => r.args[0].split("_")[0] === nn);
-  if (!other) return f;
+  if (!other) return strict ? null : f;
   const offset = ((f - clip.args[1] / FX) * other.args[3]) / (clip.args[3] || FX);
   return Math.min(other.args[2] / FX - 1, Math.floor(other.args[1] / FX + offset));
 }
@@ -333,6 +341,12 @@ function updatePreview() {
   if (scene.entities.has("camera")) scene.setEntityFrame("camera", f);
   if (scene.entities.has("ball")) scene.setEntityFrame("ball", trackFrame(ANIM.ballPac, f));
   if (scene.entities.has("player")) scene.setEntityFrame("player", trackFrame(ANIM.playerPac, f));
+  for (const pac of ANIM.effectPacs || []) {
+    const id = `effect:${pac}`, ef = trackFrame(pac, f, true), entity = scene.entities.get(id);
+    if (!entity) continue;
+    entity.visible = ANIM.showEffects !== false && ef !== null;
+    if (ef !== null) scene.setEntityFrame(id, ef);
+  }
   if (ANIM.view !== "free" && ANIM.rigJoints && ANIM.rigJoints.eye >= 0) {
     const eye = scene.jointWorld("camera", ANIM.rigJoints.eye), at = scene.jointWorld("camera", ANIM.rigJoints.lookat);
     scene.setGameCamera(eye.slice(9), at.slice(9));

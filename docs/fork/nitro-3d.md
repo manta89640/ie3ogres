@@ -56,6 +56,15 @@ Rotations are indices into two tables:
 The camera rig (`cmr` pacs) is a model with joints `eye`, `roll` and `lookat`; the camera looks from
 `eye`'s world position to `lookat`'s.
 
+## Effects
+
+An effect pac (`effect3d/eff`) is one model whose joints are the effect's parts, with an NSBCA for them and
+material animations by material name: NSBMA (diffuse, ambient, specular, emission as BGR555, alpha 0-31),
+NSBTA (texture scale, rotation as sin/cos, translation per frame) and NSBTP (texture/palette keys).
+Tracks are constant or per-frame with a step (info >> 14 for NSBMA, flags >> 6 for NSBTA) up to a
+last frame. The viewer applies alpha (0 hides the polygon), diffuse plus emission as a tint, and
+`uv * scale`, rotated, minus translation; the order of the texture matrix terms is a best guess.
+
 ## Editing
 
 `motion.apply_edits` rewrites only the joints it is given, as step-1 tracks (constant components

@@ -46,12 +46,12 @@ the 8 hissatsu tactics (`team.json`, built into `team.pkb`/`team.pkh`).
 - the camera rig, effects, ball and player motions, shown as a timeline of their CTB clips;
 - drag a clip to move it, drag an edge to resize it, or edit the name, start, end and speed exactly;
 - add or delete clips; **Save clip tables** writes the `.ctb` files;
-- a 3D preview plays the camera rig, ball and a player (one who learns the move, or any unitNo) along the
+- a 3D preview plays the camera rig, ball, effects and a player (one who learns the move, or any unitNo) along the
   clips, through the game camera or a free orbit camera. **Edit player motion** opens that motion in the Motion tab;
 - the act script that sequences the clips is listed read-only.
 
 **Motion.** A pose and keyframe editor for NSBCA joint animations: player motions (`pcm`, shown on any
-player's model), the camera rig (`cmr`) and the ball (`bal`).
+player's model), the camera rig (`cmr`), the ball (`bal`) and hissatsu effects (`effect3d/eff`).
 
 - The 3D view draws the player's textured body, hair, face and shoes with the kit the game picks, and the skeleton.
 - Select a joint in the list or click it in the view. Set its rotation (Euler degrees) and position at the current frame,
@@ -61,7 +61,10 @@ player's model), the camera rig (`cmr`) and the ball (`bal`).
 - Keys: mark key frames, pose them, then **Interpolate between keys** regenerates the frames in between. Keys can be
   moved a frame at a time and deleted.
 - Insert or delete frames to change the length.
-- **Save motion** rewrites only the edited joints' tracks; files you don't edit stay byte-identical.
+- Effects: each part of an effect is a joint, so parts are moved, turned and timed like player joints. The
+  **Effect materials** panel edits a material's fade (alpha 0-31, or draw it on the curve), colour, and texture
+  scroll and scale per frame (`.nsbma` and `.nsbta` in the effect pac).
+- **Save motion** rewrites only the edited joints' and materials' tracks; files you don't edit stay byte-identical.
 
 The formats are described in `docs/fork/hissatsu-animation.md`, `docs/fork/game-data.md` and `docs/fork/nitro-3d.md`.
 
@@ -73,7 +76,8 @@ The formats are described in `docs/fork/hissatsu-animation.md`, `docs/fork/game-
 - `scene.setMotion(id, anim)` with an animation from `await Scene3D.loadMotion(nsbcaPath)`, then `scene.setFrame(f)` or
   `scene.setEntityFrame(id, f)`.
 - `scene.jointWorld(id, joint)` returns a joint's world matrix (4x3 row-vector, translation in elements 9-11).
-- `scene.setGameCamera(eye, target)`, or `null` for the orbit camera.
+- `await scene.addEffect(id, pacPath)` loads an effect pac with its material, texture SRT and pattern animations.
+- `scene.setGameCamera(eye, target)`, or `null` for the orbit camera; `scene.frameEntity(id)` aims the orbit camera.
 - Effect hook: `scene.addObject({ draw(scene, viewProj) })` draws after the models each frame. The Animation tab's
   scene is `ANIM.scene`.
 
@@ -88,7 +92,8 @@ The formats are described in `docs/fork/hissatsu-animation.md`, `docs/fork/game-
 ## Limits
 
 - Act scripts (`act.pkb`) are read-only, so renamed clips must keep the names the script plays.
-- The 3D preview doesn't draw hissatsu effects or the stadium, and shows one player per hissatsu.
+- The 3D preview doesn't draw the stadium and shows one player per hissatsu. Effects sit at the kick point;
+  act-script placement ops (0x3033) are not applied yet.
 - Motion editing bakes poses per frame (every edited joint is saved at one sample per frame), so edited files grow a little.
 - References inside scripts and other binary tables (`ScoutData.dat`, `usearch.dat`, save data) are not scanned or updated. New players are not added to the `usearch.dat` search index.
 - Moving player rows (deleting, or renumbering a unitNo across others) shifts per-row flags in existing save files.

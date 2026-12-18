@@ -2,7 +2,7 @@
 
 import struct
 
-from g3d import align, block, read_dict, read_file_header, u16, u32, write_dict, write_file
+from .g3d import align, block, read_dict, read_file_header, u16, u32, write_dict, write_file
 
 CHANNELS = ("diffuse", "ambient", "specular", "emission", "alpha")
 CONST = 0x2000

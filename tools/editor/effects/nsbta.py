@@ -2,7 +2,7 @@
 
 import struct
 
-from g3d import align, block, read_dict, read_file_header, s16, s32, u16, u32, write_dict, write_file
+from .g3d import align, block, read_dict, read_file_header, s16, s32, u16, u32, write_dict, write_file
 
 CHANNELS = ("scaleS", "scaleT", "rotation", "transS", "transT")
 CONST, FX16 = 0x20, 0x10

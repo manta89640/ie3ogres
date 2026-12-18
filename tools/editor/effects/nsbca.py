@@ -2,7 +2,7 @@
 
 import struct
 
-from g3d import align, block, read_dict, read_file_header, s16, s32, u16, u32, write_dict, write_file
+from .g3d import align, block, read_dict, read_file_header, s16, s32, u16, u32, write_dict, write_file
 
 IDENTITY = 0x1
 T_IDENTITY, T_BASE = 0x2, 0x4
