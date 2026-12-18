@@ -356,7 +356,7 @@ async function buildPreviewScene() {
       const id = `effect:${slot}`;
       try {
         const entity = await scene.addEffect(id, e.pac);
-        entity.screen = e.mode === 4;
+        entity.screen = e.modes.some(m => m.mode === 4) || e.mode === 4;
         const pos = entity.screen ? [e.pos[0], -e.pos[1], e.pos[2]] : e.pos;
         actors.push({ id, effect: e, clips: e.clips, records: await pacClips(e.pac), placement: M43.fromTRS(pos, Rot.fromEuler(e.rot), e.scale) });
       } catch (err) {
@@ -410,18 +410,19 @@ function spriteState(sp, T) {
 }
 
 function fadeLevel(T) {
-  let level = 1;
+  let level = 1, white = false;
   for (const f of ANIM.schedule?.fades || []) {
     if (f.t > T) break;
     const u = Math.min(1, (T - f.t) / f.frames);
     level = f.out ? u : 1 - u;
+    white = f.white;
   }
-  return level;
+  return { level, white };
 }
 
 function updatePreview() {
   const scene = ANIM.scene;
-  if (!scene || !ANIM.schedule) return;
+  if (!scene || !ANIM.schedule || !ANIM.camActor) return;
   const T = ANIM.time || 0;
   const camFrame = actorFrame(ANIM.camActor.clips, ANIM.camActor.records, T);
   if (scene.entities.has("camera")) scene.setEntityFrame("camera", camFrame ?? 0);
@@ -429,7 +430,7 @@ function updatePreview() {
     const entity = scene.entities.get(actor.id);
     if (!entity) continue;
     const f = actorFrame(actor.clips, actor.records, T);
-    entity.visible = f !== null && (!actor.effect || (ANIM.showEffects !== false && actor.effect.mode !== 0));
+    entity.visible = f !== null && (!actor.effect || (ANIM.showEffects !== false && effectMode(actor.effect, T) !== 0));
     entity.placement = actor.placement;
     if (f !== null) scene.setEntityFrame(actor.id, f);
   }
@@ -450,7 +451,9 @@ function updatePreview() {
       backgroundPosition: `${-cell.x * k}px ${-cell.y * k}px`, backgroundSize: `${256 * k}px auto`,
     });
   }
-  ANIM.fade.style.opacity = String(fadeLevel(T));
+  const fade = fadeLevel(T);
+  ANIM.fade.style.opacity = String(fade.level);
+  ANIM.fade.style.background = fade.white ? "#fff" : "#000";
   if (camFrame !== null) {
     ANIM.frame = Math.floor(camFrame);
     const ph = document.getElementById("playhead");
