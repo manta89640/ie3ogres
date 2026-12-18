@@ -99,7 +99,7 @@ async function compileActScript(tree, ctx) {
     return sched.players.get(key);
   };
   const effectOf = slot => {
-    if (!sched.effects.has(slot)) sched.effects.set(slot, { pac: null, mode: 1, pos: [0, 0, 0], rot: [0, 0, 0], scale: [1, 1, 1], clips: [] });
+    if (!sched.effects.has(slot)) sched.effects.set(slot, { pac: null, mode: 1, modes: [], pos: [0, 0, 0], rot: [0, 0, 0], scale: [1, 1, 1], clips: [] });
     return sched.effects.get(slot);
   };
   const spriteOf = slot => {
@@ -148,7 +148,12 @@ async function compileActScript(tree, ctx) {
         Object.assign(effectOf(a[0]), { pac: `effect3d/eff/eff${String(code).padStart(8, "0")}.pac`, clips: [], from: t });
         return t;
       }
-      case OP.set_effect_mode: effectOf(a[0]).mode = a[1]; return t;
+      case OP.set_effect_mode: {
+        const e = effectOf(a[0]);
+        if (!e.modes.length) e.mode = a[1];
+        e.modes.push({ t, mode: a[1] });
+        return t;
+      }
       case OP.set_effect_pos: effectOf(a[0]).pos = a.slice(1, 4); return t;
       case OP.set_effect_rot: effectOf(a[0]).rot = a.slice(1, 4); return t;
       case OP.set_effect_scale: effectOf(a[0]).scale = a.length > 2 ? a.slice(1, 4) : [a[1], a[1], a[1]]; return t;
@@ -173,7 +178,7 @@ async function compileActScript(tree, ctx) {
       case OP.fade_in:
       case OP.fade_out: {
         const frames = typeof a[1] === "number" && a[1] > 0 ? a[1] : DEFAULT_FADE;
-        sched.fades.push({ t, frames, out: node.op === OP.fade_out });
+        sched.fades.push({ t, frames, out: node.op === OP.fade_out, white: (a[0] & 0x20) !== 0 });
         return waits ? t + frames : t;
       }
       default: return block ? run(block, t) : t;
@@ -198,6 +203,13 @@ async function compileActScript(tree, ctx) {
   }
   sched.cameraClips = cameraClips;
   return sched;
+}
+
+/* An effect's space mode at script time T (0 hides it). */
+function effectMode(effect, T) {
+  let mode = effect.mode;
+  for (const m of effect.modes) if (m.t <= T) mode = m.mode;
+  return mode;
 }
 
 /* NSBCA frame of an actor at script time T from its clip starts: holds the last frame, or loops. */
