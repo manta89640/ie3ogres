@@ -8,7 +8,7 @@ from .nftr import FONT_NAMES, decode_font
 
 DATA_IZ = Path(__file__).resolve().parents[3] / "files" / "data_iz"
 ASSET_ROOTS = ("pic2d", "face2d", "obj2d", "map2d")
-LOGIC_TABLES = ("status_up", "fmtsm", "wearset", "item")
+LOGIC_TABLES = ("status_up", "fmtsm", "wearset", "item", "pintro")
 
 
 def asset_file(rel):

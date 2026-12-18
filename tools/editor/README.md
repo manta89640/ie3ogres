@@ -41,7 +41,8 @@ the 8 hissatsu tactics (`team.json`, built into `team.pkb`/`team.pkh`).
 - In the roster you can add or remove players, and set the slot, shirt number, level offset and hissatsu AI mode.
 - **Add** and **Duplicate** create a new team code. **Delete** lists the `games.json` and `TournamentTeam*.dat` references first.
 
-**In-game mockup.** The DS pane beside the Players form draws the match pause menu's status screen and hissatsu
+**In-game mockup.** The DS pane beside the Teams form draws the pre-match formation intro (players placed by
+`pintro.json` for the team's formation) and the VS card. Beside the Players form it draws the match pause menu's status screen and hissatsu
 list with the game's own graphics and font, at the level chosen in the pane, and redraws on every edit. Click a
 part of a screen to jump to its field. Hissatsu names come from the game's pre-rendered plates
 (`pic2d/cmd/mbd_c`); moves without a plate are drawn with the font.

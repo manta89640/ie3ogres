@@ -3,6 +3,7 @@
 import { loadFont } from "./font.js";
 import { loadPng } from "./png.js";
 import { statAt } from "./gamedata.js";
+import { tiles } from "./screen.js";
 
 const STAT = "pic2d/menu/SMStat/MSUP_";
 const CMD = "pic2d/menu/SMSpCmd/SCUP_";
@@ -15,16 +16,6 @@ const STAT_GRID = [
 
 const png = name => loadPng(name).catch(() => null);
 const withoutRuby = text => text.replace(/\[([^/\]]*)\/[^\]]*\]/g, "$1");
-
-/* Screen tiles (tx, ty) of size tw x th taken from the PNG's 8x8 tiles in row-major order, from entry `first`. */
-function tiles(screen, image, first, tx, ty, tw, th) {
-  if (!image) return;
-  const across = image.width / 8;
-  for (let k = 0; k < tw * th; k++) {
-    const src = first + k;
-    screen.blit(image, { sx: (src % across) * 8, sy: Math.floor(src / across) * 8, w: 8, h: 8, x: (tx + (k % tw)) * 8, y: (ty + Math.floor(k / tw)) * 8 });
-  }
-}
 
 /* Right-aligned digits ending at tile column `right`; each digit is entries 2d, 2d+1 (1x2 tiles), or 1 tile when small. */
 function digits(screen, image, right, ty, value, max, small = false) {

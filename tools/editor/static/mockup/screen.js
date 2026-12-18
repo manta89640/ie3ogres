@@ -4,6 +4,16 @@ import { ALIGN_LEFT } from "./font.js";
 
 export const WIDTH = 256, HEIGHT = 192;
 
+/* Screen tiles (tx, ty) of size tw x th taken from the PNG's 8x8 tiles in row-major order, from entry `first`. */
+export function tiles(screen, image, first, tx, ty, tw, th) {
+  if (!image) return;
+  const across = image.width / 8;
+  for (let k = 0; k < tw * th; k++) {
+    const src = first + k;
+    screen.blit(image, { sx: (src % across) * 8, sy: Math.floor(src / across) * 8, w: 8, h: 8, x: (tx + (k % tw)) * 8, y: (ty + Math.floor(k / tw)) * 8 });
+  }
+}
+
 export const rgb555 = value => [(value & 31) << 3, ((value >> 5) & 31) << 3, ((value >> 10) & 31) << 3];
 
 export class Screen {
