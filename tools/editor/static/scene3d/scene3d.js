@@ -101,10 +101,12 @@ class NitroModel {
     const joint = this.anim?.joints[i];
     let t = node.t, r = node.r, s = node.s;
     if (joint) {
-      const f = Math.max(0, Math.min(this.anim.frames - 1, frame));
-      t = joint.t === "base" ? node.t : joint.t ? joint.t[f] : [0, 0, 0];
-      r = joint.r === "base" ? node.r : joint.r ? joint.r[f] : [1, 0, 0, 0, 1, 0, 0, 0, 1];
-      s = joint.s === "base" ? node.s : joint.s ? joint.s[f] : [1, 1, 1];
+      const fr = Math.max(0, Math.min(this.anim.frames - 1, frame));
+      const f0 = Math.floor(fr), f1 = Math.min(this.anim.frames - 1, f0 + 1), u = fr - f0;
+      const lerp = (a, b) => (u ? a.map((v, i) => v + (b[i] - v) * u) : a);
+      t = joint.t === "base" ? node.t : joint.t ? lerp(joint.t[f0], joint.t[f1]) : [0, 0, 0];
+      r = joint.r === "base" ? node.r : joint.r ? (u ? Rot.slerp(joint.r[f0], joint.r[f1], u) : joint.r[f0]) : [1, 0, 0, 0, 1, 0, 0, 0, 1];
+      s = joint.s === "base" ? node.s : joint.s ? lerp(joint.s[f0], joint.s[f1]) : [1, 1, 1];
     }
     const o = this.overrides?.(i, frame);
     if (o) { t = o.t ?? t; r = o.r ?? r; }
@@ -553,7 +555,7 @@ class Scene3D {
   /* Alpha, tint, texture SRT and texture of a material at the entity's frame, from its material animations. */
   materialState(model, mat, entity) {
     const ma = entity?.matAnim;
-    const at = (track, frames) => track[Math.max(0, Math.min(frames - 1, entity.frame))];
+    const at = (track, frames) => track[Math.max(0, Math.min(frames - 1, Math.floor(entity.frame)))];
     let alpha = ((mat.polyAttr >> 16) & 31) / 31 || 1, tint = [1, 1, 1], srt = null, texture = mat.texture;
     const color = ma?.material?.materials[mat.name];
     if (color) {

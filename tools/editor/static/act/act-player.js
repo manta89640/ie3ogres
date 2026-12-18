@@ -3,7 +3,7 @@
 /* Runs a hissatsu act script into a schedule (who plays which clip when, effect placement, sprites, fades)
    and poses the 3D preview from it at any script frame. Timing follows the interpreter's rules:
    '&' statements start and move on, waiting clips block until they end, a timeline ends when its
-   at_frame blocks have all finished. */
+   at_frame blocks have finished and the camera and player clips it started have played out. */
 
 const OP = {
   function: 0x3001, fade_in: 0x3004, fade_out: 0x3005, load_sprite: 0x3008, set_sprite_pos: 0x300A, move_sprite: 0x300B,
@@ -61,6 +61,8 @@ async function compileActScript(tree, ctx) {
   for (const a of ANIM.list.assets) if (a.kind === "camera") actPacs.camera = a; else if (a.kind === "ball") actPacs.ball = a;
   const cameraClips = actPacs.camera ? await pacClips(actPacs.camera.slots[0].path.replace(/\/[^/]+$/, "")) : [];
   let actCode = ctx.act;
+  const scopes = [];
+  const clipEnds = end => { if (scopes.length) scopes[scopes.length - 1].push(end); };
 
   const value = arg => {
     if (!arg) return 0;
@@ -116,6 +118,7 @@ async function compileActScript(tree, ctx) {
       case OP.if: return block && evaluate(node.args[0].expr ?? { op: 0, args: [] }) === true ? run(block, t) : t;
       case OP.timeline: {
         let end = t;
+        scopes.push([]);
         for (let i = 0; block && i < block.length; i++) {
           const child = block[i];
           if (child.op !== OP.at_frame) continue;
@@ -123,17 +126,19 @@ async function compileActScript(tree, ctx) {
           const at = value(child.args[0]);
           if (typeof at === "number") end = Math.max(end, await run(inner || [], t + at));
         }
-        return end;
+        return Math.max(end, ...scopes.pop());
       }
       case OP.create_player: playerOf(node.args[0]); return t;
       case OP.set_player_pos: playerOf(node.args[0]).pos = a.slice(2, 5); return t;
       case OP.play_player_clip: {
         const p = playerOf(node.args[0]);
         p.clips.push({ t, name: a[2], loop: a[3] === 1 });
-        if (!waits || a[3] === 1) return t;
+        if (a[3] === 1) return t;
         const motion = motionPacFor(p.unit);
         const rec = motion && (await pacClips(motion.path)).find(r => r.args[0] === a[2]);
-        return t + (rec ? clipFrames(rec) : 0);
+        const end = t + (rec ? clipFrames(rec) : 0);
+        clipEnds(end);
+        return waits ? end : t;
       }
       case OP.load_ball: sched.ball = sched.ball || { clips: [], pos: [0, 0, 0], pac: actPacs.ball }; return t;
       case OP.set_ball_pos: if (sched.ball) sched.ball.pos = a.slice(1, 4); return t;
@@ -157,7 +162,9 @@ async function compileActScript(tree, ctx) {
       case OP.play_camera_clip: {
         sched.camera.push({ t, name: a[0] });
         const rec = cameraClips.find(r => r.args[0] === a[0]);
-        return waits && rec ? t + clipFrames(rec) : t;
+        if (!rec) return t;
+        clipEnds(t + clipFrames(rec));
+        return waits ? t + clipFrames(rec) : t;
       }
       case OP.load_sprite: spriteOf(a[0]).file = a[1]; return t;
       case OP.set_sprite_pos: spriteOf(a[0]).keys.push({ t, x: a[1], y: a[2], frames: 0 }); return t;
@@ -204,5 +211,5 @@ function actorFrame(clips, records, T) {
   let local = (T - current.t) * speed;
   const length = end - start;
   if (current.loop && length > 0) local %= length;
-  return Math.floor(Math.min(start + local, end - 1));
+  return Math.min(start + local, end - 1);
 }

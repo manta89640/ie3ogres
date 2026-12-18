@@ -452,7 +452,7 @@ function updatePreview() {
   }
   ANIM.fade.style.opacity = String(fadeLevel(T));
   if (camFrame !== null) {
-    ANIM.frame = camFrame;
+    ANIM.frame = Math.floor(camFrame);
     const ph = document.getElementById("playhead");
     if (ph) ph.style.left = `${120 + camFrame * ANIM.scale}px`;
   }
@@ -474,7 +474,7 @@ function setFrame(f) {
   if (ph) ph.style.left = `${120 + f * ANIM.scale}px`;
   if (!ANIM.schedule) return;
   for (let T = 0; T <= ANIM.schedule.total; T++) {
-    if (actorFrame(ANIM.camActor.clips, ANIM.camActor.records, T) === f) { setPreviewTime(T); return; }
+    if (Math.floor(actorFrame(ANIM.camActor.clips, ANIM.camActor.records, T) ?? -1) === f) { setPreviewTime(T); return; }
   }
 }
 
