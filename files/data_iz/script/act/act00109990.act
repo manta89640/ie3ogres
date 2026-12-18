@@ -34,7 +34,7 @@ function 1, 4097 {
     nameplate_create 0, L1, L3
     nameplate_show 1
     setup_end &
-    set &L2, sub(op_4005("02_cm"), 10)
+    set &L2, sub(op_4005("03_cm"), 12)
     fade_in 1 &
     play_se 2, 415 &
     timeline 0 {
@@ -43,8 +43,8 @@ function 1, 4097 {
             play_ball_clip 0, "00_bl" &
             op_3048 "00_cm" &
         }
-        at_frame 24 {
-            move_sprite 0, 128, 162, 20
+        at_frame 8 {
+            move_sprite 0, 128, 162, 14
         }
     }
     timeline 0 {
@@ -65,8 +65,18 @@ function 1, 4097 {
             play_effect_clip 3, "02_ef", 2 &
             op_3048 "02_cm" &
         }
-        at_frame 60 {
-            move_sprite 0, -104, 162, 20
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "03_at_s0" &
+            play_ball_clip 0, "03_bl" &
+            play_effect_clip 1, "03_ef", 2 &
+            play_effect_clip 2, "03_ef", 2 &
+            play_effect_clip 3, "03_ef", 2 &
+            op_3048 "03_cm" &
+        }
+        at_frame 4 {
+            move_sprite 0, -104, 162, 12
         }
         at_frame L2 {
             fade_out 1

@@ -60,7 +60,7 @@ def parse_model(data, base, name):
     for shp_name, offset in nitro.read_dict(data, base + shp_off):
         at = base + shp_off + offset
         _tag, _size, flags, dl_off, dl_size = struct.unpack_from("<HHIII", data, at)
-        shapes.append({"name": shp_name, "flags": flags, "dl": data[at + dl_off : at + dl_off + dl_size]})
+        shapes.append({"name": shp_name, "flags": flags, "dl": data[at + dl_off : at + dl_off + dl_size], "dlAt": at + dl_off})
     sbc = data[base + sbc_off : base + mat_off]
     inv_bind = {}
     if evp_off and evp_off != size:
