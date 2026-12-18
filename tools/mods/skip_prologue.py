@@ -20,16 +20,20 @@ PROLOGUE, CHAPTER_1 = 31120000, 31010000
 QUICK_MATCH = 1
 ORIGINAL = "cb735369"
 START_MATCH = 0x2026
+WAIT = 0x3002
 CHAPTER_START_MARK = (0x7001, [65543, 35080000])
 
 
 def quick_match_script(chapter_script: bytes) -> bytes:
-    """The chapter 1 script whose start trigger calls the match starter (function 0x2026) before anything else
-    after the chapter flags; it replaces the redundant re-add of unit 1 so jump targets stay valid."""
+    """The chapter 1 script whose start trigger calls the match starter (0x2026) and waits, as story events do, before
+    the chapter setup; it replaces the redundant re-adds of units 1 and 2 so jump targets stay valid."""
     insts = ssd.parse(chapter_script, strict=False)
     mark = next(i for i, ins in enumerate(insts) if (ins.op, [v for _, v in ins.args]) == CHAPTER_START_MARK)
     slot = next(i for i in range(mark, len(insts)) if insts[i].op == 0x403F and [v for _, v in insts[i].args] == [1, 1])
+    if insts[slot + 1].op != 0x403F or [v for _, v in insts[slot + 1].args] != [2, 1]:
+        raise SystemExit("unexpected chapter start trigger layout")
     insts[slot] = ssd.Inst(START_MATCH, 1, [(ssd.T_INT, QUICK_MATCH)])
+    insts[slot + 1] = ssd.Inst(WAIT, 1, [(ssd.T_INT, 60)])
     return ssd.serialize(insts)
 
 
