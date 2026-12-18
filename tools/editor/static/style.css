@@ -113,3 +113,33 @@ pre.log { background: #1e1f22; color: #ddd; padding: 8px; max-height: 40vh; over
 .pose-grid { display: grid; grid-template-columns: 50px repeat(3, 1fr); gap: 4px; align-items: center; margin: 6px 0; font-size: 12px; }
 .pose-grid input { width: 60px; }
 fieldset .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 4px 0; font-size: 12px; }
+.act-toolbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.act-toolbar button.active { background: var(--accent, #3a6ea5); color: #fff; }
+.act-errors { background: #fbe3e3; color: #8a1f1f; border-radius: 4px; padding: 4px 8px; margin: 4px 0; font-size: 12px; }
+.act-tree { font: 12px ui-monospace, Menlo, monospace; max-height: 560px; overflow: auto; }
+.act-list { display: flex; flex-direction: column; gap: 2px; }
+.act-block { margin-left: 14px; padding-left: 6px; border-left: 1px dashed #bbb; }
+.act-brace { color: #888; font-weight: bold; }
+.act-row { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border-left: 4px solid #ccc; border-radius: 3px; background: #fff; cursor: pointer; }
+.act-row.selected { outline: 2px solid var(--accent, #3a6ea5); }
+.act-row.empty { color: #999; }
+.act-op { font: inherit; padding: 1px 6px; border: 1px solid #bbb; border-radius: 3px; min-width: 110px; text-align: left; }
+.act-args { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; align-items: center; }
+.act-arg { display: inline-flex; gap: 2px; align-items: center; }
+.act-arg input, .act-arg select { font: inherit; width: 90px; }
+.act-arg.invalid input { background: #fbd5dc; }
+.act-kind { color: #888; font-size: 10px; }
+.act-expr { display: inline-flex; gap: 3px; align-items: center; padding: 0 3px; border: 1px dotted #aaa; border-radius: 3px; }
+.act-value { color: #555; }
+.act-wait { font-size: 11px; color: #666; display: inline-flex; gap: 2px; align-items: center; }
+.act-actions { display: inline-flex; gap: 2px; margin-left: auto; }
+.act-mini { font: inherit; padding: 0 5px; min-width: 22px; }
+.act-mini.danger { color: #b22; }
+.act-text { width: 100%; min-height: 420px; font: 12px ui-monospace, Menlo, monospace; }
+.act-palette { position: absolute; z-index: 50; background: #fff; border: 1px solid #aaa; border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,.2); width: 380px; padding: 6px; }
+.act-palette input { width: 100%; box-sizing: border-box; margin-bottom: 4px; }
+.act-palette-list { max-height: 320px; overflow-y: auto; font-size: 12px; }
+.act-palette-group { font-weight: bold; padding: 2px 4px; margin-top: 4px; border-radius: 3px; }
+.act-palette-op { padding: 2px 6px; cursor: pointer; }
+.act-palette-op:hover { background: #eef3fb; }
+.act-palette-op small { color: #777; }

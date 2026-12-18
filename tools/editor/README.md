@@ -48,7 +48,10 @@ the 8 hissatsu tactics (`team.json`, built into `team.pkb`/`team.pkh`).
 - add or delete clips; **Save clip tables** writes the `.ctb` files;
 - a 3D preview plays the camera rig, ball, effects and a player (one who learns the move, or any unitNo) along the
   clips, through the game camera or a free orbit camera. **Edit player motion** opens that motion in the Motion tab;
-- the act script that sequences the clips is listed read-only.
+- the act script that sequences the clips is editable: a structured view (op menu with search, typed argument
+  fields checked against the clip names, wait flags, insert, block, move, duplicate and delete) and a text view.
+  Clip statements jump to their clip on the timeline. **New script...** creates a script for a new act code.
+  Scripts are the text files in `files/data_iz/script/act/`, built into `act.pkb` by meson.
 
 **Motion.** A pose and keyframe editor for NSBCA joint animations: player motions (`pcm`, shown on any
 player's model), the camera rig (`cmr`), the ball (`bal`) and hissatsu effects (`effect3d/eff`).
@@ -91,7 +94,8 @@ The formats are described in `docs/fork/hissatsu-animation.md`, `docs/fork/game-
 
 ## Limits
 
-- Act scripts (`act.pkb`) are read-only, so renamed clips must keep the names the script plays.
+- **Play script** plays the camera clips in order; it doesn't interpret the script yet. 102 opcodes are still
+  unnamed (`op_XXXX`); see `docs/fork/editor-research.md`.
 - The 3D preview doesn't draw the stadium and shows one player per hissatsu. Effects sit at the kick point;
   act-script placement ops (0x3033) are not applied yet.
 - Motion editing bakes poses per frame (every edited joint is saved at one sample per frame), so edited files grow a little.

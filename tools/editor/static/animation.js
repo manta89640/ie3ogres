@@ -62,7 +62,7 @@ function renderAnimation(root) {
   root.append(el("p", { class: "note" }, "Each track is one archive's CTB clip table: named frame ranges of its NSBCA animation. The act script below plays clip NN of every track together (camera NN_cm, effects NN_ef, ball NN_bl, players NN_at/NN_df). Drag a clip to move it, drag an edge to resize, click the ruler to move the playhead."));
   if (!ANIM.tracks.length) {
     root.append(el("p", { class: "warn" }, ANIM.list.act ? `No animation archives for act ${ANIM.list.act}.` : "This hissatsu has no act script code."));
-    root.append(scriptPanel());
+    root.append(ActEditor.panel());
     return;
   }
   const dirty = ANIM.tracks.some(t => t.dirty);
@@ -73,7 +73,7 @@ function renderAnimation(root) {
     el("button", { class: "danger", disabled: !ANIM.selected, onclick: deleteClip }, "Delete selected clip")));
   root.append(timeline());
   root.append(el("div", { class: "anim-layout" }, previewPanel(), clipPanel()));
-  root.append(scriptPanel());
+  root.append(ActEditor.panel());
 }
 
 function zoomInput() {
@@ -221,20 +221,6 @@ async function saveAnimation() {
   } catch (e) {
     await confirmDialog("Saving clips failed", el("p", {}, e.message), "OK");
   }
-}
-
-function scriptPanel() {
-  const box = el("fieldset", {}, el("legend", {}, "Act script (read only)"));
-  if (!ANIM.list.scripts.length) { box.append(el("p", { class: "note" }, "No act script for this ID.")); return box; }
-  for (const script of ANIM.list.scripts) {
-    const rows = script.ops.filter(o => o.name || o.args.some(a => typeof a === "string")).map(o => el("tr", {},
-      el("td", {}, o.num), el("td", {}, "0x" + o.op.toString(16)), el("td", {}, o.name),
-      el("td", {}, o.args.map((a, i) => typeof a === "string" ? `'${a}'` : o.types[i] === 2 ? (a / FX).toFixed(2) + "f" : a).join(", "))));
-    box.append(el("details", { open: script === ANIM.list.scripts[0] }, el("summary", {}, `act ${script.act} (${script.ops.length} ops; clip and load ops shown)`),
-      el("table", { class: "data" }, el("tr", {}, el("th", {}, "#"), el("th", {}, "op"), el("th", {}, "meaning"), el("th", {}, "args")), rows)));
-  }
-  box.append(el("p", { class: "note" }, "Act scripts live in script/act.pkb (LZ10-packed SSD). Editing them is not supported yet; see docs/fork/hissatsu-animation.md."));
-  return box;
 }
 
 /* ---------- 3D preview: camera rig, ball and player motion played along the clip timeline ---------- */
