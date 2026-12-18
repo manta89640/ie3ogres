@@ -48,6 +48,8 @@ async function portrait(screen, player) {
 const KANJI = /[\u4E00-\u9FFF]/;
 const SPACE = "\u3000";
 const MAIN_ONLY = [false, false];
+/* Graphics::LoadTempPalette always puts debfont8's first four colours in palette row 0, so colour 3 is white. */
+const ROW0_COLOUR3 = [248, 248, 248];
 
 /* CFontManager::getNameFurigana: each half of the furigana is kept only if that half of the name has kanji. */
 function nameFurigana(furigana, fullname) {
@@ -62,9 +64,9 @@ function nameFurigana(furigana, fullname) {
 }
 
 /* Status page (overlay 105): furigana, full name and nickname centred in a 96x40 canvas at tile (9,1), colour 3. */
-async function statusName(screen, player, palette) {
+async function statusName(screen, player) {
   const [small, large] = [await loadFont("FONT8"), await loadFont("FONT12")];
-  const opts = { originX: 72, originY: 8, align: ALIGN_CENTER, maxWidth: 96, maxHeight: 40, color: palette[3], subColors: MAIN_ONLY };
+  const opts = { originX: 72, originY: 8, align: ALIGN_CENTER, maxWidth: 96, maxHeight: 40, color: ROW0_COLOUR3, subColors: MAIN_ONLY };
   screen.text(small, player.furiganaName, { ...opts, y: 1 });
   screen.text(large, player.fullname, { ...opts, y: 11 });
   screen.text(large, player.nickname, { ...opts, y: 25 });
@@ -72,11 +74,11 @@ async function statusName(screen, player, palette) {
 }
 
 /* Hissatsu page (overlay 95): lines indented to centre in 96 px, or at 3 px when the full name has 8+ characters. */
-async function hissatsuName(screen, player, palette) {
+async function hissatsuName(screen, player) {
   const [small, large] = [await loadFont("FONT8"), await loadFont("FONT12")];
   const long = [...player.fullname].length >= 8;
   const centre = (font, text) => (long ? 3 : Math.trunc((96 - font.textWidth(text)) / 2));
-  const opts = { originX: 72, originY: 8, maxWidth: 160, maxHeight: 40, color: palette[3], subColors: MAIN_ONLY };
+  const opts = { originX: 72, originY: 8, maxWidth: 160, maxHeight: 40, color: ROW0_COLOUR3, subColors: MAIN_ONLY };
   const furigana = nameFurigana(player.furiganaName, player.fullname);
   screen.text(small, furigana, { ...opts, y: 0, indent: centre(small, player.furiganaName) });
   screen.text(large, player.fullname, { ...opts, y: 12, indent: centre(large, player.fullname) });
@@ -120,7 +122,7 @@ async function drawStatus(screen, player, level) {
   ]);
   screen.blit(bg, { opaque: true });
   await portrait(screen, player);
-  await statusName(screen, player, bg.palette);
+  await statusName(screen, player);
   if (POSITION_CELL[player.position] !== undefined) tiles(screen, f09, POSITION_CELL[player.position] * 8, 26, 0, 4, 2);
   screen.region(208, 0, 32, 16, "position", "Position");
   tiles(screen, f12, player.gender === 2 ? 4 : 0, 21, 2, 2, 2);
@@ -137,7 +139,7 @@ async function drawStatus(screen, player, level) {
     screen.region((right - 11) * 8, ty * 8, 96, 16, `${key}Lv1`, label);
   }
   if (player.description) {
-    await rubyText(screen, player.description, 16, 144, 224, 48, bg.palette[3]);
+    await rubyText(screen, player.description, 16, 144, 224, 48, ROW0_COLOUR3);
     screen.region(16, 144, 224, 48, "description", "Description");
   }
 }
@@ -148,7 +150,7 @@ async function drawHissatsu(screen, player, level) {
   const element = player.element >= 1 && player.element <= 4 ? await png(`${CMD}Z0${player.element - 1}.png`) : null;
   screen.blit(img.BG00, { opaque: true });
   await portrait(screen, player);
-  await hissatsuName(screen, player, img.BG00.palette);
+  await hissatsuName(screen, player);
   tiles(screen, img.I00, 0, 22, 0, 2, 2);
   digits(screen, img.N02, 25, 0, level, 99);
   if (POSITION_CELL[player.position] !== undefined) tiles(screen, img.I03, POSITION_CELL[player.position] * 8, 26, 0, 4, 2);
