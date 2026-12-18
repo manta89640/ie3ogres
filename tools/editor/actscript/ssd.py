@@ -38,7 +38,7 @@ def string_entry_size(text: bytes) -> int:
     return (STRING.size + len(text) + 1 + 4) & ~3
 
 
-def parse(data: bytes) -> list[Inst]:
+def parse(data: bytes, strict: bool = True) -> list[Inst]:
     magic, version, file_size, inst_count, str_count, inst_size, str_size, pad0, pad1 = HEADER.unpack_from(data)
     if magic != MAGIC or version >> 16 != 3:
         raise ValueError("not an SSD v3 file")
@@ -71,7 +71,8 @@ def parse(data: bytes) -> list[Inst]:
         entry_num, entry_slot, size = STRING.unpack_from(data, off)
         raw = data[off + STRING.size : off + size]
         text, _, tail = raw.partition(b"\0")
-        if (entry_num, entry_slot) != (num, slot) or value != index or size != string_entry_size(text) or tail.strip(b"\0"):
+        canonical = (entry_num, entry_slot) == (num, slot) and value == index and size == string_entry_size(text)
+        if strict and not (canonical and not tail.strip(b"\0")):
             raise ValueError(f"instruction {num}: non-canonical string entry")
         inst = insts[num - 1]
         inst.args[slot - type_words(len(inst.args))] = (T_STRING, text.decode(ENCODING))
