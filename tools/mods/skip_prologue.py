@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "editor"))
 
-from actscript import ssd  # noqa: E402
+from actscript import ssd, text  # noqa: E402
 from actscript.build import read_archive  # noqa: E402
 
 SCRIPTS = ROOT / "files" / "data_iz" / "script"
@@ -23,25 +23,51 @@ STORY_FLAG, CHANGE_MAP = 0x201B, 0x4019
 CHAPTER_START_MARK = (0x7001, [65543, 35080000])
 OPENING = (10010, "mr88b41")
 MATCH_1_EVENT = (11100, "mr02b09")
-SHOW_CARD, HIDE_CARD, WAIT = 0x202F, 0x2030, 0x3002
+SHOW_CARD, HIDE_CARD = 0x202F, 0x2030
 NOTICE_CARDS = ("atdn_02", "mpd_m00")
 
 
+# Formation and field party from chapter 1 event 32011000, function 0x2036.
+MATCH_LINEUP = (1, 2, 3, 2472, 2404, 3006, 3002, 30, 3004, 3001, 10, 2338, 2352, 5, 3005, 2381)
+FIELD_PARTY = (1, 3, 30, 10)
+
+
+def initial_team():
+    def command(op, *values):
+        return ssd.Inst(op, 1, [(ssd.T_INT, value) for value in values])
+
+    commands = [command(0x40D3, 0), command(0x40F3, 1, 1)]
+    for slot, player in enumerate(MATCH_LINEUP, 1):
+        commands.append(command(0x403E, player, 1, slot))
+        commands.append(command(0x4073, player, slot))
+        commands.append(command(0x40D1, player, 1))
+    for player in FIELD_PARTY:
+        commands.append(command(0x4022, player, 0))
+    commands.extend([command(0x4021, FIELD_PARTY[0], 0), command(0x40CF, FIELD_PARTY[0], 1)])
+    for slot, player in enumerate(FIELD_PARTY, 1):
+        commands.append(command(0x408A, player, slot))
+    commands.append(command(0x40F4, FIELD_PARTY[0]))
+    return text.tree_from_insts(commands)
+
+
 def quick_match_script(chapter_script: bytes) -> bytes:
-    """The chapter 1 script whose start trigger skips the fiction and hissatsu notice cards and sets the story flag and
-    map of the match 1 event (32011100) instead of the opening's, so arriving on the map runs the game's own match event."""
-    insts = ssd.parse(chapter_script, strict=False)
-    mark = next(i for i, ins in enumerate(insts) if (ins.op, [v for _, v in ins.args]) == CHAPTER_START_MARK)
-    flag = next(i for i in range(mark, len(insts)) if insts[i].op == STORY_FLAG and insts[i].args == [(ssd.T_INT, OPENING[0])])
-    move = next(i for i in range(mark, len(insts)) if insts[i].op == CHANGE_MAP and insts[i].args == [(ssd.T_STRING, OPENING[1])])
-    cards = [i for i in range(mark, flag + 80) if insts[i].op == SHOW_CARD and insts[i].args[1][1] in NOTICE_CARDS]
-    for first in cards:
-        last = next(i for i in range(first, first + 6) if insts[i].op == HIDE_CARD)
-        for i in range(first, last + 1):
-            insts[i] = ssd.Inst(WAIT, 1, [(ssd.T_INT, 1)])
-    insts[flag] = ssd.Inst(STORY_FLAG, insts[flag].wait, [(ssd.T_INT, MATCH_1_EVENT[0])])
-    insts[move] = ssd.Inst(CHANGE_MAP, insts[move].wait, [(ssd.T_STRING, MATCH_1_EVENT[1])])
-    return ssd.serialize(insts)
+    tree = text.tree_from_insts(ssd.parse(chapter_script, strict=False))
+    marker = {"op": CHAPTER_START_MARK[0], "wait": 1, "args": [{"ptr": "G7"}, {"int": CHAPTER_START_MARK[1][1]}]}
+    start, = (node["block"] for node in tree if marker in node.get("block", []))
+    flag, = (node for node in start if node.get("op") == STORY_FLAG and node["args"] == [{"int": OPENING[0]}])
+    flag["args"] = [{"int": MATCH_1_EVENT[0]}]
+    for card in NOTICE_CARDS:
+        first, = (i for i, node in enumerate(start) if node.get("op") == SHOW_CARD and {"str": card} in node["args"])
+        last = next(i for i in range(first + 1, len(start)) if start[i].get("op") == HIDE_CARD)
+        del start[first:last + 1]
+
+    move, = (i for i, node in enumerate(start) if node.get("op") == CHANGE_MAP and node["args"] == [{"str": OPENING[1]}])
+    # Drop the opening-only Kanon setup immediately after the map change.
+    if [node.get("op") for node in start[move + 1:move + 8]] != [0x40D3, 0x403E, 0x4077, 0x40D1, 0x40CD, 0x411C, 0x40F3]:
+        raise ValueError("unexpected opening party setup")
+    start[move]["args"] = [{"str": MATCH_1_EVENT[1]}]
+    start[move:move + 8] = initial_team() + [start[move]]
+    return ssd.serialize(text.insts_from_tree(tree))
 
 
 def pack(entries, out_pkb: Path, out_pkh: Path):
