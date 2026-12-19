@@ -150,7 +150,7 @@ void CMainPlayScreenBeginGame::releaseResources(void)
     }
 }
 
-#ifdef NONMATCHING
+#pragma optimization_level 2
 void CMainPlayScreenBeginGame::init(void)
 {
     this->screenState = 0;
@@ -184,72 +184,7 @@ void CMainPlayScreenBeginGame::init(void)
 
     this->setState(1);
 }
-#else // NONMATCHING
-// clang-format off
-extern "C" void _ZN11CLogicThink18initMatchResourcesEv(void);
-extern "C" void _ZN9BallState12setBallStateEi(void);
-extern "C" void _ZN9CUtilGame17resetMatchRecordsEv(void);
-extern "C" void _ZN9CUtilGame14resetMatchSlotEv(void);
-extern "C" void _ZN9CUtilGame16resetMatchEventsEv(void);
-extern "C" void _ZN24CMainPlayScreenBeginGame8setStateEi(void);
-
-asm void CMainPlayScreenBeginGame::init(void)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    mov r4, r0
-    mov r7, #0
-    mov r1, r7
-    add r0, r4, #0xc
-    mov r2, #0x24
-    str r7, [r4, #8]
-    bl MI_CpuFill8
-    ldr r5, =gLogicThink
-    mov r0, r5
-    bl _ZN11CLogicThink18initMatchResourcesEv
-    mov r0, #0x80000000
-    ldr r6, =gBall
-    strb r7, [r5, #0x849]
-    str r7, [r6]
-    str r7, [r6, #4]
-    str r7, [r6, #8]
-    str r0, [r6, #0x18]
-    str r0, [r6, #0x1c]
-    sub r2, r0, #0x80000001
-    str r2, [r6, #0x48]
-    mov r0, r6
-    mov r1, r7
-    str r2, [r6, #0x4c]
-    bl _ZN9BallState12setBallStateEi
-    str r7, [r6, #0x34]
-    str r7, [r6, #0x38]
-    str r7, [r6, #0x3c]
-    strb r7, [r6, #0x5c]
-    strb r7, [r6, #0x5e]
-    strb r7, [r6, #0x58]
-    strb r7, [r6, #0x59]
-    strb r7, [r6, #0x5f]
-    ldr r5, =gUtilGame
-    strh r7, [r6, #0x54]
-    ldr r0, [r5]
-    bl _ZN9CUtilGame17resetMatchRecordsEv
-    b _loop_cond
-_loop_body:
-    ldr r0, [r5]
-    bl _ZN9CUtilGame14resetMatchSlotEv
-    add r7, r7, #1
-_loop_cond:
-    cmp r7, #0x10
-    blt _loop_body
-    ldr r0, =gUtilGame
-    ldr r0, [r0]
-    bl _ZN9CUtilGame16resetMatchEventsEv
-    mov r0, r4
-    mov r1, #1
-    bl _ZN24CMainPlayScreenBeginGame8setStateEi
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-// clang-format on
-#endif // NONMATCHING
+#pragma optimization_level reset
 
 void CMainPlayScreenBeginGame::update(BOOL param1)
 {
