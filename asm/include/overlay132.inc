@@ -24,14 +24,14 @@
 .public _Z21GetUnitPitchSideByIdxi
 .public _ZN9CUtilGame15calcPkTargetPosEP4UnitP8FieldPosii
 .public _Z16GetUnitPitchSideP4Unit
-.public FUN_ov126_0212d534
+.public _ZN9CUtilGame24isBallClearOrThrowGroundEi
 .public _Z16UnitHasWaypointsPK4Unit
 .public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN4Unit12setDirectionEhi
 .public _ZN9CUtilGame17calcFieldDistanceEPvS0_
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 .public _ZN11CLogicThink17getTeamMatchStatsEi
-.public unk_0209A114
+.public gPlayScreenCtx
 .public gBall
 .public gLogicThink
 .public g3DFieldSprite
@@ -64,7 +64,7 @@
 .public _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
 .public _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit
 .public _ZN9CUtilGame16hasBallTargetPosEP9BallState
-.public _ZN9CUtilGame22isBallBounceableGroundEh
+.public _ZN9CUtilGame22isBallBounceableGroundEi
 .public _ZN9CUtilGame22isEncountCheckDisabledEv
 .public _ZN9CUtilGame25isBallGroundTypeCatchableEh
 .public _Z16AreUnitsSameTeamP4UnitS0_
@@ -104,7 +104,7 @@
 .public _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos
 .public FUN_02040c34
 .public gFieldEnvData
-.public FUN_ov126_0212d63c
+.public _ZN9CUtilGame18setTeamLastKickPosEP4Unitll
 .public _ZN4Unit8isActiveEv
 .public _Z17GetTeamGoalBoundsi
 .public FUN_020408d8
@@ -238,7 +238,7 @@
 .public _ZN4Unit12isGoalkeeperEv
 .public _ZN4Unit6canActEv
 .public FUN_ov1_020de240
-.public FUN_ov1_020de5dc
+.public _Z21NotifyPlayScreenEventi
 .public _ZN9CUtilGame26selectCpuAntiShootDecisionEP4Unit
 .public FUN_ov1_020de1e8
 .public FUN_ov1_020e4968
@@ -262,12 +262,12 @@
 .public FUN_ov16_020f0a4c
 .public FX_AsinIdx
 .public unk_0209C120
-.public FUN_ov126_0212d6b0
+.public _ZN9CUtilGame20clearPassTargetStateEv
 .public _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii
 .public _ZN9CUtilGame18allocEncountRecordEv
 .public _Z23SetEncountAttackerPowerPvi
 .public _Z23SetEncountDefenderPowerPvi
-.public FUN_ov126_0212d5f8
+.public _ZN9CUtilGame21isBallAboveHeadHeightEl
 .public _ZN13EncountRecord17matchesResultSideEi
 .public _ZN9CUtilGame16assignBallToUnitEiiiii
 .public _ZN9CUtilGame25createForcedEncountResultEaah
@@ -279,8 +279,8 @@
 .public FUN_01ff9524
 .public FUN_01ffbbe8
 .public FUN_01ff87f8
-.public FUN_ov126_0212d6d8
-.public FUN_ov126_0212dd00
+.public _ZN9CUtilGame14updateBallMainEv
+.public _ZN9CUtilGame29checkBallOrEncountInteractionEv
 .public FUN_01ffbc60
 .public FUN_01ffb154
 .public FUN_02040158
@@ -293,7 +293,7 @@
 .public FUN_0203fbd4
 .public FUN_01ff852c
 .public _ZN13SFieldEnvData15hasAnyPitchWallEv
-.public FUN_ov126_0212d55c
+.public _ZN9CUtilGame22isBallCornerKickGroundEi
 .public FUN_0204047c
 .public FUN_0203fc98
 .public FUN_020409d4
@@ -309,7 +309,7 @@
 .public unk_020A06D8
 .public FUN_02073e00
 .public FUN_ov1_020e3b14
-.public FUN_ov126_0212d278
+.public _ZN9CUtilGame19setupShootRecordNowEP4UnitS1_P11ShootRecord
 .public _ZN9CUtilGame23advanceShootChainRecordEP11ShootRecordhh
 .public _ZN9CUtilGame15stunUnitOnPitchEP4Unit
 .public _ZN9CUtilGame23updateCommandEventStateEP4Uniti

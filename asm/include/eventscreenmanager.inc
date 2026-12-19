@@ -70,7 +70,7 @@
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public _ZN9CUtilGame18getEventPacketDataEi
-.public FUN_ov132_021447ec
+.public _ZN9CUtilGame17isMiniMatchActiveEv
 .public _ZN11CLogicThink14getCommandInfoEi
 .public gLogicThink
 .public unk_020AF818

@@ -342,8 +342,8 @@ unk_0209A10C:
 	.global gDeltaTime
 gDeltaTime:
 	.space 0x04
-	.global unk_0209A114
-unk_0209A114:
+	.global gPlayScreenCtx
+gPlayScreenCtx:
 	.space 0x04
 	.global unk_0209A118
 unk_0209A118:

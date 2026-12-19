@@ -203,7 +203,7 @@
 .public _ZN9CUtilGame14resetMatchSlotEv
 .public FUN_ov1_020de1e8
 .public gPlayGoalTimers
-.public unk_0209A114
+.public gPlayScreenCtx
 .public _ZN14CScreenManager16getNextSceneMainEv
 .public _ZN9CUtilGame17resetSetPieceUnitEv
 .public _ZN7Archive5CloseEP9SFileDatai

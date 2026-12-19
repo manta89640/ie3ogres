@@ -856,7 +856,7 @@ _0211AA50:
 _0211AA90: .word gWirelessUtil
 _0211AA94: .word g3DFieldSprite
 _0211AA98: .word unk_0209A128
-_0211AA9C: .word unk_0209A114
+_0211AA9C: .word gPlayScreenCtx
 _0211AAA0: .word gGameData
 _0211AAA4: .word gUtilGame
 _0211AAA8: .word 0x0000067F
@@ -3229,7 +3229,7 @@ _0211CC14: .word g3DGameMapObject
 _0211CC18: .word gDeltaTime
 _0211CC1C: .word gCameraCtrl
 _0211CC20: .word unk_0209A128
-_0211CC24: .word unk_0209A114
+_0211CC24: .word gPlayScreenCtx
 	arm_func_end FUN_ov81_0211cb38
 
 	arm_func_start FUN_ov81_0211cc28
@@ -3502,7 +3502,7 @@ FUN_ov81_0211ced0: ; 0x0211CED0
 _0211CFD8: .word gBgMenuManager
 _0211CFDC: .word gUtilGame
 _0211CFE0: .word unk_0209A128
-_0211CFE4: .word unk_0209A114
+_0211CFE4: .word gPlayScreenCtx
 _0211CFE8: .word g3DFieldSprite
 _0211CFEC: .word 0x00005E7F
 	arm_func_end FUN_ov81_0211ced0

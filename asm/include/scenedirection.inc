@@ -320,7 +320,7 @@
 .public unk_0208FEF4
 .public FUN_ov1_020e500c
 .public FUN_ov132_02147e24
-.public FUN_ov126_0212dba0
+.public _ZN9CUtilGame22updateSimpleBallFlightEv
 .public _ZN9CUtilGame17onUnitReceiveBallEP4Unit
 .public FUN_ov1_020e1a50
 .public FUN_ov1_020e19c0

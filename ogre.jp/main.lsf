@@ -1017,6 +1017,8 @@ Overlay overlay126
 	Object main.nef.p/src_match_CLogicThinkRoster.cpp.o
 	Object main.nef.p/src_match_BallPhysics.cpp.o
 	Object main.nef.p/asm_overlay126_overlay126.s.o
+	Object main.nef.p/src_match_CUtilGameBallParams.cpp.o
+	Object main.nef.p/src_match_CUtilGameBallStep.cpp.o
 	Object main.nef.p/src_match_CUtilGameBallUpdate.cpp.o
 	Object main.nef.p/src_match_CUtilGameBallControl.cpp.o
 	Object main.nef.p/src_match_BallState.cpp.o

@@ -6710,7 +6710,7 @@ _0211FD78: .word gGameData
 _0211FD7C: .word gBgMenuManager
 _0211FD80: .word gUtilGame
 _0211FD84: .word g3DFieldSprite
-_0211FD88: .word unk_0209A114
+_0211FD88: .word gPlayScreenCtx
 _0211FD8C: .word 0x00005A69
 	arm_func_end FUN_ov82_0211fad0
 

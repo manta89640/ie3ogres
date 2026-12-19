@@ -156,7 +156,7 @@
 .public unk_0209A200
 .public g3DFieldSprite
 .public unk_0209A128
-.public unk_0209A114
+.public gPlayScreenCtx
 .public unk_0209A3E0
 .public _ZN14CScreenManager6updateE12EngineSelect
 .public _ZN10CAllocator10deallocateEPv
@@ -268,7 +268,7 @@
 .public _ZN9CUtilGame18setTacticsUiHiddenEi
 .public FUN_ov132_02159960
 .public FUN_ov16_020f0a4c
-.public FUN_ov126_0212d668
+.public _ZN9CUtilGame18setPassTargetStateEillihh
 .public FUN_ov132_02147d68
 .public FUN_01ff9524
 .public _ZN9CUtilGame21hasActiveShootOrEventEii
@@ -276,7 +276,7 @@
 .public _ZN9CUtilGame14resetMatchSlotEv
 .public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public _ZN9CUtilGame17updatePkTurnStateEv
-.public _ZN9CUtilGame22isBallBounceableGroundEh
+.public _ZN9CUtilGame22isBallBounceableGroundEi
 .public _ZN8Graphics25IsAnyScreenBrightAdjustedEv
 .public FUN_ov132_02144eac
 .public _Z18GetOpponentTeamIdxv
@@ -396,7 +396,7 @@
 .public FUN_ov132_0213bd7c
 .public _ZN9CUtilGame22setTeamShootChainStateEii
 .public FUN_ov132_02150af8
-.public FUN_ov126_0212d498
+.public _ZN9CUtilGame17setUnitDefensePosEill
 .public FUN_ov132_02144488
 .public _Z10IsUserTeami
 .public FUN_ov132_02144764
@@ -435,7 +435,7 @@
 .public FUN_ov132_02148b24
 .public gPlayFrameCount
 .public gPlayEventCount
-.public FUN_ov126_0212d47c
+.public _ZN9CUtilGame17setUnitOffensePosEill
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public FUN_ov132_02159aa4
 .public unk_0209A80C
@@ -474,7 +474,7 @@
 .public _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii
 .public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
-.public FUN_ov126_0212d470
+.public _ZN9CUtilGame17setShootTargetPosEll
 .public FUN_ov132_021452f8
 .public FUN_ov132_021408a4
 .public _ZN4Unit20getActiveWirelessAidEv
@@ -511,7 +511,7 @@
 .public FUN_ov132_02159c5c
 .public _ZN9CUtilGame18selectCpuPkCommandEiPiS0_
 .public _ZN9CUtilGame17resolvePkCommandsEttii
-.public FUN_ov132_021447ec
+.public _ZN9CUtilGame17isMiniMatchActiveEv
 .public _ZN11MoviePlayer12FUN_0202e958Ev
 .public gMoviePlayer
 .public FUN_ov16_020f1d64

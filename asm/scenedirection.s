@@ -12500,7 +12500,7 @@ _0203AE30:
 	beq _0203AE5C
 	ldr r0, _0203B854 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0212dba0
+	bl _ZN9CUtilGame22updateSimpleBallFlightEv
 _0203AE5C:
 	mov r0, r10
 	bl FUN_0203c5d4

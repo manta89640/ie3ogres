@@ -33,7 +33,7 @@
 .public FUN_ov1_020e5030
 .public g3DFieldSprite
 .public unk_0209A128
-.public unk_0209A114
+.public gPlayScreenCtx
 .public gGameData
 .public gUtilGame
 .public gBgMenuManager
