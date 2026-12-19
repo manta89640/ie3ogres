@@ -109,7 +109,7 @@ CUtilGame::CUtilGame()
     this->encountRecords = (EncountRecord *)gAllocator.allocate(0x180);
     this->antiShootRecords = (AntiShootRecord *)gAllocator.allocate(0x300);
     this->cmdEventStates = (u8 *)gAllocator.allocate(0x04);
-    this->recordBuf20C = gAllocator.allocate(0x20);
+    this->tacticsStates = (STacticsState *)gAllocator.allocate(0x20);
     resetMatchActionTimer();
     gMatchCollisionHelper = new CMatchCollisionHelper();
 }
@@ -129,7 +129,7 @@ void CUtilGame::release(void)
     gAllocator.deallocate(this->encountRecords);
     gAllocator.deallocate(this->antiShootRecords);
     gAllocator.deallocate(this->cmdEventStates);
-    gAllocator.deallocate(this->recordBuf20C);
+    gAllocator.deallocate(this->tacticsStates);
     if (gMatchCollisionHelper != NULL) {
         delete gMatchCollisionHelper;
         gMatchCollisionHelper = NULL;

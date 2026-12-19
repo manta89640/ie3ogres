@@ -5,6 +5,7 @@
 #include "CLogicThink.hpp"
 #include "CThinkManager.hpp"
 #include "CUnitMan.hpp"
+#include "Random.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 
@@ -40,8 +41,6 @@ void _Z7GetUniti(void);
 void _ZN11CLogicThink11getTeamInfoEi(void);
 void _ZN11CLogicThink12isMiniBattleEv(void);
 void _ZN11CLogicThink17getTacticsCmdInfoEm(void);
-void _ZN11CLogicThink20buildTeamTacticsListEPvi(void);
-void _ZN11CLogicThink20getTeamTacticsBufferEi(void);
 void _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit(void);
 void _ZN13EncountRecord17matchesResultSideEi(void);
 void _ZN13SFieldEnvData12hasPitchWallEi(void);
@@ -113,7 +112,6 @@ void _ZN9CUtilGame22getUnitTacticsRoleMaskEP4Unit(void);
 void _ZN9CUtilGame22isEncountCheckDisabledEv(void);
 void _ZN9CUtilGame22isTacticsBlockedByZoneEv(void);
 void _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit(void);
-void _ZN9CUtilGame23clearTeamTacticsCmdListEiii(void);
 void _ZN9CUtilGame23countTeamUnitsAvailableEi(void);
 void _ZN9CUtilGame23getActiveTacticsElapsedEv(void);
 void _ZN9CUtilGame23getCpuShootFlagsForUnitEP4Uniti(void);
@@ -930,15 +928,11 @@ extern "C" asm void _ZN21CMatchCollisionHelper12dtorDeletingEv(void)
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN21CMatchCollisionHelper18setCollisionParamsEmm(void) {}
-#else
-extern "C" asm void _ZN21CMatchCollisionHelper18setCollisionParamsEmm(void)
+void CMatchCollisionHelper::setCollisionParams(u32 a, u32 b)
 {
-    stmib r0, {r1, r2}
-    bx lr
+    this->fieldEnv = (SFieldEnvData *)a;
+    this->timeStep = (fx32)b;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN21CMatchCollisionHelper20checkPitchWallBounceEP9BallState(void) {}
@@ -1436,36 +1430,27 @@ L__ZN21CMatchCollisionHelper17checkGoalNetEntryEP9BallState__021590BC:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN21CMatchCollisionHelper16resetBounceFlagsEP9BallState(void) {}
-#else
-extern "C" asm void _ZN21CMatchCollisionHelper16resetBounceFlagsEP9BallState(void)
+void CMatchCollisionHelper::resetBounceFlags(BallState *ball)
 {
-    ldr r3, [r0, #4]
-    ldr r2, [r1]
-    ldr r0, [r3, #0xdc]
-    sub r0, r0, #0x20000
-    cmp r2, r0
-    strlt r0, [r1]
-    blt L__ZN21CMatchCollisionHelper16resetBounceFlagsEP9BallState__021590F8
-    ldr r0, [r3, #0xe4]
-    add r0, r0, #0x20000
-    cmp r2, r0
-    strgt r0, [r1]
-L__ZN21CMatchCollisionHelper16resetBounceFlagsEP9BallState__021590F8:
-    ldr r0, [r3, #0xe0]
-    ldr r2, [r1, #4]
-    sub r0, r0, #0x3a000
-    cmp r2, r0
-    strlt r0, [r1, #4]
-    bxlt lr
-    ldr r0, [r3, #0xe8]
-    add r0, r0, #0x3a000
-    cmp r2, r0
-    strgt r0, [r1, #4]
-    bx lr
+    SFieldEnvData *env = this->fieldEnv;
+    if (ball->pos.x < env->fieldBounds[0] - FX32_CONST(32))
+    {
+        ball->pos.x = env->fieldBounds[0] - FX32_CONST(32);
+    }
+    else if (ball->pos.x > env->fieldBounds[2] + FX32_CONST(32))
+    {
+        ball->pos.x = env->fieldBounds[2] + FX32_CONST(32);
+    }
+
+    if (ball->pos.y < env->fieldBounds[1] - FX32_CONST(58))
+    {
+        ball->pos.y = env->fieldBounds[1] - FX32_CONST(58);
+    }
+    else if (ball->pos.y > env->fieldBounds[3] + FX32_CONST(58))
+    {
+        ball->pos.y = env->fieldBounds[3] + FX32_CONST(58);
+    }
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN12CBallPhysics13getStepLengthEv(void) {}
@@ -1483,31 +1468,15 @@ extern "C" asm void _ZN12CBallPhysics13getStepLengthEv(void)
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN12CBallPhysics18advanceFlightTimerEP9BallState(void) {}
-#else
-extern "C" asm void _ZN12CBallPhysics18advanceFlightTimerEP9BallState(void)
+void CBallPhysics::advanceFlightTimer(BallState *ball)
 {
-    ldr r2, [r1, #0x44]
-    ldr r0, [r0, #8]
-    add r0, r2, r0
-    str r0, [r1, #0x44]
-    bx lr
+    ball->kickElapsedFrames += this->timeStep;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN12CBallPhysics17rewindFlightTimerEP9BallState(void) {}
-#else
-extern "C" asm void _ZN12CBallPhysics17rewindFlightTimerEP9BallState(void)
+void CBallPhysics::rewindFlightTimer(BallState *ball)
 {
-    ldr r2, [r1, #0x44]
-    ldr r0, [r0, #8]
-    sub r0, r2, r0
-    str r0, [r1, #0x44]
-    bx lr
+    ball->kickElapsedFrames -= this->timeStep;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN12CBallPhysics21checkGoalBoxCollisionEP9BallState(void) {}
@@ -1579,18 +1548,10 @@ L__ZN12CBallPhysics21checkGoalBoxCollisionEP9BallState__02159240:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN12CBallPhysics20advanceBallRollAngleEP9BallState(void) {}
-#else
-extern "C" asm void _ZN12CBallPhysics20advanceBallRollAngleEP9BallState(void)
+void CBallPhysics::advanceBallRollAngle(BallState *ball)
 {
-    ldrh r2, [r1, #0x56]
-    ldr r0, [r1, #0x38]
-    add r0, r2, r0, asr #5
-    strh r0, [r1, #0x56]
-    bx lr
+    ball->syncParam = ball->syncParam + (ball->vel.y >> 5);
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN12CBallPhysics22updateBallGroundBounceEP9BallState(void) {}
@@ -1749,26 +1710,14 @@ L__ZN12CBallPhysics22updateBallGroundBounceEP9BallState__02159480:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN12CBallPhysics22setBallPositionAndPrevEP9BallStatelll(void) {}
-#else
-extern "C" asm void _ZN12CBallPhysics22setBallPositionAndPrevEP9BallStatelll(void)
+void CBallPhysics::setBallPositionAndPrev(BallState *ball, fx32 x, fx32 y, fx32 z)
 {
-    stmfd sp!, {r3, r4, r5, lr}
-    ldrh r12, [r1, #0x52]
-    ldmib r1, {r4, lr}
-    ldr r5, [r1]
-    mov r12, r12, asr #8
-    str r5, [r1, #0xc]
-    str r4, [r1, #0x10]
-    str lr, [r1, #0x14]
-    strb r12, [r1, #0x5d]
-    ldr r0, [sp, #0x10]
-    stmia r1, {r2, r3}
-    str r0, [r1, #8]
-    ldmfd sp!, {r3, r4, r5, pc}
+    ball->prevPos = ball->pos;
+    ball->flightPad = (u8)(ball->moveAngle >> 8);
+    ball->pos.x = x;
+    ball->pos.y = y;
+    ball->pos.z = z;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame20selectCpuTeamTacticsEi(void) {}
@@ -2076,49 +2025,31 @@ L__ZN9CUtilGame19finishActiveTacticsEv__02159898:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame24clearAllUnitTacticsFlagsEv(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame24clearAllUnitTacticsFlagsEv(void)
+static inline BOOL HasUnitFieldFlag(Unit *unit, u16 flag)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    mov r9, r0
-    add r8, r9, #0x214
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    mov r7, #0
-    mov r5, r7
-    mov r6, #1
-    mov r4, r7
-    mov r10, #0x100
-L__ZN9CUtilGame24clearAllUnitTacticsFlagsEv__02159904:
-    mov r0, r9
-    mov r1, r7
-    bl _ZN9CUtilGame18getThinkUnitBySlotEi
-    cmp r0, #0
-    beq L__ZN9CUtilGame24clearAllUnitTacticsFlagsEv__0215994C
-    ldr r1, [r0, #0x88]
-    ldrh r1, [r1, #0x1e]
-    strh r1, [r8, #2]
-    ldr r1, [r0, #0x84]
-    ldrh r1, [r1, #0x16]
-    tst r1, #0x100
-    movne r1, r6
-    moveq r1, r5
-    strb r1, [r8]
-    ldr r2, [r0, #0x88]
-    mov r1, r10
-    strh r4, [r2, #0x1e]
-    bl _ZN4Unit16removeFieldFlagsEt
-L__ZN9CUtilGame24clearAllUnitTacticsFlagsEv__0215994C:
-    add r7, r7, #1
-    cmp r7, #0x16
-    add r8, r8, #4
-    blt L__ZN9CUtilGame24clearAllUnitTacticsFlagsEv__02159904
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
+    return (unit->fieldPresence->flags & flag) != 0;
 }
-#endif
+
+void CUtilGame::clearAllUnitTacticsFlags(void)
+{
+    int i;
+    SUnitTacticsBackup *backup = this->unitTacticsBackup;
+    if (this->isEventPlaying())
+    {
+        return;
+    }
+    for (i = 0; i < 22; i++, backup++)
+    {
+        Unit *unit = this->getThinkUnitBySlot(i);
+        if (unit != NULL)
+        {
+            backup->savedActionSubState = unit->thinkState->stateLock;
+            backup->hadFreezeFlag = (u8)HasUnitFieldFlag(unit, 0x100);
+            unit->thinkState->stateLock = 0;
+            unit->removeFieldFlags(0x100);
+        }
+    }
+}
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame26applyUnitTacticsStartFlagsEi(void) {}
@@ -2168,68 +2099,30 @@ L__ZN9CUtilGame26applyUnitTacticsStartFlagsEi__021599D8:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame23countTeamUnitsAvailableEi(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame23countTeamUnitsAvailableEi(void)
+BOOL CUtilGame::countTeamUnitsAvailable(int teamIdx)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    mov r8, #0
-    mov r5, r0
-    mov r4, r1
-    mov r6, r8
-    mov r7, #1
-L__ZN9CUtilGame23countTeamUnitsAvailableEi__02159A10:
-    mov r0, r5
-    mov r1, r4
-    mov r2, r8
-    bl _ZN9CUtilGame16getThinkTeamUnitEii
-    cmp r0, #0
-    beq L__ZN9CUtilGame23countTeamUnitsAvailableEi__02159A48
-    ldr r0, [r0, #0x84]
-    ldrh r0, [r0, #0x16]
-    tst r0, #0x100
-    movne r0, r7
-    moveq r0, r6
-    cmp r0, #0
-    movne r0, #1
-    ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
-L__ZN9CUtilGame23countTeamUnitsAvailableEi__02159A48:
-    add r8, r8, #1
-    cmp r8, #0xb
-    blt L__ZN9CUtilGame23countTeamUnitsAvailableEi__02159A10
-    mov r0, #0
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    for (int i = 0; i < 11; i++)
+    {
+        Unit *unit = this->getThinkTeamUnit(teamIdx, i);
+        if (unit != NULL && HasUnitFieldFlag(unit, 0x100))
+        {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame25freezeTeamUnitsForTacticsEii(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame25freezeTeamUnitsForTacticsEii(void)
+void CUtilGame::freezeTeamUnitsForTactics(int teamIdx, int frames)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    mov r7, r0
-    mov r6, r1
-    mov r5, r2
-    mov r4, #0
-L__ZN9CUtilGame25freezeTeamUnitsForTacticsEii__02159A70:
-    mov r0, r7
-    mov r1, r6
-    mov r2, r4
-    bl _ZN9CUtilGame16getThinkTeamUnitEii
-    movs r1, r0
-    beq L__ZN9CUtilGame25freezeTeamUnitsForTacticsEii__02159A94
-    mov r0, r7
-    mov r2, r5
-    bl _ZN9CUtilGame18setUnitFreezeTimerEP4Uniti
-L__ZN9CUtilGame25freezeTeamUnitsForTacticsEii__02159A94:
-    add r4, r4, #1
-    cmp r4, #0xb
-    blt L__ZN9CUtilGame25freezeTeamUnitsForTacticsEii__02159A70
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    for (int i = 0; i < 11; i++)
+    {
+        Unit *unit = this->getThinkTeamUnit(teamIdx, i);
+        if (unit != NULL)
+        {
+            this->setUnitFreezeTimer(unit, frames);
+        }
+    }
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame24focusCameraOnTacticsTeamEi(void) {}
@@ -2264,36 +2157,11 @@ L__ZN9CUtilGame24focusCameraOnTacticsTeamEi__02159AF4:
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isTacticsBlockedByZone(void)
 {
     int zone = this->getBallZoneIdx();
-    switch (zone)
-    {
-    case 2:
-    case 3:
-    case 7:
-        return TRUE;
-    default:
-        return FALSE;
-    }
+    return (zone == 2 || zone == 3 || zone == 7);
 }
-#else
-asm BOOL CUtilGame::isTacticsBlockedByZone(void)
-{
-    stmfd sp!, {r3, lr}
-    bl _ZN9CUtilGame14getBallZoneIdxEv
-    sub r2, r0, #2
-    cmp r2, #5
-    mov r0, #0
-    ldmhifd sp!, {r3, pc}
-    mov r1, #1
-    mov r2, r1, lsl r2
-    tst r2, #0x23
-    movne r0, r1
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame22tryActivateUserTacticsEii(void) {}
@@ -2357,32 +2225,22 @@ L__ZN9CUtilGame22tryActivateUserTacticsEii__02159BC4:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame21rollTacticsTargetTeamEi(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame21rollTacticsTargetTeamEi(void)
+BOOL CUtilGame::rollTacticsTargetTeam(int unused)
 {
-    stmfd sp!, {r4, lr}
-    bl _Z14GetUserTeamIdxv
-    mov r4, r0
-    bl _Z18GetOpponentTeamIdxv
-    ldr r2, =gMatchBattleCtrl
-    ldrb r1, [r2, r4]
-    ldrb r0, [r2, r0]
-    sub r0, r1, r0
-    add r0, r0, r0, lsl #2
-    adds r4, r0, #5
-    movmi r4, #0
-    cmp r4, #0x14
-    mov r0, #0x64
-    movgt r4, #0x14
-    bl _ZN6Random5RandBEm
-    cmp r0, r4
-    movlt r0, #1
-    movge r0, #0
-    ldmfd sp!, {r4, pc}
+    int userTeam = GetUserTeamIdx();
+    int oppTeam = GetOpponentTeamIdx();
+    int chance = (gMatchBattleCtrl[userTeam] - gMatchBattleCtrl[oppTeam]) * 5;
+    chance += 5;
+    if (chance < 0)
+    {
+        chance = 0;
+    }
+    if (chance > 20)
+    {
+        chance = 20;
+    }
+    return (int)Random::RandB(100) < chance;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame21tryActivateCpuTacticsEii(void) {}
@@ -2466,80 +2324,44 @@ L__ZN9CUtilGame21tryActivateCpuTacticsEii__02159D60:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame17allocTacticsStateEv(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame17allocTacticsStateEv(void)
+STacticsState *CUtilGame::allocTacticsState(void)
 {
-    stmfd sp!, {r4, lr}
-    ldr r1, =gGameData
-    ldrb r1, [r1, #0x1a]
-    cmp r1, #0
-    beq L__ZN9CUtilGame17allocTacticsStateEv__02159DA0
-    ldr r1, =gWirelessUtil
-    ldrb r1, [r1, #0x64]
-    cmp r1, #0
-    moveq r1, #0
-    streqb r1, [r0, #0x1a5]
-    ldreq r0, [r0, #0x20c]
-    ldmeqfd sp!, {r4, pc}
-L__ZN9CUtilGame17allocTacticsStateEv__02159DA0:
-    add r1, r0, #0x100
-    ldrsb r2, [r1, #0xa5]
-    add r2, r2, #1
-    strb r2, [r0, #0x1a5]
-    ldrsb r1, [r1, #0xa5]
-    cmp r1, #4
-    movge r1, #0
-    strgeb r1, [r0, #0x1a5]
-    add r1, r0, #0x100
-    ldrsb r2, [r1, #0xa5]
-    ldr r0, [r0, #0x20c]
-    mov r1, #0
-    add r4, r0, r2, lsl #3
-    mov r0, r4
-    mov r2, #8
-    bl MI_CpuFill8
-    mov r0, r4
-    ldmfd sp!, {r4, pc}
+    if (gGameData[0x1A] != 0 && gWirelessUtil[0x64] == 0)
+    {
+        this->activeTacticsIdx = 0;
+        return this->tacticsStates;
+    }
+    this->activeTacticsIdx++;
+    if (this->activeTacticsIdx >= 4)
+    {
+        this->activeTacticsIdx = 0;
+    }
+    STacticsState *state = &this->tacticsStates[this->activeTacticsIdx];
+    MI_CpuFill8(state, 0, sizeof(STacticsState));
+    return state;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame21getActiveTacticsStateEv(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame21getActiveTacticsStateEv(void)
+STacticsState *CUtilGame::getActiveTacticsState(void)
 {
-    stmfd sp!, {r3, r4, r5, lr}
-    ldr r1, =gGameData
-    mov r5, r0
-    ldrb r1, [r1, #0x1a]
-    add r0, r5, #0x100
-    ldrsb r4, [r0, #0xa5]
-    cmp r1, #0
-    beq L__ZN9CUtilGame21getActiveTacticsStateEv__02159E24
-    ldr r0, =gWirelessUtil
-    ldrb r0, [r0, #0x64]
-    cmp r0, #0
-    ldreq r0, [r5, #0x20c]
-    ldmeqfd sp!, {r3, r4, r5, pc}
-L__ZN9CUtilGame21getActiveTacticsStateEv__02159E24:
-    mov r0, r5
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    beq L__ZN9CUtilGame21getActiveTacticsStateEv__02159E44
-    mov r0, r5
-    bl _ZN9CUtilGame22getActiveRecordIndicesEv
-    cmp r0, #0
-    ldrnesb r4, [r0, #9]
-L__ZN9CUtilGame21getActiveTacticsStateEv__02159E44:
-    cmp r4, #0
-    movlt r0, #0
-    ldrge r0, [r5, #0x20c]
-    addge r0, r0, r4, lsl #3
-    ldmfd sp!, {r3, r4, r5, pc}
+    s8 idx = this->activeTacticsIdx;
+    if (gGameData[0x1A] != 0 && gWirelessUtil[0x64] == 0)
+    {
+        return this->tacticsStates;
+    }
+    if (this->isEventPlaying())
+    {
+        u8 *rec = this->getActiveRecordIndices();
+        if (rec != NULL)
+        {
+            idx = (s8)rec[9];
+        }
+    }
+    if (idx < 0)
+    {
+        return NULL;
+    }
+    return &this->tacticsStates[idx];
 }
-#endif
 
 int CUtilGame::getTeamTacticsContext(int teamIdx)
 {
@@ -2631,31 +2453,16 @@ L__ZN9CUtilGame27isTacticsCmdValidForContextEii__02159F80:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame19hasTeamTpForTacticsEii(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame19hasTeamTpForTacticsEii(void)
+BOOL CUtilGame::hasTeamTpForTactics(int teamIdx, int cmdId)
 {
-    stmfd sp!, {r4, r5, r6, lr}
-    ldr r5, =gLogicThink
-    mov r6, r2
-    mov r0, r5
-    bl _ZN11CLogicThink11getTeamInfoEi
-    mov r4, r0
-    cmp r6, #0
-    movle r0, #0
-    ldmlefd sp!, {r4, r5, r6, pc}
-    mov r0, r5
-    mov r1, r6
-    bl _ZN11CLogicThink17getTacticsCmdInfoEm
-    ldrb r1, [r4, #0x43]
-    ldrh r0, [r0, #4]
-    cmp r1, r0
-    movge r0, #1
-    movlt r0, #0
-    ldmfd sp!, {r4, r5, r6, pc}
+    st_team_info *info = gLogicThink.getTeamInfo(teamIdx);
+    if (cmdId <= 0)
+    {
+        return FALSE;
+    }
+    STacticsCmdInfo *cmd = gLogicThink.getTacticsCmdInfo(cmdId);
+    return info->tp_current_ >= cmd->tpCost;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame19canTeamStartTacticsEii(void) {}
@@ -2714,80 +2521,43 @@ L__ZN9CUtilGame19canTeamStartTacticsEii__0215A07C:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame23clearTeamTacticsCmdListEiii(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame23clearTeamTacticsCmdListEiii(void)
+void CUtilGame::clearTeamTacticsCmdList(int teamIdx, int start, int end)
 {
-    add r0, r0, #0xbe
-    cmp r3, #0x40
-    add r0, r0, #0x300
-    add r0, r0, r1, lsl #7
-    movgt r3, #0x40
-    sub r1, r3, r2
-    add r0, r0, r2, lsl #1
-    mov r2, r1, lsl #1
-    ldr r12, =MI_CpuFill8
-    mov r1, #0
-    bx r12
+    if (end > 64)
+    {
+        end = 64;
+    }
+    MI_CpuFill8(&this->teamTacticsCmds[teamIdx][start], 0, (end - start) * 2);
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame25refreshTeamTacticsCmdListEi(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame25refreshTeamTacticsCmdListEi(void)
+void CUtilGame::refreshTeamTacticsCmdList(int teamIdx)
 {
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r5, r0
-    add r0, r5, #0xbe
-    mov r4, r1
-    add r1, r0, #0x300
-    ldr r0, =gLogicThink
-    add r1, r1, r4, lsl #7
-    mov r2, #1
-    bl _ZN11CLogicThink20buildTeamTacticsListEPvi
-    add r1, r5, r4
-    strb r0, [r1, #0x3bb]
-    ldmfd sp!, {r3, r4, r5, pc}
+    this->teamTacticsCmdCount[teamIdx] = (u8)gLogicThink.buildTeamTacticsList(this->teamTacticsCmds[teamIdx], 1);
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame25rebuildTeamTacticsCmdListEi(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame25rebuildTeamTacticsCmdListEi(void)
+struct STeamTacticsEntry {
+    s16 cmdId;
+    u16 flags;
+};
+
+void CUtilGame::rebuildTeamTacticsCmdList(int teamIdx)
 {
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r5, r0
-    ldr r0, =gLogicThink
-    mov r4, r1
-    bl _ZN11CLogicThink20getTeamTacticsBufferEi
-    mov r2, #0
-    mov lr, r2
-    add r3, r5, r4, lsl #7
-L__ZN9CUtilGame25rebuildTeamTacticsCmdListEi__0215A118:
-    ldrsh r12, [r0]
-    add lr, lr, #1
-    add r0, r0, #4
-    cmp r12, #0
-    addgt r1, r3, r2, lsl #1
-    addgt r1, r1, #0x300
-    strgth r12, [r1, #0xbe]
-    addgt r2, r2, #1
-    cmp lr, #0x40
-    blt L__ZN9CUtilGame25rebuildTeamTacticsCmdListEi__0215A118
-    add r0, r5, r4
-    strb r2, [r0, #0x3bb]
-    cmp r2, #0x40
-    ldmgefd sp!, {r3, r4, r5, pc}
-    mov r0, r5
-    mov r1, r4
-    mov r3, #0x40
-    bl _ZN9CUtilGame23clearTeamTacticsCmdListEiii
-    ldmfd sp!, {r3, r4, r5, pc}
+    STeamTacticsEntry *buf = (STeamTacticsEntry *)gLogicThink.getTeamTacticsBuffer(teamIdx);
+    int count = 0;
+    for (int i = 0; i < 64; i++, buf++)
+    {
+        if (buf->cmdId > 0)
+        {
+            this->teamTacticsCmds[teamIdx][count] = (u16)buf->cmdId;
+            count++;
+        }
+    }
+    this->teamTacticsCmdCount[teamIdx] = (u8)count;
+    if (count < 64)
+    {
+        this->clearTeamTacticsCmdList(teamIdx, count, 64);
+    }
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame27collectAvailableTacticsCmdsEiiPi(void) {}
@@ -2929,39 +2699,17 @@ s8 CUtilGame::getTeamTacticsSlot(int teamIdx)
     return this->teamTacticsSlot[teamIdx];
 }
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame16startTeamTacticsEiii(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame16startTeamTacticsEiii(void)
+void CUtilGame::startTeamTactics(int teamIdx, int bit, BOOL set)
 {
-    stmfd sp!, {r3, r4, r5, lr}
-    cmp r3, #0
-    add r0, r0, #0xc4
-    beq L__ZN9CUtilGame16startTeamTacticsEiii__0215A36C
-    add r4, r0, #0x400
-    ldr lr, [r4, r1, lsl #3]
-    mov r0, #1
-    add r5, r4, r1, lsl #3
-    mov r3, r0, lsl r2
-    ldr r12, [r5, #4]
-    orr r0, lr, r0, lsl r2
-    str r0, [r4, r1, lsl #3]
-    orr r0, r12, r3, asr #31
-    str r0, [r5, #4]
-    ldmfd sp!, {r3, r4, r5, pc}
-L__ZN9CUtilGame16startTeamTacticsEiii__0215A36C:
-    add r12, r0, #0x400
-    mov r0, #1
-    add lr, r12, r1, lsl #3
-    mvn r0, r0, lsl r2
-    ldmia lr, {r2, r3}
-    and r2, r2, r0
-    str r2, [r12, r1, lsl #3]
-    and r0, r3, r0, asr #31
-    str r0, [lr, #4]
-    ldmfd sp!, {r3, r4, r5, pc}
+    if (set)
+    {
+        *(u64 *)this->teamTacticsMask[teamIdx] |= (s64)(1 << bit);
+    }
+    else
+    {
+        *(u64 *)this->teamTacticsMask[teamIdx] &= (s64)(~(1 << bit));
+    }
 }
-#endif
 
 void CUtilGame::clearTeamTactics(int teamIdx, BOOL setAll)
 {
@@ -2975,56 +2723,28 @@ void CUtilGame::clearTeamTactics(int teamIdx, BOOL setAll)
     }
 }
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame20isTeamTacticsFlagSetEii(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame20isTeamTacticsFlagSetEii(void)
+BOOL CUtilGame::isTeamTacticsFlagSet(int teamIdx, int bit)
 {
-    add r1, r0, r1, lsl #3
-    mov r0, #1
-    ldr r12, [r1, #0x4c4]
-    mov r3, r0, lsl r2
-    ldr r1, [r1, #0x4c8]
-    and r2, r12, r0, lsl r2
-    and r1, r1, r3, asr #31
-    cmp r1, #0
-    mov r1, #0
-    cmpeq r2, #0
-    moveq r0, r1
-    bx lr
+    return (*(u64 *)this->teamTacticsMask[teamIdx] & (s64)(1 << bit)) != 0;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN13STacticsState10getTeamIdxEv(void) {}
-#else
-extern "C" asm void _ZN13STacticsState10getTeamIdxEv(void)
+int STacticsState::getTeamIdx(void)
 {
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r5, #1
-    mov r1, r5
-    mov r6, r0
-    bl _ZN13STacticsState13isPhaseActiveEi
-    cmp r0, #0
-    ldrnesb r5, [r6, #2]
-    bne L__ZN13STacticsState10getTeamIdxEv__0215A438
-    mov r4, #2
-    mov r0, r6
-    mov r1, r4
-    bl _ZN13STacticsState13isPhaseActiveEi
-    cmp r0, #0
-    beq L__ZN13STacticsState10getTeamIdxEv__0215A434
-    ldrsb r0, [r6, #2]
-    cmp r0, #0
-    movne r5, #0
-    b L__ZN13STacticsState10getTeamIdxEv__0215A438
-L__ZN13STacticsState10getTeamIdxEv__0215A434:
-    sub r5, r4, #3
-L__ZN13STacticsState10getTeamIdxEv__0215A438:
-    mov r0, r5
-    ldmfd sp!, {r4, r5, r6, pc}
+    int team;
+    if (this->isPhaseActive(1))
+    {
+        team = this->teamIdx;
+    }
+    else if (this->isPhaseActive(2))
+    {
+        team = (this->teamIdx == 0) ? 1 : 0;
+    }
+    else
+    {
+        team = -1;
+    }
+    return team;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame19getTacticsStatBonusEP4Uniti(void) {}
@@ -3062,101 +2782,52 @@ extern "C" asm void _ZN9CUtilGame23getTacticsPowerModifierEP4Uniti(void)
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN13STacticsState13isPhaseActiveEi(void) {}
-#else
-extern "C" asm void _ZN13STacticsState13isPhaseActiveEi(void)
+BOOL STacticsState::isPhaseActive(int phase)
 {
-    cmp r1, #4
-    mov r2, #1
-    addls pc, pc, r1, lsl #2
-    b L__ZN13STacticsState13isPhaseActiveEi__0215A528
-L__ZN13STacticsState13isPhaseActiveEi__0215A4A4:
-    b L__ZN13STacticsState13isPhaseActiveEi__0215A4E0
-    b L__ZN13STacticsState13isPhaseActiveEi__0215A4B8
-    b L__ZN13STacticsState13isPhaseActiveEi__0215A4CC
-    b L__ZN13STacticsState13isPhaseActiveEi__0215A500
-    b L__ZN13STacticsState13isPhaseActiveEi__0215A514
-L__ZN13STacticsState13isPhaseActiveEi__0215A4B8:
-    ldrb r0, [r0, #3]
-    cmp r0, #1
-    moveq r0, r2
-    movne r0, #0
-    bx lr
-L__ZN13STacticsState13isPhaseActiveEi__0215A4CC:
-    ldrb r0, [r0, #3]
-    cmp r0, #2
-    moveq r0, r2
-    movne r0, #0
-    bx lr
-L__ZN13STacticsState13isPhaseActiveEi__0215A4E0:
-    ldrb r1, [r0, #3]
-    mov r0, #0
-    cmp r1, #4
-    bxhi lr
-    mov r1, r2, lsl r1
-    tst r1, #0x19
-    movne r0, r2
-    bx lr
-L__ZN13STacticsState13isPhaseActiveEi__0215A500:
-    ldrb r0, [r0, #3]
-    cmp r0, #3
-    moveq r0, r2
-    movne r0, #0
-    bx lr
-L__ZN13STacticsState13isPhaseActiveEi__0215A514:
-    ldrb r0, [r0, #3]
-    cmp r0, #4
-    moveq r0, r2
-    movne r0, #0
-    bx lr
-L__ZN13STacticsState13isPhaseActiveEi__0215A528:
-    mov r0, #0
-    bx lr
+    switch (phase)
+    {
+    case 1:
+        return this->activeFlag == 1;
+    case 2:
+        return this->activeFlag == 2;
+    case 0:
+        return (this->activeFlag == 0 || this->activeFlag == 3 || this->activeFlag == 4);
+    case 3:
+        return this->activeFlag == 3;
+    case 4:
+        return this->activeFlag == 4;
+    default:
+        return FALSE;
+    }
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN13STacticsState12setDurationAEi(void) {}
-#else
-extern "C" asm void _ZN13STacticsState12setDurationAEi(void)
+void STacticsState::setDurationA(int dur)
 {
-    ldr r2, =0x000003E7
-    cmp r1, #1
-    movlt r1, #1
-    cmp r1, r2
-    movgt r1, r2
-    ldrb r2, [r0, #7]
-    and r3, r1, #0x300
-    mov r3, r3, asr #8
-    and r2, r2, #0x3f
-    orr r2, r2, r3, lsl #6
-    strb r2, [r0, #7]
-    strb r1, [r0, #5]
-    bx lr
+    if (dur < 1)
+    {
+        dur = 1;
+    }
+    if (dur > 999)
+    {
+        dur = 999;
+    }
+    this->durationHiBits = (((dur & 0x300) >> 8) << 6) | (this->durationHiBits & 0x3F);
+    this->durationALo = (u8)dur;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN13STacticsState12setDurationBEi(void) {}
-#else
-extern "C" asm void _ZN13STacticsState12setDurationBEi(void)
+void STacticsState::setDurationB(int dur)
 {
-    ldr r2, =0x000003E7
-    cmp r1, #1
-    movlt r1, #1
-    cmp r1, r2
-    movgt r1, r2
-    ldrb r2, [r0, #7]
-    and r3, r1, #0x300
-    mov r3, r3, asr #8
-    and r2, r2, #0xcf
-    orr r2, r2, r3, lsl #4
-    strb r2, [r0, #7]
-    strb r1, [r0, #6]
-    bx lr
+    if (dur < 1)
+    {
+        dur = 1;
+    }
+    if (dur > 999)
+    {
+        dur = 999;
+    }
+    this->durationHiBits = (((dur & 0x300) >> 8) << 4) | (this->durationHiBits & 0xCF);
+    this->durationBLo = (u8)dur;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _Z24ScriptCondBallHolderUnitP18CSceneScriptThreadP12SScriptEvent(void) {}

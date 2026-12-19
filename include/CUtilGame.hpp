@@ -22,6 +22,7 @@ struct SCommandInfo;
 struct STeamRoster;
 
 struct BallState;
+struct SFieldEnvData;
 
 class CMatchCollisionHelper
 {
@@ -29,8 +30,11 @@ public:
     CMatchCollisionHelper();
     virtual ~CMatchCollisionHelper();
 
-    u32 helperFieldA;
-    u32 helperFieldB;
+    void setCollisionParams(u32 a, u32 b);
+    void resetBounceFlags(BallState *ball);
+
+    SFieldEnvData *fieldEnv;
+    fx32 timeStep;
 };
 
 extern CMatchCollisionHelper *gMatchCollisionHelper;
@@ -51,16 +55,29 @@ public:
     virtual BOOL checkBound(BallState *ball, fx32 arg2, fx32 arg3, void *arg4);
 
     fx32 getStepLength(void);
+    void advanceFlightTimer(BallState *ball);
+    void rewindFlightTimer(BallState *ball);
+    void advanceBallRollAngle(BallState *ball);
+    void setBallPositionAndPrev(BallState *ball, fx32 x, fx32 y, fx32 z);
+
+    SFieldEnvData *fieldEnv;
+    fx32 timeStep;
 };
 
 struct STacticsState {
     u8 tacticsId;
-    u8 stateReserved;
-    u8 teamIdx;
+    s8 tacticsIdB;
+    s8 teamIdx;
     u8 activeFlag;
     u8 stateFlags;
+    u8 durationALo;
+    u8 durationBLo;
+    u8 durationHiBits;
 
     int getTeamIdx(void);
+    BOOL isPhaseActive(int phase);
+    void setDurationA(int dur);
+    void setDurationB(int dur);
 };
 
 struct SFormationSlot {
@@ -700,6 +717,15 @@ public:
 
     STacticsState *getActiveTacticsState(void);
     STacticsState *allocTacticsState(void);
+    void clearAllUnitTacticsFlags(void);
+    BOOL rollTacticsTargetTeam(int unused);
+    BOOL countTeamUnitsAvailable(int teamIdx);
+    void freezeTeamUnitsForTactics(int teamIdx, int frames);
+    BOOL hasTeamTpForTactics(int teamIdx, int cmdId);
+    void clearTeamTacticsCmdList(int teamIdx, int start, int end);
+    void refreshTeamTacticsCmdList(int teamIdx);
+    void rebuildTeamTacticsCmdList(int teamIdx);
+    BOOL isTeamTacticsFlagSet(int teamIdx, int bit);
     void setMatchEventMode(int mode);
     void setTacticsUiHidden(BOOL hidden);
     void finishActiveTactics(void);
@@ -846,7 +872,8 @@ private:
     s8 cmdEventTargetIdx;
     s8 antiShootRecordIdx;
     u8 cmdEventStateIdx;
-    u8 midDataB3a1a[0x03];
+    s8 activeTacticsIdx;
+    u8 midDataB3a1a[0x02];
     s8 ballZoneIdx;
     u8 possessionTeamIdx;
     u8 midDataB3a1b[0x06];
@@ -870,9 +897,15 @@ private:
     ShootRecord *shootRecords;
     EncountRecord *encountRecords;
     AntiShootRecord *antiShootRecords;
-    void *recordBuf20C;
+    STacticsState *tacticsStates;
+    struct SUnitTacticsBackup {
+        u8 hadFreezeFlag;
+        u8 backupPad;
+        u16 savedActionSubState;
+    };
     u8 *cmdEventStates;
-    u8 midDataB4a1a[0x5C];
+    SUnitTacticsBackup unitTacticsBackup[22];
+    u8 midDataB4a1a[0x04];
     int teamFeverTimer[2];
     fx32 passTargetPos[2];
     fx32 cachedOffsideLineY[2];
@@ -948,7 +981,11 @@ private:
     u8 goalHistoryDirty;
     u8 tacticsUiHidden;
     s8 teamTacticsSlot[2];
-    u8 tailDataB1a3[0x109];
+    u8 teamTacticsCmdCount[2];
+    u8 tacticsPad3BD;
+    u16 teamTacticsCmds[2][64];
+    u8 tacticsPad4BE[2];
+    int tacticsCheckCounter;
     u32 teamTacticsMask[2][2];
     u8 matchClockFrozen;
     u8 tailDataB1b[0x07];

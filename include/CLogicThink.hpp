@@ -45,9 +45,12 @@ struct STeamData {
 };
 
 struct STacticsCmdInfo {
-    u8 header[2];
+    u8 contextType;
+    u8 zoneType;
     u8 tacticsType;
-    u8 body[0x0B];
+    u8 tacticsPad;
+    u16 tpCost;
+    u8 body[0x08];
     u16 descStrIdx;
     u32 tacticsFlags;
 };
@@ -142,6 +145,8 @@ public:
     u16 getMatchFieldId(void);
     SCommandInfo *getCommandInfo(int cmdId);
     STacticsCmdInfo *getTacticsCmdInfo(u32 tacticsId);
+    int buildTeamTacticsList(void *outBuf, int flag);
+    s32 *getTeamTacticsBuffer(int teamIdx);
     SItemData *getItemData(u16 itemId);
     int selectKeeperBaseCmd(Unit *unit, int randBit, int reserved);
     int selectBestUnitCmd(Unit *unit, int category, int arg3, int maxRange, int arg5);

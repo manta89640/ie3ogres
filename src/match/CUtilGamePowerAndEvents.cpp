@@ -2506,7 +2506,7 @@ void CUtilGame::resetMatchActionTimer(void)
     this->encountResolvedFlag = 1;
     this->encountRecordIdx = 0;
     this->shootRecordIdx = 0;
-    this->midDataB3a1a[0] = 0;
+    this->activeTacticsIdx = 0;
     this->cmdEventStateIdx = 0;
     this->midDataB2[0] = 0;
     this->replayReadOffset = -1;
