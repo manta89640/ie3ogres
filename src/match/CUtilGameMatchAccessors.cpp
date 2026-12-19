@@ -7,7 +7,9 @@
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 
+extern int GetTeamCurrentGoalScore(int teamIdx);
 extern u8 gGameData[];
+
 extern u8 gWirelessUtil[];
 extern u8 gFieldAreaRects[];
 
@@ -86,8 +88,27 @@ int CUtilGame::getGoalHistoryHead(int teamIdx)
 #ifdef NONMATCHING
 int CUtilGame::getGoalHistoryCount(int teamIdx)
 {
-    (void)teamIdx;
-    return 0;
+    int head = this->goalHistoryHead[teamIdx];
+    if (head < 0) {
+        return 0;
+    }
+    int idx = this->eventRecordTail[teamIdx];
+    int count = (head + 32 - idx + 1) % 32;
+    if (count == 0) {
+        count = 32;
+    }
+    int result = 0;
+    for (int i = 0; i < count; i++) {
+        if (idx >= 32) {
+            idx = 0;
+        }
+        MatchEventSyncRecord *rec = (MatchEventSyncRecord *)this->getEventRecordAt(teamIdx, idx);
+        idx++;
+        if (rec != NULL && rec->eventType != 13 && rec->eventType != 12) {
+            result++;
+        }
+    }
+    return result;
 }
 #else
 asm int CUtilGame::getGoalHistoryCount(int teamIdx)
@@ -135,114 +156,50 @@ gghc_L1:
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::setEventRecordHead(int teamIdx, int headIdx)
 {
-    (void)teamIdx; (void)headIdx;
-    return FALSE;
+    if ((u32)headIdx >= 64) {
+        return FALSE;
+    }
+    this->eventRecordHead[teamIdx] = headIdx;
+    if (headIdx == 0 && this->eventRecordTail[teamIdx] == -1) {
+        this->eventRecordTail[teamIdx] = 0;
+    } else if (headIdx == this->eventRecordTail[teamIdx]) {
+        this->eventRecordTail[teamIdx] = (headIdx + 1) % 32;
+    }
+    return TRUE;
 }
-#else
-asm BOOL CUtilGame::setEventRecordHead(int teamIdx, int headIdx)
-{
-    cmp r2, #0x40
-    movhs r0, #0
-    bxhs lr
-    add r12, r0, r1, lsl #2
-    str r2, [r12, #0x1d4]
-    cmp r2, #0
-    ldreq r3, [r12, #0x1cc]
-    cmneq r3, #1
-    moveq r0, #0
-    streq r0, [r12, #0x1cc]
-    beq serh_L0
-    add r3, r0, r1, lsl #2
-    ldr r0, [r3, #0x1cc]
-    cmp r2, r0
-    addeq r0, r2, #1
-    moveq r1, r0, lsr #0x1f
-    rsbeq r0, r1, r0, lsl #27
-    addeq r0, r1, r0, ror #27
-    streq r0, [r3, #0x1cc]
-serh_L0:
-    mov r0, #1
-    bx lr
-}
-#endif
 
-#ifdef NONMATCHING
 void *CUtilGame::allocNextEventRecord(int teamIdx)
 {
-    (void)teamIdx;
-    return NULL;
+    this->setEventRecordHead(teamIdx, (this->eventRecordHead[teamIdx] + 1) % 32);
+    return this->getEventRecordAt(teamIdx, this->eventRecordHead[teamIdx]);
 }
-#else
-asm void *CUtilGame::allocNextEventRecord(int teamIdx)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r5, r0
-    mov r4, r1
-    add r2, r5, r4, lsl #2
-    ldr r2, [r2, #0x1d4]
-    add r2, r2, #1
-    mov r3, r2, lsr #0x1f
-    rsb r2, r3, r2, lsl #27
-    add r2, r3, r2, ror #27
-    bl _ZN9CUtilGame18setEventRecordHeadEii
-    add r0, r5, r4, lsl #2
-    ldr r2, [r0, #0x1d4]
-    mov r0, r5
-    mov r1, r4
-    bl _ZN9CUtilGame16getEventRecordAtEii
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 MatchEventSyncRecord *CUtilGame::getActiveEventRecord(void)
 {
-    return NULL;
+    MatchEventSyncRecord *a = (MatchEventSyncRecord *)this->getLatestEventRecord(0);
+    MatchEventSyncRecord *b = (MatchEventSyncRecord *)this->getLatestEventRecord(1);
+    if (a == NULL && b == NULL) {
+        return NULL;
+    }
+    if (a != NULL && b == NULL) {
+        return a;
+    }
+    if (a == NULL && b != NULL) {
+        return b;
+    }
+    if (a->eventPhase > b->eventPhase) {
+        return a;
+    }
+    if (a->eventPhase < b->eventPhase) {
+        return b;
+    }
+    if (a->eventFlags > b->eventFlags) {
+        return a;
+    }
+    return b;
 }
-#else
-asm MatchEventSyncRecord *CUtilGame::getActiveEventRecord(void)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r4, #0
-    mov r6, r0
-    mov r1, r4
-    bl _ZN9CUtilGame20getLatestEventRecordEi
-    mov r5, r0
-    mov r0, r6
-    mov r1, #1
-    bl _ZN9CUtilGame20getLatestEventRecordEi
-    cmp r5, #0
-    cmpeq r0, #0
-    moveq r0, r4
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    cmp r5, #0
-    beq gaer_L0
-    cmp r0, #0
-    moveq r0, r5
-    ldmeqfd sp!, {r4, r5, r6, pc}
-gaer_L0:
-    cmp r5, #0
-    bne gaer_L1
-    cmp r0, #0
-    ldmnefd sp!, {r4, r5, r6, pc}
-gaer_L1:
-    ldrb r2, [r0, #8]
-    ldrb r1, [r5, #8]
-    cmp r1, r2
-    movhi r0, r5
-    ldmhifd sp!, {r4, r5, r6, pc}
-    ldmlofd sp!, {r4, r5, r6, pc}
-    ldr r2, [r5]
-    ldr r1, [r0]
-    cmp r2, r1
-    movls r5, r0
-    mov r0, r5
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 void *CUtilGame::getLatestEventRecord(int teamIdx)
 {
@@ -270,37 +227,16 @@ u8 CUtilGame::getTeamPkScore(int teamIdx)
     return this->teamPkScores[teamIdx];
 }
 
-#ifdef NONMATCHING
 void CUtilGame::updatePkTurnState(void)
 {
-
+    this->teamScores[0] = (u8)GetTeamCurrentGoalScore(0);
+    this->teamScores[1] = (u8)GetTeamCurrentGoalScore(1);
+    MI_CpuCopy8(&this->pkState, &this->prevPkState, sizeof(SPkState));
+    this->teamPkScores[0] = (u8)this->pkState.score[0];
+    this->teamPkScores[1] = (u8)this->pkState.score[1];
+    this->goalHistoryHead[0] = this->eventRecordHead[0];
+    this->goalHistoryHead[1] = this->eventRecordHead[1];
 }
-#else
-asm void CUtilGame::updatePkTurnState(void)
-{
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    mov r0, #0
-    bl _Z23GetTeamCurrentGoalScorei
-    strb r0, [r4, #0x320]
-    mov r0, #1
-    bl _Z23GetTeamCurrentGoalScorei
-    strb r0, [r4, #0x321]
-    add r0, r4, #0x164
-    add r1, r4, #0x17c
-    mov r2, #0x18
-    bl MI_CpuCopy8
-    ldr r3, [r4, #0x164]
-    ldr r2, [r4, #0x168]
-    ldr r1, [r4, #0x1d4]
-    ldr r0, [r4, #0x1d8]
-    strb r3, [r4, #0x322]
-    strb r2, [r4, #0x323]
-    str r1, [r4, #0x1dc]
-    str r0, [r4, #0x1e0]
-    ldmfd sp!, {r4, pc}
-}
-#endif
 
 void CUtilGame::markEventSynced(BOOL dirty)
 {
@@ -330,8 +266,8 @@ void CUtilGame::clearShootMissAndRestoreState(void)
 {
     this->shootMissSubState = 0;
     this->shootMissReason = 0;
-    if (isMatchStoppedOrEvent() == 0x0D) {
-        setMatchPlayState((u8)this->prevPlayState);
+    if (this->isMatchStoppedOrEvent() == 13) {
+        this->setMatchPlayState((u8)this->prevPlayState);
     }
 }
 #else
@@ -1109,40 +1045,17 @@ void CUtilGame::swapUnitPositions(SUnitFieldPresence *a, SUnitFieldPresence *b)
     b->pos.y = ay;
 }
 
-#ifdef NONMATCHING
 BOOL CUtilGame::stopUnitMovement(Unit *unit)
 {
     if (unit == NULL) {
         return FALSE;
     }
     unit->clearWaypoints();
-    if (*(const s16 *)getUnitThinkActionData(unit) == 0x0A) {
-        unit->thinkState->stridePhase = 1;
+    if (*(s16 *)this->getUnitThinkActionData(unit) == 10) {
+        *((u8 *)unit->thinkState + 0x2F) = 1;
     }
     return TRUE;
 }
-#else
-asm BOOL CUtilGame::stopUnitMovement(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    movs r4, r1
-    mov r5, r0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, pc}
-    mov r0, r4
-    bl _ZN4Unit14clearWaypointsEv
-    mov r0, r5
-    mov r1, r4
-    bl _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
-    ldrsh r0, [r0]
-    cmp r0, #0xa
-    ldreq r0, [r4, #0x88]
-    moveq r1, #1
-    streqb r1, [r0, #0x2f]
-    mov r0, #1
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
 
 void CUtilGame::markReplayAborted(void)
 {
@@ -1246,7 +1159,22 @@ FieldPos *CUtilGame::getGoalkeeperFieldPos(int teamIdx)
 #ifdef NONMATCHING
 BOOL CUtilGame::isAwayClearAllowed(void)
 {
-    return TRUE;
+    if (this->getBallZoneIdx() != 0 || *((u8 *)&gLogicThink + 0x87F) != 0) {
+        return TRUE;
+    }
+    u8 flags = *((u8 *)&gLogicThink + 0x882);
+    Unit *holder = GetUnit(gBall.ownerUnitIdx);
+    BOOL allowed = TRUE;
+    if (flags & 1) {
+        BOOL isGk = FALSE;
+        if (holder != NULL && this->isEffectiveGoalkeeper(holder)) {
+            isGk = TRUE;
+        }
+        if (!isGk) {
+            allowed = FALSE;
+        }
+    }
+    return allowed;
 }
 #else
 asm BOOL CUtilGame::isAwayClearAllowed(void)
@@ -1284,191 +1212,85 @@ iaca_L1:
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isUnitEligibleForClear(Unit *unit)
 {
-    (void)unit;
-    return FALSE;
+    if (this->getBallZoneIdx() != 0 || *((u8 *)&gLogicThink + 0x87F) != 0) {
+        return TRUE;
+    }
+    return (*((u8 *)&gLogicThink + 0x882) & 2) == 0;
 }
-#else
-asm BOOL CUtilGame::isUnitEligibleForClear(Unit *unit)
-{
-    stmfd sp!, {r3, lr}
-    bl _ZN9CUtilGame14getBallZoneIdxEv
-    cmp r0, #0
-    ldreq r0, =gLogicThink
-    ldreqb r1, [r0, #0x87f]
-    cmpeq r1, #0
-    movne r0, #1
-    ldmnefd sp!, {r3, pc}
-    ldrb r0, [r0, #0x882]
-    tst r0, #2
-    moveq r0, #1
-    movne r0, #0
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
-#ifdef NONMATCHING
-BOOL CUtilGame::isTeamInOwnHalf(int teamIdx)
+#pragma optimization_level 2
+void CUtilGame::isTeamInOwnHalf(int delta)
 {
-    (void)teamIdx;
-    return FALSE;
+    if (gGameData[0x1A] != 0) {
+        if (gWirelessUtil[0x64] == 0) {
+            return;
+        }
+    }
+    for (int i = 0; i < 2; i++) {
+        if (this->isTeamFeverTimerPositive(i)) {
+            this->teamFeverTimer[i] -= delta;
+        }
+    }
 }
-#else
-asm BOOL CUtilGame::isTeamInOwnHalf(int teamIdx)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    ldr r2, =gGameData
-    mov r5, r0
-    ldrb r0, [r2, #0x1a]
-    mov r4, r1
-    cmp r0, #0
-    beq itio_L0
-    ldr r0, =gWirelessUtil
-    ldrb r0, [r0, #0x64]
-    cmp r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-itio_L0:
-    mov r7, #0
-    add r6, r5, #0x270
-    b itio_L2
-itio_L1:
-    mov r0, r5
-    mov r1, r7
-    bl _ZN9CUtilGame24isTeamFeverTimerPositiveEi
-    cmp r0, #0
-    ldrne r0, [r6, r7, lsl #2]
-    subne r0, r0, r4
-    strne r0, [r6, r7, lsl #2]
-    add r7, r7, #1
-itio_L2:
-    cmp r7, #2
-    blt itio_L1
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
+#pragma optimization_level reset
 
-#ifdef NONMATCHING
-BOOL CUtilGame::isUnitInOwnPenaltyBox(Unit *unit)
+void CUtilGame::isUnitInOwnPenaltyBox(Unit *unit)
 {
-    (void)unit;
-    return FALSE;
+    if (unit != NULL) {
+        return;
+    }
+    *((int *)((u8 *)this + 0x26C)) = 0;
+    MI_CpuFill8(this->teamFeverUsedCount, 0, 2);
+    MI_CpuFill8(this->teamFeverTimer, 0, 8);
+    MI_CpuFill8(this->wirelessFeverUsed, 0, 4);
+    this->wirelessFeverLimit[3] = 1;
+    this->wirelessFeverLimit[2] = 1;
+    this->wirelessFeverLimit[1] = 1;
+    this->wirelessFeverLimit[0] = 1;
+    this->matchFlag374 = 0;
+    this->matchFlag375 = 0;
+    this->teamFeverActive[0] = 0;
+    this->teamFeverActive[1] = 0;
 }
-#else
-asm BOOL CUtilGame::isUnitInOwnPenaltyBox(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r5, r0
-    cmp r1, #0
-    ldmnefd sp!, {r3, r4, r5, pc}
-    mov r4, #0
-    add r0, r5, #0xda
-    mov r1, r4
-    add r0, r0, #0x200
-    mov r2, #2
-    str r4, [r5, #0x26c]
-    bl MI_CpuFill8
-    mov r1, r4
-    add r0, r5, #0x270
-    mov r2, #8
-    bl MI_CpuFill8
-    mov r1, r4
-    add r0, r5, #0x2dc
-    mov r2, #4
-    bl MI_CpuFill8
-    mov r0, #1
-    strb r0, [r5, #0x2e3]
-    strb r0, [r5, #0x2e2]
-    strb r0, [r5, #0x2e1]
-    strb r0, [r5, #0x2e0]
-    strb r4, [r5, #0x374]
-    strb r4, [r5, #0x375]
-    strb r4, [r5, #0x2d8]
-    strb r4, [r5, #0x2d9]
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 const FieldRect *CUtilGame::getFieldAreaRect(int areaIdx)
 {
-    (void)areaIdx;
-    return NULL;
+    switch (areaIdx) {
+    case 3:
+        return (const FieldRect *)((u8 *)this + 0x0C);
+    case 4:
+        return (const FieldRect *)((u8 *)this + 0x1C);
+    case 6:
+        return (const FieldRect *)((u8 *)this + 0x5C);
+    case 5:
+    case 7:
+        return (const FieldRect *)((u8 *)this + 0x4C);
+    case 8:
+        return (const FieldRect *)((u8 *)this + 0x2C);
+    case 9:
+        return (const FieldRect *)((u8 *)this + 0x3C);
+    case 10:
+        return (const FieldRect *)&gFieldBounds;
+    default:
+        return NULL;
+    }
 }
-#else
-asm const FieldRect *CUtilGame::getFieldAreaRect(int areaIdx)
-{
-    cmp r1, #0xa
-    addls pc, pc, r1, lsl #2
-    b gfar_L8
-gfar_L0:
-    b gfar_L8
-    b gfar_L8
-    b gfar_L8
-    b gfar_L1
-    b gfar_L2
-    b gfar_L4
-    b gfar_L3
-    b gfar_L4
-    b gfar_L5
-    b gfar_L6
-    b gfar_L7
-gfar_L1:
-    add r0, r0, #0xc
-    bx lr
-gfar_L2:
-    add r0, r0, #0x1c
-    bx lr
-gfar_L3:
-    add r0, r0, #0x5c
-    bx lr
-gfar_L4:
-    add r0, r0, #0x4c
-    bx lr
-gfar_L5:
-    add r0, r0, #0x2c
-    bx lr
-gfar_L6:
-    add r0, r0, #0x3c
-    bx lr
-gfar_L7:
-    ldr r0, =gFieldBounds
-    bx lr
-gfar_L8:
-    mov r0, #0
-    bx lr
-}
-#endif
 
-#ifdef NONMATCHING
+#pragma optimization_level 2
 fx32 *CUtilGame::getFieldAreaBounds(int areaType, int sideIdx)
 {
-    (void)areaType; (void)sideIdx;
-    return NULL;
+    switch (areaType) {
+    case 1:
+        return (fx32 *)((u8 *)gFieldAreaRects + sideIdx * 0x10);
+    case 2:
+        return (fx32 *)((u8 *)&gGoalAreaAway + sideIdx * 0x10);
+    default:
+        return (fx32 *)this->getFieldAreaRect(areaType);
+    }
 }
-#else
-asm fx32 *CUtilGame::getFieldAreaBounds(int areaType, int sideIdx)
-{
-    stmfd sp!, {r3, lr}
-    cmp r1, #1
-    beq gfab_L0
-    cmp r1, #2
-    beq gfab_L1
-    b gfab_L2
-gfab_L0:
-    ldr r0, =gFieldAreaRects
-    add r0, r0, r2, lsl #4
-    ldmfd sp!, {r3, pc}
-gfab_L1:
-    ldr r0, =gGoalAreaAway
-    add r0, r0, r2, lsl #4
-    ldmfd sp!, {r3, pc}
-gfab_L2:
-    bl _ZN9CUtilGame16getFieldAreaRectEi
-    ldmfd sp!, {r3, pc}
-}
-#endif
+#pragma optimization_level reset
 
 #ifdef NONMATCHING
 void CUtilGame::updateMatchFeverTimers(void)
@@ -1778,72 +1600,35 @@ raft_L1:
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isCutsceneActive(void)
 {
-    u8 mode = gGameData[0x8F];
-    return (mode == 0x0D || mode == 0x0C);
+    BOOL isCutscene = (gGameData[0x8F] == 13 || gGameData[0x8F] == 12);
+    return isCutscene ? TRUE : FALSE;
 }
-#else
-asm BOOL CUtilGame::isCutsceneActive(void)
-{
-    ldr r0, =gGameData
-    mov r1, #1
-    ldrb r0, [r0, #0x8f]
-    cmp r0, #0xd
-    cmpne r0, #0xc
-    movne r1, #0
-    mov r0, #1
-    cmp r1, #0
-    moveq r0, #0
-    bx lr
-}
-#endif
 
 BOOL CUtilGame::isTeamFeverTimerPositive(int teamIdx)
 {
     return this->teamFeverTimer[teamIdx] > 0;
 }
 
-#ifdef NONMATCHING
+#pragma opt_propagation off
 int CUtilGame::getFeverGaugeLevel(int teamIdx)
 {
-    if (!isTeamFeverTimerPositive(teamIdx)) {
+    if (!this->isTeamFeverTimerPositive(teamIdx)) {
         return 0;
     }
-    int level = (this->teamFeverTimer[teamIdx] + this->feverStageFrames - 1) / this->feverStageFrames;
+    int rem = this->teamFeverTimer[teamIdx];
+    int stage = this->feverStageFrames;
+    int level = (rem + stage - 1) / stage;
     if (level < 0) {
         return 0;
     }
     if (level > 7) {
-        return 7;
+        level = 7;
     }
     return level;
 }
-#else
-asm int CUtilGame::getFeverGaugeLevel(int teamIdx)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r5, r0
-    mov r4, r1
-    bl _ZN9CUtilGame24isTeamFeverTimerPositiveEi
-    cmp r0, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, pc}
-    add r0, r5, r4, lsl #2
-    ldr r0, [r0, #0x270]
-    ldr r1, [r5, #8]
-    add r0, r0, r1
-    sub r0, r0, #1
-    bl _s32_div_f
-    cmp r0, #0
-    movlt r0, #0
-    ldmltfd sp!, {r3, r4, r5, pc}
-    cmp r0, #7
-    movgt r0, #7
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
+#pragma opt_propagation reset
 
 int CUtilGame::getTeamFeverRemainingFrames(int teamIdx)
 {
@@ -1874,42 +1659,20 @@ void CUtilGame::setTeamFeverFrames(int teamIdx, int frames)
     }
 }
 
-#ifdef NONMATCHING
 BOOL CUtilGame::startTeamFever(int teamIdx)
 {
-    (void)teamIdx;
-    return FALSE;
+    if (this->teamFeverUsedCount[teamIdx] >= 1) {
+        return FALSE;
+    }
+    if (teamIdx == GetUserTeamIdx()) {
+        if (this->matchFlag374 != 0) {
+            this->matchFlag375 = 1;
+        }
+    }
+    this->teamFeverUsedCount[teamIdx]++;
+    this->teamFeverTimer[teamIdx] = this->feverMaxFrames;
+    return TRUE;
 }
-#else
-asm BOOL CUtilGame::startTeamFever(int teamIdx)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r6, r0
-    add r0, r6, #0xda
-    mov r5, r1
-    add r4, r0, #0x200
-    ldrb r0, [r4, r5]
-    cmp r0, #1
-    movhs r0, #0
-    ldmhsfd sp!, {r4, r5, r6, pc}
-    bl _Z14GetUserTeamIdxv
-    cmp r5, r0
-    bne stf_L0
-    ldrb r0, [r6, #0x374]
-    cmp r0, #0
-    movne r0, #1
-    strneb r0, [r6, #0x375]
-stf_L0:
-    ldrb r2, [r4, r5]
-    add r1, r6, r5, lsl #2
-    mov r0, #1
-    add r2, r2, #1
-    strb r2, [r4, r5]
-    ldr r2, [r6, #4]
-    str r2, [r1, #0x270]
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 BOOL CUtilGame::startWirelessTeamFever(int teamIdx, int aid)
@@ -1966,34 +1729,17 @@ swtf_L3:
 }
 #endif
 
-#ifdef NONMATCHING
 void CUtilGame::endTeamFever(int teamIdx)
 {
-    (void)teamIdx;
+    if (teamIdx == GetUserTeamIdx()) {
+        if (this->matchFlag374 != 0) {
+            this->matchFlag374 = 0;
+            this->matchFlag375 = 0;
+        }
+    }
+    this->teamFeverTimer[teamIdx] = 0;
+    this->teamFeverActive[teamIdx] = 0;
 }
-#else
-asm void CUtilGame::endTeamFever(int teamIdx)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r4, r1
-    mov r5, r0
-    bl _Z14GetUserTeamIdxv
-    cmp r4, r0
-    bne etf_L0
-    ldrb r0, [r5, #0x374]
-    cmp r0, #0
-    movne r0, #0
-    strneb r0, [r5, #0x374]
-    strneb r0, [r5, #0x375]
-etf_L0:
-    add r0, r5, r4, lsl #2
-    mov r1, #0
-    str r1, [r0, #0x270]
-    add r0, r5, r4
-    strb r1, [r0, #0x2d8]
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
 
 void CUtilGame::setTeamFeverActive(int teamIdx, u8 active)
 {
@@ -2022,10 +1768,22 @@ void CUtilGame::setUnitAngleAndDir(Unit *unit, u16 angle)
 }
 
 #ifdef NONMATCHING
+#pragma optimization_level 2
 void CUtilGame::resetAllFieldUnitsToIdle(void)
 {
-
+    if (this->isEventPlaying()) {
+        return;
+    }
+    for (int i = 0; i < 32; i++) {
+        Unit *u = GetUnit(i);
+        if (u != NULL && u->isOnField()) {
+            this->setUnitThinkTarget(u, 0, -1, 0, 0, 0);
+            g3DFieldSprite->setUnitMotion(u, 0, u->fieldPresence->direction, FALSE);
+        }
+    }
+    this->updateFieldUnits(1, 0);
 }
+#pragma optimization_level reset
 #else
 asm void CUtilGame::resetAllFieldUnitsToIdle(void)
 {

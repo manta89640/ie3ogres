@@ -174,6 +174,8 @@ struct MatchEventSyncRecord {
     u32 eventFlags;
     s16 eventParam;
     u8 eventType;
+    u8 eventReserved;
+    u8 eventPhase;
 };
 
 struct SPkState {
@@ -315,8 +317,8 @@ public:
     void markReplayAborted(void);
     FieldPos *getUnitTeamBasePosPtr(Unit *unit);
     BOOL isUnitEligibleForClear(Unit *unit);
-    BOOL isTeamInOwnHalf(int teamIdx);
-    BOOL isUnitInOwnPenaltyBox(Unit *unit);
+    void isTeamInOwnHalf(int teamIdx);
+    void isUnitInOwnPenaltyBox(Unit *unit);
     void setFieldScrollBounds(int minX, int maxX, int minY, int maxY);
     fx32 calcSegmentPointCross(const fx32 *seg, const FieldPos *pt);
     void resetMatchClockFrozen(void);
