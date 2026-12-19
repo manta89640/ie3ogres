@@ -403,7 +403,7 @@
 .public _ZN13CWirelessUtil11setSyncModeEi
 .public _ZN9CUtilGame16getShootTeamFlagEi
 .public gScreenFades
-.public FUN_ov126_0212cbdc
+.public _ZN9CUtilGame18launchGoalKickBallEv
 .public _ZN9CUtilGame23sampleBallTrajectoryArcEP8FieldPosiP9BallStatei
 .public _ZN4Unit13isStatusFlag2Ev
 .public _ZN4Unit10getTeamIdxEv
@@ -438,7 +438,7 @@
 .public _ZN9CUtilGame17setUnitOffensePosEill
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public FUN_ov132_02159aa4
-.public unk_0209A80C
+.public gGoalAreaBounds
 .public FUN_ov132_021454b4
 .public _ZN9CUtilGame15launchShootBallElliiiii
 .public FUN_ov132_0213be70
@@ -476,7 +476,7 @@
 .public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public _ZN9CUtilGame17setShootTargetPosEll
 .public FUN_ov132_021452f8
-.public FUN_ov132_021408a4
+.public _ZN9CUtilGame19calcPassTargetErrorEP4Unit
 .public _ZN4Unit20getActiveWirelessAidEv
 .public _ZN9CUtilGame15stopAndFaceBallEP4Unit
 .public _ZN11CLogicThink17getTacticsCmdInfoEm

@@ -62,3 +62,5 @@ there are many ways to contribute to this project:
 
 - `CUtilGame::isBallBounceableGround`, `CUtilGame::isBallPassGroundType`, `CUtilGame::isBallClearOrThrowGround` (`src/match/CUtilGameBallParams.cpp`, `overlay126`): 3 of 17 functions under `NONMATCHING` (bitmask-switch codegen; 14/17 matched 100% in pure C++).
 - `CUtilGame::updateFreeBallFlight`, `CUtilGame::updateSimpleBallFlight`, `CUtilGame::checkLooseBallPickup` (`src/match/CUtilGameBallStep.cpp`, `overlay126`): 3 of 5 functions under `NONMATCHING` (`updateBallMain` and `checkBallOrEncountInteraction` matched 100% in pure C++).
+
+- `CUtilGame::calcPassInterceptPoint`, `CUtilGame::launchPassBall`, `CUtilGame::checkBallGoalCross`, `CUtilGame::launchClearBall`, `CUtilGame::launchThrowInBall`, `CUtilGame::launchShootBall`, `CUtilGame::launchCornerKickBall`, `CUtilGame::launchGoalKickBall`, `CUtilGame::launchBall`, `CUtilGame::setupShootRecordNow` (`src/match/CUtilGameBallLaunch.cpp`, `overlay126`): 10 of 13 functions under `NONMATCHING` (`calcPassLaunchSpeedAndElev`, `AngleToDiagonalDirection`, `handleBallGoalCross` matched 100% in pure C++). Completes 100% of `overlay126` `.text`.

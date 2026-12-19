@@ -18546,7 +18546,7 @@ _020CC624:
 	ldr r1, [r1, r12, lsl #3]
 	ldr r2, [r2, #4]
 	mov r3, r4
-	bl FUN_ov126_0212cbdc
+	bl _ZN9CUtilGame18launchGoalKickBallEv
 	str r6, [sp]
 	add r9, sp, #0x18
 	ldr r0, [r8]
@@ -21540,7 +21540,7 @@ _020CF0E4: .word gBall
 _020CF0E8: .word gUtilGame
 _020CF0EC: .word gAudioPlayer
 _020CF0F0: .word gGameData
-_020CF0F4: .word unk_0209A80C
+_020CF0F4: .word gGoalAreaBounds
 	arm_func_end FUN_ov1_020ceea0
 
 	arm_func_start FUN_ov1_020cf0f8
@@ -25495,7 +25495,7 @@ _020D28CC:
 	ldr r2, [r3, #0x20]
 	ldr r0, [r6]
 	ldr r3, [r3, #0x24]
-	bl FUN_ov132_021408a4
+	bl _ZN9CUtilGame19calcPassTargetErrorEP4Unit
 	cmp r0, #0
 	beq _020D29A8
 _020D2950:

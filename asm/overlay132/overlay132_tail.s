@@ -5,7 +5,7 @@
 .public FUN_ov132_0213ae24
 .public FUN_ov132_0213b9e8
 .public FUN_ov132_0213bab8
-.public FUN_ov132_0213bdec
+.public _ZN9CUtilGame17isGoalKeeperReadyEP4Unit
 .public _ZN9CUtilGame22invalidateOffsideLinesEv
 .public FUN_ov132_0213be3c
 .public FUN_ov132_0213c158
@@ -2937,8 +2937,8 @@ _ZN9CUtilGame18isGoalHistoryDirtyEv: ; 0x02143C9C
 	bx lr
 	arm_func_end _ZN9CUtilGame18isGoalHistoryDirtyEv
 
-	arm_func_start FUN_ov132_02143ca4
-FUN_ov132_02143ca4: ; 0x02143CA4
+	arm_func_start _ZN9CUtilGame18getTeamOnPitchSideEi
+_ZN9CUtilGame18getTeamOnPitchSideEi: ; 0x02143CA4
 	cmp r1, #0
 	ldreq r0, _02143CCC ; =0x020A0640
 	ldreqb r0, [r0, #0x9a]
@@ -2950,7 +2950,7 @@ FUN_ov132_02143ca4: ; 0x02143CA4
 	movne r0, #0
 	bx lr
 _02143CCC: .word gGameData
-	arm_func_end FUN_ov132_02143ca4
+	arm_func_end _ZN9CUtilGame18getTeamOnPitchSideEi
 
 	arm_func_start _ZN9CUtilGame16getTeamPitchSideEi
 _ZN9CUtilGame16getTeamPitchSideEi: ; 0x02143CD0
@@ -3208,7 +3208,7 @@ _0214403C:
 	mov r0, r11
 	add r1, sp, #0x20
 	mov r2, r10
-	bl FUN_0203fdf0
+	bl _Z20IsPointInsideGoalBoxll
 	cmp r0, #0
 	beq _0214408C
 	mov r0, r9
@@ -7303,7 +7303,7 @@ _021475BC: .word ov132_02160374
 _021475C0: .word ov132_0216038C
 _021475C4: .word ov132_021603A4
 _021475C8: .word ov132_021603BC
-_021475CC: .word unk_0209A80C
+_021475CC: .word gGoalAreaBounds
 _021475D0: .word gBall
 _021475D4: .word unk_0209A81C
 _021475D8: .word 0x51EB851F
@@ -10441,7 +10441,7 @@ _0214A030:
 	str r1, [sp, #8]
 	mov r3, r8
 	ldmia r6, {r1, r2}
-	bl FUN_ov126_0212cbdc
+	bl _ZN9CUtilGame18launchGoalKickBallEv
 	ldrb r1, [sp, #0x7c]
 	mov r0, r7
 	bl _ZN9CUtilGame22isBallBounceableGroundEi
@@ -10688,8 +10688,8 @@ _0214A43C: .word 0x000001F6
 _0214A440: .word gLogicThink
 	arm_func_end FUN_ov132_0214a270
 
-	arm_func_start FUN_ov132_0214a444
-FUN_ov132_0214a444: ; 0x0214A444
+	arm_func_start _ZN9CUtilGame19notifyBallKickEventEi
+_ZN9CUtilGame19notifyBallKickEventEi: ; 0x0214A444
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #8
 	mov r10, r0
@@ -10752,7 +10752,7 @@ _0214A504:
 _0214A52C:
 	mov r1, #0
 _0214A530:
-	bl FUN_ov132_02143ca4
+	bl _ZN9CUtilGame18getTeamOnPitchSideEi
 	mov r2, r0
 	mov r0, r10
 	mov r1, r9
@@ -10874,7 +10874,7 @@ _0214A6F8: .word 0x000001F5
 _0214A6FC: .word gPlayScreenCtx
 _0214A700: .word 0x0000191F
 _0214A704: .word 0x00005044
-	arm_func_end FUN_ov132_0214a444
+	arm_func_end _ZN9CUtilGame19notifyBallKickEventEi
 
 	arm_func_start FUN_ov132_0214a708
 FUN_ov132_0214a708: ; 0x0214A708
@@ -12185,7 +12185,7 @@ _0214B920:
 	mov r1, r5
 	mov r2, r11
 	add r3, sp, #0xc
-	bl FUN_020404dc
+	bl _Z18CalcAngleDiffShorttt
 	cmp r0, #0
 	beq _0214BA34
 	mov r0, r10
@@ -12680,7 +12680,7 @@ FUN_ov132_0214c034: ; 0x0214C034
 	str r3, [sp, #8]
 	str r12, [sp, #4]
 	str r12, [sp, #0xc]
-	bl FUN_01ff852c
+	bl _ZN9CUtilGame18updateBallSpinRateEv
 	cmp r0, #0
 	ldrne r1, [r10, #0xc]
 	addne sp, sp, #0x20
@@ -12722,7 +12722,7 @@ _0214C144:
 	str r12, [sp, #4]
 	str lr, [sp, #8]
 	str r12, [sp, #0xc]
-	bl FUN_01ff852c
+	bl _ZN9CUtilGame18updateBallSpinRateEv
 	cmp r0, #0
 	ldrne r1, [r10, #4]
 	addne sp, sp, #0x20
@@ -12812,7 +12812,7 @@ _0214C2B4:
 	str r3, [sp, #4]
 	str r7, [sp, #8]
 	str r5, [sp, #0xc]
-	bl FUN_0203fdf0
+	bl _Z20IsPointInsideGoalBoxll
 	cmp r0, #0
 	ldrne r1, [r4]
 	addne sp, sp, #0x20
@@ -12835,7 +12835,7 @@ _0214C30C:
 	str r3, [sp, #4]
 	str r7, [sp, #8]
 	str r5, [sp, #0xc]
-	bl FUN_0203fdf0
+	bl _Z20IsPointInsideGoalBoxll
 	cmp r0, #0
 	addne sp, sp, #0x20
 	movne r0, #1
@@ -12855,7 +12855,7 @@ _0214C358:
 	str r7, [sp, #4]
 	str r6, [sp, #8]
 	str r7, [sp, #0xc]
-	bl FUN_0203fdf0
+	bl _Z20IsPointInsideGoalBoxll
 	cmp r0, #0
 	ldrne r1, [r4, #4]
 	addne sp, sp, #0x20
@@ -12878,7 +12878,7 @@ _0214C3B0:
 	str r7, [sp, #4]
 	str r6, [sp, #8]
 	str r7, [sp, #0xc]
-	bl FUN_0203fdf0
+	bl _Z20IsPointInsideGoalBoxll
 	cmp r0, #0
 	ldrne r1, [r4, #0xc]
 	addne sp, sp, #0x20
@@ -13021,7 +13021,7 @@ FUN_ov132_0214c504: ; 0x0214C504
 	str r5, [sp, #8]
 	str r3, [sp, #0xc]
 	mov r4, #0
-	bl FUN_01ff852c
+	bl _ZN9CUtilGame18updateBallSpinRateEv
 	cmp r0, #0
 	moveq r0, r4
 	movne r0, #1
@@ -13924,7 +13924,7 @@ _0214D27C:
 	str r4, [sp, #8]
 	str r5, [sp, #0xc]
 	str r4, [sp, #0x10]
-	bl FUN_01ff852c
+	bl _ZN9CUtilGame18updateBallSpinRateEv
 	cmp r0, #0
 	bne _0214D308
 	ldr r2, [r9, #0x84]
@@ -13979,7 +13979,7 @@ FUN_ov132_0214d320: ; 0x0214D320
 	str r12, [sp, #0x14]
 	str r6, [sp, #0x18]
 	str r5, [sp, #0x1c]
-	bl FUN_01ff852c
+	bl _ZN9CUtilGame18updateBallSpinRateEv
 	add sp, sp, #0x20
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0214D3B0: .word FX_SinCosTable_
@@ -15835,7 +15835,7 @@ _0214EDE8:
 	str lr, [sp, #4]
 	str r12, [sp, #8]
 	str lr, [sp, #0xc]
-	bl FUN_0203fdf0
+	bl _Z20IsPointInsideGoalBoxll
 	cmp r0, #0
 	addne sp, sp, #0x10
 	movne r0, #1
@@ -15850,7 +15850,7 @@ _0214EDE8:
 	str lr, [sp, #4]
 	str r12, [sp, #8]
 	str lr, [sp, #0xc]
-	bl FUN_0203fdf0
+	bl _Z20IsPointInsideGoalBoxll
 	cmp r0, #0
 	addne sp, sp, #0x10
 	movne r0, #1
@@ -15865,7 +15865,7 @@ _0214EDE8:
 	str r3, [sp, #4]
 	str r12, [sp, #8]
 	str lr, [sp, #0xc]
-	bl FUN_0203fdf0
+	bl _Z20IsPointInsideGoalBoxll
 	cmp r0, #0
 	addne sp, sp, #0x10
 	movne r0, #1
@@ -15878,7 +15878,7 @@ _0214EDE8:
 	str r3, [sp, #4]
 	str r12, [sp, #8]
 	str lr, [sp, #0xc]
-	bl FUN_0203fdf0
+	bl _Z20IsPointInsideGoalBoxll
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov132_0214ed38
@@ -16554,7 +16554,7 @@ FUN_ov132_0214f7f0: ; 0x0214F7F0
 	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	mov r6, r0
 	mov r0, r10
-	bl FUN_ov132_0213bdec
+	bl _ZN9CUtilGame17isGoalKeeperReadyEP4Unit
 	ldr r0, _0214FB44 ; =gLogicThink
 	ldrb r0, [r0, #0x887]
 	cmp r0, #0
@@ -16963,7 +16963,7 @@ _0214FE04:
 	cmp r5, #5
 	blt _0214FE04
 	mov r0, r4
-	bl FUN_ov132_0213bdec
+	bl _ZN9CUtilGame17isGoalKeeperReadyEP4Unit
 	mov r0, r4
 	bl FUN_ov132_0213be3c
 	ldmfd sp!, {r4, r5, r6, pc}
@@ -17360,7 +17360,7 @@ _02150398:
 	mov r1, r7
 	mov r2, r9
 	mov r3, #0x78
-	bl FUN_ov126_0212c1cc
+	bl _ZN9CUtilGame17launchThrowInBallEv
 	cmp r0, #0
 	beq _021503F0
 	mov r0, r6
@@ -17704,7 +17704,7 @@ _02150858:
 	ldrsh r1, [r11, #0x94]
 	mov r0, r4
 	mov r2, #6
-	bl FUN_ov132_02152ec4
+	bl _ZN9CUtilGame22startShootCameraEffectEi
 	mov r0, r4
 	mov r1, r11
 	mov r2, #0x3c
@@ -18180,7 +18180,7 @@ _02150F34:
 	mov r0, r6
 	mov r3, #0x32
 	str r5, [sp]
-	bl FUN_ov126_0212c1cc
+	bl _ZN9CUtilGame17launchThrowInBallEv
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -18465,7 +18465,7 @@ _02151368:
 	mov r0, r6
 	mov r3, #0x1e
 	str r5, [sp]
-	bl FUN_ov126_0212c1cc
+	bl _ZN9CUtilGame17launchThrowInBallEv
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -19626,7 +19626,7 @@ FUN_ov132_021522a4: ; 0x021522A4
 	ldrsh r1, [r4, #0x94]
 	mov r0, r5
 	mov r2, #3
-	bl FUN_ov132_02152ec4
+	bl _ZN9CUtilGame22startShootCameraEffectEi
 	add sp, sp, #0x18
 	mov r0, r6
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -19672,7 +19672,7 @@ _02152480:
 	ldrsh r1, [r4, #0x94]
 	mov r0, r5
 	mov r2, #3
-	bl FUN_ov132_02152ec4
+	bl _ZN9CUtilGame22startShootCameraEffectEi
 	mov r0, r5
 	mov r1, #4
 	bl _ZN9CUtilGame16getFieldAreaRectEi
@@ -20270,7 +20270,7 @@ _02152D24:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldrsh r1, [r7, #0x94]
 	mov r0, r4
-	bl FUN_ov132_02152ec4
+	bl _ZN9CUtilGame22startShootCameraEffectEi
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov132_02152ca8
@@ -20327,7 +20327,7 @@ FUN_ov132_02152d44: ; 0x02152D44
 	ldrsh r1, [r0, #0x94]
 	mov r0, r4
 	mov r2, #2
-	bl FUN_ov132_02152ec4
+	bl _ZN9CUtilGame22startShootCameraEffectEi
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _02152E18: .word gBall
@@ -20389,8 +20389,8 @@ _ZN9CUtilGame20resetPassTargetStateEv: ; 0x02152EB0
 	bx lr
 	arm_func_end _ZN9CUtilGame20resetPassTargetStateEv
 
-	arm_func_start FUN_ov132_02152ec4
-FUN_ov132_02152ec4: ; 0x02152EC4
+	arm_func_start _ZN9CUtilGame22startShootCameraEffectEi
+_ZN9CUtilGame22startShootCameraEffectEi: ; 0x02152EC4
 	stmfd sp!, {r4, r5, r6, lr}
 	ldr r3, _02152EFC ; =gLogicThink
 	mov r6, r0
@@ -20406,7 +20406,7 @@ FUN_ov132_02152ec4: ; 0x02152EC4
 	bl FUN_ov132_02152f00
 	ldmfd sp!, {r4, r5, r6, pc}
 _02152EFC: .word gLogicThink
-	arm_func_end FUN_ov132_02152ec4
+	arm_func_end _ZN9CUtilGame22startShootCameraEffectEi
 
 	arm_func_start FUN_ov132_02152f00
 FUN_ov132_02152f00: ; 0x02152F00
@@ -24182,7 +24182,7 @@ _02156648:
 	bl _Z16GetUnitPitchSideP4Unit
 	mov r1, r0
 	mov r0, r8
-	bl FUN_ov132_02143ca4
+	bl _ZN9CUtilGame18getTeamOnPitchSideEi
 	mov r1, r0
 	mov r0, r8
 	bl _ZN9CUtilGame15getPkGoalkeeperEi
@@ -24386,7 +24386,7 @@ FUN_ov132_021568d8: ; 0x021568D8
 	beq _02156974
 	mov r0, r4
 	mov r1, r5
-	bl FUN_0204ac4c
+	bl _ZN11CLogicThink18getShootCommandIdxEP4Unit
 	cmp r0, #0
 	beq _02156974
 	ldr r1, [r5, #0x84]
@@ -25643,7 +25643,7 @@ _ZN9CUtilGame24isSpecialShootAnimActiveEv: ; 0x02157AA4
 	mov r2, r8
 	mov r3, r6
 	str r10, [sp]
-	bl FUN_ov126_0212c040
+	bl _ZN9CUtilGame15launchClearBallEv
 	cmp r0, #0
 	movne r9, r8
 	bne _02157B4C
@@ -25652,7 +25652,7 @@ _ZN9CUtilGame24isSpecialShootAnimActiveEv: ; 0x02157AA4
 	mov r2, r6
 	mov r3, r6
 	str r10, [sp]
-	bl FUN_ov126_0212c040
+	bl _ZN9CUtilGame15launchClearBallEv
 	cmp r0, #0
 	movne r9, r6
 	movne r6, r8
@@ -25672,12 +25672,12 @@ _02157B4C:
 	beq _02157B94
 	mov r0, r7
 	mov r1, r6
-	bl FUN_ov132_02143ca4
+	bl _ZN9CUtilGame18getTeamOnPitchSideEi
 	mov r3, r0
 	mov r0, r7
 	mov r1, r4
 	mov r2, #0x11
-	bl FUN_ov132_0214a444
+	bl _ZN9CUtilGame19notifyBallKickEventEi
 	b _02157C10
 _02157B94:
 	cmp r5, #0
@@ -25710,7 +25710,7 @@ _02157BDC:
 _02157BF4:
 	mov r0, r7
 	mov r1, r6
-	bl FUN_ov132_02143ca4
+	bl _ZN9CUtilGame18getTeamOnPitchSideEi
 	b _02157BB4
 _02157C04:
 	add sp, sp, #8
@@ -26501,13 +26501,13 @@ FUN_ov132_02158664: ; 0x02158664
 	str r0, [sp, #8]
 	str lr, [sp, #0x10]
 	str r12, [sp, #0x14]
-	bl FUN_020404dc
+	bl _Z18CalcAngleDiffShorttt
 	cmp r0, #0
 	beq _0215878C
 	add r1, sp, #8
 	add r2, sp, #0
 	mov r0, r4
-	bl FUN_01ff852c
+	bl _ZN9CUtilGame18updateBallSpinRateEv
 	cmp r0, #0
 	beq _0215878C
 	ldr r2, [sp, #4]
@@ -26983,7 +26983,7 @@ _02158D98:
 	ldr r0, [r0]
 	ldr r1, [r1, #4]
 	add r3, sp, #0x1c
-	bl FUN_020404dc
+	bl _Z18CalcAngleDiffShorttt
 	cmp r0, #0
 	beq _02158DEC
 	ldr r0, [sp, #8]
@@ -29518,7 +29518,7 @@ FUN_ov132_0215aef4: ; 0x0215AEF4
 	strle r4, [sp]
 	ldr r1, [sp]
 	ldr r0, [r0]
-	bl FUN_ov132_02143ca4
+	bl _ZN9CUtilGame18getTeamOnPitchSideEi
 	b _0215AFA8
 _0215AF90:
 	cmp r0, #1
@@ -32091,7 +32091,7 @@ _0215D208:
 	ldr r0, [r7]
 	mov r3, #0x16
 	ldmia r8, {r1, r2}
-	bl FUN_ov126_0212cbdc
+	bl _ZN9CUtilGame18launchGoalKickBallEv
 	ldrh r3, [sp, #0x7a]
 	ldr r0, [r7]
 	ldr r1, [r9, #0x84]

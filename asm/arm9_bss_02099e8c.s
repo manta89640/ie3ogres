@@ -528,8 +528,8 @@ unk_0209A7F4:
 	.global gFieldBounds
 gFieldBounds:
 	.space 0x10
-	.global unk_0209A80C
-unk_0209A80C:
+	.global gGoalAreaBounds
+gGoalAreaBounds:
 	.space 0x10
 	.global unk_0209A81C
 unk_0209A81C:

@@ -3,8 +3,8 @@
 	.include "/include/arm9_0203fb5c.inc"
 
     .text
-	arm_func_start FUN_0203fb5c
-FUN_0203fb5c: ; 0x0203FB5C
+	arm_func_start _Z18ClampCoordToBoundsll
+_Z18ClampCoordToBoundsll: ; 0x0203FB5C
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -35,7 +35,7 @@ FUN_0203fb5c: ; 0x0203FB5C
 	str r0, [r5, #0xc]
 	ldmfd sp!, {r3, r4, r5, pc}
 _0203FBD0: .word FX_SinCosTable_
-	arm_func_end FUN_0203fb5c
+	arm_func_end _Z18ClampCoordToBoundsll
 
 	arm_func_start FUN_0203fbd4
 FUN_0203fbd4: ; 0x0203FBD4
@@ -180,14 +180,14 @@ _0203FCDC:
 	add r1, sp, #0
 	str r8, [sp]
 	str r7, [sp, #4]
-	bl FUN_01ff852c
+	bl _ZN9CUtilGame18updateBallSpinRateEv
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0203FDEC: .word FX_SinCosTable_
 	arm_func_end FUN_0203fc98
 
-	arm_func_start FUN_0203fdf0
-FUN_0203fdf0: ; 0x0203FDF0
+	arm_func_start _Z20IsPointInsideGoalBoxll
+_Z20IsPointInsideGoalBoxll: ; 0x0203FDF0
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r10, r0
 	ldr r0, [r10]
@@ -256,7 +256,7 @@ _0203FEC8:
 	mov r2, r6
 	mov r3, r9
 	ldmia r10, {r0, r1}
-	bl FUN_020404dc
+	bl _Z18CalcAngleDiffShorttt
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -266,7 +266,7 @@ _0203FEC8:
 	ldr r1, [r10, #0xc]
 	mov r3, r9
 	mov r2, r2, lsr #0x10
-	bl FUN_020404dc
+	bl _Z18CalcAngleDiffShorttt
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -398,7 +398,7 @@ _02040100:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02040110: .word 0x00007FFF
 _02040114: .word FX_SinCosTable_
-	arm_func_end FUN_0203fdf0
+	arm_func_end _Z20IsPointInsideGoalBoxll
 
 	arm_func_start _Z20GetOppositePitchSidei
 _Z20GetOppositePitchSidei: ; 0x02040118
@@ -449,7 +449,7 @@ _Z17GetTeamGoalBoundsi: ; 0x02040170
 	ldr r1, _02040184 ; =0x0209A80C
 	add r0, r1, r0, lsl #4
 	ldmfd sp!, {r3, pc}
-_02040184: .word unk_0209A80C
+_02040184: .word gGoalAreaBounds
 	arm_func_end _Z17GetTeamGoalBoundsi
 
 	arm_func_start _Z14GetPenaltyAreai
@@ -723,8 +723,8 @@ _Z18InvalidateFieldPosPv: ; 0x020404CC
 	bx lr
 	arm_func_end _Z18InvalidateFieldPosPv
 
-	arm_func_start FUN_020404dc
-FUN_020404dc: ; 0x020404DC
+	arm_func_start _Z18CalcAngleDiffShorttt
+_Z18CalcAngleDiffShorttt: ; 0x020404DC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r7, r3
@@ -749,7 +749,7 @@ FUN_020404dc: ; 0x020404DC
 	bl FUN_020408d8
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_020404dc
+	arm_func_end _Z18CalcAngleDiffShorttt
 
 	arm_func_start FUN_0204053c
 FUN_0204053c: ; 0x0204053C

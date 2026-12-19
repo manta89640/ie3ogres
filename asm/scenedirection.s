@@ -12739,7 +12739,7 @@ _0203B1C4:
 	ldr r0, [r8]
 	mov r1, r1, asr #0x18
 	mov r3, r6
-	bl FUN_ov126_0212ca1c
+	bl _ZN9CUtilGame20launchCornerKickBallEv
 	cmp r0, #0
 	beq _0203B204
 	mov r0, r10

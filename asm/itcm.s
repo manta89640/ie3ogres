@@ -3,8 +3,8 @@
 	.include "/include/itcm.inc"
 
 	.section .itcm, 4
-	arm_func_start FUN_01ff852c
-FUN_01ff852c: ; 0x01FF852C
+	arm_func_start _ZN9CUtilGame18updateBallSpinRateEv
+_ZN9CUtilGame18updateBallSpinRateEv: ; 0x01FF852C
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	mov r9, r1
 	mov r10, r0
@@ -147,7 +147,7 @@ _01FF873C:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _01FF8750: .word 0x00007FFF
 _01FF8754: .word FX_SinCosTable_
-	arm_func_end FUN_01ff852c
+	arm_func_end _ZN9CUtilGame18updateBallSpinRateEv
 
 	arm_func_start FUN_01ff8758
 FUN_01ff8758: ; 0x01FF8758
@@ -475,8 +475,8 @@ _01FF8BEC: .word gFieldEnvData
 _01FF8BF0: .word gLogicThink
 	arm_func_end _ZN9CUtilGame23updateSpecialBallEffectEv
 
-	arm_func_start FUN_01ff8bf4
-FUN_01ff8bf4: ; 0x01FF8BF4
+	arm_func_start _ZN9CUtilGame20updateBallTargetMarkEv
+_ZN9CUtilGame20updateBallTargetMarkEv: ; 0x01FF8BF4
 	stmfd sp!, {r3, lr}
 	sub sp, sp, #8
 	ldr r3, [r1, #0x4c]
@@ -497,7 +497,7 @@ FUN_01ff8bf4: ; 0x01FF8BF4
 	bl _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_01ff8bf4
+	arm_func_end _ZN9CUtilGame20updateBallTargetMarkEv
 
 	arm_func_start _ZN9CUtilGame16assignBallToUnitEiiiii
 _ZN9CUtilGame16assignBallToUnitEiiiii: ; 0x01FF8C44
@@ -527,7 +527,7 @@ _ZN9CUtilGame16assignBallToUnitEiiiii: ; 0x01FF8C44
 	mov r1, r4
 	mov r0, r10
 	mov r2, r9
-	bl FUN_01ff8bf4
+	bl _ZN9CUtilGame20updateBallTargetMarkEv
 	ldr r8, [sp, #0x24]
 	cmp r11, #0
 	mov r4, r8
@@ -2585,7 +2585,7 @@ _01FFA9C0:
 	mov r0, r4
 	bl _ZN9CUtilGame20clearPassTargetStateEv
 	mov r0, r4
-	bl FUN_ov132_0213bdec
+	bl _ZN9CUtilGame17isGoalKeeperReadyEP4Unit
 	mov r0, r4
 	bl FUN_ov132_0213be3c
 	mov r0, r4
@@ -3140,8 +3140,8 @@ _ZN9CUtilGame22getSignedForwardOffsetEil: ; 0x01FFB1B0
 	bx lr
 	arm_func_end _ZN9CUtilGame22getSignedForwardOffsetEil
 
-	arm_func_start FUN_01ffb1c0
-FUN_01ffb1c0: ; 0x01FFB1C0
+	arm_func_start _ZN9CUtilGame19calcShootCurveAngleEv
+_ZN9CUtilGame19calcShootCurveAngleEv: ; 0x01FFB1C0
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x10
 	mov r7, r1
@@ -3192,7 +3192,7 @@ _01FFB26C:
 	mov r0, #0
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-	arm_func_end FUN_01ffb1c0
+	arm_func_end _ZN9CUtilGame19calcShootCurveAngleEv
 
 	arm_func_start FUN_01ffb280
 FUN_01ffb280: ; 0x01FFB280
@@ -3303,7 +3303,7 @@ _01FFB3F0:
 	mov r2, r8
 	mov r3, r7
 	str r5, [sp]
-	bl FUN_01ffb1c0
+	bl _ZN9CUtilGame19calcShootCurveAngleEv
 	cmp r0, #0
 	addne sp, sp, #0x14
 	movne r0, #0
@@ -3550,7 +3550,7 @@ _01FFB77C:
 	ldr r3, [sp, #0x14]
 	mov r0, r10
 	stmia sp, {r5, r6, r9}
-	bl FUN_ov132_021408a4
+	bl _ZN9CUtilGame19calcPassTargetErrorEP4Unit
 	cmp r0, #0
 	beq _01FFB8F8
 _01FFB7B0:
@@ -3579,7 +3579,7 @@ _01FFB7E8:
 	mov r0, r10
 	mov r2, r5
 	mov r3, r6
-	bl FUN_01ffb1c0
+	bl _ZN9CUtilGame19calcShootCurveAngleEv
 	cmp r0, #0
 	bne _01FFB8F8
 _01FFB81C:

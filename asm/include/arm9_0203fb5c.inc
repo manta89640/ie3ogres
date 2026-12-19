@@ -1,13 +1,13 @@
 .public FX_SinCosTable_
 .public FX_Atan2Idx
-.public FUN_01ff852c
+.public _ZN9CUtilGame18updateBallSpinRateEv
 .public MI_CpuFill8
 .public FX_Div
 .public _Z16GetUnitPitchSideP4Unit
 .public _Z14GetUnitTeamIdxP4Unit
 .public gGoalAreaHome
 .public gGoalAreaAway
-.public unk_0209A80C
+.public gGoalAreaBounds
 .public unk_0209A85C
 .public unk_0209A84C
 .public unk_0209A884

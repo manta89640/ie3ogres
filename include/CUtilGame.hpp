@@ -244,6 +244,18 @@ public:
     void updateBallGroundShadow(void);
     BOOL isSpecialShootAnimActive(void);
     void updateSpecialBallEffect(void);
+    void calcPassInterceptPoint(void);
+    void launchPassBall(void);
+    void calcPassLaunchSpeedAndElev(fx32 dx, fx32 dy, int passArcType, fx32 *outSpeed, u16 *outElev, int arg6);
+    BOOL checkBallGoalCross(fx32 x, fx32 y, fx32 z, FieldPos *prevPos, int arg5);
+    BOOL handleBallGoalCross(BallState *ball, fx32 *ioX, fx32 *ioY, int sideIdx, int arg5);
+    void launchClearBall(void);
+    void launchThrowInBall(void);
+    void launchCornerKickBall(void);
+    void launchGoalKickBall(void);
+    void setupShootRecordNow(Unit *shooter, Unit *keeper, ShootRecord *rec);
+    fx32 calcBallLaunchSpeed(fx32 dx, fx32 dy, u16 elevAngle, fx32 startZ, int arg5, int arg6, int arg7);
+    int getTeamOnPitchSide(int sideIdx);
     void onBallStopped(void);
     void setBallBounceFlag(int flag);
     int evaluateBallTrapResult(Unit *unit, int arg2);
@@ -668,6 +680,7 @@ BOOL IsTeamAttackingTop(int teamIdx);
 void NotifyMatchBallEvent(int eventType);
 BOOL IsPosInGoalNet(fx32 x, fx32 y, fx32 z);
 u16 ReflectAngleHorizontal(u16 angle, int mode);
+int AngleToDiagonalDirection(u16 angle);
 extern FieldPos gPkSpotPos[2];
 
 class CUtilLogic

@@ -330,7 +330,7 @@
 .public FUN_020571e0
 .public FUN_ov16_02116cb4
 .public FUN_ov16_02116d94
-.public FUN_ov126_0212ca1c
+.public _ZN9CUtilGame20launchCornerKickBallEv
 .public FUN_ov132_02147ec8
 .public _ZN9CUtilGame30updateDribblingBallPosIfMovingEP4Unit
 .public FUN_ov132_02148e5c

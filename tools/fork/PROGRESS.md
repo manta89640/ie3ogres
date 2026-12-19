@@ -80,3 +80,5 @@
 | 2026-12-19 | overlay126/overlay126.s (Ball Physics Update & Wall/Post/Goal Bounce) | match: 5/11 functions matched 100% in pure C++ (`resetBallPhysicsState`, `syncBallRenderPos`, `updateBallPhysicsFrame`, `checkBallPhysicsBound`, `handleBallGoalLineBounce` 556B; 6 under NONMATCHING) | decompile CUtilGameBallUpdate.cpp |
 
 | 2026-12-19 | overlay126/overlay126.s (Ball Parameters & Flight Step) | match: 14/17 pure C++ in `CUtilGameBallParams.cpp` + 2/5 pure C++ in `CUtilGameBallStep.cpp` (`updateBallMain`, `checkBallOrEncountInteraction`) | decompile CUtilGameBallParams.cpp and CUtilGameBallStep.cpp |
+
+| 2026-12-19 | overlay126/overlay126.s (Ball Launch & Pass/Shoot/Set-Piece Kicks — FINAL TU of overlay126) | match: 3/13 pure C++ (`calcPassLaunchSpeedAndElev`, `AngleToDiagonalDirection`, `handleBallGoalCross`), 10 under NONMATCHING; **overlay126 `.text` 100% complete** | decompile CUtilGameBallLaunch.cpp |

@@ -98,7 +98,7 @@
 .public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _Z14GetUnitTeamIdxi
-.public FUN_ov126_0212cbdc
+.public _ZN9CUtilGame18launchGoalKickBallEv
 .public _ZN9CUtilGame23sampleBallTrajectoryArcEP8FieldPosiP9BallStatei
 .public FUN_ov1_020dc44c
 .public FUN_ov1_020dc708

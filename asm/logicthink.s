@@ -1330,8 +1330,8 @@ _0204AC40:
 	ldmfd sp!, {r3, pc}
 	arm_func_end _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii
 
-	arm_func_start FUN_0204ac4c
-FUN_0204ac4c: ; 0x0204AC4C
+	arm_func_start _ZN11CLogicThink18getShootCommandIdxEP4Unit
+_ZN11CLogicThink18getShootCommandIdxEP4Unit: ; 0x0204AC4C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0xc
 	mov r8, #0
@@ -1367,7 +1367,7 @@ _0204AC70:
 	mov r0, r6
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-	arm_func_end FUN_0204ac4c
+	arm_func_end _ZN11CLogicThink18getShootCommandIdxEP4Unit
 
 	arm_func_start _ZN11CLogicThink20selectDribbleBaseCmdEP4Unitii
 _ZN11CLogicThink20selectDribbleBaseCmdEP4Unitii: ; 0x0204ACD4

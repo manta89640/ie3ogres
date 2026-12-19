@@ -44,7 +44,7 @@ void _ZN9CUtilGame18getEventPacketDataEi(void);
 void _ZN9CUtilGame18onPassInterceptedEP4Unit(void);
 void _ZN9CUtilGame18triggerShootBattleEP4UnitS1_(void);
 void _ZN9CUtilGame19calcBallNextStepPosEP9BallStatePlS2_(void);
-void _ZN9CUtilGame19checkBallGoalCrossElllP9FieldPosi(void);
+void _ZN9CUtilGame18checkBallGoalCrossElllP8FieldPosi(void);
 void _ZN9CUtilGame19getActiveUnitRadiusEP4Unit(void);
 void _ZN9CUtilGame19getMatchRuleTargetXEi(void);
 void _ZN9CUtilGame19getMatchRuleTargetYEi(void);
@@ -52,7 +52,7 @@ void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19onShootChainTriggerEP4Unit(void);
 void _ZN9CUtilGame19setupShootRecordNowEP4UnitS1_P11ShootRecord(void);
 void _ZN9CUtilGame20getPossessionTeamIdxEv(void);
-void _ZN9CUtilGame20handleBallGoalCrossEP9BallStatePlS2_ii(void);
+void _ZN9CUtilGame19handleBallGoalCrossEP9BallStatePlS2_ii(void);
 void _ZN9CUtilGame20shouldPlayTrapMotionEi(void);
 void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _ZN9CUtilGame21checkAntiShootBlockEP4UnitP9BallState(void);
@@ -195,7 +195,7 @@ free_L0:
     ldr r1, [sp, #0x24]
     ldr r2, [sp, #0x20]
     ldr r3, [r4, #0x30]
-    bl _ZN9CUtilGame19checkBallGoalCrossElllP9FieldPosi
+    bl _ZN9CUtilGame18checkBallGoalCrossElllP8FieldPosi
     cmp r0, #0
     movne r9, #1
     cmp r9, #0
@@ -207,7 +207,7 @@ free_L0:
     mov r0, r10
     mov r1, r4
     str r7, [sp, #4]
-    bl _ZN9CUtilGame20handleBallGoalCrossEP9BallStatePlS2_ii
+    bl _ZN9CUtilGame19handleBallGoalCrossEP9BallStatePlS2_ii
     cmp r0, #0
     movne r9, r7
 free_L1:
@@ -425,7 +425,7 @@ asm void CUtilGame::updateSimpleBallFlight(void)
     ldr r1, [sp, #0x20]
     ldr r2, [sp, #0x1c]
     ldr r3, [r4, #0x30]
-    bl _ZN9CUtilGame19checkBallGoalCrossElllP9FieldPosi
+    bl _ZN9CUtilGame18checkBallGoalCrossElllP8FieldPosi
     cmp r0, #0
     movne r6, #1
     cmp r6, #0
@@ -436,7 +436,7 @@ asm void CUtilGame::updateSimpleBallFlight(void)
     mov r0, r10
     mov r1, r4
     str r5, [sp, #4]
-    bl _ZN9CUtilGame20handleBallGoalCrossEP9BallStatePlS2_ii
+    bl _ZN9CUtilGame19handleBallGoalCrossEP9BallStatePlS2_ii
 simple_L0:
     mov r0, #1
     stmia sp, {r0, r5}

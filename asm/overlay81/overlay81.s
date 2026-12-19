@@ -2972,7 +2972,7 @@ _0211C838:
 	ldr r1, [r1, r12, lsl #3]
 	ldr r2, [r2, #4]
 	mov r3, r4
-	bl FUN_ov126_0212cbdc
+	bl _ZN9CUtilGame18launchGoalKickBallEv
 	str r6, [sp]
 	add r9, sp, #0x18
 	ldr r0, [r8]

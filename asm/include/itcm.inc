@@ -134,7 +134,7 @@
 .public _ZN9CUtilGame22clearSubstitutionQueueEv
 .public FUN_ov132_02144a10
 .public _ZN9CUtilGame20clearPassTargetStateEv
-.public FUN_ov132_0213bdec
+.public _ZN9CUtilGame17isGoalKeeperReadyEP4Unit
 .public FUN_ov132_0213be3c
 .public _ZN9CUtilGame22invalidateOffsideLinesEv
 .public _ZN9CUtilGame27refreshTeamFormationMetricsEv
@@ -215,7 +215,7 @@
 .public _ZN9CUtilGame12getGoalLineYEil
 .public _ZN9CUtilGame16getUnitPassRangeEP4Unit
 .public _ZN9CUtilGame15getPkGoalkeeperEi
-.public FUN_ov132_021408a4
+.public _ZN9CUtilGame19calcPassTargetErrorEP4Unit
 .public _Z21GetUnitPitchSideByIdxi
 .public _ZN12CDistanceMap15distanceBetweenEP7VecFx32S1_
 .public _ZN12CDistanceMap20distanceBetweenUnitsEP4UnitS1_
