@@ -1,5 +1,5 @@
 .public _ZN4Unit12getRawUnitIdEv
-.public FUN_ov16_020f0728
+.public _Z16AreUnitsSameTeamP4UnitS0_
 .public _ZN4Unit8getSpCmdEi
 .public _ZN4Unit16setSpCmdPartnersEitt
 .public _ZN4Unit12getPartnerNoEii
@@ -13,7 +13,7 @@
 .public unk_020904D8
 .public _ZN4Unit9isOnFieldEv
 .public FUN_ov132_02143088
-.public FUN_ov132_0213f1d8
+.public _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
 .public _Z7GetUniti
 .public _ZN4Unit9getUnitIdEv
 .public gUtilGame

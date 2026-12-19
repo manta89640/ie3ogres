@@ -1042,8 +1042,8 @@ _Z10IsSameTeamii: ; 0x020F06D8
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end _Z10IsSameTeamii
 
-	arm_func_start FUN_ov16_020f0728
-FUN_ov16_020f0728: ; 0x020F0728
+	arm_func_start _Z16AreUnitsSameTeamP4UnitS0_
+_Z16AreUnitsSameTeamP4UnitS0_: ; 0x020F0728
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r1
 	bl _ZN4Unit10getTeamIdxEv
@@ -1054,7 +1054,7 @@ FUN_ov16_020f0728: ; 0x020F0728
 	moveq r0, #1
 	movne r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov16_020f0728
+	arm_func_end _Z16AreUnitsSameTeamP4UnitS0_
 
 	arm_func_start FUN_ov16_020f0750
 FUN_ov16_020f0750: ; 0x020F0750

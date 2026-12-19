@@ -148,7 +148,7 @@ _02049C14:
 	mov r0, r9
 	bne _02049C38
 	mov r1, r5
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	bne _02049C98
 	mov r0, #0
@@ -165,7 +165,7 @@ _02049C38:
 	bne _02049C78
 	mov r0, r9
 	mov r1, r5
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	bne _02049C98
 	mov r0, #0
@@ -175,7 +175,7 @@ _02049C78:
 	bne _02049C98
 	mov r0, r9
 	mov r1, r5
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	movne r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -845,7 +845,7 @@ _0204A55C:
 	mov r1, r4
 	mov r3, r7
 	mov r2, #0xb
-	bl FUN_ov132_0213f1d8
+	bl _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
 	str r0, [sp, #0x14]
 	cmp r0, #0
 	mov r4, #0

@@ -615,8 +615,8 @@ FUN_02040388: ; 0x02040388
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02040388
 
-	arm_func_start FUN_020403a8
-FUN_020403a8: ; 0x020403A8
+	arm_func_start _Z19CalcAngleBetweenPosPKvS0_
+_Z19CalcAngleBetweenPosPKvS0_: ; 0x020403A8
 	stmfd sp!, {r3, lr}
 	ldmia r1, {r2, r12}
 	ldr r1, [r0]
@@ -628,7 +628,7 @@ FUN_020403a8: ; 0x020403A8
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_020403a8
+	arm_func_end _Z19CalcAngleBetweenPosPKvS0_
 
 	arm_func_start FUN_020403d4
 FUN_020403d4: ; 0x020403D4
@@ -1133,15 +1133,15 @@ FUN_020409d4: ; 0x020409D4
 	mov r0, r5
 	mov r1, r8
 	mov r6, r3
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r4, r0
 	mov r0, r5
 	mov r1, r7
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r9, r0
 	mov r0, r5
 	mov r1, r6
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r2, r0
 	mov r0, r4
 	mov r4, #1
@@ -1155,11 +1155,11 @@ FUN_020409d4: ; 0x020409D4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	mov r0, r7
 	mov r1, r8
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r8, r0
 	mov r0, r7
 	mov r1, r6
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	add r1, r9, #0x8000
 	mov r1, r1, lsl #0x10
 	mov r2, r0
@@ -1209,8 +1209,8 @@ _02040ADC:
 	bx lr
 	arm_func_end _Z18IsFieldPositionIdxi
 
-	arm_func_start FUN_02040ae4
-FUN_02040ae4: ; 0x02040AE4
+	arm_func_start _Z18IsCoordInFieldRectllPK9FieldRect
+_Z18IsCoordInFieldRectllPK9FieldRect: ; 0x02040AE4
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, r2
 	mov r5, r1
@@ -1229,7 +1229,7 @@ FUN_02040ae4: ; 0x02040AE4
 _02040B20:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_02040ae4
+	arm_func_end _Z18IsCoordInFieldRectllPK9FieldRect
 
 	arm_func_start FUN_02040b28
 FUN_02040b28: ; 0x02040B28
@@ -1275,11 +1275,11 @@ _02040B98:
 _02040BA0:
 	mov r0, r6
 	mov r1, r4
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r4, r0
 	mov r0, r6
 	mov r1, r5
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	subs r1, r4, r0
 	ldr r0, _02040BD8 ; =0x00007FFF
 	rsbmi r1, r1, #0
@@ -1334,13 +1334,13 @@ FUN_02040c4c: ; 0x02040C4C
 	mov r5, r1
 	mov r4, r2
 	ldmia r6, {r0, r1}
-	bl FUN_02040ae4
+	bl _Z18IsCoordInFieldRectllPK9FieldRect
 	cmp r0, #0
 	movne r0, #1
 	ldmnefd sp!, {r4, r5, r6, pc}
 	mov r2, r4
 	ldmia r5, {r0, r1}
-	bl FUN_02040ae4
+	bl _Z18IsCoordInFieldRectllPK9FieldRect
 	cmp r0, #0
 	bne _02040CA0
 	mov r5, #1

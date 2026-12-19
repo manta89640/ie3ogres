@@ -67,7 +67,7 @@
 .public FUN_ov126_0212d4b4
 .public FUN_01ff9578
 .public FUN_ov126_0212d500
-.public FUN_ov16_020f0728
+.public _Z16AreUnitsSameTeamP4UnitS0_
 .public _ZN9CUtilGame10isSameUnitEP4UnitS1_
 .public _ZN4Unit14isActionLockedEv
 .public _Z10IsSameTeamii
@@ -284,7 +284,7 @@
 .public FUN_01ffbc60
 .public FUN_01ffb154
 .public FUN_02040158
-.public FUN_020403a8
+.public _Z19CalcAngleBetweenPosPKvS0_
 .public _ZN9CUtilGame19getUnitHomePositionEP4UnitP8FieldPosi
 .public _ZN9CUtilGame16isUnitMidfielderEP4Unit
 .public FUN_02040c4c
@@ -300,7 +300,7 @@
 .public FUN_020403f4
 .public _ZN11CLogicThink22getCommandActionOffsetEi
 .public FUN_ov126_0212f398
-.public FUN_02040ae4
+.public _Z18IsCoordInFieldRectllPK9FieldRect
 .public FUN_ov16_020f05c8
 .public FUN_02074734
 .public FUN_02073e40

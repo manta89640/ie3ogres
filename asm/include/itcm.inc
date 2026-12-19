@@ -36,7 +36,7 @@
 .public _Z16GetUnitPitchSideP4Unit
 .public gFieldEnvData
 .public _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
-.public FUN_ov16_020f0728
+.public _Z16AreUnitsSameTeamP4UnitS0_
 .public FUN_ov126_0212d500
 .public FUN_ov126_0212d4dc
 .public FUN_ov126_0212fca8
@@ -69,8 +69,8 @@
 .public gGameData
 .public g3DFieldSprite
 .public _ZN9CUtilGame14isUnitDefenderEP4Unit
-.public FUN_ov132_02140b50
-.public FUN_020403a8
+.public _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
+.public _Z19CalcAngleBetweenPosPKvS0_
 .public FUN_020403d4
 .public _Z16AngleToDirectiont
 .public _ZN4Unit12setDirectionEhi
@@ -212,7 +212,7 @@
 .public _Z20GetOpponentPitchSideP4Unit
 .public FUN_ov132_021461f8
 .public FUN_ov132_0214496c
-.public FUN_ov132_0213f5d4
+.public _ZN9CUtilGame12getGoalLineYEil
 .public FUN_ov126_0212f36c
 .public _ZN9CUtilGame15getPkGoalkeeperEi
 .public FUN_ov132_021408a4

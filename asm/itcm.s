@@ -535,7 +535,7 @@ _ZN9CUtilGame16assignBallToUnitEiiiii: ; 0x01FF8C44
 	beq _01FF8CD8
 	mov r0, r11
 	mov r1, r6
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	movne r7, #1
 _01FF8CD8:
@@ -732,7 +732,7 @@ _01FF8F94:
 	bne _01FF8FC8
 	mov r0, r11
 	mov r1, r6
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	beq _01FF8FC8
 	mov r0, r10
@@ -781,7 +781,7 @@ _01FF9040:
 	bne _01FF909C
 	mov r0, r11
 	mov r1, r6
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	beq _01FF909C
 	mov r0, r6
@@ -914,7 +914,7 @@ _01FF9224:
 	beq _01FF9288
 	mov r0, r11
 	mov r1, r6
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	bne _01FF9288
 	mov r0, r10
@@ -1044,7 +1044,7 @@ _01FF9400:
 	mov r1, r0
 	ldr r2, [r6, #0x84]
 	mov r0, r7
-	bl FUN_ov132_02140b50
+	bl _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 	cmp r0, #0
 	movne r5, #0
 _01FF9434:
@@ -1052,7 +1052,7 @@ _01FF9434:
 	beq _01FF9450
 	ldr r0, [r6, #0x84]
 	mov r1, r4
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r5, r0
 	b _01FF94C0
 _01FF9450:
@@ -1068,7 +1068,7 @@ _01FF9450:
 	beq _01FF94C0
 	ldr r0, [r6, #0x84]
 	mov r1, r4
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r1, r0, lsl #0x10
 	mov r0, r5
 	mov r1, r1, lsr #0x10
@@ -3486,7 +3486,7 @@ _01FFB678:
 	mov r1, r0
 	mov r0, r10
 	mov r2, r9
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	mov r6, r0
 	ldr r1, [sp, #0xc]
 	mov r0, r10

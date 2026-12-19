@@ -60,3 +60,4 @@
 | 2026-12-19 | commonscreen.s & commonmainscreen.s | match: 19/19 functions matched 100% in pure C++ (0 NONMATCHING, 0 asm), renamed `CommonScreen::vFUN_14` to `isPaused` | decompile CommonScreen.cpp and CommonMainScreen.cpp |
 | 2026-12-19 | overlay126/overlay126.s (Match Rules & CPU Auto-Sub) | match: 11/12 functions matched 100% in pure C++ (`checkCpuSubCondition` exact size under NONMATCHING); fixed `posIdx`/`swapTeamRosterSlots` `int` signatures | decompile CUtilGameMatchRules.cpp |
 | 2026-12-19 | overlay126/overlay126.s (Formation Slots & Set-Piece Positioning) | match: 7/9 functions matched 100% in pure C++ (`calcUnitRepulsionOffset` & `adjustTeamSetPiecePositions` under NONMATCHING); named `gFormationSlots` & `gHalfTimeLimits` | decompile CUtilGameFormationSlots.cpp |
+| 2026-12-19 | overlay126/overlay126.s (Set-Piece Wall & Penalty Area) | match: 2/7 functions matched 100% in pure C++ (5 under NONMATCHING, 3 exact size) | decompile CUtilGameSetPiece.cpp |

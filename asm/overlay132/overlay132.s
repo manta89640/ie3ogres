@@ -1500,8 +1500,8 @@ _0213C0C0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov132_0213c074
 
-	arm_func_start FUN_ov132_0213c0d4
-FUN_ov132_0213c0d4: ; 0x0213C0D4
+	arm_func_start _ZN9CUtilGame13isUnitNearPosEill
+_ZN9CUtilGame13isUnitNearPosEill: ; 0x0213C0D4
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
@@ -1537,7 +1537,7 @@ _0213C144:
 	blt _0213C0EC
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov132_0213c0d4
+	arm_func_end _ZN9CUtilGame13isUnitNearPosEill
 
 	arm_func_start FUN_ov132_0213c158
 FUN_ov132_0213c158: ; 0x0213C158
@@ -1867,7 +1867,7 @@ _0213C594:
 	beq _0213C5EC
 	mov r0, r4
 	mov r1, r9
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	addne sp, sp, #0x14
 	movne r0, #0
@@ -2562,7 +2562,7 @@ _0213CF50:
 	mov r1, r0
 	ldr r0, [sp, #4]
 	add r2, sp, #0x24
-	bl FUN_ov132_02140b50
+	bl _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 	cmp r0, #0
 	beq _0213D068
 	mov r0, r10
@@ -3360,7 +3360,7 @@ _0213DA94:
 	mov r1, r0
 	mov r0, r10
 	add r2, sp, #0x3c
-	bl FUN_ov132_02140b50
+	bl _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 	cmp r0, #0
 	beq _0213DC1C
 	mov r0, r9
@@ -4278,7 +4278,7 @@ _0213E7F4:
 	mov r1, r0
 	mov r0, r6
 	mov r2, r4
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	str r0, [sp, #0x10]
 	str r4, [sp]
 	add r3, sp, #0xc
@@ -4870,7 +4870,7 @@ _0213F094:
 	movs r5, r0
 	beq _0213F124
 	mov r1, r9
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	beq _0213F0BC
 	b _0213F108
@@ -4930,7 +4930,7 @@ _0213F158:
 	movs r4, r0
 	beq _0213F1C0
 	mov r1, r6
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	beq _0213F1C0
 	mov r0, r9
@@ -4959,8 +4959,8 @@ _0213F1C0:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	arm_func_end FUN_ov132_0213f13c
 
-	arm_func_start FUN_ov132_0213f1d8
-FUN_ov132_0213f1d8: ; 0x0213F1D8
+	arm_func_start _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
+_ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit: ; 0x0213F1D8
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x14
 	mov r8, r0
@@ -5064,7 +5064,7 @@ _0213F330:
 	ldr r0, [sp, #8]
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	arm_func_end FUN_ov132_0213f1d8
+	arm_func_end _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
 
 	arm_func_start FUN_ov132_0213f354
 FUN_ov132_0213f354: ; 0x0213F354
@@ -5263,8 +5263,8 @@ _0213F5BC:
 _0213F5D0: .word gFieldEnvData
 	arm_func_end FUN_ov132_0213f59c
 
-	arm_func_start FUN_ov132_0213f5d4
-FUN_ov132_0213f5d4: ; 0x0213F5D4
+	arm_func_start _ZN9CUtilGame12getGoalLineYEil
+_ZN9CUtilGame12getGoalLineYEil: ; 0x0213F5D4
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -5295,7 +5295,7 @@ _0213F62C:
 	sub r0, r1, r0
 	ldmfd sp!, {r4, r5, r6, pc}
 _0213F640: .word gFieldEnvData
-	arm_func_end FUN_ov132_0213f5d4
+	arm_func_end _ZN9CUtilGame12getGoalLineYEil
 
 	arm_func_start FUN_ov132_0213f644
 FUN_ov132_0213f644: ; 0x0213F644
@@ -5443,7 +5443,7 @@ FUN_ov132_0213f814: ; 0x0213F814
 	mov r1, r0
 	mov r0, r9
 	mov r2, r10
-	bl FUN_ov132_02140b50
+	bl _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 	cmp r0, #0
 	beq _0213F894
 	ldr r1, [r7, #4]
@@ -5506,20 +5506,20 @@ _0213F894:
 	mov r1, r8
 	mov r2, r10
 	sub r5, r5, r3, lsl #1
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	ldr r1, [r7, #4]
 	mov r2, r10
 	subs r0, r1, r0
 	mov r0, r9
 	mov r1, r8
 	bpl _0213F970
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	ldr r1, [r7, #4]
 	sub r0, r1, r0
 	rsb r1, r0, #0
 	b _0213F97C
 _0213F970:
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	ldr r1, [r7, #4]
 	sub r1, r1, r0
 _0213F97C:
@@ -5532,20 +5532,20 @@ _0213F97C:
 	mov r1, r8
 	mov r2, r7
 	mla r4, r10, r3, r4
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	ldr r1, [r6, #4]
 	mov r2, r7
 	subs r0, r1, r0
 	mov r0, r9
 	mov r1, r8
 	bpl _0213F9D0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	ldr r1, [r6, #4]
 	sub r0, r1, r0
 	rsb r1, r0, #0
 	b _0213F9DC
 _0213F9D0:
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	ldr r1, [r6, #4]
 	sub r1, r1, r0
 _0213F9DC:
@@ -6643,7 +6643,7 @@ FUN_ov132_021408a4: ; 0x021408A4
 	mov r1, r0
 	mov r0, r8
 	mov r2, r4
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	ldr r1, [sp, #0x48]
 	str r0, [sp, #0x1c]
 	str r1, [sp, #0x10]
@@ -6717,7 +6717,7 @@ FUN_ov132_02140a44: ; 0x02140A44
 	mov r1, r0
 	mov r0, r7
 	mov r2, #0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	ldr r1, [r8, #0xec]
 	str r0, [sp, #8]
 	str r0, [sp, #0x10]
@@ -6784,15 +6784,15 @@ FUN_ov132_02140b38: ; 0x02140B38
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov132_02140b38
 
-	arm_func_start FUN_ov132_02140b50
-FUN_ov132_02140b50: ; 0x02140B50
+	arm_func_start _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
+_ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos: ; 0x02140B50
 	stmfd sp!, {r3, lr}
 	ldr r0, [r0, #0x198]
 	ldr r3, [r0]
 	ldr r3, [r3, #0x2c]
 	blx r3
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov132_02140b50
+	arm_func_end _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 
 	arm_func_start FUN_ov132_02140b68
 FUN_ov132_02140b68: ; 0x02140B68

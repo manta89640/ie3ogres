@@ -13,6 +13,7 @@ typedef enum {
 } UnitElement;
 
 struct FieldPos;
+struct FieldRect;
 struct SUnitFieldPresence;
 struct Unit;
 class CThinkManager;
@@ -329,7 +330,16 @@ public:
     SFormationSlot *getFormationSlot(int teamIdx, int posIdx);
     SFormationSlot *getUnitFormationSlot(Unit *unit);
     BOOL isValidSetPieceUnitPos(Unit *unit, fx32 x, fx32 y, int zoneIdx, BOOL arg5, BOOL arg6);
+    Unit *getCurrentPkOrSetPieceKicker(int teamIdx);
     Unit *findNearestTeamOutfielder(int teamIdx, fx32 x, fx32 y);
+    void pushOpponentsOutOfPenaltyArea(int teamIdx, int skipUnitIdx);
+    void pushUnitsOutOfPenaltyArea(int teamIdx, int skipUnitIdx);
+    void positionSetPieceDefenders(Unit *taker, fx32 minDist, int zoneIdx);
+    BOOL calcWallSlotPos(int teamIdx, fx32 ballX, fx32 ballY, int slotIdx, FieldPos *outPos, int sideSign);
+    BOOL isPosInPenaltyArea(int sideIdx, FieldPos *pos);
+    BOOL isUnitNearPos(int skipUnitIdx, fx32 x, fx32 y);
+    fx32 getGoalLineY(int sideIdx, fx32 offset);
+    int findNearestUnitsToPos(FieldPos *pos, int count, int *outUnitIds, fx32 *outDists, u32 filterFlags, Unit *refUnit);
     BOOL calcUnitRepulsionOffset(Unit *unit, int zoneIdx, FieldPos *outOffset);
     void finalizeSetPiecePositions(void);
     void assignKickoffTargetPositions(int zoneIdx);
@@ -476,6 +486,9 @@ BOOL IsFieldPosInvalid(const void *pos);
 BOOL UnitHasWaypoints(const Unit *unit);
 u8 AngleToDirection(u16 angle);
 BOOL IsAngleWithinRange(u16 angleA, u16 angleB, u16 maxDiff);
+BOOL IsCoordInFieldRect(fx32 x, fx32 y, const FieldRect *rect);
+u16 CalcAngleBetweenPos(const void *from, const void *to);
+BOOL AreUnitsSameTeam(Unit *a, Unit *b);
 int GetUnitPitchSideByIdx(int unitIdx);
 int GetUnitPitchSide(Unit *unit);
 BOOL IsUnitUserControlled(Unit *unit);

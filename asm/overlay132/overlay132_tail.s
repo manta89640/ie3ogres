@@ -25,12 +25,12 @@
 .public FUN_ov132_0213e710
 .public FUN_ov132_0213effc
 .public FUN_ov132_0213f13c
-.public FUN_ov132_0213f1d8
+.public _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
 .public FUN_ov132_0213f354
 .public _ZN9CUtilGame19getTeamOffsideLineYEilii
 .public FUN_ov132_0213f55c
 .public FUN_ov132_0213f59c
-.public FUN_ov132_0213f5d4
+.public _ZN9CUtilGame12getGoalLineYEil
 .public FUN_ov132_0213f73c
 .public FUN_ov132_0213f814
 .public FUN_ov132_0213fa08
@@ -40,7 +40,7 @@
 .public FUN_ov132_0214067c
 .public FUN_ov132_021407dc
 .public FUN_ov132_02140a44
-.public FUN_ov132_02140b50
+.public _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 .public _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
 .public _ZN9CUtilGame16setUnitMoveSpeedEP4Unitl
 .public _ZN9CUtilGame17isBallChaseActionEPK16SThinkActionData
@@ -125,7 +125,7 @@ _02141648:
 	bne _0214166C
 	mov r0, r9
 	mov r1, r5
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	bne _021416C8
 _0214166C:
@@ -4797,7 +4797,7 @@ _02145430:
 	mov r0, r9
 	mov r1, r8
 	mov r2, #0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	mov r7, r0
 	ldr r1, [sp, #0x2c]
 	mov r0, r9
@@ -4872,7 +4872,7 @@ _0214552C:
 	mov r0, r4
 	mov r1, r6
 	mov r2, #0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	ldr r1, [sp, #0x20]
 	mov r5, r0
 	str r1, [sp, #4]
@@ -6903,7 +6903,7 @@ _02147048:
 	mov r0, r5
 	mov r2, r7
 	mov r9, r3, asr #1
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	str r0, [sp]
 	ldr r2, _021471F8 ; =0x0209A2C0
 	mov r3, r9
@@ -10255,7 +10255,7 @@ _02149DAC:
 	mov r5, r0
 	mov r0, r4
 	mov r1, r6
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	mov r11, #0
 	cmp r0, #0
 	str r11, [sp]
@@ -11247,7 +11247,7 @@ _0214AC24:
 	mov r0, r10
 	mov r1, r5
 	mov r2, r8
-	bl FUN_ov132_02140b50
+	bl _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 	cmp r0, #0
 	beq _0214AC64
 	ldr r1, [r8]
@@ -11290,7 +11290,7 @@ _0214AC64:
 	add r2, r3, r2, asr #1
 	str r2, [sp, #0xc]
 	mov r2, #0x8000
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	str r0, [sp, #0x10]
 	mov r1, #0x19
 	str r1, [sp]
@@ -11454,7 +11454,7 @@ _0214AEDC:
 	beq _0214AF24
 	mov r0, r8
 	mov r1, r4
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	movne r6, #1
 _0214AF24:
@@ -11598,7 +11598,7 @@ _0214B0D8:
 	mov r1, r4
 	mov r0, r8
 	mov r4, #0x20000
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r0, r0, asr #4
 	mov r0, r0, lsl #1
 	add r1, r0, #1
@@ -11716,7 +11716,7 @@ _0214B2B4:
 	ble _0214B348
 	mov r0, r8
 	mov r1, r5
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r0, r0, asr #4
 	mov r0, r0, lsl #1
 	add r1, r0, #1
@@ -12109,7 +12109,7 @@ FUN_ov132_0214b820: ; 0x0214B820
 	mov r0, r10
 	mov r1, r6
 	rsb r2, r2, #0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	str r0, [sp, #8]
 	mov r0, r6
 	bl _Z17GetTeamGoalBoundsi
@@ -12142,7 +12142,7 @@ _0214B8AC:
 	mov r0, r10
 	mov r1, r6
 	mov r2, #0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	mov r2, r0
 	mov r0, r10
 	mov r1, r9
@@ -12153,7 +12153,7 @@ _0214B8AC:
 	mov r1, r6
 	mov r2, #0x5000
 	str r4, [r8]
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	cmp r5, r0
 	subgt r0, r5, #0xa000
 	addle r0, r5, #0xa000
@@ -12167,7 +12167,7 @@ _0214B920:
 	add r11, r3, r2
 	mov r1, r6
 	mov r2, #0x5000
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	sub r0, r0, r5
 	rsb r1, r4, r11, asr #1
 	bl FX_Atan2Idx
@@ -12191,7 +12191,7 @@ _0214B920:
 	mov r0, r10
 	mov r1, r6
 	mov r2, #0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	mov r2, r0
 	mov r0, r10
 	mov r1, r9
@@ -12237,7 +12237,7 @@ _0214BA34:
 	mov r0, r10
 	mov r1, r6
 	rsb r2, r2, #0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	sub r0, r0, r5
 	sub r1, r7, r4
 	bl FX_Atan2Idx
@@ -12410,7 +12410,7 @@ _0214BCD0:
 	mov r1, r0
 	mov r0, r10
 	mov r2, #0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	ldr r1, [sp, #0x20]
 	subs r0, r0, r1
 	rsbmi r0, r0, #0
@@ -12473,7 +12473,7 @@ _0214BD34:
 	ldr r1, [sp, #0x28]
 	mov r0, r10
 	mov r2, r4
-	bl FUN_ov132_02140b50
+	bl _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 	cmp r0, #0
 	bne _0214BDF8
 	add r0, sp, #0x34
@@ -13149,7 +13149,7 @@ FUN_ov132_0214c74c: ; 0x0214C74C
 	mov r4, r0
 	ldr r1, [r8, #0x84]
 	mov r0, r9
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	ldrb r1, [r9, #0x5b]
 	str r0, [sp]
 	tst r1, #1
@@ -13846,7 +13846,7 @@ _0214D158:
 	bne _0214D20C
 	ldr r1, [r9, #0x84]
 	mov r0, r8
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r1, r0
 	ldrh r0, [r8, #0x52]
 	ldr r2, _0214D31C ; =0x00000AAA
@@ -13909,7 +13909,7 @@ _0214D27C:
 	mov r0, r10
 	mov r1, r6
 	mov r2, #0x2000
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	mov r4, r0
 	mov r0, r6
 	bl _Z14GetPenaltyAreai
@@ -14058,7 +14058,7 @@ _0214D488:
 	ldmia r2, {r4, r5}
 	add r3, sp, #0x18
 	mov r2, #3
-	bl FUN_ov132_0213f1d8
+	bl _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
 	mov r6, r0
 	mov r7, #0
 	mov r8, r7
@@ -14238,7 +14238,7 @@ _0214D718:
 	mov r0, r5
 _0214D73C:
 	mov r1, r10
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	b _0214D9D4
 _0214D748:
 	ldr r0, [sp, #0xc]
@@ -14260,7 +14260,7 @@ _0214D77C:
 _0214D784:
 	mov r0, r4
 	add r1, r5, r8, lsl #4
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r1, r8, lsl #1
 	strh r0, [r7, r1]
 	add r8, r8, #1
@@ -14268,7 +14268,7 @@ _0214D784:
 	blt _0214D784
 	mov r0, r4
 	mov r1, r10
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	add r8, sp, #0x48
 	add r7, sp, #0x58
 	mov r0, r10
@@ -14291,15 +14291,15 @@ _0214D7E0:
 	mov r0, r7
 	mov r1, r10
 	subge r6, r6, #3
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	add r1, r5, r4, lsl #4
 	mov r4, r0
 	mov r0, r7
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	add r1, r5, r6, lsl #4
 	mov r6, r0
 	mov r0, r7
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r2, r0
 	mov r1, r6
 	mov r0, r4
@@ -14348,7 +14348,7 @@ _0214D8B8:
 _0214D8D4:
 	mov r0, r10
 	mov r1, r4
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	mov r5, r0
 	ldr r0, [sp, #0xc]
 	mov r1, r4
@@ -15652,7 +15652,7 @@ FUN_ov132_0214eb58: ; 0x0214EB58
 	cmp r0, #0
 	beq _0214EBD8
 	mov r1, r6
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	beq _0214EBD8
 	ldr r0, _0214EC44 ; =0x0209A2C0
@@ -15727,7 +15727,7 @@ FUN_ov132_0214ec84: ; 0x0214EC84
 	movne r1, #0
 	mov r0, r5
 	mov r2, #0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	subs r4, r0, r4
 	mov r0, r5
 	rsbmi r4, r4, #0
@@ -15810,13 +15810,13 @@ _0214EDA8:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0214EDB4:
 	mov r2, r6
-	bl FUN_02040ae4
+	bl _Z18IsCoordInFieldRectllPK9FieldRect
 	cmp r0, #0
 	bne _0214EDDC
 	ldr r0, [r7, #8]
 	ldr r1, [r7, #0xc]
 	mov r2, r6
-	bl FUN_02040ae4
+	bl _Z18IsCoordInFieldRectllPK9FieldRect
 	cmp r0, #0
 	beq _0214EDE8
 _0214EDDC:
@@ -16468,7 +16468,7 @@ _0214F708:
 	mov r0, r10
 	mov r1, r6
 	add r2, r10, #0x74
-	bl FUN_ov132_02140b50
+	bl _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 	cmp r0, #0
 	beq _0214F744
 	mov r0, r6
@@ -17636,7 +17636,7 @@ _02150730:
 	mov r2, #0xb
 	str r11, [sp, #8]
 	mov r8, #0
-	bl FUN_ov132_0213f1d8
+	bl _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
 	mov r9, r0
 	mov r0, r11
 	bl _ZN4Unit8getLevelEv
@@ -18999,7 +18999,7 @@ _02151AC0:
 	beq _02151B58
 	mov r0, r9
 	mov r1, r7
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	mov r8, r0
 	mov r0, r9
 	bl _ZN4Unit14isActionLockedEv
@@ -19558,7 +19558,7 @@ FUN_ov132_021522a4: ; 0x021522A4
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r8
 	mov r1, r4
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	addeq sp, sp, #0x18
 	moveq r0, r6
@@ -19578,7 +19578,7 @@ FUN_ov132_021522a4: ; 0x021522A4
 	mov r1, r0
 	mov r0, r5
 	rsb r2, r2, #0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	str r6, [sp]
 	mov r0, r5
 	mov r1, r4
@@ -19879,7 +19879,7 @@ _02152788:
 	mov r9, r0
 	ldr r0, [r7, #0x84]
 	mov r1, r6
-	bl FUN_020403a8
+	bl _Z19CalcAngleBetweenPosPKvS0_
 	ldr r1, [sp, #0x20]
 	str r0, [sp, #0x18]
 	cmp r9, r1, asr #1
@@ -20543,7 +20543,7 @@ _021530A0:
 _021530A8:
 	mov r0, r5
 	mov r1, r7
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -25142,7 +25142,7 @@ FUN_ov132_02157258: ; 0x02157258
 	ldr r2, [r6, #0x84]
 	mov r0, r10
 	mov r1, r5
-	bl FUN_ov132_02140b50
+	bl _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 	cmp r0, #0
 	beq _02157474
 	mov r0, r10
@@ -25349,7 +25349,7 @@ _021576A0:
 _021576B4:
 	ldr r1, [sp, #0x24]
 	mov r0, r9
-	bl FUN_ov16_020f0728
+	bl _Z16AreUnitsSameTeamP4UnitS0_
 	cmp r0, #0
 	beq _02157710
 	ldr r2, [sp, #0x24]
@@ -25547,14 +25547,14 @@ FUN_ov132_02157928: ; 0x02157928
 	mov r1, r9
 	rsb r2, r2, #0
 	add r8, r3, r10, asr #1
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	mov r1, r9
 	mov r9, r0
 	mov r0, r7
 	mov r2, #0
 	str r8, [r6]
 	str r9, [r6, #4]
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	sub r0, r5, r0
 	sub r1, r4, r8
 	bl FX_Atan2Idx
@@ -27298,14 +27298,14 @@ FUN_ov132_0215916c: ; 0x0215916C
 	str r0, [r8, #0x30]
 	mov r0, r7
 	mov r1, r6
-	bl FUN_02040ae4
+	bl _Z18IsCoordInFieldRectllPK9FieldRect
 	cmp r0, #0
 	bne _02159228
 	ldr r2, [r9, #4]
 	mov r0, r7
 	mov r1, r6
 	add r2, r2, #0xfc
-	bl FUN_02040ae4
+	bl _Z18IsCoordInFieldRectllPK9FieldRect
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02159228:
@@ -28132,7 +28132,7 @@ _02159D00:
 	mov r1, r0
 	mov r0, r5
 	mov r2, #0
-	bl FUN_ov132_0213f5d4
+	bl _ZN9CUtilGame12getGoalLineYEil
 	str r0, [r4, #4]
 	str r8, [r4]
 	ldr r2, [r6, #0xd8]
@@ -30654,7 +30654,7 @@ _0215BEF0:
 	ldr r0, [r10]
 	mov r3, r4
 	add r2, r2, #2
-	bl FUN_ov132_0213f1d8
+	bl _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
 	ldr r0, [sp, #0xc0]
 	ldr r0, [r4, r0, lsl #2]
 	bl _Z7GetUniti
@@ -30757,7 +30757,7 @@ _0215C068:
 	ldr r0, [r8]
 	mov r3, r9
 	add r2, r2, #1
-	bl FUN_ov132_0213f1d8
+	bl _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
 	ldr r0, [sp, #0xbc]
 	ldr r0, [r9, r0, lsl #2]
 	bl _Z7GetUniti

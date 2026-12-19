@@ -52,7 +52,7 @@
 .public gBall
 .public gLogicThink
 .public _Z20GetOpponentPitchSideP4Unit
-.public FUN_ov132_0213f5d4
+.public _ZN9CUtilGame12getGoalLineYEil
 .public FX_Atan2Idx
 .public FUN_ov132_02140d98
 .public _ZN6Random5RandBEm
@@ -91,7 +91,7 @@
 .public _ZN6Random5RandAEm
 .public FUN_ov132_02159124
 .public _Z17FieldRectContainsPK9FieldRectPK8FieldPos
-.public FUN_020403a8
+.public _Z19CalcAngleBetweenPosPKvS0_
 .public _Z18IsAngleWithinRangettt
 .public FUN_ov132_02150334
 .public gFieldBounds
@@ -152,11 +152,11 @@
 .public _fmul
 .public FUN_ov132_0214fd58
 .public FUN_02040430
-.public FUN_ov132_02140b50
+.public _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 .public _Z17IsFieldPosInvalidPKv
 .public FUN_ov132_02144a84
 .public _ZN4Unit14isActionLockedEv
-.public FUN_ov16_020f0728
+.public _Z16AreUnitsSameTeamP4UnitS0_
 .public _Z16DirectionToAngleh
 .public FUN_0204071c
 .public _ZN9CUtilGame17isTeamFeverActiveEi
@@ -236,9 +236,9 @@
 .public FUN_ov132_02140b20
 .public _ZN12CDistanceMap14approxDistanceEll
 .public _Z14GetPenaltyAreai
-.public FUN_02040ae4
-.public FUN_ov132_0213c0d4
-.public FUN_ov132_0213f1d8
+.public _Z18IsCoordInFieldRectllPK9FieldRect
+.public _ZN9CUtilGame13isUnitNearPosEill
+.public _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
 .public _ZN4Unit16removeFieldFlagsEt
 .public _ZN4Unit13addFieldFlagsEt
 .public _ZN12CDistanceMap17approxDistanceAbsEll
@@ -339,3 +339,10 @@
 .public _ZN9CUtilGame16getFormationSlotEii
 .public _ZN9CUtilGame20getUnitFormationSlotEP4Unit
 .public _ZN9CUtilGame23getUnitFormationSlotIdxEP4Unit
+.public _ZN9CUtilGame28getCurrentPkOrSetPieceKickerEi
+.public _ZN9CUtilGame25findNearestTeamOutfielderEill
+.public _ZN9CUtilGame29pushOpponentsOutOfPenaltyAreaEii
+.public _ZN9CUtilGame25pushUnitsOutOfPenaltyAreaEii
+.public _ZN9CUtilGame18setupSetPieceUnitsEi
+.public _ZN9CUtilGame25positionSetPieceDefendersEP4Unitli
+.public _ZN9CUtilGame15calcWallSlotPosEilliP8FieldPosi
