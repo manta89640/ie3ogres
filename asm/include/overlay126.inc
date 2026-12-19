@@ -1,6 +1,6 @@
 .public _ZN4Unit14getPositionIdxEi
 .public _ZN4Unit17removeStatusFlagsEt
-.public _ZN4Unit14setPositionIdxEhi
+.public _ZN4Unit14setPositionIdxEii
 .public _ZN4Unit12isGoalkeeperEv
 .public _ZN11CLogicThink23clearUnitGoalkeeperFlagEP4Unit
 .public _ZN11CLogicThink18rebuildRosterCacheEv
@@ -45,7 +45,7 @@
 .public FUN_ov132_02140a44
 .public FUN_0204ac4c
 .public _ZN9CUtilGame22setTeamShootChainStateEii
-.public FUN_ov132_0214532c
+.public _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi
 .public FUN_ov132_02140b68
 .public _ZN9CUtilGame24isPkKeeperGuaranteedSaveEi
 .public FUN_01ffb1c0
@@ -64,8 +64,8 @@
 .public FUN_ov132_0213f59c
 .public FUN_ov132_021461f8
 .public _Z21GetUnitPitchSideByIdxi
-.public FUN_02040118
-.public FUN_01ffb9b0
+.public _Z20GetOppositePitchSidei
+.public _ZN9CUtilGame19isYCoordAheadOnSideElli
 .public FUN_0203fb5c
 .public FUN_0203fdf0
 .public FUN_ov132_02143ca4
@@ -92,7 +92,7 @@
 .public FUN_ov132_02159124
 .public _Z17FieldRectContainsPK9FieldRectPK8FieldPos
 .public FUN_020403a8
-.public FUN_020405a4
+.public _Z18IsAngleWithinRangettt
 .public FUN_ov132_02150334
 .public gFieldBounds
 .public FUN_01ff8bf4
@@ -180,7 +180,7 @@
 .public _ZN4Unit11getSaveDataEv
 .public FUN_ov132_02142df8
 .public _ZN4Unit12getCurrentTpEv
-.public FUN_0204b114
+.public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public _ZN4Unit8isActiveEv
 .public FUN_ov132_02152eb0
 .public _ZN9CUtilGame18calcCpuCommandRateEP4Uniti
@@ -202,7 +202,7 @@
 .public _ZN9CUtilGame16assignBallToUnitEiiiii
 .public _ZN4Unit16addSpCmdUseCountEthPh
 .public gAudioPlayer
-.public FUN_ov132_02144b00
+.public _ZN9CUtilGame18getFieldAreaBoundsEii
 .public _ZN9CUtilGame14initUnitModelsEv
 .public FUN_ov132_0213f644
 .public _Z14GetUserTeamIdxv
@@ -219,7 +219,7 @@
 .public _ZN12CDistanceMap12refreshCacheEv
 .public FUN_0203fc70
 .public DC_FlushRange
-.public FUN_ov132_02145318
+.public _ZN9CUtilGame21isZoneThrowInOrCornerEi
 .public FUN_ov132_02140b38
 .public FUN_ov132_0213f55c
 .public _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl
@@ -249,9 +249,9 @@
 .public _ZN4Unit14isFieldFlag400Ev
 .public FUN_01ffba30
 .public _Z19IsTeamCpuControlledi
-.public FUN_0204c620
-.public FUN_0204c4cc
-.public FUN_0204dea4
+.public _ZN11CLogicThink21countInjuredTeamUnitsEi
+.public _ZN11CLogicThink20countTeamRosterUnitsEi
+.public _ZN11CLogicThink19getTeamRosterUnitNoEii
 .public _ZN4Unit15getPositionTypeEv
 .public _ZN4Unit8getMaxTpEv
 .public _ZN4Unit8getMaxStEv
@@ -331,5 +331,8 @@
 .public _ZN9CUtilGame18recordPkKickResultEi
 .public _ZN9CUtilGame15getPkKickerListEiPti
 .public _ZN9CUtilGame19addSubstitutionPairEP4UnitS1_
-.public _ZN11CLogicThink19swapTeamRosterSlotsEihh
+.public _ZN11CLogicThink19swapTeamRosterSlotsEiii
 .public _ZN9CUtilGame23hasNoOpponentGoalkeeperEP4Unit
+.public _ZN9CUtilGame19getMatchRuleTargetXEi
+.public _ZN9CUtilGame19getMatchRuleTargetYEi
+.public _ZN9CUtilGame15getFieldCenterYEv

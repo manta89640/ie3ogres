@@ -473,7 +473,7 @@
 .public FUN_ov126_02130898
 .public FUN_ov126_021300d8
 .public _ZN11CLogicThink14getCommandInfoEi
-.public FUN_0204b114
+.public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public FUN_ov126_0212d470
 .public FUN_ov132_021452f8
 .public FUN_ov132_021408a4
@@ -540,7 +540,7 @@
 .public FUN_02063248
 .public FUN_ov16_020eef64
 .public _ZN11CLogicThink15getWirelessSeedEv
-.public FUN_0204c4cc
+.public _ZN11CLogicThink20countTeamRosterUnitsEi
 .public FUN_0204c420
 .public FUN_02072b54
 .public FUN_0204b2f4
@@ -807,7 +807,7 @@
 .public _ZN4Unit14addStatusFlagsEt
 .public unk_020A0660
 .public _Z18UnitSaveSetLockFlgP12st_unit_savet
-.public _ZN4Unit20setClientPositionIdxEh
+.public _ZN4Unit20setClientPositionIdxEi
 .public _ZN4Unit12setUniformNoEhi
 .public _Z22UnitSaveSetShootAdjustP12st_unit_savea
 .public _Z24UnitSaveSetDribbleAdjustP12st_unit_savea

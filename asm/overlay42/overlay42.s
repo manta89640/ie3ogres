@@ -1508,7 +1508,7 @@ _0211B358:
 	mov r2, r4
 	mov r0, r11
 	mov r1, #2
-	bl FUN_0204dea4
+	bl _ZN11CLogicThink19getTeamRosterUnitNoEii
 	mov r8, #0
 	mov r1, r8
 	bl _Z18FindActiveUnitByNoti
@@ -6650,7 +6650,7 @@ _0211FB4C:
 	ldr r2, [r6, r7, lsl #2]
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0204dea4
+	bl _ZN11CLogicThink19getTeamRosterUnitNoEii
 	movs r2, r0
 	beq _0211FB70
 	mov r0, r5

@@ -2729,7 +2729,7 @@ _02062554:
 	strb r0, [r4, #0x15]
 	mov r0, r9
 	mov r1, r8
-	bl FUN_0204c4cc
+	bl _ZN11CLogicThink20countTeamRosterUnitsEi
 	strb r0, [r4, #0x16]
 	mov r0, r9
 	mov r1, r8

@@ -4548,7 +4548,7 @@ _02072D78:
 	ldrb r1, [r10, #0x57]
 	mov r0, r10
 	add r9, r9, #1
-	bl _Z22UnitSaveSetPositionIdxP12st_unit_saveh
+	bl _Z22UnitSaveSetPositionIdxP12st_unit_savei
 _02072DB8:
 	add r8, r8, #1
 	cmp r8, #0x10

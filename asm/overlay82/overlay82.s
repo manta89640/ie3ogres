@@ -542,7 +542,7 @@ _0211A644:
 	ldr r0, _0211A6DC ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r0]
-	bl FUN_ov126_02135bfc
+	bl _ZN9CUtilGame22tryCpuAutoSubstitutionEi
 	cmp r0, #0
 	beq _0211A694
 _0211A678:
@@ -3037,7 +3037,7 @@ FUN_ov82_0211c90c: ; 0x0211C90C
 	strb r7, [r4, #0x33]
 	ldr r4, _0211CA10 ; 0x02099EF0
 	ldr r0, [r4]
-	bl FUN_ov126_021355b4
+	bl _ZN9CUtilGame23snapshotActiveRosterIdsEv
 	mov r0, #6
 	bl _ZN8Graphics16FadeScreensBlackEl
 	ldr r8, [r8, #4]
@@ -6665,7 +6665,7 @@ _0211FCB4:
 	ldr r0, _0211FD80 ; 0x02099EF0
 	mov r1, r7
 	ldr r0, [r0]
-	bl FUN_ov126_02135bfc
+	bl _ZN9CUtilGame22tryCpuAutoSubstitutionEi
 	cmp r0, #0
 	beq _0211FD00
 	ldr r0, _0211FD84 ; =g3DFieldSprite
@@ -6737,7 +6737,7 @@ FUN_ov82_0211fd90: ; 0x0211FD90
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
 	ldr r0, _0211FE38 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_02135878
+	bl _ZN9CUtilGame17resetSetPieceUnitEv
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x6c]

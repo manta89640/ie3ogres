@@ -142,7 +142,7 @@
 .public _Znam
 .public _ZdaPv
 .public FUN_02050f4c
-.public FUN_0204dea4
+.public _ZN11CLogicThink19getTeamRosterUnitNoEii
 .public _ZN8CUnitMan9swapUnitsEss
 .public gActiveUnitMan
 .public _Z14GetUserTeamIdxv

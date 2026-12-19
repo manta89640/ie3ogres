@@ -364,7 +364,7 @@ _0211A36C:
 	strb r6, [r8, #0x31]
 	ldr r0, [r0]
 	strb r7, [r8, #0x33]
-	bl FUN_ov126_021355b4
+	bl _ZN9CUtilGame23snapshotActiveRosterIdsEv
 	mov r5, #6
 	mov r0, r5
 	bl _ZN8Graphics16FadeScreensBlackEl

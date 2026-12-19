@@ -400,19 +400,19 @@ _02040110: .word 0x00007FFF
 _02040114: .word FX_SinCosTable_
 	arm_func_end FUN_0203fdf0
 
-	arm_func_start FUN_02040118
-FUN_02040118: ; 0x02040118
+	arm_func_start _Z20GetOppositePitchSidei
+_Z20GetOppositePitchSidei: ; 0x02040118
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	arm_func_end FUN_02040118
+	arm_func_end _Z20GetOppositePitchSidei
 
 	arm_func_start _Z20GetOpponentPitchSideP4Unit
 _Z20GetOpponentPitchSideP4Unit: ; 0x02040128
 	stmfd sp!, {r3, lr}
 	bl _Z16GetUnitPitchSideP4Unit
-	bl FUN_02040118
+	bl _Z20GetOppositePitchSidei
 	ldmfd sp!, {r3, pc}
 	arm_func_end _Z20GetOpponentPitchSideP4Unit
 
@@ -445,7 +445,7 @@ _0204016C: .word gGoalAreaAway
 	arm_func_start _Z17GetTeamGoalBoundsi
 _Z17GetTeamGoalBoundsi: ; 0x02040170
 	stmfd sp!, {r3, lr}
-	bl FUN_02040118
+	bl _Z20GetOppositePitchSidei
 	ldr r1, _02040184 ; =0x0209A80C
 	add r0, r1, r0, lsl #4
 	ldmfd sp!, {r3, pc}
@@ -787,8 +787,8 @@ _0204059C:
 	bx lr
 	arm_func_end FUN_02040578
 
-	arm_func_start FUN_020405a4
-FUN_020405a4: ; 0x020405A4
+	arm_func_start _Z18IsAngleWithinRangettt
+_Z18IsAngleWithinRangettt: ; 0x020405A4
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -809,7 +809,7 @@ _020405D8:
 	movhs r0, #1
 	movlo r0, #0
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_020405a4
+	arm_func_end _Z18IsAngleWithinRangettt
 
 	arm_func_start FUN_020405ec
 FUN_020405ec: ; 0x020405EC

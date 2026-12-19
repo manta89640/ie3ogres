@@ -1323,7 +1323,7 @@ u8 Unit::getClientPositionIdx(void)
     return getSaveData()->positionIdx_;
 }
 
-void Unit::setPositionIdx(u8 posIdx, int mode)
+void Unit::setPositionIdx(int posIdx, int mode)
 {
     switch (mode) {
     case 1:
@@ -1350,17 +1350,17 @@ void Unit::setPositionIdx(u8 posIdx, int mode)
     }
 }
 
-void Unit::setHostPositionIdx(u8 posIdx)
+void Unit::setHostPositionIdx(int posIdx)
 {
     UnitSaveSetHostPositionIdx(getSaveData(), posIdx);
 }
 
-void Unit::setNormalPositionIdx(u8 posIdx)
+void Unit::setNormalPositionIdx(int posIdx)
 {
     UnitSaveSetPositionIdx(getSaveData(), posIdx);
 }
 
-void Unit::setClientPositionIdx(u8 posIdx)
+void Unit::setClientPositionIdx(int posIdx)
 {
     UnitSaveSetClientPositionIdx(getSaveData(), posIdx);
 }
@@ -1691,7 +1691,7 @@ void UnitSaveSetTeamIdx(st_unit_save *save, int teamIdx)
     UNIT_SAVE_WRITE(save, save->teamIdx_ = (u8)teamIdx);
 }
 
-void UnitSaveSetPositionIdx(st_unit_save *save, u8 posIdx)
+void UnitSaveSetPositionIdx(st_unit_save *save, int posIdx)
 {
     UNIT_SAVE_WRITE(save, save->positionIdx_ = posIdx);
 }
@@ -1706,7 +1706,7 @@ void UnitSaveSetLockFlg(st_unit_save *save, u16 lockFlg)
     UNIT_SAVE_WRITE(save, save->lockFlg = lockFlg);
 }
 
-void UnitSaveSetHostPositionIdx(st_unit_save *save, u8 posIdx)
+void UnitSaveSetHostPositionIdx(st_unit_save *save, int posIdx)
 {
     UNIT_SAVE_WRITE(save, save->positionIdx_ = posIdx);
 }
@@ -1716,7 +1716,7 @@ void UnitSaveSetTrainingCount(st_unit_save *save, u8 count)
     UNIT_SAVE_WRITE(save, save->training_count = count);
 }
 
-void UnitSaveSetClientPositionIdx(st_unit_save *save, u8 posIdx)
+void UnitSaveSetClientPositionIdx(st_unit_save *save, int posIdx)
 {
     UNIT_SAVE_WRITE(save, save->positionIdx_ = posIdx);
 }

@@ -355,6 +355,7 @@ public:
     fx32 applyUnitTurnCost(Unit *unit, int targetAngle, fx32 speed);
     void setUnitMoveSpeed(Unit *unit, fx32 speed);
     fx32 updateUnitStrideSpeed(Unit *unit);
+    BOOL hasBallTargetPos(BallState *ball);
     BOOL isUnitFacingNearBall(Unit *unit, u16 maxAngleDiff);
     fx32 calcUnitAccelStep(fx32 maxSpeed);
     fx32 calcAcceleratedUnitSpeed(Unit *unit);
@@ -463,6 +464,7 @@ void InvalidateFieldPos(void *pos);
 BOOL IsFieldPosInvalid(const void *pos);
 BOOL UnitHasWaypoints(const Unit *unit);
 u8 AngleToDirection(u16 angle);
+BOOL IsAngleWithinRange(u16 angleA, u16 angleB, u16 maxDiff);
 int GetUnitPitchSideByIdx(int unitIdx);
 int GetUnitPitchSide(Unit *unit);
 BOOL IsUnitUserControlled(Unit *unit);

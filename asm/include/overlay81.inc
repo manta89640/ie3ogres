@@ -41,7 +41,7 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public FUN_01ff9c08
 .public _ZN11CLogicThink12isMiniBattleEv
-.public FUN_ov126_021355b4
+.public _ZN9CUtilGame23snapshotActiveRosterIdsEv
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public gSceneParams

@@ -156,12 +156,12 @@ public:
     /* 0x020724b8 */ void updateKeys(u16 pressed, u16 held);
     u32 getWirelessSeed(void);
     u16 getMatchSeed(void);
-    int benchUnit(Unit *unit, u8 posIdx);
+    int benchUnit(Unit *unit, int posIdx);
     int benchUnitByNo(u16 unitNo, u8 posIdx);
-    BOOL deployUnitToField(Unit *unit, u8 posIdx, fx32 x, fx32 y);
+    BOOL deployUnitToField(Unit *unit, int posIdx, fx32 x, fx32 y);
     BOOL deployUnitToFieldByNo(u16 unitNo, u8 posIdx, fx32 x, fx32 y);
-    BOOL assignUnitPosition(Unit *unit, u8 posIdx, fx32 x, fx32 y);
-    BOOL swapTeamRosterSlots(int teamIdx, u8 posA, u8 posB);
+    BOOL assignUnitPosition(Unit *unit, int posIdx, fx32 x, fx32 y);
+    BOOL swapTeamRosterSlots(int teamIdx, int posA, int posB);
     void refreshAllGoalkeeperFlags(void);
     BOOL isTeamKeeperRequired(int sideIdx);
     void setTeamFormationId(int teamIdx, u16 formationId, BOOL isMini, bool isWc, bool applyNow);

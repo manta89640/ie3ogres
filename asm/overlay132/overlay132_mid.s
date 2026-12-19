@@ -11,7 +11,7 @@ _ZN9CUtilGame20isUnitFacingNearBallEP4Unitt: ; 0x021413B4
 	mov r1, r4
 	mov r7, r0
 	mov r5, r2
-	bl FUN_ov126_0212f4f8
+	bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
 	ldr r1, [r6, #0x84]
 	cmp r0, #0
 	ldrne r4, _0214143C ; =0x0209A2D8
@@ -26,7 +26,7 @@ _ZN9CUtilGame20isUnitFacingNearBallEP4Unitt: ; 0x021413B4
 	mov r1, r0
 	ldrh r0, [r2, #0x18]
 	mov r2, r5
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}

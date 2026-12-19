@@ -127,7 +127,7 @@
 .public unk_0209BEEC
 .public gSceneParams
 .public gUtilGame
-.public FUN_0204dea4
+.public _ZN11CLogicThink19getTeamRosterUnitNoEii
 .public _Z18FindActiveUnitByNoti
 .public _ZN4Unit8isActiveEv
 .public _ZN11CLogicThink12getUnitParamEP4Unitii

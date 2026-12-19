@@ -47,7 +47,7 @@
 .public _ZN11STeamRoster9getUnitNoEi
 .public FUN_02050244
 .public FUN_0204fed8
-.public FUN_ov126_0213571c
+.public _ZN9CUtilGame18validateTeamRosterEi
 .public gUtilGame
 .public FUN_ov16_0210ebd4
 .public FUN_ov16_0210ee80
@@ -62,7 +62,7 @@
 .public _ZN4Unit13isLockFlag200Ev
 .public gGameData
 .public _ZN4Unit12isGoalkeeperEv
-.public _ZN11CLogicThink19swapTeamRosterSlotsEihh
+.public _ZN11CLogicThink19swapTeamRosterSlotsEiii
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN13CWirelessUtil11getLocalAidEv

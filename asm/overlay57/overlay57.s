@@ -956,7 +956,7 @@ _0211AB80:
 	cmp r0, #0
 	beq _0211AC18
 	ldrb r1, [r1, #0x28]
-	bl FUN_ov126_0213571c
+	bl _ZN9CUtilGame18validateTeamRosterEi
 	cmp r0, #0
 	beq _0211AC18
 	cmp r0, #1
@@ -1453,7 +1453,7 @@ _0211B264:
 	ldrb r1, [r1, #0x28]
 	mov r2, r6
 	mov r3, r5
-	bl _ZN11CLogicThink19swapTeamRosterSlotsEihh
+	bl _ZN11CLogicThink19swapTeamRosterSlotsEiii
 	ldr r0, _0211B298 ; =gAudioPlayer
 	mov r1, #1
 	bl _ZN11AudioPlayer10playEffectEi

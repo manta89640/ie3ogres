@@ -920,7 +920,7 @@ FUN_ov81_0211ab0c: ; 0x0211AB0C
 	strb r6, [r4, #0x31]
 	strb r6, [r4, #0x2f]
 	ldr r0, [r0]
-	bl FUN_ov126_021355b4
+	bl _ZN9CUtilGame23snapshotActiveRosterIdsEv
 	mov r0, #6
 	bl _ZN8Graphics16FadeScreensBlackEl
 	ldr r7, [r7, #4]

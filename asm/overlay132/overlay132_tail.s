@@ -270,7 +270,7 @@ _02141854:
 	ldr r0, _02141DD8 ; =gLogicThink
 	mov r1, r11
 	mov r2, r4
-	bl FUN_0204dea4
+	bl _ZN11CLogicThink19getTeamRosterUnitNoEii
 	mov r1, #0
 	bl _Z18FindActiveUnitByNoti
 	str r0, [sp, #0x14]
@@ -1551,7 +1551,7 @@ _02142A10:
 	mov r1, r0
 	ldrh r0, [r2, #0x18]
 	mov r2, r6
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	beq _02142AAC
 	mov r0, #0x2000
@@ -3438,7 +3438,7 @@ _02144310:
 	ldr r1, [sp, #0x18]
 	mov r2, #0x6000
 	str r0, [sp, #0x28]
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	beq _02144470
 	mov r1, r7
@@ -4041,8 +4041,8 @@ _02144AF4:
 _02144AFC: .word gFieldBounds
 	arm_func_end FUN_ov132_02144a84
 
-	arm_func_start FUN_ov132_02144b00
-FUN_ov132_02144b00: ; 0x02144B00
+	arm_func_start _ZN9CUtilGame18getFieldAreaBoundsEii
+_ZN9CUtilGame18getFieldAreaBoundsEii: ; 0x02144B00
 	stmfd sp!, {r3, lr}
 	cmp r1, #1
 	beq _02144B18
@@ -4062,7 +4062,7 @@ _02144B30:
 	ldmfd sp!, {r3, pc}
 _02144B38: .word unk_0209A84C
 _02144B3C: .word gGoalAreaAway
-	arm_func_end FUN_ov132_02144b00
+	arm_func_end _ZN9CUtilGame18getFieldAreaBoundsEii
 
 	arm_func_start FUN_ov132_02144b40
 FUN_ov132_02144b40: ; 0x02144B40
@@ -4673,23 +4673,23 @@ FUN_ov132_02145300: ; 0x02145300
 	bx lr
 	arm_func_end FUN_ov132_02145300
 
-	arm_func_start FUN_ov132_02145318
-FUN_ov132_02145318: ; 0x02145318
+	arm_func_start _ZN9CUtilGame21isZoneThrowInOrCornerEi
+_ZN9CUtilGame21isZoneThrowInOrCornerEi: ; 0x02145318
 	cmp r1, #2
 	cmpne r1, #3
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	arm_func_end FUN_ov132_02145318
+	arm_func_end _ZN9CUtilGame21isZoneThrowInOrCornerEi
 
-	arm_func_start FUN_ov132_0214532c
-FUN_ov132_0214532c: ; 0x0214532C
+	arm_func_start _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi
+_ZN9CUtilGame24isZoneFreeKickOrGoalKickEi: ; 0x0214532C
 	cmp r1, #4
 	cmpne r1, #8
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	arm_func_end FUN_ov132_0214532c
+	arm_func_end _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi
 
 	arm_func_start FUN_ov132_02145340
 FUN_ov132_02145340: ; 0x02145340
@@ -4803,7 +4803,7 @@ _02145430:
 	mov r0, r9
 	mov r2, r7
 	mov r3, r8
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	bne _02145490
 	cmp r6, #0
@@ -4887,7 +4887,7 @@ _0214552C:
 	mov r0, r4
 	mov r2, r5
 	mov r3, r6
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	beq _021455AC
 _02145594:
@@ -4964,7 +4964,7 @@ _0214564C:
 	mov r5, r0
 	mov r0, r6
 	mov r1, r7
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	sub r0, r5, r0
 	mov r1, r0, lsl #0x10
 	mov r0, r7
@@ -5028,7 +5028,7 @@ _02145734:
 	mov r5, r0
 	mov r0, r6
 	mov r1, r7
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	sub r0, r5, r0
 	mov r1, r0, lsl #0x10
 	mov r0, r7
@@ -6347,7 +6347,7 @@ _02146898:
 	ldr r0, _02146944 ; =gLogicThink
 	mov r1, #1
 	add r2, r9, #1
-	bl _ZN11CLogicThink19swapTeamRosterSlotsEihh
+	bl _ZN11CLogicThink19swapTeamRosterSlotsEiii
 	mov r10, r6
 	b _02146918
 _021468FC:
@@ -7476,7 +7476,7 @@ _02147840:
 	mov r9, r0
 	mov r0, r8
 	mov r1, r6
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	cmp r9, r0
 	blt _02147A74
 	ldrb r0, [r8, #0x13]
@@ -8081,7 +8081,7 @@ _02148000:
 	mov r0, r5
 	mov r1, r6
 	orr r4, r4, r3, lsl #20
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	beq _021480B8
 	add r7, r7, r4
@@ -8373,7 +8373,7 @@ _0214848C:
 	ldr r1, [r1, #4]
 	mov r0, r10
 	mov r2, r9
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	beq _021484E8
 	mov r0, r10
@@ -9535,7 +9535,7 @@ _021493B8:
 	mov r7, r0
 	mov r0, r6
 	mov r1, r4
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	cmp r7, r0
 	blt _02149540
 	ldrb r0, [r6, #0x13]
@@ -9861,7 +9861,7 @@ _02149848:
 	mov r6, r0
 	mov r0, r7
 	mov r1, r4
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	cmp r6, r0
 	blt _02149960
 	ldrb r0, [r7, #0x13]
@@ -11271,7 +11271,7 @@ _0214AC64:
 	ldr r1, [r4, #0x84]
 	mov r3, r5
 	ldr r1, [r1, #4]
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	beq _0214AD24
 	mov r0, r5
@@ -11380,7 +11380,7 @@ FUN_ov132_0214adac: ; 0x0214ADAC
 	mov r0, r9
 	mov r1, r10
 	mov r2, r11
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	mov r0, r8
 	beq _0214AEDC
@@ -11650,7 +11650,7 @@ _0214B17C:
 	mov r1, r4
 	str r3, [sp, #8]
 	str r2, [sp, #0xc]
-	bl FUN_ov126_0212f4f8
+	bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
 	cmp r0, #0
 	ldrne r3, [r4, #0x1c]
 	ldr r2, [sp, #0x14]
@@ -11695,7 +11695,7 @@ _0214B17C:
 	ldr r1, [sp, #0x14]
 	mov r0, r10
 	mov r2, r5
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	ldr r1, [sp, #0x10]
 	streq r5, [sp, #0x14]
@@ -11804,7 +11804,7 @@ FUN_ov132_0214b3b0: ; 0x0214B3B0
 	mov r2, r8
 	mov r3, r11
 	rsbmi r7, r7, #0
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	beq _0214B4E8
 	cmp r4, #8
@@ -11950,7 +11950,7 @@ FUN_ov132_0214b574: ; 0x0214B574
 	strne r0, [sp, #0x14]
 	mov r0, r9
 	mov r1, r10
-	bl FUN_ov126_0212f4f8
+	bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
 	cmp r0, #0
 	ldrne r11, [r10, #0x1c]
 	mov r0, r9
@@ -12015,7 +12015,7 @@ _0214B6E8:
 	ldr r10, _0214B818 ; =0x0209A2C0
 	mov r0, r9
 	mov r1, r10
-	bl FUN_ov126_0212f4f8
+	bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
 	cmp r0, #0
 	ldrne r10, _0214B81C ; =0x0209A2D8
 	cmp r5, #0
@@ -13170,7 +13170,7 @@ FUN_ov132_0214c74c: ; 0x0214C74C
 	ldr r2, _0214CBA4 ; =0x00002AAA
 	ldrh r0, [r0, #0x18]
 	ldr r1, [sp]
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	movne r0, r4, asr #3
 	addne r3, r0, r0, lsl #1
@@ -13218,7 +13218,7 @@ _0214C880:
 	ldr r1, [sp]
 	ldr r2, _0214CBA4 ; =0x00002AAA
 	mov r0, r11
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	mov r0, r11
 	mov r2, #1
@@ -13276,7 +13276,7 @@ _0214C970:
 	ldr r1, [sp]
 	mov r0, r11
 	mov r2, #0x4000
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	ldrne r0, [sp, #4]
 	addne r4, r4, r0, asr #1
@@ -13358,7 +13358,7 @@ _0214CAC4:
 _0214CAC8:
 	mov r0, r10
 	mov r1, r9
-	bl FUN_ov126_0212f4f8
+	bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
 	cmp r0, #0
 	beq _0214CB40
 	mov r0, r10
@@ -13769,7 +13769,7 @@ _0214D050:
 	ldr r2, [r6, #4]
 	mov r0, r9
 	mov r1, r4
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	strne r4, [r6, #4]
 _0214D0A4:
@@ -13850,7 +13850,7 @@ _0214D158:
 	mov r1, r0
 	ldrh r0, [r8, #0x52]
 	ldr r2, _0214D31C ; =0x00000AAA
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	addeq sp, sp, #0x24
 	moveq r0, #0
@@ -15934,7 +15934,7 @@ FUN_ov132_0214eecc: ; 0x0214EECC
 	beq _0214EFA0
 	mov r0, r8
 	mov r1, r9
-	bl FUN_ov126_0212f4f8
+	bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
 	cmp r0, #0
 	bne _0214EFA0
 _0214EF9C:
@@ -16670,7 +16670,7 @@ _0214F984:
 	ldr r2, [sp, #0x14]
 	mov r0, r10
 	mov r1, r6
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	strne r6, [sp, #0x14]
 	ldr r2, [sp, #0x14]
@@ -19128,7 +19128,7 @@ _02151CD0:
 	mov r1, r4
 	mov r2, #0x5000
 	mov r5, #0x1000
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	moveq r5, #0x400
 	cmp r7, #0
@@ -19197,7 +19197,7 @@ _02151DCC:
 	mov r0, r6
 	mov r1, r4
 	mov r2, #0x4000
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	moveq r5, r6
 	beq _02151EA0
@@ -19853,7 +19853,7 @@ _0215271C:
 	ldr r0, _021529B8 ; =0x0209A2C0
 	ldr r1, [r0, #4]
 	mov r0, r8
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	mov r5, #1
 	moveq r5, #0
@@ -19929,7 +19929,7 @@ _02152850:
 	ldr r0, [sp, #0x18]
 	ldr r1, [sp, #0x14]
 	mov r2, #0x2000
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	bne _0215289C
 	ldr r2, [r7, #0x84]
@@ -20577,7 +20577,7 @@ _021530A8:
 	mov r1, r0
 	mov r0, r5
 	mov r2, #0x6000
-	bl FUN_020405a4
+	bl _Z18IsAngleWithinRangettt
 	cmp r0, #0
 	moveq r0, r5
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -22846,7 +22846,7 @@ FUN_ov132_021551c8: ; 0x021551C8
 	ldr r2, [r0, #0xd8]
 	mov r0, r10
 	mov r3, r11
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	bne _021552C4
 	ldr r0, _021555CC ; =gLogicThink
@@ -23002,7 +23002,7 @@ _021554B4:
 	ldr r2, [r0, #0xd8]
 	mov r0, r10
 	mov r3, r11
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	beq _021555A4
 	ldr r1, [r9, #0x84]
@@ -23469,7 +23469,7 @@ FUN_ov132_02155ae8: ; 0x02155AE8
 	ldr r2, [r0, #0xd8]
 	mov r0, r10
 	mov r3, r11
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	bne _02155BF4
 	ldr r0, _02155EEC ; =gLogicThink
@@ -23621,7 +23621,7 @@ _02155DD4:
 	ldr r2, [r0, #0xd8]
 	mov r0, r10
 	mov r3, r11
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	beq _02155EC4
 	ldr r1, [r9, #0x84]
@@ -25260,7 +25260,7 @@ _02157560:
 	beq _021577DC
 	mov r0, r10
 	mov r1, r4
-	bl FUN_ov126_0212f4f8
+	bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
 	cmp r0, #0
 	beq _0215762C
 	mov r0, r11
@@ -25287,7 +25287,7 @@ _021575CC:
 	ldr r2, [sp, #0x1c]
 	mov r0, r10
 	mov r3, r5
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	bne _0215762C
 	ldr r1, [r4, #0x1c]
@@ -25377,7 +25377,7 @@ _02157710:
 	ldr r2, [sp, #0x18]
 	mov r0, r10
 	mov r3, r5
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	bne _02157744
 	ldr r0, _021578E4 ; =gLogicThink
@@ -25387,7 +25387,7 @@ _02157710:
 _02157744:
 	mov r0, r10
 	mov r1, r4
-	bl FUN_ov126_0212f4f8
+	bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
 	cmp r0, #0
 	bne _0215777C
 	cmp r8, #0
@@ -25405,7 +25405,7 @@ _0215777C:
 	bne _021577DC
 	mov r0, r10
 	mov r1, r4
-	bl FUN_ov126_0212f4f8
+	bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
 	cmp r0, #0
 	beq _021577DC
 	ldr r0, [r10, #0x59c]
@@ -25533,7 +25533,7 @@ FUN_ov132_02157928: ; 0x02157928
 	mov r9, r0
 	mov r0, r7
 	mov r1, r5
-	bl FUN_ov126_0212f4f8
+	bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
 	cmp r0, #0
 	addne r5, r5, #0x18
 	mov r0, r9
@@ -25867,7 +25867,7 @@ _02157DE0:
 	ldr r3, [sp, #0x1c]
 	mov r0, r10
 	mov r1, r6
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	bne _02157E64
 	cmp r8, #0
@@ -26649,7 +26649,7 @@ FUN_ov132_021588d8: ; 0x021588D8
 	ldr r2, [r2, #4]
 	ldr r1, [r1, #4]
 	mov r0, r7
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	cmp r0, #0
 	mov r0, r7
 	mov r2, #0x80000000

@@ -129,7 +129,7 @@
 .public gGameData
 .public _ZN12C3DPlaneCtrl8setAlphaEiih
 .public FUN_0204d2a4
-.public FUN_0204dea4
+.public _ZN11CLogicThink19getTeamRosterUnitNoEii
 .public _ZN8CUnitMan9swapUnitsEss
 .public _ZN8CUnitMan15removeCompanionEs
 .public gActiveUnitMan
@@ -137,7 +137,7 @@
 .public FUN_ov16_020edfb0
 .public FUN_020731ec
 .public FUN_0204ca5c
-.public _ZN4Unit18setHostPositionIdxEh
+.public _ZN4Unit18setHostPositionIdxEi
 .public _ZN4Unit11getSaveDataEv
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public FUN_02055004

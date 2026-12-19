@@ -8277,7 +8277,7 @@ _02121300:
 	ldr r2, [r8, r4, lsl #2]
 	mov r0, r7
 	mov r1, r6
-	bl FUN_0204dea4
+	bl _ZN11CLogicThink19getTeamRosterUnitNoEii
 	movs r2, r0
 	beq _02121324
 	mov r0, r7

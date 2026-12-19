@@ -3516,7 +3516,7 @@ _0211CF18:
 	mov r0, r8
 	ldr r2, [r2, r9, lsl #2]
 	mov r1, r7
-	bl FUN_0204dea4
+	bl _ZN11CLogicThink19getTeamRosterUnitNoEii
 	mov r1, r7
 	bl _Z18FindActiveUnitByNoti
 	movs r6, r0

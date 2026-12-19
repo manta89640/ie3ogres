@@ -63,7 +63,7 @@
 .public _ZN4Unit13addFieldFlagsEt
 .public _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
 .public _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit
-.public FUN_ov126_0212f4f8
+.public _ZN9CUtilGame16hasBallTargetPosEP9BallState
 .public FUN_ov126_0212d4b4
 .public FUN_01ff9578
 .public FUN_ov126_0212d500
@@ -88,7 +88,7 @@
 .public _ZN4Unit12isFieldFlag4Ev
 .public FUN_020407d0
 .public _ZN4Unit13isFieldFlag10Ev
-.public FUN_020405a4
+.public _Z18IsAngleWithinRangettt
 .public FX_Sqrt
 .public FUN_020403d4
 .public _ZN4Unit14clearWaypointsEv
@@ -114,8 +114,8 @@
 .public _ZN9CUtilGame22isEventUnitFilteredOutEP4UnitmS1_PK10SBallEvent
 .public FUN_01ffb1b0
 .public gFieldBounds
-.public FUN_02040118
-.public FUN_01ffb9b0
+.public _Z20GetOppositePitchSidei
+.public _ZN9CUtilGame19isYCoordAheadOnSideElli
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN6Random5RandBEm
 .public _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl
@@ -141,7 +141,7 @@
 .public memcpy
 .public _ZN11CLogicThink20isWirelessBattleHostEv
 .public _ZN11CLogicThink22isWirelessBattleClientEv
-.public FUN_0204dea4
+.public _ZN11CLogicThink19getTeamRosterUnitNoEii
 .public _ZN4Unit11getSaveDataEv
 .public _Z19GetUnitPositionTypeP4Unit
 .public _ZN4Unit8getSpCmdEi
@@ -182,7 +182,7 @@
 .public FUN_02040bdc
 .public FUN_ov126_02131a14
 .public _ZN4Unit15isFieldFlag4000Ev
-.public FUN_0204b114
+.public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public _ZN11CLogicThink17getTacticsCmdInfoEm
 .public gUtilGame
 .public _ZN9CUtilGame17getCurrentPkStateEP8SPkState
@@ -221,7 +221,7 @@
 .public _ZN4Unit12setCurrentStEs
 .public _ZN11STeamRoster9getUnitNoEi
 .public FUN_0204fd20
-.public _ZN11CLogicThink19swapTeamRosterSlotsEihh
+.public _ZN11CLogicThink19swapTeamRosterSlotsEiii
 .public unk_0209CC10
 .public unk_0209CC11
 .public unk_0209CC12

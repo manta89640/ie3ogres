@@ -59,7 +59,7 @@
 .public FUN_0205feb8
 .public DC_FlushRange
 .public _ZN11CLogicThink15getWirelessSeedEv
-.public FUN_0204c4cc
+.public _ZN11CLogicThink20countTeamRosterUnitsEi
 .public FUN_0204c420
 .public FUN_ov16_020edf7c
 .public MIi_CpuClear16

@@ -25293,7 +25293,7 @@ _020D25E0:
 	mov r4, r0
 	mov r0, r5
 	mov r1, r7
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	cmp r4, r0
 	bge _020D2684
 	mov r0, r10
@@ -25735,7 +25735,7 @@ _020D2CAC:
 	movs r7, r0
 	beq _020D2CCC
 	mov r1, r6
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	mov r5, r0
 _020D2CCC:
 	mov r0, #6
@@ -26267,7 +26267,7 @@ _020D33B8:
 	mov r4, r0
 	mov r0, r5
 	mov r1, r7
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	cmp r4, r0
 	bge _020D3450
 	mov r0, r10
@@ -26811,7 +26811,7 @@ _020D3B10:
 	mov r4, r0
 	mov r0, r5
 	mov r1, r7
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	cmp r4, r0
 	bge _020D3BF4
 	mov r0, r10
@@ -29396,7 +29396,7 @@ _020D5FE4:
 	ldrne r8, [sp, #0x4c]
 	bne _020D6070
 	mov r1, r9
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	mov r8, r0
 	b _020D6070
 _020D606C:
@@ -32624,7 +32624,7 @@ _020D8BDC:
 	strb r0, [r6, #0x15]
 	mov r0, r4
 	mov r1, r5
-	bl FUN_0204c4cc
+	bl _ZN11CLogicThink20countTeamRosterUnitsEi
 	strb r0, [r6, #0x16]
 	mov r0, r4
 	mov r1, r5
@@ -47795,7 +47795,7 @@ _020E5EF0:
 	bl MI_CpuCopy8
 	ldrb r1, [r9, #0x3a]
 	mov r0, r7
-	bl _ZN4Unit20setClientPositionIdxEh
+	bl _ZN4Unit20setClientPositionIdxEi
 	mov r0, r7
 	bl _Z20IsUnitUserControlledP4Unit
 	cmp r0, #0

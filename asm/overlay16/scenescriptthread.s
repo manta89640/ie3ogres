@@ -283,14 +283,14 @@
 .public _ZN4Unit12getCurrentTpEv
 .public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_0204b0c4
-.public FUN_0204b114
+.public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public _ZN7Archive14PackHeaderReadEPKcmPlPm
 .public _ZN7CFileIO13getFileLengthEPKc
 .public gRecordManager
 .public FUN_02072338
 .public unk_020A12C0
 .public FUN_0204c560
-.public FUN_0204c4cc
+.public _ZN11CLogicThink20countTeamRosterUnitsEi
 .public FUN_0204c420
 .public FUN_0204c3e0
 .public _ZN11CLogicThink13getTeamRosterEi
@@ -317,7 +317,7 @@
 .public FUN_0207467c
 .public unk_020A0B00
 .public FUN_02074594
-.public FUN_0204dea4
+.public _ZN11CLogicThink19getTeamRosterUnitNoEii
 .public FUN_0204b438
 .public FUN_0204eb00
 .public FUN_0204fda4
@@ -13570,7 +13570,7 @@ _021095F4:
 	b _02109618
 _02109600:
 	mov r1, r5
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	b _021095F4
 _0210960C:
 	add r8, r8, #1
@@ -13911,7 +13911,7 @@ _02109AA8:
 _02109ABC:
 	mov r0, r4
 	mov r1, r6
-	bl FUN_0204c4cc
+	bl _ZN11CLogicThink20countTeamRosterUnitsEi
 	mov r8, r0
 	mov r0, r4
 	mov r1, r6
@@ -13922,7 +13922,7 @@ _02109ABC:
 _02109AE4:
 	ldr r0, _02109B48 ; =gLogicThink
 	mov r1, r6
-	bl FUN_0204c4cc
+	bl _ZN11CLogicThink20countTeamRosterUnitsEi
 	b _02109B34
 _02109AF4:
 	mov r0, r4
@@ -13931,7 +13931,7 @@ _02109AF4:
 	mov r5, r0
 	mov r0, r4
 	mov r1, r6
-	bl FUN_0204c4cc
+	bl _ZN11CLogicThink20countTeamRosterUnitsEi
 	sub r0, r5, r0
 	b _02109B34
 _02109B18:
@@ -13977,7 +13977,7 @@ FUN_ov16_02109b4c: ; 0x02109B4C
 	ldr r0, _02109BC0 ; =gLogicThink
 	mov r1, r4
 	strb r2, [r7, #0xa]
-	bl FUN_0204c4cc
+	bl _ZN11CLogicThink20countTeamRosterUnitsEi
 	cmp r6, #0
 	strne r0, [r6]
 	mov r0, #1
@@ -14482,7 +14482,7 @@ FUN_ov16_0210a258: ; 0x0210A258
 	bgt _0210A2CC
 	ldr r0, _0210A314 ; =gLogicThink
 	mov r1, r4
-	bl FUN_0204dea4
+	bl _ZN11CLogicThink19getTeamRosterUnitNoEii
 	mov r4, r0
 	b _0210A300
 _0210A2CC:
@@ -17855,7 +17855,7 @@ _0210D0B4:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r8
-	bl FUN_0204dea4
+	bl _ZN11CLogicThink19getTeamRosterUnitNoEii
 	movs r1, r0
 	beq _0210D0EC
 	ldr r0, [r4]

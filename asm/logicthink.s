@@ -525,7 +525,7 @@ _0204A130:
 	mov r10, r0
 	mov r0, r4
 	mov r1, r7
-	bl FUN_0204b114
+	bl _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 	cmp r10, r0
 	bge _0204A168
 	cmp r5, #0
@@ -1717,8 +1717,8 @@ FUN_0204b0c4: ; 0x0204B0C4
 _0204B110: .word 0x51EB851F
 	arm_func_end FUN_0204b0c4
 
-	arm_func_start FUN_0204b114
-FUN_0204b114: ; 0x0204B114
+	arm_func_start _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
+_ZN12SCommandInfo19calcEffectiveTpCostEP4Unit: ; 0x0204B114
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	movs r8, r1
 	ldrne r7, _0204B1AC ; 0x02099EF0
@@ -1763,7 +1763,7 @@ _0204B198:
 _0204B1AC: .word gUtilGame
 _0204B1B0: .word gLogicThink
 _0204B1B4: .word 0x51EB851F
-	arm_func_end FUN_0204b114
+	arm_func_end _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 
 	arm_func_start FUN_0204b1b8
 FUN_0204b1b8: ; 0x0204B1B8
@@ -3200,8 +3200,8 @@ _0204C4B8:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_0204c470
 
-	arm_func_start FUN_0204c4cc
-FUN_0204c4cc: ; 0x0204C4CC
+	arm_func_start _ZN11CLogicThink20countTeamRosterUnitsEi
+_ZN11CLogicThink20countTeamRosterUnitsEi: ; 0x0204C4CC
 	stmfd sp!, {r4, r5, r6, lr}
 	add r0, r0, #0xc
 	add r0, r0, #0x400
@@ -3219,7 +3219,7 @@ _0204C4E4:
 	blt _0204C4E4
 	mov r0, r5
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_0204c4cc
+	arm_func_end _ZN11CLogicThink20countTeamRosterUnitsEi
 
 	arm_func_start FUN_0204c50c
 FUN_0204c50c: ; 0x0204C50C
@@ -3308,8 +3308,8 @@ _0204C60C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_0204c5d0
 
-	arm_func_start FUN_0204c620
-FUN_0204c620: ; 0x0204C620
+	arm_func_start _ZN11CLogicThink21countInjuredTeamUnitsEi
+_ZN11CLogicThink21countInjuredTeamUnitsEi: ; 0x0204C620
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, #0
 	mov r7, r1
@@ -3336,7 +3336,7 @@ _0204C66C:
 	blt _0204C630
 	mov r0, r6
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_0204c620
+	arm_func_end _ZN11CLogicThink21countInjuredTeamUnitsEi
 
 	arm_func_start FUN_0204c680
 FUN_0204c680: ; 0x0204C680
@@ -3715,7 +3715,7 @@ _0204CAB8:
 _0204CBB4:
 	mov r0, r11
 	mov r1, r5
-	bl _ZN4Unit18setHostPositionIdxEh
+	bl _ZN4Unit18setHostPositionIdxEi
 _0204CBC0:
 	add sp, sp, #0x20
 	mov r0, #1
@@ -3774,7 +3774,7 @@ _0204CC08:
 	beq _0204CCA0
 	ldr r0, [sp, #0x18]
 	ldr r1, [sp, #0x1c]
-	bl _ZN4Unit18setHostPositionIdxEh
+	bl _ZN4Unit18setHostPositionIdxEi
 _0204CCA0:
 	cmp r6, #0
 	ldrne r0, [sp, #0x10]
@@ -3799,7 +3799,7 @@ _0204CCA0:
 _0204CCF0:
 	mov r0, r11
 	mov r1, r5
-	bl _ZN4Unit18setHostPositionIdxEh
+	bl _ZN4Unit18setHostPositionIdxEi
 _0204CCFC:
 	add sp, sp, #0x20
 	mov r0, #1
@@ -3837,7 +3837,7 @@ _0204CD0C:
 _0204CD78:
 	mov r0, r11
 	mov r1, r5
-	bl _ZN4Unit18setHostPositionIdxEh
+	bl _ZN4Unit18setHostPositionIdxEi
 _0204CD84:
 	add sp, sp, #0x20
 	mov r0, #1
@@ -3884,7 +3884,7 @@ _0204CD90:
 _0204CE28:
 	mov r0, r11
 	mov r1, r5
-	bl _ZN4Unit18setHostPositionIdxEh
+	bl _ZN4Unit18setHostPositionIdxEi
 _0204CE34:
 	add sp, sp, #0x20
 	mov r0, #1
@@ -4251,7 +4251,7 @@ _0204D304:
 	cmp r0, #0
 	beq _0204D344
 	mov r1, r5
-	bl _ZN4Unit18setHostPositionIdxEh
+	bl _ZN4Unit18setHostPositionIdxEi
 _0204D344:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -4373,7 +4373,7 @@ _0204D498:
 	cmp r0, #0
 	beq _0204D4D8
 	mov r1, r5
-	bl _ZN4Unit18setHostPositionIdxEh
+	bl _ZN4Unit18setHostPositionIdxEi
 _0204D4D8:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -4815,13 +4815,13 @@ _0204DAAC:
 	bl _ZN4Unit17removeStatusFlagsEt
 	mov r0, r8
 	mov r1, r4
-	bl _Z22UnitSaveSetPositionIdxP12st_unit_saveh
+	bl _Z22UnitSaveSetPositionIdxP12st_unit_savei
 	mov r0, r8
 	mov r1, r4
-	bl _Z26UnitSaveSetHostPositionIdxP12st_unit_saveh
+	bl _Z26UnitSaveSetHostPositionIdxP12st_unit_savei
 	mov r0, r8
 	mov r1, r4
-	bl _Z28UnitSaveSetClientPositionIdxP12st_unit_saveh
+	bl _Z28UnitSaveSetClientPositionIdxP12st_unit_savei
 	mov r0, r9
 	bl _ZN4Unit11getSaveDataEv
 	mov r1, r8
@@ -4884,7 +4884,7 @@ _0204DBD0:
 	cmpne r9, #0
 	beq _0204DC5C
 	mov r1, r9
-	bl _ZN4Unit18setHostPositionIdxEh
+	bl _ZN4Unit18setHostPositionIdxEi
 	mov r0, r7
 	mov r1, #0xe
 	bl _ZN4Unit14addStatusFlagsEt
@@ -5001,10 +5001,10 @@ _0204DD74:
 	mov r0, r7
 	mov r1, r10
 	bne _0204DD94
-	bl _ZN4Unit20setClientPositionIdxEh
+	bl _ZN4Unit20setClientPositionIdxEi
 	b _0204DD98
 _0204DD94:
-	bl _ZN4Unit20setNormalPositionIdxEh
+	bl _ZN4Unit20setNormalPositionIdxEi
 _0204DD98:
 	mov r0, r7
 	mov r1, #2
@@ -5086,8 +5086,8 @@ _0204DE8C:
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_0204de70
 
-	arm_func_start FUN_0204dea4
-FUN_0204dea4: ; 0x0204DEA4
+	arm_func_start _ZN11CLogicThink19getTeamRosterUnitNoEii
+_ZN11CLogicThink19getTeamRosterUnitNoEii: ; 0x0204DEA4
 	stmfd sp!, {r3, lr}
 	cmp r2, #0
 	ble _0204DEB8
@@ -5103,7 +5103,7 @@ _0204DEC0:
 	sub r1, r2, #1
 	bl _ZN11STeamRoster9getUnitNoEi
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_0204dea4
+	arm_func_end _ZN11CLogicThink19getTeamRosterUnitNoEii
 
 	arm_func_start FUN_0204ded8
 FUN_0204ded8: ; 0x0204DED8

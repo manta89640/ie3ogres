@@ -54,7 +54,7 @@
 .public g3DSpriteCtrl
 .public FUN_0204b540
 .public _ZN4Unit8isActiveEv
-.public FUN_0204dea4
+.public _ZN11CLogicThink19getTeamRosterUnitNoEii
 .public _Z18FindActiveUnitByNoti
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii

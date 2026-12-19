@@ -6,7 +6,7 @@
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 
-int CLogicThink::benchUnit(Unit *unit, u8 posIdx)
+int CLogicThink::benchUnit(Unit *unit, int posIdx)
 {
     if (unit == NULL) {
         return 0;
@@ -26,7 +26,7 @@ int CLogicThink::benchUnitByNo(u16 unitNo, u8 posIdx)
     return benchUnit(FindActiveUnitByNo(unitNo, 0), posIdx);
 }
 
-BOOL CLogicThink::deployUnitToField(Unit *unit, u8 posIdx, fx32 x, fx32 y)
+BOOL CLogicThink::deployUnitToField(Unit *unit, int posIdx, fx32 x, fx32 y)
 {
     if (!IsFieldPositionIdx(posIdx)) {
         return FALSE;
@@ -69,7 +69,7 @@ BOOL CLogicThink::deployUnitToFieldByNo(u16 unitNo, u8 posIdx, fx32 x, fx32 y)
     return deployUnitToField(FindActiveUnitByNo(unitNo, 0), posIdx, x, y);
 }
 
-BOOL CLogicThink::assignUnitPosition(Unit *unit, u8 posIdx, fx32 x, fx32 y)
+BOOL CLogicThink::assignUnitPosition(Unit *unit, int posIdx, fx32 x, fx32 y)
 {
     if (unit == NULL) {
         return FALSE;
@@ -83,7 +83,7 @@ BOOL CLogicThink::assignUnitPosition(Unit *unit, u8 posIdx, fx32 x, fx32 y)
     return TRUE;
 }
 
-BOOL CLogicThink::swapTeamRosterSlots(int teamIdx, u8 posA, u8 posB)
+BOOL CLogicThink::swapTeamRosterSlots(int teamIdx, int posA, int posB)
 {
     Unit *unitA = FindUnitByTeamAndPos(teamIdx, posA, 0);
     Unit *unitB = FindUnitByTeamAndPos(teamIdx, posB, 0);

@@ -3703,8 +3703,8 @@ _01FFB9A8:
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_01ffb960
 
-	arm_func_start FUN_01ffb9b0
-FUN_01ffb9b0: ; 0x01FFB9B0
+	arm_func_start _ZN9CUtilGame19isYCoordAheadOnSideElli
+_ZN9CUtilGame19isYCoordAheadOnSideElli: ; 0x01FFB9B0
 	cmp r1, r2
 	moveq r0, #0
 	bxeq lr
@@ -3718,7 +3718,7 @@ FUN_01ffb9b0: ; 0x01FFB9B0
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_01ffb9b0
+	arm_func_end _ZN9CUtilGame19isYCoordAheadOnSideElli
 
 	arm_func_start _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl
 _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl: ; 0x01FFB9E4
@@ -3733,7 +3733,7 @@ _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl: ; 0x01FFB9E4
 	mov r0, r6
 	mov r1, r4
 	mov r2, r5
-	bl FUN_01ffb9b0
+	bl _ZN9CUtilGame19isYCoordAheadOnSideElli
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl
 

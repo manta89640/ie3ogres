@@ -158,7 +158,7 @@
 .public FUN_02044690
 .public unk_020A0A40
 .public FUN_ov16_020efa04
-.public _Z22UnitSaveSetPositionIdxP12st_unit_saveh
+.public _Z22UnitSaveSetPositionIdxP12st_unit_savei
 .public _ZN8CUnitMan13clearAllUnitsEv
 .public FUN_0204bc4c
 .public _ZN11CLogicThink21releaseMatchResourcesEv

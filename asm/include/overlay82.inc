@@ -31,7 +31,7 @@
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN11STeamRoster9getUnitNoEi
 .public _ZN9CUtilGame30buildSubstitutionQueueFromDiffEv
-.public FUN_ov126_02135bfc
+.public _ZN9CUtilGame22tryCpuAutoSubstitutionEi
 .public gGameData
 .public FUN_ov1_020e6eac
 .public FUN_ov1_020e5328
@@ -99,7 +99,7 @@
 .public FUN_01ff9c08
 .public gPlayHudVisible
 .public _ZN11CLogicThink12isMiniBattleEv
-.public FUN_ov126_021355b4
+.public _ZN9CUtilGame23snapshotActiveRosterIdsEv
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public gSceneParams
@@ -205,7 +205,7 @@
 .public gPlayGoalTimers
 .public unk_0209A114
 .public _ZN14CScreenManager16getNextSceneMainEv
-.public FUN_ov126_02135878
+.public _ZN9CUtilGame17resetSetPieceUnitEv
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _Z12FreeCanvasesP7SCanvasi
 .public _ZdlPv

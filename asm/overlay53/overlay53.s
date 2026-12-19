@@ -4919,7 +4919,7 @@ _0211E2A0:
 	ldr r2, [r6, r7, lsl #2]
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0204dea4
+	bl _ZN11CLogicThink19getTeamRosterUnitNoEii
 	movs r2, r0
 	beq _0211E2C4
 	mov r0, r5
@@ -5092,7 +5092,7 @@ _0211E4C4:
 	mov r1, r11
 	bl _Z18FindActiveUnitByNoti
 	mov r1, r6
-	bl _ZN4Unit18setHostPositionIdxEh
+	bl _ZN4Unit18setHostPositionIdxEi
 	mov r1, r5
 	mov r0, r10
 	bl FUN_ov53_0211e520
