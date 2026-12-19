@@ -112,7 +112,7 @@
 .public gPkDebugInput
 .public _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
 .public _ZN9CUtilGame22isEventUnitFilteredOutEP4UnitmS1_PK10SBallEvent
-.public FUN_01ffb1b0
+.public _ZN9CUtilGame22getSignedForwardOffsetEil
 .public gFieldBounds
 .public _Z20GetOppositePitchSidei
 .public _ZN9CUtilGame19isYCoordAheadOnSideElli
@@ -289,7 +289,7 @@
 .public _ZN9CUtilGame16isUnitMidfielderEP4Unit
 .public FUN_02040c4c
 .public FUN_020404dc
-.public FUN_0203fc70
+.public _Z16CalcMidpointFx32ll
 .public FUN_0203fbd4
 .public FUN_01ff852c
 .public _ZN13SFieldEnvData15hasAnyPitchWallEv

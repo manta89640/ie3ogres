@@ -21,7 +21,7 @@
 .public FUN_ov132_02146c30
 .public FUN_ov132_02147208
 .public FUN_ov132_021475e8
-.public FUN_ov132_0214c60c
+.public _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 .public FUN_ov132_0214c74c
 .public FUN_ov132_0214cbac
 .public FUN_ov132_0214d0b8
@@ -5102,7 +5102,7 @@ _ZN9CUtilGame19getTeamOffsideLineYEilii: ; 0x0213F37C
 	mov r0, r10
 	mov r1, r9
 	mov r2, r11
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	add r1, r10, r9, lsl #2
 	ldr r1, [r1, #0x280]
 	add r0, r1, r0
@@ -5127,7 +5127,7 @@ _0213F3D0:
 	mov r0, r10
 	mov r1, r9
 	mov r2, r11
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	add r1, r10, r9, lsl #2
 	ldr r1, [r1, #0x280]
 	add r0, r1, r0
@@ -5215,7 +5215,7 @@ _0213F52C:
 	mov r1, r9
 	mov r2, r11
 	str r5, [r3, #0x280]
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	add r1, r10, r9, lsl #2
 	ldr r1, [r1, #0x280]
 	add r0, r1, r0
@@ -5224,8 +5224,8 @@ _0213F554: .word gFieldEnvData
 _0213F558: .word gBall
 	arm_func_end _ZN9CUtilGame19getTeamOffsideLineYEilii
 
-	arm_func_start FUN_ov132_0213f55c
-FUN_ov132_0213f55c: ; 0x0213F55C
+	arm_func_start _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+_ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii: ; 0x0213F55C
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r6, r0
@@ -5242,20 +5242,20 @@ FUN_ov132_0213f55c: ; 0x0213F55C
 	bl _ZN9CUtilGame19getTeamOffsideLineYEilii
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-	arm_func_end FUN_ov132_0213f55c
+	arm_func_end _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 
 	arm_func_start FUN_ov132_0213f59c
 FUN_ov132_0213f59c: ; 0x0213F59C
 	stmfd sp!, {r3, lr}
 	cmp r1, #0
 	bne _0213F5BC
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	ldr r1, _0213F5D0 ; =0x0209A720
 	ldr r1, [r1, #0xe8]
 	sub r0, r1, r0
 	ldmfd sp!, {r3, pc}
 _0213F5BC:
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	ldr r1, _0213F5D0 ; =0x0209A720
 	ldr r1, [r1, #0xe0]
 	sub r0, r1, r0
@@ -5283,13 +5283,13 @@ _0213F604:
 	mov r1, r5
 	mov r2, r4
 	bne _0213F62C
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	ldr r1, _0213F640 ; =0x0209A720
 	ldr r1, [r1, #0x100]
 	sub r0, r1, r0
 	ldmfd sp!, {r4, r5, r6, pc}
 _0213F62C:
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	ldr r1, _0213F640 ; =0x0209A720
 	ldr r1, [r1, #0xf8]
 	sub r0, r1, r0
@@ -5648,7 +5648,7 @@ FUN_ov132_0213fb08: ; 0x0213FB08
 	mov r7, r0
 	str r4, [sp]
 	str r5, [sp, #0x60]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	ldr r2, [r6, #0x84]
 	str r0, [sp, #0x24]
 	ldr r1, [r2]
@@ -5859,7 +5859,7 @@ _0213FDD8:
 	str r0, [sp, #0xc]
 	mov r0, r7
 	mov r3, #3
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	mov r5, r0
 	bl _ZN4Unit14isActionLockedEv
 	cmp r0, #0
@@ -5924,7 +5924,7 @@ _0213FF2C:
 	str r1, [sp, #0xc]
 	mov r0, r7
 	ldmia r9, {r1, r2}
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	ldr r0, [sp, #0x10]
 	cmp r0, #0x28000
 	ble _0213FF7C
@@ -6251,7 +6251,7 @@ _021403F4:
 	beq _02140414
 	ldr r1, [sp, #0x18]
 	mov r0, r10
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	ldr r1, [sp, #0x3c]
 	add r0, r1, r0
 _02140410:
@@ -6774,15 +6774,15 @@ _ZN9CUtilGame25isInPenaltyAreaWithMarginEiP18SUnitFieldPresencei: ; 0x02140B20
 	ldmfd sp!, {r3, pc}
 	arm_func_end _ZN9CUtilGame25isInPenaltyAreaWithMarginEiP18SUnitFieldPresencei
 
-	arm_func_start FUN_ov132_02140b38
-FUN_ov132_02140b38: ; 0x02140B38
+	arm_func_start _ZN9CUtilGame26clampPosOutsidePenaltyAreaEiP18SUnitFieldPresenceP8FieldPos
+_ZN9CUtilGame26clampPosOutsidePenaltyAreaEiP18SUnitFieldPresenceP8FieldPos: ; 0x02140B38
 	stmfd sp!, {r3, lr}
 	ldr r0, [r0, #0x198]
 	ldr r12, [r0]
 	ldr r12, [r12, #0x28]
 	blx r12
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov132_02140b38
+	arm_func_end _ZN9CUtilGame26clampPosOutsidePenaltyAreaEiP18SUnitFieldPresenceP8FieldPos
 
 	arm_func_start _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos: ; 0x02140B50

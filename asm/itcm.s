@@ -3132,13 +3132,13 @@ _01FFB1A4:
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_01ffb154
 
-	arm_func_start FUN_01ffb1b0
-FUN_01ffb1b0: ; 0x01FFB1B0
+	arm_func_start _ZN9CUtilGame22getSignedForwardOffsetEil
+_ZN9CUtilGame22getSignedForwardOffsetEil: ; 0x01FFB1B0
 	cmp r1, #0
 	rsbeq r2, r2, #0
 	mov r0, r2
 	bx lr
-	arm_func_end FUN_01ffb1b0
+	arm_func_end _ZN9CUtilGame22getSignedForwardOffsetEil
 
 	arm_func_start FUN_01ffb1c0
 FUN_01ffb1c0: ; 0x01FFB1C0
@@ -3285,7 +3285,7 @@ _01FFB394:
 	mov r1, r8
 	mov r2, r7
 	mov r3, #1
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	cmp r0, #0
 	movne r0, r4, asr #3
 	ldrne r1, [sp, #0x10]
@@ -3330,7 +3330,7 @@ FUN_01ffb43c: ; 0x01FFB43C
 	mov r10, r0
 	str r4, [sp]
 	ldr r6, [sp, #0x28]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	ldrsh r2, [r9, #0x94]
 	ldrsh r1, [r8, #0x94]
 	mov r5, r0

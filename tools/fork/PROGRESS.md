@@ -62,3 +62,5 @@
 | 2026-12-19 | overlay126/overlay126.s (Formation Slots & Set-Piece Positioning) | match: 7/9 functions matched 100% in pure C++ (`calcUnitRepulsionOffset` & `adjustTeamSetPiecePositions` under NONMATCHING); named `gFormationSlots` & `gHalfTimeLimits` | decompile CUtilGameFormationSlots.cpp |
 | 2026-12-19 | overlay126/overlay126.s (Set-Piece Wall & Penalty Area) | match: 2/7 functions matched 100% in pure C++ (5 under NONMATCHING, 3 exact size) | decompile CUtilGameSetPiece.cpp |
 | 2026-12-19 | overlay126/overlay126.s (Set-Piece Validation & PK Reset) | match: 4/5 functions matched 100% in pure C++ (incl. 972B `isValidSetPieceUnitPos`; `checkSetPieceUnitPlacement` under NONMATCHING) | decompile CUtilGameSetPieceCheck.cpp |
+
+| 2026-12-19 | overlay126/overlay126.s (Formation Zone & Set-Piece Positioning) | match: 5/10 functions matched 100% in pure C++ (`placeUnitBehindBall`, `placeNearestUnitBehindBall`, `placeCornerKickTaker`, `placeSetPieceTaker`, `shiftPossessionTeamForward`; 5 under NONMATCHING) | decompile CUtilGameFormationZone.cpp |

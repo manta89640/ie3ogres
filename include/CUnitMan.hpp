@@ -104,7 +104,7 @@ typedef struct SUnitThinkState {
     u8 motionHeader[0x08];
     fx32 moveSpeed;
     fx32 displaySpeed;
-    u8 speedTail[0x04];
+    fx32 accelSpeed;
     u16 thinkAction;
     u16 stateLock;
     u16 actionSubState;

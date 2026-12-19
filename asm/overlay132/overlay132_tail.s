@@ -28,7 +28,7 @@
 .public _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
 .public FUN_ov132_0213f354
 .public _ZN9CUtilGame19getTeamOffsideLineYEilii
-.public FUN_ov132_0213f55c
+.public _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 .public FUN_ov132_0213f59c
 .public _ZN9CUtilGame12getGoalLineYEil
 .public FUN_ov132_0213f73c
@@ -1650,7 +1650,7 @@ _02142B50:
 	mov r2, r4
 	mov r3, r6
 	str r12, [sp, #0xc]
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	ldr r0, [sp, #0x10]
 	cmp r0, #0x20000
 	movge r6, r8
@@ -11435,7 +11435,7 @@ _0214AEB0:
 	mov r1, r0
 	mov r0, r9
 	mov r2, r5
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	mov r5, r0
 	b _0214AFF4
 _0214AEDC:
@@ -11519,7 +11519,7 @@ _0214AFD8:
 	mov r1, r0
 	mov r0, r9
 	mov r2, r5
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	rsb r5, r0, #0
 _0214AFF4:
 	mov r0, r5
@@ -11633,7 +11633,7 @@ _0214B17C:
 	mov r3, r11
 	sub r2, r11, #0x20000
 	str r11, [sp]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	mov r5, r0
 	mov r0, r10
 	bl FUN_ov132_021587bc
@@ -11861,7 +11861,7 @@ _0214B4CC:
 	movne r2, r2, asr #1
 	mov r0, r9
 	mov r1, r11
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	rsb r0, r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0214B4E8:
@@ -11907,7 +11907,7 @@ _0214B558:
 	movne r2, r2, asr #1
 	mov r0, r9
 	mov r1, r11
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0214B570: .word gLogicThink
 	arm_func_end FUN_ov132_0214b3b0
@@ -11986,7 +11986,7 @@ FUN_ov132_0214b574: ; 0x0214B574
 	mov r3, #0x10
 	ldmia r0, {r1, r2}
 	mov r0, r9
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	add r2, sp, #0x10
 	mov r10, r0
 	str r2, [sp]
@@ -12360,13 +12360,13 @@ _0214BBBC:
 	ldr r1, [sp, #0x2c]
 	ldr r0, [r0]
 	ldr r1, [r1, #8]
-	bl FUN_0203fc70
+	bl _Z16CalcMidpointFx32ll
 	mov r4, r0
 	ldr r0, [sp, #0x2c]
 	ldr r1, [sp, #0x2c]
 	ldr r0, [r0, #4]
 	ldr r1, [r1, #0xc]
-	bl FUN_0203fc70
+	bl _Z16CalcMidpointFx32ll
 	ldr r1, [sp, #0x20]
 	sub r0, r0, r1
 	ldr r1, [sp, #0x24]
@@ -12534,7 +12534,7 @@ _0214BE5C:
 	ldr r1, [sp, #0x5c]
 	ldr r2, [sp, #0x60]
 	mov r0, r10
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	ldr r2, [sp, #0x30]
 	ldr r1, [sp, #0x64]
 	mov r0, r9
@@ -13030,8 +13030,8 @@ FUN_ov132_0214c504: ; 0x0214C504
 _0214C608: .word FX_SinCosTable_
 	arm_func_end FUN_ov132_0214c504
 
-	arm_func_start FUN_ov132_0214c60c
-FUN_ov132_0214c60c: ; 0x0214C60C
+	arm_func_start _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+_ZN9CUtilGame23findNearestUnitMatchingEllmiiii: ; 0x0214C60C
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0xc
 	mov r6, #0
@@ -13123,7 +13123,7 @@ _0214C734:
 	mov r0, r6
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	arm_func_end FUN_ov132_0214c60c
+	arm_func_end _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 
 	arm_func_start FUN_ov132_0214c74c
 FUN_ov132_0214c74c: ; 0x0214C74C
@@ -13524,7 +13524,7 @@ _0214CCF4:
 	str r3, [r6, #4]
 	mov r3, r2
 	str r2, [sp]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	b _0214D050
 _0214CD24:
 	ldr r0, [r8, #0x88]
@@ -16551,7 +16551,7 @@ FUN_ov132_0214f7f0: ; 0x0214F7F0
 	strb r4, [r10, #0x346]
 	sub r2, r4, #0x5000
 	str r4, [sp]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	mov r6, r0
 	mov r0, r10
 	bl FUN_ov132_0213bdec
@@ -17366,7 +17366,7 @@ _02150398:
 	mov r0, r6
 	mov r1, r9
 	mov r2, #0x4000
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	ldr r2, [sp, #8]
 	ldr r1, [sp, #4]
 	add r0, r2, r0
@@ -17801,7 +17801,7 @@ _021509D4:
 	mov r2, r6
 	mov r0, r9
 	mov r3, r4
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	mov r6, r0
 	mov r0, r8
 	bl _ZN4Unit10isAwaySideEv
@@ -19584,7 +19584,7 @@ FUN_ov132_021522a4: ; 0x021522A4
 	mov r1, r4
 	mov r2, r6
 	mov r3, r6
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	mov r10, r0
 	ldr r1, [r4, #0x84]
 	ldr r2, [r8, #0x84]
@@ -19648,7 +19648,7 @@ _02152454:
 	mov r1, r7
 	mov r2, r10
 _02152460:
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	mov r3, r0
 	b _02152480
 _0215246C:
@@ -19694,7 +19694,7 @@ _02152480:
 	mov r1, r0
 	mov r0, r5
 	mov r2, r9, asr #4
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	add r2, r7, r0
 	add r1, sp, #8
 	mov r0, r6
@@ -20261,7 +20261,7 @@ FUN_ov132_02152ca8: ; 0x02152CA8
 	mov r0, r4
 	mov r3, #1
 	ldmia r2, {r1, r2}
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	mov r7, r0
 	mov r2, #4
 _02152D24:
@@ -20320,7 +20320,7 @@ FUN_ov132_02152d44: ; 0x02152D44
 	mov r2, r7
 	mov r3, #1
 	str r12, [sp, #0xc]
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	cmp r0, #0
 	addeq sp, sp, #0x14
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -20684,7 +20684,7 @@ FUN_ov132_02153264: ; 0x02153264
 	str r6, [sp, #0x18]
 	mov r3, r6
 	str r6, [sp]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	mov r8, r0
 	mov r0, r4
 	bl _ZN4Unit10getTeamIdxEv
@@ -20824,7 +20824,7 @@ _02153454:
 	ldr r2, [r4, #0x84]
 	mov r0, r5
 	ldmia r2, {r1, r2}
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	str r0, [sp, #0x20]
 _021534D4:
 	ldr r1, [sp, #0x20]
@@ -21014,7 +21014,7 @@ FUN_ov132_02153744: ; 0x02153744
 	mov r2, r7
 	mov r3, r7
 	str r7, [sp]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	mov r9, r0
 	mov r0, r4
 	ldr r11, _02153C08 ; =0x0005000F
@@ -21114,7 +21114,7 @@ _0215389C:
 	ldr r2, [r4, #0x84]
 	mov r0, r5
 	ldmia r2, {r1, r2}
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	str r0, [sp, #0x20]
 _02153920:
 	ldr r1, [sp, #0x20]
@@ -21337,7 +21337,7 @@ FUN_ov132_02153c10: ; 0x02153C10
 	mov r2, r4
 	mov r3, r4
 	str r4, [sp]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	mov r6, r0
 	mov r0, r7
 	ldr r11, _02154008 ; =0x0005000F
@@ -21448,7 +21448,7 @@ _02153D90:
 	ldr r2, [r7, #0x84]
 	mov r0, r8
 	ldmia r2, {r1, r2}
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	str r0, [sp, #0x20]
 _02153E14:
 	ldr r1, [sp, #0x20]
@@ -21608,7 +21608,7 @@ FUN_ov132_0215400c: ; 0x0215400C
 	mov r2, r7
 	mov r3, r7
 	str r7, [sp]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	mov r9, r0
 	mov r0, r4
 	bl FUN_02040aa8
@@ -21730,7 +21730,7 @@ _021541BC:
 	ldr r2, [r4, #0x84]
 	mov r0, r5
 	ldmia r2, {r1, r2}
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	str r0, [sp, #0x20]
 _02154238:
 	ldr r1, [sp, #0x20]
@@ -21915,7 +21915,7 @@ FUN_ov132_02154494: ; 0x02154494
 	mov r2, r7
 	mov r3, r7
 	str r7, [sp]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	mov r9, r0
 	mov r0, r4
 	bl FUN_02040aa8
@@ -22013,7 +22013,7 @@ _021545E8:
 	ldr r2, [r4, #0x84]
 	mov r0, r5
 	ldmia r2, {r1, r2}
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	str r0, [sp, #0x20]
 _02154668:
 	ldr r1, [sp, #0x20]
@@ -22226,7 +22226,7 @@ FUN_ov132_02154930: ; 0x02154930
 	mov r2, r7
 	mov r3, r7
 	str r7, [sp]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	mov r9, r0
 	mov r0, r4
 	bl FUN_02040aa8
@@ -22337,7 +22337,7 @@ _02154ADC:
 	ldr r2, [r4, #0x84]
 	mov r0, r5
 	ldmia r2, {r1, r2}
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	str r0, [sp, #0x20]
 _02154B34:
 	ldr r1, [sp, #0x20]
@@ -22389,7 +22389,7 @@ _02154B8C:
 	mov r2, r7
 	mov r3, r7
 	str r7, [sp]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	ldr r1, [sp, #0x1c]
 	mov r2, r0
 	cmp r1, #0x40000
@@ -22540,7 +22540,7 @@ FUN_ov132_02154dd4: ; 0x02154DD4
 	mov r2, r5
 	mov r3, r5
 	str r5, [sp]
-	bl FUN_ov132_0213f55c
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 	mov r7, r0
 	mov r0, r9
 	bl FUN_02040aa8
@@ -22642,7 +22642,7 @@ _02154F5C:
 	ldr r2, [r9, #0x84]
 	mov r0, r10
 	ldmia r2, {r1, r2}
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	str r0, [sp, #0x20]
 _02154FB4:
 	ldr r1, [sp, #0x20]
@@ -23159,7 +23159,7 @@ _02155724:
 	sub r3, r10, #8
 	ldmia r2, {r1, r2}
 	mov r0, r9
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	str r0, [sp, #0x1c]
 	cmp r0, #0
 	beq _021557B8
@@ -23794,7 +23794,7 @@ _02156080:
 	ldr r2, [r5, #0x84]
 	mov r0, r8
 	ldmia r2, {r1, r2}
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	str r0, [sp, #0x20]
 	cmp r0, #0
 	ldreq r1, [r7, #0x84]
@@ -24463,14 +24463,14 @@ _02156A2C:
 	mov r0, r6
 	mov r1, r4
 	mov r2, #0x10000
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	ldmfd sp!, {r4, r5, r6, pc}
 _02156A40:
 	mov r2, #0x20000
 	mov r0, r6
 	mov r1, r4
 	rsb r2, r2, #0
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	ldmfd sp!, {r4, r5, r6, pc}
 _02156A58:
 	mov r0, #0
@@ -24500,7 +24500,7 @@ FUN_ov132_02156a60: ; 0x02156A60
 	mov r0, r6
 	str r12, [sp, #8]
 	str r12, [sp, #0xc]
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	cmp r0, #0
 	beq _02156AE0
 	cmp r4, #0
@@ -24629,7 +24629,7 @@ FUN_ov132_02156c10: ; 0x02156C10
 	str r1, [sp, #0xc]
 	mov r0, r6
 	ldmia r8, {r1, r2}
-	bl FUN_ov132_0214c60c
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 	movs r7, r0
 	ldrne r0, [sp, #0x10]
 	cmpne r0, r4
@@ -24673,7 +24673,7 @@ FUN_ov132_02156ca4: ; 0x02156CA4
 	mov r1, r0
 	mov r2, r6
 	mov r0, r8
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	add r1, r10, r9
 	sub r2, r1, r0
 	mov r0, r8
@@ -24902,7 +24902,7 @@ FUN_ov132_02156fb8: ; 0x02156FB8
 	mov r0, r10
 	ldr r2, [r1, #4]
 	mov r1, r7
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	mov r4, r0
 	mov r0, r10
 	mov r1, r9
@@ -25091,7 +25091,7 @@ FUN_ov132_02157258: ; 0x02157258
 	rsb r2, r2, #0
 	strne r0, [sp, #0xc]
 	mov r0, r10
-	bl FUN_01ffb1b0
+	bl _ZN9CUtilGame22getSignedForwardOffsetEil
 	mov r2, #0x4000
 	rsb r2, r2, #0
 	str r0, [sp, #0x28]

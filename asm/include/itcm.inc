@@ -207,8 +207,8 @@
 .public _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
 .public FUN_ov132_0214eecc
 .public FUN_ov132_0214ec84
-.public FUN_ov132_0214c60c
-.public FUN_ov132_0213f55c
+.public _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+.public _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 .public _Z20GetOpponentPitchSideP4Unit
 .public _ZN9CUtilGame19isTeamKeeperEnabledEi
 .public FUN_ov132_0214496c

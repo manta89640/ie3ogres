@@ -63,11 +63,11 @@ FUN_0203fbd4: ; 0x0203FBD4
 	mov r4, r3, lsr #0xc
 	orr r5, r5, r7, lsl #20
 	orr r4, r4, r2, lsl #20
-	bl FUN_0203fc70
+	bl _Z16CalcMidpointFx32ll
 	mov r7, r0
 	ldr r0, [r6, #4]
 	ldr r1, [r6, #0xc]
-	bl FUN_0203fc70
+	bl _Z16CalcMidpointFx32ll
 	sub r3, r7, r5
 	sub r2, r0, r4
 	add r1, r7, r5
@@ -80,8 +80,8 @@ FUN_0203fbd4: ; 0x0203FBD4
 _0203FC6C: .word FX_SinCosTable_
 	arm_func_end FUN_0203fbd4
 
-	arm_func_start FUN_0203fc70
-FUN_0203fc70: ; 0x0203FC70
+	arm_func_start _Z16CalcMidpointFx32ll
+_Z16CalcMidpointFx32ll: ; 0x0203FC70
 	cmp r0, r1
 	blt _0203FC88
 	subs r0, r0, r1
@@ -93,7 +93,7 @@ _0203FC88:
 	rsbmi r1, r1, #0
 	add r0, r0, r1, asr #1
 	bx lr
-	arm_func_end FUN_0203fc70
+	arm_func_end _Z16CalcMidpointFx32ll
 
 	arm_func_start FUN_0203fc98
 FUN_0203fc98: ; 0x0203FC98
@@ -117,11 +117,11 @@ FUN_0203fc98: ; 0x0203FC98
 _0203FCDC:
 	ldr r0, [r5]
 	ldr r1, [r9]
-	bl FUN_0203fc70
+	bl _Z16CalcMidpointFx32ll
 	mov r8, r0
 	ldr r0, [r5, #4]
 	ldr r1, [r9, #4]
-	bl FUN_0203fc70
+	bl _Z16CalcMidpointFx32ll
 	ldr r2, [r5, #4]
 	ldr r1, [r9, #4]
 	mov r7, r0
@@ -149,11 +149,11 @@ _0203FCDC:
 	str r7, [sp, #0x14]
 	str r3, [sp, #0x18]
 	str r2, [sp, #0x1c]
-	bl FUN_0203fc70
+	bl _Z16CalcMidpointFx32ll
 	mov r8, r0
 	ldr r0, [r5, #4]
 	ldr r1, [r4, #4]
-	bl FUN_0203fc70
+	bl _Z16CalcMidpointFx32ll
 	mov r7, r0
 	ldr r0, [r4, #4]
 	ldmia r5, {r2, r3}

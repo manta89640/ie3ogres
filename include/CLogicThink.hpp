@@ -216,7 +216,9 @@ public:
     u8 ignoreMinPlayersFlag;
     u8 logicStateMidB;
     u8 shootChainCutsceneFlag;
-    u8 logicStateTail[8];
+    u8 logicStateTailA[4];
+    u8 formationReadyFlag;
+    u8 logicStateTailB[3];
     u8 cameraViewMode;
 };
 
