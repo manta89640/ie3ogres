@@ -1411,64 +1411,24 @@ BOOL CUtilGame::isUnitNearPos(int excludeUnitIdx, fx32 x, fx32 y)
     return FALSE;
 }
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isShootActionState(int action)
 {
-    return action == 4 || action == 5 || action == 8;
+    return (action == 4 || action == 5 || action == 8);
 }
-#else
-asm BOOL CUtilGame::isShootActionState(int action)
-{
-    sub r2, r1, #4
-    cmp r2, #4
-    mov r0, #0
-    bxhi lr
-    mov r1, #1
-    mov r2, r1, lsl r2
-    tst r2, #0x13
-    movne r0, r1
-    bx lr
-}
-#endif
 
-#ifdef NONMATCHING
+#pragma optimization_level 2
 void CUtilGame::resetAllUnitSprites(void)
 {
+    int i;
     int visIdx = 0;
-    for (int i = 0; i < 22; i++) {
+    for (i = 0; i < 22; i++) {
         if (GetUnit(i) != NULL) {
             g3DFieldSprite->setUnitVisibility(visIdx, FALSE);
             visIdx++;
         }
     }
 }
-#else
-asm void CUtilGame::resetAllUnitSprites(void)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    mov r7, #0
-    mov r6, r7
-    mov r5, r7
-    ldr r4, =g3DFieldSprite
-    b raus_L2
-raus_L0:
-    mov r0, r6
-    bl _Z7GetUniti
-    cmp r0, #0
-    beq raus_L1
-    ldr r0, [r4]
-    mov r1, r7
-    mov r2, r5
-    bl _ZN14C3DFieldSprite17setUnitVisibilityEii
-    add r7, r7, #1
-raus_L1:
-    add r6, r6, #1
-raus_L2:
-    cmp r6, #0x16
-    blt raus_L0
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
+#pragma optimization_level reset
 
 #ifdef NONMATCHING
 BOOL CUtilGame::getUnitMoveTargetPos(Unit *unit, FieldPos *outPos)
@@ -1476,8 +1436,9 @@ BOOL CUtilGame::getUnitMoveTargetPos(Unit *unit, FieldPos *outPos)
     const SThinkActionData *actionData = getUnitThinkActionData(unit);
     if (UnitHasWaypoints(unit)) {
         SUnitThinkState *ts = unit->thinkState;
-        outPos->x = ts->waypoints[ts->waypointIdx].x;
-        outPos->z = ts->waypoints[ts->waypointIdx].y;
+        u8 idx = ts->waypointIdx;
+        outPos->x = ts->waypoints[idx].x;
+        outPos->z = ts->waypoints[idx].y;
         return TRUE;
     }
     return calcActionDestination(unit, actionData, outPos);
