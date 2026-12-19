@@ -10,7 +10,7 @@
 .public FUN_ov132_02143ca4
 .public FUN_ov132_021440ac
 .public FUN_ov132_021441d4
-.public FUN_ov132_02144770
+.public _ZN9CUtilGame20getPossessionTeamIdxEv
 .public FUN_ov132_02144808
 .public FUN_ov132_021448c8
 .public FUN_ov132_021448f4
@@ -1221,7 +1221,7 @@ _0213BD00:
 	str r1, [sp]
 	ldr r3, [sp, #0x2c]
 	ldmia r5, {r1, r2}
-	bl FUN_01ffba30
+	bl _ZN9CUtilGame19calcApproxCoordDistEllll
 	mov r2, r0
 	mov r0, r9
 	mov r1, r5
@@ -1289,8 +1289,8 @@ _0213BDF8:
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_ov132_0213bdec
 
-	arm_func_start FUN_ov132_0213be1c
-FUN_ov132_0213be1c: ; 0x0213BE1C
+	arm_func_start _ZN9CUtilGame22invalidateOffsideLinesEv
+_ZN9CUtilGame22invalidateOffsideLinesEv: ; 0x0213BE1C
 	mov r3, #0
 	mov r2, #0x80000000
 _0213BE24:
@@ -1300,7 +1300,7 @@ _0213BE24:
 	cmp r3, #2
 	blt _0213BE24
 	bx lr
-	arm_func_end FUN_ov132_0213be1c
+	arm_func_end _ZN9CUtilGame22invalidateOffsideLinesEv
 
 	arm_func_start FUN_ov132_0213be3c
 FUN_ov132_0213be3c: ; 0x0213BE3C
@@ -4250,11 +4250,11 @@ FUN_ov132_0213e79c: ; 0x0213E79C
 	movs r4, r0
 	bne _0213E7F4
 	mov r0, r6
-	bl FUN_ov132_02144770
+	bl _ZN9CUtilGame20getPossessionTeamIdxEv
 	mov r1, r0
 	mov r0, r6
 	ldmia r7, {r2, r3}
-	bl FUN_ov126_021345b0
+	bl _ZN9CUtilGame25findNearestTeamOutfielderEill
 	mov r4, r0
 	ldrsh r0, [r4, #0x94]
 	strb r0, [r6, #0x334]
@@ -4347,12 +4347,12 @@ FUN_ov132_0213e908: ; 0x0213E908
 	cmp r0, #0
 	bne _0213E950
 	mov r0, r5
-	bl FUN_ov132_02144770
+	bl _ZN9CUtilGame20getPossessionTeamIdxEv
 	ldr r3, _0213EABC ; =0x0209A2C0
 	mov r1, r0
 	mov r0, r5
 	ldmia r3, {r2, r3}
-	bl FUN_ov126_021345b0
+	bl _ZN9CUtilGame25findNearestTeamOutfielderEill
 	ldrsh r0, [r0, #0x94]
 	strb r0, [r5, #0x334]
 _0213E950:
@@ -5080,12 +5080,12 @@ FUN_ov132_0213f368: ; 0x0213F368
 	stmfd sp!, {r3, lr}
 	mov r12, #0
 	str r12, [sp]
-	bl FUN_ov132_0213f37c
+	bl _ZN9CUtilGame19getTeamOffsideLineYEilii
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov132_0213f368
 
-	arm_func_start FUN_ov132_0213f37c
-FUN_ov132_0213f37c: ; 0x0213F37C
+	arm_func_start _ZN9CUtilGame19getTeamOffsideLineYEilii
+_ZN9CUtilGame19getTeamOffsideLineYEilii: ; 0x0213F37C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r4, r3
 	mov r10, r0
@@ -5222,7 +5222,7 @@ _0213F52C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0213F554: .word gFieldEnvData
 _0213F558: .word gBall
-	arm_func_end FUN_ov132_0213f37c
+	arm_func_end _ZN9CUtilGame19getTeamOffsideLineYEilii
 
 	arm_func_start FUN_ov132_0213f55c
 FUN_ov132_0213f55c: ; 0x0213F55C
@@ -5239,7 +5239,7 @@ FUN_ov132_0213f55c: ; 0x0213F55C
 	mov r3, r4
 	rsb r2, r5, #0
 	str r12, [sp]
-	bl FUN_ov132_0213f37c
+	bl _ZN9CUtilGame19getTeamOffsideLineYEilii
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 	arm_func_end FUN_ov132_0213f55c
@@ -6729,7 +6729,7 @@ _02140AAC:
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl FUN_01ffba30
+	bl _ZN9CUtilGame19calcApproxCoordDistEllll
 	mov r4, r0
 	b _02140AE4
 _02140AC4:

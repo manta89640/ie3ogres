@@ -52,7 +52,7 @@
 .public unk_020A0670
 .public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public unk_020A06D6
-.public FUN_ov132_02144770
+.public _ZN9CUtilGame20getPossessionTeamIdxEv
 .public gBall
 .public gUtilGame
 .public ov16_021178A4

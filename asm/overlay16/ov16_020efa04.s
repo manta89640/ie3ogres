@@ -1346,7 +1346,7 @@ _020F0A68:
 _020F0A7C:
 	ldr r0, _020F0A90 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02144770
+	bl _ZN9CUtilGame20getPossessionTeamIdxEv
 	ldmfd sp!, {r3, pc}
 _020F0A8C: .word gBall
 _020F0A90: .word gUtilGame
@@ -1370,7 +1370,7 @@ _020F0AB0:
 _020F0AC4:
 	ldr r0, _020F0AEC ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02144770
+	bl _ZN9CUtilGame20getPossessionTeamIdxEv
 	ldr r1, _020F0AF0 ; =0x020A0640
 	ldrb r1, [r1, #0x9a]
 	cmp r1, r0

@@ -354,7 +354,7 @@
 .public _ZN9CUtilGame24getAntiShootRecordBeforeEi
 .public FUN_ov132_02145374
 .public FUN_ov132_02145394
-.public FUN_ov132_02144770
+.public _ZN9CUtilGame20getPossessionTeamIdxEv
 .public _fflt
 .public _fadd
 .public _fsub

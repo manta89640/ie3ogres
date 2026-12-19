@@ -42,7 +42,7 @@
 .public _ZN9CUtilGame16getThinkTeamUnitEii
 .public _ZN9CUtilGame16isUnitStaminaLowEP4Unit
 .public FX_Div
-.public FUN_01ffba30
+.public _ZN9CUtilGame19calcApproxCoordDistEllll
 .public unk_0209A2D8
 .public unk_0209A2E0
 .public FUN_02040aa8
@@ -98,7 +98,7 @@
 .public _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 .public _Z23GetOpponentTeamIdxByIdxi
 .public _ZN4Unit12getRawUnitIdEv
-.public FUN_ov126_021345b0
+.public _ZN9CUtilGame25findNearestTeamOutfielderEill
 .public unk_0209A87C
 .public _ZN4Unit10isAwaySideEv
 .public _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos
@@ -222,7 +222,7 @@
 .public _ZN11STeamRoster9getUnitNoEi
 .public FUN_0204fd20
 .public _ZN11CLogicThink19swapTeamRosterSlotsEiii
-.public unk_0209CC10
+.public gFormationSlots
 .public unk_0209CC11
 .public unk_0209CC12
 .public unk_0209CC13

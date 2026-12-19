@@ -961,7 +961,7 @@ _0206FDD4:
 _0206FDF8:
 	bl FUN_0206fd04
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0206FE00: .word unk_0209CC10
+_0206FE00: .word gFormationSlots
 	arm_func_end FUN_0206fdac
 
 	arm_func_start FUN_0206fe04
@@ -1182,7 +1182,7 @@ _02070114:
 	add sp, sp, #0x2c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02070128: .word gFieldEnvData
-_0207012C: .word unk_0209CC10
+_0207012C: .word gFormationSlots
 _02070130: .word 0x00000FAE
 	arm_func_end FUN_0206fe04
 

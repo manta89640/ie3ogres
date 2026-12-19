@@ -136,8 +136,8 @@
 .public FUN_ov126_0212d6b0
 .public FUN_ov132_0213bdec
 .public FUN_ov132_0213be3c
-.public FUN_ov132_0213be1c
-.public FUN_ov132_02151f70
+.public _ZN9CUtilGame22invalidateOffsideLinesEv
+.public _ZN9CUtilGame27refreshTeamFormationMetricsEv
 .public FUN_ov132_02144c80
 .public _ZN9CUtilGame21rebuildThinkUnitTableEv
 .public _ZN11CLogicThink17initTeamFormationEiii

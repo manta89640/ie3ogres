@@ -2997,7 +2997,7 @@ FUN_ov82_0211c864: ; 0x0211C864
 	ldr r0, _0211C908 ; =gLogicThink
 	bl FUN_0204b23c
 	ldr r0, [r4]
-	bl FUN_ov126_0213502c
+	bl _ZN9CUtilGame25finalizeSetPiecePositionsEv
 	ldr r0, [r4]
 	bl FUN_01ff9c08
 	ldmfd sp!, {r4, r5, r6, pc}

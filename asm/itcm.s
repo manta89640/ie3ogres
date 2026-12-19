@@ -2589,9 +2589,9 @@ _01FFA9C0:
 	mov r0, r4
 	bl FUN_ov132_0213be3c
 	mov r0, r4
-	bl FUN_ov132_0213be1c
+	bl _ZN9CUtilGame22invalidateOffsideLinesEv
 	mov r0, r4
-	bl FUN_ov132_02151f70
+	bl _ZN9CUtilGame27refreshTeamFormationMetricsEv
 	mov r0, r4
 	bl FUN_ov132_02144c80
 	mov r0, r4
@@ -3747,8 +3747,8 @@ _ZN9CUtilGame15isAttackingUnitEP4Unit: ; 0x01FFBA18
 	ldmfd sp!, {r3, pc}
 	arm_func_end _ZN9CUtilGame15isAttackingUnitEP4Unit
 
-	arm_func_start FUN_01ffba30
-FUN_01ffba30: ; 0x01FFBA30
+	arm_func_start _ZN9CUtilGame19calcApproxCoordDistEllll
+_ZN9CUtilGame19calcApproxCoordDistEllll: ; 0x01FFBA30
 	stmfd sp!, {r3, lr}
 	ldr r12, [sp, #8]
 	subs r2, r2, r12
@@ -3757,7 +3757,7 @@ FUN_01ffba30: ; 0x01FFBA30
 	rsbmi r1, r1, #0
 	bl FUN_01ffba80
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_01ffba30
+	arm_func_end _ZN9CUtilGame19calcApproxCoordDistEllll
 
 	arm_func_start _ZN9CUtilGame17calcFieldDistanceEPvS0_
 _ZN9CUtilGame17calcFieldDistanceEPvS0_: ; 0x01FFBA50
@@ -3889,7 +3889,7 @@ _01FFBBE4: .word gLogicThink
 FUN_01ffbbe8: ; 0x01FFBBE8
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
-	bl FUN_ov132_0213be1c
+	bl _ZN9CUtilGame22invalidateOffsideLinesEv
 	ldr r0, _01FFBC5C ; =gLogicThink
 	ldr r0, [r0, #0x860]
 	bl _ZN12CDistanceMap12refreshCacheEv

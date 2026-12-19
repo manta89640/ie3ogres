@@ -10387,7 +10387,7 @@ FUN_ov1_020c5ae8: ; 0x020C5AE8
 	mov r6, r0
 	ldr r0, [r4]
 	ldr r5, _020C5D70 ; =0x0209A4E4
-	bl FUN_ov132_02144770
+	bl _ZN9CUtilGame20getPossessionTeamIdxEv
 	mov r1, r0
 	mov r0, r5
 	bl FUN_ov1_020cbe70
@@ -20047,7 +20047,7 @@ FUN_ov1_020cdbbc: ; 0x020CDBBC
 	addeq sp, sp, #0x2c
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	ldr r0, [r4]
-	bl FUN_ov132_02144770
+	bl _ZN9CUtilGame20getPossessionTeamIdxEv
 	bl _Z10IsUserTeami
 	ldr r1, _020CDCF0 ; =0x020A0640
 	mov r6, r0
@@ -48943,7 +48943,7 @@ _020E6F48:
 	str r3, [r11, #0x34]
 	strb r2, [r11, #0x38]
 	strb r1, [r11, #0x39]
-	bl FUN_ov132_02144770
+	bl _ZN9CUtilGame20getPossessionTeamIdxEv
 	strb r0, [r11, #0x3a]
 	ldr r0, [r4]
 	bl _ZN9CUtilGame14getBallZoneIdxEv

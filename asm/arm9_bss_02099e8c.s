@@ -618,8 +618,8 @@ gPkDebugInput:
 	.global gFileIO
 gFileIO:
 	.space 0x94C
-	.global unk_0209CC10
-unk_0209CC10:
+	.global gFormationSlots
+gFormationSlots:
 	.space 0x01
 	.global unk_0209CC11
 unk_0209CC11:
@@ -645,8 +645,8 @@ gBgMenuManager:
 	.global gGameData
 gGameData:
 	.space 0x08
-	.global unk_020A0648
-unk_020A0648:
+	.global gHalfTimeLimits
+gHalfTimeLimits:
 	.space 0x18
 	.global unk_020A0660
 unk_020A0660:

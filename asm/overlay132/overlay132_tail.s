@@ -6,7 +6,7 @@
 .public FUN_ov132_0213b9e8
 .public FUN_ov132_0213bab8
 .public FUN_ov132_0213bdec
-.public FUN_ov132_0213be1c
+.public _ZN9CUtilGame22invalidateOffsideLinesEv
 .public FUN_ov132_0213be3c
 .public FUN_ov132_0213c158
 .public FUN_ov132_0213c1cc
@@ -27,7 +27,7 @@
 .public FUN_ov132_0213f13c
 .public FUN_ov132_0213f1d8
 .public FUN_ov132_0213f354
-.public FUN_ov132_0213f37c
+.public _ZN9CUtilGame19getTeamOffsideLineYEilii
 .public FUN_ov132_0213f55c
 .public FUN_ov132_0213f59c
 .public FUN_ov132_0213f5d4
@@ -3719,11 +3719,11 @@ FUN_ov132_02144764: ; 0x02144764
 	bx lr
 	arm_func_end FUN_ov132_02144764
 
-	arm_func_start FUN_ov132_02144770
-FUN_ov132_02144770: ; 0x02144770
+	arm_func_start _ZN9CUtilGame20getPossessionTeamIdxEv
+_ZN9CUtilGame20getPossessionTeamIdxEv: ; 0x02144770
 	ldrb r0, [r0, #0x1a9]
 	bx lr
-	arm_func_end FUN_ov132_02144770
+	arm_func_end _ZN9CUtilGame20getPossessionTeamIdxEv
 
 	arm_func_start _ZN9CUtilGame15setPkActiveTeamEi
 _ZN9CUtilGame15setPkActiveTeamEi: ; 0x02144778
@@ -6437,7 +6437,7 @@ _021469F0:
 	movge r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02146A2C: .word gLogicThink
-_02146A30: .word unk_0209CC10
+_02146A30: .word gFormationSlots
 _02146A34: .word unk_0209CC11
 	arm_func_end FUN_ov132_02146950
 
@@ -6512,7 +6512,7 @@ _02146B00:
 	movge r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02146B3C: .word gLogicThink
-_02146B40: .word unk_0209CC10
+_02146B40: .word gFormationSlots
 _02146B44: .word unk_0209CC12
 	arm_func_end FUN_ov132_02146a38
 
@@ -6576,7 +6576,7 @@ _02146BE8:
 	movge r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02146C24: .word gLogicThink
-_02146C28: .word unk_0209CC10
+_02146C28: .word gFormationSlots
 _02146C2C: .word unk_0209CC13
 	arm_func_end FUN_ov132_02146b48
 
@@ -6640,7 +6640,7 @@ _02146CD0:
 	movge r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02146D0C: .word gLogicThink
-_02146D10: .word unk_0209CC10
+_02146D10: .word gFormationSlots
 _02146D14: .word unk_0209CC14
 	arm_func_end FUN_ov132_02146c30
 
@@ -6909,7 +6909,7 @@ _02147048:
 	mov r3, r9
 	mov r0, r5
 	ldmia r2, {r1, r2}
-	bl FUN_01ffba30
+	bl _ZN9CUtilGame19calcApproxCoordDistEllll
 	mov r2, r0, asr #0xb
 	add r0, r0, r2, lsr #20
 	mov r1, r8
@@ -13761,7 +13761,7 @@ _0214D050:
 	mov r0, r9
 	mov r2, #0xc000
 	str r3, [sp]
-	bl FUN_ov132_0213f37c
+	bl _ZN9CUtilGame19getTeamOffsideLineYEilii
 	mov r4, r0
 	mov r0, r8
 	bl _Z16GetUnitPitchSideP4Unit
@@ -14568,7 +14568,7 @@ _0214DBF8:
 	ldr r3, [r9, #0x84]
 	ldmia r4, {r1, r2}
 	ldr r3, [r3]
-	bl FUN_01ffba30
+	bl _ZN9CUtilGame19calcApproxCoordDistEllll
 	mov r6, r0
 	mov r0, r10
 	mov r1, r9
@@ -16993,7 +16993,7 @@ FUN_ov132_0214fe34: ; 0x0214FE34
 	sub r2, r7, #0xc000
 	mov r3, #1
 	str r7, [sp]
-	bl FUN_ov132_0213f37c
+	bl _ZN9CUtilGame19getTeamOffsideLineYEilii
 	mov r6, r0
 	cmp r9, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -18630,7 +18630,7 @@ _021515C0:
 	mov r0, r6
 	bl _ZN12CDistanceMap12refreshCacheEv
 	mov r0, r7
-	bl FUN_ov132_0213be1c
+	bl _ZN9CUtilGame22invalidateOffsideLinesEv
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _021515E0: .word gLogicThink
 	arm_func_end FUN_ov132_02151544
@@ -19303,8 +19303,8 @@ FUN_ov132_02151f58: ; 0x02151F58
 	bx lr
 	arm_func_end FUN_ov132_02151f58
 
-	arm_func_start FUN_ov132_02151f70
-FUN_ov132_02151f70: ; 0x02151F70
+	arm_func_start _ZN9CUtilGame27refreshTeamFormationMetricsEv
+_ZN9CUtilGame27refreshTeamFormationMetricsEv: ; 0x02151F70
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	mov r7, #0x14
 	mov r4, r0
@@ -19437,7 +19437,7 @@ _02152148:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _02152154: .word gGameData
 _02152158: .word gWirelessUtil
-	arm_func_end FUN_ov132_02151f70
+	arm_func_end _ZN9CUtilGame27refreshTeamFormationMetricsEv
 
 	arm_func_start FUN_ov132_0215215c
 FUN_ov132_0215215c: ; 0x0215215C
@@ -25759,7 +25759,7 @@ FUN_ov132_02157c2c: ; 0x02157C2C
 	sub r2, r4, #0xc000
 	mov r3, #1
 	str r4, [sp]
-	bl FUN_ov132_0213f37c
+	bl _ZN9CUtilGame19getTeamOffsideLineYEilii
 	str r0, [sp, #0x18]
 _02157CAC:
 	mov r0, r10

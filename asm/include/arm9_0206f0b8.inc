@@ -51,7 +51,7 @@
 .public FUN_0204e79c
 .public _ZN4Unit17removeStatusFlagsEt
 .public _ZN11CLogicThink20isTeamKeeperRequiredEi
-.public unk_0209CC10
+.public gFormationSlots
 .public _ZN11CLogicThink15getFieldCenterXEv
 .public _ZN11CLogicThink15getFieldCenterYEv
 .public _Z14GetUnitTeamIdxi

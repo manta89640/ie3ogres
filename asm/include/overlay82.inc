@@ -95,7 +95,7 @@
 .public _ZN14CScreenManager15getCurSceneMainEv
 .public FUN_ov1_020db3e0
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_ov126_0213502c
+.public _ZN9CUtilGame25finalizeSetPiecePositionsEv
 .public FUN_01ff9c08
 .public gPlayHudVisible
 .public _ZN11CLogicThink12isMiniBattleEv

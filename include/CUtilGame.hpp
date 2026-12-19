@@ -328,6 +328,17 @@ public:
     int getUnitFormationSlotIdx(Unit *unit);
     SFormationSlot *getFormationSlot(int teamIdx, int posIdx);
     SFormationSlot *getUnitFormationSlot(Unit *unit);
+    BOOL isValidSetPieceUnitPos(Unit *unit, fx32 x, fx32 y, int zoneIdx, BOOL arg5, BOOL arg6);
+    Unit *findNearestTeamOutfielder(int teamIdx, fx32 x, fx32 y);
+    BOOL calcUnitRepulsionOffset(Unit *unit, int zoneIdx, FieldPos *outOffset);
+    void finalizeSetPiecePositions(void);
+    void assignKickoffTargetPositions(int zoneIdx);
+    void adjustTeamSetPiecePositions(int zoneIdx, int teamIdx);
+    BOOL resolveAllUnitOverlaps(int zoneIdx);
+    void invalidateOffsideLines(void);
+    fx32 getTeamOffsideLineY(int sideIdx, fx32 offset, BOOL recalc, BOOL includeBall);
+    void refreshTeamFormationMetrics(void);
+    fx32 calcApproxCoordDist(fx32 x1, fx32 y1, fx32 x2, fx32 y2);
     void syncKickoffTargetPositions(int zoneIdx);
     void applyTeamFormationJitter(int zoneIdx, int teamIdx);
     BOOL resolveUnitSeparations(int zoneIdx);

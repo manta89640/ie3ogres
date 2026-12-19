@@ -110,7 +110,7 @@
 .public FUN_02040840
 .public unk_0209A114
 .public FUN_ov132_021447ec
-.public FUN_ov132_02144770
+.public _ZN9CUtilGame20getPossessionTeamIdxEv
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public _ZN9CUtilGame17setMatchPlayStateEh
@@ -242,12 +242,12 @@
 .public _ZN4Unit16removeFieldFlagsEt
 .public _ZN4Unit13addFieldFlagsEt
 .public _ZN12CDistanceMap17approxDistanceAbsEll
-.public FUN_ov132_0213be1c
-.public FUN_ov132_02151f70
-.public unk_0209CC10
-.public FUN_ov132_0213f37c
+.public _ZN9CUtilGame22invalidateOffsideLinesEv
+.public _ZN9CUtilGame27refreshTeamFormationMetricsEv
+.public gFormationSlots
+.public _ZN9CUtilGame19getTeamOffsideLineYEilii
 .public _ZN4Unit14isFieldFlag400Ev
-.public FUN_01ffba30
+.public _ZN9CUtilGame19calcApproxCoordDistEllll
 .public _Z19IsTeamCpuControlledi
 .public _ZN11CLogicThink21countInjuredTeamUnitsEi
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
@@ -256,7 +256,7 @@
 .public _ZN4Unit8getMaxTpEv
 .public _ZN4Unit8getMaxStEv
 .public _ZN4Unit12getCurrentStEv
-.public unk_020A0648
+.public gHalfTimeLimits
 .public memcmp
 .public _ZN11STeamRoster9getUnitNoEi
 .public _ZN7CConfig8getParamEPKc
@@ -336,3 +336,6 @@
 .public _ZN9CUtilGame19getMatchRuleTargetXEi
 .public _ZN9CUtilGame19getMatchRuleTargetYEi
 .public _ZN9CUtilGame15getFieldCenterYEv
+.public _ZN9CUtilGame16getFormationSlotEii
+.public _ZN9CUtilGame20getUnitFormationSlotEP4Unit
+.public _ZN9CUtilGame23getUnitFormationSlotIdxEP4Unit

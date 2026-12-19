@@ -19,7 +19,7 @@ void _ZN6Random5RandAEm(void);
 void _ZN4Unit8getMaxTpEv(void);
 void _ZN4Unit8getMaxStEv(void);
 void _ZN4Unit12getCurrentStEv(void);
-extern u32 unk_020A0648[];
+extern u32 gHalfTimeLimits[];
 }
 #endif
 
@@ -594,7 +594,7 @@ L_6014:
 L_602C:
     mvn r1, #0
 L_6030:
-    ldr r0, =unk_020A0648
+    ldr r0, =gHalfTimeLimits
     sub r1, r1, #1
     ldr r1, [r0, r1, lsl #2]
     ldr r0, [r4]
@@ -636,7 +636,7 @@ L_60A4:
 L_60BC:
     mvn r1, #0
 L_60C0:
-    ldr r0, =unk_020A0648
+    ldr r0, =gHalfTimeLimits
     sub r1, r1, #1
     ldr r2, [r0, r1, lsl #2]
     ldr r0, =0xAAAAAAAB
