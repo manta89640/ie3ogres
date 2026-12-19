@@ -3930,7 +3930,7 @@ ov24_0211D740:
 	.word FUN_ov24_0211c108
 	.word FUN_ov24_0211c664
 	.word FUN_ov24_0211acec
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov24_0211ae6c
 	.word FUN_ov24_0211c03c
 	.word FUN_ov24_0211bff8

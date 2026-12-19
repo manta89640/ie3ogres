@@ -3636,7 +3636,7 @@ ov95_021280B0:
 	.word FUN_ov95_02127c8c
 	.word FUN_ov95_02127c88
 	.word FUN_ov95_0212797c
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov95_02127a3c
 	.word FUN_ov95_02127b54
 	.word FUN_ov95_02127b98

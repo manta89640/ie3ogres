@@ -57,7 +57,7 @@
 .public strlen
 .public _ZNSs10do_replaceEmmPKcS0_St26random_access_iterator_tag
 .public FX_Sqrt
-.public _ZN12CommonScreen7vFUN_14Ev
+.public _ZN12CommonScreen8isPausedEv
 .public _ZN12CommonScreen17startWirelessSyncEv
 .public _ZN12CommonScreen15endWirelessSyncEv
 .public _ZN12CommonScreen20isWirelessSyncActiveEv

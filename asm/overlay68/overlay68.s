@@ -6579,7 +6579,7 @@ ov68_0211FD14:
 	.word FUN_ov68_0211dc58
 	.word FUN_ov68_0211cdbc
 	.word FUN_ov68_0211e158
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov68_0211e300
 	.word FUN_ov68_0211e6b8
 	.word FUN_ov68_0211e6bc

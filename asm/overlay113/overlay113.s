@@ -2278,7 +2278,7 @@ ov113_02126D30:
 	.word _ZN15CommonSubScreen10updateKeysEtt
 	.word _ZN15CommonSubScreen8updateTPEP6TPData
 	.word FUN_ov113_021266f4
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov113_02126844
 	.word FUN_ov113_0212689c
 	.word FUN_ov113_02126930

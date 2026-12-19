@@ -11741,7 +11741,7 @@ ov63_02124808:
 	.word FUN_ov63_02122564
 	.word FUN_ov63_02123764
 	.word FUN_ov63_02123874
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov63_02123b7c
 	.word FUN_ov63_02123f80
 	.word FUN_ov63_02123f84

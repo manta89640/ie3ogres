@@ -9704,7 +9704,7 @@ ov80_02122680:
 	.word FUN_ov80_02119ff8
 	.word FUN_ov80_0211a018
 	.word FUN_ov80_0211a038
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov80_0211a1a4
 	.word FUN_ov80_0211a1c4
 	.word FUN_ov80_0211a1e4
@@ -9797,7 +9797,7 @@ ov80_02122824:
 	.word FUN_ov80_0211b7c4
 	.word FUN_ov80_0211b8c8
 	.word FUN_ov80_0211cd70
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov80_0211cf20
 	.word FUN_ov80_0211cff4
 	.word FUN_ov80_0211d09c
@@ -9973,7 +9973,7 @@ ov80_02122AE0:
 	.word FUN_ov80_02121b88
 	.word FUN_ov80_02121cb8
 	.word FUN_ov80_02121e04
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov80_0212206c
 	.word FUN_ov80_02122294
 	.word FUN_ov80_02122298

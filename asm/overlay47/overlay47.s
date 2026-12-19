@@ -6467,7 +6467,7 @@ ov47_0211F9B0:
 	.word FUN_ov47_0211e2a8
 	.word FUN_ov47_0211ea5c
 	.word FUN_ov47_0211ebd8
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov47_0211ed58
 	.word FUN_ov47_0211f080
 	.word FUN_ov47_0211f084

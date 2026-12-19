@@ -2497,7 +2497,7 @@ ov110_02126FCC:
 	.word FUN_ov110_02126dcc
 	.word FUN_ov110_02126dc8
 	.word FUN_ov110_021269d8
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov110_02126bac
 	.word FUN_ov110_02126ca4
 	.word FUN_ov110_02126ce8

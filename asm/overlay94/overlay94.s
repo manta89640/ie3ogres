@@ -4673,7 +4673,7 @@ ov94_02128F7C:
 	.word FUN_ov94_02128aa0
 	.word FUN_ov94_02128a9c
 	.word FUN_ov94_021285c0
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov94_02128700
 	.word FUN_ov94_0212887c
 	.word FUN_ov94_02128938

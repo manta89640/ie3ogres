@@ -2025,7 +2025,7 @@ ov18_0211BBD0:
 	.word FUN_ov18_02119f2c
 	.word FUN_ov18_02119f60
 	.word FUN_ov18_0211a14c
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov18_0211a908
 	.word FUN_ov18_0211b4a4
 	.word FUN_ov18_0211a7d4

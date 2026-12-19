@@ -9,7 +9,7 @@ public:
     virtual void updateKeys(u16 pressed, u16 held);
     virtual void updateTP(TPData *tp);
     virtual void init(void);
-    /* 0x0202b208 */ virtual BOOL vFUN_14();
+    /* 0x0202b208 */ virtual BOOL isPaused(void);
     virtual void update(BOOL param1);
     virtual void updateLate(void);
     virtual void close(void);
@@ -27,7 +27,7 @@ public:
     virtual void fadeBlack(void);
     virtual void fadeWhite(void);
     virtual BOOL isFading(void);
-    virtual void isBrightAdjusted(void);
+    virtual BOOL isBrightAdjusted(void);
     /* 0x0202b1d8 */ virtual int transfer(void *arg);
     /* 0x0202b1d0 */ virtual int signal(int arg);
     /* 0x0202b1c8 */ virtual int state(void);
@@ -47,7 +47,7 @@ public:
     /* 0x0202b2d8 */ virtual void fadeBlack(void);
     /* 0x0202b2c8 */ virtual void fadeWhite(void);
     /* 0x0202b2bc */ virtual BOOL isFading(void);
-    /* 0x0202b2b0 */ virtual void isBrightAdjusted(void);
+    /* 0x0202b2b0 */ virtual BOOL isBrightAdjusted(void);
 };
 
 class CommonSubScreen : public CommonScreen
@@ -64,5 +64,5 @@ public:
     /* 0x0202b24c */ virtual void fadeBlack(void);
     /* 0x0202b23c */ virtual void fadeWhite(void);
     /* 0x0202b230 */ virtual BOOL isFading(void);
-    /* 0x0202b224 */ virtual void isBrightAdjusted(void);
+    /* 0x0202b224 */ virtual BOOL isBrightAdjusted(void);
 };

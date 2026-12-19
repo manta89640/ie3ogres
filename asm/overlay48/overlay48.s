@@ -1448,7 +1448,7 @@ ov48_0211B2C0:
 	.word FUN_ov48_0211ad18
 	.word FUN_ov48_0211adbc
 	.word FUN_ov48_0211ae4c
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov48_0211aef8
 	.word FUN_ov48_0211b094
 	.word FUN_ov48_0211b098

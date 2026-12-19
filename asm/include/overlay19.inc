@@ -58,7 +58,7 @@
 .public FUN_ov16_0210fd0c
 .public FX_Sqrt
 .public ov19_0211C6E0
-.public _ZN12CommonScreen7vFUN_14Ev
+.public _ZN12CommonScreen8isPausedEv
 .public _ZN12CommonScreen17startWirelessSyncEv
 .public _ZN12CommonScreen15endWirelessSyncEv
 .public _ZN12CommonScreen20isWirelessSyncActiveEv

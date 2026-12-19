@@ -7880,7 +7880,7 @@ ov62_02120EE8:
 	.word FUN_ov62_0211e544
 	.word FUN_ov62_0211ef28
 	.word FUN_ov62_0211f044
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov62_0211f270
 	.word FUN_ov62_0211f450
 	.word FUN_ov62_0211f454

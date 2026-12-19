@@ -11996,7 +11996,7 @@ ov57_021247F8:
 	.word FUN_ov57_0211f914
 	.word FUN_ov57_0212064c
 	.word FUN_ov57_02120830
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov57_02120f28
 	.word FUN_ov57_021216a8
 	.word FUN_ov57_021216e0

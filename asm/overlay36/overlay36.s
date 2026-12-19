@@ -1083,7 +1083,7 @@ ov36_0211AD08:
 	.word FUN_ov36_02119fc8
 	.word FUN_ov36_0211a1e8
 	.word FUN_ov36_0211a798
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov36_0211a828
 	.word FUN_ov36_0211a90c
 	.word FUN_ov36_0211a974

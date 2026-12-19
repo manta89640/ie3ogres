@@ -3287,7 +3287,7 @@ ov23_0211CD00:
 	.word FUN_ov23_0211bf90
 	.word FUN_ov23_0211c298
 	.word FUN_ov23_0211b90c
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov23_0211ba54
 	.word FUN_ov23_0211bf8c
 	.word FUN_ov23_0211be88

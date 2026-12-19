@@ -9633,7 +9633,7 @@ ov44_02122640:
 	.word FUN_ov44_0211a290
 	.word FUN_ov44_0211b204
 	.word FUN_ov44_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov44_0211b800
 	.word FUN_ov44_0211b9c0
 	.word FUN_ov44_0211a0fc

@@ -4054,7 +4054,7 @@ ov89_0211D6C0:
 	.word FUN_ov89_0211c870
 	.word FUN_ov89_0211d23c
 	.word FUN_ov89_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov89_0211a138
 	.word FUN_ov89_0211a2a0
 	.word FUN_ov89_0211a03c

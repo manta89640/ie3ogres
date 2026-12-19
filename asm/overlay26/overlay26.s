@@ -1803,7 +1803,7 @@ ov26_0211B910:
 	.word FUN_ov26_0211b438
 	.word FUN_ov26_0211b53c
 	.word FUN_ov26_0211a0dc
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov26_0211a304
 	.word FUN_ov26_0211b434
 	.word FUN_ov26_0211b33c

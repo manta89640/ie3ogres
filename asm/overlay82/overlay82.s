@@ -6986,7 +6986,7 @@ ov82_02120160:
 	.word FUN_ov82_0211cb84
 	.word FUN_ov82_0211d128
 	.word FUN_ov82_0211fad0
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov82_0211f764
 	.word FUN_ov82_0211f9f0
 	.word FUN_ov82_0211fd90

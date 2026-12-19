@@ -168,7 +168,7 @@
 .public _ZN14CScreenManager13startGraphicsEm
 .public _ZN14CScreenManager11endGraphicsEm
 .public FUN_02029e98
-.public _ZN12CommonScreen7vFUN_14Ev
+.public _ZN12CommonScreen8isPausedEv
 .public _ZN12CommonScreen17startWirelessSyncEv
 .public _ZN12CommonScreen15endWirelessSyncEv
 .public _ZN12CommonScreen20isWirelessSyncActiveEv

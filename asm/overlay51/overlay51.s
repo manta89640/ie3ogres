@@ -4947,7 +4947,7 @@ ov51_0211E454:
 	.word FUN_ov51_0211d384
 	.word FUN_ov51_0211dc20
 	.word FUN_ov51_0211dcf0
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov51_0211de34
 	.word FUN_ov51_0211e078
 	.word FUN_ov51_0211e07c

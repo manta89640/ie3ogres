@@ -5790,7 +5790,7 @@ ov59_0211EF40:
 	.word FUN_ov59_0211da48
 	.word FUN_ov59_0211e514
 	.word FUN_ov59_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov59_0211a0cc
 	.word FUN_ov59_0211a234
 	.word FUN_ov59_0211a02c

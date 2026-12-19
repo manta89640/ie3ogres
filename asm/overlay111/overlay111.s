@@ -1192,7 +1192,7 @@ ov111_02125CC0:
 	.word _ZN15CommonSubScreen10updateKeysEtt
 	.word _ZN15CommonSubScreen8updateTPEP6TPData
 	.word FUN_ov111_0212595c
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov111_021259f0
 	.word FUN_ov111_02125b14
 	.word FUN_ov111_02125b58

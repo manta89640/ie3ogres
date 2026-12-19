@@ -5193,7 +5193,7 @@ ov50_0211E7A4:
 	.word FUN_ov50_0211d550
 	.word FUN_ov50_0211db74
 	.word FUN_ov50_0211dfec
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov50_0211e12c
 	.word FUN_ov50_0211e3f0
 	.word FUN_ov50_0211e3f4

@@ -2,6 +2,8 @@ ie3ogre_cpp += files(
     'nitromain.cpp',
     'izmain.cpp',
     'gamemodes.cpp',
+    'CommonScreen.cpp',
+    'CommonMainScreen.cpp',
     'audioplayer.cpp',
     'CAllocator.cpp',
     'movieplayer.cpp',

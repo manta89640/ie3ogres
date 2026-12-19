@@ -6946,7 +6946,7 @@ ov42_0211FFC0:
 	.word FUN_ov42_0211a26c
 	.word FUN_ov42_0211ac58
 	.word FUN_ov42_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov42_0211aff4
 	.word FUN_ov42_0211b1b4
 	.word FUN_ov42_0211a130

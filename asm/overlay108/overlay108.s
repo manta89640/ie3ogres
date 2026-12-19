@@ -2811,7 +2811,7 @@ ov108_021273CC:
 	.word FUN_ov108_02126d24
 	.word FUN_ov108_02126d20
 	.word FUN_ov108_02126aa0
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov108_02126b2c
 	.word FUN_ov108_02126c2c
 	.word FUN_ov108_02126c70

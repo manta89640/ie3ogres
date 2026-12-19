@@ -210,7 +210,7 @@
 .public _Z12FreeCanvasesP7SCanvasi
 .public _ZdlPv
 .public FX_Sqrt
-.public _ZN12CommonScreen7vFUN_14Ev
+.public _ZN12CommonScreen8isPausedEv
 .public _ZN12CommonScreen15endWirelessSyncEv
 .public _ZN16CommonMainScreen9fadeResetEv
 .public _ZN16CommonMainScreen10fadeUpdateEv

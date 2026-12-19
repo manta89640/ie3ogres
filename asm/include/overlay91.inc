@@ -98,7 +98,7 @@
 .public gSceneParams
 .public _ZdlPv
 .public FX_Sqrt
-.public _ZN12CommonScreen7vFUN_14Ev
+.public _ZN12CommonScreen8isPausedEv
 .public _ZN12CommonScreen17startWirelessSyncEv
 .public _ZN12CommonScreen15endWirelessSyncEv
 .public _ZN12CommonScreen20isWirelessSyncActiveEv

@@ -2439,7 +2439,7 @@ ov74_0211C0B8:
 	.word FUN_ov74_0211a0a4
 	.word FUN_ov74_0211a490
 	.word FUN_ov74_0211aed0
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov74_0211b100
 	.word FUN_ov74_0211b368
 	.word FUN_ov74_0211b398

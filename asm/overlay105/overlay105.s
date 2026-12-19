@@ -3158,7 +3158,7 @@ ov105_02127960:
 	.word FUN_ov105_0212774c
 	.word FUN_ov105_02127748
 	.word FUN_ov105_02127440
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov105_021274fc
 	.word FUN_ov105_02127614
 	.word FUN_ov105_02127658

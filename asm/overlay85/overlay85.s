@@ -3456,7 +3456,7 @@ ov85_0211CF74:
 	.word FUN_ov85_0211adbc
 	.word FUN_ov85_0211aeac
 	.word FUN_ov85_0211c8a4
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov85_0211caac
 	.word FUN_ov85_0211cc50
 	.word FUN_ov85_0211cca8

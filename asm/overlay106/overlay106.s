@@ -525,7 +525,7 @@ ov106_02125380:
 	.word FUN_ov106_021252f4
 	.word FUN_ov106_021252f0
 	.word FUN_ov106_02124f1c
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov106_02124f90
 	.word FUN_ov106_021250cc
 	.word FUN_ov106_0212510c

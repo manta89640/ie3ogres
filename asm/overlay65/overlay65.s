@@ -3467,7 +3467,7 @@ ov65_0211CEC0:
 	.word FUN_ov65_0211a0cc
 	.word FUN_ov65_0211a65c
 	.word FUN_ov65_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov65_0211a980
 	.word FUN_ov65_0211aacc
 	.word FUN_ov65_0211a034

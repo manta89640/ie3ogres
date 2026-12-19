@@ -2984,7 +2984,7 @@ ov49_0211C940:
 	.word FUN_ov49_0211b834
 	.word FUN_ov49_0211bcf4
 	.word FUN_ov49_0211bf90
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov49_0211c050
 	.word FUN_ov49_0211c2d0
 	.word FUN_ov49_0211c2d4

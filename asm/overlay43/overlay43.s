@@ -6680,7 +6680,7 @@ ov43_0211FBD0:
 	.word FUN_ov43_0211a1f0
 	.word FUN_ov43_0211a930
 	.word FUN_ov43_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov43_0211ac70
 	.word FUN_ov43_0211ae00
 	.word FUN_ov43_0211a0f4

@@ -6244,7 +6244,7 @@ ov109_0212A6B8:
 	.word FUN_ov109_0212a004
 	.word FUN_ov109_0212a000
 	.word FUN_ov109_02129b9c
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov109_02129cd0
 	.word FUN_ov109_02129e4c
 	.word FUN_ov109_02129e9c

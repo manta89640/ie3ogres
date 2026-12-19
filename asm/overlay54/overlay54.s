@@ -3076,7 +3076,7 @@ ov54_0211C930:
 	.word FUN_ov54_0211b0c4
 	.word FUN_ov54_0211b238
 	.word FUN_ov54_0211b2c4
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov54_0211b394
 	.word FUN_ov54_0211b580
 	.word FUN_ov54_0211b584
@@ -3162,7 +3162,7 @@ ov54_0211CAE4:
 	.word FUN_ov54_0211bf80
 	.word FUN_ov54_0211c2c0
 	.word FUN_ov54_0211c34c
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov54_0211c3f0
 	.word FUN_ov54_0211c710
 	.word FUN_ov54_0211c714

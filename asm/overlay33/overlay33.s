@@ -2392,7 +2392,7 @@ ov33_0211BFC0:
 	.word FUN_ov33_0211a16c
 	.word FUN_ov33_0211a5ec
 	.word FUN_ov33_0211b25c
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov33_0211b33c
 	.word FUN_ov33_0211b46c
 	.word FUN_ov33_0211b4ac

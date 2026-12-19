@@ -9170,7 +9170,7 @@ ov41_02121EB4:
 	.word FUN_ov41_0211a5d4
 	.word FUN_ov41_0211b1b4
 	.word FUN_ov41_02119fd8
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov41_0211b8e0
 	.word FUN_ov41_0211bcf0
 	.word FUN_ov41_0211a40c

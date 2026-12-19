@@ -2007,7 +2007,7 @@ ov92_021268D0:
 	.word _ZN15CommonSubScreen10updateKeysEtt
 	.word _ZN15CommonSubScreen8updateTPEP6TPData
 	.word FUN_ov92_02126218
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov92_021262a8
 	.word FUN_ov92_021263e8
 	.word FUN_ov92_02126434

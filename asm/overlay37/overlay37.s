@@ -2208,7 +2208,7 @@ ov37_0211BCE0:
 	.word FUN_ov37_0211b2c4
 	.word FUN_ov37_0211b4c4
 	.word FUN_ov37_0211b550
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov37_0211b790
 	.word FUN_ov37_0211bac8
 	.word FUN_ov37_0211bb1c

@@ -1905,7 +1905,7 @@ ov64_0211BA00:
 	.word FUN_ov64_0211a1b0
 	.word FUN_ov64_0211a1e4
 	.word FUN_ov64_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov64_0211a218
 	.word FUN_ov64_0211a2e0
 	.word FUN_ov64_02119fdc

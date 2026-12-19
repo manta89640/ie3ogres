@@ -9444,7 +9444,7 @@ ov67_02122280:
 	.word FUN_ov67_0211d25c
 	.word FUN_ov67_0211d658
 	.word FUN_ov67_0211d748
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov67_0211da2c
 	.word FUN_ov67_0211dc4c
 	.word FUN_ov67_0211dc50
@@ -9572,7 +9572,7 @@ ov67_02122508:
 	.word FUN_ov67_02121540
 	.word FUN_ov67_0212181c
 	.word FUN_ov67_02121928
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov67_02121be8
 	.word FUN_ov67_02121e88
 	.word FUN_ov67_02121ec0

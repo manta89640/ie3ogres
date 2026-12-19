@@ -3613,7 +3613,7 @@ ov87_0211D0A8:
 	.word FUN_ov87_0211affc
 	.word FUN_ov87_0211aebc
 	.word FUN_ov87_0211c904
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov87_0211cafc
 	.word FUN_ov87_0211cda0
 	.word FUN_ov87_0211ce10

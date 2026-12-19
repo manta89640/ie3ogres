@@ -3654,7 +3654,7 @@ ov34_0211D4B8:
 	.word FUN_ov34_0211abe8
 	.word FUN_ov34_0211b0ec
 	.word FUN_ov34_0211c4ac
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov34_0211c7d8
 	.word FUN_ov34_0211c9b4
 	.word FUN_ov34_0211c9f8

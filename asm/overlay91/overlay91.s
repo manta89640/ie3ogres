@@ -3104,7 +3104,7 @@ ov91_0211C9A0:
 	.word FUN_ov91_0211ac48
 	.word FUN_ov91_0211ab08
 	.word FUN_ov91_0211c418
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov91_0211c584
 	.word FUN_ov91_0211c730
 	.word FUN_ov91_0211c770

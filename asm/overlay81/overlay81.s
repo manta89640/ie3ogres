@@ -3672,7 +3672,7 @@ ov81_0211D210:
 	.word FUN_ov81_0211ad98
 	.word FUN_ov81_0211b400
 	.word FUN_ov81_0211ced0
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov81_0211ccac
 	.word FUN_ov81_0211ce58
 	.word FUN_ov81_0211cff0

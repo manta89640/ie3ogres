@@ -5891,7 +5891,7 @@ ov70_0211F288:
 	.word FUN_ov70_0211dae4
 	.word FUN_ov70_0211df0c
 	.word FUN_ov70_0211e3d8
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov70_0211e6a4
 	.word FUN_ov70_0211ef40
 	.word FUN_ov70_0211ef44

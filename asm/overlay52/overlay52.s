@@ -11950,7 +11950,7 @@ ov52_021245AC:
 	.word FUN_ov52_0211a914
 	.word FUN_ov52_0211a980
 	.word FUN_ov52_0211a214
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov52_0211a660
 	.word FUN_ov52_0211aa18
 	.word FUN_ov52_0211a4ac

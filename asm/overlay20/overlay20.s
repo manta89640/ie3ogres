@@ -5306,7 +5306,7 @@ ov20_0211E914:
 	.word FUN_ov20_0211d670
 	.word FUN_ov20_0211dcb4
 	.word FUN_ov20_0211e118
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov20_0211e2a4
 	.word FUN_ov20_0211e59c
 	.word FUN_ov20_0211e5a0

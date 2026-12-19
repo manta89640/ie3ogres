@@ -8213,7 +8213,7 @@ ov56_02121330:
 	.word FUN_ov56_0211f1fc
 	.word FUN_ov56_02120434
 	.word FUN_ov56_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov56_0211a184
 	.word FUN_ov56_0211a2e0
 	.word FUN_ov56_0211a050

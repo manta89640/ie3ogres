@@ -22,7 +22,7 @@
 .public _ZN12CommonScreen8transferEPv
 .public _ZN12CommonScreen6signalEi
 .public FUN_0202a280
-.public _ZN12CommonScreen7vFUN_14Ev
+.public _ZN12CommonScreen8isPausedEv
 .public _ZN12CommonScreen17startWirelessSyncEv
 .public _ZN12CommonScreen20isWirelessSyncActiveEv
 .public _ZN12CommonScreen19receiveWirelessDataEv

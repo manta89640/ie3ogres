@@ -8369,7 +8369,7 @@ ov46_021213AC:
 	.word FUN_ov46_0211f3d4
 	.word FUN_ov46_0211f878
 	.word FUN_ov46_0211f920
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov46_0211fabc
 	.word FUN_ov46_0211fe10
 	.word FUN_ov46_0211fe34

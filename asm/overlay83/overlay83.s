@@ -4026,7 +4026,7 @@ ov83_0211D788:
 	.word FUN_ov83_0211b2bc
 	.word FUN_ov83_0211b93c
 	.word FUN_ov83_0211d1fc
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov83_0211d344
 	.word FUN_ov83_0211d418
 	.word FUN_ov83_0211d488

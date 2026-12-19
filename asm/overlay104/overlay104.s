@@ -1531,7 +1531,7 @@ ov104_021261F0:
 	.word _ZN15CommonSubScreen10updateKeysEtt
 	.word _ZN15CommonSubScreen8updateTPEP6TPData
 	.word FUN_ov104_02125ab0
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov104_02125b44
 	.word FUN_ov104_02125fdc
 	.word FUN_ov104_02125fe0

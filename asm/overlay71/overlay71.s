@@ -1124,7 +1124,7 @@ ov71_0211AE80:
 	.word FUN_ov71_0211aa70
 	.word FUN_ov71_0211ab00
 	.word FUN_ov71_0211ab68
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov71_0211abec
 	.word FUN_ov71_0211ad04
 	.word FUN_ov71_0211ad08

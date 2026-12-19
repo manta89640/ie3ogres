@@ -1646,7 +1646,7 @@ ov98_02126430:
 	.word _ZN15CommonSubScreen10updateKeysEtt
 	.word _ZN15CommonSubScreen8updateTPEP6TPData
 	.word FUN_ov98_02124d00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov98_02124e10
 	.word FUN_ov98_02124f24
 	.word FUN_ov98_02124d7c

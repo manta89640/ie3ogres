@@ -3340,7 +3340,7 @@ ov69_0211CCD0:
 	.word FUN_ov69_0211bbf0
 	.word FUN_ov69_0211b720
 	.word FUN_ov69_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov69_0211a2f4
 	.word FUN_ov69_0211c348
 	.word FUN_ov69_0211c34c

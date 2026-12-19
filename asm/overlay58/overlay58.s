@@ -1786,7 +1786,7 @@ ov58_0211B6C0:
 	.word FUN_ov58_0211a0d8
 	.word FUN_ov58_0211a1ec
 	.word FUN_ov58_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov58_02119fd8
 	.word FUN_ov58_0211a44c
 	.word FUN_ov58_02119f98

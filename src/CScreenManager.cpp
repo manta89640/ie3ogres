@@ -72,11 +72,11 @@ BOOL CScreenManager::update(EngineSelect engine)
 {
     if (engine == ENGINE_MAIN) {
         if (this->mainScreen != NULL) {
-            BOOL r1 = this->mainScreen->vFUN_14();
+            BOOL r1 = this->mainScreen->isPaused();
             this->mainScreen->update(r1);
         }
     } else if (this->subScreen != NULL) {
-        BOOL r1 = this->subScreen->vFUN_14();
+        BOOL r1 = this->subScreen->isPaused();
         this->subScreen->update(r1);
     }
 

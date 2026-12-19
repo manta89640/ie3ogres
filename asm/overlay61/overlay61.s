@@ -6182,7 +6182,7 @@ ov61_0211F2D0:
 	.word FUN_ov61_0211a8e8
 	.word FUN_ov61_0211afc8
 	.word FUN_ov61_0211d1b8
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov61_0211d484
 	.word FUN_ov61_0211d4dc
 	.word FUN_ov61_0211d55c
@@ -6243,7 +6243,7 @@ ov61_0211F3D8:
 	.word FUN_ov61_0211a8e8
 	.word FUN_ov61_0211afc8
 	.word FUN_ov61_0211e188
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov61_0211e1a0
 	.word FUN_ov61_0211e1b8
 	.word FUN_ov61_0211e1c4
@@ -6289,7 +6289,7 @@ ov61_0211F494:
 	.word FUN_ov61_0211e634
 	.word FUN_ov61_0211afc8
 	.word FUN_ov61_0211d1b8
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov61_0211d484
 	.word FUN_ov61_0211d4dc
 	.word FUN_ov61_0211d55c
@@ -6332,7 +6332,7 @@ ov61_0211F544:
 	.word FUN_ov61_0211a8e8
 	.word FUN_ov61_0211afc8
 	.word FUN_ov61_0211e9a8
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov61_0211e9c0
 	.word FUN_ov61_0211e9d8
 	.word FUN_ov61_0211e9e4

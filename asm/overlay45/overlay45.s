@@ -7601,7 +7601,7 @@ ov45_02120844:
 	.word FUN_ov45_0211b618
 	.word FUN_ov45_0211b848
 	.word FUN_ov45_0211b918
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov45_0211bac8
 	.word FUN_ov45_0211bcb4
 	.word FUN_ov45_0211bcb8
@@ -7674,7 +7674,7 @@ ov45_021209B0:
 	.word FUN_ov45_0211d89c
 	.word FUN_ov45_0211d9b4
 	.word FUN_ov45_0211daac
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov45_0211dcac
 	.word FUN_ov45_0211df5c
 	.word FUN_ov45_0211df8c
@@ -7774,7 +7774,7 @@ ov45_02120B8C:
 	.word FUN_ov45_0211fc2c
 	.word FUN_ov45_0211fd58
 	.word FUN_ov45_0211fea4
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov45_02120030
 	.word FUN_ov45_021201bc
 	.word FUN_ov45_021201c0

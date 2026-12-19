@@ -1769,7 +1769,7 @@ ov28_0211B7C0:
 	.word FUN_ov28_0211aeb8
 	.word FUN_ov28_0211afc4
 	.word FUN_ov28_0211a08c
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov28_0211a240
 	.word FUN_ov28_0211aeb4
 	.word FUN_ov28_0211add0

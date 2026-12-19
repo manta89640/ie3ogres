@@ -10562,7 +10562,7 @@ ov29_02123664:
 	.word FUN_ov29_0211d290
 	.word FUN_ov29_0211d414
 	.word FUN_ov29_0211a228
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov29_0211a814
 	.word FUN_ov29_0211a810
 	.word FUN_ov29_0211a664

@@ -3856,7 +3856,7 @@ ov21_0211D484:
 	.word FUN_ov21_0211c688
 	.word FUN_ov21_0211cc9c
 	.word FUN_ov21_0211ce64
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov21_0211d060
 	.word FUN_ov21_0211d200
 	.word FUN_ov21_0211d204

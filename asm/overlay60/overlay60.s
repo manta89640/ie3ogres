@@ -6938,7 +6938,7 @@ ov60_02120110:
 	.word FUN_ov60_0211e668
 	.word FUN_ov60_0211f608
 	.word FUN_ov60_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov60_0211a218
 	.word FUN_ov60_0211a3d4
 	.word FUN_ov60_0211a0a0

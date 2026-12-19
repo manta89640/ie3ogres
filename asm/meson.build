@@ -156,8 +156,6 @@ ie3ogre_asm += files(
     'arm9_bss_02099e8c.s',
     'arm9_data_0208f680.s',
     'arm9_rodata_0208bfb0.s',
-    'commonmainscreen.s',
-    'commonscreen.s',
     'commonsubscreen.s',
     'eventscreenmanager.s',
     'fontmanager_2.s',

@@ -3653,7 +3653,7 @@ ov88_0211D168:
 	.word FUN_ov88_0211afec
 	.word FUN_ov88_0211aeac
 	.word FUN_ov88_0211c9b4
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov88_0211cba0
 	.word FUN_ov88_0211cde4
 	.word FUN_ov88_0211ce54

@@ -5467,7 +5467,7 @@ ov53_0211EA50:
 	.word FUN_ov53_0211a0b8
 	.word FUN_ov53_0211a75c
 	.word FUN_ov53_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov53_0211ab28
 	.word FUN_ov53_0211acd8
 	.word FUN_ov53_02119ff4

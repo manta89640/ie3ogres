@@ -2249,7 +2249,7 @@ ov84_0211BDB8:
 	.word FUN_ov84_0211b5b8
 	.word FUN_ov84_0211b658
 	.word FUN_ov84_0211b728
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov84_0211b844
 	.word FUN_ov84_0211bae8
 	.word FUN_ov84_0211baec

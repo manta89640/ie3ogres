@@ -3758,7 +3758,7 @@ ov38_0211D37C:
 	.word FUN_ov38_0211a958
 	.word FUN_ov38_0211b420
 	.word FUN_ov38_0211cd14
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov38_0211cebc
 	.word FUN_ov38_0211cf98
 	.word FUN_ov38_0211d010

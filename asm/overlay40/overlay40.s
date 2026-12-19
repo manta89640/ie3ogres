@@ -3049,7 +3049,7 @@ ov40_0211C948:
 	.word FUN_ov40_0211a738
 	.word FUN_ov40_0211a608
 	.word FUN_ov40_0211c184
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov40_0211c2e0
 	.word FUN_ov40_0211c510
 	.word FUN_ov40_0211c580

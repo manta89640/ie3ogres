@@ -4040,7 +4040,7 @@ ov73_0211D72C:
 	.word FUN_ov73_0211a114
 	.word FUN_ov73_0211a970
 	.word FUN_ov73_0211bbec
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov73_0211bec0
 	.word FUN_ov73_0211bfd4
 	.word FUN_ov73_0211c004

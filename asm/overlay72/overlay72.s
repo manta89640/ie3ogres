@@ -10173,7 +10173,7 @@ ov72_02123060:
 	.word FUN_ov72_0211a844
 	.word FUN_ov72_0211b3d0
 	.word FUN_ov72_0211f450
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov72_0211f7a8
 	.word FUN_ov72_0211fb08
 	.word FUN_ov72_0211fb38

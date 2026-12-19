@@ -664,7 +664,7 @@ ov27_0211A7D0:
 	.word FUN_ov27_0211a5a4
 	.word FUN_ov27_0211a5f0
 	.word FUN_ov27_0211a08c
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov27_0211a1b4
 	.word FUN_ov27_0211a5a0
 	.word FUN_ov27_0211a4cc

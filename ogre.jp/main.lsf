@@ -55,9 +55,9 @@ Static main
 	Object main.nef.p/src_gamemodes.cpp.o
 	Object main.nef.p/asm_gamemodes_1.s.o
 	Object main.nef.p/asm_gamemain.s.o
-	Object main.nef.p/asm_commonscreen.s.o
+	Object main.nef.p/src_CommonScreen.cpp.o
 	Object main.nef.p/asm_commonsubscreen.s.o
-	Object main.nef.p/asm_commonmainscreen.s.o
+	Object main.nef.p/src_CommonMainScreen.cpp.o
 	Object main.nef.p/src_audioplayer.cpp.o
 	Object main.nef.p/src_CAllocator.cpp.o
 	Object main.nef.p/src_movieplayer.cpp.o

@@ -2261,7 +2261,7 @@ ov31_0211BEE0:
 	.word FUN_ov31_0211a2d0
 	.word FUN_ov31_0211a324
 	.word FUN_ov31_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov31_0211a874
 	.word FUN_ov31_0211a950
 	.word FUN_ov31_0211a254

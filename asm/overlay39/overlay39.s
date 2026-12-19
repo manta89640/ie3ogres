@@ -2170,7 +2170,7 @@ ov39_0211BCF0:
 	.word FUN_ov39_02119f58
 	.word FUN_ov39_02119fe8
 	.word FUN_ov39_0211a140
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov39_0211ac5c
 	.word FUN_ov39_0211adbc
 	.word FUN_ov39_0211ab2c

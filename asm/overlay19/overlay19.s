@@ -2981,7 +2981,7 @@ ov19_0211C780:
 	.word FUN_ov19_02119f2c
 	.word FUN_ov19_0211a104
 	.word FUN_ov19_0211a424
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov19_0211ac08
 	.word FUN_ov19_0211ad88
 	.word FUN_ov19_0211ab04

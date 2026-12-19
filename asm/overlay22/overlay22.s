@@ -9725,7 +9725,7 @@ ov22_02122B44:
 	.word FUN_ov22_02120ed4
 	.word FUN_ov22_02121f24
 	.word FUN_ov22_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov22_0211a474
 	.word FUN_ov22_0211a570
 	.word FUN_ov22_0211a3d0

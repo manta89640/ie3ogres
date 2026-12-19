@@ -4040,7 +4040,7 @@ ov90_0211D680:
 	.word FUN_ov90_0211c7d4
 	.word FUN_ov90_0211d218
 	.word FUN_ov90_02119f00
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov90_0211a0fc
 	.word FUN_ov90_0211a248
 	.word FUN_ov90_0211a030

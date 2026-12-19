@@ -3402,7 +3402,7 @@ ov86_0211CDC0:
 	.word FUN_ov86_0211adc4
 	.word FUN_ov86_0211ac84
 	.word FUN_ov86_0211c7a0
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov86_0211c95c
 	.word FUN_ov86_0211cb74
 	.word FUN_ov86_0211cbb4

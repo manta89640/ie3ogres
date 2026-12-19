@@ -5962,7 +5962,7 @@ ov15_020E6698:
 	.word FUN_ov15_020e1510
 	.word FUN_ov15_020e1988
 	.word FUN_ov15_020e2574
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov15_020e262c
 	.word FUN_ov15_020e2744
 	.word FUN_ov15_020e2774
@@ -6127,7 +6127,7 @@ ov15_020E6B64:
 	.word FUN_ov15_020e2df8
 	.word FUN_ov15_020e2e40
 	.word FUN_ov15_020e30d0
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov15_020e30f4
 	.word FUN_ov15_020e3198
 	.word FUN_ov15_020e31dc
@@ -6202,7 +6202,7 @@ ov15_020E6C98:
 	.word _ZN15CommonSubScreen10updateKeysEtt
 	.word _ZN15CommonSubScreen8updateTPEP6TPData
 	.word FUN_ov15_020e3a10
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov15_020e3a9c
 	.word FUN_ov15_020e3b14
 	.word FUN_ov15_020e3b6c

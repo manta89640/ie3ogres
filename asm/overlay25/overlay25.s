@@ -1811,7 +1811,7 @@ ov25_0211B84C:
 	.word FUN_ov25_0211b354
 	.word FUN_ov25_0211b49c
 	.word FUN_ov25_0211a5fc
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov25_0211a73c
 	.word FUN_ov25_0211b350
 	.word FUN_ov25_0211b258

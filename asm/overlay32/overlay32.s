@@ -627,7 +627,7 @@ ov32_0211A71C:
 	.word FUN_ov32_0211a20c
 	.word FUN_ov32_0211a230
 	.word FUN_ov32_0211a4bc
-	.word _ZN12CommonScreen7vFUN_14Ev
+	.word _ZN12CommonScreen8isPausedEv
 	.word FUN_ov32_0211a598
 	.word FUN_ov32_0211a60c
 	.word FUN_ov32_0211a640
