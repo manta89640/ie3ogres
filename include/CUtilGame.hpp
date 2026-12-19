@@ -77,10 +77,8 @@ struct EncountRecord {
     s16 defenderCmd;
     s8 attackerIds[3];
     s8 defenderIds[3];
-    u8 encountType;
-    u8 reservedB[2];
-    u8 encountPhase;
-    u8 reservedE[2];
+    u8 attackerAnimRoles[3];
+    u8 defenderAnimRoles[3];
     u8 attackerFlag;
     u8 defenderFlag;
     u8 encountFlags;
@@ -99,6 +97,7 @@ struct EncountRecord {
     BOOL isAttackerSpecial(void) const { return (encountFlags & 1) != 0; }
     BOOL isDefenderSpecial(void) const { return (encountFlags & 2) != 0; }
     BOOL isFinished(void) const { return (encountFlags & 0x80) != 0; }
+    BOOL canUseSpecial(void) const { return (encountFlags & 8) == 0; }
 };
 
 struct ShootRecord {
@@ -171,6 +170,11 @@ public:
     void applyEncountCommandCosts(EncountRecord *rec);
     void resolveEncountBattle(BOOL isSpecialCutscene);
     void launchLooseBallOnEncountDeflect(Unit *unit, EncountRecord *rec);
+    void selectCpuEncountCommand(int teamIdx, int *outCmdId);
+    int calcEncountBattleOutcome(EncountRecord *rec, Unit *attacker, Unit *defender, SCommandInfo *atkCmd, SCommandInfo *defCmd);
+    int executeEncountBattle(int homeCmdId, int unused, int awayCmdId);
+    void getBasicCommands(Unit *unit, int mode, BOOL isDefense, BOOL allowSpecial, int *outCmds);
+    void updateUserEncountStreak(BOOL userWon);
     fx32 calcMaxBallSpeed(Unit *unit, int kickType);
     void launchBall(BallState *ball, Unit *unit, fx32 speed, u16 angle, u16 elevAngle, int kickType, int arg7, int arg8, int arg9);
     void onBallLaunched(Unit *unit, BallState *ball, int kickType, int zoneIdx);

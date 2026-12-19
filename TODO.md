@@ -49,3 +49,5 @@ there are many ways to contribute to this project:
 - `CUtilGame::setupKickoffOrPkPositions`, `CUtilGame::setupPkTeamPositions` (`src/match/CUtilGameKickoff.cpp`, `overlay126`): 2 of 2 functions under `NONMATCHING` (`setupKickoffOrPkPositions`: -4B constant hoist diff; `setupPkTeamPositions`: exact size, 8-instr `setUnitMotion` arg-scheduling diff).
 
 - `CUtilGame::resolveEncountBattle` (`src/match/CUtilGameEncountResolve.cpp`, `overlay126`): 1 of 3 functions under `NONMATCHING` (1476B vs 1472B, -4B loop branch diff).
+
+- `CUtilGame::calcEncountBattleOutcome`, `CUtilGame::executeEncountBattle` (`src/match/CUtilGameEncountCalc.cpp`, `overlay126`): 2 of 3 functions under `NONMATCHING` (`selectCpuEncountCommand` 376B matched 100% in pure C++).

@@ -68,3 +68,5 @@
 | 2026-12-19 | overlay126/overlay126.s (EncountRecord & Kickoff/PK Setup) | match: 15/15 functions matched 100% in pure C++ in `CUtilGameEncount.cpp`; 2/2 functions in `CUtilGameKickoff.cpp` under NONMATCHING | decompile CUtilGameEncount.cpp and CUtilGameKickoff.cpp |
 
 | 2026-12-19 | overlay126/overlay126.s (Encount Resolution & Loose Ball Deflect) | match: 2/3 functions matched 100% in pure C++ (`applyEncountCommandCosts` 496B, `launchLooseBallOnEncountDeflect` 360B; `resolveEncountBattle` 1476B under NONMATCHING) | decompile CUtilGameEncountResolve.cpp |
+
+| 2026-12-19 | overlay126/overlay126.s (Encount CPU Select & Battle Calc) | match: 1/3 functions matched 100% in pure C++ (`selectCpuEncountCommand` 376B; `calcEncountBattleOutcome` 1044B & `executeEncountBattle` 1088B under NONMATCHING) | decompile CUtilGameEncountCalc.cpp |

@@ -9274,8 +9274,8 @@ FUN_ov132_021490d0: ; 0x021490D0
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_ov132_021490d0
 
-	arm_func_start FUN_ov132_02149128
-FUN_ov132_02149128: ; 0x02149128
+	arm_func_start _ZN9CUtilGame23updateUserEncountStreakEi
+_ZN9CUtilGame23updateUserEncountStreakEi: ; 0x02149128
 	stmfd sp!, {r4, lr}
 	mov r4, r1
 	bl _Z14GetUserTeamIdxv
@@ -9311,7 +9311,7 @@ _02149194:
 	ldmfd sp!, {r4, pc}
 _021491A8: .word gLogicThink
 _021491AC: .word 0x0000FFFF
-	arm_func_end FUN_ov132_02149128
+	arm_func_end _ZN9CUtilGame23updateUserEncountStreakEi
 
 	arm_func_start FUN_ov132_021491b0
 FUN_ov132_021491b0: ; 0x021491B0

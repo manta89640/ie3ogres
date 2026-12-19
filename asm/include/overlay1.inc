@@ -469,7 +469,7 @@
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
 .public _ZN9CUtilGame19getShootSelectedCmdEi
 .public _ZN14CBgMenuManager8deleteIDE12EngineSelectit
-.public FUN_ov126_0212fdc0
+.public _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
 .public FUN_ov126_02130898
 .public FUN_ov126_021300d8
 .public _ZN11CLogicThink14getCommandInfoEi
@@ -492,9 +492,9 @@
 .public _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 .public FUN_ov132_02145280
 .public _ZN9CUtilGame23updateCommandEventStateEP4Uniti
-.public FUN_ov126_02131048
+.public _ZN9CUtilGame23selectCpuEncountCommandEiPi
 .public FUN_ov16_020f0750
-.public FUN_ov126_021315d4
+.public _ZN9CUtilGame20executeEncountBattleEiii
 .public _ZN13EncountRecord17matchesResultSideEi
 .public _ZN9CUtilGame21selectCpuShootCommandEiPi
 .public _ZN9CUtilGame25selectCpuAntiShootCommandEiPi

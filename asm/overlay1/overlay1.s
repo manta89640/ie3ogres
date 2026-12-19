@@ -25159,7 +25159,7 @@ _020D2464:
 	mov r1, r6
 	mov r3, r5
 	mov r2, #1
-	bl FUN_ov126_0212fdc0
+	bl _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D2490: .word gUtilGame
@@ -25695,7 +25695,7 @@ _020D2BF4:
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl FUN_ov126_0212fdc0
+	bl _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
 	add r0, r10, #0x200
 	ldrh r1, [r0, #0xb2]
 	ldr r0, [sp, #0x40]
@@ -26107,7 +26107,7 @@ _020D31E8:
 	ldr r0, [r0]
 	mov r3, r4
 	mov r2, #0
-	bl FUN_ov126_0212fdc0
+	bl _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D3210: .word gUtilGame
@@ -26487,7 +26487,7 @@ FUN_ov1_020d36f8: ; 0x020D36F8
 	ldr r0, [r4]
 	mov r2, #2
 	mov r3, #1
-	bl FUN_ov126_0212fdc0
+	bl _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, pc}
 _020D3744: .word gUtilGame
@@ -26639,7 +26639,7 @@ FUN_ov1_020d3930: ; 0x020D3930
 	mov r1, r0
 	ldr r0, [r4]
 	mov r2, #2
-	bl FUN_ov126_0212fdc0
+	bl _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, pc}
 _020D3970: .word gUtilGame
@@ -27896,7 +27896,7 @@ _020D4B00:
 	mov r1, r6
 	mov r2, r4
 	mov r3, r5
-	bl FUN_ov126_0212fdc0
+	bl _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
 	stmia sp, {r5, r8}
 	ldr r0, [r9]
 	mov r1, r6
@@ -28005,7 +28005,7 @@ _020D4C8C:
 	mov r1, r5
 	mov r2, r9
 	mov r3, r4
-	bl FUN_ov126_0212fdc0
+	bl _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
 	stmia sp, {r4, r7}
 	ldr r0, [r8]
 	mov r1, r5
@@ -28116,7 +28116,7 @@ _020D4E20:
 	mov r1, r5
 	mov r2, r9
 	mov r3, r4
-	bl FUN_ov126_0212fdc0
+	bl _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
 	stmia sp, {r4, r7}
 	ldr r0, [r8]
 	mov r1, r5
@@ -28994,7 +28994,7 @@ _020D5A1C:
 	ldr r2, [sp, #0x13c]
 	mov r1, r9
 	mov r3, r11
-	bl FUN_ov126_0212fdc0
+	bl _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
 	ldr r0, [r4]
 	ldr r2, [sp, #0x13c]
 	mov r1, r9
@@ -30392,7 +30392,7 @@ FUN_ov1_020d6e3c: ; 0x020D6E3C
 	add r2, sp, #0
 	ldr r0, [r0]
 	mov r1, r4
-	bl FUN_ov126_02131048
+	bl _ZN9CUtilGame23selectCpuEncountCommandEiPi
 	ldr r2, [sp]
 	ldr r0, _020D6E8C ; =0x020EAAF4
 	mov r1, r4, lsl #1
@@ -30531,7 +30531,7 @@ _020D7028:
 	ldrh r3, [r0, #2]
 	ldr r0, [r7]
 	ldr r2, [sp, #4]
-	bl FUN_ov126_021315d4
+	bl _ZN9CUtilGame20executeEncountBattleEiii
 	str r0, [r6, #0x2ac]
 	ldr r0, [r7]
 	bl _ZN9CUtilGame23getCurrentEncountRecordEv

@@ -189,7 +189,7 @@
 .public _ZN11CLogicThink22getCommandActionOffsetEi
 .public _ffltu
 .public _Z10IsUserTeami
-.public FUN_ov132_02149128
+.public _ZN9CUtilGame23updateUserEncountStreakEi
 .public _ZN4Unit10isHomeSideEv
 .public gPkDebugEnable
 .public gPkDebugInput

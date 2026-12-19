@@ -809,8 +809,8 @@ dispatch_result:
         EncountRecord *enc = getCurrentEncountRecord();
         enc->defenderIds[0] = antiRec->shooterIdx;
         enc->attackerIds[0] = shootRec->shooterIdx;
-        enc->encountPhase = 4;
-        enc->encountType = 3;
+        enc->defenderAnimRoles[0] = 4;
+        enc->attackerAnimRoles[0] = 3;
         enc->encountFlags |= 9;
         enc->attackerCmd = 1;
         enc->defenderCmd = cmdId;
@@ -837,8 +837,8 @@ dispatch_result:
         EncountRecord *enc = getCurrentEncountRecord();
         enc->defenderIds[0] = antiRec->shooterIdx;
         enc->attackerIds[0] = shootRec->shooterIdx;
-        enc->encountPhase = 4;
-        enc->encountType = 3;
+        enc->defenderAnimRoles[0] = 4;
+        enc->attackerAnimRoles[0] = 3;
         enc->encountFlags |= 9;
         enc->attackerCmd = 1;
         enc->defenderCmd = cmdId;
