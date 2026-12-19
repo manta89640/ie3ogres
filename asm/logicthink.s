@@ -2575,8 +2575,8 @@ _0204BC38:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_0204bbe0
 
-	arm_func_start FUN_0204bc4c
-FUN_0204bc4c: ; 0x0204BC4C
+	arm_func_start _ZN11CLogicThink21getSpecialMatchRuleIdEv
+_ZN11CLogicThink21getSpecialMatchRuleIdEv: ; 0x0204BC4C
 	stmfd sp!, {r3, lr}
 	ldr r2, _0204BCD0 ; =0x00000FFF
 	and r1, r1, r2
@@ -2616,7 +2616,7 @@ _0204BCC8:
 	ldmfd sp!, {r3, pc}
 _0204BCD0: .word 0x00000FFF
 _0204BCD4: .word unk_0209A120
-	arm_func_end FUN_0204bc4c
+	arm_func_end _ZN11CLogicThink21getSpecialMatchRuleIdEv
 
 	arm_func_start FUN_0204bcd8
 FUN_0204bcd8: ; 0x0204BCD8
@@ -2749,7 +2749,7 @@ _0204BE84:
 	mov r10, #0x68
 	mov r8, #1
 	mov r9, #0
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	cmp r0, #0
 	blt _0204BF20
 	ldr r3, _0204C06C ; =gAllocator
@@ -2900,7 +2900,7 @@ _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData: ; 0x0204C078
 _0204C0D8:
 	mov r0, r7
 	mov r1, r6
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r4, r0
 	cmn r4, #1
 	addeq sp, sp, #0x78
@@ -3481,7 +3481,7 @@ _0204C858: .word gActiveUnitMan
 _0204C85C: .word 0x00000FFF
 _0204C860: .word gGameData
 _0204C864: .word unk_020A108A
-_0204C868: .word unk_020A0DB0
+_0204C868: .word gSpecialRuleCtxB
 	arm_func_end _ZN11CLogicThink11recruitUnitEitihib
 
 	arm_func_start _ZN11CLogicThink19findUnusedUniformNoEii
@@ -4990,7 +4990,7 @@ _0204DD2C:
 	cmp r0, #0
 	mov r0, r8
 	bne _0204DD70
-	bl FUN_0204fd20
+	bl _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
 	b _0204DD74
 _0204DD70:
 	bl FUN_0204fd68
@@ -5972,7 +5972,7 @@ FUN_0204ead8: ; 0x0204EAD8
 	ldr r12, _0204EAFC ; =FUN_020747b8
 	and r1, r1, #0xff
 	bx r12
-_0204EAF8: .word unk_020A0B00
+_0204EAF8: .word gTeamTacticsTable
 _0204EAFC: .word FUN_020747b8
 	arm_func_end FUN_0204ead8
 
@@ -6814,12 +6814,12 @@ _0204F5B4:
 	mov r0, r8
 	mov r1, r5
 	subne r4, r4, #0x10000
-	bl FUN_0204fd20
+	bl _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
 	cmp r0, #0
 	ble _0204F61C
 	mov r0, r8
 	mov r1, r5
-	bl FUN_0204fd20
+	bl _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
 	cmp r0, #0xb
 	suble r4, r4, #0x20000
 _0204F61C:
@@ -6854,12 +6854,12 @@ _0204F64C:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r8
 	mov r1, r5
-	bl FUN_0204fd20
+	bl _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
 	cmp r0, #0
 	bne _0204F6BC
 	mov r0, r8
 	mov r1, r5
-	bl FUN_0204fd20
+	bl _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
 	cmp r0, #0xb
 	addgt sp, sp, #0xc
 	addgt r0, r4, #0x60000000
@@ -7370,8 +7370,8 @@ _0204FD08:
 _0204FD1C: .word 0x00000FFF
 	arm_func_end FUN_0204fcd4
 
-	arm_func_start FUN_0204fd20
-FUN_0204fd20: ; 0x0204FD20
+	arm_func_start _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
+_ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti: ; 0x0204FD20
 	ldr r2, _0204FD64 ; =0x00000FFF
 	mov r3, #0
 	and r1, r1, r2
@@ -7392,7 +7392,7 @@ _0204FD50:
 	mov r0, #0
 	bx lr
 _0204FD64: .word 0x00000FFF
-	arm_func_end FUN_0204fd20
+	arm_func_end _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
 
 	arm_func_start FUN_0204fd68
 FUN_0204fd68: ; 0x0204FD68
@@ -8269,14 +8269,14 @@ _020507BC:
 	bx lr
 	arm_func_end FUN_0205079c
 
-	arm_func_start FUN_020507d0
-FUN_020507d0: ; 0x020507D0
+	arm_func_start _Z22CheckMatchSpecialRuleAPv
+_Z22CheckMatchSpecialRuleAPv: ; 0x020507D0
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r1, r1, lsl #0x10
 	ldr r0, _0205081C ; =gLogicThink
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	and r1, r0, #7
 	mov r2, #1
 	cmp r0, #0
@@ -8291,7 +8291,7 @@ FUN_020507d0: ; 0x020507D0
 	streqb r1, [r4, r0, asr #3]
 	ldmfd sp!, {r4, pc}
 _0205081C: .word gLogicThink
-	arm_func_end FUN_020507d0
+	arm_func_end _Z22CheckMatchSpecialRuleAPv
 
 	arm_func_start FUN_02050820
 FUN_02050820: ; 0x02050820
@@ -8322,7 +8322,7 @@ FUN_02050854: ; 0x02050854
 	mov r7, r0
 	mov r0, r5
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	cmp r0, #0
 	and r1, r0, #7
 	mov r4, #1
@@ -8358,8 +8358,8 @@ _020508F4: .word gLogicThink
 _020508F8: .word unk_020A0EF8
 	arm_func_end FUN_02050854
 
-	arm_func_start FUN_020508fc
-FUN_020508fc: ; 0x020508FC
+	arm_func_start _Z22CheckMatchSpecialRuleBPvi
+_Z22CheckMatchSpecialRuleBPvi: ; 0x020508FC
 	cmp r1, #0
 	and r2, r1, #7
 	mov r3, #1
@@ -8375,7 +8375,7 @@ _0205091C:
 	moveq r3, #0
 	mov r0, r3
 	bx lr
-	arm_func_end FUN_020508fc
+	arm_func_end _Z22CheckMatchSpecialRuleBPvi
 
 	arm_func_start FUN_02050930
 FUN_02050930: ; 0x02050930
@@ -8387,7 +8387,7 @@ FUN_02050930: ; 0x02050930
 	mov r7, r0
 	mov r0, r5
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	cmp r0, #0
 	and r1, r0, #7
 	mov r4, #1
@@ -8453,7 +8453,7 @@ FUN_02050a0c: ; 0x02050A0C
 	mov r0, r6
 	mov r1, r1, lsr #0x10
 	mov r8, r2
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	movs r5, r0
 	and r0, r5, #7
 	mov r1, #1
@@ -8527,7 +8527,7 @@ FUN_02050b1c: ; 0x02050B1C
 	mov r8, r0
 	mov r0, r5
 	mov r1, r1, lsr #0x10
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	movs r4, r0
 	and r0, r4, #7
 	mov r1, #1

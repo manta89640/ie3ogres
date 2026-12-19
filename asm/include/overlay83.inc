@@ -20,7 +20,7 @@
 .public _ZN9CUtilGame10getPkStateEP8SPkState
 .public FUN_020737f0
 .public unk_020A0B40
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public gUtilGame
 .public gLogicThink
 .public unk_02099E8E
@@ -35,13 +35,13 @@
 .public _Z16IsLocalLinkMatchv
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN11CLogicThink15getWirelessSeedEv
-.public FUN_ov132_0214609c
-.public FUN_ov132_02146014
+.public _ZN9CUtilGame28updateSpecialMatchConditionBEv
+.public _ZN9CUtilGame28updateSpecialMatchConditionAEv
 .public unk_020A1640
 .public unk_02099E91
 .public unk_02099E8C
 .public _ZN14CScreenManager15getCurSceneMainEv
-.public FUN_ov1_020db3e0
+.public _Z27TriggerPlayScreenGoalBanneri
 .public FUN_ov1_020db304
 .public _Z21IsPlayMiniBattleReadyv
 .public _ZN11AudioPlayer10stopStreamEil

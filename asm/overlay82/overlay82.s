@@ -1649,7 +1649,7 @@ FUN_ov82_0211b5f4: ; 0x0211B5F4
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r0, _0211B688 ; =gLogicThink
 	mov r4, #0
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r5, r0
 	ldr r0, _0211B68C ; =0x020A0C68
 	mov r1, r5
@@ -1660,7 +1660,7 @@ FUN_ov82_0211b5f4: ; 0x0211B5F4
 	ldr r0, _0211B690 ; =0x020A0DB0
 	mov r1, r5
 	orr r4, r4, r2
-	bl FUN_020508fc
+	bl _Z22CheckMatchSpecialRuleBPvi
 	cmp r0, #0
 	mov r2, #1
 	moveq r2, #0
@@ -1684,8 +1684,8 @@ FUN_ov82_0211b5f4: ; 0x0211B5F4
 	movle r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211B688: .word gLogicThink
-_0211B68C: .word unk_020A0C68
-_0211B690: .word unk_020A0DB0
+_0211B68C: .word gSpecialRuleCtxA
+_0211B690: .word gSpecialRuleCtxB
 _0211B694: .word unk_020A0EF8
 _0211B698: .word unk_020A108A
 	arm_func_end FUN_ov82_0211b5f4
@@ -2971,7 +2971,7 @@ FUN_ov82_0211c864: ; 0x0211C864
 	bl FUN_ov82_0211bfc0
 	ldr r0, [r4, #4]
 	bl _ZN14CScreenManager15getCurSceneMainEv
-	bl FUN_ov1_020db3e0
+	bl _Z27TriggerPlayScreenGoalBanneri
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x50]
@@ -3103,7 +3103,7 @@ FUN_ov82_0211ca1c: ; 0x0211CA1C
 	mov r6, #0
 	ldr r0, [r4]
 	mov r2, r6
-	bl FUN_ov132_0214609c
+	bl _ZN9CUtilGame28updateSpecialMatchConditionBEv
 	strh r0, [r5, #0x9e]
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
@@ -3112,7 +3112,7 @@ FUN_ov82_0211ca1c: ; 0x0211CA1C
 	mov r1, r0
 	ldr r0, [r4]
 	mov r2, r6
-	bl FUN_ov132_02146014
+	bl _ZN9CUtilGame28updateSpecialMatchConditionAEv
 	strh r0, [r5, #0xa0]
 	mov r0, #6
 	bl _ZN8Graphics16FadeScreensBlackEl
@@ -3797,7 +3797,7 @@ FUN_ov82_0211d40c: ; 0x0211D40C
 	ldr r1, _0211D4DC ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov132_02145ff0
+	bl _ZN9CUtilGame20isMatchEventFlagASetEv
 	cmp r0, #0
 	beq _0211D438
 	bl _Z14IsPlayPeriodPkv
@@ -3859,7 +3859,7 @@ FUN_ov82_0211d4ec: ; 0x0211D4EC
 	ldr r1, _0211D5BC ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov132_02145ff0
+	bl _ZN9CUtilGame20isMatchEventFlagASetEv
 	cmp r0, #0
 	beq _0211D518
 	bl _Z14IsPlayPeriodPkv
@@ -6695,7 +6695,7 @@ _0211FD3C:
 	blt _0211FD30
 	ldr r0, _0211FD88 ; =0x0209A114
 	ldr r0, [r0]
-	bl FUN_ov1_020de1e8
+	bl _Z26SetPlayScreenFieldOverlayAi
 	ldr r5, _0211FD84 ; =g3DFieldSprite
 	ldr r1, _0211FD8C ; =0x00005A69
 	ldr r0, [r5]

@@ -1133,7 +1133,7 @@ FUN_01ff9524: ; 0x01FF9524
 	mov r0, r5
 	bl FUN_ov132_02150900
 	mov r0, r5
-	bl FUN_ov132_02145de0
+	bl _ZN9CUtilGame24checkMatchEventTriggersBEv
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_01ff9524
@@ -2117,11 +2117,11 @@ _01FFA2E8:
 	mov r2, r10
 	str r7, [r4, #0x5bc]
 	str r10, [r4, #0x5c0]
-	bl FUN_ov132_0214635c
+	bl _ZN9CUtilGame18setTeamTacticsModeEii
 	mov r0, r4
 	mov r1, r5
 	mov r2, r10
-	bl FUN_ov132_0214635c
+	bl _ZN9CUtilGame18setTeamTacticsModeEii
 	strb r5, [r6, #0x88c]
 	sub r0, r5, #2
 	str r0, [r4, #0x384]
@@ -2157,7 +2157,7 @@ _01FFA39C: ; jump table
 _01FFA3B0:
 	mov r0, r4
 	strb r5, [r4, #0x39a]
-	bl FUN_ov132_02147dec
+	bl _ZN9CUtilGame15resetShootMeterEv
 	strb r10, [r6, #0x8f] ; =0x020a06cf
 	b _01FFA3F0
 _01FFA3C4:
@@ -2166,7 +2166,7 @@ _01FFA3C4:
 _01FFA3CC:
 	mov r0, r4
 	strb r5, [r4, #0x39a]
-	bl FUN_ov132_02147dec
+	bl _ZN9CUtilGame15resetShootMeterEv
 	mov r0, #0x6
 	b _01FFA3EC
 _01FFA3E0:
@@ -2740,7 +2740,7 @@ _01FFAC40: .word unk_02099E98
 _01FFAC44: .word gBall
 _01FFAC48: .word gPlayScreenCtx
 _01FFAC4C: .word gFieldEnvData
-_01FFAC50: .word unk_0209A820
+_01FFAC50: .word gFieldEnvShootLines
 _01FFAC54: .word unk_0208F6F0
 _01FFAC58: .word gMatchPhysicsConsts
 _01FFAC5C: .word gPkDebugEnable
@@ -2823,7 +2823,7 @@ _01FFAD00:
 	mov r0, r5
 	mov r1, r6
 	mov r2, r7
-	bl FUN_ov132_0214635c
+	bl _ZN9CUtilGame18setTeamTacticsModeEii
 	str r7, [r5, #0x198]
 	mov r0, r8
 	bl FUN_02071934
@@ -2861,7 +2861,7 @@ _01FFAD00:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _01FFAE0C: .word gLogicThink
 _01FFAE10: .word gSceneParams
-_01FFAE14: .word unk_020A0B00
+_01FFAE14: .word gTeamTacticsTable
 _01FFAE18: .word unk_0209BE4C
 _01FFAE1C: .word unk_0209BEFC
 	arm_func_end _ZN9CUtilGame12cleanupMatchEv
@@ -2905,7 +2905,7 @@ _01FFAE80:
 	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r4
-	bl FUN_ov132_02146140
+	bl _ZN9CUtilGame18isSpecialRuleFlagAEv
 _01FFAEB4:
 	add r7, r7, #1
 _01FFAEB8:
@@ -2930,12 +2930,12 @@ _01FFAED4:
 	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r4
-	bl FUN_ov132_02146140
+	bl _ZN9CUtilGame18isSpecialRuleFlagAEv
 	mov r0, r8
 	bl _ZN4Unit9getUnitIdEv
 	mov r1, r0
 	mov r0, r4
-	bl FUN_ov132_02146158
+	bl _ZN9CUtilGame18isSpecialRuleFlagBEv
 _01FFAF1C:
 	add r7, r7, #1
 _01FFAF20:

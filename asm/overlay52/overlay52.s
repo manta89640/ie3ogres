@@ -1252,7 +1252,7 @@ _0211AFC8:
 	tst r0, #2
 	beq _0211B010
 	ldr r0, _0211B134 ; =gLogicThink
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	ldrb r0, [r11, #0xe8c]
 	cmp r0, #0
 	ldrneh r0, [r5]
@@ -1425,7 +1425,7 @@ _0211B224:
 	bhs _0211B2C8
 	ldrh r1, [r7, #0x24]
 	ldr r0, _0211B4A8 ; =gLogicThink
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r5, r0
 	cmp r5, r4
 	beq _0211B2C8
@@ -1440,7 +1440,7 @@ _0211B224:
 	bne _0211B2B8
 	ldr r0, _0211B4B0 ; =0x020A0DB0
 	mov r1, r5
-	bl FUN_020508fc
+	bl _Z22CheckMatchSpecialRuleBPvi
 	cmp r0, #0
 	beq _0211B2C8
 _0211B2B8:
@@ -1582,7 +1582,7 @@ _0211B48C:
 _0211B4A4: .word gPkDebugInput
 _0211B4A8: .word gLogicThink
 _0211B4AC: .word unk_020A108A
-_0211B4B0: .word unk_020A0DB0
+_0211B4B0: .word gSpecialRuleCtxB
 _0211B4B4: .word 0x66666667
 	arm_func_end FUN_ov52_0211b13c
 
@@ -1630,7 +1630,7 @@ _0211B518:
 	bhs _0211B5BC
 	ldrh r1, [r6, #0x24]
 	ldr r0, _0211B668 ; =gLogicThink
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r5, r0
 	cmp r5, r4
 	beq _0211B5BC
@@ -1645,7 +1645,7 @@ _0211B518:
 	bne _0211B5A4
 	ldr r0, _0211B670 ; =0x020A0DB0
 	mov r1, r5
-	bl FUN_020508fc
+	bl _Z22CheckMatchSpecialRuleBPvi
 	cmp r0, #0
 	beq _0211B5BC
 _0211B5A4:
@@ -1710,7 +1710,7 @@ _0211B650:
 _0211B664: .word gPkDebugInput
 _0211B668: .word gLogicThink
 _0211B66C: .word unk_020A108A
-_0211B670: .word unk_020A0DB0
+_0211B670: .word gSpecialRuleCtxB
 	arm_func_end FUN_ov52_0211b4b8
 
 	arm_func_start FUN_ov52_0211b674
@@ -7041,7 +7041,7 @@ FUN_ov52_0211ff48: ; 0x0211FF48
 	beq _0211FFB4
 	ldrh r1, [r4]
 	ldr r0, _021200DC ; =gLogicThink
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	ldr r6, _021200E0 ; =0x020A0EF8
 	mov r1, r0
 	mov r0, r6

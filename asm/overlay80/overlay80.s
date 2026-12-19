@@ -839,7 +839,7 @@ _0211A9A4:
 	ldr r0, [r0]
 	mov r2, r6
 	mov r3, r8
-	bl FUN_ov132_021462fc
+	bl _ZN9CUtilGame22copyTeamFormationOrderEiPhi
 	mov r1, r11
 _0211AA14:
 	ldrb r0, [r6, r1]
@@ -1781,7 +1781,7 @@ _0211B738:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211B764: .word gGameData
 _0211B768: .word gLogicThink
-_0211B76C: .word unk_020A0B00
+_0211B76C: .word gTeamTacticsTable
 _0211B770: .word gAudioPlayer
 _0211B774: .word gUtilGame
 	arm_func_end FUN_ov80_0211b4cc
@@ -3140,10 +3140,10 @@ _0211CA64:
 	mov r5, #0
 	mov r0, r7
 	mov r4, r5
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	mov r6, r0
 	mov r0, r7
-	bl FUN_ov16_020edfc0
+	bl _Z22StartShootSoundEffectBi
 	ldr r1, [r8, #0x44]
 	mov r7, r0
 	cmp r1, #1
@@ -6694,7 +6694,7 @@ _0211FC18: .word unk_02099E99
 _0211FC1C: .word unk_02099EA0
 _0211FC20: .word gGameData
 _0211FC24: .word gLogicThink
-_0211FC28: .word unk_020A0B00
+_0211FC28: .word gTeamTacticsTable
 _0211FC2C: .word gAudioPlayer
 _0211FC30: .word gUtilGame
 	arm_func_end FUN_ov80_0211f9c0
@@ -7978,7 +7978,7 @@ _02120E18:
 	ldr r0, [r0]
 	mov r2, r4
 	mov r3, r7
-	bl FUN_ov132_021462fc
+	bl _ZN9CUtilGame22copyTeamFormationOrderEiPhi
 	mov r1, r8
 	b _02120E8C
 _02120E80:

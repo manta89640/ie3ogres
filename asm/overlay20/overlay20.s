@@ -1846,7 +1846,7 @@ FUN_ov20_0211b89c: ; 0x0211B89C
 	ldr r0, _0211BAA8 ; =gLogicThink
 	str r1, [sp, #8]
 	str r2, [sp, #0xc]
-	bl FUN_ov16_020edfc0
+	bl _Z22StartShootSoundEffectBi
 	mov r11, #1
 	add r6, sp, #0x10
 	mov r1, #0
@@ -4241,7 +4241,7 @@ _0211DAB8:
 	bne _0211DBB8
 	ldr r5, _0211DCAC ; =gLogicThink
 	mov r0, r5
-	bl FUN_ov16_020edfc0
+	bl _Z22StartShootSoundEffectBi
 	ldr r2, [r9, #0xe4]
 	ldr r1, [r9, #0x38c]
 	add r2, r9, r2, lsl #3

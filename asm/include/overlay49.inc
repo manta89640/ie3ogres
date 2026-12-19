@@ -57,7 +57,7 @@
 .public FUN_020727a8
 .public FUN_02074758
 .public unk_020A0B40
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0

@@ -2237,14 +2237,14 @@ FUN_ov0_020be8c0: ; 0x020BE8C0
 	mov r2, #0x8d
 	mov r0, r9
 	str r2, [r1, #0x84]
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	add r7, sp, #0x38
 	mov r2, r0
 	ldr r1, _020BEE70 ; =0x020D58D8
 	mov r0, r7
 	bl sprintf
 	mov r0, r9
-	bl FUN_ov16_020edfc0
+	bl _Z22StartShootSoundEffectBi
 	add r9, sp, #0x58
 	mov r2, r0
 	ldr r1, _020BEE74 ; =0x020D58DC

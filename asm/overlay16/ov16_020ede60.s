@@ -96,13 +96,13 @@ _020EDF74: .word unk_020A0700
 _020EDF78: .word gUnitMan
 	arm_func_end FUN_ov16_020edec4
 
-	arm_func_start FUN_ov16_020edf7c
-FUN_ov16_020edf7c: ; 0x020EDF7C
+	arm_func_start _Z22StartShootSoundEffectAi
+_Z22StartShootSoundEffectAi: ; 0x020EDF7C
 	ldr r0, _020EDF88 ; =0x020A0640
 	ldr r0, [r0, #0x4d4]
 	bx lr
 _020EDF88: .word gGameData
-	arm_func_end FUN_ov16_020edf7c
+	arm_func_end _Z22StartShootSoundEffectAi
 
 	arm_func_start FUN_ov16_020edf8c
 FUN_ov16_020edf8c: ; 0x020EDF8C
@@ -113,7 +113,7 @@ FUN_ov16_020edf8c: ; 0x020EDF8C
 	add r1, r2, r1
 	bx r12
 _020EDFA4: .word gGameData
-_020EDFA8: .word unk_020A0B00
+_020EDFA8: .word gTeamTacticsTable
 _020EDFAC: .word FUN_02074538
 	arm_func_end FUN_ov16_020edf8c
 
@@ -125,20 +125,20 @@ FUN_ov16_020edfb0: ; 0x020EDFB0
 _020EDFBC: .word gGameData
 	arm_func_end FUN_ov16_020edfb0
 
-	arm_func_start FUN_ov16_020edfc0
-FUN_ov16_020edfc0: ; 0x020EDFC0
+	arm_func_start _Z22StartShootSoundEffectBi
+_Z22StartShootSoundEffectBi: ; 0x020EDFC0
 	ldr r0, _020EDFCC ; =0x020A0640
 	ldr r0, [r0, #0x4d8]
 	bx lr
 _020EDFCC: .word gGameData
-	arm_func_end FUN_ov16_020edfc0
+	arm_func_end _Z22StartShootSoundEffectBi
 
 	arm_func_start FUN_ov16_020edfd0
 FUN_ov16_020edfd0: ; 0x020EDFD0
 	ldr r0, _020EDFDC ; =0x020A0B00
 	ldr r12, _020EDFE0 ; =FUN_020744f0
 	bx r12
-_020EDFDC: .word unk_020A0B00
+_020EDFDC: .word gTeamTacticsTable
 _020EDFE0: .word FUN_020744f0
 	arm_func_end FUN_ov16_020edfd0
 
@@ -151,7 +151,7 @@ FUN_ov16_020edfe4: ; 0x020EDFE4
 	add r1, r2, r1
 	bx r12
 _020EDFFC: .word gGameData
-_020EE000: .word unk_020A0B00
+_020EE000: .word gTeamTacticsTable
 _020EE004: .word FUN_020744f0
 	arm_func_end FUN_ov16_020edfe4
 

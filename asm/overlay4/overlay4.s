@@ -2066,7 +2066,7 @@ _020BE69C:
 _020BE6D0: .word gSceneParams
 _020BE6D4: .word ov4_020DBEC0
 _020BE6D8: .word gGameData
-_020BE6DC: .word unk_020A0B00
+_020BE6DC: .word gTeamTacticsTable
 _020BE6E0: .word gAudioPlayer
 _020BE6E4: .word unk_0209A3E0
 _020BE6E8: .word 0x00001450
@@ -17138,7 +17138,7 @@ _020CB938:
 	mov r1, #2
 	bl FUN_ov61_0211a340 ; may be ov67 ; ov61(Mica)
 	ldmfd sp!, {r3, r4, r5, pc}
-_020CB944: .word unk_020A0B00
+_020CB944: .word gTeamTacticsTable
 	arm_func_end FUN_ov4_020cb8e8
 
 	arm_func_start FUN_ov4_020cb948
@@ -17493,7 +17493,7 @@ _020CBE28:
 	str r0, [r4, #8]
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _020CBE34: .word gGameData
-_020CBE38: .word unk_020A0B00
+_020CBE38: .word gTeamTacticsTable
 _020CBE3C: .word unk_020A0A40
 _020CBE40: .word unk_020A0B34
 _020CBE44: .word unk_020A0B3C
@@ -21880,11 +21880,11 @@ _020CFC80:
 	add sp, sp, #0xb8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020CFD08: .word unk_020A0700
-_020CFD0C: .word unk_020A0B00
+_020CFD0C: .word gTeamTacticsTable
 _020CFD10: .word unk_020A0C3C
 _020CFD14: .word gGameData
-_020CFD18: .word unk_020A0C68
-_020CFD1C: .word unk_020A0DB0
+_020CFD18: .word gSpecialRuleCtxA
+_020CFD1C: .word gSpecialRuleCtxB
 _020CFD20: .word unk_020A0EF8
 _020CFD24: .word unk_020A108A
 _020CFD28: .word unk_020A1140
@@ -22725,11 +22725,11 @@ _020D0984:
 	strh r2, [r11, #0x2e]
 	b _020D09FC
 _020D0990: .word unk_020A0700
-_020D0994: .word unk_020A0B00
+_020D0994: .word gTeamTacticsTable
 _020D0998: .word unk_020A0C3C
 _020D099C: .word gGameData
-_020D09A0: .word unk_020A0C68
-_020D09A4: .word unk_020A0DB0
+_020D09A0: .word gSpecialRuleCtxA
+_020D09A4: .word gSpecialRuleCtxB
 _020D09A8: .word unk_020A0EF8
 _020D09AC: .word unk_020A108A
 _020D09B0: .word unk_020A1140
@@ -24013,11 +24013,11 @@ _020D1C14:
 	add sp, sp, #0x8c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020D1C9C: .word unk_020A0700
-_020D1CA0: .word unk_020A0B00
+_020D1CA0: .word gTeamTacticsTable
 _020D1CA4: .word unk_020A0C3C
 _020D1CA8: .word gGameData
-_020D1CAC: .word unk_020A0C68
-_020D1CB0: .word unk_020A0DB0
+_020D1CAC: .word gSpecialRuleCtxA
+_020D1CB0: .word gSpecialRuleCtxB
 _020D1CB4: .word unk_020A0EF8
 _020D1CB8: .word unk_020A108A
 _020D1CBC: .word unk_020A1140

@@ -23,7 +23,7 @@
 .public FUN_0205e084
 .public FUN_0205e0f4
 .public VEC_Add
-.public FUN_ov132_02148398
+.public _ZN9CUtilGame17isMatchHudVisibleEv
 .public FUN_0205afb4
 .public FUN_0205b04c
 .public _Z7GetUniti

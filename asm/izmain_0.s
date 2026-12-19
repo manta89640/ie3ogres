@@ -173,7 +173,7 @@ _020297C8:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020299D0: .word gGameData
 _020299D4: .word 0x0000124C
-_020299D8: .word unk_020A0B00
+_020299D8: .word gTeamTacticsTable
 _020299DC: .word unk_020A1140
 _020299E0: .word unk_02099E8C
 _020299E4: .word unk_02099EE0

@@ -83,7 +83,7 @@
 .public gAudioPlayer
 .public gWirelessUtil
 .public gUtilGame
-.public FUN_ov132_02146218
+.public _ZN9CUtilGame21getActiveGoalSideModeEv
 .public GX_SetBankForBG
 .public GX_SetGraphicsMode
 .public G2_GetBG2ScrPtr

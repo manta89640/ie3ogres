@@ -1,5 +1,5 @@
 .public FUN_0204fca0
-.public FUN_0204bc4c
+.public _ZN11CLogicThink21getSpecialMatchRuleIdEv
 .public unk_020A1640
 .public gLogicThink
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType

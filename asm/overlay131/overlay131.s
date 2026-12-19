@@ -27,7 +27,7 @@ FUN_ov131_0213acfc: ; 0x0213ACFC
 	ldr r0, _0213AD08 ; =0x020A0B00
 	ldr r12, _0213AD0C ; =FUN_02074748
 	bx r12
-_0213AD08: .word unk_020A0B00
+_0213AD08: .word gTeamTacticsTable
 _0213AD0C: .word FUN_02074748
 	arm_func_end FUN_ov131_0213acfc
 
@@ -66,7 +66,7 @@ FUN_ov131_0213ad20: ; 0x0213AD20
 	rsb r4, r0, #0x63
 _0213AD7C:
 	ldr r0, _0213ADD0 ; =gLogicThink
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	ldrh r1, [r7, #0x20]
 	mul r2, r1, r4
 	cmp r0, r2
@@ -88,7 +88,7 @@ _0213AD7C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0213ADD0: .word gLogicThink
 _0213ADD4: .word gGameData
-_0213ADD8: .word unk_020A0B00
+_0213ADD8: .word gTeamTacticsTable
 _0213ADDC: .word unk_020A0700
 	arm_func_end FUN_ov131_0213ad20
 
@@ -268,7 +268,7 @@ FUN_ov131_0213af98: ; 0x0213AF98
 _0213B03C: .word gLogicThink
 _0213B040: .word gGameData
 _0213B044: .word 0x51EB851F
-_0213B048: .word unk_020A0B00
+_0213B048: .word gTeamTacticsTable
 	arm_func_end FUN_ov131_0213af98
 
 	arm_func_start FUN_ov131_0213b04c
@@ -283,7 +283,7 @@ FUN_ov131_0213b04c: ; 0x0213B04C
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r5
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	ldrh r1, [r4, #0x20]
 	mul r2, r1, r6
 	cmp r0, r2
@@ -1167,7 +1167,7 @@ _0213BC4C:
 _0213BC64:
 	ldrh r1, [r4, #0x24]
 	ldr r0, _0213BE84 ; =gLogicThink
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r1, r0
 	ldr r0, _0213BEA8 ; =0x0209C094
 	bl FUN_0205079c
@@ -1180,7 +1180,7 @@ _0213BC64:
 	bhi _0213BCCC
 	ldrh r1, [r4, #0x24]
 	ldr r0, _0213BE84 ; =gLogicThink
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r1, r0
 	ldr r0, _0213BEAC ; =0x020A0C68
 	bl FUN_02050820
@@ -1269,7 +1269,7 @@ _0213BDD8:
 	mov r0, r7, lsl #3
 	ldrh r1, [r11, r0]
 	mov r0, r4
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r1, r0
 	ldr r0, _0213BEA8 ; =0x0209C094
 	bl FUN_02050740
@@ -1323,7 +1323,7 @@ _0213BE9C: .word ov131_0214C8E8
 _0213BEA0: .word unk_020A11DC
 _0213BEA4: .word gGameData
 _0213BEA8: .word unk_0209C094
-_0213BEAC: .word unk_020A0C68
+_0213BEAC: .word gSpecialRuleCtxA
 	arm_func_end FUN_ov131_0213b7bc
 
 	arm_func_start FUN_ov131_0213beb0
@@ -1459,7 +1459,7 @@ _0213C050:
 	bl _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	ldrh r1, [r4, #0x24]
 	mov r0, r11
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r1, r0
 	ldr r0, _0213C204 ; =0x0209C094
 	bl FUN_0205079c
@@ -1535,7 +1535,7 @@ _0213C18C:
 	mov r0, r7, lsl #3
 	ldrh r1, [r9, r0]
 	mov r0, r4
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r1, r0
 	ldr r0, _0213C204 ; =0x0209C094
 	bl FUN_02050740
@@ -1637,7 +1637,7 @@ _0213C2D4:
 	bne _0213C2F8
 	ldrh r1, [r4, #0x24]
 	mov r0, r9
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r1, r0
 	mov r0, r7
 	bl FUN_0205076c
@@ -1676,7 +1676,7 @@ _0213C354:
 	beq _0213C378
 	ldrh r1, [r4, #0x24]
 	mov r0, r9
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r1, r0
 	mov r0, r7
 	bl FUN_0205076c
@@ -1940,7 +1940,7 @@ _0213C670:
 	bhi _0213C6E8
 	ldrh r1, [r7, #0x24]
 	ldr r0, _0213C72C ; =gLogicThink
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r1, r0
 	ldr r0, _0213C734 ; =0x020A0C68
 	bl FUN_02050820
@@ -1971,7 +1971,7 @@ _0213C724:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0213C72C: .word gLogicThink
 _0213C730: .word gActiveUnitMan
-_0213C734: .word unk_020A0C68
+_0213C734: .word gSpecialRuleCtxA
 	arm_func_end FUN_ov131_0213c608
 
 	arm_func_start FUN_ov131_0213c738
@@ -3092,7 +3092,7 @@ _0213D5D8:
 	strb r11, [sp, #5]
 	strb r1, [sp, #4]
 	ldrh r1, [r6, #0x24]
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r8, r0
 	ldr r0, _0213D69C ; =0x020A108A
 	mov r1, r8
@@ -3103,7 +3103,7 @@ _0213D5D8:
 	orrne r0, r0, #1
 	strneb r0, [sp, #5]
 	ldr r0, _0213D6A0 ; =0x020A0DB0
-	bl FUN_020508fc
+	bl _Z22CheckMatchSpecialRuleBPvi
 	cmp r0, #0
 	ldrneb r0, [sp, #5]
 	mov r1, r8
@@ -3137,7 +3137,7 @@ _0213D67C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0213D698: .word gLogicThink
 _0213D69C: .word unk_020A108A
-_0213D6A0: .word unk_020A0DB0
+_0213D6A0: .word gSpecialRuleCtxB
 _0213D6A4: .word unk_020A0EF8
 _0213D6A8: .word gPkDebugInput
 	arm_func_end FUN_ov131_0213d4fc
@@ -3196,7 +3196,7 @@ _0213D744:
 	bne _0213D82C
 	ldrh r1, [r7, #0x24]
 	ldr r0, _0213D850 ; =gLogicThink
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r9, r0
 	mov r0, r11
 	mov r1, r9
@@ -3220,7 +3220,7 @@ _0213D744:
 	orrne r0, r0, #1
 	strneb r0, [sp, #5]
 	ldr r0, _0213D85C ; =0x020A0DB0
-	bl FUN_020508fc
+	bl _Z22CheckMatchSpecialRuleBPvi
 	cmp r0, #0
 	ldrneb r0, [sp, #5]
 	mov r1, r9
@@ -3255,7 +3255,7 @@ _0213D834:
 _0213D850: .word gLogicThink
 _0213D854: .word unk_020A0EF8
 _0213D858: .word unk_020A108A
-_0213D85C: .word unk_020A0DB0
+_0213D85C: .word gSpecialRuleCtxB
 _0213D860: .word gPkDebugInput
 	arm_func_end FUN_ov131_0213d6ac
 
@@ -3332,7 +3332,7 @@ _0213D908:
 	strb r11, [sp, #9]
 	strb r1, [sp, #8]
 	ldrh r1, [r6, #0x24]
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r8, r0
 	ldr r0, _0213DA60 ; =0x020A108A
 	mov r1, r8
@@ -3343,7 +3343,7 @@ _0213D908:
 	orrne r0, r0, #1
 	strneb r0, [sp, #9]
 	ldr r0, _0213DA64 ; =0x020A0DB0
-	bl FUN_020508fc
+	bl _Z22CheckMatchSpecialRuleBPvi
 	cmp r0, #0
 	ldrneb r0, [sp, #9]
 	mov r1, r8
@@ -3394,7 +3394,7 @@ _0213DA40:
 _0213DA58: .word gLogicThink
 _0213DA5C: .word gUtilLogic
 _0213DA60: .word unk_020A108A
-_0213DA64: .word unk_020A0DB0
+_0213DA64: .word gSpecialRuleCtxB
 _0213DA68: .word unk_020A0EF8
 _0213DA6C: .word gPkDebugInput
 	arm_func_end FUN_ov131_0213d864
@@ -3473,7 +3473,7 @@ _0213DB48:
 	ldrb r1, [r7, #0x28]
 	strb r1, [sp, #8]
 	ldrh r1, [r7, #0x24]
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r9, r0
 	ldr r0, _0213DC58 ; =0x020A0C68
 	mov r1, r9
@@ -3484,7 +3484,7 @@ _0213DB48:
 	orrne r0, r0, #1
 	strneb r0, [sp, #9]
 	ldr r0, _0213DC5C ; =0x020A0DB0
-	bl FUN_020508fc
+	bl _Z22CheckMatchSpecialRuleBPvi
 	cmp r0, #0
 	ldrneb r0, [sp, #9]
 	mov r1, r9
@@ -3529,8 +3529,8 @@ _0213DC30:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0213DC50: .word gLogicThink
 _0213DC54: .word 0x00000449
-_0213DC58: .word unk_020A0C68
-_0213DC5C: .word unk_020A0DB0
+_0213DC58: .word gSpecialRuleCtxA
+_0213DC5C: .word gSpecialRuleCtxB
 _0213DC60: .word unk_020A0EF8
 _0213DC64: .word gPkDebugInput
 	arm_func_end FUN_ov131_0213da70
@@ -3590,7 +3590,7 @@ _0213DCF8:
 	bne _0213DDCC
 	ldrh r1, [r5, #0x24]
 	ldr r0, _0213DEFC ; =gLogicThink
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r4, r0
 	ldr r0, [sp]
 	cmp r4, r0
@@ -3607,7 +3607,7 @@ _0213DCF8:
 	bne _0213DD80
 	ldr r0, _0213DF08 ; =0x020A0DB0
 	mov r1, r4
-	bl FUN_020508fc
+	bl _Z22CheckMatchSpecialRuleBPvi
 	cmp r0, #0
 	beq _0213DD8C
 _0213DD80:
@@ -3716,7 +3716,7 @@ _0213DEF8: .word gPkDebugInput
 _0213DEFC: .word gLogicThink
 _0213DF00: .word gUtilLogic
 _0213DF04: .word unk_020A108A
-_0213DF08: .word unk_020A0DB0
+_0213DF08: .word gSpecialRuleCtxB
 _0213DF0C: .word 0x66666667
 	arm_func_end FUN_ov131_0213dc68
 
@@ -7986,7 +7986,7 @@ FUN_ov131_02141b34: ; 0x02141B34
 	ldr r12, _02141B54 ; =FUN_02074750
 	movhs r1, #4
 	bx r12
-_02141B50: .word unk_020A0B00
+_02141B50: .word gTeamTacticsTable
 _02141B54: .word FUN_02074750
 	arm_func_end FUN_ov131_02141b34
 
@@ -8360,11 +8360,11 @@ _0214206C:
 	beq _021420F4
 	ldrh r1, [r5, #0x24]
 	mov r0, r11
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r4, r0
 	ldr r0, _021421E4 ; =0x020A0DB0
 	mov r1, r4
-	bl FUN_020508fc
+	bl _Z22CheckMatchSpecialRuleBPvi
 	cmp r0, #0
 	bne _021420DC
 	ldr r0, _021421EC ; =0x020A0C68
@@ -8455,9 +8455,9 @@ _021421D4: .word 0x88888889
 _021421D8: .word unk_020A1640
 _021421DC: .word unk_020A0B40
 _021421E0: .word gLogicThink
-_021421E4: .word unk_020A0DB0
+_021421E4: .word gSpecialRuleCtxB
 _021421E8: .word gPkDebugInput
-_021421EC: .word unk_020A0C68
+_021421EC: .word gSpecialRuleCtxA
 _021421F0: .word unk_020A108A
 	arm_func_end FUN_ov131_02141e78
 
@@ -9151,7 +9151,7 @@ FUN_ov131_02142a60: ; 0x02142A60
 	bl _ZN11CLogicThink15getWirelessSeedEv
 	strb r0, [r7, #2]
 	mov r0, r4
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	str r0, [r7, #8]
 	mov r0, r10
 	add r1, r7, #0x800
@@ -9405,7 +9405,7 @@ _02142EF4: .word unk_020A0700
 _02142EF8: .word gLogicThink
 _02142EFC: .word gUtilLogic
 _02142F00: .word unk_02099E93
-_02142F04: .word unk_020A0B00
+_02142F04: .word gTeamTacticsTable
 _02142F08: .word gGameData
 _02142F0C: .word gWirelessUtil
 _02142F10: .word ov131_0214C9CC
@@ -10460,7 +10460,7 @@ _02143DD4:
 _02143DFC:
 	mov r0, r11
 	mov r1, r8
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	cmp r0, #0
 	movgt r1, r9, lsl #1
 	addgt r0, r10, #1
@@ -12292,7 +12292,7 @@ _02145734:
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_02145750: .word unk_020A0B00
+_02145750: .word gTeamTacticsTable
 	arm_func_end FUN_ov131_021456bc
 
 	arm_func_start FUN_ov131_02145754
@@ -12326,7 +12326,7 @@ FUN_ov131_02145754: ; 0x02145754
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_021457C8: .word unk_020A0B00
+_021457C8: .word gTeamTacticsTable
 	arm_func_end FUN_ov131_02145754
 
 	arm_func_start FUN_ov131_021457cc
@@ -14733,7 +14733,7 @@ FUN_ov131_021478c8: ; 0x021478C8
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02147940: .word unk_020A0B00
+_02147940: .word gTeamTacticsTable
 	arm_func_end FUN_ov131_021478c8
 
 	arm_func_start FUN_ov131_02147944
@@ -15957,7 +15957,7 @@ FUN_ov131_021489cc: ; 0x021489CC
 	ldr r0, _02148A38 ; =gLogicThink
 	strb r2, [r6, #0xb]
 	strb r1, [r6, #0xa]
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	cmp r5, #0
 	strne r0, [r5]
 	mov r0, #1
@@ -16000,7 +16000,7 @@ FUN_ov131_02148a3c: ; 0x02148A3C
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02148AB8: .word gGameData
-_02148ABC: .word unk_020A0B00
+_02148ABC: .word gTeamTacticsTable
 	arm_func_end FUN_ov131_02148a3c
 
 	arm_func_start FUN_ov131_02148ac0
@@ -16037,7 +16037,7 @@ FUN_ov131_02148ac0: ; 0x02148AC0
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02148B3C: .word gGameData
-_02148B40: .word unk_020A0B00
+_02148B40: .word gTeamTacticsTable
 	arm_func_end FUN_ov131_02148ac0
 
 	arm_func_start FUN_ov131_02148b44
@@ -20031,7 +20031,7 @@ _0214C3AC:
 	str r1, [r0, #0x348]
 _0214C3C4:
 	ldr r0, _0214C494 ; =gLogicThink
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	mov r9, #0
 	mov r8, r0
 	add r4, r10, #0x1000

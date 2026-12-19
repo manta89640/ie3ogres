@@ -19,7 +19,7 @@
 .public FUN_02044734
 .public FUN_0204545c
 .public _ZN8Graphics16FadeScreensBlackEl
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public unk_0209A460
 .public gRecordManager
 .public gGameData

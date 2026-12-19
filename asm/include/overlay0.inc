@@ -166,9 +166,9 @@
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
 .public _ZN12C3DPlaneCtrl7destroyEi
-.public FUN_ov16_020edf7c
+.public _Z22StartShootSoundEffectAi
 .public sprintf
-.public FUN_ov16_020edfc0
+.public _Z22StartShootSoundEffectBi
 .public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public FUN_ov16_0210eb3c
 .public FUN_02045ce0

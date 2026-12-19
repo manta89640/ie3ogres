@@ -531,17 +531,17 @@ gFieldBounds:
 	.global gGoalAreaBounds
 gGoalAreaBounds:
 	.space 0x10
-	.global unk_0209A81C
-unk_0209A81C:
+	.global gFieldEnvShootParamA
+gFieldEnvShootParamA:
 	.space 0x04
-	.global unk_0209A820
-unk_0209A820:
+	.global gFieldEnvShootLines
+gFieldEnvShootLines:
 	.space 0x0C
 	.global gGoalAreaAway
 gGoalAreaAway:
 	.space 0x08
-	.global unk_0209A834
-unk_0209A834:
+	.global gFieldEnvGoalZ
+gFieldEnvGoalZ:
 	.space 0x08
 	.global gGoalAreaHome
 gGoalAreaHome:
@@ -621,17 +621,17 @@ gFileIO:
 	.global gFormationSlots
 gFormationSlots:
 	.space 0x01
-	.global unk_0209CC11
-unk_0209CC11:
+	.global gMatchHudFlagA
+gMatchHudFlagA:
 	.space 0x01
-	.global unk_0209CC12
-unk_0209CC12:
+	.global gMatchHudFlagB
+gMatchHudFlagB:
 	.space 0x01
-	.global unk_0209CC13
-unk_0209CC13:
+	.global gMatchHudFlagC
+gMatchHudFlagC:
 	.space 0x01
-	.global unk_0209CC14
-unk_0209CC14:
+	.global gMatchHudFlagD
+gMatchHudFlagD:
 	.space 0xBAC
 	.global unk_0209D7C0
 unk_0209D7C0:
@@ -678,8 +678,8 @@ unk_020A0700:
 	.global unk_020A0A40
 unk_020A0A40:
 	.space 0xC0
-	.global unk_020A0B00
-unk_020A0B00:
+	.global gTeamTacticsTable
+gTeamTacticsTable:
 	.space 0x34
 	.global unk_020A0B34
 unk_020A0B34:
@@ -696,8 +696,8 @@ unk_020A0B4C:
 	.global unk_020A0B6C
 unk_020A0B6C:
 	.space 0x20
-	.global unk_020A0B8C
-unk_020A0B8C:
+	.global gTeamTacticsModeArray
+gTeamTacticsModeArray:
 	.space 0x28
 	.global unk_020A0BB4
 unk_020A0BB4:
@@ -708,11 +708,11 @@ unk_020A0C3C:
 	.global unk_020A0C64
 unk_020A0C64:
 	.space 0x04
-	.global unk_020A0C68
-unk_020A0C68:
+	.global gSpecialRuleCtxA
+gSpecialRuleCtxA:
 	.space 0x148
-	.global unk_020A0DB0
-unk_020A0DB0:
+	.global gSpecialRuleCtxB
+gSpecialRuleCtxB:
 	.space 0x148
 	.global unk_020A0EF8
 unk_020A0EF8:

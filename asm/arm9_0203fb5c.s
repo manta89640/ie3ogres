@@ -1290,8 +1290,8 @@ _02040BA0:
 _02040BD8: .word 0x00007FFF
 	arm_func_end FUN_02040b68
 
-	arm_func_start FUN_02040bdc
-FUN_02040bdc: ; 0x02040BDC
+	arm_func_start _Z21ClampAngleToHalfRanget
+_Z21ClampAngleToHalfRanget: ; 0x02040BDC
 	stmfd sp!, {r3, lr}
 	ldr r12, [r2]
 	ldr lr, [r0]
@@ -1315,16 +1315,16 @@ _02040C08:
 	cmp r12, r0
 	strgt r0, [r1]
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_02040bdc
+	arm_func_end _Z21ClampAngleToHalfRanget
 
 	arm_func_start _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl
 _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl: ; 0x02040C34
-	ldr r12, _02040C48 ; =FUN_02040bdc
+	ldr r12, _02040C48 ; =_Z21ClampAngleToHalfRanget
 	mov r3, r2
 	mov r2, r1
 	add r1, r0, #4
 	bx r12
-_02040C48: .word FUN_02040bdc
+_02040C48: .word _Z21ClampAngleToHalfRanget
 	arm_func_end _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl
 
 	arm_func_start FUN_02040c4c

@@ -2524,7 +2524,7 @@ _020BEDB8:
 	mov r7, #1
 	strb r7, [r4, #0x21]
 	ldr r0, [r6]
-	bl FUN_ov132_02145ff0
+	bl _ZN9CUtilGame20isMatchEventFlagASetEv
 	cmp r0, #1
 	bne _020BEDFC
 	ldr r0, [r5]
@@ -3495,11 +3495,11 @@ _020BFB78:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_02146378
+	bl _ZN9CUtilGame19getTeamEncountPowerEi
 	mov r6, r0
 	ldr r0, [r5]
 	mov r1, r8
-	bl FUN_ov132_02146378
+	bl _ZN9CUtilGame19getTeamEncountPowerEi
 	mov r2, r0
 	ldr r0, [r4]
 	mov r1, r6
@@ -3516,7 +3516,7 @@ _020BFBC0:
 	strb r7, [r9, #0x24]
 	str r6, [r9, #0x18]
 	ldr r0, [r4]
-	bl FUN_ov1_020e4968
+	bl _Z24UpdatePlayScreenHudTimeri
 	ldr r0, [r5]
 	mov r1, r7
 	bl _ZN9CUtilGame17setMatchHudActiveEi
@@ -3532,7 +3532,7 @@ _020BFBF8:
 	strb r8, [r9, #0x1d]
 	bl FUN_ov1_020d51bc
 	ldr r0, [r4]
-	bl FUN_ov1_020e4968
+	bl _Z24UpdatePlayScreenHudTimeri
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFC10:
 	strb r8, [r9, #0x1d]
@@ -3551,11 +3551,11 @@ _020BFC38:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, #0
-	bl FUN_ov132_021463c4
+	bl _ZN9CUtilGame17getTeamShootPowerEi
 	mov r6, r0
 	ldr r0, [r5]
 	mov r1, r8
-	bl FUN_ov132_021463c4
+	bl _ZN9CUtilGame17getTeamShootPowerEi
 	mov r2, r0
 	ldr r0, [r4]
 	mov r1, r6
@@ -3597,7 +3597,7 @@ _020BFCD4:
 	strb r7, [r9, #0x24]
 	str r6, [r9, #0x18]
 	ldr r0, [r4]
-	bl FUN_ov1_020e4968
+	bl _Z24UpdatePlayScreenHudTimeri
 	ldr r0, [r5]
 	mov r1, r7
 	bl _ZN9CUtilGame17setMatchHudActiveEi
@@ -3641,11 +3641,11 @@ _020BFD64:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_ov132_021463c4
+	bl _ZN9CUtilGame17getTeamShootPowerEi
 	mov r6, r0
 	ldr r0, [r5]
 	mov r1, #1
-	bl FUN_ov132_021463c4
+	bl _ZN9CUtilGame17getTeamShootPowerEi
 	mov r2, r0
 	ldr r0, [r4]
 	mov r1, r6
@@ -3668,7 +3668,7 @@ _020BFDD4:
 	strb r7, [r9, #0x24]
 	str r6, [r9, #0x18]
 	ldr r0, [r4]
-	bl FUN_ov1_020e4968
+	bl _Z24UpdatePlayScreenHudTimeri
 	ldr r0, _020BFFCC ; =0x020EAAC0
 	ldr r0, [r0]
 	bl _Z7GetUniti
@@ -3689,11 +3689,11 @@ _020BFE20:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, #0
-	bl FUN_ov132_021463c4
+	bl _ZN9CUtilGame17getTeamShootPowerEi
 	mov r6, r0
 	ldr r0, [r5]
 	mov r1, r8
-	bl FUN_ov132_021463c4
+	bl _ZN9CUtilGame17getTeamShootPowerEi
 	mov r2, r0
 	ldr r0, [r4]
 	mov r1, r6
@@ -3716,7 +3716,7 @@ _020BFE7C:
 	strb r7, [r9, #0x24]
 	str r6, [r9, #0x18]
 	ldr r0, [r4]
-	bl FUN_ov1_020e4968
+	bl _Z24UpdatePlayScreenHudTimeri
 	ldr r0, [r5]
 	mov r1, r7
 	bl _ZN9CUtilGame17setMatchHudActiveEi
@@ -4044,7 +4044,7 @@ _020C02E0:
 	str r7, [r8, #0x14]
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_ov132_021491bc
+	bl _ZN9CUtilGame18isMatchClockFrozenEv
 	b _020C0338
 _020C030C:
 	mov r0, #0x3c
@@ -4194,7 +4194,7 @@ _020C04D8:
 	beq _020C051C
 	ldr r0, _020C05A8 ; =0x0209A114
 	ldr r0, [r0]
-	bl FUN_ov1_020de1e8
+	bl _Z26SetPlayScreenFieldOverlayAi
 _020C051C:
 	ldr r0, _020C05A0 ; =0x020E9482
 	strb r6, [r0]
@@ -4204,7 +4204,7 @@ _020C0528:
 	bne _020C053C
 	ldr r0, _020C05A8 ; =0x0209A114
 	ldr r0, [r0]
-	bl FUN_ov1_020de1e8
+	bl _Z26SetPlayScreenFieldOverlayAi
 _020C053C:
 	ldrb r0, [r4, #0x1a]
 	cmp r0, #0
@@ -4548,7 +4548,7 @@ _020C09C4:
 	b _020C0A68
 _020C09EC:
 	bl _ZN9CUtilGame20resolveEncountBattleEi
-	bl FUN_ov16_020f0a4c
+	bl _Z20SetMatchCameraTargetii
 	ldr r2, _020C0A90 ; =0x020EAB04
 	mov r12, r0
 	ldr r0, [r2, r12, lsl #3]
@@ -4574,7 +4574,7 @@ _020C0A3C:
 	bl FUN_ov1_020bea78
 _020C0A44:
 	ldr r0, [r7]
-	bl FUN_ov132_02147d68
+	bl _ZN9CUtilGame23addAntiShootCmdUseCountEv
 _020C0A4C:
 	mov r0, r6
 	mov r1, #4
@@ -7009,7 +7009,7 @@ _020C2BA0:
 	b _020C2C30
 _020C2BAC:
 	ldr r0, [r7]
-	bl FUN_ov132_02147e24
+	bl _ZN9CUtilGame17isTacticsUiHiddenEv
 	cmp r0, #0
 	beq _020C2BD4
 	mov r5, #1
@@ -8005,7 +8005,7 @@ _020C396C:
 	beq _020C3998
 	add r0, sp, #0x2c
 	add r1, sp, #0x30
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _020C3998:
 	ldr r0, [sp, #0x2c]
 	ldr r1, [sp, #0x30]
@@ -11081,7 +11081,7 @@ _020C64A4:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r0, [r9]
 	mov r1, #1
-	bl FUN_ov1_020de230
+	bl _Z26SetPlayScreenFieldOverlayBi
 	ldr r0, [r10, #0x18]
 	mov r1, r8
 	str r0, [sp]
@@ -11090,7 +11090,7 @@ _020C64A4:
 	ldr r3, [r7, #0x84]
 	ldr r0, [r9]
 	ldmia r3, {r2, r3}
-	bl FUN_ov1_020dd918
+	bl _Z22NotifyPlayScreenShootBi
 	str r4, [sp]
 	ldr r2, _020C65A0 ; =0x0000191F
 	cmp r5, #1
@@ -11103,13 +11103,13 @@ _020C64A4:
 	ldr r0, [r9]
 	mov r1, r8
 	mov r2, r5
-	bl FUN_ov1_020dd8fc
+	bl _Z22NotifyPlayScreenShootAi
 	cmp r8, #1
 	movne r5, r4
 	ldr r0, [r9]
 	mov r1, r5
 	mov r2, #1
-	bl FUN_ov1_020dd8fc
+	bl _Z22NotifyPlayScreenShootAi
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _020C6540:
@@ -11131,9 +11131,9 @@ _020C6540:
 _020C657C:
 	ldr r0, [r9]
 	mov r1, #0
-	bl FUN_ov1_020de230
+	bl _Z26SetPlayScreenFieldOverlayBi
 	ldr r0, [r9]
-	bl FUN_ov1_020de1e8
+	bl _Z26SetPlayScreenFieldOverlayAi
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _020C6598: .word gPlayScreenCtx
@@ -12007,7 +12007,7 @@ _020C71B8:
 	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldrsh r1, [r7, #0x44]
 	ldr r0, [r4]
-	bl FUN_ov132_0214731c
+	bl _ZN9CUtilGame18setShootChainBonusEs
 	b _020C7384
 _020C7214:
 	cmp r6, #2
@@ -12202,7 +12202,7 @@ _020C7468:
 	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldr r0, [r8]
 	ldrsh r1, [r6, #0x44]
-	bl FUN_ov132_0214731c
+	bl _ZN9CUtilGame18setShootChainBonusEs
 	b _020C753C
 _020C74DC:
 	cmp r5, #2
@@ -14762,7 +14762,7 @@ _020C98D0:
 	beq _020C9904
 	add r0, sp, #0xc
 	add r1, sp, #0x8
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _020C9904:
 	ldr r1, [r6, #0x88]
 	ldrb r0, [r1, #0x85]
@@ -14854,7 +14854,7 @@ _020C9A24:
 	beq _020C9A58
 	add r0, sp, #0xc
 	add r1, sp, #0x8
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _020C9A58:
 	mov r4, #0x0
 _020C9A5C:
@@ -14924,7 +14924,7 @@ _020C9B20:
 	beq _020C9B54
 	add r0, sp, #0xc
 	add r1, sp, #0x8
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _020C9B54:
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #0x8]
@@ -14984,7 +14984,7 @@ _020C9BF8:
 	beq _020C9C2C
 	add r0, sp, #0xc
 	add r1, sp, #0x8
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _020C9C2C:
 	ldr r2, [sp, #0xc]
 	ldr r3, [sp, #0x8]
@@ -15055,7 +15055,7 @@ _020C9D04:
 	beq _020C9D2C
 	add r0, sp, #0xc
 	add r1, sp, #0x8
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _020C9D2C:
 	b _020C9A5C
 _020C9D30:
@@ -15295,7 +15295,7 @@ _020CA050:
 	beq _020CA084
 	add r0, sp, #0x20
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _020CA084:
 	ldr r2, [r6, #0x88]
 	ldrb r1, [r2, #0x85]
@@ -15388,7 +15388,7 @@ _020CA1A4:
 	beq _020CA1D8
 	add r0, sp, #0x20
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _020CA1D8:
 	mov r0, r7
 	mov r4, #1
@@ -15593,7 +15593,7 @@ _020CA48C:
 	beq _020CA4C0
 	add r0, sp, #0x20
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _020CA4C0:
 	ldr r2, [r6, #0x88]
 	ldrb r0, [r2, #0x85]
@@ -15704,7 +15704,7 @@ _020CA624:
 	beq _020CA658
 	add r0, sp, #0x20
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _020CA658:
 	ldr r0, [sp, #8]
 	mov r5, #1
@@ -18928,7 +18928,7 @@ _020CCBC4:
 	bl FUN_ov1_020dc708
 	ldr r0, _020CCC0C ; =0x0209A114
 	ldr r0, [r0]
-	bl FUN_ov1_020de1e8
+	bl _Z26SetPlayScreenFieldOverlayAi
 _020CCBDC:
 	ldr r0, _020CCC00 ; =gCameraCtrl
 	ldr r0, [r0]
@@ -19824,7 +19824,7 @@ FUN_ov1_020cd8a8: ; 0x020CD8A8
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
 	ldr r1, _020CDA28 ; =0x020A0640
 	ldrb r1, [r1, #0x8f]
-	bl FUN_ov132_02145c40 ; may be ov131 ; ov132(Mica)
+	bl _ZN9CUtilGame24checkMatchEventTriggersAEv ; may be ov131 ; ov132(Mica)
 	cmp r0, #0xc
 	bgt _020CD920
 	cmp r0, #0
@@ -20180,7 +20180,7 @@ FUN_ov1_020cddc8: ; 0x020CDDC8
 	ldr r1, _020CDEA0 ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov132_02145ff0
+	bl _ZN9CUtilGame20isMatchEventFlagASetEv
 	cmp r0, #0
 	addeq sp, sp, #0x2c
 	ldmeqfd sp!, {r3, r4, pc}
@@ -20243,7 +20243,7 @@ FUN_ov1_020cdeb0: ; 0x020CDEB0
 	ldr r1, _020CDF88 ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov132_02145ff0
+	bl _ZN9CUtilGame20isMatchEventFlagASetEv
 	cmp r0, #0
 	addeq sp, sp, #0x2c
 	ldmeqfd sp!, {r3, r4, pc}
@@ -21178,7 +21178,7 @@ _020CEBB8:
 	ldr r0, _020CEBE4 ; 0x02099EF0
 	strb r4, [r7, #0x2f]
 	ldr r0, [r0]
-	bl FUN_ov132_02148b24
+	bl _ZN9CUtilGame28updateBallCameraCenterOffsetEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020CEBD8: .word unk_0209A3E0
 _020CEBDC: .word gAudioPlayer
@@ -21608,7 +21608,7 @@ _020CF1BC:
 	str r6, [sp]
 	ldr r0, [r9]
 	mov r3, r7
-	bl FUN_ov132_021454b4
+	bl _ZN9CUtilGame23updateSetPieceAutoKickBEv
 	cmp r0, #0
 	bne _020CF1FC
 	ldr r0, _020CF2B0 ; =gAudioPlayer
@@ -22182,7 +22182,7 @@ _020CF960:
 	ldr r2, [sp, #0xc]
 	ldr r3, [sp, #8]
 	mov r1, r5
-	bl FUN_ov132_021453cc
+	bl _ZN9CUtilGame23updateSetPieceAutoKickAEv
 	ldr r1, [r5, #0x88]
 	ldrb r0, [r1, #0x85]
 	cmp r0, #0
@@ -30898,7 +30898,7 @@ _020D751C:
 	ldr r0, [r6]
 	bl FUN_ov1_020e39b8
 	ldr r0, [r6]
-	bl FUN_ov1_020e4968
+	bl _Z24UpdatePlayScreenHudTimeri
 	ldr r0, _020D7590 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
@@ -31038,7 +31038,7 @@ _020D7724:
 	ldr r0, [r4]
 	bl FUN_ov1_020e39b8
 	ldr r0, [r4]
-	bl FUN_ov1_020e4968
+	bl _Z24UpdatePlayScreenHudTimeri
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020D7748: .word gUtilGame
 _020D774C: .word gPlayCounterValues
@@ -31319,7 +31319,7 @@ FUN_ov1_020d7b14: ; 0x020D7B14
 	mov r4, r0
 	ldr r0, [r5]
 	bl _ZN9CUtilGame21getActiveTacticsStateEv
-	bl FUN_ov132_0215a440
+	bl _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
 	mov r1, r0
 	ldr r0, _020D7C20 ; =gLogicThink
 	bl _ZN11CLogicThink17getTacticsCmdInfoEm
@@ -31794,7 +31794,7 @@ _020D81A8:
 _020D81B8:
 	ldr r0, _020D83E4 ; =0x0209A114
 	ldr r0, [r0]
-	bl FUN_ov1_020de1e8
+	bl _Z26SetPlayScreenFieldOverlayAi
 	ldrb r0, [r7, #0x1a]
 	cmp r0, #0
 	ldrne r0, [r6, #8]
@@ -32413,7 +32413,7 @@ _020D8934:
 	mov r1, #2
 	bl FUN_ov61_0211a340 ; may be ov67 ; ov61(Mica)
 	ldmfd sp!, {r3, r4, r5, pc}
-_020D8940: .word unk_020A0B00
+_020D8940: .word gTeamTacticsTable
 	arm_func_end FUN_ov1_020d88e4
 
 	arm_func_start FUN_ov1_020d8944
@@ -32750,7 +32750,7 @@ _020D8DC4:
 	str r0, [r7, #8]
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-_020D8DD4: .word unk_020A0B00
+_020D8DD4: .word gTeamTacticsTable
 _020D8DD8: .word gWirelessUtil
 _020D8DDC: .word unk_020A12C0
 _020D8DE0: .word gGameData
@@ -35414,21 +35414,21 @@ _020DB2BC: .word FUN_02072adc
 	arm_func_start FUN_ov1_020db2c0
 FUN_ov1_020db2c0: ; 0x020DB2C0
 	ldr r0, _020DB2D0 ; 0x02099EF0
-	ldr r12, _020DB2D4 ; =FUN_ov132_02145fb0
+	ldr r12, _020DB2D4 ; =_ZN9CUtilGame20clearMatchEventFlagAEv
 	ldr r0, [r0]
 	bx r12
 _020DB2D0: .word gUtilGame
-_020DB2D4: .word FUN_ov132_02145fb0
+_020DB2D4: .word _ZN9CUtilGame20clearMatchEventFlagAEv
 	arm_func_end FUN_ov1_020db2c0
 
 	arm_func_start FUN_ov1_020db2d8
 FUN_ov1_020db2d8: ; 0x020DB2D8
 	ldr r0, _020DB2E8 ; 0x02099EF0
-	ldr r12, _020DB2EC ; =FUN_ov132_021462a0 ; may be ov131 ; ov132(Mica)
+	ldr r12, _020DB2EC ; =_ZN9CUtilGame27isMatchRuleTimeLimitEnabledEv ; may be ov131 ; ov132(Mica)
 	ldr r0, [r0]
 	bx r12
 _020DB2E8: .word gUtilGame
-_020DB2EC: .word FUN_ov132_021462a0 ; may be ov131 ; ov132(Mica)
+_020DB2EC: .word _ZN9CUtilGame27isMatchRuleTimeLimitEnabledEv ; may be ov131 ; ov132(Mica)
 	arm_func_end FUN_ov1_020db2d8
 
 	arm_func_start _Z15IsPlayMatchLostv
@@ -35516,8 +35516,8 @@ _020DB3D8: .word gLogicThink
 _020DB3DC: .word FUN_02072af4
 	arm_func_end FUN_ov1_020db3cc
 
-	arm_func_start FUN_ov1_020db3e0
-FUN_ov1_020db3e0: ; 0x020DB3E0
+	arm_func_start _Z27TriggerPlayScreenGoalBanneri
+_Z27TriggerPlayScreenGoalBanneri: ; 0x020DB3E0
 	stmfd sp!, {r4, r5, r6, lr}
 	ldr r5, _020DB4E8 ; =0x020A0640
 	ldrb r1, [r5, #0x8f]
@@ -35575,7 +35575,7 @@ _020DB47C:
 	str r6, [r5, #4]
 	ldrb r1, [r5, #0x8f]
 	ldr r0, [r4]
-	bl FUN_ov132_02145c40 ; may be ov131 ; ov132(Mica)
+	bl _ZN9CUtilGame24checkMatchEventTriggersAEv ; may be ov131 ; ov132(Mica)
 	strb r0, [r5, #0x8f]
 	ldr r0, [r4]
 	bl _ZN9CUtilGame14getBallZoneIdxEv
@@ -35592,7 +35592,7 @@ _020DB47C:
 	ldmfd sp!, {r4, r5, r6, pc}
 _020DB4E8: .word gGameData
 _020DB4EC: .word gUtilGame
-	arm_func_end FUN_ov1_020db3e0
+	arm_func_end _Z27TriggerPlayScreenGoalBanneri
 
 	arm_func_start _Z24RenderPlayCustomTeamNameP7SCanvasi
 _Z24RenderPlayCustomTeamNameP7SCanvasi: ; 0x020DB4F0
@@ -38187,8 +38187,8 @@ _020DD8F4: .word gPlayFrameCount
 _020DD8F8: .word gPlayEventCount
 	arm_func_end FUN_ov1_020dd83c
 
-	arm_func_start FUN_ov1_020dd8fc
-FUN_ov1_020dd8fc: ; 0x020DD8FC
+	arm_func_start _Z22NotifyPlayScreenShootAi
+_Z22NotifyPlayScreenShootAi: ; 0x020DD8FC
 	cmp r2, #0
 	mov r2, #0x114
 	mla r0, r1, r2, r0
@@ -38196,10 +38196,10 @@ FUN_ov1_020dd8fc: ; 0x020DD8FC
 	moveq r3, #0
 	strb r3, [r0, #0x110]
 	bx lr
-	arm_func_end FUN_ov1_020dd8fc
+	arm_func_end _Z22NotifyPlayScreenShootAi
 
-	arm_func_start FUN_ov1_020dd918
-FUN_ov1_020dd918: ; 0x020DD918
+	arm_func_start _Z22NotifyPlayScreenShootBi
+_Z22NotifyPlayScreenShootBi: ; 0x020DD918
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x8c
 	mov r9, r2
@@ -38772,7 +38772,7 @@ _020DE18C:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020DE1A4: .word 0xB60B60B7
 _020DE1A8: .word FX_SinCosTable_
-	arm_func_end FUN_ov1_020dd918
+	arm_func_end _Z22NotifyPlayScreenShootBi
 
 	arm_func_start _ZN14C3DFieldSprite15playShootEffectEP4Uniti
 _ZN14C3DFieldSprite15playShootEffectEP4Uniti: ; 0x020DE1AC
@@ -38793,8 +38793,8 @@ _ZN14C3DFieldSprite15playShootEffectEP4Uniti: ; 0x020DE1AC
 	bx lr
 	arm_func_end _ZN14C3DFieldSprite15playShootEffectEP4Uniti
 
-	arm_func_start FUN_ov1_020de1e8
-FUN_ov1_020de1e8: ; 0x020DE1E8
+	arm_func_start _Z26SetPlayScreenFieldOverlayAi
+_Z26SetPlayScreenFieldOverlayAi: ; 0x020DE1E8
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
@@ -38806,7 +38806,7 @@ _020DE1F4:
 	cmp r4, #2
 	blt _020DE1F4
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov1_020de1e8
+	arm_func_end _Z26SetPlayScreenFieldOverlayAi
 
 	arm_func_start FUN_ov1_020de210
 FUN_ov1_020de210: ; 0x020DE210
@@ -38820,11 +38820,11 @@ FUN_ov1_020de210: ; 0x020DE210
 	bx lr
 	arm_func_end FUN_ov1_020de210
 
-	arm_func_start FUN_ov1_020de230
-FUN_ov1_020de230: ; 0x020DE230
+	arm_func_start _Z26SetPlayScreenFieldOverlayBi
+_Z26SetPlayScreenFieldOverlayBi: ; 0x020DE230
 	strb r1, [r0, #0x3a4]
 	bx lr
-	arm_func_end FUN_ov1_020de230
+	arm_func_end _Z26SetPlayScreenFieldOverlayBi
 
 	arm_func_start FUN_ov1_020de238
 FUN_ov1_020de238: ; 0x020DE238
@@ -38832,8 +38832,8 @@ FUN_ov1_020de238: ; 0x020DE238
 	bx lr
 	arm_func_end FUN_ov1_020de238
 
-	arm_func_start FUN_ov1_020de240
-FUN_ov1_020de240: ; 0x020DE240
+	arm_func_start _Z26SetPlayScreenFieldOverlayCi
+_Z26SetPlayScreenFieldOverlayCi: ; 0x020DE240
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #8
 	cmp r1, #2
@@ -38881,7 +38881,7 @@ _020DE2E0:
 	mvnlt r0, #0
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-	arm_func_end FUN_ov1_020de240
+	arm_func_end _Z26SetPlayScreenFieldOverlayCi
 
 	arm_func_start FUN_ov1_020de2f0
 FUN_ov1_020de2f0: ; 0x020DE2F0
@@ -44400,7 +44400,7 @@ FUN_ov1_020e3048: ; 0x020E3048
 	ldr r0, [r1]
 	cmp r0, #0
 	beq _020E3070
-	bl FUN_ov132_02145ff0
+	bl _ZN9CUtilGame20isMatchEventFlagASetEv
 	cmp r0, #0
 	moveq r0, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -44445,7 +44445,7 @@ FUN_ov1_020e30e8: ; 0x020E30E8
 	ldr r0, [r1]
 	cmp r0, #0
 	beq _020E3110
-	bl FUN_ov132_02145ff0
+	bl _ZN9CUtilGame20isMatchEventFlagASetEv
 	cmp r0, #0
 	moveq r0, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -44580,7 +44580,7 @@ _020E32C0:
 	strh r1, [r3]
 	cmp r0, #0
 	beq _020E3304
-	bl FUN_ov132_02145ff0
+	bl _ZN9CUtilGame20isMatchEventFlagASetEv
 	cmp r0, #0
 	addeq sp, sp, #0x28
 	moveq r0, #1
@@ -46234,8 +46234,8 @@ _020E4960: .word 0x66666667
 _020E4964: .word g3DPlaneCtrl
 	arm_func_end FUN_ov1_020e4784
 
-	arm_func_start FUN_ov1_020e4968
-FUN_ov1_020e4968: ; 0x020E4968
+	arm_func_start _Z24UpdatePlayScreenHudTimeri
+_Z24UpdatePlayScreenHudTimeri: ; 0x020E4968
 	ldr r2, _020E4980 ; =g3DPlaneCtrl
 	ldr r1, [r0, #0x114]
 	ldr r0, [r2]
@@ -46244,7 +46244,7 @@ FUN_ov1_020e4968: ; 0x020E4968
 	bx r12
 _020E4980: .word g3DPlaneCtrl
 _020E4984: .word _ZN12C3DPlaneCtrl9clearFlagEit
-	arm_func_end FUN_ov1_020e4968
+	arm_func_end _Z24UpdatePlayScreenHudTimeri
 
 	arm_func_start FUN_ov1_020e4988
 FUN_ov1_020e4988: ; 0x020E4988
@@ -48359,7 +48359,7 @@ _020E66FC:
 	ble _020E6734
 	add r0, sp, #0x18
 	add r1, sp, #0x14
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _020E6734:
 	ldr r0, _020E6DB0 ; =0x020EAB04
 	ldr r1, [sp, #0x18]
@@ -48399,7 +48399,7 @@ _020E6788:
 	ldr r2, [r6, #4]
 	ldr r0, _020E6DB8 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_0214635c
+	bl _ZN9CUtilGame18setTeamTacticsModeEii
 	b _020E6D90
 _020E67CC:
 	add r0, r6, r8

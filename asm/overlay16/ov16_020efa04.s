@@ -644,8 +644,8 @@ FUN_ov16_020f0238: ; 0x020F0238
 	bx lr
 	arm_func_end FUN_ov16_020f0238
 
-	arm_func_start FUN_ov16_020f025c
-FUN_ov16_020f025c: ; 0x020F025C
+	arm_func_start _Z20UpdateMatchCameraPanii
+_Z20UpdateMatchCameraPanii: ; 0x020F025C
 	ldr r12, [r0]
 	cmp r12, #0x80000000
 	ldrne r2, [r1]
@@ -661,7 +661,7 @@ FUN_ov16_020f025c: ; 0x020F025C
 	str r0, [r1]
 	bx lr
 _020F0294: .word gFieldEnvData
-	arm_func_end FUN_ov16_020f025c
+	arm_func_end _Z20UpdateMatchCameraPanii
 
 	arm_func_start _Z17FlipFieldPositionPv
 _Z17FlipFieldPositionPv: ; 0x020F0298
@@ -1328,8 +1328,8 @@ _Z19IsTeamCpuControlledi: ; 0x020F0A30
 _020F0A48: .word unk_020A06D6
 	arm_func_end _Z19IsTeamCpuControlledi
 
-	arm_func_start FUN_ov16_020f0a4c
-FUN_ov16_020f0a4c: ; 0x020F0A4C
+	arm_func_start _Z20SetMatchCameraTargetii
+_Z20SetMatchCameraTargetii: ; 0x020F0A4C
 	stmfd sp!, {r3, lr}
 	ldr r1, _020F0A8C ; =0x0209A2C0
 	ldr r0, [r1, #0x48]
@@ -1350,10 +1350,10 @@ _020F0A7C:
 	ldmfd sp!, {r3, pc}
 _020F0A8C: .word gBall
 _020F0A90: .word gUtilGame
-	arm_func_end FUN_ov16_020f0a4c
+	arm_func_end _Z20SetMatchCameraTargetii
 
-	arm_func_start FUN_ov16_020f0a94
-FUN_ov16_020f0a94: ; 0x020F0A94
+	arm_func_start _Z21IsMatchCameraInvertedv
+_Z21IsMatchCameraInvertedv: ; 0x020F0A94
 	stmfd sp!, {r3, lr}
 	ldr r1, _020F0AE8 ; =0x0209A2C0
 	ldr r0, [r1, #0x48]
@@ -1380,7 +1380,7 @@ _020F0AC4:
 _020F0AE8: .word gBall
 _020F0AEC: .word gUtilGame
 _020F0AF0: .word gGameData
-	arm_func_end FUN_ov16_020f0a94
+	arm_func_end _Z21IsMatchCameraInvertedv
 
 	arm_func_start FUN_ov16_020f0af4
 FUN_ov16_020f0af4: ; 0x020F0AF4

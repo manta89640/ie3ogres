@@ -473,7 +473,7 @@ _0211A54C:
 _0211A570: .word gGameData
 _0211A574: .word unk_020A0B40
 _0211A578: .word 0x0000270F
-_0211A57C: .word unk_020A0B00
+_0211A57C: .word gTeamTacticsTable
 _0211A580: .word gUtilGame
 _0211A584: .word gWirelessUtil
 _0211A588: .word gLogicThink
@@ -788,12 +788,12 @@ _0211A988:
 	mov r1, r9
 	strb r5, [r7, #0x9d]
 	mov r2, r5
-	bl FUN_ov132_0214609c
+	bl _ZN9CUtilGame28updateSpecialMatchConditionBEv
 	mov r1, r9
 	mov r2, r5
 	strh r0, [r7, #0x9e]
 	ldr r0, [r4]
-	bl FUN_ov132_02146014
+	bl _ZN9CUtilGame28updateSpecialMatchConditionAEv
 	strh r0, [r7, #0xa0]
 _0211A9F8:
 	ldr r0, _0211AA50 ; =0x02099E91
@@ -833,7 +833,7 @@ FUN_ov83_0211aa5c: ; 0x0211AA5C
 	mov r4, #1
 	mov r5, #0
 	bl _ZN14CScreenManager15getCurSceneMainEv
-	bl FUN_ov1_020db3e0
+	bl _Z27TriggerPlayScreenGoalBanneri
 	ldr r0, _0211ACB8 ; =0x020A0640
 	ldrb r0, [r0, #0x8c]
 	cmp r0, #0

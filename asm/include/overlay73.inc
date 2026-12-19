@@ -76,7 +76,7 @@
 .public gLogicThink
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public FUN_0204fca0
-.public FUN_0204bc4c
+.public _ZN11CLogicThink21getSpecialMatchRuleIdEv
 .public strcpy
 .public FUN_020735a0
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm

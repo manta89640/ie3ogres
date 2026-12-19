@@ -16,7 +16,7 @@
 .public gConfig
 .public unk_02091300
 .public gAllocator
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public gGameData
 .public unk_02091310
 .public unk_02091328
@@ -160,7 +160,7 @@
 .public FUN_ov16_020efa04
 .public _Z22UnitSaveSetPositionIdxP12st_unit_savei
 .public _ZN8CUnitMan13clearAllUnitsEv
-.public FUN_0204bc4c
+.public _ZN11CLogicThink21getSpecialMatchRuleIdEv
 .public _ZN11CLogicThink21releaseMatchResourcesEv
 .public _ZN4Unit12getUniformNoEi
 .public FUN_0204ce50
@@ -176,9 +176,9 @@
 .public unk_02091710
 .public unk_0209172C
 .public _ZN11CLogicThink12FUN_0204eba0Ev
-.public FUN_020508fc
+.public _Z22CheckMatchSpecialRuleBPvi
 .public _ZN11CLogicThink12FUN_0204ec3cEv
-.public unk_020A0DB0
+.public gSpecialRuleCtxB
 .public unk_0208C504
 .public _Z18InvalidateFieldPosPv
 .public _Z19UnitSaveSetRateFlagP12st_unit_saveh

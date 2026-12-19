@@ -2196,7 +2196,7 @@ _0211BDE4: .word gRpgWorld
 _0211BDE8: .word gLogicThink
 _0211BDEC: .word unk_020A0B40
 _0211BDF0: .word 0x0000270F
-_0211BDF4: .word unk_020A0B00
+_0211BDF4: .word gTeamTacticsTable
 	arm_func_end FUN_ov49_0211bd80
 
 	arm_func_start FUN_ov49_0211bdf8

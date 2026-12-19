@@ -1870,7 +1870,7 @@ _0211B820: ; jump table
 	b _0211B8E0 ; case 9
 _0211B848:
 	ldr r0, _0211B954 ; =gLogicThink
-	bl FUN_ov16_020edfc0
+	bl _Z22StartShootSoundEffectBi
 	cmp r5, r0
 	movls r0, #1
 	movhi r0, #0
@@ -1888,7 +1888,7 @@ _0211B870:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211B884:
 	ldr r0, _0211B954 ; =gLogicThink
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	cmp r5, r0
 	movls r0, #1
 	movhi r0, #0
@@ -1948,7 +1948,7 @@ _0211B948:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211B950: .word gUnitMan
 _0211B954: .word gLogicThink
-_0211B958: .word unk_020A0B00
+_0211B958: .word gTeamTacticsTable
 _0211B95C: .word gPlayLoader
 	arm_func_end FUN_ov46_0211b7b8
 
@@ -3059,15 +3059,15 @@ FUN_ov46_0211c890: ; 0x0211C890
 	stmfd sp!, {r4, lr}
 	ldr r4, _0211C8BC ; =0x020A0DB0
 	ldr r0, _0211C8C0 ; =gLogicThink
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r1, r0
 	mov r0, r4
-	bl FUN_020508fc
+	bl _Z22CheckMatchSpecialRuleBPvi
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
 	ldmfd sp!, {r4, pc}
-_0211C8BC: .word unk_020A0DB0
+_0211C8BC: .word gSpecialRuleCtxB
 _0211C8C0: .word gLogicThink
 	arm_func_end FUN_ov46_0211c890
 
@@ -6005,7 +6005,7 @@ FUN_ov46_0211f2a4: ; 0x0211F2A4
 	ldr r5, _0211F384 ; =gLogicThink
 	mov r4, r0
 	mov r0, r5
-	bl FUN_ov16_020edfc0
+	bl _Z22StartShootSoundEffectBi
 	ldr r1, [r4, #0x99c]
 	cmp r1, r0
 	bls _0211F2E0
@@ -6018,7 +6018,7 @@ FUN_ov46_0211f2a4: ; 0x0211F2A4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211F2E0:
 	mov r0, r5
-	bl FUN_ov16_020edfc0
+	bl _Z22StartShootSoundEffectBi
 	mov r2, r0
 	ldr r1, [r4, #0x99c]
 	mov r0, r5

@@ -89,7 +89,7 @@
 .public gPlayLoader
 .public gAllocator
 .public gLogicThink
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public FUN_02074764
 .public _ZN8Graphics16ResetScreenFadesEv
 .public _ZN9C3DDevice5resetEv

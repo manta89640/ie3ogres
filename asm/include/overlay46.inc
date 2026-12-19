@@ -43,11 +43,11 @@
 .public _ZN8CUnitMan7getUnitEi
 .public gUnitMan
 .public _ZN8CUnitMan7hasUnitEti
-.public FUN_ov16_020edfc0
-.public FUN_ov16_020edf7c
+.public _Z22StartShootSoundEffectBi
+.public _Z22StartShootSoundEffectAi
 .public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public gLogicThink
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public gPlayLoader
 .public _s32_div_f
 .public abs
@@ -56,9 +56,9 @@
 .public FUN_0204eb2c
 .public unk_020A1280
 .public unk_020A1278
-.public FUN_0204bc4c
-.public FUN_020508fc
-.public unk_020A0DB0
+.public _ZN11CLogicThink21getSpecialMatchRuleIdEv
+.public _Z22CheckMatchSpecialRuleBPvi
+.public gSpecialRuleCtxB
 .public _ZN12C3DPlaneCtrl6setPosEiss
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public FX_Atan2Idx

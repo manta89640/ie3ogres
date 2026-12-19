@@ -94,7 +94,7 @@
 .public FUN_ov131_02141528
 .public gRpgWorld
 .public gUtilLogic
-.public FUN_ov16_020edf7c
+.public _Z22StartShootSoundEffectAi
 .public FUN_ov16_0210eb3c
 .public _ZN4Unit11getSaveDataEv
 .public sprintf

@@ -1534,7 +1534,7 @@ _02126234:
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 _021262A4:
 	ldr r0, _02126324 ; =gLogicThink
-	bl FUN_ov16_020edfc0
+	bl _Z22StartShootSoundEffectBi
 	ldr r1, _02126328 ; =0x000F423F
 	mov r4, #0x12
 	str r1, [sp]

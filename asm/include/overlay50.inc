@@ -65,7 +65,7 @@
 .public FUN_ov16_020f52f4
 .public FUN_0204eb2c
 .public _ZN4Unit12getRawUnitIdEv
-.public FUN_ov16_020edfc0
+.public _Z22StartShootSoundEffectBi
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public FUN_ov16_0210fbe8
 .public FUN_ov16_0210e6fc

@@ -7,7 +7,7 @@
 .public FUN_ov16_020f069c
 .public FUN_ov16_020efa04
 .public gGameData
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public unk_020A1140
 .public unk_02099E8C
 .public unk_02099EE0

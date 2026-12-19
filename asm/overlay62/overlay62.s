@@ -1984,7 +1984,7 @@ FUN_ov62_0211bb10: ; 0x0211BB10
 	str r4, [sp, #0xc]
 	bl FUN_ov62_0211b99c
 	ldr r0, _0211BBA0 ; =gLogicThink
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	stmia sp, {r0, r6}
 	mov r0, #0x16
 	str r0, [sp, #8]
@@ -2075,7 +2075,7 @@ _0211BC4C:
 	mov r8, #0x1f
 	beq _0211BCCC
 	ldr r0, _0211BD14 ; =gLogicThink
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	cmp r6, r0
 	movhi r8, #0x10
 _0211BCCC:
@@ -4897,7 +4897,7 @@ _0211E440:
 _0211E454:
 	ldr r6, _0211E538 ; =gLogicThink
 	mov r0, r6
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	mov r7, r0
 	ldrh r1, [r5]
 	mov r0, r6

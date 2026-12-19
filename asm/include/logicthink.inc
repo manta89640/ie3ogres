@@ -59,7 +59,7 @@
 .public _Z14GetUserTeamIdxv
 .public gActiveUnitMan
 .public unk_020A108A
-.public unk_020A0DB0
+.public gSpecialRuleCtxB
 .public _ZN4Unit12getUniformNoEi
 .public _ZN4Unit12setUniformNoEhi
 .public _ZN8CUnitMan7hasUnitEti
@@ -137,7 +137,7 @@
 .public _ZN4Unit12setCurrentStEs
 .public _ZN4Unit8getMaxTpEv
 .public _ZN4Unit12setCurrentTpEs
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public FUN_020747b8
 .public FUN_02072560
 .public _ZN10FileSystem16ReadFileDeferredEPPvPKcPall

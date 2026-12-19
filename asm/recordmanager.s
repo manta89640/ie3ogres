@@ -2736,7 +2736,7 @@ _02062554:
 	bl FUN_0204c420
 	strb r0, [r4, #0x17]
 	mov r0, r9
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	str r0, [r4, #0x18]
 	ldr r1, [r6, #0x4e4]
 	add r0, r6, #0x400
@@ -2785,11 +2785,11 @@ _02062664:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _02062688: .word 0x0000FFC0
 _0206268C: .word unk_020A0700
-_02062690: .word unk_020A0B00
+_02062690: .word gTeamTacticsTable
 _02062694: .word unk_020A0C3C
 _02062698: .word gGameData
-_0206269C: .word unk_020A0C68
-_020626A0: .word unk_020A0DB0
+_0206269C: .word gSpecialRuleCtxA
+_020626A0: .word gSpecialRuleCtxB
 _020626A4: .word unk_020A0EF8
 _020626A8: .word unk_020A108A
 _020626AC: .word unk_020A1140
@@ -3387,11 +3387,11 @@ _02062F18: .word 0x0000FFC0
 _02062F1C: .word unk_02091000
 _02062F20: .word 0x01F76394
 _02062F24: .word unk_020A0700
-_02062F28: .word unk_020A0B00
+_02062F28: .word gTeamTacticsTable
 _02062F2C: .word unk_020A0C3C
 _02062F30: .word gGameData
-_02062F34: .word unk_020A0C68
-_02062F38: .word unk_020A0DB0
+_02062F34: .word gSpecialRuleCtxA
+_02062F38: .word gSpecialRuleCtxB
 _02062F3C: .word unk_020A0EF8
 _02062F40: .word unk_020A108A
 _02062F44: .word unk_020A1140

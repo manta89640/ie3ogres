@@ -3576,7 +3576,7 @@ _0211D128: .word gLogicThink
 _0211D12C: .word gUnitMan
 _0211D130: .word g2DAdventureLogic
 _0211D134: .word unk_020A108A
-_0211D138: .word unk_020A0DB0
+_0211D138: .word gSpecialRuleCtxB
 _0211D13C: .word unk_02099EA4
 	arm_func_end FUN_ov60_0211ccb8
 
@@ -5007,7 +5007,7 @@ _0211E59C: .word ov60_0211F8D8
 _0211E5A0: .word g3DPlaneCtrl
 _0211E5A4: .word gRpgWorld
 _0211E5A8: .word 0x00000FFF
-_0211E5AC: .word unk_020A0DB0
+_0211E5AC: .word gSpecialRuleCtxB
 _0211E5B0: .word gGameData
 _0211E5B4: .word unk_02099EA4
 _0211E5B8: .word gSceneParams

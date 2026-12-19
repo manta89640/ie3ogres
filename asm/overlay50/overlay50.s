@@ -1700,7 +1700,7 @@ FUN_ov50_0211b670: ; 0x0211B670
 	ldr r0, _0211B96C ; =gLogicThink
 	mov r6, r1
 	mov r4, r2
-	bl FUN_ov16_020edfc0
+	bl _Z22StartShootSoundEffectBi
 	ldr r1, _0211B970 ; =0x4F8B588F
 	ldr r2, _0211B974 ; =0x000186A0
 	umull r1, r3, r0, r1
@@ -4144,7 +4144,7 @@ _0211D978:
 	bne _0211DA88
 	ldr r5, _0211DB68 ; =gLogicThink
 	mov r0, r5
-	bl FUN_ov16_020edfc0
+	bl _Z22StartShootSoundEffectBi
 	ldr r2, [r9, #0xf0]
 	ldr r1, [r9, #0x3a4]
 	add r2, r9, r2, lsl #3

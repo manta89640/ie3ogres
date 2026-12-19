@@ -171,7 +171,7 @@
 .public FUN_02050854
 .public g2DAdventureLogic
 .public unk_020A108A
-.public unk_020A0DB0
+.public gSpecialRuleCtxB
 .public unk_02099EA4
 .public sprintf
 .public STD_CopyString

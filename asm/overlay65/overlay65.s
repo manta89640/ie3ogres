@@ -2114,7 +2114,7 @@ FUN_ov65_0211bb6c: ; 0x0211BB6C
 	addne sp, sp, #0x18
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _0211BC38 ; =gLogicThink
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	ldr r1, _0211BC3C ; =g3DPlaneCtrl
 	mov r5, r0
 	ldr r0, [r1]
@@ -2409,7 +2409,7 @@ FUN_ov65_0211bf6c: ; 0x0211BF6C
 	mov r4, r1
 	bl _Z18FindActiveUnitByNoti
 	ldr r0, _0211C14C ; =gLogicThink
-	bl FUN_ov16_020edf7c
+	bl _Z22StartShootSoundEffectAi
 	mov r8, r0
 	cmp r7, #1
 	bne _0211C010

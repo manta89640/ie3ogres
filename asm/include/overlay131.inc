@@ -1,11 +1,11 @@
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public FUN_02074748
 .public gGameData
 .public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020edeb4
-.public FUN_ov16_020edf7c
+.public _Z22StartShootSoundEffectAi
 .public FUN_02074538
 .public FUN_ov16_020eef64
 .public gLogicThink
@@ -31,7 +31,7 @@
 .public STD_CopyString
 .public STD_CompareString
 .public STD_CompareNString
-.public FUN_0204bc4c
+.public _ZN11CLogicThink21getSpecialMatchRuleIdEv
 .public FUN_0205079c
 .public FUN_02050820
 .public _ZN6Random5RandAEm
@@ -42,7 +42,7 @@
 .public gActiveUnitMan
 .public unk_020A11DC
 .public unk_0209C094
-.public unk_020A0C68
+.public gSpecialRuleCtxA
 .public unk_020A1240
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive10DeallocateEP9SFileData
@@ -57,11 +57,11 @@
 .public gPkDebugInput
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_020509d8
-.public FUN_020508fc
+.public _Z22CheckMatchSpecialRuleBPvi
 .public FUN_02050bdc
 .public MIi_CpuCopy16
 .public unk_020A108A
-.public unk_020A0DB0
+.public gSpecialRuleCtxB
 .public unk_020A0EF8
 .public MI_CpuFill
 .public gUtilLogic

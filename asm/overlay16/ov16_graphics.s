@@ -1964,11 +1964,11 @@ _020F26FC: .word 0x04000208
 	arm_func_start _Z17GetMiniBattleRulev
 _Z17GetMiniBattleRulev: ; 0x020F2700
 	ldr r0, _020F2710 ; 0x02099EF0
-	ldr r12, _020F2714 ; = FUN_ov132_02146218
+	ldr r12, _020F2714 ; = _ZN9CUtilGame21getActiveGoalSideModeEv
 	ldr r0, [r0]
 	bx r12
 _020F2710: .word gUtilGame
-_020F2714: .word FUN_ov132_02146218
+_020F2714: .word _ZN9CUtilGame21getActiveGoalSideModeEv
 	arm_func_end _Z17GetMiniBattleRulev
 
 	arm_func_start _ZN5Movie4InitEv

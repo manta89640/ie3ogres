@@ -6133,7 +6133,7 @@ _0211F5F8:
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0211F614: .word unk_0209A134
 _0211F618: .word unk_02099E8D
-_0211F61C: .word unk_020A0B00
+_0211F61C: .word gTeamTacticsTable
 	arm_func_end FUN_ov22_0211f410
 
 	arm_func_start FUN_ov22_0211f620

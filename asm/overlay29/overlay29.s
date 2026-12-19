@@ -5909,7 +5909,7 @@ _0211F328:
 	cmp r1, #0
 	beq _0211F43C
 	ldr r0, _0211F67C ; =gLogicThink
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r1, r0
 	mov r0, r5
 	bl FUN_020509d8

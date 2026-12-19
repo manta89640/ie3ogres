@@ -183,7 +183,7 @@ _0211A0A0:
 	mov r0, #3
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_0211A164: .word unk_020A0B00
+_0211A164: .word gTeamTacticsTable
 _0211A168: .word unk_0209A460
 _0211A16C: .word gRecordManager
 _0211A170: .word gGameData

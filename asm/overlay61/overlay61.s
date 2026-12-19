@@ -592,7 +592,7 @@ _0211A668:
 	str r2, [r4, #8]
 	bl FUN_ov61_0211a340
 	ldmfd sp!, {r4, pc}
-_0211A680: .word unk_020A0B00
+_0211A680: .word gTeamTacticsTable
 _0211A684: .word gRecordManager
 	arm_func_end FUN_ov61_0211a5e0
 
@@ -4658,7 +4658,7 @@ _0211DF34:
 	mov r1, #2
 	bl FUN_ov61_0211a340
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211DF40: .word unk_020A0B00
+_0211DF40: .word gTeamTacticsTable
 	arm_func_end FUN_ov61_0211dee4
 
 	arm_func_start FUN_ov61_0211df44
@@ -5304,7 +5304,7 @@ _0211E724:
 	mov r1, #2
 	bl FUN_ov61_0211a340
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211E730: .word unk_020A0B00
+_0211E730: .word gTeamTacticsTable
 	arm_func_end FUN_ov61_0211e6d4
 
 	arm_func_start FUN_ov61_0211e734

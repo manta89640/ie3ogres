@@ -75,7 +75,7 @@
 .public _Z16AngleToDirectiont
 .public _ZN4Unit12setDirectionEhi
 .public FUN_ov132_02150900
-.public FUN_ov132_02145de0
+.public _ZN9CUtilGame24checkMatchEventTriggersBEv
 .public _ZN11CPlayLoader10getEventIdEv
 .public FUN_ov132_021491d4
 .public _ZN9CUtilGame15isTeamInOwnHalfEi
@@ -113,9 +113,9 @@
 .public _fadd
 .public _fsub
 .public _ffix
-.public FUN_ov132_0214635c
+.public _ZN9CUtilGame18setTeamTacticsModeEii
 .public FUN_ov132_02148d5c
-.public FUN_ov132_02147dec
+.public _ZN9CUtilGame15resetShootMeterEv
 .public FUN_020725ac
 .public FUN_02072560
 .public _ZN11CLogicThink18applyFormationDataEtiPb
@@ -156,7 +156,7 @@
 .public unk_0209A320
 .public unk_02099E98
 .public gPlayScreenCtx
-.public unk_0209A820
+.public gFieldEnvShootLines
 .public unk_0208F6F0
 .public gMatchPhysicsConsts
 .public gPkDebugEnable
@@ -170,7 +170,7 @@
 .public FUN_020737d8
 .public FUN_020726c8
 .public _ZN9CUtilGame21hasActiveShootOrEventEii
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public unk_0209BE4C
 .public unk_0209BEFC
 .public _ZN11CLogicThink12FUN_0204eba0Ev
@@ -178,10 +178,10 @@
 .public _ZN8CUnitMan7getUnitEi
 .public _ZN4Unit14isStatusFlag10Ev
 .public _ZN4Unit9getUnitIdEv
-.public FUN_ov132_02146140
+.public _ZN9CUtilGame18isSpecialRuleFlagAEv
 .public _ZN8CUnitMan12getUnitCountEv
 .public _ZN4Unit13isStatusFlag2Ev
-.public FUN_ov132_02146158
+.public _ZN9CUtilGame18isSpecialRuleFlagBEv
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN11STeamRoster9getUnitNoEi
 .public FUN_0204fbfc

@@ -712,7 +712,7 @@ FUN_0202afa0: ; 0x0202AFA0
 	bx r12
 _0202AFC0: .word gDeltaTime
 _0202AFC4: .word gGameData
-_0202AFC8: .word unk_020A0B00
+_0202AFC8: .word gTeamTacticsTable
 _0202AFCC: .word FUN_02074764
 	arm_func_end FUN_0202afa0
 

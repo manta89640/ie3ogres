@@ -146,7 +146,7 @@
 .public FUN_ov16_020edf8c
 .public FUN_ov16_020edfe4
 .public unk_020A0700
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
 .public FUN_ov16_0210fba4
 .public FUN_ov16_0210efac

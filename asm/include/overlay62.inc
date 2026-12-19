@@ -46,7 +46,7 @@
 .public FUN_ov16_0210e7d0
 .public FUN_ov16_0210ef88
 .public _s32_div_f
-.public FUN_ov16_020edf7c
+.public _Z22StartShootSoundEffectAi
 .public gLogicThink
 .public _ZN12C3DPlaneCtrl12setColorMaskEiit
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm

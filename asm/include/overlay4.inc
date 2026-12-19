@@ -166,7 +166,7 @@
 .public _ZN11AudioPlayer12FUN_0202b7b4Ev
 .public _ZN11AudioPlayer12FUN_0202b7f0Ev
 .public gGameData
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public gAudioPlayer
 .public unk_0209A3E0
 .public _ZN7Overlay4LoadEm
@@ -466,8 +466,8 @@
 .public FUN_0204b2f4
 .public FUN_020560b4
 .public unk_020A0C3C
-.public unk_020A0C68
-.public unk_020A0DB0
+.public gSpecialRuleCtxA
+.public gSpecialRuleCtxB
 .public unk_020A0EF8
 .public unk_020A108A
 .public unk_020A1140

@@ -50,13 +50,13 @@
 .public gBgMenuManager
 .public _ZN14CBgMenuManager6setPosE12EngineSelectiii
 .public _ZN15CBgAnimeManager6updateEh
-.public FUN_0204bc4c
+.public _ZN11CLogicThink21getSpecialMatchRuleIdEv
 .public FUN_02050820
-.public FUN_020508fc
+.public _Z22CheckMatchSpecialRuleBPvi
 .public FUN_02050bdc
 .public FUN_020509d8
-.public unk_020A0C68
-.public unk_020A0DB0
+.public gSpecialRuleCtxA
+.public gSpecialRuleCtxB
 .public unk_020A0EF8
 .public unk_020A108A
 .public _ZN11AudioPlayer12FUN_0202cf00Ei
@@ -93,7 +93,7 @@
 .public ov1_020EAAB4
 .public _ZN9CUtilGame26checkSetPieceUnitPlacementEv
 .public _ZN14CScreenManager15getCurSceneMainEv
-.public FUN_ov1_020db3e0
+.public _Z27TriggerPlayScreenGoalBanneri
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN9CUtilGame25finalizeSetPiecePositionsEv
 .public FUN_01ff9c08
@@ -105,8 +105,8 @@
 .public gSceneParams
 .public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN11CLogicThink15getWirelessSeedEv
-.public FUN_ov132_0214609c
-.public FUN_ov132_02146014
+.public _ZN9CUtilGame28updateSpecialMatchConditionBEv
+.public _ZN9CUtilGame28updateSpecialMatchConditionAEv
 .public _ZN9CUtilGame14getBallZoneIdxEv
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN14CScreenManager20isPlayPauseMenuSceneE9SceneType
@@ -126,7 +126,7 @@
 .public FUN_ov1_020e4354
 .public _ZN14C3DFieldSprite15addDisplayFlagsEi
 .public gPlayHudPos0
-.public FUN_ov132_02145ff0
+.public _ZN9CUtilGame20isMatchEventFlagASetEv
 .public gPlayHudPos1
 .public gPlayHudPos2
 .public FUN_ov1_020be8c4
@@ -201,7 +201,7 @@
 .public _ZN9CUtilGame17resetPkRoundStateEi
 .public _ZN9CUtilGame17resetMatchRecordsEv
 .public _ZN9CUtilGame14resetMatchSlotEv
-.public FUN_ov1_020de1e8
+.public _Z26SetPlayScreenFieldOverlayAi
 .public gPlayGoalTimers
 .public gPlayScreenCtx
 .public _ZN14CScreenManager16getNextSceneMainEv

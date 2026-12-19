@@ -8056,7 +8056,7 @@ _02037090:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _020370AC
-	bl FUN_ov132_02148398
+	bl _ZN9CUtilGame17isMatchHudVisibleEv
 	cmp r0, #0
 	bne _020370CC
 _020370AC:
@@ -11220,14 +11220,14 @@ _02039BD8:
 	bge _02039BF8
 	ldr r0, _02039EF4 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02148398
+	bl _ZN9CUtilGame17isMatchHudVisibleEv
 	cmp r0, #0
 	addeq sp, sp, #0x94
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02039BF8:
 	ldr r4, _02039EF4 ; 0x02099EF0
 	ldr r0, [r4]
-	bl FUN_ov132_02148398
+	bl _ZN9CUtilGame17isMatchHudVisibleEv
 	cmp r0, #0
 	beq _02039C38
 	ldr r0, [r4]
@@ -11252,7 +11252,7 @@ _02039C38:
 	ldr r2, _02039EF4 ; 0x02099EF0
 	str r0, [r1, #0x374]
 	ldr r0, [r2]
-	bl FUN_ov132_02148398
+	bl _ZN9CUtilGame17isMatchHudVisibleEv
 	cmp r0, #0
 	moveq r9, #0
 	mov r8, #0
@@ -11509,22 +11509,22 @@ _02039FF0: ; jump table
 _0203A004:
 	ldr r0, _0203A054 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021455b8
+	bl _ZN9CUtilGame23isSetPieceAutoKickReadyEv
 	b _0203A040
 _0203A014:
 	ldr r0, _0203A054 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021456d0
+	bl _ZN9CUtilGame23updateSetPieceAutoKickDEv
 	b _0203A040
 _0203A024:
 	ldr r0, _0203A054 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021455e8
+	bl _ZN9CUtilGame23updateSetPieceAutoKickCEv
 	b _0203A040
 _0203A034:
 	ldr r0, _0203A054 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021457b8
+	bl _ZN9CUtilGame21resetSetPieceAutoKickEv
 _0203A040:
 	add r0, r4, #0x1000
 	ldr r1, [r0, #0x364]
@@ -12481,12 +12481,12 @@ FUN_0203addc: ; 0x0203ADDC
 	bl FUN_ov1_020e500c
 	ldr r0, _0203B854 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02148398
+	bl _ZN9CUtilGame17isMatchHudVisibleEv
 	cmp r0, #0
 	bne _0203AE30
 	ldr r0, _0203B854 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02147e24
+	bl _ZN9CUtilGame17isTacticsUiHiddenEv
 	cmp r0, #0
 	beq _0203AE74
 _0203AE30:
@@ -12759,7 +12759,7 @@ _0203B204:
 	mov r3, r9
 	str r4, [sp]
 	ldr r0, [r0]
-	bl FUN_ov132_02147ec8
+	bl _ZN9CUtilGame24updateMatchHudAndEffectsEv
 	ldr r1, [r5, #0x88]
 	ldr r0, [r1]
 	cmp r0, #0x80000000
@@ -12910,7 +12910,7 @@ _0203B424:
 	mov r3, r9
 	str r0, [sp]
 	ldr r0, [r4]
-	bl FUN_ov132_02147ec8
+	bl _ZN9CUtilGame24updateMatchHudAndEffectsEv
 	ldr r0, _0203B858 ; =0x0209A2C0
 	ldrsh r1, [r5, #0x94]
 	ldr r0, [r0, #0x48]
@@ -13029,7 +13029,7 @@ _0203B5C4:
 	ldr r0, _0203B854 ; 0x02099EF0
 	ldr r2, [r5, #0x84]
 	ldr r0, [r0]
-	bl FUN_ov132_021488a0
+	bl _ZN9CUtilGame24updateMatchCameraOffsetBEv
 	ldr r0, [sp, #0x14]
 	cmp r0, #0x80000000
 	ldreq r0, [sp, #0x18]
@@ -13050,7 +13050,7 @@ _0203B5C4:
 	str r0, [sp]
 	ldr r0, _0203B854 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02147ec8
+	bl _ZN9CUtilGame24updateMatchHudAndEffectsEv
 _0203B680:
 	add r8, r8, #1
 _0203B684:
@@ -13643,7 +13643,7 @@ _0203BE18:
 	ldr r3, [sp, #8]
 	ldr r0, [r0]
 	add r1, sp, #0xc
-	bl FUN_ov132_02148610
+	bl _ZN9CUtilGame22updateMatchCameraFocusEv
 	cmp r0, #0
 	addeq sp, sp, #0x14
 	subeq r0, r5, #0xd
@@ -13903,7 +13903,7 @@ FUN_0203c230: ; 0x0203C230
 	add r1, sp, #4
 	mov r2, r10
 	mov r3, r7
-	bl FUN_ov132_02148610
+	bl _ZN9CUtilGame22updateMatchCameraFocusEv
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
@@ -14106,7 +14106,7 @@ _0203C520:
 	ldr r3, [sp, #4]
 	add r1, sp, #8
 	mov r2, r11
-	bl FUN_ov132_02148610
+	bl _ZN9CUtilGame22updateMatchCameraFocusEv
 	cmp r0, #0
 	ldrne r0, [sp, #8]
 	strne r0, [r7, #0x50]
@@ -14828,7 +14828,7 @@ _0203CEC8:
 	ldr r0, _0203CF28 ; 0x02099EF0
 	mov r2, r6
 	ldr r0, [r0]
-	bl FUN_ov132_021483b0
+	bl _ZN9CUtilGame20updateMatchHudStateAEv
 	mov r1, r0
 	b _0203CF1C
 _0203CF00:
@@ -14875,7 +14875,7 @@ FUN_0203cf34: ; 0x0203CF34
 	ldr r0, [r4]
 	mov r2, r6
 	mov r3, r5
-	bl FUN_ov132_02148610
+	bl _ZN9CUtilGame22updateMatchCameraFocusEv
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -15679,7 +15679,7 @@ _0203DA88:
 	ldr r2, [r6, #0x84]
 	ldr r3, [r7, #0x84]
 	mov r1, r11
-	bl FUN_ov132_021488a0
+	bl _ZN9CUtilGame24updateMatchCameraOffsetBEv
 	cmp r0, #0
 	ldrne r2, [sp, #8]
 	ldrne r1, [r7, #0x84]
@@ -15792,7 +15792,7 @@ _ZN15CSceneDirection16startMatchDialogEv: ; 0x0203DC00
 	ldrb r1, [r1, #0x8f]
 	mov r8, r0
 	ldr r0, [r2]
-	bl FUN_ov132_02145c40 ; may be ov131 ; ov132(Mica)
+	bl _ZN9CUtilGame24checkMatchEventTriggersAEv ; may be ov131 ; ov132(Mica)
 	cmp r0, #0xc
 	bgt _0203DC68
 	cmp r0, #0
@@ -15999,7 +15999,7 @@ _0203DED0:
 	ldr r2, _0203DF70 ; 0x02099EF0
 	ldrb r1, [r0, #0x8f]
 	ldr r0, [r2]
-	bl FUN_ov132_02145c40 ; may be ov131 ; ov132(Mica)
+	bl _ZN9CUtilGame24checkMatchEventTriggersAEv ; may be ov131 ; ov132(Mica)
 	cmp r0, #0xf
 	beq _0203DF10
 	ldr r0, _0203DF74 ; =gAudioPlayer

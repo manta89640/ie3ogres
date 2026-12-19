@@ -47,7 +47,7 @@
 .public _ZN6Random5RandBEm
 .public FUN_020463e8
 .public _ZN11CLogicThink18getMatchRuleConfigEv
-.public FUN_ov132_021462fc
+.public _ZN9CUtilGame22copyTeamFormationOrderEiPhi
 .public _Z7GetUniti
 .public _ZN4Unit9isOnFieldEv
 .public _ZN4Unit8isActiveEv
@@ -79,7 +79,7 @@
 .public _ZN11AudioPlayer12FUN_0202c314Eill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public gGameData
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public G2_GetBG1CharPtr
 .public MIi_CpuClearFast
 .public DC_FlushRange
@@ -108,8 +108,8 @@
 .public _ZN4Unit8getMaxStEv
 .public _ZN4Unit12getCurrentTpEv
 .public _ZN4Unit8getMaxTpEv
-.public FUN_ov16_020edf7c
-.public FUN_ov16_020edfc0
+.public _Z22StartShootSoundEffectAi
+.public _Z22StartShootSoundEffectBi
 .public _Z13ClearCanvasesP7SCanvasi
 .public FUN_02071fac
 .public _Z12CreateCanvasP7SCanvasii

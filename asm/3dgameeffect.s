@@ -448,7 +448,7 @@ _0205BAB8:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0205BAD4
-	bl FUN_ov132_02148398
+	bl _ZN9CUtilGame17isMatchHudVisibleEv
 	cmp r0, #0
 	bne _0205BB38
 _0205BAD4:
@@ -889,7 +889,7 @@ _0205C0A4:
 	ldr r0, [r9]
 	cmp r0, #0
 	beq _0205C0EC
-	bl FUN_ov132_02148398
+	bl _ZN9CUtilGame17isMatchHudVisibleEv
 	cmp r0, #0
 	bne _0205C0FC
 _0205C0EC:
@@ -960,7 +960,7 @@ _0205C1C4:
 	ldr r0, [r9]
 	cmp r0, #0
 	beq _0205C1EC
-	bl FUN_ov132_02148398
+	bl _ZN9CUtilGame17isMatchHudVisibleEv
 	cmp r0, #0
 	beq _0205C1EC
 _0205C1DC:

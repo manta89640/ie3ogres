@@ -71,7 +71,7 @@ _02119FBC:
 _02119FE4:
 	mov r0, r11
 	mov r1, r9
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	cmp r0, #0
 	movgt r1, r10, lsl #1
 	addgt r0, r7, #1

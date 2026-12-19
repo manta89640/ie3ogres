@@ -235,7 +235,7 @@ _0211A204:
 	beq _0211A224
 	add r0, sp, #0x20
 	add r1, sp, #0x1c
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _0211A224:
 	ldr r1, [sp, #0x20]
 	ldr r0, [r6, #0x88]
@@ -315,7 +315,7 @@ _0211A31C:
 	beq _0211A33C
 	add r0, sp, #0x18
 	add r1, sp, #0x14
-	bl FUN_ov16_020f025c
+	bl _Z20UpdateMatchCameraPanii
 _0211A33C:
 	ldr r0, _0211A574 ; =0x020EAB04
 	ldr r2, [sp, #0x18]
@@ -698,7 +698,7 @@ _0211A810:
 	ldr r0, _0211AA9C ; =0x0209A114
 	mov r1, r6
 	ldr r0, [r0]
-	bl FUN_ov1_020de230
+	bl _Z26SetPlayScreenFieldOverlayBi
 	strb r5, [r4, #0x33]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211A864:
@@ -727,7 +727,7 @@ _0211A898:
 	ldr r0, _0211AA9C ; =0x0209A114
 	mov r1, r5
 	ldr r0, [r0]
-	bl FUN_ov1_020de230
+	bl _Z26SetPlayScreenFieldOverlayBi
 	ldr r0, [r7]
 	mov r1, r5
 	bl FUN_ov1_020e45b8
@@ -813,7 +813,7 @@ _0211A9C4:
 	strb r6, [r4, #0x3f0]
 	ldr r0, [r0]
 	mov r1, r6
-	bl FUN_ov1_020de230
+	bl _Z26SetPlayScreenFieldOverlayBi
 	strb r5, [r4, #0x33]
 	strb r6, [r4, #0x35]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -964,7 +964,7 @@ FUN_ov81_0211abc0: ; 0x0211ABC0
 	mov r6, #0
 	ldr r0, [r4]
 	mov r2, r6
-	bl FUN_ov132_0214609c
+	bl _ZN9CUtilGame28updateSpecialMatchConditionBEv
 	strh r0, [r5, #0x9e]
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
@@ -973,7 +973,7 @@ FUN_ov81_0211abc0: ; 0x0211ABC0
 	mov r1, r0
 	ldr r0, [r4]
 	mov r2, r6
-	bl FUN_ov132_02146014
+	bl _ZN9CUtilGame28updateSpecialMatchConditionAEv
 	strh r0, [r5, #0xa0]
 	mov r0, #6
 	bl _ZN8Graphics16FadeScreensBlackEl
@@ -1226,7 +1226,7 @@ _0211AF90:
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211AFAC:
-	bl FUN_ov16_020f0a4c
+	bl _Z20SetMatchCameraTargetii
 	bl _Z10IsUserTeami
 	cmp r0, #0
 	addeq sp, sp, #8
@@ -1394,7 +1394,7 @@ _0211B1C4:
 	ldr r0, [r0]
 	ldr r3, [sp, #8]
 	mov r1, r5
-	bl FUN_ov132_021453cc
+	bl _ZN9CUtilGame23updateSetPieceAutoKickAEv
 	ldr r6, [r5, #0x88]
 	ldrb r4, [r6, #0x85]
 	cmp r4, #0
@@ -1680,7 +1680,7 @@ FUN_ov81_0211b5fc: ; 0x0211B5FC
 	ldr r1, _0211B6CC ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov132_02145ff0
+	bl _ZN9CUtilGame20isMatchEventFlagASetEv
 	cmp r0, #0
 	beq _0211B628
 	bl _Z14IsPlayPeriodPkv
@@ -1742,7 +1742,7 @@ FUN_ov81_0211b6dc: ; 0x0211B6DC
 	ldr r1, _0211B7AC ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov132_02145ff0
+	bl _ZN9CUtilGame20isMatchEventFlagASetEv
 	cmp r0, #0
 	beq _0211B708
 	bl _Z14IsPlayPeriodPkv
@@ -3236,7 +3236,7 @@ _0211CC24: .word gPlayScreenCtx
 FUN_ov81_0211cc28: ; 0x0211CC28
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl FUN_ov16_020f0a4c
+	bl _Z20SetMatchCameraTargetii
 	mov r4, r0
 	bl _Z10IsUserTeami
 	cmp r0, #0

@@ -5,7 +5,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public gUnitMan
 .public gGameData
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public FUN_02074538
 .public FUN_020744f0
 .public _ZN4Unit11getSaveDataEv

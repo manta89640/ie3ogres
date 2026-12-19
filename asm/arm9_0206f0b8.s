@@ -350,7 +350,7 @@ _0206F57C: .word gConfig
 _0206F580: .word unk_02091300
 _0206F584: .word gAllocator
 _0206F588: .word 0x000004EC
-_0206F58C: .word unk_020A0B00
+_0206F58C: .word gTeamTacticsTable
 _0206F590: .word gGameData
 _0206F594: .word unk_02091310
 _0206F598: .word unk_02091328
@@ -422,7 +422,7 @@ FUN_0206f5a8: ; 0x0206F5A8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0206F694: .word unk_020A0700
 _0206F698: .word 0x000010BC
-_0206F69C: .word unk_020A0B00
+_0206F69C: .word gTeamTacticsTable
 _0206F6A0: .word unk_020A1140
 _0206F6A4: .word gGameData
 _0206F6A8: .word unk_020A17BC
@@ -481,7 +481,7 @@ FUN_0206f6b4: ; 0x0206F6B4
 	ldmfd sp!, {r4, pc}
 _0206F770: .word gGameData
 _0206F774: .word 0x02FFFC3C
-_0206F778: .word unk_020A0B00
+_0206F778: .word gTeamTacticsTable
 	arm_func_end FUN_0206f6b4
 
 	arm_func_start _ZN11CLogicThink12initLiveTalkEv
@@ -3993,7 +3993,7 @@ FUN_020726d0: ; 0x020726D0
 	ldr r0, _020726DC ; =0x020A0B00
 	ldr r12, _020726E0 ; =FUN_02074588
 	bx r12
-_020726DC: .word unk_020A0B00
+_020726DC: .word gTeamTacticsTable
 _020726E0: .word FUN_02074588
 	arm_func_end FUN_020726d0
 
@@ -4126,7 +4126,7 @@ FUN_0207287c: ; 0x0207287C
 	ldr r12, _02072894 ; =FUN_020747a0
 	mov r1, r1, lsr #0x10
 	bx r12
-_02072890: .word unk_020A0B00
+_02072890: .word gTeamTacticsTable
 _02072894: .word FUN_020747a0
 	arm_func_end FUN_0207287c
 
@@ -4145,7 +4145,7 @@ FUN_020728a8: ; 0x020728A8
 	ldr r12, _020728C0 ; =FUN_020747a8
 	mov r1, r1, lsr #0x10
 	bx r12
-_020728BC: .word unk_020A0B00
+_020728BC: .word gTeamTacticsTable
 _020728C0: .word FUN_020747a8
 	arm_func_end FUN_020728a8
 
@@ -4162,7 +4162,7 @@ FUN_020728d4: ; 0x020728D4
 	ldr r0, _020728E0 ; =0x020A0B00
 	ldr r12, _020728E4 ; =FUN_02074580
 	bx r12
-_020728E0: .word unk_020A0B00
+_020728E0: .word gTeamTacticsTable
 _020728E4: .word FUN_02074580
 	arm_func_end FUN_020728d4
 
@@ -4180,12 +4180,12 @@ FUN_020728f8: ; 0x020728F8
 	bx lr
 	arm_func_end FUN_020728f8
 
-	arm_func_start FUN_02072900
-FUN_02072900: ; 0x02072900
+	arm_func_start _Z23GetUnitEquipmentStatModP4Uniti
+_Z23GetUnitEquipmentStatModP4Uniti: ; 0x02072900
 	ldrb r0, [r0, #0x2f0]
 	and r0, r0, #1
 	bx lr
-	arm_func_end FUN_02072900
+	arm_func_end _Z23GetUnitEquipmentStatModP4Uniti
 
 	arm_func_start FUN_0207290c
 FUN_0207290c: ; 0x0207290C
@@ -4254,7 +4254,7 @@ FUN_020729dc: ; 0x020729DC
 	bl FUN_020747b0
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
-_020729F8: .word unk_020A0B00
+_020729F8: .word gTeamTacticsTable
 	arm_func_end FUN_020729dc
 
 	arm_func_start FUN_020729fc
@@ -4642,7 +4642,7 @@ _02072F04:
 	add r0, r0, #0x1000
 	ldrh r1, [r0, #0xc0]
 	mov r0, r10
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	cmp r0, r5
 	beq _02072F44
 	mov r1, #0x68 ; =sizeof(Unitbase_FileEntry)
@@ -4690,7 +4690,7 @@ _02072FA8:
 	add r0, r0, #0x1000
 	ldrh r1, [r0, #0xc0]
 	mov r0, r10
-	bl FUN_0204bc4c
+	bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
 	mov r5, r0
 	cmp r5, r11
 	beq _0207301C
@@ -5096,7 +5096,7 @@ _020734A8:
 	mov r0, r10
 	bl FUN_02073358
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020734C4: .word unk_020A0B00
+_020734C4: .word gTeamTacticsTable
 	arm_func_end FUN_02073384
 
 	arm_func_start FUN_020734c8
@@ -5308,7 +5308,7 @@ _0207377C:
 _02073794:
 	mov r0, r5
 	mov r1, r8
-	bl FUN_020508fc
+	bl _Z22CheckMatchSpecialRuleBPvi
 	cmp r0, #0
 	addne r7, r7, #1
 _020737A8:
@@ -5325,7 +5325,7 @@ _020737B0:
 _020737CC:
 	mov r0, r7
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020737D4: .word unk_020A0DB0
+_020737D4: .word gSpecialRuleCtxB
 	arm_func_end FUN_0207371c
 
 	arm_func_start FUN_020737d8
@@ -5787,41 +5787,41 @@ FUN_02073d8c: ; 0x02073D8C
 	bx lr
 	arm_func_end FUN_02073d8c
 
-	arm_func_start FUN_02073d9c
-FUN_02073d9c: ; 0x02073D9C
+	arm_func_start _Z18GetBattleRuleFlagAPv
+_Z18GetBattleRuleFlagAPv: ; 0x02073D9C
 	ldrh r0, [r0, #6]
 	tst r0, #2
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_02073d9c
+	arm_func_end _Z18GetBattleRuleFlagAPv
 
-	arm_func_start FUN_02073db0
-FUN_02073db0: ; 0x02073DB0
+	arm_func_start _Z18GetBattleRuleFlagBPv
+_Z18GetBattleRuleFlagBPv: ; 0x02073DB0
 	ldrh r0, [r0, #6]
 	tst r0, #4
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_02073db0
+	arm_func_end _Z18GetBattleRuleFlagBPv
 
-	arm_func_start FUN_02073dc4
-FUN_02073dc4: ; 0x02073DC4
+	arm_func_start _Z18GetBattleRuleFlagCPv
+_Z18GetBattleRuleFlagCPv: ; 0x02073DC4
 	ldrh r0, [r0, #6]
 	tst r0, #8
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_02073dc4
+	arm_func_end _Z18GetBattleRuleFlagCPv
 
-	arm_func_start FUN_02073dd8
-FUN_02073dd8: ; 0x02073DD8
+	arm_func_start _Z18GetBattleRuleFlagDPv
+_Z18GetBattleRuleFlagDPv: ; 0x02073DD8
 	ldrh r0, [r0, #6]
 	tst r0, #0x10
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_02073dd8
+	arm_func_end _Z18GetBattleRuleFlagDPv
 
 	arm_func_start FUN_02073dec
 FUN_02073dec: ; 0x02073DEC
@@ -5893,14 +5893,14 @@ FUN_02073e7c: ; 0x02073E7C
 	bx lr
 	arm_func_end FUN_02073e7c
 
-	arm_func_start FUN_02073e90
-FUN_02073e90: ; 0x02073E90
+	arm_func_start _Z17IsBattleRuleTimedPv
+_Z17IsBattleRuleTimedPv: ; 0x02073E90
 	ldrh r0, [r0, #6]
 	tst r0, #0x1000
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_02073e90
+	arm_func_end _Z17IsBattleRuleTimedPv
 
 	arm_func_start _ZN14BattleRuleInfo16getConditionTypeEi
 _ZN14BattleRuleInfo16getConditionTypeEi: ; 0x02073EA4
@@ -5908,12 +5908,12 @@ _ZN14BattleRuleInfo16getConditionTypeEi: ; 0x02073EA4
 	bx lr
 	arm_func_end _ZN14BattleRuleInfo16getConditionTypeEi
 
-	arm_func_start FUN_02073eac
-FUN_02073eac: ; 0x02073EAC
+	arm_func_start _Z23GetBattleRuleGoalTargetPv
+_Z23GetBattleRuleGoalTargetPv: ; 0x02073EAC
 	add r0, r0, r1, lsl #1
 	ldrsb r0, [r0, #1]
 	bx lr
-	arm_func_end FUN_02073eac
+	arm_func_end _Z23GetBattleRuleGoalTargetPv
 
 	arm_func_start FUN_02073eb8
 FUN_02073eb8: ; 0x02073EB8
@@ -6728,12 +6728,12 @@ FUN_020747e0: ; 0x020747E0
 _020747E8: .word STD_CopyString
 	arm_func_end FUN_020747e0
 
-	arm_func_start FUN_020747ec ; aggressiveLevel
-FUN_020747ec: ; 0x020747EC
+	arm_func_start _Z21SetTeamTacticsModeRawPvii ; aggressiveLevel
+_Z21SetTeamTacticsModeRawPvii: ; 0x020747EC
 	add r0, r0, r1
 	strb r2, [r0, #0x8c]
 	bx lr
-	arm_func_end FUN_020747ec
+	arm_func_end _Z21SetTeamTacticsModeRawPvii
 
 	arm_func_start FUN_020747f8
 FUN_020747f8: ; 0x020747F8

@@ -144,11 +144,11 @@
 .public FUN_02036b3c
 .public FUN_02036bd0
 .public FUN_02036b8c
-.public FUN_ov132_02148398
+.public _ZN9CUtilGame17isMatchHudVisibleEv
 .public _ZN9CUtilGame21getActiveTacticsStateEv
 .public _ZN13STacticsState10getTeamIdxEv
 .public _Z10IsUserTeami
-.public FUN_ov132_0215a440
+.public _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
 .public _ZN11CLogicThink17getTacticsCmdInfoEm
 .public FUN_02036c14
 .public FUN_02036d18
@@ -315,7 +315,7 @@
 .public FUN_ov16_020ede60
 .public FUN_ov132_0215a0c4
 .public FUN_0207467c
-.public unk_020A0B00
+.public gTeamTacticsTable
 .public FUN_02074594
 .public _ZN11CLogicThink19getTeamRosterUnitNoEii
 .public FUN_0204b438
@@ -344,17 +344,17 @@
 .public FUN_02045950
 .public FUN_02046380
 .public _ZN9CUtilGame19countTeamFieldUnitsEi
-.public FUN_ov132_02146dd4
-.public FUN_ov132_02146d18
+.public _ZN9CUtilGame23updateShootBattleStateGEv
+.public _ZN9CUtilGame23updateShootBattleStateFEv
 .public _ZN9CUtilGame22collectTeamRosterUnitsEiPtiii
 .public FUN_0204afd0
-.public FUN_ov132_02146e90
+.public _ZN9CUtilGame23updateShootBattleStateHEv
 .public FUN_020745d8
 .public FUN_ov16_020f8b58
 .public FUN_020727a8
 .public gDungeonManager
-.public FUN_ov132_02146ef8
-.public FUN_ov132_02147000
+.public _ZN9CUtilGame23updateShootBattleStateIEv
+.public _ZN9CUtilGame21clearShootBattleStateEv
 .public _ZN4Unit15removeLockFlagsEt
 .public _ZN4Unit12addLockFlagsEt
 .public FUN_020503c0
@@ -8938,7 +8938,7 @@ _021055FC:
 	ldr r0, [r7]
 	cmp r0, #0
 	beq _02105690
-	bl FUN_ov132_02148398
+	bl _ZN9CUtilGame17isMatchHudVisibleEv
 	cmp r0, #0
 	beq _02105690
 	ldr r0, [r7]
@@ -8950,7 +8950,7 @@ _021055FC:
 	cmp r0, #0
 	bne _02105690
 	mov r0, r7
-	bl FUN_ov132_0215a440
+	bl _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
 	mov r1, r0
 	ldr r0, _0210570C ; =gLogicThink
 	bl _ZN11CLogicThink17getTacticsCmdInfoEm
@@ -9293,7 +9293,7 @@ _02105AD4:
 	mov r6, #0
 	cmp r0, #0
 	beq _02105B58
-	bl FUN_ov132_02148398
+	bl _ZN9CUtilGame17isMatchHudVisibleEv
 	cmp r0, #0
 	beq _02105B58
 	ldr r0, [r10]
@@ -14366,7 +14366,7 @@ _0210A110:
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_0210A12C: .word unk_020A0B00
+_0210A12C: .word gTeamTacticsTable
 	arm_func_end FUN_ov16_0210a098
 
 	arm_func_start FUN_ov16_0210a130
@@ -14410,7 +14410,7 @@ _0210A1A8:
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_0210A1C4: .word unk_020A0B00
+_0210A1C4: .word gTeamTacticsTable
 	arm_func_end FUN_ov16_0210a130
 
 	arm_func_start FUN_ov16_0210a1c8
@@ -15460,7 +15460,7 @@ FUN_ov16_0210aff4: ; 0x0210AFF4
 	ldr r0, [r0]
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #8]
-	bl FUN_ov132_02146dd4
+	bl _ZN9CUtilGame23updateShootBattleStateGEv
 	cmp r5, #0
 	strne r4, [r5]
 	mov r0, #1
@@ -15496,7 +15496,7 @@ FUN_ov16_0210b074: ; 0x0210B074
 	ldr r0, [r0]
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #8]
-	bl FUN_ov132_02146d18
+	bl _ZN9CUtilGame23updateShootBattleStateFEv
 	cmp r5, #0
 	strne r4, [r5]
 	mov r0, #1
@@ -15631,7 +15631,7 @@ FUN_ov16_0210b260: ; 0x0210B260
 	ldr r0, [r1]
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
-	bl FUN_ov132_02146e90
+	bl _ZN9CUtilGame23updateShootBattleStateHEv
 	cmp r5, #0
 	strne r4, [r5]
 	mov r0, #1
@@ -15681,7 +15681,7 @@ _0210B354:
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_0210B370: .word unk_020A0B00
+_0210B370: .word gTeamTacticsTable
 	arm_func_end FUN_ov16_0210b2dc
 
 	arm_func_start FUN_ov16_0210b374
@@ -15748,7 +15748,7 @@ FUN_ov16_0210b3f8: ; 0x0210B3F8
 	ldr r0, [r0]
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #8]
-	bl FUN_ov132_02146ef8
+	bl _ZN9CUtilGame23updateShootBattleStateIEv
 	cmp r5, #0
 	strne r4, [r5]
 	mov r0, #1
@@ -15792,7 +15792,7 @@ _0210B4E8:
 	ldr r0, _0210B510 ; 0x02099EF0
 	str r1, [sp]
 	ldr r0, [r0]
-	bl FUN_ov132_02147000
+	bl _ZN9CUtilGame21clearShootBattleStateEv
 	cmp r4, #0
 	movne r0, #1
 	strne r0, [r4]
@@ -17168,7 +17168,7 @@ FUN_ov16_0210c768: ; 0x0210C768
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0210C7A4
-	bl FUN_ov132_02148398
+	bl _ZN9CUtilGame17isMatchHudVisibleEv
 	cmp r0, #0
 	beq _0210C7A4
 _0210C79C:

@@ -114,7 +114,7 @@
 .public abs
 .public FUN_ov16_02110b04
 .public FUN_ov16_02110b0c
-.public FUN_0204bc4c
+.public _ZN11CLogicThink21getSpecialMatchRuleIdEv
 .public FUN_020509d8
 .public _ZN8CUnitMan7hasUnitEti
 .public FUN_ov131_0213c764

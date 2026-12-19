@@ -30,7 +30,7 @@
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl7setFlagEitb
-.public FUN_ov16_020edf7c
+.public _Z22StartShootSoundEffectAi
 .public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_0204b0c4
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
