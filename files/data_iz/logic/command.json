@@ -14537,35 +14537,35 @@
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 42,
+      "power": 65,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 4,
       "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
+      "partnerCount": 1,
+      "partner1Param": 23,
+      "partner1Value": 1,
       "reserved0E": 0,
       "partner2Param": 0,
       "partner2Value": 0,
       "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "flags": 4,
+      "growthType": 201,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1407,
-      "descStrIdx": 1408,
-      "actCode": 0,
-      "actCodeAlt": 0
+      "nameStrIdx": 1406,
+      "descStrIdx": 1407,
+      "actCode": 109980,
+      "actCodeAlt": 109989
     },
     {
       "category": 0,

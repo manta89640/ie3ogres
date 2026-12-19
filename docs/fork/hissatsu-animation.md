@@ -95,3 +95,28 @@ offsets, then a u16 offset per node. Each node track starts with u16 flags:
 - A constant axis is one fx32.
 - An animated axis is `info` + a data offset. `info` packs: start frame (bits 0..15), end frame (16..27), fx16 data (29), step 1/2/4 (30..31).
 - The editor's preview reads the `eye` (node 1) and `lookat` (node 3) translations.
+
+## Two-player moves
+
+- `op_408b(L1, command, k)` returns partner k of the move; the script creates it as `L2` (and `L3`).
+- One pcm pac holds every attacker's motion in one NSBCA: `NN_at_s0` clips for L1 and `NN_at_s1` (`_s2`) clips
+  for the partners, in their own frame ranges. Each player loads the pac of its own body type.
+
+## Shoot block, descriptions and name images
+
+- A shoot move with flag 4 (shoot block) also needs `actCodeAlt` = act+9: the same script with the name banner at
+  y 135 and the `mbv_c004` sprite (the red 「ブロック!!」 tag) sliding in under it. `mbv_c000`..`004` are shared tags,
+  so command slots 0..4 must not get banners of their own.
+- Hissatsu descriptions are a stat line, not flavour text: element, TP, player count and the SB mark on line 1,
+  the category on line 2, e.g. `[風/かぜ]　ＴＰ４０　[２人/ふたり]　ＳＢ` / `シュート[技/わざ]`.
+- `mbv_c<id>` (cut-scene banner): white lettering with a 5x5 black outline. `mbd_c<id>` (list plate): red lettering
+  (index 9), 5x5 white outline, grey shadow one pixel right and down, and a superscript B (index 5) on shoot-block moves.
+  `tools/mods/hissatsu_kit.py` cuts glyphs from existing names and redraws both.
+
+## New effect models
+
+`tools/editor/nitro/model.py` decodes and rebuilds NSBMD files byte for byte (all 13225 models in the game round-trip).
+`tools/editor/nitro/effectmodel.py` builds new effect models the way the game's are laid out: a root joint whose
+matrix goes to stack slot 0, then one joint, material and shape per part, A5I3/A3I5 textures with 8-colour ramps.
+Parts are animated by the pac's NSBCA (one joint per part after the root; scale 0 hides a part) and faded by its
+NSBMA (one material per part). `tools/mods/the_crest.py` is a complete example.

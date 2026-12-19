@@ -22,7 +22,7 @@ from nitro import api, author, nsbmd  # noqa: E402
 DATA = ROOT / "files" / "data_iz"
 ACT = 109990
 NAME = "技テスト１"
-DESCRIPTION = "けりあげたボールを青い[流星/りゅうせい]に\n変え、ドラゴンとペンギンをしたがえてシュート！"
+DESCRIPTION = "[風/かぜ]\u3000ＴＰ４０\u3000[１人/ひとり]\nシュート[技/わざ]"
 FRAMES = 136
 SPEED = 0.25
 CUTS = [
