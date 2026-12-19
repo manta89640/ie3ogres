@@ -15317,7 +15317,7 @@ FUN_0203d4fc: ; 0x0203D4FC
 	movne r9, #0
 	str r12, [sp]
 	str lr, [sp, #4]
-	bl FUN_ov132_0213f368
+	bl _ZN9CUtilGame25getTeamOffsideLineYCachedEili
 	mov r7, r0
 	tst r4, #1
 	beq _0203D5C0

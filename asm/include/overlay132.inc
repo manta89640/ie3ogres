@@ -102,7 +102,7 @@
 .public gPkSpotPos
 .public _ZN4Unit10isAwaySideEv
 .public _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos
-.public FUN_02040c34
+.public _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl
 .public gFieldEnvData
 .public _ZN9CUtilGame18setTeamLastKickPosEP4Unitll
 .public _ZN4Unit8isActiveEv

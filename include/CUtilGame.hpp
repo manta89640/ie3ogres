@@ -211,6 +211,19 @@ public:
     FieldPos *getGoalkeeperFieldPos(int teamIdx);
     BOOL isCoordInGoalArea(fx32 x, fx32 y, int sideIdx);
     BOOL isAwayClearAllowed(void);
+    void setUnitThinkTarget(Unit *unit, int action, int paramA, int paramB, int paramC, int paramD);
+    void resetUnitThinkAction(Unit *unit, BOOL flag);
+    void applyShootStunToUnits(Unit *shooter, int groundType);
+    void triggerActionFlagUnits(u16 actionMask, u32 filterFlags, Unit *refUnit);
+    BOOL isSetPieceBallZone(int zoneIdx);
+    fx32 getTeamOffsideLineYCached(int sideIdx, fx32 offset, BOOL forceRecalc);
+    BOOL clampStepTowardTarget(fx32 fromX, fx32 fromZ, fx32 toX, fx32 toZ, fx32 maxDist, FieldPos *outPos);
+    int getUnitDistanceRankToPos(Unit *unit, fx32 x, fx32 y, u32 filterFlags);
+    BOOL comparePassCandidateScore(int sideIdx, const void *candA, const void *candB, FieldPos *ballPos);
+    void getForwardPosFromBall(Unit *unit, fx32 dist, FieldPos *outPos);
+    void getRandomForwardPosFromBall(Unit *unit, fx32 dist, FieldPos *outPos);
+    BOOL findThroughPassTargetPos(Unit *unit, FieldPos *outPos, u32 flags, int *outUnitIdx);
+    int evalPassTargetScore(Unit *passer, u32 flags, Unit *receiver, FieldPos *bestPos, fx32 dist, fx32 bestDist);
     fx32 getUnitPassRange(Unit *unit);
     fx32 getHomePassRange(void);
     fx32 getAwayPassRange(void);
@@ -510,6 +523,7 @@ public:
     BOOL isPosInPenaltyArea(int sideIdx, FieldPos *pos);
     BOOL isUnitNearPos(int skipUnitIdx, fx32 x, fx32 y);
     fx32 getGoalLineY(int sideIdx, fx32 offset);
+    fx32 getGoalNetDepthY(int sideIdx, fx32 offset);
     int findNearestUnitsToPos(FieldPos *pos, int count, int *outUnitIds, fx32 *outDists, u32 filterFlags, Unit *refUnit);
     BOOL calcUnitRepulsionOffset(Unit *unit, int zoneIdx, FieldPos *outOffset);
     void finalizeSetPiecePositions(void);
@@ -598,7 +612,9 @@ private:
     u8 midDataB2[0x03];
     s8 antiShootRecordIdx;
     u8 cmdEventStateIdx;
-    u8 midDataB3a[0x17];
+    u8 midDataB3a1[0x0B];
+    int actionTriggerCounter;
+    u8 midDataB3a2[0x08];
     int shootMissReason;
     int shootMissSubState;
     u8 midDataB3b[0x3C];
@@ -609,7 +625,9 @@ private:
     u8 *cmdEventStates;
     u8 midDataB4a1a[0x64];
     fx32 passTargetPos[2];
-    u8 midDataB4a1b[0x18];
+    u8 midDataB4a1b1[0x0C];
+    fx32 cachedOffsideLineY[2];
+    u8 midDataB4a1b2[0x04];
     u16 activeRosterIds[32];
     u8 midDataB4a2[0x10];
     u16 teamEncountWins[2];
@@ -699,6 +717,7 @@ BOOL IsPosInGoalNet(fx32 x, fx32 y, fx32 z);
 u16 ReflectAngleHorizontal(u16 angle, int mode);
 int AngleToDiagonalDirection(u16 angle);
 fx32 SolveQuadraticFx32(fx32 a, fx32 b, fx32 c, BOOL pickPositive);
+void ClampPosToInsetRect(FieldPos *pos, const FieldRect *rect, fx32 inset);
 extern FieldPos gPkSpotPos[2];
 
 class CUtilLogic

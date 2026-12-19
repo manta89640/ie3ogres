@@ -360,7 +360,7 @@
 .public FUN_ov132_021483b0
 .public _ZN9CUtilGame19setUnitFieldPosByNoEtll
 .public _Z16GetUnitPitchSideP4Unit
-.public FUN_ov132_0213f368
+.public _ZN9CUtilGame25getTeamOffsideLineYCachedEili
 .public _ZN4Unit12isGoalkeeperEv
 .public _Z14GetUnitTeamIdxP4Unit
 .public FUN_ov132_02145c40

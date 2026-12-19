@@ -1317,15 +1317,15 @@ _02040C08:
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02040bdc
 
-	arm_func_start FUN_02040c34
-FUN_02040c34: ; 0x02040C34
+	arm_func_start _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl
+_Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl: ; 0x02040C34
 	ldr r12, _02040C48 ; =FUN_02040bdc
 	mov r3, r2
 	mov r2, r1
 	add r1, r0, #4
 	bx r12
 _02040C48: .word FUN_02040bdc
-	arm_func_end FUN_02040c34
+	arm_func_end _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl
 
 	arm_func_start FUN_02040c4c
 FUN_02040c4c: ; 0x02040C4C
@@ -1347,7 +1347,7 @@ FUN_02040c4c: ; 0x02040C4C
 	mov r0, r6
 	mov r1, r4
 	mov r2, r5
-	bl FUN_02040c34
+	bl _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl
 	mov r0, r5
 	ldmfd sp!, {r4, r5, r6, pc}
 _02040CA0:

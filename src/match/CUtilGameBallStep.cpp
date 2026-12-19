@@ -30,7 +30,7 @@ void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _ZN9CUtilGame15onBallTrapLooseEP4Uniti(void);
 void _ZN9CUtilGame16allocShootRecordEv(void);
 void _ZN9CUtilGame16onBallOutOfBoundsEv(void);
-void _ZN9CUtilGame17getGoalNetDepthYEil(void);
+void _ZN9CUtilGame16getGoalNetDepthYEil(void);
 void _ZN9CUtilGame17isMiniMatchActiveEv(void);
 void _ZN9CUtilGame17onFielderTrapBallEP4Unit(void);
 void _ZN9CUtilGame17onKeeperCatchBallEP4Unit(void);
@@ -234,7 +234,7 @@ free_L1:
     mov r0, r10
     mov r1, r7
     mov r2, #0
-    bl _ZN9CUtilGame17getGoalNetDepthYEil
+    bl _ZN9CUtilGame16getGoalNetDepthYEil
     ldr r1, [sp, #0x20]
     cmp r1, r0
     bgt free_L2
@@ -244,7 +244,7 @@ free_L2:
     mov r1, #0
     mov r0, r10
     mov r2, r1
-    bl _ZN9CUtilGame17getGoalNetDepthYEil
+    bl _ZN9CUtilGame16getGoalNetDepthYEil
     ldr r1, [sp, #0x20]
     cmp r1, r0
     blt free_L3

@@ -86,7 +86,7 @@
 .public _ZN4Unit9isOnFieldEv
 .public FUN_0204fb20
 .public _ZN4Unit14isActionLockedEv
-.public FUN_ov132_0215215c
+.public _ZN9CUtilGame20resetUnitThinkActionEP4Uniti
 .public _ZN4Unit16removeFieldFlagsEt
 .public _ZN4Unit9isStunnedEv
 .public FUN_02040aa8

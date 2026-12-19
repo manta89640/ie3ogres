@@ -82,6 +82,7 @@ ie3ogre_cpp += files(
     'match/BallPhysics.cpp',
     'match/CUtilGameBallLaunch.cpp',
     'match/CUtilGameBallArc.cpp',
+    'match/CUtilGameOffsideTarget.cpp',
     'match/CUtilGameBallParams.cpp',
     'match/CUtilGameBallStep.cpp',
     'match/CUtilGameBallUpdate.cpp',

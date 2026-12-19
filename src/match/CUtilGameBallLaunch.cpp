@@ -52,7 +52,7 @@ void _ZN9CUtilGame15stunUnitOnPitchEP4Unit(void);
 void _ZN9CUtilGame16calcMaxBallSpeedEP4Uniti(void);
 void _ZN9CUtilGame16getHomePassRangeEv(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
-void _ZN9CUtilGame17getGoalNetDepthYEil(void);
+void _ZN9CUtilGame16getGoalNetDepthYEil(void);
 void _ZN9CUtilGame17isGoalKeeperReadyEP4Unit(void);
 void _ZN9CUtilGame17setBallBounceFlagEi(void);
 void _ZN9CUtilGame17setShootTargetPosEll(void);
@@ -73,7 +73,7 @@ void _ZN9CUtilGame19notifyBallKickEventEi(void);
 void _ZN9CUtilGame19setBallTrailVisibleEi(void);
 void _ZN9CUtilGame24canUnitInterceptGoalShotEP4Unitll(void);
 void _ZN9CUtilGame19calcPassErrorRadiusEP4Unitli(void);
-void _ZN9CUtilGame20clampTargetToPitchXYEP8FieldPos(void);
+void _ZN9CUtilGame21clampStepTowardTargetElllllP8FieldPos(void);
 void _ZN9CUtilGame19handleBallGoalCrossEP9BallStatePlS2_ii(void);
 void _ZN9CUtilGame20isBallPassGroundTypeEi(void);
 void _ZN9CUtilGame20updateBallTargetMarkEv(void);
@@ -755,7 +755,7 @@ asm BOOL CUtilGame::checkBallGoalCross(fx32 x, fx32 y, fx32 z, FieldPos *prevPos
     ldr r1, [sp, #0x60]
     mov r0, r11
     mov r2, #0
-    bl _ZN9CUtilGame17getGoalNetDepthYEil
+    bl _ZN9CUtilGame16getGoalNetDepthYEil
     mov r5, r0
     cmp r6, #0
     beq p4_L0
@@ -1361,7 +1361,7 @@ p8_L8:
     mov r0, r10
     mov r3, r9
     ldmia r11, {r1, r2}
-    bl _ZN9CUtilGame20clampTargetToPitchXYEP8FieldPos
+    bl _ZN9CUtilGame21clampStepTowardTargetElllllP8FieldPos
     cmp r0, #0
     ldrne r9, [sp, #0x28]
     ldrne r8, [sp, #0x2c]
@@ -1822,7 +1822,7 @@ p10_L2:
     mov r0, r10
     mov r3, r9
     ldmia r6, {r1, r2}
-    bl _ZN9CUtilGame20clampTargetToPitchXYEP8FieldPos
+    bl _ZN9CUtilGame21clampStepTowardTargetElllllP8FieldPos
     cmp r0, #0
     ldrne r9, [sp, #0x1c]
     ldrne r8, [sp, #0x20]

@@ -61,7 +61,7 @@
 .public gGoalAreaBounds
 .public _Z16AngleToDirectiont
 .public _Z17GetTeamGoalBoundsi
-.public _ZN9CUtilGame17getGoalNetDepthYEil
+.public _ZN9CUtilGame16getGoalNetDepthYEil
 .public _ZN9CUtilGame19isTeamKeeperEnabledEi
 .public _Z21GetUnitPitchSideByIdxi
 .public _Z20GetOppositePitchSidei
@@ -76,7 +76,7 @@
 .public _ZN9CUtilGame14calcApproxDistEll
 .public _ZN9CUtilGame19calcPassErrorRadiusEP4Unitli
 .public _ZN9CUtilGame18calcExactCoordDistEllll
-.public _ZN9CUtilGame20clampTargetToPitchXYEP8FieldPos
+.public _ZN9CUtilGame21clampStepTowardTargetElllllP8FieldPos
 .public _Z18CalcAngleDiffShorttt
 .public _Z20NotifyMatchBallEventi
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb

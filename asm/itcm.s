@@ -1290,7 +1290,7 @@ _01FF971C:
 	mov r0, r10
 	mov r1, r6
 	mov r2, #0
-	bl FUN_ov132_0215215c
+	bl _ZN9CUtilGame20resetUnitThinkActionEP4Uniti
 _01FF9790:
 	ldr r1, [r6, #0x84]
 	ldrh r0, [r1, #0x12]
