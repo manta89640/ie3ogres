@@ -6,7 +6,7 @@
 .public FUN_ov132_02142c0c
 .public FUN_ov132_02142dd0
 .public FUN_ov132_02143088
-.public FUN_ov132_0214352c
+.public _ZN9CUtilGame21resetMatchActionTimerEv
 .public FUN_ov132_02143ca4
 .public FUN_ov132_021440ac
 .public FUN_ov132_021441d4
@@ -14,10 +14,10 @@
 .public FUN_ov132_02144808
 .public FUN_ov132_021448c8
 .public FUN_ov132_021448f4
-.public FUN_ov132_02144a84
+.public _ZN9CUtilGame16getFieldAreaRectEi
 .public _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi
-.public FUN_ov132_02145354
-.public FUN_ov132_021461f8
+.public _ZN9CUtilGame23resetSetPieceTimerStateEv
+.public _ZN9CUtilGame19isTeamKeeperEnabledEi
 .public FUN_ov132_02146c30
 .public FUN_ov132_02147208
 .public FUN_ov132_021475e8
@@ -144,7 +144,7 @@ _ZN9CUtilGameC1Ev: ; 0x0213ACC0
 	bl _ZN10CAllocator8allocateEm
 	str r0, [r5, #0x20c]
 	mov r0, r5
-	bl FUN_ov132_0214352c
+	bl _ZN9CUtilGame21resetMatchActionTimerEv
 	mov r0, #0xc
 	bl _Znwm
 	cmp r0, #0
@@ -871,14 +871,14 @@ _0213B800:
 	mov r1, r4
 	mov r3, r5
 	add r2, r8, #0x18
-	bl FUN_ov132_02140b20
+	bl _ZN9CUtilGame25isInPenaltyAreaWithMarginEiP18SUnitFieldPresencei
 	cmp r0, #0
 	bne _0213B858
 	mov r0, r10
 	mov r1, r4
 	mov r3, r5
 	add r2, r8, #0x20
-	bl FUN_ov132_02140b20
+	bl _ZN9CUtilGame25isInPenaltyAreaWithMarginEiP18SUnitFieldPresencei
 	cmp r0, #0
 	addeq sp, sp, #0x20
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -1430,7 +1430,7 @@ _0213BFE0:
 	str r0, [r10, #0x1e8]
 _0213BFE8:
 	mov r0, r10
-	bl FUN_ov132_02145354
+	bl _ZN9CUtilGame23resetSetPieceTimerStateEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0213BFF8: .word gBall
@@ -2327,7 +2327,7 @@ _0213CC10:
 	ldr r3, [sp, #0x3c]
 	mov r0, r11
 	str r12, [sp]
-	bl FUN_01ffba98
+	bl _ZN9CUtilGame18calcExactCoordDistEllll
 	cmp r5, r0
 	blt _0213CC9C
 	ldr r1, [sp, #0x3c]
@@ -2431,7 +2431,7 @@ _0213CD8C:
 	mov r1, r6
 	mov r2, r7
 	mov r3, r4
-	bl FUN_01ffba98
+	bl _ZN9CUtilGame18calcExactCoordDistEllll
 	mov r11, r0
 	ldr r0, [sp, #4]
 	ldr r2, [sp, #0x18]
@@ -2627,7 +2627,7 @@ _0213D068:
 	mov r2, r7
 	mov r3, r4
 	str r5, [sp]
-	bl FUN_01ffba98
+	bl _ZN9CUtilGame18calcExactCoordDistEllll
 	cmp r8, r0
 	blt _0213D0C8
 	ldr r0, [sp, #8]
@@ -3279,7 +3279,7 @@ _0213D9F8:
 	str r4, [sp]
 	mov r0, r10
 	mov r3, r11
-	bl FUN_01ffba98
+	bl _ZN9CUtilGame18calcExactCoordDistEllll
 	str r0, [sp, #0x2c]
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x1c]
@@ -4511,7 +4511,7 @@ FUN_ov132_0213eac4: ; 0x0213EAC4
 _0213EB90:
 	mov r0, r6
 	mov r1, #4
-	bl FUN_ov132_02144a84
+	bl _ZN9CUtilGame16getFieldAreaRectEi
 	movs r1, r0
 	beq _0213EBB0
 	add r0, sp, #0x10
@@ -4789,8 +4789,8 @@ _0213EF8C: .word 0x0004080F
 _0213EF90: .word 0x0024000F
 	arm_func_end FUN_ov132_0213ec18
 
-	arm_func_start FUN_ov132_0213ef94
-FUN_ov132_0213ef94: ; 0x0213EF94
+	arm_func_start _ZN9CUtilGame19resetAllUnitTargetsEv
+_ZN9CUtilGame19resetAllUnitTargetsEv: ; 0x0213EF94
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	mov r7, #0
@@ -4819,7 +4819,7 @@ _0213EFE8:
 	blt _0213EFAC
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov132_0213ef94
+	arm_func_end _ZN9CUtilGame19resetAllUnitTargetsEv
 
 	arm_func_start FUN_ov132_0213effc
 FUN_ov132_0213effc: ; 0x0213EFFC
@@ -5269,7 +5269,7 @@ _ZN9CUtilGame12getGoalLineYEil: ; 0x0213F5D4
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl FUN_ov132_021461f8
+	bl _ZN9CUtilGame19isTeamKeeperEnabledEi
 	cmp r0, #0
 	bne _0213F604
 	mov r0, r6
@@ -6601,7 +6601,7 @@ FUN_ov132_021408a4: ; 0x021408A4
 	bl _Z20GetOpponentPitchSideP4Unit
 	mov r1, r0
 	mov r0, r8
-	bl FUN_ov132_021461f8
+	bl _ZN9CUtilGame19isTeamKeeperEnabledEi
 	cmp r0, #0
 	addeq sp, sp, #0x28
 	moveq r0, r4
@@ -6764,15 +6764,15 @@ _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence: ; 0x02140B08
 	ldmfd sp!, {r3, pc}
 	arm_func_end _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
 
-	arm_func_start FUN_ov132_02140b20
-FUN_ov132_02140b20: ; 0x02140B20
+	arm_func_start _ZN9CUtilGame25isInPenaltyAreaWithMarginEiP18SUnitFieldPresencei
+_ZN9CUtilGame25isInPenaltyAreaWithMarginEiP18SUnitFieldPresencei: ; 0x02140B20
 	stmfd sp!, {r3, lr}
 	ldr r0, [r0, #0x198]
 	ldr r12, [r0]
 	ldr r12, [r12, #0x24]
 	blx r12
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov132_02140b20
+	arm_func_end _ZN9CUtilGame25isInPenaltyAreaWithMarginEiP18SUnitFieldPresencei
 
 	arm_func_start FUN_ov132_02140b38
 FUN_ov132_02140b38: ; 0x02140B38
@@ -6815,7 +6815,7 @@ FUN_ov132_02140b68: ; 0x02140B68
 	bl _Z20GetOpponentPitchSideP4Unit
 	mov r1, r0
 	mov r0, r9
-	bl FUN_ov132_021461f8
+	bl _ZN9CUtilGame19isTeamKeeperEnabledEi
 	cmp r0, #0
 	addeq sp, sp, #0x84
 	moveq r0, r10

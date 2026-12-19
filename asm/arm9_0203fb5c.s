@@ -827,8 +827,8 @@ _0204060C:
 _02040614: .word gFieldBounds
 	arm_func_end FUN_020405ec
 
-	arm_func_start FUN_02040618
-FUN_02040618: ; 0x02040618
+	arm_func_start _Z16IsYInFieldBoundsl
+_Z16IsYInFieldBoundsl: ; 0x02040618
 	ldr r2, _02040640 ; =0x0209A7FC
 	mov r3, #0
 	ldr r1, [r2, #4]
@@ -841,7 +841,7 @@ _02040638:
 	mov r0, r3
 	bx lr
 _02040640: .word gFieldBounds
-	arm_func_end FUN_02040618
+	arm_func_end _Z16IsYInFieldBoundsl
 
 	arm_func_start _Z18IsPosInFieldBoundsll
 _Z18IsPosInFieldBoundsll: ; 0x02040644
@@ -874,8 +874,8 @@ _02040698:
 _020406A0: .word gFieldBounds
 	arm_func_end _Z18IsPosInFieldBoundsll
 
-	arm_func_start FUN_020406a4
-FUN_020406a4: ; 0x020406A4
+	arm_func_start _Z21ClampPosToFieldBoundsPlS_
+_Z21ClampPosToFieldBoundsPlS_: ; 0x020406A4
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r0, [r7]
@@ -893,7 +893,7 @@ FUN_020406a4: ; 0x020406A4
 	str r0, [r7]
 _020406E0:
 	ldr r0, [r4]
-	bl FUN_02040618
+	bl _Z16IsYInFieldBoundsl
 	cmp r0, #0
 	bne _02040708
 	ldr r1, [r4]
@@ -908,10 +908,10 @@ _02040708:
 	movne r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02040718: .word gFieldBounds
-	arm_func_end FUN_020406a4
+	arm_func_end _Z21ClampPosToFieldBoundsPlS_
 
-	arm_func_start FUN_0204071c
-FUN_0204071c: ; 0x0204071C
+	arm_func_start _Z18IsPointInFieldRectPK9FieldRectll
+_Z18IsPointInFieldRectPK9FieldRectll: ; 0x0204071C
 	ldr r3, [r0]
 	cmp r1, r3
 	blt _02040750
@@ -932,7 +932,7 @@ _02040754:
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_0204071c
+	arm_func_end _Z18IsPointInFieldRectPK9FieldRectll
 
 	arm_func_start _Z17FieldRectContainsPK9FieldRectPK8FieldPos
 _Z17FieldRectContainsPK9FieldRectPK8FieldPos: ; 0x02040764

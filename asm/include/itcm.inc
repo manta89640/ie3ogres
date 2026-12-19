@@ -10,7 +10,7 @@
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public _Z7GetUniti
 .public FUN_02073e40
-.public FUN_ov132_02145354
+.public _ZN9CUtilGame23resetSetPieceTimerStateEv
 .public FUN_ov132_021447c8
 .public FUN_ov132_02145374
 .public _ZN9CUtilGame14getBallZoneIdxEv
@@ -50,7 +50,7 @@
 .public FUN_ov132_02144808
 .public _ZN4Unit10isHomeSideEv
 .public _Z19IsWirelessMatchModev
-.public FUN_ov132_02151f58
+.public _ZN9CUtilGame21clearTeamStrategyFlagEii
 .public FUN_ov132_0214f3cc
 .public FUN_ov132_02152ca8
 .public _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
@@ -120,7 +120,7 @@
 .public FUN_02072560
 .public _ZN11CLogicThink18applyFormationDataEtiPb
 .public FUN_0204fb58
-.public FUN_ov132_0214352c
+.public _ZN9CUtilGame21resetMatchActionTimerEv
 .public _ZN12CDistanceMap12refreshCacheEv
 .public _ZN11CLogicThink10updateKeysEtt
 .public FUN_ov1_020de558
@@ -210,7 +210,7 @@
 .public FUN_ov132_0214c60c
 .public FUN_ov132_0213f55c
 .public _Z20GetOpponentPitchSideP4Unit
-.public FUN_ov132_021461f8
+.public _ZN9CUtilGame19isTeamKeeperEnabledEi
 .public FUN_ov132_0214496c
 .public _ZN9CUtilGame12getGoalLineYEil
 .public FUN_ov126_0212f36c

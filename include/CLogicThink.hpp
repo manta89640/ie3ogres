@@ -208,7 +208,9 @@ public:
     u8 readyBufferB[0x04];
     s16 unk868;
     u16 unk86A;
-    u8 logicStateHead[0x15];
+    u8 logicStateHead[0x13];
+    u8 pkResetPendingFlag;
+    u8 logicStateHeadPad;
     u8 teamFreezeFlags;
     u8 logicStateMidA[3];
     u8 ignoreMinPlayersFlag;

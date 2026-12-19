@@ -91,7 +91,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN9CUtilGame20hasTeamRosterChangedEv
 .public ov1_020EAAB4
-.public FUN_ov126_02134088
+.public _ZN9CUtilGame26checkSetPieceUnitPlacementEv
 .public _ZN14CScreenManager15getCurSceneMainEv
 .public FUN_ov1_020db3e0
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
@@ -120,7 +120,7 @@
 .public _Z21IsUnitOnHomeSideByIdxi
 .public _Z7GetUniti
 .public _Z16ScreenToFieldPosiiPlS_
-.public FUN_ov126_02133c70
+.public _ZN9CUtilGame29isValidCurrentSetPieceUnitPosEP4UnitllPlS2_
 .public FUN_ov132_0213c074
 .public _Z14IsPlayPeriodPkv
 .public FUN_ov1_020e4354

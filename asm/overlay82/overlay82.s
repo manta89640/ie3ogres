@@ -2928,7 +2928,7 @@ FUN_ov82_0211c7fc: ; 0x0211C7FC
 	stmfd sp!, {r3, lr}
 	ldr r0, _0211C860 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_02134088
+	bl _ZN9CUtilGame26checkSetPieceUnitPlacementEv
 	add r0, r0, #4
 	cmp r0, #4
 	addls pc, pc, r0, lsl #2
@@ -3428,7 +3428,7 @@ _0211CEA4:
 	ldr r0, _0211CF94 ; 0x02099EF0
 	mov r1, r4
 	ldr r0, [r0]
-	bl FUN_ov126_02133c70
+	bl _ZN9CUtilGame29isValidCurrentSetPieceUnitPosEP4UnitllPlS2_
 	cmp r0, #0
 	beq _0211CF2C
 	ldr r1, [sp, #0xc]

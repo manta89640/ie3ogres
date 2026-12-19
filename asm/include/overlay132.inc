@@ -80,7 +80,7 @@
 .public _Z16AngleToDirectiont
 .public _ZN9CUtilGame19isUnitActionSpecialEP4Unit
 .public _Z20GetOpponentPitchSideP4Unit
-.public FUN_01ffba98
+.public _ZN9CUtilGame18calcExactCoordDistEllll
 .public gGoalAreaHome
 .public gGoalAreaAway
 .public _ZN4Unit9isStunnedEv
@@ -178,7 +178,7 @@
 .public _ZN13SFieldEnvData12hasPitchWallEi
 .public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public _Z19GetTeamByWirelessIdi
-.public FUN_0204071c
+.public _Z18IsPointInFieldRectPK9FieldRectll
 .public FUN_02040bdc
 .public FUN_ov126_02131a14
 .public _ZN4Unit15isFieldFlag4000Ev
@@ -253,7 +253,7 @@
 .public _fadd
 .public _fsub
 .public _ffix
-.public FUN_020406a4
+.public _Z21ClampPosToFieldBoundsPlS_
 .public _Z10IsUserTeami
 .public FUN_ov16_020f025c
 .public FUN_ov16_020f0a94

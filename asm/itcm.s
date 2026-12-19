@@ -214,7 +214,7 @@ FUN_01ff87f8: ; 0x01FF87F8
 	cmp r0, #0
 	mov r0, r4
 	bne _01FF8844
-	bl FUN_ov132_02145354
+	bl _ZN9CUtilGame23resetSetPieceTimerStateEv
 	ldmfd sp!, {r4, r5, r6, pc}
 _01FF8844:
 	bl FUN_ov132_021447c8
@@ -241,7 +241,7 @@ _01FF8844:
 	bne _01FF88A8
 _01FF889C:
 	mov r0, r4
-	bl FUN_ov132_02145354
+	bl _ZN9CUtilGame23resetSetPieceTimerStateEv
 	ldmfd sp!, {r4, r5, r6, pc}
 _01FF88A8:
 	mov r0, r4
@@ -251,7 +251,7 @@ _01FF88A8:
 	cmp r6, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r4
-	bl FUN_ov132_02145354
+	bl _ZN9CUtilGame23resetSetPieceTimerStateEv
 	ldmfd sp!, {r4, r5, r6, pc}
 _01FF88CC:
 	ldr r0, [r4, #0x340]
@@ -720,11 +720,11 @@ _01FF8F6C:
 	mov r4, #0
 	mov r1, r4
 	mov r2, r4
-	bl FUN_ov132_02151f58
+	bl _ZN9CUtilGame21clearTeamStrategyFlagEii
 	mov r2, r4
 	mov r0, r10
 	mov r1, #1
-	bl FUN_ov132_02151f58
+	bl _ZN9CUtilGame21clearTeamStrategyFlagEii
 	b _01FF9004
 _01FF8F94:
 	ldr r0, [sp, #0x18]
@@ -755,7 +755,7 @@ _01FF8FC8:
 	mov r1, r0
 	mov r0, r10
 	mov r2, #0
-	bl FUN_ov132_02151f58
+	bl _ZN9CUtilGame21clearTeamStrategyFlagEii
 _01FF9004:
 	cmp r11, #0
 	cmpne r6, #0
@@ -2379,7 +2379,7 @@ _01FFA698:
 	strb r8, [r4, #0x36d]
 	bl _Z18InvalidateFieldPosPv
 	mov r0, r4
-	bl FUN_ov132_0214352c
+	bl _ZN9CUtilGame21resetMatchActionTimerEv
 	ldr r0, _01FFAC10 ; =gLogicThink
 	ldr r0, [r0, #0x860]
 	bl _ZN12CDistanceMap12refreshCacheEv
@@ -2578,7 +2578,7 @@ _01FFA9C0:
 	mov r0, r4
 	bl _ZN9CUtilGame22clearSubstitutionQueueEv
 	mov r0, r4
-	bl FUN_ov132_02145354
+	bl _ZN9CUtilGame23resetSetPieceTimerStateEv
 	mov r0, r4
 	mov r1, r7
 	bl FUN_ov132_02144a10
@@ -3417,7 +3417,7 @@ FUN_01ffb56c: ; 0x01FFB56C
 	bl _Z20GetOpponentPitchSideP4Unit
 	mov r1, r0
 	mov r0, r10
-	bl FUN_ov132_021461f8
+	bl _ZN9CUtilGame19isTeamKeeperEnabledEi
 	cmp r0, #0
 	addeq sp, sp, #0x40
 	moveq r0, r4
@@ -3789,8 +3789,8 @@ _01FFBA90: .word gLogicThink
 _01FFBA94: .word _ZN12CDistanceMap14approxDistanceEll
 	arm_func_end FUN_01ffba80
 
-	arm_func_start FUN_01ffba98
-FUN_01ffba98: ; 0x01FFBA98
+	arm_func_start _ZN9CUtilGame18calcExactCoordDistEllll
+_ZN9CUtilGame18calcExactCoordDistEllll: ; 0x01FFBA98
 	stmfd sp!, {r3, lr}
 	ldr r0, [sp, #8]
 	subs r1, r3, r1
@@ -3814,7 +3814,7 @@ FUN_01ffba98: ; 0x01FFBA98
 	bl FX_Sqrt
 	mov r0, r0, lsl #3
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_01ffba98
+	arm_func_end _ZN9CUtilGame18calcExactCoordDistEllll
 
 	arm_func_start FUN_01ffbaf4
 FUN_01ffbaf4: ; 0x01FFBAF4

@@ -52,11 +52,15 @@ def main() -> int:
     parser.add_argument("--project", help="owner/repo on ByteMatch (default: that of the remote)")
     parser.add_argument("--remote", default="origin", help="git remote the commit has to be on (default: origin)")
     parser.add_argument("--dry-run", action="store_true", help="check everything and print the request, without sending")
+    parser.add_argument("--allow-dirty", action="store_true", help="allow uncommitted asset/mod changes outside code directories")
     args = parser.parse_args()
 
     commit = git("rev-parse", "HEAD")
     # Untracked files are not part of the build unless a delinks.txt names them, and then configure.py would say so
-    if git("status", "--porcelain", "--untracked-files=no"):
+    dirty_args = ["status", "--porcelain", "--untracked-files=no"]
+    if args.allow_dirty:
+        dirty_args += ["--", "src", "include", "asm", "ogre.jp"]
+    if git(*dirty_args):
         sys.exit("The working tree has changes that are not committed, so the report is not that of HEAD")
     if not git("branch", "--remotes", "--contains", commit, "--list", f"{args.remote}/*"):
         sys.exit(f"{commit[:7]} is not on {args.remote}: push it first")

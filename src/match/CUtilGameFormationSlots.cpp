@@ -17,7 +17,7 @@ void _ZN4Unit9isOnFieldEv(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN12CDistanceMap17approxDistanceAbsEll(void);
 void _Z14GetUserTeamIdxv(void);
-void _ZN9CUtilGame22isValidSetPieceUnitPosEP4Unitlliii(void);
+void _ZN9CUtilGame22isValidSetPieceUnitPosEP4UnitlliPlS2_(void);
 void _Z23GetOpponentTeamIdxByIdxi(void);
 void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame19getTeamOffsideLineYEilii(void);
@@ -93,17 +93,17 @@ BOOL CUtilGame::calcUnitRepulsionOffset(Unit *unit, int zoneIdx, FieldPos *outOf
         fx32 pushY = FX_Mul(push, FX_SinIdx(angle));
         moved = TRUE;
 
-        if (!isValidSetPieceUnitPos(unit, unitX + pushX, unitY + pushY, zoneIdx, FALSE, FALSE)) {
+        if (!isValidSetPieceUnitPos(unit, unitX + pushX, unitY + pushY, zoneIdx, NULL, NULL)) {
             fx32 pushSum = pushX + pushY;
-            if (isValidSetPieceUnitPos(unit, unitX + pushSum, unitY, zoneIdx, FALSE, FALSE)) {
+            if (isValidSetPieceUnitPos(unit, unitX + pushSum, unitY, zoneIdx, NULL, NULL)) {
                 totalX += pushSum;
-            } else if (!isValidSetPieceUnitPos(unit, unitX, unitY + pushSum, zoneIdx, FALSE, FALSE)) {
+            } else if (!isValidSetPieceUnitPos(unit, unitX, unitY + pushSum, zoneIdx, NULL, NULL)) {
                 totalY += pushSum;
             }
         } else {
             fx32 otherX = other->fieldPresence->pos.x;
             fx32 otherY = other->fieldPresence->pos.y;
-            if (!isValidSetPieceUnitPos(other, otherX - pushX, otherY - pushY, zoneIdx, FALSE, FALSE)) {
+            if (!isValidSetPieceUnitPos(other, otherX - pushX, otherY - pushY, zoneIdx, NULL, NULL)) {
                 totalX += pushX * 2;
                 totalY += pushY * 2;
             } else {
@@ -224,7 +224,7 @@ L_4EBC:
     mov r0, r8
     add r2, r11, r10
     add r3, r6, r9
-    bl _ZN9CUtilGame22isValidSetPieceUnitPosEP4Unitlliii
+    bl _ZN9CUtilGame22isValidSetPieceUnitPosEP4UnitlliPlS2_
     cmp r0, #0
     bne L_4FA4
     str r7, [sp]
@@ -236,7 +236,7 @@ L_4EBC:
     mov r0, r8
     add r2, r11, r9
     mov r3, r6
-    bl _ZN9CUtilGame22isValidSetPieceUnitPosEP4Unitlliii
+    bl _ZN9CUtilGame22isValidSetPieceUnitPosEP4UnitlliPlS2_
     cmp r0, #0
     addne r4, r4, r9
     bne L_4FEC
@@ -248,7 +248,7 @@ L_4EBC:
     mov r0, r8
     mov r2, r11
     add r3, r6, r9
-    bl _ZN9CUtilGame22isValidSetPieceUnitPosEP4Unitlliii
+    bl _ZN9CUtilGame22isValidSetPieceUnitPosEP4UnitlliPlS2_
     cmp r0, #0
     addeq r5, r5, r9
     b L_4FEC
@@ -265,7 +265,7 @@ L_4FA4:
     mov r0, r8
     sub r2, r12, r10
     sub r3, r3, r9
-    bl _ZN9CUtilGame22isValidSetPieceUnitPosEP4Unitlliii
+    bl _ZN9CUtilGame22isValidSetPieceUnitPosEP4UnitlliPlS2_
     cmp r0, #0
     addeq r4, r4, r10, lsl #1
     addeq r5, r5, r9, lsl #1
@@ -439,7 +439,7 @@ void CUtilGame::adjustTeamSetPiecePositions(int zoneIdx, int teamIdx)
         if (!IsPosInFieldBounds(ux, uy)) {
             continue;
         }
-        if (!isValidSetPieceUnitPos(unit, ux, uy, zoneIdx, FALSE, FALSE)) {
+        if (!isValidSetPieceUnitPos(unit, ux, uy, zoneIdx, NULL, NULL)) {
             continue;
         }
         unit->fieldPresence->pos.x = ux;
@@ -623,7 +623,7 @@ L_5424:
     mov r1, r8
     mov r2, r10
     mov r3, r4
-    bl _ZN9CUtilGame22isValidSetPieceUnitPosEP4Unitlliii
+    bl _ZN9CUtilGame22isValidSetPieceUnitPosEP4UnitlliPlS2_
     cmp r0, #0
     beq L_5490
     ldr r1, [r8, #0x84]
