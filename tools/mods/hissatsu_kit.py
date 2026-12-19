@@ -378,10 +378,11 @@ def letter(width, height, ink, layers):
     return pixels
 
 
-def banner_png(out: Path, template: Path, glyphs, gaps, start=6):
-    """Cut-scene name banner (mbv_c): the game's white lettering with a 5x5 black outline."""
+def banner_png(out: Path, template: Path, glyphs, gaps, cell=160):
+    """Cut-scene name banner (mbv_c): the game's white lettering with a 5x5 black outline, centred in the shown cell."""
     width, height, _, palette = read_png(template)
-    ink, _ = lay_out(glyphs, gaps, start)
+    _, end = lay_out(glyphs, gaps, 0)
+    ink, _ = lay_out(glyphs, gaps, (cell - end) // 2)
     write_png(out, width, height, letter(width, height, ink, [(SQUARE5, BANNER_OUTLINE)]), palette)
 
 
