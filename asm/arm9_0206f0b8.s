@@ -5832,14 +5832,14 @@ FUN_02073dec: ; 0x02073DEC
 	bx lr
 	arm_func_end FUN_02073dec
 
-	arm_func_start FUN_02073e00
-FUN_02073e00: ; 0x02073E00
+	arm_func_start _ZN12SCommandInfo15isNotFlag100BitEv
+_ZN12SCommandInfo15isNotFlag100BitEv: ; 0x02073E00
 	ldrh r0, [r0, #6]
 	tst r0, #0x100
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	arm_func_end FUN_02073e00
+	arm_func_end _ZN12SCommandInfo15isNotFlag100BitEv
 
 	arm_func_start _ZN14BattleRuleInfo20isTeamKeeperRequiredEi
 _ZN14BattleRuleInfo20isTeamKeeperRequiredEi: ; 0x02073E14
@@ -5857,14 +5857,14 @@ _02073E30:
 	bx lr
 	arm_func_end _ZN14BattleRuleInfo20isTeamKeeperRequiredEi
 
-	arm_func_start FUN_02073e40
-FUN_02073e40: ; 0x02073E40
+	arm_func_start _ZN12SCommandInfo15isNotFlag200BitEv
+_ZN12SCommandInfo15isNotFlag200BitEv: ; 0x02073E40
 	ldrh r0, [r0, #6]
 	tst r0, #0x200
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	arm_func_end FUN_02073e40
+	arm_func_end _ZN12SCommandInfo15isNotFlag200BitEv
 
 	arm_func_start _ZN14BattleRuleInfo20isSpecialRuleEnabledEv
 _ZN14BattleRuleInfo20isSpecialRuleEnabledEv: ; 0x02073E54
@@ -6610,14 +6610,14 @@ FUN_02074720: ; 0x02074720
 	bx lr
 	arm_func_end FUN_02074720
 
-	arm_func_start FUN_02074734 ; niceIconCount
-FUN_02074734: ; 0x02074734
+	arm_func_start _ZN4Unit15incrementStatA0Ev ; niceIconCount
+_ZN4Unit15incrementStatA0Ev: ; 0x02074734
 	ldr r1, [r0, #0xa0]
 	cmn r1, #0x80000001
 	addlt r1, r1, #1
 	strlt r1, [r0, #0xa0]
 	bx lr
-	arm_func_end FUN_02074734
+	arm_func_end _ZN4Unit15incrementStatA0Ev
 
 	arm_func_start FUN_02074748 ; minnaSortType
 FUN_02074748: ; 0x02074748

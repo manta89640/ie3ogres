@@ -12851,7 +12851,7 @@ _0203B328:
 	mov r2, r2, lsr #0xc
 	add r3, sp, #0x14
 	orr r2, r2, r8, lsl #20
-	bl FUN_ov132_02148e5c
+	bl _ZN9CUtilGame23calcBallSpinCurveParamsEllllPlS0_
 	cmp r0, #0
 	ldrne r4, [sp, #0x1c]
 	ldr r1, [sp, #0x14]
@@ -13422,7 +13422,7 @@ _0203BB94:
 	str r4, [r0, #0x3c4]
 	strb r3, [r0, #0x3c1]
 	ldr r0, [r2]
-	bl FUN_ov132_02149b0c
+	bl _ZN9CUtilGame27resetFieldAndDefenseTargetsEv
 	ldr r0, _0203BBEC ; =g3DFieldSprite
 	ldr r0, [r0]
 	cmp r0, #0

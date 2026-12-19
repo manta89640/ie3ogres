@@ -609,8 +609,8 @@ unk_0209BEFC:
 	.global unk_0209C094
 unk_0209C094:
 	.space 0x8C
-	.global unk_0209C120
-unk_0209C120:
+	.global gMatchFrameTimer
+gMatchFrameTimer:
 	.space 0x100
 	.global gPkDebugInput
 gPkDebugInput:
@@ -669,8 +669,8 @@ unk_020A06D2:
 	.global unk_020A06D6
 unk_020A06D6:
 	.space 0x02
-	.global unk_020A06D8
-unk_020A06D8:
+	.global gMatchBattleCtrl
+gMatchBattleCtrl:
 	.space 0x28
 	.global unk_020A0700
 unk_020A0700:

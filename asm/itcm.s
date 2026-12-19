@@ -149,8 +149,8 @@ _01FF8750: .word 0x00007FFF
 _01FF8754: .word FX_SinCosTable_
 	arm_func_end _ZN9CUtilGame18updateBallSpinRateEv
 
-	arm_func_start FUN_01ff8758
-FUN_01ff8758: ; 0x01FF8758
+	arm_func_start _ZN9CUtilGame23checkShootGoalCollisionEP9BallStatei
+_ZN9CUtilGame23checkShootGoalCollisionEP9BallStatei: ; 0x01FF8758
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r2
@@ -193,10 +193,10 @@ _01FF87E4:
 	orr r0, r0, #0x10
 	strb r0, [r4, #0x10]
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_01ff8758
+	arm_func_end _ZN9CUtilGame23checkShootGoalCollisionEP9BallStatei
 
-	arm_func_start FUN_01ff87f8
-FUN_01ff87f8: ; 0x01FF87F8
+	arm_func_start _ZN9CUtilGame22updateBattleTransitionEv
+_ZN9CUtilGame22updateBattleTransitionEv: ; 0x01FF87F8
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
 	ldr r0, _01FF894C ; =gLogicThink
@@ -210,7 +210,7 @@ FUN_01ff87f8: ; 0x01FF87F8
 	streqb r0, [r4, #0x332]
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r5
-	bl FUN_02073e40
+	bl _ZN12SCommandInfo15isNotFlag200BitEv
 	cmp r0, #0
 	mov r0, r4
 	bne _01FF8844
@@ -284,7 +284,7 @@ _01FF88FC:
 	mov r1, r5
 	str r5, [r4, #0x1c0]
 	str r2, [r4, #0x1bc]
-	bl FUN_ov132_0214fda0
+	bl _ZN9CUtilGame20resetAllMatchTargetsEv
 	sub r0, r5, #5
 	strb r0, [r4, #0x332]
 	strb r0, [r4, #0x333]
@@ -292,7 +292,7 @@ _01FF88FC:
 _01FF894C: .word gLogicThink
 _01FF8950: .word gBall
 _01FF8954: .word 0x00010008
-	arm_func_end FUN_01ff87f8
+	arm_func_end _ZN9CUtilGame22updateBattleTransitionEv
 
 	arm_func_start _ZN9CUtilGame22updateBallGroundShadowEv
 _ZN9CUtilGame22updateBallGroundShadowEv: ; 0x01FF8958
@@ -313,7 +313,7 @@ _ZN9CUtilGame22updateBallGroundShadowEv: ; 0x01FF8958
 	mov r0, r6
 	mov r2, r5
 	mov r3, #0
-	bl FUN_ov132_0214c034
+	bl _ZN9CUtilGame22calcBallBounceVelocityEP9BallState
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r5
@@ -331,7 +331,7 @@ _ZN9CUtilGame23updateSpecialBallEffectEv: ; 0x01FF89C0
 	mov r4, r0
 	mov r1, r6
 	ldr r5, _01FF8BE8 ; =0x0209A2C0
-	bl FUN_ov132_0214fda0
+	bl _ZN9CUtilGame20resetAllMatchTargetsEv
 	mov r0, r4
 	mov r1, r6
 	bl _ZN9CUtilGame17setBallBounceFlagEi
@@ -886,7 +886,7 @@ _01FF9194:
 	mov r3, r4
 	mov r0, r10
 	mov r1, r6
-	bl FUN_ov132_0214a270
+	bl _ZN9CUtilGame25onSpecialCommandTriggeredEi
 	cmp r0, #0
 	movne r0, #1
 	strne r0, [sp, #0x10]
@@ -937,7 +937,7 @@ _01FF9288:
 	beq _01FF92A8
 	mov r0, r10
 	mov r1, r6
-	bl FUN_ov132_0214a708
+	bl _ZN9CUtilGame23startShootCutsceneStateEv
 _01FF92A8:
 	mov r0, r10
 	mov r1, r6
@@ -957,7 +957,7 @@ _01FF92CC:
 	ldrb r3, [sp, #0x54]
 	ldr r2, [sp, #0xc]
 	mov r0, r10
-	bl FUN_ov132_0214f7f0
+	bl _ZN9CUtilGame25updateShootChainExecutionEv
 	ldr r0, [sp, #0x20]
 	cmp r0, #5
 	beq _01FF930C
@@ -1113,8 +1113,8 @@ _01FF951C: .word gBall
 _01FF9520: .word g3DFieldSprite
 	arm_func_end _ZN9CUtilGame19releaseBallFromUnitEP4Uniti
 
-	arm_func_start FUN_01ff9524
-FUN_01ff9524: ; 0x01FF9524
+	arm_func_start _ZN9CUtilGame20updateMatchStateStepEv
+_ZN9CUtilGame20updateMatchStateStepEv: ; 0x01FF9524
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
@@ -1136,7 +1136,7 @@ FUN_01ff9524: ; 0x01FF9524
 	bl _ZN9CUtilGame24checkMatchEventTriggersBEv
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_01ff9524
+	arm_func_end _ZN9CUtilGame20updateMatchStateStepEv
 
 	arm_func_start _ZN9CUtilGame22isEncountCheckDisabledEv
 _ZN9CUtilGame22isEncountCheckDisabledEv: ; 0x01FF9578
@@ -1188,7 +1188,7 @@ _01FF9610:
 	ldr r1, _01FF96BC ; =0x0209C120
 	mov r0, r5
 	ldrh r4, [r1, #0xc0]
-	bl FUN_ov132_021491d4
+	bl _ZN9CUtilGame17getMatchTimeScaleEv
 	smull r1, r0, r4, r0
 	adds r2, r1, #0x800
 	ldr r6, _01FF96B8 ; =0x020A0640
@@ -1199,7 +1199,7 @@ _01FF9610:
 	add r1, r0, r2
 	mov r0, r5
 	str r1, [r6]
-	bl FUN_ov132_021491d4
+	bl _ZN9CUtilGame17getMatchTimeScaleEv
 	smull r1, r0, r4, r0
 	adds r2, r1, #0x800
 	adc r1, r0, #0
@@ -1212,11 +1212,11 @@ _01FF9610:
 	str r2, [r6, #4]
 	bl _ZN9CUtilGame15isTeamInOwnHalfEi
 	mov r0, r5
-	bl FUN_ov132_02149210
+	bl _ZN9CUtilGame15stepSlowMoTimerEv
 	cmp r0, #0
 	beq _01FF9690
 	mov r0, r5
-	bl FUN_ov132_021491fc
+	bl _ZN9CUtilGame19resetMatchTimeScaleEv
 _01FF9690:
 	ldrb r0, [r5, #0x3b5]
 	cmp r0, #0
@@ -1229,7 +1229,7 @@ _01FF9690:
 _01FF96B0: .word gPlayLoader
 _01FF96B4: .word 0x00001019
 _01FF96B8: .word gGameData
-_01FF96BC: .word unk_0209C120
+_01FF96BC: .word gMatchFrameTimer
 	arm_func_end _ZN9CUtilGame18setEventCameraModeEi
 
 	arm_func_start _ZN9CUtilGame14setEventUiModeEi
@@ -1249,7 +1249,7 @@ _ZN9CUtilGame14setEventUiModeEi: ; 0x01FF96C0
 	addeq r0, r1, r0
 	streq r0, [r5, #0x5c0]
 	ldmfd sp!, {r3, r4, r5, pc}
-_01FF96FC: .word unk_0209C120
+_01FF96FC: .word gMatchFrameTimer
 	arm_func_end _ZN9CUtilGame14setEventUiModeEi
 
 	arm_func_start FUN_01ff9700
@@ -2131,7 +2131,7 @@ _01FFA2E8:
 	mov r1, r10
 	mov r2, #8
 	mov r3, r10
-	bl FUN_ov132_02148d5c
+	bl _ZN9CUtilGame20setFieldScrollBoundsEiiii
 	add r0, r4, #0x200
 	strb r5, [r4, #0x348]
 	strb r5, [r4, #0x347]
@@ -2720,7 +2720,7 @@ _01FFABE4:
 	strb r7, [r4, #0x3b6]
 	bl _ZN9CUtilGame18setTacticsUiHiddenEi
 	mov r0, r4
-	bl FUN_ov132_021491b0
+	bl _ZN9CUtilGame21resetMatchClockFrozenEv
 	strb r7, [r4, #0x5b1]
 	add sp, sp, #0x18
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -3102,8 +3102,8 @@ FUN_01ffb144: ; 0x01FFB144
 _01FFB150: .word _ZN9CUtilGame17setMatchPlayStateEh
 	arm_func_end FUN_01ffb144
 
-	arm_func_start FUN_01ffb154
-FUN_01ffb154: ; 0x01FFB154
+	arm_func_start _ZN9CUtilGame20updateBallHolderStepEv
+_ZN9CUtilGame20updateBallHolderStepEv: ; 0x01FFB154
 	stmfd sp!, {r4, r5, r6, lr}
 	add r0, r0, #0x100
 	ldrsb r5, [r0, #0xa6]
@@ -3130,7 +3130,7 @@ _01FFB1A4:
 	mov r0, r5, lsl #0x18
 	mov r0, r0, asr #0x18
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_01ffb154
+	arm_func_end _ZN9CUtilGame20updateBallHolderStepEv
 
 	arm_func_start _ZN9CUtilGame22getSignedForwardOffsetEil
 _ZN9CUtilGame22getSignedForwardOffsetEil: ; 0x01FFB1B0
@@ -3885,8 +3885,8 @@ _01FFBBBC:
 _01FFBBE4: .word gLogicThink
 	arm_func_end FUN_01ffbaf4
 
-	arm_func_start FUN_01ffbbe8
-FUN_01ffbbe8: ; 0x01FFBBE8
+	arm_func_start _ZN9CUtilGame23refreshMatchDistanceMapEv
+_ZN9CUtilGame23refreshMatchDistanceMapEv: ; 0x01FFBBE8
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	bl _ZN9CUtilGame22invalidateOffsideLinesEv
@@ -3919,10 +3919,10 @@ _01FFBC4C:
 	blt _01FFBC04
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _01FFBC5C: .word gLogicThink
-	arm_func_end FUN_01ffbbe8
+	arm_func_end _ZN9CUtilGame23refreshMatchDistanceMapEv
 
-	arm_func_start FUN_01ffbc60
-FUN_01ffbc60: ; 0x01FFBC60
+	arm_func_start _ZN9CUtilGame18canUnitControlBallEP4Unit
+_ZN9CUtilGame18canUnitControlBallEP4Unit: ; 0x01FFBC60
 	stmfd sp!, {r3, r4, r5, lr}
 	movs r4, r1
 	mov r5, r0
@@ -3943,7 +3943,7 @@ FUN_01ffbc60: ; 0x01FFBC60
 	bl _ZN9CUtilGame21updateGoalkeeperThinkEP4Unit
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_01ffbc60
+	arm_func_end _ZN9CUtilGame18canUnitControlBallEP4Unit
 
 	arm_func_start FUN_01ffbcb0
 FUN_01ffbcb0: ; 0x01FFBCB0

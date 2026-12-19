@@ -2379,7 +2379,7 @@ _020BEBA4:
 	ldr r0, [r5]
 	beq _020BEBD8
 	mov r1, #1
-	bl FUN_ov132_0214a758
+	bl _ZN9CUtilGame20updateMatchFrameMainEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020BEBD8:
 	mov r1, r6
@@ -2425,7 +2425,7 @@ _020BEC3C:
 	mov r1, r6
 	mov r2, r6
 	mov r3, r6
-	bl FUN_ov132_02148d5c
+	bl _ZN9CUtilGame20setFieldScrollBoundsEiiii
 	mov r0, r4
 	bl FUN_ov1_020be758
 	ldr r0, [r5]
@@ -2952,15 +2952,15 @@ _020BF3B8:
 	ldr r4, _020BF4C0 ; 0x02099EF0
 	mov r1, r7
 	ldr r0, [r4]
-	bl FUN_ov132_02149258
+	bl _ZN9CUtilGame15setMatchEventIdEi
 	ldrb r1, [r6, #0x2e]
 	ldrb r0, [r6, #0x2f]
 	cmp r1, #1
 	bne _020BF448
 	ldr r0, [r4]
-	bl FUN_ov132_02149720
+	bl _ZN9CUtilGame20updateAwayEventQueueEv
 	ldr r0, [r4]
-	bl FUN_ov132_02149714
+	bl _ZN9CUtilGame17getAwayEventQueueEv
 	mov r5, r0
 	ldr r6, [r5, #0x28]
 	mov r8, #0
@@ -2981,9 +2981,9 @@ _020BF448:
 	cmp r0, #1
 	bne _020BF494
 	ldr r0, [r4]
-	bl FUN_ov132_021492b0
+	bl _ZN9CUtilGame20updateHomeEventQueueEv
 	ldr r0, [r4]
-	bl FUN_ov132_021492a4
+	bl _ZN9CUtilGame17getHomeEventQueueEv
 	mov r5, r0
 	ldr r6, [r5, #0x28]
 	mov r8, #0
@@ -4044,7 +4044,7 @@ _020C02E0:
 	str r7, [r8, #0x14]
 	ldr r0, [r5]
 	mov r1, r6
-	bl _ZN9CUtilGame18isMatchClockFrozenEv
+	bl _ZN9CUtilGame19setMatchClockFrozenEh
 	b _020C0338
 _020C030C:
 	mov r0, #0x3c
@@ -4262,7 +4262,7 @@ FUN_ov1_020c05e4: ; 0x020C05E4
 	ldr r1, _020C0664 ; 0x02099EF0
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov132_02149c88
+	bl _ZN9CUtilGame18getEventReplayFlagEv
 	cmp r0, #0
 	bne _020C0610
 	mov r0, r4
@@ -4544,7 +4544,7 @@ _020C09C4:
 	ldr r0, [r7]
 	mov r1, r5
 	beq _020C09EC
-	bl FUN_ov132_0214a758
+	bl _ZN9CUtilGame20updateMatchFrameMainEv
 	b _020C0A68
 _020C09EC:
 	bl _ZN9CUtilGame20resolveEncountBattleEi
@@ -4614,7 +4614,7 @@ FUN_ov1_020c0a98: ; 0x020C0A98
 	bne _020C0AE0
 	ldr r0, _020C0B40 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_01ff9524
+	bl _ZN9CUtilGame20updateMatchStateStepEv
 	cmp r0, #0
 	beq _020C0AE0
 	mov r0, r4
@@ -5687,7 +5687,7 @@ _020C1974:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
 _020C197C: .word ov1_020EAAA4
-_020C1980: .word unk_0209C120
+_020C1980: .word gMatchFrameTimer
 _020C1984: .word gUtilGame
 	arm_func_end FUN_ov1_020c1910
 
@@ -5722,7 +5722,7 @@ _020C19EC:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
 _020C19F4: .word ov1_020EAAA0
-_020C19F8: .word unk_0209C120
+_020C19F8: .word gMatchFrameTimer
 _020C19FC: .word gUtilGame
 	arm_func_end FUN_ov1_020c1988
 
@@ -6917,7 +6917,7 @@ _020C2A44:
 	bne _020C2A7C
 	ldr r0, [r7]
 	mov r1, r8
-	bl FUN_ov132_0214a98c
+	bl _ZN9CUtilGame25findNearestOpponentInConeEP4Unitlt
 _020C2A7C:
 	ldr r0, [r7]
 	mov r1, #1
@@ -6957,7 +6957,7 @@ _020C2AE8:
 	mov r1, #1
 	ldr r0, [r7]
 	movne r1, #0
-	bl FUN_ov132_0214a758
+	bl _ZN9CUtilGame20updateMatchFrameMainEv
 	ldr r0, [r7]
 	bl _ZN9CUtilGame19resetAllUnitSpritesEv
 	mov r1, #0
@@ -6974,7 +6974,7 @@ _020C2B30:
 	beq _020C2B48
 	ldr r0, [r7]
 	mov r1, r5
-	bl FUN_ov132_0214a98c
+	bl _ZN9CUtilGame25findNearestOpponentInConeEP4Unitlt
 _020C2B48:
 	ldr r0, [r7]
 	mov r1, #1
@@ -7793,7 +7793,7 @@ _020C3688:
 	mov r6, #0
 _020C368C:
 	ldr r0, [r4]
-	bl FUN_ov132_021491fc
+	bl _ZN9CUtilGame19resetMatchTimeScaleEv
 	ldr r0, _020C3770 ; =0x020A0640
 	mov r9, #0
 	ldrb r0, [r0, #0x1a]
@@ -9698,15 +9698,15 @@ _020C50E8:
 	mov r5, r0
 	ldrsb r1, [r5, #0x20]
 	ldr r0, [r4]
-	bl FUN_ov132_02149258
+	bl _ZN9CUtilGame15setMatchEventIdEi
 	ldrb r1, [r5, #0x2e]
 	ldrb r0, [r5, #0x2f]
 	cmp r1, #1
 	bne _020C51A4
 	ldr r0, [r4]
-	bl FUN_ov132_02149720
+	bl _ZN9CUtilGame20updateAwayEventQueueEv
 	ldr r0, [r4]
-	bl FUN_ov132_02149714
+	bl _ZN9CUtilGame17getAwayEventQueueEv
 	mov r5, r0
 	ldr r6, [r5, #0x28]
 	mov r7, #0
@@ -9727,9 +9727,9 @@ _020C51A4:
 	cmp r0, #1
 	bne _020C51F0
 	ldr r0, [r4]
-	bl FUN_ov132_021492b0
+	bl _ZN9CUtilGame20updateHomeEventQueueEv
 	ldr r0, [r4]
-	bl FUN_ov132_021492a4
+	bl _ZN9CUtilGame17getHomeEventQueueEv
 	mov r5, r0
 	ldr r6, [r5, #0x28]
 	mov r7, #0
@@ -12046,15 +12046,15 @@ _020C7234:
 	mov r5, r0
 	ldrsb r1, [r5, #0x20]
 	ldr r0, [r4]
-	bl FUN_ov132_02149258
+	bl _ZN9CUtilGame15setMatchEventIdEi
 	ldrb r1, [r5, #0x2e]
 	ldrb r0, [r5, #0x2f]
 	cmp r1, #1
 	bne _020C72FC
 	ldr r0, [r4]
-	bl FUN_ov132_02149720
+	bl _ZN9CUtilGame20updateAwayEventQueueEv
 	ldr r0, [r4]
-	bl FUN_ov132_02149714
+	bl _ZN9CUtilGame17getAwayEventQueueEv
 	mov r7, r0
 	ldr r9, [r7, #0x28]
 	mov r10, #0
@@ -12075,9 +12075,9 @@ _020C72FC:
 	cmp r0, #1
 	bne _020C7348
 	ldr r0, [r4]
-	bl FUN_ov132_021492b0
+	bl _ZN9CUtilGame20updateHomeEventQueueEv
 	ldr r0, [r4]
-	bl FUN_ov132_021492a4
+	bl _ZN9CUtilGame17getHomeEventQueueEv
 	mov r7, r0
 	ldr r9, [r7, #0x28]
 	mov r10, #0
@@ -18771,7 +18771,7 @@ FUN_ov1_020cc964: ; 0x020CC964
 	mov r1, r8
 	bl FUN_ov1_020e3b40
 	ldr r0, [r7]
-	bl FUN_ov132_02149260
+	bl _ZN9CUtilGame15getMatchEventIdEv
 	cmp r8, r0
 	bne _020CC9D0
 	ldr r0, [r7]
@@ -18789,15 +18789,15 @@ _020CC9D0:
 _020CC9D4:
 	ldr r0, [r7]
 	mov r1, r5
-	bl FUN_ov132_02149268
+	bl _ZN9CUtilGame18setMatchEventParamEi
 	b _020CCA38
 _020CC9E4:
 	ldr r0, [r7]
-	bl FUN_ov132_02149260
+	bl _ZN9CUtilGame15getMatchEventIdEv
 	cmn r0, #1
 	beq _020CCA30
 	ldr r0, [r7]
-	bl FUN_ov132_02149260
+	bl _ZN9CUtilGame15getMatchEventIdEv
 	mov r1, r0
 	ldr r0, [r4]
 	bl FUN_ov1_020e3b40
@@ -26718,13 +26718,13 @@ _020D3A5C:
 	cmp r1, #1
 	bne _020D3A88
 	ldr r0, [r4]
-	bl FUN_ov132_02149714
+	bl _ZN9CUtilGame17getAwayEventQueueEv
 	b _020D3A98
 _020D3A88:
 	cmp r0, #1
 	bne _020D3AB8
 	ldr r0, [r4]
-	bl FUN_ov132_021492a4
+	bl _ZN9CUtilGame17getHomeEventQueueEv
 _020D3A98:
 	ldr r1, [r0, #0x2c]
 	ldr r2, [r0, #0x28]
@@ -26742,7 +26742,7 @@ _020D3AB8:
 	ldr r0, [r4]
 	mov r1, r5
 	str r5, [r2]
-	bl FUN_ov132_02149258
+	bl _ZN9CUtilGame15setMatchEventIdEi
 	ldr r0, [r10, #4]
 	bl _ZN14CScreenManager14getCurSceneSubEv
 	cmp r0, #0x3b
@@ -26909,7 +26909,7 @@ _020D3D10:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r7, _020D3E40 ; 0x02099EF0
 	ldr r0, [r7]
-	bl FUN_ov132_02149260
+	bl _ZN9CUtilGame15getMatchEventIdEv
 	cmp r4, r0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r7]
@@ -26919,7 +26919,7 @@ _020D3D10:
 	cmp r1, #1
 	bne _020D3D9C
 	ldr r0, [r7]
-	bl FUN_ov132_02149714
+	bl _ZN9CUtilGame17getAwayEventQueueEv
 	ldr r3, [r0, #0x28]
 	mov r7, r5
 	cmp r3, #0
@@ -26941,7 +26941,7 @@ _020D3D9C:
 	cmp r0, #1
 	bne _020D3DE4
 	ldr r0, [r7]
-	bl FUN_ov132_021492a4
+	bl _ZN9CUtilGame17getHomeEventQueueEv
 	ldr r3, [r0, #0x28]
 	mov r7, r5
 	cmp r3, #0
@@ -26967,7 +26967,7 @@ _020D3DE4:
 	ldr r0, [r5]
 	mov r1, r4
 	str r4, [r2]
-	bl FUN_ov132_02149258
+	bl _ZN9CUtilGame15setMatchEventIdEi
 	ldr r0, [r6, #4]
 	bl _ZN14CScreenManager14getCurSceneSubEv
 	cmp r0, #0x3b
@@ -29056,13 +29056,13 @@ _020D5B2C:
 	cmp r0, #1
 	bne _020D5B54
 	ldr r0, [r4]
-	bl FUN_ov132_02149714
+	bl _ZN9CUtilGame17getAwayEventQueueEv
 	b _020D5B64
 _020D5B54:
 	cmp r1, #1
 	bne _020D5B68
 	ldr r0, [r4]
-	bl FUN_ov132_021492a4
+	bl _ZN9CUtilGame17getHomeEventQueueEv
 _020D5B64:
 	ldr r5, [r0, #0x28]
 _020D5B68:
@@ -29112,13 +29112,13 @@ _020D5BFC:
 	cmp r1, #1
 	bne _020D5C24
 	ldr r0, [r4]
-	bl FUN_ov132_02149714
+	bl _ZN9CUtilGame17getAwayEventQueueEv
 	b _020D5C34
 _020D5C24:
 	cmp r0, #1
 	bne _020D5C40
 	ldr r0, [r4]
-	bl FUN_ov132_021492a4
+	bl _ZN9CUtilGame17getHomeEventQueueEv
 _020D5C34:
 	ldr r1, [r0, #0x2c]
 	ldr r7, [r0, #0x28]
@@ -43255,7 +43255,7 @@ _020E201C:
 	mov r5, #8
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-	bl FUN_ov132_02149270
+	bl _ZN9CUtilGame18getMatchEventParamEv
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
 	b _020E215C

@@ -141,7 +141,7 @@ void _ZN9CUtilGame17updatePkTurnStateEv(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
 void _ZN9CUtilGame18getEventPacketDataEi(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
-void _ZN9CUtilGame18isMatchClockFrozenEv(void);
+void _ZN9CUtilGame19setMatchClockFrozenEh(void);
 void _ZN9CUtilGame18setShootChainBonusEs(void);
 void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
 void _ZN9CUtilGame19getMatchActionTimerEv(void);
@@ -2346,7 +2346,7 @@ f42_L1:
     mov r4, #1
     mov r0, r6
     mov r1, r4
-    bl _ZN9CUtilGame18isMatchClockFrozenEv
+    bl _ZN9CUtilGame19setMatchClockFrozenEh
     cmp r5, #1
     mov r0, r6
     bne f42_L2

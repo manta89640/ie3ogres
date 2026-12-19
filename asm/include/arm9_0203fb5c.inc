@@ -13,7 +13,7 @@
 .public unk_0209A884
 .public gPkSpotPos
 .public FX_Sqrt
-.public unk_020A06D8
+.public gMatchBattleCtrl
 .public _Z10IsSameTeamii
 .public gBall
 .public gFieldBounds

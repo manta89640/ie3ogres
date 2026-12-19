@@ -333,7 +333,7 @@
 .public _ZN9CUtilGame20launchCornerKickBallEv
 .public _ZN9CUtilGame24updateMatchHudAndEffectsEv
 .public _ZN9CUtilGame30updateDribblingBallPosIfMovingEP4Unit
-.public FUN_ov132_02148e5c
+.public _ZN9CUtilGame23calcBallSpinCurveParamsEllllPlS0_
 .public FX_Atan2Idx
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 .public _ZN4Unit10getTeamIdxEv
@@ -347,7 +347,7 @@
 .public _ZN4Unit13addFieldFlagsEt
 .public _ZN13STacticsState10getTeamIdxEv
 .public _ZN4Unit16removeFieldFlagsEt
-.public FUN_ov132_02149b0c
+.public _ZN9CUtilGame27resetFieldAndDefenseTargetsEv
 .public FUN_ov1_020e3b14
 .public _ZN4Unit14clearWaypointsEv
 .public _ZN9CUtilGame22updateMatchCameraFocusEv

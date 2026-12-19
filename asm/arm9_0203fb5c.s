@@ -37,8 +37,8 @@ _Z18ClampCoordToBoundsll: ; 0x0203FB5C
 _0203FBD0: .word FX_SinCosTable_
 	arm_func_end _Z18ClampCoordToBoundsll
 
-	arm_func_start FUN_0203fbd4
-FUN_0203fbd4: ; 0x0203FBD4
+	arm_func_start _Z21ReflectAngleInBounds2ti
+_Z21ReflectAngleInBounds2ti: ; 0x0203FBD4
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	mov r4, r1
@@ -78,7 +78,7 @@ FUN_0203fbd4: ; 0x0203FBD4
 	str r0, [r6, #0xc]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0203FC6C: .word FX_SinCosTable_
-	arm_func_end FUN_0203fbd4
+	arm_func_end _Z21ReflectAngleInBounds2ti
 
 	arm_func_start _Z16CalcMidpointFx32ll
 _Z16CalcMidpointFx32ll: ; 0x0203FC70
@@ -95,8 +95,8 @@ _0203FC88:
 	bx lr
 	arm_func_end _Z16CalcMidpointFx32ll
 
-	arm_func_start FUN_0203fc98
-FUN_0203fc98: ; 0x0203FC98
+	arm_func_start _Z23CalcSegmentCircleHitPosPK8FieldPosS1_S1_lPS_
+_Z23CalcSegmentCircleHitPosPK8FieldPosS1_S1_lPS_: ; 0x0203FC98
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0x20
 	mov r5, r1
@@ -184,7 +184,7 @@ _0203FCDC:
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0203FDEC: .word FX_SinCosTable_
-	arm_func_end FUN_0203fc98
+	arm_func_end _Z23CalcSegmentCircleHitPosPK8FieldPosS1_S1_lPS_
 
 	arm_func_start _Z20IsPointInsideGoalBoxll
 _Z20IsPointInsideGoalBoxll: ; 0x0203FDF0
@@ -432,15 +432,15 @@ _Z18GetOpponentTeamIdxP4Unit: ; 0x02040148
 	ldmfd sp!, {r3, pc}
 	arm_func_end _Z18GetOpponentTeamIdxP4Unit
 
-	arm_func_start FUN_02040158
-FUN_02040158: ; 0x02040158
+	arm_func_start _Z15GetGoalAreaRecti
+_Z15GetGoalAreaRecti: ; 0x02040158
 	cmp r0, #0
 	ldreq r0, _02040168 ; =0x0209A83C
 	ldrne r0, _0204016C ; =0x0209A82C
 	bx lr
 _02040168: .word gGoalAreaHome
 _0204016C: .word gGoalAreaAway
-	arm_func_end FUN_02040158
+	arm_func_end _Z15GetGoalAreaRecti
 
 	arm_func_start _Z17GetTeamGoalBoundsi
 _Z17GetTeamGoalBoundsi: ; 0x02040170
@@ -642,8 +642,8 @@ _Z18CalcStepAngleDeltaP8FieldPosS0_t: ; 0x020403D4
 	bx lr
 	arm_func_end _Z18CalcStepAngleDeltaP8FieldPosS0_t
 
-	arm_func_start FUN_020403f4
-FUN_020403f4: ; 0x020403F4
+	arm_func_start _Z17CalcMidpointAnglett
+_Z17CalcMidpointAnglett: ; 0x020403F4
 	cmp r0, r1
 	movhi r3, r1
 	movhi r1, r0
@@ -659,7 +659,7 @@ FUN_020403f4: ; 0x020403F4
 	moveq r0, r0, lsl #0x10
 	moveq r0, r0, lsr #0x10
 	bx lr
-	arm_func_end FUN_020403f4
+	arm_func_end _Z17CalcMidpointAnglett
 
 	arm_func_start _Z22ReflectAngleHorizontalti
 _Z22ReflectAngleHorizontalti: ; 0x02040430
@@ -686,8 +686,8 @@ _0204046C:
 _02040478: .word 0x00007FFF
 	arm_func_end _Z22ReflectAngleHorizontalti
 
-	arm_func_start FUN_0204047c
-FUN_0204047c: ; 0x0204047C
+	arm_func_start _Z19CalcSignedAngleDifftti
+_Z19CalcSignedAngleDifftti: ; 0x0204047C
 	add r0, r0, #0x10000
 	sub r0, r0, r1
 	mov r0, r0, lsl #0x10
@@ -705,14 +705,14 @@ _020404A8:
 	moveq r0, r0, lsl #0x10
 	moveq r0, r0, lsr #0x10
 	bx lr
-	arm_func_end FUN_0204047c
+	arm_func_end _Z19CalcSignedAngleDifftti
 
 	arm_func_start _Z23GetTeamCurrentGoalScorei
 _Z23GetTeamCurrentGoalScorei: ; 0x020404BC
 	ldr r1, _020404C8 ; =0x020A06D8
 	ldrb r0, [r1, r0]
 	bx lr
-_020404C8: .word unk_020A06D8
+_020404C8: .word gMatchBattleCtrl
 	arm_func_end _Z23GetTeamCurrentGoalScorei
 
 	arm_func_start _Z18InvalidateFieldPosPv
@@ -1124,8 +1124,8 @@ _020409C8:
 _020409D0: .word 0x00007FFF
 	arm_func_end _Z20IsAngleInSectorRangetttii
 
-	arm_func_start FUN_020409d4
-FUN_020409d4: ; 0x020409D4
+	arm_func_start _Z23CalcRayRectIntersectionPK8FieldPosS1_PK9FieldRectPS_
+_Z23CalcRayRectIntersectionPK8FieldPosS1_PK9FieldRectPS_: ; 0x020409D4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r8, r0
 	mov r5, r1
@@ -1169,7 +1169,7 @@ FUN_020409d4: ; 0x020409D4
 	str r5, [sp]
 	bl _Z20IsAngleInSectorRangetttii
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-	arm_func_end FUN_020409d4
+	arm_func_end _Z23CalcRayRectIntersectionPK8FieldPosS1_PK9FieldRectPS_
 
 	arm_func_start _Z17IsFieldPosInvalidPKv
 _Z17IsFieldPosInvalidPKv: ; 0x02040A80
@@ -1327,8 +1327,8 @@ _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl: ; 0x02040C34
 _02040C48: .word _Z21ClampAngleToHalfRanget
 	arm_func_end _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl
 
-	arm_func_start FUN_02040c4c
-FUN_02040c4c: ; 0x02040C4C
+	arm_func_start _Z21ClampPosToFieldRectExP8FieldPosPK9FieldRecti
+_Z21ClampPosToFieldRectExP8FieldPosPK9FieldRecti: ; 0x02040C4C
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -1431,7 +1431,7 @@ _02040DA8:
 _02040DC0:
 	mov r0, #1
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_02040c4c
+	arm_func_end _Z21ClampPosToFieldRectExP8FieldPosPK9FieldRecti
 
 	.data
 	.global unk_0208FF2C
