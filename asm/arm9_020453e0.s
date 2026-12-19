@@ -1373,12 +1373,12 @@ FUN_020463b8: ; 0x020463B8
 	bx lr
 	arm_func_end FUN_020463b8
 
-	arm_func_start FUN_020463c4
-FUN_020463c4: ; 0x020463C4
+	arm_func_start _Z25SetFieldSpriteOverlayFlagPvi
+_Z25SetFieldSpriteOverlayFlagPvi: ; 0x020463C4
 	add r0, r0, #0x5000
 	strb r1, [r0, #0xbd5]
 	bx lr
-	arm_func_end FUN_020463c4
+	arm_func_end _Z25SetFieldSpriteOverlayFlagPvi
 
 	arm_func_start FUN_020463d0
 FUN_020463d0: ; 0x020463D0

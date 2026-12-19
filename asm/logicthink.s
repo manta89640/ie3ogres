@@ -1585,8 +1585,8 @@ _ZN11CLogicThink22getCommandActionOffsetEi: ; 0x0204AF50
 	bx lr
 	arm_func_end _ZN11CLogicThink22getCommandActionOffsetEi
 
-	arm_func_start FUN_0204af64
-FUN_0204af64: ; 0x0204AF64
+	arm_func_start _Z20ClearFieldEffectListPv
+_Z20ClearFieldEffectListPv: ; 0x0204AF64
 	ldr r3, [r0, #0x810]
 	cmp r3, #0
 	moveq r0, #0
@@ -1599,10 +1599,10 @@ FUN_0204af64: ; 0x0204AF64
 	strb r2, [r3, r1]
 	mov r0, #1
 	bx lr
-	arm_func_end FUN_0204af64
+	arm_func_end _Z20ClearFieldEffectListPv
 
-	arm_func_start FUN_0204af94
-FUN_0204af94: ; 0x0204AF94
+	arm_func_start _Z20PlayFieldEffectAtPosPviii
+_Z20PlayFieldEffectAtPosPviii: ; 0x0204AF94
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, #0
 	mov r0, r1
@@ -1618,7 +1618,7 @@ FUN_0204af94: ; 0x0204AF94
 	movlo r0, #1
 	strloh r5, [r1, #0x32]
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_0204af94
+	arm_func_end _Z20PlayFieldEffectAtPosPviii
 
 	arm_func_start FUN_0204afd0
 FUN_0204afd0: ; 0x0204AFD0
@@ -5105,8 +5105,8 @@ _0204DEC0:
 	ldmfd sp!, {r3, pc}
 	arm_func_end _ZN11CLogicThink19getTeamRosterUnitNoEii
 
-	arm_func_start FUN_0204ded8
-FUN_0204ded8: ; 0x0204DED8
+	arm_func_start _Z19SetScriptMatchParamPvii
+_Z19SetScriptMatchParamPvii: ; 0x0204DED8
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r7, r2
 	mov r8, r1
@@ -5146,7 +5146,7 @@ _0204DF50:
 	blt _0204DF04
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_0204ded8
+	arm_func_end _Z19SetScriptMatchParamPvii
 
 	arm_func_start FUN_0204df64
 FUN_0204df64: ; 0x0204DF64

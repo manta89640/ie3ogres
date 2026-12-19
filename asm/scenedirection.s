@@ -437,7 +437,7 @@ _0203053C:
 	mov r1, #1
 	mov r0, r4
 	mov r2, r1
-	bl FUN_0203ba04
+	bl _Z21SceneDirTriggerEffectPvi
 _02030570:
 	add r0, r4, #0x4000
 	mov r1, #0
@@ -13300,8 +13300,8 @@ _0203B9FC: .word gUtilGame
 _0203BA00: .word gLogicThink
 	arm_func_end FUN_0203b888
 
-	arm_func_start FUN_0203ba04
-FUN_0203ba04: ; 0x0203BA04
+	arm_func_start _Z21SceneDirTriggerEffectPvi
+_Z21SceneDirTriggerEffectPvi: ; 0x0203BA04
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r10, r0
 	mov r11, r2
@@ -13432,10 +13432,10 @@ _0203BB94:
 _0203BBE4: .word gUtilGame
 _0203BBE8: .word gLogicThink
 _0203BBEC: .word g3DFieldSprite
-	arm_func_end FUN_0203ba04
+	arm_func_end _Z21SceneDirTriggerEffectPvi
 
-	arm_func_start FUN_0203bbf0
-FUN_0203bbf0: ; 0x0203BBF0
+	arm_func_start _Z21SceneDirCameraPresetAPviii
+_Z21SceneDirCameraPresetAPviii: ; 0x0203BBF0
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #8
 	ldr r5, _0203BD44 ; 0x02099EF0
@@ -13530,10 +13530,10 @@ _0203BD2C:
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0203BD44: .word gUtilGame
-	arm_func_end FUN_0203bbf0
+	arm_func_end _Z21SceneDirCameraPresetAPviii
 
-	arm_func_start FUN_0203bd48
-FUN_0203bd48: ; 0x0203BD48
+	arm_func_start _Z21SceneDirCameraPresetBPvi
+_Z21SceneDirCameraPresetBPvi: ; 0x0203BD48
 	stmfd sp!, {r4, lr}
 	add r2, r1, #2
 	cmp r2, #1
@@ -13571,10 +13571,10 @@ _0203BDA0:
 _0203BDC4:
 	mov r0, r2
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_0203bd48
+	arm_func_end _Z21SceneDirCameraPresetBPvi
 
-	arm_func_start FUN_0203bdcc
-FUN_0203bdcc: ; 0x0203BDCC
+	arm_func_start _Z21SceneDirCameraPresetCPvii
+_Z21SceneDirCameraPresetCPvii: ; 0x0203BDCC
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x14
 	ldr r6, _0203BF30 ; 0x02099EF0
@@ -13667,10 +13667,10 @@ _0203BF18:
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0203BF30: .word gUtilGame
-	arm_func_end FUN_0203bdcc
+	arm_func_end _Z21SceneDirCameraPresetCPvii
 
-	arm_func_start FUN_0203bf34
-FUN_0203bf34: ; 0x0203BF34
+	arm_func_start _Z21SceneDirCameraPresetDPvi
+_Z21SceneDirCameraPresetDPvi: ; 0x0203BF34
 	cmn r1, #1
 	ble _0203BF44
 	cmp r1, #0x16
@@ -13687,10 +13687,10 @@ _0203BF4C:
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_0203bf34
+	arm_func_end _Z21SceneDirCameraPresetDPvi
 
-	arm_func_start FUN_0203bf6c
-FUN_0203bf6c: ; 0x0203BF6C
+	arm_func_start _Z20SceneDirIsCameraBusyPv
+_Z20SceneDirIsCameraBusyPv: ; 0x0203BF6C
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0xc
 	ldr r4, _0203C224 ; 0x02099EF0
@@ -13877,10 +13877,10 @@ _0203C1F0:
 _0203C224: .word gUtilGame
 _0203C228: .word 0xB60B60B7
 _0203C22C: .word g3DFieldSprite
-	arm_func_end FUN_0203bf6c
+	arm_func_end _Z20SceneDirIsCameraBusyPv
 
-	arm_func_start FUN_0203c230
-FUN_0203c230: ; 0x0203C230
+	arm_func_start _Z18SceneDirCameraPanAPviii
+_Z18SceneDirCameraPanAPviii: ; 0x0203C230
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0xc
 	mov r8, #0
@@ -14002,10 +14002,10 @@ _0203C3EC: .word gFieldBounds
 _0203C3F0: .word gUtilGame
 _0203C3F4: .word 0x0000FFEF
 _0203C3F8: .word 0xB60B60B7
-	arm_func_end FUN_0203c230
+	arm_func_end _Z18SceneDirCameraPanAPviii
 
-	arm_func_start FUN_0203c3fc
-FUN_0203c3fc: ; 0x0203C3FC
+	arm_func_start _Z19SceneDirCameraMoveAPviii
+_Z19SceneDirCameraMoveAPviii: ; 0x0203C3FC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	ldr r4, _0203C4E0 ; 0x02099EF0
 	str r0, [sp]
@@ -14068,10 +14068,10 @@ _0203C4CC:
 	strb r1, [r2, #0x4c]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0203C4E0: .word gUtilGame
-	arm_func_end FUN_0203c3fc
+	arm_func_end _Z19SceneDirCameraMoveAPviii
 
-	arm_func_start FUN_0203c4e4
-FUN_0203c4e4: ; 0x0203C4E4
+	arm_func_start _Z19SceneDirCameraMoveBPviii
+_Z19SceneDirCameraMoveBPviii: ; 0x0203C4E4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x10
 	ldr r5, _0203C5D0 ; 0x02099EF0
@@ -14136,7 +14136,7 @@ _0203C5B8:
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0203C5D0: .word gUtilGame
-	arm_func_end FUN_0203c4e4
+	arm_func_end _Z19SceneDirCameraMoveBPviii
 
 	arm_func_start FUN_0203c5d4
 FUN_0203c5d4: ; 0x0203C5D4
@@ -14205,8 +14205,8 @@ _0203C6BC: .word gBall
 _0203C6C0: .word g3DFieldSprite
 	arm_func_end FUN_0203c5d4
 
-	arm_func_start FUN_0203c6c4
-FUN_0203c6c4: ; 0x0203C6C4
+	arm_func_start _Z23SceneDirCameraApplyMovePv
+_Z23SceneDirCameraApplyMovePv: ; 0x0203C6C4
 	cmn r1, #1
 	ble _0203C6D4
 	cmp r1, #0x16
@@ -14249,7 +14249,7 @@ _0203C730:
 	moveq r0, #1
 	bx lr
 _0203C758: .word gBall
-	arm_func_end FUN_0203c6c4
+	arm_func_end _Z23SceneDirCameraApplyMovePv
 
 	arm_func_start FUN_0203c75c
 FUN_0203c75c: ; 0x0203C75C
@@ -14410,8 +14410,8 @@ _0203C970:
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_0203c86c
 
-	arm_func_start FUN_0203c988
-FUN_0203c988: ; 0x0203C988
+	arm_func_start _Z19SceneDirCameraZoomAPvii
+_Z19SceneDirCameraZoomAPvii: ; 0x0203C988
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r7, _0203CA34 ; 0x02099EF0
 	mov r6, r0
@@ -14460,10 +14460,10 @@ _0203CA24:
 	blt _0203C9F4
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0203CA34: .word gUtilGame
-	arm_func_end FUN_0203c988
+	arm_func_end _Z19SceneDirCameraZoomAPvii
 
-	arm_func_start FUN_0203ca38
-FUN_0203ca38: ; 0x0203CA38
+	arm_func_start _Z19SceneDirCameraZoomBPvii
+_Z19SceneDirCameraZoomBPvii: ; 0x0203CA38
 	ldr r3, _0203CA80 ; 0x02099EF0
 	ldr r3, [r3]
 	cmp r3, #0
@@ -14484,10 +14484,10 @@ _0203CA68:
 	strh r3, [r0, #0xcc]
 	bx lr
 _0203CA80: .word gUtilGame
-	arm_func_end FUN_0203ca38
+	arm_func_end _Z19SceneDirCameraZoomBPvii
 
-	arm_func_start FUN_0203ca84
-FUN_0203ca84: ; 0x0203CA84
+	arm_func_start _Z23SceneDirCameraFocusUnitPvi
+_Z23SceneDirCameraFocusUnitPvi: ; 0x0203CA84
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r0, _0203CAB0 ; =gLogicThink
 	mov r5, r2
@@ -14500,10 +14500,10 @@ FUN_0203ca84: ; 0x0203CA84
 	strneh r1, [r0, #0x22]
 	ldmfd sp!, {r3, r4, r5, pc}
 _0203CAB0: .word gLogicThink
-	arm_func_end FUN_0203ca84
+	arm_func_end _Z23SceneDirCameraFocusUnitPvi
 
-	arm_func_start FUN_0203cab4
-FUN_0203cab4: ; 0x0203CAB4
+	arm_func_start _Z21SceneDirCameraTargetAPvi
+_Z21SceneDirCameraTargetAPvi: ; 0x0203CAB4
 	add r0, r0, #0x1000
 	cmp r1, #0
 	ldrb r1, [r0, #0x3c0]
@@ -14511,10 +14511,10 @@ FUN_0203cab4: ; 0x0203CAB4
 	orrne r1, r1, #1
 	strb r1, [r0, #0x3c0]
 	bx lr
-	arm_func_end FUN_0203cab4
+	arm_func_end _Z21SceneDirCameraTargetAPvi
 
-	arm_func_start FUN_0203cad0
-FUN_0203cad0: ; 0x0203CAD0
+	arm_func_start _Z21SceneDirCameraTargetBPvii
+_Z21SceneDirCameraTargetBPvii: ; 0x0203CAD0
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	add r12, r5, #0x1000
@@ -14551,17 +14551,17 @@ _0203CB40:
 	add r0, r5, #0x1000
 	str r1, [r0, #0x3c8]
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_0203cad0
+	arm_func_end _Z21SceneDirCameraTargetBPvii
 
-	arm_func_start FUN_0203cb5c
-FUN_0203cb5c: ; 0x0203CB5C
+	arm_func_start _Z21SceneDirCameraTargetCPvi
+_Z21SceneDirCameraTargetCPvi: ; 0x0203CB5C
 	add r0, r0, #0x1000
 	ldrb r0, [r0, #0x3c0]
 	tst r0, #4
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_0203cb5c
+	arm_func_end _Z21SceneDirCameraTargetCPvi
 
 	arm_func_start _ZN15CSceneDirection17setMatchSceneFlagEi
 _ZN15CSceneDirection17setMatchSceneFlagEi: ; 0x0203CB74
@@ -14574,18 +14574,18 @@ _ZN15CSceneDirection17setMatchSceneFlagEi: ; 0x0203CB74
 	bx lr
 	arm_func_end _ZN15CSceneDirection17setMatchSceneFlagEi
 
-	arm_func_start FUN_0203cb90
-FUN_0203cb90: ; 0x0203CB90
+	arm_func_start _Z21SceneDirGetCameraCtrlv
+_Z21SceneDirGetCameraCtrlv: ; 0x0203CB90
 	add r0, r0, #0x1000
 	ldrb r0, [r0, #0x3c0]
 	tst r0, #0x10
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_0203cb90
+	arm_func_end _Z21SceneDirGetCameraCtrlv
 
-	arm_func_start FUN_0203cba8
-FUN_0203cba8: ; 0x0203CBA8
+	arm_func_start _Z21SceneDirCameraTargetDPvi
+_Z21SceneDirCameraTargetDPvi: ; 0x0203CBA8
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r7, r0
 	mov r6, r1
@@ -14646,10 +14646,10 @@ _0203CC60:
 	blt _0203CC2C
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0203CC70: .word gUtilGame
-	arm_func_end FUN_0203cba8
+	arm_func_end _Z21SceneDirCameraTargetDPvi
 
-	arm_func_start FUN_0203cc74
-FUN_0203cc74: ; 0x0203CC74
+	arm_func_start _Z21SceneDirCameraTargetEPvi
+_Z21SceneDirCameraTargetEPvi: ; 0x0203CC74
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	ldr r4, _0203CD3C ; =0xFFFFD8F0
 	mov r6, r2
@@ -14707,7 +14707,7 @@ _0203CD2C:
 _0203CD3C: .word 0xFFFFD8F0
 _0203CD40: .word 0x00002710
 _0203CD44: .word gUtilGame
-	arm_func_end FUN_0203cc74
+	arm_func_end _Z21SceneDirCameraTargetEPvi
 
 	arm_func_start FUN_0203cd48
 FUN_0203cd48: ; 0x0203CD48
@@ -14748,8 +14748,8 @@ _0203CDBC: .word 0x0000FDFF
 _0203CDC0: .word 0x0000F9FF
 	arm_func_end FUN_0203cd48
 
-	arm_func_start FUN_0203cdc4
-FUN_0203cdc4: ; 0x0203CDC4
+	arm_func_start _Z18SceneDirCameraPanBPviii
+_Z18SceneDirCameraPanBPviii: ; 0x0203CDC4
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r7, #0
 	mov r6, r1
@@ -14848,10 +14848,10 @@ _0203CF24: .word gFieldBounds
 _0203CF28: .word gUtilGame
 _0203CF2C: .word 0xB60B60B7
 _0203CF30: .word FX_SinCosTable_
-	arm_func_end FUN_0203cdc4
+	arm_func_end _Z18SceneDirCameraPanBPviii
 
-	arm_func_start FUN_0203cf34
-FUN_0203cf34: ; 0x0203CF34
+	arm_func_start _Z18SceneDirCameraPanCPviii
+_Z18SceneDirCameraPanCPviii: ; 0x0203CF34
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	mov r7, r1
@@ -14888,10 +14888,10 @@ FUN_0203cf34: ; 0x0203CF34
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0203CFBC: .word gFieldBounds
 _0203CFC0: .word gUtilGame
-	arm_func_end FUN_0203cf34
+	arm_func_end _Z18SceneDirCameraPanCPviii
 
-	arm_func_start FUN_0203cfc4
-FUN_0203cfc4: ; 0x0203CFC4
+	arm_func_start _Z18SceneDirCameraPanDPvi
+_Z18SceneDirCameraPanDPvi: ; 0x0203CFC4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r7, r1
 	mov r6, r2
@@ -14942,10 +14942,10 @@ _0203D068:
 	blt _0203D02C
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0203D078: .word gUtilGame
-	arm_func_end FUN_0203cfc4
+	arm_func_end _Z18SceneDirCameraPanDPvi
 
-	arm_func_start FUN_0203d07c
-FUN_0203d07c: ; 0x0203D07C
+	arm_func_start _Z21SceneDirCameraEffectAPvii
+_Z21SceneDirCameraEffectAPvii: ; 0x0203D07C
 	stmfd sp!, {r4, lr}
 	add r2, r1, #2
 	cmp r2, #1
@@ -14983,10 +14983,10 @@ _0203D0D4:
 _0203D0F8:
 	mov r0, r2
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_0203d07c
+	arm_func_end _Z21SceneDirCameraEffectAPvii
 
-	arm_func_start FUN_0203d100
-FUN_0203d100: ; 0x0203D100
+	arm_func_start _Z21SceneDirCameraEffectBPvii
+_Z21SceneDirCameraEffectBPvii: ; 0x0203D100
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r8, r2
 	mov r4, r8, lsl #0x10
@@ -15114,10 +15114,10 @@ _0203D2C8:
 _0203D2D0: .word 0xB60B60B7
 _0203D2D4: .word gUtilGame
 _0203D2D8: .word 0x0000F7FF
-	arm_func_end FUN_0203d100
+	arm_func_end _Z21SceneDirCameraEffectBPvii
 
-	arm_func_start FUN_0203d2dc
-FUN_0203d2dc: ; 0x0203D2DC
+	arm_func_start _Z21SceneDirCameraEffectCPvii
+_Z21SceneDirCameraEffectCPvii: ; 0x0203D2DC
 	stmfd sp!, {r4, lr}
 	add r2, r1, #2
 	cmp r2, #1
@@ -15155,10 +15155,10 @@ _0203D334:
 _0203D358:
 	mov r0, r2
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_0203d2dc
+	arm_func_end _Z21SceneDirCameraEffectCPvii
 
-	arm_func_start FUN_0203d360
-FUN_0203d360: ; 0x0203D360
+	arm_func_start _Z21SceneDirCameraEffectDPvii
+_Z21SceneDirCameraEffectDPvii: ; 0x0203D360
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r4, r2
 	mov r9, r1
@@ -15251,7 +15251,7 @@ _0203D4A8:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0203D4B0: .word gUtilGame
 _0203D4B4: .word 0x0000DFFF
-	arm_func_end FUN_0203d360
+	arm_func_end _Z21SceneDirCameraEffectDPvii
 
 	arm_func_start FUN_0203d4b8
 FUN_0203d4b8: ; 0x0203D4B8
@@ -15277,8 +15277,8 @@ _0203D4F4:
 	bx lr
 	arm_func_end FUN_0203d4b8
 
-	arm_func_start FUN_0203d4fc
-FUN_0203d4fc: ; 0x0203D4FC
+	arm_func_start _Z20SceneDirPlayCutscenePvii
+_Z20SceneDirPlayCutscenePvii: ; 0x0203D4FC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #8
 	movs r4, r2
@@ -15430,10 +15430,10 @@ _0203D71C:
 _0203D728: .word gFieldBounds
 _0203D72C: .word gUtilGame
 _0203D730: .word gBall
-	arm_func_end FUN_0203d4fc
+	arm_func_end _Z20SceneDirPlayCutscenePvii
 
-	arm_func_start FUN_0203d734
-FUN_0203d734: ; 0x0203D734
+	arm_func_start _Z21SceneDirCameraEffectEPvii
+_Z21SceneDirCameraEffectEPvii: ; 0x0203D734
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r5, r2
 	mov r10, r0
@@ -15563,10 +15563,10 @@ _0203D8F4:
 _0203D908: .word 0x00000FAE
 _0203D90C: .word 0x88888889
 _0203D910: .word gUtilGame
-	arm_func_end FUN_0203d734
+	arm_func_end _Z21SceneDirCameraEffectEPvii
 
-	arm_func_start FUN_0203d914
-FUN_0203d914: ; 0x0203D914
+	arm_func_start _Z21SceneDirCameraEffectFPvii
+_Z21SceneDirCameraEffectFPvii: ; 0x0203D914
 	stmfd sp!, {r4, lr}
 	add r2, r1, #2
 	cmp r2, #1
@@ -15604,10 +15604,10 @@ _0203D96C:
 _0203D990:
 	mov r0, r2
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_0203d914
+	arm_func_end _Z21SceneDirCameraEffectFPvii
 
-	arm_func_start FUN_0203d998
-FUN_0203d998: ; 0x0203D998
+	arm_func_start _Z19SceneDirCameraShakePvii
+_Z19SceneDirCameraShakePvii: ; 0x0203D998
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0xc
 	mov r11, #0
@@ -15720,10 +15720,10 @@ _0203DAF8:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0203DB2C: .word gUtilGame
 _0203DB30: .word 0x0000BFFF
-	arm_func_end FUN_0203d998
+	arm_func_end _Z19SceneDirCameraShakePvii
 
-	arm_func_start FUN_0203db34
-FUN_0203db34: ; 0x0203DB34
+	arm_func_start _Z19SceneDirCameraResetPv
+_Z19SceneDirCameraResetPv: ; 0x0203DB34
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	mvn r3, #0x63
 	cmp r2, r3
@@ -15781,7 +15781,7 @@ _0203DBEC:
 	blt _0203DBBC
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0203DBFC: .word gUtilGame
-	arm_func_end FUN_0203db34
+	arm_func_end _Z19SceneDirCameraResetPv
 
 	arm_func_start _ZN15CSceneDirection16startMatchDialogEv
 _ZN15CSceneDirection16startMatchDialogEv: ; 0x0203DC00

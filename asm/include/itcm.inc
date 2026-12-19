@@ -168,7 +168,7 @@
 .public FUN_02071934
 .public FUN_020732d0
 .public FUN_020737d8
-.public FUN_020726c8
+.public _ZN11CLogicThink20getMatchRuleFlag26C8Ev
 .public _ZN9CUtilGame21hasActiveShootOrEventEii
 .public gTeamTacticsTable
 .public unk_0209BE4C

@@ -783,8 +783,8 @@
 .public _ZN10C3DSprFile10uploadPlttEiPvmhii
 .public _Z16DirectionToAngleh
 .public _ZN4Unit9getUnitIdEv
-.public FUN_02071c18
-.public FUN_02071bd8
+.public _ZN4Unit16getCommandSlotIdEi
+.public _ZN4Unit19getCommandSlotCountEv
 .public FUN_ov16_02117640
 .public FUN_ov16_02117390
 .public FUN_ov16_021172cc

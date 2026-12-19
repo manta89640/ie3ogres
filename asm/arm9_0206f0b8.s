@@ -3104,12 +3104,12 @@ _02071BD0: .word gAllocator
 _02071BD4: .word 0xAAAAAAAB
 	arm_func_end FUN_02071b24
 
-	arm_func_start FUN_02071bd8
-FUN_02071bd8: ; 0x02071BD8
+	arm_func_start _ZN4Unit19getCommandSlotCountEv
+_ZN4Unit19getCommandSlotCountEv: ; 0x02071BD8
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
-	bl FUN_02071c18
+	bl _ZN4Unit16getCommandSlotIdEi
 	cmp r4, r0
 	movhs r0, #0
 	ldmhsfd sp!, {r3, r4, r5, pc}
@@ -3123,13 +3123,13 @@ _02071C04:
 	add r0, r0, #0xc
 	blt _02071C04
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_02071bd8
+	arm_func_end _ZN4Unit19getCommandSlotCountEv
 
-	arm_func_start FUN_02071c18
-FUN_02071c18: ; 0x02071C18
+	arm_func_start _ZN4Unit16getCommandSlotIdEi
+_ZN4Unit16getCommandSlotIdEi: ; 0x02071C18
 	ldrb r0, [r0, #0x848]
 	bx lr
-	arm_func_end FUN_02071c18
+	arm_func_end _ZN4Unit16getCommandSlotIdEi
 
 	arm_func_start FUN_02071c20
 FUN_02071c20: ; 0x02071C20
@@ -3982,11 +3982,11 @@ _020726C0: .word gLogicThink
 _020726C4: .word gUnitMan
 	arm_func_end FUN_020725ac
 
-	arm_func_start FUN_020726c8
-FUN_020726c8: ; 0x020726C8
+	arm_func_start _ZN11CLogicThink20getMatchRuleFlag26C8Ev
+_ZN11CLogicThink20getMatchRuleFlag26C8Ev: ; 0x020726C8
 	strb r1, [r0, #0x882]
 	bx lr
-	arm_func_end FUN_020726c8
+	arm_func_end _ZN11CLogicThink20getMatchRuleFlag26C8Ev
 
 	arm_func_start FUN_020726d0
 FUN_020726d0: ; 0x020726D0

@@ -450,7 +450,7 @@
 .public FUN_ov131_02144838
 .public FUN_ov131_02143fb8
 .public FUN_ov131_02145554
-.public FUN_ov132_0215eab8
+.public _Z30ScriptCmdSetUnitAnimAndStaminaP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread23scriptStartTacticsEventEP12SScriptEventPl
 .public _ZN18CSceneScriptThread21scriptEndTacticsEventEP12SScriptEventPl
 .public _ZN18CSceneScriptThread21scriptWaitMatchDialogEP12SScriptEventPl
@@ -458,28 +458,28 @@
 .public FUN_ov131_02147cd8
 .public FUN_ov131_02147494
 .public FUN_ov131_021475a0
-.public FUN_ov132_0215cc78
-.public FUN_ov132_0215ce08
-.public FUN_ov132_0215d4b4
-.public FUN_ov132_0215d590
-.public FUN_ov132_0215dfd0
+.public _Z22ScriptCmdCameraPresetAP18CSceneScriptThreadP12SScriptEvent
+.public _Z22ScriptCmdCameraPresetBP18CSceneScriptThreadP12SScriptEvent
+.public _Z20ScriptCmdCameraMoveAP18CSceneScriptThreadP12SScriptEvent
+.public _Z20ScriptCmdCameraMoveBP18CSceneScriptThreadP12SScriptEvent
+.public _Z22ScriptCmdCameraTargetBP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02147944
-.public FUN_ov132_0215e4e4
-.public FUN_ov132_0215e624
-.public FUN_ov132_0215e964
+.public _Z22ScriptCmdCameraEffectAP18CSceneScriptThreadP12SScriptEvent
+.public _Z22ScriptCmdCameraEffectBP18CSceneScriptThreadP12SScriptEvent
+.public _Z22ScriptCmdCameraEffectCP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02147a6c
 .public FUN_ov131_02147af4
 .public FUN_ov131_0214835c
 .public _Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov132_0215f0ac
+.public _Z27ScriptCondEventPacketParamAP18CSceneScriptThreadP12SScriptEvent
 .public _Z26ScriptCondUnitStaminaCheckP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov132_0215b754
-.public FUN_ov132_0215b7ec
-.public FUN_ov132_0215b8a4
-.public FUN_ov132_0215bc9c
-.public FUN_ov132_0215bae0
-.public FUN_ov132_0215be1c
-.public FUN_ov132_0215bf94
+.public _Z25ScriptCondBallOwnerUnitNoP18CSceneScriptThreadP12SScriptEvent
+.public _Z26ScriptCondEventPacketFlagAP18CSceneScriptThreadP12SScriptEvent
+.public _Z26ScriptCondEventPacketFlagBP18CSceneScriptThreadP12SScriptEvent
+.public _Z26ScriptCondEventPacketFlagEP18CSceneScriptThreadP12SScriptEvent
+.public _Z26ScriptCondEventPacketFlagDP18CSceneScriptThreadP12SScriptEvent
+.public _Z28ScriptCondUnitPossessionSideP18CSceneScriptThreadP12SScriptEvent
+.public _Z27ScriptCmdSetUnitScriptStateP18CSceneScriptThreadP12SScriptEvent
 .public _Z24ScriptCondEncountCmdUsedP18CSceneScriptThreadP12SScriptEvent
 .public _Z24ScriptCondBallHolderUnitP18CSceneScriptThreadP12SScriptEvent
 .public _Z23ScriptCondEncountResultP18CSceneScriptThreadP12SScriptEvent
@@ -491,32 +491,32 @@
 .public FUN_ov131_02145b68
 .public _Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z25ScriptCondScoreComparisonP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov132_0215b608
+.public _Z21ScriptCondUnitOnPitchP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021469e4
 .public FUN_ov131_021464c4
 .public FUN_ov131_02146570
 .public FUN_ov131_021467bc
 .public _Z26ScriptCondTeamControlCheckP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021462a0
-.public FUN_ov132_0215c110
+.public _Z28ScriptCmdCheckUnitActiveSideP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021483f4
 .public FUN_ov131_02148464
-.public FUN_ov132_0215f1b4
-.public FUN_ov132_0215c8d4
-.public FUN_ov132_0215c264
+.public _Z25ScriptCmdSetUnitFacingDirP18CSceneScriptThreadP12SScriptEvent
+.public _Z25ScriptCmdSetUnitPitchSideP18CSceneScriptThreadP12SScriptEvent
+.public _Z23ScriptCmdCheckUnitByArgP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145e4c
 .public FUN_ov131_02146160
 .public _Z24ScriptCondTeamFeverCheckP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021484cc
-.public FUN_ov132_0215c330
-.public FUN_ov132_0215f2cc
-.public FUN_ov132_0215f3b4
-.public FUN_ov132_0215f428
-.public FUN_ov132_0215f49c
+.public _Z20ScriptCmdSetUnitPosAP18CSceneScriptThreadP12SScriptEvent
+.public _Z24ScriptCondSetPieceStateAP18CSceneScriptThreadP12SScriptEvent
+.public _Z24ScriptCondSetPieceStateBP18CSceneScriptThreadP12SScriptEvent
+.public _Z24ScriptCondMatchPlayStateP18CSceneScriptThreadP12SScriptEvent
+.public _Z29ScriptCmdSetFieldDisplayFlagsP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145d18
-.public FUN_ov132_0215bb9c
-.public FUN_ov132_0215bc1c
-.public FUN_ov132_0215f340
+.public _Z22ScriptCondShootResultAP18CSceneScriptThreadP12SScriptEvent
+.public _Z22ScriptCondShootResultBP18CSceneScriptThreadP12SScriptEvent
+.public _Z24ScriptCondSetPieceStateCP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145f04
 .public FUN_ov131_02148588
 .public FUN_ov131_02148600
@@ -525,9 +525,9 @@
 .public FUN_ov131_0214879c
 .public FUN_ov131_02148810
 .public _Z24ScriptCondScoreDiffCheckP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov132_0215d0e4
-.public FUN_ov132_0215f130
-.public FUN_ov132_0215ba2c
+.public _Z27ScriptCmdPositionMatchUnitsP18CSceneScriptThreadP12SScriptEvent
+.public _Z27ScriptCondEventPacketParamBP18CSceneScriptThreadP12SScriptEvent
+.public _Z26ScriptCondEventPacketFlagCP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145af8
 .public FUN_ov131_021457cc
 .public FUN_ov131_02145994
@@ -535,24 +535,24 @@
 .public _ZN18CSceneScriptThread26scriptIsEncountBothSpecialEP12SScriptEventPl
 .public FUN_ov131_0214622c
 .public FUN_ov131_02145648
-.public FUN_ov132_0215c9a4
-.public FUN_ov132_0215ee50
+.public _Z26ScriptCmdSetUnitScriptFlagP18CSceneScriptThreadP12SScriptEvent
+.public _Z26ScriptCmdClearFieldEffectsP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145f7c
-.public FUN_ov132_0215bd58
+.public _Z25ScriptCondTeamGoalHistoryP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02146974
-.public FUN_ov132_0215f24c
+.public _Z23ScriptCmdGiveBallToUnitP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145754
 .public FUN_ov131_02146da8
 .public FUN_ov131_02146cbc
 .public _Z24ScriptCondMatchHalfCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z25ScriptCondMatchTimerCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov132_0215c83c
-.public FUN_ov132_0215ca34
+.public _Z27ScriptCmdCheckTeamFormationP18CSceneScriptThreadP12SScriptEvent
+.public _Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent
 .public _Z24ScriptCondUserScoreCheckP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov132_0215eec8
+.public _Z24ScriptCondUnitHasCommandP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021468a0
-.public FUN_ov132_0215ec7c
+.public _Z24ScriptCmdPlayFieldEffectP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02146d30
 .public FUN_ov131_02146e20
 .public FUN_ov131_02148894
@@ -565,7 +565,7 @@
 .public _Z23ScriptCondBallZoneCheckP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread25scriptSetTeamTacticsStateEP12SScriptEventPl
 .public FUN_ov131_021472a0
-.public FUN_ov132_0215c3c4
+.public _Z20ScriptCmdSetUnitPosBP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021471a0
 .public FUN_ov131_0214891c
 .public FUN_ov131_021489cc
@@ -583,12 +583,12 @@
 .public FUN_ov131_02148bbc
 .public FUN_ov131_02146e94
 .public FUN_ov131_02148c30
-.public FUN_ov132_0215eda8
+.public _Z28ScriptCmdStopUnitFieldEffectP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145cb4
-.public FUN_ov132_0215f5bc
-.public FUN_ov132_0215c5e0
-.public FUN_ov132_0215c478
-.public FUN_ov132_0215c52c
+.public _Z23ScriptCondMatchRuleFlagP18CSceneScriptThreadP12SScriptEvent
+.public _Z22ScriptCmdSetUnitMotionP18CSceneScriptThreadP12SScriptEvent
+.public _Z20ScriptCmdSetUnitDirAP18CSceneScriptThreadP12SScriptEvent
+.public _Z20ScriptCmdSetUnitDirBP18CSceneScriptThreadP12SScriptEvent
 .public _Z26ScriptCondEncountTypeMatchP18CSceneScriptThreadP12SScriptEvent
 .public _Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145888
@@ -603,38 +603,38 @@
 .public FUN_ov131_02145c40
 .public FUN_ov131_02148e88
 .public FUN_ov131_02148f04
-.public FUN_ov132_0215f630
-.public FUN_ov132_0215f538
-.public FUN_ov132_0215c6ac
-.public FUN_ov132_0215c7c4
-.public FUN_ov132_0215f6b8
-.public FUN_ov132_0215b69c
+.public _Z24ScriptCmdSetMatchFlag3B4P18CSceneScriptThreadP12SScriptEvent
+.public _Z27ScriptCmdSetFieldSpriteFlagP18CSceneScriptThreadP12SScriptEvent
+.public _Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent
+.public _Z27ScriptCmdSetTacticsUiHiddenP18CSceneScriptThreadP12SScriptEvent
+.public _Z24ScriptCmdSetMatchFlag3B6P18CSceneScriptThreadP12SScriptEvent
+.public _Z27ScriptCondShootRecordActiveP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02147400
 .public FUN_ov131_02147528
-.public FUN_ov132_0215f740
-.public FUN_ov132_0215f7b8
+.public _Z27ScriptCondActiveTacticsTeamP18CSceneScriptThreadP12SScriptEvent
+.public _Z24ScriptCondTacticsCmdInfoP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread24scriptGetTacticsUserSideEP12SScriptEventPl
 .public _ZN18CSceneScriptThread26scriptGetBallTeamShootFlagEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptGetKeeperShootFlagEP12SScriptEventPl
 .public FUN_ov131_02147630
-.public FUN_ov132_0215cf08
-.public FUN_ov132_0215d734
-.public FUN_ov132_0215d698
-.public FUN_ov132_0215d974
-.public FUN_ov132_0215da48
-.public FUN_ov132_0215db1c
-.public FUN_ov132_0215dd70
-.public FUN_ov132_0215df48
-.public FUN_ov132_0215cf9c
-.public FUN_ov132_0215ea30
-.public FUN_ov132_0215e10c
-.public FUN_ov132_0215e094
-.public FUN_ov132_0215e188
-.public FUN_ov132_0215e6fc
-.public FUN_ov132_0215e248
-.public FUN_ov132_0215e300
-.public FUN_ov132_0215e3c0
-.public FUN_ov132_0215e468
+.public _Z23ScriptCmdCameraWaitDoneP18CSceneScriptThreadP12SScriptEvent
+.public _Z20ScriptCmdCameraZoomBP18CSceneScriptThreadP12SScriptEvent
+.public _Z20ScriptCmdCameraZoomAP18CSceneScriptThreadP12SScriptEvent
+.public _Z25ScriptCmdSetCameraOffsetAP18CSceneScriptThreadP12SScriptEvent
+.public _Z25ScriptCmdSetCameraOffsetBP18CSceneScriptThreadP12SScriptEvent
+.public _Z25ScriptCmdSetBallScriptPosP18CSceneScriptThreadP12SScriptEvent
+.public _Z27ScriptCmdSetUnitCameraFocusP18CSceneScriptThreadP12SScriptEvent
+.public _Z22ScriptCmdCameraTargetAP18CSceneScriptThreadP12SScriptEvent
+.public _Z26ScriptCmdSetMatchHudActiveP18CSceneScriptThreadP12SScriptEvent
+.public _Z26ScriptCmdCheckEncountEventP18CSceneScriptThreadP12SScriptEvent
+.public _Z22ScriptCmdCameraTargetDP18CSceneScriptThreadP12SScriptEvent
+.public _Z22ScriptCmdCameraTargetCP18CSceneScriptThreadP12SScriptEvent
+.public _Z19ScriptCmdCameraPanAP18CSceneScriptThreadP12SScriptEvent
+.public _Z26ScriptCmdPlayMatchCutsceneP18CSceneScriptThreadP12SScriptEvent
+.public _Z19ScriptCmdCameraPanBP18CSceneScriptThreadP12SScriptEvent
+.public _Z19ScriptCmdCameraPanCP18CSceneScriptThreadP12SScriptEvent
+.public _Z19ScriptCmdCameraPanDP18CSceneScriptThreadP12SScriptEvent
+.public _Z19ScriptCmdCameraPanEP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021478c8
 .public _Z24ScriptCondTacticsActiveAP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread22scriptIsDefenseTacticsEP12SScriptEventPl
@@ -644,19 +644,19 @@
 .public FUN_ov131_021482dc
 .public FUN_ov131_02147b58
 .public _ZN18CSceneScriptThread24scriptSetEventCameraFlagEP12SScriptEventPl
-.public FUN_ov132_0215d7c0
-.public FUN_ov132_0215d8bc
-.public FUN_ov132_0215d844
+.public _Z20ScriptCmdCameraShakeP18CSceneScriptThreadP12SScriptEvent
+.public _Z23ScriptCmdSetMatchSlowMoP18CSceneScriptThreadP12SScriptEvent
+.public _Z20ScriptCmdCameraResetP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02147bf4
 .public _ZN18CSceneScriptThread24scriptIsPrevShootResult5EP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptGetAntiShootOutcomeEP12SScriptEventPl
 .public FUN_ov131_02146bc4
 .public FUN_ov131_02146c40
-.public FUN_ov132_0215ebe8
+.public _Z27ScriptCmdTriggerDirectionFxP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02148048
 .public FUN_ov131_021480ec
 .public FUN_ov131_0214818c
-.public FUN_ov132_0215b964
+.public _Z25ScriptCondLastCommandInfoP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021481fc
 .public AntiPiracyCheck
 .public _ZN18CSceneScriptThread22scriptSetDirectionFlagEP12SScriptEventPl
@@ -14532,7 +14532,7 @@ FUN_ov16_0210a318: ; 0x0210A318
 	strb r0, [r6, #0xb]
 	ldr r1, [sp]
 	mov r0, r7
-	bl FUN_ov16_0210c768
+	bl _Z17GetScriptUnitRefBPvi
 	mov r2, r0
 	mov r1, r2, lsl #0x10
 	ldr r0, _0210A3A0 ; =gLogicThink
@@ -17144,8 +17144,8 @@ FUN_ov16_0210c6dc: ; 0x0210C6DC
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov16_0210c6dc
 
-	arm_func_start FUN_ov16_0210c748
-FUN_ov16_0210c748: ; 0x0210C748
+	arm_func_start _Z17GetScriptUnitRefAPvi
+_Z17GetScriptUnitRefAPvi: ; 0x0210C748
 	stmfd sp!, {r3, lr}
 	cmp r1, #0
 	moveq r0, #0
@@ -17154,10 +17154,10 @@ FUN_ov16_0210c748: ; 0x0210C748
 	bl _Z14GetUnitTeamIdxP4Unit
 	bl _Z10IsUserTeami
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov16_0210c748
+	arm_func_end _Z17GetScriptUnitRefAPvi
 
-	arm_func_start FUN_ov16_0210c768
-FUN_ov16_0210c768: ; 0x0210C768
+	arm_func_start _Z17GetScriptUnitRefBPvi
+_Z17GetScriptUnitRefBPvi: ; 0x0210C768
 	stmfd sp!, {r4, lr}
 	ldr r0, _0210C7D4 ; =0x020A0640
 	mov r4, r1
@@ -17191,7 +17191,7 @@ _0210C7CC:
 _0210C7D4: .word gGameData
 _0210C7D8: .word gUtilGame
 _0210C7DC: .word gActiveUnitMan
-	arm_func_end FUN_ov16_0210c768
+	arm_func_end _Z17GetScriptUnitRefBPvi
 
 	arm_func_start _Z25FindActiveUnitByScriptArgPvi
 _Z25FindActiveUnitByScriptArgPvi: ; 0x0210C7E0
@@ -18749,7 +18749,7 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov131_02145554
 	.word 0
-	.word FUN_ov132_0215eab8
+	.word _Z30ScriptCmdSetUnitAnimAndStaminaP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptStartTacticsEventEP12SScriptEventPl
 	.word 0
@@ -18816,15 +18816,15 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov131_021475a0
 	.word 0
-	.word FUN_ov132_0215cc78
+	.word _Z22ScriptCmdCameraPresetAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215ce08
+	.word _Z22ScriptCmdCameraPresetBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215d4b4
+	.word _Z20ScriptCmdCameraMoveAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215d590
+	.word _Z20ScriptCmdCameraMoveBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215dfd0
+	.word _Z22ScriptCmdCameraTargetBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov16_02105bb8
 	.word 0
@@ -18842,11 +18842,11 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov131_02147944
 	.word 0
-	.word FUN_ov132_0215e4e4
+	.word _Z22ScriptCmdCameraEffectAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215e624
+	.word _Z22ScriptCmdCameraEffectBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215e964
+	.word _Z22ScriptCmdCameraEffectCP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02147a6c
 	.word 0
@@ -18866,23 +18866,23 @@ ov16_021192C4:
 	.word 0
 	.word _Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215f0ac
+	.word _Z27ScriptCondEventPacketParamAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word _Z26ScriptCondUnitStaminaCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215b754
+	.word _Z25ScriptCondBallOwnerUnitNoP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215b7ec
+	.word _Z26ScriptCondEventPacketFlagAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215b8a4
+	.word _Z26ScriptCondEventPacketFlagBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215bc9c
+	.word _Z26ScriptCondEventPacketFlagEP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215bae0
+	.word _Z26ScriptCondEventPacketFlagDP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215be1c
+	.word _Z28ScriptCondUnitPossessionSideP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215bf94
+	.word _Z27ScriptCmdSetUnitScriptStateP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word _Z24ScriptCondEncountCmdUsedP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -18908,7 +18908,7 @@ ov16_021192C4:
 	.word 0
 	.word _Z25ScriptCondScoreComparisonP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215b608
+	.word _Z21ScriptCondUnitOnPitchP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_021469e4
 	.word 0
@@ -18932,17 +18932,17 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov16_0210ad74
 	.word 0
-	.word FUN_ov132_0215c110
+	.word _Z28ScriptCmdCheckUnitActiveSideP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_021483f4
 	.word 0
 	.word FUN_ov131_02148464
 	.word 0
-	.word FUN_ov132_0215f1b4
+	.word _Z25ScriptCmdSetUnitFacingDirP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215c8d4
+	.word _Z25ScriptCmdSetUnitPitchSideP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215c264
+	.word _Z23ScriptCmdCheckUnitByArgP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02145e4c
 	.word 0
@@ -18952,23 +18952,23 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_021484cc
 	.word 0
-	.word FUN_ov132_0215c330
+	.word _Z20ScriptCmdSetUnitPosAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215f2cc
+	.word _Z24ScriptCondSetPieceStateAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215f3b4
+	.word _Z24ScriptCondSetPieceStateBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215f428
+	.word _Z24ScriptCondMatchPlayStateP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215f49c
+	.word _Z29ScriptCmdSetFieldDisplayFlagsP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02145d18
 	.word 0
-	.word FUN_ov132_0215bb9c
+	.word _Z22ScriptCondShootResultAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215bc1c
+	.word _Z22ScriptCondShootResultBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215f340
+	.word _Z24ScriptCondSetPieceStateCP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02145f04
 	.word 0
@@ -19012,11 +19012,11 @@ ov16_021192C4:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov132_0215d0e4
+	.word _Z27ScriptCmdPositionMatchUnitsP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215f130
+	.word _Z27ScriptCondEventPacketParamBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215ba2c
+	.word _Z26ScriptCondEventPacketFlagCP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02145af8
 	.word 0
@@ -19034,17 +19034,17 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_02145648
 	.word 0
-	.word FUN_ov132_0215c9a4
+	.word _Z26ScriptCmdSetUnitScriptFlagP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215ee50
+	.word _Z26ScriptCmdClearFieldEffectsP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02145f7c
 	.word 0
-	.word FUN_ov132_0215bd58
+	.word _Z25ScriptCondTeamGoalHistoryP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02146974
 	.word 0
-	.word FUN_ov132_0215f24c
+	.word _Z23ScriptCmdGiveBallToUnitP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word 0
 	.word 0
@@ -19064,17 +19064,17 @@ ov16_021192C4:
 	.word 0
 	.word _Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215c83c
+	.word _Z27ScriptCmdCheckTeamFormationP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215ca34
+	.word _Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word _Z24ScriptCondUserScoreCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215eec8
+	.word _Z24ScriptCondUnitHasCommandP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_021468a0
 	.word 0
-	.word FUN_ov132_0215ec7c
+	.word _Z24ScriptCmdPlayFieldEffectP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov16_02109060
 	.word 0
@@ -19124,7 +19124,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_021472a0
 	.word 0
-	.word FUN_ov132_0215c3c4
+	.word _Z20ScriptCmdSetUnitPosBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_021471a0
 	.word 0
@@ -19186,7 +19186,7 @@ ov16_021192C4:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov132_0215eda8
+	.word _Z28ScriptCmdStopUnitFieldEffectP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02145cb4
 	.word 0
@@ -19196,13 +19196,13 @@ ov16_021192C4:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov132_0215f5bc
+	.word _Z23ScriptCondMatchRuleFlagP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215c5e0
+	.word _Z22ScriptCmdSetUnitMotionP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215c478
+	.word _Z20ScriptCmdSetUnitDirAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215c52c
+	.word _Z20ScriptCmdSetUnitDirBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word 0
 	.word 0
@@ -19306,31 +19306,31 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov16_021098bc
 	.word 0
-	.word FUN_ov132_0215f630
+	.word _Z24ScriptCmdSetMatchFlag3B4P18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov16_0210b478
 	.word 0
-	.word FUN_ov132_0215f538
+	.word _Z27ScriptCmdSetFieldSpriteFlagP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215c6ac
+	.word _Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215c7c4
+	.word _Z27ScriptCmdSetTacticsUiHiddenP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov16_0210acdc
 	.word 0
 	.word FUN_ov16_0210a934
 	.word 0
-	.word FUN_ov132_0215f6b8
+	.word _Z24ScriptCmdSetMatchFlag3B6P18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215b69c
+	.word _Z27ScriptCondShootRecordActiveP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02147400
 	.word 0
 	.word FUN_ov131_02147528
 	.word 0
-	.word FUN_ov132_0215f740
+	.word _Z27ScriptCondActiveTacticsTeamP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215f7b8
+	.word _Z24ScriptCondTacticsCmdInfoP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptGetTacticsUserSideEP12SScriptEventPl
 	.word 0
@@ -19342,41 +19342,41 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov16_0210bca4
 	.word 0
-	.word FUN_ov132_0215cf08
+	.word _Z23ScriptCmdCameraWaitDoneP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215d734
+	.word _Z20ScriptCmdCameraZoomBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215d698
+	.word _Z20ScriptCmdCameraZoomAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215d974
+	.word _Z25ScriptCmdSetCameraOffsetAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215da48
+	.word _Z25ScriptCmdSetCameraOffsetBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215db1c
+	.word _Z25ScriptCmdSetBallScriptPosP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215dd70
+	.word _Z27ScriptCmdSetUnitCameraFocusP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215df48
+	.word _Z22ScriptCmdCameraTargetAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215cf9c
+	.word _Z26ScriptCmdSetMatchHudActiveP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215ea30
+	.word _Z26ScriptCmdCheckEncountEventP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215e10c
+	.word _Z22ScriptCmdCameraTargetDP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215e094
+	.word _Z22ScriptCmdCameraTargetCP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215e188
+	.word _Z19ScriptCmdCameraPanAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215e6fc
+	.word _Z26ScriptCmdPlayMatchCutsceneP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215e248
+	.word _Z19ScriptCmdCameraPanBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215e300
+	.word _Z19ScriptCmdCameraPanCP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215e3c0
+	.word _Z19ScriptCmdCameraPanDP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215e468
+	.word _Z19ScriptCmdCameraPanEP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word 0
 	.word 0
@@ -19404,11 +19404,11 @@ ov16_021192C4:
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptSetEventCameraFlagEP12SScriptEventPl
 	.word 0
-	.word FUN_ov132_0215d7c0
+	.word _Z20ScriptCmdCameraShakeP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215d8bc
+	.word _Z23ScriptCmdSetMatchSlowMoP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215d844
+	.word _Z20ScriptCmdCameraResetP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02147bf4
 	.word 0
@@ -19422,7 +19422,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov16_0210b888
 	.word 0
-	.word FUN_ov132_0215ebe8
+	.word _Z27ScriptCmdTriggerDirectionFxP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02148048
 	.word 0
@@ -19432,7 +19432,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_0214818c
 	.word 0
-	.word FUN_ov132_0215b964
+	.word _Z25ScriptCondLastCommandInfoP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_021481fc
 	.word 0

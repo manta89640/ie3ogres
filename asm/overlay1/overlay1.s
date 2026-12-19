@@ -45529,7 +45529,7 @@ _020E3F44:
 	mov r9, r0
 	mov r0, r4
 	ldrsh r6, [r6, #0x22]
-	bl FUN_02071c18
+	bl _ZN4Unit16getCommandSlotIdEi
 	mov r10, r0
 	mov r11, #0
 	mov r7, r11
@@ -45538,7 +45538,7 @@ _020E3F44:
 _020E3FD4:
 	mov r0, r4
 	and r1, r7, #0xff
-	bl FUN_02071bd8
+	bl _ZN4Unit19getCommandSlotCountEv
 	ldrsh r1, [r0]
 	ldrsh r3, [r0, #2]
 	ldrsh r2, [r0, #4]

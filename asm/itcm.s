@@ -2843,7 +2843,7 @@ _01FFAD00:
 	str r7, [r5, #0x274]
 	mov r0, r8
 	mov r1, r7
-	bl FUN_020726c8
+	bl _ZN11CLogicThink20getMatchRuleFlag26C8Ev
 	strb r7, [r8, #0x885]
 	strb r7, [r8, #0x886]
 	strb r7, [r5, #0x2d8]
