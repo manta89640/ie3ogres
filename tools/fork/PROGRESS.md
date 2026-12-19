@@ -74,3 +74,5 @@
 | 2026-12-19 | overlay126/overlay126.s (Hissatsu Command Availability & Encount Start) | match: 7/8 functions matched 100% in pure C++ (`collectAvailableCommands`, `hasAnyCommandInMode`, `hasAnyUsableCommand`, `allocCommandEventState`, `getCurrentCommandEventState`, `updateCommandEventState`, `isUnitInSkillZone`; `startEncountBattle` 1124B under NONMATCHING) | decompile CUtilGameCommands.cpp |
 
 | 2026-12-19 | overlay126/overlay126.s (BallState & Command Validation) | match: 17/17 functions matched 100% in pure C++ in `BallState.cpp`; 2/2 functions in `CUtilGameCommandCheck.cpp` under NONMATCHING | decompile BallState.cpp and CUtilGameCommandCheck.cpp |
+
+| 2026-12-19 | overlay126/overlay126.s (Pass Range, Ball Targeting & Dribble Control) | match: 9/11 functions matched 100% in pure C++ (`getUnitPassRange`, `getHomePassRange`, `getAwayPassRange`, `isPosInPlayableBallArea`, `hasBallTargetPos`, `findNearestUnitToBall`, `markOpponentBallTouch`, `updateDribblingBallPosIfMoving`, `resumeShootAfterDeflect`; 2 under NONMATCHING) | decompile CUtilGameBallControl.cpp |

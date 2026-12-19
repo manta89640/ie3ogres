@@ -51,7 +51,7 @@
 .public _ZN4Unit14getThinkActionEv
 .public _Z19IsWirelessMatchModev
 .public gWirelessUtil
-.public FUN_01ffba80
+.public _ZN9CUtilGame14calcApproxDistEll
 .public _ZN9CUtilGame18getThinkUnitBySlotEi
 .public FUN_ov1_020e3b54
 .public _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
@@ -66,7 +66,7 @@
 .public _ZN9CUtilGame16hasBallTargetPosEP9BallState
 .public FUN_ov126_0212d4b4
 .public FUN_01ff9578
-.public FUN_ov126_0212d500
+.public _ZN9CUtilGame25isBallGroundTypeCatchableEh
 .public _Z16AreUnitsSameTeamP4UnitS0_
 .public _ZN9CUtilGame10isSameUnitEP4UnitS1_
 .public _ZN4Unit14isActionLockedEv
@@ -129,7 +129,7 @@
 .public _ZN9CUtilGame23collectActiveMatchUnitsEP4UnitPtimi
 .public _ZN11CLogicThink14sortUnitIdListEPtiii
 .public FUN_01ffb1c0
-.public FUN_ov126_0212f36c
+.public _ZN9CUtilGame16getUnitPassRangeEP4Unit
 .public FUN_0203fb5c
 .public MI_CpuCopy8
 .public FUN_ov126_0212cbdc
@@ -271,7 +271,7 @@
 .public _ZN13EncountRecord17matchesResultSideEi
 .public _ZN9CUtilGame16assignBallToUnitEiiiii
 .public _ZN9CUtilGame25createForcedEncountResultEaah
-.public FUN_ov126_0212f790
+.public _ZN9CUtilGame21markOpponentBallTouchEP4UnitS1_P9BallState
 .public _ZN9CUtilGame18recordPkKickResultEi
 .public FUN_01ff8758
 .public _ZN9BallState12setNoArcFlagEh
@@ -299,7 +299,7 @@
 .public FUN_020409d4
 .public FUN_020403f4
 .public _ZN11CLogicThink22getCommandActionOffsetEi
-.public FUN_ov126_0212f398
+.public _ZN9CUtilGame16getHomePassRangeEv
 .public _Z18IsCoordInFieldRectllPK9FieldRect
 .public _Z20NotifyMatchBallEventi
 .public FUN_02074734
@@ -340,7 +340,7 @@
 .public FUN_0204053c
 .public _ZN9CUtilGame20getUnitPositionGroupEP4Unit
 .public FUN_02040430
-.public FUN_02040840
+.public _Z14IsPosInGoalNetlll
 .public FUN_ov1_020e3cd0
 .public _ZN9BallState13setBallFlag10Ei
 .public _ZN9BallState14setShootFlag40Ei

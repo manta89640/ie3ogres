@@ -544,7 +544,7 @@ _01FF8CD8:
 	ldr r1, _01FF9374 ; =0x0209A2C0
 	mov r0, r10
 	ldrb r1, [r1, #0x58]
-	bl FUN_ov126_0212d500
+	bl _ZN9CUtilGame25isBallGroundTypeCatchableEh
 	cmp r0, #0
 	moveq r4, #1
 _01FF8CF8:
@@ -591,7 +591,7 @@ _01FF8D18:
 	streq r0, [sp, #0x18]
 	ldrb r1, [r1, #0x58]
 	mov r0, r10
-	bl FUN_ov126_0212d500
+	bl _ZN9CUtilGame25isBallGroundTypeCatchableEh
 	cmp r0, #0
 	movne r0, #1
 	strne r0, [sp, #0x14]
@@ -3222,7 +3222,7 @@ FUN_01ffb280: ; 0x01FFB280
 	movgt r0, #0
 	ldmgtfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r10
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	mov r4, r0
 	cmp r4, r5
 	ble _01FFB310
@@ -3231,7 +3231,7 @@ FUN_01ffb280: ; 0x01FFB280
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _01FFB304:
 	mov r0, r10
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	mov r4, r0
 _01FFB310:
 	and r0, r6, #0xf
@@ -3490,7 +3490,7 @@ _01FFB678:
 	mov r6, r0
 	ldr r1, [sp, #0xc]
 	mov r0, r10
-	bl FUN_ov126_0212f36c
+	bl _ZN9CUtilGame16getUnitPassRangeEP4Unit
 	tst r5, #6
 	movne r9, #1
 	str r0, [sp, #0x18]
@@ -3564,7 +3564,7 @@ _01FFB7B0:
 	cmp r9, #0
 	bne _01FFB7E8
 	mov r0, r10
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	ldr r1, [sp, #0x18]
 	cmp r0, r1
 	bgt _01FFB8F8
@@ -3755,7 +3755,7 @@ _ZN9CUtilGame19calcApproxCoordDistEllll: ; 0x01FFBA30
 	rsbmi r2, r2, #0
 	subs r1, r1, r3
 	rsbmi r1, r1, #0
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	ldmfd sp!, {r3, pc}
 	arm_func_end _ZN9CUtilGame19calcApproxCoordDistEllll
 
@@ -3779,15 +3779,15 @@ _01FFBA78: .word gLogicThink
 _01FFBA7C: .word _ZN12CDistanceMap20distanceBetweenUnitsEP4UnitS1_
 	arm_func_end FUN_01ffba68
 
-	arm_func_start FUN_01ffba80
-FUN_01ffba80: ; 0x01FFBA80
+	arm_func_start _ZN9CUtilGame14calcApproxDistEll
+_ZN9CUtilGame14calcApproxDistEll: ; 0x01FFBA80
 	ldr r0, _01FFBA90 ; =gLogicThink
 	ldr r12, _01FFBA94 ; =_ZN12CDistanceMap14approxDistanceEll
 	ldr r0, [r0, #0x860]
 	bx r12
 _01FFBA90: .word gLogicThink
 _01FFBA94: .word _ZN12CDistanceMap14approxDistanceEll
-	arm_func_end FUN_01ffba80
+	arm_func_end _ZN9CUtilGame14calcApproxDistEll
 
 	arm_func_start _ZN9CUtilGame18calcExactCoordDistEllll
 _ZN9CUtilGame18calcExactCoordDistEllll: ; 0x01FFBA98

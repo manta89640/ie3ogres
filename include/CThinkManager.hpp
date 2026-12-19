@@ -47,7 +47,7 @@ struct BallState {
     fx32 flightHeight;
     VecFx32 vel;
     fx32 flightTimer;
-    u8 physicsStateTail[0x04];
+    int kickElapsedFrames;
     int ownerUnitIdx;
     int lastOwnerUnitIdx;
     u16 kickParam;

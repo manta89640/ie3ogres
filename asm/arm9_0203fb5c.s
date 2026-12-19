@@ -1003,8 +1003,8 @@ _02040834:
 _0204083C: .word gFieldBounds
 	arm_func_end FUN_020407d0
 
-	arm_func_start FUN_02040840
-FUN_02040840: ; 0x02040840
+	arm_func_start _Z14IsPosInGoalNetlll
+_Z14IsPosInGoalNetlll: ; 0x02040840
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r3, _020408D0 ; 0x02099EF0
 	mov r7, r0
@@ -1045,7 +1045,7 @@ _020408BC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020408D0: .word gUtilGame
 _020408D4: .word gLogicThink
-	arm_func_end FUN_02040840
+	arm_func_end _Z14IsPosInGoalNetlll
 
 	arm_func_start FUN_020408d8
 FUN_020408d8: ; 0x020408D8

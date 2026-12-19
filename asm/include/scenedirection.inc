@@ -332,7 +332,7 @@
 .public FUN_ov16_02116d94
 .public FUN_ov126_0212ca1c
 .public FUN_ov132_02147ec8
-.public FUN_ov126_0212fab8
+.public _ZN9CUtilGame30updateDribblingBallPosIfMovingEP4Unit
 .public FUN_ov132_02148e5c
 .public FX_Atan2Idx
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
@@ -354,7 +354,7 @@
 .public gFieldBounds
 .public _Z7GetUniti
 .public FUN_ov1_020e2830
-.public FUN_ov126_0212f530
+.public _ZN9CUtilGame21findNearestUnitToBallEv
 .public _ZN4Unit14isActionLockedEv
 .public FUN_ov132_02151958
 .public FUN_ov132_021483b0

@@ -176,6 +176,19 @@ public:
     int getBasicCommands(Unit *unit, int mode, BOOL isDefense, BOOL allowSpecial, int *outCmds);
     BOOL canUnitUseCommand(Unit *unit, Unit *opponent, int cmdId, int mode, BOOL isDefense, BOOL isFever, int *outFailReason, BOOL restrictLongShoot);
     BOOL isUnitInLongShootRange(Unit *unit, fx32 x, fx32 y);
+    fx32 getUnitPassRange(Unit *unit);
+    fx32 getHomePassRange(void);
+    fx32 getAwayPassRange(void);
+    BOOL isPosInPlayableBallArea(const FieldRect *rect, FieldPos *pos);
+    int findNearestUnitToBall(void);
+    int findNearestUnitToBallPos(BallState *ball, fx32 *ioBestDist);
+    void markOpponentBallTouch(Unit *unitA, Unit *unitB, BallState *ball);
+    void updateDribblingBallPos(Unit *unit);
+    void updateDribblingBallPosIfMoving(Unit *unit);
+    void resumeShootAfterDeflect(Unit *unit);
+    BOOL isBallGroundTypeCatchable(u8 groundFlag);
+    fx32 calcApproxDist(fx32 dx, fx32 dy);
+    void syncBallRenderPos(BallState *ball);
     BOOL hasAnyCommandInMode(Unit *unit, int mode, BOOL isDefense);
     BOOL hasAnyUsableCommand(Unit *unit, Unit *opponent, int mode, BOOL isDefense);
     u8 *allocCommandEventState(void);
@@ -513,7 +526,10 @@ private:
     u8 pkActiveFlag;
     u8 midDataB5a2b[0x03];
     s8 setPieceUnitIdx;
-    u8 midDataB5a3[0x2D];
+    u8 midDataB5a3a[0x10];
+    u8 dribbleStep;
+    u8 dribbleBlockedFlag;
+    u8 midDataB5a3b[0x1B];
     u8 pkKickerCount;
     u8 pkKickerIdx;
     u8 midDataB5b[0x02];
@@ -535,7 +551,9 @@ private:
     u8 subPad[2];
     int subTeamIdx;
     u16 savedTeamRoster[16];
-    u8 tailDataB2[0x28];
+    u8 tailDataB2a[0x1C];
+    int ballTouchCooldown;
+    u8 tailDataB2b[0x08];
     int pkRoundTimer;
 };
 
@@ -575,6 +593,7 @@ int GetUnitPitchSide(Unit *unit);
 BOOL IsUnitUserControlled(Unit *unit);
 BOOL IsTeamAttackingTop(int teamIdx);
 void NotifyMatchBallEvent(int eventType);
+BOOL IsPosInGoalNet(fx32 x, fx32 y, fx32 z);
 extern FieldPos gPkSpotPos[2];
 
 class CUtilLogic

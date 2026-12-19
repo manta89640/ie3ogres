@@ -73,7 +73,7 @@
 .public FUN_ov132_02147c64
 .public _ZN9CUtilGame21isMatchStoppedOrEventEv
 .public FUN_ov132_021587a8
-.public FUN_01ffba80
+.public _ZN9CUtilGame14calcApproxDistEll
 .public FUN_ov132_021410b0
 .public _ZN9CUtilGame18calcExactCoordDistEllll
 .public FUN_ov132_0213f65c
@@ -107,7 +107,7 @@
 .public FUN_ov132_02157aa4
 .public FUN_01ff89c0
 .public gGameData
-.public FUN_02040840
+.public _Z14IsPosInGoalNetlll
 .public unk_0209A114
 .public FUN_ov132_021447ec
 .public _ZN9CUtilGame20getPossessionTeamIdxEv
@@ -382,3 +382,8 @@
 .public _ZN9BallState14setShootFlag08Ei
 .public _ZN9BallState12setNoArcFlagEh
 .public _ZN9BallState24getCurrentOrLastOwnerIdxEv
+.public _ZN9CUtilGame16getHomePassRangeEv
+.public _ZN9CUtilGame24findNearestUnitToBallPosEP9BallStatePl
+.public _ZN9CUtilGame21markOpponentBallTouchEP4UnitS1_P9BallState
+.public _ZN9CUtilGame22updateDribblingBallPosEP4Unit
+.public _ZN9CUtilGame23resumeShootAfterDeflectEP4Unit

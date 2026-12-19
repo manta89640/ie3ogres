@@ -1460,7 +1460,7 @@ _ZN9CUtilGame18checkUnitCollisionEP4UnitS1_Pl: ; 0x0213C000
 	cmple r2, #0xc000
 	movgt r0, #0
 	ldmgtfd sp!, {r4, pc}
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	cmp r0, #0xc000
 	movge r0, #0
 	ldmgefd sp!, {r4, pc}
@@ -1527,7 +1527,7 @@ _0213C0EC:
 	cmple r2, #0xc000
 	bgt _0213C144
 	mov r0, r8
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	cmp r0, #0xc000
 	movlt r0, #1
 	ldmltfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -1847,7 +1847,7 @@ _0213C550:
 	beq _0213C588
 	ldrb r1, [r8, #0x58]
 	mov r0, r10
-	bl FUN_ov126_0212d500
+	bl _ZN9CUtilGame25isBallGroundTypeCatchableEh
 	cmp r0, #0
 	bne _0213C594
 	cmp r5, #0
@@ -5333,7 +5333,7 @@ FUN_ov132_0213f65c: ; 0x0213F65C
 	ldr r0, [sp]
 	mov r1, r5
 	mov r2, r4
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	cmp r0, r7
 	ldrlt r0, [sp, #0x28]
 	strlt r8, [r6]
@@ -5386,7 +5386,7 @@ FUN_ov132_0213f73c: ; 0x0213F73C
 	rsbmi r2, r2, #0
 	mov r0, r10
 	mov r7, #0
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	mov r6, r0
 	mov r5, #0x1f
 _0213F788:
@@ -5418,7 +5418,7 @@ _0213F788:
 	cmple r2, r6
 	bgt _0213F804
 	mov r0, r10
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	cmp r0, r6
 	addlt r7, r7, #1
 _0213F804:
@@ -5773,7 +5773,7 @@ _0213FC34:
 	subs r1, r8, r0
 	rsbmi r1, r1, #0
 	mov r0, r7
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	cmp r0, #0x20000
 	blt _0213FDB4
 	cmp r0, #0x78000
@@ -6654,7 +6654,7 @@ FUN_ov132_021408a4: ; 0x021408A4
 	mov r1, r7
 	str r6, [sp, #8]
 	str r5, [sp, #0xc]
-	bl FUN_ov126_0212f36c
+	bl _ZN9CUtilGame16getUnitPassRangeEP4Unit
 	add r9, sp, #8
 	mov r1, r0, lsl #1
 	mov r0, r9
@@ -6745,7 +6745,7 @@ _02140ADC:
 _02140AE4:
 	mov r0, r7
 	mov r1, r6
-	bl FUN_ov126_0212f36c
+	bl _ZN9CUtilGame16getUnitPassRangeEP4Unit
 	cmp r4, r0
 	movgt r0, #0
 	movle r0, #1

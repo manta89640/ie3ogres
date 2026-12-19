@@ -33,7 +33,8 @@ struct SFieldEnvData {
     u8 envData[0xC4];
     s16 wallFlags;
     u16 clearColor;
-    u8 envMid[0x0C];
+    u16 passRange;
+    u8 envMid[0x0A];
     fx32 fieldOrigin[2];
     fx32 fieldBounds[4];
     u8 envAreas[0x70];

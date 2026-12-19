@@ -421,7 +421,7 @@
 .public gBgAnimeManager
 .public FUN_ov132_02145c40
 .public _ZN8Graphics17SetBGPalettePulseE12EngineSelectii
-.public FUN_ov126_0212f530
+.public _ZN9CUtilGame21findNearestUnitToBallEv
 .public _ZN14CBgMenuManager8hideTempE12EngineSelectit
 .public gBGPulseFlags
 .public FUN_ov16_020f08a4

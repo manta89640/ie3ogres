@@ -12792,7 +12792,7 @@ _0203B288:
 	bne _0203B2AC
 	ldr r0, [r0]
 	mov r1, r5
-	bl FUN_ov126_0212fab8
+	bl _ZN9CUtilGame30updateDribblingBallPosIfMovingEP4Unit
 _0203B2AC:
 	ldrh r0, [r7, #0x16]
 	tst r0, #0x30
@@ -12918,7 +12918,7 @@ _0203B424:
 	bne _0203B4DC
 	ldr r0, [r4]
 	mov r1, r5
-	bl FUN_ov126_0212fab8
+	bl _ZN9CUtilGame30updateDribblingBallPosIfMovingEP4Unit
 	b _0203B4DC
 _0203B490:
 	ldr r0, [sp, #0xc]
@@ -14169,7 +14169,7 @@ FUN_0203c5d4: ; 0x0203C5D4
 _0203C63C:
 	ldr r0, _0203C6B8 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0212f530
+	bl _ZN9CUtilGame21findNearestUnitToBallEv
 	bl _Z7GetUniti
 	movs r6, r0
 	beq _0203C6B0

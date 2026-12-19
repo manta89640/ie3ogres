@@ -37,7 +37,7 @@
 .public gFieldEnvData
 .public _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 .public _Z16AreUnitsSameTeamP4UnitS0_
-.public FUN_ov126_0212d500
+.public _ZN9CUtilGame25isBallGroundTypeCatchableEh
 .public FUN_ov126_0212d4dc
 .public _ZN9BallState21isSameTeamAsLastOwnerEi
 .public _ZN9BallState13setBallFlag80Ei
@@ -213,7 +213,7 @@
 .public _ZN9CUtilGame19isTeamKeeperEnabledEi
 .public FUN_ov132_0214496c
 .public _ZN9CUtilGame12getGoalLineYEil
-.public FUN_ov126_0212f36c
+.public _ZN9CUtilGame16getUnitPassRangeEP4Unit
 .public _ZN9CUtilGame15getPkGoalkeeperEi
 .public FUN_ov132_021408a4
 .public _Z21GetUnitPitchSideByIdxi

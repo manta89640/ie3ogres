@@ -20059,7 +20059,7 @@ FUN_ov1_020cdbbc: ; 0x020CDBBC
 	cmp r0, #0
 	bge _020CDC30
 	ldr r0, [r4]
-	bl FUN_ov126_0212f530
+	bl _ZN9CUtilGame21findNearestUnitToBallEv
 _020CDC30:
 	cmp r0, #0
 	blt _020CDC40

@@ -1767,7 +1767,7 @@ _02142D2C:
 	cmp r1, r7
 	bgt _02142D9C
 	mov r0, r10
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	cmp r0, r7
 	addle r6, r6, #1
 _02142D9C:
@@ -3142,7 +3142,7 @@ _02143F28:
 	movgt r0, #0
 	ldmgtfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r9
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	cmp r0, #0xc8000
 	addgt sp, sp, #0x30
 	mov r0, #0
@@ -3444,7 +3444,7 @@ _02144310:
 	mov r1, r7
 	mov r2, r8
 	mov r0, r10
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	mov r7, r0
 	cmp r7, #0x30000
 	bgt _02144470
@@ -6915,7 +6915,7 @@ _02147048:
 	mov r1, r8
 	mov r8, r0, asr #0xc
 	mov r0, r5
-	bl FUN_ov126_0212f36c
+	bl _ZN9CUtilGame16getUnitPassRangeEP4Unit
 	mov r1, r0, asr #0xb
 	add r0, r0, r1, lsr #20
 	mov r9, r0, asr #0xc
@@ -10547,7 +10547,7 @@ _0214A238:
 	ldr r2, [sp, #0x20]
 	ldr r3, _0214A268 ; =0x0209A2C0
 	mov r0, r7
-	bl FUN_ov126_0212f790
+	bl _ZN9CUtilGame21markOpponentBallTouchEP4UnitS1_P9BallState
 _0214A25C:
 	mov r0, #0xa
 	add sp, sp, #0x84
@@ -12518,7 +12518,7 @@ _0214BE5C:
 	mov r1, r8
 	mov r2, r7
 	mov r0, r10
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	str r0, [sp, #0x64]
 	mov r0, r9
 	bl _Z14GetUnitTeamIdxP4Unit
@@ -13104,7 +13104,7 @@ _0214C6BC:
 	cmple r2, r4
 	bgt _0214C728
 	mov r0, r10
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	cmp r6, #0
 	beq _0214C720
 	cmp r4, r0
@@ -14572,7 +14572,7 @@ _0214DBF8:
 	mov r6, r0
 	mov r0, r10
 	mov r1, r9
-	bl FUN_ov126_0212f36c
+	bl _ZN9CUtilGame16getUnitPassRangeEP4Unit
 	str r0, [sp, #4]
 _0214DC2C:
 	mov r0, r10
@@ -15731,7 +15731,7 @@ FUN_ov132_0214ec84: ; 0x0214EC84
 	subs r4, r0, r4
 	mov r0, r5
 	rsbmi r4, r4, #0
-	bl FUN_ov126_0212f398
+	bl _ZN9CUtilGame16getHomePassRangeEv
 	cmp r4, r0
 	movlt r0, #1
 	movge r0, #0
@@ -17234,7 +17234,7 @@ _021501A0:
 	bne _02150200
 	mov r0, r10
 	mov r1, r8
-	bl FUN_ov126_0212d500
+	bl _ZN9CUtilGame25isBallGroundTypeCatchableEh
 	cmp r0, #0
 	beq _0215024C
 _02150200:
@@ -17429,7 +17429,7 @@ _021504A0:
 	beq _021504F0
 	ldrb r1, [r4, #0x58]
 	mov r0, r6
-	bl FUN_ov126_0212d500
+	bl _ZN9CUtilGame25isBallGroundTypeCatchableEh
 	cmp r0, #0
 	addeq r1, r6, r9, lsl #3
 	ldreq r0, [r1, #0xa4]
@@ -17464,7 +17464,7 @@ _0215052C:
 	bne _02150578
 	ldrb r1, [r4, #0x58]
 	mov r0, r6
-	bl FUN_ov126_0212d500
+	bl _ZN9CUtilGame25isBallGroundTypeCatchableEh
 	cmp r0, #0
 	bne _02150570
 	mov r0, r6
@@ -17486,7 +17486,7 @@ _0215057C:
 _02150584:
 	ldrb r1, [r4, #0x58]
 	mov r0, r6
-	bl FUN_ov126_0212d500
+	bl _ZN9CUtilGame25isBallGroundTypeCatchableEh
 	cmp r0, #0
 	beq _021505A4
 	ldr r0, _021505C8 ; =g3DFieldSprite
@@ -17579,7 +17579,7 @@ FUN_ov132_021505cc: ; 0x021505CC
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldrb r1, [r5, #0x58]
 	mov r0, r4
-	bl FUN_ov126_0212d500
+	bl _ZN9CUtilGame25isBallGroundTypeCatchableEh
 	cmp r0, #0
 	addne sp, sp, #0x6c
 	movne r0, #0
@@ -17878,7 +17878,7 @@ FUN_ov132_02150af8: ; 0x02150AF8
 	ldr r1, _02150B50 ; =0x0209A2C0
 	mov r0, r4
 	ldrb r1, [r1, #0x58]
-	bl FUN_ov126_0212d500
+	bl _ZN9CUtilGame25isBallGroundTypeCatchableEh
 	cmp r0, #0
 	movne r0, #0
 	moveq r0, #1
@@ -19520,7 +19520,7 @@ _02152224:
 	cmple r2, r8
 	bgt _02152290
 	mov r0, r10
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	cmp r8, r0
 	movgt r0, #1
 	ldmgtfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -20562,7 +20562,7 @@ _021530A8:
 	subs r1, r4, r0
 	rsbmi r1, r1, #0
 	mov r0, r6
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	ldr r1, _02153170 ; =0x021603D4
 	ldr r1, [r1, #0x14]
 	cmp r0, r1
@@ -26328,7 +26328,7 @@ _0215844C:
 	blt _02158580
 _021584D8:
 	mov r0, r10
-	bl FUN_01ffba80
+	bl _ZN9CUtilGame14calcApproxDistEll
 	mov r6, r0
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
@@ -27190,7 +27190,7 @@ _02159094:
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
 	ldr r2, [r8, #8]
-	bl FUN_02040840
+	bl _Z14IsPosInGoalNetlll
 	cmp r0, #0
 	addne sp, sp, #0x18
 	movne r0, #1
