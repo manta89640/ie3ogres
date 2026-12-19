@@ -10356,7 +10356,7 @@ _02038FBC:
 	bl _ZN9CUtilGame12getTeamScoreEi
 	b _02038FE0
 _02038FDC:
-	bl FUN_ov132_02143c34
+	bl _ZN9CUtilGame14getTeamPkScoreEi
 _02038FE0:
 	mov r9, r0
 	cmp r9, #0x63

@@ -160,7 +160,7 @@
 .public _Z25GetPitchConditionSpeedModi
 .public _ZN9CUtilGame24updateUnitLowStaminaFlagEP4Unit
 .public MIi_CpuCopy32
-.public FUN_020404bc
+.public _Z23GetTeamCurrentGoalScorei
 .public _Z18IsTeamAttackingTopi
 .public _Z14GetUnitTeamIdxi
 .public _ZN4Unit10isHomeSideEv
@@ -174,7 +174,7 @@
 .public _ZN4Unit13setFieldStateEht
 .public _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv
 .public _ZN4Unit20getActiveWirelessAidEv
-.public unk_0209A84C
+.public gFieldAreaRects
 .public _ZN13SFieldEnvData12hasPitchWallEi
 .public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public _Z19GetTeamByWirelessIdi

@@ -459,7 +459,7 @@ _Z14GetPenaltyAreai: ; 0x02040188
 	ldrne r0, _0204019C ; =0x0209A84C
 	bx lr
 _02040198: .word unk_0209A85C
-_0204019C: .word unk_0209A84C
+_0204019C: .word gFieldAreaRects
 	arm_func_end _Z14GetPenaltyAreai
 
 	arm_func_start _Z13GetGoalCenteri
@@ -707,13 +707,13 @@ _020404A8:
 	bx lr
 	arm_func_end FUN_0204047c
 
-	arm_func_start FUN_020404bc
-FUN_020404bc: ; 0x020404BC
+	arm_func_start _Z23GetTeamCurrentGoalScorei
+_Z23GetTeamCurrentGoalScorei: ; 0x020404BC
 	ldr r1, _020404C8 ; =0x020A06D8
 	ldrb r0, [r1, r0]
 	bx lr
 _020404C8: .word unk_020A06D8
-	arm_func_end FUN_020404bc
+	arm_func_end _Z23GetTeamCurrentGoalScorei
 
 	arm_func_start _Z18InvalidateFieldPosPv
 _Z18InvalidateFieldPosPv: ; 0x020404CC

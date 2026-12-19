@@ -12,7 +12,7 @@
 .public FUN_02073e40
 .public _ZN9CUtilGame23resetSetPieceTimerStateEv
 .public _ZN9CUtilGame21isMatchStoppedOrEventEv
-.public FUN_ov132_02145374
+.public _ZN9CUtilGame17getSetPieceStateAEv
 .public _ZN9CUtilGame14getBallZoneIdxEv
 .public _ZN9CUtilGame10setPkPhaseEi
 .public _ZN9CUtilGame17setMatchPlayStateEh
@@ -78,7 +78,7 @@
 .public FUN_ov132_02145de0
 .public _ZN11CPlayLoader10getEventIdEv
 .public FUN_ov132_021491d4
-.public FUN_ov132_021449a4
+.public _ZN9CUtilGame15isTeamInOwnHalfEi
 .public FUN_ov132_02149210
 .public FUN_ov132_021491fc
 .public gPlayLoader
@@ -90,7 +90,7 @@
 .public _ZN4Unit16removeFieldFlagsEt
 .public _ZN4Unit9isStunnedEv
 .public _Z16IsUnitBallHolderP4Unit
-.public FUN_ov132_02145300
+.public _ZN9CUtilGame17isIdleThinkActionEi
 .public _ZN9BallState14setBallStoppedEi
 .public _ZN9BallState13setBallLockedEi
 .public _ZN11CLogicThink20isWirelessBattleHostEv
@@ -132,13 +132,13 @@
 .public _Z19IsTeamCpuControlledi
 .public FUN_ov132_0215a0f8
 .public _ZN9CUtilGame22clearSubstitutionQueueEv
-.public FUN_ov132_02144a10
+.public _ZN9CUtilGame21isUnitInOwnPenaltyBoxEP4Unit
 .public _ZN9CUtilGame20clearPassTargetStateEv
 .public _ZN9CUtilGame19clearAllUnitTargetsEv
 .public _ZN9CUtilGame22clearAllUnitFieldFlagsEv
 .public _ZN9CUtilGame22invalidateOffsideLinesEv
 .public _ZN9CUtilGame27refreshTeamFormationMetricsEv
-.public FUN_ov132_02144c80
+.public _ZN9CUtilGame20updateTeamFeverGaugeEi
 .public _ZN9CUtilGame21rebuildThinkUnitTableEv
 .public _ZN11CLogicThink17initTeamFormationEiii
 .public FUN_0204c5d0
@@ -211,7 +211,7 @@
 .public _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 .public _Z20GetOpponentPitchSideP4Unit
 .public _ZN9CUtilGame19isTeamKeeperEnabledEi
-.public FUN_ov132_0214496c
+.public _ZN9CUtilGame22isUnitEligibleForClearEP4Unit
 .public _ZN9CUtilGame12getGoalLineYEil
 .public _ZN9CUtilGame16getUnitPassRangeEP4Unit
 .public _ZN9CUtilGame15getPkGoalkeeperEi

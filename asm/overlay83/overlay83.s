@@ -895,10 +895,10 @@ _0211AB44:
 	beq _0211AB7C
 	ldr r0, [r8]
 	mov r1, r5
-	bl FUN_ov132_02145140
+	bl _ZN9CUtilGame12endTeamFeverEi
 	ldr r0, [r8]
 	mov r1, r4
-	bl FUN_ov132_02145140
+	bl _ZN9CUtilGame12endTeamFeverEi
 	ldr r0, _0211ACC0 ; =0x020E9485
 	strb r5, [r0]
 	strb r5, [r0, #1]
@@ -1225,7 +1225,7 @@ _0211AFF4:
 	ldr r0, [r4]
 	mov r1, r9
 	mov r2, r7
-	bl FUN_ov132_02143c08
+	bl _ZN9CUtilGame16getEventRecordAtEii
 	cmp r0, #0
 	ldrneb r0, [r0, #8]
 	cmpne r0, #0xd

@@ -9,7 +9,7 @@
 .public gGoalAreaAway
 .public gGoalAreaBounds
 .public unk_0209A85C
-.public unk_0209A84C
+.public gFieldAreaRects
 .public unk_0209A884
 .public gPkSpotPos
 .public FX_Sqrt

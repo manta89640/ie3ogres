@@ -3971,7 +3971,7 @@ _020C01E4:
 	ldr r3, _020C0580 ; =0x020E9485
 	mov r2, r7
 	strb r2, [r3, r1]
-	bl FUN_ov132_02145184
+	bl _ZN9CUtilGame18setTeamFeverActiveEih
 	ldrb r0, [r4, #0x1a]
 	cmp r0, #0
 	beq _020C0228
@@ -3982,13 +3982,13 @@ _020C01E4:
 _020C0228:
 	ldr r0, [r5]
 	ldr r1, [r8, #0x2bc]
-	bl FUN_ov132_02145040
+	bl _ZN9CUtilGame14startTeamFeverEi
 	b _020C0248
 _020C0238:
 	ldrb r2, [r8, #0x2c0]
 	ldr r0, [r5]
 	ldr r1, [r8, #0x2bc]
-	bl FUN_ov132_021450a0
+	bl _ZN9CUtilGame22startWirelessTeamFeverEii
 _020C0248:
 	ldr r0, _020C0584 ; =gAudioPlayer
 	mov r1, #0
@@ -4002,7 +4002,7 @@ _020C025C:
 	ldr r2, _020C0580 ; =0x020E9485
 	ldr r0, [r5]
 	strb r6, [r2, r1]
-	bl FUN_ov132_02145140
+	bl _ZN9CUtilGame12endTeamFeverEi
 	ldr r0, [r5]
 	mov r1, r6
 	bl _ZN9CUtilGame17isTeamFeverActiveEi
@@ -4050,7 +4050,7 @@ _020C030C:
 	mov r0, #0x3c
 	str r0, [r8, #0x14]
 	ldr r0, [r5]
-	bl FUN_ov132_0214538c
+	bl _ZN9CUtilGame17getSetPieceStateBEv
 	cmp r0, #0
 	movgt r0, #0xf
 	strgt r0, [r8, #0x14]
@@ -5247,7 +5247,7 @@ FUN_ov1_020c1304: ; 0x020C1304
 	and r2, r1, #0xff
 	ldr r0, [r8]
 	mov r1, r9
-	bl FUN_ov132_02144eac
+	bl _ZN9CUtilGame19resetAllFeverTimersEv
 	cmp r0, #0
 	beq _020C13B8
 	mov r0, r6
@@ -5269,7 +5269,7 @@ _020C13B8:
 	bl _Z18GetOpponentTeamIdxv
 	mov r1, r0
 	ldr r0, [r8]
-	bl FUN_ov132_02144d30
+	bl _ZN9CUtilGame22syncWirelessFeverStateEv
 	cmp r0, #0
 	beq _020C1410
 	bl _Z18GetOpponentTeamIdxv
@@ -5287,7 +5287,7 @@ _020C1410:
 _020C1418:
 	ldr r0, [r8]
 	mov r1, r5
-	bl FUN_ov132_02144d30
+	bl _ZN9CUtilGame22syncWirelessFeverStateEv
 	cmp r0, #0
 	beq _020C1460
 	ldr r0, [r6, #8]
@@ -5308,7 +5308,7 @@ _020C1454:
 _020C1460:
 	ldr r0, [r8]
 	mov r1, r4
-	bl FUN_ov132_02144d30
+	bl _ZN9CUtilGame22syncWirelessFeverStateEv
 	cmp r0, #0
 	beq _020C14C8
 	mov r0, r4
@@ -5810,7 +5810,7 @@ _020C1AFC:
 	ldmgtfd sp!, {r3, r4, r5, pc}
 	ldr r0, _020C1BE4 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_0214538c
+	bl _ZN9CUtilGame17getSetPieceStateBEv
 	cmp r0, #0
 	ble _020C1B38
 	mov r0, r4
@@ -7030,7 +7030,7 @@ _020C2BD4:
 	mov r0, r4
 	bl FUN_ov1_020c066c
 	ldr r0, [r7]
-	bl FUN_ov132_02143ce0
+	bl _ZN9CUtilGame29clearShootMissAndRestoreStateEv
 	b _020C2C30
 _020C2C08:
 	ldrb r0, [r6, #0x1a]
@@ -9430,11 +9430,11 @@ _020C4D1C:
 	bl _ZN6Random9GetStateAEP17MATHRandContext32
 	ldr r0, [r7]
 	mov r1, #0
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r5]
 	ldr r0, [r7]
 	mov r1, #1
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r5, #4]
 	ldr r2, _020C4E40 ; =0x020EAAC4
 	ldr r1, [r4]
@@ -9531,11 +9531,11 @@ _020C4E80:
 	bl _ZN6Random9GetStateAEP17MATHRandContext32
 	ldr r0, [r6]
 	mov r1, #0
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4]
 	ldr r0, [r6]
 	mov r1, #1
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4, #4]
 	mov r0, r5
 	ldmia r7, {r1, r2}
@@ -9620,11 +9620,11 @@ FUN_ov1_020c4fa4: ; 0x020C4FA4
 	bl _ZN6Random9GetStateAEP17MATHRandContext32
 	ldr r0, [r6]
 	mov r1, #0
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4]
 	ldr r0, [r6]
 	mov r1, #1
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4, #4]
 	ldr r0, [r6]
 	bl _ZN9CUtilGame18getShootChainBonusEv
@@ -9794,11 +9794,11 @@ FUN_ov1_020c5218: ; 0x020C5218
 	bl _ZN6Random9GetStateAEP17MATHRandContext32
 	ldr r0, [r6]
 	mov r1, #0
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4]
 	ldr r0, [r6]
 	mov r1, #1
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4, #4]
 	ldr r0, [r6]
 	bl _ZN9CUtilGame18getShootChainBonusEv
@@ -9903,11 +9903,11 @@ _020C53DC:
 	bl _ZN6Random9GetStateAEP17MATHRandContext32
 	ldr r0, [r6]
 	mov r1, #0
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4]
 	ldr r0, [r6]
 	mov r1, #1
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4, #4]
 	ldrh r0, [r5, #0x5a]
 	add r1, r5, #0x28c
@@ -10136,11 +10136,11 @@ _020C5774:
 	mov r1, #0
 	strh r0, [r4, #0x4c]
 	ldr r0, [r6]
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4, #0x44]
 	ldr r0, [r6]
 	mov r1, r8
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4, #0x48]
 	add r1, sp, #0
 	mov r0, r4
@@ -10310,11 +10310,11 @@ FUN_ov1_020c59cc: ; 0x020C59CC
 	str r0, [r5, #0x70]
 	ldr r0, [r6]
 	mov r1, #0
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4]
 	ldr r0, [r6]
 	mov r1, #1
-	bl FUN_ov132_02144fdc
+	bl _ZN9CUtilGame27getTeamFeverRemainingFramesEi
 	str r0, [r4, #4]
 	ldr r1, [r5, #0x2b8]
 	ldr r0, _020C5A40 ; =0x020EAAC4
@@ -10362,13 +10362,13 @@ FUN_ov1_020c5a78: ; 0x020C5A78
 	bl FUN_ov1_020cb4a0
 	ldr r4, _020C5AE0 ; 0x02099EF0
 	ldr r0, [r4]
-	bl FUN_ov132_0214538c
+	bl _ZN9CUtilGame17getSetPieceStateBEv
 	strb r0, [r5, #0x19]
 	ldr r0, [r4]
-	bl FUN_ov132_02145374
+	bl _ZN9CUtilGame17getSetPieceStateAEv
 	strb r0, [r5, #0x18]
 	ldr r0, [r4]
-	bl FUN_ov132_02145394
+	bl _ZN9CUtilGame17getSetPieceStateCEv
 	ldr r1, _020C5AE4 ; =0x020EAAC4
 	strb r0, [r5, #0x1a]
 	ldr r0, [r1]
@@ -11360,7 +11360,7 @@ _020C68B0:
 	ldr r0, _020C6B70 ; 0x02099EF0
 	mov r1, r4
 	ldr r0, [r0]
-	bl FUN_ov132_02145018
+	bl _ZN9CUtilGame17setTeamFeverLevelEii
 	mov r0, r9
 	bl FUN_ov1_020cb1f8
 	mov r2, r0
@@ -11368,7 +11368,7 @@ _020C68B0:
 	mov r5, #1
 	ldr r0, [r0]
 	mov r1, r5
-	bl FUN_ov132_02145018
+	bl _ZN9CUtilGame17setTeamFeverLevelEii
 	mov r0, r9
 	bl FUN_ov1_020cb218
 	mov r2, r0
@@ -11684,11 +11684,11 @@ _020C6D24:
 	strb r1, [r0, #0x2e]
 	ldr r0, [r4]
 	ldr r2, [r6]
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldr r0, [r4]
 	ldr r2, [r6, #4]
 	mov r1, #1
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	b _020C6DC4
 _020C6D8C:
 	cmp r5, #2
@@ -11873,11 +11873,11 @@ _020C7014:
 	ldr r2, [r7]
 	ldr r0, [r4]
 	mov r1, #0
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldr r0, [r4]
 	ldr r2, [r7, #4]
 	mov r1, #1
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	b _020C70A4
 _020C703C:
 	cmp r5, #2
@@ -12000,11 +12000,11 @@ _020C71B8:
 	ldr r0, [r4]
 	ldr r2, [r7]
 	mov r1, #0
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldr r0, [r4]
 	ldr r2, [r7, #4]
 	mov r1, #1
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldrsh r1, [r7, #0x44]
 	ldr r0, [r4]
 	bl FUN_ov132_0214731c
@@ -12195,11 +12195,11 @@ _020C7468:
 	ldr r0, [r8]
 	mov r1, #0
 	ldr r2, [r6]
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldr r0, [r8]
 	mov r1, #1
 	ldr r2, [r6, #4]
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldr r0, [r8]
 	ldrsh r1, [r6, #0x44]
 	bl FUN_ov132_0214731c
@@ -12330,11 +12330,11 @@ _020C767C:
 	ldr r0, [r4]
 	mov r1, #0
 	ldr r2, [r6]
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldr r0, [r4]
 	ldr r2, [r6, #4]
 	mov r1, #1
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	b _020C7748
 _020C76C4:
 	cmp r5, #2
@@ -12703,11 +12703,11 @@ _020C7BFC:
 	str r0, [r8, #0x338]
 	ldr r0, [r4]
 	ldr r2, [r7, #0x44]
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldr r0, [r4]
 	ldr r2, [r7, #0x48]
 	mov r1, #1
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020C7C28:
 	cmp r5, #2
@@ -12720,7 +12720,7 @@ _020C7C28:
 	beq _020C7C90
 	ldrb r1, [r7, #6]
 	ldr r0, [r4]
-	bl FUN_ov132_02143b2c
+	bl _ZN9CUtilGame20allocNextEventRecordEi
 	movs r1, r0
 	beq _020C7C94
 	ldrb r0, [r7, #0xb]
@@ -12938,11 +12938,11 @@ FUN_ov1_020c7f44: ; 0x020C7F44
 	strb r2, [r0, #0x2c0]
 	ldr r0, [r4]
 	ldr r2, [r5]
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldr r0, [r4]
 	ldr r2, [r5, #4]
 	mov r1, #1
-	bl FUN_ov132_02145030
+	bl _ZN9CUtilGame18setTeamFeverFramesEii
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C7F8C: .word gUtilGame
 	arm_func_end FUN_ov1_020c7f44
@@ -13001,22 +13001,22 @@ _020C8040:
 	ldr r5, _020C80A8 ; 0x02099EF0
 	ldrb r1, [r4, #0x19]
 	ldr r0, [r5]
-	bl FUN_ov132_0214539c
+	bl _ZN9CUtilGame17setSetPieceStateBEi
 	ldrb r1, [r4, #0x18]
 	ldr r0, [r5]
-	bl FUN_ov132_0214537c
+	bl _ZN9CUtilGame17setSetPieceStateAEi
 	ldrb r1, [r4, #0x1a]
 	ldr r0, [r5]
-	bl FUN_ov132_021453ac
+	bl _ZN9CUtilGame17setSetPieceStateCEi
 	ldrb r0, [r4, #0x19]
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	ldr r0, [r5]
 	mov r1, #4
-	bl FUN_ov132_021453bc
+	bl _ZN9CUtilGame20setShootMissSubStateEi
 	ldr r0, [r5]
 	ldr r1, _020C80AC ; =0x00010008
-	bl FUN_ov132_021453c4
+	bl _ZN9CUtilGame18setShootMissReasonEi
 	ldmfd sp!, {r4, r5, r6, pc}
 _020C8090: .word gBall
 _020C8094: .word gWirelessUtil
@@ -14165,7 +14165,7 @@ _020C9044:
 	beq _020C95B0
 	ldrsh r1, [r0, #0x94]
 	ldr r0, [r7]
-	bl FUN_ov132_02144488
+	bl _ZN9CUtilGame25updateGoalCelebrationStepEv
 	b _020C95B0
 _020C9080:
 	ldr r0, [r6, #8]
@@ -14528,7 +14528,7 @@ _020C9598:
 	cmp r0, #0x1c
 	bne _020C95B0
 	ldr r0, [r7]
-	bl FUN_ov132_02144764
+	bl _ZN9CUtilGame17markReplayAbortedEv
 _020C95B0:
 	ldrb r1, [r8, #0x17]
 	ldr r0, _020C95CC ; =0x020EAABC
@@ -21275,7 +21275,7 @@ FUN_ov1_020cecd0: ; 0x020CECD0
 	cmp r0, #0
 	beq _020CED28
 	ldr r0, [r4]
-	bl FUN_ov132_02144764
+	bl _ZN9CUtilGame17markReplayAbortedEv
 	ldmfd sp!, {r3, r4, r5, pc}
 _020CED28:
 	bl _Z14GetUserTeamIdxv
@@ -21289,7 +21289,7 @@ _020CED28:
 	ldmfd sp!, {r3, r4, r5, pc}
 _020CED4C:
 	ldr r0, [r4]
-	bl FUN_ov132_02144764
+	bl _ZN9CUtilGame17markReplayAbortedEv
 	ldmfd sp!, {r3, r4, r5, pc}
 _020CED58: .word gUtilGame
 _020CED5C: .word gGameData
@@ -21801,7 +21801,7 @@ _020CF414:
 _020CF47C:
 	ldr r0, [r6]
 	mov r1, r5
-	bl FUN_ov132_02144488
+	bl _ZN9CUtilGame25updateGoalCelebrationStepEv
 _020CF488:
 	mov r0, #1
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -25483,7 +25483,7 @@ _020D28CC:
 	mov r1, r8
 	bl _Z16ScreenToFieldPosiiPlS_ ; may be ov17 ; ov16(Mica)
 	ldr r0, [r6]
-	bl FUN_ov132_021452f8
+	bl _ZN9CUtilGame17isAlwaysFalseStubEv
 	cmp r0, #0
 	bne _020D2950
 	ldr r0, [sp, #0x10]
@@ -29721,7 +29721,7 @@ _020D64C4:
 	movs r1, r0
 	beq _020D64E0
 	ldr r0, [r5]
-	bl FUN_ov132_02143da8
+	bl _ZN9CUtilGame24isBallTrajectoryNearUnitEP4Unitll
 _020D64E0:
 	ldr r6, _020D657C ; =0x020AF81C
 	mov r7, #0
@@ -29808,12 +29808,12 @@ FUN_ov1_020d658c: ; 0x020D658C
 	mov r1, r6
 	mov r2, r7
 	mov r3, #0
-	bl FUN_ov132_02143d10
+	bl _ZN9CUtilGame26setShootMissReasonAndPauseEii
 	cmp r0, #0
 	beq _020D6640
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_ov132_02143da8
+	bl _ZN9CUtilGame24isBallTrajectoryNearUnitEP4Unitll
 	mov r0, r4
 	mov r1, #1
 	bl FUN_ov1_020d6244
@@ -29874,12 +29874,12 @@ FUN_ov1_020d6694: ; 0x020D6694
 	mov r1, r6
 	mov r2, r7
 	mov r3, #0
-	bl FUN_ov132_02143d10
+	bl _ZN9CUtilGame26setShootMissReasonAndPauseEii
 	cmp r0, #0
 	beq _020D6730
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_ov132_02143da8
+	bl _ZN9CUtilGame24isBallTrajectoryNearUnitEP4Unitll
 	mov r0, r4
 	mov r1, #1
 	bl FUN_ov1_020d6244
@@ -30092,7 +30092,7 @@ _020D69D0:
 	beq _020D6A68
 	ldr r0, [r8]
 	mov r1, r4
-	bl FUN_ov132_02145280
+	bl _ZN9CUtilGame23resetUnitAndReleaseBallEP4Unit
 	mov r0, r4
 	bl _ZN4Unit10getTeamIdxEv
 	mov r1, r0
@@ -30153,12 +30153,12 @@ _020D6AC8:
 	mov r1, r4
 	mov r2, r5
 	mov r3, r9
-	bl FUN_ov132_02143d10
+	bl _ZN9CUtilGame26setShootMissReasonAndPauseEii
 	cmp r0, #0
 	beq _020D6B30
 	ldr r0, [r8]
 	mov r1, r4
-	bl FUN_ov132_02143da8
+	bl _ZN9CUtilGame24isBallTrajectoryNearUnitEP4Unitll
 	mov r0, r6
 	mov r1, #1
 	bl FUN_ov1_020d6244
@@ -35707,7 +35707,7 @@ _020DB674:
 	ldr r0, _020DB964 ; 0x02099EF0
 	mov r1, r11
 	ldr r0, [r0]
-	bl FUN_ov132_02143c08
+	bl _ZN9CUtilGame16getEventRecordAtEii
 	movs r8, r0
 	beq _020DB934
 	ldrsh r0, [r8, #4]
@@ -43671,7 +43671,7 @@ FUN_ov1_020e2600: ; 0x020E2600
 	ldr r0, [r6]
 	mov r4, r2
 	add r2, sp, #0xc
-	bl FUN_ov132_02143e4c
+	bl _ZN9CUtilGame25checkBallPassInterceptionEP4Unit
 	mov r7, r0
 	ldr r0, [r6]
 	bl _ZN9CUtilGame14isEventPlayingEv

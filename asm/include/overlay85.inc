@@ -94,7 +94,7 @@
 .public _Z12CreateCanvasP7SCanvasii
 .public _ZN9CUtilGame17isTeamFeverActiveEi
 .public _ZN11AudioPlayer12FUN_0202c314Eill
-.public FUN_ov132_02144f78
+.public _ZN9CUtilGame24isTeamFeverTimerPositiveEi
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public gPlayActiveCutinId
 .public gPlayFeverActive

@@ -232,11 +232,11 @@ _01FF8844:
 	cmp r0, #0
 	beq _01FF88A8
 	mov r0, r4
-	bl FUN_ov132_02145374
+	bl _ZN9CUtilGame17getSetPieceStateAEv
 	cmp r0, #1
 	beq _01FF889C
 	mov r0, r4
-	bl FUN_ov132_02145374
+	bl _ZN9CUtilGame17getSetPieceStateAEv
 	cmp r0, #3
 	bne _01FF88A8
 _01FF889C:
@@ -1210,7 +1210,7 @@ _01FF9610:
 	mov r0, r5
 	mov r1, r4
 	str r2, [r6, #4]
-	bl FUN_ov132_021449a4
+	bl _ZN9CUtilGame15isTeamInOwnHalfEi
 	mov r0, r5
 	bl FUN_ov132_02149210
 	cmp r0, #0
@@ -1352,7 +1352,7 @@ _01FF9810:
 	bl _ZN4Unit14getThinkActionEv
 	mov r1, r0
 	mov r0, r10
-	bl FUN_ov132_02145300
+	bl _ZN9CUtilGame17isIdleThinkActionEi
 	cmp r0, #0
 	ldrne r1, [r6, #0x88]
 	ldrneh r0, [r1, #0x2a]
@@ -2581,7 +2581,7 @@ _01FFA9C0:
 	bl _ZN9CUtilGame23resetSetPieceTimerStateEv
 	mov r0, r4
 	mov r1, r7
-	bl FUN_ov132_02144a10
+	bl _ZN9CUtilGame21isUnitInOwnPenaltyBoxEP4Unit
 	mov r0, r4
 	bl _ZN9CUtilGame20clearPassTargetStateEv
 	mov r0, r4
@@ -2593,7 +2593,7 @@ _01FFA9C0:
 	mov r0, r4
 	bl _ZN9CUtilGame27refreshTeamFormationMetricsEv
 	mov r0, r4
-	bl FUN_ov132_02144c80
+	bl _ZN9CUtilGame20updateTeamFeverGaugeEi
 	mov r0, r4
 	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
 	add r0, r4, #0x2e4
@@ -3427,7 +3427,7 @@ _ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm: ; 0x01FFB56C
 	cmp r0, #0
 	beq _01FFB5E0
 	mov r0, r10
-	bl FUN_ov132_0214496c
+	bl _ZN9CUtilGame22isUnitEligibleForClearEP4Unit
 	cmp r0, #0
 	addeq sp, sp, #0x40
 	moveq r0, r4

@@ -3055,13 +3055,13 @@ _0211CA08:
 	mov r8, #0
 	ldr r0, [r6]
 	mov r1, r8
-	bl FUN_ov132_02144f78
+	bl _ZN9CUtilGame24isTeamFeverTimerPositiveEi
 	ldr r5, _0211CAA8 ; =0x020E9485
 	mov r7, #1
 	strb r0, [r5]
 	ldr r0, [r6]
 	mov r1, r7
-	bl FUN_ov132_02144f78
+	bl _ZN9CUtilGame24isTeamFeverTimerPositiveEi
 	strb r0, [r5, #1]
 	ldr r5, _0211CAA4 ; =gAudioPlayer
 	mov r1, r8

@@ -218,7 +218,7 @@
 .public FUN_02038cf8
 .public FUN_02038d28
 .public FUN_02038d58
-.public FUN_ov132_021451d0
+.public _ZN9CUtilGame24resetAllFieldUnitsToIdleEv
 .public FUN_0203533c
 .public FUN_020391a8
 .public FUN_0203a300
@@ -11458,7 +11458,7 @@ FUN_ov16_021078a8: ; 0x021078A8
 	ldr r1, _02107928 ; 0x02099EF0
 	str r0, [r5, #4]
 	ldr r0, [r1]
-	bl FUN_ov132_021451d0
+	bl _ZN9CUtilGame24resetAllFieldUnitsToIdleEv
 	mov r0, #1
 	ldrsb r1, [r5, #0xb]
 	strb r0, [r5, #0xa]

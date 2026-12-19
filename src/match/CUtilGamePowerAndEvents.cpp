@@ -2151,7 +2151,7 @@ int CUtilGame::getEffectiveReplayOffset(void)
 u8 *CUtilGame::getActiveRecordIndices(void)
 {
     if (!isEventPlaying()) {
-        return this->midDataB1;
+        return &this->matchPlayState;
     }
     return getActiveEventPacket(getEffectiveReplayOffset());
 }
@@ -2506,7 +2506,7 @@ void CUtilGame::resetMatchActionTimer(void)
     this->encountResolvedFlag = 1;
     this->encountRecordIdx = 0;
     this->shootRecordIdx = 0;
-    this->midDataB3a1[0] = 0;
+    this->midDataB3a1a[0] = 0;
     this->cmdEventStateIdx = 0;
     this->midDataB2[0] = 0;
     this->replayReadOffset = -1;
@@ -2816,6 +2816,6 @@ rrf_L0:
 
 void CUtilGame::snapshotEventPacket(u8 *dst, u8 playState)
 {
-    MI_CpuCopy8(this->midDataB1, dst, 10);
+    MI_CpuCopy8(&this->matchPlayState, dst, 10);
     dst[0] = playState;
 }

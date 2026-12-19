@@ -47,7 +47,7 @@
 .public _ZN11AudioPlayer10stopStreamEil
 .public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN9CUtilGame16isCutsceneActiveEv
-.public FUN_ov132_02145140
+.public _ZN9CUtilGame12endTeamFeverEi
 .public _ZN9CUtilGame17isTeamFeverActiveEi
 .public _ZN11AudioPlayer12FUN_0202c314Eill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
@@ -65,7 +65,7 @@
 .public _ZN9CUtilGame19getGoalHistoryCountEi
 .public _ZN10CAllocator8allocateEmii
 .public _ZN9CUtilGame18getGoalHistoryHeadEi
-.public FUN_ov132_02143c08
+.public _ZN9CUtilGame16getEventRecordAtEii
 .public gAllocator
 .public _Z21RenderPlayGoalHistoryP7SCanvasiPKii
 .public DC_FlushRange

@@ -546,8 +546,8 @@ unk_0209A834:
 	.global gGoalAreaHome
 gGoalAreaHome:
 	.space 0x10
-	.global unk_0209A84C
-unk_0209A84C:
+	.global gFieldAreaRects
+gFieldAreaRects:
 	.space 0x10
 	.global unk_0209A85C
 unk_0209A85C:
