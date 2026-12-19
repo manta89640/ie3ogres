@@ -6685,7 +6685,7 @@ FUN_ov132_021408a4: ; 0x021408A4
 	mov r1, r7
 	mov r2, r6
 	mov r3, r5
-	bl FUN_ov132_02140a44
+	bl _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll
 	cmp r0, #0
 	addeq sp, sp, #0x28
 	moveq r0, r4
@@ -6697,8 +6697,8 @@ _02140A34:
 _02140A40: .word gFieldEnvData
 	arm_func_end FUN_ov132_021408a4
 
-	arm_func_start FUN_ov132_02140a44
-FUN_ov132_02140a44: ; 0x02140A44
+	arm_func_start _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll
+_ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll: ; 0x02140A44
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x14
 	ldr r8, _02140B04 ; =0x0209A720
@@ -6752,7 +6752,7 @@ _02140AE4:
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _02140B04: .word gFieldEnvData
-	arm_func_end FUN_ov132_02140a44
+	arm_func_end _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll
 
 	arm_func_start _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
 _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence: ; 0x02140B08

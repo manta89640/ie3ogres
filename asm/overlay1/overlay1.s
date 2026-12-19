@@ -9102,7 +9102,7 @@ _020C4778:
 	beq _020C48BC
 	ldr r0, _020C4BF0 ; =0x0209A2C0
 	mov r1, #0
-	bl FUN_ov126_0212fbcc
+	bl _ZN9BallState13setBallFlag10Ei
 _020C48BC:
 	ldr r0, _020C4BF0 ; =0x0209A2C0
 	ldrb r0, [r0, #0x5b]
@@ -10130,7 +10130,7 @@ FUN_ov1_020c56e0: ; 0x020C56E0
 	bl _ZN9CUtilGame18getEventPacketDataEi
 	mov r1, r0
 	mov r0, r9
-	bl FUN_ov126_0212fd10
+	bl _ZN9BallState13loadSyncStateEP14SBallSyncState
 _020C5774:
 	ldr r0, [r5, #0x338]
 	mov r1, #0
@@ -11338,7 +11338,7 @@ _020C684C:
 	bl FUN_ov1_020cae08
 	and r1, r0, #1
 	ldr r0, _020C6B5C ; =0x0209A2C0
-	bl FUN_ov126_0212fc08
+	bl _ZN9BallState16setBallArcHiddenEi
 	mov r0, r9
 	bl FUN_ov1_020cb208
 	cmp r0, #0
@@ -25280,7 +25280,7 @@ _020D25E0:
 	ldr r0, [r0]
 	mov r1, r7
 	mov r3, r4
-	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
+	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii
 	cmp r0, #0
 	bne _020D2698
 	ldr r0, _020D27F8 ; =gLogicThink
@@ -26254,7 +26254,7 @@ _020D33B8:
 	mov r2, r8
 	mov r1, r7
 	mov r3, r4
-	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
+	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii
 	cmp r0, #0
 	bne _020D347C
 	ldr r0, _020D3510 ; =gLogicThink
@@ -26799,7 +26799,7 @@ _020D3B10:
 	mov r2, r5
 	mov r1, r7
 	mov r3, r8
-	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
+	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii
 	cmp r0, #0
 	bne _020D3C08
 	ldr r0, _020D3CD0 ; =gLogicThink
@@ -29380,7 +29380,7 @@ _020D5FE4:
 	str r0, [sp, #0x10]
 	ldr r0, _020D6190 ; 0x02099EF0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
+	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii
 	cmp r0, #0
 	ldrne r0, [sp, #0x2c]
 	ldr r1, [r4, r7, lsl #2]

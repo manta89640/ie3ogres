@@ -39,9 +39,9 @@
 .public _Z16AreUnitsSameTeamP4UnitS0_
 .public FUN_ov126_0212d500
 .public FUN_ov126_0212d4dc
-.public FUN_ov126_0212fca8
-.public FUN_ov126_0212fc30
-.public FUN_ov126_0212fce8
+.public _ZN9BallState21isSameTeamAsLastOwnerEi
+.public _ZN9BallState13setBallFlag80Ei
+.public _ZN9BallState12setNoArcFlagEh
 .public _ZN4Unit10getTeamIdxEv
 .public FUN_ov132_021513d4
 .public FUN_ov132_021447fc

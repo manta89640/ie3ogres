@@ -483,8 +483,8 @@ _0204A098:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	arm_func_end _ZN11CLogicThink22canUnitUseChainCommandEP4UnitP12SCommandInfoi
 
-	arm_func_start FUN_0204a0b4
-FUN_0204a0b4: ; 0x0204A0B4
+	arm_func_start _ZN11CLogicThink20canUnitAffordCommandEP4UnitiPi
+_ZN11CLogicThink20canUnitAffordCommandEP4UnitiPi: ; 0x0204A0B4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #4
 	mov r6, r2
@@ -568,7 +568,7 @@ _0204A1CC:
 	mov r0, #1
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-	arm_func_end FUN_0204a0b4
+	arm_func_end _ZN11CLogicThink20canUnitAffordCommandEP4UnitiPi
 
 	arm_func_start FUN_0204a1e0
 FUN_0204a1e0: ; 0x0204A1E0
@@ -1297,11 +1297,11 @@ _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii: ; 0x0204ABA4
 	mov r3, #0
 	str r12, [sp]
 	bne _0204ABEC
-	bl FUN_0204aeb0
+	bl _ZN11CLogicThink23selectDribbleSpecialCmdEP4Unitiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 _0204ABEC:
-	bl FUN_0204aed8
+	bl _ZN11CLogicThink21selectBlockSpecialCmdEP4Unitiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 _0204ABF8:
@@ -1321,11 +1321,11 @@ _0204AC20:
 	mov r3, #0
 	str r12, [sp]
 	bne _0204AC40
-	bl FUN_0204af00
+	bl _ZN11CLogicThink21selectShootSpecialCmdEP4Unitiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 _0204AC40:
-	bl FUN_0204af28
+	bl _ZN11CLogicThink22selectKeeperSpecialCmdEP4Unitiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 	arm_func_end _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii
@@ -1356,7 +1356,7 @@ _0204AC70:
 	mov r0, r10
 	mov r1, r9
 	mov r3, r4
-	bl FUN_0204a0b4
+	bl _ZN11CLogicThink20canUnitAffordCommandEP4UnitiPi
 	cmp r0, #0
 	addne sp, sp, #0xc
 	movne r0, #1
@@ -1369,8 +1369,8 @@ _0204AC70:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 	arm_func_end FUN_0204ac4c
 
-	arm_func_start FUN_0204acd4
-FUN_0204acd4: ; 0x0204ACD4
+	arm_func_start _ZN11CLogicThink20selectDribbleBaseCmdEP4Unitii
+_ZN11CLogicThink20selectDribbleBaseCmdEP4Unitii: ; 0x0204ACD4
 	tst r3, #1
 	beq _0204ACEC
 	mov r0, #1
@@ -1382,10 +1382,10 @@ _0204ACEC:
 	cmp r2, #0
 	movne r0, #2
 	bx lr
-	arm_func_end FUN_0204acd4
+	arm_func_end _ZN11CLogicThink20selectDribbleBaseCmdEP4Unitii
 
-	arm_func_start FUN_0204acfc
-FUN_0204acfc: ; 0x0204ACFC
+	arm_func_start _ZN11CLogicThink18selectBlockBaseCmdEP4Unitii
+_ZN11CLogicThink18selectBlockBaseCmdEP4Unitii: ; 0x0204ACFC
 	tst r3, #1
 	beq _0204AD14
 	mov r0, #0xc
@@ -1397,10 +1397,10 @@ _0204AD14:
 	cmp r2, #0
 	movne r0, #0xb
 	bx lr
-	arm_func_end FUN_0204acfc
+	arm_func_end _ZN11CLogicThink18selectBlockBaseCmdEP4Unitii
 
-	arm_func_start FUN_0204ad24
-FUN_0204ad24: ; 0x0204AD24
+	arm_func_start _ZN11CLogicThink18selectShootBaseCmdEP4Unitii
+_ZN11CLogicThink18selectShootBaseCmdEP4Unitii: ; 0x0204AD24
 	tst r3, #0x10
 	beq _0204AD3C
 	mov r0, #0x16
@@ -1412,7 +1412,7 @@ _0204AD3C:
 	cmp r2, #0
 	movne r0, #0x15
 	bx lr
-	arm_func_end FUN_0204ad24
+	arm_func_end _ZN11CLogicThink18selectShootBaseCmdEP4Unitii
 
 	arm_func_start _ZN11CLogicThink19selectKeeperBaseCmdEP4Unitii
 _ZN11CLogicThink19selectKeeperBaseCmdEP4Unitii: ; 0x0204AD4C
@@ -1520,8 +1520,8 @@ _0204AE94:
 _0204AEAC: .word gUtilGame
 	arm_func_end _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 
-	arm_func_start FUN_0204aeb0
-FUN_0204aeb0: ; 0x0204AEB0
+	arm_func_start _ZN11CLogicThink23selectDribbleSpecialCmdEP4Unitiii
+_ZN11CLogicThink23selectDribbleSpecialCmdEP4Unitiii: ; 0x0204AEB0
 	stmfd sp!, {r3, lr}
 	sub sp, sp, #8
 	ldrb r12, [sp, #0x10]
@@ -1532,10 +1532,10 @@ FUN_0204aeb0: ; 0x0204AEB0
 	bl _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_0204aeb0
+	arm_func_end _ZN11CLogicThink23selectDribbleSpecialCmdEP4Unitiii
 
-	arm_func_start FUN_0204aed8
-FUN_0204aed8: ; 0x0204AED8
+	arm_func_start _ZN11CLogicThink21selectBlockSpecialCmdEP4Unitiii
+_ZN11CLogicThink21selectBlockSpecialCmdEP4Unitiii: ; 0x0204AED8
 	stmfd sp!, {r3, lr}
 	sub sp, sp, #8
 	ldrb r12, [sp, #0x10]
@@ -1546,10 +1546,10 @@ FUN_0204aed8: ; 0x0204AED8
 	bl _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_0204aed8
+	arm_func_end _ZN11CLogicThink21selectBlockSpecialCmdEP4Unitiii
 
-	arm_func_start FUN_0204af00
-FUN_0204af00: ; 0x0204AF00
+	arm_func_start _ZN11CLogicThink21selectShootSpecialCmdEP4Unitiii
+_ZN11CLogicThink21selectShootSpecialCmdEP4Unitiii: ; 0x0204AF00
 	stmfd sp!, {r3, lr}
 	sub sp, sp, #8
 	ldrb r12, [sp, #0x10]
@@ -1560,10 +1560,10 @@ FUN_0204af00: ; 0x0204AF00
 	bl _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_0204af00
+	arm_func_end _ZN11CLogicThink21selectShootSpecialCmdEP4Unitiii
 
-	arm_func_start FUN_0204af28
-FUN_0204af28: ; 0x0204AF28
+	arm_func_start _ZN11CLogicThink22selectKeeperSpecialCmdEP4Unitiii
+_ZN11CLogicThink22selectKeeperSpecialCmdEP4Unitiii: ; 0x0204AF28
 	stmfd sp!, {r3, lr}
 	sub sp, sp, #8
 	ldrb r12, [sp, #0x10]
@@ -1574,7 +1574,7 @@ FUN_0204af28: ; 0x0204AF28
 	bl _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_0204af28
+	arm_func_end _ZN11CLogicThink22selectKeeperSpecialCmdEP4Unitiii
 
 	arm_func_start _ZN11CLogicThink22getCommandActionOffsetEi
 _ZN11CLogicThink22getCommandActionOffsetEi: ; 0x0204AF50
@@ -6684,7 +6684,7 @@ _0204F408:
 	mov r1, r6
 	mov r2, r4
 	mov r3, #0
-	bl FUN_0204a0b4
+	bl _ZN11CLogicThink20canUnitAffordCommandEP4UnitiPi
 	cmp r0, #0
 	addne sp, sp, #0xc
 	movne r0, r4

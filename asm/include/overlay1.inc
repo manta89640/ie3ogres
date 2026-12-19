@@ -333,7 +333,7 @@
 .public VEC_Distance
 .public FX_Div
 .public _ZN9CUtilGame18getEventPacketDataEi
-.public FUN_ov126_0212fbcc
+.public _ZN9BallState13setBallFlag10Ei
 .public FUN_ov16_020f056c
 .public FUN_ov132_02152fdc
 .public FUN_ov132_02152f98
@@ -349,7 +349,7 @@
 .public _ZN9CUtilGame18getShootChainBonusEv
 .public _ZN11CLogicThink17getTeamMatchStatsEi
 .public _ZN4Unit12getRawUnitIdEv
-.public FUN_ov126_0212fd10
+.public _ZN9BallState13loadSyncStateEP14SBallSyncState
 .public _ZN9CUtilGame20getActiveEventRecordEv
 .public _ZN9CUtilGame24getAntiShootRecordBeforeEi
 .public FUN_ov132_02145374
@@ -363,7 +363,7 @@
 .public _ZN4Unit14clearWaypointsEv
 .public _ZN4Unit10isHomeSideEv
 .public _ZN9BallState14setBallStoppedEi
-.public FUN_ov126_0212fc08
+.public _ZN9BallState16setBallArcHiddenEi
 .public FUN_ov16_020f0590
 .public FUN_ov132_02145018
 .public FUN_ov132_02152f00
@@ -471,7 +471,7 @@
 .public _ZN14CBgMenuManager8deleteIDE12EngineSelectit
 .public _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
 .public _ZN9CUtilGame19hasAnyCommandInModeEP4Unitii
-.public _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
+.public _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii
 .public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public FUN_ov126_0212d470

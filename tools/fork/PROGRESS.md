@@ -72,3 +72,5 @@
 | 2026-12-19 | overlay126/overlay126.s (Encount CPU Select & Battle Calc) | match: 1/3 functions matched 100% in pure C++ (`selectCpuEncountCommand` 376B; `calcEncountBattleOutcome` 1044B & `executeEncountBattle` 1088B under NONMATCHING) | decompile CUtilGameEncountCalc.cpp |
 
 | 2026-12-19 | overlay126/overlay126.s (Hissatsu Command Availability & Encount Start) | match: 7/8 functions matched 100% in pure C++ (`collectAvailableCommands`, `hasAnyCommandInMode`, `hasAnyUsableCommand`, `allocCommandEventState`, `getCurrentCommandEventState`, `updateCommandEventState`, `isUnitInSkillZone`; `startEncountBattle` 1124B under NONMATCHING) | decompile CUtilGameCommands.cpp |
+
+| 2026-12-19 | overlay126/overlay126.s (BallState & Command Validation) | match: 17/17 functions matched 100% in pure C++ in `BallState.cpp`; 2/2 functions in `CUtilGameCommandCheck.cpp` under NONMATCHING | decompile BallState.cpp and CUtilGameCommandCheck.cpp |

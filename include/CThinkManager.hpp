@@ -19,6 +19,24 @@ struct FieldRect {
     fx32 maxZ;
 };
 
+struct SBallSyncState {
+    VecFx32 pos;
+    fx32 targetX;
+    fx32 targetZ;
+    fx32 flightHeight;
+    fx32 velY;
+    s16 ownerUnitIdx;
+    s16 lastOwnerUnitIdx;
+    u16 moveAngle;
+    u16 syncParam;
+    u8 inFlight;
+    u8 groundFlag;
+    u8 bounceFlag;
+    u8 flightPad;
+    u8 noArcFlag;
+    u8 stateFlags;
+};
+
 struct BallState {
     VecFx32 pos;
     VecFx32 prevPos;
@@ -35,7 +53,7 @@ struct BallState {
     u16 kickParam;
     u16 moveAngle;
     s16 spinTimer;
-    u8 spinPad[2];
+    u16 syncParam;
     u8 groundFlag;
     u8 bounceFlag;
     u8 noArcFlag;
@@ -45,9 +63,23 @@ struct BallState {
     u8 passFlag;
     u8 shootFlag;
 
+    void setStateFlagBit(u8 mask, BOOL enable);
+    void setShootFlagBit(u8 mask, BOOL enable);
+    void setBallFlag10(BOOL enable);
     void setBallStopped(BOOL stopped);
     void setBallState(int state);
+    void setBallArcHidden(BOOL enable);
     void setBallLocked(BOOL locked);
+    void setBallFlag80(BOOL enable);
+    void setShootFlag01(BOOL enable);
+    void setShootFlag02(BOOL enable);
+    void setShootFlag04(BOOL enable);
+    void setShootFlag08(BOOL enable);
+    void setShootFlag40(BOOL enable);
+    BOOL isSameTeamAsLastOwner(int unitIdx);
+    void setNoArcFlag(u8 flag);
+    void loadSyncState(SBallSyncState *sync);
+    int getCurrentOrLastOwnerIdx(void);
     void resetMotion(void)
     {
         targetX = (fx32)0x80000000;

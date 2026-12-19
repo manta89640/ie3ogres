@@ -80,6 +80,8 @@ ie3ogre_cpp += files(
     'playscreen/CSubPlayScreenClearMini.cpp',
     'match/CLogicThinkRoster.cpp',
     'match/BallPhysics.cpp',
+    'match/BallState.cpp',
+    'match/CUtilGameCommandCheck.cpp',
     'match/CUtilGameCommands.cpp',
     'match/CUtilGameEncountCalc.cpp',
     'match/CUtilGameEncountResolve.cpp',

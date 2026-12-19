@@ -618,12 +618,12 @@ _01FF8DF8:
 	ldr r4, _01FF9374 ; =0x0209A2C0
 	mov r1, r9
 	mov r0, r4
-	bl FUN_ov126_0212fca8
+	bl _ZN9BallState21isSameTeamAsLastOwnerEi
 	cmp r0, #0
 	beq _01FF8E1C
 	mov r0, r4
 	mov r1, #1
-	bl FUN_ov126_0212fc30
+	bl _ZN9BallState13setBallFlag80Ei
 _01FF8E1C:
 	mov r0, r9, lsl #0x18
 	mov r1, r0, asr #0x18
@@ -642,7 +642,7 @@ _01FF8E1C:
 	strb r2, [r7, #0x59]
 	mov r1, r4
 	strb r4, [r7, #0x58]
-	bl FUN_ov126_0212fce8
+	bl _ZN9BallState12setNoArcFlagEh
 	strb r4, [r7, #0x5c]
 	strb r4, [r7, #0x5e]
 	strb r4, [r7, #0x5f]

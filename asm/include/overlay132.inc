@@ -263,7 +263,7 @@
 .public FX_AsinIdx
 .public unk_0209C120
 .public FUN_ov126_0212d6b0
-.public _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
+.public _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii
 .public _ZN9CUtilGame18allocEncountRecordEv
 .public _Z23SetEncountAttackerPowerPvi
 .public _Z23SetEncountDefenderPowerPvi
@@ -274,7 +274,7 @@
 .public FUN_ov126_0212f790
 .public _ZN9CUtilGame18recordPkKickResultEi
 .public FUN_01ff8758
-.public FUN_ov126_0212fce8
+.public _ZN9BallState12setNoArcFlagEh
 .public _ZN9CUtilGame21rebuildThinkUnitTableEv
 .public FUN_01ff9524
 .public FUN_01ffbbe8
@@ -313,9 +313,9 @@
 .public _ZN9CUtilGame23advanceShootChainRecordEP11ShootRecordhh
 .public _ZN9CUtilGame15stunUnitOnPitchEP4Unit
 .public _ZN9CUtilGame23updateCommandEventStateEP4Uniti
-.public FUN_ov126_0212fc80
-.public FUN_ov126_0212fca8
-.public FUN_ov126_0212fc30
+.public _ZN9BallState14setShootFlag08Ei
+.public _ZN9BallState21isSameTeamAsLastOwnerEi
+.public _ZN9BallState13setBallFlag80Ei
 .public _ZN9CUtilGame23clearAllTargetPositionsEv
 .public _Z19IsTeamCpuControlledi
 .public _ZN9CUtilGame20getUnitFormationSlotEP4Unit
@@ -342,8 +342,8 @@
 .public FUN_02040430
 .public FUN_02040840
 .public FUN_ov1_020e3cd0
-.public FUN_ov126_0212fbcc
-.public FUN_ov126_0212fc94
+.public _ZN9BallState13setBallFlag10Ei
+.public _ZN9BallState14setShootFlag40Ei
 .public FUN_ov1_020e39b8
 .public _Z18GetOpponentTeamIdxv
 .public FUN_ov16_020ef430

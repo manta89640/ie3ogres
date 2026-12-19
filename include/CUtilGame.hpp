@@ -173,8 +173,9 @@ public:
     void selectCpuEncountCommand(int teamIdx, int *outCmdId);
     int calcEncountBattleOutcome(EncountRecord *rec, Unit *attacker, Unit *defender, SCommandInfo *atkCmd, SCommandInfo *defCmd);
     int executeEncountBattle(int homeCmdId, int unused, int awayCmdId);
-    void getBasicCommands(Unit *unit, int mode, BOOL isDefense, BOOL allowSpecial, int *outCmds);
-    BOOL canUnitUseCommand(Unit *unit, Unit *opponent, int cmdId, int mode, BOOL isDefense, BOOL isFever, int arg7, int arg8);
+    int getBasicCommands(Unit *unit, int mode, BOOL isDefense, BOOL allowSpecial, int *outCmds);
+    BOOL canUnitUseCommand(Unit *unit, Unit *opponent, int cmdId, int mode, BOOL isDefense, BOOL isFever, int *outFailReason, BOOL restrictLongShoot);
+    BOOL isUnitInLongShootRange(Unit *unit, fx32 x, fx32 y);
     BOOL hasAnyCommandInMode(Unit *unit, int mode, BOOL isDefense);
     BOOL hasAnyUsableCommand(Unit *unit, Unit *opponent, int mode, BOOL isDefense);
     u8 *allocCommandEventState(void);

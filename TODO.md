@@ -53,3 +53,5 @@ there are many ways to contribute to this project:
 - `CUtilGame::calcEncountBattleOutcome`, `CUtilGame::executeEncountBattle` (`src/match/CUtilGameEncountCalc.cpp`, `overlay126`): 2 of 3 functions under `NONMATCHING` (`selectCpuEncountCommand` 376B matched 100% in pure C++).
 
 - `CUtilGame::startEncountBattle` (`src/match/CUtilGameCommands.cpp`, `overlay126`): 1 of 8 functions under `NONMATCHING` (1124B vs 1100B; 7/8 functions matched 100% in pure C++).
+
+- `CUtilGame::getBasicCommands`, `CUtilGame::canUnitUseCommand` (`src/match/CUtilGameCommandCheck.cpp`, `overlay126`): 2 of 2 functions under `NONMATCHING` (full natural C++ with `asm` fallback).

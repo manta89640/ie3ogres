@@ -39,7 +39,7 @@
 .public FUN_ov132_0214044c
 .public FUN_ov132_0214067c
 .public FUN_ov132_021407dc
-.public FUN_ov132_02140a44
+.public _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll
 .public _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 .public _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
 .public _ZN9CUtilGame16setUnitMoveSpeedEP4Unitl
@@ -7214,7 +7214,7 @@ _021473F8:
 	ldmia r1, {r2, r3}
 	ldr r0, [sp, #0xc]
 	mov r1, r9
-	bl FUN_ov132_02140a44
+	bl _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -7490,7 +7490,7 @@ _02147840:
 	mov r0, r10
 	ldmia r1, {r2, r3}
 	mov r1, r6
-	bl FUN_ov132_02140a44
+	bl _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -9548,7 +9548,7 @@ _021493B8:
 	mov r0, r10
 	ldmia r1, {r2, r3}
 	mov r1, r4
-	bl FUN_ov132_02140a44
+	bl _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -10129,7 +10129,7 @@ FUN_ov132_02149bd4: ; 0x02149BD4
 	ldr r0, [r5]
 	mov r2, r6
 	mov r3, r7
-	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
+	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii
 	cmp r0, #1
 	moveq r4, #1
 	mov r0, r4
@@ -10765,7 +10765,7 @@ _0214A530:
 	bl _ZN9CUtilGame17setMatchEventModeEi
 	mov r0, r6
 	mov r1, #2
-	bl FUN_ov126_0212fce8
+	bl _ZN9BallState12setNoArcFlagEh
 	ldr r0, _0214A6F8 ; =0x000001F5
 	str r4, [r6, #8]
 	str r4, [r6, #0x30]
@@ -18236,7 +18236,7 @@ _0215105C:
 	mov r6, #0
 	ldr r0, _02151090 ; =0x0209A2C0
 	mov r1, r6
-	bl FUN_ov126_0212fc80
+	bl _ZN9BallState14setShootFlag08Ei
 	mov r2, #1
 	str r6, [sp]
 	mov r0, r5
@@ -18285,16 +18285,16 @@ _021510EC:
 _02151108:
 	mov r0, r4
 	mov r1, #0
-	bl FUN_ov126_0212fc80
+	bl _ZN9BallState14setShootFlag08Ei
 	ldrsh r5, [r6, #0x94]
 	mov r0, r4
 	mov r1, r5
-	bl FUN_ov126_0212fca8
+	bl _ZN9BallState21isSameTeamAsLastOwnerEi
 	cmp r0, #0
 	beq _02151138
 	mov r0, r4
 	mov r1, #1
-	bl FUN_ov126_0212fc30
+	bl _ZN9BallState13setBallFlag80Ei
 _02151138:
 	mov r0, r5, lsl #0x18
 	mov r0, r0, asr #0x18
@@ -18311,7 +18311,7 @@ _02151138:
 	strb r1, [r4, #0x59]
 	mov r1, r5
 	strb r5, [r4, #0x58]
-	bl FUN_ov126_0212fce8
+	bl _ZN9BallState12setNoArcFlagEh
 	strb r5, [r4, #0x5c]
 	strb r5, [r4, #0x5e]
 	strb r5, [r4, #0x5f]
@@ -27377,7 +27377,7 @@ _021592D4:
 	beq _02159310
 	mov r0, r7
 	mov r1, #1
-	bl FUN_ov126_0212fbcc
+	bl _ZN9BallState13setBallFlag10Ei
 _02159310:
 	ldrb r0, [r7, #0x5a]
 	str r6, [r7, #0x20]
@@ -27444,7 +27444,7 @@ _021593E4:
 	bge _02159478
 	mov r1, #2
 	str r4, [r7, #0x3c]
-	bl FUN_ov126_0212fce8
+	bl _ZN9BallState12setNoArcFlagEh
 	ldr r0, [r7, #0x38]
 	cmp r0, r5
 	bge _02159480
@@ -27474,7 +27474,7 @@ _021593E4:
 	b _02159480
 _02159478:
 	mov r1, #1
-	bl FUN_ov126_0212fce8
+	bl _ZN9BallState12setNoArcFlagEh
 _02159480:
 	mov r0, r7
 	mov r1, r4
@@ -27482,7 +27482,7 @@ _02159480:
 	str r4, [r7, #0x40]
 	str r4, [r7, #0x30]
 	strh r4, [r7, #0x54]
-	bl FUN_ov126_0212fc94
+	bl _ZN9BallState14setShootFlag40Ei
 	ldrb r0, [r7, #0x5c]
 	cmp r0, #1
 	strneb r4, [r7, #0x5c]
@@ -32071,7 +32071,7 @@ _0215D208:
 	cmp r10, #0
 	moveq r1, #0
 	mov r0, r4
-	bl FUN_ov126_0212fc94
+	bl _ZN9BallState14setShootFlag40Ei
 	ldrb r0, [r4, #0x5f]
 	tst r0, #0x40
 	movne r0, #1
@@ -32156,7 +32156,7 @@ _0215D460:
 	bne _0215D48C
 	mov r0, r4
 	mov r1, #0
-	bl FUN_ov126_0212fc94
+	bl _ZN9BallState14setShootFlag40Ei
 _0215D48C:
 	mov r0, #1
 	add sp, sp, #0x108

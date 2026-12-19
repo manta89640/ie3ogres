@@ -191,6 +191,14 @@ public:
     STeamMatchStats *getTeamMatchStats(int teamIdx);
     int getUnitCommandInMode(Unit *unit, int mode, BOOL isDefense, int slotIdx, BOOL isFever);
     BOOL canUnitUseChainCommand(Unit *unit, SCommandInfo *cmdInfo, int arg3);
+    BOOL canUnitAffordCommand(Unit *unit, int cmdId, int *outFailReason);
+    int selectDribbleBaseCmd(Unit *unit, int slotIdx, int flags);
+    int selectBlockBaseCmd(Unit *unit, int slotIdx, int flags);
+    int selectShootBaseCmd(Unit *unit, int slotIdx, int flags);
+    int selectDribbleSpecialCmd(Unit *unit, int slotIdx, int flags, BOOL isFever);
+    int selectBlockSpecialCmd(Unit *unit, int slotIdx, int flags, BOOL isFever);
+    int selectShootSpecialCmd(Unit *unit, int slotIdx, int flags, BOOL isFever);
+    int selectKeeperSpecialCmd(Unit *unit, int slotIdx, int flags, BOOL isFever);
     BattleRuleInfo *getCurrentBattleInfo(void);
     SMatchRuleConfig *getMatchRuleConfig(void);
     BOOL isMiniBattle(void);
