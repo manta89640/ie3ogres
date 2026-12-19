@@ -184,11 +184,14 @@ def pointed_foot(shin_down, facing, point_degrees):
 # ---------------------------------------------------------------- cameras and billboards
 
 def camera_nsbca(rig_nodes, cuts, camera_at, roll_degrees):
-    """cuts: [(clip, start, end)]; each cut holds its last shot one extra frame (the camera clips are padded)."""
+    """cuts: [(clip, start, end)]; each cut gets one extra frame continuing its last camera move (the camera clips
+    are padded), so the camera does not freeze while the objects play out their final frame."""
     shots = []
     for _, start, end in cuts:
-        shots.extend((*camera_at(f), math.radians(roll_degrees(f))) for f in range(start, end))
-        shots.append(shots[-1])
+        cut = [(*camera_at(f), math.radians(roll_degrees(f))) for f in range(start, end)]
+        (eye, target, roll), (eye0, target0, _) = cut[-1], cut[-2] if len(cut) > 1 else cut[-1]
+        cut.append((add3(eye, sub3(eye, eye0)), add3(target, sub3(target, target0)), roll))
+        shots.extend(cut)
     frames = len(shots)
     joints = []
     for node in rig_nodes:
