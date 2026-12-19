@@ -11,7 +11,7 @@
 .public _Z7GetUniti
 .public FUN_02073e40
 .public _ZN9CUtilGame23resetSetPieceTimerStateEv
-.public FUN_ov132_021447c8
+.public _ZN9CUtilGame21isMatchStoppedOrEventEv
 .public FUN_ov132_02145374
 .public _ZN9CUtilGame14getBallZoneIdxEv
 .public _ZN9CUtilGame10setPkPhaseEi

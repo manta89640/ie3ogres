@@ -217,7 +217,7 @@ FUN_01ff87f8: ; 0x01FF87F8
 	bl _ZN9CUtilGame23resetSetPieceTimerStateEv
 	ldmfd sp!, {r4, r5, r6, pc}
 _01FF8844:
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	mov r0, r4
@@ -342,7 +342,7 @@ FUN_01ff89c0: ; 0x01FF89C0
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	cmp r0, #7
 	bne _01FF8A3C
 	add r0, r4, #0x74
@@ -359,7 +359,7 @@ FUN_01ff89c0: ; 0x01FF89C0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _01FF8A3C:
 	mov r0, r4
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r5, #0x48]
@@ -1117,7 +1117,7 @@ _01FF9520: .word g3DFieldSprite
 FUN_01ff9524: ; 0x01FF9524
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN9CUtilGame14getBallZoneIdxEv
@@ -1142,7 +1142,7 @@ FUN_01ff9524: ; 0x01FF9524
 FUN_01ff9578: ; 0x01FF9578
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN9CUtilGame14getBallZoneIdxEv

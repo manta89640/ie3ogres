@@ -311,7 +311,7 @@
 .public unk_0208FEE4
 .public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_0207224c
-.public FUN_ov126_02130a30
+.public _ZN9CUtilGame27getCurrentCommandEventStateEv
 .public _ZN11CLogicThink21getCommandGrowthGradeEP12SCommandInfoh
 .public _ZN12C3DPlaneCtrl13getAnchorPctXEii
 .public _ZN12C3DPlaneCtrl13getAnchorPctYEii

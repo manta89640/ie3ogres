@@ -5776,7 +5776,7 @@ FUN_ov68_0211f164: ; 0x0211F164
 	mov r0, r4
 	mov r1, r5
 	mov r3, #1
-	bl FUN_02049fc8
+	bl _ZN11CLogicThink22canUnitUseChainCommandEP4UnitP12SCommandInfoi
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211F1AC: .word gLogicThink
 	arm_func_end FUN_ov68_0211f164

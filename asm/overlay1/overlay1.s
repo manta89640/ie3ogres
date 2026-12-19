@@ -4038,7 +4038,7 @@ _020C02E0:
 	str r6, [r8, #0x4c]
 	strb r7, [r8, #0x1d]
 	ldr r0, [r5]
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	cmp r0, #0xf
 	bne _020C030C
 	str r7, [r8, #0x14]
@@ -5424,7 +5424,7 @@ _020C15D0:
 _020C15E0:
 	ldr r5, _020C1658 ; 0x02099EF0
 	ldr r0, [r5]
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	cmp r0, #0xd
 	bne _020C1638
 	ldr r0, [r4, #4]
@@ -6952,7 +6952,7 @@ _020C2AE8:
 	cmp r6, #0
 	bne _020C2B24
 	ldr r0, [r7]
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	cmp r0, #0
 	mov r1, #1
 	ldr r0, [r7]
@@ -25239,7 +25239,7 @@ _020D256C:
 	mov r1, r7
 	mov r2, #1
 	mov r3, r5
-	bl FUN_ov126_02130898
+	bl _ZN9CUtilGame19hasAnyCommandInModeEP4Unitii
 	cmp r0, #0
 	ldrne r1, [r10, #0x60]
 	cmpne r1, #1
@@ -25280,7 +25280,7 @@ _020D25E0:
 	ldr r0, [r0]
 	mov r1, r7
 	mov r3, r4
-	bl FUN_ov126_021300d8
+	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
 	cmp r0, #0
 	bne _020D2698
 	ldr r0, _020D27F8 ; =gLogicThink
@@ -26212,7 +26212,7 @@ _020D3330:
 	mov r1, r7
 	mov r2, #0
 	mov r3, r5
-	bl FUN_ov126_02130898
+	bl _ZN9CUtilGame19hasAnyCommandInModeEP4Unitii
 	cmp r0, #0
 	beq _020D33A4
 	ldr r0, [r10, #0x5c]
@@ -26254,7 +26254,7 @@ _020D33B8:
 	mov r2, r8
 	mov r1, r7
 	mov r3, r4
-	bl FUN_ov126_021300d8
+	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
 	cmp r0, #0
 	bne _020D347C
 	ldr r0, _020D3510 ; =gLogicThink
@@ -26799,7 +26799,7 @@ _020D3B10:
 	mov r2, r5
 	mov r1, r7
 	mov r3, r8
-	bl FUN_ov126_021300d8
+	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
 	cmp r0, #0
 	bne _020D3C08
 	ldr r0, _020D3CD0 ; =gLogicThink
@@ -27902,7 +27902,7 @@ _020D4B00:
 	mov r1, r6
 	mov r2, r7
 	mov r3, r4
-	bl FUN_ov126_02130914
+	bl _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 	mov r3, #0
 	mov r7, r3
 	mov r0, #0xc
@@ -28011,7 +28011,7 @@ _020D4C8C:
 	mov r1, r5
 	mov r2, r6
 	mov r3, r9
-	bl FUN_ov126_02130914
+	bl _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 	mov r9, r7
 	mov r0, #0xc
 _020D4CD8:
@@ -28122,7 +28122,7 @@ _020D4E20:
 	mov r1, r5
 	mov r2, r6
 	mov r3, r9
-	bl FUN_ov126_02130914
+	bl _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 	add r5, r10, #0x348
 	mov r4, #0xc
 _020D4E6C:
@@ -28999,7 +28999,7 @@ _020D5A1C:
 	ldr r2, [sp, #0x13c]
 	mov r1, r9
 	mov r3, r11
-	bl FUN_ov126_02130898
+	bl _ZN9CUtilGame19hasAnyCommandInModeEP4Unitii
 	str r11, [sp]
 	str r0, [sp, #0x40]
 	ldr r0, [sp, #0x150]
@@ -29008,7 +29008,7 @@ _020D5A1C:
 	ldr r0, [r4]
 	ldr r3, [sp, #0x13c]
 	mov r1, r9
-	bl FUN_ov126_02130914
+	bl _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 	str r0, [sp, #0x44]
 	ldrb r0, [sp, #0x158]
 	cmp r0, #0
@@ -29380,7 +29380,7 @@ _020D5FE4:
 	str r0, [sp, #0x10]
 	ldr r0, _020D6190 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_021300d8
+	bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
 	cmp r0, #0
 	ldrne r0, [sp, #0x2c]
 	ldr r1, [r4, r7, lsl #2]
@@ -31733,7 +31733,7 @@ FUN_ov1_020d80cc: ; 0x020D80CC
 	mov r6, r0
 	ldr r0, [r4]
 	ldr r7, _020D83DC ; =0x020A0640
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	cmp r0, #0x11
 	addls pc, pc, r0, lsl #2
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -35567,7 +35567,7 @@ _020DB47C:
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r4, _020DB4EC ; 0x02099EF0
 	ldr r0, [r4]
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	cmp r0, #0xc
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r6, #0

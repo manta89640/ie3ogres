@@ -253,7 +253,7 @@
 .public _ZN11AudioPlayer12FUN_0202c44cEil
 .public FUN_ov132_02145140
 .public _ZN9CUtilGame17isTeamFeverActiveEi
-.public FUN_ov132_021447c8
+.public _ZN9CUtilGame21isMatchStoppedOrEventEv
 .public FUN_ov132_021491bc
 .public FUN_ov132_0214538c
 .public _ZN11AudioPlayer10playEffectEi
@@ -470,8 +470,8 @@
 .public _ZN9CUtilGame19getShootSelectedCmdEi
 .public _ZN14CBgMenuManager8deleteIDE12EngineSelectit
 .public _ZN9CUtilGame16getBasicCommandsEP4UnitiiiPi
-.public FUN_ov126_02130898
-.public FUN_ov126_021300d8
+.public _ZN9CUtilGame19hasAnyCommandInModeEP4Unitii
+.public _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
 .public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public FUN_ov126_0212d470
@@ -483,7 +483,7 @@
 .public FUN_ov132_02159f8c
 .public _ZN18CBgMenuRadioButton6createEhhhi
 .public FUN_ov132_0215a314
-.public FUN_ov126_02130914
+.public _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 .public STD_CopyString
 .public FUN_0207224c
 .public FUN_ov132_02143da8

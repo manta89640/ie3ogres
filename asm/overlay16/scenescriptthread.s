@@ -330,7 +330,7 @@
 .public FUN_0204a318
 .public FUN_0204a918
 .public FUN_02049ea4
-.public FUN_0204aba4
+.public _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii
 .public FUN_0207224c
 .public FUN_ov126_0212d4b4
 .public _ZN9CUtilGame21getCurrentShootRecordEv
@@ -14933,7 +14933,7 @@ _0210A904:
 	mov r3, r2
 _0210A910:
 	str r6, [sp, #4]
-	bl FUN_0204aba4
+	bl _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii
 	mov r5, r0
 _0210A91C:
 	cmp r7, #0

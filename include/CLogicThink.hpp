@@ -189,6 +189,8 @@ public:
     void applyFormationData(u16 formationId, int sideIdx, bool *outChanged);
 
     STeamMatchStats *getTeamMatchStats(int teamIdx);
+    int getUnitCommandInMode(Unit *unit, int mode, BOOL isDefense, int slotIdx, BOOL isFever);
+    BOOL canUnitUseChainCommand(Unit *unit, SCommandInfo *cmdInfo, int arg3);
     BattleRuleInfo *getCurrentBattleInfo(void);
     SMatchRuleConfig *getMatchRuleConfig(void);
     BOOL isMiniBattle(void);

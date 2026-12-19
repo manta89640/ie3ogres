@@ -11998,7 +11998,7 @@ _0203A690:
 	cmp r0, #0
 	bne _0203A734
 	ldr r0, [r6]
-	bl FUN_ov126_02130a30
+	bl _ZN9CUtilGame27getCurrentCommandEventStateEv
 	cmp r0, #0
 	addeq sp, sp, #0x58
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}

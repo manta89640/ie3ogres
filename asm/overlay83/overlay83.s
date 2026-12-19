@@ -232,7 +232,7 @@ FUN_ov83_0211a198: ; 0x0211A198
 _0211A1E4:
 	ldr r0, _0211A580 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	cmp r0, #0xc
 	addne sp, sp, #0xb8
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -315,7 +315,7 @@ _0211A30C:
 	bne _0211A340
 	ldr r0, _0211A580 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_021447c8
+	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
 	cmp r0, #0xb
 	beq _0211A340
 	add r0, sp, #0x2c

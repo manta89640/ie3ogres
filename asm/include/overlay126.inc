@@ -71,7 +71,7 @@
 .public FUN_ov132_02143ca4
 .public _ZN9CUtilGame14isEventPlayingEv
 .public FUN_ov132_02147c64
-.public FUN_ov132_021447c8
+.public _ZN9CUtilGame21isMatchStoppedOrEventEv
 .public FUN_ov132_021587a8
 .public FUN_01ffba80
 .public FUN_ov132_021410b0
@@ -119,7 +119,7 @@
 .public MI_CpuCopy8
 .public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
-.public FUN_ov132_02141778
+.public _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
 .public FUN_ov1_020de5dc
 .public FX_Sqrt
 .public _Z23GetOpponentTeamIdxByIdxi
@@ -173,12 +173,12 @@
 .public _ZN4Unit8getSpCmdEi
 .public FUN_0204a0b4
 .public _ZN4Unit19findSpCmdSlotUnusedEt
-.public FUN_02049fc8
-.public FUN_0204aba4
+.public _ZN11CLogicThink22canUnitUseChainCommandEP4UnitP12SCommandInfoi
+.public _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii
 .public gWirelessUtil
 .public _ZN9CUtilGame22getActiveRecordIndicesEv
 .public _ZN4Unit11getSaveDataEv
-.public FUN_ov132_02142df8
+.public _ZN9CUtilGame20getActiveEventPacketEi
 .public _ZN4Unit12getCurrentTpEv
 .public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public _ZN4Unit8isActiveEv
@@ -371,3 +371,5 @@
 .public _Z23SetEncountAttackerPowerPvi
 .public _Z23SetEncountDefenderPowerPvi
 .public _ZN13EncountRecord17matchesResultSideEi
+.public _ZN9CUtilGame24collectAvailableCommandsEP4UnitS1_iiPii
+.public _ZN9CUtilGame18startEncountBattleEii

@@ -370,7 +370,7 @@ FUN_02049ee8: ; 0x02049EE8
 	mov r0, r7
 	mov r1, r6
 	mov r3, #1
-	bl FUN_02049fc8
+	bl _ZN11CLogicThink22canUnitUseChainCommandEP4UnitP12SCommandInfoi
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -416,8 +416,8 @@ _02049FA0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_02049ee8
 
-	arm_func_start FUN_02049fc8
-FUN_02049fc8: ; 0x02049FC8
+	arm_func_start _ZN11CLogicThink22canUnitUseChainCommandEP4UnitP12SCommandInfoi
+_ZN11CLogicThink22canUnitUseChainCommandEP4UnitP12SCommandInfoi: ; 0x02049FC8
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	ldrb r2, [r2, #7]
@@ -481,7 +481,7 @@ _0204A098:
 	movlt r0, #0
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_02049fc8
+	arm_func_end _ZN11CLogicThink22canUnitUseChainCommandEP4UnitP12SCommandInfoi
 
 	arm_func_start FUN_0204a0b4
 FUN_0204a0b4: ; 0x0204A0B4
@@ -1280,8 +1280,8 @@ _0204AB9C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	arm_func_end FUN_0204aae8
 
-	arm_func_start FUN_0204aba4
-FUN_0204aba4: ; 0x0204ABA4
+	arm_func_start _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii
+_ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii: ; 0x0204ABA4
 	stmfd sp!, {r3, lr}
 	sub sp, sp, #8
 	cmp r1, #0
@@ -1328,7 +1328,7 @@ _0204AC40:
 	bl FUN_0204af28
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_0204aba4
+	arm_func_end _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii
 
 	arm_func_start FUN_0204ac4c
 FUN_0204ac4c: ; 0x0204AC4C

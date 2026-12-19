@@ -11,7 +11,7 @@
 .public gGameData
 .public _Z16IsWirelessBattlev
 .public FUN_02074758
-.public FUN_ov132_021447c8
+.public _ZN9CUtilGame21isMatchStoppedOrEventEv
 .public FUN_020737fc
 .public _Z17BuildPracticePathPcPKcii
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData

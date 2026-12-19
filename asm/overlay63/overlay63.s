@@ -9801,7 +9801,7 @@ _02122B34:
 	mov r1, r8
 	mov r2, r10
 	mov r3, #1
-	bl FUN_02049fc8
+	bl _ZN11CLogicThink22canUnitUseChainCommandEP4UnitP12SCommandInfoi
 	cmp r0, #0
 	bne _02122B78
 	ldr r0, _02123440 ; =gAudioPlayer

@@ -141,7 +141,7 @@
 .public FUN_ov16_020f5868
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public _ZN4Unit10getElementEv
-.public FUN_02049fc8
+.public _ZN11CLogicThink22canUnitUseChainCommandEP4UnitP12SCommandInfoi
 .public FUN_ov16_02110b0c
 .public FUN_ov16_02110b04
 .public gKeysRepeated

@@ -120,7 +120,7 @@
 .public _ZN6Random5RandBEm
 .public _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl
 .public _ZN9CUtilGame14isUnitDefenderEP4Unit
-.public FUN_ov126_02130914
+.public _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 .public _Z18IsPosInFieldBoundsll
 .public FUN_01ffb56c
 .public FUN_01ffba68
@@ -263,7 +263,7 @@
 .public FX_AsinIdx
 .public unk_0209C120
 .public FUN_ov126_0212d6b0
-.public FUN_ov126_021300d8
+.public _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiii
 .public _ZN9CUtilGame18allocEncountRecordEv
 .public _Z23SetEncountAttackerPowerPvi
 .public _Z23SetEncountDefenderPowerPvi

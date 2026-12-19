@@ -51,3 +51,5 @@ there are many ways to contribute to this project:
 - `CUtilGame::resolveEncountBattle` (`src/match/CUtilGameEncountResolve.cpp`, `overlay126`): 1 of 3 functions under `NONMATCHING` (1476B vs 1472B, -4B loop branch diff).
 
 - `CUtilGame::calcEncountBattleOutcome`, `CUtilGame::executeEncountBattle` (`src/match/CUtilGameEncountCalc.cpp`, `overlay126`): 2 of 3 functions under `NONMATCHING` (`selectCpuEncountCommand` 376B matched 100% in pure C++).
+
+- `CUtilGame::startEncountBattle` (`src/match/CUtilGameCommands.cpp`, `overlay126`): 1 of 8 functions under `NONMATCHING` (1124B vs 1100B; 7/8 functions matched 100% in pure C++).

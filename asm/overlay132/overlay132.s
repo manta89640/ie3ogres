@@ -2,7 +2,7 @@
 	.include "/macros/function.inc"
 	.include "/include/overlay132.inc"
 
-.public FUN_ov132_02141778
+.public _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
 .public FUN_ov132_02142c0c
 .public FUN_ov132_02142dd0
 .public FUN_ov132_02143088
@@ -296,7 +296,7 @@ _0213AF64:
 	mov r2, r7
 	mov r3, #4
 	str r7, [sp, #0xc]
-	bl FUN_ov132_02141778
+	bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
 	mov r1, r0
 	mov r0, r5
 	bl _ZN11ShootRecord15setShooterPowerEi
@@ -311,7 +311,7 @@ _0213AF64:
 	mov r2, r7
 	mov r3, #8
 	str r7, [sp, #0xc]
-	bl FUN_ov132_02141778
+	bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
 	mov r1, r0
 	mov r0, r5
 	bl _ZN11ShootRecord14setKeeperPowerEi
@@ -5709,7 +5709,7 @@ _0213FBA0:
 	mov r1, r5
 	mov r2, #0
 	mov r3, #1
-	bl FUN_ov126_02130914
+	bl _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 	cmp r0, #0
 	beq _0213FDB4
 _0213FC34:
@@ -7202,7 +7202,7 @@ FUN_ov132_021410b0: ; 0x021410B0
 	mov r1, r6
 	mov r2, r8
 	str r8, [sp, #0xc]
-	bl FUN_ov132_02141778
+	bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
 	cmp r0, #0
 	movge r1, #0x52
 	mulge r1, r0, r1
