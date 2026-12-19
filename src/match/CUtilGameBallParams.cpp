@@ -24,69 +24,18 @@ void CUtilGame::setUnitDefensePos(int idx, fx32 x, fx32 y)
     pos[1] = y;
 }
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isBallBounceableGround(int groundFlag)
 {
-    BOOL ret = FALSE;
-    switch (groundFlag) {
-    case 4:
-    case 5:
-    case 6:
-    case 12:
-    case 13:
-    case 16:
-    case 17:
-    case 18:
-    case 19:
-        ret = TRUE;
-        break;
-    }
-    return ret;
+    return (groundFlag == 4 || groundFlag == 5 || groundFlag == 6 ||
+            groundFlag == 12 || groundFlag == 13 ||
+            groundFlag == 16 || groundFlag == 17 || groundFlag == 18 || groundFlag == 19);
 }
-#else
-asm BOOL CUtilGame::isBallBounceableGround(int groundFlag)
-{
-    sub r3, r1, #4
-    cmp r3, #0xf
-    mov r0, #0
-    bxhi lr
-    ldr r1, =0x0000f307
-    mov r2, #1
-    tst r1, r2, lsl r3
-    movne r0, r2
-    bx lr
-}
-#endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isBallPassGroundType(int groundFlag)
 {
-    BOOL ret = FALSE;
-    switch (groundFlag) {
-    case 1:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-        ret = TRUE;
-        break;
-    }
-    return ret;
+    return (groundFlag == 1 || groundFlag == 10 || groundFlag == 11 ||
+            groundFlag == 12 || groundFlag == 13);
 }
-#else
-asm BOOL CUtilGame::isBallPassGroundType(int groundFlag)
-{
-    sub r3, r1, #1
-    cmp r3, #0xc
-    mov r0, #0
-    bxhi lr
-    mov r2, #1
-    add r1, r2, #0x1e00
-    tst r1, r2, lsl r3
-    movne r0, r2
-    bx lr
-}
-#endif
 
 BOOL CUtilGame::isBallGroundTypeCatchable(u8 groundFlag)
 {
@@ -103,34 +52,10 @@ BOOL CUtilGame::isBallSpecialShootGround(int groundFlag)
     return groundFlag == 17;
 }
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isBallClearOrThrowGround(int groundFlag)
 {
-    BOOL ret = FALSE;
-    switch (groundFlag) {
-    case 3:
-    case 6:
-    case 11:
-    case 13:
-        ret = TRUE;
-        break;
-    }
-    return ret;
+    return (groundFlag == 3 || groundFlag == 6 || groundFlag == 11 || groundFlag == 13);
 }
-#else
-asm BOOL CUtilGame::isBallClearOrThrowGround(int groundFlag)
-{
-    sub r3, r1, #3
-    cmp r3, #0xa
-    mov r0, #0
-    bxhi lr
-    ldr r1, =0x00000509
-    mov r2, #1
-    tst r1, r2, lsl r3
-    movne r0, r2
-    bx lr
-}
-#endif
 
 BOOL CUtilGame::isBallCornerKickGround(int groundFlag)
 {
