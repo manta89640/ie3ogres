@@ -6,6 +6,7 @@ chemtrail from the point of impact. Usage: the_crest.py [--dry-run]; then `make 
 import argparse
 import math
 import os
+import struct
 
 import crest_art
 import hissatsu_kit as kit
@@ -62,7 +63,6 @@ def ball_path(t):
     return [0.0, HIT[1] + 10.0 * (1 - math.exp(-a / 0.5)), drive(T_RELEASE) + 110 * a + 90 * a * a]
 
 
-GOAL_Z = ball_path(CUT_TIMES[-1][2])[2] + 25.0
 
 
 def ball_track():
@@ -370,7 +370,7 @@ def camera_at(t):
         recoil = ease_out(span(t, T_RELEASE - 0.02, a1[1]), 2)
         j = kit.shake(t * KF, T_CONTACT * KF, 1.6, decay=3.0, length=14)
         angle = math.radians(-12 + 12 * push + 8 * drift)
-        radius = 64 - 20 * push - 8 * punch + 3 * drift + 8 * recoil
+        radius = 72 - 16 * push - 6 * punch + 4 * drift + 8 * recoil
         eye = [radius * math.sin(angle) + j[0], 4.5 + 1.0 * push + j[1], radius * math.cos(angle) + j[2]]
         return eye, [0.0, 11.0 + 0.3 * j[1], drive(t) * 0.8]
     if t < CUT_TIMES[2][2]:
@@ -390,10 +390,9 @@ def camera_roll(t):
 
 # ---------------------------------------------------------------- effects
 
-STRIKE, CREST, TRAIL, GOAL = 1, 2, 3, 4  # effect pacs eff<act*100+n>
-EFFECTS = (STRIKE, CREST, TRAIL, GOAL)
+STRIKE, CREST, TRAIL = 1, 2, 3  # effect pacs eff<act*100+n>
+EFFECTS = (STRIKE, CREST, TRAIL)
 HIDDEN = [0.0, 0.0, 0.0]
-GOAL_W, GOAL_H, GOAL_D = 130.0, 44.0, 36.0
 GOLD_TINT = (1.0, 0.84, 0.48)
 
 
@@ -415,20 +414,6 @@ def shield_mesh(width=8.0, height=9.4, columns=8, rows=9, bulge=1.1):
         z = bulge * (1 - (2 * u - 1) ** 2) * (1 - (2 * v - 1) ** 2)
         return (x, y, z), (u, v), (1.0, 1.0, 1.0)
     return [[vertex(i, j + 1), vertex(i + 1, j + 1), vertex(i + 1, j), vertex(i, j)] for j in range(rows) for i in range(columns)]
-
-
-def box(x0, y0, z0, x1, y1, z1):
-    c = (1.0, 1.0, 1.0)
-    faces = [((x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)), ((x1, y0, z1), (x0, y0, z1), (x0, y1, z1), (x1, y1, z1)),
-             ((x0, y0, z1), (x0, y0, z0), (x0, y1, z0), (x0, y1, z1)), ((x1, y0, z0), (x1, y0, z1), (x1, y1, z1), (x1, y1, z0)),
-             ((x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)), ((x0, y0, z1), (x1, y0, z1), (x1, y0, z0), (x0, y0, z0))]
-    return [[(p, uv, c) for p, uv in zip(face, ((0, 1), (1, 1), (1, 0), (0, 0)))] for face in faces]
-
-
-def net_panel(corners, repeat):
-    c = (1.0, 1.0, 1.0)
-    ru, rv = repeat
-    return [[(corners[0], (0, rv), c), (corners[1], (ru, rv), c), (corners[2], (ru, 0), c), (corners[3], (0, 0), c)]]
 
 
 class Part:
@@ -636,21 +621,6 @@ def trail_effect(eyes):
     return parts
 
 
-def goal_effect():
-    w, h, d, t = GOAL_W / 2, GOAL_H, GOAL_D, 1.6
-    frame = box(-w - t, 0, -t / 2, -w, h + t, t / 2) + box(w, 0, -t / 2, w + t, h + t, t / 2) + box(-w - t, h, -t / 2, w + t, h + t, t / 2)
-    back_h = h * 0.82
-    net = (net_panel([(-w, 0, d), (w, 0, d), (w, back_h, d), (-w, back_h, d)], (GOAL_W / 8, back_h / 8))
-           + net_panel([(-w, h, 0), (w, h, 0), (w, back_h, d), (-w, back_h, d)], (GOAL_W / 8, d / 8))
-           + net_panel([(-w, 0, 0), (-w, 0, d), (-w, back_h, d), (-w, h, 0)], (d / 8, h / 8))
-           + net_panel([(w, 0, d), (w, 0, 0), (w, h, 0), (w, back_h, d)], (d / 8, h / 8)))
-    parts = [Part("frame", "crest_post", frame, 50), Part("net", "crest_net", net, 51, repeat=(True, True))]
-    for f in range(CUTS[3][1], FRAMES):
-        for part in parts:
-            part.show(f, [0.0, 0.0, GOAL_Z], kit.IDENTITY, 1.0, 31 if part.name == "frame" else 24)
-    return parts
-
-
 def effect_files(code, parts):
     from effects import nsbma
     from nitro import effectmodel
@@ -674,8 +644,7 @@ def effect_files(code, parts):
 
 def build_effect_pacs():
     eyes = [camera_at(f / KF)[0] for f in range(FRAMES)]
-    builders = {STRIKE: lambda: strike_effect(eyes), CREST: lambda: crest_effect(eyes), TRAIL: lambda: trail_effect(eyes),
-                GOAL: goal_effect}
+    builders = {STRIKE: lambda: strike_effect(eyes), CREST: lambda: crest_effect(eyes), TRAIL: lambda: trail_effect(eyes)}
     efct = (DATA / "effect3d" / "eff" / "eff10098001.pac" / "00.efct").read_bytes()
     entries = []
     for n, builder in builders.items():
@@ -690,9 +659,16 @@ def build_effect_pacs():
 
 # ---------------------------------------------------------------- pacs
 
-def clips(suffix, offset=0, camera=False):
-    return kit.clip_table([(f"{nn}_{suffix}", start + offset + (i if camera else 0), end + offset + (i if camera else 0))
-                           for i, (nn, start, end) in enumerate(CUTS)], SPEED)
+def clips(suffix, camera=False):
+    """Clip ranges per cut. Object motions are indexed by keyed frame; the camera motion holds only the cuts' own
+    frames, each followed by one padding frame (see kit.camera_nsbca)."""
+    if not camera:
+        return kit.clip_table([(f"{nn}_{suffix}", start, end) for nn, start, end in CUTS], SPEED)
+    ranges, at = [], 0
+    for nn, start, end in CUTS:
+        ranges.append((f"{nn}_{suffix}", at, at + end - start))
+        at += end - start + 1
+    return kit.clip_table(ranges, SPEED)
 
 
 def player_clips():
@@ -702,12 +678,20 @@ def player_clips():
     return kit.clip_table(ranges, SPEED)
 
 
+def camera_motion(rig_nodes):
+    data = kit.camera_nsbca(rig_nodes, CUTS, lambda f: camera_at(f / KF), lambda f: camera_roll(f / KF))
+    frames = struct.unpack_from("<H", data, data.index(b"J\0AC") + 4)[0]
+    if frames != sum(end - start + 1 for _, start, end in CUTS):
+        raise ValueError(f"camera motion has {frames} frames, its clip table expects a different count")
+    return data
+
+
 def build_motion_pacs():
     rig = DATA / "model" / "pac" / "cmr" / "cmr10010000.pac" / "00.nsbmd"
     cmr_dir = DATA / "model" / "pac" / "cmr" / f"cmr{ACT * 100:08d}.pac"
     rig_nodes = kit.node_list(str(rig.relative_to(DATA)))
     kit.write_pac(cmr_dir, [("00.nsbmd", rig.read_bytes()),
-                            ("01.nsbca", kit.camera_nsbca(rig_nodes, CUTS, lambda f: camera_at(f / KF), lambda f: camera_roll(f / KF))),
+                            ("01.nsbca", camera_motion(rig_nodes)),
                             ("02.ctb", clips("cm", camera=True))])
     kit.add_pack_entries(DATA / "model" / "pac" / "cmr" / "pack.json", [{"code": ACT * 100, "file": cmr_dir.name}])
 

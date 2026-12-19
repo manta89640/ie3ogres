@@ -28,8 +28,6 @@ function 1, 4097 {
     set_effect_pos 2, 0.0, 0.0, 0.0
     load_effect 3, 3
     set_effect_pos 3, 0.0, 0.0, 0.0
-    load_effect 4, 4
-    set_effect_pos 4, 0.0, 0.0, 0.0
     setup_begin &
     load_sprite 0, "mbv_c466"
     set_sprite_pos 0, 360, 162
@@ -50,7 +48,6 @@ function 1, 4097 {
             play_effect_clip 1, "00_ef", 2 &
             play_effect_clip 2, "00_ef", 2 &
             play_effect_clip 3, "00_ef", 2 &
-            play_effect_clip 4, "00_ef", 2 &
             op_3048 "00_cm" &
         }
         at_frame 0 {
@@ -65,7 +62,6 @@ function 1, 4097 {
             play_effect_clip 1, "01_ef", 2 &
             play_effect_clip 2, "01_ef", 2 &
             play_effect_clip 3, "01_ef", 2 &
-            play_effect_clip 4, "01_ef", 2 &
             op_3048 "01_cm" &
         }
         at_frame 26 {
@@ -102,7 +98,6 @@ function 1, 4097 {
             play_effect_clip 1, "02_ef", 2 &
             play_effect_clip 2, "02_ef", 2 &
             play_effect_clip 3, "02_ef", 2 &
-            play_effect_clip 4, "02_ef", 2 &
             op_3048 "02_cm" &
         }
         at_frame 1 {
@@ -120,7 +115,6 @@ function 1, 4097 {
             play_effect_clip 1, "03_ef", 2 &
             play_effect_clip 2, "03_ef", 2 &
             play_effect_clip 3, "03_ef", 2 &
-            play_effect_clip 4, "03_ef", 2 &
             op_3048 "03_cm" &
         }
         at_frame 0 {
@@ -143,7 +137,6 @@ function 1, 4097 {
     free_effect 1
     free_effect 2
     free_effect 3
-    free_effect 4
     free_sprite 0
     nameplate_destroy
     op_304c
