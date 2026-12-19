@@ -13427,7 +13427,7 @@ _0203BB94:
 	ldr r0, [r0]
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	bl FUN_ov1_020e3b14 ; may be ov15 ; ov1(Mica)
+	bl _Z24ResetPlayScreenBallPlanePv ; may be ov15 ; ov1(Mica)
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0203BBE4: .word gUtilGame
 _0203BBE8: .word gLogicThink
@@ -14317,7 +14317,7 @@ _0203C834:
 	str r0, [sp, #4]
 	ldr r0, [r11]
 	mov r1, r10
-	bl FUN_ov132_02151958
+	bl _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit
 _0203C854:
 	add r6, r6, #1
 	cmp r6, #0x16

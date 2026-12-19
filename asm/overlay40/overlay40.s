@@ -556,7 +556,7 @@ FUN_ov40_0211a5d0: ; 0x0211A5D0
 	ldr r4, _0211A600 ; =gLogicThink
 	mov r5, r0
 	mov r0, r4
-	bl FUN_020728e8
+	bl _Z22GetMiniBattleMatchFlagv
 	mov r1, r0
 	ldr r3, _0211A604 ; =0x020A0640
 	mov r0, r4

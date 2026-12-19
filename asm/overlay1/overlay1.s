@@ -368,7 +368,7 @@ _020BD034:
 	beq _020BD068
 _020BD04C:
 	mov r0, r7
-	bl FUN_020728e8
+	bl _Z22GetMiniBattleMatchFlagv
 	mov r2, r0
 	mov r0, r7
 	and r1, r2, #0xff
@@ -9143,11 +9143,11 @@ _020C48E8:
 	bl FUN_ov1_020cb1a0
 	ldr r0, _020C4BEC ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02152fdc
+	bl _ZN9CUtilGame21getActiveEventUnitIdxEv
 	strb r0, [r9, #0xaf]
 	ldr r0, _020C4BEC ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02152f98
+	bl _ZN9CUtilGame21getActiveEventSubTypeEv
 	mov r0, r0, lsl #0x10
 	mov r1, r0, lsr #0x10
 	mov r0, r9
@@ -11376,7 +11376,7 @@ _020C68B0:
 	ldrsb r1, [r9, #0xaf]
 	ldr r0, [r0]
 	mov r3, r5
-	bl FUN_ov132_02152f00
+	bl _ZN9CUtilGame25activateCommandEventTimerEiii
 	mov r0, r9
 	bl FUN_ov1_020cae78
 	cmp r0, #0
@@ -14077,7 +14077,7 @@ _020C8F28:
 	cmp r0, #4
 	bne _020C95B0
 	ldr r0, [r7]
-	bl FUN_ov132_02150af8
+	bl _ZN9CUtilGame23isBallUncatchableInPlayEv
 	cmp r0, #0
 	beq _020C95B0
 	ldrb r0, [r8, #0x16]
@@ -21036,7 +21036,7 @@ FUN_ov1_020ce99c: ; 0x020CE99C
 	ldmeqfd sp!, {r4, pc}
 	ldr r0, _020CE9E4 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e3b14
+	bl _Z24ResetPlayScreenBallPlanePv
 	mov r0, #0
 	str r0, [r4, #0x50]
 	ldmfd sp!, {r4, pc}
@@ -21690,7 +21690,7 @@ FUN_ov1_020cf2bc: ; 0x020CF2BC
 	bne _020CF3B8
 	ldr r7, _020CF3C8 ; 0x02099EF0
 	ldr r0, [r7]
-	bl FUN_ov132_02150af8
+	bl _ZN9CUtilGame23isBallUncatchableInPlayEv
 	cmp r0, #1
 	bne _020CF3B8
 	cmp r8, #1
@@ -32701,10 +32701,10 @@ _020D8D14:
 	ldr r1, [r7, #0x200]
 	ldr r0, [r4]
 	add r1, r1, #0x480
-	bl FUN_ov132_02152bfc
+	bl _ZN9CUtilGame26applyTeamMatchStatCountersEP4Uniti
 	ldr r0, [r4]
 	ldr r1, _020D8DD4 ; =0x020A0B00
-	bl FUN_ov132_02152bfc
+	bl _ZN9CUtilGame26applyTeamMatchStatCountersEP4Uniti
 _020D8D34:
 	ldr r2, [r7, #0x200]
 	ldr r0, _020D8E00 ; =gRecordManager
@@ -43765,10 +43765,10 @@ FUN_ov1_020e2768: ; 0x020E2768
 	ldr r5, _020E2824 ; 0x02099EF0
 	mov r7, r0
 	ldr r0, [r5]
-	bl FUN_ov132_02152fdc
+	bl _ZN9CUtilGame21getActiveEventUnitIdxEv
 	mov r4, r0
 	ldr r0, [r5]
-	bl FUN_ov132_02152f98
+	bl _ZN9CUtilGame21getActiveEventSubTypeEv
 	movs r5, r0
 	ldr r0, [r7, #0x218]
 	movmi r5, #0
@@ -43782,7 +43782,7 @@ FUN_ov1_020e2768: ; 0x020E2768
 	add r2, sp, #8
 	ldr r0, [r0]
 	mov r1, r5
-	bl FUN_ov132_02152fb0
+	bl _ZN9CUtilGame25getCommandEventTableEntryEiPt
 	str r0, [sp]
 	mov r0, #1
 	str r0, [sp, #4]
@@ -45157,8 +45157,8 @@ _020E3A78:
 _020E3B10: .word g3DPlaneCtrl
 	arm_func_end FUN_ov1_020e3a24
 
-	arm_func_start FUN_ov1_020e3b14
-FUN_ov1_020e3b14: ; 0x020E3B14
+	arm_func_start _Z24ResetPlayScreenBallPlanePv
+_Z24ResetPlayScreenBallPlanePv: ; 0x020E3B14
 	ldr r3, _020E3B38 ; =g3DPlaneCtrl
 	mov r1, #0
 	str r1, [r0, #0x1e0]
@@ -45170,7 +45170,7 @@ FUN_ov1_020e3b14: ; 0x020E3B14
 	bx r12
 _020E3B38: .word g3DPlaneCtrl
 _020E3B3C: .word _ZN12C3DPlaneCtrl9clearFlagEiit
-	arm_func_end FUN_ov1_020e3b14
+	arm_func_end _Z24ResetPlayScreenBallPlanePv
 
 	arm_func_start FUN_ov1_020e3b40
 FUN_ov1_020e3b40: ; 0x020E3B40

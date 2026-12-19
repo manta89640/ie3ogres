@@ -1034,7 +1034,7 @@ FUN_ov81_0211ace4: ; 0x0211ACE4
 	ldmeqfd sp!, {r3, pc}
 	ldr r0, _0211AD20 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e3b14 ; may be ov15 ; ov1(Mica)
+	bl _Z24ResetPlayScreenBallPlanePv ; may be ov15 ; ov1(Mica)
 	ldmfd sp!, {r3, pc}
 _0211AD1C: .word gPlayGoalTimers
 _0211AD20: .word g3DFieldSprite

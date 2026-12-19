@@ -4166,13 +4166,13 @@ _020728E0: .word gTeamTacticsTable
 _020728E4: .word FUN_02074580
 	arm_func_end FUN_020728d4
 
-	arm_func_start FUN_020728e8
-FUN_020728e8: ; 0x020728E8
+	arm_func_start _Z22GetMiniBattleMatchFlagv
+_Z22GetMiniBattleMatchFlagv: ; 0x020728E8
 	ldr r0, _020728F4 ; =0x020A0640
 	ldrb r0, [r0, #0x504]
 	bx lr
 _020728F4: .word gGameData
-	arm_func_end FUN_020728e8
+	arm_func_end _Z22GetMiniBattleMatchFlagv
 
 	arm_func_start FUN_020728f8
 FUN_020728f8: ; 0x020728F8
@@ -6572,8 +6572,8 @@ _020746B8:
 	bx lr
 	arm_func_end FUN_0207467c
 
-	arm_func_start FUN_020746dc ; miniGameTotal
-FUN_020746dc: ; 0x020746DC
+	arm_func_start _ZN4Unit15incrementStat90Ev ; miniGameTotal
+_ZN4Unit15incrementStat90Ev: ; 0x020746DC
 	ldr r2, [r0, #0x90]
 	ldr r1, _020746F4 ; =0x0000270F
 	cmp r2, r1
@@ -6581,34 +6581,34 @@ FUN_020746dc: ; 0x020746DC
 	strlt r1, [r0, #0x90]
 	bx lr
 _020746F4: .word 0x0000270F
-	arm_func_end FUN_020746dc
+	arm_func_end _ZN4Unit15incrementStat90Ev
 
-	arm_func_start FUN_020746f8 ; miniGameWin
-FUN_020746f8: ; 0x020746F8
+	arm_func_start _ZN4Unit15incrementStat94Ev ; miniGameWin
+_ZN4Unit15incrementStat94Ev: ; 0x020746F8
 	ldr r1, [r0, #0x94]
 	cmn r1, #0x80000001
 	addlt r1, r1, #1
 	strlt r1, [r0, #0x94]
 	bx lr
-	arm_func_end FUN_020746f8
+	arm_func_end _ZN4Unit15incrementStat94Ev
 
-	arm_func_start FUN_0207470c ; miniGameLose
-FUN_0207470c: ; 0x0207470C
+	arm_func_start _ZN4Unit15incrementStat98Ev ; miniGameLose
+_ZN4Unit15incrementStat98Ev: ; 0x0207470C
 	ldr r1, [r0, #0x98]
 	cmn r1, #0x80000001
 	addlt r1, r1, #1
 	strlt r1, [r0, #0x98]
 	bx lr
-	arm_func_end FUN_0207470c
+	arm_func_end _ZN4Unit15incrementStat98Ev
 
-	arm_func_start FUN_02074720 ; miniGameRunAway
-FUN_02074720: ; 0x02074720
+	arm_func_start _ZN4Unit15incrementStat9CEv ; miniGameRunAway
+_ZN4Unit15incrementStat9CEv: ; 0x02074720
 	ldr r1, [r0, #0x9c]
 	cmn r1, #0x80000001
 	addlt r1, r1, #1
 	strlt r1, [r0, #0x9c]
 	bx lr
-	arm_func_end FUN_02074720
+	arm_func_end _ZN4Unit15incrementStat9CEv
 
 	arm_func_start _ZN4Unit15incrementStatA0Ev ; niceIconCount
 _ZN4Unit15incrementStatA0Ev: ; 0x02074734
@@ -6703,23 +6703,23 @@ FUN_020747c0: ; 0x020747C0
 	bx lr
 	arm_func_end FUN_020747c0
 
-	arm_func_start FUN_020747c8 ; wcPlayGames
-FUN_020747c8: ; 0x020747C8
+	arm_func_start _ZN4Unit16setStatCounter20Ei ; wcPlayGames
+_ZN4Unit16setStatCounter20Ei: ; 0x020747C8
 	str r1, [r0, #0x20]
 	bx lr
-	arm_func_end FUN_020747c8
+	arm_func_end _ZN4Unit16setStatCounter20Ei
 
-	arm_func_start FUN_020747d0 ; wcWinGames
-FUN_020747d0: ; 0x020747D0
+	arm_func_start _ZN4Unit16setStatCounter24Ei ; wcWinGames
+_ZN4Unit16setStatCounter24Ei: ; 0x020747D0
 	str r1, [r0, #0x24]
 	bx lr
-	arm_func_end FUN_020747d0
+	arm_func_end _ZN4Unit16setStatCounter24Ei
 
-	arm_func_start FUN_020747d8 ; wcPkWinGames
-FUN_020747d8: ; 0x020747D8
+	arm_func_start _ZN4Unit16setStatCounter28Ei ; wcPkWinGames
+_ZN4Unit16setStatCounter28Ei: ; 0x020747D8
 	str r1, [r0, #0x28]
 	bx lr
-	arm_func_end FUN_020747d8
+	arm_func_end _ZN4Unit16setStatCounter28Ei
 
 	arm_func_start FUN_020747e0
 FUN_020747e0: ; 0x020747E0

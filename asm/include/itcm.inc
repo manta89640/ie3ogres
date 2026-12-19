@@ -43,7 +43,7 @@
 .public _ZN9BallState13setBallFlag80Ei
 .public _ZN9BallState12setNoArcFlagEh
 .public _ZN4Unit10getTeamIdxEv
-.public FUN_ov132_021513d4
+.public _ZN9CUtilGame24resetAllLooseBallRunnersEi
 .public _ZN9CUtilGame20getUnitOffensePosPtrEi
 .public _Z18InvalidateFieldPosPv
 .public _Z19GetTeamByWirelessIdi
@@ -52,7 +52,7 @@
 .public _Z19IsWirelessMatchModev
 .public _ZN9CUtilGame21clearTeamStrategyFlagEii
 .public _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit
-.public FUN_ov132_02152ca8
+.public _ZN9CUtilGame26rollCpuSpecialCommandCheckEP4Unit
 .public _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
 .public _Z10IsSameTeamii
 .public _ZN9CUtilGame23advanceShootChainRecordEP11ShootRecordhh
@@ -74,7 +74,7 @@
 .public _Z18CalcStepAngleDeltaP8FieldPosS0_t
 .public _Z16AngleToDirectiont
 .public _ZN4Unit12setDirectionEhi
-.public FUN_ov132_02150900
+.public _ZN9CUtilGame26resetAllUnitDefenseTargetsEv
 .public _ZN9CUtilGame24checkMatchEventTriggersBEv
 .public _ZN11CPlayLoader10getEventIdEv
 .public _ZN9CUtilGame17getMatchTimeScaleEv
@@ -160,7 +160,7 @@
 .public unk_0208F6F0
 .public gMatchPhysicsConsts
 .public gPkDebugEnable
-.public FUN_ov132_02152b58
+.public _ZN9CUtilGame24recordUnitMatchStatEventEP4Uniti
 .public FUN_020726d0
 .public FUN_02074580
 .public FUN_02073d8c

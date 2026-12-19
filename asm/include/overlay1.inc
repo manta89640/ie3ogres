@@ -112,7 +112,7 @@
 .public _ZN10CAllocator8allocateEm
 .public MI_CpuFill8
 .public _Z16IsWirelessBattlev
-.public FUN_020728e8
+.public _Z22GetMiniBattleMatchFlagv
 .public FUN_0206f9dc
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
 .public _ZN8CUnitMan7getUnitEi
@@ -335,8 +335,8 @@
 .public _ZN9CUtilGame18getEventPacketDataEi
 .public _ZN9BallState13setBallFlag10Ei
 .public FUN_ov16_020f056c
-.public FUN_ov132_02152fdc
-.public FUN_ov132_02152f98
+.public _ZN9CUtilGame21getActiveEventUnitIdxEv
+.public _ZN9CUtilGame21getActiveEventSubTypeEv
 .public _ZN9CUtilGame20getUnitFieldPosByIdxEii
 .public _ZN4Unit9isOnFieldEv
 .public _ZN9CUtilGame17findThinkUnitSlotEP4Unit
@@ -366,7 +366,7 @@
 .public _ZN9BallState16setBallArcHiddenEi
 .public FUN_ov16_020f0590
 .public _ZN9CUtilGame17setTeamFeverLevelEii
-.public FUN_ov132_02152f00
+.public _ZN9CUtilGame25activateCommandEventTimerEiii
 .public gBallTargetPos
 .public _ZN4Unit12setCurrentStEs
 .public _ZN4Unit12setCurrentTpEs
@@ -395,7 +395,7 @@
 .public _ZN9CUtilGame15setPkActiveTeamEi
 .public _ZN9CUtilGame21resetUnitAfterEncountEP4Unit
 .public _ZN9CUtilGame22setTeamShootChainStateEii
-.public FUN_ov132_02150af8
+.public _ZN9CUtilGame23isBallUncatchableInPlayEv
 .public _ZN9CUtilGame17setUnitDefensePosEill
 .public _ZN9CUtilGame25updateGoalCelebrationStepEv
 .public _Z10IsUserTeami
@@ -544,7 +544,7 @@
 .public FUN_0204c420
 .public FUN_02072b54
 .public FUN_0204b2f4
-.public FUN_ov132_02152bfc
+.public _ZN9CUtilGame26applyTeamMatchStatCountersEP4Uniti
 .public FUN_020626f4
 .public unk_020A12C0
 .public unk_02099EE0
@@ -757,7 +757,7 @@
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN9CUtilGame25checkBallPassInterceptionEP4Unit
 .public _ZN12C3DPlaneCtrl12setRotAnchorEiihh
-.public FUN_ov132_02152fb0
+.public _ZN9CUtilGame25getCommandEventTableEntryEiPt
 .public _ZN12C3DPlaneCtrl12setColorMaskEiit
 .public FUN_ov16_02116b08
 .public FUN_ov16_02116cb4

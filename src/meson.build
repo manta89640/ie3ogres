@@ -89,6 +89,7 @@ ie3ogre_cpp += files(
     'match/CUtilGameMatchAccessors.cpp',
     'match/CUtilGameShootAndClock.cpp',
     'match/CUtilGameMatchFlow.cpp',
+    'match/CUtilGameThinkActions.cpp',
     'match/CUtilGameBallParams.cpp',
     'match/CUtilGameBallStep.cpp',
     'match/CUtilGameBallUpdate.cpp',

@@ -53,7 +53,7 @@
 .public gAudioPlayer
 .public _Z10IsUserTeami
 .public FUN_ov1_020e3a24
-.public FUN_ov1_020e3b14
+.public _Z24ResetPlayScreenBallPlanePv
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_ov16_020fe47c
 .public _ZN9CUtilGame14setFieldScrollEii

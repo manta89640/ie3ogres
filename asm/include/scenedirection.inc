@@ -348,7 +348,7 @@
 .public _ZN13STacticsState10getTeamIdxEv
 .public _ZN4Unit16removeFieldFlagsEt
 .public _ZN9CUtilGame27resetFieldAndDefenseTargetsEv
-.public FUN_ov1_020e3b14
+.public _Z24ResetPlayScreenBallPlanePv
 .public _ZN4Unit14clearWaypointsEv
 .public _ZN9CUtilGame22updateMatchCameraFocusEv
 .public gFieldBounds
@@ -356,7 +356,7 @@
 .public FUN_ov1_020e2830
 .public _ZN9CUtilGame21findNearestUnitToBallEv
 .public _ZN4Unit14isActionLockedEv
-.public FUN_ov132_02151958
+.public _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit
 .public _ZN9CUtilGame20updateMatchHudStateAEv
 .public _ZN9CUtilGame19setUnitFieldPosByNoEtll
 .public _Z16GetUnitPitchSideP4Unit

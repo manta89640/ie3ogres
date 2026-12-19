@@ -20,7 +20,7 @@
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN10C3DSprFile7releaseEi
 .public _ZN12C3DPlaneCtrl7destroyEi
-.public FUN_020728e8
+.public _Z22GetMiniBattleMatchFlagv
 .public FUN_0206f9ec
 .public gLogicThink
 .public gGameData

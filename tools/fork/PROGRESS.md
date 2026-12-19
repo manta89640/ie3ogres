@@ -90,3 +90,4 @@
 | 2026-12-19 | overlay132/overlay132_tail.s (Match State, Score, Fever & Set-Piece Accessors — 80 funcs) | match: **50/80 pure C++**, 30 under NONMATCHING | decompile CUtilGameMatchAccessors.cpp |
 | 2026-12-19 | overlay132/overlay132_tail.s (Shoot Chain, Command Flags & Match Clock — 80 funcs) | match: **17/80 pure C++**, 63 under NONMATCHING | decompile CUtilGameShootAndClock.cpp |
 | 2026-12-19 | overlay132/overlay132_tail.s (Match Flow, Event Queues & Anti-Shoot — 80 funcs) | match: **27/80 pure C++**, 53 under NONMATCHING | decompile CUtilGameMatchFlow.cpp |
+| 2026-12-19 | overlay132/overlay132_tail.s (Ball Launch Events & Unit Think Actions — 80 funcs) | match: **9/80 pure C++**, 71 under NONMATCHING | decompile CUtilGameThinkActions.cpp |

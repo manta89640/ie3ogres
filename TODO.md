@@ -80,3 +80,5 @@ there are many ways to contribute to this project:
 - `src/match/CUtilGameShootAndClock.cpp` (`overlay132`): 63 of 80 functions under `NONMATCHING` (17/80 matched 100% in pure C++: shoot chain/goal flags/command flags/match clock & half-time helpers).
 
 - `src/match/CUtilGameMatchFlow.cpp` (`overlay132`): 53 of 80 functions under `NONMATCHING` (27/80 matched 100% in pure C++: field scroll bounds, segment cross, clock freeze, time scale/slow-mo timer, event queues, goal area & ball stop helpers).
+
+- `src/match/CUtilGameThinkActions.cpp` (`overlay132`): 71 of 80 functions under `NONMATCHING` (9/80 matched 100% in pure C++: loose ball runners, open play think, team strategy flag, command event state/sub-type/unit idx, tactics move dispatch & move path clamping).

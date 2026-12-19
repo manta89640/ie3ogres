@@ -656,7 +656,7 @@ _01FF8E1C:
 	bl _ZN4Unit10getTeamIdxEv
 	mov r1, r0
 	mov r0, r10
-	bl FUN_ov132_021513d4
+	bl _ZN9CUtilGame24resetAllLooseBallRunnersEi
 _01FF8E9C:
 	ldr r0, _01FF9378 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
@@ -800,7 +800,7 @@ _01FF9040:
 _01FF909C:
 	mov r0, r10
 	mov r1, r6
-	bl FUN_ov132_02152ca8
+	bl _ZN9CUtilGame26rollCpuSpecialCommandCheckEP4Unit
 _01FF90A8:
 	mov r0, #0
 	strb r0, [r10, #0x364]
@@ -1131,7 +1131,7 @@ _ZN9CUtilGame20updateMatchStateStepEv: ; 0x01FF9524
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r5
-	bl FUN_ov132_02150900
+	bl _ZN9CUtilGame26resetAllUnitDefenseTargetsEv
 	mov r0, r5
 	bl _ZN9CUtilGame24checkMatchEventTriggersBEv
 	mov r0, #1
@@ -2772,7 +2772,7 @@ _ZN9CUtilGame12cleanupMatchEv: ; 0x01FFAC60
 	cmp r0, #0
 	beq _01FFACC4
 	mov r0, r5
-	bl FUN_ov132_02152b58
+	bl _ZN9CUtilGame24recordUnitMatchStatEventEP4Uniti
 _01FFACC4:
 	mov r0, r5
 	bl FUN_01ffae20
@@ -3590,7 +3590,7 @@ _01FFB81C:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r1, [sp, #0x20]
 	mov r0, r10
-	bl FUN_01ffb960
+	bl _ZN9CUtilGame17isKeeperAbleToActEP4Unit
 	cmp r0, #0
 	beq _01FFB858
 	ldr r0, [sp, #0x34]
@@ -3627,7 +3627,7 @@ _01FFB89C:
 	strne r5, [sp, #0x38]
 	strne r6, [sp, #0x3c]
 	movne r11, r8
-	bl FUN_01ffb960
+	bl _ZN9CUtilGame17isKeeperAbleToActEP4Unit
 	cmp r0, #0
 	beq _01FFB8D4
 	ldr r0, [sp, #0x34]
@@ -3678,8 +3678,8 @@ _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos: ; 0x01FFB93C
 _01FFB95C: .word gBall
 	arm_func_end _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos
 
-	arm_func_start FUN_01ffb960
-FUN_01ffb960: ; 0x01FFB960
+	arm_func_start _ZN9CUtilGame17isKeeperAbleToActEP4Unit
+_ZN9CUtilGame17isKeeperAbleToActEP4Unit: ; 0x01FFB960
 	stmfd sp!, {r3, r4, r5, lr}
 	movs r4, r1
 	mov r5, r0
@@ -3701,7 +3701,7 @@ FUN_01ffb960: ; 0x01FFB960
 _01FFB9A8:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_01ffb960
+	arm_func_end _ZN9CUtilGame17isKeeperAbleToActEP4Unit
 
 	arm_func_start _ZN9CUtilGame19isYCoordAheadOnSideElli
 _ZN9CUtilGame19isYCoordAheadOnSideElli: ; 0x01FFB9B0
@@ -3816,8 +3816,8 @@ _ZN9CUtilGame18calcExactCoordDistEllll: ; 0x01FFBA98
 	ldmfd sp!, {r3, pc}
 	arm_func_end _ZN9CUtilGame18calcExactCoordDistEllll
 
-	arm_func_start FUN_01ffbaf4
-FUN_01ffbaf4: ; 0x01FFBAF4
+	arm_func_start _ZN9CUtilGame21updateUnitStaminaStepEP4Unit
+_ZN9CUtilGame21updateUnitStaminaStepEP4Unit: ; 0x01FFBAF4
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	ldr r0, _01FFBBE4 ; =gLogicThink
@@ -3883,7 +3883,7 @@ _01FFBBBC:
 	bl _ZN4Unit13setFieldStateEht
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _01FFBBE4: .word gLogicThink
-	arm_func_end FUN_01ffbaf4
+	arm_func_end _ZN9CUtilGame21updateUnitStaminaStepEP4Unit
 
 	arm_func_start _ZN9CUtilGame23refreshMatchDistanceMapEv
 _ZN9CUtilGame23refreshMatchDistanceMapEv: ; 0x01FFBBE8
