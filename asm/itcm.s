@@ -334,11 +334,11 @@ FUN_01ff89c0: ; 0x01FF89C0
 	bl FUN_ov132_0214fda0
 	mov r0, r4
 	mov r1, r6
-	bl FUN_ov132_02147c64
+	bl _ZN9CUtilGame17setBallBounceFlagEi
 	mov r0, r4
 	bl _ZN9CUtilGame17resetMatchRecordsEv
 	mov r0, r4
-	bl FUN_01ff9578
+	bl _ZN9CUtilGame22isEncountCheckDisabledEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
@@ -413,7 +413,7 @@ _01FF8ABC:
 	bl _ZN9CUtilGame17setMatchPlayStateEh
 	ldrb r1, [r5, #0x58]
 	mov r0, r4
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	movne r1, #3
 	movne r0, #7
@@ -445,7 +445,7 @@ _01FF8B64:
 	bl _ZN9CUtilGame17setMatchPlayStateEh
 	ldrb r1, [r5, #0x58]
 	mov r0, r4
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	movne r0, #7
 	strne r6, [r4, #0x1c0]
@@ -461,7 +461,7 @@ _01FF8BA0:
 	bl _ZN9CUtilGame17setMatchPlayStateEh
 	ldrb r1, [r5, #0x59]
 	mov r0, r4
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldrb r0, [r5, #0x58]
@@ -564,7 +564,7 @@ _01FF8D18:
 	strb r1, [r10, #0x367]
 	ldrb r1, [r0, #0x58]
 	mov r0, r10
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	ldr r0, _01FF9374 ; =0x0209A2C0
 	mov r8, #1
@@ -1138,8 +1138,8 @@ FUN_01ff9524: ; 0x01FF9524
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_01ff9524
 
-	arm_func_start FUN_01ff9578
-FUN_01ff9578: ; 0x01FF9578
+	arm_func_start _ZN9CUtilGame22isEncountCheckDisabledEv
+_ZN9CUtilGame22isEncountCheckDisabledEv: ; 0x01FF9578
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
@@ -1155,7 +1155,7 @@ FUN_01ff9578: ; 0x01FF9578
 _01FF95A8:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_01ff9578
+	arm_func_end _ZN9CUtilGame22isEncountCheckDisabledEv
 
 	arm_func_start _ZN9CUtilGame18setEventCameraModeEi
 _ZN9CUtilGame18setEventCameraModeEi: ; 0x01FF95B0

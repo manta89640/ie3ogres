@@ -57,3 +57,5 @@ there are many ways to contribute to this project:
 - `CUtilGame::getBasicCommands`, `CUtilGame::canUnitUseCommand` (`src/match/CUtilGameCommandCheck.cpp`, `overlay126`): 2 of 2 functions under `NONMATCHING` (full natural C++ with `asm` fallback).
 
 - `CUtilGame::findNearestUnitToBallPos`, `CUtilGame::updateDribblingBallPos` (`src/match/CUtilGameBallControl.cpp`, `overlay126`): 2 of 11 functions under `NONMATCHING` (9/11 matched 100% in pure C++).
+
+- `CUtilGame::onUnitReceiveBall`, `CUtilGame::checkEncountTrigger`, `CUtilGame::calcBallNextStepPos`, `CUtilGame::stepBallFlightPhysics`, `CUtilGame::handleBallWallCollision`, `CUtilGame::handleBallPostCollision` (`src/match/CUtilGameBallUpdate.cpp`, `overlay126`): 6 of 11 functions under `NONMATCHING` (5/11 matched 100% in pure C++ incl. 556B `handleBallGoalLineBounce`).

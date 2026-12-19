@@ -25,14 +25,14 @@
 .public FUN_ov132_0214c034
 .public _ZN9BallState12setBallStateEi
 .public unk_0209A2E8
-.public FUN_ov132_02147c64
+.public _ZN9CUtilGame17setBallBounceFlagEi
 .public _ZN9CUtilGame17resetMatchRecordsEv
 .public _Z17IsFieldPosInvalidPKv
 .public _ZN9CUtilGame22clampPosInsetFromFieldEP8FieldPosl
 .public _ZN9CUtilGame16isCutsceneActiveEv
 .public _ZN9CUtilGame18recordPkKickResultEi
 .public _ZN11CLogicThink12isMiniBattleEv
-.public FUN_ov126_0212d4b4
+.public _ZN9CUtilGame22isBallBounceableGroundEh
 .public _Z16GetUnitPitchSideP4Unit
 .public gFieldEnvData
 .public _ZN9CUtilGame25triggerShootChainCutsceneEiiiii

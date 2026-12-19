@@ -64,8 +64,8 @@
 .public _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
 .public _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit
 .public _ZN9CUtilGame16hasBallTargetPosEP9BallState
-.public FUN_ov126_0212d4b4
-.public FUN_01ff9578
+.public _ZN9CUtilGame22isBallBounceableGroundEh
+.public _ZN9CUtilGame22isEncountCheckDisabledEv
 .public _ZN9CUtilGame25isBallGroundTypeCatchableEh
 .public _Z16AreUnitsSameTeamP4UnitS0_
 .public _ZN9CUtilGame10isSameUnitEP4UnitS1_
@@ -166,9 +166,9 @@
 .public _ZN4Unit10isHomeSideEv
 .public _Z14GetUserTeamIdxv
 .public _Z16ScreenToFieldPosiiPlS_
-.public FUN_ov126_0212eab0
-.public FUN_ov126_0212ec50
-.public FUN_ov126_0212eca8
+.public _ZN9CUtilGame21resetBallPhysicsStateEP9BallState
+.public _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState
+.public _ZN9CUtilGame22updateBallPhysicsFrameEP9BallStatellhh
 .public _ZN4Unit19getFieldActionParamEv
 .public MI_CpuFill8
 .public _ZN4Unit13setFieldStateEht
@@ -339,7 +339,7 @@
 .public FUN_ov126_0212c040
 .public FUN_0204053c
 .public _ZN9CUtilGame20getUnitPositionGroupEP4Unit
-.public FUN_02040430
+.public _Z22ReflectAngleHorizontalti
 .public _Z14IsPosInGoalNetlll
 .public FUN_ov1_020e3cd0
 .public _ZN9BallState13setBallFlag10Ei

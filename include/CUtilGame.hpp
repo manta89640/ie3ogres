@@ -23,6 +23,24 @@ struct STeamRoster;
 
 struct BallState;
 
+class CBallPhysics
+{
+public:
+    virtual ~CBallPhysics();
+    virtual BOOL checkPostCollision(BallState *ball, fx32 *ioX, fx32 *ioY, u16 *outAngle);
+    virtual int checkWallCollision(BallState *ball, fx32 *ioX, fx32 *ioY, u16 *outAngle, int arg5, u8 arg6);
+    virtual void vfunc10(void);
+    virtual void vfunc14(void);
+    virtual void updateFrame(BallState *ball, fx32 arg2, fx32 arg3, BOOL stoppedOrEvent, BOOL arg5);
+    virtual void stepFlight(BallState *ball);
+    virtual void syncRenderPos(BallState *ball);
+    virtual void resetState(BallState *ball);
+    virtual void vfunc28(void);
+    virtual BOOL checkBound(BallState *ball, fx32 arg2, fx32 arg3, void *arg4);
+
+    fx32 getStepLength(void);
+};
+
 struct STacticsState {
     u8 tacticsId;
     u8 stateReserved;
@@ -189,6 +207,25 @@ public:
     BOOL isBallGroundTypeCatchable(u8 groundFlag);
     fx32 calcApproxDist(fx32 dx, fx32 dy);
     void syncBallRenderPos(BallState *ball);
+    void onUnitReceiveBall(Unit *unit);
+    void checkEncountTrigger(void);
+    void resetBallPhysicsState(BallState *ball);
+    void calcBallNextStepPos(BallState *ball, fx32 *outX, fx32 *outY);
+    void stepBallFlightPhysics(BallState *ball);
+    void updateBallPhysicsFrame(BallState *ball, fx32 arg2, fx32 arg3, u8 arg4, u8 arg5);
+    BOOL checkBallPhysicsBound(BallState *ball, fx32 arg2, fx32 arg3, void *arg4);
+    void handleBallWallCollision(BallState *ball, fx32 *ioX, fx32 *ioY, int arg4, u8 arg5, u8 arg6);
+    void handleBallPostCollision(BallState *ball, fx32 *ioX, fx32 *ioY, u8 skipCheck);
+    void handleBallGoalLineBounce(BallState *ball, fx32 *ioX, fx32 *ioY, int sideIdx);
+    BOOL isBallBounceableGround(u8 groundFlag);
+    void onBallStopped(void);
+    void setBallBounceFlag(int flag);
+    int evaluateBallTrapResult(Unit *unit, int arg2);
+    BOOL shouldPlayTrapMotion(int trapResult);
+    void onBallTrapSuccess(Unit *unit);
+    void onBallTrapLoose(Unit *unit, int arg2);
+    BOOL isUnitExemptFromEncount(Unit *unit);
+    BOOL isEncountCheckDisabled(void);
     BOOL hasAnyCommandInMode(Unit *unit, int mode, BOOL isDefense);
     BOOL hasAnyUsableCommand(Unit *unit, Unit *opponent, int mode, BOOL isDefense);
     u8 *allocCommandEventState(void);
@@ -497,7 +534,7 @@ private:
     fx32 unitTargetPos[22][2];
     SPkState pkState;
     SPkState prevPkState;
-    u8 midDataA[0x04];
+    CBallPhysics *ballPhysics;
     CThinkManager *thinkManager;
     u8 midDataB1[0x02];
     s8 encountRecordIdx;
@@ -505,7 +542,10 @@ private:
     u8 midDataB2[0x03];
     s8 antiShootRecordIdx;
     u8 cmdEventStateIdx;
-    u8 midDataB3[0x5B];
+    u8 midDataB3a[0x17];
+    int shootMissReason;
+    int shootMissSubState;
+    u8 midDataB3b[0x3C];
     ShootRecord *shootRecords;
     EncountRecord *encountRecords;
     AntiShootRecord *antiShootRecords;
@@ -594,6 +634,7 @@ BOOL IsUnitUserControlled(Unit *unit);
 BOOL IsTeamAttackingTop(int teamIdx);
 void NotifyMatchBallEvent(int eventType);
 BOOL IsPosInGoalNet(fx32 x, fx32 y, fx32 z);
+u16 ReflectAngleHorizontal(u16 angle, int mode);
 extern FieldPos gPkSpotPos[2];
 
 class CUtilLogic

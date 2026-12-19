@@ -332,7 +332,7 @@
 .public FUN_02049ea4
 .public _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii
 .public FUN_0207224c
-.public FUN_ov126_0212d4b4
+.public _ZN9CUtilGame22isBallBounceableGroundEh
 .public _ZN9CUtilGame21getCurrentShootRecordEv
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public _Z14GetUnitTeamIdxi
@@ -15020,7 +15020,7 @@ FUN_ov16_0210a9c4: ; 0x0210A9C4
 	mov r8, r0
 	ldr r0, [r6]
 	mov r1, r9
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _0210AA58
 	b _0210AA98
@@ -15039,7 +15039,7 @@ _0210AA68:
 	ldr r6, _0210AB00 ; 0x02099EF0
 	ldrb r1, [r7, #0x26]
 	ldr r0, [r6]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _0210AAA8
 _0210AA98:

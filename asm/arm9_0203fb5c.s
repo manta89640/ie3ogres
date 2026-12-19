@@ -661,8 +661,8 @@ FUN_020403f4: ; 0x020403F4
 	bx lr
 	arm_func_end FUN_020403f4
 
-	arm_func_start FUN_02040430
-FUN_02040430: ; 0x02040430
+	arm_func_start _Z22ReflectAngleHorizontalti
+_Z22ReflectAngleHorizontalti: ; 0x02040430
 	stmfd sp!, {r4, lr}
 	ldr r2, _02040478 ; =0x00007FFF
 	mov r12, r0
@@ -684,7 +684,7 @@ _0204046C:
 	mov r0, r0, lsr #0x10
 	ldmfd sp!, {r4, pc}
 _02040478: .word 0x00007FFF
-	arm_func_end FUN_02040430
+	arm_func_end _Z22ReflectAngleHorizontalti
 
 	arm_func_start FUN_0204047c
 FUN_0204047c: ; 0x0204047C

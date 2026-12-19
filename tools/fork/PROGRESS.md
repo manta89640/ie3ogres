@@ -76,3 +76,5 @@
 | 2026-12-19 | overlay126/overlay126.s (BallState & Command Validation) | match: 17/17 functions matched 100% in pure C++ in `BallState.cpp`; 2/2 functions in `CUtilGameCommandCheck.cpp` under NONMATCHING | decompile BallState.cpp and CUtilGameCommandCheck.cpp |
 
 | 2026-12-19 | overlay126/overlay126.s (Pass Range, Ball Targeting & Dribble Control) | match: 9/11 functions matched 100% in pure C++ (`getUnitPassRange`, `getHomePassRange`, `getAwayPassRange`, `isPosInPlayableBallArea`, `hasBallTargetPos`, `findNearestUnitToBall`, `markOpponentBallTouch`, `updateDribblingBallPosIfMoving`, `resumeShootAfterDeflect`; 2 under NONMATCHING) | decompile CUtilGameBallControl.cpp |
+
+| 2026-12-19 | overlay126/overlay126.s (Ball Physics Update & Wall/Post/Goal Bounce) | match: 5/11 functions matched 100% in pure C++ (`resetBallPhysicsState`, `syncBallRenderPos`, `updateBallPhysicsFrame`, `checkBallPhysicsBound`, `handleBallGoalLineBounce` 556B; 6 under NONMATCHING) | decompile CUtilGameBallUpdate.cpp |

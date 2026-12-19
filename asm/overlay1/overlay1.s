@@ -5049,7 +5049,7 @@ FUN_ov1_020c10a4: ; 0x020C10A4
 	ldr r1, _020C11D8 ; =0x0209A2C0
 	ldr r0, [r5]
 	ldrb r1, [r1, #0x59]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _020C1144
 	ldr r12, [r4, #4]
@@ -29622,7 +29622,7 @@ _020D6364:
 	cmp r7, #0
 	ldrltsh r7, [r0, #0x1e]
 	ldr r0, [r5]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _020D6394
 	ldr r0, [r5]
@@ -31014,7 +31014,7 @@ _020D76D8:
 	mov r1, r5
 	strh r5, [r0, #4]
 	ldr r0, [r4]
-	bl FUN_ov132_02147c64
+	bl _ZN9CUtilGame17setBallBounceFlagEi
 	mov r0, r9
 	mov r1, #4
 	b _020D76C4
@@ -31023,7 +31023,7 @@ _020D76F8:
 	mov r1, #0
 	strh r1, [r0, #4]
 	ldr r0, [r4]
-	bl FUN_ov132_02147c64
+	bl _ZN9CUtilGame17setBallBounceFlagEi
 	mov r0, r9
 	mov r1, #4
 	bl FUN_ov1_020bffd4
@@ -43363,7 +43363,7 @@ _020E21BC:
 	ldr r6, _020E22B4 ; 0x02099EF0
 	ldrb r1, [r7, #0x25]
 	ldr r0, [r6]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	ldrneb r0, [r7, #0x24]
 	cmpne r0, #2

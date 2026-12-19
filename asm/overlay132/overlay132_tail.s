@@ -12,7 +12,7 @@
 .public FUN_ov132_0213c1cc
 .public FUN_ov132_0213c234
 .public FUN_ov132_0213c3f8
-.public FUN_ov132_0213c448
+.public _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 .public FUN_ov132_0213c76c
 .public FUN_ov132_0213c844
 .public FUN_ov132_0213ca5c
@@ -1778,8 +1778,8 @@ _02142D9C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	arm_func_end FUN_ov132_02142cfc
 
-	arm_func_start FUN_ov132_02142db0
-FUN_ov132_02142db0: ; 0x02142DB0
+	arm_func_start _ZN9CUtilGame20shouldPlayTrapMotionEi
+_ZN9CUtilGame20shouldPlayTrapMotionEi: ; 0x02142DB0
 	sub r2, r1, #1
 	cmp r2, #8
 	mov r0, #1
@@ -1788,7 +1788,7 @@ FUN_ov132_02142db0: ; 0x02142DB0
 	tst r1, r0, lsl r2
 	movne r0, #0
 	bx lr
-	arm_func_end FUN_ov132_02142db0
+	arm_func_end _ZN9CUtilGame20shouldPlayTrapMotionEi
 
 	arm_func_start FUN_ov132_02142dd0
 FUN_ov132_02142dd0: ; 0x02142DD0
@@ -3348,23 +3348,23 @@ _02144218:
 	ldmlefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, [r5, #0x194]
 	mov r1, r8
-	bl FUN_ov132_02159124
+	bl _ZN12CBallPhysics13getStepLengthEv
 	sub r4, r4, r0
 	mov r0, r5
 	mov r1, r8
-	bl FUN_ov126_0212eab0
+	bl _ZN9CUtilGame21resetBallPhysicsStateEP9BallState
 	mov r0, r5
 	mov r1, r8
 	ldr r2, [sp, #8]
 	ldr r3, [sp, #0xc]
-	bl FUN_ov126_0212ec50
+	bl _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState
 	str r7, [sp]
 	str r6, [sp, #4]
 	mov r0, r5
 	mov r1, r8
 	ldr r2, [sp, #8]
 	ldr r3, [sp, #0xc]
-	bl FUN_ov126_0212eca8
+	bl _ZN9CUtilGame22updateBallPhysicsFrameEP9BallStatellhh
 	cmp r4, #0
 	add r9, r9, #1
 	bgt _02144218
@@ -4206,7 +4206,7 @@ FUN_ov132_02144d30: ; 0x02144D30
 	mov r5, r0
 	mov r6, r1
 	mov r4, #0
-	bl FUN_01ff9578
+	bl _ZN9CUtilGame22isEncountCheckDisabledEv
 	cmp r0, #0
 	movne r0, r4
 	ldmnefd sp!, {r4, r5, r6, pc}
@@ -4309,7 +4309,7 @@ FUN_ov132_02144eac: ; 0x02144EAC
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl FUN_01ff9578
+	bl _ZN9CUtilGame22isEncountCheckDisabledEv
 	cmp r0, #0
 	movne r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
@@ -5119,7 +5119,7 @@ _02145894:
 	beq _021458D0
 	mov r0, r6
 	mov r6, #0
-	bl FUN_01ff9578
+	bl _ZN9CUtilGame22isEncountCheckDisabledEv
 	cmp r0, #0
 	beq _021458C8
 	cmp r4, #0xf
@@ -7754,8 +7754,8 @@ _02147C5C: .word unk_0209A114
 _02147C60: .word gUtilGame
 	arm_func_end FUN_ov132_021475e8
 
-	arm_func_start FUN_ov132_02147c64
-FUN_ov132_02147c64: ; 0x02147C64
+	arm_func_start _ZN9CUtilGame17setBallBounceFlagEi
+_ZN9CUtilGame17setBallBounceFlagEi: ; 0x02147C64
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r1
 	bl _ZN9CUtilGame25getCurrentAntiShootRecordEv
@@ -7796,7 +7796,7 @@ _02147CE4:
 	ldmfd sp!, {r4, r5, r6, pc}
 _02147CF4: .word unk_0209A114
 _02147CF8: .word g3DFieldSprite
-	arm_func_end FUN_ov132_02147c64
+	arm_func_end _ZN9CUtilGame17setBallBounceFlagEi
 
 	arm_func_start _ZN9CUtilGame23finalizeAntiShootRecordEi
 _ZN9CUtilGame23finalizeAntiShootRecordEi: ; 0x02147CFC
@@ -7847,7 +7847,7 @@ FUN_ov132_02147d68: ; 0x02147D68
 	bl _ZN4Unit16addSpCmdUseCountEthPh
 	mov r0, r5
 	mov r1, #0
-	bl FUN_ov132_02147c64
+	bl _ZN9CUtilGame17setBallBounceFlagEi
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_ov132_02147d68
 
@@ -10444,7 +10444,7 @@ _0214A030:
 	bl FUN_ov126_0212cbdc
 	ldrb r1, [sp, #0x7c]
 	mov r0, r7
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _0214A114
 	ldr r0, [sp, #0x1c]
@@ -10997,7 +10997,7 @@ _0214A854:
 	mov r0, r6
 	bl FUN_ov132_02151638
 	mov r0, r6
-	bl FUN_01ff9578
+	bl _ZN9CUtilGame22isEncountCheckDisabledEv
 	cmp r0, #0
 	bne _0214A8CC
 	mov r0, r6
@@ -13207,7 +13207,7 @@ FUN_ov132_0214c74c: ; 0x0214C74C
 _0214C880:
 	ldr r0, [r10, #0x194]
 	mov r1, r9
-	bl FUN_ov132_02159124
+	bl _ZN12CBallPhysics13getStepLengthEv
 	str r0, [sp, #4]
 	ldrh r11, [r9, #0x52]
 	mov r0, r10
@@ -13322,7 +13322,7 @@ _0214C9A8:
 	cmp r0, #2
 	ldr r0, [r10, #0x194]
 	moveq r5, r5, asr #1
-	bl FUN_ov132_02159124
+	bl _ZN12CBallPhysics13getStepLengthEv
 	ldrh r2, [r9, #0x52]
 	mul r1, r5, r0
 	mov r0, r2, asr #4
@@ -13791,7 +13791,7 @@ FUN_ov132_0214d0b8: ; 0x0214D0B8
 	bl _ZN9CUtilGame21getCurrentShootRecordEv
 	ldrb r1, [r8, #0x58]
 	mov r0, r10
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	mov r0, r9
 	bl _Z16GetUnitPitchSideP4Unit
 	ldr r1, _0214D314 ; =0x0209A2C0
@@ -14828,8 +14828,8 @@ _0214DFD4: .word gLogicThink
 _0214DFD8: .word gUtilGame
 	arm_func_end FUN_ov132_0214daac
 
-	arm_func_start FUN_ov132_0214dfdc
-FUN_ov132_0214dfdc: ; 0x0214DFDC
+	arm_func_start _ZN9CUtilGame22evaluateBallTrapResultEP4Uniti
+_ZN9CUtilGame22evaluateBallTrapResultEP4Uniti: ; 0x0214DFDC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0x10
 	mov r6, r0
@@ -14892,7 +14892,7 @@ _0214E0B8:
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0214E0C4: .word gBall
-	arm_func_end FUN_ov132_0214dfdc
+	arm_func_end _ZN9CUtilGame22evaluateBallTrapResultEP4Uniti
 
 	arm_func_start FUN_ov132_0214e0c8
 FUN_ov132_0214e0c8: ; 0x0214E0C8
@@ -15924,12 +15924,12 @@ FUN_ov132_0214eecc: ; 0x0214EECC
 	bgt _0214EFA0
 	ldrb r1, [r9, #0x58]
 	mov r0, r8
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _0214EF9C
 	ldrb r1, [r9, #0x58]
 	mov r0, r8
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _0214EFA0
 	mov r0, r8
@@ -16776,7 +16776,7 @@ FUN_ov132_0214fb50: ; 0x0214FB50
 	ldrlt r4, [r1, #0x4c]
 	ldr r1, _0214FD48 ; =0x0209A2C0
 	ldrb r1, [r1, #0x58]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	cmpne r6, #0
 	mov r0, r9
@@ -16873,7 +16873,7 @@ _0214FC20:
 	ldr r1, _0214FD48 ; =0x0209A2C0
 	mov r0, r9
 	ldrb r1, [r1, #0x58]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	ldreqb r0, [r4, #0xb]
 	addeq r0, r0, #1
@@ -16900,8 +16900,8 @@ _0214FD50: .word gGameData
 _0214FD54: .word gLogicThink
 	arm_func_end FUN_ov132_0214fb50
 
-	arm_func_start FUN_ov132_0214fd58
-FUN_ov132_0214fd58: ; 0x0214FD58
+	arm_func_start _ZN9CUtilGame13onBallStoppedEv
+_ZN9CUtilGame13onBallStoppedEv: ; 0x0214FD58
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, #0
@@ -16922,7 +16922,7 @@ _0214FD80:
 	cmp r4, #5
 	blt _0214FD80
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_ov132_0214fd58
+	arm_func_end _ZN9CUtilGame13onBallStoppedEv
 
 	arm_func_start FUN_ov132_0214fda0
 FUN_ov132_0214fda0: ; 0x0214FDA0
@@ -17073,7 +17073,7 @@ FUN_ov132_0214ff64: ; 0x0214FF64
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r10
 	mov r1, r4
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	addne sp, sp, #0x18
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -17196,7 +17196,7 @@ FUN_ov132_02150100: ; 0x02150100
 	mov r1, r8
 	strne r0, [sp, #0xc]
 	mov r0, r10
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	addne sp, sp, #0x24
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -17548,7 +17548,7 @@ FUN_ov132_021505cc: ; 0x021505CC
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldrb r1, [r5, #0x58]
 	mov r0, r4
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	addne sp, sp, #0x6c
 	movne r0, #0
@@ -17886,8 +17886,8 @@ FUN_ov132_02150af8: ; 0x02150AF8
 _02150B50: .word gBall
 	arm_func_end FUN_ov132_02150af8
 
-	arm_func_start FUN_ov132_02150b54
-FUN_ov132_02150b54: ; 0x02150B54
+	arm_func_start _ZN9CUtilGame15onBallTrapLooseEP4Uniti
+_ZN9CUtilGame15onBallTrapLooseEP4Uniti: ; 0x02150B54
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x20
 	mov r5, r1
@@ -17912,7 +17912,7 @@ FUN_ov132_02150b54: ; 0x02150B54
 	mov r10, r0
 	ldrb r1, [r7, #0x25]
 	mov r0, r6
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	mov r7, r0
 	cmp r10, #0
 	beq _02150BE8
@@ -18114,7 +18114,7 @@ _02150E64:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02150EA8: .word gLogicThink
 _02150EAC: .word gBall
-	arm_func_end FUN_ov132_02150b54
+	arm_func_end _ZN9CUtilGame15onBallTrapLooseEP4Uniti
 
 	arm_func_start FUN_ov132_02150eb0
 FUN_ov132_02150eb0: ; 0x02150EB0
@@ -18249,8 +18249,8 @@ _0215105C:
 _02151090: .word gBall
 	arm_func_end FUN_ov132_02150fe4
 
-	arm_func_start FUN_ov132_02151094
-FUN_ov132_02151094: ; 0x02151094
+	arm_func_start _ZN9CUtilGame17onBallTrapSuccessEP4Unit
+_ZN9CUtilGame17onBallTrapSuccessEP4Unit: ; 0x02151094
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r4, _02151208 ; =0x0209A2C0
 	mov r7, r0
@@ -18354,7 +18354,7 @@ _021511FC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02151208: .word gBall
 _0215120C: .word gGameData
-	arm_func_end FUN_ov132_02151094
+	arm_func_end _ZN9CUtilGame17onBallTrapSuccessEP4Unit
 
 	arm_func_start FUN_ov132_02151210
 FUN_ov132_02151210: ; 0x02151210
@@ -18407,7 +18407,7 @@ FUN_ov132_02151270: ; 0x02151270
 	ldr r1, _021513CC ; =0x0209A2C0
 	mov r0, r6
 	ldrb r1, [r1, #0x58]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _021512DC
 	mov r0, r6
@@ -18822,7 +18822,7 @@ _02151854:
 	cmp r0, #0
 	beq _02151890
 	mov r0, r7
-	bl FUN_01ff9578
+	bl _ZN9CUtilGame22isEncountCheckDisabledEv
 	cmp r0, #0
 	bne _02151890
 	ldrb r0, [r7, #0x328]
@@ -19954,7 +19954,7 @@ _0215289C:
 	mov r5, r0
 	ldr r0, [r8, #0x194]
 	ldr r1, _021529B8 ; =0x0209A2C0
-	bl FUN_ov132_02159124
+	bl _ZN12CBallPhysics13getStepLengthEv
 	smull r0, r2, r5, r0
 	adds r3, r0, #0x800
 	ldr r0, [sp, #0x1c]
@@ -19979,7 +19979,7 @@ _02152908:
 	bl _Z7GetUniti
 	mov r1, r0
 	mov r0, r8
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02152934
 	cmn r11, #1
@@ -22833,7 +22833,7 @@ FUN_ov132_021551c8: ; 0x021551C8
 	beq _02155478
 	mov r0, r10
 	mov r1, r4
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02155478
 	cmp r6, #0
@@ -22940,7 +22940,7 @@ _021553F8:
 	beq _021555A4
 	mov r0, r10
 	mov r1, r4
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _021555A4
 	ldr r0, [sp, #0x18]
@@ -23098,7 +23098,7 @@ FUN_ov132_021555d8: ; 0x021555D8
 	beq _02155838
 	mov r0, r9
 	mov r1, r6
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02155838
 	ldr r1, [r8, #0x84]
@@ -23193,7 +23193,7 @@ _021557B8:
 	beq _02155858
 	mov r0, r9
 	mov r1, r6
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02155858
 	ldr r0, [sp, #0x18]
@@ -23281,7 +23281,7 @@ FUN_ov132_02155884: ; 0x02155884
 	beq _02155A98
 	mov r0, r8
 	mov r1, r5
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02155A98
 	ldr r1, _02155ADC ; =0x0209A720
@@ -23355,7 +23355,7 @@ _02155A18:
 	beq _02155AB8
 	mov r0, r8
 	mov r1, r5
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02155AB8
 	ldr r0, [sp, #0x18]
@@ -23454,7 +23454,7 @@ FUN_ov132_02155ae8: ; 0x02155AE8
 	beq _02155D98
 	mov r0, r10
 	mov r1, r4
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02155D98
 	cmp r6, #0
@@ -23559,7 +23559,7 @@ _02155D18:
 	beq _02155EC4
 	mov r0, r10
 	mov r1, r4
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02155EC4
 	ldr r0, [sp, #0x18]
@@ -23719,7 +23719,7 @@ FUN_ov132_02155ef8: ; 0x02155EF8
 	beq _0215617C
 	mov r0, r8
 	mov r1, r5
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _0215617C
 	ldr r1, _02156228 ; =0x0209A720
@@ -23823,7 +23823,7 @@ _02156100:
 	beq _02156204
 	mov r0, r8
 	mov r1, r5
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02156204
 	ldr r0, [sp, #0x18]
@@ -23938,7 +23938,7 @@ FUN_ov132_02156234: ; 0x02156234
 	beq _02156464
 	mov r0, r8
 	mov r1, r5
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02156464
 	ldr r1, _021564A8 ; =0x0209A720
@@ -24020,7 +24020,7 @@ _021563E4:
 	beq _02156484
 	mov r0, r8
 	mov r1, r5
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02156484
 	ldr r0, [sp, #0x18]
@@ -24110,7 +24110,7 @@ FUN_ov132_021564b4: ; 0x021564B4
 	beq _02156738
 	mov r0, r8
 	mov r1, r5
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02156738
 	ldr r1, _0215677C ; =0x0209A720
@@ -24214,7 +24214,7 @@ _021566BC:
 	beq _02156758
 	mov r0, r8
 	mov r1, r5
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	bne _02156758
 	ldr r0, [sp, #0x18]
@@ -25106,7 +25106,7 @@ FUN_ov132_02157258: ; 0x02157258
 	str r0, [sp, #0x18]
 	ldrb r1, [r4, #0x58]
 	mov r0, r10
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	str r0, [sp, #0x14]
 	mov r8, #1
 	ldr r3, _021578E0 ; =0x0209A2C0
@@ -26061,7 +26061,7 @@ _021580EC:
 	mov r4, #0
 	beq _02158114
 	mov r0, r8
-	bl FUN_ov132_0213c448
+	bl _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 	cmp r0, #0
 	movne r4, #1
 _02158114:
@@ -26784,7 +26784,7 @@ _02158ACC:
 	mov r1, r7
 	str r2, [sp]
 	mov r6, #1
-	bl FUN_02040430
+	bl _Z22ReflectAngleHorizontalti
 	mov r5, r0
 _02158AE4:
 	ldr r0, _02158BA8 ; =0x0209A720
@@ -26822,7 +26822,7 @@ _02158B28:
 	str r2, [sp, #4]
 	mov r6, #1
 _02158B68:
-	bl FUN_02040430
+	bl _Z22ReflectAngleHorizontalti
 	mov r5, r0
 _02158B70:
 	cmp r6, #1
@@ -26988,7 +26988,7 @@ _02158D98:
 	beq _02158DEC
 	ldr r0, [sp, #8]
 	mov r1, #0x4000
-	bl FUN_02040430
+	bl _Z22ReflectAngleHorizontalti
 	cmp r8, #0
 	strneh r0, [r8]
 	ldr r0, [sp]
@@ -27229,8 +27229,8 @@ _021590F8:
 	bx lr
 	arm_func_end FUN_ov132_021590cc
 
-	arm_func_start FUN_ov132_02159124
-FUN_ov132_02159124: ; 0x02159124
+	arm_func_start _ZN12CBallPhysics13getStepLengthEv
+_ZN12CBallPhysics13getStepLengthEv: ; 0x02159124
 	ldr r2, [r0, #8]
 	ldr r0, [r1, #0x38]
 	smull r1, r0, r2, r0
@@ -27239,7 +27239,7 @@ FUN_ov132_02159124: ; 0x02159124
 	mov r0, r2, lsr #0xc
 	orr r0, r0, r1, lsl #20
 	bx lr
-	arm_func_end FUN_ov132_02159124
+	arm_func_end _ZN12CBallPhysics13getStepLengthEv
 
 	arm_func_start FUN_ov132_02159144
 FUN_ov132_02159144: ; 0x02159144
@@ -27989,7 +27989,7 @@ FUN_ov132_02159b28: ; 0x02159B28
 	mov r4, r0
 	mov r6, r1
 	mov r5, #0
-	bl FUN_01ff9578
+	bl _ZN9CUtilGame22isEncountCheckDisabledEv
 	cmp r0, #0
 	movne r0, r5
 	ldmnefd sp!, {r4, r5, r6, pc}
@@ -30166,7 +30166,7 @@ FUN_ov132_0215b7ec: ; 0x0215B7EC
 	cmpne r1, #0xf
 	ldreqb r1, [r0, #0x26]
 	ldr r0, [r5]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _0215B88C
 	ldr r0, [r5]
@@ -30217,7 +30217,7 @@ FUN_ov132_0215b8a4: ; 0x0215B8A4
 	cmpne r1, #0xf
 	ldreqb r1, [r0, #0x26]
 	ldr r0, [r5]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _0215B944
 	ldr r0, [r5]
@@ -30271,7 +30271,7 @@ FUN_ov132_0215b964: ; 0x0215B964
 	cmpne r1, #0xf
 	ldreqb r1, [r0, #0x26]
 	ldr r0, [r5]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _0215BA10
 	ldr r0, [r5]
@@ -30326,7 +30326,7 @@ FUN_ov132_0215ba2c: ; 0x0215BA2C
 	cmpne r1, #0xf
 	ldreqb r1, [r0, #0x26]
 	ldr r0, [r5]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _0215BAC8
 	ldr r0, [r5]
@@ -30376,7 +30376,7 @@ FUN_ov132_0215bae0: ; 0x0215BAE0
 	cmpne r1, #0xf
 	ldreqb r1, [r0, #0x26]
 	ldr r0, [r5]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _0215BB80
 	ldr r0, [r5]
@@ -30501,7 +30501,7 @@ FUN_ov132_0215bc9c: ; 0x0215BC9C
 	cmpne r1, #0xf
 	ldreqb r1, [r0, #0x26]
 	ldr r0, [r5]
-	bl FUN_ov126_0212d4b4
+	bl _ZN9CUtilGame22isBallBounceableGroundEh
 	cmp r0, #0
 	beq _0215BD3C
 	ldr r0, [r5]

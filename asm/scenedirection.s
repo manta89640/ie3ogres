@@ -12507,7 +12507,7 @@ _0203AE5C:
 	mov r1, r0
 	ldr r0, _0203B854 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov126_0212e7f0
+	bl _ZN9CUtilGame17onUnitReceiveBallEP4Unit
 _0203AE74:
 	add r1, r10, #0x1000
 	ldrb r0, [r1, #0x3c0]

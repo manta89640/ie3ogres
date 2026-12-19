@@ -276,7 +276,7 @@
 .public _ZN9CUtilGame14resetMatchSlotEv
 .public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public _ZN9CUtilGame17updatePkTurnStateEv
-.public FUN_ov126_0212d4b4
+.public _ZN9CUtilGame22isBallBounceableGroundEh
 .public _ZN8Graphics25IsAnyScreenBrightAdjustedEv
 .public FUN_ov132_02144eac
 .public _Z18GetOpponentTeamIdxv
@@ -501,7 +501,7 @@
 .public _ZN9CUtilGame22selectCpuKeeperCommandEiPi
 .public _ZN9CUtilGame18applyShootCommandsEtth
 .public _ZN9CUtilGame24resolveAntiShootCommandsEtt
-.public FUN_ov132_02147c64
+.public _ZN9CUtilGame17setBallBounceFlagEi
 .public _ZN9CUtilGame18applyKeeperCommandEt
 .public FUN_ov132_021594f0
 .public _ZN8Graphics11IsSubFadingEv

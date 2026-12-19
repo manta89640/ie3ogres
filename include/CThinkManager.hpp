@@ -97,8 +97,10 @@ struct BallState {
         inFlight = 0;
         spinTimer = 0;
     }
+    BOOL isStopped(void) const { return (stateFlags & 1) != 0; }
     BOOL isInSpecialState(void) const { return (stateFlags & 2) != 0; }
     BOOL isInFlight(void) const { return inFlight != 0; }
+    BOOL isShootFlag40(void) const { return (shootFlag & 0x40) != 0; }
 };
 
 extern BallState gBall;
