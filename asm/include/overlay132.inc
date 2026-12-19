@@ -45,7 +45,7 @@
 .public _ZN9CUtilGame19calcApproxCoordDistEllll
 .public unk_0209A2D8
 .public unk_0209A2E0
-.public FUN_02040aa8
+.public _Z16IsUnitBallHolderP4Unit
 .public _ZN4Unit16removeFieldFlagsEt
 .public _ZN4Unit14addStatusFlagsEt
 .public _ZN4Unit14getThinkActionEv
@@ -72,7 +72,7 @@
 .public _ZN4Unit14isActionLockedEv
 .public _Z10IsSameTeamii
 .public _ZN4Unit12isFieldFlag8Ev
-.public FUN_0204fb20
+.public _ZN11CLogicThink17updateUnitStaminaEP4Unit
 .public _ZN4Unit12isFieldFlag2Ev
 .public _ZN9CUtilGame15launchShootBallElliiiii
 .public _ZN4Unit12isFieldFlag1Ev
@@ -86,11 +86,11 @@
 .public _ZN4Unit9isStunnedEv
 .public _ZN4Unit13isFieldFlag20Ev
 .public _ZN4Unit12isFieldFlag4Ev
-.public FUN_020407d0
+.public _Z18ClampAngleDiffStepPttt
 .public _ZN4Unit13isFieldFlag10Ev
 .public _Z18IsAngleWithinRangettt
 .public FX_Sqrt
-.public FUN_020403d4
+.public _Z18CalcStepAngleDeltaP8FieldPosS0_t
 .public _ZN4Unit14clearWaypointsEv
 .public _ZN15SUnitThinkState4initEi
 .public _ZN4Unit14setThinkActionEi
@@ -107,7 +107,7 @@
 .public _ZN9CUtilGame18setTeamLastKickPosEP4Unitll
 .public _ZN4Unit8isActiveEv
 .public _Z17GetTeamGoalBoundsi
-.public FUN_020408d8
+.public _Z20IsAngleInSectorRangetttii
 .public _ZN4Unit12setStunTimerEs
 .public gPkDebugInput
 .public _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
@@ -122,10 +122,10 @@
 .public _ZN9CUtilGame14isUnitDefenderEP4Unit
 .public _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 .public _Z18IsPosInFieldBoundsll
-.public FUN_01ffb56c
-.public FUN_01ffba68
+.public _ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm
+.public _ZN9CUtilGame20calcDistBetweenUnitsEP4UnitS1_
 .public _Z14GetPenaltyAreai
-.public FUN_01ffb43c
+.public _ZN9CUtilGame20isPassCandidateValidEP4UnitS1_P8FieldPosmPi
 .public _ZN9CUtilGame23collectActiveMatchUnitsEP4UnitPtimi
 .public _ZN11CLogicThink14sortUnitIdListEPtiii
 .public _ZN9CUtilGame19calcShootCurveAngleEv

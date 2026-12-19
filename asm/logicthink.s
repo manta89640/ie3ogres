@@ -824,7 +824,7 @@ _0204A534:
 	ldr r0, [r8]
 	mov r1, r7
 	mov r2, #0
-	bl FUN_ov132_02143088
+	bl _ZN9CUtilGame21getUnitFieldPosBySlotEii
 	mov r4, r0
 _0204A55C:
 	add r7, r7, #1
@@ -5739,7 +5739,7 @@ FUN_0204e79c: ; 0x0204E79C
 	mov r8, r3
 	ldr r4, [sp, #0xf0]
 	mov r5, #0
-	bl FUN_0204fb20
+	bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
 	mov r0, r5
 _0204E7C4:
 	cmp r8, #0
@@ -7192,8 +7192,8 @@ _0204FB18: .word unk_020A0B40
 _0204FB1C: .word 0x91A2B3C5
 	arm_func_end FUN_0204f888
 
-	arm_func_start FUN_0204fb20
-FUN_0204fb20: ; 0x0204FB20
+	arm_func_start _ZN11CLogicThink17updateUnitStaminaEP4Unit
+_ZN11CLogicThink17updateUnitStaminaEP4Unit: ; 0x0204FB20
 	ldr r2, [r0, #0x820]
 	cmp r2, #0
 	moveq r0, #0
@@ -7208,7 +7208,7 @@ FUN_0204fb20: ; 0x0204FB20
 	smlabb r0, r1, r0, r2
 	bx lr
 _0204FB54: .word gUtilGame
-	arm_func_end FUN_0204fb20
+	arm_func_end _ZN11CLogicThink17updateUnitStaminaEP4Unit
 
 	arm_func_start FUN_0204fb58
 FUN_0204fb58: ; 0x0204FB58

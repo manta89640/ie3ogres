@@ -441,7 +441,7 @@
 .public gGoalAreaBounds
 .public FUN_ov132_021454b4
 .public _ZN9CUtilGame15launchShootBallElliiiii
-.public FUN_ov132_0213be70
+.public _ZN9CUtilGame23onSetPieceBallActivatedEv
 .public _ZN4Unit10isAwaySideEv
 .public _Z20IsUnitUserControlledP4Unit
 .public _ZN4Unit12isGoalkeeperEv

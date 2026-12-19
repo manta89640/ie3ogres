@@ -325,7 +325,7 @@
 .public FUN_ov1_020e1a50
 .public FUN_ov1_020e19c0
 .public _ZN9CUtilGame18getThinkUnitBySlotEi
-.public FUN_ov132_02143088
+.public _ZN9CUtilGame21getUnitFieldPosBySlotEii
 .public _ZN4Unit9isOnFieldEv
 .public FUN_020571e0
 .public FUN_ov16_02116cb4
@@ -343,7 +343,7 @@
 .public gBall
 .public g2DGChar
 .public FX_SinCosTable_
-.public FUN_0204fb20
+.public _ZN11CLogicThink17updateUnitStaminaEP4Unit
 .public _ZN4Unit13addFieldFlagsEt
 .public _ZN13STacticsState10getTeamIdxEv
 .public _ZN4Unit16removeFieldFlagsEt

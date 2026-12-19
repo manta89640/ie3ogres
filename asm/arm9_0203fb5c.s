@@ -630,8 +630,8 @@ _Z19CalcAngleBetweenPosPKvS0_: ; 0x020403A8
 	ldmfd sp!, {r3, pc}
 	arm_func_end _Z19CalcAngleBetweenPosPKvS0_
 
-	arm_func_start FUN_020403d4
-FUN_020403d4: ; 0x020403D4
+	arm_func_start _Z18CalcStepAngleDeltaP8FieldPosS0_t
+_Z18CalcStepAngleDeltaP8FieldPosS0_t: ; 0x020403D4
 	sub r0, r1, r0
 	mov r1, #0x8000
 	cmp r0, #0x8000
@@ -640,7 +640,7 @@ FUN_020403d4: ; 0x020403D4
 	cmp r0, r1
 	addle r0, r0, #0x10000
 	bx lr
-	arm_func_end FUN_020403d4
+	arm_func_end _Z18CalcStepAngleDeltaP8FieldPosS0_t
 
 	arm_func_start FUN_020403f4
 FUN_020403f4: ; 0x020403F4
@@ -673,7 +673,7 @@ _Z22ReflectAngleHorizontalti: ; 0x02040430
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r4
 	mov r1, r12
-	bl FUN_020403d4
+	bl _Z18CalcStepAngleDeltaP8FieldPosS0_t
 	subs r0, r4, r0
 	bpl _0204046C
 _02040464:
@@ -746,7 +746,7 @@ _Z18CalcAngleDiffShorttt: ; 0x020404DC
 	mov r1, r6
 	mov r0, r8
 	str r3, [sp]
-	bl FUN_020408d8
+	bl _Z20IsAngleInSectorRangetttii
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	arm_func_end _Z18CalcAngleDiffShorttt
@@ -793,16 +793,16 @@ _Z18IsAngleWithinRangettt: ; 0x020405A4
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl FUN_020403d4
+	bl _Z18CalcStepAngleDeltaP8FieldPosS0_t
 	cmp r0, #0
 	mov r0, r6
 	mov r1, r5
 	bge _020405D4
-	bl FUN_020403d4
+	bl _Z18CalcStepAngleDeltaP8FieldPosS0_t
 	rsb r0, r0, #0
 	b _020405D8
 _020405D4:
-	bl FUN_020403d4
+	bl _Z18CalcStepAngleDeltaP8FieldPosS0_t
 _020405D8:
 	mov r0, r0, lsl #0x10
 	cmp r4, r0, lsr #16
@@ -968,8 +968,8 @@ _020407C0:
 	ldmfd sp!, {r4, pc}
 	arm_func_end _Z17FieldRectContainsPK9FieldRectPK8FieldPos
 
-	arm_func_start FUN_020407d0
-FUN_020407d0: ; 0x020407D0
+	arm_func_start _Z18ClampAngleDiffStepPttt
+_Z18ClampAngleDiffStepPttt: ; 0x020407D0
 	stmfd sp!, {r4, r5, r6, lr}
 	ldr lr, _0204083C ; =0x0209A7FC
 	mov r4, #0
@@ -1001,7 +1001,7 @@ _02040834:
 	mov r0, r4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0204083C: .word gFieldBounds
-	arm_func_end FUN_020407d0
+	arm_func_end _Z18ClampAngleDiffStepPttt
 
 	arm_func_start _Z14IsPosInGoalNetlll
 _Z14IsPosInGoalNetlll: ; 0x02040840
@@ -1047,8 +1047,8 @@ _020408D0: .word gUtilGame
 _020408D4: .word gLogicThink
 	arm_func_end _Z14IsPosInGoalNetlll
 
-	arm_func_start FUN_020408d8
-FUN_020408d8: ; 0x020408D8
+	arm_func_start _Z20IsAngleInSectorRangetttii
+_Z20IsAngleInSectorRangetttii: ; 0x020408D8
 	stmfd sp!, {r3, lr}
 	cmp r1, r2
 	bne _02040924
@@ -1122,7 +1122,7 @@ _020409C8:
 	mov r0, lr
 	ldmfd sp!, {r3, pc}
 _020409D0: .word 0x00007FFF
-	arm_func_end FUN_020408d8
+	arm_func_end _Z20IsAngleInSectorRangetttii
 
 	arm_func_start FUN_020409d4
 FUN_020409d4: ; 0x020409D4
@@ -1149,7 +1149,7 @@ FUN_020409d4: ; 0x020409D4
 	mov r1, r9
 	mov r3, r4
 	str r5, [sp]
-	bl FUN_020408d8
+	bl _Z20IsAngleInSectorRangetttii
 	cmp r0, #0
 	moveq r0, r5
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -1167,7 +1167,7 @@ FUN_020409d4: ; 0x020409D4
 	mov r3, r4
 	mov r1, r1, lsr #0x10
 	str r5, [sp]
-	bl FUN_020408d8
+	bl _Z20IsAngleInSectorRangetttii
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_020409d4
 
@@ -1185,8 +1185,8 @@ _Z17IsFieldPosInvalidPKv: ; 0x02040A80
 	bx lr
 	arm_func_end _Z17IsFieldPosInvalidPKv
 
-	arm_func_start FUN_02040aa8
-FUN_02040aa8: ; 0x02040AA8
+	arm_func_start _Z16IsUnitBallHolderP4Unit
+_Z16IsUnitBallHolderP4Unit: ; 0x02040AA8
 	ldr r1, _02040AC4 ; =0x0209A2C0
 	ldrsh r0, [r0, #0x94]
 	ldr r1, [r1, #0x48]
@@ -1195,7 +1195,7 @@ FUN_02040aa8: ; 0x02040AA8
 	movne r0, #0
 	bx lr
 _02040AC4: .word gBall
-	arm_func_end FUN_02040aa8
+	arm_func_end _Z16IsUnitBallHolderP4Unit
 
 	arm_func_start _Z18IsFieldPositionIdxi
 _Z18IsFieldPositionIdxi: ; 0x02040AC8

@@ -21873,7 +21873,7 @@ _020CF544:
 	addne sp, sp, #0x10
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r0, [r6]
-	bl FUN_ov132_0213be70
+	bl _ZN9CUtilGame23onSetPieceBallActivatedEv
 	mov r0, r9
 	bl FUN_ov1_020d80cc
 	add sp, sp, #0x10

@@ -12580,7 +12580,7 @@ _0203AF44:
 	mov r1, r11
 	ldr r0, [r0]
 	mov r2, #1
-	bl FUN_ov132_02143088
+	bl _ZN9CUtilGame21getUnitFieldPosBySlotEii
 	cmp r5, #0
 	cmpne r0, #0
 	beq _0203B83C
@@ -13258,7 +13258,7 @@ _0203B8C4:
 	strne r0, [r1, #8]
 	ldr r0, _0203BA00 ; =gLogicThink
 	mov r1, r8
-	bl FUN_0204fb20
+	bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
 	movs r9, r0
 	beq _0203B9BC
 	ldr r2, [r8, #0x88]
@@ -13374,7 +13374,7 @@ _0203BAD8:
 	strb r1, [r0, #0xad4]
 	ldr r0, _0203BBE8 ; =gLogicThink
 	mov r1, r7
-	bl FUN_0204fb20
+	bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
 	cmp r0, #0
 	beq _0203BB90
 	cmp r9, #0
@@ -14492,7 +14492,7 @@ FUN_0203ca84: ; 0x0203CA84
 	ldr r0, _0203CAB0 ; =gLogicThink
 	mov r5, r2
 	mov r4, r3
-	bl FUN_0204fb20
+	bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
 	cmp r0, #0
 	strneb r5, [r0, #0x1f]
 	ldrne r1, [sp, #0x10]

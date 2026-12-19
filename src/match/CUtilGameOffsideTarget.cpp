@@ -18,13 +18,13 @@ void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame18getTeamOnPitchSideEi(void);
 void _ZN9CUtilGame18isSetPieceBallZoneEi(void);
 void _ZN9CUtilGame19getTeamOffsideLineYEilii(void);
-void FUN_01ffb43c(void);
-void FUN_01ffb56c(void);
-void FUN_01ffba68(void);
-void FUN_020408d8(void);
-void FUN_ov132_02143088(void);
-void FUN_ov132_0214d5f4(void);
-void FUN_ov132_02152208(void);
+void _ZN9CUtilGame20isPassCandidateValidEP4UnitS1_P8FieldPosmPi(void);
+void _ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm(void);
+void _ZN9CUtilGame20calcDistBetweenUnitsEP4UnitS1_(void);
+void _Z20IsAngleInSectorRangetttii(void);
+void _ZN9CUtilGame21getUnitFieldPosBySlotEii(void);
+void _ZN9CUtilGame17leadPassTargetPosEP4UnitP8FieldPosS3_ll(void);
+void _ZN9CUtilGame24isPosThreatenedByOppUnitEP8FieldPosP4Unitll(void);
 void _Z14GetPenaltyAreai(void);
 void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16AreUnitsSameTeamP4UnitS0_(void);
@@ -152,7 +152,7 @@ asstu_L3:
     mov r1, r6
     mov r2, r7
     mov r3, #1
-    bl FUN_020408d8
+    bl _Z20IsAngleInSectorRangetttii
     cmp r0, #0
     beq asstu_L5
 asstu_L4:
@@ -242,7 +242,7 @@ fnup_L4:
     mov r0, r8
     mov r1, r4
     mov r2, #0
-    bl FUN_ov132_02143088
+    bl _ZN9CUtilGame21getUnitFieldPosBySlotEii
     mov r11, r0
     mov r0, r8
     mov r1, r4
@@ -1074,7 +1074,7 @@ ftpt_L1:
     add r1, sp, #0x30
     mov r2, r6
     mov r3, #0x10000
-    bl FUN_ov132_02152208
+    bl _ZN9CUtilGame24isPosThreatenedByOppUnitEP8FieldPosP4Unitll
     cmp r0, #0
     bne ftpt_L2
     mov r0, #0xc00
@@ -1085,7 +1085,7 @@ ftpt_L1:
     mov r0, r7
     mov r2, r8
     mov r3, r9
-    bl FUN_01ffb56c
+    bl _ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm
     cmp r0, #0
     beq ftpt_L2
     ldr r0, [sp, #0x10]
@@ -1118,7 +1118,7 @@ ftpt_L4:
     mov r0, r7
     mov r1, r5
     mov r2, r6
-    bl FUN_01ffba68
+    bl _ZN9CUtilGame20calcDistBetweenUnitsEP4UnitS1_
     mov r10, r0
     cmp r10, #0x20000
     bgt ftpt_L5
@@ -1163,7 +1163,7 @@ ftpt_L4:
     mov r0, r7
     mov r2, r8
     mov r3, r9
-    bl FUN_01ffb56c
+    bl _ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm
     cmp r0, #0
     ldrne r0, [sp, #0x10]
     addne sp, sp, #0x38
@@ -1244,7 +1244,7 @@ epts_L1:
     mov r1, r5
     addeq r10, r10, #1
     ldmia r9, {r2, r3}
-    bl FUN_01ffb56c
+    bl _ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm
     cmp r0, #0
     mov r0, r11
     addne r10, r10, #1
@@ -1444,7 +1444,7 @@ fbpt_L2:
     mov r1, r9
     mov r2, r4
     add r3, sp, #0x30
-    bl FUN_01ffb43c
+    bl _ZN9CUtilGame20isPassCandidateValidEP4UnitS1_P8FieldPosmPi
     cmp r0, #0
     beq fbpt_L6
     ldr r0, [sp, #0x24]
@@ -1515,7 +1515,7 @@ fbpt_L8:
     add r2, sp, #0x38
     mov r0, r10
     mov r3, r2
-    bl FUN_ov132_0214d5f4
+    bl _ZN9CUtilGame17leadPassTargetPosEP4UnitP8FieldPosS3_ll
     b fbpt_L12
 fbpt_L9:
     tst r8, #0x2000

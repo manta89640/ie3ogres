@@ -1072,7 +1072,7 @@ _01FF9450:
 	mov r1, r0, lsl #0x10
 	mov r0, r5
 	mov r1, r1, lsr #0x10
-	bl FUN_020403d4
+	bl _Z18CalcStepAngleDeltaP8FieldPosS0_t
 	cmp r0, #0x1000
 	addgt r0, r5, #0x1000
 	movgt r0, r0, lsl #0x10
@@ -1271,7 +1271,7 @@ _01FF971C:
 	beq _01FF98F0
 	mov r0, r11
 	mov r1, r6
-	bl FUN_0204fb20
+	bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
 	mov r7, r0
 	cmp r9, #0
 	beq _01FF9790
@@ -1345,7 +1345,7 @@ _01FF9810:
 	cmp r0, #0
 	beq _01FF9894
 	mov r0, r6
-	bl FUN_02040aa8
+	bl _Z16IsUnitBallHolderP4Unit
 	cmp r0, #0
 	beq _01FF9894
 	mov r0, r6
@@ -1361,7 +1361,7 @@ _01FF9810:
 	bne _01FF98C4
 _01FF9894:
 	mov r0, r6
-	bl FUN_02040aa8
+	bl _Z16IsUnitBallHolderP4Unit
 	cmp r0, #0
 	beq _01FF98C4
 	mov r0, r10
@@ -3317,8 +3317,8 @@ _01FFB424:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	arm_func_end FUN_01ffb280
 
-	arm_func_start FUN_01ffb43c
-FUN_01ffb43c: ; 0x01FFB43C
+	arm_func_start _ZN9CUtilGame20isPassCandidateValidEP4UnitS1_P8FieldPosmPi
+_ZN9CUtilGame20isPassCandidateValidEP4UnitS1_P8FieldPosmPi: ; 0x01FFB43C
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #8
 	mov r4, #0
@@ -3399,10 +3399,10 @@ _01FFB548:
 	bl FUN_01ffb280
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-	arm_func_end FUN_01ffb43c
+	arm_func_end _ZN9CUtilGame20isPassCandidateValidEP4UnitS1_P8FieldPosmPi
 
-	arm_func_start FUN_01ffb56c
-FUN_01ffb56c: ; 0x01FFB56C
+	arm_func_start _ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm
+_ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm: ; 0x01FFB56C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x40
 	mov r10, r0
@@ -3461,7 +3461,7 @@ _01FFB640:
 	tst r5, #0x400
 	bne _01FFB678
 	ldr r0, [sp, #0xc]
-	bl FUN_02040aa8
+	bl _Z16IsUnitBallHolderP4Unit
 	cmp r0, #0
 	addeq sp, sp, #0x40
 	moveq r0, #0
@@ -3663,7 +3663,7 @@ _01FFB8FC:
 	add sp, sp, #0x40
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _01FFB938: .word gFieldEnvData
-	arm_func_end FUN_01ffb56c
+	arm_func_end _ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm
 
 	arm_func_start _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos
 _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos: ; 0x01FFB93C
@@ -3672,7 +3672,7 @@ _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos: ; 0x01FFB93C
 	ldr r12, _01FFB95C ; =0x0209A2C0
 	stmia sp, {r2, r3}
 	ldmia r12, {r2, r3}
-	bl FUN_01ffb56c
+	bl _ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 _01FFB95C: .word gBall
@@ -3769,15 +3769,15 @@ _01FFBA60: .word gLogicThink
 _01FFBA64: .word _ZN12CDistanceMap15distanceBetweenEP7VecFx32S1_
 	arm_func_end _ZN9CUtilGame17calcFieldDistanceEPvS0_
 
-	arm_func_start FUN_01ffba68
-FUN_01ffba68: ; 0x01FFBA68
+	arm_func_start _ZN9CUtilGame20calcDistBetweenUnitsEP4UnitS1_
+_ZN9CUtilGame20calcDistBetweenUnitsEP4UnitS1_: ; 0x01FFBA68
 	ldr r0, _01FFBA78 ; =gLogicThink
 	ldr r12, _01FFBA7C ; =_ZN12CDistanceMap20distanceBetweenUnitsEP4UnitS1_
 	ldr r0, [r0, #0x860]
 	bx r12
 _01FFBA78: .word gLogicThink
 _01FFBA7C: .word _ZN12CDistanceMap20distanceBetweenUnitsEP4UnitS1_
-	arm_func_end FUN_01ffba68
+	arm_func_end _ZN9CUtilGame20calcDistBetweenUnitsEP4UnitS1_
 
 	arm_func_start _ZN9CUtilGame14calcApproxDistEll
 _ZN9CUtilGame14calcApproxDistEll: ; 0x01FFBA80
@@ -3822,14 +3822,14 @@ FUN_01ffbaf4: ; 0x01FFBAF4
 	mov r6, r0
 	ldr r0, _01FFBBE4 ; =gLogicThink
 	mov r5, r1
-	bl FUN_0204fb20
+	bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
 	mov r4, r0
 	mov r0, r5
 	bl _ZN4Unit14isActionLockedEv
 	cmp r0, #0
 	bne _01FFBB64
 	mov r0, r5
-	bl FUN_02040aa8
+	bl _Z16IsUnitBallHolderP4Unit
 	cmp r0, #0
 	bne _01FFBB64
 	ldrh r0, [r4, #0x18]
@@ -3940,7 +3940,7 @@ FUN_01ffbc60: ; 0x01FFBC60
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov132_0213e2b4
+	bl _ZN9CUtilGame21updateGoalkeeperThinkEP4Unit
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_01ffbc60

@@ -12,7 +12,7 @@
 .public gAllocator
 .public unk_020904D8
 .public _ZN4Unit9isOnFieldEv
-.public FUN_ov132_02143088
+.public _ZN9CUtilGame21getUnitFieldPosBySlotEii
 .public _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit
 .public _Z7GetUniti
 .public _ZN4Unit9getUnitIdEv

@@ -71,7 +71,7 @@
 .public _ZN9CUtilGame14isUnitDefenderEP4Unit
 .public _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 .public _Z19CalcAngleBetweenPosPKvS0_
-.public FUN_020403d4
+.public _Z18CalcStepAngleDeltaP8FieldPosS0_t
 .public _Z16AngleToDirectiont
 .public _ZN4Unit12setDirectionEhi
 .public FUN_ov132_02150900
@@ -84,12 +84,12 @@
 .public gPlayLoader
 .public unk_0209C120
 .public _ZN4Unit9isOnFieldEv
-.public FUN_0204fb20
+.public _ZN11CLogicThink17updateUnitStaminaEP4Unit
 .public _ZN4Unit14isActionLockedEv
 .public _ZN9CUtilGame20resetUnitThinkActionEP4Uniti
 .public _ZN4Unit16removeFieldFlagsEt
 .public _ZN4Unit9isStunnedEv
-.public FUN_02040aa8
+.public _Z16IsUnitBallHolderP4Unit
 .public FUN_ov132_02145300
 .public _ZN9BallState14setBallStoppedEi
 .public _ZN9BallState13setBallLockedEi
@@ -228,4 +228,4 @@
 .public _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
 .public _Z16UnitHasWaypointsPK4Unit
 .public FUN_ov132_0213bd7c
-.public FUN_ov132_0213e2b4
+.public _ZN9CUtilGame21updateGoalkeeperThinkEP4Unit
