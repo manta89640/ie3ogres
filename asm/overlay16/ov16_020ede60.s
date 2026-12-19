@@ -1694,8 +1694,8 @@ FUN_ov16_020ef41c: ; 0x020EF41C
 	bx lr
 	arm_func_end FUN_ov16_020ef41c
 
-	arm_func_start FUN_ov16_020ef430
-FUN_ov16_020ef430: ; 0x020EF430
+	arm_func_start _ZN11CLogicThink20buildTeamTacticsListEPvi
+_ZN11CLogicThink20buildTeamTacticsListEPvi: ; 0x020EF430
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0x94
 	mov r6, #0
@@ -1805,7 +1805,7 @@ _020EF5A0:
 _020EF5AC: .word gAllocator
 _020EF5B0: .word ov16_0211843C
 _020EF5B4: .word gLogicThink
-	arm_func_end FUN_ov16_020ef430
+	arm_func_end _ZN11CLogicThink20buildTeamTacticsListEPvi
 
 	arm_func_start FUN_ov16_020ef5b8
 FUN_ov16_020ef5b8: ; 0x020EF5B8

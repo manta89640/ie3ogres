@@ -125,12 +125,12 @@
 .public _ZN11CLogicThink10updateKeysEtt
 .public FUN_ov1_020de558
 .public _ZN11CLogicThink17getTeamMatchStatsEi
-.public FUN_ov132_0215a094
+.public _ZN9CUtilGame23clearTeamTacticsCmdListEiii
 .public _Z14GetUserTeamIdxv
-.public FUN_ov132_0215a0c4
+.public _ZN9CUtilGame25refreshTeamTacticsCmdListEi
 .public _Z18GetOpponentTeamIdxv
 .public _Z19IsTeamCpuControlledi
-.public FUN_ov132_0215a0f8
+.public _ZN9CUtilGame25rebuildTeamTacticsCmdListEi
 .public _ZN9CUtilGame22clearSubstitutionQueueEv
 .public _ZN9CUtilGame21isUnitInOwnPenaltyBoxEP4Unit
 .public _ZN9CUtilGame20clearPassTargetStateEv
@@ -202,7 +202,7 @@
 .public gActiveUnitMan
 .public unk_020A108A
 .public gUnitMan
-.public FUN_ov132_021589d4
+.public _ZN21CMatchCollisionHelper18setCollisionParamsEmm
 .public _ZN9CUtilGame18getThinkUnitBySlotEi
 .public _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
 .public _ZN9CUtilGame18triggerShootBattleEP4UnitS1_

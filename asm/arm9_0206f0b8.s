@@ -1512,7 +1512,7 @@ _02070570:
 	str r0, [sp, #0x44]
 	ldr r1, [sp, #0x10]
 	mov r0, r11
-	bl FUN_020724ac
+	bl _ZN11CLogicThink20getTeamTacticsBufferEi
 	ldr r1, [sp, #0x40]
 	mov r2, #0x100
 	mov r6, r0
@@ -3809,12 +3809,12 @@ _ZN11CLogicThink11getTeamInfoEi: ; 0x0207249C
 	bx lr
 	arm_func_end _ZN11CLogicThink11getTeamInfoEi
 
-	arm_func_start FUN_020724ac
-FUN_020724ac: ; 0x020724AC
+	arm_func_start _ZN11CLogicThink20getTeamTacticsBufferEi
+_ZN11CLogicThink20getTeamTacticsBufferEi: ; 0x020724AC
 	add r0, r0, #0xbc
 	add r0, r0, r1, lsl #8
 	bx lr
-	arm_func_end FUN_020724ac
+	arm_func_end _ZN11CLogicThink20getTeamTacticsBufferEi
 
 	arm_func_start _ZN11CLogicThink10updateKeysEtt
 _ZN11CLogicThink10updateKeysEtt: ; 0x020724B8

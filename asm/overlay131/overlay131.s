@@ -10548,7 +10548,7 @@ FUN_ov131_02143f08: ; 0x02143F08
 	ldr r0, _02143F6C ; =gLogicThink
 	mov r1, r4
 	mov r2, r5
-	bl FUN_ov16_020ef430
+	bl _ZN11CLogicThink20buildTeamTacticsListEPvi
 	mov r1, #1
 _02143F30:
 	mov r0, r5, lsl #1

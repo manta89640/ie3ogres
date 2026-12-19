@@ -355,6 +355,11 @@ public:
     void thinkTacticsDefenseMove(Unit *unit);
     void clampAndSetUnitMovePath(Unit *unit, FieldPos *pos, int arg3, int arg4);
     void setUnitDribblePath(Unit *unit, FieldPos *pos, int arg3, int arg4);
+    BOOL isTacticsActive(void);
+    BOOL isTacticsBlockedByZone(void);
+    int getTeamTacticsContext(int teamIdx);
+    void setTeamTacticsSlot(int teamIdx, s8 slot);
+    s8 getTeamTacticsSlot(int teamIdx);
     void updateMatchFeverTimers(void);
     void updateTeamFeverGauge(int teamIdx);
     void syncWirelessFeverState(void);
@@ -940,7 +945,9 @@ private:
     u8 matchFlag3B6;
     u8 goalHistoryDirty;
     u8 tacticsUiHidden;
-    u8 tailDataB1a2[0x11B];
+    s8 teamTacticsSlot[2];
+    u8 tailDataB1a3[0x109];
+    u32 teamTacticsMask[2][2];
     u8 matchClockFrozen;
     u8 tailDataB1b[0x07];
     fx32 matchTimeScale;

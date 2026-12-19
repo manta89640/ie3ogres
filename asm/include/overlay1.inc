@@ -210,7 +210,7 @@
 .public FUN_ov16_020f00d8
 .public _ZN9CUtilGame21getActiveTacticsStateEv
 .public _ZN13STacticsState10getTeamIdxEv
-.public FUN_ov132_02159afc
+.public _ZN9CUtilGame22isTacticsBlockedByZoneEv
 .public _ZN14CScreenManager12fadeSubBlackEv
 .public _ZN9CUtilGame14isEventPlayingEv
 .public _ZN9CUtilGame20updateMatchFrameMainEv
@@ -242,7 +242,7 @@
 .public FUN_ov16_020f0944
 .public _Z19GetTeamByWirelessIdi
 .public _Z19IsTeamCpuControlledi
-.public FUN_ov132_02159fd8
+.public _ZN9CUtilGame19canTeamStartTacticsEii
 .public _ZN9CUtilGame16startEventReplayEii
 .public _ZN9CUtilGame16abortEventReplayEv
 .public _ZN9CUtilGame19getTeamEncountPowerEi
@@ -266,7 +266,7 @@
 .public _ZN9CUtilGame16isCutsceneActiveEv
 .public _ZN4Unit16addSpCmdUseCountEthPh
 .public _ZN9CUtilGame18setTacticsUiHiddenEi
-.public FUN_ov132_02159960
+.public _ZN9CUtilGame26applyUnitTacticsStartFlagsEi
 .public _Z20SetMatchCameraTargetii
 .public _ZN9CUtilGame18setPassTargetStateEillihh
 .public _ZN9CUtilGame23addAntiShootCmdUseCountEv
@@ -290,8 +290,8 @@
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _Z21IsUnitOnHomeSideByIdxi
 .public _ZN14CBgMenuManager11isAnimatingE12EngineSelect
-.public FUN_ov132_0215a168
-.public FUN_ov132_0215a2c0
+.public _ZN9CUtilGame27collectAvailableTacticsCmdsEiiPi
+.public _ZN9CUtilGame24selectDefaultTeamTacticsEi
 .public _ZN14CBgMenuManager11updateRadioEv
 .public _ZN9CUtilGame10setPkPhaseEi
 .public _ZN9CUtilGame17prepareNextPkKickEv
@@ -437,7 +437,7 @@
 .public gPlayEventCount
 .public _ZN9CUtilGame17setUnitOffensePosEill
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
-.public FUN_ov132_02159aa4
+.public _ZN9CUtilGame24focusCameraOnTacticsTeamEi
 .public gGoalAreaBounds
 .public _ZN9CUtilGame23updateSetPieceAutoKickBEv
 .public _ZN9CUtilGame15launchShootBallElliiiii
@@ -480,9 +480,9 @@
 .public _ZN4Unit20getActiveWirelessAidEv
 .public _ZN9CUtilGame15stopAndFaceBallEP4Unit
 .public _ZN11CLogicThink17getTacticsCmdInfoEm
-.public FUN_ov132_02159f8c
+.public _ZN9CUtilGame19hasTeamTpForTacticsEii
 .public _ZN18CBgMenuRadioButton6createEhhhi
-.public FUN_ov132_0215a314
+.public _ZN9CUtilGame18setTeamTacticsSlotEia
 .public _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 .public STD_CopyString
 .public FUN_0207224c
@@ -503,12 +503,12 @@
 .public _ZN9CUtilGame24resolveAntiShootCommandsEtt
 .public _ZN9CUtilGame17setBallBounceFlagEi
 .public _ZN9CUtilGame18applyKeeperCommandEt
-.public FUN_ov132_021594f0
+.public _ZN9CUtilGame20selectCpuTeamTacticsEi
 .public _ZN8Graphics11IsSubFadingEv
-.public FUN_ov132_021597cc
+.public _ZN9CUtilGame22tickActiveTacticsStateEv
 .public _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
-.public FUN_ov132_02159b28
-.public FUN_ov132_02159c5c
+.public _ZN9CUtilGame22tryActivateUserTacticsEii
+.public _ZN9CUtilGame21tryActivateCpuTacticsEii
 .public _ZN9CUtilGame18selectCpuPkCommandEiPiS0_
 .public _ZN9CUtilGame17resolvePkCommandsEttii
 .public _ZN9CUtilGame17isMiniMatchActiveEv

@@ -1080,6 +1080,7 @@ Overlay overlay132
 	Object main.nef.p/src_match_CUtilGameShootAndClock.cpp.o
 	Object main.nef.p/src_match_CUtilGameMatchFlow.cpp.o
 	Object main.nef.p/src_match_CUtilGameThinkActions.cpp.o
+	Object main.nef.p/src_match_CUtilGameTacticsAndHelper.cpp.o
 	Object main.nef.p/asm_overlay132_overlay132_tail.s.o
 	Object main.nef.p/src_match_MatchScriptEvents.cpp.o
 }

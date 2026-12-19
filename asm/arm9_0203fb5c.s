@@ -751,8 +751,8 @@ _Z18CalcAngleDiffShorttt: ; 0x020404DC
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	arm_func_end _Z18CalcAngleDiffShorttt
 
-	arm_func_start FUN_0204053c
-FUN_0204053c: ; 0x0204053C
+	arm_func_start _Z20IsBallHolderSameTeami
+_Z20IsBallHolderSameTeami: ; 0x0204053C
 	stmfd sp!, {r3, lr}
 	ldr r1, _02040574 ; =0x0209A2C0
 	mov r2, r0
@@ -769,7 +769,7 @@ _0204056C:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
 _02040574: .word gBall
-	arm_func_end FUN_0204053c
+	arm_func_end _Z20IsBallHolderSameTeami
 
 	arm_func_start FUN_02040578
 FUN_02040578: ; 0x02040578

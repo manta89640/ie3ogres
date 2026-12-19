@@ -124,7 +124,7 @@
 .public unk_0209AA60
 .public unk_0209E6C0
 .public FUN_0204fca0
-.public FUN_ov16_020ef430
+.public _ZN11CLogicThink20buildTeamTacticsListEPvi
 .public _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
 .public FUN_020463b8
 .public gRpgWorld

@@ -91,3 +91,4 @@
 | 2026-12-19 | overlay132/overlay132_tail.s (Shoot Chain, Command Flags & Match Clock — 80 funcs) | match: **17/80 pure C++**, 63 under NONMATCHING | decompile CUtilGameShootAndClock.cpp |
 | 2026-12-19 | overlay132/overlay132_tail.s (Match Flow, Event Queues & Anti-Shoot — 80 funcs) | match: **27/80 pure C++**, 53 under NONMATCHING | decompile CUtilGameMatchFlow.cpp |
 | 2026-12-19 | overlay132/overlay132_tail.s (Ball Launch Events & Unit Think Actions — 80 funcs) | match: **9/80 pure C++**, 71 under NONMATCHING | decompile CUtilGameThinkActions.cpp |
+| 2026-12-19 | overlay132/overlay132_tail.s (CMatchCollisionHelper, Tactics & Script Conditions — 85 funcs) | match: **6/85 pure C++**, 79 under NONMATCHING | decompile CUtilGameTacticsAndHelper.cpp |

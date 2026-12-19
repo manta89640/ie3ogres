@@ -313,7 +313,7 @@
 .public gUnitMan
 .public _ZN11CLogicThink23resetWirelessMatchStateEi
 .public FUN_ov16_020ede60
-.public FUN_ov132_0215a0c4
+.public _ZN9CUtilGame25refreshTeamTacticsCmdListEi
 .public FUN_0207467c
 .public gTeamTacticsTable
 .public FUN_02074594
@@ -470,9 +470,9 @@
 .public FUN_ov131_02147a6c
 .public FUN_ov131_02147af4
 .public FUN_ov131_0214835c
-.public FUN_ov132_0215b06c
+.public _Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov132_0215f0ac
-.public FUN_ov132_0215b4dc
+.public _Z26ScriptCondUnitStaminaCheckP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov132_0215b754
 .public FUN_ov132_0215b7ec
 .public FUN_ov132_0215b8a4
@@ -480,23 +480,23 @@
 .public FUN_ov132_0215bae0
 .public FUN_ov132_0215be1c
 .public FUN_ov132_0215bf94
-.public FUN_ov132_0215a884
-.public FUN_ov132_0215a5a0
-.public FUN_ov132_0215a6a8
-.public FUN_ov132_0215a7d4
-.public FUN_ov132_0215a730
+.public _Z24ScriptCondEncountCmdUsedP18CSceneScriptThreadP12SScriptEvent
+.public _Z24ScriptCondBallHolderUnitP18CSceneScriptThreadP12SScriptEvent
+.public _Z23ScriptCondEncountResultP18CSceneScriptThreadP12SScriptEvent
+.public _Z25ScriptCondEncountUnitSideP18CSceneScriptThreadP12SScriptEvent
+.public _Z27ScriptCondEncountWinnerSideP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02146904
-.public FUN_ov132_0215ac94
-.public FUN_ov132_0215ab70
+.public _Z24ScriptCondEncountCmdTypeP18CSceneScriptThreadP12SScriptEvent
+.public _Z24ScriptCondUnitPossessionP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145b68
-.public FUN_ov132_0215a948
-.public FUN_ov132_0215aef4
+.public _Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScriptEvent
+.public _Z25ScriptCondScoreComparisonP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov132_0215b608
 .public FUN_ov131_021469e4
 .public FUN_ov131_021464c4
 .public FUN_ov131_02146570
 .public FUN_ov131_021467bc
-.public FUN_ov132_0215b574
+.public _Z26ScriptCondTeamControlCheckP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021462a0
 .public FUN_ov132_0215c110
 .public FUN_ov131_021483f4
@@ -506,7 +506,7 @@
 .public FUN_ov132_0215c264
 .public FUN_ov131_02145e4c
 .public FUN_ov131_02146160
-.public FUN_ov132_0215b37c
+.public _Z24ScriptCondTeamFeverCheckP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021484cc
 .public FUN_ov132_0215c330
 .public FUN_ov132_0215f2cc
@@ -524,7 +524,7 @@
 .public FUN_ov131_02148728
 .public FUN_ov131_0214879c
 .public FUN_ov131_02148810
-.public FUN_ov132_0215b0fc
+.public _Z24ScriptCondScoreDiffCheckP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov132_0215d0e4
 .public FUN_ov132_0215f130
 .public FUN_ov132_0215ba2c
@@ -544,12 +544,12 @@
 .public FUN_ov131_02145754
 .public FUN_ov131_02146da8
 .public FUN_ov131_02146cbc
-.public FUN_ov132_0215b198
-.public FUN_ov132_0215b1fc
-.public FUN_ov132_0215b414
+.public _Z24ScriptCondMatchHalfCheckP18CSceneScriptThreadP12SScriptEvent
+.public _Z25ScriptCondMatchTimerCheckP18CSceneScriptThreadP12SScriptEvent
+.public _Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov132_0215c83c
 .public FUN_ov132_0215ca34
-.public FUN_ov132_0215afec
+.public _Z24ScriptCondUserScoreCheckP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov132_0215eec8
 .public FUN_ov131_021468a0
 .public FUN_ov132_0215ec7c
@@ -562,7 +562,7 @@
 .public FUN_ov131_02146fa0
 .public FUN_ov131_021456bc
 .public FUN_ov131_02146060
-.public FUN_ov132_0215b298
+.public _Z23ScriptCondBallZoneCheckP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread25scriptSetTeamTacticsStateEP12SScriptEventPl
 .public FUN_ov131_021472a0
 .public FUN_ov132_0215c3c4
@@ -589,8 +589,8 @@
 .public FUN_ov132_0215c5e0
 .public FUN_ov132_0215c478
 .public FUN_ov132_0215c52c
-.public FUN_ov132_0215aaec
-.public FUN_ov132_0215ae60
+.public _Z26ScriptCondEncountTypeMatchP18CSceneScriptThreadP12SScriptEvent
+.public _Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145888
 .public FUN_ov131_02145a0c
 .public FUN_ov131_02145ae8
@@ -636,9 +636,9 @@
 .public FUN_ov132_0215e3c0
 .public FUN_ov132_0215e468
 .public FUN_ov131_021478c8
-.public FUN_ov132_0215ad60
+.public _Z24ScriptCondTacticsActiveAP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread22scriptIsDefenseTacticsEP12SScriptEventPl
-.public FUN_ov132_0215ade0
+.public _Z24ScriptCondTacticsActiveBP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02148f74
 .public FUN_ov131_0214826c
 .public FUN_ov131_021482dc
@@ -14314,7 +14314,7 @@ FUN_ov16_02109fc8: ; 0x02109FC8
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	ldr r0, [r5]
-	bl FUN_ov132_0215a0c4
+	bl _ZN9CUtilGame25refreshTeamTacticsCmdListEi
 _0210A07C:
 	cmp r4, #0
 	strne r7, [r4]
@@ -17193,8 +17193,8 @@ _0210C7D8: .word gUtilGame
 _0210C7DC: .word gActiveUnitMan
 	arm_func_end FUN_ov16_0210c768
 
-	arm_func_start FUN_ov16_0210c7e0
-FUN_ov16_0210c7e0: ; 0x0210C7E0
+	arm_func_start _Z25FindActiveUnitByScriptArgPvi
+_Z25FindActiveUnitByScriptArgPvi: ; 0x0210C7E0
 	stmfd sp!, {r4, lr}
 	mov r4, #0
 	mov r0, r1
@@ -17212,7 +17212,7 @@ _0210C814:
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _0210C81C: .word gUtilGame
-	arm_func_end FUN_ov16_0210c7e0
+	arm_func_end _Z25FindActiveUnitByScriptArgPvi
 
 	arm_func_start FUN_ov16_0210c820
 FUN_ov16_0210c820: ; 0x0210C820
@@ -18864,11 +18864,11 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov16_02108e88
 	.word 0
-	.word FUN_ov132_0215b06c
+	.word _Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov132_0215f0ac
 	.word 0
-	.word FUN_ov132_0215b4dc
+	.word _Z26ScriptCondUnitStaminaCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov132_0215b754
 	.word 0
@@ -18884,29 +18884,29 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov132_0215bf94
 	.word 0
-	.word FUN_ov132_0215a884
+	.word _Z24ScriptCondEncountCmdUsedP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215a5a0
+	.word _Z24ScriptCondBallHolderUnitP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215a6a8
+	.word _Z23ScriptCondEncountResultP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215a7d4
+	.word _Z25ScriptCondEncountUnitSideP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215a730
+	.word _Z27ScriptCondEncountWinnerSideP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02146904
 	.word 0
 	.word FUN_ov16_02108c54
 	.word 0
-	.word FUN_ov132_0215ac94
+	.word _Z24ScriptCondEncountCmdTypeP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215ab70
+	.word _Z24ScriptCondUnitPossessionP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02145b68
 	.word 0
-	.word FUN_ov132_0215a948
+	.word _Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215aef4
+	.word _Z25ScriptCondScoreComparisonP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov132_0215b608
 	.word 0
@@ -18926,7 +18926,7 @@ ov16_021192C4:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov132_0215b574
+	.word _Z26ScriptCondTeamControlCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_021462a0 ; ov131(Mica)
 	.word 0
@@ -18948,7 +18948,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_02146160
 	.word 0
-	.word FUN_ov132_0215b37c
+	.word _Z24ScriptCondTeamFeverCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_021484cc
 	.word 0
@@ -19008,7 +19008,7 @@ ov16_021192C4:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov132_0215b0fc
+	.word _Z24ScriptCondScoreDiffCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word 0
 	.word 0
@@ -19056,19 +19056,19 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_02146cbc
 	.word 0
-	.word FUN_ov132_0215b198
+	.word _Z24ScriptCondMatchHalfCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215b1fc
+	.word _Z25ScriptCondMatchTimerCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov16_0210a130
 	.word 0
-	.word FUN_ov132_0215b414
+	.word _Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov132_0215c83c
 	.word 0
 	.word FUN_ov132_0215ca34
 	.word 0
-	.word FUN_ov132_0215afec
+	.word _Z24ScriptCondUserScoreCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov132_0215eec8
 	.word 0
@@ -19118,7 +19118,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_02146060
 	.word 0
-	.word FUN_ov132_0215b298
+	.word _Z23ScriptCondBallZoneCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptSetTeamTacticsStateEP12SScriptEventPl
 	.word 0
@@ -19208,9 +19208,9 @@ ov16_021192C4:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov132_0215aaec
+	.word _Z26ScriptCondEncountTypeMatchP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov132_0215ae60
+	.word _Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02145888
 	.word 0
@@ -19382,7 +19382,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_021478c8
 	.word 0
-	.word FUN_ov132_0215ad60
+	.word _Z24ScriptCondTacticsActiveAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word 0
 	.word 0
@@ -19392,7 +19392,7 @@ ov16_021192C4:
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptIsDefenseTacticsEP12SScriptEventPl
 	.word 0
-	.word FUN_ov132_0215ade0
+	.word _Z24ScriptCondTacticsActiveBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word FUN_ov131_02148f74
 	.word 0

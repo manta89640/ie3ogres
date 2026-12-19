@@ -2521,12 +2521,12 @@ _01FFA880:
 	str r7, [r4, #0x4c0]
 	strb r7, [r4, #0x3ba]
 	strb r7, [r4, #0x3b9]
-	bl FUN_ov132_0215a094
+	bl _ZN9CUtilGame23clearTeamTacticsCmdListEiii
 	mov r3, r8
 	mov r0, r4
 	mov r1, #1
 	mov r2, r7
-	bl FUN_ov132_0215a094
+	bl _ZN9CUtilGame23clearTeamTacticsCmdListEiii
 	strb r7, [r4, #0x3bb]
 	strb r7, [r4, #0x3bc]
 	str r7, [r4, #0x4c4]
@@ -2536,7 +2536,7 @@ _01FFA880:
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r4
-	bl FUN_ov132_0215a0c4
+	bl _ZN9CUtilGame25refreshTeamTacticsCmdListEi
 	ldrb r0, [r5, #0x1a]
 	cmp r0, #0
 	beq _01FFA964
@@ -2548,7 +2548,7 @@ _01FFA964:
 	bl _Z18GetOpponentTeamIdxv
 	mov r1, r0
 	mov r0, r4
-	bl FUN_ov132_0215a0f8
+	bl _ZN9CUtilGame25rebuildTeamTacticsCmdListEi
 _01FFA974:
 	mov r6, #0
 	mov r1, r6
@@ -3083,14 +3083,14 @@ _01FFB114: .word gUnitMan
 FUN_01ffb118: ; 0x01FFB118
 	cmp r1, #0
 	ldreq r1, _01FFB138 ; =0x0209A13C
-	ldr r12, _01FFB13C ; = FUN_ov132_021589d4
+	ldr r12, _01FFB13C ; = _ZN21CMatchCollisionHelper18setCollisionParamsEmm
 	ldreq r1, [r1]
 	str r1, [r0, #0x194]
 	mov r0, r1
 	ldr r1, _01FFB140 ; =0x0209A720
 	bx r12
 _01FFB138: .word gMatchCollisionHelper
-_01FFB13C: .word FUN_ov132_021589d4
+_01FFB13C: .word _ZN21CMatchCollisionHelper18setCollisionParamsEmm
 _01FFB140: .word gFieldEnvData
 	arm_func_end FUN_01ffb118
 

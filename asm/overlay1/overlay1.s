@@ -2074,7 +2074,7 @@ FUN_ov1_020be758: ; 0x020BE758
 	beq _020BE7C4
 	ldr r0, _020BE7E4 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02159afc
+	bl _ZN9CUtilGame22isTacticsBlockedByZoneEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, pc}
 _020BE7C4:
@@ -2399,7 +2399,7 @@ _020BEBFC:
 	bne _020BEC18
 	ldr r0, _020BED28 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e39b8
+	bl _Z25ResetPlayScreenTacticsGfxPv
 _020BEC18:
 	ldr r0, [r4, #8]
 	cmp r0, #4
@@ -3198,7 +3198,7 @@ _020BF714:
 	mov r0, r5
 	bl FUN_ov1_020bead0
 	ldr r0, [r7]
-	bl FUN_ov132_02159afc
+	bl _ZN9CUtilGame22isTacticsBlockedByZoneEv
 	cmp r0, #0
 	beq _020BF7B8
 	ldrsb r0, [r10, #2]
@@ -3242,7 +3242,7 @@ _020BF7BC:
 	b _020BF81C
 _020BF7EC:
 	ldr r0, [r7]
-	bl FUN_ov132_02159afc
+	bl _ZN9CUtilGame22isTacticsBlockedByZoneEv
 	cmp r0, #0
 	ldrneb r0, [r5, #0x58]
 	cmpne r0, #0
@@ -3280,7 +3280,7 @@ _020BF868:
 	mov r1, r0
 	ldr r0, [r7]
 	mov r2, #0
-	bl FUN_ov132_02159fd8
+	bl _ZN9CUtilGame19canTeamStartTacticsEii
 	cmp r0, #0
 	beq _020BF890
 	mov r0, r5
@@ -4513,9 +4513,9 @@ _020C0958:
 	mov r1, #0
 	bl _ZN9CUtilGame18setTacticsUiHiddenEi
 	ldr r0, [r7]
-	bl FUN_ov132_02159960
+	bl _ZN9CUtilGame26applyUnitTacticsStartFlagsEi
 	ldr r0, [r7]
-	bl FUN_ov132_02159afc
+	bl _ZN9CUtilGame22isTacticsBlockedByZoneEv
 	cmp r0, #0
 	beq _020C0994
 	mov r0, r6
@@ -6457,7 +6457,7 @@ _020C23C8:
 	ldr r0, [r5]
 	mov r8, r6
 	mov r9, r7
-	bl FUN_ov132_02159afc
+	bl _ZN9CUtilGame22isTacticsBlockedByZoneEv
 	cmp r0, #0
 	beq _020C2420
 	bl _Z14GetUserTeamIdxv
@@ -6473,7 +6473,7 @@ _020C2420:
 	ldr r0, [r5]
 	mov r2, r7
 	mov r3, #1
-	bl FUN_ov132_0215a168
+	bl _ZN9CUtilGame27collectAvailableTacticsCmdsEiiPi
 	cmp r0, #0
 	movne r8, r7
 _020C2448:
@@ -6507,7 +6507,7 @@ _020C24AC:
 	bl FUN_ov1_020d7880
 _020C24B4:
 	ldr r0, [r5]
-	bl FUN_ov132_02159afc
+	bl _ZN9CUtilGame22isTacticsBlockedByZoneEv
 	cmp r0, #0
 	beq _020C24DC
 	ldr r0, _020C265C ; =0x020EAAD0
@@ -6568,7 +6568,7 @@ _020C2578:
 	mov r1, r0
 	ldr r0, [r5]
 	ldr r2, [r4, #0x5c]
-	bl FUN_ov132_0215a2c0
+	bl _ZN9CUtilGame24selectDefaultTeamTacticsEi
 	strh r0, [r4, #0x26]
 	ldr r0, [r4, #4]
 	add r1, r4, #0x26
@@ -11326,7 +11326,7 @@ _020C6830:
 	beq _020C684C
 	ldr r0, _020C6B68 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e3cd0
+	bl _Z25PlayBallBounceSoundEffecti
 _020C684C:
 	mov r0, r9
 	bl FUN_ov1_020cadf8
@@ -13540,7 +13540,7 @@ _020C87A8:
 	ldr r0, [r5]
 	bl FUN_ov1_020e3d50
 	ldr r0, [r5]
-	bl FUN_ov1_020e39b8
+	bl _Z25ResetPlayScreenTacticsGfxPv
 _020C87C8:
 	ldr r0, [r9, #8]
 	cmp r0, #5
@@ -18841,7 +18841,7 @@ _020CCA38:
 	mov r1, r0
 	ldr r0, [r7]
 	mov r2, r6
-	bl FUN_ov132_02159fd8
+	bl _ZN9CUtilGame19canTeamStartTacticsEii
 	cmp r0, #0
 	ldr r0, _020CCAE0 ; =0x020EAAE8
 	cmpeq r8, #0
@@ -21497,7 +21497,7 @@ _020CF018:
 	mov r2, r0
 	ldr r0, [r4]
 	mov r1, r5
-	bl FUN_ov132_02159aa4
+	bl _ZN9CUtilGame24focusCameraOnTacticsTeamEi
 	cmp r0, #0
 	addeq sp, sp, #0x20
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -21505,7 +21505,7 @@ _020CF018:
 	mov r1, r0
 	ldr r0, [r4]
 	mov r2, r8
-	bl FUN_ov132_02159fd8
+	bl _ZN9CUtilGame19canTeamStartTacticsEii
 	cmp r0, #0
 	addeq sp, sp, #0x20
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -27062,7 +27062,7 @@ _020D3F48:
 	mov r1, r5
 	mov r2, r8
 	mov r3, #0
-	bl FUN_ov132_0215a168
+	bl _ZN9CUtilGame27collectAvailableTacticsCmdsEiiPi
 	ldr r6, [r10, #0x5c]
 	str r0, [r10, #0x60]
 	mov r0, r6, lsl #1
@@ -27077,7 +27077,7 @@ _020D3F48:
 	ldr r0, [r9]
 	ldrh r8, [r7, #4]
 	mov r1, r5
-	bl FUN_ov132_02159f8c
+	bl _ZN9CUtilGame19hasTeamTpForTacticsEii
 	cmp r0, #0
 	mov r0, #6
 	mov r2, #9
@@ -27278,7 +27278,7 @@ _020D4290:
 	ldr r0, _020D430C ; 0x02099EF0
 	mov r7, #0
 	ldr r0, [r0]
-	bl FUN_ov132_02159afc
+	bl _ZN9CUtilGame22isTacticsBlockedByZoneEv
 	cmp r0, #0
 	beq _020D42C4
 	bl _Z14GetUserTeamIdxv
@@ -27298,7 +27298,7 @@ _020D42CC:
 	ldr r0, [r2]
 	mov r2, r6
 	mov r3, #1
-	bl FUN_ov132_0215a168
+	bl _ZN9CUtilGame27collectAvailableTacticsCmdsEiiPi
 	cmp r0, #0
 	movne r4, r6
 _020D42F8:
@@ -27458,7 +27458,7 @@ _020D450C:
 	ldr r2, [r6, #0x5c]
 	ldr r0, [r0]
 	mov r1, r5
-	bl FUN_ov132_0215a2c0
+	bl _ZN9CUtilGame24selectDefaultTeamTacticsEi
 	strh r0, [r6, #0x26]
 	ldr r0, [r6, #4]
 	add r1, r6, #0x26
@@ -27510,12 +27510,12 @@ _020D45E4:
 	ldr r0, [r7]
 	ldr r2, [r6, #0x5c]
 	mov r1, r5
-	bl FUN_ov132_0215a2c0
+	bl _ZN9CUtilGame24selectDefaultTeamTacticsEi
 	mov r4, r0
 	ldr r0, [r7]
 	mov r1, r5
 	mov r2, r4
-	bl FUN_ov132_02159f8c
+	bl _ZN9CUtilGame19hasTeamTpForTacticsEii
 	cmp r0, #0
 	bne _020D463C
 	mov r0, r6
@@ -27531,7 +27531,7 @@ _020D463C:
 	mov r1, r0
 	ldr r0, [r7]
 	ldr r2, [r6, #0x5c]
-	bl FUN_ov132_0215a314
+	bl _ZN9CUtilGame18setTeamTacticsSlotEia
 	ldr r0, _020D4700 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -27561,7 +27561,7 @@ _020D4674:
 _020D46B0:
 	ldr r0, _020D46F4 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02159afc
+	bl _ZN9CUtilGame22isTacticsBlockedByZoneEv
 	cmp r0, #0
 	mov r0, r6
 	bne _020D46E4
@@ -27666,7 +27666,7 @@ _020D47E4:
 	ldr r0, [r2]
 	mov r2, r4
 	mov r3, r7
-	bl FUN_ov132_0215a168
+	bl _ZN9CUtilGame27collectAvailableTacticsCmdsEiiPi
 	cmp r0, #0
 	bne _020D484C
 	ldrb r0, [r6, #0x58]
@@ -28287,7 +28287,7 @@ FUN_ov1_020d5070: ; 0x020D5070
 	mov r1, r0
 	ldr r0, [r2]
 	ldr r2, [r5, #0x5c]
-	bl FUN_ov132_0215a2c0
+	bl _ZN9CUtilGame24selectDefaultTeamTacticsEi
 	mov r1, r0
 	add r2, sp, #8
 	add r3, sp, #4
@@ -29672,7 +29672,7 @@ _020D6418:
 	bl _ZN9CUtilGame17setMatchPlayStateEh
 	ldr r0, _020D644C ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e39b8
+	bl _Z25ResetPlayScreenTacticsGfxPv
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D6438: .word gUtilGame
 _020D643C: .word gPlayLoader
@@ -30428,7 +30428,7 @@ _020D6ED0:
 _020D6ED8:
 	ldr r0, _020D6EF4 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e39b8
+	bl _Z25ResetPlayScreenTacticsGfxPv
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
 _020D6EEC: .word gPlayLoader
@@ -30849,7 +30849,7 @@ _020D7498:
 	bl _ZN9CUtilGame17setMatchPlayStateEh
 	ldr r0, _020D74C4 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e39b8
+	bl _Z25ResetPlayScreenTacticsGfxPv
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D74B8: .word gUtilGame
 _020D74BC: .word gPlayCounterValues
@@ -30896,7 +30896,7 @@ _020D751C:
 	orr r0, r1, r0
 	strb r0, [r4, #0x29]
 	ldr r0, [r6]
-	bl FUN_ov1_020e39b8
+	bl _Z25ResetPlayScreenTacticsGfxPv
 	ldr r0, [r6]
 	bl _Z24UpdatePlayScreenHudTimeri
 	ldr r0, _020D7590 ; 0x02099EF0
@@ -31036,7 +31036,7 @@ _020D7724:
 	bl _ZN9CUtilGame17setMatchPlayStateEh
 	ldr r4, _020D7764 ; =g3DFieldSprite
 	ldr r0, [r4]
-	bl FUN_ov1_020e39b8
+	bl _Z25ResetPlayScreenTacticsGfxPv
 	ldr r0, [r4]
 	bl _Z24UpdatePlayScreenHudTimeri
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -31121,7 +31121,7 @@ _020D7854:
 	bl FUN_ov1_020bffd4
 	ldr r0, _020D787C ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e39b8
+	bl _Z25ResetPlayScreenTacticsGfxPv
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D7870: .word gUtilGame
 _020D7874: .word gPlayCounterValues
@@ -31140,13 +31140,13 @@ FUN_ov1_020d7880: ; 0x020D7880
 	add r2, sp, #8
 	ldr r0, [r6]
 	mov r1, r4
-	bl FUN_ov132_021594f0
+	bl _ZN9CUtilGame20selectCpuTeamTacticsEi
 	ldr r0, _020D7920 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
 	beq _020D7904
 	ldr r0, [r6]
-	bl FUN_ov132_02159afc
+	bl _ZN9CUtilGame22isTacticsBlockedByZoneEv
 	cmp r0, #0
 	beq _020D7904
 	ldr r0, _020D7924 ; =0x020EAAD0
@@ -31214,7 +31214,7 @@ _020D7980:
 _020D79A8:
 	ldr r0, _020D7B00 ; 0x02099EF0
 	ldr r0, [r0]
-	bl FUN_ov132_02159afc
+	bl _ZN9CUtilGame22isTacticsBlockedByZoneEv
 	cmp r0, #0
 	beq _020D79EC
 	ldrsb r1, [r4, #2]
@@ -31276,7 +31276,7 @@ _020D7A74:
 	ldr r0, [r6]
 	ldrh r1, [r2]
 	ldrh r2, [r2, #2]
-	bl FUN_ov132_021597cc
+	bl _ZN9CUtilGame22tickActiveTacticsStateEv
 	str r0, [r5, #0x2ac]
 _020D7AA0:
 	ldrb r0, [r4, #4]
@@ -31480,7 +31480,7 @@ _020D7D3C:
 	ldr r0, _020D7D88 ; 0x02099EF0
 	mov r1, r4
 	ldr r0, [r0]
-	bl FUN_ov132_02159b28
+	bl _ZN9CUtilGame22tryActivateUserTacticsEii
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
@@ -31535,7 +31535,7 @@ _020D7DFC:
 	add r2, sp, #0
 	ldr r0, [r0]
 	mov r1, r4
-	bl FUN_ov132_02159c5c
+	bl _ZN9CUtilGame21tryActivateCpuTacticsEii
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -31676,7 +31676,7 @@ _020D8008:
 	bl _ZN9CUtilGame17setMatchPlayStateEh
 	ldr r0, _020D8048 ; =g3DFieldSprite
 	ldr r0, [r0]
-	bl FUN_ov1_020e39b8
+	bl _Z25ResetPlayScreenTacticsGfxPv
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
 _020D802C: .word ov1_020EAAFC
@@ -45057,8 +45057,8 @@ _020E39B0: .word g3DSpriteCtrl
 _020E39B4: .word 0x00007FFF
 	arm_func_end FUN_ov1_020e3964
 
-	arm_func_start FUN_ov1_020e39b8
-FUN_ov1_020e39b8: ; 0x020E39B8
+	arm_func_start _Z25ResetPlayScreenTacticsGfxPv
+_Z25ResetPlayScreenTacticsGfxPv: ; 0x020E39B8
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r5, #0
 	mov r6, r0
@@ -45089,7 +45089,7 @@ _020E3A0C:
 _020E3A18: .word 0x00007FFF
 _020E3A1C: .word g2DGChar
 _020E3A20: .word g3DSpriteCtrl
-	arm_func_end FUN_ov1_020e39b8
+	arm_func_end _Z25ResetPlayScreenTacticsGfxPv
 
 	arm_func_start FUN_ov1_020e3a24
 FUN_ov1_020e3a24: ; 0x020E3A24
@@ -45296,8 +45296,8 @@ _020E3CB4:
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 
-	arm_func_start FUN_ov1_020e3cd0
-FUN_ov1_020e3cd0: ; 0x020E3CD0
+	arm_func_start _Z25PlayBallBounceSoundEffecti
+_Z25PlayBallBounceSoundEffecti: ; 0x020E3CD0
 	stmfd sp!, {r4, r5, r6, lr}
 	ldr r1, _020E3D4C ; 0x02099EF0
 	mov r6, r0
@@ -45330,7 +45330,7 @@ FUN_ov1_020e3cd0: ; 0x020E3CD0
 	bl FUN_ov1_020e4038
 	ldmfd sp!, {r4, r5, r6, pc}
 _020E3D4C: .word gUtilGame
-	arm_func_end FUN_ov1_020e3cd0
+	arm_func_end _Z25PlayBallBounceSoundEffecti
 
 	arm_func_start FUN_ov1_020e3d50
 FUN_ov1_020e3d50: ; 0x020E3D50
