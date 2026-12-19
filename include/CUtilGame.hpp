@@ -75,10 +75,8 @@ struct SCommandCostArg {
 struct EncountRecord {
     s16 attackerCmd;
     s16 defenderCmd;
-    s8 attackerIdx;
-    u8 reserved5[2];
-    s8 defenderIdx;
-    u8 reserved8[2];
+    s8 attackerIds[3];
+    s8 defenderIds[3];
     u8 encountType;
     u8 reservedB[2];
     u8 encountPhase;
@@ -86,13 +84,21 @@ struct EncountRecord {
     u8 attackerFlag;
     u8 defenderFlag;
     u8 encountFlags;
-    u8 reserved13[2];
+    u8 attackerPowerLo;
+    u8 defenderPowerLo;
     u8 resultType;
+    u8 resultPad;
+    u8 powerHiBits;
 
+    void setRandomResultPowers(int resultType);
     int getAttackerIdx(void);
     int getDefenderIdx(void);
+    int getAttackerPower(void);
+    int getDefenderPower(void);
+    BOOL matchesResultSide(int side);
     BOOL isAttackerSpecial(void) const { return (encountFlags & 1) != 0; }
     BOOL isDefenderSpecial(void) const { return (encountFlags & 2) != 0; }
+    BOOL isFinished(void) const { return (encountFlags & 0x80) != 0; }
 };
 
 struct ShootRecord {
@@ -155,7 +161,13 @@ public:
     virtual ~CUtilGame();
 
     bool FUN_ov132_02148398(void);
+    EncountRecord *allocEncountRecord(void);
     EncountRecord *getCurrentEncountRecord(void);
+    int getActiveEncountAttackerIdx(void);
+    int getActiveEncountDefenderIdx(void);
+    void createForcedEncountResult(s8 attackerIdx, s8 defenderIdx, u8 resultType);
+    BOOL rollDummyEncountCheck(void);
+    BOOL areUnitsFacingEachOther(int unitIdxA, int unitIdxB);
     ShootRecord *getCurrentShootRecord(void);
     AntiShootRecord *getCurrentAntiShootRecord(void);
     AntiShootRecord *getAntiShootRecordBefore(int count);
@@ -340,6 +352,8 @@ public:
     void refreshAllFormationSlots(void);
     void setupKickoffOrPkPositions(BOOL isRestart);
     void setupPkTeamPositions(int teamIdx);
+    void clampPosInsetFromField(FieldPos *pos, fx32 margin);
+    void faceUnitTowardBall(Unit *unit);
     void placeUnitBehindBall(Unit *unit, fx32 yOffset);
     Unit *placeNearestUnitBehindBall(int teamIdx, fx32 yOffset);
     Unit *placeCornerKickTaker(void);
@@ -444,19 +458,21 @@ public:
 private:
     u8 headerDataA[0x68];
     fx32 shootTargetPos[2];
-    u8 headerDataB[0x40];
+    fx32 setPieceSpotPos[2];
+    u8 headerDataB[0x38];
     fx32 unitTargetPos[22][2];
     SPkState pkState;
     SPkState prevPkState;
     u8 midDataA[0x04];
     CThinkManager *thinkManager;
-    u8 midDataB1[0x03];
+    u8 midDataB1[0x02];
+    s8 encountRecordIdx;
     s8 shootRecordIdx;
     u8 midDataB2[0x03];
     s8 antiShootRecordIdx;
     u8 midDataB3[0x5C];
     ShootRecord *shootRecords;
-    u32 shootRecordPad;
+    EncountRecord *encountRecords;
     AntiShootRecord *antiShootRecords;
     u8 midDataB4a1[0x8C];
     u16 activeRosterIds[32];
@@ -531,6 +547,8 @@ fx32 CalcMidpointFx32(fx32 a, fx32 b);
 int GetUnitPitchSideByIdx(int unitIdx);
 int GetUnitPitchSide(Unit *unit);
 BOOL IsUnitUserControlled(Unit *unit);
+BOOL IsTeamAttackingTop(int teamIdx);
+extern FieldPos gPkSpotPos[2];
 
 class CUtilLogic
 {

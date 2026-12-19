@@ -289,10 +289,10 @@
 .public unk_0208FE94
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public _Z14GetUnitTeamIdxi
-.public FUN_ov126_02132718
-.public FUN_ov126_02132730
+.public _ZN13EncountRecord16getAttackerPowerEv
+.public _ZN13EncountRecord16getDefenderPowerEv
 .public _ZN6Random5RandBEm
-.public FUN_ov126_021327b8
+.public _ZN13EncountRecord17matchesResultSideEi
 .public _ZN9CUtilGame21getActiveTacticsStateEv
 .public FUN_020724e8
 .public _Z18GetOpponentTeamIdxv

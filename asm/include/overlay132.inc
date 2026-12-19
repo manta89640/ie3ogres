@@ -58,8 +58,8 @@
 .public _Z18FindActiveUnitByNoti
 .public _ZN9CUtilGame19releaseBallFromUnitEP4Uniti
 .public _s32_div_f
-.public FUN_ov126_0212fbe0
-.public FUN_ov126_0212fc1c
+.public _ZN9BallState14setBallStoppedEi
+.public _ZN9BallState13setBallLockedEi
 .public _ZN4Unit13addFieldFlagsEt
 .public _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
 .public _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit
@@ -99,7 +99,7 @@
 .public _Z23GetOpponentTeamIdxByIdxi
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN9CUtilGame25findNearestTeamOutfielderEill
-.public unk_0209A87C
+.public gPkSpotPos
 .public _ZN4Unit10isAwaySideEv
 .public _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos
 .public FUN_02040c34
@@ -161,7 +161,7 @@
 .public _ZN9CUtilGame24updateUnitLowStaminaFlagEP4Unit
 .public MIi_CpuCopy32
 .public FUN_020404bc
-.public FUN_ov16_020f078c
+.public _Z18IsTeamAttackingTopi
 .public _Z14GetUnitTeamIdxi
 .public _ZN4Unit10isHomeSideEv
 .public _Z14GetUserTeamIdxv
@@ -213,8 +213,8 @@
 .public unk_020A0B8C
 .public unk_020A0B00
 .public FUN_020747ec
-.public FUN_ov126_02132718
-.public FUN_ov126_02132730
+.public _ZN13EncountRecord16getAttackerPowerEv
+.public _ZN13EncountRecord16getDefenderPowerEv
 .public _ZN11ShootRecord15getShooterPowerEv
 .public _ZN11ShootRecord14getKeeperPowerEv
 .public _ZN11CLogicThink13getTeamRosterEi
@@ -264,13 +264,13 @@
 .public unk_0209C120
 .public FUN_ov126_0212d6b0
 .public FUN_ov126_021300d8
-.public FUN_ov126_021323b4
+.public _ZN9CUtilGame18allocEncountRecordEv
 .public _Z23SetEncountAttackerPowerPvi
 .public _Z23SetEncountDefenderPowerPvi
 .public FUN_ov126_0212d5f8
-.public FUN_ov126_021327b8
+.public _ZN13EncountRecord17matchesResultSideEi
 .public _ZN9CUtilGame16assignBallToUnitEiiiii
-.public FUN_ov126_0213257c
+.public _ZN9CUtilGame25createForcedEncountResultEaah
 .public FUN_ov126_0212f790
 .public _ZN9CUtilGame18recordPkKickResultEi
 .public FUN_01ff8758

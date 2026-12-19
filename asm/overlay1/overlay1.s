@@ -2561,11 +2561,11 @@ FUN_ov1_020bee3c: ; 0x020BEE3C
 	mov r5, r0
 	ldr r0, [r6]
 	mov r4, r1
-	bl FUN_ov126_021324dc
+	bl _ZN9CUtilGame27getActiveEncountAttackerIdxEv
 	ldr r1, _020BEFBC ; =0x020EAAC8
 	str r0, [r1]
 	ldr r0, [r6]
-	bl FUN_ov126_0213252c
+	bl _ZN9CUtilGame27getActiveEncountDefenderIdxEv
 	ldr r2, _020BEFC0 ; =0x020EAAE4
 	mov r1, #0xa
 	str r0, [r2]
@@ -11266,7 +11266,7 @@ _020C66D0:
 _020C6768:
 	mov r1, #1
 _020C676C:
-	bl FUN_ov126_0212fbe0
+	bl _ZN9BallState14setBallStoppedEi
 	mov r0, r9
 	bl FUN_ov1_020cadd8
 	mov r6, r0
@@ -11672,7 +11672,7 @@ _020C6D24:
 	ldmia r2, {r1, r2}
 	bl FUN_ov1_020cc44c
 	ldr r0, [r4]
-	bl FUN_ov126_021323b4
+	bl _ZN9CUtilGame18allocEncountRecordEv
 	mov r1, r0
 	add r0, r6, #0x20
 	bl FUN_ov1_020cbaa0
@@ -12745,7 +12745,7 @@ _020C7C94:
 	cmpne r0, #0x14
 	beq _020C7D30
 	ldr r0, [r4]
-	bl FUN_ov126_021323b4
+	bl _ZN9CUtilGame18allocEncountRecordEv
 	movs r1, r0
 	beq _020C7CC0
 	add r0, r7, #0x10
@@ -30547,7 +30547,7 @@ _020D7028:
 _020D707C:
 	mov r0, r7
 	mov r1, #2
-	bl FUN_ov126_021327b8
+	bl _ZN13EncountRecord17matchesResultSideEi
 	cmp r0, #0
 	beq _020D70A8
 	cmp r5, #0

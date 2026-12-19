@@ -45,3 +45,5 @@ there are many ways to contribute to this project:
 - `CUtilGame::checkSetPieceUnitPlacement` (`src/match/CUtilGameSetPieceCheck.cpp`, `overlay126`): 1 of 5 functions under `NONMATCHING` (8-byte diff with `#pragma optimization_level 2` + `opt_common_subs off`).
 
 - `CUtilGame::shiftTeamTowardBallY`, `CUtilGame::shiftTeamForThrowIn`, `CUtilGame::placeThrowInTaker`, `CUtilGame::calcFormationZonePos`, `CUtilGame::refreshTeamFormationSlots` (`src/match/CUtilGameFormationZone.cpp`, `overlay126`): 5 of 10 functions under `NONMATCHING` (register allocation / loop / constant pool scheduling diffs).
+
+- `CUtilGame::setupKickoffOrPkPositions`, `CUtilGame::setupPkTeamPositions` (`src/match/CUtilGameKickoff.cpp`, `overlay126`): 2 of 2 functions under `NONMATCHING` (`setupKickoffOrPkPositions`: -4B constant hoist diff; `setupPkTeamPositions`: exact size, 8-instr `setUnitMotion` arg-scheduling diff).

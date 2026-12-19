@@ -552,11 +552,11 @@ unk_0209A84C:
 	.global unk_0209A85C
 unk_0209A85C:
 	.space 0x20
-	.global unk_0209A87C
-unk_0209A87C:
+	.global gPkSpotPos
+gPkSpotPos:
 	.space 0x04
-	.global unk_0209A880
-unk_0209A880:
+	.global gPkSpotPosY
+gPkSpotPosY:
 	.space 0x04
 	.global unk_0209A884
 unk_0209A884:

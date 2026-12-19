@@ -247,8 +247,8 @@
 .public unk_0209A770
 .public unk_0209A750
 .public unk_0209A780
-.public unk_0209A87C
-.public unk_0209A880
+.public gPkSpotPos
+.public gPkSpotPosY
 .public gGameData
 .public _ZN9CUtilGame14isEventPlayingEv
 .public _ZN9CUtilGame22separateEncounterUnitsEtt
@@ -12094,8 +12094,8 @@ _021081DC: .word unk_0209A770
 _021081E0: .word unk_0209A750
 _021081E4: .word unk_0209A780
 _021081E8: .word gUtilGame
-_021081EC: .word unk_0209A87C
-_021081F0: .word unk_0209A880
+_021081EC: .word gPkSpotPos
+_021081F0: .word gPkSpotPosY
 _021081F4: .word gGameData
 _021081F8: .word gFieldEnvData
 	arm_func_end FUN_ov16_02107e98

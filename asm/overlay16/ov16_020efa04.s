@@ -1083,8 +1083,8 @@ _Z21IsUnitOnHomeSideByIdxi: ; 0x020F077C
 	ldmfd sp!, {r3, pc}
 	arm_func_end _Z21IsUnitOnHomeSideByIdxi
 
-	arm_func_start FUN_ov16_020f078c
-FUN_ov16_020f078c: ; 0x020F078C
+	arm_func_start _Z18IsTeamAttackingTopi
+_Z18IsTeamAttackingTopi: ; 0x020F078C
 	ldr r1, _020F07A4 ; =0x020A0640
 	ldrb r1, [r1, #0x9a]
 	cmp r0, r1
@@ -1092,7 +1092,7 @@ FUN_ov16_020f078c: ; 0x020F078C
 	movne r0, #1
 	bx lr
 _020F07A4: .word gGameData
-	arm_func_end FUN_ov16_020f078c
+	arm_func_end _Z18IsTeamAttackingTopi
 
 	arm_func_start _Z21GetUnitPitchSideByIdxi
 _Z21GetUnitPitchSideByIdxi: ; 0x020F07A8

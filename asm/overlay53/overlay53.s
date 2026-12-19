@@ -1115,7 +1115,7 @@ FUN_ov53_0211ad5c: ; 0x0211AD5C
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r7, r0
 	bl _Z14GetUserTeamIdxv
-	bl FUN_ov16_020f078c
+	bl _Z18IsTeamAttackingTopi
 	mov r2, r0
 	ldrh r1, [r7, #0x22]
 	mov r0, r9

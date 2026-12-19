@@ -10778,16 +10778,16 @@ FUN_02039598: ; 0x02039598
 	cmp r0, #0
 	mov r0, r4
 	bne _020395F0
-	bl FUN_ov126_02132718
+	bl _ZN13EncountRecord16getAttackerPowerEv
 	str r0, [sp, #0xc]
 	mov r0, r4
-	bl FUN_ov126_02132730
+	bl _ZN13EncountRecord16getDefenderPowerEv
 	b _02039600
 _020395F0:
-	bl FUN_ov126_02132730
+	bl _ZN13EncountRecord16getDefenderPowerEv
 	str r0, [sp, #0xc]
 	mov r0, r4
-	bl FUN_ov126_02132718
+	bl _ZN13EncountRecord16getAttackerPowerEv
 _02039600:
 	str r0, [sp, #0x10]
 _02039604:
@@ -11072,24 +11072,24 @@ _020399A4:
 	mov r0, r5
 	mov r1, r4
 	bne _020399F8
-	bl FUN_ov126_021327b8
+	bl _ZN13EncountRecord17matchesResultSideEi
 	cmp r0, #0
 	mov r0, r5
 	streq r4, [sp, #0x10]
-	bl FUN_ov126_02132718
+	bl _ZN13EncountRecord16getAttackerPowerEv
 	str r0, [sp, #0x14]
 	mov r0, r5
-	bl FUN_ov126_02132730
+	bl _ZN13EncountRecord16getDefenderPowerEv
 	b _02039A18
 _020399F8:
-	bl FUN_ov126_021327b8
+	bl _ZN13EncountRecord17matchesResultSideEi
 	cmp r0, #0
 	mov r0, r5
 	strne r4, [sp, #0x10]
-	bl FUN_ov126_02132730
+	bl _ZN13EncountRecord16getDefenderPowerEv
 	str r0, [sp, #0x14]
 	mov r0, r5
-	bl FUN_ov126_02132718
+	bl _ZN13EncountRecord16getAttackerPowerEv
 _02039A18:
 	str r0, [sp, #0x18]
 	mov r9, #0

@@ -28,7 +28,7 @@
 .public FUN_ov132_02147c64
 .public _ZN9CUtilGame17resetMatchRecordsEv
 .public _Z17IsFieldPosInvalidPKv
-.public FUN_ov132_0213f644
+.public _ZN9CUtilGame22clampPosInsetFromFieldEP8FieldPosl
 .public _ZN9CUtilGame16isCutsceneActiveEv
 .public _ZN9CUtilGame18recordPkKickResultEi
 .public _ZN11CLogicThink12isMiniBattleEv
@@ -91,8 +91,8 @@
 .public _ZN4Unit9isStunnedEv
 .public FUN_02040aa8
 .public FUN_ov132_02145300
-.public FUN_ov126_0212fbe0
-.public FUN_ov126_0212fc1c
+.public _ZN9BallState14setBallStoppedEi
+.public _ZN9BallState13setBallLockedEi
 .public _ZN11CLogicThink20isWirelessBattleHostEv
 .public FUN_0204b540
 .public _Z18FindActiveUnitByNoti

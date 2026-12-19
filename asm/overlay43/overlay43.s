@@ -1210,7 +1210,7 @@ FUN_ov43_0211ae84: ; 0x0211AE84
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r5, r0
 	bl _Z14GetUserTeamIdxv
-	bl FUN_ov16_020f078c
+	bl _Z18IsTeamAttackingTopi
 	mov r2, r0
 	ldrh r1, [r5, #0x22]
 	mov r0, r4

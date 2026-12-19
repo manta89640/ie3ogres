@@ -807,8 +807,8 @@ dispatch_result:
         addShootChainBonus(-50);
         finalizeAntiShootRecord(1);
         EncountRecord *enc = getCurrentEncountRecord();
-        enc->defenderIdx = antiRec->shooterIdx;
-        enc->attackerIdx = shootRec->shooterIdx;
+        enc->defenderIds[0] = antiRec->shooterIdx;
+        enc->attackerIds[0] = shootRec->shooterIdx;
         enc->encountPhase = 4;
         enc->encountType = 3;
         enc->encountFlags |= 9;
@@ -835,8 +835,8 @@ dispatch_result:
         stopUnitMovement(blocker);
         finalizeAntiShootRecord(1);
         EncountRecord *enc = getCurrentEncountRecord();
-        enc->defenderIdx = antiRec->shooterIdx;
-        enc->attackerIdx = shootRec->shooterIdx;
+        enc->defenderIds[0] = antiRec->shooterIdx;
+        enc->attackerIds[0] = shootRec->shooterIdx;
         enc->encountPhase = 4;
         enc->encountType = 3;
         enc->encountFlags |= 9;

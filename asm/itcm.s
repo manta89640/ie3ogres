@@ -355,7 +355,7 @@ FUN_01ff89c0: ; 0x01FF89C0
 	mov r2, #0x1000
 	strne r0, [r4, #0x78]
 	mov r0, r4
-	bl FUN_ov132_0213f644
+	bl _ZN9CUtilGame22clampPosInsetFromFieldEP8FieldPosl
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _01FF8A3C:
 	mov r0, r4
@@ -1414,10 +1414,10 @@ _ZN9CUtilGame14initUnitModelsEv: ; 0x01FF9904
 	mov r0, r5
 	mov r1, r4
 	str r2, [r5, #0x14]
-	bl FUN_ov126_0212fbe0
+	bl _ZN9BallState14setBallStoppedEi
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov126_0212fc1c
+	bl _ZN9BallState13setBallLockedEi
 	str r6, [r5, #0x34]
 	str r6, [r5, #0x38]
 	str r6, [r5, #0x3c]

@@ -1689,11 +1689,11 @@ _0213C2F8:
 	str r2, [r8, #0x10]
 	ldr r2, [r8, #8]
 	str r2, [r8, #0x14]
-	bl FUN_ov126_0212fbe0
+	bl _ZN9BallState14setBallStoppedEi
 	mov r7, #0
 	mov r0, r8
 	mov r1, r7
-	bl FUN_ov126_0212fc1c
+	bl _ZN9BallState13setBallLockedEi
 	str r7, [r8, #0x34]
 	str r7, [r8, #0x38]
 	str r7, [r8, #0x3c]
@@ -2087,7 +2087,7 @@ FUN_ov132_0213c844: ; 0x0213C844
 	mov r0, r9
 	mov r1, r8
 	bne _0213C8E0
-	bl FUN_ov132_0213ca8c
+	bl _ZN9CUtilGame18faceUnitTowardBallEP4Unit
 	b _0213C8E4
 _0213C8E0:
 	bl FUN_ov132_0213cad8
@@ -2213,8 +2213,8 @@ FUN_ov132_0213ca7c: ; 0x0213CA7C
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov132_0213ca7c
 
-	arm_func_start FUN_ov132_0213ca8c
-FUN_ov132_0213ca8c: ; 0x0213CA8C
+	arm_func_start _ZN9CUtilGame18faceUnitTowardBallEP4Unit
+_ZN9CUtilGame18faceUnitTowardBallEP4Unit: ; 0x0213CA8C
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r1
 	ldr r2, [r5, #0x84]
@@ -2234,7 +2234,7 @@ FUN_ov132_0213ca8c: ; 0x0213CA8C
 	ldr r1, [r5, #0x84]
 	strb r0, [r1, #0x1a]
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_ov132_0213ca8c
+	arm_func_end _ZN9CUtilGame18faceUnitTowardBallEP4Unit
 
 	arm_func_start FUN_ov132_0213cad8
 FUN_ov132_0213cad8: ; 0x0213CAD8
@@ -4332,7 +4332,7 @@ _0213E8F0:
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0213E900: .word gBall
-_0213E904: .word unk_0209A87C
+_0213E904: .word gPkSpotPos
 	arm_func_end FUN_ov132_0213e79c
 
 	arm_func_start FUN_ov132_0213e908
@@ -5297,15 +5297,15 @@ _0213F62C:
 _0213F640: .word gFieldEnvData
 	arm_func_end _ZN9CUtilGame12getGoalLineYEil
 
-	arm_func_start FUN_ov132_0213f644
-FUN_ov132_0213f644: ; 0x0213F644
+	arm_func_start _ZN9CUtilGame22clampPosInsetFromFieldEP8FieldPosl
+_ZN9CUtilGame22clampPosInsetFromFieldEP8FieldPosl: ; 0x0213F644
 	mov r0, r1
 	ldr r1, _0213F654 ; =0x0209A7FC
 	ldr r12, _0213F658 ; =FUN_02040c34
 	bx r12
 _0213F654: .word gFieldBounds
 _0213F658: .word FUN_02040c34
-	arm_func_end FUN_ov132_0213f644
+	arm_func_end _ZN9CUtilGame22clampPosInsetFromFieldEP8FieldPosl
 
 	arm_func_start FUN_ov132_0213f65c
 FUN_ov132_0213f65c: ; 0x0213F65C

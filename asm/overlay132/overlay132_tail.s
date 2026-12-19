@@ -16,7 +16,7 @@
 .public FUN_ov132_0213c76c
 .public FUN_ov132_0213c844
 .public FUN_ov132_0213ca5c
-.public FUN_ov132_0213ca8c
+.public _ZN9CUtilGame18faceUnitTowardBallEP4Unit
 .public FUN_ov132_0213cad8
 .public FUN_ov132_0213dd00
 .public FUN_ov132_0213df14
@@ -2954,10 +2954,10 @@ _02143CCC: .word gGameData
 
 	arm_func_start _ZN9CUtilGame16getTeamPitchSideEi
 _ZN9CUtilGame16getTeamPitchSideEi: ; 0x02143CD0
-	ldr r12, _02143CDC ; = FUN_ov16_020f078c
+	ldr r12, _02143CDC ; = _Z18IsTeamAttackingTopi
 	mov r0, r1
 	bx r12
-_02143CDC: .word FUN_ov16_020f078c
+_02143CDC: .word _Z18IsTeamAttackingTopi
 	arm_func_end _ZN9CUtilGame16getTeamPitchSideEi
 
 	arm_func_start FUN_ov132_02143ce0
@@ -5982,10 +5982,10 @@ FUN_ov132_02146378: ; 0x02146378
 	cmp r5, r0
 	mov r0, r4
 	bne _021463BC
-	bl FUN_ov126_02132718
+	bl _ZN13EncountRecord16getAttackerPowerEv
 	ldmfd sp!, {r3, r4, r5, pc}
 _021463BC:
-	bl FUN_ov126_02132730
+	bl _ZN13EncountRecord16getDefenderPowerEv
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_ov132_02146378
 
@@ -10251,7 +10251,7 @@ _02149DAC:
 	strgt r4, [r8]
 	bgt _02149EAC
 	mov r0, r10
-	bl FUN_ov126_021323b4
+	bl _ZN9CUtilGame18allocEncountRecordEv
 	mov r5, r0
 	mov r0, r4
 	mov r1, r6
@@ -10351,14 +10351,14 @@ FUN_ov132_02149eb8: ; 0x02149EB8
 	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	mov r1, #1
 	mov r8, r0
-	bl FUN_ov126_021327b8
+	bl _ZN13EncountRecord17matchesResultSideEi
 	cmp r0, #0
 	mov r0, r8
 	beq _02149F8C
-	bl FUN_ov126_02132718
+	bl _ZN13EncountRecord16getAttackerPowerEv
 	b _02149F90
 _02149F8C:
-	bl FUN_ov126_02132730
+	bl _ZN13EncountRecord16getDefenderPowerEv
 _02149F90:
 	ldr r1, [sp, #0x20]
 	mov r8, r0
@@ -10521,7 +10521,7 @@ _0214A1D0:
 	ldrsh r1, [r1, #0x94]
 	mov r0, r7
 	mov r3, #1
-	bl FUN_ov126_0213257c
+	bl _ZN9CUtilGame25createForcedEncountResultEaah
 	mov r0, r7
 	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	ldrb r1, [r0, #0x12]
@@ -18848,7 +18848,7 @@ _02151890:
 	mov r0, r7
 	mov r1, r6
 	bne _021518E0
-	bl FUN_ov132_0213ca8c
+	bl _ZN9CUtilGame18faceUnitTowardBallEP4Unit
 	b _021518E4
 _021518E0:
 	bl FUN_ov132_0213cad8
@@ -25251,7 +25251,7 @@ _021574CC:
 	bl FUN_ov132_021578ec
 	mov r0, r10
 	mov r1, r9
-	bl FUN_ov132_0213ca8c
+	bl _ZN9CUtilGame18faceUnitTowardBallEP4Unit
 	add sp, sp, #0x3c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02157560:
@@ -25464,7 +25464,7 @@ _02157858:
 	bl FUN_02040c34
 	mov r0, r10
 	mov r1, r9
-	bl FUN_ov132_0213ca8c
+	bl _ZN9CUtilGame18faceUnitTowardBallEP4Unit
 	cmp r6, #0
 	cmpne r6, #9
 	bne _021578A0
@@ -27459,10 +27459,10 @@ _021593E4:
 	str r5, [r7, #0xc]
 	str r3, [r7, #0x10]
 	str r2, [r7, #0x14]
-	bl FUN_ov126_0212fbe0
+	bl _ZN9BallState14setBallStoppedEi
 	mov r0, r7
 	mov r1, r4
-	bl FUN_ov126_0212fc1c
+	bl _ZN9BallState13setBallLockedEi
 	str r4, [r7, #0x34]
 	str r4, [r7, #0x38]
 	str r4, [r7, #0x3c]
@@ -28245,7 +28245,7 @@ _02159EA0: .word gBall
 FUN_ov132_02159ea4: ; 0x02159EA4
 	stmfd sp!, {r4, lr}
 	mov r0, r1
-	bl FUN_ov16_020f078c
+	bl _Z18IsTeamAttackingTopi
 	ldr r1, _02159F2C ; =0x0209A2C0
 	mov r4, r0
 	ldr r0, [r1, #0x48]
@@ -28940,13 +28940,13 @@ FUN_ov132_0215a730: ; 0x0215A730
 	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	mov r1, r5
 	mov r7, r0
-	bl FUN_ov126_021327b8
+	bl _ZN13EncountRecord17matchesResultSideEi
 	cmp r0, #0
 	bne _0215A7BC
 	mov r5, #2
 	mov r0, r7
 	mov r1, r5
-	bl FUN_ov126_021327b8
+	bl _ZN13EncountRecord17matchesResultSideEi
 	cmp r0, #0
 	moveq r5, r4
 _0215A7BC:
@@ -28985,7 +28985,7 @@ FUN_ov132_0215a7d4: ; 0x0215A7D4
 	bl _ZN9CUtilGame23getCurrentEncountRecordEv
 	mov r1, r5
 	mov r4, r0
-	bl FUN_ov126_021327b8
+	bl _ZN13EncountRecord17matchesResultSideEi
 	cmp r0, #0
 	beq _0215A84C
 	ldrsb r0, [r4, #4]
@@ -28993,7 +28993,7 @@ FUN_ov132_0215a7d4: ; 0x0215A7D4
 _0215A84C:
 	mov r0, r4
 	mov r1, #2
-	bl FUN_ov126_021327b8
+	bl _ZN13EncountRecord17matchesResultSideEi
 	cmp r0, #0
 	beq _0215A86C
 	ldrsb r0, [r4, #7]
@@ -32692,11 +32692,11 @@ _0215DBC0:
 	str r6, [r4, #0xc]
 	str r3, [r4, #0x10]
 	str r2, [r4, #0x14]
-	bl FUN_ov126_0212fbe0
+	bl _ZN9BallState14setBallStoppedEi
 	mov r6, #0
 	mov r0, r4
 	mov r1, r6
-	bl FUN_ov126_0212fc1c
+	bl _ZN9BallState13setBallLockedEi
 	ldr r0, [sp, #0x18]
 	str r6, [r4, #0x34]
 	str r6, [r4, #0x38]
@@ -32739,7 +32739,7 @@ _0215DC7C:
 	str r5, [r4, #0x30]
 	str r5, [r4, #0x40]
 	str r2, [r4, #0x4c]
-	bl FUN_ov126_0212fbe0
+	bl _ZN9BallState14setBallStoppedEi
 	ldr r0, _0215DD68 ; 0x02099EF0
 	mov r1, #1
 	ldr r0, [r0]

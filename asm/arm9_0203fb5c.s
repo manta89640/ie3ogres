@@ -469,7 +469,7 @@ _Z13GetGoalCenteri: ; 0x020401A0
 	ldrne r0, _020401B4 ; =0x0209A87C
 	bx lr
 _020401B0: .word unk_0209A884
-_020401B4: .word unk_0209A87C
+_020401B4: .word gPkSpotPos
 	arm_func_end _Z13GetGoalCenteri
 
 	arm_func_start FUN_020401b8

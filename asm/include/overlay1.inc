@@ -225,8 +225,8 @@
 .public FUN_ov132_02145ff0
 .public _ZN9CUtilGame14setMatchActiveEi
 .public _ZN9CUtilGame17setMatchHudActiveEi
-.public FUN_ov126_021324dc
-.public FUN_ov126_0213252c
+.public _ZN9CUtilGame27getActiveEncountAttackerIdxEv
+.public _ZN9CUtilGame27getActiveEncountDefenderIdxEv
 .public _Z7GetUniti
 .public _Z14GetUserTeamIdxv
 .public gBall
@@ -362,7 +362,7 @@
 .public _Z17FlipFieldPositionPv
 .public _ZN4Unit14clearWaypointsEv
 .public _ZN4Unit10isHomeSideEv
-.public FUN_ov126_0212fbe0
+.public _ZN9BallState14setBallStoppedEi
 .public FUN_ov126_0212fc08
 .public FUN_ov16_020f0590
 .public FUN_ov132_02145018
@@ -371,7 +371,7 @@
 .public _ZN4Unit12setCurrentStEs
 .public _ZN4Unit12setCurrentTpEs
 .public FUN_ov132_0214388c
-.public FUN_ov126_021323b4
+.public _ZN9CUtilGame18allocEncountRecordEv
 .public _ZN6Random9SetStateAEP17MATHRandContext32
 .public FUN_ov132_02145030
 .public unk_0209A2CC
@@ -495,7 +495,7 @@
 .public FUN_ov126_02131048
 .public FUN_ov16_020f0750
 .public FUN_ov126_021315d4
-.public FUN_ov126_021327b8
+.public _ZN13EncountRecord17matchesResultSideEi
 .public _ZN9CUtilGame21selectCpuShootCommandEiPi
 .public _ZN9CUtilGame25selectCpuAntiShootCommandEiPi
 .public _ZN9CUtilGame22selectCpuKeeperCommandEiPi

@@ -25,10 +25,11 @@ struct BallState {
     fx32 targetX;
     fx32 targetZ;
     FieldPos launchPos;
-    u8 moveStateTail[0x08];
+    FieldPos outOfBoundsPos;
     fx32 flightHeight;
     VecFx32 vel;
-    u8 physicsState[0x08];
+    fx32 flightTimer;
+    u8 physicsStateTail[0x04];
     int ownerUnitIdx;
     int lastOwnerUnitIdx;
     u16 kickParam;
@@ -44,7 +45,26 @@ struct BallState {
     u8 passFlag;
     u8 shootFlag;
 
+    void setBallStopped(BOOL stopped);
     void setBallState(int state);
+    void setBallLocked(BOOL locked);
+    void resetMotion(void)
+    {
+        targetX = (fx32)0x80000000;
+        targetZ = (fx32)0x80000000;
+        prevPos.x = pos.x;
+        prevPos.y = pos.y;
+        prevPos.z = pos.z;
+        setBallStopped(TRUE);
+        setBallLocked(TRUE);
+        vel.x = 0;
+        vel.y = 0;
+        vel.z = 0;
+        flightHeight = 0;
+        flightTimer = 0;
+        inFlight = 0;
+        spinTimer = 0;
+    }
     BOOL isInSpecialState(void) const { return (stateFlags & 2) != 0; }
     BOOL isInFlight(void) const { return inFlight != 0; }
 };

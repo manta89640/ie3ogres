@@ -198,7 +198,7 @@
 .public FUN_020568c4
 .public FUN_02057be4
 .public _ZN11CLogicThink18initMatchResourcesEv
-.public FUN_ov16_020f078c
+.public _Z18IsTeamAttackingTopi
 .public _ZN11CLogicThink18applyFormationDataEtiPb
 .public _ZN11CLogicThink17initTeamFormationEiii
 .public _ZN14CBgMenuManager4initE12EngineSelect

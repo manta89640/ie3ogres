@@ -11,7 +11,7 @@
 .public unk_0209A85C
 .public unk_0209A84C
 .public unk_0209A884
-.public unk_0209A87C
+.public gPkSpotPos
 .public FX_Sqrt
 .public unk_020A06D8
 .public _Z10IsSameTeamii

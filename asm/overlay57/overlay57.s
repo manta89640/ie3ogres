@@ -7895,7 +7895,7 @@ _02120C74:
 	bl FUN_ov57_0211f7e8
 	mov r8, r0
 	mov r0, r9
-	bl FUN_ov16_020f078c
+	bl _Z18IsTeamAttackingTopi
 	mov r2, r0
 	mov r1, r8
 	mov r0, r5
@@ -8705,7 +8705,7 @@ _02121820:
 	bl _ZN11CLogicThink11getTeamInfoEi
 	mov r6, r0
 	ldrb r0, [r5, #0x28]
-	bl FUN_ov16_020f078c
+	bl _Z18IsTeamAttackingTopi
 	mov r2, r0
 	ldrh r1, [r6, #0x22]
 	mov r0, r7

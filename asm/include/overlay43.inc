@@ -48,7 +48,7 @@
 .public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _Z14GetUserTeamIdxv
-.public FUN_ov16_020f078c
+.public _Z18IsTeamAttackingTopi
 .public _ZN11CLogicThink18applyFormationDataEtiPb
 .public FUN_02050244
 .public _Z18FindActiveUnitByNoti
