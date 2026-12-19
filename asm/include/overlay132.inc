@@ -30,7 +30,7 @@
 .public _ZN4Unit12setDirectionEhi
 .public _ZN9CUtilGame17calcFieldDistanceEPvS0_
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
-.public FUN_020724dc
+.public _ZN11CLogicThink17getTeamMatchStatsEi
 .public unk_0209A114
 .public gBall
 .public gLogicThink
@@ -135,7 +135,7 @@
 .public FUN_ov126_0212cbdc
 .public FUN_ov126_0212c1cc
 .public _Z17FieldRectContainsPK9FieldRectPK8FieldPos
-.public FUN_ov126_0212d584
+.public _ZN9CUtilGame16calcMaxBallSpeedEP4Uniti
 .public FUN_020401b8
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public memcpy
@@ -180,7 +180,7 @@
 .public _Z19GetTeamByWirelessIdi
 .public _Z18IsPointInFieldRectPK9FieldRectll
 .public FUN_02040bdc
-.public FUN_ov126_02131a14
+.public _ZN9CUtilGame24applyEncountCommandCostsEP13EncountRecord
 .public _ZN4Unit15isFieldFlag4000Ev
 .public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public _ZN11CLogicThink17getTacticsCmdInfoEm
@@ -301,7 +301,7 @@
 .public _ZN11CLogicThink22getCommandActionOffsetEi
 .public FUN_ov126_0212f398
 .public _Z18IsCoordInFieldRectllPK9FieldRect
-.public FUN_ov16_020f05c8
+.public _Z20NotifyMatchBallEventi
 .public FUN_02074734
 .public FUN_02073e40
 .public _ZN9CUtilGame20countActiveTeamUnitsEi

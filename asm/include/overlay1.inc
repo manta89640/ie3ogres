@@ -214,7 +214,7 @@
 .public _ZN14CScreenManager12fadeSubBlackEv
 .public _ZN9CUtilGame14isEventPlayingEv
 .public FUN_ov132_0214a758
-.public FUN_ov126_02131c04
+.public _ZN9CUtilGame20resolveEncountBattleEi
 .public _ZN9CUtilGame16resetMatchEventsEv
 .public _ZN9CUtilGame19finishActiveTacticsEv
 .public FUN_ov132_02148d5c
@@ -347,7 +347,7 @@
 .public FUN_ov132_02144fdc
 .public _ZN9CUtilGame23sortUnitsByBallDistanceEPh
 .public _ZN9CUtilGame18getShootChainBonusEv
-.public FUN_020724dc
+.public _ZN11CLogicThink17getTeamMatchStatsEi
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_ov126_0212fd10
 .public _ZN9CUtilGame20getActiveEventRecordEv

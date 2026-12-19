@@ -78,13 +78,13 @@
 .public _ZN9CUtilGame18calcExactCoordDistEllll
 .public FUN_ov132_0213f65c
 .public FUN_020404dc
-.public FUN_ov16_020f05c8
+.public _Z20NotifyMatchBallEventi
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 .public _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
 .public _Z14GetUnitTeamIdxP4Unit
-.public FUN_020724dc
+.public _ZN11CLogicThink17getTeamMatchStatsEi
 .public FUN_ov132_0214a444
-.public FUN_ov132_0214f3cc
+.public _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit
 .public FUN_ov132_0213af10
 .public g3DFieldSprite
 .public FUN_ov132_02140f18
@@ -93,7 +93,7 @@
 .public _Z17FieldRectContainsPK9FieldRectPK8FieldPos
 .public _Z19CalcAngleBetweenPosPKvS0_
 .public _Z18IsAngleWithinRangettt
-.public FUN_ov132_02150334
+.public _ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii
 .public gFieldBounds
 .public FUN_01ff8bf4
 .public FUN_ov132_0213bdec
@@ -366,7 +366,7 @@
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public _ZN9CUtilGame27getActiveEncountAttackerIdxEv
 .public _ZN9CUtilGame27getActiveEncountDefenderIdxEv
-.public _ZN9CUtilGame21rollDummyEncountCheckEv
+.public _ZN9CUtilGame21rollDummyEncountCheckEP12SCommandInfo
 .public _ZN13EncountRecord21setRandomResultPowersEi
 .public _Z23SetEncountAttackerPowerPvi
 .public _Z23SetEncountDefenderPowerPvi

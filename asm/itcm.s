@@ -738,7 +738,7 @@ _01FF8F94:
 	mov r0, r10
 	mov r1, #0
 	mov r2, r6
-	bl FUN_ov132_0214f3cc
+	bl _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit
 	b _01FF9004
 _01FF8FC8:
 	ldr r0, [sp, #0x18]
@@ -749,7 +749,7 @@ _01FF8FC8:
 	mov r0, r10
 	mov r1, #1
 	mov r2, r6
-	bl FUN_ov132_0214f3cc
+	bl _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit
 	mov r0, r6
 	bl _Z18GetOpponentTeamIdxP4Unit
 	mov r1, r0
@@ -947,7 +947,7 @@ _01FF92A8:
 	cmpeq r0, #0
 	bne _01FF92CC
 	mov r0, #2
-	bl FUN_ov16_020f05c8
+	bl _Z20NotifyMatchBallEventi
 _01FF92CC:
 	mov r0, r9
 	ldr r5, _01FF9374 ; =0x0209A2C0
@@ -2463,14 +2463,14 @@ _01FFA81C:
 	mov r8, #0
 	mov r0, r5
 	mov r1, r8
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	mov r6, #0x10
 	mov r1, r8
 	mov r2, r6
 	bl MI_CpuFill8
 	mov r0, r5
 	mov r1, #1
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	mov r2, r6
 	mov r1, r8
 	bl MI_CpuFill8

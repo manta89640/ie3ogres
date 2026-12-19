@@ -2362,7 +2362,7 @@ _02071198:
 _020711C4:
 	ldr r1, [sp, #0x10]
 	mov r0, r11
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	ldr r1, [sp, #0x14]
 	strh r1, [r0, #8]
 	ldrb r0, [r11, #0x88a]
@@ -3833,12 +3833,12 @@ _ZN11CLogicThink15getWirelessSeedEv: ; 0x020724C8
 _020724D8: .word FUN_0204f7c0
 	arm_func_end _ZN11CLogicThink15getWirelessSeedEv
 
-	arm_func_start FUN_020724dc
-FUN_020724dc: ; 0x020724DC
+	arm_func_start _ZN11CLogicThink17getTeamMatchStatsEi
+_ZN11CLogicThink17getTeamMatchStatsEi: ; 0x020724DC
 	add r0, r0, #4
 	add r0, r0, r1, lsl #4
 	bx lr
-	arm_func_end FUN_020724dc
+	arm_func_end _ZN11CLogicThink17getTeamMatchStatsEi
 
 	arm_func_start FUN_020724e8
 FUN_020724e8: ; 0x020724E8

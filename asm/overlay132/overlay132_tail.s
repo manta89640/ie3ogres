@@ -4916,7 +4916,7 @@ FUN_ov132_021455b8: ; 0x021455B8
 	movs r1, r0
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r4
-	bl FUN_ov126_02131a14
+	bl _ZN9CUtilGame24applyEncountCommandCostsEP13EncountRecord
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov132_021455b8
 
@@ -4945,7 +4945,7 @@ FUN_ov132_021455e8: ; 0x021455E8
 	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	mov r4, r0
 _0214564C:
 	cmp r7, #0
@@ -5009,7 +5009,7 @@ FUN_ov132_021456d0: ; 0x021456D0
 	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r5
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	mov r4, r0
 _02145734:
 	cmp r7, #0
@@ -6057,7 +6057,7 @@ _0214649C:
 	mov r8, #0
 	ldr r0, _02146668 ; =gLogicThink
 	mov r1, r8
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	add r1, r7, #0x400
 	mov r2, #0x20
 	bl MI_CpuCopy8
@@ -6221,7 +6221,7 @@ _021466FC:
 	mov r9, #0
 	ldr r0, _02146944 ; =gLogicThink
 	mov r1, r9
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	mov r1, r0
 	add r0, r7, #0x400
 	mov r2, #0x20
@@ -6869,7 +6869,7 @@ _02146FFC: .word 0x55555556
 FUN_ov132_02147000: ; 0x02147000
 	stmfd sp!, {r3, lr}
 	ldr r0, _02147020 ; =gLogicThink
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	cmp r0, #0
 	ldrneb r1, [r0, #0xb]
 	addne r1, r1, #1
@@ -10605,7 +10605,7 @@ _0214A2EC:
 	mov r0, r10
 	mov r2, r11
 	mov r1, #5
-	bl FUN_ov132_0214f3cc
+	bl _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit
 _0214A328:
 	ldrb r0, [r5]
 	add r0, r0, #0xfb
@@ -10734,7 +10734,7 @@ FUN_ov132_0214a444: ; 0x0214A444
 	bne _0214A504
 	ldr r0, _0214A6F0 ; =gLogicThink
 	mov r1, r7
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	ldrb r1, [r0, #0xb]
 	add r1, r1, #1
 	strb r1, [r0, #0xb]
@@ -16236,8 +16236,8 @@ _0214F3B4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_ov132_0214f240
 
-	arm_func_start FUN_ov132_0214f3cc
-FUN_ov132_0214f3cc: ; 0x0214F3CC
+	arm_func_start _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit
+_ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit: ; 0x0214F3CC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r4, r2
 	mov r6, r0
@@ -16356,7 +16356,7 @@ _0214F52C:
 	strb r3, [r7, r5]
 	bl _ZN4Unit13setFieldStateEht
 	mov r0, r6
-	bl FUN_ov16_020f05c8
+	bl _Z20NotifyMatchBallEventi
 	bl _Z14GetUserTeamIdxv
 	cmp r9, r0
 	bne _0214F5A0
@@ -16371,7 +16371,7 @@ _0214F5A0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0214F5A8: .word gLogicThink
 _0214F5AC: .word unk_020A0B00
-	arm_func_end FUN_ov132_0214f3cc
+	arm_func_end _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit
 
 	arm_func_start _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 _ZN9CUtilGame25triggerShootChainCutsceneEiiiii: ; 0x0214F5B0
@@ -16859,7 +16859,7 @@ _0214FC20:
 	mov r5, r0
 	ldr r0, _0214FD54 ; =gLogicThink
 	mov r1, r8
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	mov r4, r0
 	ldrb r1, [r4, #0xa]
 	mov r0, r5
@@ -17322,8 +17322,8 @@ _0215030C:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	arm_func_end FUN_ov132_02150100
 
-	arm_func_start FUN_ov132_02150334
-FUN_ov132_02150334: ; 0x02150334
+	arm_func_start _ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii
+_ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii: ; 0x02150334
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0xc
 	mov r6, r0
@@ -17503,7 +17503,7 @@ _021505A4:
 _021505C0: .word gBall
 _021505C4: .word gGameData
 _021505C8: .word g3DFieldSprite
-	arm_func_end FUN_ov132_02150334
+	arm_func_end _ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii
 
 	arm_func_start FUN_ov132_021505cc
 FUN_ov132_021505cc: ; 0x021505CC
@@ -18350,7 +18350,7 @@ _021511F4:
 	blt _021511BC
 _021511FC:
 	mov r0, #2
-	bl FUN_ov16_020f05c8
+	bl _Z20NotifyMatchBallEventi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02151208: .word gBall
 _0215120C: .word gGameData
@@ -18681,7 +18681,7 @@ FUN_ov132_02151638: ; 0x02151638
 	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	ldr r0, _02151694 ; =gLogicThink
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	ldr r1, [r0]
 	add r1, r1, #1
 	str r1, [r0]
@@ -27361,7 +27361,7 @@ _021592B0:
 	cmpne r0, #5
 	beq _021592D4
 	mov r0, #1
-	bl FUN_ov16_020f05c8
+	bl _Z20NotifyMatchBallEventi
 _021592D4:
 	ldrb r0, [sp, #0x1c]
 	cmp r0, #0

@@ -66,3 +66,5 @@
 | 2026-12-19 | overlay126/overlay126.s (Formation Zone & Set-Piece Positioning) | match: 5/10 functions matched 100% in pure C++ (`placeUnitBehindBall`, `placeNearestUnitBehindBall`, `placeCornerKickTaker`, `placeSetPieceTaker`, `shiftPossessionTeamForward`; 5 under NONMATCHING) | decompile CUtilGameFormationZone.cpp |
 
 | 2026-12-19 | overlay126/overlay126.s (EncountRecord & Kickoff/PK Setup) | match: 15/15 functions matched 100% in pure C++ in `CUtilGameEncount.cpp`; 2/2 functions in `CUtilGameKickoff.cpp` under NONMATCHING | decompile CUtilGameEncount.cpp and CUtilGameKickoff.cpp |
+
+| 2026-12-19 | overlay126/overlay126.s (Encount Resolution & Loose Ball Deflect) | match: 2/3 functions matched 100% in pure C++ (`applyEncountCommandCosts` 496B, `launchLooseBallOnEncountDeflect` 360B; `resolveEncountBattle` 1476B under NONMATCHING) | decompile CUtilGameEncountResolve.cpp |

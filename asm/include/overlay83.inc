@@ -99,7 +99,7 @@
 .public _ZN14CBgMenuManager8hideTempE12EngineSelectit
 .public _ZN8Graphics17SetBGPalettePulseE12EngineSelectii
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
-.public FUN_020724dc
+.public _ZN11CLogicThink17getTeamMatchStatsEi
 .public _u32_div_f
 .public sprintf
 .public _ZN14CBgMenuManager11updateRadioEv

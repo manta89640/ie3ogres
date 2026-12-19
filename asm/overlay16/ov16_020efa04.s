@@ -913,8 +913,8 @@ FUN_ov16_020f0590: ; 0x020F0590
 _020F05C4: .word ov16_021178C4
 	arm_func_end FUN_ov16_020f0590
 
-	arm_func_start FUN_ov16_020f05c8
-FUN_ov16_020f05c8: ; 0x020F05C8
+	arm_func_start _Z20NotifyMatchBallEventi
+_Z20NotifyMatchBallEventi: ; 0x020F05C8
 	stmfd sp!, {r4, lr}
 	ldr r1, _020F0620 ; =0x020A0640
 	mov r4, r0
@@ -943,7 +943,7 @@ _020F0624: .word gWirelessUtil
 _020F0628: .word gAudioPlayer
 _020F062C: .word unk_0209A0E4
 _020F0630: .word unk_0209A0D4
-	arm_func_end FUN_ov16_020f05c8
+	arm_func_end _Z20NotifyMatchBallEventi
 
 	arm_func_start _Z21GetWirelessRecvPacketii
 _Z21GetWirelessRecvPacketii: ; 0x020F0634

@@ -51,7 +51,7 @@
 .public _ZN4Unit10isHomeSideEv
 .public _Z19IsWirelessMatchModev
 .public _ZN9CUtilGame21clearTeamStrategyFlagEii
-.public FUN_ov132_0214f3cc
+.public _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit
 .public FUN_ov132_02152ca8
 .public _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
 .public _Z10IsSameTeamii
@@ -64,7 +64,7 @@
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
 .public FUN_ov132_02142cc4
 .public FUN_ov132_0214a708
-.public FUN_ov16_020f05c8
+.public _Z20NotifyMatchBallEventi
 .public FUN_ov132_0214f7f0
 .public gGameData
 .public g3DFieldSprite
@@ -124,7 +124,7 @@
 .public _ZN12CDistanceMap12refreshCacheEv
 .public _ZN11CLogicThink10updateKeysEtt
 .public FUN_ov1_020de558
-.public FUN_020724dc
+.public _ZN11CLogicThink17getTeamMatchStatsEi
 .public FUN_ov132_0215a094
 .public _Z14GetUserTeamIdxv
 .public FUN_ov132_0215a0c4

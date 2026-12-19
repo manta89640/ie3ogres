@@ -2383,7 +2383,7 @@ _020BEBA4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020BEBD8:
 	mov r1, r6
-	bl FUN_ov126_02131c04
+	bl _ZN9CUtilGame20resolveEncountBattleEi
 	mov r0, r4
 	mov r1, #0x38
 	bl FUN_ov1_020bea78
@@ -4547,7 +4547,7 @@ _020C09C4:
 	bl FUN_ov132_0214a758
 	b _020C0A68
 _020C09EC:
-	bl FUN_ov126_02131c04
+	bl _ZN9CUtilGame20resolveEncountBattleEi
 	bl FUN_ov16_020f0a4c
 	ldr r2, _020C0A90 ; =0x020EAB04
 	mov r12, r0
@@ -9996,14 +9996,14 @@ _020C555C:
 	mov r1, #0
 	mov r0, r6
 	str r3, [r2, #4]
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	mov r5, #0x10
 	mov r1, r4
 	mov r2, r5
 	bl MI_CpuCopy8
 	mov r0, r6
 	mov r1, #1
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	mov r2, r5
 	add r1, r4, #0x10
 	bl MI_CpuCopy8
@@ -12454,7 +12454,7 @@ _020C785C:
 	ldr r9, _020C78F0 ; =gLogicThink
 	mov r1, r8
 	mov r0, r9
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	mov r8, #0x10
 	mov r1, r0
 	mov r0, r6
@@ -12462,7 +12462,7 @@ _020C785C:
 	bl MI_CpuCopy8
 	mov r0, r9
 	mov r1, #1
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	mov r1, r0
 	mov r2, r8
 	add r0, r6, #0x10

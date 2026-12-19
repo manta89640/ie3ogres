@@ -92,8 +92,9 @@ void CUtilGame::createForcedEncountResult(s8 attackerIdx, s8 defenderIdx, u8 res
     rec->encountFlags |= 0x80;
 }
 
-BOOL CUtilGame::rollDummyEncountCheck(void)
+BOOL CUtilGame::rollDummyEncountCheck(SCommandInfo *cmdInfo)
 {
+    (void)cmdInfo;
     Random::RandA(100);
     return TRUE;
 }

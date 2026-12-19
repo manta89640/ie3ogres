@@ -166,8 +166,15 @@ public:
     int getActiveEncountAttackerIdx(void);
     int getActiveEncountDefenderIdx(void);
     void createForcedEncountResult(s8 attackerIdx, s8 defenderIdx, u8 resultType);
-    BOOL rollDummyEncountCheck(void);
+    BOOL rollDummyEncountCheck(SCommandInfo *cmdInfo);
     BOOL areUnitsFacingEachOther(int unitIdxA, int unitIdxB);
+    void applyEncountCommandCosts(EncountRecord *rec);
+    void resolveEncountBattle(BOOL isSpecialCutscene);
+    void launchLooseBallOnEncountDeflect(Unit *unit, EncountRecord *rec);
+    fx32 calcMaxBallSpeed(Unit *unit, int kickType);
+    void launchBall(BallState *ball, Unit *unit, fx32 speed, u16 angle, u16 elevAngle, int kickType, int arg7, int arg8, int arg9);
+    void onBallLaunched(Unit *unit, BallState *ball, int kickType, int zoneIdx);
+    void onSpecialCommandResolved(int type, Unit *unit);
     ShootRecord *getCurrentShootRecord(void);
     AntiShootRecord *getCurrentAntiShootRecord(void);
     AntiShootRecord *getAntiShootRecordBefore(int count);
@@ -452,7 +459,7 @@ public:
     void setTeamShootChainState(int teamIdx, int state);
     int getTeamShootChainState(int teamIdx);
     void stopAndFaceBall(Unit *unit);
-    void triggerShootChainCutscene(int unitNo, int param2, int param3, int param4, int param5);
+    BOOL triggerShootChainCutscene(int unitNo, int param2, int param3, int param4, int param5);
     int calcCpuCommandRate(Unit *unit, int cmdCount);
 
 private:
@@ -476,14 +483,16 @@ private:
     AntiShootRecord *antiShootRecords;
     u8 midDataB4a1[0x8C];
     u16 activeRosterIds[32];
-    u8 midDataB4a2[0x14];
+    u8 midDataB4a2[0x10];
+    u16 teamEncountWins[2];
     u16 pkKickerIds[22];
     u8 midDataB4b[0x04];
     int shootResult;
     u8 midDataB5a1[0x06];
     u8 minTeamPlayers[2];
     u8 pkStateResetFlag;
-    u8 midDataB5a2a[0x07];
+    u8 encountResolvedFlag;
+    u8 midDataB5a2a[0x06];
     u8 pkActiveFlag;
     u8 midDataB5a2b[0x03];
     s8 setPieceUnitIdx;
@@ -548,6 +557,7 @@ int GetUnitPitchSideByIdx(int unitIdx);
 int GetUnitPitchSide(Unit *unit);
 BOOL IsUnitUserControlled(Unit *unit);
 BOOL IsTeamAttackingTop(int teamIdx);
+void NotifyMatchBallEvent(int eventType);
 extern FieldPos gPkSpotPos[2];
 
 class CUtilLogic

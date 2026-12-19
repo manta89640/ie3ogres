@@ -3239,11 +3239,11 @@ FUN_ov83_0211cc3c: ; 0x0211CC3C
 	ldr r4, _0211D05C ; =gLogicThink
 	mov r1, r5
 	mov r0, r4
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	str r0, [sp, #0x20]
 	mov r0, r4
 	mov r1, #1
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	ldr r2, [sp, #0x20]
 	ldr r1, [r0]
 	ldr r2, [r2]

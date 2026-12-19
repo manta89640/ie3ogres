@@ -28,7 +28,7 @@
 .public FUN_ov132_0214d5f4
 .public FUN_ov132_0214ecd4
 .public FUN_ov132_0214eecc
-.public FUN_ov132_02150334
+.public _ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii
 .public FUN_ov132_0215215c
 .public FUN_ov132_02152208
 .public FUN_ov132_021525e4
@@ -821,7 +821,7 @@ _0213B748:
 	bl _Z14GetUnitTeamIdxP4Unit
 	mov r1, r0
 	ldr r0, _0213B890 ; =gLogicThink
-	bl FUN_020724dc
+	bl _ZN11CLogicThink17getTeamMatchStatsEi
 	ldr r1, _0213B898 ; =0x020A0640
 	mov r6, r0
 	ldrb r0, [r1, #0x8f]
@@ -1389,7 +1389,7 @@ _0213BF28:
 	str r2, [sp]
 	ldrb r3, [r4, #0x58]
 	mov r2, r4
-	bl FUN_ov132_02150334
+	bl _ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii
 _0213BF68:
 	mov r5, #0
 	add r4, r10, #0xa4
@@ -6987,7 +6987,7 @@ _02140DE8:
 	bne _02140E34
 	mov r0, r8
 	mov r2, #2
-	bl FUN_ov126_0212d584
+	bl _ZN9CUtilGame16calcMaxBallSpeedEP4Uniti
 	mov r9, r0
 _02140E34:
 	mov r0, r8

@@ -58,10 +58,21 @@ struct SItemData {
     u8 tail[0x08];
 };
 
+struct STeamMatchStats {
+    u8 statsHead[4];
+    u16 dribbleWins;
+    u16 blockWins;
+    u8 statsTail[8];
+};
+
 struct SCommandInfo {
     u8 category;
     u8 tpCost;
-    u8 body[0x11];
+    u8 bodyA[0x04];
+    u8 skillBonus;
+    u8 bodyB[0x02];
+    u8 deflectRate;
+    u8 bodyC[0x09];
     u8 chainFlags;
     u8 growthType;
     u8 tail[0x0F];
@@ -177,6 +188,7 @@ public:
     void syncTeamRosterPositions(int teamIdx);
     void applyFormationData(u16 formationId, int sideIdx, bool *outChanged);
 
+    STeamMatchStats *getTeamMatchStats(int teamIdx);
     BattleRuleInfo *getCurrentBattleInfo(void);
     SMatchRuleConfig *getMatchRuleConfig(void);
     BOOL isMiniBattle(void);
@@ -212,7 +224,8 @@ public:
     u8 pkResetPendingFlag;
     u8 logicStateHeadPad;
     u8 teamFreezeFlags;
-    u8 logicStateMidA[3];
+    u8 logicStateMidA[2];
+    u8 consumeTpFlag;
     u8 ignoreMinPlayersFlag;
     u8 logicStateMidB;
     u8 shootChainCutsceneFlag;
