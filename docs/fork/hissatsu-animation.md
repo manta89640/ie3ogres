@@ -1,5 +1,7 @@
 # Hissatsu animation data
 
+> **Full Documentation & Named Asset Catalogs:** See [`docs/fork/hissatsu/README.md`](hissatsu/README.md) for the complete authoring guide, [act script opcodes](hissatsu/opcodes.md), [all moves & tactics](hissatsu/moves.md), [3D effects by visual motif](hissatsu/effects-by-tag.md), [all 748 effects](hissatsu/effects.md), [player motions](hissatsu/motions.md), [cameras & balls](hissatsu/cameras-and-balls.md), [sounds & sprites](hissatsu/sounds-and-sprites.md), and the machine-readable [catalog.json](hissatsu/catalog.json).
+
 A hissatsu cutscene is directed by an **act script** (SSD bytecode in `files/data_iz/script/act.pkb`,
 LZ10-packed, code-indexed). The script loads a camera rig, effects, the ball and the players'
 motions from pac archives, then plays named clips on each of them step by step. Each archive has a
