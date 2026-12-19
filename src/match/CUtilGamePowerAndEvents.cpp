@@ -5,6 +5,7 @@
 #include "CLogicThink.hpp"
 #include "CThinkManager.hpp"
 #include "CUnitMan.hpp"
+#include "Random.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 
@@ -703,278 +704,110 @@ asce_L31:
 }
 #endif
 
-#ifdef NONMATCHING
 int CUtilGame::calcUnitBasePowerForType(Unit *unit, int powerType)
 {
-    (void)unit; (void)powerType;
-    return 0;
+    const s16 *weights = (const s16 *)powerType;
+    int total = 0;
+    if (weights[6] != 0) {
+        total += weights[6] * getUnitEffectiveStat(1, unit);
+    }
+    if (weights[7] != 0) {
+        total += weights[7] * getUnitEffectiveStat(2, unit);
+    }
+    if (weights[8] != 0) {
+        total += weights[8] * getUnitEffectiveStat(3, unit);
+    }
+    if (weights[9] != 0) {
+        total += weights[9] * getUnitEffectiveStat(4, unit);
+    }
+    if (weights[10] != 0) {
+        total += weights[10] * getUnitEffectiveStat(5, unit);
+    }
+    if (weights[11] != 0) {
+        total += weights[11] * getUnitEffectiveStat(6, unit);
+    }
+    if (weights[12] != 0) {
+        total += weights[12] * getUnitEffectiveStat(7, unit);
+    }
+    return total;
 }
-#else
-asm int CUtilGame::calcUnitBasePowerForType(Unit *unit, int powerType)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    mov r5, r2
-    ldrsh r2, [r5, #0xc]
-    mov r7, r0
-    mov r6, r1
-    cmp r2, #0
-    mov r4, #0
-    beq cubp_L0
-    mov r2, r6
-    mov r1, #1
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    ldrsh r1, [r5, #0xc]
-    mla r4, r1, r0, r4
-cubp_L0:
-    ldrsh r0, [r5, #0xe]
-    cmp r0, #0
-    beq cubp_L1
-    mov r0, r7
-    mov r2, r6
-    mov r1, #2
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    ldrsh r1, [r5, #0xe]
-    mla r4, r1, r0, r4
-cubp_L1:
-    ldrsh r0, [r5, #0x10]
-    cmp r0, #0
-    beq cubp_L2
-    mov r0, r7
-    mov r2, r6
-    mov r1, #3
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    ldrsh r1, [r5, #0x10]
-    mla r4, r1, r0, r4
-cubp_L2:
-    ldrsh r0, [r5, #0x12]
-    cmp r0, #0
-    beq cubp_L3
-    mov r0, r7
-    mov r2, r6
-    mov r1, #4
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    ldrsh r1, [r5, #0x12]
-    mla r4, r1, r0, r4
-cubp_L3:
-    ldrsh r0, [r5, #0x14]
-    cmp r0, #0
-    beq cubp_L4
-    mov r0, r7
-    mov r2, r6
-    mov r1, #5
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    ldrsh r1, [r5, #0x14]
-    mla r4, r1, r0, r4
-cubp_L4:
-    ldrsh r0, [r5, #0x16]
-    cmp r0, #0
-    beq cubp_L5
-    mov r0, r7
-    mov r2, r6
-    mov r1, #6
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    ldrsh r1, [r5, #0x16]
-    mla r4, r1, r0, r4
-cubp_L5:
-    ldrsh r0, [r5, #0x18]
-    cmp r0, #0
-    beq cubp_L6
-    mov r0, r7
-    mov r2, r6
-    mov r1, #7
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    ldrsh r1, [r5, #0x18]
-    mla r4, r1, r0, r4
-cubp_L6:
-    mov r0, r4
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 int CUtilGame::calcUnitTotalPower(Unit *unit, int powerType, int arg3)
 {
-    (void)unit; (void)powerType; (void)arg3;
-    return 0;
+    Unit *opp = (Unit *)powerType;
+    int bonus = 0;
+    if (unit == NULL || opp == NULL) {
+        return 0;
+    }
+    Unit *units[2];
+    int elem[2];
+    units[0] = unit;
+    units[1] = opp;
+    for (int i = 0; i < 2; i++) {
+        if (units[i]->skillsFlags & 0x8000) {
+            return 0;
+        }
+    }
+    for (int i = 0; i < 2; i++) {
+        elem[i] = this->getUnitEffectiveElement(units[i]);
+    }
+    if (this->hasElementAdvantage(elem[0], elem[1])) {
+        bonus = this->getMatchCalcParam(5);
+        if (units[0]->skillsFlags & 0x800) {
+            bonus = gLogicThink.getCommandInfo(0x3E)->skillBonus;
+        }
+    } else if (this->hasElementAdvantage(elem[0], elem[1])) {
+        bonus = -this->getMatchCalcParam(5);
+    }
+    return bonus;
 }
-#else
-asm int CUtilGame::calcUnitTotalPower(Unit *unit, int powerType, int arg3)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x10
-    cmp r1, #0
-    cmpne r2, #0
-    mov r5, r0
-    mov r4, #0
-    addeq sp, sp, #0x10
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
-    str r1, [sp, #8]
-    mov r3, r4
-    str r2, [sp, #0xc]
-    add r1, sp, #8
-cutp_L0:
-    ldr r0, [r1, r3, lsl #2]
-    ldr r0, [r0, #0x90]
-    tst r0, #0x8000
-    addne sp, sp, #0x10
-    movne r0, #0
-    ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
-    add r3, r3, #1
-    cmp r3, #2
-    blt cutp_L0
-    mov r8, #0
-    add r7, sp, #8
-    add r6, sp, #0
-cutp_L1:
-    ldr r1, [r7, r8, lsl #2]
-    mov r0, r5
-    bl _ZN9CUtilGame23getUnitEffectiveElementEP4Unit
-    str r0, [r6, r8, lsl #2]
-    add r8, r8, #1
-    cmp r8, #2
-    blt cutp_L1
-    ldr r6, [sp, #4]
-    ldr r1, [sp]
-    mov r0, r5
-    mov r2, r6
-    bl _ZN9CUtilGame19hasElementAdvantageEii
-    cmp r0, #0
-    beq cutp_L2
-    mov r0, r5
-    mov r1, #5
-    bl _ZN9CUtilGame17getMatchCalcParamEi
-    ldr r1, [sp, #8]
-    mov r4, r0
-    ldr r0, [r1, #0x90]
-    tst r0, #0x800
-    beq cutp_L3
-    ldr r0, =gLogicThink
-    mov r1, #0x3e
-    bl _ZN11CLogicThink14getCommandInfoEi
-    ldrb r4, [r0, #6]
-    b cutp_L3
-cutp_L2:
-    ldr r1, [sp]
-    mov r0, r5
-    mov r2, r6
-    bl _ZN9CUtilGame19hasElementAdvantageEii
-    cmp r0, #0
-    beq cutp_L3
-    mov r0, r5
-    mov r1, #5
-    bl _ZN9CUtilGame17getMatchCalcParamEi
-    rsb r4, r0, #0
-cutp_L3:
-    mov r0, r4
-    add sp, sp, #0x10
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 int CUtilGame::getUnitEffectiveElement(Unit *unit)
 {
-    (void)unit;
-    return 0;
+    if (unit == NULL) {
+        return 0;
+    }
+    if (unit->skillsFlags & 0x08000000) {
+        return 1;
+    }
+    if (unit->skillsFlags & 0x10000000) {
+        return 2;
+    }
+    if (unit->skillsFlags & 0x20000000) {
+        return 3;
+    }
+    if (unit->skillsFlags & 0x40000000) {
+        return 4;
+    }
+    return unit->getElement();
 }
-#else
-asm int CUtilGame::getUnitEffectiveElement(Unit *unit)
-{
-    stmfd sp!, {r3, lr}
-    cmp r1, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, pc}
-    ldr r0, [r1, #0x90]
-    tst r0, #0x8000000
-    movne r0, #1
-    ldmnefd sp!, {r3, pc}
-    tst r0, #0x10000000
-    movne r0, #2
-    ldmnefd sp!, {r3, pc}
-    tst r0, #0x20000000
-    movne r0, #3
-    ldmnefd sp!, {r3, pc}
-    tst r0, #0x40000000
-    movne r0, #4
-    ldmnefd sp!, {r3, pc}
-    mov r0, r1
-    bl _ZN4Unit10getElementEv
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 int CUtilGame::calcElementMatchupBonus(Unit *unit, Unit *opponent, int powerType)
 {
-    (void)unit; (void)opponent; (void)powerType;
-    return 0;
+    if (unit == NULL || !(unit->skillsFlags & 0x02000000)) {
+        return 0;
+    }
+    int slot;
+    for (slot = 0; slot < 6; slot++) {
+        int cmd = unit->getSpCmd(slot);
+        if (cmd > 0 && cmd == 0x4C) {
+            break;
+        }
+    }
+    if (slot == 6) {
+        return 0;
+    }
+    if (unit->thinkState->tail[1] & 1) {
+        return 0;
+    }
+    if (unit->getMaxTp() == 0) {
+        return 0;
+    }
+    if ((unit->getCurrentTp() * 100) / unit->getMaxTp() >= 20) {
+        return 0;
+    }
+    return Random::RandB(100) < (u32)((unit->getLevel() + 1) / 2);
 }
-#else
-asm int CUtilGame::calcElementMatchupBonus(Unit *unit, Unit *opponent, int powerType)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    movs r4, r1
-    beq cemb_L0
-    ldr r0, [r4, #0x90]
-    tst r0, #0x2000000
-    bne cemb_L1
-cemb_L0:
-    mov r0, #0
-    ldmfd sp!, {r4, r5, r6, pc}
-cemb_L1:
-    mov r5, #0
-cemb_L2:
-    mov r0, r4
-    mov r1, r5
-    bl _ZN4Unit8getSpCmdEi
-    cmp r0, #0
-    ble cemb_L3
-    cmp r0, #0x4c
-    beq cemb_L4
-cemb_L3:
-    add r5, r5, #1
-    cmp r5, #6
-    blt cemb_L2
-cemb_L4:
-    cmp r5, #6
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    ldr r0, [r4, #0x88]
-    ldrb r0, [r0, #0x8a]
-    tst r0, #1
-    movne r0, #0
-    ldmnefd sp!, {r4, r5, r6, pc}
-    mov r0, r4
-    bl _ZN4Unit8getMaxTpEv
-    cmp r0, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    mov r0, r4
-    bl _ZN4Unit12getCurrentTpEv
-    mov r6, r0
-    mov r0, r4
-    bl _ZN4Unit8getMaxTpEv
-    mov r5, #0x64
-    mov r1, r0
-    smulbb r0, r6, r5
-    bl _s32_div_f
-    cmp r0, #0x14
-    movge r0, #0
-    ldmgefd sp!, {r4, r5, r6, pc}
-    mov r0, r5
-    bl _ZN6Random5RandBEm
-    mov r5, r0
-    mov r0, r4
-    bl _ZN4Unit8getLevelEv
-    add r0, r0, #1
-    add r0, r0, r0, lsr #31
-    cmp r5, r0, asr #1
-    movlo r0, #1
-    movhs r0, #0
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 int CUtilGame::calcCommandPowerFinal(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
@@ -1826,105 +1659,41 @@ BOOL CUtilGame::isUnitDribbleBoostActive(Unit *unit)
     return unit->isFieldFlag10();
 }
 
-#ifdef NONMATCHING
 int CUtilGame::countTeamUnitsInRadius(fx32 x, fx32 y, fx32 radius, int teamIdx, Unit *refUnit, u32 filterFlags)
 {
-    (void)x; (void)y; (void)radius; (void)teamIdx; (void)refUnit; (void)filterFlags;
-    return 0;
+    int i;
+    int count = 0;
+    for (i = 0; i < 11; i++) {
+        Unit *unit = this->getThinkTeamUnit(teamIdx, i);
+        if (unit != NULL && !this->isUnitFilteredOut(unit, filterFlags, refUnit)) {
+            SUnitFieldPresence *fp = unit->fieldPresence;
+            fx32 dy = fp->pos.y - y;
+            if (dy < 0) {
+                dy = -dy;
+            }
+            if (dy <= radius) {
+                fx32 dx = fp->pos.x - x;
+                if (dx < 0) {
+                    dx = -dx;
+                }
+                if (dx <= radius && this->calcApproxDist(dx, dy) <= radius) {
+                    count++;
+                }
+            }
+        }
+    }
+    return count;
 }
-#else
-asm int CUtilGame::countTeamUnitsInRadius(fx32 x, fx32 y, fx32 radius, int teamIdx, Unit *refUnit, u32 filterFlags)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    ldr r4, [sp, #0x2c]
-    mov r6, #0
-    str r4, [sp, #0x2c]
-    ldr r4, [sp, #0x30]
-    ldr r11, [sp, #0x28]
-    str r4, [sp, #0x30]
-    mov r10, r0
-    mov r9, r1
-    mov r8, r2
-    mov r7, r3
-    mov r5, r6
-ctur_L0:
-    mov r0, r10
-    mov r1, r11
-    mov r2, r5
-    bl _ZN9CUtilGame16getThinkTeamUnitEii
-    movs r4, r0
-    beq ctur_L1
-    ldr r2, [sp, #0x30]
-    ldr r3, [sp, #0x2c]
-    mov r0, r10
-    mov r1, r4
-    bl _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
-    cmp r0, #0
-    bne ctur_L1
-    ldr r1, [r4, #0x84]
-    ldr r0, [r1, #4]
-    subs r2, r0, r8
-    rsbmi r2, r2, #0
-    cmp r2, r7
-    bgt ctur_L1
-    ldr r0, [r1]
-    subs r1, r0, r9
-    rsbmi r1, r1, #0
-    cmp r1, r7
-    bgt ctur_L1
-    mov r0, r10
-    bl _ZN9CUtilGame14calcApproxDistEll
-    cmp r0, r7
-    addle r6, r6, #1
-ctur_L1:
-    add r5, r5, #1
-    cmp r5, #0xb
-    blt ctur_L0
-    mov r0, r6
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::shouldPlayTrapMotion(int groundType)
 {
-    (void)groundType;
-    return TRUE;
+    return (groundType != 1 && groundType != 7 && groundType != 8 && groundType != 9);
 }
-#else
-asm BOOL CUtilGame::shouldPlayTrapMotion(int groundType)
-{
-    sub r2, r1, #1
-    cmp r2, #8
-    mov r0, #1
-    bxhi lr
-    add r1, r0, #0x1c0
-    tst r1, r0, lsl r2
-    movne r0, #0
-    bx lr
-}
-#endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::shouldUnitChaseBall(int action)
 {
-    (void)action;
-    return FALSE;
+    return (action == 0x1D || action == 0x1E || action == 0x1F || action == 0x20 || action == 0x31);
 }
-#else
-asm BOOL CUtilGame::shouldUnitChaseBall(int action)
-{
-    sub r3, r1, #0x1d
-    cmp r3, #0x14
-    mov r0, #0
-    bxhi lr
-    ldr r1, =0x0010000F
-    mov r2, #1
-    tst r1, r2, lsl r3
-    movne r0, r2
-    bx lr
-}
-#endif
 
 u8 *CUtilGame::getActiveEventPacket(int frameOffset)
 {
@@ -1950,10 +1719,7 @@ BOOL CUtilGame::isReplayPacketSkipped(const u8 *packet)
         return FALSE;
     }
     u8 state = isEventPlaying() ? getReplayPacketPlayState(packet) : packet[0];
-    if ((packet[4] & 3) != 0) {
-        return TRUE;
-    }
-    return state == 6 && isReplayEventPlayable(packet[1]);
+    return ((packet[4] & 3) != 0) || (state == 6 && isReplayEventPlayable(packet[1]));
 }
 #else
 asm BOOL CUtilGame::isReplayPacketSkipped(const u8 *packet)
@@ -2015,10 +1781,10 @@ int CUtilGame::findNextReplayFrameIdx(int startOffset, BOOL skipEvents)
         return startOffset;
     }
     while (isReplayPacketSkipped(pkt)) {
-        startOffset++;
-        if (startOffset >= 90) {
-            return startOffset - 1;
+        if (startOffset + 1 >= 90) {
+            return startOffset;
         }
+        startOffset++;
         pkt = getActiveEventPacket(startOffset);
         if (pkt == NULL) {
             return startOffset - 1;
@@ -2476,24 +2242,10 @@ BOOL CUtilGame::isEventPlaying(void)
     return this->replayReadOffset >= 0;
 }
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isReplayPlayStateValid(int playState)
 {
     return playState == 0 || playState == 5 || playState == 6;
 }
-#else
-asm BOOL CUtilGame::isReplayPlayStateValid(int playState)
-{
-    cmp r1, #6
-    mov r0, #0
-    bxhi lr
-    mov r2, #1
-    mov r1, r2, lsl r1
-    tst r1, #0x61
-    movne r0, r2
-    bx lr
-}
-#endif
 
 void CUtilGame::resetMatchActionTimer(void)
 {
