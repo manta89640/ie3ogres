@@ -7,6 +7,11 @@
 #include "CUnitMan.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
+extern BOOL CheckMatchSpecialRuleA(void *ctx);
+extern BOOL CheckMatchSpecialRuleB(void *ctx, int ruleId);
+extern BOOL IsBattleRuleTimed(void *battleInfo);
+extern BOOL IsMatchCameraInverted(void);
+
 
 extern u8 gGameData[];
 extern u8 gWirelessUtil[];
@@ -593,39 +598,17 @@ f6_L3:
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isPkFinished(void)
 {
-    return FALSE;
+    int timer = this->getMatchActionTimer();
+    if (this->hasActiveShootOrEvent(0, timer)) {
+        return 1;
+    }
+    if (this->hasActiveShootOrEvent(1, timer)) {
+        return 2;
+    }
+    return timer != 0 ? 3 : 0;
 }
-#else
-asm BOOL CUtilGame::isPkFinished(void)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r6, r0
-    bl _ZN9CUtilGame19getMatchActionTimerEv
-    mov r4, r0
-    mov r5, #0
-    mov r0, r6
-    mov r1, r5
-    mov r2, r4
-    bl _ZN9CUtilGame21hasActiveShootOrEventEii
-    cmp r0, #0
-    movne r0, #1
-    ldmnefd sp!, {r4, r5, r6, pc}
-    mov r0, r6
-    mov r2, r4
-    mov r1, #1
-    bl _ZN9CUtilGame21hasActiveShootOrEventEii
-    cmp r0, #0
-    movne r0, #2
-    ldmnefd sp!, {r4, r5, r6, pc}
-    cmp r4, #0
-    movne r5, #3
-    mov r0, r5
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::updateMatchClockStep(void)
@@ -1160,24 +1143,11 @@ asm void CUtilGame::clearMatchEventFlagA(void)
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isMatchEventFlagASet(void)
 {
-    return FALSE;
+    u8 *cfg = (u8 *)gLogicThink.getMatchRuleConfig();
+    return (*(u16 *)(cfg + 0x1E) & 8) != 0;
 }
-#else
-asm BOOL CUtilGame::isMatchEventFlagASet(void)
-{
-    stmfd sp!, {r3, lr}
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink18getMatchRuleConfigEv
-    ldrh r0, [r0, #0x1e]
-    tst r0, #8
-    movne r0, #1
-    moveq r0, #0
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::updateSpecialMatchConditionA(void)
@@ -1274,80 +1244,31 @@ f16_L0:
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isSpecialRuleFlagA(void)
 {
+    CheckMatchSpecialRuleA(gSpecialRuleCtxA);
     return TRUE;
 }
-#else
-asm BOOL CUtilGame::isSpecialRuleFlagA(void)
-{
-    stmfd sp!, {r3, lr}
-    ldr r0, =gSpecialRuleCtxA
-    bl _Z22CheckMatchSpecialRuleAPv
-    mov r0, #1
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isSpecialRuleFlagB(void)
 {
-    return FALSE;
+    int id = gLogicThink.getSpecialMatchRuleId();
+    if (id == 0) {
+        return FALSE;
+    }
+    return CheckMatchSpecialRuleB(gSpecialRuleCtxB, id);
 }
-#else
-asm BOOL CUtilGame::isSpecialRuleFlagB(void)
-{
-    stmfd sp!, {r3, lr}
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink21getSpecialMatchRuleIdEv
-    movs r1, r0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, pc}
-    ldr r0, =gSpecialRuleCtxB
-    bl _Z22CheckMatchSpecialRuleBPvi
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 void CUtilGame::addTeamMatchFlags(int teamIdx, u16 mask)
 {
-    this->teamMatchFlags[teamIdx] |= mask;
+    u16 *flags = this->teamMatchFlags;
+    flags[teamIdx] |= (u16)(mask & 0xFFFF);
 }
-#else
-asm void CUtilGame::addTeamMatchFlags(int teamIdx, u16 mask)
-{
-    add r12, r0, #0x2e4
-    mov r3, r1, lsl #1
-    ldrh r1, [r12, r3]
-    mov r0, r2, lsl #0x10
-    orr r0, r1, r0, lsr #16
-    strh r0, [r12, r3]
-    bx lr
-}
-#endif
 
-#ifdef NONMATCHING
 void CUtilGame::removeTeamMatchFlags(int teamIdx, u16 mask)
 {
-    this->teamMatchFlags[teamIdx] &= (u16)~mask;
+    this->teamMatchFlags[teamIdx] &= (u16)(mask ^ 0xFFFF);
 }
-#else
-asm void CUtilGame::removeTeamMatchFlags(int teamIdx, u16 mask)
-{
-    stmfd sp!, {r3, lr}
-    ldr r3, =0x0000FFFF
-    add lr, r0, #0x2e4
-    mov r12, r1, lsl #1
-    eor r0, r2, r3
-    ldrh r1, [lr, r12]
-    mov r0, r0, lsl #0x10
-    and r0, r1, r0, lsr #16
-    strh r0, [lr, r12]
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
 BOOL CUtilGame::hasTeamMatchFlags(int teamIdx, u16 mask)
 {
@@ -1411,21 +1332,10 @@ f24_L2:
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isMatchRuleTimeLimitEnabled(void)
 {
-    return FALSE;
+    return IsBattleRuleTimed(gLogicThink.getCurrentBattleInfo());
 }
-#else
-asm BOOL CUtilGame::isMatchRuleTimeLimitEnabled(void)
-{
-    stmfd sp!, {r3, lr}
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink20getCurrentBattleInfoEv
-    bl _Z17IsBattleRuleTimedPv
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
 void CUtilGame::setTeamGoalFlag(int teamIdx, u8 val)
 {
@@ -2650,81 +2560,39 @@ f47_L0:
 }
 #endif
 
-#ifdef NONMATCHING
 fx32 CUtilGame::getTeamShootLineNearY(int teamIdx)
 {
-    (void)teamIdx;
-    return 0;
+    fx32 offset;
+    if (this->getTeamPitchSide(teamIdx) == 0) {
+        offset = (*(s16 *)(gFieldEnvShootLines + 0x70)) << FX32_SHIFT;
+    } else {
+        offset = -((*(s16 *)(gFieldEnvShootLines + 0x70)) << FX32_SHIFT);
+    }
+    return offset + *(fx32 *)((u8 *)&gFieldEnvData + 0xD8);
 }
-#else
-asm fx32 CUtilGame::getTeamShootLineNearY(int teamIdx)
-{
-    stmfd sp!, {r3, lr}
-    bl _ZN9CUtilGame16getTeamPitchSideEi
-    cmp r0, #0
-    ldreq r0, =gFieldEnvShootLines
-    ldreqsh r0, [r0, #0x70]
-    moveq r1, r0, lsl #0xc
-    ldrne r0, =gFieldEnvShootLines
-    ldrnesh r0, [r0, #0x70]
-    movne r0, r0, lsl #0xc
-    rsbne r1, r0, #0
-    ldr r0, =gFieldEnvData
-    ldr r0, [r0, #0xd8]
-    add r0, r1, r0
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 fx32 CUtilGame::getTeamShootLineFarY(int teamIdx)
 {
-    (void)teamIdx;
-    return 0;
+    fx32 offset;
+    if (this->getTeamPitchSide(teamIdx) == 0) {
+        offset = (*(s16 *)(gFieldEnvShootLines + 0x72)) << FX32_SHIFT;
+    } else {
+        offset = -((*(s16 *)(gFieldEnvShootLines + 0x72)) << FX32_SHIFT);
+    }
+    return offset + *(fx32 *)((u8 *)&gFieldEnvData + 0xD8);
 }
-#else
-asm fx32 CUtilGame::getTeamShootLineFarY(int teamIdx)
-{
-    stmfd sp!, {r3, lr}
-    bl _ZN9CUtilGame16getTeamPitchSideEi
-    cmp r0, #0
-    ldreq r0, =gFieldEnvShootLines
-    ldreqsh r0, [r0, #0x72]
-    moveq r1, r0, lsl #0xc
-    ldrne r0, =gFieldEnvShootLines
-    ldrnesh r0, [r0, #0x72]
-    movne r0, r0, lsl #0xc
-    rsbne r1, r0, #0
-    ldr r0, =gFieldEnvData
-    ldr r0, [r0, #0xd8]
-    add r0, r1, r0
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
-#ifdef NONMATCHING
+#pragma optimization_level 2
+#pragma opt_common_subs off
 void CUtilGame::addShootChainBonus(s16 delta)
 {
-    this->matchTimer398 += delta;
+    this->matchTimer398 += (s16)(delta & 0xFFFF);
     if (this->matchTimer398 < -90) {
         this->matchTimer398 = -90;
     }
 }
-#else
-asm void CUtilGame::addShootChainBonus(s16 delta)
-{
-    add r2, r0, #0x300
-    ldrsh r3, [r2, #0x98]
-    mov r0, r1, lsl #0x10
-    mvn r1, #0x59
-    add r0, r3, r0, asr #16
-    strh r0, [r2, #0x98]
-    ldrsh r0, [r2, #0x98]
-    cmp r0, r1
-    strlth r1, [r2, #0x98]
-    bx lr
-}
-#endif
+#pragma opt_common_subs reset
+#pragma optimization_level reset
 
 void CUtilGame::setShootChainBonus(s16 val)
 {
@@ -3490,27 +3358,20 @@ asm void CUtilGame::addAntiShootCmdUseCount(void)
 }
 #endif
 
-#ifdef NONMATCHING
 void CUtilGame::advanceShootMeter(int delta)
 {
-    (void)delta;
+    u8 cur = this->shootMeterValue;
+    if ((cur & 3) == 0 && (delta & 1) == 1) {
+        delta += delta;
+    }
+    int next = delta + cur;
+    if (next > 120) {
+        next = 100;
+    } else {
+        next = (u8)next;
+    }
+    this->shootMeterValue = (u8)next;
 }
-#else
-asm void CUtilGame::advanceShootMeter(int delta)
-{
-    ldrb r3, [r0, #0x39b]
-    tst r3, #3
-    andeq r2, r1, #1
-    cmpeq r2, #1
-    addeq r1, r1, r1
-    add r1, r1, r3
-    cmp r1, #0x78
-    movgt r1, #0x64
-    andle r1, r1, #0xff
-    strb r1, [r0, #0x39b]
-    bx lr
-}
-#endif
 
 BOOL CUtilGame::isShootMeterFull(void)
 {
@@ -3522,31 +3383,13 @@ void CUtilGame::resetShootMeter(void)
     this->shootMeterValue = 0;
 }
 
-#ifdef NONMATCHING
 void CUtilGame::setTacticsUiHidden(BOOL hidden)
 {
-    u8 val = hidden ? 1 : 0;
-    this->tacticsUiHidden = val;
-    if (val == 0) {
-        setCommandPauseFlag(TRUE, TRUE);
+    this->tacticsUiHidden = hidden != FALSE ? 1 : 0;
+    if (this->tacticsUiHidden == 0) {
+        this->setCommandPauseFlag(TRUE, TRUE);
     }
 }
-#else
-asm void CUtilGame::setTacticsUiHidden(BOOL hidden)
-{
-    stmfd sp!, {r3, lr}
-    cmp r1, #0
-    movne r1, #1
-    moveq r1, #0
-    strb r1, [r0, #0x3b8]
-    tst r1, #0xff
-    ldmnefd sp!, {r3, pc}
-    mov r1, #1
-    mov r2, r1
-    bl _ZN9CUtilGame19setCommandPauseFlagEii
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
 BOOL CUtilGame::isTacticsUiHidden(void)
 {
@@ -3556,7 +3399,14 @@ BOOL CUtilGame::isTacticsUiHidden(void)
 #ifdef NONMATCHING
 void CUtilGame::setUnitIdleMotionDir(int unitIdx, int dir)
 {
-    (void)unitIdx; (void)dir;
+    Unit *unit = GetUnit(unitIdx);
+    if (dir >= 8) {
+        dir %= 8;
+    }
+    if (dir < 0) {
+        dir = 0;
+    }
+    g3DFieldSprite->setUnitMotion(unit, 0, dir, TRUE);
 }
 #else
 asm void CUtilGame::setUnitIdleMotionDir(int unitIdx, int dir)
@@ -3923,22 +3773,10 @@ f66_L11:
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isMatchHudVisible(void)
 {
-    return FALSE;
+    return this->isMiniMatchActive() == 20;
 }
-#else
-asm BOOL CUtilGame::isMatchHudVisible(void)
-{
-    stmfd sp!, {r3, lr}
-    bl _ZN9CUtilGame17isMiniMatchActiveEv
-    cmp r0, #0x14
-    moveq r0, #1
-    movne r0, #0
-    ldmfd sp!, {r3, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::updateMatchHudStateA(void)
@@ -4521,35 +4359,25 @@ f75_L5:
 }
 #endif
 
-#ifdef NONMATCHING
 void CUtilGame::setMatchActive(int mode)
 {
-    (void)mode;
+    this->matchCamOffsetX = 0;
+    if (mode == 0) {
+        this->matchCamOffsetY = 0;
+        return;
+    }
+    if (!IsMatchCameraInverted()) {
+        this->matchCamOffsetY = -32;
+        return;
+    }
+    if (mode == 1) {
+        this->matchCamOffsetY = 32;
+        return;
+    }
+    if (mode == 2) {
+        this->matchCamOffsetY = 0;
+    }
 }
-#else
-asm void CUtilGame::setMatchActive(int mode)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    movs r5, r1
-    mov r6, r0
-    mov r4, #0
-    str r4, [r6, #0x37c]
-    streq r4, [r6, #0x380]
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    bl _Z21IsMatchCameraInvertedv
-    cmp r0, #0
-    subeq r0, r4, #0x20
-    streq r0, [r6, #0x380]
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    cmp r5, #1
-    moveq r0, #0x20
-    streq r0, [r6, #0x380]
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    cmp r5, #2
-    streq r4, [r6, #0x380]
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::updateBallCameraCenterOffset(void)

@@ -201,6 +201,7 @@ public:
     int selectKeeperSpecialCmd(Unit *unit, int slotIdx, int flags, BOOL isFever);
     BattleRuleInfo *getCurrentBattleInfo(void);
     SMatchRuleConfig *getMatchRuleConfig(void);
+    int getSpecialMatchRuleId(void);
     BOOL isMiniBattle(void);
     int countTeamRosterUnits(int teamIdx);
     int countInjuredTeamUnits(int teamIdx);

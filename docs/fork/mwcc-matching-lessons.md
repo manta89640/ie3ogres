@@ -254,6 +254,7 @@ Levers:
   with a dead assignment in the default reproduced it [T].
 - A redundant `else if (x >= N)` after `if (x < N)` makes a conditional return (`poplt`) by reusing the first
   compare [T].
+- **Bitmask-shift membership test** (`sub r3, r1, #min; cmp r3, #span; mov r0, #0; bxhi lr; ldr r1, =mask; mov r2, #1; tst r1, r2, lsl r3; movne r0, r2; bx lr`): mwcc generates this exact sequence from a direct boolean `||` return (`return (x == a || x == b || ...);`), NOT from a `switch` or `if (...) return TRUE; return FALSE;` [ie3ogres ov126/ov132].
 
 ---
 
