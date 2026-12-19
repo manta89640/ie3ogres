@@ -137,7 +137,6 @@ ie3ogre_asm += files(
     'overlay126/overlay126.s',
     'overlay131/overlay131.s',
     'overlay132/overlay132.s',
-    'overlay132/overlay132_mid.s',
     'overlay132/overlay132_tail.s',
     '2dadventurelogic.s',
     '2dgamechar.s',

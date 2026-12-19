@@ -86,3 +86,5 @@ there are many ways to contribute to this project:
 - `src/match/CUtilGameTacticsAndHelper.cpp` (`overlay132`): 79 of 85 functions under `NONMATCHING` (6/85 matched 100% in pure C++: `setBallTrailVisible`, `isTacticsActive`, `getTeamTacticsContext`, `setTeamTacticsSlot`, `getTeamTacticsSlot`, `clearTeamTactics`).
 
 - `src/match/CUtilGameScriptEvents.cpp` (`overlay132`): 79 of 79 match script event condition/command handlers under `NONMATCHING`. Completes 100% of `overlay132_tail.s` `.text`.
+
+- `CUtilGame::isUnitFacingNearBall` (`src/match/PlayerMovementSpeed.cpp`, `overlay132`): MWCC merges the two `ldr`s from `ballPos` into `ldmia r4, {r2, r3}` instead of separate `ldr r0, [r4, #4]` / `ldr r1, [r4]`. Removes `overlay132_mid.s` and completes 100% of `overlay132` `.text`.

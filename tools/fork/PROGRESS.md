@@ -93,3 +93,4 @@
 | 2026-12-19 | overlay132/overlay132_tail.s (Ball Launch Events & Unit Think Actions — 80 funcs) | match: **9/80 pure C++**, 71 under NONMATCHING | decompile CUtilGameThinkActions.cpp |
 | 2026-12-19 | overlay132/overlay132_tail.s (CMatchCollisionHelper, Tactics & Script Conditions — 85 funcs) | match: **6/85 pure C++**, 79 under NONMATCHING | decompile CUtilGameTacticsAndHelper.cpp |
 | 2026-12-19 | overlay132/overlay132_tail.s (Match Script Event Handlers — FINAL 79 `.text` funcs) | match: 79 under NONMATCHING; **`overlay132_tail.s` `.text` 100% complete** | decompile CUtilGameScriptEvents.cpp |
+| 2026-12-19 | overlay132/overlay132_mid.s (`isUnitFacingNearBall` — FINAL `.text` func of `overlay132`) | match: moved to `PlayerMovementSpeed.cpp` (NONMATCHING due to `ldmia` merge), removed `overlay132_mid.s`; **`overlay132` `.text` 100% complete!** | decompile overlay132_mid.s into PlayerMovementSpeed.cpp |
