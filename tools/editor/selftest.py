@@ -14,7 +14,7 @@ EDITOR = Path(__file__).resolve().parent
 sys.path.insert(0, str(EDITOR))
 
 import animation  # noqa: E402
-from nitro import api as nitro_api, motion, nitro, nsbca  # noqa: E402
+from nitro import api as nitro_api, author, motion, nitro, nsbca  # noqa: E402
 from actscript import build as act_build, ssd, text  # noqa: E402
 from actscript.store import Store  # noqa: E402
 from gamedata import ROOT, GameData  # noqa: E402
@@ -155,6 +155,15 @@ def check_act_scripts(temp: Path):
     print("ok: act.pkb and act.pkh rebuild byte-identical to the original game files (LZ10 included)")
 
 
+def check_authored_scales():
+    scales = [[1.0, 0.5, 0.0], [1.0, 2.0, 1.0]]
+    data = author.build_nsbca("scale", 2, [{"s": scales}])
+    x, y, z = nsbca.parse(data)["anims"][0]["nodes"][0]["s"]
+    assert x["const"] == [4096, 4096]
+    assert y["values"] == [[2048, 8192], [8192, 2048]]
+    assert z["values"] == [[0, 0], [4096, 4096]]
+
+
 def check_motion_editing():
     """Every stored rotation decodes to a rotation matrix and re-encodes to it; a re-encoded motion keeps its poses."""
     worst, count = 0.0, 0
@@ -206,6 +215,7 @@ def main():
     check_ctb()
     check_nsbca()
     check_nitro_dicts()
+    check_authored_scales()
     check_motion_editing()
     with tempfile.TemporaryDirectory() as temp:
         check_act_scripts(Path(temp))

@@ -56,7 +56,7 @@ def rot_track(keys, frames, ease=smooth):
 
 
 def scale_channel(values, frames):
-    pairs = [[round(v * FX), min(0x7FFFFFFF, round(FX * FX / v)) if round(v * FX) else 0] for v in values]
+    pairs = [[round(v * FX), round(FX / v) if round(v * FX) else 0] for v in values]
     if all(p == pairs[0] for p in pairs):
         return {"const": pairs[0]}
     return {"step": 1, "lastInterp": frames - 1, "values": pairs, "fx16": False}
