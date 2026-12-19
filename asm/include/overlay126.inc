@@ -40,13 +40,13 @@
 .public FX_SinCosTable_
 .public _Z18GetOpponentTeamIdxP4Unit
 .public _ZN9CUtilGame15getPkGoalkeeperEi
-.public _ZN9CUtilGame19calcPassTargetErrorEP4Unit
+.public _ZN9CUtilGame20canUnitShootToTargetEP4Unitlllli
 .public _ZN9CUtilGame22getTeamShootChainStateEi
 .public _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll
 .public _ZN11CLogicThink18getShootCommandIdxEP4Unit
 .public _ZN9CUtilGame22setTeamShootChainStateEii
 .public _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi
-.public _ZN9CUtilGame20calcPassFlightFramesEll
+.public _ZN9CUtilGame24canUnitInterceptGoalShotEP4Unitll
 .public _ZN9CUtilGame24isPkKeeperGuaranteedSaveEi
 .public _ZN9CUtilGame19calcShootCurveAngleEv
 .public gBall
@@ -54,7 +54,7 @@
 .public _Z20GetOpponentPitchSideP4Unit
 .public _ZN9CUtilGame12getGoalLineYEil
 .public FX_Atan2Idx
-.public _ZN9CUtilGame19calcBallLaunchSpeedElltliii
+.public _ZN9CUtilGame19calcBallLaunchSpeedElltlihi
 .public _ZN6Random5RandBEm
 .public _ZN9CUtilGame18updateBallSpinRateEv
 .public _ZN9CUtilGame17calcFieldDistanceEPvS0_
@@ -74,7 +74,7 @@
 .public _ZN9CUtilGame21isMatchStoppedOrEventEv
 .public _ZN9CUtilGame19setBallTrailVisibleEi
 .public _ZN9CUtilGame14calcApproxDistEll
-.public _ZN9CUtilGame20calcThrowInArcParamsEll
+.public _ZN9CUtilGame19calcPassErrorRadiusEP4Unitli
 .public _ZN9CUtilGame18calcExactCoordDistEllll
 .public _ZN9CUtilGame20clampTargetToPitchXYEP8FieldPos
 .public _Z18CalcAngleDiffShorttt
@@ -87,7 +87,7 @@
 .public _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit
 .public _ZN9CUtilGame18getUnitKickAccuracyEP4Unit
 .public g3DFieldSprite
-.public _ZN9CUtilGame21calcShootLaunchParamsEll
+.public _ZN9CUtilGame19calcBallFlightRangeEltlh
 .public _ZN6Random5RandAEm
 .public _ZN12CBallPhysics13getStepLengthEv
 .public _Z17FieldRectContainsPK9FieldRectPK8FieldPos
@@ -131,7 +131,7 @@
 .public _ZN9CUtilGame20shouldPlayTrapMotionEi
 .public _ZN4Unit14getThinkActionEv
 .public _ZN4Unit10isAwaySideEv
-.public _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+.public _ZN9CUtilGame18isAwayClearAllowedEv
 .public _ZN9CUtilGame17resetMatchRecordsEv
 .public _ZN9CUtilGame18getEventPacketDataEi
 .public _ZN9CUtilGame19onShootChainTriggerEP4Unit

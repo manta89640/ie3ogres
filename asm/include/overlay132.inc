@@ -136,7 +136,7 @@
 .public _ZN9CUtilGame17launchThrowInBallEv
 .public _Z17FieldRectContainsPK9FieldRectPK8FieldPos
 .public _ZN9CUtilGame16calcMaxBallSpeedEP4Uniti
-.public FUN_020401b8
+.public _Z18SolveQuadraticFx32llli
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public memcpy
 .public _ZN11CLogicThink20isWirelessBattleHostEv

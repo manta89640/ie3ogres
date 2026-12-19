@@ -36,9 +36,9 @@
 .public FUN_ov132_0213fa08
 .public FUN_ov132_0213fa80
 .public FUN_ov132_0213fb08
-.public FUN_ov132_0214044c
-.public FUN_ov132_0214067c
-.public FUN_ov132_021407dc
+.public _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
+.public _ZN9CUtilGame25findBestClearDirectionPosEP4UnitP8FieldPosil
+.public _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 .public _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll
 .public _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
 .public _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
@@ -1604,7 +1604,7 @@ FUN_ov132_02142b18: ; 0x02142B18
 	cmp r0, #0
 	beq _02142B50
 	mov r0, r7
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	addeq sp, sp, #0x14
 	moveq r0, #0
@@ -3861,8 +3861,8 @@ _ZN9CUtilGame17getMatchCalcParamEi: ; 0x021448A8
 _021448C4: .word gLogicThink
 	arm_func_end _ZN9CUtilGame17getMatchCalcParamEi
 
-	arm_func_start FUN_ov132_021448c8
-FUN_ov132_021448c8: ; 0x021448C8
+	arm_func_start _ZN9CUtilGame21getGoalkeeperFieldPosEi
+_ZN9CUtilGame21getGoalkeeperFieldPosEi: ; 0x021448C8
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	bl _ZN9CUtilGame15getPkGoalkeeperEi
@@ -3874,10 +3874,10 @@ FUN_ov132_021448c8: ; 0x021448C8
 	mov r2, #0
 	bl FUN_ov132_021430b4
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov132_021448c8
+	arm_func_end _ZN9CUtilGame21getGoalkeeperFieldPosEi
 
-	arm_func_start _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
-_ZN9CUtilGame19getActiveUnitRadiusEP4Unit: ; 0x021448F4
+	arm_func_start _ZN9CUtilGame18isAwayClearAllowedEv
+_ZN9CUtilGame18isAwayClearAllowedEv: ; 0x021448F4
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	bl _ZN9CUtilGame14getBallZoneIdxEv
@@ -3910,7 +3910,7 @@ _0214495C:
 	ldmfd sp!, {r4, r5, r6, pc}
 _02144964: .word gLogicThink
 _02144968: .word gBall
-	arm_func_end _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	arm_func_end _ZN9CUtilGame18isAwayClearAllowedEv
 
 	arm_func_start FUN_ov132_0214496c
 FUN_ov132_0214496c: ; 0x0214496C
@@ -10392,7 +10392,7 @@ _02149FF4:
 	cmp r0, #0
 	beq _0214A030
 	mov r0, r7
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	bne _0214A030
 	cmp r6, #0
@@ -10474,7 +10474,7 @@ _0214A128:
 	add r3, sp, #0x10
 	mov r0, r7
 	mov r2, r6
-	bl FUN_ov132_0214044c
+	bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
 	cmp r0, #0
 	bne _0214A16C
 	mov r0, #0x6e000
@@ -10483,7 +10483,7 @@ _0214A128:
 	mov r0, r7
 	mov r2, r6
 	mov r3, #1
-	bl FUN_ov132_0214067c
+	bl _ZN9CUtilGame25findBestClearDirectionPosEP4UnitP8FieldPosil
 _0214A16C:
 	mov r0, r7
 	bl _ZN9CUtilGame14getBallZoneIdxEv
@@ -11298,7 +11298,7 @@ _0214AC64:
 	mov r0, r10
 	mov r1, r7
 	add r2, sp, #0xc
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	mov r2, r5
 	mov r0, r7
 	add r1, r7, #4
@@ -13548,7 +13548,7 @@ _0214CD5C:
 	ldr r2, [r0, #0x84]
 	mov r0, r9
 	mov r1, r6
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	b _0214D050
 _0214CD78:
 	ldr r0, [r8, #0x88]
@@ -15739,8 +15739,8 @@ FUN_ov132_0214ec84: ; 0x0214EC84
 _0214ECD0: .word gGameData
 	arm_func_end FUN_ov132_0214ec84
 
-	arm_func_start FUN_ov132_0214ecd4
-FUN_ov132_0214ecd4: ; 0x0214ECD4
+	arm_func_start _ZN9CUtilGame17isCoordInGoalAreaElli
+_ZN9CUtilGame17isCoordInGoalAreaElli: ; 0x0214ECD4
 	cmp r3, #0
 	bne _0214ECF4
 	ldr r3, _0214ED30 ; =0x0209A83C
@@ -15770,7 +15770,7 @@ _0214ED28:
 	bx lr
 _0214ED30: .word gGoalAreaHome
 _0214ED34: .word gGoalAreaAway
-	arm_func_end FUN_ov132_0214ecd4
+	arm_func_end _ZN9CUtilGame17isCoordInGoalAreaElli
 
 	arm_func_start FUN_ov132_0214ed38
 FUN_ov132_0214ed38: ; 0x0214ED38
@@ -17774,7 +17774,7 @@ _ZN9CUtilGame16onBallOutOfBoundsEv: ; 0x02150990
 	cmp r0, #0
 	beq _021509D4
 	mov r0, r9
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	bne _021509D4
 	ldrsh r1, [r8, #0x94]
@@ -17823,7 +17823,7 @@ _021509D4:
 	mov r1, r8
 	mov r3, r4
 	str r5, [sp]
-	bl FUN_ov132_0214067c
+	bl _ZN9CUtilGame25findBestClearDirectionPosEP4UnitP8FieldPosil
 	ldr r1, _02150AF4 ; =0x0209A2C0
 	mov r0, r9
 	ldr r1, [r1, #0x30]
@@ -17964,7 +17964,7 @@ _02150C4C:
 	mov r0, r6
 	mov r1, r5
 	str r8, [sp]
-	bl FUN_ov132_0214044c
+	bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
 	cmp r0, #0
 	bne _02150CA0
 _02150C80:
@@ -20076,7 +20076,7 @@ _02152A30:
 	mov r2, r7
 	mov r3, r6
 	str r8, [sp]
-	bl FUN_ov132_0214044c
+	bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
 	cmp r0, #0
 	beq _02152AB4
 	mov r0, #0
@@ -20096,7 +20096,7 @@ _02152AB4:
 	mov r2, r7
 	mov r3, r6
 	str r12, [sp]
-	bl FUN_ov132_0214044c
+	bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
 	cmp r0, #0
 	beq _02152B00
 	mov r0, #0
@@ -20534,7 +20534,7 @@ FUN_ov132_02153058: ; 0x02153058
 	cmp r0, #0
 	beq _021530A0
 	mov r0, r6
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	bne _021530A8
 _021530A0:
@@ -20761,7 +20761,7 @@ _021533B4:
 _021533CC:
 	mov r0, r5
 	mov r6, #0
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	beq _02153584
 	mov r0, r5
@@ -20978,7 +20978,7 @@ _02153684:
 	ldr r3, [r7, #0x84]
 	mov r0, r5
 	mov r2, r1
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 _02153718:
 	mov r0, #0
 	str r0, [sp]
@@ -21051,7 +21051,7 @@ FUN_ov132_02153744: ; 0x02153744
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0215381C:
 	mov r0, r5
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	beq _021539C0
 	mov r0, r5
@@ -21300,7 +21300,7 @@ _02153AEC:
 	ldr r2, [r0, #0x84]
 	mov r0, r5
 	mov r1, r10
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 _02153BE0:
 	mov r0, #0
 	str r0, [sp]
@@ -21385,7 +21385,7 @@ _02153CE4:
 	add sp, sp, #0x2c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02153D14:
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	beq _02153E68
 	mov r0, r8
@@ -21667,7 +21667,7 @@ _0215411C:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02154134:
 	mov r0, r5
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	beq _021542E8
 	mov r0, r5
@@ -21951,7 +21951,7 @@ FUN_ov132_02154494: ; 0x02154494
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02154568:
 	mov r0, r5
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	beq _0215472C
 	mov r0, r5
@@ -22190,7 +22190,7 @@ _02154858:
 	mov r0, r5
 	mov r1, r6
 	mov r2, r6
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 _02154904:
 	mov r0, #0
 	str r0, [sp]
@@ -22274,7 +22274,7 @@ _02154A04:
 	add sp, sp, #0x2c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02154A34:
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	beq _02154C70
 	mov r0, r5
@@ -22589,7 +22589,7 @@ _02154EA8:
 	add sp, sp, #0x2c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02154EDC:
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	beq _02155024
 	mov r0, r10
@@ -22869,7 +22869,7 @@ _021552C4:
 	ldr r3, [r4, #0x84]
 	mov r0, r10
 	mov r1, r6
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	mov r0, #0x20000
 	str r0, [sp]
 	ldr r0, _021555D0 ; 0x02099EF0
@@ -22931,7 +22931,7 @@ _0215537C:
 	ldr r2, [r0, #0x84]
 	add r1, sp, #0x28
 	mov r0, r10
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	strb r6, [sp, #0x14]
 _021553F8:
 	ldrb r0, [sp, #0x14]
@@ -23020,7 +23020,7 @@ _021554B4:
 	mov r0, r10
 	mov r1, r7
 	mov r3, r4
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	mov r0, #0x20000
 	str r0, [sp]
 	ldr r0, _021555D0 ; 0x02099EF0
@@ -23182,7 +23182,7 @@ _02155724:
 	ldr r2, [r0, #0x84]
 	mov r0, r9
 	mov r1, r5
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 _021557B0:
 	mov r0, #0
 _021557B4:
@@ -23347,7 +23347,7 @@ _0215598C:
 	ldr r2, [r0, #0x84]
 	add r1, sp, #0x20
 	mov r0, r8
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	strb r4, [sp, #0x14]
 _02155A18:
 	ldrb r0, [sp, #0x14]
@@ -23488,7 +23488,7 @@ _02155BF4:
 	ldr r3, [r4, #0x84]
 	mov r0, r10
 	mov r1, r11
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	mov r0, #0x20000
 	str r0, [sp]
 	ldr r0, _02155EF0 ; 0x02099EF0
@@ -23550,7 +23550,7 @@ _02155C9C:
 	ldr r2, [r0, #0x84]
 	add r1, sp, #0x28
 	mov r0, r10
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	strb r6, [sp, #0x14]
 _02155D18:
 	ldrb r0, [sp, #0x14]
@@ -23639,7 +23639,7 @@ _02155DD4:
 	mov r0, r10
 	mov r1, r7
 	mov r3, r4
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	mov r0, #0x20000
 	str r0, [sp]
 	ldr r0, _02155EF0 ; 0x02099EF0
@@ -23816,7 +23816,7 @@ _021560E4:
 	mov r0, r8
 	mov r2, r1
 _021560FC:
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 _02156100:
 	ldrb r0, [sp, #0x14]
 	cmp r0, #0
@@ -24009,7 +24009,7 @@ _0215633C:
 	ldr r2, [r0, #0x84]
 	add r1, sp, #0x20
 	mov r0, r8
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	strb r4, [sp, #0x14]
 	b _021563E4
 _021563E0:
@@ -24175,7 +24175,7 @@ _021565BC:
 	ldr r2, [r0, #0x84]
 	add r1, sp, #0x20
 	mov r0, r8
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	b _021566BC
 _02156648:
 	mov r0, r5
@@ -24206,7 +24206,7 @@ _0215669C:
 	ldr r3, [r5, #0x84]
 	mov r0, r8
 	mov r2, r1
-	bl FUN_ov132_021407dc
+	bl _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i
 	mov r4, #0
 _021566BC:
 	strb r4, [sp, #0x14]
@@ -24737,7 +24737,7 @@ FUN_ov132_02156dbc: ; 0x02156DBC
 	mov r4, r1
 	mov r8, r2
 	mov r7, #0
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	addeq sp, sp, #0x18
 	moveq r0, r7
@@ -24807,7 +24807,7 @@ FUN_ov132_02156eb4: ; 0x02156EB4
 	cmp r0, #0
 	beq _02156EEC
 	mov r0, r6
-	bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+	bl _ZN9CUtilGame18isAwayClearAllowedEv
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	moveq r0, #0
@@ -24827,7 +24827,7 @@ _02156EEC:
 	mov r1, r5
 	mov r2, r4
 	str r12, [sp]
-	bl FUN_ov132_0214067c
+	bl _ZN9CUtilGame25findBestClearDirectionPosEP4UnitP8FieldPosil
 	cmp r0, #0
 	beq _02156F50
 	mov r0, r6
@@ -24950,7 +24950,7 @@ _021570B4:
 	mov r2, r11
 	mov r3, r5
 	str r6, [sp]
-	bl FUN_ov132_0214044c
+	bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
 	cmp r0, #0
 	bne _02157104
 	orr r0, r6, #0x200
@@ -24960,7 +24960,7 @@ _021570B4:
 	mov r2, r11
 	mov r3, r5
 	str r6, [sp]
-	bl FUN_ov132_0214044c
+	bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
 _02157104:
 	cmp r0, #0
 	beq _02157134

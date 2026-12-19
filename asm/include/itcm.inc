@@ -215,7 +215,7 @@
 .public _ZN9CUtilGame12getGoalLineYEil
 .public _ZN9CUtilGame16getUnitPassRangeEP4Unit
 .public _ZN9CUtilGame15getPkGoalkeeperEi
-.public _ZN9CUtilGame19calcPassTargetErrorEP4Unit
+.public _ZN9CUtilGame20canUnitShootToTargetEP4Unitlllli
 .public _Z21GetUnitPitchSideByIdxi
 .public _ZN12CDistanceMap15distanceBetweenEP7VecFx32S1_
 .public _ZN12CDistanceMap20distanceBetweenUnitsEP4UnitS1_

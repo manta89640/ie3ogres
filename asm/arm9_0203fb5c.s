@@ -472,8 +472,8 @@ _020401B0: .word unk_0209A884
 _020401B4: .word gPkSpotPos
 	arm_func_end _Z13GetGoalCenteri
 
-	arm_func_start FUN_020401b8
-FUN_020401b8: ; 0x020401B8
+	arm_func_start _Z18SolveQuadraticFx32llli
+_Z18SolveQuadraticFx32llli: ; 0x020401B8
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r3
 	rsb r3, r0, #0
@@ -551,7 +551,7 @@ _020402CC:
 	mov r1, r4, lsl #1
 	bl FX_Div
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_020401b8
+	arm_func_end _Z18SolveQuadraticFx32llli
 
 	arm_func_start FUN_020402dc
 FUN_020402dc: ; 0x020402DC

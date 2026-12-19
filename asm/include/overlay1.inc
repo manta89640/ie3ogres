@@ -476,7 +476,7 @@
 .public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public _ZN9CUtilGame17setShootTargetPosEll
 .public FUN_ov132_021452f8
-.public _ZN9CUtilGame19calcPassTargetErrorEP4Unit
+.public _ZN9CUtilGame20canUnitShootToTargetEP4Unitlllli
 .public _ZN4Unit20getActiveWirelessAidEv
 .public _ZN9CUtilGame15stopAndFaceBallEP4Unit
 .public _ZN11CLogicThink17getTacticsCmdInfoEm

@@ -45,7 +45,7 @@ void _ZN9CUtilGame18onPassInterceptedEP4Unit(void);
 void _ZN9CUtilGame18triggerShootBattleEP4UnitS1_(void);
 void _ZN9CUtilGame19calcBallNextStepPosEP9BallStatePlS2_(void);
 void _ZN9CUtilGame18checkBallGoalCrossElllP8FieldPosi(void);
-void _ZN9CUtilGame19getActiveUnitRadiusEP4Unit(void);
+void _ZN9CUtilGame18isAwayClearAllowedEv(void);
 void _ZN9CUtilGame19getMatchRuleTargetXEi(void);
 void _ZN9CUtilGame19getMatchRuleTargetYEi(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
@@ -1125,7 +1125,7 @@ pickup_L43:
     cmp r0, #0
     beq pickup_L44
     mov r0, r4
-    bl _ZN9CUtilGame19getActiveUnitRadiusEP4Unit
+    bl _ZN9CUtilGame18isAwayClearAllowedEv
     cmp r0, #0
     bne pickup_L44
     cmp r8, #2

@@ -194,6 +194,23 @@ public:
     int getBasicCommands(Unit *unit, int mode, BOOL isDefense, BOOL allowSpecial, int *outCmds);
     BOOL canUnitUseCommand(Unit *unit, Unit *opponent, int cmdId, int mode, BOOL isDefense, BOOL isFever, int *outFailReason, BOOL restrictLongShoot);
     BOOL isUnitInLongShootRange(Unit *unit, fx32 x, fx32 y);
+    BOOL findBestPassTarget(Unit *unit, FieldPos *outPos, int *outUnitIdx, u16 *unitIds, int count, u32 flags);
+    BOOL findFreeTeammatePos(Unit *unit, FieldPos *outPos, int *outUnitIdx, u32 flags);
+    BOOL findFreeOpponentPos(Unit *unit, FieldPos *outPos, int *outUnitIdx);
+    int evalClearDirectionScore(Unit *unit, u16 angle);
+    BOOL findBestClearDirectionPos(Unit *unit, FieldPos *outPos, int unusedMode, fx32 dist);
+    void lerpFieldPosPercent(FieldPos *out, FieldPos *from, FieldPos *to, int percent);
+    void offsetPosByAngle(FieldPos *origin, u16 angle, fx32 dist, FieldPos *out);
+    BOOL canUnitShootToTarget(Unit *unit, fx32 x, fx32 y, fx32 targetX, fx32 targetY, BOOL ignoreRange);
+    BOOL canUnitInterceptGoalShot(Unit *unit, fx32 targetX, fx32 targetY);
+    BOOL offsetPosBehindAngle(FieldPos *origin, u16 angle, fx32 dist, FieldPos *out);
+    fx32 calcBallLandingPos(BallState *ball, FieldPos *outPos);
+    fx32 calcBallFlightRange(fx32 speed, u16 elevAngle, fx32 zDelta, u8 pickMax);
+    fx32 calcMaxBallRange(fx32 speed);
+    fx32 calcPassErrorRadius(Unit *unit, fx32 dist, int groundType);
+    FieldPos *getGoalkeeperFieldPos(int teamIdx);
+    BOOL isCoordInGoalArea(fx32 x, fx32 y, int sideIdx);
+    BOOL isAwayClearAllowed(void);
     fx32 getUnitPassRange(Unit *unit);
     fx32 getHomePassRange(void);
     fx32 getAwayPassRange(void);
@@ -254,7 +271,7 @@ public:
     void launchCornerKickBall(void);
     void launchGoalKickBall(void);
     void setupShootRecordNow(Unit *shooter, Unit *keeper, ShootRecord *rec);
-    fx32 calcBallLaunchSpeed(fx32 dx, fx32 dy, u16 elevAngle, fx32 startZ, int arg5, int arg6, int arg7);
+    fx32 calcBallLaunchSpeed(fx32 dx, fx32 dy, u16 elevAngle, fx32 startZ, int arg5, u8 arg6, int arg7);
     int getTeamOnPitchSide(int sideIdx);
     void onBallStopped(void);
     void setBallBounceFlag(int flag);
@@ -681,6 +698,7 @@ void NotifyMatchBallEvent(int eventType);
 BOOL IsPosInGoalNet(fx32 x, fx32 y, fx32 z);
 u16 ReflectAngleHorizontal(u16 angle, int mode);
 int AngleToDiagonalDirection(u16 angle);
+fx32 SolveQuadraticFx32(fx32 a, fx32 b, fx32 c, BOOL pickPositive);
 extern FieldPos gPkSpotPos[2];
 
 class CUtilLogic

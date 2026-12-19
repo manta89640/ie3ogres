@@ -25495,7 +25495,7 @@ _020D28CC:
 	ldr r2, [r3, #0x20]
 	ldr r0, [r6]
 	ldr r3, [r3, #0x24]
-	bl _ZN9CUtilGame19calcPassTargetErrorEP4Unit
+	bl _ZN9CUtilGame20canUnitShootToTargetEP4Unitlllli
 	cmp r0, #0
 	beq _020D29A8
 _020D2950:

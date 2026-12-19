@@ -81,6 +81,7 @@ ie3ogre_cpp += files(
     'match/CLogicThinkRoster.cpp',
     'match/BallPhysics.cpp',
     'match/CUtilGameBallLaunch.cpp',
+    'match/CUtilGameBallArc.cpp',
     'match/CUtilGameBallParams.cpp',
     'match/CUtilGameBallStep.cpp',
     'match/CUtilGameBallUpdate.cpp',

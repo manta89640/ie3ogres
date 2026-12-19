@@ -3550,7 +3550,7 @@ _01FFB77C:
 	ldr r3, [sp, #0x14]
 	mov r0, r10
 	stmia sp, {r5, r6, r9}
-	bl _ZN9CUtilGame19calcPassTargetErrorEP4Unit
+	bl _ZN9CUtilGame20canUnitShootToTargetEP4Unitlllli
 	cmp r0, #0
 	beq _01FFB8F8
 _01FFB7B0:

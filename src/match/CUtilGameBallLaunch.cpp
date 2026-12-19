@@ -62,22 +62,22 @@ void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN9CUtilGame18getUnitKickAccuracyEP4Unit(void);
 void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
 void _ZN9CUtilGame18updateBallSpinRateEv(void);
-void _ZN9CUtilGame19calcBallLaunchSpeedElltliii(void);
+void _ZN9CUtilGame19calcBallLaunchSpeedElltlihi(void);
 void _ZN9CUtilGame19calcBallNextStepPosEP9BallStatePlS2_(void);
-void _ZN9CUtilGame19calcPassTargetErrorEP4Unit(void);
+void _ZN9CUtilGame20canUnitShootToTargetEP4Unitlllli(void);
 void _ZN9CUtilGame19calcShootCurveAngleEv(void);
 void _ZN9CUtilGame18checkBallGoalCrossElllP8FieldPosi(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
 void _ZN9CUtilGame19notifyBallKickEventEi(void);
 void _ZN9CUtilGame19setBallTrailVisibleEi(void);
-void _ZN9CUtilGame20calcPassFlightFramesEll(void);
-void _ZN9CUtilGame20calcThrowInArcParamsEll(void);
+void _ZN9CUtilGame24canUnitInterceptGoalShotEP4Unitll(void);
+void _ZN9CUtilGame19calcPassErrorRadiusEP4Unitli(void);
 void _ZN9CUtilGame20clampTargetToPitchXYEP8FieldPos(void);
 void _ZN9CUtilGame19handleBallGoalCrossEP9BallStatePlS2_ii(void);
 void _ZN9CUtilGame20isBallPassGroundTypeEi(void);
 void _ZN9CUtilGame20updateBallTargetMarkEv(void);
-void _ZN9CUtilGame21calcShootLaunchParamsEll(void);
+void _ZN9CUtilGame19calcBallFlightRangeEltlh(void);
 void _ZN9CUtilGame21checkBallPhysicsBoundEP9BallStatellPv(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame21isBallAboveHeadHeightEl(void);
@@ -131,7 +131,7 @@ asm void CUtilGame::calcPassInterceptPoint(void)
     mov r10, r0
     ldmia r11, {r2, r3}
     mov r9, r1
-    bl _ZN9CUtilGame19calcPassTargetErrorEP4Unit
+    bl _ZN9CUtilGame20canUnitShootToTargetEP4Unitlllli
     cmp r0, #0
     mov r0, r10
     mov r1, r7
@@ -227,7 +227,7 @@ p0_L3:
     mov r0, r10
     mov r1, r9
     mov r2, r8
-    bl _ZN9CUtilGame20calcPassFlightFramesEll
+    bl _ZN9CUtilGame24canUnitInterceptGoalShotEP4Unitll
     cmp r0, #0
     beq p0_L4
     mov r0, r9
@@ -419,7 +419,7 @@ asm void CUtilGame::launchPassBall(void)
     ldrh r3, [r4]
     mov r0, r7
     mov r1, r6
-    bl _ZN9CUtilGame19calcBallLaunchSpeedElltliii
+    bl _ZN9CUtilGame19calcBallLaunchSpeedElltlihi
     str r0, [r5]
     b p1_L16
 p1_L0:
@@ -452,7 +452,7 @@ p1_L1:
     mov r0, r7
     mov r1, r6
     mov r3, r8
-    bl _ZN9CUtilGame19calcBallLaunchSpeedElltliii
+    bl _ZN9CUtilGame19calcBallLaunchSpeedElltlihi
     cmp r0, #0
     ble p1_L2
     cmp r0, r11
@@ -500,7 +500,7 @@ p1_L5:
     mov r0, r7
     mov r1, r6
     mov r3, r8
-    bl _ZN9CUtilGame19calcBallLaunchSpeedElltliii
+    bl _ZN9CUtilGame19calcBallLaunchSpeedElltlihi
     cmp r0, #0
     ble p1_L6
     cmp r0, r11
@@ -548,7 +548,7 @@ p1_L9:
     mov r1, r6
     add r2, r2, #0xa000
     mov r3, r8
-    bl _ZN9CUtilGame19calcBallLaunchSpeedElltliii
+    bl _ZN9CUtilGame19calcBallLaunchSpeedElltlihi
     cmp r0, #0
     ble p1_L10
     cmp r0, r11
@@ -1281,7 +1281,7 @@ p8_L4:
     mov r0, r10
     mov r1, r4
     mov r3, r7
-    bl _ZN9CUtilGame20calcThrowInArcParamsEll
+    bl _ZN9CUtilGame19calcPassErrorRadiusEP4Unitli
     mov r1, r5, lsl #0x10
     mov r1, r1, lsr #0x10
     mov r1, r1, asr #4
@@ -1901,7 +1901,7 @@ asm void CUtilGame::launchBall(BallState *ball, Unit *unit, fx32 speed, u16 angl
     ldr r0, [sp, #4]
     mov r1, r8
     mov r2, r2, lsr #0x10
-    bl _ZN9CUtilGame21calcShootLaunchParamsEll
+    bl _ZN9CUtilGame19calcBallFlightRangeEltlh
     mov r1, r7, asr #4
     mov r1, r1, lsl #1
     add r2, r1, #1
