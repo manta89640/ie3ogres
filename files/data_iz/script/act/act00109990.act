@@ -4,7 +4,7 @@ function 1, 4097 {
     fade_out 1
     op_304a 109990
     op_3047
-    load_se_bank 2, "3D_034"
+    load_se_bank 2, "3D_999"
     if eq(op_4003(L1), 2) {
         op_3074 5
     }
@@ -25,7 +25,7 @@ function 1, 4097 {
     load_effect 3, 11
     set_effect_pos 3, 0.0, 0.0, 0.0
     setup_begin &
-    load_sprite 0, "mbv_c004"
+    load_sprite 0, "mbv_c465"
     set_sprite_pos 0, 360, 162
     show_sprite 0, 1
     op_3087 0, 50, 0
@@ -34,24 +34,30 @@ function 1, 4097 {
     nameplate_create 0, L1, L3
     nameplate_show 1
     setup_end &
-    set &L2, sub(op_4005("06_cm"), 16)
+    set &L2, sub(op_4005("07_cm"), 16)
     fade_in 1 &
-    play_se 2, 415 &
     timeline 0 {
         at_frame 0 {
             play_player_clip L1, 0, "00_at_s0" &
             play_ball_clip 0, "00_bl" &
             op_3048 "00_cm" &
         }
-        at_frame 36 {
-            move_sprite 0, 128, 162, 18
+        at_frame 44 {
+            play_se 2, 1 &
         }
     }
     timeline 0 {
         at_frame 0 {
             play_player_clip L1, 0, "01_at_s0" &
             play_ball_clip 0, "01_bl" &
+            play_effect_clip 1, "01_ef", 2 &
             op_3048 "01_cm" &
+        }
+        at_frame 28 {
+            play_se 2, 2 &
+        }
+        at_frame 30 {
+            move_sprite 0, 128, 162, 14
         }
     }
     timeline 0 {
@@ -60,6 +66,15 @@ function 1, 4097 {
             play_ball_clip 0, "02_bl" &
             play_effect_clip 1, "02_ef", 2 &
             op_3048 "02_cm" &
+        }
+        at_frame 8 {
+            play_se 2, 3 &
+        }
+        at_frame 56 {
+            move_sprite 0, -104, 162, 14
+        }
+        at_frame 64 {
+            play_se 2, 4 &
         }
     }
     timeline 0 {
@@ -72,39 +87,58 @@ function 1, 4097 {
             op_3048 "03_cm" &
         }
         at_frame 20 {
-            fade_out 33, 2
-            fade_in 33, 10 &
+            play_se 2, 5 &
+        }
+        at_frame 22 {
+            fade_out 33, 1
+            fade_in 33, 5 &
         }
     }
     timeline 0 {
         at_frame 0 {
             play_player_clip L1, 0, "04_at_s0" &
             play_ball_clip 0, "04_bl" &
+            set_effect_mode 0, 0 &
             play_effect_clip 1, "04_ef", 2 &
             play_effect_clip 2, "04_ef", 2 &
-            play_effect_clip 3, "04_ef", 2 &
             op_3048 "04_cm" &
+            op_3077 3 &
+        }
+        at_frame 0 {
+            play_se 2, 6 &
         }
     }
     timeline 0 {
         at_frame 0 {
             play_player_clip L1, 0, "05_at_s0" &
             play_ball_clip 0, "05_bl" &
-            set_effect_mode 0, 0 &
             play_effect_clip 1, "05_ef", 2 &
             play_effect_clip 2, "05_ef", 2 &
             play_effect_clip 3, "05_ef", 2 &
             op_3048 "05_cm" &
         }
-        at_frame 10 {
-            move_sprite 0, -104, 162, 14
+        at_frame 44 {
+            play_se 2, 7 &
         }
     }
     timeline 0 {
         at_frame 0 {
             play_player_clip L1, 0, "06_at_s0" &
             play_ball_clip 0, "06_bl" &
+            play_effect_clip 1, "06_ef", 2 &
+            play_effect_clip 2, "06_ef", 2 &
+            play_effect_clip 3, "06_ef", 2 &
             op_3048 "06_cm" &
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "07_at_s0" &
+            play_ball_clip 0, "07_bl" &
+            op_3048 "07_cm" &
+        }
+        at_frame 24 {
+            play_se 2, 8 &
         }
         at_frame L2 {
             fade_out 1

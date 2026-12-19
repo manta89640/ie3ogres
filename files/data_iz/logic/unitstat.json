@@ -840,7 +840,7 @@
         245,
         93,
         169,
-        173,
+        169,
         245,
         93,
         169
@@ -848,7 +848,7 @@
       "learnCmd0": 43433,
       "learnFlags0": 165,
       "learnLevel0": 60,
-      "learnCmd1": 37805,
+      "learnCmd1": 60077,
       "learnFlags1": 173,
       "learnLevel1": 86,
       "learnCmd2": 43437,
@@ -856,7 +856,7 @@
       "learnLevel2": 169,
       "learnCmd3": 46509,
       "learnFlags3": 173,
-      "learnLevel3": 189,
+      "learnLevel3": 162,
       "extra": [
         173,
         158,
