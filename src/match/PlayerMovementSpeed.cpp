@@ -9,12 +9,6 @@
 extern fx32 gMatchPhysicsConsts[];
 extern FieldPos gBallTargetPos;
 
-extern "C" {
-void _ZN9CUtilGame16hasBallTargetPosEP9BallState(void);
-void _Z18IsAngleWithinRangettt(void);
-void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
-}
-
 u16 CUtilGame::turnAngleWithSpeedCost(int curAngle, int targetAngle, fx32 *ioSpeed)
 {
     int diff = targetAngle - curAngle;
@@ -107,56 +101,19 @@ fx32 CUtilGame::updateUnitStrideSpeed(Unit *unit)
     return speed;
 }
 
-#ifdef NONMATCHING
+#pragma opt_propagation off
 BOOL CUtilGame::isUnitFacingNearBall(Unit *unit, u16 maxAngleDiff)
 {
     fx32 *ballPos = (fx32 *)&gBall;
     if (hasBallTargetPos(&gBall)) {
         ballPos = (fx32 *)&gBallTargetPos;
     }
-    fx32 dy = ballPos[1] - unit->fieldPresence->pos.y;
-    fx32 dx = ballPos[0] - unit->fieldPresence->pos.x;
-    u16 angle = FX_Atan2Idx(dy, dx);
+    fx32 ux = unit->fieldPresence->pos.x;
+    fx32 uy = unit->fieldPresence->pos.y;
+    u16 angle = FX_Atan2Idx(ballPos[1] - uy, ballPos[0] - ux);
     if (!IsAngleWithinRange(unit->fieldPresence->angle, angle, maxAngleDiff)) {
         return FALSE;
     }
     return calcFieldDistance(unit->fieldPresence, ballPos) < 0x30000;
 }
-#else
-asm BOOL CUtilGame::isUnitFacingNearBall(Unit *unit, u16 maxAngleDiff)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    ldr r4, =gBall
-    mov r6, r1
-    mov r1, r4
-    mov r7, r0
-    mov r5, r2
-    bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
-    ldr r1, [r6, #0x84]
-    cmp r0, #0
-    ldrne r4, =gBallTargetPos
-    ldr r2, [r1, #4]
-    ldr r0, [r4, #4]
-    ldr r3, [r1]
-    ldr r1, [r4]
-    sub r0, r0, r2
-    sub r1, r1, r3
-    bl FX_Atan2Idx
-    ldr r2, [r6, #0x84]
-    mov r1, r0
-    ldrh r0, [r2, #0x18]
-    mov r2, r5
-    bl _Z18IsAngleWithinRangettt
-    cmp r0, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    ldr r1, [r6, #0x84]
-    mov r0, r7
-    mov r2, r4
-    bl _ZN9CUtilGame17calcFieldDistanceEPvS0_
-    cmp r0, #0x30000
-    movlt r0, #1
-    movge r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
+#pragma opt_propagation reset
