@@ -932,7 +932,7 @@ _01FF9224:
 _01FF9288:
 	mov r0, r10
 	mov r1, r6
-	bl FUN_ov132_02142cc4
+	bl _ZN9CUtilGame24isUnitDribbleBoostActiveEP4Unit
 	cmp r0, #0
 	beq _01FF92A8
 	mov r0, r10
@@ -3245,7 +3245,7 @@ _01FFB310:
 	mov r0, r10
 	mov r1, r8
 	mov r2, r7
-	bl FUN_ov132_0214ec84
+	bl _ZN9CUtilGame26getTeamFormationPowerBonusEi
 	cmp r0, #0
 	bne _01FFB394
 _01FFB348:

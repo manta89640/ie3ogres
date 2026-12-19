@@ -229,7 +229,7 @@
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _Z12FreeCanvasesP7SCanvasi
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
-.public FUN_02073f08
+.public _Z25GetPitchConditionSpeedModi
 .public _ZN11CLogicThink21releaseMatchResourcesEv
 .public FUN_ov4_020bf8e8
 .public gWirelessSendPacket

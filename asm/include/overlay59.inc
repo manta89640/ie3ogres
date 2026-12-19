@@ -15,7 +15,7 @@
 .public gDeltaTime
 .public g3DSpriteCtrl
 .public _ZN11CLogicThink12isMiniBattleEv
-.public FUN_02073f08
+.public _Z25GetPitchConditionSpeedModi
 .public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public FUN_02050244
 .public _Z18FindActiveUnitByNoti

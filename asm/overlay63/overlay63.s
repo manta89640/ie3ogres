@@ -2642,7 +2642,7 @@ _0211C4AC:
 	cmp r8, #0
 	bne _0211C4C4
 	ldr r0, _0211C5DC ; =gLogicThink
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	bne _0211C4EC
 _0211C4C4:
@@ -3483,7 +3483,7 @@ _0211D0DC:
 	ldr r4, _0211D2E8 ; =gLogicThink
 	mov r9, r0
 	mov r0, r4
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	str r0, [sp]
 	add r0, r11, #1
 	str r0, [sp, #4]
@@ -3581,7 +3581,7 @@ _0211D27C:
 _0211D28C:
 	ldr r6, _0211D2E8 ; =gLogicThink
 	mov r0, r6
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	beq _0211D2B0
 	mov r0, r6
@@ -3641,7 +3641,7 @@ FUN_ov63_0211d2ec: ; 0x0211D2EC
 	cmp r0, #0
 	beq _0211D374
 	ldr r0, _0211D3FC ; =gLogicThink
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	beq _0211D37C
 _0211D374:
@@ -6473,7 +6473,7 @@ FUN_ov63_0211fc6c: ; 0x0211FC6C
 	ldr r8, _0211FE08 ; =gLogicThink
 	mov r9, r0
 	mov r0, r8
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	mov r2, r6
 	str r0, [sp]
 	ldr r6, [sp, #0x28]
@@ -6554,7 +6554,7 @@ _0211FDC0:
 _0211FDD0:
 	ldr r4, _0211FE08 ; =gLogicThink
 	mov r0, r4
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	beq _0211FDF4
 	mov r0, r4
@@ -6608,7 +6608,7 @@ _0211FE6C:
 	cmp r0, #0
 	beq _0211FE94
 	ldr r0, _0211FECC ; =gLogicThink
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	beq _0211FEC4
 _0211FE94:
@@ -7427,7 +7427,7 @@ _02120930:
 	orrne r1, r1, #1
 	strneh r1, [r0, #0x80]
 	ldr r0, _02120C8C ; =gLogicThink
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	beq _02120B5C
 	add r0, r10, #0x2000
@@ -8882,7 +8882,7 @@ _02121DF4:
 	cmp r0, #0
 	bne _02121E28
 	ldr r0, _02121EE0 ; =gLogicThink
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _02121E28:
@@ -8916,7 +8916,7 @@ _02121E7C:
 	cmpeq r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, _02121EE0 ; =gLogicThink
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, _02121EDC ; =gAudioPlayer
@@ -10453,7 +10453,7 @@ _0212348C: ; jump table
 	b _02123510 ; case 3
 _0212349C:
 	ldr r0, _021235EC ; =gLogicThink
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	beq _021234BC
 	ldr r0, _021235F0 ; =gAudioPlayer

@@ -17,7 +17,7 @@ void _Z16IsUnitBallHolderP4Unit(void);
 void _ZN11CLogicThink17updateUnitStaminaEP4Unit(void);
 void _ZN9CUtilGame23onSetPieceBallActivatedEv(void);
 void _ZN9CUtilGame21calcUnitTurnStepAngleEP4Unitt(void);
-void _ZN9CUtilGame19shouldUnitChaseBallEP4Unit(void);
+void _ZN9CUtilGame19shouldUnitChaseBallEi(void);
 void _ZN9CUtilGame21isBallApproachingUnitEP4Unit(void);
 void _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit(void);
 void _ZN9CUtilGame22updateUnitActionMotionEP4Unit(void);
@@ -1203,7 +1203,7 @@ uutm_L1:
     bl _ZN4Unit14getThinkActionEv
     mov r1, r0
     mov r0, r10
-    bl _ZN9CUtilGame19shouldUnitChaseBallEP4Unit
+    bl _ZN9CUtilGame19shouldUnitChaseBallEi
     cmp r0, #0
     bne uutm_L2
     mov r0, r9

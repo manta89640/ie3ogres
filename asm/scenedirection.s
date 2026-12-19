@@ -6097,7 +6097,7 @@ FUN_0203551c: ; 0x0203551C
 	mov r1, r7
 	ldr r0, [r0]
 	mov r2, #0
-	bl FUN_ov132_021430b4
+	bl _ZN9CUtilGame20getUnitFieldPosByIdxEii
 	ldrb r5, [r0, #0x1a]
 	mov r0, r7
 	bl _Z21GetUnitPitchSideByIdxi

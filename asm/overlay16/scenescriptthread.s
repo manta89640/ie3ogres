@@ -81,7 +81,7 @@
 .public strcpy
 .public strlen
 .public strcmp
-.public FUN_02073f08
+.public _Z25GetPitchConditionSpeedModi
 .public FUN_02032670
 .public FUN_02032688
 .public FUN_020326cc
@@ -380,7 +380,7 @@
 .public FUN_0204d864
 .public _s32_div_f
 .public _ZN6Random5RandAEm
-.public FUN_ov132_021430b4
+.public _ZN9CUtilGame20getUnitFieldPosByIdxEii
 .public FUN_ov131_02141b2c
 .public FUN_02044754
 .public _ZN9CUtilGame20getActiveEventRecordEv
@@ -5672,7 +5672,7 @@ _02102918:
 	streq r0, [sp, #0x40]
 _02102948:
 	ldr r0, _02102B30 ; =gLogicThink
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	beq _02102970
 	ldr r0, [sp, #0x68]
@@ -17206,7 +17206,7 @@ FUN_ov16_0210c7e0: ; 0x0210C7E0
 	ldrsh r1, [r0, #0x94]
 	ldr r0, [r2]
 	mov r2, r4
-	bl FUN_ov132_021430b4
+	bl _ZN9CUtilGame20getUnitFieldPosByIdxEii
 	mov r4, r0
 _0210C814:
 	mov r0, r4

@@ -145,7 +145,7 @@
 .public _ZN4Unit11getSaveDataEv
 .public _Z19GetUnitPositionTypeP4Unit
 .public _ZN4Unit8getSpCmdEi
-.public FUN_020722b4
+.public _Z20GetWeatherPowerBonusii
 .public _ZN6Random5RandAEm
 .public _ZN4Unit10getElementEv
 .public _ZN11CLogicThink11getTeamInfoEi
@@ -157,7 +157,7 @@
 .public _ZN4Unit12getCurrentStEv
 .public _ZN4Unit8getMaxStEv
 .public _ZN9CUtilGame16resetShootResultEv
-.public FUN_02073f08
+.public _Z25GetPitchConditionSpeedModi
 .public _ZN9CUtilGame24updateUnitLowStaminaFlagEP4Unit
 .public MIi_CpuCopy32
 .public FUN_020404bc

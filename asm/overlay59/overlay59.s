@@ -278,7 +278,7 @@ _0211A29C:
 	cmp r0, #0
 	beq _0211A328
 	mov r0, r4
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	beq _0211A328
 	mov r0, r4
@@ -1899,7 +1899,7 @@ FUN_ov59_0211b8ac: ; 0x0211B8AC
 	stmfd sp!, {r4, lr}
 	ldr r4, _0211B8F0 ; =gLogicThink
 	mov r0, r4
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	beq _0211B8E8
 	mov r0, r4
@@ -3846,7 +3846,7 @@ _0211D468:
 	mov r3, r4
 	bl FUN_ov16_020eeec0
 	mov r0, r6
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	beq _0211D510
 	mov r0, r6
@@ -3995,7 +3995,7 @@ _0211D6AC:
 	cmp r9, #4
 	bne _0211D6F0
 	ldr r0, _0211D6F8 ; =gLogicThink
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	beq _0211D6D0
 	ldrb r0, [r5, #0x1d]

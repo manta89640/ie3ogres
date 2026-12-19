@@ -62,7 +62,7 @@
 .public _ZN4Unit14getThinkActionEv
 .public FUN_ov132_0214a270
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
-.public FUN_ov132_02142cc4
+.public _ZN9CUtilGame24isUnitDribbleBoostActiveEP4Unit
 .public FUN_ov132_0214a708
 .public _Z20NotifyMatchBallEventi
 .public FUN_ov132_0214f7f0
@@ -206,7 +206,7 @@
 .public _ZN9CUtilGame18getThinkUnitBySlotEi
 .public _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
 .public _ZN9CUtilGame18triggerShootBattleEP4UnitS1_
-.public FUN_ov132_0214ec84
+.public _ZN9CUtilGame26getTeamFormationPowerBonusEi
 .public _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
 .public _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
 .public _Z20GetOpponentPitchSideP4Unit

@@ -3643,8 +3643,8 @@ _020722A0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_0207224c
 
-	arm_func_start FUN_020722b4
-FUN_020722b4: ; 0x020722B4
+	arm_func_start _Z20GetWeatherPowerBonusii
+_Z20GetWeatherPowerBonusii: ; 0x020722B4
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -3661,7 +3661,7 @@ FUN_020722b4: ; 0x020722B4
 	mov r1, r4
 	bl FUN_0204b20c
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_020722b4
+	arm_func_end _Z20GetWeatherPowerBonusii
 
 	arm_func_start FUN_020722f4
 FUN_020722f4: ; 0x020722F4
@@ -5951,11 +5951,11 @@ FUN_02073ef0: ; 0x02073EF0
 _02073F04: .word 0x0000FFEF
 	arm_func_end FUN_02073ef0
 
-	arm_func_start FUN_02073f08
-FUN_02073f08: ; 0x02073F08
+	arm_func_start _Z25GetPitchConditionSpeedModi
+_Z25GetPitchConditionSpeedModi: ; 0x02073F08
 	ldrb r0, [r0, #0x88c]
 	bx lr
-	arm_func_end FUN_02073f08
+	arm_func_end _Z25GetPitchConditionSpeedModi
 
 	arm_func_start _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData
 _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData: ; 0x02073F10

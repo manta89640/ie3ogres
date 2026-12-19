@@ -156,7 +156,7 @@
 .public FUN_0205dd38
 .public FUN_0205dea8
 .public FUN_0205e164
-.public FUN_ov132_021430b4
+.public _ZN9CUtilGame20getUnitFieldPosByIdxEii
 .public _Z21GetUnitPitchSideByIdxi
 .public FUN_0205e084
 .public VEC_Add

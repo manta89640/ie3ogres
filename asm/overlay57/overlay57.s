@@ -8697,7 +8697,7 @@ _02121820:
 	cmp r0, #0
 	beq _021218B4
 	mov r0, r7
-	bl FUN_02073f08
+	bl _Z25GetPitchConditionSpeedModi
 	cmp r0, #0
 	bne _021218B4
 	ldrb r1, [r5, #0x28]

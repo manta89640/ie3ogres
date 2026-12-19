@@ -243,8 +243,8 @@
 .public _Z19GetTeamByWirelessIdi
 .public _Z19IsTeamCpuControlledi
 .public FUN_ov132_02159fd8
-.public FUN_ov132_0214314c
-.public FUN_ov132_02143138
+.public _ZN9CUtilGame16startEventReplayEii
+.public _ZN9CUtilGame16abortEventReplayEv
 .public FUN_ov132_02146378
 .public FUN_ov132_021463c4
 .public FUN_ov132_02145184
@@ -337,7 +337,7 @@
 .public FUN_ov16_020f056c
 .public FUN_ov132_02152fdc
 .public FUN_ov132_02152f98
-.public FUN_ov132_021430b4
+.public _ZN9CUtilGame20getUnitFieldPosByIdxEii
 .public _ZN4Unit9isOnFieldEv
 .public _ZN9CUtilGame17findThinkUnitSlotEP4Unit
 .public _ZN4Unit12getCurrentStEv
@@ -370,7 +370,7 @@
 .public gBallTargetPos
 .public _ZN4Unit12setCurrentStEs
 .public _ZN4Unit12setCurrentTpEs
-.public FUN_ov132_0214388c
+.public _ZN9CUtilGame17recordReplayFrameEii
 .public _ZN9CUtilGame18allocEncountRecordEv
 .public _ZN6Random9SetStateAEP17MATHRandContext32
 .public FUN_ov132_02145030
@@ -588,7 +588,7 @@
 .public gFont8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN9CUtilGame19hasElementAdvantageEii
-.public FUN_ov132_02142000
+.public _ZN9CUtilGame23getUnitEffectiveElementEP4Unit
 .public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public sprintf
