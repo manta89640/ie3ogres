@@ -155,6 +155,22 @@ def check_act_scripts(temp: Path):
     print("ok: act.pkb and act.pkh rebuild byte-identical to the original game files (LZ10 included)")
 
 
+def check_models():
+    """A sample of models and effects rebuild byte for byte; a new effect model decodes back."""
+    from nitro import effectmodel, model
+
+    paths = sorted((ROOT / "files" / "data_iz" / "effect3d" / "eff").glob("*.pac/01.nsbmd"))[::25]
+    paths += sorted((ROOT / "files" / "data_iz" / "model").rglob("*.nsbmd"))[::250]
+    for path in paths:
+        data = path.read_bytes()
+        assert model.build(model.decode(data)) == data, path
+    quad = [((-1, -1, 0), (0, 1), (1, 1, 1)), ((1, -1, 0), (1, 1), (1, 1, 1)), ((1, 1, 0), (1, 0), (1, 1, 1)), ((-1, 1, 0), (0, 0), (1, 1, 1))]
+    tex = effectmodel.texture("t", 8, 8, [0] * 64, [31] * 64, [(255, 255, 255)])
+    built = effectmodel.build("e", [{"name": "p", "texture": "t", "polygons": [quad]}], [tex])
+    assert [m["name"] for m in model.decode(built)["models"]] == ["e"]
+    print(f"ok: {len(paths)} models rebuild byte-identical; a new effect model builds")
+
+
 def check_authored_scales():
     scales = [[1.0, 0.5, 0.0], [1.0, 2.0, 1.0]]
     data = author.build_nsbca("scale", 2, [{"s": scales}])
@@ -216,6 +232,7 @@ def main():
     check_nsbca()
     check_nitro_dicts()
     check_authored_scales()
+    check_models()
     check_motion_editing()
     with tempfile.TemporaryDirectory() as temp:
         check_act_scripts(Path(temp))
