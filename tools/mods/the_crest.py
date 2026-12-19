@@ -36,8 +36,8 @@ T_START, T_FINAL_STRIDE, T_PLANT, T_COCKED, T_SWING, T_CONTACT = 0.34, 0.80, 0.9
 PULSES = (T_CONTACT + 0.22, T_CONTACT + 0.46, T_CONTACT + 0.70)
 T_RELEASE = T_CONTACT + 0.9
 T_LAND = T_RELEASE + 0.36
-CUT_TIMES = [("00", T_START + 0.04, T_FINAL_STRIDE + 0.02), ("01", T_FINAL_STRIDE + 0.02, T_RELEASE + 0.04), ("02", T_RELEASE + 0.04, T_RELEASE + 0.59),
-             ("03", T_RELEASE + 0.59, T_RELEASE + 1.09)]
+CUT_TIMES = [("00", T_START + 0.04, T_FINAL_STRIDE + 0.02), ("01", T_FINAL_STRIDE + 0.02, T_RELEASE + 0.04), ("02", T_RELEASE + 0.04, T_RELEASE + 0.94),
+             ("03", T_RELEASE + 0.94, T_RELEASE + 2.24)]
 CUTS = [(nn, k(a), k(b)) for nn, a, b in CUT_TIMES]
 FRAMES = CUTS[-1][2]
 
@@ -60,7 +60,9 @@ def ball_path(t):
     if t <= T_RELEASE:
         return add3(HIT, [0.0, 0.0, drive(t)])
     a = t - T_RELEASE
-    return [0.0, HIT[1] + 10.0 * (1 - math.exp(-a / 0.5)), drive(T_RELEASE) + 110 * a + 90 * a * a]
+    rise = span(a, 0.94, 2.24)
+    height = HIT[1] + 8.0 * ease_out(a / 0.94, 2) + 16.0 * math.sin(0.8 * math.pi * rise) - 2.0 * rise
+    return [6.0 * math.sin(math.pi * rise), height, drive(T_RELEASE) + 40 * a + 60 * a * a]
 
 
 
@@ -378,8 +380,8 @@ def camera_at(t):
         j = kit.shake(t * KF, T_RELEASE * KF, 1.0, decay=3.0, length=12)
         return [1.8 + j[0], b[1] - 2.5 + j[1], 30 + 0.83 * z + j[2]], [0.0, b[1] - 0.5, z * 0.9]
     u = span(t, *CUT_TIMES[3][1:])
-    lag = 32 + 6 * u
-    return [-2.0 + 2.5 * u, max(5.0, b[1] - 2.5 - 2.5 * u), b[2] - lag], [0.0, b[1] - 1.0, b[2] + 70]
+    lag = 44 + 6 * u
+    return [-2.0 + 2.5 * u + 0.5 * b[0], 0.6 * b[1] + 4, b[2] - lag], [0.6 * b[0], 0.45 * b[1] + 7, b[2] + 70]
 
 
 def camera_roll(t):
@@ -452,6 +454,7 @@ def strike_effect(eyes):
     parts += [Part(f"ring{i}", "crest_ring", square(1.0, (1.0, 0.9, 0.6)), 13 + i) for i in range(len(rings))]
     sparks = [Part(f"spark{i}", "crest_spark", square(), 18) for i in range(8)]
     dusts = [Part(f"dust{i}", "crest_dust", square(), 19 + i % 2) for i in range(6)]
+    motes = [Part(f"mote{i}", "crest_spark", square(1.0, GOLD_TINT), 21) for i in range(14)]
     core, rays_a, rays_b = parts[:3]
     plant_x, land_x = 15.9, 11.6
     for f in range(FRAMES):
@@ -490,7 +493,16 @@ def strike_effect(eyes):
                 position = [side * (x + 3.0 * u), 1.6 + 3.4 * ease_out(u, 2), z]
                 size = lerp(4.0, 14 if start == T_CONTACT else 11, ease_out(u, 2))
                 part.billboard(f, position, eye, size, 24 * (1 - u) ** 1.3, 60 * u * side)
-    return parts + sparks + dusts
+        if T_CONTACT + 0.05 <= t <= T_RELEASE:
+            for i, part in enumerate(motes):
+                cycle = 0.42 + 0.06 * (i % 3)
+                age = ((t - T_CONTACT) / cycle + i / len(motes)) % 1.0
+                angle = i * 2.39996 + 2.2 * age
+                radius = (15 + 5 * math.sin(i * 1.3)) * (1 - age) ** 1.4 + 1.5
+                offset = add3(kit.scale3(right, math.cos(angle) * radius), kit.scale3(up, math.sin(angle) * radius))
+                twinkle = 0.7 + 0.3 * math.sin(t * 40 + i)
+                part.billboard(f, add3(b, offset), eye, (1.4 + 1.8 * (1 - age)) * twinkle, 31 * math.sin(math.pi * age), 200 * t)
+    return parts + sparks + dusts + motes
 
 
 def crest_frame(t):
@@ -504,11 +516,11 @@ def crest_effect(eyes):
     aura = Part("aura", "crest_glow", square(1.0, GOLD_TINT), 32)
     rings = [Part(f"form{i}", "crest_ring", square(), 33 + i) for i in range(2)]
     glints = [Part(f"glint{i}", "crest_spark", square(), 35) for i in range(2)]
-    shed = [Part(f"shed{i}", "crest_spark", square(1.0, GOLD_TINT), 36) for i in range(6)]
+    shed = [Part(f"shed{i}", "crest_spark", square(1.0, GOLD_TINT), 36) for i in range(16)]
     grow_keys = [(T_RELEASE, 0.0), (T_RELEASE + 0.04, 0.85), (T_RELEASE + 0.08, 1.28), (T_RELEASE + 0.16, 0.94),
                  (T_RELEASE + 0.24, 1.0)]
     grow = author.track([(k(a), v) for a, v in grow_keys], FRAMES, ease=lambda u: u)
-    cycle = 0.2
+    cycle = 0.45
     for f in range(FRAMES):
         t = f / KF
         eye, b = eyes[f], ball_path(t)
@@ -533,15 +545,16 @@ def crest_effect(eyes):
             if t >= T_RELEASE + 0.12 and twinkle > 0.02:
                 part.billboard(f, corner, eye, 6.5 * twinkle, 31, 600 * t)
         for i, part in enumerate(shed):
-            age = ((t - T_RELEASE) / cycle + i / 6) % 1.0
+            age = ((t - T_RELEASE) / cycle + i / len(shed)) % 1.0
             born = t - age * cycle
             if born < T_RELEASE + 0.08:
                 continue
             spawn_position, spawn_rotation, _ = crest_frame(born)
-            a = math.radians(i * 60 + 15)
-            rim = add3(spawn_position, kit.apply3([3.9 * math.cos(a), 4.3 * math.sin(a), 0.0], spawn_rotation))
-            drift = kit.scale3(kit.unit(sub3(rim, spawn_position)), 5.0 * age)
-            part.billboard(f, add3(rim, drift), eye, 2.6 * (1 - age), 31 * (1 - age))
+            a = math.radians(i * 137.5)
+            rim = add3(spawn_position, kit.apply3([4.2 * math.cos(a), 4.6 * math.sin(a), -1.0], spawn_rotation))
+            drift = kit.scale3(kit.unit(sub3(rim, spawn_position)), 7.0 * ease_out(age, 2))
+            twinkle = max(0.25, math.sin(t * 30 + i * 1.7)) ** 2
+            part.billboard(f, add3(rim, drift), eye, (1.8 + 2.4 * (1 - age)) * twinkle, 31 * (1 - age) ** 0.7, 300 * t + i * 40)
     return [shield, halo, aura] + rings + glints + shed
 
 

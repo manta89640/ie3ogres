@@ -135,7 +135,7 @@ function 1, 4097 {
         at_frame L3 {
             fade_out 1
         }
-        at_frame 5 {
+        at_frame 4 {
             play_se 2, 6 &
         }
     }
