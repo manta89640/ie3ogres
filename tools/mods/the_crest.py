@@ -26,7 +26,7 @@ REPLACED = 262  # ばくねつストーム
 SPEED = 0.25
 CUTS = [("00", 0, 28), ("01", 28, 45), ("02", 45, 68), ("03", 68, 98)]
 FRAMES = CUTS[-1][2]
-WINDUP, IMPACT, PULSES, PUSH, RELEASE, LANDING = 31, 34, (37, 40), 42, 44, 56
+WINDUP, IMPACT, PULSES, PUSH, RELEASE, LANDING = 33, 36, (38, 41), 42, 44, 56
 
 BALL_START = [0.0, 31.0, 0.0]
 HIT = [0.0, 10.0, 0.0]
@@ -41,15 +41,20 @@ def flight_distance(t):
     return 2.5 * ease_out(t / 2, 2) + 0.8 * t + 0.12 * t * t + 0.0032 * max(0.0, t - 20) ** 3
 
 
+def drive(f):
+    u = span(f, IMPACT, RELEASE)
+    return 0.55 * ease_out(u * 4, 2) + 4.05 * u ** 3
+
+
 def ball_path(f):
     if f <= IMPACT:
         u = f / IMPACT
         drop = 0.55 * u + 0.45 * u * u
         return [0.0, lerp(BALL_START[1], HIT[1], drop), 0.0]
     if f <= RELEASE:
-        return list(HIT)
+        return add3(HIT, [0.0, 0.0, drive(f)])
     t = f - RELEASE
-    z = flight_distance(t)
+    z = drive(RELEASE) + flight_distance(t)
     return [0.0, HIT[1] + 7.0 * ease_out(t / 30, 2), z]
 
 
@@ -83,173 +88,122 @@ def arms(left, right):
     return {**arm("L", *left), **arm("R", *right)}
 
 
-# Keys for Gouenji: screen-left, facing the camera, side-volleying with his inside (left) leg; the partner mirrors him.
-# The hips coil away on the load and uncoil through the strike while the shoulders counter-rotate.
-STANCE = {"waist": [6, 0, 0], "chest": [5, 0, 0], "head": [-16, 0, 0], "arm3L": [0, 0, 0], "arm3R": [0, 0, 0],
-          "mant1": [0, 0, 0], "mant2": [0, 0, 0], **arms((74, 10, 30), (74, 10, 30))}
+# Torso rotations are local. The head tracks the ball in world space.
 POSE_KEYS = [
-    (0, {}),
-    (10, {"head": [-22, 0, 4], **arms((72, 8, 32), (72, 8, 32))}),
-    (22, {"waist": [8, 14, 10], "chest": [6, -8, 4], "head": [-14, -4, -8], **arms((60, 30, 45), (30, -6, 30))}),
-    (WINDUP, {"waist": [10, 28, 22], "chest": [6, -16, 8], "head": [-8, -8, -16], **arms((55, 50, 55), (0, -10, 25))}),
-    (IMPACT, {"waist": [0, -4, 36], "chest": [-4, 6, 12], "head": [6, 2, -28], **arms((40, -30, 25), (-30, 10, 12))}),
-    (PUSH, {"waist": [-2, -6, 40], "chest": [-6, 8, 13], "head": [10, 2, -30], **arms((38, -34, 22), (-36, 10, 10))}),
-    (RELEASE + 2, {"waist": [-4, -16, 42], "chest": [-6, 10, 13], "head": [2, 6, -24], **arms((36, -40, 20), (-42, 16, 10))}),
-    (50, {"waist": [6, -10, 14], "chest": [3, 4, 6], "head": [-4, 2, -8], **arms((50, -10, 30), (20, 6, 25))}),
-    (LANDING, {"waist": [14, -4, 2], "chest": [10, 0, 0], "head": [-8, 0, 0], **arms((56, 20, 45), (56, 20, 45))}),
-    (62, {"waist": [2, 0, 0], "chest": [3, 0, 0], "head": [-4, 0, 0], **arms((76, 4, 28), (76, 6, 30))}),
-    (68, {"waist": [2, 0, 0], "chest": [3, 0, 0], "head": [-4, 0, 0], **arms((78, 2, 24), (78, 4, 26))}),
+    # frame, pelvis, chest, gaze, striking-side arm, supporting-side arm
+    (0, [14, 17, 1], [9, -14, 2], [-20, 35, 0], (65, 31, 66), (55, -36, 35)),
+    (10, [15, 6, 3], [9, 19, 4], [-16, 39, 2], (56, -39, 42), (62, 38, 73)),
+    (15, [11, 23, -3], [10, -19, -4], [-12, 42, -4], (64, 30, 70), (51, -42, 43)),
+    (19, [18, 21, -5], [13, -10, -5], [-3, 48, -6], (59, 18, 59), (54, -23, 51)),
+    (22, [15, 9, 5], [13, 13, 6], [0, 53, 1], (43, -29, 35), (56, 10, 64)),
+    (25, [14, -5, 13], [10, 21, 7], [6, 55, 6], (58, 22, 63), (46, -18, 49)),
+    (29, [9, -19, 18], [5, 27, 6], [14, 58, 9], (52, 45, 68), (30, -36, 31)),
+    (WINDUP, [3, -31, 24], [8, 24, 8], [14, 59, 14], (62, 57, 66), (14, -38, 27)),
+    (IMPACT - 1, [2, -8, 32], [8, 5, 8], [18, 60, 17], (59, 26, 50), (3, -17, 33)),
+    (IMPACT, [-5, 14, 37], [2, -9, 9], [22, 59, 19], (55, -14, 30), (-16, 4, 37)),
+    (IMPACT + 1, [-6, 21, 41], [-6, -20, 10], [25, 54, 22], (48, -38, 23), (-27, 22, 41)),
+    (40, [2, 11, 34], [3, -11, 8], [19, 56, 15], (55, -25, 40), (-14, 13, 46)),
+    (PUSH, [6, 6, 32], [5, -6, 7], [17, 54, 14], (61, -14, 52), (-8, 6, 55)),
+    (RELEASE, [-4, 24, 40], [-4, -19, 8], [19, 48, 18], (51, -34, 27), (-24, 22, 36)),
+    (46, [-10, 36, 43], [-5, -27, 9], [15, 38, 21], (44, -43, 24), (-32, 31, 28)),
+    (49, [0, 28, 29], [3, -19, 5], [10, 26, 13], (48, -26, 34), (-8, 22, 39)),
+    (53, [14, 11, 5], [13, -7, 4], [4, 17, 4], (52, 7, 56), (32, -10, 40)),
+    (LANDING, [19, 7, -4], [16, 5, -3], [-3, 13, -4], (61, 29, 63), (47, -30, 38)),
+    (61, [9, 10, 1], [4, -2, 1], [-5, 9, 1], (71, 4, 37), (68, -5, 38)),
+    (68, [5, 9, 0], [4, -2, 0], [-2, 6, 0], (77, -4, 24), (74, 1, 26)),
 ]
 
 
-def waist_drop(f):
-    """Pelvis height change: settle onto the standing leg, rise through the strike, absorb the landing."""
-    tremble = 0.08 * math.sin(f * 6.1) if IMPACT < f < RELEASE else 0.0
-    return tremble + author.track([(0, -1.2), (12, -1.6), (22, -2.2), (WINDUP, -2.6), (IMPACT, -0.8), (PUSH, -0.6),
-                                   (RELEASE + 2, -0.3), (50, -0.8), (LANDING, -3.0), (61, -1.4), (FRAMES, -1.1)], FRAMES)[f]
-
-
-def outward(mirrored):
-    """Sign of the kicker's side of the ball: Gouenji stands at -x (screen-left)."""
-    return 1 if mirrored else -1
-
-
-def body_rig(body_nodes):
-    """Leg length and stance distance for one body type, so every body type's foot meets the ball."""
-    t = {n["name"]: n["t"] for n in body_nodes}
-    leg = -t["leg2L"][1] - t["leg3L"][1]
-    return {"leg": leg, "x": 5.6 + 0.95 * leg}
-
-
-def kicker_root(f, mirrored, rig):
-    load = 0.6 * smooth(span(f, 14, WINDUP)) - 0.6 * smooth(span(f, RELEASE, LANDING))
-    stride = 0.9 * smooth(span(f, 47, 54))
-    return [outward(mirrored) * (rig["x"] + load), 0.0, stride]
-
-
-def to_local(point, root_t, root_r):
-    return kit.apply3(sub3(point, root_t), kit.transpose(root_r))
-
-
-CONTACT = [3.1, HIT[1] + 0.4, -1.7]  # Gouenji's ankle at contact, mirrored for the partner: the ball's rear-side quarter
-
-
-def swing_point(rig, mirrored, angle, radius, rise):
-    """Ankle on a horizontal arc around the kicking hip; angle 0 points at the ball, positive swings behind."""
-    out = outward(mirrored)
-    hip = [out * (rig["x"] - 2.4), HIT[1] + 0.6, 0.0]
-    a = math.radians(angle)
-    return [hip[0] - out * radius * math.cos(a), hip[1] + rise, hip[2] - radius * math.sin(a)]
-
-
-def contact_arc(rig):
-    dx = rig["x"] - 2.4 - CONTACT[0]
-    return math.degrees(math.atan2(-CONTACT[2], dx)), math.hypot(dx, CONTACT[2])
-
-
-def kick_target(f, mirrored, rig):
-    """World position of the inside ankle while that leg is off the ground, and the foot's pointing (0 = relaxed)."""
-    out = outward(mirrored)
-    contact_angle, reach = contact_arc(rig)
-    reach = min(reach, rig["leg"] * 0.985)
-    rest = [out * (rig["x"] - 2.2), 1.45, 0.2]
-    chamber = swing_point(rig, mirrored, 52, 0.73 * rig["leg"], -2.4)
-    if f <= 20 or f >= 52:
-        return None, 0.0
-    if f <= WINDUP:
-        u = ease_out(span(f, 20, WINDUP), 2)
-        lift = [0.0, 2.2 * math.sin(math.pi * u * 0.5), 0.0]
-        return add3(lerp3(rest, chamber, u), lift), 20 * u
-    if f <= IMPACT:
-        u = span(f, WINDUP, IMPACT)
-        angle = lerp(52, contact_angle, ease_in(u, 1.3))
-        radius = lerp(0.73 * rig["leg"], reach, u ** 2.2)
-        return swing_point(rig, mirrored, angle, radius, lerp(-2.4, HIT[1] + 0.4 - (HIT[1] + 0.6), ease_out(u, 2))), lerp(20, 64, u)
-    if f <= RELEASE:
-        tremble = 0.12 * math.sin(f * 5.7)
-        push = 0.25 * smooth(span(f, PUSH, RELEASE))
-        return [out * CONTACT[0], CONTACT[1] + tremble, CONTACT[2] + push], 64.0
-    if f <= RELEASE + 3:
-        u = ease_out(span(f, RELEASE, RELEASE + 3), 2)
-        return swing_point(rig, mirrored, lerp(contact_angle, -42, u), lerp(reach, reach * 0.92, u), lerp(-0.2, 1.4, u)), 60.0
-    through = swing_point(rig, mirrored, -42, reach * 0.92, 1.4)
-    down = [out * (rig["x"] - 2.6), 1.45, 2.6]
-    u = smooth(span(f, RELEASE + 3, 52))
-    return add3(lerp3(through, down, u), [0.0, 1.5 * math.sin(math.pi * u), 0.0]), lerp(60, 10, u)
-
-
-def plant_pivot(f, mirrored):
-    """The standing foot turns out on the strike to let the hip open, and back as the body settles."""
-    turn = 34 * smooth(span(f, WINDUP - 1, IMPACT)) * (1 - smooth(span(f, 50, LANDING + 4)))
-    return kit.yaw(turn if mirrored else -turn)
+def body_tracks(mirrored):
+    tracks = {}
+    for frame, waist, chest, gaze, inside, outside in POSE_KEYS:
+        delay = int(mirrored and (10 <= frame <= 29 or 49 <= frame <= 61))
+        pose = {"waist": waist, "chest": chest, "head": gaze, **arms(inside, outside)}
+        for name, angles in pose.items():
+            if mirrored:
+                if name.startswith("arm"):
+                    name = name[:-1] + ("L" if name[-1] == "R" else "R")
+                angles = [angles[0], -angles[1], -angles[2]]
+            tracks.setdefault(name, []).append((frame + delay, angles))
+    return {name: [author.euler(v) for v in kit.pose_track(keys, FRAMES)] for name, keys in tracks.items()}
 
 
 def player_track(body_nodes, mirrored):
-    """Joint tracks for one kicker; the partner is mirrored (left and right swapped)."""
-    rig = body_rig(body_nodes)
-    swap = {"L": "R", "R": "L"}
+    kick, plant, side = ("R", "L", 1) if mirrored else ("L", "R", -1)
+    turns = body_tracks(mirrored)
+    joints = {n["name"]: {"t": [n["t"]] * FRAMES, "r": turns.get(n["name"], [n["r"]] * FRAMES)} for n in body_nodes}
+    waist = joints["waist"]
+    height = waist["t"][0][1]
+    leg = -sum(joints[j + kick]["t"][0][1] for j in ("leg2", "leg3"))
+    scale = leg / 8.82
+    hip_width = abs(joints["leg1L"]["t"][0][0])
+    distance = 3.5 + hip_width + 0.91 * leg - 2.45 * (1 - scale)
+    delay = int(mirrored)
 
-    def joint_name(name):
-        if mirrored and name[-1] in swap and name[:-1] in ("arm1", "arm2", "arm3", "leg1", "leg2", "leg3"):
-            return name[:-1] + swap[name[-1]]
-        return name
+    # Travel over the support foot, coil low, then throw the hips into the hit.
+    shifts = kit.pose_track([
+        (0, [8, -1.5, -29]), (10 + delay, [5.6, -1.9, -17.3]), (14 + delay, [4.3, -0.4, -12.7]),
+        (17 + delay, [3.25, -1.95, -9.3]), (20 + delay, [2.3, -1.35, -5.65]),
+        (22 + delay, [1.75, -2.3, -3.1]), (24 + delay, [1.5, -3.45, -1.9]),
+        (29 + delay, [1.1, -1.6, -1.1]), (WINDUP, [1.55, -2.6, -1.65]),
+        (IMPACT - 1, [0.65, -1.6, -0.85]), (IMPACT, [0, -0.93, -0.45]), (IMPACT + 1, [-0.3, -1.24, -0.12]),
+        (40, [0.02, -1.65, 0.12]), (PUSH, [0.12, -1.72, 0.42]),
+        (RELEASE, [-0.48, -1.15, 1.6]), (46, [-0.65, -1.25, 2.05]), (49, [-0.15, -1.25, 1.55]),
+        (53, [-0.18, -1.45, 1.3]), (LANDING + delay, [-0.85, -3.35, 1.7]),
+        (62 + delay, [-0.56, -1.15, 1.35]), (68, [-0.45, -1.42, 1.25]),
+    ], FRAMES)
+    ankle = 1.45
+    support = distance + hip_width + 0.75 * scale
+    rest = [distance - hip_width + 2.65 * scale, ankle, -4.6 * scale]
+    landed = [distance - hip_width - 1.25 * scale, ankle, 3.15 * scale]
+    contact = [(f, [2.77 - 0.35 * span(f, PUSH, RELEASE), HIT[1] - 0.23, drive(f) - 2.0])
+               for f in range(IMPACT, RELEASE + 1)]
+    swing = kit.pose_track([
+        (6, [rest[0] + 4 * scale, ankle, -20 * scale]), (10 + delay, [rest[0] + 4 * scale, ankle, -20 * scale]),
+        (14 + delay, [rest[0] + 1.9 * scale, ankle + 4.5 * scale, -15 * scale]),
+        (17 + delay, rest), (24 + delay, rest),
+        (27 + delay, [rest[0] - 1.1 * scale, ankle + 2.75 * scale, -6.6 * scale]),
+        (30 + delay, [rest[0] - 2.8 * scale, ankle + 4.8 * scale, -7.1 * scale]),
+        (WINDUP, [rest[0] - 4.1 * scale, ankle + 5.75 * scale, -6.45 * scale]),
+        (34, [rest[0] - 4.75 * scale, ankle + 5.7 * scale, -5.25 * scale]),
+        (IMPACT - 1, [lerp(rest[0], 2.77, 0.55), 8.55, -3.85 * scale]),
+        *contact,
+        (46, [distance - hip_width - 5.8 * scale, 10.0, 6.6 * scale]),
+        (48, [distance - hip_width - 4.5 * scale, 9.45, 6.85 * scale]),
+        (51 + delay, [landed[0] - 0.75 * scale, ankle + 3.5 * scale, 4.45 * scale]),
+        (53 + delay, landed),
+    ], FRAMES)
+    foot_angles = kit.pose_track([
+        (10 + delay, [0, 0, 0]), (14 + delay, [43, 0, 0]), (17 + delay, [0, 0, 0]),
+        (24 + delay, [0, 0, 0]), (28 + delay, [40, 10, 3]), (WINDUP, [49, 15, 5]),
+        (IMPACT - 1, [26, 28, 25]), (IMPACT, [13, 29, 48]), (PUSH, [10, 32, 46]),
+        (RELEASE, [8, 34, 42]), (47, [-17, 28, 32]), (50, [8, 14, 16]), (53 + delay, [0, 0, 0]),
+    ], FRAMES)
+    support_path = kit.pose_track([
+        (6, [6, 2, -22]), (10 + delay, [4.6, 0, -13]), (14 + delay, [4.6, 0, -13]),
+        (18 + delay, [2.9, 4.2, -11.3]), (20 + delay, [1.2, 2.4, -4.5]),
+        (22 + delay, [0, 0, 0.2]),
+    ], FRAMES)
+    for f, (shift, drop, stride) in enumerate(shifts):
+        torso = author.mul3(joints["chest"]["r"][f], waist["r"][f])
+        joints["head"]["r"][f] = author.mul3(turns["head"][f], kit.transpose(torso))
+        root = [side * (distance + shift * scale), 0.0, stride * scale]
+        joints["root"]["t"][f] = root
+        waist["t"][f] = [0.0, height + drop * scale, 0.0]
 
-    def mirror(e):
-        return [e[0], -e[1], -e[2]] if mirrored else e
-
-    current = dict(STANCE)
-    keyed = []
-    for frame, change in POSE_KEYS:
-        current = dict(current, **change)
-        keyed.append((frame, dict(current)))
-    rotations = {}
-    for name in STANCE:
-        rotations[joint_name(name)] = [author.euler(mirror(v)) for v in kit.pose_track([(f, p[name]) for f, p in keyed], FRAMES)]
-    joints = {}
-    for node in body_nodes:
-        name = node["name"]
-        t, r = [node["t"]] * FRAMES, [node["r"]] * FRAMES
-        if name == "root":
-            t = [kicker_root(f, mirrored, rig) for f in range(FRAMES)]
-            r = [kit.IDENTITY] * FRAMES
-        elif name == "waist":
-            x, y, z = node["t"]
-            scale = (y - 3.6) / (12.48 - 3.6)
-            t = [[x, y + waist_drop(f) * scale, z] for f in range(FRAMES)]
-        if name in rotations:
-            r = [author.mul3(m, node["r"]) for m in rotations[name]]
-        joints[name] = {"t": t, "r": list(r)}
-
-    kick = "R" if mirrored else "L"
-    plant = "L" if mirrored else "R"
-    width = abs(joints["leg1L"]["t"][0][0]) + 0.5
-    inside = width if kick == "L" else -width
-    inward = [-outward(mirrored), 0.0, 0.0]
-    previous = None
-    for f in range(FRAMES):
-        root_t, root_r = joints["root"]["t"][f], joints["root"]["r"][f]
-        kit.place_foot(joints, plant, f, [-inside * 1.35, 1.45, 0.2], foot_frame=plant_pivot(f, mirrored))
-        target, point = kick_target(f, mirrored, rig)
-        if target is None:
-            landed = f >= 52
-            kit.place_foot(joints, kick, f, [inside * 1.1, 1.45, 1.4 if landed else 0.2])
-            previous = None
-            continue
-        local = to_local(target, root_t, root_r)
-        kit.place_foot(joints, kick, f, local)
-        _, shin = kit.leg_frames(joints, kick, f)
-        down = kit.apply3([0.0, -1.0, 0.0], shin)
-        motion = sub3(local, previous) if previous else [0.0, 0.0, 1.0]
-        facing = add3(kit.scale3(kit.unit(motion), 0.6), [0.0, 0.0, 1.0]) if dot3(motion, motion) > 1e-4 else [0.0, 0.0, 1.0]
-        if IMPACT <= f <= RELEASE:
-            facing = add3([0.0, 0.0, 1.0], kit.scale3(inward, 0.5))
-        kit.place_foot(joints, kick, f, local, foot_frame=kit.pointed_foot(down, facing, point))
-        previous = local
+        offset, lift, depth = support_path[f]
+        base = [side * (support + offset * scale), ankle + lift * scale, depth * scale]
+        turn = 16 * smooth(span(f, 24, 32)) + 24 * smooth(span(f, 32, IMPACT)) - 27 * smooth(span(f, 48, 61))
+        hip = kit.apply3(joints["leg1" + plant]["t"][f], waist["r"][f])
+        dx, dy, dz = sub3(sub3(base, root), hip)
+        ceiling = dy + math.sqrt(max(0, (leg * 0.996) ** 2 - dx * dx - dz * dz))
+        waist["t"][f][1] = min(waist["t"][f][1], ceiling)
+        kit.place_foot(joints, plant, f, sub3(base, root), foot_frame=author.euler([lift * 7, side * turn, 0]))
+        x, y, z = swing[f]
+        pitch, yaw, roll = foot_angles[f]
+        foot = author.euler([pitch, -side * yaw, -side * roll])
+        kit.place_foot(joints, kick, f, sub3([side * x, y, z], root), foot_frame=foot)
     return [joints[node["name"]] for node in body_nodes]
-
-
-def dot3(a, b):
-    return sum(x * y for x, y in zip(a, b))
 
 
 def player_nsbca(body_nodes):
@@ -276,17 +230,16 @@ def camera_at(f):
         reveal = ease_in_out(span(f, 4, 15))
         settle = smooth(span(f, 19, CUTS[0][2]))
         close = [3.0, b[1] - 6.0, 24.0]
-        wide = [1.0 - 3.0 * settle, 4.0 + 1.0 * settle, 84 - 10 * settle]
+        wide = [23.0 - 34.0 * smooth(span(f, 10, 28)), 10.0 - 6.0 * settle, 80 - 7 * settle]
         target = lerp3(b, [0.2, 14.5 + 0.2 * (b[1] - 20), 0.0], reveal)
         return lerp3(close, wide, reveal), target
     if f < CUTS[1][2]:
-        u = span(f, CUTS[1][1], CUTS[1][2])
         punch = ease_out(span(f, IMPACT - 1, IMPACT + 1), 2) - 0.7 * smooth(span(f, PUSH, RELEASE + 1))
         j = kit.shake(f, IMPACT, 1.3)
-        angle = math.radians(-14 + 24 * smooth(span(f, IMPACT, RELEASE)) - 4 * (1 - smooth(span(f, CUTS[1][1], IMPACT))))
+        angle = math.radians(-32 + 14 * smooth(span(f, 28, IMPACT)) + 36 * smooth(span(f, IMPACT, RELEASE)))
         radius = 72 - 18 * punch
         eye = [radius * math.sin(angle) + j[0], 4.0 + 1.5 * punch + j[1], radius * math.cos(angle) + j[2]]
-        return eye, [0.0, 11.5 - 0.6 * punch + 0.3 * j[1], 0.0]
+        return eye, [0.0, 11.5 - 0.6 * punch + 0.3 * j[1], b[2] * 0.85]
     if f < CUTS[2][2]:
         z = b[2]
         rush = ease_in(span(f, CUTS[2][2] - 4, CUTS[2][2]), 2)
@@ -405,7 +358,7 @@ def strike_effect(eyes):
                 part.billboard(f, b, eye, lerp(6, reach, ease_out(u, 2)), 31 * (1 - u) ** 1.2)
         right, up, _ = camera_frame(eye, b)
         for i, part in enumerate(sparks):
-            for start, origin, forward in ((IMPACT, HIT, 0.0), (RELEASE, HIT, 34.0)):
+            for start, origin, forward in ((IMPACT, HIT, 0.0), (RELEASE, ball_path(RELEASE), 34.0)):
                 if start <= f <= start + 6:
                     u = span(f, start, start + 6)
                     a = math.radians(i * 45 + 22 * (start == RELEASE) + 9 * math.sin(i * 2.3))
@@ -415,7 +368,7 @@ def strike_effect(eyes):
                     part.billboard(f, position, eye, 3.4 * (1 - 0.6 * u), 31 * (1 - u ** 1.5), 30 * u)
         for i, part in enumerate(dusts):
             side = -1 if i % 2 == 0 else 1
-            for start, x, z in ((IMPACT, 17.4, 0.3), (52, 11.6, 2.6)):
+            for start, x, z in ((IMPACT, 15.6, 0.2), (53, 10.3, 3.15)):
                 if i // 2 == (0 if start == IMPACT else 1) and start <= f <= start + 9:
                     u = span(f, start, start + 9)
                     position = [side * (x + 2.5 * u), 1.6 + 3.2 * ease_out(u, 2), z]
@@ -649,9 +602,9 @@ def build_motion_pacs():
 
 SOUND_BANK = "3D_998"
 # One-shots on the 3D_034 instrument: (MIDI key, velocity).
-SOUNDS = {"swish": (95, 96), "strike": (91, 127), "pulse": (88, 104), "release": (89, 124), "crest": (86, 112),
+SOUNDS = {"swish": (95, 96), "strike": (91, 120), "pulse": (88, 92), "release": (89, 106), "crest": (86, 88),
           "rush": (86, 92), "land": (84, 100)}
-CUES = [(WINDUP - 2, "swish"), (IMPACT, "strike"), (PULSES[0], "pulse"), (PULSES[1], "pulse"), (RELEASE, "release"),
+CUES = [(22, "land"), (WINDUP - 2, "swish"), (IMPACT, "strike"), (PULSES[0], "pulse"), (PULSES[1], "pulse"), (RELEASE, "release"),
         (RELEASE + 2, "crest"), (50, "rush"), (53, "land"), (CUTS[3][1] + 2, "rush")]
 
 
@@ -695,10 +648,9 @@ def act_script(block=False):
     load_ball_motion 0
     set_ball_pos 0, 0.0, 0.0, 0.0
     load_effect 0, 0, 4
-    set_effect_mode 0, 4
+    set_effect_mode 0, 0
     set_effect_pos 0, 128.0, 96.0, -150.0
     set_effect_scale 0, 8.0
-    play_effect_clip 0, "00", 1
 {effect_setup}    setup_begin &
     load_sprite 0, "mbv_c{SLOT:03d}"
     set_sprite_pos 0, 360, {banner_y}
@@ -720,6 +672,12 @@ def act_script(block=False):
         extra = ""
         if i == 0:
             extra = f"        at_frame 0 {{\n            move_sprite 0, 128, {banner_y}, 20\n        }}\n" + tag_in
+        if i == 1:
+            tick = round((IMPACT - CUTS[i][1]) / SPEED)
+            extra = (f"        at_frame {tick} {{\n            set_effect_mode 0, 4 &\n"
+                     '            play_effect_clip 0, "00", 1 &\n        }\n')
+        if i == 2:
+            body.append("            set_effect_mode 0, 0 &")
         if i == len(CUTS) - 1:
             extra = ("        at_frame 0 {\n            op_3077 3 &\n        }\n"
                      f"        at_frame 40 {{\n            move_sprite 0, -104, {banner_y}, 20\n        }}\n" + tag_out
