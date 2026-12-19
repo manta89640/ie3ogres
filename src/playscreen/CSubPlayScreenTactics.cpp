@@ -154,17 +154,18 @@ u32 CSubPlayScreenTactics::uploadCanvasTiles(int canvasIdx, u32 charOffset)
     return charOffset;
 }
 
-#ifdef NONMATCHING
+#pragma opt_propagation off
 BOOL CSubPlayScreenTactics::stepSetupGraphics(void)
 {
     BOOL done = FALSE;
     int tileOffset = 0;
+    int flag = 1;
 
     switch (this->setupStep) {
     case 0:
         SetupPlaySubBg(this->files[0].data, -1, 2);
         if (gGameData.isWirelessMatch && this->files[1].data != NULL) {
-            Graphics::SetupScreen(this->files[1].data, tileOffset + 1, 1);
+            Graphics::SetupScreen(this->files[1].data, tileOffset + 1, flag);
         }
         break;
 
@@ -176,7 +177,8 @@ BOOL CSubPlayScreenTactics::stepSetupGraphics(void)
         }
 
         if (gGameData.isWirelessMatch) {
-            Graphics::LoadBGXCharSub(2, this->files[1].data, 0x20);
+            u32 charOffset = 0x20;
+            Graphics::LoadBGXCharSub(2, this->files[1].data, charOffset);
             if (this->files[1].data != NULL) {
                 STacticsPacHeader *wcPac = static_cast<STacticsPacHeader *>(this->files[1].data);
                 this->wirelessIconScreen = reinterpret_cast<u8 *>(wcPac) + wcPac->screenOffset;
@@ -191,7 +193,7 @@ BOOL CSubPlayScreenTactics::stepSetupGraphics(void)
         u32 charOffset = 0x20;
         this->setupCanvasScreen(0, tileOffset);
         this->uploadCanvasTiles(0, charOffset);
-        done = TRUE;
+        done = flag;
         break;
     }
     }
@@ -199,100 +201,7 @@ BOOL CSubPlayScreenTactics::stepSetupGraphics(void)
     this->setupStep++;
     return done;
 }
-#else
-extern "C" {
-void _Z14SetupPlaySubBgPvii(void);
-void _ZN8Graphics11SetupScreenEPvii(void);
-void _ZN8Graphics14LoadBGXCharSubEiPvm(void);
-void _ZN10CAllocator10deallocateEPv(void);
-void _ZN7Archive5CloseEP9SFileDatai(void);
-}
-
-asm BOOL CSubPlayScreenTactics::stepSetupGraphics(void)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    mov r5, r0
-    ldr r1, [r5, #0x10]
-    mov r4, #0
-    cmp r1, #0
-    mov r7, #1
-    beq _step0
-    cmp r1, #1
-    beq _step1
-    cmp r1, #2
-    beq _step2
-    b _done
-_step0:
-    ldr r0, [r5, #0x14]
-    sub r1, r7, #2
-    mov r2, #2
-    bl _Z14SetupPlaySubBgPvii
-    ldr r0, =gGameData
-    ldrb r0, [r0, #0x1a]
-    cmp r0, #0
-    ldrne r0, [r5, #0x20]
-    cmpne r0, #0
-    beq _done
-    mov r2, r7
-    add r1, r4, #1
-    bl _ZN8Graphics11SetupScreenEPvii
-    b _done
-_step1:
-    ldr r1, [r5, #0x14]
-    mov r0, r4
-    mov r2, r4
-    bl _ZN8Graphics14LoadBGXCharSubEiPvm
-    ldr r2, [r5, #0x14]
-    cmp r2, #0
-    beq _skipBgScr
-    ldr r0, [r2, #0xc]
-    ldr r1, =gSubScreen2
-    add r0, r2, r0
-    mov r2, #0x800
-    bl MIi_CpuCopyFast
-_skipBgScr:
-    ldr r0, =gGameData
-    ldrb r0, [r0, #0x1a]
-    cmp r0, #0
-    beq _clearBg1
-    ldr r1, [r5, #0x20]
-    mov r2, #0x20
-    mov r0, #2
-    bl _ZN8Graphics14LoadBGXCharSubEiPvm
-    ldr r1, [r5, #0x20]
-    cmp r1, #0
-    ldrne r0, [r1, #0xc]
-    addne r0, r1, r0
-    strne r0, [r5, #0x44]
-_clearBg1:
-    bl G2S_GetBG1CharPtr
-    mov r6, #0x20
-    mov r1, r0
-    mov r2, r6
-    mov r0, #0
-    bl MIi_CpuClearFast
-    bl G2S_GetBG1CharPtr
-    mov r1, r6
-    bl DC_FlushRange
-    b _done
-_step2:
-    mov r1, r4
-    mov r2, r4
-    mov r6, #0x20
-    bl setupCanvasScreen
-    mov r0, r5
-    mov r1, r4
-    mov r2, r6
-    bl uploadCanvasTiles
-    mov r4, r7
-_done:
-    ldr r1, [r5, #0x10]
-    mov r0, r4
-    add r1, r1, #1
-    str r1, [r5, #0x10]
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
+#pragma opt_propagation reset
 
 void CSubPlayScreenTactics::update(int param)
 {
@@ -358,7 +267,8 @@ void CSubPlayScreenTactics::init(void)
     this->loadFiles(1);
 }
 
-#ifdef NONMATCHING
+#pragma optimization_level 2
+#pragma opt_common_subs off
 void CSubPlayScreenTactics::close(void)
 {
     if (gGameData.isWirelessMatch) {
@@ -379,55 +289,5 @@ void CSubPlayScreenTactics::close(void)
     Archive::Close(this->files, 3);
     this->freeFiles();
 }
-#else
-asm void CSubPlayScreenTactics::close(void)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    ldr r1, =gGameData
-    mov r9, #0
-    mov r10, r0
-    ldrb r0, [r1, #0x1a]
-    mov r4, #0xc
-    ldr r8, =gAllocator
-    cmp r0, #0
-    ldrne r1, =0x04001000
-    mov r7, r9
-    ldrne r0, [r1]
-    mov r6, r9
-    bicne r0, r0, #0xe000
-    strne r0, [r1]
-    mov r5, r4
-    mov r11, r4
-    b _loopCond
-_loopBody:
-    mla r0, r9, r5, r10
-    ldr r1, [r0, #0x38]
-    cmp r1, #0
-    beq _checkTile
-    mov r0, r8
-    bl _ZN10CAllocator10deallocateEPv
-    mla r0, r9, r4, r10
-    str r7, [r0, #0x38]
-_checkTile:
-    mla r0, r9, r11, r10
-    ldr r1, [r0, #0x3c]
-    cmp r1, #0
-    beq _loopNext
-    mov r0, r8
-    bl _ZN10CAllocator10deallocateEPv
-    mov r0, #0xc
-    mla r0, r9, r0, r10
-    str r6, [r0, #0x3c]
-_loopNext:
-    add r9, r9, #1
-_loopCond:
-    cmp r9, #1
-    blt _loopBody
-    add r0, r10, #0x14
-    mov r1, #3
-    bl _ZN7Archive5CloseEP9SFileDatai
-    mov r0, r10
-    bl freeFiles
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
+#pragma opt_common_subs reset
+#pragma optimization_level reset
