@@ -3441,7 +3441,7 @@ _0211CF2C:
 	ldr r0, _0211CF94 ; 0x02099EF0
 	mov r1, r4
 	ldr r0, [r0]
-	bl FUN_ov132_0213c074
+	bl _ZN9CUtilGame22isUnitCollidingWithAnyEP4Unit
 	cmp r0, #0
 	ldrne r0, [r4, #0x84]
 	add sp, sp, #0x18

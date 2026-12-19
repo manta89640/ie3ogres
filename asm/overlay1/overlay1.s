@@ -6959,7 +6959,7 @@ _020C2AE8:
 	movne r1, #0
 	bl FUN_ov132_0214a758
 	ldr r0, [r7]
-	bl FUN_ov132_0213c17c
+	bl _ZN9CUtilGame19resetAllUnitSpritesEv
 	mov r1, #0
 	ldr r0, [r7]
 	mov r2, r1
@@ -11098,7 +11098,7 @@ _020C64A4:
 	ldr r0, [r9]
 	mov r1, r8
 	mov r3, #0x14
-	bl FUN_ov1_020de1ac
+	bl _ZN14C3DFieldSprite15playShootEffectEP4Uniti
 	mov r5, #0
 	ldr r0, [r9]
 	mov r1, r8
@@ -11538,7 +11538,7 @@ _020C6B4C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C6B5C: .word gBall
 _020C6B60: .word gWirelessUtil
-_020C6B64: .word unk_0209A2D8
+_020C6B64: .word gBallTargetPos
 _020C6B68: .word g3DFieldSprite
 _020C6B6C: .word gAudioPlayer
 _020C6B70: .word gUtilGame
@@ -11713,8 +11713,8 @@ _020C6DC4:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020C6DD8: .word gBall
 _020C6DDC: .word unk_0209A2CC
-_020C6DE0: .word unk_0209A2D8
-_020C6DE4: .word unk_0209A2E0
+_020C6DE0: .word gBallTargetPos
+_020C6DE4: .word gBallLaunchPos
 _020C6DE8: .word unk_0209A2E8
 _020C6DEC: .word gUtilGame
 _020C6DF0: .word unk_0209A4E4
@@ -11917,8 +11917,8 @@ _020C70A4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020C70B8: .word gBall
 _020C70BC: .word unk_0209A2CC
-_020C70C0: .word unk_0209A2D8
-_020C70C4: .word unk_0209A2E0
+_020C70C0: .word gBallTargetPos
+_020C70C4: .word gBallLaunchPos
 _020C70C8: .word unk_0209A2E8
 _020C70CC: .word gUtilGame
 _020C70D0: .word unk_0209A4E4
@@ -12120,8 +12120,8 @@ _020C7384:
 _020C7398: .word gUtilGame
 _020C739C: .word gBall
 _020C73A0: .word unk_0209A2CC
-_020C73A4: .word unk_0209A2D8
-_020C73A8: .word unk_0209A2E0
+_020C73A4: .word gBallTargetPos
+_020C73A8: .word gBallLaunchPos
 _020C73AC: .word unk_0209A2E8
 _020C73B0: .word ov1_020EAAC0
 _020C73B4: .word gPlayCounterValues
@@ -12238,8 +12238,8 @@ _020C753C:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020C7550: .word gBall
 _020C7554: .word unk_0209A2CC
-_020C7558: .word unk_0209A2D8
-_020C755C: .word unk_0209A2E0
+_020C7558: .word gBallTargetPos
+_020C755C: .word gBallLaunchPos
 _020C7560: .word unk_0209A2E8
 _020C7564: .word gUtilGame
 _020C7568: .word ov1_020EAAC0
@@ -12379,8 +12379,8 @@ _020C7748:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020C775C: .word gBall
 _020C7760: .word unk_0209A2CC
-_020C7764: .word unk_0209A2D8
-_020C7768: .word unk_0209A2E0
+_020C7764: .word gBallTargetPos
+_020C7768: .word gBallLaunchPos
 _020C776C: .word unk_0209A2E8
 _020C7770: .word gUtilGame
 _020C7774: .word gWirelessUtil
@@ -12485,8 +12485,8 @@ _020C78C0:
 _020C78D4: .word gBall
 _020C78D8: .word gWirelessUtil
 _020C78DC: .word unk_0209A2CC
-_020C78E0: .word unk_0209A2D8
-_020C78E4: .word unk_0209A2E0
+_020C78E0: .word gBallTargetPos
+_020C78E4: .word gBallLaunchPos
 _020C78E8: .word unk_0209A2E8
 _020C78EC: .word gUtilGame
 _020C78F0: .word gLogicThink
@@ -12917,8 +12917,8 @@ _020C7F20: .word gUtilGame
 _020C7F24: .word gBall
 _020C7F28: .word gWirelessUtil
 _020C7F2C: .word unk_0209A2CC
-_020C7F30: .word unk_0209A2D8
-_020C7F34: .word unk_0209A2E0
+_020C7F30: .word gBallTargetPos
+_020C7F34: .word gBallLaunchPos
 _020C7F38: .word unk_0209A2E8
 _020C7F3C: .word gGameData
 _020C7F40: .word gPlayCounterValues
@@ -13021,8 +13021,8 @@ _020C8040:
 _020C8090: .word gBall
 _020C8094: .word gWirelessUtil
 _020C8098: .word unk_0209A2CC
-_020C809C: .word unk_0209A2D8
-_020C80A0: .word unk_0209A2E0
+_020C809C: .word gBallTargetPos
+_020C80A0: .word gBallLaunchPos
 _020C80A4: .word unk_0209A2E8
 _020C80A8: .word gUtilGame
 _020C80AC: .word 0x00010008
@@ -13886,7 +13886,7 @@ _020C8C58:
 _020C8C80:
 	ldr r0, [r7]
 	mov r1, r4
-	bl FUN_ov132_0213bd7c
+	bl _ZN9CUtilGame21resetUnitAfterEncountEP4Unit
 	cmp r5, #0
 	cmpne r11, #0
 	beq _020C95B0
@@ -22231,7 +22231,7 @@ _020CFA34:
 	add r2, r2, #1
 	strb r2, [r3, #0x85]
 	ldr r0, [r0]
-	bl FUN_ov132_0213bd7c
+	bl _ZN9CUtilGame21resetUnitAfterEncountEP4Unit
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _020CFA78: .word gUtilGame
@@ -38774,8 +38774,8 @@ _020DE1A4: .word 0xB60B60B7
 _020DE1A8: .word FX_SinCosTable_
 	arm_func_end FUN_ov1_020dd918
 
-	arm_func_start FUN_ov1_020de1ac
-FUN_ov1_020de1ac: ; 0x020DE1AC
+	arm_func_start _ZN14C3DFieldSprite15playShootEffectEP4Uniti
+_ZN14C3DFieldSprite15playShootEffectEP4Uniti: ; 0x020DE1AC
 	cmp r1, #0
 	bxlt lr
 	cmp r1, #2
@@ -38791,7 +38791,7 @@ FUN_ov1_020de1ac: ; 0x020DE1AC
 	moveq r0, #0
 	strb r0, [r12, #0x10f]
 	bx lr
-	arm_func_end FUN_ov1_020de1ac
+	arm_func_end _ZN14C3DFieldSprite15playShootEffectEP4Uniti
 
 	arm_func_start FUN_ov1_020de1e8
 FUN_ov1_020de1e8: ; 0x020DE1E8
@@ -45185,8 +45185,8 @@ FUN_ov1_020e3b48: ; 0x020E3B48
 	bx lr
 	arm_func_end FUN_ov1_020e3b48
 
-	arm_func_start FUN_ov1_020e3b54
-FUN_ov1_020e3b54: ; 0x020E3B54
+	arm_func_start _ZN14C3DFieldSprite17setUnitVisibilityEii
+_ZN14C3DFieldSprite17setUnitVisibilityEii: ; 0x020E3B54
 	stmfd sp!, {r3, lr}
 	movs r3, r1
 	ldmmifd sp!, {r3, pc}
@@ -45212,7 +45212,7 @@ _020E3B94:
 	bl _ZN12C3DPlaneCtrl9clearFlagEiit
 	ldmfd sp!, {r3, pc}
 _020E3BB0: .word g3DPlaneCtrl
-	arm_func_end FUN_ov1_020e3b54
+	arm_func_end _ZN14C3DFieldSprite17setUnitVisibilityEii
 
 	arm_func_start FUN_ov1_020e3bb4
 FUN_ov1_020e3bb4: ; 0x020E3BB4
@@ -48812,8 +48812,8 @@ _020E6DB0: .word gPlayGoalTimers
 _020E6DB4: .word gGameData
 _020E6DB8: .word gUtilGame
 _020E6DBC: .word unk_0209A2CC
-_020E6DC0: .word unk_0209A2D8
-_020E6DC4: .word unk_0209A2E0
+_020E6DC0: .word gBallTargetPos
+_020E6DC4: .word gBallLaunchPos
 _020E6DC8: .word unk_0209A2E8
 	arm_func_end FUN_ov1_020e64f0
 

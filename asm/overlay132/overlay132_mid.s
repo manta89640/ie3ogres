@@ -39,6 +39,6 @@ _ZN9CUtilGame20isUnitFacingNearBallEP4Unitt: ; 0x021413B4
 	movge r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02141438: .word gBall
-_0214143C: .word unk_0209A2D8
+_0214143C: .word gBallTargetPos
 	arm_func_end _ZN9CUtilGame20isUnitFacingNearBallEP4Unitt
 

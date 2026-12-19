@@ -372,8 +372,8 @@ unk_0209A134:
 	.global unk_0209A138
 unk_0209A138:
 	.space 0x04
-	.global unk_0209A13C
-unk_0209A13C:
+	.global gMatchCollisionHelper
+gMatchCollisionHelper:
 	.space 0x04
 	.global gPlayEventCount
 gPlayEventCount:
@@ -420,11 +420,11 @@ gBall:
 	.global unk_0209A2CC
 unk_0209A2CC:
 	.space 0x0C
-	.global unk_0209A2D8
-unk_0209A2D8:
+	.global gBallTargetPos
+gBallTargetPos:
 	.space 0x08
-	.global unk_0209A2E0
-unk_0209A2E0:
+	.global gBallLaunchPos
+gBallLaunchPos:
 	.space 0x08
 	.global unk_0209A2E8
 unk_0209A2E8:

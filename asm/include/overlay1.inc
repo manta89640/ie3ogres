@@ -299,7 +299,7 @@
 .public _ZN11AudioPlayer12FUN_0202c3c8Eiil
 .public _ZN11AudioPlayer12FUN_0202c3b4Eil
 .public FUN_ov132_0214a98c
-.public FUN_ov132_0213c17c
+.public _ZN9CUtilGame19resetAllUnitSpritesEv
 .public _ZN9CUtilGame16updateFieldUnitsEii
 .public FUN_ov132_02147e24
 .public _ZN11CPlayLoader8stepLoadEi
@@ -367,7 +367,7 @@
 .public FUN_ov16_020f0590
 .public FUN_ov132_02145018
 .public FUN_ov132_02152f00
-.public unk_0209A2D8
+.public gBallTargetPos
 .public _ZN4Unit12setCurrentStEs
 .public _ZN4Unit12setCurrentTpEs
 .public FUN_ov132_0214388c
@@ -375,7 +375,7 @@
 .public _ZN6Random9SetStateAEP17MATHRandContext32
 .public FUN_ov132_02145030
 .public unk_0209A2CC
-.public unk_0209A2E0
+.public gBallLaunchPos
 .public unk_0209A2E8
 .public _ZN9CUtilGame16allocShootRecordEv
 .public FUN_ov132_0214731c
@@ -393,7 +393,7 @@
 .public FUN_ov132_021453c4
 .public _ZN9CUtilGame16setShootTeamFlagEii
 .public _ZN9CUtilGame15setPkActiveTeamEi
-.public FUN_ov132_0213bd7c
+.public _ZN9CUtilGame21resetUnitAfterEncountEP4Unit
 .public _ZN9CUtilGame22setTeamShootChainStateEii
 .public FUN_ov132_02150af8
 .public _ZN9CUtilGame17setUnitDefensePosEill

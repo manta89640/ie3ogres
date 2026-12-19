@@ -53,13 +53,13 @@ void _ZN9CUtilGame16calcMaxBallSpeedEP4Uniti(void);
 void _ZN9CUtilGame16getHomePassRangeEv(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame16getGoalNetDepthYEil(void);
-void _ZN9CUtilGame17isGoalKeeperReadyEP4Unit(void);
+void _ZN9CUtilGame19clearAllUnitTargetsEv(void);
 void _ZN9CUtilGame17setBallBounceFlagEi(void);
 void _ZN9CUtilGame17setShootTargetPosEll(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
-void _ZN9CUtilGame18getUnitKickAccuracyEP4Unit(void);
+void _ZN9CUtilGame19getUnitKickAccuracyEP4Unit(void);
 void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
 void _ZN9CUtilGame18updateBallSpinRateEv(void);
 void _ZN9CUtilGame19calcBallLaunchSpeedElltlihi(void);
@@ -1586,7 +1586,7 @@ p8_L23:
     mov r0, r10
     mov r1, r4
     mov r3, r6
-    bl _ZN9CUtilGame18getUnitKickAccuracyEP4Unit
+    bl _ZN9CUtilGame19getUnitKickAccuracyEP4Unit
     mov r0, r10
     mov r2, r4
     mov r3, r6
@@ -1605,7 +1605,7 @@ p8_L24:
     mov r0, r10
     mov r1, r4
     mov r2, r5
-    bl _ZN9CUtilGame18getUnitKickAccuracyEP4Unit
+    bl _ZN9CUtilGame19getUnitKickAccuracyEP4Unit
     ldrb r0, [r5, #0x5c]
     cmp r0, #2
     addne sp, sp, #0xa4
@@ -2219,7 +2219,7 @@ asm void CUtilGame::setupShootRecordNow(Unit *shooter, Unit *keeper, ShootRecord
     ldrsh r2, [r9, #0x94]
     bl _ZN9CUtilGame20updateBallTargetMarkEv
     mov r0, r10
-    bl _ZN9CUtilGame17isGoalKeeperReadyEP4Unit
+    bl _ZN9CUtilGame19clearAllUnitTargetsEv
     ldr r0, =gLogicThink
     ldrb r0, [r0, #0x887]
     cmp r0, #0

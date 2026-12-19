@@ -3,7 +3,7 @@
 .public _Znwm
 .public gConfig
 .public gAllocator
-.public unk_0209A13C
+.public gMatchCollisionHelper
 .public _ZdlPv
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN9CUtilGame16allocShootRecordEv
@@ -17,7 +17,7 @@
 .public _ZN9CUtilGame21getCurrentShootRecordEv
 .public _ZN9CUtilGame25getCurrentAntiShootRecordEv
 .public _ZN11ShootRecord17isSpecialShoot502Ev
-.public FUN_ov1_020de1ac
+.public _ZN14C3DFieldSprite15playShootEffectEP4Uniti
 .public _Z7GetUniti
 .public _ZN4Unit9isOnFieldEv
 .public _ZN11ShootRecord16isFirstShootStepEv
@@ -43,8 +43,8 @@
 .public _ZN9CUtilGame16isUnitStaminaLowEP4Unit
 .public FX_Div
 .public _ZN9CUtilGame19calcApproxCoordDistEllll
-.public unk_0209A2D8
-.public unk_0209A2E0
+.public gBallTargetPos
+.public gBallLaunchPos
 .public _Z16IsUnitBallHolderP4Unit
 .public _ZN4Unit16removeFieldFlagsEt
 .public _ZN4Unit14addStatusFlagsEt
@@ -53,7 +53,7 @@
 .public gWirelessUtil
 .public _ZN9CUtilGame14calcApproxDistEll
 .public _ZN9CUtilGame18getThinkUnitBySlotEi
-.public FUN_ov1_020e3b54
+.public _ZN14C3DFieldSprite17setUnitVisibilityEii
 .public _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
 .public _Z18FindActiveUnitByNoti
 .public _ZN9CUtilGame19releaseBallFromUnitEP4Uniti

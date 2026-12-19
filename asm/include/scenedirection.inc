@@ -14,7 +14,7 @@
 .public FUN_02052928
 .public g3DMagicCamera
 .public FUN_ov131_0214bdd0
-.public FUN_ov132_0213aefc
+.public _ZN9CUtilGame15hasThinkManagerEv
 .public _ZN5Movie9GetStatusEv
 .public gDeltaTime
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType

@@ -85,7 +85,7 @@
 .public _ZN11CLogicThink17getTeamMatchStatsEi
 .public _ZN9CUtilGame19notifyBallKickEventEi
 .public _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit
-.public _ZN9CUtilGame18getUnitKickAccuracyEP4Unit
+.public _ZN9CUtilGame19getUnitKickAccuracyEP4Unit
 .public g3DFieldSprite
 .public _ZN9CUtilGame19calcBallFlightRangeEltlh
 .public _ZN6Random5RandAEm
@@ -96,7 +96,7 @@
 .public _ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii
 .public gFieldBounds
 .public _ZN9CUtilGame20updateBallTargetMarkEv
-.public _ZN9CUtilGame17isGoalKeeperReadyEP4Unit
+.public _ZN9CUtilGame19clearAllUnitTargetsEv
 .public _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 .public _ZN9CUtilGame22startShootCameraEffectEi
 .public _ZN9CUtilGame20getUnitOffensePosPtrEi

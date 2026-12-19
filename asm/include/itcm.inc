@@ -134,8 +134,8 @@
 .public _ZN9CUtilGame22clearSubstitutionQueueEv
 .public FUN_ov132_02144a10
 .public _ZN9CUtilGame20clearPassTargetStateEv
-.public _ZN9CUtilGame17isGoalKeeperReadyEP4Unit
-.public FUN_ov132_0213be3c
+.public _ZN9CUtilGame19clearAllUnitTargetsEv
+.public _ZN9CUtilGame22clearAllUnitFieldFlagsEv
 .public _ZN9CUtilGame22invalidateOffsideLinesEv
 .public _ZN9CUtilGame27refreshTeamFormationMetricsEv
 .public FUN_ov132_02144c80
@@ -150,7 +150,7 @@
 .public ov132_02160304
 .public ov132_02160314
 .public ov132_02160324
-.public unk_0209A13C
+.public gMatchCollisionHelper
 .public unk_0209A380
 .public gSceneParams
 .public unk_0209A320
@@ -227,5 +227,5 @@
 .public _ZN9CUtilGame16isUnitStaminaLowEP4Unit
 .public _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
 .public _Z16UnitHasWaypointsPK4Unit
-.public FUN_ov132_0213bd7c
+.public _ZN9CUtilGame21resetUnitAfterEncountEP4Unit
 .public _ZN9CUtilGame21updateGoalkeeperThinkEP4Unit

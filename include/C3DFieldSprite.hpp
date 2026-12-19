@@ -13,6 +13,7 @@ public:
     void finalize(BOOL releaseCharacters);
     void update(BOOL animate, int mode);
     void setUnitMotion(Unit *unit, int motionNo, u8 direction, bool syncAngle);
+    void setUnitVisibility(int idx, BOOL visible);
     BOOL isLoaded(void);
     void setDisplayFlags(int flags);
     void addDisplayFlags(int flags);

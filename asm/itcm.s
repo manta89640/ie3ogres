@@ -2585,9 +2585,9 @@ _01FFA9C0:
 	mov r0, r4
 	bl _ZN9CUtilGame20clearPassTargetStateEv
 	mov r0, r4
-	bl _ZN9CUtilGame17isGoalKeeperReadyEP4Unit
+	bl _ZN9CUtilGame19clearAllUnitTargetsEv
 	mov r0, r4
-	bl FUN_ov132_0213be3c
+	bl _ZN9CUtilGame22clearAllUnitFieldFlagsEv
 	mov r0, r4
 	bl _ZN9CUtilGame22invalidateOffsideLinesEv
 	mov r0, r4
@@ -2732,7 +2732,7 @@ _01FFAC20: .word 0x3C4CCCCD
 _01FFAC24: .word 0x45800000
 _01FFAC28: .word ov132_02160324
 _01FFAC2C: .word gGameData
-_01FFAC30: .word unk_0209A13C
+_01FFAC30: .word gMatchCollisionHelper
 _01FFAC34: .word unk_0209A380
 _01FFAC38: .word gSceneParams
 _01FFAC3C: .word unk_0209A320
@@ -3089,7 +3089,7 @@ FUN_01ffb118: ; 0x01FFB118
 	mov r0, r1
 	ldr r1, _01FFB140 ; =0x0209A720
 	bx r12
-_01FFB138: .word unk_0209A13C
+_01FFB138: .word gMatchCollisionHelper
 _01FFB13C: .word FUN_ov132_021589d4
 _01FFB140: .word gFieldEnvData
 	arm_func_end FUN_01ffb118
@@ -3912,7 +3912,7 @@ _01FFBC04:
 	beq _01FFBC4C
 	mov r0, r7
 	mov r1, r5
-	bl FUN_ov132_0213bd7c
+	bl _ZN9CUtilGame21resetUnitAfterEncountEP4Unit
 _01FFBC4C:
 	add r6, r6, #1
 	cmp r6, #0x16

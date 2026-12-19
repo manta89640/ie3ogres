@@ -23,6 +23,18 @@ struct STeamRoster;
 
 struct BallState;
 
+class CMatchCollisionHelper
+{
+public:
+    CMatchCollisionHelper();
+    virtual ~CMatchCollisionHelper();
+
+    u32 helperFieldA;
+    u32 helperFieldB;
+};
+
+extern CMatchCollisionHelper *gMatchCollisionHelper;
+
 class CBallPhysics
 {
 public:
@@ -243,6 +255,24 @@ public:
     void updateFreeKickTakerThink(Unit *unit);
     void updateCornerKickTakerThink(Unit *unit);
     void updateGoalKickTakerThink(Unit *unit);
+    void release(void);
+    BOOL hasThinkManager(void);
+    int getUnitKickAccuracy(Unit *unit);
+    void resetBallAndUnitsForSetPiece(Unit *unit, int zoneIdx, BOOL flag);
+    void setBallHolderForSetPiece(Unit *unit, int zoneIdx, BOOL flag);
+    void setupSetPieceBallPos(Unit *unit, int zoneIdx);
+    void assignPassInterceptors(Unit *passer, BallState *ball);
+    void resetUnitAfterEncount(Unit *unit);
+    void clearAllUnitTargets(void);
+    void clearAllUnitFieldFlags(void);
+    void onSetPieceBallActivated(void);
+    BOOL isUnitCollidingWithAny(Unit *unit);
+    BOOL isShootActionState(int action);
+    void resetAllUnitSprites(void);
+    BOOL getUnitMoveTargetPos(Unit *unit, FieldPos *outPos);
+    void applyUnitStunAndReleaseBall(u16 unitNo, int stunTime, BOOL setFlag);
+    void setUnitFreezeTimer(Unit *unit, int freezeTime);
+    BOOL calcActionDestination(Unit *unit, const SThinkActionData *actionData, FieldPos *outPos);
     fx32 getUnitPassRange(Unit *unit);
     fx32 getHomePassRange(void);
     fx32 getAwayPassRange(void);
@@ -615,7 +645,9 @@ public:
     int calcCpuCommandRate(Unit *unit, int cmdCount);
 
 private:
-    u8 headerDataA[0x68];
+    int feverMaxFrames;
+    int feverStageFrames;
+    u8 headerDataA[0x60];
     fx32 shootTargetPos[2];
     fx32 setPieceSpotPos[2];
     u8 headerDataBa[0x28];
@@ -636,17 +668,21 @@ private:
     u8 midDataB3a2[0x08];
     int shootMissReason;
     int shootMissSubState;
-    u8 midDataB3b[0x3C];
+    u8 midDataB3b1[0x04];
+    void *matchEventBuf;
+    u8 midDataB3b2[0x28];
+    void *recordBuf1F4;
+    void *recordBuf1F8;
+    void *recordBuf1FC;
     ShootRecord *shootRecords;
     EncountRecord *encountRecords;
     AntiShootRecord *antiShootRecords;
-    u32 midDataB4a0;
+    void *recordBuf20C;
     u8 *cmdEventStates;
     u8 midDataB4a1a[0x64];
     fx32 passTargetPos[2];
-    u8 midDataB4a1b1[0x0C];
     fx32 cachedOffsideLineY[2];
-    u8 midDataB4a1b2[0x04];
+    u8 midDataB4a1b[0x10];
     u16 activeRosterIds[32];
     u8 midDataB4a2[0x10];
     u16 teamEncountWins[2];
@@ -673,11 +709,16 @@ private:
     u8 pkKickerIdx;
     u8 midDataB5b[0x02];
     u8 matchRecordsDisabled;
-    u8 midDataC[0x06];
+    u8 keeperEncountBlocked;
+    u8 midDataC[0x05];
     u8 ballControlFlag;
-    u8 tailDataA1[0x08];
+    u8 tailDataA1[0x06];
+    u8 matchFlag374;
+    u8 matchFlag375;
     u8 eventCameraFlag;
-    u8 tailDataA2[0x2D];
+    u8 tailDataA2a[0x21];
+    s16 matchTimer398;
+    u8 tailDataA2b[0x0A];
     u8 shootTeamFlag[2];
     u8 shootTeamFlagPad[2];
     int shootSelectedCmd[2];
@@ -737,6 +778,7 @@ u16 ReflectAngleHorizontal(u16 angle, int mode);
 int AngleToDiagonalDirection(u16 angle);
 fx32 SolveQuadraticFx32(fx32 a, fx32 b, fx32 c, BOOL pickPositive);
 void ClampPosToInsetRect(FieldPos *pos, const FieldRect *rect, fx32 inset);
+BOOL IsUnitBallHolder(Unit *unit);
 extern FieldPos gPkSpotPos[2];
 
 class CUtilLogic

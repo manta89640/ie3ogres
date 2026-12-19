@@ -121,7 +121,7 @@
 .public _Z7GetUniti
 .public _Z16ScreenToFieldPosiiPlS_
 .public _ZN9CUtilGame29isValidCurrentSetPieceUnitPosEP4UnitllPlS2_
-.public FUN_ov132_0213c074
+.public _ZN9CUtilGame22isUnitCollidingWithAnyEP4Unit
 .public _Z14IsPlayPeriodPkv
 .public FUN_ov1_020e4354
 .public _ZN14C3DFieldSprite15addDisplayFlagsEi
