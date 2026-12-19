@@ -72514,5 +72514,5902 @@
     }
    ]
   }
- ]
+ ],
+ "sounds": {
+  "commonBank0": [
+   {
+    "bank": 0,
+    "cue": 31,
+    "name": "Hissatsu Activation Whoosh / Chime",
+    "role": "Played at cutscene start on move activation (paired with #32)"
+   },
+   {
+    "bank": 0,
+    "cue": 32,
+    "name": "Hissatsu Name Banner Cut-In Sting",
+    "role": "Played when the hissatsu name banner slides in (paired with #31)"
+   },
+   {
+    "bank": 0,
+    "cue": 50,
+    "name": "Special Event / Match Transition Cue",
+    "role": "Played during special match transition cutscenes"
+   },
+   {
+    "bank": 0,
+    "cue": 51,
+    "name": "Match Crowd / Heavy Impact Cue",
+    "role": "Played on major match/tactics beats and transitions"
+   }
+  ],
+  "shared3D": [
+   {
+    "bank": "3D_000",
+    "cue": 1,
+    "name": "Shared 3D Action Primary Cue",
+    "role": "General 3D match event cue"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 2,
+    "name": "Shared 3D Action Secondary Cue",
+    "role": "General 3D match event outcome cue"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 298,
+    "name": "Goal Crowd Cheer & Celebration Roar",
+    "role": "Played right after the ball hits the net in goal scenes (`act00120000/1`)"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 299,
+    "name": "Goal Whistle / Celebration Fanfare",
+    "role": "Played on goal confirmation (`act00120000`, `act00905101`)"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 300,
+    "name": "Footstep / Sprint Approach",
+    "role": "Player running/approaching in basic dribbles, blocks, and shoots"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 301,
+    "name": "Dribble / Feint Whoosh",
+    "role": "Quick dash, feint, or wind-up swoosh paired with #300"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 302,
+    "name": "Body Clash / Tackle Contact",
+    "role": "Player-to-player collision or duel contact"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 303,
+    "name": "Ball Impact / Kick / Catch Thud",
+    "role": "Standard ball kick, catch glove thud, or deflection impact"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 304,
+    "name": "Sliding Tackle Ground Skid",
+    "role": "Grass/dirt scrape during sliding tackles (`act00010020`)"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 305,
+    "name": "Power Kick / Keeper Punch Strike",
+    "role": "Heavy shoot kick (`act00020000`) or keeper punch (`act00021010`)"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 306,
+    "name": "Goal Net Rip / Ball Hitting Net",
+    "role": "First cue of every goal scored cutscene (`act00120000/1/2`)"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 307,
+    "name": "Aerial Dive / Leap Whoosh",
+    "role": "Diving save, jump, or dodge swoosh (`act00030000/1`)"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 308,
+    "name": "Landing / Ground Roll / Bounce",
+    "role": "Body landing or ball bouncing on turf (`act00030000/1`, `act00040000`)"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 309,
+    "name": "Header Ball Impact",
+    "role": "Head-to-ball strike (`act00020004/5`)"
+   },
+   {
+    "bank": "3D_000",
+    "cue": 671,
+    "name": "Keeper Save / Deflect Ring",
+    "role": "Glove stop / deflection accent (`act00021000`, `act00021010`, `3D_770`)"
+   }
+  ],
+  "shared2D": [
+   {
+    "bank": "2D_000",
+    "cue": 1,
+    "name": "Hissatsu Tactics Activation Chime / Swoosh",
+    "role": "Played on all 21 hissatsu tactics (`act00400000`–`400021`)"
+   }
+  ],
+  "hissatsuCues": [
+   {
+    "bank": "3D_000_b",
+    "cue": 295,
+    "name": "Act 121000 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     121000
+    ]
+   },
+   {
+    "bank": "3D_000_b",
+    "cue": 296,
+    "name": "Act 121000 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     121000
+    ]
+   },
+   {
+    "bank": "3D_000_b",
+    "cue": 298,
+    "name": "Act 121000 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     121000
+    ]
+   },
+   {
+    "bank": "3D_000_b",
+    "cue": 304,
+    "name": "Act 121000 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     121000
+    ]
+   },
+   {
+    "bank": "3D_001",
+    "cue": 310,
+    "name": "Inazuma Drop — Main Cutscene Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100000,
+     100009
+    ]
+   },
+   {
+    "bank": "3D_004",
+    "cue": 320,
+    "name": "Bunshinfeinto — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101000
+    ]
+   },
+   {
+    "bank": "3D_005",
+    "cue": 325,
+    "name": "Gale Dash — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101010
+    ]
+   },
+   {
+    "bank": "3D_006",
+    "cue": 5,
+    "name": "The Wall — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102008,
+     102009
+    ]
+   },
+   {
+    "bank": "3D_006",
+    "cue": 330,
+    "name": "The Wall — Main Cutscene Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102000,
+     102001
+    ]
+   },
+   {
+    "bank": "3D_007",
+    "cue": 335,
+    "name": "Kira-suraido — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102010
+    ]
+   },
+   {
+    "bank": "3D_008",
+    "cue": 340,
+    "name": "God Hand — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103000,
+     103480
+    ]
+   },
+   {
+    "bank": "3D_008",
+    "cue": 341,
+    "name": "God Hand — Catch / Save Success Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103000,
+     103480
+    ]
+   },
+   {
+    "bank": "3D_009",
+    "cue": 345,
+    "name": "Pawa-Shield — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103010
+    ]
+   },
+   {
+    "bank": "3D_009",
+    "cue": 346,
+    "name": "Pawa-Shield — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103010
+    ]
+   },
+   {
+    "bank": "3D_010",
+    "cue": 350,
+    "name": "Twin Boost — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100010
+    ]
+   },
+   {
+    "bank": "3D_013",
+    "cue": 355,
+    "name": "HyakuretsuShot — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100030,
+     100039
+    ]
+   },
+   {
+    "bank": "3D_014",
+    "cue": 360,
+    "name": "Fire Tornado — Main Cutscene Soundtrack",
+    "vibe": "fire/roar, wind/whoosh",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100020,
+     100029,
+     100420,
+     100429
+    ]
+   },
+   {
+    "bank": "3D_015",
+    "cue": 365,
+    "name": "Inazuma No. 1 — Main Cutscene Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100040,
+     100049
+    ]
+   },
+   {
+    "bank": "3D_016",
+    "cue": 370,
+    "name": "Tatsumakisenpuu — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101020
+    ]
+   },
+   {
+    "bank": "3D_017",
+    "cue": 375,
+    "name": "Illusion Ball — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101030
+    ]
+   },
+   {
+    "bank": "3D_018",
+    "cue": 380,
+    "name": "KoiruTurn — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102020
+    ]
+   },
+   {
+    "bank": "3D_019",
+    "cue": 385,
+    "name": "Earth Kueiku — Main Cutscene Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102030
+    ]
+   },
+   {
+    "bank": "3D_020",
+    "cue": 387,
+    "name": "Dragon Crash — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100050,
+     100059
+    ]
+   },
+   {
+    "bank": "3D_021",
+    "cue": 389,
+    "name": "Gurene-doShot — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100060
+    ]
+   },
+   {
+    "bank": "3D_022",
+    "cue": 4,
+    "name": "Phantom Shoot — Shoot-Chain Variant Soundtrack",
+    "vibe": "dark/ominous",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100089
+    ]
+   },
+   {
+    "bank": "3D_022",
+    "cue": 391,
+    "name": "Phantom Shoot — Main Cutscene Soundtrack",
+    "vibe": "dark/ominous",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100080
+    ]
+   },
+   {
+    "bank": "3D_023",
+    "cue": 393,
+    "name": "Kuikudorou — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102040
+    ]
+   },
+   {
+    "bank": "3D_024",
+    "cue": 395,
+    "name": "Nekketsu Punch — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103020
+    ]
+   },
+   {
+    "bank": "3D_024",
+    "cue": 397,
+    "name": "Nekketsu Punch — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103020
+    ]
+   },
+   {
+    "bank": "3D_026",
+    "cue": 399,
+    "name": "Shoot Poketo — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103030
+    ]
+   },
+   {
+    "bank": "3D_026",
+    "cue": 401,
+    "name": "Shoot Poketo — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103030
+    ]
+   },
+   {
+    "bank": "3D_028",
+    "cue": 403,
+    "name": "Death Zone — Main Cutscene Soundtrack",
+    "vibe": "dark/ominous",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100070,
+     104480
+    ]
+   },
+   {
+    "bank": "3D_030",
+    "cue": 407,
+    "name": "Puresha-Punch — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103080
+    ]
+   },
+   {
+    "bank": "3D_030",
+    "cue": 409,
+    "name": "Puresha-Punch — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103080
+    ]
+   },
+   {
+    "bank": "3D_032",
+    "cue": 411,
+    "name": "Dash Akuseru — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101040
+    ]
+   },
+   {
+    "bank": "3D_033",
+    "cue": 413,
+    "name": "Hawk Shot — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100090,
+     100099
+    ]
+   },
+   {
+    "bank": "3D_034",
+    "cue": 415,
+    "name": "Meteor Ataku — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100100
+    ]
+   },
+   {
+    "bank": "3D_035",
+    "cue": 417,
+    "name": "Snake Shot — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100110,
+     100119
+    ]
+   },
+   {
+    "bank": "3D_036",
+    "cue": 419,
+    "name": "SupininguShoot — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100120,
+     100129
+    ]
+   },
+   {
+    "bank": "3D_037",
+    "cue": 421,
+    "name": "SuiseiShoot — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100130
+    ]
+   },
+   {
+    "bank": "3D_038",
+    "cue": 423,
+    "name": "Rolling Kick — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100140,
+     100149
+    ]
+   },
+   {
+    "bank": "3D_039",
+    "cue": 425,
+    "name": "BunshinShoot — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100150,
+     100159
+    ]
+   },
+   {
+    "bank": "3D_040",
+    "cue": 427,
+    "name": "DainamaitoShoot — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100160,
+     100169
+    ]
+   },
+   {
+    "bank": "3D_041",
+    "cue": 429,
+    "name": "PatoriotoShoot — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100170
+    ]
+   },
+   {
+    "bank": "3D_042",
+    "cue": 431,
+    "name": "Spiral Shot — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100180
+    ]
+   },
+   {
+    "bank": "3D_043",
+    "cue": 433,
+    "name": "Freeze Shot — Main Cutscene Soundtrack",
+    "vibe": "ice/water",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100190
+    ]
+   },
+   {
+    "bank": "3D_044",
+    "cue": 435,
+    "name": "Cross Drive — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100200,
+     100209
+    ]
+   },
+   {
+    "bank": "3D_0440",
+    "cue": 1,
+    "name": "Bakunetsu Storm — Main Cutscene Soundtrack",
+    "vibe": "fire/roar, wind/whoosh",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100440
+    ]
+   },
+   {
+    "bank": "3D_045",
+    "cue": 437,
+    "name": "Kamikakushi — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100210,
+     100219
+    ]
+   },
+   {
+    "bank": "3D_0450",
+    "cue": 1,
+    "name": "Tsunamibu-suto — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100450
+    ]
+   },
+   {
+    "bank": "3D_046",
+    "cue": 439,
+    "name": "SaikoShot — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100220
+    ]
+   },
+   {
+    "bank": "3D_0460",
+    "cue": 1,
+    "name": "Death Zone 2 — Main Cutscene Soundtrack",
+    "vibe": "dark/ominous",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100460
+    ]
+   },
+   {
+    "bank": "3D_047",
+    "cue": 441,
+    "name": "Condor Daibu — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100230,
+     100239
+    ]
+   },
+   {
+    "bank": "3D_0470",
+    "cue": 1,
+    "name": "Ji Earth — Main Cutscene Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100470
+    ]
+   },
+   {
+    "bank": "3D_048",
+    "cue": 443,
+    "name": "Ran Ball Ran — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100240
+    ]
+   },
+   {
+    "bank": "3D_0480",
+    "cue": 1,
+    "name": "ReinBall-pu — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100480
+    ]
+   },
+   {
+    "bank": "3D_049",
+    "cue": 445,
+    "name": "ToraianguruZ — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100250,
+     100252
+    ]
+   },
+   {
+    "bank": "3D_0490",
+    "cue": 1,
+    "name": "Astro Break — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100490
+    ]
+   },
+   {
+    "bank": "3D_050",
+    "cue": 447,
+    "name": "Dokonjoubato — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100260,
+     100269
+    ]
+   },
+   {
+    "bank": "3D_0500",
+    "cue": 1,
+    "name": "Meteor Blade — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi, blade/slash",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100500,
+     100509,
+     100510,
+     100519
+    ]
+   },
+   {
+    "bank": "3D_051",
+    "cue": 449,
+    "name": "RifurekutobaStar — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100270
+    ]
+   },
+   {
+    "bank": "3D_052",
+    "cue": 451,
+    "name": "Kunfu-hedo — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100280
+    ]
+   },
+   {
+    "bank": "3D_0520",
+    "cue": 1,
+    "name": "Tokachiefubonba- — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100520,
+     100529
+    ]
+   },
+   {
+    "bank": "3D_053",
+    "cue": 453,
+    "name": "ShainDrive — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100290
+    ]
+   },
+   {
+    "bank": "3D_0530",
+    "cue": 1,
+    "name": "Kunfu-ataku — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100530,
+     100539
+    ]
+   },
+   {
+    "bank": "3D_054",
+    "cue": 455,
+    "name": "DibainArrow — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100300
+    ]
+   },
+   {
+    "bank": "3D_055",
+    "cue": 457,
+    "name": "BakuTornado — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100310,
+     100319
+    ]
+   },
+   {
+    "bank": "3D_0550",
+    "cue": 1,
+    "name": "Double Gurene-do — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100550,
+     100559
+    ]
+   },
+   {
+    "bank": "3D_056",
+    "cue": 459,
+    "name": "Ta-zanKick — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100320,
+     100329
+    ]
+   },
+   {
+    "bank": "3D_0560",
+    "cue": 1,
+    "name": "Kurukuruhedo — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100560,
+     100569
+    ]
+   },
+   {
+    "bank": "3D_057",
+    "cue": 461,
+    "name": "God Knows — Main Cutscene Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100330
+    ]
+   },
+   {
+    "bank": "3D_0570",
+    "cue": 1,
+    "name": "Reboryu-shonV — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100570
+    ]
+   },
+   {
+    "bank": "3D_058",
+    "cue": 463,
+    "name": "Dragon Tornado — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh, creature/spirit",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100340
+    ]
+   },
+   {
+    "bank": "3D_0580",
+    "cue": 1,
+    "name": "Abisegeri — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100580
+    ]
+   },
+   {
+    "bank": "3D_0580",
+    "cue": 4,
+    "name": "Abisegeri — Shoot-Chain Variant Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100589
+    ]
+   },
+   {
+    "bank": "3D_059",
+    "cue": 465,
+    "name": "Tsuchidaruma — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100350,
+     100359
+    ]
+   },
+   {
+    "bank": "3D_0590",
+    "cue": 1,
+    "name": "Dragon Cannon — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100590
+    ]
+   },
+   {
+    "bank": "3D_0590",
+    "cue": 5,
+    "name": "Dragon Cannon — Shoot-Block Variant Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100599
+    ]
+   },
+   {
+    "bank": "3D_060",
+    "cue": 467,
+    "name": "Flame Nokazamidori — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100360
+    ]
+   },
+   {
+    "bank": "3D_0600",
+    "cue": 1,
+    "name": "Dual Strike — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100600
+    ]
+   },
+   {
+    "bank": "3D_061",
+    "cue": 469,
+    "name": "Inazuma Break — Main Cutscene Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100370
+    ]
+   },
+   {
+    "bank": "3D_0610",
+    "cue": 1,
+    "name": "Wolf Legend — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100610,
+     905201
+    ]
+   },
+   {
+    "bank": "3D_062",
+    "cue": 471,
+    "name": "The Phoenix — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100400
+    ]
+   },
+   {
+    "bank": "3D_0620",
+    "cue": 1,
+    "name": "皇帝Penguin 1 No. — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100620
+    ]
+   },
+   {
+    "bank": "3D_063",
+    "cue": 473,
+    "name": "Jigokuguruma — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101050
+    ]
+   },
+   {
+    "bank": "3D_0630",
+    "cue": 1,
+    "name": "Ro-zuSplash — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100630,
+     100639
+    ]
+   },
+   {
+    "bank": "3D_064",
+    "cue": 475,
+    "name": "Heat Takuru — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101060
+    ]
+   },
+   {
+    "bank": "3D_0640",
+    "cue": 1,
+    "name": "Dokonjoukurabu — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100640
+    ]
+   },
+   {
+    "bank": "3D_065",
+    "cue": 477,
+    "name": "JiguzaguSpark — Main Cutscene Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101070
+    ]
+   },
+   {
+    "bank": "3D_0650",
+    "cue": 1,
+    "name": "NihyakuretsuShot — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100650,
+     100659
+    ]
+   },
+   {
+    "bank": "3D_066",
+    "cue": 479,
+    "name": "Tamanoripiero — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101080
+    ]
+   },
+   {
+    "bank": "3D_0660",
+    "cue": 1,
+    "name": "Gunguniru — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100660,
+     905206
+    ]
+   },
+   {
+    "bank": "3D_067",
+    "cue": 481,
+    "name": "Noroi — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101090
+    ]
+   },
+   {
+    "bank": "3D_068",
+    "cue": 483,
+    "name": "Super Arumajiro — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101100
+    ]
+   },
+   {
+    "bank": "3D_0680",
+    "cue": 1,
+    "name": "Dragon Grand — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100680
+    ]
+   },
+   {
+    "bank": "3D_069",
+    "cue": 485,
+    "name": "Dokugirinojutsu — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101110
+    ]
+   },
+   {
+    "bank": "3D_0690",
+    "cue": 1,
+    "name": "Tri-Pegasus — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100690
+    ]
+   },
+   {
+    "bank": "3D_070",
+    "cue": 487,
+    "name": "Super Sukyan — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101120
+    ]
+   },
+   {
+    "bank": "3D_070",
+    "cue": 488,
+    "name": "Super Sukyan — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102130
+    ]
+   },
+   {
+    "bank": "3D_0700",
+    "cue": 1,
+    "name": "Inazuma No. 1 Drop — Main Cutscene Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100700
+    ]
+   },
+   {
+    "bank": "3D_071",
+    "cue": 489,
+    "name": "Gorimuchuu — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101130
+    ]
+   },
+   {
+    "bank": "3D_0710",
+    "cue": 1,
+    "name": "Ganimedepuroton — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100710
+    ]
+   },
+   {
+    "bank": "3D_072",
+    "cue": 491,
+    "name": "Boost Glider — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101140
+    ]
+   },
+   {
+    "bank": "3D_073",
+    "cue": 493,
+    "name": "Zanzou — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101150
+    ]
+   },
+   {
+    "bank": "3D_074",
+    "cue": 495,
+    "name": "Mogurafeinto — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101160
+    ]
+   },
+   {
+    "bank": "3D_0740",
+    "cue": 1,
+    "name": "JanpinguThunder — Main Cutscene Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100740
+    ]
+   },
+   {
+    "bank": "3D_075",
+    "cue": 497,
+    "name": "Kamaitachi — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101170
+    ]
+   },
+   {
+    "bank": "3D_076",
+    "cue": 499,
+    "name": "Monki-Turn — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101180
+    ]
+   },
+   {
+    "bank": "3D_0760",
+    "cue": 1,
+    "name": "Eagle BaStar — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi, creature/spirit",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100760
+    ]
+   },
+   {
+    "bank": "3D_077",
+    "cue": 501,
+    "name": "Heaven's Time — Main Cutscene Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101190
+    ]
+   },
+   {
+    "bank": "3D_0770",
+    "cue": 1,
+    "name": "Batafuraidori-mu — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100770,
+     100779
+    ]
+   },
+   {
+    "bank": "3D_078",
+    "cue": 503,
+    "name": "Judge Through — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101200
+    ]
+   },
+   {
+    "bank": "3D_0780",
+    "cue": 1,
+    "name": "Universe Blast — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100780,
+     100789
+    ]
+   },
+   {
+    "bank": "3D_079",
+    "cue": 505,
+    "name": "Dash Storm — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101210
+    ]
+   },
+   {
+    "bank": "3D_0790",
+    "cue": 1,
+    "name": "Gaia Break — Main Cutscene Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100790
+    ]
+   },
+   {
+    "bank": "3D_080",
+    "cue": 507,
+    "name": "Moon Saruto — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101220
+    ]
+   },
+   {
+    "bank": "3D_0800",
+    "cue": 1,
+    "name": "Mega NeCrash — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100800
+    ]
+   },
+   {
+    "bank": "3D_0800",
+    "cue": 4,
+    "name": "Mega NeCrash — Shoot-Chain Variant Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100809
+    ]
+   },
+   {
+    "bank": "3D_081",
+    "cue": 509,
+    "name": "Majiku — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101230
+    ]
+   },
+   {
+    "bank": "3D_0810",
+    "cue": 1,
+    "name": "Twin Boost F — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100810
+    ]
+   },
+   {
+    "bank": "3D_082",
+    "cue": 511,
+    "name": "Kumonoito — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102050
+    ]
+   },
+   {
+    "bank": "3D_0820",
+    "cue": 1,
+    "name": "Double Tornado — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100820,
+     100829
+    ]
+   },
+   {
+    "bank": "3D_083",
+    "cue": 513,
+    "name": "Cyclone — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102060
+    ]
+   },
+   {
+    "bank": "3D_0830",
+    "cue": 1,
+    "name": "Atomic Flare — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100830,
+     100839
+    ]
+   },
+   {
+    "bank": "3D_084",
+    "cue": 515,
+    "name": "FeikuBall — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102070
+    ]
+   },
+   {
+    "bank": "3D_0840",
+    "cue": 1,
+    "name": "SekyuritiShot — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100840
+    ]
+   },
+   {
+    "bank": "3D_085",
+    "cue": 517,
+    "name": "Kagenui — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102080
+    ]
+   },
+   {
+    "bank": "3D_0850",
+    "cue": 1,
+    "name": "Supernova — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100850
+    ]
+   },
+   {
+    "bank": "3D_086",
+    "cue": 519,
+    "name": "Shikofumi — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102090
+    ]
+   },
+   {
+    "bank": "3D_0860",
+    "cue": 1,
+    "name": "Space Penguin — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi, creature/spirit",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100860
+    ]
+   },
+   {
+    "bank": "3D_087",
+    "cue": 5,
+    "name": "Ho-ntorein — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102108,
+     102109
+    ]
+   },
+   {
+    "bank": "3D_087",
+    "cue": 521,
+    "name": "Ho-ntorein — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102100
+    ]
+   },
+   {
+    "bank": "3D_0870",
+    "cue": 1,
+    "name": "Waiba-nCrash — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100870
+    ]
+   },
+   {
+    "bank": "3D_088",
+    "cue": 523,
+    "name": "Hurricane Arrow — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102110
+    ]
+   },
+   {
+    "bank": "3D_0880",
+    "cue": 1,
+    "name": "Waiba-nBlizzard — Main Cutscene Soundtrack",
+    "vibe": "ice/water",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100880
+    ]
+   },
+   {
+    "bank": "3D_089",
+    "cue": 5,
+    "name": "Supiningukato — Shoot-Block Variant Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102128,
+     102129
+    ]
+   },
+   {
+    "bank": "3D_089",
+    "cue": 525,
+    "name": "Supiningukato — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102120
+    ]
+   },
+   {
+    "bank": "3D_0900",
+    "cue": 1,
+    "name": "Dark Phoenix — Main Cutscene Soundtrack",
+    "vibe": "fire/roar, dark/ominous",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100900
+    ]
+   },
+   {
+    "bank": "3D_091",
+    "cue": 529,
+    "name": "Onryou — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102140
+    ]
+   },
+   {
+    "bank": "3D_0910",
+    "cue": 1,
+    "name": "Triple Bu-suto — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100910
+    ]
+   },
+   {
+    "bank": "3D_092",
+    "cue": 531,
+    "name": "Doperugenga- — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102150
+    ]
+   },
+   {
+    "bank": "3D_0920",
+    "cue": 1,
+    "name": "Neo Galaxy — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100920
+    ]
+   },
+   {
+    "bank": "3D_093",
+    "cue": 533,
+    "name": "Kagomekagome — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102160
+    ]
+   },
+   {
+    "bank": "3D_0930",
+    "cue": 1,
+    "name": "AsarutoShoot — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100930
+    ]
+   },
+   {
+    "bank": "3D_094",
+    "cue": 535,
+    "name": "Ha-vesuto — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102170
+    ]
+   },
+   {
+    "bank": "3D_0940",
+    "cue": 1,
+    "name": "God Break — Main Cutscene Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100940
+    ]
+   },
+   {
+    "bank": "3D_095",
+    "cue": 5,
+    "name": "SabakinoIron Hammer — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102188,
+     102189
+    ]
+   },
+   {
+    "bank": "3D_095",
+    "cue": 537,
+    "name": "SabakinoIron Hammer — Main Cutscene Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102180
+    ]
+   },
+   {
+    "bank": "3D_0950",
+    "cue": 1,
+    "name": "Mega Tonhedo — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     100950,
+     100959
+    ]
+   },
+   {
+    "bank": "3D_096",
+    "cue": 539,
+    "name": "Mega Kueiku — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102190
+    ]
+   },
+   {
+    "bank": "3D_0960",
+    "cue": 1,
+    "name": "TsuutenkakuShoot — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100960,
+     100969
+    ]
+   },
+   {
+    "bank": "3D_097",
+    "cue": 541,
+    "name": "Blade Ataku — Main Cutscene Soundtrack",
+    "vibe": "blade/slash",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102200
+    ]
+   },
+   {
+    "bank": "3D_0970",
+    "cue": 1,
+    "name": "Northern Impact — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100970,
+     100979
+    ]
+   },
+   {
+    "bank": "3D_098",
+    "cue": 543,
+    "name": "Ushironoshoumen — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102210
+    ]
+   },
+   {
+    "bank": "3D_0980",
+    "cue": 1,
+    "name": "Fire Blizzard — Main Cutscene Soundtrack",
+    "vibe": "fire/roar, ice/water",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100890,
+     100980
+    ]
+   },
+   {
+    "bank": "3D_099",
+    "cue": 545,
+    "name": "Yugamukuukan — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103040
+    ]
+   },
+   {
+    "bank": "3D_099",
+    "cue": 546,
+    "name": "Yugamukuukan — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103040
+    ]
+   },
+   {
+    "bank": "3D_0990",
+    "cue": 1,
+    "name": "Crossfire — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100750,
+     100990
+    ]
+   },
+   {
+    "bank": "3D_100",
+    "cue": 547,
+    "name": "Kaunta-Strike — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103050
+    ]
+   },
+   {
+    "bank": "3D_100",
+    "cue": 548,
+    "name": "Kaunta-Strike — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103050
+    ]
+   },
+   {
+    "bank": "3D_101",
+    "cue": 549,
+    "name": "Go-ruzurashi — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103060
+    ]
+   },
+   {
+    "bank": "3D_101",
+    "cue": 550,
+    "name": "Go-ruzurashi — Catch / Save Success Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103060
+    ]
+   },
+   {
+    "bank": "3D_102",
+    "cue": 551,
+    "name": "Triple Defense — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103070
+    ]
+   },
+   {
+    "bank": "3D_102",
+    "cue": 552,
+    "name": "Triple Defense — Catch / Save Success Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103070
+    ]
+   },
+   {
+    "bank": "3D_103",
+    "cue": 553,
+    "name": "Tornado Catch — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103090
+    ]
+   },
+   {
+    "bank": "3D_103",
+    "cue": 554,
+    "name": "Tornado Catch — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103090
+    ]
+   },
+   {
+    "bank": "3D_104",
+    "cue": 555,
+    "name": "TafunesuBlock — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103100
+    ]
+   },
+   {
+    "bank": "3D_104",
+    "cue": 556,
+    "name": "TafunesuBlock — Catch / Save Success Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103100
+    ]
+   },
+   {
+    "bank": "3D_105",
+    "cue": 557,
+    "name": "Furupawa-Shield — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103110
+    ]
+   },
+   {
+    "bank": "3D_105",
+    "cue": 558,
+    "name": "Furupawa-Shield — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103110
+    ]
+   },
+   {
+    "bank": "3D_106",
+    "cue": 559,
+    "name": "Makiwarichopu — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103120
+    ]
+   },
+   {
+    "bank": "3D_106",
+    "cue": 560,
+    "name": "Makiwarichopu — Catch / Save Success Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103120
+    ]
+   },
+   {
+    "bank": "3D_107",
+    "cue": 561,
+    "name": "Tsumuji — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103130
+    ]
+   },
+   {
+    "bank": "3D_107",
+    "cue": 562,
+    "name": "Tsumuji — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103130
+    ]
+   },
+   {
+    "bank": "3D_108",
+    "cue": 563,
+    "name": "Rocket Kobushi — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103140
+    ]
+   },
+   {
+    "bank": "3D_108",
+    "cue": 564,
+    "name": "Rocket Kobushi — Catch / Save Success Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103140
+    ]
+   },
+   {
+    "bank": "3D_109",
+    "cue": 565,
+    "name": "WairudoClaw — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "blade/slash",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103150
+    ]
+   },
+   {
+    "bank": "3D_109",
+    "cue": 566,
+    "name": "WairudoClaw — Catch / Save Success Soundtrack",
+    "vibe": "blade/slash",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103150
+    ]
+   },
+   {
+    "bank": "3D_110",
+    "cue": 567,
+    "name": "Giga NtoWall — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103160
+    ]
+   },
+   {
+    "bank": "3D_110",
+    "cue": 568,
+    "name": "Giga NtoWall — Catch / Save Success Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103160
+    ]
+   },
+   {
+    "bank": "3D_111",
+    "cue": 569,
+    "name": "Kogarashi — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103170
+    ]
+   },
+   {
+    "bank": "3D_111",
+    "cue": 570,
+    "name": "Kogarashi — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103170
+    ]
+   },
+   {
+    "bank": "3D_112",
+    "cue": 571,
+    "name": "Kira-Blade — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "blade/slash",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103180
+    ]
+   },
+   {
+    "bank": "3D_112",
+    "cue": 572,
+    "name": "Kira-Blade — Catch / Save Success Soundtrack",
+    "vibe": "blade/slash",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103180
+    ]
+   },
+   {
+    "bank": "3D_113",
+    "cue": 573,
+    "name": "TsunamiWall — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/roar, earth/rumble",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103190
+    ]
+   },
+   {
+    "bank": "3D_113",
+    "cue": 574,
+    "name": "TsunamiWall — Catch / Save Success Soundtrack",
+    "vibe": "fire/roar, earth/rumble",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103190
+    ]
+   },
+   {
+    "bank": "3D_114",
+    "cue": 575,
+    "name": "Explosive Punch — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103200
+    ]
+   },
+   {
+    "bank": "3D_114",
+    "cue": 576,
+    "name": "Explosive Punch — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103200
+    ]
+   },
+   {
+    "bank": "3D_115",
+    "cue": 577,
+    "name": "Majin The Hand — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103210,
+     103470
+    ]
+   },
+   {
+    "bank": "3D_115",
+    "cue": 578,
+    "name": "Majin The Hand — Catch / Save Success Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103210,
+     103470
+    ]
+   },
+   {
+    "bank": "3D_116",
+    "cue": 579,
+    "name": "皇帝Penguin 2 No. — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     100390,
+     104490
+    ]
+   },
+   {
+    "bank": "3D_117",
+    "cue": 581,
+    "name": "The Galaxy — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     100380
+    ]
+   },
+   {
+    "bank": "3D_118",
+    "cue": 583,
+    "name": "KorodoraShoot — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100410
+    ]
+   },
+   {
+    "bank": "3D_120",
+    "cue": 585,
+    "name": "Eternal Blizzard — Main Cutscene Soundtrack",
+    "vibe": "ice/water",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100430,
+     100431
+    ]
+   },
+   {
+    "bank": "3D_1240",
+    "cue": 1,
+    "name": "Maboroshidoriburu — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101240
+    ]
+   },
+   {
+    "bank": "3D_1250",
+    "cue": 1,
+    "name": "Toumeifeinto — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101250
+    ]
+   },
+   {
+    "bank": "3D_1260",
+    "cue": 1,
+    "name": "RepuuDash — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101260
+    ]
+   },
+   {
+    "bank": "3D_1270",
+    "cue": 1,
+    "name": "NininSun Kyaku — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101270
+    ]
+   },
+   {
+    "bank": "3D_1280",
+    "cue": 1,
+    "name": "O-roradoriburu — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101280
+    ]
+   },
+   {
+    "bank": "3D_1290",
+    "cue": 1,
+    "name": "Hitoriwantsu- — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101290
+    ]
+   },
+   {
+    "bank": "3D_1300",
+    "cue": 1,
+    "name": "Dual Pasu — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101300
+    ]
+   },
+   {
+    "bank": "3D_1310",
+    "cue": 1,
+    "name": "Fu-sengamu — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101310
+    ]
+   },
+   {
+    "bank": "3D_1320",
+    "cue": 1,
+    "name": "Purimadonna — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101320
+    ]
+   },
+   {
+    "bank": "3D_1330",
+    "cue": 1,
+    "name": "Arumajirosa-kasu — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101330
+    ]
+   },
+   {
+    "bank": "3D_1340",
+    "cue": 1,
+    "name": "Judge Through 2 — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101340
+    ]
+   },
+   {
+    "bank": "3D_1350",
+    "cue": 1,
+    "name": "Triple Dash — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101350
+    ]
+   },
+   {
+    "bank": "3D_1360",
+    "cue": 1,
+    "name": "Lightning Accel — Main Cutscene Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101360
+    ]
+   },
+   {
+    "bank": "3D_1370",
+    "cue": 1,
+    "name": "Aikidou — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101370
+    ]
+   },
+   {
+    "bank": "3D_1380",
+    "cue": 1,
+    "name": "Mogurashafuru — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101380
+    ]
+   },
+   {
+    "bank": "3D_1390",
+    "cue": 1,
+    "name": "Tatsumakidokugiri — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101390
+    ]
+   },
+   {
+    "bank": "3D_1400",
+    "cue": 1,
+    "name": "Wa-puDrive — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101400
+    ]
+   },
+   {
+    "bank": "3D_1410",
+    "cue": 1,
+    "name": "Meteor Shawa- — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101410
+    ]
+   },
+   {
+    "bank": "3D_1420",
+    "cue": 1,
+    "name": "SazanCross Kato — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101420
+    ]
+   },
+   {
+    "bank": "3D_1430",
+    "cue": 1,
+    "name": "Ribonshawa- — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101430
+    ]
+   },
+   {
+    "bank": "3D_1440",
+    "cue": 1,
+    "name": "Oouchiwa — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101440
+    ]
+   },
+   {
+    "bank": "3D_1450",
+    "cue": 1,
+    "name": "Flame Be-ru — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101450
+    ]
+   },
+   {
+    "bank": "3D_1460",
+    "cue": 1,
+    "name": "Wo-ta-be-ru — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101460
+    ]
+   },
+   {
+    "bank": "3D_1470",
+    "cue": 1,
+    "name": "Killer Fields — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101470,
+     900404
+    ]
+   },
+   {
+    "bank": "3D_1480",
+    "cue": 1,
+    "name": "Kangaru-Kick — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101480
+    ]
+   },
+   {
+    "bank": "3D_1490",
+    "cue": 1,
+    "name": "NarakuDrop — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101490
+    ]
+   },
+   {
+    "bank": "3D_1500",
+    "cue": 1,
+    "name": "Shiza-su Bomb — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101500
+    ]
+   },
+   {
+    "bank": "3D_1510",
+    "cue": 1,
+    "name": "Ji Ikarosu — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101510
+    ]
+   },
+   {
+    "bank": "3D_1530",
+    "cue": 1,
+    "name": "Wind God's Dance — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh, holy/chime",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101530
+    ]
+   },
+   {
+    "bank": "3D_1540",
+    "cue": 1,
+    "name": "Biguka-do — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101540
+    ]
+   },
+   {
+    "bank": "3D_1550",
+    "cue": 1,
+    "name": "Matador Feint — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101550
+    ]
+   },
+   {
+    "bank": "3D_1560",
+    "cue": 1,
+    "name": "Super Erashiko — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101560
+    ]
+   },
+   {
+    "bank": "3D_1570",
+    "cue": 1,
+    "name": "Eko-Ball — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101570
+    ]
+   },
+   {
+    "bank": "3D_1580",
+    "cue": 1,
+    "name": "Raia-Shot — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101580
+    ]
+   },
+   {
+    "bank": "3D_1590",
+    "cue": 1,
+    "name": "Air Raido — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101590
+    ]
+   },
+   {
+    "bank": "3D_1600",
+    "cue": 1,
+    "name": "Judge Through 3 — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101600
+    ]
+   },
+   {
+    "bank": "3D_1610",
+    "cue": 1,
+    "name": "Doguran — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Dribble",
+    "actCodes": [
+     101610
+    ]
+   },
+   {
+    "bank": "3D_1620",
+    "cue": 1,
+    "name": "Ｕ Bo-to — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Dribble",
+    "actCodes": [
+     101620
+    ]
+   },
+   {
+    "bank": "3D_1630",
+    "cue": 1,
+    "name": "UrutoraMoon — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101630
+    ]
+   },
+   {
+    "bank": "3D_1640",
+    "cue": 1,
+    "name": "EnzeruBall — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Dribble",
+    "actCodes": [
+     101640
+    ]
+   },
+   {
+    "bank": "3D_1650",
+    "cue": 1,
+    "name": "Devil Ball — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Dribble",
+    "actCodes": [
+     101650
+    ]
+   },
+   {
+    "bank": "3D_2220",
+    "cue": 1,
+    "name": "Shu-tinguStar — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102220
+    ]
+   },
+   {
+    "bank": "3D_2220",
+    "cue": 5,
+    "name": "Shu-tinguStar — Shoot-Block Variant Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102228,
+     102229
+    ]
+   },
+   {
+    "bank": "3D_2230",
+    "cue": 1,
+    "name": "Ice Ground — Main Cutscene Soundtrack",
+    "vibe": "ice/water, earth/rumble",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102230
+    ]
+   },
+   {
+    "bank": "3D_2240",
+    "cue": 1,
+    "name": "Bunshindifensu — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102240
+    ]
+   },
+   {
+    "bank": "3D_2250",
+    "cue": 1,
+    "name": "Block Sa-kasu — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102250
+    ]
+   },
+   {
+    "bank": "3D_2260",
+    "cue": 1,
+    "name": "Hebi-beibi- — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102260
+    ]
+   },
+   {
+    "bank": "3D_2260",
+    "cue": 5,
+    "name": "Hebi-beibi- — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102268,
+     102269
+    ]
+   },
+   {
+    "bank": "3D_2270",
+    "cue": 1,
+    "name": "The Tower — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102270
+    ]
+   },
+   {
+    "bank": "3D_2270",
+    "cue": 5,
+    "name": "The Tower — Shoot-Block Variant Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102278,
+     102279
+    ]
+   },
+   {
+    "bank": "3D_2280",
+    "cue": 1,
+    "name": "FotonFlash — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102280
+    ]
+   },
+   {
+    "bank": "3D_2290",
+    "cue": 1,
+    "name": "Gurabiteishon — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102290
+    ]
+   },
+   {
+    "bank": "3D_2290",
+    "cue": 5,
+    "name": "Gurabiteishon — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102298,
+     102299
+    ]
+   },
+   {
+    "bank": "3D_2300",
+    "cue": 1,
+    "name": "Dual Storm — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102300
+    ]
+   },
+   {
+    "bank": "3D_2310",
+    "cue": 1,
+    "name": "JaiantoSpin — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102310
+    ]
+   },
+   {
+    "bank": "3D_2310",
+    "cue": 5,
+    "name": "JaiantoSpin — Shoot-Block Variant Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102318,
+     102319
+    ]
+   },
+   {
+    "bank": "3D_2320",
+    "cue": 1,
+    "name": "Feikubonba- — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102320
+    ]
+   },
+   {
+    "bank": "3D_2330",
+    "cue": 1,
+    "name": "Borukeinokato — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102330
+    ]
+   },
+   {
+    "bank": "3D_2330",
+    "cue": 5,
+    "name": "Borukeinokato — Shoot-Block Variant Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102338,
+     102339
+    ]
+   },
+   {
+    "bank": "3D_2340",
+    "cue": 1,
+    "name": "Rock Wall Damu — Main Cutscene Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102340
+    ]
+   },
+   {
+    "bank": "3D_2340",
+    "cue": 5,
+    "name": "Rock Wall Damu — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102348,
+     102349
+    ]
+   },
+   {
+    "bank": "3D_2350",
+    "cue": 1,
+    "name": "Super Shikofumi — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102350
+    ]
+   },
+   {
+    "bank": "3D_2350",
+    "cue": 5,
+    "name": "Super Shikofumi — Shoot-Block Variant Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102358,
+     102359
+    ]
+   },
+   {
+    "bank": "3D_2360",
+    "cue": 1,
+    "name": "PuraNet Shield — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102360
+    ]
+   },
+   {
+    "bank": "3D_2370",
+    "cue": 1,
+    "name": "Sigma Zone — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102370
+    ]
+   },
+   {
+    "bank": "3D_2380",
+    "cue": 1,
+    "name": "Double Cyclone — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102380
+    ]
+   },
+   {
+    "bank": "3D_2390",
+    "cue": 1,
+    "name": "No-esukeipu — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102390
+    ]
+   },
+   {
+    "bank": "3D_2400",
+    "cue": 1,
+    "name": "Flame Dance — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102400
+    ]
+   },
+   {
+    "bank": "3D_2410",
+    "cue": 1,
+    "name": "Asuteroidoberuto — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102410
+    ]
+   },
+   {
+    "bank": "3D_2410",
+    "cue": 5,
+    "name": "Asuteroidoberuto — Shoot-Block Variant Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102418,
+     102419
+    ]
+   },
+   {
+    "bank": "3D_2420",
+    "cue": 1,
+    "name": "BodiShield — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102420
+    ]
+   },
+   {
+    "bank": "3D_2430",
+    "cue": 1,
+    "name": "PurofairuZone — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102430
+    ]
+   },
+   {
+    "bank": "3D_2440",
+    "cue": 1,
+    "name": "Mega Wall — Main Cutscene Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102440
+    ]
+   },
+   {
+    "bank": "3D_2440",
+    "cue": 5,
+    "name": "Mega Wall — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102448,
+     102449
+    ]
+   },
+   {
+    "bank": "3D_2450",
+    "cue": 1,
+    "name": "Ro-doro-ratakuru — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102450
+    ]
+   },
+   {
+    "bank": "3D_2450",
+    "cue": 5,
+    "name": "Ro-doro-ratakuru — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102458,
+     102459
+    ]
+   },
+   {
+    "bank": "3D_2460",
+    "cue": 1,
+    "name": "Gudosumeru — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102460
+    ]
+   },
+   {
+    "bank": "3D_2470",
+    "cue": 1,
+    "name": "Igunaitosuti-ru — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102470
+    ]
+   },
+   {
+    "bank": "3D_2480",
+    "cue": 1,
+    "name": "Whale Guard — Main Cutscene Soundtrack",
+    "vibe": "ice/water",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102480
+    ]
+   },
+   {
+    "bank": "3D_2490",
+    "cue": 1,
+    "name": "Senpuujin — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102490
+    ]
+   },
+   {
+    "bank": "3D_2490",
+    "cue": 5,
+    "name": "Senpuujin — Shoot-Block Variant Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102498,
+     102499
+    ]
+   },
+   {
+    "bank": "3D_2500",
+    "cue": 1,
+    "name": "Madoekusupuresu — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102500
+    ]
+   },
+   {
+    "bank": "3D_2510",
+    "cue": 1,
+    "name": "Furo-zunsuti-ru — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102510
+    ]
+   },
+   {
+    "bank": "3D_2520",
+    "cue": 1,
+    "name": "Pa-fekuto Tower — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102520
+    ]
+   },
+   {
+    "bank": "3D_2530",
+    "cue": 1,
+    "name": "Demon Kato — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102530
+    ]
+   },
+   {
+    "bank": "3D_2530",
+    "cue": 5,
+    "name": "Demon Kato — Shoot-Block Variant Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102538,
+     102539
+    ]
+   },
+   {
+    "bank": "3D_2540",
+    "cue": 1,
+    "name": "Snow Angel — Main Cutscene Soundtrack",
+    "vibe": "ice/water, holy/chime",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102540
+    ]
+   },
+   {
+    "bank": "3D_2550",
+    "cue": 1,
+    "name": "Ba-Barrier Nnotate — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102550
+    ]
+   },
+   {
+    "bank": "3D_2550",
+    "cue": 5,
+    "name": "Ba-Barrier Nnotate — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102558,
+     102559
+    ]
+   },
+   {
+    "bank": "3D_2560",
+    "cue": 1,
+    "name": "Grand Kueiku — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102560
+    ]
+   },
+   {
+    "bank": "3D_2560",
+    "cue": 5,
+    "name": "Grand Kueiku — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102568,
+     102569
+    ]
+   },
+   {
+    "bank": "3D_2570",
+    "cue": 1,
+    "name": "Deza-toStorm — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102570
+    ]
+   },
+   {
+    "bank": "3D_2580",
+    "cue": 1,
+    "name": "Suni-kingureido — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102580
+    ]
+   },
+   {
+    "bank": "3D_2590",
+    "cue": 1,
+    "name": "GureibuStone — Main Cutscene Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102590
+    ]
+   },
+   {
+    "bank": "3D_2600",
+    "cue": 1,
+    "name": "Ground Fire (Jibashiri Kaen) — Main Cutscene Soundtrack",
+    "vibe": "fire/roar, earth/rumble",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102600
+    ]
+   },
+   {
+    "bank": "3D_2610",
+    "cue": 1,
+    "name": "Heavy/Iron Wall — Main Cutscene Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102610
+    ]
+   },
+   {
+    "bank": "3D_2610",
+    "cue": 5,
+    "name": "Heavy/Iron Wall — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102618,
+     102619
+    ]
+   },
+   {
+    "bank": "3D_2620",
+    "cue": 1,
+    "name": "Pawa-cha-ji — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102620
+    ]
+   },
+   {
+    "bank": "3D_2630",
+    "cue": 1,
+    "name": "Vacuum Demon (Shinkuuma) — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh, creature/spirit",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102630
+    ]
+   },
+   {
+    "bank": "3D_2630",
+    "cue": 5,
+    "name": "Vacuum Demon (Shinkuuma) — Shoot-Block Variant Soundtrack",
+    "vibe": "wind/whoosh, creature/spirit",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102638,
+     102639
+    ]
+   },
+   {
+    "bank": "3D_2640",
+    "cue": 1,
+    "name": "Werukamubaku — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102640
+    ]
+   },
+   {
+    "bank": "3D_2650",
+    "cue": 1,
+    "name": "Rolling Suraido — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102650
+    ]
+   },
+   {
+    "bank": "3D_2670",
+    "cue": 1,
+    "name": "Stone Purizun — Main Cutscene Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102670
+    ]
+   },
+   {
+    "bank": "3D_2680",
+    "cue": 1,
+    "name": "The Mountain — Main Cutscene Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102680
+    ]
+   },
+   {
+    "bank": "3D_2680",
+    "cue": 5,
+    "name": "The Mountain — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Block",
+    "actCodes": [
+     102688,
+     102689
+    ]
+   },
+   {
+    "bank": "3D_2690",
+    "cue": 1,
+    "name": "JiguzaguFlame — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Fire",
+    "category": "Block",
+    "actCodes": [
+     102690
+    ]
+   },
+   {
+    "bank": "3D_2700",
+    "cue": 1,
+    "name": "Go-tou Heaven — Main Cutscene Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Wind",
+    "category": "Block",
+    "actCodes": [
+     102700
+    ]
+   },
+   {
+    "bank": "3D_2710",
+    "cue": 1,
+    "name": "Go-tou Heru — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Block",
+    "actCodes": [
+     102710
+    ]
+   },
+   {
+    "bank": "3D_3230",
+    "cue": 1,
+    "name": "Mugen The Hand — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103230,
+     905301
+    ]
+   },
+   {
+    "bank": "3D_3230",
+    "cue": 2,
+    "name": "Mugen The Hand — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103230,
+     905301
+    ]
+   },
+   {
+    "bank": "3D_3240",
+    "cue": 1,
+    "name": "DokonjouCatch — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103240
+    ]
+   },
+   {
+    "bank": "3D_3240",
+    "cue": 2,
+    "name": "DokonjouCatch — Catch / Save Success Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103240
+    ]
+   },
+   {
+    "bank": "3D_3250",
+    "cue": 1,
+    "name": "Hot-Blooded Hedo — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103250
+    ]
+   },
+   {
+    "bank": "3D_3250",
+    "cue": 2,
+    "name": "Hot-Blooded Hedo — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103250
+    ]
+   },
+   {
+    "bank": "3D_3260",
+    "cue": 1,
+    "name": "O-roraka-ten — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103260
+    ]
+   },
+   {
+    "bank": "3D_3260",
+    "cue": 2,
+    "name": "O-roraka-ten — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103260
+    ]
+   },
+   {
+    "bank": "3D_3270",
+    "cue": 1,
+    "name": "Chabudaigaeshi — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103270
+    ]
+   },
+   {
+    "bank": "3D_3270",
+    "cue": 2,
+    "name": "Chabudaigaeshi — Catch / Save Success Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103270
+    ]
+   },
+   {
+    "bank": "3D_3280",
+    "cue": 1,
+    "name": "Kaenhousha — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103280
+    ]
+   },
+   {
+    "bank": "3D_3280",
+    "cue": 2,
+    "name": "Kaenhousha — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103280
+    ]
+   },
+   {
+    "bank": "3D_3290",
+    "cue": 1,
+    "name": "Beast Fang — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "creature/spirit, blade/slash",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103290
+    ]
+   },
+   {
+    "bank": "3D_3290",
+    "cue": 2,
+    "name": "Beast Fang — Catch / Save Success Soundtrack",
+    "vibe": "creature/spirit, blade/slash",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103290
+    ]
+   },
+   {
+    "bank": "3D_3300",
+    "cue": 1,
+    "name": "Drill Sumasha- — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103300
+    ]
+   },
+   {
+    "bank": "3D_3300",
+    "cue": 2,
+    "name": "Drill Sumasha- — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103300
+    ]
+   },
+   {
+    "bank": "3D_3310",
+    "cue": 1,
+    "name": "BunshinBlock — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103310
+    ]
+   },
+   {
+    "bank": "3D_3310",
+    "cue": 2,
+    "name": "BunshinBlock — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103310
+    ]
+   },
+   {
+    "bank": "3D_3330",
+    "cue": 1,
+    "name": "Surashuneiru — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103330
+    ]
+   },
+   {
+    "bank": "3D_3330",
+    "cue": 2,
+    "name": "Surashuneiru — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103330
+    ]
+   },
+   {
+    "bank": "3D_3340",
+    "cue": 1,
+    "name": "Dual Smash — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103340
+    ]
+   },
+   {
+    "bank": "3D_3340",
+    "cue": 2,
+    "name": "Dual Smash — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103340
+    ]
+   },
+   {
+    "bank": "3D_3350",
+    "cue": 1,
+    "name": "Double Rocket — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103350
+    ]
+   },
+   {
+    "bank": "3D_3350",
+    "cue": 2,
+    "name": "Double Rocket — Catch / Save Success Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103350
+    ]
+   },
+   {
+    "bank": "3D_3360",
+    "cue": 1,
+    "name": "Hanafubuki — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103360
+    ]
+   },
+   {
+    "bank": "3D_3360",
+    "cue": 2,
+    "name": "Hanafubuki — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103360
+    ]
+   },
+   {
+    "bank": "3D_3370",
+    "cue": 1,
+    "name": "Suwandaibu — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103370
+    ]
+   },
+   {
+    "bank": "3D_3370",
+    "cue": 2,
+    "name": "Suwandaibu — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103370
+    ]
+   },
+   {
+    "bank": "3D_3380",
+    "cue": 1,
+    "name": "God Hand Triple — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103380
+    ]
+   },
+   {
+    "bank": "3D_3380",
+    "cue": 2,
+    "name": "God Hand Triple — Catch / Save Success Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103380
+    ]
+   },
+   {
+    "bank": "3D_3390",
+    "cue": 1,
+    "name": "Black Hole — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103390
+    ]
+   },
+   {
+    "bank": "3D_3390",
+    "cue": 2,
+    "name": "Black Hole — Catch / Save Success Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103390
+    ]
+   },
+   {
+    "bank": "3D_3400",
+    "cue": 1,
+    "name": "Se-futipurotekuto — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103400
+    ]
+   },
+   {
+    "bank": "3D_3400",
+    "cue": 2,
+    "name": "Se-futipurotekuto — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103400
+    ]
+   },
+   {
+    "bank": "3D_3410",
+    "cue": 1,
+    "name": "Wormhole — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103410
+    ]
+   },
+   {
+    "bank": "3D_3410",
+    "cue": 2,
+    "name": "Wormhole — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103410
+    ]
+   },
+   {
+    "bank": "3D_3420",
+    "cue": 1,
+    "name": "Wall of Spacetime — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/rumble, cosmic/sci-fi",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103420
+    ]
+   },
+   {
+    "bank": "3D_3420",
+    "cue": 2,
+    "name": "Wall of Spacetime — Catch / Save Success Soundtrack",
+    "vibe": "earth/rumble, cosmic/sci-fi",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103420
+    ]
+   },
+   {
+    "bank": "3D_3430",
+    "cue": 1,
+    "name": "Procyon Net — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103430
+    ]
+   },
+   {
+    "bank": "3D_3430",
+    "cue": 2,
+    "name": "Procyon Net — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103430
+    ]
+   },
+   {
+    "bank": "3D_3440",
+    "cue": 1,
+    "name": "Fist of Justice — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "ice/water, holy/chime",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103440
+    ]
+   },
+   {
+    "bank": "3D_3440",
+    "cue": 2,
+    "name": "Fist of Justice — Catch / Save Success Soundtrack",
+    "vibe": "ice/water, holy/chime",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103440
+    ]
+   },
+   {
+    "bank": "3D_3450",
+    "cue": 1,
+    "name": "Ba-nauto — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103450
+    ]
+   },
+   {
+    "bank": "3D_3450",
+    "cue": 2,
+    "name": "Ba-nauto — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103450
+    ]
+   },
+   {
+    "bank": "3D_3460",
+    "cue": 1,
+    "name": "Ice Block — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "ice/water",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103460
+    ]
+   },
+   {
+    "bank": "3D_3460",
+    "cue": 2,
+    "name": "Ice Block — Catch / Save Success Soundtrack",
+    "vibe": "ice/water",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103460
+    ]
+   },
+   {
+    "bank": "3D_3490",
+    "cue": 1,
+    "name": "God Hand — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103000,
+     103490
+    ]
+   },
+   {
+    "bank": "3D_3490",
+    "cue": 2,
+    "name": "God Hand — Catch / Save Success Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103000,
+     103490
+    ]
+   },
+   {
+    "bank": "3D_3500",
+    "cue": 1,
+    "name": "Ijigen The Hand — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103500,
+     905305
+    ]
+   },
+   {
+    "bank": "3D_3500",
+    "cue": 2,
+    "name": "Ijigen The Hand — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103500,
+     905305
+    ]
+   },
+   {
+    "bank": "3D_3510",
+    "cue": 1,
+    "name": "Hammer of Wrath — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103510,
+     905303,
+     905304
+    ]
+   },
+   {
+    "bank": "3D_3510",
+    "cue": 2,
+    "name": "Hammer of Wrath — Catch / Save Success Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103510,
+     905303,
+     905304
+    ]
+   },
+   {
+    "bank": "3D_3520",
+    "cue": 1,
+    "name": "Tamashii The Hand — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103520,
+     905307
+    ]
+   },
+   {
+    "bank": "3D_3520",
+    "cue": 2,
+    "name": "Tamashii The Hand — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103520,
+     905307
+    ]
+   },
+   {
+    "bank": "3D_3530",
+    "cue": 1,
+    "name": "God Hand X — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103530,
+     905308
+    ]
+   },
+   {
+    "bank": "3D_3530",
+    "cue": 2,
+    "name": "God Hand X — Catch / Save Success Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103530,
+     905308
+    ]
+   },
+   {
+    "bank": "3D_3540",
+    "cue": 1,
+    "name": "Maou the Hand — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103540,
+     905309
+    ]
+   },
+   {
+    "bank": "3D_3540",
+    "cue": 2,
+    "name": "Maou the Hand — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103540,
+     905309
+    ]
+   },
+   {
+    "bank": "3D_3550",
+    "cue": 1,
+    "name": "God Catch — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103550,
+     905306
+    ]
+   },
+   {
+    "bank": "3D_3550",
+    "cue": 2,
+    "name": "God Catch — Catch / Save Success Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103550,
+     905306
+    ]
+   },
+   {
+    "bank": "3D_3560",
+    "cue": 1,
+    "name": "Storm Raida- — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103560
+    ]
+   },
+   {
+    "bank": "3D_3560",
+    "cue": 2,
+    "name": "Storm Raida- — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103560
+    ]
+   },
+   {
+    "bank": "3D_3570",
+    "cue": 1,
+    "name": "Flash Apa- — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103570
+    ]
+   },
+   {
+    "bank": "3D_3570",
+    "cue": 2,
+    "name": "Flash Apa- — Catch / Save Success Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103570
+    ]
+   },
+   {
+    "bank": "3D_3580",
+    "cue": 1,
+    "name": "Daibakuhatsuharite — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103580
+    ]
+   },
+   {
+    "bank": "3D_3580",
+    "cue": 2,
+    "name": "Daibakuhatsuharite — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103580
+    ]
+   },
+   {
+    "bank": "3D_3590",
+    "cue": 1,
+    "name": "Great Barrier Ri-fu — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103590,
+     905302
+    ]
+   },
+   {
+    "bank": "3D_3590",
+    "cue": 2,
+    "name": "Great Barrier Ri-fu — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103590,
+     905302
+    ]
+   },
+   {
+    "bank": "3D_3600",
+    "cue": 1,
+    "name": "Bigusupaida- — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103600
+    ]
+   },
+   {
+    "bank": "3D_3600",
+    "cue": 2,
+    "name": "Bigusupaida- — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103600
+    ]
+   },
+   {
+    "bank": "3D_3610",
+    "cue": 1,
+    "name": "Garati-n — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103610
+    ]
+   },
+   {
+    "bank": "3D_3610",
+    "cue": 2,
+    "name": "Garati-n — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103610
+    ]
+   },
+   {
+    "bank": "3D_3620",
+    "cue": 1,
+    "name": "Colosseo Guard — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103620
+    ]
+   },
+   {
+    "bank": "3D_3620",
+    "cue": 2,
+    "name": "Colosseo Guard — Catch / Save Success Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103620
+    ]
+   },
+   {
+    "bank": "3D_3630",
+    "cue": 1,
+    "name": "Mirionhanzu — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103630
+    ]
+   },
+   {
+    "bank": "3D_3630",
+    "cue": 2,
+    "name": "Mirionhanzu — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103630
+    ]
+   },
+   {
+    "bank": "3D_3640",
+    "cue": 1,
+    "name": "Kapoeirasunachi — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103640
+    ]
+   },
+   {
+    "bank": "3D_3640",
+    "cue": 2,
+    "name": "Kapoeirasunachi — Catch / Save Success Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103640
+    ]
+   },
+   {
+    "bank": "3D_3650",
+    "cue": 1,
+    "name": "Sutinga- — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103650
+    ]
+   },
+   {
+    "bank": "3D_3650",
+    "cue": 2,
+    "name": "Sutinga- — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103650
+    ]
+   },
+   {
+    "bank": "3D_3660",
+    "cue": 1,
+    "name": "Shoot Rapu — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103660
+    ]
+   },
+   {
+    "bank": "3D_3660",
+    "cue": 2,
+    "name": "Shoot Rapu — Catch / Save Success Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Catch",
+    "actCodes": [
+     103660
+    ]
+   },
+   {
+    "bank": "3D_3670",
+    "cue": 1,
+    "name": "Ka-dopurotekuto — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103670
+    ]
+   },
+   {
+    "bank": "3D_3670",
+    "cue": 2,
+    "name": "Ka-dopurotekuto — Catch / Save Success Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103670
+    ]
+   },
+   {
+    "bank": "3D_3680",
+    "cue": 1,
+    "name": "Haiborute-ji — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103680
+    ]
+   },
+   {
+    "bank": "3D_3680",
+    "cue": 2,
+    "name": "Haiborute-ji — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103680
+    ]
+   },
+   {
+    "bank": "3D_3690",
+    "cue": 1,
+    "name": "Omega the Hand — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103690
+    ]
+   },
+   {
+    "bank": "3D_3690",
+    "cue": 2,
+    "name": "Omega the Hand — Catch / Save Success Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103690
+    ]
+   },
+   {
+    "bank": "3D_3700",
+    "cue": 1,
+    "name": "Electric Trap — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103700
+    ]
+   },
+   {
+    "bank": "3D_3700",
+    "cue": 2,
+    "name": "Electric Trap — Catch / Save Success Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103700
+    ]
+   },
+   {
+    "bank": "3D_3710",
+    "cue": 1,
+    "name": "Ho-ri-Zone — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103710
+    ]
+   },
+   {
+    "bank": "3D_3710",
+    "cue": 2,
+    "name": "Ho-ri-Zone — Catch / Save Success Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103710
+    ]
+   },
+   {
+    "bank": "3D_3720",
+    "cue": 1,
+    "name": "Ji Endo — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103720
+    ]
+   },
+   {
+    "bank": "3D_3720",
+    "cue": 2,
+    "name": "Ji Endo — Catch / Save Success Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Catch",
+    "actCodes": [
+     103720
+    ]
+   },
+   {
+    "bank": "3D_3730",
+    "cue": 1,
+    "name": "Ni-doruHammer — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103730
+    ]
+   },
+   {
+    "bank": "3D_3730",
+    "cue": 2,
+    "name": "Ni-doruHammer — Catch / Save Success Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Wind",
+    "category": "Catch",
+    "actCodes": [
+     103730
+    ]
+   },
+   {
+    "bank": "3D_4000",
+    "cue": 1,
+    "name": "Tiger Drive — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104000
+    ]
+   },
+   {
+    "bank": "3D_4010",
+    "cue": 1,
+    "name": "Excalibur — Main Cutscene Soundtrack",
+    "vibe": "blade/slash",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     104010,
+     905203
+    ]
+   },
+   {
+    "bank": "3D_4020",
+    "cue": 1,
+    "name": "HeruFire — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104020
+    ]
+   },
+   {
+    "bank": "3D_4030",
+    "cue": 1,
+    "name": "The Typhoon — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     104030
+    ]
+   },
+   {
+    "bank": "3D_4040",
+    "cue": 1,
+    "name": "TatsumakiDrop — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     104040,
+     104049
+    ]
+   },
+   {
+    "bank": "3D_4050",
+    "cue": 1,
+    "name": "Thunder Beast — Main Cutscene Soundtrack",
+    "vibe": "electric/crackle, creature/spirit",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     104050
+    ]
+   },
+   {
+    "bank": "3D_4060",
+    "cue": 1,
+    "name": "Tiger Storm — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh, creature/spirit",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104060
+    ]
+   },
+   {
+    "bank": "3D_4070",
+    "cue": 1,
+    "name": "Dragon Slayer — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     104070,
+     104079,
+     905204
+    ]
+   },
+   {
+    "bank": "3D_4080",
+    "cue": 1,
+    "name": "Guradiusua-chi — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104080
+    ]
+   },
+   {
+    "bank": "3D_4090",
+    "cue": 1,
+    "name": "皇帝Penguin 3 No. — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     104090
+    ]
+   },
+   {
+    "bank": "3D_4100",
+    "cue": 1,
+    "name": "Guranfenriru — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     104100,
+     900701
+    ]
+   },
+   {
+    "bank": "3D_4110",
+    "cue": 1,
+    "name": "Odin Sword — Main Cutscene Soundtrack",
+    "vibe": "blade/slash",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104110,
+     104119
+    ]
+   },
+   {
+    "bank": "3D_4120",
+    "cue": 1,
+    "name": "Heaven Drive — Main Cutscene Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104120
+    ]
+   },
+   {
+    "bank": "3D_4130",
+    "cue": 1,
+    "name": "Strike Samba — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104130,
+     905207
+    ]
+   },
+   {
+    "bank": "3D_4140",
+    "cue": 1,
+    "name": "The Birth — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     104140
+    ]
+   },
+   {
+    "bank": "3D_4150",
+    "cue": 1,
+    "name": "Big Bang — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104150
+    ]
+   },
+   {
+    "bank": "3D_4160",
+    "cue": 1,
+    "name": "The Hurricane — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     104160
+    ]
+   },
+   {
+    "bank": "3D_4170",
+    "cue": 1,
+    "name": "Mega Rodon — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     104170,
+     905202
+    ]
+   },
+   {
+    "bank": "3D_4180",
+    "cue": 1,
+    "name": "Paladin Strike — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104180,
+     104189,
+     905205
+    ]
+   },
+   {
+    "bank": "3D_4190",
+    "cue": 1,
+    "name": "Banana Shoot — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     104190,
+     104191,
+     400020
+    ]
+   },
+   {
+    "bank": "3D_4200",
+    "cue": 1,
+    "name": "The Tube — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     104200,
+     104201,
+     400021
+    ]
+   },
+   {
+    "bank": "3D_4210",
+    "cue": 1,
+    "name": "GanShot — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104210
+    ]
+   },
+   {
+    "bank": "3D_4220",
+    "cue": 1,
+    "name": "Bakunetsu Screw — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104220,
+     104229,
+     905208
+    ]
+   },
+   {
+    "bank": "3D_4230",
+    "cue": 1,
+    "name": "Mirage Shoot — Main Cutscene Soundtrack",
+    "vibe": "energy/mystic",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     104230,
+     104239
+    ]
+   },
+   {
+    "bank": "3D_4240",
+    "cue": 1,
+    "name": "Pegasus Shot — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     104240,
+     104249
+    ]
+   },
+   {
+    "bank": "3D_4250",
+    "cue": 1,
+    "name": "Unicorn Boost — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104250,
+     104259
+    ]
+   },
+   {
+    "bank": "3D_4260",
+    "cue": 1,
+    "name": "Jet Stream — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104260
+    ]
+   },
+   {
+    "bank": "3D_4270",
+    "cue": 1,
+    "name": "Grand Fire — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104270
+    ]
+   },
+   {
+    "bank": "3D_4280",
+    "cue": 1,
+    "name": "Brave Shot — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104280
+    ]
+   },
+   {
+    "bank": "3D_4290",
+    "cue": 1,
+    "name": "Chaos Break — Main Cutscene Soundtrack",
+    "vibe": "dark/ominous",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     104290,
+     900401,
+     900402,
+     900403
+    ]
+   },
+   {
+    "bank": "3D_4300",
+    "cue": 1,
+    "name": "Astro Gate — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     104300,
+     104309
+    ]
+   },
+   {
+    "bank": "3D_4310",
+    "cue": 1,
+    "name": "Double Jo- — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104310
+    ]
+   },
+   {
+    "bank": "3D_4320",
+    "cue": 1,
+    "name": "EferuDrive — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104320,
+     104329
+    ]
+   },
+   {
+    "bank": "3D_4330",
+    "cue": 1,
+    "name": "SuRing Shot — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104330
+    ]
+   },
+   {
+    "bank": "3D_4340",
+    "cue": 1,
+    "name": "Ka-dobaStar — Main Cutscene Soundtrack",
+    "vibe": "cosmic/sci-fi",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     104340
+    ]
+   },
+   {
+    "bank": "3D_4350",
+    "cue": 1,
+    "name": "皇帝Penguin X — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104350,
+     905209
+    ]
+   },
+   {
+    "bank": "3D_4360",
+    "cue": 1,
+    "name": "ＲCShoot — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104360
+    ]
+   },
+   {
+    "bank": "3D_4370",
+    "cue": 1,
+    "name": "X Blast — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104370
+    ]
+   },
+   {
+    "bank": "3D_4380",
+    "cue": 1,
+    "name": "God Cannon — Main Cutscene Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104380
+    ]
+   },
+   {
+    "bank": "3D_4380",
+    "cue": 4,
+    "name": "God Cannon — Shoot-Chain Variant Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104389
+    ]
+   },
+   {
+    "bank": "3D_4390",
+    "cue": 1,
+    "name": "Dark Matter — Main Cutscene Soundtrack",
+    "vibe": "dark/ominous",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     104390
+    ]
+   },
+   {
+    "bank": "3D_4400",
+    "cue": 1,
+    "name": "Shadow Rei — Main Cutscene Soundtrack",
+    "vibe": "dark/ominous",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104400,
+     104460
+    ]
+   },
+   {
+    "bank": "3D_4410",
+    "cue": 1,
+    "name": "MakishimamuFire — Main Cutscene Soundtrack",
+    "vibe": "fire/roar",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104410,
+     104419
+    ]
+   },
+   {
+    "bank": "3D_4420",
+    "cue": 1,
+    "name": "Puraimurejiendo — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     104420,
+     104429
+    ]
+   },
+   {
+    "bank": "3D_4430",
+    "cue": 1,
+    "name": "Death Rain — Main Cutscene Soundtrack",
+    "vibe": "dark/ominous",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104430
+    ]
+   },
+   {
+    "bank": "3D_4440",
+    "cue": 1,
+    "name": "Death Spear — Main Cutscene Soundtrack",
+    "vibe": "blade/slash, dark/ominous",
+    "element": "Wood",
+    "category": "Shoot",
+    "actCodes": [
+     104440
+    ]
+   },
+   {
+    "bank": "3D_4450",
+    "cue": 1,
+    "name": "Death Break — Main Cutscene Soundtrack",
+    "vibe": "dark/ominous",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     104450
+    ]
+   },
+   {
+    "bank": "3D_4470",
+    "cue": 1,
+    "name": "Celestial Smash (Tenkuu Otoshi) — Main Cutscene Soundtrack",
+    "vibe": "fire/impact",
+    "element": "Fire",
+    "category": "Shoot",
+    "actCodes": [
+     104470,
+     104479
+    ]
+   },
+   {
+    "bank": "3D_770",
+    "cue": 303,
+    "name": "Catch — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "None",
+    "category": "BasicCatch",
+    "actCodes": [
+     21000,
+     21010
+    ]
+   },
+   {
+    "bank": "3D_770",
+    "cue": 304,
+    "name": "Catch — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "None",
+    "category": "BasicCatch",
+    "actCodes": [
+     21000,
+     21010
+    ]
+   },
+   {
+    "bank": "3D_770",
+    "cue": 305,
+    "name": "Punching — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "None",
+    "category": "BasicCatch",
+    "actCodes": [
+     21010
+    ]
+   },
+   {
+    "bank": "3D_770",
+    "cue": 671,
+    "name": "Catch — Keeper Deflect / Impact Accent",
+    "vibe": "action/impact",
+    "element": "None",
+    "category": "BasicCatch",
+    "actCodes": [
+     21000,
+     21010,
+     100002,
+     100003,
+     100004,
+     100005,
+     905103,
+     905104,
+     905105,
+     905106
+    ]
+   },
+   {
+    "bank": "3D_771",
+    "cue": 1,
+    "name": "Inazuma Drop — Main Cutscene Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100001,
+     100006,
+     100007,
+     100008,
+     800009
+    ]
+   },
+   {
+    "bank": "3D_771",
+    "cue": 671,
+    "name": "Inazuma Drop — Keeper Deflect / Impact Accent",
+    "vibe": "electric/crackle",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     100001
+    ]
+   },
+   {
+    "bank": "3D_775",
+    "cue": 1,
+    "name": "Act 70000 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     70000,
+     70004
+    ]
+   },
+   {
+    "bank": "3D_775",
+    "cue": 2,
+    "name": "Act 70000 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     70000,
+     70005
+    ]
+   },
+   {
+    "bank": "3D_776",
+    "cue": 1,
+    "name": "Act 71002 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     71002
+    ]
+   },
+   {
+    "bank": "3D_776",
+    "cue": 2,
+    "name": "Act 71002 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     71002
+    ]
+   },
+   {
+    "bank": "3D_780",
+    "cue": 680,
+    "name": "Infinite NoWall — Breakthrough / Goal Conceded Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103220,
+     103221
+    ]
+   },
+   {
+    "bank": "3D_780",
+    "cue": 681,
+    "name": "Infinite NoWall — Catch / Save Success Soundtrack",
+    "vibe": "earth/rumble",
+    "element": "Earth",
+    "category": "Catch",
+    "actCodes": [
+     103220,
+     103221
+    ]
+   },
+   {
+    "bank": "3D_800",
+    "cue": 1,
+    "name": "Act 130040 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     130040,
+     130041
+    ]
+   },
+   {
+    "bank": "3D_801",
+    "cue": 1,
+    "name": "Act 130140 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     130140,
+     130141
+    ]
+   },
+   {
+    "bank": "3D_802",
+    "cue": 1,
+    "name": "Act 130240 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     130240,
+     130241
+    ]
+   },
+   {
+    "bank": "3D_803",
+    "cue": 1,
+    "name": "Act 130340 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     130340,
+     130341
+    ]
+   },
+   {
+    "bank": "3D_804",
+    "cue": 1,
+    "name": "Act 130440 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     130440,
+     130441
+    ]
+   },
+   {
+    "bank": "3D_805",
+    "cue": 1,
+    "name": "Act 130540 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     130540,
+     130541
+    ]
+   },
+   {
+    "bank": "3D_806",
+    "cue": 1,
+    "name": "Act 130640 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     130640,
+     130641
+    ]
+   },
+   {
+    "bank": "3D_807",
+    "cue": 1,
+    "name": "Act 130700 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     130700,
+     130701
+    ]
+   },
+   {
+    "bank": "3D_808",
+    "cue": 1,
+    "name": "Act 130800 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     130800,
+     130801
+    ]
+   },
+   {
+    "bank": "3D_9000",
+    "cue": 1,
+    "name": "Route of Sky — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400000
+    ]
+   },
+   {
+    "bank": "3D_9001",
+    "cue": 1,
+    "name": "Box Lock Defense — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400001
+    ]
+   },
+   {
+    "bank": "3D_9002",
+    "cue": 1,
+    "name": "Dual Typhoon — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400002
+    ]
+   },
+   {
+    "bank": "3D_9003",
+    "cue": 1,
+    "name": "Absolute Knights — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400003
+    ]
+   },
+   {
+    "bank": "3D_9004",
+    "cue": 1,
+    "name": "Perfect Zone Press — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400004
+    ]
+   },
+   {
+    "bank": "3D_9005",
+    "cue": 1,
+    "name": "Invincible Lance — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400005
+    ]
+   },
+   {
+    "bank": "3D_9006",
+    "cue": 1,
+    "name": "Andes Antlion — Main Cutscene Soundtrack",
+    "vibe": "creature/spirit",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400006
+    ]
+   },
+   {
+    "bank": "3D_9007",
+    "cue": 1,
+    "name": "Ghost Lock — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400007,
+     410007
+    ]
+   },
+   {
+    "bank": "3D_9008",
+    "cue": 1,
+    "name": "Crescent Moon Formation — Alternate Outcome Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400008
+    ]
+   },
+   {
+    "bank": "3D_9009",
+    "cue": 1,
+    "name": "Rolling Thunder — Shoot-Block / Chain Variant Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400009
+    ]
+   },
+   {
+    "bank": "3D_9010",
+    "cue": 1,
+    "name": "Emperor Road — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400010
+    ]
+   },
+   {
+    "bank": "3D_9011",
+    "cue": 1,
+    "name": "Catenaccio Counter — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400011
+    ]
+   },
+   {
+    "bank": "3D_9012",
+    "cue": 1,
+    "name": "Amazon River Wave — Main Cutscene Soundtrack",
+    "vibe": "ice/water",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400012
+    ]
+   },
+   {
+    "bank": "3D_9013",
+    "cue": 1,
+    "name": "Circle Play Drive — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400013
+    ]
+   },
+   {
+    "bank": "3D_9014",
+    "cue": 1,
+    "name": "Saint Flash — Main Cutscene Soundtrack",
+    "vibe": "holy/chime",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400014
+    ]
+   },
+   {
+    "bank": "3D_9015",
+    "cue": 1,
+    "name": "Black Thunder — Main Cutscene Soundtrack",
+    "vibe": "electric/crackle",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400015
+    ]
+   },
+   {
+    "bank": "3D_9016",
+    "cue": 1,
+    "name": "Slow Time — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400016
+    ]
+   },
+   {
+    "bank": "3D_9017",
+    "cue": 1,
+    "name": "Quick Time — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400017
+    ]
+   },
+   {
+    "bank": "3D_9018",
+    "cue": 1,
+    "name": "Dancing Ball Escape — Alternate Outcome Soundtrack",
+    "vibe": "action/impact",
+    "element": "Tactics",
+    "category": "Tactics",
+    "actCodes": [
+     400018
+    ]
+   },
+   {
+    "bank": "3D_997",
+    "cue": 1,
+    "name": "Act 109970 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     109970
+    ]
+   },
+   {
+    "bank": "3D_997",
+    "cue": 2,
+    "name": "Act 109970 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     109970
+    ]
+   },
+   {
+    "bank": "3D_997",
+    "cue": 3,
+    "name": "Act 109970 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     109970
+    ]
+   },
+   {
+    "bank": "3D_997",
+    "cue": 4,
+    "name": "Act 109970 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     109970
+    ]
+   },
+   {
+    "bank": "3D_997",
+    "cue": 5,
+    "name": "Act 109970 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     109970
+    ]
+   },
+   {
+    "bank": "3D_997",
+    "cue": 6,
+    "name": "Act 109970 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     109970
+    ]
+   },
+   {
+    "bank": "3D_997",
+    "cue": 7,
+    "name": "Act 109970 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     109970
+    ]
+   },
+   {
+    "bank": "3D_997",
+    "cue": 8,
+    "name": "Act 109970 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     109970
+    ]
+   },
+   {
+    "bank": "3D_997",
+    "cue": 9,
+    "name": "Act 109970 — Main Cutscene Soundtrack",
+    "vibe": "action/impact",
+    "element": "-",
+    "category": "-",
+    "actCodes": [
+     109970
+    ]
+   },
+   {
+    "bank": "3D_998",
+    "cue": 1,
+    "name": "The Crest (Mod) — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     109980,
+     109989
+    ]
+   },
+   {
+    "bank": "3D_998",
+    "cue": 2,
+    "name": "The Crest (Mod) — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     109980,
+     109989
+    ]
+   },
+   {
+    "bank": "3D_998",
+    "cue": 3,
+    "name": "The Crest (Mod) — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     109980,
+     109989
+    ]
+   },
+   {
+    "bank": "3D_998",
+    "cue": 4,
+    "name": "The Crest (Mod) — Shoot-Chain Variant Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     109980,
+     109989
+    ]
+   },
+   {
+    "bank": "3D_998",
+    "cue": 5,
+    "name": "The Crest (Mod) — Shoot-Block Variant Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     109980,
+     109989
+    ]
+   },
+   {
+    "bank": "3D_998",
+    "cue": 6,
+    "name": "The Crest (Mod) — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     109980,
+     109989
+    ]
+   },
+   {
+    "bank": "3D_998",
+    "cue": 7,
+    "name": "The Crest (Mod) — Main Cutscene Soundtrack",
+    "vibe": "earth/heavy",
+    "element": "Earth",
+    "category": "Shoot",
+    "actCodes": [
+     109980,
+     109989
+    ]
+   },
+   {
+    "bank": "3D_999",
+    "cue": 1,
+    "name": "技tesuto1 — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     109990
+    ]
+   },
+   {
+    "bank": "3D_999",
+    "cue": 2,
+    "name": "技tesuto1 — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     109990
+    ]
+   },
+   {
+    "bank": "3D_999",
+    "cue": 3,
+    "name": "技tesuto1 — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     109990
+    ]
+   },
+   {
+    "bank": "3D_999",
+    "cue": 4,
+    "name": "技tesuto1 — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     109990
+    ]
+   },
+   {
+    "bank": "3D_999",
+    "cue": 5,
+    "name": "技tesuto1 — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     109990
+    ]
+   },
+   {
+    "bank": "3D_999",
+    "cue": 6,
+    "name": "技tesuto1 — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     109990
+    ]
+   },
+   {
+    "bank": "3D_999",
+    "cue": 7,
+    "name": "技tesuto1 — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     109990
+    ]
+   },
+   {
+    "bank": "3D_999",
+    "cue": 8,
+    "name": "技tesuto1 — Main Cutscene Soundtrack",
+    "vibe": "wind/whoosh",
+    "element": "Wind",
+    "category": "Shoot",
+    "actCodes": [
+     109990
+    ]
+   }
+  ]
+ }
 }
