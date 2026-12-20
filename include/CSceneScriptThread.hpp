@@ -107,6 +107,29 @@ public:
     BOOL scriptCondUnitStaminaCheck(SScriptEvent *event, s32 *result);
     BOOL scriptCondTeamControlCheck(SScriptEvent *event, s32 *result);
 
+    BOOL scriptCondShootRecordActive(SScriptEvent *event, s32 *result);
+    BOOL scriptCondBallOwnerUnitNo(SScriptEvent *event, s32 *result);
+    BOOL scriptCondShootResultA(SScriptEvent *event, s32 *result);
+    BOOL scriptCondShootResultB(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCheckBallHolderTeam(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdSetTacticsUiHidden(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraZoomA(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraZoomB(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraShake(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraReset(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdSetMatchSlowMo(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdGiveBallToUnit(SScriptEvent *event, s32 *result);
+    BOOL scriptCondSetPieceStateA(SScriptEvent *event, s32 *result);
+    BOOL scriptCondSetPieceStateC(SScriptEvent *event, s32 *result);
+    BOOL scriptCondSetPieceStateB(SScriptEvent *event, s32 *result);
+    BOOL scriptCondMatchPlayState(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdSetFieldDisplayFlags(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdSetFieldSpriteFlag(SScriptEvent *event, s32 *result);
+    BOOL scriptCondMatchRuleFlag(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdSetMatchFlag3B4(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdSetMatchFlag3B6(SScriptEvent *event, s32 *result);
+    BOOL scriptCondActiveTacticsTeam(SScriptEvent *event, s32 *result);
+
     CSceneDirection *direction;
     CSceneScriptManager *manager;
     CSceneScriptFileContext *fileContext;

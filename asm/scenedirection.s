@@ -14410,8 +14410,8 @@ _0203C970:
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_0203c86c
 
-	arm_func_start _Z19SceneDirCameraZoomAPvii
-_Z19SceneDirCameraZoomAPvii: ; 0x0203C988
+	arm_func_start _ZN15CSceneDirection11cameraZoomAEii
+_ZN15CSceneDirection11cameraZoomAEii: ; 0x0203C988
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r7, _0203CA34 ; 0x02099EF0
 	mov r6, r0
@@ -14460,10 +14460,10 @@ _0203CA24:
 	blt _0203C9F4
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0203CA34: .word gUtilGame
-	arm_func_end _Z19SceneDirCameraZoomAPvii
+	arm_func_end _ZN15CSceneDirection11cameraZoomAEii
 
-	arm_func_start _Z19SceneDirCameraZoomBPvii
-_Z19SceneDirCameraZoomBPvii: ; 0x0203CA38
+	arm_func_start _ZN15CSceneDirection11cameraZoomBEhi
+_ZN15CSceneDirection11cameraZoomBEhi: ; 0x0203CA38
 	ldr r3, _0203CA80 ; 0x02099EF0
 	ldr r3, [r3]
 	cmp r3, #0
@@ -14484,7 +14484,7 @@ _0203CA68:
 	strh r3, [r0, #0xcc]
 	bx lr
 _0203CA80: .word gUtilGame
-	arm_func_end _Z19SceneDirCameraZoomBPvii
+	arm_func_end _ZN15CSceneDirection11cameraZoomBEhi
 
 	arm_func_start _Z23SceneDirCameraFocusUnitPvi
 _Z23SceneDirCameraFocusUnitPvi: ; 0x0203CA84
@@ -15606,8 +15606,8 @@ _0203D990:
 	ldmfd sp!, {r4, pc}
 	arm_func_end _Z21SceneDirCameraEffectFPvii
 
-	arm_func_start _Z19SceneDirCameraShakePvii
-_Z19SceneDirCameraShakePvii: ; 0x0203D998
+	arm_func_start _ZN15CSceneDirection11cameraShakeEiiii
+_ZN15CSceneDirection11cameraShakeEiiii: ; 0x0203D998
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0xc
 	mov r11, #0
@@ -15720,10 +15720,10 @@ _0203DAF8:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0203DB2C: .word gUtilGame
 _0203DB30: .word 0x0000BFFF
-	arm_func_end _Z19SceneDirCameraShakePvii
+	arm_func_end _ZN15CSceneDirection11cameraShakeEiiii
 
-	arm_func_start _Z19SceneDirCameraResetPv
-_Z19SceneDirCameraResetPv: ; 0x0203DB34
+	arm_func_start _ZN15CSceneDirection11cameraResetEii
+_ZN15CSceneDirection11cameraResetEii: ; 0x0203DB34
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	mvn r3, #0x63
 	cmp r2, r3
@@ -15781,7 +15781,7 @@ _0203DBEC:
 	blt _0203DBBC
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0203DBFC: .word gUtilGame
-	arm_func_end _Z19SceneDirCameraResetPv
+	arm_func_end _ZN15CSceneDirection11cameraResetEii
 
 	arm_func_start _ZN15CSceneDirection16startMatchDialogEv
 _ZN15CSceneDirection16startMatchDialogEv: ; 0x0203DC00

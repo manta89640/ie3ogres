@@ -3,6 +3,7 @@
 #include "C3DFieldSprite.hpp"
 #include "CConfig.hpp"
 #include "CLogicThink.hpp"
+#include "CSceneScriptThread.hpp"
 #include "CThinkManager.hpp"
 #include "CUnitMan.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
@@ -138,6 +139,17 @@ extern u8 gRpgWorld[];
 extern u8 gWirelessUtil[];
 }
 
+void SetFieldSpriteOverlayFlag(void *world, int flag);
+
+class CSceneDirection
+{
+public:
+    void cameraZoomA(int arg1, int arg2);
+    void cameraZoomB(u8 arg1, int arg2);
+    void cameraShake(int arg1, int arg2, int arg3, int arg4);
+    void cameraReset(int arg1, int arg2);
+};
+
 #ifdef NONMATCHING
 extern "C" void _Z21ScriptCondUnitOnPitchP18CSceneScriptThreadP12SScriptEvent(void) {}
 #else
@@ -183,106 +195,50 @@ L__Z21ScriptCondUnitOnPitchP18CSceneScriptThreadP12SScriptEvent__0215B684:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _Z27ScriptCondShootRecordActiveP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z27ScriptCondShootRecordActiveP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCondShootRecordActive(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x80
-    add r5, sp, #0
-    mov r8, r0
-    mov r6, r2
-    mov r4, #0
-    mov r7, r1
-    mov r0, r5
-    mov r1, r4
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r8
-    mov r1, r7
-    mov r2, r5
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r2, [r7, #0xb]
-    mov r5, #1
-    ldr r1, =gUtilGame
-    add r2, r2, #1
-    strb r2, [r7, #0xb]
-    strb r5, [r7, #0xa]
-    str r0, [r7, #4]
-    ldr r0, [r1]
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    cmp r0, #0
-    beq L__Z27ScriptCondShootRecordActiveP18CSceneScriptThreadP12SScriptEvent__0215B714
-    ldrb r0, [r0, #0xf]
-    tst r0, #0x20
-    moveq r5, r4
-    mov r4, r5
-L__Z27ScriptCondShootRecordActiveP18CSceneScriptThreadP12SScriptEvent__0215B714:
-    ldr r0, =gUtilGame
-    ldr r0, [r0]
-    bl _ZN9CUtilGame24getActiveAntiShootRecordEv
-    ldrb r1, [r0, #0x2e]
-    cmp r1, #0
-    movne r4, #2
-    bne L__Z27ScriptCondShootRecordActiveP18CSceneScriptThreadP12SScriptEvent__0215B73C
-    ldrb r0, [r0, #0x2f]
-    cmp r0, #0
-    movne r4, #3
-L__Z27ScriptCondShootRecordActiveP18CSceneScriptThreadP12SScriptEvent__0215B73C:
-    cmp r6, #0
-    strne r4, [r6]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    int val = 0;
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    ShootRecord *rec = gUtilGame->getCurrentShootRecord();
+    if (rec != NULL) {
+        val = (rec->shootFlags & 0x20) ? 1 : 0;
+    }
+    AntiShootRecord *anti = gUtilGame->getActiveAntiShootRecord();
+    if (anti->blockerDuel != 0) {
+        val = 2;
+    } else if (anti->keeperDuel != 0) {
+        val = 3;
+    }
+    if (result != NULL) {
+        *result = val;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z25ScriptCondBallOwnerUnitNoP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z25ScriptCondBallOwnerUnitNoP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCondBallOwnerUnitNo(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x80
-    add r7, sp, #0
-    mov r8, r0
-    mov r5, r2
-    mov r4, #0
-    mov r6, r1
-    mov r0, r7
-    mov r1, r4
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r8
-    mov r1, r6
-    mov r2, r7
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r3, [r6, #0xb]
-    mov r2, #1
-    ldr r1, =gUtilGame
-    add r3, r3, #1
-    strb r3, [r6, #0xb]
-    strb r2, [r6, #0xa]
-    str r0, [r6, #4]
-    ldr r0, [r1]
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    cmp r0, #0
-    beq L__Z25ScriptCondBallOwnerUnitNoP18CSceneScriptThreadP12SScriptEvent__0215B7D4
-    ldrsb r0, [r0, #0xc]
-    bl _Z7GetUniti
-    cmp r0, #0
-    beq L__Z25ScriptCondBallOwnerUnitNoP18CSceneScriptThreadP12SScriptEvent__0215B7D4
-    bl _ZN4Unit12getRawUnitIdEv
-    mov r4, r0
-L__Z25ScriptCondBallOwnerUnitNoP18CSceneScriptThreadP12SScriptEvent__0215B7D4:
-    cmp r5, #0
-    strne r4, [r5]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    int unitId = 0;
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    ShootRecord *rec = gUtilGame->getCurrentShootRecord();
+    if (rec != NULL) {
+        Unit *u = GetUnit(rec->shooterIdx);
+        if (u != NULL) {
+            unitId = u->getRawUnitId();
+        }
+    }
+    if (result != NULL) {
+        *result = unitId;
+    }
+    return TRUE;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _Z26ScriptCondEventPacketFlagAP18CSceneScriptThreadP12SScriptEvent(void) {}
@@ -560,83 +516,41 @@ L__Z26ScriptCondEventPacketFlagDP18CSceneScriptThreadP12SScriptEvent__0215BB84:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _Z22ScriptCondShootResultAP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z22ScriptCondShootResultAP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCondShootResultA(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x80
-    add r7, sp, #0
-    mov r8, r0
-    mov r5, r2
-    mov r4, #0
-    mov r6, r1
-    mov r0, r7
-    mov r1, r4
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r8
-    mov r1, r6
-    mov r2, r7
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r3, [r6, #0xb]
-    mov r2, #1
-    ldr r1, =gUtilGame
-    add r3, r3, #1
-    strb r3, [r6, #0xb]
-    strb r2, [r6, #0xa]
-    str r0, [r6, #4]
-    ldr r0, [r1]
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    cmp r0, #0
-    ldrneb r4, [r0, #0x12]
-    cmp r5, #0
-    mov r0, #1
-    strne r4, [r5]
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    int val = 0;
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    ShootRecord *rec = gUtilGame->getCurrentShootRecord();
+    if (rec != NULL) {
+        val = rec->shootMode;
+    }
+    if (result != NULL) {
+        *result = val;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z22ScriptCondShootResultBP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z22ScriptCondShootResultBP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCondShootResultB(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x80
-    add r7, sp, #0
-    mov r8, r0
-    mov r5, r2
-    mov r4, #0
-    mov r6, r1
-    mov r0, r7
-    mov r1, r4
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r8
-    mov r1, r6
-    mov r2, r7
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r3, [r6, #0xb]
-    mov r2, #1
-    ldr r1, =gUtilGame
-    add r3, r3, #1
-    strb r3, [r6, #0xb]
-    strb r2, [r6, #0xa]
-    str r0, [r6, #4]
-    ldr r0, [r1]
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    cmp r0, #0
-    ldrneb r4, [r0, #0x13]
-    cmp r5, #0
-    mov r0, #1
-    strne r4, [r5]
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    int val = 0;
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    ShootRecord *rec = gUtilGame->getCurrentShootRecord();
+    if (rec != NULL) {
+        val = rec->keeperDir;
+    }
+    if (result != NULL) {
+        *result = val;
+    }
+    return TRUE;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _Z26ScriptCondEventPacketFlagEP18CSceneScriptThreadP12SScriptEvent(void) {}
@@ -1387,124 +1301,49 @@ L__Z22ScriptCmdSetUnitMotionP18CSceneScriptThreadP12SScriptEvent__0215C690:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdCheckBallHolderTeam(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r5, sp, #0
-    mov r7, r0
-    mov r6, r1
-    mov r4, r2
-    mov r0, r5
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r2, [r6, #0xb]
-    mov r1, #1
-    ldr r5, =gUtilGame
-    add r2, r2, #1
-    strb r2, [r6, #0xb]
-    strb r1, [r6, #0xa]
-    str r0, [r6, #4]
-    ldr r0, [r5]
-    cmp r0, #0
-    beq L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C750
-    bl _ZN9CUtilGame17isMatchHudVisibleEv
-    cmp r0, #0
-    beq L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C750
-    ldr r0, [r5]
-    bl _ZN9CUtilGame21getActiveTacticsStateEv
-    cmp r0, #0
-    beq L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C750
-    bl _ZN13STacticsState10getTeamIdxEv
-    bl _Z10IsUserTeami
-    cmp r0, #0
-    bne L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C750
-    ldr r0, [sp, #4]
-    add r0, r0, #4
-    mov r1, r0, lsr #0x1f
-    rsb r0, r1, r0, lsl #29
-    add r0, r1, r0, ror #29
-    str r0, [sp, #4]
-L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C750:
-    mvn r5, #0
-    mov r6, #0
-L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C758:
-    mov r0, r6
-    bl _Z7GetUniti
-    cmp r0, #0
-    beq L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C77C
-    bl _ZN4Unit12getRawUnitIdEv
-    ldr r1, [sp]
-    cmp r1, r0
-    moveq r5, r6
-    beq L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C788
-L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C77C:
-    add r6, r6, #1
-    cmp r6, #0x64
-    blt L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C758
-L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C788:
-    cmp r5, #0
-    blt L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C7A8
-    ldr r0, =gUtilGame
-    ldr r2, [sp, #4]
-    ldr r0, [r0]
-    mov r1, r5
-    sub r2, r2, #1
-    bl _ZN9CUtilGame20setUnitIdleMotionDirEii
-L__Z28ScriptCmdCheckBallHolderTeamP18CSceneScriptThreadP12SScriptEvent__0215C7A8:
-    cmp r4, #0
-    movne r0, #1
-    strne r0, [r4]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    if (gUtilGame != NULL && gUtilGame->isMatchHudVisible()) {
+        STacticsState *state = gUtilGame->getActiveTacticsState();
+        if (state != NULL && !IsUserTeam(state->getTeamIdx())) {
+            argv[1].i = (argv[1].i + 4) % 8;
+        }
+    }
+    int found = -1;
+    for (int i = 0; i < 100; i++) {
+        Unit *u = GetUnit(i);
+        if (u != NULL && argv[0].i == u->getRawUnitId()) {
+            found = i;
+            break;
+        }
+    }
+    if (found >= 0) {
+        gUtilGame->setUnitIdleMotionDir(found, argv[1].i - 1);
+    }
+    if (result != NULL) {
+        *result = 1;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z27ScriptCmdSetTacticsUiHiddenP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z27ScriptCmdSetTacticsUiHiddenP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdSetTacticsUiHidden(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r4, sp, #0
-    mov r7, r0
-    mov r6, r1
-    mov r5, r2
-    mov r0, r4
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r6
-    mov r2, r4
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r2, [r6, #0xb]
-    mov r4, #1
-    ldr r1, =gUtilGame
-    add r2, r2, #1
-    str r0, [r6, #4]
-    strb r2, [r6, #0xb]
-    strb r4, [r6, #0xa]
-    ldr r0, [r1]
-    ldr r1, [sp]
-    bl _ZN9CUtilGame18setTacticsUiHiddenEi
-    cmp r5, #0
-    strne r4, [r5]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    gUtilGame->setTacticsUiHidden(argv[0].i);
+    if (result != NULL) {
+        *result = 1;
+    }
+    return TRUE;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _Z27ScriptCmdCheckTeamFormationP18CSceneScriptThreadP12SScriptEvent(void) {}
@@ -2548,229 +2387,90 @@ L__Z20ScriptCmdCameraMoveBP18CSceneScriptThreadP12SScriptEvent__0215D67C:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _Z20ScriptCmdCameraZoomAP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z20ScriptCmdCameraZoomAP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdCameraZoomA(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r6, sp, #0
-    mov r7, r0
-    mov r5, r1
-    mov r4, r2
-    mov r0, r6
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r5
-    mov r2, r6
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r5, #4]
-    ldr r1, [sp, #4]
-    cmp r1, #0
-    ble L__Z20ScriptCmdCameraZoomAP18CSceneScriptThreadP12SScriptEvent__0215D6EC
-    ldr r0, =0x00002710
-    cmp r1, r0
-    ble L__Z20ScriptCmdCameraZoomAP18CSceneScriptThreadP12SScriptEvent__0215D6F4
-L__Z20ScriptCmdCameraZoomAP18CSceneScriptThreadP12SScriptEvent__0215D6EC:
-    mov r0, #0x64
-    str r0, [sp, #4]
-L__Z20ScriptCmdCameraZoomAP18CSceneScriptThreadP12SScriptEvent__0215D6F4:
-    ldr r0, [r7]
-    ldr r1, [sp]
-    ldr r2, [sp, #4]
-    bl _Z19SceneDirCameraZoomAPvii
-    ldrsb r0, [r5, #0xb]
-    mov r1, #1
-    strb r1, [r5, #0xa]
-    add r0, r0, #1
-    strb r0, [r5, #0xb]
-    cmp r4, #0
-    ldrnesb r0, [r5, #0xa]
-    strne r0, [r4]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    if (argv[1].i <= 0 || argv[1].i > 10000) {
+        argv[1].i = 100;
+    }
+    this->direction->cameraZoomA(argv[0].i, argv[1].i);
+    event->complete = 1;
+    event->state++;
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z20ScriptCmdCameraZoomBP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z20ScriptCmdCameraZoomBP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdCameraZoomB(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r6, sp, #0
-    mov r7, r0
-    mov r5, r1
-    mov r4, r2
-    mov r0, r6
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r5
-    mov r2, r6
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r5, #4]
-    ldr r0, [sp, #4]
-    ldr r1, [sp]
-    cmp r0, #0
-    rsblt r0, r0, #0
-    strlt r0, [sp, #4]
-    ldr r0, [r7]
-    ldr r2, [sp, #4]
-    and r1, r1, #0xff
-    bl _Z19SceneDirCameraZoomBPvii
-    ldrsb r0, [r5, #0xb]
-    mov r1, #1
-    strb r1, [r5, #0xa]
-    add r0, r0, #1
-    strb r0, [r5, #0xb]
-    cmp r4, #0
-    ldrnesb r0, [r5, #0xa]
-    strne r0, [r4]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    if (argv[1].i < 0) {
+        argv[1].i = -argv[1].i;
+    }
+    this->direction->cameraZoomB((u8)argv[0].i, argv[1].i);
+    event->complete = 1;
+    event->state++;
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z20ScriptCmdCameraShakeP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z20ScriptCmdCameraShakeP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdCameraShake(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r4, r5, r6, r7, lr}
-    sub sp, sp, #0x84
-    add r4, sp, #4
-    mov r7, r0
-    mov r6, r1
-    mov r5, r2
-    mov r0, r4
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r6
-    mov r2, r4
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r6, #4]
-    ldr r0, [sp, #0x10]
-    str r0, [sp]
-    ldr r0, [r7]
-    ldr r1, [sp, #4]
-    ldr r2, [sp, #8]
-    ldr r3, [sp, #0xc]
-    bl _Z19SceneDirCameraShakePvii
-    ldrsb r0, [r6, #0xb]
-    mov r1, #1
-    strb r1, [r6, #0xa]
-    add r0, r0, #1
-    cmp r5, #0
-    strb r0, [r6, #0xb]
-    ldrnesb r0, [r6, #0xa]
-    strne r0, [r5]
-    mov r0, #1
-    add sp, sp, #0x84
-    ldmfd sp!, {r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    this->direction->cameraShake(argv[0].i, argv[1].i, argv[2].i, argv[3].i);
+    event->complete = 1;
+    event->state++;
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z20ScriptCmdCameraResetP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z20ScriptCmdCameraResetP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdCameraReset(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r4, sp, #0
-    mov r7, r0
-    mov r6, r1
-    mov r5, r2
-    mov r0, r4
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r6
-    mov r2, r4
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r6, #4]
-    ldr r0, [r7]
-    ldr r1, [sp]
-    ldr r2, [sp, #4]
-    bl _Z19SceneDirCameraResetPv
-    ldrsb r0, [r6, #0xb]
-    mov r1, #1
-    strb r1, [r6, #0xa]
-    add r0, r0, #1
-    strb r0, [r6, #0xb]
-    cmp r5, #0
-    ldrnesb r0, [r6, #0xa]
-    strne r0, [r5]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    this->direction->cameraReset(argv[0].i, argv[1].i);
+    event->complete = 1;
+    event->state++;
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z23ScriptCmdSetMatchSlowMoP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z23ScriptCmdSetMatchSlowMoP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdSetMatchSlowMo(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x80
-    add r7, sp, #0
-    mov r8, r0
-    mov r4, r2
-    mov r6, #0
-    mov r5, r1
-    mov r0, r7
-    mov r1, r6
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r8
-    mov r1, r5
-    mov r2, r7
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r5, #4]
-    ldr r0, [sp]
-    cmp r0, #0
-    ldr r0, [sp, #4]
-    strlt r6, [sp]
-    cmp r0, #0
-    movlt r0, #0
-    strlt r0, [sp, #4]
-    blt L__Z23ScriptCmdSetMatchSlowMoP18CSceneScriptThreadP12SScriptEvent__0215D928
-    cmp r0, #0x2000
-    movgt r0, #0x2000
-    strgt r0, [sp, #4]
-L__Z23ScriptCmdSetMatchSlowMoP18CSceneScriptThreadP12SScriptEvent__0215D928:
-    ldr r6, =gUtilGame
-    ldr r1, [sp]
-    ldr r0, [r6]
-    bl _ZN9CUtilGame21setSlowMoTimerSecondsEi
-    ldr r0, [r6]
-    ldr r1, [sp, #4]
-    bl _ZN9CUtilGame17setMatchTimeScaleEl
-    ldrsb r0, [r5, #0xb]
-    mov r1, #1
-    strb r1, [r5, #0xa]
-    add r0, r0, #1
-    strb r0, [r5, #0xb]
-    cmp r4, #0
-    ldrnesb r0, [r5, #0xa]
-    strne r0, [r4]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    if (argv[0].i < 0) {
+        argv[0].i = 0;
+    }
+    if (argv[1].i < 0) {
+        argv[1].i = 0;
+    } else if (argv[1].i > 0x2000) {
+        argv[1].i = 0x2000;
+    }
+    gUtilGame->setSlowMoTimerSeconds(argv[0].i);
+    gUtilGame->setMatchTimeScale(argv[1].i);
+    event->complete = 1;
+    event->state++;
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return TRUE;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _Z25ScriptCmdSetCameraOffsetAP18CSceneScriptThreadP12SScriptEvent(void) {}
@@ -4640,429 +4340,168 @@ extern "C" asm void _Z25ScriptCmdSetUnitFacingDirP18CSceneScriptThreadP12SScript
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _Z23ScriptCmdGiveBallToUnitP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z23ScriptCmdGiveBallToUnitP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdGiveBallToUnit(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r5, sp, #0
-    mov r7, r0
-    mov r6, r1
-    mov r4, r2
-    mov r0, r5
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    mov r5, #1
-    ldrsb r1, [r6, #0xb]
-    str r0, [r6, #4]
-    strb r5, [r6, #0xa]
-    add r0, r1, #1
-    strb r0, [r6, #0xb]
-    ldr r1, [sp]
-    ldr r0, =gUtilGame
-    mov r1, r1, lsl #0x10
-    ldr r0, [r0]
-    mov r1, r1, lsr #0x10
-    bl _ZN9CUtilGame18giveBallToUnitByNoEt
-    cmp r4, #0
-    strne r5, [r4]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->complete = 1;
+    event->state++;
+    gUtilGame->giveBallToUnitByNo((u16)argv[0].i);
+    if (result != NULL) {
+        *result = 1;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z24ScriptCondSetPieceStateAP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z24ScriptCondSetPieceStateAP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCondSetPieceStateA(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r4, sp, #0
-    mov r7, r0
-    mov r6, r1
-    mov r5, r2
-    mov r0, r4
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r6
-    mov r2, r4
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r3, [r6, #0xb]
-    mov r2, #1
-    ldr r1, =gUtilGame
-    add r3, r3, #1
-    strb r3, [r6, #0xb]
-    strb r2, [r6, #0xa]
-    str r0, [r6, #4]
-    ldr r0, [r1]
-    bl _ZN9CUtilGame17getSetPieceStateAEv
-    cmp r5, #0
-    strne r0, [r5]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    int val = gUtilGame->getSetPieceStateA();
+    if (result != NULL) {
+        *result = val;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z24ScriptCondSetPieceStateCP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z24ScriptCondSetPieceStateCP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCondSetPieceStateC(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r4, sp, #0
-    mov r7, r0
-    mov r6, r1
-    mov r5, r2
-    mov r0, r4
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r6
-    mov r2, r4
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r3, [r6, #0xb]
-    mov r2, #1
-    ldr r1, =gUtilGame
-    add r3, r3, #1
-    strb r3, [r6, #0xb]
-    strb r2, [r6, #0xa]
-    str r0, [r6, #4]
-    ldr r0, [r1]
-    bl _ZN9CUtilGame17getSetPieceStateCEv
-    cmp r5, #0
-    strne r0, [r5]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    int val = gUtilGame->getSetPieceStateC();
+    if (result != NULL) {
+        *result = val;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z24ScriptCondSetPieceStateBP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z24ScriptCondSetPieceStateBP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCondSetPieceStateB(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r4, sp, #0
-    mov r7, r0
-    mov r6, r1
-    mov r5, r2
-    mov r0, r4
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r6
-    mov r2, r4
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r3, [r6, #0xb]
-    mov r2, #1
-    ldr r1, =gUtilGame
-    add r3, r3, #1
-    strb r3, [r6, #0xb]
-    strb r2, [r6, #0xa]
-    str r0, [r6, #4]
-    ldr r0, [r1]
-    bl _ZN9CUtilGame17getSetPieceStateBEv
-    cmp r5, #0
-    strne r0, [r5]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    int val = gUtilGame->getSetPieceStateB();
+    if (result != NULL) {
+        *result = val;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z24ScriptCondMatchPlayStateP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z24ScriptCondMatchPlayStateP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCondMatchPlayState(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r5, sp, #0
-    mov r7, r0
-    mov r6, r1
-    mov r4, r2
-    mov r0, r5
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r3, [r6, #0xb]
-    mov r2, #1
-    ldr r1, =g3DFieldSprite
-    add r3, r3, #1
-    strb r3, [r6, #0xb]
-    strb r2, [r6, #0xa]
-    str r0, [r6, #4]
-    ldr r0, [r1]
-    cmp r4, #0
-    ldr r0, [r0, #0x20]
-    strne r0, [r4]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    int val = g3DFieldSprite->displayFlags;
+    if (result != NULL) {
+        *result = val;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z29ScriptCmdSetFieldDisplayFlagsP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z29ScriptCmdSetFieldDisplayFlagsP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdSetFieldDisplayFlags(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x80
-    add r6, sp, #0
-    mov r7, r0
-    mov r4, r2
-    mov r8, #0
-    mov r5, r1
-    mov r0, r6
-    mov r1, r8
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r5
-    mov r2, r6
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r1, [r5, #0xb]
-    mov r7, #1
-    ldr r6, =gRpgWorld
-    add r1, r1, #1
-    strb r1, [r5, #0xb]
-    str r0, [r5, #4]
-    mov r0, r6
-    mov r1, r8
-    strb r7, [r5, #0xa]
-    bl _Z25SetFieldSpriteOverlayFlagPvi
-    ldr r0, =g3DFieldSprite
-    ldr r1, [sp]
-    ldr r0, [r0]
-    bl _ZN14C3DFieldSprite15setDisplayFlagsEi
-    mov r0, r6
-    mov r1, r7
-    bl _Z25SetFieldSpriteOverlayFlagPvi
-    cmp r4, #0
-    strne r7, [r4]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    SetFieldSpriteOverlayFlag(gRpgWorld, 0);
+    g3DFieldSprite->setDisplayFlags(argv[0].i);
+    SetFieldSpriteOverlayFlag(gRpgWorld, 1);
+    if (result != NULL) {
+        *result = 1;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z27ScriptCmdSetFieldSpriteFlagP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z27ScriptCmdSetFieldSpriteFlagP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdSetFieldSpriteFlag(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x80
-    add r5, sp, #0
-    mov r8, r0
-    mov r6, r2
-    mov r4, #0
-    mov r7, r1
-    mov r0, r5
-    mov r1, r4
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r8
-    mov r1, r7
-    mov r2, r5
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    mov r1, #1
-    ldrsb r2, [r7, #0xb]
-    str r0, [r7, #4]
-    strb r1, [r7, #0xa]
-    add r0, r2, #1
-    strb r0, [r7, #0xb]
-    ldr r0, [sp]
-    cmp r0, #0
-    ldr r0, =gRpgWorld
-    moveq r1, r4
-    bl _Z25SetFieldSpriteOverlayFlagPvi
-    cmp r6, #0
-    movne r0, #1
-    strne r0, [r6]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->complete = 1;
+    event->state++;
+    SetFieldSpriteOverlayFlag(gRpgWorld, (argv[0].i != 0) ? 1 : 0);
+    if (result != NULL) {
+        *result = 1;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z23ScriptCondMatchRuleFlagP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z23ScriptCondMatchRuleFlagP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCondMatchRuleFlag(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r4, sp, #0
-    mov r7, r0
-    mov r6, r1
-    mov r5, r2
-    mov r0, r4
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r6
-    mov r2, r4
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    mov r4, #1
-    ldrsb r1, [r6, #0xb]
-    str r0, [r6, #4]
-    strb r4, [r6, #0xa]
-    add r0, r1, #1
-    strb r0, [r6, #0xb]
-    ldr r1, [sp]
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink20getMatchRuleFlag26C8Ev
-    cmp r5, #0
-    strne r4, [r5]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->complete = 1;
+    event->state++;
+    gLogicThink.setMatchRuleFlag(argv[0].i);
+    if (result != NULL) {
+        *result = 1;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z24ScriptCmdSetMatchFlag3B4P18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z24ScriptCmdSetMatchFlag3B4P18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdSetMatchFlag3B4(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x80
-    add r6, sp, #0
-    mov r8, r0
-    mov r4, r2
-    mov r5, #0
-    mov r7, r1
-    mov r0, r6
-    mov r1, r5
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r8
-    mov r1, r7
-    mov r2, r6
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    mov r1, #1
-    ldrsb r2, [r7, #0xb]
-    str r0, [r7, #4]
-    strb r1, [r7, #0xa]
-    add r0, r2, #1
-    strb r0, [r7, #0xb]
-    ldr r0, [sp]
-    cmp r0, #0
-    ldr r0, =gUtilGame
-    moveq r1, r5
-    ldr r0, [r0]
-    bl _ZN9CUtilGame15setMatchFlag3B4Eh
-    cmp r4, #0
-    movne r0, #1
-    strne r0, [r4]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->complete = 1;
+    event->state++;
+    gUtilGame->setMatchFlag3B4(argv[0].i != 0);
+    if (result != NULL) {
+        *result = 1;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z24ScriptCmdSetMatchFlag3B6P18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z24ScriptCmdSetMatchFlag3B6P18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCmdSetMatchFlag3B6(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x80
-    add r6, sp, #0
-    mov r8, r0
-    mov r4, r2
-    mov r5, #0
-    mov r7, r1
-    mov r0, r6
-    mov r1, r5
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r8
-    mov r1, r7
-    mov r2, r6
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    mov r1, #1
-    ldrsb r2, [r7, #0xb]
-    str r0, [r7, #4]
-    strb r1, [r7, #0xa]
-    add r0, r2, #1
-    strb r0, [r7, #0xb]
-    ldr r0, [sp]
-    cmp r0, #0
-    ldr r0, =gUtilGame
-    moveq r1, r5
-    ldr r0, [r0]
-    bl _ZN9CUtilGame15setMatchFlag3B6Eh
-    cmp r4, #0
-    movne r0, #1
-    strne r0, [r4]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    event->complete = 1;
+    event->state++;
+    gUtilGame->setMatchFlag3B6(argv[0].i != 0);
+    if (result != NULL) {
+        *result = 1;
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _Z27ScriptCondActiveTacticsTeamP18CSceneScriptThreadP12SScriptEvent(void) {}
-#else
-extern "C" asm void _Z27ScriptCondActiveTacticsTeamP18CSceneScriptThreadP12SScriptEvent(void)
+BOOL CSceneScriptThread::scriptCondActiveTacticsTeam(SScriptEvent *event, s32 *result)
 {
-    stmfd sp!, {r4, r5, r6, lr}
-    sub sp, sp, #0x80
-    mov r5, r2
-    add r2, sp, #0
-    mov r6, r1
-    mov r4, #0
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r3, [r6, #0xb]
-    mov r2, #1
-    ldr r1, =gUtilGame
-    add r3, r3, #1
-    strb r3, [r6, #0xb]
-    strb r2, [r6, #0xa]
-    str r0, [r6, #4]
-    ldr r0, [r1]
-    bl _ZN9CUtilGame21getActiveTacticsStateEv
-    cmp r0, #0
-    beq L__Z27ScriptCondActiveTacticsTeamP18CSceneScriptThreadP12SScriptEvent__0215F7A0
-    ldr r1, [sp]
-    cmp r1, #1
-    ldreqsb r4, [r0]
-    beq L__Z27ScriptCondActiveTacticsTeamP18CSceneScriptThreadP12SScriptEvent__0215F7A0
-    cmp r1, #2
-    ldreqsb r4, [r0, #1]
-L__Z27ScriptCondActiveTacticsTeamP18CSceneScriptThreadP12SScriptEvent__0215F7A0:
-    cmp r5, #0
-    strne r4, [r5]
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, pc}
+    int val = 0;
+    UScriptVariable argv[32];
+    event->next = this->evaluateArguments(event, argv);
+    event->state++;
+    event->complete = 1;
+    STacticsState *state = gUtilGame->getActiveTacticsState();
+    if (state != NULL) {
+        if (argv[0].i == 1) {
+            val = (s8)state->tacticsId;
+        } else if (argv[0].i == 2) {
+            val = state->tacticsIdB;
+        }
+    }
+    if (result != NULL) {
+        *result = val;
+    }
+    return TRUE;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _Z24ScriptCondTacticsCmdInfoP18CSceneScriptThreadP12SScriptEvent(void) {}

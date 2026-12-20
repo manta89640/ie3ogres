@@ -375,10 +375,10 @@
 .public _Z19SceneDirCameraMoveAPviii
 .public _Z23SceneDirCameraApplyMovePv
 .public _Z19SceneDirCameraMoveBPviii
-.public _Z19SceneDirCameraZoomAPvii
-.public _Z19SceneDirCameraZoomBPvii
-.public _Z19SceneDirCameraShakePvii
-.public _Z19SceneDirCameraResetPv
+.public _ZN15CSceneDirection11cameraZoomAEii
+.public _ZN15CSceneDirection11cameraZoomBEhi
+.public _ZN15CSceneDirection11cameraShakeEiiii
+.public _ZN15CSceneDirection11cameraResetEii
 .public _Z23SceneDirCameraFocusUnitPvi
 .public _Z21SceneDirCameraTargetAPvi
 .public _Z21SceneDirCameraTargetBPvii
@@ -407,7 +407,7 @@
 .public _Z25SetFieldSpriteOverlayFlagPvi
 .public _ZN14C3DFieldSprite15setDisplayFlagsEi
 .public gRpgWorld
-.public _ZN11CLogicThink20getMatchRuleFlag26C8Ev
+.public _ZN11CLogicThink16setMatchRuleFlagEi
 .public _ZN15CSceneDirection17setMatchSceneFlagEi
 .public _ZN15CSceneDirection16startMatchDialogEv
 .public _ZN15CSceneDirection17isMatchDialogDoneEv

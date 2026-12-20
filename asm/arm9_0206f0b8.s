@@ -3982,11 +3982,11 @@ _020726C0: .word gLogicThink
 _020726C4: .word gUnitMan
 	arm_func_end FUN_020725ac
 
-	arm_func_start _ZN11CLogicThink20getMatchRuleFlag26C8Ev
-_ZN11CLogicThink20getMatchRuleFlag26C8Ev: ; 0x020726C8
+	arm_func_start _ZN11CLogicThink16setMatchRuleFlagEi
+_ZN11CLogicThink16setMatchRuleFlagEi: ; 0x020726C8
 	strb r1, [r0, #0x882]
 	bx lr
-	arm_func_end _ZN11CLogicThink20getMatchRuleFlag26C8Ev
+	arm_func_end _ZN11CLogicThink16setMatchRuleFlagEi
 
 	arm_func_start FUN_020726d0
 FUN_020726d0: ; 0x020726D0

@@ -145,6 +145,7 @@ public:
     u16 getMatchFieldId(void);
     SCommandInfo *getCommandInfo(int cmdId);
     STacticsCmdInfo *getTacticsCmdInfo(u32 tacticsId);
+    void setMatchRuleFlag(int val);
     int buildTeamTacticsList(void *outBuf, int flag);
     s32 *getTeamTacticsBuffer(int teamIdx);
     SItemData *getItemData(u16 itemId);

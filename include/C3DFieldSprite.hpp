@@ -9,6 +9,9 @@
 class C3DFieldSprite
 {
 public:
+    u8 headerData[0x20];
+    int displayFlags;
+
     void initField(int displayFlags, BOOL loadCharacters);
     void finalize(BOOL releaseCharacters);
     void update(BOOL animate, int mode);
