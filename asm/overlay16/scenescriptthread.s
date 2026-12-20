@@ -472,7 +472,7 @@
 .public FUN_ov131_0214835c
 .public _Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z27ScriptCondEventPacketParamAP18CSceneScriptThreadP12SScriptEvent
-.public _Z26ScriptCondUnitStaminaCheckP18CSceneScriptThreadP12SScriptEvent
+.public _ZN18CSceneScriptThread26scriptCondUnitStaminaCheckEP12SScriptEventPl
 .public _Z25ScriptCondBallOwnerUnitNoP18CSceneScriptThreadP12SScriptEvent
 .public _Z26ScriptCondEventPacketFlagAP18CSceneScriptThreadP12SScriptEvent
 .public _Z26ScriptCondEventPacketFlagBP18CSceneScriptThreadP12SScriptEvent
@@ -480,13 +480,13 @@
 .public _Z26ScriptCondEventPacketFlagDP18CSceneScriptThreadP12SScriptEvent
 .public _Z28ScriptCondUnitPossessionSideP18CSceneScriptThreadP12SScriptEvent
 .public _Z27ScriptCmdSetUnitScriptStateP18CSceneScriptThreadP12SScriptEvent
-.public _Z24ScriptCondEncountCmdUsedP18CSceneScriptThreadP12SScriptEvent
+.public _ZN18CSceneScriptThread24scriptCondEncountCmdUsedEP12SScriptEventPl
 .public _Z24ScriptCondBallHolderUnitP18CSceneScriptThreadP12SScriptEvent
-.public _Z23ScriptCondEncountResultP18CSceneScriptThreadP12SScriptEvent
-.public _Z25ScriptCondEncountUnitSideP18CSceneScriptThreadP12SScriptEvent
-.public _Z27ScriptCondEncountWinnerSideP18CSceneScriptThreadP12SScriptEvent
+.public _ZN18CSceneScriptThread23scriptCondEncountResultEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptCondEncountUnitSideEP12SScriptEventPl
+.public _ZN18CSceneScriptThread27scriptCondEncountWinnerSideEP12SScriptEventPl
 .public FUN_ov131_02146904
-.public _Z24ScriptCondEncountCmdTypeP18CSceneScriptThreadP12SScriptEvent
+.public _ZN18CSceneScriptThread24scriptCondEncountCmdTypeEP12SScriptEventPl
 .public _Z24ScriptCondUnitPossessionP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145b68
 .public _Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScriptEvent
@@ -496,7 +496,7 @@
 .public FUN_ov131_021464c4
 .public FUN_ov131_02146570
 .public FUN_ov131_021467bc
-.public _Z26ScriptCondTeamControlCheckP18CSceneScriptThreadP12SScriptEvent
+.public _ZN18CSceneScriptThread26scriptCondTeamControlCheckEP12SScriptEventPl
 .public FUN_ov131_021462a0
 .public _Z28ScriptCmdCheckUnitActiveSideP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021483f4
@@ -549,7 +549,7 @@
 .public _Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z27ScriptCmdCheckTeamFormationP18CSceneScriptThreadP12SScriptEvent
 .public _Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent
-.public _Z24ScriptCondUserScoreCheckP18CSceneScriptThreadP12SScriptEvent
+.public _ZN18CSceneScriptThread24scriptCondUserScoreCheckEP12SScriptEventPl
 .public _Z24ScriptCondUnitHasCommandP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021468a0
 .public _Z24ScriptCmdPlayFieldEffectP18CSceneScriptThreadP12SScriptEvent
@@ -562,7 +562,7 @@
 .public FUN_ov131_02146fa0
 .public FUN_ov131_021456bc
 .public FUN_ov131_02146060
-.public _Z23ScriptCondBallZoneCheckP18CSceneScriptThreadP12SScriptEvent
+.public _ZN18CSceneScriptThread23scriptCondBallZoneCheckEP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptSetTeamTacticsStateEP12SScriptEventPl
 .public FUN_ov131_021472a0
 .public _Z20ScriptCmdSetUnitPosBP18CSceneScriptThreadP12SScriptEvent
@@ -589,7 +589,7 @@
 .public _Z22ScriptCmdSetUnitMotionP18CSceneScriptThreadP12SScriptEvent
 .public _Z20ScriptCmdSetUnitDirAP18CSceneScriptThreadP12SScriptEvent
 .public _Z20ScriptCmdSetUnitDirBP18CSceneScriptThreadP12SScriptEvent
-.public _Z26ScriptCondEncountTypeMatchP18CSceneScriptThreadP12SScriptEvent
+.public _ZN18CSceneScriptThread26scriptCondEncountTypeMatchEP12SScriptEventPl
 .public _Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145888
 .public FUN_ov131_02145a0c
@@ -636,9 +636,9 @@
 .public _Z19ScriptCmdCameraPanDP18CSceneScriptThreadP12SScriptEvent
 .public _Z19ScriptCmdCameraPanEP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021478c8
-.public _Z24ScriptCondTacticsActiveAP18CSceneScriptThreadP12SScriptEvent
+.public _ZN18CSceneScriptThread24scriptCondTacticsActiveAEP12SScriptEventPl
 .public _ZN18CSceneScriptThread22scriptIsDefenseTacticsEP12SScriptEventPl
-.public _Z24ScriptCondTacticsActiveBP18CSceneScriptThreadP12SScriptEvent
+.public _ZN18CSceneScriptThread24scriptCondTacticsActiveBEP12SScriptEventPl
 .public FUN_ov131_02148f74
 .public FUN_ov131_0214826c
 .public FUN_ov131_021482dc
@@ -18868,7 +18868,7 @@ ov16_021192C4:
 	.word 0
 	.word _Z27ScriptCondEventPacketParamAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word _Z26ScriptCondUnitStaminaCheckP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread26scriptCondUnitStaminaCheckEP12SScriptEventPl
 	.word 0
 	.word _Z25ScriptCondBallOwnerUnitNoP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -18884,21 +18884,21 @@ ov16_021192C4:
 	.word 0
 	.word _Z27ScriptCmdSetUnitScriptStateP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word _Z24ScriptCondEncountCmdUsedP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread24scriptCondEncountCmdUsedEP12SScriptEventPl
 	.word 0
 	.word _Z24ScriptCondBallHolderUnitP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word _Z23ScriptCondEncountResultP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread23scriptCondEncountResultEP12SScriptEventPl
 	.word 0
-	.word _Z25ScriptCondEncountUnitSideP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread25scriptCondEncountUnitSideEP12SScriptEventPl
 	.word 0
-	.word _Z27ScriptCondEncountWinnerSideP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread27scriptCondEncountWinnerSideEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02146904
 	.word 0
 	.word FUN_ov16_02108c54
 	.word 0
-	.word _Z24ScriptCondEncountCmdTypeP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread24scriptCondEncountCmdTypeEP12SScriptEventPl
 	.word 0
 	.word _Z24ScriptCondUnitPossessionP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -18926,7 +18926,7 @@ ov16_021192C4:
 	.word 0
 	.word 0
 	.word 0
-	.word _Z26ScriptCondTeamControlCheckP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread26scriptCondTeamControlCheckEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_021462a0 ; ov131(Mica)
 	.word 0
@@ -19068,7 +19068,7 @@ ov16_021192C4:
 	.word 0
 	.word _Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word _Z24ScriptCondUserScoreCheckP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread24scriptCondUserScoreCheckEP12SScriptEventPl
 	.word 0
 	.word _Z24ScriptCondUnitHasCommandP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -19118,7 +19118,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_02146060
 	.word 0
-	.word _Z23ScriptCondBallZoneCheckP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread23scriptCondBallZoneCheckEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptSetTeamTacticsStateEP12SScriptEventPl
 	.word 0
@@ -19208,7 +19208,7 @@ ov16_021192C4:
 	.word 0
 	.word 0
 	.word 0
-	.word _Z26ScriptCondEncountTypeMatchP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread26scriptCondEncountTypeMatchEP12SScriptEventPl
 	.word 0
 	.word _Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -19382,7 +19382,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_021478c8
 	.word 0
-	.word _Z24ScriptCondTacticsActiveAP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread24scriptCondTacticsActiveAEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
@@ -19392,7 +19392,7 @@ ov16_021192C4:
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptIsDefenseTacticsEP12SScriptEventPl
 	.word 0
-	.word _Z24ScriptCondTacticsActiveBP18CSceneScriptThreadP12SScriptEvent
+	.word _ZN18CSceneScriptThread24scriptCondTacticsActiveBEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02148f74
 	.word 0

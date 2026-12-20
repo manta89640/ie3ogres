@@ -94,6 +94,19 @@ public:
     BOOL scriptSetDirectionFlag(SScriptEvent *event, s32 *result);
     BOOL scriptSetEventUiFlag(SScriptEvent *event, s32 *result);
 
+    BOOL scriptCondEncountResult(SScriptEvent *event, s32 *result);
+    BOOL scriptCondEncountWinnerSide(SScriptEvent *event, s32 *result);
+    BOOL scriptCondEncountUnitSide(SScriptEvent *event, s32 *result);
+    BOOL scriptCondEncountCmdUsed(SScriptEvent *event, s32 *result);
+    BOOL scriptCondEncountTypeMatch(SScriptEvent *event, s32 *result);
+    BOOL scriptCondEncountCmdType(SScriptEvent *event, s32 *result);
+    BOOL scriptCondTacticsActiveA(SScriptEvent *event, s32 *result);
+    BOOL scriptCondTacticsActiveB(SScriptEvent *event, s32 *result);
+    BOOL scriptCondUserScoreCheck(SScriptEvent *event, s32 *result);
+    BOOL scriptCondBallZoneCheck(SScriptEvent *event, s32 *result);
+    BOOL scriptCondUnitStaminaCheck(SScriptEvent *event, s32 *result);
+    BOOL scriptCondTeamControlCheck(SScriptEvent *event, s32 *result);
+
     CSceneDirection *direction;
     CSceneScriptManager *manager;
     CSceneScriptFileContext *fileContext;

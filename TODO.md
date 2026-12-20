@@ -81,6 +81,6 @@ there are many ways to contribute to this project:
 
 - `src/match/CUtilGameThinkActions.cpp` (`overlay132`): 71 of 80 functions under `NONMATCHING` (9/80 matched 100% in pure C++: loose ball runners, open play think, team strategy flag, command event state/sub-type/unit idx, tactics move dispatch & move path clamping).
 
-- `src/match/CUtilGameTacticsAndHelper.cpp` (`overlay132`): 56 of 85 functions under `NONMATCHING` (29/85 matched 100% in pure C++).
+- `src/match/CUtilGameTacticsAndHelper.cpp` (`overlay132`): 44 of 85 functions under `NONMATCHING` (41/85 matched 100% in pure C++).
 
 - `src/match/CUtilGameScriptEvents.cpp` (`overlay132`): 79 of 79 match script event condition/command handlers under `NONMATCHING`. Completes 100% of `overlay132_tail.s` `.text`.
