@@ -4255,12 +4255,12 @@ f74_L1:
 #endif
 
 #ifdef NONMATCHING
-void CUtilGame::updateMatchCameraOffsetC(void)
+void CUtilGame::updateMatchCameraOffsetC(s32 *x, s32 *y, int mode)
 {
 
 }
 #else
-asm void CUtilGame::updateMatchCameraOffsetC(void)
+asm void CUtilGame::updateMatchCameraOffsetC(s32 *x, s32 *y, int mode)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, lr}
     sub sp, sp, #8

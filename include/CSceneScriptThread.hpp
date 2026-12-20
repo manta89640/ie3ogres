@@ -118,6 +118,16 @@ public:
     BOOL scriptCmdCameraShake(SScriptEvent *event, s32 *result);
     BOOL scriptCmdCameraReset(SScriptEvent *event, s32 *result);
     BOOL scriptCmdSetMatchSlowMo(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraTargetA(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraTargetC(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraTargetD(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraPanA(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraPanB(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraPanC(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraPanD(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCameraPanE(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdCheckEncountEvent(SScriptEvent *event, s32 *result);
+    BOOL scriptCmdClearFieldEffects(SScriptEvent *event, s32 *result);
     BOOL scriptCmdGiveBallToUnit(SScriptEvent *event, s32 *result);
     BOOL scriptCondSetPieceStateA(SScriptEvent *event, s32 *result);
     BOOL scriptCondSetPieceStateC(SScriptEvent *event, s32 *result);

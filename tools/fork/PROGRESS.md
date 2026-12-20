@@ -96,4 +96,5 @@
 | 2026-12-19 | overlay132/overlay132_mid.s (`isUnitFacingNearBall` — FINAL `.text` func of `overlay132`) | match: moved to `PlayerMovementSpeed.cpp` (NONMATCHING due to `ldmia` merge), removed `overlay132_mid.s`; **`overlay132` `.text` 100% complete!** | decompile overlay132_mid.s into PlayerMovementSpeed.cpp |
 | 2026-12-19 | Raion lion mod (eff10996001) | 17 parts, 898 polygons, 62,736-byte NSBMD. Isolated make mod passed SBIN. Base 06237070 failed ROM and filesystem checks before changes. | local tools/mods/raion.py and tools/mods/raion_art.py |
 | 2026-12-20 | Raion gallop (eff10996001) | 23 articulated parts, 878 polygons, 64,168-byte NSBMD. Verified 215 planted-foot samples and isolated make mod. Base cf569618 failed ROM and filesystem checks. | local tools/mods/raion.py |
-| 2026-12-20 | CUtilGameScriptEvents.cpp | matched 22 CSceneScriptThread script handlers in pure C++ (22/79 pure C++, 57 NONMATCHING left) | pending |
+| 2026-12-20 | CUtilGameScriptEvents.cpp | matched 22 CSceneScriptThread script handlers in pure C++ (22/79 pure C++, 57 NONMATCHING left) | 9dcca09f |
+| 2026-12-20 | CUtilGameScriptEvents.cpp | matched 10 more CSceneScriptThread script handlers (camera target/pan, encount, field effects; 32/79 pure C++, 47 NONMATCHING left) | pending |

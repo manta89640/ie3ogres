@@ -464,7 +464,7 @@ public:
     void updateMatchCameraFocus(void);
     void updateMatchCameraOffsetA(void);
     void updateMatchCameraOffsetB(void);
-    void updateMatchCameraOffsetC(void);
+    void updateMatchCameraOffsetC(s32 *x, s32 *y, int mode);
     void updateBallCameraCenterOffset(void);
     void onGoalScoreUpdated(int teamIdx);
     void onShootMissEvent(Unit *unit);

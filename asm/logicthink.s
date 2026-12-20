@@ -1585,8 +1585,8 @@ _ZN11CLogicThink22getCommandActionOffsetEi: ; 0x0204AF50
 	bx lr
 	arm_func_end _ZN11CLogicThink22getCommandActionOffsetEi
 
-	arm_func_start _Z20ClearFieldEffectListPv
-_Z20ClearFieldEffectListPv: ; 0x0204AF64
+	arm_func_start _ZN11CLogicThink20clearFieldEffectListEii
+_ZN11CLogicThink20clearFieldEffectListEii: ; 0x0204AF64
 	ldr r3, [r0, #0x810]
 	cmp r3, #0
 	moveq r0, #0
@@ -1599,7 +1599,7 @@ _Z20ClearFieldEffectListPv: ; 0x0204AF64
 	strb r2, [r3, r1]
 	mov r0, #1
 	bx lr
-	arm_func_end _Z20ClearFieldEffectListPv
+	arm_func_end _ZN11CLogicThink20clearFieldEffectListEii
 
 	arm_func_start _Z20PlayFieldEffectAtPosPviii
 _Z20PlayFieldEffectAtPosPviii: ; 0x0204AF94
