@@ -11,6 +11,7 @@ extern BOOL CheckMatchSpecialRuleA(void *ctx);
 extern BOOL CheckMatchSpecialRuleB(void *ctx, int ruleId);
 extern BOOL IsBattleRuleTimed(void *battleInfo);
 extern BOOL IsMatchCameraInverted(void);
+extern void SetTeamTacticsModeRaw(void *table, int teamIdx, int mode);
 
 
 extern u8 gGameData[];
@@ -1285,52 +1286,22 @@ BOOL CUtilGame::isTeamKeeperEnabled(int teamIdx)
     return gLogicThink.getCurrentBattleInfo()->isTeamKeeperRequired(teamIdx);
 }
 
-#ifdef NONMATCHING
 int CUtilGame::getActiveGoalSideMode(void)
 {
+    BOOL side1 = isTeamKeeperEnabled(1);
+    BOOL side0 = isTeamKeeperEnabled(0);
+    u8 *battleInfo = (u8 *)gLogicThink.getCurrentBattleInfo();
+    if (!side1 && !side0) {
+        return (getTeamPitchSide(battleInfo[4]) == 1) ? 10 : 11;
+    }
+    if (side1 && !side0) {
+        return 10;
+    }
+    if (!side1 && side0) {
+        return 11;
+    }
     return 1;
 }
-#else
-asm int CUtilGame::getActiveGoalSideMode(void)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r6, r0
-    mov r1, #1
-    bl _ZN9CUtilGame19isTeamKeeperEnabledEi
-    mov r4, r0
-    mov r0, r6
-    mov r1, #0
-    bl _ZN9CUtilGame19isTeamKeeperEnabledEi
-    mov r5, r0
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink20getCurrentBattleInfoEv
-    cmp r4, #0
-    cmpeq r5, #0
-    bne f24_L0
-    ldrb r1, [r0, #4]
-    mov r0, r6
-    bl _ZN9CUtilGame16getTeamPitchSideEi
-    cmp r0, #1
-    moveq r0, #0xa
-    movne r0, #0xb
-    ldmfd sp!, {r4, r5, r6, pc}
-f24_L0:
-    cmp r4, #0
-    beq f24_L1
-    cmp r5, #0
-    moveq r0, #0xa
-    ldmeqfd sp!, {r4, r5, r6, pc}
-f24_L1:
-    cmp r4, #0
-    bne f24_L2
-    cmp r5, #0
-    movne r0, #0xb
-    ldmnefd sp!, {r4, r5, r6, pc}
-f24_L2:
-    mov r0, #1
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 BOOL CUtilGame::isMatchRuleTimeLimitEnabled(void)
 {
@@ -1370,59 +1341,30 @@ void CUtilGame::setMatchTimerParam(int val)
     this->matchTimerParam = val;
 }
 
-#ifdef NONMATCHING
 BOOL CUtilGame::copyTeamFormationOrder(int teamIdx, u8 *outBuf, int maxLen)
 {
-    (void)teamIdx; (void)outBuf; (void)maxLen;
-    return FALSE;
+    int i;
+    int count = 6;
+    BOOL ret = TRUE;
+    if (maxLen < 6) {
+        count = maxLen;
+        ret = FALSE;
+    }
+    for (i = 0; i < count; i++) {
+        outBuf[i] = this->midDataB5a3b2[teamIdx * 6 + i];
+    }
+    return ret;
 }
-#else
-asm BOOL CUtilGame::copyTeamFormationOrder(int teamIdx, u8 *outBuf, int maxLen)
-{
-    stmfd sp!, {r4, lr}
-    mov lr, #6
-    cmp r3, #6
-    mov r4, #1
-    movlt lr, r3
-    movlt r4, #0
-    cmp lr, #0
-    mov r12, #0
-    ble f29_L1
-    mov r3, #6
-    mla r3, r1, r3, r0
-f29_L0:
-    add r0, r3, r12
-    ldrb r0, [r0, #0x355]
-    strb r0, [r2, r12]
-    add r12, r12, #1
-    cmp r12, lr
-    blt f29_L0
-f29_L1:
-    mov r0, r4
-    ldmfd sp!, {r4, pc}
-}
-#endif
 
 u8 CUtilGame::getTeamTacticsMode(int teamIdx)
 {
     return gTeamTacticsModeArray[(u8)teamIdx];
 }
 
-#ifdef NONMATCHING
 void CUtilGame::setTeamTacticsMode(int teamIdx, int mode)
 {
-    (void)teamIdx; (void)mode;
+    SetTeamTacticsModeRaw(gTeamTacticsTable, (u8)teamIdx, (u8)mode);
 }
-#else
-asm void CUtilGame::setTeamTacticsMode(int teamIdx, int mode)
-{
-    ldr r0, =gTeamTacticsTable
-    ldr r12, =_Z21SetTeamTacticsModeRawPvii
-    and r1, r1, #0xff
-    and r2, r2, #0xff
-    bx r12
-}
-#endif
 
 int CUtilGame::getTeamEncountPower(int teamIdx)
 {
@@ -3281,44 +3223,24 @@ f54_L1:
 }
 #endif
 
-#ifdef NONMATCHING
 void CUtilGame::finalizeAntiShootRecord(int arg1)
 {
-    (void)arg1;
+    AntiShootRecord *anti = getCurrentAntiShootRecord();
+    if (anti == NULL) {
+        return;
+    }
+    if (arg1 == 0) {
+        ShootRecord *rec = getCurrentShootRecord();
+        MI_CpuCopy8(rec, &anti->eventInfo[4], 0x18);
+        *(void **)&anti->eventInfo[0x1C] = rec;
+        anti->eventInfo[0] = 0;
+    } else {
+        EncountRecord *rec = getCurrentEncountRecord();
+        MI_CpuCopy8(rec, &anti->eventInfo[4], 0x18);
+        *(void **)&anti->eventInfo[0x1C] = rec;
+        anti->eventInfo[0] = 1;
+    }
 }
-#else
-asm void CUtilGame::finalizeAntiShootRecord(int arg1)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r6, r0
-    mov r4, r1
-    bl _ZN9CUtilGame25getCurrentAntiShootRecordEv
-    movs r5, r0
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    cmp r4, #0
-    mov r0, r6
-    bne f55_L0
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    mov r4, r0
-    add r1, r5, #4
-    mov r2, #0x18
-    bl MI_CpuCopy8
-    str r4, [r5, #0x1c]
-    mov r0, #0
-    strb r0, [r5]
-    ldmfd sp!, {r4, r5, r6, pc}
-f55_L0:
-    bl _ZN9CUtilGame23getCurrentEncountRecordEv
-    add r1, r5, #4
-    mov r2, #0x18
-    mov r4, r0
-    bl MI_CpuCopy8
-    str r4, [r5, #0x1c]
-    mov r0, #1
-    strb r0, [r5]
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::addAntiShootCmdUseCount(void)
@@ -4379,45 +4301,17 @@ void CUtilGame::setMatchActive(int mode)
     }
 }
 
-#ifdef NONMATCHING
 void CUtilGame::updateBallCameraCenterOffset(void)
 {
-
+    int bx = gBall.pos.x / FX32_ONE;
+    int by = gBall.pos.y / FX32_ONE;
+    int camX = (s32)gPlayFrameCount;
+    int camY = (s32)gPlayEventCount;
+    if (bx >= camX && bx < camX + 256 && by >= camY && by < camY + 192) {
+        this->matchCamOffsetX = 128 - (bx - camX);
+        this->matchCamOffsetY = 96 - (by - camY);
+    }
 }
-#else
-asm void CUtilGame::updateBallCameraCenterOffset(void)
-{
-    stmfd sp!, {r4, lr}
-    ldr r1, =gBall
-    ldr r12, =gPlayFrameCount
-    ldmia r1, {r4, lr}
-    mov r1, r4, asr #0xb
-    mov r2, lr, asr #0xb
-    ldr r3, =gPlayEventCount
-    add r1, r4, r1, lsr #20
-    ldr r12, [r12]
-    add r2, lr, r2, lsr #20
-    cmp r12, r1, asr #12
-    mov r4, r1, asr #0xc
-    addle r1, r12, #0x100
-    mov lr, r2, asr #0xc
-    ldr r3, [r3]
-    cmple r4, r1
-    ldmgefd sp!, {r4, pc}
-    cmp lr, r3
-    ldmltfd sp!, {r4, pc}
-    add r1, r3, #0xc0
-    cmp lr, r1
-    ldmgefd sp!, {r4, pc}
-    sub r2, r4, r12
-    sub r1, lr, r3
-    rsb r2, r2, #0x80
-    rsb r1, r1, #0x60
-    str r2, [r0, #0x37c]
-    str r1, [r0, #0x380]
-    ldmfd sp!, {r4, pc}
-}
-#endif
 
 void CUtilGame::setMatchHudActive(int active)
 {
