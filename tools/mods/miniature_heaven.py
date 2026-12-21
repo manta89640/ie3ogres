@@ -127,9 +127,7 @@ def _interp_pose(p0, p1, u):
     return {nm: lerp3(p0.get(nm, [0.0, 0.0, 0.0]), p1.get(nm, [0.0, 0.0, 0.0]), u) for nm in keys}
 
 
-# Canon Aurora Dribble (pcm101280 03_at_s0) frames 49..57 form an exact 8-frame symmetric 2-stride dribble loop
-# with rock-steady torso balance (no hunching/nodding!). Gently uprighted -18 deg on waist with exact +18 deg
-# counter-rotation on leg1L/leg1R so the legs keep 100% authentic canon ground stride while torso stays balanced & upright.
+# Aurora Dribble loops over two strides. Counter-rotate the thighs to preserve its footwork.
 DRIB_PCM = 101280
 DRIB_LO, DRIB_HI = 49.0, 57.0
 _UPRIGHT_WAIST = author.euler([-18.0, 0.0, 0.0])
@@ -325,50 +323,67 @@ OPP_BLINDED = {
     "arm2R": [0.0,  112.0, 0.0],
 }
 
-# Bedazzled / awe-struck Heaven poses (genuine enchanted wonder, NOT guarded boxing!)
-# 1. Blinking away the dazzling heavenly radiance, hand gently shielding brow then lowering
-DAZZLED_BLINK = {
-    "waist": [-4.0, 0.0, 0.0],
-    "chest": [-6.0, 0.0, 0.0],
-    "head":  [-16.0, 0.0, 0.0],
-    "arm1L": [-16.0, -14.0, -68.0],
-    "arm2L": [0.0, -34.0, 0.0],
-    "arm1R": [-78.0,  36.0,  28.0],
-    "arm2R": [0.0,  104.0, 0.0],
-}
 
-# 2. Awestruck gaze LEFT & HIGH UP at the towering marble columns, clouds & sunbeams (open relaxed posture!)
-DAZZLED_LEFT = {
-    "waist": [-4.0, 28.0, -5.0],
-    "chest": [-10.0, 26.0, -4.0],
-    "head":  [-30.0, 34.0, -8.0],
-    "arm1L": [-28.0, -18.0, -44.0],
-    "arm2L": [0.0, -42.0, 0.0],
-    "arm1R": [-16.0,  16.0,  64.0],
-    "arm2R": [0.0,  34.0, 0.0],
-}
+def reaction_tracks(body_nodes, body_type):
+    frames = round((T_END - T_CUT3) * KF) + 1
+    wind = _load_pcm(101530, body_type)["joints"]
+    boat = _load_pcm(101620, body_type)["joints"]
 
-# 3. Mesmerized sweep RIGHT & HIGH UP across the winged golden gates & sparkling motes (hand lifting in wonder!)
-DAZZLED_RIGHT = {
-    "waist": [-5.0, -30.0, 5.0],
-    "chest": [-12.0, -28.0, 4.0],
-    "head":  [-32.0, -34.0, 8.0],
-    "arm1L": [-20.0, -16.0, -60.0],
-    "arm2L": [0.0, -38.0, 0.0],
-    "arm1R": [-46.0,  22.0,  30.0],
-    "arm2R": [0.0,  46.0, 0.0],
-}
+    upper = {n["name"]: (i, n["r"]) for i, n in enumerate(body_nodes)
+             if n["name"] in ("waist", "chest", "head") or n["name"].startswith("arm")}
 
-# 4. Pure bedazzled rapture! Chest lifted, head tilted high at the sky, BOTH arms opening softly in enchanted awe!
-DAZZLED_RAPTURE = {
-    "waist": [-8.0, 6.0, -2.0],
-    "chest": [-14.0, 8.0, -2.0],
-    "head":  [-38.0, 12.0, -6.0],
-    "arm1L": [-40.0, -18.0, -26.0],
-    "arm2L": [0.0, -42.0, 0.0],
-    "arm1R": [-44.0,  18.0,  24.0],
-    "arm2R": [0.0,  44.0, 0.0],
-}
+    # Both 01_df_s0 clips face downfield. The move already turns the defender at the root.
+    def sample(source, frame, heading):
+        pose = {name: _sample_channel(source[i].get("r"), frame, rest, is_rot=True)
+                for name, (i, rest) in upper.items()}
+        pose["waist"] = author.mul3(pose["waist"], kit.yaw(heading - 180))
+        return pose
+
+    def blend(a, b, u):
+        return {name: blend_rotation(a[name], b[name], u) for name in a}
+
+    def key_pose(angles):
+        return {name: author.euler(angles[name]) if name in angles else rest for name, (_, rest) in upper.items()}
+
+    shield = key_pose(OPP_BLINDED)
+    reach = key_pose({
+        "waist": [-6, 4, -2], "chest": [-13, 10, -6], "head": [-38, 16, 6],
+        "arm1L": [-47, -31, -14], "arm2L": [0, -16, 0],
+        "arm1R": [-54, 44, 5], "arm2R": [0, 18, 0],
+    })
+    poses = []
+    for f in range(frames):
+        if f <= 54:
+            # Wind God's Dance, from the first sidelong glance through the rising turn.
+            frame = 149 + 14 * span(f, 4, 46)
+            pose = sample(wind, frame, -19 + 11 * smooth(span(f, 25, 37)))
+            first = pulse(f, 16, 11, 14)
+            second = pulse(f, 39, 13, 9)
+            pose["chest"] = author.mul3(author.axis(0, -10), pose["chest"])
+            pose["head"] = author.mul3(author.axis(0, -19 * first + 26 * second), pose["head"])
+            pose["arm1L"] = author.mul3(pose["arm1L"], author.axis(2, 23 * pulse(f, 21, 10, 8) - 23 * second))
+            pose["arm1R"] = author.mul3(pose["arm1R"], author.euler([0, 24 * second, 21 * first - 30 * second]))
+            pose["arm2R"] = author.mul3(author.axis(1, 17 * second), pose["arm2R"])
+            pose = blend(shield, pose, smooth(span(f, 0, 10)))
+            pose = blend(pose, reach, smooth(span(f, 42, 54)))
+        else:
+            # U-Boat's defender searches to both sides as the dribbler slips away.
+            frame = 109 + 14 * span(f, 56, 96) + span(f, 96, 102)
+            pose = sample(boat, frame, 8)
+            pose = blend(reach, pose, smooth(span(f, 54, 68)))
+        poses.append(pose)
+
+    def track(*keys):
+        return kit.pose_track([(f, list(v)) for f, *v in keys], frames)
+
+    weight = track((0, 0, -.16, .18), (7, -.55, -.08, .23), (12, -.16, .02, .12),
+                   (16, .84, .09, .19), (20, 1.02, .12, .11), (25, .76, .08, .17),
+                   (30, .08, -.02, .10), (34, -.86, .04, .21), (39, -1, .08, .11),
+                   (45, -.77, .02, .22), (52, .06, -.08, .065), (59, .32, -.10, .11),
+                   (68, -.38, -.04, .16), (75, -.79, .02, .15), (80, -.63, .07, .19),
+                   (86, .12, .04, .11), (91, .76, 0, .16), (97, .71, .09, .23),
+                   (102, .34, .08, .15))
+    return poses, weight
 
 
 def build_opponent_joints(body_nodes, body_type=0):
@@ -385,57 +400,25 @@ def build_opponent_joints(body_nodes, body_type=0):
     fl_def = [ hip_x * 1.25, ankle_y, -0.10 * leg]
     fr_def = [-hip_x * 1.25, ankle_y,  0.14 * leg]
 
-    fl_home  = [ hip_x * 1.05, ankle_y,  0.02 * leg]
-    fr_home  = [-hip_x * 1.05, ankle_y, -0.02 * leg]
-    fl_left  = [ hip_x * 2.05, ankle_y,  0.20 * leg]
-    fr_right = [-hip_x * 2.15, ankle_y,  0.18 * leg]
-    fl_back  = [ hip_x * 1.15, ankle_y, -0.16 * leg]
+    reactions, weight = reaction_tracks(body_nodes, body_type)
+    stride = .19 * leg
+    left = [(0, fl_def, 10), (8, [hip_x + 1.10 * stride, ankle_y, .23 * leg], 38),
+            (37, [hip_x + .08 * stride, ankle_y, -.12 * leg], 5),
+            (71, [hip_x + .92 * stride, ankle_y, .15 * leg], 33)]
+    right = [(0, fr_def, -12), (26, [-hip_x - 1.04 * stride, ankle_y, .16 * leg], -36),
+             (54, [-hip_x - .17 * stride, ankle_y, -.18 * leg], -11),
+             (89, [-hip_x - 1.02 * stride, ankle_y, .24 * leg], -32)]
 
-    def step_foot(p0, p1, u, lift_h=0.20):
-        p = lerp3(p0, p1, smooth(u))
-        p[1] += lift_h * leg * math.sin(clamp01(u) * math.pi)
-        return p
-
-    # Expressive whole-body BEDAZZLED timeline spanning Cut 03 (0..2.67 s) seamlessly into Cut 04 (2.67..4.25 s):
-    #   0.00..0.38 s: blinking away dazzling heavenly radiance (hand gently shielding brow)
-    #   0.38..1.08 s: grounded step left -> gazing high up left in awestruck wonder at columns & clouds
-    #   1.08..1.85 s: grounded step right -> sweeping enchanted gaze across winged golden gates & sparkles
-    #   1.85..2.85 s: open-armed bedazzled rapture craning up at the sky (carries RIGHT across fade into Cut 04!)
-    #   2.85..4.25 s: still drifting dreamily left/right starry-eyed on the real pitch while user dribbles away!
-    reactions = [
-        (0.00, OPP_BLINDED,     0.00, -0.14, 0.15),
-        (0.32, DAZZLED_BLINK,   0.00, -0.02, 0.08),
-        (0.54, DAZZLED_LEFT,    0.72,  0.06, 0.11),
-        (0.96, DAZZLED_LEFT,    0.82,  0.08, 0.06),
-        (1.22, DAZZLED_RAPTURE, 0.12, -0.02, 0.09),
-        (1.50, DAZZLED_RIGHT,  -0.78,  0.06, 0.11),
-        (1.88, DAZZLED_RIGHT,  -0.84,  0.08, 0.06),
-        (2.22, DAZZLED_RAPTURE, 0.14, -0.10, 0.05),
-        (2.85, DAZZLED_RAPTURE, 0.08, -0.08, 0.06),
-        (3.45, DAZZLED_LEFT,    0.52,  0.04, 0.08),
-        (4.25, DAZZLED_RIGHT,  -0.46,  0.04, 0.08),
-    ]
-
-    def reaction(dt):
-        for a, b in zip(reactions, reactions[1:]):
-            if dt <= b[0]:
-                u = smooth(span(dt, a[0], b[0]))
-                return _interp_pose(a[1], b[1], u), lerp3(a[2:], b[2:], u)
-        return reactions[-1][1], reactions[-1][2:]
-
-    def footsteps(dt, keys):
+    def footsteps(frame, keys):
         pos, yaw = keys[0][1:]
         for start, target, turn in keys[1:]:
-            if dt < start:
+            if frame <= start:
                 break
-            u = span(dt, start, start + 0.28)
-            pos, yaw = step_foot(pos, target, u), lerp(yaw, turn, smooth(u))
+            u = span(frame, start, start + 7)
+            pos = lerp3(pos, target, smooth(u))
+            pos[1] += .17 * leg * math.sin(u * math.pi)
+            yaw = lerp(yaw, turn, smooth(u))
         return pos, yaw
-
-    left = [(0, fl_def, 10), (0.10, fl_home, 8), (0.42, fl_left, 36),
-            (1.06, fl_home, 6), (2.02, fl_back, 14), (3.00, fl_left, 28)]
-    right = [(0, fr_def, -12), (0.28, fr_home, -8), (1.30, fr_right, -38),
-             (1.94, fr_home, -8), (3.60, fr_right, -28)]
 
     for f in range(TOTAL_FRAMES):
         t = frame_time(f)
@@ -452,22 +435,18 @@ def build_opponent_joints(body_nodes, body_type=0):
             wx = hip_x * (0.36 * math.sin(8 * t) * (1 - guard) + 0.63 * brace)
             wz = leg * (0.10 * brace - 0.16 * recoil)
             fl, fr, yaw_l, yaw_r = fl_def, fr_def, 10, -12
+            rotations = {name: author.euler(angles) for name, angles in pose.items()}
         else:
-            dt = t - T_CUT3
-            pose, (shift, depth, drop) = reaction(dt)
-            # Eyes lead a turn and the hands follow the weight transfer.
-            pose["head"] = reaction(dt + 0.10)[0]["head"]
-            trailing, _ = reaction(dt - 0.065)
-            for nm in ("arm1L", "arm1R", "arm2L", "arm2R"):
-                pose[nm] = trailing[nm]
-            wx, wz = hip_x * shift, leg * depth
-            fl, yaw_l = footsteps(dt, left)
-            fr, yaw_r = footsteps(dt, right)
+            frame = round((t - T_CUT3) * KF)
+            rotations = reactions[frame]
+            shift, depth, drop = weight[frame]
+            wx, wz = stride * shift, leg * depth
+            fl, yaw_l = footsteps(frame, left)
+            fr, yaw_r = footsteps(frame, right)
 
         joints["waist"]["t"][f] = [wx, base_wy - drop * leg, wz]
-        for nm, ang in pose.items():
-            if nm in joints:
-                joints[nm]["r"][f] = author.euler(ang)
+        for name, rotation in rotations.items():
+            joints[name]["r"][f] = rotation
         if "hailL" in joints:
             joints["hailL"]["r"][f] = author.euler([0.0, 0.0, 3.0 * math.sin(t * 4.0)])
         if "hairR" in joints:
@@ -585,11 +564,12 @@ def camera_at(f):
 
     if f <= F_CUT3_E:
         u = span(t, T_CUT3, T_CUT4)
-        reveal = smooth(span(u, 0.08, 0.86))
-        angle = math.radians(lerp(-21, 19, smooth(u)))
-        dist = lerp(39, 106, reveal)
-        eye = [math.sin(angle) * dist, lerp(11, 22, reveal), OPP_Z - math.cos(angle) * dist]
-        return eye, [0, lerp(13, 25, reveal), OPP_Z]
+        reveal = smooth(span(u, .54, .95))
+        angle = math.radians(lerp(-14, 14, smooth(u)))
+        dist = 35 + 10 * u + 34 * reveal
+        eye = [math.sin(angle) * dist, 14 - 5 * reveal, OPP_Z - math.cos(angle) * dist]
+        look = pulse(u, .30, .19, .16) - pulse(u, .58, .18, .17)
+        return eye, [-2.5 * look, 16.5 - 3.5 * u + 6 * reveal, OPP_Z]
 
     u = span(t, T_CUT4, T_END)
     p = attacker_world_pos_m(t)
@@ -780,34 +760,64 @@ def build_effect2_anims(part_names):
     joints = {nm: {"t": [[0.0, 0.0, 0.0]] * n_f, "r": [IDENTITY] * n_f, "s": [[0.0, 0.0, 0.0]] * n_f}
               for nm in part_names}
     alphas = {nm: [0] * n_f for nm in part_names}
-    cam_eyes = [camera_at(F_CUT3_S + i)[0] for i in range(cut3_len)]
+    left = kit.pose_track([
+        (0, [-16, 29, -6]), (11, [-9, 21, -4]), (16, [-11, 19, -2]),
+        (22, [-10, 16, -4]), (31, [-17, 10, -7]), (48, [-23, 4, -11]),
+        (64, [-32, 28, -8]),
+    ], cut3_len)
+    right = kit.pose_track([
+        (0, [21, 38, 0]), (22, [16, 26, -4]), (30, [10, 18, -4]),
+        (36, [12, 21, -1]), (43, [10, 16, -3]), (49, [1, 24, -5]),
+        (55, [-7, 32, -7]), (64, [-10, 45, -6]),
+    ], cut3_len)
 
     for idx in range(cut3_len):
         f = idx + 1
         dt = idx / KF
-        eye = cam_eyes[idx]
-        for name in ("sky", "platform", "plat_gold", "gates_ring", "pillars_ring", "rails", "shadow"):
+        eye = camera_at(F_CUT3_S + idx)[0]
+        for name in ("sky", "terrace", "columns", "capitals", "inlay", "shadow"):
             joints[name]["t"][f] = [0, 0, OPP_Z]
             joints[name]["s"][f] = [1, 1, 1]
             alphas[name][f] = 31
-        alphas["plat_gold"][f] = 22
-        alphas["shadow"][f] = 18
-        alphas["gates_ring"][f] = 28
-        joints["sky"]["r"][f] = kit.yaw(dt * 0.9)
+        alphas["shadow"][f] = 28
+        joints["palace"]["t"][f] = [0, 72, OPP_Z + 260]
+        joints["clouds"]["t"][f] = [20 - 14 * dt, -19, OPP_Z + 170]
+        for name in ("palace", "clouds"):
+            joints[name]["s"][f] = [1, 1, 1]
+            alphas[name][f] = 31
 
-        for i, x in enumerate((-72, -25, 21, 79)):
-            name = f"godray{i}"
-            pos = [x + 4 * math.sin(dt + i), 76, OPP_Z + 75 + 18 * i]
+        opening = smooth(span(idx, 24, 49))
+        for name, side in (("wingL", -1), ("wingR", 1)):
+            angle = lerp(-32, 8, opening) - 6 * smooth(span(idx, 49, 60))
+            r = author.axis(2, angle * side)
+            pivot = [28 * side, 40, OPP_Z + 53]
+            joints[name]["t"][f] = add3(pivot, kit.apply3([19 * side, 9, 0], r))
+            joints[name]["r"][f] = r
+            joints[name]["s"][f] = [side, 1, 1]
+            alphas[name][f] = 31
+
+        feathers = [left[idx], right[idx]]
+        for i, (x, y, z, fall) in enumerate(art.DRIFTING_FEATHERS, start=2):
+            phase = dt * 4.8 + i * 2.4
+            lift = smooth(span(idx, 41, 63))
+            feathers.append([x + 2.5 * math.sin(phase) + .9 * math.sin(phase * 2),
+                             y - fall * dt + .8 * math.cos(phase * 2) + lift * (23 + i),
+                             z + 2 * math.cos(phase)])
+
+        for i, (x, y, z) in enumerate(feathers):
+            phase = dt * 4.8 + i * 2.4
+            pos = [x, y, OPP_Z + z]
+            name = f"feather{i}"
             joints[name]["t"][f] = pos
-            joints[name]["r"][f] = kit.billboard(pos, eye, 23 + 2 * i)
-            joints[name]["s"][f] = [0.58 + 0.32 * (i % 2), 1, 1]
-            alphas[name][f] = round(22 + 7 * math.sin(dt * 3 + i))
+            joints[name]["r"][f] = kit.billboard(pos, eye, 54 * math.sin(phase + .6) + 22 * (-1)**i)
+            joints[name]["s"][f] = [.48 + .52 * abs(math.cos(phase)), 1, 1]
+            alphas[name][f] = 31
 
         for i in range(art.GLINT_COUNT):
             name = f"mote{i}"
             phase = i * 2.40
             rise = ((i * 0.38 + dt * (0.13 + 0.045 * (i % 4))) % 1)
-            radius = 10 + (i * 17 % 31)
+            radius = 8 + (i * 17 % 19)
             pos = [radius * math.cos(phase + dt * 0.27), 3 + rise * 36,
                    OPP_Z + 0.57 * radius * math.sin(phase + dt * 0.27)]
             twinkle = (0.5 + 0.5 * math.sin(phase + dt * (5 + i % 4))) ** 2

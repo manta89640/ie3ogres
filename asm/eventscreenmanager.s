@@ -343,7 +343,7 @@ _02044158:
 	mov r0, r8
 	mov r1, r6
 	mov r2, r9
-	bl FUN_02044d00
+	bl _ZN11CPlayLoader20queueScriptFunctionsEii
 	cmp r0, #0
 	strne r4, [r7, #0x210]
 _0204417C:
@@ -1194,7 +1194,7 @@ _02044B6C:
 	mov r0, r9
 	mov r1, r5
 	mov r2, r6
-	bl FUN_02044d00
+	bl _ZN11CPlayLoader20queueScriptFunctionsEii
 	adds r4, r4, r0
 	beq _02044B8C
 	cmp r10, #0
@@ -1222,7 +1222,7 @@ _02044BC8:
 	mov r0, r9
 	mov r1, r5
 	mov r2, r6
-	bl FUN_02044d00
+	bl _ZN11CPlayLoader20queueScriptFunctionsEii
 	adds r4, r4, r0
 	beq _02044BE8
 	cmp r8, #0
@@ -1303,8 +1303,8 @@ _02044CF8: .word 0x0000102F
 _02044CFC: .word 0x00001002
 	arm_func_end _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 
-	arm_func_start FUN_02044d00
-FUN_02044d00: ; 0x02044D00
+	arm_func_start _ZN11CPlayLoader20queueScriptFunctionsEii
+_ZN11CPlayLoader20queueScriptFunctionsEii: ; 0x02044D00
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #8
 	mov r9, r1
@@ -1363,10 +1363,10 @@ _02044DD4:
 	mov r0, r7
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	arm_func_end FUN_02044d00
+	arm_func_end _ZN11CPlayLoader20queueScriptFunctionsEii
 
-	arm_func_start FUN_02044de0
-FUN_02044de0: ; 0x02044DE0
+	arm_func_start _ZN11CPlayLoader18startQueuedScriptsEP14CScreenManager
+_ZN11CPlayLoader18startQueuedScriptsEP14CScreenManager: ; 0x02044DE0
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x6100
@@ -1391,7 +1391,7 @@ FUN_02044de0: ; 0x02044DE0
 	mov r0, #1
 	str r0, [r1, #0x210]
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_02044de0
+	arm_func_end _ZN11CPlayLoader18startQueuedScriptsEP14CScreenManager
 
 	arm_func_start _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_: ; 0x02044E40

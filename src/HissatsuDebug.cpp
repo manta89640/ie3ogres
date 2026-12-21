@@ -23,11 +23,6 @@
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 
-extern "C" {
-int FUN_02044d00(CPlayLoader *loader, int slot, int functionNo);
-int FUN_02044de0(CPlayLoader *loader, CScreenManager *manager);
-}
-
 SHissatsuDebugConfig gHissatsuDebugConfig = {
     HISSATSU_DEBUG_MAGIC,
     1,
@@ -319,6 +314,26 @@ static int findCmdForActCode(s32 actCode)
     return gHissatsuDebugConfig.cmdId;
 }
 
+static int resolveCommand(s32 actCode)
+{
+    const SHissatsuDebugConfig &c = gHissatsuDebugConfig;
+    return c.rawActCode > 0 ? findCmdForActCode(actCode) : (int)c.cmdId;
+}
+
+static BOOL isShootBlockAct(int cmdId, s32 actCode)
+{
+    return actCode > 0 && cmdCategory(cmdId) == 6 && actCode == cmdActCodeAlt(cmdId);
+}
+
+static int playbackOutcome(BOOL shootBlock)
+{
+    int outcome = gHissatsuDebugConfig.outcome;
+    if (shootBlock) {
+        return outcome == 2 ? 2 : 1;
+    }
+    return outcome >= 0 && outcome <= 2 ? outcome : 0;
+}
+
 static int stepValidCmd(int cur, int delta)
 {
     int step = (delta > 0) ? 1 : -1;
@@ -499,8 +514,13 @@ static void redrawUi(void)
         "1 PUNCH/DEF/SB",
         "2 CATCH/DEF/SC",
     };
-    sprintf(line, "%c OUTCOME:%s", (sCursor == ROW_OUTCOME) ? '>' : ' ',
-            sOutcomeNames[(c.outcome >= 0 && c.outcome <= 2) ? c.outcome : 0]);
+    BOOL shootBlock = isShootBlockAct(resolveCommand(act), act);
+    int outcome = playbackOutcome(shootBlock);
+    const char *outcomeName = sOutcomeNames[outcome];
+    if (shootBlock) {
+        outcomeName = outcome == 2 ? "2 FULL BLOCK" : "1 POWER DOWN";
+    }
+    sprintf(line, "%c OUTCOME:%s", (sCursor == ROW_OUTCOME) ? '>' : ' ', outcomeName);
     putTextRow(5, (sCursor == ROW_OUTCOME) ? 1 : 0, line);
 
     // Row 4: GRADE
@@ -614,12 +634,18 @@ static void adjustRow(int delta)
             c.variant += 11;
         }
         break;
-    case ROW_OUTCOME:
-        c.outcome = (c.outcome + delta) % 3;
-        if (c.outcome < 0) {
-            c.outcome += 3;
+    case ROW_OUTCOME: {
+        s32 act = resolveActCode();
+        if (isShootBlockAct(resolveCommand(act), act)) {
+            c.outcome = playbackOutcome(TRUE) == 1 ? 2 : 1;
+        } else {
+            c.outcome = (c.outcome + delta) % 3;
+            if (c.outcome < 0) {
+                c.outcome += 3;
+            }
         }
         break;
+    }
     case ROW_GRADE:
         c.grade = (c.grade + delta) % 5;
         if (c.grade < 0) {
@@ -696,7 +722,8 @@ static void teachMoveWithPartners(Unit *unit, u16 cmdId, u16 p1, u16 p2, int gra
 static void setupMatchStateForAct(s32 actCode)
 {
     SHissatsuDebugConfig &c = gHissatsuDebugConfig;
-    int resolvedCmd = (c.rawActCode > 0) ? findCmdForActCode(actCode) : (int)c.cmdId;
+    int resolvedCmd = resolveCommand(actCode);
+    int outcome = playbackOutcome(isShootBlockAct(resolvedCmd, actCode));
     u8 cat = cmdCategory(resolvedCmd);
 
     int atkTeam = (c.side == 2) ? 1 : 0;
@@ -856,7 +883,7 @@ static void setupMatchStateForAct(s32 actCode)
             shootRec->shooterCmd = (s16)resolvedCmd;
             shootRec->keeperCmd = 162;
         }
-        shootRec->chainStep = (u8)c.outcome; // 0=Goal, 1=Punch, 2=Catch
+        shootRec->chainStep = (u8)outcome;
         shootRec->setShooterPower(100);
         shootRec->setKeeperPower(100);
     }
@@ -886,10 +913,10 @@ static void setupMatchStateForAct(s32 actCode)
         encRec->defenderIds[2] = -1;
         encRec->attackerFlag = 1;
         encRec->defenderFlag = 1;
-        encRec->resultType = (c.outcome == 0) ? 1 : 2;
+        encRec->resultType = (outcome == 0) ? 1 : 2;
     }
 
-    // Populate AntiShootRecord (op_4119: 0->0 fail, 3->1 shoot block, 4->2 shoot chain).
+    // Shoot-block scripts require op_4119 to return 1 (power down) or 2 (full block).
     AntiShootRecord *antiRec = gUtilGame->getCurrentAntiShootRecord();
     if (antiRec != NULL) {
         MI_CpuFill8(antiRec, 0, sizeof(AntiShootRecord));
@@ -898,9 +925,9 @@ static void setupMatchStateForAct(s32 actCode)
         antiRec->blockerIdx = defIdx;
         antiRec->blockerSkill = (s16)resolvedCmd;
         antiRec->keeperIdx = defIdx;
-        if (c.outcome == 1) {
+        if (outcome == 1) {
             antiRec->resultType = 3;
-        } else if (c.outcome == 2) {
+        } else if (outcome == 2) {
             antiRec->resultType = 4;
         } else {
             antiRec->resultType = 0;
@@ -1159,8 +1186,8 @@ void onEvent3DUpdate(CScreenManager *manager)
             return;
         }
 
-        FUN_02044d00(&gPlayLoader, 12, 0x1001);
-        FUN_02044de0(&gPlayLoader, manager);
+        gPlayLoader.queueScriptFunctions(12, 0x1001);
+        gPlayLoader.startQueuedScripts(manager);
         gPlayLoader.setNextScenes(SCENE_PLAY_INIT, SCENE_PLAY_INIT);
 
         sState = STATE_PLAYING;

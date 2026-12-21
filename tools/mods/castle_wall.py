@@ -29,12 +29,11 @@ Usage: .venv/bin/python tools/mods/castle_wall.py [--dry-run] [--player UNIT_OR_
 
 import argparse
 import math
-import struct
-import zlib
 
 import castle_wall_art as art
 import hissatsu_kit as kit
 import teach_move as teach
+import wall_sfx
 from hissatsu_kit import (
     DATA,
     IDENTITY,
@@ -1406,211 +1405,79 @@ def build_effect_pacs(bal_pos):
     kit.add_pack_entries(DATA / "effect3d" / "eff" / "pack.json", entries)
 
 
-# ---------------------------------------------------------------- 100% Authentic IE3 Composite SEW Bank
-
+# Cue, duration, velocity, fade and layers (bank, sample, speed, gain, delay).
 SOUND_SPECS = [
-    # (name, src_bank, sample_id, velocity, pitch_semi, fade_s, max_dur_s_opt)
-    # Generous 2-stage exponential DSE volume fades prevent ANY abrupt PCM cliff-drops!
-    ("drib_tap",   "3D_006",  55, 62,  -4, 0.07),       # Soft crisp soccer dribble turf-tap (2.2 KB)
-    ("zoom_hit",   "3D_2670", 4,  104,  0, 0.14),       # Sharp camera zoom / focus lock with smooth decay (4.4 KB)
-    ("stomp",      "3D_006",  52, 126,  0, 0.34),       # Heavy earth stomp slam from The Wall (14.6 KB)
-    ("trench_rip", "3D_2670", 7,  118,  0, 0.28),       # Ground fissure tearing open from Stone Prison (10.3 KB)
-    ("wall_rise",  "3D_006",  58, 126,  0, 0.42),       # Grey-brick castle wall eruption from The Wall (19.3 KB)
-    ("quake",      "3D_2560", 5,  114,  0, 0.36),       # Deep earth rumble sustain gliding gently out (12.4 KB)
-    ("knock",      "3D_2680", 8,  120,  0, 0.18),       # Shockwave knockback blast from The Mountain (6.1 KB)
-    ("thud",       "3D_2680", 9,  120,  0, 0.24),       # Opponent crashing onto pitch turf with clean tail (7.4 KB)
-    ("sb_whoosh",  "3D_2680", 10, 120,  0, 0.42, 0.86), # Incoming shot whoosh cleanly faded within 00_1 (17.5 KB)
-    ("sb_snap",    "3D_2680", 11, 127,  0, 0.05),       # Ball-slams-stone-wall snap impact (1.7 KB)
-    ("sb_grind",   "3D_2560", 7,  126,  0, 0.52, 1.56), # Continuous spinning stone grind fading silky-smooth to black (29.8 KB)
+    ("drib_tap", 0.23, 68, 0.09, [("006", 55, 0.87, 1.0, 0)]),
+    ("zoom_hit", 0.98, 103, 0.37, [
+        ("2670", 4, 0.92, 1.0, 0),
+        ("2680", 4, 1.10, 0.87, 0.015),
+    ]),
+    ("windup", 0.65, 94, 0.12, [("006", 51, 1.05, 1.0, 0)]),
+    ("stomp", 0.96, 123, 0.62, [
+        ("006", 52, 1.0, 1.0, 0),
+        ("2680", 6, 0.92, 0.78, 0.01),
+        ("2680", 7, 1.06, 0.55, 0.09),
+    ]),
+    ("trench_rip", 0.77, 93, 0.49, [
+        ("2670", 7, 1.03, 1.0, 0),
+        ("006", 53, 1.16, 0.88, 0.065),
+    ]),
+    ("wall_rise", 1.21, 98, 0.72, [
+        ("006", 58, 1.03, 0.84, 0),
+        ("2670", 6, 1.07, 0.78, 0.10),
+    ]),
+    ("lock", 1.56, 99, 1.12, [
+        ("2560", 5, 0.98, 0.94, 0),
+        ("006", 54, 1.10, 0.86, 0.04),
+    ]),
+    ("knock", 0.72, 117, 0.48, [
+        ("2680", 8, 1.0, 0.91, 0),
+        ("2680", 4, 1.20, 0.75, 0.02),
+    ]),
+    ("thud", 1.39, 114, 0.84, [
+        ("2680", 9, 0.95, 1.0, 0),
+        ("2680", 14, 0.95, 0.75, 0.055),
+        ("2680", 15, 0.92, 0.50, 0.39),
+    ]),
+    ("sb_whoosh", 0.92, 103, 0.35, [("2680", 10, 1.02, 1.0, 0)]),
+    ("approach", 0.49, 108, 0.09, [("2670", 3, 1.65, 1.0, 0)]),
+    wall_sfx.shot_impact(1.55),
 ]
 SOUND_INDEX = {name: i + 1 for i, (name, *_) in enumerate(SOUND_SPECS)}
 
-# (cut_nn, offset_seconds_within_cut, sound_name)
+STOMP_CUES = [
+    ("02", 0.00, "windup"),
+    ("02", T_STOMP_HIT - T_CUT2 - 0.03, "stomp"),
+]
+
+
+def wall_cues(cut):
+    return [
+        (cut, T_TRENCH_START - T_CUT3, "trench_rip"),
+        (cut, T_WALL_RISE - T_CUT3, "wall_rise"),
+        (cut, T_WALL_PEAK - T_CUT3 - 0.03, "lock"),
+    ]
+
+
 BLOCK_CUES = [
     ("00", 0.18, "drib_tap"),
     ("00", 0.54, "drib_tap"),
     ("00", 0.90, "drib_tap"),
     ("01", 0.04, "zoom_hit"),
-    ("02", T_STOMP_HIT - T_CUT2 - 0.05, "stomp"),
-    ("03", T_TRENCH_START - T_CUT3, "trench_rip"),
-    ("03", T_WALL_RISE - T_CUT3, "wall_rise"),
-    ("03", T_OPP_KNOCK - T_CUT3 - 0.04, "knock"),
-    ("03", T_WALL_RISE - T_CUT3 + 0.42, "quake"),
-    ("03", T_OPP_LAND - T_CUT3 - 0.06, "thud"),
+    *STOMP_CUES,
+    *wall_cues("03"),
+    ("03", T_OPP_KNOCK - T_CUT3 - 0.03, "knock"),
+    ("03", T_OPP_LAND - T_CUT3 - 0.03, "thud"),
 ]
 
 SB_CUES = [
     ("00_1", 0.02, "sb_whoosh"),
     ("01_1", 0.04, "zoom_hit"),
-    ("02",   T_STOMP_HIT - T_CUT2 - 0.05, "stomp"),
-    ("03_1", T_TRENCH_START - T_CUT3, "trench_rip"),
-    ("03_1", T_WALL_RISE - T_CUT3, "wall_rise"),
-    ("03_1", T_WALL_RISE - T_CUT3 + 0.42, "quake"),
-    ("04_1", 0.00, "sb_whoosh"),
-    ("04_1", T_SB4_HIT - 0.06, "sb_snap"),
-    ("04_1", T_SB4_HIT, "sb_grind"),
+    *STOMP_CUES,
+    *wall_cues("03_1"),
+    ("04_1", 0.00, "approach"),
+    ("04_1", T_SB4_HIT - 0.03, "shot"),
 ]
-
-
-def _extract_sample(archive, entries, bank_name, sample_id):
-    off, sz, _ = entries[zlib.crc32(f"{bank_name.lower()}.sew".encode())]
-    archive.seek(off)
-    blob = archive.read(sz)
-    _, _, swd_start, swd_size = struct.unpack_from("<4I", blob)
-    swd = blob[swd_start:swd_start + swd_size]
-    nbwavi, _ = struct.unpack_from("<HH", swd, 0x46)
-    wavi = swd.find(b"wavi")
-    prgi = swd.find(b"prgi")
-    pcmd = swd.find(b"pcmd")
-    wlen = struct.unpack_from("<I", swd, wavi + 12)[0]
-    wbody = swd[wavi + 16:wavi + 16 + wlen]
-    wptrs = struct.unpack_from(f"<{nbwavi}H", wbody, 0)
-    wentry = None
-    for p in wptrs:
-        if p and struct.unpack_from("<H", wbody, p + 2)[0] == sample_id:
-            wentry = bytearray(wbody[p:p + 64])
-            break
-    if wentry is None:
-        raise ValueError(f"sample {sample_id} not found in {bank_name}")
-    _, pos, lbeg, llen = struct.unpack_from("<4I", wentry, 0x20)
-    pcm = swd[pcmd + 16 + pos:pcmd + 16 + pos + (lbeg + llen) * 4]
-
-    splits = []
-    plen = struct.unpack_from("<I", swd, prgi + 12)[0]
-    pbody = swd[prgi + 16:prgi + 16 + plen]
-    p0 = struct.unpack_from("<H", pbody, 0)[0]
-    _, nspl = struct.unpack_from("<HH", pbody, p0)
-    for si in range(nspl):
-        s = bytearray(pbody[p0 + 0x30 + si * 48:p0 + 0x30 + (si + 1) * 48])
-        if s[4] > 0 and struct.unpack_from("<H", s, 18)[0] == sample_id:
-            splits.append(s)
-    if not splits:
-        s = bytearray(pbody[p0 + 0x30 + 48:p0 + 0x30 + 96])
-        s[24] = 0x40
-        splits = [s]
-    return wentry, pcm, splits
-
-
-def install_composite_cue_bank(bank, specs, template_bank="3D_4420"):
-    directory = DATA / "sound"
-    pkb, pkh = directory / "sound.pkb", directory / "sound.pkh"
-    entries = {key: (offset, size, flags) for key, offset, size, flags in struct.iter_unpack("<4I", pkh.read_bytes())}
-    t_off, t_sz, _ = entries[zlib.crc32(f"{template_bank.lower()}.sew".encode())]
-    key = zlib.crc32(f"{bank.lower()}.sew".encode())
-
-    with pkb.open("r+b") as archive:
-        archive.seek(t_off)
-        tpl = archive.read(t_sz)
-        sed_start, _, swd_start, swd_size = struct.unpack_from("<4I", tpl)
-        tpl_sed = tpl[sed_start:swd_start]
-        tpl_swd = tpl[swd_start:swd_start + swd_size]
-
-        w_entries, new_splits, pcmd_buf = [], [], bytearray()
-        prgi_tpl = tpl_swd.find(b"prgi")
-        pbody_tpl = tpl_swd[prgi_tpl + 16:prgi_tpl + 16 + struct.unpack_from("<I", tpl_swd, prgi_tpl + 12)[0]]
-        p0_tpl = struct.unpack_from("<H", pbody_tpl, 0)[0]
-        prog0_hdr = bytearray(pbody_tpl[p0_tpl:p0_tpl + 0x30])
-        new_splits.append(bytearray(pbody_tpl[p0_tpl + 0x30:p0_tpl + 0x30 + 48]))
-
-        notes = []
-        for idx, spec in enumerate(specs):
-            _, src_bank, smpl_id, vel = spec[:4]
-            pitch_semi = spec[4] if len(spec) > 4 else 0
-            fade_s = spec[5] if len(spec) > 5 else 0.0
-            max_dur_s = spec[6] if len(spec) > 6 else None
-            midi_key = 60 + idx * 2
-            wentry, pcm, splits = _extract_sample(archive, entries, src_bank, smpl_id)
-            dur_s = kit.dse_sample_dur(wentry, len(pcm)) / (2.0 ** (pitch_semi / 12.0))
-            if max_dur_s is not None:
-                dur_s = min(dur_s, max_dur_s)
-            struct.pack_into("<H", wentry, 2, idx)
-            struct.pack_into("<I", wentry, 0x24, len(pcmd_buf))
-            w_entries.append(wentry)
-            pcmd_buf += pcm
-            if len(pcmd_buf) % 4:
-                pcmd_buf += bytes(-len(pcmd_buf) % 4)
-            for s in splits:
-                s = bytearray(s)
-                s[1] = len(new_splits) - 1
-                s[4] = s[5] = s[6] = s[7] = midi_key
-                struct.pack_into("<H", s, 18, idx)
-                s[22] = max(0, min(127, midi_key - pitch_semi))
-                s[26] = 0
-                new_splits.append(s)
-            notes.append((midi_key, vel, dur_s, fade_s))
-
-        pcmd_len = len(pcmd_buf)
-        pcmd_padded = bytes(pcmd_buf) + bytes(-len(pcmd_buf) % 16)
-
-        nbwavi = len(w_entries)
-        wbody = bytearray((2 * nbwavi + 15) & ~15)
-        for i, we in enumerate(w_entries):
-            struct.pack_into("<H", wbody, 2 * i, len(wbody))
-            wbody += we
-        wavi_len = len(wbody)
-        wavi_chunk = struct.pack("<4s3I", b"wavi", 0x04150000, 0x10, wavi_len) + bytes(wbody)
-
-        struct.pack_into("<H", prog0_hdr, 2, len(new_splits))
-        pbody = bytearray(16)
-        struct.pack_into("<H", pbody, 0, 16)
-        pbody += prog0_hdr
-        for s in new_splits:
-            pbody += s
-        prgi_len = len(pbody)
-        prgi_chunk = struct.pack("<4s3I", b"prgi", 0x04150000, 0x10, prgi_len) + bytes(pbody)
-
-        kgrp_pos = tpl_swd.find(b"kgrp")
-        kgrp_len = struct.unpack_from("<I", tpl_swd, kgrp_pos + 12)[0]
-        kgrp_chunk = kit.dse_raise_kgrp_polyphony(tpl_swd[kgrp_pos:kgrp_pos + 16 + ((kgrp_len + 15) & ~15)], 16)
-        pcmd_chunk = struct.pack("<4s3I", b"pcmd", 0x04150000, 0x10, pcmd_len) + pcmd_padded
-        eod_chunk = tpl_swd[-16:]
-
-        swd_hdr = bytearray(tpl_swd[:0x50])
-        swd_total = 0x50 + len(wavi_chunk) + len(prgi_chunk) + len(kgrp_chunk) + len(pcmd_chunk) + len(eod_chunk)
-        struct.pack_into("<I", swd_hdr, 8, swd_total)
-        name_bytes = f"{bank}.SWD\0".encode()
-        swd_hdr[0x20:0x30] = (name_bytes + b"\xaa" * 16)[:16]
-        struct.pack_into("<I", swd_hdr, 0x40, pcmd_len)
-        struct.pack_into("<H", swd_hdr, 0x46, nbwavi)
-        struct.pack_into("<H", swd_hdr, 0x48, 1)
-        struct.pack_into("<H", swd_hdr, 0x4C, wavi_len)
-        waves = bytes(swd_hdr) + wavi_chunk + prgi_chunk + kgrp_chunk + pcmd_chunk + eod_chunk
-
-        src_cnt = struct.unpack_from("<H", tpl_sed, 48)[0]
-        track = struct.unpack_from("<H", tpl_sed, 64 + 2 * (src_cnt - 1))[0]
-        count = len(notes) + 1
-        cues = bytearray(tpl_sed[:64]) + bytearray((2 * count + 15) & ~15)
-        struct.pack_into("<H", cues, 48, count)
-        prefix = tpl_sed[track + 64:track + 79]
-        for index, (note, velocity, dur_s, fade_s) in enumerate(notes, 1):
-            struct.pack_into("<H", cues, 64 + 2 * index, len(cues))
-            header = bytearray(tpl_sed[track:track + 64])
-            payload = kit.dse_cue_payload(prefix, note, velocity, dur_s, fade_s)
-            struct.pack_into("<I", header, 60, len(payload))
-            cues += header + payload + tpl_sed[-16:]
-        struct.pack_into("<I", cues, 8, len(cues))
-        cues = bytes(cues).replace(f"{template_bank}.".encode(), f"{bank}.".encode())
-
-        header = struct.pack("<4I", 16, len(cues), 16 + len(cues), len(waves))
-        data = header + cues + waves
-        print(f"  {bank}.SEW: {len(data) / 1024:.1f} KB (SED={len(cues)}B, SWD={len(waves) / 1024:.1f}K, {nbwavi} cues)")
-        if len(waves) > 138000:
-            raise ValueError(f"SWDL too large ({len(waves)}B > 138KB DS limit)")
-
-        if key in entries:
-            e_off, e_sz, _ = entries[key]
-            archive.seek(e_off)
-            if archive.read(e_sz) == data:
-                return
-            if e_sz == len(data):
-                archive.seek(e_off)
-                archive.write(data)
-                return
-        e_off = archive.seek(0, 2)
-        archive.write(data)
-        archive.write(bytes(-len(data) % 16))
-    entries[key] = (e_off, len(data), 0)
-    pkh.write_bytes(b"".join(struct.pack("<4I", k, *entries[k]) for k in sorted(entries)))
 
 
 def _cue_events(cut_nn, cues):
@@ -1954,7 +1821,7 @@ def main():
 
     written = add_hissatsu(args.player, args.slot)
     build_name_images()
-    install_composite_cue_bank(SOUND_BANK, SOUND_SPECS)
+    wall_sfx.install_bank(SOUND_BANK, SOUND_SPECS)
     save_scripts()
     print(f"{NAME}: hissatsu {SLOT}, act {ACT} / {BLOCK_ACT}; SEW {SOUND_BANK} installed; data written: {', '.join(written)}")
 

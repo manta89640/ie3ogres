@@ -1,4 +1,4 @@
-"""Miniature Heaven effect models, painted textures and sound bank."""
+"""Miniature Heaven effect models, stadium textures and sound bank."""
 
 import math
 import struct
@@ -11,7 +11,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "editor"))
 
-from nitro import effectmodel as em  # noqa: E402
+from nitro import effectmodel as em, nsbtx  # noqa: E402
 
 
 def _clamp(v, lo=0.0, hi=1.0):
@@ -24,10 +24,11 @@ def _smooth(x):
 
 
 ART = Path(__file__).with_name("miniature_heaven")
-PLATFORM_RADIUS = 480.0
-GATE_RADIUS = PLATFORM_RADIUS - 4.0
-SKY_RADIUS = 560.0
-GLINT_COUNT = 14
+DRIFTING_FEATHERS = [
+    (-22, 37, 5, 9), (21, 21, 7, 8),
+    (-16, 24, -13, 9), (8, 42, 12, 7), (26, 34, -9, 13),
+]
+GLINT_COUNT = 7
 
 
 def painted(name, source, width, height):
@@ -49,28 +50,6 @@ PAL_HOLY_LIGHT = [
     (0xDC, 0xF7, 0xFF),
     (0xF4, 0xFC, 0xFF),
     (0xFF, 0xFF, 0xFF),  # 7: pure blinding white interior
-]
-
-PAL_GOLDEN_GATE = [
-    (0x88, 0x58, 0x0C),
-    (0xB8, 0x7E, 0x16),
-    (0xDC, 0xA4, 0x22),
-    (0xF6, 0xC6, 0x3C),
-    (0xFF, 0xE2, 0x72),
-    (0xFF, 0xF6, 0xBA),
-    (0xCC, 0xEE, 0xFF),
-    (0xFF, 0xFF, 0xFF),  # 7: pure pearlescent highlight
-]
-
-PAL_PILLAR = [
-    (0x98, 0xB2, 0xCE),
-    (0xC2, 0xD4, 0xE6),
-    (0xE2, 0xEA, 0xF2),
-    (0xF6, 0xF8, 0xFB),
-    (0xFF, 0xFF, 0xFF),
-    (0xBA, 0x82, 0x18),
-    (0xEC, 0xBA, 0x32),
-    (0xFF, 0xEA, 0x8A),  # 7: bright gold gleam
 ]
 
 PAL_GODRAY = [
@@ -211,11 +190,6 @@ def _tex_holy_streak(w=32, h=64):
     return em.texture("mh_strk", w, h, idx, alp, PAL_HOLY_LIGHT)
 
 
-def _tex_gold_inlay_band():
-    ramp = [2, 3, 4, 5, 5, 4, 3, 2]
-    return em.texture("mh_gold", 8, 8, [c for c in ramp for _ in range(8)], [31] * 64, PAL_GOLDEN_GATE)
-
-
 def _impact_light(name, core_radius):
     palette = [(148, 213, 255), (184, 231, 255), (215, 244, 255), (255, 240, 154),
                (255, 248, 188), (255, 252, 219), (255, 255, 242), (255, 255, 255)]
@@ -232,26 +206,6 @@ def _contact_shadow():
     alpha = [round(31 * (1 - _smooth(math.hypot(x - 15.5, y - 15.5) / 16)))
              for y in range(32) for x in range(32)]
     return em.texture("mh_shadow", 32, 32, [0] * len(alpha), alpha, [(62, 86, 148)])
-
-
-def _tex_marble_pillar(w=32, h=64):
-    idx, alp = [], []
-    for y in range(h):
-        v = (y + 0.5) / h
-        for x in range(w):
-            u = (x + 0.5) / w
-            if v < 0.14 or v > 0.88:
-                band = math.sin(v * 65.0) * 0.5 + 0.5
-                sheen = 0.5 + 0.5 * math.cos(u * math.tau - 0.6)
-                c = 7 if (band > 0.65 and sheen > 0.55) else (6 if band > 0.25 else 5)
-            else:
-                flute = 0.5 + 0.5 * math.cos(u * math.tau * 8.0)
-                sun = 0.5 + 0.5 * math.cos(u * math.tau - 0.5)
-                val = 0.20 + 0.45 * flute + 0.35 * sun
-                c = int(round(_clamp(val, 0.0, 1.0) * 4.0))
-            idx.append(c)
-            alp.append(31)
-    return em.texture("mh_pill", w, h, idx, alp, PAL_PILLAR)
 
 
 def _tex_godray(w=32, h=64):
@@ -339,132 +293,91 @@ def curved_panel(radius, start, end, bottom, top, segments):
              vertex(i + 1, top, 0), vertex(i, top, 0)] for i in range(segments)]
 
 
-def sky_canopy_mesh(radius=SKY_RADIUS, segments=24):
-    """Seamless painted sky horizon + extended cerulean zenith dome cap so the top & corners are NEVER black!"""
-    # Main painted sky band (-62..+62 deg, y=-110..318) preserving sky.png's clouds & sunbeams intact,
-    # flanked by clamped side wings (-95..-62, +62..+95) and topped by a seamless arched zenith cap (v=0.01..0.03).
-    polys = []
-    # 1. Main sky cylinder (-62..+62 deg) + side wings (-95..-62, +62..+95)
-    bands = [(-95.0, -62.0, 0.01, 0.02, 4), (-62.0, 62.0, 0.0, 1.0, segments), (62.0, 95.0, 0.98, 0.99, 4)]
-    for a_lo, a_hi, u_lo, u_hi, segs in bands:
-        for i in range(segs):
-            t0, t1 = i / segs, (i + 1) / segs
-            a0 = math.radians(a_lo + (a_hi - a_lo) * t0)
-            a1 = math.radians(a_lo + (a_hi - a_lo) * t1)
-            u0 = u_lo + (u_hi - u_lo) * t0
-            u1 = u_lo + (u_hi - u_lo) * t1
-            x0, z0 = radius * math.sin(a0), radius * math.cos(a0)
-            x1, z1 = radius * math.sin(a1), radius * math.cos(a1)
-            # Painted sky wall (y=-110..318, v=1..0.02)
-            polys.append([
-                ((x0, -110.0, z0), (u0, 1.00), (1, 1, 1)),
-                ((x1, -110.0, z1), (u1, 1.00), (1, 1, 1)),
-                ((x1,  318.0, z1), (u1, 0.02), (1, 1, 1)),
-                ((x0,  318.0, z0), (u0, 0.02), (1, 1, 1)),
-            ])
-            # Upper curved zenith extension arching smoothly overhead (y=318 -> 520 at r*0.55 -> apex (0, 620, 0))
-            r_mid = radius * 0.55
-            xm0, zm0 = r_mid * math.sin(a0), r_mid * math.cos(a0)
-            xm1, zm1 = r_mid * math.sin(a1), r_mid * math.cos(a1)
-            polys.append([
-                ((x0,  318.0, z0),  (u0, 0.02), (1, 1, 1)),
-                ((x1,  318.0, z1),  (u1, 0.02), (1, 1, 1)),
-                ((xm1, 520.0, zm1), (u1, 0.01), (1, 1, 1)),
-                ((xm0, 520.0, zm0), (u0, 0.01), (1, 1, 1)),
-            ])
-            polys.append([
-                ((xm0, 520.0, zm0), (u0, 0.01), (1, 1, 1)),
-                ((xm1, 520.0, zm1), (u1, 0.01), (1, 1, 1)),
-                ((0.0, 620.0, 0.0), (0.5, 0.01), (1, 1, 1)),
-            ])
-    return polys
+def stadium_texture(name, stadium, image):
+    return stock_texture(name, f"model/obj/mv_nsbtx/{stadium}.nsbtx", image, image + "_pl")
 
 
-def marble_platform():
-    # Centre the UVs to keep both ends inside the DS signed 12.4 texture range.
-    def vertex(radius, angle):
-        x, z = radius * math.cos(angle), radius * math.sin(angle)
-        edge = radius / PLATFORM_RADIUS
-        return ((x, -0.25, z), (x / 32, z / 32), (0.97 - 0.31 * edge, 0.98 - 0.15 * edge, 1))
-
-    polys = []
-    for i in range(48):
-        a, b = i * math.tau / 48, (i + 1) * math.tau / 48
-        polys.append([vertex(0, a), vertex(64, a), vertex(64, b)])
-        polys.append([vertex(64, a), vertex(PLATFORM_RADIUS, a),
-                      vertex(PLATFORM_RADIUS, b), vertex(64, b)])
-    return polys
+def stock_texture(name, path, image, palette):
+    data = (ROOT / "files/data_iz" / path).read_bytes()
+    bank = nsbtx.read_tex0(data, nsbtx.find_tex0(data))
+    tex = bank["textures"][image]
+    w, h, fmt = tex["width"], tex["height"], tex["format"]
+    start = bank["texData"] + tex["offset"]
+    offset = bank["palData"] + bank["palettes"][palette]
+    size, colors = {1: (w * h, 32), 3: (w * h // 2, 16), 6: (w * h, 8)}[fmt]
+    return dict(name=name, width=w, height=h, format=fmt, transparent0=tex["transparent0"],
+                texels=data[start:start + size], palette=data[offset:offset + 2 * colors])
 
 
-def sanctuary_inlays():
-    polys = []
-    for radius, width in [(19, 1.9), (49, 3), (132, 10)]:
-        polys.extend(flat_ring_mesh(radius, radius + width, segs=48, y=0.02))
-    return polys
+def terrace():
+    stone = []
+    for i in range(12):
+        y, z = 1.5 * i, 50 + 4 * i
+        shade = (.66, .74, .90)
+        light = (1, 1, 1)
+        stone.append([((x, y + dy, z), (x / 12, dy / 12), shade)
+                      for x, dy in [(-22, 0), (22, 0), (22, 1.5), (-22, 1.5)]])
+        stone.append([((x, y + 1.5, z + dz), (x / 12, dz / 12), light)
+                      for x, dz in [(-22, 0), (22, 0), (22, 4), (-22, 4)]])
+    for x in range(-96, 96, 24):
+        for z in range(-96, 96, 24):
+            stone.append([((x + dx, -.24, z + dz), (dx / 12, dz / 12), (.94, .97, 1))
+                          for dx, dz in [(0, 0), (24, 0), (24, 24), (0, 24)]])
+    return stone
 
 
-def classical_pillar_mesh(radius, height, segs):
-    rgb = (1, 1, 1)
-    rings = [
-        (0.0,           radius * 1.40, 1.00),
-        (6.5,           radius * 1.36, 0.90),
-        (9.0,           radius * 1.02, 0.86),
-        (height - 10.5, radius * 0.94, 0.16),
-        (height - 6.5,  radius * 1.40, 0.10),
-        (height,        radius * 1.46, 0.00),
+def colonnade():
+    shafts, trim, shadows = [], [], []
+    for side in (-1, 1):
+        for x, z, height in [(28, 54, 44), (49, 35, 56), (70, 12, 68)]:
+            for quad in ground_quad(13, 9, .03):
+                shadows.append([((side * x + dx, y, z + dz), uv, color) for (dx, y, dz), uv, color in quad])
+            for y0, y1, radius, mesh in [(-.3, 4, 5, trim), (4, height - 4, 3.6, shafts),
+                                         (height - 4, height, 5, trim)]:
+                def vertex(i, top):
+                    a = math.tau * i / 8
+                    light = .81 + .18 * math.sin(a - .7)
+                    pos = (side * x + radius * math.cos(a), y1 if top else y0, z + radius * math.sin(a))
+                    uv = (i / 8, 1 - top) if mesh is shafts else (i / 4, .54 - .5 * top)
+                    return pos, uv, (light, light, min(1, light + .09))
+
+                for i in range(8):
+                    mesh.append([vertex(i, 0), vertex(i + 1, 0), vertex(i + 1, 1), vertex(i, 1)])
+    return shafts, trim, shadows
+
+
+def heaven_scene():
+    shafts, trim, shadows = colonnade()
+    parts = [
+        _part("sky", curved_panel(410, -72, 72, -140, 275, 24), "sky", 1),
+        _part("palace", billboard_quad(66, 66), "palace", 2),
+        _part("clouds", billboard_quad(159, 72), "clouds", 3),
+        _part("terrace", terrace(), "stone", 4, (True, True)),
+        _part("columns", shafts, "flutes", 5),
+        _part("capitals", trim, "gold", 6, (True, False)),
+        _part("inlay", flat_ring_mesh(18, 20, 48, .02, 12), "gold", 7, (True, False)),
+        _part("shadow", ground_quad(9, 5, .08) + shadows, "mh_shadow", 8),
     ]
-    polys = []
-    for j in range(len(rings) - 1):
-        y0, r0, v0 = rings[j]
-        y1, r1, v1 = rings[j + 1]
-        for i in range(segs):
-            a0 = i * math.tau / segs
-            a1 = (i + 1) * math.tau / segs
-            u0, u1 = i / segs, (i + 1) / segs
-            polys.append([
-                ((r0 * math.cos(a0), y0, r0 * math.sin(a0)), (u0, v0), rgb),
-                ((r0 * math.cos(a1), y0, r0 * math.sin(a1)), (u1, v0), rgb),
-                ((r1 * math.cos(a1), y1, r1 * math.sin(a1)), (u1, v1), rgb),
-                ((r1 * math.cos(a0), y1, r1 * math.sin(a0)), (u0, v1), rgb),
-            ])
-    yt, rt, _ = rings[-1]
-    for i in range(segs):
-        a0 = i * math.tau / segs
-        a1 = (i + 1) * math.tau / segs
-        polys.append([
-            ((0.0, yt, 0.0), (0.5, 0.04), rgb),
-            ((rt * math.cos(a0), yt, rt * math.sin(a0)), (0.5, 0.04), rgb),
-            ((rt * math.cos(a1), yt, rt * math.sin(a1)), (0.5, 0.04), rgb),
-            ((0.0, yt, 0.0), (0.5, 0.04), rgb),
-        ])
-    return polys
+    for side in ("L", "R"):
+        parts.append(_part("wing" + side, billboard_quad(20, 10), "wing", len(parts) + 1))
+    for i in range(2 + len(DRIFTING_FEATHERS)):
+        parts.append(_part(f"feather{i}", billboard_quad(1.45, 2.9), "feather", len(parts) + 1))
+    for i in range(GLINT_COUNT):
+        parts.append(_part(f"mote{i}", billboard_quad(4, 4), "glints", len(parts) + 1))
 
-
-def pillars_ring_mesh(angles_deg, ring_radius, col_radius, height, segs=8):
-    base = classical_pillar_mesh(radius=col_radius, height=height, segs=segs)
-    polys = []
-    for ang_deg in angles_deg:
-        a = math.radians(ang_deg)
-        ca, sa = math.cos(a), math.sin(a)
-        px, pz = ring_radius * sa, ring_radius * ca
-        for quad in base:
-            out_q = []
-            for (vx, vy, vz), uv, rgb in quad:
-                rx = vx * ca + vz * sa + px
-                rz = -vx * sa + vz * ca + pz
-                out_q.append(((rx, vy - 0.5, rz), uv, rgb))
-            polys.append(out_q)
-    return polys
-
-
-def godray_quad(width_top=24.0, width_bot=54.0, length=240.0):
-    rgb = (1, 1, 1)
-    return [[
-        ((-width_top * 0.5,  length * 0.5, 0.0), (0.0, 0.0), rgb),
-        (( width_top * 0.5,  length * 0.5, 0.0), (1.0, 0.0), rgb),
-        (( width_bot * 0.5, -length * 0.5, 0.0), (1.0, 1.0), rgb),
-        ((-width_bot * 0.5, -length * 0.5, 0.0), (0.0, 1.0), rgb),
-    ]]
+    textures = [
+        stadium_texture("sky", "mv46g11", "mv46g11t21"),
+        stadium_texture("palace", "mv21g01", "mv21g01t55"),
+        stadium_texture("clouds", "mv30g01", "mv30g01t11"),
+        stadium_texture("stone", "mv41g11", "mr25b01t76"),
+        stadium_texture("flutes", "mv39g11", "mv39g11t46"),
+        stock_texture("gold", "model/obj/mv_nsbtx/mv32g11.nsbtx", "mr20b05t09", "mr20b05t09"),
+        stock_texture("wing", "effect3d/eff/eff10094010.pac/01.nsbmd", "wing", "wing_pl"),
+        stock_texture("feather", "effect3d/eff/eff10164001.pac/01.nsbmd", "eff101640_04", "eff101640_04"),
+        stock_texture("glints", "effect3d/eff/eff10164001.pac/01.nsbmd", "eff101640_10", "eff101640_10"),
+        _contact_shadow(),
+    ]
+    return em.build("mh_eff02", parts, textures), parts
 
 
 def _part(name, polygons, texture, poly_id=1, repeat=(False, False)):
@@ -513,37 +426,7 @@ def build_effect_nsbmds():
                 _impact_light("mh_flash", 0.20), _impact_light("mh_core", 0.49)]
     nsbmd1 = em.build("mh_eff01", eff1_parts, eff1_tex)
 
-    angles = [-53, -41, -30, -20, -9, 9, 20, 30, 41, 53]
-    gates = curved_panel(GATE_RADIUS, -9, 9, -1, 126, 8)
-    rails = []
-    for start, end in ((-54, -9), (9, 54)):
-        for bottom, top in ((0, 6), (26, 30)):
-            rails.extend(curved_panel(GATE_RADIUS, start, end, bottom, top, 16))
-
-    eff2_parts = [
-        _part("sky", sky_canopy_mesh(SKY_RADIUS, 24), "mh_sky", 1),
-        _part("platform", marble_platform(), "mh_mtil", 2, repeat=(True, True)),
-        _part("plat_gold", sanctuary_inlays(), "mh_gold", 3, repeat=(True, False)),
-        _part("gates_ring", gates, "mh_gate", 4),
-        _part("pillars_ring", pillars_ring_mesh(angles, GATE_RADIUS, 7, 100, 6), "mh_pill", 5),
-        _part("rails", rails, "mh_gold", 26),
-        _part("shadow", ground_quad(10, 6, y=0.05), "mh_shadow", 27),
-    ]
-    for i in range(4):
-        eff2_parts.append(_part(f"godray{i}", godray_quad(16, 45, 214), "mh_gray", 6 + i))
-    for i in range(GLINT_COUNT):
-        texture = "mh_spark" if i % 3 else "mh_mote"
-        eff2_parts.append(_part(f"mote{i}", billboard_quad(3.5, 3.5), texture, 10 + i))
-
-    eff2_tex = [
-        painted("mh_sky", "sky.png", 256, 128),
-        painted("mh_mtil", "marble.png", 64, 64),
-        painted("mh_gate", "gate.png", 128, 128),
-        _tex_gold_inlay_band(), _tex_marble_pillar(), _tex_godray(), _contact_shadow(),
-        _light_sprite("mh_spark", star=True, size=32), _light_sprite("mh_mote", size=32),
-    ]
-    nsbmd2 = em.build("mh_eff02", eff2_parts, eff2_tex)
-
+    nsbmd2, eff2_parts = heaven_scene()
     return nsbmd1, nsbmd2, [p["name"] for p in eff1_parts], [p["name"] for p in eff2_parts]
 
 

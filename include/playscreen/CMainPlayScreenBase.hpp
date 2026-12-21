@@ -48,6 +48,8 @@ public:
     int getEventId(void);
     s32 *getGlobalVariablePtr(int idx);
     BOOL startLoad(int mode, int arg2, int arg3, CScreenManager *screenManager);
+    int queueScriptFunctions(int slot, int functionNo);
+    BOOL startQueuedScripts(CScreenManager *manager);
     void setNextScenes(SceneType mainScene, SceneType subScene);
 };
 

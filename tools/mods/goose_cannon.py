@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""Mod recipe for グースキャノン (Goose Cannon): Wind (風) TP 40 solo Block + Shoot Block (power 52).
-
-Cuts (block / shoot block):
-  00        establish: the defender hefts Goose into a chest hold.
-  01        close-up: Goose racked like a pump-action shotgun.
-  02/02_1   over the shoulder: aim lock and FIRE; the camera swings round as the recoil throws the defender
-            backwards onto their butt (skid and dust).
-  03/03_1   the shell streaks downfield into a Level-5 mega-explosion; the opponent is launched on the blast frame
-            (shoot block: the shot is hit mid-air, holds on the explosion, and fades out).
-  04        block only: the opponent crashes onto the turf.
-  05        block only: aftermath — the defender, still on the floor, salutes the camera while Goose sits beside them,
-            hind leg up like a flag, grooming his smoking rear.
-
-Usage: .venv/bin/python tools/mods/goose_cannon.py [--dry-run] [--player UNIT_OR_NAME]; then `make mod`.
-"""
+"""Goose Cannon (479). Run with --dry-run for animation PACs only, or without flags for the full move."""
 
 import argparse
 import math
@@ -69,7 +55,6 @@ T_CUT1 = 26 / KF
 T_COCK_BACK = 1.05
 T_COCK_FWD = 1.32
 T_CUT2 = 56 / KF
-T_SHOULDER = T_CUT2 + 1.0 / KF
 T_AIM_LOCK = 2.38
 T_FIRE = 80 / KF
 T_BUTT = 90 / KF
@@ -79,7 +64,7 @@ T_CUT4 = 180 / KF
 T_OPP_LAND1 = T_CUT4 + 0.28
 T_OPP_LAND2 = T_CUT4 + 0.58
 T_CUT5 = 216 / KF
-AFTER_LEN = 58 / KF
+AFTER_LEN = 68 / KF
 T_BLOCK_END = T_CUT5 + AFTER_LEN
 T_SB_END = 186 / KF
 
@@ -110,13 +95,15 @@ SB_CUTS = [
 ALL_CUTS = SHARED_CUTS + BLOCK_CUTS + SB_CUTS
 TOTAL_FRAMES = SB_CUTS[-1][2] + 1
 
+# Clip ends are inclusive. Only the camera has a continuation sample at each cut.
+MOTION_CUTS = [(name, start, end if end in (BLOCK_FRAMES - 1, TOTAL_FRAMES - 1) else end - 1)
+               for name, start, end in ALL_CUTS]
+
 BALL_RADIUS = 2.0
-# Realistic IE3 stadium distance: opponent & explosion happen WAY downfield (~96u away from defender!)
 IMPACT_Z_NORMAL = 96.0
 IMPACT_Z_SB = 96.0
 IMPACT_Y_SB = 22.0
-BOOM_SCALE = 1.25  # Scale on Fake Bomber eff10232001 (internal center at z=160 -> offset = 96 - 160*1.25 = -104)
-BOOM_Z_OFFSET = IMPACT_Z_NORMAL - 160.0 * BOOM_SCALE
+LAUNCH_DISTANCE = 32.0
 
 
 def frame_info(f):
@@ -132,8 +119,8 @@ CAT_SCALE = 0.84
 WAIST_REST = 12.48
 SEAT_Z = -9.6
 ROOT_LEAN = -45.0
-GOOSE_SEAT = [10.2, 0.0, -11.0]
-GOOSE_FACING = [-0.76, 0.0, 0.65]
+GOOSE_SEAT = [11.4, 0., -6.7]
+GOOSE_FACING = [-1., 0., -.075]
 
 
 def after_start(is_sb):
@@ -155,13 +142,13 @@ def stance_z(t):
 
 
 def blown_z(tau):
-    if tau < 0.34:
-        return lerp(0.0, -7.6, ease_out(tau / 0.34, 1.8))
+    if tau < .34:
+        return lerp(0., -7.6, smooth(span(tau, .026, .34)))
     return lerp(-7.6, SEAT_Z, ease_out(span(tau, 0.34, 0.62), 2.2))
 
 
 def is_shoulder_cut(t, is_sb):
-    return T_SHOULDER <= t < after_start(is_sb)
+    return T_CUT2 <= t < after_start(is_sb)
 
 
 def pump(t):
@@ -190,10 +177,13 @@ def torso(t, is_sb, small=0.0, scale=1.0, waist_y=WAIST_REST, hip_y=-1.88):
     pull, snap = pump(t)
     if t < T_FIRE:
         heft = (1.0 - ease_out(span(t, 0.0, 0.44), 2.4)) if t < T_CUT1 else 0.0
-        sh_in = (1.0 - ease_out(span(t, T_SHOULDER, T_SHOULDER + 0.26), 2.4)) if t >= T_SHOULDER else 0.0
+        sh_in = (1.0 - ease_out(span(t, T_CUT2, T_CUT2 + 0.26), 2.4)) if t >= T_CUT2 else 0.0
         yaw = -36.0 * up - 14.0 * heft + 7.0 * pull - 8.0 * snap
         pitch = 5.0 + 12.0 * heft + 5.0 * pull - 4.0 * snap + 6.0 * sh_in
         drop = 0.50 + 1.15 * heft + 0.62 * up + 0.45 * sh_in + 0.28 * pull - small * (0.25 + 0.50 * up)
+        brace = smooth(span(t, T_AIM_LOCK, T_FIRE - .03))
+        drop += .65 * brace
+        pitch += 7 * brace
         root_r = kit.yaw(yaw)
         root_t = [-0.36 * up - small * 0.34 * up, -drop * scale, stance_z(t)]
         return {
@@ -221,7 +211,7 @@ def torso(t, is_sb, small=0.0, scale=1.0, waist_y=WAIST_REST, hip_y=-1.88):
         waist_w = [0.0, seat_y, SEAT_Z]
     else:
         yaw = keyed(tau, [(0.0, -36.0), (0.30, -22.0), (0.60, -16.0)])
-        pitch = keyed(tau, [(0.0, 5.0), (0.05, -6.0), (0.15, -10.0), (0.34, 8.0), (0.41, 26.0), (0.52, 15.0), (0.66, 21.0)])
+        pitch = keyed(tau, [(0.0, 12.0), (0.07, 3.0), (0.15, -5.0), (0.34, 8.0), (0.41, 26.0), (0.52, 15.0), (0.66, 21.0)])
         twist = keyed(tau, [(0.0, -4.0), (0.18, 7.0), (0.40, -4.0), (0.62, 2.0)])
         roll = keyed(tau, [(0.0, 4.0), (0.18, -7.0), (0.36, 6.0), (0.62, 0.0)])
         chest = [keyed(tau, [(0.0, 2.0), (0.05, -12.0), (0.20, -5.0), (0.36, 12.0), (0.46, 1.0), (0.60, 6.0)]),
@@ -229,10 +219,10 @@ def torso(t, is_sb, small=0.0, scale=1.0, waist_y=WAIST_REST, hip_y=-1.88):
         head = [keyed(tau, [(0.0, -4.0), (0.05, 20.0), (0.22, 6.0), (0.36, -18.0), (0.46, 12.0), (0.60, 5.0)]),
                 keyed(tau, [(0.0, 46.0), (0.25, 14.0), (0.50, 6.0)]),
                 keyed(tau, [(0.0, -12.0), (0.30, 3.0)]) + dazed(tau)]
-        h0 = waist_y - (1.12 - 0.75 * small) * scale
+        h0 = waist_y - (1.77 - 0.75 * small) * scale
         air = span(tau, 0.0, 0.34)
         wy = lerp(h0, seat_y, ease_in(span(tau, 0.03, 0.34), 1.8))
-        wy += scale * (1.5 * math.sin(math.pi * air) * (1.0 - air)
+        wy += scale * (0.65 * math.sin(math.pi * air) * (1.0 - air)
                        - 0.45 * pulse(tau, 0.355, 0.015, 0.05) + 0.5 * pulse(tau, 0.43, 0.05, 0.08))
         waist_w = [lerp(-0.36, 0.0, air), wy, blown_z(tau)]
     return {
@@ -256,14 +246,15 @@ def held_goose_pose(t, is_sb):
     if not is_shoulder_cut(t, is_sb):
         heft = 1.0 - ease_out(span(t, 0.0, 0.44), 2.5) if t < T_CUT1 else 0.0
         settle = pulse(t, 0.44, 0.10, 0.16) if t < T_CUT1 else 0.0
-        pos = [0.15 + 0.65 * pull - 0.55 * snap - 0.4 * heft, 15.60 - 1.85 * heft + 0.38 * settle, rz + 5.15 - 0.6 * heft]
+        pos = [0.15 + 1.05 * pull - .89 * snap - 0.4 * heft, 15.60 - 1.85 * heft + 0.38 * settle, rz + 5.15 - 0.6 * heft]
         rot = author.euler([-3.0 + 10.0 * heft - 6.0 * pull + 5.0 * snap, 88.0 - 12.0 * heft + 5.0 * pull - 6.0 * snap,
                             4.0 * pull - 3.0 * snap - 6.0 * heft])
         return pos, rot
-    sh_in = 1.0 - ease_out(span(t, T_SHOULDER, T_SHOULDER + 0.26), 2.5)
+    sh_in = 1.0 - ease_out(span(t, T_CUT2, T_CUT2 + 0.26), 2.5)
     aim = smooth(span(t, T_CUT2 + 0.10, T_AIM_LOCK))
     brace = pulse(t, T_FIRE - 0.06, 0.18, 0.08)
-    pos = [-4.85 - 0.65 * sh_in, 17.65 + 1.35 * sh_in - 0.40 * brace, rz + 2.95 + 0.5 * sh_in]
+    load = smooth(span(t, T_AIM_LOCK, T_FIRE - .03))
+    pos = [-4.85 - .65 * sh_in, 17.65 + 1.35*sh_in - .40*brace - .65*load, rz + 2.95 + .5*sh_in + .5*load]
     rot = author.euler([lerp(-4.0, -3.5 if is_sb else 6.0, aim) + 8.0 * sh_in, 4.0, -5.0 * sh_in])
     return pos, rot
 
@@ -318,89 +309,142 @@ def _frame_neg_y(d, fwd_hint):
     return kit.basis(kit.cross(y, z), y, z)
 
 
-def groom_rig(t, is_sb):
-    """Goose sitting on his rump angled 3/4 open toward the camera (showing the inside of his body),
-    outer hind leg shooting sky-high like a flagpole, head dipped into his butt licking with a pink tongue."""
-    t_a = t - after_start(is_sb)
-    fwd = unit(GOOSE_FACING)
-    right = unit(kit.cross([0.0, 1.0, 0.0], fwd))
-    seat = kit.basis(right, [0.0, 1.0, 0.0], fwd)
+def neck_pose(body, head):
+    chest = _attached(body, [0, .36, -2.92])[0]
+    nape = _attached(head, [0, -.27, .57])[0]
+    axis = sub3(nape, chest)
+    return chest, _frame_neg_z(axis, body[1][3:6]), [CAT_SCALE, CAT_SCALE, math.hypot(*axis)]
 
-    def w(p):
-        return add3(GOOSE_SEAT, apply3(p, seat))
 
-    def wd(d):
-        return apply3(d, seat)
+def planted_paw(origin, target, pole, hind=False):
+    knee = [0, -2.45, .55] if hind else [0, -2.60, -.20]
+    toes = [0, -2.20, -.90] if hind else [0, -2.05, -.25]
+    upper, lower = [CAT_SCALE * math.hypot(*bone) for bone in (knee, toes)]
+    delta = sub3(target, origin)
+    axis = unit(delta)
+    reach = min(math.hypot(*delta), upper + lower)
+    along = (upper**2 + reach**2 - lower**2) / (2 * reach)
+    bend = unit(sub3(pole, scale3(axis, kit.dot(axis, pole))))
+    joint = add3(origin, add3(scale3(axis, along), scale3(bend, math.sqrt(max(0, upper**2 - along**2)))))
 
-    stroke = math.sin(2.0 * math.pi * 3.0 * t_a)
-    lick = 0.5 + 0.5 * stroke
-    # Haunch sits on the grass with butt open toward +Z_s (camera-side inside of the C-curve!)
-    rump_dir = unit([0.0, 0.52, -0.85])
-    joint = [0.0, 4.10 + 0.14 * lick, -1.60]
-    haunch = (w(sub3(joint, scale3(rump_dir, 1.80))), _frame_neg_z(wd(rump_dir), wd([0.0, 0.85, 0.52])))
-    # Upper back arches cleanly up and forward over his open lap
-    chest_dir = unit([0.0, 0.08 + 0.16 * lick, 0.99 - 0.04 * lick])
-    body = (w(add3(joint, scale3(chest_dir, 1.95))), _frame_neg_z(wd(chest_dir), wd([0.0, 0.99, -0.08])))
-    parts = {"cat_haunch": haunch, "cat_body": body}
+    def segment(start, end, bone):
+        rest = _frame_neg_y(bone, [0, 0, 1])
+        pose = _frame_neg_y(sub3(end, start), pole)
+        return start, author.mul3(transpose(rest), pose)
 
-    # Head dipped straight down into his butt/under-tail (visible from inside-3/4 view, never looking at camera!)
-    butt_pt = _attached(haunch, [0.0, -0.15, 3.90])[0]
-    neck_pt = _attached(body, [0.0, 0.10, -3.45])[0]
-    lick_target = add3(butt_pt, wd([0.16, -0.10 + 1.05 * lick, 0.35]))
-    nose_dir = unit(sub3(lick_target, neck_pt))
-    head_pos = add3(neck_pt, scale3(nose_dir, 0.78 - 0.36 * lick))
-    # Tilt crown slightly UP and FORWARD so ears are clear on top while nose/tongue stay buried on his butt!
-    head = (head_pos, _frame_neg_z(nose_dir, wd([0.0, 0.35, 0.94])))
+    return segment(origin, joint, knee), segment(joint, target, toes)
+
+
+GROOM_LONG = .58
+GROOM_SHORT = 1.33
+
+
+def grooming_dip(age):
+    return pulse(age, GROOM_LONG - .02, .32, .40) + .71*pulse(age, GROOM_SHORT - .03, .32, .32)
+
+
+def grooming_stroke(age):
+    first = smooth(span(age, GROOM_LONG - .04, GROOM_LONG + .33))
+    reset = smooth(span(age, .94, 1.26))
+    second = smooth(span(age, GROOM_SHORT - .04, GROOM_SHORT + .25))
+    sweep = first - .82*reset + .65*second
+    for start, duration in ((GROOM_LONG, .29), (GROOM_SHORT, .21)):
+        u = (age - start) / duration
+        if -.40 <= u <= 1.48:
+            extend = smooth(span(u, -.40, 0)) - smooth(span(u, 1., 1.48))
+            curl = smooth(span(u, .65, 1.30))
+            return sweep, extend, curl
+    return sweep, 0., 0.
+
+
+def grooming_head(parts, seat, age, tuck, dip, sweep, extend, curl):
+    body = parts["cat_body"]
+    thigh = parts["cat_leg_bl"]
+    contact = _attached(thigh, art.thigh_contact(sweep))[0]
+    neck = _attached(body, [0, .20, -3.37])[0]
+    glance = smooth(span(age, 1.68, 2.02))
+    arc = pulse(age, .34, .22, .24) + .42*pulse(age, 1.11, .21, .20)
+    offset = [.30 + 2.03*tuck + .28*sweep - .43*glance,
+              .72 - .89*dip + .32*sweep + .33*glance,
+              1.92 - 1.18*tuck + .53*arc - .30*sweep + .84*glance]
+    head_pos = add3(neck, apply3(offset, seat))
+    aim = apply3(sub3(contact, head_pos), transpose(seat))
+    turn = smooth(span(age, .08, .56)) - smooth(span(age, 1.64, 2.02))
+    yaw = lerp(62., 166. - math.degrees(math.atan2(aim[0], -aim[2])), turn)
+    elevation = math.degrees(math.atan2(aim[1], math.hypot(aim[0], aim[2])))
+    pitch = lerp(-18. + 14*glance, elevation + 7 + 11*sweep, turn)
+    roll = turn*(8 - 23*sweep)
+    facing = author.mul3(author.euler([0, 0, roll]), author.euler([pitch, 180 + yaw, 0]))
+    head = head_pos, author.mul3(facing, seat)
+    parts["cat_neck"] = neck_pose(body, head)
     parts["cat_head"] = head
+    closed = .23 <= age < 1.80
+    parts["cat_lids"] = head if closed else (*head, [0., 0., 0.])
+
+    mouth = _attached(head, [0, -.96, -2.14])[0]
+    stroke = sub3(contact, mouth)
+    tongue = _frame_neg_z(stroke, head[1][3:6])
+    scale = [CAT_SCALE*(.94 + .42*extend), CAT_SCALE*(.8 + curl)*math.sqrt(extend), math.hypot(*stroke)*extend]
+    parts["cat_tongue"] = mouth, tongue, scale if extend else [0., 0., 0.]
     for side, sign in (("l", 1), ("r", -1)):
-        parts["cat_ear_" + side] = _attached(head, [1.35 * sign, 1.36, -0.28], [14.0, 0.0, -sign * 10.0])
+        swivel = pulse(age, 1.02 if sign > 0 else 1.63, .08, .18)
+        parts["cat_ear_" + side] = _attached(head, [1.35*sign, 1.36, -.28],
+                                            [9 + 12*dip + 18*swivel, 11*sign*swivel, -sign*(9 + 15*swivel)])
 
-    # Bright pink tongue flicking rhythmically out onto his butt on every lick stroke!
-    tongue_ext = 0.85 + 0.95 * lick
-    t_base = _attached(head, [0.0, -0.55, -2.35], [22.0 - 28.0 * lick, 0.0, 0.0])
-    parts["cat_tongue"] = (t_base[0], t_base[1], [CAT_SCALE * 1.35, CAT_SCALE * 1.35, CAT_SCALE * tongue_ext])
 
-    def leg(parent, anchor, d, bend, hind, stretch=1.0):
-        top_pt = _attached(parent, anchor)[0]
-        rot = _frame_neg_y(d, wd([0.0, 0.3, 1.0]))
-        knee = [0.0, -2.45 * stretch, 0.55] if hind else [0.0, -2.60, -0.20]
-        size = [CAT_SCALE, CAT_SCALE * stretch, CAT_SCALE]
-        upper = (top_pt, rot, size)
-        return upper, _attached(upper[:2], knee, [bend if hind else -bend, 0.0, 0.0]) + (size,)
+def groom_rig(t, is_sb):
+    age = t - after_start(is_sb)
+    fwd = unit(GOOSE_FACING)
+    right = unit(kit.cross([0, 1, 0], fwd))
+    seat = kit.basis(right, [0, 1, 0], fwd)
 
-    cam = camera_at(sb_frame(t) if is_sb else k(t))[0]
-    # Pick the leg on the screen-RIGHT (outer, away from Kazemaru) to shoot straight up like a flagpole,
-    # and splay the inner/screen-LEFT leg low on the grass so the inside of his body is 100% open to the camera!
-    near = 1.0 if kit.dot(right, sub3(cam, GOOSE_SEAT)) > 0 else -1.0
-    settle = 1.0 - ease_out(span(t_a, 0.0, 0.22), 2.0)
+    def point(x, y, z):
+        return add3(GOOSE_SEAT, apply3([x, y, z], seat))
+
+    sweep, extend, curl = grooming_stroke(age)
+    dip = grooming_dip(age)
+    shoulder = grooming_dip(age - .08)
+    settle = smooth(span(age, 0, .32))
+    tuck = smooth(span(age, .15, .54))
+    relax = smooth(span(age, 1.72, 2.23))
+    shift = -.34*settle
+    haunch = (point(shift, 2.74, -.80), author.mul3(author.euler([42, 0, 0]), seat))
+    back = author.mul3(kit.yaw(180), author.euler([-15 + 6*tuck + 4*shoulder - 4*relax, -7*tuck, -6*settle]))
+    body = (point(shift, 4.14 - .19*tuck - .17*shoulder, .10), author.mul3(back, seat))
+    parts = {"cat_haunch": haunch, "cat_body": (*body, [CAT_SCALE, CAT_SCALE, .90*CAT_SCALE])}
+
+    lift = smooth(span(age, .09, .47))
     for side, sign in (("l", 1), ("r", -1)):
-        hip_w = _attached(haunch, [sign * 1.13, -0.20, 3.18])[0]
-        is_right_side = kit.dot(right, sub3(hip_w, GOOSE_SEAT)) > 0
-        if is_right_side:
-            # Outer/right hind leg shoots HIGH UP and slightly outward (+X_s) like a flagpole — 100% visible!
-            up_dir = unit(lerp3([0.34, 0.92, 0.18 + 0.05 * stroke], [0.55, -0.20, 0.80], settle))
-            hind = leg(haunch, [sign * 1.13, 0.30, 3.18], wd(up_dir), 0.0, True, lerp(1.75, 1.0, settle))
+        front = _attached(body, [sign*1.14, -1.35, -2.12])[0]
+        paw = point(-.51 - sign*1.62, .19, 3.43 + .46*sign)
+        elbow = apply3([-1.5, 0, -.41] if sign > 0 else [1., 0, .06], seat)
+        parts["cat_leg_f" + side], parts["cat_paw_f" + side] = planted_paw(front, paw, elbow)
+
+        if sign > 0:
+            pitch = 81 + 96*lift + 7*pulse(age, .47, .16, .27) + 2*sweep - 5*relax
+            hip = _attached(haunch, [1.82, .82, .74])[0]
+            abduct = 30 + 3*lift + 16*pulse(age, .25, .17, .18) - 3*shoulder
+            swing = author.mul3(author.euler([-pitch, 0, 0]), seat)
+            thigh = (hip, author.mul3(author.euler([0, 0, abduct]), swing))
+            flex = smooth(span(age, .19, .56))
+            hock = _attached(thigh, [0, -2.45, .55], [-23 - 5*flex - 6*shoulder + 6*relax, 0, -19*flex])
+            hind = thigh, hock
         else:
-            # Inner/left hind leg splayed flat & wide out on the grass so the lap/butt is wide open to camera!
-            hind = leg(haunch, [sign * 1.13, -0.45, 3.18], wd(unit([-0.72, -0.25, 0.65])), 14.0, True)
+            hip = _attached(haunch, [-1.47, -.12, 1.70])[0]
+            hind = planted_paw(hip, point(-3.93, .33, 2.23), apply3([-.65, .30, 1], seat), True)
         parts["cat_leg_b" + side], parts["cat_paw_b" + side] = hind
-        # Front paws braced out to the sides on the grass (leaving the center lap/face/tongue completely open!)
-        front_x = 0.72 if is_right_side else -0.72
-        front = leg(body, [sign * 1.13, -0.85, -3.27], wd(unit([front_x, -0.74, -0.12])), 14.0, False)
-        parts["cat_leg_f" + side], parts["cat_paw_f" + side] = front
 
-    # Tail curled out along the grass behind/right of Goose's rump
-    swish = math.sin(2.0 * math.pi * 0.8 * t_a)
-    tail_root = _attached(haunch, [0.0, 0.35, 4.35])[0]
-    tail_dir = wd(unit([0.55 + 0.16 * swish, -0.08, -0.82]))
-    tail = (tail_root, _frame_neg_z(scale3(tail_dir, -1.0), [0.0, 1.0, 0.0]))
+    grooming_head(parts, seat, age, tuck, dip, sweep, extend, curl)
+    base = _attached(haunch, [0, 0, 3.86])[0]
+    sweep_tail = 8*settle - 5*smooth(span(age, 1.22, 1.78))
+    tail = (base, author.mul3(author.euler([16, 145 + sweep_tail, 0]), seat))
+    flick = 26*pulse(age, .69, .19, .35) - 22*pulse(age, 1.89, .12, .26)
     parts["cat_tail"] = tail
-    parts["cat_tuft"] = _attached(tail, [0.0, 1.05, 4.6], [-8.0 + 10.0 * swish, 0.0, 0.0])
+    parts["cat_tuft"] = _attached(tail, [0, 1.05, 4.60], [-6 - abs(flick)*.4, flick, 0])
     return parts
 
 
 def goose_rig(t, is_sb):
-    """16-part Goose: carried, cocked and fired like a shotgun, then grooming in the aftermath."""
     if t >= after_start(is_sb):
         return groom_rig(t, is_sb)
     up = 1.0 if is_shoulder_cut(t, is_sb) else 0.0
@@ -408,14 +452,14 @@ def goose_rig(t, is_sb):
     recoil = kick(t)
     tau = t - T_FIRE
     flail = smooth(span(tau, 0.02, 0.10)) * (1.0 - smooth(span(tau, 0.36, 0.60))) if tau > 0 else 0.0
-    land = pulse(tau, T_BUTT - T_FIRE + 0.02, 0.02, 0.12)
+    land = pulse(tau, T_BUTT - T_FIRE + .055, .045, .15)
     wiggle = math.sin(tau * 31.0) * flail
     heft = pulse(t, 0.36, 0.14, 0.22) if t < T_CUT1 else 0.0
-    curious = smooth(span(t, 0.30, 0.66)) if t < T_CUT1 else (1.0 if t < T_SHOULDER else 0.0)
+    curious = smooth(span(t, .30, .66)) if t < T_CUT2 else 0.
     flick = pulse(t, T_COCK_FWD + 0.04, 0.08, 0.20)
     sh_in = pulse(t, T_CUT2 + 0.14, 0.10, 0.18)
 
-    rack = -1.95 * pull + 1.85 * snap - 0.85 * recoil
+    rack = -1.22 * pull + 1.02 * snap - .56 * recoil
     body = goose_pose(t, is_sb)
     rear = _attached(body, [0.0, 0.45 * pull, rack], [16.0 * pull - 7.0 * snap - 9.0 * recoil + 8.0 * land, 0.0, 0.0])
 
@@ -427,26 +471,36 @@ def goose_rig(t, is_sb):
         head_x = 8.0 * sh_in + 18.0 * kick(t - 0.04) - 16.0 * flail + 14.0 * land
         head_y = 14.0 - 8.0 * sh_in + 10.0 * wiggle
         head_z = -6.0 * sh_in - 10.0 * recoil + 12.0 * flail
-    head = _attached(body, [0.0, 0.94 + 0.22 * flick - 0.12 * pull, -4.55], [head_x, head_y, head_z])
-    parts = {"cat_body": body, "cat_haunch": rear, "cat_head": head,
+    turn = math.radians(head_y)
+    head_pos = [-.74*math.sin(turn), 1.59 + .32*flick - .23*pull - .29*up + .17*land,
+                -5.11 - .51*math.cos(turn) + .22*pull + .32*recoil]
+    head = _attached(body, head_pos, [head_x, head_y, head_z])
+    blink = T_COCK_FWD - .03 <= t < T_COCK_FWD + .07 or T_FIRE - .035 <= t < T_FIRE + .12
+    parts = {"cat_body": body, "cat_haunch": rear, "cat_neck": neck_pose(body, head),
+             "cat_head": head,
+             "cat_lids": head if blink else (*head, [0., 0., 0.]),
              "cat_tongue": (head[0], head[1], [0.0, 0.0, 0.0])}
 
+    brace = pulse(t, T_FIRE, .14, .16)
     for side, sign in (("l", 1), ("r", -1)):
-        ear_back = -10.0 * curious + 38.0 * pull + 14.0 * up + 58.0 * max(recoil, flail) + 16.0 * sh_in
+        ear_back = -10*curious + 38*pull + 14*up + max(41*brace, 58*flail) + 16*sh_in
         ear_out = -sign * (0.62 * max(0.0, ear_back) - 6.0 * curious)
         parts["cat_ear_" + side] = _attached(head, [1.35 * sign, 1.36, -0.28], [ear_back, 0.0, ear_out])
 
         for pair, parent in (("f", body), ("b", rear)):
             hind = pair == "b"
             sway = ((-16.0 * heft if not hind else 18.0 * heft)
-                    + ((24.0 * pull - 26.0 * snap) if hind else (-8.0 * pull + 8.0 * snap))
-                    + (-34.0 * recoil if hind else -24.0 * recoil) + 14.0 * sh_in
-                    + flail * ((-40.0 if hind else 46.0) + 14.0 * wiggle * sign))
+                    + ((11.0 * pull - 16.0 * snap) if hind else (-8.0 * pull + 8.0 * snap))
+                    + (-21.0 * recoil if hind else -24.0 * recoil) + 14.0 * sh_in
+                    + flail * ((-32.0 if hind else 44.0) + 10.0 * wiggle * sign))
             bend = (18.0 + 18.0 * heft + 24.0 * up + (28.0 * pull + 22.0 * snap if hind else 12.0 * pull)
-                    + 34.0 * recoil - 26.0 * flail)
-            anchor = [sign * 1.13, -0.91, 3.18 if hind else -3.27]
-            spread = sign * (7.0 + 6.0 * recoil + 38.0 * flail)
-            leg = _attached(parent, anchor, [sway + (-18.0 if hind else 16.0), 0.0, spread])
+                    + 15.0 * recoil - 19.0 * flail)
+            anchor = [sign*1.30, -.47, 2.90] if hind else [sign*1.32, -.62, -2.93]
+            spread = sign * (8 + 5*recoil + 24*flail)
+            pivot = _attached(parent, anchor)[0]
+            swing = author.euler([sway + (-10 if hind else 10), 0, 0])
+            abduct = author.euler([0, 0, spread])
+            leg = (pivot, author.mul3(author.mul3(abduct, swing), parent[1]))
             knee = [0.0, -2.45, 0.55] if hind else [0.0, -2.60, -0.20]
             parts["cat_leg_" + pair + side] = leg
             parts["cat_paw_" + pair + side] = _attached(leg, knee, [max(0.0, bend) if hind else -max(0.0, bend), 0.0, 0.0])
@@ -454,7 +508,7 @@ def goose_rig(t, is_sb):
     tail_lock = smooth(span(t, T_COCK_FWD - 0.05, T_COCK_FWD + 0.07)) - smooth(span(t, T_FIRE, T_FIRE + 0.16))
     tail_angle = 12.0 - 16.0 * heft - 14.0 * pull - 82.0 * tail_lock + 38.0 * recoil - 30.0 * flail
     tail = _attached(rear, [0.0, 0.95, 4.35], [tail_angle, 20.0 * wiggle, 0.0])
-    tip = 22.0 * heft - 18.0 * pull + 48.0 * snap + 46.0 * kick(t - 0.05) + 30.0 * land
+    tip = 22*heft - 18*pull + 48*snap + 46*kick(t - .075) + 34*pulse(tau, .44, .09, .16)
     parts["cat_tail"] = tail
     parts["cat_tuft"] = _attached(tail, [0.0, 1.05, 4.6], [tip, 0.0, 0.0])
     return parts
@@ -473,8 +527,6 @@ def shell_world_pos(t, is_sb):
         pos[1] += 2.6 * math.sin(math.pi * u)
     return pos
 
-
-# ---------------------------------------------------------------- REAL Level-5 Volcano Cut (pcm102330) Opponent Retargeter!
 
 _VOLCANO_CACHE = {}
 
@@ -509,8 +561,7 @@ def run_frame(t, rate):
 
 
 def opponent_volcano_mapping(t):
-    """Logical time -> (Volcano Cut source frame, placement): ("world", x, z) pins the waist on the pitch for the
-    dribble run (f51-56 loop), ("offset", dx, dz) shifts the source path for the blast launch and the crash."""
+    """Map the run, launch and landing to Volcano Cut frames."""
     if t < T_CUT3:
         jog = 0.62
         return run_frame(t, jog), ("world", 0.0, 185.0 - RUN_SPEED * jog * max(0.0, t - T_CUT2))
@@ -520,8 +571,8 @@ def opponent_volcano_mapping(t):
         tau = t - T_IMPACT
         return lerp(85.0, 90.0, ease_out(span(tau, 0.0, 0.50), 1.6)), ("offset", 0.0, 99.0 - 236.7)
     if t < T_CUT5:
-        return lerp(91.0, 108.0, clamp01(span(t, T_CUT4, T_CUT5) / 0.90)), ("offset", -20.7, 8.0)
-    return 108.0, ("offset", -20.7, 8.0)
+        return lerp(91.0, 108.0, clamp01(span(t, T_CUT4, T_CUT5) / 0.90)), ("offset", -20.7, 8.0 + LAUNCH_DISTANCE)
+    return 108.0, ("offset", -20.7, 8.0 + LAUNCH_DISTANCE)
 
 
 def opp_waist_world_z(t):
@@ -548,11 +599,11 @@ def build_opponent_joints(body_nodes, bt):
             if vj.get("t"):
                 pt = _sample_ch(vj["t"], src_f, node["t"], is_rot=False)
                 if nm == "waist" and T_IMPACT <= t < T_CUT4:
-                    tau = t - T_IMPACT
-                    blow = ease_out(span(tau, 0.0, 0.55), 2.0)
-                    drift = max(0.0, tau - 0.4)
-                    pt = [pt[0] + 14.0 * blow + 9.0 * drift, 14.0 + (pt[1] - 16.0) * 1.7 + 8.0 * blow + 6.0 * drift,
-                          99.0 + (pt[2] - 236.7) * 0.45 + 10.0 * drift]
+                    u = span(t, T_IMPACT, T_CUT4)
+                    start = _sample_ch(vj["t"], run_frame(T_IMPACT, 1.), node["t"])
+                    land = _sample_ch(vj["t"], 91., node["t"])
+                    pt = lerp3([0., start[1], 99.], add3(land, [-20.7, 0., 8. + LAUNCH_DISTANCE]), u)
+                    pt[1] += 56*u*(1 - u)
                 elif nm == "waist" and place[0] == "world":
                     pt = [place[1], pt[1], place[2]]
                 elif nm == "waist":
@@ -561,7 +612,7 @@ def build_opponent_joints(body_nodes, bt):
             if vj.get("r"):
                 joints[nm]["r"][f] = _sample_ch(vj["r"], src_f, node["r"], is_rot=True)
                 if nm == "waist" and T_IMPACT + 0.12 <= t < T_CUT4:
-                    flip = -400.0 * ease_out(span(t, T_IMPACT + 0.12, T_CUT4), 1.4)
+                    flip = -360.0 * ease_out(span(t, T_IMPACT + 0.12, T_CUT4), 1.4)
                     joints[nm]["r"][f] = author.mul3(joints[nm]["r"][f], author.euler([flip, 0.0, 0.0]))
     return joints
 
@@ -578,7 +629,7 @@ def ball_track():
                 pos = [0.0, BALL_RADIUS, 147.0]
                 sc = [1.0, 1.0, 1.0]
             elif t < T_IMPACT:
-                # Dribbled cleanly ahead of the approaching distant opponent!
+
                 oz = opp_waist_world_z(t)
                 lead = 4.6 + 1.6 * (math.sin(t * 11.0) ** 2)
                 hop = 0.5 * abs(math.sin(t * 11.0))
@@ -586,7 +637,7 @@ def ball_track():
                 spin_ang -= 14.0
                 sc = [1.0, 1.0, 1.0]
             elif t < T_CUT5:
-                # Blasted cleanly backward out of the Level-5 explosion toward the defender!
+
                 u = span(t, T_IMPACT, T_CUT5)
                 z = lerp(IMPACT_Z_NORMAL, 12.0, ease_out(u, 1.6))
                 if u < 0.50:
@@ -606,7 +657,7 @@ def ball_track():
                 spin_ang -= 9.0 * (1.0 - u)
                 sc = [1.0, 1.0, 1.0]
         else:
-            # Shoot Block: ball rockets furiously through mid-air from WAY downfield (z=310 -> 96)!
+
             if t < T_IMPACT:
                 u = span(t, T_CUT2, T_IMPACT)
                 z = lerp(310.0, IMPACT_Z_SB, ease_in(u, 1.15))
@@ -629,12 +680,10 @@ def ball_track():
     return positions, rots, scales
 
 
-# ---------------------------------------------------------------- camera choreography (dynamic, dramatic anime cuts!)
-
 def camera_at(f):
     is_sb, t = frame_info(f)
 
-    # Cut 00 (0.00 -> 0.85 s): Dynamic sweeping low-to-medium hero arc as Defender plants & hefts Goose!
+
     if t < T_CUT1:
         u = ease_out(span(t, 0.0, T_CUT1), 2.1)
         eye = lerp3([-21.0, 12.8, 39.5], [-11.5, 17.6, 31.5], u)
@@ -645,9 +694,9 @@ def camera_at(f):
     if t < T_CUT2:
         u_in = ease_out(span(t, T_CUT1, T_COCK_FWD + 0.10), 2.2)
         u_hold = smooth(span(t, T_COCK_FWD + 0.10, T_CUT2))
-        eye = lerp3([-5.0, 17.0, 26.5], [-1.5, 16.0, 22.8], u_in)
+        eye = lerp3([-5.0, 17.0, 27.1], [-1.5, 16.0, 23.9], u_in)
         eye = add3(eye, [1.2 * u_hold, 0.3 * u_hold, -0.5 * u_hold])
-        look = lerp3([0.3, 15.8, 5.2], [0.0, 15.8, 5.2], u_in)
+        look = lerp3([-.05, 15.9, 5.2], [-.40, 15.9, 5.2], u_in)
         eye = add3(eye, shake(f, k(T_COCK_BACK), 0.65, decay=1.8, length=5))
         eye = add3(eye, shake(f, k(T_COCK_FWD), 1.15, decay=2.0, length=7))
         return eye, look
@@ -655,22 +704,22 @@ def camera_at(f):
     if t < T_CUT3:
         aim = ease_out(span(t, T_CUT2, T_AIM_LOCK), 2.0)
         charge = smooth(span(t, T_AIM_LOCK, T_FIRE))
-        eye = lerp3([-13.2, 22.6, -24.0], [-8.0, 20.0, -17.5], aim)
+        eye = lerp3([-14.5, 21.4, -25.0], [-11.8, 19.4, -19.8], aim)
         eye = add3(eye, [0.0, 0.0, 1.8 * charge])
-        look = [-1.1, (20.4 if is_sb else 14.2) - 1.6 * kick(t), lerp(32.0, 56.0, aim)]
+        look = [-1.6, (20.4 if is_sb else 14.2) - 1.6 * kick(t), lerp(29.0, 43.0, aim)]
         fire = k(T_FIRE) if not is_sb else sb_frame(T_FIRE)
-        eye = add3(eye, shake(f, fire, 2.4, decay=2.6, length=11))
+        eye = add3(eye, shake(f, fire, 1.65, decay=2.6, length=9))
         if t >= T_FIRE:
             tau = t - T_FIRE
             body = torso(t, is_sb)["waist_w"]
             wide = ease_out(span(tau, 0.0, 0.16), 2.4)
-            eye_wide = lerp3(eye, [-12.0, 27.0, -38.0], wide)
-            look_wide = lerp3(look, [0.0, 8.0, 28.0], wide)
+            eye_wide = lerp3(eye, [-16.0, 20.0, -43.0], wide)
+            look_wide = lerp3(look, [0.0, 6.6, 6.0], wide)
             centre = [0.0, 0.0, -6.0]
             start = sub3(eye_wide, centre)
             a0, r0 = math.atan2(start[0], start[2]), math.hypot(start[0], start[2])
             a1, r1 = math.atan2(-40.0, 10.0), math.hypot(-40.0, 10.0)
-            orbit = smooth(span(tau, 0.44, 0.74))
+            orbit = smooth(span(tau, .27, .83))
             ang, rad = lerp(a0, a1, orbit), lerp(r0, r1, orbit)
             height = lerp(eye_wide[1], 11.0, orbit) - 2.0 * smooth(span(tau, 0.72, 1.00))
             eye = add3(centre, [rad * math.sin(ang), height, rad * math.cos(ang)])
@@ -684,49 +733,50 @@ def camera_at(f):
     exp_end = T_SB_END + 0.1 if is_sb else T_CUT4
     if t < exp_end:
         imp_z = IMPACT_Z_SB if is_sb else IMPACT_Z_NORMAL
-        imp_y = IMPACT_Y_SB if is_sb else 10.0
+        imp_y = IMPACT_Y_SB if is_sb else 6.5
         if t < T_IMPACT:
             sh = shell_world_pos(t, is_sb)
-            ride = add3(sh, [14.0, 4.0, -22.0])
+            ride = add3(sh, [13.0, 1.5, -21.0])
             ride_look = add3(sh, [0.0, 0.2, 6.0])
-            frame_it = smooth(span(t, T_IMPACT - 0.34, T_IMPACT))
-            eye = lerp3(ride, [36.0, imp_y + 9.0, imp_z - 12.0], frame_it)
+            frame_it = smooth(span(t, T_IMPACT - .39, T_IMPACT))
+            eye = lerp3(ride, [40.0, imp_y + 5.0, imp_z - 11.0], frame_it)
             look = lerp3(ride_look, [0.0, imp_y, imp_z], frame_it)
         else:
-            # Explosive low-to-wide dramatic pullback framing the towering Level-5 blast & airborne launch!
-            pull_end = (T_SB_END - 0.22) if is_sb else (T_CUT4 - 0.08)
+
+            pull_end = T_IMPACT + .91
             u = ease_out(span(t, T_IMPACT, pull_end), 1.9)
-            eye = lerp3([40.0, imp_y + 8.0, imp_z - 4.0], [92.0, 34.0, imp_z - 76.0], u)
-            look = lerp3([0.0, imp_y + 8.0, imp_z], [0.0, 28.0 if not is_sb else 36.0, imp_z + 10.0], u)
+            eye = lerp3([40.0, imp_y + 5.0, imp_z - 11.0], [103.0, imp_y + 16., imp_z - 70.0], u)
+            look = lerp3([0., imp_y, imp_z], [0., imp_y + 13., imp_z + 5.], u)
             beat = k(T_IMPACT) if not is_sb else SB_BASE + (k(T_IMPACT) - SB_BRANCH_START)
-            eye = add3(eye, shake(f, beat, 6.0, decay=5.2, length=24))
-            look = add3(look, shake(f, beat, 3.2, decay=4.4, length=20))
+            eye = add3(eye, shake(f, beat, 3.4, decay=3.4, length=14))
+            look = add3(look, shake(f, beat, 1.4, decay=3.4, length=10))
         return eye, look
 
     if not is_sb and t < T_CUT5:
         u = ease_out(span(t, T_CUT4, T_CUT5), 1.8)
         eye = lerp3([40.0, 18.0, 78.0], [26.0, 10.5, 88.0], u)
         look = lerp3([0.0, 14.0, 100.0], [0.0, 4.5, 110.0], u)
+        eye[2] += LAUNCH_DISTANCE
+        look[2] += LAUNCH_DISTANCE
         eye = add3(eye, shake(f, k(T_OPP_LAND1), 2.8, decay=2.2, length=8))
         eye = add3(eye, shake(f, k(T_OPP_LAND2), 1.4, decay=1.8, length=5))
         return eye, look
 
     t_a = t - after_start(is_sb)
     u = ease_out(span(t_a, 0.0, AFTER_LEN), 1.6)
-    eye = lerp3([-2.0, 11.2, 26.5], [-0.5, 10.6, 22.0], u)
-    look = lerp3([4.6, 6.2, -10.5], [4.6, 6.4, -10.5], u)
-    beat = k(T_CUT5 + 0.47) if not is_sb else sb_frame(T_CUT4 + 0.47)
-    return add3(eye, shake(f, beat, 0.35, decay=1.6, length=5)), look
+    eye = lerp3([.5, 11.6, 28.8], [1.9, 9.1, 24.4], u)
+    look = lerp3([4.7, 8.45, -10.5], [4.7, 8.38, -10.5], u)
+    return eye, look
 
 
 def roll_degrees(f):
     is_sb, t = frame_info(f)
     if t < T_CUT1:
-        return lerp(-5.0, 0.0, ease_out(span(t, 0.0, T_CUT1), 2.0))
+        return lerp(-2.5, 0.0, ease_out(span(t, 0.0, T_CUT1), 2.0))
     if T_CUT2 <= t < T_CUT3:
-        return lerp(-4.5 + 7.5 * kick(t), -3.0, smooth(span(t, T_FIRE + 0.1, T_FIRE + 0.5)))
+        return lerp(-1.4 + 4.5 * kick(t), 0., smooth(span(t, T_FIRE + 0.1, T_FIRE + 0.5)))
     if T_IMPACT <= t < T_IMPACT + 0.34:
-        return 6.0 * math.sin((t - T_IMPACT) * 44.0) * math.exp(-(t - T_IMPACT) * 4.8)
+        return 3.0 * math.sin((t - T_IMPACT) * 44.0) * math.exp(-(t - T_IMPACT) * 4.8)
     return 0.0
 
 
@@ -880,9 +930,10 @@ def build_defender_joints(body_nodes):
             else:
                 air = add3(ww, apply3([sign * 1.0 * scale, 0.4 * scale, 6.4 * scale], body_yaw))
                 air_rot = author.mul3(author.euler([-38.0, 0.0, 0.0]), kit.yaw(st["yaw"] + 10 * sign))
-                u1 = ease_out(span(tau, 0.0, 0.15), 2.0)
-                u2 = ease_in(span(tau, 0.24, 0.34), 1.6)
-                ankle = lerp3(lerp3(add3(stand, [0.0, 0.0, 0.0]), air, u1), seat, u2)
+                release = .025 if side == "L" else .09
+                u1 = smooth(span(tau, release, release + .14))
+                u2 = ease_in(span(tau, .23, .35 + .022 * sign), 1.6)
+                ankle = lerp3(lerp3(stand, air, u1), seat, u2)
                 ankle[1] += scale * 0.9 * pulse(tau, 0.41 + 0.03 * sign, 0.05, 0.09)
                 foot_rot = blend_rotation(blend_rotation(stand_rot, air_rot, u1), seat_rot, u2)
                 knee_dir = unit(lerp3(apply3([sign * 0.2, 0.15, 1.0], body_yaw), seat_knee, u1))
@@ -940,7 +991,7 @@ def build_motion_pacs():
         else:
             ball_joints.append({"t": [node["t"]] * TOTAL_FRAMES, "r": [node["r"]] * TOTAL_FRAMES})
     bal_nsbca = author.build_nsbca("bal", TOTAL_FRAMES, ball_joints)
-    bal_clips = [(f"{nn[:2]}_bl{nn[2:]}", s, e) for nn, s, e in ALL_CUTS]
+    bal_clips = [(f"{nn[:2]}_bl{nn[2:]}", s, e) for nn, s, e in MOTION_CUTS]
     bal_name = f"bal{ACT}01.pac"
     kit.write_pac(
         DATA / "model" / "pac" / "bal_pac" / bal_name,
@@ -964,10 +1015,11 @@ def build_motion_pacs():
             })
         pcm_nsbca = author.build_nsbca("pcm", TOTAL_FRAMES + BLOCK_FRAMES, combined)
         clips = []
-        for nn, s, e in ALL_CUTS:
+        for nn, s, e in MOTION_CUTS:
             clips.append((f"{nn[:2]}_df_s0{nn[2:]}", s, e))
-        for nn, s, e in SHARED_CUTS + BLOCK_CUTS:
-            clips.append((f"{nn}_at_s0", TOTAL_FRAMES + s, TOTAL_FRAMES + e))
+        for nn, s, e in MOTION_CUTS:
+            if s < BLOCK_FRAMES:
+                clips.append((f"{nn}_at_s0", TOTAL_FRAMES + s, TOTAL_FRAMES + e))
         pname = f"pcm{ACT}{bt:02d}.pac"
         kit.write_pac(
             DATA / "model" / "char" / "pcm" / pname,
@@ -1025,7 +1077,7 @@ def write_effect_pac(slot_num, model_name, nsbmd_bytes, tracks, step=1):
         "anims": [{"name": model_name, "frames": nframes, "flag": 1, "materials": mats}],
     })
 
-    clips = [(f"{nn[:2]}_ef{nn[2:]}", s // step, min(nframes - 1, e // step)) for nn, s, e in ALL_CUTS]
+    clips = [(f"{nn[:2]}_ef{nn[2:]}", s // step, e // step) for nn, s, e in MOTION_CUTS]
     fname = f"eff{ACT * 100 + slot_num}.pac"
     kit.write_pac(
         DATA / "effect3d" / "eff" / fname,
@@ -1036,15 +1088,13 @@ def write_effect_pac(slot_num, model_name, nsbmd_bytes, tracks, step=1):
 
 
 def build_level5_explosion_pac(slot_num, eyes, step=2):
-    """Use REAL untouched Level-5 Fake Bomber `01.nsbmd` (eff10232001.pac — genuine hand-drawn IE3
-    fireballs, impact flash, ground scorch glow, and cartoon smoke clouds!) patched to double-sided
-    (cull=none) and animated with matching model/anim name `eff10232001` at z=96!"""
+    """Retarget the Fake Bomber effect with double-sided, camera-facing cards."""
     import struct
     src = DATA / "effect3d" / "eff" / "eff10232001.pac"
     dec = model.decode((src / "01.nsbmd").read_bytes())
     mdl = dec["models"][0]
     mdl_name = mdl["name"]
-    # Patch every material's cull mode to 3 (double-sided / none) so camera-facing cards never cull!
+
     for mat in mdl["materials"]:
         rec = bytearray(mat["record"])
         poly = struct.unpack_from("<I", rec, 12)[0]
@@ -1068,7 +1118,7 @@ def build_level5_explosion_pac(slot_num, eyes, step=2):
 
     ma = {nm: [0] * nframes for nm in mat_names}
 
-    # Smoke cloud trajectories bursting outward from the explosion AND erupting under Gouenji's Cut 04 crash!
+
     smoke_nodes = [
         ("_21_smo_21", "Material426", (-26.0, 14.0, -14.0), 0.00),
         ("_22_smo_22", "Material425", ( 28.0, 16.0, -10.0), 0.04),
@@ -1078,25 +1128,24 @@ def build_level5_explosion_pac(slot_num, eyes, step=2):
         ("_26_smo_26", "Material6",   ( 14.0, 28.0,  24.0), 0.02),
         ("_27_smo_27", "Material427", (  0.0, 44.0,   4.0), 0.12),
     ]
-    # XZ-plane -> XY-plane alignment for Fake Bomber's explosion_fire5/6/7 cards!
+
     rot_xz_to_xy = author.euler([90.0, 0.0, 0.0])
 
     for k_i, f in enumerate(idxs):
         is_sb, t = frame_info(f)
         eye = eyes[f]
 
-        # 1. Cut 03 / 03_1: COLOSSAL REAL LEVEL-5 FAKE BOMBER MEGA-EXPLOSION at z=96!
+
         exp_end = T_SB_END + 0.1 if is_sb else T_CUT4
         if T_IMPACT <= t < exp_end:
             dt = t - T_IMPACT
             cz = IMPACT_Z_SB if is_sb else IMPACT_Z_NORMAL
             by = IMPACT_Y_SB if is_sb else 0.0
 
-            # Blinding Level-5 starburst impact flash (`_40_flash_26` -> Material437)
-            if dt < 0.26:
-                u = dt / 0.26
-                p = [0.0, by + 16.0, cz]
-                s_fl = lerp(1.2, 2.8, ease_out(u, 2.2))
+            if dt < .08:
+                u = dt / .08
+                p = [0., by + (0 if is_sb else 3.), cz]
+                s_fl = .17
                 jt["_40_flash_26"][k_i] = p
                 jr["_40_flash_26"][k_i] = kit.billboard(p, eye, u * 70.0)
                 js["_40_flash_26"][k_i] = [s_fl, s_fl, s_fl]
@@ -1105,17 +1154,17 @@ def build_level5_explosion_pac(slot_num, eyes, step=2):
             # Fiery ground-blast glow scorching the turf (`_00_ref_22` -> Material436)
             if not is_sb and dt < 1.45:
                 u = dt / 1.45
-                s_rf = lerp(12.0, 34.0, ease_out(u, 2.0))
+                s_rf = lerp(.5, 3.9, ease_out(u, 2.0))
                 jt["_00_ref_22"][k_i] = [0.0, 1.0, cz]
                 jr["_00_ref_22"][k_i] = IDENTITY
                 js["_00_ref_22"][k_i] = [s_rf, 1.0, s_rf]
                 ma["Material436"][k_i] = round(30.0 * clamp01((1.0 - u) * 1.5))
 
-            # 3 COLOSSAL BILLOWING LEVEL-5 EXPLOSION FIREBALLS stacked into a towering anime blast!
+            center = by if is_sb else 4.
             fire_specs = [
-                ("_30_expls_25", "explosion_fire5", ( 4.0, by + 20.0, cz), 0.00, 11.0, 22.0,  22.0),
-                ("_20_expls_24", "explosion_fire6", (-12.0, by + 38.0, cz + 4.0), 0.06, 9.0, 20.0, -28.0),
-                ("_10_expls_23", "explosion_fire7", (  2.0, by + 56.0, cz - 2.0), 0.12, 10.0, 24.0,  18.0),
+                ("_30_expls_25", "explosion_fire5", ( 0., center, cz), 0.00, 1.05, 3.45,  22.0),
+                ("_20_expls_24", "explosion_fire6", (-6., center + 9., cz + 4.), 0.06, .45, 2.25, -28.0),
+                ("_10_expls_23", "explosion_fire7", (  2., center + 16., cz - 2.), 0.12, .38, 2.0,  18.0),
             ]
             for nm, mat_nm, pos0, delay, s0, s1, spin_rate in fire_specs:
                 age = dt - delay
@@ -1123,24 +1172,24 @@ def build_level5_explosion_pac(slot_num, eyes, step=2):
                     u = clamp01(age / (1.60 if is_sb else 1.45))
                     eu = ease_out(u, 2.2)
                     p = [pos0[0], pos0[1] + 10.0 * eu, pos0[2]]
-                    sc = lerp(s0, s1, eu)
+                    sc = lerp(s0, s1, ease_out(age/.66, 2.1))
                     jt[nm][k_i] = p
                     jr[nm][k_i] = author.mul3(rot_xz_to_xy, kit.billboard(p, eye, spin_rate * age))
                     js[nm][k_i] = [sc, sc, sc]
-                    ma[mat_nm][k_i] = round(31.0 * clamp01((1.0 - u) * 1.65))
+                    ma[mat_nm][k_i] = round(31.0 * clamp01(1.36 - 1.62*u))
 
-            # 7 GENUINE LEVEL-5 CARTOON SMOKE CLOUDS billowing outward across the pitch!
+
             for idx_s, (nm, mat_nm, (vx, vy, vz), delay) in enumerate(smoke_nodes):
                 age = dt - delay
                 if age >= 0.0:
                     u = clamp01(age / (1.65 if is_sb else 1.48))
                     eu = ease_out(u, 1.7)
                     p = [vx * (0.4 + 1.4 * eu), by + vy * (0.35 + 1.2 * eu), cz + vz * (0.4 + 1.4 * eu)]
-                    sc = lerp(1.6, 4.2, eu)
+                    sc = lerp(.22, 1.95, eu)
                     jt[nm][k_i] = p
                     jr[nm][k_i] = kit.billboard(p, eye, (idx_s * 50 + age * 40) % 360)
                     js[nm][k_i] = [sc, sc, 1.0]
-                    ma[mat_nm][k_i] = round(29.0 * clamp01(age / 0.10) * clamp01((1.0 - u) * 1.45))
+                    ma[mat_nm][k_i] = round(24.0 * clamp01(age / 0.16) * clamp01((1.0 - u) * 1.45))
 
         elif T_BUTT - 0.01 <= t < T_CUT3:
             age = t - (T_BUTT - 0.01)
@@ -1168,7 +1217,7 @@ def build_level5_explosion_pac(slot_num, eyes, step=2):
                 ("_22_smo_22", "Material425",  8.0,  2.0),
                 ("_23_smo_23", "Material1",    0.0,  8.0),
             ]):
-                p = [dx * (0.3 + eu), 2.8 + 4.5 * eu, 105.0 + dz * (0.3 + eu)]
+                p = [dx * (0.3 + eu), 2.8 + 4.5 * eu, 105.0 + LAUNCH_DISTANCE + dz * (0.3 + eu)]
                 sc = lerp(1.0, 2.4, eu)
                 jt[nm][k_i] = p
                 jr[nm][k_i] = kit.billboard(p, eye, idx_s * 70 + age * 40)
@@ -1194,7 +1243,7 @@ def build_level5_explosion_pac(slot_num, eyes, step=2):
         "anims": [{"name": mdl_name, "frames": nframes, "flag": 1, "materials": mats}],
     })
 
-    clips = [(f"{nn[:2]}_ef{nn[2:]}", s // step, min(nframes - 1, e // step)) for nn, s, e in ALL_CUTS]
+    clips = [(f"{nn[:2]}_ef{nn[2:]}", s // step, e // step) for nn, s, e in MOTION_CUTS]
     fname = f"eff{ACT * 100 + slot_num}.pac"
     kit.write_pac(
         DATA / "effect3d" / "eff" / fname,
@@ -1208,33 +1257,35 @@ def build_effect_pacs():
     eyes = [camera_at(f)[0] for f in range(TOTAL_FRAMES)]
     entries = []
 
-    # ---- Effect 1: Goose the Cat (articulated 3D model + aftermath gunsmoke wisp) ----
     cat = {name: Track(name) for name in goose_rig(0, False)}
     cat_smoke = Track("cat_smoke", 24)
+    shadow = Track("cat_shadow", 13)
     for f in range(TOTAL_FRAMES):
         is_sb, t = frame_info(f)
-        # Visible in every cut where Defender is onscreen (hidden during Cut 04 opponent crash!)
         if is_sb or not (T_CUT4 <= t < T_CUT5):
-            for name, pose in goose_rig(t, is_sb).items():
+            rig = goose_rig(t, is_sb)
+            for name, pose in rig.items():
                 cat[name].show(f, pose[0], pose[1], pose[2] if len(pose) > 2 else CAT_SCALE)
 
-        # Cheeky curling gunsmoke wisp rising from Goose's rear in the calm hero aftermath (block only)!
+        if not is_sb and t >= T_CUT5:
+            shadow.show(f, add3(GOOSE_SEAT, [-1.10, .12, .06]), author.euler([-90, 0, 0]))
+
         if not is_sb and t >= T_CUT5 + 0.08:
             age = t - (T_CUT5 + 0.08)
-            muz = muzzle_world_pos(t, is_sb)
+            muz = _attached(rig["cat_haunch"], [1.25, .25, 1.5])[0]
             s_pos = [muz[0] + 0.35 * math.sin(age * 4.0), muz[1] + 2.6 + 2.8 * age, muz[2]]
             al = 22.0 * clamp01(age / 0.18) * clamp01(1.0 - max(0.0, age - 0.65) / 0.55)
             if al > 1.0:
                 cat_smoke.show(f, s_pos, kit.billboard(s_pos, eyes[f], 6.0 * math.sin(age * 3.0)),
-                               [1.2 + 0.5 * age, 1.2 + 0.7 * age, 1.0], al)
+                               [.78 + .35*age, .84 + .52*age, 1.0], al)
 
     entries.append(write_effect_pac(
         1, "goose_cat", art.build_cat_pac_nsbmd(),
-        [*cat.values(), cat_smoke],
+        [*cat.values(), shadow, cat_smoke],
         step=1,
     ))
 
-    # ---- Effect 2: Glossy Shotgun Shell, Wind Charge, Muzzle Blast & Wind Shockwave (NO ejected casing!) ----
+
     sh_body = Track("shell_body", 31)
     sh_jacket = Track("shell_jacket", 25)
     wakes = [Track(f"shell_wake{i}", 25) for i in (1, 2, 3)]
@@ -1246,6 +1297,7 @@ def build_effect_pacs():
     sb_cone = Track("sb_streak1", 26)
     sb_ring = Track("sb_streak2", 25)
     wind_blast = Track("wind_blast_ring", 27)
+    clods = [Track(f"turf_{i}") for i in range(len(art.TURF_VELOCITIES))]
 
     for f in range(TOTAL_FRAMES):
         is_sb, t = frame_info(f)
@@ -1257,12 +1309,12 @@ def build_effect_pacs():
             muz = muzzle_world_pos(t, is_sb)
             ch_ring1.show(f, muz, kit.billboard(muz, eye, u * 160.0), 0.45 + 0.95 * u, 24.0 * (1.0 - u))
 
-        # Wind-charge rings & emerald target-lock crosshair during over-the-shoulder aim!
+
         if T_CUT2 + 0.12 <= t < T_FIRE:
             u = span(t, T_CUT2 + 0.12, T_FIRE)
             muz = muzzle_world_pos(t, is_sb)
             ch_ring1.show(f, muz, kit.billboard(muz, eye, u * 360.0), lerp(1.9, 0.40, u), 23.0 * math.sin(math.pi * u) ** 0.5)
-            ch_ring2.show(f, muz, kit.billboard(muz, eye, -u * 480.0), lerp(1.4, 0.25, (u * 1.4) % 1.0), 21.0 * clamp01(u * 2.0))
+            ch_ring2.show(f, muz, kit.billboard(muz, eye, -u * 480.0), lerp(1.4, 0.25, ease_in(u, 1.5)), 21.0 * clamp01(u * 2.0))
 
             if t >= T_CUT2 + 0.22:
                 u_x = ease_out(span(t, T_CUT2 + 0.22, T_AIM_LOCK), 2.5)
@@ -1272,10 +1324,10 @@ def build_effect_pacs():
                 else:
                     oz = opp_waist_world_z(t)
                     tgt = [0.0, BALL_RADIUS + 2.0, max(IMPACT_Z_NORMAL, oz - 5.0)]
-                sc_x = lerp(3.4, 1.45, u_x) * (1.0 + 0.18 * pulse(t, T_AIM_LOCK, 0.04, 0.10))
+                sc_x = lerp(3.6, 2.5 if is_sb else 1.55, u_x) * (1.0 + 0.18 * pulse(t, T_AIM_LOCK, 0.04, 0.10))
                 xhair.show(f, tgt, kit.billboard(tgt, eye, lerp(90.0, 0.0, u_x)), sc_x, 27.0 * clamp01((t - (T_CUT2 + 0.22)) / 0.14))
 
-        # Blinding muzzle flash starburst & Wind blast cone on SHOOT!
+
         if T_FIRE <= t < T_FIRE + 0.36:
             u = span(t, T_FIRE, T_FIRE + 0.36)
             muz = muzzle_world_pos(T_FIRE, is_sb)
@@ -1284,7 +1336,7 @@ def build_effect_pacs():
             muz_star.show(f, muz, kit.billboard(muz, eye, u * 150.0), lerp(1.2, 3.0, ease_out(u, 2.5)), 30.0 * (1.0 - u) ** 1.15)
             muz_cone.show(f, muz, rot_aim, [lerp(0.9, 2.1, u), lerp(0.9, 2.1, u), lerp(1.0, 2.4, u)], 26.0 * (1.0 - u) ** 1.2)
 
-        # Sleek compact red-and-brass shotgun shell streaking across the stadium pitch to z=96!
+
         if T_FIRE <= t < T_IMPACT:
             spos = shell_world_pos(t, is_sb)
             snext = shell_world_pos(min(T_IMPACT, t + 0.02), is_sb)
@@ -1300,7 +1352,7 @@ def build_effect_pacs():
                     wsc = 0.65 + 0.42 * idx
                     wk.show(f, wpos, kit.aim(dir_v), [wsc, wsc, 1.0], 23 - idx * 5)
 
-        # Shoot Block ONLY: Fierce Wind-streak cone & ring around the incoming high-speed aerial ball!
+
         if is_sb and T_CUT2 <= t < T_IMPACT:
             u_b = span(t, T_CUT2, T_IMPACT)
             bpos = [0.0, lerp(30.0, IMPACT_Y_SB, u_b), lerp(310.0, IMPACT_Z_SB, ease_in(u_b, 1.15))]
@@ -1308,85 +1360,71 @@ def build_effect_pacs():
             sb_cone.show(f, bpos, rot_in, [1.65, 1.65, 2.3], 25)
             sb_ring.show(f, add3(bpos, [0.0, 0.0, 4.0]), kit.aim([0.0, 0.0, -1.0]), 1.75, 23)
 
-        # Emerald Wind-element sonic shockwave ring expanding out from the Level-5 explosion at z=96!
+
         if T_IMPACT <= t < T_IMPACT + 1.05:
             u = span(t, T_IMPACT, T_IMPACT + 1.05)
             cz = IMPACT_Z_SB if is_sb else IMPACT_Z_NORMAL
             cy = IMPACT_Y_SB if is_sb else 2.2
-            s_w = lerp(0.5, 4.6, ease_out(u, 2.0))
+            s_w = lerp(.25, 2.35, ease_out(u, 2.0))
             rot_w = author.euler([-16.0 if is_sb else 0.0, -u * 140.0, 0.0])
             wind_blast.show(f, [0.0, cy, cz], rot_w, [s_w, 1.0, s_w], 27.0 * (1.0 - u) ** 1.15)
+            if u < .53:
+                ring = [0., cy, cz]
+                ch_ring1.show(f, ring, kit.billboard(ring, eye, -240*u),
+                              lerp(.6, 12., ease_out(u/.53, 1.8)), 25*(1 - u/.53))
+
+        if not is_sb and T_IMPACT <= t < T_CUT4:
+            for i, (track, velocity) in enumerate(zip(clods, art.TURF_VELOCITIES)):
+                age = t - T_IMPACT - .02*i
+                if age < 0:
+                    continue
+                x, y, z = scale3(velocity, age)
+                height = y - 84*age**2
+                if height > 0:
+                    spin = author.euler([age*(430 + i*70), i*61, -age*560])
+                    track.show(f, [x, height, IMPACT_Z_NORMAL + z], spin, min(.85 + .14*i, height))
 
     entries.append(write_effect_pac(
         2, "goose_shell", art.build_shell_pac_nsbmd(),
-        [sh_body, sh_jacket] + wakes + [muz_star, muz_cone, ch_ring1, ch_ring2, xhair, sb_cone, sb_ring, wind_blast],
+        [sh_body, sh_jacket] + wakes + [muz_star, muz_cone, ch_ring1, ch_ring2, xhair, sb_cone, sb_ring, wind_blast] + clods,
         step=2,
     ))
 
-    # ---- Effect 3: REAL Level-5 Fake Bomber Mega-Explosion re-animated camera-facing at z=96! ----
+
     entries.append(build_level5_explosion_pac(3, eyes, step=2))
 
     kit.add_pack_entries(DATA / "effect3d" / "eff" / "pack.json", entries)
 
 
-# ---------------------------------------------------------------- authentic IE3 SFX cue schedule
-
-SOUND_SPECS = [
-    ("cock_back",   "3D_0840", 2,   127, 0),  # Security Shot crisp metallic rack-back clack
-    ("cock_fwd",    "3D_0840", 9,   127, 0),  # Security Shot sharp metallic lock-forward click
-    ("hoist_wind",  "3D_089",  199, 122, 0),  # Spinning Cut crisp wind whoosh
-    ("aim_lock",    "3D_0930", 6,   126, 0),  # Assault Shoot anime target lock-on sweep
-    ("cannon_fire", "3D_021",  54,  127, 0),  # Grenade Shot punchy cannon launch blast
-    ("shell_fly",   "3D_021",  51,  125, 0),  # Grenade Shot streaking artillery shell whoosh
-    ("mega_boom",   "3D_021",  52,  127, 0),  # Grenade Shot colossal 2.2s billowing mega-explosion
-    ("boom_crack",  "3D_040",  324, 127, 0),  # Dynamite Shot explosive crack layered on detonation
-    ("opp_splat",   "3D_2680", 9,   126, 0),  # Authentic IE3 turf crash/splat thud
-    ("butt_thud",   "3D_4270", 11,  127, 0),  # Grand Fire landing thud, for the defender's butt
-    ("salute_ting", "3D_034",  338, 118, 0),  # crystalline chime on the salute
+SHARED_CUES = [
+    ("01", T_COCK_BACK, "cock_back"),
+    ("01", T_COCK_FWD, "cock_fwd"),
+    ("02", T_CUT2, "hoist_wind"),
+    ("02", T_AIM_LOCK - .085, "aim_lock"),
+    ("02", T_FIRE, "cannon_fire"),
+    ("02", T_BUTT, "butt_thud"),
+    ("03", T_CUT3, "shell_fly"),
+    ("03", T_IMPACT, "explosion"),
 ]
-SOUND_INDEX = {spec[0]: i + 1 for i, spec in enumerate(SOUND_SPECS)}
-
-BLOCK_CUES = [
-    ("01", T_COCK_BACK - 0.02,  "cock_back"),
-    ("01", T_COCK_FWD - 0.02,   "cock_fwd"),
-    ("02", T_CUT2 + 0.02,       "hoist_wind"),
-    ("02", T_CUT2 + 0.34,       "aim_lock"),
-    ("02", T_FIRE - 0.02,       "cannon_fire"),
-    ("02", T_FIRE + 0.08,       "hoist_wind"),
-    ("02", T_BUTT - 0.02,       "butt_thud"),
-    ("02", T_BUTT,              "opp_splat"),
-    ("03", T_CUT3,              "shell_fly"),
-    ("03", T_IMPACT - 0.02,     "boom_crack"),
-    ("03", T_IMPACT + 0.01,     "mega_boom"),
-    ("04", T_OPP_LAND1 - 0.02,  "opp_splat"),
-    ("04", T_OPP_LAND2 - 0.02,  "opp_splat"),
-    ("05", T_CUT5 + 0.34,       "hoist_wind"),
-    ("05", T_CUT5 + 0.46,       "salute_ting"),
+BLOCK_CUES = SHARED_CUES + [
+    ("04", T_OPP_LAND1, "opp_splat"),
+    ("04", T_OPP_LAND2, "opp_bounce"),
+    ("05", T_CUT5 + .46, "salute_ting"),
+    ("05", T_CUT5 + GROOM_LONG, "groom_long"),
+    ("05", T_CUT5 + GROOM_SHORT, "groom_short"),
 ]
-
-SB_CUES = [
-    ("01",   T_COCK_BACK - 0.02, "cock_back"),
-    ("01",   T_COCK_FWD - 0.02,  "cock_fwd"),
-    ("02_1", T_CUT2 + 0.02,      "hoist_wind"),
-    ("02_1", T_CUT2 + 0.34,      "aim_lock"),
-    ("02_1", T_FIRE - 0.02,      "cannon_fire"),
-    ("02_1", T_FIRE + 0.08,      "hoist_wind"),
-    ("02_1", T_BUTT - 0.02,      "butt_thud"),
-    ("02_1", T_BUTT,             "opp_splat"),
-    ("03_1", T_CUT3,             "shell_fly"),
-    ("03_1", T_IMPACT - 0.02,    "boom_crack"),
-    ("03_1", T_IMPACT + 0.01,    "mega_boom"),
-]
+SOUND_INDEX = {name: i + 1 for i, (_, _, name) in enumerate(BLOCK_CUES)}
 
 
 def _cue_events(cut_nn, cut_start_t, cues):
-    ev = []
-    for nn, sec, sound in cues:
-        if nn != cut_nn:
+    events = []
+    for cut, time, name in cues:
+        if cut != cut_nn[:2]:
             continue
-        tick = max(0, round((sec - cut_start_t) * KF / SPEED))
-        ev.append((tick, f"play_se 2, {SOUND_INDEX[sound]} &"))
-    return ev
+        # Sound starts one display tick before the corresponding animation sample.
+        tick = round((time - cut_start_t) * KF / SPEED) + 1
+        events.append((tick, f"play_se 2, {SOUND_INDEX[name]} &"))
+    return events
 
 
 def _format_at_frames(events):
@@ -1533,7 +1571,7 @@ def shoot_block_act_script():
     set_effect_pos 3, 0.0, 0.0, 0.0
     setup_begin &
     load_sprite 0, "mbv_c{SLOT:03d}"
-    set_sprite_pos 0, 360, 135
+    set_sprite_pos 0, 360, 162
     show_sprite 0, 1
     op_3087 0, 50, 0
     if eq(op_4119(), 1) {{
@@ -1565,10 +1603,10 @@ def shoot_block_act_script():
             f'            play_effect_clip 3, "{base}_ef{suf}", 2 &',
             f'            op_3048 "{base}_cm{suf}" &',
         ]
-        ev = _cue_events(nn, cut_starts[nn], SB_CUES)
+        ev = _cue_events(nn, cut_starts[nn], SHARED_CUES)
         if nn == "00":
             body.append("            op_3081 0, 0 &")
-            ev.append((8, "move_sprite 0, 128, 135, 18"))
+            ev.append((8, "move_sprite 0, 128, 162, 18"))
             ev.append((0, "play_se 0, 31 &"))
         elif nn == "02_1":
             body.append("            op_3081 0, 1 &")
@@ -1580,6 +1618,7 @@ def shoot_block_act_script():
             body.append("            set_effect_mode 0, 0 &")
             imp_tick = round((T_IMPACT - T_CUT3) * KF / SPEED)
             ev.append((imp_tick, "op_3077 1 &"))
+            ev.append((imp_tick - 12, "move_sprite 0, 128, 135, 12"))
             ev.append((imp_tick + 4, "move_sprite 1, 48, 157, 10"))
         extras = _format_at_frames(ev)
         if nn == "03_1":
@@ -1635,7 +1674,7 @@ def build_name_images():
                     for _, _, _, psrc, pcols in LETTERS]
 
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
-    # Use full 160px-cell template (mbv_c208) so グースキャノン is NEVER clipped on the right!
+
     kit.banner_png(banner, BANNERS / "mbv_c208.png", banner_glyphs, BANNER_GAPS)
     banner.with_suffix(".json").write_text((BANNERS / "mbv_c208.json").read_text())
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
@@ -1707,7 +1746,7 @@ def main():
 
     written = add_hissatsu(args.player)
     build_name_images()
-    art.install_ie3_sound_bank(DATA / "sound", SOUND_BANK, SOUND_SPECS)
+    art.install_sound_bank(DATA / "sound", SOUND_BANK, SOUND_INDEX)
     save_scripts()
     print(f"{NAME}: hissatsu {SLOT}, act {ACT} / {BLOCK_ACT}; data written: {', '.join(written)}")
 

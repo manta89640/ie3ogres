@@ -4,11 +4,10 @@ Run with --dry-run for animation packs only, or run without arguments and then m
 
 import argparse
 import math
-import struct
-import zlib
 
 import hissatsu_kit as kit
 import the_garrison_art as art
+import wall_sfx
 from hissatsu_kit import (
     DATA,
     IDENTITY,
@@ -1175,204 +1174,70 @@ def build_effect_pacs():
     kit.add_pack_entries(DATA / "effect3d" / "eff" / "pack.json", entries)
 
 
-# ---------------------------------------------------------------- custom composite SEW audio bank
-
+# Cue, duration, velocity, fade and layers (bank, sample, speed, gain, delay).
 SOUND_SPECS = [
-    ("cut_hit1",  "3D_2680", 6,  127,  0, 0.06),  # Portrait 1 (Left): crisp punch (1.9 KB)
-    ("cut_hit2",  "3D_2680", 6,  127,  3, 0.05),  # Portrait 2 (Right): stepped +3 semitones
-    ("cut_boom",  "3D_2680", 5,  127,  0, 0.32),  # Portrait 3 (Center): climactic deep boom with smooth tail (16.1 KB)
-    ("stomp",     "3D_006",  52, 126,  0, 0.34),  # Twin-foot earth stomp slam (14.9 KB)
-    ("rise",      "3D_006",  58, 126,  0, 0.42),  # Colossal stone wall eruption (19.8 KB)
-    ("quake",     "3D_2560", 5,  122,  0, 0.36),  # Deep seismic rumble sustain (12.7 KB)
-    ("knock",     "3D_2680", 8,  122,  0, 0.18),  # Shockwave blast knocking enemy back (6.2 KB)
-    ("thud",      "3D_2680", 9,  122,  0, 0.24),  # Enemy crashing onto ground turf (7.6 KB)
-    ("sb_whoosh", "3D_2680", 10, 124,  0, 0.36),  # Shoot Block incoming shot whoosh (17.9 KB)
-    ("sb_snap",   "3D_2680", 11, 127,  0, 0.05),  # Shoot Block ball-hits-wall snap (1.7 KB)
-    ("sb_grind",  "3D_2560", 7,  126,  0, 0.52),  # Shoot Block continuous grind fading silky-smooth to black (30.5 KB)
+    ("cut_hit1", 0.49, 106, 0.29, [
+        ("2680", 6, 0.93, 1.0, 0),
+        ("2680", 4, 1.14, 0.45, 0.025),
+    ]),
+    ("cut_hit2", 0.50, 110, 0.28, [
+        ("2680", 6, 1.10, 1.0, 0),
+        ("2680", 4, 1.27, 0.52, 0.025),
+    ]),
+    ("cut_boom", 1.10, 116, 0.44, [
+        ("2680", 5, 0.93, 1.0, 0),
+        ("006", 57, 1.12, 0.64, 0.10),
+    ]),
+    ("stomp", 1.08, 124, 0.48, [
+        ("006", 52, 0.93, 1.0, 0),
+        ("2680", 6, 0.81, 0.78, 0.03),
+        ("2670", 7, 0.83, 0.54, 0.17),
+    ]),
+    ("rise", 1.45, 111, 0.60, [
+        ("006", 58, 0.87, 0.88, 0),
+        ("006", 54, 1.04, 0.74, 0.12),
+        ("2560", 6, 0.97, 0.60, 0.45),
+    ]),
+    ("lock", 1.04, 117, 0.64, [
+        ("2560", 5, 0.91, 1.0, 0),
+        ("2680", 14, 0.88, 0.80, 0.06),
+    ]),
+    ("knock", 0.63, 116, 0.38, [
+        ("2680", 8, 0.89, 0.90, 0),
+        ("2680", 4, 1.07, 0.76, 0.02),
+    ]),
+    ("thud", 0.86, 117, 0.48, [
+        ("2680", 9, 0.88, 1.0, 0),
+        ("006", 53, 0.97, 0.58, 0.04),
+    ]),
+    ("fortress", 2.28, 113, 1.09, [
+        ("2680", 5, 0.76, 0.83, 0),
+        ("006", 54, 0.93, 0.72, 0.06),
+        ("2680", 15, 0.79, 0.52, 0.92),
+    ]),
+    ("sb_whoosh", 0.80, 109, 0.14, [("2680", 10, 1.20, 1.0, 0)]),
+    wall_sfx.shot_impact(2.02),
 ]
 SOUND_INDEX = {name: i + 1 for i, (name, *_) in enumerate(SOUND_SPECS)}
 
-BLOCK_CUES = [
-    ("00", 0.20,                 "cut_hit1"),
-    ("01", T_PORTRAIT_L_END,     "cut_hit2"),
-    ("02", T_PORTRAIT_R_END,     "cut_boom"),
-    ("03", T_STOMP_HIT - 0.06,   "stomp"),
-    ("04", T_RISE_START,         "rise"),
-    ("04", T_RISE_START + 0.55,  "quake"),
-    ("05", T_C5_RISE_START,      "rise"),
-    ("05", T_BLOCK_KNOCK - 0.06, "knock"),
-    ("05", T_BLOCK_LAND - 0.07,  "thud"),
+SHARED_CUES = [
+    ("00", 0.20, "cut_hit1"),
+    ("01", T_PORTRAIT_L_END, "cut_hit2"),
+    ("02", T_PORTRAIT_R_END, "cut_boom"),
+    ("03", T_STOMP_HIT - 0.03, "stomp"),
+    ("04", T_RISE_START, "rise"),
+    ("04", T_RISE_PEAK - 0.03, "lock"),
 ]
-
-SB_CUES = [
-    ("00", 0.20,                 "cut_hit1"),
-    ("01", T_PORTRAIT_L_END,     "cut_hit2"),
-    ("02", T_PORTRAIT_R_END,     "cut_boom"),
-    ("03", T_STOMP_HIT - 0.06,   "stomp"),
-    ("04", T_RISE_START,         "rise"),
-    ("04", T_RISE_START + 0.55,  "quake"),
-    ("05_1", 0.00,               "sb_whoosh"),
-    ("05_1", T_SB_HIT - 0.08,    "sb_snap"),
-    ("05_1", T_SB_HIT,           "sb_grind"),
+BLOCK_CUES = SHARED_CUES + [
+    ("05", T_C5_RISE_START, "rise"),
+    ("05", T_BLOCK_KNOCK - 0.03, "knock"),
+    ("05", T_BLOCK_LAND - 0.03, "thud"),
+    ("06", T_CUT6_START, "fortress"),
 ]
-
-
-def _extract_sample(archive, entries, bank_name, sample_id):
-    off, sz, _ = entries[zlib.crc32(f"{bank_name.lower()}.sew".encode())]
-    archive.seek(off)
-    blob = archive.read(sz)
-    _, _, swd_start, swd_size = struct.unpack_from("<4I", blob)
-    swd = blob[swd_start:swd_start + swd_size]
-    nbwavi, _ = struct.unpack_from("<HH", swd, 0x46)
-    wavi = swd.find(b"wavi")
-    prgi = swd.find(b"prgi")
-    pcmd = swd.find(b"pcmd")
-    wlen = struct.unpack_from("<I", swd, wavi + 12)[0]
-    wbody = swd[wavi + 16:wavi + 16 + wlen]
-    wptrs = struct.unpack_from(f"<{nbwavi}H", wbody, 0)
-    wentry = None
-    for p in wptrs:
-        if p and struct.unpack_from("<H", wbody, p + 2)[0] == sample_id:
-            wentry = bytearray(wbody[p:p + 64])
-            break
-    if wentry is None:
-        raise ValueError(f"sample {sample_id} not found in {bank_name}")
-    _, pos, lbeg, llen = struct.unpack_from("<4I", wentry, 0x20)
-    pcm = swd[pcmd + 16 + pos:pcmd + 16 + pos + (lbeg + llen) * 4]
-
-    splits = []
-    plen = struct.unpack_from("<I", swd, prgi + 12)[0]
-    pbody = swd[prgi + 16:prgi + 16 + plen]
-    p0 = struct.unpack_from("<H", pbody, 0)[0]
-    _, nspl = struct.unpack_from("<HH", pbody, p0)
-    for si in range(nspl):
-        s = bytearray(pbody[p0 + 0x30 + si * 48:p0 + 0x30 + (si + 1) * 48])
-        if s[4] > 0 and struct.unpack_from("<H", s, 18)[0] == sample_id:
-            splits.append(s)
-    if not splits:
-        s = bytearray(pbody[p0 + 0x30 + 48:p0 + 0x30 + 96])
-        s[24] = 0x40
-        splits = [s]
-    return wentry, pcm, splits
-
-
-def install_composite_cue_bank(bank, specs, template_bank="3D_4420"):
-    directory = DATA / "sound"
-    pkb, pkh = directory / "sound.pkb", directory / "sound.pkh"
-    entries = {key: (offset, size, flags) for key, offset, size, flags in struct.iter_unpack("<4I", pkh.read_bytes())}
-    t_off, t_sz, _ = entries[zlib.crc32(f"{template_bank.lower()}.sew".encode())]
-    key = zlib.crc32(f"{bank.lower()}.sew".encode())
-
-    with pkb.open("r+b") as archive:
-        archive.seek(t_off)
-        tpl = archive.read(t_sz)
-        sed_start, _, swd_start, swd_size = struct.unpack_from("<4I", tpl)
-        tpl_sed = tpl[sed_start:swd_start]
-        tpl_swd = tpl[swd_start:swd_start + swd_size]
-
-        w_entries, new_splits, pcmd_buf = [], [], bytearray()
-        prgi_tpl = tpl_swd.find(b"prgi")
-        pbody_tpl = tpl_swd[prgi_tpl + 16:prgi_tpl + 16 + struct.unpack_from("<I", tpl_swd, prgi_tpl + 12)[0]]
-        p0_tpl = struct.unpack_from("<H", pbody_tpl, 0)[0]
-        prog0_hdr = bytearray(pbody_tpl[p0_tpl:p0_tpl + 0x30])
-        new_splits.append(bytearray(pbody_tpl[p0_tpl + 0x30:p0_tpl + 0x30 + 48]))
-
-        notes = []
-        for idx, spec in enumerate(specs):
-            _, src_bank, smpl_id, vel = spec[:4]
-            pitch_semi = spec[4] if len(spec) > 4 else 0
-            fade_s = spec[5] if len(spec) > 5 else 0.0
-            midi_key = 60 + idx * 2
-            wentry, pcm, splits = _extract_sample(archive, entries, src_bank, smpl_id)
-            dur_s = kit.dse_sample_dur(wentry, len(pcm)) / (2.0 ** (pitch_semi / 12.0))
-            struct.pack_into("<H", wentry, 2, idx)
-            struct.pack_into("<I", wentry, 0x24, len(pcmd_buf))
-            w_entries.append(wentry)
-            pcmd_buf += pcm
-            if len(pcmd_buf) % 4:
-                pcmd_buf += bytes(-len(pcmd_buf) % 4)
-            for s in splits:
-                s = bytearray(s)
-                s[1] = len(new_splits) - 1
-                s[4] = s[5] = s[6] = s[7] = midi_key
-                struct.pack_into("<H", s, 18, idx)
-                s[22] = max(0, min(127, midi_key - pitch_semi))
-                s[26] = 0
-                new_splits.append(s)
-            notes.append((midi_key, vel, dur_s, fade_s))
-
-        pcmd_len = len(pcmd_buf)
-        pcmd_padded = bytes(pcmd_buf) + bytes(-len(pcmd_buf) % 16)
-
-        nbwavi = len(w_entries)
-        wbody = bytearray((2 * nbwavi + 15) & ~15)
-        for i, we in enumerate(w_entries):
-            struct.pack_into("<H", wbody, 2 * i, len(wbody))
-            wbody += we
-        wavi_len = len(wbody)
-        wavi_chunk = struct.pack("<4s3I", b"wavi", 0x04150000, 0x10, wavi_len) + bytes(wbody)
-
-        struct.pack_into("<H", prog0_hdr, 2, len(new_splits))
-        pbody = bytearray(16)
-        struct.pack_into("<H", pbody, 0, 16)
-        pbody += prog0_hdr
-        for s in new_splits:
-            pbody += s
-        prgi_len = len(pbody)
-        prgi_chunk = struct.pack("<4s3I", b"prgi", 0x04150000, 0x10, prgi_len) + bytes(pbody)
-
-        kgrp_pos = tpl_swd.find(b"kgrp")
-        kgrp_len = struct.unpack_from("<I", tpl_swd, kgrp_pos + 12)[0]
-        kgrp_chunk = kit.dse_raise_kgrp_polyphony(tpl_swd[kgrp_pos:kgrp_pos + 16 + ((kgrp_len + 15) & ~15)], 16)
-        pcmd_chunk = struct.pack("<4s3I", b"pcmd", 0x04150000, 0x10, pcmd_len) + pcmd_padded
-        eod_chunk = tpl_swd[-16:]
-
-        swd_hdr = bytearray(tpl_swd[:0x50])
-        swd_total = 0x50 + len(wavi_chunk) + len(prgi_chunk) + len(kgrp_chunk) + len(pcmd_chunk) + len(eod_chunk)
-        struct.pack_into("<I", swd_hdr, 8, swd_total)
-        name_bytes = f"{bank}.SWD\0".encode()
-        swd_hdr[0x20:0x30] = (name_bytes + b"\xaa" * 16)[:16]
-        struct.pack_into("<I", swd_hdr, 0x40, pcmd_len)
-        struct.pack_into("<H", swd_hdr, 0x46, nbwavi)
-        struct.pack_into("<H", swd_hdr, 0x48, 1)
-        struct.pack_into("<H", swd_hdr, 0x4C, wavi_len)
-        waves = bytes(swd_hdr) + wavi_chunk + prgi_chunk + kgrp_chunk + pcmd_chunk + eod_chunk
-
-        src_cnt = struct.unpack_from("<H", tpl_sed, 48)[0]
-        track = struct.unpack_from("<H", tpl_sed, 64 + 2 * (src_cnt - 1))[0]
-        count = len(notes) + 1
-        cues = bytearray(tpl_sed[:64]) + bytearray((2 * count + 15) & ~15)
-        struct.pack_into("<H", cues, 48, count)
-        prefix = tpl_sed[track + 64:track + 79]
-        for index, (note, velocity, dur_s, fade_s) in enumerate(notes, 1):
-            struct.pack_into("<H", cues, 64 + 2 * index, len(cues))
-            header = bytearray(tpl_sed[track:track + 64])
-            payload = kit.dse_cue_payload(prefix, note, velocity, dur_s, fade_s)
-            struct.pack_into("<I", header, 60, len(payload))
-            cues += header + payload + tpl_sed[-16:]
-        struct.pack_into("<I", cues, 8, len(cues))
-        cues = bytes(cues).replace(f"{template_bank}.".encode(), f"{bank}.".encode())
-
-        header = struct.pack("<4I", 16, len(cues), 16 + len(cues), len(waves))
-        data = header + cues + waves
-        print(f"  {bank}.SEW: {len(data) / 1024:.1f} KB (SED={len(cues)}B, SWD={len(waves) / 1024:.1f}K, {nbwavi} cues)")
-        if len(waves) > 138000:
-            raise ValueError(f"SWDL too large ({len(waves)}B > 138KB DS limit)")
-
-        if key in entries:
-            e_off, e_sz, _ = entries[key]
-            archive.seek(e_off)
-            if archive.read(e_sz) == data:
-                return
-            if e_sz == len(data):
-                archive.seek(e_off)
-                archive.write(data)
-                return
-        e_off = archive.seek(0, 2)
-        archive.write(data)
-        archive.write(bytes(-len(data) % 16))
-    entries[key] = (e_off, len(data), 0)
-    pkh.write_bytes(b"".join(struct.pack("<4I", k, *entries[k]) for k in sorted(entries)))
+SB_CUES = SHARED_CUES + [
+    ("05_1", 0.00, "sb_whoosh"),
+    ("05_1", T_SB_HIT - 0.03, "shot"),
+]
 
 
 def _cue_events(cut_nn, cut_start_frame, cues, sb=False):
@@ -1751,7 +1616,7 @@ def main():
         return
     written = add_hissatsu()
     build_name_images()
-    install_composite_cue_bank(SOUND_BANK, SOUND_SPECS)
+    wall_sfx.install_bank(SOUND_BANK, SOUND_SPECS)
     save_scripts()
     print(f"{NAME}: hissatsu {SLOT}, act {ACT} / {BLOCK_ACT}; data written: {', '.join(written)}")
 

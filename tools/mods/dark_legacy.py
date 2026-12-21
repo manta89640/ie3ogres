@@ -1,19 +1,8 @@
 #!/usr/bin/env python3
 """Mod recipe for ダークレガシー (Dark Legacy): 林 (Wood) TP 50 solo Long Shoot (power 70, G growth).
 
-5-cut choreography (30 keyed fps, SPEED=0.5, ~6.22 s) faithful to the storyboard:
-  00 (Stomp & Launch):   Player lifts right knee high and stomps the turf; a black-cored purple void shockwave
-                         blasts the ball straight up off the pitch (no flick-up).
-  01 (Five Void Swirls): Player plants a wide power stance as five black-cored spiralling purple void swirls
-                         appear in a semi-circular arch behind them while the ball hovers overhead.
-  02 (Bicycle Kick):     Player leaps and inverts into an overhead bicycle kick as the five void swirls break
-                         formation and sweep down in a curving cascade toward the player and ball.
-  03 (Warped Space):     Tight close-up on the inverted player mid-bicycle kick; all five swirls fuse into one
-                         evil black-cored warped space with dark-purple tendrils right before impact — the boot
-                         slams home and the singularity completely swallows the ball (like 天空落とし).
-  04 (Dark Legacy Beam): Distant-goal stadium staging (stage shifted back so the goal sits far downfield); a
-                         massive deep-purple, white-speckled thick beam erupts from the impact point with flying
-                         void shards and hurtles all the way down the pitch toward the distant goal.
+The stomp launches the ball into five spiralling voids. A bicycle kick drives the
+ball off the right shin into the vortex, which erupts into a beam toward goal.
 
 Usage: dark_legacy.py [--dry-run]; then `make mod`."""
 
@@ -45,7 +34,7 @@ def k(seconds):
     return round(seconds * KF)
 
 
-# Key timestamps (seconds) — grand, weighty 50-TP finisher pacing (~7.15 s) with biomechanical stomp, push-off takeoff & whip kick!
+# Cue times in seconds.
 T_LIFT = 0.50           # Pelvis shifts over left foot -> sky-high right knee stomp apex (facing goal +Z)
 T_STOMP = 0.74          # Thunderous stomp slams turf -> post-impact compression + void shockwave blasts ball up
 T_CUT1 = 1.60           # Cut 01: Slow heavy recovery into wide stance; 5 spiralling void swirls fan open
@@ -59,8 +48,13 @@ T_TOEOFF = 3.56         # Right toes leave turf LAST (seamless IK -> FK blend, z
 T_CUT3 = 4.00           # Cut 03: Tight close-up — orbs slam into final merge as thigh accelerates & knee snaps!
 T_COCK = 4.10           # Coiled tight: right heel folded to glutes, left leg elevated
 T_ACCEL = 4.20          # Thigh drives upward FIRST while lower leg lags behind (true proximal-to-distal whip!)
-T_IMPACT = 4.32         # EXACT moment orb merge completes -> rapid knee snap crushes warped space with instep!
-T_PRESSURE = 4.78       # Dramatic 0.46 s hit-stop / pressure hold: boot locked in straining against overloading void!
+T_IMPACT = 4.32
+T_CONTACT = k(T_IMPACT) / KF  # Pose keys snap to whole frames, while the script runs at 60 Hz.
+T_ABSORB = T_CONTACT + 1 / KF
+T_ABSORBED = T_ABSORB + 2 / KF
+T_BURST = T_CONTACT + 2 / KF
+T_BURST_END = T_BURST + 3 / KF
+T_PRESSURE = 4.78
 T_FOLLOW = 4.92         # Violent follow-through blasting boot THROUGH the detonating singularity
 T_CUT4 = 5.02           # Cut 04: Cuts right as the beam ERUPTS directly off his boot while he's still airborne!
 T_HANG = 5.56           # Slow-motion midair recoil pushback right beside the erupting muzzle!
@@ -95,14 +89,14 @@ def ball_path(t):
         rise = ease_out(u, 2.3)
         y = lerp(BALL_REST[1], IMPACT[1] + 2.5, rise)
         return [BALL_REST[0], y, BALL_REST[2]]
-    if t < T_IMPACT:
+    if t < T_CONTACT:
         # Once high overhead (y ~ 34), void gravity pulls the hovering ball cleanly back into IMPACT!
-        u_pull = smooth(span(t, T_CUT3, T_IMPACT))
+        u_pull = smooth(span(t, T_CUT3, T_CONTACT))
         u_ctr = smooth(span(t, T_CUT1 + 0.20, T_CUT2))
         x = lerp(BALL_REST[0], IMPACT[0], u_ctr)
         z = lerp(BALL_REST[2], IMPACT[2], u_ctr)
-        hover = 1.6 * math.sin((t - T_CUT1) * 3.4) * (1.0 - 0.85 * u_pull)
-        tremble = 0.25 * math.sin(t * 78.0) * smooth(span(t, T_CUT3 + 0.15, T_IMPACT))
+        hover = 1.6 * math.sin((t - T_CUT1) * 3.4) * (1.0 - u_pull)
+        tremble = 0.25 * math.sin(t * 78.0) * pulse(t, T_CONTACT - 0.10, 0.06, 0.10)
         y = lerp(IMPACT[1] + 2.5, IMPACT[1], smooth(span(t, T_CUT2, T_CUT3 + 0.15))) + hover + tremble
         return [x + tremble * 0.6, y, z]
     return list(IMPACT)
@@ -114,27 +108,19 @@ def ball_track():
     for f in range(FRAMES):
         t = f / KF
         pos.append(ball_path(t))
+        absorbed = smooth(span(t, T_ABSORB, T_ABSORBED))
         if t < T_STOMP:
             rate = 0.0
         elif t < T_CUT3:
             rate = 540.0
         elif t < T_IMPACT:
-            rate = lerp(540.0, 1400.0, span(t, T_CUT3, T_IMPACT))
+            rate = lerp(540.0, 960.0, span(t, T_CUT3, T_IMPACT))
         else:
-            rate = 2000.0
-        angle = (angle + rate / KF) % 360.0
-        spin.append(author.euler([angle, (angle * 0.45) % 360.0, 0.0]))
-        if t < T_IMPACT - 0.04:
-            # Slight shockwave squash on launch
-            pop = pulse(t, T_STOMP + 0.04, 0.03, 0.12)
-            scale.append([1.0 - 0.15 * pop, 1.0 + 0.28 * pop, 1.0 - 0.15 * pop])
-        elif t < T_IMPACT + 0.12:
-            # Swallowed completely into the black-cored warped space on impact (like 天空落とし!)
-            u = ease_in(span(t, T_IMPACT - 0.04, T_IMPACT + 0.10), 2.2)
-            s = max(0.0, 1.0 - u)
-            scale.append([s, s, s])
-        else:
-            scale.append([0.0, 0.0, 0.0])
+            rate = lerp(180.0, 960.0, smooth(span(t, T_BURST, T_BURST_END)))
+        angle += rate / KF
+        spin.append(author.euler([angle, angle * 0.45, 0.0]))
+        pop = pulse(t, T_STOMP + 0.04, 0.03, 0.12)
+        scale.append(scale3([1.0 - 0.15 * pop, 1.0 + 0.28 * pop, 1.0 - 0.15 * pop], 1.0 - absorbed))
     return pos, spin, scale
 
 
@@ -171,11 +157,11 @@ UPPER_KEYS = [
     (T_CUT3, {"waist": [-86, -14, -6], "chest": [-8, 12, -4], **arms((26, -38, 34), (-14, 26, 40))}),
     (T_COCK, {"waist": [-92, -18, -8], "chest": [-10, 16, -4], **arms((32, -46, 38), (-18, 34, 46))}),
     (T_ACCEL, {"waist": [-88, -4, -4], "chest": [-6, 6, -2], **arms((42, -18, 32), (10, 12, 34))}),
-    (T_IMPACT, {"waist": [-80, 18, 4], "chest": [2, -14, 4], **arms((52, 38, 26), (34, -34, 28))}),
+    (T_IMPACT, {"waist": [-98, 12, 4], "chest": [2, -14, 4], **arms((52, 38, 26), (34, -34, 28))}),
     # Hit-stop pressure hold: torso locked at peak strain against the compressing void singularity!
-    (T_PRESSURE, {"waist": [-79, 20, 5], "chest": [4, -16, 5], **arms((53, 42, 25), (38, -36, 27))}),
-    (T_FOLLOW, {"waist": [-76, 26, 8], "chest": [8, -20, 6], **arms((54, 48, 24), (44, -42, 26))}),
-    (T_CUT4, {"waist": [-78, 26, 8], "chest": [8, -20, 6], **arms((54, 48, 24), (44, -42, 26))}),
+    (T_PRESSURE, {"waist": [-98, 14, 5], "chest": [4, -16, 5], **arms((53, 42, 25), (38, -36, 27))}),
+    (T_FOLLOW, {"waist": [-92, 22, 8], "chest": [8, -20, 6], **arms((54, 48, 24), (44, -42, 26))}),
+    (T_CUT4, {"waist": [-90, 22, 8], "chest": [8, -20, 6], **arms((54, 48, 24), (44, -42, 26))}),
     # Cut 04 slow-motion aerial recoil: held suspended right beside the erupting beam, visibly pushed back by its force!
     (T_HANG, {"waist": [-82, 20, 10], "chest": [10, -14, 8], **arms((44, 34, 30), (36, -30, 34))}),
     # Much slower descent -> staggered forearm -> upper back -> hip absorption with slight sideways roll!
@@ -196,9 +182,7 @@ STOMP_LEG_KEYS = [
 ]
 
 
-# True biomechanical proximal-to-distal whip bicycle kick + staggered back-landing (waist-local Euler degrees).
-# Left leg (+X) spreads outward with +Z; Right leg (-X) spreads outward with -Z; -X swings thigh forward/up;
-# leg2 +X bends knee naturally backward; leg3 +X points toes firmly for instep contact.
+# Waist-local angles. Positive X bends the knee and points the toes.
 BIKE_LEG_KEYS = [
     # Takeoff push-off: left knee drives explosively skyward while right leg extends off the turf LAST!
     (T_LEAP, {
@@ -221,26 +205,24 @@ BIKE_LEG_KEYS = [
     # Acceleration (T_ACCEL): drive RIGHT THIGH upward FIRST while lower leg LAGS tightly bent behind!
     (T_ACCEL, {
         "leg1L": [ 12, 0, 14], "leg2L": [30, 0, 0], "leg3L": [38, 0, 0],
-        "leg1R": [-46, 0, -12], "leg2R": [112, 0, 0], "leg3R": [66, 0, 0],
+        "leg1R": [-46, -12, -12], "leg2R": [112, 0, 0], "leg3R": [66, 0, 0],
     }),
-    # Snap & Contact (T_IMPACT): rapid knee snap, firm instep, slight athletic knee bend (+16°)!
+    # Extend the shin toward goal with the toes trailing clear of the ball.
     (T_IMPACT, {
         "leg1L": [ 32, 0, 12], "leg2L": [22, 0, 0], "leg3L": [34, 0, 0],
-        "leg1R": [-86, 0, -8],  "leg2R": [16, 0, 0], "leg3R": [72, 0, 0],
+        "leg1R": [-72, -20, -8], "leg2R": [12, 0, 0], "leg3R": [72, 0, 0],
     }),
-    # Hit-stop pressure hold (T_IMPACT -> T_PRESSURE): boot stays pressed firmly INTO the overloading void!
     (T_PRESSURE, {
         "leg1L": [ 34, 0, 12], "leg2L": [24, 0, 0], "leg3L": [32, 0, 0],
-        "leg1R": [-92, 0, -8],  "leg2R": [15, 0, 0], "leg3R": [72, 0, 0],
+        "leg1R": [-77, -20, -8], "leg2R": [11, 0, 0], "leg3R": [72, 0, 0],
     }),
-    # Follow-through (T_FOLLOW -> T_HANG): blast right kicking leg straight through at the erupting beam muzzle!
     (T_FOLLOW, {
         "leg1L": [ 34, 0, 12], "leg2L": [24, 0, 0], "leg3L": [30, 0, 0],
-        "leg1R": [-114, 0, -6], "leg2R": [18, 0, 0], "leg3R": [68, 0, 0],
+        "leg1R": [-109, -12, -6], "leg2R": [14, 0, 0], "leg3R": [68, 0, 0],
     }),
     (T_CUT4, {
         "leg1L": [ 32, 0, 12], "leg2L": [26, 0, 0], "leg3L": [28, 0, 0],
-        "leg1R": [-116, 0, -6], "leg2R": [20, 0, 0], "leg3R": [66, 0, 0],
+        "leg1R": [-114, 0, -6], "leg2R": [16, 0, 0], "leg3R": [66, 0, 0],
     }),
     (T_HANG, {
         "leg1L": [ 14, 0, 12], "leg2L": [40, 0, 0], "leg3L": [26, 0, 0],
@@ -305,15 +287,17 @@ def player_track(body_nodes):
         for f in range(k(T_LEAP), FRAMES):
             joints[name]["r"][f] = author.mul3(author.euler(values[f]), node_r)
 
-    # Auto-align aerial_root (with root yaw = 180°, back to the goal +Z!) so the FK right boot strikes DEAD-CENTER
-    # on IMPACT driving directly toward the goal (+Z) on ALL 3 body types (M/L/S!)
-    f_imp = k(T_IMPACT)
-    joints["root"]["t"][f_imp] = [0.0, 0.0, 0.0]
-    joints["root"]["r"][f_imp] = kit.yaw(180.0)
-    joints["waist"]["t"][f_imp] = [0.0, rig["waist_y"], 0.0]
-    foot_rel_imp = kit.world_point(joints, ["leg3R", "leg2R", "leg1R", "waist", "root"], f_imp, (0.0, -1.2 * scale, 1.0 * scale))
-    aerial_root = sub3(IMPACT, foot_rel_imp)
-    aerial_root[1] = max(aerial_root[1], 14.5)
+    # The ball center sits one radius in front of the sock, in shin-local coordinates.
+    shin = ["leg2R", "leg1R", "waist"]
+    shin_length = -joints["leg3R"]["t"][0][1]
+    ball_radius = 2.0
+    ball_center = [0.15, -0.65 * shin_length, 0.55 + ball_radius]
+
+    def strike_root(f):
+        offset = kit.world_point(joints, shin, f, ball_center)
+        return sub3(IMPACT, kit.apply3(offset, kit.yaw(180.0)))
+
+    aerial_root = strike_root(k(T_IMPACT))
 
     for f in range(FRAMES):
         t = f / KF
@@ -352,9 +336,8 @@ def player_track(body_nodes):
             u = span(t, T_COMPRESS, T_TOEOFF)
             root_t = [0.0, lerp(0.0, 2.4 * scale, ease_in(u, 1.8)), lerp(1.2, 2.2, u)]
             waist_dy = lerp(-4.8 * scale, 0.4 * scale, ease_out(u, 1.6))
-        elif t < T_IMPACT:
-            # True ballistic parabola from T_TOEOFF peaking cleanly right at T_IMPACT!
-            u = span(t, T_TOEOFF, T_IMPACT)
+        elif t < T_CONTACT:
+            u = span(t, T_TOEOFF, T_CONTACT)
             y0 = 2.4 * scale
             root_t = [
                 lerp(0.0, aerial_root[0], ease_out(u, 1.5)),
@@ -368,7 +351,8 @@ def player_track(body_nodes):
             amp = lerp(0.32, 0.52, u_p)
             tx = amp * math.sin(t * 115.0)
             ty = amp * 0.85 * math.cos(t * 140.0)
-            root_t = add3(aerial_root, [tx, -0.25 * u_p + ty, -0.8 * u_p])
+            strain = add3(aerial_root, [tx, -0.25 * u_p + ty, -0.8 * u_p])
+            root_t = lerp3(strike_root(f), strain, smooth(span(t, T_BURST, T_BURST_END)))
             waist_dy = 0.0
         elif t < T_CUT4:
             # Violent release through follow-through right as the singularity detonates into Cut 04!
@@ -524,22 +508,22 @@ def camera_at(t):
     if t < T_CUT3:
         # Cut 02 (Panel 3): Slightly wider dynamic 3/4 shot framing full takeoff, back-to-goal flip & converging orbs!
         u = span(t, T_CUT2, T_CUT3)
-        eye = [lerp(48.0, 42.0, smooth(u)), lerp(14.0, 24.0, smooth(u)), lerp(18.0, 16.0, u)]
-        return eye, [0.0, lerp(15.0, 27.0, ease_out(u, 1.5)), 2.0]
+        eye = [lerp(51.0, 44.0, smooth(u)), lerp(15.0, 24.0, smooth(u)), lerp(45.0, 28.0, u)]
+        return eye, [0.0, lerp(19.0, 26.5, ease_out(u, 1.5)), 0.0]
 
     if t < T_CUT4:
-        # Cut 03 (Panel 4): Slightly wider bicycle-kick framing so full inverted body, boot & warped explosion read cleanly!
+        # Side view keeps the shin and ball in silhouette.
         push = ease_in(span(t, T_CUT3, T_IMPACT), 1.8)
         hold_u = smooth(span(t, T_IMPACT, T_CUT4))
-        punch = pulse(t, T_IMPACT + 0.02, 0.02, 0.24)
-        j = kit.shake(t * KF, T_IMPACT * KF, 4.8, decay=2.4, length=16)
+        punch = pulse(t, T_BURST + 0.02, 0.02, 0.24)
+        j = kit.shake(t * KF, T_BURST * KF, 3.2, decay=2.4, length=16)
         # Rising pressure-overload camera tremor during the hold right before the beam erupts!
         p_amp = 1.45 * ease_in(span(t, T_IMPACT + 0.14, T_CUT4), 1.4)
         pj = [p_amp * math.sin(t * 92.0), p_amp * 0.8 * math.cos(t * 118.0), p_amp * 0.6 * math.sin(t * 78.0)]
-        eye = [lerp(45.0, 38.0, push) - 2.4 * punch - 2.8 * hold_u + j[0] + pj[0],
-               lerp(25.0, 29.0, push) + 1.0 * hold_u + j[1] + pj[1],
-               lerp(25.0, 21.0, push) - 1.4 * punch - 1.4 * hold_u + j[2] + pj[2]]
-        return eye, [0.0, lerp(25.0, 28.5, push) + 0.35 * (j[1] + pj[1]), 3.0]
+        eye = [lerp(46.0, 40.0, push) - 2.4 * punch - 2.8 * hold_u + j[0] + pj[0],
+               lerp(23.0, 19.0, push) + 1.0 * hold_u + j[1] + pj[1],
+               lerp(-4.0, 3.0, push) - 1.4 * punch - 1.4 * hold_u + j[2] + pj[2]]
+        return eye, [0.0, lerp(25.5, 28.0, push) + 0.35 * (j[1] + pj[1]), 4.0]
 
     # Cut 04 (Panel 5): Opens tightly framing Kabeyama STILL SUSPENDED AT THE MUZZLE as the dark 3D beam blasts
     # directly off his kicking boot and blows him backward in slow-motion, then dollies forward with the roaring beam!
@@ -780,29 +764,12 @@ def swirl_arch_pos(i):
 
 
 def swirl_sweep_pos(i, u):
-    """Panel 3 curving cascade: all 5 swirls arc cleanly BEHIND & OVER the player's body (zero phasing!) into IMPACT."""
-    stagger = i * 0.075
-    p = clamp01_local((u - stagger * 0.45) / (1.0 - stagger * 0.45))
+    # Stagger the approach along the arch so the five cores stay separate in profile.
+    p = span(u, 0.065 * i, 1.0)
+    p = lerp(p, ease_out(p, 2), smooth(span(u, 0.55, 0.96)))
     start = swirl_arch_pos(i)
-    # Control point sweeps wide & HIGH above/behind the inverting player (never through torso at y~18, z~0!)
-    side = -1.0 if i < 2 else (1.0 if i > 2 else -0.45)
-    ctrl = [side * (24.0 - 4.0 * abs(i - 2)), 36.0 + 3.5 * abs(i - 2), -14.0 + 2.0 * i]
-    inv = 1.0 - p
-    x = inv * inv * start[0] + 2.0 * inv * p * ctrl[0] + p * p * IMPACT[0]
-    y = inv * inv * start[1] + 2.0 * inv * p * ctrl[1] + p * p * IMPACT[1]
-    z = inv * inv * start[2] + 2.0 * inv * p * ctrl[2] + p * p * IMPACT[2]
-    # Tight inward spiral right around IMPACT (well above player torso!)
-    if p > 0.62:
-        sp = (p - 0.62) / 0.38
-        ang = i * 1.2566 + sp * 4.2
-        rad = 6.5 * (1.0 - sp)
-        x += rad * math.cos(ang)
-        y += abs(rad * math.sin(ang)) * 0.8 + 1.5 * (1.0 - sp)
-    return [x, y, z]
-
-
-def clamp01_local(v):
-    return 0.0 if v < 0.0 else (1.0 if v > 1.0 else v)
+    control = [start[0] * 0.85, 30.0 + 4.0 * i, -24.0 + 2.0 * i]
+    return lerp3(lerp3(start, control, p), lerp3(control, IMPACT, p), p)
 
 
 def void_swirls_effect(eyes):
@@ -874,8 +841,8 @@ def void_swirls_effect(eyes):
                     u_sw = ease_in(u_raw, 1.35)
                     pos = swirl_sweep_pos(i, u_sw)
                     prev = swirl_sweep_pos(i, max(0.0, u_sw - 0.14))
-                    merge_fade = 1.0 - smooth(span(u_raw, 0.84, 1.0))
-                    sz = lerp(13.8, 5.0, ease_in(u_raw, 1.6))
+                    merge_fade = 1.0 - smooth(span(u_raw, 0.82, 0.98))
+                    sz = lerp(13.8, 4.0, ease_out(u_raw, 1.4))
                     alpha = 29 * merge_fade
                     if u_sw > 0.04 and merge_fade > 0.05:
                         seg = sub3(pos, prev)
@@ -900,11 +867,6 @@ def warped_space_effect(eyes):
     warp_core = Part("warp_core", "dl_warped_core", square(1.0), 41)
     plane_a = Part("warp_pla", "dl_swirl", square(1.0), 42)
     plane_b = Part("warp_plb", "dl_swirl", square(1.0), 43)
-    # 8 jagged 3D dark-purple warped-space tendrils radiating wildly around the singularity (Panel 4!)
-    tendril_dirs = [
-        (0.0, 0.0, 22.0), (0.0, 48.0, 68.0), (0.0, 95.0, 118.0), (0.0, 140.0, 162.0),
-        (0.0, 190.0, -142.0), (0.0, 235.0, -96.0), (0.0, 285.0, -48.0), (0.0, 328.0, -16.0),
-    ]
     tendrils = [
         Part(f"tend{i}", "dl_tendril",
              tendril_polygons(length=1.0, width=0.22 + 0.04 * (i % 2), segs=6,
@@ -917,123 +879,86 @@ def warped_space_effect(eyes):
     imp_ring2 = Part("impr2", "dl_shock_ring", square(1.0), 54)
     imp_flash = Part("impfl", "dl_glow", square(1.0, (1.0, 0.90, 1.0)), 55)
     implodes = [Part(f"impl{i}", "dl_shard", square(1.0), 56 + (i % 4)) for i in range(10)]
-    # Explosive radial anime hit-spark rays & 4-point impact flash stars bursting outward on T_IMPACT!
     rays = [Part(f"iray{i}", "dl_tendril", strip((1.0, 0.94, 1.0) if i % 2 == 0 else (0.78, 0.62, 1.0)),
                  60 + (i % 4)) for i in range(10)]
     istars = [Part(f"istar{i}", "dl_star", square(1.0), 60 + (i % 4)) for i in range(8)]
 
-    # Warped space builds rapidly as the 5 orbs collide in Cut 03, reaching full evil fusion at the EXACT beat T_IMPACT!
-    t_warp_start = T_CUT3 - 0.02
-    for f in range(FRAMES):
+    for f in range(k(T_CUT3), k(T_CUT4) + 1):
         t = f / KF
         eye = eyes[f]
-        if t < t_warp_start or f > k(T_CUT4):
+        fuse = smooth(span(t, T_CUT3, T_CONTACT))
+        impact = pulse(t, T_CONTACT + 1 / KF, 2 / KF, 0.32)
+        overload = smooth(span(t, T_PRESSURE, T_CUT4))
+        energy = max(impact, overload)
+
+        # Project the blast behind the player along the sightline to the ball.
+        to_eye = kit.unit(sub3(eye, IMPACT))
+        center = sub3(IMPACT, scale3(to_eye, 12.0))
+        facing = kit.billboard(center, eye)
+        right, up = facing[:3], facing[3:6]
+
+        def radial(angle, radius=1.0):
+            return add3(scale3(right, radius * math.cos(angle)), scale3(up, radius * math.sin(angle)))
+
+        core_sz = lerp(4.0, 10.0, fuse) + 42.0 * impact + 34.0 * overload
+        core_sz += 12.0 * smooth(span(t, T_CONTACT, T_BURST))
+        spin = (t - T_CUT3) * 210.0 + 180.0 * overload
+        warp_veil.billboard(f, sub3(center, scale3(to_eye, 3.0)), eye, core_sz * 2.0, 18 * fuse)
+        warp_core.billboard(f, center, eye, core_sz, 29 * fuse, -spin)
+        for plane, tilt, scale, turn in [(plane_a, 12, 1.16, spin), (plane_b, -15, 0.86, -1.4 * spin)]:
+            rotation = author.mul3(author.euler([tilt, 0, turn]), facing)
+            plane.show(f, center, rotation, [core_sz * scale] * 2 + [1.0], 8 * fuse + 14 * energy)
+
+        for i, part in enumerate(tendrils):
+            ripple = 9.0 * math.sin(23.0 * t + i * 1.3)
+            rotation = kit.billboard(center, eye, 45.0 * i + 0.4 * spin + ripple)
+            length = (14.0 + 30.0 * energy) * (1.0 + 0.16 * math.sin(t * 19.0 + i * 2.1))
+            part.show(f, center, rotation, [10.0 + 9.0 * energy, length, 10.0], 29 * energy)
+
+        if t < T_CONTACT:
+            for i, part in enumerate(implodes):
+                age = span(t, T_CUT3 + (i % 4) / KF, T_CONTACT)
+                angle = i * 2.39996 + 1.4 * age
+                radius = lerp(22.0, 3.0, ease_in(age))
+                pos = add3(center, radial(angle, radius))
+                part.billboard(f, pos, eye, 2.5, 17 * math.sin(math.pi * age), math.degrees(angle) + 90.0)
             continue
 
-        fuse = ease_in(span(t, t_warp_start, T_IMPACT), 1.35)
-        swallow = smooth(span(t, T_IMPACT - 0.05, T_IMPACT + 0.06))
-        imp_spike = pulse(t, T_IMPACT + 0.04, 0.03, 0.30)
-        # Rising pressure overload during the hit-stop hold (T_IMPACT -> T_CUT4): core compresses then SWELLS HUGE!
-        press_u = span(t, T_IMPACT, T_CUT4)
-        overload = ease_in(press_u, 1.55)
-        post_fade = 1.0
+        # Two outward waves, one on contact and one as the beam fires.
+        wave = span(t, T_CONTACT, T_PRESSURE)
+        release = span(t, T_PRESSURE, T_CUT4)
+        age = release if t >= T_PRESSURE else wave
+        fade = 1.0 - age
+        travel = ease_out(age, 2.3)
+        for i, part in enumerate(implodes):
+            angle = i * math.tau / len(implodes) + 0.18 * (i % 3) + release
+            radius = 6.0 + (38.0 + 5.0 * ((i * 7) % 5)) * travel
+            pos = add3(center, radial(angle, radius))
+            part.billboard(f, pos, eye, lerp(7.0, 2.6, age), 29 * fade, math.degrees(angle) + 240.0 * age)
 
-        throb = 1.0 + (0.12 + 0.14 * overload) * math.sin(t * (28.0 + 36.0 * overload)) + 0.06 * math.cos(t * 46.0)
-        # Brief crush pinch on T_IMPACT, then massive unstable swelling up to critical mass at T_CUT4!
-        pinch = 1.0 - 0.22 * pulse(t, T_IMPACT + 0.06, 0.05, 0.16) + 0.65 * overload
-        core_sz = lerp(6.0, 22.0, fuse) * throb * lerp(1.0, 1.35, swallow) * pinch
-        trem_pos = add3(IMPACT, [0.85 * overload * math.sin(t * 110.0),
-                                 0.85 * overload * math.cos(t * 135.0), 0.0]) if t >= T_IMPACT else IMPACT
-        if t < T_CUT4:
-            # Dark sinister void backdrop glow behind the warped space
-            warp_veil.billboard(f, sub3(trem_pos, scale3(kit.unit(sub3(eye, trem_pos)), 2.5)),
-                                eye, core_sz * (2.15 + 0.70 * max(imp_spike, overload)), 26 * fuse * post_fade, 30.0 * t)
-        warp_core.billboard(f, trem_pos, eye, core_sz, 29 * fuse * post_fade, -195.0 * (t - T_CUT3) - 240.0 * overload)
+        for i, part in enumerate(rays):
+            angle = i * math.tau / len(rays) + 0.12 * (i % 2) + release
+            direction = radial(angle)
+            start = add3(center, scale3(direction, lerp(5.0, 29.0, travel)))
+            length = lerp(30.0, 48.0 + 9.0 * (i % 3), travel)
+            part.show(f, start, kit.ribbon(start, add3(start, direction), eye),
+                      [lerp(7.0, 1.8, age), length, 1.0], 29 * fade)
 
-        # Two tilted 3D counter-rotating vortex planes give true volumetric depth to the warped space!
-        rot_a = author.euler([28.0 + 18.0 * math.sin(t * 5.0), 35.0 * (t - T_CUT3), 240.0 * (t - T_CUT3) + 280.0 * overload])
-        rot_b = author.euler([-34.0 + 14.0 * math.cos(t * 6.0), -42.0 * (t - T_CUT3) + 65.0, -290.0 * (t - T_CUT3) - 320.0 * overload])
-        plane_a.show(f, trem_pos, rot_a, [core_sz * 1.18, core_sz * 1.18, 1.0], 25 * fuse * post_fade)
-        plane_b.show(f, trem_pos, rot_b, [core_sz * 0.96, core_sz * 0.96, 1.0], 23 * fuse * post_fade)
+        for i, part in enumerate(istars):
+            angle = i * math.tau / len(istars) + 0.39 + release
+            radius = lerp(8.0, 42.0 + 10.0 * (i % 2), travel)
+            pos = add3(center, radial(angle, radius))
+            part.billboard(f, pos, eye, lerp(15.0, 4.5, age), 29 * fade, 180.0 * age + i * 30.0)
 
-        # 8 writhing jagged dark-purple & black warped-space tendrils violently spiking outward on T_IMPACT & overload!
-        for i, part in enumerate(tendrils):
-            rx, ry, rz = tendril_dirs[i]
-            wiggle = (18.0 + 14.0 * overload) * math.sin(t * (18.0 + 16.0 * overload) + i * 1.3)
-            r_t = author.euler([rx + wiggle * 0.6, ry + 65.0 * (t - T_CUT3), rz + wiggle])
-            boost = 1.0 + 0.65 * max(imp_spike, overload)
-            t_len = lerp(7.0, 23.0, fuse) * (0.82 + 0.25 * math.sin(t * 19.0 + i * 2.1)) * boost
-            t_wid = lerp(7.0, 17.0, fuse) * (1.0 + 0.35 * max(imp_spike, overload))
-            part.show(f, trem_pos, r_t, [t_wid, t_len, t_wid], 28 * fuse * post_fade)
-
-        to_eye = kit.unit(sub3(eye, trem_pos))
-        right = kit.unit(kit.cross([0.0, 1.0, 0.0], to_eye))
-        up = kit.cross(to_eye, right)
-
-        # Pre-impact: void shards sucked inward; AT T_IMPACT: supersonic outward shrapnel burst + overload sparks!
-        if t < T_IMPACT:
-            for i, part in enumerate(implodes):
-                cycle = 0.34 + 0.04 * (i % 3)
-                age = ((t - T_CUT3) / cycle + i / len(implodes)) % 1.0
-                ang = i * 2.39996 + 2.6 * age
-                rad = (22.0 + 5.0 * math.sin(i * 1.9)) * ((1.0 - age) ** 1.45) + 2.0
-                pos = add3(IMPACT, add3(scale3(right, math.cos(ang) * rad), scale3(up, math.sin(ang) * rad)))
-                part.billboard(f, pos, eye, (2.2 + 2.4 * (1.0 - age)) * fuse, 28 * math.sin(math.pi * age) * fuse,
-                               math.degrees(ang) + 90.0)
-        else:
-            # Two waves during the 0.70 s hold: primary boot-impact detonation (0..0.44 s), then critical-mass flare!
-            u_b = span(t, T_IMPACT, T_IMPACT + 0.44)
-            u_b2 = span(t, T_IMPACT + 0.36, T_CUT4 + 0.02)
-            for i, part in enumerate(implodes):
-                wave = u_b if (u_b < 1.0 or i % 2 == 0) else u_b2
-                ang = i * 0.6283 + 0.18 * (i % 3) + (0.35 if wave is u_b2 else 0.0)
-                z_bias = 0.45 * math.sin(i * 2.1)
-                dir3 = kit.unit(add3(add3(scale3(right, math.cos(ang)), scale3(up, math.sin(ang))), scale3(to_eye, z_bias)))
-                spd = 38.0 + 20.0 * ((i * 7) % 5) / 4.0
-                rad = 2.5 + spd * ease_out(wave, 2.3)
-                pos = add3(trem_pos, scale3(dir3, rad))
-                sz = lerp(5.8, 2.6, wave) * (1.18 if i % 2 == 0 else 0.92)
-                part.billboard(f, pos, eye, sz, 29 * (1.0 - wave) ** 0.85, math.degrees(ang) + 240.0 * wave)
-
-            # 10 razor-sharp radial anime hit-spark blast rays exploding on T_IMPACT & pulsing on pressure overload!
-            for i, part in enumerate(rays):
-                u_r = u_b if u_b < 0.92 else span(t, T_PRESSURE - 0.08, T_CUT4 + 0.04)
-                ang = i * (2.0 * math.pi / len(rays)) + 0.12 * (i % 2) + (0.28 if u_b >= 0.92 else 0.0)
-                z_bias = 0.30 * math.cos(i * 1.7)
-                dir3 = kit.unit(add3(add3(scale3(right, math.cos(ang)), scale3(up, math.sin(ang))), scale3(to_eye, z_bias)))
-                r_in = lerp(2.0, 24.0, ease_out(u_r, 1.8))
-                r_out = lerp(18.0, 62.0 + 14.0 * (i % 3), ease_out(u_r, 2.6))
-                p0 = add3(trem_pos, scale3(dir3, r_in))
-                p1 = add3(trem_pos, scale3(dir3, r_out))
-                seg_len = max(1.0, r_out - r_in)
-                wid = lerp(6.4, 1.8, u_r) * (1.2 if i % 2 == 0 else 0.85)
-                part.show(f, p0, kit.ribbon(p0, p1, eye), [wid, seg_len, 1.0], 29 * (1.0 - u_r) ** 0.95)
-
-            # 8 blazing 4-point impact burst stars snapping outward across the impact zone!
-            for i, part in enumerate(istars):
-                u_s = u_b if u_b < 0.92 else u_b2
-                ang = i * (2.0 * math.pi / len(istars)) + 0.39 + (0.25 if u_b >= 0.92 else 0.0)
-                rad = lerp(5.0, 42.0 + 10.0 * (i % 2), ease_out(u_s, 2.5))
-                pos = add3(trem_pos, add3(scale3(right, math.cos(ang) * rad), scale3(up, math.sin(ang) * rad)))
-                tw = 0.75 + 0.25 * math.sin(t * 52.0 + i * 1.5)
-                part.billboard(f, pos, eye, lerp(13.5, 4.5, u_s) * tw, 29 * (1.0 - u_s) ** 0.9, 180.0 * u_s + i * 30.0)
-
-        # Blinding detonation flash + triple multi-axis 3D shockwave rings on T_IMPACT & critical-mass overload!
-        if T_IMPACT <= t <= T_IMPACT + 0.44:
-            u = span(t, T_IMPACT, T_IMPACT + 0.44)
-            imp_ring0.billboard(f, trem_pos, eye, lerp(8.0, 74.0, ease_out(u, 2.4)), 29 * (1.0 - u) ** 0.95, 160.0 * u)
-            imp_ring1.show(f, trem_pos, author.euler([55.0, 25.0, 180.0 * u]),
-                           [lerp(10.0, 82.0, ease_out(u, 2.3))] * 2 + [1.0], 29 * (1.0 - u) ** 1.0)
-            imp_flash.billboard(f, trem_pos, eye, lerp(56.0, 18.0, ease_out(u, 1.6)), 29 * (1.0 - u) ** 1.15, -95.0 * u)
-        elif t > T_IMPACT + 0.44:
-            # Final critical-mass overload flash building right into Cut 04 beam eruption!
-            u_ov = span(t, T_IMPACT + 0.44, T_CUT4)
-            imp_ring0.billboard(f, trem_pos, eye, lerp(10.0, 72.0, ease_out(u_ov, 2.0)), 29 * (1.0 - 0.35 * u_ov), -190.0 * u_ov)
-            imp_flash.billboard(f, trem_pos, eye, lerp(18.0, 62.0, ease_in(u_ov, 1.4)), 29 * smooth(u_ov), 120.0 * u_ov)
-        if T_IMPACT + 0.05 <= t <= T_IMPACT + 0.56:
-            u2 = span(t, T_IMPACT + 0.05, T_IMPACT + 0.56)
-            imp_ring2.show(f, trem_pos, author.euler([-48.0, -35.0, -170.0 * u2]),
-                           [lerp(8.0, 78.0, ease_out(u2, 2.1))] * 2 + [1.0], 28 * (1.0 - u2))
+        imp_flash.billboard(f, center, eye, lerp(64.0, 16.0, travel), 29 * max(fade ** 2, overload))
+        for i, ring in enumerate((imp_ring0, imp_ring1, imp_ring2)):
+            if f < k(T_CONTACT) + i:
+                continue
+            ring_age = span(t, T_CONTACT + i / KF, T_PRESSURE + i / KF)
+            size = lerp(12.0, 86.0, ease_out(ring_age, 2.4))
+            tilt = [0, 15, -15][i]
+            rotation = author.mul3(author.euler([tilt, 0, 145.0 * ring_age + i * 65.0]), facing)
+            ring.show(f, center, rotation, [size, size, 1.0], 29 * (1.0 - ring_age))
 
     return ([warp_veil, warp_core, plane_a, plane_b] + tendrils
             + [imp_ring0, imp_ring1, imp_ring2, imp_flash] + implodes + rays + istars)
@@ -1220,8 +1145,15 @@ def void_beam_effect(eyes):
 
 # ---------------------------------------------------------------- build effect, motion, ball & camera pacs
 
+def clip_table(ranges):
+    # Cut to the existing beam shot one key after the ball disappears.
+    duration = k(T_ABSORBED) + 1 - k(T_CUT3)
+    return kit.clip_table([(name, start, min(end, start + duration) if name.startswith("03_") else end)
+                           for name, start, end in ranges], SPEED)
+
+
 def clips(suffix):
-    return kit.clip_table([(f"{nn}_{suffix}", start, end) for nn, start, end in CUTS], SPEED)
+    return clip_table([(f"{nn}_{suffix}", start, end) for nn, start, end in CUTS])
 
 
 def effect_files(code, parts, active_cuts):
@@ -1280,7 +1212,7 @@ def effect_files(code, parts, active_cuts):
     uv_anim = (nsbta.encode({"format": "nsbta", "version": 1,
                              "anims": [{"name": name, "frames": n_frames, "flag": 1, "mode": 3, "materials": ta_mats}]})
                if ta_mats else b"")
-    ctb = kit.clip_table(ctb_ranges, SPEED)
+    ctb = clip_table(ctb_ranges)
     return model, motion, fades, uv_anim, ctb
 
 
@@ -1316,7 +1248,7 @@ def build_motion_pacs():
     kit.write_pac(cmr_dir, [
         ("00.nsbmd", (cam_src / "00.nsbmd").read_bytes()),
         ("01.nsbca", kit.camera_nsbca(cam_nodes, CUTS, lambda f: camera_at(f / KF), lambda f: camera_roll(f / KF))),
-        ("02.ctb", kit.clip_table(cam_ranges, SPEED)),
+        ("02.ctb", clip_table(cam_ranges)),
     ])
     kit.add_pack_entries(DATA / "model" / "pac" / "cmr" / "pack.json", [{"code": ACT * 100, "file": cmr_dir.name}])
 

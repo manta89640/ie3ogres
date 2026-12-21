@@ -21,6 +21,7 @@ import math
 
 import fire_hashira_art as art
 import hissatsu_kit as kit
+import stroke_head
 import teach_move as teach
 from hissatsu_kit import (
     DATA,
@@ -1046,7 +1047,10 @@ def build_effect_pacs(ref_df_joints, bal_pos):
                 sc=[1.22, 1.45, max(0.06, z_scale * 0.96)],
                 alpha=29.0 * u_fade,
             )
-            # 4 towering 3D calligraphic fire fins erupting sequentially down the grass path!
+            front = [0.0, 3.2, lerp(1.8, pillar_z, u_go)]
+            strength = smooth(span(u_go, 0.0, 0.3)) * (1.0 - smooth(span(t, T_SURGE_END, T_ERUPT)))
+            e1["surge_head"].show(f, front, rot=kit.billboard(front, eye), alpha=31 * strength)
+
             for idx in range(4):
                 frac = (idx + 0.45) / 4.0
                 cz = lerp(3.8, pillar_z - 2.0, frac)
@@ -1225,6 +1229,7 @@ def build_effect_pacs(ref_df_joints, bal_pos):
         if is_sb:
             bp = bal_pos[f]
             if T_CUT1 <= t < T_SB_HIT:
+                e2["shot_head"].show(f, bp, rot=kit.billboard(bp, eye), alpha=31)
                 e2["sb_shot"].show(
                     f, bp,
                     rot=author.euler([0.0, 0.0, (t * 560.0) % 360.0]),

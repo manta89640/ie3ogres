@@ -116,7 +116,7 @@ function 1, 4097 {
             play_effect_clip 3, "03_ef", 2 &
             op_3048 "03_cm" &
         }
-        at_frame 30 {
+        at_frame 32 {
             play_se 2, 4 &
         }
         at_frame 34 {
@@ -140,7 +140,7 @@ function 1, 4097 {
         at_frame 4 {
             play_se 2, 5 &
         }
-        at_frame 37 {
+        at_frame 68 {
             play_se 2, 6 &
         }
     }
@@ -157,15 +157,12 @@ function 1, 4097 {
             op_3081 0, 1 &
         }
         at_frame 0 {
-            play_se 2, 9 &
+            play_se 2, 10 &
         }
         at_frame 36 {
             move_sprite 1, 48, 157, 10
         }
-        at_frame 38 {
-            play_se 2, 10 &
-        }
-        at_frame 43 {
+        at_frame 41 {
             play_se 2, 11 &
         }
     }

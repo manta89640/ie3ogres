@@ -4248,7 +4248,7 @@ FUN_ov1_020c05b0: ; 0x020C05B0
 	bl FUN_ov1_020bffd4
 	ldr r1, [r5, #4]
 	ldr r0, _020C05DC ; =0x020AF81C
-	bl FUN_02044de0
+	bl _ZN11CPlayLoader18startQueuedScriptsEP14CScreenManager
 	ldr r0, _020C05E0 ; =0x020EAAD8
 	str r4, [r0]
 	ldmfd sp!, {r3, r4, r5, pc}

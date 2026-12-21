@@ -258,7 +258,7 @@
 .public _ZN9CUtilGame17getSetPieceStateBEv
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN9CUtilGame18getThinkUnitBySlotEi
-.public FUN_02044de0
+.public _ZN11CPlayLoader18startQueuedScriptsEP14CScreenManager
 .public _ZN9CUtilGame18getEventReplayFlagEv
 .public _ZN9CUtilGame17setMatchPlayStateEh
 .public _ZN11AudioPlayer12FUN_0202c314Eill

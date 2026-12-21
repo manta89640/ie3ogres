@@ -70,10 +70,10 @@ function 1, 4097 {
             play_effect_clip 3, "01_ef", 2 &
             op_3048 "01_cm" &
         }
-        at_frame 10 {
+        at_frame 12 {
             play_se 2, 1 &
         }
-        at_frame 26 {
+        at_frame 28 {
             play_se 2, 2 &
         }
     }
@@ -92,11 +92,8 @@ function 1, 4097 {
         at_frame 1 {
             play_se 2, 3 &
         }
-        at_frame 20 {
+        at_frame 27 {
             play_se 2, 4 &
-        }
-        at_frame 47 {
-            play_se 2, 5 &
         }
         at_frame 48 {
             set_effect_mode 0, 4 &
@@ -107,14 +104,11 @@ function 1, 4097 {
         at_frame 48 {
             op_3077 1 &
         }
-        at_frame 53 {
-            play_se 2, 3 &
+        at_frame 49 {
+            play_se 2, 5 &
         }
-        at_frame 67 {
-            play_se 2, 10 &
-        }
-        at_frame 68 {
-            play_se 2, 9 &
+        at_frame 69 {
+            play_se 2, 6 &
         }
     }
     timeline 0 {
@@ -128,17 +122,14 @@ function 1, 4097 {
             op_3048 "03_cm" &
             set_effect_mode 0, 0 &
         }
-        at_frame 0 {
-            play_se 2, 6 &
-        }
-        at_frame 59 {
-            play_se 2, 8 &
+        at_frame 1 {
+            play_se 2, 7 &
         }
         at_frame 60 {
             op_3077 1 &
         }
         at_frame 61 {
-            play_se 2, 7 &
+            play_se 2, 8 &
         }
     }
     timeline 0 {
@@ -151,11 +142,11 @@ function 1, 4097 {
             play_effect_clip 3, "04_ef", 2 &
             op_3048 "04_cm" &
         }
-        at_frame 16 {
+        at_frame 18 {
             play_se 2, 9 &
         }
-        at_frame 34 {
-            play_se 2, 9 &
+        at_frame 36 {
+            play_se 2, 10 &
         }
     }
     timeline 0 {
@@ -171,11 +162,14 @@ function 1, 4097 {
         at_frame 16 {
             move_sprite 0, -104, 162, 18
         }
-        at_frame 20 {
-            play_se 2, 3 &
-        }
-        at_frame 28 {
+        at_frame 29 {
             play_se 2, 11 &
+        }
+        at_frame 36 {
+            play_se 2, 12 &
+        }
+        at_frame 81 {
+            play_se 2, 13 &
         }
         at_frame L5 {
             fade_out 1

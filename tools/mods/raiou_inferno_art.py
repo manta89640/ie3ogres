@@ -5,6 +5,8 @@ import struct
 import zlib
 from pathlib import Path
 
+from PIL import Image
+
 import hissatsu_kit as kit
 import kaen_ippitsu_art as ki_art
 import raion_art as r_art
@@ -12,7 +14,7 @@ from hissatsu_kit import DATA, add3, clamp01, cross, dot, lerp, lerp3, scale3, s
 from nitro import effectmodel as em
 
 
-# ---------------------------------------------------------------- Extra Plasma & Cloud Textures
+# ---------------------------------------------------------------- Plasma and storm textures
 
 PAL_PLASMA = [
     (0, 0, 0),
@@ -25,66 +27,86 @@ PAL_PLASMA = [
     (255, 255, 255),   # pure white flash
 ]
 
-PAL_CLOUD = [
-    (0, 0, 0),
-    (170, 200, 230),
-    (195, 220, 245),
-    (215, 232, 250),
-    (230, 242, 255),
-    (242, 248, 255),
-    (250, 252, 255),
-    (255, 255, 255),
-]
-
 
 def _plasma_core_shader(u, v):
     r = math.hypot(u, v)
     if r >= 1.0:
         return 0, 0
-    ang = math.atan2(v, u)
-    rays = 0.5 + 0.5 * math.cos(ang * 10.0 + r * 4.5)
-    sparks = 0.5 + 0.5 * math.sin(ang * 16.0 - r * 7.0)
-    core = max(0.0, 1.0 - r * 1.45)
-    corona = max(0.0, 1.0 - r) * (0.45 + 0.55 * rays)
-    val = clamp01(core * 1.35 + corona * 0.72 + sparks * 0.22 * (1.0 - r))
-    alpha = clamp01(val * 1.25)
-    if r < 0.28:
-        idx = 7
-    elif r < 0.48:
-        idx = 6 if rays > 0.4 else 5
-    elif r < 0.70:
-        idx = 4 if sparks > 0.45 else 3
-    else:
-        idx = 2 if rays > 0.45 else 1
-    return idx / 7, alpha
+    angle = math.atan2(v, u)
+    bend = angle + .74 * r
+    rays = (.5 + .5 * math.cos(11 * bend + math.sin(5 * angle))) ** 6
+    rim = .52 + .026 * math.sin(13 * angle) + .018 * math.sin(23 * angle + 1)
+    fire = .07 * math.sin(7 * bend) + .04 * math.sin(17 * bend)
+    edge = rim + .17 + fire + .23 * rays
+    if r < rim - .10:
+        return 1 - .20 * (r / rim) ** 2, 1
+    if r < rim:
+        return .61 + .22 * rays, 1
+    if r < rim + .028:
+        return .92, .98
+    fall = clamp01((edge - r) / (edge - rim))
+    return .14 + .34 * fall, fall ** .74
 
 
-def _cloud_ring_shader(u, v):
+def _flare_shader(u, v):
     r = math.hypot(u, v)
-    if r < 0.34 or r > 1.0:
-        return 0, 0
-    ang = math.atan2(v, u)
-    wisp = 0.65 + 0.35 * math.sin(ang * 7.0) * math.cos(ang * 3.0 + r * 6.0)
-    ring = math.sin(clamp01((r - 0.34) / 0.66) * math.pi) ** 1.15
-    alpha = 24 / 31 * clamp01(ring * wisp)
-    idx = min(7, max(1, round(2 + 5 * ring * wisp)))
-    return idx / 7, alpha
+    a = math.atan2(v, u) - r * .82
+    plume = (.5 + .5 * math.sin(14 * a + 1.8 * math.cos(a * 5))) ** 3
+    radius = .64 + .13 * math.sin(7 * a) + .23 * plume
+    heat = clamp01((radius - r) * 2)
+    return .14 + .59 * heat, heat ** 1.25
 
 
-def make_extra_textures():
-    p_idx, p_alp = r_art.paint((32, 32), _plasma_core_shader, samples=2)
-    c_idx, c_alp = r_art.paint((32, 32), _cloud_ring_shader, samples=2)
-    return {
-        "plasma_core": em.texture("ri_plasma", 32, 32, p_idx, p_alp, PAL_PLASMA),
-        "cloud_ring":  em.texture("ri_cloud",  32, 32, c_idx, c_alp, PAL_CLOUD),
-    }
+def wake_texture():
+    colours, opacity = [], []
+    for y in range(32):
+        for x in range(32):
+            dx, dy = (x - 15.5) / 16, (y - 15.5) / 16
+            radius = math.hypot(dx, dy)
+            angle = math.atan2(dy, dx)
+            swirl = .5 + .5 * math.sin(5 * angle + 21 * radius)
+            rim = .67 + .06 * math.cos(3 * angle + 6 * radius)
+            falloff = clamp01(1 - abs(radius - rim) / .31)
+            mist = .60 * clamp01(1 - (radius / .77) ** 4)
+            colours.append(7 if swirl > .4 else 6)
+            opacity.append(round(31 * max(mist, falloff ** .74 * (.46 + .54 * swirl))))
+    colours.extend([0] * 1024)
+    opacity.extend([0] * 1024)
+    for row in range(64):
+        u = row / 63
+        for col in range(32):
+            x = col - 15.5
+            edge = abs(x) - 8 * (1 - u) ** .82
+            colour = 0
+            if edge <= 0:
+                colour = 7 if edge < -3 else 3 if edge < -1 else 1
+            elif (abs(x + 10 + 5 * u) < min(25 * u, 1.6 - 1.8 * u)
+                  or abs(x - 10 - 6 * u) < min(29 * u, 2 - 2.9 * u)):
+                colour = 5 if u < .33 else 4
+            elif abs(x - 6 + 2 * u) < 1 and .38 < u < .81:
+                colour = 3
+            colours.append(colour)
+            opacity.append(round(31 * clamp01((1 - u) * 3.5)) if colour else 0)
+    return em.texture("ri_wake", 32, 128, colours, opacity, PAL_PLASMA)
+
+
+def storm_texture():
+    with Image.open(Path(__file__).with_name("raiou_storm.png")) as sky:
+        if sky.mode != "P" or sky.size != (256, 128):
+            raise ValueError("Raiou Inferno needs a 256×128 indexed sky")
+        palette = sky.getpalette()
+        colours = [sum(((channel * 31 + 127) // 255) << (5 * j) for j, channel in enumerate(palette[i:i + 3]))
+                   for i in range(0, len(palette), 3)]
+        return {"name": "ri_storm", "width": sky.width, "height": sky.height, "format": 4,
+                "texels": sky.tobytes(), "palette": struct.pack("<256H", *colours)}
 
 
 def make_vfx_textures():
     """Combined calligraphic fire + electric lightning + plasma textures for unified eff3."""
     ki = ki_art.make_textures()
     el = r_art.build(["elec_bolt_a", "elec_bolt_b", "elec_ring"])
-    ex = make_extra_textures()
+    plasma = r_art.paint((64, 64), _plasma_core_shader)
+    flare = r_art.paint((64, 64), _flare_shader)
     return [
         ki["spin_flame"],
         ki["rib_orange"],
@@ -92,8 +114,11 @@ def make_vfx_textures():
         ki["ippitsu_stroke"],
         ki["enso_scarlet"],
         ki["impact_rays"],
-        ki["ball_halo"], ki["ember"],
-        ex["plasma_core"],
+        ki["ember"],
+        em.texture("ri_flare", 64, 64, *flare, ki_art.PAL_BRUSH_ORANGE),
+        em.texture("ri_plasma", 64, 64, *plasma, PAL_PLASMA),
+        wake_texture(),
+        storm_texture(),
         *el,
     ]
 
@@ -199,13 +224,13 @@ def jagged_stream_3d(length=100.0, width=7.5, amp=12.0, segs=10, seed=0.0, rgb=(
     return polys
 
 
-def kick_arc_mesh(radius=14.0, width=7.5, segs=12, rgb=(1.0, 1.0, 1.0)):
-    """Dramatic 200-degree semicircular fire-inkstroke slash arc in the local YZ plane (overhead kick sweep!)."""
+def kick_arc_mesh(radius=14.0, width=7.5, segs=12, rgb=(1.0, 1.0, 1.0), sweep=210):
+    """Trail the boot along the kick in the local YZ plane."""
     polys = []
     prev = None
     for i in range(segs + 1):
         t = i / segs
-        ang = math.radians(-110.0 + 210.0 * t)
+        ang = math.radians(-90 + sweep * t)
         c, s = math.cos(ang), math.sin(ang)
         env = math.sin(math.pi * t) ** 0.7
         hw = width * 0.5 * (0.25 + 0.75 * env)
@@ -225,15 +250,20 @@ def kick_arc_mesh(radius=14.0, width=7.5, segs=12, rgb=(1.0, 1.0, 1.0)):
     return polys
 
 
-def cloud_ring_mesh(radius=65.0, rgb=(1.0, 1.0, 1.0)):
-    """Horizontal high-altitude cloud/wind-shear ring in local XZ plane."""
-    h = radius
-    return [[
-        ((-h, 0.0, -h), (0.0, 1.0), rgb),
-        (( h, 0.0, -h), (1.0, 1.0), rgb),
-        (( h, 0.0,  h), (1.0, 0.0), rgb),
-        ((-h, 0.0,  h), (0.0, 0.0), rgb),
-    ]]
+def pressure_wave():
+    quads = []
+    for arc, radius, width, rgb in ((0, 30, 2.2, (.76, .95, 1)), (1, 24, 1.3, (1, .82, .48))):
+        for i in range(36):
+            if (i + arc * 4) % 12 == 0:
+                continue
+            edge = []
+            for j in (i, i + 1):
+                a = j * math.tau / 36
+                thickness = width * math.sin(math.pi * ((j + arc * 4) % 12) / 12)
+                for r in (radius, radius + thickness):
+                    edge.append(((r * math.cos(a), r * math.sin(a), -arc * 5), (.5, .5), rgb))
+            quads.append([edge[0], edge[1], edge[3], edge[2]])
+    return quads
 
 
 # ---------------------------------------------------------------- Authentic Composite IE3 Sound Bank
@@ -249,6 +279,7 @@ SOUND_SPECS = [
     ("kick_smash",    "3D_014",   56, 127, 0.04),  # 7: Fire Tornado thunderous flaming kick impact
     ("elec_shock",    "3D_4050",   7, 127, 0.02),  # 8: Thunder Beast massive plasma detonation boom
     ("shot_roar",     "3D_4020",   6, 127, 0.10),  # 9: Hellfire searing ultimate shot roar (1.26s)
+    ("paw_thud",      "3D_4270",  11, 124, 0.05),
 ]
 SOUND_INDEX = {name: i + 1 for i, (name, *_) in enumerate(SOUND_SPECS)}
 
@@ -313,6 +344,10 @@ def install_sound_bank(bank=SOUND_BANK, specs=SOUND_SPECS, template_bank="3D_442
             fade_s = spec[4] if len(spec) > 4 else 0.0
             midi_key = 60 + idx * 2
             wentry, pcm, splits = _extract_sample(archive, entries, src_bank, smpl_id)
+            if cue_name == "paw_thud":
+                # Keep the transient and fade the tail within the bank budget.
+                pcm = pcm[:2624]
+                struct.pack_into("<II", wentry, 0x28, 1, len(pcm) // 4 - 1)
             dur_s = kit.dse_sample_dur(wentry, len(pcm))
             struct.pack_into("<H", wentry, 2, idx)
             struct.pack_into("<I", wentry, 0x24, len(pcmd_buf))

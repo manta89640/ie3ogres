@@ -4677,7 +4677,7 @@ _020C0A50:
 	bne _020C0A80
 	ldr r1, [r7, #4]
 	ldr r0, _020C0AE8 ; =0x020AF81C
-	bl FUN_02044de0
+	bl _ZN11CPlayLoader18startQueuedScriptsEP14CScreenManager
 	cmp r0, #0
 	bne _020C0AA4
 	mov r0, #0
@@ -6097,7 +6097,7 @@ _020C1E8C:
 _020C1ED8:
 	ldr r1, [r9, #4]
 	ldr r0, _020C2124 ; =0x020AF81C
-	bl FUN_02044de0
+	bl _ZN11CPlayLoader18startQueuedScriptsEP14CScreenManager
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _020C1EEC:
@@ -8436,7 +8436,7 @@ _020C3F58:
 	bne _020C4304
 	ldr r1, [r9, #4]
 	mov r0, r4
-	bl FUN_02044de0
+	bl _ZN11CPlayLoader18startQueuedScriptsEP14CScreenManager
 	cmp r0, #0
 	bne _020C4304
 	mov r4, #6
