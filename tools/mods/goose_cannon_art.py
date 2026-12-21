@@ -1,23 +1,12 @@
-"""3D meshes, textures, palettes, and custom foley/anime SFX for グースキャノン (Goose Cannon).
-
-Models & VFX across 3 compact DS effect pacs (<45 KB total VRAM):
-  1. eff10987001 — Articulated 3D Goose the cat (opaque PLTT16 Abyssinian fawn coat + expressive
-     anime DS face, dangling paws, flicking tail iron-sight, plus finale comic gunsmoke wisp).
-  2. eff10987002 — Oversized red-and-brass shotgun/cannon shell (opaque PLTT16), emerald Wind
-     propulsion jacket & Mach rings, muzzle-flash starburst/cone, charge vortex, crosshair reticle,
-     and incoming Shoot-Block wind streak cones.
-  3. eff10987003 — Over-the-top comedic destruction explosion: blinding hit-stop starburst,
-     expanding 3D fireball dome, colossal 3D mushroom cloud stem/cap/collar, twin Wind+Fire shockwave
-     rings, spiky blast crown, billowing anime smoke puffs, flying 3D turf clods, and scorched crater.
-"""
+"""Goose Cannon meshes, textures and sound bank."""
 
 import math
 import random
 import struct
-import zlib
-from pathlib import Path
 
-from hissatsu_kit import clamp01, cross, dot, sub3, unit
+import twin_raion_art as audio
+
+from hissatsu_kit import clamp01, cross, dot, dse_encode_adpcm, lerp3, sub3, unit
 from nitro import effectmodel as em
 
 FORMAT_PLTT16 = 3
@@ -259,7 +248,7 @@ def cat_coat_texture():
     return _paint16("goose_coat", 64, COAT, fur)
 
 
-def cat_face_texture():
+def cat_face_texture(relaxed=False):
     def face(u, v):
         x = abs(u - .5)
         if v < .065:
@@ -274,7 +263,11 @@ def cat_face_texture():
             return 9
         dx = x - .217
         dy = v - .415 + .31*dx
-        eye = (abs(dx)/.135)**1.55 + (dy/.073)**2
+        if relaxed and abs(dx) < .17 and abs(dy) < .106:
+            if abs(dx) < .145 and abs(dy - .018 + 2.1*dx*dx) < .019:
+                return 0
+            return 5 if dy < .025 else 7
+        eye = (abs(dx)/.135)**1.55 + (dy/.087)**2
         if eye < 1.12 or (.27 < x < .36 and abs(dy+.057) < (.36-x)*.24):
             if eye > .81 or dy < -.047:
                 return 0
@@ -302,31 +295,38 @@ def cat_face_texture():
         if v < .23 + .055*math.cos(19*x):
             return 4 if v < .16 else 5
         return 7 if x < .056 or v > .55 else 5
-    return _paint16("goose_face", 64, FACE, face)
+    return _paint16("resting_eyes" if relaxed else "goose_face", 64, FACE, face)
 
 
-def build_cat_body_mesh(rear=False):
-    # Overlap the two rounded profiles throughout the pump stroke.
-    profile = [
-        (-2.65, .10, .10, .1, .22), (-1.75, 1.65, 1.74, .10, .32),
-        (-.10, 2.16, 2.20, .12, .48), (2.6, 2.24, 2.32, .22, .67),
-        (4.1, 1.72, 1.8, .15, .76), (4.7, .85, .88, .10, .81),
-        (4.85, 0, 0, .10, .82),
-    ] if rear else [
-        (-4.5, .15, .15, .35, .02), (-4.1, 1.35, 1.45, .35, .08),
-        (-3.0, 2.05, 2.15, .15, .22), (-1.2, 2.22, 2.31, .10, .38),
-        (.7, 2.17, 2.20, .14, .54), (1.85, 1.86, 1.82, .14, .60),
-        (2.55, .10, .10, .14, .64),
-    ]
-    profile = [(z, .78*rx, .86*ry, cy, v) for z, rx, ry, cy, v in profile]
-    return lathe_z(profile, segs=12, ambient=.78)
+CHEST_PROFILE = [
+    (-4.12, .42, .68, .36, .06), (-3.52, 1.32, 1.53, .23, .13),
+    (-2.70, 1.61, 1.94, .07, .23), (-1.40, 1.64, 1.92, .11, .34),
+    (.12, 1.47, 1.62, .29, .47), (1.32, 1.25, 1.40, .33, .55),
+    (1.92, 0, 0, .35, .61),
+]
+HAUNCH_PROFILE = [
+    (-1.92, 0, 0, .32, .31), (-1.04, 1.14, 1.24, .36, .39),
+    (.35, 1.43, 1.57, .32, .49), (1.67, 1.53, 1.72, .30, .59),
+    (2.94, 1.69, 1.91, .25, .69), (3.88, 1.45, 1.59, .18, .76),
+    (4.52, .84, 1.00, .13, .81), (4.78, 0, 0, .13, .82),
+]
+
+
+def build_neck_mesh():
+    return lathe_z([
+        (-1.14, .74, .79, .05, .02),
+        (-.80, 1.08, 1.09, .05, .06),
+        (-.46, 1.23, 1.38, .03, .10),
+        (-.12, 1.40, 1.56, .00, .15),
+        (.14, 1.23, 1.39, .00, .19),
+    ], segs=10, ambient=.80)
 
 
 def build_cat_head_mesh():
     rings = []
     for z, rx, ry, cy in [(1.97, 0, 0, .1), (1.55, 1.55, 1.50, .12), (.55, 2.09, 1.85, .10),
-                          (-.62, 2.14, 1.81, .02), (-1.57, 1.53, 1.38, -.14),
-                          (-2.34, .91, .85, -.38), (-2.82, .40, .34, -.53), (-2.97, 0, 0, -.54)]:
+                          (-.62, 2.14, 1.94, .06), (-1.57, 1.66, 1.57, -.08),
+                          (-2.15, 1.02, .93, -.36), (-2.56, .46, .38, -.51), (-2.68, 0, 0, -.53)]:
         rings.append([(rx*math.sin(i*math.pi/6)*(1+.36*min(0., math.cos(i*math.pi/6))), cy+ry*math.cos(i*math.pi/6), z) for i in range(12)])
 
     polys = []
@@ -352,48 +352,63 @@ def build_cat_head_mesh():
 
 def cat_ear(side):
     a, b, c = (side*.93, -.46, .23), (-side*.86, .26, -.04), (0, -.32, 1.18)
-    tip = (side*2.08, 1.94, -.38)
+    tip = (side*1.59, 1.79, -.36)
     outer = (.125, .03)
     dark = (.375, .03)
     ear = [_tri(p, q, tip, outer, outer, dark, (.93,)*3) for p, q in ((a,b),(b,c),(c,a))]
-    ear.append(_tri((side*.84, -.26, -.03), (-side*.50, .32, -.26), (side*1.71, 1.69, -.46),
+    ear.append(_tri((side*.84, -.26, -.03), (-side*.50, .32, -.26), (side*1.34, 1.52, -.46),
                     (.625, .03), (.875, .03), (.625, .03), (1,)*3))
     return ear
 
-def build_cat_leg_mesh(bent, lower, radius=.48):
-    """Slender feline leg dangling from (0,0,0) down to (0,-length,0) with rounded cream paw."""
-    # Profile along Y: top hip -> knee/elbow -> slender ankle -> cute forward-poking paw!
-    segs = 8
-    if not bent:
-        # Front dangling leg
-        spec = [
-            ( 0.25, radius * 1.15, radius * 1.15, 0.0,  0.10),
-            (-1.20, radius * 0.95, radius * 0.95, -0.1, 0.35),
-            (-2.60, radius * 0.78, radius * 0.78, -0.2, 0.62),
-            (-3.85, radius * 0.68, radius * 0.72, -0.2, 0.85),
-            (-4.45, radius * 0.82, radius * 1.05, -0.45, 0.96), # cute rounded paw!
-            (-4.65, 0.12,          0.12,          -0.45, 0.99),
-        ]
-    else:
-        # Hind dangling leg (slight cat-hock bend)
-        spec = [
-            ( 0.30, radius * 1.38, radius * 1.55, 0.0,  0.08),
-            (-1.15, radius * 1.05, radius * 1.18, 0.35, 0.34),
-            (-2.45, radius * 0.76, radius * 0.82, 0.55, 0.60),
-            (-3.75, radius * 0.68, radius * 0.75, 0.10, 0.84),
-            (-4.45, radius * 0.82, radius * 1.08, -0.35, 0.96), # paw
-            (-4.65, 0.12,          0.12,          -0.35, 0.99),
-        ]
-    knee = spec[2]
+
+THIGH_PROFILE = [
+    (.85, .20, .30, -.06, .12), (.40, .66, .89, .01, .16),
+    (-.35, .81, 1.05, .12, .22), (-1.15, .68, .84, .32, .36),
+    (-2.04, .48, .57, .51, .49), (-2.45, .43, .45, .55, .57),
+    (-2.77, .16, .17, .55, .61),
+]
+
+
+LEG_SEGMENTS = 7
+
+
+def leg_vertex(ring, index):
+    y, rx, rz, center, _ = ring
+    angle = 2 * math.pi * index / LEG_SEGMENTS
+    return rx * math.cos(angle), y, center + rz * math.sin(angle)
+
+
+def thigh_contact(sweep):
+    def surface(ring):
+        return lerp3(leg_vertex(ring, 5), leg_vertex(ring, 6), .77)
+
+    u = 2.15 + 1.70*sweep
+    i = int(u)
+    return lerp3(surface(THIGH_PROFILE[i]), surface(THIGH_PROFILE[i+1]), u-i)
+
+
+def build_cat_leg_mesh(hind, lower):
+    segs = LEG_SEGMENTS
     if lower:
-        spec = [(y - knee[0], rx, rz, cz - knee[3], v) for y, rx, rz, cz, v in spec[2:]]
-        spec.insert(0, (.32, .31, .32, 0, knee[-1]))
+        offset = -.90 if hind else -.25
+        length = 2.20 if hind else 2.05
+        spec = [
+            (.32, .20, .21, .00, .52), (.03, .44, .45, .00, .57),
+            (-.84, .35, .39, .39*offset, .72),
+            ( .56-length, .36, .43, .73*offset, .81),
+            ( .29-length, .46, .61, offset, .92),
+            ( .05-length, .34, .48, offset, .98),
+            (-.03-length, .08, .14, offset, .99),
+        ]
+    elif hind:
+        spec = THIGH_PROFILE
     else:
-        spec = spec[:3] + [(knee[0]-.32, .26, .26, knee[3], knee[-1])]
-    rings = []
-    for y, rx, rz, cz, vv in spec:
-        ring = [(rx * math.cos(2 * math.pi * i / segs), y, cz + rz * math.sin(2 * math.pi * i / segs)) for i in range(segs)]
-        rings.append((ring, vv))
+        spec = [
+            (.72, .19, .28, .00, .14), (.26, .59, .72, .01, .21),
+            (-.52, .63, .74, -.05, .28), (-1.55, .45, .54, -.14, .41),
+            (-2.55, .42, .46, -.20, .57), (-2.89, .17, .18, -.20, .60),
+        ]
+    rings = [([leg_vertex(ring, i) for i in range(segs)], ring[4]) for ring in spec]
     polys = []
     for k in range(len(rings) - 1):
         r0, v0 = rings[k]
@@ -401,10 +416,9 @@ def build_cat_leg_mesh(bent, lower, radius=.48):
         for i in range(segs):
             j = (i + 1) % segs
             p0, p1, p2, p3 = r0[i], r0[j], r1[j], r1[i]
-            # Map u toward warm cream-fawn lower leg & ivory paw (u in 0.42..0.85)
-            u0 = .40 + .36 * (v0 > .78)
-            u1 = .40 + .36 * (v1 > .78)
-            col = _shade_tri(p0, p1, p2, ambient=0.66, diffuse=0.34)
+            u0 = .42 + .36 * (v0 > .85)
+            u1 = .42 + .36 * (v1 > .85)
+            col = _shade_tri(p0, p1, p2, ambient=.77, diffuse=.23)
             polys.append([(p0, (u0, v0), col), (p1, (u0, v0), col), (p2, (u1, v1), col), (p3, (u1, v1), col)])
     return polys
 
@@ -440,7 +454,7 @@ def build_cat_tail_mesh(tip):
         for i in range(segs):
             j = (i + 1) % segs
             p0, p1, p2, p3 = r0[i], r0[j], r1[j], r1[i]
-            col = _shade_tri(p0, p3, p2, ambient=0.66, diffuse=0.34)
+            col = _shade_tri(p0, p3, p2, ambient=.77, diffuse=.23)
             polys.append([(p0, (u0, v0), col), (p1, (u0, v0), col), (p2, (u1, v1), col), (p3, (u1, v1), col)])
     return polys
 
@@ -469,39 +483,48 @@ def smoke_wisp_texture():
 
 
 def build_cat_tongue_mesh():
-    """Small pink cat tongue sticking out along -Z from the mouth for the grooming gag."""
-    pink_base = (0.625, 0.03)
-    pink_tip = (0.875, 0.03)
-    c = (1.0, 1.0, 1.0)
-    return [
-        _quad((-0.34, 0.05, 0.0), (0.34, 0.05, 0.0), (0.28, -0.22, -0.95), (-0.28, -0.22, -0.95),
-              pink_base, pink_base, pink_tip, pink_tip, rgb=c),
-        _quad((-0.28, -0.22, -0.95), (0.28, -0.22, -0.95), (0.14, -0.04, -1.65), (-0.14, -0.04, -1.65),
-              pink_tip, pink_tip, pink_tip, pink_tip, rgb=c),
-    ]
+    pink = (.625, .03)
+    light = (.875, .03)
+    rings = [(.32, 0., 0.), (.36, -.30, -.53), (.27, -.21, -.85), (.13, 0., -1.)]
+    faces = []
+    for (w, y, z), (tip, ty, tz) in zip(rings, rings[1:]):
+        faces.append(_quad((-w, y, z), (w, y, z), (tip, ty, tz), (-tip, ty, tz),
+                           pink, pink, light, light, rgb=(1., 1., 1.)))
+    return faces
 
 
 def build_cat_pac_nsbmd():
     parts = []
 
-    def part(name, mesh, texture="goose_coat"):
+    # Shared polygon IDs suppress DS edge marking at the joints.
+    def part(name, mesh, texture="goose_coat", outline=1):
         parts.append({"name": name, "texture": texture, "polygons": mesh, "alpha": 31,
-                      "cull": "none", "depthUpdate": True, "polyId": len(parts)+1})
+                      "cull": "none", "depthUpdate": True, "polyId": outline})
 
-    part("cat_body", build_cat_body_mesh())
-    part("cat_haunch", build_cat_body_mesh(True))
-    part("cat_head", build_cat_head_mesh(), "goose_face")
-    part("cat_tongue", build_cat_tongue_mesh(), "goose_face")
+    part("cat_body", lathe_z(CHEST_PROFILE, ambient=.80))
+    part("cat_haunch", lathe_z(HAUNCH_PROFILE, ambient=.80))
+    part("cat_neck", build_neck_mesh())
+    head = build_cat_head_mesh()
+    part("cat_head", head, "goose_face", 2)
+    lids = [[((x*1.015, y*1.015, z-.035), uv, rgb) for (x, y, z), uv, rgb in face]
+            for face in head if any(.285 < uv[1] < .545 and .08 < uv[0] < .92 for _, uv, _ in face)]
+    part("cat_lids", lids, "resting_eyes", 2)
+    part("cat_tongue", build_cat_tongue_mesh(), "goose_face", 3)
     for side, sign in (("l", 1), ("r", -1)):
-        part("cat_ear_"+side, cat_ear(sign), "goose_face")
-        for pair in ("f", "b"):
-            part("cat_leg_"+pair+side, build_cat_leg_mesh(pair == "b", False))
-            part("cat_paw_"+pair+side, build_cat_leg_mesh(pair == "b", True))
-    part("cat_tail", build_cat_tail_mesh(False))
-    part("cat_tuft", build_cat_tail_mesh(True))
+        part("cat_ear_"+side, cat_ear(sign), "goose_face", 2)
+        for pair, group in (("f", 5), ("b", 7)):
+            outline = group + (side == "r")
+            part("cat_leg_"+pair+side, build_cat_leg_mesh(pair == "b", False), outline=outline)
+            part("cat_paw_"+pair+side, build_cat_leg_mesh(pair == "b", True), outline=outline)
+    part("cat_tail", build_cat_tail_mesh(False), outline=9)
+    part("cat_tuft", build_cat_tail_mesh(True), outline=9)
+    coverage = [round(31*clamp01((1 - ((x-7.5)**2 + (y-7.5)**2)/58)*3)) for y in range(16) for x in range(16)]
+    shade = em.texture("cat_shadow", 16, 16, [0]*256, coverage, [(19, 30, 14)]*8)
+    parts.append({"name": "cat_shadow", "texture": "cat_shadow", "polygons": billboard_quad(5.1, 3.6),
+                  "alpha": 13, "cull": "none", "polyId": 19})
     parts.append({"name": "cat_smoke", "texture": "cat_smoke", "polygons": billboard_quad(2.8, 4.6),
                   "alpha": 24, "cull": "none", "polyId": 20})
-    return em.build("goose_cat", parts, [cat_coat_texture(), cat_face_texture(), smoke_wisp_texture()])
+    return em.build("goose_cat", parts, [cat_coat_texture(), cat_face_texture(), cat_face_texture(True), shade, smoke_wisp_texture()])
 
 # ============================================================================
 # 2. SHOTGUN SHELL, WIND CHARGE & MUZZLE BLAST (eff10987002.pac)
@@ -530,10 +553,10 @@ WIND_PAL = [
     (10, 92, 116),
     (22, 148, 168),
     (46, 202, 198),
-    (96, 236, 214),
-    (156, 250, 230),
-    (208, 255, 242),
-    (238, 255, 250),
+    (48, 227, 172),
+    (76, 247, 181),
+    (111, 255, 217),
+    (188, 255, 234),
     (255, 255, 255),
 ]
 
@@ -665,6 +688,9 @@ def build_cone_mesh(z0, z1, r0, r1, segs=12):
     return lathe_z(profile, segs=segs, u_mode="wrap", shade=False, base_rgb=(1.0, 1.0, 1.0))
 
 
+TURF_VELOCITIES = ((16, 87, 45), (-28, 74, 36), (23, 101, -48), (-18, 82, -43))
+
+
 def build_shell_pac_nsbmd():
     sh_tex = shell_texture()
     wr_tex = wind_ring_texture()
@@ -687,7 +713,10 @@ def build_shell_pac_nsbmd():
         {"name": "sb_streak2",      "texture": "wind_ring",   "polygons": billboard_quad(5.6, 5.6),       "alpha": 25, "cull": "none", "polyId": 21},
         {"name": "wind_blast_ring", "texture": "wind_ring",   "polygons": ground_disc(5.0, 26.0, 18, 0.0, uv_radial=False), "alpha": 27, "cull": "none", "polyId": 22},
     ]
-    return em.build("goose_shell", parts, [sh_tex, wr_tex, wc_tex, ms_tex, ch_tex])
+    for i in range(len(TURF_VELOCITIES)):
+        parts.append({"name": f"turf_{i}", "texture": "turf_clod", "polygons": build_clod_mesh(1.25, .8, 1.1),
+                      "alpha": 31, "cull": "none", "depthUpdate": True, "polyId": 23 + i})
+    return em.build("goose_shell", parts, [sh_tex, wr_tex, wc_tex, ms_tex, ch_tex, turf_clod_texture()])
 
 
 # ============================================================================
@@ -974,156 +1003,57 @@ def build_explosion_pac_nsbmd():
 # ============================================================================
 
 
-def _extract_ie3_sample(archive, entries, bank_name, sample_id):
-    off, sz, _ = entries[zlib.crc32(f"{bank_name.lower()}.sew".encode())]
-    archive.seek(off)
-    blob = archive.read(sz)
-    _, _, swd_start, swd_size = struct.unpack_from("<4I", blob)
-    swd = blob[swd_start:swd_start + swd_size]
-    nbwavi, _ = struct.unpack_from("<HH", swd, 0x46)
-    wavi = swd.find(b"wavi")
-    prgi = swd.find(b"prgi")
-    pcmd = swd.find(b"pcmd")
-    wlen = struct.unpack_from("<I", swd, wavi + 12)[0]
-    wbody = swd[wavi + 16:wavi + 16 + wlen]
-    wptrs = struct.unpack_from(f"<{nbwavi}H", wbody, 0)
-    wentry = None
-    for ptr in wptrs:
-        if ptr and struct.unpack_from("<H", wbody, ptr + 2)[0] == sample_id:
-            wentry = bytearray(wbody[ptr:ptr + 64])
-            break
-    if wentry is None:
-        raise ValueError(f"sample {sample_id} not found in {bank_name}")
-    _, pos, lbeg, llen = struct.unpack_from("<4I", wentry, 0x20)
-    pcm = swd[pcmd + 16 + pos:pcmd + 16 + pos + (lbeg + llen) * 4]
-
-    splits = []
-    plen = struct.unpack_from("<I", swd, prgi + 12)[0]
-    pbody = swd[prgi + 16:prgi + 16 + plen]
-    p0 = struct.unpack_from("<H", pbody, 0)[0]
-    _, nspl = struct.unpack_from("<HH", pbody, p0)
-    for si in range(nspl):
-        s = bytearray(pbody[p0 + 0x30 + si * 48:p0 + 0x30 + (si + 1) * 48])
-        if s[4] > 0 and struct.unpack_from("<H", s, 18)[0] == sample_id:
-            splits.append(s)
-    if not splits:
-        s = bytearray(pbody[p0 + 0x30 + 48:p0 + 0x30 + 96])
-        s[24] = 0x68
-        splits = [s]
-    return wentry, pcm, splits
+def grooming_sound(rate, short):
+    rng = random.Random(23 if short else 17)
+    length = round(rate * (.21 if short else .29))
+    samples = []
+    brush = 0.
+    for i in range(length):
+        u = i / length
+        brush += (.16 + .37*u)*(rng.uniform(-1., 1.) - brush)
+        stroke = math.sin(math.pi * u)**1.5
+        click = math.exp(-((u - .79)/.065)**2)
+        chirp = math.sin(2*math.pi*i/rate*(720 + 365*u))
+        samples.append(12200*brush*stroke + 2600*click*chirp)
+    return dse_encode_adpcm(samples)
 
 
-def install_ie3_sound_bank(sound_dir: Path, bank: str, specs, template_bank="3D_4420"):
-    """Build a composite DSE .SEW bank from genuine IE3 samples in sound.pkb/pkh."""
-    pkb, pkh = sound_dir / "sound.pkb", sound_dir / "sound.pkh"
-    entries = {key: (offset, size, flags) for key, offset, size, flags in struct.iter_unpack("<4I", pkh.read_bytes())}
-    t_off, t_sz, _ = entries[zlib.crc32(f"{template_bank.lower()}.sew".encode())]
-    key = zlib.crc32(f"{bank.lower()}.sew".encode())
+def install_sound_bank(sound_dir, bank, names):
+    rate = 22050
+    entries = audio._bank_entries(sound_dir)
+    with (sound_dir / "sound.pkb").open("rb") as archive:
+        def wave(source, index, speed=1., start=0.):
+            raw = audio.ie3_wave(archive, entries, source, index, rate, speed)
+            return raw[round(start*rate):]
 
-    with pkb.open("r+b") as archive:
-        archive.seek(t_off)
-        tpl = archive.read(t_sz)
-        sed_start, _, swd_start, swd_size = struct.unpack_from("<4I", tpl)
-        tpl_sed = tpl[sed_start:swd_start]
-        tpl_swd = tpl[swd_start:swd_start + swd_size]
+        def clip(seconds, velocity, *layers):
+            length = round(seconds*rate)
+            mix = audio.mix(length, *((samples, gain, round(delay*rate)) for samples, gain, delay in layers))
+            fade = min(.095*rate, length*.27)
+            for i in range(length):
+                mix[i] *= min(1., i/18, (length-1-i)/fade)
+            return dse_encode_adpcm(audio.normalise(mix, 25300)), rate, velocity
 
-        prgi_tpl = tpl_swd.find(b"prgi")
-        pbody_tpl = tpl_swd[prgi_tpl + 16:prgi_tpl + 16 + struct.unpack_from("<I", tpl_swd, prgi_tpl + 12)[0]]
-        p0_tpl = struct.unpack_from("<H", pbody_tpl, 0)[0]
-        prog0_hdr = bytearray(pbody_tpl[p0_tpl:p0_tpl + 0x30])
-        split0 = bytearray(pbody_tpl[p0_tpl + 0x30:p0_tpl + 0x30 + 48])
-
-        w_entries, new_splits, pcmd_buf, notes = [], [split0], bytearray(), []
-        for idx, spec in enumerate(specs):
-            _, src_bank, smpl_id, vel = spec[:4]
-            pitch_semi = spec[4] if len(spec) > 4 else 0
-            midi_key = 60 + idx * 2
-            wentry, pcm, splits = _extract_ie3_sample(archive, entries, src_bank, smpl_id)
-            struct.pack_into("<H", wentry, 2, idx)
-            struct.pack_into("<I", wentry, 0x24, len(pcmd_buf))
-            w_entries.append(wentry)
-            pcmd_buf += pcm
-            if len(pcmd_buf) % 4:
-                pcmd_buf += bytes(-len(pcmd_buf) % 4)
-            for s in splits:
-                s = bytearray(s)
-                s[1] = len(new_splits) - 1
-                s[4] = s[5] = s[6] = s[7] = midi_key
-                struct.pack_into("<H", s, 18, idx)
-                s[22] = max(0, min(127, midi_key - pitch_semi))
-                s[26] = 0
-                new_splits.append(s)
-            notes.append((midi_key, vel))
-
-        pcmd_len = len(pcmd_buf)
-        pcmd_padded = bytes(pcmd_buf) + bytes(-len(pcmd_buf) % 16)
-
-        nbwavi = len(w_entries)
-        wbody = bytearray((2 * nbwavi + 15) & ~15)
-        for i, we in enumerate(w_entries):
-            struct.pack_into("<H", wbody, 2 * i, len(wbody))
-            wbody += we
-        wavi_chunk = struct.pack("<4s3I", b"wavi", 0x04150000, 0x10, len(wbody)) + bytes(wbody)
-
-        struct.pack_into("<H", prog0_hdr, 2, len(new_splits))
-        pbody = bytearray(16)
-        struct.pack_into("<H", pbody, 0, 16)
-        pbody += prog0_hdr
-        for s in new_splits:
-            pbody += s
-        prgi_chunk = struct.pack("<4s3I", b"prgi", 0x04150000, 0x10, len(pbody)) + bytes(pbody)
-
-        kgrp_pos = tpl_swd.find(b"kgrp")
-        kgrp_len = struct.unpack_from("<I", tpl_swd, kgrp_pos + 12)[0]
-        kgrp_chunk = bytearray(tpl_swd[kgrp_pos:kgrp_pos + 16 + ((kgrp_len + 15) & ~15)])
-        if kgrp_len >= 16:
-            kgrp_chunk[16 + 8 + 2] = 16
-        kgrp_chunk = bytes(kgrp_chunk)
-        pcmd_chunk = struct.pack("<4s3I", b"pcmd", 0x04150000, 0x10, pcmd_len) + pcmd_padded
-        eod_chunk = tpl_swd[-16:]
-
-        swd_hdr = bytearray(tpl_swd[:0x50])
-        swd_total = 0x50 + len(wavi_chunk) + len(prgi_chunk) + len(kgrp_chunk) + len(pcmd_chunk) + len(eod_chunk)
-        struct.pack_into("<I", swd_hdr, 8, swd_total)
-        swd_hdr[0x20:0x30] = (f"{bank}.SWD\0".encode() + b"\xaa" * 16)[:16]
-        struct.pack_into("<I", swd_hdr, 0x40, pcmd_len)
-        struct.pack_into("<H", swd_hdr, 0x46, nbwavi)
-        struct.pack_into("<H", swd_hdr, 0x48, 1)
-        struct.pack_into("<H", swd_hdr, 0x4C, len(wbody))
-        waves = bytes(swd_hdr) + wavi_chunk + prgi_chunk + kgrp_chunk + pcmd_chunk + eod_chunk
-
-        src_cnt = struct.unpack_from("<H", tpl_sed, 48)[0]
-        track = struct.unpack_from("<H", tpl_sed, 64 + 2 * (src_cnt - 1))[0]
-        count = len(notes) + 1
-        cues_buf = bytearray(tpl_sed[:64]) + bytearray((2 * count + 15) & ~15)
-        struct.pack_into("<H", cues_buf, 48, count)
-        prefix = tpl_sed[track + 64:track + 79]
-        for index, (note, velocity) in enumerate(notes, 1):
-            struct.pack_into("<H", cues_buf, 64 + 2 * index, len(cues_buf))
-            header = bytearray(tpl_sed[track:track + 64])
-            payload = prefix + bytes([note // 12, velocity, 0x60 + note % 12, 250, 0x92, 250]) + b"\x98" * 4
-            payload += b"\x98" * (-len(payload) % 4)
-            struct.pack_into("<I", header, 60, len(payload))
-            cues_buf += header + payload + tpl_sed[-16:]
-        struct.pack_into("<I", cues_buf, 8, len(cues_buf))
-        cues_bytes = bytes(cues_buf).replace(f"{template_bank}.".encode(), f"{bank}.".encode())
-
-        data = struct.pack("<4I", 16, len(cues_bytes), 16 + len(cues_bytes), len(waves)) + cues_bytes + waves
-        print(f"  {bank}.SEW: {len(data) / 1024:.1f} KB (SWD={len(waves) / 1024:.1f}K, {nbwavi} IE3 cues)")
-        if len(waves) > 138000:
-            raise ValueError(f"SWDL too large ({len(waves)}B > 138KB DS limit)")
-
-        if key in entries:
-            e_off, e_sz, _ = entries[key]
-            archive.seek(e_off)
-            if archive.read(e_sz) == data:
-                return
-            if e_sz == len(data):
-                archive.seek(e_off)
-                archive.write(data)
-                return
-        e_off = archive.seek(0, 2)
-        archive.write(data)
-        archive.write(bytes(-len(data) % 16))
-    entries[key] = (e_off, len(data), 0)
-    pkh.write_bytes(b"".join(struct.pack("<4I", k, *entries[k]) for k in sorted(entries)))
+        cues = {
+            "cock_back": clip(.16, 112, (wave("0840", 2, .96), 1., 0)),
+            "cock_fwd": clip(.28, 118, (wave("0840", 3, 1.12, .084), 1., 0),
+                             (wave("0840", 9, 1.06), .53, 0)),
+            "hoist_wind": clip(.24, 79, (wave("089", 199, 1.36, .06), 1., 0)),
+            "aim_lock": clip(.31, 92, (wave("0930", 6, 1.35), 1., 0)),
+            "cannon_fire": clip(.78, 127, (wave("4050", 1, 1.19), .74, 0),
+                                (wave("0780", 1, .82), 1., .009),
+                                (wave("0840", 1, 1.15), .66, .021),
+                                (wave("089", 199, .91), .29, .16)),
+            "shell_fly": clip(.97, 101, (wave("021", 51, .91), .78, 0),
+                              (wave("089", 199, 1.14), .74, .32)),
+            "explosion": clip(1.27, 124, (wave("040", 324), .84, 0),
+                              (wave("021", 52, 1.16), .62, .034)),
+            "butt_thud": clip(.31, 107, (wave("4270", 11, .87), 1., 0),
+                              (wave("0840", 10, .94), .5, .047)),
+            "opp_splat": clip(.31, 103, (wave("2680", 9, 1.04), 1., 0)),
+            "opp_bounce": clip(.21, 93, (wave("4270", 11, 1.18), 1., 0)),
+            "salute_ting": clip(.36, 88, (wave("034", 338, 1.08), 1., 0)),
+            "groom_long": (grooming_sound(rate, False), rate, 101),
+            "groom_short": (grooming_sound(rate, True), rate, 96),
+        }
+    audio.install_bank(sound_dir, bank, [(name, *cues[name]) for name in names])

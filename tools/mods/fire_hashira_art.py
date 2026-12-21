@@ -21,6 +21,7 @@ from pathlib import Path
 
 from hissatsu_kit import clamp01
 from nitro import effectmodel as em
+import stroke_head
 
 SFX_SR = 16000
 
@@ -763,9 +764,24 @@ def _part(name, polygons, texture, poly_id=1, repeat=(False, False)):
     }
 
 
+def surge_tip(u, v):
+    x = 2.0 * u - 1.0
+    tail = clamp01(-x / 3.0)
+    center = -0.58 * tail + 0.09 * math.sin(tail * math.tau)
+    width = 0.93 - 0.81 * _smoothstep(0.0, 1.0, tail)
+    distance = math.hypot(max(0.0, x), v - center) / width
+    alpha = (1.0 - _smoothstep(0.90, 1.0, distance)) * (1.0 - _smoothstep(0.78, 1.0, tail))
+    heat = 1.0 - _smoothstep(0.08, 0.94, distance)
+    return heat, alpha
+
+
 def build_effect_nsbmds():
     """Return (nsbmd_eff1_bytes, nsbmd_eff2_bytes, eff1_parts, eff2_parts)."""
     tex = make_textures()
+    rim, alpha = _paint_a5i3((32, 32), stroke_head.shade)
+    surge, surge_alpha = _paint_a5i3((64, 32), surge_tip)
+    tip = billboard_quad(7.2, 3.6)[0]
+    tip = [((x - 3.6, y, z), uv, rgb) for (x, y, z), uv, rgb in tip]
 
     # Effect 1: Foot ignition + explosive stomp shockwave/fangs + 3D ROARING TURF FLAME-CREST WAVE + aftermath smoke
     eff1_parts = [
@@ -780,6 +796,7 @@ def build_effect_nsbmds():
         _part("stomp_fang1",  curved_flame_tongue(height=18.5, width=9.0, curve_out=6.4), "fh_rib_sc", 18, repeat=(False, True)),
         _part("turf_stk0",    turf_slash_strip(width=10.4, length=36.0, arch_y=1.3), "fh_turf",   8, repeat=(False, True)),
         _part("turf_stk1",    turf_slash_strip(width=13.2, length=36.0, arch_y=2.4, y_base=0.55), "fh_rib_sc", 9, repeat=(False, True)),
+        _part("surge_head",   [tip], "fh_tip", 23),
         _part("surge_crest0", curved_flame_tongue(height=14.5, width=8.6, curve_out=4.6), "fh_rib_or", 19, repeat=(False, True)),
         _part("surge_crest1", curved_flame_tongue(height=16.5, width=9.2, curve_out=5.0), "fh_rib_sc", 20, repeat=(False, True)),
         _part("surge_crest2", curved_flame_tongue(height=18.0, width=9.8, curve_out=5.4), "fh_rib_or", 21, repeat=(False, True)),
@@ -796,6 +813,7 @@ def build_effect_nsbmds():
         tex["enso_orange"], tex["enso_scarlet"],
         tex["ribbon_orange"], tex["ribbon_scarlet"],
         tex["turf_stroke"], tex["impact_splat"], tex["brush_smoke"],
+        em.texture("fh_tip", 64, 32, surge, surge_alpha, PAL_BRUSH_ORANGE),
     ]
     nsbmd1 = em.build("fh_eff01", eff1_parts, eff1_tex)
 
@@ -833,6 +851,7 @@ def build_effect_nsbmds():
                              "fh_rib_sc",  36, repeat=(False, True)),
         _part("sb_wingU",    curved_flame_tongue(height=22.0, width=9.2, curve_out=6.6, segs=8),
                              "fh_rib_or",  37, repeat=(False, True)),
+        _part("shot_head",   billboard_quad(3.7, 3.7), "fh_shot_tip", 39),
         _part("sb_shot",     shot_speed_cone(length=19.0, r_front=2.1, r_back=5.6),
                              "fh_wind",    38, repeat=(True, True)),
     ]
@@ -842,6 +861,7 @@ def build_effect_nsbmds():
         tex["enso_orange"], tex["enso_scarlet"],
         tex["impact_splat"], tex["impact_scarlet"],
         tex["shot_streak"],
+        em.texture("fh_shot_tip", 32, 32, rim, alpha, PAL_SHOT_WIND),
     ]
     nsbmd2 = em.build("fh_eff02", eff2_parts, eff2_tex)
 

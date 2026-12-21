@@ -139,7 +139,7 @@ function 1, 4097 {
             op_3081 0, 0 &
             fade_in 33, 10 &
         }
-        at_frame 140 {
+        at_frame 190 {
             fade_out 33, 13 &
         }
         at_frame 2 {
@@ -147,6 +147,9 @@ function 1, 4097 {
         }
         at_frame 65 {
             play_se 2, 10 &
+        }
+        at_frame 150 {
+            play_se 2, 3 &
         }
     }
     timeline 0 {

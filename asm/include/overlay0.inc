@@ -234,7 +234,7 @@
 .public FUN_ov16_020f8868
 .public FUN_0204595c
 .public FUN_02045588
-.public FUN_02044de0
+.public _ZN11CPlayLoader18startQueuedScriptsEP14CScreenManager
 .public FUN_02054314
 .public FUN_0205431c
 .public FUN_0205586c

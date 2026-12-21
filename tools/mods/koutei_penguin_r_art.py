@@ -275,7 +275,7 @@ def _make_compact_ki_textures():
         "enso_scarlet": ki_full["enso_scarlet"],                  # 1.0KB (32x32)
         "impact_rays":  ki_full["impact_rays"],                   # 4.0KB (razor-sharp 64x64 starburst!)
         "impact_sc":    down2x(ki_full["impact_sc"],    16, 16),  # 0.25KB
-        "ball_halo":    down2x(ki_full["ball_halo"],    16, 16),  # 0.25KB
+        "ball_halo":    ki_full["ball_halo"],
     }
 
 
@@ -321,7 +321,7 @@ def build_effect_nsbmds(
               "ki_rib_or", 7, repeat=(False, True)),
         _part("ball_wrap1",   fiery_ball_mantle(radius=4.1, length=16.0, width=4.0, turns=-1.5, start_ang=math.pi),
               "ki_rib_sc", 8, repeat=(False, True)),
-        _part("ball_head",    ki_art.billboard_quad(7.6, 7.6), "ki_halo", 9),
+        _part("ball_head",    ki_art.billboard_quad(1.0, 1.0), "ki_halo", 9),
         _part("ball_embers0", ki_art.spinning_embers(41), "ki_ember", 10),
         _part("ball_embers1", ki_art.spinning_embers(42), "ki_ember", 11),
         # Supersonic Mach shockwave rings & fiery aerodynamic nose-cone (reuses existing textures: 0 extra VRAM!)
@@ -375,8 +375,8 @@ def build_effect_nsbmds(
         )
         goal_slices.append({
             "name": f"arc_seg{i}",
-            "u0": i / n_goal_slices,
-            "u1": (i + 1) / n_goal_slices,
+            "u0": u0,
+            "u1": u1,
             "origin": origin,
             "basis": list(sx) + list(sy) + list(sz),
         })

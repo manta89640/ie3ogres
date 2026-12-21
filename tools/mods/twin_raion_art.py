@@ -65,20 +65,17 @@ def scorch_shader(u, v):
 
 
 def speed_tunnel_shader(u, v):
-    """Chaos Break-style dark electric storm speed-lines cylinder texture (tiles in U and V)."""
-    # Deep indigo-navy storm backdrop with blazing cyan/white/gold longitudinal speed streaks!
-    stripe1 = max(0.0, math.sin(u * math.pi * 10.0)) ** 10
-    stripe2 = max(0.0, math.sin(u * math.pi * 18.0 + 1.4)) ** 14
-    dash = 0.55 + 0.45 * math.sin(v * math.pi * 6.0 + u * 8.0)
-    streak = clamp01((stripe1 * 0.95 + stripe2 * 0.75) * dash)
-    heat = clamp01(0.05 + 0.95 * streak)
-    alpha = clamp01(0.82 + 0.18 * streak)
-    return heat, alpha
+    lane = math.floor(32 * (u + 1))
+    band = raion_art._noise(lane * .32, 2.7)
+    phase = math.pi * v + math.tau * raion_art._hash(lane, 4)
+    flare = max(0, math.cos(phase)) ** 4
+    heat = .05 + .28 * band + .24 * raion_art._hash(lane, 8) + .25 * flare
+    return clamp01(heat), 1
 
 
 SPEED_PAL = [
-    (6, 12, 34), (12, 26, 68), (20, 52, 118), (34, 98, 178),
-    (64, 158, 232), (124, 212, 255), (204, 242, 255), (255, 255, 255),
+    (12, 18, 37), (16, 24, 48), (18, 33, 61), (24, 44, 77),
+    (32, 58, 94), (43, 76, 112), (60, 99, 138), (84, 130, 168),
 ]
 
 
@@ -89,7 +86,7 @@ EXTRA = {
     "smoke_a": ((32, 32), smoke_shader(1.7), SMOKE_GREY),
     "smoke_b": ((32, 32), smoke_shader(5.3), SMOKE_GREY),
     "scorch": ((32, 32), scorch_shader, SCORCH),
-    "speed_tunnel": ((32, 32), speed_tunnel_shader, SPEED_PAL),
+    "speed_tunnel": ((64, 32), speed_tunnel_shader, SPEED_PAL),
 }
 
 

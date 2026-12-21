@@ -43,9 +43,10 @@ On the **Title Screen** or **Main Menu** (`GAME_MODE_TITLE`), press:
 - **`ACT`**: Resolved act script code (`actNNNNNN`), or a direct raw override in `[RAW]` mode (for testing variants `+1..+9`, tactics `40xxxx`, or brand-new acts).
 - **`VARIANT`**: `0 BASE`, `1 ALT` (`actCodeAlt`), or `2..10` (`BASE+1`..`BASE+9`).
 - **`OUTCOME`**: Sets `ShootRecord::chainStep` (`op_400d`), `EncountRecord::resultType` (`op_4013/4014`), and `AntiShootRecord::resultType` (`op_4119`) together:
-  - `0`: Goal / Attacker Win / Anti-Shoot None
-  - `1`: Punch / Defender Win / Shoot Block (`op_4119 == 1`)
-  - `2`: Catch / Defender Win / Shoot Chain (`op_4119 == 2`)
+  - `0` for goal or attacker win
+  - `1` for punch or defender win
+  - `2` for catch or defender win
+  - For a BLK move's shoot-block alternate, Left and Right toggle between `1 POWER DOWN` and `2 FULL BLOCK`. These scripts need a result banner, so a requested `0` plays as `1` even with RAW ACT or autoplay. Switching back to BASE restores the original selection unless you changed it.
 - **`GRADE`**: Evolution tier (`0..4`, sets move use count `0/20/40/70/99` for scripts checking `op_40e9`).
 - **`SIDE`**: `1` (Home) or `2` (Away, flips stage direction on `op_4003 == 2`).
 - **`PRESET`**: Quick player & uniform presets (`RAIMON`, `IJ TRIO`, `BODY M/L/S`, `FUBUKI/KAZ`, `OGRE`, `ZEUS/APH`).

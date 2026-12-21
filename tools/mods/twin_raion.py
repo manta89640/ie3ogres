@@ -69,8 +69,7 @@ CUT_TIMES = [
     ("02", 3.30, 4.40),  # Panic
     ("03", 4.40, 5.60),  # Lightning Transform
     ("04", 5.60, 7.10),  # Thunder Launch
-    ("05", 7.10, 8.50),  # Re-form & Burst
-    ("06", 8.50, 10.00), # Landing
+    ("05", 7.10, T_END),  # Re-form through landing
 ]
 CUTS = [(nn, k(a), k(b)) for nn, a, b in CUT_TIMES]
 CUT_MAP = {nn: (a, b) for nn, a, b in CUT_TIMES}
@@ -82,7 +81,11 @@ IMPACT_START = round(T_COIL * VFX_KF)
 IMPACT_CUTS = [(nn, max(0, a - IMPACT_START), max(1, b - IMPACT_START)) for nn, a, b in VFX_CUTS]
 IMPACT_FRAMES = VFX_FRAMES - IMPACT_START
 
-LION_CUTS = [(nn, round(a * LION_KF), round(b * LION_KF)) for nn, a, b in CUT_TIMES]
+LION_CUTS = []
+for cut, start, end in CUT_TIMES:
+    # Keep the panic close-up clear of interpolation from either adjacent lion pose.
+    inset = 1 if cut == "02" else 0
+    LION_CUTS.append((cut, round(start * LION_KF) + inset, round(end * LION_KF) - inset))
 LION_FRAMES = max(end for _, _, end in LION_CUTS) + 2
 
 # World geometry
@@ -95,12 +98,13 @@ DEFENDER_SKID = 6.5
 SLAM_CENTER_Z = DEFENDER_SLAM_Z + 10
 
 REFORM_Y = 74.0
-REFORM_Z = 318.0
+REFORM_Z = 380.0
 
-LAND_L1 = [11.5, 0.0, 342.0]
-LAND_L2 = [-11.5, 0.0, 344.5]
+LAND_Z = REFORM_Z + 48.0
+LAND_L1 = [11.5, 0.0, LAND_Z]
+LAND_L2 = [-11.5, 0.0, LAND_Z + 2.5]
 LAND_BALL_X = 16.5
-LAND_BALL_Z = 345.0
+LAND_BALL_Z = LAND_Z + 3.0
 
 MOUTH_LOCAL = base_raion.MOUTH_LOCAL
 JAW_CLAMP = base_raion.JAW_CLAMP
@@ -798,7 +802,7 @@ def player_motion(body_nodes):
     for actor, role in enumerate(("at_s0", "at_s1", "df_s0")):
         for nn, start, end in CUTS:
             # All three roles are loaded once per body type. Hold off-camera poses on two keys.
-            hidden = nn in ("00", "01", "05") if role == "df_s0" else nn in ("02", "04")
+            hidden = nn in ("00", "01") if role == "df_s0" else nn in ("02", "04")
             first = len(frames)
             if hidden:
                 frames.extend([(actor, None)] * 2)
@@ -818,7 +822,7 @@ def player_motion(body_nodes):
     return author.build_ctb(clips), author.build_nsbca("pcm", len(frames), joints)
 
 
-# ---------------------------------------------------------------- Cinematography (7 cuts)
+# ---------------------------------------------------------------- Cinematography
 
 def camera_at(cut_nn, t):
     a, c_end = CUT_MAP[cut_nn]
@@ -850,7 +854,7 @@ def camera_at(cut_nn, t):
         dp = defender_world_pos(t)
         if u < 0.38:
             su = smooth(u / 0.38)
-            eye = [lerp(0.0, -8.0, su), lerp(24.0, 17.5, su), lerp(mid_z - 12.0, DEFENDER_Z - 32.0, su)]
+            eye = [lerp(0.0, -8.0, su), lerp(24.0, 17.5, su), lerp(DEFENDER_Z - 62.0, DEFENDER_Z - 32.0, su)]
             look = [0.0, lerp(14.5, 17.4, su), dp[2]]
             return eye, look
         pu = ease_out((u - 0.38) / 0.62, 1.75)
@@ -883,28 +887,26 @@ def camera_at(cut_nn, t):
         look = [0, max(5, center[1] + 1), center[2] + lerp(4, -1, fall)]
         return eye, look
 
-    # Cut 05: Upward hero shot of both riders & lions re-forming in the sky and bursting into lightning!
-    if cut_nn == "05":
-        j = add3(kit.shake(t * KF, T_REFORM * KF, 2.2, decay=2.8, length=9),
-                 kit.shake(t * KF, T_DISSIPATE * KF, 3.8, decay=3.2, length=12))
-        # Hidden riders are parked below the field until the bolts reach them.
-        focus_t = max(T_REFORM + 0.05, t)
-        rider = rider_root_pos(0, focus_t, {"scale": 1.0, "hip_y": 10.6})
-        look = [0.0, rider[1] + 8.0, rider[2] + 4.0]
-        eye = add3(look, [lerp(-18.0, -30.0, smooth(u)), lerp(-24, 8, smooth(span(t, 7.18, 8.25))),
-                          lerp(91.0, 73.0, smooth(u))])
-        return add3(eye, j), look
-
-    # Cut 06: Hero landing shot — both riders in front (+Z -> -Z), smoking foe clearly visible behind them!
-    j = add3(kit.shake(t * KF, T_LAND_L1 * KF, 2.2, decay=2.8, length=9),
-             kit.shake(t * KF, T_LAND_L2 * KF, 1.8, decay=2.8, length=8))
+    # Follow both riders, easing across the staggered footfalls.
     rig = {"scale": 1.0, "hip_y": 10.6}
-    mid = lerp3(rider_root_pos(0, t, rig), rider_root_pos(1, t, rig), .5)
-    drop = smooth(span(t, a, T_LAND_L2))
-    settle = ease_out(span(t, T_LAND_L2, c_end), 1.65)
-    eye = [lerp(-17, -7, drop) + 5 * settle, mid[1] + lerp(18, 16, drop), LAND_L1[2] + 73 - 11 * settle]
-    look = [0, mid[1] + lerp(11, 10, settle), lerp(LAND_L1[2], DEFENDER_SLAM_Z + 32, settle)]
-    return add3(eye, j), look
+    mid = [0.0, 0.0, 0.0]
+    for offset, weight in ((-.10, .25), (0, .5), (.10, .25)):
+        sample = max(T_REFORM + .05, t + offset)
+        pair = lerp3(rider_root_pos(0, sample, rig), rider_root_pos(1, sample, rig), .5)
+        mid = add3(mid, scale3(pair, weight))
+
+    arc = smooth(span(t, a, T_DISS_END))
+    descend = smooth(span(t, T_DISSIPATE, T_LAND_L2))
+    settle = smooth(span(t, T_LAND_L1, c_end))
+    look_z = lerp(mid[2] + 4, LAND_Z, descend)
+    look = [0, mid[1] + 8 + 3 * descend - settle, look_z - 11 * settle]
+    eye = [lerp(-18, -27, arc) + 20 * descend + 5 * settle,
+           mid[1] + lerp(-16, 16, smooth(span(t, T_REFORM, T_DISS_END))) + 4 * descend,
+           lerp(mid[2] + 95 - 14 * arc, LAND_Z + 73, descend) - 11 * settle]
+    for beat, amplitude, length in ((T_REFORM, 2.2, 9), (T_DISSIPATE, 3.8, 12),
+                                    (T_LAND_L1, 1.1, 9), (T_LAND_L2, .9, 8)):
+        eye = add3(eye, kit.shake(t * KF, beat * KF, amplitude, decay=2.8, length=length))
+    return eye, look
 
 
 def camera_roll(cut_nn, t):
@@ -993,20 +995,23 @@ def bridge_arc_mesh(width=4.2, seed=0.0, rgb=(0.86, 0.98, 1.0)):
     return base_raion.zigzag_bolt_3d([-13.0, 0.0, 0.0], [13.0, 0.0, 0.0], segs=4, amp=3.2, width=width, seed=seed, fork=True, rgb=rgb)
 
 
-def speed_tunnel_mesh(radius=145.0, length=460.0, sides=12, rgb=(1.0, 1.0, 1.0)):
-    """Chaos Break-style scrolling speed-lines storm cylinder (24 quads) replacing the stadium BG during twin-lion cuts."""
-    polys = []
-    z0, z1 = -length * 0.5, length * 0.5
-    for i in range(sides):
-        a0 = (i / sides) * math.tau
-        a1 = ((i + 1) / sides) * math.tau
-        u0, u1 = i / sides * 2.0, (i + 1) / sides * 2.0
-        p00 = (radius * math.cos(a0), radius * math.sin(a0), z0)
-        p10 = (radius * math.cos(a1), radius * math.sin(a1), z0)
-        p11 = (radius * math.cos(a1), radius * math.sin(a1), z1)
-        p01 = (radius * math.cos(a0), radius * math.sin(a0), z1)
-        polys.append([(p00, (u0, 0.0), rgb), (p10, (u1, 0.0), rgb), (p11, (u1, 3.0), rgb), (p01, (u0, 3.0), rgb)])
-    return polys
+def speed_tunnel_mesh():
+    # Taper both ends so the reverse angle still fills the frame.
+    walls = []
+
+    def edge(i, radius, z, v):
+        angle = math.tau * i / 16
+        tint = (.42, .48, .66) if not radius else (1, 1, 1)
+        return ((radius * math.cos(angle), radius * math.sin(angle), z), (i / 4, v), tint)
+
+    for i in range(16):
+        for sign in (-1, 1):
+            a = edge(i, 132, 132 * sign, 1.5 * sign)
+            b = edge(i + 1, 132, 132 * sign, 1.5 * sign)
+            walls.append([a, b, edge(i + .5, 0, 234 * sign, 0)])
+        walls.append([edge(i, 132, -132, -1.5), edge(i + 1, 132, -132, -1.5),
+                      edge(i + 1, 132, 132, 1.5), edge(i, 132, 132, 1.5)])
+    return walls
 
 
 # ---------------------------------------------------------------- Lion models
@@ -1072,13 +1077,19 @@ def build_lion_pac(idx, code):
     a_map = {nm: [0] * nf for nm in LION_NODES}
 
     for f in range(nf):
-        lk = lion_at(idx, f / LION_KF)
+        t = f / LION_KF
+        if CUT_MAP["02"][0] < t < T_COIL:
+            continue
+        lk = lion_at(idx, t)
         if not lk["visible"]:
             continue
         kin = lk["kin"]
         a_base = kin["alpha"]
         mane_a = min(28.0, a_base * 0.90 + 2.5 * kin["flash"])
         for nm, (pos, rot, sc) in lk["parts"].items():
+            # The head-on transform hides the hindquarters behind the mane.
+            if kin["mode"] == "coil" and nm.startswith(("tail_", "torso_hip", "leg_b", "paw_b", "hock_")):
+                continue
             is_glow = (nm == "mane_outer")
             a = max(0, min(28 if is_glow else 31, round(mane_a if is_glow else a_base)))
             if a <= 0:
@@ -1189,6 +1200,13 @@ def lightning_and_bolts_effect():
     tr_fl0 = Part("tr_fl0", "elec_flash", base_raion.square(8, (1.0, 0.99, 0.88)), 54, frames=NF)
     tr_fl1 = Part("tr_fl1", "elec_flash", base_raion.square(8, (1.0, 0.99, 0.88)), 55, frames=NF)
 
+    tunnel = Part("slipstream", "speed_tunnel", speed_tunnel_mesh(), 56, scroll_v=-1.25,
+                  frames=NF, repeat=(True, True))
+    for f in range(round(CUT_MAP["04"][0] * VFX_KF) + 1):
+        t = f / VFX_KF
+        z = min(DEFENDER_Z, GALLOP_Z0 + (GALLOP_Z_COIL - GALLOP_Z0) * t / T_COIL)
+        tunnel.show(f, [0, 18, z], kit.IDENTITY, 1, 31, max_alpha=31)
+
     # Alternating discharges run from each mane back over the flank.
     for slot, part in enumerate(arcs):
         idx = slot // 3
@@ -1269,7 +1287,7 @@ def lightning_and_bolts_effect():
                 discharge(pair, pos, sky_dir, .68 * ease_out(span(u, 0, .55), 2), 1 - smooth(span(u, .55, 1)))
 
     defender_sparks(arcs, (tr_fl0, tr_fl1))
-    parts = [bolt_g0, bolt_g1, bolt_h0, bolt_h1, bolt_s0, bolt_s1, bolt_sh0, bolt_sh1,
+    parts = [tunnel, bolt_g0, bolt_g1, bolt_h0, bolt_h1, bolt_s0, bolt_s1, bolt_sh0, bolt_sh1,
              br0, br1, *arcs, *paw_rings, *sprays, tr_fl0, tr_fl1]
     for p in parts:
         vis = [f for f, a in enumerate(p.alpha) if a]
@@ -1345,10 +1363,7 @@ def impact_burst_smoke_effect():
                 back = add3(center, scale3(kit.unit(sub3(center, eye)), 6))
                 hit_orb.billboard(f, back, eye, 28 + strength * 10, 8 + 18 * strength, f * 23)
 
-        # The last sky key also starts the landing clip.
-        sky_start, sky_end = CUT_MAP["05"]
-        on_field = not round(sky_start * VFX_KF) <= f + IMPACT_START <= round(sky_end * VFX_KF)
-        if t >= T_DF_SLAM and on_field:
+        if t >= T_DF_SLAM:
             sc_fade = smooth(span(t, T_DF_SLAM, T_DF_SLAM + 0.12))
             scorch.show(f, [0.0, 0.45, SLAM_CENTER_Z + DEFENDER_SKID], kit.IDENTITY, 30.0, 25.0 * sc_fade)
         if T_DF_SLAM <= t <= T_DF_SLAM + 0.48:
@@ -1387,8 +1402,7 @@ def impact_burst_smoke_effect():
             u = span(t, T_LAND_L2, T_LAND_L2 + 0.46)
             land_r1.show(f, [LAND_L2[0], 0.5, LAND_L2[2] + 2.0], kit.IDENTITY, lerp(7.0, 32.0, ease_out(u, 1.8)), 27 * (1.0 - u))
 
-        # Continue the smoke cycle across the sky cut.
-        if t >= T_DF_SLAM + .12 and on_field:
+        if t >= T_DF_SLAM + .12:
             dt_s = t - (T_DF_SLAM + 0.12)
             cycle = 1.25
             for i, smk in enumerate(smokes):
@@ -1611,21 +1625,20 @@ CUES = [
     ("04", T_DF_SLAM + 0.04, "thunder"),
     ("04", T_DF_BOUNCE,"fizz"),
 
-    # Cut 05: Re-form & Burst — sky streak, re-form roar, huge dissipation burst!
+    # Re-form through landing
     ("05", 7.12,       "streak"),
     ("05", T_REFORM,   "roar"),
     ("05", T_REFORM + 0.05, "zap"),
     ("05", T_DISSIPATE,"burst"),
     ("05", T_DISSIPATE + 0.06, "thunder"),
 
-    # Cut 06: Landing — ball bounce, staggered landings, closing residual static fizzle!
-    ("06", T_BALL_BOUNCE, "ball"),
-    ("06", T_LAND_L1,  "land"),
-    ("06", T_LAND_L2,  "land"),
-    ("06", AFTERSHOCKS[1], "snap"),
-    ("06", T_BALL_SETTLE, "ball"),
-    ("06", AFTERSHOCKS[2],       "fizz"),
-    ("06", AFTERSHOCKS[3],       "fizz"),
+    ("05", T_BALL_BOUNCE, "ball"),
+    ("05", T_LAND_L1,  "land"),
+    ("05", T_LAND_L2,  "land"),
+    ("05", AFTERSHOCKS[1], "snap"),
+    ("05", T_BALL_SETTLE, "ball"),
+    ("05", AFTERSHOCKS[2],       "fizz"),
+    ("05", AFTERSHOCKS[3],       "fizz"),
 ]
 
 
@@ -1710,20 +1723,9 @@ def act_script():
                 "            move_sprite 0, 128, 162, 20\n"
                 "        }\n"
             )
-        elif nn == "02":
-            extra = (
-                "        at_frame 0 {\n"
-                "            set_effect_mode 0, 0 &\n"
-                "        }\n"
-            )
         elif nn == "03":
-            tick_tr = max(0, round((T_TRANSFORM * KF - start) / SPEED))
             tick_hit = max(0, round((T_HIT * KF - start) / SPEED))
             extra = (
-                f"        at_frame {tick_tr} {{\n"
-                "            set_effect_mode 0, 4 &\n"
-                '            play_effect_clip 0, "00", 1 &\n'
-                "        }\n"
                 f"        at_frame {tick_hit} {{\n"
                 "            op_3077 1 &\n"
                 "        }\n"
@@ -1737,14 +1739,15 @@ def act_script():
                 "        }\n"
             )
         elif nn == last:
+            shadows = round(((T_BALL_BOUNCE - .30) * KF - start) / SPEED)
             extra = (
-                "        at_frame 0 {\n"
+                f"        at_frame {shadows} {{\n"
                 "            op_3083 L1, 0, 1 &\n"
                 "            op_3083 L2, 0, 1 &\n"
                 "            op_3083 L3, 0, 1 &\n"
                 "            op_3081 0, 1 &\n"
                 "        }\n"
-                "        at_frame 6 {\n"
+                f"        at_frame {shadows + 6} {{\n"
                 "            move_sprite 0, -104, 162, 20\n"
                 "        }\n"
                 "        at_frame L5 {\n"

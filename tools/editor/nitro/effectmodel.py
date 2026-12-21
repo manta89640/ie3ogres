@@ -138,6 +138,8 @@ def build(name, parts, textures):
     for tex in textures:
         w, h = tex["width"], tex["height"]
         param = len(tex_data) >> 3 | (int(math.log2(w)) - 3) << 20 | (int(math.log2(h)) - 3) << 23 | tex["format"] << 26
+        if tex.get("transparent0"):
+            param |= 1 << 29
         tex_entries.append({"name": tex["name"], "param": param, "extra": w | h << 11 | 0x80000000})
         tex_data += nitro.pad(tex["texels"], 8)
         pal_entries.append({"name": tex["name"], "offset": len(pal_data), "flag": 0})

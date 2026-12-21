@@ -8,6 +8,7 @@ from pathlib import Path
 
 from hissatsu_kit import clamp01, cross, dot, scale3, sub3, unit
 from nitro import effectmodel as em
+import stroke_head
 
 # ---------------------------------------------------------------- Signature Calligraphic Palettes
 
@@ -329,20 +330,6 @@ def make_textures():
                 acc_h, acc_a = _merge_strokes(acc_h, acc_a, dh, da)
         return clamp01(acc_h), clamp01(acc_a)
 
-    # 7. tex_ball_halo (32x32): Tight blazing crimson-orange halo hugging the speeding ball tip
-    def ball_halo_shader(u, v):
-        r = math.hypot(u, v)
-        if r > 0.96:
-            return 0.0, 0.0
-        ang = math.atan2(v, u)
-        lobe = 0.78 + 0.08 * math.sin(ang * 4.0 + 0.5) + 0.05 * math.cos(ang * 7.0)
-        nd = r / lobe
-        if nd > 1.02:
-            return 0.0, 0.0
-        a = (1.0 - _smoothstep(0.50, 1.02, nd)) * 0.88
-        h = clamp01(0.14 + 0.86 * ((1.0 - clamp01(nd)) ** 0.82))
-        return h, a
-
     def spin_flame(u, v):
         t = (v + 1.0) * 0.5
         center = -0.27 + 0.09 * math.sin(9.0 * t) + 0.48 * t ** 3
@@ -379,7 +366,7 @@ def make_textures():
     e_idx, e_alp = _paint_a5i3((32, 32), enso_brush_shader, samples=3)
     w_idx, w_alp = _paint_a5i3((32, 64), air_swirl_shader, samples=3)
     i_idx, i_alp = _paint_a5i3((64, 64), impact_rays_shader, samples=3)
-    b_idx, b_alp = _paint_a5i3((32, 32), ball_halo_shader, samples=3)
+    b_idx, b_alp = _paint_a5i3((32, 32), stroke_head.shade, samples=3)
 
     return {
         "spin_flame":   em.texture("ki_flame",   32, 64, flame_idx, flame_alp, PAL_BRUSH_ORANGE),
@@ -625,7 +612,7 @@ def build_effect_nsbmds(
         _part("impact_core",  billboard_quad(9.0,  9.0),  "ki_imp_s",  21),
         _part("impact_enso",  billboard_quad(15.5, 15.5), "ki_ens_sc", 22),
         _part("impact_splat", ember_splatter_ring(count=8, radius=10.5, size=2.2, y_spread=13.0, seed=83), "ki_imp_s", 23),
-        _part("ball_head",    billboard_quad(6.6,  6.6),  "ki_halo",   24),
+        _part("ball_head",    billboard_quad(1.0, 1.0), "ki_halo",   24),
     ]
 
     # Mid-air kick arc slices built directly from the REAL 3D boot sweep path!
@@ -694,8 +681,8 @@ def build_effect_nsbmds(
         )
         goal_slices.append({
             "name": f"arc_seg{i}",
-            "u0": i / n_goal_slices,
-            "u1": (i + 1) / n_goal_slices,
+            "u0": u0,
+            "u1": u1,
             "origin": origin,
             "basis": list(sx) + list(sy) + list(sz),
         })

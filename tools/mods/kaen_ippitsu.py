@@ -6,6 +6,7 @@ import math
 
 import hissatsu_kit as kit
 import kaen_ippitsu_art as art
+import stroke_head
 import teach_move as teach
 from hissatsu_kit import (
     DATA,
@@ -62,9 +63,13 @@ T_CUT2       = 4.28
 
 T_IMPACT     = 4.36
 T_HITSTOP    = 4.58
-T_CUT3       = 4.76
+T_BURST_END  = 4.76
+T_CUT3       = T_BURST_END + 4 / KF
 
-T_END        = 5.66
+ARC_SPEED    = 0.70
+T_END        = T_CUT3 + k(0.90 / ARC_SPEED) / KF
+ARC_START    = 0.186
+ARC_ENTRY_RATE = 0.85
 
 NORMAL_CUTS = [
     ("00", 0,         k(T_CUT1)),
@@ -93,9 +98,11 @@ def ball_frame_info(f):
     return True, (f - SC_BASE) / KF
 
 
-SHOT_P1 = [ 60.0,  76.0, 118.0]  # Launches boldly forward & upward-left from the flaming right boot!
-SHOT_P2 = [ 34.0, 134.0, 300.0]  # Taut, athletic, whipping convex rounded arch (blistering speed, zero floatiness)!
-SHOT_P3 = [-42.0,  32.0, 432.0]  # Slices cleanly into TOP-RIGHT quadrant of goal (92u BEFORE goal line!)
+SHOT_P1 = [60.0, 76.0, 118.0]
+SHOT_P2 = [34.0, 134.0, 300.0]
+GOAL_TARGET = [-18.0, 17.0, 522.0]
+# End the cut short of the keeper with the final tangent aimed through the goal.
+SHOT_P3 = lerp3(SHOT_P2, GOAL_TARGET, span(452.0, SHOT_P2[2], GOAL_TARGET[2]))
 
 
 def make_shot_curve(impact_pos):
@@ -127,16 +134,23 @@ def make_shot_curve(impact_pos):
 
 
 def shot_progress(t):
-    """Single continuous progress u in [0, 1] from T_HITSTOP (boot) -> T_END (top-right of goal).
-    Explosive cannonball eruption in Cut 02 (u=0 -> 0.186 in 0.18s), then crisp 0.8x-paced
-    whipping calligraphic arch in Cut 03 (u=0.186 -> 1.00 in 0.90s, ZERO teleport!)."""
+    """Match the release speed to the start of the wide arc."""
     if t <= T_HITSTOP:
         return 0.0
-    u_cut3 = 0.186
     if t < T_CUT3:
-        return u_cut3 * span(t, T_HITSTOP, T_CUT3)
+        u = span(t, T_HITSTOP, T_CUT3)
+        exit_rate = ARC_ENTRY_RATE * (1.0 - ARC_START) / (T_END - T_CUT3)
+        correction = ARC_START - exit_rate * (T_CUT3 - T_HITSTOP)
+        return ARC_START * u + correction * u * (1.0 - u)
     s = span(t, T_CUT3, T_END)
-    return clamp01(u_cut3 + (1.0 - u_cut3) * (0.85 * s + 0.15 * (s ** 1.35)))
+    return lerp(ARC_START, 1.0, lerp(s ** 1.35, s, ARC_ENTRY_RATE))
+
+
+def arc_camera_eye(progress):
+    u = span(progress, ARC_START, 1.0)
+    eye = lerp3([-108.0, 88.0, 28.0], [-153.0, 72.0, 193.0], u)
+    eye[1] -= 64.0 * u * (1.0 - u)
+    return eye
 
 
 def arc_width(u):
@@ -191,12 +205,7 @@ def _sample_channel(arr, f_float, default, is_rot=False):
 
 
 def screw_frame_at(t):
-    """Map timeline t -> mirrored Bakunetsu Screw (pcm104220) frame:
-      - T_LIFTOFF -> T_WHIP_START (0.94s): explosive climb into poised mid-air anticipation coil (f=55 -> 61.5)
-      - T_WHIP_START -> T_IMPACT  (0.30s): LIGHTNING-FAST side-of-leg whip smash! (f=61.5 -> 65.5)
-      - T_IMPACT -> T_HITSTOP     (0.52s): CRUSHING sakuga impact hit-stop drive! (f=65.5 -> 74.0)
-      - T_HITSTOP -> T_CUT3+0.15  (0.51s): violent snap cross-body follow-through! (f=74.0 -> 82.0)
-    """
+    """Map the kick to the mirrored Bakunetsu Screw motion."""
     if t < T_WHIP_START:
         u = ease_out(span(t, T_LIFTOFF, T_WHIP_START), 1.4)
         return lerp(55.0, 61.5, u)
@@ -591,13 +600,7 @@ def compute_impact_geometry(ref_joints):
 
 
 def build_ball_tracks(ref_joints, impact_pos, launch_dir, shot_curve, shot_tangent):
-    """Build 100% CONTINUOUS ball00000001 tracks (ZERO teleports anywhere!):
-      - Cut 00 -> Cut 01: Rising whirlwind orbit around the spinning player (Normal) or far-midfield
-        incoming chained shot curving into the vortex (Shoot Chain), arriving dead-center at `impact_pos`.
-      - Cut 02 Hit-Stop (T_IMPACT -> T_HITSTOP): Locked flush against the driving right boot while squashing.
-      - Cut 02 Launch + Cut 03 Arc (T_HITSTOP -> T_END): ONE SINGLE CONTINUOUS BEZIER CURVE `shot_curve(u)`
-        from u = 0.0 (boot!) -> u = 1.0 (top-right quadrant of goal, 112u before goal line) — ZERO teleport!
-    """
+    """Both entry motions meet at the boot and share the same flight toward goal."""
     waist_t, waist_r, waist_s = [], [], []
     add_t, add_s = [], []
 
@@ -687,7 +690,6 @@ def build_ball_tracks(ref_joints, impact_pos, launch_dir, shot_curve, shot_tange
             asc = [1.20, 1.20, sq]
 
         else:
-            # UNIFIED ZERO-TELEPORT EXPLOSIVE FLIGHT (0.18s violent eruption -> 0.76s blistering whipping arch!)
             u_s = shot_progress(t)
             pos = shot_curve(u_s)
             tang = shot_tangent(u_s)
@@ -744,31 +746,27 @@ def make_camera(impact_pos, shot_curve):
             eye = add3(eye, shake(t, T_LIFTOFF, 1.3, decay=0.10, length=0.18))
             return eye, look
 
-        # Cut 02 (0.52s): Tight bone-crushing hit-stop on the -X side, then camera holds near kicker with
-        # violent launch recoil shake so the ball & flame stroke BLOW PAST SCREEN-RIGHT at rocket speed!
         if t < T_CUT3:
             if t < T_HITSTOP:
                 u = ease_out(span(t, T_CUT2, T_HITSTOP), 1.6)
                 eye = lerp3([impact_pos[0] - 28.0, impact_pos[1] - 1.0, impact_pos[2] + 5.0],
                             [impact_pos[0] - 32.0, impact_pos[1] + 0.5, impact_pos[2] + 3.0], u)
-                look = [impact_pos[0] + 3.5, impact_pos[1] - 3.0, impact_pos[2] + 3.5]
             else:
                 u = ease_out(span(t, T_HITSTOP, T_CUT3), 1.4)
-                bp_now = shot_curve(shot_progress(t))
                 eye = lerp3([impact_pos[0] - 32.0, impact_pos[1] + 0.5, impact_pos[2] + 3.0],
                             [impact_pos[0] - 35.0, impact_pos[1] + 1.5, impact_pos[2] - 1.0], u)
-                look = lerp3([impact_pos[0] + 3.5, impact_pos[1] - 3.0, impact_pos[2] + 3.5], bp_now, u * 0.12)
+            # The two preceding camera clips each append one padding frame.
+            release_t = min(t + 2 / KF, T_CUT3)
+            travel = sub3(shot_curve(shot_progress(release_t)), impact_pos)
+            follow = lerp(0.60, 0.35, span(release_t, T_HITSTOP, T_CUT3))
+            look = add3(add3(impact_pos, [3.5, -3.0, 3.5]), scale3(travel, follow))
             eye = add3(eye, shake(t, T_IMPACT, 4.2, decay=0.14, length=0.28))
             eye = add3(eye, shake(t, T_HITSTOP, 4.6, decay=0.08, length=0.18))
             return eye, look
 
-        # Cut 03 (0.76s): Blistering match-on-action wide stadium view on the SAME -X side!
-        # Ball rips in from screen-left moving LEFT-TO-RIGHT & UPWARD, whips across a taut, rounded
-        # calligraphic arch at full cannonball velocity, and slams toward TOP-RIGHT of goal!
+        eye = arc_camera_eye(shot_progress(t))
         u = span(t, T_CUT3, T_END)
-        u_ease = ease_out(u, 1.15)
-        eye = lerp3([-76.0, 58.0, -74.0], [-64.0, 51.0, -34.0], u_ease)
-        look = lerp3([-10.0, 50.0, 440.0], [-18.0, 41.0, 470.0], u_ease)
+        look = add3(eye, lerp3([130.0, -6.0, 126.0], [101.0, -2.0, 150.0], u))
         eye = add3(eye, shake(t, T_CUT3, 1.6, decay=0.09, length=0.18))
         return eye, look
 
@@ -842,7 +840,7 @@ def build_motion_pacs():
         pcm_entries.append({"code": ACT * 100 + bt, "file": pname})
     kit.add_pack_entries(DATA / "model" / "char" / "pcm" / "pack.json", pcm_entries)
 
-    return ref_joints, impact_pos, launch_dir, shot_curve, bal_t, camera_at
+    return ref_joints, impact_pos, launch_dir, shot_curve, shot_tangent, bal_t, bal_s, camera_at
 
 
 # ---------------------------------------------------------------- 3D Effect Animation Builder
@@ -953,17 +951,14 @@ def write_effect_pac(slot_num, model_name, nsbmd_bytes, tracks, cuts, nframes):
     return {"code": ACT * 100 + slot_num, "file": fname}
 
 
-def build_effect_pacs(ref_joints, impact_pos, launch_dir, shot_curve, bal_t, camera_at):
+def build_effect_pacs(ref_joints, impact_pos, launch_dir, shot_curve, shot_tangent, bal_t, bal_s, camera_at):
     boot_arc_fn = make_boot_arc_sampler(ref_joints)
     boot_arc_eye = camera_at(k((T_WHIP_START + T_IMPACT) * 0.5))[0]
 
-    # Per-slice eye reference along the unified curve:
-    # Both Cut 02 (-40..-46, 51, 10..4) and Cut 03 (-76..-66, 62..56, -74..-42) sit on the SAME -X side,
-    # so every single brushstroke slice faces BOTH cameras squarely with lush full width!
     def goal_arc_eye_fn(u_mid):
-        if u_mid < 0.18:
+        if u_mid < ARC_START:
             return [-42.0, 52.0, 8.0]
-        return lerp3([-76.0, 58.0, -74.0], [-64.0, 51.0, -34.0], clamp01((u_mid - 0.16) / 0.84))
+        return arc_camera_eye(u_mid)
 
     nsbmd1, nsbmd2, eff1_names, eff2_names, boot_slices, wind_slices, goal_slices = art.build_effect_nsbmds(
         boot_arc_fn, boot_arc_eye, N_BOOT_SLICES,
@@ -1117,9 +1112,9 @@ def build_effect_pacs(ref_joints, impact_pos, launch_dir, shot_curve, bal_t, cam
                 )
 
         # 2. Panel 3 Crushing Impact Starburst Rays, Flash, Shockwave Enso & Splatter + Launch Detonation Kick!
-        if T_IMPACT <= t <= T_CUT3 - 0.01:
+        if T_IMPACT <= t <= T_BURST_END - 0.01:
             age = t - T_IMPACT
-            u_imp = span(t, T_IMPACT, T_CUT3 - 0.01)
+            u_imp = span(t, T_IMPACT, T_BURST_END - 0.01)
             launch_kick = 1.0 + 0.34 * pulse(t, T_HITSTOP, 0.02, 0.10)
             r_sc = lerp(0.42, 1.40, ease_out(span(age, 0.0, 0.10), 3.0)) * launch_kick
             r_a = 31.0 * (1.0 - ease_in(span(u_imp, 0.65, 1.0), 1.5))
@@ -1148,30 +1143,18 @@ def build_effect_pacs(ref_joints, impact_pos, launch_dir, shot_curve, bal_t, cam
                 alpha=28.0 * (1.0 - ease_in(span(u_imp, 0.50, 1.0), 1.5)),
             )
 
-        # 3. Blazing crimson-orange brush-tip halo tucked slightly BEHIND ball so ball NEVER disappears/occludes!
-        if t >= T_HITSTOP:
-            u_b_sc = shot_progress(t)
-            tang_now = unit(sub3(shot_curve(min(1.0, u_b_sc + 0.01)), bp)) if u_b_sc < 0.99 else launch_dir
-            away_cam = unit(sub3(bp, eye))
-            halo_pos = add3(bp, add3(scale3(tang_now, -2.4), scale3(away_cam, 1.6)))
-            a_head = 23.0 * ease_out(span(t, T_HITSTOP, T_HITSTOP + 0.03), 2.2)
-            sc_head = lerp(0.95, 1.32, smooth(span(u_b_sc, 0.16, 1.0)))
-            e2["ball_head"].show(
-                f, halo_pos,
-                rot=kit.billboard(halo_pos, eye, spin=(t * 720.0) % 360.0),
-                sc=sc_head * (1.0 + 0.10 * math.sin(t * 70.0)),
-                alpha=a_head,
-            )
-
-        if t >= T_HITSTOP:
+        if f >= k(T_HITSTOP):
             u_ball = shot_progress(t)
-            u_head = min(1.0, u_ball + 0.002)
+            rot, size = stroke_head.ball_pose(bp, eye, shot_tangent(u_ball), bal_s[f], BALL_RADIUS, arc_width(u_ball))
+            ignition = smooth(span(t, T_HITSTOP + 0.02, T_HITSTOP + 0.06))
+            e2["ball_head"].show(f, bp, rot=rot, sc=size, alpha=31 * ignition)
+
             for sf in goal_slices:
                 u0, u1 = sf["u0"], sf["u1"]
-                if u_head <= u0 + 0.001:
+                if u_ball <= u0 + 0.001:
                     continue
-                grow = clamp01((u_head - u0) / (u1 - u0))
-                age_behind = max(0.0, u_head - u1)
+                grow = clamp01((u_ball - u0) / (u1 - u0))
+                age_behind = max(0.0, u_ball - u1)
                 w_tap = 1.0 - 0.10 * smooth(span(age_behind, 0.55, 0.98))
                 a_seg = 31.0 * (1.0 - 0.16 * smooth(span(age_behind, 0.65, 0.99)))
                 e2[sf["name"]].show(
@@ -1462,8 +1445,7 @@ def main():
     if args.dry_run:
         return
 
-    ref_joints, impact_pos, launch_dir, shot_curve, bal_t, camera_at = build_motion_pacs()
-    build_effect_pacs(ref_joints, impact_pos, launch_dir, shot_curve, bal_t, camera_at)
+    build_effect_pacs(*build_motion_pacs())
     art.install_real_ie3_sound_bank(DATA / "sound", SOUND_BANK)
     save_scripts()
     build_name_images()

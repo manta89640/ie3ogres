@@ -7,6 +7,7 @@ import math
 
 import hissatsu_kit as kit
 import koutei_penguin_r_art as art
+import stroke_head
 import teach_move as teach
 from hissatsu_kit import (
     DATA,
@@ -748,7 +749,7 @@ def build_motion_pacs():
     )
     kit.add_pack_entries(DATA / "effect3d" / "eff" / "pack.json", [{"code": ACT * 100 + 10, "file": peng_name}])
 
-    return l2_ref, impact_pos, launch_dir, shot_curve, shot_tangent, bal_t, camera_at, peng_pos_at
+    return l2_ref, impact_pos, launch_dir, shot_curve, shot_tangent, bal_t, bal_s, camera_at, peng_pos_at
 
 
 # ---------------------------------------------------------------- 3D Effect Animation Builder
@@ -846,7 +847,7 @@ def _place_ribbon_seg(track, f, p_head, p_tail, eye, width_sc=1.0, alpha=28.0):
     track.show(f, p_head, rot=rot, sc=[width_sc, dist, 1.0], alpha=alpha)
 
 
-def build_effect_pacs(l2_joints, impact_pos, launch_dir, shot_curve, shot_tangent, bal_t, camera_at, peng_pos_at):
+def build_effect_pacs(l2_joints, impact_pos, launch_dir, shot_curve, shot_tangent, bal_t, bal_s, camera_at, peng_pos_at):
     boot_arc_fn = make_boot_arc_sampler(l2_joints)
     boot_arc_eye = camera_at(k((T_WHIP_START + T_IMPACT) * 0.5))[0]
 
@@ -1033,12 +1034,8 @@ def build_effect_pacs(l2_joints, impact_pos, launch_dir, shot_curve, shot_tangen
             e2["ball_wrap0"].show(ef, bp, rot=r_wrap0, sc=[d_sc * 1.20, d_sc * 1.20, d_sc * 1.40], alpha=a_wrap)
             e2["ball_wrap1"].show(ef, bp, rot=r_wrap1, sc=[d_sc * 1.30, d_sc * 1.30, d_sc * 1.52], alpha=a_wrap * 0.94)
 
-            e2["ball_head"].show(
-                ef, bp,
-                rot=kit.billboard(bp, eye, spin=(t * 580.0) % 360.0),
-                sc=d_sc * (1.26 + 0.12 * math.sin(t * 68.0)),
-                alpha=a_wrap,
-            )
+            rot, size = stroke_head.ball_pose(bp, eye, tang, bal_s[f], BALL_RADIUS, arc_width(u_b))
+            e2["ball_head"].show(ef, bp, rot=rot, sc=size, alpha=a_wrap)
 
             if t >= T_SONIC - 0.04:
                 u_cone = ease_out(span(t, T_SONIC - 0.04, T_SONIC + 0.18), 2.0)
@@ -1087,13 +1084,12 @@ def build_effect_pacs(l2_joints, impact_pos, launch_dir, shot_curve, shot_tangen
 
         if t >= T_HITSTOP:
             u_ball = shot_progress(t)
-            u_head = min(1.0, u_ball + 0.002)
             for sf in goal_slices:
                 u0, u1 = sf["u0"], sf["u1"]
-                if u_head <= u0 + 0.001:
+                if u_ball <= u0 + 0.001:
                     continue
-                grow = clamp01((u_head - u0) / (u1 - u0))
-                age_behind = max(0.0, u_head - u1)
+                grow = clamp01((u_ball - u0) / (u1 - u0))
+                age_behind = max(0.0, u_ball - u1)
                 w_tap = 1.0 - 0.10 * smooth(span(age_behind, 0.58, 0.98))
                 a_seg = 31.0 * (1.0 - 0.16 * smooth(span(age_behind, 0.68, 0.99)))
                 e2[sf["name"]].show(
@@ -1354,8 +1350,7 @@ def main():
     if args.dry_run:
         return
 
-    l2_ref, impact_pos, launch_dir, shot_curve, shot_tangent, bal_t, camera_at, peng_pos_at = build_motion_pacs()
-    build_effect_pacs(l2_ref, impact_pos, launch_dir, shot_curve, shot_tangent, bal_t, camera_at, peng_pos_at)
+    build_effect_pacs(*build_motion_pacs())
     art.install_sound_bank(DATA / "sound", SOUND_BANK)
     save_script()
     if not args.animation_only:
