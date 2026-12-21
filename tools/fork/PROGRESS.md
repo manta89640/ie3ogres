@@ -99,3 +99,4 @@
 | 2026-12-20 | CUtilGameScriptEvents.cpp | matched 22 CSceneScriptThread script handlers in pure C++ (22/79 pure C++, 57 NONMATCHING left) | 9dcca09f |
 | 2026-12-20 | CUtilGameScriptEvents.cpp | matched 10 more CSceneScriptThread script handlers (camera target/pan, encount, field effects; 32/79 pure C++, 47 NONMATCHING left) | ea850b00 |
 | 2026-12-20 | CUtilGameShootAndClock.cpp | matched 5 more CUtilGame methods (getActiveGoalSideMode, copyTeamFormationOrder, setTeamTacticsMode, finalizeAntiShootRecord, updateBallCameraCenterOffset; 36/80 pure C++, 44 NONMATCHING left) | pending |
+| 2026-12-21 | overlay16/scenescriptthread.s, scenedirection.s | split into 3 and 2 asm pieces (by function count) so parallel agents own disjoint files; SBINs unchanged | split asm for parallel decomp |
