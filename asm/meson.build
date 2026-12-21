@@ -41,6 +41,8 @@ ie3ogre_asm += files(
     'overlay16/cquitmenumanager.s',
     'overlay16/ov16_020efa04.s',
     'overlay16/ov16_020f3f00.s',
+    'overlay16/scenescriptthread_1.s',
+    'overlay16/scenescriptthread_2.s',
     'overlay16/scenescriptthread.s',
     'overlay16/ov16_graphics.s',
     'overlay16/ov16_rodata_021178a4.s',
@@ -166,6 +168,7 @@ ie3ogre_asm += files(
     'logicthink.s',
     'middleware.s',
     'recordmanager.s',
+    'scenedirection_1.s',
     'scenedirection.s',
     'wirelessutil.s'
 )
