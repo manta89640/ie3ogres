@@ -6,10 +6,11 @@
 #include "CUnitMan.hpp"
 #include "CWirelessUtil.hpp"
 #include "GameData.hpp"
+#include "HissatsuDebug.hpp"
 #include "SceneParams.hpp"
 // clang-format on
 
-#ifdef NONMATCHING
+#if defined(NONMATCHING) || defined(ENABLE_HISSATSU_DEBUG)
 void CMainPlayScreenInit::initMatchTeams(void)
 {
     gGameData.matchSeed = gLogicThink.getMatchSeed();
@@ -61,6 +62,12 @@ void CMainPlayScreenInit::initMatchTeams(void)
 
 void CMainPlayScreenInit::init(void)
 {
+#ifdef ENABLE_HISSATSU_DEBUG
+    if (HissatsuDebug::isActive()) {
+        HissatsuDebug::onMenuInit(this->screenManager);
+        return;
+    }
+#endif
     g3DDevice->setEdgeMarking(1);
     this->resetScoreboardState();
     this->resetTimerState();
@@ -346,6 +353,12 @@ _reset_state:
 void CMainPlayScreenInit::update(BOOL param1)
 {
     (void)param1;
+#ifdef ENABLE_HISSATSU_DEBUG
+    if (HissatsuDebug::isActive()) {
+        HissatsuDebug::onMenuUpdate(this->screenManager);
+        return;
+    }
+#endif
     if (gPlayLoader.isLoading()) {
         return;
     }

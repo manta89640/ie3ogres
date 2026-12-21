@@ -5,6 +5,7 @@
 #include "CLogicThink.hpp"
 #include "CThinkManager.hpp"
 #include "CUnitMan.hpp"
+#include "Heijoushin.hpp"
 #include "Random.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
@@ -715,7 +716,9 @@ int CUtilGame::calcUnitBasePowerForType(Unit *unit, int powerType)
         total += weights[7] * getUnitEffectiveStat(2, unit);
     }
     if (weights[8] != 0) {
-        total += weights[8] * getUnitEffectiveStat(3, unit);
+        int guard = getUnitEffectiveStat(3, unit);
+        total += weights[8] * Heijoushin::effectiveGuard(unit, guard, weights[Heijoushin::ScenarioCategory],
+                                                        weights[Heijoushin::RequiredFlags]);
     }
     if (weights[9] != 0) {
         total += weights[9] * getUnitEffectiveStat(4, unit);

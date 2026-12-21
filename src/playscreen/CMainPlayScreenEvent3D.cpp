@@ -13,6 +13,7 @@
 #include "CUtilGame.hpp"
 #include "CWirelessUtil.hpp"
 #include "GameData.hpp"
+#include "HissatsuDebug.hpp"
 #include "graphics.hpp"
 // clang-format on
 
@@ -264,6 +265,12 @@ void CMainPlayScreenEvent3D::update(BOOL param1)
     if (g3DGameMapObject->detachFile(-1) == TRUE) {
         return;
     }
+
+#ifdef ENABLE_HISSATSU_DEBUG
+    if (HissatsuDebug::isActive()) {
+        HissatsuDebug::onEvent3DUpdate(this->screenManager);
+    }
+#endif
 
     gPlayLoader.stepLoad(1);
     if (!gPlayLoader.isFadeActive()) {

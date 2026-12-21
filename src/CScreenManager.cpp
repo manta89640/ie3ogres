@@ -5,6 +5,7 @@
 
 #include "CLogicThink.hpp"
 #include "CommonScreen.hpp"
+#include "HissatsuDebug.hpp"
 #include "graphics.hpp"
 
 #include "init/arm9_init.hpp"
@@ -42,6 +43,11 @@ void CScreenManager::clear(void)
 
 BOOL CScreenManager::updateKeys(u16 pressed, u16 held)
 {
+#ifdef ENABLE_HISSATSU_DEBUG
+    if (HissatsuDebug::handleGlobalKeys(pressed, held)) {
+        return FALSE;
+    }
+#endif
     if (this->nextMainDisplay != 0) {
         if ((this->subScreen != NULL) && (!Graphics::IsSubFading())) {
             this->subScreen->updateKeys(pressed, held);

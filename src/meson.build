@@ -13,6 +13,7 @@ ie3ogre_cpp += files(
     'vramtexpool.cpp',
     'CConfig.cpp',
     'CScreenManager.cpp',
+    'HissatsuDebug.cpp',
     'CFontManager.cpp',
     'CCalcMap.cpp',
     'CDistanceMap.cpp',

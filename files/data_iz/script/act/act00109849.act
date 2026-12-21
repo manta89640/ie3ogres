@@ -1,0 +1,164 @@
+function 1, 4097 {
+    set &L1, op_4011(2, 0)
+    set &L3, op_4012(2)
+    fade_out 1
+    op_304a 109840
+    op_3047
+    load_se_bank 2, "3D_9840"
+    if eq(op_4003(L1), 2) {
+        op_3074 5
+    }
+    create_player L1, 0, 1
+    load_player_motion L1, 0
+    set_player_pos L1, 0, 0.0, 0.0, 0.0
+    wait_chars_loaded &
+    load_ball 0, 0
+    load_ball_motion 0
+    set_ball_pos 0, 0.0, 0.0, 0.0
+    load_effect 0, 0, 4
+    set_effect_mode 0, 0
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 8.0
+    load_effect 1, 1
+    set_effect_pos 1, 0.0, 0.0, 0.0
+    load_effect 2, 2
+    set_effect_pos 2, 0.0, 0.0, 0.0
+    load_effect 3, 3
+    set_effect_pos 3, 0.0, 0.0, 0.0
+    setup_begin &
+    load_sprite 0, "mbv_c482"
+    set_sprite_pos 0, 360, 135
+    show_sprite 0, 1
+    op_3087 0, 50, 0
+    if eq(op_4119(), 1) {
+        op_3070 "ブロック シュートをパワーダウン"
+        load_sprite 1, "mbv_c002"
+    }
+    else 1
+    if eq(op_4119(), 2) {
+        op_3070 "ブロック 成功"
+        load_sprite 1, "mbv_c004"
+    }
+    set_sprite_pos 1, 256, 157
+    show_sprite 1, 1
+    op_3078 L1
+    op_3079
+    nameplate_create 0, L1, L3
+    nameplate_show 1
+    setup_end &
+    set &L2, sub(op_4005("04_cm_1"), 12)
+    fade_in 1 &
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "00_df_s0_1" &
+            play_ball_clip 0, "00_bl_1" &
+            play_effect_clip 1, "00_ef_1", 2 &
+            play_effect_clip 2, "00_ef_1", 2 &
+            play_effect_clip 3, "00_ef_1", 2 &
+            op_3048 "00_cm_1" &
+        }
+        at_frame 1 {
+            play_se 2, 9 &
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "01_df_s0_1" &
+            play_ball_clip 0, "01_bl_1" &
+            play_effect_clip 1, "01_ef_1", 2 &
+            play_effect_clip 2, "01_ef_1", 2 &
+            play_effect_clip 3, "01_ef_1", 2 &
+            op_3048 "01_cm_1" &
+            op_3081 0, 0 &
+        }
+        at_frame 2 {
+            play_se 2, 2 &
+        }
+        at_frame 10 {
+            move_sprite 0, 128, 135, 18
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "02_df_s0" &
+            play_ball_clip 0, "02_bl" &
+            play_effect_clip 1, "02_ef", 2 &
+            play_effect_clip 2, "02_ef", 2 &
+            play_effect_clip 3, "02_ef", 2 &
+            op_3048 "02_cm" &
+        }
+        at_frame 25 {
+            play_se 2, 3 &
+        }
+        at_frame 28 {
+            op_3077 1 &
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "03_df_s0_1" &
+            play_ball_clip 0, "03_bl_1" &
+            play_effect_clip 1, "03_ef_1", 2 &
+            play_effect_clip 2, "03_ef_1", 2 &
+            play_effect_clip 3, "03_ef_1", 2 &
+            op_3048 "03_cm_1" &
+        }
+        at_frame 2 {
+            play_se 2, 4 &
+        }
+        at_frame 10 {
+            play_se 2, 5 &
+        }
+        at_frame 35 {
+            play_se 2, 6 &
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "04_df_s0_1" &
+            play_ball_clip 0, "04_bl_1" &
+            play_effect_clip 1, "04_ef_1", 2 &
+            play_effect_clip 2, "04_ef_1", 2 &
+            play_effect_clip 3, "04_ef_1", 2 &
+            op_3048 "04_cm_1" &
+            op_3081 0, 1 &
+        }
+        at_frame 0 {
+            play_se 2, 9 &
+        }
+        at_frame 23 {
+            play_se 2, 10 &
+        }
+        at_frame 26 {
+            play_se 2, 11 &
+        }
+        at_frame 26 {
+            op_3077 1 &
+        }
+        at_frame 32 {
+            move_sprite 1, 48, 157, 10
+        }
+        at_frame 84 {
+            move_sprite 0, -104, 135, 18
+        }
+        at_frame 84 {
+            move_sprite 1, -160, 157, 18
+        }
+        at_frame L2 {
+            fade_out 1
+        }
+    }
+    free_player L1, 0
+    free_ball 0
+    free_effect 0
+    free_effect 1
+    free_effect 2
+    free_effect 3
+    free_sprite 0
+    free_sprite 1
+    nameplate_destroy
+    if eq(op_4119(), 2) {
+        op_4060 L1
+    }
+    op_304c
+}

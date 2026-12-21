@@ -35,11 +35,12 @@ def k(seconds):
 T_START, T_FINAL_STRIDE, T_PLANT, T_COCKED, T_SWING, T_CONTACT = 0.34, 0.80, 0.96, 1.03, 1.10, 1.26
 PULSES = (T_CONTACT + 0.22, T_CONTACT + 0.46, T_CONTACT + 0.70)
 T_RELEASE = T_CONTACT + 0.9
+T_SKID = T_RELEASE + 0.18
 T_LAND = T_RELEASE + 0.36
-CUT_TIMES = [("00", T_START + 0.04, T_FINAL_STRIDE + 0.02), ("01", T_FINAL_STRIDE + 0.02, T_RELEASE + 0.04), ("02", T_RELEASE + 0.04, T_RELEASE + 0.94),
-             ("03", T_RELEASE + 0.94, T_RELEASE + 2.24)]
+CUT_TIMES = [("00", T_START + 0.04, T_FINAL_STRIDE + 0.02), ("01", T_FINAL_STRIDE + 0.02, T_RELEASE + 0.38),
+             ("02", T_RELEASE + 0.38, T_RELEASE + 1.18), ("03", T_RELEASE + 1.18, T_RELEASE + 2.30)]
 CUTS = [(nn, k(a), k(b)) for nn, a, b in CUT_TIMES]
-FRAMES = CUTS[-1][2]
+FRAMES = CUTS[-1][2] + 1
 
 BALL_START = [0.0, 34.0, 0.0]
 HIT = [0.0, 10.0, 0.0]
@@ -60,9 +61,8 @@ def ball_path(t):
     if t <= T_RELEASE:
         return add3(HIT, [0.0, 0.0, drive(t)])
     a = t - T_RELEASE
-    rise = span(a, 0.94, 2.24)
-    height = HIT[1] + 8.0 * ease_out(a / 0.94, 2) + 16.0 * math.sin(0.8 * math.pi * rise) - 2.0 * rise
-    return [6.0 * math.sin(math.pi * rise), height, drive(T_RELEASE) + 40 * a + 60 * a * a]
+    height = HIT[1] + 5.0 * ease_out(a / 2.30, 2.4)
+    return [0.0, height, drive(T_RELEASE) + 175.0 * a + 18.0 * a * a]
 
 
 
@@ -74,14 +74,14 @@ def ball_track():
         if t < T_CONTACT:
             angle += 540 / KF
         elif t > T_RELEASE:
-            angle += 1400 / KF
+            angle += 1800 / KF
         spin.append(author.euler([angle % 360.0, 0, 0]))
         throb = sum(pulse(t, p, 0.04, 0.12) for p in PULSES)
         if T_CONTACT <= t <= T_RELEASE:
             squeeze = 0.24 * ease_out(span(t, T_CONTACT, T_CONTACT + 0.05), 2) + 0.06 * throb
             scale.append([1.0 - squeeze, 1.0 + 0.4 * squeeze, 1.0 + 0.4 * squeeze])
-        elif T_RELEASE < t <= T_RELEASE + 0.1:
-            stretch = 0.3 * (1 - span(t, T_RELEASE, T_RELEASE + 0.1))
+        elif T_RELEASE < t <= T_RELEASE + 0.14:
+            stretch = 0.36 * (1 - span(t, T_RELEASE, T_RELEASE + 0.14))
             scale.append([1.0 - 0.3 * stretch, 1.0 - 0.3 * stretch, 1.0 + stretch])
         else:
             scale.append([1.0, 1.0, 1.0])
@@ -111,11 +111,13 @@ KICK_KEYS = [
     (T_CONTACT, {"waist": [-6, -6, 42], "chest": [-6, 8, 12], **arms((56, 30, 20), (-42, 0, 10))}),
     (T_CONTACT + 0.25, {"waist": [-10, -8, 46], "chest": [-8, 10, 13], **arms((58, 34, 18), (-48, -6, 10))}),
     (T_RELEASE - 0.02, {"waist": [-12, -10, 48], "chest": [-8, 10, 13], **arms((58, 36, 18), (-52, -6, 10))}),
-    (T_RELEASE + 0.08, {"waist": [-4, -36, 38], "chest": [0, 16, 10], **arms((38, 52, 25), (-30, -22, 15))}),
-    (T_RELEASE + 0.25, {"waist": [8, -20, 16], "chest": [6, 8, 6], **arms((54, 20, 35), (30, -10, 30))}),
-    (T_LAND, {"waist": [18, -6, 4], "chest": [12, 0, 0], **arms((56, 24, 45), (56, 24, 45))}),
-    (T_RELEASE + 0.65, {"waist": [4, 0, 0], "chest": [4, 0, 0], **arms((72, 8, 30), (72, 8, 30))}),
-    (T_RELEASE + 1.10, {"waist": [2, 0, 0], "chest": [3, 0, 0], **arms((76, 4, 26), (76, 4, 26))}),
+    (T_RELEASE + 0.08, {"waist": [-14, -44, 46], "chest": [-12, 18, 14], **arms((34, 62, 22), (-36, -30, 14))}),
+    (T_RELEASE + 0.22, {"waist": [10, -28, 22], "chest": [8, 10, 8], **arms((44, 42, 40), (22, -26, 36))}),
+    (T_LAND, {"waist": [44, -14, 8], "chest": [28, 6, 4], **arms((38, 56, 56), (34, -30, 50))}),
+    (T_RELEASE + 0.65, {"waist": [48, -10, 4], "chest": [32, 4, 2], **arms((40, 62, 58), (44, 52, 60))}),
+    (T_RELEASE + 1.15, {"waist": [46, -8, 3], "chest": [38, 2, 0], **arms((42, 60, 56), (46, 50, 58))}),
+    (T_RELEASE + 1.65, {"waist": [50, -8, 3], "chest": [30, 2, 0], **arms((40, 62, 58), (44, 52, 60))}),
+    (T_RELEASE + 2.25, {"waist": [47, -8, 3], "chest": [36, 2, 0], **arms((42, 60, 56), (46, 50, 58))}),
 ]
 READY = {"waist": [8, 0, 0], "chest": [4, 0, 0], **arms((72, 8, 30), (72, 8, 30))}
 RUN_LEAN = {"waist": [18, 0, 0], "chest": [6, 0, 0], **arms((68, 0, 85), (68, 0, 85))}
@@ -127,15 +129,16 @@ APPROACH = math.radians(35)
 
 
 def waist_height(t):
-    """Pelvis offset: a sprint bob, a deep load on the plant, the support leg driving up through the strike."""
+    """Pelvis offset: sprint bob, deep load on plant, drive through strike, heavy recoil into low exhausted crouch."""
     run = 0.0
     if t < T_FINAL_STRIDE:
         for _, contact, off in STANCES:
             if off - contact < 0.2:
                 run += -1.5 * pulse(t, (contact + off) / 2, 0.07, 0.07)
     keys = [(0.0, -1.0), (T_START, -1.6), (T_FINAL_STRIDE, -0.6), (T_FINAL_STRIDE + 0.08, 0.2), (T_PLANT, -3.2),
-            (T_COCKED, -3.6), (T_SWING, -3.8), (T_CONTACT, -0.9), (T_CONTACT + 0.25, -0.2), (T_RELEASE, 0.1), (T_RELEASE + 0.08, 0.3), (T_RELEASE + 0.25, -0.8), (T_LAND, -3.2),
-            (T_RELEASE + 0.65, -1.4), (T_RELEASE + 1.1, -1.1)]
+            (T_COCKED, -3.6), (T_SWING, -3.8), (T_CONTACT, -0.9), (T_CONTACT + 0.25, -0.2), (T_RELEASE, 0.1),
+            (T_RELEASE + 0.08, 0.8), (T_RELEASE + 0.22, -1.4), (T_LAND, -5.8), (T_RELEASE + 0.65, -5.5),
+            (T_RELEASE + 1.15, -5.2), (T_RELEASE + 1.65, -5.6), (T_RELEASE + 2.25, -5.3)]
     base = author.track([(k(a), v) for a, v in keys], FRAMES)[min(FRAMES - 1, k(t))]
     tremble = 0.08 * math.sin(t * 92) if T_CONTACT < t < T_RELEASE else 0.0
     return base + run + tremble
@@ -159,8 +162,9 @@ def root_position(t, side, rig):
         s = -RUN_UP * (1 - ease_in(span(t, T_START, T_PLANT), 1.5))
         return add3(plant, kit.scale3(d, s))
     carry = 1.2 * ease_out(span(t, T_PLANT, T_PLANT + 0.15), 2)
-    step = [0.0, 0.0, 2.2 * smooth(span(t, T_RELEASE + 0.2, T_LAND + 0.1))]
-    return add3(add3(plant, kit.scale3(d, carry)), step)
+    recoil = ease_out(span(t, T_RELEASE, T_LAND + 0.06), 2.0)
+    kickback = [side * 5.0 * rig["scale"] * recoil, 0.0, -8.0 * rig["scale"] * recoil]
+    return add3(add3(plant, kit.scale3(d, carry)), kickback)
 
 
 def root_yaw(t, side):
@@ -227,7 +231,8 @@ def player_track(body_nodes, mirrored):
     d = run_direction(side)
     lateral = kit.unit(kit.cross([0.0, 1.0, 0.0], d))
     plant_spot = [side * (rig["x"] + rig["hip"] + 0.9 * rig["scale"]), 1.45, 0.6]
-    land_spot = [side * (rig["x"] - 2.0 * rig["scale"]), 1.45, 3.2]
+    skid_plant = [plant_spot[0] + side * 5.6 * rig["scale"], 1.45, plant_spot[2] - 8.4 * rig["scale"]]
+    land_spot = [side * (rig["x"] + 2.4 * rig["scale"]), 1.45, 0.6 - 4.4 * rig["scale"]]
     run_yaw = kit.yaw(-side * math.degrees(APPROACH))
     for f in range(FRAMES):
         t = f / KF
@@ -282,12 +287,20 @@ def player_track(body_nodes, mirrored):
                 spot = add3(lerp3(stance_spot(*last_plant, "plant"), plant_spot, smooth(u)),
                             [0.0, 4.5 * rig["scale"] * math.sin(math.pi * u), 0.0])
             kit.place_foot(joints, plant, f, local(spot), foot_frame=author.mul3(run_yaw, kit.transpose(root_r)))
-        else:
-            pivot = 34 * smooth(span(t, T_COCKED, T_CONTACT)) * (1 - smooth(span(t, T_RELEASE + 0.2, T_RELEASE + 0.6)))
-            toes = 22 * smooth(span(t, T_CONTACT, 1.4)) * (1 - smooth(span(t, T_RELEASE, T_RELEASE + 0.2)))
+        elif t <= T_RELEASE:
+            pivot = 34 * smooth(span(t, T_COCKED, T_CONTACT))
+            toes = 22 * smooth(span(t, T_CONTACT, 1.4))
             rise = 0.7 * rig["scale"] * toes / 22
             foot = author.mul3(author.euler([toes, side * pivot, 0]), kit.transpose(root_r))
             kit.place_foot(joints, plant, f, local(add3(plant_spot, [0.0, rise, 0.0])), foot_frame=foot)
+        elif t <= T_LAND:
+            u = ease_out(span(t, T_RELEASE, T_LAND), 2.0)
+            spot = add3(lerp3(plant_spot, skid_plant, u), [0.0, 1.6 * rig["scale"] * math.sin(math.pi * u), 0.0])
+            foot = author.mul3(author.euler([16 * (1 - u), side * lerp(34, 18, u), 0]), kit.transpose(root_r))
+            kit.place_foot(joints, plant, f, local(spot), foot_frame=foot)
+        else:
+            foot = author.mul3(author.euler([0, side * 18, 0]), kit.transpose(root_r))
+            kit.place_foot(joints, plant, f, local(skid_plant), foot_frame=foot)
 
         hip = hip_world(f)
         target, point, facing = None, 0.0, [0.0, 0.0, 1.0]
@@ -312,20 +325,16 @@ def player_track(body_nodes, mirrored):
             tremble = 0.1 * math.sin(t * 85)
             target = [side * (3.0 - 0.3 * span(t, T_RELEASE - 0.2, T_RELEASE)), HIT[1] + 0.3 + tremble, drive(t) - 1.6]
             point, facing = 66, [-side * 0.5, 0.0, 1.0]
-        elif t <= T_RELEASE + 0.1:
-            u = ease_out(span(t, T_RELEASE, T_RELEASE + 0.1), 2)
-            target = swing_point(hip, side, lerp(contact_angle, -52, u), reach * lerp(1.0, 0.96, u),
-                                 lerp(HIT[1] + 0.3 - hip[1], 3.2, u))
-            point, facing = 60, [-side * 0.3, 0.4, 1.0]
-        elif t <= T_RELEASE + 0.25:
-            u = smooth(span(t, T_RELEASE + 0.1, T_RELEASE + 0.25))
-            target = swing_point(hip, side, lerp(-52, -40, u), reach * lerp(0.96, 0.78, u), lerp(3.2, -5.0, u))
-            point = lerp(60, 30, u)
+        elif t <= T_RELEASE + 0.14:
+            u = ease_out(span(t, T_RELEASE, T_RELEASE + 0.14), 2)
+            target = swing_point(hip, side, lerp(contact_angle, -58, u), reach * lerp(1.0, 0.96, u),
+                                 lerp(HIT[1] + 0.3 - hip[1], 3.8, u))
+            point, facing = 64, [-side * 0.3, 0.4, 1.0]
         elif t <= T_LAND:
-            u = smooth(span(t, T_RELEASE + 0.25, T_LAND))
-            start = swing_point(hip, side, -40, reach * 0.78, -5.0)
-            target = add3(lerp3(start, land_spot, u), [0.0, 1.2 * math.sin(math.pi * u), 0.0])
-            point = lerp(30, 0, u)
+            u = smooth(span(t, T_RELEASE + 0.14, T_LAND))
+            start = swing_point(hip, side, -58, reach * 0.96, 3.8)
+            target = add3(lerp3(start, land_spot, u), [0.0, 1.4 * math.sin(math.pi * u), 0.0])
+            point = lerp(64, 0, u)
         else:
             target = land_spot
         if t < T_FINAL_STRIDE:
@@ -369,24 +378,28 @@ def camera_at(t):
         push = ease_in(span(t, a1[0], T_CONTACT), 1.6)
         punch = pulse(t, T_CONTACT + 0.03, 0.03, 0.25)
         drift = smooth(span(t, T_CONTACT, T_RELEASE))
-        recoil = ease_out(span(t, T_RELEASE - 0.02, a1[1]), 2)
-        j = kit.shake(t * KF, T_CONTACT * KF, 1.6, decay=3.0, length=14)
-        angle = math.radians(-12 + 12 * push + 8 * drift)
-        radius = 72 - 16 * push - 6 * punch + 4 * drift + 8 * recoil
-        eye = [radius * math.sin(angle) + j[0], 4.5 + 1.0 * push + j[1], radius * math.cos(angle) + j[2]]
-        return eye, [0.0, 11.0 + 0.3 * j[1], drive(t) * 0.8]
+        recoil = ease_out(span(t, T_RELEASE, a1[1]), 2.2)
+        j = add3(kit.shake(t * KF, T_CONTACT * KF, 1.6, decay=3.0, length=14),
+                 kit.shake(t * KF, T_RELEASE * KF, 2.2, decay=3.2, length=12))
+        angle = math.radians(-12 + 12 * push + 8 * drift + 4 * recoil)
+        radius = 72 - 16 * push - 6 * punch + 4 * drift + 22 * recoil
+        eye = [radius * math.sin(angle) + j[0], 4.5 + 1.0 * push - 1.0 * recoil + j[1], radius * math.cos(angle) + j[2]]
+        return eye, [0.0, 11.0 - 2.2 * recoil + 0.3 * j[1], drive(min(t, T_RELEASE)) * 0.8 + 12.0 * recoil]
     if t < CUT_TIMES[2][2]:
+        u = span(t, *CUT_TIMES[2][1:])
         z = b[2]
-        j = kit.shake(t * KF, T_RELEASE * KF, 1.0, decay=3.0, length=12)
-        return [1.8 + j[0], b[1] - 2.5 + j[1], 30 + 0.83 * z + j[2]], [0.0, b[1] - 0.5, z * 0.9]
+        j = kit.shake(t * KF, CUT_TIMES[2][1] * KF, 0.8, decay=3.0, length=10)
+        eye = [lerp(22.0, 14.0, u) + j[0], b[1] - lerp(4.0, 2.2, u) + j[1], z + lerp(36.0, 28.0, u) + j[2]]
+        return eye, [0.0, b[1] - 0.5, z - 12.0]
     u = span(t, *CUT_TIMES[3][1:])
-    lag = 44 + 6 * u
-    return [-2.0 + 2.5 * u + 0.5 * b[0], 0.6 * b[1] + 4, b[2] - lag], [0.6 * b[0], 0.45 * b[1] + 7, b[2] + 70]
+    lag = 44.0 + 6.0 * u
+    return [lerp(-15.5, -11.0, u), b[1] - lerp(1.5, -0.5, u), b[2] - lag], [0.0, b[1] + 0.5, b[2] + 90.0]
 
 
 def camera_roll(t):
-    keys = [(0.0, 0.0), (CUT_TIMES[1][1] - 0.02, -1.5), (CUT_TIMES[1][1], 5.0), (T_CONTACT, -4.0), (T_RELEASE, 2.0), (CUT_TIMES[2][1], -3.0),
-            (CUT_TIMES[3][1] - 0.02, 2.0), (CUT_TIMES[3][1], 4.0), (CUT_TIMES[3][2], 0.0)]
+    keys = [(0.0, 0.0), (CUT_TIMES[1][1] - 0.02, -1.5), (CUT_TIMES[1][1], 5.0), (T_CONTACT, -4.0), (T_RELEASE, 2.0),
+            (CUT_TIMES[2][1] - 0.02, 5.0), (CUT_TIMES[2][1], -4.0), (CUT_TIMES[3][1] - 0.02, -1.5),
+            (CUT_TIMES[3][1], 3.5), (CUT_TIMES[3][2], 0.0)]
     return author.track([(k(a), v) for a, v in keys], FRAMES)[min(FRAMES - 1, k(t))]
 
 
@@ -408,19 +421,22 @@ def strip(colour):
     return [[((-0.5, 0, 0), (0, 1), colour), ((0.5, 0, 0), (1, 1), colour), ((0.5, 1, 0), (1, 0), colour), ((-0.5, 1, 0), (0, 0), colour)]]
 
 
-def shield_mesh(width=8.0, height=9.4, columns=8, rows=9, bulge=1.1):
-    """The crest: a gently convex grid over the shield texture, facing +Z."""
+def shield_mesh(width=13.6, height=11.0, columns=10, rows=9, bulge=4.2):
+    """The crest: a wide, rounded aerodynamic dome wrapping the front of the ball, facing +Z."""
     def vertex(i, j):
         u, v = i / columns, j / rows
-        x, y = (u - 0.5) * width, (0.5 - v) * height
-        z = bulge * (1 - (2 * u - 1) ** 2) * (1 - (2 * v - 1) ** 2)
+        nx, ny = 2 * u - 1, 1 - 2 * v
+        x, y = nx * (width / 2), ny * (height / 2)
+        r2 = min(1.35, nx * nx + ny * ny)
+        z = bulge * (1.0 - 0.72 * r2)
         return (x, y, z), (u, v), (1.0, 1.0, 1.0)
     return [[vertex(i, j + 1), vertex(i + 1, j + 1), vertex(i + 1, j), vertex(i, j)] for j in range(rows) for i in range(columns)]
 
 
 class Part:
-    def __init__(self, name, texture, polygons, poly_id, **material):
-        self.name, self.texture, self.polygons, self.poly_id, self.material = name, texture, polygons, poly_id, material
+    def __init__(self, name, texture, polygons, poly_id, scroll_v=0.0, **material):
+        self.name, self.texture, self.polygons, self.poly_id = name, texture, polygons, poly_id
+        self.scroll_v, self.material = scroll_v, material
         self.t = [[0.0, 0.0, 0.0] for _ in range(FRAMES)]
         self.r = [kit.IDENTITY] * FRAMES
         self.s = [HIDDEN] * FRAMES
@@ -453,10 +469,10 @@ def strike_effect(eyes):
     rings = [(T_CONTACT, 70, 0.3)] + [(p, 48, 0.24) for p in PULSES] + [(T_RELEASE, 96, 0.3)]
     parts += [Part(f"ring{i}", "crest_ring", square(1.0, (1.0, 0.9, 0.6)), 13 + i) for i in range(len(rings))]
     sparks = [Part(f"spark{i}", "crest_spark", square(), 18) for i in range(8)]
-    dusts = [Part(f"dust{i}", "crest_dust", square(), 19 + i % 2) for i in range(6)]
+    dusts = [Part(f"dust{i}", "crest_dust", square(), 19 + i % 2) for i in range(8)]
     motes = [Part(f"mote{i}", "crest_spark", square(1.0, GOLD_TINT), 21) for i in range(14)]
     core, rays_a, rays_b = parts[:3]
-    plant_x, land_x = 15.9, 11.6
+    plant_x, skid_x, land_x = 15.9, 21.5, 16.2
     for f in range(FRAMES):
         t = f / KF
         eye, b = eyes[f], ball_path(t)
@@ -487,12 +503,14 @@ def strike_effect(eyes):
                     part.billboard(f, position, eye, 3.4 * (1 - 0.6 * u), 31 * (1 - u ** 1.5), 300 * u)
         for i, part in enumerate(dusts):
             side = -1 if i % 2 == 0 else 1
-            start, x, z = ((T_PLANT, plant_x, 0.6), (T_CONTACT, plant_x, 0.6), (T_LAND, land_x, 3.2))[i // 2]
-            if start <= t <= start + 0.45:
-                u = span(t, start, start + 0.45)
-                position = [side * (x + 3.0 * u), 1.6 + 3.4 * ease_out(u, 2), z]
-                size = lerp(4.0, 14 if start == T_CONTACT else 11, ease_out(u, 2))
-                part.billboard(f, position, eye, size, 24 * (1 - u) ** 1.3, 60 * u * side)
+            start, x, z = ((T_PLANT, plant_x, 0.6), (T_CONTACT, plant_x, 0.6),
+                           (T_SKID, skid_x, -9.2), (T_LAND, land_x, -3.2))[i // 2]
+            if start <= t <= start + 0.50:
+                u = span(t, start, start + 0.50)
+                drift = -4.0 * u if start in (T_SKID, T_LAND) else 0.0
+                position = [side * (x + 3.4 * u), 1.6 + 4.2 * ease_out(u, 2), z + drift]
+                size = lerp(4.5, 16 if start in (T_CONTACT, T_SKID) else 13, ease_out(u, 2))
+                part.billboard(f, position, eye, size, 26 * (1 - u) ** 1.3, 70 * u * side)
         if T_CONTACT + 0.05 <= t <= T_RELEASE:
             for i, part in enumerate(motes):
                 cycle = 0.42 + 0.06 * (i % 3)
@@ -507,7 +525,7 @@ def strike_effect(eyes):
 
 def crest_frame(t):
     direction = travel(t)
-    return add3(ball_path(t), kit.scale3(direction, 3.4)), kit.aim(direction), direction
+    return add3(ball_path(t), kit.scale3(direction, 1.8)), kit.aim(direction), direction
 
 
 def crest_effect(eyes):
@@ -558,84 +576,180 @@ def crest_effect(eyes):
     return [shield, halo, aura] + rings + glints + shed
 
 
-STREAMS = [(0, 3.4, 15.0, 29), (math.pi * 0.5, 2.0, 9.0, 24), (math.pi * 1.5, 2.0, 9.0, 24)]
-SEGMENTS = 12
-TRAIL_LENGTH = 360.0
+TRAIL_MESH_LENGTH = 240.0
+IMPACT_PUFFS = 3
+WAKE_PUFFS = 9
+WHITE_GOLD = (1.0, 0.99, 0.90)
+WARM_GOLD = (1.0, 0.90, 0.56)
 
 
-def trail_colour(i):
-    if i < 4:
-        return tuple(lerp(g, 1.0, i / 4) for g in GOLD_TINT)
-    return tuple(lerp(1.0, c, span(i, 4, SEGMENTS)) for c in (0.9, 0.92, 0.98))
+def trail_width_profile(u, w0, w_mid, w1, rise=0.14, tail=0.72):
+    if u <= rise:
+        return lerp(w0, w_mid, ease_out(u / rise, 1.8))
+    if u >= tail:
+        return lerp(w_mid, w1, ((u - tail) / (1.0 - tail)) ** 1.4)
+    return w_mid
 
 
-def path_points(t):
-    """Ball positions from the release point to now, as (distance behind the head, point)."""
-    head = sub3(ball_path(t), kit.scale3(travel(t), 2.2))
-    points, distance, previous = [(0.0, head)], 0.0, head
-    tau = t - 1 / 120
-    while tau > T_RELEASE and distance < TRAIL_LENGTH:
-        p = ball_path(tau)
-        distance += math.dist(p, previous)
-        points.append((distance, p))
-        previous = p
-        tau -= 1 / 120
-    if distance < TRAIL_LENGTH:
-        anchor = ball_path(T_RELEASE)
-        distance += math.dist(anchor, previous)
-        points.append((distance, anchor))
-    return points
+def beam_column_polygons(w0, w_mid, w1, length, v_rep, planes=3, angle_offset=0.0, segs=12,
+                         w_amp=0.5, w_freq=2.4, col_head=WHITE_GOLD, col_tail=WARM_GOLD):
+    """Volumetric multi-plane energy column along -Z with dense near-ball segmentation."""
+    us = [(i / segs) ** 1.5 for i in range(segs + 1)]
+    pts = [
+        (w_amp * math.sin(w_freq * u * math.pi) * math.sin(math.pi * u),
+         w_amp * 0.7 * math.cos(w_freq * 0.9 * u * math.pi) * math.sin(math.pi * u),
+         -u * length)
+        for u in us
+    ]
+    ws = [trail_width_profile(u, w0, w_mid, w1) for u in us]
+    cols = [tuple(lerp(a, b, u ** 1.3) for a, b in zip(col_head, col_tail)) for u in us]
+    polys = []
+    for k_p in range(planes):
+        ang = angle_offset + math.pi * k_p / planes
+        n = (math.cos(ang), math.sin(ang), 0.0)
+        for i in range(segs):
+            p0, p1 = pts[i], pts[i + 1]
+            v0, v1 = us[i] * v_rep, us[i + 1] * v_rep
+            h0, h1 = ws[i] * 0.5, ws[i + 1] * 0.5
+            c0, c1 = cols[i], cols[i + 1]
+            a0, b0 = add3(p0, kit.scale3(n, -h0)), add3(p0, kit.scale3(n, h0))
+            a1, b1 = add3(p1, kit.scale3(n, -h1)), add3(p1, kit.scale3(n, h1))
+            polys.append([(a0, (0.0, v0), c0), (b0, (1.0, v0), c0), (b1, (1.0, v1), c1), (a1, (0.0, v1), c1)])
+    return polys
 
 
-def point_at(points, d):
-    for (d0, p0), (d1, p1) in zip(points, points[1:]):
-        if d <= d1:
-            return lerp3(p0, p1, (d - d0) / (d1 - d0) if d1 > d0 else 0.0)
-    return points[-1][1]
+def helix_stream_polygons(specs, length, segs=12):
+    """Thick crossed-plane 3D spiraling energy ribbons along -Z."""
+    us = [(i / segs) ** 1.5 for i in range(segs + 1)]
+    polys = []
+    for (ang0, r0, r_mid, r1, turns, w_amp, w_freq, w0, w_mid, w1, v_rep, col_head, col_tail) in specs:
+        pts, ws, cols = [], [], []
+        for u in us:
+            rad = trail_width_profile(u, r0, r_mid, r1, rise=0.22, tail=0.72)
+            rad += w_amp * math.sin(w_freq * u * math.pi + ang0) * math.sin(math.pi * u)
+            ang = ang0 + turns * 2.0 * math.pi * u
+            pts.append((rad * math.cos(ang), rad * math.sin(ang), -u * length))
+            ws.append(trail_width_profile(u, w0, w_mid, w1, rise=0.16, tail=0.74))
+            cols.append(tuple(lerp(a, b, u ** 1.3) for a, b in zip(col_head, col_tail)))
+        for i in range(segs):
+            p0, p1 = pts[i], pts[i + 1]
+            v0, v1 = us[i] * v_rep, us[i + 1] * v_rep
+            tangent = kit.unit(sub3(p1, p0))
+            ref = [0.0, 1.0, 0.0] if abs(tangent[1]) < 0.9 else [1.0, 0.0, 0.0]
+            n1 = kit.unit(kit.cross(tangent, ref))
+            n2 = kit.unit(kit.cross(tangent, n1))
+            h0, h1 = ws[i] * 0.5, ws[i + 1] * 0.5
+            c0, c1 = cols[i], cols[i + 1]
+            for n in (n1, n2):
+                a0, b0 = add3(p0, kit.scale3(n, -h0)), add3(p0, kit.scale3(n, h0))
+                a1, b1 = add3(p1, kit.scale3(n, -h1)), add3(p1, kit.scale3(n, h1))
+                polys.append([(a0, (0.0, v0), c0), (b0, (1.0, v0), c0), (b1, (1.0, v1), c1), (a1, (0.0, v1), c1)])
+    return polys
 
 
 def trail_effect(eyes):
-    parts = []
-    for s, (phase, width, widest, alpha) in enumerate(STREAMS):
-        for i in range(SEGMENTS):
-            parts.append(Part(f"trail{s}_{i}", "crest_vapour", strip(trail_colour(i)), 40 + s, repeat=(False, True)))
+    outer_beam = Part("outer_beam", "crest_mantle",
+                      beam_column_polygons(7.2, 14.4, 6.4, TRAIL_MESH_LENGTH, v_rep=5.0, planes=3,
+                                           angle_offset=math.pi / 6, segs=12, w_amp=0.55, w_freq=2.2,
+                                           col_head=(1.0, 0.95, 0.72), col_tail=(1.0, 0.82, 0.42)),
+                      40, scroll_v=-3.2, repeat=(False, True))
+    surge_specs = [
+        (math.radians(a), 2.6, 5.1, 2.2, 0.65, 1.0, 3.2, 3.2, 5.4, 2.1, 5.5, (1.0, 0.95, 0.70), (1.0, 0.84, 0.44))
+        for a in (45, 135, 225, 315)
+    ]
+    surge_flares = Part("surge_flares", "crest_vapour", helix_stream_polygons(surge_specs, TRAIL_MESH_LENGTH, segs=10),
+                        41, scroll_v=-5.4, repeat=(False, True))
+    helix_b_specs = [
+        (math.radians(a), 2.2, 4.6, 2.7, -2.1, 0.65, 2.8, 3.8, 6.4, 3.2, 5.0, (1.0, 0.92, 0.60), (1.0, 0.80, 0.38))
+        for a in (90, 270)
+    ]
+    helix_b = Part("helix_b", "crest_vapour", helix_stream_polygons(helix_b_specs, TRAIL_MESH_LENGTH, segs=12),
+                   42, scroll_v=-2.9, repeat=(False, True))
+    helix_a_specs = [
+        (math.radians(a), 1.9, 4.2, 2.4, 2.4, 0.55, 2.6, 4.0, 6.8, 3.5, 5.0, WHITE_GOLD, (1.0, 0.90, 0.56))
+        for a in (0, 180)
+    ]
+    helix_a = Part("helix_a", "crest_vapour", helix_stream_polygons(helix_a_specs, TRAIL_MESH_LENGTH, segs=12),
+                   43, scroll_v=-3.9, repeat=(False, True))
+    core_beam = Part("core_beam", "crest_beam",
+                     beam_column_polygons(5.2, 10.2, 4.2, TRAIL_MESH_LENGTH, v_rep=5.0, planes=3,
+                                          angle_offset=0.0, segs=12, w_amp=0.35, w_freq=2.6,
+                                          col_head=(1.0, 1.0, 0.96), col_tail=(1.0, 0.96, 0.80)),
+                     44, scroll_v=-4.5, repeat=(False, True))
+    beams = [outer_beam, surge_flares, helix_b, helix_a, core_beam]
+
+    impact = [Part(f"imp{i}", "crest_plume", square(1.0, GOLD_TINT if i == 0 else (1.0, 0.96, 0.88)), 46 + i)
+              for i in range(IMPACT_PUFFS)]
+    wake = [Part(f"wake{i}", "crest_plume", square(1.0, (1.0, 0.97, 0.90) if i % 3 == 0 else (0.96, 0.97, 1.0)),
+                 49 + i % 6) for i in range(WAKE_PUFFS)]
+    origin = ball_path(T_RELEASE)
     for f in range(k(T_RELEASE) + 1, FRAMES):
         t = f / KF
         eye = eyes[f]
-        points = path_points(t)
-        length = points[-1][0]
+        b = ball_path(t)
         direction = travel(t)
         across = kit.unit(kit.cross([0.0, 1.0, 0.0], direction))
         lift = kit.cross(direction, across)
-        appear = span(t, T_RELEASE, T_RELEASE + 0.08)
+        appear = span(t, T_RELEASE, T_RELEASE + 0.04)
 
-        def position(stream, d):
-            phase, _, _, _ = STREAMS[stream]
-            base = point_at(points, d)
-            wave = 0.012 * d * math.sin(0.09 * d - 9 * t + stream * 2.1)
-            if stream == 0:
-                return add3(base, kit.scale3(across, wave + 0.2 * math.sqrt(d) * math.sin(0.05 * d + 4.5 * t)))
-            radius = min(4.5, 0.6 + 0.045 * d)
-            angle = phase + 0.08 * d + 5.2 * t
-            offset = add3(kit.scale3(across, radius * math.cos(angle) + wave), kit.scale3(lift, radius * math.sin(angle)))
-            return add3(base, offset)
+        head = sub3(b, kit.scale3(direction, 2.8))
+        chord = sub3(head, origin)
+        dist = math.sqrt(kit.dot(chord, chord))
+        if dist >= 0.5:
+            chord_dir = kit.unit(chord)
+            blend = smooth(span(dist, TRAIL_MESH_LENGTH, TRAIL_MESH_LENGTH + 80.0))
+            axis_dir = kit.unit(lerp3(chord_dir, direction, blend))
+            rot_base = kit.aim(axis_dir)
+            len_s = min(1.0, dist / TRAIL_MESH_LENGTH)
+            dt = t - T_RELEASE
+            rad_s = lerp(0.46, 1.0, ease_out(span(t, T_RELEASE, T_RELEASE + 0.24), 1.8)) + 0.04 * math.sin(t * 32)
+            vis = smooth(span(t, T_RELEASE, T_RELEASE + 0.06))
 
-        for s, (phase, width, widest, alpha) in enumerate(STREAMS):
-            for i in range(SEGMENTS):
-                a0, a1 = (i / SEGMENTS) ** 1.5, ((i + 1) / SEGMENTS) ** 1.5
-                d0, d1 = a0 * length, a1 * length
-                start, end = position(s, d1), position(s, d0)
-                span_length = math.dist(start, end)
-                if span_length < 0.05:
-                    continue
-                w = min(widest, width + (0.06 if s == 0 else 0.04) * d0)
-                fade = alpha * (1 - 0.45 * a0) * appear
-                parts[s * SEGMENTS + i].show(f, start, kit.ribbon(start, end, eye), [w, span_length, 1.0], fade)
-    return parts
+            r_outer = author.mul3(author.euler([0, 0, -52.0 * dt]), rot_base)
+            outer_beam.show(f, head, r_outer, [rad_s, rad_s, len_s], 17 * vis)
+
+            r_surge = author.mul3(author.euler([0, 0, 44.0 * dt]), rot_base)
+            surge_flares.show(f, head, r_surge, [rad_s * 1.02, rad_s * 1.02, len_s * 0.98], 15 * vis)
+
+            r_hb = author.mul3(author.euler([0, 0, -118.0 * dt]), rot_base)
+            helix_b.show(f, head, r_hb, [rad_s, rad_s, len_s], 18 * vis)
+
+            r_ha = author.mul3(author.euler([0, 0, 148.0 * dt]), rot_base)
+            helix_a.show(f, head, r_ha, [rad_s, rad_s, len_s], 20 * vis)
+
+            r_core = author.mul3(author.euler([0, 0, 108.0 * dt]), rot_base)
+            core_beam.show(f, head, r_core, [rad_s, rad_s, len_s], 22 * vis)
+
+        age_hit = t - T_RELEASE
+        for i, part in enumerate(impact):
+            u = span(age_hit, 0.0, 1.5)
+            a = math.radians(i * 120 + 25)
+            spread = 3.0 + 9.0 * ease_out(u, 2.2)
+            pos = add3(origin, [math.cos(a) * spread, math.sin(a) * spread * 0.6 + 1.0 * u, 3.0 * i + 4.0 * ease_out(u, 2)])
+            twinkle = 0.65 + 0.35 * math.sin(t * 28 + i * 2.1)
+            size = lerp(10.0, 20.0 + 3.0 * (i % 2), ease_out(u, 2.0)) * twinkle
+            part.billboard(f, pos, eye, size, 24 * (1 - 0.72 * u) * appear, (90 if i % 2 else -90) * age_hit + i * 45)
+
+        cycle = 0.95
+        for i, part in enumerate(wake):
+            age = ((t - T_RELEASE) / cycle + i / WAKE_PUFFS) % 1.0
+            born = t - age * cycle
+            if born < T_RELEASE + 0.01:
+                continue
+            bp = ball_path(born)
+            a = i * 2.39996 + 2.2 * age
+            drift = 3.4 + 8.0 * ease_out(age, 1.8)
+            offset = add3(kit.scale3(across, math.cos(a) * drift), kit.scale3(lift, math.sin(a) * drift * 0.85))
+            pos = add3(bp, offset)
+            twinkle = 0.55 + 0.45 * abs(math.sin(t * 24 + i * 1.9))
+            size = lerp(7.5, 16.5 + 3.5 * (i % 3), ease_out(age, 1.6)) * twinkle
+            alpha = 25 * smooth(span(age, 0.0, 0.06)) * (1 - 0.68 * age)
+            part.billboard(f, pos, eye, size, alpha, (140 if i % 2 else -140) * age + i * 37)
+    return beams + impact + wake
 
 
 def effect_files(code, parts):
-    from effects import nsbma
+    from effects import nsbma, nsbta
     from nitro import effectmodel
 
     name = f"eff{code:08d}"
@@ -652,7 +766,22 @@ def effect_files(code, parts):
     materials = [{"name": p.name, "diffuse": const(0x7FFF), "ambient": const(0x7FFF), "specular": const(0),
                   "emission": const(0), "alpha": {"info": FRAMES, "data": list(p.alpha)}} for p in parts]
     fades = nsbma.encode({"format": "nsbma", "version": 1, "anims": [{"name": name, "frames": FRAMES, "flag": 1, "materials": materials}]})
-    return model, motion, fades
+    ta_mats = []
+    for p in parts:
+        if p.scroll_v != 0.0:
+            data = [round((p.scroll_v * (f / KF)) * 4096) for f in range(FRAMES)]
+            ta_mats.append({
+                "name": p.name,
+                "scaleS": {"last": FRAMES, "flags": 48, "const": 4096},
+                "scaleT": {"last": FRAMES, "flags": 48, "const": 4096},
+                "rotation": {"last": FRAMES, "flags": 32, "const": 0x10000000},
+                "transS": {"last": FRAMES, "flags": 48, "const": 0},
+                "transT": {"last": FRAMES, "flags": 0, "data": data},
+            })
+    uv_anim = (nsbta.encode({"format": "nsbta", "version": 1,
+                             "anims": [{"name": name, "frames": FRAMES, "flag": 1, "mode": 3, "materials": ta_mats}]})
+               if ta_mats else b"")
+    return model, motion, fades, uv_anim
 
 
 def build_effect_pacs():
@@ -662,10 +791,11 @@ def build_effect_pacs():
     entries = []
     for n, builder in builders.items():
         code = ACT * 100 + n
-        model, motion, fades = effect_files(code, builder())
+        model, motion, fades, uv_anim = effect_files(code, builder())
         pac = DATA / "effect3d" / "eff" / f"eff{code:08d}.pac"
+        slot5 = ("05.nsbta", uv_anim) if uv_anim else ("05.bin", b"")
         kit.write_pac(pac, [("00.efct", efct), ("01.nsbmd", model), ("02.ctb", clips("ef")), ("03.nsbca", motion),
-                            ("04.nsbma", fades), ("05.bin", b""), ("06.bin", b"")])
+                            ("04.nsbma", fades), slot5, ("06.bin", b"")])
         entries.append({"code": code, "file": pac.name})
     kit.add_pack_entries(DATA / "effect3d" / "eff" / "pack.json", entries)
 
@@ -737,6 +867,7 @@ SOUND_BANK = "3D_998"
 # One-shots on the 3D_034 instrument: (MIDI key, velocity).
 SOUNDS = {"swish": (95, 96), "strike": (91, 120), "pulse": (88, 92), "release": (89, 106), "crest": (86, 88),
           "rush": (86, 92), "land": (84, 100)}
+SOUND_FADES = {"swish": 0.10, "strike": 0.18, "pulse": 0.18, "release": 0.18, "crest": 0.16, "rush": 0.16, "land": 0.0}
 CUES = [(T_PLANT, "land"), (T_SWING + 0.02, "swish"), (T_CONTACT, "strike"), *[(p, "pulse") for p in PULSES],
         (T_RELEASE, "release"), (T_RELEASE + 0.06, "crest"), (T_RELEASE + 0.14, "rush"), (CUT_TIMES[3][1] + 0.06, "rush")]
 
@@ -795,7 +926,7 @@ def act_script(block=False):
     nameplate_create 0, L1, L4
     nameplate_show 1
     setup_end &
-    set &L3, sub(op_4005("{last}_cm"), 10)
+    set &L3, sub(op_4005("{last}_cm"), 22)
     fade_in 1 &"""]
     for i, (nn, _, _) in enumerate(CUTS):
         body = [f'            play_player_clip L1, 0, "{nn}_at_s0" &',
@@ -896,7 +1027,7 @@ def main():
         return
     written = add_hissatsu()
     build_name_images()
-    kit.install_cue_bank(SOUND_BANK, list(SOUNDS.values()))
+    kit.install_cue_bank(SOUND_BANK, list(SOUNDS.values()), fades=[SOUND_FADES[k] for k in SOUNDS], raise_poly=True)
     save_scripts()
     print(f"{NAME}: hissatsu {SLOT}, acts {ACT}/{BLOCK_ACT}; data written: {', '.join(written)}")
 

@@ -405,29 +405,207 @@ def plate_png(out: Path, template: Path, glyphs, gaps, start=9, mark=None):
 
 # ---------------------------------------------------------------- sound cues
 
-def cue_bank(source, bank, notes, source_bank="3D_034"):
+_IMA_INDEX = (-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8)
+_IMA_STEP = (
+    7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66,
+    73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449,
+    494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272,
+    2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493,
+    10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767,
+)
+
+
+def dse_decode_adpcm(data):
+    pred, idx = struct.unpack_from("<hH", data, 0)
+    idx = max(0, min(88, idx))
+    out = [pred]
+    for b in data[4:]:
+        for nib in (b & 0xF, (b >> 4) & 0xF):
+            step = _IMA_STEP[idx]
+            diff = step >> 3
+            if nib & 1:
+                diff += step >> 2
+            if nib & 2:
+                diff += step >> 1
+            if nib & 4:
+                diff += step
+            pred = max(-32768, min(32767, pred - diff if (nib & 8) else pred + diff))
+            idx = max(0, min(88, idx + _IMA_INDEX[nib]))
+            out.append(pred)
+    return out
+
+
+def dse_encode_adpcm(samples):
+    pred = max(-32768, min(32767, int(samples[0])))
+    idx = 0
+    out = bytearray(struct.pack("<hH", pred, idx))
+    body = list(samples[1:])
+    rem = (-len(body)) % 8
+    if rem:
+        body.extend([0] * rem)
+    nibs = []
+    for x in body:
+        diff = int(x) - pred
+        nib = 0
+        if diff < 0:
+            nib = 8
+            diff = -diff
+        step = _IMA_STEP[idx]
+        vpdiff = step >> 3
+        if diff >= step:
+            nib |= 4
+            diff -= step
+            vpdiff += step
+        step >>= 1
+        if diff >= step:
+            nib |= 2
+            diff -= step
+            vpdiff += step
+        step >>= 1
+        if diff >= step:
+            nib |= 1
+            vpdiff += step
+        pred = max(-32768, min(32767, pred - vpdiff if (nib & 8) else pred + vpdiff))
+        idx = max(0, min(88, idx + _IMA_INDEX[nib]))
+        nibs.append(nib)
+    for i in range(0, len(nibs), 2):
+        out.append(nibs[i] | (nibs[i + 1] << 4))
+    return bytes(out)
+
+
+def dse_extend_chime_tail(pcm_adpcm, sr, target_sec=0.92):
+    """Extend a mid-slice chime with a crystalline shimmer decay tail fading cleanly to zero."""
+    dry = dse_decode_adpcm(pcm_adpcm)
+    tail_len = max(len(dry), int(target_sec * sr))
+    buf = [0.0] * tail_len
+    taper_n = min(len(dry), int(0.14 * sr))
+    taper_start = len(dry) - taper_n
+    for i, x in enumerate(dry):
+        g = math.cos(((i - taper_start) / max(1, taper_n)) * math.pi * 0.5) if i >= taper_start else 1.0
+        buf[i] += x * g
+    for delay_s, gain in ((0.037, 0.30), (0.067, 0.24), (0.109, 0.18), (0.157, 0.12)):
+        d = int(delay_s * sr)
+        for i in range(d, tail_len):
+            buf[i] += buf[i - d] * gain
+    fade_n = min(tail_len, int(0.30 * sr))
+    fade_start = tail_len - fade_n
+    for i in range(fade_start, tail_len):
+        u = (i - fade_start) / max(1, fade_n - 1)
+        buf[i] *= math.pow(1.0 - u, 2.3)
+    peak = max(abs(x) for x in buf) or 1.0
+    scale = min(1.0, 31500.0 / peak)
+    return dse_encode_adpcm([max(-32768, min(32767, int(x * scale))) for x in buf])
+
+
+def dse_sample_dur(wentry, pcm_len):
+    sr = struct.unpack_from("<I", wentry, 0x20)[0]
+    return (1 + max(0, pcm_len - 4) * 2) / max(1, sr)
+
+
+def dse_raise_kgrp_polyphony(kgrp_chunk, poly=16):
+    buf = bytearray(kgrp_chunk)
+    kgrp_len = struct.unpack_from("<I", buf, 12)[0]
+    if kgrp_len >= 16:
+        buf[16 + 8 + 2] = poly
+    return bytes(buf)
+
+
+def dse_cue_payload(prefix, note, velocity, dur_sec, fade_sec=0.0, ticks_per_sec=96.0):
+    """Build a DSE SED cue payload with smooth 2-stage exponential DSE_SeqVolumeFade (0xE2) before raw PCM EOF."""
+    total_ticks = max(8, round(dur_sec * ticks_per_sec))
+    note_ticks = min(250, max(12, total_ticks + 12))
+    # Strip any stray single-byte pre-delay (0x80..0x8F) from template prefix before octave opcode (0xA0)
+    if len(prefix) >= 2 and prefix[-1] == 0xA0 and 0x80 <= prefix[-2] <= 0x8F:
+        prefix = prefix[:-2] + b"\xA0"
+
+    def wait_bytes(ticks):
+        ticks = max(1, ticks)
+        return bytes([0x92, ticks]) if ticks <= 250 else struct.pack("<BH", 0x93, ticks)
+
+    if fade_sec > 0.0:
+        fade_ticks = max(4, min(total_ticks - 3, round(fade_sec * ticks_per_sec)))
+        hold_ticks = max(2, total_ticks - fade_ticks - 2)
+        # 2-stage exponential-feeling curve: drop to ~38% volume in first 45%, then glide smoothly to 0 in last 55%
+        f1 = max(2, round(fade_ticks * 0.45))
+        f2 = max(2, fade_ticks - f1)
+        mid_vol = max(8, round(0x7C * 0.36))
+        payload = (
+            prefix
+            + bytes([note // 12, velocity, 0x60 + note % 12, note_ticks])
+            + wait_bytes(hold_ticks)
+            + bytes([0xE2, f1 & 0xFF, (f1 >> 8) & 0xFF, mid_vol])
+            + wait_bytes(f1)
+            + bytes([0xE2, f2 & 0xFF, (f2 >> 8) & 0xFF, 0])
+            + wait_bytes(f2 + 4)
+            + b"\x98" * 4
+        )
+    else:
+        payload = prefix + bytes([note // 12, velocity, 0x60 + note % 12, note_ticks]) + wait_bytes(note_ticks) + b"\x98" * 4
+    payload += b"\x98" * (-len(payload) % 4)
+    return payload
+
+
+def _swd_key_durations(swd):
+    wavi, prgi = swd.find(b"wavi"), swd.find(b"prgi")
+    nbwavi = struct.unpack_from("<H", swd, 0x46)[0]
+    wbody = swd[wavi + 16:wavi + 16 + struct.unpack_from("<I", swd, wavi + 12)[0]]
+    wmap = {}
+    for p in struct.unpack_from(f"<{nbwavi}H", wbody, 0):
+        if p:
+            we = wbody[p:p + 64]
+            sid = struct.unpack_from("<H", we, 2)[0]
+            sr, _, lbeg, llen = struct.unpack_from("<4I", we, 0x20)
+            wmap[sid] = (1 + max(0, (lbeg + llen) * 4 - 4) * 2) / max(1, sr)
+    pbody = swd[prgi + 16:prgi + 16 + struct.unpack_from("<I", swd, prgi + 12)[0]]
+    p0 = struct.unpack_from("<H", pbody, 0)[0]
+    _, nspl = struct.unpack_from("<HH", pbody, p0)
+    kdur = {}
+    for si in range(nspl):
+        s = pbody[p0 + 0x30 + si * 48:p0 + 0x30 + (si + 1) * 48]
+        lo, hi, sid, root = s[4], s[5], struct.unpack_from("<H", s, 18)[0], s[22]
+        if lo > 0 and sid in wmap:
+            for k in range(lo, hi + 1):
+                kdur[k] = wmap[sid] / (2.0 ** ((k - root) / 12.0))
+    return kdur
+
+
+def cue_bank(source, bank, notes, source_bank="3D_034", fades=None, raise_poly=False):
     """A sound bank whose sequences 1..n each play one note (key, velocity) on the source bank's instrument."""
     sed_start, _, wave_start, wave_size = struct.unpack_from("<4I", source)
     sed = source[sed_start:wave_start]
     track = struct.unpack_from("<H", sed, 64 + 2 * 415)[0]
     if sed[track + 48:track + 52] != b"trk " or sed[-16:-12] != b"eoc ":
         raise ValueError(f"unexpected {source_bank} sound bank")
+    waves = bytearray(source[wave_start:wave_start + wave_size])
+    kdur = _swd_key_durations(waves) if fades is not None else {}
+    if raise_poly:
+        kgrp_pos = waves.find(b"kgrp")
+        if kgrp_pos > 0:
+            kgrp_len = struct.unpack_from("<I", waves, kgrp_pos + 12)[0]
+            if kgrp_len >= 16:
+                waves[kgrp_pos + 16 + 8 + 2] = 16
     count = len(notes) + 1
     cues = bytearray(sed[:64]) + bytearray((2 * count + 15) & ~15)
     struct.pack_into("<H", cues, 48, count)
+    prefix = sed[track + 64:track + 78]
     for index, (key, velocity) in enumerate(notes, 1):
         struct.pack_into("<H", cues, 64 + 2 * index, len(cues))
         header = bytearray(sed[track:track + 64])
-        payload = sed[track + 64:track + 78] + bytes([key // 12, velocity, 0x60 + key % 12, 180, 0x92, 180]) + b"\x98" * 4
+        if fades is not None:
+            fade_s = fades[index - 1]
+            dur_s = kdur.get(key, 1.8)
+            payload = dse_cue_payload(prefix, key, velocity, dur_s, fade_s)
+        else:
+            payload = prefix + bytes([key // 12, velocity, 0x60 + key % 12, 180, 0x92, 180]) + b"\x98" * 4
         struct.pack_into("<I", header, 60, len(payload))
         cues += header + payload + sed[-16:]
     struct.pack_into("<I", cues, 8, len(cues))
-    waves = source[wave_start:wave_start + wave_size]
+    waves = bytes(waves)
     header = struct.pack("<4I", 16, len(cues), 16 + len(cues), len(waves))
     return header + (cues + waves).replace(f"{source_bank}.".encode(), f"{bank}.".encode())
 
 
-def install_cue_bank(bank, notes, source_bank="3D_034"):
+def install_cue_bank(bank, notes, source_bank="3D_034", fades=None, raise_poly=False):
     """Adds (or updates in place) the bank `bank` in sound.pkb/pkh."""
     directory = DATA / "sound"
     pkb, pkh = directory / "sound.pkb", directory / "sound.pkh"
@@ -436,7 +614,7 @@ def install_cue_bank(bank, notes, source_bank="3D_034"):
     key = zlib.crc32(f"{bank.lower()}.sew".encode())
     with pkb.open("r+b") as archive:
         archive.seek(offset)
-        data = cue_bank(archive.read(size), bank, notes, source_bank)
+        data = cue_bank(archive.read(size), bank, notes, source_bank, fades=fades, raise_poly=raise_poly)
         if key in entries:
             offset, size, _ = entries[key]
             archive.seek(offset)

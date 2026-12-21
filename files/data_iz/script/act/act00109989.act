@@ -41,7 +41,7 @@ function 1, 4097 {
     nameplate_create 0, L1, L4
     nameplate_show 1
     setup_end &
-    set &L3, sub(op_4005("03_cm"), 10)
+    set &L3, sub(op_4005("03_cm"), 22)
     fade_in 1 &
     timeline 0 {
         at_frame 0 {
@@ -95,6 +95,12 @@ function 1, 4097 {
         at_frame 80 {
             play_se 2, 4 &
         }
+        at_frame 83 {
+            play_se 2, 5 &
+        }
+        at_frame 88 {
+            play_se 2, 6 &
+        }
     }
     timeline 0 {
         at_frame 0 {
@@ -105,12 +111,6 @@ function 1, 4097 {
             play_effect_clip 2, "02_ef", 2 &
             play_effect_clip 3, "02_ef", 2 &
             op_3048 "02_cm" &
-        }
-        at_frame 1 {
-            play_se 2, 5 &
-        }
-        at_frame 6 {
-            play_se 2, 6 &
         }
     }
     timeline 0 {

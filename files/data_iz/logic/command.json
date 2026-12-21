@@ -2633,14 +2633,14 @@
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 9,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
       "tpCost": 0,
-      "power": 0,
+      "power": 120,
       "conditionIdx": 0,
       "element": 0,
       "basicParam": 0,
@@ -14568,26 +14568,26 @@
       "actCodeAlt": 109989
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 64,
+      "power": 103,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 4,
       "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
+      "partnerCount": 2,
+      "partner1Param": 23,
+      "partner1Value": 1,
       "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
+      "partner2Param": 23,
+      "partner2Value": 1,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 201,
       "reserved15": [
         0,
         0,
@@ -14595,20 +14595,20 @@
       ],
       "nameStrIdx": 1409,
       "descStrIdx": 1410,
-      "actCode": 0,
+      "actCode": 109970,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 5,
+      "stCost": 1,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 38,
+      "power": 48,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 1,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -14618,28 +14618,28 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 101,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1411,
-      "descStrIdx": 1412,
-      "actCode": 0,
+      "nameStrIdx": 1412,
+      "descStrIdx": 1413,
+      "actCode": 109960,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 8,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 55,
+      "power": 92,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 3,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -14649,38 +14649,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1413,
-      "descStrIdx": 1414,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "growthType": 201,
       "reserved15": [
         0,
         0,
@@ -14688,7 +14657,38 @@
       ],
       "nameStrIdx": 1415,
       "descStrIdx": 1416,
-      "actCode": 0,
+      "actCode": 109950,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 7,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 50,
+      "power": 70,
+      "conditionIdx": 0,
+      "element": 2,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 1,
+      "growthType": 1,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1418,
+      "descStrIdx": 1419,
+      "actCode": 109940,
       "actCodeAlt": 0
     },
     {
@@ -14717,8 +14717,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1417,
-      "descStrIdx": 1418,
+      "nameStrIdx": 1421,
+      "descStrIdx": 1422,
       "actCode": 101640,
       "actCodeAlt": 0
     },
@@ -14748,94 +14748,32 @@
         0,
         0
       ],
-      "nameStrIdx": 1420,
-      "descStrIdx": 1421,
+      "nameStrIdx": 1424,
+      "descStrIdx": 1425,
       "actCode": 101650,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 6,
+      "stCost": 1,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 15,
-      "power": 30,
+      "tpCost": 62,
+      "power": 110,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 4,
       "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
+      "partnerCount": 2,
+      "partner1Param": 23,
+      "partner1Value": 1,
       "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
+      "partner2Param": 23,
+      "partner2Value": 1,
       "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1423,
-      "descStrIdx": 1424,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1425,
-      "descStrIdx": 1426,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "flags": 2,
+      "growthType": 203,
       "reserved15": [
         0,
         0,
@@ -14843,20 +14781,20 @@
       ],
       "nameStrIdx": 1427,
       "descStrIdx": 1428,
-      "actCode": 0,
-      "actCodeAlt": 0
+      "actCode": 109930,
+      "actCodeAlt": 109939
     },
     {
-      "category": 0,
+      "category": 8,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 51,
+      "power": 90,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 2,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -14866,28 +14804,28 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 1,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1429,
-      "descStrIdx": 1430,
-      "actCode": 0,
+      "nameStrIdx": 1430,
+      "descStrIdx": 1431,
+      "actCode": 109920,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 61,
+      "power": 113,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 2,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -14896,29 +14834,29 @@
       "partner2Param": 0,
       "partner2Value": 0,
       "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "flags": 1,
+      "growthType": 2,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1431,
-      "descStrIdx": 1432,
-      "actCode": 0,
+      "nameStrIdx": 1434,
+      "descStrIdx": 1435,
+      "actCode": 109910,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 5,
+      "stCost": 1,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 30,
+      "power": 50,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 4,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -14928,69 +14866,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1433,
-      "descStrIdx": 1434,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1435,
-      "descStrIdx": 1436,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "growthType": 101,
       "reserved15": [
         0,
         0,
@@ -14998,20 +14874,20 @@
       ],
       "nameStrIdx": 1437,
       "descStrIdx": 1438,
-      "actCode": 0,
+      "actCode": 109900,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 40,
+      "power": 60,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 1,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15021,28 +14897,28 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 101,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1439,
-      "descStrIdx": 1440,
-      "actCode": 0,
+      "nameStrIdx": 1440,
+      "descStrIdx": 1441,
+      "actCode": 109890,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 6,
+      "stCost": 1,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 33,
+      "power": 36,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 3,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15052,38 +14928,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1441,
-      "descStrIdx": 1442,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "growthType": 201,
       "reserved15": [
         0,
         0,
@@ -15091,20 +14936,20 @@
       ],
       "nameStrIdx": 1443,
       "descStrIdx": 1444,
-      "actCode": 0,
+      "actCode": 109880,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 6,
+      "stCost": 5,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 40,
+      "power": 52,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 1,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15113,29 +14958,29 @@
       "partner2Param": 0,
       "partner2Value": 0,
       "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "flags": 2,
+      "growthType": 202,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1445,
-      "descStrIdx": 1446,
-      "actCode": 0,
-      "actCodeAlt": 0
+      "nameStrIdx": 1446,
+      "descStrIdx": 1447,
+      "actCode": 109870,
+      "actCodeAlt": 109879
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 6,
+      "stCost": 1,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 29,
+      "power": 30,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 3,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15144,39 +14989,8 @@
       "partner2Param": 0,
       "partner2Value": 0,
       "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1447,
-      "descStrIdx": 1448,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "flags": 2,
+      "growthType": 202,
       "reserved15": [
         0,
         0,
@@ -15184,20 +14998,20 @@
       ],
       "nameStrIdx": 1449,
       "descStrIdx": 1450,
-      "actCode": 0,
-      "actCodeAlt": 0
+      "actCode": 109860,
+      "actCodeAlt": 109869
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 5,
+      "stCost": 1,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 40,
+      "power": 52,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 1,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15207,28 +15021,28 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 101,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1451,
-      "descStrIdx": 1452,
-      "actCode": 0,
+      "nameStrIdx": 1452,
+      "descStrIdx": 1453,
+      "actCode": 109850,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 6,
+      "stCost": 5,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 30,
+      "power": 33,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 4,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15237,39 +15051,8 @@
       "partner2Param": 0,
       "partner2Value": 0,
       "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1453,
-      "descStrIdx": 1454,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "flags": 2,
+      "growthType": 103,
       "reserved15": [
         0,
         0,
@@ -15277,20 +15060,20 @@
       ],
       "nameStrIdx": 1455,
       "descStrIdx": 1456,
-      "actCode": 0,
-      "actCodeAlt": 0
+      "actCode": 109840,
+      "actCodeAlt": 109849
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 34,
+      "power": 47,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 3,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15299,70 +15082,39 @@
       "partner2Param": 0,
       "partner2Value": 0,
       "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "flags": 8,
+      "growthType": 102,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1457,
-      "descStrIdx": 1458,
-      "actCode": 0,
-      "actCodeAlt": 0
+      "nameStrIdx": 1458,
+      "descStrIdx": 1459,
+      "actCode": 109830,
+      "actCodeAlt": 109839
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 58,
+      "power": 99,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 3,
       "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
+      "partnerCount": 1,
+      "partner1Param": 14,
+      "partner1Value": 483,
       "reserved0E": 0,
       "partner2Param": 0,
       "partner2Value": 0,
       "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1459,
-      "descStrIdx": 1460,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "flags": 1,
+      "growthType": 202,
       "reserved15": [
         0,
         0,
@@ -15370,92 +15122,61 @@
       ],
       "nameStrIdx": 1461,
       "descStrIdx": 1462,
-      "actCode": 0,
+      "actCode": 109820,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 5,
+      "stCost": 10,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 36,
+      "power": 52,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 2,
       "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
+      "partnerCount": 2,
+      "partner1Param": 23,
+      "partner1Value": 1,
       "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
+      "partner2Param": 23,
+      "partner2Value": 1,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 102,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1463,
-      "descStrIdx": 1464,
-      "actCode": 0,
+      "nameStrIdx": 1464,
+      "descStrIdx": 1465,
+      "actCode": 109810,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 5,
+      "stCost": 1,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 50,
+      "power": 72,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 1,
       "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
+      "partnerCount": 1,
+      "partner1Param": 14,
+      "partner1Value": 468,
       "reserved0E": 0,
       "partner2Param": 0,
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1465,
-      "descStrIdx": 1466,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "growthType": 101,
       "reserved15": [
         0,
         0,
@@ -15463,73 +15184,42 @@
       ],
       "nameStrIdx": 1467,
       "descStrIdx": 1468,
-      "actCode": 0,
+      "actCode": 109790,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 7,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 67,
+      "power": 120,
+      "conditionIdx": 0,
+      "element": 3,
+      "basicParam": 0,
+      "partnerCount": 2,
+      "partner1Param": 14,
+      "partner1Value": 468,
+      "reserved0E": 0,
+      "partner2Param": 14,
+      "partner2Value": 468,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 2,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1470,
+      "descStrIdx": 1471,
+      "actCode": 109780,
       "actCodeAlt": 0
     },
     {
       "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1469,
-      "descStrIdx": 1470,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 20,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1471,
-      "descStrIdx": 1472,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 20,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15622,7 +15312,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 20,
+      "category": 0,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15649,11 +15339,11 @@
       ],
       "nameStrIdx": 1479,
       "descStrIdx": 1480,
-      "actCode": 20000,
+      "actCode": 0,
       "actCodeAlt": 0
     },
     {
-      "category": 20,
+      "category": 0,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15746,7 +15436,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 20,
+      "category": 0,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15777,7 +15467,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 20,
+      "category": 0,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15794,7 +15484,7 @@
       "reserved0E": 0,
       "partner2Param": 0,
       "partner2Value": 0,
-      "catchType": 1,
+      "catchType": 0,
       "flags": 0,
       "growthType": 0,
       "reserved15": [
@@ -15808,7 +15498,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 20,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15839,7 +15529,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 20,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15932,7 +15622,7 @@
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 20,
       "stCost": 0,
       "reserved02": [
         0,
@@ -15959,6 +15649,316 @@
       ],
       "nameStrIdx": 1499,
       "descStrIdx": 1500,
+      "actCode": 20000,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 20,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1501,
+      "descStrIdx": 1502,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1503,
+      "descStrIdx": 1504,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1505,
+      "descStrIdx": 1506,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 20,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1507,
+      "descStrIdx": 1508,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 20,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 1,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1509,
+      "descStrIdx": 1510,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1511,
+      "descStrIdx": 1512,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1513,
+      "descStrIdx": 1514,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1515,
+      "descStrIdx": 1516,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1517,
+      "descStrIdx": 1518,
+      "actCode": 0,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1519,
+      "descStrIdx": 1520,
       "actCode": 0,
       "actCodeAlt": 0
     }
