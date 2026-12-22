@@ -323,13 +323,17 @@ def flame_edges():
     return quads
 
 
-def shot_bolt(side):
+def shot_bolt(side, rim_radius=None):
     rows = []
     for i, ring in enumerate(brush_rows()):
         u = i / 16
         x, y, z = max((pos for pos, uv, rgb in ring), key=lambda pos: side * pos[0])
         width = 22 * min(1, 6 * (1 - u))
         v = 1.2 * u + .23 * side
+        if i == 0 and rim_radius is not None:
+            rows.append([((side * rim_radius, 0, 0), (j, v), (1, 1, 1)) for j in (0, 1)])
+            rows.append([((side * (14 + 11 * j), 1, -2.75), (j, v + .033), (1, 1, 1)) for j in (0, 1)])
+            continue
         rows.append([((x + side * (j - .34) * width, max(0, y) + 2, z), (j, v), (1, 1, 1))
                      for j in (0, 1)])
     return curved_surface(rows)

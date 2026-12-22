@@ -1227,7 +1227,7 @@ def build_vfx_pac(ref_joints):
           for i, (tag, tex) in enumerate((("l", "ri_arc_a"), ("r", "ri_arc_b")))],
         _p("shot_trail", "ri_brush", art.shot_trail(), 17, repeat=(True, True)),
         *[_p(f"bow{i}", "ri_bow", art.bow_wave(), 19 + i) for i in range(2)],
-        *[_p(f"bolt{i}", tex, art.shot_bolt(side), 21 + i, repeat=(False, True))
+        *[_p(f"bolt{i}", tex, art.shot_bolt(side, rim_radius=10), 21 + i, repeat=(False, True))
           for i, (tex, side) in enumerate((("ri_edge_a", -1), ("ri_edge_b", 1)))],
         _p("embers", "ri_embers", art.flame_edges(), 24, repeat=(False, True)),
         _p("shot_head", "ri_head", art.shot_head(), 18, repeat=(False, True)),
