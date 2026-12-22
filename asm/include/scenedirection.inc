@@ -76,7 +76,7 @@
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN10C3DSprFile12isUploadDoneEi
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm
 .public _ZN12C3DPlaneCtrl11getTexWidthEi

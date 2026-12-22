@@ -8,13 +8,6 @@
 
 class CScreenManager;
 
-struct RouteRulePlaneGroup
-{
-    u8 layout[32];
-    int planes[32];
-    u8 animation[8];
-};
-
 class CMainAdventureScreenTaisenRule : public CommonMainScreen
 {
 public:
@@ -38,7 +31,7 @@ private:
     void releaseResources();
     BOOL spritesReady();
     void uploadSprites();
-    void destroyGroup(RouteRulePlaneGroup *group);
+    void destroyGroup(TaisenRoutePlaneGroup *group);
     Check checkLineup();
     void copyRoute();
     void sendSelection();
@@ -53,7 +46,7 @@ private:
     u8 teamGraphics[0x3c];
     int teamSprite;
     int teamPlane;
-    RouteRulePlaneGroup groups[2];
+    TaisenRoutePlaneGroup groups[2];
     u8 menuState[0x10];
     int exitAction;
     int teamChoice;

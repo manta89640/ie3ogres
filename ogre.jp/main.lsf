@@ -626,7 +626,17 @@ Overlay overlay47
 Overlay overlay48
 {
 	After overlay16
+	Object main.nef.p/src_adventurescreen_TaisenResultFiles.cpp.o
+	Object main.nef.p/asm_overlay48_taisen_result_load.s.o
+	Object main.nef.p/src_adventurescreen_TaisenResultSprites.cpp.o
+	Object main.nef.p/asm_overlay48_taisen_result_group.s.o
+	Object main.nef.p/src_adventurescreen_TaisenResultLayout.cpp.o
 	Object main.nef.p/asm_overlay48_overlay48.s.o
+	Object main.nef.p/src_adventurescreen_TaisenResultDrawing.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenResultPage.cpp.o
+	Object main.nef.p/asm_overlay48_taisen_result_press.s.o
+	Object main.nef.p/src_adventurescreen_CMainAdventureScreenTaisenResult.cpp.o
+	Object main.nef.p/asm_overlay48_taisen_result_paths.s.o
 }
 Overlay overlay49
 {

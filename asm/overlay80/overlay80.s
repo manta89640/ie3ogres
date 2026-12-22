@@ -6729,7 +6729,7 @@ FUN_ov80_0211fc74: ; 0x0211FC74
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, #3
-	bl FUN_ov16_0210eb3c
+	bl _ZN14CSprButtonCtrl10clearGroupEt
 	add r1, r4, #8
 	mov r0, r4
 	add r1, r1, #0x800
@@ -6846,7 +6846,7 @@ FUN_ov80_0211fdbc: ; 0x0211FDBC
 	ldr r0, [r4]
 	mov r1, r5
 	mov r2, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [r4]
 	mov r1, r5
 	mov r2, r6
@@ -7023,7 +7023,7 @@ FUN_ov80_02120040: ; 0x02120040
 	ldr r3, [sp, #0x20]
 	mov r1, r5
 	mov r2, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [sp, #0x1c]
 	ldr r3, [sp, #0x18]
 	mov r0, r0, lsl #0x10
@@ -7349,7 +7349,7 @@ _02120500:
 	mov r1, r10
 	add r2, r9, r6
 	mov r3, r3, asr #0x10
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r3, [sp, #4]
 	ldr r0, _021205A4 ; =g3DPlaneCtrl
 	str r4, [sp]
@@ -7670,7 +7670,7 @@ _0212098C:
 	mov r1, r4
 	mov r2, #3
 	mov r3, #0
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, #0
 	sub r0, r0, #4
 	str r0, [sp]
@@ -9117,10 +9117,10 @@ FUN_ov80_02121e04: ; 0x02121E04
 	strneb r0, [r6, #0x21]
 	ldr r0, _0212204C ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e980
+	bl _ZN14CSprButtonCtrl5resetEv
 	ldr r0, _02122050 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0a0
+	bl _ZN12CSprAnimCtrl5resetEv
 	add r0, r6, #0x36c
 	mov r5, #0
 	mov r1, r5
@@ -9263,9 +9263,9 @@ FUN_ov80_0212206c: ; 0x0212206C
 	ldr r1, _02122288 ; =gDeltaTime
 	ldr r0, [r5]
 	ldr r1, [r1]
-	bl FUN_ov16_0210e10c
+	bl _ZN12CSprAnimCtrl6updateEm
 	ldr r0, [r5]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, pc}
 	ldr r0, _0212228C ; =0x02099E99
@@ -9388,7 +9388,7 @@ _02122224:
 _02122250:
 	ldr r0, _02122284 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, pc}
 	mov r0, r4
@@ -9425,10 +9425,10 @@ FUN_ov80_02122298: ; 0x02122298
 	ldr r0, _02122470 ; =gSprButtonCtrl
 	str r2, [r1]
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	ldr r0, _02122474 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0d8
+	bl _ZN12CSprAnimCtrl5clearEv
 	add r0, r5, #0x39c
 	add r0, r0, #0x400
 	mov r1, #9

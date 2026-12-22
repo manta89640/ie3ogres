@@ -123,6 +123,9 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
    (names and comment length). All must pass before committing.
 
 ## mwcc facts learned so far
+- Check the destructor order before converting a screen. In TaisenResult an empty virtual
+  destructor defined after close emits D1 then D0. Defining it inline reversed the order.
+  Both use a compiler-generated vtable and deleting destructor.
 - A two-int literal array declared inside a loop can produce two stack copies and an
   8-byte .rodata initializer. In TaisenRouteLogic.cpp, a separate external array lost
   the first copy and shifted the register allocation.

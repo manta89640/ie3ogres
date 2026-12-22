@@ -20,7 +20,7 @@
 .public _ZN12C3DPlaneCtrl10getPartExtEii
 .public _ZN12C3DPlaneCtrl10setPlttAllEih
 .public _ZN12C3DPlaneCtrl10setPlttIdxEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl13setPlttIdxAllEih
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
 .public _ZN12C3DPlaneCtrl6setPosEiiss
@@ -393,7 +393,7 @@ _0210DB98:
 	ldrh r2, [r7, #2]
 	ldrsh r3, [r7, #0x12]
 	ldr r0, [r4]
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _0210DBB0:
 	b _0210DE40
 _0210DBB4:
@@ -748,7 +748,7 @@ FUN_ov16_0210e058: ; 0x0210E058
 	ldr r1, _0210E074 ; =0x02119DF4
 	mov r4, r0
 	str r1, [r4]
-	bl FUN_ov16_0210e0d8
+	bl _ZN12CSprAnimCtrl5clearEv
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _0210E074: .word ov16_02119DF4
@@ -760,7 +760,7 @@ FUN_ov16_0210e078: ; 0x0210E078
 	ldr r1, _0210E09C ; =0x02119DF4
 	mov r4, r0
 	str r1, [r4]
-	bl FUN_ov16_0210e0d8
+	bl _ZN12CSprAnimCtrl5clearEv
 	mov r0, r4
 	bl _ZdlPv
 	mov r0, r4
@@ -768,8 +768,8 @@ FUN_ov16_0210e078: ; 0x0210E078
 _0210E09C: .word ov16_02119DF4
 	arm_func_end FUN_ov16_0210e078
 
-	arm_func_start FUN_ov16_0210e0a0
-FUN_ov16_0210e0a0: ; 0x0210E0A0
+	arm_func_start _ZN12CSprAnimCtrl5resetEv
+_ZN12CSprAnimCtrl5resetEv: ; 0x0210E0A0
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
@@ -784,10 +784,10 @@ FUN_ov16_0210e0a0: ; 0x0210E0A0
 	bl MI_CpuFill8
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov16_0210e0a0
+	arm_func_end _ZN12CSprAnimCtrl5resetEv
 
-	arm_func_start FUN_ov16_0210e0d8
-FUN_ov16_0210e0d8: ; 0x0210E0D8
+	arm_func_start _ZN12CSprAnimCtrl5clearEv
+_ZN12CSprAnimCtrl5clearEv: ; 0x0210E0D8
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
@@ -801,10 +801,10 @@ FUN_ov16_0210e0d8: ; 0x0210E0D8
 	mov r2, #0x20
 	bl MI_CpuFill8
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov16_0210e0d8
+	arm_func_end _ZN12CSprAnimCtrl5clearEv
 
-	arm_func_start FUN_ov16_0210e10c
-FUN_ov16_0210e10c: ; 0x0210E10C
+	arm_func_start _ZN12CSprAnimCtrl6updateEm
+_ZN12CSprAnimCtrl6updateEm: ; 0x0210E10C
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r6, #0
@@ -826,10 +826,10 @@ _0210E128:
 	cmp r6, #0
 	movle r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov16_0210e10c
+	arm_func_end _ZN12CSprAnimCtrl6updateEm
 
-	arm_func_start FUN_ov16_0210e15c
-FUN_ov16_0210e15c: ; 0x0210E15C
+	arm_func_start _ZN12CSprAnimCtrl6isBusyEv
+_ZN12CSprAnimCtrl6isBusyEv: ; 0x0210E15C
 	mov r2, #0
 _0210E160:
 	add r1, r0, r2, lsl #3
@@ -842,7 +842,7 @@ _0210E160:
 	blt _0210E160
 	mov r0, #0
 	bx lr
-	arm_func_end FUN_ov16_0210e15c
+	arm_func_end _ZN12CSprAnimCtrl6isBusyEv
 
 	arm_func_start FUN_ov16_0210e188
 FUN_ov16_0210e188: ; 0x0210E188

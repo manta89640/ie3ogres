@@ -9,7 +9,7 @@
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl6setPosEiss
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss

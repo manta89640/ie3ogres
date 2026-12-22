@@ -304,7 +304,7 @@
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl6setPosEiss
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN12C3DPlaneCtrl6setPosEiiss
@@ -329,7 +329,7 @@
 .public unk_0209B13C
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN18CBgMenuRadioButton5resetEv
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl10clearGroupEt
 .public _ZN14CBgMenuManager11resetBoundsE12EngineSelect
 .public gSprButtonCtrl
 .public FUN_020467c0
@@ -340,8 +340,8 @@
 .public STD_CopyLString
 .public FUN_020460c0
 .public _ZN10C3DVramMan5resetEv
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public _ZN18CBgMenuRadioButton4initEi
 .public _Z16IsWirelessBattlev
@@ -349,8 +349,8 @@
 .public gRpgWorld
 .public g3DVramMan
 .public gSprAnimCtrl
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public _ZN18CBgMenuRadioButton8finalizeEv
 .public _ZN8Graphics12ClearBGXMainEi10CharFormat
 .public _ZN12C3DPlaneCtrl7releaseEv
@@ -430,7 +430,7 @@
 .public FUN_02055388
 .public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public _ZN14CScreenManager12fadeSubBlackEv
-.public FUN_ov16_0210e10c
+.public _ZN12CSprAnimCtrl6updateEm
 .public _ffltu
 .public _fadd
 .public _fsub

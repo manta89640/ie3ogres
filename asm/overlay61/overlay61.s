@@ -1306,11 +1306,11 @@ _0211B00C:
 	mov r1, r4
 	ldr r0, [r6]
 	mov r2, #0
-	bl FUN_ov16_0210f20c
+	bl _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 	cmp r0, #2
 	bne _0211B050
 	ldr r0, [r6]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	cmp r0, #1
 	bne _0211B050
 	mov r4, #1
@@ -3558,7 +3558,7 @@ FUN_ov61_0211d060: ; 0x0211D060
 	ldr r0, _0211D1B4 ; =gSprButtonCtrl
 	mov r1, #1
 	ldr r0, [r0]
-	bl FUN_ov16_0210eb3c
+	bl _ZN14CSprButtonCtrl10clearGroupEt
 	ldr r0, [r5, #0xc]
 	str r4, [r5, #0x28]
 	cmp r0, #0xc
@@ -3700,7 +3700,7 @@ FUN_ov61_0211d1b8: ; 0x0211D1B8
 	bl MI_CpuFill8
 	ldr r0, _0211D470 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e980
+	bl _ZN14CSprButtonCtrl5resetEv
 	mov r0, r5
 	mov r1, r4
 	mov r2, r5
@@ -3948,7 +3948,7 @@ _0211D5F4:
 	bl FUN_02061b44
 	ldr r0, _0211D6B0 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	ldr r0, _0211D6B4 ; =gBgMenuManager
 	mov r1, r4
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect

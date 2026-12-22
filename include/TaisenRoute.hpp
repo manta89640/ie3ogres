@@ -36,3 +36,16 @@ struct TaisenRouteDisplay
     u8 showSecondTeam;
     u8 showOpenCondition;
 };
+
+struct TaisenRoutePlaneGroup
+{
+    u8 layout[28];
+    int page;
+    int planes[32];
+    struct PlaneRange
+    {
+        u8 first;
+        u8 count;
+    } ranges[2];
+    int depth;
+};

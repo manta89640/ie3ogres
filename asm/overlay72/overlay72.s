@@ -2025,7 +2025,7 @@ _0211BA70:
 	ldr r1, [r7, #0xc44]
 	mov r3, r9
 	add r2, r6, #0x10
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r3, r9
 	ldr r0, [r8]
 	ldr r1, [r7, #0xc44]
@@ -2083,7 +2083,7 @@ _0211BB44:
 	ldr r1, [r8, #0xc44]
 	ldr r0, [r9]
 	mov r2, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r3, r5, lsl #0x10
 	ldr r0, [r9]
 	ldr r1, [r8, #0xc44]
@@ -2130,7 +2130,7 @@ _0211BBE8:
 	ldr r0, [r9]
 	ldr r1, [r8, #0xc44]
 	mov r2, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r5, lsl #0x10
 	mov r3, r0, lsr #0x10
 	ldr r0, [r9]
@@ -2177,7 +2177,7 @@ _0211BC90:
 	ldr r0, [r8]
 	ldr r1, [r7, #0xc44]
 	add r2, r6, #3
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldrh r3, [sp, #0x20]
 	ldr r0, [r8]
 	ldr r1, [r7, #0xc44]
@@ -2224,7 +2224,7 @@ _0211BD38:
 	ldr r0, [r8]
 	ldr r1, [r7, #0xc44]
 	add r2, r6, #9
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldrh r3, [sp, #0x20]
 	ldr r0, [r8]
 	ldr r1, [r7, #0xc44]
@@ -2272,7 +2272,7 @@ _0211BDE0:
 	ldr r1, [r8, #0xc44]
 	mov r2, r4
 	mov r3, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldrh r3, [sp, #0x20]
 	ldr r0, [r9]
 	ldr r1, [r8, #0xc44]
@@ -2318,7 +2318,7 @@ _0211BE88:
 	ldr r0, [r9]
 	ldr r1, [r8, #0xc44]
 	mov r2, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r5, lsl #0x10
 	mov r3, r0, lsr #0x10
 	ldr r0, [r9]
@@ -9377,7 +9377,7 @@ _02122244:
 	ldr r1, [r6]
 	mov r2, r5
 	mov r3, #0
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [r4]
 	ldr r1, [r6]
 	mov r2, r5

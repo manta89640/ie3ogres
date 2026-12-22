@@ -330,7 +330,7 @@
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public _ZN12C3DPlaneCtrl6setPosEiss
 .public _ZN12C3DPlaneCtrl6setPosEiiss
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public g3DPlaneCtrl

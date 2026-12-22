@@ -1930,7 +1930,7 @@ _02038F04:
 	ldr r1, [r1, #0x35c]
 	mov r2, #3
 	mov r3, #0xb
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add sp, sp, #0x18
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02038F38: .word unk_0208FC20
@@ -1996,7 +1996,7 @@ _02038FE0:
 	ldr r1, [r4, #0x35c]
 	add r2, r2, #1
 	add r3, r3, #1
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	smull r12, r3, r5, r9
 	str r8, [sp]
 	mov r12, r9, lsr #0x1f
@@ -2008,7 +2008,7 @@ _02038FE0:
 	ldr r1, [r4, #0x35c]
 	add r2, r2, #2
 	add r3, r3, #1
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	cmp r9, #0xa
 	bge _02039090
 	add r2, r10, r10, lsl #1
@@ -2302,7 +2302,7 @@ _02039368:
 	ldr r1, [r1, #0x340]
 	mov r2, r8
 	mov r3, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add r1, r10, r9, lsl #2
 	str r7, [sp]
 	add r1, r1, #0x1000
@@ -2458,7 +2458,7 @@ _02039674:
 	add r2, r6, #2
 	smull r3, lr, r11, r3
 	sub r3, r12, r3
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r1, [r5, r7, lsl #2]
 	add r6, r6, #1
 	smull r0, r2, r8, r1
@@ -2669,7 +2669,7 @@ _02039940:
 	ldr r1, [r5, #0x340]
 	add r2, r8, #2
 	sub r3, r12, r3
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r1, [r7, r9, lsl #2]
 	add r8, r8, #1
 	smull r0, r2, r4, r1
@@ -2774,7 +2774,7 @@ _02039AC8:
 	str r3, [sp, #0xc]
 	sub r3, r12, r10
 _02039AE8:
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r1, [r7, r9, lsl #2]
 	add r8, r8, #1
 	smull r0, r2, r4, r1
@@ -2922,7 +2922,7 @@ _02039C80:
 	ldr r1, [r4, #0x374]
 	add r2, r8, #1
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add r1, r10, r8, lsl #2
 	str r6, [sp]
 	add r1, r1, #0x1000
@@ -3408,7 +3408,7 @@ FUN_0203a300: ; 0x0203A300
 	ldr r1, [r1, #0x3b0]
 	mov r2, r5
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r6, [sp]
 	mov r3, r6
 	ldr r0, [r4]
@@ -3989,7 +3989,7 @@ _0203AC24:
 	ldr r1, [r1, #0x390]
 	mov r2, r7
 	mov r3, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r5, [sp]
 	add r1, r6, #0x1000
 	ldr r0, [r4]

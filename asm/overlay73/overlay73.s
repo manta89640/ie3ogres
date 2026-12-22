@@ -3439,7 +3439,7 @@ _0211CEC0:
 	ldr r1, [r8]
 	mov r2, r7
 	mov r3, #0
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [r5]
 	ldr r1, [r8]
 	mov r2, r7
@@ -3479,7 +3479,7 @@ _0211CEC0:
 	ldr r1, [r8]
 	mov r3, r10
 	mov r2, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [r5]
 	ldr r1, [r8]
 	mov r2, r6
@@ -3607,7 +3607,7 @@ _0211D138:
 	ldr r0, [r5]
 	ldr r1, [r10, #0x1b0]
 	mov r2, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [r5]
 	ldr r1, [r10, #0x1b0]
 	mov r2, r4

@@ -5,20 +5,20 @@
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
-.public FUN_ov16_0210e7d0
+.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10findButtonEt
 .public FUN_ov16_0210eab4
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl10clearGroupEt
 .public FUN_ov16_0210ee80
-.public FUN_ov16_0210efac
-.public FUN_ov16_0210fbe8
+.public _ZN14CSprButtonCtrl14activateButtonEt
+.public _ZN14CSprButtonCtrl17createPlaneButtonEttii
 .public FX_Sqrt
 .public MI_CpuFill8
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl15setDepthStepAllEiii
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
 .public _ZN12C3DPlaneCtrl6createEib
@@ -109,12 +109,12 @@ FUN_ov16_0210fe00: ; 0x0210FE00
 	and r2, r12, #2
 	and r3, r12, #4
 	mov r0, r4
-	bl FUN_ov16_0210e6fc
+	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
 	ldrb r1, [r5]
 	ldrb r2, [r5, #1]
 	ldrb r3, [r5, #2]
 	mov r0, r4
-	bl FUN_ov16_0210e720
+	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_ov16_0210fe00
 
@@ -341,7 +341,7 @@ _0211011C:
 	ldr r0, [r4]
 	mov r1, r5
 	mov r2, #1
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, #1
 	str r0, [sp]
 	mov r2, r0
@@ -368,7 +368,7 @@ _0211011C:
 	mov r3, r11
 	mov r1, r5
 	mov r2, #3
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r3, #0x10
 	str r3, [sp]
 	ldr r0, [r4]
@@ -528,7 +528,7 @@ _021103D8:
 	ldrh r1, [r10, #8]
 	ldrh r2, [r10, #4]
 	ldr r0, [r0]
-	bl FUN_ov16_0210fbe8
+	bl _ZN14CSprButtonCtrl17createPlaneButtonEttii
 	movs r5, r0
 	beq _02110458
 	mov r0, r10
@@ -592,7 +592,7 @@ _02110498:
 	ldrh r1, [r10, #8]
 	ldrh r2, [r10, #6]
 	ldr r0, [r0]
-	bl FUN_ov16_0210fbe8
+	bl _ZN14CSprButtonCtrl17createPlaneButtonEttii
 	movs r4, r0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -986,7 +986,7 @@ _021109D0:
 	ldr r0, _021109F8 ; =gSprButtonCtrl
 	ldrh r1, [r7, #8]
 	ldr r0, [r0]
-	bl FUN_ov16_0210eb3c
+	bl _ZN14CSprButtonCtrl10clearGroupEt
 	mov r0, #0
 	strb r0, [r7, #0x2f]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -1024,7 +1024,7 @@ FUN_ov16_02110a04: ; 0x02110A04
 	add r7, r10, #0x60
 	cmp r9, #0
 	addeq r7, r10, #0x5c
-	bl FUN_ov16_0210e7d0
+	bl _ZN14CSprButtonCtrl10findButtonEt
 	movs r5, r0
 	beq _02110A88
 	mov r0, r10
@@ -1042,7 +1042,7 @@ _02110A88:
 	add r7, r10, #0x6c
 	cmp r8, #0
 	addeq r7, r10, #0x68
-	bl FUN_ov16_0210e7d0
+	bl _ZN14CSprButtonCtrl10findButtonEt
 	movs r5, r0
 	beq _02110ACC
 	mov r0, r10
@@ -1102,13 +1102,13 @@ _02110B54:
 	ldr r0, _02110B7C ; =gSprButtonCtrl
 	ldrh r1, [r5, #4]
 	ldr r0, [r0]
-	bl FUN_ov16_0210efac
+	bl _ZN14CSprButtonCtrl14activateButtonEt
 	ldmfd sp!, {r3, r4, r5, pc}
 _02110B68:
 	ldr r0, _02110B7C ; =gSprButtonCtrl
 	ldrh r1, [r5, #6]
 	ldr r0, [r0]
-	bl FUN_ov16_0210efac
+	bl _ZN14CSprButtonCtrl14activateButtonEt
 	ldmfd sp!, {r3, r4, r5, pc}
 _02110B7C: .word gSprButtonCtrl
 	arm_func_end FUN_ov16_02110b0c

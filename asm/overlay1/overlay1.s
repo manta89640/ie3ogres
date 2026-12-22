@@ -42002,7 +42002,7 @@ _020E0E24:
 	ldr r0, [r11]
 	ldr r1, [r10, #0x10c]
 	add r2, r5, #1
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [sp, #0x38]
 	add r2, r5, #1
 	sub r0, r0, #8
@@ -42342,7 +42342,7 @@ _020E12E4:
 	str r6, [sp]
 	ldr r0, [r4]
 	mov r3, r3, asr #0x10
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldrh r3, [sp, #0x34]
 	ldr r0, [r4]
 	mov r1, r5
@@ -42764,7 +42764,7 @@ _020E18DC:
 	ldr r1, [r5, #0xec]
 	mov r2, r4
 	add r3, r6, #4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [sp, #0xc]
 	mov r2, r4
 	sub r0, r0, #8
@@ -42959,7 +42959,7 @@ _020E1B9C:
 	ldr r1, [r9, #0xec]
 	ldr r3, [sp, #0x3c]
 	mov r2, r10
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r7, lsl #0x10
 	mov r0, r0, asr #0x10
 	str r0, [sp]
@@ -43281,7 +43281,7 @@ _020E205C:
 	ldr r1, [r9, #0xe0]
 	mov r2, r5
 	mov r3, #9
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r7, lsl #0x10
 	mov r0, r0, asr #0x10
 	str r0, [sp]
@@ -43315,7 +43315,7 @@ _020E20E0:
 	ldr r1, [r9, #0xe0]
 	mov r2, r5
 	mov r3, #0xa
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r7, lsl #0x10
 	mov r0, r0, asr #0x10
 	str r0, [sp]
@@ -43932,7 +43932,7 @@ _020E2940:
 	ldr r0, [r4]
 	ldr r1, [r10, #0xdc]
 	add r2, r9, #1
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020E29CC:
 	add r9, r9, #1
 _020E29D0:
@@ -44003,19 +44003,19 @@ FUN_ov1_020e2a7c: ; 0x020E2A7C
 	ldr r1, [r5, #0xe8]
 	mov r2, #1
 	mov r3, #0xb
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r4, [sp]
 	ldr r0, [r6]
 	ldr r1, [r5, #0xe8]
 	mov r2, r7
 	mov r3, #0xa
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r4, [sp]
 	ldr r0, [r6]
 	ldr r1, [r5, #0xe8]
 	mov r2, #3
 	mov r3, #9
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r8, r4
 	mov r7, #8
 	b _020E2B28
@@ -44025,7 +44025,7 @@ _020E2B0C:
 	ldr r1, [r5, #0xe8]
 	mov r3, r7
 	add r2, r4, #4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add r4, r4, #1
 _020E2B28:
 	cmp r4, #4
@@ -44342,7 +44342,7 @@ FUN_ov1_020e2f5c: ; 0x020E2F5C
 	ldr r0, [r4]
 	ldr r1, [r6, #0xf8]
 	mov r2, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [r4]
 	ldr r1, [r6, #0xf8]
 	mov r2, #0x3e8
@@ -44386,7 +44386,7 @@ FUN_ov1_020e2fcc: ; 0x020E2FCC
 	ldr r1, [r7, #0xfc]
 	mov r3, r5
 	mov r2, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r6
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020E3044: .word g3DPlaneCtrl
@@ -44430,7 +44430,7 @@ _020E3070:
 	ldr r1, [r7, #0x100]
 	mov r3, r5
 	mov r2, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r6
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020E30E0: .word gUtilGame
@@ -44475,7 +44475,7 @@ _020E3110:
 	ldr r1, [r7, #0x104]
 	mov r3, r5
 	mov r2, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r6
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020E3180: .word gUtilGame
@@ -44501,7 +44501,7 @@ FUN_ov1_020e3188: ; 0x020E3188
 	mov r1, r8
 	mov r2, r7
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r1, [r9, #0xa4]
 	ldr r0, [r4]
 	and r3, r1, #0xff
@@ -45116,7 +45116,7 @@ _020E3A68:
 	ldr r0, [r0]
 	mov r3, #0xa
 _020E3A78:
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add r0, sp, #4
 	str r0, [sp]
 	ldr r4, _020E3B10 ; =g3DPlaneCtrl
@@ -45833,7 +45833,7 @@ FUN_ov1_020e4384: ; 0x020E4384
 	ldr r1, [r7, #0xfc]
 	mov r2, r5
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020E43DC: .word g3DPlaneCtrl
 	arm_func_end FUN_ov1_020e4384
@@ -45860,7 +45860,7 @@ FUN_ov1_020e43e0: ; 0x020E43E0
 	ldr r1, [r7, #0x100]
 	mov r2, r5
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020E4438: .word g3DPlaneCtrl
 	arm_func_end FUN_ov1_020e43e0
@@ -45887,7 +45887,7 @@ FUN_ov1_020e443c: ; 0x020E443C
 	ldr r1, [r7, #0x104]
 	mov r2, r5
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020E4494: .word g3DPlaneCtrl
 	arm_func_end FUN_ov1_020e443c
@@ -45906,7 +45906,7 @@ FUN_ov1_020e4498: ; 0x020E4498
 	ldr r1, [r7, #0x11c]
 	mov r2, r6
 	mov r3, r12
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	cmp r5, #0
 	mov r3, #2
 	beq _020E44F4
@@ -46012,7 +46012,7 @@ FUN_ov1_020e45cc: ; 0x020E45CC
 	mov r1, r5
 	mov r2, r8
 	mov r3, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r2, r8
 	str r4, [sp]
 	ldr r0, [r7]
@@ -46048,7 +46048,7 @@ _020E4694:
 	mov r1, r5
 	mov r2, r8
 	mov r3, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	sub r9, r8, #6
 	mov r2, r8
 	str r9, [sp]
@@ -46068,7 +46068,7 @@ _020E4694:
 	ldr r0, [r7]
 	mov r1, r5
 	mov r2, r8
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r9, [sp]
 	ldr r0, [r7]
 	mov r2, r8
@@ -46152,7 +46152,7 @@ _020E481C:
 	mov r1, r4
 	mov r2, r6
 	addne r8, r8, #1
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, _020E4964 ; =g3DPlaneCtrl
 	str r10, [sp]
 	ldr r0, [r0]
@@ -46647,7 +46647,7 @@ _020E4EC0:
 	ldr r1, [r8, #0x118]
 	add r2, r5, #1
 	mov r3, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add r5, r5, #1
 _020E4F40:
 	cmp r5, #3

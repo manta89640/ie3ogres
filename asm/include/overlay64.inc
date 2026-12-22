@@ -1,13 +1,13 @@
-.public FUN_ov16_0210e0a0
-.public FUN_ov16_0210e980
+.public _ZN12CSprAnimCtrl5resetEv
+.public _ZN14CSprButtonCtrl5resetEv
 .public MI_CpuFill8
 .public MIi_CpuClear32
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public gSprAnimCtrl
 .public gSprButtonCtrl
 .public g3DPlaneCtrl
-.public FUN_ov16_0210e0d8
-.public FUN_ov16_0210e9d8
+.public _ZN12CSprAnimCtrl5clearEv
+.public _ZN14CSprButtonCtrl5clearEv
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN10C3DSprFile7releaseEi
 .public _ZN12C3DPlaneCtrl7destroyEi
@@ -17,7 +17,7 @@
 .public gAllocator
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
-.public FUN_ov16_0210e10c
+.public _ZN12CSprAnimCtrl6updateEm
 .public _ffltu
 .public _fadd
 .public _fsub
@@ -70,7 +70,7 @@
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
 .public _ZN12C3DPlaneCtrl17convertTilesToTexEi
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN10C3DSprFile14getSpriteSheetEi

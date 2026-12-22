@@ -3329,7 +3329,7 @@ _0211CC94:
 	ldr r0, [r9]
 	ldr r1, [r8, #0x140]
 	mov r2, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r5, lsl #0x10
 	mov r3, r0, lsr #0x10
 	ldr r0, [r9]
@@ -3376,7 +3376,7 @@ _0211CD3C:
 	ldr r0, [r9]
 	ldr r1, [r8, #0x140]
 	mov r2, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r5, lsl #0x10
 	mov r3, r0, lsr #0x10
 	ldr r0, [r9]

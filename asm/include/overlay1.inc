@@ -729,7 +729,7 @@
 .public FUN_ov16_0211733c
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN4Unit14getWirelessAidEv
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public _ZN12C3DPlaneCtrl13getDimensionsEiiPiS0_
 .public _ZN12C3DPlaneCtrl6setPosEiss

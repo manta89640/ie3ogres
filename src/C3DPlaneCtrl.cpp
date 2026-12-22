@@ -478,7 +478,7 @@ void C3DPlaneCtrl::setTexWH(S3DPlanePart *p, s16 width, s16 height)
     }
 }
 
-void C3DPlaneCtrl::setGraphicIdx(S3DPlanePart *p, u8 idx, bool async)
+void C3DPlaneCtrl::setGraphicIdx(S3DPlanePart *p, int idx, bool async)
 {
     if (!p) return;
     p->unk_36 = 0;
@@ -951,7 +951,7 @@ void C3DPlaneCtrl::clearFlag(pskey_t set, int part, u16 mask)
     }
 }
 
-void C3DPlaneCtrl::setGraphicIdx(pskey_t set, int part, u8 idx, bool async)
+void C3DPlaneCtrl::setGraphicIdx(pskey_t set, int part, int idx, bool async)
 {
     S3DPlaneSet *s = this->getSet(set);
     S3DPlanePart *p = this->getPart(s, part);
