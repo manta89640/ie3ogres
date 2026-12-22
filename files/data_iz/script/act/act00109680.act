@@ -62,6 +62,16 @@ function 1, 4097 {
     }
     timeline 0 {
         at_frame 0 {
+            play_player_clip L1, 0, "07_at_s0" &
+            op_3048 "07_cm" &
+            play_se 2, 15 &
+        }
+        at_frame 26 {
+            play_se 2, 16 &
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
             play_player_clip L1, 0, "01_at_s0" &
             play_player_clip L2, 0, "01_df_s0" &
             play_ball_clip 0, "01_bl" &

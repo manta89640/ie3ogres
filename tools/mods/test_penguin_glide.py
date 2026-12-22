@@ -1,11 +1,13 @@
 """Check the exported Penguin Glide command and choreography."""
 
+import struct
 from math import dist
 
 import penguin_glide as move
 from actscript.store import Store
 from gamedata import GameData
 from hissatsu_kit import apply3, blend_rotation, lerp3, world_point
+from kaen_ippitsu_art import _extract_raw_wave
 from nitro import api
 from nitro.author import ctb
 
@@ -24,14 +26,25 @@ def test_timing():
     tables.extend(f"model/char/pcm/pcm{move.ACT}0{i}.pac/01.ctb" for i in range(3))
     tables.extend(f"model/pac/bal_pac/bal{act}01.pac/01.ctb" for act in (move.ACT, move.ACT+1))
     tables.extend(f"effect3d/eff/eff{move.ACT}0{i}.pac/02.ctb" for i in move.EFFECTS)
-    lengths = {name: end-start for name, start, end in move.CUTS}
+    lengths = {name: end-start for name, start, end in move.CUTS+[move.WHISTLE_CUT]}
     for path in tables:
         records = ctb.to_json(ctb.parse(api.read(path)))["records"]
         for record in records[1:-1]:
             name, start, end, speed = record["args"]
             assert end-start == lengths[name[:2]]*4096
-            assert speed == move.SPEED[name[:2]]*4096
-    assert 340 < sum(length/move.SPEED[name] for name, length in lengths.items()) < 346
+            assert speed == round(move.SPEED[name[:2]]*4096)
+    assert 396 < sum(length/move.SPEED[name] for name, length in lengths.items()) < 403
+
+
+def test_whistle_audio():
+    sound = move.DATA/"sound"
+    index = {key: (offset, size, flags) for key, offset, size, flags in
+             struct.iter_unpack("<4I", (sound/"sound.pkh").read_bytes())}
+    with (sound/"sound.pkb").open("rb") as archive:
+        for slot, sample in enumerate((77, 78), len(move.CUES)):
+            source, raw, _ = _extract_raw_wave(archive, index, "3D_116", sample)
+            copied, data, _ = _extract_raw_wave(archive, index, move.BANK, slot)
+            assert data == raw and copied[32:36] == source[32:36]
 
 
 def test_freeze():
@@ -58,7 +71,7 @@ def test_exit():
     distance = [dist(eye[f], move.runner(f)) for f in range(first, move.FRAMES)]
     assert all(a < b for a, b in zip(distance, distance[1:]))
     assert distance[-1] > 2.5*distance[0]
-    assert eye[-1][2] < move.runner(first)[2]
+    assert eye[move.FRAMES-1][2] < move.runner(first)[2]
     assert -400 < move.runner(0)[2] < 0 < move.runner(move.FRAMES-1)[2] < 400
 
 
@@ -75,6 +88,13 @@ def check_floor(rig, joints):
                 frame += move.SPEED[name]
 
 
+def attacker_frames():
+    frames = list(range(move.FRAMES))
+    first = move.CUTS[1][1]
+    frames[first:first] = range(2*move.FRAMES, 2*move.FRAMES+move.WHISTLE_FRAMES)
+    return frames
+
+
 def check_flick(rig, joints, ball):
     parents, vertices = rig
     boots = [v for v in vertices if any(i in (18, 21) for i, *_ in v)]
@@ -88,17 +108,22 @@ def check_flick(rig, joints, ball):
                 node = parents[node]
             chains[i] = chain
 
-    for tick in range(8*(move.FRAMES-1)+1):
+    frames = attacker_frames()
+    centers = [ball[f] if f < move.FRAMES else ball[move.CUTS[0][2]] for f in frames]
+    for tick in range(8*(len(frames)-1)+1):
         f, part = divmod(tick, 8)
-        next_frame = min(f+1, move.FRAMES-1)
+        next_frame = min(f+1, len(frames)-1)
         u = part/8
-        center = lerp3(ball[f], ball[next_frame], u)
-        pose = [dict(t=[lerp3(j["t"][f], j["t"][next_frame], u)],
-                     r=[blend_rotation(j["r"][f], j["r"][next_frame], u)]) for j in joints]
+        center = lerp3(centers[f], centers[next_frame], u)
+        a, b = frames[f], frames[next_frame]
+        pose = [dict(t=[lerp3(j["t"][a], j["t"][b], u)],
+                     r=[blend_rotation(j["r"][a], j["r"][b], u)]) for j in joints]
+        if a >= 2*move.FRAMES:
+            assert move.lowest_point(rig, pose, 0) > 0
         for vertex in boots:
             front = sum(w*world_point(pose, chains[i], 0, xyz)[2] for i, w, *xyz in vertex)
             assert center[2]-front >= 2, (tick, front, center)
-        if tick == 8*move.FLICK:
+        if a == move.FLICK and not part:
             toe = [world_point(pose, chains[i], 0, xyz) for v in boots for i, w, *xyz in v if i == 21 and w == 1]
             assert min(dist(center, p) for p in toe) < 2.06
 
@@ -131,12 +156,12 @@ def test_glide():
         ball = api.motion_json(f"model/pac/bal_pac/bal{act}01.pac/02.nsbca")["anims"][0]["joints"][2]["t"]
         assert max(p[1] for p in ball[move.FLICK:move.CATCH]) > 24
         motion = api.motion_json(f"model/char/pcm/pcm{move.ACT}0{size}.pac/02.nsbca")["anims"][0]
-        assert motion["frames"] == 2*move.FRAMES
+        assert motion["frames"] == 2*move.FRAMES+move.WHISTLE_FRAMES
         waist = motion["joints"][2]
         path = waist["t"][:move.FRAMES]
         assert path[move.FLOP][2]-path[move.LAUNCH][2] > 40
         assert all(b[2]-a[2] > 5 for a, b in zip(path[move.FLOP:], path[move.FLOP+1:]))
-        defender = waist["t"][move.FRAMES:]
+        defender = waist["t"][move.FRAMES:2*move.FRAMES]
         assert defender[move.SLIP][1] < move.ICE_HEIGHT+4.5 < defender[move.SLIP-6][1]
         catch_step = move.FRAMES+move.SLIP-3
         lead = world_point(motion["joints"], (21, 20, 19, 2), catch_step)
@@ -148,13 +173,19 @@ def test_glide():
         check_flick(rig, motion["joints"], ball)
         check_dive(rig, motion["joints"])
         check_follow_through(motion["joints"])
-        for f in range(motion["frames"]):
+        for f in range(2*move.FRAMES):
             assert move.lowest_point(rig, motion["joints"], f) > move.ice_lift(f % move.FRAMES)
-        for joint in motion["joints"]:
-            for f in range(1, motion["frames"]):
-                if f != move.FRAMES:
+        source = api.motion_json(f"model/char/pcm/pcm1003900{size}.pac/02.nsbca")["anims"][0]["joints"]
+        start = 2*move.FRAMES
+        sequence = attacker_frames()+list(range(move.FRAMES, start))
+        for joint, original in zip(motion["joints"], source):
+            if original.get("r"):
+                for i in range(13):
+                    assert dist(joint["r"][start+i], original["r"][i+1]) < .003
+            for a, b in zip(sequence, sequence[1:]):
+                if b != move.FRAMES:
                     # The trace of the relative rotation is 1 + 2 cos(angle).
-                    assert sum(a*b for a, b in zip(joint["r"][f-1], joint["r"][f])) > 2
+                    assert sum(x*y for x, y in zip(joint["r"][a], joint["r"][b])) > 2
         assert waist["t"][move.PASS-4][2] < defender[move.PASS][2] < waist["t"][move.PASS+5][2]
         for f in range(move.FLICK, move.FRAMES):
             head = world_point(motion["joints"], (10, 3, 2), f, [0, 2, 0])
@@ -194,6 +225,7 @@ def test_formation():
 if __name__ == "__main__":
     test_command()
     test_timing()
+    test_whistle_audio()
     test_freeze()
     test_exit()
     test_glide()

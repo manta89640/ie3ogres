@@ -556,7 +556,7 @@ def abbey_road_sfx(sound_dir):
     return result
 
 
-def install_abbey_sew_bank(sound_dir: Path, bank: str, cues, template_bank="3D_4420"):
+def install_abbey_sew_bank(sound_dir: Path, bank: str, cues, template_bank="3D_4420", *, sample_rates=None):
     """Build the move’s DSE bank at the recorded pitch."""
     pkb, pkh = sound_dir / "sound.pkb", sound_dir / "sound.pkh"
     entries = {key: (offset, size, flags) for key, offset, size, flags in struct.iter_unpack("<4I", pkh.read_bytes())}
@@ -592,11 +592,11 @@ def install_abbey_sew_bank(sound_dir: Path, bank: str, cues, template_bank="3D_4
         split_tpl = bytearray(pbody_tpl[p0_tpl + 0x30 + 48:p0_tpl + 0x30 + 96])
 
         w_entries, new_splits, pcmd_buf, notes = [], [split0], bytearray(), []
-        for idx, (_cue_name, adpcm_bytes, vel) in enumerate(cues):
+        for idx, (cue_name, adpcm_bytes, vel) in enumerate(cues):
             midi_key = 60 + idx * 2
             we = bytearray(wentry_base)
             struct.pack_into("<H", we, 2, idx)
-            struct.pack_into("<I", we, 0x20, SFX_SR)
+            struct.pack_into("<I", we, 0x20, (sample_rates or {}).get(cue_name, SFX_SR))
             struct.pack_into("<I", we, 0x24, len(pcmd_buf))
             struct.pack_into("<I", we, 0x28, 1)
             struct.pack_into("<I", we, 0x2C, max(1, len(adpcm_bytes) // 4 - 1))
@@ -664,7 +664,7 @@ def install_abbey_sew_bank(sound_dir: Path, bank: str, cues, template_bank="3D_4
         cues_bytes = bytes(cues_buf).replace(f"{template_bank}.".encode(), f"{bank}.".encode())
 
         data = struct.pack("<4I", 16, len(cues_bytes), 16 + len(cues_bytes), len(waves)) + cues_bytes + waves
-        print(f"  {bank}.SEW: {len(data) / 1024:.1f} KB (SWD={len(waves) / 1024:.1f}K, {nbwavi} ADPCM cues @ {SFX_SR}Hz)")
+        print(f"  {bank}.SEW: {len(data) / 1024:.1f} KB (SWD={len(waves) / 1024:.1f}K, {nbwavi} ADPCM cues)")
         if len(waves) > 138000:
             raise ValueError(f"SWDL too large ({len(waves)}B > 138KB DS limit)")
 

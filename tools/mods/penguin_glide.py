@@ -2,7 +2,7 @@
 
 import struct
 import sys
-from math import cos, pi, sin
+from math import atan2, degrees, pi, sin
 
 import hissatsu_kit as kit
 from abbey_road_art import ie3_wave, install_abbey_sew_bank
@@ -10,6 +10,7 @@ from actscript.store import Store
 from gamedata import GameData
 from hissatsu_kit import (DATA, IDENTITY, add3, blend_rotation, ease_out, lerp,
                           lerp3, pulse, shake, smooth, span, yaw)
+from kaen_ippitsu_art import _extract_raw_wave
 from miniature_heaven import _sample_dribble_run
 from nitro import api, author
 from nitro.author import euler, mul3
@@ -18,12 +19,14 @@ SLOT, ACT, BANK = 499, 109680, "3D_9680"
 CUTS = [("00", 0, 24), ("01", 25, 50), ("02", 51, 68), ("03", 69, 85),
         ("04", 86, 118), ("05", 119, 134), ("06", 135, 173)]
 FRAMES = CUTS[-1][2]+1
+WHISTLE_FRAMES = 18
+WHISTLE_CUT = ("07", FRAMES, FRAMES+WHISTLE_FRAMES-1)
 EFFECTS = {1: range(7), 2: range(2, 7), 3: range(7)}
 STOMP, FLICK, LAUNCH, FLOP, CATCH = 17, 30, 35, 54, 61
 SKID, SLIP, PASS = 94, 108, 125
 GLIDE_SPEED = 5.15
 START_Z = -350
-SPEED = {"00": .4375, "01": .5, "02": .5, "03": .390625, "04": .4375, "05": .625, "06": .578125}
+SPEED = {"00": .4375, "01": .5, "02": .5, "03": .390625, "04": .4375, "05": .625, "06": .578125, "07": .3}
 ICE_HEIGHT = 1.5*.96435546875
 
 
@@ -243,6 +246,33 @@ def ground_motion(joints, rig):
         joints["waist"]["t"][f] = add3(pos, [0, lift+ice_lift(f), 0])
 
 
+def append_whistle(tracks, nodes, size, rig):
+    source = api.motion_json(f"model/char/pcm/pcm1003900{size}.pac/02.nsbca")["anims"][0]["joints"]
+    entry, exit_frame = CUTS[0][2], CUTS[1][1]
+    origin = runner(entry)
+    start = len(tracks["root"]["t"])
+    for node, joint in zip(nodes, source):
+        name = node["name"]
+        track = tracks[name]
+        for f in range(1, WHISTLE_FRAMES+1):
+            pos = joint["t"][f] if joint.get("t") else node["t"]
+            rot = joint["r"][f] if joint.get("r") else node["r"]
+            if name == "waist":
+                pos = add3(origin, pos)
+            release = smooth(span(f, 13, WHISTLE_FRAMES+1))
+            track["t"].append(lerp3(pos, track["t"][exit_frame], release))
+            track["r"].append(blend_rotation(rot, track["r"][exit_frame], release) if release else rot)
+        if name.startswith("arm"):
+            for f in range(STOMP+2, entry+1):
+                weight = smooth(span(f, STOMP+1, entry+1))
+                track["r"][f] = blend_rotation(track["r"][f], track["r"][start], weight)
+    bones = list(tracks.values())
+    for f in range(start, start+WHISTLE_FRAMES):
+        lift = max(0, .24-lowest_point(rig, bones, f))
+        tracks["waist"]["t"][f][1] += lift
+    return "07_at_s0", start, start+WHISTLE_FRAMES-1
+
+
 def players(size):
     rig = contact_vertices(size)
     nodes = kit.node_list(f"model/char/pbb/pbb00{size:02d}00.nsbmd")
@@ -285,6 +315,7 @@ def players(size):
         for name, joint in joints.items():
             for channel in ("t", "r"):
                 tracks[name][channel].extend(joint[channel])
+    ranges.append(append_whistle(tracks, nodes, size, rig))
     animate("model/char/pcm", "pcm", size, ranges, list(tracks.values()))
 
 
@@ -338,9 +369,24 @@ def animate(folder, prefix, slot, ranges, joints, act=ACT):
 
 def motion():
     rig = "model/pac/cmr/cmr10002000.pac/00.nsbmd"
-    data = kit.camera_nsbca(kit.node_list(rig), CUTS, camera, lambda f: 4*pulse(f, 102, 8, 9)-3*pulse(f, 41, 6, 10), orient_eye=True)
+    stock = api.motion_json("model/pac/cmr/cmr10039000.pac/01.nsbca")["anims"][0]["joints"]
+    cuts = CUTS+[WHISTLE_CUT]
+
+    def shot(f):
+        if f < FRAMES:
+            return camera(f)
+        origin = runner(CUTS[0][2])
+        return tuple(add3(origin, stock[i]["t"][f-FRAMES+1]) for i in (1, 3))
+
+    def roll(f):
+        if f < FRAMES:
+            return 4*pulse(f, 102, 8, 9)-3*pulse(f, 41, 6, 10)
+        x, y, _ = stock[2]["t"][f-FRAMES+1]
+        return degrees(atan2(x, y))
+
+    data = kit.camera_nsbca(kit.node_list(rig), cuts, shot, roll, orient_eye=True)
     pack("model/pac/cmr", "cmr", 0, [("00.nsbmd", (DATA/rig).read_bytes()), ("01.nsbca", data),
-                                    ("02.ctb", clips("_cm"))])
+                                    ("02.ctb", clips("_cm", cuts))])
     for size in range(3):
         players(size)
     for act in (ACT, ACT+1):
@@ -394,12 +440,15 @@ CUES = {
     "pass": ("111", 200, 1.28, 1.1, 99),
     "away": ("064", 291, .72, 1.2, 72),
 }
+WHISTLE_CUES = [("rush", 77, 119), ("whistle", 78, 90)]
 
 
 def sound():
     folder = DATA / "sound"
-    entries = {key: (offset, size) for key, offset, size, _ in struct.iter_unpack("<4I", (folder/"sound.pkh").read_bytes())}
+    index = {key: (offset, size, flags) for key, offset, size, flags in struct.iter_unpack("<4I", (folder/"sound.pkh").read_bytes())}
+    entries = {key: entry[:2] for key, entry in index.items()}
     cues = []
+    rates = {}
     with (folder/"sound.pkb").open("rb") as archive:
         for name, (bank, sample, speed, duration, velocity) in CUES.items():
             pcm = ie3_wave(archive, entries, bank, sample, speed, duration)
@@ -408,7 +457,11 @@ def sound():
                 pcm = [x*(1-smooth(span(i, release*len(pcm), len(pcm)))) for i, x in enumerate(pcm)]
             gain = 30000/max(map(abs, pcm))
             cues.append((name, kit.dse_encode_adpcm([round(x*gain) for x in pcm]), velocity))
-    install_abbey_sew_bank(folder, BANK, cues)
+        for name, sample, velocity in WHISTLE_CUES:
+            header, adpcm, _ = _extract_raw_wave(archive, index, "3D_116", sample)
+            rates[name] = struct.unpack_from("<I", header, 32)[0]
+            cues.append((name, adpcm, velocity))
+    install_abbey_sew_bank(folder, BANK, cues, sample_rates=rates)
 
 
 def script(ball_act=ACT):
@@ -440,6 +493,11 @@ def script(ball_act=ACT):
                    (PASS-7, "pass"), (135, "away")]:
         events.setdefault(f, []).append(f"play_se 2, {list(CUES).index(cue)+1} &")
     for n, first, last in CUTS:
+        if n == "01":
+            add("timeline 0 {", "    at_frame 0 {",
+                '        play_player_clip L1, 0, "07_at_s0" &', '        op_3048 "07_cm" &',
+                f"        play_se 2, {len(CUES)+1} &", "    }",
+                "    at_frame 26 {", f"        play_se 2, {len(CUES)+2} &", "    }", "}")
         add("timeline 0 {", "    at_frame 0 {",
             f'        play_player_clip L1, 0, "{n}_at_s0" &', f'        play_player_clip L2, 0, "{n}_df_s0" &',
             f'        play_ball_clip 0, "{n}_bl" &')
