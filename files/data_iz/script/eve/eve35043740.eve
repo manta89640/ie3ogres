@@ -1,0 +1,64 @@
+function 1, 0x2000 {
+    if eq(and(G61, 1), 1) {
+        op_3070 "■MAPINIT_BGMENTRY" &
+        op_3011 0, "M304", 300, 1
+        if lt(G61, 2) {
+            return 0
+        }
+    }
+    if eq(and(G61, 2), 2) {
+        op_3070 "■MAPINIT_MINIMAP" &
+        op_4037 1, "mr33b19_mn", "スタジアムへの道", 128, 138, 4.1298828125, 4.06005859375, 1
+        op_40bb 0
+        if lt(G61, 4) {
+            return 0
+        }
+    }
+    if eq(and(G61, 4), 4) {
+        op_3070 "■MAPINIT_ENCTABLE" &
+        if le(11200, G5) {
+            op_4064 10
+            op_4065 1
+        }
+        else 2 {
+            op_4064 0
+            op_4065 0
+        }
+        op_407d 1
+        if lt(G61, 8) {
+            return 0
+        }
+    }
+    if eq(and(G61, 8), 8) {
+        op_3070 "■MAPINIT_CAMERA" &
+        op_40bc 0
+        op_40bf 0
+        op_4094 -38.0
+        op_3063 2, -38.0, op_407b(), 0.0, 0, 0.0
+        if lt(G61, 16) {
+            return 0
+        }
+    }
+    if eq(and(G61, 16), 16) {
+        op_3070 "■MAPINIT_ADDINFO" &
+        op_303c 11, "mo", 1512, op_4027()
+        op_303e 11, 0.0, 0.080078125, -3.449951171875
+        op_3046 11, 4, -1
+        op_303e 11, 128.0, 96.0, -500.0
+        op_3040 11, 0.0, 0.0, 0.0
+        op_3098 11, 3.699951171875
+        op_3042 11, "mo1512", 1, -1
+        op_3043 11, "move", 1
+        if lt(G61, 32) {
+            return 0
+        }
+    }
+    if eq(and(G61, 32), 32) {
+        op_3070 "■MAPINIT_BGMPLAY" &
+        op_3012 0, 0, 0, 1
+        if lt(G61, 64) {
+            return 0
+        }
+    }
+    op_3070 "■MAPINIT_END" &
+}

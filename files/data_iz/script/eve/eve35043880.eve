@@ -1,0 +1,50 @@
+function 1, 0x2000 {
+    if eq(and(G61, 1), 1) {
+        op_3070 "■MAPINIT_BGMENTRY" &
+        op_3011 0, "E309", 300, 1
+        if lt(G61, 2) {
+            return 0
+        }
+    }
+    if eq(and(G61, 2), 2) {
+        op_3070 "■MAPINIT_MINIMAP" &
+        op_4037 1, "mr88i01_mn", "ガルシルド邸　廊下", 127, 198, 5.419921875, 5.419921875, 1
+        op_40bb 0
+        if lt(G61, 4) {
+            return 0
+        }
+    }
+    if eq(and(G61, 4), 4) {
+        op_3070 "■MAPINIT_ENCTABLE" &
+        if le(11200, G5) {
+            op_4064 0
+            op_4065 0
+        }
+        else 2 {
+            op_4064 0
+            op_4065 0
+        }
+        op_407d 0
+        if lt(G61, 8) {
+            return 0
+        }
+    }
+    if eq(and(G61, 8), 8) {
+        op_3070 "■MAPINIT_CAMERA" &
+        op_40bc 0
+        op_40bf 0
+        op_4094 -38.0
+        op_3063 2, -38.0, op_407b(), 0.0, 0, 0.0
+        if lt(G61, 16) {
+            return 0
+        }
+    }
+    if eq(and(G61, 32), 32) {
+        op_3070 "■MAPINIT_BGMPLAY" &
+        op_3012 0, 0, 0, 1
+        if lt(G61, 64) {
+            return 0
+        }
+    }
+    op_3070 "■MAPINIT_END" &
+}

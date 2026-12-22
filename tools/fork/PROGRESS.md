@@ -102,3 +102,4 @@
 | 2026-12-21 | overlay16/scenescriptthread.s, scenedirection.s | split into 3 and 2 asm pieces (by function count) so parallel agents own disjoint files; SBINs unchanged | split asm for parallel decomp |
 | 2026-12-21 | separate mods from main | reverted the data of 28 mod commits (技テスト１, ザ・クレスト, New Game skip, 神 嬢) and removed tools/mods; mods live on custom-moves; make 3/3 | separate mods from main |
 | 2026-12-22 | files/data_iz/script mch+mcht, help | SSD text tool generalised (exact string layouts, inline messages); archives rebuilt byte-identical, sbins match | convert match scripts (mch+mcht) and help |
+| 2026-12-22 | files/data_iz/script eve+evet | stock event scripts and texts converted to text (messages inline), rebuilt byte-identical, sbins match | convert event scripts (eve+evet) |

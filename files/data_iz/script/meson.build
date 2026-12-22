@@ -4,10 +4,6 @@ prebuilt_files = [
     'dgncrs.dat',
     'dgnmatch.dat',
     'dgntreasure.dat',
-    'eve.pkb',
-    'eve.pkh',
-    'evet.pkb',
-    'evet.pkh',
     'mr.pkb',
     'mr.pkh',
     'mrobj.pkb',
@@ -33,7 +29,7 @@ foreach name : ['act', 'help']
 endforeach
 
 # Event and match scripts also build their message banks (evet, mcht).
-foreach pair : [['mch', 'mcht']]
+foreach pair : [['eve', 'evet'], ['mch', 'mcht']]
     nitrofs_files += custom_target(pair[0] + '_pack',
         input: pair[0] / 'pack.json',
         output: [pair[0] + '.pkb', pair[0] + '.pkh', pair[1] + '.pkb', pair[1] + '.pkh'],

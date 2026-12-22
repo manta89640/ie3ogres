@@ -1,0 +1,66 @@
+function 1, 0x2000 {
+    if eq(and(G61, 1), 1) {
+        op_3070 "■MAPINIT_BGMENTRY" &
+        op_3011 0, "M308", 300, 1
+        if lt(G61, 2) {
+            return 0
+        }
+    }
+    if eq(and(G61, 2), 2) {
+        op_3070 "■MAPINIT_MINIMAP" &
+        op_4037 1, "mr35b11_mn", "地下道路", 69, 134, 4.080078125, 3.699951171875, 0
+        op_40bb 0
+        if lt(G61, 4) {
+            return 0
+        }
+    }
+    if eq(and(G61, 4), 4) {
+        op_3070 "■MAPINIT_ENCTABLE" &
+        if le(11200, G5) {
+            op_4064 0
+            op_4065 0
+        }
+        else 2 {
+            op_4064 0
+            op_4065 0
+        }
+        op_407d 0
+        if lt(G61, 8) {
+            return 0
+        }
+    }
+    if eq(and(G61, 8), 8) {
+        op_3070 "■MAPINIT_CAMERA" &
+        op_40bc 0
+        op_40bf 0
+        op_4094 -38.0
+        op_3063 2, -38.0, op_407b(), 0.0, 0, 0.0
+        if lt(G61, 16) {
+            return 0
+        }
+    }
+    if eq(and(G61, 16), 16) {
+        op_3070 "■MAPINIT_ADDINFO" &
+        if ne(and(G51, 128), 128) {
+            op_303c 11, "mo", 1655, op_4027()
+            op_303e 11, 29.9873046875, 0.689453125, -7.115478515625
+            op_3040 11, 0.0, 0.0, 0.0
+        }
+        if eq(and(G51, 128), 128) {
+            op_303c 11, "mo", 1655, op_4027()
+            op_303e 11, 29.9873046875, 0.689453125, -7.115478515625
+            op_3040 11, 0.0, -90.0, 0.0
+        }
+        if lt(G61, 32) {
+            return 0
+        }
+    }
+    if eq(and(G61, 32), 32) {
+        op_3070 "■MAPINIT_BGMPLAY" &
+        op_3012 0, 0, 0, 1
+        if lt(G61, 64) {
+            return 0
+        }
+    }
+    op_3070 "■MAPINIT_END" &
+}
