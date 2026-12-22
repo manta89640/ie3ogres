@@ -1,5 +1,5 @@
 	.include "/macros/function.inc"
-.public TaisenRouteChangePage
+.public _ZN31CMainAdventureScreenTaisenRoute10changePageEii
 .public _ZN31CMainAdventureScreenTaisenRoute14positionCursorEv
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN12C3DPlaneCtrl6setPosEiiss
@@ -185,7 +185,7 @@ _0211B3F8:
 	beq _0211B430
 	mov r0, r5
 	mov r2, #0
-	bl TaisenRouteChangePage
+	bl _ZN31CMainAdventureScreenTaisenRoute10changePageEii
 	cmp r0, #0
 	bne _0211B43C
 	add sp, sp, #4

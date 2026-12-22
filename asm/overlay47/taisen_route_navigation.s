@@ -2,7 +2,7 @@
 .public FUN_ov0_020cd104
 .public FUN_ov0_020cd110
 .public FUN_ov16_0210f48c
-.public TaisenRouteChangePage
+.public _ZN31CMainAdventureScreenTaisenRoute10changePageEii
 .public _ZN31CMainAdventureScreenTaisenRoute20positionChoiceCursorEii
 .public _ZN31CMainAdventureScreenTaisenRoute10selectNodeEi
 .public _ZN11AudioPlayer10playEffectEi
@@ -116,7 +116,7 @@ _0211D9A8:
 	mov r2, r4
 	sub r1, r1, #1
 _0211D9C4:
-	bl TaisenRouteChangePage
+	bl _ZN31CMainAdventureScreenTaisenRoute10changePageEii
 	b _0211DB0C
 _0211D9CC:
 	ldr r0, _0211DC1C ; =gAudioPlayer

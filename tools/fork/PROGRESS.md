@@ -151,3 +151,4 @@
 | 2026-12-22 | overlay83/overlay83.s | Reconstructed route score, rank, win count, link unlocks and shootout handling. Documented the register and stack mismatch and retained the named assembly fallback. 3/3 checksums. | decompile CMainPlayScreenPeriodNormal.cpp |
 | 2026-12-22 | overlays 47, 48 and 49 | Matched seven route loaders including both prior loadSprites fallbacks using a shared compressed sprite helper. Named synchronous sound effect bank loaders. 3/3 checksums. | decompile TaisenRouteLoading.cpp |
 | 2026-12-22 | overlay47/taisen_route_layout.s | Matched the 720-byte route graph initialization including recruitment, special match flags and both directions of start links. 3/3 checksums. | decompile TaisenRouteLinks.cpp |
+| 2026-12-22 | overlay47/taisen_route_pages.s and navigation | Matched seven page, marker, scroll and touch target methods. Scroll buttons keep a documented fallback. 3/3 checksums. | decompile TaisenRoutePageChange.cpp |

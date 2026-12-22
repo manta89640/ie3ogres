@@ -640,9 +640,9 @@ Overlay overlay47
 	Object main.nef.p/asm_overlay47_taisen_route_layout.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteLinks.cpp.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteResources.cpp.o
-	Object main.nef.p/asm_overlay47_taisen_route_pages.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRoutePageCreation.cpp.o
 	Object main.nef.p/src_adventurescreen_TaisenRoutePageBuffer.cpp.o
-	Object main.nef.p/asm_overlay47_taisen_route_bind.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRoutePageBinding.cpp.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteSprites.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_menus.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRoutePlanes.cpp.o
@@ -654,13 +654,17 @@ Overlay overlay47
 	Object main.nef.p/src_adventurescreen_TaisenRouteAccess.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_drawing.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteMapPlanes.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteMarkers.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_map.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteNodeButtons.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_dialogs.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteChoiceCursor.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteScrollArrows.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_arrows.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteActions.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_navigation.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteSelection.cpp.o
-	Object main.nef.p/asm_overlay47_taisen_route_change_page.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRoutePageChange.cpp.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteScroll.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_input.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteLaunch.cpp.o

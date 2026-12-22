@@ -1,5 +1,4 @@
 	.include "/macros/function.inc"
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public _ZN14CSprButtonCtrl11removeGroupEt
@@ -8,93 +7,11 @@
 .public _ZN7SButton9setBoundsEiiii
 .public g3DPlaneCtrl
 .public gSprButtonCtrl
-.public gTaisenRouteScrollArrowLayout
 .public gTaisenRouteScrollButtonLayout
 
 	.text
-	arm_func_start _ZN31CMainAdventureScreenTaisenRoute20positionScrollArrowsEv
-_ZN31CMainAdventureScreenTaisenRoute20positionScrollArrowsEv: ; 0x0211D474
-	stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
-	sub sp, sp, #0x24
-	mov r6, r0
-	ldrb r0, [r6, #0x418]
-	cmp r0, #0
-	addeq sp, sp, #0x24
-	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-	mov r9, #0
-	mvn r8, #0xbf
-	mov r7, #1
-	mov r5, r9
-	ldr r4, _0211D58C ; =g3DPlaneCtrl
-	b _0211D4C8
-_0211D4A8:
-	str r8, [sp]
-	add r1, r6, r9, lsl #2
-	ldr r0, [r4]
-	ldr r1, [r1, #0x1b8]
-	mov r2, r7
-	mov r3, r5
-	bl _ZN12C3DPlaneCtrl6setPosEiiss
-	add r9, r9, #1
-_0211D4C8:
-	cmp r9, #4
-	blt _0211D4A8
-	ldr r7, _0211D590 ; =0x0211F624
-	add r5, sp, #4
-	ldmia r7!, {r0, r1, r2, r3}
-	mov r4, r5
-	stmia r5!, {r0, r1, r2, r3}
-	ldmia r7, {r0, r1, r2, r3}
-	stmia r5, {r0, r1, r2, r3}
-	ldr r0, [r6, #0x410]
-	mov r5, #0
-	sub r1, r0, #1
-	strb r1, [sp, #4]
-	ldr r1, [r6, #0x1b8]
-	add r0, r0, #1
-	str r1, [sp, #8]
-	strb r0, [sp, #0x14]
-	ldr r0, [r6, #0x1bc]
-	str r0, [sp, #0x18]
-	b _0211D57C
-_0211D518:
-	ldrb r0, [r4, r5, lsl #4]
-	ldr r1, [r6, #0x414]
-	cmp r1, r0
-	bne _0211D578
-	add r1, r4, r5, lsl #4
-	ldrsh r0, [r1, #0xa]
-	mov r7, #1
-	ldr r6, _0211D58C ; =g3DPlaneCtrl
-	str r0, [sp]
-	ldrsh r3, [r1, #8]
-	ldr r0, [r6]
-	ldr r1, [r1, #4]
-	mov r2, r7
-	bl _ZN12C3DPlaneCtrl6setPosEiiss
-	mov r0, #0
-	str r0, [sp]
-	add r2, r4, r5, lsl #4
-	ldr r0, [r6]
-	ldr r1, [r2, #4]
-	ldr r3, [r2, #0xc]
-	mov r2, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
-	add sp, sp, #0x24
-	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-_0211D578:
-	add r5, r5, #1
-_0211D57C:
-	cmp r5, #2
-	blo _0211D518
-	add sp, sp, #0x24
-	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-_0211D58C: .word g3DPlaneCtrl
-_0211D590: .word gTaisenRouteScrollArrowLayout
-	arm_func_end _ZN31CMainAdventureScreenTaisenRoute20positionScrollArrowsEv
-
-	arm_func_start TaisenRouteCreateScrollButtons
-TaisenRouteCreateScrollButtons: ; 0x0211D594
+	arm_func_start _ZN31CMainAdventureScreenTaisenRoute19createScrollButtonsEv
+_ZN31CMainAdventureScreenTaisenRoute19createScrollButtonsEv: ; 0x0211D594
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0x2c
 	mov r9, #0
@@ -197,4 +114,4 @@ _0211D6E0:
 _0211D714: .word g3DPlaneCtrl
 _0211D718: .word gSprButtonCtrl
 _0211D71C: .word gTaisenRouteScrollButtonLayout
-	arm_func_end TaisenRouteCreateScrollButtons
+	arm_func_end _ZN31CMainAdventureScreenTaisenRoute19createScrollButtonsEv
