@@ -645,3 +645,11 @@ when the u64 field is assigned to a local before the bit test. Testing
 the field directly cost an extra instruction. The original sign extends
 a signed 32-bit mask here. The result screen uses a different 64-bit
 shift when it unlocks links.
+
+### Loading compressed route sprites
+
+The map, rule and result screens all prepare the archive size and offset
+before writing the outgoing stack arguments. With propagation off, the inline
+`LoadRouteSheet` helper matches when it receives the plane controller as
+its first argument. Reading the global in the helper instead moves the load
+of the controller after the stores and changes register allocation.

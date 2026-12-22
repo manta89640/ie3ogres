@@ -1,7 +1,7 @@
 	.include "/macros/function.inc"
-.public TaisenRouteLoadArchives
-.public TaisenRouteLoadNodeEmblems
-.public TaisenRouteLoadRouteLayout
+.public _ZN31CMainAdventureScreenTaisenRoute12loadArchivesEv
+.public _ZN31CMainAdventureScreenTaisenRoute15loadNodeEmblemsEv
+.public _ZN31CMainAdventureScreenTaisenRoute15loadRouteLayoutEv
 .public _ZN31CMainAdventureScreenTaisenRoute16releaseResourcesEv
 .public _ZN31CMainAdventureScreenTaisenRoute11bindMapPageEii
 .public _ZN31CMainAdventureScreenTaisenRoute12spritesReadyEv
@@ -195,7 +195,7 @@ _0211ED9C:
 	cmp r0, #0
 	beq _0211F03C
 	mov r0, r6
-	bl TaisenRouteLoadArchives
+	bl _ZN31CMainAdventureScreenTaisenRoute12loadArchivesEv
 	str r5, [r6, #0x60]
 _0211EDBC:
 	add r0, r6, #0x68
@@ -208,9 +208,9 @@ _0211EDBC:
 	cmp r0, #0
 	beq _0211F03C
 	mov r0, r6
-	bl TaisenRouteLoadRouteLayout
+	bl _ZN31CMainAdventureScreenTaisenRoute15loadRouteLayoutEv
 	mov r0, r6
-	bl TaisenRouteLoadNodeEmblems
+	bl _ZN31CMainAdventureScreenTaisenRoute15loadNodeEmblemsEv
 	mov r0, #2
 	str r0, [r6, #0x60]
 _0211EDF8:

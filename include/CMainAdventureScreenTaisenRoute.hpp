@@ -69,6 +69,12 @@ private:
     void setCursorMode(int mode);
 
     void updateDetailsPanel();
+    void loadRouteLayout();
+    void resolveNodeAccess();
+    void loadArchives();
+    void loadNodeEmblems();
+    BOOL neighborPagesReady(int pageIndex);
+    void loadPageSprite(int index);
     void releasePageSprite(int index);
     void restoreNodeSelection(unsigned index);
     void destroyPageBuffer(int buffer);
@@ -126,7 +132,8 @@ private:
     u8 cursorFrame;
     u8 focusState[7];
     int exitAction;
-    u8 transitionState[7];
+    u8 transitionState[6];
+    u8 loadAsync;
     TaisenRoutePageCursor cursors[10];
     char routePath[64];
     const char *archiveName;

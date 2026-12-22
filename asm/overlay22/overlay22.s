@@ -54,7 +54,7 @@ _02119F50:
 	ldr r2, _0211A378 ; =0x02122BB0
 	mov r0, r8
 	mov r1, r5
-	bl _ZN11AudioPlayer12FUN_0202cdd4EiPKc
+	bl _ZN11AudioPlayer14loadSeBankSyncEiPKc
 	mov r0, r6
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]

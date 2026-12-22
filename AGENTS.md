@@ -209,6 +209,10 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - In TaisenRouteAccess, loading the u64 link field into a local before testing
   `(1 << index) & links` matches both the signed mask and the paired loads.
 
+- For the compressed sprite loads in overlays 47–49, pass the plane controller,
+  path, async flag, offset and size into an inline helper under `opt_propagation off`.
+  Reading the global inside the helper schedules the offset and size loads too late.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

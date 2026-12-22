@@ -18,7 +18,7 @@
 .public FUN_ov16_020f1d64
 .public _Z21SetupMainGraphicsModei
 .public _ZN11AudioPlayer12unloadSeBankEi
-.public _ZN11AudioPlayer12FUN_0202cdd4EiPKc
+.public _ZN11AudioPlayer14loadSeBankSyncEiPKc
 .public _ZN14CSprButtonCtrl5resetEv
 .public _ZN12CSprAnimCtrl5resetEv
 .public _ZN12C3DPlaneCtrl7acquireEv

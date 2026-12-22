@@ -125,8 +125,8 @@ public:
     void unloadFileSlot(int param1);
     int loadBgmFile(int param1, int param2);
     BOOL isFileSlotReady(int param1);
-    BOOL FUN_0202cd48(int param1, int param2);
-    BOOL FUN_0202cdd4(int param1, const char *param2);
+    BOOL loadSeBankByIndexSync(int bank, int fileIndex);
+    BOOL loadSeBankSync(int bank, const char *name);
     BOOL loadSeBankByIndex(int bank, int fileIndex);
     BOOL loadSeBank(int bank, const char *name);
     void unloadSeBank(int bank);

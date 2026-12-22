@@ -60,7 +60,7 @@
 .public unk_020A0EF8
 .public unk_020A108A
 .public _ZN11AudioPlayer12unloadSeBankEi
-.public _ZN11AudioPlayer12FUN_0202cdd4EiPKc
+.public _ZN11AudioPlayer14loadSeBankSyncEiPKc
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
