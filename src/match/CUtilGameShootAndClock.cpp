@@ -113,8 +113,6 @@ void _ZN4Unit6canActEv(void);
 void _ZN4Unit7getGutsEv(void);
 void _ZN4Unit7getLuckEv(void);
 void _ZN4Unit7getPassEv(void);
-void _ZN4Unit8getMaxStEv(void);
-void _ZN4Unit8getMaxTpEv(void);
 void _ZN4Unit8getShootEv(void);
 void _ZN4Unit8getSpeedEv(void);
 void _ZN6Random5RandBEm(void);
@@ -144,7 +142,6 @@ void _ZN9CUtilGame17updatePkTurnStateEv(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
 void _ZN9CUtilGame18getEventPacketDataEi(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
-void _ZN9CUtilGame19setMatchClockFrozenEh(void);
 void _ZN9CUtilGame18setShootChainBonusEs(void);
 void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
 void _ZN9CUtilGame19getMatchActionTimerEv(void);
@@ -1814,7 +1811,6 @@ f39_L1:
 }
 #endif
 
-#ifdef NONMATCHING
 int CUtilGame::adjustUnitTpPercent(int unitNo, int percent, int useMaximum)
 {
     Unit *unit = FindActiveUnitByNo(unitNo, 0);
@@ -1825,9 +1821,18 @@ int CUtilGame::adjustUnitTpPercent(int unitNo, int percent, int useMaximum)
     if (isEventPlaying()) {
         return current;
     }
-    int base = useMaximum == 1 ? unit->getMaxTp() : current;
+    int base;
+    switch (useMaximum) {
+    case 0:
+    default:
+        base = current;
+        break;
+    case 1:
+        base = unit->getMaxTp();
+        break;
+    }
     s16 adjusted = current + (s16)(base * percent / 100);
-    int maximum = unit->getMaxTp();
+    s16 maximum = unit->getMaxTp();
     if (adjusted < 0) {
         adjusted = 0;
     }
@@ -1837,62 +1842,7 @@ int CUtilGame::adjustUnitTpPercent(int unitNo, int percent, int useMaximum)
     unit->setCurrentTp(adjusted);
     return adjusted;
 }
-#else
-asm int CUtilGame::adjustUnitTpPercent(int unitNo, int percent, int useMaximum)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    mov r5, #0
-    mov r8, r0
-    mov r0, r1
-    mov r1, r5
-    mov r7, r2
-    mov r6, r3
-    bl _Z18FindActiveUnitByNoii
-    movs r4, r0
-    subeq r0, r5, #1
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
-    bl _ZN4Unit12getCurrentTpEv
-    mov r5, r0
-    mov r0, r8
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    movne r0, r5
-    ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
-    cmp r6, #0
-    beq f40_L0
-    cmp r6, #1
-    beq f40_L1
-f40_L0:
-    mov r0, r5
-    b f40_L2
-f40_L1:
-    mov r0, r4
-    bl _ZN4Unit8getMaxTpEv
-f40_L2:
-    mul r1, r0, r7
-    ldr r2, =0x51EB851F
-    mov r0, r1, lsr #0x1f
-    smull r1, r3, r2, r1
-    add r3, r0, r3, asr #5
-    mov r0, r3, lsl #0x10
-    add r0, r5, r0, asr #16
-    mov r1, r0, lsl #0x10
-    mov r0, r4
-    mov r5, r1, asr #0x10
-    bl _ZN4Unit8getMaxTpEv
-    cmp r5, #0
-    movlt r5, #0
-    cmp r5, r0
-    movgt r5, r0
-    mov r0, r4
-    mov r1, r5
-    bl _ZN4Unit12setCurrentTpEs
-    mov r0, r5
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 int CUtilGame::adjustUnitStaminaPercent(int unitNo, int percent, int useMaximum)
 {
     Unit *unit = FindActiveUnitByNo(unitNo, 0);
@@ -1903,9 +1853,18 @@ int CUtilGame::adjustUnitStaminaPercent(int unitNo, int percent, int useMaximum)
     if (isEventPlaying()) {
         return current;
     }
-    int base = useMaximum == 1 ? unit->getMaxSt() : current;
+    int base;
+    switch (useMaximum) {
+    case 0:
+    default:
+        base = current;
+        break;
+    case 1:
+        base = unit->getMaxSt();
+        break;
+    }
     s16 adjusted = current + (s16)(base * percent / 100);
-    int maximum = unit->getMaxSt();
+    s16 maximum = unit->getMaxSt();
     if (adjusted < 0) {
         adjusted = 0;
     }
@@ -1915,101 +1874,23 @@ int CUtilGame::adjustUnitStaminaPercent(int unitNo, int percent, int useMaximum)
     unit->setCurrentSt(adjusted);
     return adjusted;
 }
-#else
-asm int CUtilGame::adjustUnitStaminaPercent(int unitNo, int percent, int useMaximum)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    mov r5, #0
-    mov r8, r0
-    mov r0, r1
-    mov r1, r5
-    mov r7, r2
-    mov r6, r3
-    bl _Z18FindActiveUnitByNoii
-    movs r4, r0
-    subeq r0, r5, #1
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
-    bl _ZN4Unit12getCurrentStEv
-    mov r5, r0
-    mov r0, r8
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    movne r0, r5
-    ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
-    cmp r6, #0
-    beq f41_L0
-    cmp r6, #1
-    beq f41_L1
-f41_L0:
-    mov r0, r5
-    b f41_L2
-f41_L1:
-    mov r0, r4
-    bl _ZN4Unit8getMaxStEv
-f41_L2:
-    mul r1, r0, r7
-    ldr r2, =0x51EB851F
-    mov r0, r1, lsr #0x1f
-    smull r1, r3, r2, r1
-    add r3, r0, r3, asr #5
-    mov r0, r3, lsl #0x10
-    add r0, r5, r0, asr #16
-    mov r1, r0, lsl #0x10
-    mov r0, r4
-    mov r5, r1, asr #0x10
-    bl _ZN4Unit8getMaxStEv
-    cmp r5, #0
-    movlt r5, #0
-    cmp r5, r0
-    movgt r5, r0
-    mov r0, r4
-    mov r1, r5
-    bl _ZN4Unit12setCurrentStEs
-    mov r0, r5
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 void CUtilGame::startScriptedPk(int side, BOOL resume)
 {
-
+    if (!resume) {
+        setPkPhase(6);
+    } else {
+        setPkPhase(1);
+    }
+    setMatchPlayState(15);
+    setMatchClockFrozen(TRUE);
+    if (side == 1) {
+        setPkActiveTeam(0);
+    } else {
+        setPkActiveTeam(1);
+    }
+    scriptedPkActive = TRUE;
 }
-#else
-asm void CUtilGame::startScriptedPk(int side, BOOL resume)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r6, r0
-    mov r5, r1
-    cmp r2, #0
-    bne f42_L0
-    mov r1, #6
-    b f42_L1
-f42_L0:
-    mov r1, #1
-f42_L1:
-    bl _ZN9CUtilGame10setPkPhaseEi
-    mov r0, r6
-    mov r1, #0xf
-    bl _ZN9CUtilGame17setMatchPlayStateEi
-    mov r4, #1
-    mov r0, r6
-    mov r1, r4
-    bl _ZN9CUtilGame19setMatchClockFrozenEh
-    cmp r5, #1
-    mov r0, r6
-    bne f42_L2
-    mov r1, #0
-    b f42_L3
-f42_L2:
-    mov r1, r4
-f42_L3:
-    bl _ZN9CUtilGame15setPkActiveTeamEi
-    mov r0, #1
-    strb r0, [r6, #0x32b]
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::startScriptedShootBattle(int unitNo, int mode, int value)

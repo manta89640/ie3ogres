@@ -928,7 +928,7 @@ private:
     u8 pkStateResetFlag;
     u8 encountResolvedFlag;
     u8 replayAbortFlag;
-    u8 midDataB5a2a;
+    u8 scriptedPkActive;
     s8 passTargetUnitIdx;
     u8 passTargetType;
     u8 passTargetFlagA;
