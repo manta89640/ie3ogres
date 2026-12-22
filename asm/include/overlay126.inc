@@ -200,7 +200,7 @@
 .public _ZN4Unit13setFieldStateEht
 .public _ZN9CUtilGame19releaseBallFromUnitEP4Uniti
 .public _ZN9CUtilGame16assignBallToUnitEiiiii
-.public _ZN4Unit16addSpCmdUseCountEthPh
+.public _ZN4Unit16addSpCmdUseCountEshPh
 .public gAudioPlayer
 .public _ZN9CUtilGame18getFieldAreaBoundsEii
 .public _ZN9CUtilGame14initUnitModelsEv

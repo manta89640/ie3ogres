@@ -4498,7 +4498,7 @@ _020C090C:
 	ldrsh r1, [r5, #0xa]
 	add r3, sp, #0xc
 	mov r2, #1
-	bl _ZN4Unit16addSpCmdUseCountEthPh
+	bl _ZN4Unit16addSpCmdUseCountEshPh
 	b _020C0A68
 _020C0950:
 	b _020C0A4C

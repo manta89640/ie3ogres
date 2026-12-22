@@ -428,7 +428,7 @@
 .public _ZN9CUtilGame22setTeamFeverPermissionEih
 .public _ZN9CUtilGame16isShootMeterFullEv
 .public _ZN9CUtilGame16onShootGoalEventEP4Unit
-.public _ZN9CUtilGame16onShootMissEventEP4Unit
+.public _ZN9CUtilGame18isPastFarShootLineEil
 .public _ZN9CUtilGame17addTeamMatchFlagsEit
 .public _ZN9CUtilGame17advanceShootMeterEi
 .public _ZN9CUtilGame17isMatchHudVisibleEv

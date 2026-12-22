@@ -242,7 +242,7 @@
 .public _ZN9CUtilGame26selectCpuAntiShootDecisionEP4Unit
 .public _Z26SetPlayScreenFieldOverlayAi
 .public _Z24UpdatePlayScreenHudTimeri
-.public _ZN4Unit16addSpCmdUseCountEthPh
+.public _ZN4Unit16addSpCmdUseCountEshPh
 .public _ZN4Unit8getShootEv
 .public _ZN4Unit10getDribbleEv
 .public _ZN4Unit10getDefenseEv

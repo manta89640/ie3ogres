@@ -105,7 +105,7 @@ void _ZN9CUtilGame16isAngleClockwiseEii(void);
 void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
 void _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl(void);
 void _ZN9CUtilGame16isShootMeterFullEv(void);
-void _ZN9CUtilGame16onShootMissEventEP4Unit(void);
+void _ZN9CUtilGame18isPastFarShootLineEil(void);
 void _ZN9CUtilGame16setUnitTargetPosEP4Unitll(void);
 void _ZN9CUtilGame16stopUnitMovementEP4Unit(void);
 void _ZN9CUtilGame17advanceShootMeterEi(void);
@@ -3738,7 +3738,7 @@ L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__0215334C:
     mov r1, r0
     mov r0, r5
     mov r2, r6
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     bne L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__021533CC
     mov r6, #0x30000
@@ -3807,7 +3807,7 @@ L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__02153454:
     mov r1, r0
     mov r0, r5
     mov r2, r7
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__021534D4
     sub r7, r6, #1
@@ -3940,7 +3940,7 @@ L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__0215362C:
     mov r1, r0
     mov r0, r5
     mov r2, r8
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__02153684
 L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__02153678:
@@ -4098,7 +4098,7 @@ L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__0215389C:
     mov r1, r0
     mov r0, r5
     mov r2, r6
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__02153920
     mov r0, #0x64
@@ -4240,7 +4240,7 @@ L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__02153A94:
     mov r1, r0
     mov r0, r5
     mov r2, r6
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__02153AEC
 L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__02153AE0:
@@ -4433,7 +4433,7 @@ L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153D90:
     mov r1, r0
     mov r0, r8
     mov r2, r5
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153E14
     mov r0, #0x64
@@ -4539,7 +4539,7 @@ L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153F00:
     mov r1, r0
     mov r0, r8
     mov r2, r4
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153F58
 L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153F4C:
@@ -4719,7 +4719,7 @@ L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__021541BC:
     mov r1, r0
     mov r2, r8
     mov r0, r5
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__02154238
     mov r0, r5
@@ -4850,7 +4850,7 @@ L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__0215438C:
     mov r1, r0
     mov r0, r5
     mov r2, r7
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__021543E4
 L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__021543D8:
@@ -5003,7 +5003,7 @@ L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__021545E8:
     mov r1, r0
     mov r0, r5
     mov r2, r6
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__02154668
     sub r6, r11, #0x65
@@ -5153,7 +5153,7 @@ L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__02154800:
     mov r1, r0
     mov r0, r5
     mov r2, r7
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__02154858
 L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__0215484C:
@@ -5304,7 +5304,7 @@ L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154A34:
     mov r1, r0
     ldr r2, [r2, #4]
     mov r0, r5
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     mov r0, r4
     beq L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154B8C
@@ -5497,7 +5497,7 @@ L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154D14:
     mov r1, r0
     mov r0, r5
     mov r2, r7
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154D6C
 L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154D60:
@@ -5748,7 +5748,7 @@ L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__021550BC:
     mov r1, r0
     mov r0, r10
     mov r2, r5
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02155114
 L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02155108:
@@ -7421,7 +7421,7 @@ extern "C" asm void _ZN9CUtilGame25shouldCpuAttemptLongShootEP4Unit(void)
     mov r1, r0
     mov r0, r6
     mov r2, r4
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     beq L__ZN9CUtilGame25shouldCpuAttemptLongShootEP4Unit__02156974
     mov r0, r6

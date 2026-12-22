@@ -174,9 +174,9 @@ typedef struct Unit {
     void setSpCmdPartners(int cmdSlot, u16 partner0, u16 partner1);
     int getSpCmdSlotUnused(int slot);
     int findSpCmdSlotUnused(u16 cmdId);
-    BOOL addSpCmdUseCount(u16 cmdId, u8 delta, u8 *outSlot);
-    BOOL willSpCmdEvolve(u16 cmdId, u8 slot, u8 delta);
-    u8 findSpCmdSlot(u16 cmdId);
+    BOOL addSpCmdUseCount(s16 cmdId, u8 delta, u8 *outSlot);
+    BOOL willSpCmdEvolve(s16 cmdId, u8 slot, u8 delta);
+    u8 findSpCmdSlot(s16 cmdId);
     void addLockFlags(u16 flags);
     void removeLockFlags(u16 flags);
     BOOL hasLockFlags(u16 flags);

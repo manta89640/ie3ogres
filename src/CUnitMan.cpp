@@ -38,9 +38,9 @@ void _ZN4Unit8fullHealEv(void);
 void _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData(void);
 void _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
-void _ZN4Unit13findSpCmdSlotEt(void);
+void _ZN4Unit13findSpCmdSlotEs(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
-void _ZN4Unit15willSpCmdEvolveEthh(void);
+void _ZN4Unit15willSpCmdEvolveEshh(void);
 void _ZN4Unit13setFieldStateEht(void);
 void _Z19UnitSaveSetSpCmdCntP12st_unit_saveih(void);
 }
@@ -891,7 +891,7 @@ int Unit::findSpCmdSlotUnused(u16 cmdId)
 }
 
 #ifdef NONMATCHING
-BOOL Unit::addSpCmdUseCount(u16 cmdId, u8 delta, u8 *outSlot)
+BOOL Unit::addSpCmdUseCount(s16 cmdId, u8 delta, u8 *outSlot)
 {
     if (gGameData.isWirelessMatch == 0 && !gUtilGame->isEventPlaying()) {
         u8 slot = findSpCmdSlot(cmdId);
@@ -920,7 +920,7 @@ BOOL Unit::addSpCmdUseCount(u16 cmdId, u8 delta, u8 *outSlot)
     return FALSE;
 }
 #else
-asm BOOL Unit::addSpCmdUseCount(u16 cmdId, u8 delta, u8 *outSlot)
+asm BOOL Unit::addSpCmdUseCount(s16 cmdId, u8 delta, u8 *outSlot)
 {
     stmfd sp!, {r4, r5, r6, r7, r8, lr}
     ldr r4, =gGameData
@@ -938,7 +938,7 @@ asm BOOL Unit::addSpCmdUseCount(u16 cmdId, u8 delta, u8 *outSlot)
     bne _retFalse
     mov r0, r7
     mov r1, r6
-    bl _ZN4Unit13findSpCmdSlotEt
+    bl _ZN4Unit13findSpCmdSlotEs
     mov r4, r0
     cmp r8, #0
     strneb r4, [r8]
@@ -978,7 +978,7 @@ _doAdd:
     mov r1, r6
     mov r2, r4
     mov r3, r5
-    bl _ZN4Unit15willSpCmdEvolveEthh
+    bl _ZN4Unit15willSpCmdEvolveEshh
     cmp r0, #0
     beq _updateCnt
     mov r0, r7
@@ -1004,7 +1004,7 @@ _retFalse:
 }
 #endif
 
-BOOL Unit::willSpCmdEvolve(u16 cmdId, u8 slot, u8 delta)
+BOOL Unit::willSpCmdEvolve(s16 cmdId, u8 slot, u8 delta)
 {
     SCommandInfo *cmdInfo = gLogicThink.getCommandInfo(cmdId);
     if (cmdInfo == NULL) {
@@ -1016,7 +1016,7 @@ BOOL Unit::willSpCmdEvolve(u16 cmdId, u8 slot, u8 delta)
     return curGrade < nextGrade;
 }
 
-u8 Unit::findSpCmdSlot(u16 cmdId)
+u8 Unit::findSpCmdSlot(s16 cmdId)
 {
     for (u8 i = 0; i < 6; i++) {
         if (getSpCmd(i) == cmdId) {

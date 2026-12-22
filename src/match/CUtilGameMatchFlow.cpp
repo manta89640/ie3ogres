@@ -146,7 +146,7 @@ void _ZN4Unit14clearWaypointsEv(void);
 void _ZN4Unit14getThinkActionEv(void);
 void _ZN4Unit14isActionLockedEv(void);
 void _ZN4Unit15incrementStatA0Ev(void);
-void _ZN4Unit16addSpCmdUseCountEthPh(void);
+void _ZN4Unit16addSpCmdUseCountEshPh(void);
 void _ZN4Unit16removeFieldFlagsEt(void);
 void _ZN4Unit19getFieldActionParamEv(void);
 void _ZN4Unit20incrementGoalsScoredEv(void);
@@ -8168,7 +8168,7 @@ L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FD0C:
     add r3, sp, #0
     mov r0, r5
     mov r2, #1
-    bl _ZN4Unit16addSpCmdUseCountEthPh
+    bl _ZN4Unit16addSpCmdUseCountEshPh
     add sp, sp, #4
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 }

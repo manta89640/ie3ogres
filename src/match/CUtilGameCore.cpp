@@ -60,7 +60,7 @@ void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
 void _ZN9CUtilGame16isUnitStaminaLowEP4Unit(void);
 void _ZN9CUtilGame16onShootGoalEventEP4Unit(void);
-void _ZN9CUtilGame16onShootMissEventEP4Unit(void);
+void _ZN9CUtilGame18isPastFarShootLineEil(void);
 void _ZN9CUtilGame16updateFieldUnitsEii(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17isTeamFeverActiveEi(void);
@@ -574,7 +574,7 @@ guka_L18:
     mov r1, r0
     ldr r2, [sp, #0x10]
     mov r0, r10
-    bl _ZN9CUtilGame16onShootMissEventEP4Unit
+    bl _ZN9CUtilGame18isPastFarShootLineEil
     cmp r0, #0
     bne guka_L21
     mov r6, #0

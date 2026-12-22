@@ -471,7 +471,7 @@ public:
     void updateMatchCameraOffsetB(void);
     void updateMatchCameraOffsetC(s32 *x, s32 *y, int mode);
     void updateBallCameraCenterOffset(void);
-    void onShootMissEvent(Unit *unit);
+    BOOL isPastFarShootLine(int teamIdx, fx32 y);
     void onShootGoalEvent(Unit *unit);
     BOOL canUnitInterceptPassNow(Unit *unit);
     fx32 getUnitPassRange(Unit *unit);

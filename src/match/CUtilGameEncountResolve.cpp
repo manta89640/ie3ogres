@@ -37,7 +37,7 @@ void _ZN9CUtilGame16assignBallToUnitEiiiii(void);
 void _ZN9CUtilGame31launchLooseBallOnEncountDeflectEP4UnitP13EncountRecord(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit(void);
-void _ZN4Unit16addSpCmdUseCountEthPh(void);
+void _ZN4Unit16addSpCmdUseCountEshPh(void);
 }
 #endif
 
@@ -216,7 +216,7 @@ void CUtilGame::resolveEncountBattle(BOOL isSpecialCutscene)
 
     if (!foulTriggered) {
         u8 evolvedSlot;
-        winnerUnit->addSpCmdUseCount((u16)winCmdId, 1, &evolvedSlot);
+        winnerUnit->addSpCmdUseCount((s16)winCmdId, 1, &evolvedSlot);
     }
 
     rec->encountFlags |= 0x80;
@@ -606,7 +606,7 @@ check_sp_use:
     mov r0, r11
     mov r1, r1, asr #0x10
     mov r2, #1
-    bl _ZN4Unit16addSpCmdUseCountEthPh
+    bl _ZN4Unit16addSpCmdUseCountEshPh
 finish_resolve:
     ldrb r2, [r5, #0x12]
     mov r0, r8

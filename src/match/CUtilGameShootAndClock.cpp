@@ -21,7 +21,13 @@ extern void SetTeamTacticsModeRaw(void *table, int teamIdx, int mode);
 extern u8 gWirelessUtil[];
 extern u8 gTeamTacticsModeArray[];
 extern u8 gFieldEnvGoalZ[];
-extern u8 gFieldEnvShootLines[];
+struct SFieldShootLines {
+    u8 fieldSettings[0x70];
+    s16 nearOffset;
+    s16 farOffset;
+};
+
+extern SFieldShootLines gFieldEnvShootLines;
 extern u8 gFieldEnvShootParamA[];
 extern u8 gGoalAreaBounds[];
 extern u8 gMatchHudFlagA[];
@@ -39,8 +45,6 @@ extern u8 gSpecialRuleCtxA[];
 extern u8 gSpecialRuleCtxB[];
 
 extern "C" {
-void _ZN4Unit16addSpCmdUseCountEthPh(void);
-void _ZN9CUtilGame17setBallBounceFlagEi(void);
 void _ZN9CUtilGame19setCommandPauseFlagEii(void);
 void _Z21SetTeamTacticsModeRawPvii(void);
 void _Z10IsUserTeami(void);
@@ -2046,63 +2050,34 @@ s16 CUtilGame::getShootChainBonus(void)
     return this->matchTimer398;
 }
 
-#ifdef NONMATCHING
-void CUtilGame::onShootMissEvent(Unit *unit)
+BOOL CUtilGame::isPastFarShootLine(int teamIdx, fx32 y)
 {
-    (void)unit;
+    if (getTeamPitchSide(teamIdx) == 0) {
+        return (gFieldEnvShootLines.farOffset << FX32_SHIFT) + gFieldEnvData.fieldOrigin[1] > y;
+    }
+    return -(gFieldEnvShootLines.farOffset << FX32_SHIFT) + gFieldEnvData.fieldOrigin[1] < y;
 }
-#else
-asm void CUtilGame::onShootMissEvent(Unit *unit)
-{
-    stmfd sp!, {r4, lr}
-    mov r4, r2
-    bl _ZN9CUtilGame16getTeamPitchSideEi
-    cmp r0, #0
-    bne f47_L0
-    ldr r1, =gFieldEnvShootLines
-    ldr r0, =gFieldEnvData
-    ldrsh r1, [r1, #0x72]
-    ldr r0, [r0, #0xd8]
-    add r0, r0, r1, lsl #12
-    cmp r0, r4
-    movgt r0, #1
-    movle r0, #0
-    ldmfd sp!, {r4, pc}
-f47_L0:
-    ldr r1, =gFieldEnvShootLines
-    ldr r0, =gFieldEnvData
-    ldrsh r1, [r1, #0x72]
-    ldr r0, [r0, #0xd8]
-    mov r1, r1, lsl #0xc
-    rsb r1, r1, #0
-    add r0, r1, r0
-    cmp r0, r4
-    movlt r0, #1
-    movge r0, #0
-    ldmfd sp!, {r4, pc}
-}
-#endif
 
 fx32 CUtilGame::getTeamShootLineNearY(int teamIdx)
 {
     fx32 offset;
     if (this->getTeamPitchSide(teamIdx) == 0) {
-        offset = (*(s16 *)(gFieldEnvShootLines + 0x70)) << FX32_SHIFT;
+        offset = gFieldEnvShootLines.nearOffset << FX32_SHIFT;
     } else {
-        offset = -((*(s16 *)(gFieldEnvShootLines + 0x70)) << FX32_SHIFT);
+        offset = -(gFieldEnvShootLines.nearOffset << FX32_SHIFT);
     }
-    return offset + *(fx32 *)((u8 *)&gFieldEnvData + 0xD8);
+    return offset + gFieldEnvData.fieldOrigin[1];
 }
 
 fx32 CUtilGame::getTeamShootLineFarY(int teamIdx)
 {
     fx32 offset;
     if (this->getTeamPitchSide(teamIdx) == 0) {
-        offset = (*(s16 *)(gFieldEnvShootLines + 0x72)) << FX32_SHIFT;
+        offset = gFieldEnvShootLines.farOffset << FX32_SHIFT;
     } else {
-        offset = -((*(s16 *)(gFieldEnvShootLines + 0x72)) << FX32_SHIFT);
+        offset = -(gFieldEnvShootLines.farOffset << FX32_SHIFT);
     }
-    return offset + *(fx32 *)((u8 *)&gFieldEnvData + 0xD8);
+    return offset + gFieldEnvData.fieldOrigin[1];
 }
 
 #pragma optimization_level 2
@@ -2823,43 +2798,20 @@ void CUtilGame::finalizeAntiShootRecord(int arg1)
     }
 }
 
-#ifdef NONMATCHING
 void CUtilGame::addAntiShootCmdUseCount(void)
 {
     AntiShootRecord *rec = getCurrentAntiShootRecord();
     if (rec == NULL) {
         return;
     }
-    Unit *u = GetUnit(rec->shooterIdx);
-    if (u == NULL) {
+    Unit *shooter = GetUnit(rec->shooterIdx);
+    if (shooter == NULL) {
         return;
     }
-    u8 dummy;
-    u->addSpCmdUseCount((u16)rec->shooterSkill, 1, &dummy);
+    u8 commandSlot;
+    shooter->addSpCmdUseCount(rec->shooterSkill, 1, &commandSlot);
     setBallBounceFlag(0);
 }
-#else
-asm void CUtilGame::addAntiShootCmdUseCount(void)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r5, r0
-    bl _ZN9CUtilGame25getCurrentAntiShootRecordEv
-    movs r4, r0
-    ldmeqfd sp!, {r3, r4, r5, pc}
-    ldrsb r0, [r4, #0x20]
-    bl _Z7GetUniti
-    cmp r0, #0
-    ldmeqfd sp!, {r3, r4, r5, pc}
-    ldrsh r1, [r4, #0x22]
-    add r3, sp, #0
-    mov r2, #1
-    bl _ZN4Unit16addSpCmdUseCountEthPh
-    mov r0, r5
-    mov r1, #0
-    bl _ZN9CUtilGame17setBallBounceFlagEi
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
 
 void CUtilGame::advanceShootMeter(int delta)
 {

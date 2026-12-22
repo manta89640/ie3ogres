@@ -264,7 +264,7 @@
 .public _ZN11AudioPlayer11playPrevBgmEill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public _ZN9CUtilGame22isPenaltyShootoutPhaseEv
-.public _ZN4Unit16addSpCmdUseCountEthPh
+.public _ZN4Unit16addSpCmdUseCountEshPh
 .public _ZN9CUtilGame18setTacticsUiHiddenEi
 .public _ZN9CUtilGame26applyUnitTacticsStartFlagsEi
 .public _Z20SetMatchCameraTargetii
