@@ -1,80 +1,20 @@
-"""Build St Mary's from indexed PNGs and a parametric bowl. Run before make mod after art edits."""
+"""Generate the St Mary’s bowl and prepare its Nitro resources."""
 import math
-import struct
-from collections import defaultdict
 from pathlib import Path
 
-from PIL import Image
+from stadium import Stadium, pitch
 
-from great_valley import DATA
-from nitro import effectmodel, model, nitro, nsbmd, nsbtx
-
-ART = Path(__file__).with_suffix('')
-OBJECTS = DATA / 'model/obj'
-FIELD = 151
-MATCH, STAGE = 'mf99g11', 'mv99g11'
-
-
-def texture(name):
-    with Image.open(ART / (name + '.png')) as image:
-        assert image.mode == 'P' and image.getextrema()[1] < 16
-        assert image.info.get('transparency') in (None, 0)
-        indices = image.tobytes()
-        palette = bytes(image.getpalette()[:48]).ljust(48, b'\0')
-        colors = [sum(((value * 31 + 127) // 255) << (5 * i) for i, value in enumerate(rgb))
-                  for rgb in struct.iter_unpack('BBB', palette)]
-        return dict(name=name, width=image.width, height=image.height, format=3,
-                    texels=bytes(a | b << 4 for a, b in zip(indices[::2], indices[1::2])),
-                    palette=struct.pack('<16H', *colors), transparent0='transparency' in image.info)
-
-
-def stripe_grass(texels, height, colors, shade):
-    # Keep the painted grass and white lines. Only shade the green palette ramp.
-    ramp = [max(i-shade, 0) if i < colors else i for i in range(16)]
-    for y in range(height):
-        for x in range(64):
-            if (x//16 + y*6//height) % 2:
-                offset = y*64 + x
-                lo, hi = texels[offset] & 15, texels[offset] >> 4
-                texels[offset] = ramp[lo] | ramp[hi] << 4
-
-
-def overhead():
-    # Preserve the match camera's projection and the exact playable touchlines.
-    doc = model.decode((OBJECTS / 'mf_nsbmd/mf04g11.nsbmd').read_bytes())
-    field = doc['models'][0]
-    field['name'] = field['nodes'][0]['name'] = MATCH
-    block = doc['tex0']
-    texels, palette = bytearray(block['texData']), bytearray(block['palData'])
-    pitch, seats = block['textures']
-    assert not pitch['param'] & 0xffff
-    stripe_grass(texels, 196, 7, 1)
-    tex = texture('dugouts')
-    start = (seats['param'] & 0xffff) * 8
-    texels[start:start+len(tex['texels'])] = tex['texels']
-    start = next(p['offset'] for p in block['palettes'] if p['name'] == seats['name'] + '_pl')
-    palette[start:start+32] = tex['palette']
-    block.update(texData=bytes(texels), palData=bytes(palette))
-    for group in (field['materials'], field['texturePairs'], field['palettePairs'],
-                  block['textures'], block['palettes']):
-        for entry in group:
-            entry['name'] = entry['name'].replace('mf04g11', MATCH)
-    return model.build(doc)
+ST_MARYS = Stadium(151, '99g11', 'セントメリーズ', Path(__file__).with_suffix(''))
 
 
 def stadium():
-    surfaces = defaultdict(list)
+    surfaces = pitch()
 
     def panel(name, a, b, c, d, repeat=1, top=1, bottom=1, v0=0, v1=1):
         vertices = ((a, 0, v1, bottom), (b, repeat, v1, bottom), (c, repeat, v0, top), (d, 0, v0, top))
         if a == b:
             vertices = vertices[1:]
         surfaces[name].append([(p, (u, v), (light,)*3) for p, u, v, light in vertices])
-
-    for left in (-68, 68):
-        for end in (-105, 105):
-            surfaces['pitch'].append([((x, 0, z), (u/128, v/256), (1, 1, 1)) for x, z, u, v in (
-                (left, 0, 3, .8), (left, end, 3, 192.7), (0, end, 127.6, 192.7), (0, 0, 127.6, .8))])
 
     # Each stand runs left to right as seen from the centre spot.
     for side in range(4):
@@ -86,6 +26,14 @@ def stadium():
 
         def face(name, l, r, low, high, **options):
             panel(name, point(l, *low), point(r, *low), point(r, *high), point(l, *high), **options)
+
+        def entrance(x):
+            face('entry', x-3, x+3, (16, 37), (21, 37))
+            face('carpet', x-3, x+3, (21, 37), (21, 47), bottom=.94, top=.62)
+            face('fence', x-3, x+3, (15, 35), (17, 35), repeat=2)
+            for edge in (x-3, x+3):
+                panel('carpet', point(edge, 15, 35), point(edge, 15, 46),
+                      point(edge, 21, 47), point(edge, 21, 37), bottom=.68, top=.9)
 
         def bay(a, b, count, corner=False):
             def strip(name, low, high, repeat=1, **options):
@@ -108,11 +56,19 @@ def stadium():
             panel('rib', at(45, 79), at(51, 15), at(53, 15), at(48, 79), 4)
 
         bay(lambda y, r: point(-length, y, r), lambda y, r: point(length, y, r), bays)
+        face('rib', -length, length, (45, 55), (49, 55), repeat=bays*2, bottom=.85)
+        face('canopy', -length, length, (45, 55), (45, 58), repeat=bays, bottom=.58, top=.4)
+        face('fence', -length, length, (45, 54.75), (47, 54.75), repeat=bays*2, bottom=.74, top=.74)
+        face('fence', -length, length, (3, 18), (5, 18), repeat=bays*2)
         for j in range(bays):
             x = length * (2*j/bays - 1)
             rafter(lambda y, r: point(x, y, r))
-            if j and (side % 2 or abs(x) > 21):
-                face('lamps', x-3, x+3, (47, 16), (53, 16))
+            if j % 2 and abs(x) > 7:
+                entrance(x+2.6)
+            light_bay = j % 2 == 0 if side % 2 else abs(x) > 21
+            if j and light_bay:
+                face('rib', x-1, x+1, (52, 15), (58, 14))
+                face('lamps', x-4, x+4, (56, 14), (60, 15), repeat=2)
 
         def corner_point(angle):
             return lambda y, r: point(length + r*math.sin(angle), y, r*math.cos(angle))
@@ -124,17 +80,38 @@ def stadium():
                 rafter(a)
 
         if side % 2 == 0:
+            if side == 0:
+                for y in (7, 10, 13, 16):
+                    setback = 18 + (y-4)*23/14
+                    face('fence', -length, length, (y, setback), (y+1, setback), repeat=18, top=.66, bottom=.58)
             span = 47 if side == 0 else 60
-            face('northam' if side == 0 else 'chapel', -span, span, (22, 47), (39, 76), bottom=.83, top=.72)
-            face('screen', -20, 20, (39, 14), (58, 14))
+            face('northam' if side == 0 else 'chapel', -span, span, (22, 47), (39, 75.5), bottom=.82, top=.68)
+            face('screen', -20, 20, (39, 13), (58, 14))
+            face('housing', -20, 20, (39, 13), (39, 17), repeat=4, top=.47, bottom=.78)
+            face('housing', -20, 20, (58, 14), (58, 18), repeat=4)
+            face('housing', -20, 20, (39, 17), (58, 18), repeat=4, top=.62, bottom=.54)
+            for x in (-20, 20):
+                panel('housing', point(x, 39, 13), point(x, 39, 17), point(x, 58, 18), point(x, 58, 14))
+            for x in (-68, 68):
+                face('canopy', x-.12, x+.12, (0, 0), (4, 0))
+                tip = x + (2 if x > 0 else -2)
+                panel('flag', point(x, 2.7, 0), point(tip, 2.7, .6), point(tip, 4, .6), point(x, 4, 0))
             for x in (-17, 17):
-                face('rib', x-1, x+1, (43, 16), (59, 16))
+                panel('rib', point(x, 40, 17), point(x, 49, 29), point(x, 53, 29), point(x, 45, 17))
+                face('rib', x-1, x+1, (43, 18), (59, 18))
         elif side == 1:
             for l, r in ((-length, -36), (36, length)):
                 face('boards', l, r, (0, 14), (3, 14.5), repeat=3)
-            face('tunnel', -9, 9, (0, 12), (9, 23))
+            face('tunnel', -9, 9, (0, 13), (9, 20))
+            face('carpet', -9, 9, (9, 20), (9, 27))
+            face('fence', -18, 18, (25, 40), (27, 40), repeat=4)
+            for x in (-9, 9):
+                panel('carpet', point(x, 0, 10), point(x, 0, 20), point(x, 9, 20), point(x, 5, 10))
+                panel('fence', point(x, 5, 10), point(x, 9, 20), point(x, 11, 20), point(x, 7, 10))
             for l, r in ((-36, -9), (9, 36)):
-                face('bench', l, r, (0, 12), (10, 27))
+                face('bench', l, r, (0, 12), (5, 19))
+                face('housing', l, r, (5, 19), (6, 19), repeat=3)
+                face('bench', l, r, (6, 19), (10, 27))
                 face('boxes', l, r, (10, 27), (11, 23), repeat=2)
                 for x in (l, r):
                     panel('carpet', point(x, 0, 12), point(x, 0, 18), point(x, 10, 27), point(x, 11, 23))
@@ -146,108 +123,12 @@ def stadium():
                 face('white_seats', x-4, x+4, (4, 18), (40, 78), top=.58, bottom=.94)
             face('boxes', -13, 13, (32, 64), (39, 64), bottom=.72)
             face('canopy', -13, 13, (39, 64), (39, 78))
+            face('fence', -13, 13, (32, 63), (34, 63), repeat=4)
+            for x in (-13, 13):
+                panel('housing', point(x, 32, 64), point(x, 32, 78), point(x, 39, 78), point(x, 39, 64))
 
     return surfaces
 
 
-def stock_texture(name, stage, index):
-    data = (OBJECTS / f'mv_nsbtx/{stage}.nsbtx').read_bytes()
-    block = nsbtx.read_tex0(data, nsbtx.find_tex0(data))
-    key = f'{stage}t{index:02}'
-    entry = block['textures'][key]
-    assert entry['format'] == 3
-    size = entry['width'] * entry['height'] // 2
-    start = block['texData'] + entry['offset']
-    palette = block['palData'] + block['palettes'][key + '_pl']
-    return dict(entry, name=name, texels=data[start:start+size], palette=data[palette:palette+32])
-
-
-def supporters():
-    # Transparent areas in the seating sheets use the FFI crowd with the sheet's palette.
-    crowd = stock_texture('crowd', 'mv03g11', 4)['texels']
-    for name in ('terrace', 'northam', 'chapel'):
-        sheet = texture(name)
-        pixels = bytearray(sheet['texels'])
-        for i, pair in enumerate(pixels):
-            y, x = divmod(i, sheet['width']//2)
-            fans = crowd[(y % 64)*32 + x % 32]
-            pixels[i] = ((pair & 15) or (fans & 15)) | ((pair & 240) or (fans & 240))
-        yield dict(sheet, texels=bytes(pixels), transparent0=False)
-
-
-def fixtures(surfaces):
-    # Keep the engine's separately hideable nets and daylight sky dome.
-    stage = 'mv03g11'
-    mesh = nsbmd.parse((OBJECTS / f'mv_nsbmd/{stage}.nsbmd').read_bytes())['models'][0]
-    textures = {}
-    for name, index in (('net', 45), ('posts', 44), ('sky', 47)):
-        tex = textures[name] = stock_texture(name, stage, index)
-        draw = next(d for d in nsbmd.run_sbc(mesh)[2]
-                    if mesh['materials'][d['material']]['texture'] == f'{stage}t{index}')
-        dl = mesh['shapes'][draw['shape']]['dl']
-        offset = mesh['nodes'][draw['node']]['t']
-        for tri in nsbmd.run_display_list(dl, mesh['posScale'], None):
-            surfaces[name].append([(tuple(a+b for a, b in zip(pos, offset)),
-                                    (u/tex['width'], v/tex['height']), color)
-                                   for pos, (u, v), color, _, _ in tri])
-    return textures
-
-
-def stage_files():
-    surfaces = stadium()
-    bowl = list(surfaces)
-    textures = fixtures(surfaces)
-    textures['pitch'] = stock_texture('pitch', 'mv04g11', 2)
-    grass = bytearray(textures['pitch']['texels'])
-    stripe_grass(grass, 193, 10, 2)
-    textures['pitch']['texels'] = bytes(grass)
-    textures['apron'] = stock_texture('apron', 'mv04g11', 1)
-    textures['lamps'] = stock_texture('lamps', 'mv08g11', 5)
-    textures.update((sheet['name'], sheet) for sheet in supporters())
-    parts = []
-    for name, polygons in surfaces.items():
-        if name not in textures:
-            textures[name] = texture(name)
-        parts.append(dict(name=name, texture=name, polygons=polygons, repeat=(True, True), polyId=63))
-    doc = model.decode(effectmodel.build(STAGE, parts, list(textures.values())))
-    scene = doc['models'][0]
-    scene['nodes'] = [dict(name=n, record=effectmodel.IDENTITY_NODE) for n in (STAGE, 'goal', 'tenkyu')]
-    info = bytearray(scene['info'])
-    info[3] = 3
-    scene['info'] = bytes(info)
-    sbc = bytearray()
-    indices = {part['name']: i for i, part in enumerate(parts)}
-    for node, group in enumerate((bowl, ('net', 'posts'), ('sky',))):
-        sbc.extend([0x26, 0, 0, 0, 0] if node == 0 else [0x46, node, 0, 0, 0])
-        sbc.extend([2, node, 1, 0x0B])
-        for name in group:
-            i = indices[name]
-            sbc.extend([4, i, 5, i])
-        sbc.append(0x2B)
-    scene['sbc'] = bytes(sbc) + b'\x01'
-    tex = doc.pop('tex0')
-    return model.build(dict(doc, tex0=None)), nitro.write_file(b'BTX0', 1, [model.build_tex0(tex)])
-
-
-def field_record(data):
-    record = bytearray(data[102*384:103*384])
-    struct.pack_into('<16s16s', record, 0, MATCH.encode(), STAGE.encode())
-    struct.pack_into('<24s', record, 144, 'セントメリーズ'.encode('cp932'))
-    return record
-
-
-def install():
-    stage, textures = stage_files()
-    (OBJECTS / f'mv_nsbmd/{STAGE}.nsbmd').write_bytes(stage)
-    (OBJECTS / f'mv_nsbtx/{STAGE}.nsbtx').write_bytes(textures)
-    (OBJECTS / f'mf_nsbmd/{MATCH}.nsbmd').write_bytes(overhead())
-    path = DATA / 'logic/fieldinf.dat'
-    data = bytearray(path.read_bytes())
-    slot = slice(FIELD*384, (FIELD+1)*384)
-    assert not any(data[slot]) or data[slot].startswith(MATCH.encode())
-    data[slot] = field_record(data)
-    path.write_bytes(data)
-
-
 if __name__ == '__main__':
-    install()
+    ST_MARYS.install(stadium())

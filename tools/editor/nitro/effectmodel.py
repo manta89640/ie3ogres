@@ -69,12 +69,13 @@ def primitives(polygons, strips):
         yield 3, strip
 
 
-def display_list(polygons, pos_scale, tex_size, strips=False):
+def display_list(polygons, pos_scale, tex_size, strips=False, compact=False):
     """polygons: [[(pos, uv, rgb)] x 3 or 4]; uv in 0..1 of the texture, rgb in 0..1."""
     commands = []
     for mode, group in primitives(polygons, strips):
         commands.append((0x40, [mode]))
         colour = None
+        previous = None
         for polygon in group:
             for pos, uv, rgb in polygon:
                 packed = sum(max(0, min(31, round(c * 31))) << (5 * k) for k, c in enumerate(rgb))
@@ -85,7 +86,15 @@ def display_list(polygons, pos_scale, tex_size, strips=False):
                 t = round(uv[1] * tex_size[1] * 16) & 0xFFFF
                 commands.append((0x22, [s | t << 16]))
                 x, y, z = (fx16(c / pos_scale) for c in pos)
-                commands.append((0x23, [x | y << 16, z]))
+                if compact and previous is not None and z == previous[2]:
+                    commands.append((0x25, [x | y << 16]))
+                elif compact and previous is not None and y == previous[1]:
+                    commands.append((0x26, [x | z << 16]))
+                elif compact and previous is not None and x == previous[0]:
+                    commands.append((0x27, [y | z << 16]))
+                else:
+                    commands.append((0x23, [x | y << 16, z]))
+                previous = (x, y, z)
         commands.append((0x41, []))
     return gx_words(commands)
 
@@ -128,7 +137,7 @@ def build(name, parts, textures):
         tex = by_name[part["texture"]]
         size = (tex["width"], tex["height"])
         strips = part.get("quadStrips", False)
-        dl = display_list(part["polygons"], pos_scale, size, strips)
+        dl = display_list(part["polygons"], pos_scale, size, strips, part.get("compactVertices", False))
         shapes.append({"name": part["name"], "flags": 0x6, "dl": dl})
         materials.append({"name": part["name"], "record": material_record(part, size)})
         counts[0] += sum(len(row) for _, group in primitives(part["polygons"], strips) for row in group)

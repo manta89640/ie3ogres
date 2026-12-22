@@ -378,12 +378,15 @@ static u16 stepValidUnit(u16 cur, int delta)
 
 static u16 stepValidStadium(u16 cur, int delta)
 {
+    const int first = 3;
+    const int last = 152;
+    const int count = last - first + 1;
     int val = (int)cur + delta;
-    while (val < 3) {
-        val += 149;
+    while (val < first) {
+        val += count;
     }
-    while (val > 151) {
-        val -= 149;
+    while (val > last) {
+        val -= count;
     }
     return (u16)val;
 }

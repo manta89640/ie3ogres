@@ -21,7 +21,7 @@
 #define HISSATSU_DEBUG_DEFAULT_DEFENDER  1   // DF/GK unitNo (1 = Endou, body M)
 #define HISSATSU_DEBUG_DEFAULT_HOME_WEAR 481 // Home uniform wearNo (481 = Inazuma Japan)
 #define HISSATSU_DEBUG_DEFAULT_AWAY_WEAR 5   // Away uniform wearNo (5 = Teikoku)
-#define HISSATSU_DEBUG_DEFAULT_STADIUM   3   // Stadium fieldId (3..151)
+#define HISSATSU_DEBUG_DEFAULT_STADIUM   3   // Stadium fieldId (3..152)
 #define HISSATSU_DEBUG_DEFAULT_AUTO_PLAY 0   // Set 1 to launch immediately on entering menu
 
 // Magic "HDBG" for automated tools/agents locating gHissatsuDebugConfig in RAM.
@@ -42,7 +42,7 @@ struct SHissatsuDebugConfig {
     u16 defenderNo;  // DF/GK unitNo (1..4095)
     u16 homeWearNo;  // Home team wearNo
     u16 awayWearNo;  // Away team wearNo
-    u16 stadiumId;   // Stadium fieldId (3..151)
+    u16 stadiumId;   // Stadium fieldId (3..152)
     u16 autoPlay;    // 1 = auto-launch once on entering menu (cleared after launch)
     s32 lastActCode; // Read-only status: last act code launched
     s32 statusCode;  // 0=Menu, 1=Loading, 2=Playing, -1=ActNotFound
