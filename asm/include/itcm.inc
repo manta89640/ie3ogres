@@ -157,7 +157,7 @@
 .public unk_02099E98
 .public gPlayScreenCtx
 .public gFieldEnvShootLines
-.public unk_0208F6F0
+.public gWorldScale
 .public gMatchPhysicsConsts
 .public gPkDebugEnable
 .public _ZN9CUtilGame24recordUnitMatchStatEventEP4Uniti

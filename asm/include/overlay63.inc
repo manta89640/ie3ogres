@@ -158,7 +158,7 @@
 .public FUN_0205a5e8
 .public FUN_0207181c
 .public FUN_ov16_020f7be0
-.public FUN_ov16_020f7bf4
+.public _ZN11CCameraCtrl16getCurrentCameraEv
 .public gGraphicsModes
 .public g3DDevice
 .public gCameraCtrl

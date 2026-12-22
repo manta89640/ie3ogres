@@ -161,7 +161,7 @@ FUN_0202a7a8: ; 0x0202A7A8
 _0202A844: .word gCameraCtrl
 _0202A848: .word gConfig
 _0202A84C: .word unk_0208F978
-_0202A850: .word unk_0208F6F0
+_0202A850: .word gWorldScale
 _0202A854: .word unk_0208F988
 _0202A858: .word unk_0208F99C
 _0202A85C: .word unk_0208F9B0

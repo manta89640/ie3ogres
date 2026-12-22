@@ -95,7 +95,7 @@
 .public _ZN11C3DGameChar9openFilesEv
 .public FUN_0205a5e8
 .public FUN_ov16_020f7be0
-.public FUN_ov16_020f7bf4
+.public _ZN11CCameraCtrl16getCurrentCameraEv
 .public _ZN8CUnitMan4initEt
 .public FUN_ov16_020efa04
 .public gConfig

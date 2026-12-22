@@ -15,7 +15,7 @@
 .public _ZN10C3DSprFile11getMetadataEiPm
 .public _ZN10C3DSprFile11getMetadataEP11C3DSprSheetPm
 .public _Z18WorldToMatchCamerallPlS_
-.public FUN_ov16_020f7c34
+.public _ZN11CCameraCtrl18getCurrentRotationEv
 .public FX_SinCosTable_
 .public FX_Sqrt
 .public MI_CpuCopy8
@@ -467,7 +467,7 @@ _02115138:
 	ldrne r0, [r0]
 	cmpne r0, #0
 	beq _021151E8
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	ldr r0, [r0, #4]
 	rsb r0, r0, #0x8000
 	str r0, [sp, #4]

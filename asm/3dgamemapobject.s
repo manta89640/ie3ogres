@@ -1293,7 +1293,7 @@ _0205F390:
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0205F3C4: .word unk_02090DA4
-_0205F3C8: .word unk_0208F6F0
+_0205F3C8: .word gWorldScale
 _0205F3CC: .word 0x00001001
 	arm_func_end FUN_0205f2b8
 
@@ -1405,7 +1405,7 @@ _0205F524:
 	ldr r0, [r4]
 	add sp, sp, #0x18
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_0205F564: .word unk_0208F6F0
+_0205F564: .word gWorldScale
 _0205F568: .word 0x00001001
 	arm_func_end FUN_0205f3d0
 

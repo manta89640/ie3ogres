@@ -492,8 +492,8 @@ gRecordManager:
 	.global gFieldEnvData
 gFieldEnvData:
 	.space 0x10
-	.global unk_0209A730
-unk_0209A730:
+	.global gCutsceneMapNodeName
+gCutsceneMapNodeName:
 	.space 0x10
 	.global unk_0209A740
 unk_0209A740:

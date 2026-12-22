@@ -4,18 +4,24 @@
 #include "C3DGameMap.hpp"
 #include "C3DGameMapObject.hpp"
 #include "C3DPlaneCtrl.hpp"
+#include "CCameraCtrl.hpp"
 #include "CAllocator.hpp"
+#include "CConfig.hpp"
 #include "CFileIO.hpp"
 #include "CLogicThink.hpp"
 #include "CModel.hpp"
 #include "CSceneDirection.hpp"
 #include "CUtilGame.hpp"
+#include "CThinkManager.hpp"
+#include "CUnitMan.hpp"
+#include "playscreen/CMainPlayScreenEvent3D.hpp"
 #include "archive.hpp"
 // clang-format on
 
 #ifndef NONMATCHING
 extern "C" {
 void _Z10IsUserTeami(void);
+void _Z16DirectionToAngleh(void);
 void _ZN10C3DGameMap14findNodeByNameEPKc(void);
 void _ZN10C3DSprFile11tryFinalizeEi(void);
 void _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm(void);
@@ -27,16 +33,16 @@ void _ZN12C3DPlaneCtrl15getSheetTexDataEi(void);
 void _ZN12C3DPlaneCtrl16getSheetPlttDataEi(void);
 void _ZN13STacticsState10getTeamIdxEv(void);
 void _ZN15CSceneDirection12getBallFlagsEi(void);
-void _ZN15CSceneDirection12loadSprite3DEiPKci(void);
 void _ZN15CSceneDirection13loadMapObjectEiPKciiii(void);
 void _ZN15CSceneDirection13setEffectModeEiiiibb(void);
-void _ZN15CSceneDirection13startSprite3DEi(void);
 void _ZN15CSceneDirection14loadBallMotionEiii(void);
+void _ZN15CSceneDirection14rotateStageMapEillli(void);
 void _ZN15CSceneDirection14startMapObjectEi(void);
 void _ZN15CSceneDirection15getMapObjectKeyEi(void);
-void _ZN15CSceneDirection16getSprite3DFlagsEi(void);
+void _ZN15CSceneDirection15loadMagicCameraEi(void);
 void _ZN15CSceneDirection17getMapObjectFlagsEi(void);
 void _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii(void);
+void _ZN15CSceneDirection19isMagicCameraLoadedEv(void);
 void _ZN15CSceneDirection20finishBallMotionLoadEii(void);
 void _ZN15CSceneDirection25finishMapObjectMotionLoadEii(void);
 void _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc(void);
@@ -58,6 +64,7 @@ extern char ScriptItemMapObjectPrefix[];
 extern char ScriptItemMapObjectMotion[];
 #endif
 
+extern char gCutsceneMapNodeName[16];
 extern const NNSG3dResName ItemIconPlttResName;
 extern const NNSG3dResName ItemIconTexResName;
 
@@ -184,7 +191,7 @@ BOOL CSceneScriptThread::scriptLoadBallMotion(SScriptEvent *event, s32 *result)
     return event->complete != 0;
 }
 #else
-extern "C" asm void _ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl(void)
+asm BOOL CSceneScriptThread::scriptLoadBallMotion(SScriptEvent *event, s32 *result)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, lr}
     sub sp, sp, #0x80
@@ -549,7 +556,7 @@ BOOL CSceneScriptThread::scriptSetEffectMode(SScriptEvent *event, s32 *result)
     return event->complete != 0;
 }
 #else
-extern "C" asm void _ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl(void)
+asm BOOL CSceneScriptThread::scriptSetEffectMode(SScriptEvent *event, s32 *result)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
     sub sp, sp, #0x8c
@@ -632,7 +639,6 @@ L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105B90:
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CSceneScriptThread::scriptLoadSprite3D(SScriptEvent *event, s32 *result)
 {
     u32 flags = this->direction->getSprite3DFlags(event->variable[1].i);
@@ -654,8 +660,8 @@ BOOL CSceneScriptThread::scriptLoadSprite3D(SScriptEvent *event, s32 *result)
             if (flags & 1) {
                 this->direction->startSprite3D(event->variable[1].i);
             }
-            event->complete = TRUE;
             event->state++;
+            event->complete = TRUE;
         }
         break;
     }
@@ -664,78 +670,6 @@ BOOL CSceneScriptThread::scriptLoadSprite3D(SScriptEvent *event, s32 *result)
     }
     return event->complete != 0;
 }
-#else
-extern "C" asm void _ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl(void)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x80
-    mov r6, r0
-    mov r5, r1
-    ldr r0, [r6]
-    ldr r1, [r5, #0x10]
-    mov r4, r2
-    bl _ZN15CSceneDirection16getSprite3DFlagsEi
-    add r7, sp, #0
-    mov r8, r0
-    mov r0, r7
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    ldrsb r0, [r5, #0xb]
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C08
-    cmp r0, #1
-    beq L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C58
-    b L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C88
-L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C08:
-    mov r0, r6
-    mov r1, r5
-    mov r2, r7
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r5, #4]
-    ldr r0, [r6, #0x150]
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C34
-    ldr r0, [r6, #0x15c]
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C88
-L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C34:
-    ldr r1, [sp]
-    str r1, [r5, #0x10]
-    ldr r0, [r6]
-    ldr r2, [sp, #4]
-    ldr r3, [sp, #8]
-    bl _ZN15CSceneDirection12loadSprite3DEiPKci
-    ldrsb r0, [r5, #0xb]
-    add r0, r0, #1
-    b L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C84
-L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C58:
-    tst r8, #4
-    bne L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C88
-    tst r8, #1
-    beq L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C74
-    ldr r0, [r6]
-    ldr r1, [r5, #0x10]
-    bl _ZN15CSceneDirection13startSprite3DEi
-L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C74:
-    ldrsb r1, [r5, #0xb]
-    mov r0, #1
-    strb r0, [r5, #0xa]
-    add r0, r1, #1
-L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C84:
-    strb r0, [r5, #0xb]
-L__ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl_02105C88:
-    cmp r4, #0
-    ldrnesb r0, [r5, #0xa]
-    strne r0, [r4]
-    ldrsb r0, [r5, #0xa]
-    cmp r0, #0
-    movne r0, #1
-    moveq r0, #0
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-}
-#endif
 
 BOOL CSceneScriptThread::scriptReleaseSprite3D(SScriptEvent *event, s32 *result)
 {
@@ -882,7 +816,7 @@ BOOL CSceneScriptThread::scriptLoadMapObject(SScriptEvent *event, s32 *result)
     return event->complete != 0;
 }
 #else
-extern "C" asm void _ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl(void)
+asm BOOL CSceneScriptThread::scriptLoadMapObject(SScriptEvent *event, s32 *result)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, lr}
     sub sp, sp, #0x90
@@ -1318,7 +1252,7 @@ BOOL CSceneScriptThread::scriptLoadItemMapObject(SScriptEvent *event, s32 *resul
     return event->complete != 0;
 }
 #else
-extern "C" asm void _ZN18CSceneScriptThread23scriptLoadItemMapObjectEP12SScriptEventPl(void)
+asm BOOL CSceneScriptThread::scriptLoadItemMapObject(SScriptEvent *event, s32 *result)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #0xe8
@@ -1576,5 +1510,674 @@ L__ZN18CSceneScriptThread23scriptLoadItemMapObjectEP12SScriptEventPl_02106C80:
     moveq r0, #0
     add sp, sp, #0xe8
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
+}
+#endif
+
+BOOL CSceneScriptThread::scriptPlaceMapObject(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0:
+        event->next = this->evaluateArguments(event, argv);
+        this->direction->placeMapObject(argv[0].i, argv[1].fx, argv[2].fx, argv[3].fx, argv[4].i);
+        event->state++;
+    case 1:
+        event->complete = TRUE;
+        event->state++;
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptSetMapObjectScale(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0:
+        event->next = this->evaluateArguments(event, argv);
+        event->variable[1].i = argv[0].i;
+        if (event->inst->argc >= 4) {
+            this->direction->setMapObjectScale(event->variable[1].i, argv[1].fx, argv[2].fx, argv[3].fx, 0);
+        } else {
+            this->direction->setMapObjectScale(event->variable[1].i, argv[1].fx, argv[1].fx, argv[1].fx, 0);
+        }
+        event->state++;
+    case 1:
+        event->complete = TRUE;
+        event->state++;
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptMoveCameraPos(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0: {
+        event->next = this->evaluateArguments(event, argv);
+        int axes;
+        switch (argv[0].i) {
+        case 1:
+            axes = 1;
+            break;
+        case 2:
+            axes = 2;
+            break;
+        case 3:
+            axes = 4;
+            break;
+        }
+        VecFx32 vec;
+        vec.x = argv[1].fx;
+        vec.y = argv[2].fx;
+        vec.z = argv[3].fx;
+        this->direction->moveCameraPos(vec, axes, argv[4].i, argv[5].i);
+        event->state++;
+    }
+    case 1:
+        if ((u16)(gCameraCtrl->getCurrentCamera()->blendFlags & 1) == 0) {
+            event->complete = TRUE;
+            event->state++;
+        }
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptMoveCameraTarget(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0: {
+        event->next = this->evaluateArguments(event, argv);
+        int axes;
+        switch (argv[0].i) {
+        case 1:
+            axes = 1;
+            break;
+        case 2:
+            axes = 2;
+            break;
+        case 3:
+            axes = 4;
+            break;
+        }
+        VecFx32 vec;
+        vec.x = argv[1].fx;
+        vec.y = argv[2].fx;
+        vec.z = argv[3].fx;
+        this->direction->moveCameraTarget(vec, axes, argv[4].i, argv[5].i);
+        event->state++;
+    }
+    case 1:
+        if ((u16)(gCameraCtrl->getCurrentCamera()->blendFlags & 2) == 0) {
+            event->complete = TRUE;
+            event->state++;
+        }
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptRotateCamera(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0: {
+        event->next = this->evaluateArguments(event, argv);
+        int axes;
+        switch (argv[0].i) {
+        case 1:
+            axes = 1;
+            break;
+        case 2:
+            axes = 2;
+            break;
+        case 3:
+            axes = 4;
+            break;
+        }
+        VecFx32 rot;
+        rot.x = FX_DEG_TO_IDX(argv[1].fx);
+        rot.y = FX_DEG_TO_IDX(argv[2].fx);
+        rot.z = FX_DEG_TO_IDX(argv[3].fx);
+        this->direction->rotateCamera(rot, axes, argv[4].i, argv[5].i);
+        event->state++;
+    }
+    case 1:
+        if ((u16)(gCameraCtrl->getCurrentCamera()->blendFlags & 4) == 0) {
+            event->complete = TRUE;
+            event->state++;
+        }
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptRotateCameraYaw(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0: {
+        event->next = this->evaluateArguments(event, argv);
+        int axes;
+        switch (argv[0].i) {
+        case 1:
+            axes = 1;
+            break;
+        case 2:
+            axes = 2;
+            break;
+        case 3:
+            axes = 4;
+            break;
+        }
+        VecFx32 *current = gCameraCtrl->getCurrentRotation();
+        VecFx32 rot;
+        rot.x = current->x;
+        rot.z = current->z;
+        rot.y = FX_DEG_TO_IDX(argv[1].fx);
+        this->direction->rotateCamera(rot, axes, argv[2].i, argv[3].i);
+        event->state++;
+    }
+    case 1:
+        if ((u16)(gCameraCtrl->getCurrentCamera()->blendFlags & 4) == 0) {
+            event->complete = TRUE;
+            event->state++;
+        }
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptSetCameraDistance(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0: {
+        event->next = this->evaluateArguments(event, argv);
+        int axes;
+        switch (argv[0].i) {
+        case 1:
+            axes = 1;
+            break;
+        case 2:
+            axes = 2;
+            break;
+        case 3:
+            axes = 4;
+            break;
+        }
+        this->direction->setCameraDistance(argv[1].fx, axes, argv[2].i, argv[3].i);
+        event->state++;
+    }
+    case 1:
+        if ((u16)(gCameraCtrl->getCurrentCamera()->blendFlags & 8) == 0) {
+            event->complete = TRUE;
+            event->state++;
+        }
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptMoveCameraTargetTo(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0: {
+        event->next = this->evaluateArguments(event, argv);
+        int axes;
+        switch (argv[0].i) {
+        case 1:
+            axes = 1;
+            break;
+        case 2:
+            axes = 2;
+            break;
+        case 3:
+            axes = 4;
+            break;
+        }
+        this->direction->moveCameraTargetTo(argv[1].fx, argv[2].fx, argv[3].fx, axes, argv[4].i, argv[5].i);
+        event->state++;
+        break;
+    }
+    case 1:
+        if ((u16)(gCameraCtrl->getCurrentCamera()->blendFlags & 2) == 0) {
+            event->complete = TRUE;
+            event->state++;
+        }
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptRestoreCamera(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0:
+        event->next = this->evaluateArguments(event, argv);
+        this->direction->restoreCamera();
+        event->state++;
+    case 1:
+        event->complete = TRUE;
+        event->state++;
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+#ifdef NONMATCHING
+BOOL CSceneScriptThread::scriptLoadMagicCamera(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0:
+        event->next = this->evaluateArguments(event, argv);
+        if (this->skip) {
+            break;
+        }
+        this->direction->loadMagicCamera(this->resolveActCode(argv[0].i) * 100);
+        event->state++;
+        break;
+    case 1:
+        if (this->direction->isMagicCameraLoaded()) {
+            event->complete = TRUE;
+            event->state++;
+        }
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+#else
+asm BOOL CSceneScriptThread::scriptLoadMagicCamera(SScriptEvent *event, s32 *result)
+{
+    stmfd sp!, {r3, r4, r5, r6, r7, lr}
+    sub sp, sp, #0x80
+    add r7, sp, #0
+    mov r6, r0
+    mov r5, r1
+    mov r4, r2
+    mov r0, r7
+    mov r1, #0
+    mov r2, #0x80
+    bl MI_CpuFill8
+    ldrsb r0, [r5, #0xb]
+    cmp r0, #0
+    beq L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_0210769C
+    cmp r0, #1
+    beq L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076F0
+    b L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_02107710
+L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_0210769C:
+    mov r0, r6
+    mov r1, r5
+    mov r2, r7
+    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
+    str r0, [r5, #4]
+    ldr r0, [r6, #0x150]
+    cmp r0, #0
+    bne L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_02107710
+    ldr r2, [sp]
+    mov r0, #0x64
+    cmp r2, #0
+    beq L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076D0
+    b L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076D4
+L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076D0:
+    ldr r2, [r6, #0x13c]
+L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076D4:
+    mul r1, r2, r0
+    ldr r0, [r6]
+    bl _ZN15CSceneDirection15loadMagicCameraEi
+    ldrsb r0, [r5, #0xb]
+    add r0, r0, #1
+    strb r0, [r5, #0xb]
+    b L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_02107710
+L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076F0:
+    ldr r0, [r6]
+    bl _ZN15CSceneDirection19isMagicCameraLoadedEv
+    cmp r0, #0
+    ldrnesb r0, [r5, #0xb]
+    movne r1, #1
+    strneb r1, [r5, #0xa]
+    addne r0, r0, #1
+    strneb r0, [r5, #0xb]
+L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_02107710:
+    cmp r4, #0
+    ldrnesb r0, [r5, #0xa]
+    strne r0, [r4]
+    ldrsb r0, [r5, #0xa]
+    cmp r0, #0
+    movne r0, #1
+    moveq r0, #0
+    add sp, sp, #0x80
+    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+}
+#endif
+
+BOOL CSceneScriptThread::scriptPlayMagicCameraClip(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0:
+        event->next = this->evaluateArguments(event, argv);
+        if (this->skip) {
+            break;
+        }
+        this->direction->playMagicCameraClip(argv[0].c);
+        event->state++;
+    case 1:
+        if (this->direction->isMagicCameraClipDone()) {
+            event->complete = TRUE;
+            event->state++;
+        }
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptWaitMagicCameraClip(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0:
+        event->next = this->evaluateArguments(event, argv);
+        if (this->skip) {
+            break;
+        }
+        event->wait = TRUE;
+        event->state++;
+    case 1:
+        if (this->direction->isMagicCameraClipDone()) {
+            event->complete = TRUE;
+            event->state++;
+        }
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptResetFieldUnitsToIdle(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    event->next = this->evaluateArguments(event, argv);
+    gUtilGame->resetAllFieldUnitsToIdle();
+    event->state++;
+    event->complete = TRUE;
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptBeginCutscene(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0:
+        event->next = this->evaluateArguments(event, argv);
+        this->actCode = argv[0].i;
+        if (this->skip) {
+            break;
+        }
+        gWorldScale.scaleChar = gWorldScale.defaultScaleChar;
+        gWorldScale.scaleEffect = gWorldScale.defaultScaleEffect;
+        gWorldScale.scaleMap = gWorldScale.defaultScaleMap;
+        gWorldScale.scaleMapObject = gWorldScale.defaultScaleMapObject;
+        gWorldScale.scaleCamera = gWorldScale.defaultScaleCamera;
+        this->direction->loadStageMap(0, gCutsceneMapNodeName, 1);
+        this->direction->loadEncountHud();
+        this->direction->loadReplayHud();
+        event->state++;
+        break;
+    case 1:
+        if (this->direction->isStageMapLoaded(0)) {
+            event->state++;
+        }
+        break;
+    case 2:
+        if (this->direction->getStageMapFlags(0) & 2) {
+            event->complete = TRUE;
+            event->state++;
+        }
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptEndCutscene(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0:
+        event->next = this->evaluateArguments(event, argv);
+        this->direction->releaseStageMap(0);
+        this->direction->releaseMapObject(16);
+        gWorldScale.scaleChar = FX32_ONE;
+        gWorldScale.scaleEffect = FX32_ONE;
+        gWorldScale.scaleMap = FX32_ONE;
+        gWorldScale.scaleMapObject = FX32_ONE;
+        gWorldScale.scaleCamera = FX32_ONE;
+        this->direction->releaseEncountHud();
+        this->direction->releaseTpGauge();
+        this->direction->releaseReplayHud();
+        event->state++;
+    case 1:
+        event->complete = TRUE;
+        event->state++;
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptSetStageAtBall(SScriptEvent *event, s32 *result)
+{
+    VecFx32 pos;
+    pos.x = gBall.pos.x;
+    pos.y = gBall.pos.y;
+    pos.z = gBall.pos.z;
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0: {
+        event->next = this->evaluateArguments(event, argv);
+        if (pos.x < gFieldEnvData.fieldBounds[0] + FX32_CONST(8)) {
+            pos.x = gFieldEnvData.fieldBounds[0] + FX32_CONST(8);
+        }
+        if (pos.x > gFieldEnvData.fieldBounds[2] - FX32_CONST(8)) {
+            pos.x = gFieldEnvData.fieldBounds[2] - FX32_CONST(8);
+        }
+        if (pos.y < gFieldEnvData.fieldBounds[1] + FX32_CONST(8)) {
+            pos.y = gFieldEnvData.fieldBounds[1] + FX32_CONST(8);
+        }
+        if (pos.y > gFieldEnvData.fieldBounds[3] - FX32_CONST(8)) {
+            pos.y = gFieldEnvData.fieldBounds[3] - FX32_CONST(8);
+        }
+        if (this->skip) {
+            break;
+        }
+        u8 *packet = gUtilGame->getEventPacketData(0);
+        int unit = *(s16 *)(packet + 0x1c);
+        if (unit < 0) {
+            unit = *(s16 *)(packet + 0x1e);
+        }
+        this->direction->setStageMapAt(0, &pos, unit, argv[0].fx, argv[1].fx, argv[2].i);
+        event->state++;
+    }
+    case 1:
+        event->complete = TRUE;
+        event->state++;
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+BOOL CSceneScriptThread::scriptMoveStage(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0:
+        event->next = this->evaluateArguments(event, argv);
+        this->direction->moveStageMap(0, argv[4].i, -argv[0].fx, argv[1].fx, -argv[2].fx, 0, argv[3].fx);
+        event->state++;
+    case 1:
+        if (!event->wait || !(this->direction->getStageMapFlags(0) & 0x100)) {
+            event->complete = TRUE;
+            event->state++;
+        }
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+
+#ifdef NONMATCHING
+BOOL CSceneScriptThread::scriptSetStageDir(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable argv[32];
+    MI_CpuFill8(argv, 0, sizeof(argv));
+    switch (event->state) {
+    case 0:
+        event->next = this->evaluateArguments(event, argv);
+        this->direction->rotateStageMap(0, 0, FX_IDX_TO_DEG(DirectionToAngle((argv[0].i + 1) & 7)), 0, 0);
+        event->state++;
+    case 1:
+        event->complete = TRUE;
+        event->state++;
+        break;
+    }
+    if (result != NULL) {
+        *result = event->complete;
+    }
+    return event->complete != 0;
+}
+#else
+asm BOOL CSceneScriptThread::scriptSetStageDir(SScriptEvent *event, s32 *result)
+{
+    stmfd sp!, {r4, r5, r6, r7, r8, lr}
+    sub sp, sp, #0x88
+    add r8, sp, #8
+    mov r7, r0
+    mov r5, r2
+    mov r4, #0
+    mov r6, r1
+    mov r0, r8
+    mov r1, r4
+    mov r2, #0x80
+    bl MI_CpuFill8
+    ldrsb r0, [r6, #0xb]
+    cmp r0, #0
+    beq L__ZN18CSceneScriptThread17scriptSetStageDirEP12SScriptEventPl_02107DF8
+    cmp r0, #1
+    beq L__ZN18CSceneScriptThread17scriptSetStageDirEP12SScriptEventPl_02107E60
+    b L__ZN18CSceneScriptThread17scriptSetStageDirEP12SScriptEventPl_02107E74
+L__ZN18CSceneScriptThread17scriptSetStageDirEP12SScriptEventPl_02107DF8:
+    mov r0, r7
+    mov r1, r6
+    mov r2, r8
+    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
+    str r0, [r6, #4]
+    ldr r0, [sp, #8]
+    add r0, r0, #1
+    and r0, r0, #7
+    bl _Z16DirectionToAngleh
+    str r4, [sp]
+    mov r3, r0
+    mov r1, #0x1680000
+    str r4, [sp, #4]
+    ldr r0, [r7]
+    umull r2, r1, r3, r1
+    mla r1, r3, r4, r1
+    adds r2, r2, #0x80000
+    adc r1, r1, r4
+    mov r3, r2, lsr #0x14
+    orr r3, r3, r1, lsl #12
+    mov r1, r4
+    mov r2, r4
+    bl _ZN15CSceneDirection14rotateStageMapEillli
+    ldrsb r0, [r6, #0xb]
+    add r0, r0, #1
+    strb r0, [r6, #0xb]
+L__ZN18CSceneScriptThread17scriptSetStageDirEP12SScriptEventPl_02107E60:
+    ldrsb r0, [r6, #0xb]
+    mov r1, #1
+    strb r1, [r6, #0xa]
+    add r0, r0, #1
+    strb r0, [r6, #0xb]
+L__ZN18CSceneScriptThread17scriptSetStageDirEP12SScriptEventPl_02107E74:
+    cmp r5, #0
+    ldrnesb r0, [r6, #0xa]
+    strne r0, [r5]
+    ldrsb r0, [r6, #0xa]
+    cmp r0, #0
+    movne r0, #1
+    moveq r0, #0
+    add sp, sp, #0x88
+    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 }
 #endif

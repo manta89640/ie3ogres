@@ -50,7 +50,7 @@
 .public FUN_ov16_020fa838
 .public FUN_ov16_020fa8b8
 .public FUN_ov16_020fa504
-.public unk_0208F6F0
+.public gWorldScale
 .public VEC_Add
 .public FUN_ov16_020f794c
 .public _ZN11CCameraCtrl9setTargetE7VecFx32iil

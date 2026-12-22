@@ -44,7 +44,7 @@
 .public FUN_ov16_020edec4
 .public FUN_ov16_020edeb4
 .public FUN_ov16_020f7be0
-.public FUN_ov16_020f7bf4
+.public _ZN11CCameraCtrl16getCurrentCameraEv
 .public gCameraCtrl
 .public _ZN11C3DGameChar9isLoadingEv
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData

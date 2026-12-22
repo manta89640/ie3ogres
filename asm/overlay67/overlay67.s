@@ -4217,7 +4217,7 @@ _0211D980:
 	mov r0, r6
 	bl FUN_ov16_020f7be0
 	mov r0, r6
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	str r0, [r9, #0x1c8]
 	ldr r3, [r0, #0x24]
 	mov r1, r5

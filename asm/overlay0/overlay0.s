@@ -4087,7 +4087,7 @@ FUN_ov0_020c0238: ; 0x020C0238
 	beq _020C0298
 	ldr r0, _020C03B0 ; =gCameraCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	add r3, sp, #0
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
@@ -4109,7 +4109,7 @@ _020C0298:
 	strb r4, [r5, #0x99]
 	strb r4, [r5, #0x98]
 	ldr r0, [r0]
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	ldrh r0, [r0, #0x3a]
 	add sp, sp, #0xc
 	and r0, r0, #4
@@ -4294,7 +4294,7 @@ FUN_ov0_020c0518: ; 0x020C0518
 	ldr r4, [r0]
 	mov r5, r2
 	mov r0, r4
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	add r3, sp, #0xc
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
@@ -4361,7 +4361,7 @@ FUN_ov0_020c05fc: ; 0x020C05FC
 	ldr r0, [r3]
 	mov r5, r1
 	mov r4, r2
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	add r3, sp, #0
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
@@ -4412,7 +4412,7 @@ FUN_ov0_020c06ac: ; 0x020C06AC
 	ldr r4, [r0]
 	mov r5, r2
 	mov r0, r4
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	add r3, sp, #0xc
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
@@ -5070,7 +5070,7 @@ _020C1028:
 	stmia r2!, {r0, r1}
 	str r0, [r2]
 	mov r0, r10
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	ldr r1, [r0, #4]
 	cmp r1, #0
 	beq _020C109C
@@ -10753,7 +10753,7 @@ _020C60C4:
 	bl FUN_ov16_020f7c44
 	mov r11, r0
 	mov r0, r7
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	ldr r1, [r8, #0xa0]
 	ldrsh r3, [r9, #0x22]
 	add r1, r1, #0x164
@@ -17675,7 +17675,7 @@ _020CC140:
 	ldrh r1, [r12]
 	ldr r0, [r0]
 	strh r1, [r2]
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	add r3, sp, #0xc
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
@@ -18160,7 +18160,7 @@ FUN_ov0_020cc844: ; 0x020CC844
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, _020CC928 ; =gCameraCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	mov r1, r0
 	add r0, r7, #0x420
 	add r0, r0, #0x1000

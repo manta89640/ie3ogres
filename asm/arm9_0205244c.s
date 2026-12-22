@@ -710,7 +710,7 @@ _02052CAC:
 	bl FUN_020524f4
 	mov r0, r11
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02052DC4: .word unk_0208F6F0
+_02052DC4: .word gWorldScale
 	arm_func_end FUN_02052c70
 
 	arm_func_start FUN_02052dc8

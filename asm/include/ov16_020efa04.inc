@@ -30,7 +30,7 @@
 .public gPlayEventCount
 .public FX_Div
 .public _s32_div_f
-.public unk_0208F6F0
+.public gWorldScale
 .public gFieldEnvData
 .public _ZN4Unit13isStatusFlag2Ev
 .public _ZN4Unit10isHomeSideEv

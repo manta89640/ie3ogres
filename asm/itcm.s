@@ -2741,7 +2741,7 @@ _01FFAC44: .word gBall
 _01FFAC48: .word gPlayScreenCtx
 _01FFAC4C: .word gFieldEnvData
 _01FFAC50: .word gFieldEnvShootLines
-_01FFAC54: .word unk_0208F6F0
+_01FFAC54: .word gWorldScale
 _01FFAC58: .word gMatchPhysicsConsts
 _01FFAC5C: .word gPkDebugEnable
 	arm_func_end _ZN9CUtilGame14initMatchStateEv

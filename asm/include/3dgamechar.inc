@@ -36,7 +36,7 @@
 .public FUN_ov16_020fbf60
 .public FUN_ov16_020fbe94
 .public FUN_ov16_020fbee8
-.public unk_0208F6F0
+.public gWorldScale
 .public _ZN7Archive22GetCharacterMotionPathEP4UnitiPcS2_
 .public _ZN7Archive31GetCharacterMotionSizeAndOffsetEPviiPlPm
 .public FUN_ov16_020fb94c

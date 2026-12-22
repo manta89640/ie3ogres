@@ -989,7 +989,7 @@ FUN_ov56_0211acac: ; 0x0211ACAC
 	mov r5, #0
 	bl FUN_ov16_020f7be0
 	mov r0, r4
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	add r2, r6, #0x1000
 	str r0, [r2, #0x30c]
 	ldr r1, [r0, #0x24]

@@ -889,7 +889,7 @@ _0205D510:
 	bl NNS_G3dGlbFlushP
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0205D568: .word unk_0208F6F0
+_0205D568: .word gWorldScale
 	arm_func_end FUN_0205d420
 
 	arm_func_start FUN_0205d56c
@@ -1023,7 +1023,7 @@ _0205D6D4:
 	add sp, sp, #0x84
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0205D72C: .word unk_02090B1C
-_0205D730: .word unk_0208F6F0
+_0205D730: .word gWorldScale
 	arm_func_end FUN_0205d630
 
 	arm_func_start FUN_0205d734
@@ -1140,7 +1140,7 @@ _0205D8D4:
 	mov r0, r5
 	add sp, sp, #0x9c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-_0205D8E0: .word unk_0208F6F0
+_0205D8E0: .word gWorldScale
 	arm_func_end FUN_0205d734
 
 	arm_func_start FUN_0205d8e4

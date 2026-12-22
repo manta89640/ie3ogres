@@ -89,24 +89,24 @@
 .public _ZN18CSceneScriptThread25scriptLoadMapObjectMotionEP12SScriptEventPl
 .public _ZN18CSceneScriptThread23scriptPlayMapObjectClipEP12SScriptEventPl
 .public _ZN18CSceneScriptThread23scriptWaitMapObjectClipEP12SScriptEventPl
-.public FUN_ov16_02106cd0
-.public FUN_ov16_02106d8c
-.public FUN_ov16_02106e74
-.public FUN_ov16_02106f94
-.public FUN_ov16_021070b4
-.public FUN_ov16_02107254
-.public FUN_ov16_021073ac
-.public FUN_ov16_021074ac
-.public FUN_ov16_021075bc
-.public FUN_ov16_0210765c
-.public FUN_ov16_02107734
-.public FUN_ov16_021077f0
-.public FUN_ov16_021078a8
-.public FUN_ov16_0210792c
-.public FUN_ov16_02107a68
-.public FUN_ov16_02107b54
-.public FUN_ov16_02107cc4
-.public FUN_ov16_02107db4
+.public _ZN18CSceneScriptThread20scriptPlaceMapObjectEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptSetMapObjectScaleEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptMoveCameraPosEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptMoveCameraTargetEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptRotateCameraEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptRotateCameraYawEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptSetCameraDistanceEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptMoveCameraTargetToEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptRestoreCameraEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptPlayMagicCameraClipEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptWaitMagicCameraClipEP12SScriptEventPl
+.public _ZN18CSceneScriptThread27scriptResetFieldUnitsToIdleEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptBeginCutsceneEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptEndCutsceneEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptSetStageAtBallEP12SScriptEventPl
+.public _ZN18CSceneScriptThread15scriptMoveStageEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptSetStageDirEP12SScriptEventPl
 .public FUN_ov16_02107e98
 .public FUN_ov16_021081fc
 .public FUN_ov16_021082c8
@@ -350,40 +350,40 @@
 .public gAllocator
 .public g3DPlaneCtrl
 .public g3DGameMapObject
-.public FUN_0203891c
-.public FUN_02038984
-.public FUN_020389d0
-.public FUN_ov16_020f7bf4
+.public _ZN15CSceneDirection14placeMapObjectEillli
+.public _ZN15CSceneDirection17setMapObjectScaleEillli
+.public _ZN15CSceneDirection13moveCameraPosE7VecFx32iii
+.public _ZN11CCameraCtrl16getCurrentCameraEv
 .public gCameraCtrl
-.public FUN_02038a30
-.public FUN_02038a9c
-.public FUN_ov16_020f7c34
-.public FUN_02038afc
-.public FUN_02038b30
-.public FUN_02038b9c
-.public FUN_02038cdc
-.public FUN_02038cf8
-.public FUN_02038d28
-.public FUN_02038d58
+.public _ZN15CSceneDirection16moveCameraTargetE7VecFx32iii
+.public _ZN15CSceneDirection12rotateCameraE7VecFx32iii
+.public _ZN11CCameraCtrl18getCurrentRotationEv
+.public _ZN15CSceneDirection17setCameraDistanceEliii
+.public _ZN15CSceneDirection18moveCameraTargetToEllliii
+.public _ZN15CSceneDirection13restoreCameraEv
+.public _ZN15CSceneDirection15loadMagicCameraEi
+.public _ZN15CSceneDirection19isMagicCameraLoadedEv
+.public _ZN15CSceneDirection19playMagicCameraClipEPKc
+.public _ZN15CSceneDirection21isMagicCameraClipDoneEv
 .public _ZN9CUtilGame24resetAllFieldUnitsToIdleEv
-.public FUN_0203533c
-.public FUN_020391a8
-.public FUN_0203a300
-.public FUN_02035498
-.public FUN_02035500
-.public unk_0208F6F0
-.public unk_0209A730
-.public FUN_02035448
-.public FUN_020397b4
-.public FUN_02039f08
-.public FUN_0203a47c
+.public _ZN15CSceneDirection12loadStageMapEiPci
+.public _ZN15CSceneDirection14loadEncountHudEv
+.public _ZN15CSceneDirection13loadReplayHudEv
+.public _ZN15CSceneDirection16isStageMapLoadedEi
+.public _ZN15CSceneDirection16getStageMapFlagsEi
+.public gWorldScale
+.public gCutsceneMapNodeName
+.public _ZN15CSceneDirection15releaseStageMapEi
+.public _ZN15CSceneDirection17releaseEncountHudEv
+.public _ZN15CSceneDirection14releaseTpGaugeEv
+.public _ZN15CSceneDirection16releaseReplayHudEv
 .public _ZN9CUtilGame18getEventPacketDataEi
-.public FUN_0203551c
+.public _ZN15CSceneDirection13setStageMapAtEiP7VecFx32illi
 .public gBall
 .public gFieldEnvData
-.public FUN_020355f8
+.public _ZN15CSceneDirection12moveStageMapEiilllil
 .public _Z16DirectionToAngleh
-.public FUN_02035758
+.public _ZN15CSceneDirection14rotateStageMapEillli
 .public FUN_02035988
 .public _Z14GetUserTeamIdxv
 .public _ZN9CUtilGame18findTeamGoalkeeperEi
@@ -5348,19 +5348,19 @@ ov16_02118A3C:
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptWaitMapObjectClipEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02106cd0
+	.word _ZN18CSceneScriptThread20scriptPlaceMapObjectEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210765c
+	.word _ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02107734
+	.word _ZN18CSceneScriptThread25scriptPlayMagicCameraClipEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021077f0
+	.word _ZN18CSceneScriptThread25scriptWaitMagicCameraClipEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210792c
+	.word _ZN18CSceneScriptThread19scriptBeginCutsceneEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02107b54
+	.word _ZN18CSceneScriptThread20scriptSetStageAtBallEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02107a68
+	.word _ZN18CSceneScriptThread17scriptEndCutsceneEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_021081fc
 	.word 0
@@ -5402,15 +5402,15 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov131_02145110
 	.word 0
-	.word FUN_ov16_02106e74
+	.word _ZN18CSceneScriptThread19scriptMoveCameraPosEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02106f94
+	.word _ZN18CSceneScriptThread22scriptMoveCameraTargetEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021070b4
+	.word _ZN18CSceneScriptThread18scriptRotateCameraEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021073ac
+	.word _ZN18CSceneScriptThread23scriptSetCameraDistanceEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021074ac
+	.word _ZN18CSceneScriptThread24scriptMoveCameraTargetToEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_0214473c
 	.word 0
@@ -5434,17 +5434,17 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov16_021011a4
 	.word 0
-	.word FUN_ov16_02107cc4
+	.word _ZN18CSceneScriptThread15scriptMoveStageEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021075bc
+	.word _ZN18CSceneScriptThread19scriptRestoreCameraEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02107254
+	.word _ZN18CSceneScriptThread21scriptRotateCameraYawEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02107db4
+	.word _ZN18CSceneScriptThread17scriptSetStageDirEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_02103e68
 	.word 0
-	.word FUN_ov16_021078a8
+	.word _ZN18CSceneScriptThread27scriptResetFieldUnitsToIdleEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_02108948
 	.word 0
@@ -5512,7 +5512,7 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov16_020fff34
 	.word 0
-	.word FUN_ov16_02106d8c
+	.word _ZN18CSceneScriptThread23scriptSetMapObjectScaleEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02143fb8
 	.word 0

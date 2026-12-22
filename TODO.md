@@ -84,3 +84,9 @@ there are many ways to contribute to this project:
 - `src/match/CUtilGameTacticsAndHelper.cpp` (`overlay132`): 44 of 85 functions under `NONMATCHING` (41/85 matched 100% in pure C++).
 
 - `src/match/CUtilGameScriptEvents.cpp` (`overlay132`): 79 of 79 match script event condition/command handlers under `NONMATCHING`. Completes 100% of `overlay132_tail.s` `.text`.
+
+- `src/script/CSceneScriptThreadStage.cpp` (overlay 16), six assembly fallbacks tested with `-DNONMATCHING`.
+  `scriptLoadBallMotion` and `scriptLoadMagicCamera` fold the act-code branch to a conditional load with either an inline if or switch (8 bytes short).
+  `scriptSetEffectMode` is four bytes short with the state switch. `scriptLoadMapObject` saves an extra register and runs four bytes long.
+  `scriptLoadItemMapObject` has the right length but different stack offsets and saved registers with local path buffers.
+  `scriptSetStageDir` matches the length with FX_IDX_TO_DEG but schedules the multiply before the stack stores.

@@ -10902,7 +10902,7 @@ _02123A6C:
 	mov r0, r5
 	bl FUN_ov16_020f7be0
 	mov r0, r5
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	add r1, r6, #0x2000
 	str r0, [r1, #0xc0]
 	ldr r2, [r0, #0x24]

@@ -31,7 +31,7 @@
 .public gCameraCtrl
 .public gConfig
 .public unk_0208F978
-.public unk_0208F6F0
+.public gWorldScale
 .public unk_0208F988
 .public unk_0208F99C
 .public unk_0208F9B0

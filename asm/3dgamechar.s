@@ -762,7 +762,7 @@ _0205A958:
 	strb r2, [r1, #0xf]
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0205A9F4: .word unk_0208F6F0
+_0205A9F4: .word gWorldScale
 	arm_func_end FUN_0205a87c
 
 	arm_func_start FUN_0205a9f8

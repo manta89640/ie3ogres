@@ -531,7 +531,7 @@ _020F0064:
 	str r1, [r6, #8]
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020F00D0: .word unk_0208F6F0
+_020F00D0: .word gWorldScale
 _020F00D4: .word gFieldEnvData
 	arm_func_end FUN_ov16_020eff18
 

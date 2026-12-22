@@ -7,9 +7,9 @@
 .public FUN_02038600
 .public FUN_02038670
 .public FUN_02038bac
-.public FUN_020397b4
+.public _ZN15CSceneDirection17releaseEncountHudEv
 .public FUN_02039868
-.public FUN_02039f08
+.public _ZN15CSceneDirection14releaseTpGaugeEv
 .public FUN_0203a058
 .public FUN_0203a51c
 .public FUN_0203ab80
@@ -379,9 +379,9 @@ _020303F0:
 	mov r0, r4
 	bl FUN_02038600
 	mov r0, r4
-	bl FUN_020397b4
+	bl _ZN15CSceneDirection17releaseEncountHudEv
 	mov r0, r4
-	bl FUN_02039f08
+	bl _ZN15CSceneDirection14releaseTpGaugeEv
 	mov r0, r4
 	bl FUN_0203ad60
 	ldmfd sp!, {r4, pc}
@@ -518,9 +518,9 @@ _020305B8:
 	mov r0, r4
 	bl FUN_02038600
 	mov r0, r4
-	bl FUN_020397b4
+	bl _ZN15CSceneDirection17releaseEncountHudEv
 	mov r0, r4
-	bl FUN_02039f08
+	bl _ZN15CSceneDirection14releaseTpGaugeEv
 	mov r0, r4
 	bl FUN_0203ad60
 	ldr r0, _02030630 ; 0x02099EF0
@@ -5975,8 +5975,8 @@ _0203526C:
 _02035338: .word g3DPlaneCtrl
 	arm_func_end FUN_020350dc
 
-	arm_func_start FUN_0203533c
-FUN_0203533c: ; 0x0203533C
+	arm_func_start _ZN15CSceneDirection12loadStageMapEiPci
+_ZN15CSceneDirection12loadStageMapEiPci: ; 0x0203533C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	add r0, r0, #0xa70
@@ -6047,10 +6047,10 @@ _02035428:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _02035440: .word g3DGameMap
 _02035444: .word unk_0209A7F4
-	arm_func_end FUN_0203533c
+	arm_func_end _ZN15CSceneDirection12loadStageMapEiPci
 
-	arm_func_start FUN_02035448
-FUN_02035448: ; 0x02035448
+	arm_func_start _ZN15CSceneDirection15releaseStageMapEi
+_ZN15CSceneDirection15releaseStageMapEi: ; 0x02035448
 	stmfd sp!, {r4, lr}
 	add r0, r0, #0xa70
 	add r2, r0, #0x3000
@@ -6072,10 +6072,10 @@ _02035480:
 	bl MI_CpuFill8
 	ldmfd sp!, {r4, pc}
 _02035494: .word g3DGameMap
-	arm_func_end FUN_02035448
+	arm_func_end _ZN15CSceneDirection15releaseStageMapEi
 
-	arm_func_start FUN_02035498
-FUN_02035498: ; 0x02035498
+	arm_func_start _ZN15CSceneDirection16isStageMapLoadedEi
+_ZN15CSceneDirection16isStageMapLoadedEi: ; 0x02035498
 	stmfd sp!, {r3, r4, r5, lr}
 	add r0, r0, #0xa70
 	add r2, r0, #0x3000
@@ -6102,10 +6102,10 @@ FUN_02035498: ; 0x02035498
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
 _020354FC: .word g3DGameMap
-	arm_func_end FUN_02035498
+	arm_func_end _ZN15CSceneDirection16isStageMapLoadedEi
 
-	arm_func_start FUN_02035500
-FUN_02035500: ; 0x02035500
+	arm_func_start _ZN15CSceneDirection16getStageMapFlagsEi
+_ZN15CSceneDirection16getStageMapFlagsEi: ; 0x02035500
 	mov r2, #0x28
 	mla r0, r1, r2, r0
 	add r0, r0, #0x3a00
@@ -6113,10 +6113,10 @@ FUN_02035500: ; 0x02035500
 	tst r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_02035500
+	arm_func_end _ZN15CSceneDirection16getStageMapFlagsEi
 
-	arm_func_start FUN_0203551c
-FUN_0203551c: ; 0x0203551C
+	arm_func_start _ZN15CSceneDirection13setStageMapAtEiP7VecFx32illi
+_ZN15CSceneDirection13setStageMapAtEiP7VecFx32illi: ; 0x0203551C
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x14
 	add r0, r0, #0xa70
@@ -6173,10 +6173,10 @@ _02035590:
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _020355F0: .word gUtilGame
 _020355F4: .word g3DGameMap
-	arm_func_end FUN_0203551c
+	arm_func_end _ZN15CSceneDirection13setStageMapAtEiP7VecFx32illi
 
-	arm_func_start FUN_020355f8
-FUN_020355f8: ; 0x020355F8
+	arm_func_start _ZN15CSceneDirection12moveStageMapEiilllil
+_ZN15CSceneDirection12moveStageMapEiilllil: ; 0x020355F8
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x28
 	mov r4, #0x28
@@ -6268,10 +6268,10 @@ _020356E4:
 	add sp, sp, #0x28
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02035754: .word g3DGameMap
-	arm_func_end FUN_020355f8
+	arm_func_end _ZN15CSceneDirection12moveStageMapEiilllil
 
-	arm_func_start FUN_02035758
-FUN_02035758: ; 0x02035758
+	arm_func_start _ZN15CSceneDirection14rotateStageMapEillli
+_ZN15CSceneDirection14rotateStageMapEillli: ; 0x02035758
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x1c
 	mov r4, #0x28
@@ -6413,7 +6413,7 @@ _02035828:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _02035980: .word 0x0B60B60B
 _02035984: .word g3DGameMap
-	arm_func_end FUN_02035758
+	arm_func_end _ZN15CSceneDirection14rotateStageMapEillli
 
 	arm_func_start FUN_02035988
 FUN_02035988: ; 0x02035988

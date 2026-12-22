@@ -179,6 +179,24 @@ public:
     BOOL scriptPlayMapObjectClip(SScriptEvent *event, s32 *result);
     BOOL scriptWaitMapObjectClip(SScriptEvent *event, s32 *result);
     BOOL scriptLoadItemMapObject(SScriptEvent *event, s32 *result);
+    BOOL scriptPlaceMapObject(SScriptEvent *event, s32 *result);
+    BOOL scriptSetMapObjectScale(SScriptEvent *event, s32 *result);
+    BOOL scriptMoveCameraPos(SScriptEvent *event, s32 *result);
+    BOOL scriptMoveCameraTarget(SScriptEvent *event, s32 *result);
+    BOOL scriptRotateCamera(SScriptEvent *event, s32 *result);
+    BOOL scriptRotateCameraYaw(SScriptEvent *event, s32 *result);
+    BOOL scriptSetCameraDistance(SScriptEvent *event, s32 *result);
+    BOOL scriptMoveCameraTargetTo(SScriptEvent *event, s32 *result);
+    BOOL scriptRestoreCamera(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadMagicCamera(SScriptEvent *event, s32 *result);
+    BOOL scriptPlayMagicCameraClip(SScriptEvent *event, s32 *result);
+    BOOL scriptWaitMagicCameraClip(SScriptEvent *event, s32 *result);
+    BOOL scriptResetFieldUnitsToIdle(SScriptEvent *event, s32 *result);
+    BOOL scriptBeginCutscene(SScriptEvent *event, s32 *result);
+    BOOL scriptEndCutscene(SScriptEvent *event, s32 *result);
+    BOOL scriptSetStageAtBall(SScriptEvent *event, s32 *result);
+    BOOL scriptMoveStage(SScriptEvent *event, s32 *result);
+    BOOL scriptSetStageDir(SScriptEvent *event, s32 *result);
 
     CSceneDirection *direction;
     CSceneScriptManager *manager;

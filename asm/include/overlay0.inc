@@ -212,8 +212,8 @@
 .public FUN_0204556c
 .public g2DAdventureLogic
 .public FUN_02046360
-.public FUN_ov16_020f7c34
-.public FUN_ov16_020f7bf4
+.public _ZN11CCameraCtrl18getCurrentRotationEv
+.public _ZN11CCameraCtrl16getCurrentCameraEv
 .public FUN_ov16_020f7bb0
 .public FUN_02045a60
 .public FUN_02045a70
