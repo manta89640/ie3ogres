@@ -29,6 +29,19 @@ def test_freeze():
     z = panels[0]["t"][move.STOMP][2]
     near = panels[1]["t"][move.STOMP][2]-4*panels[1]["s"][move.STOMP][2]
     assert move.runner(move.STOMP)[2] < z+near*panels[0]["s"][move.STOMP][2] < move.runner(move.FLOP)[2]
+    far = panels[2]["t"][-1][2]+8*panels[2]["s"][-1][2]
+    assert move.runner(move.FRAMES-1)[2]+12 < z+far*panels[0]["s"][-1][2]
+
+
+def test_exit():
+    camera = api.motion_json(f"model/pac/cmr/cmr{move.ACT}00.pac/01.nsbca")["anims"][0]
+    eye = camera["joints"][1]["t"]
+    first = move.CUTS[-1][1]
+    distance = [dist(eye[f], move.runner(f)) for f in range(first, move.FRAMES)]
+    assert all(a < b for a, b in zip(distance, distance[1:]))
+    assert distance[-1] > 2.5*distance[0]
+    assert eye[-1][2] < move.runner(first)[2]
+    assert -400 < move.runner(0)[2] < 0 < move.runner(move.FRAMES-1)[2] < 400
 
 
 def check_floor(rig, joints):
@@ -44,20 +57,55 @@ def check_floor(rig, joints):
                 frame += move.SPEED
 
 
+def check_flick(rig, joints, ball):
+    parents, vertices = rig
+    boots = [v for v in vertices if any(i in (18, 21) for i, *_ in v)]
+    chains = {}
+    for vertex in boots:
+        for i, *_ in vertex:
+            chain = []
+            node = i
+            while node >= 0:
+                chain.append(node)
+                node = parents[node]
+            chains[i] = chain
+
+    for tick in range(8*(move.FRAMES-1)+1):
+        f, part = divmod(tick, 8)
+        next_frame = min(f+1, move.FRAMES-1)
+        u = part/8
+        center = lerp3(ball[f], ball[next_frame], u)
+        pose = [dict(t=[lerp3(j["t"][f], j["t"][next_frame], u)],
+                     r=[blend_rotation(j["r"][f], j["r"][next_frame], u)]) for j in joints]
+        for vertex in boots:
+            front = sum(w*world_point(pose, chains[i], 0, xyz)[2] for i, w, *xyz in vertex)
+            assert center[2]-front >= 2, (tick, front, center)
+        if tick == 8*move.FLICK:
+            toe = [world_point(pose, chains[i], 0, xyz) for v in boots for i, w, *xyz in v if i == 21 and w == 1]
+            assert min(dist(center, p) for p in toe) < 2.06
+
+
 def test_glide():
     for size in range(3):
         act = move.ACT+1 if size == 1 else move.ACT
         ball = api.motion_json(f"model/pac/bal_pac/bal{act}01.pac/02.nsbca")["anims"][0]["joints"][2]["t"]
         assert max(p[1] for p in ball[move.FLICK:move.CATCH]) > 24
-        assert max(p[1] for p in ball[move.POP:move.TOUCH]) > 26
-        assert ball[move.TOUCH][1] < 2.2
         motion = api.motion_json(f"model/char/pcm/pcm{move.ACT}0{size}.pac/02.nsbca")["anims"][0]
         assert motion["frames"] == 2*move.FRAMES
         waist = motion["joints"][2]
+        path = waist["t"][:move.FRAMES]
+        assert path[move.FLOP][2]-path[move.LAUNCH][2] > 40
+        assert all(b[2]-a[2] > 5 for a, b in zip(path[move.FLOP:], path[move.FLOP+1:]))
         defender = waist["t"][move.FRAMES:]
         assert defender[move.SLIP][1] < move.ICE_HEIGHT+4.5 < defender[move.SLIP-6][1]
+        catch_step = move.FRAMES+move.SLIP-3
+        lead = world_point(motion["joints"], (21, 20, 19, 2), catch_step)
+        trailing = world_point(motion["joints"], (18, 17, 16, 2), catch_step)
+        assert lead[1] > trailing[1]+2
+        assert max(p[1] for p in defender[move.SLIP:]) < move.ICE_HEIGHT+5
         rig = move.contact_vertices(size)
         check_floor(rig, motion["joints"])
+        check_flick(rig, motion["joints"], ball)
         for f in range(motion["frames"]):
             assert move.lowest_point(rig, motion["joints"], f) > move.ice_lift(f % move.FRAMES)
         for joint in motion["joints"]:
@@ -66,10 +114,10 @@ def test_glide():
                     # The trace of the relative rotation is 1 + 2 cos(angle).
                     assert sum(a*b for a, b in zip(joint["r"][f-1], joint["r"][f])) > 2
         assert waist["t"][move.PASS-4][2] < defender[move.PASS][2] < waist["t"][move.PASS+5][2]
-        for f in range(move.FLICK, move.TOUCH):
+        for f in range(move.FLICK, move.FRAMES):
             head = world_point(motion["joints"], (10, 3, 2), f, [0, 2, 0])
             assert dist(ball[f], head) > 5
-        for f in range(move.CATCH, move.POP):
+        for f in range(move.CATCH, move.FRAMES):
             assert waist["r"][f][5] > .95
             offset = 6.4 if size == 1 else 4.1
             assert abs(ball[f][1]-waist["t"][f][1]-offset) < .6
@@ -89,7 +137,7 @@ def test_formation():
     for bird in birds:
         for f, (pos, rot, scale) in enumerate(zip(bird["t"], bird["r"], bird["s"]), first):
             assert pos[1]+scale[0]*min(apply3(v, rot)[1] for v in vertices) >= move.ice_lift(f)
-    for f in range(78, 134):
+    for f in range(70, move.FRAMES):
         assert all(bird["s"][f-first][0] > .85 for bird in birds)
         points = [bird["t"][f-first] for bird in birds]
         x, _, z = move.runner(f)
@@ -104,5 +152,6 @@ def test_formation():
 if __name__ == "__main__":
     test_command()
     test_freeze()
+    test_exit()
     test_glide()
     test_formation()

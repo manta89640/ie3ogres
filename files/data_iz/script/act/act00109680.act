@@ -67,8 +67,11 @@ function 1, 4097 {
             play_effect_clip 3, "01_ef", 2 &
             op_3048 "01_cm" &
         }
-        at_frame 10 {
+        at_frame 8 {
             play_se 2, 4 &
+        }
+        at_frame 16 {
+            play_se 2, 11 &
         }
         at_frame 18 {
             play_se 2, 5 &
@@ -84,17 +87,17 @@ function 1, 4097 {
             play_effect_clip 3, "02_ef", 2 &
             op_3048 "02_cm" &
         }
-        at_frame 10 {
+        at_frame 6 {
             play_se 2, 6 &
             play_se 2, 7 &
         }
-        at_frame 19 {
+        at_frame 16 {
             play_se 2, 4 &
         }
-        at_frame 26 {
+        at_frame 22 {
             play_se 2, 8 &
         }
-        at_frame 35 {
+        at_frame 32 {
             play_se 2, 8 &
         }
     }
@@ -123,14 +126,20 @@ function 1, 4097 {
             op_3048 "04_cm" &
         }
         at_frame 5 {
+            play_se 2, 1 &
+        }
+        at_frame 13 {
             play_se 2, 9 &
         }
-        at_frame 24 {
+        at_frame 35 {
             op_3077 1 &
             play_se 2, 10 &
         }
-        at_frame 29 {
+        at_frame 43 {
             move_sprite 0, -104, 162, 20 &
+        }
+        at_frame 50 {
+            play_se 2, 7 &
         }
     }
     timeline 0 {
@@ -143,8 +152,8 @@ function 1, 4097 {
             play_effect_clip 3, "05_ef", 2 &
             op_3048 "05_cm" &
         }
-        at_frame 3 {
-            play_se 2, 7 &
+        at_frame 10 {
+            play_se 2, 5 &
         }
     }
     timeline 0 {
@@ -157,17 +166,8 @@ function 1, 4097 {
             play_effect_clip 3, "06_ef", 2 &
             op_3048 "06_cm" &
         }
-        at_frame 2 {
-            play_se 2, 11 &
-        }
-        at_frame 21 {
-            play_se 2, 1 &
-        }
-        at_frame 40 {
-            play_se 2, 4 &
-        }
-        at_frame 48 {
-            play_se 2, 1 &
+        at_frame 8 {
+            play_se 2, 7 &
         }
         at_frame L3 {
             fade_out 1, 10

@@ -28,14 +28,14 @@ def rink(m):
     for mat in anim["materials"]:
         alpha = mat["alpha"]
         if mat["name"] in ("c_16_1", "c_17_1", "c_18_2"):
-            values = [round(alpha["data"][key]*(1-smooth(span(f, 139, 157)))) if f >= m.STOMP else 0
+            values = [alpha["data"][key] if f >= m.STOMP else 0
                       for f, key in enumerate(keys)]
         else:
             values = [0]*m.FRAMES
         mat["alpha"] = dict(info=m.FRAMES, data=values)
-    joints = [dict(t=[[0, 0, 18]]*m.FRAMES, r=None, s=[source[0]["s"][0]]*m.FRAMES)]
+    joints = [dict(t=[[0, 0, m.START_Z+18]]*m.FRAMES, r=None, s=[source[0]["s"][0]]*m.FRAMES)]
     for panel in source[1:4]:
-        joints.append(dict(t=[[0, 1.5*(1-smooth(span(f, 139, 157))), panel["t"][k][2]] for f, k in enumerate(keys)], r=None,
+        joints.append(dict(t=[panel["t"][k] for k in keys], r=None,
                            s=[panel["s"][k] for k in keys]))
     joints.extend(dict(t=None, r=None, s=[[0, 0, 0]]*m.FRAMES) for _ in source[4:])
     m.pack("effect3d/eff", "eff", 1, [
@@ -55,18 +55,17 @@ def flock(m):
         for side in (-1, 1):
             bird = Track(f"penguin{len(birds)+1}", m.FRAMES)
             birds.append(bird)
-            start = 48+6*row+side
-            for f in range(start, 151):
+            start = m.FLOP+5*row+side
+            for f in range(start, m.FRAMES):
                 dive = span(f, start, start+14)
-                jump = span(f, 130+3*row, 151)
-                height = sin(pi*dive)*11+sin(pi*jump)*12
+                height = sin(pi*dive)*11
                 wave = sin(.28*f+row)
-                spread = 10*row+3+12*(1-dive)+15*jump
+                spread = 10*row+3+12*(1-dive)
                 pos = add3(m.runner(f), [side*(spread+.55*wave), height,
-                                           1-9*row-7*(1-dive)-23*jump])
-                angle = [80-36*sin(2*pi*dive)-22*jump, side*(16*(dive-1)+27*jump), side*5*wave]
+                                           1-9*row-7*(1-dive)])
+                angle = [80-36*sin(2*pi*dive), side*(16*(dive-1)), side*5*wave]
                 rot = euler(angle)
-                size = .88*smooth(dive*3)*(1-smooth(jump))
+                size = .88*smooth(dive*3)
                 pos[1] += .16-size*min(kit.apply3(v, rot)[1] for v in vertices)
                 bird.show(f, pos, rot, size)
             bird.finalize()
@@ -89,23 +88,23 @@ def spray(m, birds):
     for i, source in enumerate([None]+birds):
         trail = Track(f"skate{i}", m.FRAMES, 26)
         parts.append((trail, wake, ground_quad(-1, 1, 1, -1)))
-        for f in range(m.FLOP, m.POP+5):
+        for f in range(m.FLOP, m.FRAMES):
             pos = m.runner(f) if source is None else source.t[f]
             if source and (not source.vis[f] or pos[1]-m.ice_lift(f) > 4):
                 continue
-            length = 11+2*cos(.45*f+i)
+            length = 21+3*cos(.45*f+i)
             trail.show(f, [pos[0], m.ice_lift(f)+.34, pos[2]-length-2], kit.IDENTITY,
-                       [3 if i else 6, 1, length], 26*(1-smooth(span(f, m.POP, m.POP+5))))
+                       [3 if i else 6, 1, length], 26)
     for i in range(10):
         sparkle = Track(f"spray{i}", m.FRAMES, 30)
         parts.append((sparkle, star, billboard_quad(1, 1)))
-        for f in range(m.STOMP, 151):
+        for f in range(m.STOMP, m.FRAMES):
             age = (f+i*7)%13
             u = age/13
             side = (-1)**i
             if f < m.FLOP:
-                pos = [side*(2+3*i)*ease_out(span(f, 16, 29)), 1+6*sin(pi*u), (f-m.STOMP)*.7+i%4]
-            elif 106 <= f <= 116:
+                pos = [side*(2+3*i)*ease_out(span(f, 16, 29)), 1+6*sin(pi*u), m.START_Z+(f-m.STOMP)*.7+i%4]
+            elif m.SLIP-1 <= f <= m.SLIP+6:
                 pos = add3(m.opponent(f), [side*(3+8*u), 1+7*sin(pi*u), -3+i%4])
             else:
                 anchor = m.runner(f-age)

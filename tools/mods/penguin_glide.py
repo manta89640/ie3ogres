@@ -15,17 +15,20 @@ from nitro import api, author
 from nitro.author import euler, mul3
 
 SLOT, ACT, BANK = 499, 109680, "3D_9680"
-CUTS = [("00", 0, 24), ("01", 25, 42), ("02", 43, 67), ("03", 68, 94),
-        ("04", 95, 115), ("05", 116, 134), ("06", 135, 176)]
+CUTS = [("00", 0, 24), ("01", 25, 40), ("02", 41, 62), ("03", 63, 85),
+        ("04", 86, 118), ("05", 119, 134), ("06", 135, 173)]
 FRAMES = CUTS[-1][2]+1
 EFFECTS = {1: range(7), 2: range(2, 7), 3: range(7)}
-STOMP, FLICK, FLOP, CATCH, SLIP, PASS, POP, TOUCH = 17, 31, 49, 55, 110, 122, 136, 160
+STOMP, FLICK, LAUNCH, FLOP, CATCH = 17, 30, 35, 45, 51
+SKID, SLIP, PASS = 94, 108, 125
+GLIDE_SPEED = 5.15
+START_Z = -350
 SPEED = .625
 ICE_HEIGHT = 1.5*.96435546875
 
 
 def ice_lift(f):
-    return ICE_HEIGHT*smooth(span(f, 36, FLOP))*(1-smooth(span(f, 139, 157)))
+    return ICE_HEIGHT*smooth(span(f, LAUNCH, FLOP))
 
 
 def track(*keys):
@@ -35,60 +38,52 @@ def track(*keys):
 def runner(f):
     if f < STOMP:
         z = -1.55*(STOMP-f)
-    elif f < 34:
-        z = 2*span(f, STOMP, 34)
-    elif f < FLOP:
-        z = 2+23*span(f, 34, FLOP)**1.18
-    elif f < POP:
-        z = 25+2.45*(f-FLOP)
+    elif f < LAUNCH:
+        z = 2*span(f, STOMP, LAUNCH)
     else:
-        age = f-POP
-        z = 25+2.45*(POP-FLOP)+1.55*age+6*ease_out(age/14, 2)
-    return [8*smooth(span(f, 86, 118)), ice_lift(f), z]
+        # Push off over two keys, then carry the launch velocity across the ice.
+        age = f-LAUNCH
+        z = 2+GLIDE_SPEED*(age*age/4 if age < 2 else age-1)
+    return [19*smooth(span(f, 82, 116)), ice_lift(f), START_Z+z]
 
 
 def opponent(f):
-    skid = smooth(span(f, 97, 119))
-    return [-1-24*skid, ice_lift(f), runner(PASS)[2]+6*skid+1.4*max(0, 97-f)]
+    plant = min(0, f-SKID)
+    slip = smooth(span(f, SKID, SLIP+3))
+    coast = ease_out(span(f, SLIP, SLIP+14), 2)
+    return [-7-7*slip-3*coast, ice_lift(f), runner(PASS)[2]-1.4*plant-6*slip-3*coast]
 
 
 def ball(f, large=False):
     back = 12.35 if large else 6.85
+    toe = 8.69 if large else 8.56
     if f < FLICK:
         step = pi*f/9
-        return add3(runner(f), [-1.6, 2.1+abs(sin(step))*(1-smooth(span(f, 12, 18))),
-                                5+1.5*sin(step)*(1-smooth(span(f, 11, 17)))-2*pulse(f, 30, 6, 2)])
+        lead = lerp(11.85, toe, smooth(span(f, 4, STOMP)))
+        return add3(runner(f), [-1.9, 2.1+abs(sin(step))*(1-smooth(span(f, 12, 18))), lead])
     if f < CATCH:
         u = span(f, FLICK, CATCH)
         return add3(lerp3(runner(FLICK), runner(CATCH), u),
-                    [-1.6*(1-u), lerp(2.1, back, u)+89*u*(1-u), lerp(3, -1.35, u)+5*sin(pi*u)])
-    if f < POP:
-        return add3(runner(f), [.32*sin(f*.32), back+.5*pulse(f, CATCH+2, 2, 3), -1.35+.22*sin(f*.28)])
-    if f < TOUCH:
-        u = span(f, POP, TOUCH)
-        return add3(runner(f), [1.5*u, lerp(back, 2.1, u)+101*u*(1-u), -1.35+15*smooth(u)])
-    u = (f-TOUCH)/9
-    return add3(runner(f), [1.5*cos(pi*u), 2.1+1.45*abs(sin(pi*u)), 6+7.6*(1-smooth(u))+sin(pi*u)])
+                    [-1.9*(1-u), lerp(2.1, back, u)+89*u*(1-u), lerp(toe, -1.35, u)+2*sin(pi*u)])
+    return add3(runner(f), [.32*sin(f*.32), back+.5*pulse(f, CATCH+2, 2, 3), -1.35+.22*sin(f*.28)])
 
 
 def attacker(joints, height, size):
     low = [2.8, 5.95, 2.7][size]
     hip = track((11, height), (15, height+.3), (STOMP, height-2), (23, height-.4),
-                (30, height-1), (35, height-3), (40, height+3), (FLOP, low),
-                (52, low+.65), (CATCH, low), (POP, low), (143, height+2),
-                (149, height-2), (155, height))
-    for f in range(35, FLOP):
-        u = span(f, 35, FLOP)
-        hip[f] = lerp(height-3, low, u)+30*u*(1-u)
-    waist = track((12, 17), (17, 28), (24, 4), (32, -9), (36, 23), (44, 77),
-                  (FLOP, 91), (54, 88), (136, 88), (140, 71), (146, 26), (154, 16))
-    chest = track((34, 8), (43, -22), (FLOP, -9), (54, -19), (134, -19), (145, 6))
-    arms = track((12, -49), (19, -24), (30, -44), (36, -67), (43, 43),
-                 (FLOP, 12), (56, -24), (130, -24), (136, 8), (143, 36), (150, -45))
+                (30, height-1), (LAUNCH, height-3.5), (FLOP, low), (48, low+.6), (CATCH, low))
+    for f in range(LAUNCH, FLOP):
+        u = span(f, LAUNCH, FLOP)
+        hip[f] = lerp(height-3.5, low, u)+24*u*(1-u)
+    waist = track((12, 17), (17, 28), (24, 4), (31, -9), (LAUNCH, 35), (40, 82),
+                  (FLOP, 91), (CATCH, 88))
+    chest = track((32, 8), (35, 14), (40, -22), (FLOP, -9), (CATCH, -19))
+    arms = track((12, -49), (19, -24), (30, -44), (35, -72), (40, 54),
+                 (FLOP, 17), (52, -24))
     for f in range(FRAMES):
         pos = runner(f)
         pos[1] = hip[f]
-        glide = smooth(span(f, 43, 52))*(1-smooth(span(f, 130, 141)))
+        glide = smooth(span(f, 40, 49))
         joints["waist"]["t"][f] = pos
         joints["waist"]["r"][f] = euler([waist[f], 0, 2*glide*sin(f*.22)])
         joints["chest"]["r"][f] = euler([chest[f], 0, 0])
@@ -100,38 +95,59 @@ def attacker(joints, height, size):
             joints["arm2"+side]["r"][f] = euler([0, -sign*19, -sign*6])
             kick = 22+sign*10*sin(f*.42)
             joints["leg1"+side]["r"][f] = euler([5, 0, sign*6])
-            joints["leg2"+side]["r"][f] = euler([kick+42*pulse(f, 43, 7, 7), 0, 0])
+            joints["leg2"+side]["r"][f] = euler([kick+30*pulse(f, 39, 4, 6), 0, 0])
             joints["leg3"+side]["r"][f] = euler([31, 0, 0])
             lift = pulse(f, 14, 5, 3) if sign == 1 else pulse(f, 33, 5, 6)
-            reach = 4*pulse(f, 32, 6, 6) if sign == -1 else 0
-            planted = 1-smooth(span(f, 33, 41))+smooth(span(f, 139, 148))
+            scoop = pulse(f, FLICK, 4, 4) if sign == -1 and size == 2 else 0
+            reach = (4+.8*scoop)*pulse(f, 32, 6, 6) if sign == -1 else 0
+            planted = 1-smooth(span(f, 32, 38))
             ankle = min(1.85+lift*(2.4 if size == 2 else 3.5), hip[f]-3.6)
-            target = [pos[0]+sign*1.8, ankle, pos[2]+sign+reach]
+            target = [pos[0]+sign*1.8+.5*scoop, ankle, pos[2]+sign+reach]
             if planted:
-                kit.place_foot(joints, side, f, target, planted, IDENTITY)
+                kit.place_foot(joints, side, f, target, planted, author.axis(0, -11*scoop))
 
 
 def defender(joints, height):
-    fall = track((96, 16), (101, -18), (105, -42), (SLIP, -12), (114, -31), (123, -12))
-    hip = track((97, height), (102, height+1), (106, height-.5), (SLIP, 2.9),
-                (112, 4.1), (115, 2.9))
-    arms = track((94, -40), (100, 21), (106, 70), (SLIP, -18), (113, 8), (120, -62))
+    lean = track((90, 18), (SKID, 25), (99, 6), (105, -42), (SLIP, -34),
+                 (111, 4), (116, -17), (124, -10))
+    hip = track((90, height), (SKID, height-1.6), (99, height-.5), (SLIP, 2.9),
+                (110, 3.55), (114, 2.9))
+    for f in range(99, SLIP):
+        hip[f] = lerp(height-.5, 2.9, span(f, 99, SLIP)**2)
     for f in range(FRAMES):
         pos = opponent(f)
         pos[1] = hip[f]
         joints["waist"]["t"][f] = pos
-        joints["waist"]["r"][f] = mul3(euler([fall[f], 0, 13*pulse(f, 102, 6, 9)]), yaw(180))
-        joints["head"]["r"][f] = euler([11-fall[f]+25*pulse(f, SLIP, 2, 4),
-                                        -63*smooth(span(f, 112, 131)), 0])
-        for side, sign in (("L", 1), ("R", -1)):
-            flail = pulse(f, 104, 9, 11)*sign
-            joints["arm1"+side]["r"][f] = euler([0, -sign*(9+flail*45*cos(f)),
-                                                  sign*(arms[f]+flail*30*sin(f))])
-            joints["arm2"+side]["r"][f] = euler([0, -sign*22, 0])
-            slip = smooth(span(f, 96+sign*2, 107))
-            pitch = -103-34*pulse(f, 108+sign*2, 5, 8)
-            joints["leg1"+side]["r"][f] = euler([lerp(-32, pitch, slip)-fall[f], -sign*14, 0])
-            joints["leg2"+side]["r"][f] = euler([lerp(51, 24, slip), 0, 0])
+        joints["waist"]["r"][f] = euler([lean[f], 0, 10*pulse(f, 102, 7, 9)])
+        joints["chest"]["r"][f] = euler([9*pulse(f, 110, 3, 7), 0, 0])
+        joints["head"]["r"][f] = euler([8-.7*lean[f]+21*pulse(f, 110, 3, 6),
+                                        -64*smooth(span(f, 116, 132)), 0])
+    for side, sign in (("L", 1), ("R", -1)):
+        leading = side == "R"
+        knee = track((90, 43), (SKID, 51), (99, 10 if leading else 68), (105, 14 if leading else 53),
+                     (SLIP, 17 if leading else 62), (114, 21 if leading else 47), (123, 24 if leading else 40))
+        thigh = track((90, -27), (SKID, -31), (99, -51 if leading else -21),
+                      (105, -126 if leading else -87), (SLIP, -118 if leading else -129),
+                      (114, -107 if leading else -121), (120, -108 if leading else -118))
+        reach = track((90, -48), (SKID, -29), (100, 45 if leading else 14),
+                      (104, 66 if leading else 42), (SLIP, 7 if leading else -39),
+                      (112, -22 if leading else -64), (119, -63))
+        for f in range(FRAMES):
+            swing = pulse(f, 100 if leading else 103, 8, 6)
+            brace = smooth(span(f, 104, 113))
+            joints["arm1"+side]["r"][f] = euler([0, sign*(25*brace-30*swing), sign*reach[f]])
+            joints["arm2"+side]["r"][f] = euler([0, -sign*(17+22*swing), 0])
+            joints["leg1"+side]["r"][f] = euler([thigh[f]-lean[f], -sign*12, 0])
+            joints["leg2"+side]["r"][f] = euler([knee[f], 0, 0])
+            joints["leg3"+side]["r"][f] = euler([-12*pulse(f, 103, 8, 11), 0, 0])
+            planted = 1-smooth(span(f, SKID if leading else 98, 100 if leading else 104))
+            if planted:
+                pos = joints["waist"]["t"][f]
+                slide = smooth(span(f, SKID, 101))
+                target = [pos[0]+sign*2, 1.85, pos[2]-sign*1.5+slide*(5 if leading else .5)]
+                kit.place_foot(joints, side, f, target, planted, IDENTITY)
+    for f, rot in enumerate(joints["waist"]["r"]):
+        joints["waist"]["r"][f] = mul3(rot, yaw(180))
 
 
 def contact_vertices(size):
@@ -191,10 +207,10 @@ def players(size):
             defender(joints, height)
         for f in range(FRAMES):
             if pose == attacker:
-                weight = 1-smooth(span(f, 8, 15))+smooth(span(f, 146, 154))
+                weight = 1-smooth(span(f, 8, 15))
                 origin, turn = runner(f), IDENTITY
             else:
-                weight = 1-smooth(span(f, 92, 99))
+                weight = 1-smooth(span(f, 86, SKID))
                 origin, turn = opponent(f), yaw(180)
             if weight:
                 t, rotations = _sample_dribble_run(run, nodes, f/30, 0)
@@ -208,7 +224,7 @@ def players(size):
                 continue
             rotation = joint["r"]
             for f in range(1, FRAMES-1):
-                if (pose == attacker and (9 <= f <= 42 or 140 <= f <= 154)) or (pose == defender and 93 <= f <= 115):
+                if (pose == attacker and 9 <= f <= 42) or (pose == defender and 86 <= f <= 115):
                     middle = blend_rotation(rotation[f-1], rotation[f+1], .5)
                     rotation[f] = blend_rotation(rotation[f], middle, .5)
         ground_motion(joints, rig)
@@ -224,31 +240,34 @@ def camera(f):
     p = runner(f)
     if f < 25:
         u = smooth(span(f, 3, 19))
-        eye = add3(p, [11+7*u, 16-12*u, 33-14*u])
-        target = add3(p, [0, 15-11*u, 1])
+        eye = add3(p, [13+9*u, 16-12*u, 38-15*u])
+        target = add3(p, [0, 14-10*u, 4])
         return eye, add3(target, shake(f, STOMP, 1.8))
-    if f < 43:
-        u = span(f, 25, 42)
-        return add3(p, [-45-19*u, 5+12*u, 19-13*u]), add3(p, [0, 10+6*u, 6])
-    if f < 68:
-        u = smooth(span(f, 48, 67))
-        eye = add3(p, [-56+34*u, 18-8*u, 7+20*u])
-        focus = add3(p, [0, 5+10*(1-smooth(span(f, 48, 56))), 3])
-        return eye, add3(focus, shake(f, FLOP, 1.3))
-    if f < 95:
-        u = span(f, 68, 94)
+    if f < 41:
+        u = smooth(span(f, 30, 40))
+        eye = [-44-20*u, 6+10*u, START_Z+20+8*u]
+        target = [0, 10+5*u, START_Z+5+21*u]
+        return eye, add3(target, shake(f, LAUNCH+1, 1.35))
+    if f < 63:
+        u = smooth(span(f, FLOP, 62))
+        eye = add3(p, [-58+36*u, 17-9*u, 12+15*u])
+        focus = add3(p, [0, 5+10*(1-smooth(span(f, FLOP, CATCH))), 3+6*(1-u)])
+        return eye, add3(focus, shake(f, FLOP, 2.2))
+    if f < 86:
+        u = span(f, 63, 85)
         return add3(p, [6-12*u, 24+35*u, 56-25*u]), add3(p, [0, 2, -4])
-    if f < 116:
+    if f < 119:
         p = opponent(f)
-        u = smooth(span(f, 100, 111))
-        return add3(p, [17, 7+7*u, -41+6*u]), add3(add3(p, [0, 13-5*u, 0]), shake(f, SLIP, 2))
+        fall = smooth(span(f, 99, SLIP+2))
+        eye = add3(p, [-27+7*fall, 6+5*fall, -41+4*fall])
+        return eye, add3(add3(p, [0, 12-4*fall, -2]), shake(f, SLIP, 1.45))
     if f < 135:
-        u = span(f, 116, 134)
-        return add3(p, [46, 16+2*u, 29-24*u]), add3(p, [-8, 5, 5-12*u])
-    u = span(f, 135, 176)
-    swing = smooth(span(f, 147, 176))
-    eye = add3(p, [64-52*swing, 14-7*u, 19+28*swing])
-    return eye, add3(p, [0, 8+4*smooth(u*4)+5*pulse(f, 147, 9, 10), 5])
+        u = span(f, 119, 134)
+        pivot = lerp3(runner(PASS), p, .52)
+        return add3(pivot, [54, 16+6*u, 24-39*u]), add3(pivot, [-11, 5, -6+10*u])
+    u = span(f, 135, FRAMES-1)
+    eye = add3(runner(135), [9*(1-u), 23-12*u, -78+18*ease_out(u, 2)])
+    return eye, add3(p, [0, 3, -9])
 
 
 def pack(folder, prefix, slot, files, act=ACT):
@@ -270,7 +289,7 @@ def animate(folder, prefix, slot, ranges, joints, act=ACT):
 
 def motion():
     rig = "model/pac/cmr/cmr10002000.pac/00.nsbmd"
-    data = kit.camera_nsbca(kit.node_list(rig), CUTS, camera, lambda f: -6*pulse(f, 102, 7, 12), orient_eye=True)
+    data = kit.camera_nsbca(kit.node_list(rig), CUTS, camera, lambda f: 4*pulse(f, 102, 8, 9)-5*pulse(f, LAUNCH+2, 4, 4), orient_eye=True)
     pack("model/pac/cmr", "cmr", 0, [("00.nsbmd", (DATA/rig).read_bytes()), ("01.nsbca", data),
                                     ("02.ctb", clips("_cm"))])
     for size in range(3):
@@ -284,7 +303,7 @@ def ball_motion(act):
     joints = {n["name"]: dict(t=[n["t"]]*FRAMES, r=[n["r"]]*FRAMES) for n in nodes}
     spin = 0
     for f in range(FRAMES):
-        spin += 0 if CATCH <= f < POP else -19 if FLICK <= f < CATCH else 33
+        spin += 0 if f >= CATCH else -19 if FLICK <= f < CATCH else 33
         joints["waist"]["t"][f] = ball(f, act != ACT)
         joints["waist"]["r"][f] = euler([spin, 0, 0])
     animate("model/pac/bal_pac", "bal", 1, [(n+"_bl", a, b) for n, a, b in CUTS], list(joints.values()), act)
@@ -361,9 +380,9 @@ def script(ball_act=ACT):
         "setup_end &", 'set &L3, sub(op_4005("06_cm"), 12)', "fade_in 1 &")
     events = {10: ["move_sprite 0, 128, 162, 20 &"], SLIP: ["op_3077 1 &"], 113: ["move_sprite 0, -104, 162, 20 &"]}
     for f, cue in [(2, "step"), (10, "step"), (STOMP, "stamp"), (STOMP, "freeze"), (FLICK, "tap"),
-                   (36, "dive"), (FLOP, "flop"), (FLOP, "glide"), (CATCH, "tap"), (59, "chirp"),
-                   (65, "chirp"), (85, "glide"), (98, "skid"), (SLIP, "thud"), (118, "glide"),
-                   (POP, "spring"), (148, "step"), (TOUCH, "tap"), (165, "step")]:
+                   (LAUNCH, "spring"), (LAUNCH+1, "dive"), (FLOP, "flop"), (FLOP, "glide"),
+                   (CATCH, "tap"), (55, "chirp"), (61, "chirp"), (80, "glide"), (89, "step"),
+                   (SKID, "skid"), (SLIP, "thud"), (117, "glide"), (PASS, "dive"), (140, "glide")]:
         events.setdefault(f, []).append(f"play_se 2, {list(CUES).index(cue)+1} &")
     for n, first, last in CUTS:
         add("timeline 0 {", "    at_frame 0 {",
