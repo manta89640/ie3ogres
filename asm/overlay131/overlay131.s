@@ -25,10 +25,10 @@ _0213ACF8: .word ov131_0214C838
 	arm_func_start FUN_ov131_0213acfc
 FUN_ov131_0213acfc: ; 0x0213ACFC
 	ldr r0, _0213AD08 ; =0x020A0B00
-	ldr r12, _0213AD0C ; =FUN_02074748
+	ldr r12, _0213AD0C ; =_ZN11CLogicThink16SetMinnaSortTypeEP12st_save_userh
 	bx r12
 _0213AD08: .word gTeamTacticsTable
-_0213AD0C: .word FUN_02074748
+_0213AD0C: .word _ZN11CLogicThink16SetMinnaSortTypeEP12st_save_userh
 	arm_func_end FUN_ov131_0213acfc
 
 	arm_func_start FUN_ov131_0213ad10
@@ -7983,11 +7983,11 @@ FUN_ov131_02141b34: ; 0x02141B34
 	moveq r1, #1
 	cmp r1, #5
 	ldr r0, _02141B50 ; =0x020A0B00
-	ldr r12, _02141B54 ; =FUN_02074750
+	ldr r12, _02141B54 ; =_ZN11CLogicThink17SetPartyMemberMaxEP12st_save_userh
 	movhs r1, #4
 	bx r12
 _02141B50: .word gTeamTacticsTable
-_02141B54: .word FUN_02074750
+_02141B54: .word _ZN11CLogicThink17SetPartyMemberMaxEP12st_save_userh
 	arm_func_end FUN_ov131_02141b34
 
 	arm_func_start FUN_ov131_02141b58
@@ -14727,7 +14727,7 @@ FUN_ov131_021478c8: ; 0x021478C8
 	ldr r0, _02147940 ; =0x020A0B00
 	mov r1, r1, lsl #0x18
 	mov r1, r1, asr #0x18
-	bl FUN_0207478c
+	bl _ZN11CLogicThink14SetRpgTitleIdxEP12st_save_usera
 	cmp r5, #0
 	strne r4, [r5]
 	mov r0, #1

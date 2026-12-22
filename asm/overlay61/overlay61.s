@@ -551,7 +551,7 @@ FUN_ov61_0211a5e0: ; 0x0211A5E0
 	mov r4, r0
 	ldr r0, _0211A680 ; =0x020A0B00
 	mov r1, #0
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	ldr r1, [r4, #0x200]
 	ldr r0, _0211A684 ; =gRecordManager
 	bl FUN_02062888
@@ -4643,7 +4643,7 @@ FUN_ov61_0211dee4: ; 0x0211DEE4
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _0211DF40 ; =0x020A0B00
 	and r1, r4, #0xff
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x50]
 	ldr r0, [r0, #8]
@@ -5289,7 +5289,7 @@ FUN_ov61_0211e6d4: ; 0x0211E6D4
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _0211E730 ; =0x020A0B00
 	and r1, r4, #0xff
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x50]
 	ldr r0, [r0, #8]

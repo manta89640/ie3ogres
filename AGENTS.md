@@ -123,6 +123,9 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
    (names and comment length). All must pass before committing.
 
 ## mwcc facts learned so far
+- A two-int literal array declared inside a loop can produce two stack copies and an
+  8-byte .rodata initializer. In TaisenRouteLogic.cpp, a separate external array lost
+  the first copy and shifted the register allocation.
 See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - Functions are emitted in **source order**, one section per function.
 - Vtables use a key-function rule: a vtable is emitted (GLOBAL) in the TU that defines

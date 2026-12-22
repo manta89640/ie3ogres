@@ -139,7 +139,7 @@ _0211A0A0:
 	mov r5, #0
 	ldr r0, _0211A164 ; =0x020A0B00
 	mov r1, r5
-	bl FUN_02074764
+	bl _ZN11CLogicThink11SetPlayTimeEP12st_save_userm
 	ldr r4, _0211A16C ; =gRecordManager
 	mov r0, r4
 	bl FUN_020630e0

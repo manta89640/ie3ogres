@@ -1,7 +1,7 @@
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
 .public gTeamTacticsTable
-.public FUN_02074748
+.public _ZN11CLogicThink16SetMinnaSortTypeEP12st_save_userh
 .public gGameData
 .public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020edeb4
@@ -88,7 +88,7 @@
 .public _ZN4Unit8getLevelEv
 .public FUN_0204e01c
 .public unk_020A1540
-.public FUN_02074750
+.public _ZN11CLogicThink17SetPartyMemberMaxEP12st_save_userh
 .public _ZN4Unit8isActiveEv
 .public FUN_0204c420
 .public unk_020A0B40
@@ -215,7 +215,7 @@
 .public _Z17UnitSaveSetItemIdP12st_unit_saveit
 .public _ZN8CUnitMan7getUnitEi
 .public gUnitMan
-.public FUN_0207478c
+.public _ZN11CLogicThink14SetRpgTitleIdxEP12st_save_usera
 .public FUN_0204de70
 .public FUN_02045900
 .public FUN_ov0_020ccda4

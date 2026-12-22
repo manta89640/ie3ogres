@@ -1947,7 +1947,7 @@ _020BE474:
 	ldr r0, _020BE6DC ; =0x020A0B00
 	mov r1, r1, lsl #0x1d
 	mov r1, r1, lsr #0x1d
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	str r6, [r7, #0x90]
 	b _020BE5E0
 _020BE538:
@@ -1970,7 +1970,7 @@ _020BE538:
 	ldr r0, _020BE6DC ; =0x020A0B00
 	mov r1, r1, lsl #0x1a
 	mov r1, r1, lsr #0x1d
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	b _020BE5E0
 _020BE58C:
 	ldrb r0, [r4, #0x81]
@@ -17123,7 +17123,7 @@ FUN_ov4_020cb8e8: ; 0x020CB8E8
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _020CB944 ; =0x020A0B00
 	and r1, r4, #0xff
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x50]
 	ldr r0, [r0, #8]

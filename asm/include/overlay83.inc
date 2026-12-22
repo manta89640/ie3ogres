@@ -10,9 +10,9 @@
 .public FUN_ov1_020e5328
 .public gGameData
 .public _Z16IsWirelessBattlev
-.public FUN_02074758
+.public _ZN11CLogicThink19SetRouteBattleCountEP12st_save_usert
 .public _ZN9CUtilGame21isMatchStoppedOrEventEv
-.public FUN_020737fc
+.public _ZN11CLogicThink13getRouteMatchEv
 .public _Z17BuildPracticePathPcPKcii
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive10DeallocateEP9SFileData

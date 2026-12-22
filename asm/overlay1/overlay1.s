@@ -32398,7 +32398,7 @@ FUN_ov1_020d88e4: ; 0x020D88E4
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _020D8940 ; =0x020A0B00
 	and r1, r4, #0xff
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x50]
 	ldr r0, [r0, #8]

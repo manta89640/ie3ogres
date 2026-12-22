@@ -1921,7 +1921,7 @@ FUN_ov49_0211bd80: ; 0x0211BD80
 	bl _ZN9CRpgWorld15setScriptResultEii
 	ldr r5, _0211BDE8 ; =gLogicThink
 	mov r0, r5
-	bl FUN_020737fc
+	bl _ZN11CLogicThink13getRouteMatchEv
 	mov r1, r0
 	mov r0, r5
 	bl FUN_020727a8
@@ -1934,7 +1934,7 @@ FUN_ov49_0211bd80: ; 0x0211BD80
 	mov r1, r0, lsr #0x10
 	ldr r0, _0211BDF4 ; =0x020A0B00
 	movlo r1, r2
-	bl FUN_02074758
+	bl _ZN11CLogicThink19SetRouteBattleCountEP12st_save_usert
 	mov r0, #2
 	str r0, [r4, #0x1fc]
 	ldmfd sp!, {r3, r4, r5, pc}

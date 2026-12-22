@@ -53,9 +53,9 @@
 .public gRouteMatchState
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
-.public FUN_020737fc
+.public _ZN11CLogicThink13getRouteMatchEv
 .public FUN_020727a8
-.public FUN_02074758
+.public _ZN11CLogicThink19SetRouteBattleCountEP12st_save_usert
 .public unk_020A0B40
 .public gTeamTacticsTable
 .public _ZN12C3DPlaneCtrl9clearFlagEiit

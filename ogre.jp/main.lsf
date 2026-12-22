@@ -137,6 +137,10 @@ Static main
 	Object main.nef.p/asm_init_arm9_init_020876f8.s.o
 	Object main.nef.p/src_thread.cpp.o
 	Object main.nef.p/asm_arm9_0206f0b8.s.o
+	Object main.nef.p/src_TaisenRouteLogic.cpp.o
+	Object main.nef.p/asm_logic_match_settings.s.o
+	Object main.nef.p/src_TaisenRouteSave.cpp.o
+	Object main.nef.p/asm_logic_user_settings.s.o
 
 	# DSE library
 	Object main.nef.p/lib_DSE_asm_libDSE.s.o

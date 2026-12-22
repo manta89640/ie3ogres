@@ -529,7 +529,7 @@
 .public FUN_0204ba78
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public gRouteTeamState
-.public FUN_0207477c
+.public _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 .public FUN_ov61_0211a340
 .public gTeamTacticsTable
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType

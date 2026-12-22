@@ -19,7 +19,7 @@
 .public gAudioPlayer
 .public FUN_020620f8
 .public FUN_02062924
-.public FUN_0207477c
+.public _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 .public FUN_02062888
 .public gTeamTacticsTable
 .public FUN_ov16_020f2604

@@ -44,7 +44,7 @@
 .public MIi_CpuCopyFast
 .public unk_0209050C
 .public unk_02090528
-.public FUN_020748c8
+.public _ZN11CLogicThink23copyLogicRecordToBufferEPvm
 .public _ZN11AudioPlayer5sleepEm
 .public _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData
 .public unk_0208C444

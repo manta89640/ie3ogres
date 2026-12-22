@@ -2803,9 +2803,9 @@ _01FFAD00:
 	mov r6, #1
 	ldr r0, _01FFAE14 ; =0x020A0B00
 	mov r1, r6
-	bl FUN_02074580
+	bl _ZN11CLogicThink14SetNextRuleIdxEP12st_save_userh
 	mov r0, r4
-	bl FUN_02073d8c
+	bl _ZN14BattleRuleInfo17enableSpecialRuleEv
 	mov r0, r8
 	bl FUN_0206f19c
 	ldr r0, _01FFAE18 ; =0x0209BE4C

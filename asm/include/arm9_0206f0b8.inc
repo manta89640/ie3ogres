@@ -1,4 +1,4 @@
-.public unk_020912F8
+.public gLogicThinkVTable
 .public _ZdlPv
 .public _ZN7CConfig8getParamEPKc
 .public _ZN10CAllocator8allocateEm
@@ -133,7 +133,7 @@
 .public unk_020915D4
 .public unk_020915F0
 .public unk_0209160C
-.public unk_0208C50C
+.public gShootChainPath
 .public _ZN8CUnitMan7addUnitEsiti
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _ZN11CLogicThink13getTeamRosterEi

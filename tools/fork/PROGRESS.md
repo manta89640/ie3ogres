@@ -105,3 +105,4 @@
 | 2026-12-22 | overlay47/overlay47.s | Matched all seven node validation, route traversal, reward recruitment and page cursor methods. ROM, filesystem and SBIN passed. | decompile CMainAdventureScreenTaisenRoute.cpp |
 | 2026-12-22 | overlay16/scenescriptthread.s | Matched all three Taisen Route script handlers for route selection, unlock and S-rank counting. 3/3 checksums. | decompile TaisenRouteScript.cpp |
 | 2026-12-22 | overlay49/overlay49.s | Matched 11 rules screen methods for resource management, match selection and team setup. Assembly fallbacks for loadSprites and checkLineup. 3/3 checksums. | decompile CMainAdventureScreenTaisenRule.cpp |
+| 2026-12-22 | arm9_0206f0b8.s | Matched all ten route logic and user save functions including the condition checker, match accessors and battle counter. 3/3 checksums. | decompile TaisenRouteLogic.cpp |

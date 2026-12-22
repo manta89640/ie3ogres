@@ -590,3 +590,12 @@ Overlay 104 places its deleting and complete destructors after the final panel p
 `updateLate` first among the non-inline overrides makes its translation unit own the vtable and
 destructors. The inherited slots retain their base-class order. This lets the linker place an
 assembly update between the C++ initialization and closing methods without a manual vtable.
+
+## Local arrays in the route condition loop
+
+In `CLogicThink::meetsRouteCondition`, `int limits[] = { 35, 50 }` inside the
+player loop emits the original eight bytes in .rodata. MWCC hoists the reads
+and one pair of stores outside the loop, then stores the two limits again
+after the level query for the indexed lookup. Initializing the local array
+from two elements of an external array produced only one stack copy and
+changed the loop counter register. The literal initializer matches all 476 bytes.

@@ -228,7 +228,7 @@ FUN_ov83_0211a198: ; 0x0211A198
 	mov r1, r0, lsr #0x10
 	ldr r0, _0211A57C ; =0x020A0B00
 	movlo r1, r2
-	bl FUN_02074758
+	bl _ZN11CLogicThink19SetRouteBattleCountEP12st_save_usert
 _0211A1E4:
 	ldr r0, _0211A580 ; 0x02099EF0
 	ldr r0, [r0]
@@ -251,7 +251,7 @@ _0211A1E4:
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211A230:
 	ldr r0, _0211A588 ; =gLogicThink
-	bl FUN_020737fc
+	bl _ZN11CLogicThink13getRouteMatchEv
 	movs r5, r0
 	addeq sp, sp, #0xb8
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}

@@ -2890,7 +2890,7 @@ _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData: ; 0x0204C078
 	ldr r1, [sp, #0x10]
 	mov r0, r7
 	mov r2, r4
-	bl FUN_020748c8
+	bl _ZN11CLogicThink23copyLogicRecordToBufferEPvm
 	mov r1, r5
 	mov r2, r4
 	bl MI_CpuCopy8
@@ -2948,7 +2948,7 @@ _0204C168:
 	ldr r1, [sp, #0x10]
 	mov r0, r7
 	mov r2, r6
-	bl FUN_020748c8
+	bl _ZN11CLogicThink23copyLogicRecordToBufferEPvm
 	mov r1, r5
 	mov r2, r6
 	bl MI_CpuCopy8

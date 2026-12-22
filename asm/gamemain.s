@@ -707,13 +707,13 @@ FUN_0202afa0: ; 0x0202AFA0
 	ldr r2, [r1]
 	ldr r1, [r0, #0x4dc]
 	ldr r0, _0202AFC8 ; =0x020A0B00
-	ldr r12, _0202AFCC ; =FUN_02074764
+	ldr r12, _0202AFCC ; =_ZN11CLogicThink11SetPlayTimeEP12st_save_userm
 	add r1, r2, r1
 	bx r12
 _0202AFC0: .word gDeltaTime
 _0202AFC4: .word gGameData
 _0202AFC8: .word gTeamTacticsTable
-_0202AFCC: .word FUN_02074764
+_0202AFCC: .word _ZN11CLogicThink11SetPlayTimeEP12st_save_userm
 	arm_func_end FUN_0202afa0
 
 	arm_func_start FUN_0202afd0

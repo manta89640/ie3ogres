@@ -9,6 +9,7 @@ class CDistanceMap;
 
 typedef enum {
     UNIT_PARAM_ELEMENT = 15,
+    UNIT_PARAM_LEVEL = 37,
 } UnitParam;
 
 typedef struct {
@@ -214,6 +215,7 @@ public:
     int countActiveStarters(int teamIdx);
     BOOL meetsRouteCondition(u8 condition, Unit **members, int count);
     void setRouteMatch(u16 matchNo);
+    u16 getRouteMatch();
     int countInjuredTeamUnits(int teamIdx);
     u16 getTeamRosterUnitNo(int teamIdx, int posIdx);
     BOOL isWirelessBattleHost(void);
@@ -225,12 +227,19 @@ public:
     void equipUnitItemByNo(u16 unitNo, u16 itemId, int slot, BOOL flag);
     /* 0x02074854 */ u16 calcCRC16(void *data, u32 size);
 
-    /* 0x02074784 */ static void SetRightHand(st_save_user *saveUser, u8 rightHand);
-    /* 0x0207478c */ static void SetRpgTitleIdx(st_save_user *saveUser, s8 idx);
+    static void SetMinnaSortType(st_save_user *user, u8 sortType);
+    static void SetPartyMemberMax(st_save_user *user, u8 maximum);
+    static void SetRouteBattleCount(st_save_user *user, u16 count);
+    static void SetPlayTime(st_save_user *user, u32 frames);
+    static void SetSaveSlotIdx(st_save_user *user, u8 slot);
+    static void SetRightHand(st_save_user *saveUser, u8 rightHand);
+    static void SetRpgTitleIdx(st_save_user *saveUser, s8 idx);
 
     u8 headerDataA[0x2EC];
     BattleRuleInfo battleRuleInfo;
-    u8 headerDataB[0x484];
+    u8 headerDataB[0x478];
+    u16 routeMatchNo;
+    u8 matchSettings[10];
     SThinkActionData *actionTable;
     u8 tablePointers[0x18];
     SLogicThink_7EC *unk7EC;

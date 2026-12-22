@@ -158,7 +158,7 @@
 .public _Z21ResetMainGraphicsModev
 .public _Z21SetupMainGraphicsModei
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_0207477c
+.public _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 .public _ZN8Graphics15WhiteOutScreensEv
 .public _ZN8Graphics15BlackOutScreensEv
 .public _ZN11AudioPlayer12FUN_0202b838Eiii

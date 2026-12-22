@@ -54,7 +54,7 @@
 .public FUN_020747e0
 .public STD_CopyLString
 .public STD_GetStringLength
-.public FUN_02074764
+.public _ZN11CLogicThink11SetPlayTimeEP12st_save_userm
 .public FUN_020630e0
 .public _ZN17C2DAdventureLogic5resetEv
 .public FUN_0205ff0c
