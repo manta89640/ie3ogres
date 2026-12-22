@@ -116,7 +116,7 @@ BOOL MoviePlayer::playMovie(const char *name, SMovieInfo *movieInfo, BOOL hasNoS
     OS_CreateThread(&this->thread, &this->threadIntr, this, this->stack + MOVIE_STACK_SIZE, MOVIE_STACK_SIZE, 27);
 
     if ((this->flags & 0x200) == 0) {
-        gAudioPlayer.FUN_0202c4a0(0);
+        gAudioPlayer.stopBackgroundMusic(0);
     }
 
     this->flags |= 1;

@@ -114,7 +114,7 @@ public:
     void playBgmByName(int param1, char *param2, s32 param3);
     void stopBgm(int channel, s32 fade);
     void stopAllBgm(s32 fadeTime);
-    void FUN_0202c4a0(s32 param1);
+    void stopBackgroundMusic(s32 fadeFrames);
     void resumeSavedBgm(int channel, s32 fade);
     void resumeSavedTracks(s32 fadeTime);
     BOOL isCurrentTrackPlaying(int channel);

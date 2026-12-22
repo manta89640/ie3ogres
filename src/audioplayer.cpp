@@ -649,9 +649,9 @@ void AudioPlayer::stopAllBgm(s32 param1)
     }
 }
 
-void AudioPlayer::FUN_0202c4a0(s32 param1)
+void AudioPlayer::stopBackgroundMusic(s32 fadeFrames)
 {
-    this->stopAllBgm(param1);
+    this->stopAllBgm(fadeFrames);
 }
 
 void AudioPlayer::resumeSavedBgm(int channel, s32 fade)

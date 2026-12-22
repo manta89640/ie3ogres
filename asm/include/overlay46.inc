@@ -124,13 +124,13 @@
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public FUN_02072020
 .public unk_020A129F
-.public FUN_ov16_020ee4b4
+.public _ZN11CLogicThink10canAddItemEii
 .public _ZN11CLogicThink7addItemEii
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
-.public _ZN11AudioPlayer12FUN_0202c4a0El
+.public _ZN11AudioPlayer19stopBackgroundMusicEl
 .public _ZN11AudioPlayer10playStreamEiPKc
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN11STeamRoster9getUnitNoEi

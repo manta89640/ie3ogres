@@ -663,3 +663,9 @@ before writing the outgoing stack arguments. With propagation off, the inline
 `LoadRouteSheet` helper matches when it receives the plane controller as
 its first argument. Reading the global in the helper instead moves the load
 of the controller after the stores and changes register allocation.
+
+### Nested plane loops
+
+In `TaisenRouteMenuColors.cpp`, declaring both loop indices at function scope and disabling
+`opt_lifetimes` kept the plane index in r7 across the foreground and background loops.
+With loop-scoped indices the object had the right length but swapped the counter registers.

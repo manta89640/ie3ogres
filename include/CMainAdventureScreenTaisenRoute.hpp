@@ -58,6 +58,7 @@ private:
     void positionNodeIcons();
     void positionMapPlanes();
     void positionLinks();
+    int findDirectionalNeighbor(int direction);
     void updateCursor(int direction);
     void finishScroll();
     BOOL hasMarkedAccess(int index);
@@ -72,6 +73,11 @@ private:
     void handleButtonFocus(int id);
     void handleButtonPress(int id);
     void handleMapTouch(int id);
+    void buildMap(TaisenRoutePlaneGroup *group);
+    void buildConfirmation(TaisenRoutePlaneGroup *group, int sprite, s16 x, s16 y, s16 yesX, s16 yesY, s16 noX, s16 noY);
+    void buildRecruitDialog(TaisenRoutePlaneGroup *group, int sprite, s16 x, s16 y, s16 buttonX, s16 buttonY);
+    void buildNotice(TaisenRoutePlaneGroup *group, int sprite, s16 x, s16 y);
+    int getMenuGroup(int mode);
     void rebuildMenu(int mode);
     void updateMenuColors();
     BOOL updatePageTextures();

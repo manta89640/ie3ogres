@@ -7537,7 +7537,7 @@ FUN_ov46_021207e4: ; 0x021207E4
 	mov r0, r7
 	mov r1, r8
 	mov r2, r4
-	bl FUN_ov16_020ee4b4
+	bl _ZN11CLogicThink10canAddItemEii
 	cmp r0, #0
 	beq _02120884
 	mov r0, r7
@@ -7916,7 +7916,7 @@ _02120D70:
 	ldr r4, _02120DAC ; =gAudioPlayer
 	mov r1, #0x1e
 	mov r0, r4
-	bl _ZN11AudioPlayer12FUN_0202c4a0El
+	bl _ZN11AudioPlayer19stopBackgroundMusicEl
 	ldr r2, _02120DB0 ; =0x021216D4
 	mov r0, r4
 	mov r1, #0

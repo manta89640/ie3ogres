@@ -195,6 +195,7 @@ public:
     BOOL removeUnitFromTeam(int teamIdx, int unitNo);
     void compactTeamRoster(int teamIdx);
     void rebuildPartyUnits(void);
+    BOOL canAddItem(int itemId, int count);
     int addItem(int itemId, int count);
     int collectActiveTeamUnitNos(int teamIdx, u16 *out, int maxCount, int arg);
     int getUnitRosterPosition(u16 unitNo);

@@ -191,8 +191,8 @@ _0211C01C:
 _0211C02C: .word g3DPlaneCtrl
 	arm_func_end _ZN31CMainAdventureScreenTaisenRoute13positionLinksEv
 
-	arm_func_start TaisenRouteBuildMap
-TaisenRouteBuildMap: ; 0x0211C030
+	arm_func_start _ZN31CMainAdventureScreenTaisenRoute8buildMapEP21TaisenRoutePlaneGroup
+_ZN31CMainAdventureScreenTaisenRoute8buildMapEP21TaisenRoutePlaneGroup: ; 0x0211C030
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x24
 	mov r7, #0
@@ -867,4 +867,4 @@ _0211C9F8:
 _0211CA28: .word g3DPlaneCtrl
 _0211CA2C: .word gSprButtonCtrl
 _0211CA30: .word gUnitMan
-	arm_func_end TaisenRouteBuildMap
+	arm_func_end _ZN31CMainAdventureScreenTaisenRoute8buildMapEP21TaisenRoutePlaneGroup

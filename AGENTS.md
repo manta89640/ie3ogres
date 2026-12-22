@@ -217,6 +217,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
   path, async flag, offset and size into an inline helper under `opt_propagation off`.
   Reading the global inside the helper schedules the offset and size loads too late.
 
+- For nested plane loops with swapped counter registers, declare both indices at function scope and try
+  `#pragma opt_lifetimes off`. See `TaisenRouteMenuColors.cpp`.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

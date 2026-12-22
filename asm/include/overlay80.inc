@@ -52,7 +52,7 @@
 .public _ZN4Unit9isOnFieldEv
 .public _ZN4Unit8isActiveEv
 .public _s32_div_f
-.public FUN_ov16_020ee4b4
+.public _ZN11CLogicThink10canAddItemEii
 .public FUN_0204b2f4
 .public MI_CpuCopy8
 .public gRpgWorld

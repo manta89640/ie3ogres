@@ -521,8 +521,8 @@ FUN_ov16_020ee498: ; 0x020EE498
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov16_020ee498
 
-	arm_func_start FUN_ov16_020ee4b4
-FUN_ov16_020ee4b4: ; 0x020EE4B4
+	arm_func_start _ZN11CLogicThink10canAddItemEii
+_ZN11CLogicThink10canAddItemEii: ; 0x020EE4B4
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -541,7 +541,7 @@ FUN_ov16_020ee4b4: ; 0x020EE4B4
 _020EE4F0:
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_ov16_020ee4b4
+	arm_func_end _ZN11CLogicThink10canAddItemEii
 
 	arm_func_start FUN_ov16_020ee4f8
 FUN_ov16_020ee4f8: ; 0x020EE4F8

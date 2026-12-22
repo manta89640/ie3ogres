@@ -955,7 +955,7 @@ _0211AB8C:
 	ldrh r1, [r0, #0xa]
 	ldr r0, _0211ADDC ; =gLogicThink
 	mov r2, #1
-	bl FUN_ov16_020ee4b4
+	bl _ZN11CLogicThink10canAddItemEii
 	cmp r0, #0
 	add r0, r7, r9, lsl #1
 	beq _0211ABEC
@@ -8137,7 +8137,7 @@ _02121090:
 	ldrh r1, [r4, r2]
 	ldr r0, _021213D4 ; =gLogicThink
 	mov r2, #1
-	bl FUN_ov16_020ee4b4
+	bl _ZN11CLogicThink10canAddItemEii
 	cmp r0, #0
 	beq _021210F8
 	mov r3, r9, lsl #3
@@ -8175,7 +8175,7 @@ _02121118:
 	ldrh r1, [r0, #0xa]
 	mov r0, r4
 	mov r2, #1
-	bl FUN_ov16_020ee4b4
+	bl _ZN11CLogicThink10canAddItemEii
 	cmp r0, #0
 	add r0, r6, r9, lsl #1
 	beq _02121178
