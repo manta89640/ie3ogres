@@ -705,13 +705,13 @@ _0211A7D4:
 	cmp r0, #1
 	beq _0211A7F4
 	ldr r0, [r7, #0x20]
-	bl FUN_ov16_02110b0c
+	bl _ZN10CSprDialog13confirmChoiceEv
 	b _0211A804
 _0211A7F4:
 	ldr r0, _0211AA4C ; =gSprButtonCtrl
 	mov r1, #0xa
 	ldr r0, [r0]
-	bl FUN_ov16_0210efac
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 _0211A804:
 	ldr r0, [r7, #0xc]
 	cmp r0, #1
@@ -738,7 +738,7 @@ _0211A818:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211A85C:
 	ldr r0, [r7, #0x20]
-	bl FUN_ov16_02110b04
+	bl _ZN10CSprDialog9getChoiceEv
 	cmp r0, #1
 	beq _0211A878
 	cmp r0, #2
@@ -767,9 +767,9 @@ _0211A8B4:
 	ldr r0, [r7, #0x20]
 	mov r1, r5
 	mov r2, r4
-	bl FUN_ov16_02110a04
+	bl _ZN10CSprDialog12updateChoiceEii
 	ldr r0, [r7, #0x20]
-	bl FUN_ov16_02110b0c
+	bl _ZN10CSprDialog13confirmChoiceEv
 	ldr r0, _0211AA50 ; =gAudioPlayer
 	mov r1, #4
 	bl _ZN11AudioPlayer10playEffectEi
@@ -838,13 +838,13 @@ _0211A9BC:
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 _0211A9CC:
 	ldr r0, [r7, #0x20]
-	bl FUN_ov16_02110b04
+	bl _ZN10CSprDialog9getChoiceEv
 	cmp r0, #2
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, [r7, #0x20]
 	mov r1, #1
 	mov r2, #0
-	bl FUN_ov16_02110a04
+	bl _ZN10CSprDialog12updateChoiceEii
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211A9F0:
 	tst r6, #0x10
@@ -863,13 +863,13 @@ _0211AA14:
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 _0211AA24:
 	ldr r0, [r7, #0x20]
-	bl FUN_ov16_02110b04
+	bl _ZN10CSprDialog9getChoiceEv
 	cmp r0, #2
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, [r7, #0x20]
 	mov r1, #0
 	mov r2, #1
-	bl FUN_ov16_02110a04
+	bl _ZN10CSprDialog12updateChoiceEii
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211AA48: .word gSprAnimCtrl
 _0211AA4C: .word gSprButtonCtrl
@@ -889,7 +889,7 @@ FUN_ov40_0211aa54: ; 0x0211AA54
 	ldr r0, [r4, #0x20]
 	mov r1, #1
 	mov r2, #0
-	bl FUN_ov16_02110a04
+	bl _ZN10CSprDialog12updateChoiceEii
 	ldmfd sp!, {r4, pc}
 _0211AA88:
 	cmp r1, #3
@@ -897,7 +897,7 @@ _0211AA88:
 	ldr r0, [r4, #0x20]
 	mov r1, #0
 	mov r2, #1
-	bl FUN_ov16_02110a04
+	bl _ZN10CSprDialog12updateChoiceEii
 	ldmfd sp!, {r4, pc}
 _0211AAA4:
 	cmp r1, #6
@@ -935,7 +935,7 @@ FUN_ov40_0211aafc: ; 0x0211AAFC
 	mov r1, r5, lsl #0x10
 	ldr r0, [r4]
 	mov r1, r1, lsr #0x10
-	bl FUN_ov16_0210e7d0
+	bl _ZN14CSprButtonCtrl10findButtonEt
 	cmp r5, #1
 	cmpne r5, #0xa
 	cmpne r5, #2
@@ -1229,7 +1229,7 @@ FUN_ov40_0211af0c: ; 0x0211AF0C
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x20]
-	bl FUN_ov16_021109a0
+	bl _ZN10CSprDialog5closeEv
 	mov r0, r4
 	bl FUN_ov40_0211afe0
 	ldr r0, [r4, #0xc]
@@ -1311,16 +1311,16 @@ _0211B01C:
 	ldr r4, _0211B060 ; =gSprButtonCtrl
 	mov r1, #1
 	ldr r0, [r4]
-	bl FUN_ov16_0210eb3c
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r0, [r4]
 	mov r1, #4
-	bl FUN_ov16_0210eb3c
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r0, [r4]
 	mov r1, #2
-	bl FUN_ov16_0210eb3c
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r0, [r4]
 	mov r1, #3
-	bl FUN_ov16_0210eb3c
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211B05C: .word g3DPlaneCtrl
 _0211B060: .word gSprButtonCtrl
@@ -1459,22 +1459,22 @@ _0211B148:
 	mov r2, r6
 	mov r3, r11
 	add r0, r4, #0x3a
-	bl FUN_ov16_0210e6fc
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	mov r1, r11
 	mov r2, r11
 	mov r3, r11
 	add r0, r4, #0x3a
-	bl FUN_ov16_0210e720
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	mov r1, r11
 	mov r2, r6
 	add r0, r4, #0x3e
 	mov r3, r11
-	bl FUN_ov16_0210e6fc
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r4, #0x3e
 	mov r2, r6
 	mov r1, r11
 	mov r3, r11
-	bl FUN_ov16_0210e720
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 _0211B29C:
 	mov r4, #2
 	str r4, [sp]
@@ -1496,22 +1496,22 @@ _0211B29C:
 	mov r2, r5
 	mov r3, r6
 	add r0, r7, #0x3a
-	bl FUN_ov16_0210e6fc
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	mov r1, r6
 	mov r2, r4
 	mov r3, r6
 	add r0, r7, #0x3a
-	bl FUN_ov16_0210e720
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	mov r1, r6
 	mov r2, r5
 	mov r3, r6
 	add r0, r7, #0x3e
-	bl FUN_ov16_0210e6fc
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r7, #0x3e
 	mov r2, r9
 	mov r1, r6
 	mov r3, r6
-	bl FUN_ov16_0210e720
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211B334: .word g3DPlaneCtrl
@@ -2192,7 +2192,7 @@ _0211BC94:
 	ldr r0, [r0]
 	mov r1, r6
 	mov r2, #0xa
-	bl FUN_ov16_0210fbe8
+	bl _ZN14CSprButtonCtrl14addPlaneButtonEttii
 	movs r4, r0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	strb r5, [r4, #0x10]
@@ -2202,22 +2202,22 @@ _0211BC94:
 	mov r3, r5
 	add r0, r4, #0x3a
 	strh r6, [r4, #0xc]
-	bl FUN_ov16_0210e6fc
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	mov r1, r5
 	mov r2, r5
 	mov r3, r5
 	add r0, r4, #0x3a
-	bl FUN_ov16_0210e720
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	mov r1, r5
 	mov r2, r6
 	mov r3, r5
 	add r0, r4, #0x3e
-	bl FUN_ov16_0210e6fc
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r4, #0x3e
 	mov r2, r6
 	mov r1, r5
 	mov r3, r5
-	bl FUN_ov16_0210e720
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211BD8C: .word g3DPlaneCtrl
 _0211BD90: .word gSprButtonCtrl
@@ -2308,12 +2308,12 @@ FUN_ov40_0211be98: ; 0x0211BE98
 	sub sp, sp, #8
 	mov r4, r0
 	ldr r0, [r4, #0x20]
-	bl FUN_ov16_021105c0
+	bl _ZN10CSprDialog7releaseEv
 	mov r9, #0
 	ldr r0, [r4, #0x20]
 	ldr r2, [r4, #0xd4]
 	mov r1, r9
-	bl FUN_ov16_02110624
+	bl _ZN10CSprDialog14setPartGraphicEii
 	mov r8, #5
 	ldr r0, [r4, #0x20]
 	mov r6, #2
@@ -2325,7 +2325,7 @@ FUN_ov40_0211be98: ; 0x0211BE98
 	mov r1, r9
 	mov r2, r9
 	ldr r3, [r4, #0xd4]
-	bl FUN_ov16_021107a0
+	bl _ZN10CSprDialog16setButtonGraphicEiiiii
 	str r8, [sp]
 	str r5, [sp, #4]
 	ldr r0, [r4, #0x20]
@@ -2333,49 +2333,49 @@ FUN_ov40_0211be98: ; 0x0211BE98
 	mov r7, #1
 	mov r2, r7
 	ldr r3, [r4, #0xd4]
-	bl FUN_ov16_021107a0
+	bl _ZN10CSprDialog16setButtonGraphicEiiiii
 	mov r2, r6
 	str r9, [sp]
 	str r5, [sp, #4]
 	mov r1, r9
 	ldr r0, [r4, #0x20]
 	ldr r3, [r4, #0xd8]
-	bl FUN_ov16_021107a0
+	bl _ZN10CSprDialog16setButtonGraphicEiiiii
 	ldr r0, [r4, #0x20]
 	mov r6, #0xa0
 	mov r1, r6
-	bl FUN_ov16_02110864
+	bl _ZN10CSprDialog8setDepthEt
 	ldr r0, [r4, #0x20]
 	mov r1, #4
 	mov r2, r7
 	mov r3, r7
-	bl FUN_ov16_02110830
+	bl _ZN10CSprDialog10setButtonsEttt
 	ldr r0, [r4, #0x20]
 	mov r1, #0x1e
-	bl FUN_ov16_0211085c
+	bl _ZN10CSprDialog17setButtonPriorityEt
 	ldr r0, [r4, #0x20]
 	mov r5, #8
 	mov r1, r5
 	mov r2, #0x80
-	bl FUN_ov16_021108b4
+	bl _ZN10CSprDialog11setFramePosEss
 	mov r2, r6
 	ldr r0, [r4, #0x20]
 	mov r1, #0x60
-	bl FUN_ov16_021108d8
+	bl _ZN10CSprDialog18setSingleButtonPosEss
 	mov r2, r5
 	ldr r0, [r4, #0x20]
 	mov r1, #0xf
-	bl FUN_ov16_021108e4
+	bl _ZN10CSprDialog10setTextPosEii
 	mov r1, r8
 	ldr r0, [r4, #0x20]
 	mov r2, #3
-	bl FUN_ov16_021108f0
+	bl _ZN10CSprDialog14setTextTexSizeEii
 	str r7, [sp]
 	ldr r0, [r4, #0x20]
 	ldr r2, _0211BFC0 ; =0x0211CA28
 	mov r1, r7
 	mov r3, r7
-	bl FUN_ov16_02110938
+	bl _ZN10CSprDialog4openEiPcih
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211BFC0: .word ov40_0211CA28
@@ -2387,12 +2387,12 @@ FUN_ov40_0211bfc4: ; 0x0211BFC4
 	sub sp, sp, #8
 	mov r8, r0
 	ldr r0, [r8, #0x20]
-	bl FUN_ov16_021105c0
+	bl _ZN10CSprDialog7releaseEv
 	mov r7, #0
 	ldr r0, [r8, #0x20]
 	ldr r2, [r8, #0xd4]
 	mov r1, r7
-	bl FUN_ov16_02110624
+	bl _ZN10CSprDialog14setPartGraphicEii
 	mov r6, #3
 	mov r5, #1
 	str r6, [sp]
@@ -2402,82 +2402,82 @@ FUN_ov40_0211bfc4: ; 0x0211BFC4
 	ldr r3, [r8, #0xd4]
 	mov r1, r5
 	mov r2, r7
-	bl FUN_ov16_021107a0
+	bl _ZN10CSprDialog16setButtonGraphicEiiiii
 	stmia sp, {r7, r10}
 	ldr r0, [r8, #0x20]
 	ldr r3, [r8, #0xf8]
 	mov r1, r5
 	mov r2, r5
-	bl FUN_ov16_021107a0
+	bl _ZN10CSprDialog16setButtonGraphicEiiiii
 	stmia sp, {r5, r10}
 	mov r4, #2
 	ldr r0, [r8, #0x20]
 	ldr r3, [r8, #0xf8]
 	mov r1, r5
 	mov r2, r4
-	bl FUN_ov16_021107a0
+	bl _ZN10CSprDialog16setButtonGraphicEiiiii
 	mov r9, #4
 	stmia sp, {r9, r10}
 	ldr r0, [r8, #0x20]
 	ldr r3, [r8, #0xd4]
 	mov r1, r4
 	mov r2, r7
-	bl FUN_ov16_021107a0
+	bl _ZN10CSprDialog16setButtonGraphicEiiiii
 	stmia sp, {r4, r10}
 	ldr r0, [r8, #0x20]
 	ldr r3, [r8, #0xf8]
 	mov r1, r4
 	mov r2, r5
-	bl FUN_ov16_021107a0
+	bl _ZN10CSprDialog16setButtonGraphicEiiiii
 	stmia sp, {r6, r10}
 	ldr r0, [r8, #0x20]
 	ldr r3, [r8, #0xf8]
 	mov r1, r4
 	mov r2, r4
-	bl FUN_ov16_021107a0
+	bl _ZN10CSprDialog16setButtonGraphicEiiiii
 	mov r10, #0xa0
 	ldr r0, [r8, #0x20]
 	mov r1, r10
-	bl FUN_ov16_02110864
+	bl _ZN10CSprDialog8setDepthEt
 	ldr r0, [r8, #0x20]
 	mov r1, r9
 	mov r2, r4
 	mov r3, r6
-	bl FUN_ov16_02110830
+	bl _ZN10CSprDialog10setButtonsEttt
 	ldr r0, [r8, #0x20]
 	mov r1, #0x1e
-	bl FUN_ov16_0211085c
+	bl _ZN10CSprDialog17setButtonPriorityEt
 	mov r9, #8
 	ldr r0, [r8, #0x20]
 	mov r1, r9
 	mov r2, #0x80
-	bl FUN_ov16_021108b4
+	bl _ZN10CSprDialog11setFramePosEss
 	ldr r0, [r8, #0x20]
 	mov r1, #0x38
 	mov r2, r10
-	bl FUN_ov16_021108c0
+	bl _ZN10CSprDialog17setFirstButtonPosEss
 	ldr r0, [r8, #0x20]
 	mov r2, r10
 	mov r1, #0x98
-	bl FUN_ov16_021108cc
+	bl _ZN10CSprDialog18setSecondButtonPosEss
 	ldr r0, [r8, #0x20]
 	mov r2, r9
 	mov r1, #0xf
-	bl FUN_ov16_021108e4
+	bl _ZN10CSprDialog10setTextPosEii
 	ldr r0, [r8, #0x20]
 	mov r2, r6
 	mov r1, #5
-	bl FUN_ov16_021108f0
+	bl _ZN10CSprDialog14setTextTexSizeEii
 	str r5, [sp]
 	ldr r0, [r8, #0x20]
 	ldr r2, _0211C148 ; =0x0211CA50
 	mov r1, r4
 	mov r3, r5
-	bl FUN_ov16_02110938
+	bl _ZN10CSprDialog4openEiPcih
 	ldr r0, [r8, #0x20]
 	mov r1, r5
 	mov r2, r7
-	bl FUN_ov16_02110a04
+	bl _ZN10CSprDialog12updateChoiceEii
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211C148: .word ov40_0211CA50
@@ -2511,7 +2511,7 @@ FUN_ov40_0211c184: ; 0x0211C184
 	bl _Znwm
 	cmp r0, #0
 	beq _0211C1A0
-	bl FUN_ov16_02110558
+	bl _ZN10CSprDialogC1Ev
 _0211C1A0:
 	mov r5, #0
 	mov r4, #1

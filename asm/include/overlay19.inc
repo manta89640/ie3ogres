@@ -29,7 +29,7 @@
 .public _ZN11AudioPlayer15setEffectVolumeEt
 .public unk_020A1140
 .public gAudioPlayer
-.public FUN_ov16_0210e7d0
+.public _ZN14CSprButtonCtrl10findButtonEt
 .public FUN_ov16_0210e694
 .public gConfigPictureRequest
 .public _ZN14CScreenManager14getCurSceneSubEv
@@ -45,10 +45,10 @@
 .public FUN_ov16_0210eeec
 .public _ZN8Graphics16FadeScreensBlackEl
 .public DSE_SsdSetOutputMode
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public FUN_ov16_0210e68c
-.public FUN_ov16_0210e720
-.public FUN_ov16_0210e6fc
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 .public gSubScreen0
 .public GXS_LoadBG2Scr
 .public GXS_LoadBG1Scr

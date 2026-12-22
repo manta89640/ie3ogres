@@ -39,8 +39,8 @@
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public FUN_ov16_0210fc74
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public _ZN10C3DSprFile7releaseEi
@@ -52,7 +52,7 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public FUN_ov16_0210f48c
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public FUN_02046304
 .public _ZN11CPlayLoader15loadEventScriptEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType

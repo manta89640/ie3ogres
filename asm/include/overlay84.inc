@@ -56,11 +56,11 @@
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
 .public _ZN12C3DPlaneCtrl6setPosEiss
-.public FUN_ov16_0210fbe8
+.public _ZN14CSprButtonCtrl14addPlaneButtonEttii
 .public gSprButtonCtrl
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public _ZN12C3DPlaneCtrl15setPosAnchorAllEihh
 .public _Z19IsWirelessMatchModev
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
@@ -86,7 +86,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_ov16_0210f47c
 .public gAudioPlayer
-.public FUN_ov16_0210e7d0
+.public _ZN14CSprButtonCtrl10findButtonEt
 .public FUN_ov16_0210f48c
 .public FUN_ov16_0210e6f4
 .public FUN_ov16_0210e15c

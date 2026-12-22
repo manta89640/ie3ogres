@@ -181,7 +181,7 @@
 .public FUN_ov27_0211a060
 .public FUN_ov26_0211a060
 .public FUN_ov25_0211a5d0
-.public FUN_ov16_02110558
+.public _ZN10CSprDialogC1Ev
 .public FUN_ov24_0211acd8
 .public FUN_ov37_0211b2b0
 .public _ZN8CUnitManC1Ev
@@ -329,7 +329,7 @@
 .public unk_0209B13C
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN18CBgMenuRadioButton5resetEv
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public _ZN14CBgMenuManager11resetBoundsE12EngineSelect
 .public gSprButtonCtrl
 .public FUN_020467c0

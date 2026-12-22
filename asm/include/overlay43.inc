@@ -30,10 +30,10 @@
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public FUN_ov16_0210fc74
 .public g3DPlaneCtrl
-.public FUN_ov16_0210efac
-.public FUN_ov16_0210e7d0
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
+.public _ZN14CSprButtonCtrl11pressButtonEt
+.public _ZN14CSprButtonCtrl10findButtonEt
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f48c
 .public FUN_ov16_0210ecb8
@@ -98,7 +98,7 @@
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gSceneParams
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public FUN_02054070
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm
@@ -111,7 +111,7 @@
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public gFont12Manager
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public FUN_ov16_0210fd0c
 .public FUN_ov16_0210e674
 .public _ZN12C3DPlaneCtrl9clearFlagEiit

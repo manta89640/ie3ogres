@@ -6729,7 +6729,7 @@ FUN_ov80_0211fc74: ; 0x0211FC74
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, #3
-	bl FUN_ov16_0210eb3c
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	add r1, r4, #8
 	mov r0, r4
 	add r1, r1, #0x800

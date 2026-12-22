@@ -117,10 +117,10 @@
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl9setTexAllEih
-.public FUN_ov16_0210fbe8
+.public _ZN14CSprButtonCtrl14addPlaneButtonEttii
 .public FUN_ov16_0210e674
-.public FUN_ov16_0210fba4
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 .public _ZN11CLogicThink11recruitUnitEitihib
@@ -175,7 +175,7 @@
 .public unk_02099EA4
 .public sprintf
 .public STD_CopyString
-.public FUN_ov16_0210eab4
+.public _ZN14CSprButtonCtrl12removeButtonEt
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
@@ -186,10 +186,10 @@
 .public gKeysRepeated
 .public _s32_div_f
 .public FUN_ov16_0210fc74
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
-.public FUN_ov16_0210efac
-.public FUN_ov16_0210e7d0
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl11pressButtonEt
+.public _ZN14CSprButtonCtrl10findButtonEt
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public _ZN8CUnitManD1Ev

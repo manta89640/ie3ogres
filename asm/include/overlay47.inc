@@ -31,7 +31,7 @@
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN12C3DPlaneCtrl17convertTilesToTexEii8GXTexFmt
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public gSprButtonCtrl
 .public MI_CpuFill8
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
@@ -43,10 +43,10 @@
 .public VEC_Mag
 .public _ZN12C3DPlaneCtrl11setTexScaleEiiss
 .public _ZN12C3DPlaneCtrl11setRotationEiit
-.public FUN_ov16_0210fbe8
+.public _ZN14CSprButtonCtrl14addPlaneButtonEttii
 .public FUN_ov16_0210e674
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public _ZN8CUnitMan7hasUnitEti
 .public FUN_ov16_020f52f4
 .public gUnitMan
@@ -62,8 +62,8 @@
 .public gLogicThink
 .public _ZN8Graphics16FadeScreensBlackEl
 .public FUN_ov16_0210ee78
-.public FUN_ov16_0210e7d0
-.public FUN_ov16_0210efac
+.public _ZN14CSprButtonCtrl10findButtonEt
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public FUN_ov0_020cd110
 .public _ZN9CRpgWorld15setScriptResultEii
 .public FUN_ov0_020cd104

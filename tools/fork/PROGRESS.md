@@ -111,3 +111,4 @@
 | 2026-12-22 | CSceneScriptGameMode.cpp | Matched the mode request and optional slot 2 event load (0x4016), named the match record handler (0x4046). Verified the loader and mode transition together, 3/3. | decompile CPlayLoader.cpp |
 | 2026-12-22 | CSceneScriptMatchSetup.cpp | Matched apply_match_record, decoded 1,025 48-byte games.dat rows, named nine commands, round-tripped 1,200 changed scripts and kept map opcodes separate. Stock checks 3/3. | decompile CSceneScriptMatchSetup.cpp |
 | 2026-12-22 | CFontManager_2.cpp | Compiler-generated vtable, constructor and destructors, matching 8-bit texture glyph renderer. Three rasterizer fallbacks measured in TODO.md. Verified 3/3. | decompile CFontManager_2.cpp |
+| 2026-12-22 | CSprDialog.cpp | Matched 25 of 28 functions, including open/close, positioning, selection and confirmation. Named button graphics, rectangle and plane controls. Three fallbacks measured, stock checks 3/3. | decompile CSprDialog.cpp |

@@ -29,7 +29,6 @@ ie3ogre_asm += files(
     'overlay16/cbgmenumanager.s',
     'overlay16/cspranimectrl.s',
     'overlay16/csprbuttonctrl.s',
-    'overlay16/csprdialog.s',
     'overlay16/ctexture.s',
     'overlay16/ov16_020ede60.s',
     'overlay16/ccameractrl.s',

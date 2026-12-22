@@ -49,7 +49,7 @@
 .public gSprButtonCtrl
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
-.public FUN_ov16_0210e7d0
+.public _ZN14CSprButtonCtrl10findButtonEt
 .public G2_GetBG1CharPtr
 .public MIi_CpuClearFast
 .public _Z15SetupPlayMainBgPviiiPm
@@ -61,9 +61,9 @@
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
 .public _ZN12C3DPlaneCtrl6setPosEiss
-.public FUN_ov16_0210fbe8
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
+.public _ZN14CSprButtonCtrl14addPlaneButtonEttii
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_0210e69c
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gBgMenuManager
@@ -81,7 +81,7 @@
 .public _s32_div_f
 .public FUN_0207273c
 .public gPlayMatchSeed
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
 .public FUN_ov16_0210fc74
 .public FUN_ov16_0210ec34

@@ -22,9 +22,9 @@
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public FUN_ov16_0210fc74
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
-.public FUN_ov16_0210efac
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210f48c
@@ -95,10 +95,10 @@
 .public gRpgWorld
 .public gUtilLogic
 .public _Z22StartShootSoundEffectAi
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public _ZN4Unit11getSaveDataEv
 .public sprintf
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public FUN_ov16_020edf8c
 .public _ZN9CRpgWorld15setScriptResultEii
 .public FUN_02073a04

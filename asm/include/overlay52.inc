@@ -37,7 +37,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _u32_div_f
-.public FUN_ov16_0210efac
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public FUN_ov16_020f5450
 .public MIi_CpuClearFast
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
@@ -108,7 +108,7 @@
 .public FUN_ov16_020f57b0
 .public FUN_ov16_020f52c4
 .public gUnitMan
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public FUN_ov16_0210f940
 .public FUN_ov16_0210fa20
 .public FUN_ov16_0210fb10
@@ -116,7 +116,7 @@
 .public FUN_0205ad60
 .public FUN_ov16_020fbeb8
 .public FUN_ov16_020fbed0
-.public FUN_ov16_0210e7d0
+.public _ZN14CSprButtonCtrl10findButtonEt
 .public FUN_ov16_0210e69c
 .public FUN_0205aa80
 .public FUN_ov16_020f5868
@@ -154,7 +154,7 @@
 .public pow
 .public _ddiv
 .public _dfix
-.public FUN_ov16_0210eab4
+.public _ZN14CSprButtonCtrl12removeButtonEt
 .public FUN_ov16_020f5738
 .public FUN_ov131_0213d864
 .public FUN_ov131_0213d4fc

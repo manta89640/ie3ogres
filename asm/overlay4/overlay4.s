@@ -2368,7 +2368,7 @@ _020BEAC4:
 	ldr r1, _020BED14 ; =0x0211CD00
 	add r0, r6, #0x58
 	str r1, [r6]
-	bl FUN_ov16_02110558
+	bl _ZN10CSprDialogC1Ev
 	str r5, [r6, #4]
 _020BEAE8:
 	str r6, [r4, #4]
@@ -14774,7 +14774,7 @@ FUN_ov4_020c9748: ; 0x020C9748
 	ldr r0, _020CA344 ; =gSprButtonCtrl
 	mov r1, #3
 	ldr r0, [r0]
-	bl FUN_ov16_0210eb3c
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r1, [r4, #0x734]
 	cmp r1, #0
 	beq _020C97A4

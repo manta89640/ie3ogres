@@ -15,9 +15,9 @@
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov16_0210fc74
-.public FUN_ov16_0210e7d0
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
+.public _ZN14CSprButtonCtrl10findButtonEt
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_0210e69c
 .public gSprButtonCtrl
 .public _ZN12C3DPlaneCtrl8setAlphaEiih
@@ -51,7 +51,7 @@
 .public FUN_0204b0c4
 .public _ZN10CAllocator10deallocateEPv
 .public gAllocator
-.public FUN_ov16_0210efac
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN14CScreenManager12fadeSubBlackEv
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType

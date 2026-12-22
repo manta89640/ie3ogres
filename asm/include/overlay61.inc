@@ -63,13 +63,13 @@
 .public gFileIO
 .public _ZN14CBgMenuManager9isVisibleE12EngineSelecti
 .public _ZN18CBgMenuRadioButton6createEhhhi
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public sprintf
 .public STD_ConcatenateString
 .public gFont12Manager
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN18CBgMenuRadioButton5resetEv
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public _ZN10CAllocator8allocateEm
 .public _ZN6Thread6CreateEPFvPvES0_S0_
 .public FUN_ov16_020f5248

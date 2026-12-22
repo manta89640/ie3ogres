@@ -373,7 +373,7 @@ Overlay overlay16
 	Object main.nef.p/asm_overlay16_scenescriptthread_data.s.o
 	Object main.nef.p/asm_overlay16_CSprAnimeCtrl.s.o
 	Object main.nef.p/asm_overlay16_CSprButtonCtrl.s.o
-	Object main.nef.p/asm_overlay16_CSprDialog.s.o
+	Object main.nef.p/src_CSprDialog.cpp.o
 	Object main.nef.p/asm_overlay16_CTexture.s.o
 	Object main.nef.p/src_C3DPlaneCtrl.cpp.o
 	Object main.nef.p/asm_overlay16_C3DSpriteCtrl.s.o

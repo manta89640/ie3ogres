@@ -102,3 +102,7 @@ there are many ways to contribute to this project:
 - `src/CFontManager_2.cpp` has three glyph rasterizer fallbacks. With the nested pixel loops and clipping branches
   compiled under `NONMATCHING`, `drawGlyphTile4bpp` is 4 bytes short, `drawGlyphTile8bpp` is 16 bytes long and
   `drawGlyphTex4bpp` is 4 bytes long. The 8-bit texture path matches.
+
+- `src/CSprDialog.cpp` has three fallbacks. With loop rotation disabled, `applyButtonGraphic` moves the first argument
+  before the valid flag masks. The C++ ruby and plain-text branches in `renderText` run 8 bytes short and
+  `layout` runs 40 bytes long with the shared frame and button positioning code.

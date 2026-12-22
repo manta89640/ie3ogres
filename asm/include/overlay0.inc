@@ -170,7 +170,7 @@
 .public sprintf
 .public _Z22StartShootSoundEffectBi
 .public _ZN8Graphics18ConvertToFullWidthEPcS0_
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public FUN_02045ce0
 .public gSceneParams
 .public gSprButtonCtrl
@@ -180,7 +180,7 @@
 .public gKeysRepeated
 .public unk_020A1640
 .public FUN_ov16_0210f484
-.public FUN_ov16_0210e7d0
+.public _ZN14CSprButtonCtrl10findButtonEt
 .public FUN_ov16_0210f48c
 .public _s32_div_f
 .public _ZN10C3DSprFile15loadFromArchiveEiiPKciiPv
@@ -194,10 +194,10 @@
 .public FUN_ov16_0210e9e4
 .public _ZN12C3DPlaneCtrl6setPosEiss
 .public FUN_ov16_0210e674
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
-.public FUN_ov16_0210ee80
-.public FUN_ov16_0210eab4
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl13refreshButtonEP7SButton
+.public _ZN14CSprButtonCtrl12removeButtonEt
 .public G2_GetBG3CharPtr
 .public DC_FlushRange
 .public G2_GetBG3ScrPtr
@@ -294,7 +294,7 @@
 .public FUN_0205c468
 .public FUN_0205f61c
 .public NNS_G3dWorldPosToScrPos
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public _ZN11CPlayLoader12getDirectionEv
 .public _ZN15CSceneDirection15getMapObjectKeyEi
 .public FUN_0205fb80

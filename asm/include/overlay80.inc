@@ -160,7 +160,7 @@
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _Z16IsLocalLinkMatchv
 .public unk_02099EA0
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public gSprButtonCtrl
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl6setTexEiih

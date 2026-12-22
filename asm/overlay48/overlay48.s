@@ -262,7 +262,7 @@ FUN_ov48_0211a24c: ; 0x0211A24C
 	ldr r0, [r2]
 	mov r4, r1
 	mov r1, #1
-	bl FUN_ov16_0210eb3c
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	cmp r4, #0
 	ldmnefd sp!, {r3, r4, r5, pc}
 	add r1, r5, #0x238
@@ -580,7 +580,7 @@ FUN_ov48_0211a638: ; 0x0211A638
 	ldr r0, [r0]
 	mov r1, r5
 	mov r3, r7
-	bl FUN_ov16_0210fbe8
+	bl _ZN14CSprButtonCtrl14addPlaneButtonEttii
 	movs r8, r0
 	beq _0211A734
 	ldr r5, [sp, #0x30]
@@ -594,22 +594,22 @@ FUN_ov48_0211a638: ; 0x0211A638
 	mov r2, r5
 	mov r3, r4
 	add r0, r8, #0x3a
-	bl FUN_ov16_0210e6fc
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	ldr r2, [sp, #0x34]
 	add r0, r8, #0x3a
 	mov r1, r4
 	mov r3, r4
-	bl FUN_ov16_0210e720
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	mov r2, r5
 	add r0, r8, #0x3e
 	mov r1, r4
 	mov r3, r4
-	bl FUN_ov16_0210e6fc
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r8, #0x3e
 	mov r1, r4
 	mov r3, r4
 	ldr r2, [sp, #0x38]
-	bl FUN_ov16_0210e720
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 _0211A734:
 	ldr r0, [sp, #0x28]
 	ldr r1, [sp, #0x24]
@@ -640,7 +640,7 @@ FUN_ov48_0211a774: ; 0x0211A774
 	mov r7, r1
 	mov r1, r4
 	mov r6, r2
-	bl FUN_ov16_0210eb3c
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r5, #0
 	mov r0, r8
 	mov r1, r7
@@ -1005,7 +1005,7 @@ FUN_ov48_0211ac78: ; 0x0211AC78
 	mov r1, r4, lsl #0x10
 	ldr r0, [r0]
 	mov r1, r1, lsr #0x10
-	bl FUN_ov16_0210e7d0
+	bl _ZN14CSprButtonCtrl10findButtonEt
 	ldmfd sp!, {r4, pc}
 _0211ACA0: .word gSprButtonCtrl
 	arm_func_end FUN_ov48_0211ac78
@@ -1020,7 +1020,7 @@ FUN_ov48_0211aca4: ; 0x0211ACA4
 	mov r1, r5, lsl #0x10
 	ldr r0, [r4]
 	mov r1, r1, lsr #0x10
-	bl FUN_ov16_0210e7d0
+	bl _ZN14CSprButtonCtrl10findButtonEt
 	cmp r5, #1
 	ldreq r0, [r4]
 	moveq r1, #2
@@ -1085,7 +1085,7 @@ _0211AD68:
 	ldr r0, _0211ADB4 ; =gSprButtonCtrl
 	mov r1, #1
 	ldr r0, [r0]
-	bl FUN_ov16_0210efac
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	mov r0, r5
 	bl FUN_ov48_0211ac24
 	ldmfd sp!, {r4, r5, r6, pc}

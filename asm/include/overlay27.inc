@@ -22,9 +22,9 @@
 .public FUN_ov16_0210e10c
 .public FUN_ov16_0210e15c
 .public FUN_ov16_0210fc74
-.public FUN_ov16_0210e7d0
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
+.public _ZN14CSprButtonCtrl10findButtonEt
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_0210e69c
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
@@ -39,7 +39,7 @@
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
-.public FUN_ov16_0210efac
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN7Archive11TryFinalizeEP9SFileDatai

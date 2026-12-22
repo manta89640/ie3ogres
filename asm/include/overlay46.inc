@@ -36,7 +36,7 @@
 .public FUN_ov16_020f5738
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
-.public FUN_ov16_0210eb3c
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public gSprButtonCtrl
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public _ZN8CUnitMan12getUnitCountEv
@@ -65,10 +65,10 @@
 .public VEC_Mag
 .public _ZN12C3DPlaneCtrl11setTexScaleEiiss
 .public _ZN12C3DPlaneCtrl11setRotationEiit
-.public FUN_ov16_0210fbe8
+.public _ZN14CSprButtonCtrl14addPlaneButtonEttii
 .public FUN_ov16_0210e674
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_020f52f4
 .public _u32_div_f
 .public _ZN8CUnitMan13clearAllUnitsEv
@@ -86,8 +86,8 @@
 .public _ZN11CLogicThink12setUnitLevelEP4Unitii
 .public _ZN8Graphics16FadeScreensBlackEl
 .public FUN_ov16_0210ee78
-.public FUN_ov16_0210e7d0
-.public FUN_ov16_0210efac
+.public _ZN14CSprButtonCtrl10findButtonEt
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN9CRpgWorld15setScriptResultEii
 .public gRpgWorld
 .public FUN_ov16_0210f48c

@@ -5,9 +5,10 @@
 #include "C3DPlaneCtrl.hpp"
 
 typedef struct {
+    u8 texIdx;
     u8 graphicIdx;
-    u8 subGraphicIdx;
-    u8 pad2[0x2];
+    u8 paletteIdx;
+    u8 validFlags;
 } SButtonGraphicParam;
 
 typedef struct SButton {
@@ -65,12 +66,16 @@ class CSprButtonCtrl
 public:
     virtual ~CSprButtonCtrl(); // should be inlined
 
-    static void FUN_ov16_0210e6fc(SButtonGraphicParam *param, bool param1, bool param2, bool param3);
-    static void FUN_ov16_0210e720(SButtonGraphicParam *param, int graphicIdx, int subGraphicIdx, int param3);
+    static void setGraphicValid(SButtonGraphicParam *param, BOOL texValid, BOOL graphicValid, BOOL paletteValid);
+    static void setGraphic(SButtonGraphicParam *param, int texIdx, int graphicIdx, int paletteIdx);
 
-    SButton *FUN_ov16_0210e7d0(u16 param1);
-    SButton *FUN_ov16_0210fba4(u16 param1, u16 param2, int x, int y, s16 width, s16 height, u16 priority);
-    SButton *FUN_ov16_0210fbe8(u16 param1, u16 param2, pskey_t set, int priority);
+    SButton *findButton(u16 id);
+    void removeButton(u16 id);
+    void removeGroup(u16 group);
+    void refreshButton(SButton *button);
+    void pressButton(u16 id);
+    SButton *addRectButton(u16 group, u16 id, int x, int y, s16 width, s16 height, u16 priority);
+    SButton *addPlaneButton(u16 group, u16 id, pskey_t set, int priority);
 
     u16 handleKeys(u16 pressed);
     BOOL isBusy(void);

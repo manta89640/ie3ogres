@@ -36,10 +36,10 @@
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public FUN_ov16_0210fc74
-.public FUN_ov16_0210efac
-.public FUN_ov16_0210e7d0
-.public FUN_ov16_0210e6fc
-.public FUN_ov16_0210e720
+.public _ZN14CSprButtonCtrl11pressButtonEt
+.public _ZN14CSprButtonCtrl10findButtonEt
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210f48c
@@ -120,9 +120,9 @@
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public FUN_ov16_0210e674
-.public FUN_ov16_0210eab4
-.public FUN_ov16_0210eb3c
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl12removeButtonEt
+.public _ZN14CSprButtonCtrl11removeGroupEt
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public FUN_ov16_0210e694
 .public _ZN17C2DAdventureLogic13findUnitActorEii
 .public _ZN4Unit8getSpCmdEi
