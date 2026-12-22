@@ -756,3 +756,11 @@ In `calcRemainingPathCost`, an `SVec2Fx32` displacement keeps the waypoint and
 difference pairs in their expected registers with common subexpressions disabled.
 Two independent scalars reverse the register pairs. In `getUnitMoveTargetPos`,
 take the address of the selected waypoint once before copying its two coordinates.
+
+### Screen-edge intersections
+
+In `findBallOwnerScreenEdge`, inline getters for the owner coordinates keep two
+loads of the owner's field pointer while the other unit uses a cached pointer.
+Direct expressions share a load even with common subexpressions and propagation
+disabled. With loop rotation disabled, use a strict comparison with the exclusive
+edge limit to avoid a second comparison before the switch.

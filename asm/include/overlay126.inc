@@ -67,7 +67,7 @@
 .public _Z20GetOppositePitchSidei
 .public _ZN9CUtilGame19isYCoordAheadOnSideElli
 .public _Z18ClampCoordToBoundsll
-.public _Z20IsPointInsideGoalBoxll
+.public _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
 .public _ZN9CUtilGame18getTeamOnPitchSideEi
 .public _ZN9CUtilGame14isEventPlayingEv
 .public _ZN9CUtilGame17setBallBounceFlagEi
@@ -77,7 +77,7 @@
 .public _ZN9CUtilGame19calcPassErrorRadiusEP4Unitli
 .public _ZN9CUtilGame18calcExactCoordDistEllll
 .public _ZN9CUtilGame21clampStepTowardTargetElllllP8FieldPos
-.public _Z18CalcAngleDiffShorttt
+.public _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment
 .public _Z20NotifyMatchBallEventi
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 .public _ZN9CUtilGame18setUnitActionStateEP4Unitiiii

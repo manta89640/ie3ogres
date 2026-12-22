@@ -20,7 +20,7 @@ void _Z14IsPosInGoalNetlll(void);
 void _Z16GetUnitPitchSideP4Unit(void);
 void _Z17GetTeamGoalBoundsi(void);
 void _Z17IsFieldPosInvalidPKv(void);
-void _Z18CalcAngleDiffShorttt(void);
+void _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment(void);
 void _Z18FindActiveUnitByNoii(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18GetOpponentTeamIdxv(void);
@@ -708,7 +708,7 @@ extern "C" asm void _ZN9CUtilGame23checkKeeperInterceptionEP4UnitP9BallState(voi
     str r0, [sp, #8]
     str lr, [sp, #0x10]
     str r12, [sp, #0x14]
-    bl _Z18CalcAngleDiffShorttt
+    bl _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment
     cmp r0, #0
     beq L__ZN9CUtilGame23checkKeeperInterceptionEP4UnitP9BallState__0215878C
     add r1, sp, #8
@@ -1208,7 +1208,7 @@ L__ZN21CMatchCollisionHelper19checkGoalPostBounceEP9BallState__02158D98:
     ldr r0, [r0]
     ldr r1, [r1, #4]
     add r3, sp, #0x1c
-    bl _Z18CalcAngleDiffShorttt
+    bl _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment
     cmp r0, #0
     beq L__ZN21CMatchCollisionHelper19checkGoalPostBounceEP9BallState__02158DEC
     ldr r0, [sp, #8]

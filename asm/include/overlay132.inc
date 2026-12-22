@@ -36,7 +36,7 @@
 .public gLogicThink
 .public g3DFieldSprite
 .public gGameData
-.public _Z20IsPointInsideGoalBoxll
+.public _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
 .public FX_SinCosTable_
 .public _Z17IsFieldPosInvalidPKv
 .public _ZN9CUtilGame16getThinkTeamUnitEii
@@ -288,7 +288,7 @@
 .public _ZN9CUtilGame19getUnitHomePositionEP4UnitP8FieldPosi
 .public _ZN9CUtilGame16isUnitMidfielderEP4Unit
 .public _Z21ClampPosToFieldRectExP8FieldPosPK9FieldRecti
-.public _Z18CalcAngleDiffShorttt
+.public _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment
 .public _Z16CalcMidpointFx32ll
 .public _Z21ReflectAngleInBounds2ti
 .public _ZN9CUtilGame18updateBallSpinRateEv

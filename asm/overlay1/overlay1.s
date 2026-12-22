@@ -41816,7 +41816,7 @@ _020E0AF4:
 	add r2, sp, #0x3c
 	add r3, sp, #0x38
 	ldmia r8, {r0, r1}
-	bl FUN_ov16_020efe30
+	bl _Z16FieldToScreenPosllPiS_
 	ldr r0, _020E0F6C ; =g2DGChar
 	add r1, r5, #1
 	ldr r0, [r0]
@@ -41861,7 +41861,7 @@ _020E0AF4:
 	mov r1, r9
 	mov r0, r10
 	add r2, sp, #0x34
-	bl FUN_ov1_020e2600
+	bl UpdateBallOwnerEdgeArrow
 	b _020E0F54
 _020E0C24:
 	add r0, r10, r5, lsl #3
@@ -42496,7 +42496,7 @@ FUN_ov1_020e151c: ; 0x020E151C
 	ldr r1, [r1, #0x10]
 	add r2, sp, #0x10
 	add r3, sp, #0xc
-	bl FUN_ov16_020efe30
+	bl _Z16FieldToScreenPosllPiS_
 	add r0, sp, #4
 	str r0, [sp]
 	ldr r6, _020E1614 ; =g3DPlaneCtrl
@@ -42598,7 +42598,7 @@ _020E16AC:
 	sub r1, r3, r1
 	add r2, sp, #0x10
 	add r3, sp, #0xc
-	bl FUN_ov16_020efe30
+	bl _Z16FieldToScreenPosllPiS_
 	ldr r0, [sp, #0x10]
 	ldr r1, [sp, #0xc]
 	mov r2, #0x10
@@ -42738,7 +42738,7 @@ _020E18DC:
 	add r2, sp, #0x10
 	add r3, sp, #0xc
 	ldmia r7, {r0, r1}
-	bl FUN_ov16_020efe30
+	bl _Z16FieldToScreenPosllPiS_
 	ldr r0, [sp, #0x10]
 	ldr r1, [sp, #0xc]
 	mov r2, #0x10
@@ -43119,7 +43119,7 @@ FUN_ov1_020e1dd8: ; 0x020E1DD8
 	ldr r0, [r0]
 	add r2, sp, #8
 	add r3, sp, #4
-	bl FUN_ov16_020efe30
+	bl _Z16FieldToScreenPosllPiS_
 	ldr r1, [sp, #8]
 	ldr r0, [sp, #4]
 	sub r7, r1, #0xc
@@ -43389,7 +43389,7 @@ _020E21EC:
 	ldr r0, [r0]
 	add r2, sp, #8
 	add r3, sp, #4
-	bl FUN_ov16_020efe30
+	bl _Z16FieldToScreenPosllPiS_
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #4]
 	mov r2, #0x10
@@ -43662,29 +43662,29 @@ _020E25E0:
 _020E25FC: .word g3DPlaneCtrl
 	arm_func_end FUN_ov1_020e25a4
 
-	arm_func_start FUN_ov1_020e2600
-FUN_ov1_020e2600: ; 0x020E2600
+	arm_func_start UpdateBallOwnerEdgeArrow
+UpdateBallOwnerEdgeArrow: ; 0x020E2600
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x14
-	ldr r6, _020E275C ; 0x02099EF0
+	ldr r6, edgeArrowGameUtil ; 0x02099EF0
 	mov r5, r0
 	ldr r0, [r6]
 	mov r4, r2
 	add r2, sp, #0xc
-	bl _ZN9CUtilGame25checkBallPassInterceptionEP4Unit
+	bl _ZN9CUtilGame23findBallOwnerScreenEdgeEP4UnitP8FieldPos
 	mov r7, r0
 	ldr r0, [r6]
 	bl _ZN9CUtilGame14isEventPlayingEv
 	cmp r0, #0
-	bne _020E264C
-	ldr r0, _020E2760 ; =0x020AF81C
+	bne hideBallOwnerArrow
+	ldr r0, edgeArrowPlayLoader ; =0x020AF81C
 	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
-	bne _020E264C
+	bne hideBallOwnerArrow
 	cmp r7, #0
-	bne _020E266C
-_020E264C:
-	ldr r0, _020E2764 ; =g3DPlaneCtrl
+	bne showBallOwnerArrow
+hideBallOwnerArrow:
+	ldr r0, edgeArrowPlanes ; =g3DPlaneCtrl
 	ldr r2, [r4]
 	ldr r1, [r5, #0xf4]
 	ldr r0, [r0]
@@ -43692,11 +43692,11 @@ _020E264C:
 	bl _ZN12C3DPlaneCtrl9clearFlagEiit
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, pc}
-_020E266C:
+showBallOwnerArrow:
 	ldr r2, [r4]
 	ldr r1, [r5, #0xf4]
 	mov r0, #1
-	ldr r6, _020E2764 ; =g3DPlaneCtrl
+	ldr r6, edgeArrowPlanes ; =g3DPlaneCtrl
 	str r0, [sp]
 	ldr r0, [r6]
 	mov r3, #2
@@ -43718,7 +43718,7 @@ _020E266C:
 	ldr r1, [sp, #0x10]
 	add r2, sp, #8
 	add r3, sp, #4
-	bl FUN_ov16_020efe30
+	bl _Z16FieldToScreenPosllPiS_
 	ldr r1, [sp, #8]
 	ldr r0, [sp, #4]
 	sub r1, r1, #8
@@ -43741,7 +43741,7 @@ _020E266C:
 	mov r0, r0, asr #0x10
 	str r0, [sp]
 	ldr r1, [sp, #8]
-	ldr r0, _020E2764 ; =g3DPlaneCtrl
+	ldr r0, edgeArrowPlanes ; =g3DPlaneCtrl
 	mov r3, r1, lsl #0x10
 	ldr r0, [r0]
 	ldr r1, [r5, #0xf4]
@@ -43753,10 +43753,10 @@ _020E266C:
 	str r0, [r4]
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, pc}
-_020E275C: .word gUtilGame
-_020E2760: .word gPlayLoader
-_020E2764: .word g3DPlaneCtrl
-	arm_func_end FUN_ov1_020e2600
+edgeArrowGameUtil: .word gUtilGame
+edgeArrowPlayLoader: .word gPlayLoader
+edgeArrowPlanes: .word g3DPlaneCtrl
+	arm_func_end UpdateBallOwnerEdgeArrow
 
 	arm_func_start FUN_ov1_020e2768
 FUN_ov1_020e2768: ; 0x020E2768

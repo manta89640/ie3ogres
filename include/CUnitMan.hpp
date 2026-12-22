@@ -143,6 +143,8 @@ typedef struct Unit {
     u8 uniformNo;
     u8 padding;
 
+    fx32 getFieldX(void) const { return fieldPresence->pos.x; }
+    fx32 getFieldZ(void) const { return fieldPresence->pos.y; }
     u16 getRawUnitId(void);
     u16 getUnitId(void);
     void setEnemyFlag(BOOL isEnemy);

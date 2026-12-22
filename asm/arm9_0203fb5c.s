@@ -8,7 +8,7 @@ _Z18ClampCoordToBoundsll: ; 0x0203FB5C
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl FUN_02040388
+	bl _Z20GetFieldSegmentAnglePK12FieldSegment
 	mov r0, r0, asr #4
 	mov r3, r0, lsl #1
 	add r0, r3, #1
@@ -42,7 +42,7 @@ _Z21ReflectAngleInBounds2ti: ; 0x0203FBD4
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	mov r4, r1
-	bl FUN_02040388
+	bl _Z20GetFieldSegmentAnglePK12FieldSegment
 	mov r0, r0, asr #4
 	mov r3, r0, lsl #1
 	add r0, r3, #1
@@ -186,8 +186,8 @@ _0203FCDC:
 _0203FDEC: .word FX_SinCosTable_
 	arm_func_end _Z23CalcSegmentCircleHitPosPK8FieldPosS1_S1_lPS_
 
-	arm_func_start _Z20IsPointInsideGoalBoxll
-_Z20IsPointInsideGoalBoxll: ; 0x0203FDF0
+	arm_func_start _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
+_Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos: ; 0x0203FDF0
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r10, r0
 	ldr r0, [r10]
@@ -199,33 +199,33 @@ _Z20IsPointInsideGoalBoxll: ; 0x0203FDF0
 	mov r8, r2
 	mov r5, #0
 	cmpeq r4, r1
-	bne _0203FE7C
+	bne checkSecondSegmentLength
 	ldr r3, [r9]
 	ldr r1, [r9, #8]
 	cmp r3, r1
 	ldreq r2, [r9, #4]
 	ldreq r1, [r9, #0xc]
 	cmpeq r2, r1
-	bne _0203FE68
+	bne swapPointAndSegment
 	cmp r0, r3
 	cmpeq r4, r2
-	bne _0203FE60
+	bne distinctSegmentPoints
 	cmp r8, #0
 	strne r0, [r8]
 	ldrne r0, [r10, #4]
 	strne r0, [r8, #4]
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0203FE60:
+distinctSegmentPoints:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0203FE68:
+swapPointAndSegment:
 	mov r0, r10
 	mov r10, r9
 	mov r9, r0
 	mov r5, #1
-	b _0203FE98
-_0203FE7C:
+	b getSegmentDirections
+checkSecondSegmentLength:
 	ldr r1, [r9]
 	ldr r0, [r9, #8]
 	cmp r1, r0
@@ -233,21 +233,21 @@ _0203FE7C:
 	ldreq r0, [r9, #0xc]
 	cmpeq r1, r0
 	moveq r5, #1
-_0203FE98:
+getSegmentDirections:
 	mov r0, r10
-	bl FUN_02040388
+	bl _Z20GetFieldSegmentAnglePK12FieldSegment
 	mov r6, r0
 	mov r0, r9
-	bl FUN_02040388
+	bl _Z20GetFieldSegmentAnglePK12FieldSegment
 	mov r7, r0
 	cmp r8, #0
-	beq _0203FEC8
+	beq rejectParallelSegments
 	mov r0, r8
 	mov r1, #0
 	mov r2, #8
 	bl MI_CpuFill8
-_0203FEC8:
-	ldr r0, _02040110 ; =0x00007FFF
+rejectParallelSegments:
+	ldr r0, segmentHalfTurnMask ; =0x00007FFF
 	and r1, r6, r0
 	and r0, r7, r0
 	cmp r1, r0
@@ -256,7 +256,7 @@ _0203FEC8:
 	mov r2, r6
 	mov r3, r9
 	ldmia r10, {r0, r1}
-	bl _Z18CalcAngleDiffShorttt
+	bl _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -266,7 +266,7 @@ _0203FEC8:
 	ldr r1, [r10, #0xc]
 	mov r3, r9
 	mov r2, r2, lsr #0x10
-	bl _Z18CalcAngleDiffShorttt
+	bl _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -275,21 +275,21 @@ _0203FEC8:
 	moveq r0, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	cmp r5, #0
-	beq _0203FF54
+	beq solveSegmentIntersection
 	ldr r1, [r9]
 	mov r0, #1
 	str r1, [r8]
 	ldr r1, [r9, #4]
 	str r1, [r8, #4]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0203FF54:
+solveSegmentIntersection:
 	mov r0, r6, asr #4
 	mov r5, r0, lsl #1
 	add r2, r5, #1
 	mov r0, r7, asr #4
 	mov r3, r0, lsl #1
 	add r1, r3, #1
-	ldr r0, _02040114 ; =FX_SinCosTable_
+	ldr r0, segmentSinCosTable ; =FX_SinCosTable_
 	mov r2, r2, lsl #1
 	ldrsh r6, [r0, r2]
 	mov r5, r5, lsl #1
@@ -299,7 +299,7 @@ _0203FF54:
 	ldrsh r5, [r0, r5]
 	ldrsh r11, [r0, r2]
 	ldrsh r7, [r0, r1]
-	beq _02040050
+	beq intersectVerticalSegment
 	smull r0, r3, r6, r11
 	adds r1, r0, #0x800
 	ldmia r9, {r2, r11}
@@ -345,8 +345,8 @@ _0203FF54:
 	add r1, r7, r1
 	str r1, [r8]
 	ldr r1, [r10, #4]
-	b _02040100
-_02040050:
+	b storeIntersectionZ
+intersectVerticalSegment:
 	smull r0, r3, r7, r5
 	adds r1, r0, #0x800
 	adc r3, r3, r4
@@ -391,14 +391,14 @@ _02040050:
 	add r1, r5, r1
 	str r1, [r8]
 	ldr r1, [r9, #4]
-_02040100:
+storeIntersectionZ:
 	add r0, r0, r1
 	str r0, [r8, #4]
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02040110: .word 0x00007FFF
-_02040114: .word FX_SinCosTable_
-	arm_func_end _Z20IsPointInsideGoalBoxll
+segmentHalfTurnMask: .word 0x00007FFF
+segmentSinCosTable: .word FX_SinCosTable_
+	arm_func_end _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
 
 	arm_func_start _Z20GetOppositePitchSidei
 _Z20GetOppositePitchSidei: ; 0x02040118
@@ -603,8 +603,8 @@ _02040378:
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_020402dc
 
-	arm_func_start FUN_02040388
-FUN_02040388: ; 0x02040388
+	arm_func_start _Z20GetFieldSegmentAnglePK12FieldSegment
+_Z20GetFieldSegmentAnglePK12FieldSegment: ; 0x02040388
 	stmfd sp!, {r3, lr}
 	ldr r12, [r0, #0xc]
 	ldr r2, [r0, #8]
@@ -613,7 +613,7 @@ FUN_02040388: ; 0x02040388
 	sub r1, r2, r1
 	bl FX_Atan2Idx
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_02040388
+	arm_func_end _Z20GetFieldSegmentAnglePK12FieldSegment
 
 	arm_func_start _Z19CalcAngleBetweenPosPKvS0_
 _Z19CalcAngleBetweenPosPKvS0_: ; 0x020403A8
@@ -723,8 +723,8 @@ _Z18InvalidateFieldPosPv: ; 0x020404CC
 	bx lr
 	arm_func_end _Z18InvalidateFieldPosPv
 
-	arm_func_start _Z18CalcAngleDiffShorttt
-_Z18CalcAngleDiffShorttt: ; 0x020404DC
+	arm_func_start _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment
+_Z24IsAngleWithinSegmentSpanlltPK12FieldSegment: ; 0x020404DC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r7, r3
@@ -749,7 +749,7 @@ _Z18CalcAngleDiffShorttt: ; 0x020404DC
 	bl _Z20IsAngleInSectorRangetttii
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-	arm_func_end _Z18CalcAngleDiffShorttt
+	arm_func_end _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment
 
 	arm_func_start _Z20IsBallHolderSameTeami
 _Z20IsBallHolderSameTeami: ; 0x0204053C

@@ -9,10 +9,10 @@ _ZN9CUtilGame18updateBallSpinRateEv: ; 0x01FF852C
 	mov r9, r1
 	mov r10, r0
 	mov r8, r2
-	bl FUN_02040388
+	bl _Z20GetFieldSegmentAnglePK12FieldSegment
 	mov r4, r0
 	mov r0, r9
-	bl FUN_02040388
+	bl _Z20GetFieldSegmentAnglePK12FieldSegment
 	mov r5, r0
 	cmp r8, #0
 	beq _01FF8568

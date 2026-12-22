@@ -6,6 +6,7 @@
 #include "CUnitMan.hpp"
 #include "CWirelessUtil.hpp"
 #include "GameData.hpp"
+#include "ScreenProjection.hpp"
 #include "random.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
@@ -18,28 +19,20 @@ extern "C" {
 void _ZN4Unit14clearWaypointsEv(void);
 void _ZN9CUtilGame22getUnitThinkActionDataEP4Unit(void);
 void _s32_div_f(void);
-void _Z14GetUserTeamIdxv(void);
-void _Z16ScreenToFieldPosiiPlS_(void);
 void _Z18FindActiveUnitByNoii(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
-void _Z18InvalidateFieldPosPv(void);
 void _Z18IsAngleWithinRangettt(void);
-void _Z20IsPointInsideGoalBoxll(void);
 void _Z23GetTeamCurrentGoalScorei(void);
 void _Z7GetUniti(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
-void _ZN4Unit10getTeamIdxEv(void);
-void _ZN4Unit10isHomeSideEv(void);
 void _ZN4Unit12getRawUnitIdEv(void);
 void _ZN4Unit13setFieldStateEht(void);
 void _ZN4Unit19getFieldActionParamEv(void);
 void _ZN6Random5RandBEm(void);
 void _ZN9CUtilGame14calcApproxDistEll(void);
-void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16isUnitStaminaLowEP4Unit(void);
-void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17getMatchCalcParamEi(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame17setGoalRecordHeadEii(void);
@@ -231,183 +224,88 @@ void CUtilGame::applyGoalPosition(const FieldPos *position)
     }
 }
 
-#ifdef NONMATCHING
-BOOL CUtilGame::checkBallPassInterception(Unit *unit)
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_rotateloops off
+int CUtilGame::findBallOwnerScreenEdge(Unit *unit, FieldPos *outPos)
 {
-    (void)unit;
-    return FALSE;
+    enum { Top = 1, Left, Bottom, Right, EdgeLimit };
+    SUnitFieldPresence *presence;
+    Unit *owner = GetUnit(gBall.ownerUnitIdx);
+    int closestEdge = 0;
+    fx32 closestDistance = FX32_MAX;
+    if (getBallZoneIdx() != 0) {
+        return closestEdge;
+    }
+    if (outPos != NULL) {
+        InvalidateFieldPos(outPos);
+    }
+    if (unit == NULL || owner == NULL) {
+        return 0;
+    }
+    presence = unit->fieldPresence;
+    if (presence == NULL) {
+        return 0;
+    }
+    if (!owner->isHomeSide()) {
+        return 0;
+    }
+    if (!gGameData.isMultiPlayer) {
+        if (!unit->isHomeSide()) {
+            return 0;
+        }
+    } else if (unit->getTeamIdx() != GetUserTeamIdx()) {
+        return 0;
+    }
+    fx32 dx = presence->pos.x - owner->getFieldX();
+    if (dx < 0) {
+        dx = -dx;
+    }
+    fx32 dy = presence->pos.y - owner->getFieldZ();
+    if (dy < 0) {
+        dy = -dy;
+    }
+    if (dy > FX32_CONST(200) || dx > FX32_CONST(200)) {
+        return 0;
+    }
+    if (calcApproxDist(dx, dy) > FX32_CONST(200)) {
+        return 0;
+    }
+    FieldSegment edge;
+    FieldSegment line;
+    fx32 left, top;
+    FieldPos intersection;
+    ScreenToFieldPos(0, 0, &left, &top);
+    line.set(presence->pos.x, presence->pos.y, owner->fieldPresence->pos.x, owner->fieldPresence->pos.y);
+    for (int side = Top; side < EdgeLimit; side++) {
+        switch (side) {
+        case Top:
+            edge.set(left, top, left + FX32_CONST(GX_LCD_SIZE_X), top);
+            break;
+        case Bottom:
+            edge.set(left, top + FX32_CONST(GX_LCD_SIZE_Y), left + FX32_CONST(GX_LCD_SIZE_X), top + FX32_CONST(GX_LCD_SIZE_Y));
+            break;
+        case Left:
+            edge.set(left, top, left, top + FX32_CONST(GX_LCD_SIZE_Y));
+            break;
+        case Right:
+            edge.set(left + FX32_CONST(GX_LCD_SIZE_X), top, left + FX32_CONST(GX_LCD_SIZE_X), top + FX32_CONST(GX_LCD_SIZE_Y));
+            break;
+        }
+        if (IntersectFieldSegments(&line, &edge, &intersection)) {
+            fx32 distance = calcFieldDistance(presence, &intersection);
+            if (closestEdge == 0 || distance < closestDistance) {
+                closestEdge = side;
+                outPos->x = intersection.x;
+                outPos->z = intersection.z;
+                closestDistance = distance;
+            }
+        }
+    }
+    return closestEdge;
 }
-#else
-asm BOOL CUtilGame::checkBallPassInterception(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x30
-    ldr r3, =gBall
-    mov r9, r0
-    ldr r0, [r3, #0x48]
-    mov r7, r1
-    mov r8, r2
-    bl _Z7GetUniti
-    mov r10, r0
-    mov r5, #0
-    mov r0, r9
-    sub r6, r5, #0x80000001
-    bl _ZN9CUtilGame14getBallZoneIdxEv
-    cmp r0, #0
-    addne sp, sp, #0x30
-    movne r0, r5
-    ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    cmp r8, #0
-    beq cbpi_L0
-    mov r0, r8
-    bl _Z18InvalidateFieldPosPv
-cbpi_L0:
-    cmp r7, #0
-    cmpne r10, #0
-    addeq sp, sp, #0x30
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    ldr r4, [r7, #0x84]
-    cmp r4, #0
-    addeq sp, sp, #0x30
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    mov r0, r10
-    bl _ZN4Unit10isHomeSideEv
-    cmp r0, #0
-    addeq sp, sp, #0x30
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    ldr r0, =gGameData
-    ldrb r0, [r0, #0x1b]
-    cmp r0, #0
-    mov r0, r7
-    bne cbpi_L1
-    bl _ZN4Unit10isHomeSideEv
-    cmp r0, #0
-    bne cbpi_L2
-    add sp, sp, #0x30
-    mov r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-cbpi_L1:
-    bl _ZN4Unit10getTeamIdxEv
-    mov r7, r0
-    bl _Z14GetUserTeamIdxv
-    cmp r7, r0
-    addne sp, sp, #0x30
-    movne r0, #0
-    ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-cbpi_L2:
-    ldr r1, [r10, #0x84]
-    ldr r2, [r10, #0x84]
-    ldr r0, [r4]
-    ldr r1, [r1]
-    ldr r2, [r2, #4]
-    subs r1, r0, r1
-    ldr r0, [r4, #4]
-    rsbmi r1, r1, #0
-    subs r2, r0, r2
-    rsbmi r2, r2, #0
-    cmp r2, #0xc8000
-    cmple r1, #0xc8000
-    addgt sp, sp, #0x30
-    movgt r0, #0
-    ldmgtfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    mov r0, r9
-    bl _ZN9CUtilGame14calcApproxDistEll
-    cmp r0, #0xc8000
-    addgt sp, sp, #0x30
-    mov r0, #0
-    ldmgtfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    add r2, sp, #0xc
-    add r3, sp, #8
-    mov r1, r0
-    bl _Z16ScreenToFieldPosiiPlS_
-    ldr r0, [r10, #0x84]
-    ldr r1, [r4, #4]
-    ldmia r0, {r2, r3}
-    ldr r0, [r4]
-    mov r7, #1
-    str r0, [sp, #0x10]
-    str r1, [sp, #0x14]
-    str r2, [sp, #0x18]
-    str r3, [sp, #0x1c]
-    add r11, sp, #0x10
-    add r10, sp, #0
-    b cbpi_L15
-cbpi_L3:
-    cmp r7, #4
-    addls pc, pc, r7, lsl #2
-    b cbpi_L12
-cbpi_L4:
-    b cbpi_L12
-    b cbpi_L5
-    b cbpi_L8
-    b cbpi_L7
-    b cbpi_L9
-cbpi_L5:
-    ldr r0, [sp, #0xc]
-    ldr r2, [sp, #8]
-    add r1, r0, #0x100000
-cbpi_L6:
-    str r0, [sp, #0x20]
-    str r2, [sp, #0x24]
-    str r1, [sp, #0x28]
-    b cbpi_L11
-cbpi_L7:
-    ldr r0, [sp, #0xc]
-    ldr r2, [sp, #8]
-    add r1, r0, #0x100000
-    add r2, r2, #0xc0000
-    b cbpi_L6
-cbpi_L8:
-    ldr r1, [sp, #8]
-    ldr r0, [sp, #0xc]
-    add r2, r1, #0xc0000
-    b cbpi_L10
-cbpi_L9:
-    ldr r1, [sp, #8]
-    ldr r0, [sp, #0xc]
-    add r2, r1, #0xc0000
-    add r0, r0, #0x100000
-cbpi_L10:
-    str r0, [sp, #0x20]
-    str r1, [sp, #0x24]
-    str r0, [sp, #0x28]
-cbpi_L11:
-    str r2, [sp, #0x2c]
-cbpi_L12:
-    mov r0, r11
-    add r1, sp, #0x20
-    mov r2, r10
-    bl _Z20IsPointInsideGoalBoxll
-    cmp r0, #0
-    beq cbpi_L14
-    mov r0, r9
-    mov r1, r4
-    mov r2, r10
-    bl _ZN9CUtilGame17calcFieldDistanceEPvS0_
-    cmp r5, #0
-    beq cbpi_L13
-    cmp r0, r6
-    bge cbpi_L14
-cbpi_L13:
-    ldr r1, [sp]
-    mov r5, r7
-    str r1, [r8]
-    ldr r1, [sp, #4]
-    mov r6, r0
-    str r1, [r8, #4]
-cbpi_L14:
-    add r7, r7, #1
-cbpi_L15:
-    cmp r7, #5
-    blt cbpi_L3
-    mov r0, r5
-    add sp, sp, #0x30
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
+#pragma pop
 
 #pragma push
 #pragma opt_common_subs off

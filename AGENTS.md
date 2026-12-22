@@ -253,6 +253,10 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - In calcRemainingPathCost, a two-component vector for the displacement keeps the waypoint
   pair in r6/r7 and the two deltas in r8/r9 with common subexpressions disabled.
 
+- In findBallOwnerScreenEdge, inline getters for the owner coordinates preserve separate
+  pointer loads with common subexpressions and propagation disabled. Turning off loop
+  rotation keeps the edge test at the start of the loop.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

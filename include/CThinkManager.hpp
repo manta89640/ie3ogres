@@ -12,6 +12,24 @@ struct FieldPos {
     fx32 z;
 };
 
+struct FieldSegment {
+    FieldPos start;
+    FieldPos end;
+
+    void set(fx32 x1, fx32 z1, fx32 x2, fx32 z2)
+    {
+        start.x = x1;
+        start.z = z1;
+        end.x = x2;
+        end.z = z2;
+    }
+};
+
+BOOL IntersectFieldSegments(const FieldSegment *first, const FieldSegment *second, FieldPos *intersection);
+
+u16 GetFieldSegmentAngle(const FieldSegment *segment);
+BOOL IsAngleWithinSegmentSpan(fx32 x, fx32 z, u16 angle, const FieldSegment *segment);
+
 struct FieldRect {
     fx32 minX;
     fx32 minZ;

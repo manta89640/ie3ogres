@@ -1,4 +1,4 @@
-.public FUN_02040388
+.public _Z20GetFieldSegmentAnglePK12FieldSegment
 .public MI_CpuFill8
 .public FX_Div
 .public FX_SinCosTable_

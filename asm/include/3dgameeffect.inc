@@ -28,7 +28,7 @@
 .public FUN_0205b04c
 .public _Z7GetUniti
 .public _Z16DepthFromScreenYl
-.public FUN_ov16_020efe30
+.public _Z16FieldToScreenPosllPiS_
 .public _fflt
 .public _fadd
 .public _fsub

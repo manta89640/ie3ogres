@@ -339,8 +339,8 @@ _020EFE28: .word gPlayFrameCount
 _020EFE2C: .word gPlayEventCount
 	arm_func_end _Z16ScreenToFieldPosiiPlS_
 
-	arm_func_start FUN_ov16_020efe30
-FUN_ov16_020efe30: ; 0x020EFE30
+	arm_func_start _Z16FieldToScreenPosllPiS_
+_Z16FieldToScreenPosllPiS_: ; 0x020EFE30
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r4, _020EFEE0 ; =0x0209A12C
 	mov r7, r0
@@ -391,7 +391,7 @@ _020EFEC4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020EFEE0: .word gPlayFrameCount
 _020EFEE4: .word gPlayEventCount
-	arm_func_end FUN_ov16_020efe30
+	arm_func_end _Z16FieldToScreenPosllPiS_
 
 	arm_func_start _Z18WorldToMatchCamerallPlS_
 _Z18WorldToMatchCamerallPlS_: ; 0x020EFEE8

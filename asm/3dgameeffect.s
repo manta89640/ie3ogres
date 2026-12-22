@@ -492,7 +492,7 @@ _0205BB38:
 	add r2, sp, #4
 	add r3, sp, #0
 	ldmia r6, {r0, r1}
-	bl FUN_ov16_020efe30
+	bl _Z16FieldToScreenPosllPiS_
 	ldr r0, [sp]
 	ldr r7, [r5, #0x14]
 	rsb r0, r0, #0

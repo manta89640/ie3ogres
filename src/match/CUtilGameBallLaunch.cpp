@@ -14,7 +14,7 @@ void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16AngleToDirectiont(void);
 void _Z17FieldRectContainsPK9FieldRectPK8FieldPos(void);
 void _Z17GetTeamGoalBoundsi(void);
-void _Z18CalcAngleDiffShorttt(void);
+void _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment(void);
 void _Z18ClampCoordToBoundsll(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18InvalidateFieldPosPv(void);
@@ -22,7 +22,7 @@ void _Z18IsAngleWithinRangettt(void);
 void _Z19CalcAngleBetweenPosPKvS0_(void);
 void _Z20GetOpponentPitchSideP4Unit(void);
 void _Z20GetOppositePitchSidei(void);
-void _Z20IsPointInsideGoalBoxll(void);
+void _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos(void);
 void _Z20NotifyMatchBallEventi(void);
 void _Z21GetUnitPitchSideByIdxi(void);
 void _Z24AngleToDiagonalDirectiont(void);
@@ -903,7 +903,7 @@ p4_L9:
     add r0, sp, #0x1c
     add r2, sp, #4
     mov r1, r4
-    bl _Z20IsPointInsideGoalBoxll
+    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
     cmp r0, #0
     addeq sp, sp, #0x2c
     moveq r0, #0
@@ -1412,7 +1412,7 @@ p8_L10:
     str r1, [sp, #0x3c]
     str r0, [sp, #0x34]
     ldmia r11, {r0, r1}
-    bl _Z18CalcAngleDiffShorttt
+    bl _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment
     cmp r0, #0
     beq p8_L11
     ldr r0, [r11, #4]

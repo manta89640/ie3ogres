@@ -12,7 +12,7 @@ extern fx32 gMatchPhysicsConsts[];
 extern "C" {
 void _ZN9CUtilGame19calcShootCurveAngleEv(void);
 void _Z18ClampCoordToBoundsll(void);
-void _Z20IsPointInsideGoalBoxll(void);
+void _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos(void);
 void _ZN9CUtilGame18launchGoalKickBallEv(void);
 void _ZN9CUtilGame17launchThrowInBallEv(void);
 void _Z18IsPosInFieldBoundsll(void);
@@ -437,7 +437,7 @@ asm BOOL CUtilGame::canUnitShootToTarget(Unit *unit, fx32 x, fx32 y, fx32 target
     add r1, sp, #0x18
     add r2, sp, #0
     mov r0, r9
-    bl _Z20IsPointInsideGoalBoxll
+    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
     cmp r0, #0
     addeq sp, sp, #0x28
     moveq r0, r4

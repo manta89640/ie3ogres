@@ -87,7 +87,7 @@ void _Z17CalcMidpointAnglett(void);
 void _Z17FieldRectContainsPK9FieldRectPK8FieldPos(void);
 void _Z17GetTeamGoalBoundsi(void);
 void _Z17IsFieldPosInvalidPKv(void);
-void _Z18CalcAngleDiffShorttt(void);
+void _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18InvalidateFieldPosPv(void);
 void _Z18IsAngleWithinRangettt(void);
@@ -100,7 +100,7 @@ void _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl(void);
 void _Z19IsWirelessMatchModev(void);
 void _Z20GetOpponentPitchSideP4Unit(void);
 void _Z20IsAngleInSectorRangetttii(void);
-void _Z20IsPointInsideGoalBoxll(void);
+void _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos(void);
 void _Z20NotifyMatchBallEventi(void);
 void _Z21ClampAngleToHalfRanget(void);
 void _Z21ClampPosToFieldRectExP8FieldPosPK9FieldRecti(void);
@@ -3415,7 +3415,7 @@ L__ZN9CUtilGame23clampPosToGoalSightLineEP4UnitP8FieldPosS2___0214B920:
     mov r1, r5
     mov r2, r11
     add r3, sp, #0xc
-    bl _Z18CalcAngleDiffShorttt
+    bl _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment
     cmp r0, #0
     beq L__ZN9CUtilGame23clampPosToGoalSightLineEP4UnitP8FieldPosS2___0214BA34
     mov r0, r10
@@ -4047,7 +4047,7 @@ L__ZN9CUtilGame22calcBallBounceVelocityEP9BallState__0214C2B4:
     str r3, [sp, #4]
     str r7, [sp, #8]
     str r5, [sp, #0xc]
-    bl _Z20IsPointInsideGoalBoxll
+    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
     cmp r0, #0
     ldrne r1, [r4]
     addne sp, sp, #0x20
@@ -4070,7 +4070,7 @@ L__ZN9CUtilGame22calcBallBounceVelocityEP9BallState__0214C30C:
     str r3, [sp, #4]
     str r7, [sp, #8]
     str r5, [sp, #0xc]
-    bl _Z20IsPointInsideGoalBoxll
+    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
     cmp r0, #0
     addne sp, sp, #0x20
     movne r0, #1
@@ -4090,7 +4090,7 @@ L__ZN9CUtilGame22calcBallBounceVelocityEP9BallState__0214C358:
     str r7, [sp, #4]
     str r6, [sp, #8]
     str r7, [sp, #0xc]
-    bl _Z20IsPointInsideGoalBoxll
+    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
     cmp r0, #0
     ldrne r1, [r4, #4]
     addne sp, sp, #0x20
@@ -4113,7 +4113,7 @@ L__ZN9CUtilGame22calcBallBounceVelocityEP9BallState__0214C3B0:
     str r7, [sp, #4]
     str r6, [sp, #8]
     str r7, [sp, #0xc]
-    bl _Z20IsPointInsideGoalBoxll
+    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
     cmp r0, #0
     ldrne r1, [r4, #0xc]
     addne sp, sp, #0x20
@@ -7081,7 +7081,7 @@ L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDE8:
     str lr, [sp, #4]
     str r12, [sp, #8]
     str lr, [sp, #0xc]
-    bl _Z20IsPointInsideGoalBoxll
+    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
     cmp r0, #0
     addne sp, sp, #0x10
     movne r0, #1
@@ -7096,7 +7096,7 @@ L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDE8:
     str lr, [sp, #4]
     str r12, [sp, #8]
     str lr, [sp, #0xc]
-    bl _Z20IsPointInsideGoalBoxll
+    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
     cmp r0, #0
     addne sp, sp, #0x10
     movne r0, #1
@@ -7111,7 +7111,7 @@ L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDE8:
     str r3, [sp, #4]
     str r12, [sp, #8]
     str lr, [sp, #0xc]
-    bl _Z20IsPointInsideGoalBoxll
+    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
     cmp r0, #0
     addne sp, sp, #0x10
     movne r0, #1
@@ -7124,7 +7124,7 @@ L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDE8:
     str r3, [sp, #4]
     str r12, [sp, #8]
     str lr, [sp, #0xc]
-    bl _Z20IsPointInsideGoalBoxll
+    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
     add sp, sp, #0x10
     ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 }

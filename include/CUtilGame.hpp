@@ -333,7 +333,7 @@ public:
     void recordGoal(int teamIndex);
     void resetAllMatchTargets(int resetFlags);
     void applyGoalPosition(const FieldPos *position);
-    BOOL checkBallPassInterception(Unit *unit);
+    int findBallOwnerScreenEdge(Unit *unit, FieldPos *outPos);
     void triggerGoalCelebrationEvent(Unit *unit, int eventType);
     void updateGoalCelebrationStep(void);
     void markReplayAborted(void);

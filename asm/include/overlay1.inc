@@ -714,7 +714,7 @@
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public FUN_ov16_02116910
 .public FUN_ov16_02116aa8
-.public FUN_ov16_020efe30
+.public _Z16FieldToScreenPosllPiS_
 .public FUN_020571f8
 .public FUN_ov16_02116930
 .public FUN_020571e0
@@ -755,7 +755,7 @@
 .public _Z19IsWirelessMatchModev
 .public CheckTeamKeeperRule
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
-.public _ZN9CUtilGame25checkBallPassInterceptionEP4Unit
+.public _ZN9CUtilGame23findBallOwnerScreenEdgeEP4UnitP8FieldPos
 .public _ZN12C3DPlaneCtrl12setRotAnchorEiihh
 .public _ZN9CUtilGame25getCommandEventTableEntryEiPt
 .public _ZN12C3DPlaneCtrl12setColorMaskEiit

@@ -27,7 +27,7 @@ void _Z17IsFieldPosInvalidPKv(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18InvalidateFieldPosPv(void);
 void _Z19IsWirelessMatchModev(void);
-void _Z20IsPointInsideGoalBoxll(void);
+void _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos(void);
 void _Z21GetUnitPitchSideByIdxi(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
@@ -828,7 +828,7 @@ rbus_L0:
     str r12, [sp, #4]
     str lr, [sp, #8]
     str r10, [sp, #0xc]
-    bl _Z20IsPointInsideGoalBoxll
+    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
     cmp r0, #0
     ldrne r1, [sp, #0x30]
     addne sp, sp, #0x10
