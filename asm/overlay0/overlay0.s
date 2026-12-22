@@ -7134,7 +7134,7 @@ FUN_ov0_020c2d18: ; 0x020C2D18
 	mov r4, r2
 	bl FUN_02044494
 	mov r1, r7
-	bl FUN_020385dc
+	bl _ZN15CSceneDirection15getMapObjectKeyEi
 	mov r2, r0
 	cmp r2, #0
 	addle sp, sp, #0x1c
@@ -11020,10 +11020,10 @@ _020C6474:
 	mov r1, r8
 	mov r3, r10
 	str r9, [sp, #0xc]
-	bl FUN_02037c98
+	bl _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
 	mov r0, r6
 	mov r1, r8
-	bl FUN_02037fb0
+	bl _ZN15CSceneDirection14startMapObjectEi
 	ldr r2, _020C6A00 ; =0x0000052E
 	mov r0, r6
 	mov r1, r8
@@ -11040,11 +11040,11 @@ _020C6474:
 	mov r0, r6
 	mov r1, r8
 	sub r3, r10, #5
-	bl FUN_02038554
+	bl _ZN15CSceneDirection17playMapObjectClipEiPKci
 	mov r0, r6
 	mov r1, r8
 	mov r2, r9
-	bl FUN_020388c0
+	bl _ZN15CSceneDirection17setMapObjectLayerEii
 	b _020C65A8
 _020C656C:
 	add r1, sp, #0x84
@@ -11058,10 +11058,10 @@ _020C656C:
 	mov r1, r8
 	mov r3, #4
 	str r10, [sp, #0xc]
-	bl FUN_02037c98
+	bl _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
 	mov r0, r6
 	mov r1, r8
-	bl FUN_02037fb0
+	bl _ZN15CSceneDirection14startMapObjectEi
 _020C65A8:
 	ldr r0, [r4, #8]
 	mov r9, #0
@@ -11069,7 +11069,7 @@ _020C65A8:
 	ldmia r4, {r2, r3}
 	mov r0, r6
 	mov r1, r8
-	bl FUN_02038058
+	bl _ZN15CSceneDirection15setMapObjectPosEillli
 	str r9, [sp]
 	str r9, [sp, #4]
 	ldr r3, [r4, #0x24]
@@ -11077,7 +11077,7 @@ _020C65A8:
 	mov r1, r8
 	mov r2, r9
 	rsb r3, r3, #0x168000
-	bl FUN_020381a0
+	bl _ZN15CSceneDirection15setMapObjectRotEillli
 	ldr r0, [r4, #0x30]
 	ldr r3, [r5, #0xa0]
 	sub r0, r0, #1
@@ -11216,20 +11216,20 @@ _020C6764:
 	mov r1, r10
 	mov r3, #4
 	str r8, [sp, #0xc]
-	bl FUN_02037c98
+	bl _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
 	mov r0, r7
 	mov r1, r10
-	bl FUN_02037fb0
+	bl _ZN15CSceneDirection14startMapObjectEi
 	ldr r2, _020C6A10 ; =0x020D5BB0
 	mov r0, r7
 	mov r1, r10
-	bl FUN_020383c4
+	bl _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc
 	ldr r1, [r4, #8]
 	mov r0, r7
 	stmia sp, {r1, r6}
 	ldmia r4, {r2, r3}
 	mov r1, r10
-	bl FUN_02038058
+	bl _ZN15CSceneDirection15setMapObjectPosEillli
 	str r6, [sp]
 	str r6, [sp, #4]
 	ldr r3, [r4, #0x24]
@@ -11237,7 +11237,7 @@ _020C6764:
 	mov r1, r10
 	mov r2, r6
 	rsb r3, r3, #0x168000
-	bl FUN_020381a0
+	bl _ZN15CSceneDirection15setMapObjectRotEillli
 	ldr r0, [r9]
 	bl FUN_ov16_020f8b6c
 	ldr r2, [r4, #0x24]

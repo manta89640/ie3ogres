@@ -140,6 +140,46 @@ public:
     BOOL scriptCmdSetMatchFlag3B6(SScriptEvent *event, s32 *result);
     BOOL scriptCondActiveTacticsTeam(SScriptEvent *event, s32 *result);
 
+    int resolveActCode(int code)
+    {
+        if (code != 0) {
+            return code;
+        }
+        return this->actCode;
+    }
+
+    BOOL scriptReleaseBall(SScriptEvent *event, s32 *result);
+    BOOL scriptSetBallShadow(SScriptEvent *event, s32 *result);
+    BOOL scriptSetBallShadowOffset(SScriptEvent *event, s32 *result);
+    BOOL scriptSetBallPos(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadBallMotion(SScriptEvent *event, s32 *result);
+    BOOL scriptPlayBallClip(SScriptEvent *event, s32 *result);
+    BOOL scriptWaitBallClip(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadEffect(SScriptEvent *event, s32 *result);
+    BOOL scriptReleaseEffect(SScriptEvent *event, s32 *result);
+    BOOL scriptSetEffectPos(SScriptEvent *event, s32 *result);
+    BOOL scriptSetEffectRot(SScriptEvent *event, s32 *result);
+    BOOL scriptSetEffectScale(SScriptEvent *event, s32 *result);
+    BOOL scriptPlayEffectClip(SScriptEvent *event, s32 *result);
+    BOOL scriptWaitEffectClip(SScriptEvent *event, s32 *result);
+    BOOL scriptSetEffectMode(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadSprite3D(SScriptEvent *event, s32 *result);
+    BOOL scriptReleaseSprite3D(SScriptEvent *event, s32 *result);
+    BOOL scriptSetSprite3DPos(SScriptEvent *event, s32 *result);
+    BOOL scriptMoveSprite3D(SScriptEvent *event, s32 *result);
+    BOOL scriptRotateSprite3D(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadMapObject(SScriptEvent *event, s32 *result);
+    BOOL scriptReleaseMapObject(SScriptEvent *event, s32 *result);
+    BOOL scriptSetMapObjectLayer(SScriptEvent *event, s32 *result);
+    BOOL scriptSetMapObjectShadow(SScriptEvent *event, s32 *result);
+    BOOL scriptSetMapObjectShadowOffset(SScriptEvent *event, s32 *result);
+    BOOL scriptSetMapObjectPos(SScriptEvent *event, s32 *result);
+    BOOL scriptSetMapObjectRot(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadMapObjectMotion(SScriptEvent *event, s32 *result);
+    BOOL scriptPlayMapObjectClip(SScriptEvent *event, s32 *result);
+    BOOL scriptWaitMapObjectClip(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadItemMapObject(SScriptEvent *event, s32 *result);
+
     CSceneDirection *direction;
     CSceneScriptManager *manager;
     CSceneScriptFileContext *fileContext;
@@ -149,7 +189,7 @@ public:
     SScriptEvent *labels[8];
     SScriptEvent *events;
     int eventCount;
-    s32 unk13C;
+    s32 actCode;
     int fileIdx;
     int functionNo;
     BOOL running;
@@ -157,7 +197,7 @@ public:
     BOOL skip;
     u32 unk154;
     BOOL skipLocked;
-    BOOL unk15C;
+    BOOL runWhileSkipping;
     int argc;
     s32 returnValue;
     u32 elapsedTime;

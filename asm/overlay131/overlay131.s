@@ -12056,73 +12056,73 @@ _021453D0:
 	ldr r2, _02145544 ; =0x0214CA44
 	mov r1, r7
 	mov r3, r8
-	bl FUN_02038554
+	bl _ZN15CSceneDirection17playMapObjectClipEiPKci
 	cmp r0, #0
 	beq _02145420
 	ldr r0, [r6]
 	mov r1, r7
 	mov r2, r8
-	bl FUN_020388c0
+	bl _ZN15CSceneDirection17setMapObjectLayerEii
 _02145420:
 	mov r7, #0x1c
 	ldr r0, [r6]
 	ldr r2, _02145548 ; =0x0214CA4C
 	mov r1, r7
 	mov r3, r8
-	bl FUN_02038554
+	bl _ZN15CSceneDirection17playMapObjectClipEiPKci
 	cmp r0, #0
 	beq _02145450
 	ldr r0, [r6]
 	mov r1, r7
 	mov r2, r8
-	bl FUN_020388c0
+	bl _ZN15CSceneDirection17setMapObjectLayerEii
 _02145450:
 	mov r7, #0x1b
 	ldr r0, [r6]
 	ldr r2, _0214554C ; =0x0214CA54
 	mov r1, r7
 	mov r3, r8
-	bl FUN_02038554
+	bl _ZN15CSceneDirection17playMapObjectClipEiPKci
 	cmp r0, #0
 	beq _02145480
 	ldr r0, [r6]
 	mov r1, r7
 	mov r2, r8
-	bl FUN_020388c0
+	bl _ZN15CSceneDirection17setMapObjectLayerEii
 _02145480:
 	mov r7, #0x1a
 	ldr r0, [r6]
 	ldr r2, _02145550 ; =0x0214CA5C
 	mov r1, r7
 	mov r3, r8
-	bl FUN_02038554
+	bl _ZN15CSceneDirection17playMapObjectClipEiPKci
 	cmp r0, #0
 	beq _021454B0
 	ldr r0, [r6]
 	mov r1, r7
 	mov r2, r8
-	bl FUN_020388c0
+	bl _ZN15CSceneDirection17setMapObjectLayerEii
 _021454B0:
 	b _021453C0
 _021454B4:
 	ldr r0, [r6]
 	mov r1, #0x1d
-	bl FUN_020385c0
+	bl _ZN15CSceneDirection17getMapObjectFlagsEi
 	tst r0, #8
 	bne _02145514
 	ldr r0, [r6]
 	mov r1, #0x1c
-	bl FUN_020385c0
+	bl _ZN15CSceneDirection17getMapObjectFlagsEi
 	tst r0, #8
 	bne _02145514
 	ldr r0, [r6]
 	mov r1, #0x1b
-	bl FUN_020385c0
+	bl _ZN15CSceneDirection17getMapObjectFlagsEi
 	tst r0, #8
 	bne _02145514
 	ldr r0, [r6]
 	mov r1, #0x1a
-	bl FUN_020385c0
+	bl _ZN15CSceneDirection17getMapObjectFlagsEi
 	tst r0, #8
 	ldreqsb r0, [r5, #0xb]
 	moveq r1, #1
@@ -16741,11 +16741,11 @@ _021494B0:
 	add r0, r3, #0x1c00
 	ldrsb r1, [r4]
 	mov r3, #4
-	bl FUN_02037c98
+	bl _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
 	add r0, r6, #0x324
 	ldrsb r1, [r4]
 	add r0, r0, #0x1c00
-	bl FUN_02037fb0
+	bl _ZN15CSceneDirection14startMapObjectEi
 	ldrsb r0, [r4, #1]
 	cmp r0, #4
 	addls pc, pc, r0, lsl #2
@@ -16766,7 +16766,7 @@ _0214951C:
 	ldrsb r1, [r4]
 	mov r2, r7
 	add r0, r0, #0x1c00
-	bl FUN_020383c4
+	bl _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc
 _02149544:
 	ldr r0, [r4, #0x18]
 	mov r1, #0
@@ -16833,7 +16833,7 @@ _021495F4:
 	ldrsb r1, [r4]
 	mov r2, r8
 	add r0, r0, #0x1c00
-	bl FUN_02038058
+	bl _ZN15CSceneDirection15setMapObjectPosEillli
 	ldr r0, [r4, #0x24]
 	mov r1, r7
 	bl _fgr
@@ -16895,7 +16895,7 @@ _021496E8:
 	ldrsb r1, [r4]
 	mov r2, r7
 	add r0, r0, #0x1c00
-	bl FUN_020383c4
+	bl _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc
 	add r0, r5, #0x364
 	add r8, r0, #0x4000
 	mov r7, #0
@@ -16919,7 +16919,7 @@ _02149734:
 	ldrsb r1, [r4]
 	add r0, r0, #0x1c00
 	ldmia r8, {r2, r3}
-	bl FUN_02038058
+	bl _ZN15CSceneDirection15setMapObjectPosEillli
 	ldr r0, [r4, #0x24]
 	mov r1, r7
 	bl _fgr
@@ -17010,7 +17010,7 @@ _02149884:
 	add r0, r6, #0x324
 	add r2, sp, #0x14
 	add r0, r0, #0x1c00
-	bl FUN_020383c4
+	bl _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc
 _021498A4:
 	ldr r0, [r4, #0x18]
 	mov r1, #0
@@ -17077,7 +17077,7 @@ _02149954:
 	ldrsb r1, [r4]
 	mov r2, r8
 	add r0, r0, #0x1c00
-	bl FUN_02038058
+	bl _ZN15CSceneDirection15setMapObjectPosEillli
 	ldr r0, [r4, #0x24]
 	mov r1, r7
 	bl _fgr
@@ -17144,7 +17144,7 @@ _02149A44:
 	add r0, r0, #0x1c00
 _02149A7C:
 	ldrsb r1, [r4]
-	bl FUN_020381a0
+	bl _ZN15CSceneDirection15setMapObjectRotEillli
 _02149A84:
 	add r10, r10, #1
 	add r4, r4, #0x38
@@ -17275,7 +17275,7 @@ _02149C18:
 	mov r1, r9
 	mov r2, r11
 	add r0, r0, #0x1c00
-	bl FUN_020388c0
+	bl _ZN15CSceneDirection17setMapObjectLayerEii
 	ldr r6, [sp, #0xc]
 	ldr r1, _02149D28 ; =0x0214CB00
 	mov r0, r6
@@ -17445,7 +17445,7 @@ FUN_ov131_02149e50: ; 0x02149E50
 	add r0, r10, #0x324
 	mov r1, r11
 	add r0, r0, #0x1c00
-	bl FUN_020385dc
+	bl _ZN15CSceneDirection15getMapObjectKeyEi
 	ldr r1, _0214A518 ; =g3DGameMapObject
 	mov r2, r0
 	ldr r1, [r1]

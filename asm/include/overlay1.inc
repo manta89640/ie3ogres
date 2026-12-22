@@ -506,7 +506,7 @@
 .public _ZN9CUtilGame20selectCpuTeamTacticsEi
 .public _ZN8Graphics11IsSubFadingEv
 .public _ZN9CUtilGame22tickActiveTacticsStateEv
-.public _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
+.public _ZN13STacticsState18getActiveTacticsIdEv
 .public _ZN9CUtilGame22tryActivateUserTacticsEii
 .public _ZN9CUtilGame21tryActivateCpuTacticsEii
 .public _ZN9CUtilGame18selectCpuPkCommandEiPiS0_
@@ -775,8 +775,8 @@
 .public FUN_ov16_02116974
 .public FUN_02053fc0
 .public _ZN10C3DSprFile9createTexEhhh
-.public _ZN12C3DPlaneCtrl18FUN_ov16__021113ccEi
-.public _ZN12C3DPlaneCtrl18FUN_ov16__021113f0Ei
+.public _ZN12C3DPlaneCtrl15getSheetTexDataEi
+.public _ZN12C3DPlaneCtrl16getSheetPlttDataEi
 .public _ZN10C3DSprFile15allocPlttBufferEiPPvPm
 .public strlen
 .public strcpy

@@ -145,7 +145,7 @@
 .public unk_0208FDDC
 .public unk_0208FDE4
 .public unk_0208FDEC
-.public FUN_0205e1e8
+.public _ZN10C3DGameMap14findNodeByNameEPKc
 .public FUN_0205d734
 .public FUN_0205d9a4
 .public FUN_0205dbdc

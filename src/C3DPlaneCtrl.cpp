@@ -9,21 +9,21 @@
 #include "init/arm9_init.hpp"// IWYU pragma: keep
 
 
-void *C3DPlaneCtrl::FUN_ov16__021113cc(sfkey_t key)
+void *C3DPlaneCtrl::getSheetTexData(sfkey_t key)
 {
     C3DSprSheet *sheet = this->file.getSpriteSheet(key);
     if (!sheet) return NULL;
     return PAC_GetPtr(sheet->data, 0);
 }
 
-void *C3DPlaneCtrl::FUN_ov16__021113f0(sfkey_t key)
+void *C3DPlaneCtrl::getSheetPlttData(sfkey_t key)
 {
     C3DSprSheet *sheet = this->file.getSpriteSheet(key);
     if (!sheet) return NULL;
     return PAC_GetPtr(sheet->data, 1);
 }
 
-void *C3DPlaneCtrl::FUN_ov16__02111414(sfkey_t key)
+void *C3DPlaneCtrl::getSheetHeader(sfkey_t key)
 {
     C3DSprSheet *sheet = this->file.getSpriteSheet(key);
     if (!sheet) return NULL;

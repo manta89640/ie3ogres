@@ -41,6 +41,7 @@ public:
     /* 0x0205e5d8 */ void reset(void);
     void finalize(void);
     void update(u32 delta);
+    CModel *getObjectModel(int key);
 
     C3DGameMapObject_14 *unk14;
     u32 unk18;
