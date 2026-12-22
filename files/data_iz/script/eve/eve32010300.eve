@@ -787,7 +787,7 @@ function 55, 0x2036, 48, 49, 50, 51, 52 {
     if ne(party_status(L48), 0) {
         op_3058 L48, L49, 479
     }
-    if or(and(eq(L49, 0), not(op_4044(L48))), ne(L49, 0)) {
+    if or(and(eq(L49, 0), not(has_companion(L48))), ne(L49, 0)) {
         op_3059 L48, L49
     }
 }
@@ -806,7 +806,7 @@ function 56, 0x2037, 48, 51, 52 {
     if ne(party_status(op_410a()), 0) {
         op_3058 L48, 0, 479
     }
-    if not(op_4044(L48)) {
+    if not(has_companion(L48)) {
         op_3059 L48, 0
     }
 }
@@ -830,16 +830,16 @@ guard not(and(G57, 1)), eq(G10, 1) {
     op_2005 3001, 1, 0, 1
     timeline 0 {
         at_frame 0 {
-            op_306f 3001, 1, op_4045(0), 0
+            op_306f 3001, 1, party_actor_unit(0), 0
         }
         at_frame 20 {
-            op_306f 3606, 1, op_4045(0), 0
+            op_306f 3606, 1, party_actor_unit(0), 0
         }
         at_frame 30 {
-            op_306f 3747, 1, op_4045(0), 0
+            op_306f 3747, 1, party_actor_unit(0), 0
         }
         at_frame 15 {
-            op_306f 3818, 1, op_4045(0), 0
+            op_306f 3818, 1, party_actor_unit(0), 0
             open_unit_message 1, 3001, 1, 2, 389
             open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             show_message @"あっ！　あなたは…。"
@@ -877,16 +877,16 @@ guard not(and(G57, 1)), eq(G10, 1) {
 function 60, 0x1013
 guard eq(G8, 10) {
     op_2000 65503, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1, 403
     op_3058 2, 1, 403
@@ -1385,18 +1385,18 @@ guard eq(G8, 10) {
     op_3059 3606, 1
     op_3059 3747, 1
     op_3059 3818, 1
-    op_3058 op_4045(0), 0, 403
-    op_305a op_4045(0), 0, 23.25, 0.2099609375, -10.35009765625
-    op_305c op_4045(0), 0, 0.0
-    op_3058 op_4045(1), 0, 403
-    op_305a op_4045(1), 0, 21.75, 0.2099609375, -10.64990234375
-    op_305c op_4045(1), 0, 0.0
-    op_3058 op_4045(2), 0, 403
-    op_305a op_4045(2), 0, 22.10009765625, 0.2099609375, -9.85009765625
-    op_305c op_4045(2), 0, 0.0
-    op_3058 op_4045(3), 0, 403
-    op_305a op_4045(3), 0, 22.550048828125, 0.2099609375, -8.89990234375
-    op_305c op_4045(3), 0, 0.0
+    op_3058 party_actor_unit(0), 0, 403
+    op_305a party_actor_unit(0), 0, 23.25, 0.2099609375, -10.35009765625
+    op_305c party_actor_unit(0), 0, 0.0
+    op_3058 party_actor_unit(1), 0, 403
+    op_305a party_actor_unit(1), 0, 21.75, 0.2099609375, -10.64990234375
+    op_305c party_actor_unit(1), 0, 0.0
+    op_3058 party_actor_unit(2), 0, 403
+    op_305a party_actor_unit(2), 0, 22.10009765625, 0.2099609375, -9.85009765625
+    op_305c party_actor_unit(2), 0, 0.0
+    op_3058 party_actor_unit(3), 0, 403
+    op_305a party_actor_unit(3), 0, 22.550048828125, 0.2099609375, -8.89990234375
+    op_305c party_actor_unit(3), 0, 0.0
     op_3058 3001, 0, 389
     op_305a 3001, 0, 21.10009765625, 0.2099609375, -9.300048828125
     op_305c 3001, 0, 0.0
@@ -1404,7 +1404,7 @@ guard eq(G8, 10) {
     op_201a 10400
     op_2002
     op_201d 22
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     op_3063 2, -38.0, 337.0, 0.0, 0, 0.0
     fade_in 1
     op_201c 35080006, 1, "響木監督が呼んでる！グラウンドへ急ごう！"

@@ -7,8 +7,8 @@
 class CGameData
 {
 public:
-    /* 0x020630e8 */ void loadPassData(SRecordPass *recordPass);
-    /* 0x02063248 */ void getPassData(st_save_pass_short *savePassShort);
+    void loadPassData(SRecordPass *recordPass);
+    void getPassData(st_save_pass_short *savePassShort);
 
     int getMatchPeriod(void) const
     {
@@ -39,36 +39,30 @@ public:
     u32 matchFlags;
     u32 matchTime;
     u32 halfTimeLimits[4];
-    u8 unk18;
-    u8 unk19;
+    u8 sessionScriptValue;
+    u8 sessionMode;
     u8 isWirelessMatch;
     u8 isMultiPlayer;
-    u8 unk1C;
-    u8 unk1D;
-    u8 unk1E;
-    u8 unk1F;
-    u32 unk20[4];
-    u8 unk30[2];
-    u8 unk32[4];
-    u16 unk36[2][16];
-    u8 unk76;
-    u8 unk77;
+    u8 sessionOptions[4];
+    u32 wirelessTeamByAid[4];
+    u8 teamLeaderAid[2];
+    u8 wirelessPlayerSlots[4];
+    u16 wirelessTeamRosters[2][16];
+    u8 rosterFlags[2];
     u32 matchScoreState;
-    u16 unk7C[4];
-    u8 unk84;
-    u8 unk85;
-    u8 unk86;
+    u16 scoreDetails[4];
+    u8 linkMenuFlags[3];
     u8 wirelessFlagA;
     u8 wirelessFlagB;
     u8 superLinkNumber; // 0: ie2, 1: ie3
-    u8 unk8A;
-    u8 unk8B;
+    u8 isWirelessBattle;
+    u8 linkMatchMode;
     u8 matchSubPhase;
     u8 isBonusDrop;
-    u8 unk8E;
+    u8 matchSetupMode;
     u8 matchPhase;
     u8 matchEndRule;
-    u8 unk91;
+    u8 matchRuleFlags;
     union {
         struct {
             u16 matchTeamId;
@@ -79,47 +73,33 @@ public:
     u8 teamControl[2];
     u8 teamScores[2];
     u8 home_team;
-    u8 unk9B;
-    u8 unk9C;
-    u8 unk9D;
-    u16 unk9E;
-    u16 unkA0;
+    u8 teamSelectionMode;
+    u8 menuReturnSelection;
+    u8 hasMatchPenalty;
+    u16 friendshipPointPenalty;
+    u16 moneyPenalty;
     u16 fieldId;
-    u16 unkA4;
-    u8 unkA6;
-    u8 unkA7;
-    u8 unkA8;
-    u8 unkA9;
-    u8 unkAA;
-    u8 unkAB;
-    s8 unkAC;
-    u8 unkAD;
-    u8 unkAE;
+    u16 fieldEventId;
+    u8 fieldEventOptions[6];
+    s8 recruitChoice;
+    u8 recruitmentFlags[2];
     u8 fromMovieView;
-    u32 unkB0;
-    u32 unkB4;
-    u32 unkB8;
+    u32 eventCountdown;
+    u32 pendingEventId;
+    u32 eventParameter;
     u32 matchResultFlags;
     st_save_game_data saveGameData;
     st_save_practice savePractice;
-    u8 unk11AC;
-    u8 unk11AD;
-    u8 unk11AE;
-    u8 unk11AF;
+    u8 practiceSaveFlags[4];
     SRecordHeader saveHeader;
     st_save_pass *savePassData;
-    u8 unk1234;
-    u8 unk1235;
-    u8 unk1236;
-    u8 unk1237;
-    u32 unk1238;
-    u32 unk123C;
-    u32 unk1240;
-    u8 unk1244;
-    u8 unk1245;
+    u8 passTransferFlags[4];
+    u32 passTransferState[3];
+    u8 passTeamFlags;
+    u8 isLocalLinkMatch;
     u8 passTeamIdx;
-    u8 unk1247;
-    u32 unk1248;
+    u8 passTeamOptions;
+    u32 recordPlayTime;
 };
 
 extern CGameData gGameData;

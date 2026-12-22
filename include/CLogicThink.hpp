@@ -287,6 +287,7 @@ public:
     int getMapFieldId(const char *mapName);
     int countStartingUnits(int teamIdx, int positionMode);
     int countActiveTeamUnits(int teamIdx);
+    BOOL hasCompanion(int teamIdx, u16 unitNo);
     int countCompanions(int teamIdx);
     int countTeamRosterUnits(int teamIdx);
     int countActiveStarters(int teamIdx);

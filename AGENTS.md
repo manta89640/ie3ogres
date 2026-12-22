@@ -210,6 +210,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
   `#pragma define_section` with `".rodata" ".rodata"` and bracket them with `#pragma section`
   begin/end. Keep writable arrays outside. See `CSubAdventureScreenTaisenRoute::unpackPictures`.
 
+- In TaisenRouteAccess, loading the u64 link field into a local before testing
+  `(1 << index) & links` matches both the signed mask and the paired loads.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

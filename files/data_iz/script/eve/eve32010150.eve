@@ -745,16 +745,16 @@ function 52, 0x1023 {
     op_201b
     op_2030 65535, current_map_name()
     op_201a
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 1, 1, 403
     op_3058 211, 1, 41
     op_305a 1, 1, -52.0, 0.2099609375, 10.0
@@ -890,9 +890,9 @@ function 52, 0x1023 {
     op_3058 211, 1
     op_3059 1, 1
     op_3059 211, 1
-    op_3058 op_4045(0), 0, 403
-    op_305a op_4045(0), 0, -43.169921875, 0.2099609375, 8.5
-    op_305c op_4045(0), 0, 0.0
+    op_3058 party_actor_unit(0), 0, 403
+    op_305a party_actor_unit(0), 0, -43.169921875, 0.2099609375, 8.5
+    op_305c party_actor_unit(0), 0, 0.0
     op_3058 2, 1, 403
     op_305a 2, 1, -26.0, 0.2099609375, 3.0
     op_305c 2, 1, 225.0
@@ -902,7 +902,7 @@ function 52, 0x1023 {
     op_3058 3, 1, 403
     op_305a 3, 1, -27.64990234375, 0.2099609375, 2.5
     op_305c 3, 1, 0.0
-    op_2023 op_4045(0), 0
+    op_2023 party_actor_unit(0), 0
     op_2022 10200
     op_2032
     fade_in 1, 15

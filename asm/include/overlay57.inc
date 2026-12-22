@@ -13,7 +13,7 @@
 .public _Z16IsLocalLinkMatchv
 .public sprintf
 .public FUN_ov16_020f5450
-.public unk_02099E98
+.public gRouteUsesSavedTeam
 .public gRouteTeamState
 .public _ZN10C3DSprFile7releaseEi
 .public g3DPlaneCtrl
@@ -172,7 +172,7 @@
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public _Z14GetCurrentModev
-.public FUN_ov131_021422e4
+.public _ZN10CUtilLogic14storeSavedTeamEi
 .public FUN_ov4_020bf6dc
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN10CSprDialog13confirmChoiceEv

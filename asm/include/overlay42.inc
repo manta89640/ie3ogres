@@ -15,12 +15,12 @@
 .public gUtilLogic
 .public gRouteTeamState
 .public _ZN14CScreenManager18getLoadedSceneMainEv
-.public FUN_020552dc
+.public _ZN17C2DAdventureLogic13getPartyActorEi
 .public FUN_0205430c
 .public _ZN14CSprButtonCtrl5clearEv
 .public _ZN12CSprAnimCtrl5clearEv
 .public FUN_020542c8
-.public FUN_ov131_021422e4
+.public _ZN10CUtilLogic14storeSavedTeamEi
 .public g2DAdventureLogic
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv

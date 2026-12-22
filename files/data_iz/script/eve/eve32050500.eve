@@ -875,16 +875,16 @@ guard eq(G8, 0) {
 function 57, 0x1017
 guard eq(G8, 10) {
     op_2000 65502, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1, 482
     op_3058 3, 1, 481
@@ -1324,16 +1324,16 @@ guard eq(G8, 10) {
     call_external 3, 905204, 0x1001
     op_3006 0
     op_30fa 11 &
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_303e 21, 21.5, 0.5, 18.75
     op_305a 1, 1, 21.5, 0.239990234375, 19.10009765625
     op_305a 11, 1, 21.5, 0.239990234375, 16.5
@@ -1850,28 +1850,28 @@ guard eq(G8, 10) {
     op_3059 1810, 1
     op_3098 21, 1.0
     op_303d 21
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 21.5, 0.239990234375, 18.0
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 20.5, 0.239990234375, 17.0
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 21.5, 0.239990234375, 17.0
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 22.5, 0.239990234375, 17.0
-    op_305c op_4045(3), 0, 90.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 21.5, 0.239990234375, 16.0
-    op_305c op_4045(4), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 21.5, 0.239990234375, 18.0
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 20.5, 0.239990234375, 17.0
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 21.5, 0.239990234375, 17.0
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 22.5, 0.239990234375, 17.0
+    op_305c party_actor_unit(3), 0, 90.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 21.5, 0.239990234375, 16.0
+    op_305c party_actor_unit(4), 0, 90.0
     op_3058 14, 1
     op_305a 14, 1, 14.0, 0.239990234375, 16.0
     op_305c 14, 1, 45.0
     op_4059 11, 239
     op_201b 50600
     op_2002
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     fade_in 0
     stop_bgm 0, 0, 500
     op_201d 35080035, 1, "練習が終わったら　春奈に声をかけよう！"

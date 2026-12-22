@@ -758,16 +758,16 @@ function 54, 0x1023 {
     fade_out 1, 15
     op_3059 1753, 1
     op_3059 1754, 1
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     set_bgm 0, "E204", 1000
     play_bgm 0, 0
     op_2012
@@ -988,25 +988,25 @@ function 54, 0x1023 {
     op_3059 1754, 1
     op_3059 1661, 1
     op_3059 1662, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -12.0, 0.239990234375, -8.5
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -13.0, 0.239990234375, -9.5
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -12.0, 0.239990234375, -9.5
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -11.0, 0.239990234375, -9.5
-    op_305c op_4045(3), 0, 90.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, -12.0, 0.239990234375, -10.5
-    op_305c op_4045(4), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -12.0, 0.239990234375, -8.5
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -13.0, 0.239990234375, -9.5
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -12.0, 0.239990234375, -9.5
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -11.0, 0.239990234375, -9.5
+    op_305c party_actor_unit(3), 0, 90.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, -12.0, 0.239990234375, -10.5
+    op_305c party_actor_unit(4), 0, 90.0
     op_201a 80700
     set_bgm 0, "SR_106"
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 1
     op_201c 35080054, 1, "赤キャップのおじさん？さがしてみよう！"
     play_bgm 0, 0

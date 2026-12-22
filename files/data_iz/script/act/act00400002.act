@@ -5,12 +5,12 @@ function 1, 4097 {
     set_sprite_pos 0, 256, 162
     show_sprite 0, 1
     if eq(op_40f0(), 1) {
-        op_3078 -1
+        load_tp_gauge -1
     }
     else 1 {
-        op_3078 -2
+        load_tp_gauge -2
     }
-    op_3079
+    show_tp_gauge
     set &L15, op_40f0()
     set &L13, op_401c()
     set &L14, op_400e(L13, 0, L15)
@@ -269,7 +269,7 @@ function 1, 4097 {
             op_310d L14, 135, 10, 1
             op_40f7 L13, 350
             op_40f7 L14, 350
-            op_3077 4 &
+            advance_set_piece_kick 4 &
         }
         at_frame 130 {
             play_effect_clip 0, "00_ef", 2 &

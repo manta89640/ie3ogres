@@ -380,7 +380,7 @@ Overlay overlay16
 	Object main.nef.p/src_script_CSceneScriptThreadSound.cpp.o
 	Object main.nef.p/src_script_CSceneScriptThreadActors.cpp.o
 	Object main.nef.p/src_script_CSceneScriptThreadStage.cpp.o
-	Object main.nef.p/asm_overlay16_scenescriptthread_2.s.o
+	Object main.nef.p/src_script_CSceneScriptMatchDisplay.cpp.o
 	Object main.nef.p/src_script_CSceneScriptNameplate.cpp.o
 	Object main.nef.p/src_script_CSceneScriptGameMode.cpp.o
 	Object main.nef.p/src_script_CSceneScriptSlotCommands.cpp.o
@@ -635,6 +635,34 @@ Overlay overlay47
 {
 	After overlay16
 	Object main.nef.p/asm_overlay47_overlay47.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRoutePageSprite.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_layout.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteResources.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_pages.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRoutePageBuffer.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_bind.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteSprites.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_menus.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRoutePlanes.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_cursor.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteColors.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_neighbors.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteDetails.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_textures.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteAccess.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_drawing.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteMapPlanes.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_dialogs.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteChoiceCursor.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_arrows.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteActions.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_navigation.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteSelection.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_change_page.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteScroll.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_input.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteLaunch.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_screen.s.o
 	Object main.nef.p/src_adventurescreen_CMainAdventureScreenTaisenRoute.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_destructors.s.o
 }
@@ -659,9 +687,19 @@ Overlay overlay49
 	Object main.nef.p/src_adventurescreen_TaisenRuleResources.cpp.o
 	Object main.nef.p/asm_overlay49_taisen_rule_sprites.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRuleSprites.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleMenu.cpp.o
+	Object main.nef.p/asm_overlay49_taisen_rule_menu_group.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleHighlight.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleButtons.cpp.o
+	Object main.nef.p/asm_overlay49_taisen_rule_dialogs.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleSelection.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleKeys.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleTouch.cpp.o
+	Object main.nef.p/asm_overlay49_taisen_rule_team_buttons.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleUpdate.cpp.o
 	Object main.nef.p/asm_overlay49_overlay49.s.o
 	Object main.nef.p/src_adventurescreen_CMainAdventureScreenTaisenRule.cpp.o
-	Object main.nef.p/asm_overlay49_taisen_rule_destructors.s.o
+	Object main.nef.p/asm_overlay49_taisen_rule_paths.s.o
 }
 Overlay overlay50
 {
@@ -1111,7 +1149,7 @@ Overlay overlay131
 	Object main.nef.p/src_script_CSceneScriptItemName.cpp.o
 	Object main.nef.p/asm_overlay131_scriptAdventureProgress.s.o
 	Object main.nef.p/src_script_CSceneScriptUnitName.cpp.o
-	Object main.nef.p/asm_overlay131_scriptRosterQueries.s.o
+	Object main.nef.p/src_script_CSceneScriptRosterQueries.cpp.o
 	Object main.nef.p/src_script_CSceneScriptMatchSetup.cpp.o
 	Object main.nef.p/asm_overlay131_scriptAdventureCommands.s.o
 }

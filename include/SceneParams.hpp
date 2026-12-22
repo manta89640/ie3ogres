@@ -14,7 +14,7 @@ typedef struct {
     u8 unk21;
     u8 unk22;
     u8 unk23;
-    u32 unk24;
+    u32 menuOptions;
     u8 menuTeamIdx;
     u8 menuLocked;
     u8 menuStartPage;

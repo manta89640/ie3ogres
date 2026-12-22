@@ -28,11 +28,11 @@ void CMainAdventureScreenTaisenRule::releaseFiles(int index)
     }
 }
 
-void CMainAdventureScreenTaisenRule::releaseTeamSprite()
+void CMainAdventureScreenTaisenRule::releaseNoticeTexture()
 {
-    if (teamSprite > 0) {
-        g3DPlaneCtrl->file.release(teamSprite);
-        teamSprite = 0;
+    if (noticeTexture > 0) {
+        g3DPlaneCtrl->file.release(noticeTexture);
+        noticeTexture = 0;
     }
 }
 
@@ -49,7 +49,7 @@ void CMainAdventureScreenTaisenRule::releaseResources()
             sprites[i] = 0;
         }
     }
-    releaseTeamSprite();
+    releaseNoticeTexture();
 }
 
 #pragma optimization_level reset

@@ -55,7 +55,7 @@
 .public _ZN4Unit12getRawUnitIdEv
 .public _Z14GetUserTeamIdxv
 .public FUN_0204b2f4
-.public unk_02099E98
+.public gRouteUsesSavedTeam
 .public gSceneParams
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gBgMenuManager

@@ -5,10 +5,10 @@ function 1, 4097 {
     op_3074 5
     op_3071 0.0, 0.0, 180.0, 0.0 &
     if eq(op_4025(), 1) {
-        op_3056 1
+        stage_goal 1
     }
     else 1 {
-        op_3056 1
+        stage_goal 1
     }
     load_se_bank 2, "3D_000_b"
     create_player 3, 0, 1

@@ -116,6 +116,6 @@ function 1, 4097 {
     free_sprite 0
     free_sprite 1
     nameplate_destroy
-    op_304d L1, L2
+    separate_encounter_units L1, L2
     op_304c
 }

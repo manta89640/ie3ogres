@@ -937,7 +937,7 @@ guard eq(G8, 0) {
 }
 function 59, 0x1013
 guard eq(G8, 10), eq(G9, 1) {
-    op_2019 op_4045(0), 0
+    op_2019 party_actor_unit(0), 0
     op_2034 65535, current_map_name()
     set &G52, or(G52, 2)
     fade_in 0
@@ -968,7 +968,7 @@ guard eq(G8, 10), eq(G9, 1) {
 }
 function 60, 0x1013
 guard eq(G8, 10), ne(G9, 1) {
-    op_2019 op_4045(0), 0
+    op_2019 party_actor_unit(0), 0
     op_2034 65535, current_map_name()
     fade_in 0
     open_unit_message 1, 1860, 0, 2

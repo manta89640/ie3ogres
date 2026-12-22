@@ -1,4 +1,5 @@
 // clang-format off
+#include "CTeamTacticsTable.hpp"
 #include "CUtilGame.hpp"
 #include "C3DFieldSprite.hpp"
 #include "CConfig.hpp"
@@ -35,7 +36,6 @@ extern u8 gShootChainStrE[];
 extern u8 gShootChainStrF[];
 extern u8 gSpecialRuleCtxA[];
 extern u8 gSpecialRuleCtxB[];
-extern u8 gTeamTacticsTable[];
 
 extern "C" {
 void _ZN4Unit16addSpCmdUseCountEthPh(void);
@@ -1189,7 +1189,7 @@ u8 CUtilGame::getTeamTacticsMode(int teamIdx)
 
 void CUtilGame::setTeamTacticsMode(int teamIdx, int mode)
 {
-    SetTeamTacticsModeRaw(gTeamTacticsTable, (u8)teamIdx, (u8)mode);
+    SetTeamTacticsModeRaw(&gTeamTacticsTable, (u8)teamIdx, (u8)mode);
 }
 
 int CUtilGame::getTeamEncountPower(int teamIdx)

@@ -746,27 +746,27 @@ guard eq(G5, 61650) {
     open_unit_message 1, 1, 2, 2
     show_message @"チームＫは{目|め}の{前|まえ}だ！\nフィディオたちのためにも\nオレたちが{行|い}かなきゃな！", "", "", ""
     close_message
-    op_3066 op_4045(0), 0, 0.0, 0.0, -0.5, 0.02099609375, 1 &
+    op_3066 party_actor_unit(0), 0, 0.0, 0.0, -0.5, 0.02099609375, 1 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0
     op_2016
 }
 function 53, 0x1023
@@ -785,26 +785,26 @@ guard eq(G5, 61700) {
             close_message
         }
     }
-    op_3066 op_4045(0), 0, 0.0, 0.0, -0.5, 0.02099609375, 1 &
+    op_3066 party_actor_unit(0), 0, 0.0, 0.0, -0.5, 0.02099609375, 1 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0
     op_2016
 }

@@ -148,7 +148,7 @@
 .public gAllocator
 .public gAudioPlayer
 .public gUnitMan
-.public unk_02099E98
+.public gRouteUsesSavedTeam
 .public gUtilGame
 .public gActiveUnitMan
 .public g3DGameMap

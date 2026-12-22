@@ -723,27 +723,27 @@ function 48, 0x202F, 40 {
 }
 function 49, 0x1023 {
     op_2010
-    op_306f 1117, 1, op_4045(0), 0
+    op_306f 1117, 1, party_actor_unit(0), 0
     open_unit_message 1, 1117, 0, 2
     show_message @"おにーちゃん！\nそろそろ　{戻|もど}ってきてよー！", ""
     close_message
     fade_out 1
-    op_3058 op_4045(0), 0
-    op_3058 op_4045(1), 0
-    op_3058 op_4045(2), 0
-    op_3058 op_4045(3), 0
+    op_3058 party_actor_unit(0), 0
+    op_3058 party_actor_unit(1), 0
+    op_3058 party_actor_unit(2), 0
+    op_3058 party_actor_unit(3), 0
     op_3058 1117, 1
-    op_305a op_4045(0), 0, -1.219970703125, 0.2099609375, 20.610107421875
-    op_305a op_4045(1), 0, -2.219970703125, 0.2099609375, 19.610107421875
-    op_305a op_4045(2), 0, -2.219970703125, 0.2099609375, 20.610107421875
-    op_305a op_4045(3), 0, -2.219970703125, 0.2099609375, 21.610107421875
+    op_305a party_actor_unit(0), 0, -1.219970703125, 0.2099609375, 20.610107421875
+    op_305a party_actor_unit(1), 0, -2.219970703125, 0.2099609375, 19.610107421875
+    op_305a party_actor_unit(2), 0, -2.219970703125, 0.2099609375, 20.610107421875
+    op_305a party_actor_unit(3), 0, -2.219970703125, 0.2099609375, 21.610107421875
     op_305a 1117, 1, -0.219970703125, 0.2099609375, 20.610107421875
-    op_305c op_4045(0), 0, 0.0
-    op_305c op_4045(1), 0, 0.0
-    op_305c op_4045(2), 0, 0.0
-    op_305c op_4045(3), 0, 0.0
+    op_305c party_actor_unit(0), 0, 0.0
+    op_305c party_actor_unit(1), 0, 0.0
+    op_305c party_actor_unit(2), 0, 0.0
+    op_305c party_actor_unit(3), 0, 0.0
     op_305c 1117, 1, 180.0
-    op_2018 op_4045(0), 0
+    op_2018 party_actor_unit(0), 0
     fade_in 1
     open_unit_message 1, 1117, 0, 2
     show_message @"ふーん　なかなか\nスジが{良|い}いなあ。", ""
@@ -765,11 +765,11 @@ function 49, 0x1023 {
     open_unit_message 1, 1117, 0, 1
     show_message @"ほら　{上|うえ}{画面|がめん}を{見|み}てみてよ。", "", "", ""
     close_message
-    op_305c op_4045(0), 0, 270.0
-    op_305c op_4045(1), 0, 270.0
-    op_305c op_4045(2), 0, 270.0
-    op_305c op_4045(3), 0, 270.0
-    op_305c op_4045(4), 0, 270.0
+    op_305c party_actor_unit(0), 0, 270.0
+    op_305c party_actor_unit(1), 0, 270.0
+    op_305c party_actor_unit(2), 0, 270.0
+    op_305c party_actor_unit(3), 0, 270.0
+    op_305c party_actor_unit(4), 0, 270.0
     wait 60
     set &F4, 1
     timeline 0 {
@@ -826,12 +826,12 @@ function 49, 0x1023 {
     }
     op_4084 0, 0, 2
     wait 30
-    op_306f op_4045(0), 0, 1117, 1
-    op_306f op_4045(1), 0, 1117, 1
-    op_306f op_4045(2), 0, 1117, 1
-    op_306f op_4045(3), 0, 1117, 1
-    op_306f op_4045(4), 0, 1117, 1
-    op_306f 1117, 1, op_4045(0), 0
+    op_306f party_actor_unit(0), 0, 1117, 1
+    op_306f party_actor_unit(1), 0, 1117, 1
+    op_306f party_actor_unit(2), 0, 1117, 1
+    op_306f party_actor_unit(3), 0, 1117, 1
+    op_306f party_actor_unit(4), 0, 1117, 1
+    op_306f 1117, 1, party_actor_unit(0), 0
     open_unit_message 1, 1117, 0, 2
     show_message @"これさえあれば\nいくら　おにーちゃんでも\n{迷|まよ}うことは{無|な}いと{思|おも}うよ！", "", "", ""
     close_message

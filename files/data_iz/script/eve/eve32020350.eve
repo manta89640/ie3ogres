@@ -1326,24 +1326,24 @@ guard eq(G8, 20) {
     op_3059 3005, 1
     op_3059 12, 1
     op_3059 14, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -8.0, 0.159912109375, -2.0
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -9.0, 0.159912109375, -3.0
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -8.0, 0.159912109375, -3.0
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -7.0, 0.159912109375, -3.0
-    op_305c op_4045(3), 0, 90.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, -8.0, 0.159912109375, -4.0
-    op_305c op_4045(4), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -8.0, 0.159912109375, -2.0
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -9.0, 0.159912109375, -3.0
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -8.0, 0.159912109375, -3.0
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -7.0, 0.159912109375, -3.0
+    op_305c party_actor_unit(3), 0, 90.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, -8.0, 0.159912109375, -4.0
+    op_305c party_actor_unit(4), 0, 90.0
     op_201a 20400
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 1
     stop_bgm 0, 0, 500
     op_201c 35080029, 1, "２人があやしい！！あとをつけてみよう！"

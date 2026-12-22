@@ -636,7 +636,7 @@ public:
     void setUnitFieldPosPercent(u16 unitNo, int xPct, int yPct);
     int getUnitFieldPosXPct(u16 unitNo);
     int getUnitFieldPosYPct(u16 unitNo);
-    void separateEncounterUnits(u16 unitNoA, u16 unitNoB);
+    void separateEncounterUnits(int unitNoA, int unitNoB);
     BOOL setUnitActionParamByNo(u16 unitNo, int param);
     void assignUnitUniformNo(u16 unitNo, u8 uniformNo);
     BOOL isUnitDefender(Unit *unit);
@@ -1077,6 +1077,7 @@ public:
     int getScoutCandidates(SScoutCandidate *out);
     int getHeadhuntCandidates(SScoutCandidate *out);
     void loadSavedTeam(u8 slot);
+    void storeSavedTeam(int slot);
     ~CUtilLogic() {}
 
 private:

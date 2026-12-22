@@ -19,7 +19,7 @@
 .public _Z14IsPlayPeriodPkv
 .public _ZN9CUtilGame10getPkStateEP8SPkState
 .public _ZN11CLogicThink13setRouteMatchEt
-.public unk_020A0B40
+.public gRouteBattleStats
 .public gTeamTacticsTable
 .public gUtilGame
 .public gLogicThink

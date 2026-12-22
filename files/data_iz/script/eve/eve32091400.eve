@@ -813,16 +813,16 @@ function 55, 0x1023 {
     unlock_movie 50
     set_bgm 0, "E309", 500
     play_bgm 0, 0
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1, 482
     op_3058 10, 1, 481
@@ -1403,21 +1403,21 @@ function 55, 0x1023 {
     op_3059 3004, 2
     op_3059 3001, 2
     op_3059 3002, 2
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -11.0, 0.159912109375, -1.0
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -12.0, 0.159912109375, -2.0
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -11.0, 0.159912109375, -2.0
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -10.0, 0.159912109375, -2.0
-    op_305c op_4045(3), 0, 90.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, -11.0, 0.159912109375, -3.0
-    op_305c op_4045(4), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -11.0, 0.159912109375, -1.0
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -12.0, 0.159912109375, -2.0
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -11.0, 0.159912109375, -2.0
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -10.0, 0.159912109375, -2.0
+    op_305c party_actor_unit(3), 0, 90.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, -11.0, 0.159912109375, -3.0
+    op_305c party_actor_unit(4), 0, 90.0
     op_3058 1106, 1
     op_305a 1106, 1, -9.800048828125, 0.159912109375, 0.75
     op_305c 1106, 1, 225.0
@@ -1425,7 +1425,7 @@ function 55, 0x1023 {
     op_2000 16, current_map_name()
     set_bgm 0, "SR_106"
     op_2002
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     fade_in 0
     op_201d 35080089, 1, "もう１つの証拠…？ロココをさがせ！"
     play_bgm 0, 0

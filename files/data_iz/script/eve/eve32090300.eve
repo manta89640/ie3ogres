@@ -762,21 +762,21 @@ function 55, 0x1017
 guard eq(G8, 5) {
     op_2013
     op_2000 33, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_303c 21, "mo", 1457, current_map_name()
     op_303e 21, -10.0, 6.5, -20.0
     op_3040 21, 0.0, 0.0, 0.0
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     op_40bc 1
     op_3062 3, -7.409912109375, 3.0, -1.590087890625, 0, 0.0
     op_3063 2, 0.0, 310.0, 0.0, 0, 0.0
@@ -798,16 +798,16 @@ guard eq(G8, 5) {
 }
 function 56, 0x1017
 guard eq(G8, 10) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 1323, 1, 513
     op_3058 1317, 1, 514
     op_3058 1320, 1
@@ -847,7 +847,7 @@ guard eq(G8, 10) {
     op_3098 22, 0.85009765625
     op_3080 22, 0.139892578125
     op_307f 22, 1
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     op_40bc 0
     op_3062 3, 7.18994140625, 1.239990234375, -4.7900390625, 0, 0.0
     op_3063 2, -17.0, 45.0, 0.0, 0, 0.0
@@ -970,16 +970,16 @@ guard eq(G8, 10) {
 function 57, 0x1017
 guard eq(G8, 20) {
     op_2000 65535, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 30, 1
@@ -1118,26 +1118,26 @@ guard eq(G8, 20) {
             op_3059 14, 1
         }
     }
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 9.699951171875, -4.260009765625, 10.5
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 10.699951171875, -4.260009765625, 11.5
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 9.699951171875, -4.260009765625, 11.5
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 8.699951171875, -4.260009765625, 11.5
-    op_305c op_4045(3), 0, 270.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 9.699951171875, -4.260009765625, 12.5
-    op_305c op_4045(4), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 9.699951171875, -4.260009765625, 10.5
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 10.699951171875, -4.260009765625, 11.5
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 9.699951171875, -4.260009765625, 11.5
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 8.699951171875, -4.260009765625, 11.5
+    op_305c party_actor_unit(3), 0, 270.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 9.699951171875, -4.260009765625, 12.5
+    op_305c party_actor_unit(4), 0, 270.0
     op_201d 337
     op_201d 338
     op_201a 90400
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 1
     op_201c 35080064, 0, "ロニージョ…なぜあんなことを？"
     op_2016

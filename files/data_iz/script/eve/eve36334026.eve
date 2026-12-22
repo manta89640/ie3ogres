@@ -795,7 +795,7 @@ function 45, 0x202C, 37, 38, 39, 40, 41 {
     if ne(party_status(L37), 0) {
         op_3058 L37, L38, 479
     }
-    if or(and(eq(L38, 0), not(op_4044(L37))), ne(L38, 0)) {
+    if or(and(eq(L38, 0), not(has_companion(L37))), ne(L38, 0)) {
         op_3059 L37, L38
     }
 }
@@ -820,10 +820,10 @@ guard streq(current_map_name(), "mr22b01") {
     }
     wait 30
     op_3059 3340, 26
-    op_305c op_4045(0), 0, 0.0
+    op_305c party_actor_unit(0), 0, 0.0
     fade_in 1
     wait 30
-    call_2003 op_4045(0), 0, 0, 0, 30
+    call_2003 party_actor_unit(0), 0, 0, 0, 30
     set &G52, or(G52, 16)
     op_2013
 }
@@ -848,10 +848,10 @@ guard streq(current_map_name(), "mr24b02") {
     }
     wait 30
     op_3059 3340, 26
-    op_305c op_4045(0), 0, -45.0
+    op_305c party_actor_unit(0), 0, -45.0
     fade_in 1
     wait 30
-    call_2003 op_4045(0), 0, 0, 0, 30
+    call_2003 party_actor_unit(0), 0, 0, 0, 30
     set &G52, or(G52, 32)
     op_2013
 }
@@ -862,7 +862,7 @@ guard streq(current_map_name(), "mr02b04") {
     op_305c 3340, 26, 0.0
     wait 45
     op_2004 3340, 26, 0, 0, 30
-    op_306f 3340, 26, op_4045(0), 0
+    op_306f 3340, 26, party_actor_unit(0), 0
     wait 45
     open_unit_message 1, 3340, 0, 2
     show_message @"…{仲間|なかま}になる！", ""

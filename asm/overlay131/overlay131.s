@@ -8506,7 +8506,7 @@ _021421CC: .word 0x000003E7
 _021421D0: .word 0x91A2B3C5
 _021421D4: .word 0x88888889
 _021421D8: .word gRouteTeamState
-_021421DC: .word unk_020A0B40
+_021421DC: .word gRouteBattleStats
 _021421E0: .word gLogicThink
 _021421E4: .word gSpecialRuleCtxB
 _021421E8: .word gPkDebugInput
@@ -8582,8 +8582,8 @@ _021422DC: .word unk_020A1656
 _021422E0: .word unk_020A165C
 	arm_func_end _ZN10CUtilLogic13loadSavedTeamEh
 
-	arm_func_start FUN_ov131_021422e4
-FUN_ov131_021422e4: ; 0x021422E4
+	arm_func_start _ZN10CUtilLogic14storeSavedTeamEi
+_ZN10CUtilLogic14storeSavedTeamEi: ; 0x021422E4
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	add r1, r6, #3
@@ -8636,7 +8636,7 @@ _02142390:
 _0214239C: .word gLogicThink
 _021423A0: .word unk_020A1656
 _021423A4: .word unk_020A165C
-	arm_func_end FUN_ov131_021422e4
+	arm_func_end _ZN10CUtilLogic14storeSavedTeamEi
 
 	arm_func_start FUN_ov131_021423a8
 FUN_ov131_021423a8: ; 0x021423A8

@@ -771,7 +771,7 @@ function 52, 0x2033 {
 function 53, 0x1023
 guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
     op_2010
-    op_306f 3203, 1, op_4045(0), 0
+    op_306f 3203, 1, party_actor_unit(0), 0
     open_unit_message 1, 3203, 0, 2, 529
     show_message @"フフ　おろかな。\nわたしたちに{刃向|はむ}かうと{言|い}うのですか？", "", "" &
     show_yes_no_choice
@@ -802,7 +802,7 @@ guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
 function 54, 0x1023
 guard and(G57, 1), eq(G10, 1) {
     op_2010
-    op_306f 3203, 1, op_4045(0), 0
+    op_306f 3203, 1, party_actor_unit(0), 0
     open_unit_message 1, 3203, 0, 2, 529
     show_message @"おや　まだわたしたちに\n{刃向|はむ}かうと{言|い}うのですか？", "", "" &
     show_yes_no_choice
@@ -833,16 +833,16 @@ guard and(G57, 1), eq(G10, 1) {
 function 55, 0x1013
 guard eq(G8, 10), eq(G9, 1) {
     op_2031 65502, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     set_bgm 0, "E309"
     play_bgm 0, 0
     op_200f
@@ -1267,21 +1267,21 @@ guard eq(G8, 10), eq(G9, 1) {
     op_3059 3205, 1
     op_3059 1833, 1
     set &G57, and(G57, 65534)
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -7.5, 0.139892578125, -21.0
-    op_305c op_4045(0), 0, 0.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -8.5, 0.139892578125, -22.0
-    op_305c op_4045(1), 0, 0.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -8.5, 0.139892578125, -21.0
-    op_305c op_4045(2), 0, 0.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -8.5, 0.139892578125, -20.0
-    op_305c op_4045(3), 0, 0.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, -9.5, 0.139892578125, -21.0
-    op_305c op_4045(4), 0, 0.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -7.5, 0.139892578125, -21.0
+    op_305c party_actor_unit(0), 0, 0.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -8.5, 0.139892578125, -22.0
+    op_305c party_actor_unit(1), 0, 0.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -8.5, 0.139892578125, -21.0
+    op_305c party_actor_unit(2), 0, 0.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -8.5, 0.139892578125, -20.0
+    op_305c party_actor_unit(3), 0, 0.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, -9.5, 0.139892578125, -21.0
+    op_305c party_actor_unit(4), 0, 0.0
     op_3058 3203, 1, 529
     op_3058 3201, 1, 530
     op_3058 3207, 1, 529
@@ -1314,7 +1314,7 @@ guard eq(G8, 10), eq(G9, 1) {
     op_305c 1833, 1, 225.0
     op_2018 90700
     op_2033
-    op_2019 op_4045(0), 0
+    op_2019 party_actor_unit(0), 0
     fade_in 1
     stop_bgm 0, 0, 500
     op_201a 35080067, 1, "急げ！！ガルシルド邸から脱出だ！"
@@ -1324,18 +1324,18 @@ guard eq(G8, 10), eq(G9, 1) {
 function 56, 0x1013
 guard eq(G8, 10), ne(G9, 1) {
     op_2031 65535, current_map_name()
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 0.0, 0.139892578125, -18.5
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 1.0, 0.139892578125, -17.5
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 0.0, 0.139892578125, -17.5
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -1.0, 0.139892578125, -17.5
-    op_305c op_4045(3), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 0.0, 0.139892578125, -18.5
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 1.0, 0.139892578125, -17.5
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 0.0, 0.139892578125, -17.5
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -1.0, 0.139892578125, -17.5
+    op_305c party_actor_unit(3), 0, 270.0
     op_3058 3203, 1, 529
     op_305a 3203, 1, 0.0, 0.139892578125, -20.0
     op_305c 3203, 1, 90.0
@@ -1348,7 +1348,7 @@ guard eq(G8, 10), ne(G9, 1) {
     op_3058 3210, 1, 529
     op_305a 3210, 1, 1.0, -4.260009765625, -21.300048828125
     op_305c 3210, 1, 135.0
-    op_2019 op_4045(0), 0
+    op_2019 party_actor_unit(0), 0
     fade_in 0, 15
     open_unit_message 1, 1, 9, 2
     show_message @"くそっ！　もう{一度|いちど}だ！\n{絶対|ぜったい}に{悪事|あくじ}の{証拠|しょうこ}をもって{帰|かえ}るぞ！", "", "", "", "", ""

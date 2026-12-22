@@ -786,18 +786,18 @@ guard eq(G8, 0) {
     fade_out 2, 20 &
     fade_out 1, 20
     op_2012
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
     op_3059 1106, 1
     op_3059 261, 1
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 1, 1
     op_3058 1106, 1
     op_3058 261, 1
@@ -925,16 +925,16 @@ guard eq(G8, 10) {
     fade_out 1
     op_202b 1, 0
     op_2000 65535, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 1, 1
     op_3058 10, 1
     op_3058 30, 1
@@ -1240,28 +1240,28 @@ guard eq(G8, 10) {
             op_3059 14, 1
             op_3059 1810, 1
             op_3059 12, 1
-            op_3058 op_4045(0), 0
-            op_305a op_4045(0), 0, 0.0, 0.25, 3.0
-            op_305c op_4045(0), 0, 90.0
-            op_3058 op_4045(1), 0
-            op_305a op_4045(1), 0, -1.0, 0.25, 2.0
-            op_305c op_4045(1), 0, 90.0
-            op_3058 op_4045(2), 0
-            op_305a op_4045(2), 0, 0.0, 0.25, 2.0
-            op_305c op_4045(2), 0, 90.0
-            op_3058 op_4045(3), 0
-            op_305a op_4045(3), 0, 1.0, 0.25, 2.0
-            op_305c op_4045(3), 0, 90.0
-            op_3058 op_4045(4), 0
-            op_305a op_4045(4), 0, 0.0, 0.25, 1.0
-            op_305c op_4045(4), 0, 90.0
+            op_3058 party_actor_unit(0), 0
+            op_305a party_actor_unit(0), 0, 0.0, 0.25, 3.0
+            op_305c party_actor_unit(0), 0, 90.0
+            op_3058 party_actor_unit(1), 0
+            op_305a party_actor_unit(1), 0, -1.0, 0.25, 2.0
+            op_305c party_actor_unit(1), 0, 90.0
+            op_3058 party_actor_unit(2), 0
+            op_305a party_actor_unit(2), 0, 0.0, 0.25, 2.0
+            op_305c party_actor_unit(2), 0, 90.0
+            op_3058 party_actor_unit(3), 0
+            op_305a party_actor_unit(3), 0, 1.0, 0.25, 2.0
+            op_305c party_actor_unit(3), 0, 90.0
+            op_3058 party_actor_unit(4), 0
+            op_305a party_actor_unit(4), 0, 0.0, 0.25, 1.0
+            op_305c party_actor_unit(4), 0, 90.0
             op_201b 50750
             op_201e 488
             op_2028 251
             op_2002
             op_305a 1118, 26, 0.0, 0.25, 5.5
             op_305c 1118, 26, 270.0
-            op_201c op_4045(0), 0
+            op_201c party_actor_unit(0), 0
             fade_in 1
             stop_bgm 0, 0, 500
             op_201d 35080054, 1, "開会式だ！！タイタニックスタジアムへ！"

@@ -743,12 +743,12 @@ function 51, 0x2032, 44 {
 }
 function 52, 0x1023 {
     op_2013
-    op_306f 1751, 1, op_4045(0), 0
+    op_306f 1751, 1, party_actor_unit(0), 0
     op_2004 1751, 1, 0
     open_unit_message 1, 1751, 0, 2
     show_message @"おっと　スタジアムは{満員|まんいん}なんだ！\nもうすぐ　ここでも{中継|ちゅうけい}を{映|うつ}すから\n{声|こえ}をかけておくれよ！", "", "", "", ""
     close_message
-    op_3069 op_4045(0), 0
-    op_305d op_4045(0), 0, 180.0, 15, 1
+    op_3069 party_actor_unit(0), 0
+    op_305d party_actor_unit(0), 0, 180.0, 15, 1
     op_2016
 }

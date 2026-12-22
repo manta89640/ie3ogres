@@ -9,7 +9,7 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN6Thread5YieldEv
 .public gGameData
-.public unk_02099E8F
+.public gRouteTeamEditRequested
 .public unk_0209A124
 .public MI_CpuFill8
 .public _ZN14CRecordManager15getRecordHeaderEP13SRecordHeader

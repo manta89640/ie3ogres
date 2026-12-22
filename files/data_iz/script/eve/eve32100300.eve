@@ -805,17 +805,17 @@ function 53, 0x2034, 45, 46 {
 function 54, 0x1023 {
     op_2013
     fade_out 1, 15
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
     op_3059 1661, 1
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 30, 1
@@ -1946,18 +1946,18 @@ function 54, 0x1023 {
     op_3059 3122, 1
     op_3098 2, 1.0
     op_3098 3, 1.0
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 6.0, 0.139892578125, 2.0
-    op_305c op_4045(0), 0, 180.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 7.0, 0.139892578125, 1.0
-    op_305c op_4045(1), 0, 180.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 7.0, 0.139892578125, 2.0
-    op_305c op_4045(2), 0, 180.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 7.0, 0.139892578125, 3.0
-    op_305c op_4045(3), 0, 180.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 6.0, 0.139892578125, 2.0
+    op_305c party_actor_unit(0), 0, 180.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 7.0, 0.139892578125, 1.0
+    op_305c party_actor_unit(1), 0, 180.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 7.0, 0.139892578125, 2.0
+    op_305c party_actor_unit(2), 0, 180.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 7.0, 0.139892578125, 3.0
+    op_305c party_actor_unit(3), 0, 180.0
     op_3058 1812, 0
     op_305a 1812, 0, 8.0, 0.139892578125, 2.0
     op_305c 1812, 0, 180.0
@@ -1974,7 +1974,7 @@ function 54, 0x1023 {
     op_4054 -1, 338, 338
     op_201b 100400
     op_2002
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     op_2026 30
     fade_in 1
     stop_bgm 0, 0, 500

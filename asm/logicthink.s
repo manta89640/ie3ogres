@@ -2419,7 +2419,7 @@ FUN_0204ba48: ; 0x0204BA48
 	ldrb r0, [r0, #0x43]
 	strb r0, [r4, #0x8a0]
 	ldmfd sp!, {r4, pc}
-_0204BA74: .word unk_02099E98
+_0204BA74: .word gRouteUsesSavedTeam
 	arm_func_end FUN_0204ba48
 
 	arm_func_start FUN_0204ba78
@@ -2435,7 +2435,7 @@ FUN_0204ba78: ; 0x0204BA78
 	ldrb r1, [r4, #0x8a0]
 	strb r1, [r0, #0x43]
 	ldmfd sp!, {r4, pc}
-_0204BAA4: .word unk_02099E98
+_0204BAA4: .word gRouteUsesSavedTeam
 	arm_func_end FUN_0204ba78
 
 	arm_func_start _ZN11CLogicThink17initAwayTeamUnitsEv
@@ -3408,15 +3408,15 @@ _0204C758: .word gGameData
 _0204C75C: .word 0x00000FFF
 	arm_func_end FUN_0204c6f0
 
-	arm_func_start FUN_0204c760
-FUN_0204c760: ; 0x0204C760
+	arm_func_start _ZN11CLogicThink12hasCompanionEit
+_ZN11CLogicThink12hasCompanionEit: ; 0x0204C760
 	stmfd sp!, {r3, lr}
 	bl FUN_0204c680
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_0204c760
+	arm_func_end _ZN11CLogicThink12hasCompanionEit
 
 	arm_func_start _ZN11CLogicThink11recruitUnitEitihib
 _ZN11CLogicThink11recruitUnitEitihib: ; 0x0204C778
@@ -3665,7 +3665,7 @@ _0204CAB8:
 	mov r0, r9
 	mov r1, r8
 	mov r2, r7
-	bl FUN_0204c760
+	bl _ZN11CLogicThink12hasCompanionEit
 	cmp r0, #0
 	beq _0204CBCC
 	ldrb r0, [sp, #0x48]
@@ -4529,7 +4529,7 @@ FUN_0204d6a8: ; 0x0204D6A8
 _0204D6FC:
 	ldr r0, [r5]
 	mov r1, r10
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r8, r0
 	beq _0204D740
 	bl FUN_0205430c
@@ -4552,7 +4552,7 @@ _0204D744:
 	blt _0204D6FC
 	ldr r0, _0204D7F4 ; =g2DAdventureLogic
 	ldr r0, [r0]
-	bl FUN_02055310
+	bl _ZN17C2DAdventureLogic18getExtraPartyActorEv
 	movs r4, r0
 	beq _0204D788
 	bl FUN_0205430c
@@ -7188,7 +7188,7 @@ _0204FB0C:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
 _0204FB14: .word gGameData
-_0204FB18: .word unk_020A0B40
+_0204FB18: .word gRouteBattleStats
 _0204FB1C: .word 0x91A2B3C5
 	arm_func_end FUN_0204f888
 

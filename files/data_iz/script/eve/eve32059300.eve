@@ -746,8 +746,8 @@ guard eq(G5, 51700) {
     open_unit_message 1, 1, 8, 2
     show_message @"おっと　まだパーティ{中|ちゅう}だよな。\n{正装|せいそう}をして{来|こ}いって{言|い}われたけど…。\n{着替|きが}えの{正装|せいそう}　アキなら{持|も}ってるかな？", "", "", "", "", "", "", ""
     close_message
-    op_3069 op_4045(0), 0
-    op_305d op_4045(0), 0, 180.0, 0, 1
+    op_3069 party_actor_unit(0), 0
+    op_305d party_actor_unit(0), 0, 180.0, 0, 1
     op_2016
 }
 function 53, 0x1023
@@ -757,10 +757,10 @@ guard eq(G5, 51800) {
         op_2004 3090, 1, 0
         timeline 0 {
             at_frame 0 {
-                op_306f 3090, 1, op_4045(0), 0, 15
+                op_306f 3090, 1, party_actor_unit(0), 0, 15
             }
             at_frame 15 {
-                op_306f op_4045(0), 0, 3090, 1, 15
+                op_306f party_actor_unit(0), 0, 3090, 1, 15
             }
             at_frame 0 {
                 open_unit_message 1, 3090, 0, 2, 233
@@ -768,15 +768,15 @@ guard eq(G5, 51800) {
                 close_message
             }
         }
-        op_305d op_4045(0), 0, 0.0, 0
-        op_3069 op_4045(0), 0
+        op_305d party_actor_unit(0), 0, 0.0, 0
+        op_3069 party_actor_unit(0), 0
     }
     else 1 {
         open_unit_message 1, 1, 2, 2, 379
         show_message @"エドガーと　サッカー{勝負|しょうぶ}か…！\nフィディオとテレスも　すごかったけど\nどんなプレー　{見|み}せてくれるんだろう！", "", ""
         close_message
-        op_3069 op_4045(0), 0
-        op_305d op_4045(0), 0, 180.0, 0, 1
+        op_3069 party_actor_unit(0), 0
+        op_305d party_actor_unit(0), 0, 180.0, 0, 1
     }
     op_2016
 }

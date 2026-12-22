@@ -27,7 +27,7 @@
 .public _ZN4Unit12getRawUnitIdEv
 .public gGameData
 .public gLogicThink
-.public unk_02099E98
+.public gRouteUsesSavedTeam
 .public MI_CpuCopy8
 .public FUN_0204b2f4
 .public FUN_0204b540

@@ -368,7 +368,7 @@
 .public unk_020A0B3C
 .public unk_020A0B4C
 .public unk_020A0B6C
-.public unk_020A0B40
+.public gRouteBattleStats
 .public unk_020A0BB4
 .public FUN_02062924
 .public FUN_ov61_0211d1b8
@@ -462,7 +462,7 @@
 .public FUN_02055004
 .public FUN_02055890
 .public FUN_020552cc
-.public FUN_020552dc
+.public _ZN17C2DAdventureLogic13getPartyActorEi
 .public FUN_0204b2f4
 .public FUN_020560b4
 .public unk_020A0C3C

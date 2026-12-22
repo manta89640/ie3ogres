@@ -6,12 +6,12 @@
 
 extern const int gResultMatchTotals[33];
 
-void CMainAdventureScreenTaisenResult::configureButton(int plane, int part, u16 id, u16 groupId, int x, int y, int width, int height, int normal, int pressed, int sprite, u16 depth)
+void CMainAdventureScreenTaisenResult::configureButton(int plane, int part, u16 groupId, u16 id, int x, int y, int width, int height, int normal, int pressed, int sprite, u16 depth)
 {
     g3DPlaneCtrl->setDepth(plane, part, depth);
     g3DPlaneCtrl->setTex(plane, part, sprites[sprite]);
     g3DPlaneCtrl->setGraphicIdx(plane, part, normal, false);
-    SButton *button = gSprButtonCtrl->addPlaneButton(id, groupId, plane, 100);
+    SButton *button = gSprButtonCtrl->addPlaneButton(groupId, id, plane, 100);
     if (button) {
         button->setBounds(x, y, width, height);
         CSprButtonCtrl::setGraphicValid(&button->graphicParams[0], false, true, false);

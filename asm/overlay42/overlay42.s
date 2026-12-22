@@ -166,7 +166,7 @@ FUN_ov42_0211a130: ; 0x0211A130
 	ldr r0, _0211A258 ; =g2DAdventureLogic
 	mov r1, #0
 	ldr r0, [r0]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	mov r4, r0
 	bl FUN_0205430c
 	ldr r2, [r0]
@@ -229,7 +229,7 @@ _0211A230:
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
 	ldr r1, _0211A268 ; =0x020A1640
 	ldrb r1, [r1, #0x22]
-	bl FUN_ov131_021422e4
+	bl _ZN10CUtilLogic14storeSavedTeamEi
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0211A258: .word g2DAdventureLogic

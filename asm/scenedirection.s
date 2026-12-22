@@ -1846,8 +1846,8 @@ _02038DD8:
 _02038DE8: .word g3DMagicCamera
 	arm_func_end _ZN15CSceneDirection24calcCameraSequenceFramesEiPPKc
 
-	arm_func_start FUN_02038dec
-FUN_02038dec: ; 0x02038DEC
+	arm_func_start _ZN15CSceneDirection18loadGoalScoreboardEv
+_ZN15CSceneDirection18loadGoalScoreboardEv: ; 0x02038DEC
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x18
 	ldr r1, _02038F38 ; =0x0208FC20
@@ -1935,7 +1935,7 @@ _02038F04:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02038F38: .word unk_0208FC20
 _02038F3C: .word g3DPlaneCtrl
-	arm_func_end FUN_02038dec
+	arm_func_end _ZN15CSceneDirection18loadGoalScoreboardEv
 
 	arm_func_start FUN_02038f40
 FUN_02038f40: ; 0x02038F40
@@ -2039,8 +2039,8 @@ _020390A4: .word gUtilGame
 _020390A8: .word 0x66666667
 	arm_func_end FUN_02038f40
 
-	arm_func_start FUN_020390ac
-FUN_020390ac: ; 0x020390AC
+	arm_func_start _ZN15CSceneDirection18showGoalScoreboardEv
+_ZN15CSceneDirection18showGoalScoreboardEv: ; 0x020390AC
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -2056,10 +2056,10 @@ FUN_020390ac: ; 0x020390AC
 	bl FUN_02038f40
 	ldmfd sp!, {r4, pc}
 _020390E4: .word g3DPlaneCtrl
-	arm_func_end FUN_020390ac
+	arm_func_end _ZN15CSceneDirection18showGoalScoreboardEv
 
-	arm_func_start FUN_020390e8
-FUN_020390e8: ; 0x020390E8
+	arm_func_start _ZN15CSceneDirection20updateGoalScoreboardEv
+_ZN15CSceneDirection20updateGoalScoreboardEv: ; 0x020390E8
 	stmfd sp!, {r4, lr}
 	ldr r1, _02039120 ; 0x02099EF0
 	mov r4, r0
@@ -2076,10 +2076,10 @@ _02039104:
 	bl FUN_02038f40
 	ldmfd sp!, {r4, pc}
 _02039120: .word gUtilGame
-	arm_func_end FUN_020390e8
+	arm_func_end _ZN15CSceneDirection20updateGoalScoreboardEv
 
-	arm_func_start FUN_02039124
-FUN_02039124: ; 0x02039124
+	arm_func_start _ZN15CSceneDirection21releaseGoalScoreboardEv
+_ZN15CSceneDirection21releaseGoalScoreboardEv: ; 0x02039124
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x1000
@@ -2113,7 +2113,7 @@ FUN_02039124: ; 0x02039124
 	bl MI_CpuFill8
 	ldmfd sp!, {r3, r4, r5, pc}
 _020391A4: .word g3DPlaneCtrl
-	arm_func_end FUN_02039124
+	arm_func_end _ZN15CSceneDirection21releaseGoalScoreboardEv
 
 	arm_func_start _ZN15CSceneDirection14loadEncountHudEv
 _ZN15CSceneDirection14loadEncountHudEv: ; 0x020391A8
@@ -2385,8 +2385,8 @@ _02039590: .word g3DPlaneCtrl
 _02039594: .word unk_0208FE94
 	arm_func_end _ZN15CSceneDirection14loadEncountHudEv
 
-	arm_func_start FUN_02039598
-FUN_02039598: ; 0x02039598
+	arm_func_start _ZN15CSceneDirection18showEncounterPowerEi
+_ZN15CSceneDirection18showEncounterPowerEi: ; 0x02039598
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x14
 	ldr r2, _02039744 ; 0x02099EF0
@@ -2506,19 +2506,19 @@ _02039728:
 _02039744: .word gUtilGame
 _02039748: .word g3DPlaneCtrl
 _0203974C: .word 0x66666667
-	arm_func_end FUN_02039598
+	arm_func_end _ZN15CSceneDirection18showEncounterPowerEi
 
-	arm_func_start FUN_02039750
-FUN_02039750: ; 0x02039750
+	arm_func_start _ZN15CSceneDirection21advanceEncounterPowerEv
+_ZN15CSceneDirection21advanceEncounterPowerEv: ; 0x02039750
 	add r0, r0, #0x1000
 	ldr r1, [r0, #0x32c]
 	add r1, r1, #1
 	str r1, [r0, #0x32c]
 	bx lr
-	arm_func_end FUN_02039750
+	arm_func_end _ZN15CSceneDirection21advanceEncounterPowerEv
 
-	arm_func_start FUN_02039764
-FUN_02039764: ; 0x02039764
+	arm_func_start _ZN15CSceneDirection19resetEncounterPowerEv
+_ZN15CSceneDirection19resetEncounterPowerEv: ; 0x02039764
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, #0
@@ -2541,7 +2541,7 @@ _02039798:
 	str r1, [r0, #0x32c]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020397B0: .word g3DPlaneCtrl
-	arm_func_end FUN_02039764
+	arm_func_end _ZN15CSceneDirection19resetEncounterPowerEv
 
 	arm_func_start _ZN15CSceneDirection17releaseEncountHudEv
 _ZN15CSceneDirection17releaseEncountHudEv: ; 0x020397B4
@@ -2813,8 +2813,8 @@ _02039B68: .word 0x66666667
 _02039B6C: .word gUtilGame
 	arm_func_end FUN_02039868
 
-	arm_func_start FUN_02039b70
-FUN_02039b70: ; 0x02039B70
+	arm_func_start _ZN15CSceneDirection11loadTpGaugeEi
+_ZN15CSceneDirection11loadTpGaugeEi: ; 0x02039B70
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x94
 	ldr r3, _02039EF0 ; =0x0208C374
@@ -3054,7 +3054,7 @@ _02039EF8: .word g3DPlaneCtrl
 _02039EFC: .word unk_0208FEA4
 _02039F00: .word gSceneArchives
 _02039F04: .word gLogicThink
-	arm_func_end FUN_02039b70
+	arm_func_end _ZN15CSceneDirection11loadTpGaugeEi
 
 	arm_func_start _ZN15CSceneDirection14releaseTpGaugeEv
 _ZN15CSceneDirection14releaseTpGaugeEv: ; 0x02039F08
@@ -3101,8 +3101,8 @@ _02039F6C:
 _02039FA0: .word g3DPlaneCtrl
 	arm_func_end _ZN15CSceneDirection14releaseTpGaugeEv
 
-	arm_func_start FUN_02039fa4
-FUN_02039fa4: ; 0x02039FA4
+	arm_func_start _ZN15CSceneDirection11showTpGaugeEv
+_ZN15CSceneDirection11showTpGaugeEv: ; 0x02039FA4
 	ldr r2, _02039FC4 ; =g3DPlaneCtrl
 	add r1, r0, #0x1000
 	ldr r0, [r2]
@@ -3113,7 +3113,7 @@ FUN_02039fa4: ; 0x02039FA4
 	bx r12
 _02039FC4: .word g3DPlaneCtrl
 _02039FC8: .word _ZN12C3DPlaneCtrl7setFlagEitb
-	arm_func_end FUN_02039fa4
+	arm_func_end _ZN15CSceneDirection11showTpGaugeEv
 
 	arm_func_start _ZN15CSceneDirection17applyCommandCostsEi
 _ZN15CSceneDirection17applyCommandCostsEi: ; 0x02039FCC

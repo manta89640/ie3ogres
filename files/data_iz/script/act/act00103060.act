@@ -14,11 +14,11 @@ function 1, 4097 {
     op_3047
     if eq(op_4003(L1), 2) {
         op_3074 5
-        op_3056 2, 0
+        stage_goal 2, 0
         op_3071 0.0, 0.0, 100.0, 0.0 &
     }
     else 1 {
-        op_3056 1, 0
+        stage_goal 1, 0
         op_3071 0.0, 0.0, -100.0, 0.0 &
     }
     create_player L1, 0, 1
@@ -41,8 +41,8 @@ function 1, 4097 {
     set_sprite_pos 0, 360, 162
     show_sprite 0, 1
     op_3087 0, 50, 0
-    op_3078 L1
-    op_3079
+    load_tp_gauge L1
+    show_tp_gauge
     nameplate_create 0, L1, L4
     nameplate_show 1
     setup_end &
@@ -79,7 +79,7 @@ function 1, 4097 {
                 op_3048 "02_cm" &
             }
             at_frame 60 {
-                op_3077 2 &
+                advance_set_piece_kick 2 &
             }
             at_frame 20 {
                 move_sprite 0, -104, 162, 20
@@ -130,7 +130,7 @@ function 1, 4097 {
                 op_3048 "03_cm_1" &
             }
             at_frame 0 {
-                op_3077 2 &
+                advance_set_piece_kick 2 &
             }
             at_frame 10 {
                 move_sprite 0, -104, 162, 20

@@ -799,16 +799,16 @@ guard not(and(G57, 1)), eq(G10, 1) {
 function 54, 0x1017
 guard eq(G8, 10) {
     op_2000 65535, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 11, 1
@@ -900,27 +900,27 @@ guard eq(G8, 10) {
 function 55, 0x1013
 guard eq(G8, 10) {
     op_2000 65535, current_map_name()
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 0.0, 0.2099609375, 5.0
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -1.0, 0.2099609375, 6.0
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 0.0, 0.2099609375, 6.0
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 1.0, 0.2099609375, 6.0
-    op_305c op_4045(3), 0, 270.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 0.0, 0.2099609375, 7.0
-    op_305c op_4045(4), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 0.0, 0.2099609375, 5.0
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -1.0, 0.2099609375, 6.0
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 0.0, 0.2099609375, 6.0
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 1.0, 0.2099609375, 6.0
+    op_305c party_actor_unit(3), 0, 270.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 0.0, 0.2099609375, 7.0
+    op_305c party_actor_unit(4), 0, 270.0
     op_3058 15, 1
     op_305a 15, 1, 0.0, 0.2099609375, 3.5
     op_305c 15, 1, 90.0
     op_410f 0
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 2, 15 &
     fade_in 1, 15
     open_unit_message 1, 15, 2, 2

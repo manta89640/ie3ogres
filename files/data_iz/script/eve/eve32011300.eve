@@ -824,16 +824,16 @@ guard not(and(G57, 1)), eq(G10, 1) {
 function 56, 0x1017
 guard eq(G8, 5) {
     op_2000 65535, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 11, 1
@@ -1053,24 +1053,24 @@ guard eq(G8, 5) {
     op_3059 15, 1
     op_3059 1810, 1
     op_3059 12, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 4.0, 0.159912109375, 1.5
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 3.0, 0.159912109375, 0.5
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 4.0, 0.159912109375, 0.5
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 5.0, 0.159912109375, 0.5
-    op_305c op_4045(3), 0, 90.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 4.0, 0.159912109375, -0.5
-    op_305c op_4045(4), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 4.0, 0.159912109375, 1.5
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 3.0, 0.159912109375, 0.5
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 4.0, 0.159912109375, 0.5
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 5.0, 0.159912109375, 0.5
+    op_305c party_actor_unit(3), 0, 90.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 4.0, 0.159912109375, -0.5
+    op_305c party_actor_unit(4), 0, 90.0
     op_201d 24
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     op_4097
     fade_in 1
     op_201c 35080002, 1, "鬼道チームを偵察だ！！河川敷へ行こう！"
@@ -1081,25 +1081,25 @@ guard eq(G8, 5) {
 function 57, 0x1013
 guard eq(G8, 10) {
     op_2000 65535, current_map_name()
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 0.0, 0.070068359375, 5.0
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -1.0, 0.070068359375, 6.0
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 0.0, 0.070068359375, 6.0
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 1.0, 0.070068359375, 6.0
-    op_305c op_4045(3), 0, 270.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 0.0, 0.070068359375, 7.0
-    op_305c op_4045(4), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 0.0, 0.070068359375, 5.0
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -1.0, 0.070068359375, 6.0
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 0.0, 0.070068359375, 6.0
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 1.0, 0.070068359375, 6.0
+    op_305c party_actor_unit(3), 0, 270.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 0.0, 0.070068359375, 7.0
+    op_305c party_actor_unit(4), 0, 270.0
     op_3058 15, 1
     op_305a 15, 1, 0.0, 0.070068359375, 3.5
     op_305c 15, 1, 90.0
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     op_410f 0
     fade_in 2, 15 &
     fade_in 1, 15

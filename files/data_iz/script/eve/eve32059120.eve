@@ -645,14 +645,14 @@ function 37, 0x2024, 32 {
 }
 function 38, 0x1023 {
     op_2010
-    op_306f 14, 1, op_4045(0), 0
+    op_306f 14, 1, party_actor_unit(0), 0
     op_2001 14, 1, 0
     timeline 0 {
         at_frame 20 {
-            op_306f op_4045(0), 0, 14, 1, 15
+            op_306f party_actor_unit(0), 0, 14, 1, 15
         }
         at_frame 0 {
-            op_306f 1869, 1, op_4045(0), 0
+            op_306f 1869, 1, party_actor_unit(0), 0
         }
         at_frame 0 {
             open_unit_message 1, 14, 2, 2
@@ -672,16 +672,16 @@ function 38, 0x1023 {
             op_305f 1, 0, 50000, 1
         }
         at_frame 10 {
-            op_3065 3, 0, op_4045(0), 0, 1, 10.0 &
+            op_3065 3, 0, party_actor_unit(0), 0, 1, 10.0 &
         }
         at_frame 20 {
-            op_3065 3, 0, op_4045(0), 0, 1, 10.0 &
+            op_3065 3, 0, party_actor_unit(0), 0, 1, 10.0 &
         }
         at_frame 30 {
-            op_3065 3, 0, op_4045(0), 0, 1, 10.0 &
+            op_3065 3, 0, party_actor_unit(0), 0, 1, 10.0 &
         }
         at_frame 40 {
-            op_3065 3, 0, op_4045(0), 0, 1, 10.0 &
+            op_3065 3, 0, party_actor_unit(0), 0, 1, 10.0 &
         }
     }
     op_2013

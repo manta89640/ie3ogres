@@ -35,8 +35,8 @@ function 1, 4097 {
     set_sprite_pos 0, 360, 162
     show_sprite 0, 1
     op_3087 0, 50, 0
-    op_3078 L1
-    op_3079
+    load_tp_gauge L1
+    show_tp_gauge
     nameplate_create 0, L1, L4
     nameplate_show 1
     setup_end &
@@ -85,7 +85,7 @@ function 1, 4097 {
                 op_3048 "03_cm" &
             }
             at_frame 40 {
-                op_3077 2 &
+                advance_set_piece_kick 2 &
             }
         }
         timeline 0 {
@@ -148,7 +148,7 @@ function 1, 4097 {
                 op_3048 "03_cm_1" &
             }
             at_frame 40 {
-                op_3077 2 &
+                advance_set_piece_kick 2 &
             }
         }
         timeline 0 {

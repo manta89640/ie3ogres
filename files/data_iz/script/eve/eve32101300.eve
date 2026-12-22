@@ -1025,22 +1025,22 @@ function 54, 0x2035 {
     }
     op_3059 1, 1
     op_3059 15, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 21.300048828125, 0.239990234375, -14.0
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 22.300048828125, 0.239990234375, -13.0
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 21.300048828125, 0.239990234375, -13.0
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 20.300048828125, 0.239990234375, -13.0
-    op_305c op_4045(3), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 21.300048828125, 0.239990234375, -14.0
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 22.300048828125, 0.239990234375, -13.0
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 21.300048828125, 0.239990234375, -13.0
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 20.300048828125, 0.239990234375, -13.0
+    op_305c party_actor_unit(3), 0, 270.0
     op_201a 101400
     op_2000 65503, current_map_name()
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 0
     op_201c 35080033, 1, "そろそろ集合時間だ！宿舎へ行こう！！"
     op_2024 32
@@ -1281,22 +1281,22 @@ function 55, 0x2036 {
     fade_out 1, 20
     op_3059 1, 1
     op_3059 1810, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 26.5, 0.239990234375, 7.0
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 27.5, 0.239990234375, 8.0
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 26.5, 0.239990234375, 8.0
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 25.5, 0.239990234375, 8.0
-    op_305c op_4045(3), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 26.5, 0.239990234375, 7.0
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 27.5, 0.239990234375, 8.0
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 26.5, 0.239990234375, 8.0
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 25.5, 0.239990234375, 8.0
+    op_305c party_actor_unit(3), 0, 270.0
     op_201a 101400
     op_2000 65503, current_map_name()
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 0
     op_201c 35080033, 1, "そろそろ集合時間だ！宿舎へ行こう！！"
     op_2024 33
@@ -1645,22 +1645,22 @@ function 56, 0x2037 {
     op_3059 1, 1
     op_3059 13, 1
     op_3098 1, 1.0
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 14.0, 0.239990234375, 7.5
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 15.0, 0.239990234375, 8.5
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 14.0, 0.239990234375, 8.5
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 13.0, 0.239990234375, 8.5
-    op_305c op_4045(3), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 14.0, 0.239990234375, 7.5
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 15.0, 0.239990234375, 8.5
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 14.0, 0.239990234375, 8.5
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 13.0, 0.239990234375, 8.5
+    op_305c party_actor_unit(3), 0, 270.0
     op_201a 101400
     op_2000 1, current_map_name()
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 0
     op_201c 35080033, 1, "そろそろ集合時間だ！宿舎へ行こう！！"
     op_2024 34
@@ -1670,19 +1670,19 @@ function 56, 0x2037 {
 function 57, 0x1023 {
     op_2013
     fade_out 1, 20
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
     op_3059 15, 1
     op_3059 13, 1
     op_3059 1810, 1
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     if eq(op_4015(), 15) {
         op_2035

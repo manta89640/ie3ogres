@@ -903,16 +903,16 @@ guard and(eq(and(G51, 128), 128), ne(and(G51, 64), 64)) {
     op_2013
     stop_bgm 0, 0, 1000 &
     fade_out 1, 20
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2000 65502, current_map_name()
     op_2012
     op_3058 1, 1
@@ -1240,25 +1240,25 @@ guard and(eq(and(G51, 128), 128), ne(and(G51, 64), 64)) {
     op_3059 14, 1
     op_3059 1810, 1
     op_3059 12, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 6.820068359375, 0.070068359375, -20.0
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 5.820068359375, 0.070068359375, -21.0
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 6.820068359375, 0.070068359375, -21.0
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 7.820068359375, 0.070068359375, -21.0
-    op_305c op_4045(3), 0, 90.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 6.820068359375, 0.070068359375, -22.0
-    op_305c op_4045(4), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 6.820068359375, 0.070068359375, -20.0
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 5.820068359375, 0.070068359375, -21.0
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 6.820068359375, 0.070068359375, -21.0
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 7.820068359375, 0.070068359375, -21.0
+    op_305c party_actor_unit(3), 0, 90.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 6.820068359375, 0.070068359375, -22.0
+    op_305c party_actor_unit(4), 0, 90.0
     set &G51, or(G51, 64)
     op_2000 65535, current_map_name()
     op_2002
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     fade_in 1
     wait 10
     load_se_bank 1, "2D_015"

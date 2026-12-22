@@ -17499,7 +17499,7 @@ _020CBE40: .word unk_020A0B34
 _020CBE44: .word unk_020A0B3C
 _020CBE48: .word unk_020A0B4C
 _020CBE4C: .word unk_020A0B6C
-_020CBE50: .word unk_020A0B40
+_020CBE50: .word gRouteBattleStats
 _020CBE54: .word unk_020A0BB4
 _020CBE58: .word gLogicThink
 _020CBE5C: .word gRouteTeamState
@@ -21583,7 +21583,7 @@ _020CF860:
 	bne _020CF8D4
 	ldr r0, [r5]
 	mov r1, #0
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	ldr r6, [r0, #0x84]
 	ldr r3, [r0, #0x88]
 	ldr r2, [r0, #0x8c]
@@ -21592,7 +21592,7 @@ _020CF860:
 	str r6, [sp, #0x14]
 	str r3, [sp, #0x18]
 	str r2, [sp, #0x1c]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	ldrh r5, [r0, #0x6a]
 	b _020CF8F4
 _020CF8D4:
@@ -22394,7 +22394,7 @@ _020D045C:
 	bne _020D04D0
 	ldr r0, [r4]
 	mov r1, r6
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	ldr r8, [r0, #0x84]
 	ldr r3, [r0, #0x88]
 	ldr r2, [r0, #0x8c]
@@ -22403,7 +22403,7 @@ _020D045C:
 	str r8, [sp, #0x14]
 	str r3, [sp, #0x18]
 	str r2, [sp, #0x1c]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	ldrh r4, [r0, #0x6a]
 	b _020D04F0
 _020D04D0:
@@ -23424,7 +23424,7 @@ _020D139C:
 	bne _020D1410
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	ldr r8, [r0, #0x84]
 	ldr r3, [r0, #0x88]
 	ldr r2, [r0, #0x8c]
@@ -23433,7 +23433,7 @@ _020D139C:
 	str r8, [sp, #0x18]
 	str r3, [sp, #0x1c]
 	str r2, [sp, #0x20]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	ldrh r5, [r0, #0x6a]
 	b _020D1430
 _020D1410:

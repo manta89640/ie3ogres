@@ -715,7 +715,7 @@ function 42, 0x2029, 36, 37, 38, 39, 40 {
     if ne(party_status(L36), 0) {
         op_3058 L36, L37, 479
     }
-    if or(and(eq(L37, 0), not(op_4044(L36))), ne(L37, 0)) {
+    if or(and(eq(L37, 0), not(has_companion(L36))), ne(L37, 0)) {
         op_3059 L36, L37
     }
 }
@@ -734,47 +734,47 @@ function 43, 0x202A, 36, 39, 40 {
     if ne(party_status(op_410a()), 0) {
         op_3058 L36, 0, 479
     }
-    if not(op_4044(L36)) {
+    if not(has_companion(L36)) {
         op_3059 L36, 0
     }
 }
 function 44, 0x202B {
     op_3110 0
-    op_3058 op_4045(0), 1
-    op_3058 op_4045(1), 1
-    op_3058 op_4045(2), 1
-    op_3058 op_4045(3), 1
-    if eq(op_4045(4), 3170) {
-        op_3058 op_4045(4), 1, 304
+    op_3058 party_actor_unit(0), 1
+    op_3058 party_actor_unit(1), 1
+    op_3058 party_actor_unit(2), 1
+    op_3058 party_actor_unit(3), 1
+    if eq(party_actor_unit(4), 3170) {
+        op_3058 party_actor_unit(4), 1, 304
     }
     else 1
-    if eq(op_4045(4), 3145) {
-        op_3058 op_4045(4), 1, 310
+    if eq(party_actor_unit(4), 3145) {
+        op_3058 party_actor_unit(4), 1, 310
     }
     else 1
-    if and(eq(G5, 51600), eq(op_4045(4), 15)) {
-        op_3058 op_4045(4), 1, 382
+    if and(eq(G5, 51600), eq(party_actor_unit(4), 15)) {
+        op_3058 party_actor_unit(4), 1, 382
     }
     else 1 {
-        op_3058 op_4045(4), 1
+        op_3058 party_actor_unit(4), 1
     }
     if eq(G5, 51800) {
-        op_3058 op_4045(0), 1, 379
+        op_3058 party_actor_unit(0), 1, 379
     }
-    op_305a op_4045(0), 1, -10.5, 6.830078125, -7.0
-    op_305a op_4045(1), 1, -11.5, 6.830078125, -8.0
-    op_305a op_4045(2), 1, -11.5, 6.830078125, -7.0
-    op_305a op_4045(3), 1, -11.5, 6.830078125, -6.0
-    op_305a op_4045(4), 1, -12.5, 6.830078125, -7.0
-    op_305c op_4045(0), 1, 0.0
-    op_305c op_4045(1), 1, 0.0
-    op_305c op_4045(2), 1, 0.0
-    op_305c op_4045(3), 1, 0.0
-    op_305c op_4045(4), 1, 0.0
+    op_305a party_actor_unit(0), 1, -10.5, 6.830078125, -7.0
+    op_305a party_actor_unit(1), 1, -11.5, 6.830078125, -8.0
+    op_305a party_actor_unit(2), 1, -11.5, 6.830078125, -7.0
+    op_305a party_actor_unit(3), 1, -11.5, 6.830078125, -6.0
+    op_305a party_actor_unit(4), 1, -12.5, 6.830078125, -7.0
+    op_305c party_actor_unit(0), 1, 0.0
+    op_305c party_actor_unit(1), 1, 0.0
+    op_305c party_actor_unit(2), 1, 0.0
+    op_305c party_actor_unit(3), 1, 0.0
+    op_305c party_actor_unit(4), 1, 0.0
     op_3058 op_4110(), 1
     op_305a op_4110(), 1, -7.0, 6.830078125, -7.0
     op_305c op_4110(), 1, 90.0
-    op_2019 op_4045(0), 1
+    op_2019 party_actor_unit(0), 1
     timeline 0 {
         at_frame 0 {
             fade_in 0, 30
@@ -783,12 +783,12 @@ function 44, 0x202B {
             op_3066 op_4110(), 1, -9.050048828125, 6.830078125, -7.0, 0.02099609375
         }
     }
-    op_3067 op_4045(0), 1, 0.300048828125, 20, 0.10009765625
+    op_3067 party_actor_unit(0), 1, 0.300048828125, 20, 0.10009765625
     wait 30
     op_3067 op_4110(), 1, 0.300048828125, 20, 0.10009765625
     timeline 0 {
         at_frame 0 {
-            op_2006 op_4045(0), 1, 0, 0, 30, 5
+            op_2006 party_actor_unit(0), 1, 0, 0, 30, 5
         }
         at_frame 20 {
             op_2006 op_4110(), 1, 3, 0, 30, 5
@@ -797,7 +797,7 @@ function 44, 0x202B {
     wait 45
     timeline 0 {
         at_frame 0 {
-            op_3067 op_4045(0), 1, 0.300048828125, 20, 0.10009765625
+            op_3067 party_actor_unit(0), 1, 0.300048828125, 20, 0.10009765625
         }
         at_frame 0 {
             op_3067 op_4110(), 1, 0.300048828125, 20, 0.10009765625
@@ -808,15 +808,15 @@ function 44, 0x202B {
     op_2028 op_4110()
     resume_bgm 0, 0, 500 &
     fade_out 0
-    op_3059 op_4045(0), 1
-    op_3059 op_4045(1), 1
-    op_3059 op_4045(2), 1
-    op_3059 op_4045(3), 1
-    op_3059 op_4045(4), 1
+    op_3059 party_actor_unit(0), 1
+    op_3059 party_actor_unit(1), 1
+    op_3059 party_actor_unit(2), 1
+    op_3059 party_actor_unit(3), 1
+    op_3059 party_actor_unit(4), 1
     op_3059 op_4110(), 1
     op_2029 op_4110(), 1, op_411b(), 0, 0
     op_3110 1
-    op_2019 op_4045(0), 0
+    op_2019 party_actor_unit(0), 0
     op_2013
 }
 function 45, 0x1023

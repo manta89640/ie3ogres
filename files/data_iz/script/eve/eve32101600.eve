@@ -795,22 +795,22 @@ guard eq(G10, 1), eq(G8, 0) {
 }
 function 54, 0x1017
 guard eq(G8, 10) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2031 2, current_map_name()
     op_200f
     set_bgm 0, "M301"
     play_bgm 0, 0
     load_se_bank 1, "2D_423"
-    op_2019 op_4045(0), 0
+    op_2019 party_actor_unit(0), 0
     op_3062 3, 0.0, 11.0, 27.5, 0, 0.0
     op_3063 2, -23.0, 0.0, 0.0, 0, 0.0
     op_3064 2, 50.0, 0, 0.0
@@ -838,16 +838,16 @@ guard eq(G8, 10) {
 }
 function 55, 0x1017
 guard eq(G8, 20) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2031 2, current_map_name()
     op_200f
     op_3058 3170, 1, 304
@@ -871,7 +871,7 @@ guard eq(G8, 20) {
     op_305c 3150, 1, 315.0
     op_305c 3145, 1, 270.0
     op_305c 3190, 1, 270.0
-    op_2019 op_4045(0), 0
+    op_2019 party_actor_unit(0), 0
     op_3062 3, 4.0, 0.320068359375, 5.5, 0, 0.0
     op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
     timeline 0 {
@@ -1103,16 +1103,16 @@ guard eq(G8, 20) {
 }
 function 56, 0x1017
 guard eq(G8, 30) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2031 2, "mr21i03"
     op_200f
     op_3058 1, 1, 482

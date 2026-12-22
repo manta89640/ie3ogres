@@ -3347,7 +3347,7 @@ _0211CD8C:
 	mov r0, r6
 	mov r1, r8
 	mov r2, r9
-	bl FUN_0204c760
+	bl _ZN11CLogicThink12hasCompanionEit
 	cmp r0, #0
 	beq _0211CEE0
 	ldr r4, _0211D130 ; =g2DAdventureLogic
@@ -3369,7 +3369,7 @@ _0211CD8C:
 _0211CE2C:
 	ldr r0, [r4]
 	mov r1, r8
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r7, #0
 	mov r6, r0
 	beq _0211CE78
@@ -3394,7 +3394,7 @@ _0211CE7C:
 	blt _0211CE2C
 	ldr r0, _0211D130 ; =g2DAdventureLogic
 	ldr r0, [r0]
-	bl FUN_02055310
+	bl _ZN17C2DAdventureLogic18getExtraPartyActorEv
 	movs r4, r0
 	beq _0211CEC0
 	bl FUN_0205430c
@@ -3495,7 +3495,7 @@ _0211CF84:
 _0211D004:
 	ldr r0, [r5]
 	mov r1, r8
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r9, r0
 	beq _0211D038
 	mov r1, #0xc
@@ -3514,7 +3514,7 @@ _0211D03C:
 	blt _0211D004
 	ldr r0, _0211D130 ; =g2DAdventureLogic
 	ldr r0, [r0]
-	bl FUN_02055310
+	bl _ZN17C2DAdventureLogic18getExtraPartyActorEv
 	movs r5, r0
 	beq _0211D074
 	add r1, sp, #0x5c

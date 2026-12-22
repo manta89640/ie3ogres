@@ -59,8 +59,8 @@ function 10, 8201, 8 {
 }
 function 11, 8202, 9, 10, 11, 12 {
     set &L14, 0
-    for &L13, 0, sub(op_4043(), 1), 1 {
-        set &L14, op_4045(L13)
+    for &L13, 0, sub(companion_count(), 1), 1 {
+        set &L14, party_actor_unit(L13)
         if or(or(eq(L14, L10), eq(L14, L11)), eq(L14, L12)) {
         }
         else 2

@@ -855,16 +855,16 @@ guard eq(G8, 50) {
 }
 function 57, 0x1017
 guard eq(G8, 55) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2034 2, "mr21i03"
     op_200f
     set_bgm 0, "SR_106"
@@ -1506,16 +1506,16 @@ function 58, 0x1013
 guard eq(G8, 60), eq(G9, 1) {
     op_3010 "a3m45a"
     unlock_movie 56
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     fade_out 1
     load_sprite 0, "c3t1011"
     load_sprite 1, "c3t1004"
@@ -1561,19 +1561,19 @@ guard eq(G8, 60), eq(G9, 1) {
 }
 function 59, 0x1013
 guard eq(G8, 60), ne(G9, 1) {
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 0.0, 0.159912109375, 0.0
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 1.0, 0.159912109375, 1.0
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 0.0, 0.159912109375, 1.0
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -1.0, 0.159912109375, 1.0
-    op_305c op_4045(3), 0, 270.0
-    op_2019 op_4045(0), 0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 0.0, 0.159912109375, 0.0
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 1.0, 0.159912109375, 1.0
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 0.0, 0.159912109375, 1.0
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -1.0, 0.159912109375, 1.0
+    op_305c party_actor_unit(3), 0, 270.0
+    op_2019 party_actor_unit(0), 0
     fade_in 1, 15
     open_unit_message 1, 1, 0, 2
     show_message @"{負|ま}けた！", ""

@@ -91,7 +91,7 @@
 .public _ZN11CLogicThink17SetPartyMemberMaxEP12st_save_userh
 .public _ZN4Unit8isActiveEv
 .public _ZN11CLogicThink20countActiveTeamUnitsEi
-.public unk_020A0B40
+.public gRouteBattleStats
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _Z20UnitSaveAddLockFlagsP12st_unit_savet
 .public _Z23UnitSaveRemoveLockFlagsP12st_unit_savet
@@ -186,7 +186,7 @@
 .public FUN_02055c28
 .public FUN_020555e8
 .public FUN_02055558
-.public FUN_0204c760
+.public _ZN11CLogicThink12hasCompanionEit
 .public _ZN11CLogicThink19removeUnitFromPartyEii
 .public FUN_02045570
 .public FUN_0204557c
@@ -235,9 +235,9 @@
 .public unk_020A1664
 .public unk_020AF740
 .public _ZN11CLogicThink15countCompanionsEi
-.public FUN_020552dc
-.public FUN_02055310
-.public FUN_020542b0
+.public _ZN17C2DAdventureLogic13getPartyActorEi
+.public _ZN17C2DAdventureLogic18getExtraPartyActorEv
+.public _ZN8CActor2D9getUnitNoEv
 .public _ZN11CLogicThink15applyGameRecordEi
 .public _ZN19CSceneScriptManager13requestUnloadEll
 .public _ZN9CUtilGame19assignUnitUniformNoEth

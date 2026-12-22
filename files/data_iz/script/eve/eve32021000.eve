@@ -891,16 +891,16 @@ guard not(and(G57, 1)), eq(G10, 1) {
 }
 function 58, 0x1017
 guard eq(G8, 20) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2000 65535, current_map_name()
     op_2012
     op_3058 1, 1
@@ -1619,21 +1619,21 @@ guard eq(G8, 20) {
     op_3059 1118, 1
     op_3059 1118, 2
     op_3059 1118, 3
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 0.0, 0.139892578125, 4.300048828125
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -1.0, 0.139892578125, 5.300048828125
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 0.0, 0.139892578125, 5.300048828125
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 1.0, 0.139892578125, 5.300048828125
-    op_305c op_4045(3), 0, 270.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 0.0, 0.139892578125, 6.300048828125
-    op_305c op_4045(4), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 0.0, 0.139892578125, 4.300048828125
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -1.0, 0.139892578125, 5.300048828125
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 0.0, 0.139892578125, 5.300048828125
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 1.0, 0.139892578125, 5.300048828125
+    op_305c party_actor_unit(3), 0, 270.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 0.0, 0.139892578125, 6.300048828125
+    op_305c party_actor_unit(4), 0, 270.0
     op_3058 2310, 1, 233
     op_305a 2310, 1, -0.5, 0.139892578125, 0.0
     op_305c 2310, 1, 90.0
@@ -1645,7 +1645,7 @@ guard eq(G8, 20) {
     unlock_taisen_match 1, 1, 0, 1
     op_2002
     op_2037 512
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     fade_in 1
     stop_bgm 0, 0, 500
     op_201d 35080020, 1, "抽選会！サッカー協会へ出発だ！"
@@ -1656,22 +1656,22 @@ guard eq(G8, 20) {
 function 59, 0x1013
 guard eq(G8, 10) {
     op_2000 65535, current_map_name()
-    op_201c op_4045(0), 0
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 0.0, 0.139892578125, 4.300048828125
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -1.0, 0.139892578125, 5.300048828125
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 0.0, 0.139892578125, 5.300048828125
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 1.0, 0.139892578125, 5.300048828125
-    op_305c op_4045(3), 0, 270.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 0.0, 0.139892578125, 6.300048828125
-    op_305c op_4045(4), 0, 270.0
+    op_201c party_actor_unit(0), 0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 0.0, 0.139892578125, 4.300048828125
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -1.0, 0.139892578125, 5.300048828125
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 0.0, 0.139892578125, 5.300048828125
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 1.0, 0.139892578125, 5.300048828125
+    op_305c party_actor_unit(3), 0, 270.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 0.0, 0.139892578125, 6.300048828125
+    op_305c party_actor_unit(4), 0, 270.0
     op_3058 2310, 1, 233
     op_305a 2310, 1, -0.5, 0.139892578125, 0.0
     op_305c 2310, 1, 90.0

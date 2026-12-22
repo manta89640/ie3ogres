@@ -803,28 +803,28 @@ guard eq(G8, 0) {
             op_2005 1833, 1, 1, 1
         }
         at_frame 0 {
-            op_306f 13, 1, op_4045(0), 0
+            op_306f 13, 1, party_actor_unit(0), 0
         }
         at_frame 0 {
-            op_306f 1833, 1, op_4045(0), 0
+            op_306f 1833, 1, party_actor_unit(0), 0
         }
     }
     open_unit_message 1, 1833, 0, 2, 518
     show_message @"あっ　マモル！"
     close_message
     fade_out 1, 15
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
     op_3059 13, 1
     op_3059 1833, 1
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 13, 1, 408
@@ -1147,24 +1147,24 @@ guard eq(G8, 0) {
 function 57, 0x1017
 guard eq(G8, 5) {
     op_2000 65503, current_map_name()
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 20.5, 0.080078125, -10.5
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 19.5, 0.080078125, -11.5
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 20.5, 0.080078125, -11.5
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 21.5, 0.080078125, -11.5
-    op_305c op_4045(3), 0, 90.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 20.5, 0.080078125, -12.5
-    op_305c op_4045(4), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 20.5, 0.080078125, -10.5
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 19.5, 0.080078125, -11.5
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 20.5, 0.080078125, -11.5
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 21.5, 0.080078125, -11.5
+    op_305c party_actor_unit(3), 0, 90.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 20.5, 0.080078125, -12.5
+    op_305c party_actor_unit(4), 0, 90.0
     op_201a 91550
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 0
     op_201c 35080082, 1, "スタジアムの鬼瓦刑事に　証拠を届けよう！"
     play_bgm 0, 0

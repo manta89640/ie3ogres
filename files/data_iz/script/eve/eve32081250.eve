@@ -763,16 +763,16 @@ guard eq(G8, 0) {
 }
 function 55, 0x1017
 guard eq(G8, 10) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     fade_out 1
     op_2029 1, "edn_bg00", 0
     set_text_speed 4
@@ -941,24 +941,24 @@ function 56, 0x1017
 guard eq(G8, 20) {
     op_2000 65535, current_map_name()
     op_2012
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 1.0, 0.139892578125, 10.5
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 2.0, 0.139892578125, 11.5
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 1.0, 0.139892578125, 11.5
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 0.0, 0.139892578125, 11.5
-    op_305c op_4045(3), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 1.0, 0.139892578125, 10.5
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 2.0, 0.139892578125, 11.5
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 1.0, 0.139892578125, 11.5
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 0.0, 0.139892578125, 11.5
+    op_305c party_actor_unit(3), 0, 270.0
     op_3058 13, 1, 408
     op_305a 13, 1, 9.5, 0.139892578125, 5.0
     op_305c 13, 1, 45.0
     op_201a 81300
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 0
     op_201c 35080033, 0, "誰が待っている？宿舎でノートを見よう！"
     op_2016

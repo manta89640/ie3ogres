@@ -773,18 +773,18 @@ function 52, 0x2033, 44 {
     free_sprite 0
 }
 function 53, 0x2034, 45, 46, 47, 48 {
-    set &L49, op_4045(0)
-    set &L50, op_4045(1)
-    set &L51, op_4045(2)
-    set &L52, op_4045(3)
+    set &L49, party_actor_unit(0)
+    set &L50, party_actor_unit(1)
+    set &L51, party_actor_unit(2)
+    set &L52, party_actor_unit(3)
     op_40cf L49, 0
     op_4023 L49, 0
     op_4023 L50, 0
     op_4023 L51, 0
     op_4023 L52, 0
-    op_4023 op_4045(4), 0
+    op_4023 party_actor_unit(4), 0
     op_3070 "■tmp1=%d,tmp2=%d,tmp3=%d,tmp4=%d", L49, L50, L51, L52
-    op_3070 "■pt1=%d,pt2=%d,pt3=%d,pt4=%d,ptG=%d", op_4045(0), op_4045(1), op_4045(2), op_4045(3), op_4045(4)
+    op_3070 "■pt1=%d,pt2=%d,pt3=%d,pt4=%d,ptG=%d", party_actor_unit(0), party_actor_unit(1), party_actor_unit(2), party_actor_unit(3), party_actor_unit(4)
     op_3059 L49, 0
     op_3059 L50, 0
     op_3059 L51, 0
@@ -1006,16 +1006,16 @@ function 55, 0x2036 {
 function 56, 0x1017
 guard eq(G8, 30) {
     op_2000 2, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     fade_out 1
     op_202a 1, "edn_bg00", 0
     fade_in 1, 15

@@ -770,11 +770,11 @@ function 52, 0x2033, 44 {
 }
 function 53, 0x1023 {
     op_2013
-    op_306f 1833, 1, op_4045(0), 0
+    op_306f 1833, 1, party_actor_unit(0), 0
     timeline 0 {
         at_frame 20 {
-            op_306f op_4045(0), 0, 1833, 1, 15
-            op_2004 op_4045(0), 0, 0
+            op_306f party_actor_unit(0), 0, 1833, 1, 15
+            op_2004 party_actor_unit(0), 0, 0
         }
         at_frame 0 {
             op_3067 1833, 1, 0.199951171875, 20, 0.10009765625
@@ -795,6 +795,6 @@ function 53, 0x1023 {
             close_message
         }
     }
-    op_3069 op_4045(0), 0
+    op_3069 party_actor_unit(0), 0
     op_2016
 }

@@ -146,13 +146,13 @@
 .public _ZN11STeamRoster16findUnitPositionEi
 .public FUN_0205019c
 .public _ZN4Unit12getUniformNoEi
-.public FUN_0204c760
+.public _ZN11CLogicThink12hasCompanionEit
 .public _ZN17C2DAdventureLogic13findUnitActorEii
 .public FUN_02055c20
 .public FUN_02054854
-.public FUN_020552dc
+.public _ZN17C2DAdventureLogic13getPartyActorEi
 .public FUN_0205430c
-.public FUN_02055310
+.public _ZN17C2DAdventureLogic18getExtraPartyActorEv
 .public _ZN17C2DAdventureLogic11detachActorEii
 .public _ZN17C2DAdventureLogic11removeActorEi
 .public _ZN11CLogicThink18removeUnitFromTeamEii

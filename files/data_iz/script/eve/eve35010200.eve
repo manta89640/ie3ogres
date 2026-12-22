@@ -753,17 +753,17 @@ function 41, 0x2028, 33 {
 function 42, 0x1017
 guard streq("mr88b04", current_map_name()) {
     load_se_bank 1, "3D_851"
-    op_305a op_4045(0), 0, 30.0, 0.0, 0.0
-    op_305c op_4045(0), 0, 90.0
-    op_305a op_4045(1), 0, 30.0, 0.0, 0.0
-    op_305c op_4045(1), 0, 90.0
-    op_305a op_4045(2), 0, 30.0, 0.0, 0.0
-    op_305c op_4045(2), 0, 90.0
-    op_305a op_4045(3), 0, 30.0, 0.0, 0.0
-    op_305c op_4045(3), 0, 90.0
-    op_305a op_4045(4), 0, 30.0, 0.0, 0.0
-    op_305c op_4045(4), 0, 90.0
-    op_2019 op_4045(0), 0
+    op_305a party_actor_unit(0), 0, 30.0, 0.0, 0.0
+    op_305c party_actor_unit(0), 0, 90.0
+    op_305a party_actor_unit(1), 0, 30.0, 0.0, 0.0
+    op_305c party_actor_unit(1), 0, 90.0
+    op_305a party_actor_unit(2), 0, 30.0, 0.0, 0.0
+    op_305c party_actor_unit(2), 0, 90.0
+    op_305a party_actor_unit(3), 0, 30.0, 0.0, 0.0
+    op_305c party_actor_unit(3), 0, 90.0
+    op_305a party_actor_unit(4), 0, 30.0, 0.0, 0.0
+    op_305c party_actor_unit(4), 0, 90.0
+    op_2019 party_actor_unit(0), 0
     op_3064 2, 50.0, 0, 0.0
     op_3063 2, -15.0, 329.0, 0.0, 0, 0.0
     op_3062 3, -1.199951171875, 0.0, 1.030029296875, 0, 0.0
@@ -778,17 +778,17 @@ guard streq("mr88b04", current_map_name()) {
 function 43, 0x1017
 guard streq("mr88b05", current_map_name()) {
     load_se_bank 1, "3D_850"
-    op_305a op_4045(0), 0, 30.0, 0.0, 0.0
-    op_305c op_4045(0), 0, 90.0
-    op_305a op_4045(1), 0, 30.0, 0.0, 0.0
-    op_305c op_4045(1), 0, 90.0
-    op_305a op_4045(2), 0, 30.0, 0.0, 0.0
-    op_305c op_4045(2), 0, 90.0
-    op_305a op_4045(3), 0, 30.0, 0.0, 0.0
-    op_305c op_4045(3), 0, 90.0
-    op_305a op_4045(4), 0, 30.0, 0.0, 0.0
-    op_305c op_4045(4), 0, 90.0
-    op_2019 op_4045(0), 0
+    op_305a party_actor_unit(0), 0, 30.0, 0.0, 0.0
+    op_305c party_actor_unit(0), 0, 90.0
+    op_305a party_actor_unit(1), 0, 30.0, 0.0, 0.0
+    op_305c party_actor_unit(1), 0, 90.0
+    op_305a party_actor_unit(2), 0, 30.0, 0.0, 0.0
+    op_305c party_actor_unit(2), 0, 90.0
+    op_305a party_actor_unit(3), 0, 30.0, 0.0, 0.0
+    op_305c party_actor_unit(3), 0, 90.0
+    op_305a party_actor_unit(4), 0, 30.0, 0.0, 0.0
+    op_305c party_actor_unit(4), 0, 90.0
+    op_2019 party_actor_unit(0), 0
     op_3064 2, 50.0, 0, 0.0
     op_3063 2, -5.0, 337.0, 0.0, 0, 0.0
     op_3062 3, -7.050048828125, 6.0, 8.669921875, 0, 0.0

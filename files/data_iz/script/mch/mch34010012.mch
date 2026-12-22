@@ -246,7 +246,7 @@ function 19, 0x1019 {
         call_external 3, L1, 0x1001
     }
     else 1 {
-        op_3053
+        update_goal_scoreboard
         play_result_jingle &
     }
 }
@@ -743,9 +743,9 @@ guard or(eq(F4, 10), eq(F4, 20)), eq(op_4003(op_4009()), 2), ne(op_400c(), 0), o
     op_40e4 2
     op_404e 2, add(op_4006(2), 1)
     op_40c8 op_4009()
-    op_3051
-    op_3053
-    op_3054
+    load_goal_scoreboard
+    update_goal_scoreboard
+    release_goal_scoreboard
     op_40ad op_406a(1, 1), 50, 98
     op_310d op_406a(1, 1), 270, 2
     op_40fa 50, 100, 0, 2
@@ -949,9 +949,9 @@ guard eq(F4, 60), eq(op_4009(), 10), eq(op_400b(), 259) {
     op_40e4 1
     op_404e 1, add(op_4006(1), 1)
     op_40c8 10
-    op_3051
-    op_3053
-    op_3054
+    load_goal_scoreboard
+    update_goal_scoreboard
+    release_goal_scoreboard
     op_40e7 1
     op_40fa 50, 0, 0, 2
     op_40e7 0

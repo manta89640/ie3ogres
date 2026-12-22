@@ -31,6 +31,27 @@ def pack_copy(directory, kind, code, source):
 
 
 class EventAuthoringTest(unittest.TestCase):
+    def test_match_display_opcodes(self):
+        commands = [
+            ("304d", "separate_encounter_units", " 1, 2"),
+            ("304e", "show_encounter_power", " &"),
+            ("304f", "advance_encounter_power", " 36 &"),
+            ("3050", "reset_encounter_power", ""),
+            ("3051", "load_goal_scoreboard", ""),
+            ("3052", "show_goal_scoreboard", " &"),
+            ("3053", "update_goal_scoreboard", " 70 &"),
+            ("3054", "release_goal_scoreboard", ""),
+            ("3056", "stage_goal", " 2, 3"),
+            ("3077", "apply_command_costs", " 2 &"),
+            ("3078", "load_tp_gauge", " -1"),
+            ("3079", "show_tp_gauge", ""),
+        ]
+        for code, name, args in commands:
+            with self.subTest(name=name):
+                raw = build.compile_source(f"op_{code}{args}\n")
+                self.assertEqual(build.compile_source(f"{name}{args}\n"), raw)
+                self.assertEqual(build.decompile_script(raw).strip(), name + args)
+
     def test_new_match(self):
         games = json.loads((DATA / "logic/games.json").read_text())
         rows = games["entries"]
@@ -61,6 +82,8 @@ class EventAuthoringTest(unittest.TestCase):
         self.assertIn("override_match_settings map_field_id(current_map_name()), 0, 0", opening)
         self.assertIn("なったよ！", story)
         self.assertIn("unit_nickname(L46)", story)
+        self.assertIn("not(has_companion(L48))", story)
+        self.assertIn("party_actor_unit(0)", story)
         self.assertIn("load_script_slot 2, G26", opening)
         self.assertIn(f"0x1003 {{\n    {line}", opening)
 

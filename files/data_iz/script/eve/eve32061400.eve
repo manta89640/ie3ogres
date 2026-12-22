@@ -780,17 +780,17 @@ function 53, 0x1023
 guard eq(G8, 0) {
     op_2013
     fade_out 1, 15
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
     op_3059 1759, 1
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_303d 11
     op_2012
     op_3058 1, 1
@@ -1407,16 +1407,16 @@ guard eq(G8, 0) {
 function 54, 0x1017
 guard eq(G8, 10) {
     op_2000 65502, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 3170, 1, 304
@@ -1640,25 +1640,25 @@ guard eq(G8, 10) {
     }
     fade_out 1, 20
     op_202a 1, 0
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -18.0, 0.139892578125, 1.0
-    op_305c op_4045(0), 0, 0.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -19.0, 0.139892578125, 2.0
-    op_305c op_4045(1), 0, 0.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -19.0, 0.139892578125, 1.0
-    op_305c op_4045(2), 0, 0.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -19.0, 0.139892578125, 0.0
-    op_305c op_4045(3), 0, 0.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -18.0, 0.139892578125, 1.0
+    op_305c party_actor_unit(0), 0, 0.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -19.0, 0.139892578125, 2.0
+    op_305c party_actor_unit(1), 0, 0.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -19.0, 0.139892578125, 1.0
+    op_305c party_actor_unit(2), 0, 0.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -19.0, 0.139892578125, 0.0
+    op_305c party_actor_unit(3), 0, 0.0
     op_3058 3170, 0, 304
     op_305a 3170, 0, -20.0, 0.139892578125, 1.0
     op_305c 3170, 0, 0.0
     op_2000 1, current_map_name()
     op_201a 61500
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 0
     op_201c 35080033, 1, "これもひとつの友情…？宿舎へ帰ろう！"
     play_bgm 0, 0

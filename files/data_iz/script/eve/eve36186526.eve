@@ -863,7 +863,7 @@ guard eq(G8, 0), ne(and(G52, 256), 256) {
 }
 function 48, 0x1013
 guard eq(G8, 10) {
-    op_2019 op_4045(0), 0
+    op_2019 party_actor_unit(0), 0
     op_2029 65535, current_map_name()
     if eq(G9, 1) {
         set &G52, or(G52, 1024)

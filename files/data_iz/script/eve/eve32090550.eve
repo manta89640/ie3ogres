@@ -811,19 +811,19 @@ function 55, 0x1023
 guard eq(G8, 0) {
     op_2013
     fade_out 1, 15
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     wait 30
     load_se_bank 1, "2D_433"
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     op_3062 3, 7.510009765625, 2.89990234375, -8.090087890625, 0, 0.0
     op_3063 2, 3.0, 323.0, 0.0, 0, 0.0
     timeline 0 {
@@ -1056,16 +1056,16 @@ guard eq(G8, 0) {
 }
 function 56, 0x1017
 guard eq(G8, 5) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2000 65502, current_map_name()
     op_2012
     op_3058 1, 1
@@ -1514,21 +1514,21 @@ guard eq(G8, 5) {
     op_3059 3201, 1
     op_3059 3207, 1
     op_3059 3210, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -3.0, 0.139892578125, -33.5
-    op_305c op_4045(0), 0, 0.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -4.0, 0.139892578125, -32.5
-    op_305c op_4045(1), 0, 0.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -4.0, 0.139892578125, -33.5
-    op_305c op_4045(2), 0, 0.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -4.0, 0.139892578125, -34.5
-    op_305c op_4045(3), 0, 0.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, -5.0, 0.139892578125, -33.5
-    op_305c op_4045(4), 0, 0.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -3.0, 0.139892578125, -33.5
+    op_305c party_actor_unit(0), 0, 0.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -4.0, 0.139892578125, -32.5
+    op_305c party_actor_unit(1), 0, 0.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -4.0, 0.139892578125, -33.5
+    op_305c party_actor_unit(2), 0, 0.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -4.0, 0.139892578125, -34.5
+    op_305c party_actor_unit(3), 0, 0.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, -5.0, 0.139892578125, -33.5
+    op_305c party_actor_unit(4), 0, 0.0
     op_3058 3203, 1, 529
     op_305a 3203, 1, -1.199951171875, 0.139892578125, -33.5
     op_305c 3203, 1, 180.0
@@ -1546,7 +1546,7 @@ guard eq(G8, 5) {
     op_30ff 3210, 1, 1
     op_201b 90600
     op_2002
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     fade_in 1
     stop_bgm 0, 0, 500
     op_201d 35080066, 1, "バトルだ！悪事の証拠を取り返せ！"

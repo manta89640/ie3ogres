@@ -43,7 +43,7 @@ function 4, 0x2003, 4, 5, 6, 7, 8 {
     if ne(party_status(L4), 0) {
         op_3058 L4, L5, 479
     }
-    if or(and(eq(L5, 0), not(op_4044(L4))), ne(L5, 0)) {
+    if or(and(eq(L5, 0), not(has_companion(L4))), ne(L5, 0)) {
         op_3059 L4, L5
     }
 }
@@ -62,7 +62,7 @@ function 5, 0x2004, 4, 7, 8 {
     if ne(party_status(op_410a()), 0) {
         op_3058 L4, 0, 479
     }
-    if not(op_4044(L4)) {
+    if not(has_companion(L4)) {
         op_3059 L4, 0
     }
 }
@@ -74,7 +74,7 @@ function 7, 0x2006 {
     op_3070 "■スカウトイベント終了"
     set &G14, 1
     if ne(party_status(G15), 0) {
-        if eq(op_4031(G15), 1) {
+        if eq(unit_school(G15), 1) {
             op_4092 1, G15
         }
         else 2 {
@@ -171,7 +171,7 @@ guard not(and(G58, 1)) {
 }
 function 16, 0x1028
 guard eq(op_401d(), 1), eq(G14, 3) {
-    op_2008 op_4045(0)
+    op_2008 party_actor_unit(0)
     open_unit_message 1, 0, 0, 2
     show_message @"はいはい　もしもし！\nあっ　イナズマジャパンですね！"[pad]
     show_message @"%s　さんは\n{雷門|らいもん}{中|ちゅう}の　グラウンドのベンチ{脇|わき}にいる\nと{言|い}ってましたよ！", unit_nickname(G15), "", "", "", ""

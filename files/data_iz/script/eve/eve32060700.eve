@@ -745,32 +745,32 @@ function 51, 0x2032, 44 {
 function 52, 0x1023 {
     op_2013
     if ne(and(G55, 256), 256) {
-        op_2006 op_4045(0), 0, 0, 1, 30
+        op_2006 party_actor_unit(0), 0, 0, 1, 30
         set &G55, or(G55, 256)
         op_2016
     }
     else 1
     if and(ne(and(G55, 512), 512), eq(and(G55, 256), 256)) {
-        op_2006 op_4045(0), 0, 0, 1, 60
+        op_2006 party_actor_unit(0), 0, 0, 1, 60
         set &G55, or(G55, 512)
         op_2016
     }
     else 1
     if eq(and(G55, 512), 512) {
-        op_2005 op_4045(0), 0, 0, 1
+        op_2005 party_actor_unit(0), 0, 0, 1
         fade_out 1, 15
         op_3059 2004, 1
         op_3059 1691, 1
-        op_3059 op_4045(0), 0
-        op_3059 op_4045(1), 0
-        op_3059 op_4045(2), 0
-        op_3059 op_4045(3), 0
-        op_3059 op_4045(4), 0
-        op_3068 op_4045(0), 0, 0
-        op_3068 op_4045(1), 0, 0
-        op_3068 op_4045(2), 0, 0
-        op_3068 op_4045(3), 0, 0
-        op_3068 op_4045(4), 0, 0
+        op_3059 party_actor_unit(0), 0
+        op_3059 party_actor_unit(1), 0
+        op_3059 party_actor_unit(2), 0
+        op_3059 party_actor_unit(3), 0
+        op_3059 party_actor_unit(4), 0
+        op_3068 party_actor_unit(0), 0, 0
+        op_3068 party_actor_unit(1), 0, 0
+        op_3068 party_actor_unit(2), 0, 0
+        op_3068 party_actor_unit(3), 0, 0
+        op_3068 party_actor_unit(4), 0, 0
         op_3058 1, 1
         op_3058 30, 1
         op_3058 3170, 1, 304
@@ -830,22 +830,22 @@ function 52, 0x1023 {
         op_3059 1, 1
         op_3059 30, 1
         op_3059 3170, 1
-        op_3058 op_4045(0), 0
-        op_305a op_4045(0), 0, 0.0, 2.969970703125, -5.0
-        op_305c op_4045(0), 0, 90.0
-        op_3058 op_4045(1), 0
-        op_305a op_4045(1), 0, -1.0, 2.969970703125, -6.0
-        op_305c op_4045(1), 0, 90.0
-        op_3058 op_4045(2), 0
-        op_305a op_4045(2), 0, 0.0, 2.969970703125, -6.0
-        op_305c op_4045(2), 0, 90.0
-        op_3058 op_4045(3), 0
-        op_305a op_4045(3), 0, 1.0, 2.969970703125, -6.0
-        op_305c op_4045(3), 0, 90.0
+        op_3058 party_actor_unit(0), 0
+        op_305a party_actor_unit(0), 0, 0.0, 2.969970703125, -5.0
+        op_305c party_actor_unit(0), 0, 90.0
+        op_3058 party_actor_unit(1), 0
+        op_305a party_actor_unit(1), 0, -1.0, 2.969970703125, -6.0
+        op_305c party_actor_unit(1), 0, 90.0
+        op_3058 party_actor_unit(2), 0
+        op_305a party_actor_unit(2), 0, 0.0, 2.969970703125, -6.0
+        op_305c party_actor_unit(2), 0, 90.0
+        op_3058 party_actor_unit(3), 0
+        op_305a party_actor_unit(3), 0, 1.0, 2.969970703125, -6.0
+        op_305c party_actor_unit(3), 0, 90.0
         op_3058 3170, 0, 304
         op_305a 3170, 0, 0.0, 2.969970703125, -7.0
         op_305c 3170, 0, 90.0
-        op_201b op_4045(0), 0
+        op_201b party_actor_unit(0), 0
         op_201a 60800
         fade_in 1
         stop_bgm 0, 0, 500

@@ -647,3 +647,11 @@ layout disappeared. `#pragma define_section route_constants ".rodata" ".rodata"`
 and `#pragma section route_constants begin` / `end` group the two constants,
 restoring the load at offset 0x24. Keep the writable filename strings outside
 that block so that they stay in `.data`.
+
+### Taisen Route map link masks
+
+In the two map access tests, MWCC emits the low and high loads together
+when the u64 field is assigned to a local before the bit test. Testing
+the field directly cost an extra instruction. The original sign extends
+a signed 32-bit mask here. The result screen uses a different 64-bit
+shift when it unlocks links.

@@ -1126,7 +1126,7 @@ guard le(30700, G5) {
         op_3070 "SearchWindowResult=%d", F4
         clear_text_input_flags 64
         close_message
-        op_2018 op_4045(0), 0
+        op_2018 party_actor_unit(0), 0
         fade_in 0
         if eq(F4, 106) {
             load_script_slot 10, add(33000000, G15)

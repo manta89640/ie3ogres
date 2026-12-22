@@ -3,10 +3,10 @@ function 1, 4097 {
     op_304a 120002
     op_3047
     if eq(op_4025(), 1) {
-        op_3056 2, 2
+        stage_goal 2, 2
     }
     else 1 {
-        op_3056 1, 2
+        stage_goal 1, 2
     }
     load_se_bank 2, "3D_000"
     load_ball 0

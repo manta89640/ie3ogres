@@ -83,6 +83,18 @@ op(0x30F2, "play_result_jingle", "sound", "", "Plays J06/J18/J19.SAD depending o
 op(0x3016, "stop_se", "sound", "bank:int, index:int", "Stops a previously scripted sound effect.")
 op(0x3017, "play_stream", "sound", "slot:int, name:str, delay:frames, option:int", "Opens stream 0 and starts it after the delay.")
 op(0x3018, "stop_stream", "sound", "slot:int, delay:frames, fade:int", "Stops the selected stream after the delay.")
+op(0x304D, "separate_encounter_units", "match", "first:unit, second:unit", "Separates the two players after an encounter outside a scripted event.")
+op(0x304E, "show_encounter_power", "match", "delay:frames?, mode:int?", "Displays the attacker and defender power values after the delay.")
+op(0x304F, "advance_encounter_power", "match", "delay:frames?", "Advances the encounter power display to its next state.")
+op(0x3050, "reset_encounter_power", "match", "delay:frames?", "Resets both encounter power panels.")
+op(0x3051, "load_goal_scoreboard", "match", "", "Loads the goal scoreboard graphics.")
+op(0x3052, "show_goal_scoreboard", "match", "delay:frames?", "Shows the goal scoreboard after the delay.")
+op(0x3053, "update_goal_scoreboard", "match", "delay:frames?", "Advances the penalty turn and refreshes the displayed score.")
+op(0x3054, "release_goal_scoreboard", "match", "delay:frames?", "Releases the goal scoreboard graphics.")
+op(0x3056, "stage_goal", "match", "side:int, variant:int?", "Positions the stage at the goalkeeper. Side 1 selects the player team. Omitting the variant or using 0 hides the goal. Variant 1 keeps it and 2 to 4 load replacement models.")
+op(0x3077, "apply_command_costs", "match", "command_type:int, delay:frames?", "Applies encounter, keeper, shooter or tactics costs after the delay.")
+op(0x3078, "load_tp_gauge", "match", "target:int", "Prepares the TP gauge for a unit number, the player team (-1) or the opponent (-2).")
+op(0x3079, "show_tp_gauge", "match", "delay:frames?", "Shows the TP gauge after the delay.")
 op(0x3055, "wait_stream", "sound", "slot:int, delay:frames, option:int", "Waits for stream 0 to finish, then for the specified delay.")
 op(0x3075, "resume_bgm", "sound", "channel:int, delay:frames, fade:int", "Resumes saved music on the selected channel.")
 op(0x3089, "play_match_bgm", "sound", "sequence:int, stream:int, checkPrevious:int", "Requests P%02d on channel 0 and SR_%03d on channel 1 for nonzero IDs.")
@@ -145,9 +157,15 @@ op(0x40E8, "team_match_id", "query", "side:int", "Returns the match identifier f
 op(0x412B, "apply_dungeon_match", "match", "", "Applies the current dungeon encounter's game record.")
 op(0x4005, "camera_sequence_frames", "camera", "clip:clip_camera...", "Returns the total frame count of the camera clips.", expr=True)
 op(0x4027, "current_map_name", "query", "", "Returns the current RPG map name for map comparisons and field lookup.", expr=True)
+op(0x4029, "session_script_value", "query", "", "Reads the session byte cleared during mode setup.", expr=True)
+op(0x402A, "return_zero", "query", "", "Evaluates its arguments and always returns zero.", expr=True)
+op(0x4031, "unit_school", "query", "unit:unit", "Reads the saved school number for an active player or the base school number otherwise.", expr=True)
 op(0x4040, "party_count", "query", "mode:int", "1 starters, 2 substitutes, 3 roster, 4 active outside roster, 16 companions, otherwise all active.", expr=True)
 op(0x4041, "party_status", "query", "unit:unit", "0 absent, 1 starter, 2 substitute, 4 outside roster.", expr=True)
 op(0x4042, "roster_count", "query", "", "Counts players on the user team roster.", expr=True)
+op(0x4043, "companion_count", "query", "", "Counts the occupied companion slots on the player team.", expr=True)
+op(0x4044, "has_companion", "query", "unit:unit", "Checks whether a unit occupies one of the four player companion slots.", expr=True)
+op(0x4045, "party_actor_unit", "query", "slot:int", "Returns the map actor's unit number for slots 0 to 3 or extra slot 4. Returns zero if absent.", expr=True)
 op(0x4070, "world_result_kind", "query", "", "Returns the RPG world result kind.", expr=True)
 op(0x4071, "world_result_value", "query", "", "Returns the RPG world result value.", expr=True)
 op(0x407A, "camera_rotation_x", "camera", "", "Returns the X rotation in fixed-point degrees.", expr=True)
@@ -166,6 +184,7 @@ op(0x40E2, "map_field_id", "query", "map:str", "Looks up the match field ID for 
 
 _BY_NAME = {entry["name"]: code for code, entry in OPCODES.items()}
 assert len(_BY_NAME) == len(OPCODES), "duplicate mnemonic"
+_BY_NAME["advance_set_piece_kick"] = 0x3077
 
 # Former names still accepted by the parser, so `build.py reformat` can rewrite sources after a rename.
 ALIASES: dict[str, int] = {}

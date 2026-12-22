@@ -818,16 +818,16 @@ guard eq(G8, 10) {
     close_message
     fade_out 1
     op_202b 1, 0
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1833, 1, 518
     op_3058 1834, 1, 517
@@ -877,7 +877,7 @@ guard eq(G8, 10) {
     op_303d 2
     set_bgm 0, "M301", 500
     play_bgm 0, 0
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     op_3062 3, 2.0, 0.080078125, -1.5, 0, 0.0
     op_3063 2, -39.0, 45.0, 0.0, 0, 0.0
     timeline 0 {

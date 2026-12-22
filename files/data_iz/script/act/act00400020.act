@@ -1,11 +1,11 @@
 function 1, 4097 {
     if eq(op_40f0(), 1) {
-        op_3078 -1
+        load_tp_gauge -1
     }
     else 1 {
-        op_3078 -2
+        load_tp_gauge -2
     }
-    op_3079
+    show_tp_gauge
     set &L4, op_4050(251, 1)
     set &L3, op_40f0()
     set &L1, op_401c()
@@ -50,7 +50,7 @@ function 1, 4097 {
                 move_sprite 0, 0, 162, 20
             }
             at_frame 90 {
-                op_3077 4 &
+                advance_set_piece_kick 4 &
             }
         }
         timeline 0 {
@@ -85,7 +85,7 @@ function 1, 4097 {
                 move_sprite 0, 0, 162, 20
             }
             at_frame 90 {
-                op_3077 4 &
+                advance_set_piece_kick 4 &
             }
         }
         timeline 0 {

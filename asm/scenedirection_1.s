@@ -6415,8 +6415,8 @@ _02035980: .word 0x0B60B60B
 _02035984: .word g3DGameMap
 	arm_func_end _ZN15CSceneDirection14rotateStageMapEillli
 
-	arm_func_start FUN_02035988
-FUN_02035988: ; 0x02035988
+	arm_func_start _ZN15CSceneDirection19setStageNodeVisibleEiPKci
+_ZN15CSceneDirection19setStageNodeVisibleEiPKci: ; 0x02035988
 	stmfd sp!, {r3, lr}
 	add r0, r0, #0xa70
 	add r12, r0, #0x3000
@@ -6431,7 +6431,7 @@ FUN_02035988: ; 0x02035988
 	bl FUN_0205e254
 	ldmfd sp!, {r3, pc}
 _020359BC: .word g3DGameMap
-	arm_func_end FUN_02035988
+	arm_func_end _ZN15CSceneDirection19setStageNodeVisibleEiPKci
 
 	arm_func_start FUN_020359c0
 FUN_020359c0: ; 0x020359C0

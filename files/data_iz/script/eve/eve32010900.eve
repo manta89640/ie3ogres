@@ -772,21 +772,21 @@ function 52, 0x2033, 44 {
 function 53, 0x1023 {
     op_2013
     fade_out 1, 20
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3059 1105, 1
     op_3059 1118, 1
     op_3098 2, 0.0
     op_2012
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     op_3062 3, -9.93994140625, -0.760009765625, 14.820068359375, 0, 0.0
     op_3063 2, -23.0, 50.0, 0.0, 0, 0.0
     timeline 0 {
@@ -802,7 +802,7 @@ function 53, 0x1023 {
         }
     }
     wait 30
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     op_3062 3, -10.2099609375, -2.260009765625, -28.679931640625, 0, 0.0
     op_3063 2, -16.0, 0.0, 0.0, 0, 0.0
     timeline 0 {
@@ -1830,21 +1830,21 @@ function 53, 0x1023 {
     op_3059 1, 2
     op_3059 31, 2
     op_3098 2, 1.0
-    op_3058 op_4045(0), 0, 479
-    op_305a op_4045(0), 0, 3.0, 0.239990234375, 13.5
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0, 479
-    op_305a op_4045(1), 0, 4.0, 0.239990234375, 14.5
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0, 479
-    op_305a op_4045(2), 0, 3.0, 0.239990234375, 14.5
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0, 479
-    op_305a op_4045(3), 0, 2.0, 0.239990234375, 14.5
-    op_305c op_4045(3), 0, 270.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 3.0, 0.239990234375, 15.5
-    op_305c op_4045(4), 0, 270.0
+    op_3058 party_actor_unit(0), 0, 479
+    op_305a party_actor_unit(0), 0, 3.0, 0.239990234375, 13.5
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0, 479
+    op_305a party_actor_unit(1), 0, 4.0, 0.239990234375, 14.5
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0, 479
+    op_305a party_actor_unit(2), 0, 3.0, 0.239990234375, 14.5
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0, 479
+    op_305a party_actor_unit(3), 0, 2.0, 0.239990234375, 14.5
+    op_305c party_actor_unit(3), 0, 270.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 3.0, 0.239990234375, 15.5
+    op_305c party_actor_unit(4), 0, 270.0
     op_404b 951
     op_40f3 1, 1
     op_4087 1, 10

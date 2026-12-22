@@ -900,22 +900,22 @@ guard lt(party_count(3), 11) {
 }
 function 60, 0x1023 {
     op_2013
-    op_2005 op_4045(0), 0, 0, 1
-    open_unit_message 1, op_4045(0), 0, 2
+    op_2005 party_actor_unit(0), 0, 0, 1
+    open_unit_message 1, party_actor_unit(0), 0, 2
     show_message @"あっ！\nこの{光|ひか}る「カギ」は…！", ""
     close_message
     fade_out 1, 15
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
     op_3059 2003, 1
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_305a 1, 1, 5.5, 0.080078125, 7.5
@@ -1027,24 +1027,24 @@ function 60, 0x1023 {
     fade_out 1, 15
     op_3059 1, 1
     op_3059 2003, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 5.5, 0.080078125, 9.5
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 4.5, 0.080078125, 8.5
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 5.5, 0.080078125, 8.5
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 6.5, 0.080078125, 8.5
-    op_305c op_4045(3), 0, 90.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 5.5, 0.080078125, 7.5
-    op_305c op_4045(4), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 5.5, 0.080078125, 9.5
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 4.5, 0.080078125, 8.5
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 5.5, 0.080078125, 8.5
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 6.5, 0.080078125, 8.5
+    op_305c party_actor_unit(3), 0, 90.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 5.5, 0.080078125, 7.5
+    op_305c party_actor_unit(4), 0, 90.0
     op_201b 110400
     op_4054 224, 224, G6
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     fade_in 1
     resume_bgm 0, 0, 500
     op_2016

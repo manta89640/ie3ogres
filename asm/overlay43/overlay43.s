@@ -146,7 +146,7 @@ FUN_ov43_0211a0f4: ; 0x0211A0F4
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, #0
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r4, r0
 	beq _0211A134
 	bl FUN_0205430c
@@ -6279,7 +6279,7 @@ FUN_ov43_0211f5e0: ; 0x0211F5E0
 	ldr r0, [r0]
 	mov r10, r1
 	mov r1, r5
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	mov r4, r0
 	mov r0, r10
 	mov r1, r5
