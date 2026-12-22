@@ -207,3 +207,4 @@
 | 2026-12-22 | CUtilGameSetPiece.cpp | Matched the restart taker selection and both penalty-area clearance loops. The goalkeeper takes priority inside the penalty area. | decompile CUtilGameSetPiece.cpp |
 | 2026-12-22 | CUtilGameOffsideTarget.cpp | Matched distance ranking and shot stun for field players and goalkeepers. Shared the debug key and shot duration fields. The nearest-player list still differs in stack allocation. | decompile CUtilGameOffsideTarget.cpp |
 | 2026-12-22 | CSceneScriptThreadActors.cpp, CSceneScriptThreadStage.cpp | Matched the player, ball and magic camera loaders with separate default act calls. Matched effect rotation and flip flags. All actor commands now match. | decompile CSceneScriptThreadActors.cpp |
+| 2026-12-22 | CSceneScriptThreadStage.cpp | Matched map object loading. Read the node name once to handle both script sentinel values and the name lookup. | decompile CSceneScriptThreadStage.cpp |

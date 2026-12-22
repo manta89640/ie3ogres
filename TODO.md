@@ -82,8 +82,7 @@ there are many ways to contribute to this project:
 
 - `src/match/CUtilGameScriptEvents.cpp` (`overlay132`): 79 of 79 match script event condition/command handlers under `NONMATCHING`. Completes 100% of `overlay132_tail.s` `.text`.
 
-- `src/script/CSceneScriptThreadStage.cpp` (overlay 16), three assembly fallbacks tested with `-DNONMATCHING`.
-  `scriptLoadMapObject` saves an extra register and runs four bytes long.
+- `src/script/CSceneScriptThreadStage.cpp` (overlay 16), two assembly fallbacks tested with `-DNONMATCHING`.
   `scriptLoadItemMapObject` has the right length but different stack offsets and saved registers with local path buffers.
   `scriptSetStageDir` matches the length with FX_IDX_TO_DEG but schedules the multiply before the stack stores.
 

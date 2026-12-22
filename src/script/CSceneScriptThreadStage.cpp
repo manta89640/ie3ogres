@@ -21,7 +21,6 @@
 #ifndef NONMATCHING
 extern "C" {
 void _Z16DirectionToAngleh(void);
-void _ZN10C3DGameMap14findNodeByNameEPKc(void);
 void _ZN10C3DSprFile11tryFinalizeEi(void);
 void _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm(void);
 void _ZN10C3DSprFile7releaseEi(void);
@@ -30,7 +29,6 @@ void _ZN11CLogicThink11getItemDataEi(void);
 void _ZN12C3DPlaneCtrl14getSheetHeaderEi(void);
 void _ZN12C3DPlaneCtrl15getSheetTexDataEi(void);
 void _ZN12C3DPlaneCtrl16getSheetPlttDataEi(void);
-void _ZN15CSceneDirection13loadMapObjectEiPKciiii(void);
 void _ZN15CSceneDirection14rotateStageMapEillli(void);
 void _ZN15CSceneDirection14startMapObjectEi(void);
 void _ZN15CSceneDirection15getMapObjectKeyEi(void);
@@ -40,13 +38,11 @@ void _ZN15CSceneDirection25finishMapObjectMotionLoadEii(void);
 void _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc(void);
 void _ZN16C3DGameMapObject14getObjectModelEi(void);
 void _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable(void);
-void _ZN18CSceneScriptThread22evaluateArgumentsClearEP12SScriptEventP15UScriptVariable(void);
 void _ZN6CModel9getResTexEv(void);
 void _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm(void);
 void _ZN7CFileIO11tryFinalizeEPv(void);
 void _ZN7CFileIO12readDeferredEPKcPPvP10CAllocatorlmih(void);
 }
-extern char ScriptMapObjectModelPrefix[];
 extern char ScriptItemIconPkhPath[];
 extern char ScriptItemIconNameFormat[];
 extern char ScriptItemIconPkbPath[];
@@ -54,6 +50,7 @@ extern char ScriptItemMapObjectPrefix[];
 extern char ScriptItemMapObjectMotion[];
 #endif
 
+extern char ScriptMapObjectModelPrefix[];
 extern char gCutsceneMapNodeName[16];
 extern const NNSG3dResName ItemIconPlttResName;
 extern const NNSG3dResName ItemIconTexResName;
@@ -598,7 +595,6 @@ BOOL CSceneScriptThread::scriptRotateSprite3D(SScriptEvent *event, s32 *result)
     return event->complete != 0;
 }
 
-#ifdef NONMATCHING
 BOOL CSceneScriptThread::scriptLoadMapObject(SScriptEvent *event, s32 *result)
 {
     UScriptVariable argv[32];
@@ -609,21 +605,23 @@ BOOL CSceneScriptThread::scriptLoadMapObject(SScriptEvent *event, s32 *result)
             break;
         }
         event->variable[1].i = argv[0].i;
-        int node = 0;
-        switch (argv[3].i) {
+        const char *nodeName = argv[3].c;
+        int nodeIndex = 0;
+        // The script stores either a sentinel (0 or 1) or a node name in this argument.
+        switch ((u32)nodeName) {
         case 0:
             break;
         case 1:
-            node = -1;
+            nodeIndex = -1;
             break;
         default:
-            node = g3DGameMap->findNodeByName(argv[3].c);
+            nodeIndex = g3DGameMap->findNodeByName(nodeName);
             break;
         }
-        if (STD_CompareString(argv[1].c, "mo") == 0) {
-            this->direction->loadMapObjectModel(event->variable[1].i, argv[1].c, 4, argv[2].i, node, 0, 1);
+        if (STD_CompareString(argv[1].c, ScriptMapObjectModelPrefix) == 0) {
+            this->direction->loadMapObjectModel(event->variable[1].i, argv[1].c, 4, argv[2].i, nodeIndex, 0, 1);
         } else {
-            this->direction->loadMapObject(event->variable[1].i, argv[1].c, argv[2].i, node, 0, 1);
+            this->direction->loadMapObject(event->variable[1].i, argv[1].c, argv[2].i, nodeIndex, 0, 1);
         }
         event->state++;
         break;
@@ -647,111 +645,6 @@ BOOL CSceneScriptThread::scriptLoadMapObject(SScriptEvent *event, s32 *result)
     }
     return event->complete != 0;
 }
-#else
-asm BOOL CSceneScriptThread::scriptLoadMapObject(SScriptEvent *event, s32 *result)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x90
-    mov r5, r1
-    ldrsb r3, [r5, #0xb]
-    mov r6, r0
-    mov r4, r2
-    cmp r3, #0
-    beq L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106080
-    cmp r3, #1
-    beq L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106150
-    cmp r3, #2
-    beq L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106174
-    b L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106198
-L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106080:
-    add r2, sp, #0x10
-    bl _ZN18CSceneScriptThread22evaluateArgumentsClearEP12SScriptEventP15UScriptVariable
-    str r0, [r5, #4]
-    ldr r0, [r6, #0x150]
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_021060A4
-    ldr r0, [r6, #0x15c]
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106198
-L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_021060A4:
-    ldr r0, [sp, #0x10]
-    mov r7, #0
-    str r0, [r5, #0x10]
-    ldr r1, [sp, #0x1c]
-    cmp r1, #0
-    beq L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_021060D8
-    cmp r1, #1
-    subeq r7, r7, #1
-    beq L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_021060D8
-    ldr r0, =g3DGameMap
-    ldr r0, [r0]
-    bl _ZN10C3DGameMap14findNodeByNameEPKc
-    mov r7, r0
-L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_021060D8:
-    ldr r0, [sp, #0x14]
-    ldr r1, =ScriptMapObjectModelPrefix
-    bl STD_CompareString
-    cmp r0, #0
-    mov r0, #0
-    bne L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_0210611C
-    ldr r1, [sp, #0x18]
-    mov r3, #4
-    stmia sp, {r1, r7}
-    str r0, [sp, #8]
-    mov r0, #1
-    str r0, [sp, #0xc]
-    ldr r0, [r6]
-    ldr r1, [r5, #0x10]
-    ldr r2, [sp, #0x14]
-    bl _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
-    b L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106140
-L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_0210611C:
-    str r7, [sp]
-    str r0, [sp, #4]
-    mov r0, #1
-    str r0, [sp, #8]
-    ldr r0, [r6]
-    ldr r1, [r5, #0x10]
-    ldr r2, [sp, #0x14]
-    ldr r3, [sp, #0x18]
-    bl _ZN15CSceneDirection13loadMapObjectEiPKciiii
-L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106140:
-    ldrsb r0, [r5, #0xb]
-    add r0, r0, #1
-    strb r0, [r5, #0xb]
-    b L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106198
-L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106150:
-    ldr r0, [r6]
-    ldr r1, [r5, #0x10]
-    bl _ZN15CSceneDirection17getMapObjectFlagsEi
-    tst r0, #0x10
-    bne L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106198
-    ldr r0, [r6]
-    ldr r1, [r5, #0x10]
-    bl _ZN15CSceneDirection14startMapObjectEi
-    b L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106140
-L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106174:
-    ldr r0, [r6]
-    ldr r1, [r5, #0x10]
-    bl _ZN15CSceneDirection17getMapObjectFlagsEi
-    tst r0, #2
-    ldrnesb r0, [r5, #0xb]
-    movne r1, #1
-    strneb r1, [r5, #0xa]
-    addne r0, r0, #1
-    strneb r0, [r5, #0xb]
-L__ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl_02106198:
-    cmp r4, #0
-    ldrnesb r0, [r5, #0xa]
-    strne r0, [r4]
-    ldrsb r0, [r5, #0xa]
-    cmp r0, #0
-    movne r0, #1
-    moveq r0, #0
-    add sp, sp, #0x90
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
 
 BOOL CSceneScriptThread::scriptReleaseMapObject(SScriptEvent *event, s32 *result)
 {
