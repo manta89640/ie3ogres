@@ -224,12 +224,12 @@ def squad(game):
     game.save_teams(list(by_team.values()))
 
 
-def items(game):
+def items(game, manuals=None):
     commands = game.load_commands()
     doc = game.doc('item.json')
     schema = table.parse_schema(doc['schema'])
     descriptions = game.doc('item.str.json')
-    for item, cmd in [*MANUALS.items(), (968, None)]:
+    for item, cmd in (manuals.items() if manuals else [*MANUALS.items(), (968, None)]):
         raw = bytearray()
         table.encode_record(schema, doc['entries'][item], raw)
         record = bytearray(ieutil.decrypt_dat(raw, 44))

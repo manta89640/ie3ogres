@@ -13,6 +13,9 @@ SCOUT_EVENT = 33000000
 # Existing early-game encounters supply the spawn, phone directions and dialogue.
 ENCOUNTERS = ((3848, 147), (3611, 302), (3910, 108), (3706, 275), (399, 329))
 SHROUD = UNITS[16:]
+SHROUD_LEVEL = 34
+RAIMON_STUDENT = 36156509
+STUDENT_QUESTION = 'シュラウド対戦ルートに挑戦する？'
 SHROUD_ENCOUNTERS = ((3611, 105), (3706, 219))
 SHROUD_NAMES = (('サーレム', 'さーれむ'), ('バルテミ', 'ばるてみ'))
 PRINCIPAL = 36110526
@@ -71,6 +74,35 @@ def route_choice(script, messages):
     return encode(tree), messages + struct.pack('>I', size) + body
 
 
+def gate_route(script, messages, principal):
+    if STUDENT_QUESTION.encode('cp932') in messages:
+        return script, messages, principal
+    tree = text.tree_from_insts(ssd.parse(script, False))
+    original = tree[1]['block']
+    speaker = original[1]['block'][0]
+    board = text.tree_from_insts(ssd.parse(principal, False))
+    event, = (n for n in board if any(i.get('op') == 0x30F5 for i in n.get('block', [])))
+    talk = event['block']
+    menu = talk[7]['block']
+    start = menu.index(call(0x2041)) - 1
+    assert menu[start] == call(0x3005, 0)
+    launch = menu[-1]['block']
+    assert launch[3] == call(0x3013, 0, 0, 1000)
+    direct = [*talk[:3], *menu[start:-1], {'block': launch[3:]}, talk[-2],
+              {'block': [call(0x7001, {'ptr': 'G63'}, 0), call(0x3004, 0), call(0x201E)]}]
+    event['block'] = [call(0x6008, expr(0x7003, {'var': 'G63'}, 669)),
+                      {'block': direct}, call(0x600C, 1), {'block': talk}]
+    body = STUDENT_QUESTION.encode('cp932') + b'\0'
+    body += bytes(-len(body) % 4)
+    size = len(body) + 4
+    prompt = call(0x301D, {'str': f'@{len(messages)},{size}'})
+    prompt['wait'] = 0
+    accept = [call(0x301E), call(0x7001, {'ptr': 'G63'}, 669), call(0x3003, 1, PRINCIPAL, 4131)]
+    tree[1]['block'] = [speaker, prompt, call(0x3057), call(0x6008, expr(0x4020)),
+                        {'block': accept}, call(0x600C, 1), {'block': [call(0x301E), *original]}]
+    return encode(tree), messages + struct.pack('>I', size) + body, encode(board)
+
+
 def install_recruits():
     search = LOGIC / 'usearch.dat'
     scout = LOGIC / 'ScoutData.dat'
@@ -91,7 +123,7 @@ def install_recruits():
         index[target+43] = 2
     tiers = bytearray(scout.read_bytes())
     struct.pack_into('<H', tiers, 2 + (SEARCH_TIER-1)*4, 8)
-    struct.pack_into('<HH', tiers, 2 + 202*4, 32, 100)
+    struct.pack_into('<HH', tiers, 2 + 202*4, SHROUD_LEVEL, 100)
     updates = {search: index, scout: tiers}
     archives = {}
     for name in ('eve', 'evet'):
@@ -100,6 +132,8 @@ def install_recruits():
     events, messages = archives['eve'], archives['evet']
     events[MACHINE], messages[MACHINE] = name_search(events[MACHINE], messages[MACHINE])
     events[PRINCIPAL], messages[PRINCIPAL] = route_choice(events[PRINCIPAL], messages[PRINCIPAL])
+    events[RAIMON_STUDENT], messages[RAIMON_STUDENT], events[PRINCIPAL] = gate_route(
+        events[RAIMON_STUDENT], messages[RAIMON_STUDENT], events[PRINCIPAL])
     with tempfile.TemporaryDirectory() as temp:
         for name, records in archives.items():
             paths = [DATA / 'script' / (name + ext) for ext in ('.pkb', '.pkh')]

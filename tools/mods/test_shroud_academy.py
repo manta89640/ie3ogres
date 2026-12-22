@@ -2,11 +2,11 @@
 import struct
 import zlib
 
-from great_valley import DATA, ROOT, GameData, sprite_palette
-from great_valley_recruits import (PRINCIPAL, ROUTE_QUESTION, SCOUT_EVENT, SHROUD,
-                                   SHROUD_ENCOUNTERS, SHROUD_NAMES, route_choice)
-from shroud_academy import CAPTAIN, KEEPER, MATCHES, NAME, NODE, ROSTER, TEAM, WEAR
-from shroud_kit import GREAT_VALLEY_TILES, NAME_TILES, source_label
+from great_valley import DATA, ROOT, GameData, ieutil, sprite_palette, table
+from great_valley_recruits import (PRINCIPAL, RAIMON_STUDENT, ROUTE_QUESTION, SCOUT_EVENT, SHROUD,
+                                   SHROUD_ENCOUNTERS, SHROUD_NAMES, STUDENT_QUESTION, gate_route, route_choice)
+from shroud_academy import BONUS, CAPTAIN, KEEPER, MATCHES, NAME, NODE, ROSTER, TEAM, WEAR
+from shroud_kit import GREAT_VALLEY_TILES, NAME_TILES, OUTLINES, source_label
 from skip_prologue import read_archive, ssd
 from test_great_valley_recruits import archive, packed
 from test_great_valley_uniforms import check_portraits, indices, portrait_palettes, texture
@@ -36,7 +36,7 @@ def test_route():
         row = route[node]
         assert row[:2] == (1, node) and row[5] == team
         assert row[6].rstrip(b'\0').decode('cp932') == teams[team]['name']
-        assert row[8:13] == (match, node-1 if node > 21 else 0, node+1 if node < 23 else -1, -1, -1)
+        assert row[8:13] == (match, node-1 if node > 21 else 0, node+1, -1, -1)
         assert [r[1] for r in results if r[0] == match] == [node]
         assert struct.unpack_from('<HBB', games, match*48) == (team, 1, level)
     header = (BUILT / 'logic/team.pkh').read_bytes()
@@ -51,6 +51,31 @@ def test_route():
     assert tuple(m['unitNo'] for m in academy['members'] if m['unitNo']) == ROSTER
     assert len(set(ROSTER)) == 16 and ROSTER[0] == KEEPER and ROSTER[8] == CAPTAIN
     assert academy['members'][8]['uniformNo'] == 10
+
+
+def test_rewards():
+    game = GameData()
+    games = (BUILT / 'logic/games.dat').read_bytes()
+    assert games[702*48+3] == games[23*48+3] == 34
+    for match in (21, 27, 90, 431, 702):
+        assert struct.unpack_from('<H', games, match*48+18) == (40,)
+    assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == BONUS] == [702]
+    bonuses = game.doc('clbonus.json')
+    schema = table.parse_schema(bonuses['schema'])
+    row = table.decode_record(schema, (BUILT / 'logic/clbonus.dat').read_bytes(), BONUS * table.record_size(schema))
+    assert row['dropItems'] == [859, 858, 857] and row['dropRates'] == [25]*3
+    items = (BUILT / 'logic/item.dat').read_bytes()
+    order = list(struct.iter_unpack('<H', packed('logic/itemsortlist.dat').read_bytes()))
+    for item, move in ((859, 487), (858, 486), (857, 473), (860, 474), (861, 475)):
+        record = ieutil.decrypt_dat(items[item*44:(item+1)*44], 44)
+        assert struct.unpack_from('<BH', record, 29) == (15, move)
+        assert record[:29].rstrip(b'\0').decode('cp932') == game.load_commands()[move]['name']
+        assert order.count((item,)) == 1
+    route = packed('logic/PracticeGame10F.dat').read_bytes()
+    for slot, prizes, links in ((24, (860, 0), (23, 25)), (25, (0, 861), (24, -1))):
+        entry = NODE.unpack_from(route, slot * NODE.size)
+        assert entry[:2] == (2, slot) and entry[9:11] == links
+        assert struct.unpack_from('<H24xH', route, slot * NODE.size + 10) == prizes
 
 
 def test_lettering():
@@ -72,6 +97,12 @@ def test_lettering():
                     if color == ink:
                         assert sprite.getpixel(dest) == ink, (team, kind, donor, dest)
                     lettering[dest] = expected.getpixel(point)
+            for left, top, right, bottom, color in OUTLINES.get((team, kind), ()):
+                assert color != ink
+                for y in range(top, bottom):
+                    for x in range(left, right):
+                        assert sprite.getpixel((x, y)) == color
+                        lettering.pop((x, y), None)
             for point, color in lettering.items():
                 assert target.getpixel(point) == color, (team, kind, point)
             if kind == 'po_s':
@@ -120,10 +151,17 @@ def test_scouts():
     assert ROUTE_QUESTION.encode('cp932') in messages[PRINCIPAL]
     scene = events[PRINCIPAL], messages[PRINCIPAL]
     assert route_choice(*scene) == scene
+    student = events[RAIMON_STUDENT], messages[RAIMON_STUDENT]
+    assert gate_route(*student, scene[0]) == (*student, scene[0])
+    assert STUDENT_QUESTION.encode('cp932') in student[1]
+    assert any(i.op == 0x3058 and i.args[:2] == [(1, 1565), (1, 9)] for i in ssd.parse(events[35020740], False))
+    assert any(i.op == 0x3003 and i.args == [(1, 1), (1, PRINCIPAL), (1, 4131)]
+               for i in ssd.parse(student[0], False))
+    assert sum(i.op == 0x2024 for i in ssd.parse(scene[0], False)) >= 2
     instructions = ssd.parse(scene[0], False)
     assert any(i.op == 0x7001 and i.args[0][1] == 65599 and i.args[1][1] == TEAM for i in instructions)
     tiers = packed('logic/ScoutData.dat').read_bytes()
-    assert struct.unpack_from('<HH', tiers, 2 + 202*4) == (32, 100)
+    assert struct.unpack_from('<HH', tiers, 2 + 202*4) == (34, 100)
     index = packed('logic/usearch.dat').read_bytes()
     rows = {struct.unpack_from('<H', index, i+36)[0]: index[i:i+44] for i in range(0, len(index), 44)}
     teams = {t['code']: {m['unitNo'] for m in t['members']} for t in GameData().load_teams()}
@@ -139,6 +177,7 @@ def test_scouts():
 
 if __name__ == '__main__':
     test_route()
+    test_rewards()
     test_lettering()
     test_art()
     test_scouts()
