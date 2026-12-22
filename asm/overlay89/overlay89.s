@@ -2968,7 +2968,7 @@ _0211C7FC:
 _0211C818: .word ov89_0211D4C0
 _0211C81C: .word ov89_0211D4CC
 _0211C820: .word g3DPlaneCtrl
-_0211C824: .word unk_02099EA4
+_0211C824: .word gPendingRecruitUnit
 _0211C828: .word 0x00000FFF
 _0211C82C: .word gRpgWorld
 	arm_func_end FUN_ov89_0211c59c

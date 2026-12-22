@@ -4364,7 +4364,7 @@ _0211DCA0: .word gRpgWorld
 _0211DCA4: .word gAudioPlayer
 _0211DCA8: .word gUtilLogic
 _0211DCAC: .word gLogicThink
-_0211DCB0: .word unk_02099EA4
+_0211DCB0: .word gPendingRecruitUnit
 	arm_func_end FUN_ov20_0211d670
 
 	arm_func_start FUN_ov20_0211dcb4

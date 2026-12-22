@@ -102,6 +102,7 @@ ie3ogre_asm += files(
     'overlay58/overlay58.s',
     'overlay59/overlay59.s',
     'overlay60/overlay60.s',
+    'overlay60/replace_unit_input.s',
     'overlay61/overlay61.s',
     'overlay62/overlay62.s',
     'overlay63/overlay63.s',

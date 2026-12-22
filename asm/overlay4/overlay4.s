@@ -22605,7 +22605,7 @@ _020D06AC:
 	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	ldr r0, _020D09A4 ; =0x020A0DB0
-	bl FUN_02050854
+	bl _Z16RegisterUnitRulePvi
 	ldrb r0, [r5, #0x17]
 	mov r7, #0
 	mov r8, #8
@@ -23635,7 +23635,7 @@ _020D15EC:
 	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	ldr r0, _020D1CB0 ; =0x020A0DB0
-	bl FUN_02050854
+	bl _Z16RegisterUnitRulePvi
 	ldrb r0, [r4, #0x17]
 	mov r7, #0
 	mov r8, #8

@@ -6063,7 +6063,7 @@ _0211F388: .word gAudioPlayer
 _0211F38C: .word gSprButtonCtrl
 _0211F390: .word gRpgWorld
 _0211F394: .word 0x00000FFF
-_0211F398: .word unk_02099EA4
+_0211F398: .word gPendingRecruitUnit
 	arm_func_end FUN_ov46_0211f2a4
 
 	arm_func_start FUN_ov46_0211f39c
@@ -6080,7 +6080,7 @@ FUN_ov46_0211f39c: ; 0x0211F39C
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-_0211F3CC: .word unk_02099EA4
+_0211F3CC: .word gPendingRecruitUnit
 _0211F3D0: .word 0x00000FFF
 	arm_func_end FUN_ov46_0211f39c
 
@@ -6568,7 +6568,7 @@ _0211FAA8: .word gSprAnimCtrl
 _0211FAAC: .word g3DPlaneCtrl
 _0211FAB0: .word gLogicThink
 _0211FAB4: .word gPlayLoader
-_0211FAB8: .word unk_02099EA4
+_0211FAB8: .word gPendingRecruitUnit
 	arm_func_end FUN_ov46_0211f920
 
 	arm_func_start FUN_ov46_0211fabc

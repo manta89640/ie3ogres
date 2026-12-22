@@ -105,7 +105,7 @@
 .public gKeysRepeated
 .public gUnitMan
 .public gUtilLogic
-.public unk_02099EA4
+.public gPendingRecruitUnit
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public _ZN14CSprButtonCtrl16getTouchPositionEPs

@@ -498,7 +498,7 @@
 .public _Z14UnitSaveSetExpP12st_unit_savem
 .public _Z20UnitSaveSetStCurrentP12st_unit_saves
 .public _Z20UnitSaveSetTpCurrentP12st_unit_saves
-.public FUN_02050854
+.public _Z16RegisterUnitRulePvi
 .public FUN_020744f0
 .public _ZN11STeamRoster16findUnitPositionEi
 .public _ZN11CLogicThink18setTeamCaptainByNoEit

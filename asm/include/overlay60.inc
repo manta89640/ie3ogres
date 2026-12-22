@@ -168,11 +168,11 @@
 .public FUN_02054398
 .public _Z17UnitSaveSetItemIdP12st_unit_saveit
 .public FUN_02050930
-.public FUN_02050854
+.public _Z16RegisterUnitRulePvi
 .public g2DAdventureLogic
 .public unk_020A108A
 .public gSpecialRuleCtxB
-.public unk_02099EA4
+.public gPendingRecruitUnit
 .public sprintf
 .public STD_CopyString
 .public _ZN14CSprButtonCtrl12removeButtonEt

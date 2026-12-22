@@ -96,7 +96,7 @@
 .public FX_Div
 .public _ZN8CUnitManC1Ev
 .public FUN_ov16_020edfd0
-.public unk_02099EA4
+.public gPendingRecruitUnit
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gSprAnimCtrl

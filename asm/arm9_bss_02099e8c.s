@@ -63,8 +63,8 @@ unk_02099EA0:
 	.global gRouteCaptainNo
 gRouteCaptainNo:
 	.space 0x02
-	.global unk_02099EA4
-unk_02099EA4:
+	.global gPendingRecruitUnit
+gPendingRecruitUnit:
 	.space 0x02
 	.global unk_02099EA6
 unk_02099EA6:

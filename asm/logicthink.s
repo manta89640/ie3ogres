@@ -3462,7 +3462,7 @@ _ZN11CLogicThink11recruitUnitEitihib: ; 0x0204C778
 	bl FUN_02050930
 	ldr r0, _0204C868 ; =0x020A0DB0
 	and r1, r6, r9
-	bl FUN_02050854
+	bl _Z16RegisterUnitRulePvi
 _0204C824:
 	cmp r5, #0
 	addeq sp, sp, #0x10
@@ -8312,8 +8312,8 @@ _02050840:
 	bx lr
 	arm_func_end FUN_02050820
 
-	arm_func_start FUN_02050854
-FUN_02050854: ; 0x02050854
+	arm_func_start _Z16RegisterUnitRulePvi
+_Z16RegisterUnitRulePvi: ; 0x02050854
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x68
 	mov r6, r1
@@ -8356,7 +8356,7 @@ FUN_02050854: ; 0x02050854
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020508F4: .word gLogicThink
 _020508F8: .word unk_020A0EF8
-	arm_func_end FUN_02050854
+	arm_func_end _Z16RegisterUnitRulePvi
 
 	arm_func_start _Z22CheckMatchSpecialRuleBPvi
 _Z22CheckMatchSpecialRuleBPvi: ; 0x020508FC

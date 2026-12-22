@@ -765,6 +765,8 @@ Overlay overlay60
 {
 	After overlay16
 	Object main.nef.p/asm_overlay60_overlay60.s.o
+	Object main.nef.p/src_menuscreen_CMainMenuScreenReplaceUnit.cpp.o
+	Object main.nef.p/asm_overlay60_replace_unit_input.s.o
 }
 Overlay overlay61
 {

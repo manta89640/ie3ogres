@@ -103,7 +103,7 @@
 .public gAudioPlayer
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN9CRpgWorld18setPendingJoinUnitEii
-.public unk_02099EA4
+.public gPendingRecruitUnit
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _s32_div_f

@@ -4267,7 +4267,7 @@ _0211DB60: .word gAudioPlayer
 _0211DB64: .word gUtilLogic
 _0211DB68: .word gLogicThink
 _0211DB6C: .word gPlayLoader
-_0211DB70: .word unk_02099EA4
+_0211DB70: .word gPendingRecruitUnit
 	arm_func_end FUN_ov50_0211d550
 
 	arm_func_start FUN_ov50_0211db74
