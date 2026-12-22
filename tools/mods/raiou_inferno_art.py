@@ -101,6 +101,26 @@ def lightning_textures():
         alpha = [0, 6, 17, 27, 31, 31, 31, 31]
         yield em.texture("ri_arc_" + suffix, 16, 8, (colours + colours[::-1]) * 8,
                          (alpha + alpha[::-1]) * 8, palette)
+        yield edge_lightning(suffix, palette)
+
+
+def edge_lightning(suffix, palette):
+    colours, opacity = [], []
+    corners = (6, 8, 4, 7, 6, 9, 5, 6, 4, 7, 5, 9, 6, 8, 5, 7, 6)
+    for y in range(128):
+        i = y // 8
+        x0 = lerp(corners[i], corners[i + 1], y % 8 / 8)
+        pulse = .5 + .5 * math.cos(y * math.tau / 64)
+        for x in range(16):
+            d = abs(x - x0) / (1.65 + 1.6 * pulse)
+            for start, length in ((8, 20), (42, 12), (74, 18), (104, 15)):
+                u = (y - start) / length
+                if 0 <= u < 1:
+                    fork = 7 + 8 * u + 1.5 * math.sin(3 * math.pi * u)
+                    d = min(d, abs(x - fork) / (1.85 * (1 - u)))
+            colours.append(round(7 * clamp01(1 - 1.6 * d)))
+            opacity.append(round(31 * clamp01(3 * (1 - d))))
+    return em.texture("ri_edge_" + suffix, 16, 128, colours, opacity, palette)
 
 
 def make_vfx_textures():
@@ -250,7 +270,7 @@ def brush_radius(u):
     return (17 + 64 * u - 36 * u ** 2) * (1 - u) ** .74
 
 
-def shot_trail():
+def brush_rows():
     rows = []
     for i in range(17):
         u = i / 16
@@ -265,7 +285,11 @@ def shot_trail():
             pos = (r * math.cos(angle), min(r, 39 * u + 51 * u ** 2) * math.sin(angle), z)
             row.append((pos, (j / 4, 1.35 * u + j / 12), (1, 1, 1)))
         rows.append(row)
-    return curved_surface(rows)
+    return rows
+
+
+def shot_trail():
+    return curved_surface(brush_rows())
 
 
 def flame_edges():
@@ -285,15 +309,13 @@ def flame_edges():
 
 def shot_bolt(side):
     rows = []
-    for i in range(25):
-        u = i / 24
-        angle = side * 1.12 + .51 * math.sin(9 * u) + .25 * math.sin(11 * i + side)
-        radius = brush_radius(u) * (1.48 + .24 * math.sin(5 * i + side)) * min(1, 16 * u)
-        x, y = radius * math.sin(angle), min(radius * math.cos(angle), 95 * u)
-        z = -91 * u + 5 * u * math.sin(4 * i + side)
-        width = 5.5 * (1 - u) ** .55 * min(1, 12 * u)
-        rows.append([((x + sign * width, y, z), (j, u), (1, 1, 1))
-                     for j, sign in enumerate((-1, 1))])
+    for i, ring in enumerate(brush_rows()):
+        u = i / 16
+        x, y, z = max((pos for pos, uv, rgb in ring), key=lambda pos: side * pos[0])
+        width = 22 * min(1, 6 * (1 - u))
+        v = 1.2 * u + .23 * side
+        rows.append([((x + side * (j - .34) * width, max(0, y) + 2, z), (j, v), (1, 1, 1))
+                     for j in (0, 1)])
     return curved_surface(rows)
 
 
