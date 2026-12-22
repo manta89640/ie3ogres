@@ -30,7 +30,7 @@ void _ZN9CUtilGame19releaseBallFromUnitEP4Uniti(void);
 void _ZN4Unit14clearWaypointsEv(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame21isTargetToRightOfUnitEP4Unitll(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN6Random5RandAEm(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame16assignBallToUnitEiiiii(void);
@@ -530,7 +530,7 @@ motion_left:
     mov r1, r11
     mov r2, #3
 call_motion:
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     cmp r11, #0
     beq check_assign_ball
     ldr r0, [sp, #0x14]

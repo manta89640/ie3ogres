@@ -61,7 +61,7 @@
 .public _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
 .public _ZN4Unit14getThinkActionEv
 .public _ZN9CUtilGame25onSpecialCommandTriggeredEi
-.public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+.public _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 .public _ZN9CUtilGame24isUnitDribbleBoostActiveEP4Unit
 .public _ZN9CUtilGame23startShootCutsceneStateEv
 .public _Z20NotifyMatchBallEventi

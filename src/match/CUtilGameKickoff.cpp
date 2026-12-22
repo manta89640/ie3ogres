@@ -34,7 +34,7 @@ void _ZN4Unit12getRawUnitIdEv(void);
 void _ZN4Unit12isGoalkeeperEv(void);
 void _Z19GetTeamByWirelessIdi(void);
 void _ZN9CUtilGame18faceUnitTowardBallEP4Unit(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 extern int gPkColOffsets[10];
 extern int gPkRowOffsets[10];
 extern fx32 gPkSpotPosY;
@@ -584,7 +584,7 @@ no_flip:
     str r0, [sp]
     ldr r0, =g3DFieldSprite
     ldr r0, [r0]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add r7, r7, #1
 loop_next:
     add r6, r6, #1

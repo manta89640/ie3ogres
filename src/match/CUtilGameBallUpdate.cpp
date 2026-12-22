@@ -12,7 +12,7 @@ void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame22evaluateBallTrapResultEP4Uniti(void);
 void _ZN9CUtilGame20shouldPlayTrapMotionEi(void);
 void _Z16AngleToDirectiont(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN9CUtilGame17onBallTrapSuccessEP4Unit(void);
 void _ZN9CUtilGame15onBallTrapLooseEP4Uniti(void);
 void _ZN9CUtilGame22isEncountCheckDisabledEv(void);
@@ -132,7 +132,7 @@ check_motion:
     ldr r0, [r1]
     mov r1, r6
     mov r2, #8
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     ldr r1, [r6, #0x84]
     ldr r0, [r1]
     str r0, [r8]

@@ -4565,7 +4565,7 @@ _0203B490:
 	ldrb r2, [r0, #0x1d]
 	str r6, [sp]
 	ldr r0, [r4]
-	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 _0203B4DC:
 	ldrsh r2, [r7, #0x48]
 	mov r1, #0
@@ -4759,7 +4759,7 @@ _0203B754:
 	ldrb r2, [r0, #0x1d]
 	str r4, [sp]
 	ldr r0, [r6]
-	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 	ldrsh r0, [r7, #0x30]
 	cmp r0, #0
 	ldreqh r1, [r7, #0x16]
@@ -4780,7 +4780,7 @@ _0203B7C0:
 	str r4, [sp]
 	ldrb r2, [r7, #0x28]
 	ldr r0, [r6]
-	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 _0203B7F8:
 	ldrsh r1, [r7, #0x2a]
 	cmp r1, #0
@@ -5496,7 +5496,7 @@ _0203C1F0:
 	str r2, [sp]
 	ldr r0, [r0]
 	mov r2, r5
-	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 	mov r0, r9
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}

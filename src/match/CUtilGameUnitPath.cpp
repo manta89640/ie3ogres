@@ -54,7 +54,7 @@ void _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl(void);
 void _Z20GetOpponentPitchSideP4Unit(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN15SUnitThinkState4initEi(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit10isAwaySideEv(void);
@@ -460,7 +460,7 @@ uusm_L1:
     mov r1, r8
     str r4, [sp]
     ldr r0, [r0]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add sp, sp, #0x10
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 uusm_L2:
@@ -479,7 +479,7 @@ uusm_L2:
     mov r1, r8
     str r7, [sp]
     ldr r0, [r0]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add sp, sp, #0x10
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 uusm_L3:
@@ -1109,7 +1109,7 @@ uuwa_L1:
     ldr r0, [r0]
     ldr r3, [r4]
     mov r1, r6
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 uuwa_L2:
     mov r0, #0
     add sp, sp, #8
@@ -1314,7 +1314,7 @@ uutm_L8:
     ldrb r2, [r0, #0xa]
     ldr r0, [r1]
     mov r1, r9
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add sp, sp, #0x44
     mov r0, r4
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -1899,7 +1899,7 @@ uubp_L2:
     ldr r0, [r9]
     ldr r3, [sp, #8]
     mov r1, r7
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add sp, sp, #0x14
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 uubp_L3:
@@ -1915,7 +1915,7 @@ uubp_L3:
     str r4, [sp]
     ldr r0, [r9]
     ldr r3, [sp, #8]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add sp, sp, #0x14
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 uubp_L4:
@@ -1928,7 +1928,7 @@ uubp_L4:
     ldr r0, [r9]
     ldr r3, [sp, #8]
     mov r1, r7
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add sp, sp, #0x14
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 uubp_L5:
@@ -1949,7 +1949,7 @@ uubp_L6:
     ldr r0, [r9]
     ldr r3, [sp, #8]
     mov r1, r7
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add sp, sp, #0x14
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 uubp_L7:
@@ -1957,7 +1957,7 @@ uubp_L7:
     ldr r0, [r9]
     ldr r3, [sp, #8]
     mov r1, r7
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add sp, sp, #0x14
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 }

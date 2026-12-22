@@ -29,7 +29,7 @@
 .public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN4Unit12setDirectionEhi
 .public _ZN9CUtilGame17calcFieldDistanceEPvS0_
-.public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+.public _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 .public _ZN11CLogicThink17getTeamMatchStatsEi
 .public gPlayScreenCtx
 .public gBall

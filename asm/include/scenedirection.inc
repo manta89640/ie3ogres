@@ -335,7 +335,7 @@
 .public _ZN9CUtilGame30updateDribblingBallPosIfMovingEP4Unit
 .public _ZN9CUtilGame23calcBallSpinCurveParamsEllllPlS0_
 .public FX_Atan2Idx
-.public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+.public _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 .public _ZN4Unit10getTeamIdxEv
 .public _ZN9CUtilGame24updateMatchCameraOffsetBEv
 .public _Z16AngleToDirectiont

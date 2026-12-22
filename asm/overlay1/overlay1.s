@@ -11034,7 +11034,7 @@ _020C63A8:
 	str r1, [sp]
 	ldr r0, [r0]
 	mov r1, r6
-	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020C6428: .word 0x00007FFF
@@ -44801,7 +44801,7 @@ _020E35FC:
 	mov r2, #1
 	str r9, [sp]
 _020E3620:
-	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 _020E3624:
 	add r6, r6, #1
 	add r5, r5, #8
@@ -45214,8 +45214,8 @@ _020E3B94:
 _020E3BB0: .word g3DPlaneCtrl
 	arm_func_end _ZN14C3DFieldSprite17setUnitVisibilityEii
 
-	arm_func_start FUN_ov1_020e3bb4
-FUN_ov1_020e3bb4: ; 0x020E3BB4
+	arm_func_start _ZN14C3DFieldSprite23getUnitMotionFrameCountEP4Unit
+_ZN14C3DFieldSprite23getUnitMotionFrameCountEP4Unit: ; 0x020E3BB4
 	stmfd sp!, {r4, lr}
 	mov r4, r1
 	bl FUN_ov1_020e283c
@@ -45240,10 +45240,10 @@ FUN_ov1_020e3bb4: ; 0x020E3BB4
 	ldmfd sp!, {r4, pc}
 _020E3C0C: .word g2DGChar
 _020E3C10: .word g3DSpriteCtrl
-	arm_func_end FUN_ov1_020e3bb4
+	arm_func_end _ZN14C3DFieldSprite23getUnitMotionFrameCountEP4Unit
 
-	arm_func_start _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
-_ZN14C3DFieldSprite13setUnitMotionEP4Unitihb: ; 0x020E3C14
+	arm_func_start _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
+_ZN14C3DFieldSprite13setUnitMotionEP4Unitiib: ; 0x020E3C14
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r1
 	ldr r1, [r5, #0x84]
@@ -45268,12 +45268,12 @@ _020E3C54:
 	mov r0, r6
 	mov r1, r5
 	strb r4, [r2, #0x1d]
-	bl FUN_ov1_020e3bb4
+	bl _ZN14C3DFieldSprite23getUnitMotionFrameCountEP4Unit
 	cmp r0, #0
 	mov r0, r6
 	mov r1, r5
 	ble _020E3CA0
-	bl FUN_ov1_020e3bb4
+	bl _ZN14C3DFieldSprite23getUnitMotionFrameCountEP4Unit
 	mov r0, r0, lsl #0xc
 	bl _fflt
 	mov r1, r0
@@ -45281,7 +45281,7 @@ _020E3C54:
 	bl _fadd
 	b _020E3CB4
 _020E3CA0:
-	bl FUN_ov1_020e3bb4
+	bl _ZN14C3DFieldSprite23getUnitMotionFrameCountEP4Unit
 	mov r0, r0, lsl #0xc
 	bl _fflt
 	mov r1, #0x3f000000
@@ -45294,7 +45294,7 @@ _020E3CB4:
 	ldr r0, [r5, #0x84]
 	strh r1, [r0, #0x10]
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+	arm_func_end _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 
 	arm_func_start _Z25PlayBallBounceSoundEffecti
 _Z25PlayBallBounceSoundEffecti: ; 0x020E3CD0

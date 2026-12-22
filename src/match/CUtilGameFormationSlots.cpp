@@ -28,7 +28,7 @@ void _ZN9CUtilGame25findNearestTeamOutfielderEill(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN4Unit14isFieldFlag400Ev(void);
 void _ZN9CUtilGame10isSameUnitEP4UnitS1_(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN4Unit10isAwaySideEv(void);
 void _ZN6Random5RandAEm(void);
@@ -548,7 +548,7 @@ L_5320:
     str r0, [sp]
     ldr r0, =g3DFieldSprite
     ldr r0, [r0]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     mov r0, r7
     mov r1, r8
     bl _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit

@@ -154,3 +154,4 @@
 | 2026-12-22 | CUtilGameMatchAccessors.cpp | Matched restoration of the saved play state after a miss and recovered the full-width state setter. Verified 3/3 checksums. | decompile CUtilGamePowerAndEvents.cpp |
 | 2026-12-22 | CUtilGamePowerAndEvents.cpp | Matched replay state stepping and unit packet lookup. Named the event, ball and unit replay buffers. Verified 3/3 checksums. | decompile CUtilGamePowerAndEvents.cpp |
 | 2026-12-22 | CSceneScriptRosterEvents.cpp | Matched the Jinmyaku level and rest point lookups using a local table path and explicit loop declarations. All functions match. Verified 3/3 checksums. | decompile CSceneScriptRosterEvents.cpp |
+| 2026-12-22 | CUtilGameShootAndClock.cpp | Matched setUnitIdleMotionDir with a full-width direction argument, and identified the motion frame count helper. Verified 3/3 checksums. | decompile CUtilGameShootAndClock.cpp |

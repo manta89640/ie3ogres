@@ -902,7 +902,7 @@ _01FF91F4:
 	str r2, [sp]
 	ldr r0, [r0]
 	mov r2, #8
-	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 _01FF9224:
 	cmp r8, #0
 	beq _01FF9288
@@ -991,7 +991,7 @@ _01FF9324:
 	str r4, [sp]
 	ldr r0, [r0]
 	mov r1, r6
-	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 	add sp, sp, #0x28
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _01FF9374: .word gBall
@@ -1107,7 +1107,7 @@ _01FF94E0:
 	ldrb r3, [r3, #0x1a]
 	str r2, [sp]
 	ldr r0, [r0]
-	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+	bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _01FF951C: .word gBall
 _01FF9520: .word g3DFieldSprite

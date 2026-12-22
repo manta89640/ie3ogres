@@ -131,7 +131,7 @@ void _ZN13EncountRecord16getAttackerPowerEv(void);
 void _ZN13EncountRecord16getDefenderPowerEv(void);
 void _ZN13EncountRecord17matchesResultSideEi(void);
 void _ZN13SFieldEnvData15hasAnyPitchWallEv(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN14C3DFieldSprite15playShootEffectEP4Uniti(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit10isAwaySideEv(void);
@@ -7898,7 +7898,7 @@ L__ZN9CUtilGame25updateShootChainExecutionEv__0214F8C0:
     ldr r0, [r2]
     mov r1, r9
     mov r2, #8
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 L__ZN9CUtilGame25updateShootChainExecutionEv__0214F954:
     mov r0, r10
     mov r3, r9

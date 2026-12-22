@@ -35,7 +35,7 @@ void _Z7GetUniti(void);
 void _ZN4Unit14clearWaypointsEv(void);
 void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
 void _ZN4Unit10getTeamIdxEv(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit9isOnFieldEv(void);
 void _ZN9CUtilGame20getUnitFormationSlotEP4Unit(void);
 void _Z16GetUnitPitchSideP4Unit(void);
@@ -964,7 +964,7 @@ L_365C:
     ldr r0, [r0]
     mov r1, r4
     mov r2, r8
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     mov r0, r4
     bl _ZN4Unit9isOnFieldEv
     cmp r0, #0

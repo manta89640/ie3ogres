@@ -28,7 +28,7 @@
 .public gFieldBounds
 .public _Z7GetUniti
 .public _Z16ScreenToFieldPosiiPlS_
-.public _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+.public _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 .public _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 .public _ZN9CUtilGame11getTeamUnitEii
 .public _ZN4Unit9getUnitIdEv

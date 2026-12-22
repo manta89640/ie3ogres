@@ -32,7 +32,7 @@ void _Z7GetUniti(void);
 void _ZN12CBallPhysics13getStepLengthEv(void);
 void _ZN13CWirelessUtil21getConnectedAidBitmapEv(void);
 void _ZN13SFieldEnvData12hasPitchWallEi(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit10isHomeSideEv(void);
 void _ZN4Unit12getRawUnitIdEv(void);
@@ -988,7 +988,7 @@ ugcs_L4:
     mov r1, r7
     mov r2, #2
 ugcs_L5:
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 ugcs_L6:
     mov r0, r7
     mov r1, #5
@@ -1801,7 +1801,7 @@ rafu_L0:
     mov r2, r6
     str r6, [sp]
     ldr r0, [r4]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 rafu_L1:
     add r8, r8, #1
 rafu_L2:

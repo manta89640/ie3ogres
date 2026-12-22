@@ -212,7 +212,7 @@ void CMainPlayScreenJoinField::setupUnits(void)
 // clang-format off
 extern "C" void _Z7GetUniti(void);
 extern "C" void _Z16ScreenToFieldPosiiPlS_(void);
-extern "C" void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+extern "C" void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 extern "C" void _ZN9CRpgWorld18getPendingJoinUnitEPiS0_(void);
 extern "C" void _ZN9CUtilGame11getTeamUnitEii(void);
 extern "C" void _ZN4Unit9getUnitIdEv(void);
@@ -274,7 +274,7 @@ _partyPlace:
     ldr r0, =g3DFieldSprite
     str r4, [sp]
     ldr r0, [r0]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add r9, r9, #1
 _partyLoopCond:
     cmp r9, #4
@@ -339,7 +339,7 @@ _joinUnitFound:
     ldr r0, =g3DFieldSprite
     str r7, [sp]
     ldr r0, [r0]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 _joinNext:
     add r9, r9, #1
 _joinLoopCond:
@@ -424,7 +424,7 @@ void CMainPlayScreenJoinField::walkJoinUnit(void)
 // clang-format off
 extern "C" void _ZN9CUtilGame11getTeamUnitEii(void);
 extern "C" void _Z16ScreenToFieldPosiiPlS_(void);
-extern "C" void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+extern "C" void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 extern "C" void _ZN24CMainPlayScreenJoinField16hasReachedTargetEii(void);
 
 asm void CMainPlayScreenJoinField::walkJoinUnit(void)
@@ -462,7 +462,7 @@ asm void CMainPlayScreenJoinField::walkJoinUnit(void)
     ldrb r3, [r0, #0x1a]
     str r4, [sp]
     ldr r0, [r7]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     ldr r1, [r6, #0x70]
     ldr r2, [r6, #0x74]
     mov r0, r6
@@ -478,7 +478,7 @@ asm void CMainPlayScreenJoinField::walkJoinUnit(void)
     mov r2, r4
     str r4, [sp]
     ldr r0, [r7]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add sp, sp, #0xc
     ldmfd sp!, {r4, r5, r6, r7, pc}
 }

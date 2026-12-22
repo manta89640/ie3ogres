@@ -65,7 +65,7 @@ void _ZN11CLogicThink20getMatchRuleFlag26C8Ev(void);
 void _ZN11ShootRecord14setKeeperPowerEi(void);
 void _ZN11ShootRecord15setShooterPowerEi(void);
 void _ZN13STacticsState10getTeamIdxEv(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN14C3DFieldSprite15setDisplayFlagsEi(void);
 void _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable(void);
 void _ZN4Unit10getTeamIdxEv(void);
@@ -3559,7 +3559,7 @@ L__Z30ScriptCmdSetUnitAnimAndStaminaP18CSceneScriptThreadP12SScriptEvent__0215EB
     ldrb r2, [r0, #0x1d]
     str r7, [sp]
     ldr r0, [r11]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 L__Z30ScriptCmdSetUnitAnimAndStaminaP18CSceneScriptThreadP12SScriptEvent__0215EBA8:
     add r8, r8, #1
 L__Z30ScriptCmdSetUnitAnimAndStaminaP18CSceneScriptThreadP12SScriptEvent__0215EBAC:

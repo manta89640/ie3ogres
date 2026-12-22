@@ -55,7 +55,7 @@ void _ZN11CLogicThink18getMatchRuleConfigEv(void);
 void _ZN11CLogicThink18getShootCommandIdxEP4Unit(void);
 void _ZN12CBallPhysics13getStepLengthEv(void);
 void _ZN12CDistanceMap12refreshCacheEv(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getElementEv(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit10isAwaySideEv(void);
@@ -1818,7 +1818,7 @@ L__ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit__021518E4:
     mov r1, r6
     str r4, [sp]
     ldr r0, [r0]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 L__ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit__02151908:
     mov r0, r6
     bl _ZN4Unit12isFieldFlag8Ev

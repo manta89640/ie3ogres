@@ -30,7 +30,7 @@ void _Z7GetUniti(void);
 void _ZN11CLogicThink17getTeamMatchStatsEi(void);
 void _ZN11CLogicThink18getShootCommandIdxEP4Unit(void);
 void _ZN12CBallPhysics13getStepLengthEv(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN6Random5RandAEm(void);
 void _ZN6Random5RandBEm(void);
@@ -1516,7 +1516,7 @@ p8_L20:
     ldr r0, [r0]
     mov r1, r4
     mov r2, r5
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 p8_L21:
     str r9, [sp]
     mov r5, #1
@@ -1719,7 +1719,7 @@ p9_L4:
     ldr r0, [r1]
     mov r1, r8
     mov r2, #4
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     str r9, [sp]
     ldrh r1, [sp, #0x18]
     mov r0, r6

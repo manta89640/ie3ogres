@@ -95,7 +95,7 @@ void _ZN11STeamRoster9getUnitNoEi(void);
 void _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit(void);
 void _ZN13STacticsState10getTeamIdxEv(void);
 void _ZN14BattleRuleInfo16getConditionTypeEi(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getDefenseEv(void);
 void _ZN4Unit10getDribbleEv(void);
 void _ZN4Unit10getTeamIdxEv(void);
@@ -3104,7 +3104,6 @@ BOOL CUtilGame::isTacticsUiHidden(void)
     return this->tacticsUiHidden;
 }
 
-#ifdef NONMATCHING
 void CUtilGame::setUnitIdleMotionDir(int unitIdx, int dir)
 {
     Unit *unit = GetUnit(unitIdx);
@@ -3116,32 +3115,6 @@ void CUtilGame::setUnitIdleMotionDir(int unitIdx, int dir)
     }
     g3DFieldSprite->setUnitMotion(unit, 0, dir, TRUE);
 }
-#else
-asm void CUtilGame::setUnitIdleMotionDir(int unitIdx, int dir)
-{
-    stmfd sp!, {r3, r4, lr}
-    sub sp, sp, #4
-    mov r4, r2
-    mov r0, r1
-    bl _Z7GetUniti
-    cmp r4, #8
-    movge r2, r4, lsr #0x1f
-    mov r1, r0
-    rsbge r0, r2, r4, lsl #29
-    addge r4, r2, r0, ror #29
-    mov r2, #1
-    str r2, [sp]
-    ldr r0, =g3DFieldSprite
-    cmp r4, #0
-    movlt r4, #0
-    ldr r0, [r0]
-    mov r3, r4
-    mov r2, #0
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
-    add sp, sp, #4
-    ldmfd sp!, {r3, r4, pc}
-}
-#endif
 
 void CUtilGame::setTeamShootChainState(int teamIdx, int state)
 {
@@ -3475,7 +3448,7 @@ f66_L11:
     ldr r0, [r0]
     ldr r2, [sp, #8]
     mov r1, r10
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
     add sp, sp, #0x24
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 }

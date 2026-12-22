@@ -38,7 +38,7 @@ void _ZN11ShootRecord14setKeeperPowerEi(void);
 void _ZN11ShootRecord15setShooterPowerEi(void);
 void _ZN11ShootRecord16isFirstShootStepEv(void);
 void _ZN11ShootRecord17isSpecialShoot502Ev(void);
-void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
+void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN14C3DFieldSprite15playShootEffectEP4Uniti(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit12setDirectionEhi(void);
@@ -707,7 +707,7 @@ guka_L31:
     mov r1, r4
     str r6, [sp]
     ldr r0, [r0]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb
+    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 guka_L32:
     mov r0, r9
     bl _ZN4Unit10getTeamIdxEv
