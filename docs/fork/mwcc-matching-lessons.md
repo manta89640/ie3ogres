@@ -462,6 +462,7 @@ but [T] committed several when they were the only form that matched and a whole 
 | Pragma | Effect seen | Where |
 | --- | --- | --- |
 | `#pragma optimization_level 2` (then `#pragma optimization_level reset`) | loops neither rotated nor strength-reduced, inside an `-O4` file | [T] several overlays; [P] level 1 reproduced a whole function |
+| `#pragma opt_rebuildconditionals off` | keeps `moveq #0` before `movne #1` for the final readiness check after an early return | CMainPlayScreenEvent3D::isWirelessSyncActive |
 | `#pragma opt_common_subs off` (reset after; `optimization_level reset` does not reset it) | reloads a list link or a clamp's limits after calls instead of hoisting them | [T] `NFL_MakeFace`, `SetParameter` (72% to 99.3% with level 2) |
 | `#pragma opt_propagation off` | keeps constants and addresses in callee-saved registers across calls | [T] |
 | `#pragma opt_dead_assignments off` | keeps a dead local/assignment through the IR (local `zero` kept, a `default:` block with a lone `b`, stores into a never-read local array without `volatile`); also binds inline forwarder args last-to-first | [T] |

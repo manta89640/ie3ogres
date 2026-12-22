@@ -9,7 +9,10 @@
 #include "graphics.hpp"
 // clang-format on
 
-#ifdef NONMATCHING
+#pragma push
+#pragma optimization_level 2
+#pragma opt_common_subs off
+#pragma opt_propagation off
 void CMainPlayScreenBeginGame::setupTeamControl(void)
 {
     BOOL isUser = (gGameData.teamControl[0] == 0) ? TRUE : FALSE;
@@ -26,71 +29,8 @@ void CMainPlayScreenBeginGame::setupTeamControl(void)
         gUtilGame->initMultiPlayerTeams();
     }
 }
-#else // NONMATCHING
-// clang-format off
-extern "C" void _ZN9CUtilGame18setTeamUserControlEii(void);
-extern "C" void _ZN9CUtilGame17setTeamCpuControlEii(void);
-extern "C" void _ZN9CUtilGame20initMultiPlayerTeamsEv(void);
+#pragma pop
 
-asm void CMainPlayScreenBeginGame::setupTeamControl(void)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    ldr r5, =gGameData
-    mov r4, #0
-    ldrb r0, [r5, #0x96]
-    mov r6, #1
-    mov r7, #1
-    cmp r0, #0
-    ldrb r0, [r5, #0x96]
-    movne r6, #0
-    mov r2, #1
-    cmp r0, #2
-    ldr r0, =gUtilGame
-    movne r7, #0
-    cmp r6, #0
-    ldr r0, [r0]
-    moveq r2, #0
-    mov r1, r4
-    bl _ZN9CUtilGame18setTeamUserControlEii
-    ldr r0, =gUtilGame
-    cmp r7, #0
-    movne r4, #1
-    mov r6, #0
-    ldr r0, [r0]
-    mov r1, r6
-    mov r2, r4
-    bl _ZN9CUtilGame17setTeamCpuControlEii
-    ldrb r0, [r5, #0x97]
-    mov r7, #1
-    mov r2, #1
-    cmp r0, #0
-    ldrb r0, [r5, #0x97]
-    moveq r6, #1
-    cmp r0, #2
-    ldr r0, =gUtilGame
-    movne r7, #0
-    cmp r6, #0
-    mov r6, #1
-    ldr r0, [r0]
-    moveq r2, #0
-    mov r1, r6
-    bl _ZN9CUtilGame18setTeamUserControlEii
-    ldr r4, =gUtilGame
-    cmp r7, #0
-    moveq r6, #0
-    ldr r0, [r4]
-    mov r2, r6
-    mov r1, #1
-    bl _ZN9CUtilGame17setTeamCpuControlEii
-    ldrb r0, [r5, #0x1b]
-    cmp r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    ldr r0, [r4]
-    bl _ZN9CUtilGame20initMultiPlayerTeamsEv
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-// clang-format on
-#endif // NONMATCHING
 
 void CMainPlayScreenBeginGame::startPlayerIntro(void)
 {

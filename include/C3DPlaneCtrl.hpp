@@ -204,14 +204,15 @@ private:
         return s->parts + (part - 1);
     }
 
-    inline C3DSprFile *getFile(void)
+public:
+    inline C3DSprFile *getSpriteFile(void)
     {
         return &this->file;
     }
 
-    public:
-    C3DSprFile file; // TODO: move it back to private and use the `getFile` inline instead
-    private:
+    C3DSprFile file;
+
+private:
     S3DPlaneSet *list;
     s32 count;
     S3DPlaneSet *head;

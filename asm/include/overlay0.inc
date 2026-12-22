@@ -121,7 +121,7 @@
 .public gCameraCtrl
 .public g3DGameChar
 .public _ZN11C3DGameChar9isLoadingEv
-.public _ZN11C3DGameBase10detachFileEi
+.public _ZN11C3DGameBase17isFileLoadPendingEi
 .public _ZN11CPlayLoader14getQueuedCountEv
 .public _ZN10C3DGameMap6updateEm
 .public _ZN13C3DGameEffect6updateEm

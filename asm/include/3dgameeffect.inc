@@ -59,7 +59,7 @@
 .public FUN_ov16_020fa300
 .public NNS_G3dGeBufferOP_N
 .public NNS_G3dGlbFlushP
-.public _ZN11C3DGameBase10detachFileEi
+.public _ZN11C3DGameBase17isFileLoadPendingEi
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN15CNsbResourceMan13getFromPathExEPKchimmbh
 .public FUN_ov16_020fa538

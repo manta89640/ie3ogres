@@ -1021,7 +1021,7 @@ FUN_0205C240: ; 0x0205C240
 	bl FUN_0205b624
 	mov r0, r9
 	mov r1, r4
-	bl _ZN11C3DGameBase10detachFileEi
+	bl _ZN11C3DGameBase17isFileLoadPendingEi
 	cmp r0, #0
 	addne sp, sp, #0x1c
 	subne r0, r4, #1

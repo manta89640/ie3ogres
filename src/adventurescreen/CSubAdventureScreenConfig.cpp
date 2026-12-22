@@ -4,6 +4,8 @@
 #include <stdio.h>
 // clang-format on
 
+extern "C" const char gConfigPicturePathFormat[];
+
 SConfigPictureRequest gConfigPictureRequest;
 
 int CSubAdventureScreenConfig::signal(int arg)
@@ -11,58 +13,18 @@ int CSubAdventureScreenConfig::signal(int arg)
     return 1;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_propagation off
 void CSubAdventureScreenConfig::loadSlot(int slot, const char *name)
 {
     char path[0x100];
 
     MI_CpuFill8(path, 0, sizeof(path));
-    sprintf(path, "/data_iz/pic3d/script/%s.pac_", name);
-    this->slots[slot].key = g3DPlaneCtrl->file.loadFromPath(5, path, TRUE, false, false, NULL, 0, 0);
+    sprintf(path, gConfigPicturePathFormat, name);
+    this->slots[slot].key = g3DPlaneCtrl->getSpriteFile()->loadFromPath(5, path, TRUE, false, false, NULL, 0, 0);
     this->planeReady = FALSE;
 }
-#else // NONMATCHING
-// clang-format off
-extern "C" const char gConfigPicturePathFormat[];
-extern "C" void _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm(void);
-
-asm void CSubAdventureScreenConfig::loadSlot(int slot, const char *name)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x114
-    add r7, sp, #0x14
-    mov r5, r0
-    mov r8, r2
-    mov r6, #0
-    mov r4, r1
-    mov r0, r7
-    mov r1, r6
-    mov r2, #0x100
-    bl MI_CpuFill8
-    ldr r1, =gConfigPicturePathFormat
-    mov r0, r7
-    mov r2, r8
-    bl sprintf
-    ldr r0, =g3DPlaneCtrl
-    mov r2, r7
-    ldr r0, [r0]
-    mov r1, #5
-    str r6, [sp]
-    str r6, [sp, #4]
-    str r6, [sp, #8]
-    str r6, [sp, #0xc]
-    mov r3, #1
-    str r6, [sp, #0x10]
-    bl _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
-    mov r1, #0x2c
-    mla r1, r4, r1, r5
-    str r0, [r1, #0x14]
-    strb r6, [r5, #0xc0]
-    add sp, sp, #0x114
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-}
-// clang-format on
-#endif // NONMATCHING
+#pragma pop
 
 void CSubAdventureScreenConfig::releaseSlot(int slot)
 {
@@ -79,37 +41,15 @@ void CSubAdventureScreenConfig::releaseSlots(void)
 }
 #pragma optimization_level reset
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_propagation off
 void CSubAdventureScreenConfig::showSlot(int slot)
 {
-    g3DPlaneCtrl->file.loadToVram(this->slots[slot].key, 0, 0);
+    sfkey_t spriteKey = this->slots[slot].key;
+    g3DPlaneCtrl->getSpriteFile()->loadToVram(spriteKey, 0, 0);
     this->setupPlane(slot);
 }
-#else // NONMATCHING
-// clang-format off
-extern "C" void _ZN10C3DSprFile10loadToVramEihi(void);
-extern "C" void _ZN25CSubAdventureScreenConfig10setupPlaneEi(void);
-
-asm void CSubAdventureScreenConfig::showSlot(int slot)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r5, r0
-    mov r4, r1
-    mov r0, #0x2c
-    mla r1, r4, r0, r5
-    ldr r0, =g3DPlaneCtrl
-    mov r2, #0
-    ldr r1, [r1, #0x14]
-    ldr r0, [r0]
-    mov r3, r2
-    bl _ZN10C3DSprFile10loadToVramEihi
-    mov r0, r5
-    mov r1, r4
-    bl _ZN25CSubAdventureScreenConfig10setupPlaneEi
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-// clang-format on
-#endif // NONMATCHING
+#pragma pop
 
 BOOL CSubAdventureScreenConfig::isSlotReady(int slot)
 {
@@ -125,65 +65,18 @@ BOOL CSubAdventureScreenConfig::isSlotReady(int slot)
     return TRUE;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_propagation off
 void CSubAdventureScreenConfig::setupPlane(int slot)
 {
-    g3DPlaneCtrl->setTex(this->planeSet, 1, this->slots[slot].key);
+    sfkey_t spriteKey = this->slots[slot].key;
+    g3DPlaneCtrl->setTex(this->planeSet, 1, spriteKey);
     g3DPlaneCtrl->setGraphicIdx(this->planeSet, 1, 0, false);
     g3DPlaneCtrl->setPos(this->planeSet, 1, 0, 0);
     g3DPlaneCtrl->setDepth(this->planeSet, 1, 0);
     g3DPlaneCtrl->setFlag(this->planeSet, 1, 2, true);
 }
-#else // NONMATCHING
-// clang-format off
-extern "C" void _ZN12C3DPlaneCtrl6setTexEiih(void);
-extern "C" void _ZN12C3DPlaneCtrl13setGraphicIdxEiiib(void);
-extern "C" void _ZN12C3DPlaneCtrl6setPosEiiss(void);
-extern "C" void _ZN12C3DPlaneCtrl8setDepthEiij(void);
-extern "C" void _ZN12C3DPlaneCtrl7setFlagEiitb(void);
-
-asm void CSubAdventureScreenConfig::setupPlane(int slot)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    mov r7, r0
-    mov r0, #0x2c
-    mla r0, r1, r0, r7
-    ldr r4, =g3DPlaneCtrl
-    ldr r3, [r0, #0x14]
-    mov r6, #1
-    ldr r0, [r4]
-    ldr r1, [r7, #0xcc]
-    mov r2, r6
-    and r3, r3, #0xff
-    bl _ZN12C3DPlaneCtrl6setTexEiih
-    mov r5, #0
-    str r5, [sp]
-    ldr r0, [r4]
-    ldr r1, [r7, #0xcc]
-    mov r2, r6
-    mov r3, r5
-    bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
-    str r5, [sp]
-    ldr r0, [r4]
-    ldr r1, [r7, #0xcc]
-    mov r2, r6
-    mov r3, r5
-    bl _ZN12C3DPlaneCtrl6setPosEiiss
-    mov r3, r5
-    ldr r0, [r4]
-    ldr r1, [r7, #0xcc]
-    mov r2, r6
-    bl _ZN12C3DPlaneCtrl8setDepthEiij
-    str r6, [sp]
-    ldr r0, [r4]
-    ldr r1, [r7, #0xcc]
-    mov r2, r6
-    mov r3, #2
-    bl _ZN12C3DPlaneCtrl7setFlagEiitb
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-// clang-format on
-#endif // NONMATCHING
+#pragma pop
 
 void CSubAdventureScreenConfig::init(void)
 {
