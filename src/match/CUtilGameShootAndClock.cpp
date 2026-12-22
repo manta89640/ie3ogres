@@ -156,8 +156,8 @@ void _ZN9CUtilGame19onMatchClockStartedEv(void);
 void _ZN9CUtilGame20allocNextEventRecordEi(void);
 void _ZN9CUtilGame20resetPassTargetStateEv(void);
 void _ZN9CUtilGame19hasClinchedShootoutEi(void);
-void _ZN9CUtilGame20updateMatchHudStateAEv(void);
-void _ZN9CUtilGame20updateMatchHudStateBEv(void);
+void _ZN9CUtilGame25getFieldCoordinatePercentEli(void);
+void _ZN9CUtilGame27getFieldCoordinateAtPercentEii(void);
 void _ZN9CUtilGame21getActiveTacticsStateEv(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame21hasActiveShootOrEventEii(void);
@@ -3552,12 +3552,27 @@ BOOL CUtilGame::isMatchHudVisible(void)
 }
 
 #ifdef NONMATCHING
-void CUtilGame::updateMatchHudStateA(void)
+int CUtilGame::getFieldCoordinatePercent(fx32 coordinate, BOOL horizontal)
 {
-
+    const stRectFx32 *bounds = &gFieldBounds;
+    int result = 0;
+    if (bounds != NULL) {
+        fx32 end, start;
+        if (horizontal) {
+            end = bounds->x1;
+            start = bounds->x0;
+        } else {
+            end = bounds->z1;
+            start = bounds->z0;
+        }
+        fx32 span = end - start;
+        coordinate -= start;
+        result = coordinate * 100 / span;
+    }
+    return result;
 }
 #else
-asm void CUtilGame::updateMatchHudStateA(void)
+asm int CUtilGame::getFieldCoordinatePercent(fx32 coordinate, BOOL horizontal)
 {
     stmfd sp!, {r3, lr}
     ldr r3, =gFieldBounds
@@ -3579,94 +3594,48 @@ asm void CUtilGame::updateMatchHudStateA(void)
 }
 #endif
 
-#ifdef NONMATCHING
-void CUtilGame::updateMatchHudStateB(void)
+fx32 CUtilGame::getFieldCoordinateAtPercent(int percent, BOOL horizontal)
 {
+    const stRectFx32 *bounds = &gFieldBounds;
+    fx32 result = 0;
+    if (percent < 0 || percent > 100) {
+        return 0;
+    }
+    if (bounds != NULL) {
+        fx32 start, end;
+        if (horizontal) {
+            end = bounds->x1;
+            start = bounds->x0;
+        } else {
+            end = bounds->z1;
+            start = bounds->z0;
+        }
+        fx32 span = end - start;
+        result = start + span * percent / 100;
+    }
+    return result;
+}
 
-}
-#else
-asm void CUtilGame::updateMatchHudStateB(void)
+int CUtilGame::countTeamUnitsAheadOfY(int attackingTeam, int countedTeam, fx32 y, u32 filterFlags, int excludedUnitIdx)
 {
-    cmp r1, #0
-    ldr r3, =gFieldBounds
-    mov r0, #0
-    blt f69_L0
-    cmp r1, #0x64
-    ble f69_L1
-f69_L0:
-    mov r0, #0
-    bx lr
-f69_L1:
-    cmp r3, #0
-    bxeq lr
-    cmp r2, #0
-    ldrne r0, [r3, #8]
-    ldrne r12, [r3]
-    ldreq r0, [r3, #0xc]
-    ldreq r12, [r3, #4]
-    ldr r2, =0x51EB851F
-    sub r0, r0, r12
-    mul r1, r0, r1
-    mov r0, r1, lsr #0x1f
-    smull r1, r3, r2, r1
-    add r3, r0, r3, asr #5
-    add r0, r12, r3
-    bx lr
+    if (y < 0) {
+        return 0;
+    }
+    int slot;
+    int count = 0;
+    int side = getTeamPitchSide(attackingTeam);
+    for (slot = 0; slot < 11; slot++) {
+        Unit *unit = getThinkTeamUnit(countedTeam, slot);
+        if (unit == NULL || unit->companionIdx == excludedUnitIdx) {
+            continue;
+        }
+        if (isYCoordAheadOnSide(unit->fieldPresence->pos.y, y, side) &&
+            !isUnitFilteredOut(unit, filterFlags, NULL)) {
+            count++;
+        }
+    }
+    return count;
 }
-#endif
-
-#ifdef NONMATCHING
-void CUtilGame::updateMatchHudStateC(void)
-{
-
-}
-#else
-asm void CUtilGame::updateMatchHudStateC(void)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    ldr r8, [sp, #0x28]
-    ldr r7, [sp, #0x2c]
-    movs r9, r3
-    mov r10, r0
-    mov r11, r2
-    movmi r0, #0
-    ldmmifd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    mov r6, #0
-    bl _ZN9CUtilGame16getTeamPitchSideEi
-    str r0, [sp]
-    mov r5, r6
-f70_L0:
-    mov r0, r10
-    mov r1, r11
-    mov r2, r5
-    bl _ZN9CUtilGame16getThinkTeamUnitEii
-    movs r4, r0
-    ldrnesh r0, [r4, #0x94]
-    cmpne r0, r7
-    beq f70_L1
-    ldr r1, [r4, #0x84]
-    ldr r3, [sp]
-    ldr r1, [r1, #4]
-    mov r0, r10
-    mov r2, r9
-    bl _ZN9CUtilGame19isYCoordAheadOnSideElli
-    cmp r0, #0
-    beq f70_L1
-    mov r0, r10
-    mov r1, r4
-    mov r2, r8
-    mov r3, #0
-    bl _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
-    cmp r0, #0
-    addeq r6, r6, #1
-f70_L1:
-    add r5, r5, #1
-    cmp r5, #0xb
-    blt f70_L0
-    mov r0, r6
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 int CUtilGame::getUnitEffectiveStat(int statType, Unit *unit)
@@ -3788,12 +3757,12 @@ asm void CUtilGame::updateMatchCameraFocus(void)
     bne f72_L5
     mov r1, r6
     mov r2, #1
-    bl _ZN9CUtilGame20updateMatchHudStateBEv
+    bl _ZN9CUtilGame27getFieldCoordinateAtPercentEii
     str r0, [r7]
     mov r0, r8
     mov r1, r5
     mov r2, #0
-    bl _ZN9CUtilGame20updateMatchHudStateBEv
+    bl _ZN9CUtilGame27getFieldCoordinateAtPercentEii
     b f72_L10
 f72_L0:
     cmp r6, #0
@@ -3923,12 +3892,12 @@ asm void CUtilGame::updateMatchCameraOffsetA(void)
     bne f73_L1
     mov r1, r2
     mov r2, #1
-    bl _ZN9CUtilGame20updateMatchHudStateAEv
+    bl _ZN9CUtilGame25getFieldCoordinatePercentEli
     str r0, [r5]
     mov r0, r6
     mov r1, r4
     mov r2, #0
-    bl _ZN9CUtilGame20updateMatchHudStateAEv
+    bl _ZN9CUtilGame25getFieldCoordinatePercentEli
     b f73_L3
 f73_L0:
     ldr r1, [lr]

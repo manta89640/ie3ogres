@@ -357,7 +357,7 @@
 .public _ZN9CUtilGame21findNearestUnitToBallEv
 .public _ZN4Unit14isActionLockedEv
 .public _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit
-.public _ZN9CUtilGame20updateMatchHudStateAEv
+.public _ZN9CUtilGame25getFieldCoordinatePercentEli
 .public _ZN9CUtilGame19setUnitFieldPosByNoEtll
 .public _Z16GetUnitPitchSideP4Unit
 .public _ZN9CUtilGame25getTeamOffsideLineYCachedEili

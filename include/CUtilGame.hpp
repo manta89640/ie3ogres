@@ -459,9 +459,9 @@ public:
     void setUnitIdleMotionDir(int unitIdx, int dir);
     void updateMatchHudAndEffects(void);
     BOOL isMatchHudVisible(void);
-    void updateMatchHudStateA(void);
-    void updateMatchHudStateB(void);
-    void updateMatchHudStateC(void);
+    int getFieldCoordinatePercent(fx32 coordinate, BOOL horizontal);
+    fx32 getFieldCoordinateAtPercent(int percent, BOOL horizontal);
+    int countTeamUnitsAheadOfY(int attackingTeam, int countedTeam, fx32 y, u32 filterFlags, int excludedUnitIdx);
     void updateMatchCameraFocus(void);
     void updateMatchCameraOffsetA(void);
     void updateMatchCameraOffsetB(void);

@@ -79,7 +79,8 @@ there are many ways to contribute to this project:
 
 - `src/match/CUtilGameMatchAccessors.cpp` (`overlay132`): 16 of 80 functions under `NONMATCHING` (64/80 matched 100% in pure C++).
 
-- `src/match/CUtilGameShootAndClock.cpp` (`overlay132`): 37 of 80 functions under `NONMATCHING` (43/80 matched 100% in pure C++).
+- `src/match/CUtilGameShootAndClock.cpp` (`overlay132`): 35 of 80 functions under `NONMATCHING` (45/80 matched 100% in pure C++).
+  `getFieldCoordinatePercent` computes the same span and offset, but MWCC delays the subtraction for the divisor even with propagation disabled.
 
 - `src/match/CUtilGameMatchFlow.cpp` (`overlay132`): 52 of 80 functions under `NONMATCHING` (28/80 matched 100% in pure C++: field scroll bounds, segment cross, clock freeze, time scale/slow-mo timer, event queues, goal area, ball stop and shoot block helpers).
 

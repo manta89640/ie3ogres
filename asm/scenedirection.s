@@ -6454,7 +6454,7 @@ _0203CEC8:
 	ldr r0, _0203CF28 ; 0x02099EF0
 	mov r2, r6
 	ldr r0, [r0]
-	bl _ZN9CUtilGame20updateMatchHudStateAEv
+	bl _ZN9CUtilGame25getFieldCoordinatePercentEli
 	mov r1, r0
 	b _0203CF1C
 _0203CF00:

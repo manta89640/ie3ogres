@@ -161,7 +161,7 @@ void _ZN9CUtilGame20isMatchEventFlagASetEv(void);
 void _ZN9CUtilGame20resetPassTargetStateEv(void);
 void _ZN9CUtilGame20resetUnitThinkActionEP4Uniti(void);
 void _ZN9CUtilGame20setupSetPieceBallPosEP4Uniti(void);
-void _ZN9CUtilGame20updateMatchHudStateCEv(void);
+void _ZN9CUtilGame22countTeamUnitsAheadOfYEiilmi(void);
 void _ZN9CUtilGame21applyShootStunToUnitsEP4Uniti(void);
 void _ZN9CUtilGame21calcActionDestinationEP4UnitPK16SThinkActionDataP8FieldPos(void);
 void _ZN9CUtilGame21calcKeeperBoxPositionEP4UnitP8FieldPosS2_(void);
@@ -8225,7 +8225,7 @@ extern "C" asm void _ZN9CUtilGame23thinkTacticsDefenseMoveEP4Unit(void)
     mov r1, r5
     str r0, [sp, #4]
     mov r0, r10
-    bl _ZN9CUtilGame20updateMatchHudStateCEv
+    bl _ZN9CUtilGame22countTeamUnitsAheadOfYEiilmi
     cmp r0, #0
     bne L__ZN9CUtilGame23thinkTacticsDefenseMoveEP4Unit__02157474
     mov r0, r9
@@ -8620,7 +8620,7 @@ extern "C" asm void _ZN9CUtilGame25calcKeeperInterceptTargetEP4UnitP8FieldPosS2_
     mov r1, r11
     mov r2, r10
     stmia sp, {r7, r12}
-    bl _ZN9CUtilGame20updateMatchHudStateCEv
+    bl _ZN9CUtilGame22countTeamUnitsAheadOfYEiilmi
     cmp r0, #0
     addgt r0, r4, r4, lsl #2
     movgt r4, r0, asr #3

@@ -234,7 +234,7 @@ void _ZN9CUtilGame20resetPassTargetStateEv(void);
 void _ZN9CUtilGame20resetUnitThinkActionEP4Uniti(void);
 void _ZN9CUtilGame20updateBallHolderStepEv(void);
 void _ZN9CUtilGame20updateMatchEventTickEv(void);
-void _ZN9CUtilGame20updateMatchHudStateCEv(void);
+void _ZN9CUtilGame22countTeamUnitsAheadOfYEiilmi(void);
 void _ZN9CUtilGame20updateMatchStateStepEv(void);
 void _ZN9CUtilGame20updateMatchThinkTickEv(void);
 void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
@@ -2464,7 +2464,7 @@ L__ZN9CUtilGame21calcKeeperBoxPositionEP4UnitP8FieldPosS2___0214ABA0:
     ldr r2, [sp, #8]
     mov r0, r10
     str r12, [sp, #4]
-    bl _ZN9CUtilGame20updateMatchHudStateCEv
+    bl _ZN9CUtilGame22countTeamUnitsAheadOfYEiilmi
     cmp r0, #0
     ble L__ZN9CUtilGame21calcKeeperBoxPositionEP4UnitP8FieldPosS2___0214AC24
     add sp, sp, #0x14
