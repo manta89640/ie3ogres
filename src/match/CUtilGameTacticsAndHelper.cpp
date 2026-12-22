@@ -89,7 +89,7 @@ void _ZN9CUtilGame18isMiniBattleActiveEv(void);
 void _ZN9CUtilGame18setMatchTimerParamEi(void);
 void _ZN9CUtilGame18setUnitDribblePathEP4UnitP8FieldPosii(void);
 void _ZN9CUtilGame18setUnitFreezeTimerEP4Uniti(void);
-void _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii(void);
+void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame18updateBallSpinRateEv(void);
 void _ZN9CUtilGame19canTeamStartTacticsEii(void);
 void _ZN13STacticsState18getActiveTacticsIdEv(void);
@@ -887,7 +887,7 @@ L__ZN9CUtilGame25applyTacticsMoveModifierBEP4UnitP8FieldPos__0215896C:
     mov r12, #5
     sub r3, r2, #0x2c
     str r12, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     mov r0, r4
     add sp, sp, #0xc
     ldmfd sp!, {r4, r5, r6, r7, pc}

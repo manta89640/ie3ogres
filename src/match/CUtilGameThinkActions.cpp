@@ -132,7 +132,7 @@ void _ZN9CUtilGame18isSetPieceBallZoneEi(void);
 void _ZN9CUtilGame18setTeamLastKickPosEP4Unitll(void);
 void _ZN9CUtilGame18setTeamTacticsModeEii(void);
 void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
-void _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii(void);
+void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame19applyShootCurveSpinEP9BallStatel(void);
 void _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim(void);
 void _ZN9CUtilGame19getTeamOffsideLineYEilii(void);
@@ -1699,7 +1699,7 @@ L__ZN9CUtilGame25assignTeamDefenseMarkingsEv__02151744:
     mov r3, r5
     str r4, [sp, #8]
 L__ZN9CUtilGame25assignTeamDefenseMarkingsEv__02151760:
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
 L__ZN9CUtilGame25assignTeamDefenseMarkingsEv__02151764:
     add r9, r9, #1
     cmp r9, #0x16
@@ -2437,7 +2437,7 @@ extern "C" asm void _ZN9CUtilGame20resetUnitThinkActionEP4Uniti(void)
     mov r1, r6
     sub r3, r2, #3
     str r12, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
 L__ZN9CUtilGame20resetUnitThinkActionEP4Uniti__021521DC:
     cmp r6, #0
     addeq sp, sp, #0xc
@@ -2773,7 +2773,7 @@ L__ZN9CUtilGame22thinkActionIdleDribbleEP4Unit__02152668:
     sub r3, r2, #0xb
 L__ZN9CUtilGame22thinkActionIdleDribbleEP4Unit__02152684:
     str r12, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
 L__ZN9CUtilGame22thinkActionIdleDribbleEP4Unit__0215268C:
     mov r0, #1
     add sp, sp, #0xc
@@ -2899,7 +2899,7 @@ L__ZN9CUtilGame18setUnitDribblePathEP4UnitP8FieldPosii__02152828:
     mov r2, r4
     sub r3, r5, #1
     str r5, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x24
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame18setUnitDribblePathEP4UnitP8FieldPosii__02152850:
@@ -2988,7 +2988,7 @@ L__ZN9CUtilGame18setUnitDribblePathEP4UnitP8FieldPosii__02152970:
     mov r1, r7
     mov r3, r11
     str r4, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
 L__ZN9CUtilGame18setUnitDribblePathEP4UnitP8FieldPosii__02152994:
     ldrb r0, [sp, #0x48]
     cmp r0, #0
@@ -3034,7 +3034,7 @@ L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152A04:
     mov r1, r4
     sub r3, r2, #0x1a
     str r6, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x18
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152A30:
@@ -3068,7 +3068,7 @@ L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152A30:
     mov r0, r5
     mov r1, r4
     mov r2, #0x1a
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x18
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152AB4:
@@ -3088,7 +3088,7 @@ L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152AB4:
     mov r0, r5
     mov r1, r4
     mov r2, #0x1a
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x18
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152B00:
@@ -3111,7 +3111,7 @@ L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152B28:
     mov r1, r4
     sub r3, r2, #0x2f
     str r12, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x18
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 }
@@ -3727,7 +3727,7 @@ extern "C" asm void _ZN9CUtilGame22thinkActionPassOrShootEP4Unit(void)
     mov r1, r4
     sub r3, r2, #0x1c
     str r6, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x2c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__0215334C:
@@ -4054,7 +4054,7 @@ extern "C" asm void _ZN9CUtilGame21thinkActionChaseLooseEP4Unit(void)
     mov r1, r4
     sub r3, r2, #0x1c
     stmib sp, {r6, r7}
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x2c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__0215381C:
@@ -4377,7 +4377,7 @@ extern "C" asm void _ZN9CUtilGame21thinkActionSupportRunEP4Unit(void)
     mov r1, r7
     sub r3, r2, #0x1c
     str r4, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x2c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153CE4:
@@ -4575,7 +4575,7 @@ L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153F58:
     mov r1, r7
     sub r3, r2, #0x30
     str r4, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x2c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153FD4:
@@ -4650,7 +4650,7 @@ extern "C" asm void _ZN9CUtilGame21thinkActionMarkTargetEP4Unit(void)
     mov r1, r4
     sub r3, r2, #0x1c
     stmib sp, {r6, r7}
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x2c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__021540E0:
@@ -4959,7 +4959,7 @@ extern "C" asm void _ZN9CUtilGame22thinkActionPressHolderEP4Unit(void)
     mov r1, r4
     sub r3, r2, #0x1c
     stmib sp, {r6, r7}
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x2c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__02154568:
@@ -5272,7 +5272,7 @@ extern "C" asm void _ZN9CUtilGame21thinkActionCoverSpaceEP4Unit(void)
     mov r1, r4
     sub r3, r2, #0x1c
     stmib sp, {r6, r7}
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x2c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154A04:
@@ -5588,7 +5588,7 @@ extern "C" asm void _ZN9CUtilGame22thinkActionHoldLinePosEP4Unit(void)
     mov r1, r9
     sub r3, r2, #0x1c
     stmib sp, {r4, r5}
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x2c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02154EA8:
@@ -5784,7 +5784,7 @@ L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02155114:
     mov r1, r9
     sub r3, r2, #0x30
     str r4, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x2c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02155190:
@@ -5976,7 +5976,7 @@ L__ZN9CUtilGame22thinkActionWingSupportEP4Unit__021553F8:
     mov r0, r10
     mov r1, r9
     mov r2, #0xd
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x30
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame22thinkActionWingSupportEP4Unit__02155460:
@@ -6229,7 +6229,7 @@ L__ZN9CUtilGame22thinkActionDropBackDefEP4Unit__021557B8:
     mov r0, r9
     mov r1, r8
     mov r2, #0xd
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x28
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 L__ZN9CUtilGame22thinkActionDropBackDefEP4Unit__02155820:
@@ -6392,7 +6392,7 @@ L__ZN9CUtilGame22thinkActionKeeperGuardEP4Unit__02155A18:
     mov r0, r8
     mov r1, r7
     mov r2, #0xd
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x28
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 L__ZN9CUtilGame22thinkActionKeeperGuardEP4Unit__02155A80:
@@ -6595,7 +6595,7 @@ L__ZN9CUtilGame21thinkActionKeeperRushEP4Unit__02155D18:
     mov r0, r10
     mov r1, r9
     mov r2, #0xd
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x30
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame21thinkActionKeeperRushEP4Unit__02155D80:
@@ -6858,7 +6858,7 @@ L__ZN9CUtilGame22thinkActionKeeperCatchEP4Unit__02156100:
     mov r0, r8
     mov r1, r7
     mov r2, #0xd
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x2c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 L__ZN9CUtilGame22thinkActionKeeperCatchEP4Unit__02156164:
@@ -7056,7 +7056,7 @@ L__ZN9CUtilGame22thinkActionSetPiecePosEP4Unit__021563E4:
     mov r0, r8
     mov r1, r7
     mov r2, #0xd
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x28
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 L__ZN9CUtilGame22thinkActionSetPiecePosEP4Unit__0215644C:
@@ -7249,7 +7249,7 @@ L__ZN9CUtilGame22thinkActionSetPieceRunEP4Unit__021566BC:
     mov r0, r8
     mov r1, r7
     mov r2, #0xd
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x28
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 L__ZN9CUtilGame22thinkActionSetPieceRunEP4Unit__02156720:
@@ -7606,7 +7606,7 @@ extern "C" asm void _ZN9CUtilGame24setUnitDribbleHoldActionEP4Uniti(void)
     sub r3, r2, #0x1b
     mov r4, r0
     str r12, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     mov r0, #5
     bl _ZN6Random5RandBEm
     mov r1, r0
@@ -7643,7 +7643,7 @@ extern "C" asm void _ZN9CUtilGame23tryInterceptOrChaseBallEP4Unit(void)
     mov r1, r5
     sub r3, r2, #0x19
     str r12, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0xc
     ldmfd sp!, {r3, r4, r5, r6, pc}
 L__ZN9CUtilGame23tryInterceptOrChaseBallEP4Unit__02156BFC:
@@ -8063,7 +8063,7 @@ L__ZN9CUtilGame22thinkTacticsAttackMoveEP4Unit__02157180:
     mov r1, r9
     sub r3, r2, #0x2e
     str r4, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x18
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame22thinkTacticsAttackMoveEP4Unit__021571C0:
@@ -8240,7 +8240,7 @@ extern "C" asm void _ZN9CUtilGame23thinkTacticsDefenseMoveEP4Unit(void)
     mov r0, r10
     mov r1, r9
     mov r2, #0x32
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x3c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame23thinkTacticsDefenseMoveEP4Unit__02157460:
@@ -8540,7 +8540,7 @@ L__ZN9CUtilGame23thinkTacticsDefenseMoveEP4Unit__021578A0:
     mov r2, r6
     str r7, [sp, #8]
     sub r3, r7, #1
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     ldrb r0, [sp, #0x30]
     cmp r0, #0
     addeq sp, sp, #0x3c

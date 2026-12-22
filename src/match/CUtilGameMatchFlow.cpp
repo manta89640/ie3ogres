@@ -210,7 +210,7 @@ void _ZN9CUtilGame18isShootActionStateEi(void);
 void _ZN9CUtilGame18launchGoalKickBallEv(void);
 void _ZN9CUtilGame18recordPkKickResultEi(void);
 void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
-void _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii(void);
+void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame18updateBallSpinRateEv(void);
 void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
 void _ZN9CUtilGame19clearAllUnitTargetsEv(void);
@@ -1306,7 +1306,7 @@ L__ZN9CUtilGame15stopAndFaceBallEP4Unit__02149B90:
     mov r1, r4
     sub r3, r2, #0xc
     str r12, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x14
     ldmfd sp!, {r4, r5, pc}
 }
@@ -7974,7 +7974,7 @@ L__ZN9CUtilGame25updateShootChainExecutionEv__0214FA50:
     mov r0, r10
     mov r2, #0xe
     mov r3, r4
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
 L__ZN9CUtilGame25updateShootChainExecutionEv__0214FA78:
     add r7, r7, #1
 L__ZN9CUtilGame25updateShootChainExecutionEv__0214FA7C:
@@ -8017,7 +8017,7 @@ L__ZN9CUtilGame25updateShootChainExecutionEv__0214FAF0:
     mov r1, r9
     sub r3, r2, #0x1a
     str r4, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
 L__ZN9CUtilGame25updateShootChainExecutionEv__0214FB10:
     ldr r0, [sp, #0xc]
     cmp r0, #0
@@ -8423,7 +8423,7 @@ L__ZN9CUtilGame26findNearestChasingTeammateEP4Unit__021500A0:
     mov r1, r4
     sub r3, r2, #0x34
     str r5, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x18
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame26findNearestChasingTeammateEP4Unit__021500D0:
@@ -8436,7 +8436,7 @@ L__ZN9CUtilGame26findNearestChasingTeammateEP4Unit__021500D0:
     mov r1, r4
     sub r3, r2, #0x12
     str r5, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x18
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 }
@@ -8563,7 +8563,7 @@ L__ZN9CUtilGame22findNearestSupportUnitEP4Unit__02150280:
     mov r1, r5
     sub r3, r2, #0x11
     str r4, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x24
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame22findNearestSupportUnitEP4Unit__021502C8:
@@ -8582,7 +8582,7 @@ L__ZN9CUtilGame22findNearestSupportUnitEP4Unit__021502E4:
     mov r1, r5
     sub r3, r2, #0x34
     str r4, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x24
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 L__ZN9CUtilGame22findNearestSupportUnitEP4Unit__0215030C:
@@ -8593,7 +8593,7 @@ L__ZN9CUtilGame22findNearestSupportUnitEP4Unit__0215030C:
     mov r1, r5
     sub r3, r2, #0x12
     str r4, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     add sp, sp, #0x24
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 }

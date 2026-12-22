@@ -71,7 +71,7 @@ void CUtilGame::resetAllUnitTargets(void)
     for (int i = 0; i < 32; i++) {
         Unit *unit = GetUnit(i);
         if (unit != NULL && unit->isActive()) {
-            setUnitThinkTarget(unit, 0, -1, 0, 0, 0);
+            setUnitThinkTarget(unit, 0, -1, NULL, NULL, 0);
         }
     }
 }

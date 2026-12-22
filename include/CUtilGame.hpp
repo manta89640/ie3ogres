@@ -243,7 +243,7 @@ public:
     FieldPos *getGoalkeeperFieldPos(int teamIdx);
     BOOL isCoordInGoalArea(fx32 x, fx32 y, int sideIdx);
     BOOL isAwayClearAllowed(void);
-    void setUnitThinkTarget(Unit *unit, int action, int paramA, int paramB, int paramC, int paramD);
+    void setUnitThinkTarget(Unit *unit, int action, int targetSlot, const FieldPos *destination, const FieldPos *aim, int minStunFrames);
     void resetUnitThinkAction(Unit *unit, BOOL flag);
     void applyShootStunToUnits(Unit *shooter, int groundType);
     void triggerActionFlagUnits(u16 actionMask, u32 filterFlags, Unit *refUnit);

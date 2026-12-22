@@ -137,3 +137,4 @@
 | 2026-12-22 | CSubPlayScreenPremiumUnit.cpp | Matched setupBg0Pac, setupBg2Pac, addTileSliceToBg0, uploadGraphics. Verified 3/3 checksums. | decompile CSubPlayScreenPremiumUnit.cpp |
 | 2026-12-22 | CSubPlayScreenPremiumItem.cpp | Matched setupBg0Pac, setupBg2Pac, addTileSliceToBg0, setupBg1Pac, decodeUnitFaces. Verified 3/3 checksums. | decompile CSubPlayScreenPremiumItem.cpp |
 | 2026-12-22 | CUtilGameShootAndClock.cpp | Matched hasClinchedShootout and hasMetGoalLeadCondition, including the per-team goal target accessor signature. Verified 3/3 checksums. | decompile CUtilGameShootAndClock.cpp |
+| 2026-12-22 | CUtilGameUnitPath.cpp | Matched direct free-kick unit decisions at optimization level 2 and typed the destination and aim positions in setUnitThinkTarget. Verified 3/3 checksums. | decompile CUtilGameUnitPath.cpp |
