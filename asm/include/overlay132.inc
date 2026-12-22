@@ -98,7 +98,7 @@
 .public _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
 .public _Z23GetOpponentTeamIdxByIdxi
 .public _ZN4Unit12getRawUnitIdEv
-.public _ZN9CUtilGame25findNearestTeamOutfielderEill
+.public _ZN9CUtilGame17findSetPieceTakerEill
 .public gPkSpotPos
 .public _ZN4Unit10isAwaySideEv
 .public _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos

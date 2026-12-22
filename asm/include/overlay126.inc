@@ -340,7 +340,7 @@
 .public _ZN9CUtilGame20getUnitFormationSlotEP4Unit
 .public _ZN9CUtilGame23getUnitFormationSlotIdxEP4Unit
 .public _ZN9CUtilGame28getCurrentPkOrSetPieceKickerEi
-.public _ZN9CUtilGame25findNearestTeamOutfielderEill
+.public _ZN9CUtilGame17findSetPieceTakerEill
 .public _ZN9CUtilGame29pushOpponentsOutOfPenaltyAreaEii
 .public _ZN9CUtilGame25pushUnitsOutOfPenaltyAreaEii
 .public _ZN9CUtilGame18setupSetPieceUnitsEi

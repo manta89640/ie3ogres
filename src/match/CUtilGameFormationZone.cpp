@@ -51,7 +51,7 @@ void _ZN9CUtilGame26placeNearestUnitBehindBallEil(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN9CUtilGame26clampPosOutsidePenaltyAreaEiP18SUnitFieldPresenceP8FieldPos(void);
 void _Z23GetOpponentTeamIdxByIdxi(void);
-void _ZN9CUtilGame25findNearestTeamOutfielderEill(void);
+void _ZN9CUtilGame17findSetPieceTakerEill(void);
 void _ZN9CUtilGame25pushUnitsOutOfPenaltyAreaEii(void);
 void _ZN9CUtilGame18setupSetPieceUnitsEi(void);
 void _ZN9CUtilGame20setupPkTeamPositionsEi(void);
@@ -111,7 +111,7 @@ Unit *CUtilGame::placeSetPieceTaker(int zoneIdx)
     fx32 ballX = gBall.pos.x;
     fx32 ballY = gBall.pos.y;
     fx32 zero = 0;
-    Unit *unit = findNearestTeamOutfielder(getPossessionTeamIdx(), ballX, ballY);
+    Unit *unit = findSetPieceTaker(getPossessionTeamIdx(), ballX, ballY);
     placeUnitBehindBall(unit, zero - 0x1000);
     if (unit == NULL) {
         return (Unit *)zero;
@@ -849,7 +849,7 @@ void CUtilGame::refreshTeamFormationSlots(int teamIdx)
             placeNearestUnitBehindBall(getPossessionTeamIdx(), -0x1000);
         }
     } else {
-        Unit *oppTaker = findNearestTeamOutfielder(GetOpponentTeamIdxByIdx(teamIdx), gBall.pos.x, gBall.pos.y);
+        Unit *oppTaker = findSetPieceTaker(GetOpponentTeamIdxByIdx(teamIdx), gBall.pos.x, gBall.pos.y);
         if (zoneIdx == 4) {
             pushUnitsOutOfPenaltyArea(teamIdx, (oppTaker != NULL) ? oppTaker->companionIdx : -1);
         } else if (isZoneThrowInOrCorner(zoneIdx)) {
@@ -1135,7 +1135,7 @@ L_3960:
     mov r1, r0
     mov r0, r10
     ldmia r3, {r2, r3}
-    bl _ZN9CUtilGame25findNearestTeamOutfielderEill
+    bl _ZN9CUtilGame17findSetPieceTakerEill
     cmp r9, #4
     bne L_39A0
     cmp r0, #0

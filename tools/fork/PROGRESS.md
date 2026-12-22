@@ -204,3 +204,4 @@
 | 2026-12-22 | CUtilGameShootAndClock.cpp | Matched anti-shoot display cleanup. Traced both shoot block zones, their enable flag and the encounter power display. | decompile CUtilGameShootAndClock.cpp |
 | 2026-12-22 | CUtilGameShootAndClock.cpp, CUtilGameMatchFlow.cpp | Matched field camera tracking and viewport clamping, identified the scroll globals and camera controls, and typed replay ball packets shared with the camera. | decompile CUtilGameShootAndClock.cpp |
 | 2026-12-22 | CUtilGamePowerAndEvents.cpp, CUtilGameMatchFlow.cpp | Matched the race to a ball target, clearance under pressure, goal-line range and nearest-player search. Typed the target, reference player and distance output. | decompile CUtilGamePowerAndEvents.cpp |
+| 2026-12-22 | CUtilGameSetPiece.cpp | Matched the restart taker selection and both penalty-area clearance loops. The goalkeeper takes priority inside the penalty area. | decompile CUtilGameSetPiece.cpp |

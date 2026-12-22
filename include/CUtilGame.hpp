@@ -801,7 +801,7 @@ public:
     BOOL isInPenaltyAreaWithMargin(int sideIdx, SUnitFieldPresence *fp, int margin);
     fx32 calcExactCoordDist(fx32 x1, fx32 y1, fx32 x2, fx32 y2);
     Unit *getCurrentPkOrSetPieceKicker(int teamIdx);
-    Unit *findNearestTeamOutfielder(int teamIdx, fx32 x, fx32 y);
+    Unit *findSetPieceTaker(int teamIdx, fx32 x, fx32 y);
     void pushOpponentsOutOfPenaltyArea(int teamIdx, int skipUnitIdx);
     void pushUnitsOutOfPenaltyArea(int teamIdx, int skipUnitIdx);
     void positionSetPieceDefenders(Unit *taker, fx32 minDist, int zoneIdx);

@@ -13,15 +13,6 @@ extern "C" {
 void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
-void _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos(void);
-void _ZN12CDistanceMap14approxDistanceEll(void);
-void _Z23GetOpponentTeamIdxByIdxi(void);
-void _Z14GetPenaltyAreai(void);
-void _Z13GetGoalCenteri(void);
-void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
-void _ZN4Unit10getTeamIdxEv(void);
-void _Z18IsCoordInFieldRectllPK9FieldRect(void);
-void _Z14GetUnitTeamIdxi(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
@@ -52,29 +43,30 @@ Unit *CUtilGame::getCurrentPkOrSetPieceKicker(int teamIdx)
 {
     u16 unitIds[11];
     if (getPkKickerList(teamIdx, unitIds, 11) == 0) {
-        return findNearestTeamOutfielder(teamIdx, gBall.pos.x, gBall.pos.y);
+        return findSetPieceTaker(teamIdx, gBall.pos.x, gBall.pos.y);
     }
     return FindActiveUnitByNo(unitIds[this->pkKickerIdx], 0);
 }
 
-#ifdef NONMATCHING
-Unit *CUtilGame::findNearestTeamOutfielder(int teamIdx, fx32 x, fx32 y)
+Unit *CUtilGame::findSetPieceTaker(int teamIdx, fx32 x, fx32 y)
 {
+    Unit *unit;
     Unit *bestUnit = NULL;
-    fx32 bestDist = 0x7FFFFFFF;
-    CDistanceMap *distMap = gLogicThink.distanceMap;
+    fx32 bestDistance = 0x7FFFFFFF;
+    int slot;
+    CDistanceMap *distanceMap = gLogicThink.distanceMap;
     int side = getTeamPitchSide(teamIdx);
 
-    for (int i = 0; i < 11; i++) {
-        Unit *unit = getThinkTeamUnit(teamIdx, i);
+    for (slot = 0; slot < 11; slot++) {
+        unit = getThinkTeamUnit(teamIdx, slot);
         if (unit == NULL) {
             continue;
         }
         if (isEffectiveGoalkeeper(unit)) {
-            FieldPos pos;
-            pos.x = x;
-            pos.z = y;
-            if (isPosInPenaltyArea(side, &pos)) {
+            FieldPos restart;
+            restart.x = x;
+            restart.z = y;
+            if (isPosInPenaltyArea(side, &restart)) {
                 return unit;
             }
         }
@@ -86,248 +78,75 @@ Unit *CUtilGame::findNearestTeamOutfielder(int teamIdx, fx32 x, fx32 y)
         if (dx < 0) {
             dx = -dx;
         }
-        fx32 dist = distMap->approxDistance(dx, dy);
-        if (dist < bestDist) {
+        fx32 distance = distanceMap->approxDistance(dx, dy);
+        if (distance < bestDistance) {
             bestUnit = unit;
-            bestDist = dist;
+            bestDistance = distance;
         }
     }
 
     return bestUnit;
 }
-#else
-asm Unit *CUtilGame::findNearestTeamOutfielder(int teamIdx, fx32 x, fx32 y)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x10
-    ldr r6, =gLogicThink
-    mov r4, #0
-    mov r9, r2
-    mov r2, r4
-    str r4, [sp, #4]
-    mov r10, r0
-    mov r11, r1
-    mov r8, r3
-    sub r5, r2, #0x80000001
-    ldr r7, [r6, #0x860]
-    bl _ZN9CUtilGame16getTeamPitchSideEi
-    str r0, [sp]
-    mov r6, r4
-L_45EC:
-    mov r0, r10
-    mov r1, r11
-    mov r2, r6
-    bl _ZN9CUtilGame16getThinkTeamUnitEii
-    movs r4, r0
-    beq L_4670
-    mov r0, r10
-    mov r1, r4
-    bl _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
-    cmp r0, #0
-    beq L_4640
-    ldr r1, [sp]
-    mov r0, r10
-    add r2, sp, #8
-    str r9, [sp, #8]
-    str r8, [sp, #0xc]
-    bl _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos
-    cmp r0, #0
-    addne sp, sp, #0x10
-    movne r0, r4
-    ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-L_4640:
-    ldr r1, [r4, #0x84]
-    ldr r0, [r1, #4]
-    subs r2, r8, r0
-    ldr r0, [r1]
-    rsbmi r2, r2, #0
-    subs r1, r9, r0
-    rsbmi r1, r1, #0
-    mov r0, r7
-    bl _ZN12CDistanceMap14approxDistanceEll
-    cmp r0, r5
-    strlt r4, [sp, #4]
-    movlt r5, r0
-L_4670:
-    add r6, r6, #1
-    cmp r6, #0xb
-    blt L_45EC
-    ldr r0, [sp, #4]
-    add sp, sp, #0x10
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 void CUtilGame::pushOpponentsOutOfPenaltyArea(int teamIdx, int skipUnitIdx)
 {
-    int i;
     GetOpponentTeamIdxByIdx(teamIdx);
     int side = getTeamPitchSide(teamIdx);
-    const FieldRect *penArea = GetPenaltyArea(side);
+    const FieldRect *penaltyArea = GetPenaltyArea(side);
     GetGoalCenter(side);
 
-    for (i = 0; i < 22; i++) {
-        Unit *unit = getThinkUnitBySlot(i);
+    SUnitFieldPresence *presence;
+    for (int slot = 0; slot < 22; slot++) {
+        Unit *unit = getThinkUnitBySlot(slot);
         if (unit == NULL || unit->companionIdx == skipUnitIdx) {
             continue;
         }
         if (teamIdx == unit->getTeamIdx()) {
             continue;
         }
-        SUnitFieldPresence *fp = unit->fieldPresence;
-        if (!IsCoordInFieldRect(fp->pos.x, fp->pos.y, penArea)) {
+        presence = unit->fieldPresence;
+        if (!IsCoordInFieldRect(presence->pos.x, presence->pos.y, penaltyArea)) {
             continue;
         }
         if (side == 1) {
-            fp->pos.y = penArea->maxZ + 0x6000;
+            presence->pos.y = penaltyArea->maxZ + FX32_CONST(6);
         } else {
-            fp->pos.y = penArea->minZ - 0x6000;
+            presence->pos.y = penaltyArea->minZ - FX32_CONST(6);
         }
     }
 }
-#else
-asm void CUtilGame::pushOpponentsOutOfPenaltyArea(int teamIdx, int skipUnitIdx)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    mov r6, r1
-    mov r7, r0
-    mov r0, r6
-    mov r5, r2
-    bl _Z23GetOpponentTeamIdxByIdxi
-    mov r0, r7
-    mov r1, r6
-    bl _ZN9CUtilGame16getTeamPitchSideEi
-    mov r9, r0
-    bl _Z14GetPenaltyAreai
-    mov r10, r0
-    mov r0, r9
-    bl _Z13GetGoalCenteri
-    mov r4, #0
-L_46C8:
-    mov r0, r7
-    mov r1, r4
-    bl _ZN9CUtilGame18getThinkUnitBySlotEi
-    movs r8, r0
-    ldrnesh r1, [r8, #0x94]
-    cmpne r1, r5
-    beq L_4724
-    bl _ZN4Unit10getTeamIdxEv
-    cmp r6, r0
-    beq L_4724
-    ldr r8, [r8, #0x84]
-    mov r2, r10
-    ldmia r8, {r0, r1}
-    bl _Z18IsCoordInFieldRectllPK9FieldRect
-    cmp r0, #0
-    beq L_4724
-    cmp r9, #1
-    ldreq r0, [r10, #0xc]
-    addeq r0, r0, #0x6000
-    streq r0, [r8, #4]
-    ldrne r0, [r10, #4]
-    subne r0, r0, #0x6000
-    strne r0, [r8, #4]
-L_4724:
-    add r4, r4, #1
-    cmp r4, #0x16
-    blt L_46C8
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 void CUtilGame::pushUnitsOutOfPenaltyArea(int teamIdx, int skipUnitIdx)
 {
-    const FieldPos *goalCenter;
-    int i;
     int side = getTeamPitchSide(teamIdx);
-    const FieldRect *penArea = GetPenaltyArea(side);
-    goalCenter = GetGoalCenter(side);
+    const FieldRect *penaltyArea = GetPenaltyArea(side);
+    SUnitFieldPresence *presence;
+    Unit *unit;
+    const FieldPos *goalCenter = GetGoalCenter(side);
+    int slot;
 
-    for (i = 0; i < 22; i++) {
-        Unit *unit = getThinkUnitBySlot(i);
+    for (slot = 0; slot < 22; slot++) {
+        unit = getThinkUnitBySlot(slot);
         if (unit == NULL || unit->companionIdx == skipUnitIdx) {
             continue;
         }
         if (isEffectiveGoalkeeper(unit) && teamIdx == GetUnitTeamIdx(unit->companionIdx)) {
             continue;
         }
-        SUnitFieldPresence *fp = unit->fieldPresence;
-        if (isYCoordAheadOnSide(fp->pos.y, goalCenter->z, side)) {
-            fp->pos.y = goalCenter->z;
+        presence = unit->fieldPresence;
+        if (isYCoordAheadOnSide(presence->pos.y, goalCenter->z, side)) {
+            presence->pos.y = goalCenter->z;
         }
-        if (!IsCoordInFieldRect(fp->pos.x, fp->pos.y, penArea)) {
+        if (!IsCoordInFieldRect(presence->pos.x, presence->pos.y, penaltyArea)) {
             continue;
         }
         if (side == 1) {
-            fp->pos.y = penArea->maxZ + 0x6000;
+            presence->pos.y = penaltyArea->maxZ + FX32_CONST(6);
         } else {
-            fp->pos.y = penArea->minZ - 0x6000;
+            presence->pos.y = penaltyArea->minZ - FX32_CONST(6);
         }
     }
 }
-#else
-asm void CUtilGame::pushUnitsOutOfPenaltyArea(int teamIdx, int skipUnitIdx)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    mov r7, r0
-    mov r6, r1
-    mov r11, r2
-    bl _ZN9CUtilGame16getTeamPitchSideEi
-    mov r8, r0
-    bl _Z14GetPenaltyAreai
-    mov r9, r0
-    mov r0, r8
-    bl _Z13GetGoalCenteri
-    mov r4, r0
-    mov r5, #0
-L_4764:
-    mov r0, r7
-    mov r1, r5
-    bl _ZN9CUtilGame18getThinkUnitBySlotEi
-    movs r10, r0
-    ldrnesh r0, [r10, #0x94]
-    cmpne r0, r11
-    beq L_47F8
-    mov r0, r7
-    mov r1, r10
-    bl _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
-    cmp r0, #0
-    beq L_47A4
-    ldrsh r0, [r10, #0x94]
-    bl _Z14GetUnitTeamIdxi
-    cmp r6, r0
-    beq L_47F8
-L_47A4:
-    ldr r10, [r10, #0x84]
-    ldr r2, [r4, #4]
-    ldr r1, [r10, #4]
-    mov r0, r7
-    mov r3, r8
-    bl _ZN9CUtilGame19isYCoordAheadOnSideElli
-    cmp r0, #0
-    ldrne r0, [r4, #4]
-    mov r2, r9
-    strne r0, [r10, #4]
-    ldmia r10, {r0, r1}
-    bl _Z18IsCoordInFieldRectllPK9FieldRect
-    cmp r0, #0
-    beq L_47F8
-    cmp r8, #1
-    ldreq r0, [r9, #0xc]
-    addeq r0, r0, #0x6000
-    streq r0, [r10, #4]
-    ldrne r0, [r9, #4]
-    subne r0, r0, #0x6000
-    strne r0, [r10, #4]
-L_47F8:
-    add r5, r5, #1
-    cmp r5, #0x16
-    blt L_4764
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
 
 void CUtilGame::setupSetPieceUnits(int zoneIdx)
 {
@@ -337,7 +156,7 @@ void CUtilGame::setupSetPieceUnits(int zoneIdx)
     }
     Unit *taker = GetUnit(this->setPieceUnitIdx);
     if (taker == NULL) {
-        taker = findNearestTeamOutfielder(getPossessionTeamIdx(), gBall.pos.x, gBall.pos.y);
+        taker = findSetPieceTaker(getPossessionTeamIdx(), gBall.pos.x, gBall.pos.y);
     }
     if (taker != NULL) {
         positionSetPieceDefenders(taker, minDist, zoneIdx);

@@ -24,7 +24,7 @@ void _ZN9CUtilGame19getTeamOffsideLineYEilih(void);
 void _ZN9CUtilGame20getPossessionTeamIdxEv(void);
 void _ZN9CUtilGame21isZoneThrowInOrCornerEi(void);
 void _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi(void);
-void _ZN9CUtilGame25findNearestTeamOutfielderEill(void);
+void _ZN9CUtilGame17findSetPieceTakerEill(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN4Unit14isFieldFlag400Ev(void);
 void _ZN9CUtilGame10isSameUnitEP4UnitS1_(void);
@@ -396,7 +396,7 @@ void CUtilGame::adjustTeamSetPiecePositions(int zoneIdx, int teamIdx)
 
     fx32 ballX = gBall.pos.x;
     fx32 ballY = gBall.pos.y;
-    Unit *taker = findNearestTeamOutfielder(possTeam, ballX, ballY);
+    Unit *taker = findSetPieceTaker(possTeam, ballX, ballY);
     u8 faceDir;
     if (getTeamPitchSide(teamIdx) != 0) {
         faceDir = 4;
@@ -502,7 +502,7 @@ asm void CUtilGame::adjustTeamSetPiecePositions(int zoneIdx, int teamIdx)
     str r1, [sp, #0x1c]
     ldr r1, [sp, #0x18]
     ldr r3, [sp, #0x1c]
-    bl _ZN9CUtilGame25findNearestTeamOutfielderEill
+    bl _ZN9CUtilGame17findSetPieceTakerEill
     mov r9, r0
     ldr r1, [sp, #0xc]
     mov r0, r7

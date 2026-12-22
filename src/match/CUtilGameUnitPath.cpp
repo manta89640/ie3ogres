@@ -121,7 +121,7 @@ void _ZN9CUtilGame24updateFreeKickTakerThinkEP4Unit(void);
 void _ZN9CUtilGame24updateGoalKickTakerThinkEP4Unit(void);
 void _ZN9CUtilGame24updateUnitSetPieceMotionEP4Unit(void);
 void _ZN9CUtilGame25findBestClearDirectionPosEP4UnitP8FieldPosil(void);
-void _ZN9CUtilGame25findNearestTeamOutfielderEill(void);
+void _ZN9CUtilGame17findSetPieceTakerEill(void);
 void _ZN9CUtilGame25isBallGroundTypeCatchableEh(void);
 void _ZN9CUtilGame25updateUnitWaypointArrivalEP4Unit(void);
 void _ZN9CUtilGame26faceUnitTowardOpponentGoalEP4Unit(void);
@@ -2509,7 +2509,7 @@ void CUtilGame::updateDirectFreeKickUnitThink(Unit *unit)
     if (gBall.ownerUnitIdx >= 0) {
         Unit *taker = GetUnit(this->setPieceUnitIdx);
         if (taker == NULL) {
-            taker = findNearestTeamOutfielder(getPossessionTeamIdx(), gBall.pos.x, gBall.pos.y);
+            taker = findSetPieceTaker(getPossessionTeamIdx(), gBall.pos.x, gBall.pos.y);
             this->setPieceUnitIdx = (s8)taker->companionIdx;
         }
         if (unit->companionIdx == this->setPieceUnitIdx) {
@@ -2554,7 +2554,7 @@ asm void CUtilGame::updateFreeKickTakerThink(Unit *unit)
     mov r1, r0
     mov r0, r5
     ldmia r3, {r2, r3}
-    bl _ZN9CUtilGame25findNearestTeamOutfielderEill
+    bl _ZN9CUtilGame17findSetPieceTakerEill
     ldrsh r0, [r0, #0x94]
     strb r0, [r5, #0x334]
 ufkt_L0:
