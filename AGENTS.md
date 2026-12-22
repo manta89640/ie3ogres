@@ -291,6 +291,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - For optional script act codes, branch around the whole load call. MWCC merges the call
   and retains the branch over the default code load. A shared resolver removes eight bytes.
 
+- For match snapshots, iterate goal records with a pointer and count. Disable loop rotation
+  and common subexpressions to retain the three player-record address calculations.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

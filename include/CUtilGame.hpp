@@ -477,8 +477,8 @@ public:
     void setTeamTacticsMode(int teamIdx, int mode);
     int getTeamEncountPower(int teamIdx);
     int getTeamShootPower(int teamIdx);
-    void updateShootBattleStateA(void);
-    void updateShootBattleStateB(void);
+    void saveMatchSnapshot(void);
+    void restoreMatchSnapshot(void);
     BOOL rollCpuShootChance(Unit *unit);
     BOOL rollCpuPassChance(Unit *unit);
     BOOL rollCpuSkillChance(Unit *unit);
@@ -995,7 +995,8 @@ private:
     u8 dribbleBlockedFlag;
     u8 teamFeverPermission[2];
     u8 teamStrategyFlags[2][6];
-    u8 midDataB5a3b2[0x0D];
+    u8 teamFormationOrder[12];
+    u8 formationPadding;
     u8 pkKickerCount;
     u8 pkKickerIdx;
     u8 midDataB5b[0x02];
@@ -1003,7 +1004,8 @@ private:
     u8 keeperEncountBlocked;
     u8 midDataC[0x05];
     u8 ballControlFlag;
-    u8 tailDataA1[0x06];
+    u8 ballControlPadding[2];
+    int specialCommandCount;
     u8 feverRequested;
     u8 feverRequestHandled;
     u8 eventCameraFlag;

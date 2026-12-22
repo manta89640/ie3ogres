@@ -119,8 +119,8 @@ void _ZN9CUtilGame23getCpuShootFlagsForUnitEP4Uniti(void);
 void _ZN9CUtilGame23getCurrentEncountRecordEv(void);
 void _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit(void);
 void _ZN9CUtilGame23updateActiveTacticsStepEv(void);
-void _ZN9CUtilGame23updateShootBattleStateAEv(void);
-void _ZN9CUtilGame23updateShootBattleStateBEv(void);
+void _ZN9CUtilGame17saveMatchSnapshotEv(void);
+void _ZN9CUtilGame20restoreMatchSnapshotEv(void);
 void _ZN9CUtilGame24clearAllUnitTacticsFlagsEv(void);
 void _ZN9CUtilGame24focusCameraOnTacticsTeamEi(void);
 void _ZN9CUtilGame24isTeamFeverTimerPositiveEi(void);
@@ -3312,12 +3312,12 @@ extern "C" asm void _Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScrip
     bne L__Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScriptEvent__0215AECC
     ldr r0, =gUtilGame
     ldr r0, [r0]
-    bl _ZN9CUtilGame23updateShootBattleStateAEv
+    bl _ZN9CUtilGame17saveMatchSnapshotEv
     b L__Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScriptEvent__0215AED8
 L__Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScriptEvent__0215AECC:
     ldr r0, =gUtilGame
     ldr r0, [r0]
-    bl _ZN9CUtilGame23updateShootBattleStateBEv
+    bl _ZN9CUtilGame20restoreMatchSnapshotEv
 L__Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScriptEvent__0215AED8:
     cmp r4, #0
     movne r0, #1

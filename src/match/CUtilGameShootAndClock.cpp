@@ -49,7 +49,6 @@ void _Z16UnitHasWaypointsPK4Unit(void);
 void _Z17IsBattleRuleTimedPv(void);
 void _Z18CalcStepAngleDeltaP8FieldPosS0_t(void);
 void _Z18ClampAngleDiffStepPttt(void);
-void _Z18FindActiveUnitByNoii(void);
 void _Z18IsAngleWithinRangettt(void);
 void _Z20GetOpponentPitchSideP4Unit(void);
 void _Z21IsMatchCameraInvertedv(void);
@@ -61,26 +60,16 @@ void _Z22NotifyPlayScreenShootBi(void);
 void _ZN16CShootBlockZones10setEnabledEi(void);
 void _Z26SetPlayScreenFieldOverlayCi(void);
 void _Z7GetUniti(void);
-void _ZN11CLogicThink11getTeamInfoEi(void);
 void _ZN11CLogicThink12isMiniBattleEv(void);
-void _ZN11CLogicThink13getTeamRosterEi(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
-void _ZN11CLogicThink17getTeamMatchStatsEi(void);
 void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
-void _ZN11CLogicThink19swapTeamRosterSlotsEiii(void);
 void _ZN11CLogicThink21getSpecialMatchRuleIdEv(void);
-void _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti(void);
-void _ZN11STeamRoster9getUnitNoEi(void);
 void _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit11getSaveDataEv(void);
-void _ZN4Unit12getCurrentStEv(void);
 void _ZN4Unit12getCurrentTpEv(void);
-void _ZN4Unit12getRawUnitIdEv(void);
 void _ZN4Unit12isGoalkeeperEv(void);
-void _ZN4Unit12setCurrentStEs(void);
-void _ZN4Unit12setCurrentTpEs(void);
 void _ZN4Unit12setDirectionEhi(void);
 void _ZN4Unit13addFieldFlagsEt(void);
 void _ZN4Unit14isActionLockedEv(void);
@@ -96,7 +85,6 @@ void _ZN9CUtilGame16setUnitMoveSpeedEP4Unitl(void);
 void _ZN9CUtilGame16stopUnitMovementEP4Unit(void);
 void _ZN9CUtilGame17isMiniMatchActiveEv(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
-void _ZN9CUtilGame17updatePkTurnStateEv(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN9CUtilGame18setShootChainBonusEs(void);
@@ -645,7 +633,7 @@ BOOL CUtilGame::copyTeamFormationOrder(int teamIdx, u8 *outBuf, int maxLen)
         ret = FALSE;
     }
     for (i = 0; i < count; i++) {
-        outBuf[i] = this->midDataB5a3b2[teamIdx * 6 + i];
+        outBuf[i] = this->teamFormationOrder[teamIdx * 6 + i];
     }
     return ret;
 }
@@ -692,376 +680,156 @@ int CUtilGame::getTeamShootPower(int teamIdx)
     return rec->getKeeperPower();
 }
 
-#ifdef NONMATCHING
-void CUtilGame::updateShootBattleStateA(void)
-{
+struct SMatchSnapshot {
+    struct Player {
+        u16 unitNo;
+        s16 stamina;
+        s16 technique;
+    };
+    GoalRecord goals[64];
+    STeamMatchStats stats[2];
+    int feverTimer[2];
+    int goalRecordTail[2];
+    int goalRecordHead[2];
+    int goalHistoryHead[2];
+    u32 completedPeriodTime;
+    int specialCommandCount;
+    u8 strategyFlags[2][6];
+    u8 formationOrder[2][6];
+    u8 feverUsedCount[2];
+    u8 feverPermission[2];
+    u8 scores[2];
+    u8 feverActive[2];
+    Player awayPlayers[16];
+    STeamRoster awayRoster;
+    u8 matchReady;
+    u8 awayTp;
+};
 
-}
-#else
-asm void CUtilGame::updateShootBattleStateA(void)
+#pragma push
+#pragma opt_rotateloops off
+#pragma opt_common_subs off
+void CUtilGame::saveMatchSnapshot(void)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    ldr r1, =gLogicThink
-    mov r5, #0
-    ldr r7, [r1, #0x800]
-    ldr r2, =0x000004EC
-    mov r6, r0
-    mov r0, r7
-    mov r1, r5
-    bl MI_CpuFill8
-    ldr r0, [r6, #0x1c8]
-    cmp r0, #0
-    beq f34_L3
-    mov r1, r7
-    mov r2, #0x400
-    bl MI_CpuCopy8
-    mov r4, r7
-    ldr r8, =0x00000FFF
-    b f34_L2
-f34_L0:
-    ldr r0, [r4]
-    cmp r0, #0
-    beq f34_L1
-    ldrsh r0, [r4, #4]
-    bl _Z7GetUniti
-    cmp r0, #0
-    beq f34_L1
-    bl _ZN4Unit12getRawUnitIdEv
-    tst r0, #0x8000
-    streqh r0, [r4, #4]
-    andne r0, r0, r8
-    orrne r0, r0, #0x4000
-    strneh r0, [r4, #4]
-f34_L1:
-    add r5, r5, #1
-    add r4, r4, #0x10
-f34_L2:
-    cmp r5, #0x40
-    blt f34_L0
-f34_L3:
-    mov r8, #0
-    ldr r0, =gLogicThink
-    mov r1, r8
-    bl _ZN11CLogicThink17getTeamMatchStatsEi
-    add r1, r7, #0x400
-    mov r2, #0x20
-    bl MI_CpuCopy8
-    mov r4, #8
-    mov r2, r4
-    add r0, r6, #0x270
-    add r1, r7, #0x420
-    bl MI_CpuCopy8
-    add r0, r7, #0x28
-    add r1, r0, #0x400
-    mov r2, r4
-    add r0, r6, #0x1cc
-    bl MI_CpuCopy8
-    add r0, r6, #0x1d4
-    add r1, r7, #0x430
-    mov r2, r4
-    bl MI_CpuCopy8
-    add r1, r7, #0x38
-    mov r2, r4
-    add r0, r6, #0x1dc
-    add r1, r1, #0x400
-    bl MI_CpuCopy8
-    add r0, r6, #0xda
-    mov r4, #2
-    add r0, r0, #0x200
-    add r1, r7, #0x460
-    mov r2, r4
-    bl MI_CpuCopy8
-    add r0, r6, #0x47
-    add r1, r7, #0x62
-    add r0, r0, #0x300
-    add r1, r1, #0x400
-    mov r2, r4
-    bl MI_CpuCopy8
-    add r0, r6, #0x49
-    add r1, r7, #0x48
-    mov r5, #0xc
-    add r0, r0, #0x300
-    add r1, r1, #0x400
-    mov r2, r5
-    bl MI_CpuCopy8
-    add r0, r6, #0x55
-    add r1, r7, #0x54
-    mov r2, r5
-    add r0, r0, #0x300
-    add r1, r1, #0x400
-    bl MI_CpuCopy8
-    add r1, r7, #0x66
-    mov r2, r4
-    add r0, r6, #0x2d8
-    add r1, r1, #0x400
-    bl MI_CpuCopy8
-    mov r10, #6
-    ldr r1, [r6, #0x1c4]
-    ldr r0, =gGameData
-    str r1, [r7, #0x440]
-    ldr r1, [r6, #0x370]
-    mov r9, r8
-    str r1, [r7, #0x444]
-    ldrb r1, [r0, #0x98]
-    mov r4, r10
-    mov r5, r10
-    strb r1, [r7, #0x464]
-    ldrb r0, [r0, #0x99]
-    strb r0, [r7, #0x465]
-    b f34_L6
-f34_L4:
-    mov r0, r9
-    bl _Z7GetUniti
-    movs r6, r0
-    beq f34_L5
-    bl _ZN4Unit10getTeamIdxEv
-    cmp r0, #1
-    bne f34_L5
-    mov r0, r6
-    bl _ZN4Unit12getRawUnitIdEv
-    mla r1, r8, r10, r7
-    add r1, r1, #0x400
-    strh r0, [r1, #0x68]
-    mov r0, r6
-    bl _ZN4Unit12getCurrentStEv
-    mla r1, r8, r4, r7
-    add r1, r1, #0x400
-    strh r0, [r1, #0x6a]
-    mov r0, r6
-    bl _ZN4Unit12getCurrentTpEv
-    mla r1, r8, r5, r7
-    add r1, r1, #0x400
-    add r8, r8, #1
-    strh r0, [r1, #0x6c]
-    cmp r8, #0x10
-    beq f34_L7
-f34_L5:
-    add r9, r9, #1
-f34_L6:
-    cmp r9, #0x64
-    blt f34_L4
-f34_L7:
-    ldr r5, =gLogicThink
-    mov r4, #1
-    ldrb r2, [r5, #0x849]
-    mov r0, r5
-    mov r1, r4
-    strb r2, [r7, #0x4e8]
-    bl _ZN11CLogicThink13getTeamRosterEi
-    add r1, r7, #0xc8
-    add r1, r1, #0x400
-    mov r2, #0x20
-    bl MI_CpuCopy8
-    mov r0, r5
-    mov r1, r4
-    bl _ZN11CLogicThink11getTeamInfoEi
-    ldrb r0, [r0, #0x43]
-    strb r0, [r7, #0x4e9]
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
+    SMatchSnapshot *snapshot = gLogicThink.matchSnapshot;
+    MI_CpuFill8(snapshot, 0, sizeof(*snapshot));
+    if (goalRecords != NULL) {
+        MI_CpuCopy8(goalRecords, snapshot->goals, sizeof(snapshot->goals));
+        GoalRecord *goal = snapshot->goals;
+        for (int i = 0; i < 64; i++, goal++) {
+            if (goal->goalTimeFrames != 0) {
+                Unit *scorer = GetUnit(goal->scorerIdx);
+                if (scorer != NULL) {
+                    u16 id = scorer->getRawUnitId();
+                    if (!(id & 0x8000)) {
+                        goal->scorerIdx = id;
+                    } else {
+                        goal->scorerIdx = (id & 0xFFF) | 0x4000;
+                    }
+                }
+            }
+        }
+    }
+    MI_CpuCopy8(gLogicThink.getTeamMatchStats(0), snapshot->stats, sizeof(snapshot->stats));
+    MI_CpuCopy8(teamFeverTimer, snapshot->feverTimer, sizeof(snapshot->feverTimer));
+    MI_CpuCopy8(goalRecordTail, snapshot->goalRecordTail, sizeof(snapshot->goalRecordTail));
+    MI_CpuCopy8(goalRecordHead, snapshot->goalRecordHead, sizeof(snapshot->goalRecordHead));
+    MI_CpuCopy8(goalHistoryHead, snapshot->goalHistoryHead, sizeof(snapshot->goalHistoryHead));
+    MI_CpuCopy8(teamFeverUsedCount, snapshot->feverUsedCount, sizeof(snapshot->feverUsedCount));
+    MI_CpuCopy8(teamFeverPermission, snapshot->feverPermission, sizeof(snapshot->feverPermission));
+    MI_CpuCopy8(teamStrategyFlags, snapshot->strategyFlags, sizeof(snapshot->strategyFlags));
+    MI_CpuCopy8(teamFormationOrder, snapshot->formationOrder, sizeof(snapshot->formationOrder));
+    MI_CpuCopy8(teamFeverActive, snapshot->feverActive, sizeof(snapshot->feverActive));
+    snapshot->completedPeriodTime = completedPeriodTime;
+    snapshot->specialCommandCount = specialCommandCount;
+    snapshot->scores[0] = gGameData.teamScores[0];
+    snapshot->scores[1] = gGameData.teamScores[1];
+    int count = 0;
+    for (int i = 0; i < 100; i++) {
+        Unit *unit = GetUnit(i);
+        if (unit != NULL && unit->getTeamIdx() == 1) {
+            snapshot->awayPlayers[count].unitNo = unit->getRawUnitId();
+            snapshot->awayPlayers[count].stamina = unit->getCurrentSt();
+            snapshot->awayPlayers[count].technique = unit->getCurrentTp();
+            count++;
+            if (count == 16) {
+                break;
+            }
+        }
+    }
+    snapshot->matchReady = gLogicThink.matchReadyFlag;
+    MI_CpuCopy8(gLogicThink.getTeamRoster(1), &snapshot->awayRoster, sizeof(STeamRoster));
+    snapshot->awayTp = gLogicThink.getTeamInfo(1)->tp_current_;
 }
-#endif
+#pragma pop
 
-#ifdef NONMATCHING
-void CUtilGame::updateShootBattleStateB(void)
+#pragma push
+#pragma opt_rotateloops off
+#pragma opt_common_subs off
+void CUtilGame::restoreMatchSnapshot(void)
 {
-
+    SMatchSnapshot *snapshot = gLogicThink.matchSnapshot;
+    if (goalRecords != NULL) {
+        MI_CpuCopy8(snapshot->goals, goalRecords, sizeof(snapshot->goals));
+        GoalRecord *goal = goalRecords;
+        for (int i = 0; i < 64; i++, goal++) {
+            if (goal->goalTimeFrames != 0) {
+                u16 id = goal->scorerIdx & 0xFFF;
+                if (goal->scorerIdx & 0x4000) {
+                    id |= 0x8000;
+                }
+                Unit *scorer = FindActiveUnitByNo(id, 0);
+                if (scorer != NULL) {
+                    goal->scorerIdx = scorer->companionIdx;
+                }
+            }
+        }
+    }
+    MI_CpuCopy8(snapshot->stats, gLogicThink.getTeamMatchStats(0), sizeof(snapshot->stats));
+    MI_CpuCopy8(snapshot->feverTimer, teamFeverTimer, sizeof(snapshot->feverTimer));
+    MI_CpuCopy8(snapshot->goalRecordTail, goalRecordTail, sizeof(snapshot->goalRecordTail));
+    MI_CpuCopy8(snapshot->goalRecordHead, goalRecordHead, sizeof(snapshot->goalRecordHead));
+    MI_CpuCopy8(snapshot->goalHistoryHead, goalHistoryHead, sizeof(snapshot->goalHistoryHead));
+    MI_CpuCopy8(snapshot->feverUsedCount, teamFeverUsedCount, sizeof(snapshot->feverUsedCount));
+    MI_CpuCopy8(snapshot->feverPermission, teamFeverPermission, sizeof(snapshot->feverPermission));
+    MI_CpuCopy8(snapshot->strategyFlags, teamStrategyFlags, sizeof(snapshot->strategyFlags));
+    MI_CpuCopy8(snapshot->formationOrder, teamFormationOrder, sizeof(snapshot->formationOrder));
+    MI_CpuCopy8(snapshot->feverActive, teamFeverActive, sizeof(snapshot->feverActive));
+    completedPeriodTime = snapshot->completedPeriodTime;
+    specialCommandCount = snapshot->specialCommandCount;
+    gGameData.teamScores[0] = snapshot->scores[0];
+    gGameData.teamScores[1] = snapshot->scores[1];
+    updatePkTurnState();
+    for (int i = 0; i < 16; i++) {
+        Unit *unit = FindActiveUnitByNo(snapshot->awayPlayers[i].unitNo, 0);
+        if (unit != NULL) {
+            unit->setCurrentSt(snapshot->awayPlayers[i].stamina);
+            unit->setCurrentTp(snapshot->awayPlayers[i].technique);
+        }
+    }
+    gLogicThink.matchReadyFlag = snapshot->matchReady;
+    STeamRoster *roster = gLogicThink.getTeamRoster(1);
+    STeamRoster *savedRoster = &snapshot->awayRoster;
+    for (int i = 0; i < 11; i++) {
+        u16 players[2];
+        players[0] = roster->getUnitNo(i);
+        players[1] = savedRoster->getUnitNo(i);
+        if (players[0] != players[1] && players[0] != 0 && players[1] != 0) {
+            int position = roster->findPositionByUnitId(players[1]);
+            if (position >= 12) {
+                gLogicThink.swapTeamRosterSlots(1, i + 1, position);
+                for (int j = 0; j < 2; j++) {
+                    Unit *unit = FindActiveUnitByNo(players[j], 0);
+                    if (unit != NULL) {
+                        unit->cpuSubRule = 1;
+                    }
+                }
+            }
+        }
+    }
+    gLogicThink.getTeamInfo(1)->tp_current_ = snapshot->awayTp;
 }
-#else
-asm void CUtilGame::updateShootBattleStateB(void)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    mov r8, r0
-    ldr r1, [r8, #0x1c8]
-    ldr r0, =gLogicThink
-    cmp r1, #0
-    ldr r7, [r0, #0x800]
-    mov r6, #0
-    beq f35_L3
-    mov r0, r7
-    mov r2, #0x400
-    bl MI_CpuCopy8
-    ldr r4, [r8, #0x1c8]
-    mov r5, r6
-    ldr r9, =0x00000FFF
-    b f35_L2
-f35_L0:
-    ldr r0, [r4]
-    cmp r0, #0
-    beq f35_L1
-    ldrsh r1, [r4, #4]
-    and r0, r1, r9
-    mov r0, r0, lsl #0x10
-    mov r0, r0, lsr #0x10
-    tst r1, #0x4000
-    orrne r0, r0, #0x8000
-    mov r1, r6
-    bl _Z18FindActiveUnitByNoii
-    cmp r0, #0
-    ldrnesh r0, [r0, #0x94]
-    strneh r0, [r4, #4]
-f35_L1:
-    add r5, r5, #1
-    add r4, r4, #0x10
-f35_L2:
-    cmp r5, #0x40
-    blt f35_L0
-f35_L3:
-    mov r9, #0
-    ldr r0, =gLogicThink
-    mov r1, r9
-    bl _ZN11CLogicThink17getTeamMatchStatsEi
-    mov r1, r0
-    add r0, r7, #0x400
-    mov r2, #0x20
-    bl MI_CpuCopy8
-    mov r4, #8
-    mov r2, r4
-    add r0, r7, #0x420
-    add r1, r8, #0x270
-    bl MI_CpuCopy8
-    add r0, r7, #0x28
-    add r0, r0, #0x400
-    add r1, r8, #0x1cc
-    mov r2, r4
-    bl MI_CpuCopy8
-    add r0, r7, #0x430
-    add r1, r8, #0x1d4
-    mov r2, r4
-    bl MI_CpuCopy8
-    add r0, r7, #0x38
-    mov r2, r4
-    add r0, r0, #0x400
-    add r1, r8, #0x1dc
-    bl MI_CpuCopy8
-    add r1, r8, #0xda
-    mov r4, #2
-    add r0, r7, #0x460
-    add r1, r1, #0x200
-    mov r2, r4
-    bl MI_CpuCopy8
-    add r0, r7, #0x62
-    add r1, r8, #0x47
-    add r0, r0, #0x400
-    add r1, r1, #0x300
-    mov r2, r4
-    bl MI_CpuCopy8
-    add r0, r7, #0x48
-    add r1, r8, #0x49
-    mov r5, #0xc
-    add r0, r0, #0x400
-    add r1, r1, #0x300
-    mov r2, r5
-    bl MI_CpuCopy8
-    add r0, r7, #0x54
-    add r1, r8, #0x55
-    mov r2, r5
-    add r0, r0, #0x400
-    add r1, r1, #0x300
-    bl MI_CpuCopy8
-    add r0, r7, #0x66
-    mov r2, r4
-    add r0, r0, #0x400
-    add r1, r8, #0x2d8
-    bl MI_CpuCopy8
-    ldr r0, [r7, #0x440]
-    ldr r1, =gGameData
-    str r0, [r8, #0x1c4]
-    ldr r2, [r7, #0x444]
-    mov r0, r8
-    str r2, [r8, #0x370]
-    ldrb r2, [r7, #0x464]
-    strb r2, [r1, #0x98]
-    ldrb r2, [r7, #0x465]
-    strb r2, [r1, #0x99]
-    bl _ZN9CUtilGame17updatePkTurnStateEv
-    mov r10, #6
-    mov r4, r10
-    mov r5, r10
-    b f35_L6
-f35_L4:
-    mla r0, r9, r5, r7
-    add r0, r0, #0x400
-    ldrh r0, [r0, #0x68]
-    mov r1, r6
-    bl _Z18FindActiveUnitByNoii
-    movs r8, r0
-    beq f35_L5
-    mla r1, r9, r10, r7
-    add r1, r1, #0x400
-    ldrsh r1, [r1, #0x6a]
-    bl _ZN4Unit12setCurrentStEs
-    mla r0, r9, r4, r7
-    add r0, r0, #0x400
-    ldrsh r1, [r0, #0x6c]
-    mov r0, r8
-    bl _ZN4Unit12setCurrentTpEs
-f35_L5:
-    add r9, r9, #1
-f35_L6:
-    cmp r9, #0x10
-    blt f35_L4
-    ldr r0, =gLogicThink
-    ldrb r3, [r7, #0x4e8]
-    mov r2, r0
-    mov r1, #1
-    strb r3, [r2, #0x849]
-    bl _ZN11CLogicThink13getTeamRosterEi
-    mov r8, r0
-    add r11, r7, #0xc8
-    mov r9, #0
-    mov r4, #1
-    add r5, sp, #0
-    b f35_L11
-f35_L7:
-    mov r0, r8
-    mov r1, r9
-    bl _ZN11STeamRoster9getUnitNoEi
-    strh r0, [sp]
-    mov r1, r9
-    add r0, r11, #0x400
-    bl _ZN11STeamRoster9getUnitNoEi
-    strh r0, [sp, #2]
-    ldrh r0, [sp]
-    ldrh r1, [sp, #2]
-    cmp r0, r1
-    cmpne r0, #0
-    cmpne r1, #0
-    beq f35_L10
-    mov r0, r8
-    bl _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
-    mov r3, r0
-    cmp r3, #0xc
-    blt f35_L10
-    ldr r0, =gLogicThink
-    mov r1, #1
-    add r2, r9, #1
-    bl _ZN11CLogicThink19swapTeamRosterSlotsEiii
-    mov r10, r6
-    b f35_L9
-f35_L8:
-    mov r0, r10, lsl #1
-    ldrh r0, [r5, r0]
-    mov r1, r6
-    bl _Z18FindActiveUnitByNoii
-    cmp r0, #0
-    strneb r4, [r0, #0x83]
-    add r10, r10, #1
-f35_L9:
-    cmp r10, #2
-    blt f35_L8
-f35_L10:
-    add r9, r9, #1
-f35_L11:
-    cmp r9, #0xb
-    blt f35_L7
-    ldr r0, =gLogicThink
-    mov r1, #1
-    bl _ZN11CLogicThink11getTeamInfoEi
-    ldrb r1, [r7, #0x4e9]
-    strb r1, [r0, #0x43]
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
+#pragma pop
 
 enum CpuAction { CpuShoot, CpuPass, CpuSkill, CpuMove };
 

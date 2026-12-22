@@ -220,7 +220,7 @@
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN4Unit12setCurrentStEs
 .public _ZN11STeamRoster9getUnitNoEi
-.public _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
+.public _ZN11STeamRoster20findPositionByUnitIdEi
 .public _ZN11CLogicThink19swapTeamRosterSlotsEiii
 .public gFormationSlots
 .public gFieldEnvGoalZ

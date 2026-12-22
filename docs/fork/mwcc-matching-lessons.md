@@ -842,3 +842,9 @@ For player and ball motion and the magic camera, call the loader once in
 each branch. MWCC merges the calls but retains the jump over the default
 act code load. An inline resolver or ternary produces a conditional load
 and shortens each function by eight bytes.
+
+### Match snapshot loops
+
+Advance the goal pointer alongside the loop counter. Disabling loop rotation
+and common subexpressions preserves the three separate multiplies for the
+six-byte away-player records. Cache the saved roster before the restore loop.

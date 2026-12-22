@@ -6,6 +6,7 @@
 #include "cnvdat.h"
 
 class CDistanceMap;
+struct SMatchSnapshot;
 
 typedef enum {
     UNIT_PARAM_ELEMENT = 15,
@@ -125,6 +126,7 @@ struct STeamRoster {
 
     u16 getUnitNo(int slot);
     void swapSlots(int posA, int posB);
+    int findPositionByUnitId(int unitNo);
     int findUnitPosition(int unitNo);
     int findEmptyPosition(void);
 };
@@ -371,7 +373,9 @@ public:
     SThinkActionData *actionTable;
     u8 tablePointers[0x18];
     SScoutSearchEntry *scoutSearchData;
-    u8 thinkBuffer[0x59];
+    u8 scoutPadding[0x10];
+    SMatchSnapshot *matchSnapshot;
+    u8 matchBuffer[0x45];
     u8 matchReadyFlag;
     u8 readyBufferA[0x16];
     CDistanceMap *distanceMap;

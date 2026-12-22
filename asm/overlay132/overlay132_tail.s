@@ -451,8 +451,8 @@
 .public _ZN9CUtilGame22setTeamShootChainStateEii
 .public _ZN9CUtilGame16scriptToFieldPosEP8FieldPosiii
 .public _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
-.public _ZN9CUtilGame23updateShootBattleStateAEv
-.public _ZN9CUtilGame23updateShootBattleStateBEv
+.public _ZN9CUtilGame17saveMatchSnapshotEv
+.public _ZN9CUtilGame20restoreMatchSnapshotEv
 .public _ZN9CUtilGame18rollCpuShootChanceEP4Unit
 .public _ZN9CUtilGame17rollCpuPassChanceEP4Unit
 .public _ZN9CUtilGame18rollCpuSkillChanceEP4Unit

@@ -4990,7 +4990,7 @@ _0204DD2C:
 	cmp r0, #0
 	mov r0, r8
 	bne _0204DD70
-	bl _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
+	bl _ZN11STeamRoster20findPositionByUnitIdEi
 	b _0204DD74
 _0204DD70:
 	bl _ZN11STeamRoster16findUnitPositionEi
@@ -6814,12 +6814,12 @@ _0204F5B4:
 	mov r0, r8
 	mov r1, r5
 	subne r4, r4, #0x10000
-	bl _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
+	bl _ZN11STeamRoster20findPositionByUnitIdEi
 	cmp r0, #0
 	ble _0204F61C
 	mov r0, r8
 	mov r1, r5
-	bl _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
+	bl _ZN11STeamRoster20findPositionByUnitIdEi
 	cmp r0, #0xb
 	suble r4, r4, #0x20000
 _0204F61C:
@@ -6854,12 +6854,12 @@ _0204F64C:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r8
 	mov r1, r5
-	bl _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
+	bl _ZN11STeamRoster20findPositionByUnitIdEi
 	cmp r0, #0
 	bne _0204F6BC
 	mov r0, r8
 	mov r1, r5
-	bl _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
+	bl _ZN11STeamRoster20findPositionByUnitIdEi
 	cmp r0, #0xb
 	addgt sp, sp, #0xc
 	addgt r0, r4, #0x60000000
@@ -7370,8 +7370,8 @@ _0204FD08:
 _0204FD1C: .word 0x00000FFF
 	arm_func_end FUN_0204fcd4
 
-	arm_func_start _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
-_ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti: ; 0x0204FD20
+	arm_func_start _ZN11STeamRoster20findPositionByUnitIdEi
+_ZN11STeamRoster20findPositionByUnitIdEi: ; 0x0204FD20
 	ldr r2, _0204FD64 ; =0x00000FFF
 	mov r3, #0
 	and r1, r1, r2
@@ -7392,7 +7392,7 @@ _0204FD50:
 	mov r0, #0
 	bx lr
 _0204FD64: .word 0x00000FFF
-	arm_func_end _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
+	arm_func_end _ZN11STeamRoster20findPositionByUnitIdEi
 
 	arm_func_start _ZN11STeamRoster16findUnitPositionEi
 _ZN11STeamRoster16findUnitPositionEi: ; 0x0204FD68
