@@ -124,14 +124,30 @@ def test_lettering():
                             assert sprite.getpixel((x, y)) == original, (team, x, y)
 
 
+def test_valley_badge():
+    badge = source_label('mgu_tu', 668)
+    assert badge.size == (32, 32)
+    pickup = source_label('pkup_e', 668)
+    assert pickup.crop((4, 4, 36, 36)).tobytes() == badge.tobytes()
+    assert pickup.getpalette() == badge.getpalette()
+    banner = source_label('po_s', 668)
+    for y in range(32):
+        for x in range(32):
+            pixel = badge.getpixel((x, y))
+            assert pixel == badge.getpixel((31-x, y))
+            if pixel == 1:
+                assert banner.getpixel((64+x, y)) == 1
+            elif not pixel:
+                assert max(badge.crop((x-1, y-1, x+2, y+2)).tobytes()) <= 1
+
+
 def test_art():
     for kind in ('po_e', 'pkup_e', 'mgu_tu', 'po_t', 'po_n', 'po_s', 'gmdn_s', 'mgu_td', 'pkup_t'):
         root = BUILT / 'pic2d/team'
         items = dict(read_archive(root / (kind + '.pkb'), root / (kind + '.pkh')))
         for team in (TEAM, ENGLAND, ENGLAND_AWAY, SHROUD_AWAY):
             assert items[team] == (root / kind / f'{kind}{team:08}.pac').read_bytes()
-        if kind in GREAT_VALLEY_TILES:
-            assert items[668] == (root / kind / f'{kind}00000668.pac').read_bytes()
+        assert items[668] == (root / kind / f'{kind}00000668.pac').read_bytes()
     for code, start in ((53, WEAR), (54, ENGLAND_WEAR)):
         check_kit(code, start)
 
@@ -245,6 +261,7 @@ if __name__ == '__main__':
     test_route()
     test_rewards()
     test_lettering()
+    test_valley_badge()
     test_art()
     test_england()
     test_scouts()

@@ -275,8 +275,22 @@ def nameplate(kind, tiles, badge=None, remap=None):
     return image
 
 
+def sync_valley_badges():
+    folder = DATA / 'pic2d/team'
+    crest = source_label('mgu_tu', GREAT_VALLEY)
+    pickup = Image.new('P', (40, 40))
+    pickup.putpalette(crest.getpalette())
+    pickup.paste(crest, (4, 4))
+    pickup.save(folder / 'pkup_e' / f'pkup_e{GREAT_VALLEY:08}.png', bits=4)
+    banner = nameplate('po_s', GREAT_VALLEY_TILES['po_s'])
+    banner.save(folder / 'po_s' / f'po_s{GREAT_VALLEY:08}.png', bits=4)
+
+
 def graphics(directory, team):
+    sync_valley_badges()
     for kind in GREAT_VALLEY_TILES:
+        if kind == 'po_s':
+            continue
         nameplate(kind, GREAT_VALLEY_TILES[kind]).save(directory / 'team.png', bits=4)
         register_png(directory / 'team.png', DATA / 'pic2d/team' / kind, f'{kind}{GREAT_VALLEY:08}.png')
     for kind in ('po_e', 'mgu_tu', 'pkup_e', *NAME_TILES):

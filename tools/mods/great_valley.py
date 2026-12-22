@@ -193,8 +193,9 @@ def install_kit(game, assets):
     struct.pack_into('<H', head, 22, len(palettes))
     payload.write_bytes(body)
     header.write_bytes(head)
-    for kind in ('po_e', 'mgu_tu', 'pkup_e'):
-        register_png(assets / 'Emblems' / (kind+'.png'), DATA / 'pic2d/team' / kind, f'{kind}{TEAM:08}.png')
+    register_png(assets / 'Emblems/po_e.png', DATA / 'pic2d/team/po_e', f'po_e{TEAM:08}.png')
+    from shroud_kit import sync_valley_badges
+    sync_valley_badges()
 
 
 def squad(game):
