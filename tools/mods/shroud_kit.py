@@ -226,16 +226,18 @@ def source_label(kind, team):
         return original.copy()
 
 
-def nameplate(kind, tiles):
+def nameplate(kind, tiles, badge=None, remap=None):
     template = source_label(kind, 32)
     image = Image.new('P', template.size)
     image.putpalette(template.getpalette())
     if kind == 'po_s':
-        badge = source_label('mgu_tu', GREAT_VALLEY) if tiles == GREAT_VALLEY_TILES[kind] else crest(32)
         palette = template.getpalette()
         if tiles == GREAT_VALLEY_TILES[kind]:
+            badge = source_label('mgu_tu', GREAT_VALLEY)
             remap = [0, 1, 2, 3, 2, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 9]
-        else:
+        elif remap is None:
+            if badge is None:
+                badge = crest(32)
             remap = [0, 1, 2, 3, 4, 5, 6, 7, 8, 2, 9, 10, 11, 8, 12, 8]
         for dest in range(2, 13):
             src = remap.index(dest)
@@ -267,7 +269,7 @@ def nameplate(kind, tiles):
             background = 2 if kind == 'pkup_t' else 0
             mask = tile.point([0 if c == background else 255 for c in range(256)], 'L')
             image.paste(tile, (x, top), mask)
-    team = GREAT_VALLEY if tiles == GREAT_VALLEY_TILES[kind] else 669
+    team = GREAT_VALLEY if tiles == GREAT_VALLEY_TILES[kind] else 669 if tiles == NAME_TILES[kind] else None
     for left, top, right, bottom, color in OUTLINES.get((team, kind), ()):
         image.paste(color, (left, top, right, bottom))
     return image
@@ -310,7 +312,13 @@ def uniform(variant):
     pixels = badge.tobytes()
     start = model['texData'] + model['textures']['sch00']['offset']
     data[start:start+128] = bytes(a | b << 4 for a, b in zip(pixels[::2], pixels[1::2]))
-    code = 5300 + variant
+    register_texture(5300 + variant, data)
+    slots = (0,1,2,3,4,5,6,7,10,13,15) if keeper else (6,8,10,12,15,3,4,5,2,1,0)
+    return ' '.join(shirt[i] for i in slots)
+
+
+def register_texture(code, data):
+    folder = DATA / 'model/char/ptb'
     path = folder / f'ptb{code:06}.nsbtx'
     path.write_bytes(data)
     manifest = folder / 'pack.json'
@@ -320,11 +328,15 @@ def uniform(variant):
         assert before in contents
         entry = '        {"code": %d, "file": "%s"},\n' % (code, path.name)
         manifest.write_text(contents.replace(before, entry + before))
-    slots = (0,1,2,3,4,5,6,7,10,13,15) if keeper else (6,8,10,12,15,3,4,5,2,1,0)
-    return ' '.join(shirt[i] for i in slots)
 
 
 def install_kit(game, team, wear_no):
+    with tempfile.TemporaryDirectory() as temp:
+        graphics(Path(temp), team)
+    install_uniforms(game, wear_no, 53, uniform)
+
+
+def install_uniforms(game, wear_no, number, make_uniform):
     header = DATA / 'face2d/ppu.pkh'
     payload = DATA / 'face2d/ppu.pkb'
     index = header.read_bytes()
@@ -332,13 +344,12 @@ def install_kit(game, team, wear_no):
     keys = struct.unpack_from(f'<{count}I', index, 48)
     palettes = dict(zip(keys, struct.iter_unpack('32s', payload.read_bytes()), strict=True))
     wear = game.doc('wearset.json')['entries']
-    assert len(wear) == wear_no or wear[wear_no]['teamNo'] == 53
+    assert len(wear) == wear_no or wear[wear_no]['teamNo'] == number
     folder = DATA / 'face2d/fab'
     with tempfile.TemporaryDirectory() as temp:
-        graphics(Path(temp), team)
         for variant in range(1, 5):
-            code = 5300 + variant
-            palette = uniform(variant)
+            code = number * 100 + variant
+            palette = make_uniform(variant)
             source, = palettes[5100 + variant]
             palettes[code] = (source[:2] + colors(palette) + source[24:],)
             if variant <= 2:
@@ -349,12 +360,12 @@ def install_kit(game, team, wear_no):
                     struct.pack_into('>I', data, start+52, zlib.crc32(data[start:start+52]))
                     path = Path(temp) / body.name
                     path.write_bytes(data)
-                    register_png(path, folder, body.name.replace('fab51', 'fab53'))
-            row = dict(wear[560+variant], teamNo=53, palette=code, param6=code)
+                    register_png(path, folder, body.name.replace('fab51', f'fab{number}'))
+            row = dict(wear[560+variant], teamNo=number, palette=code, param6=code)
             offset = wear_no + variant - 1
             wear[offset:offset+1] = [row]
     game.save_simple('wearset.json', wear)
-    sync_sprite_palettes(range(5301, 5305))
+    sync_sprite_palettes(range(number * 100 + 1, number * 100 + 5))
     head = bytearray(index[:48] + struct.pack(f'<{len(palettes)}I', *sorted(palettes)))
     head.extend(bytes(-len(head) % 32))
     struct.pack_into('<H', head, 16, len(head))

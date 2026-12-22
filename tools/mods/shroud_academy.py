@@ -2,7 +2,7 @@
 import copy
 import struct
 
-from great_valley import DATA, GameData, items, table
+from great_valley import DATA, ROOT, GameData, items, table
 from great_valley_recruits import SHROUD, SHROUD_LEVEL, install_recruits
 
 LOGIC = DATA / 'logic'
@@ -11,7 +11,28 @@ WEAR = 569
 NAME = 'シュラウドアカデミー'
 CAPTAIN, KEEPER = SHROUD
 ROSTER = (KEEPER, 345, 367, 431, 525, 387, 401, 534, CAPTAIN, 540, 512, 327, 451, 305, 593, 487)
-MATCHES = ((700, 69, 38, 26), (701, 80, 51, 30), (702, 69, TEAM, SHROUD_LEVEL))
+ENGLAND, ENGLAND_AWAY, SHROUD_AWAY = 670, 671, 672
+ENGLAND_WEAR = 573
+ENGLAND_NAMES = {
+    3690: 'マイケル　シャコー', 2776: 'ローズ　スネルグローブ', 3668: 'スティーブン　ネベッツ',
+    1059: 'デクスター　アンビー', 2748: 'ネブ　パファー', 3862: 'ベルニナ　ナイトオイル',
+    2912: 'メアリー　アントワーヌ', 546: 'エース　アービン', 860: 'ナット　ピッカー',
+    2913: 'エドワード　バロン', 3689: 'キャロル　フェアフット', 562: 'ダレル　ジーリング',
+    307: 'ショーン　イマーゴ', 2628: 'ジェリー　ベイトマン', 1050: 'オースティン　テイサス',
+    2900: 'ウィル　キルモン',
+}
+ENGLAND_SCOUTS = tuple(ENGLAND_NAMES)
+MATCHES = {
+    21: (700, 69, 38, 26),
+    22: (701, 80, 51, 30),
+    26: (703, 79, ENGLAND, 32),
+    23: (702, 69, TEAM, SHROUD_LEVEL),
+    27: (704, 79, ENGLAND_AWAY, 99),
+    28: (705, 69, SHROUD_AWAY, 99),
+}
+# Retain the original save slots for Shroud's recruitment flag and both rewards.
+PATH = ((0, 30, 28), (21, 81, 28), (22, 135, 28), (26, 187, 28), (23, 187, 79),
+        (24, 135, 79), (27, 81, 79), (28, 81, 128), (25, 135, 128))
 BONUS = 511
 OGRE_MATCH = 90
 DROPS = (859, 858, 857)
@@ -19,18 +40,39 @@ CLEAR_MANUALS = {860: 474, 861: 475}
 NODE = struct.Struct('<6H26s22s7h')
 
 
+def england_names():
+    def literal(text):
+        return '"' + ''.join(f'\\x{b:02x}' for b in text.encode('cp932')) + '"'
+
+    rows = []
+    for player, name in ENGLAND_NAMES.items():
+        nickname = name.split('　')[0]
+        reading = ''.join(chr(ord(c)-96) if 'ァ' <= c <= 'ヶ' else c for c in name)
+        rows.append(f'    {{ {player}, {literal(nickname)}, {literal(name)}, {literal(reading)} }},\n')
+    return ''.join(rows)
+
+
 def squad(game):
     teams = {t['code']: t for t in game.load_teams()}
-    assert TEAM not in teams or teams[TEAM]['name'] == NAME
-    team = copy.deepcopy(teams[38])
-    team.update(code=TEAM, teamNo=TEAM, name=NAME, captainUnitNo=CAPTAIN, wearNo=WEAR,
-                wearNoNext=0, teamNameNoNext=0, homeUniformFlg=1)
-    for slot, member in enumerate(team['members'], 1):
-        unit = ROSTER[slot-1] if slot <= len(ROSTER) else 0
-        member.update(unitNo=unit, rosterSlot=slot if unit else 0,
-                      uniformNo={9: 10, 10: 9}.get(slot, slot) if unit else 0,
-                      levelOffset=0, aiCmdMode=0)
-    teams[TEAM] = team
+    for code, template, name, captain, wear, roster in (
+        (TEAM, 38, NAME, CAPTAIN, WEAR, ROSTER),
+        (ENGLAND, 50, 'イングランド', 3689, ENGLAND_WEAR, ENGLAND_SCOUTS),
+    ):
+        assert code not in teams or teams[code]['name'] == name
+        team = copy.deepcopy(teams[template])
+        team.update(code=code, teamNo=code, name=name, captainUnitNo=captain, wearNo=wear,
+                    wearNoNext=0, teamNameNoNext=0, homeUniformFlg=1)
+        captain_slot = roster.index(captain) + 1
+        for slot, member in enumerate(team['members'], 1):
+            unit = roster[slot-1] if slot <= len(roster) else 0
+            number = {captain_slot: 10, 10: captain_slot}.get(slot, slot)
+            member.update(unitNo=unit, rosterSlot=slot if unit else 0,
+                          uniformNo=number if unit else 0, levelOffset=0, aiCmdMode=0)
+        teams[code] = team
+    for code, original in ((ENGLAND_AWAY, ENGLAND), (SHROUD_AWAY, TEAM)):
+        base = teams[original]
+        assert code not in teams or teams[code]['name'] == base['name']
+        teams[code] = dict(base, code=code, teamNo=code, wearNo=base['wearNo'] + 2)
     game.write('team.json', dict(game.doc('team.json'), entries=list(teams.values())))
     return teams
 
@@ -56,12 +98,12 @@ def route(game, teams):
     for row in doc['entries']:
         table.encode_record(schema, row, raw)
     assert struct.unpack_from('<HBB', raw, 23*48) == (54, 1, SHROUD_LEVEL)
-    assert all(i == 702 or struct.unpack_from('<H', raw, i*48+12)[0] != BONUS for i in range(len(raw)//48))
+    assert all(i in (702, 705) or struct.unpack_from('<H', raw, i*48+12)[0] != BONUS for i in range(len(raw)//48))
     original = (LOGIC / 'PracticeGame0F.dat').read_bytes()
     nodes = list(NODE.iter_unpack(original))
     assert all(row[0] == 65535 for row in nodes[21:])
     board = [nodes[-1]] * len(nodes)
-    board[0] = (0, 0, 30, 79, 0, 0, nodes[0][6], b'0', 0, 21, -1, -1, -1, 0, 0)
+    board[0] = (0, 0, *PATH[0][1:], 0, 0, nodes[0][6], b'0', 0, PATH[1][0], -1, -1, -1, 0, 0)
     titles = LOGIC / 'BattleRouteTitle.dat'
     labels = titles.read_bytes()
     if labels[330] == 255:
@@ -69,34 +111,35 @@ def route(game, teams):
         titles.write_bytes(labels)
     results = LOGIC / 'PracticeDataF.dat'
     data = bytearray(results.read_bytes())
-    for i, (match, template, team, level) in enumerate(MATCHES):
+    for node, (match, template, team, level) in MATCHES.items():
         start = match * 48
         assert struct.unpack_from('<H', raw, start)[0] in (0, team)
         raw[start:start+46] = raw[template*48:template*48+46]
         struct.pack_into('<HBB', raw, start, team, 1, level)
-        if team == TEAM:
+        if team in (TEAM, SHROUD_AWAY):
             struct.pack_into('<H', raw, start+12, BONUS)
             ogre_bgm, = struct.unpack_from('<H', raw, OGRE_MATCH*48+18)
             struct.pack_into('<H', raw, start+18, ogre_bgm)
-        node = 21 + i
-        name = teams[team]['name'].encode('cp932')
-        board[node] = (1, node, (81, 135, 187)[i], 79, 0, team, name, b'0', match,
-                       node-1 if i else 0, node+1, -1, -1, 0, 0)
-        offset = (197 + i) * 18
-        assert struct.unpack_from('<H', data, offset)[0] in (65535, match)
-        struct.pack_into('<HH', data, offset, match, node)
     commands = game.load_commands()
-    for i, (item, move) in enumerate(CLEAR_MANUALS.items()):
-        name = commands[move]['name'].encode('cp932')
-        slot = 24 + i
-        # The second chest stores its S-rank prize at byte 36, after the normal prize's name.
-        prize = struct.pack('<H24sH22s', 0 if i else item, 'なし'.encode('cp932') if i else name,
-                            item if i else 0, name if i else 'なし'.encode('cp932'))
-        board[slot] = (2, slot, 187 - 52*i, 128, 0, *struct.unpack('<H26s22s', prize),
-                       0, slot-1, -1 if i else 25, -1, -1, 0, 0)
-        offset = (200 + i) * 18
-        assert struct.unpack_from('<H', data, offset)[0] in (65535, 0)
-        struct.pack_into('<HH', data, offset, 0, slot)
+    for i, (slot, x, y) in enumerate(PATH[1:], 1):
+        previous = PATH[i-1][0]
+        following = PATH[i+1][0] if i+1 < len(PATH) else -1
+        if slot in MATCHES:
+            match, _, team, _ = MATCHES[slot]
+            label = (team, teams[team]['name'].encode('cp932'), b'0')
+            kind = 1
+        else:
+            match = 0
+            kind = 2
+            item = {24: 860, 25: 861}[slot]
+            name = commands[CLEAR_MANUALS[item]]['name'].encode('cp932')
+            empty = 'なし'.encode('cp932')
+            prizes = (item, name, 0, empty) if slot == 24 else (0, empty, item, name)
+            label = struct.unpack('<H26s22s', struct.pack('<H24sH22s', *prizes))
+        board[slot] = (kind, slot, x, y, 0, *label, match, previous, following, -1, -1, 0, 0)
+        offset = (176 + slot) * 18
+        assert struct.unpack_from('<H', data, offset)[0] in (65535, match)
+        struct.pack_into('<HH', data, offset, match, slot)
     results.write_bytes(data)
     (LOGIC / 'PracticeGame10F.dat').write_bytes(b''.join(NODE.pack(*row) for row in board))
     size = table.record_size(schema)
@@ -104,9 +147,12 @@ def route(game, teams):
 
 
 if __name__ == '__main__':
+    from england_kit import install_england
     from shroud_kit import install_kit
     game = GameData()
+    (ROOT / 'src/playscreen/EnglandNames.inc').write_text(england_names())
     rewards(game)
     route(game, squad(game))
     install_kit(game, TEAM, WEAR)
+    install_england(game, ENGLAND_WEAR, ENGLAND, ENGLAND_AWAY, SHROUD_AWAY)
     install_recruits()

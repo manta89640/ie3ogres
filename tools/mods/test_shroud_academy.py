@@ -6,6 +6,8 @@ from great_valley import DATA, ROOT, GameData, ieutil, sprite_palette, table
 from great_valley_recruits import (PRINCIPAL, RAIMON_STUDENT, ROUTE_QUESTION, SCOUT_EVENT, SHROUD,
                                    SHROUD_ENCOUNTERS, SHROUD_NAMES, STUDENT_QUESTION, gate_route, route_choice)
 from shroud_academy import BONUS, CAPTAIN, KEEPER, MATCHES, NAME, NODE, ROSTER, TEAM, WEAR
+from shroud_academy import ENGLAND, ENGLAND_AWAY, ENGLAND_SCOUTS, ENGLAND_WEAR, SHROUD_AWAY, england_names
+from england_kit import TILES
 from shroud_kit import GREAT_VALLEY_TILES, NAME_TILES, OUTLINES, source_label
 from skip_prologue import read_archive, ssd
 from test_great_valley_recruits import archive, packed
@@ -31,12 +33,18 @@ def test_route():
     results = list(struct.iter_unpack('<9H', packed('logic/PracticeDataF.dat').read_bytes()))
     games = (BUILT / 'logic/games.dat').read_bytes()
     teams = {row['code']: row for row in GameData().load_teams()}
-    for node, (match, _, team, level) in enumerate(MATCHES, 21):
+    order = (0, 21, 22, 26, 23, 24, 27, 28, 25)
+    assert [route[i][8] for i in order[1:]] == [700, 701, 703, 702, 0, 704, 705, 0]
+    assert len({route[i][2:4] for i in order}) == len(order)
+    for a, b in zip(order, order[1:]):
+        assert route[b][9] == a and (a == 0 or route[a][10] == b)
+        assert (route[a][2] == route[b][2]) != (route[a][3] == route[b][3])
+    for node, (match, _, team, level) in MATCHES.items():
         assert stock[node][0] == 65535
         row = route[node]
         assert row[:2] == (1, node) and row[5] == team
         assert row[6].rstrip(b'\0').decode('cp932') == teams[team]['name']
-        assert row[8:13] == (match, node-1 if node > 21 else 0, node+1, -1, -1)
+        assert row[8] == match and row[11:13] == (-1, -1)
         assert [r[1] for r in results if r[0] == match] == [node]
         assert struct.unpack_from('<HBB', games, match*48) == (team, 1, level)
     header = (BUILT / 'logic/team.pkh').read_bytes()
@@ -57,9 +65,9 @@ def test_rewards():
     game = GameData()
     games = (BUILT / 'logic/games.dat').read_bytes()
     assert games[702*48+3] == games[23*48+3] == 34
-    for match in (21, 27, 90, 431, 702):
+    for match in (21, 27, 90, 431, 702, 705):
         assert struct.unpack_from('<H', games, match*48+18) == (40,)
-    assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == BONUS] == [702]
+    assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == BONUS] == [702, 705]
     bonuses = game.doc('clbonus.json')
     schema = table.parse_schema(bonuses['schema'])
     row = table.decode_record(schema, (BUILT / 'logic/clbonus.dat').read_bytes(), BONUS * table.record_size(schema))
@@ -72,7 +80,7 @@ def test_rewards():
         assert record[:29].rstrip(b'\0').decode('cp932') == game.load_commands()[move]['name']
         assert order.count((item,)) == 1
     route = packed('logic/PracticeGame10F.dat').read_bytes()
-    for slot, prizes, links in ((24, (860, 0), (23, 25)), (25, (0, 861), (24, -1))):
+    for slot, prizes, links in ((24, (860, 0), (23, 27)), (25, (0, 861), (28, -1))):
         entry = NODE.unpack_from(route, slot * NODE.size)
         assert entry[:2] == (2, slot) and entry[9:11] == links
         assert struct.unpack_from('<H24xH', route, slot * NODE.size + 10) == prizes
@@ -120,13 +128,19 @@ def test_art():
     for kind in ('po_e', 'pkup_e', 'mgu_tu', 'po_t', 'po_n', 'po_s', 'gmdn_s', 'mgu_td', 'pkup_t'):
         root = BUILT / 'pic2d/team'
         items = dict(read_archive(root / (kind + '.pkb'), root / (kind + '.pkh')))
-        assert items[TEAM] == (root / kind / f'{kind}{TEAM:08}.pac').read_bytes()
+        for team in (TEAM, ENGLAND, ENGLAND_AWAY, SHROUD_AWAY):
+            assert items[team] == (root / kind / f'{kind}{team:08}.pac').read_bytes()
         if kind in GREAT_VALLEY_TILES:
             assert items[668] == (root / kind / f'{kind}00000668.pac').read_bytes()
+    for code, start in ((53, WEAR), (54, ENGLAND_WEAR)):
+        check_kit(code, start)
+
+
+def check_kit(number, start):
     palettes = portrait_palettes()
     minis = sprites('ppb')
     wear = GameData().doc('wearset.json')['entries']
-    for folder, kind, pattern in (('model/char', 'ptb', 'ptb0053*.nsbtx'), ('face2d', 'fab', 'fab53*.png')):
+    for folder, kind, pattern in (('model/char', 'ptb', f'ptb00{number}*.nsbtx'), ('face2d', 'fab', f'fab{number}*.png')):
         path = BUILT / folder / kind
         files = dict(read_archive(path.with_suffix('.pkb'), path.with_suffix('.pkh')))
         sources = list((DATA / folder / kind).glob(pattern))
@@ -135,15 +149,67 @@ def test_art():
             expected = source if kind == 'ptb' else path / (source.stem + '.pac')
             assert files[int(source.stem[3:])] == expected.read_bytes()
     for i in range(4):
-        code = 5301 + i
-        row = wear[WEAR+i]
+        code = number*100 + 1 + i
+        row = wear[start+i]
         assert row['teamNo'] * 100 + row['param9'] == row['palette'] == row['param6'] == code
         assert row['type'] == 1+i%2
-        assert indices(texture(code), 'sch00') != indices(texture(code-200), 'sch00')
+        assert indices(texture(code), 'sch00') != indices(texture(5101+i), 'sch00')
         mini = minis[zlib.crc32(f'ppb{code}.plt'.encode())]
         assert struct.unpack_from('<11H', mini, 4) == sprite_palette(code)
         if i < 2:
-            check_portraits(code-200, code, palettes[code])
+            check_portraits(5101+i, code, palettes[code])
+
+
+def test_england():
+    game = GameData()
+    teams = {row['code']: row for row in game.load_teams()}
+    assert (ROOT / 'src/playscreen/EnglandNames.inc').read_text() == england_names()
+    assert len(set(ENGLAND_SCOUTS)) == 16
+    assert not set(ENGLAND_SCOUTS).intersection(m['unitNo'] for m in teams[50]['members'])
+    positions = {p['unitNo']: p['position'] for p in game.load_players()}
+    assert [positions[i] for i in ENGLAND_SCOUTS[:11]] == [1] + [2]*4 + [3]*4 + [4]*2
+    header = (BUILT / 'logic/team.pkh').read_bytes()
+    count, = struct.unpack_from('<H', header, 22)
+    keys = struct.unpack_from(f'<{count}I', header, 48)
+    packed_teams = (BUILT / 'logic/team.pkb').read_bytes()
+    for team in (ENGLAND, ENGLAND_AWAY, SHROUD_AWAY):
+        start = keys.index(team)*352
+        squad = teams[team]
+        assert struct.unpack_from('<H4xH6xH', packed_teams, start+32) == (
+            team, squad['wearNo'], squad['captainUnitNo'])
+        assert tuple(struct.unpack_from('<H', packed_teams, start+64+8*i)[0] for i in range(16)) == (
+            ROSTER if team == SHROUD_AWAY else ENGLAND_SCOUTS)
+        assert all(m['levelOffset'] == 0 for m in squad['members'])
+    assert teams[ENGLAND]['name'] == 'イングランド'
+    assert {2912, 2913, 3668, 3689, 3690, 3862, 2776} <= set(ENGLAND_SCOUTS[:11])
+    assert not {2908, 2909, 2538, 2744, 3823}.intersection(ENGLAND_SCOUTS)
+    assert tuple(m['unitNo'] for m in teams[ENGLAND]['members'][:16]) == ENGLAND_SCOUTS
+    wear = game.doc('wearset.json')['entries']
+    for team, away in ((ENGLAND, ENGLAND_AWAY), (TEAM, SHROUD_AWAY)):
+        assert teams[away]['members'] == teams[team]['members']
+        assert teams[away]['wearNo'] == teams[team]['wearNo'] + 2
+        for entry, expected in ((team, [1, 2]), (away, [3, 4])):
+            start = teams[entry]['wearNo']
+            assert [row['kind'] for row in wear[start:start+2]] == expected
+        for kind in ('po_e', 'mgu_tu', 'pkup_e'):
+            original = source_label(kind, team)
+            alternate = source_label(kind, away)
+            assert list(map(bool, original.tobytes())) == list(map(bool, alternate.tobytes()))
+            assert original.getpalette() != alternate.getpalette()
+    for code in (5401, 5403):
+        assert indices(texture(code), 'uni00') != indices(texture(5101), 'uni00')
+    for kind, tiles in TILES.items():
+        ink = {'pkup_t': 4, 'gmdn_s': 14}.get(kind, 15)
+        expected = set()
+        for donor, left, top, right, bottom, x in tiles:
+            original = source_label(kind, donor)
+            expected.update((x+col-left, y) for col in range(left, right) for y in range(top, bottom)
+                            if original.getpixel((col, y)) == ink)
+        for team in (ENGLAND, ENGLAND_AWAY):
+            image = source_label(kind, team)
+            actual = {(x, y) for x in range(image.width) for y in range(2 if kind == 'pkup_t' else 0, image.height)
+                      if image.getpixel((x, y)) == ink}
+            assert actual == expected, (kind, actual ^ expected)
 
 
 def test_scouts():
@@ -180,5 +246,6 @@ if __name__ == '__main__':
     test_rewards()
     test_lettering()
     test_art()
+    test_england()
     test_scouts()
     print('Shroud Academy checks passed')

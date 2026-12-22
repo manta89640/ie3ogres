@@ -243,6 +243,9 @@ po_s_png_files = files(
     'po_s00000667.png',
     'po_s00000668.png',
     'po_s00000669.png',
+    'po_s00000670.png',
+    'po_s00000671.png',
+    'po_s00000672.png',
 )
 
 po_s_pac_files = []

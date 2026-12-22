@@ -224,6 +224,9 @@ mgu_td_png_files = files(
     'mgu_td00000667.png',
     'mgu_td00000668.png',
     'mgu_td00000669.png',
+    'mgu_td00000670.png',
+    'mgu_td00000671.png',
+    'mgu_td00000672.png',
 )
 
 mgu_td_pac_files = []

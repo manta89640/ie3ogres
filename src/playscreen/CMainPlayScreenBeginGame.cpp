@@ -128,6 +128,65 @@ void CMainPlayScreenBeginGame::loadResources(void)
     gLogicThink.loadFieldTexture(&this->files[2]);
 }
 
+static void equipEnglandMove(u16 player, u16 move, u16 firstPartner = 0, u16 secondPartner = 0)
+{
+    Unit *unit = gActiveUnitMan->findUnitByNo(player | 0x8000);
+    if (unit) {
+        int slot = unit->getSpCmd(4) ? 5 : 4;
+        if (unit->setExtraSpCmd(slot, move, FALSE)) {
+            unit->setSpCmdPartners(slot, firstPartner, secondPartner);
+        }
+    }
+}
+
+static void equipEnglandSquad(u16 team)
+{
+    enum { England = 670, EnglandRematch = 671 };
+    if (team != England && team != EnglandRematch) {
+        return;
+    }
+    static const struct EnglandName {
+        u16 player;
+        char nickname[16];
+        char fullname[28];
+        char reading[32];
+    } names[] = {
+#include "EnglandNames.inc"
+    };
+    for (unsigned i = 0; i < sizeof(names) / sizeof(names[0]); ++i) {
+        const EnglandName &name = names[i];
+        Unit *unit = gActiveUnitMan->findUnitByNo(name.player | 0x8000);
+        if (unit) {
+            MI_CpuCopy8(name.nickname, unit->base.nickname, sizeof(name.nickname));
+            MI_CpuCopy8(name.fullname, unit->base.fullname, sizeof(name.fullname));
+            MI_CpuCopy8(name.reading, unit->base.furiganaName, sizeof(name.reading));
+        }
+    }
+    enum {
+        Excalibur = 233, PaladinStrike = 250, Galatyn = 435, Raion = 468, DarkLegacy = 470,
+        CastleWall = 482, KaenIppitsu = 483, KouteiPenguinR = 484, AbbeyRoad = 485,
+        CrownHead = 494, TempestBreak = 496
+    };
+    enum {
+        Shako = 3690, Nevets = 3668, Ambie = 1059, Nightoil = 3862, Antoine = 2912,
+        Irvin = 546, Picker = 860, Baron = 2913, Fairfoot = 3689
+    };
+    equipEnglandMove(Shako, Galatyn);
+    equipEnglandMove(Nevets, CastleWall);
+    equipEnglandMove(Ambie, CastleWall);
+    equipEnglandMove(Nightoil, Raion);
+    equipEnglandMove(Antoine, AbbeyRoad, Nightoil, Irvin);
+    equipEnglandMove(Irvin, PaladinStrike);
+    equipEnglandMove(Picker, KaenIppitsu);
+    equipEnglandMove(Baron, KouteiPenguinR, Picker);
+    equipEnglandMove(Fairfoot, Excalibur);
+    if (team == EnglandRematch) {
+        equipEnglandMove(Baron, DarkLegacy);
+        equipEnglandMove(Picker, CrownHead);
+        equipEnglandMove(Fairfoot, TempestBreak, Baron, Picker);
+    }
+}
+
 void CMainPlayScreenBeginGame::initOpponentTeam(void)
 {
     int matchType = gLogicThink.getMatchType();
@@ -135,6 +194,7 @@ void CMainPlayScreenBeginGame::initOpponentTeam(void)
     gLogicThink.initTeamFormation(1, 1, 1);
     if (!IsWirelessBattle()) {
         gLogicThink.initAwayTeamUnits();
+        equipEnglandSquad(gLogicThink.getTeamInfo(1)->tir.teamNo);
     } else {
         gLogicThink.setupMiniTeamMembers(1, 4);
         gLogicThink.setupMiniTeamPositions(1, 4);

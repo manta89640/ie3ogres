@@ -32,7 +32,7 @@ void BuildPracticePath(char *outPath, const char *name, int index, BOOL withVers
 
     if (index == 0 && strcmp(name, "Game") == 0 && GetPracticeTitleIndex() == 10) {
         st_save_match_result &route = gGameData.saveGameData.matchResultData[0];
-        route.gameOK[0] |= (1 << 21) | (1 << 22) | (1 << 23) | (1 << 24) | (1 << 25);
+        route.gameOK[0] |= 0xffu << 21;
         index = 10;
     }
 
