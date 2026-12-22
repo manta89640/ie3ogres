@@ -541,65 +541,20 @@ void CSubPlayScreenPremiumUnit::addPortraitElements(int bodySlot, int x, int y)
     }
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_propagation off
 void CSubPlayScreenPremiumUnit::addTileSliceToBg0(int fileIdx, int palette, int sliceIdx, int x, int y, int w, int h)
 {
-    int sliceSize = sliceIdx * w * h;
+    int sliceOffset = sliceIdx * w * h;
     SBgPacHeader *pac = (SBgPacHeader *)this->files[fileIdx].data;
     if (pac == NULL) {
         return;
     }
 
-    u16 *scr = (u16 *)((u8 *)pac + pac->screenOffset);
-    gBgMenuManager.addStatic(ENGINE_SUB, 0, 0, 1, 1, (s8)x, (s8)y, (u8)w, (u8)h, (u8)palette, scr + sliceSize);
+    u16 *screen = (u16 *)((u8 *)pac + pac->screenOffset);
+    gBgMenuManager.addStatic(ENGINE_SUB, 0, 0, 1, 1, (s8)x, (s8)y, (u8)w, (u8)h, (u8)palette, screen + sliceOffset);
 }
-#else
-extern "C" {
-void _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv(void);
-}
-asm void CSubPlayScreenPremiumUnit::addTileSliceToBg0(int fileIdx, int palette, int sliceIdx, int x, int y, int w, int h)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    sub sp, sp, #0x20
-    ldr lr, [sp, #0x38]
-    mov r4, #0xc
-    mul r5, r3, lr
-    mla r3, r1, r4, r0
-    ldr r0, [sp, #0x3c]
-    ldr r12, [r3, #0x38]
-    mul r4, r0, r5
-    cmp r12, #0
-    addeq sp, sp, #0x20
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    ldr r6, [r12, #0xc]
-    ldr r3, [sp, #0x30]
-    ldr r5, [sp, #0x34]
-    mov r1, #1
-    str r1, [sp]
-    mov r3, r3, lsl #0x18
-    mov r5, r5, lsl #0x18
-    add r12, r12, r6
-    and r6, r2, #0xff
-    mov r2, #0
-    str r1, [sp, #4]
-    mov r3, r3, asr #0x18
-    str r3, [sp, #8]
-    mov r3, r5, asr #0x18
-    str r3, [sp, #0xc]
-    and r3, lr, #0xff
-    str r3, [sp, #0x10]
-    and r0, r0, #0xff
-    str r0, [sp, #0x14]
-    ldr r0, =gBgMenuManager
-    mov r3, r2
-    str r6, [sp, #0x18]
-    add r4, r12, r4, lsl #1
-    str r4, [sp, #0x1c]
-    bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
-    add sp, sp, #0x20
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
+#pragma pop
 
 #ifdef NONMATCHING
 void CSubPlayScreenPremiumUnit::addNameElement(int slot)
@@ -620,6 +575,9 @@ void CSubPlayScreenPremiumUnit::addNameElement(int slot)
     }
 }
 #else
+extern "C" {
+void _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv(void);
+}
 asm void CSubPlayScreenPremiumUnit::addNameElement(int slot)
 {
     stmfd sp!, {r4, lr}
@@ -1230,7 +1188,8 @@ u32 CSubPlayScreenPremiumUnit::loadTextBoxBg1Char(int slot, u32 charOffset)
     return charOffset;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_propagation off
 void CSubPlayScreenPremiumUnit::setupBg0Pac(int fileIdx, int palette, int *tileOffset, u32 *charOffset)
 {
     void *pac = this->files[fileIdx].data;
@@ -1242,43 +1201,10 @@ void CSubPlayScreenPremiumUnit::setupBg0Pac(int fileIdx, int palette, int *tileO
     *charOffset = Graphics::LoadBGXCharSub(0, this->files[fileIdx].data, *charOffset);
     Graphics::LoadTempPaletteFromPac(pac, ENGINE_SUB, palette);
 }
-#else
-extern "C" {
-void _ZN8Graphics11SetupScreenEPvii(void);
-void _ZN8Graphics14LoadBGXCharSubEiPvm(void);
-void _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti(void);
-}
-asm void CSubPlayScreenPremiumUnit::setupBg0Pac(int fileIdx, int palette, int *tileOffset, u32 *charOffset)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    mov r12, #0xc
-    mul r5, r1, r12
-    add r4, r0, #0x38
-    ldr r6, [r4, r5]
-    ldr r7, [sp, #0x20]
-    mov r9, r2
-    mov r8, r3
-    cmp r6, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    ldr r1, [r8]
-    mov r0, r6
-    add r1, r1, #1
-    bl _ZN8Graphics11SetupScreenEPvii
-    str r0, [r8]
-    ldr r1, [r4, r5]
-    ldr r2, [r7]
-    mov r0, #0
-    bl _ZN8Graphics14LoadBGXCharSubEiPvm
-    str r0, [r7]
-    mov r0, r6
-    mov r2, r9
-    mov r1, #1
-    bl _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-}
-#endif
+#pragma pop
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_propagation off
 void CSubPlayScreenPremiumUnit::setupBg2Pac(int fileIdx, int extPlttSlot, int *tileOffset, u32 *charOffset)
 {
     SBgPacHeader *pac = (SBgPacHeader *)this->files[fileIdx].data;
@@ -1293,41 +1219,8 @@ void CSubPlayScreenPremiumUnit::setupBg2Pac(int fileIdx, int extPlttSlot, int *t
     GXS_LoadBGExtPltt((u8 *)pac + pac->plttOffs, 0x4000 + (extPlttSlot << 9), pac->plttSize);
     GXS_EndLoadBGExtPltt();
 }
-#else
-asm void CSubPlayScreenPremiumUnit::setupBg2Pac(int fileIdx, int extPlttSlot, int *tileOffset, u32 *charOffset)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    mov r4, #0xc
-    mul r6, r1, r4
-    add r5, r0, #0x38
-    ldr r7, [r5, r6]
-    ldr r8, [sp, #0x20]
-    mov r4, r2
-    mov r9, r3
-    cmp r7, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    ldr r1, [r9]
-    mov r0, r7
-    add r1, r1, #1
-    bl _ZN8Graphics11SetupScreenEPvii
-    str r0, [r9]
-    ldr r1, [r5, r6]
-    ldr r2, [r8]
-    mov r0, #2
-    bl _ZN8Graphics14LoadBGXCharSubEiPvm
-    str r0, [r8]
-    bl GXS_BeginLoadBGExtPltt
-    mov r1, r4, lsl #9
-    ldmib r7, {r0, r2}
-    add r0, r7, r0
-    add r1, r1, #0x4000
-    bl GXS_LoadBGExtPltt
-    bl GXS_EndLoadBGExtPltt
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-}
-#endif
+#pragma pop
 
-#ifdef NONMATCHING
 void CSubPlayScreenPremiumUnit::uploadGraphics(void)
 {
     int bg0Tile;
@@ -1373,127 +1266,7 @@ void CSubPlayScreenPremiumUnit::uploadGraphics(void)
     this->setupBg0Pac(15, 6, &bg0Tile, &bg0Char);
     Graphics::LoadBGPaletteSub();
 }
-#else
-extern "C" {
-void _ZN25CSubPlayScreenPremiumUnit11setupBg2PacEiiPiPm(void);
-void _ZN25CSubPlayScreenPremiumUnit18setupTextBoxScreenEii(void);
-void _ZN25CSubPlayScreenPremiumUnit18loadTextBoxBg1CharEim(void);
-void _ZN8Graphics15LoadTempPaletteEP10GXBGPltt1612EngineSelecti(void);
-void _ZN25CSubPlayScreenPremiumUnit11setupBg0PacEiiPiPm(void);
-void _ZN8Graphics16LoadBGPaletteSubEv(void);
-}
-asm void CSubPlayScreenPremiumUnit::uploadGraphics(void)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x14
-    mov r6, #0
-    add r4, sp, #0xc
-    mov r8, #0x40
-    mov r5, #1
-    add r7, sp, #4
-    mov r10, r0
-    mov r1, r5
-    mov r2, r6
-    mov r3, r4
-    str r6, [sp, #0xc]
-    str r8, [sp, #4]
-    str r7, [sp]
-    bl _ZN25CSubPlayScreenPremiumUnit11setupBg2PacEiiPiPm
-    mov r0, r10
-    mov r2, r5
-    mov r3, r4
-    mov r1, #0xa
-    str r7, [sp]
-    bl _ZN25CSubPlayScreenPremiumUnit11setupBg2PacEiiPiPm
-    bl G2S_GetBG1CharPtr
-    mov r4, #0x20
-    mov r1, r0
-    mov r0, r6
-    mov r2, r4
-    bl MIi_CpuClearFast
-    bl G2S_GetBG1CharPtr
-    mov r1, r4
-    bl DC_FlushRange
-    bl G2S_GetBG0CharPtr
-    mov r1, r0
-    mov r0, r6
-    mov r2, r4
-    bl MIi_CpuClearFast
-    bl G2S_GetBG0CharPtr
-    mov r1, r4
-    bl DC_FlushRange
-    mov r0, r10
-    mov r1, r6
-    mov r2, r6
-    str r6, [sp, #0x10]
-    str r4, [sp, #8]
-    bl _ZN25CSubPlayScreenPremiumUnit18setupTextBoxScreenEii
-    mov r2, r4
-    mov r4, r0
-    mov r0, r10
-    mov r1, r6
-    bl _ZN25CSubPlayScreenPremiumUnit18loadTextBoxBg1CharEim
-    mov r2, r4
-    mov r4, r0
-    mov r0, r10
-    mov r1, r5
-    bl _ZN25CSubPlayScreenPremiumUnit18setupTextBoxScreenEii
-    mov r8, r0
-    mov r1, r5
-    mov r2, r4
-    mov r0, r10
-    bl _ZN25CSubPlayScreenPremiumUnit18loadTextBoxBg1CharEim
-    mov r9, r0
-    mov r11, r5
-    mov r4, #0xc
-_021263D0:
-    mla r7, r6, r4, r10
-    ldr r0, [r7, #0xf8]
-    cmp r0, #0
-    beq _02126404
-    add r1, r8, #1
-    add r2, r6, #7
-    bl _ZN8Graphics11SetupScreenEPvii
-    mov r8, r0
-    ldr r1, [r7, #0xf8]
-    mov r0, r5
-    mov r2, r9
-    bl _ZN8Graphics14LoadBGXCharSubEiPvm
-    mov r9, r0
-_02126404:
-    ldr r0, [r7, #0x110]
-    cmp r0, #0
-    beq _0212641C
-    mov r1, r11
-    add r2, r6, #7
-    bl _ZN8Graphics15LoadTempPaletteEP10GXBGPltt1612EngineSelecti
-_0212641C:
-    add r6, r6, #1
-    cmp r6, #2
-    blt _021263D0
-    ldr r6, =gPremiumUnitBg0PacTable
-    add r5, sp, #8
-    add r4, sp, #0x10
-_02126434:
-    mov r0, r10
-    mov r3, r4
-    ldmia r6, {r1, r2}
-    str r5, [sp]
-    bl _ZN25CSubPlayScreenPremiumUnit11setupBg0PacEiiPiPm
-    ldr r0, [r6, #8]!
-    cmp r0, #0
-    bne _02126434
-    mov r0, r10
-    mov r3, r4
-    mov r1, #0xf
-    mov r2, #6
-    str r5, [sp]
-    bl _ZN25CSubPlayScreenPremiumUnit11setupBg0PacEiiPiPm
-    bl _ZN8Graphics16LoadBGPaletteSubEv
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
+
 
 void CSubPlayScreenPremiumUnit::init(void)
 {
