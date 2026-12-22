@@ -21,7 +21,7 @@ void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame18allocEncountRecordEv(void);
 void _ZN9CUtilGame14resetMatchSlotEv(void);
 void _ZN9CUtilGame23areUnitsFacingEachOtherEii(void);
-void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i(void);
+void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i(void);
 void _Z23SetEncountAttackerPowerPvi(void);
 void _Z23SetEncountDefenderPowerPvi(void);
 void _ZN9CUtilGame20resetPassTargetStateEv(void);
@@ -262,8 +262,8 @@ void CUtilGame::startEncountBattle(int attackerIdx, int defenderIdx)
 
     Unit *atkUnit = GetUnit(rec->attackerIds[0]);
     Unit *defUnit = GetUnit(rec->defenderIds[0]);
-    SetEncountAttackerPower(rec, calcUnitCommandBasePower(atkUnit, NULL, 1, 0, 1, defUnit, 0));
-    SetEncountDefenderPower(rec, calcUnitCommandBasePower(defUnit, NULL, 3, 0, 1, atkUnit, 0));
+    SetEncountAttackerPower(rec, calcUnitCommandBasePower(atkUnit, 0, 1, 0, 1, defUnit, 0));
+    SetEncountDefenderPower(rec, calcUnitCommandBasePower(defUnit, 0, 3, 0, 1, atkUnit, 0));
     rec->resultType = 0;
     resetPassTargetState();
     setMatchPlayState(1);
@@ -550,7 +550,7 @@ fill_cond:
     mov r2, r6
     mov r3, r4
     str r6, [sp, #0xc]
-    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
     mov r1, r0
     mov r0, r10
     bl _Z23SetEncountAttackerPowerPvi
@@ -561,7 +561,7 @@ fill_cond:
     mov r2, r6
     mov r3, #3
     str r6, [sp, #0xc]
-    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
     mov r1, r0
     mov r0, r10
     bl _Z23SetEncountDefenderPowerPvi

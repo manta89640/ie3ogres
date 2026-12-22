@@ -269,7 +269,7 @@ void _ZN9CUtilGame23refreshMatchDistanceMapEv(void);
 void _ZN9CUtilGame23resetSetPieceTimerStateEv(void);
 void _ZN9CUtilGame23updateOpenPlayUnitThinkEv(void);
 void _ZN9CUtilGame24assignUnitLooseBallChaseEP4Unit(void);
-void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i(void);
+void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i(void);
 void _ZN9CUtilGame24calcUnitSprintSpeedBonusEP4Unit(void);
 void _ZN9CUtilGame24getAntiShootRecordBeforeEi(void);
 void _ZN9CUtilGame24isPkKeeperGuaranteedSaveEi(void);
@@ -1494,7 +1494,7 @@ L__ZN9CUtilGame24applyEncountSupportBuffsEP4UnitS1_Pv__02149DAC:
     str r11, [sp, #0xc]
     mov r3, #0xb
     moveq r7, r4
-    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
     str r11, [sp]
     str r11, [sp, #4]
     mov r4, r0
@@ -1504,7 +1504,7 @@ L__ZN9CUtilGame24applyEncountSupportBuffsEP4UnitS1_Pv__02149DAC:
     mov r2, r11
     mov r3, #0xc
     str r11, [sp, #0xc]
-    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
     mov r10, r0
     mov r0, r5
     mov r1, r4
@@ -1574,7 +1574,7 @@ extern "C" asm void _ZN9CUtilGame17onLooseBallCaughtEP4Unit(void)
     mov r0, r7
     mov r3, #0xd
     moveq r4, #2
-    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
     mov r10, r0
     mov r0, r7
     bl _ZN9CUtilGame23getCurrentEncountRecordEv

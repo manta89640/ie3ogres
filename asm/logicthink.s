@@ -5739,7 +5739,7 @@ FUN_0204e79c: ; 0x0204E79C
 	mov r8, r3
 	ldr r4, [sp, #0xf0]
 	mov r5, #0
-	bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
+	bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
 	mov r0, r5
 _0204E7C4:
 	cmp r8, #0
@@ -7192,13 +7192,13 @@ _0204FB18: .word gRouteBattleStats
 _0204FB1C: .word 0x91A2B3C5
 	arm_func_end FUN_0204f888
 
-	arm_func_start _ZN11CLogicThink17updateUnitStaminaEP4Unit
-_ZN11CLogicThink17updateUnitStaminaEP4Unit: ; 0x0204FB20
+	arm_func_start _ZN11CLogicThink16getUnitMatchDataEP4Unit
+_ZN11CLogicThink16getUnitMatchDataEP4Unit: ; 0x0204FB20
 	ldr r2, [r0, #0x820]
 	cmp r2, #0
 	moveq r0, #0
 	bxeq lr
-	ldr r0, _0204FB54 ; 0x02099EF0
+	ldr r0, unitMatchDataUtilGame ; 0x02099EF0
 	ldr r0, [r0]
 	cmp r0, #0
 	moveq r0, #0
@@ -7207,8 +7207,8 @@ _ZN11CLogicThink17updateUnitStaminaEP4Unit: ; 0x0204FB20
 	mov r0, #0x44
 	smlabb r0, r1, r0, r2
 	bx lr
-_0204FB54: .word gUtilGame
-	arm_func_end _ZN11CLogicThink17updateUnitStaminaEP4Unit
+unitMatchDataUtilGame: .word gUtilGame
+	arm_func_end _ZN11CLogicThink16getUnitMatchDataEP4Unit
 
 	arm_func_start FUN_0204fb58
 FUN_0204fb58: ; 0x0204FB58

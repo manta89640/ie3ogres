@@ -138,6 +138,13 @@ struct SUnitLearnCmd {
     u8 level;
 };
 
+struct SUnitMatchData {
+    u8 matchState[0x1F];
+    u8 modifiedStat;
+    u8 statPercent;
+    u8 matchStateTail[0x23];
+};
+
 struct SUnitStatData {
     u8 rawStats[0x2C];
     SUnitLearnCmd learnCmd[4];
@@ -194,6 +201,7 @@ public:
     u8 findUnusedUniformNo(int teamIdx, BOOL useCached);
     int sortUnitIdList(u16 *unitIds, int count, int sortMode, BOOL ascending);
     BOOL getUnitBase(u16 unitNo, st_unit_base *out);
+    SUnitMatchData *getUnitMatchData(Unit *unit);
     BOOL getUnitStatData(u16 unitNo, SUnitStatData *out);
     void setUnitLevel(Unit *unit, int level, BOOL showMessage);
     int getUnitParam(Unit *unit, int param, int reserved);

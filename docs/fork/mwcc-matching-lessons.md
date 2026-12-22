@@ -708,3 +708,10 @@ CSubPlayScreenAction::updateHud selects a six-column, two-row tile map.
 Using `period * 12` made mwcc load 12 and 6 separately. The expression
 `(period * 6 << 1)` reuses the width argument and combines the row shift
 with the size of a tile in the address calculation.
+
+### Signed fixed-point products with an unsigned factor
+
+In `CUtilGame::calcUnitMoveStep`, `fx32 scale = (u16)FX_SinIdx(angle)` loads the
+sample with `ldrh`. By default MWCC lowers `FX_Mul(moveStepBonus, scale)` to
+`umull` with sign correction. With `#pragma opt_arithtransformation off` around
+the function it emits the original `smull` and rounding sequence.

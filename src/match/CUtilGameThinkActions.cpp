@@ -50,7 +50,7 @@ void _Z7GetUniti(void);
 void _ZN11CLogicThink12isMiniBattleEv(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
 void _ZN11CLogicThink17getTeamMatchStatsEi(void);
-void _ZN11CLogicThink17updateUnitStaminaEP4Unit(void);
+void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
 void _ZN11CLogicThink18getMatchRuleConfigEv(void);
 void _ZN11CLogicThink18getShootCommandIdxEP4Unit(void);
 void _ZN12CBallPhysics13getStepLengthEP9BallState(void);
@@ -1725,7 +1725,7 @@ extern "C" asm void _ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit(void)
     bl _Z7GetUniti
     ldr r0, =gLogicThink
     mov r1, r6
-    bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
+    bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
     ldr r1, [r6, #0x88]
     mov r5, #0
     str r5, [r1, #0x14]
@@ -2007,11 +2007,11 @@ extern "C" asm void _ZN9CUtilGame23updateUnitFormationStepEP4Unit(void)
     mov r0, r4
     mov r9, r1
     mov r7, r3
-    bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
+    bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
     mov r5, r0
     mov r0, r4
     mov r1, r8
-    bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
+    bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
     ldmia r5, {r2, r4}
     ldmia r0, {r1, r3}
     sub r1, r2, r1

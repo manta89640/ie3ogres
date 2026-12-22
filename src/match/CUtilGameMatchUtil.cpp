@@ -1033,9 +1033,9 @@ void CUtilGame::consumeUnitStamina(int costType, Unit *unit, const void *arg)
     }
     s16 cost;
     if (costType != 0x17) {
-        int guts = getUnitEffectiveStat(7, unit);
-        fx32 gutsFx = FX32_CONST(guts);
-        fx32 factor = FX_Mul(gutsFx, -14) + 14 + FX32_ONE;
+        int luck = getUnitEffectiveStat(7, unit);
+        fx32 luckFx = FX32_CONST(luck);
+        fx32 factor = FX_Mul(luckFx, -14) + 14 + FX32_ONE;
         fx32 costFx = FX_Mul(FX32_CONST(baseCost), factor);
         cost = (s16)((costFx + FX32_HALF) / FX32_ONE);
     }

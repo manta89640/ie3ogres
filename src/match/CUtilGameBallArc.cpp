@@ -1000,7 +1000,7 @@ fx32 CUtilGame::calcPassErrorRadius(Unit *unit, fx32 dist, int groundType)
     }
     int err = (int)Random::RandB((u32)maxRand) + ((s16)unit->thinkState->moveTimer >> 1);
     int powerType = isBallBounceableGround(groundType) ? 0x0E : 0x0F;
-    int power = calcUnitCommandBasePower(unit, NULL, powerType, 0, 0, NULL, 0);
+    int power = calcUnitCommandBasePower(unit, 0, powerType, 0, 0, NULL, 0);
     int reduction = (power >= 0) ? ((power * 0x52) >> 12) : 0;
     err -= reduction;
     if (err < 0) {

@@ -70,7 +70,7 @@ void _ZN9CUtilGame23finalizeBallPhysicsStepEP9BallState(void);
 void _ZN9CUtilGame23findNearestUnitMatchingEllmiiii(void);
 void _ZN9CUtilGame23handleBallPostCollisionEP9BallStatePlS2_h(void);
 void _ZN9CUtilGame23handleBallWallCollisionEP9BallStatePlS2_ihh(void);
-void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i(void);
+void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i(void);
 void _ZN9CUtilGame24findNearestUnitToBallPosEP9BallStatePl(void);
 void _ZN9CUtilGame25getCurrentAntiShootRecordEv(void);
 void _ZN9CUtilGame25triggerShootChainCutsceneEiiiii(void);
@@ -811,7 +811,7 @@ pickup_L31:
     mov r2, r10
     str r10, [sp, #0xc]
     mov r3, #0x1c
-    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
     mov r1, r0
     ldr r0, [r9, #0x1c]
     bl _ZN11ShootRecord14setKeeperPowerEi

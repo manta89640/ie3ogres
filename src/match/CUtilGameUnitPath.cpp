@@ -14,7 +14,7 @@ void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _Z18CalcStepAngleDeltaP8FieldPosS0_t(void);
 void _Z18ClampAngleDiffStepPttt(void);
 void _Z16IsUnitBallHolderP4Unit(void);
-void _ZN11CLogicThink17updateUnitStaminaEP4Unit(void);
+void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
 void _ZN9CUtilGame23onSetPieceBallActivatedEv(void);
 void _ZN9CUtilGame21calcUnitTurnStepAngleEP4Unitt(void);
 void _ZN9CUtilGame19shouldUnitChaseBallEi(void);
@@ -426,7 +426,7 @@ asm void CUtilGame::updateUnitSetPieceMotion(Unit *unit)
     ldr r0, =gLogicThink
     mov r1, r8
     ldr r6, [r8, #0x88]
-    bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
+    bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
     mov r4, #1
     mov r0, r8
     mov r1, r4
@@ -2042,7 +2042,7 @@ asm void CUtilGame::setUnitThinkTarget(Unit *unit, int action, int targetSlot, c
     str r3, [sp, #0x10]
     ldr r8, [sp, #0x70]
     ldr r7, [sp, #0x74]
-    bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
+    bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
     ldr r3, [r10, #0x84]
     str r0, [sp, #0x40]
     ldrh r1, [r3, #0x16]
@@ -2240,7 +2240,7 @@ asm void CUtilGame::updateGoalkeeperThink(Unit *unit)
     mov r7, r0
     ldr r0, =gLogicThink
     mov r1, r5
-    bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
+    bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
     mov r4, r0
     mov r0, r5
     bl _ZN4Unit14getThinkActionEv

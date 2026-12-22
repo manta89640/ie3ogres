@@ -343,7 +343,7 @@
 .public gBall
 .public g2DGChar
 .public FX_SinCosTable_
-.public _ZN11CLogicThink17updateUnitStaminaEP4Unit
+.public _ZN11CLogicThink16getUnitMatchDataEP4Unit
 .public _ZN4Unit13addFieldFlagsEt
 .public _ZN13STacticsState10getTeamIdxEv
 .public _ZN4Unit16removeFieldFlagsEt

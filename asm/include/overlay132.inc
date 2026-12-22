@@ -72,7 +72,7 @@
 .public _ZN4Unit14isActionLockedEv
 .public _Z10IsSameTeamii
 .public _ZN4Unit12isFieldFlag8Ev
-.public _ZN11CLogicThink17updateUnitStaminaEP4Unit
+.public _ZN11CLogicThink16getUnitMatchDataEP4Unit
 .public _ZN4Unit12isFieldFlag2Ev
 .public _ZN9CUtilGame15launchShootBallElliiiii
 .public _ZN4Unit12isFieldFlag1Ev

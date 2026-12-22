@@ -82,7 +82,7 @@ void _ZN9CUtilGame22getTeamShootChainStateEi(void);
 void _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit(void);
 void _ZN9CUtilGame23resetSetPieceTimerStateEv(void);
 void _ZN9CUtilGame24assignUnitLooseBallChaseEP4Unit(void);
-void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i(void);
+void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i(void);
 void _ZN9CUtilGame24isBallClearOrThrowGroundEi(void);
 void _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi(void);
 void _ZN9CUtilGame24setBallHolderForSetPieceEP4Unitii(void);
@@ -196,7 +196,7 @@ guka_L0:
     mov r2, r7
     mov r3, #4
     str r7, [sp, #0xc]
-    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
     mov r1, r0
     mov r0, r5
     bl _ZN11ShootRecord15setShooterPowerEi
@@ -211,7 +211,7 @@ guka_L0:
     mov r2, r7
     mov r3, #8
     str r7, [sp, #0xc]
-    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
     mov r1, r0
     mov r0, r5
     bl _ZN11ShootRecord14setKeeperPowerEi

@@ -233,6 +233,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - For a two-row HUD graphic, `(period * 6 << 1)` keeps the width available for ScreenCopy
   and combines the row shift with the 16-bit tile stride. See CSubPlayScreenAction::updateHud.
 
+- For an unsigned sine sample multiplied by a signed fx32 bonus, `#pragma opt_arithtransformation off`
+  keeps the signed long multiply (`smull`) after `ldrh` in `calcUnitMoveStep`.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

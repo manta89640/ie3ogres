@@ -302,7 +302,7 @@ public:
     int getUnitEffectiveElement(Unit *unit);
     int calcElementMatchupBonus(Unit *unit, Unit *opponent, int powerType);
     int calcCommandPowerFinal(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags);
-    int calcUnitKickStat(Unit *unit);
+    fx32 calcUnitMoveStep(Unit *unit);
     int calcUnitSprintSpeedBonus(Unit *unit);
     u16 calcUnitTurnStepAngle(Unit *unit, u16 targetAngle);
     BOOL isUnitDribbleBoostActive(Unit *unit);
@@ -551,7 +551,7 @@ public:
     u8 *getActiveEventPacket(int idx);
     void startEncountBattle(int attackerIdx, int defenderIdx);
     int getMatchPlayState(void);
-    int calcUnitCommandBasePower(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags);
+    int calcUnitCommandBasePower(Unit *unit, int commandId, int powerType, int bonusLevel, u8 varianceMode, Unit *opponent, int skipFinalModifier);
     void updateUserEncountStreak(BOOL userWon);
     fx32 calcMaxBallSpeed(Unit *unit, int kickType);
     void launchBall(BallState *ball, Unit *unit, fx32 speed, u16 angle, u16 elevAngle, int kickType, int arg7, int arg8, int arg9);
@@ -1013,9 +1013,11 @@ private:
     u8 tailDataB2a1[0x14];
     u8 tacticsActiveFlag;
     u8 eventReplayFlag;
-    u8 tailDataB2a2[0x06];
-    int ballTouchCooldown;
-    u8 tailDataB2b[0x08];
+    u8 movementPadding[2];
+    fx32 baseMoveStep;
+    int ballStep;
+    fx32 moveStepBonus;
+    int elapsedMatchFrames;
     int pkRoundTimer;
 };
 

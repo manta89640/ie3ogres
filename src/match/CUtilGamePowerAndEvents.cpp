@@ -15,7 +15,6 @@ extern fx32 gMatchPhysicsConsts[];
 extern u8 gExecReplayConfigKey[];
 
 extern "C" {
-void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _Z10IsSameTeamii(void);
 void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16AreUnitsSameTeamP4UnitS0_(void);
@@ -235,40 +234,11 @@ cesb_L8:
 }
 #endif
 
-#ifdef NONMATCHING
-int CUtilGame::calcUnitCommandBasePower(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
+int CUtilGame::calcUnitCommandBasePower(Unit *unit, int commandId, int powerType, int bonusLevel, u8 varianceMode, Unit *opponent, int skipFinalModifier)
 {
-    const SCommandInfo *info = gLogicThink.getCommandInfo((int)cmdInfo);
-    return applyShootChainEffect(unit, info, powerType, mode, (u8)context, opponent, flags);
+    const SCommandInfo *command = gLogicThink.getCommandInfo(commandId);
+    return applyShootChainEffect(unit, command, powerType, bonusLevel, varianceMode, opponent, skipFinalModifier);
 }
-#else
-asm int CUtilGame::calcUnitCommandBasePower(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    sub sp, sp, #0x10
-    mov r6, r0
-    mov r5, r1
-    ldr r0, =gLogicThink
-    mov r1, r2
-    mov r4, r3
-    bl _ZN11CLogicThink14getCommandInfoEi
-    ldr r3, [sp, #0x20]
-    mov r2, r0
-    ldrb r1, [sp, #0x24]
-    str r3, [sp]
-    ldr r0, [sp, #0x28]
-    str r1, [sp, #4]
-    ldr r12, [sp, #0x2c]
-    str r0, [sp, #8]
-    mov r0, r6
-    mov r1, r5
-    mov r3, r4
-    str r12, [sp, #0xc]
-    bl _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
-    add sp, sp, #0x10
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 int CUtilGame::applyShootChainEffect(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
@@ -1284,47 +1254,25 @@ ccpf_L38:
 }
 #endif
 
-#ifdef NONMATCHING
-int CUtilGame::calcUnitKickStat(Unit *unit)
+#pragma push
+#pragma opt_arithtransformation off
+fx32 CUtilGame::calcUnitMoveStep(Unit *unit)
 {
-    (void)unit;
-    return 0;
+    if (unit == NULL) {
+        return 0;
+    }
+    int speed = getUnitEffectiveStat(5, unit);
+    if (speed < 0) {
+        speed = 0;
+    }
+    if (speed > 255) {
+        speed = 255;
+    }
+    int angle = speed * 0x4000 / 255;
+    fx32 scale = (u16)FX_SinIdx(angle);
+    return this->baseMoveStep + FX_Mul(this->moveStepBonus, scale);
 }
-#else
-asm int CUtilGame::calcUnitKickStat(Unit *unit)
-{
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    movs r2, r1
-    moveq r0, #0
-    ldmeqfd sp!, {r4, pc}
-    mov r1, #5
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    cmp r0, #0
-    movlt r0, #0
-    cmp r0, #0xff
-    movgt r0, #0xff
-    ldr r2, =0x80808081
-    mov r3, r0, lsl #0xe
-    smull r1, r12, r2, r3
-    add r12, r12, r0, lsl #14
-    mov r0, r3, lsr #0x1f
-    add r12, r0, r12, asr #7
-    mov r1, r12, asr #4
-    ldr r0, =FX_SinCosTable_
-    mov r1, r1, lsl #2
-    ldrh r0, [r0, r1]
-    ldr r1, [r4, #0x5bc]
-    ldr r3, [r4, #0x5b4]
-    smull r2, r0, r1, r0
-    adds r1, r2, #0x800
-    adc r0, r0, #0
-    mov r1, r1, lsr #0xc
-    orr r1, r1, r0, lsl #20
-    add r0, r3, r1
-    ldmfd sp!, {r4, pc}
-}
-#endif
+#pragma pop
 
 #ifdef NONMATCHING
 fx32 CUtilGame::calcUnitMaxMoveSpeed(Unit *unit, BOOL forceSprint)

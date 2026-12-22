@@ -1271,7 +1271,7 @@ _01FF971C:
 	beq _01FF98F0
 	mov r0, r11
 	mov r1, r6
-	bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
+	bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
 	mov r7, r0
 	cmp r9, #0
 	beq _01FF9790
@@ -2016,7 +2016,7 @@ _01FFA1A0:
 	cmp r8, #0x40
 	blt _01FFA184
 	ldr r0, _01FFAC14 ; =gConfig
-	ldr r1, _01FFAC18 ; =0x02160304
+	ldr r1, moveStepKeyAddress ; =0x02160304
 	bl _ZN7CConfig8getParamEPKc
 	mov r7, r0
 	cmp r7, #0
@@ -2061,7 +2061,7 @@ _01FFA244:
 	bl _ffix
 	str r0, [r4, #0x5b4]
 	ldr r0, _01FFAC14 ; =gConfig
-	ldr r1, _01FFAC1C ; =0x02160314
+	ldr r1, ballStepKeyAddress ; =0x02160314
 	bl _ZN7CConfig8getParamEPKc
 	mov r7, r0
 	cmp r7, #0
@@ -2107,7 +2107,7 @@ _01FFA2E8:
 	bl _ffix
 	str r0, [r4, #0x5b8]
 	ldr r0, _01FFAC14 ; =gConfig
-	ldr r1, _01FFAC28 ; =0x02160324
+	ldr r1, moveStepBonusKeyAddress ; =0x02160324
 	bl _ZN7CConfig8getParamEPKc
 	mov r7, r0
 	cmp r7, #0
@@ -2726,11 +2726,11 @@ _01FFABE4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _01FFAC10: .word gLogicThink
 _01FFAC14: .word gConfig
-_01FFAC18: .word ov132_02160304
-_01FFAC1C: .word ov132_02160314
+moveStepKeyAddress: .word gMoveStepConfigKey
+ballStepKeyAddress: .word gBallStepConfigKey
 _01FFAC20: .word 0x3C4CCCCD
 _01FFAC24: .word 0x45800000
-_01FFAC28: .word ov132_02160324
+moveStepBonusKeyAddress: .word gMoveStepBonusConfigKey
 _01FFAC2C: .word gGameData
 _01FFAC30: .word gMatchCollisionHelper
 _01FFAC34: .word unk_0209A380
@@ -3822,7 +3822,7 @@ _ZN9CUtilGame21updateUnitStaminaStepEP4Unit: ; 0x01FFBAF4
 	mov r6, r0
 	ldr r0, _01FFBBE4 ; =gLogicThink
 	mov r5, r1
-	bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
+	bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
 	mov r4, r0
 	mov r0, r5
 	bl _ZN4Unit14isActionLockedEv

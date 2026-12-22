@@ -84,7 +84,7 @@ void _ZN11CLogicThink12isMiniBattleEv(void);
 void _ZN11CLogicThink13getTeamRosterEi(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
 void _ZN11CLogicThink17getTeamMatchStatsEi(void);
-void _ZN11CLogicThink17updateUnitStaminaEP4Unit(void);
+void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
 void _ZN11CLogicThink18getMatchRuleConfigEv(void);
 void _ZN11CLogicThink19swapTeamRosterSlotsEiii(void);
 void _ZN11CLogicThink20getCurrentBattleInfoEv(void);
@@ -96,8 +96,6 @@ void _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit(void);
 void _ZN13STacticsState10getTeamIdxEv(void);
 void _ZN14BattleRuleInfo16getConditionTypeEi(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
-void _ZN4Unit10getDefenseEv(void);
-void _ZN4Unit10getDribbleEv(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit11getSaveDataEv(void);
 void _ZN4Unit12getCurrentStEv(void);
@@ -110,11 +108,6 @@ void _ZN4Unit12setDirectionEhi(void);
 void _ZN4Unit13addFieldFlagsEt(void);
 void _ZN4Unit14isActionLockedEv(void);
 void _ZN4Unit6canActEv(void);
-void _ZN4Unit7getGutsEv(void);
-void _ZN4Unit7getLuckEv(void);
-void _ZN4Unit7getPassEv(void);
-void _ZN4Unit8getShootEv(void);
-void _ZN4Unit8getSpeedEv(void);
 void _ZN6Random5RandBEm(void);
 void _ZN7CConfig8getParamEPKc(void);
 void _ZN9CUtilGame10setPkPhaseEi(void);
@@ -125,7 +118,6 @@ void _ZN9CUtilGame14setFieldScrollEii(void);
 void _ZN9CUtilGame14setMatchActiveEi(void);
 void _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence(void);
 void _ZN9CUtilGame15setPkActiveTeamEi(void);
-void _ZN9CUtilGame16calcUnitKickStatEP4Unit(void);
 void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
@@ -2950,7 +2942,7 @@ asm void CUtilGame::updateMatchHudAndEffects(void)
     mov r10, r1
     str r2, [sp, #8]
     mov r9, r3
-    bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
+    bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
     ldr r1, [r10, #0x88]
     mov r4, #0
     str r4, [r1, #0x14]
@@ -3348,97 +3340,48 @@ int CUtilGame::countTeamUnitsAheadOfY(int attackingTeam, int countedTeam, fx32 y
     return count;
 }
 
-#ifdef NONMATCHING
 int CUtilGame::getUnitEffectiveStat(int statType, Unit *unit)
 {
-    (void)statType; (void)unit;
-    return 0;
+    if (unit == NULL) {
+        return 0;
+    }
+    SUnitMatchData *matchData = gLogicThink.getUnitMatchData(unit);
+    if (matchData == NULL) {
+        return 0;
+    }
+    if (statType <= 0 || statType >= 9) {
+        return 0;
+    }
+    int value = 0;
+    u8 percent = statType != matchData->modifiedStat ? 100 : matchData->statPercent;
+    switch (statType) {
+    case 1:
+        value = unit->getShoot();
+        break;
+    case 2:
+        value = unit->getDribble();
+        break;
+    case 3:
+        value = unit->getDefense();
+        break;
+    case 4:
+        value = unit->getPass();
+        break;
+    case 5:
+        value = unit->getSpeed();
+        break;
+    case 6:
+        value = unit->getGuts();
+        break;
+    case 7:
+        value = unit->getLuck();
+        break;
+    case 8:
+        value = calcUnitMoveStep(unit);
+        break;
+    }
+    return value * percent / 100;
 }
-#else
-asm int CUtilGame::getUnitEffectiveStat(int statType, Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    movs r4, r2
-    mov r6, r0
-    mov r5, r1
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    ldr r0, =gLogicThink
-    mov r1, r4
-    bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
-    cmp r0, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    cmp r5, #0
-    ble f71_L0
-    cmp r5, #9
-    blt f71_L1
-f71_L0:
-    mov r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-f71_L1:
-    ldrb r1, [r0, #0x1f]
-    mov r2, #0
-    cmp r5, r1
-    movne r0, #0x64
-    ldreqb r0, [r0, #0x20]
-    cmp r5, #8
-    and r7, r0, #0xff
-    addls pc, pc, r5, lsl #2
-    b f71_L12
-f71_L2:
-    b f71_L12
-    b f71_L3
-    b f71_L4
-    b f71_L5
-    b f71_L6
-    b f71_L7
-    b f71_L8
-    b f71_L9
-    b f71_L10
-f71_L3:
-    mov r0, r4
-    bl _ZN4Unit8getShootEv
-    b f71_L11
-f71_L4:
-    mov r0, r4
-    bl _ZN4Unit10getDribbleEv
-    b f71_L11
-f71_L5:
-    mov r0, r4
-    bl _ZN4Unit10getDefenseEv
-    b f71_L11
-f71_L6:
-    mov r0, r4
-    bl _ZN4Unit7getPassEv
-    b f71_L11
-f71_L7:
-    mov r0, r4
-    bl _ZN4Unit8getSpeedEv
-    b f71_L11
-f71_L8:
-    mov r0, r4
-    bl _ZN4Unit7getGutsEv
-    b f71_L11
-f71_L9:
-    mov r0, r4
-    bl _ZN4Unit7getLuckEv
-    b f71_L11
-f71_L10:
-    mov r0, r6
-    mov r1, r4
-    bl _ZN9CUtilGame16calcUnitKickStatEP4Unit
-f71_L11:
-    mov r2, r0
-f71_L12:
-    mul r0, r2, r7
-    ldr r3, =0x51EB851F
-    mov r1, r0, lsr #0x1f
-    smull r2, r0, r3, r0
-    add r0, r1, r0, asr #5
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::updateMatchCameraFocus(void)

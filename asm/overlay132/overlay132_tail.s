@@ -376,7 +376,7 @@
 	.text
 .public _ZN9CUtilGame14isEventPlayingEv
 .public _ZN9CUtilGame15stepEventReplayEv
-.public _ZN9CUtilGame16calcUnitKickStatEP4Unit
+.public _ZN9CUtilGame16calcUnitMoveStepEP4Unit
 .public _ZN9CUtilGame16updateFieldUnitsEii
 .public _ZN9CUtilGame18getEventPacketDataEi
 .public _ZN9CUtilGame19hasElementAdvantageEii
@@ -387,7 +387,7 @@
 .public _ZN9CUtilGame22countTeamUnitsInRadiusEllliP4Unitm
 .public _ZN9CUtilGame26getCurrentMatchStatePacketEv
 .public _ZN9CUtilGame23getTacticsPowerModifierEP4Uniti
-.public _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+.public _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
 .public _ZN9CUtilGame24calcUnitSprintSpeedBonusEP4Unit
 .public _ZN9CUtilGame26getTeamFormationPowerBonusEi
 .public gExecReplayConfigKey
@@ -602,16 +602,16 @@ ov132_0216028C:
 	.word FUN_ov132_0216023c
 
 	.data
-	.global ov132_02160304
-ov132_02160304:
+	.global gMoveStepConfigKey
+gMoveStepConfigKey:
 	.byte 0x4C, 0x4F, 0x47, 0x49, 0x43, 0x5F, 0x4D, 0x4F, 0x56, 0x45, 0x5F, 0x53
 	.byte 0x54, 0x45, 0x50, 0x00
-	.global ov132_02160314
-ov132_02160314:
+	.global gBallStepConfigKey
+gBallStepConfigKey:
 	.byte 0x4C, 0x4F, 0x47, 0x49, 0x43, 0x5F, 0x42, 0x41, 0x4C, 0x4C, 0x5F, 0x53
 	.byte 0x54, 0x45, 0x50, 0x00
-	.global ov132_02160324
-ov132_02160324:
+	.global gMoveStepBonusConfigKey
+gMoveStepBonusConfigKey:
 	.byte 0x4C, 0x4F, 0x47, 0x49, 0x43, 0x5F, 0x4D, 0x4F, 0x56, 0x45, 0x5F, 0x41
 	.byte 0x44, 0x44, 0x5F, 0x53, 0x54, 0x45, 0x50, 0x00
 	.global gExecReplayConfigKey

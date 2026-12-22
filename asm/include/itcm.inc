@@ -84,7 +84,7 @@
 .public gPlayLoader
 .public gMatchFrameTimer
 .public _ZN4Unit9isOnFieldEv
-.public _ZN11CLogicThink17updateUnitStaminaEP4Unit
+.public _ZN11CLogicThink16getUnitMatchDataEP4Unit
 .public _ZN4Unit14isActionLockedEv
 .public _ZN9CUtilGame20resetUnitThinkActionEP4Uniti
 .public _ZN4Unit16removeFieldFlagsEt
@@ -147,9 +147,9 @@
 .public _ZN9CUtilGame18setTacticsUiHiddenEi
 .public _ZN9CUtilGame21resetMatchClockFrozenEv
 .public gConfig
-.public ov132_02160304
-.public ov132_02160314
-.public ov132_02160324
+.public gMoveStepConfigKey
+.public gBallStepConfigKey
+.public gMoveStepBonusConfigKey
 .public gMatchCollisionHelper
 .public unk_0209A380
 .public gSceneParams

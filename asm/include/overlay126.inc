@@ -119,7 +119,7 @@
 .public MI_CpuCopy8
 .public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
-.public _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+.public _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
 .public _Z21NotifyPlayScreenEventi
 .public FX_Sqrt
 .public _Z23GetOpponentTeamIdxByIdxi

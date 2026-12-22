@@ -60,7 +60,7 @@ void _Z25SetFieldSpriteOverlayFlagPvi(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
 void _ZN11CLogicThink17getTacticsCmdInfoEm(void);
-void _ZN11CLogicThink17updateUnitStaminaEP4Unit(void);
+void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
 void _ZN11CLogicThink20getMatchRuleFlag26C8Ev(void);
 void _ZN11ShootRecord14setKeeperPowerEi(void);
 void _ZN11ShootRecord15setShooterPowerEi(void);
@@ -123,7 +123,7 @@ void _ZN9CUtilGame22setUnitActionParamByNoEti(void);
 void _ZN9CUtilGame22setUnitFieldPosPercentEtii(void);
 void _ZN9CUtilGame22updateMatchCameraFocusEv(void);
 void _ZN9CUtilGame23getCurrentEncountRecordEv(void);
-void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i(void);
+void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i(void);
 void _ZN9CUtilGame24getActiveAntiShootRecordEv(void);
 void _ZN9CUtilGame24getAntiShootRecordBeforeEi(void);
 void _ZN9CUtilGame24updateMatchCameraOffsetAEv(void);
@@ -2103,7 +2103,7 @@ L__Z27ScriptCmdPositionMatchUnitsP18CSceneScriptThreadP12SScriptEvent__0215D208:
     mov r1, r9
     mov r2, #0
     mov r3, #9
-    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
     mov r1, r0
     mov r0, r8
     bl _ZN11ShootRecord15setShooterPowerEi
@@ -2116,7 +2116,7 @@ L__Z27ScriptCmdPositionMatchUnitsP18CSceneScriptThreadP12SScriptEvent__0215D208:
     ldr r0, [r11]
     mov r2, #0
     mov r3, r7
-    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
+    bl _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i
     mov r1, r0
     mov r0, r8
     bl _ZN11ShootRecord14setKeeperPowerEi
@@ -3543,7 +3543,7 @@ L__Z30ScriptCmdSetUnitAnimAndStaminaP18CSceneScriptThreadP12SScriptEvent__0215EB
     beq L__Z30ScriptCmdSetUnitAnimAndStaminaP18CSceneScriptThreadP12SScriptEvent__0215EBA8
     ldr r0, =gLogicThink
     mov r1, r6
-    bl _ZN11CLogicThink17updateUnitStaminaEP4Unit
+    bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
     movs r5, r0
     beq L__Z30ScriptCmdSetUnitAnimAndStaminaP18CSceneScriptThreadP12SScriptEvent__0215EBA8
     mov r0, r6

@@ -101,7 +101,7 @@ int CUtilGame::findNearestUnitToBallPos(BallState *ball, fx32 *ioBestDist)
     BOOL isSpecialKick = ((ball->shootFlag & 2) != 0) || ((ball->shootFlag & 4) != 0);
     fx32 ballX = ball->pos.x;
     fx32 ballY = ball->pos.y;
-    int cooldownFrames = ballTouchCooldown * 10;
+    int cooldownFrames = ballStep * 10;
 
     if (getBallZoneIdx() != 5 && !IsPosInFieldBounds(ballX, ballY)) {
         return -1;
