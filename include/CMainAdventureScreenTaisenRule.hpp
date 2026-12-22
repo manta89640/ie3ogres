@@ -9,22 +9,6 @@
 
 class CScreenManager;
 
-struct RouteMatchState
-{
-    u8 saveData[0x7c];
-    st_save_practice practice;
-};
-
-extern RouteMatchState gRouteMatchState;
-
-struct RouteTeamState
-{
-    u8 teamSettings[0x22];
-    u8 slot;
-};
-
-extern RouteTeamState gRouteTeamState;
-
 class CMainAdventureScreenTaisenRule : public CommonMainScreen
 {
 public:

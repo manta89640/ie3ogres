@@ -206,6 +206,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - When a final boolean test emits the two conditional moves in reverse order, try
   `#pragma opt_rebuildconditionals off` around the function (see CMainPlayScreenEvent3D).
 
+- In TaisenRouteAccess, loading the u64 link field into a local before testing
+  `(1 << index) & links` matches both the signed mask and the paired loads.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

@@ -635,6 +635,20 @@ Overlay overlay47
 {
 	After overlay16
 	Object main.nef.p/asm_overlay47_overlay47.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteResources.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_pages.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteSprites.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_menus.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRoutePlanes.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_cursor.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteAccess.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_drawing.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteActions.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_navigation.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteScroll.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_input.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteLaunch.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_screen.s.o
 	Object main.nef.p/src_adventurescreen_CMainAdventureScreenTaisenRoute.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_destructors.s.o
 }

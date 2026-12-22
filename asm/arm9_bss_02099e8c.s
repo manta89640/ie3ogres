@@ -777,6 +777,8 @@ unk_020A160C:
 	.global unk_020A1612
 unk_020A1612:
 	.space 0x2E
+	.global gRouteSaveState
+gRouteSaveState:
 	.global gRouteTeamState
 gRouteTeamState:
 	.space 0x16

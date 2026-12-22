@@ -637,3 +637,11 @@ The graphics API also illustrates why caller disassembly matters. An 8-bit
 graphic index and an int both compiled to identical code in C3DPlaneCtrl,
 but only the int reproduced the unmasked digit register and full-width
 button graphic loads in the results screen.
+
+### Taisen Route map link masks
+
+In the two map access tests, MWCC emits the low and high loads together
+when the u64 field is assigned to a local before the bit test. Testing
+the field directly cost an extra instruction. The original sign extends
+a signed 32-bit mask here. The result screen uses a different 64-bit
+shift when it unlocks links.
