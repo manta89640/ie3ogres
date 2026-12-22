@@ -70,7 +70,7 @@ def quick_match_script(chapter_script: bytes) -> bytes:
     return ssd.serialize(text.insts_from_tree(tree))
 
 
-def pack(entries, out_pkb: Path, out_pkh: Path):
+def pack(entries, out_pkb: Path, out_pkh: Path, *, compress=True):
     with tempfile.TemporaryDirectory() as temp:
         stage = Path(temp)
         manifest = []
@@ -78,7 +78,7 @@ def pack(entries, out_pkb: Path, out_pkh: Path):
             name = f"{code:08d}.ssd"
             (stage / name).write_bytes(data)
             manifest.append({"code": code, "file": name})
-        (stage / "pack.json").write_text(json.dumps({"format": "code_offset_size", "compress": True, "entries": manifest}))
+        (stage / "pack.json").write_text(json.dumps({"format": "code_offset_size", "compress": compress, "entries": manifest}))
         subprocess.run([str(PACK), "archive", str(stage / "pack.json"), str(out_pkb), str(out_pkh)], check=True)
 
 
