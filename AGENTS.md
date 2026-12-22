@@ -220,6 +220,10 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - For nested plane loops with swapped counter registers, declare both indices at function scope and try
   `#pragma opt_lifetimes off`. See `TaisenRouteMenuColors.cpp`.
 
+- When a fallback for a local screen template makes mwcc pool the archive table with it,
+  place the fallback static in a named `.rodata` section without the `const` qualifier.
+  This preserves the original table order and the two literals in `unpackFiles`.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

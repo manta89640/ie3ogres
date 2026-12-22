@@ -669,3 +669,17 @@ of the controller after the stores and changes register allocation.
 In `TaisenRouteMenuColors.cpp`, declaring both loop indices at function scope and disabling
 `opt_lifetimes` kept the plane index in r7 across the foreground and background loops.
 With loop-scoped indices the object had the right length but swapped the counter registers.
+
+### Keeping archive entries separate from screen templates
+
+In CSubTitleScreenCollection, the layer array in the setupScreens fallback
+stands in for a local initializer. A file-scope `static const` makes mwcc
+pool it with the archive entries. The first load in unpackFiles then uses
+a nonzero offset from the pool base. A separate section pragma alone still
+allows this pooling.
+
+Use `#pragma define_section screen_templates ".rodata" ".rodata"` and enclose
+the fallback's `static` array in `#pragma section screen_templates begin` and
+`#pragma section screen_templates end`. Omit `const` on this template so the
+compiler emits a separate section. The template stays in read-only data.
+Check the order of both sections and the two literal loads before linking.
