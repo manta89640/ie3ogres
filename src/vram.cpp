@@ -3,6 +3,7 @@
 #include <nitro.h>
 
 #include "CAllocator.hpp"
+#include "RenderStats.hpp"
 
 #include "init/arm9_init.hpp"
 
@@ -172,6 +173,38 @@ BOOL QueueVramPaletteUpload(u32 slotAddr, void *src, u32 size, u32 chunkSize, u8
     return TRUE;
 }
 
+static bool canDefer(const UploadEntry *entry)
+{
+    return entry->pendingFlag && entry->chunkSize < entry->size;
+}
+
+static void reserveUploads(const UploadEntry *entry, u32 &budget, u32 &streams)
+{
+    for (; entry; entry = entry->next) {
+        if (canDefer(entry)) {
+            ++streams;
+        } else {
+            budget -= entry->chunkSize < budget ? entry->chunkSize : budget;
+        }
+    }
+}
+
+static u32 nextChunk(const UploadEntry *entry, u32 &budget, u32 &streams)
+{
+    u32 remaining = entry->size - entry->loadedSize;
+    u32 size = entry->chunkSize < remaining ? entry->chunkSize : remaining;
+    if (canDefer(entry)) {
+        u32 share = (budget / streams) & ~3u;
+        if (size > share) {
+            ++gRenderStats.deferredChunks;
+            size = share;
+        }
+        budget -= size;
+        --streams;
+    }
+    return size;
+}
+
 void ProcessUploadQueue(void)
 {
     UploadQueue *queue = &sUploadQueue;
@@ -190,6 +223,12 @@ void ProcessUploadQueue(void)
 
     if (!queue->entries) return;
 
+    // Scratch buffers and uploads without a completion flag must finish this VBlank.
+    u32 budget = 32 * 1024;
+    u32 streams = 0;
+    reserveUploads(queue->texHead, budget, streams);
+    reserveUploads(queue->plttHead, budget, streams);
+
     texTail = NULL;
     texHead = NULL;
     plttTail = NULL;
@@ -205,9 +244,8 @@ void ProcessUploadQueue(void)
             addr = cur->slotAddr;
             src = cur->src;
             loaded = cur->loadedSize;
-            len = cur->chunkSize;
-            if (loaded + len > cur->size) len = cur->size - loaded;
-            GX_LoadTex(static_cast<u8 *>(src) + loaded, addr + loaded, len);
+            len = nextChunk(cur, budget, streams);
+            if (len) GX_LoadTex(static_cast<u8 *>(src) + loaded, addr + loaded, len);
             cur->loadedSize += len;
             if (cur->loadedSize >= cur->size) {
                 if (cur->pendingFlag) *cur->pendingFlag = 0;
@@ -233,9 +271,8 @@ void ProcessUploadQueue(void)
             addr = cur->slotAddr;
             src = cur->src;
             loaded = cur->loadedSize;
-            len = cur->chunkSize;
-            if (loaded + len > cur->size) len = cur->size - loaded;
-            GX_LoadTexPltt(static_cast<u8 *>(src) + loaded, addr + loaded, len);
+            len = nextChunk(cur, budget, streams);
+            if (len) GX_LoadTexPltt(static_cast<u8 *>(src) + loaded, addr + loaded, len);
             cur->loadedSize += len;
             if (cur->loadedSize >= cur->size) {
                 if (cur->pendingFlag) *cur->pendingFlag = 0;
@@ -262,24 +299,14 @@ void ProcessUploadQueue(void)
     ResetPos(queue);
 }
 
-u32 GetPendingUploadSize(void)
+bool HasPendingUploads(void)
 {
-    UploadQueue *queue = &sUploadQueue;
-    if (!queue->entries) return 0;
-
-    u32 v0 = 0;
-    for (UploadEntry *cur = queue->texHead; cur; cur = cur->next) {
-        v0 += cur->size - cur->loadedSize;
-    }
-    for (UploadEntry *cur = queue->plttHead; cur; cur = cur->next) {
-        v0 += cur->size - cur->loadedSize;
-    }
-
-    return v0;
+    return sUploadQueue.texHead || sUploadQueue.plttHead;
 }
 
 void Reset(void)
 {
+    InvalidateTexPool();
     UploadQueue *queue = &sUploadQueue;
     if (!queue->entries) return;
 

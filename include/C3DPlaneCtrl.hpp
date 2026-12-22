@@ -62,12 +62,12 @@ typedef struct {
     u8 posCenterPctX;
     u8 posCenterPctY;
     VecFx32 offset;
-    fx32 unk_28;
-    fx32 unk_2c;
+    fx32 meshOffsetX;
+    fx32 meshOffsetY;
     u8 unk_30[4];
     u8 plttIdx;
     u8 updateFlags;
-    u8 unk_36;
+    u8 graphicPending;
     u8 graphicIdx;
     fx32 width;
     fx32 height;
@@ -173,7 +173,8 @@ private:
     void uploadMaterial();
     void uploadColor(S3DPlaneSet *s, S3DPlanePart *p);
     bool uploadTexture(S3DPlaneSet *s, S3DPlanePart *p);
-    bool uploadMatrix(S3DPlaneSet *s, S3DPlanePart *p, bool foreground);
+    bool projectPart(S3DPlaneSet *s, S3DPlanePart *p, bool foreground, VecFx32 &pos);
+    void uploadMatrix(S3DPlanePart *p, bool foreground, VecFx32 pos);
     void uploadMesh(S3DPlaneSet *s, S3DPlanePart *p);
     void updateAnchors(S3DPlanePart *p);
     void updateTexCoords(S3DPlanePart *p);

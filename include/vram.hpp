@@ -62,10 +62,12 @@ void Init(int n);
 BOOL QueueVramTextureUpload(u32 slotAddr, void *src, u32 size, u32 chunkSize, u8 *pendingFlag);
 BOOL QueueVramPaletteUpload(u32 slotAddr, void *src, u32 size, u32 chunkSize, u8 *pendingFlag);
 void ProcessUploadQueue(void);
-u32 GetPendingUploadSize(void);
+bool HasPendingUploads(void);
 void Reset(void);
 void *Allocate(s32 *size);
 
+void InvalidateTexPool(void);
+void FlushSpriteTexture(void *data, u32 size);
 void ClearTexPool(void);
 BOOL InitTexPool(int n, u32 elementSize);
 void FreeTexPool(void);

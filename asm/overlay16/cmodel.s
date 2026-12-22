@@ -2,9 +2,8 @@
 .public NNS_G3dGeBufferOP_N
 .public NNS_G3dGlbFlushVP
 .public FUN_02053a70
-.public MTX_Inverse43
+.public NNS_G3dGlbGetInvV
 .public FUN_02053b48
-.public NNS_G3dGlb_cameraMtx
 .public NNS_G3dMdlSetMdlDiffAll
 .public NNS_G3dMdlSetMdlAlphaAll
 .public NNS_G3dRenderObjSetInitFunc
@@ -263,7 +262,8 @@ FUN_ov16_020f96dc: ; 0x020F96DC
 	ldrh r0, [r4, #0x40]
 	tst r0, #0x10
 	beq _020F9748
-	ldr lr, _020F9784 ; =NNS_G3dGlb_cameraMtx
+	bl NNS_G3dGlbGetInvV
+	mov lr, r0
 	add r12, sp, #0
 	ldmia lr!, {r0, r1, r2, r3}
 	mov r5, r12
@@ -276,9 +276,6 @@ FUN_ov16_020f96dc: ; 0x020F96DC
 	str r0, [sp, #0x2c]
 	str r0, [sp, #0x28]
 	str r0, [sp, #0x24]
-	mov r0, r5
-	mov r1, r5
-	bl MTX_Inverse43
 	b _020F975C
 _020F9748:
 	add r5, sp, #0
@@ -297,11 +294,10 @@ _020F975C:
 	bl NNS_G3dGeBufferOP_N
 	add sp, sp, #0x30
 	ldmfd sp!, {r3, r4, r5, pc}
-_020F9784: .word NNS_G3dGlb_cameraMtx
 	arm_func_end FUN_ov16_020f96dc
 
-	arm_func_start FUN_ov16_020f9788
-FUN_ov16_020f9788: ; 0x020F9788
+	arm_func_start _ZN6CModel12drawGeometryEv
+_ZN6CModel12drawGeometryEv: ; 0x020F9788
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	bl _ZN6CModel9getResMdlEv
@@ -328,10 +324,10 @@ _020F97C4:
 	bl NNS_G3dRenderObjResetCallBack
 	ldmfd sp!, {r4, pc}
 _020F97E8: .word FUN_ov16_020f9470
-	arm_func_end FUN_ov16_020f9788
+	arm_func_end _ZN6CModel12drawGeometryEv
 
-	arm_func_start FUN_ov16_020f97ec
-FUN_ov16_020f97ec: ; 0x020F97EC
+	arm_func_start _ZN6CModel10drawShadowEv
+_ZN6CModel10drawShadowEv: ; 0x020F97EC
 	stmfd sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x48
 	mov r5, r0
@@ -432,10 +428,10 @@ _020F98D8:
 	bl _ZN6Shadow4DrawEhi
 	add sp, sp, #0x48
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov16_020f97ec
+	arm_func_end _ZN6CModel10drawShadowEv
 
-	arm_func_start FUN_ov16_020f9968
-FUN_ov16_020f9968: ; 0x020F9968
+	arm_func_start _ZN6CModel14testVisibilityEv
+_ZN6CModel14testVisibilityEv: ; 0x020F9968
 	stmfd sp!, {r4, r5, r6, lr}
 	sub sp, sp, #0x20
 	mov r5, r0
@@ -507,7 +503,7 @@ _020F9A64:
 	umull r0, r2, r1, r4
 	mov r2, r2, lsr #0xe
 	cmp r2, #0x64
-	movhi r0, #1
+	mvnhi r0, #0
 	strhi r0, [sp, #4]
 	bhi _020F9A98
 	mov r0, r5
@@ -523,14 +519,13 @@ _020F9A98:
 	bl NNS_G3dGeBufferOP_N
 	ldr r0, [sp, #4]
 	cmp r0, #0
-	moveq r4, #0
-	mov r0, r4
+	movgt r0, #1
 	add sp, sp, #0x20
 	ldmfd sp!, {r4, r5, r6, pc}
 _020F9AC8: .word 0x000030C1
 _020F9ACC: .word 0x040004A4
 _020F9AD0: .word 0x7D269B01
-	arm_func_end FUN_ov16_020f9968
+	arm_func_end _ZN6CModel14testVisibilityEv
 
 	arm_func_start FUN_ov16_020f9ad4
 FUN_ov16_020f9ad4: ; 0x020F9AD4
@@ -1132,14 +1127,14 @@ FUN_ov16_020fa2bc: ; 0x020FA2BC
 	moveq r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r4
-	bl FUN_ov16_020f9968
+	bl _ZN6CModel14testVisibilityEv
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r4
-	bl FUN_ov16_020f9788
+	bl _ZN6CModel12drawGeometryEv
 	mov r0, r4
-	bl FUN_ov16_020f97ec
+	bl _ZN6CModel10drawShadowEv
 	mov r0, #1
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov16_020fa2bc

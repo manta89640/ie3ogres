@@ -196,14 +196,13 @@ bool C3DPlaneCtrl::uploadTexture(S3DPlaneSet *s, S3DPlanePart *p)
     return true;
 }
 
-bool C3DPlaneCtrl::uploadMatrix(S3DPlaneSet *s, S3DPlanePart *p, bool foreground)
+bool C3DPlaneCtrl::projectPart(S3DPlaneSet *s, S3DPlanePart *p, bool foreground, VecFx32 &pos)
 {
     this->updateAnchors(p);
     u16 rot = p->rotation;
-    fx32 px = s->pos.x + p->offset.x - p->posCenterX;
-    fx32 pz = s->pos.z + p->offset.z;
-    fx32 py = s->pos.y + p->offset.y - p->posCenterY;
-    VecFx32 pos = {px, py, pz};
+    pos.x = s->pos.x + p->offset.x - p->posCenterX;
+    pos.z = s->pos.z + p->offset.z;
+    pos.y = s->pos.y + p->offset.y - p->posCenterY;
     if (foreground) {
         if (p->flags & PLANE_FLAG_1000) {
             if (p->flags & PLANE_FLAG_2000) {
@@ -221,16 +220,21 @@ bool C3DPlaneCtrl::uploadMatrix(S3DPlaneSet *s, S3DPlanePart *p, bool foreground
         }
         pos.y = -pos.y;
     }
+    return true;
+}
+
+void C3DPlaneCtrl::uploadMatrix(S3DPlanePart *p, bool foreground, VecFx32 pos)
+{
+    u16 rot = p->rotation;
     NNS_G3dGeTranslateVec(&pos);
     if (rot != 0 || !foreground) {
         NNS_G3dGeTranslate(p->rotCenterX, -p->rotCenterY, 0);
         MtxFx43 mtx;
         if (!foreground) {
-            mtx = *NNS_G3dGlbGetCameraMtx();
+            mtx = *NNS_G3dGlbGetInvCameraMtx();
             mtx._32 = 0;
             mtx._31 = 0;
             mtx._30 = 0;
-            MTX_Inverse43(&mtx, &mtx);
             NNS_G3dGeMultMtx43(&mtx);
         }
         if (rot != 0) {
@@ -239,14 +243,13 @@ bool C3DPlaneCtrl::uploadMatrix(S3DPlaneSet *s, S3DPlanePart *p, bool foreground
         }
         NNS_G3dGeTranslate(-p->rotCenterX, p->rotCenterY, 0);
     }
-    pos.x = p->unk_28;
-    pos.y = -p->unk_2c;
+    pos.x = p->meshOffsetX;
+    pos.y = -p->meshOffsetY;
     if (foreground) {
         pos.y = -pos.y;
     }
     NNS_G3dGeTranslate(pos.x, pos.y, 0);
     NNS_G3dGeScale(p->width, p->height, FX32_CONST(1));
-    return true;
 }
 
 void C3DPlaneCtrl::uploadMesh(S3DPlaneSet *s, S3DPlanePart *p)
@@ -418,11 +421,20 @@ void C3DPlaneCtrl::release()
     this->file.releaseDefaultPltt(false);
 }
 
+static u32 planeTextureKey(const S3DPlaneSet *set, const S3DPlanePart *part)
+{
+    if ((set->flags | part->flags) & PLANE_FLAG_8000) return 0;
+    u32 flags = part->flags & (PLANE_FLAG_COLOR_0 | PLANE_FLAG_FLIP_S | PLANE_FLAG_FLIP_T);
+    return (flags | PLANE_FLAG_ACTIVE) << 24 | part->plttIdx << 16 | part->plttSheet << 8 | part->texSheet;
+}
+
 void C3DPlaneCtrl::draw(bool foreground)
 {
     if (!this->head) return;
     NNS_G3dGeBufferOP_N(G3OP_MTX_IDENTITY, NULL, 0);
     NNS_G3dGlbFlushP();
+    u32 lastTexture = 0xffffffff;
+    bool materialReady = false;
     int i;
     S3DPlaneSet *s = this->head;
     do {
@@ -431,20 +443,29 @@ void C3DPlaneCtrl::draw(bool foreground)
                 for (i = 1; i <= s->partCount; ++i) {
                     S3DPlanePart *p = this->getPart(s, i);
                     if (!p) continue;
-                    if (p->unk_36 != 0) {
+                    if (p->graphicPending != 0) {
                         if (!this->file.isInVram(p->texSheet)) continue;
                         this->setGraphicIdx(p, p->graphicIdx, false);
                     }
                     if (p->flags & PLANE_FLAG_VISIBLE && p->texWidth > 0 && p->texHeight > 0 && p->alpha != 0 &&
                         (foreground && !(p->flags & PLANE_FLAG_BACKGROUND) ||
                          foreground == 0 && p->flags & PLANE_FLAG_BACKGROUND)) {
-                        this->uploadMaterial();
+                        VecFx32 pos;
+                        if (!this->projectPart(s, p, foreground, pos)) continue;
+                        if (!materialReady) {
+                            this->uploadMaterial();
+                            materialReady = true;
+                        }
+                        u32 texture = planeTextureKey(s, p);
+                        if (texture != lastTexture) {
+                            if (!this->uploadTexture(s, p)) continue;
+                            lastTexture = texture;
+                        }
                         this->uploadColor(s, p);
                         NNS_G3dGePushMtx();
                         NNS_G3dGeBegin(GX_BEGIN_QUADS);
-                        if (this->uploadMatrix(s, p, foreground) && this->uploadTexture(s, p)) {
-                            this->uploadMesh(s, p);
-                        }
+                        this->uploadMatrix(p, foreground, pos);
+                        this->uploadMesh(s, p);
                         NNS_G3dGeEnd();
                         NNS_G3dGePopMtx(1);
                     }
@@ -481,21 +502,21 @@ void C3DPlaneCtrl::setTexWH(S3DPlanePart *p, s16 width, s16 height)
 void C3DPlaneCtrl::setGraphicIdx(S3DPlanePart *p, u8 idx, bool async)
 {
     if (!p) return;
-    p->unk_36 = 0;
+    p->graphicPending = 0;
     C3DSprSheet *sheet = this->file.getSpriteSheet(p->texSheet);
     if (sheet == NULL || sheet->data == NULL) {
         return;
     }
     PAC_METADATA_MULTI_HEADER *psVar2 = static_cast<PAC_METADATA_MULTI_HEADER *>(this->file.getMetadata(sheet, NULL));
     if (async) {
-        p->unk_36 = 1;
+        p->graphicPending = 1;
         p->graphicIdx = idx;
         return;
     }
     if (!psVar2 || idx >= psVar2->count) {
         return;
     }
-    p->unk_36 = 0;
+    p->graphicPending = 0;
     PAC_METADATA_MULTI_CHUNK *chunk = &reinterpret_cast<PAC_METADATA_MULTI_CHUNK *>(psVar2 + 1)[idx];
     if (p->texS != chunk->s || p->texT != chunk->t || p->texWidth != chunk->w || p->texHeight != chunk->h) {
         p->texS = chunk->s;
@@ -503,7 +524,7 @@ void C3DPlaneCtrl::setGraphicIdx(S3DPlanePart *p, u8 idx, bool async)
         p->texWidth = chunk->w;
         p->texHeight = chunk->h;
         this->setUpdateFlag(p, PLANE_UPDATE_FLAG_ALL);
-        p->unk_36 = 0;
+        p->graphicPending = 0;
     }
 }
 

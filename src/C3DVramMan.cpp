@@ -93,7 +93,7 @@ bool C3DVramMan::init(int texBlockCount, int plttBlockCount, int uploadEntryCoun
 
     OS_InitMutex(&this->mutex);
 
-    this->unk38 = 0;
+    this->uploadsReady = 0;
 
     if (texBlockCount <= 0 || plttBlockCount <= 0) return false;
     this->texWorkSize = NNS_GfdGetLnkTexVramManagerWorkSize(texBlockCount);
@@ -299,11 +299,14 @@ bool C3DVramMan::getResKeyAddr(SVRAMResource *res, u32 *outAddr)
 void C3DVramMan::onVBlank(void)
 {
     if (GX_GetBankForTex() == GX_VRAM_TEX_NONE) return;
+    if (!this->uploadsReady) return;
+    if (!Vram::HasPendingUploads()) {
+        this->uploadsReady = 0;
+        return;
+    }
     if (GX_GetVCount() <= 193) OS_SpinWaitSysCycles(392);
     if (G3X_IsGeometryBusy()) return;
-    if (this->unk38 == 0) return;
-    this->unk38 = 0;
-    if (Vram::GetPendingUploadSize() == 0) return;
+    this->uploadsReady = 0;
     Vram::ProcessUploadQueue();
 }
 

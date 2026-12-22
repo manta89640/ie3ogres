@@ -54,7 +54,7 @@ public:
     u32 flags;
     int texLoads;
     int plttLoads;
-    u32 unk38;
+    u32 uploadsReady;
 };
 
 extern C3DVramMan *g3DVramMan;

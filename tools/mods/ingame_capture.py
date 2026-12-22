@@ -19,13 +19,7 @@ FPS = 59.8261
 SCREEN = 256 * 192 * 4
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("out", type=Path)
-    parser.add_argument("--frames", type=int, default=440)
-    args = parser.parse_args()
-    core = Core(str(ROOT / "build" / "ie3ogre.jp.nds"), loglevel=4)
-
+def play_opening_match(core, shoot=True):
     def taps(n, key=A):
         for _ in range(n):
             core.run(3, key)
@@ -47,10 +41,21 @@ def main():
     touch(73, 173); core.run(315); taps(80)
     touch(203, 176); core.run(100); touch(127, 55); touch(228, 180); core.run(70); touch(63, 176); core.run(130)
     touch(199, 93); core.run(28); touch(82, 140); core.run(33); drag((191, 92), (168, 5), 18); core.run(16)
+    if not shoot:
+        return
     # Shoot, open the hissatsu list and choose the move.
     core.run(1); touch(190, 33); core.run(41); core.run(19, UP); touch(95, 14); core.run(85)
     touch(127, 176); core.run(60); touch(194, 173); core.run(98)
 
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--frames", type=int, default=440)
+    args = parser.parse_args()
+    core = Core(str(ROOT / "build" / "ie3ogre.jp.nds"), loglevel=4)
+
+    play_opening_match(core)
     core.capture_audio(True)
     core.audio()
     with tempfile.TemporaryDirectory() as temp:

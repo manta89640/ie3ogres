@@ -4,8 +4,11 @@
 #include <nnsys.h>
 
 #include "Shadow.hpp"
+#include "RenderStats.hpp"
 
 #include "init/arm9_init.hpp"
+
+RenderStats gRenderStats;
 
 C3DDevice::~C3DDevice()
 {
@@ -121,16 +124,20 @@ void C3DDevice::reset()
 
 void C3DDevice::finishFrame()
 {
+    ++gRenderStats.frames;
     MI_WaitDma(GX_GetDefaultDMA());
     if (G3X_IsLineBufferUnderflow()) {
+        ++gRenderStats.lineUnderflows;
         G3X_ResetLineBufferUnderflow();
     }
     if (G3X_IsListRamOverflow()) {
+        ++gRenderStats.listOverflows;
         G3X_ResetListRamOverflow();
     }
     s32 overflow = 0;
     s32 res = G3X_IsMtxStackOverflow(&overflow);
     if (res == 0 && overflow) {
+        ++gRenderStats.stackOverflows;
         G3X_ResetMtxStackOverflow();
     }
     NNS_G3dGeFlushBuffer();

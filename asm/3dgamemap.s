@@ -858,7 +858,10 @@ _0205D460:
 	bl NNS_G3dGeBufferOP_N
 _0205D4F0:
 	ldr r0, [r9, #0x5c]
-	bl FUN_ov16_020fa2bc
+	mov r1, r7
+	ldr r2, [sp, #8]
+	ldrb r3, [r9, #0x27]
+	bl _ZN6CModel7drawMapEilb
 	cmp r0, #0
 	addne r8, r8, #1
 _0205D500:

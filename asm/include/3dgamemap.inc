@@ -64,7 +64,7 @@
 .public FUN_ov16_020fa1e4
 .public FUN_ov16_020fa1fc
 .public FUN_ov16_020fa230
-.public FUN_ov16_020fa2bc
+.public _ZN6CModel7drawMapEilb
 .public NNS_G3dGlbFlushP
 .public unk_0208F6F0
 .public STD_TSPrintf

@@ -3,11 +3,36 @@
 #include <nitro.h>
 
 #include "CAllocator.hpp"
+#include "RenderStats.hpp"
 #include "C3DVramMan.hpp"
 
 namespace Vram {
 
 TexPool sTexPool ATTRIBUTE_ALIGN(4);
+
+static const int MaxSpriteSlots = 64;
+static const u32 SpriteBytes = 512;
+static bool sDirtySlots[MaxSpriteSlots];
+static bool sUploadAll;
+
+void InvalidateTexPool(void)
+{
+    sUploadAll = true;
+}
+
+void FlushSpriteTexture(void *data, u32 size)
+{
+    DC_FlushRange(data, size);
+    u32 offset = (u32)data - (u32)sTexPool.buffer;
+    if (!size || offset >= sTexPool.size || sUploadAll) return;
+    if (sTexPool.elementSize != SpriteBytes || sTexPool.count > MaxSpriteSlots || size > sTexPool.size - offset) {
+        InvalidateTexPool();
+        return;
+    }
+    for (u32 slot = offset / SpriteBytes; slot <= (offset + size - 1) / SpriteBytes; ++slot) {
+        sDirtySlots[slot] = true;
+    }
+}
 
 void ClearTexPool(void)
 {
@@ -41,6 +66,7 @@ BOOL InitTexPool(int n, u32 elementSize)
     sTexPool.size = size;
     sTexPool.count = n;
     sTexPool.elementSize = elementSize;
+    InvalidateTexPool();
 
     return TRUE;
 }
@@ -57,7 +83,29 @@ void UploadTexPool(void)
     if (!sTexPool.buffer || sTexPool.res.size <= 0) return;
     if (sTexPool.res.evicted) return;
 
-    g3DVramMan->queueUpload(&sTexPool.res, 0, sTexPool.buffer, sTexPool.size, 0, NULL);
+    if (sUploadAll || sTexPool.elementSize != SpriteBytes || sTexPool.count > MaxSpriteSlots) {
+        if (g3DVramMan->queueUpload(&sTexPool.res, 0, sTexPool.buffer, sTexPool.size, 0, NULL)) {
+            gRenderStats.spriteBytes += sTexPool.size;
+            MI_CpuClear8(sDirtySlots, sizeof(sDirtySlots));
+            sUploadAll = false;
+        }
+        return;
+    }
+
+    int slot = 0;
+    while (slot < sTexPool.count) {
+        if (!sDirtySlots[slot]) {
+            ++slot;
+            continue;
+        }
+        int first = slot;
+        while (slot < sTexPool.count && sDirtySlots[slot]) ++slot;
+        u32 offset = first * SpriteBytes;
+        void *src = static_cast<u8 *>(sTexPool.buffer) + offset;
+        if (!g3DVramMan->queueUpload(&sTexPool.res, offset, src, (slot - first) * SpriteBytes, 0, NULL)) return;
+        gRenderStats.spriteBytes += (slot - first) * SpriteBytes;
+        for (int i = first; i < slot; ++i) sDirtySlots[i] = false;
+    }
 }
 
 void *GetTexPoolElement(int idx)
@@ -85,6 +133,7 @@ BOOL EvictTexPool(void)
 void RestoreTexPool(void)
 {
     g3DVramMan->restoreRes(&sTexPool.res);
+    InvalidateTexPool();
 }
 
 } /* namespace Vram */

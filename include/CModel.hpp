@@ -36,6 +36,11 @@ public:
     /* ov16 0x020faac4 */ bool close(void);
     /* ov16 0x020fab94 */ bool setup(void);
 
+    bool drawMap(int slot, fx32 mapScale, bool hasLocalMatrix);
+    int testVisibility();
+    void drawGeometry();
+    void drawShadow();
+
     SNsbResource *modelRes;
     NNSG3dRenderObj *renderObj;
     u8 unkC;

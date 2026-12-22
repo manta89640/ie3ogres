@@ -1,4 +1,4 @@
-.public DC_FlushRange
+.public _ZN4Vram18FlushSpriteTextureEPvm
 .public _ZN10C3DVramMan10getTexSizeE10GXTexSizeS10GXTexSizeT8GXTexFmt
 .public _ZN10C3DVramMan11getPlttSizeE8GXTexFmt
 .public _ZN10C3DVramMan13getResKeyAddrEP13SVRAMResourcePm
@@ -22,13 +22,12 @@
 .public MI_CpuFill8
 .public MIi_CpuClearFast
 .public MIi_CpuCopy32
-.public MTX_Inverse43
+.public NNS_G3dGlbGetInvV
 .public MTX_RotX43_
 .public MTX_RotY43_
 .public MTX_RotZ43_
 .public NNS_G3dGeBufferOP_N
 .public NNS_G3dGlbFlushVP
-.public NNS_G3dGlb_cameraMtx
 .public NNS_G3dWorldPosToScrPos
 .public _ZN10C3DSprFile14getSpriteSheetEi
 .public _ZN10C3DSprFile18getResKeyAddressesEP11C3DSprSheetPmS2_
@@ -718,7 +717,8 @@ _02115428:
 _0211551C:
 	cmp r11, #0
 	bne _02115574
-	ldr r12, _02115904 ; =NNS_G3dGlb_cameraMtx
+	bl NNS_G3dGlbGetInvV
+	mov r12, r0
 	add lr, sp, #0xe0
 	ldmia r12!, {r0, r1, r2, r3}
 	str lr, [sp, #0x14]
@@ -731,9 +731,6 @@ _0211551C:
 	str r0, [sp, #0x10c]
 	str r0, [sp, #0x108]
 	str r0, [sp, #0x104]
-	ldr r0, [sp, #0x14]
-	mov r1, r0
-	bl MTX_Inverse43
 	ldr r1, [sp, #0x14]
 	mov r0, #0x19
 	mov r2, #0xc
@@ -993,7 +990,6 @@ _021158F4: .word gCameraCtrl
 _021158F8: .word 0x51EB851F
 _021158FC: .word FX_SinCosTable_
 _02115900: .word unk_0208A874
-_02115904: .word NNS_G3dGlb_cameraMtx
 _02115908: .word 0x0000FFEF
 _0211590C: .word 0x0000FFDF
 	arm_func_end FUN_ov16_02115058
@@ -1551,7 +1547,7 @@ _0211610C:
 _0211612C:
 	ldr r0, [r10, #0x14]
 	mov r1, r7
-	bl DC_FlushRange
+	bl _ZN4Vram18FlushSpriteTextureEPvm
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	arm_func_end FUN_ov16_02115eb4
