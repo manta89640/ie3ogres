@@ -897,7 +897,7 @@ def act_script(block=False):
     set &L4, op_400b()
     set &L2, op_408b(L1, {SLOT}, 0)
     fade_out 1
-    op_304a {BLOCK_ACT if block else ACT}
+    op_304a {ACT}
     op_3047
     load_se_bank 2, "{SOUND_BANK}"
     if eq(op_4003(L1), 2) {{

@@ -3,7 +3,7 @@ function 1, 4097 {
     set &L4, op_400b()
     set &L2, op_408b(L1, 466, 0)
     fade_out 1
-    op_304a 109989
+    op_304a 109980
     op_3047
     load_se_bank 2, "3D_998"
     if eq(op_4003(L1), 2) {
