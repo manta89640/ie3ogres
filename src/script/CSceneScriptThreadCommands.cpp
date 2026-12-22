@@ -1501,132 +1501,52 @@ _02100A88:
 }
 #endif
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_treetransformation off
 BOOL CSceneScriptThread::scriptCase(SScriptEvent *event, s32 *result)
 {
-    UScriptVariable argv[32];
-    MI_CpuFill8(argv, 0, sizeof(argv));
+    enum { SwitchOpcode = 0x600B };
+    UScriptVariable arguments[32];
+    MI_CpuFill8(arguments, 0, sizeof(arguments));
 
     event->state++;
     event->complete = TRUE;
-    event->next = this->evaluateArguments(event, argv);
+    event->next = this->evaluateArguments(event, arguments);
 
-    SScriptEvent *switchEvent = this->labels[argv[0].i - 1];
+    SScriptEvent *switchEvent = this->labels[arguments[0].i - 1];
     if (switchEvent == NULL) {
         if (result) {
             *result = 0;
         }
         return FALSE;
     }
-    if (switchEvent->inst->id != 0x600B) {
+    if (switchEvent->inst->id != SwitchOpcode) {
         if (result) {
             *result = 0;
         }
         return FALSE;
     }
-    if (this->labelCount != argv[0].i) {
+    if (this->labelCount != arguments[0].i) {
         if (result) {
             *result = 0;
         }
         return TRUE;
     }
 
-    int i;
-    for (i = 1; i < event->inst->argc; i++) {
-        if (switchEvent->variable[3].i == argv[i].i) {
+    int caseIndex;
+    for (caseIndex = 1; caseIndex < event->inst->argc; caseIndex++) {
+        if (switchEvent->variable[3].i == arguments[caseIndex].i) {
             break;
         }
     }
 
     if (result) {
-        *result = i < event->inst->argc;
+        *result = caseIndex < event->inst->argc;
     }
 
     return TRUE;
 }
-#else
-extern "C" void _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable(void);
-
-asm BOOL CSceneScriptThread::scriptCase(SScriptEvent *event, s32 *result)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    sub sp, sp, #0x80
-    add r5, sp, #0
-    mov r9, r0
-    mov r7, r2
-    mov r4, #0
-    mov r8, r1
-    mov r0, r5
-    mov r1, r4
-    mov r2, #0x80
-    bl MI_CpuFill8
-    ldrsb r1, [r8, #0xb]
-    mov r6, #1
-    mov r0, r9
-    add r1, r1, #1
-    strb r1, [r8, #0xb]
-    mov r1, r8
-    mov r2, r5
-    strb r6, [r8, #0xa]
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r8, #4]
-    ldr r3, [sp]
-    sub r0, r3, #1
-    add r0, r9, r0, lsl #2
-    ldr r2, [r0, #0x114]
-    cmp r2, #0
-    bne _02100B24
-    add sp, sp, #0x80
-    cmp r7, #0
-    strne r4, [r7]
-    mov r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_02100B24:
-    ldr r1, [r2]
-    ldr r0, =0x0000600B
-    ldrh r1, [r1, #4]
-    cmp r1, r0
-    beq _02100B4C
-    add sp, sp, #0x80
-    cmp r7, #0
-    strne r4, [r7]
-    mov r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_02100B4C:
-    ldr r0, [r9, #0x17c]
-    cmp r0, r3
-    beq _02100B6C
-    add sp, sp, #0x80
-    cmp r7, #0
-    strne r4, [r7]
-    mov r0, #1
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_02100B6C:
-    ldr r0, [r8]
-    ldrb r3, [r0, #6]
-    cmp r3, #1
-    ble _02100B98
-    ldr r1, [r2, #0x18]
-_02100B80:
-    ldr r0, [r5, r6, lsl #2]
-    cmp r1, r0
-    beq _02100B98
-    add r6, r6, #1
-    cmp r6, r3
-    blt _02100B80
-_02100B98:
-    cmp r7, #0
-    beq _02100BB0
-    mov r0, #1
-    cmp r6, r3
-    movge r0, #0
-    str r0, [r7]
-_02100BB0:
-    mov r0, #1
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-}
-#endif
+#pragma pop
 
 BOOL CSceneScriptThread::scriptDefault(SScriptEvent *event, s32 *result)
 {

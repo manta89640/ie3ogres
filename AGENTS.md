@@ -239,6 +239,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - When a save pointer changes temporarily, declare the working pointer before the original,
   initialize it after the getter, and try disabling propagation and lifetimes. See CUnitMan::addUnit.
 
+- For a one-based script label index, `#pragma opt_treetransformation off` preserves the
+  index calculation and register allocation in CSceneScriptThread::scriptCase.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

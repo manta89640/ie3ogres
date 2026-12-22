@@ -722,3 +722,9 @@ In `CUnitMan::addUnit`, declare the working save pointer before the original sav
 pointer and assign it after `getSaveData()`. With propagation and lifetimes off,
 the compiler keeps both pointers in their original registers through the final
 copy. Passing the full team index to `UnitSaveSetTeamIdx` avoids an extra mask.
+
+### One-based script labels
+
+In `CSceneScriptThread::scriptCase`, keep the lookup as `labels[arguments[0].i - 1]`
+and disable `opt_treetransformation` for the function. This matches both the lookup
+and the scan of case values without rearranging the label array.
