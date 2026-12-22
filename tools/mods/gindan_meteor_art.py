@@ -197,7 +197,6 @@ def orbit(move):
     points = fx.part("stars", "starlight", stars())
     earth = fx.part("earth", "earth", globe())
     limb = fx.part("limb", "starlight", atmosphere())
-    glint = fx.part("sunrise", "starlight")
     clouds = fx.part("air", "clouds")
     for f in range(56, move.FRAMES):
         eye, aim = move.camera(f)
@@ -218,10 +217,6 @@ def orbit(move):
             earth.show(f, center, orientation, scale, 31)
             projected = scale / (1 - (scale / distance) ** 2) ** .5
             limb.show(f, center, view, projected, 30)
-            if f < 127:
-                shine = pulse(f, 104, 4, 9)
-                pos = add3(center, apply3(scale3([-.735, .67, .22], projected), view))
-                glint.show(f, pos, view, [projected * .85, projected * .27, 1], 31 * shine)
 
         t = span(f, 56, 228)
         if f < move.SKY:
@@ -266,23 +261,32 @@ def ascent(move):
     ring = fx.part("blast", "vortex")
     sparks = [fx.part(f"fleck{i}", "glint") for i in range(4)]
     spark = fx.part("gather", "glint")
-    for f in range(move.HOP - 3, move.CREST + 8):
+    glow_end = move.CREST + 11
+    coil_end = move.CREST + 26
+    for f in range(move.HOP - 3, coil_end + 1):
         eye = move.camera(f)[0]
         p = move.ball(f)
         wind = smooth(span(f, move.HOP - 3, move.CLAMP - 2))
         up = smooth(span(f, 41, 52))
         float_out = smooth(span(f, move.BREACH, 90))
         shine = pulse(f, move.CREST, 5, 7)
-        fade = 1 - smooth(span(f, move.CREST, move.CREST + 7))
+        dissolve = span(f, move.CREST, coil_end)
+        stretch = kit.ease_out(dissolve, 1.5)
         clamp = pulse(f, 36, 12, 14)
         radius = 12 - 6 * smooth(span(f, 17, 31)) + up * 5 + 4 * float_out
         height = 6 + wind * 8 + up * 14 - 16 * float_out
         origin = add3(p, [0, 4 * clamp - 1 - 15 * up + 14 * float_out, 0])
         angle = 16 * min(f, move.LEAP) + move.TWIST[f][1]
-        rot = author.axis(1, angle)
-        opacity = (1 - .48 * pulse(f, 41, 6, 7)) * wind * fade * (1 - .45 * clamp)
+        rot = author.axis(1, angle + 105 * kit.ease_out(dissolve, 2))
+        width = radius * (1 + stretch)
+        scale = [width, height * (1 - .52 * stretch), width]
+        opacity = (1 - .48 * pulse(f, 41, 6, 7)) * wind * (1 - .45 * clamp)
+        opacity *= (1 - dissolve) * (1 - .42 * stretch)
         for part, alpha in ((edge, 19 + 12 * shine), (coil, 28), (thread, 25 + 6 * shine)):
-            part.show(f, origin, rot, [radius, height, radius], opacity * alpha)
+            part.show(f, origin, rot, scale, opacity * alpha)
+        if f > glow_end:
+            continue
+        fade = 1 - smooth(span(f, move.CREST, glow_end))
         if f < 59:
             t = span(f, 43, 58)
             ring.show(f, [0, .4, 1], author.euler([-90, 21 * f, 0]), 7 + 9 * wind + 43 * t,

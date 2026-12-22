@@ -258,7 +258,7 @@ def twin_raion_sfx(sound_dir: Path):
     return out
 
 
-def install_bank(sound_dir: Path, bank: str, cues, template_bank="3D_4420"):
+def install_bank(sound_dir: Path, bank: str, cues, template_bank="3D_4420", *, tune_to_rate=False):
     """Writes the move's DSE bank: one note per cue, each sample at its own rate, doubled hard left and right."""
     pkb, pkh = sound_dir / "sound.pkb", sound_dir / "sound.pkh"
     entries = {key: (offset, size, flags) for key, offset, size, flags in struct.iter_unpack("<4I", pkh.read_bytes())}
@@ -296,12 +296,15 @@ def install_bank(sound_dir: Path, bank: str, cues, template_bank="3D_4420"):
             struct.pack_into("<I", we, 0x2C, max(1, len(adpcm) // 4 - 1))
             w_entries.append(we)
             pcmd_buf += adpcm + bytes(-len(adpcm) % 4)
+            # DSE plays middle C at 32728 Hz. Split tuning is in 1/256 semitones.
+            playback_rate = rate if tune_to_rate else 22050
+            coarse, fine = divmod(round(12 * 256 * math.log2(playback_rate / 32728)), 256)
             for pan in (0, 127):
                 s = bytearray(split_tpl)
                 s[1] = len(new_splits) - 1
                 s[4] = s[5] = s[6] = s[7] = midi_key
                 struct.pack_into("<H", s, 18, idx)
-                struct.pack_into("<Bbbb", s, 20, 42, 0, midi_key, 53 - midi_key)
+                struct.pack_into("<Bbbb", s, 20, fine, coarse, midi_key, 60 - midi_key)
                 s[24], s[25], s[26] = 127, pan, 0
                 new_splits.append(s)
             seconds = (1 + (len(adpcm) - 4) * 2) / rate

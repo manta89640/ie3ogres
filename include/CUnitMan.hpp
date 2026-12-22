@@ -23,21 +23,21 @@ typedef struct {
     u8 teamNo;
     u8 type;
     u16 palette;
-    u8 unk4;
-    u8 unk5;
-    u16 unk6;
-    u8 unk8;
-    u8 unk9;
-    u8 unkA;
-    u8 unkB;
+    u8 overworldVariant;
+    u8 overworldSet;
+    u16 overworldPalette;
+    u8 bodyModel;
+    u8 kitVariant;
+    u8 kind;
+    u8 reserved;
 } st_wear_set;
 /* 0x02099f34 */ extern st_wear_set *gWearSetFile;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2[0x2]; // pad?
-    u16 unk4[2];
+    u8 modelNo;
+    u8 variant;
+    u8 reserved[2];
+    u16 palettes[2];
 } st_shoes_info;
 /* 0x02099ef8 */ extern st_shoes_info *gShoesInfoFile;
 

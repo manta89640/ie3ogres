@@ -6,7 +6,7 @@ import struct
 
 import twin_raion_art as audio
 
-from hissatsu_kit import clamp01, cross, dot, dse_encode_adpcm, lerp3, sub3, unit
+from hissatsu_kit import clamp01, cross, dot, dse_encode_adpcm, lerp3, smooth, sub3, unit
 from nitro import effectmodel as em
 
 FORMAT_PLTT16 = 3
@@ -239,6 +239,11 @@ def cat_coat_texture():
             return 2 if band < .05 else 3
         if band < .25 + .09 * max(0, math.cos(26*v - 8*u)):
             return 4
+        if u > .87 and .72 < v < .84:
+            crease = abs(v - .80 + .28*(1-u))
+            if crease < .014:
+                return 7 if u > .96 else 9
+            return 11 if v > .805 else 13
         if band > .70:
             return 12 if band > .83 else 10
         if band > .62 + .045*math.sin(40*v):
@@ -299,17 +304,51 @@ def cat_face_texture(relaxed=False):
 
 
 CHEST_PROFILE = [
-    (-4.12, .42, .68, .36, .06), (-3.52, 1.32, 1.53, .23, .13),
-    (-2.70, 1.61, 1.94, .07, .23), (-1.40, 1.64, 1.92, .11, .34),
-    (.12, 1.47, 1.62, .29, .47), (1.32, 1.25, 1.40, .33, .55),
-    (1.92, 0, 0, .35, .61),
+    (-4.05, .52, .70, .36, .06), (-3.54, 1.10, 1.38, .23, .12),
+    (-3.05, 1.38, 1.76, .06, .18), (-2.55, 1.43, 1.87, .06, .23),
+    (-1.84, 1.54, 1.90, .10, .30), (-1.06, 1.48, 1.74, .22, .37),
+    (-.45, 1.27, 1.42, .38, .42), (.12, .87, .99, .48, .47),
+    (.48, 0, 0, .53, .50),
+]
+WAIST_PROFILE = [
+    (-1.24, .64, .82, .04, .33), (-.96, 1.32, 1.50, .10, .37),
+    (-.62, 1.25, 1.43, .22, .43), (-.33, 1.17, 1.30, .26, .48),
+    (-.06, 1.26, 1.38, .07, .54), (.24, .81, .92, -.02, .58),
 ]
 HAUNCH_PROFILE = [
-    (-1.92, 0, 0, .32, .31), (-1.04, 1.14, 1.24, .36, .39),
-    (.35, 1.43, 1.57, .32, .49), (1.67, 1.53, 1.72, .30, .59),
-    (2.94, 1.69, 1.91, .25, .69), (3.88, 1.45, 1.59, .18, .76),
-    (4.52, .84, 1.00, .13, .81), (4.78, 0, 0, .13, .82),
+    (.32, 0, 0, .46, .48), (.87, .87, .99, .46, .52),
+    (1.55, 1.31, 1.40, .36, .57), (2.25, 1.49, 1.64, .33, .63),
+    (2.94, 1.59, 1.79, .25, .69), (3.58, 1.55, 1.64, .19, .74),
+    (4.07, 1.26, 1.41, .13, .78), (4.27, 1.06, 1.27, .12, .80), (4.46, .85, 1.06, .12, .81),
+    (4.73, .40, .56, .13, .84), (4.81, 0, 0, .13, .85),
 ]
+
+
+def inner_hip(x, z):
+    return math.exp(-((z-4.10)/.64)**2) * (.16*math.exp(-(x/.32)**2) - .13*math.exp(-((abs(x)-.58)/.28)**2))
+
+
+def torso_mesh(profile, shoulder=False):
+    def contour(point):
+        x, y, z = point
+        blade = math.exp(-((z+2.9)/.63)**2) if shoulder else math.exp(-((z-3.05)/.82)**2)
+        ridge = math.exp(-((abs(x)-.92)/.45)**2)
+        width = 1 + .14*blade*math.exp(-((y-.60)/.88)**2) - .19*clamp01(-y/1.7)
+        if not shoulder and y < -.38:
+            y += inner_hip(x, z)
+        return x*width, y + .20*blade*ridge*clamp01(y), z
+
+    return [[(contour(p), uv, color) for p, uv, color in face] for face in lathe_z(profile, ambient=.80)]
+
+
+def under_tail(sweep):
+    def underside(ring):
+        z, _, radius, center, _ = ring
+        return [0., center - radius + inner_hip(0., z), z]
+
+    if sweep < .5:
+        return lerp3(underside(HAUNCH_PROFILE[8]), underside(HAUNCH_PROFILE[7]), 2*sweep)
+    return lerp3(underside(HAUNCH_PROFILE[7]), underside(HAUNCH_PROFILE[6]), 2*sweep - 1)
 
 
 def build_neck_mesh():
@@ -361,34 +400,8 @@ def cat_ear(side):
     return ear
 
 
-THIGH_PROFILE = [
-    (.85, .20, .30, -.06, .12), (.40, .66, .89, .01, .16),
-    (-.35, .81, 1.05, .12, .22), (-1.15, .68, .84, .32, .36),
-    (-2.04, .48, .57, .51, .49), (-2.45, .43, .45, .55, .57),
-    (-2.77, .16, .17, .55, .61),
-]
-
-
-LEG_SEGMENTS = 7
-
-
-def leg_vertex(ring, index):
-    y, rx, rz, center, _ = ring
-    angle = 2 * math.pi * index / LEG_SEGMENTS
-    return rx * math.cos(angle), y, center + rz * math.sin(angle)
-
-
-def thigh_contact(sweep):
-    def surface(ring):
-        return lerp3(leg_vertex(ring, 5), leg_vertex(ring, 6), .77)
-
-    u = 2.15 + 1.70*sweep
-    i = int(u)
-    return lerp3(surface(THIGH_PROFILE[i]), surface(THIGH_PROFILE[i+1]), u-i)
-
-
 def build_cat_leg_mesh(hind, lower):
-    segs = LEG_SEGMENTS
+    segs = 7
     if lower:
         offset = -.90 if hind else -.25
         length = 2.20 if hind else 2.05
@@ -401,14 +414,22 @@ def build_cat_leg_mesh(hind, lower):
             (-.03-length, .08, .14, offset, .99),
         ]
     elif hind:
-        spec = THIGH_PROFILE
+        spec = [
+            (.85, .20, .30, -.06, .12), (.40, .66, .89, .01, .16),
+            (-.35, .81, 1.05, .12, .22), (-1.15, .68, .84, .32, .36),
+            (-2.04, .48, .57, .51, .49), (-2.45, .43, .45, .55, .57),
+            (-2.77, .16, .17, .55, .61),
+        ]
     else:
         spec = [
             (.72, .19, .28, .00, .14), (.26, .59, .72, .01, .21),
             (-.52, .63, .74, -.05, .28), (-1.55, .45, .54, -.14, .41),
             (-2.55, .42, .46, -.20, .57), (-2.89, .17, .18, -.20, .60),
         ]
-    rings = [([leg_vertex(ring, i) for i in range(segs)], ring[4]) for ring in spec]
+    rings = []
+    for y, rx, rz, cz, vv in spec:
+        ring = [(rx * math.cos(2 * math.pi * i / segs), y, cz + rz * math.sin(2 * math.pi * i / segs)) for i in range(segs)]
+        rings.append((ring, vv))
     polys = []
     for k in range(len(rings) - 1):
         r0, v0 = rings[k]
@@ -501,8 +522,9 @@ def build_cat_pac_nsbmd():
         parts.append({"name": name, "texture": texture, "polygons": mesh, "alpha": 31,
                       "cull": "none", "depthUpdate": True, "polyId": outline})
 
-    part("cat_body", lathe_z(CHEST_PROFILE, ambient=.80))
-    part("cat_haunch", lathe_z(HAUNCH_PROFILE, ambient=.80))
+    part("cat_body", torso_mesh(CHEST_PROFILE, True))
+    part("cat_haunch", torso_mesh(HAUNCH_PROFILE))
+    part("cat_waist", lathe_z(WAIST_PROFILE, ambient=.80))
     part("cat_neck", build_neck_mesh())
     head = build_cat_head_mesh()
     part("cat_head", head, "goose_face", 2)
@@ -1018,41 +1040,63 @@ def grooming_sound(rate, short):
     return dse_encode_adpcm(samples)
 
 
-def install_sound_bank(sound_dir, bank, names):
+def shell_flight(rate, seconds):
+    rng = random.Random(479)
+    samples = []
+    turbulence = wind = rumble = phase = spin = 0.
+    for i in range(round(rate * seconds)):
+        t = i / rate
+        u = t / seconds
+        approach = smooth((u - .29) / .67)
+        spin += math.tau * (12 - 5*u) / rate
+        phase += math.tau * (810 - 330*u + 510*approach + 18*math.sin(spin)) / rate
+        turbulence += (.23 + .19*approach) * (rng.uniform(-1., 1.) - turbulence)
+        wind += .52 * (turbulence - wind)
+        rumble += .057 * (wind - rumble)
+        whistle = math.sin(phase) + .24*math.sin(2*phase + spin)
+        pressure = (.49 + .51*approach) * (1 + .09*math.sin(spin))
+        envelope = smooth(t/.065) * smooth((seconds-t)/.024)
+        samples.append(envelope * pressure * (wind - .55*rumble + .21*whistle))
+    return dse_encode_adpcm(audio.normalise(samples, 19200))
+
+
+def install_sound_bank(sound_dir, bank, names, flight_seconds):
     rate = 22050
     entries = audio._bank_entries(sound_dir)
     with (sound_dir / "sound.pkb").open("rb") as archive:
-        def wave(source, index, speed=1., start=0.):
+        def layer(source, index, speed, gain=1., delay=0., *, start=0., attack=.002, release=.09):
             raw = audio.ie3_wave(archive, entries, source, index, rate, speed)
-            return raw[round(start*rate):]
+            return raw[round(start*rate):], gain, round(delay*rate), attack, release
 
-        def clip(seconds, velocity, *layers):
+        def clip(seconds, velocity, *layers, room=0.):
             length = round(seconds*rate)
-            mix = audio.mix(length, *((samples, gain, round(delay*rate)) for samples, gain, delay in layers))
-            fade = min(.095*rate, length*.27)
-            for i in range(length):
-                mix[i] *= min(1., i/18, (length-1-i)/fade)
-            return dse_encode_adpcm(audio.normalise(mix, 25300)), rate, velocity
+            mix = [0.] * length
+            for samples, gain, offset, attack, release in layers:
+                count = min(len(samples), length - offset)
+                rise = max(1, round(attack*rate))
+                fall = max(1, round(release*rate))
+                for i in range(count):
+                    envelope = smooth(i/rise) * smooth((count-1-i)/fall)
+                    mix[offset+i] += samples[i] * gain * envelope
+            if room:
+                mix = audio.reverb(mix, rate, .55, room, damp=.52, tail=.16)
+                mix = audio.fade_tail(mix, rate, .16)
+            return dse_encode_adpcm(audio.normalise(mix, 21600)), rate, velocity
 
         cues = {
-            "cock_back": clip(.16, 112, (wave("0840", 2, .96), 1., 0)),
-            "cock_fwd": clip(.28, 118, (wave("0840", 3, 1.12, .084), 1., 0),
-                             (wave("0840", 9, 1.06), .53, 0)),
-            "hoist_wind": clip(.24, 79, (wave("089", 199, 1.36, .06), 1., 0)),
-            "aim_lock": clip(.31, 92, (wave("0930", 6, 1.35), 1., 0)),
-            "cannon_fire": clip(.78, 127, (wave("4050", 1, 1.19), .74, 0),
-                                (wave("0780", 1, .82), 1., .009),
-                                (wave("0840", 1, 1.15), .66, .021),
-                                (wave("089", 199, .91), .29, .16)),
-            "shell_fly": clip(.97, 101, (wave("021", 51, .91), .78, 0),
-                              (wave("089", 199, 1.14), .74, .32)),
-            "explosion": clip(1.27, 124, (wave("040", 324), .84, 0),
-                              (wave("021", 52, 1.16), .62, .034)),
-            "butt_thud": clip(.31, 107, (wave("4270", 11, .87), 1., 0),
-                              (wave("0840", 10, .94), .5, .047)),
-            "opp_splat": clip(.31, 103, (wave("2680", 9, 1.04), 1., 0)),
-            "opp_bounce": clip(.21, 93, (wave("4270", 11, 1.18), 1., 0)),
-            "salute_ting": clip(.36, 88, (wave("034", 338, 1.08), 1., 0)),
+            "cock_back": clip(.21, 112, layer("0840", 2, .96)),
+            "cock_fwd": clip(.34, 115, layer("0840", 3, 1.12, start=.084, release=.16),
+                             layer("0840", 9, 1.06, .53, release=.065), room=.07),
+            "aim_lock": clip(.39, 66, layer("0930", 6, 1.32, attack=.26, release=.12)),
+            "cannon_fire": clip(.54, 119, layer("4050", 1, 1.19, .74, release=.08),
+                                layer("0780", 1, .82, 1., .009, release=.42),
+                                layer("0840", 1, 1.15, .66, .021, release=.43), room=.12),
+            "shell_fly": (shell_flight(rate, flight_seconds), rate, 96),
+            "explosion": clip(1.33, 115, layer("040", 324, 1., .84, .020, release=.65),
+                              layer("021", 52, 1.16, .62, .054, attack=.018, release=.84), room=.18),
+            "butt_thud": clip(.23, 83, layer("4270", 11, .87, release=.15)),
+            "opp_splat": clip(.32, 95, layer("2680", 9, 1.04, release=.20), room=.08),
+            "salute_ting": clip(.47, 83, layer("034", 338, 1.08, attack=.004, release=.32), room=.10),
             "groom_long": (grooming_sound(rate, False), rate, 101),
             "groom_short": (grooming_sound(rate, True), rate, 96),
         }

@@ -8,6 +8,7 @@
 #include "CUnitMan.hpp"
 #include "CAllocator.hpp"
 #include "StringUtil.hpp"
+#include "ZealBeyond.hpp"
 // clang-format on
 
 
@@ -347,12 +348,21 @@ BOOL GetBodyPlttOffsetAndSize(void *pkh, int wearNo, int wearType, s32 *outOffse
 void GetHairModelPath(Unit *unit, int quality, char *pkbOutPath, char *nsbmdOutName)
 {
     sprintf(pkbOutPath, "/data_iz/model/char/p%ch.pkb", GetModelQuality(quality));
+    if (quality == ZealBeyond::BEYOND) {
+        sprintf(nsbmdOutName, "zealH%04d.nsbmd_", unit->base.faceNo);
+        return;
+    }
     sprintf(nsbmdOutName, "p%ch00%04d00.nsbmd_", GetModelQuality(quality), unit->base.faceNo);
 }
 
 void GetFaceModelPath(Unit *unit, int quality, char *pkbOutPath, char *nsbmdOutName)
 {
     sprintf(pkbOutPath, "/data_iz/model/char/p%cf.pkb", GetModelQuality(quality));
+    if (quality == ZealBeyond::AWAKENING || quality == ZealBeyond::BEYOND) {
+        ZealBeyond::selectCasterFace(unit->base.faceNo);
+        sprintf(nsbmdOutName, "zeal%c%04d.nsbmd_", quality == ZealBeyond::AWAKENING ? 'R' : 'F', unit->base.faceNo);
+        return;
+    }
     sprintf(nsbmdOutName, "p%cf00%04d00.nsbmd_", GetModelQuality(quality), unit->base.faceNo);
 }
 
@@ -363,7 +373,11 @@ void GetBodyModelPath(Unit *unit, int quality, int wearNo, int wearType, char *p
     sprintf(pkbOutPath, "/data_iz/model/char/p%cb.pkb", GetModelQuality(quality));
     u8 bodyNo = unit->base.bodyNo;
     u8 bodyType = unit->base.bodyType;
-    sprintf(nsbmdOutName, "p%cb%02d%02d%02d.nsbmd_", GetModelQuality(quality), wearSet->unk8, bodyType, bodyNo);
+    if (quality == ZealBeyond::BEYOND) {
+        sprintf(nsbmdOutName, "zealB%02d%02d%02d.nsbmd_", wearSet->bodyModel, bodyType, bodyNo);
+        return;
+    }
+    sprintf(nsbmdOutName, "p%cb%02d%02d%02d.nsbmd_", GetModelQuality(quality), wearSet->bodyModel, bodyType, bodyNo);
 }
 
 void GetKitNumberTexPath(int wearNo, int wearType, char *pkbOutPath, char *nsbtxOutName)
@@ -371,7 +385,7 @@ void GetKitNumberTexPath(int wearNo, int wearType, char *pkbOutPath, char *nsbtx
     st_wear_set *wearSet = &gWearSetFile[wearNo] + wearType;
 
     sprintf(pkbOutPath, "/data_iz/model/char/ptb.pkb");
-    sprintf(nsbtxOutName, "ptb00%02d%02d.nsbtx_", wearSet->teamNo, wearSet->unk9);
+    sprintf(nsbtxOutName, "ptb00%02d%02d.nsbtx_", wearSet->teamNo, wearSet->kitVariant);
 }
 
 void GetShoesModelPath(Unit *unit, int quality, int shoesNo, char *pkbOutPath, char *nsbmdOutName)
@@ -380,7 +394,11 @@ void GetShoesModelPath(Unit *unit, int quality, int shoesNo, char *pkbOutPath, c
 
     sprintf(pkbOutPath, "/data_iz/model/char/p%cs.pkb", GetModelQuality(quality));
     u8 bodyType = unit->base.bodyType;
-    sprintf(nsbmdOutName, "p%cs%02d%02d%02d.nsbmd_", GetModelQuality(quality), shoesInfo->unk0, bodyType, shoesInfo->unk1);
+    if (quality == ZealBeyond::BEYOND) {
+        sprintf(nsbmdOutName, "zealS%02d%02d%02d.nsbmd_", shoesInfo->modelNo, bodyType, shoesInfo->variant);
+        return;
+    }
+    sprintf(nsbmdOutName, "p%cs%02d%02d%02d.nsbmd_", GetModelQuality(quality), shoesInfo->modelNo, bodyType, shoesInfo->variant);
 }
 
 void GetCharacterMotionPath(Unit *unit, int motNo, char *pkbOutPath, char *pacOutName)
@@ -421,14 +439,14 @@ void GetBodyModelOffsetAndSize(void *pkh, Unit *unit, int wearNo, int wearType, 
     }
 
     PackHeaderGetOffsetAndSize(
-        pkh, (wearSet->unk8 * 10000) + (unit->base.bodyType * 100) + (bodyNo), outOffset, outSize);
+        pkh, (wearSet->bodyModel * 10000) + (unit->base.bodyType * 100) + (bodyNo), outOffset, outSize);
 }
 
 void GetKitNumberTexOffsetAndSize(void *pkh, int wearNo, int wearType, s32 *outOffset, size_t *outSize)
 {
     st_wear_set *wearSet = &gWearSetFile[wearNo] + wearType;
 
-    PackHeaderGetOffsetAndSize(pkh, (wearSet->teamNo * 100) + (wearSet->unk9), outOffset, outSize);
+    PackHeaderGetOffsetAndSize(pkh, (wearSet->teamNo * 100) + (wearSet->kitVariant), outOffset, outSize);
 }
 
 void GetShoesModelOffsetAndSize(void *pkh, Unit *unit, int shoesNo, s32 *outOffset, size_t *outSize)
@@ -436,7 +454,7 @@ void GetShoesModelOffsetAndSize(void *pkh, Unit *unit, int shoesNo, s32 *outOffs
     st_shoes_info *shoesInfo = &gShoesInfoFile[shoesNo];
 
     PackHeaderGetOffsetAndSize(
-        pkh, (shoesInfo->unk0 * 10000) + (unit->base.bodyType * 100) + (shoesInfo->unk1), outOffset, outSize);
+        pkh, (shoesInfo->modelNo * 10000) + (unit->base.bodyType * 100) + (shoesInfo->variant), outOffset, outSize);
 }
 
 void GetCharacterMotionSizeAndOffset(void *pkh, int bodyType, int motNo, s32 *outOffset, size_t *outSize)
@@ -487,14 +505,14 @@ u32 GetOverworldBodyCode(int bodyType, int wearNo, int wearType, int param3)
         bodyType = BODYTYPE_NORMAL;
     }
 
-    return ((wearSet->unk5) * 1000000) + (bodyType * 10000) + (wearSet->unk4 * 100) + (param3);
+    return ((wearSet->overworldSet) * 1000000) + (bodyType * 10000) + (wearSet->overworldVariant * 100) + (param3);
 }
 
 u32 GetOverworldBodyCode(int wearNo, int wearType)
 {
     st_wear_set *wearSet = &gWearSetFile[wearNo] + wearType;
 
-    return wearSet->unk6;
+    return wearSet->overworldPalette;
 }
 
 int GetMapNameHash(void *pkh, const char *str)

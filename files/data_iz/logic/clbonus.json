@@ -371,9 +371,9 @@
       "prestige": 90,
       "bonusExp": 532,
       "dropItems": [
-        959,
-        979,
-        502
+        857,
+        858,
+        859
       ],
       "dropRates": [
         100,
@@ -382,7 +382,7 @@
       ],
       "extraDropRates": [
         0,
-        15,
+        0,
         0
       ],
       "reserved": [

@@ -1,0 +1,236 @@
+"""Install the saved Great Valley kit and squad on the custom-moves branch."""
+import copy
+import json
+import shutil
+import struct
+import sys
+from pathlib import Path
+
+from skip_prologue import ROOT
+from gamedata import GameData, ieutil, table
+
+DATA = ROOT / 'files/data_iz'
+TEAM = 668
+WEAR = 561
+UNITS = (3754, 3784, 485, 2570, 504, 358, 3749, 3802, 3713, 460, 3844,
+         3898, 3769, 3798, 3741, 3909, 686, 954)
+LEARN = (
+    (82, 1, 469, 14, 234, 27, 493, 43),
+    (122, 1, 211, 10, 495, 25, 137, 41),
+    (482, 1, 466, 13, 54, 24, 488, 45),
+    (68, 1, 128, 1, 479, 15, 355, 37),
+    (59, 1, 213, 9, 484, 33, 115, 46),
+    (105, 1, 485, 18, 380, 30, 212, 42),
+    (76, 1, 481, 17, 139, 28, 244, 40),
+    (56, 1, 468, 10, 477, 32, 65, 48),
+    (66, 1, 217, 1, 470, 17, 365, 40),
+    (480, 1, 483, 8, 62, 36, 496, 50),
+    (494, 1, 250, 20, 281, 35, 467, 46),
+    (61, 1, 478, 1, 337, 26, 458, 52),
+    (489, 1, 368, 28, 322, 37, 53, 52),
+    (63, 1, 151, 17, 490, 33, 306, 52),
+    (433, 1, 235, 20, 52, 31, 491, 52),
+    (146, 1, 70, 31, 61, 40, 492, 52),
+    (278, 1, 61, 1, 475, 30, 60, 51),
+    (187, 1, 61, 1, 474, 30, 51, 47),
+)
+MANUALS = {857: 473, 858: 486, 859: 487}
+
+
+def register_png(source, directory, name):
+    target = directory / name
+    shutil.copyfile(source, target)
+    manifest = directory / 'meson.build'
+    lines = manifest.read_text().splitlines(True)
+    entry = f"    '{name}',\n"
+    if entry not in lines:
+        end = lines.index(')\n')
+        index = next((i for i in range(1, end) if entry < lines[i]), end)
+        lines.insert(index, entry)
+        manifest.write_text(''.join(lines))
+
+
+def colors(values):
+    return b''.join(struct.pack('<H', sum((v >> 3) << (5 * i) for i, v in enumerate(rgb)))
+                    for rgb in map(bytes.fromhex, values.split()))
+
+
+def fit_chest(texture, keeper):
+    data = bytearray(texture)
+
+    def remap(start, stride, columns, rows):
+        for y, src_y in enumerate(rows):
+            for x, src_x in enumerate(columns):
+                old = src_y * stride + src_x
+                new = y * stride + x
+                color = (texture[start+old//2] >> (4*(old%2))) & 15
+                offset = start + new//2
+                shift = 4*(new%2)
+                data[offset] = (data[offset] & ~(15<<shift)) | (color<<shift)
+
+    # The badge quad uses only the first ten texels across. Keep a clear strip above it.
+    badge = (0,0,0,0,1,2,4,5,7,8,9,10,11,12,13,14) if keeper else (0,0,0,0,0,1,2,4,5,7,8,9,11,12,13,14)
+    remap(424+8448, 16, range(10), badge)
+    columns = (0,1,2,4,5,6,7,8) if keeper else (0,1,2,4,5,7,8,9,9)
+    rows = (0,1,2,4,5,6,7,9,10,11,12,13) if keeper else (0,1,2,4,6,9,10,12,12,12,12,13)
+    remap(424+9088, 64, columns, rows)
+    if not keeper:
+        remap(424+9088+7*32, 64, (0,), (4,))
+    return bytes(data)
+
+
+def away_texture(home, keeper):
+    data = bytearray(home)
+    assert len(data) == 11240 and data[392:397] == b'uni00'
+
+    def palette(index, values, start=0):
+        address = 11048 + index * 32 + start * 2
+        packed = colors(values)
+        data[address:address + len(packed)] = packed
+
+    palette(0, '102931 184239 ' + '184239 ' * 13, 1)
+    if keeper:
+        palette(3, '252a41 303956 3c496a 4d5e7e 637997 8196ad e8b964 f2e8c8')
+        palette(4, '252a41 303956 3c496a 465576 506281 617797 7087a5 8196ad 94abc0')
+    else:
+        palette(1, '082b29 0b312e 0e3734 103d38 10443b 104a40 115044 135647 '
+                   '155c4c 17624f 196953 1c6e57 1f755c 237c60 278366 2a896a')
+        palette(3, '898e80 9fa496 b4b9ac cacabc dfdccd f1eada 19755f dba657')
+        palette(4, '80887c 90978b a1a799 b4b7aa c5c6b7 d4d3c4 e2ddcf eee6d5 f6eede '
+                   '102029 183139 293941 314a52 104841 19755f deaa52')
+    return data
+
+
+def install_overworld():
+    import zlib
+    path = DATA / 'spr/char'
+    header = path / 'ppb.pkh'
+    payload = path / 'ppb.pkb'
+    records = {row[0]:row for row in struct.iter_unpack('<4I',header.read_bytes())}
+    data = bytearray(payload.read_bytes())
+    ramps = (
+        '10614a 238b6a 102931 295262 e6b462 10524a 20836a 10524a 20836a b4ac9c eee6d5',
+        '733139 b45a4a 102931 295262 e6b462 182939 314a5a 182939 314a5a 944138 cd634a',
+        '9fa496 eee6d5 102931 295262 deaa52 104841 19755f b4b7aa f6eede 104841 19755f',
+        '3c496a 8196ad 102931 295262 e6b462 182939 314a5a 182939 314a5a 506281 94abc0',
+    )
+    for i, ramp in enumerate(ramps,1):
+        key = zlib.crc32(f'ppb{5100+i:04}.plt'.encode())
+        original = records[zlib.crc32(f'ppb{i:04}.plt'.encode())][1]
+        if key not in records:
+            records[key] = (key,len(data),32,0)
+            data.extend(data[original:original+32])
+        offset = records[key][1]
+        data[offset+4:offset+26] = colors(ramp)
+    payload.write_bytes(data)
+    header.write_bytes(b''.join(struct.pack('<4I',*records[key]) for key in sorted(records)))
+
+
+def install_kit(game, assets):
+    ptb = DATA / 'model/char/ptb'
+    manifest = ptb / 'pack.json'
+    header = DATA / 'face2d/ppu.pkh'
+    payload = DATA / 'face2d/ppu.pkb'
+    index = bytearray(header.read_bytes())
+    count, = struct.unpack_from('<H', index, 22)
+    keys = struct.unpack_from(f'<{count}I', index, 48)
+    palettes = dict(zip(keys, struct.iter_unpack('32s', payload.read_bytes()), strict=True))
+    wear = game.doc('wearset.json')['entries']
+    assert len(wear) == WEAR or (len(wear) == WEAR + 4 and wear[WEAR]['teamNo'] == 51)
+    new_wear = []
+    for number, role in enumerate(('Field', 'Keeper'), 1):
+        for path in sorted((assets / 'Portraits' / role).glob('*.png')):
+            register_png(path, DATA / 'face2d/fab', f'fab51{number:02d}{path.name}')
+        png = (assets / 'Portraits' / role / '0000.png').read_bytes()
+        start = png.index(b'PLTE') + 4
+        home = colors(png[start:start+48].hex(' ', 3))
+        away = ('101e2c 1c3042 2b435a 40596f 252a41 587286 3c496a 506281 7087a5 94abc0 e8b964'
+                if number == 2 else '394945 72847a 9fa496 cacabc e2ddcf 103830 104841 196153 238d6c deaa52 f6eede')
+        texture = (assets / 'Textures' / role / f'Great-Valley-{role}.nsbtx').read_bytes()
+        texture = fit_chest(texture, number == 2)
+        for variant in (number, number + 2):
+            key = 5100 + variant
+            path = ptb / f'ptb{key:06}.nsbtx'
+            path.write_bytes(texture if variant < 3 else away_texture(texture, number == 2))
+            palettes[key] = (home if variant < 3 else home[:2] + colors(away) + home[24:],)
+            contents = manifest.read_text()
+            if path.name not in contents:
+                before = '        {"code": 9901,'
+                assert before in contents
+                manifest.write_text(contents.replace(before, '        {"code": %d, "file": "%s"},\n' % (key,path.name) + before))
+    for variant in range(1, 5):
+        new_wear.append(dict(wear[variant], teamNo=51, palette=5100+variant, param6=5100+variant))
+    install_overworld()
+    wear[WEAR:] = new_wear
+    game.save_simple('wearset.json', wear)
+    body = b''.join(palettes[key][0] for key in sorted(palettes))
+    head = index[:48] + struct.pack(f'<{len(palettes)}I', *sorted(palettes))
+    head.extend(bytes(-len(head) % 32))
+    struct.pack_into('<H', head, 16, len(head))
+    struct.pack_into('<H', head, 22, len(palettes))
+    payload.write_bytes(body)
+    header.write_bytes(head)
+    for kind in ('po_e', 'mgu_tu', 'pkup_e'):
+        register_png(assets / 'Emblems' / (kind+'.png'), DATA / 'pic2d/team' / kind, f'{kind}{TEAM:08}.png')
+
+
+def squad(game):
+    players = game.load_players()
+    by_id = {p['unitNo']: p for p in players}
+    for n, (unit, moves) in enumerate(zip(UNITS, LEARN, strict=True), 1):
+        player = by_id[unit]
+        player['defaultWearNo'] = WEAR
+        player['position'] = 1 if n in (1,18) else 2 if n <= 4 or n in (12,15) else 3 if n <= 8 else 4
+        if n in (17,18):
+            player['nickname'] = 'サーレム' if n == 17 else 'バルテミ'
+        for j in range(4):
+            player[f'learn{j}Command'], player[f'learn{j}Level'] = moves[j*2:j*2+2]
+            player[f'learn{j}Grade'] = 0
+    game.save_players(players)
+    teams = game.load_teams()
+    base = copy.deepcopy(teams[1])
+    base.update(code=TEAM, teamNo=TEAM, name='グレイトヴァリー', wearNo=WEAR,
+                teamNameNoNext=0, captainUnitNo=UNITS[0])
+    for number, member in enumerate(base['members'], 1):
+        member.update(unitNo=UNITS[number-1] if number<=18 else 0,
+                      rosterSlot=number if number<=16 else 0, uniformNo=number if number<=18 else 0,
+                      levelOffset=0, aiCmdMode=0)
+    assert teams[-1]['code'] < TEAM or teams[-1]['name']==base['name']
+    game.write('team.json', dict(game.doc('team.json'), entries=[t for t in teams if t['code'] != TEAM]+[base]))
+
+
+def items(game):
+    commands = game.load_commands()
+    doc = game.doc('item.json')
+    schema = table.parse_schema(doc['schema'])
+    descriptions = game.doc('item.str.json')
+    for item, cmd in [*MANUALS.items(), (968, None)]:
+        raw = bytearray()
+        table.encode_record(schema, doc['entries'][item], raw)
+        record = bytearray(ieutil.decrypt_dat(raw, 44))
+        name = commands[cmd]['name'] if cmd else 'グレイトヴァリーウェア'
+        assert not record[29] or record.startswith(name.encode('cp932'))
+        record[:29] = name.encode('cp932').ljust(29, b'\0')
+        record[29:42] = bytes(13)
+        if cmd:
+            info = commands[cmd]
+            struct.pack_into('<BHHH',record,29,15,cmd,10000,0xa3a+info['category'])
+            desc = f"{'　風林火山'[info['element']]}　ＴＰ{info['tpCost']}　{info['partnerCount']+1}人の秘伝書"
+        else:
+            record[29] = 21
+            struct.pack_into('<H',record,34,0x835)
+            struct.pack_into('<H',record,38,WEAR)
+            desc = 'グレイトヴァリーのウェア。'
+        slot = descriptions['entries'][item]
+        assert slot['slot'] == int.from_bytes(record[42:], 'little') and len(desc.encode('cp932')) < 32
+        slot['text'] = desc
+        doc['entries'][item] = table.decode_record(schema, ieutil.encrypt_dat(bytes(record),44),0)
+    game.write('item.json',doc)
+    game.write('item.str.json',descriptions)
+
+
+if __name__ == '__main__':
+    game = GameData()
+    install_kit(game, Path(sys.argv[1]))
+    squad(game)
+    items(game)

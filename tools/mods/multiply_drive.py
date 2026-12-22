@@ -479,29 +479,33 @@ def script():
 
 def lettering():
     letters = [
-        ("マ", 182, (5, 20), (9, 17)), ("ル", 104, (140, 157), (68, 77)),
-        ("チ", 118, (102, 118), (49, 58)), ("プライ", 457, (4, 56), (9, 33)),
-        ("ド", 143, (140, 158), (69, 78)), ("ラ", 275, (107, 122), (54, 61)),
-        ("イ", 104, (2, 19), (8, 16)), ("ブ", 115, (3, 22), (48, 56)),
+        ("マ", 182, 5, 20), ("ル", 104, 140, 157),
+        ("チ", 118, 102, 118), ("プライ", 457, 4, 56),
+        ("ド", 143, 140, 158), ("ラ", 275, 107, 122),
+        ("イ", 104, 2, 19), ("ブ", 115, 3, 22),
     ]
     assert "".join(c for c, *_ in letters) == NAME
     banners = DATA / "pic3d/script/mbv_c"
     plates = DATA / "pic2d/cmd/mbd_c"
-    glyphs = [kit.cut_glyph(banners / f"mbv_c{src}.png", kit.BANNER_INK, *b) for _, src, b, _ in letters]
+    glyphs = [kit.cut_glyph(banners / f"mbv_c{src}.png", kit.BANNER_INK, left, right)
+              for _, src, left, right in letters]
     gaps = [1] * (len(letters) - 1)
     assert kit.lay_out(glyphs, gaps, 0)[1] <= 188
     banner = banners / f"mbv_c{SLOT}.png"
     kit.banner_png(banner, banners / "mbv_c104.png", glyphs, gaps, cell=192)
     banner.with_suffix(".json").write_text((banners / "mbv_c104.json").read_text().replace('"w": 160', '"w": 192'))
     kit.add_pack_entries(banners / "pack.json", [{"name": f"mbv_c{SLOT}.pac_", "file": banner.name}])
-    glyphs = []
-    for letter, src, _, cols in letters:
-        source = 288 if letter == "ブ" else src
-        glyphs.append(kit.cut_glyph(plates / f"mbd_c{source:08}.png", kit.PLATE_INK, *cols))
-    width = kit.lay_out(glyphs, gaps, 0)[1]
-    assert width <= 88
+    menu = {
+        "マ": (111, 53, 60), "ル": (104, 68, 77), "チ": (170, 70, 77),
+        "プ": (170, 9, 17), "ラ": (167, 57, 63), "イ": (167, 64, 70),
+        "ド": (297, 71, 77), "ブ": (288, 48, 56),
+    }
+    glyphs = [kit.cut_glyph(plates / f"mbd_c{src:08}.png", kit.PLATE_INK, left, right)
+              for src, left, right in (menu[c] for c in NAME)]
+    gaps = [1] * (len(glyphs) - 1)
+    assert kit.lay_out(glyphs, gaps, 9)[1] <= 86
     plate = f"mbd_c{SLOT:08}.png"
-    kit.plate_png(plates / plate, plates / "mbd_c00000104.png", glyphs, gaps, start=(96 - width) // 2)
+    kit.plate_png(plates / plate, plates / "mbd_c00000104.png", glyphs, gaps)
     meson = plates / "meson.build"
     text = meson.read_text()
     if plate not in text:

@@ -40,9 +40,8 @@ T_SMASH = T_CUT2 + 4 / KF
 T_WHITE = T_SMASH + 11 / KF
 T_CUT3 = T_SMASH + 16 / KF
 LANDING = 60
-HEAVEN_FRAMES = 84
+HEAVEN_FRAMES = LANDING + 6
 T_CUT4 = T_CUT3 + HEAVEN_FRAMES / KF
-T_HEAV_FADE = T_CUT4 - 8 / KF
 T_END = T_CUT4 + 38 / KF
 
 F_CUT0_S, F_CUT0_E = 0, round(T_CUT1 * KF)
@@ -162,7 +161,14 @@ def _sample_dribble_run(drib_joints, body_nodes, elapsed_sec, z_start):
             r0 = author.mul3(_UPRIGHT_WAIST, r0)
         elif nm in ("leg1L", "leg1R"):
             r0 = author.mul3(r0, _UPRIGHT_LEG)
+        elif nm == "head" and rf < DRIB_LO + 4:
+            # Aurora Dribble turns its head once. Continue the settled gaze across each stride.
+            carry = _sample_channel(drib_joints[j_idx].get("r"), DRIB_HI + rf - DRIB_LO, node["r"], True)
+            r0 = blend_rotation(carry, r0, smooth(span(rf, DRIB_LO + 2, DRIB_LO + 4)))
         rots[nm] = r0
+    chest = author.mul3(rots["chest"], rots["waist"])
+    forward = author.mul3(author.axis(0, 14), kit.transpose(chest))
+    rots["head"] = blend_rotation(forward, rots["head"], .35)
     return waist_t, rots
 
 
@@ -334,12 +340,9 @@ def reaction_tracks(body_nodes, body_type):
     upper = {n["name"]: (i, n["r"]) for i, n in enumerate(body_nodes)
              if n["name"] in ("waist", "chest", "head") or n["name"].startswith("arm")}
 
-    # Wind God’s Dance faces downfield. The defender already turns at the root.
-    def sample(source, frame, heading):
-        pose = {name: _sample_channel(source[i].get("r"), frame, rest, is_rot=True)
+    def sample(source, frame):
+        return {name: _sample_channel(source[i].get("r"), frame, rest, is_rot=True)
                 for name, (i, rest) in upper.items()}
-        pose["waist"] = author.mul3(pose["waist"], kit.yaw(heading - 180))
-        return pose
 
     def blend(a, b, u):
         return {name: blend_rotation(a[name], b[name], u) for name in a}
@@ -358,7 +361,8 @@ def reaction_tracks(body_nodes, body_type):
         if f <= 51:
             # Wind God's Dance, from the first sidelong glance through the rising turn.
             frame = 149 + 14 * span(f, 4, 46)
-            pose = sample(wind, frame, -19 + 11 * smooth(span(f, 25, 37)))
+            pose = sample(wind, frame)
+            pose["waist"] = author.mul3(pose["waist"], kit.yaw(-199 + 11 * smooth(span(f, 25, 37))))
             first = pulse(f, 16, 11, 14)
             second = pulse(f, 39, 13, 9)
             pose["chest"] = author.mul3(author.axis(0, -10), pose["chest"])
@@ -371,14 +375,18 @@ def reaction_tracks(body_nodes, body_type):
         else:
             # The Wall, 03_at_s0. Keep the braced sit and turn to watch the escape.
             source = 42 + 6 * smooth(span(f, LANDING, LANDING + 13))
-            pose = sample(wall, source, 180)
-            pose["chest"] = author.mul3(author.axis(0, 13 * pulse(f, 64, 4, 9)), pose["chest"])
-            follower = smooth(span(f, HEAVEN_FRAMES - 5, HEAVEN_FRAMES + 14))
+            pose = sample(wall, source)
+            lean = 13 * pulse(f, 64, 4, 9) - (0, 8, 5)[body_type] * smooth(span(f, 60, 64))
+            pose["chest"] = author.mul3(author.axis(0, lean), pose["chest"])
+            follower = smooth(span(f, LANDING + 3, HEAVEN_FRAMES + 14))
             chin = 18 + 18 * pulse(f, 64, 5, 9) + 13 * follower
             pose["head"] = author.mul3(author.euler([chin, -21 - 62 * follower, 0]), pose["head"])
             for name in pose:
                 start = 52 if name.endswith("L") else 51
-                pose[name] = blend_rotation(reach[name], pose[name], smooth(span(f, start, LANDING)))
+                u = smooth(span(f, start, LANDING))
+                mid = blend_rotation(reach[name], pose[name], .5)
+                pose[name] = (blend_rotation(reach[name], mid, 2 * u) if u < .5 else
+                              blend_rotation(mid, pose[name], 2 * u - 1))
         poses.append(pose)
 
     def track(*keys):
@@ -389,6 +397,45 @@ def reaction_tracks(body_nodes, body_type):
                    (30, .08, -.02, .10), (34, -.86, .04, .21), (39, -1, .08, .11),
                    (45, -.77, .02, .22), (50, -.16, -.10, .09))
     return poses, weight
+
+
+def bend_limb(delta, pole, a, b):
+    direction = kit.unit(delta)
+    distance = min(math.hypot(*delta), a + b - .005)
+    along = (a*a + distance*distance - b*b) / (2 * distance)
+    axis = kit.unit(kit.cross(pole, direction))
+    bend = kit.cross(direction, axis)
+    upper = add3(scale3(direction, along), scale3(bend, math.sqrt(max(0, a*a - along*along))))
+    return axis, scale3(upper, -1/a), scale3(sub3(upper, scale3(direction, distance)), 1/b)
+
+
+def brace_hand(joints):
+    landing = F_CUT3_S + LANDING
+    a = -joints["arm2R"]["t"][landing][0]
+    b = -joints["arm3R"]["t"][landing][0]
+    chain = ["arm1R", "chest", "waist"]
+    shoulder = kit.world_point(joints, chain, landing)
+    target = [shoulder[0] - .45 * a, .28 * b, shoulder[2] - .34 * b]
+
+    def align(x, original):
+        z = kit.unit(kit.cross(x, original[3:6]))
+        return kit.basis(x, kit.cross(z, x), z)
+
+    for f in range(landing, TOTAL_FRAMES):
+        chest = author.mul3(joints["chest"]["r"][f], joints["waist"]["r"][f])
+        upper = author.mul3(joints["arm1R"]["r"][f], chest)
+        lower = author.mul3(joints["arm2R"]["r"][f], upper)
+        palm = author.mul3(joints["arm3R"]["r"][f], lower)
+        delta = sub3(target, kit.world_point(joints, chain, f))
+        _, arm_x, forearm_x = bend_limb(delta, scale3(upper[:3], -1), a, b)
+        arm, forearm = align(arm_x, upper), align(forearm_x, lower)
+        for name, child, parent in (("arm1R", arm, chest), ("arm2R", forearm, arm), ("arm3R", palm, forearm)):
+            joints[name]["r"][f] = author.mul3(child, kit.transpose(parent))
+
+    for name in ("arm1R", "arm2R", "arm3R"):
+        rotations = joints[name]["r"]
+        for f in range(landing - 3, landing):
+            rotations[f] = blend_rotation(rotations[f], rotations[landing], smooth(span(f, landing - 4, landing)))
 
 
 def place_falling_leg(joints, f, frame, side, plant, yaw, seated, seat_height, leg):
@@ -407,17 +454,9 @@ def place_falling_leg(joints, f, frame, side, plant, yaw, seated, seat_height, l
     foot = blend_rotation(kit.yaw(yaw), rotation, slide)
 
     hip = kit.world_point(joints, [upper, "waist"], f)
-    delta = sub3(ankle, hip)
-    direction = kit.unit(delta)
     a, b = -joints[lower]["t"][f][1], -joints[boot]["t"][f][1]
-    distance = min(math.hypot(*delta), a + b - .005)
-    along = (a*a + distance*distance - b*b) / (2 * distance)
     pole = [.22 if side == "L" else -.22, slide, 1 - slide]
-    axis = kit.unit(kit.cross(pole, direction))
-    bend = kit.cross(direction, axis)
-    knee = add3(scale3(direction, along), scale3(bend, math.sqrt(max(0, a*a - along*along))))
-    thigh_y = scale3(knee, -1/a)
-    shin_y = scale3(sub3(knee, scale3(direction, distance)), 1/b)
+    axis, thigh_y, shin_y = bend_limb(sub3(ankle, hip), pole, a, b)
     thigh = kit.basis(axis, thigh_y, kit.cross(axis, thigh_y))
     shin = kit.basis(axis, shin_y, kit.cross(axis, shin_y))
     joints[upper]["r"][f] = author.mul3(thigh, kit.transpose(joints["waist"]["r"][f]))
@@ -462,6 +501,7 @@ def build_opponent_joints(body_nodes, body_type=0):
 
     for f in range(TOTAL_FRAMES):
         t = frame_time(f)
+        frame = round((t - T_CUT3) * KF)
         joints["root"]["t"][f] = [0.0, 0.0, OPP_Z]
         joints["root"]["r"][f] = kit.yaw(180.0)
         if f <= F_CUT2_E:
@@ -477,7 +517,6 @@ def build_opponent_joints(body_nodes, body_type=0):
             fl, fr, yaw_l, yaw_r = fl_def, fr_def, 10, -12
             rotations = {name: author.euler(angles) for name, angles in pose.items()}
         else:
-            frame = round((t - T_CUT3) * KF)
             rotations = reactions[frame]
             shift, depth, drop = weight[frame]
             wx, wz = stride * shift, leg * depth
@@ -485,7 +524,7 @@ def build_opponent_joints(body_nodes, body_type=0):
             fr, yaw_r = footsteps(frame, right)
 
         wy = base_wy - drop * leg
-        if f >= F_CUT3_S and frame >= 50:
+        if frame >= 50:
             fall = span(frame, 50, LANDING)
             wy = lerp(wy, seat_height, fall * fall) + .065 * leg * pulse(frame, LANDING + 2, 2, 4)
             wx = lerp(wx, -.07 * leg, smooth(fall))
@@ -499,11 +538,12 @@ def build_opponent_joints(body_nodes, body_type=0):
             joints["hairR"]["r"][f] = author.euler([0.0, 0.0, -3.0 * math.sin(t * 4.0)])
 
         for side, plant, yaw in (("L", fl, yaw_l), ("R", fr, yaw_r)):
-            if f < F_CUT3_S or frame <= 50:
+            if frame <= 50:
                 kit.place_foot(joints, side, f, plant, 1.0, kit.yaw(yaw))
             else:
                 place_falling_leg(joints, f, frame, side, plant, yaw, seated, seat_height, leg)
 
+    brace_hand(joints)
     return joints
 
 
@@ -867,6 +907,11 @@ def build_effect2_anims(part_names):
                    OPP_Z + 0.57 * radius * math.sin(phase + dt * 0.27)]
             twinkle = (0.5 + 0.5 * math.sin(phase + dt * (5 + i % 4))) ** 2
             fade = smooth(span(rise, 0, 0.12)) * (1 - smooth(span(rise, 0.85, 1)))
+            if i in (4, 9) and idx >= LANDING:
+                drift = ease_out(span(idx, LANDING, LANDING + 12))
+                side = 1 if i == 4 else -1
+                pos = [side * (5 + 11 * drift), 1 + (6 + side * 2) * drift, OPP_Z + 4]
+                fade = pulse(idx, LANDING + 2, 2, 4)
             joints[name]["t"][f] = pos
             joints[name]["r"][f] = kit.billboard(pos, eye, 10 * math.sin(dt + phase))
             joints[name]["s"][f] = [0.87 + .81 * twinkle] * 3
@@ -1100,9 +1145,8 @@ def act_script():
                 "            op_3081 0, 0 &",
                 "            fade_in 33, 10 &",
             ]
-            tick_heav_fade = max(0, round(span(T_HEAV_FADE, T_CUT3, T_CUT4) * (e_k - s_k) / SPEED))
             extra = (
-                f"        at_frame {tick_heav_fade} {{\n"
+                f"        at_frame {round(LANDING / SPEED)} {{\n"
                 "            fade_out 33, 13 &\n"
                 "        }\n"
             )

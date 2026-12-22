@@ -399,7 +399,6 @@ mbd_c_png_files = files(
     'mbd_c00000462.png',
     'mbd_c00000463.png',
     'mbd_c00000464.png',
-    'mbd_c00000465.png',
     'mbd_c00000466.png',
     'mbd_c00000467.png',
     'mbd_c00000468.png',
@@ -410,7 +409,6 @@ mbd_c_png_files = files(
     'mbd_c00000473.png',
     'mbd_c00000474.png',
     'mbd_c00000475.png',
-    'mbd_c00000476.png',
     'mbd_c00000477.png',
     'mbd_c00000478.png',
     'mbd_c00000479.png',
@@ -426,6 +424,11 @@ mbd_c_png_files = files(
     'mbd_c00000489.png',
     'mbd_c00000490.png',
     'mbd_c00000491.png',
+    'mbd_c00000492.png',
+    'mbd_c00000493.png',
+    'mbd_c00000494.png',
+    'mbd_c00000495.png',
+    'mbd_c00000496.png',
 )
 
 mbd_c_pac_files = []

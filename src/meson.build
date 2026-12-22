@@ -41,6 +41,7 @@ ie3ogre_cpp += files(
     'CBgMenuRadioButton.cpp',
     'CMotion.cpp',
     'CNsbResourceMan.cpp',
+    'ZealBeyond.cpp',
     'script/CSceneScriptThread.cpp',
     'C3DPlaneCtrl.cpp',
     'mainmenuscreen/CMainMenuScreenEnterName.cpp',

@@ -183,7 +183,7 @@ def pointed_foot(shin_down, facing, point_degrees):
 
 # ---------------------------------------------------------------- cameras and billboards
 
-def camera_nsbca(rig_nodes, cuts, camera_at, roll_degrees):
+def camera_nsbca(rig_nodes, cuts, camera_at, roll_degrees, *, orient_eye=False):
     """cuts: [(clip, start, end)]; each cut gets one extra frame continuing its last camera move (the camera clips
     are padded), so the camera does not freeze while the objects play out their final frame."""
     shots = []
@@ -203,7 +203,10 @@ def camera_nsbca(rig_nodes, cuts, camera_at, roll_degrees):
             t = [[math.sin(a), math.cos(a), 0] for _, _, a in shots]
         else:
             t = [node["t"]] * frames
-        joints.append({"t": t, "r": [node["r"]] * frames})
+        rotations = [node["r"]] * frames
+        if orient_eye and node["name"] == "eye":
+            rotations = [billboard(target, eye) for eye, target, _ in shots]
+        joints.append({"t": t, "r": rotations})
     return author.build_nsbca("cmr", frames, joints)
 
 
@@ -607,6 +610,13 @@ def cue_bank(source, bank, notes, source_bank="3D_034", fades=None, raise_poly=F
 
 def install_cue_bank(bank, notes, source_bank="3D_034", fades=None, raise_poly=False):
     """Adds (or updates in place) the bank `bank` in sound.pkb/pkh."""
+    def build(source):
+        return cue_bank(source, bank, notes, source_bank, fades=fades, raise_poly=raise_poly)
+
+    install_derived_bank(bank, source_bank, build)
+
+
+def install_derived_bank(bank, source_bank, build):
     directory = DATA / "sound"
     pkb, pkh = directory / "sound.pkb", directory / "sound.pkh"
     entries = {key: (offset, size, flags) for key, offset, size, flags in struct.iter_unpack("<4I", pkh.read_bytes())}
@@ -614,7 +624,7 @@ def install_cue_bank(bank, notes, source_bank="3D_034", fades=None, raise_poly=F
     key = zlib.crc32(f"{bank.lower()}.sew".encode())
     with pkb.open("r+b") as archive:
         archive.seek(offset)
-        data = cue_bank(archive.read(size), bank, notes, source_bank, fades=fades, raise_poly=raise_poly)
+        data = build(archive.read(size))
         if key in entries:
             offset, size, _ = entries[key]
             archive.seek(offset)

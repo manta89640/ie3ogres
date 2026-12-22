@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""Mod recipe for ロイヤルクレスト (Royal Crest): late-game 3-player 山 shoot, evolution of ザ・クレスト.
-
-6-cut high-speed choreography faithful to the design document (~5.5 s playback):
-  00 (The Lift):   Solo Gouenji (L1) drives an explosive loft kick upward, imbuing the ball with blazing gold light (NO crest yet).
-  01 (The Wait):   Ball arcs high on real gravity (G=142) while L2 & L3 blast into frame at full sprint and slam into coiled stances.
-  02 (Rightmost):  Front-right hero angle on L3 — deep hip coil, tension beat, explosive inside-foot whip & impact!
-  03 (Leftmost):   Front-left hero angle on L2 — deep hip coil, tension beat, explosive inside-foot whip & impact!
-  04 (Centre/All): Symmetrical dead-center front shot — L1 rockets high & whips down-forward as all 3 boots slam simultaneously;
-                   the ornate Royal Crest ERUPTS ONLY ON TRIPLE IMPACT -> 0.28 s blazing surge -> violent launch & heavy recoil!
-  05 (Flight):     Rear-3/4 chase toward the goal — ball & 3D crest tear forward at 230+ u/s with thick, blazing streams of glowing
-                   light roaring strictly back along the kick direction.
-"""
+"""Royal Crest (ロイヤルクレスト). Three players converge on a lofted ball for one volley."""
 
 import argparse
 import math
@@ -40,13 +29,10 @@ def k(seconds):
     return round(seconds * KF)
 
 
-# Shared real physical gravity for ball loft & Gouenji's leap
-G = 142.0
 BALL_GROUND = [0.0, 2.2, 1.6]
-BALL_PEAK_Y = 33.5
+BALL_PEAK_Y = 37.5
 HIT = [0.0, 8.8, 4.6]
 
-V_LOFT = math.sqrt(2.0 * G * (BALL_PEAK_Y - BALL_GROUND[1]))  # ~94.3 u/s
 T_LIFT_STEP = 0.16
 T_LIFT_PLANT = 0.34
 T_LIFT_BACK = 0.42
@@ -54,44 +40,47 @@ T_LIFT_KICK = 0.54
 T_LIFT_FOLLOW = 0.72
 T_LIFT_RECOVER = 0.90
 
-T_BALL_UP = V_LOFT / G  # ~0.664 s
-T_BALL_DOWN = math.sqrt(2.0 * (BALL_PEAK_Y - HIT[1]) / G)  # ~0.590 s
-T_BALL_APEX = T_LIFT_KICK + T_BALL_UP  # ~1.204 s
-T_STRIKE = T_LIFT_KICK + T_BALL_UP + T_BALL_DOWN  # ~1.794 s (1.25 s crisp real gravity arc!)
-T_RELEASE = T_STRIKE + 0.40  # ~2.194 s (0.40 s bombastic triple-impact power surge + double pulse!)
+T_FLANK_IN = 26 / KF
+T_PLANT = 49 / KF
+STEP = 5 / KF
+T_FLANK_STRIDE = T_PLANT - STEP
+T_COCKED = 55 / KF
+T_SWING = 57 / KF
+T_TAKEOFF = 47 / KF
+T_VOLLEY_PAN = 50 / KF
+T_AIR_COIL = 56 / KF
+T_STRIKE = 64 / KF
+PRESS_FRAMES = 15
+T_RELEASE = T_STRIKE + PRESS_FRAMES / KF
+T_LAND = T_RELEASE + 11 / KF
+FLIGHT_START = k(T_RELEASE) + 15
 
-# Gouenji's explosive sky-leap for the center strike
-T_TAKEOFF = T_STRIKE - 0.38  # ~1.414 s
-T_AIR_COIL = T_STRIKE - 0.15  # ~1.644 s (0.15 s explosive downward whip!)
-T_LAND = T_RELEASE + 0.38  # ~2.574 s
+# Solve the parabola through the boot, apex and contact on the chosen beat.
+rise = math.sqrt(BALL_PEAK_Y - BALL_GROUND[1])
+fall = math.sqrt(BALL_PEAK_Y - HIT[1])
+T_BALL_UP = (T_STRIKE - T_LIFT_KICK) * rise / (rise + fall)
+T_BALL_APEX = T_LIFT_KICK + T_BALL_UP
+G = 2 * (BALL_PEAK_Y - BALL_GROUND[1]) / T_BALL_UP ** 2
+V_LOFT = G * T_BALL_UP
 
-# Flankers (L2 left, L3 right) already planted in coiled ready stances -> weight shift -> deep coil -> full-extension whip!
-T_FLANK_IN = 0.86
-T_FLANK_STRIDE = 1.34
-T_PLANT = 1.48
-T_COCKED = 1.60
-T_SWING = 1.64  # 0.154 s explosive cubic whip into T_STRIKE!
-
-# 6 bombastic cuts (~5.0 s total playback): all 3 impact cuts spend 70%+ ON THE IMPACT itself!
-CUT_TIMES = [
-    ("00", 0.04, 0.86),                       # 0.82 s — Lift kick, imbuing ball with blazing gold light (NO crest!)
-    ("01", 0.86, 1.62),                       # 0.76 s — Ball high in clear air; L2 & L3 blast in wide & plant!
-    ("02", T_SWING, T_STRIKE + 0.33),         # 0.48 s — Rightmost (L3) whip -> CRUSHING ON-IMPACT HOLD!
-    ("03", T_SWING, T_STRIKE + 0.33),         # 0.48 s — Leftmost (L2) whip -> CRUSHING ON-IMPACT HOLD!
-    ("04", T_AIR_COIL - 0.06, T_LAND + 0.22), # 1.21 s — Centre (L1) + all 3 wide triangle -> SURGE -> DETONATION & HEAVY RECOIL!
-    ("05", T_LAND + 0.22, 4.06),              # 1.27 s — Supersonic goal approach with blazing kick-aligned light streams!
+CUTS = [
+    ("00", 1, 26),
+    ("01", 26, 49),
+    ("02", 43, 62),
+    ("03", 46, 62),
+    ("04", k(T_SWING) + 1, FLIGHT_START),
+    ("05", FLIGHT_START, FLIGHT_START + 39),
 ]
-CUTS = [(nn, k(a), k(b)) for nn, a, b in CUT_TIMES]
+CUT_TIMES = [(nn, a / KF, b / KF) for nn, a, b in CUTS]
 CUT_MAP = {nn: (a, b) for nn, a, b in CUT_TIMES}
-FRAMES = max(end for _, _, end in CUTS) + 2
+FRAMES = CUTS[-1][2] + 2
 
 
 # ---------------------------------------------------------------- ball
 
 def drive(t):
-    """Explosive compression push during the 0.40 s triple-kick power surge."""
     u = span(t, T_STRIKE, T_RELEASE)
-    return 0.9 * ease_out(u * 4.0, 2.0) + 3.4 * (u ** 2.5)
+    return 0.75 * ease_out(u * 5.0, 2) + 0.65 * smooth(u) + 1.4 * u ** 4
 
 
 def ball_path(t):
@@ -106,7 +95,6 @@ def ball_path(t):
         u = span(t, T_STRIKE, T_RELEASE)
         trem = 0.14 * math.sin(t * 105.0)
         return [trem * 0.4, HIT[1] + 0.2 * u + trem, HIT[2] + drive(t)]
-    # Supersonic late-game cannon drive straight toward goal (205 -> 295 u/s; ends ~z=445 right in front of net!)
     a = t - T_RELEASE
     y = HIT[1] + 0.2 + 2.0 * ease_out(a / 1.8, 1.8)
     z = HIT[2] + drive(T_RELEASE) + 195.0 * a + 28.0 * a * a
@@ -126,8 +114,7 @@ def ball_track():
         spin.append(author.euler([angle % 360.0, 0.0, 0.0]))
         if T_STRIKE <= t <= T_RELEASE:
             u = span(t, T_STRIKE, T_RELEASE)
-            throb = 0.07 * pulse(t, T_STRIKE + 0.14, 0.03, 0.08)
-            sq = 0.26 * ease_out(u * 4.5, 2.0) + throb
+            sq = 0.2 * ease_out(u * 6, 2) + 0.12 * pulse(u, 0.2, 0.2, 0.3) + 0.14 * u ** 3
             scale.append([1.0 - 0.5 * sq, 1.0 + 0.42 * sq, 1.0 - sq])
         elif T_RELEASE < t <= T_RELEASE + 0.16:
             st = 0.38 * (1.0 - span(t, T_RELEASE, T_RELEASE + 0.16))
@@ -140,9 +127,8 @@ def ball_track():
 # ---------------------------------------------------------------- anatomical helpers & pole-vector leg IK
 
 def arm(side, down, forward, elbow=24):
-    """Strictly anatomical shoulder/elbow Euler helper (never dislocates or bends elbows backwards)."""
-    down = max(8.0, min(68.0, down))
-    forward = max(-38.0, min(64.0, forward))
+    down = max(-55.0, min(72.0, down))
+    forward = max(-95.0, min(78.0, forward))
     elbow = max(16.0, min(110.0, elbow))
     sign = 1 if side == "R" else -1
     return {f"arm1{side}": [0.0, sign * forward, sign * down], f"arm2{side}": [0.0, sign * elbow, 0.0]}
@@ -162,7 +148,6 @@ def body_rig(body_nodes):
     hip_x = abs(t["leg1L"][0])
     arm_x = abs(t["arm1L"][0])
     scale = leg / 8.82
-    # Wide exaggerated separation so inner kicking legs snap out nearly straight (full athletic extension) into the ball!
     extra_w = max(0.0, arm_x - 2.3) * 0.25
     flank_x = 2.2 + 0.96 * leg + hip_x + 1.2 * scale + extra_w
     return {
@@ -172,7 +157,7 @@ def body_rig(body_nodes):
 
 
 def safe_look_at(joints, f, target, max_pitch_up=26.0, max_pitch_down=24.0, max_yaw=40.0, weight=0.80):
-    """Anatomically clamped neck look-at in chest-local frame — zero broken necks."""
+    """Limit head rotation in chest space."""
     chest_world = author.mul3(author.mul3(joints["chest"]["r"][f], joints["waist"]["r"][f]), joints["root"]["r"][f])
     head = kit.world_point(joints, ["head", "chest", "waist", "root"], f)
     d_world = kit.unit(sub3(target, head))
@@ -187,9 +172,7 @@ def safe_look_at(joints, f, target, max_pitch_up=26.0, max_pitch_down=24.0, max_
 
 def solve_leg_ik(joints, side, f, target_root, pole_root, foot_frame_root=None,
                  air_foot_euler=None, air_weight=0.0):
-    """Analytic pole-vector 2-bone leg IK in root space.
-    Knee strictly flexes along local +X in [8 deg, 132 deg] toward `pole_root`, preventing sideways
-    knee twists, hyperextension, and gimbal snaps even during 1,400 deg/s explosive kick whips."""
+    """Solve for the ankle in root space with knee flexion limited to 8–132 degrees."""
     waist = joints["waist"]
     thigh, shin, foot = (joints[part + side] for part in ("leg1", "leg2", "leg3"))
     hip = add3(kit.apply3(thigh["t"][f], waist["r"][f]), waist["t"][f])
@@ -257,26 +240,21 @@ def run_direction(side):
 # ---------------------------------------------------------------- center player (L1: Gouenji / "3rd man")
 
 CENTER_KEYS = [
-    # Blistering run-in -> deep coil -> EXAGGERATED under-the-ball sky-loft kick -> high athletic follow-through!
     (0.00, {"waist": [22, 8, 0], "chest": [10, -8, 0], **arms((50, 30, 74), (50, -24, 74))}),
     (T_LIFT_STEP, {"waist": [20, -10, 0], "chest": [8, 10, 0], **arms((48, -22, 70), (48, 34, 70))}),
     (T_LIFT_PLANT, {"waist": [18, -30, -10], "chest": [6, 20, -4], **arms((32, 50, 50), (42, -36, 66))}),
     (T_LIFT_BACK, {"waist": [16, -38, -12], "chest": [6, 26, -6], **arms((22, 58, 42), (38, -38, 70))}),
     (T_LIFT_KICK, {"waist": [-10, 18, -8], "chest": [-6, -12, -4], **arms((40, -28, 52), (22, 56, 40))}),
     (T_LIFT_FOLLOW, {"waist": [-22, 32, -6], "chest": [-12, -18, -2], **arms((38, -36, 44), (16, 62, 32))}),
-    # Locked-in athletic ready stance -> coiled spring-crouch (dead-square on the ball, zero side-to-side wobble!)
     (T_LIFT_RECOVER, {"waist": [14, 0, 0], "chest": [4, 0, 0], **arms((50, 22, 62), (50, 22, 62))}),
     (1.14, {"waist": [18, 0, 0], "chest": [6, 0, 0], **arms((48, -22, 74), (48, -22, 74))}),
     (T_TAKEOFF - 0.03, {"waist": [22, 0, 0], "chest": [6, 0, 0], **arms((44, -36, 80), (44, -36, 80))}),
-    # EXPLOSIVE sky-leap & MASSIVE twisting aerial side-volley wind-up (root yaw opens -42 deg + waist -28 deg!)
-    (T_TAKEOFF + 0.09, {"waist": [-8, -20, -10], "chest": [-4, 12, -4], **arms((30, 46, 46), (40, -30, 64))}),
-    (T_AIR_COIL, {"waist": [-14, -28, -16], "chest": [-8, 18, -6], **arms((22, 54, 42), (34, -36, 68))}),
-    # VIOLENT full-body sweeping whip across into top-center of ball at T_STRIKE!
-    (T_STRIKE - 0.04, {"waist": [4, 6, -6], "chest": [2, -6, -2], **arms((40, 10, 48), (32, 24, 52))}),
-    (T_STRIKE, {"waist": [14, 24, 6], "chest": [8, -14, 2], **arms((46, -32, 56), (26, 56, 44))}),
-    (T_RELEASE, {"waist": [16, 28, 8], "chest": [10, -16, 4], **arms((46, -36, 58), (24, 60, 42))}),
-    # Huge sweeping follow-through & VIOLENT Newton's-3rd-law blast-back + deep braced skid landing!
-    (T_RELEASE + 0.14, {"waist": [-14, 34, 8], "chest": [-8, -18, 4], **arms((30, -36, 44), (24, 56, 38))}),
+    (T_TAKEOFF + 0.09, {"waist": [-8, -20, -10], "chest": [-4, 12, -4], **arms((10, 58, 40), (30, -54, 66))}),
+    (T_AIR_COIL, {"waist": [-30, -42, -26], "chest": [-12, 24, -12], **arms((-36, 68, 26), (16, -84, 52))}),
+    (T_STRIKE - 0.07, {"waist": [-2, 6, -10], "chest": [0, -6, -6], **arms((-8, 22, 34), (-18, 8, 42))}),
+    (T_STRIKE, {"waist": [24, 32, 14], "chest": [12, -20, 6], **arms((30, -68, 36), (-12, 68, 38))}),
+    (T_RELEASE, {"waist": [32, 44, 18], "chest": [14, -24, 8], **arms((32, -80, 28), (-8, 76, 26))}),
+    (T_RELEASE + 0.14, {"waist": [-18, 54, 26], "chest": [-10, -30, 8], **arms((-22, -58, 28), (4, 68, 30))}),
     (T_LAND - 0.04, {"waist": [12, 14, 2], "chest": [8, -6, 0], **arms((36, 32, 56), (36, -28, 56))}),
     (T_LAND + 0.10, {"waist": [36, 4, 0], "chest": [20, -2, 0], **arms((38, 44, 68), (38, -32, 68))}),
     (T_LAND + 0.34, {"waist": [22, 2, 0], "chest": [12, 0, 0], **arms((52, 20, 52), (52, -14, 52))}),
@@ -295,18 +273,18 @@ def center_waist_offset(t):
 
 
 def center_jump_y(t, rig):
-    """Higher, more dramatic vertical leap separating L1 cleanly above the crest & flankers with full leg extension."""
-    peak_y = max(7.8, (HIT[1] + 2.0 + 0.80 * rig["leg"]) - rig["hip_y"])
     if t <= T_TAKEOFF or t >= T_LAND:
         return 0.0
+    contact_y = HIT[1] + 1.9 + 0.82 * rig["leg"] - rig["hip_y"]
+    apex_y = contact_y + 7.5 * rig["scale"]
+    if t < T_AIR_COIL:
+        return apex_y * ease_out(span(t, T_TAKEOFF, T_AIR_COIL), 2)
     if t < T_STRIKE:
-        u = span(t, T_TAKEOFF, T_STRIKE)
-        return peak_y * (1.0 - (1.0 - u) ** 2.2)
+        return lerp(apex_y, contact_y, ease_in(span(t, T_AIR_COIL, T_STRIKE), 2))
     if t <= T_RELEASE:
-        u = span(t, T_STRIKE, T_RELEASE)
-        return peak_y * (1.0 + 0.04 * math.sin(math.pi * u))
+        return contact_y - 1.25 * ease_out(span(t, T_STRIKE, T_RELEASE), 2)
     u = span(t, T_RELEASE, T_LAND)
-    return peak_y * max(0.0, 1.0 - u ** 2.2)
+    return (contact_y - 1.25) * (1 - u * u) + 5.0 * u * (1 - u)
 
 
 def center_root_pos(t, rig):
@@ -330,7 +308,6 @@ def center_root_pos(t, rig):
         return [x_strike, center_jump_y(t, rig), lerp(z_crouch, z_strike, u)]
     if t <= T_RELEASE:
         return [x_strike, center_jump_y(t, rig), z_strike + 0.72 * drive(t)]
-    # Heavy Newton's-3rd-law aerial blast-back + deep braced turf skid on landing!
     air_u = span(t, T_RELEASE, T_LAND)
     skid_u = ease_out(span(t, T_LAND, T_LAND + 0.30), 2.1)
     z0 = z_strike + 0.72 * drive(T_RELEASE)
@@ -339,24 +316,22 @@ def center_root_pos(t, rig):
 
 
 def center_root_yaw(t):
-    """Turn whole body open (-42 deg) on aerial ascent for a massive visible side-volley swing, then whip through (+14 deg)!"""
     if t <= T_TAKEOFF:
         return 0.0
     if t <= T_AIR_COIL:
-        return -42.0 * ease_out(span(t, T_TAKEOFF, T_AIR_COIL), 1.6)
+        return -58.0 * ease_out(span(t, T_TAKEOFF, T_AIR_COIL), 1.6)
     if t <= T_STRIKE:
-        return lerp(-42.0, 14.0, ease_in(span(t, T_AIR_COIL, T_STRIKE), 2.1))
+        return lerp(-58.0, 14.0, ease_in(span(t, T_AIR_COIL, T_STRIKE), 1.6))
     if t <= T_RELEASE:
         return lerp(14.0, 18.0, smooth(span(t, T_STRIKE, T_RELEASE)))
     if t <= T_RELEASE + 0.16:
-        return lerp(18.0, 26.0, ease_out(span(t, T_RELEASE, T_RELEASE + 0.16), 1.8))
+        return lerp(18.0, 40.0, ease_out(span(t, T_RELEASE, T_RELEASE + 0.16), 1.8))
     if t <= T_LAND:
-        return lerp(26.0, 0.0, smooth(span(t, T_RELEASE + 0.16, T_LAND)))
+        return lerp(40.0, 0.0, smooth(span(t, T_RELEASE + 0.16, T_LAND)))
     return 0.0
 
 
 def center_track(body_nodes):
-    """100% continuous pole-vector IK for both legs — explosive athletic speed with zero teleports/breaks."""
     rig = body_rig(body_nodes)
     s, leg = rig["scale"], rig["leg"]
 
@@ -397,7 +372,6 @@ def center_track(body_nodes):
         def local(pt):
             return kit.apply3(sub3(pt, root_t), kit.transpose(root_r))
 
-        # ---- LEFT LEG (fast run plant -> coiled spring crouch -> crisp mid-air tuck -> hard recoil landing)
         l_air = 0.0
         l_air_euler = [14.0, 0.0, 0.0]
         l_pole = [0.12, 0.16, 1.0]
@@ -432,8 +406,6 @@ def center_track(body_nodes):
         solve_leg_ik(joints, "L", f, local(p_L), l_pole, foot_frame_root=kit.IDENTITY,
                      air_foot_euler=l_air_euler, air_weight=l_air)
 
-        # ---- RIGHT LEG (fast approach -> deep coiled backswing -> EXPLOSIVE scoop whip ->
-        #                 coiled crouch -> HIGH aerial backswing -> EXPLOSIVE 1,200 deg/s volley -> heavy landing!)
         r_air = 0.0
         r_air_euler = [12.0, -8.0, 0.0]
         r_pole = [-0.14, 0.20, 1.0]
@@ -450,7 +422,6 @@ def center_track(body_nodes):
             r_air_euler = [lerp(8.0, 28.0, u), lerp(0.0, -6.0, u), 0.0]
             r_pole = [-0.10, lerp(0.18, -0.42, u), 0.90]
         elif t <= T_LIFT_KICK:
-            # Explosive 0.12 s cubic whip DIGGING LOW UNDER the bottom-back of the ball so instep scoops cleanly into it!
             u = ease_in(span(t, T_LIFT_BACK, T_LIFT_KICK), 2.15)
             back_pt = [hip_R[0] - 0.35 * s, hip_R[1] - 0.36 * leg, hip_R[2] - 0.74 * leg]
             kick_pt = [0.0, 1.85, BALL_GROUND[2] - 1.30]
@@ -460,7 +431,6 @@ def center_track(body_nodes):
             r_air_euler = [lerp(28.0, -16.0, u), lerp(-6.0, -10.0, u), 0.0]
             r_pole = [-0.14, lerp(-0.42, 0.30, smooth(u)), 0.90]
         elif t <= T_LIFT_FOLLOW:
-            # HUGE exaggerated skyward follow-through synchronized with ball launch vector (never overtakes the ball)!
             u = ease_out(span(t, T_LIFT_KICK, T_LIFT_FOLLOW), 1.55)
             kick_pt = [0.0, 1.85, BALL_GROUND[2] - 1.30]
             follow_pt = [0.2 * s, hip_R[1] + 0.36 * leg, hip_R[2] + 0.72 * leg]
@@ -479,24 +449,21 @@ def center_track(body_nodes):
             u = smooth(span(t, T_LIFT_RECOVER, T_TAKEOFF - 0.16))
             p_R = add3(lerp3(lift_plant_R_end, crouch_R, u), [0.0, 1.6 * s * math.sin(math.pi * u), 0.0])
         elif t <= T_AIR_COIL:
-            # HUGE sweeping side-volley chamber: right leg cocked WIDE out to his right-back & high!
             u = smooth(span(t, T_TAKEOFF, T_AIR_COIL))
-            chamber = [hip_R[0] - 0.56 * leg, hip_R[1] - 0.18 * leg, hip_R[2] - 0.44 * leg]
+            chamber = [hip_R[0] - 0.72 * leg, hip_R[1] + 0.05 * leg, hip_R[2] - 0.44 * leg]
             p_R = lerp3(crouch_R, chamber, u)
             r_air = smooth(span(t, T_TAKEOFF, T_TAKEOFF + 0.10))
             r_air_euler = [lerp(10.0, 32.0, u), -12.0, 0.0]
             r_pole = [-0.26, lerp(0.18, -0.30, u), 0.90]
         elif t <= T_STRIKE:
-            # MASSIVE 130-deg sweeping aerial whip across & down into top-back of ball!
             u = ease_in(span(t, T_AIR_COIL, T_STRIKE), 2.10)
-            chamber = [hip_R[0] - 0.56 * leg, hip_R[1] - 0.18 * leg, hip_R[2] - 0.44 * leg]
+            chamber = [hip_R[0] - 0.72 * leg, hip_R[1] + 0.05 * leg, hip_R[2] - 0.44 * leg]
             strike_pt = [0.0, HIT[1] + 1.9, HIT[2] - 1.25]
             p_R = lerp3(chamber, strike_pt, u)
-            # Wide sweeping outer-to-inner arc so the full kick swing reads huge across the front camera!
             p_R[0] -= 0.34 * leg * math.sin(math.pi * u)
             p_R[1] -= 0.18 * leg * math.sin(math.pi * u)
             r_air = 1.0
-            r_air_euler = [lerp(32.0, 32.0, u), lerp(-12.0, -22.0, u), 0.0]
+            r_air_euler = [32.0, lerp(-12.0, -22.0, u), 0.0]
             r_pole = [-0.28, lerp(-0.30, 0.36, smooth(u)), 0.88]
         elif t <= T_RELEASE:
             trem = 0.10 * math.sin(t * 98.0)
@@ -505,17 +472,16 @@ def center_track(body_nodes):
             r_air_euler = [32.0, -22.0, 0.0]
             r_pole = [-0.28, 0.36, 0.88]
         elif t <= T_RELEASE + 0.16:
-            # Massive cross-body follow-through whipping leg all the way across to his left-forward!
             u = ease_out(span(t, T_RELEASE, T_RELEASE + 0.16), 2.1)
             rel_pt = [0.0, HIT[1] + 2.05, HIT[2] - 1.25 + drive(T_RELEASE)]
-            ft_pt = [hip_R[0] + 0.50 * leg, hip_R[1] - 0.58 * leg, hip_R[2] + 0.54 * leg]
+            ft_pt = [hip_R[0] + 0.74 * leg, hip_R[1] - 0.15 * leg, hip_R[2] + 0.60 * leg]
             p_R = lerp3(rel_pt, ft_pt, u)
             r_air = 1.0
             r_air_euler = [lerp(32.0, 16.0, u), lerp(-22.0, -8.0, u), 0.0]
             r_pole = [-0.12, 0.30, 0.94]
         elif t < T_LAND:
             u = smooth(span(t, T_RELEASE + 0.16, T_LAND))
-            ft_pt = [hip_R[0] + 0.50 * leg, hip_R[1] - 0.58 * leg, hip_R[2] + 0.54 * leg]
+            ft_pt = [hip_R[0] + 0.74 * leg, hip_R[1] - 0.15 * leg, hip_R[2] + 0.60 * leg]
             land_R = [root_t[0] - 1.8 * s, 1.45, root_t[2] - 0.9 * s]
             p_R = lerp3(ft_pt, land_R, u)
             r_air = 1.0 - smooth(span(t, T_LAND - 0.08, T_LAND))
@@ -530,7 +496,6 @@ def center_track(body_nodes):
         t = f / KF
         if t < T_RELEASE + 0.45:
             b = ball_path(min(t, T_RELEASE + 0.22))
-            # During the Cut 01 wait & spring-crouch, lock gaze straight ahead & up at the ball (no side-to-side drift!)
             lock_in = smooth(span(t, T_LIFT_FOLLOW, T_LIFT_RECOVER)) * (1.0 - smooth(span(t, T_TAKEOFF - 0.04, T_TAKEOFF + 0.08)))
             gaze = [lerp(b[0], joints["root"]["t"][f][0], lock_in), b[1], b[2] + 6.0 * lock_in]
         else:
@@ -542,17 +507,15 @@ def center_track(body_nodes):
 # ---------------------------------------------------------------- flankers (L2 left, L3 right: players from ザ・クレスト)
 
 FLANK_KEYS = [
-    # Already planted & locked-in ready stance -> deep coil -> FULLY OUTSTRETCHED inside-foot blast -> heavy recoil!
-    # Outward waist/chest Z tilt (+32 / +10 on L2, mirrored on L3) stretches the inner leg long for maximum power!
-    (T_FLANK_IN, {"waist": [18, 10, 6], "chest": [8, -6, 2], **arms((54, -8, 60), (50, 14, 58))}),
-    (T_FLANK_STRIDE, {"waist": [20, 18, 12], "chest": [8, -10, 4], **arms((46, -24, 62), (40, 24, 54))}),
-    (T_PLANT, {"waist": [16, 28, 20], "chest": [8, -16, 6], **arms((40, -30, 58), (26, 32, 42))}),
-    (T_COCKED, {"waist": [12, 36, 26], "chest": [6, -22, 10], **arms((36, -36, 54), (16, 28, 34))}),
-    (T_SWING, {"waist": [12, 38, 28], "chest": [6, -24, 10], **arms((34, -38, 52), (14, 26, 32))}),
-    (T_STRIKE - 0.04, {"waist": [0, 4, 30], "chest": [0, -4, 10], **arms((42, 8, 38), (18, -8, 30))}),
-    (T_STRIKE, {"waist": [-8, -20, 32], "chest": [-4, 14, 10], **arms((38, 46, 30), (16, -32, 26))}),
-    (T_RELEASE, {"waist": [-10, -24, 34], "chest": [-6, 16, 10], **arms((36, 50, 28), (16, -36, 26))}),
-    (T_RELEASE + 0.14, {"waist": [-14, -40, 28], "chest": [-8, 22, 8], **arms((26, 60, 30), (20, -36, 30))}),
+    (T_FLANK_IN, RUN_LEAN),
+    (T_FLANK_STRIDE, RUN_LEAN),
+    (T_PLANT, {"waist": [22, 26, 12], "chest": [8, -16, 6], **arms((24, -56, 54), (6, 42, 42))}),
+    (T_COCKED, {"waist": [8, 48, 24], "chest": [4, -32, 8], **arms((14, -86, 38), (-18, 26, 26))}),
+    (T_SWING, {"waist": [4, 54, 28], "chest": [2, -34, 10], **arms((10, -92, 30), (-26, 24, 22))}),
+    (T_STRIKE - 0.07, {"waist": [-4, 10, 36], "chest": [-2, -8, 12], **arms((38, -4, 26), (-32, 8, 18))}),
+    (T_STRIKE, {"waist": [-8, -18, 42], "chest": [-6, 12, 12], **arms((54, 48, 22), (-44, -12, 16))}),
+    (T_RELEASE, {"waist": [-12, -28, 48], "chest": [-8, 16, 14], **arms((58, 56, 18), (-52, -18, 16))}),
+    (T_RELEASE + 0.14, {"waist": [-18, -54, 42], "chest": [-10, 26, 10], **arms((26, 72, 22), (-32, -54, 26))}),
     (T_LAND, {"waist": [34, -22, 10], "chest": [18, 10, 4], **arms((38, 42, 62), (38, -28, 60))}),
     (T_LAND + 0.16, {"waist": [38, -14, 4], "chest": [22, 6, 2], **arms((40, 46, 66), (40, -26, 64))}),
     (T_LAND + 0.34, {"waist": [20, -10, 2], "chest": [10, 4, 0], **arms((54, 22, 48), (52, -12, 48))}),
@@ -568,32 +531,32 @@ def flank_waist_offset(t):
         (T_LAND, -4.0), (T_LAND + 0.16, -4.4), (T_LAND + 0.34, -2.0), (CUT_TIMES[-1][2], -1.6),
     ]
     trem = 0.08 * math.sin(t * 102.0) if T_STRIKE < t < T_RELEASE else 0.0
-    return author.track([(k(a), v) for a, v in keys], FRAMES)[min(FRAMES - 1, k(t))] + trem
+    stride = math.sin(math.pi * (t - T_PLANT) / STEP) if t < T_PLANT else 0.0
+    return author.track([(k(a), v) for a, v in keys], FRAMES)[k(t)] + trem + 1.6 * stride ** 2
+
+
+def approach_pos(t, side, rig):
+    distance = 32.0 * rig["scale"] * (T_PLANT - t) / (T_PLANT - T_FLANK_IN)
+    plant = [side * (rig["x"] + 0.65 * rig["scale"]), 0.0, HIT[2] - 1.0]
+    return sub3(plant, kit.scale3(run_direction(side), distance))
 
 
 def flank_root_pos(f, side, rig):
-    """Hidden through Cut 00 (<= CUTS[0][2]); already planted in ready stance on Cut 01, coils wide & blasts outstretched!"""
-    if f <= CUTS[0][2]:
-        return [side * 220.0, -400.0, 400.0]
-    t = f / KF
+    t = max(T_FLANK_IN, f / KF)
+    if t < T_PLANT:
+        return approach_pos(t, side, rig)
     s = rig["scale"]
-    plant = [side * rig["x"], 0.0, HIT[2] - 1.0]
-    # Subtle athletic weight-shift outward onto the plant foot as they coil, then controlled lunge keeping inner leg outstretched!
-    shift_out = side * 0.65 * s * smooth(span(t, T_FLANK_IN + 0.10, T_PLANT)) * (1.0 - smooth(span(t, T_SWING, T_STRIKE)))
-    lunge_in = -side * 0.55 * s * ease_in(span(t, T_SWING, T_STRIKE), 1.6)
-    pos = [plant[0] + shift_out + lunge_in, 0.0, plant[2]]
-    if t > T_STRIKE:
-        fwd = 1.4 * s * smooth(span(t, T_STRIKE, T_RELEASE))
-        # Massive blast-back recoil skid outward & backward after the triple detonation!
-        rec = ease_out(span(t, T_RELEASE, T_LAND + 0.20), 1.9)
-        pos = add3(pos, [side * 9.2 * rec * s, 0.0, fwd - 12.2 * rec * s])
-    return pos
+    lunge = ease_in(span(t, T_SWING, T_STRIKE), 1.6)
+    push = smooth(span(t, T_STRIKE, T_RELEASE))
+    skid = ease_out(span(t, T_RELEASE, T_LAND + 0.20), 1.9)
+    return add3(approach_pos(T_PLANT, side, rig),
+                [side * s * (9.2 * skid - 1.2 * lunge), 0.0, s * (1.4 * push - 12.2 * skid)])
 
 
 def flank_root_yaw(t, side):
-    # Locked-in ready stance facing inward-forward -> opens slightly into coil -> snaps through impact!
-    coil = smooth(span(t, T_FLANK_STRIDE, T_COCKED)) * (1.0 - ease_in(span(t, T_SWING, T_STRIKE), 1.8))
-    return -side * (14.0 + 10.0 * coil)
+    turn = smooth(span(t, T_FLANK_STRIDE, T_COCKED))
+    whip = ease_in(span(t, T_SWING, T_STRIKE), 1.8)
+    return -side * (lerp(math.degrees(APPROACH), 24.0, turn) - 10.0 * whip)
 
 
 def flank_track(body_nodes, mirrored):
@@ -622,12 +585,35 @@ def flank_track(body_nodes, mirrored):
         node_r = next(n["r"] for n in body_nodes if n["name"] == target)
         joints[target]["r"] = [author.mul3(author.euler(mirror(v)), node_r) for v in values]
 
+    forward = run_direction(side)
+    outward = [side * forward[2], 0.0, -side * forward[0]]
     plant_spot = [side * (rig["x"] + rig["hip"] + 1.15 * s), 1.45, HIT[2] - 1.1]
-    ready_kick_spot = [side * (rig["x"] - rig["hip"] - 1.05 * s), 1.45, HIT[2] - 0.5]
+
+    def footprint(beat, outside):
+        if outside and beat >= T_PLANT - 1e-6:
+            return plant_spot
+        offset = kit.scale3(outward, (1 if outside else -1) * rig["hip"])
+        return add3(approach_pos(beat, side, rig), add3(offset, [0.0, 1.45, 0.0]))
+
+    def stride(t, outside):
+        last = T_PLANT if outside else T_FLANK_STRIDE
+        beat = last - math.ceil((last - t) / (2 * STEP)) * 2 * STEP
+        u = span(t, beat + 0.32 * STEP, beat + 1.68 * STEP)
+        pos = lerp3(footprint(beat, outside), footprint(beat + 2 * STEP, outside), smooth(u))
+        lift = math.sin(math.pi * u)
+        pos[1] += 5.6 * s * lift
+        return pos, lift
+
+    ready_kick_spot = footprint(T_FLANK_STRIDE, False)
     land_spot = [side * (rig["x"] - 1.25 * s), 1.45, HIT[2] + 0.5]
 
     for f in range(FRAMES):
         t = f / KF
+        if t < T_PLANT:
+            pump = math.cos(math.pi * (t - T_PLANT) / STEP) * (1 - smooth(span(t, T_FLANK_STRIDE, T_PLANT)))
+            for name, angle in (("waist", 12), ("chest", -24), ("arm1L", -64), ("arm1R", -64)):
+                joint = joints[joint_name(name)]
+                joint["r"][f] = author.mul3(kit.yaw(-side * angle * pump), joint["r"][f])
         joints["root"]["t"][f] = flank_root_pos(f, side, rig)
         joints["root"]["r"][f] = kit.yaw(flank_root_yaw(t, side))
         w = joints["waist"]
@@ -645,64 +631,62 @@ def flank_track(body_nodes, mirrored):
 
     for f in range(FRAMES):
         t = f / KF
-        if f <= CUTS[0][2]:
+        if f < CUTS[0][2]:
             continue
         root_t, root_r = joints["root"]["t"][f], joints["root"]["r"][f]
 
         def local(pt):
             return kit.apply3(sub3(pt, root_t), kit.transpose(root_r))
 
-        # ---- SUPPORT (OUTSIDE) FOOT — planted rock-solid from ready stance through strike, then skids back on recoil!
-        plant_pole = [side * 0.14, 0.22, 1.0]
-        rec = ease_out(span(t, T_RELEASE, T_LAND + 0.20), 1.9)
-        skid_plant = add3(plant_spot, [side * 9.2 * rec * s, 0.0, -12.2 * rec * s])
-        pivot = 28.0 * smooth(span(t, T_PLANT, T_STRIKE)) * (1.0 - 0.35 * rec)
-        toes = 14.0 * smooth(span(t, T_STRIKE, T_STRIKE + 0.08)) * (1.0 - smooth(span(t, T_RELEASE, T_LAND)))
-        rise = 0.45 * s * toes / 14.0
-        roll_edge = side * (14.0 * smooth(span(t, T_PLANT, T_STRIKE)) * (1.0 - rec) + 8.0 * rec)
-        foot_frame = author.mul3(author.euler([toes, side * pivot, roll_edge]), kit.transpose(root_r))
-        solve_leg_ik(joints, plant, f, local(add3(skid_plant, [0.0, rise, 0.0])), plant_pole,
-                     foot_frame_root=foot_frame)
+        for foot, outside in ((plant, True), (kick, False)):
+            if t >= (T_PLANT if outside else T_FLANK_STRIDE):
+                continue
+            pos, lift = stride(t, outside)
+            solve_leg_ik(joints, foot, f, local(pos), [0.0, 0.2, 1.0], foot_frame_root=kit.IDENTITY,
+                         air_foot_euler=[32.0, 0.0, 0.0], air_weight=lift)
+        if t < T_FLANK_STRIDE:
+            continue
 
-        # ---- KICKING (INSIDE) FOOT: coiled ready stance -> deep chamber -> tension beat -> FULLY OUTSTRETCHED blast!
+        rec = ease_out(span(t, T_RELEASE, T_LAND + 0.20), 1.9)
+        skid = [side * 9.2 * rec * s, 0.0, -12.2 * rec * s]
+        if t >= T_PLANT:
+            skid_plant = add3(plant_spot, skid)
+            plant_yaw = flank_root_yaw(T_PLANT, side)
+            pivot = lerp(plant_yaw, side * 28, smooth(span(t, T_PLANT, T_STRIKE))) * (1.0 - 0.35 * rec)
+            toes = 14.0 * smooth(span(t, T_STRIKE, T_STRIKE + 0.08)) * (1.0 - smooth(span(t, T_RELEASE, T_LAND)))
+            rise = 0.45 * s * toes / 14.0
+            roll_edge = side * (14.0 * smooth(span(t, T_PLANT, T_STRIKE)) * (1.0 - rec) + 8.0 * rec)
+            foot_frame = author.mul3(author.euler([toes, pivot, roll_edge]), kit.transpose(root_r))
+            solve_leg_ik(joints, plant, f, local(add3(skid_plant, [0.0, rise, 0.0])), [side * 0.14, 0.22, 1.0],
+                         foot_frame_root=foot_frame)
+
         hip = hip_world(f)
-        rec_k = ease_out(span(t, T_RELEASE, T_LAND + 0.20), 1.9)
-        skid_land = add3(land_spot, [side * 9.2 * rec_k * s, 0.0, -12.2 * rec_k * s])
+        skid_land = add3(land_spot, skid)
         k_air = 0.0
         k_euler = [18.0, -side * 16.0, 0.0]
 
-        if t < T_FLANK_STRIDE:
-            foot_frame = author.mul3(author.euler([0.0, -side * 12.0, 0.0]), kit.transpose(root_r))
-            solve_leg_ik(joints, kick, f, local(ready_kick_spot), [-side * 0.12, 0.22, 1.0],
-                         foot_frame_root=foot_frame)
-            continue
-        elif t <= T_COCKED:
+        if t <= T_COCKED:
             u = ease_out(span(t, T_FLANK_STRIDE, T_COCKED), 1.7)
-            cocked = swing_point(hip, side, 102.0, 0.56 * leg, -0.22 * leg)
+            cocked = swing_point(hip, side, 102.0, 0.72 * leg, -0.22 * leg)
             target = lerp3(ready_kick_spot, cocked, u)
             k_air = smooth(span(t, T_FLANK_STRIDE, T_FLANK_STRIDE + 0.14))
             k_euler = [lerp(12.0, 26.0, u), -side * lerp(8.0, 16.0, u), 0.0]
             kick_pole = [-side * lerp(0.12, 0.20, u), lerp(0.22, -0.32, u), 0.90]
-            foot_frame = author.mul3(author.euler([0.0, -side * 14.0, 0.0]), kit.transpose(root_r))
         elif t <= T_SWING:
-            # Razor-sharp coiled tension beat storing maximum whip torque!
             u = smooth(span(t, T_COCKED, T_SWING))
-            target = swing_point(hip, side, lerp(102.0, 108.0, u), 0.56 * leg, lerp(-0.22 * leg, -0.18 * leg, u))
+            target = swing_point(hip, side, lerp(102.0, 120.0, u), 0.72 * leg, lerp(-0.22 * leg, -0.18 * leg, u))
             k_air = 1.0
             k_euler = [26.0, -side * 16.0, 0.0]
             kick_pole = [-side * 0.20, -0.32, 0.90]
-            foot_frame = author.mul3(author.euler([0.0, -side * 14.0, 0.0]), kit.transpose(root_r))
         elif t <= T_STRIKE:
-            # EXPLOSIVE 0.154 s whip snapping inner leg out to FULL EXTENSION into the side of the ball!
             u = span(t, T_SWING, T_STRIKE)
-            angle = lerp(108.0, contact_angle, ease_in(u, 1.85))
-            radius = lerp(0.56 * leg, reach, ease_in(u, 1.65))
+            angle = lerp(120.0, contact_angle, ease_in(u, 1.85))
+            radius = lerp(0.72 * leg, reach, ease_in(u, 1.65))
             rise = lerp(-0.18 * leg, HIT[1] - hip[1], smooth(u))
             target = swing_point(hip, side, angle, radius, rise)
             k_air = 1.0
             k_euler = [lerp(26.0, 22.0, u), -side * lerp(16.0, 22.0, u), 0.0]
             kick_pole = [-side * lerp(0.20, 0.34, u), lerp(-0.26, 0.44, u), 0.88]
-            foot_frame = author.mul3(author.euler([0.0, -side * 14.0, 0.0]), kit.transpose(root_r))
         elif t <= T_RELEASE:
             trem = 0.10 * math.sin(t * 96.0)
             target = [side * (2.0 - 0.15 * span(t, T_STRIKE, T_RELEASE)),
@@ -711,36 +695,31 @@ def flank_track(body_nodes, mirrored):
             k_air = 1.0
             k_euler = [22.0, -side * 22.0, 0.0]
             kick_pole = [-side * 0.30, 0.52, 0.82]
-            foot_frame = author.mul3(author.euler([0.0, -side * 14.0, 0.0]), kit.transpose(root_r))
         elif t <= T_RELEASE + 0.16:
-            # Violent follow-through whipping hard across & forward!
             u = ease_out(span(t, T_RELEASE, T_RELEASE + 0.16), 2.1)
             rel_start = [side * 1.9, HIT[1] + 0.2, HIT[2] - 0.5 + drive(T_RELEASE)]
-            ft_end = swing_point(hip, side, -48.0, reach * 0.88, -0.18 * leg)
+            ft_end = swing_point(hip, side, -68.0, reach * 0.98, 0.18 * leg)
             target = lerp3(rel_start, ft_end, u)
             k_air = 1.0
             k_euler = [lerp(22.0, 14.0, u), -side * lerp(22.0, 10.0, u), 0.0]
             kick_pole = [-side * 0.24, 0.58, 0.78]
-            foot_frame = author.mul3(author.euler([0.0, -side * 14.0, 0.0]), kit.transpose(root_r))
         elif t <= T_LAND:
             u = smooth(span(t, T_RELEASE + 0.16, T_LAND))
-            ft_end = swing_point(hip, side, -48.0, reach * 0.88, -0.18 * leg)
+            ft_end = swing_point(hip, side, -68.0, reach * 0.98, 0.18 * leg)
             target = add3(lerp3(ft_end, skid_land, u), [0.0, 1.2 * s * math.sin(math.pi * u), 0.0])
             k_air = 1.0 - smooth(span(t, T_LAND - 0.08, T_LAND))
             k_euler = [10.0, -side * 6.0, 0.0]
             kick_pole = [-side * 0.14, 0.40, 0.90]
-            foot_frame = author.mul3(author.euler([0.0, -side * 14.0, 0.0]), kit.transpose(root_r))
         else:
             target = skid_land
             kick_pole = [-side * 0.10, 0.22, 0.96]
-            foot_frame = author.mul3(author.euler([0.0, -side * 14.0, 0.0]), kit.transpose(root_r))
 
-        solve_leg_ik(joints, kick, f, local(target), kick_pole, foot_frame_root=foot_frame,
+        solve_leg_ik(joints, kick, f, local(target), kick_pole, foot_frame_root=kit.IDENTITY,
                      air_foot_euler=k_euler, air_weight=k_air)
 
     for f in range(FRAMES):
         t = f / KF
-        if f <= CUTS[0][2]:
+        if f < CUTS[0][2]:
             continue
         gaze = ball_path(min(t, T_RELEASE + 0.22)) if t < T_RELEASE + 0.45 else [0.0, 11.0, 180.0]
         joints["head"]["r"][f] = safe_look_at(joints, f, gaze)
@@ -756,103 +735,67 @@ def player_nsbca(body_nodes):
                                for a, b, c in zip(t0, t1, t2)])
 
 
-# ---------------------------------------------------------------- camera (faithful to design doc, high-energy staging)
+# ---------------------------------------------------------------- camera
 
 def camera_at(cut_nn, t):
     b = ball_path(t)
     a, c_end = CUT_MAP[cut_nn]
     u = span(t, a, c_end)
 
-    # Cut 00 (Panel 1): Aggressive low 3/4 side-front shot — Gouenji cleanly left-center, blazing imbued ball shoots up right-center!
     if cut_nn == "00":
         j = kit.shake(t * KF, T_LIFT_KICK * KF, 1.5, decay=2.6, length=8)
         eye = [lerp(-34.0, -30.0, smooth(u)) + j[0], lerp(7.5, 12.2, smooth(u)) + j[1], lerp(14.0, 18.0, smooth(u)) + j[2]]
         look = [lerp(0.2, -0.5, smooth(u)), lerp(7.5, 16.5, ease_out(u, 1.4)), lerp(-0.5, 2.2, smooth(u))]
         return eye, look
 
-    # Cut 01 (Panel 3): Tight heroic focus on locked-in Gouenji -> dramatic zoom-out revealing L2 & L3 coiled & ready on both flanks!
     if cut_nn == "01":
-        z_u = smooth(span(t, a + 0.08, c_end))
-        eye = [0.0, lerp(11.0, 7.0, z_u), lerp(20.0, 82.0, z_u)]
-        look = [0.0, lerp(15.2, 13.5, z_u), lerp(-3.0, 1.0, z_u)]
+        reveal = ease_out(u, 2.2)
+        eye = [lerp(-12, 7, u), lerp(9, 4, u), lerp(48, 91, reveal)]
+        look = [0, lerp(11, 17, reveal), -4]
         return eye, look
 
-    # Cut 02 (Panel 4): ON-IMPACT Front-Right hero cut on RIGHTMOST (L3) — violent punch-in & shake RIGHT ON IMPACT!
-    if cut_nn == "02":
-        j = kit.shake(t * KF, T_STRIKE * KF, 2.8, decay=2.8, length=12)
-        p = ease_in(span(t, a, T_STRIKE), 1.5)
-        hold_u = span(t, T_STRIKE, c_end)
-        trem = [0.45 * math.sin(t * 82.0), 0.35 * math.cos(t * 68.0), 0.0] if t >= T_STRIKE else [0.0, 0.0, 0.0]
-        eye = [lerp(45.0, 36.5, p) - 2.0 * hold_u + j[0] + trem[0],
-               lerp(13.6, 12.2, p) + j[1] + trem[1],
-               lerp(51.0, 43.0, p) - 2.0 * hold_u + j[2]]
-        look = [lerp(6.5, 4.0, smooth(u)), lerp(12.8, 12.0, smooth(u)), lerp(3.8, 5.2, smooth(u))]
-        return eye, look
+    if cut_nn in ("02", "03"):
+        side = 1 if cut_nn == "02" else -1
+        approach = span(t, T_FLANK_IN, T_PLANT)
+        focus = [side * (14 + 25 * (1 - approach)), 11, 3.6 - 20 * (1 - approach)]
+        pivot = smooth(u)
+        angle = math.radians(lerp(-56, 27, pivot) if side == 1 else lerp(-8, -62, pivot))
+        radius = lerp(30 if side == 1 else 34, 40, pivot)
+        height = lerp(4, 11, pivot) if side == 1 else lerp(18, 4, pivot)
+        eye = [focus[0] + side * radius * math.sin(angle), height, focus[2] + radius * math.cos(angle)]
+        look = add3(focus, [side * 0.5 * pivot, 3 - 3 * pivot, 0])
+        return add3(eye, kit.shake(t * KF, T_PLANT * KF, 1.2)), look
 
-    # Cut 03 (Panel 5): ON-IMPACT Front-Left hero cut on LEFTMOST (L2) — exact mirror of Cut 02!
-    if cut_nn == "03":
-        j = kit.shake(t * KF, T_STRIKE * KF, 2.8, decay=2.8, length=12)
-        p = ease_in(span(t, a, T_STRIKE), 1.5)
-        hold_u = span(t, T_STRIKE, c_end)
-        trem = [0.45 * math.sin(t * 82.0), 0.35 * math.cos(t * 68.0), 0.0] if t >= T_STRIKE else [0.0, 0.0, 0.0]
-        eye = [lerp(-45.0, -36.5, p) + 2.0 * hold_u + j[0] + trem[0],
-               lerp(13.6, 12.2, p) + j[1] + trem[1],
-               lerp(51.0, 43.0, p) - 2.0 * hold_u + j[2]]
-        look = [lerp(-6.5, -4.0, smooth(u)), lerp(12.8, 12.0, smooth(u)), lerp(3.8, 5.2, smooth(u))]
-        return eye, look
-
-    # Cut 04 (Panel 6): Symmetrical Dead-Center FRONT hero shot — WIDE 3-player triangle, L1 high above -> SURGE -> DETONATION!
     if cut_nn == "04":
-        j = add3(kit.shake(t * KF, T_STRIKE * KF, 2.8, decay=3.0, length=12),
-                 kit.shake(t * KF, T_RELEASE * KF, 3.2, decay=3.2, length=14))
-        if t <= T_STRIKE:
-            p = ease_in(span(t, a, T_STRIKE), 1.5)
-            eye = [j[0], lerp(14.5, 13.0, p) + j[1], lerp(70.0, 58.0, p) + j[2]]
-            look = [0.0, lerp(14.0, 13.0, p), lerp(2.5, 4.4, p)]
-            return eye, look
-        if t <= T_RELEASE:
-            s_u = span(t, T_STRIKE, T_RELEASE)
-            trem = [0.65 * math.sin(t * 84.0), 0.50 * math.cos(t * 70.0), 0.0]
-            eye = [j[0] + trem[0], lerp(13.0, 12.4, s_u) + j[1] + trem[1], lerp(58.0, 54.0, smooth(s_u)) + j[2]]
-            look = [0.0, 12.8 + 0.25 * j[1], 4.4 + 0.5 * drive(t)]
-            return eye, look
-        # Pull smoothly UP & BACK with a landing thud shake so all 3 recoiling players' deep braced skids own the frame!
-        land_j = kit.shake(t * KF, T_LAND * KF, 1.5, decay=3.0, length=8)
-        r_u = ease_out(span(t, T_RELEASE, c_end), 1.6)
-        eye = [lerp(0.0, -5.0, r_u) + j[0] + land_j[0], lerp(12.4, 21.0, r_u) + j[1] + land_j[1], lerp(54.0, 76.0, r_u) + j[2] + land_j[2]]
-        look = [0.0, lerp(12.8, 10.5, r_u), lerp(5.0, -2.5, r_u)]
-        return eye, look
+        push = ease_in(span(t, T_VOLLEY_PAN, T_STRIKE), 2)
+        press = span(t, T_STRIKE, T_RELEASE)
+        recoil = ease_out(span(t, T_RELEASE, c_end), 1.8)
+        shake = add3(kit.shake(t * KF, T_STRIKE * KF, 2.4, decay=2.4),
+                     kit.shake(t * KF, T_RELEASE * KF, 3.2, decay=2.8))
+        brace = math.sin(math.pi * press)
+        eye = [32 * (1 - push) - 6 * brace + 36 * recoil, 5 + 5 * push - 2 * brace + 8 * recoil,
+               83 - 22 * push + 5 * brace - 4 * press ** 3 + 14 * recoil]
+        look = [0, 18 - 5 * push - 3 * recoil, 2 + 3 * press - 9 * recoil]
+        return add3(eye, shake), look
 
-    # Cut 05 (Panel 7): Sweeping rear-3/4 chase — ball & 3D crest on center-right tearing at goal, BLAZING streams filling left 65%!
-    j = kit.shake(t * KF, a * KF, 1.5, decay=3.2, length=12)
-    wobble = [0.35 * math.sin(t * 36.0), 0.25 * math.cos(t * 29.0), 0.0]
-    eye = [lerp(-40.0, -23.0, smooth(u)) + j[0] + wobble[0],
-           b[1] + lerp(7.0, 2.8, smooth(u)) + j[1] + wobble[1],
-           b[2] - lerp(48.0, 36.0, smooth(u)) + j[2]]
-    look = [lerp(13.0, 1.0, smooth(u)), b[1] + 0.6, b[2] + lerp(-2.0, 38.0, smooth(u))]
-    return eye, look
+    # Let the shot pull ahead of the lens as the chase swings in behind it.
+    lag = lerp(18, 120, u ** 2.4)
+    eye = [lerp(-48, -13, ease_out(u, 1.6)), b[1] + lerp(18, -5, smooth(u)), b[2] - lag]
+    look = [lerp(5, 0, u), b[1] + lerp(-2, 1, u), b[2] + lerp(-10, 42, u)]
+    return add3(eye, kit.shake(t * KF, a * KF, 1.4)), look
 
 
 def camera_roll(cut_nn, t):
-    a, c_end = CUT_MAP[cut_nn]
-    u = span(t, a, c_end)
-    if cut_nn == "00":
-        return lerp(-2.5, 2.0, smooth(u))
-    if cut_nn == "01":
-        return 0.0
-    if cut_nn == "02":
-        return lerp(7.0, 2.0, smooth(u))
-    if cut_nn == "03":
-        return lerp(-7.0, -2.0, smooth(u))
+    u = smooth(span(t, *CUT_MAP[cut_nn]))
     if cut_nn == "04":
-        return lerp(0.0, -3.5, smooth(span(t, T_RELEASE, c_end))) if t > T_RELEASE else 0.0
-    return lerp(4.0, 0.0, smooth(u))
+        return -6 * (1 - smooth(span(t, T_VOLLEY_PAN, T_STRIKE))) + 8 * smooth(span(t, T_RELEASE, CUT_MAP["04"][1]))
+    rolls = {"00": (-2.5, 2), "01": (4, -3), "02": (-12, 6), "03": (10, -8), "05": (14, -4)}
+    return lerp(*rolls[cut_nn], u)
 
 
 def primary_eye(f):
     t = f / KF
-    for nn in ("00", "01", "04", "05"):
-        a, b = CUT_MAP[nn]
+    for nn, a, b in CUT_TIMES:
         if a <= t <= b:
             return camera_at(nn, t)[0]
     return camera_at("04", t)[0]
@@ -906,8 +849,7 @@ def wings_mesh(width=24.0, height=16.5, columns=10, rows=6, sweep=4.6):
 
 
 def sleek_stream_polygons(specs, segs=14):
-    """Build thick, blazing, kick-aligned 3D crossed-plane light streams trailing STRICTLY along -Z.
-    High-power thickness with gentle aerodynamic undulation (< 3 deg slope) — NEVER sprays sideways!"""
+    """Crossed ribbons trailing along local -Z."""
     polys = []
     for (ang, r0, r_flare, w_amp, w_freq, w_phase, w0, wm, w1, length, v_rep, col) in specs:
         ca, sa = math.cos(ang), math.sin(ang)
@@ -978,8 +920,13 @@ def travel(t):
     return kit.unit(sub3(ball_path(t + 1.0 / 60.0), ball_path(t)))
 
 
+def loft_glow(t):
+    start, end = CUT_MAP["01"]
+    wide = smooth(span(t, start - 0.10, start + 0.04)) * (1 - smooth(span(t, end, end + 0.14)))
+    return (0.38 + 0.62 * wide) * (1 - smooth(span(t, T_SWING, T_STRIKE)))
+
+
 def strike_effect(eyes):
-    """Blazing golden ball light on lift, massive triple-impact shockwaves, rays, spark bursts & heavy dust clouds."""
     core = Part("core", "royal_glow", square(1.0, GOLD_TINT), 10)
     rays_a = Part("rays_a", "royal_rays", square(1.0, GOLD_TINT), 11)
     rays_b = Part("rays_b", "royal_rays", square(1.0, WHITE_GOLD), 12)
@@ -987,7 +934,7 @@ def strike_effect(eyes):
     ring_spec = [
         (T_LIFT_KICK, 22, 0.26),
         (T_STRIKE, 58, 0.28),
-        (T_STRIKE + 0.18, 48, 0.24),
+        (T_STRIKE + 0.26, 48, 0.24),
         (T_RELEASE, 88, 0.32),
     ]
     rings = [Part(f"ring{i}", "royal_ring", square(1.0, WHITE_GOLD), 14 + i) for i in range(len(ring_spec))]
@@ -1001,8 +948,8 @@ def strike_effect(eyes):
 
         if T_LIFT_KICK <= t <= T_RELEASE + 0.34:
             imbue = smooth(span(t, T_LIFT_KICK, T_LIFT_KICK + 0.05))
-            sky = smooth(span(t, CUT_TIMES[1][1], CUT_TIMES[1][1] + 0.06)) * (1.0 - smooth(span(t, CUT_TIMES[1][2] - 0.06, CUT_TIMES[1][2])))
-            surge = smooth(span(t, T_STRIKE, T_STRIKE + 0.05))
+            sky = loft_glow(t)
+            surge = smooth(span(t, T_STRIKE, T_RELEASE))
             burst = smooth(span(t, T_RELEASE, T_RELEASE + 0.04))
             fade = 1.0 - span(t, T_RELEASE + 0.05, T_RELEASE + 0.34)
             size = (8.0 + 5.5 * sky + 8.5 * surge + 14.0 * burst) * imbue
@@ -1043,7 +990,6 @@ def strike_effect(eyes):
                 part.billboard(f, pos, eye, lerp(5.5, 18.5 if is_recoil else 15.0, ease_out(u, 2.0)), 27 * (1.0 - u) ** 1.2, 70 * u * (1 if i % 2 else -1))
 
         right, up, _ = camera_frame(eye, b)
-        # Bombastic radial golden spark bursts flying out on lift kick, triple impact, and release!
         for i, part in enumerate(sparks):
             for start, origin, reach_s in ((T_LIFT_KICK, ball_path(T_LIFT_KICK), 16.0),
                                            (T_STRIKE, ball_path(T_STRIKE), 34.0),
@@ -1074,7 +1020,6 @@ def crest_frame(t):
 
 
 def crest_effect(eyes):
-    """Grand Ornate Royal Crest: appears ONLY ON TRIPLE IMPACT (T_STRIKE), erupting with massive late-game presence!"""
     shield = Part("shield", "royal_shield", shield_mesh(13.4, 11.6, 10, 9, 4.0), 30)
     wings = Part("wings", "royal_wings", wings_mesh(24.0, 16.5, 10, 6, 4.6), 31)
     halo_ring = Part("halo_ring", "royal_halo", square(20.5, WHITE_GOLD), 32)
@@ -1083,11 +1028,11 @@ def crest_effect(eyes):
     form_ring = Part("form0", "royal_ring", square(1.0, WHITE_GOLD), 35)
     shed = [Part(f"shed{i}", "royal_spark", square(1.0, WHITE_GOLD), 36 + i % 2) for i in range(5)]
 
-    # STRICTLY ZERO until T_STRIKE — erupts explosively RIGHT ON TRIPLE IMPACT across all 3 impact camera cuts!
     grow_keys = [
-        (0.0, 0.0), (T_STRIKE - 0.01, 0.0),
-        (T_STRIKE + 0.07, 1.28), (T_STRIKE + 0.18, 1.18),
-        (T_RELEASE, 1.26), (T_RELEASE + 0.14, 1.18), (CUT_TIMES[-1][2], 1.24),
+        (0.0, 0.0), (T_STRIKE, 0.0),
+        (T_STRIKE + 3 / KF, 0.40), (T_STRIKE + 8 / KF, 1.22),
+        (T_RELEASE - 3 / KF, 1.12),
+        (T_RELEASE, 1.42), (T_RELEASE + 0.14, 1.06), (CUT_TIMES[-1][2], 1.24),
     ]
     grow = author.track([(k(a), v) for a, v in grow_keys], FRAMES, ease=lambda u: u)
     cycle = 0.38
@@ -1096,11 +1041,11 @@ def crest_effect(eyes):
         t = f / KF
         eye, b = eyes[f], ball_path(t)
         if t >= T_LIFT_KICK:
-            sky = smooth(span(t, CUT_TIMES[1][1], CUT_TIMES[1][1] + 0.06)) * (1.0 - smooth(span(t, CUT_TIMES[1][2] - 0.06, CUT_TIMES[1][2])))
-            sz = (7.8 + 4.8 * sky if t < T_STRIKE else 13.5) + 1.2 * math.sin(t * 28.0)
+            sky = loft_glow(t)
+            charge = smooth(span(t, T_STRIKE, T_RELEASE))
+            sz = 7.8 + 4.8 * sky + 5.7 * charge + 1.2 * math.sin(t * 28.0)
             aura.billboard(f, b, eye, sz, 26 if t < T_STRIKE else 24)
 
-        # CREST ERUPTS ONLY ON TRIPLE IMPACT!
         if t < T_STRIKE:
             continue
         position, rotation, direction = crest_frame(t)
@@ -1135,9 +1080,6 @@ def crest_effect(eyes):
 
 
 def streams_effect(eyes):
-    """OVERWHELMING, BLAZING LATE-GAME-POWER LIGHT STREAMS flowing STRICTLY along the kick direction (-Z)!
-    4 dense luminous ribbon layers + supersonic light spears + sonic shockwave rings + huge starlight glints."""
-    # Thick, blazing, radiant late-game streams with sleek < 3 deg aerodynamic spread strictly along -Z!
     core_specs = [(0.0, 0.0, 0.0, 1.0, 1.5, 0.0, 8.2, 11.8, 3.0, 210.0, 4.0, WHITE_GOLD)]
     streams_a_specs = [
         (math.radians(a), 2.0, 5.4, 2.3, 2.4, a * 0.05, 4.8, 7.0, 1.5, 210.0, 4.0, WHITE_GOLD)
@@ -1180,7 +1122,6 @@ def streams_effect(eyes):
         dist_traveled = max(0.0, b[2] - z_origin)
 
         if dist_traveled > 1.5:
-            # Proportional XY/Z scaling -> sleek blazing comet wake from frame 1, ZERO sideways spikes!
             len_s = min(1.0, dist_traveled / 195.0)
             rad_s = min(1.08, 0.30 + 0.78 * (len_s ** 0.70)) * (1.0 + 0.04 * math.sin(t * 28.0))
             vis = smooth(span(t, T_RELEASE + 0.03, T_RELEASE + 0.16))
@@ -1198,7 +1139,6 @@ def streams_effect(eyes):
             r_in = author.mul3(author.euler([0.0, 0.0, 120.0 * (t - T_RELEASE)]), rot_base)
             streams_in.show(f, anchor, r_in, [rad_s * 0.95, rad_s * 0.95, len_s], 29 * vis)
 
-            # High-speed blazing white light spears racing strictly back along -Z!
             s_cycle = 0.34
             for i, part in enumerate(streaks):
                 age = ((t - T_RELEASE) / s_cycle + i / len(streaks)) % 1.0
@@ -1216,7 +1156,6 @@ def streams_effect(eyes):
                 alpha = 29 * smooth(span(age, 0.0, 0.10)) * (1.0 - age) ** 0.6
                 part.show(f, tail, kit.ribbon(tail, head, eye), [3.2 + 2.0 * (1.0 - age), seg_len, 1.0], alpha)
 
-            # Peeling golden shockwave rings left behind along the flight line
             r_cycle = 0.42
             for i, part in enumerate(wake_rings):
                 age = ((t - T_RELEASE) / r_cycle + i / len(wake_rings)) % 1.0
@@ -1227,7 +1166,6 @@ def streams_effect(eyes):
                 sz = lerp(9.0, 30.0, ease_out(age, 1.7))
                 part.show(f, rp, kit.aim(travel(born)), [sz, sz, 1.0], 28 * (1.0 - age) ** 1.1)
 
-            # Large radiant celestial glints blazing along the wake
             g_cycle = 0.54
             for i, part in enumerate(glints):
                 age = ((t - T_RELEASE) / g_cycle + i / len(glints)) % 1.0
@@ -1391,20 +1329,19 @@ SOUND_SPECS = [
     ("light_streams", "3D_4420",  10, 127, 0.00),  # Prime Legend: roaring celestial light-beam stream
     ("jet_whoosh",    "3D_4260",  15, 127, 0.24),  # Jet Stream: heavy aerodynamic jet-stream goal rush
 ]
-SOUND_INDEX = {name: i + 1 for i, (name, *_) in enumerate(SOUND_SPECS)}
+SWING_CUES = ("right_swing", "left_swing")
+SOUND_INDEX = {name: i for i, name in enumerate([spec[0] for spec in SOUND_SPECS] + list(SWING_CUES), 1)}
 
 CUES = [
     ("00", T_LIFT_PLANT, "plant_snap"),
     ("00", T_LIFT_KICK, "lift_kick"),
     ("00", T_LIFT_KICK + 0.05, "crest_chime"),
     ("01", T_FLANK_IN + 0.04, "flank_burst"),
-    ("01", T_PLANT, "plant_snap"),
-    ("02", T_STRIKE, "launch_boom"),
-    ("02", T_STRIKE + 0.02, "crest_ignite"),
-    ("03", T_STRIKE, "launch_boom"),
-    ("03", T_STRIKE + 0.02, "crest_ignite"),
-    ("04", T_STRIKE, "launch_boom"),
-    ("04", T_STRIKE + 0.02, "crest_ignite"),
+    ("01", T_FLANK_STRIDE, "plant_snap"),
+    ("02", CUT_MAP["02"][0], "right_swing"),
+    ("03", CUT_MAP["03"][0] + 1 / KF, "left_swing"),
+    ("04", T_STRIKE, "strike_crack"),
+    ("04", T_STRIKE + 3 / KF, "crest_ignite"),
     ("04", T_RELEASE, "launch_boom"),
     ("04", T_RELEASE + 0.03, "light_streams"),
     ("04", T_LAND, "plant_snap"),
@@ -1501,6 +1438,10 @@ def install_composite_cue_bank(bank, specs, template_bank="3D_4420"):
                 new_splits.append(s)
             notes.append((midi_key, vel, dur_s, fade_s))
 
+        # Replaying a cue stops its previous voice. Give each swing its own SED entry.
+        burst = notes[SOUND_INDEX["flank_burst"] - 1]
+        notes.extend([burst] * len(SWING_CUES))
+
         pcmd_len = len(pcmd_buf)
         pcmd_padded = bytes(pcmd_buf) + bytes(-len(pcmd_buf) % 16)
 
@@ -1556,7 +1497,7 @@ def install_composite_cue_bank(bank, specs, template_bank="3D_4420"):
 
         header = struct.pack("<4I", 16, len(cues), 16 + len(cues), len(waves))
         data = header + cues + waves
-        print(f"  {bank}.SEW: {len(data) / 1024:.1f} KB (SED={len(cues)}B, SWD={len(waves)/1024:.1f}K, {nbwavi} cues)")
+        print(f"  {bank}.SEW: {len(data) / 1024:.1f} KB (SED={len(cues)}B, SWD={len(waves)/1024:.1f}K, {len(notes)} cues)")
         if len(waves) > 138000:
             raise ValueError(f"SWDL too large ({len(waves)}B > 138KB DS limit)")
 
@@ -1634,6 +1575,8 @@ def act_script():
     setup_end &
     set &L4, sub(op_4005("{last}_cm"), 10)
     fade_in 1 &"""]
+    hidden = set()
+    off_camera = {"00": {2, 3}, "02": {1, 2}, "03": {1, 3}}
     for i, (nn, _, _) in enumerate(CUTS):
         body = [
             f'            play_player_clip L1, 0, "{nn}_at_s0" &',
@@ -1642,15 +1585,18 @@ def act_script():
             f'            play_ball_clip 0, "{nn}_bl" &',
         ]
         body += [f'            play_effect_clip {n}, "{nn}_ef", 2 &' for n in EFFECTS]
-        if i == 0:
-            body += ["            op_3083 L2, 0, 0 &", "            op_3083 L3, 0, 0 &"]
-        elif i == 1:
-            body += ["            op_3083 L2, 0, 1 &", "            op_3083 L3, 0, 1 &"]
+        excluded = off_camera.get(nn, set())
+        for player in sorted(hidden ^ excluded):
+            visible = player not in excluded
+            y = 0.0 if visible else -400.0
+            body.append(f"            set_player_pos L{player}, 0, 0.0, {y}, 0.0 &")
+            body.append(f"            op_3083 L{player}, 0, {int(visible)} &")
+        hidden = excluded
         body.append(f'            op_3048 "{nn}_cm" &')
         extra = ""
         if i == 0:
             extra = "        at_frame 0 {\n            move_sprite 0, 128, 162, 20\n        }\n"
-        elif nn in ("02", "03", "04"):
+        elif nn == "04":
             tick = max(0, round((T_STRIKE * KF - CUTS[i][1]) / SPEED))
             extra = (
                 "        at_frame 0 {\n"

@@ -58,9 +58,6 @@ function 1, 4097 {
             op_3048 "00_cm" &
             op_3081 0, 0 &
         }
-        at_frame 0 {
-            play_se 0, 31 &
-        }
         at_frame 8 {
             move_sprite 0, 128, 162, 18
         }
@@ -91,11 +88,8 @@ function 1, 4097 {
             op_3048 "02_cm_1" &
             op_3081 0, 1 &
         }
-        at_frame 1 {
+        at_frame 14 {
             play_se 2, 3 &
-        }
-        at_frame 27 {
-            play_se 2, 4 &
         }
         at_frame 48 {
             set_effect_mode 0, 4 &
@@ -105,6 +99,9 @@ function 1, 4097 {
         }
         at_frame 48 {
             op_3077 1 &
+        }
+        at_frame 49 {
+            play_se 2, 4 &
         }
         at_frame 49 {
             play_se 2, 5 &
@@ -123,17 +120,14 @@ function 1, 4097 {
             op_3048 "03_cm_1" &
             set_effect_mode 0, 0 &
         }
-        at_frame 1 {
-            play_se 2, 7 &
-        }
         at_frame 48 {
             move_sprite 0, 128, 135, 12
         }
         at_frame 60 {
-            op_3077 1 &
+            play_se 2, 7 &
         }
-        at_frame 61 {
-            play_se 2, 8 &
+        at_frame 60 {
+            op_3077 1 &
         }
         at_frame 64 {
             move_sprite 1, 48, 157, 10
@@ -152,6 +146,12 @@ function 1, 4097 {
     free_sprite 1
     nameplate_destroy
     if eq(op_4119(), 2) {
+        if eq(op_4003(L1), 1) {
+            play_se 0, 31 &
+        }
+        else 1 {
+            play_se 0, 32 &
+        }
         op_4060 L1
     }
     op_304c

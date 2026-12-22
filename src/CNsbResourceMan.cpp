@@ -6,9 +6,9 @@
 #include "CAllocator.hpp"
 #include "CFileIO.hpp"
 #include "C3DVramMan.hpp"
-#include "C3DVramMan.hpp"
 #include "pac.hpp"
 #include "StringUtil.hpp"
+#include "ZealBeyond.hpp"
 
 #include "init/arm9_init.hpp"
 
@@ -51,6 +51,11 @@ int CNsbResourceMan::getFromData(void *data, SNsbResource **out)
 
 void CNsbResourceMan::updateType(SNsbResource *res)
 {
+    if (res->type == 4 && (res->flags & ZealBeyond::MATERIAL_MASK)) {
+        size_t oldSize = res->size;
+        ZealBeyond::prepare(res);
+        this->increase(res->size - oldSize);
+    }
     if (res->type != 6) {
         return;
     }
@@ -127,6 +132,15 @@ u32 CNsbResourceMan::calcHash(const char *str, size_t offset, size_t size, u32 t
 void CNsbResourceMan::getHash(SNsbResource *res, const char *str, size_t offset, size_t size, u32 type)
 {
     res->hash = this->calcHash(str, offset, size, type);
+    if (type == 4 && strncmp(str, "zeal", 4) == 0) {
+        switch (str[4]) {
+        case 'R': res->flags |= ZealBeyond::RED_EYES; break;
+        case 'F': res->flags |= ZealBeyond::WHITE_FACE; break;
+        case 'H': res->flags |= ZealBeyond::WHITE_HAIR; break;
+        case 'B':
+        case 'S': res->flags |= ZealBeyond::WHITE_BODY; break;
+        }
+    }
 }
 
 SNsbResource *CNsbResourceMan::getFromName(const char *name, size_t offset, size_t size, u32 type)

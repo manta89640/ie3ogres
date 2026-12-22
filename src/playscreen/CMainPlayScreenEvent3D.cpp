@@ -14,6 +14,7 @@
 #include "CWirelessUtil.hpp"
 #include "GameData.hpp"
 #include "HissatsuDebug.hpp"
+#include "ZealBeyond.hpp"
 #include "graphics.hpp"
 // clang-format on
 
@@ -280,6 +281,7 @@ void CMainPlayScreenEvent3D::update(BOOL param1)
     g3DGameMap->update(gDeltaTime);
     g3DGameEffect->update(gDeltaTime);
     g3DGameChar->update(gDeltaTime);
+    ZealBeyond::updateAppearance();
     g3DGameMapObject->update(gDeltaTime);
     g3DMagicCamera->update(gDeltaTime);
     g3DMagicCamera->apply();

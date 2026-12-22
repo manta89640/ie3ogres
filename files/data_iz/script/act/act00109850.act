@@ -139,7 +139,7 @@ function 1, 4097 {
             op_3081 0, 0 &
             fade_in 33, 10 &
         }
-        at_frame 190 {
+        at_frame 150 {
             fade_out 33, 13 &
         }
         at_frame 2 {

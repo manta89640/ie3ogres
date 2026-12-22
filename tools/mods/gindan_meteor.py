@@ -343,15 +343,26 @@ def motion():
         animate("model/char/pcm", "pcm", body, "_at_s0", joints)
 
 
+def spin_layers():
+    layers = [("4390", 3, .99, .43, 0)]
+    for turn, pitch in enumerate((2.42, 2.55, 2.68, 2.63, 2.36)):
+        angle = 180 + 360 * turn
+        passing = next(f for f in range(LEAP, CREST) if TWIST[f][1] >= angle)
+        delay = round(1000 * (passing - CUTS[2][1]) / (60 * SPEED[2]))
+        layers.append(("4450", 3, pitch, .89, delay))
+        layers.append(("4470", 0, pitch * .65, .81, delay + 65))
+    return layers
+
+
 # Key, action, duration, velocity and IE3 layers (bank, wave, pitch, gain, delay in ms).
 CUES = [
-    (HOP - 1, "hop", .38, 78, [("4470", 1, 1.15, .82, 0)]),
+    (HOP, "hop", .39, 104, [("4270", 11, 1.12, .85, 0), ("2310", 7, 2.15, 1.07, 0)]),
     (CLAMP, "trap", .28, 97, [("000", 107, .96, .91, 0), ("0500", 4, 1.32, .23, 3)]),
     (34, "gather", .45, 75, [("4010", 4, 1.45, .88, 0)]),
-    (LEAP, "takeoff", 1.04, 113, [("0850", 5, 1.31, .92, 0), ("000", 105, 1.14, .47, 0)]),
-    (BREACH, "breach", .46, 83, [("0920", 7, 1.23, .72, 0)]),
+    (LEAP, "takeoff", .42, 106, [("0850", 5, 1.31, .72, 0), ("000", 105, 1.14, .47, 0)]),
+    (LEAP + 1, "spin", 1.25, 106, spin_layers()),
+    (BREACH, "breach", .33, 71, [("0920", 7, 1.23, .63, 0)]),
     (CREST, "weightless", .42, 73, [("4470", 1, .92, .87, 0)]),
-    (103, "glint", .43, 49, [("034", 338, 1.03, .32, 0)]),
     (136, "draw", .34, 65, [("4470", 0, .94, .79, 0)]),
     (155, "windup", .87, 84, [("0920", 10, 1.27, .87, 0)]),
     (181, "swing", .16, 89, [("4470", 0, 1.55, .92, 0)]),
@@ -377,7 +388,7 @@ def sound_bank():
                 fade = min(length // 3, round(0.095 * rate))
                 for i in range(length):
                     mix[start + i] += wave[i] * gain * smooth((length - 1 - i) / fade)
-            decay = {"takeoff": .19, "weightless": .32, "launch": .25, "entry": .31}.get(name)
+            decay = {"takeoff": .29, "weightless": .32, "launch": .25, "entry": .31}.get(name)
             if decay:
                 length = round(rate * decay)
                 for i in range(length):

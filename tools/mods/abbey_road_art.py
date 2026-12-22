@@ -103,32 +103,15 @@ def sphere_mesh(radius, rings=6, segs=10, y_center=0.0, rgb=(1.0, 1.0, 1.0)):
 
 
 
+STRIPE_COUNT = 6
+STRIPE_SPACING = 12.6
+CROSSING_HALF_LENGTH = STRIPE_COUNT * STRIPE_SPACING / 2
+CROSSING_HEIGHT = 0.42
+
+
 def crossing_pad_mesh():
-    polys = []
-    polys += ground_quad(-36.0, 36.0, -58.0, 84.0, y=0.22, u0=0.0, v0=0.0, u1=2.0, v1=4.0, rgb=(0.94, 0.96, 0.98))
-    polys += ground_quad(-38.0, 38.0, -64.0, -58.0, y=0.35, u0=0.0, v0=0.0, u1=2.0, v1=0.25, rgb=(0.76, 0.80, 0.78))
-    polys += ground_quad(-38.0, 38.0, 84.0, 90.0, y=0.35, u0=0.0, v0=0.0, u1=2.0, v1=0.25, rgb=(0.76, 0.80, 0.78))
-    return polys
-
-
-def zebra_stripes_mesh():
-    polys = []
-    n_stripes = 10
-    spacing = 12.6
-    bar_w_z = 6.2
-    x0, x1 = -29.0, 29.0
-    z_center = 12.0
-    for i in range(n_stripes):
-        cz = z_center + (i - (n_stripes - 1) * 0.5) * spacing
-        u, v = i % 2, (i // 2) % 2
-        polys += ground_quad(x0, x1, cz - bar_w_z * 0.5, cz + bar_w_z * 0.5, y=0.42,
-                             u0=u, v0=v, u1=1 - u, v1=1 - v, rgb=(1.0, 1.0, 0.98))
-    for x_edge in (-33.0, 33.0):
-        for k in range(13):
-            cz = -48.0 + k * 10.0
-            polys += ground_quad(x_edge - 1.1, x_edge + 1.1, cz - 1.5, cz + 1.5, y=0.42,
-                                 u0=0.1, v0=0.1, u1=0.9, v1=0.9, rgb=(0.95, 0.98, 0.95))
-    return polys
+    return ground_quad(-36.0, 36.0, -CROSSING_HALF_LENGTH, CROSSING_HALF_LENGTH,
+                       y=CROSSING_HEIGHT, v1=STRIPE_COUNT)
 
 
 def belisha_pole_mesh():
@@ -149,62 +132,21 @@ def belisha_globe_mesh():
 
 
 
-def tapered_aura_bell_mesh(r_bot=9.5, r_mid=8.2, r_top=4.2, height=34.0, segs=12, u_rep=2.0):
-    """Organic 3-ring tapered flame-bell aura shell (wide swirl at feet, tapering flame crown above head — NEVER boxy!)."""
-    polys = []
-    rings = [
-        (0.0, r_bot * 0.92, 1.0, (0.35, 1.0, 0.68)),
-        (height * 0.28, r_bot * 1.10, 0.68, (0.65, 1.0, 0.82)),
-        (height * 0.68, r_mid, 0.30, (0.92, 1.0, 0.72)),
-        (height, r_top, 0.0, (1.0, 1.0, 0.88)),
-    ]
-    for ri in range(len(rings) - 1):
-        y0, rad0, v0, c0 = rings[ri]
-        y1, rad1, v1, c1 = rings[ri + 1]
-        for i in range(segs):
-            a0 = 2.0 * math.pi * i / segs
-            a1 = 2.0 * math.pi * (i + 1) / segs
-            u0 = u_rep * i / segs
-            u1 = u_rep * (i + 1) / segs
-            ca0, sa0 = math.cos(a0), math.sin(a0)
-            ca1, sa1 = math.cos(a1), math.sin(a1)
-            polys.append([
-                ((rad1 * ca0, y1, rad1 * sa0), (u0, v1), c1),
-                ((rad1 * ca1, y1, rad1 * sa1), (u1, v1), c1),
-                ((rad0 * ca1, y0, rad0 * sa1), (u1, v0), c0),
-                ((rad0 * ca0, y0, rad0 * sa0), (u0, v0), c0),
-            ])
-    return polys
-
-
-def shared_aura_dome_mesh():
-    """Unified intense サイコショット-style curved oval aura envelope linking all 3 single-file walkers!
-    Tapers gracefully as it rises so the silhouette looks like blazing roaring energy rather than a rectangle."""
-    polys = []
-    segs = 16
-    levels = [
-        (0.3,  14.5, 29.0, 1.00, (0.28, 1.0, 0.62)),
-        (10.0, 16.5, 31.5, 0.66, (0.58, 1.0, 0.76)),
-        (23.0, 13.0, 28.0, 0.32, (0.86, 1.0, 0.68)),
-        (36.0,  7.5, 22.0, 0.00, (1.00, 1.0, 0.88)),
-    ]
-    for li in range(len(levels) - 1):
-        y0, rx0, rz0, v0, c0 = levels[li]
-        y1, rx1, rz1, v1, c1 = levels[li + 1]
-        for i in range(segs):
-            a0 = 2.0 * math.pi * i / segs
-            a1 = 2.0 * math.pi * (i + 1) / segs
-            u0 = 3.0 * i / segs
-            u1 = 3.0 * (i + 1) / segs
-            ca0, sa0 = math.cos(a0), math.sin(a0)
-            ca1, sa1 = math.cos(a1), math.sin(a1)
-            polys.append([
-                ((rx1 * ca0, y1, rz1 * sa0), (u0, v1), c1),
-                ((rx1 * ca1, y1, rz1 * sa1), (u1, v1), c1),
-                ((rx0 * ca1, y0, rz0 * sa1), (u1, v0), c0),
-                ((rx0 * ca0, y0, rz0 * sa0), (u0, v0), c0),
-            ])
-    return polys
+def sprint_aura_mesh(length, radius, height, segs=12):
+    rings = []
+    for z, width, v in [(8, 0.23, 1.0), (2, 0.94, 0.79), (-6, 1, 0.61),
+                        (-0.65 * length, 0.69, 0.25), (-length, 0.28, 0)]:
+        ring = []
+        for i in range(segs + 1):
+            angle = math.tau * i / segs
+            tail = (1 - v) ** 3
+            x = radius * math.cos(angle) * width
+            y = height * math.sin(angle) * width
+            tip = z + tail * (6 * math.sin(3 * angle) - 4 * math.cos(5 * angle))
+            ring.append(((x, y, tip), (2 * i / segs, v), (0.55, 1, 0.75)))
+        rings.append(ring)
+    return [[a[i], a[i + 1], b[i + 1], b[i]]
+            for a, b in zip(rings, rings[1:]) for i in range(segs)]
 
 
 def aura_ring_mesh(r_inner=9.0, r_outer=26.0, segs=18, rgb=(0.55, 1.0, 0.78)):
@@ -226,7 +168,7 @@ def aura_ring_mesh(r_inner=9.0, r_outer=26.0, segs=18, rgb=(0.55, 1.0, 0.78)):
 
 
 def ground_aura_pool_mesh(rx=22.0, rz=38.0, segs=18):
-    """Bright glowing oval 林 energy field on the crossing floor right under the 3 walking players."""
+    """Bright glowing oval 林 energy field on the crossing floor right under the 3 runners."""
     polys = []
     for i in range(segs):
         a0 = 2.0 * math.pi * i / segs
@@ -269,11 +211,6 @@ def pressure_wave_dome_mesh(radius=22.0, depth=18.0, segs=16):
     return polys
 
 
-def summon_pillar_mesh(radius=8.5, height=92.0):
-    return cylinder_mesh(radius * 1.15, radius * 0.72, height, segs=12, y0=0.0, u_rep=2.0, v_rep=1.0,
-                         rgb_bot=(0.45, 1.0, 0.74), rgb_top=(1.0, 1.0, 0.86))
-
-
 def _paint_wash(size, seed, layers):
     rng = random.Random(seed)
     values = [0.0] * (size * size)
@@ -291,32 +228,34 @@ def _paint_wash(size, seed, layers):
     return values
 
 
-def tarmac_texture():
-    palette = [
+def crossing_texture():
+    asphalt = [
         (41, 45, 55), (49, 53, 62), (66, 65, 67), (74, 73, 75), (83, 81, 80),
         (91, 89, 86), (99, 98, 92), (108, 106, 98), (116, 115, 107),
     ]
-    wash = _paint_wash(64, 17, [(3, 4, 1.7), (7, 10, 1.15), (14, 22, 0.95), (32, 32, 0.8), (64, 64, 0.8)])
-    indices = [max(0, min(len(palette) - 1, round(3.85 + value))) for value in wash]
-    return em.texture("abbey_road", 64, 64, indices, [7] * len(indices), palette, fmt=em.FORMAT_A3I5)
-
-
-def zebra_texture():
-    palette = [
+    paint = [
         (115, 115, 116), (140, 140, 140), (165, 164, 156), (181, 181, 173), (198, 197, 189),
         (206, 206, 198), (214, 214, 206), (222, 222, 214), (230, 230, 222), (239, 239, 230),
         (247, 247, 239), (255, 255, 247),
     ]
-    wash = _paint_wash(32, 27, [(3, 4, 1.65), (5, 11, 1.35), (8, 23, 1.1), (32, 32, 0.5)])
+    grain = _paint_wash(64, 17, [(4, 6, 1.25), (9, 14, 0.9), (21, 31, 0.5)])
+    pigment = _paint_wash(32, 27, [(3, 4, 1.65), (5, 11, 1.35), (8, 23, 0.8)])
     indices = []
     for y in range(32):
-        for x in range(32):
-            paint = wash[y * 32 + x]
-            edge = min(y, 31 - y, 2 * x, 2 * (31 - x))
-            wear = max(0, 3.1 - edge - paint * 0.7)
-            value = 8.8 + paint - 1.55 * wear
-            indices.append(max(0, min(len(palette) - 1, round(value))))
-    return em.texture("abbey_zebra", 32, 32, indices, [7] * len(indices), palette, fmt=em.FORMAT_A3I5)
+        for x in range(128):
+            edge = min(x, 127 - x)
+            if edge >= 12 and 8 <= y < 24:
+                value = pigment[(y - 8) * 2 * 32 + x // 4]
+                wear = min(edge - 12, y - 8, 23 - y)
+                shade = 8.8 + value - 2.0 * max(0, 2 - wear)
+                index = len(asphalt) + max(0, min(len(paint) - 1, round(shade)))
+            elif 3 <= edge < 7 and 12 <= y < 20:
+                index = len(asphalt) + 8
+            else:
+                index = round(3.5 + grain[2 * y * 64 + x % 64])
+                index = max(0, min(len(asphalt) - 1, index))
+            indices.append(index)
+    return em.texture("abbey_road", 128, 32, indices, [7] * len(indices), asphalt + paint, fmt=em.FORMAT_A3I5)
 
 
 def belisha_texture():
@@ -519,7 +458,8 @@ def comic_qmark_texture():
 
 
 SFX_SR = 22050
-CUE_NAMES = ("gather", "aura", "stomp_l", "stomp_r", "knock", "land", "pose", "step_l", "step_r", "puzzle")
+CUE_NAMES = ("rush", "rip", "stomp_l", "stomp_r", "knock", "land", "pose", "step_l", "step_r", "puzzle",
+             "dash_l", "dash_r")
 
 
 def ie3_wave(archive, entries, bank, sample, speed=1.0, duration=2):
@@ -546,33 +486,26 @@ def ie3_wave(archive, entries, bank, sample, speed=1.0, duration=2):
     raise ValueError(f"Missing IE3 wave {bank}/{sample}")
 
 
-def _summon_sfx(sound):
-    def layer(mix, samples, level, delay=0):
-        start = round(SFX_SR * delay)
-        gain = level / max(map(abs, samples))
-        for i, value in enumerate(samples[:len(mix) - start]):
-            mix[start + i] += gain * value
-
-    gather = [0.0] * round(SFX_SR * 0.45)
-    layer(gather, sound("3450", 3, 1.12, 0.45), 0.65)
-    layer(gather, sound("077", 257, 1.24, 0.39), 0.55, 0.06)
-    for i in range(len(gather)):
-        gather[i] *= (i / len(gather))**1.6
-
-    aura = [0.0] * round(SFX_SR * 0.97)
-    layer(aura, sound("046", 315, 1.18, 0.64), 0.78)
-    layer(aura, sound("028", 4, 0.91, 0.55), 0.74)
-    layer(aura, sound("4420", 2, 1.17, 0.88), 0.41, 0.03)
-    for note, frequency in enumerate((587.33, 880.0, 1174.66)):
-        start = round((0.075 + note * 0.095) * SFX_SR)
-        for i in range(start, len(aura)):
-            t = (i - start) / SFX_SR
-            phase = math.tau * frequency * t
-            bell = math.sin(phase) + 0.32 * math.sin(2.01 * phase) + 0.13 * math.sin(3.95 * phase)
-            aura[i] += 0.31 * min(1, 280 * t) * math.exp(-5 * t) * bell
-    for i in range(len(aura)):
-        aura[i] *= min(1, (len(aura) - i) / (0.30 * SFX_SR))
-    return gather, aura
+def knockback_sfx(sound):
+    body = sound("2680", 8)
+    layers = [
+        (sound("4050", 1, 1.13, 0.14), 0, 0.78),
+        (sound("032", 58, 0.92, 0.36), 0.006, 1.15),
+        (sound("2680", 5, 0.80, 0.32), 0.018, 0.72),
+        (body, 0, 0.48),
+    ]
+    mix = [0.0] * len(body)
+    for pcm, delay, level in layers:
+        start = round(delay * SFX_SR)
+        gain = level / max(map(abs, pcm))
+        for i, value in enumerate(pcm, start):
+            mix[i] += gain * value
+    for i, value in enumerate(mix):
+        t = i / SFX_SR
+        phase = math.tau * (78 * t + 5.2 * (1 - math.exp(-37 * t)))
+        punch = math.sin(phase) * math.exp(-12 * t)
+        mix[i] = math.tanh(1.85 * value + 0.95 * punch) * (1 - kit.smooth((t - 0.105) / 0.275))
+    return mix
 
 
 def abbey_road_sfx(sound_dir):
@@ -598,13 +531,17 @@ def abbey_road_sfx(sound_dir):
                 impact[i] += 0.75 * value
             return impact
 
-        gather, aura = _summon_sfx(sound)
+        rush = sound("032", 56, 1.19, 1.17)
+        for i in range(len(rush)):
+            rush[i] *= 1 - kit.smooth((i / SFX_SR - 0.93) / 0.16)
         cues = {
-            "gather": (gather, 101),
-            "aura": (aura, 111),
+            "rush": (rush, 102),
+            "rip": (sound("032", 57, 1.24, 0.43), 94),
+            "dash_l": (sound("032", 59), 106),
+            "dash_r": (sound("032", 60), 106),
             "stomp_l": (stomp(7, 0.81), 116),
             "stomp_r": (stomp(8, 0.76), 116),
-            "knock": (sound("2680", 8), 122),
+            "knock": (knockback_sfx(sound), 110),
             "land": (sound("2680", 9, 1.04, 0.29), 76),
             "pose": (pose, 127),
             "step_l": (sound("2600", 7), 98),

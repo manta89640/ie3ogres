@@ -8,7 +8,7 @@ import struct
 import castle_wall as wall
 import castle_wall_art as paint
 import hissatsu_kit as kit
-from effects import nsbma
+from effects import nsbma, nsbta
 from hissatsu_kit import IDENTITY, add3, apply3, clamp01, ease_out, lerp, lerp3, pulse, scale3, smooth, span, sub3
 from kaen_ippitsu import Track
 from nitro import author, effectmodel, model, nsbca
@@ -30,7 +30,8 @@ STOCK_TEXTURES = {
     "swell": (10045002, "nami_sea", "nami_sea_pl"),
     "foam": (10248001, "eff102480_02", "eff102480_02"),
     "spray": (10045002, "nami_giza", "nami_giza"),
-    "curl": (10319010, "tsunami", "tsunami01"),
+    "spume": (10045002, "nami_awa", "nami_awa"),
+    "froth": (10045002, "nami_awa_b", "nami_awa_b"),
 }
 
 
@@ -142,13 +143,34 @@ class Effect:
                 self.clips.append((n + "_ef", len(self.keys), len(self.keys) + b - a))
                 self.keys.extend(range(a, b + 1))
 
-    def part(self, name, tex, mesh, solid=False):
+    def part(self, name, tex, mesh, solid=False, scroll=(0, 0), polygon_id=None):
         poly = (12, 30, 43)[self.slot - 1] + len(self.parts)
-        self.parts.append(dict(name=name, texture=tex, polygons=mesh, polyId=poly, alpha=31 if solid else 30,
-                               repeat=(tex in ("swell", "foam", "spray", "curl"), tex == "swell")))
-        track = Track(name, self.move.FRAMES, max_alpha=31 if solid else 30)
+        self.parts.append(dict(name=name, texture=tex, polygons=mesh, quadStrips=True,
+                               polyId=poly if polygon_id is None else polygon_id, alpha=31 if solid else 30,
+                               repeat=(tex in ("swell", "foam", "spray", "spume", "froth"), tex == "swell")))
+        track = Track(name, self.move.FRAMES, max_alpha=31 if solid else 30, scroll_u=scroll[0], scroll_v=scroll[1])
         self.tracks.append(track)
         return track
+
+    def texture_animation(self):
+        length = len(self.keys)
+
+        def fixed(value):
+            return dict(last=length, flags=48, const=value)
+
+        def channel(speed):
+            if not speed:
+                return fixed(0)
+            return dict(last=length, flags=0, data=[round(4096*f*speed) for f in self.keys])
+
+        mats = [dict(name=tr.name, scaleS=fixed(4096), scaleT=fixed(4096),
+                     rotation=dict(last=length, flags=32, const=0x10000000),
+                     transS=channel(tr.scroll_u), transT=channel(tr.scroll_v))
+                for tr in self.tracks if tr.scroll_u or tr.scroll_v]
+        if not mats:
+            return "05.bin", b""
+        anim = dict(name=self.name, frames=length, flag=1, mode=3, materials=mats)
+        return "05.nsbta", nsbta.encode(dict(format="nsbta", version=1, anims=[anim]))
 
     def save(self):
         length, name = len(self.keys), self.name
@@ -177,7 +199,7 @@ class Effect:
         mat = nsbma.encode(dict(format="nsbma", version=1, anims=[dict(name=name, frames=length, flag=1, materials=mats)]))
         self.move.pack("effect3d/eff", "eff", self.slot, [
             ("00.efct", wall.EFCT_HEADER), ("01.nsbmd", mesh), ("02.ctb", kit.clip_table(self.clips, .5)),
-            ("03.nsbca", nsbca.build(anim)), ("04.nsbma", mat), ("05.bin", b""), ("06.bin", b"")])
+            ("03.nsbca", nsbca.build(anim)), ("04.nsbma", mat), self.texture_animation(), ("06.bin", b"")])
 
 
 def grid(vertex, columns, rows):
@@ -248,22 +270,43 @@ def markings():
     return mesh
 
 
+def eye_sockets():
+    for sign in (-1, 1):
+        for i, (x, z, slope, w, h, color) in enumerate(((7.25, 5, .23, 2.03, 1.33, (.8,.64,.38)),
+                                                       (7.82, 1.35, .055, 1.08, .83, (.61,.82,.71)))):
+            normal = kit.unit([sign, .11, slope])
+            tangent = kit.unit(kit.cross(normal, [0, 1, .13]))
+            basis = kit.basis(normal, kit.cross(tangent, normal), tangent)
+            socket = [sign*x, 4-.13*(z-5), z]
+            pivot = add3(socket, scale3(normal, .45-1.6*h))
+            yield pivot, basis, w, h, color, i
+
+
 def eyes():
     mesh = []
-    for sign in (-1, 1):
-        for center, width, height, iris in ((5, 2.03, 1.33, (.8,.64,.38)), (1.35, 1.04, .76, (.61,.82,.71))):
-            def point(a, r, depth, pinch=1):
-                z = center + width*r*cos(a)
-                y = 4 + height*r*sin(a)*pinch - .13*(z-5)
-                x = min(7.88-.055*(z-1), 7.25-.23*(z-5)) - .11*(y-4)
-                return [(x+depth)*sign, y, z]
-            for i in range(10):
-                a, b = i*tau/10, (i+1)*tau/10
-                for radius, depth, color, pinch in ((1, .15, (.025,.08,.11), 1), (.78, .26, iris, 1),
-                                                     (.62, .37, (.015,.05,.08), .65)):
-                    mesh.append(face([point(a,radius,depth,pinch), point(b,radius,depth,pinch), point(0,0,depth)], color))
-            mesh.append(face([point(.23,.75,.46), point(1.28,.77,.46), point(.8,.18,.46)], WHITE))
+    for pivot, basis, width, height, iris, _ in eye_sockets():
+        def point(a, r, depth, pinch=1):
+            z = r*cos(a)
+            y = r*sin(a)*pinch
+            x = height*sqrt(1.6**2-y*y-z*z)+depth
+            return add3(pivot, apply3([x, y*height, z*width], basis))
+        for i in range(10):
+            a, b = i*tau/10, (i+1)*tau/10
+            for radius, depth, color, pinch in ((1, 0, (.025,.08,.11), 1), (.78, .06, iris, 1),
+                                                 (.57, .115, (.015,.05,.08), .59)):
+                mesh.append(face([point(a,radius,depth,pinch), point(b,radius,depth,pinch), point(0,0,depth)], color))
+        mesh.append(face([point(.3,.68,.16), point(1.28,.76,.16), point(.8,.2,.16)], WHITE))
     return mesh
+
+
+def eyelid(width, height, side):
+    def vertex(i, j):
+        t = 1.065*(i/3-1)
+        radius = height*sqrt(1.6**2-t*t) + .39 - .20*t*t + .03*side
+        angle = side*[-.042, .043, .24, .64, 1.22][j] + .22*t*t
+        color = [(.02,.05,.08), (.025,.07,.09), (.26,.40,.43), (.24,.39,.42), (.20,.34,.39)][j]
+        return [radius*cos(angle), radius*sin(angle), t*width], (.5,.5), color
+    return grid(vertex, 6, 4)
 
 
 def frill(sign):
@@ -372,6 +415,11 @@ def guardian(move):
     fins = [eff.part(f"paddle{i}", "scales", paddle(s), True) for i, s in enumerate((-1, 1))]
     frills = [eff.part(f"gill{i}", "frill", frill(s), True) for i, s in enumerate((-1, 1))]
     lights = [eff.part(f"lumen{i}", "pearl", photophores(a,b)) for i,(a,b) in enumerate(radii)]
+    lids = []
+    for i, (pivot, basis, width, height, _, delay) in enumerate(eye_sockets()):
+        for side, name in ((1, "upper"), (-1, "lower")):
+            tr = eff.part(f"{name}{i}", "pearl", eyelid(width, height, side), True, polygon_id=29)
+            lids.append((tr, pivot, basis, side, delay))
     for f in eff.keys:
         if f < 88:
             continue
@@ -379,7 +427,8 @@ def guardian(move):
         drive = pulse(f, 188, 9, 25)
         lift = pulse(f, 114, 25, 38) + pulse(f, 182, 13, 11)
         arch = pulse(f, 181, 12, 7)
-        base = [-4 + 5*sin(.056*f), -5+10*lift, -48-13*arch+19*drive]
+        breach = 26*(1-smooth(span(f, 88, 96)))
+        base = [-4 + 5*sin(.056*f), -5+10*lift-breach, -48-13*arch+19*drive]
         shoulders = author.euler([2+4*lift+14*drive, 6*sin(f*.07), 5*sin(.08*f)])
         body.show(f, base, shoulders)
         for fin, s in zip(fins, (-1, 1)):
@@ -410,24 +459,27 @@ def guardian(move):
             tr.show(f, anchor, author.mul3(sweep, rot))
 
 
-        for tr in (head, details):
+        for tr in (head, details, gaze):
             tr.show(f, pos, rot)
-        blink = pulse(f, 136, 3, 4) + smooth(span(f, 295, 301)) - smooth(span(f, 321, 329))
-        gaze.show(f, add3(pos, scale3(rot[3:6], 4*blink)), rot, [1, 1-.91*blink, 1])
+        for lid, pivot, basis, side, delay in lids:
+            beat = f-delay
+            close = pulse(beat, 135, 3, 4) + smooth(span(beat, 294, 302)) - smooth(span(beat, 320, 329))
+            angle = lerp(side*45, -10, close)
+            rotation = author.mul3(author.axis(2, angle), author.mul3(basis, rot))
+            lid.show(f, add3(pos, apply3(pivot, rot)), rotation)
         jaw.show(f, pos, author.mul3(author.axis(0, 36*gape), rot))
     eff.save()
 
 
-def wave(foam=False):
+def wave(profile, repeats, depth=1):
     def vertex(i, j):
-        a = (i/36 - .5) * 4.4
-        peak = 1 + .19 * sin(7*a) + .08 * cos(13*a) + .1 * sin(19*a)
-        if foam:
-            r, h = (32, 53) if j == 0 else (30, 35)
-        else:
-            r, h = [(33, 44), (41, 39), (46, 24), (40, 10), (28, -2)][j]
-        return ([r * sin(a), h * peak, -r * cos(a)], (i/4, j if foam else j/4), WHITE)
-    return grid(vertex, 36, 1 if foam else 4)
+        a = (i/32 - .5) * 4.9
+        peak = (1 + .1*sin(3*a) + .065*cos(6*a) + .035*sin(11*a)) * (1 - smooth(span(abs(a), 1.46, 2.45)))
+        r, h = profile[j]
+        r += 2.4*sin(3*a+.045*h)
+        point = [r*sin(a), (h+2)*peak-2, -r*cos(a)]
+        return point, (i*repeats/32, j*depth/(len(profile)-1)), WHITE
+    return grid(vertex, 32, len(profile)-1)
 
 
 def fountain():
@@ -452,8 +504,10 @@ def sea(move):
     eff = Effect(move, 2, "tidal")
     sky = eff.part("depths", "abyss", panel(145, 110), True)
     ocean = eff.part("ocean", "swell", grid(lambda i, j: ([(i-3)*48, 0, (j-3)*48], (i, j), WHITE), 6, 6))
-    crest = eff.part("crest", "foam", wave(True))
-    breaker = eff.part("breaker", "curl", wave())
+    breaker = eff.part("breaker", "swell", wave([(30,39), (36,45), (43,41), (45,30), (40,14), (25,-2)], 7, 2.2),
+                       scroll=(.027,.106))
+    crest = eff.part("crest", "spume", wave([(33,54), (26,35)], 9), scroll=(.115,0))
+    lip = eff.part("lip", "froth", wave([(37,49), (21,31)], 12), scroll=(-.072,0))
     spray = eff.part("spindrift", "spray", fountain())
     currents = [eff.part(f"current{i}", "foam", whirlpool()) for i in range(2)]
     for f in eff.keys:
@@ -472,37 +526,52 @@ def sea(move):
         if f >= 69:
             u = smooth(span(f, 69, 98))
             retreat = smooth(span(f, 276, 333))
-            ocean.show(f, [0, .41, -31 + 8*sin(f*.074)], kit.yaw(f*.85), .31+1.13*u, 30*u - 21*retreat)
+            level = .41 + 1.3*pulse(f, 133, 38, 63) + 2.9*pulse(f, 155, 18, 15)
+            ocean.show(f, [0, level, -31 + 8*sin(f*.074)], kit.yaw(f*.85), .31+1.13*u, 30*u - 21*retreat)
         for a, b, c, height in ((79, 97, 119, 1.09), (174, 189, 204, .59), (265, 272, 290, .26)):
             if a < f < c:
                 travel = span(f, a, c)
                 h = height * pulse(f, b, b-a, c-b)
                 pos = [0, -1, -43 + 44*travel]
-                yaw = kit.yaw(-51+110*travel)
+                yaw = kit.yaw(-34+72*travel)
                 width = .33 + 1.6 * ease_out(travel, 1.55)
-                for tr in (breaker, crest):
-                    tr.show(f, pos, yaw, [width, h, width*.85], 30 * min(1, h*8))
-        for a, length, height in ((74, 16, .42), (86, 27, 1.72), (113, 32, .36), (181, 33, 1.1),
+                alpha = 30*min(1, h*8)
+                breaker.show(f, pos, yaw, [width, h, width*.85], alpha)
+                crest.show(f, pos, yaw, [width, h, width*.85], alpha)
+                spill = smooth(span(travel, .3, .8))
+                lip.show(f, pos, yaw, [width, h*(1.07-.51*spill), width*(.85-.23*spill)], alpha)
+        for a, length, height in ((74, 16, .42), (86, 27, 1.72), (113, 32, .36), (181, 27, .86),
                                   (265, 23, .33), (313, 20, .15)):
             if a <= f < a+length:
                 t = (f-a)/length
                 radius = .45 + 1.3*t
-                spray.show(f, [0, 0, -39+18*t], kit.yaw(f*5), [radius, height*4*t*(1-t), radius], 30*(1-t*t))
+                behind = a == 181
+                depth = min(radius, .68) if behind else radius
+                yaw = -12+22*t if behind else f*5
+                spray.show(f, [0, 0, -39+18*t], kit.yaw(yaw),
+                           [radius, height*4*t*(1-t), depth], 30*(1-t*t))
     eff.save()
 
 
-def surge(foam):
+def surge(profile, repeats, depth=1):
     def vertex(i, j):
-        a = (i/32 - .5) * 3.62
-        r = 1 + .037*cos(17*a) + .102*sin(8*a)
-        if foam:
-            scale, z = [(1.13, 1), (.83, 2)][j]
-        else:
-            scale, z = [(1, 0), (.93, -3), (.89, -12), (.57, -40)][j]
-        z *= 1 + .24*cos(11*a) + .14*sin(6*a)
-        shade = 1 if foam else 1 - .15*j
-        return ([32*sin(a)*scale*r, 34*cos(a)*scale*r, z-7*abs(a)], (i/5, j if foam else j/3), (shade, shade, 1))
-    return grid(vertex, 32, 1 if foam else 3)
+        a = (i/22 - .5)*3.55
+        r, z, light = profile[j]
+        r *= 1 + .047*cos(7*a) + .033*sin(11*a)
+        z += r*(1.3*sin(9*a) - 2.8*a*a)
+        point = [32*sin(a)*r, 34*cos(a)*r, z]
+        return point, (i*repeats/22, j*depth/(len(profile)-1)), (light, light, 1)
+    return grid(vertex, 22, len(profile)-1)
+
+
+def impact_spray():
+    def vertex(i, j):
+        u = i/18
+        side = 2*u-1
+        height = (10 + 3*sin(9*pi*u) + 2*cos(17*pi*u))*(1-j)
+        point = [side*(29-11*j), height, -3-9*side*side-1.2*height]
+        return point, (u*4, j), WHITE
+    return grid(vertex, 18, 1)
 
 
 def droplets():
@@ -521,9 +590,14 @@ def droplets():
 def pressure(move):
     eff = Effect(move, 3, "resonance")
     gleam = eff.part("flash", "light", panel(12, 12))
-    front = eff.part("breaker", "curl", surge(False))
-    foam = eff.part("froth", "foam", surge(True))
-    wash = eff.part("wake", "spray", panel(32, 10))
+    glints = [eff.part(name, "light", panel(length, 1.38)) for name, length in (("flare", 15), ("spark", 8))]
+    barrel = [(.02,-1,.97), (.46,-8,.78), (.77,-6,.71), (.69,2,.94), (.88,4,1),
+              (1,-4,1), (.70,-13,.92), (.21,-20,.85), (.095,-27,.97), (.055,-36,1)]
+    front = eff.part("breaker", "swell", surge(barrel, 5, 2.6), scroll=(.038,.145))
+    foam = eff.part("froth", "spume", surge([(1.14,1,1), (.85,6,1), (.57,4,1)], 8), scroll=(.13,0))
+    spray = eff.part("mist", "froth", surge([(1.07,-5,1), (.25,-19,1), (.09,-27,1)], 5),
+                     scroll=(-.075,0))
+    wash = eff.part("wake", "spray", impact_spray(), scroll=(.08,0))
     drops = eff.part("droplets", "pearl", droplets())
     strokes = [(s, eff.part("trail"+s, "spray", panel(1, 1))) for s in ("L", "R")]
     poses = move.defender(kit.node_list("model/char/pbb/pbb000000.nsbmd"), 0)
@@ -562,36 +636,52 @@ def pressure(move):
             flash_at([0, 14, -28], 6 * v, 30 * v)
         elif 140 <= f < 169:
             pos, rot, _ = head_pose(f)
-            iris = add3(pos, apply3([7.81, 4, 5.5], rot))
-            v = pulse(f, 154, 6, 10)
-            flash_at(iris, v * .29, 22*v)
+            iris = add3(pos, apply3([8.14, 4.1, 5.2], rot))
+            age = f - move.GLINT
+            bright = smooth(span(age, -5, 0)) * (1 - smooth(span(age, 6, 13)))
+            flash_at(iris, .47*bright, 30*bright)
+            for i, ray in enumerate(glints):
+                flare = smooth(span(age, i-3, i)) * (1 - smooth(span(age, 6, 11+i)))
+                if flare:
+                    spin = 12 + 90*i - .9*age
+                    ray.show(f, iris, kit.billboard(iris, eye, spin), [sqrt(flare), flare, 1], 30*flare)
         elif 169 <= f < 212:
-            pos, rot, _ = head_pose(f)
-            mouth = add3(pos, apply3([0, -5, 20], rot))
-            flash_at(mouth, .08 + 1.12 * pulse(f, 188, 8, 11), 27)
+            pos, rot, gape = head_pose(f)
+            throat = add3(pos, apply3([0, -2.5*gape, 7], rot))
+            flash_at(throat, .06 + .91*pulse(f, 187, 8, 12), 28)
             if f >= move.ROAR:
                 t = span(f, move.ROAR, 211)
+                release = smooth(span(f, move.ROAR, 189))
                 start, rotation, _ = head_pose(min(f, 189))
-                origin = add3(start, apply3([0, -5, 20], rotation))
+                origin = add3(start, apply3([0, -3-6*release, 8+16*release], rotation))
                 pos = lerp3(origin, [0, 1, 113], ease_out(t, 1.24))
-                radius = .08 + 1.4 * ease_out(t, 1.51)
-                for tr in (front, foam):
-                    tr.show(f, pos, author.euler([25*(1-t), 13, -12+27*t]), radius, 30*(1-t**6))
+                radius = .054 + 1.42*ease_out(t, 1.51)*smooth(span(f, 186, 190))
+                exit_point = add3(pos, [0, 7, -23*radius])
+                tail = lerp3(throat, exit_point, smooth(span(f, 192, 198)))
+                delta = sub3(pos, tail)
+                z = kit.unit(delta)
+                x = kit.unit(kit.cross([0, 1, 0], z))
+                aim = kit.basis(x, kit.cross(z, x), z)
+                length = sqrt(kit.dot(delta, delta))/36
+                for tr in (front, foam, spray):
+                    tr.show(f, pos, aim, [radius, radius, length], 30*(1-t**6))
                 burst(pos, radius*30, 28)
-                wash.show(f, [0, 5, pos[2]+4], IDENTITY, [radius, radius, 1], 26*t)
         elif 212 <= f < 265:
             travel = f-move.HIT
             if travel < 10:
                 z = 46 + travel * 4.6
                 size = 1.04 + .009*travel
-                for tr in (front, foam):
+                for tr in (front, foam, spray):
                     tr.show(f, [0, .2, z], author.euler([-7, 0, travel * 1.6]), size,
                             30*(1 - smooth(span(travel, 0, 9))))
-                wash.show(f, [0, 6, z+6], IDENTITY, 1.4, 27*(1 - smooth(span(travel, 0, 10))))
+                if travel >= 0:
+                    spray_height = pulse(f, move.HIT+3, 4, 7)
+                    wash.show(f, [0, 0, z], IDENTITY, [.48+.083*travel, spray_height, 1], 28*spray_height)
             v = pulse(f, move.HIT, 2, 10)
             flash_at([8, 12, 46], v * 3.2, 30*v)
-            u = span(f, move.HIT, 247)
-            burst([0, 12, 46+u*42], 9+u*34, (1-u)*30)
+            if move.HIT <= f < 246:
+                u = span(f, move.HIT, 247)
+                burst([0, 12, 46+u*42], 9+u*34, (1-u)*30)
             if f >= 246:
                 t = span(f, 246, 262)
                 burst([0, 2, 95], [24*t, 10*sin(t*pi), 13*t], 30*(1-t))

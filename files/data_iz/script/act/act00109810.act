@@ -22,7 +22,7 @@ function 1, 4097 {
     set_player_pos L3, 2, 0.0, 0.0, 0.0
     create_player L4, 0, 2
     load_player_motion L4, 0
-    set_player_pos L4, 0, 0.0, 0.0, 0.0
+    set_player_pos L4, 0, 0.0, 0.0, 12.0
     wait_chars_loaded &
     load_ball 0, 1
     load_ball_motion 0
@@ -43,7 +43,7 @@ function 1, 4097 {
     nameplate_create 0, L1, L6
     nameplate_show 1
     setup_end &
-    set &L5, sub(op_4005("04_cm"), 10)
+    set &L5, sub(op_4005("02_cm"), 10)
     fade_in 1 &
     timeline 0 {
         at_frame 0 {
@@ -63,13 +63,24 @@ function 1, 4097 {
             op_3083 L4, 0, 1 &
             op_3081 0, 1 &
         }
-        at_frame 4 {
+        at_frame 2 {
             play_se 2, 1 &
         }
-        at_frame 28 {
-            play_se 2, 2 &
+        at_frame 3 {
+            play_se 2, 11 &
+        }
+        at_frame 5 {
             op_3077 1 &
             move_sprite 0, 128, 166, 10
+        }
+        at_frame 14 {
+            play_se 2, 12 &
+        }
+        at_frame 26 {
+            play_se 2, 11 &
+        }
+        at_frame 35 {
+            play_se 2, 12 &
         }
     }
     timeline 0 {
@@ -83,17 +94,22 @@ function 1, 4097 {
             play_effect_clip 2, "01_ef", 2 &
             play_effect_clip 3, "01_ef", 2 &
             op_3048 "01_cm" &
+            set_player_pos L4, 0, 0.0, 0.0, 0.0 &
         }
-        at_frame 12 {
-            play_se 2, 3 &
+        at_frame 6 {
+            play_se 2, 11 &
+            play_se 2, 2 &
         }
-        at_frame 44 {
+        at_frame 16 {
+            play_se 2, 12 &
+        }
+        at_frame 26 {
+            play_se 2, 11 &
+        }
+        at_frame 35 {
             play_se 2, 5 &
         }
-        at_frame 76 {
-            play_se 2, 3 &
-        }
-        at_frame 82 {
+        at_frame 66 {
             play_se 2, 6 &
         }
     }
@@ -110,63 +126,40 @@ function 1, 4097 {
             op_3048 "02_cm" &
         }
         at_frame 8 {
-            play_se 2, 4 &
+            play_se 2, 11 &
         }
-        at_frame 40 {
-            play_se 2, 3 &
+        at_frame 18 {
+            play_se 2, 12 &
         }
-    }
-    timeline 0 {
-        at_frame 0 {
-            play_player_clip L1, 0, "03_at_s0" &
-            play_player_clip L2, 1, "03_at_b0" &
-            play_player_clip L3, 2, "03_at_b1" &
-            play_player_clip L4, 0, "03_df_s0" &
-            play_ball_clip 0, "03_bl" &
-            play_effect_clip 1, "03_ef", 2 &
-            play_effect_clip 2, "03_ef", 2 &
-            play_effect_clip 3, "03_ef", 2 &
-            op_3048 "03_cm" &
-        }
-        at_frame 12 {
-            play_se 2, 4 &
+        at_frame 30 {
+            play_se 2, 11 &
         }
         at_frame 44 {
+            play_se 2, 9 &
+        }
+        at_frame 62 {
+            play_se 2, 3 &
+        }
+        at_frame 82 {
+            play_se 2, 9 &
+        }
+        at_frame 106 {
+            play_se 2, 8 &
+        }
+        at_frame 134 {
             play_se 2, 7 &
         }
-        at_frame 88 {
+        at_frame 178 {
             move_sprite 0, -120, 166, 10
         }
-        at_frame 112 {
+        at_frame 202 {
             play_se 2, 8 &
         }
-        at_frame 136 {
+        at_frame 226 {
             play_se 2, 9 &
         }
-        at_frame 160 {
+        at_frame 250 {
             play_se 2, 8 &
-        }
-        at_frame 184 {
-            play_se 2, 9 &
-        }
-        at_frame 208 {
-            play_se 2, 8 &
-        }
-    }
-    timeline 0 {
-        at_frame 0 {
-            play_player_clip L1, 0, "04_at_s0" &
-            play_player_clip L2, 1, "04_at_b0" &
-            play_player_clip L3, 2, "04_at_b1" &
-            play_player_clip L4, 0, "04_df_s0" &
-            play_ball_clip 0, "04_bl" &
-            play_effect_clip 1, "04_ef", 2 &
-            play_effect_clip 2, "04_ef", 2 &
-            play_effect_clip 3, "04_ef", 2 &
-            op_3048 "04_cm" &
-        }
-        at_frame 22 {
-            play_se 2, 10 &
         }
         at_frame L5 {
             fade_out 1

@@ -61,8 +61,7 @@ T_BUTT = 90 / KF
 T_CUT3 = 110 / KF
 T_IMPACT = 140 / KF
 T_CUT4 = 180 / KF
-T_OPP_LAND1 = T_CUT4 + 0.28
-T_OPP_LAND2 = T_CUT4 + 0.58
+T_OPP_LAND = T_CUT4 + 0.28
 T_CUT5 = 216 / KF
 AFTER_LEN = 68 / KF
 T_BLOCK_END = T_CUT5 + AFTER_LEN
@@ -110,7 +109,7 @@ def frame_info(f):
     """Return (is_sb, t) where t is logical timeline seconds."""
     if f < SB_BASE:
         return False, f / KF
-    return True, T_CUT2 + (f - SB_BASE) / KF
+    return True, (SB_BRANCH_START + f - SB_BASE) / KF
 
 
 # ---------------------------------------------------------------- defender & Goose kinematics
@@ -120,7 +119,7 @@ WAIST_REST = 12.48
 SEAT_Z = -9.6
 ROOT_LEAN = -45.0
 GOOSE_SEAT = [11.4, 0., -6.7]
-GOOSE_FACING = [-1., 0., -.075]
+GOOSE_FACING = [-1., 0., .13]
 
 
 def after_start(is_sb):
@@ -180,7 +179,7 @@ def torso(t, is_sb, small=0.0, scale=1.0, waist_y=WAIST_REST, hip_y=-1.88):
         sh_in = (1.0 - ease_out(span(t, T_CUT2, T_CUT2 + 0.26), 2.4)) if t >= T_CUT2 else 0.0
         yaw = -36.0 * up - 14.0 * heft + 7.0 * pull - 8.0 * snap
         pitch = 5.0 + 12.0 * heft + 5.0 * pull - 4.0 * snap + 6.0 * sh_in
-        drop = 0.50 + 1.15 * heft + 0.62 * up + 0.45 * sh_in + 0.28 * pull - small * (0.25 + 0.50 * up)
+        drop = 0.50 + 1.15 * heft + 0.62 * up + 0.45 * sh_in + 0.28 * pull - small * (0.25 + .50 * up)
         brace = smooth(span(t, T_AIM_LOCK, T_FIRE - .03))
         drop += .65 * brace
         pitch += 7 * brace
@@ -337,18 +336,22 @@ def planted_paw(origin, target, pole, hind=False):
 
 GROOM_LONG = .58
 GROOM_SHORT = 1.33
+GROOM_FINAL = 1.94
 
 
 def grooming_dip(age):
-    return pulse(age, GROOM_LONG - .02, .32, .40) + .71*pulse(age, GROOM_SHORT - .03, .32, .32)
+    return (pulse(age, GROOM_LONG - .02, .32, .40)
+            + .71*pulse(age, GROOM_SHORT - .03, .32, .32)
+            + .91*pulse(age, GROOM_FINAL - .02, .30, .36))
 
 
 def grooming_stroke(age):
     first = smooth(span(age, GROOM_LONG - .04, GROOM_LONG + .33))
     reset = smooth(span(age, .94, 1.26))
     second = smooth(span(age, GROOM_SHORT - .04, GROOM_SHORT + .25))
-    sweep = first - .82*reset + .65*second
-    for start, duration in ((GROOM_LONG, .29), (GROOM_SHORT, .21)):
+    last = smooth(span(age, GROOM_FINAL - .04, GROOM_FINAL + .28))
+    sweep = first - .82*reset + .65*second - .76*smooth(span(age, 1.60, 1.89)) + .80*last
+    for start, duration in ((GROOM_LONG, .29), (GROOM_SHORT, .21), (GROOM_FINAL, .24)):
         u = (age - start) / duration
         if -.40 <= u <= 1.48:
             extend = smooth(span(u, -.40, 0)) - smooth(span(u, 1., 1.48))
@@ -357,28 +360,34 @@ def grooming_stroke(age):
     return sweep, 0., 0.
 
 
+def waist_pose(body, rear):
+    loin = _attached(rear, [0, .36, 1.60])[0]
+    ribs = _attached(body, [0, .21, -.95])[0]
+    axis = sub3(ribs, loin)
+    up = add3(body[1][3:6], rear[1][3:6])
+    return loin, _frame_neg_z(axis, up), [CAT_SCALE, CAT_SCALE, math.hypot(*axis)]
+
+
 def grooming_head(parts, seat, age, tuck, dip, sweep, extend, curl):
     body = parts["cat_body"]
-    thigh = parts["cat_leg_bl"]
-    contact = _attached(thigh, art.thigh_contact(sweep))[0]
+    contact = _attached(parts["cat_haunch"], art.under_tail(sweep))[0]
     neck = _attached(body, [0, .20, -3.37])[0]
-    glance = smooth(span(age, 1.68, 2.02))
-    arc = pulse(age, .34, .22, .24) + .42*pulse(age, 1.11, .21, .20)
-    offset = [.30 + 2.03*tuck + .28*sweep - .43*glance,
-              .72 - .89*dip + .32*sweep + .33*glance,
-              1.92 - 1.18*tuck + .53*arc - .30*sweep + .84*glance]
-    head_pos = add3(neck, apply3(offset, seat))
+    arc = pulse(age, .34, .22, .24) + .42*pulse(age, 1.11, .21, .20) + .31*pulse(age, 1.73, .14, .17)
+    rest = add3(neck, apply3([.75, .43, 1.72], seat))
+    folded = add3(contact, apply3([.49 + .12*sweep, 2.25 - .76*dip,
+                                   2.51 + .54*arc - .34*sweep], seat))
+    head_pos = lerp3(rest, folded, tuck)
     aim = apply3(sub3(contact, head_pos), transpose(seat))
-    turn = smooth(span(age, .08, .56)) - smooth(span(age, 1.64, 2.02))
-    yaw = lerp(62., 166. - math.degrees(math.atan2(aim[0], -aim[2])), turn)
+    turn = smooth(span(age, .08, .56))
+    yaw = lerp(62., 163. - math.degrees(math.atan2(aim[0], -aim[2])), turn)
     elevation = math.degrees(math.atan2(aim[1], math.hypot(aim[0], aim[2])))
-    pitch = lerp(-18. + 14*glance, elevation + 7 + 11*sweep, turn)
-    roll = turn*(8 - 23*sweep)
+    pitch = lerp(-18., elevation + 9 + 11*sweep, turn)
+    roll = turn*(19 - 19*sweep)
     facing = author.mul3(author.euler([0, 0, roll]), author.euler([pitch, 180 + yaw, 0]))
     head = head_pos, author.mul3(facing, seat)
     parts["cat_neck"] = neck_pose(body, head)
     parts["cat_head"] = head
-    closed = .23 <= age < 1.80
+    closed = age >= .23
     parts["cat_lids"] = head if closed else (*head, [0., 0., 0.])
 
     mouth = _attached(head, [0, -.96, -2.14])[0]
@@ -408,36 +417,37 @@ def groom_rig(t, is_sb):
     tuck = smooth(span(age, .15, .54))
     relax = smooth(span(age, 1.72, 2.23))
     shift = -.34*settle
-    haunch = (point(shift, 2.74, -.80), author.mul3(author.euler([42, 0, 0]), seat))
-    back = author.mul3(kit.yaw(180), author.euler([-15 + 6*tuck + 4*shoulder - 4*relax, -7*tuck, -6*settle]))
-    body = (point(shift, 4.14 - .19*tuck - .17*shoulder, .10), author.mul3(back, seat))
-    parts = {"cat_haunch": haunch, "cat_body": (*body, [CAT_SCALE, CAT_SCALE, .90*CAT_SCALE])}
+    pelvis = author.euler([115 + 6*settle - 3*relax, -146, 0])
+    haunch = (point(shift-.10, 3.79, -1.10), author.mul3(pelvis, seat))
+    back = author.mul3(kit.yaw(180), author.euler([-5 + 14*tuck + 4*shoulder - 2*relax, 4*tuck, -6*settle]))
+    body = (point(shift-.05, 4.17 - .10*tuck - .14*shoulder, -.20), author.mul3(back, seat))
+    parts = {"cat_haunch": haunch, "cat_body": body, "cat_waist": waist_pose(body, haunch)}
 
     lift = smooth(span(age, .09, .47))
     for side, sign in (("l", 1), ("r", -1)):
-        front = _attached(body, [sign*1.14, -1.35, -2.12])[0]
-        paw = point(-.51 - sign*1.62, .19, 3.43 + .46*sign)
-        elbow = apply3([-1.5, 0, -.41] if sign > 0 else [1., 0, .06], seat)
+        front = _attached(body, [sign*1.04, -1.26, -2.55])[0]
+        paw = point(-1.12 - sign*1.15, .19, 3.50 + .33*sign)
+        elbow = apply3([-1.5, 0, -.41] if sign > 0 else [-.92, 0, -.26], seat)
         parts["cat_leg_f" + side], parts["cat_paw_f" + side] = planted_paw(front, paw, elbow)
 
         if sign > 0:
             pitch = 81 + 96*lift + 7*pulse(age, .47, .16, .27) + 2*sweep - 5*relax
-            hip = _attached(haunch, [1.82, .82, .74])[0]
-            abduct = 30 + 3*lift + 16*pulse(age, .25, .17, .18) - 3*shoulder
+            hip = _attached(haunch, [-1.62, -.27, 2.46])[0]
+            abduct = 34 - 5*lift + 16*pulse(age, .25, .17, .18) - 3*shoulder
             swing = author.mul3(author.euler([-pitch, 0, 0]), seat)
             thigh = (hip, author.mul3(author.euler([0, 0, abduct]), swing))
             flex = smooth(span(age, .19, .56))
             hock = _attached(thigh, [0, -2.45, .55], [-23 - 5*flex - 6*shoulder + 6*relax, 0, -19*flex])
             hind = thigh, hock
         else:
-            hip = _attached(haunch, [-1.47, -.12, 1.70])[0]
-            hind = planted_paw(hip, point(-3.93, .33, 2.23), apply3([-.65, .30, 1], seat), True)
+            hip = _attached(haunch, [1.52, -.24, 2.76])[0]
+            hind = planted_paw(hip, point(-3.25, .29, 1.51), apply3([-.78, -.46, -.71], seat), True)
         parts["cat_leg_b" + side], parts["cat_paw_b" + side] = hind
 
     grooming_head(parts, seat, age, tuck, dip, sweep, extend, curl)
-    base = _attached(haunch, [0, 0, 3.86])[0]
+    base = _attached(haunch, [0, -.31, 4.52])[0]
     sweep_tail = 8*settle - 5*smooth(span(age, 1.22, 1.78))
-    tail = (base, author.mul3(author.euler([16, 145 + sweep_tail, 0]), seat))
+    tail = (base, author.mul3(author.euler([16, 137 + sweep_tail, 0]), seat))
     flick = 26*pulse(age, .69, .19, .35) - 22*pulse(age, 1.89, .12, .26)
     parts["cat_tail"] = tail
     parts["cat_tuft"] = _attached(tail, [0, 1.05, 4.60], [-6 - abs(flick)*.4, flick, 0])
@@ -476,7 +486,7 @@ def goose_rig(t, is_sb):
                 -5.11 - .51*math.cos(turn) + .22*pull + .32*recoil]
     head = _attached(body, head_pos, [head_x, head_y, head_z])
     blink = T_COCK_FWD - .03 <= t < T_COCK_FWD + .07 or T_FIRE - .035 <= t < T_FIRE + .12
-    parts = {"cat_body": body, "cat_haunch": rear, "cat_neck": neck_pose(body, head),
+    parts = {"cat_body": body, "cat_haunch": rear, "cat_waist": waist_pose(body, rear), "cat_neck": neck_pose(body, head),
              "cat_head": head,
              "cat_lids": head if blink else (*head, [0., 0., 0.]),
              "cat_tongue": (head[0], head[1], [0.0, 0.0, 0.0])}
@@ -520,7 +530,9 @@ def muzzle_world_pos(t, is_sb):
 
 def shell_world_pos(t, is_sb):
     start = muzzle_world_pos(T_FIRE, is_sb)
-    end = [0.0, IMPACT_Y_SB, IMPACT_Z_SB] if is_sb else [0.0, BALL_RADIUS + 2.2, IMPACT_Z_NORMAL]
+    target_y = IMPACT_Y_SB if is_sb else BALL_RADIUS + .3
+    target_z = IMPACT_Z_SB if is_sb else IMPACT_Z_NORMAL
+    end = [0.0, target_y, target_z - BALL_RADIUS]
     u = span(t, T_FIRE, T_IMPACT)
     pos = lerp3(start, end, ease_out(u, 1.12))
     if not is_sb:
@@ -758,8 +770,7 @@ def camera_at(f):
         look = lerp3([0.0, 14.0, 100.0], [0.0, 4.5, 110.0], u)
         eye[2] += LAUNCH_DISTANCE
         look[2] += LAUNCH_DISTANCE
-        eye = add3(eye, shake(f, k(T_OPP_LAND1), 2.8, decay=2.2, length=8))
-        eye = add3(eye, shake(f, k(T_OPP_LAND2), 1.4, decay=1.8, length=5))
+        eye = add3(eye, shake(f, k(T_OPP_LAND), 2.8, decay=2.2, length=8))
         return eye, look
 
     t_a = t - after_start(is_sb)
@@ -788,40 +799,65 @@ def body_rig(body_nodes):
     return {"leg": leg, "waist_y": t["waist"][1], "scale": leg / 8.82}
 
 
-def grip_target(rig, side, up):
-    if side == "R":
-        return _attached(rig["cat_body"], [-1.12 + 0.8 * up, -1.67 - 0.29 * up, -1.85 + up * 0.97])[0]
-    return _attached(rig["cat_haunch"], [2.58 * up - 1.1, -1.62 + 0.38 * up, 1.85 - 0.57 * up])[0]
-
-
-def cradle(joints, side, f, target, up):
+def cradle(joints, side, f, cat, up):
     sign = 1 if side == "L" else -1
     upper, lower, hand = (joints["arm" + n + side] for n in "123")
     chest = IDENTITY
     for name in ("chest", "waist", "root"):
         chest = author.mul3(chest, joints[name]["r"][f])
     shoulder = kit.world_point(joints, ("arm1" + side, "chest", "waist", "root"), f)
-    delta = sub3(target, shoulder)
-    axis = unit(delta)
     a = math.hypot(*lower["t"][f])
-    b = math.hypot(*hand["t"][f]) + min(1.0, 0.32 * a)
-    reach = min(a + b - 0.015, max(abs(a - b) + 0.015, math.hypot(*delta)))
-    run = (a * a + reach * reach - b * b) / (2 * reach)
-    pole = [sign * (0.62 + 0.46 * up), -1.0, -0.38]
-    normal = unit(kit.cross(axis, pole))
-    elbow = add3(scale3(axis, run), scale3(kit.cross(normal, axis), math.sqrt(max(0.0, a * a - run * run))))
+    b = math.hypot(*hand["t"][f])
+    short = clamp01((3.0 - b) / .57)
+    if side == "R":
+        support = cat["cat_body"]
+        grip = [-.31 + .48*up, -1.79 + .10*up, -1.58 + .28*up]
+    else:
+        support = cat["cat_haunch"]
+        grip = [-.31 + .56*up, -1.29, 2.03 - .37*up]
+        grip = lerp3(grip, [.54, -1.24, 1.03], short*up)
+    palm = unit(lerp3(support[1][3:6], [0., 1., 0.], .49))
+    contact = _attached(support, grip)[0]
+    carry = apply3([-sign*.44, 0., 1.], chest)
+    toward = unit(lerp3(carry, unit(sub3(contact, shoulder)), .63))
+    fingers = unit(sub3(toward, scale3(palm, kit.dot(toward, palm))))
+    wrist = sub3(contact, add3(scale3(fingers, 1.22), scale3(palm, .42)))
+
+    delta = sub3(wrist, shoulder)
+    axis = unit(delta)
+    reach = math.hypot(*delta)
+    extra = max(0., reach - (a+b-.04))
+    shrug = min(extra, .36 + .36*short)
+    upper["t"][f] = add3(upper["t"][f], apply3(scale3(axis, shrug), transpose(chest)))
+    reach = min(a+b-.02, max(abs(a-b)+.02, reach-shrug))
+    run = (a*a + reach*reach - b*b) / (2*reach)
+    _, t = frame_info(f)
+    brace = 1 - smooth(span(t, T_FIRE + .22, T_FIRE + .48)) if t >= T_CUT2 else 0.
+    pole = lerp3([sign*.68, -1., -.30], [-1., 0., -.43] if side == "R" else [1., 0., 1.], brace)
+    bend = unit(sub3(pole, scale3(axis, kit.dot(axis, pole))))
+    elbow = add3(scale3(axis, run), scale3(bend, math.sqrt(max(0., a*a - run*run))))
     fore = sub3(scale3(axis, reach), elbow)
 
     def frame(direction, hint):
-        vx = scale3(unit(direction), sign)
-        vy = unit(sub3(hint, scale3(vx, kit.dot(hint, vx))))
-        return kit.basis(vx, vy, kit.cross(vx, vy))
+        x = scale3(unit(direction), sign)
+        z = unit(kit.cross(x, hint))
+        return kit.basis(x, kit.cross(z, x), z)
 
-    u_rot = frame(elbow, [0.0, 1.0, 0.0])
-    l_rot = frame(fore, [0.0, 1.0, 0.0])
-    upper["r"][f] = author.mul3(u_rot, transpose(chest))
-    lower["r"][f] = author.mul3(l_rot, transpose(u_rot))
-    hand["r"][f] = IDENTITY
+    # The hand's flat face is local -Y. Keep it against the coat as the elbow opens.
+    cup = .21 + min(.61, extra-shrug)
+    hand_rot = frame(add3(fingers, scale3(palm, cup)), scale3(palm, -1.))
+
+    def follow(rotation, segment):
+        x = scale3(unit(segment), sign)
+        bisector = add3(rotation[:3], x)
+        y = sub3(rotation[3:6], scale3(bisector, kit.dot(rotation[3:6], x) / kit.dot(bisector, x)))
+        return frame(segment, y)
+
+    lower_rot = follow(hand_rot, fore)
+    upper_rot = follow(chest, elbow)
+    upper["r"][f] = author.mul3(upper_rot, transpose(chest))
+    lower["r"][f] = author.mul3(lower_rot, transpose(upper_rot))
+    hand["r"][f] = author.mul3(hand_rot, transpose(lower_rot))
 
 
 def arm_ik(joints, side, f, target, pole):
@@ -942,8 +978,9 @@ def build_defender_joints(body_nodes):
         if t_a < 0.0:
             cat = goose_rig(t, is_sb)
             grip = up * (1.0 - hug(t))
+            joints["chest"]["t"][f] = [-.32*small*grip, .67*small*grip, .21*small*grip]
             for side in "LR":
-                cradle(joints, side, f, grip_target(cat, side, grip), grip)
+                cradle(joints, side, f, cat, grip)
         else:
             sal = salute(t_a)
             head_w = ("head", "chest", "waist", "root")
@@ -1208,8 +1245,8 @@ def build_level5_explosion_pac(slot_num, eyes, step=2):
                 js[nm][k_i] = [sc, sc, 1.0]
                 ma[mat_nm][k_i] = round(26.0 * clamp01(age / 0.06) * (1.0 - u))
 
-        elif not is_sb and T_OPP_LAND1 <= t < T_CUT5:
-            age = t - T_OPP_LAND1
+        elif not is_sb and T_OPP_LAND <= t < T_CUT5:
+            age = t - T_OPP_LAND
             u = clamp01(age / 0.85)
             eu = ease_out(u, 1.8)
             for idx_s, (nm, mat_nm, dx, dz) in enumerate([
@@ -1272,7 +1309,7 @@ def build_effect_pacs():
 
         if not is_sb and t >= T_CUT5 + 0.08:
             age = t - (T_CUT5 + 0.08)
-            muz = _attached(rig["cat_haunch"], [1.25, .25, 1.5])[0]
+            muz = _attached(rig["cat_haunch"], [-.45, -.70, 4.32])[0]
             s_pos = [muz[0] + 0.35 * math.sin(age * 4.0), muz[1] + 2.6 + 2.8 * age, muz[2]]
             al = 22.0 * clamp01(age / 0.18) * clamp01(1.0 - max(0.0, age - 0.65) / 0.55)
             if al > 1.0:
@@ -1337,10 +1374,11 @@ def build_effect_pacs():
             muz_cone.show(f, muz, rot_aim, [lerp(0.9, 2.1, u), lerp(0.9, 2.1, u), lerp(1.0, 2.4, u)], 26.0 * (1.0 - u) ** 1.2)
 
 
-        if T_FIRE <= t < T_IMPACT:
+        # Keep the final shell key at contact so interpolation never pulls it below the pitch.
+        if T_FIRE <= t <= T_IMPACT:
             spos = shell_world_pos(t, is_sb)
             snext = shell_world_pos(min(T_IMPACT, t + 0.02), is_sb)
-            dir_v = unit(sub3(snext, spos)) if math.hypot(*sub3(snext, spos)) > 1e-4 else [0.0, 0.0, 1.0]
+            dir_v = unit(sub3(snext, shell_world_pos(max(T_FIRE, t - .02), is_sb)))
             rot_s = author.mul3(author.euler([0.0, 0.0, (t - T_FIRE) * 760.0]), kit.aim(dir_v))
             sc_sh = 1.18 if t >= T_CUT3 else 0.92
             sh_body.show(f, spos, rot_s, sc_sh, 31)
@@ -1399,21 +1437,20 @@ def build_effect_pacs():
 SHARED_CUES = [
     ("01", T_COCK_BACK, "cock_back"),
     ("01", T_COCK_FWD, "cock_fwd"),
-    ("02", T_CUT2, "hoist_wind"),
-    ("02", T_AIM_LOCK - .085, "aim_lock"),
+    ("02", T_CUT2 + .22, "aim_lock"),
     ("02", T_FIRE, "cannon_fire"),
+    ("02", T_FIRE, "shell_fly"),
     ("02", T_BUTT, "butt_thud"),
-    ("03", T_CUT3, "shell_fly"),
     ("03", T_IMPACT, "explosion"),
 ]
 BLOCK_CUES = SHARED_CUES + [
-    ("04", T_OPP_LAND1, "opp_splat"),
-    ("04", T_OPP_LAND2, "opp_bounce"),
+    ("04", T_OPP_LAND, "opp_splat"),
     ("05", T_CUT5 + .46, "salute_ting"),
     ("05", T_CUT5 + GROOM_LONG, "groom_long"),
     ("05", T_CUT5 + GROOM_SHORT, "groom_short"),
+    ("05", T_CUT5 + GROOM_FINAL, "groom_short"),
 ]
-SOUND_INDEX = {name: i + 1 for i, (_, _, name) in enumerate(BLOCK_CUES)}
+SOUND_INDEX = {name: i for i, name in enumerate(dict.fromkeys(cue[2] for cue in BLOCK_CUES), 1)}
 
 
 def _cue_events(cut_nn, cut_start_t, cues):
@@ -1421,8 +1458,10 @@ def _cue_events(cut_nn, cut_start_t, cues):
     for cut, time, name in cues:
         if cut != cut_nn[:2]:
             continue
-        # Sound starts one display tick before the corresponding animation sample.
-        tick = round((time - cut_start_t) * KF / SPEED) + 1
+        # The impact flash starts on the shake tick, one tick ahead of the motion sample.
+        tick = round((time - cut_start_t) * KF / SPEED)
+        if name != "explosion":
+            tick += 1
         events.append((tick, f"play_se 2, {SOUND_INDEX[name]} &"))
     return events
 
@@ -1497,7 +1536,6 @@ def block_act_script():
                 "            op_3081 0, 0 &",
             ]
             ev.append((8, "move_sprite 0, 128, 162, 18"))
-            ev.append((0, "play_se 0, 31 &"))
         elif nn == "02":
             body += ["            op_3083 L1, 0, 1 &", "            op_3081 0, 1 &"]
             fire_tick = round((T_FIRE - T_CUT2) * KF / SPEED)
@@ -1607,7 +1645,6 @@ def shoot_block_act_script():
         if nn == "00":
             body.append("            op_3081 0, 0 &")
             ev.append((8, "move_sprite 0, 128, 162, 18"))
-            ev.append((0, "play_se 0, 31 &"))
         elif nn == "02_1":
             body.append("            op_3081 0, 1 &")
             fire_tick = round((T_FIRE - T_CUT2) * KF / SPEED)
@@ -1635,6 +1672,12 @@ def shoot_block_act_script():
     free_sprite 1
     nameplate_destroy
     if eq(op_4119(), 2) {
+        if eq(op_4003(L1), 1) {
+            play_se 0, 31 &
+        }
+        else 1 {
+            play_se 0, 32 &
+        }
         op_4060 L1
     }
     op_304c
@@ -1746,7 +1789,7 @@ def main():
 
     written = add_hissatsu(args.player)
     build_name_images()
-    art.install_sound_bank(DATA / "sound", SOUND_BANK, SOUND_INDEX)
+    art.install_sound_bank(DATA / "sound", SOUND_BANK, SOUND_INDEX, T_IMPACT - T_FIRE)
     save_scripts()
     print(f"{NAME}: hissatsu {SLOT}, act {ACT} / {BLOCK_ACT}; data written: {', '.join(written)}")
 

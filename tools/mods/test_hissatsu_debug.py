@@ -50,6 +50,32 @@ def read_status(core, off):
     return struct.unpack_from("<ii", core.mv, off + 48)
 
 
+def set_shirt_numbers(core, numbers, players):
+    import re
+
+    link_map = (ROOT / "build" / "main.nef.xMAP").read_text(errors="ignore")
+    address = re.search(r"^\s*([0-9A-Fa-f]{8})\s+\w+\s+\.bss\s+gActiveUnitMan\b", link_map, re.M)
+    if not address:
+        raise ValueError("Missing gActiveUnitMan in the ROM map")
+
+    def pointer(offset):
+        target, = struct.unpack_from("<I", core.mv, offset)
+        if not 0x02000000 <= target < 0x02400000:
+            raise ValueError("No active player for shirt number")
+        return target - 0x02000000
+
+    manager = pointer(int(address.group(1), 16) - 0x02000000)
+    units = pointer(manager + 8)
+    for slot, player, number in zip((0, 1, 2, 11), players, numbers, strict=True):
+        if not player or not number:
+            continue
+        unit = pointer(units + 4 * slot)
+        unit_id, = struct.unpack_from("<H", core.mv, unit + 0x4E)
+        if unit_id & 0xFFF != player or not 1 <= number <= 20:
+            raise ValueError(f"Invalid shirt assignment {player} / {number} for unit {unit_id}")
+        core.mv[unit + 0x96] = number
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("out", type=Path, help="output .mp4 path (or .png for single snapshot if --frames 0)")
@@ -73,6 +99,8 @@ def main():
     p.add_argument("--both-screens", action="store_true", help="record both top (debug info) and bottom (3D) screens")
     p.add_argument("--snaps", type=Path, default=None, help="optional directory to save periodic PNG snapshots")
     p.add_argument("--snap-every", type=int, default=60, help="snapshot interval in frames when --snaps is set")
+    p.add_argument("--shirts", type=int, nargs=4, metavar=("CAST", "P1", "P2", "OPP"),
+                   help="shirt numbers for this recording, 0 keeps the default")
     args = p.parse_args()
     if args.tail_frames < 0:
         p.error("--tail-frames cannot be negative")
@@ -116,6 +144,9 @@ def main():
             raise RuntimeError(f"Act script {last_act} not found (statusCode={st})")
     else:
         raise RuntimeError("Timed out waiting for hissatsu cutscene to start")
+
+    if args.shirts:
+        set_shirt_numbers(core, args.shirts, (args.caster, args.partner1, args.partner2, args.defender))
 
     # Wait a few frames for Event3D init & fade-in before recording
     core.run(6)

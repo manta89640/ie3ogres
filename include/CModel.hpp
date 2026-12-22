@@ -8,10 +8,6 @@
 #include "CNsbResourceMan.hpp"
 #include "CTexture.hpp"
 
-typedef struct {
-
-} CompositeModel;
-
 class CModel
 {
 public:
@@ -58,8 +54,15 @@ public:
     u8 alpha;
     s8 waistDictIdx;
     u8 unk4A;
-    u8 unk4B;
+    u8 materialAlpha;
     CMotion motions[5];
     CTexture textures[5];
     CNsbPlttHook nsbPlttHook;
+};
+
+struct CompositeModel {
+    CModel body;
+    CModel shoes;
+    CModel hair;
+    CModel face;
 };

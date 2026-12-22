@@ -9,9 +9,9 @@
 typedef struct {
     u32 unitNo;
     int idx;
-    u32 unk8;
-    u8 unkC;
-    u8 unkD;
+    u32 flags;
+    u8 appearance;
+    u8 loadState;
     u8 layer;
     u8 unkF;
     CompositeModel *instance;

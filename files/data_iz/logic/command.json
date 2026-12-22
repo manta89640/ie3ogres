@@ -14506,16 +14506,16 @@
       "actCodeAlt": 0
     },
     {
-      "category": 7,
+      "category": 0,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 40,
-      "power": 60,
+      "tpCost": 0,
+      "power": 0,
       "conditionIdx": 0,
-      "element": 1,
+      "element": 0,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -14525,7 +14525,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 201,
+      "growthType": 0,
       "reserved15": [
         0,
         0,
@@ -14533,7 +14533,7 @@
       ],
       "nameStrIdx": 1403,
       "descStrIdx": 1404,
-      "actCode": 109990,
+      "actCode": 0,
       "actCodeAlt": 0
     },
     {
@@ -14562,8 +14562,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1406,
-      "descStrIdx": 1407,
+      "nameStrIdx": 1405,
+      "descStrIdx": 1406,
       "actCode": 109980,
       "actCodeAlt": 109989
     },
@@ -14593,8 +14593,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1409,
-      "descStrIdx": 1410,
+      "nameStrIdx": 1408,
+      "descStrIdx": 1409,
       "actCode": 109970,
       "actCodeAlt": 0
     },
@@ -14624,8 +14624,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1412,
-      "descStrIdx": 1413,
+      "nameStrIdx": 1411,
+      "descStrIdx": 1412,
       "actCode": 109960,
       "actCodeAlt": 0
     },
@@ -14655,8 +14655,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1415,
-      "descStrIdx": 1416,
+      "nameStrIdx": 1414,
+      "descStrIdx": 1415,
       "actCode": 109950,
       "actCodeAlt": 0
     },
@@ -14686,8 +14686,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1418,
-      "descStrIdx": 1419,
+      "nameStrIdx": 1417,
+      "descStrIdx": 1418,
       "actCode": 109940,
       "actCodeAlt": 0
     },
@@ -14717,8 +14717,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1421,
-      "descStrIdx": 1422,
+      "nameStrIdx": 1420,
+      "descStrIdx": 1421,
       "actCode": 101640,
       "actCodeAlt": 0
     },
@@ -14748,8 +14748,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1424,
-      "descStrIdx": 1425,
+      "nameStrIdx": 1423,
+      "descStrIdx": 1424,
       "actCode": 101650,
       "actCodeAlt": 0
     },
@@ -14779,8 +14779,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1427,
-      "descStrIdx": 1428,
+      "nameStrIdx": 1426,
+      "descStrIdx": 1427,
       "actCode": 109930,
       "actCodeAlt": 109939
     },
@@ -14810,8 +14810,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1430,
-      "descStrIdx": 1431,
+      "nameStrIdx": 1429,
+      "descStrIdx": 1430,
       "actCode": 109920,
       "actCodeAlt": 0
     },
@@ -14841,22 +14841,22 @@
         0,
         0
       ],
-      "nameStrIdx": 1434,
-      "descStrIdx": 1435,
+      "nameStrIdx": 1433,
+      "descStrIdx": 1434,
       "actCode": 109910,
       "actCodeAlt": 0
     },
     {
-      "category": 5,
-      "stCost": 1,
+      "category": 0,
+      "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 30,
-      "power": 50,
+      "tpCost": 0,
+      "power": 0,
       "conditionIdx": 0,
-      "element": 4,
+      "element": 0,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -14866,15 +14866,15 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 101,
+      "growthType": 0,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1437,
-      "descStrIdx": 1438,
-      "actCode": 109900,
+      "nameStrIdx": 1436,
+      "descStrIdx": 1437,
+      "actCode": 0,
       "actCodeAlt": 0
     },
     {
@@ -14903,8 +14903,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1440,
-      "descStrIdx": 1441,
+      "nameStrIdx": 1438,
+      "descStrIdx": 1439,
       "actCode": 109890,
       "actCodeAlt": 0
     },
@@ -14934,8 +14934,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1443,
-      "descStrIdx": 1444,
+      "nameStrIdx": 1441,
+      "descStrIdx": 1442,
       "actCode": 109880,
       "actCodeAlt": 0
     },
@@ -14965,8 +14965,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1446,
-      "descStrIdx": 1447,
+      "nameStrIdx": 1444,
+      "descStrIdx": 1445,
       "actCode": 109870,
       "actCodeAlt": 109879
     },
@@ -14996,8 +14996,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1449,
-      "descStrIdx": 1450,
+      "nameStrIdx": 1447,
+      "descStrIdx": 1448,
       "actCode": 109860,
       "actCodeAlt": 109869
     },
@@ -15027,8 +15027,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1452,
-      "descStrIdx": 1453,
+      "nameStrIdx": 1450,
+      "descStrIdx": 1451,
       "actCode": 109850,
       "actCodeAlt": 0
     },
@@ -15058,8 +15058,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1455,
-      "descStrIdx": 1456,
+      "nameStrIdx": 1453,
+      "descStrIdx": 1454,
       "actCode": 109840,
       "actCodeAlt": 109849
     },
@@ -15089,8 +15089,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1458,
-      "descStrIdx": 1459,
+      "nameStrIdx": 1456,
+      "descStrIdx": 1457,
       "actCode": 109830,
       "actCodeAlt": 109839
     },
@@ -15120,8 +15120,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1461,
-      "descStrIdx": 1462,
+      "nameStrIdx": 1459,
+      "descStrIdx": 1460,
       "actCode": 109820,
       "actCodeAlt": 0
     },
@@ -15151,8 +15151,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1464,
-      "descStrIdx": 1465,
+      "nameStrIdx": 1462,
+      "descStrIdx": 1463,
       "actCode": 109810,
       "actCodeAlt": 0
     },
@@ -15182,8 +15182,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1467,
-      "descStrIdx": 1468,
+      "nameStrIdx": 1465,
+      "descStrIdx": 1466,
       "actCode": 109790,
       "actCodeAlt": 0
     },
@@ -15213,8 +15213,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1470,
-      "descStrIdx": 1471,
+      "nameStrIdx": 1468,
+      "descStrIdx": 1469,
       "actCode": 109780,
       "actCodeAlt": 0
     },
@@ -15244,8 +15244,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1473,
-      "descStrIdx": 1474,
+      "nameStrIdx": 1471,
+      "descStrIdx": 1472,
       "actCode": 109770,
       "actCodeAlt": 109779
     },
@@ -15275,8 +15275,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1477,
-      "descStrIdx": 1478,
+      "nameStrIdx": 1475,
+      "descStrIdx": 1476,
       "actCode": 109760,
       "actCodeAlt": 0
     },
@@ -15306,8 +15306,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1480,
-      "descStrIdx": 1481,
+      "nameStrIdx": 1478,
+      "descStrIdx": 1479,
       "actCode": 109750,
       "actCodeAlt": 0
     },
@@ -15337,22 +15337,22 @@
         0,
         0
       ],
-      "nameStrIdx": 1483,
-      "descStrIdx": 1484,
+      "nameStrIdx": 1481,
+      "descStrIdx": 1482,
       "actCode": 109740,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 59,
+      "power": 104,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 3,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15362,28 +15362,28 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 201,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1486,
-      "descStrIdx": 1487,
-      "actCode": 0,
+      "nameStrIdx": 1484,
+      "descStrIdx": 1485,
+      "actCode": 109730,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 8,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 60,
+      "power": 105,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 3,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15393,28 +15393,28 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 3,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1488,
-      "descStrIdx": 1489,
-      "actCode": 0,
+      "nameStrIdx": 1487,
+      "descStrIdx": 1488,
+      "actCode": 109720,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 29,
+      "power": 36,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 4,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15423,8 +15423,8 @@
       "partner2Param": 0,
       "partner2Value": 0,
       "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "flags": 4,
+      "growthType": 2,
       "reserved15": [
         0,
         0,
@@ -15432,92 +15432,61 @@
       ],
       "nameStrIdx": 1490,
       "descStrIdx": 1491,
-      "actCode": 0,
-      "actCodeAlt": 0
+      "actCode": 109710,
+      "actCodeAlt": 109719
     },
     {
-      "category": 0,
-      "stCost": 0,
+      "category": 6,
+      "stCost": 45,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 36,
+      "power": 42,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 2,
       "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
+      "partnerCount": 1,
+      "partner1Param": 23,
+      "partner1Value": 1,
       "reserved0E": 0,
       "partner2Param": 0,
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 202,
       "reserved15": [
         0,
         0,
         0
       ],
-      "nameStrIdx": 1492,
-      "descStrIdx": 1493,
-      "actCode": 0,
+      "nameStrIdx": 1493,
+      "descStrIdx": 1494,
+      "actCode": 109700,
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 67,
+      "power": 120,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 1,
       "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
+      "partnerCount": 2,
+      "partner1Param": 14,
+      "partner1Value": 470,
       "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
+      "partner2Param": 14,
+      "partner2Value": 494,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1494,
-      "descStrIdx": 1495,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 20,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "growthType": 2,
       "reserved15": [
         0,
         0,
@@ -15525,6 +15494,37 @@
       ],
       "nameStrIdx": 1496,
       "descStrIdx": 1497,
+      "actCode": 109690,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 20,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1499,
+      "descStrIdx": 1500,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15554,8 +15554,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1498,
-      "descStrIdx": 1499,
+      "nameStrIdx": 1501,
+      "descStrIdx": 1502,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15585,8 +15585,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1500,
-      "descStrIdx": 1501,
+      "nameStrIdx": 1503,
+      "descStrIdx": 1504,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15616,8 +15616,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1502,
-      "descStrIdx": 1503,
+      "nameStrIdx": 1505,
+      "descStrIdx": 1506,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15647,8 +15647,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1504,
-      "descStrIdx": 1505,
+      "nameStrIdx": 1507,
+      "descStrIdx": 1508,
       "actCode": 20000,
       "actCodeAlt": 0
     },
@@ -15678,8 +15678,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1506,
-      "descStrIdx": 1507,
+      "nameStrIdx": 1509,
+      "descStrIdx": 1510,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15709,8 +15709,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1508,
-      "descStrIdx": 1509,
+      "nameStrIdx": 1511,
+      "descStrIdx": 1512,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15740,8 +15740,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1510,
-      "descStrIdx": 1511,
+      "nameStrIdx": 1513,
+      "descStrIdx": 1514,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15771,8 +15771,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1512,
-      "descStrIdx": 1513,
+      "nameStrIdx": 1515,
+      "descStrIdx": 1516,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15802,8 +15802,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1514,
-      "descStrIdx": 1515,
+      "nameStrIdx": 1517,
+      "descStrIdx": 1518,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15833,8 +15833,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1516,
-      "descStrIdx": 1517,
+      "nameStrIdx": 1519,
+      "descStrIdx": 1520,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15864,8 +15864,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1518,
-      "descStrIdx": 1519,
+      "nameStrIdx": 1521,
+      "descStrIdx": 1522,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15895,8 +15895,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1520,
-      "descStrIdx": 1521,
+      "nameStrIdx": 1523,
+      "descStrIdx": 1524,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15926,8 +15926,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1522,
-      "descStrIdx": 1523,
+      "nameStrIdx": 1525,
+      "descStrIdx": 1526,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15957,8 +15957,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1524,
-      "descStrIdx": 1525,
+      "nameStrIdx": 1527,
+      "descStrIdx": 1528,
       "actCode": 0,
       "actCodeAlt": 0
     }

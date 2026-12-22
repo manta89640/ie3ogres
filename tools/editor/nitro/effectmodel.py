@@ -50,14 +50,30 @@ def fx16(value):
     return v & 0xFFFF
 
 
-def display_list(polygons, pos_scale, tex_size):
-    """polygons: [[(pos, uv, rgb)] x 3 or 4]; uv in 0..1 of the texture, rgb in 0..1."""
-    commands = []
+def primitives(polygons, strips):
     for kind in (3, 4):
         group = [p for p in polygons if len(p) == kind]
         if not group:
             continue
-        commands.append((0x40, [0 if kind == 3 else 1]))
+        if kind == 3 or not strips:
+            yield kind - 3, group
+            continue
+        strip = []
+        for a, b, c, d in group:
+            if strip and strip[-1] != (a, b):
+                yield 3, strip
+                strip = []
+            if not strip:
+                strip.append((a, b))
+            strip.append((d, c))
+        yield 3, strip
+
+
+def display_list(polygons, pos_scale, tex_size, strips=False):
+    """polygons: [[(pos, uv, rgb)] x 3 or 4]; uv in 0..1 of the texture, rgb in 0..1."""
+    commands = []
+    for mode, group in primitives(polygons, strips):
+        commands.append((0x40, [mode]))
         colour = None
         for polygon in group:
             for pos, uv, rgb in polygon:
@@ -111,10 +127,12 @@ def build(name, parts, textures):
     for part in parts:
         tex = by_name[part["texture"]]
         size = (tex["width"], tex["height"])
-        shapes.append({"name": part["name"], "flags": 0x6, "dl": display_list(part["polygons"], pos_scale, size)})
+        strips = part.get("quadStrips", False)
+        dl = display_list(part["polygons"], pos_scale, size, strips)
+        shapes.append({"name": part["name"], "flags": 0x6, "dl": dl})
         materials.append({"name": part["name"], "record": material_record(part, size)})
+        counts[0] += sum(len(row) for _, group in primitives(part["polygons"], strips) for row in group)
         for poly in part["polygons"]:
-            counts[0] += len(poly)
             counts[1 if len(poly) == 3 else 2] += 1
             for pos, _, _ in poly:
                 lows = [min(a, b) for a, b in zip(lows, pos)]
