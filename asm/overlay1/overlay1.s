@@ -702,7 +702,7 @@ _020BD510: .word gAllocator
 _020BD514: .word gAudioPlayer
 _020BD518: .word 0x0000019E
 _020BD51C: .word gUnitMan
-_020BD520: .word unk_02099E98
+_020BD520: .word gRouteUsesSavedTeam
 _020BD524: .word gUtilGame
 _020BD528: .word gActiveUnitMan
 _020BD52C: .word ov1_020E9494
@@ -32240,7 +32240,7 @@ _020D870C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020D877C: .word gGameData
 _020D8780: .word gUtilGame
-_020D8784: .word unk_02099E98
+_020D8784: .word gRouteUsesSavedTeam
 _020D8788: .word gLogicThink
 _020D878C: .word gUnitMan
 _020D8790: .word gRouteTeamState

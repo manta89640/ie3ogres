@@ -39,7 +39,8 @@ struct TaisenRouteDisplay
 
 struct TaisenRoutePlaneGroup
 {
-    u8 layout[28];
+    int selection;
+    u8 layout[24];
     int page;
     int planes[32];
     struct PlaneRange

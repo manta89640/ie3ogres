@@ -98,7 +98,7 @@
 .public FUN_0204b2f4
 .public FUN_0204b540
 .public gSceneParams
-.public unk_02099E98
+.public gRouteUsesSavedTeam
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN8Graphics9FadeInSubEl

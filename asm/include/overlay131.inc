@@ -91,7 +91,7 @@
 .public _ZN11CLogicThink17SetPartyMemberMaxEP12st_save_userh
 .public _ZN4Unit8isActiveEv
 .public _ZN11CLogicThink20countActiveTeamUnitsEi
-.public unk_020A0B40
+.public gRouteBattleStats
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _Z20UnitSaveAddLockFlagsP12st_unit_savet
 .public _Z23UnitSaveRemoveLockFlagsP12st_unit_savet

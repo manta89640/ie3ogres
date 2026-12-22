@@ -20,7 +20,7 @@
 .public _ZN14CSprButtonCtrl5clearEv
 .public _ZN12CSprAnimCtrl5clearEv
 .public FUN_020542c8
-.public FUN_ov131_021422e4
+.public _ZN10CUtilLogic14storeSavedTeamEi
 .public g2DAdventureLogic
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv

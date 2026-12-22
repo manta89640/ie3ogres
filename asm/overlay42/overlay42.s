@@ -229,7 +229,7 @@ _0211A230:
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
 	ldr r1, _0211A268 ; =0x020A1640
 	ldrb r1, [r1, #0x22]
-	bl FUN_ov131_021422e4
+	bl _ZN10CUtilLogic14storeSavedTeamEi
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0211A258: .word g2DAdventureLogic

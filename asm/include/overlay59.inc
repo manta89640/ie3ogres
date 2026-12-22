@@ -31,7 +31,7 @@
 .public _ZN4Unit8getMaxStEv
 .public gSceneParams
 .public gLogicThink
-.public unk_02099E98
+.public gRouteUsesSavedTeam
 .public FUN_0204b2f4
 .public FUN_0204b540
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih

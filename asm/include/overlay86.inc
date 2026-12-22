@@ -18,7 +18,7 @@
 .public _ZN11CLogicThink15applyGameRecordEi
 .public _Z11SetNextMode8GameMode
 .public gRouteTeamState
-.public unk_02099E98
+.public gRouteUsesSavedTeam
 .public gGameData
 .public gLogicThink
 .public MI_CpuFill8

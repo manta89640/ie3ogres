@@ -345,7 +345,7 @@ _0211A3B4: .word ov47_0211FA20
 _0211A3B8: .word g3DPlaneCtrl
 _0211A3BC: .word ov47_0211FB7C
 _0211A3C0: .word g2DAdventureLogic
-_0211A3C4: .word unk_02099E95
+_0211A3C4: .word gRouteRulesActive
 	arm_func_end FUN_ov47_0211a2a4
 
 	arm_func_start FUN_ov47_0211a3c8
@@ -5810,7 +5810,7 @@ _0211F03C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211F070: .word gAudioPlayer
 _0211F074: .word gSprAnimCtrl
-_0211F078: .word unk_02099E95
+_0211F078: .word gRouteRulesActive
 _0211F07C: .word gDeltaTime
 	arm_func_end _ZN31CMainAdventureScreenTaisenRoute6updateEi
 
@@ -5847,7 +5847,7 @@ _ZN31CMainAdventureScreenTaisenRoute5closeEv: ; 0x0211F084
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldmfd sp!, {r4, pc}
-_0211F0EC: .word unk_02099E95
+_0211F0EC: .word gRouteRulesActive
 _0211F0F0: .word gAudioPlayer
 _0211F0F4: .word gSprButtonCtrl
 _0211F0F8: .word gSprAnimCtrl

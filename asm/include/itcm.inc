@@ -154,7 +154,7 @@
 .public unk_0209A380
 .public gSceneParams
 .public unk_0209A320
-.public unk_02099E98
+.public gRouteUsesSavedTeam
 .public gPlayScreenCtx
 .public gFieldEnvShootLines
 .public gWorldScale

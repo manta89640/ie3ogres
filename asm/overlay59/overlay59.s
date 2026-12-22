@@ -409,7 +409,7 @@ _0211A474:
 _0211A484: .word gSceneParams
 _0211A488: .word gGameData
 _0211A48C: .word gLogicThink
-_0211A490: .word unk_02099E98
+_0211A490: .word gRouteUsesSavedTeam
 	arm_func_end FUN_ov59_0211a238
 
 	arm_func_start FUN_ov59_0211a494

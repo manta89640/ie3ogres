@@ -1077,6 +1077,7 @@ public:
     int getScoutCandidates(SScoutCandidate *out);
     int getHeadhuntCandidates(SScoutCandidate *out);
     void loadSavedTeam(u8 slot);
+    void storeSavedTeam(int slot);
     ~CUtilLogic() {}
 
 private:

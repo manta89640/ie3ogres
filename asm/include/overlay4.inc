@@ -368,7 +368,7 @@
 .public unk_020A0B3C
 .public unk_020A0B4C
 .public unk_020A0B6C
-.public unk_020A0B40
+.public gRouteBattleStats
 .public unk_020A0BB4
 .public FUN_02062924
 .public FUN_ov61_0211d1b8

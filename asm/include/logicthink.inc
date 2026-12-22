@@ -33,7 +33,7 @@
 .public DC_FlushRange
 .public _Z23GetOpponentTeamIdxByIdxi
 .public _ZN4Unit10setTeamIdxEi
-.public unk_02099E98
+.public gRouteUsesSavedTeam
 .public _ZN4Unit12setEnemyFlagEi
 .public _ZN4Unit14setWirelessAidEi
 .public _ZN13CThinkManager16rebuildUnitTableEv
@@ -170,7 +170,7 @@
 .public gUnitMan
 .public FUN_0207371c
 .public _ll_udiv
-.public unk_020A0B40
+.public gRouteBattleStats
 .public _ZN4Unit12addLockFlagsEt
 .public _ZN4Unit15removeLockFlagsEt
 .public _ZN4Unit13isLockFlag800Ev

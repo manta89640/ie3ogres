@@ -659,9 +659,19 @@ Overlay overlay49
 	Object main.nef.p/src_adventurescreen_TaisenRuleResources.cpp.o
 	Object main.nef.p/asm_overlay49_taisen_rule_sprites.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRuleSprites.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleMenu.cpp.o
+	Object main.nef.p/asm_overlay49_taisen_rule_menu_group.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleHighlight.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleButtons.cpp.o
+	Object main.nef.p/asm_overlay49_taisen_rule_dialogs.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleSelection.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleKeys.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleTouch.cpp.o
+	Object main.nef.p/asm_overlay49_taisen_rule_team_buttons.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleUpdate.cpp.o
 	Object main.nef.p/asm_overlay49_overlay49.s.o
 	Object main.nef.p/src_adventurescreen_CMainAdventureScreenTaisenRule.cpp.o
-	Object main.nef.p/asm_overlay49_taisen_rule_destructors.s.o
+	Object main.nef.p/asm_overlay49_taisen_rule_paths.s.o
 }
 Overlay overlay50
 {

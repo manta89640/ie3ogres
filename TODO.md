@@ -13,6 +13,9 @@ there are many ways to contribute to this project:
 - 
 
 #### Non matchings
+- `CMainAdventureScreenTaisenRule::getMenuGroup` maps mode zero to the base group and modes 1–4 to the dialog group. Unsupported modes leave the return register untouched in assembly. C++ returns -1 for that case. See `asm/overlay49/taisen_rule_menu_group.s`.
+- `CMainAdventureScreenTaisenRule::buildSavedTeamMenu` differs in the register for the second texture lookup and the timing of one stack store. Tried separate plane locals, propagation settings and optimization level 2. See `asm/overlay49/taisen_rule_dialogs.s`.
+- `CMainAdventureScreenTaisenRule::refreshTeamButtons` collapses the two graphic index paths to conditional arithmetic. A switch retained branches but changed the comparisons. See `asm/overlay49/taisen_rule_team_buttons.s`.
 - `CMainAdventureScreenTaisenResult::loadSprites` schedules offset and size loads later, as in the rules screen. Inline forwarding, local copies, propagation settings and optimization level 2 did not reproduce the order. See `asm/overlay48/taisen_result_load.s`.
 - `CMainAdventureScreenTaisenResult::getPageGroup` only sets the return value for page zero, the sole page selected here. The C++ returns -1 for unsupported pages. See `asm/overlay48/taisen_result_group.s`.
 - `CMainAdventureScreenTaisenResult::buildResults` copies the progress record with different registers even after moving the counters and changing loop optimization. The original scans 16 save slots although only nine route files are loaded. The C++ limits the scan to the nine loaded routes. See `asm/overlay48/overlay48.s`.

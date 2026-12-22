@@ -17,7 +17,7 @@
 .public _ZN17C2DAdventureLogic14getRouteCursorEv
 .public MI_CpuCopy8
 .public g2DAdventureLogic
-.public unk_02099E95
+.public gRouteRulesActive
 .public gTaisenRouteIndex
 .public gTaisenRouteProgress
 .public _ZN7Archive5CloseEP9SFileDatai

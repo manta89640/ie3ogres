@@ -17499,7 +17499,7 @@ _020CBE40: .word unk_020A0B34
 _020CBE44: .word unk_020A0B3C
 _020CBE48: .word unk_020A0B4C
 _020CBE4C: .word unk_020A0B6C
-_020CBE50: .word unk_020A0B40
+_020CBE50: .word gRouteBattleStats
 _020CBE54: .word unk_020A0BB4
 _020CBE58: .word gLogicThink
 _020CBE5C: .word gRouteTeamState

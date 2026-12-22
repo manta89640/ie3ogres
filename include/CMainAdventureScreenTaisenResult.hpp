@@ -32,7 +32,7 @@ private:
     int createPlane(TaisenRoutePlaneGroup *group, int *count, unsigned layer, int parts);
     int getPageGroup(int page);
     void refreshPage();
-    void configureButton(int plane, int part, u16 id, u16 groupId, int x, int y, int width, int height, int normal, int pressed, int sprite, u16 depth);
+    void configureButton(int plane, int part, u16 groupId, u16 id, int x, int y, int width, int height, int normal, int pressed, int sprite, u16 depth);
     void createBackButton(TaisenRoutePlaneGroup *group, int *count);
     void drawRouteLabel(int plane, int part, int route);
     void drawLockedRoute(int plane, int part, int route);

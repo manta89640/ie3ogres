@@ -3985,7 +3985,7 @@ _021285A0:
 _021285B0: .word gGameData
 _021285B4: .word gSceneParams
 _021285B8: .word gLogicThink
-_021285BC: .word unk_02099E98
+_021285BC: .word gRouteUsesSavedTeam
 	arm_func_end FUN_ov94_021282e8
 
 	arm_func_start FUN_ov94_021285c0

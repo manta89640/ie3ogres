@@ -255,7 +255,7 @@ _0211A210:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211A218: .word gGameData
-_0211A21C: .word unk_02099E8F
+_0211A21C: .word gRouteTeamEditRequested
 _0211A220: .word unk_0209A124
 _0211A224: .word gSceneParams
 	arm_func_end FUN_ov61_0211a0b8

@@ -2736,7 +2736,7 @@ _01FFAC30: .word gMatchCollisionHelper
 _01FFAC34: .word unk_0209A380
 _01FFAC38: .word gSceneParams
 _01FFAC3C: .word unk_0209A320
-_01FFAC40: .word unk_02099E98
+_01FFAC40: .word gRouteUsesSavedTeam
 _01FFAC44: .word gBall
 _01FFAC48: .word gPlayScreenCtx
 _01FFAC4C: .word gFieldEnvData

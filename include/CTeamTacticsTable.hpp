@@ -1,8 +1,8 @@
 #pragma once
 
-#include <nitro.h>
+#include "cnvdat.h"
 
-class CTeamTacticsTable
+class CTeamTacticsTable : public st_save_user
 {
 public:
     void setBinderTeamOpen(int teamIdx, BOOL open);

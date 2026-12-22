@@ -471,7 +471,7 @@ _0211A54C:
 	add sp, sp, #0xb8
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211A570: .word gGameData
-_0211A574: .word unk_020A0B40
+_0211A574: .word gRouteBattleStats
 _0211A578: .word 0x0000270F
 _0211A57C: .word gTeamTacticsTable
 _0211A580: .word gUtilGame

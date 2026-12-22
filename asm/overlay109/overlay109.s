@@ -1814,7 +1814,7 @@ _0212666C:
 _0212668C:
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-_02126694: .word unk_02099E98
+_02126694: .word gRouteUsesSavedTeam
 _02126698: .word gSceneParams
 _0212669C: .word gLogicThink
 	arm_func_end FUN_ov109_021263b0
@@ -3043,7 +3043,7 @@ _02127880:
 	blt _02127850
 	add sp, sp, #0x2c
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-_02127894: .word unk_02099E98
+_02127894: .word gRouteUsesSavedTeam
 _02127898: .word ov109_0212A00C
 _0212789C: .word ov109_0212A01C
 _021278A0: .word gSceneParams
@@ -5461,7 +5461,7 @@ _02129B7C:
 _02129B8C: .word gGameData
 _02129B90: .word gSceneParams
 _02129B94: .word gLogicThink
-_02129B98: .word unk_02099E98
+_02129B98: .word gRouteUsesSavedTeam
 	arm_func_end FUN_ov109_021298c4
 
 	arm_func_start FUN_ov109_02129b9c

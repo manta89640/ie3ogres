@@ -9,8 +9,8 @@ unk_02099E8D:
 	.global gTaisenRouteIndex
 gTaisenRouteIndex:
 	.space 0x01
-	.global unk_02099E8F
-unk_02099E8F:
+	.global gRouteTeamEditRequested
+gRouteTeamEditRequested:
 	.space 0x01
 	.global unk_02099E90
 unk_02099E90:
@@ -27,8 +27,8 @@ unk_02099E93:
 	.global unk_02099E94
 unk_02099E94:
 	.space 0x01
-	.global unk_02099E95
-unk_02099E95:
+	.global gRouteRulesActive
+gRouteRulesActive:
 	.space 0x01
 	.global unk_02099E96
 unk_02099E96:
@@ -36,8 +36,8 @@ unk_02099E96:
 	.global unk_02099E97
 unk_02099E97:
 	.space 0x01
-	.global unk_02099E98
-unk_02099E98:
+	.global gRouteUsesSavedTeam
+gRouteUsesSavedTeam:
 	.space 0x01
 	.global unk_02099E99
 unk_02099E99:
@@ -60,8 +60,8 @@ gFontBlankCode:
 	.global unk_02099EA0
 unk_02099EA0:
 	.space 0x02
-	.global unk_02099EA2
-unk_02099EA2:
+	.global gRouteCaptainNo
+gRouteCaptainNo:
 	.space 0x02
 	.global unk_02099EA4
 unk_02099EA4:
@@ -687,8 +687,8 @@ unk_020A0B34:
 	.global unk_020A0B3C
 unk_020A0B3C:
 	.space 0x04
-	.global unk_020A0B40
-unk_020A0B40:
+	.global gRouteBattleStats
+gRouteBattleStats:
 	.space 0x0C
 	.global unk_020A0B4C
 unk_020A0B4C:

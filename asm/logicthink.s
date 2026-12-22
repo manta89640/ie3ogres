@@ -2419,7 +2419,7 @@ FUN_0204ba48: ; 0x0204BA48
 	ldrb r0, [r0, #0x43]
 	strb r0, [r4, #0x8a0]
 	ldmfd sp!, {r4, pc}
-_0204BA74: .word unk_02099E98
+_0204BA74: .word gRouteUsesSavedTeam
 	arm_func_end FUN_0204ba48
 
 	arm_func_start FUN_0204ba78
@@ -2435,7 +2435,7 @@ FUN_0204ba78: ; 0x0204BA78
 	ldrb r1, [r4, #0x8a0]
 	strb r1, [r0, #0x43]
 	ldmfd sp!, {r4, pc}
-_0204BAA4: .word unk_02099E98
+_0204BAA4: .word gRouteUsesSavedTeam
 	arm_func_end FUN_0204ba78
 
 	arm_func_start _ZN11CLogicThink17initAwayTeamUnitsEv
@@ -7188,7 +7188,7 @@ _0204FB0C:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
 _0204FB14: .word gGameData
-_0204FB18: .word unk_020A0B40
+_0204FB18: .word gRouteBattleStats
 _0204FB1C: .word 0x91A2B3C5
 	arm_func_end FUN_0204f888
 

@@ -6,21 +6,6 @@
 #include "CUtilGame.hpp"
 // clang-format on
 
-struct RouteMatchState
-{
-    u8 saveData[0x7c];
-    st_save_practice practice;
-};
-
-struct RouteTeamState
-{
-    u8 teamSettings[0x22];
-    u8 slot;
-};
-
-extern RouteMatchState gRouteMatchState;
-extern RouteTeamState gRouteTeamState;
-
 #ifdef NONMATCHING
 CMainAdventureScreenTaisenRule::Check CMainAdventureScreenTaisenRule::checkLineup()
 {
@@ -109,4 +94,8 @@ void CMainAdventureScreenTaisenRule::selectSavedTeam(int slot)
 {
     gRouteTeamState.slot = slot;
     gUtilLogic->loadSavedTeam(gRouteTeamState.slot);
+}
+
+CMainAdventureScreenTaisenRule::~CMainAdventureScreenTaisenRule()
+{
 }

@@ -235,7 +235,7 @@ _0211A214:
 	bl _ZN14CScreenManager8popSceneE12EngineSelect
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211A23C: .word gRouteTeamState
-_0211A240: .word unk_02099E98
+_0211A240: .word gRouteUsesSavedTeam
 _0211A244: .word gGameData
 _0211A248: .word 0x00000808
 _0211A24C: .word gLogicThink

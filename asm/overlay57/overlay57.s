@@ -257,7 +257,7 @@ _0211A234:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _0211A260: .word gSceneParams
 _0211A264: .word ov57_02124138
-_0211A268: .word unk_02099E98
+_0211A268: .word gRouteUsesSavedTeam
 _0211A26C: .word gRouteTeamState
 _0211A270: .word ov57_02124158
 _0211A274: .word ov57_02124178
@@ -448,7 +448,7 @@ _0211A4E4:
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A4EC: .word gSceneParams
-_0211A4F0: .word unk_02099E98
+_0211A4F0: .word gRouteUsesSavedTeam
 _0211A4F4: .word gRouteTeamState
 	arm_func_end FUN_ov57_0211a404
 
@@ -538,7 +538,7 @@ _0211A610:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211A618: .word gSceneParams
-_0211A61C: .word unk_02099E98
+_0211A61C: .word gRouteUsesSavedTeam
 _0211A620: .word gRouteTeamState
 	arm_func_end FUN_ov57_0211a4f8
 
@@ -1288,7 +1288,7 @@ _0211B01C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211B034: .word gGameData
 _0211B038: .word gSceneParams
-_0211B03C: .word unk_02099E98
+_0211B03C: .word gRouteUsesSavedTeam
 	arm_func_end FUN_ov57_0211af3c
 
 	arm_func_start FUN_ov57_0211b040
@@ -2802,7 +2802,7 @@ _0211C438:
 _0211C4C0: .word gSceneParams
 _0211C4C4: .word gGameData
 _0211C4C8: .word gLogicThink
-_0211C4CC: .word unk_02099E98
+_0211C4CC: .word gRouteUsesSavedTeam
 _0211C4D0: .word g3DPlaneCtrl
 	arm_func_end FUN_ov57_0211c3b4
 
@@ -6668,7 +6668,7 @@ _0211FB34:
 	ldr r2, _02120240 ; =0x02099F44
 	ldrb r1, [r0, #0x22]
 	ldr r0, [r2]
-	bl FUN_ov131_021422e4
+	bl _ZN10CUtilLogic14storeSavedTeamEi
 _0211FB70:
 	bl _Z14GetCurrentModev
 	cmp r0, #1
@@ -7151,7 +7151,7 @@ _0212022C: .word gSprAnimCtrl
 _02120230: .word gSceneParams
 _02120234: .word gSprButtonCtrl
 _02120238: .word gAudioPlayer
-_0212023C: .word unk_02099E98
+_0212023C: .word gRouteUsesSavedTeam
 _02120240: .word gUtilLogic
 _02120244: .word gRouteTeamState
 	arm_func_end FUN_ov57_0211f914
@@ -7990,7 +7990,7 @@ _02120E2C:
 _02120E4C: .word gSprButtonCtrl
 _02120E50: .word gSceneParams
 _02120E54: .word gSprAnimCtrl
-_02120E58: .word unk_02099E98
+_02120E58: .word gRouteUsesSavedTeam
 _02120E5C: .word gUtilLogic
 _02120E60: .word gRouteTeamState
 _02120E64: .word gLogicThink
@@ -8625,7 +8625,7 @@ _0212174C:
 	ldrb r1, [r1, #0x22]
 	cmp r1, #2
 	bhi _02121770
-	bl FUN_ov131_021422e4
+	bl _ZN10CUtilLogic14storeSavedTeamEi
 _02121770:
 	ldr r1, [r4, #0xf98]
 	cmp r1, #0
@@ -8747,7 +8747,7 @@ _021218FC:
 	strb r1, [r0, #0x2b]
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02121934: .word gSceneParams
-_02121938: .word unk_02099E98
+_02121938: .word gRouteUsesSavedTeam
 _0212193C: .word gUtilLogic
 _02121940: .word gRouteTeamState
 _02121944: .word g3DPlaneCtrl

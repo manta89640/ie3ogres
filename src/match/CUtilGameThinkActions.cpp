@@ -1,4 +1,5 @@
 // clang-format off
+#include "CTeamTacticsTable.hpp"
 #include "CUtilGame.hpp"
 #include "C3DFieldSprite.hpp"
 #include "CConfig.hpp"
@@ -253,7 +254,6 @@ void _fsub(void);
 void _s32_div_f(void);
 extern u8 gGameData[];
 extern u8 gMatchThinkZeroBuf[];
-extern u8 gTeamTacticsTable[];
 extern u8 gWirelessUtil[];
 }
 
