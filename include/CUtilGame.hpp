@@ -856,6 +856,8 @@ public:
     int calcCpuCommandRate(Unit *unit, int cmdCount);
 
 private:
+    int calcMatchPower(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags);
+
     int feverMaxFrames;
     int feverStageFrames;
     u8 headerDataA[0x60];

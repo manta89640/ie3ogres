@@ -43,6 +43,7 @@ mbd_c_png_files = files(
     'mbd_c00000080.png',
     'mbd_c00000081.png',
     'mbd_c00000082.png',
+    'mbd_c00000083.png',
     'mbd_c00000101.png',
     'mbd_c00000102.png',
     'mbd_c00000103.png',

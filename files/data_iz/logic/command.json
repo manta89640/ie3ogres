@@ -2664,14 +2664,14 @@
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 9,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
       "tpCost": 0,
-      "power": 0,
+      "power": 120,
       "conditionIdx": 0,
       "element": 0,
       "basicParam": 0,

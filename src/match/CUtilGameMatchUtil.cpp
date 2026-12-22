@@ -6,6 +6,7 @@
 #include "CUnitMan.hpp"
 #include "CWirelessUtil.hpp"
 #include "GameData.hpp"
+#include "KanpekiNoDaishou.hpp"
 // clang-format on
 
 #ifndef NONMATCHING
@@ -1137,6 +1138,7 @@ void CUtilGame::consumeUnitStamina(int costType, Unit *unit, const void *arg)
         }
         break;
     }
+    cost = (s16)KanpekiNoDaishou::staminaCost(unit, costType, cost);
     unit->setCurrentSt((s16)(unit->getCurrentSt() - cost));
 }
 

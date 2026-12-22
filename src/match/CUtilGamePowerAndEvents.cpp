@@ -6,6 +6,7 @@
 #include "CThinkManager.hpp"
 #include "CUnitMan.hpp"
 #include "Heijoushin.hpp"
+#include "KanpekiNoDaishou.hpp"
 #include "Random.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
@@ -277,14 +278,20 @@ asm int CUtilGame::calcUnitCommandBasePower(Unit *unit, const SCommandInfo *cmdI
 }
 #endif
 
-#ifdef NONMATCHING
 int CUtilGame::applyShootChainEffect(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
+{
+    int power = calcMatchPower(unit, cmdInfo, powerType, mode, context, opponent, flags);
+    return flags ? power : KanpekiNoDaishou::commandPower(unit, powerType, power);
+}
+
+#ifdef NONMATCHING
+int CUtilGame::calcMatchPower(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
 {
     (void)unit; (void)cmdInfo; (void)powerType; (void)mode; (void)context; (void)opponent; (void)flags;
     return 0;
 }
 #else
-asm int CUtilGame::applyShootChainEffect(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
+asm int CUtilGame::calcMatchPower(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #0x38
