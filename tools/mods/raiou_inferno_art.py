@@ -48,15 +48,6 @@ def _plasma_core_shader(u, v):
     return .14 + .34 * fall, fall ** .74
 
 
-def _flare_shader(u, v):
-    r = math.hypot(u, v)
-    a = math.atan2(v, u) - r * .82
-    plume = (.5 + .5 * math.sin(14 * a + 1.8 * math.cos(a * 5))) ** 3
-    radius = .64 + .13 * math.sin(7 * a) + .23 * plume
-    heat = clamp01((radius - r) * 2)
-    return .14 + .59 * heat, heat ** 1.25
-
-
 def wake_texture():
     colours, opacity = [], []
     for y in range(32):
@@ -97,29 +88,40 @@ def storm_texture():
         palette = sky.getpalette()
         colours = [sum(((channel * 31 + 127) // 255) << (5 * j) for j, channel in enumerate(palette[i:i + 3]))
                    for i in range(0, len(palette), 3)]
-        return {"name": "ri_storm", "width": sky.width, "height": sky.height, "format": 4,
-                "texels": sky.tobytes(), "palette": struct.pack("<256H", *colours)}
+        return {"name": "ri_storm", "width": sky.width // 2, "height": sky.height, "format": 4,
+                "texels": sky.tobytes()[::2], "palette": struct.pack("<256H", *colours)}
+
+
+def lightning_textures():
+    for suffix, palette in (("a", r_art.ELEC_CYAN), ("b", r_art.ELEC_GOLD)):
+        name = "elec_bolt_" + suffix
+        shader = r_art.SPECS[name][2]
+        yield em.texture(name, 64, 128, *r_art.paint((64, 128), shader), palette)
+        colours = [0, 0, 0, 1, 1, 2, 4, 7]
+        alpha = [0, 6, 17, 27, 31, 31, 31, 31]
+        yield em.texture("ri_arc_" + suffix, 16, 8, (colours + colours[::-1]) * 8,
+                         (alpha + alpha[::-1]) * 8, palette)
 
 
 def make_vfx_textures():
     """Combined calligraphic fire + electric lightning + plasma textures for unified eff3."""
     ki = ki_art.make_textures()
-    el = r_art.build(["elec_bolt_a", "elec_bolt_b", "elec_ring"])
     plasma = r_art.paint((64, 64), _plasma_core_shader)
-    flare = r_art.paint((64, 64), _flare_shader)
     return [
         ki["spin_flame"],
-        ki["rib_orange"],
         ki["rib_scarlet"],
         ki["ippitsu_stroke"],
         ki["enso_scarlet"],
         ki["impact_rays"],
         ki["ember"],
-        em.texture("ri_flare", 64, 64, *flare, ki_art.PAL_BRUSH_ORANGE),
+        brush_texture(),
+        ember_texture(),
+        bow_texture(),
+        shot_head_texture(),
         em.texture("ri_plasma", 64, 64, *plasma, PAL_PLASMA),
         wake_texture(),
         storm_texture(),
-        *el,
+        *lightning_textures(),
     ]
 
 
@@ -156,29 +158,143 @@ def thick_wave_ribbon(length=100.0, width=10.0, amp_x=6.0, amp_y=5.0, waves=2.0,
     return polys
 
 
-def plasma_trail(lane, bolt=False):
-    """Fan out towards the tail, keeping the three brush tips together at the ball."""
+SHOT_PALETTE = [
+    (124, 8, 12), (194, 14, 7), (245, 41, 4), (255, 84, 0),
+    (255, 138, 9), (255, 184, 27), (255, 223, 58), (255, 250, 152),
+    (255, 255, 235), (14, 81, 221), (0, 195, 255), (148, 248, 255),
+    (226, 119, 0), (255, 222, 12), (255, 255, 152),
+]
+
+
+def shot_head_texture():
+    colours, opacity = [], []
+    for y in range(64):
+        for x in range(64):
+            dx, dy = (x - 31.5) / 32, (y - 31.5) / 32
+            r, a = math.hypot(dx, dy), math.atan2(dy, dx)
+            flame = .76 + .06 * math.sin(9 * a + 5 * r) + .035 * math.sin(17 * a)
+            colour = round(8 * clamp01((flame - r) * 3))
+            alpha = clamp01((flame + .15 - r) * 7)
+            arc = abs(r - .73 - .045 * math.sin(11 * a) - .03 * math.cos(19 * a))
+            if arc < .085:
+                colour = 8 if arc < .025 else (9 if dx < 0 else 12) + round(2 * (1 - arc / .085))
+                alpha = 1
+            colours.append(colour)
+            opacity.append(round(7 * alpha))
+    return em.texture("ri_head", 64, 64, colours, opacity, SHOT_PALETTE, em.FORMAT_A3I5)
+
+
+def brush_texture():
+    colours = []
+    palette = [(95, 0, 11), (154, 2, 9), (206, 3, 7), (242, 12, 5),
+               (255, 43, 5), (255, 94, 8), (255, 184, 27), (255, 245, 142)]
+    for y in range(64):
+        phase = math.tau * y / 64
+        for x in range(64):
+            u = (x - 31.5) / 32
+            v = u + .09 * math.sin(phase + 4 * u) + .035 * math.sin(3 * phase - 5 * u)
+            bristle = .09 * math.sin(48 * v + phase) + .06 * math.sin(85 * v - 2 * phase)
+            heat = .77 - .69 * abs(v) + bristle + .22 * math.sin(12 * v + phase)
+            colours.append(round(7 * clamp01(heat)))
+    return em.texture("ri_brush", 64, 64, colours, [31] * len(colours), palette)
+
+
+def ember_texture():
+    colours, opacity = [], []
+    flames = ((0, 5, 25, 5), (29, 14, 15, 3), (54, 7, 21, 4), (92, 9, 31, 5))
+    sparks = ((14, 22, 6, 2), (23, 18, 8, 2), (47, 24, 5, 2), (74, 17, 9, 2),
+              (81, 23, 7, 2), (88, 13, 5, 2), (105, 20, 9, 2), (117, 25, 5, 2))
+    for y in range(128):
+        for x in range(32):
+            colour = alpha = 0
+            for start, offset, length, width in flames + sparks:
+                u = (y - start) / length
+                if not 0 < u < 1:
+                    continue
+                center = offset + 5 * u
+                if length > 10:
+                    center += 2 * math.sin(8 * u + start)
+                edge = abs(x - center) / (width * math.sin(math.pi * u) ** .55 * (1.25 - u))
+                if edge < 1:
+                    colour = round(lerp(7, 4 if length < 10 else 1, edge))
+                    alpha = round(31 * clamp01(4 * (1 - edge)))
+            colours.append(colour)
+            opacity.append(alpha)
+    return em.texture("ri_embers", 32, 128, colours, opacity, SHOT_PALETTE)
+
+
+def bow_texture():
+    colours, opacity = [], []
+    for y in range(64):
+        u = y / 63
+        rim = math.exp(-((u - .64) / .045) ** 2)
+        colours.extend([round(3 + 3 * rim + 2 * (1 - u))] * 8)
+        opacity.extend([round(31 * (.38 * math.sin(math.pi * u) + .62 * rim))] * 8)
+    return em.texture("ri_bow", 8, 64, colours, opacity, SHOT_PALETTE)
+
+
+def curved_surface(rows):
+    return [[a[j], a[j + 1], b[j + 1], b[j]] for j in range(len(rows[0]) - 1)
+            for a, b in zip(rows, rows[1:])]
+
+
+def bow_wave():
     rows = []
-    count = 16 if bolt else 24
-    for i in range(count + 1):
-        u = i / count
-        tail = 1 - u
-        wave = math.sin(math.pi * u)
-        phase = u * math.tau * 1.32 + lane * 2.1
-        if bolt:
-            kink = (1 if i % 2 else -1) * (4 + 5 * abs(math.sin(phase * 3)))
-            x = lane * (5 + 24 * wave + tail * 12) + kink * wave
-            y = (7 + lane * 8) * math.cos(phase) * wave
-            half = 4.8 + 3 * u
-        else:
-            x = lane * (3 + tail * 20 + 12 * wave) + 6 * math.sin(phase) * wave
-            y = 8 * math.cos(phase) * wave
-            half = (16 if lane else 21) * (.16 + .84 * min(1, u * 4)) * (1 - .67 * u**7)
-            half *= 1 + .09 * math.cos(phase * 3)
-        v = i % 2 if bolt else -u * 3
-        rows.append([((x + sign * half, y, u * 100), (col, v), (1, 1, 1))
-                     for col, sign in enumerate((-1, 1))])
-    return [[*a, *reversed(b)] for a, b in zip(rows, rows[1:])]
+    for radius, z, v in ((.18, 0, 0), (.65, -.17, .42), (.91, -.47, .68), (1, -.86, 1)):
+        rows.append([((radius * math.cos(j * math.tau / 20), radius * math.sin(j * math.tau / 20), z),
+                      (j / 20, v), (1, 1, 1)) for j in range(21)])
+    return curved_surface(rows)
+
+
+def brush_radius(u):
+    return (17 + 64 * u - 36 * u ** 2) * (1 - u) ** .74
+
+
+def shot_trail():
+    rows = []
+    for i in range(17):
+        u = i / 16
+        radius = brush_radius(u)
+        twist = 4.4 * u + .18 * math.sin(14 * u)
+        row = []
+        for j in range(13):
+            phase = (j % 12) * math.tau / 12
+            angle = twist + phase
+            r = radius * (1 + .12 * math.sin(12 * u + 3 * phase) + .08 * math.sin(7 * u - 5 * phase))
+            z = -100 * u + 12 * u ** 3 * (1 - u) ** .5 * math.sin(phase * 4)
+            pos = (r * math.cos(angle), min(r, 39 * u + 51 * u ** 2) * math.sin(angle), z)
+            row.append((pos, (j / 4, 1.35 * u + j / 12), (1, 1, 1)))
+        rows.append(row)
+    return curved_surface(rows)
+
+
+def flame_edges():
+    quads = []
+    for side in (-1, 1):
+        rows = []
+        for i in range(17):
+            u = i / 16
+            width = 32 * math.sin(u * math.pi) ** .65
+            radius = brush_radius(u)
+            v = u + .37 * side
+            rows.append([((side * (radius + width * j), .28 * width, -100 * u), (j, v), (1, 1, 1))
+                         for j in (0, 1)])
+        quads.extend(curved_surface(rows))
+    return quads
+
+
+def shot_bolt(side):
+    rows = []
+    for i in range(25):
+        u = i / 24
+        angle = side * 1.12 + .51 * math.sin(9 * u) + .25 * math.sin(11 * i + side)
+        radius = brush_radius(u) * (1.48 + .24 * math.sin(5 * i + side)) * min(1, 16 * u)
+        x, y = radius * math.sin(angle), min(radius * math.cos(angle), 95 * u)
+        z = -91 * u + 5 * u * math.sin(4 * i + side)
+        width = 5.5 * (1 - u) ** .55 * min(1, 12 * u)
+        rows.append([((x + sign * width, y, z), (j, u), (1, 1, 1))
+                     for j, sign in enumerate((-1, 1))])
+    return curved_surface(rows)
 
 
 def cinders():

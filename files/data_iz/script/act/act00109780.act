@@ -123,6 +123,20 @@ function 1, 4097 {
             set_effect_mode 0, 4 &
             play_effect_clip 0, "00", 1 &
         }
+        at_frame 108 {
+            op_3071 0.0, 2000.0, 0.0, 0.0 &
+        }
+        at_frame 156 {
+            op_3083 L2, 0, 0 &
+            op_3081 0, 0 &
+            set_effect_mode 0, 0 &
+        }
+        at_frame 232 {
+            op_3071 0.0, 0.0, 0.0, 0.0 &
+            set_effect_mode 0, 4 &
+            play_effect_clip 0, "00", 1 &
+            op_3077 3 &
+        }
         at_frame 0 {
             play_se 2, 10 &
         }
@@ -147,65 +161,31 @@ function 1, 4097 {
         at_frame 80 {
             play_se 2, 4 &
         }
-    }
-    timeline 0 {
-        at_frame 0 {
-            play_player_clip L1, 0, "03_at_s0" &
-            play_player_clip L2, 0, "03_at_b0" &
-            play_player_clip L3, 0, "03_at_b1" &
-            play_ball_clip 0, "03_bl" &
-            play_effect_clip 1, "03_ef", 2 &
-            play_effect_clip 2, "03_ef", 2 &
-            play_effect_clip 3, "03_ef", 2 &
-            op_3048 "03_cm" &
-        }
-        at_frame 0 {
+        at_frame 108 {
             play_se 2, 6 &
         }
-        at_frame 17 {
+        at_frame 125 {
             play_se 2, 2 &
         }
-        at_frame 34 {
+        at_frame 142 {
             play_se 2, 5 &
         }
-    }
-    timeline 0 {
-        at_frame 0 {
-            play_player_clip L1, 0, "04_at_s0" &
-            play_player_clip L2, 0, "04_at_b0" &
-            play_player_clip L3, 0, "04_at_b1" &
-            play_ball_clip 0, "04_bl" &
-            play_effect_clip 1, "04_ef", 2 &
-            play_effect_clip 2, "04_ef", 2 &
-            play_effect_clip 3, "04_ef", 2 &
-            op_3083 L2, 0, 0 &
-            op_3081 0, 0 &
-            op_3048 "04_cm" &
-        }
-        at_frame 0 {
-            set_effect_mode 0, 0 &
-        }
-        at_frame 76 {
-            set_effect_mode 0, 4 &
-            play_effect_clip 0, "00", 1 &
-            op_3077 3 &
-        }
-        at_frame 9 {
+        at_frame 165 {
             play_se 2, 3 &
         }
-        at_frame 24 {
+        at_frame 180 {
             play_se 2, 4 &
         }
-        at_frame 52 {
+        at_frame 208 {
             play_se 2, 6 &
         }
-        at_frame 64 {
+        at_frame 220 {
             play_se 2, 7 &
         }
-        at_frame 76 {
+        at_frame 232 {
             play_se 2, 9 &
         }
-        at_frame 80 {
+        at_frame 236 {
             play_se 2, 8 &
         }
     }
