@@ -683,15 +683,21 @@ def lettering():
     plates = DATA/"pic2d/cmd/mbd_c"
     banner = banners/f"mbv_c{SLOT}.png"
     plate = plates/f"mbd_c{SLOT:08d}.png"
-    pieces = [(404,(116,156),(60,78)), (256,(6,28),(8,19)), (430,(6,43),(8,26)), (207,(84,156),(44,78))]
-    letters = [kit.cut_glyph(banners/f"mbv_c{i}.png", kit.BANNER_INK, *x) for i,x,_ in pieces]
-    menu = [kit.cut_glyph(plates/f"mbd_c{i:08d}.png", kit.PLATE_INK, *y) for i,_,y in pieces]
+    pieces = [(404,116,156), (256,6,28), (430,6,43), (207,84,156)]
+    letters = [kit.cut_glyph(banners/f"mbv_c{i}.png", kit.BANNER_INK, left, right)
+               for i, left, right in pieces]
+    kana = [(293,38,45), (322,65,71), (256,8,19), (275,40,47), (275,48,53),
+            (288,48,56), (170,18,24), (167,64,70), (167,71,77)]
+    menu = [kit.cut_glyph(plates/f"mbd_c{i:08d}.png", kit.PLATE_INK, left, right)
+            for i, left, right in kana]
     if kit.lay_out(letters, [2]*3, 0)[1] > 188:
         raise ValueError("Name too wide")
     kit.banner_png(banner, banners/"mbv_c207.png", letters, [2]*3, cell=192)
     banner.with_suffix(".json").write_text((banners/"mbv_c207.json").read_text().replace('"w": 160', '"w": 192'))
     kit.add_pack_entries(banners/"pack.json", [{"name": f"mbv_c{SLOT}.pac_", "file": banner.name}])
-    kit.plate_png(plate, plates/"mbd_c00000207.png", menu, [1]*3)
+    gaps = [1]*(len(menu)-1)
+    assert kit.lay_out(menu, gaps, 9)[1] <= 78
+    kit.plate_png(plate, plates/"mbd_c00000207.png", menu, gaps)
     path = plates/"meson.build"
     text = path.read_text()
     if plate.name not in text:

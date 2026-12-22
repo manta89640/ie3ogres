@@ -359,6 +359,11 @@ def cut_glyph(path: Path, ink, x0, x1):
     return {(x - left, y): v for (x, y), v in pixels.items()}
 
 
+def narrow_glyph(glyph, columns):
+    return {(x - sum(col < x for col in columns), y): ink
+            for (x, y), ink in glyph.items() if x not in columns}
+
+
 def lay_out(glyphs, gaps, start):
     placed, x = {}, start
     for i, glyph in enumerate(glyphs):

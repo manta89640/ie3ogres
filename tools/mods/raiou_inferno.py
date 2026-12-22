@@ -1665,7 +1665,10 @@ PLATE_GAPS  = [1, 1, 1, 1, 1, 1, 0, 1, 1]
 
 def build_name_images():
     b_glyphs = [kit.cut_glyph(BANNERS / f"mbv_c{src:03d}.png", kit.BANNER_INK, *cols) for _, src, cols, _ in LETTERS]
-    p_glyphs = [kit.cut_glyph(PLATES / f"mbd_c{src:08d}.png", kit.PLATE_INK, *cols) for _, src, _, cols in LETTERS]
+    trims = {"ら": (4,), "い": (3, 4), "う": (2,), "イ": (2,), "ェ": (1,), "ル": (5,), "ノ": (1,)}
+    p_glyphs = [kit.narrow_glyph(kit.cut_glyph(PLATES / f"mbd_c{src:08d}.png", kit.PLATE_INK, *cols),
+                                trims.get(char, ())) for char, src, _, cols in LETTERS]
+    assert kit.lay_out(p_glyphs, PLATE_GAPS, 9)[1] <= 78
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c104.png", b_glyphs, BANNER_GAPS, cell=160)
     banner.with_suffix(".json").write_text((BANNERS / "mbv_c104.json").read_text())

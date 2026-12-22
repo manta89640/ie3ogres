@@ -500,10 +500,14 @@ def lettering():
         "プ": (170, 9, 17), "ラ": (167, 57, 63), "イ": (167, 64, 70),
         "ド": (297, 71, 77), "ブ": (288, 48, 56),
     }
-    glyphs = [kit.cut_glyph(plates / f"mbd_c{src:08}.png", kit.PLATE_INK, left, right)
-              for src, left, right in (menu[c] for c in NAME)]
+    trims = {"マ": (3,), "ル": (5,), "チ": (2,), "プ": (1, 2), "ラ": (2,), "ブ": (2,)}
+    glyphs = []
+    for char in NAME:
+        src, left, right = menu[char]
+        glyph = kit.cut_glyph(plates / f"mbd_c{src:08}.png", kit.PLATE_INK, left, right)
+        glyphs.append(kit.narrow_glyph(glyph, trims.get(char, ())))
     gaps = [1] * (len(glyphs) - 1)
-    assert kit.lay_out(glyphs, gaps, 9)[1] <= 86
+    assert kit.lay_out(glyphs, gaps, 9)[1] <= 78
     plate = f"mbd_c{SLOT:08}.png"
     kit.plate_png(plates / plate, plates / "mbd_c00000104.png", glyphs, gaps)
     meson = plates / "meson.build"
