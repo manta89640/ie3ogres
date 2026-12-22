@@ -87,8 +87,19 @@ endif
 
 export NINJA_STATUS := [%p %f/%t] 
 
-# Modders can delete the `check` dependency here after their first build.
+# Custom moves change both game code and assets. Keep stock checks opt-in here.
+ifeq ($(shell $(GIT) symbolic-ref --quiet --short HEAD 2>/dev/null),custom-moves)
+all: mod
+
+mod: release
+	@echo "Modded ROM: $(BUILD)/ie3ogre.jp.nds (stock checksums skipped)"
+else
 all: release check
+
+mod: release
+	$(MESON) test -C $(BUILD) "SBIN Checksum"
+	@echo "Modded ROM: $(BUILD)/ie3ogre.jp.nds (ROM and filesystem checksums are expected to differ)"
+endif
 
 .NOTPARALLEL: release
 release: setup_release rom
@@ -99,11 +110,6 @@ debug: setup_debug rom
 
 check: rom
 	$(MESON) test -C $(BUILD)
-
-# Modded data: build the ROM and only check that the code (SBIN) still matches.
-mod: release
-	$(MESON) test -C $(BUILD) "SBIN Checksum"
-	@echo "Modded ROM: $(BUILD)/ie3ogre.jp.nds (ROM and filesystem checksums are expected to differ)"
 
 rom: $(BUILD)/build.ninja
 	$(NINJA) -C $(BUILD) ie3ogre.jp.nds
