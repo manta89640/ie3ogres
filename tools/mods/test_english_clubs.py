@@ -3,7 +3,7 @@ import re
 import struct
 
 from english_clubs import CLUBS, FIRST_TEAM, FIRST_WEAR, NODE, PRINCIPAL, QUESTION, RAIMON_STUDENT, TITLE
-from english_kits import LABELS, glyph, indexed, source_label
+from english_kits import LABELS, club_label, glyph, indexed, source_label
 from great_valley import DATA, ROOT, GameData, ieutil, table
 from great_valley_recruits import SCOUT_EVENT
 from skip_prologue import read_archive, ssd
@@ -116,6 +116,8 @@ def test_art():
             assert icon.tobytes() == expected.tobytes() and icon.getpalette() == expected.getpalette()
         assert source_label('pkup_e', FIRST_TEAM+i).crop((4,4,36,36)).tobytes() == icon.tobytes()
     for kind in LABELS:
+        expected = club_label(kind, 679-FIRST_TEAM, 'サウサンプトン')
+        assert source_label(kind, 679).tobytes() == expected.tobytes(), kind
         for token in set(re.findall('ヴァ|.', ''.join(name for name, _, _ in CLUBS))):
             tile = glyph(kind, token)
             points = {(x,y) for x in range(tile.width) for y in range(tile.height) if tile.getpixel((x,y))}

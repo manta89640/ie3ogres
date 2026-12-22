@@ -76,7 +76,10 @@ def distance(a, b):
 
 # Inclusive columns from the six existing team-name sheets, in screen order.
 LABELS = ('po_t', 'po_n', 'gmdn_s', 'mgu_td', 'po_s', 'pkup_t')
+SOUTHAMPTON = 'サウサンプトン'
 GLYPHS = {
+    'サ': (650, (33,49), (24,35), (31,47), (38,48), (129,139), (19,26)),
+    'ウ': (527, (5,19), (7,17), (5,18), (20,29), (105,112), (1,6)),
     'イ': (32, (5,19), (4,18), (5,19), (29,38), (105,114), (2,9)),
     'ー': (51, (39,54), (36,43), (39,50), (48,57), (118,127), (16,21)),
     'ス': (539, (28,44), (26,38), (30,45), (41,50), (118,126), (11,17)),
@@ -99,7 +102,7 @@ GLYPHS = {
     'テ': (636, (69,83), (54,65), (64,76), (63,71), (150,158), (28,33)),
     'ィ': (636, (81,92), (68,73), (77,84), (75,81), (160,166), (23,27)),
 }
-PICKUP = {'ホ': 61, 'ツ': 577, 'ラ': 488, 'セ': 636, 'ナ': 623, 'ィ': 50}
+PICKUP = {'サ': 660, 'ホ': 61, 'ツ': 577, 'ラ': 488, 'セ': 636, 'ナ': 623, 'ィ': 50}
 
 
 def glyph(kind, char):
@@ -159,6 +162,16 @@ def lettering(image, name, kind):
     image.paste((15,15,14,15,15,4)[index], (0, 0, *image.size), layer)
 
 
+def club_label(kind, club, name):
+    if kind == 'po_s':
+        badge = indexed(club, 32, 11)
+        image = nameplate(kind, (), badge, [0, *range(2, 13), 1, 1, 1, 1])
+    else:
+        image = nameplate(kind, TILES['po_t'][-3:] if kind == 'po_t' else ())
+    lettering(image, name, kind)
+    return image
+
+
 def graphics(temp, team, name):
     club = team-FIRST_TEAM
     full = indexed(club, 64)
@@ -168,19 +181,7 @@ def graphics(temp, team, name):
     pickup.paste(small, (4, 4))
     images = dict(po_e=full, mgu_tu=small, pkup_e=pickup)
     for kind in LABELS:
-        if kind == 'po_s':
-            badge = indexed(club, 32, 11)
-            image = nameplate(kind, (), badge, [0, *range(2, 13), 1, 1, 1, 1])
-        elif not name:
-            image = source_label(kind, 668)
-        else:
-            image = nameplate(kind, TILES['po_t'][-3:] if kind == 'po_t' else ())
-        if name:
-            lettering(image, name, kind)
-        elif kind == 'po_s':
-            label = source_label(kind, 668).crop((100, 8, 200, 24))
-            image.paste(label, (100, 8), label.point([255 if c in (1, 15) else 0 for c in range(256)], 'L'))
-        images[kind] = image
+        images[kind] = club_label(kind, club, name)
     for kind, image in images.items():
         path = temp / 'team.png'
         image.save(path, bits=4)
@@ -335,7 +336,7 @@ def install():
             graphics(Path(temp), FIRST_TEAM+i, name)
             install_uniforms(game, FIRST_WEAR+4*i, 55+i, lambda variant: uniform(i, variant))
 
-        graphics(Path(temp), 679, None)
+        graphics(Path(temp), 679, SOUTHAMPTON)
     wear = game.doc('wearset.json')['entries']
     wear[FIRST_WEAR+20]['param8'] = 60
     game.save_simple('wearset.json', wear)
