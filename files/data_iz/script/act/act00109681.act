@@ -48,17 +48,17 @@ function 1, 4097 {
             play_effect_clip 3, "00_ef", 2 &
             op_3048 "00_cm" &
         }
-        at_frame 3 {
+        at_frame 5 {
             play_se 2, 1 &
         }
-        at_frame 16 {
+        at_frame 23 {
             move_sprite 0, 128, 162, 20 &
             play_se 2, 1 &
         }
-        at_frame 27 {
+        at_frame 39 {
             play_se 2, 2 &
         }
-        at_frame 29 {
+        at_frame 41 {
             play_se 2, 3 &
         }
     }
@@ -71,10 +71,10 @@ function 1, 4097 {
             play_effect_clip 3, "01_ef", 2 &
             op_3048 "01_cm" &
         }
-        at_frame 8 {
+        at_frame 10 {
             play_se 2, 4 &
         }
-        at_frame 16 {
+        at_frame 24 {
             play_se 2, 5 &
         }
     }
@@ -88,16 +88,16 @@ function 1, 4097 {
             play_effect_clip 3, "02_ef", 2 &
             op_3048 "02_cm" &
         }
-        at_frame 5 {
+        at_frame 6 {
             play_se 2, 6 &
         }
-        at_frame 6 {
+        at_frame 8 {
             play_se 2, 7 &
         }
-        at_frame 16 {
+        at_frame 20 {
             play_se 2, 8 &
         }
-        at_frame 22 {
+        at_frame 28 {
             play_se 2, 9 &
         }
     }
@@ -111,7 +111,7 @@ function 1, 4097 {
             play_effect_clip 3, "03_ef", 2 &
             op_3048 "03_cm" &
         }
-        at_frame 6 {
+        at_frame 18 {
             play_se 2, 10 &
         }
     }
@@ -125,20 +125,20 @@ function 1, 4097 {
             play_effect_clip 3, "04_ef", 2 &
             op_3048 "04_cm" &
         }
-        at_frame 5 {
+        at_frame 7 {
             play_se 2, 1 &
         }
-        at_frame 13 {
+        at_frame 18 {
             play_se 2, 11 &
         }
-        at_frame 35 {
+        at_frame 50 {
             op_3077 1 &
             play_se 2, 12 &
         }
-        at_frame 43 {
+        at_frame 62 {
             move_sprite 0, -104, 162, 20 &
         }
-        at_frame 51 {
+        at_frame 73 {
             play_se 2, 13 &
         }
     }

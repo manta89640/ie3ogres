@@ -59,11 +59,15 @@ def flock(m):
             for f in range(start, m.FRAMES):
                 dive = span(f, start, start+14)
                 height = sin(pi*dive)*11
+                turn = kit.pulse(f, 97+2*row, 17, 17)
+                flare = kit.pulse(f, 123+3*row, 10, 14)
                 wave = sin(.28*f+row)
-                spread = 10*row+3+12*(1-dive)
-                pos = add3(m.runner(f), [side*(spread+.55*wave), height,
-                                           1-9*row-7*(1-dive)])
-                angle = [80-36*sin(2*pi*dive), side*(16*(dive-1)), side*5*wave]
+                spread = 10*row+3+12*(1-dive)+2.8*flare-1.6*turn
+                pos = add3(m.runner(f), [side*(spread+.8*wave), height,
+                                           1-9*row-7*(1-dive)+1.1*wave])
+                lift = kit.pulse(f, start+18, 5, 8)+kit.pulse(f, 127+3*row+side, 7, 11)
+                angle = [80-36*sin(2*pi*dive)-10*lift, side*(16*(dive-1)+4*wave)+9*turn,
+                         side*(7*wave+8*flare)-10*turn]
                 rot = euler(angle)
                 size = .88*smooth(dive*3)
                 pos[1] += .16-size*min(kit.apply3(v, rot)[1] for v in vertices)

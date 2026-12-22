@@ -23,7 +23,7 @@ STOMP, FLICK, LAUNCH, FLOP, CATCH = 17, 30, 35, 54, 61
 SKID, SLIP, PASS = 94, 108, 125
 GLIDE_SPEED = 5.15
 START_Z = -350
-SPEED = .625
+SPEED = {"00": .4375, "01": .5, "02": .5, "03": .390625, "04": .4375, "05": .625, "06": .578125}
 ICE_HEIGHT = 1.5*.96435546875
 
 
@@ -46,6 +46,8 @@ def runner(f):
         descent = max(0, f-FLOP+10)
         boost = descent**2/20 if descent < 10 else descent-5
         z = 2+3.65*travel+(GLIDE_SPEED-3.65)*boost
+        _, first, last = CUTS[3]
+        z += GLIDE_SPEED*(SPEED["05"]/SPEED["03"]-1)*(last-first)*span(f, first, last)
     return [19*smooth(span(f, 82, 116)), ice_lift(f), START_Z+z]
 
 
@@ -70,6 +72,10 @@ def ball(f, large=False):
     return add3(runner(f), [.32*sin(f*.32), back+.5*pulse(f, CATCH+2, 2, 3), -1.35+.22*sin(f*.28)])
 
 
+def stroke(f, beats):
+    return sum(pulse(f, beat, 6, 5)-.72*pulse(f, beat+6, 5, 8) for beat in beats)
+
+
 def attacker(joints, height, size):
     low = [2.8, 5.95, 2.7][size]
     hip = track((11, height), (15, height+.3), (STOMP, height-2), (23, height-.4),
@@ -79,29 +85,51 @@ def attacker(joints, height, size):
         hip[f] = lerp(height-3.5, low, u)+34*u*(1-u)
     waist = track((12, 17), (STOMP, 28), (24, 4), (31, -9), (LAUNCH, 31), (41, 68),
                   (48, 82), (FLOP, 92), (CATCH, 88))
-    chest = track((32, 8), (LAUNCH, 14), (43, -12), (50, -19), (FLOP, -9), (CATCH, -19))
+    chest = kit.pose_track([
+        (10, [7, 4, 0]), (STOMP, [14, -15, -6]), (23, [4, -4, 1]), (29, [7, 17, 8]),
+        (LAUNCH, [14, -6, 1]), (43, [-12, 4, 0]), (50, [-19, 0, 0]),
+        (FLOP, [-9, -3, 0]), (58, [-23, 2, 0]), (CATCH+2, [-16, 0, 0]),
+        (72, [-23, 0, -3]), (83, [-16, 0, 5]), (99, [-20, 0, 2]), (115, [-16, 0, 0]),
+        (PASS, [-25, 0, 7]), (134, [-15, 0, -3]), (150, [-22, 0, 0]), (166, [-17, 0, 0])
+    ], FRAMES)
+    gaze = kit.pose_track([
+        (11, [8, 0, 0]), (STOMP, [21, 6, -4]), (22, [5, 1, 0]), (28, [34, -9, 6]),
+        (33, [-12, 0, -3]), (39, [6, 2, 0]), (47, [-6, 0, 0]), (FLOP+1, [12, 0, 3]),
+        (60, [-10, -6, -2]), (68, [-3, 13, 6]), (79, [-15, -19, -6]), (102, [-4, 5, 0]),
+        (115, [-6, 0, 0]), (PASS-2, [-11, -38, -7]), (134, [2, 5, 3]), (146, [-9, 0, 0])
+    ], FRAMES)
+    left, right = (65, 86, 110, 132, 159), (76, 96, 121, 146, 169)
     arms = track((12, -49), (19, -24), (30, -44), (LAUNCH, -72), (43, 53),
                  (48, 47), (FLOP, 16), (CATCH, -24))
     for f in range(FRAMES):
         pos = runner(f)
         pos[1] = hip[f]
         glide = smooth(span(f, FLOP-5, CATCH))
+        bank = stroke(f-2, left)-stroke(f-2, right)
         joints["waist"]["t"][f] = pos
-        joints["waist"]["r"][f] = euler([waist[f], 0, 2*glide*sin(f*.22)])
-        joints["chest"]["r"][f] = euler([chest[f], 0, 0])
-        joints["head"]["r"][f] = euler([-waist[f]-chest[f]+9-17*glide+25*pulse(f, 28, 7, 5),
-                                        -34*pulse(f, 126, 12, 9), 0])
+        hips = euler([waist[f], 9*pulse(f, 99, 17, 17), 2.5*bank])
+        arch, twist, lean = chest[f]
+        torso = euler([arch, twist-2*bank, lean-3*bank])
+        joints["waist"]["r"][f] = hips
+        joints["chest"]["r"][f] = torso
+        joints["head"]["r"][f] = mul3(euler(gaze[f]), kit.transpose(mul3(torso, hips)))
         for side, sign in (("L", 1), ("R", -1)):
+            beats = left if side == "L" else right
+            sweep = stroke(f, beats)
+            follow = stroke(f-2, beats)
+            balance = sign*(pulse(f, 16, 6, 6)-pulse(f, 30, 7, 6))
             stretch = pulse(f, 45+sign, 6, 8)
-            paddle = arms[f]+glide*12*sin(f*.31)+11*stretch
-            joints["arm1"+side]["r"][f] = euler([0, -sign*(9+31*stretch-15*glide), sign*paddle])
-            bend = 19-11*pulse(f, 45, 8, 7)+13*pulse(f, FLOP, 3, 5)
-            joints["arm2"+side]["r"][f] = euler([0, -sign*bend, -sign*6])
-            kick = 22+sign*10*sin(f*.42)
-            joints["leg1"+side]["r"][f] = euler([5, 0, sign*6])
+            paddle = arms[f]+12*balance+11*stretch+45*sweep
+            swing = 9+31*stretch-22*glide-24*balance+8*follow
+            joints["arm1"+side]["r"][f] = euler([0, -sign*swing, sign*paddle])
+            bend = 19-11*pulse(f, 45, 8, 7)+13*pulse(f, FLOP, 3, 5)-10*follow
+            joints["arm2"+side]["r"][f] = euler([0, -sign*bend, -sign*(6+9*sweep)])
+            joints["arm3"+side]["r"][f] = euler([0, sign*(14*follow-9*balance), sign*9*stretch])
+            kick = stroke(f-3, beats)
+            joints["leg1"+side]["r"][f] = euler([5+3*kick, 0, sign*(6+3*follow)])
             tuck = 26*pulse(f, 41+sign, 6, 9)+15*pulse(f, FLOP+2, 4, 6)
-            joints["leg2"+side]["r"][f] = euler([kick+tuck, 0, 0])
-            joints["leg3"+side]["r"][f] = euler([31, 0, 0])
+            joints["leg2"+side]["r"][f] = euler([25+21*kick+tuck, 0, 0])
+            joints["leg3"+side]["r"][f] = euler([31-12*stroke(f-5, beats), 0, 0])
             lift = pulse(f, 14, 5, 3) if sign == 1 else pulse(f, 33, 5, 6)
             scoop = pulse(f, FLICK, 4, 4) if sign == -1 and size == 2 else 0
             reach = (4+.8*scoop)*pulse(f, 32, 6, 6) if sign == -1 else 0
@@ -116,7 +144,17 @@ def attacker(joints, height, size):
 
 def defender(joints, height):
     lean = track((90, 18), (SKID, 25), (99, 6), (105, -42), (SLIP, -34),
-                 (111, 4), (116, -17), (124, -10))
+                 (111, 4), (116, -17), (124, -7), (131, -14))
+    torso = kit.pose_track([
+        (89, [5, -10, 2]), (SKID, [9, 12, -6]), (99, [-4, -6, 4]),
+        (104, [-9, -17, 7]), (SLIP, [2, -11, -4]), (111, [14, 5, -9]),
+        (117, [1, 2, -4]), (123, [6, -15, 3]), (132, [-4, -29, 6])
+    ], FRAMES)
+    glance = kit.pose_track([
+        (89, [5, 4, 0]), (SKID, [12, -8, -4]), (98, [34, -12, 4]),
+        (104, [-22, 9, 10]), (SLIP, [-12, 7, 4]), (111, [39, -3, -8]),
+        (117, [12, -5, -4]), (122, [7, -29, 4]), (132, [0, -77, -6])
+    ], FRAMES)
     hip = track((90, height), (SKID, height-1.6), (99, height-.5), (SLIP, 2.9),
                 (110, 3.55), (114, 2.9))
     for f in range(99, SLIP):
@@ -125,10 +163,11 @@ def defender(joints, height):
         pos = opponent(f)
         pos[1] = hip[f]
         joints["waist"]["t"][f] = pos
-        joints["waist"]["r"][f] = euler([lean[f], 0, 10*pulse(f, 102, 7, 9)])
-        joints["chest"]["r"][f] = euler([9*pulse(f, 110, 3, 7), 0, 0])
-        joints["head"]["r"][f] = euler([8-.7*lean[f]+21*pulse(f, 110, 3, 6),
-                                        -64*smooth(span(f, 116, 132)), 0])
+        hips = euler([lean[f], 0, 10*pulse(f, 102, 7, 9)])
+        chest = euler(torso[f])
+        joints["waist"]["r"][f] = hips
+        joints["chest"]["r"][f] = chest
+        joints["head"]["r"][f] = mul3(euler(glance[f]), kit.transpose(mul3(chest, hips)))
     for side, sign in (("L", 1), ("R", -1)):
         leading = side == "R"
         knee = track((90, 43), (SKID, 51), (99, 10 if leading else 68), (105, 14 if leading else 53),
@@ -138,15 +177,20 @@ def defender(joints, height):
                       (114, -107 if leading else -121), (120, -108 if leading else -118))
         reach = track((90, -48), (SKID, -29), (100, 45 if leading else 14),
                       (104, 66 if leading else 42), (SLIP, 7 if leading else -39),
-                      (112, -22 if leading else -64), (119, -63))
+                      (112, -22 if leading else -64), (119, -52 if leading else -68),
+                      (126, -31 if leading else -63), (134, -54 if leading else -65))
         for f in range(FRAMES):
             swing = pulse(f, 100 if leading else 103, 8, 6)
-            brace = smooth(span(f, 104, 113))
-            joints["arm1"+side]["r"][f] = euler([0, sign*(25*brace-30*swing), sign*reach[f]])
-            joints["arm2"+side]["r"][f] = euler([0, -sign*(17+22*swing), 0])
-            joints["leg1"+side]["r"][f] = euler([thigh[f]-lean[f], -sign*12, 0])
+            brace = smooth(span(f, 104, 115 if leading else 110))
+            flinch = pulse(f, PASS, 9, 8) if leading else 0
+            joints["arm1"+side]["r"][f] = euler([0, sign*(25*brace-30*swing-45*flinch), sign*reach[f]])
+            joints["arm2"+side]["r"][f] = euler([0, -sign*(17+22*swing+32*flinch), -sign*12*flinch])
+            joints["arm3"+side]["r"][f] = euler([0, sign*23*brace, sign*18*swing])
+            spread = lerp(-12, 8 if leading else 15, smooth(span(f, SKID, SLIP)))
+            joints["leg1"+side]["r"][f] = euler([thigh[f]-lean[f], sign*spread, 0])
             joints["leg2"+side]["r"][f] = euler([knee[f], 0, 0])
-            joints["leg3"+side]["r"][f] = euler([-12*pulse(f, 103, 8, 11), 0, 0])
+            recoil = pulse(f, 112 if leading else 115, 4, 9)
+            joints["leg3"+side]["r"][f] = euler([11*recoil-12*pulse(f, 103, 8, 11), sign*9*brace, 0])
             planted = 1-smooth(span(f, SKID if leading else 98, 100 if leading else 104))
             if planted:
                 pos = joints["waist"]["t"][f]
@@ -259,8 +303,8 @@ def camera(f):
         focus = add3(p, [0, 10+7*launch-12*fall, 4+7*launch-8*fall])
         return eye, add3(focus, shake(f, FLOP, 1.8))
     if f < 86:
-        u = span(f, 69, 85)
-        return add3(p, [6-12*u, 24+35*u, 56-25*u]), add3(p, [0, 2, -4])
+        u = smooth(span(f, 69, 85))
+        return add3(p, [11-19*u, 17+42*u, 56-25*u]), add3(p, [0, 2, -4])
     if f < 119:
         p = opponent(f)
         fall = smooth(span(f, 99, SLIP+2))
@@ -283,7 +327,7 @@ def pack(folder, prefix, slot, files, act=ACT):
 
 
 def clips(suffix, cuts=CUTS):
-    return kit.clip_table([(n+suffix, a, b) for n, a, b in cuts], SPEED)
+    return author.build_ctb([(n+suffix, a, b, SPEED[n[:2]]) for n, a, b in cuts])
 
 
 def animate(folder, prefix, slot, ranges, joints, act=ACT):
@@ -391,8 +435,8 @@ def script(ball_act=ACT):
         "setup_end &", 'set &L3, sub(op_4005("06_cm"), 12)', "fade_in 1 &")
     events = {10: ["move_sprite 0, 128, 162, 20 &"], SLIP: ["op_3077 1 &"], 113: ["move_sprite 0, -104, 162, 20 &"]}
     for f, cue in [(2, "step"), (10, "step"), (STOMP, "stamp"), (STOMP+1, "freeze"), (FLICK, "tap"),
-                   (LAUNCH, "spring"), (FLOP, "flop"), (FLOP+1, "glide"), (CATCH, "catch"),
-                   (65, "chirp"), (73, "reply"), (89, "step"), (SKID, "skid"), (SLIP, "thud"),
+                   (LAUNCH+2, "spring"), (FLOP, "flop"), (FLOP+1, "glide"), (CATCH, "catch"),
+                   (65, "chirp"), (76, "reply"), (89, "step"), (SKID, "skid"), (SLIP, "thud"),
                    (PASS-7, "pass"), (135, "away")]:
         events.setdefault(f, []).append(f"play_se 2, {list(CUES).index(cue)+1} &")
     for n, first, last in CUTS:
@@ -405,7 +449,7 @@ def script(ball_act=ACT):
         add(f'        op_3048 "{n}_cm" &', "    }")
         for frame, commands in sorted(events.items()):
             if first <= frame <= last:
-                add(f"    at_frame {round((frame-first)/SPEED)} {{", *("        "+c for c in commands), "    }")
+                add(f"    at_frame {round((frame-first)/SPEED[n])} {{", *("        "+c for c in commands), "    }")
         if n == "06":
             add("    at_frame L3 {", "        fade_out 1, 10", "    }")
         add("}")

@@ -7,6 +7,7 @@ from actscript.store import Store
 from gamedata import GameData
 from hissatsu_kit import apply3, blend_rotation, lerp3, world_point
 from nitro import api
+from nitro.author import ctb
 
 
 def test_command():
@@ -16,6 +17,21 @@ def test_command():
     assert not cmd["conditionIdx"] and not cmd["partnerCount"]
     assert Store().load(cmd["actCode"])["text"] == move.script()
     assert Store().load(move.ACT+1)["text"] == move.script(move.ACT+1)
+
+
+def test_timing():
+    tables = [f"model/pac/cmr/cmr{move.ACT}00.pac/02.ctb"]
+    tables.extend(f"model/char/pcm/pcm{move.ACT}0{i}.pac/01.ctb" for i in range(3))
+    tables.extend(f"model/pac/bal_pac/bal{act}01.pac/01.ctb" for act in (move.ACT, move.ACT+1))
+    tables.extend(f"effect3d/eff/eff{move.ACT}0{i}.pac/02.ctb" for i in move.EFFECTS)
+    lengths = {name: end-start for name, start, end in move.CUTS}
+    for path in tables:
+        records = ctb.to_json(ctb.parse(api.read(path)))["records"]
+        for record in records[1:-1]:
+            name, start, end, speed = record["args"]
+            assert end-start == lengths[name[:2]]*4096
+            assert speed == move.SPEED[name[:2]]*4096
+    assert 340 < sum(length/move.SPEED[name] for name, length in lengths.items()) < 346
 
 
 def test_freeze():
@@ -48,7 +64,7 @@ def test_exit():
 
 def check_floor(rig, joints):
     for offset in (0, move.FRAMES):
-        for _, start, end in move.CUTS:
+        for name, start, end in move.CUTS:
             frame = start
             while frame < end:
                 i = offset+int(frame)
@@ -56,7 +72,7 @@ def check_floor(rig, joints):
                 pose = [dict(t=[lerp3(j["t"][i], j["t"][i+1], u)],
                              r=[blend_rotation(j["r"][i], j["r"][i+1], u)]) for j in joints]
                 assert move.lowest_point(rig, pose, 0) > move.ice_lift(frame)
-                frame += move.SPEED
+                frame += move.SPEED[name]
 
 
 def check_flick(rig, joints, ball):
@@ -91,11 +107,22 @@ def check_dive(rig, joints):
     launch, land = move.LAUNCH, move.FLOP
     height = [y for _, y, _ in joints[2]["t"][:move.FRAMES]]
     assert height[launch] < height[move.FLICK]-1
-    assert 26 <= (land-launch)/move.SPEED <= 34
+    assert 34 <= (land-launch)/move.SPEED["01"] <= 41
     clearance = [move.lowest_point(rig, joints, f)-move.ice_lift(f) for f in range(launch, land+1)]
     assert clearance[0] < .5 and clearance[-1] < .5
     assert max(clearance) > 8 and min(clearance[5:-2]) > 3
     assert height[land+3] > height[land] > height[move.CATCH]-.1
+
+
+def check_follow_through(joints):
+    _, first, last = move.CUTS[3]
+    strokes = [world_point(joints, (6, 5, 4, 3, 2), f)[2]-world_point(joints, (9, 8, 7, 3, 2), f)[2]
+               for f in range(first, last+1)]
+    assert min(strokes) < -3 and max(strokes) > 3
+    for f in range(move.FRAMES+move.SLIP, move.FRAMES+move.CUTS[-1][1]):
+        left = world_point(joints, (18, 17, 16, 2), f)
+        right = world_point(joints, (21, 20, 19, 2), f)
+        assert right[0]-left[0] > 3.5
 
 
 def test_glide():
@@ -120,6 +147,7 @@ def test_glide():
         check_floor(rig, motion["joints"])
         check_flick(rig, motion["joints"], ball)
         check_dive(rig, motion["joints"])
+        check_follow_through(motion["joints"])
         for f in range(motion["frames"]):
             assert move.lowest_point(rig, motion["joints"], f) > move.ice_lift(f % move.FRAMES)
         for joint in motion["joints"]:
@@ -165,6 +193,7 @@ def test_formation():
 
 if __name__ == "__main__":
     test_command()
+    test_timing()
     test_freeze()
     test_exit()
     test_glide()
