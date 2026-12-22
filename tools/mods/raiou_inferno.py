@@ -781,9 +781,10 @@ def build_signal_track(body_nodes):
     _apply_keys(joints, [(f / KF, {"waist": hips, "chest": chest, **_arm("L", *left)})
                          for f, hips, chest, left in poses])
     gesture = kit.pose_track([
-        (0, [-1.7, -4.6, 3.5]), (11, [-1.9, -4.2, 3.6]), (15, [-2.4, -1, 4.2]),
-        (point - 5, [-2.2, 3.9, 2.15]), (point - 3, [-2.25, 4, 2.1]),
-        (point - 2, [-1.9, 3.6, 4.1]), (point - 1, [-.75, 2.15, 6.98]),
+        (0, [-1.7, -4.6, 3.5]), (11, [-1.9, -4.2, 3.6]), (15, [-4.7, -1.2, 2.7]),
+        (point - 7, [-5.3, 2.6, .9]), (point - 5, [-4.1, 5.1, -.95]),
+        (point - 4, [-3.6, 5.65, -1.15]), (point - 3, [-3.25, 6.1, .25]),
+        (point - 2, [-2.45, 5.95, 3.35]), (point - 1, [-1.1, 3.6, 6.55]),
         (point, [-.15, .85, 7.8]), (point + 2, [-.15, .24, 7.8]),
         (contact + 9, [-.15, .16, 7.8]), (contact + 13, [-1.4, -2.5, 5.8]),
         (contact + 18, [-2, -5.7, 3.1]), (k(T_CUT1), [-1.9, -5.9, 2.8]),
@@ -803,9 +804,7 @@ def build_signal_track(body_nodes):
         raion_mod.solve_leg_ik(joints, "R", f, right, [-.16, .28, .94], foot_frame_root=IDENTITY)
         shoulder = kit.world_point(joints, ["arm1R", "chest", "waist", "root"], f)
         arm_ik(joints, "R", f, add3(shoulder, scale3(gesture[f], reach / 7.8)), [-.72, -1, -.55])
-        gaze = lerp3([-12, 13, PARTNER_Z + 16], [PARTNER_X - .5, 16, PARTNER_Z + 24],
-                     smooth(span(f, 12, point - 5)))
-        joints["head"]["r"][f] = raion_mod.safe_look_at(joints, f, gaze, weight=.94)
+        joints["head"]["r"][f] = raion_mod.safe_look_at(joints, f, [0, 16, CASTER_Z0], weight=.94)
 
     _animate_secondary(joints, body_nodes, lambda t: 54.0 * pulse(t, T_LION_DASH + 0.35, 0.18, 0.55))
     return [joints[n["name"]] for n in body_nodes]
@@ -1158,12 +1157,13 @@ def shot_flight(tracks, f, t, eye, bp):
     axis = unit(sub3(GOAL, launch))
     distance = math.dist(bp, launch)
     charge = shot_charge(t)
-    growth = smooth(span(distance, 0, 72))
-    ignition = smooth(span(distance, 0, 46))
+    formation = .9 * distance
+    growth = smooth(span(formation, 0, 72))
+    ignition = smooth(span(formation, 0, 46))
     length = min(distance, 157 + 110 * charge) * (.48 + .52 * growth)
-    size = .17 + .48 * ease_out(span(distance, 0, 100), 2) + .57 * charge
+    size = .17 + .48 * ease_out(span(formation, 0, 100), 2) + .57 * charge
     frame = kit.aim(axis, up=sub3(eye, bp))
-    opening = smooth(span(distance, 0, 92))
+    opening = smooth(span(formation, 0, 92))
     flare = smooth(span(t, T_CUT6 - .06, T_END))
     width = size * (.5 + .5 * opening + .36 * flare) * (.36 + .64 * growth)
     for name in ("shot_trail", "embers", "bolt0", "bolt1"):
