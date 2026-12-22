@@ -4183,7 +4183,7 @@ _0211D978:
 	ldr r0, _0211DB6C ; =0x020AF81C
 	mov r1, #0xa
 	mov r2, #1
-	bl _ZN11CPlayLoader16unloadScriptSlotEii
+	bl _ZN11CPlayLoader12unloadScriptEii
 	ldrh r1, [r9, #0xe8]
 	ldr r0, _0211DB70 ; =0x02099EA4
 	add sp, sp, #4

@@ -54,7 +54,7 @@
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public FUN_ov16_0210eb3c
 .public FUN_02046304
-.public FUN_02044734
+.public _ZN11CPlayLoader15loadEventScriptEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gPlayLoader
 .public FUN_02045938

@@ -122,10 +122,10 @@ FUN_0204555c: ; 0x0204555C
 	bx lr
 	arm_func_end FUN_0204555c
 
-	arm_func_start FUN_0204556c
-FUN_0204556c: ; 0x0204556C
+	arm_func_start _ZN9CRpgWorld14notifyEventEndEv
+_ZN9CRpgWorld14notifyEventEndEv: ; 0x0204556C
 	bx lr
-	arm_func_end FUN_0204556c
+	arm_func_end _ZN9CRpgWorld14notifyEventEndEv
 
 	arm_func_start FUN_02045570
 FUN_02045570: ; 0x02045570

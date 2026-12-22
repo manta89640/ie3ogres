@@ -97,3 +97,4 @@ there are many ways to contribute to this project:
   `scriptAssignVariable`: `r0/r1` swap between the destination pointer and the `complete` constant;
   `scriptGetJinmyakuLevel`, `scriptGetRestPointValue`: the file path literal is loaded before the `gAllocator.fileIO` test and loop registers swap
   (likely an inline file-read helper); `getWirelessSeed` is called with `r1 = 0` though other callers pass nothing.
+- `CPlayLoader::update` & `startLoad` (`src/CPlayLoader.cpp`): `update` loops need `#pragma opt_rotateloops off` (entered with `b` to the test); then `this` sits in `r8` (ours `r4`), the 0x1021-0x1023 event compare stays a `cmpne` chain (ours folds to a range check), `delta` is loaded after `abs()` (ours before) and `arePKHsLoaded` gets `r1 = 0`. `startLoad` reloads `gGameData.matchPhase` in every `getMatchPeriod` test and enters both slot loops with `b` to the test. 41 of 43 functions match.

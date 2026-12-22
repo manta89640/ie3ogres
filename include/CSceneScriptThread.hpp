@@ -281,6 +281,8 @@ public:
     BOOL scriptSetStageAtBall(SScriptEvent *event, s32 *result);
     BOOL scriptMoveStage(SScriptEvent *event, s32 *result);
     BOOL scriptSetStageDir(SScriptEvent *event, s32 *result);
+    BOOL scriptQueueGameMode(SScriptEvent *event, s32 *result);
+    BOOL scriptApplyMatchRecord(SScriptEvent *event, s32 *result);
 
     CSceneDirection *direction;
     CSceneScriptManager *manager;

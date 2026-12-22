@@ -182,7 +182,7 @@
 .public FUN_ov16_02108a6c
 .public FUN_ov16_02108b24
 .public FUN_ov16_02108bd8
-.public FUN_ov16_02108c54
+.public _ZN18CSceneScriptThread19scriptQueueGameModeEP12SScriptEventPl
 .public FUN_ov16_02108d04
 .public FUN_ov16_02108df4
 .public FUN_ov16_02108e88
@@ -471,7 +471,7 @@
 .public FUN_0203a5e4
 .public FUN_0203aa4c
 .public FUN_0203aaf4
-.public FUN_020443a4
+.public _ZN11CPlayLoader14setPendingModeE8GameMode
 .public _ZN19CSceneScriptManager17requestUnloadSlotEi
 .public _ZN19CSceneScriptManager11requestLoadEilli
 .public gPlayLoader
@@ -588,7 +588,7 @@
 .public _ZN6Random5RandAEm
 .public _ZN9CUtilGame20getUnitFieldPosByIdxEii
 .public _ZN10CUtilLogic14setLogicActiveEh
-.public _ZN11CPlayLoader16unloadScriptSlotEii
+.public _ZN11CPlayLoader12unloadScriptEii
 .public _ZN9CUtilGame20getActiveEventRecordEv
 .public _ZN11CLogicThink18isLossRetryEnabledEv
 .public _ZN11C3DGameChar14areModelsReadyEv
@@ -727,7 +727,7 @@
 .public FUN_ov131_02148588
 .public FUN_ov131_02148600
 .public FUN_ov131_02148684
-.public FUN_ov131_02148728
+.public _ZN18CSceneScriptThread22scriptApplyMatchRecordEP12SScriptEventPl
 .public FUN_ov131_0214879c
 .public FUN_ov131_02148810
 .public _Z24ScriptCondScoreDiffCheckP18CSceneScriptThreadP12SScriptEvent
@@ -1477,7 +1477,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_02146904
 	.word 0
-	.word FUN_ov16_02108c54
+	.word _ZN18CSceneScriptThread19scriptQueueGameModeEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptCondEncountCmdTypeEP12SScriptEventPl
 	.word 0
@@ -1573,7 +1573,7 @@ ov16_021192C4:
 	.word 0
 	.word FUN_ov131_02148684
 	.word 0
-	.word FUN_ov131_02148728
+	.word _ZN18CSceneScriptThread22scriptApplyMatchRecordEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_02108d04
 	.word 0

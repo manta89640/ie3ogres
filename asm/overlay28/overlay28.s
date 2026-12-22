@@ -1671,10 +1671,10 @@ _0211B5E8:
 	bl sprintf
 	ldr r6, _0211B6C0 ; =0x020AF81C
 	mov r0, r6
-	bl FUN_020443b0
+	bl _ZN11CPlayLoader12resetScriptsEv
 	mov r0, r6
 	ldr r1, _0211B6C4 ; =0x01DADA80
-	bl FUN_02044734
+	bl _ZN11CPlayLoader15loadEventScriptEl
 	str r7, [r4, #0x28]
 	str r5, [r4, #0x2c]
 	ldr r0, _0211B6C8 ; =0x020A9C40

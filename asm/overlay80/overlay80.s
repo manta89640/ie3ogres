@@ -3639,7 +3639,7 @@ FUN_ov80_0211d160: ; 0x0211D160
 	ldmnefd sp!, {r4, pc}
 	ldr r0, _0211D1F0 ; =0x020AF81C
 	mov r1, #0x24
-	bl FUN_02044644
+	bl _ZN11CPlayLoader17getGlobalVariableEi
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r4

@@ -80,11 +80,10 @@ Static main
 	Object main.nef.p/src_CCalcMap.cpp.o
 	Object main.nef.p/src_CDistanceMap.cpp.o
 
-	Object main.nef.p/asm_init_arm9_init_02086e84.s.o
+	Object main.nef.p/src_CPlayLoader.cpp.o
 	Object main.nef.p/asm_init_arm9_init_02086ed8.s.o
 	Object main.nef.p/asm_init_arm9_init_02086f2c.s.o
 
-	Object main.nef.p/asm_eventscreenmanager.s.o
 	Object main.nef.p/asm_arm9_020453e0.s.o
 	Object main.nef.p/asm_wirelessutil.s.o
 	Object main.nef.p/src_script_CSceneScriptManager.cpp.o
@@ -368,6 +367,8 @@ Overlay overlay16
 	Object main.nef.p/asm_overlay16_scenescriptthread_1.s.o
 	Object main.nef.p/src_script_CSceneScriptThreadStage.cpp.o
 	Object main.nef.p/asm_overlay16_scenescriptthread_2.s.o
+	Object main.nef.p/src_script_CSceneScriptGameMode.cpp.o
+	Object main.nef.p/asm_overlay16_scriptWorldCommands.s.o
 	Object main.nef.p/src_script_CSceneScriptGameEvents.cpp.o
 	Object main.nef.p/asm_overlay16_scenescriptthread_data.s.o
 	Object main.nef.p/asm_overlay16_CSprAnimeCtrl.s.o

@@ -2357,7 +2357,7 @@ FUN_ov24_0211c108: ; 0x0211C108
 	tst r8, #1
 	beq _0211C13C
 	ldr r0, _0211C590 ; =gMoviePlayer
-	bl _ZN11MoviePlayer12FUN_0202e958Ev
+	bl _ZN11MoviePlayer11requestStopEv
 _0211C13C:
 	mov r0, r4
 	bl FUN_ov24_0211abf4

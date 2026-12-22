@@ -1,10 +1,25 @@
 #pragma once
 
 #include <nitro.h>
+#include <nitro/spi/ARM9/tp.h>
+
+class CScreenManager;
 
 class CSceneDirection
 {
 public:
+    CSceneDirection();
+    ~CSceneDirection();
+    BOOL updateKeys(u16 pressed, u16 held);
+    BOOL updateTP(TPData *tp);
+    void init(void);
+    void reloadSprites(void);
+    void releaseResources(void);
+    void saveRecord(void *record);
+    void loadRecord(void *record);
+    void start(CScreenManager *screenManager, BOOL isSubScript);
+    void stop(void);
+    void update(void);
     int calcMotionSequenceFrames(int charId, int arg, int count, s32 *motionIds);
     BOOL isCameraCtrlBusy(void);
     void cameraZoomA(int arg1, int arg2);
@@ -91,4 +106,7 @@ public:
     void setStageMapAt(int idx, VecFx32 *pos, int unit, fx32 scaleX, fx32 scaleZ, int dir);
     void moveStageMap(int idx, BOOL relative, fx32 x, fx32 y, fx32 z, int unused, fx32 speed);
     void rotateStageMap(int idx, fx32 x, fx32 y, fx32 z, int frames);
+
+private:
+    u8 storage[0x4284];
 };

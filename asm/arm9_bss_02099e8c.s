@@ -396,8 +396,8 @@ unk_0209A1A8:
 	.global gBGPulsePaletteEnable
 gBGPulsePaletteEnable:
 	.space 0x20
-	.global unk_0209A200
-unk_0209A200:
+	.global gSceneArchives
+gSceneArchives:
 	.space 0x28
 	.global gGraphicsModes
 gGraphicsModes:
@@ -845,8 +845,8 @@ unk_020AEC40:
 	.global unk_020AF740
 unk_020AF740:
 	.space 0xD8
-	.global unk_020AF818
-unk_020AF818:
+	.global gAdventureEventSkipRequest
+gAdventureEventSkipRequest:
 	.space 0x04
 	.global gPlayLoader
 gPlayLoader:

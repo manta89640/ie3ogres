@@ -686,7 +686,7 @@ _0211A78C:
 _0211A7B0:
 	mov r0, #0x13
 	mov r1, #1
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 	b _0211A824
 _0211A7C0:
 	ldr r1, [r5, #0x28]
@@ -4521,7 +4521,7 @@ _0211DD48:
 _0211DD88:
 	mov r0, #0x13
 	mov r1, #1
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 _0211DD94:
 	mov r0, #4
 	bl _ZN6Thread5SleepEi

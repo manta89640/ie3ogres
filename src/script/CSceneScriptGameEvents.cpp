@@ -1724,7 +1724,7 @@ BOOL CSceneScriptThread::scriptUnloadScriptSlot10(SScriptEvent *event, s32 *resu
     event->next = this->evaluateArguments(event, argv);
     event->state++;
     event->complete = 1;
-    gPlayLoader.unloadScriptSlot(10, TRUE);
+    gPlayLoader.unloadScript(10, TRUE);
     if (result != NULL) {
         *result = TRUE;
     }
@@ -1738,7 +1738,7 @@ BOOL CSceneScriptThread::scriptUnloadScriptSlot9(SScriptEvent *event, s32 *resul
     event->next = this->evaluateArguments(event, argv);
     event->state++;
     event->complete = 1;
-    gPlayLoader.unloadScriptSlot(9, TRUE);
+    gPlayLoader.unloadScript(9, TRUE);
     if (result != NULL) {
         *result = TRUE;
     }

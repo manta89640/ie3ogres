@@ -15,8 +15,8 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public sprintf
 .public _ZN7CConfig8getParamEPKc
-.public FUN_020443b0
-.public FUN_02044734
+.public _ZN11CPlayLoader12resetScriptsEv
+.public _ZN11CPlayLoader15loadEventScriptEl
 .public FUN_0204545c
 .public _ZN8Graphics16FadeScreensBlackEl
 .public gTeamTacticsTable

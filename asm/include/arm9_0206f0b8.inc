@@ -155,7 +155,7 @@
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public unk_02091684
-.public FUN_02044690
+.public _ZN11CPlayLoader10loadScriptEilli
 .public unk_020A0A40
 .public FUN_ov16_020efa04
 .public _Z22UnitSaveSetPositionIdxP12st_unit_savei

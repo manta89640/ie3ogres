@@ -2936,7 +2936,7 @@ _0211C760:
 	str r0, [r8, #0x3c]
 _0211C764:
 	ldr r0, _0211C7D4 ; =0x020AF81C
-	bl FUN_02044788
+	bl _ZN11CPlayLoader16resetScriptsSoftEv
 	ldr r0, _0211C7D0 ; =0x020A0640
 	mov r4, #0
 	strb r4, [r0, #0x87]

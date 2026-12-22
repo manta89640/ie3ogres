@@ -306,7 +306,7 @@
 .public FUN_0203a5e4
 .public FUN_0203aa4c
 .public FUN_0203aaf4
-.public FUN_020443a4
+.public _ZN11CPlayLoader14setPendingModeE8GameMode
 .public _ZN19CSceneScriptManager17requestUnloadSlotEi
 .public _ZN19CSceneScriptManager11requestLoadEilli
 .public gPlayLoader
@@ -423,7 +423,7 @@
 .public _ZN6Random5RandAEm
 .public _ZN9CUtilGame20getUnitFieldPosByIdxEii
 .public _ZN10CUtilLogic14setLogicActiveEh
-.public _ZN11CPlayLoader16unloadScriptSlotEii
+.public _ZN11CPlayLoader12unloadScriptEii
 .public _ZN9CUtilGame20getActiveEventRecordEv
 .public _ZN11CLogicThink18isLossRetryEnabledEv
 .public _ZN11C3DGameChar14areModelsReadyEv
@@ -562,7 +562,7 @@
 .public FUN_ov131_02148588
 .public FUN_ov131_02148600
 .public FUN_ov131_02148684
-.public FUN_ov131_02148728
+.public _ZN18CSceneScriptThread22scriptApplyMatchRecordEP12SScriptEventPl
 .public FUN_ov131_0214879c
 .public FUN_ov131_02148810
 .public _Z24ScriptCondScoreDiffCheckP18CSceneScriptThreadP12SScriptEvent

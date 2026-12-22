@@ -7,10 +7,10 @@
 .public _ZN18CBgMenuRadioButton4initEi
 .public _Z16IsWirelessBattlev
 .public _ZN11CLogicThink15applyGameRecordEi
-.public FUN_02044734
+.public _ZN11CPlayLoader15loadEventScriptEl
 .public FUN_020737f0
 .public _ZN11CLogicThink12getMatchSeedEv
-.public FUN_02044690
+.public _ZN11CPlayLoader10loadScriptEilli
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public _Z18GetTeamPlayerCounti
@@ -43,7 +43,7 @@
 .public gKeysRepeated
 .public FUN_ov16_02110b0c
 .public FUN_ov16_02110b04
-.public FUN_ov16_020f2604
+.public _Z19ResetSystemWithFadeii
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public FUN_ov16_02110a04
 .public FUN_ov16_0210e7d0

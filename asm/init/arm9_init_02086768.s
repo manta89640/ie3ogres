@@ -118,9 +118,9 @@ FUN_02086768: ; 0x02086768
 	bl _ZN19CSceneScriptManagerC1Ev
 	add r0, r4, #0x324
 	add r0, r0, #0x1c00
-	bl FUN_0202ffa4
+	bl _ZN15CSceneDirectionC1Ev
 	mov r0, r4
-	ldr r1, _02086A8C ; =FUN_02029d18
+	ldr r1, _02086A8C ; =_ZN11CPlayLoaderD1Ev
 	ldr r2, _02086A90 ; =0x02099FFC
 	bl __register_global_object
 	ldr r4, _02086A94 ; =0x020A9C40
@@ -205,8 +205,8 @@ _02086A78: .word unk_02099E8C
 _02086A7C: .word unk_0209A3E0
 _02086A80: .word ov16_02118988
 _02086A84: .word gPlayLoader
-_02086A88: .word unk_0209007C
-_02086A8C: .word FUN_02029d18
+_02086A88: .word _ZTV11CPlayLoader+8
+_02086A8C: .word _ZN11CPlayLoaderD1Ev
 _02086A90: .word unk_02099FFC
 _02086A94: .word gRpgWorld
 _02086A98: .word FUN_02045458

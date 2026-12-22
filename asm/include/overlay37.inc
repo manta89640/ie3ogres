@@ -46,7 +46,7 @@
 .public GX_ResetBankForTex
 .public GX_ResetBankForTexPltt
 .public _Z21SetupMainGraphicsModei
-.public _ZN11MoviePlayer12FUN_0202e958Ev
+.public _ZN11MoviePlayer11requestStopEv
 .public FUN_ov16_0210e15c
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public STD_GetStringLength

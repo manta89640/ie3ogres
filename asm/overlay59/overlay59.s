@@ -3805,13 +3805,13 @@ _0211D3B0:
 	mov r0, r6
 	mov r1, r5
 	mov r2, #1
-	bl _ZN11CPlayLoader16unloadScriptSlotEii
+	bl _ZN11CPlayLoader12unloadScriptEii
 	add r3, r8, r7
 	mov r1, r5
 	mov r2, #1
 	str r4, [sp]
 	mov r0, r6
-	bl FUN_02044690
+	bl _ZN11CPlayLoader10loadScriptEilli
 	mov r1, #0xa
 	str r1, [r10, #0xc]
 	ldr r2, [r10, #4]

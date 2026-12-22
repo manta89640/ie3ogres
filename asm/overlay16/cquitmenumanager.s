@@ -27,7 +27,7 @@
 .public GX_LoadBG1Scr
 .public GX_LoadBG2Scr
 .public GX_LoadBG3Scr
-.public FUN_ov16_020f2604
+.public _Z19ResetSystemWithFadeii
 .public gDeltaTime
 .public _ZdlPv
 .public FX_Sqrt
@@ -807,7 +807,7 @@ _020FE388:
 	bne _020FE3B8
 	mov r0, #0x11
 	mov r1, #1
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 	b _020FE3B8
 _020FE3AC:
 	mov r0, r4

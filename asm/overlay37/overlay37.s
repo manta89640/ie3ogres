@@ -1487,7 +1487,7 @@ FUN_ov37_0211b2c4: ; 0x0211B2C4
 	tst r6, #1
 	beq _0211B2F8
 	ldr r0, _0211B4B0 ; =gMoviePlayer
-	bl _ZN11MoviePlayer12FUN_0202e958Ev
+	bl _ZN11MoviePlayer11requestStopEv
 _0211B2F8:
 	ldr r0, _0211B4B4 ; =gSprAnimCtrl
 	ldr r0, [r0]

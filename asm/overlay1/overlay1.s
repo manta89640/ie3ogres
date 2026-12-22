@@ -134,7 +134,7 @@ FUN_ov1_020bcc28: ; 0x020BCC28
 	bne _020BCD90
 	ldr r0, _020BCED8 ; =0x020AF81C
 	mov r1, r7
-	bl FUN_02044620
+	bl _ZN11CPlayLoader9setPausedEi
 	mov r0, #6
 	bl _ZN8Graphics16FadeScreensBlackEl
 	ldr r0, [sp]
@@ -690,10 +690,10 @@ _020BD414:
 	blx r1
 	ldr r4, _020BD568 ; =0x020AF81C
 	mov r0, r4
-	bl FUN_020443c0
+	bl _ZN11CPlayLoader22reloadDirectionSpritesEv
 	mov r0, r4
 	mov r1, #0x36
-	bl FUN_02044e98
+	bl _ZN11CPlayLoader13setEventParamEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020BD504: .word gLogicThink
 _020BD508: .word gGameData
@@ -710,7 +710,7 @@ _020BD530: .word ov1_020E9894
 _020BD534: .word g3DGameMap
 _020BD538: .word g3DGameMapObject
 _020BD53C: .word ov1_020E8474
-_020BD540: .word unk_0209A200
+_020BD540: .word gSceneArchives
 _020BD544: .word ov1_020E8480
 _020BD548: .word ov1_020E848C
 _020BD54C: .word ov1_020E84A0
@@ -777,7 +777,7 @@ _020BD5F8:
 	mov r6, #0
 	ldr r0, _020BD7B4 ; =0x020AF81C
 	strb r6, [r1, #0x1a]
-	bl FUN_020443d4
+	bl _ZN11CPlayLoader25releaseDirectionResourcesEv
 	ldr r4, _020BD7B8 ; =gAudioPlayer
 	mov r1, r6
 	mov r0, r4
@@ -886,7 +886,7 @@ _020BD7B8: .word gAudioPlayer
 _020BD7BC: .word gPlayScreenCtx
 _020BD7C0: .word unk_0209A128
 _020BD7C4: .word g3DFieldSprite
-_020BD7C8: .word unk_0209A200
+_020BD7C8: .word gSceneArchives
 _020BD7CC: .word g3DGameMap
 _020BD7D0: .word g3DGameMapObject
 _020BD7D4: .word gActiveUnitMan
@@ -4248,7 +4248,7 @@ FUN_ov1_020c05b0: ; 0x020C05B0
 	bl FUN_ov1_020bffd4
 	ldr r1, [r5, #4]
 	ldr r0, _020C05DC ; =0x020AF81C
-	bl FUN_02044de0
+	bl _ZN11CPlayLoader11startQueuedEP14CScreenManager
 	ldr r0, _020C05E0 ; =0x020EAAD8
 	str r4, [r0]
 	ldmfd sp!, {r3, r4, r5, pc}
@@ -7022,7 +7022,7 @@ _020C2BD4:
 	ldr r6, _020C319C ; =0x020AF81C
 	mov r1, #1
 	mov r0, r6
-	bl _ZN11CPlayLoader8stepLoadEi
+	bl _ZN11CPlayLoader10setEnabledEi
 	mov r0, r6
 	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
@@ -31957,7 +31957,7 @@ FUN_ov1_020d83ec: ; 0x020D83EC
 	tst r1, #8
 	ldmeqfd sp!, {r3, pc}
 	ldr r0, _020D8404 ; =gMoviePlayer
-	bl _ZN11MoviePlayer12FUN_0202e958Ev
+	bl _ZN11MoviePlayer11requestStopEv
 	ldmfd sp!, {r3, pc}
 _020D8404: .word gMoviePlayer
 	arm_func_end FUN_ov1_020d83ec
@@ -31983,11 +31983,11 @@ FUN_ov1_020d840c: ; 0x020D840C
 	arm_func_start FUN_ov1_020d8430
 FUN_ov1_020d8430: ; 0x020D8430
 	ldr r0, _020D8440 ; =0x020AF81C
-	ldr r12, _020D8444 ; =_ZN11CPlayLoader8stepLoadEi
+	ldr r12, _020D8444 ; =_ZN11CPlayLoader10setEnabledEi
 	mov r1, #1
 	bx r12
 _020D8440: .word gPlayLoader
-_020D8444: .word _ZN11CPlayLoader8stepLoadEi
+_020D8444: .word _ZN11CPlayLoader10setEnabledEi
 	arm_func_end FUN_ov1_020d8430
 
 	arm_func_start FUN_ov1_020d8448
@@ -32055,7 +32055,7 @@ FUN_ov1_020d84a4: ; 0x020D84A4
 	mov r4, #1
 	mov r0, r5
 	mov r1, r4
-	bl _ZN11CPlayLoader8stepLoadEi
+	bl _ZN11CPlayLoader10setEnabledEi
 	ldr r0, _020D85B0 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7acquireEv
@@ -32084,14 +32084,14 @@ _020D8564:
 	mov r0, #0x15
 	mov r1, #1
 _020D856C:
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 _020D8570:
 	ldr r0, _020D85A8 ; =0x020AF81C
 	mov r3, #0
 	mov r1, #1
 	mov r2, #2
 	str r3, [sp]
-	bl FUN_02044690
+	bl _ZN11CPlayLoader10loadScriptEilli
 	ldr r1, _020D85B4 ; =0x020EAAA8
 	ldr r0, _020D85A0 ; =gLogicThink
 	ldr r1, [r1]
@@ -32317,7 +32317,7 @@ _020D8848:
 	ldr r4, _020D8884 ; =0x020AF81C
 	mov r1, #1
 	mov r0, r4
-	bl _ZN11CPlayLoader8stepLoadEi
+	bl _ZN11CPlayLoader10setEnabledEi
 	mov r0, r4
 	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
@@ -36622,7 +36622,7 @@ FUN_ov1_020dc268: ; 0x020DC268
 	movgt r0, r4
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_020DC2E4: .word unk_0209A200
+_020DC2E4: .word gSceneArchives
 _020DC2E8: .word g3DPlaneCtrl
 _020DC2EC: .word ov1_020E90D8
 	arm_func_end FUN_ov1_020dc268
@@ -40311,7 +40311,7 @@ _020DF64C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020DF670: .word ov1_020E7C7C
 _020DF674: .word ov1_020E9284
-_020DF678: .word unk_0209A200
+_020DF678: .word gSceneArchives
 _020DF67C: .word g3DSpriteCtrl
 _020DF680: .word ov1_020E93A8
 _020DF684: .word ov1_020E93B4
@@ -40576,7 +40576,7 @@ _020DFA08:
 _020DFA14: .word ov1_020E7CF0
 _020DFA18: .word ov1_020E921C
 _020DFA1C: .word unk_0209A7A0
-_020DFA20: .word unk_0209A200
+_020DFA20: .word gSceneArchives
 _020DFA24: .word ov1_020E93C0
 _020DFA28: .word ov1_020E93C8
 _020DFA2C: .word ov1_020E93D0
@@ -46506,7 +46506,7 @@ _020E4D2C:
 	mov r0, #1
 	add sp, sp, #0x34
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020E4D54: .word unk_0209A200
+_020E4D54: .word gSceneArchives
 _020E4D58: .word g3DPlaneCtrl
 _020E4D5C: .word ov1_020E9404
 _020E4D60: .word ov1_020E9414

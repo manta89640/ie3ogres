@@ -126,7 +126,7 @@
 .public _Z12FreeCanvasesP7SCanvasi
 .public FUN_02072020
 .public _ZN19CMainPlayScreenBase20resetScoreboardStateEv
-.public FUN_02044644
+.public _ZN11CPlayLoader17getGlobalVariableEi
 .public gPlayLoader
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public _ZN8CUnitMan7hasUnitEti

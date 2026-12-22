@@ -22,7 +22,7 @@
 .public FUN_0207477c
 .public FUN_02062888
 .public gTeamTacticsTable
-.public FUN_ov16_020f2604
+.public _Z19ResetSystemWithFadeii
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public _ZN14CBgMenuManager13releaseButtonEi
 .public gBgMenuRadioButton

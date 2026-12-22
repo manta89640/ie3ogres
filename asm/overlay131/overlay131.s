@@ -15743,8 +15743,8 @@ _02148710:
 _02148724: .word g2DAdventureLogic
 	arm_func_end FUN_ov131_02148684
 
-	arm_func_start FUN_ov131_02148728
-FUN_ov131_02148728: ; 0x02148728
+	arm_func_start _ZN18CSceneScriptThread22scriptApplyMatchRecordEP12SScriptEventPl
+_ZN18CSceneScriptThread22scriptApplyMatchRecordEP12SScriptEventPl: ; 0x02148728
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x80
 	add r4, sp, #0
@@ -15774,7 +15774,7 @@ FUN_ov131_02148728: ; 0x02148728
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02148798: .word gLogicThink
-	arm_func_end FUN_ov131_02148728
+	arm_func_end _ZN18CSceneScriptThread22scriptApplyMatchRecordEP12SScriptEventPl
 
 	arm_func_start FUN_ov131_0214879c
 FUN_ov131_0214879c: ; 0x0214879C
@@ -17155,7 +17155,7 @@ _02149A8C:
 	add sp, sp, #0x74
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02149AA0: .word ov131_0214CAB0
-_02149AA4: .word unk_0209A200
+_02149AA4: .word gSceneArchives
 _02149AA8: .word gGameData
 _02149AAC: .word ov131_0214CABC
 _02149AB0: .word ov131_0214CAC0
@@ -17224,7 +17224,7 @@ FUN_ov131_02149b4c: ; 0x02149B4C
 	mov r1, #6
 	mov r2, #0x40
 	mov r5, r0
-	bl FUN_02044ea4
+	bl _ZN11CPlayLoader14beginRawScriptEimPPv
 	ldr r1, [r4, #0x34]
 	mov r7, r0
 	cmp r1, #0
@@ -17245,7 +17245,7 @@ FUN_ov131_02149b4c: ; 0x02149B4C
 	str r8, [sp]
 	mov r6, #4
 	str r6, [sp, #4]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r2, #2
 	stmia sp, {r2, r6}
 	mov r1, r0
@@ -17253,7 +17253,7 @@ FUN_ov131_02149b4c: ; 0x02149B4C
 	mov r0, r5
 	mov r3, r8
 	sub r2, r4, #0x4f
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	str r8, [sp]
 	ldr r3, [sp, #0xc]
 	mov r1, r0
@@ -17261,10 +17261,10 @@ FUN_ov131_02149b4c: ; 0x02149B4C
 	sub r2, r4, #0x4e
 	mov r0, r5
 	mov r3, r8
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	mov r0, r5
-	bl FUN_02044f78
+	bl _ZN11CPlayLoader15finishRawScriptEP18SScriptInstruction
 	add sp, sp, #0x10
 	mov r0, r8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -17294,7 +17294,7 @@ _02149C18:
 	mov r0, r5
 	mov r3, r7
 	mov r2, r6
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	str r8, [sp]
 	str r7, [sp, #4]
 	ldr r2, [r4, #0x2c]
@@ -17303,13 +17303,13 @@ _02149C18:
 	mov r0, r5
 	add r2, r6, #1
 	mov r3, r11
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	stmia sp, {r8, r9, r10}
 	mov r0, r5
 	add r2, r6, #0x2f
 	mov r3, r7
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	ldr r0, [r4, #0x30]
 	cmp r0, #0
@@ -17318,7 +17318,7 @@ _02149C18:
 	mov r3, r7
 	str r11, [sp]
 	sub r2, r6, #0xf
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	str r7, [sp]
 	ldr r2, [r4, #0x30]
 	mov r1, r0
@@ -17327,11 +17327,11 @@ _02149C18:
 	mov r0, r5
 	mov r3, r7
 	str r4, [sp, #4]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 _02149D08:
 	mov r0, r5
-	bl FUN_02044f78
+	bl _ZN11CPlayLoader15finishRawScriptEP18SScriptInstruction
 	mov r0, #1
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -17461,7 +17461,7 @@ FUN_ov131_02149e50: ; 0x02149E50
 	mov r1, #0x12
 	mov r2, #0xc8
 	add r3, sp, #0x20
-	bl FUN_02044ea4
+	bl _ZN11CPlayLoader14beginRawScriptEimPPv
 	mov r5, r0
 	ldr r0, [sp, #0x20]
 	ldr r1, _0214A51C ; =0x0214CB30
@@ -17680,7 +17680,7 @@ _0214A1D0:
 	mov r1, r5
 	mov r3, #1
 	str r7, [sp, #8]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	mov r0, #4
 	stmia sp, {r0, r9}
@@ -17693,7 +17693,7 @@ _0214A1D0:
 	mov r3, #1
 	mov r0, r10
 	str r5, [sp, #0x10]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r5, r0
 _0214A23C:
 	cmp r7, #0
@@ -17707,7 +17707,7 @@ _0214A23C:
 	str r3, [sp, #4]
 	mov r5, #0xf
 	str r5, [sp, #8]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r5, r0
 _0214A270:
 	ldr r9, _0214A580 ; =0x00003043
@@ -17718,7 +17718,7 @@ _0214A270:
 	mov r2, r9
 	mov r3, #0
 	str r11, [sp, #8]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r3, #1
 	mov r1, r0
 	str r3, [sp]
@@ -17726,7 +17726,7 @@ _0214A270:
 	str r0, [sp, #4]
 	sub r2, r9, #0x41
 	mov r0, r10
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r5, r0
 _0214A2B8:
 	cmp r7, #0
@@ -17743,7 +17743,7 @@ _0214A2B8:
 	mov r2, r9
 	mov r3, #0
 	str r11, [sp, #8]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r3, #1
 	mov r1, r0
 	str r3, [sp]
@@ -17751,7 +17751,7 @@ _0214A2B8:
 	str r0, [sp, #4]
 	sub r2, r9, #0x41
 	mov r0, r10
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r5, r0
 _0214A318:
 	ldr r9, _0214A57C ; =0x00003015
@@ -17763,7 +17763,7 @@ _0214A318:
 	str r3, [sp, #4]
 	mov r5, #0x10
 	str r5, [sp, #8]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r3, #1
 	mov r1, r0
 	str r3, [sp]
@@ -17771,7 +17771,7 @@ _0214A318:
 	str r0, [sp, #4]
 	sub r2, r9, #0x13
 	mov r0, r10
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r5, r0
 _0214A364:
 	mov r3, #1
@@ -17783,7 +17783,7 @@ _0214A364:
 	mov r0, r10
 	mov r2, r9
 	str r5, [sp, #4]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	sub r11, r9, #0x4f
 	stmia sp, {r4, r5}
 	mov r1, r0
@@ -17791,7 +17791,7 @@ _0214A364:
 	mov r2, r11
 	mov r3, #1
 	str r4, [sp, #8]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	mov r0, #5
 	stmia sp, {r0, r8}
@@ -17807,7 +17807,7 @@ _0214A364:
 	mov r0, r10
 	mov r3, #1
 	str r2, [sp, #0x18]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, #1
 	str r1, [sp]
 	mov r1, r0
@@ -17816,7 +17816,7 @@ _0214A364:
 	mov r0, r10
 	sub r2, r9, #0x2e
 	mov r3, #1
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	cmp r6, #0
 	mov r5, r0
 	bne _0214A500
@@ -17840,14 +17840,14 @@ _0214A364:
 	mov r0, r10
 	mov r2, r5
 	mov r3, #1
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	str r6, [sp]
 	mov r1, r0
 	add r2, r9, #0x22
 	str r6, [sp, #4]
 	mov r0, r10
 	mov r3, #1
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	str r4, [sp]
 	mov r1, #5
 	str r1, [sp, #4]
@@ -17857,7 +17857,7 @@ _0214A364:
 	mov r2, r11
 	mov r0, r10
 	mov r3, #1
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	mov r0, #3
 	stmia sp, {r0, r8}
@@ -17868,19 +17868,19 @@ _0214A364:
 	ldr r2, [sp, #0x18]
 	mov r0, r10
 	mov r3, #1
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	str r6, [sp]
 	mov r1, r0
 	mov r2, r5
 	mov r3, #1
 	mov r0, r10
 	str r6, [sp, #4]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r5, r0
 _0214A500:
 	mov r0, r10
 	mov r1, r5
-	bl FUN_02044f78
+	bl _ZN11CPlayLoader15finishRawScriptEP18SScriptInstruction
 	mov r0, #1
 	add sp, sp, #0x9c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -17925,7 +17925,7 @@ FUN_ov131_0214a594: ; 0x0214A594
 	mov r1, #5
 	mov r2, #0x80
 	mov r9, r0
-	bl FUN_02044ea4
+	bl _ZN11CPlayLoader14beginRawScriptEimPPv
 	ldr r1, [sp, #0xc]
 	mov r7, #0
 	strb r7, [r1]
@@ -17995,7 +17995,7 @@ FUN_ov131_0214a594: ; 0x0214A594
 	mov r0, r9
 	mov r3, r5
 	mov r2, r4
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	str r5, [sp]
 	mov r0, #4
@@ -18003,7 +18003,7 @@ FUN_ov131_0214a594: ; 0x0214A594
 	mov r0, r9
 	add r2, r4, #0x69
 	mov r3, r5
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	mov r0, #2
 	str r0, [sp]
@@ -18012,7 +18012,7 @@ FUN_ov131_0214a594: ; 0x0214A594
 	mov r0, r9
 	add r2, r4, #0x1a
 	mov r3, r5
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	str r5, [sp]
 	add r2, r4, #0x1b
@@ -18020,10 +18020,10 @@ FUN_ov131_0214a594: ; 0x0214A594
 	mov r3, r5
 	mov r0, r9
 	str r4, [sp, #4]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	mov r0, r9
-	bl FUN_02044f78
+	bl _ZN11CPlayLoader15finishRawScriptEP18SScriptInstruction
 	add sp, sp, #0x50
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0214A740: .word gGameData
@@ -18061,7 +18061,7 @@ FUN_ov131_0214a770: ; 0x0214A770
 	mov r0, r8
 	mov r1, r7
 	mov r2, #0x80
-	bl FUN_02044ea4
+	bl _ZN11CPlayLoader14beginRawScriptEimPPv
 	ldr r1, [sp, #0xc]
 	mov r6, #0
 	strb r6, [r1]
@@ -18081,13 +18081,13 @@ FUN_ov131_0214a770: ; 0x0214A770
 	mov r0, r8
 	mov r3, r5
 	mov r2, r4
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	stmia sp, {r5, r7}
 	mov r0, r8
 	add r2, r4, #0x69
 	mov r3, r5
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r2, #2
 	mov r1, r0
 	str r2, [sp]
@@ -18096,7 +18096,7 @@ FUN_ov131_0214a770: ; 0x0214A770
 	mov r0, r8
 	add r2, r4, #0x1a
 	mov r3, r5
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	str r5, [sp]
 	add r2, r4, #0x1b
@@ -18104,10 +18104,10 @@ FUN_ov131_0214a770: ; 0x0214A770
 	mov r3, r5
 	mov r0, r8
 	str r4, [sp, #4]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	mov r0, r8
-	bl FUN_02044f78
+	bl _ZN11CPlayLoader15finishRawScriptEP18SScriptInstruction
 	strh r6, [r9, #0xa4]
 	add sp, sp, #0x78
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -18132,7 +18132,7 @@ FUN_ov131_0214a894: ; 0x0214A894
 	mov r0, r4
 	mov r1, #5
 	mov r2, #0x80
-	bl FUN_02044ea4
+	bl _ZN11CPlayLoader14beginRawScriptEimPPv
 	ldr r1, [sp, #0x14]
 	mov r5, r0
 	strb r9, [r1]
@@ -18175,7 +18175,7 @@ FUN_ov131_0214a894: ; 0x0214A894
 	mov r0, r4
 	mov r3, r6
 	mov r2, r5
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	mov r0, #3
 	stmia sp, {r0, r9}
@@ -18185,7 +18185,7 @@ FUN_ov131_0214a894: ; 0x0214A894
 	str r9, [sp, #0xc]
 	mov r3, r9
 	add r2, r5, #0x15
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	str r6, [sp]
 	mov r9, #4
@@ -18193,7 +18193,7 @@ FUN_ov131_0214a894: ; 0x0214A894
 	add r2, r5, #0x69
 	mov r3, r6
 	str r9, [sp, #4]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	mov r0, #2
 	stmia sp, {r0, r9}
@@ -18201,7 +18201,7 @@ FUN_ov131_0214a894: ; 0x0214A894
 	mov r0, r4
 	add r2, r5, #0x1a
 	mov r3, r6
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	str r9, [sp]
 	add r2, r5, #0x1b
@@ -18221,7 +18221,7 @@ FUN_ov131_0214a894: ; 0x0214A894
 	add r5, r5, r7
 	add r5, r5, #0x10
 	str r5, [sp, #0x10]
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	ldr r6, _0214AAB4 ; =0x020A0640
 	ldr r7, _0214AAB8 ; =0x020A0700
 	ldrb r2, [r6, #0x149]
@@ -18241,7 +18241,7 @@ FUN_ov131_0214a894: ; 0x0214A894
 _0214AA70:
 	mov r0, r4
 	mov r1, r5
-	bl FUN_02044f78
+	bl _ZN11CPlayLoader15finishRawScriptEP18SScriptInstruction
 	ldr r0, _0214AAB4 ; =0x020A0640
 	mov r1, #0
 	strh r1, [r0, #0xa4]
@@ -20078,7 +20078,7 @@ _0214C444:
 	bl _ZN12C3DPlaneCtrl7setFlagEiitb
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0214C478: .word unk_0209A200
+_0214C478: .word gSceneArchives
 _0214C47C: .word g3DPlaneCtrl
 _0214C480: .word ov131_0214CD2C
 _0214C484: .word gAllocator

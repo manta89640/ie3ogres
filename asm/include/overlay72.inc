@@ -74,7 +74,7 @@
 .public G2x_SetBlendBrightness_
 .public _ZN14CBgMenuManager11resetBoundsE12EngineSelect
 .public _ZN14CBgMenuManager11updateRadioEv
-.public _ZN11CPlayLoader16unloadScriptSlotEii
+.public _ZN11CPlayLoader12unloadScriptEii
 .public _ZN18CBgMenuRadioButton4initEi
 .public _Z13ClearCanvasesP7SCanvasi
 .public _Z21ResetMainGraphicsModev

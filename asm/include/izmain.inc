@@ -64,6 +64,6 @@
 .public _ZdlPv
 .public _ZN11C3DGameChar8finalizeEv
 .public _ZTV11C3DGameChar
-.public FUN_0203000c
+.public _ZN15CSceneDirectionD1Ev
 .public _ZN19CSceneScriptManagerD1Ev
 .public _ZN14CScreenManagerD2Ev

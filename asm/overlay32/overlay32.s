@@ -170,10 +170,10 @@ _0211A0A0:
 	mov r7, r0
 	ldr r6, _0211A18C ; =0x020AF81C
 	mov r0, r6
-	bl FUN_020443b0
+	bl _ZN11CPlayLoader12resetScriptsEv
 	mov r0, r6
 	mov r1, r7
-	bl FUN_02044734
+	bl _ZN11CPlayLoader15loadEventScriptEl
 	str r8, [r4, #0x28]
 	str r5, [r4, #0x2c]
 	ldr r0, _0211A190 ; =0x020A9C40

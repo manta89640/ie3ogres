@@ -4111,7 +4111,7 @@ _02072828:
 	mov r1, #1
 	mov r2, #2
 	str r12, [sp]
-	bl FUN_02044690
+	bl _ZN11CPlayLoader10loadScriptEilli
 _0207286C:
 	mov r0, #1
 	add sp, sp, #0x34

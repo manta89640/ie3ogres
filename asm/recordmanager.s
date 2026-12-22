@@ -2668,7 +2668,7 @@ _02062478:
 	add r1, r7, #0xc4
 	ldr r0, _020626D8 ; =0x020AF81C
 	add r1, r1, #0x5000
-	bl FUN_020444a0
+	bl _ZN11CPlayLoader10saveRecordEPh
 	add r1, r7, #0x8d0
 	ldr r0, _020626DC ; =gAudioPlayer
 	add r1, r1, #0x5000
@@ -3323,7 +3323,7 @@ _02062DF0:
 	add r1, r7, #0xc4
 	ldr r0, _02062F78 ; =0x020AF81C
 	add r1, r1, #0x5000
-	bl FUN_020444dc
+	bl _ZN11CPlayLoader10loadRecordEPh
 	ldr r0, _02062F30 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0

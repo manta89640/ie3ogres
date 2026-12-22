@@ -1566,7 +1566,7 @@ FUN_ov58_0211b3c4: ; 0x0211B3C4
 	bl FUN_02046304
 	ldr r0, _0211B410 ; =0x020AF81C
 	mov r1, r4
-	bl FUN_02044734
+	bl _ZN11CPlayLoader15loadEventScriptEl
 	ldr r0, [r5, #4]
 	mov r1, #0
 	mov r2, #0x82

@@ -466,20 +466,20 @@ FUN_02029d14: ; 0x02029D14
 	bx lr
 	arm_func_end FUN_02029d14
 
-	arm_func_start FUN_02029d18
-FUN_02029d18: ; 0x02029D18
+	arm_func_start _ZN11CPlayLoaderD1Ev
+_ZN11CPlayLoaderD1Ev: ; 0x02029D18
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x324
 	add r0, r0, #0x1c00
-	bl FUN_0203000c
+	bl _ZN15CSceneDirectionD1Ev
 	add r0, r4, #0x90
 	bl _ZN19CSceneScriptManagerD1Ev
 	mov r0, r4
 	bl _ZN14CScreenManagerD2Ev
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_02029d18
+	arm_func_end _ZN11CPlayLoaderD1Ev
 
 	.data
 	.global unk_0208F800

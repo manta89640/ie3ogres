@@ -3080,7 +3080,7 @@ _0211C980:
 	ldr r0, _0211CB10 ; =0x020AF81C
 	mov r1, #9
 	mov r2, #1
-	bl _ZN11CPlayLoader16unloadScriptSlotEii
+	bl _ZN11CPlayLoader12unloadScriptEii
 	ldr r0, [r4]
 	bl FUN_ov131_0213c5fc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}

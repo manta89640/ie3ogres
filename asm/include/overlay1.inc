@@ -96,7 +96,7 @@
 .public _ZN7CFileIO6isBusyEv
 .public _ZN14CScreenManager15getCurSceneMainEv
 .public _ZN14CScreenManager16getNextSceneMainEv
-.public FUN_02044620
+.public _ZN11CPlayLoader9setPausedEi
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public STD_CopyLString
@@ -142,8 +142,8 @@
 .public _Znwm
 .public _ZN16CameraController21SetDefaultPerspectiveEv
 .public _ZN14CScreenManager8setSceneE12EngineSelect9SceneType
-.public FUN_020443c0
-.public FUN_02044e98
+.public _ZN11CPlayLoader22reloadDirectionSpritesEv
+.public _ZN11CPlayLoader13setEventParamEi
 .public gLogicThink
 .public gAllocator
 .public gAudioPlayer
@@ -153,7 +153,7 @@
 .public gActiveUnitMan
 .public g3DGameMap
 .public g3DGameMapObject
-.public unk_0209A200
+.public gSceneArchives
 .public g3DFieldSprite
 .public unk_0209A128
 .public gPlayScreenCtx
@@ -161,7 +161,7 @@
 .public _ZN14CScreenManager6updateE12EngineSelect
 .public _ZN10CAllocator10deallocateEPv
 .public FUN_0204665c
-.public FUN_020443d4
+.public _ZN11CPlayLoader25releaseDirectionResourcesEv
 .public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN11AudioPlayer14stopAllEffectsEm
 .public _ZN11AudioPlayer10stopStreamEil
@@ -258,7 +258,7 @@
 .public _ZN9CUtilGame17getSetPieceStateBEv
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN9CUtilGame18getThinkUnitBySlotEi
-.public FUN_02044de0
+.public _ZN11CPlayLoader11startQueuedEP14CScreenManager
 .public _ZN9CUtilGame18getEventReplayFlagEv
 .public _ZN9CUtilGame17setMatchPlayStateEh
 .public _ZN11AudioPlayer12FUN_0202c314Eill
@@ -302,7 +302,7 @@
 .public _ZN9CUtilGame19resetAllUnitSpritesEv
 .public _ZN9CUtilGame16updateFieldUnitsEii
 .public _ZN9CUtilGame17isTacticsUiHiddenEv
-.public _ZN11CPlayLoader8stepLoadEi
+.public _ZN11CPlayLoader10setEnabledEi
 .public _ZN11CPlayLoader9isLoadingEv
 .public _ZN9CUtilGame29clearShootMissAndRestoreStateEv
 .public _ZN9CUtilGame26selectCpuAntiShootDecisionEP4Unit
@@ -512,7 +512,7 @@
 .public _ZN9CUtilGame18selectCpuPkCommandEiPiS0_
 .public _ZN9CUtilGame17resolvePkCommandsEttii
 .public _ZN9CUtilGame17isMiniMatchActiveEv
-.public _ZN11MoviePlayer12FUN_0202e958Ev
+.public _ZN11MoviePlayer11requestStopEv
 .public gMoviePlayer
 .public FUN_ov16_020f1d64
 .public _ZN5Movie6UpdateEv
@@ -521,8 +521,8 @@
 .public FUN_02073384
 .public _ZN11CPlayLoader5resetEv
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public FUN_ov16_020f2604
-.public FUN_02044690
+.public _Z19ResetSystemWithFadeii
+.public _ZN11CPlayLoader10loadScriptEilli
 .public g3DPlaneCtrl
 .public _ZN9CUtilGame21recordUserAppearancesEv
 .public _ZN9CUtilGame12cleanupMatchEv

@@ -103,7 +103,7 @@
 .public FUN_ov16_020f53b0
 .public FUN_ov131_0213c4f4
 .public FUN_ov16_020edfd0
-.public _ZN11CPlayLoader16unloadScriptSlotEii
+.public _ZN11CPlayLoader12unloadScriptEii
 .public gKeysRepeated
 .public gUnitMan
 .public gUtilLogic

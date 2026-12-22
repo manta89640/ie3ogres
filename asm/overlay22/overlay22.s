@@ -2167,7 +2167,7 @@ FUN_ov22_0211bc9c: ; 0x0211BC9C
 	mov r6, #2
 	mov r0, r7
 	mov r1, r6
-	bl FUN_02044680
+	bl _ZN11CPlayLoader11getFileCodeEi
 	ldr r1, _0211C0EC ; =0x02099EF4
 	ldr r3, _0211C0F0 ; =0x02099E90
 	str r0, [r1]
@@ -2175,9 +2175,9 @@ FUN_ov22_0211bc9c: ; 0x0211BC9C
 	mov r1, r6
 	mov r2, r5
 	strb r5, [r3]
-	bl _ZN11CPlayLoader16unloadScriptSlotEii
+	bl _ZN11CPlayLoader12unloadScriptEii
 	mov r0, r7
-	bl FUN_0204457c
+	bl _ZN11CPlayLoader10clearQueueEv
 _0211BD50:
 	ldr r0, [r8, #0x4d0]
 	mov r1, #0
@@ -2266,12 +2266,12 @@ _0211BE68:
 	mov r0, r6
 	mov r2, #3
 	str r4, [sp, #8]
-	bl FUN_02044668
+	bl _ZN11CPlayLoader17setGlobalVariableEil
 	add r3, sp, #8
 	mov r0, r6
 	mov r1, r5
 	mov r2, #0x80
-	bl FUN_02044ea4
+	bl _ZN11CPlayLoader14beginRawScriptEimPPv
 	mov r1, r0
 	ldr r2, _0211C0F8 ; =0x00004016
 	str r5, [sp]
@@ -2279,10 +2279,10 @@ _0211BE68:
 	str r3, [sp, #4]
 	mov r0, r6
 	mov r3, r5
-	bl FUN_02045064
+	bl _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 	mov r1, r0
 	mov r0, r6
-	bl FUN_02044f78
+	bl _ZN11CPlayLoader15finishRawScriptEP18SScriptInstruction
 	add sp, sp, #0xc
 	str r5, [r8, #0xb68]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
@@ -2373,7 +2373,7 @@ _0211BFFC:
 	ldr r0, _0211C0E8 ; =0x020AF81C
 	mov r2, r5
 	mov r1, #2
-	bl FUN_02044690
+	bl _ZN11CPlayLoader10loadScriptEilli
 	str r4, [r6]
 	ldr r7, [r8, #4]
 	mov r6, #0x83
@@ -2390,7 +2390,7 @@ _0211C054:
 	ldr r0, _0211C0E8 ; =0x020AF81C
 	mov r1, r6
 	mov r2, r4
-	bl FUN_02044668
+	bl _ZN11CPlayLoader17setGlobalVariableEil
 	ldr r0, _0211C12C ; =0x020A9C40
 	mov r1, r4
 	bl FUN_020455a0

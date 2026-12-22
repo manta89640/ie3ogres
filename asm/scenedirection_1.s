@@ -48,8 +48,8 @@
 .public unk_0208FE08
 
     .text
-	arm_func_start FUN_0202ffa4
-FUN_0202ffa4: ; 0x0202FFA4
+	arm_func_start _ZN15CSceneDirectionC1Ev
+_ZN15CSceneDirectionC1Ev: ; 0x0202FFA4
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	add r0, r6, #0x348
@@ -76,15 +76,15 @@ FUN_0202ffa4: ; 0x0202FFA4
 	bl MI_CpuFill8
 	mov r0, r6
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_0202ffa4
+	arm_func_end _ZN15CSceneDirectionC1Ev
 
-	arm_func_start FUN_0203000c
-FUN_0203000c: ; 0x0203000C
+	arm_func_start _ZN15CSceneDirectionD1Ev
+_ZN15CSceneDirectionD1Ev: ; 0x0203000C
 	bx lr
-	arm_func_end FUN_0203000c
+	arm_func_end _ZN15CSceneDirectionD1Ev
 
-	arm_func_start FUN_02030010
-FUN_02030010: ; 0x02030010
+	arm_func_start _ZN15CSceneDirection10updateKeysEtt
+_ZN15CSceneDirection10updateKeysEtt: ; 0x02030010
 	add r3, r0, #0x4000
 	ldr r3, [r3, #0x280]
 	add r0, r0, #0x4200
@@ -96,10 +96,10 @@ FUN_02030010: ; 0x02030010
 	strneh r1, [r0, #0x5c]
 	mov r0, #0
 	bx lr
-	arm_func_end FUN_02030010
+	arm_func_end _ZN15CSceneDirection10updateKeysEtt
 
-	arm_func_start FUN_0203003c
-FUN_0203003c: ; 0x0203003C
+	arm_func_start _ZN15CSceneDirection8updateTPEP6TPData
+_ZN15CSceneDirection8updateTPEP6TPData: ; 0x0203003C
 	stmfd sp!, {r3, r4, r5, lr}
 	add r3, r0, #0x4000
 	mov r2, #0
@@ -158,7 +158,7 @@ _02030108:
 	str r1, [r0, #0x278]
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_0203003c
+	arm_func_end _ZN15CSceneDirection8updateTPEP6TPData
 
 	arm_func_start FUN_02030114
 FUN_02030114: ; 0x02030114
@@ -255,8 +255,8 @@ _02030258:
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_02030114
 
-	arm_func_start FUN_02030260
-FUN_02030260: ; 0x02030260
+	arm_func_start _ZN15CSceneDirection4initEv
+_ZN15CSceneDirection4initEv: ; 0x02030260
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x28
 	ldr r5, _0203039C ; =0x0208FCB8
@@ -340,20 +340,20 @@ _02030344:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0203039C: .word unk_0208FCB8
 _020303A0: .word 0x0000131C
-_020303A4: .word unk_0209A200
+_020303A4: .word gSceneArchives
 _020303A8: .word g3DPlaneCtrl
 _020303AC: .word g3DSpriteCtrl
-	arm_func_end FUN_02030260
+	arm_func_end _ZN15CSceneDirection4initEv
 
-	arm_func_start FUN_020303B0
-FUN_020303B0: ; 0x020303B0
+	arm_func_start _ZN15CSceneDirection13reloadSpritesEv
+_ZN15CSceneDirection13reloadSpritesEv: ; 0x020303B0
 	ldr r12, _020303B8 ; =FUN_020326e8
 	bx r12
 _020303B8: .word FUN_020326e8
-	arm_func_end FUN_020303B0
+	arm_func_end _ZN15CSceneDirection13reloadSpritesEv
 
-	arm_func_start FUN_020303bc
-FUN_020303bc: ; 0x020303BC
+	arm_func_start _ZN15CSceneDirection16releaseResourcesEv
+_ZN15CSceneDirection16releaseResourcesEv: ; 0x020303BC
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	bl FUN_02031a2c
@@ -386,10 +386,10 @@ _020303F0:
 	bl FUN_0203ad60
 	ldmfd sp!, {r4, pc}
 _02030434: .word gUtilLogic
-	arm_func_end FUN_020303bc
+	arm_func_end _ZN15CSceneDirection16releaseResourcesEv
 
-	arm_func_start FUN_02030438
-FUN_02030438: ; 0x02030438
+	arm_func_start _ZN15CSceneDirection10saveRecordEPv
+_ZN15CSceneDirection10saveRecordEPv: ; 0x02030438
 	stmfd sp!, {r4, lr}
 	mov r4, #0
 	mov r2, #0x48
@@ -409,10 +409,10 @@ _02030444:
 	str r3, [lr, #0xc]
 	blt _02030444
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_02030438
+	arm_func_end _ZN15CSceneDirection10saveRecordEPv
 
-	arm_func_start FUN_02030480
-FUN_02030480: ; 0x02030480
+	arm_func_start _ZN15CSceneDirection10loadRecordEPv
+_ZN15CSceneDirection10loadRecordEPv: ; 0x02030480
 	stmfd sp!, {r3, r4, r5, lr}
 	add r2, r0, #0x870
 	mov r4, #0
@@ -439,10 +439,10 @@ _02030494:
 	blt _02030494
 	bl FUN_02037c58
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_02030480
+	arm_func_end _ZN15CSceneDirection10loadRecordEPv
 
-	arm_func_start FUN_020304e4
-FUN_020304e4: ; 0x020304E4
+	arm_func_start _ZN15CSceneDirection5startEP14CScreenManageri
+_ZN15CSceneDirection5startEP14CScreenManageri: ; 0x020304E4
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
 	mov r0, r1
@@ -489,10 +489,10 @@ _02030570:
 	strb r1, [r0, #0x254]
 	ldmfd sp!, {r4, r5, r6, pc}
 _02030580: .word gUtilGame
-	arm_func_end FUN_020304e4
+	arm_func_end _ZN15CSceneDirection5startEP14CScreenManageri
 
-	arm_func_start FUN_02030584
-FUN_02030584: ; 0x02030584
+	arm_func_start _ZN15CSceneDirection4stopEv
+_ZN15CSceneDirection4stopEv: ; 0x02030584
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	bl FUN_02031a2c
@@ -540,10 +540,10 @@ _0203061C:
 _0203062C: .word gUtilLogic
 _02030630: .word gUtilGame
 _02030634: .word g3DMagicCamera
-	arm_func_end FUN_02030584
+	arm_func_end _ZN15CSceneDirection4stopEv
 
-	arm_func_start FUN_02030638
-FUN_02030638: ; 0x02030638
+	arm_func_start _ZN15CSceneDirection6updateEv
+_ZN15CSceneDirection6updateEv: ; 0x02030638
 	stmfd sp!, {r4, lr}
 	ldr r1, _02030730 ; =gDeltaTime
 	mov r4, r0
@@ -612,7 +612,7 @@ _02030730: .word gDeltaTime
 _02030734: .word 0x000003F3
 _02030738: .word gUtilLogic
 _0203073C: .word gUtilGame
-	arm_func_end FUN_02030638
+	arm_func_end _ZN15CSceneDirection6updateEv
 
 	arm_func_start FUN_02030740
 FUN_02030740: ; 0x02030740
@@ -1211,7 +1211,7 @@ FUN_02030fa0: ; 0x02030FA0
 	ldmnefd sp!, {r4, pc}
 	ldr r4, _02030FD8 ; =0x020AF81C
 	mov r0, r4
-	bl FUN_0204457c
+	bl _ZN11CPlayLoader10clearQueueEv
 	ldr r3, _02030FDC ; =0x020B581C
 	mov r2, #0
 	mov r0, r4
@@ -1243,7 +1243,7 @@ _02031010:
 	mov r4, #0
 	ldr r0, _02031044 ; =0x020AF81C
 	mov r1, r4
-	bl _ZN11CPlayLoader8stepLoadEi
+	bl _ZN11CPlayLoader10setEnabledEi
 	ldr r0, [r6]
 	mov r1, r4
 	mov r2, r5
@@ -1631,7 +1631,7 @@ _02031538: .word 0x00007FFF
 _0203153C: .word 0x6D62765F
 _02031540: .word 0x7463765F
 _02031544: .word unk_0208FD04
-_02031548: .word unk_0209A200
+_02031548: .word gSceneArchives
 _0203154C: .word unk_0208FD0C
 _02031550: .word unk_0208FD14
 	arm_func_end FUN_020312d8
@@ -8419,7 +8419,7 @@ _ZN15CSceneDirection12loadSprite3DEiPKci: ; 0x02037440
 	add sp, sp, #0x10c
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02037504: .word unk_0208FE00
-_02037508: .word unk_0209A200
+_02037508: .word gSceneArchives
 _0203750C: .word g3DSpriteCtrl
 _02037510: .word unk_0208FE08
 	arm_func_end _ZN15CSceneDirection12loadSprite3DEiPKci

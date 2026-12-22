@@ -583,3 +583,12 @@ Whatever the outcome, record the rule here and in `AGENTS.md`'s "mwcc facts" aft
   order [T][P]. Use the build's own compile as the judge.
 - **Delegate one source file per agent** (scripts edit files in place) and brief it with the triage class and what
   was tried [P].
+- **Loops entered with `b` to the bottom test** even when the first test is known true (`mov r4, #0; b cond`):
+  `#pragma opt_rotateloops off` reproduces it without `optimization_level 2` (CPlayLoader::update, and file-wide in
+  overlay16 `CSprDialog.cpp`, where every loop has this shape) [ie3].
+- **Varargs instruction builders**: when every store of the new record is addressed from the previous one
+  (`strh r0, [r1, #0x8a]`, return `add r0, r1, #0x88`), index the previous record as an array (`raw[1].field`)
+  instead of keeping a `next` pointer (CPlayLoader::appendInstruction) [ie3].
+- For a split virtual destructor, a strong D1 in earlier assembly and `__declspec(weak)` on the inline
+  destructor let MWLD retain the original D1 and select the compiler's D0. A weak assembly D1 left
+  an extra 44 bytes in CPlayLoader. The default inline binding conflicted with a strong assembly D1.

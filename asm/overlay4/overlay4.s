@@ -3518,7 +3518,7 @@ FUN_ov4_020bfa4c: ; 0x020BFA4C
 	tst r1, #1
 	ldmeqfd sp!, {r3, pc}
 	ldr r0, _020BFA70 ; =gMoviePlayer
-	bl _ZN11MoviePlayer12FUN_0202e958Ev
+	bl _ZN11MoviePlayer11requestStopEv
 	ldmfd sp!, {r3, pc}
 _020BFA70: .word gMoviePlayer
 	arm_func_end FUN_ov4_020bfa4c
@@ -3540,7 +3540,7 @@ _020BFA9C:
 	cmp r0, #0
 	beq _020BFAB0
 	ldr r0, _020BFABC ; =gMoviePlayer
-	bl _ZN11MoviePlayer12FUN_0202e958Ev
+	bl _ZN11MoviePlayer11requestStopEv
 _020BFAB0:
 	mov r0, #0
 	strb r0, [r4, #0xc]
@@ -5198,7 +5198,7 @@ FUN_ov4_020c10b8: ; 0x020C10B8
 	beq _020C10F8
 	mov r0, #0x1a
 	mov r1, #1
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C10F8:
 	mov r0, r5
@@ -6680,7 +6680,7 @@ _020C24C4:
 	b _020C2854
 _020C24DC:
 	mov r0, #0x1a
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 	b _020C2C34
 _020C24E8:
 	cmp r1, #0x10
@@ -6851,7 +6851,7 @@ _020C2718:
 _020C2730:
 	mov r1, r10
 	mov r0, #0x1a
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 	mov r0, r10
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C2744:
@@ -7774,7 +7774,7 @@ _020C33A8:
 	beq _020C33E8
 	mov r0, #0x1a
 	mov r1, r6
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C33E8:
 	mov r5, #0x10
@@ -7935,7 +7935,7 @@ _020C35D4:
 	bne _020C3868
 	mov r0, #0x1a
 	mov r1, r6
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C361C:
 	ldr r0, _020C412C ; =gAudioPlayer
@@ -9972,7 +9972,7 @@ _020C5248:
 	bne _020C5274
 	mov r1, r8
 	mov r0, #0x1a
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 _020C5274:
 	b _020C50D8
 _020C5278:
@@ -10046,7 +10046,7 @@ _020C5348:
 	beq _020C55A8
 	mov r1, r8
 	mov r0, #0x1a
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C537C:
 	ldrb r0, [r9, #0x22]
@@ -10677,7 +10677,7 @@ _020C5BD8:
 	ldr r0, _020C5BF8 ; =0x020AF81C
 	mov r1, #2
 	mov r2, #0
-	bl _ZN11CPlayLoader16unloadScriptSlotEii
+	bl _ZN11CPlayLoader12unloadScriptEii
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020C5BF4: .word g3DPlaneCtrl
 _020C5BF8: .word gPlayLoader

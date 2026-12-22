@@ -199,7 +199,7 @@ BOOL MoviePlayer::FUN_0202e78c(void)
     return TRUE;
 }
 
-void MoviePlayer::FUN_0202e958(void)
+void MoviePlayer::requestStop(void)
 {
     if ((this->flags & 2) != 0) {
         this->flags |= 0x20;

@@ -265,8 +265,8 @@ void CMainPlayScreenEvent3D::update(BOOL param1)
         return;
     }
 
-    gPlayLoader.stepLoad(1);
-    if (!gPlayLoader.isFadeActive()) {
+    gPlayLoader.setEnabled(TRUE);
+    if (!gPlayLoader.getQueuedCount()) {
         g3DDevice->setClearColor(0, 0x1F, 0);
     }
 

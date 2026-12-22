@@ -181,6 +181,10 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
   `#pragma optimization_level 2` around the function, one counter declared at the top.
 - If the `arm9_init.hpp` fx32 statics land in another order than the ROM and moving the TU's own tables doesn't
   fix it, keep tables, `.init`/`.sinit` and the fx32 block in `asm/overlayNN/ovNN_data.s` before the C object.
+- Loops that enter with `b` to the bottom test although the first test is known true: `#pragma opt_rotateloops off`
+  (whole file for overlay16 `CSprDialog.cpp`, single function for `CPlayLoader::update`).
+- When a complete destructor already lives in earlier asm, use a strong D1 there and
+  `__declspec(weak)` on the inline virtual destructor. MWLD keeps the earlier D1 and emits D0 with the vtable.
 - The tree is shared with other sessions: don't `git rm` (it stages into the shared index,
   and another session's commit can pick it up). Use plain `rm` and stage by name at commit.
 

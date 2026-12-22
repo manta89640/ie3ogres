@@ -34,9 +34,9 @@
 .public _ZN16CameraController17SetRpgPerspectiveEv
 .public _ZN14CScreenManager8setSceneE12EngineSelect9SceneType
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_02044464
-.public FUN_02044e98
-.public FUN_020443c0
+.public _ZN11CPlayLoader16setScreenManagerEP14CScreenManager
+.public _ZN11CPlayLoader13setEventParamEi
+.public _ZN11CPlayLoader22reloadDirectionSpritesEv
 .public FUN_0205f150
 .public FUN_0205d56c
 .public _ZN11C3DGameBase8openFileEib
@@ -46,7 +46,7 @@
 .public g3DGameMap
 .public gGameData
 .public _ZN14CScreenManager12deleteScreenEP12CommonScreenP17ScreenLoadContext
-.public FUN_020443d4
+.public _ZN11CPlayLoader25releaseDirectionResourcesEv
 .public FUN_0205f1ec
 .public FUN_0205d608
 .public _ZN11C3DGameBase9closeFileEi
@@ -97,10 +97,10 @@
 .public _ZN8CUnitManD1Ev
 .public _ZN14CScreenManagerD2Ev
 .public _ZdlPv
-.public _ZN11MoviePlayer12FUN_0202e958Ev
+.public _ZN11MoviePlayer11requestStopEv
 .public gMoviePlayer
 .public FUN_ov16_020f1d64
-.public _ZN11CPlayLoader8stepLoadEi
+.public _ZN11CPlayLoader10setEnabledEi
 .public _ZN5Movie6UpdateEv
 .public GX_ResetBankForBG
 .public FUN_ov16_020f1e14
@@ -122,7 +122,7 @@
 .public g3DGameChar
 .public _ZN11C3DGameChar9isLoadingEv
 .public _ZN11C3DGameBase10detachFileEi
-.public _ZN11CPlayLoader12isFadeActiveEv
+.public _ZN11CPlayLoader14getQueuedCountEv
 .public _ZN10C3DGameMap6updateEm
 .public _ZN13C3DGameEffect6updateEm
 .public _ZN11C3DGameChar6updateEm
@@ -186,7 +186,7 @@
 .public _ZN10C3DSprFile15loadFromArchiveEiiPKciiPv
 .public _ZN12C3DPlaneCtrl9setTexAllEih
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
-.public unk_0209A200
+.public gSceneArchives
 .public _ZN10C3DSprFile7releaseEi
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public _ZN10C3DSprFile8isInVramEi
@@ -209,7 +209,7 @@
 .public FUN_02055514
 .public FUN_020555a0
 .public FUN_0204555c
-.public FUN_0204556c
+.public _ZN9CRpgWorld14notifyEventEndEv
 .public g2DAdventureLogic
 .public FUN_02046360
 .public _ZN11CCameraCtrl18getCurrentRotationEv
@@ -234,7 +234,7 @@
 .public FUN_ov16_020f8868
 .public FUN_0204595c
 .public FUN_02045588
-.public FUN_02044de0
+.public _ZN11CPlayLoader11startQueuedEP14CScreenManager
 .public FUN_02054314
 .public FUN_0205431c
 .public FUN_0205586c
@@ -295,7 +295,7 @@
 .public FUN_0205f61c
 .public NNS_G3dWorldPosToScrPos
 .public FUN_ov16_0210fba4
-.public FUN_02044494
+.public _ZN11CPlayLoader12getDirectionEv
 .public _ZN15CSceneDirection15getMapObjectKeyEi
 .public FUN_0205fb80
 .public FUN_02055d48
@@ -386,7 +386,7 @@
 .public FUN_ov16_0210ee78
 .public FUN_02045cf0
 .public _ZN16CSceneScriptDataC1Ev
-.public _ZN11CPlayLoader16unloadScriptSlotEii
+.public _ZN11CPlayLoader12unloadScriptEii
 .public STD_TSPrintf
 .public _ZN10FileSystem14ReadFileByNameEPPviPKc
 .public _ZN16CSceneScriptDataD1Ev

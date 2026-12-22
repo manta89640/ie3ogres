@@ -149,7 +149,7 @@ _0211A088:
 	bl _ZN11CLogicThink15applyGameRecordEi
 	ldr r0, _0211A3EC ; =0x020AF81C
 	ldr r1, _0211A3F0 ; =0x055D4A82
-	bl FUN_02044734
+	bl _ZN11CPlayLoader15loadEventScriptEl
 	b _0211A148
 _0211A100:
 	ldr r7, _0211A3F4 ; =0x020A1740
@@ -169,7 +169,7 @@ _0211A100:
 	str r4, [sp]
 	ldr r0, _0211A3EC ; =0x020AF81C
 	ldr r3, _0211A3F0 ; =0x055D4A82
-	bl FUN_02044690
+	bl _ZN11CPlayLoader10loadScriptEilli
 _0211A148:
 	add r0, r5, #0x2d8
 	mov r1, r4
@@ -633,11 +633,11 @@ _0211A798:
 	cmp r0, #0
 	bne _0211A7DC
 	mov r0, #0x15
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 	ldmfd sp!, {r4, pc}
 _0211A7DC:
 	mov r0, #0x1a
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 	ldmfd sp!, {r4, pc}
 _0211A7E8:
 	ldr r0, _0211A804 ; =gAudioPlayer

@@ -2380,7 +2380,7 @@ _0203957C: .word unk_0208FE4C
 _02039580: .word unk_0208FE5C
 _02039584: .word unk_0208FE70
 _02039588: .word unk_0208FE84
-_0203958C: .word unk_0209A200
+_0203958C: .word gSceneArchives
 _02039590: .word g3DPlaneCtrl
 _02039594: .word unk_0208FE94
 	arm_func_end _ZN15CSceneDirection14loadEncountHudEv
@@ -3052,7 +3052,7 @@ _02039EF0: .word unk_0208C374
 _02039EF4: .word gUtilGame
 _02039EF8: .word g3DPlaneCtrl
 _02039EFC: .word unk_0208FEA4
-_02039F00: .word unk_0209A200
+_02039F00: .word gSceneArchives
 _02039F04: .word gLogicThink
 	arm_func_end FUN_02039b70
 
@@ -3439,7 +3439,7 @@ _0203A460: .word gUtilGame
 _0203A464: .word gConfig
 _0203A468: .word unk_0208FEB4
 _0203A46C: .word unk_0208FECC
-_0203A470: .word unk_0209A200
+_0203A470: .word gSceneArchives
 _0203A474: .word g3DPlaneCtrl
 _0203A478: .word unk_0208FEE4
 	arm_func_end _ZN15CSceneDirection13loadReplayHudEv
@@ -3840,7 +3840,7 @@ _0203AA38: .word 0x51EB851F
 _0203AA3C: .word gGameData
 _0203AA40: .word g3DPlaneCtrl
 _0203AA44: .word unk_0208FEF4
-_0203AA48: .word unk_0209A200
+_0203AA48: .word gSceneArchives
 	arm_func_end FUN_0203a5e4
 
 	arm_func_start FUN_0203aa4c
@@ -7534,7 +7534,7 @@ _0203DC9C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0203DDC0: .word gGameData
 _0203DDC4: .word gUtilGame
-_0203DDC8: .word unk_0209A200
+_0203DDC8: .word gSceneArchives
 _0203DDCC: .word g3DPlaneCtrl
 _0203DDD0: .word unk_0208FF04
 	arm_func_end _ZN15CSceneDirection16startMatchDialogEv

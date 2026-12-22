@@ -97,8 +97,8 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
-.public _ZN11CPlayLoader16unloadScriptSlotEii
-.public FUN_02044690
+.public _ZN11CPlayLoader12unloadScriptEii
+.public _ZN11CPlayLoader10loadScriptEilli
 .public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public FUN_ov16_020eeec0
 .public FUN_ov16_020ee16c

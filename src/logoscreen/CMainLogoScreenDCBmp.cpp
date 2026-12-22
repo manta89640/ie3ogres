@@ -21,7 +21,7 @@ void CMainLogoScreenDCBmp::updateKeys(u16 pressed, u16 held)
     }
 
     if (pressed & PAD_BUTTON_A) {
-        gMoviePlayer.FUN_0202e958();
+        gMoviePlayer.requestStop();
     }
 }
 
@@ -37,7 +37,7 @@ void CMainLogoScreenDCBmp::updateTP(TPData *tp)
         return;
     }
     if (this->tpTouch) {
-        gMoviePlayer.FUN_0202e958();
+        gMoviePlayer.requestStop();
     }
     this->tpTouch = FALSE;
 }

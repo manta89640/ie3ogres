@@ -76,7 +76,7 @@
 .public _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti
 .public _ZN6Thread4InitEv
 .public FUN_ov16_020fe23c
-.public FUN_02043c80
+.public _ZN11CPlayLoader4initEv
 .public _ZN8Graphics19SetScreenBrightnessEti
 .public GX_DispOn
 .public _ZN10CAllocator15setDefaultArenaEi
@@ -96,7 +96,7 @@
 .public _ZN6Thread9WakeUpAllEv
 .public _ZN9C3DDevice11finishFrameEv
 .public _ZN10CAllocator11getHeapInfoEPiS0_S0_
-.public FUN_ov16_020f2604
+.public _Z19ResetSystemWithFadeii
 .public FUN_0202a39c
 .public gWaitVBlank
 .public unk_0209A124

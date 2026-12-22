@@ -644,7 +644,7 @@ _0202AEA8:
 	bl FUN_ov16_020fe23c
 	ldr r0, _0202AF88 ; =0x020AF81C
 	str r0, [r4, #0x2c]
-	bl FUN_02043c80
+	bl _ZN11CPlayLoader4initEv
 	ldr r0, _0202AF8C ; =0x02FFFC20
 	ldr r0, [r0]
 	cmp r0, #0x11
@@ -805,7 +805,7 @@ _0202B100:
 	str r1, [r2]
 	cmp r0, #0
 	beq _0202B120
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 _0202B120:
 	ldr r5, _0202B19C ; =gWaitVBlank
 _0202B124:

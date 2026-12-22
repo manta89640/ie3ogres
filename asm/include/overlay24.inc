@@ -62,7 +62,7 @@
 .public _ZN5Movie6UpdateEv
 .public FUN_ov16_0210efac
 .public _ZN11AudioPlayer10playEffectEi
-.public _ZN11MoviePlayer12FUN_0202e958Ev
+.public _ZN11MoviePlayer11requestStopEv
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gMoviePlayer
 .public FUN_ov16_0210f20c

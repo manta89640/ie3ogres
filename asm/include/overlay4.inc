@@ -211,7 +211,7 @@
 .public FUN_ov16_020eef64
 .public _ZN8CUnitManD1Ev
 .public _ZN14CScreenManagerD2Ev
-.public _ZN11MoviePlayer12FUN_0202e958Ev
+.public _ZN11MoviePlayer11requestStopEv
 .public gMoviePlayer
 .public _ZN7CConfig8getParamEPKc
 .public _ZN5Movie5StartEP10SMovieInfoPKc
@@ -251,7 +251,7 @@
 .public FUN_0204fe00
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_020465fc
-.public FUN_ov16_020f2604
+.public _Z19ResetSystemWithFadeii
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public FUN_ov16_020f03fc
@@ -310,7 +310,7 @@
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public _ZN10C3DSprFile7releaseEi
-.public _ZN11CPlayLoader16unloadScriptSlotEii
+.public _ZN11CPlayLoader12unloadScriptEii
 .public gPlayLoader
 .public _ZN8Graphics11SetupScreenEPvii
 .public _ZN8Graphics15LoadBGXCharMainEiPvm
