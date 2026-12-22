@@ -43,14 +43,29 @@ def test_inferno_flight():
                 art[material["name"]] = kit.api.nsbtx.decode(textures[name][1], name, tex["palette"])
         return meshes, rates, art
 
+    def vertices(mesh):
+        return zip(*[iter(mesh["positions"])]*3, strict=True)
+
     kick, speeds, art = parts(f"effect3d/eff/eff{goals.raiou.ACT}03.pac")
     for code in (goals.INFERNO.code, goals.INFERNO.code+10):
         meshes, rates, images = parts(effect_path(code))
+        joints = kit.api.motion_json(effect_path(code)+"/03.nsbca")["anims"][0]["joints"]
+        tracks = dict(zip(meshes, joints[1:], strict=True))
+        head = tracks["shot_head"]
         for name in ("shot_trail", "shot_head", "embers", "bolt0", "bolt1", "bow0", "bow1"):
             assert meshes[name]["uvs"] == kick[name]["uvs"], name
             assert images[name] == art[name], name
-            for a, b in zip(meshes[name]["positions"], kick[name]["positions"], strict=True):
-                assert abs(a-b*goals.raiou.EFFECT_SCALE) < .01, name
+            if not name.startswith("bow"):
+                assert tracks[name]["t"] == head["t"], name
+                assert all(min(scale) > .1 for scale in tracks[name]["s"]), name
+            for (x,y,z), point in zip(vertices(meshes[name]), vertices(kick[name]), strict=True):
+                a,b,c = kit.scale3(point, goals.raiou.EFFECT_SCALE)
+                if name == "shot_head":
+                    assert z > 0 and abs(x-a) < .01 and abs(y-b) < .01
+                elif not name.startswith("bow") and c > -24:
+                    assert abs(z-c) < .01 and abs(x) <= abs(a)+.01 and abs(y) <= abs(b)+.01
+                else:
+                    assert max(abs(x-a), abs(y-b), abs(z-c)) < .01, name
             if name in speeds:
                 assert abs(rates[name]-speeds[name]) <= 1, name
 
@@ -97,17 +112,31 @@ def visible_poses(joint, alpha):
 
 
 def test_net_clearance():
+    nodes = kit.node_list("model/obj/ball_nsbmd/ball00000001.nsbmd")
+    waist = next(i for i, node in enumerate(nodes) if node["name"] == "waist")
     for goal in goals.GOALS:
         path = effect_path(goal.code)
         net = goals.Net(goal.variant)
         ball = kit.api.motion_json(f"model/pac/bal_pac/bal{goal.code}01.pac/02.nsbca")
-        path_keys = ball["anims"][0]["joints"][1]["t"]
+        path_keys = ball["anims"][0]["joints"][waist]["t"]
         assert len(path_keys) - 1 - goals.HIT >= 59
         for f, point in enumerate(path_keys[goals.HIT:], goals.HIT):
             assert net.stretch[f] > 15 and abs(path_keys[goals.HIT][2] - point[2]) < 3, (goal.command, f)
         meshes = kit.api.model_json(path+"/01.nsbmd")["meshes"]
         joints = kit.api.motion_json(path+"/03.nsbca")["anims"][0]["joints"]
-        for material, joint, mesh in zip(materials(path), joints[1:], meshes, strict=True):
+        layers = materials(path)
+        tracks = {layer["name"]: joint for layer, joint in zip(layers, joints[1:], strict=True)}
+        attached = ["contact"]
+        if goal == goals.INFERNO:
+            attached += ["shot_head", "arc0", "arc1"]
+        for name in attached:
+            start = 0 if name == "shot_head" else goals.NET
+            assert tracks[name]["t"][start:] == path_keys[start:], (goal.command, name)
+            assert min(min(s) for s in tracks[name]["s"][start:]) > 0, (goal.command, name)
+        alpha = {layer["name"]: layer["alpha"]["data"] for layer in layers}
+        for beat in goals.RELEASES:
+            assert alpha["release"][beat+1] and alpha["shock0"][beat+4] and alpha["shock1"][beat+6]
+        for material, joint, mesh in zip(layers, joints[1:], meshes, strict=True):
             points = list(zip(*[iter(mesh["positions"])]*3))
             samples = set(points)
             for a, b, c in zip(*[iter(points)]*3):

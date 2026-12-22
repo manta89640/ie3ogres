@@ -78,7 +78,7 @@ def camera(goal, f, ball):
     start, close, pull = {
         ZEAL: ([-32, -6, 22], [-28, 1, 5], [-56, -7, 23]),
         TEMPEST: ([36, 6, 17], [31, -6, 15], [58, -5, 18]),
-        INFERNO: ([-32, -6, 23], [-32, 10, 3], [-56, 7, 15]),
+        INFERNO: ([-43, -6, -9], [-39, 10, -16], [-60, 7, 15]),
     }[goal]
     hold = [ball[0], ball[1], min(-421,ball[2])-4]
     anchor = lerp3([0, 11, -429], hold, wind)
@@ -183,7 +183,7 @@ class KeeperImpact:
             length = 62-31*resist+4*force-13*smooth(span(f, BREAK, BREAK+8))
             if self.goal == INFERNO:
                 spread = 1-.5*resist+.08*beat+.035*force
-                inferno.show(f, b, eye, flight, 1-.57*resist, spread, 1-.41*resist+.1*beat)
+                inferno.show(f, b, eye, flight, 1-.57*resist, spread, .77-.3*resist+.08*beat)
             else:
                 behind = kit.sub3(b, scale3(flight, length))
                 beam.show(f, lerp3(b,behind,.5), kit.ribbon(behind,b,eye), [8+4*beat, length*.5, 1], 28)
