@@ -2267,7 +2267,7 @@ FUN_ov24_0211bff8: ; 0x0211BFF8
 	mov r0, #1
 	bl _Z21SetupMainGraphicsModei
 	ldr r0, _0211C034 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldr r1, [r4, #0xd4]
 	cmp r1, #0
 	ldmeqfd sp!, {r4, pc}

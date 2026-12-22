@@ -1,11 +1,11 @@
 function 1, 0x2000 {
     if and(le(100000, G5), lt(G5, 100900)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{店|みせ}の{品物|しなもの}は　みんな{無事|ぶじ}だ…。\nということは　あいつらは\nドロボウめあてじゃないんだな…。", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ロココは{昔|むかし}\nいじめられっ{子|こ}でさ。\n{実|じつ}はオレも　よくいじめてたんだ…。", "", "", ""
         show_message @"でも　{今|いま}はあいつの{大|だい}ファンで\n{応援|おうえん}しているんだ。\nあいつはすげーヤツだよ！", "", "", ""
         close_message

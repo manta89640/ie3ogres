@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"あたちも　となりにいるカレも\nぞくせいは「{火|ひ}」！", ""
     show_message @"おなじぞくせいが{２人|ふたり}だから\n「ダブル」になって\nコマンドバトルに{勝|か}ちやすくなるの！", "", ""
     show_message @"ちなみに　３{人|にん}だと\n「トリプル」になって\nもっと　{勝|か}ちやすくなるのよ！", "", ""

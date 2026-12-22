@@ -1902,7 +1902,7 @@ _0204B338:
 	beq _0204B360
 	mov r0, r5
 	mov r1, r6
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	b _0204B390
 _0204B360:
 	cmp r4, #0
@@ -1910,7 +1910,7 @@ _0204B360:
 	mov r0, r5
 	bne _0204B388
 	mov r1, r6
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	orr r0, r0, #0x8000
 	mov r0, r0, lsl #0x10
 	mov r8, r0, lsr #0x10
@@ -3135,7 +3135,7 @@ _ZN11CLogicThink15countCompanionsEi: ; 0x0204C3E0
 _0204C3F8:
 	mov r0, r6
 	mov r1, r4
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	cmp r0, #0
 	add r4, r4, #1
 	addne r5, r5, #1
@@ -3359,7 +3359,7 @@ _0204C6A8:
 _0204C6BC:
 	mov r0, r5
 	mov r1, r6
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	cmp r4, r0
 	addeq r0, r6, #1
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -3681,18 +3681,18 @@ _0204CAB8:
 	str r0, [sp, #0x14]
 	mov r0, r4
 	mov r1, r10
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r2, r7
 	mov r7, r0
 	mov r1, r10
 	mov r0, r4
 	mov r3, #0
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	ldr r1, [sp, #0x14]
 	mov r0, r4
 	mov r3, #0
 	mov r2, r7
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	cmp r6, #0
 	mov r0, r11
 	strneh r7, [r6]
@@ -3725,14 +3725,14 @@ _0204CBCC:
 	blt _0204CD08
 	mov r0, r4
 	mov r1, r10
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	cmp r0, #0
 	bne _0204CC08
 	mov r0, r4
 	mov r1, r10
 	mov r2, r7
 	mov r3, #0
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	add sp, sp, #0x20
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -3742,7 +3742,7 @@ _0204CC08:
 	beq _0204CD08
 	mov r0, r4
 	mov r1, r10
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	str r0, [sp, #0x10]
 	mov r1, #0
 	bl _Z18FindActiveUnitByNoii
@@ -3757,7 +3757,7 @@ _0204CC08:
 	mov r2, r7
 	mov r0, r4
 	mov r3, #0
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	mov r0, #0
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -3809,14 +3809,14 @@ _0204CD08:
 _0204CD0C:
 	mov r0, r4
 	mov r1, r10
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	cmp r0, #0
 	bne _0204CD90
 	mov r0, r4
 	mov r1, r10
 	mov r2, r7
 	mov r3, #0
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	mov r0, r11
 	bl _ZN4Unit18getHostPositionIdxEv
 	cmp r0, #0
@@ -3851,7 +3851,7 @@ _0204CD90:
 	beq _0204CE40
 	mov r0, r4
 	mov r1, #3
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r10, r0
 	mov r0, r9
 	mov r1, r8
@@ -3861,7 +3861,7 @@ _0204CD90:
 	mov r1, #3
 	mov r2, r7
 	mov r3, #0
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	cmp r6, #0
 	mov r0, r11
 	strneh r10, [r6]
@@ -3910,14 +3910,14 @@ _ZN11CLogicThink17rebuildPartyUnitsEv: ; 0x0204CE50
 	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r8, r0
 	ldr r0, _0204D0AC ; =gLogicThink
-	bl FUN_ov16_020edfb0
+	bl _ZN11CLogicThink19getPartyMemberLimitEv
 	cmp r0, #0
 	ble _0204CF50
 	ldr r4, _0204D0B0 ; =0x0209A11C
 _0204CE90:
 	mov r0, r7
 	mov r1, r10
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r1, r0
 	ldr r0, [r4]
 	mov r2, #0
@@ -3946,11 +3946,11 @@ _0204CEB8:
 	mov r1, r10
 	mov r2, r6
 	mov r3, r5
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	mov r0, r11
 	mov r1, r6
 	mov r2, r10
-	bl FUN_0204d524
+	bl _ZN11CLogicThink16addCompanionUnitEti
 	b _0204CF34
 _0204CF20:
 	add r0, r9, #1
@@ -3963,7 +3963,7 @@ _0204CF34:
 	mov r6, r0, lsl #0x10
 	ldr r0, _0204D0AC ; =gLogicThink
 	mov r10, r6, lsr #0x10
-	bl FUN_ov16_020edfb0
+	bl _ZN11CLogicThink19getPartyMemberLimitEv
 	cmp r0, r6, lsr #16
 	bgt _0204CE90
 _0204CF50:
@@ -4016,24 +4016,24 @@ _0204CFF8:
 	ldr r5, _0204D0AC ; =gLogicThink
 	mov r6, #0
 	mov r0, r5
-	bl FUN_ov16_020edfb0
+	bl _ZN11CLogicThink19getPartyMemberLimitEv
 	cmp r0, #0
 	ldmlefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0204D010:
 	mov r0, r7
 	mov r1, r6
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	cmp r0, #0
 	bne _0204D08C
 	mov r0, r5
 	mov r8, r6
-	bl FUN_ov16_020edfb0
+	bl _ZN11CLogicThink19getPartyMemberLimitEv
 	cmp r6, r0
 	bge _0204D08C
 _0204D038:
 	mov r0, r7
 	mov r1, r8
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	movs r4, r0
 	beq _0204D070
 	mov r0, r7
@@ -4043,14 +4043,14 @@ _0204D038:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r4
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	b _0204D08C
 _0204D070:
 	add r0, r8, #1
 	mov r4, r0, lsl #0x10
 	mov r0, r5
 	mov r8, r4, lsr #0x10
-	bl FUN_ov16_020edfb0
+	bl _ZN11CLogicThink19getPartyMemberLimitEv
 	cmp r0, r4, lsr #16
 	bgt _0204D038
 _0204D08C:
@@ -4058,7 +4058,7 @@ _0204D08C:
 	mov r4, r0, lsl #0x10
 	mov r0, r5
 	mov r6, r4, lsr #0x10
-	bl FUN_ov16_020edfb0
+	bl _ZN11CLogicThink19getPartyMemberLimitEv
 	cmp r0, r4, lsr #16
 	bgt _0204D010
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -4228,7 +4228,7 @@ _0204D2CC:
 	mov r0, r7
 	mov r1, r6
 	mov r3, r2
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	b _0204D304
 _0204D2F8:
 	add r6, r6, #1
@@ -4350,7 +4350,7 @@ _0204D460:
 	mov r0, r7
 	mov r1, r6
 	mov r3, r2
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	b _0204D498
 _0204D48C:
 	add r6, r6, #1
@@ -4400,8 +4400,8 @@ FUN_0204d4e8: ; 0x0204D4E8
 _0204D520: .word gActiveUnitMan
 	arm_func_end FUN_0204d4e8
 
-	arm_func_start FUN_0204d524
-FUN_0204d524: ; 0x0204D524
+	arm_func_start _ZN11CLogicThink16addCompanionUnitEti
+_ZN11CLogicThink16addCompanionUnitEti: ; 0x0204D524
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0xa0
 	mov r4, r1
@@ -4439,21 +4439,21 @@ _0204D580:
 	ldr r0, [r5]
 	mov r1, r7
 	mov r2, r6
-	bl FUN_02055890
+	bl _ZN17C2DAdventureLogic14setLeaderActorEii
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	mov r6, #1
 	mov r1, r6
-	bl FUN_02054424
+	bl _ZN8CActor2D10setVisibleEi
 	ldr r0, [r5]
-	bl FUN_02055c20
+	bl _ZN17C2DAdventureLogic17getPartyActorListEv
 	mov r1, r7
-	bl FUN_02054854
+	bl _ZN15SPartyActorList13registerActorEi
 	mov r2, r0
 	ldr r1, [r5]
 	add r0, sp, #0x20
-	bl FUN_02055c28
+	bl _ZN17C2DAdventureLogic13getPartyTrailEi
 	ldr r3, [sp, #0x20]
 	ldr r2, [sp, #0x24]
 	ldr r1, [sp, #0x28]
@@ -4467,13 +4467,13 @@ _0204D580:
 	add r0, sp, #0x14
 	mov r2, r7
 	str r3, [sp, #0x2c]
-	bl FUN_020555e8
+	bl _ZN17C2DAdventureLogic10placeActorEillliii
 	ldr r2, [sp, #0x34]
 	ldr r0, [r5]
 	mov r2, r2, lsl #0x10
 	mov r1, r7
 	mov r2, r2, lsr #0x10
-	bl FUN_02055558
+	bl _ZN17C2DAdventureLogic13setActorAngleEit
 	ldr r0, [r5]
 	mov r1, r7
 	bl FUN_02055324
@@ -4501,7 +4501,7 @@ _0204D580:
 _0204D69C: .word gLogicThink
 _0204D6A0: .word g2DAdventureLogic
 _0204D6A4: .word g2DGChar
-	arm_func_end FUN_0204d524
+	arm_func_end _ZN11CLogicThink16addCompanionUnitEti
 
 	arm_func_start FUN_0204d6a8
 FUN_0204d6a8: ; 0x0204D6A8
@@ -4515,10 +4515,10 @@ FUN_0204d6a8: ; 0x0204D6A8
 	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	str r0, [sp]
 	ldr r0, [r5]
-	bl FUN_02055c20
+	bl _ZN17C2DAdventureLogic17getPartyActorListEv
 	ldr r1, [sp]
 	mov r9, r0
-	bl FUN_02054854
+	bl _ZN15SPartyActorList13registerActorEi
 	sub r1, r10, #1
 	cmp r0, r1
 	beq _0204D7E8
@@ -4870,7 +4870,7 @@ _0204DB8C:
 _0204DBB4:
 	mov r0, r11
 	mov r1, r5
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r7, r0
 	mov r0, r11
 	mov r1, r7
@@ -4910,7 +4910,7 @@ _0204DC3C:
 	mov r1, r7
 	mov r2, #1
 	mov r3, r4
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	add r6, r6, #1
 _0204DC5C:
 	add r5, r5, #1
@@ -5036,7 +5036,7 @@ _0204DDF0:
 	mov r1, r7
 	mov r2, #1
 	mov r3, r4
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	ldr r0, _0204DE60 ; =0x02099E91
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -5067,8 +5067,8 @@ _0204DE68: .word gGameData
 _0204DE6C: .word unk_02099E97
 	arm_func_end _ZN11CLogicThink23syncTeamRosterPositionsEi
 
-	arm_func_start FUN_0204de70
-FUN_0204de70: ; 0x0204DE70
+	arm_func_start _ZN11CLogicThink14getPartyUnitNoEii
+_ZN11CLogicThink14getPartyUnitNoEii: ; 0x0204DE70
 	stmfd sp!, {r3, lr}
 	cmp r2, #0
 	ble _0204DE84
@@ -5082,9 +5082,9 @@ _0204DE8C:
 	add r0, r0, #0x400
 	add r0, r0, r1, lsl #4
 	sub r1, r2, #1
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_0204de70
+	arm_func_end _ZN11CLogicThink14getPartyUnitNoEii
 
 	arm_func_start _ZN11CLogicThink19getTeamRosterUnitNoEii
 _ZN11CLogicThink19getTeamRosterUnitNoEii: ; 0x0204DEA4
@@ -5276,7 +5276,7 @@ FUN_0204e0f0: ; 0x0204E0F0
 	str r12, [sp]
 	mov r2, #1
 	str r12, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_0204e0f0
@@ -5725,12 +5725,12 @@ _0204E780:
 	mov r0, #1
 	add sp, sp, #0x44
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0204E794: .word unk_020A1540
+_0204E794: .word gStorySceneProgress
 _0204E798: .word 0x00007FFF
 	arm_func_end FUN_0204e420
 
-	arm_func_start FUN_0204e79c
-FUN_0204e79c: ; 0x0204E79C
+	arm_func_start _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
+_ZN11CLogicThink16refreshUnitStatsEP4Unitiiii: ; 0x0204E79C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0xc8
 	mov r10, r0
@@ -5916,7 +5916,7 @@ _0204EA28:
 	mov r0, #1
 	add sp, sp, #0xc8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	arm_func_end FUN_0204e79c
+	arm_func_end _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 
 	arm_func_start _ZN11CLogicThink12setUnitLevelEP4Unitii
 _ZN11CLogicThink12setUnitLevelEP4Unitii: ; 0x0204EA4C
@@ -5962,8 +5962,8 @@ FUN_0204eac8: ; 0x0204EAC8
 _0204EAD4: .word gGameData
 	arm_func_end FUN_0204eac8
 
-	arm_func_start FUN_0204ead8
-FUN_0204ead8: ; 0x0204EAD8
+	arm_func_start _ZN11CLogicThink14setSearchLevelEi
+_ZN11CLogicThink14setSearchLevelEi: ; 0x0204EAD8
 	cmp r1, #0
 	movlt r1, #0
 	cmp r1, #0xff
@@ -5974,7 +5974,7 @@ FUN_0204ead8: ; 0x0204EAD8
 	bx r12
 _0204EAF8: .word gTeamTacticsTable
 _0204EAFC: .word FUN_020747b8
-	arm_func_end FUN_0204ead8
+	arm_func_end _ZN11CLogicThink14setSearchLevelEi
 
 	arm_func_start _ZN11CLogicThink21getUnitRosterPositionEt
 _ZN11CLogicThink21getUnitRosterPositionEt: ; 0x0204EB00
@@ -7500,7 +7500,7 @@ FUN_0204fe90: ; 0x0204FE90
 _0204FEA4:
 	mov r0, r7
 	mov r1, r5
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r1, r4
 	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
@@ -7625,8 +7625,8 @@ _0205000C:
 _02050034: .word 0x00000FFF
 	arm_func_end _ZN16SCompanionRoster17findCompanionSlotEt
 
-	arm_func_start FUN_02050038
-FUN_02050038: ; 0x02050038
+	arm_func_start _ZN16SCompanionRoster12findFreeSlotEv
+_ZN16SCompanionRoster12findFreeSlotEv: ; 0x02050038
 	mov r2, #0
 _0205003C:
 	mov r1, r2, lsl #1
@@ -7639,7 +7639,7 @@ _0205003C:
 	blt _0205003C
 	mvn r0, #0
 	bx lr
-	arm_func_end FUN_02050038
+	arm_func_end _ZN16SCompanionRoster12findFreeSlotEv
 
 	arm_func_start _ZN16SCompanionRoster9swapSlotsEii
 _ZN16SCompanionRoster9swapSlotsEii: ; 0x02050064
@@ -7674,13 +7674,13 @@ _020500A0:
 	beq _020500F4
 	mov r0, r8
 	mov r1, r5
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r2, r0
 	mov r0, r8
 	mov r1, r5
 	mov r3, r7
 _020500EC:
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	b _0205013C
 _020500F4:
 	mvn r0, #0
@@ -7690,7 +7690,7 @@ _020500F4:
 	bne _02050128
 	mov r0, r8
 	mov r1, r4
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r2, r0
 	mov r0, r8
 	mov r1, r4
@@ -7745,8 +7745,8 @@ FUN_0205019c: ; 0x0205019C
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_0205019c
 
-	arm_func_start FUN_020501bc
-FUN_020501bc: ; 0x020501BC
+	arm_func_start _ZN16SCompanionRoster15assignCompanionEiti
+_ZN16SCompanionRoster15assignCompanionEiti: ; 0x020501BC
 	stmfd sp!, {r4, r5, r6, lr}
 	movs r5, r1
 	mov r6, r0
@@ -7784,16 +7784,16 @@ _0205022C:
 	strb r3, [r0, #0xa]
 	ldmfd sp!, {r4, r5, r6, pc}
 _02050240: .word 0x00000FFF
-	arm_func_end FUN_020501bc
+	arm_func_end _ZN16SCompanionRoster15assignCompanionEiti
 
-	arm_func_start FUN_02050244
-FUN_02050244: ; 0x02050244
+	arm_func_start _ZN16SCompanionRoster11getSlotUnitEi
+_ZN16SCompanionRoster11getSlotUnitEi: ; 0x02050244
 	cmp r1, #4
 	movhs r0, #0
 	movlo r1, r1, lsl #1
 	ldrloh r0, [r0, r1]
 	bx lr
-	arm_func_end FUN_02050244
+	arm_func_end _ZN16SCompanionRoster11getSlotUnitEi
 
 	arm_func_start FUN_02050258
 FUN_02050258: ; 0x02050258

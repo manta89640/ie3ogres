@@ -4,7 +4,7 @@
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN4Unit11getSaveDataEv
 .public _Z12UnitSaveCopyP12st_unit_savePKS_
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public _ZN9CUtilGame18setTeamUserControlEii
 .public _Z15IsPlayMatchLostv
 .public _Znwm
@@ -64,7 +64,7 @@
 .public FUN_0204dfb8
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN11CLogicThink18getCompanionRosterEi
-.public FUN_02050244
+.public _ZN16SCompanionRoster11getSlotUnitEi
 .public _ZN11STeamRoster9getUnitNoEi
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN11CLogicThink7addItemEii

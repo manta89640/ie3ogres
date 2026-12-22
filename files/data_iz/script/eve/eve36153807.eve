@@ -1,30 +1,30 @@
 function 1, 0x2000 {
     if and(le(0, G5), lt(G5, 20000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"７つのパラメータが\nコマンドバトルとかに\nどんな{影響|えいきょう}を およぼすか{知|し}ってるか？", "", ""
         show_message @"それは…　あれ　{忘|わす}れちゃったぞ。\n{思|おも}い{出|だ}しておくから\nまた　{声|こえ}をかけてくれよ。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(20600, G5), lt(G5, 20800)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{火|ひ}{来|らい}{校長|こうちょう}　おどおどして\n{情|なさ}けないなあ。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(30000, G5), lt(G5, 31100)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"へー　{次|つぎ}はカタール{戦|せん}か！\n…で　カタールってどこ？", "", ""
         close_message
     }
     else 1
     if and(le(31100, G5), lt(G5, 40000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"へー　{次|つぎ}はカタール{戦|せん}か！\n…で　カタールってどこ？", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"７つのパラメータが\nコマンドバトルとかに\nどんな{影響|えいきょう}を およぼすか{知|し}ってるか？", "", ""
         show_message @"それは…。\n{説明|せつめい}するのはめんどくさいから\n【ヘルプ】を{見|み}てくれよな。", "", ""
         close_message

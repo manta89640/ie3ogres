@@ -7,6 +7,11 @@
 
 struct SScenePlayerSlot;
 
+struct SAdventureActorSlot {
+    int unit;
+    int actorId;
+};
+
 class CSceneDirection
 {
 public:
@@ -33,6 +38,27 @@ public:
     void updateGoalScoreboard();
     void loadTpGauge(int unitNo);
     void showTpGauge();
+    SAdventureActorSlot *findAdventureActor(int unit, int instance);
+    void loadMoneyDisplay();
+    void releaseMoneyDisplay();
+    int loadAdventureActor(int unit, int instance, int model, int priority, BOOL visible);
+    void removeAdventureActor(int unit, int instance);
+    void startAdventureActor(int unit, int instance);
+    void setAdventureActorVisibility(int unit, int instance, BOOL visible, int frames);
+    void moveAdventureActor(int unit, int instance, int mode, fx32 x, fx32 y, fx32 z, int frames, fx32 speed, BOOL relative);
+    void setActorBounds(int unit, int instance, int mode, fx32 x1, fx32 z1, fx32 x2, fx32 z2);
+    void stopAdventureActor(int unit, int instance);
+    void jumpAdventureActor(int unit, int instance, fx32 height, int frames, fx32 speed);
+    void rotateAdventureActor(int unit, int instance, int mode, fx32 angle, int frames);
+    void faceAdventurePoint(int unit, int instance, fx32 x, fx32 z, int frames);
+    void faceAdventureActor(int unit, int instance, int target, int targetInstance, int frames);
+    void changeActorGraphic(int unit, int instance, int graphic);
+    void playActorAnimation(int unit, int instance, int animation, int mode);
+    int getAdventureActorFlags(int unit, int instance);
+    void removeActorsByUnit(int unit);
+    void moveActorToPoint(int unit, int instance, int mode, fx32 x, fx32 y, fx32 z, int frames, fx32 speed);
+    int getUnitMovementFlags(int unit);
+    void selectSpriteCell(int cell, int slot);
     int calcCameraSequenceFrames(int count, const char **clips);
     int calcMotionSequenceFrames(int charId, int arg, int count, s32 *motionIds);
     void openMessageWindow(char *speakerName, int style, int pos, int namePlateStyle, int animType, int layout,
@@ -127,7 +153,7 @@ public:
     int getMapObjectKey(int slot);
     void loadMapObjectMotion(int slot, const char *name, int code, int model);
     void finishMapObjectMotionLoad(int slot, int model);
-    void playMapObjectClip(int slot, const char *clip, int mode);
+    BOOL playMapObjectClip(int slot, const char *clip, int mode);
     u32 getMapObjectFlags(int slot);
     void placeMapObject(int slot, fx32 x, fx32 y, fx32 z, int frames);
     void setMapObjectScale(int slot, fx32 x, fx32 y, fx32 z, int frames);

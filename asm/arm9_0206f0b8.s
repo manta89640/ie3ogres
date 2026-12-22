@@ -878,7 +878,7 @@ _ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit: ; 0x0206FC44
 	mov r3, #0
 	mov r2, #1
 	str r3, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end _ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit
@@ -906,7 +906,7 @@ _ZN11CLogicThink23clearUnitGoalkeeperFlagEP4Unit: ; 0x0206FCA4
 	mov r3, #0
 	mov r2, #1
 	str r3, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end _ZN11CLogicThink23clearUnitGoalkeeperFlagEP4Unit
@@ -2493,7 +2493,7 @@ _02071338:
 	mov r2, #1
 	mov r3, r4
 	str r4, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 _02071354:
 	add r6, r6, #1
 _02071358:
@@ -3238,7 +3238,7 @@ _02071D20:
 	mov r2, r6
 	mov r3, r4
 	str r7, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	mov r0, r6
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -3687,8 +3687,8 @@ _Z20GetWeatherPowerBonusii: ; 0x020722B4
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end _Z20GetWeatherPowerBonusii
 
-	arm_func_start FUN_020722f4
-FUN_020722f4: ; 0x020722F4
+	arm_func_start _ZN11CLogicThink12getMapNumberEPKc
+_ZN11CLogicThink12getMapNumberEPKc: ; 0x020722F4
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r7, [r0, #0x840]
 	mov r8, r1
@@ -3707,7 +3707,7 @@ _02072308:
 	blt _02072308
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_020722f4
+	arm_func_end _ZN11CLogicThink12getMapNumberEPKc
 
 	arm_func_start _ZN11CLogicThink13getMapFieldIdEPKc
 _ZN11CLogicThink13getMapFieldIdEPKc: ; 0x02072338

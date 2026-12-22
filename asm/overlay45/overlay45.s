@@ -3284,7 +3284,7 @@ _0211CB9C:
 	add sp, sp, #0x140
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211CBE0: .word gLogicThink
-_0211CBE4: .word unk_020A1540
+_0211CBE4: .word gStorySceneProgress
 _0211CBE8: .word 0x00007FFF
 _0211CBEC: .word g3DPlaneCtrl
 _0211CBF0: .word gFont8

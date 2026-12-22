@@ -104,7 +104,7 @@
 .public _ZN10C3DSprFile9uploadTexEiPvmhii
 .public gFont12Manager
 .public _ZN11CLogicThink14learnSpCmdByNoEtii
-.public FUN_ov16_020ee16c
+.public _ZN11CLogicThink10removeItemEiii
 .public _ZN11CLogicThink15markCommandSeenEi
 .public FUN_0204aa60
 .public FUN_0204a2dc

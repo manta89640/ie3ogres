@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"ハロー！　アメリカ{街|がい}へようこそ！\nここからまっすぐ{行|い}くと{駅前|えきまえ}{広場|ひろば}。\n{右|みぎ}に{曲|ま}がると…。", "", "", "", "", "", ""
     show_message @"まあ　{行|い}ってみるのが{一番|いちばん}ね！\nそれじゃあ　バイバーイ！", "", ""
     close_message

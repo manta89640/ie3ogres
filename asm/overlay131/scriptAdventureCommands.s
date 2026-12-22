@@ -1,4 +1,4 @@
-.public FUN_ov131_02141b34
+.public _ZN10CUtilLogic19setPartyMemberLimitEh
 .public FUN_ov131_02142a60
 .public FUN_ov131_02142f1c
 .public FUN_ov131_02142f58
@@ -13,313 +13,6 @@
 	.include "/include/overlay131.inc"
 
 	.text
-
-	arm_func_start FUN_ov131_02148bbc
-FUN_ov131_02148bbc: ; 0x02148BBC
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	sub sp, sp, #0x80
-	add r4, sp, #0
-	mov r7, r0
-	mov r6, r1
-	mov r5, r2
-	mov r0, r4
-	mov r1, #0
-	mov r2, #0x80
-	bl MI_CpuFill8
-	mov r0, r7
-	mov r1, r6
-	mov r2, r4
-	bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-	mov r1, #1
-	ldrsb r2, [r6, #0xb]
-	str r0, [r6, #4]
-	strb r1, [r6, #0xa]
-	add r0, r2, #1
-	strb r0, [r6, #0xb]
-	ldr r1, [sp]
-	ldr r0, _02148C2C ; =gLogicThink
-	bl FUN_ov16_020edeb4
-	cmp r5, #0
-	strne r0, [r5]
-	mov r0, #1
-	add sp, sp, #0x80
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148C2C: .word gLogicThink
-	arm_func_end FUN_ov131_02148bbc
-
-	arm_func_start FUN_ov131_02148c30
-FUN_ov131_02148c30: ; 0x02148C30
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	sub sp, sp, #0x80
-	add r4, sp, #0
-	mov r7, r0
-	mov r6, r1
-	mov r5, r2
-	mov r0, r4
-	mov r1, #0
-	mov r2, #0x80
-	bl MI_CpuFill8
-	mov r0, r7
-	mov r1, r6
-	mov r2, r4
-	bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-	mov r1, #1
-	ldrsb r2, [r6, #0xb]
-	str r0, [r6, #4]
-	strb r1, [r6, #0xa]
-	add r0, r2, #1
-	strb r0, [r6, #0xb]
-	ldr r0, [sp, #4]
-	mov r3, #1
-	cmp r0, #0
-	streq r1, [sp, #4]
-	ldr r1, [sp]
-	ldr r2, [sp, #4]
-	ldr r0, _02148CB4 ; =gLogicThink
-	bl FUN_ov16_020ee16c
-	cmp r5, #0
-	strne r0, [r5]
-	mov r0, #1
-	add sp, sp, #0x80
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148CB4: .word gLogicThink
-	arm_func_end FUN_ov131_02148c30
-
-	arm_func_start FUN_ov131_02148cb8
-FUN_ov131_02148cb8: ; 0x02148CB8
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	sub sp, sp, #0x80
-	add r4, sp, #0
-	mov r7, r0
-	mov r6, r1
-	mov r5, r2
-	mov r0, r4
-	mov r1, #0
-	mov r2, #0x80
-	bl MI_CpuFill8
-	mov r0, r7
-	mov r1, r6
-	mov r2, r4
-	bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-	mov r4, #1
-	ldrsb r1, [r6, #0xb]
-	str r0, [r6, #4]
-	strb r4, [r6, #0xa]
-	add r0, r1, #1
-	strb r0, [r6, #0xb]
-	ldr r1, [sp]
-	ldr r0, _02148D2C ; =0x020A9C40
-	and r1, r1, #0xff
-	bl FUN_02046368
-	cmp r5, #0
-	strne r4, [r5]
-	mov r0, #1
-	add sp, sp, #0x80
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148D2C: .word gRpgWorld
-	arm_func_end FUN_ov131_02148cb8
-
-	arm_func_start FUN_ov131_02148d30
-FUN_ov131_02148d30: ; 0x02148D30
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	sub sp, sp, #0x80
-	add r4, sp, #0
-	mov r7, r0
-	mov r6, r1
-	mov r5, r2
-	mov r0, r4
-	mov r1, #0
-	mov r2, #0x80
-	bl MI_CpuFill8
-	mov r0, r7
-	mov r1, r6
-	mov r2, r4
-	bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-	mov r1, #1
-	ldrsb r2, [r6, #0xb]
-	str r0, [r6, #4]
-	strb r1, [r6, #0xa]
-	add r0, r2, #1
-	strb r0, [r6, #0xb]
-	ldr r0, [r7, #4]
-	ldr r1, [sp]
-	bl _ZN19CSceneScriptManager11getFileCodeEi
-	cmp r5, #0
-	strne r0, [r5]
-	mov r0, #1
-	add sp, sp, #0x80
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_ov131_02148d30
-
-	arm_func_start FUN_ov131_02148da0
-FUN_ov131_02148da0: ; 0x02148DA0
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	sub sp, sp, #0x80
-	add r4, sp, #0
-	mov r7, r0
-	mov r6, r1
-	mov r5, r2
-	mov r0, r4
-	mov r1, #0
-	mov r2, #0x80
-	bl MI_CpuFill8
-	mov r0, r7
-	mov r1, r6
-	mov r2, r4
-	bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-	mov r4, #1
-	ldrsb r1, [r6, #0xb]
-	str r0, [r6, #4]
-	strb r4, [r6, #0xa]
-	add r0, r1, #1
-	strb r0, [r6, #0xb]
-	ldr r1, [sp]
-	ldr r0, _02148E14 ; =0x020A9C40
-	and r1, r1, #0xff
-	bl FUN_02046370
-	cmp r5, #0
-	strne r4, [r5]
-	mov r0, #1
-	add sp, sp, #0x80
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148E14: .word gRpgWorld
-	arm_func_end FUN_ov131_02148da0
-
-	arm_func_start FUN_ov131_02148e18
-FUN_ov131_02148e18: ; 0x02148E18
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	sub sp, sp, #0x80
-	add r4, sp, #0
-	mov r7, r0
-	mov r6, r1
-	mov r5, r2
-	mov r0, r4
-	mov r1, #0
-	mov r2, #0x80
-	bl MI_CpuFill8
-	mov r0, r7
-	mov r1, r6
-	mov r2, r4
-	bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-	ldrsb r2, [r6, #0xb]
-	str r0, [r6, #4]
-	mov r1, #1
-	add r2, r2, #1
-	ldr r0, _02148E84 ; =0x020A9C40
-	strb r2, [r6, #0xb]
-	strb r1, [r6, #0xa]
-	bl FUN_02046378
-	cmp r5, #0
-	strne r0, [r5]
-	mov r0, #1
-	add sp, sp, #0x80
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148E84: .word gRpgWorld
-	arm_func_end FUN_ov131_02148e18
-
-	arm_func_start FUN_ov131_02148e88
-FUN_ov131_02148e88: ; 0x02148E88
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	sub sp, sp, #0x80
-	add r4, sp, #0
-	mov r7, r0
-	mov r6, r1
-	mov r5, r2
-	mov r0, r4
-	mov r1, #0
-	mov r2, #0x80
-	bl MI_CpuFill8
-	mov r0, r7
-	mov r1, r6
-	mov r2, r4
-	bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-	mov r4, #1
-	ldrsb r1, [r6, #0xb]
-	str r0, [r6, #4]
-	strb r4, [r6, #0xa]
-	add r0, r1, #1
-	strb r0, [r6, #0xb]
-	ldr r0, _02148F00 ; =0x02099F44
-	ldr r1, [sp]
-	ldr r0, [r0]
-	and r1, r1, #0xff
-	bl FUN_ov131_02141b34
-	cmp r5, #0
-	strne r4, [r5]
-	mov r0, #1
-	add sp, sp, #0x80
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148F00: .word gUtilLogic
-	arm_func_end FUN_ov131_02148e88
-
-	arm_func_start FUN_ov131_02148f04
-FUN_ov131_02148f04: ; 0x02148F04
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	sub sp, sp, #0x80
-	add r4, sp, #0
-	mov r7, r0
-	mov r6, r1
-	mov r5, r2
-	mov r0, r4
-	mov r1, #0
-	mov r2, #0x80
-	bl MI_CpuFill8
-	mov r0, r7
-	mov r1, r6
-	mov r2, r4
-	bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-	ldrsb r2, [r6, #0xb]
-	str r0, [r6, #4]
-	mov r1, #1
-	add r2, r2, #1
-	ldr r0, _02148F70 ; =gLogicThink
-	strb r2, [r6, #0xb]
-	strb r1, [r6, #0xa]
-	bl FUN_ov16_020edfb0
-	cmp r5, #0
-	strne r0, [r5]
-	mov r0, #1
-	add sp, sp, #0x80
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02148F70: .word gLogicThink
-	arm_func_end FUN_ov131_02148f04
-
-	arm_func_start FUN_ov131_02148f74
-FUN_ov131_02148f74: ; 0x02148F74
-	stmfd sp!, {r4, r5, r6, r7, r8, lr}
-	sub sp, sp, #0x80
-	add r6, sp, #0
-	mov r8, r0
-	mov r4, r2
-	mov r5, #0
-	mov r7, r1
-	mov r0, r6
-	mov r1, r5
-	mov r2, #0x80
-	bl MI_CpuFill8
-	mov r0, r8
-	mov r1, r7
-	mov r2, r6
-	bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-	mov r2, #1
-	ldrsb r1, [r7, #0xb]
-	str r0, [r7, #4]
-	strb r2, [r7, #0xa]
-	add r0, r1, #1
-	strb r0, [r7, #0xb]
-	ldr r0, [sp]
-	cmp r0, #0
-	moveq r2, r5
-	ldr r0, _02148FF4 ; =gLogicThink
-	cmp r4, #0
-	strb r2, [r0, #0x886]
-	movne r0, #1
-	strne r0, [r4]
-	mov r0, #1
-	add sp, sp, #0x80
-	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_02148FF4: .word gLogicThink
-	arm_func_end FUN_ov131_02148f74
 
 	arm_func_start FUN_ov131_02148ff8
 FUN_ov131_02148ff8: ; 0x02148FF8
@@ -2200,8 +1893,8 @@ _0214AAB4: .word gGameData
 _0214AAB8: .word unk_020A0700
 	arm_func_end FUN_ov131_0214a894
 
-	arm_func_start FUN_ov131_0214aabc
-FUN_ov131_0214aabc: ; 0x0214AABC
+	arm_func_start _ZN15CSceneDirection18findAdventureActorEii
+_ZN15CSceneDirection18findAdventureActorEii: ; 0x0214AABC
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r1
 	mov r4, r2
@@ -2269,10 +1962,10 @@ _0214AB6C:
 	add r0, r0, r12
 	ldmfd sp!, {r4, r5, r6, pc}
 _0214ABB0: .word g2DAdventureLogic
-	arm_func_end FUN_ov131_0214aabc
+	arm_func_end _ZN15CSceneDirection18findAdventureActorEii
 
-	arm_func_start FUN_ov131_0214abb4
-FUN_ov131_0214abb4: ; 0x0214ABB4
+	arm_func_start _ZN15CSceneDirection18loadAdventureActorEiiiii
+_ZN15CSceneDirection18loadAdventureActorEiiiii: ; 0x0214ABB4
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0x6c
 	ldr r5, [sp, #0x88]
@@ -2320,13 +2013,13 @@ _0214AC50:
 	mov r1, r8
 	mov r2, r7
 	moveq r5, #0x32
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r4, r0
 	bne _0214AC84
 	mov r1, #0
 	mov r0, r9
 	mov r2, r1
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	mov r4, r0
 _0214AC84:
 	str r8, [r4]
@@ -2361,14 +2054,14 @@ _0214ACF4: .word gLogicThink
 _0214ACF8: .word g2DAdventureLogic
 _0214ACFC: .word 0x0000C350
 _0214AD00: .word g2DGChar
-	arm_func_end FUN_ov131_0214abb4
+	arm_func_end _ZN15CSceneDirection18loadAdventureActorEiiiii
 
-	arm_func_start FUN_ov131_0214ad04
-FUN_ov131_0214ad04: ; 0x0214AD04
+	arm_func_start _ZN15CSceneDirection20removeAdventureActorEii
+_ZN15CSceneDirection20removeAdventureActorEii: ; 0x0214AD04
 	stmfd sp!, {r3, r4, r5, lr}
 	cmp r1, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r5, r0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldrh r0, [r5, #0xa]
@@ -2398,10 +2091,10 @@ FUN_ov131_0214ad04: ; 0x0214AD04
 	ldmfd sp!, {r3, r4, r5, pc}
 _0214AD80: .word g2DAdventureLogic
 _0214AD84: .word g2DGChar
-	arm_func_end FUN_ov131_0214ad04
+	arm_func_end _ZN15CSceneDirection20removeAdventureActorEii
 
-	arm_func_start FUN_ov131_0214ad88
-FUN_ov131_0214ad88: ; 0x0214AD88
+	arm_func_start _ZN15CSceneDirection18removeActorsByUnitEi
+_ZN15CSceneDirection18removeActorsByUnitEi: ; 0x0214AD88
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r7, #0
 	movs r5, r1
@@ -2565,17 +2258,17 @@ _0214AFC0:
 _0214AFCC: .word gLogicThink
 _0214AFD0: .word g2DAdventureLogic
 _0214AFD4: .word g2DGChar
-	arm_func_end FUN_ov131_0214ad88
+	arm_func_end _ZN15CSceneDirection18removeActorsByUnitEi
 
-	arm_func_start FUN_ov131_0214afd8
-FUN_ov131_0214afd8: ; 0x0214AFD8
+	arm_func_start _ZN15CSceneDirection19startAdventureActorEii
+_ZN15CSceneDirection19startAdventureActorEii: ; 0x0214AFD8
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	movs r6, r1
 	mov r5, r2
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r4, r0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -2586,7 +2279,7 @@ FUN_ov131_0214afd8: ; 0x0214AFD8
 	ldr r7, _0214B080 ; =g2DAdventureLogic
 	ldr r1, [r4, #4]
 	ldr r0, [r7]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	mov r8, r0
 	ldr r0, [r7]
 	ldr r1, [r4, #4]
@@ -2613,16 +2306,16 @@ FUN_ov131_0214afd8: ; 0x0214AFD8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0214B080: .word g2DAdventureLogic
 _0214B084: .word g2DGChar
-	arm_func_end FUN_ov131_0214afd8
+	arm_func_end _ZN15CSceneDirection19startAdventureActorEii
 
-	arm_func_start FUN_ov131_0214b088
-FUN_ov131_0214b088: ; 0x0214B088
+	arm_func_start _ZN15CSceneDirection27setAdventureActorVisibilityEiiii
+_ZN15CSceneDirection27setAdventureActorVisibilityEiiii: ; 0x0214B088
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r5, [sp, #0x18]
 	mov r7, r3
 	cmp r1, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r4, r0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldrh r0, [r4, #0xa]
@@ -2631,14 +2324,14 @@ FUN_ov131_0214b088: ; 0x0214B088
 	ldr r0, _0214B158 ; =g2DAdventureLogic
 	ldr r1, [r4, #4]
 	ldr r0, [r0]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	mov r6, r0
 	cmp r5, #0
 	bne _0214B0E4
 	cmp r6, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	and r1, r7, #0xff
-	bl FUN_02054424
+	bl _ZN8CActor2D10setVisibleEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0214B0E4:
 	cmp r7, #0
@@ -2663,7 +2356,7 @@ _0214B11C:
 	beq _0214B148
 	mov r0, r6
 	mov r1, #1
-	bl FUN_02054424
+	bl _ZN8CActor2D10setVisibleEi
 	ldr r1, [r4, #0x38]
 	mov r0, r6
 	mov r1, r1, asr #0xc
@@ -2674,10 +2367,10 @@ _0214B148:
 	strh r0, [r4, #0xa]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0214B158: .word g2DAdventureLogic
-	arm_func_end FUN_ov131_0214b088
+	arm_func_end _ZN15CSceneDirection27setAdventureActorVisibilityEiiii
 
-	arm_func_start FUN_ov131_0214b15c
-FUN_ov131_0214b15c: ; 0x0214B15C
+	arm_func_start _ZN15CSceneDirection18moveAdventureActorEiiilllili
+_ZN15CSceneDirection18moveAdventureActorEiiilllili: ; 0x0214B15C
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x38
 	ldr r6, [sp, #0x5c]
@@ -2685,7 +2378,7 @@ FUN_ov131_0214b15c: ; 0x0214B15C
 	mov r7, r3
 	addeq sp, sp, #0x38
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r4, r0
 	addeq sp, sp, #0x38
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -2696,11 +2389,11 @@ FUN_ov131_0214b15c: ; 0x0214B15C
 	ldr r0, _0214B310 ; =g2DAdventureLogic
 	ldr r1, [r4, #4]
 	ldr r0, [r0]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	movs r5, r0
 	beq _0214B1B8
 	mov r1, #1
-	bl FUN_02054424
+	bl _ZN8CActor2D10setVisibleEi
 _0214B1B8:
 	ldr r0, [r5, #0x84]
 	ldr r2, [sp, #0x50]
@@ -2740,7 +2433,7 @@ _0214B200:
 	ldr r1, [r0]
 	ldr r3, [sp, #0x20]
 	add r0, sp, #0x14
-	bl FUN_020555e8
+	bl _ZN17C2DAdventureLogic10placeActorEillliii
 	add sp, sp, #0x38
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0214B258:
@@ -2789,14 +2482,14 @@ _0214B2E8:
 	strh r1, [r4, #0xa]
 	ldr r0, [r0]
 	ldr r1, [r4, #4]
-	bl FUN_02055bb0
+	bl _ZN17C2DAdventureLogic13setActorFlagsEii
 	add sp, sp, #0x38
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0214B310: .word g2DAdventureLogic
-	arm_func_end FUN_ov131_0214b15c
+	arm_func_end _ZN15CSceneDirection18moveAdventureActorEiiilllili
 
-	arm_func_start FUN_ov131_0214b314
-FUN_ov131_0214b314: ; 0x0214B314
+	arm_func_start _ZN15CSceneDirection16moveActorToPointEiiilllil
+_ZN15CSceneDirection16moveActorToPointEiiilllil: ; 0x0214B314
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x38
 	ldr r6, [sp, #0x5c]
@@ -2804,7 +2497,7 @@ FUN_ov131_0214b314: ; 0x0214B314
 	mov r7, r3
 	addeq sp, sp, #0x38
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r5, r0
 	addeq sp, sp, #0x38
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -2815,12 +2508,12 @@ FUN_ov131_0214b314: ; 0x0214B314
 	ldr r0, _0214B4B4 ; =g2DAdventureLogic
 	ldr r1, [r5, #4]
 	ldr r0, [r0]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	movs r4, r0
 	addeq sp, sp, #0x38
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r1, #1
-	bl FUN_02054424
+	bl _ZN8CActor2D10setVisibleEi
 	ldr r0, [r4, #0x84]
 	ldr r2, [sp, #0x50]
 	str r0, [sp, #0x2c]
@@ -2858,7 +2551,7 @@ _0214B3BC:
 	ldr r2, [r5, #4]
 	ldr r3, [sp, #0x20]
 	add r0, sp, #0x14
-	bl FUN_020555e8
+	bl _ZN17C2DAdventureLogic10placeActorEillliii
 	add sp, sp, #0x38
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0214B410:
@@ -2906,17 +2599,17 @@ _0214B4A0:
 	add sp, sp, #0x38
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0214B4B4: .word g2DAdventureLogic
-	arm_func_end FUN_ov131_0214b314
+	arm_func_end _ZN15CSceneDirection16moveActorToPointEiiilllil
 
-	arm_func_start FUN_ov131_0214b4b8
-FUN_ov131_0214b4b8: ; 0x0214B4B8
+	arm_func_start _ZN15CSceneDirection14setActorBoundsEiiillll
+_ZN15CSceneDirection14setActorBoundsEiiillll: ; 0x0214B4B8
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x14
 	cmp r1, #0
 	mov r5, r3
 	addeq sp, sp, #0x14
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r4, r0
 	addeq sp, sp, #0x14
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
@@ -2929,7 +2622,7 @@ FUN_ov131_0214b4b8: ; 0x0214B4B8
 	ldr r0, _0214B590 ; =g2DAdventureLogic
 	ldr r1, [r4, #4]
 	ldr r0, [r0]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldr r6, [r0, #0x84]
 	ldr r12, [r0, #0x8c]
 	ldr r5, [sp, #0x28]
@@ -2966,16 +2659,16 @@ _0214B550:
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _0214B590: .word g2DAdventureLogic
-	arm_func_end FUN_ov131_0214b4b8
+	arm_func_end _ZN15CSceneDirection14setActorBoundsEiiillll
 
-	arm_func_start FUN_ov131_0214b594
-FUN_ov131_0214b594: ; 0x0214B594
+	arm_func_start _ZN15CSceneDirection18stopAdventureActorEii
+_ZN15CSceneDirection18stopAdventureActorEii: ; 0x0214B594
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x2c
 	cmp r1, #0
 	addeq sp, sp, #0x2c
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r4, r0
 	addeq sp, sp, #0x2c
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
@@ -2986,12 +2679,12 @@ FUN_ov131_0214b594: ; 0x0214B594
 	ldr r5, _0214B658 ; =g2DAdventureLogic
 	ldr r1, [r4, #4]
 	ldr r0, [r5]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	mov r6, r0
 	ldr r0, [r5]
 	ldr r1, [r4, #4]
 	mov r2, #0x10
-	bl FUN_02055bb0
+	bl _ZN17C2DAdventureLogic13setActorFlagsEii
 	cmp r6, #0
 	beq _0214B63C
 	add r0, r6, #0x6c
@@ -3011,7 +2704,7 @@ FUN_ov131_0214b594: ; 0x0214B594
 	ldr r2, [r4, #4]
 	ldr r3, [sp, #0x20]
 	add r0, sp, #0x14
-	bl FUN_020555e8
+	bl _ZN17C2DAdventureLogic10placeActorEillliii
 _0214B63C:
 	mov r0, #0
 	strh r0, [r4, #0xc]
@@ -3021,17 +2714,17 @@ _0214B63C:
 	add sp, sp, #0x2c
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _0214B658: .word g2DAdventureLogic
-	arm_func_end FUN_ov131_0214b594
+	arm_func_end _ZN15CSceneDirection18stopAdventureActorEii
 
-	arm_func_start FUN_ov131_0214b65c
-FUN_ov131_0214b65c: ; 0x0214B65C
+	arm_func_start _ZN15CSceneDirection18jumpAdventureActorEiilil
+_ZN15CSceneDirection18jumpAdventureActorEiilil: ; 0x0214B65C
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r6, [sp, #0x18]
 	ldr r5, [sp, #0x1c]
 	mov r7, r3
 	cmp r1, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r4, r0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldrh r0, [r4, #0xa]
@@ -3040,7 +2733,7 @@ FUN_ov131_0214b65c: ; 0x0214B65C
 	ldr r0, _0214B750 ; =g2DAdventureLogic
 	ldr r1, [r4, #4]
 	ldr r0, [r0]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	cmp r6, #0
 	bne _0214B6C4
 	str r7, [r4, #0x30]
@@ -3091,16 +2784,16 @@ _0214B6F0:
 _0214B750: .word g2DAdventureLogic
 _0214B754: .word 0x00005E14
 _0214B758: .word 0x88888889
-	arm_func_end FUN_ov131_0214b65c
+	arm_func_end _ZN15CSceneDirection18jumpAdventureActorEiilil
 
-	arm_func_start FUN_ov131_0214b75c
-FUN_ov131_0214b75c: ; 0x0214B75C
+	arm_func_start _ZN15CSceneDirection20rotateAdventureActorEiiili
+_ZN15CSceneDirection20rotateAdventureActorEiiili: ; 0x0214B75C
 	stmfd sp!, {r4, r5, r6, lr}
 	ldr r5, [sp, #0x10]
 	mov r6, r3
 	cmp r1, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r4, r0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	ldrh r0, [r4, #0xa]
@@ -3109,7 +2802,7 @@ FUN_ov131_0214b75c: ; 0x0214B75C
 	ldr r0, _0214B858 ; =g2DAdventureLogic
 	ldr r1, [r4, #4]
 	ldr r0, [r0]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldrh r1, [r0, #0x6a]
 	mov r0, #0x1680000
 	umull r3, r2, r1, r0
@@ -3137,7 +2830,7 @@ FUN_ov131_0214b75c: ; 0x0214B75C
 	mov r2, r2, lsr #0x10
 	ldr r0, [r1]
 	ldr r1, [r4, #4]
-	bl FUN_02055558
+	bl _ZN17C2DAdventureLogic13setActorAngleEit
 	ldmfd sp!, {r4, r5, r6, pc}
 _0214B80C:
 	sub r0, r5, r2
@@ -3161,17 +2854,17 @@ _0214B80C:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0214B858: .word g2DAdventureLogic
 _0214B85C: .word 0x0B60B60B
-	arm_func_end FUN_ov131_0214b75c
+	arm_func_end _ZN15CSceneDirection20rotateAdventureActorEiiili
 
-	arm_func_start FUN_ov131_0214b860
-FUN_ov131_0214b860: ; 0x0214B860
+	arm_func_start _ZN15CSceneDirection18faceAdventurePointEiilli
+_ZN15CSceneDirection18faceAdventurePointEiilli: ; 0x0214B860
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x1c
 	cmp r1, #0
 	mov r4, r3
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r5, r0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -3182,7 +2875,7 @@ FUN_ov131_0214b860: ; 0x0214B860
 	ldr r7, _0214B9C8 ; =g2DAdventureLogic
 	ldr r1, [r5, #4]
 	ldr r0, [r7]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldr r1, [r0, #0x84]
 	ldr r3, [sp, #0x30]
 	str r1, [sp, #0x10]
@@ -3203,7 +2896,7 @@ FUN_ov131_0214b860: ; 0x0214B860
 	ldrh r2, [sp]
 	ldr r0, [r7]
 	ldr r1, [r5, #4]
-	bl FUN_02055558
+	bl _ZN17C2DAdventureLogic13setActorAngleEit
 	add sp, sp, #0x1c
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0214B904:
@@ -3218,7 +2911,7 @@ _0214B904:
 	adc r2, r2, #0
 	mov r4, r3, lsr #0x14
 	orr r4, r4, r2, lsl #12
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldrh r3, [r0, #0x6a]
 	umull r2, r1, r3, r6
 	mov r0, r3, asr #0x1f
@@ -3258,10 +2951,10 @@ _0214B904:
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0214B9C8: .word g2DAdventureLogic
 _0214B9CC: .word 0x0B60B60B
-	arm_func_end FUN_ov131_0214b860
+	arm_func_end _ZN15CSceneDirection18faceAdventurePointEiilli
 
-	arm_func_start FUN_ov131_0214b9d0
-FUN_ov131_0214b9d0: ; 0x0214B9D0
+	arm_func_start _ZN15CSceneDirection18faceAdventureActorEiiiii
+_ZN15CSceneDirection18faceAdventureActorEiiiii: ; 0x0214B9D0
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x1c
 	cmp r3, #0
@@ -3272,7 +2965,7 @@ FUN_ov131_0214b9d0: ; 0x0214B9D0
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
 	ldr r2, [sp, #0x30]
 	mov r1, r3
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -3283,7 +2976,7 @@ FUN_ov131_0214b9d0: ; 0x0214B9D0
 	ldr r7, _0214BB94 ; =g2DAdventureLogic
 	ldr r1, [r0, #4]
 	ldr r0, [r7]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldr r1, [r0, #0x84]
 	cmp r5, #0
 	str r1, [sp, #4]
@@ -3296,7 +2989,7 @@ FUN_ov131_0214b9d0: ; 0x0214B9D0
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r5, r0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -3306,7 +2999,7 @@ FUN_ov131_0214b9d0: ; 0x0214B9D0
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
 	ldr r0, [r7]
 	ldr r1, [r5, #4]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldr r2, [r0, #0x84]
 	add r1, sp, #4
 	str r2, [sp, #0x10]
@@ -3323,7 +3016,7 @@ FUN_ov131_0214b9d0: ; 0x0214B9D0
 	ldrh r2, [sp]
 	ldr r0, [r7]
 	ldr r1, [r5, #4]
-	bl FUN_02055558
+	bl _ZN17C2DAdventureLogic13setActorAngleEit
 	add sp, sp, #0x1c
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0214BAD0:
@@ -3338,7 +3031,7 @@ _0214BAD0:
 	adc r2, r2, #0
 	mov r4, r3, lsr #0x14
 	orr r4, r4, r2, lsl #12
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldrh r3, [r0, #0x6a]
 	umull r2, r1, r3, r6
 	mov r0, r3, asr #0x1f
@@ -3378,17 +3071,17 @@ _0214BAD0:
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0214BB94: .word g2DAdventureLogic
 _0214BB98: .word 0x0B60B60B
-	arm_func_end FUN_ov131_0214b9d0
+	arm_func_end _ZN15CSceneDirection18faceAdventureActorEiiiii
 
-	arm_func_start FUN_ov131_0214bb9c
-FUN_ov131_0214bb9c: ; 0x0214BB9C
+	arm_func_start _ZN15CSceneDirection18changeActorGraphicEiii
+_ZN15CSceneDirection18changeActorGraphicEiii: ; 0x0214BB9C
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	movs r6, r1
 	mov r5, r3
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r4, r0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
@@ -3399,7 +3092,7 @@ FUN_ov131_0214bb9c: ; 0x0214BB9C
 	ldr r0, _0214BC14 ; =g2DAdventureLogic
 	ldr r1, [r4, #4]
 	ldr r0, [r0]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	str r5, [sp]
 	ldr r1, _0214BC18 ; =g2DGChar
 	ldrh r2, [r0, #0xa8]
@@ -3414,15 +3107,15 @@ FUN_ov131_0214bb9c: ; 0x0214BB9C
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _0214BC14: .word g2DAdventureLogic
 _0214BC18: .word g2DGChar
-	arm_func_end FUN_ov131_0214bb9c
+	arm_func_end _ZN15CSceneDirection18changeActorGraphicEiii
 
-	arm_func_start FUN_ov131_0214bc1c
-FUN_ov131_0214bc1c: ; 0x0214BC1C
+	arm_func_start _ZN15CSceneDirection18playActorAnimationEiiii
+_ZN15CSceneDirection18playActorAnimationEiiii: ; 0x0214BC1C
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r3
 	cmp r1, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	movs r4, r0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldrh r0, [r4, #0xa]
@@ -3454,15 +3147,15 @@ _0214BC90:
 	strh r0, [r4, #0xa]
 	ldmfd sp!, {r3, r4, r5, pc}
 _0214BCA0: .word g2DAdventureLogic
-	arm_func_end FUN_ov131_0214bc1c
+	arm_func_end _ZN15CSceneDirection18playActorAnimationEiiii
 
-	arm_func_start FUN_ov131_0214bca4
-FUN_ov131_0214bca4: ; 0x0214BCA4
+	arm_func_start _ZN15CSceneDirection22getAdventureActorFlagsEii
+_ZN15CSceneDirection22getAdventureActorFlagsEii: ; 0x0214BCA4
 	stmfd sp!, {r3, lr}
 	cmp r1, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, pc}
-	bl FUN_ov131_0214aabc
+	bl _ZN15CSceneDirection18findAdventureActorEii
 	cmp r0, #0
 	beq _0214BCCC
 	ldrh r0, [r0, #0xa]
@@ -3471,10 +3164,10 @@ FUN_ov131_0214bca4: ; 0x0214BCA4
 _0214BCCC:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov131_0214bca4
+	arm_func_end _ZN15CSceneDirection22getAdventureActorFlagsEii
 
-	arm_func_start FUN_ov131_0214bcd4
-FUN_ov131_0214bcd4: ; 0x0214BCD4
+	arm_func_start _ZN15CSceneDirection20getUnitMovementFlagsEi
+_ZN15CSceneDirection20getUnitMovementFlagsEi: ; 0x0214BCD4
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r2, #0
 	movs r5, r1
@@ -3527,7 +3220,7 @@ _0214BD78:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, pc}
 _0214BD80: .word g2DAdventureLogic
-	arm_func_end FUN_ov131_0214bcd4
+	arm_func_end _ZN15CSceneDirection20getUnitMovementFlagsEi
 
 	arm_func_start FUN_ov131_0214bd84
 FUN_ov131_0214bd84: ; 0x0214BD84
@@ -3575,7 +3268,7 @@ _0214BDF0:
 	beq _0214C174
 	ldr r0, [r9]
 	ldr r1, [r4, #4]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldrh r1, [r4, #0xa]
 	mov r5, r0
 	tst r1, #0x10
@@ -3690,7 +3383,7 @@ _0214BF9C:
 	ldr r3, [sp, #0x38]
 	add r0, sp, #0x14
 _0214BFC4:
-	bl FUN_020555e8
+	bl _ZN17C2DAdventureLogic10placeActorEillliii
 _0214BFC8:
 	ldrh r0, [r4, #0xa]
 	tst r0, #0x200
@@ -3720,7 +3413,7 @@ _0214C018:
 	mov r2, r0, lsl #0x10
 	ldr r0, [r9]
 	mov r2, r2, lsr #0x10
-	bl FUN_02055558
+	bl _ZN17C2DAdventureLogic13setActorAngleEit
 	ldrh r0, [r4, #0xe]
 	cmp r0, #0
 	ldreqh r1, [r4, #0xa]
@@ -3804,7 +3497,7 @@ _0214C118:
 	beq _0214C15C
 	mov r0, r5
 	mov r1, #0
-	bl FUN_02054424
+	bl _ZN8CActor2D10setVisibleEi
 _0214C15C:
 	cmp r5, #0
 	beq _0214C174
@@ -3829,8 +3522,8 @@ _0214C1A0: .word 0x0000FBFF
 _0214C1A4: .word 0x0000F7FF
 	arm_func_end FUN_ov131_0214bdd0
 
-	arm_func_start FUN_ov131_0214c1a8
-FUN_ov131_0214c1a8: ; 0x0214C1A8
+	arm_func_start _ZN15CSceneDirection16loadMoneyDisplayEv
+_ZN15CSceneDirection16loadMoneyDisplayEv: ; 0x0214C1A8
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x20
 	mov r10, r0
@@ -4020,17 +3713,17 @@ _0214C444:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0214C478: .word gSceneArchives
 _0214C47C: .word g3DPlaneCtrl
-_0214C480: .word ov131_0214CD2C
+_0214C480: .word gMoneyPanelArchiveName
 _0214C484: .word gAllocator
-_0214C488: .word ov131_0214CD3C
-_0214C48C: .word ov131_0214CD58
-_0214C490: .word ov131_0214CD68
+_0214C488: .word gScoutSpriteArchivePath
+_0214C48C: .word gMoneyDigitsArchiveName
+_0214C490: .word gScoutSpriteDataPath
 _0214C494: .word gLogicThink
 _0214C498: .word 0x66666667
-	arm_func_end FUN_ov131_0214c1a8
+	arm_func_end _ZN15CSceneDirection16loadMoneyDisplayEv
 
-	arm_func_start FUN_ov131_0214c49c
-FUN_ov131_0214c49c: ; 0x0214C49C
+	arm_func_start _ZN15CSceneDirection19releaseMoneyDisplayEv
+_ZN15CSceneDirection19releaseMoneyDisplayEv: ; 0x0214C49C
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x1000
@@ -4061,7 +3754,7 @@ FUN_ov131_0214c49c: ; 0x0214C49C
 	bl MI_CpuFill8
 	ldmfd sp!, {r3, r4, r5, pc}
 _0214C510: .word g3DPlaneCtrl
-	arm_func_end FUN_ov131_0214c49c
+	arm_func_end _ZN15CSceneDirection19releaseMoneyDisplayEv
 
 	.rodata
 	.global ov131_0214C514
@@ -4400,29 +4093,29 @@ ov131_0214CA18:
 ov131_0214CA24:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.global ov131_0214CA3C
-ov131_0214CA3C:
+	.global gMapOpenSoundBank
+gMapOpenSoundBank:
 	.byte 0x32, 0x44, 0x5F, 0x30
 	.byte 0x30, 0x32, 0x00, 0x00
-	.global ov131_0214CA44
-ov131_0214CA44:
+	.global gMapOpenClipFirst
+gMapOpenClipFirst:
 	.byte 0x6F, 0x70, 0x65, 0x6E, 0x00, 0x00, 0x00, 0x00
-	.global ov131_0214CA4C
-ov131_0214CA4C:
+	.global gMapOpenClipSecond
+gMapOpenClipSecond:
 	.byte 0x6F, 0x70, 0x65, 0x6E
 	.byte 0x00, 0x00, 0x00, 0x00
-	.global ov131_0214CA54
-ov131_0214CA54:
+	.global gMapOpenClipThird
+gMapOpenClipThird:
 	.byte 0x6F, 0x70, 0x65, 0x6E, 0x00, 0x00, 0x00, 0x00
-	.global ov131_0214CA5C
-ov131_0214CA5C:
+	.global gMapOpenClipFourth
+gMapOpenClipFourth:
 	.byte 0x6F, 0x70, 0x65, 0x6E
 	.byte 0x00, 0x00, 0x00, 0x00
-	.global ov131_0214CA64
-ov131_0214CA64:
+	.global gGlobalMapName
+gGlobalMapName:
 	.byte 0x67, 0x6C, 0x6F, 0x62, 0x61, 0x6C, 0x6D, 0x61, 0x70, 0x00, 0x00, 0x00
-	.global ov131_0214CA70
-ov131_0214CA70:
+	.global gDefaultMapTitle
+gDefaultMapTitle:
 	.byte 0x82, 0xCD, 0x82, 0xA2, 0x82, 0xB5, 0x00, 0x00
 	.global ov131_0214CA78
 ov131_0214CA78:
@@ -4606,21 +4299,21 @@ ov131_0214CD0C:
 ov131_0214CD14:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.global ov131_0214CD2C
-ov131_0214CD2C:
+	.global gMoneyPanelArchiveName
+gMoneyPanelArchiveName:
 	.byte 0x79, 0x64, 0x64, 0x6E
 	.byte 0x5F, 0x77, 0x30, 0x30, 0x2E, 0x70, 0x61, 0x63, 0x5F, 0x00, 0x00, 0x00
-	.global ov131_0214CD3C
-ov131_0214CD3C:
+	.global gScoutSpriteArchivePath
+gScoutSpriteArchivePath:
 	.byte 0x2F, 0x64, 0x61, 0x74
 	.byte 0x61, 0x5F, 0x69, 0x7A, 0x2F, 0x70, 0x69, 0x63, 0x33, 0x64, 0x2F, 0x73, 0x63, 0x6F, 0x75, 0x74
 	.byte 0x2E, 0x53, 0x50, 0x4C, 0x00, 0x00, 0x00, 0x00
-	.global ov131_0214CD58
-ov131_0214CD58:
+	.global gMoneyDigitsArchiveName
+gMoneyDigitsArchiveName:
 	.byte 0x73, 0x63, 0x64, 0x6E, 0x5F, 0x6E, 0x30, 0x30
 	.byte 0x2E, 0x70, 0x61, 0x63, 0x5F, 0x00, 0x00, 0x00
-	.global ov131_0214CD68
-ov131_0214CD68:
+	.global gScoutSpriteDataPath
+gScoutSpriteDataPath:
 	.byte 0x2F, 0x64, 0x61, 0x74, 0x61, 0x5F, 0x69, 0x7A
 	.byte 0x2F, 0x70, 0x69, 0x63, 0x33, 0x64, 0x2F, 0x73, 0x63, 0x6F, 0x75, 0x74, 0x2E, 0x53, 0x50, 0x44
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

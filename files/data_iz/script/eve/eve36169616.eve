@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"ほうほう　おまえさん\nレベルを{上|あ}げるのに\n{苦戦|くせん}をしておるようじゃな。", "", ""
     show_message @"そんな{時|とき}は「エクストラ{対戦|たいせん}ルート」を\n{使|つか}ってみるのも{手|て}じゃぞ。\nまあ　がんばりなされ。", "", "", "", ""
     close_message

@@ -5319,7 +5319,7 @@ _0211E65C:
 	mov r1, #0xa
 	bl _ZN8CUnitMan4initEt
 	add r0, r6, #0x108
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211E6E0: .word gConfig
 _0211E6E4: .word ov52_021246E8
@@ -5341,7 +5341,7 @@ FUN_ov52_0211e70c: ; 0x0211E70C
 	add r0, r5, #0xf0
 	bl FUN_ov52_021222e8
 	ldr r0, _0211E78C ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	add r0, r5, #0x108
 	bl _ZN8CUnitMan8finalizeEv
 	ldr r4, _0211E790 ; =g3DGameChar

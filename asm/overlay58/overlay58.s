@@ -1593,7 +1593,7 @@ _0211B428:
 	ldr r0, _0211B45C ; =0x020A9C40
 	add r1, sp, #0
 	mvn r2, #0
-	bl FUN_02045938
+	bl _ZN9CRpgWorld17setDestinationMapEPKci
 	add sp, sp, #0x40
 	ldmfd sp!, {r3, pc}
 _0211B458: .word ov58_0211B7B0

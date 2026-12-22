@@ -1,7 +1,7 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"キミたちのサッカーを{見|み}てから\n{傘美野|かさみの}{中|ちゅう}で　サッカーは{大人気|だいにんき}さ！", "", "", "", ""
     show_message @"サッカー{部|ぶ}にも\nどんどん　{部員|ぶいん}が{増|ふ}えている\nみたいだぜ！", "", "", ""
     close_message
-    op_305c 1338, 6, 90.0
+    set_actor_angle 1338, 6, 90.0
 }

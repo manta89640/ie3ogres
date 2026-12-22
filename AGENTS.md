@@ -125,6 +125,14 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
    (names and comment length). All must pass before committing.
 
 ## mwcc facts learned so far
+- In scriptAttachCompanion, assigning the returned party trail to an existing local
+  under `#pragma opt_scalarize off` keeps three scalar loads and stores. Initializing
+  it directly from the call emits a block copy instead.
+- For the regional place command, computing quotient and remainder inside each
+  argument selection branch lets MWCC merge the identical arithmetic tails.
+- For a script result store with `mov r0, #1` before the null check, declare
+  `BOOL success = TRUE;` just before the check under `opt_propagation off`.
+  Store that local through the result pointer and return TRUE separately.
 - Check the destructor order before converting a screen. In TaisenResult an empty virtual
   destructor defined after close emits D1 then D0. Defining it inline reversed the order.
   Both use a compiler-generated vtable and deleting destructor.

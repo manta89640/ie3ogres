@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"ここにある{植物|しょくぶつ}のほとんどは\n{人|ひと}によって{作|つく}られたものなんじゃ。", "", "", ""
     show_message @"ふつうの{植物|しょくぶつ}とちがって\n{水|みず}をやらなくても\nかれることはないのじゃよ。", "", ""
     close_message

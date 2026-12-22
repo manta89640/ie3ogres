@@ -1,15 +1,15 @@
 function 1, 0x2000 {
     if and(le(41700, G5), lt(G5, 50000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"お{兄|にい}ちゃんたち　ついに\n{世界|せかい}{大会|たいかい}へ{行|い}くんだね！", "", "", "", ""
         show_message @"オレの{兄|にい}ちゃんの{足|あし}を\n{引|ひ}っぱったら\nタダじゃおかないからな！", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"お{兄|にい}ちゃんたち　ちゃんと\n{練習|れんしゅう}がんばってる？", "", ""
         show_message @"オレの{兄|にい}ちゃんの{足|あし}を\n{引|ひ}っぱったら\nタダじゃおかないからな！", "", "", ""
         close_message
     }
-    op_305c 1117, 6, 45.0
+    set_actor_angle 1117, 6, 45.0
 }

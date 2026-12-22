@@ -1,11 +1,11 @@
 function 1, 0x2000 {
     if and(le(41200, G5), lt(G5, 41400)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"うひゃー　あの{中|なか}に{入|はい}ったら\n{泥|どろ}だらけになっちゃうぞ！\n…ばっちい。", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"この{先|さき}に{駄菓子|だがし}{屋|や}さんがあるんだ。\nでも　カギをもってないと\n{行|い}けないみたい…。", "", "", "", ""
         show_message @"ああーっ　イナズマキャンディが\n{食|た}べたいよお～。", ""
         close_message

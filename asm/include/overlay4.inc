@@ -256,7 +256,7 @@
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public FUN_ov16_020f03fc
 .public _ZN11CLogicThink19getTeamAverageLevelEi
-.public unk_020A1540
+.public gStorySceneProgress
 .public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public unk_020A0672
 .public unk_020A0660
@@ -345,7 +345,7 @@
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public _ZN18CBgMenuRadioButton4initEi
 .public _Z16IsWirelessBattlev
-.public unk_0209A460
+.public gEnteredPassword
 .public gRpgWorld
 .public g3DVramMan
 .public gSprAnimCtrl
@@ -440,7 +440,7 @@
 .public gDeltaTime
 .public FUN_0205722c
 .public _Z12UnitSaveCopyP12st_unit_savePKS_
-.public FUN_0204e79c
+.public _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 .public _ZN14CRecordManager15getRecordHeaderEP13SRecordHeader
 .public FUN_02072dcc
 .public FUN_02055d68
@@ -454,14 +454,14 @@
 .public _ZN11CLogicThink22removeUnitFromTeamListEii
 .public _ZN11CLogicThink18removeUnitFromTeamEii
 .public _ZN11CLogicThink18getCompanionRosterEi
-.public FUN_02050244
+.public _ZN16SCompanionRoster11getSlotUnitEi
 .public _ZN8CUnitMan7hasUnitEti
 .public FUN_020502a8
-.public FUN_020501bc
-.public FUN_ov16_020edfb0
+.public _ZN16SCompanionRoster15assignCompanionEiti
+.public _ZN11CLogicThink19getPartyMemberLimitEv
 .public FUN_02055004
-.public FUN_02055890
-.public FUN_020552cc
+.public _ZN17C2DAdventureLogic14setLeaderActorEii
+.public _ZN17C2DAdventureLogic12getActorByIdEi
 .public _ZN17C2DAdventureLogic13getPartyActorEi
 .public FUN_0204b2f4
 .public FUN_020560b4
@@ -475,7 +475,7 @@
 .public unk_020A1240
 .public gTaisenRouteProgress
 .public unk_020A1612
-.public unk_020A1664
+.public gRecruitmentCandidates
 .public unk_020A17A8
 .public gActiveUnitMan
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base

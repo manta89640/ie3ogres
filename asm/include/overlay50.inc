@@ -123,7 +123,7 @@
 .public _ZN14CSprButtonCtrl5resetEv
 .public _ZN12CSprAnimCtrl5resetEv
 .public _ZN8CUnitMan4initEt
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public FUN_ov16_020f5278
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN12C3DPlaneCtrl7acquireEv

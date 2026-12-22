@@ -111,7 +111,7 @@
 .public FUN_02061bec
 .public gRouteTeamState
 .public _ZN8Graphics16FadeScreensBlackEl
-.public FUN_020455a0
+.public _ZN9CRpgWorld16setAdventureModeEi
 .public _Z11SetNextMode8GameMode
 .public _ZN14CScreenManager13fadeMainBlackEv
 .public FX_Sqrt

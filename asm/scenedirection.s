@@ -1644,7 +1644,7 @@ _ZN15CSceneDirection18moveCameraTargetToEllliii: ; 0x02038B30
 	mov r12, #2
 	b _02038B6C
 _02038B5C:
-	bl FUN_ov131_0214aabc ; may be ov132 ; ov131(Mica)
+	bl _ZN15CSceneDirection18findAdventureActorEii ; may be ov132 ; ov131(Mica)
 	add r1, r4, #0x4000
 	str r0, [r1, #0x250]
 	mov r12, #1
@@ -1702,7 +1702,7 @@ _02038C08:
 	ldr r0, _02038CD4 ; =g2DAdventureLogic
 	ldr r1, [r1, #4]
 	ldr r0, [r0]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	cmp r0, #0
 	beq _02038C6C
 	ldr r2, [r0, #0x84]

@@ -218,7 +218,7 @@ FUN_ov26_0211a0dc: ; 0x0211A0DC
 	add r0, r6, #0xa4
 	bl _ZN8CUnitMan4initEt
 	add r0, r6, #0xa4
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldr r1, [sp, #4]
 	add r0, r6, #0xa4
 	str r1, [sp]
@@ -1432,7 +1432,7 @@ _0211B3D4:
 	mov r0, #1
 	bl _Z21SetupMainGraphicsModei
 	ldr r0, _0211B430 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211B424: .word gSprButtonCtrl
 _0211B428: .word gSprAnimCtrl

@@ -8,7 +8,7 @@
 .public _ZN14CScreenManager13fadeMainBlackEv
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public _ZN8CUnitMan4initEt
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public FUN_02050dac
 .public gGameData
 .public _ZN14CScreenManager14getCurSceneSubEv

@@ -74,7 +74,7 @@
 .public _ZN12CFontManager15drawTextTex4bppEPcPviiiiiPNS_11GlyphBoundsEiiNS_9AlignmentE
 .public _ZN10C3DSprFile9uploadTexEiPvmhii
 .public gFont12T
-.public unk_0209A460
+.public gEnteredPassword
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public gFont8

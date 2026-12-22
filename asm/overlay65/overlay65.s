@@ -1586,7 +1586,7 @@ _0211B37C:
 _0211B494: .word g3DPlaneCtrl
 _0211B498: .word gFont12Manager
 _0211B49C: .word gLogicThink
-_0211B4A0: .word unk_020A1540
+_0211B4A0: .word gStorySceneProgress
 	arm_func_end FUN_ov65_0211b1c8
 
 	arm_func_start FUN_ov65_0211b4a4

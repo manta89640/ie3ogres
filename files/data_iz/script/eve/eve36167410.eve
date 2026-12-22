@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"エクストラ{対戦|たいせん}ルートに\n{宝箱|たからばこ}があるでしょ？", "", ""
     show_message @"あれは　そのルートのすべてのマスに\n{勝利|しょうり}しないとゲットできないの！\nキビしいわよねえ。", ""
     close_message

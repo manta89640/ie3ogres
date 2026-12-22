@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"この{河|かわ}は　どこから{流|なが}れて\nどこへ{行|い}くのか…。\nうーん　ボクって{詩人|しじん}かも。", "", "", "", ""
     close_message
 }

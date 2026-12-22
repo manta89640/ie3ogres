@@ -262,13 +262,13 @@ FUN_020543dc: ; 0x020543DC
 	bx lr
 	arm_func_end FUN_020543dc
 
-	arm_func_start FUN_020543f4
-FUN_020543f4: ; 0x020543F4
+	arm_func_start _ZN8CActor2D9isVisibleEv
+_ZN8CActor2D9isVisibleEv: ; 0x020543F4
 	ldr r12, _02054400 ; =FUN_020543b0
 	mov r1, #2
 	bx r12
 _02054400: .word FUN_020543b0
-	arm_func_end FUN_020543f4
+	arm_func_end _ZN8CActor2D9isVisibleEv
 
 	arm_func_start FUN_02054404
 FUN_02054404: ; 0x02054404
@@ -282,8 +282,8 @@ FUN_02054404: ; 0x02054404
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_02054404
 
-	arm_func_start FUN_02054424
-FUN_02054424: ; 0x02054424
+	arm_func_start _ZN8CActor2D10setVisibleEi
+_ZN8CActor2D10setVisibleEi: ; 0x02054424
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -299,7 +299,7 @@ FUN_02054424: ; 0x02054424
 _02054454:
 	bl FUN_020543dc
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_02054424
+	arm_func_end _ZN8CActor2D10setVisibleEi
 
 	arm_func_start FUN_0205445c
 FUN_0205445c: ; 0x0205445C

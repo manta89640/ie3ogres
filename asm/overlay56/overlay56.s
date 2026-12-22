@@ -780,7 +780,7 @@ _0211A9B0:
 	mov r1, r9, lsl #1
 	ldrh r1, [r6, r1]
 	mov r0, r5
-	bl FUN_ov16_020edeb4
+	bl _ZN11CLogicThink12getItemCountEi
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
 	str r0, [sp]
@@ -3190,7 +3190,7 @@ _0211CB24:
 	mov r5, #1
 	mov r2, r5
 	mov r3, r7
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	mov r0, r4
 	bl _ZN4Unit12isGoalkeeperEv
 	cmp r0, #0
@@ -4454,7 +4454,7 @@ _0211DDA4:
 	mov r3, r4
 	mov r2, #1
 	str r4, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211DDF4: .word gSceneParams

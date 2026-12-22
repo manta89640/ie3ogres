@@ -1,95 +1,95 @@
 function 1, 0x2000 {
     if and(le(52250, G5), lt(G5, 60000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン！\nイギリス{戦|せん}　がんばってワン！）", ""
         close_message
     }
     else 1
     if and(le(60000, G5), lt(G5, 60600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン！\nイギリス{戦|せん}　カッコ{良|よ}かったワン！）", "", ""
         close_message
     }
     else 1
     if and(le(60600, G5), lt(G5, 60700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン！\nイギリス{戦|せん}　カッコ{良|よ}かったワン！）", "", ""
         close_message
     }
     else 1
     if and(le(71000, G5), lt(G5, 71300)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1
     if and(le(80000, G5), lt(G5, 81150)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1
     if and(le(81150, G5), lt(G5, 90000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1
     if and(le(90000, G5), lt(G5, 90500)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1
     if and(le(90500, G5), lt(G5, 91700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1
     if and(le(91700, G5), lt(G5, 100000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1
     if and(le(100000, G5), lt(G5, 100900)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1
     if and(le(100900, G5), lt(G5, 101500)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1
     if and(le(101500, G5), lt(G5, 110000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 110600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1
     if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（イナズマジャパン　がんばるワン！）"
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"わんわんっ！\n（{今日|きょう}もいい{天気|てんき}だワン！）", "", ""
         close_message
     }

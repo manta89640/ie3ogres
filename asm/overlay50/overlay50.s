@@ -4626,7 +4626,7 @@ FUN_ov50_0211dfec: ; 0x0211DFEC
 	mov r1, #0x10
 	bl _ZN8CUnitMan4initEt
 	add r0, r4, #0x3a8
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	mov r0, r4
 	bl FUN_ov50_0211dd28
 	add r0, r4, #0xb4
@@ -4901,7 +4901,7 @@ FUN_ov50_0211e3f4: ; 0x0211E3F4
 	str r2, [r1]
 	bl _ZN8CUnitMan8finalizeEv
 	ldr r0, _0211E470 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	mov r0, #2
 	mov r1, #0x10
 	bl _ZN8Graphics12ClearBGXMainEi10CharFormat

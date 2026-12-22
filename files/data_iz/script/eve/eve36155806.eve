@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"コントロールを{制|せい}する{者|もの}は\nループシュートを{制|せい}す！", "", "", ""
     show_message @"コントロールが{高|たか}いキャラは\nループシュートをねらってみるのも\nオススメだぜ！", ""
     close_message

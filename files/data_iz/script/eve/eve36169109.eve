@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"うむう　あの{上|うえ}にある{本|ほん}を\n{取|と}りたいが…。\n{年|とし}よりに　ハシゴはつらいわい。", "", "", "", ""
     close_message
 }

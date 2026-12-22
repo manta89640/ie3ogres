@@ -74,7 +74,7 @@
 .public _ZN12CSprAnimCtrl5clearEv
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _Z20SetupSubGraphicsModei
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN10CSprDialog9getChoiceEv

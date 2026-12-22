@@ -2393,7 +2393,7 @@ _0211C054:
 	bl _ZN11CPlayLoader17setGlobalVariableEil
 	ldr r0, _0211C12C ; =0x020A9C40
 	mov r1, r4
-	bl FUN_020455a0
+	bl _ZN9CRpgWorld16setAdventureModeEi
 	ldr r5, [r8, #4]
 	mov r1, r4
 	mov r0, r5
@@ -5550,7 +5550,7 @@ _0211ED54:
 	beq _0211EE00
 	mov r0, r6
 	mov r1, r8
-	bl FUN_ov16_020edeb4
+	bl _ZN11CLogicThink12getItemCountEi
 	add r0, r0, #1
 	cmp r0, #0x63
 	bgt _0211EE00

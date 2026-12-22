@@ -1,10 +1,10 @@
 function 1, 0x2000 {
     if and(le(0, G5), lt(G5, 120000)) {
-        op_3058 1884, 6
-        op_305a 1884, 6, 41.0, -0.7900390625, -2.0
-        op_305c 1884, 6, 180.0
-        op_3058 1885, 6
-        op_305a 1885, 6, 19.5, -0.7900390625, -2.300048828125
-        op_305c 1885, 6, 90.0
+        load_adventure_actor 1884, 6
+        place_adventure_actor 1884, 6, 41.0, -0.7900390625, -2.0
+        set_actor_angle 1884, 6, 180.0
+        load_adventure_actor 1885, 6
+        place_adventure_actor 1885, 6, 19.5, -0.7900390625, -2.300048828125
+        set_actor_angle 1885, 6, 90.0
     }
 }

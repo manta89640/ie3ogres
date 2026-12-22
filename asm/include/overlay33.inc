@@ -1,7 +1,7 @@
 .public _ZN14CScreenManager13fadeMainBlackEv
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gSceneParams
-.public FUN_02046370
+.public _ZN9CRpgWorld18setMapCameraOptionEh
 .public gRpgWorld
 .public _ZN13CWirelessUtil14getSignalLevelEv
 .public gWirelessUtil
@@ -77,7 +77,7 @@
 .public _ZN14CBgMenuManager11resetBoundsE12EngineSelect
 .public FUN_02046ea8
 .public unk_0209B13C
-.public FUN_02046378
+.public _ZN9CRpgWorld18getMapCameraOptionEv
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen8isPausedEv

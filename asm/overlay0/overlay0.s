@@ -1818,7 +1818,7 @@ _020BE358:
 	mov r0, r5
 	mov r1, r4
 	add r2, r6, #1
-	bl FUN_0204de70
+	bl _ZN11CLogicThink14getPartyUnitNoEii
 	add r1, r7, r6, lsl #1
 	strh r0, [r1, #0x2c]
 	ldr r0, [r7, #0x11c]
@@ -3962,7 +3962,7 @@ FUN_ov0_020c0044: ; 0x020C0044
 	ldr r0, [r7]
 	add r1, r6, r1, lsl #2
 	ldr r1, [r1, #0x118]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	str r0, [r6, #0x13c]
 	ldr r0, [r7]
 	mov r1, r4
@@ -4003,7 +4003,7 @@ _020C0128:
 	mov r8, r0
 	ldr r0, [r4]
 	mov r1, r8
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	mov r7, #0
 	strb r7, [r6, #0x110]
 	cmp r0, #0
@@ -4489,7 +4489,7 @@ FUN_ov0_020c0788: ; 0x020C0788
 	bl _ZN8Graphics16FadeScreensWhiteEl
 	ldr r0, [r4]
 	mov r1, r7
-	bl FUN_ov0_020cd1a0
+	bl _ZN17C2DAdventureLogic13setWarpOptionEi
 	b _020C07E0
 _020C07D8:
 	mov r0, #6
@@ -4509,7 +4509,7 @@ _020C07E0:
 	add r1, r5, #0x22
 	mov r0, r4
 	mov r2, r2, lsr #6
-	bl FUN_02045938
+	bl _ZN9CRpgWorld17setDestinationMapEPKci
 	ldrsb r1, [r5, #0x20]
 	mov r0, r4
 	bl FUN_02045974
@@ -4563,7 +4563,7 @@ _020C085C:
 	strb r7, [r6, #0x18]
 	strb r7, [r6, #0x1a]
 	ldr r0, [r4]
-	bl FUN_ov0_020ccdbc
+	bl _ZN17C2DAdventureLogic21startLeaderTransitionEP17SLeaderTransition
 	mov r0, r7
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020C08F8: .word g2DAdventureLogic
@@ -4652,7 +4652,7 @@ _020C0A04:
 	ldr r1, [r6, #0x30]
 	ldr r0, _020C0AF0 ; =0x020A9C40
 	sub r1, r1, #1
-	bl FUN_0204595c
+	bl _ZN9CRpgWorld20setMapTransitionModeEi
 	b _020C0A50
 _020C0A28:
 	mov r5, #0x17
@@ -5310,7 +5310,7 @@ FUN_ov0_020c1360: ; 0x020C1360
 	bmi _020C13C8
 	mov r0, r6
 	sub r1, r4, #1
-	bl FUN_0204595c
+	bl _ZN9CRpgWorld20setMapTransitionModeEi
 	ldr r1, [r10, #0xa0]
 	ldr r0, [r1, #8]
 	cmp r5, r0
@@ -6394,7 +6394,7 @@ _020C22F8:
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C2304: .word gRpgWorld
 _020C2308: .word g3DDevice
-_020C230C: .word unk_020AA044
+_020C230C: .word gAdventureMapDisplay
 	arm_func_end FUN_ov0_020c2260
 
 	arm_func_start FUN_ov0_020c2310
@@ -6525,7 +6525,7 @@ _020C24B4:
 	mov r8, r0
 	ldr r0, [r5]
 	mov r1, r8
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	mov r7, r0
 	ldr r0, [r5]
 	mov r1, r8
@@ -6631,7 +6631,7 @@ _020C2618:
 	mov r8, r0
 	ldr r0, [r5]
 	mov r1, r8
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	mov r7, r0
 	ldr r0, [r5]
 	mov r1, r8
@@ -6660,7 +6660,7 @@ _020C2618:
 	bl FUN_02056b24
 	mov r0, r7
 	mov r1, #1
-	bl FUN_02054424
+	bl _ZN8CActor2D10setVisibleEi
 	ldr r0, [r5]
 	mov r1, r8
 	mov r2, #1
@@ -6715,17 +6715,17 @@ _020C2734:
 _020C2758:
 	ldr r0, _020C29C8 ; =0x020A9C40
 	mov r1, #0x17
-	bl FUN_020455a0
+	bl _ZN9CRpgWorld16setAdventureModeEi
 	ldr r4, _020C29CC ; =g2DAdventureLogic
 	ldr r0, [r4]
-	bl FUN_02055c20
+	bl _ZN17C2DAdventureLogic17getPartyActorListEv
 	ldrb r1, [r10, #0x1f]
 	mov r8, r0
 	cmp r1, #0
 	beq _020C29B8
 	ldr r0, [r4]
 	ldr r1, [r8]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldr r4, [r10, #0x94]
 	mov r11, r0
 	cmp r4, #0
@@ -6772,7 +6772,7 @@ _020C2814:
 	ldr r1, [r6]
 	ldr r2, [r8, r9, lsl #2]
 	ldr r3, [sp, #0x38]
-	bl FUN_020555e8
+	bl _ZN17C2DAdventureLogic10placeActorEillliii
 	ldr r1, [sp, #0x30]
 	ldr r0, [sp, #0x34]
 	ldr r2, [sp, #0x2c]
@@ -6792,7 +6792,7 @@ _020C2814:
 	ldr r0, [r6]
 	mov r2, r1, lsr #0x10
 	ldr r1, [r8, r9, lsl #2]
-	bl FUN_02055558
+	bl _ZN17C2DAdventureLogic13setActorAngleEit
 _020C2890:
 	add r9, r9, #1
 _020C2894:
@@ -6813,7 +6813,7 @@ _020C2894:
 	ldr r3, [sp, #0x38]
 	add r0, sp, #0x20
 	mov r5, #0
-	bl FUN_020555e8
+	bl _ZN17C2DAdventureLogic10placeActorEillliii
 	ldr r2, [sp, #0x20]
 	ldr r1, [sp, #0x24]
 	ldr r0, [sp, #0x28]
@@ -6835,7 +6835,7 @@ _020C2894:
 	ldr r0, [r4]
 	ldr r1, [r8, #0x14]
 	mov r2, r2, lsr #0x10
-	bl FUN_02055558
+	bl _ZN17C2DAdventureLogic13setActorAngleEit
 _020C2934:
 	cmp r11, #0
 	beq _020C29B8
@@ -6863,7 +6863,7 @@ _020C2934:
 	ldr r1, [r0]
 	ldr r3, [sp, #0x38]
 	add r0, sp, #0x14
-	bl FUN_020555e8
+	bl _ZN17C2DAdventureLogic10placeActorEillliii
 	ldr r2, [sp, #0x14]
 	ldr r1, [sp, #0x18]
 	ldr r0, [sp, #0x1c]
@@ -7265,7 +7265,7 @@ _020C2EF0:
 	ldr r7, _020C339C ; =g2DAdventureLogic
 	mov r1, r4
 	ldr r0, [r7]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	mov r9, r0
 	ldr r0, [r7]
 	mov r1, r4
@@ -7331,7 +7331,7 @@ _020C2FF0:
 	add r1, r10, r9, lsl #2
 	ldr r0, [r11]
 	ldr r1, [r1, #0x118]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	add r0, r0, #0x84
 	add r1, sp, #0x30
 	add r2, sp, #0x2c
@@ -7798,7 +7798,7 @@ FUN_ov0_020c369c: ; 0x020C369C
 	stmfd sp!, {r3, lr}
 	ldr r0, _020C36BC ; =0x020A9C40
 	mov r1, #0
-	bl FUN_02045edc
+	bl _ZN9CRpgWorld20chooseEncounterMatchEi
 	mov r1, r0
 	ldr r0, _020C36C0 ; =gLogicThink
 	bl _ZN11CLogicThink15applyGameRecordEi
@@ -8004,7 +8004,7 @@ _020C3934:
 	blx r1
 	ldr r5, _020C3BD0 ; =0x020A9C40
 	mov r0, r5
-	bl FUN_02045900
+	bl _ZN9CRpgWorld20getLeaderTransitionsEv
 	str r0, [r7, #0xa0]
 	ldrh r1, [r0, #0x18]
 	ldr r0, _020C3BD4 ; =g3DDevice
@@ -8238,7 +8238,7 @@ _020C3CA0:
 	bne _020C3CE8
 	mov r0, r10
 	mov r1, r8
-	bl FUN_02046368
+	bl _ZN9CRpgWorld16setMapCameraModeEh
 _020C3CE8:
 	mov r0, r9
 	bl FUN_ov0_020c2260
@@ -8530,7 +8530,7 @@ _020C40E8:
 	ldr r1, [r9, #0x160]
 	ldr r0, _020C4880 ; =0x020A9C40
 	sub r3, r2, #0x3d
-	bl FUN_02045a80
+	bl _ZN9CRpgWorld21registerEncounterUnitEiiii
 _020C4114:
 	str r4, [r9, #8]
 	b _020C4304
@@ -8572,7 +8572,7 @@ _020C4174:
 	bne _020C41D8
 	ldr r0, _020C4880 ; =0x020A9C40
 	mov r1, r4
-	bl FUN_020455a0
+	bl _ZN9CRpgWorld16setAdventureModeEi
 	mov r0, r9
 	mov r2, r4
 	mov r3, r4
@@ -8836,7 +8836,7 @@ _020C456C:
 	beq _020C45A8
 	ldr r0, [r7]
 	mov r1, #0
-	bl FUN_ov0_020ccd8c
+	bl _ZN17C2DAdventureLogic25requestEventMovementResetEi
 	mov r0, r9
 	mov r1, #2
 	mov r2, #1
@@ -9062,7 +9062,7 @@ _020C48B0: .word gGameData
 _020C48B4: .word gSprAnimCtrl
 _020C48B8: .word 0x0000C350
 _020C48BC: .word unk_0209A3E0
-_020C48C0: .word unk_020AA044
+_020C48C0: .word gAdventureMapDisplay
 _020C48C4: .word 0x00001024
 _020C48C8: .word 0x00001023
 _020C48CC: .word 0x00001FFF
@@ -9197,7 +9197,7 @@ _020C4A68:
 	str r2, [sp, #4]
 	ldr r2, [r3, #0x8c]
 	str r2, [sp, #8]
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	mov r5, r0
 	b _020C4AE0
 _020C4AA8:
@@ -9263,7 +9263,7 @@ _020C4B4C:
 	beq _020C4BAC
 	add r1, sp, #0
 	add r0, r4, #0x84
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	cmp r0, #0x2000
 	bgt _020C4C20
 	mov r0, r8
@@ -9478,7 +9478,7 @@ _020C4DD4: ; jump table
 _020C4E84:
 	ldr r0, _020C5000 ; =0x020A9C40
 	mov r1, #0x10
-	bl FUN_020455a0
+	bl _ZN9CRpgWorld16setAdventureModeEi
 	mov r0, #1
 _020C4E94:
 	str r0, [r4, #0xc]
@@ -9494,7 +9494,7 @@ _020C4EB0:
 _020C4EB4:
 	ldr r0, _020C5000 ; =0x020A9C40
 	mov r1, #0x10
-	bl FUN_020455a0
+	bl _ZN9CRpgWorld16setAdventureModeEi
 	mov r0, #2
 	b _020C4E94
 _020C4EC8:
@@ -11309,11 +11309,11 @@ _020C6918:
 	ldrh r3, [sp, #0x70]
 	mov r1, r8
 	mov r2, r6
-	bl FUN_ov131_0214abb4
+	bl _ZN15CSceneDirection18loadAdventureActorEiiiii
 	mov r0, r7
 	mov r1, r8
 	mov r2, r6
-	bl FUN_ov131_0214afd8
+	bl _ZN15CSceneDirection19startAdventureActorEii
 	ldr r1, [r4, #4]
 	mov r0, r7
 	str r1, [sp]
@@ -11325,14 +11325,14 @@ _020C6918:
 	str r6, [sp, #0x14]
 	ldr r3, [r4]
 	mov r2, r6
-	bl FUN_ov131_0214b15c
+	bl _ZN15CSceneDirection18moveAdventureActorEiiilllili
 	ldr r3, [r4, #0x24]
 	mov r0, r7
 	stmia sp, {r3, r6}
 	mov r1, r8
 	mov r2, r6
 	mov r3, r6
-	bl FUN_ov131_0214b75c
+	bl _ZN15CSceneDirection20rotateAdventureActorEiiili
 	ldr r0, [r4, #0x1c]
 	orr r0, r0, #1
 	str r0, [r4, #0x1c]
@@ -11582,7 +11582,7 @@ FUN_ov0_020c6ca8: ; 0x020C6CA8
 _020C6D38:
 	ldr r0, _020C6D5C ; =0x020A9C40
 	mov r1, #7
-	bl FUN_020455a0
+	bl _ZN9CRpgWorld16setAdventureModeEi
 	add sp, sp, #8
 	mov r0, #1
 	ldmfd sp!, {r4, r5, r6, pc}
@@ -12790,7 +12790,7 @@ FUN_ov0_020c7cec: ; 0x020C7CEC
 	addne sp, sp, #0x14
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _020C7DE0 ; =0x020A9C40
-	bl FUN_020463b8
+	bl _ZN9CRpgWorld11getMapIconsEv
 	ldr r5, _020C7DE4 ; =0x0000014A
 	mov r8, r0
 	mov r9, #0
@@ -13682,7 +13682,7 @@ _020C8988:
 	cmp r5, #2
 	blt _020C891C
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020C8994: .word unk_020AA044
+_020C8994: .word gAdventureMapDisplay
 _020C8998: .word gGameData
 	arm_func_end FUN_ov0_020c86bc
 
@@ -13764,7 +13764,7 @@ FUN_ov0_020c8a78: ; 0x020C8A78
 	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r4, r0
 	beq _020C8AFC
-	bl FUN_020543f4
+	bl _ZN8CActor2D9isVisibleEv
 	cmp r0, #0
 	beq _020C8AFC
 	add r0, sp, #4
@@ -13806,7 +13806,7 @@ _020C8B2C:
 	bl FUN_0205545c
 	movs r6, r0
 	beq _020C8BEC
-	bl FUN_020543f4
+	bl _ZN8CActor2D9isVisibleEv
 	cmp r0, #0
 	beq _020C8BEC
 	mov r0, r6
@@ -13876,7 +13876,7 @@ _020C8C28:
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C8C44: .word g2DAdventureLogic
-_020C8C48: .word unk_020AA044
+_020C8C48: .word gAdventureMapDisplay
 	arm_func_end FUN_ov0_020c8a78
 
 	arm_func_start FUN_ov0_020c8c4c
@@ -14221,7 +14221,7 @@ _020C90D0:
 	ldr r1, _020C910C ; =0x0209A200
 	str r0, [r1, #0x10]
 	ldmfd sp!, {r4, r5, r6, pc}
-_020C9104: .word unk_020AA044
+_020C9104: .word gAdventureMapDisplay
 _020C9108: .word ov0_020D5D9C
 _020C910C: .word gSceneArchives
 	arm_func_end FUN_ov0_020c8f24
@@ -14468,7 +14468,7 @@ _020C946C: .word gRpgWorld
 _020C9470: .word 0x04001000
 _020C9474: .word gPlayLoader
 _020C9478: .word gGameData
-_020C947C: .word unk_020AA044
+_020C947C: .word gAdventureMapDisplay
 _020C9480: .word 0x00001023
 	arm_func_end FUN_ov0_020c9110
 
@@ -14615,7 +14615,7 @@ FUN_ov0_020c9604: ; 0x020C9604
 _020C9634:
 	mov r0, r5
 	mov r1, r6
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	add r1, r4, r6, lsl #1
 	strh r0, [r1, #0x40]
 	ldrh r0, [r1, #0x40]
@@ -16810,7 +16810,7 @@ _020CB51C:
 	cmp r0, #0
 	beq _020CB5CC
 	mov r0, r4
-	bl FUN_020543f4
+	bl _ZN8CActor2D9isVisibleEv
 	cmp r0, #0
 	cmpne r9, r4
 	beq _020CB5CC
@@ -16825,7 +16825,7 @@ _020CB51C:
 	bl VEC_Subtract
 	mov r0, r7
 	add r1, r4, #0x84
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	ldr r2, [r9, #0x9c]
 	ldr r1, [r4, #0x9c]
 	add r1, r2, r1
@@ -16833,7 +16833,7 @@ _020CB51C:
 	bge _020CB5CC
 	mov r0, r8
 	add r1, r4, #0x84
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	ldr r2, [r9, #0x9c]
 	ldr r1, [r4, #0x9c]
 	add r1, r2, r1
@@ -16964,7 +16964,7 @@ FUN_ov0_020cb720: ; 0x020CB720
 	mov r7, r0
 	add r0, r6, #0x84
 	add r1, r6, #0x40
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	mov r0, #0xa
 	bl _ZN6Random5RandBEm
 	ldr r1, [r6, #0x50]
@@ -17075,7 +17075,7 @@ _020CB8A8:
 	str r3, [r6, #0x38]
 	strb r2, [r6, #0x2d]
 	strh r5, [r6, #0x2e]
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	sub r1, r0, #0x11
 	ldr r2, _020CB90C ; =0x78787879
 	mov r0, r1, lsr #0x1f
@@ -17102,7 +17102,7 @@ FUN_ov0_020cb910: ; 0x020CB910
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
 	ldr r1, [r5, #0x5c]
 	add r0, r6, #0x28
-	bl FUN_02054854
+	bl _ZN15SPartyActorList13registerActorEi
 	cmp r0, #0
 	addle sp, sp, #0xc
 	ldmlefd sp!, {r3, r4, r5, r6, pc}
@@ -17120,7 +17120,7 @@ FUN_ov0_020cb910: ; 0x020CB910
 	sub r2, r0, r2
 	add r0, r5, #0x84
 	str r2, [sp, #8]
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	sub r0, r0, #0x11
 	cmp r0, #0x800
 	movge r0, #3
@@ -17163,7 +17163,7 @@ FUN_ov0_020cb9c0: ; 0x020CB9C0
 	str r2, [sp, #0x20]
 	ldr r2, [r9, #0x38]
 	str r2, [sp, #0x24]
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	sub r4, r0, #0x11
 	add r1, r10, #0x1000
 	ldr r2, [r9, #0xa0]
@@ -17279,7 +17279,7 @@ _020CBBB0:
 	beq _020CBBD0
 	add r1, sp, #0x10
 	add r0, r9, #0x84
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	mov r4, r0
 _020CBBD0:
 	ldr r2, [r9, #0x84]
@@ -17346,7 +17346,7 @@ FUN_ov0_020cbc84: ; 0x020CBC84
 	stmia r3, {r0, r1, r2}
 	mov r1, r3
 	add r0, r6, #0x84
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	sub r4, r0, #0x11
 	add r1, r7, #0x1000
 	cmp r4, #0x11
@@ -17394,7 +17394,7 @@ FUN_ov0_020cbc84: ; 0x020CBC84
 	beq _020CBD80
 	mov r1, r5
 	add r0, r6, #0x84
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	mov r5, r0
 _020CBD80:
 	ldr r2, [r6, #0x84]
@@ -17456,7 +17456,7 @@ FUN_ov0_020cbe1c: ; 0x020CBE1C
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r1, [r7, #0x5c]
 	add r0, r8, #0x28
-	bl FUN_02054854
+	bl _ZN15SPartyActorList13registerActorEi
 	cmp r0, #0
 	addle sp, sp, #0x28
 	movle r0, #1
@@ -17475,7 +17475,7 @@ FUN_ov0_020cbe1c: ; 0x020CBE1C
 	sub r2, r0, r2
 	add r0, r7, #0x84
 	str r2, [sp, #0x24]
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	ldr r1, [sp, #0x1c]
 	sub r4, r0, #0x11
 	cmp r1, #0
@@ -17525,7 +17525,7 @@ _020CBECC:
 	beq _020CBF64
 	mov r1, r9
 	add r0, r7, #0x84
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	mov r4, r0
 _020CBF64:
 	ldr r2, [r7, #0x84]
@@ -18175,7 +18175,7 @@ _020CC8A4:
 	cmp r0, #0
 	beq _020CC8FC
 	mov r0, r4
-	bl FUN_020543f4
+	bl _ZN8CActor2D9isVisibleEv
 	cmp r0, #0
 	ldrne r0, [r8, #0x8f8]
 	cmpne r0, #0
@@ -18232,7 +18232,7 @@ _020CC964:
 	cmp r0, #0
 	beq _020CC9CC
 	mov r0, r5
-	bl FUN_020543f4
+	bl _ZN8CActor2D9isVisibleEv
 	cmp r0, #0
 	cmpne r5, r4
 	beq _020CC9CC
@@ -18248,7 +18248,7 @@ _020CC964:
 	bne _020CC9CC
 	add r0, r4, #0x84
 	add r1, r5, #0x84
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	cmp r0, r8
 	movle r8, r0
 	movle r6, r5
@@ -18288,7 +18288,7 @@ _020CCA2C:
 	cmp r0, #0
 	beq _020CCAA8
 	mov r0, r5
-	bl FUN_020543f4
+	bl _ZN8CActor2D9isVisibleEv
 	cmp r0, #0
 	cmpne r5, r4
 	beq _020CCAA8
@@ -18304,7 +18304,7 @@ _020CCA2C:
 	bne _020CCAA8
 	add r0, r4, #0x84
 	add r1, r5, #0x84
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	cmp r0, r9
 	bgt _020CCAA8
 	cmp r8, r7
@@ -18467,8 +18467,8 @@ FUN_ov0_020ccc60: ; 0x020CCC60
 	bx lr
 	arm_func_end FUN_ov0_020ccc60
 
-	arm_func_start FUN_ov0_020ccc70
-FUN_ov0_020ccc70: ; 0x020CCC70
+	arm_func_start _ZN17C2DAdventureLogic19updateEventMovementEv
+_ZN17C2DAdventureLogic19updateEventMovementEv: ; 0x020CCC70
 	add r1, r0, #0x1900
 	ldrsh r12, [r1, #0x10]
 	ldrsh r3, [r1, #0xc]
@@ -18507,10 +18507,10 @@ _020CCCE0:
 	strleh r1, [r0, #0xe]
 	strgth r2, [r0, #0xe]
 	bx lr
-	arm_func_end FUN_ov0_020ccc70
+	arm_func_end _ZN17C2DAdventureLogic19updateEventMovementEv
 
-	arm_func_start FUN_ov0_020cccfc
-FUN_ov0_020cccfc: ; 0x020CCCFC
+	arm_func_start _ZN17C2DAdventureLogic23isEventMovementCompleteEv
+_ZN17C2DAdventureLogic23isEventMovementCompleteEv: ; 0x020CCCFC
 	add r0, r0, #0x1900
 	ldrsh r2, [r0, #0xa]
 	ldrsh r1, [r0, #0xe]
@@ -18521,20 +18521,20 @@ FUN_ov0_020cccfc: ; 0x020CCCFC
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	arm_func_end FUN_ov0_020cccfc
+	arm_func_end _ZN17C2DAdventureLogic23isEventMovementCompleteEv
 
-	arm_func_start FUN_ov0_020ccd24
-FUN_ov0_020ccd24: ; 0x020CCD24
+	arm_func_start _ZN17C2DAdventureLogic19finishEventMovementEv
+_ZN17C2DAdventureLogic19finishEventMovementEv: ; 0x020CCD24
 	ldr r2, _020CCD40 ; =g2DAdventureLogic
 	add r0, r0, #0x1000
 	mov r1, #0
 	strb r1, [r0, #0x912]
 	ldr r0, [r2]
-	ldr r12, _020CCD44 ; =FUN_ov0_020ccd74
+	ldr r12, _020CCD44 ; =_ZN17C2DAdventureLogic20setEventMovementLockEi
 	bx r12
 _020CCD40: .word g2DAdventureLogic
-_020CCD44: .word FUN_ov0_020ccd74
-	arm_func_end FUN_ov0_020ccd24
+_020CCD44: .word _ZN17C2DAdventureLogic20setEventMovementLockEi
+	arm_func_end _ZN17C2DAdventureLogic19finishEventMovementEv
 
 	arm_func_start FUN_ov0_020ccd48
 FUN_ov0_020ccd48: ; 0x020CCD48
@@ -18559,12 +18559,12 @@ FUN_ov0_020ccd60: ; 0x020CCD60
 	bx lr
 	arm_func_end FUN_ov0_020ccd60
 
-	arm_func_start FUN_ov0_020ccd74
-FUN_ov0_020ccd74: ; 0x020CCD74
+	arm_func_start _ZN17C2DAdventureLogic20setEventMovementLockEi
+_ZN17C2DAdventureLogic20setEventMovementLockEi: ; 0x020CCD74
 	add r0, r0, #0x1000
 	strb r1, [r0, #0x913]
 	bx lr
-	arm_func_end FUN_ov0_020ccd74
+	arm_func_end _ZN17C2DAdventureLogic20setEventMovementLockEi
 
 	arm_func_start FUN_ov0_020ccd80
 FUN_ov0_020ccd80: ; 0x020CCD80
@@ -18573,12 +18573,12 @@ FUN_ov0_020ccd80: ; 0x020CCD80
 	bx lr
 	arm_func_end FUN_ov0_020ccd80
 
-	arm_func_start FUN_ov0_020ccd8c
-FUN_ov0_020ccd8c: ; 0x020CCD8C
+	arm_func_start _ZN17C2DAdventureLogic25requestEventMovementResetEi
+_ZN17C2DAdventureLogic25requestEventMovementResetEi: ; 0x020CCD8C
 	add r0, r0, #0x1000
 	strb r1, [r0, #0x916]
 	bx lr
-	arm_func_end FUN_ov0_020ccd8c
+	arm_func_end _ZN17C2DAdventureLogic25requestEventMovementResetEi
 
 	arm_func_start FUN_ov0_020ccd98
 FUN_ov0_020ccd98: ; 0x020CCD98
@@ -18587,12 +18587,12 @@ FUN_ov0_020ccd98: ; 0x020CCD98
 	bx lr
 	arm_func_end FUN_ov0_020ccd98
 
-	arm_func_start FUN_ov0_020ccda4
-FUN_ov0_020ccda4: ; 0x020CCDA4
+	arm_func_start _ZN17C2DAdventureLogic24getLeaderTransitionIndexEv
+_ZN17C2DAdventureLogic24getLeaderTransitionIndexEv: ; 0x020CCDA4
 	add r0, r0, #0x1000
 	ldrb r0, [r0, #0x917]
 	bx lr
-	arm_func_end FUN_ov0_020ccda4
+	arm_func_end _ZN17C2DAdventureLogic24getLeaderTransitionIndexEv
 
 	arm_func_start FUN_ov0_020ccdb0
 FUN_ov0_020ccdb0: ; 0x020CCDB0
@@ -18601,8 +18601,8 @@ FUN_ov0_020ccdb0: ; 0x020CCDB0
 	bx lr
 	arm_func_end FUN_ov0_020ccdb0
 
-	arm_func_start FUN_ov0_020ccdbc
-FUN_ov0_020ccdbc: ; 0x020CCDBC
+	arm_func_start _ZN17C2DAdventureLogic21startLeaderTransitionEP17SLeaderTransition
+_ZN17C2DAdventureLogic21startLeaderTransitionEP17SLeaderTransition: ; 0x020CCDBC
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x68
 	mov r4, #0
@@ -18610,7 +18610,7 @@ FUN_ov0_020ccdbc: ; 0x020CCDBC
 	ldr r0, _020CD0E0 ; =gLogicThink
 	mov r1, r4
 	mov r2, #1
-	bl FUN_0204de70
+	bl _ZN11CLogicThink14getPartyUnitNoEii
 	ldr r1, _020CD0E4 ; =g2DAdventureLogic
 	mov r6, r0
 	ldr r0, [r1]
@@ -18810,7 +18810,7 @@ _020CD068:
 _020CD0E0: .word gLogicThink
 _020CD0E4: .word g2DAdventureLogic
 _020CD0E8: .word 0x0B60B60B
-	arm_func_end FUN_ov0_020ccdbc
+	arm_func_end _ZN17C2DAdventureLogic21startLeaderTransitionEP17SLeaderTransition
 
 	arm_func_start _ZN17C2DAdventureLogic14setRouteCursorEi
 _ZN17C2DAdventureLogic14setRouteCursorEi: ; 0x020CD0EC
@@ -18840,8 +18840,8 @@ _ZN17C2DAdventureLogic19skipRouteExitResultEv: ; 0x020CD110
 	bx lr
 	arm_func_end _ZN17C2DAdventureLogic19skipRouteExitResultEv
 
-	arm_func_start FUN_ov0_020cd11c
-FUN_ov0_020cd11c: ; 0x020CD11C
+	arm_func_start _ZN17C2DAdventureLogic22updateLeaderTransitionEv
+_ZN17C2DAdventureLogic22updateLeaderTransitionEv: ; 0x020CD11C
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r6, _020CD19C ; =gLogicThink
 	mov r8, r0
@@ -18852,7 +18852,7 @@ _020CD134:
 	mov r0, r6
 	mov r1, r5
 	mov r2, r7
-	bl FUN_0204de70
+	bl _ZN11CLogicThink14getPartyUnitNoEii
 	mov r1, r0
 	mov r0, r8
 	mov r2, r5
@@ -18877,14 +18877,14 @@ _020CD17C:
 	strneb r1, [r0, #0x2d]
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020CD19C: .word gLogicThink
-	arm_func_end FUN_ov0_020cd11c
+	arm_func_end _ZN17C2DAdventureLogic22updateLeaderTransitionEv
 
-	arm_func_start FUN_ov0_020cd1a0
-FUN_ov0_020cd1a0: ; 0x020CD1A0
+	arm_func_start _ZN17C2DAdventureLogic13setWarpOptionEi
+_ZN17C2DAdventureLogic13setWarpOptionEi: ; 0x020CD1A0
 	add r0, r0, #0x1000
 	strb r1, [r0, #0x91d]
 	bx lr
-	arm_func_end FUN_ov0_020cd1a0
+	arm_func_end _ZN17C2DAdventureLogic13setWarpOptionEi
 
 	arm_func_start FUN_ov0_020cd1ac
 FUN_ov0_020cd1ac: ; 0x020CD1AC

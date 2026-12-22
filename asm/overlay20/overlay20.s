@@ -4720,7 +4720,7 @@ FUN_ov20_0211e118: ; 0x0211E118
 	movgt r0, #0x63
 	strgt r0, [r4, #0xb0]
 	add r0, r4, #0x394
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldr r0, _0211E298 ; =0x0209A11C
 	mov r1, #0x10
 	ldr r0, [r0]
@@ -5019,7 +5019,7 @@ FUN_ov20_0211e5a0: ; 0x0211E5A0
 	ldr r0, [r1]
 	bl _ZN8CUnitMan8finalizeEv
 	ldr r0, _0211E624 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	mov r2, #0x4000000
 	ldr r0, [r2]
 	ldr r1, [r4, #0x330]

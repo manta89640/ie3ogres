@@ -8,8 +8,8 @@ function 1, 0x2000 {
     }
     if eq(and(G61, 2), 2) {
         op_3070 "■MAPINIT_MINIMAP" &
-        op_4037 1, "mr10b03_mn", "北海道街中", 142, 114, 6.169921875, 6.739990234375, 1
-        op_40bb 0
+        set_minimap 1, "mr10b03_mn", "北海道街中", 142, 114, 6.169921875, 6.739990234375, 1
+        set_map_tracking 0
         if lt(G61, 4) {
             return 0
         }
@@ -17,23 +17,23 @@ function 1, 0x2000 {
     if eq(and(G61, 4), 4) {
         op_3070 "■MAPINIT_ENCTABLE" &
         if le(11200, G5) {
-            op_4064 47
-            op_4065 1
+            load_encounter_table 47
+            enable_random_encounters 1
         }
         else 2 {
-            op_4064 0
-            op_4065 0
+            load_encounter_table 0
+            enable_random_encounters 0
         }
-        op_407d 1
+        set_map_encounter_option 1
         if lt(G61, 8) {
             return 0
         }
     }
     if eq(and(G61, 8), 8) {
         op_3070 "■MAPINIT_CAMERA" &
-        op_40bc 0
-        op_40bf 0
-        op_4094 -45.0
+        set_map_camera_control 0
+        set_map_camera_mode 0
+        set_map_camera_angle -45.0
         op_3063 2, -45.0, 0.0, 0.0, 0, 0.0
         if lt(G61, 16) {
             return 0
@@ -44,10 +44,10 @@ function 1, 0x2000 {
         op_303c 11, "mo", 1507, current_map_name()
         op_303e 11, 14.300048828125, 0.199951171875, 4.47998046875
         op_3040 11, 0.0, -90.0, 0.0
-        op_3099 1, 57, 21
-        op_3099 2, 132, 176
-        op_3099 3, 144, 10
-        op_3099 6, 224, 138
+        add_map_icon 1, 57, 21
+        add_map_icon 2, 132, 176
+        add_map_icon 3, 144, 10
+        add_map_icon 6, 224, 138
         if lt(G61, 32) {
             return 0
         }

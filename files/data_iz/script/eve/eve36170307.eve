@@ -1,7 +1,7 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"{昔|むかし}のことを{忘|わす}れたら\nブログを{見|み}て　{思|おも}い{出|だ}そう！", "", "", "", "", ""
     show_message @"…はて　ブログとは\nなんじゃったかのう…。"
     close_message
-    op_305c 1703, 7, -135.0
+    set_actor_angle 1703, 7, -135.0
 }

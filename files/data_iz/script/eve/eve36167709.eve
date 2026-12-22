@@ -1,11 +1,11 @@
 function 1, 0x2000 {
     if and(le(41700, G5), lt(G5, 50000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパンじゃない！\nきゃーっ　こんなところで\n{会|あ}えるなんてえ♪", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{空港|くうこう}には　{出会|であ}いと{別|わか}れ\nたくさんのドラマがあるの…。\nキミにも　そんな{経験|けいけん}はない？", "", "", "", ""
         close_message
     }

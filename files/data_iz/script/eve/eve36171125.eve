@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"{何|なに}を{言|い}ってるんだよ！\nけっきょく６{試合中|しあいちゅう}　５つが\n{観|み}られなかったじゃんかあ…。", "", "", "", ""
     show_message @"…でも　パパといっしょの{旅行|りょこう}\nけっこう{楽|たの}しかったよ。\nありがとう　パパ！", "", ""
     close_message

@@ -101,7 +101,7 @@
 .public MIi_CpuClear16
 .public FUN_ov131_0213ade0
 .public gUtilLogic
-.public FUN_ov16_020edeb4
+.public _ZN11CLogicThink12getItemCountEi
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public _0211E64C

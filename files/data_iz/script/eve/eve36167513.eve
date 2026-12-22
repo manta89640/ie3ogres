@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"{今度|こんど}　{日本|にっぽん}の{沖縄|おきなわ}へ\nバカンスに{行|い}くんデース♪", "", "", "", ""
     show_message @"…でも　フェリーのチケットを\nエントランスエリアのどこかで\n{落|お}としちゃいマシタ！　オーマイガッ！", ""
     close_message

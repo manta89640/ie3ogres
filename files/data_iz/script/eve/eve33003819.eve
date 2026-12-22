@@ -1,5 +1,5 @@
 function 1, 0x2000, 1, 2 {
-    set &F2, add(35040000, op_40d9(L2))
+    set &F2, add(35040000, map_number(L2))
     if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(current_map_name()))
+    set &F2, add(35020000, map_number(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -54,18 +54,18 @@ function 7, 0x2006, 8, 9, 10, 11, 12 {
     }
     fade_out 0
     set &G40, L12
-    op_407c L8, L10
-    op_4058 0
+    set_pending_join_unit L8, L10
+    set_adventure_mode 0
     op_307e 6
     set &G40, 0
     if eq(L12, 1) {
         op_40d1 L8, 1
     }
     if ne(party_status(L8), 0) {
-        op_3058 L8, L9, 479
+        load_adventure_actor L8, L9, 479
     }
     if or(and(eq(L9, 0), not(has_companion(L8))), ne(L9, 0)) {
-        op_3059 L8, L9
+        remove_adventure_actor L8, L9
     }
 }
 function 8, 0x2007, 8, 11, 12 {
@@ -74,17 +74,17 @@ function 8, 0x2007, 8, 11, 12 {
     }
     fade_out 0
     set &G40, L12
-    op_4058 0
+    set_adventure_mode 0
     op_307e 29
     set &G40, 0
     if eq(L12, 1) {
         op_40d1 L8, 1
     }
     if ne(party_status(op_410a()), 0) {
-        op_3058 L8, 0, 479
+        load_adventure_actor L8, 0, 479
     }
     if not(has_companion(L8)) {
-        op_3059 L8, 0
+        remove_adventure_actor L8, 0
     }
 }
 function 9, 0x2008 {
@@ -96,10 +96,10 @@ function 10, 0x2009 {
     set &G14, 1
     if ne(party_status(G15), 0) {
         if eq(unit_school(G15), 1) {
-            op_4092 1, G15
+            add_unit_notice 1, G15
         }
         else 2 {
-            op_4092 2, G15
+            add_unit_notice 2, G15
         }
     }
     set &G15, 0
@@ -107,7 +107,7 @@ function 10, 0x2009 {
     set &G58, 0
     set &G45, 0
     set &G36, 1
-    unload_event op_40ca(10)
+    unload_event script_file_code(10)
 }
 function 11, 0x200A, 13, 14, 15 {
     set &G10, 6
@@ -115,7 +115,7 @@ function 11, 0x200A, 13, 14, 15 {
     set &G36, 0
     apply_match_record L13
     override_match_settings 0, L14, L15
-    op_40a4 G15
+    set_scout_battle_unit G15
     queue_game_mode 2
     op_3070 "■ ScoutBattle ■games=%3d■team=%3d■rule=%2d", L13, L14, L15
 }
@@ -160,40 +160,40 @@ function 14, 0x200D {
         }
     }
     wait 5
-    op_4037 0
+    set_minimap 0
     wait 5
     fade_out 0, 10
     free_effect 0
 }
 function 15, 0x200E {
-    open_unit_message 1, op_4015(), 0, 2
+    open_unit_message 1, interaction_unit(), 0, 2
     show_message @"なんだ　あんたたちか。\nで？　{何|なん}の{用|よう}だ？", "", ""
     show_message @"あん？　オレを{仲間|なかま}にしたいって？", "" &
     show_yes_no_choice
 }
 function 16, 0x200F {
-    open_unit_message 1, op_4015(), 0, 2
+    open_unit_message 1, interaction_unit(), 0, 2
     show_message @"じゃあ　ここでオレを{倒|たお}してみな。\nもし{勝|か}てたら　{仲間|なかま}になってやるさ。", "", "", ""
     close_message
 }
 function 17, 0x2010 {
-    open_unit_message 1, op_4015(), 0, 2
+    open_unit_message 1, interaction_unit(), 0, 2
     show_message @"…あれ　オレの{聞|き}き{間違|まちが}いか？", "", ""
     close_message
 }
 function 18, 0x2011 {
-    open_unit_message 1, op_4015(), 0, 2
+    open_unit_message 1, interaction_unit(), 0, 2
     show_message @"あんたたち　また{来|き}たのかい？\nで？　{何|なん}の{用|よう}だ？", "", "", ""
     show_message @"ああ？　オレを{仲間|なかま}にしたいって？", "" &
     show_yes_no_choice
 }
 function 19, 0x2012 {
-    open_unit_message 1, op_4015(), 0, 2
+    open_unit_message 1, interaction_unit(), 0, 2
     show_message @"…{参|まい}った！　おまえたちって{強|つよ}いな。\n{分|わ}かった　オレも{一緒|いっしょ}に{行|い}くよ！", "", "", "", "", ""
     close_message
 }
 function 20, 0x2013 {
-    open_unit_message 1, op_4015(), 0, 2
+    open_unit_message 1, interaction_unit(), 0, 2
     show_message @"オレの{勝|か}ちだな！\n{残念|ざんねん}だけど　{仲間|なかま}にはならないぜ。\nそれじゃあな。", "", "", ""[12]
     close_message
 }
@@ -207,7 +207,7 @@ guard not(and(G58, 1)) {
     close_message
 }
 function 22, 0x1028
-guard eq(op_401d(), 1), eq(G14, 3) {
+guard eq(interaction_code(), 1), eq(G14, 3) {
     op_200b party_actor_unit(0)
     open_unit_message 1, 0, 0, 2
     show_message @"はいはい　もしもし！\nあっ　イナズマジャパンですね！"
@@ -217,17 +217,17 @@ guard eq(op_401d(), 1), eq(G14, 3) {
 }
 function 23, 0x1017
 guard streq(current_map_name(), "mr02b08") {
-    op_3058 G15, 5
-    op_305a G15, 5, 26.68994140625, 0.2099609375, -14.1298828125
-    op_305c G15, 5, 90.0
+    load_adventure_actor G15, 5
+    place_adventure_actor G15, 5, 26.68994140625, 0.2099609375, -14.1298828125
+    set_actor_angle G15, 5, 90.0
 }
 function 24, 0x1014
-guard eq(op_4015(), G15), eq(op_405f(), 5), not(and(G58, 4)) {
+guard eq(interaction_unit(), G15), eq(interaction_instance(), 5), not(and(G58, 4)) {
     op_200e
     if first_choice_selected() {
         op_200f
         op_200d
-        op_4058 4
+        set_adventure_mode 4
         op_200a 333, 182, 23
     }
     else 1 {
@@ -235,12 +235,12 @@ guard eq(op_4015(), G15), eq(op_405f(), 5), not(and(G58, 4)) {
     }
 }
 function 25, 0x1014
-guard eq(op_4015(), G15), eq(op_405f(), 5), and(G58, 4) {
+guard eq(interaction_unit(), G15), eq(interaction_instance(), 5), and(G58, 4) {
     op_2011
     if first_choice_selected() {
         op_200f
         op_200d
-        op_4058 4
+        set_adventure_mode 4
         op_200a 333, 182, 23
     }
     else 1 {
@@ -251,7 +251,7 @@ function 26, 0x1013
 guard eq(G10, 6) {
     op_2000 33, current_map_name()
     if eq(G9, 1) {
-        op_4037 1
+        set_minimap 1
         fade_in 0
         op_2012
         stop_bgm 0, 0, 500
@@ -262,7 +262,7 @@ guard eq(G10, 6) {
     }
     else 1 {
         set &G58, or(G58, 4)
-        op_4037 1
+        set_minimap 1
         fade_in 0
         op_2013
     }

@@ -99,7 +99,7 @@
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _ZN11C3DGameChar10closeFilesEv
 .public FUN_0205a5f4
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public g3DGameChar
 .public gUnitMan
 .public _ZdlPv

@@ -10,7 +10,7 @@
 .public _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 .public _ZN4Unit11getSaveDataEv
 .public _ZN11CLogicThink23copyLogicRecordToBufferEPvm
-.public FUN_0204e79c
+.public _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 .public FUN_02050ce0
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv

@@ -28,7 +28,7 @@
 .public unk_020A11DC
 .public FUN_ov131_02142694
 .public FUN_ov131_02140f30
-.public FUN_02045b74
+.public _ZN9CRpgWorld12addMapNoticeEii
 .public MI_CpuCopy8
 .public gUtilLogic
 .public gRpgWorld

@@ -97,7 +97,7 @@
 .public FUN_ov16_020f7be0
 .public _ZN11CCameraCtrl16getCurrentCameraEv
 .public _ZN8CUnitMan4initEt
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public gConfig
 .public g3DDevice
 .public g3DGameChar

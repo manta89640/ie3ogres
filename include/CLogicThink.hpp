@@ -126,6 +126,9 @@ struct SCompanionRoster {
     u8 positions[4];
     u8 reservedTail[2];
 
+    int findFreeSlot();
+    u16 getSlotUnit(int slot);
+    void assignCompanion(int slot, u16 unitNo, BOOL update);
     BOOL isPositionFree(int position);
     int findCompanionSlot(u16 unitNo);
     void setCompanionPosition(int slot, int position, BOOL unused);
@@ -264,6 +267,17 @@ public:
     STeamRoster *getTeamRoster(int teamIdx);
     /* 0x0207249c */ st_team_info *getTeamInfo(int teamIdx);
     /* 0x020724b8 */ void updateKeys(u16 pressed, u16 held);
+    int getItemCount(int itemId);
+    int removeItem(int itemId, int count, BOOL force);
+    int getPartyMemberLimit();
+    void setSearchLevel(int level);
+    static void SetFieldUsable(st_save_user *user, int field, BOOL usable);
+    static void SetChapterNo(st_save_user *user, u8 chapter);
+    int getMapNumber(const char *map);
+    void setScoutBattleUnit(u16 unitNo);
+    void addCompanionUnit(u16 unitNo, int slot);
+    void refreshUnitStats(Unit *unit, BOOL update, int mode, int flags, int limit);
+    int getPartyUnitNo(int team, int position);
     u32 getMoney(void);
     u32 getFriendshipPoints(void);
     int getTeamAverageLevel(int teamIdx);
@@ -362,7 +376,7 @@ public:
     u8 suppressTrapResultFlag;
     u8 consumeTpFlag;
     u8 ignoreMinPlayersFlag;
-    u8 logicStateMidB;
+    u8 useCompanionLineup;
     u8 shootChainCutsceneFlag;
     u8 logicStateTailA[4];
     u8 formationReadyFlag;

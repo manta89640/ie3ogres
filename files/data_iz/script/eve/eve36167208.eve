@@ -1,65 +1,65 @@
 function 1, 0x2000 {
     if and(le(81150, G5), lt(G5, 90000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イギリス{代表|だいひょう}は　{全力|ぜんりょく}を\n{出|だ}し{切|き}ってがんばったんだもの…。\nしかたないわよね。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(90000, G5), lt(G5, 90500)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イギリス{代表|だいひょう}は　{全力|ぜんりょく}を\n{出|だ}し{切|き}ってがんばったんだもの…。\nしかたないわよね。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(90500, G5), lt(G5, 91700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イギリス{代表|だいひょう}は　{全力|ぜんりょく}を\n{出|だ}し{切|き}ってがんばったんだもの…。\nしかたないわよね。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(91700, G5), lt(G5, 100000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イギリス{代表|だいひょう}は　{全力|ぜんりょく}を\n{出|だ}し{切|き}ってがんばったんだもの…。\nしかたないわよね。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(100000, G5), lt(G5, 100900)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イギリス{代表|だいひょう}は　{全力|ぜんりょく}を\n{出|だ}し{切|き}ってがんばったんだもの…。\nしかたないわよね。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(100900, G5), lt(G5, 101500)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イギリス{代表|だいひょう}は　{全力|ぜんりょく}を\n{出|だ}し{切|き}ってがんばったんだもの…。\nしかたないわよね。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(101500, G5), lt(G5, 110000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イギリス{代表|だいひょう}は　{全力|ぜんりょく}を\n{出|だ}し{切|き}ってがんばったんだもの…。\nしかたないわよね。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 110600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イギリス{代表|だいひょう}は　{全力|ぜんりょく}を\n{出|だ}し{切|き}ってがんばったんだもの…。\nしかたないわよね。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イギリス{代表|だいひょう}は　{全力|ぜんりょく}を\n{出|だ}し{切|き}ってがんばったんだもの…。\nしかたないわよね。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イギリス{代表|だいひょう}は　{全力|ぜんりょく}を\n{出|だ}し{切|き}ってがんばったんだもの…。\nしかたないわよね。", "", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ナイツオブクィーンのキャプテンの\nエドガーさまって\nとってもすてきな{方|かた}なの！", ""
         show_message @"プロチームが{注目|ちゅうもく}するくらい\nすごい{選手|せんしゅ}だし\nあれこそ　まさに{英国|えいこく}{紳士|しんし}よね！", "", "", "", ""
         close_message

@@ -169,7 +169,7 @@ _020297C8:
 	mov r0, r4
 	bl FUN_ov16_020f069c
 	mov r0, r4
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020299D0: .word gGameData
 _020299D4: .word 0x0000124C

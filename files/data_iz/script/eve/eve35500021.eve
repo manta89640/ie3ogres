@@ -12,7 +12,7 @@ function 1, 0x2000 {
         show_message @"おや…？\nどこかの{対戦|たいせん}ルートに\n{変化|へんか}があったみたいだ！", "", ""
         close_message
         resume_bgm 0, 0, 500
-        op_40a5 51, 1
+        remove_item 51, 1
         set &G62, or(G62, 256)
     }
     else 1 {

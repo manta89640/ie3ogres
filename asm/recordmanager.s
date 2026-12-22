@@ -2768,7 +2768,7 @@ _02062554:
 _02062648:
 	ldr r1, [r6, r8, lsl #2]
 	ldr r0, [r7]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	add r1, r4, r8, lsl #1
 	ldrh r0, [r0, #0x20]
 	add r8, r8, #1
@@ -2797,10 +2797,10 @@ _020626B0: .word unk_020A11DC
 _020626B4: .word unk_020A1278
 _020626B8: .word unk_020A1240
 _020626BC: .word gTaisenRouteProgress
-_020626C0: .word unk_020A1540
+_020626C0: .word gStorySceneProgress
 _020626C4: .word unk_020A1612
 _020626C8: .word gRouteTeamState
-_020626CC: .word unk_020A1664
+_020626CC: .word gRecruitmentCandidates
 _020626D0: .word unk_020A17A8
 _020626D4: .word gRpgWorld
 _020626D8: .word gPlayLoader
@@ -3399,10 +3399,10 @@ _02062F48: .word unk_020A11DC
 _02062F4C: .word unk_020A1278
 _02062F50: .word unk_020A1240
 _02062F54: .word gTaisenRouteProgress
-_02062F58: .word unk_020A1540
+_02062F58: .word gStorySceneProgress
 _02062F5C: .word unk_020A1612
 _02062F60: .word gRouteTeamState
-_02062F64: .word unk_020A1664
+_02062F64: .word gRecruitmentCandidates
 _02062F68: .word unk_020A17A8
 _02062F6C: .word gRouteMatchState
 _02062F70: .word unk_020A17C1

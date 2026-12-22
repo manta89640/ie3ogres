@@ -24,7 +24,7 @@ FUN_ov90_02119f00: ; 0x02119F00
 	ldr r1, [r1, #0x44]
 	blx r1
 	ldr r0, _0211A020 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	bl _Z21ResetMainGraphicsModev
 	mov r0, #0xc
 	bl _Z21SetupMainGraphicsModei
@@ -305,7 +305,7 @@ _0211A2C8:
 	str r2, [r1, #0x24]
 	mov r1, r7, lsl #1
 	ldrh r1, [r6, r1]
-	bl FUN_ov16_020edeb4
+	bl _ZN11CLogicThink12getItemCountEi
 	ldr r2, [r10, #0x34]
 	mov r1, r7, lsl #1
 	add r2, r2, r9
@@ -2882,7 +2882,7 @@ _0211C6D4:
 	bne _0211C700
 	mov r0, r4
 	mov r1, r5
-	bl FUN_ov16_020edeb4
+	bl _ZN11CLogicThink12getItemCountEi
 	ldr r1, [r10, #0x34]
 	mla r1, r8, r6, r1
 	str r0, [r1, #0x20]

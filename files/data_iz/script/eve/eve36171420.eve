@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"オレたち　{今|いま}からサッカーするんだ。\n{次|つぎ}の{試合|しあい}でも\nシュートを{決|き}めてみせるぞ！", "", "", "", ""
     close_message
 }

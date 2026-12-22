@@ -2837,7 +2837,7 @@ _01FFAD00:
 	bl FUN_020732d0
 	mov r0, r8
 	mov r1, r7
-	bl FUN_020737d8
+	bl _ZN11CLogicThink18setScoutBattleUnitEt
 	strb r7, [r8, #0x88c]
 	str r7, [r5, #0x270]
 	str r7, [r5, #0x274]

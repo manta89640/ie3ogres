@@ -22,7 +22,7 @@
 .public _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 .public _ZN8CUnitMan7hasUnitEti
 .public _ZN8CUnitMan4initEt
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public _ZN8CUnitMan7addUnitEsiti
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData

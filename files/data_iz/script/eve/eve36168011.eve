@@ -1,6 +1,6 @@
 function 1, 0x2000 {
     if and(le(60000, G5), lt(G5, 60600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ようこそ　{伝統|でんとう}と{気品|きひん}あふれる\nイギリス{街|がい}へ。", "", "", ""
         show_message @"ここは{噴水|ふんすい}{広場|ひろば}となっており\n{北|きた}には　バーもそなえた\nムードあふれる　お{店|みせ}もございます。", "", "", "", ""
         show_message @"…{次|つぎ}は{負|ま}けませんよ！\nイナズマジャパン！！", "", ""
@@ -8,14 +8,14 @@ function 1, 0x2000 {
     }
     else 1
     if and(le(60600, G5), lt(G5, 60700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ようこそ　{伝統|でんとう}と{気品|きひん}あふれる\nイギリス{街|がい}へ。", "", "", ""
         show_message @"ここは{噴水|ふんすい}{広場|ひろば}となっており\n{北|きた}には　バーもそなえた\nムードあふれる　お{店|みせ}もございます。", "", "", "", ""
         show_message @"…{次|つぎ}は{負|ま}けませんよ！\nイナズマジャパン！！", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ようこそ　{伝統|でんとう}と{気品|きひん}あふれる\nイギリス{街|がい}へ。", "", "", ""
         show_message @"ここは{噴水|ふんすい}{広場|ひろば}となっており\n{北|きた}には　バーもそなえた\nムードあふれる　お{店|みせ}もございます。", "", "", "", ""
         show_message @"どうぞ　ごゆっくりと\nお{過|す}ごしください。", ""

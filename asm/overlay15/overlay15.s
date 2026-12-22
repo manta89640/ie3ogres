@@ -939,7 +939,7 @@ _020DFF90:
 	ldrh r2, [r8, r0]
 	mov r0, r4
 	mov r1, r11
-	bl FUN_02045b74
+	bl _ZN9CRpgWorld12addMapNoticeEii
 _020DFFB4:
 	add r9, r9, #1
 _020DFFB8:
@@ -966,7 +966,7 @@ _020DFFF4:
 	ldr r0, _020E0084 ; =0x020A9C40
 	mov r1, #8
 	add r2, r6, #1
-	bl FUN_02045b74
+	bl _ZN9CRpgWorld12addMapNoticeEii
 	mov r0, #6
 	mul r1, r6, r0
 	add r0, r10, r1

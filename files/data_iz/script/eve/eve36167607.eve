@@ -1,6 +1,6 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"わたしの{荷物|にもつ}は　まだかしら？", ""
     close_message
-    op_305c 1676, 7, 0.0
+    set_actor_angle 1676, 7, 0.0
 }

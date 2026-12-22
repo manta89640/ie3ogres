@@ -1,13 +1,13 @@
 function 1, 0x2000 {
     if and(le(20000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"プレミアムスカウト{情報|じょうほう}じゃ！\n{漫遊寺|まんゆうじ}{中|ちゅう}の「あたろう」を\n{仲間|なかま}にするには…。", "", "", "", ""
         show_message @"それには　{弟|おとうと}の「うすけ」を\nイナズマ２で{仲間|なかま}にして\n{育|そだ}てておけばいいのじゃ！", "", "", ""
         show_message @"そうすれば　どちらもスカウトできる！\nあの{兄弟|きょうだい}は{一心同体|いっしんどうたい}の\nようなものじゃからのう。", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"おや　ぼんたちは\nイナズマジャパンじゃないかい？\nわしも{家族|かぞく}そろって{応援|おうえん}しとるぞ。", "", ""
         close_message
     }

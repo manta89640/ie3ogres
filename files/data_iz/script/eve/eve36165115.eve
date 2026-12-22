@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"えーっと\n…ニア　カー　キャン…。"
     show_message @"もう！　{話|はな}しかけないでくれよ。\nあの　{飛|と}んでいる{広告|こうこく}が\n{読|よ}めないじゃないか！", "", "", "", ""
     close_message

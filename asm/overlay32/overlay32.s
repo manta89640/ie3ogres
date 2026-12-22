@@ -76,7 +76,7 @@ FUN_ov32_02119fcc: ; 0x02119FCC
 	blx r1
 	ldr r0, _02119FFC ; =0x020A9C40
 	mov r1, #8
-	bl FUN_020455a0
+	bl _ZN9CRpgWorld16setAdventureModeEi
 	mov r0, #3
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r3, pc}
@@ -184,7 +184,7 @@ _0211A0A0:
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211A164: .word gTeamTacticsTable
-_0211A168: .word unk_0209A460
+_0211A168: .word gEnteredPassword
 _0211A16C: .word gRecordManager
 _0211A170: .word gGameData
 _0211A174: .word g2DAdventureLogic
@@ -489,7 +489,7 @@ _0211A57C:
 	mov r0, r4
 	bl FUN_ov32_0211a280
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211A588: .word unk_0209A460
+_0211A588: .word gEnteredPassword
 _0211A58C: .word gSceneParams
 _0211A590: .word gPkDebugEnable
 _0211A594: .word gLogicThink

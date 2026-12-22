@@ -1032,8 +1032,8 @@ _ZN17CTeamTacticsTable19setBinderSchoolOpenEii: ; 0x020745D8
 	ldmfd sp!, {r3, pc}
 	arm_func_end _ZN17CTeamTacticsTable19setBinderSchoolOpenEii
 
-	arm_func_start FUN_0207461c ; https://decomp.me/scratch/cRL8z
-FUN_0207461c: ; 0x0207461C
+	arm_func_start _ZN11CLogicThink14SetFieldUsableEP12st_save_userii ; https://decomp.me/scratch/cRL8z
+_ZN11CLogicThink14SetFieldUsableEP12st_save_userii: ; 0x0207461C
 	cmp r1, #0
 	bxlt lr
 	cmp r1, #0x100
@@ -1059,7 +1059,7 @@ _02074658:
 	and r0, r2, r0
 	strb r0, [r3, r1, asr #3]
 	bx lr
-	arm_func_end FUN_0207461c
+	arm_func_end _ZN11CLogicThink14SetFieldUsableEP12st_save_userii
 
 	arm_func_start _ZN17CTeamTacticsTable16setFieldUsableWcEii ; usableFieldFlgWC_
 _ZN17CTeamTacticsTable16setFieldUsableWcEii: ; 0x0207467C

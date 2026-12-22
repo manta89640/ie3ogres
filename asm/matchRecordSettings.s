@@ -353,7 +353,7 @@ FUN_02072b54: ; 0x02072B54
 	ldr r1, _02072D1C ; =0x0209A11C
 	ldr r0, _02072D20 ; =gUnitMan
 	ldr r11, [r1]
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	mov r0, r10
 	bl _ZN11CLogicThink22verifyAllSaveChecksumsEv
 	add r0, r9, #0xbc
@@ -408,7 +408,7 @@ _02072CC4:
 	strb r1, [r2, #0x11]
 	bl _ZN11CLogicThink22updateAllSaveChecksumsEv
 	mov r0, r11
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	mov r0, r10
 	bl _ZN11CLogicThink16finishSaveChecksEv
 	mov r0, #1
@@ -1236,12 +1236,12 @@ _020737CC:
 _020737D4: .word gSpecialRuleCtxB
 	arm_func_end FUN_0207371c
 
-	arm_func_start FUN_020737d8
-FUN_020737d8: ; 0x020737D8
+	arm_func_start _ZN11CLogicThink18setScoutBattleUnitEt
+_ZN11CLogicThink18setScoutBattleUnitEt: ; 0x020737D8
 	ldr r2, _020737EC ; =0x00000FFF
 	add r0, r0, #0x800
 	and r1, r1, r2
 	strh r1, [r0, #0x76]
 	bx lr
 _020737EC: .word 0x00000FFF
-	arm_func_end FUN_020737d8
+	arm_func_end _ZN11CLogicThink18setScoutBattleUnitEt

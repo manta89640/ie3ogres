@@ -147,7 +147,7 @@ modded ROM, which skips the ROM/filesystem checksums).
 
 The New Game mods that patched `eve.pkb` (skip prologue, start at match 1; `tools/mods/skip_prologue.py`, now on
 the `custom-moves` branch) become plain edits of `eve/eve31010000.eve`: the start block after
-`set &G7, 35080000` calls `op_201b 10010` (story flag) and `op_4019 "mr88b41"` (change map); change those to
+`set &G7, 35080000` calls `op_201b 10010` (story flag) and `set_destination_map "mr88b41"` (change map); change those to
 `11100` / `"mr02b09"` and delete the notice-card blocks to get the same result.
 
 ### Add a match or change the opponent
@@ -238,6 +238,23 @@ update_goal_scoreboard 70 &
 ```
 
 Keep `release_goal_scoreboard` after the animation and pending update. For an encounter, `act00810021.act` uses `show_encounter_power &` followed by `advance_encounter_power 36 &`. For a TP gauge, pass a unit number to `load_tp_gauge`, or use -1 for the player team and -2 for the opponent. Follow it with `show_tp_gauge`.
+
+### Map events and encounters
+
+Run `python3 tools/fork/script_lookup.py set_place_event set_objective_text set_practice_match`
+to find the C++ handlers and stock examples. The editor keeps the numeric spelling as an input alias.
+
+- In a map setup script, `set_place_event 3, 32010300` binds place 3 to that event code.
+  Use `set_place_range -1, 3` to clear it. Read the current place with `entered_place()`.
+- To show an objective, use `set_objective_text 1, "Goal", "Talk to the captain"`.
+  The heading and formatted text have 16-byte and 64-byte buffers, including the terminator.
+- Actor commands identify an actor by unit and instance. `set_actor_visibility 1, 0, 0, 30`
+  fades out instance 0 of unit 1 over 30 frames. The two rotation spellings `set_actor_angle`
+  and `rotate_adventure_actor` preserve distinct encodings of the same operation.
+- Use `load_encounter_table` to load encounter data, `enable_random_encounters` to control
+  encounters and `choose_encounter_match(group)` to read a selected match number.
+  For route practice, `set_practice_match 1, 411, 6` stores match 411 and place 6.
+  When adding a match, create its game record and script separately as described above.
 
 ## Event music
 

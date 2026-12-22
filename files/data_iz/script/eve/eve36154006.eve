@@ -1,171 +1,171 @@
 function 1, 0x2000 {
     if and(le(10700, G5), lt(G5, 10900)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あそこにいる{子|こ}　{誰|だれ}だろう？\nか　かわいい…。", "", ""
         close_message
     }
     else 1
     if and(le(10900, G5), lt(G5, 20000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{冬花|ふゆか}ちゃんかあ…。\nうーん　かわいいなあ…。", ""
         close_message
     }
     else 1
     if and(le(20600, G5), lt(G5, 20800)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あっ　{円堂|えんどう}。\nあの　{外国|がいこく}の{人|ひと}たち。\nおまえの{知|し}り{合|あ}いか？", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(21800, G5), lt(G5, 30000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"おまえら{最近|さいきん}　{全然|ぜんぜん}\nグラウンドで{練習|れんしゅう}してなかったよな？\nそんなんで　{大丈夫|だいじょうぶ}なのか？", "", "", "", ""
         close_message
     }
     else 1
     if and(le(30000, G5), lt(G5, 31100)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あの　{久遠|くどう}って{人|ひと}\nすげー{監督|かんとく}さんなんだな！", "", "", ""
         show_message @"…でも　{冬花|ふゆか}ちゃんとけっこんしたら\nあの{人|ひと}がお{父|とう}さんになるのか…。\nちょっとこわいな。", "", "", ""
         close_message
     }
     else 1
     if and(le(31100, G5), lt(G5, 40000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"これに{勝|か}てば　いよいよ{決勝|けっしょう}だな！\nがんばってこいよ！", "", ""
         close_message
     }
     else 1
     if and(le(40000, G5), lt(G5, 41200)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{瞳子|ひとみこ}さんって{人|ひと}\nどっかで{見|み}たことあるような…。\nうーん　どこで{見|み}たんだっけ？", "", "", "", ""
         close_message
     }
     else 1
     if and(le(41200, G5), lt(G5, 41400)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"おい！　もう{体育館|たいいくかん}の{方|ほう}へは\n{行|い}ってみたか？", "", "", ""
         show_message @"{体育館|たいいくかん}はここから{東|ひがし}にあるんだ！\nでも…　{行|い}ったら\nきっとびっくりするぞ！", "", "", ""
         close_message
     }
     else 1
     if and(le(41400, G5), lt(G5, 41700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"そういえば　{韓国|かんこく}チームに\n{変|へん}なローブのヤツらがいたけど…。\nいったいどんなヤツらなのかな？", "", ""
         close_message
     }
     else 1
     if and(le(60000, G5), lt(G5, 60600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"このあいだのイギリス{戦|せん}\nＴＶで{観|み}たぜ！\nすげーよ　おまえら！", "", ""
         close_message
     }
     else 1
     if and(le(70000, G5), lt(G5, 70400)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あの　そのー　なんだ。\n{一回|いっかい}{負|ま}けたくらいで\n{落|お}ちこんじゃダメだぜ！", "", "", ""
         close_message
     }
     else 1
     if and(le(70400, G5), lt(G5, 70800)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あの　そのー　なんだ。\n{一回|いっかい}{負|ま}けたくらいで\n{落|お}ちこんじゃダメだぜ！", "", "", ""
         close_message
     }
     else 1
     if and(le(71300, G5), lt(G5, 71400)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{一之瀬|いちのせ}たちもイナズマジャパンも\nみんな　すげーがんばったよ！\nオレ　{感動|かんどう}しちゃったぜ…。", "", ""
         close_message
     }
     else 1
     if and(le(71400, G5), lt(G5, 80000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{一之瀬|いちのせ}たちもイナズマジャパンも\nみんな　すげーがんばったよ！\nオレ　{感動|かんどう}しちゃったぜ…。", "", ""
         close_message
     }
     else 1
     if and(le(80310, G5), lt(G5, 80400)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{稲妻町|いなずまちょう}には{裏山|うらやま}があって\n{昔|むかし}は　{人|ひと}がいっぱい\nおとずれてたんだって。", "", "", "", ""
         show_message @"{今|いま}はロープウエーも{止|と}まっちゃって\n{行|い}く{人|ひと}なんて\nだーれもいないけどね。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(80400, G5), lt(G5, 90000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{稲妻町|いなずまちょう}には{裏山|うらやま}があって\n{昔|むかし}は　{人|ひと}がいっぱい\nおとずれてたんだって。", "", "", "", ""
         show_message @"{今|いま}はロープウエーも{止|と}まっちゃって\n{行|い}く{人|ひと}なんて\nだーれもいないけどね。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(80000, G5), lt(G5, 81150)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{一之瀬|いちのせ}たちもイナズマジャパンも\nみんな　すげーがんばったよ！\nオレ　{感動|かんどう}しちゃったぜ…。", "", ""
         close_message
     }
     else 1
     if and(le(81150, G5), lt(G5, 90000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"おーっ！　おまえら！\nついに{決勝|けっしょう}トーナメント{進出|しんしゅつ}だな！\nおめでとう！！", "", ""
         close_message
     }
     else 1
     if and(le(90000, G5), lt(G5, 90500)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"おーっ！　おまえら！\nついに{決勝|けっしょう}トーナメント{進出|しんしゅつ}だな！\nおめでとう！！", "", ""
         close_message
     }
     else 1
     if and(le(90500, G5), lt(G5, 91700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"おーっ！　おまえら！\nついに{決勝|けっしょう}トーナメント{進出|しんしゅつ}だな！\nおめでとう！！", "", ""
         close_message
     }
     else 1
     if and(le(91700, G5), lt(G5, 100000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{今|いま}や　{日本中|にっぽんじゅう}が\nイナズマジャパンフィーバーさ！\nがんばれよ　おまえら！", "", ""
         close_message
     }
     else 1
     if and(le(100000, G5), lt(G5, 100900)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{今|いま}や　{日本中|にっぽんじゅう}が\nイナズマジャパンフィーバーさ！\nがんばれよ　おまえら！", "", ""
         close_message
     }
     else 1
     if and(le(100900, G5), lt(G5, 101500)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{今|いま}や　{日本中|にっぽんじゅう}が\nイナズマジャパンフィーバーさ！\nがんばれよ　おまえら！", "", ""
         close_message
     }
     else 1
     if and(le(101500, G5), lt(G5, 110000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{今|いま}や　{日本中|にっぽんじゅう}が\nイナズマジャパンフィーバーさ！\nがんばれよ　おまえら！", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 110600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{今|いま}や　{日本中|にっぽんじゅう}が\nイナズマジャパンフィーバーさ！\nがんばれよ　おまえら！", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{今|いま}や　{日本中|にっぽんじゅう}が\nイナズマジャパンフィーバーさ！\nがんばれよ　おまえら！", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{今|いま}や　{日本中|にっぽんじゅう}が\nイナズマジャパンフィーバーさ！\nがんばれよ　おまえら！", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"オレは{見|み}たんだ！\nこの{前|まえ}　グラウンドがわれて\n{中|なか}からキャラバンが{出|で}てきたのを！", "", "", "", ""
         show_message @"きっと　この{学校|がっこう}には\nまだまだ　ひみつがあるはずだ。\n{雷門|らいもん}{理事長|りじちょう}　おそるべし…。", "", "", ""
         close_message

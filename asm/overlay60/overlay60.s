@@ -54,7 +54,7 @@ _02119F28:
 	ldr r0, [r4]
 	bl _ZN8CUnitMan17detachThinkStatesEv
 	ldr r0, _0211A094 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 _02119F54:
 	mov r4, #1
 	mov r1, r4
@@ -148,7 +148,7 @@ _ZN26CMainMenuScreenReplaceUnit5closeEv: ; 0x0211A0A0
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
 	ldr r0, _0211A1FC ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	add r0, r4, #0x33c0
 	bl _ZN8CUnitMan8finalizeEv
 	mov r1, #0x4000000
@@ -1200,7 +1200,7 @@ FUN_ov60_0211aec4: ; 0x0211AEC4
 _0211AF18:
 	ldr r0, _0211AF58 ; =gUnitMan
 _0211AF1C:
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldrh r0, [r4, #0x18]
 	cmp r0, #0
 	moveq r0, #1
@@ -2826,7 +2826,7 @@ FUN_ov60_0211c54c: ; 0x0211C54C
 	moveq r0, #1
 	streq r0, [sp, #0x10]
 	add r0, r4, #0x33c0
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	mov r8, #0
 	str r8, [sp]
 	ldr r0, [sp, #0xc]
@@ -2870,7 +2870,7 @@ FUN_ov60_0211c54c: ; 0x0211C54C
 	mov r2, r7
 	mov r3, r8
 	str r8, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	ldrb r0, [r0, #0x4a]
@@ -2964,13 +2964,13 @@ _0211C698:
 	strh r0, [r1, #0x54]
 _0211C7F0:
 	ldr r0, _0211C814 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _0211C800: .word gLogicThink
 _0211C804: .word gRpgWorld
 _0211C808: .word gGameData
-_0211C80C: .word unk_020A1664
+_0211C80C: .word gRecruitmentCandidates
 _0211C810: .word gPlayLoader
 _0211C814: .word gUnitMan
 	arm_func_end FUN_ov60_0211c54c
@@ -3332,7 +3332,7 @@ _ZN26CMainMenuScreenReplaceUnit11recruitUnitEtt: ; 0x0211CCB8
 	str r7, [sp, #0x10]
 	str r7, [sp, #0xc]
 	str r7, [sp, #8]
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	cmp r9, #0
 	beq _0211CEF0
 	mov r0, r9
@@ -3385,10 +3385,10 @@ _0211CD8C:
 	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	str r0, [sp, #0x14]
 	ldr r0, [r4]
-	bl FUN_02055c20
+	bl _ZN17C2DAdventureLogic17getPartyActorListEv
 	ldr r1, [sp, #0x14]
 	mov r7, r0
-	bl FUN_02054854
+	bl _ZN15SPartyActorList13registerActorEi
 	str r5, [sp, #0x18]
 	str r0, [sp, #0x10]
 	add r5, sp, #0x2c
@@ -3496,7 +3496,7 @@ _0211CF84:
 	mov r1, r8
 	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r5, r0
-	bl FUN_02050038
+	bl _ZN16SCompanionRoster12findFreeSlotEv
 	mov r1, r0
 	sub r0, r8, #1
 	cmp r1, r0
@@ -3504,7 +3504,7 @@ _0211CF84:
 	ldr r3, [sp, #8]
 	mov r0, r5
 	mov r2, r10
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	ldrh r3, [r4, #0x58]
 	mov r0, #0x32
 	ldr r5, _0211D130 ; =g2DAdventureLogic
@@ -3516,7 +3516,7 @@ _0211CF84:
 	mov r1, r0
 	ldr r2, [sp, #0x10]
 	ldr r0, [r5]
-	bl FUN_02055890
+	bl _ZN17C2DAdventureLogic14setLeaderActorEii
 	add r6, sp, #0x2c
 	add r11, sp, #0x20
 	b _0211D03C

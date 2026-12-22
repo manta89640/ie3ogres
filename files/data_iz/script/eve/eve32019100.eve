@@ -23,16 +23,16 @@ function 2, 0x2001 {
     play_effect_clip 0, "00", 2
     fade_out 2, 10 &
     fade_out 1, 10
-    op_4037 0
+    set_minimap 0
     free_effect 0
 }
 function 3, 0x2002, 4 {
     set &G56, or(G56, 512)
-    op_4055 L4, 0
+    set_place_event L4, 0
     set &G25, L4
 }
 function 4, 0x2003, 5 {
-    op_4055 L5, G6
+    set_place_event L5, G6
 }
 function 5, 0x2004, 6 {
     set &G56, or(G56, 256)
@@ -41,13 +41,13 @@ function 5, 0x2004, 6 {
 function 6, 0x2005, 7 {
     timeline 0 {
         at_frame 0 {
-            op_403b 0
+            set_map_icons_visible 0
         }
         at_frame 0 {
-            op_402f 0
+            set_objective_text 0
         }
         at_frame 0 {
-            op_4084 0, 0
+            set_styled_map_marker 0, 0
         }
         at_frame 0 {
             op_2004 L7
@@ -59,7 +59,7 @@ function 7, 0x2006, 8 {
     op_2005 L8
 }
 function 8, 0x2007 {
-    op_3093 1300, 2000
+    remove_actor_range 1300, 2000
 }
 function 9, 0x2008 {
     timeline 0 {
@@ -70,7 +70,7 @@ function 9, 0x2008 {
             op_3070 "■イベント開始"
         }
         at_frame 0 {
-            op_40ec 0, 1
+            set_event_movement_lock 0, 1
         }
     }
 }
@@ -90,16 +90,16 @@ function 11, 0x200A {
         at_frame 0 {
         }
         at_frame 0 {
-            op_403b 1
+            set_map_icons_visible 1
         }
         at_frame 0 {
-            op_402f 1
+            set_objective_text 1
         }
         at_frame 0 {
-            op_4084 0, 1
+            set_styled_map_marker 0, 1
         }
         at_frame 0 {
-            op_30fe
+            wait_event_movement
         }
         at_frame 0 {
             set &G56, and(G56, 65279)
@@ -111,100 +111,100 @@ function 11, 0x200A {
     load_script_slot 2, G6
 }
 function 12, 0x200B {
-    op_4055 14, G6
-    op_4055 16, G6
-    op_4055 17, G6
-    op_4055 18, G6
-    op_4055 19, G6
-    op_4055 20, G6
-    op_4055 21, G6
-    op_4055 22, G6
-    op_4055 23, G6
-    op_4055 24, G6
-    op_4055 29, G6
-    op_4055 31, G6
-    op_4055 32, G6
-    op_4055 33, G6
-    op_4055 44, G6
-    op_4055 46, G6
-    op_4055 47, G6
-    op_4055 48, G6
-    op_4055 59, G6
-    op_4055 61, G6
-    op_4055 62, G6
-    op_4055 74, G6
-    op_4055 76, G6
-    op_4055 77, G6
-    op_4055 89, G6
-    op_4055 91, G6
-    op_4055 92, G6
-    op_4055 104, G6
-    op_4055 106, G6
-    op_4055 107, G6
-    op_4055 119, G6
-    op_4055 121, G6
-    op_4055 122, G6
-    op_4055 134, G6
-    op_4055 136, G6
-    op_4055 137, G6
-    op_4055 138, G6
-    op_4055 149, G6
-    op_4055 164, G6
-    op_4055 166, G6
-    op_4055 167, G6
-    op_4055 179, G6
-    op_4055 181, G6
-    op_4055 182, G6
-    op_4055 194, G6
-    op_4055 196, G6
-    op_4055 197, G6
-    op_4055 198, G6
-    op_4055 209, G6
-    op_4055 211, G6
-    op_4055 212, G6
-    op_4055 213, G6
-    op_4055 224, G6
-    op_4055 226, G6
-    op_4055 227, G6
-    op_4055 228, G6
-    op_4055 239, G6
-    op_4055 241, G6
-    op_4055 242, G6
-    op_4055 243, G6
-    op_4055 254, G6
-    op_4055 256, G6
-    op_4055 257, G6
-    op_4055 269, G6
-    op_4055 271, G6
-    op_4055 272, G6
-    op_4055 273, G6
-    op_4055 274, G6
-    op_4055 284, G6
-    op_4055 286, G6
-    op_4055 287, G6
-    op_4055 288, G6
-    op_4055 289, G6
-    op_4055 299, G6
-    op_4055 301, G6
-    op_4055 302, G6
-    op_4055 303, G6
-    op_4055 304, G6
-    op_4055 314, G6
-    op_4055 316, G6
-    op_4055 317, G6
-    op_4055 318, G6
-    op_4055 319, G6
-    op_4055 329, G6
-    op_4055 331, G6
-    op_4055 332, G6
-    op_4055 333, G6
-    op_4055 334, G6
-    op_4055 344, G6
+    set_place_event 14, G6
+    set_place_event 16, G6
+    set_place_event 17, G6
+    set_place_event 18, G6
+    set_place_event 19, G6
+    set_place_event 20, G6
+    set_place_event 21, G6
+    set_place_event 22, G6
+    set_place_event 23, G6
+    set_place_event 24, G6
+    set_place_event 29, G6
+    set_place_event 31, G6
+    set_place_event 32, G6
+    set_place_event 33, G6
+    set_place_event 44, G6
+    set_place_event 46, G6
+    set_place_event 47, G6
+    set_place_event 48, G6
+    set_place_event 59, G6
+    set_place_event 61, G6
+    set_place_event 62, G6
+    set_place_event 74, G6
+    set_place_event 76, G6
+    set_place_event 77, G6
+    set_place_event 89, G6
+    set_place_event 91, G6
+    set_place_event 92, G6
+    set_place_event 104, G6
+    set_place_event 106, G6
+    set_place_event 107, G6
+    set_place_event 119, G6
+    set_place_event 121, G6
+    set_place_event 122, G6
+    set_place_event 134, G6
+    set_place_event 136, G6
+    set_place_event 137, G6
+    set_place_event 138, G6
+    set_place_event 149, G6
+    set_place_event 164, G6
+    set_place_event 166, G6
+    set_place_event 167, G6
+    set_place_event 179, G6
+    set_place_event 181, G6
+    set_place_event 182, G6
+    set_place_event 194, G6
+    set_place_event 196, G6
+    set_place_event 197, G6
+    set_place_event 198, G6
+    set_place_event 209, G6
+    set_place_event 211, G6
+    set_place_event 212, G6
+    set_place_event 213, G6
+    set_place_event 224, G6
+    set_place_event 226, G6
+    set_place_event 227, G6
+    set_place_event 228, G6
+    set_place_event 239, G6
+    set_place_event 241, G6
+    set_place_event 242, G6
+    set_place_event 243, G6
+    set_place_event 254, G6
+    set_place_event 256, G6
+    set_place_event 257, G6
+    set_place_event 269, G6
+    set_place_event 271, G6
+    set_place_event 272, G6
+    set_place_event 273, G6
+    set_place_event 274, G6
+    set_place_event 284, G6
+    set_place_event 286, G6
+    set_place_event 287, G6
+    set_place_event 288, G6
+    set_place_event 289, G6
+    set_place_event 299, G6
+    set_place_event 301, G6
+    set_place_event 302, G6
+    set_place_event 303, G6
+    set_place_event 304, G6
+    set_place_event 314, G6
+    set_place_event 316, G6
+    set_place_event 317, G6
+    set_place_event 318, G6
+    set_place_event 319, G6
+    set_place_event 329, G6
+    set_place_event 331, G6
+    set_place_event 332, G6
+    set_place_event 333, G6
+    set_place_event 334, G6
+    set_place_event 344, G6
 }
 function 13, 0x200C, 9 {
     call_2009
     set &G6, add(31000000, mul(L9, 10000))
-    op_4063 L9
+    set_chapter_number L9
     set &G20, 0
     if lt(L9, 12) {
         set &G37, add(90, mul(L9, 10))
@@ -230,35 +230,35 @@ function 16, 0x200F, 12, 13 {
 }
 function 17, 0x2010, 14, 15, 16 {
     set &G7, L14
-    op_402f 0
+    set_objective_text 0
     wait 20
     if not(eq(L16, 0)) {
-        op_402f 1, "もくてき", L16
+        set_objective_text 1, "もくてき", L16
     }
     else 1 {
-        op_402f 0
+        set_objective_text 0
     }
     if eq(L15, 1) {
         play_stream 0, "J14.SAD"
         wait 20
-        op_402f 0
+        set_objective_text 0
         wait 20
-        op_402f 1
+        set_objective_text 1
         wait 20
-        op_402f 0
+        set_objective_text 0
         wait 20
-        op_402f 1
+        set_objective_text 1
         wait 20
-        op_402f 0
+        set_objective_text 0
         wait 20
-        op_402f 1
+        set_objective_text 1
         wait 40
     }
     call_external 1, G7, 0x2000
 }
 function 18, 0x2011, 17 {
-    op_4054 1, L17, L17
-    op_4055 L17, G6
+    set_place_range 1, L17, L17
+    set_place_event L17, G6
 }
 function 19, 0x2012 {
     set &G56, or(G56, 16)
@@ -327,15 +327,15 @@ function 23, 0x2016 {
 function 24, 0x2017, 24 {
     set &G10, 3
     set &G45, 1
-    set &G26, op_40ca(2)
-    unload_event op_40ca(2)
+    set &G26, script_file_code(2)
+    unload_event script_file_code(2)
     apply_match_record L24
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L24
     op_3070 "■ゲームモード＝%d■", G10
 }
 function 25, 0x2018, 25 {
-    op_4091 L25
+    add_indexed_notice L25
     load_sprite 0, "ie0106"
     set_sprite_pos 0, 256, 41
     show_sprite 0, 1
@@ -355,7 +355,7 @@ function 25, 0x2018, 25 {
     free_sprite 0
 }
 function 26, 0x2019, 26 {
-    op_4093 L26
+    remove_indexed_notice L26
 }
 function 27, 0x201A, 27 {
     set &G13, L27
@@ -400,7 +400,7 @@ function 28, 0x1023 {
     open_unit_message 1, 1, 2, 2
     show_message @"{今|いま}は　{学校|がっこう}から{出|で}ちゃいけないよな。\n{響木|ひびき}{監督|かんとく}が{来|く}るまで\nみんなと{話|はなし}をしてみよう。", "", "", "", "", "", "", ""
     close_message
-    op_3069 party_actor_unit(0), 0
-    op_305d party_actor_unit(0), 0, 180.0, 0, 1
+    stop_adventure_actor party_actor_unit(0), 0
+    rotate_adventure_actor party_actor_unit(0), 0, 180.0, 0, 1
     op_200a
 }

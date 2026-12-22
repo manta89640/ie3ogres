@@ -1,6 +1,6 @@
 function 1, 0x2000 {
     if and(le(20000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"プレミアムアイテム{情報|じょうほう}だ！\n「ジェミニウェア」と\n「イプシロンウェア」…。", ""
         show_message @"エイリア{学園|がくえん}が{着|き}ていた\nあのユニフォームを\nゲットする{方法|ほうほう}があるぞ！", "", "", ""
         show_message @"「ジェミニウェア」は「レーゼ」\n「イプシロンウェア」は「ゼル」を\nイナズマ２で{育|そだ}てておけばいい！", ""
@@ -8,7 +8,7 @@ function 1, 0x2000 {
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ふむふむ　なるほど…。"
         close_message
     }

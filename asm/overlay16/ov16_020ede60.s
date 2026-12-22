@@ -30,13 +30,13 @@ _020EDE7C:
 _020EDEB0: .word unk_020A0700
 	arm_func_end _ZN11CLogicThink7addItemEii
 
-	arm_func_start FUN_ov16_020edeb4
-FUN_ov16_020edeb4: ; 0x020EDEB4
+	arm_func_start _ZN11CLogicThink12getItemCountEi
+_ZN11CLogicThink12getItemCountEi: ; 0x020EDEB4
 	ldr r0, _020EDEC0 ; =0x020A0700
 	ldrb r0, [r0, r1]
 	bx lr
 _020EDEC0: .word unk_020A0700
-	arm_func_end FUN_ov16_020edeb4
+	arm_func_end _ZN11CLogicThink12getItemCountEi
 
 	arm_func_start FUN_ov16_020edec4
 FUN_ov16_020edec4: ; 0x020EDEC4
@@ -117,13 +117,13 @@ _020EDFA8: .word gTeamTacticsTable
 _020EDFAC: .word _ZN11CLogicThink8SetMoneyEP12st_save_useri
 	arm_func_end FUN_ov16_020edf8c
 
-	arm_func_start FUN_ov16_020edfb0
-FUN_ov16_020edfb0: ; 0x020EDFB0
+	arm_func_start _ZN11CLogicThink19getPartyMemberLimitEv
+_ZN11CLogicThink19getPartyMemberLimitEv: ; 0x020EDFB0
 	ldr r0, _020EDFBC ; =0x020A0640
 	ldrb r0, [r0, #0x566]
 	bx lr
 _020EDFBC: .word gGameData
-	arm_func_end FUN_ov16_020edfb0
+	arm_func_end _ZN11CLogicThink19getPartyMemberLimitEv
 
 	arm_func_start _ZN11CLogicThink19getFriendshipPointsEv
 _ZN11CLogicThink19getFriendshipPointsEv: ; 0x020EDFC0
@@ -219,7 +219,7 @@ _020EE0A8:
 	beq _020EE0E4
 	b _020EE0D4
 _020EE0C8:
-	bl FUN_ov16_020edeb4
+	bl _ZN11CLogicThink12getItemCountEi
 	cmp r0, #0
 	beq _020EE0E4
 _020EE0D4:
@@ -270,8 +270,8 @@ _020EE158:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_ov16_020ee0f8
 
-	arm_func_start FUN_ov16_020ee16c
-FUN_ov16_020ee16c: ; 0x020EE16C
+	arm_func_start _ZN11CLogicThink10removeItemEiii
+_ZN11CLogicThink10removeItemEiii: ; 0x020EE16C
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
@@ -302,7 +302,7 @@ FUN_ov16_020ee16c: ; 0x020EE16C
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020EE1E0: .word unk_020A0700
-	arm_func_end FUN_ov16_020ee16c
+	arm_func_end _ZN11CLogicThink10removeItemEiii
 
 	arm_func_start FUN_ov16_020ee1e4
 FUN_ov16_020ee1e4: ; 0x020EE1E4
@@ -319,7 +319,7 @@ FUN_ov16_020ee1e4: ; 0x020EE1E4
 	str r3, [sp]
 	mov r3, r2
 	str r2, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	mov r0, r7
 	mov r1, r4
 	bl _ZN11CLogicThink11getItemDataEi
@@ -403,7 +403,7 @@ _020EE2F0:
 	mov r2, r6
 	mov r3, r7
 	str r7, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 _020EE34C:
 	add r10, r10, #1
 	cmp r10, #0x64
@@ -461,7 +461,7 @@ _020EE3C4:
 	mov r2, r6
 	mov r3, r9
 	stmia sp, {r7, r9}
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 _020EE418:
 	add r10, r10, #1
 	cmp r10, #0x64
@@ -532,7 +532,7 @@ _ZN11CLogicThink10canAddItemEii: ; 0x020EE4B4
 	beq _020EE4F0
 	mov r0, r6
 	mov r1, r5
-	bl FUN_ov16_020edeb4
+	bl _ZN11CLogicThink12getItemCountEi
 	add r0, r4, r0
 	cmp r0, #0x63
 	movle r0, #1
@@ -941,7 +941,7 @@ _020EEA58:
 	mov r0, r8
 	mov r1, r6
 	mov r3, r2
-	bl FUN_ov16_020ee16c
+	bl _ZN11CLogicThink10removeItemEiii
 _020EEA80:
 	mov r0, #0
 	add sp, sp, #4
@@ -982,7 +982,7 @@ _020EEABC:
 	mov r3, #0
 	mov r2, #1
 	str r3, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	b _020EEB18
 _020EEB0C:
 	add sp, sp, #8
@@ -1068,7 +1068,7 @@ _020EEBE0:
 	mov r3, r9
 	mov r2, #1
 	str r9, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 _020EEC30:
 	ldr r1, _020EEC98 ; =0x00000FFF
 	ldr r0, _020EEC9C ; =gUnitMan
@@ -1092,7 +1092,7 @@ _020EEC30:
 	mov r3, r6
 	mov r2, #1
 	str r6, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 _020EEC8C:
 	mov r0, #0
 	add sp, sp, #8

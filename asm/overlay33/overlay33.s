@@ -50,7 +50,7 @@ FUN_ov33_02119f74: ; 0x02119F74
 	ldr r0, _02119FC4 ; =0x020A9C40
 	mov r1, #2
 	str r2, [r4, #8]
-	bl FUN_02046370
+	bl _ZN9CRpgWorld18setMapCameraOptionEh
 	ldr r0, [r4, #4]
 	bl _ZN14CScreenManager13fadeMainBlackEv
 	ldr r0, _02119FC8 ; =0x0209A454
@@ -2251,7 +2251,7 @@ FUN_ov33_0211bdd4: ; 0x0211BDD4
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, _0211BE04 ; =0x020A9C40
-	bl FUN_02046378
+	bl _ZN9CRpgWorld18getMapCameraOptionEv
 	cmp r0, #2
 	moveq r0, #0
 	movne r0, #1

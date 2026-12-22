@@ -17,7 +17,7 @@
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _Z25GetPitchConditionSpeedModi
 .public _ZN11CLogicThink18getCompanionRosterEi
-.public FUN_02050244
+.public _ZN16SCompanionRoster11getSlotUnitEi
 .public _Z18FindActiveUnitByNoii
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN11CLogicThink13getTeamRosterEi
@@ -101,7 +101,7 @@
 .public _ZN11CPlayLoader10loadScriptEilli
 .public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public FUN_ov16_020eeec0
-.public FUN_ov16_020ee16c
+.public _ZN11CLogicThink10removeItemEiii
 .public FUN_ov16_020eef40
 .public FUN_ov16_020ee58c
 .public FUN_ov16_0210fd0c

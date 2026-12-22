@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"{雷門中|らいもんちゅう}のユニフォームって\nサッカー{少年|しょうねん}のあいだで\n{大人気|だいにんき}なんだってさ！　すげーなあ。", "", "", ""
     close_message
 }

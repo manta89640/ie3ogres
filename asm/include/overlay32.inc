@@ -1,6 +1,6 @@
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public gSceneParams
-.public FUN_020455a0
+.public _ZN9CRpgWorld16setAdventureModeEi
 .public _Z11SetNextMode8GameMode
 .public gRpgWorld
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
@@ -20,7 +20,7 @@
 .public FUN_0204545c
 .public _ZN8Graphics16FadeScreensBlackEl
 .public gTeamTacticsTable
-.public unk_0209A460
+.public gEnteredPassword
 .public gRecordManager
 .public gGameData
 .public g2DAdventureLogic

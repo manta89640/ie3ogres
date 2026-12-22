@@ -1078,6 +1078,9 @@ class CUtilLogic
 public:
     CUtilLogic();
     void setLogicActive(u8 active);
+    void setPartyMemberLimit(u8 limit);
+    int setAdventureMenuSelection(int menu, int selection);
+    int getUnitScoutEventFlag(u16 unitNo);
     u16 getScoutSearchCount(void);
     int getScoutCandidates(SScoutCandidate *out);
     int getHeadhuntCandidates(SScoutCandidate *out);

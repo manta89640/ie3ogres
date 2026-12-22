@@ -69,6 +69,28 @@ class EventAuthoringTest(unittest.TestCase):
                 self.assertEqual(build.compile_source(named + "\n"), raw)
                 self.assertEqual(build.decompile_script(raw).strip(), named)
 
+    def test_adventure_commands(self):
+        commands = [
+            ("op_305c 2, 1, 225.0", "set_actor_angle 2, 1, 225.0"),
+            ("op_305d 2, 1, 225.0", "rotate_adventure_actor 2, 1, 225.0"),
+            ("op_3068 1, 0, 0, 30", "set_actor_visibility 1, 0, 0, 30"),
+            ('op_3094 450, 0, "pdn_b03", 2, 50, 5', 'blink_sprite 450, 0, "pdn_b03", 2, 50, 5'),
+            ('op_4019 "mr88b41"', 'set_destination_map "mr88b41"'),
+            ('op_402f 1, "Goal", "Talk to the captain"', 'set_objective_text 1, "Goal", "Talk to the captain"'),
+            ("op_4055 3, 32010300", "set_place_event 3, 32010300"),
+            ("set &L1, op_4075(2)", "set &L1, choose_encounter_match(2)"),
+            ("set &L1, op_409d(100)", "set &L1, item_count(100)"),
+            ("op_40a5 100", "remove_item 100"),
+            ("op_40f3 501, 1", "apply_team_defaults 501, 1"),
+            ("op_4112 1, 411, 6", "set_practice_match 1, 411, 6"),
+            ("set &L1, op_411f(2)", "set &L1, is_scene_seen(2)"),
+        ]
+        for numeric, named in commands:
+            with self.subTest(command=named):
+                raw = build.compile_source(numeric + "\n")
+                self.assertEqual(build.compile_source(named + "\n"), raw)
+                self.assertEqual(build.decompile_script(raw).strip(), named)
+
     def test_new_match(self):
         games = json.loads((DATA / "logic/games.json").read_text())
         rows = games["entries"]

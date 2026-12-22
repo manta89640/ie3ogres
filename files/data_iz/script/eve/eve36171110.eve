@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"ゴールを{決|き}めるコツは\nできるだけ　ゴールに{近|ちか}づいて\nシュートを{打|う}つことさ！", "", "", ""
     show_message @"だって{近|ちか}い{方|ほう}が　キーパーも\nボールが{取|と}りにくくなるでしょ？\nまあ　とーぜんだけどね。", "", "", ""
     close_message

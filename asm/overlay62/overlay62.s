@@ -4901,7 +4901,7 @@ _0211E454:
 	mov r7, r0
 	ldrh r1, [r5]
 	mov r0, r6
-	bl FUN_ov16_020edeb4
+	bl _ZN11CLogicThink12getItemCountEi
 	rsb r6, r0, #0x63
 	ldrh r1, [r5, #6]
 	mov r0, r7

@@ -99,7 +99,7 @@ FUN_ov89_0211a03c: ; 0x0211A03C
 	orr r2, r0, r2, lsl #8
 	ldr r0, _0211A128 ; =gUnitMan
 	str r2, [r1]
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	add r0, r4, #0x1dc
 	bl _ZN8CUnitMan8finalizeEv
 	ldr r0, _0211A12C ; =gSprButtonCtrl
@@ -308,7 +308,7 @@ FUN_ov89_0211a2a4: ; 0x0211A2A4
 	bl FUN_ov89_0211a4d8
 	mov r8, r0
 	add r0, r10, #0x1dc
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	cmp r8, #0
 	ble _0211A460
 	ldr r11, _0211A4CC ; =gLogicThink
@@ -446,7 +446,7 @@ FUN_ov89_0211a4d8: ; 0x0211A4D8
 	moveq r0, r6
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r0, _0211A758 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	str r6, [sp, #0xc]
 	b _0211A734
 _0211A534:

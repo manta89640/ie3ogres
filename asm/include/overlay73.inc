@@ -50,8 +50,8 @@
 .public GX_SetGraphicsMode
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public _ZN8CUnitMan8finalizeEv
-.public FUN_ov16_020efa04
-.public unk_020A1540
+.public _Z20SetActiveUnitManagerP8CUnitMan
+.public gStorySceneProgress
 .public gGameData
 .public gUnitMan
 .public _ZN7Archive11TryFinalizeEP9SFileDatai

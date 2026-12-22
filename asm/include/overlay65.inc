@@ -80,7 +80,7 @@
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public gFont12Manager
-.public unk_020A1540
+.public gStorySceneProgress
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public _ZN10C3DSprFile8isInVramEi

@@ -6559,7 +6559,7 @@ FUN_ov46_0211f920: ; 0x0211F920
 	ldr r1, _0211FAB8 ; =0x02099EA4
 	add r0, r6, #0x78
 	strh r2, [r1]
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _0211FAA0: .word gAllocator
@@ -6820,7 +6820,7 @@ FUN_ov46_0211fe34: ; 0x0211FE34
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, _0211FEAC ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldrb r3, [r4, #0x3d7]
 	ldr r2, _0211FEB0 ; =0x020A0640
 	ldr r0, _0211FEB4 ; =gAudioPlayer

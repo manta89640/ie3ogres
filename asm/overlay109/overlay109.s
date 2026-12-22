@@ -2581,7 +2581,7 @@ _0212719C: .word gLogicThink
 _021271A0: .word 0x00007FFF
 _021271A4: .word unk_020A06BC
 _021271A8: .word gGameData
-_021271AC: .word unk_020A1540
+_021271AC: .word gStorySceneProgress
 	arm_func_end FUN_ov109_02126a38
 
 	arm_func_start FUN_ov109_021271b0

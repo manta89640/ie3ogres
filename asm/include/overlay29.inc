@@ -32,7 +32,7 @@
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN11CLogicThink19loadScoutSearchDataEv
 .public _ZN8CUnitMan4initEt
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public gAudioPlayer
 .public gSprButtonCtrl
 .public gSprAnimCtrl
@@ -109,7 +109,7 @@
 .public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN9CRpgWorld18setPendingJoinUnitEii
-.public unk_020AF740
+.public gCapsuleSelection
 .public FX_Atan2Idx
 .public abs
 .public _ZN10CSprDialog9getChoiceEv

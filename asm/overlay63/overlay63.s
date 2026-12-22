@@ -6342,7 +6342,7 @@ _0211FAB4:
 	mov r2, #1
 	ldr r0, _0211FB1C ; =gLogicThink
 	mov r3, r2
-	bl FUN_ov16_020ee16c
+	bl _ZN11CLogicThink10removeItemEiii
 	b _0211FB00
 _0211FAF0:
 	ldr r0, [r7, #0x70]

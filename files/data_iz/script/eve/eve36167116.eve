@@ -1,54 +1,54 @@
 function 1, 0x2000 {
     if and(le(90000, G5), lt(G5, 90500)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"なんだか　{路地裏|ろじうら}の{方|ほう}で\nトラブルが{起|お}きているらしいの。", "", "", ""
         show_message @"{路地裏|ろじうら}はメインストリートに{出|で}てから\n{東|ひがし}へ{行|い}ったところにあるけど…。\n{近|ちか}づかない{方|ほう}がいいわよ。", "", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(91700, G5), lt(G5, 100000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ロニージョたちは　これで\n{本当|ほんとう}のサッカーができるのね。\n{良|よ}かったわ…。", "", ""
         close_message
     }
     else 1
     if and(le(100000, G5), lt(G5, 100900)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ロニージョたちは　これで\n{本当|ほんとう}のサッカーができるのね。\n{良|よ}かったわ…。", "", ""
         close_message
     }
     else 1
     if and(le(100900, G5), lt(G5, 101500)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ロニージョたちは　これで\n{本当|ほんとう}のサッカーができるのね。\n{良|よ}かったわ…。", "", ""
         close_message
     }
     else 1
     if and(le(101500, G5), lt(G5, 110000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ロニージョたちは　これで\n{本当|ほんとう}のサッカーができるのね。\n{良|よ}かったわ…。", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 110600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ロニージョたちは　これで\n{本当|ほんとう}のサッカーができるのね。\n{良|よ}かったわ…。", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ロニージョたちは　これで\n{本当|ほんとう}のサッカーができるのね。\n{良|よ}かったわ…。", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ロニージョたちは　これで\n{本当|ほんとう}のサッカーができるのね。\n{良|よ}かったわ…。", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"うーん　ここは{日当|ひあ}たりが\n{悪|わる}いわねえ。", "", ""
         close_message
     }

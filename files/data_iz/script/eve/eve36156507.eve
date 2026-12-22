@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"あなたは　{今|いま}や{雷門中|らいもんちゅう}のヒーローよ。\nわたしたち{新聞部|しんぶんぶ}はこれからも\nバッチリ{取材|しゅざい}させてもらうからね！", "", "", "", ""
     close_message
 }

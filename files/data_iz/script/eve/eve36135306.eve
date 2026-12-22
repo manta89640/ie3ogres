@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"ぐぐっ…\n{漫遊寺|まんゆうじ}の{教|おし}え　その{二十一|にじゅういち}\n{買|か}い{食|ぐ}いは{禁止|きんし}…　ぐぐっ。", "", "", "", "", "", ""
     close_message
 }

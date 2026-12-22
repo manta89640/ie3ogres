@@ -1,6 +1,6 @@
 .public _ZN14CSprButtonCtrl5resetEv
 .public _ZN12CSprAnimCtrl5resetEv
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public _Z21ResetMainGraphicsModev
 .public _Z21SetupMainGraphicsModei
 .public MI_CpuFill8
@@ -26,7 +26,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN11CLogicThink11getItemDataEi
 .public MI_CpuCopy8
-.public FUN_ov16_020edeb4
+.public _ZN11CLogicThink12getItemCountEi
 .public gLogicThink
 .public ov1_020E948C
 .public unk_020A160C

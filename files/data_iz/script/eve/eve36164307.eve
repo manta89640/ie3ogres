@@ -1,11 +1,11 @@
 function 1, 0x2000 {
     if and(le(41700, G5), lt(G5, 50000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ワンワン！\n（イナズマジャパン　がんばれ！）"
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ワンワン！\n（{住宅街|じゅうたくがい}から　{別|べつ}のところへ\n{行|い}きたいワン？）", "", "", ""
         show_message @"ワン！（だったら{住宅街|じゅうたくがい}から{出|で}て\n{行|い}きたいところをえらぶんだワン。\nわかったワン？）", "", "", ""
         close_message

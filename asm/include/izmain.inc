@@ -5,7 +5,7 @@
 .public _ZN8Graphics16ResetScreenFadesEv
 .public _ZN14CRecordManager10verifySaveEv
 .public FUN_ov16_020f069c
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public gGameData
 .public gTeamTacticsTable
 .public unk_020A1140

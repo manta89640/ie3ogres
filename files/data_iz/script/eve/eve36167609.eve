@@ -1,114 +1,114 @@
 function 1, 0x2000 {
     if and(le(52250, G5), lt(G5, 60000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ウミヘビスタジアムって\nほんとうにウミヘビがいるの？\n…だったらイヤだなあ。"
         close_message
     }
     else 1
     if and(le(60000, G5), lt(G5, 60600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパンのみんな！\nイギリス{戦|せん}　カッコ{良|よ}かったわよ！\n{今度|こんど}の{試合|しあい}もがんばってね！", "", "", "", ""
         close_message
     }
     else 1
     if and(le(60600, G5), lt(G5, 60700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパンのみんな！\nイギリス{戦|せん}　カッコ{良|よ}かったわよ！\n{今度|こんど}の{試合|しあい}もがんばってね！", "", "", "", ""
         close_message
     }
     else 1
     if and(le(70000, G5), lt(G5, 70400)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ねえ　このあいだの{試合|しあい}\nどうして{円堂|えんどう}キャプテンが\n{出|で}ていなかったの？", "", "", ""
         close_message
     }
     else 1
     if and(le(70400, G5), lt(G5, 70800)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ねえ　このあいだの{試合|しあい}\nどうして{円堂|えんどう}キャプテンが\n{出|で}ていなかったの？", "", "", ""
         close_message
     }
     else 1
     if and(le(71000, G5), lt(G5, 71300)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{今回|こんかい}の{試合|しあい}は　ちゃんと\n{円堂|えんどう}キャプテンは{出|で}るのよね？\nねっ？", "", "", "", ""
         close_message
     }
     else 1
     if and(le(71300, G5), lt(G5, 71400)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパン！\nアメリカ{戦|せん}　{最高|さいこう}だったわよ！", "", ""
         close_message
     }
     else 1
     if and(le(71400, G5), lt(G5, 80000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパン！\nアメリカ{戦|せん}　{最高|さいこう}だったわよ！", "", ""
         close_message
     }
     else 1
     if and(le(80000, G5), lt(G5, 81150)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパン！\nアメリカ{戦|せん}　{最高|さいこう}だったわよ！", "", ""
         show_message @"{次|つぎ}は　{強豪|きょうごう}イタリアね！\nこれに{勝|か}てば　{決勝|けっしょう}トーナメントに\n{行|い}けるのよ　がんばって！！", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(90000, G5), lt(G5, 90500)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{次|つぎ}の{相手|あいて}は　ブラジル{代表|だいひょう}ね！\nひとすじなわじゃ　いかないわよ。\nがんばってね！", "", "", ""
         close_message
     }
     else 1
     if and(le(90500, G5), lt(G5, 91700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{次|つぎ}の{相手|あいて}は　ブラジル{代表|だいひょう}ね！\nひとすじなわじゃ　いかないわよ。\nがんばってね！", "", "", ""
         close_message
     }
     else 1
     if and(le(91700, G5), lt(G5, 100000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパン！\n{絶対|ぜったい}に　{優勝杯|ゆうしょうはい}を\n{日本|にっぽん}にもって{帰|かえ}って{来|き}てね！", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(100000, G5), lt(G5, 100900)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパン！\n{絶対|ぜったい}に　{優勝杯|ゆうしょうはい}を\n{日本|にっぽん}にもって{帰|かえ}って{来|き}てね！", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(100900, G5), lt(G5, 101500)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパン！\n{絶対|ぜったい}に　{優勝杯|ゆうしょうはい}を\n{日本|にっぽん}にもって{帰|かえ}って{来|き}てね！", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(101500, G5), lt(G5, 110000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパン！\n{絶対|ぜったい}に　{優勝杯|ゆうしょうはい}を\n{日本|にっぽん}にもって{帰|かえ}って{来|き}てね！", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 110600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパン！\n{絶対|ぜったい}に　{優勝杯|ゆうしょうはい}を\n{日本|にっぽん}にもって{帰|かえ}って{来|き}てね！", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパン！\n{絶対|ぜったい}に　{優勝杯|ゆうしょうはい}を\n{日本|にっぽん}にもって{帰|かえ}って{来|き}てね！", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパン！\n{絶対|ぜったい}に　{優勝杯|ゆうしょうはい}を\n{日本|にっぽん}にもって{帰|かえ}って{来|き}てね！", "", "", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"どう　このジャパンエリアは？\nリラックスして\n{大会|たいかい}にのぞんでね！", ""
         close_message
     }

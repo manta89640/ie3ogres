@@ -1,6 +1,6 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"せっかく　クジャクスタジアム{前|まえ}まで\n{来|き}たのに　またまた{観戦|かんせん}チケットを\n{忘|わす}れて{来|き}てしまいました！", "", "", "", "", ""
     close_message
-    op_305c 1654, 14, 0.0
+    set_actor_angle 1654, 14, 0.0
 }

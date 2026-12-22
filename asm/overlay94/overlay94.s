@@ -2087,7 +2087,7 @@ _02126A6C: .word gLogicThink
 _02126A70: .word 0x00007FFF
 _02126A74: .word unk_020A06BC
 _02126A78: .word gGameData
-_02126A7C: .word unk_020A1540
+_02126A7C: .word gStorySceneProgress
 	arm_func_end FUN_ov94_02126308
 
 	arm_func_start FUN_ov94_02126a80

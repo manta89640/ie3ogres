@@ -8,8 +8,8 @@ function 1, 0x2000 {
     }
     if eq(and(G61, 2), 2) {
         op_3070 "■MAPINIT_MINIMAP" &
-        op_4037 1, "mr16i23_mn", "研究所３Ｆ", 127, 177, 5.530029296875, 6.5, 0
-        op_40bb 0
+        set_minimap 1, "mr16i23_mn", "研究所３Ｆ", 127, 177, 5.530029296875, 6.5, 0
+        set_map_tracking 0
         if lt(G61, 4) {
             return 0
         }
@@ -17,23 +17,23 @@ function 1, 0x2000 {
     if eq(and(G61, 4), 4) {
         op_3070 "■MAPINIT_ENCTABLE" &
         if le(11200, G5) {
-            op_4064 62
-            op_4065 1
+            load_encounter_table 62
+            enable_random_encounters 1
         }
         else 2 {
-            op_4064 0
-            op_4065 0
+            load_encounter_table 0
+            enable_random_encounters 0
         }
-        op_407d 1
+        set_map_encounter_option 1
         if lt(G61, 8) {
             return 0
         }
     }
     if eq(and(G61, 8), 8) {
         op_3070 "■MAPINIT_CAMERA" &
-        op_40bc 0
-        op_40bf 0
-        op_4094 -38.0
+        set_map_camera_control 0
+        set_map_camera_mode 0
+        set_map_camera_angle -38.0
         op_3063 2, -38.0, camera_rotation_y(), 0.0, 0, 0.0
         if lt(G61, 16) {
             return 0
@@ -46,7 +46,7 @@ function 1, 0x2000 {
         op_3040 11, 0.0, 0.0, 0.0
         op_3042 11, "mo1427", 0, -1
         op_3043 11, "move", 1
-        op_3099 4, 51, 155
+        add_map_icon 4, 51, 155
         if lt(G61, 32) {
             return 0
         }

@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"キミたち　イナズマジャパンの\nレプリカユニフォームが\n{大人気|だいにんき}なんや！", ""
     show_message @"{入荷|にゅうか}しても　すぐ{売|う}り{切|き}れてもうて\n{困|こま}ってまうわ。", "", "", "", ""
     close_message
