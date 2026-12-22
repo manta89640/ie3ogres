@@ -590,8 +590,9 @@ def build_textures(names):
         "quake_ring": ((64, 64), _quake_ring_shader, QUAKE_RAMP),
         "grind_swirl": ((64, 64), _grind_swirl_shader, SWIRL_RAMP),
         "stone_spark": ((32, 32), _stone_spark_shader, SPARK_RAMP),
-        "air_cone": ((64, 64), _air_cone_shader, SWIRL_RAMP),
-        "air_ring": ((64, 64), _air_ring_shader, SWIRL_RAMP),
+        # Leave texture memory for the impact effects with all three defenders on screen.
+        "air_cone": ((32, 32), _air_cone_shader, SWIRL_RAMP),
+        "air_ring": ((32, 32), _air_ring_shader, SWIRL_RAMP),
     }
     out = []
     for name in names:

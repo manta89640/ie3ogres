@@ -342,12 +342,12 @@ def ball_track():
 
 # ---------------------------------------------------------------- player animations (all 3 body types!)
 
-def arm(side, down, forward, elbow=20, roll=0):
+def arm(side, down, forward, elbow=20, roll=0, forearm_roll=0):
     """Shoulder lowered `down` deg from T-pose, swung `forward`, elbow bent forward."""
     s = 1 if side == "R" else -1
     return {
         f"arm1{side}": [roll, s * forward, s * down],
-        f"arm2{side}": [0, s * elbow, 0],
+        f"arm2{side}": [forearm_roll, s * elbow, 0],
     }
 
 
@@ -391,81 +391,80 @@ def add_wind_hair(joints, body_nodes, frames, intensity_fn):
 
 
 def main_defender_track(body_nodes):
-    """Main User (center): rides composed atop the central stone arch (y = 0 -> 122), then
-    dramatically puffs their chest out right as the foe is about to fall over / ball is about to hit the castle!"""
+    """Pull the arch out of the ground, then brace for the block."""
     frames = TOTAL_FRAMES
     rig = body_rig(body_nodes)
     joints = make_empty_joints(body_nodes, frames)
 
-    PROUD_READY = {
-        "waist": [2, 0, 0], "chest": [-2, 0, 0], "head": [-2, 0, 0],
-        **arms((60, 4, 20), (60, 4, 20)),
-    }
-    PROUD_POISED = {
-        "waist": [-2, 0, 0], "chest": [-5, 0, 0], "head": [-4, 0, 0],
-        **arms((52, -6, 18), (52, -6, 18)),
-    }
-    # Brief crisp anticipation inhale tuck right before throwing shoulders back & puffing chest out!
-    PROUD_INHALE = {
-        "waist": [6, 0, 0], "chest": [8, 0, 0], "head": [4, 0, 0],
-        **arms((56, 14, 34), (56, 14, 34)),
-    }
-    # Exaggerated heroic chest-puff right as foe is about to fall / shot is about to slam castle!
-    PROUD_CHEST_PUFF = {
-        "waist": [-12, 0, 0], "chest": [-28, 0, 0], "head": [-14, 0, 0],
-        **arms((28, -36, 10), (28, -36, 10)),
-    }
-    PROUD_PUFF_HOLD = {
-        "waist": [-10, 0, 0], "chest": [-22, 0, 0], "head": [-10, 0, 0],
-        **arms((32, -28, 12), (32, -28, 12)),
-    }
-    PROUD_PUFF_LOOK_DOWN = {
-        "waist": [-10, 0, 0], "chest": [-24, 0, 0], "head": [8, 0, 0],
-        **arms((30, -32, 10), (30, -32, 10)),
-    }
+    def pose(waist, chest, head, reach):
+        return {
+            "waist": [waist, 0, 0], "chest": [chest, 0, 0], "head": [head, 0, 0],
+            **arms(reach, reach),
+        }
 
+    ready = pose(2, -2, -2, (60, 4, 20))
+    poised = pose(-2, -5, -4, (52, -6, 18))
+    crouch = pose(14, 18, -18, (72, 14, 68, -50, -110))
+    pull = pose(3, 3, -11, (48, 30, 82, -55, -100))
+    press = pose(-3, -3, -9, (8, 28, 78, -66, -100))
+    raised = pose(-4, -8, -6, (-54, 12, 14, -84, -90))
+    catch_weight = pose(1, -5, 0, (-38, 16, 34, -78, -90))
+    guard = pose(3, 1, 10, (54, -12, 50, -26))
+    brace = pose(8, 7, 1, (48, 5, 64, -34))
+    hold = pose(2, -2, 12, (59, -10, 37, -16))
+
+    crouch_frame = k(T_STOMP_HIT + 0.42)
+    lift_frame = k(T_RISE_START - 0.16)
+    pull_frame = k(T_RISE_START + 0.07)
+    press_frame = k(T_RISE_START + 0.23)
     keys = [
-        (0, PROUD_READY),
-        (k(T_PORTRAIT_R_END), PROUD_READY),
-        (k(T_PORTRAIT_C_END), PROUD_POISED),
-        (k(T_STOMP_HIT), PROUD_POISED),
-        (k(T_CUT_RISE_START), PROUD_POISED),
-        (k(T_RISE_SETTLE), PROUD_POISED),
-        # Normal Block: poised as castle starts rising in Cut 05 -> inhale -> PUFF CHEST OUT right as foe is about to fall!
-        (k(T_CUT5_START), PROUD_POISED),
-        (k(T_BLOCK_KNOCK - 0.24), PROUD_INHALE),
-        (k(T_BLOCK_KNOCK - 0.04), PROUD_CHEST_PUFF),
-        (k(T_BLOCK_KNOCK + 0.36), PROUD_PUFF_LOOK_DOWN),
-        (k(T_CUT6_START), PROUD_CHEST_PUFF),
-        (k(T_CUT6_START + 0.55), PROUD_PUFF_HOLD),
-        (BLOCK_FRAMES - 1, PROUD_PUFF_HOLD),
-        # Shoot Block: poised as shot flies in -> inhale -> PUFF CHEST OUT right as ball is about to hit the castle!
-        (SB_BASE, PROUD_POISED),
-        (SB_BASE + k(T_SB_HIT - 0.28), PROUD_INHALE),
-        (SB_BASE + k(T_SB_HIT - 0.04), PROUD_CHEST_PUFF),
-        (SB_BASE + k(T_SB_HIT + 0.35), PROUD_PUFF_HOLD),
-        (SB_BASE + k(T_SB_CUT6), PROUD_CHEST_PUFF),
-        (SB_BASE + k(T_SB_CUT6 + 0.45), PROUD_PUFF_HOLD),
-        (frames - 1, PROUD_PUFF_HOLD),
+        (0, ready),
+        (k(T_PORTRAIT_R_END), ready),
+        (k(T_PORTRAIT_C_END), poised),
+        (k(T_STOMP_HIT), poised),
+        (crouch_frame, crouch),
+        (lift_frame, crouch),
+        (pull_frame, pull),
+        (press_frame, press),
+        (k(T_RISE_START + 0.55), raised),
+        (k(T_RISE_PEAK), raised),
+        (k(T_RISE_PEAK + 0.10), catch_weight),
+        (k(T_RISE_SETTLE), catch_weight),
+        (k(T_CUT5_START) - 1, guard),
+        (k(T_BLOCK_KNOCK - 0.12), guard),
+        (k(T_BLOCK_KNOCK + 0.04), brace),
+        (k(T_BLOCK_KNOCK + 0.48), hold),
+        (BLOCK_FRAMES - 1, hold),
+        (SB_BASE, guard),
+        (SB_BASE + k(T_SB_HIT - 0.12), guard),
+        (SB_BASE + k(T_SB_HIT + 0.04), brace),
+        (SB_BASE + k(T_SB_HIT + 0.48), hold),
+        (frames - 1, hold),
     ]
-    euler = {name: kit.pose_track([(f, p[name]) for f, p in keys], frames) for name in PROUD_READY}
+    euler = {name: kit.pose_track([(f, p[name]) for f, p in keys], frames) for name in ready}
     for f in range(frames):
         t = f / KF
         euler["chest"][f] = add3(euler["chest"][f], [-1.4 * math.sin(t * 2.8), 0.0, 0.0])
     apply_eulers(joints, body_nodes, euler)
 
+    squat = author.track([
+        (k(T_STOMP_HIT), 0.0), (crouch_frame, 1.0), (lift_frame, 1.0),
+        (pull_frame, 0.35), (press_frame, 0.0),
+    ], frames)
     stance_x = rig["hip"] + 1.45 * rig["scale"]
     for f in range(frames):
         joints["root"]["t"][f] = defender_position(f, 0.0, art.ARCH_Y_CREST)
         joints["root"]["r"][f] = IDENTITY
-        dip = 0.0
         if f < SB_BASE:
             t = f / KF
-            dip = -1.1 * pulse(t, T_RISE_START + 0.08, 0.08, 0.18) - 1.3 * pulse(t, T_RISE_PEAK + 0.05, 0.06, 0.20)
+            impact = t - T_BLOCK_KNOCK
         else:
-            t_sb = (f - SB_BASE) / KF
-            dip = -1.2 * pulse(t_sb, T_SB_HIT + 0.04, 0.05, 0.20)
-        joints["waist"]["t"][f] = [0.0, joints["waist"]["t"][f][1] + (dip - 0.5) * rig["scale"], 0.0]
+            impact = (f - SB_BASE) / KF - T_SB_HIT
+        dip = -2.8 * squat[f] - 1.3 * pulse(f / KF, T_RISE_PEAK + 0.05, 0.06, 0.20)
+        dip -= 1.2 * pulse(impact, 0.04, 0.12, 0.32)
+        joints["waist"]["t"][f] = [
+            0.0, joints["waist"]["t"][f][1] + (dip - 0.5) * rig["scale"], -1.5 * squat[f] * rig["scale"],
+        ]
         kit.place_foot(joints, "L", f, [stance_x, 1.45, 0.4])
         kit.place_foot(joints, "R", f, [-stance_x, 1.45, -0.4])
 
