@@ -88,6 +88,9 @@ def ball_path(t):
     if t <= T_STRIKE:
         dt = t - T_LIFT_KICK
         y = BALL_GROUND[1] + V_LOFT * dt - 0.5 * G * dt * dt
+        # Clear the rising toe and match the loft's height, speed and acceleration at the cut.
+        u = span(t, T_LIFT_KICK, CUT_MAP["00"][1])
+        y += V_LOFT * dt * (1.0 - u) ** 3 / (1.0 + 3.0 * u)
         z = lerp(BALL_GROUND[2], HIT[2], ease_out(span(t, T_LIFT_KICK, T_BALL_APEX), 1.4))
         return [0.0, max(BALL_GROUND[1], y), z]
     if t <= T_RELEASE:
@@ -370,8 +373,9 @@ def center_track(body_nodes, body_type):
     # Thigh pitch, knee flexion and ankle pitch. The knee leads the boot through contact.
     swing = kit.pose_track([
         (step, [-32, 70, -38]), (8, [-24, 115, -44]), (10, [2, 107, -30]),
-        (12, [-8, 108, -29]), (14, [-29, 92, -36]), (contact, [-41, 60, -19]),
-        (18, [-54, 50, 1]), (20, [-72, 35, 12]), (k(T_LIFT_FOLLOW), [-82, 25, 14]),
+        (12, [-8, 108, -29]), (14, [-24, 99, -35]), (15, [-33, 83, -30]),
+        (contact, [-41, 60, -19]), (17, [-46, 55, -27]), (18, [-60, 42, -17]),
+        (19, [-73, 31, 0]), (21, [-82, 25, 14]), (k(T_LIFT_FOLLOW), [-78, 29, 12]),
         (26, [-68, 42, 6]), (28, [-49, 74, -25]), (recover, [-40, 82, -42]),
     ], FRAMES)
     for f in range(step, recover + 1):
