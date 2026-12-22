@@ -2104,7 +2104,7 @@ _0211BC74:
 	bl FUN_ov63_0211dc18
 	ldr r1, [sp, #0xc]
 	mov r0, r6
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r7
 	mov r1, r6
 	bl FUN_ov63_02121944
@@ -2466,7 +2466,7 @@ _0211C1E8:
 	bl FUN_ov63_0211db48
 	ldr r1, [sp, #0x1c]
 	mov r0, r6
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r7
 	mov r1, r6
 	bl FUN_ov63_02121944
@@ -2708,7 +2708,7 @@ _0211C58C:
 	blt _0211C564
 	mov r0, r9
 	mov r1, r7
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r10
 	mov r1, r9
 	bl FUN_ov63_02121944
@@ -2818,7 +2818,7 @@ _0211C708:
 	bl FUN_ov63_0211dc18
 	ldr r1, [sp, #0xc]
 	mov r0, r6
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r7
 	mov r1, r6
 	bl FUN_ov63_02121944
@@ -3095,7 +3095,7 @@ _0211CB3C:
 	bl FUN_ov63_0211db48
 	ldr r1, [sp, #0xc]
 	mov r0, r9
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r10
 	mov r1, r9
 	bl FUN_ov63_02121944
@@ -3404,7 +3404,7 @@ _0211D000:
 	blt _0211CFE8
 	mov r0, r9
 	mov r1, r4
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r10
 	mov r1, r9
 	bl FUN_ov63_02121944
@@ -8027,7 +8027,7 @@ _02121260:
 	mov r0, r4
 	mov r1, r2
 	bne _021212AC
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r6, r0
 	tst r6, #1
 	beq _02121290
@@ -8044,7 +8044,7 @@ _02121290:
 	bl FUN_ov63_0211f66c
 	b _021212FC
 _021212AC:
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r6, r0
 	tst r6, #1
 	beq _021212CC
@@ -8562,7 +8562,7 @@ FUN_ov63_02121944: ; 0x02121944
 	ldmnefd sp!, {r3, r4, r5, pc}
 	ldr r1, [r0, #0x98]
 	mov r0, r4
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	add r0, r5, #0x2000
 	ldr r1, [r0, #0x9c]
 	mov r0, r4
@@ -9006,7 +9006,7 @@ _02121FA4:
 	add r1, r8, r1
 	cmp r1, r2
 	bge _02122064
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r6
 	mov r1, r5
 	mov r2, #4

@@ -1,5 +1,5 @@
 	.include "/macros/function.inc"
-.public FUN_ov16_020f52f4
+.public _ZN13MenuSelection12setSelectionEi
 .public FX_Atan2Idx
 .public _ZN31CMainAdventureScreenTaisenRoute17createNodeButtonsEi
 .public _ZN31CMainAdventureScreenTaisenRoute16createPageBufferEi
@@ -861,7 +861,7 @@ _0211C9F8:
 	bl _ZN31CMainAdventureScreenTaisenRoute12updateCursorEi
 	ldr r1, [sp, #4]
 	mov r0, r8
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	add sp, sp, #0x24
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211CA28: .word g3DPlaneCtrl

@@ -70,7 +70,7 @@
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public DC_FlushRange
 .public _ZN10C3DSprFile11createTex16Ehh
-.public FUN_ov16_020f52f4
+.public _ZN13MenuSelection12setSelectionEi
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN12C3DPlaneCtrl8setDepthEiij

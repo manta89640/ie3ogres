@@ -19,7 +19,7 @@ void CMainAdventureScreenTaisenRoute::updateScroll()
         gAudioPlayer.playEffect(0x40d4);
         scrollSoundPlaying = TRUE;
     }
-    bindMapPage(previousPage, activeMap ^ 1);
+    bindMapPage(targetPage, activeMap ^ 1);
     dimMap();
     advanceScroll();
     positionScrollArrows();

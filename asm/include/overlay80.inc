@@ -167,7 +167,7 @@
 .public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl7setFlagEitb
-.public FUN_ov16_020f52f4
+.public _ZN13MenuSelection12setSelectionEi
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl15setDepthStepAllEiii

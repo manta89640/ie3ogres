@@ -1462,7 +1462,7 @@ _0211B308:
 	strge r0, [sp, #8]
 	ldr r1, [sp, #8]
 	mov r0, r9
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r10
 	mov r1, r9
 	mov r2, #0
@@ -1701,7 +1701,7 @@ _0211B684:
 	bl FUN_ov20_0211c4b4
 	mov r0, r8
 	mov r1, r11
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r9
 	mov r1, r8
 	mov r2, #0
@@ -3766,7 +3766,7 @@ _0211D41C:
 	add r0, r6, #0xe4
 	add r0, r0, r2
 	add r1, r4, r1
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	add r0, r6, #0xe4
 	mla r1, r5, r7, r0
 	mov r0, r6
@@ -3863,7 +3863,7 @@ _0211D580:
 	add r0, r5, #0xe4
 	add r0, r0, lr
 	add r1, r1, r2
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	add r0, r5, #0xe4
 	mla r1, r4, r6, r0
 	mov r0, r5

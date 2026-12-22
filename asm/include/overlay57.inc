@@ -120,7 +120,7 @@
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN12C3DPlaneCtrl10setPlttIdxEiih
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
-.public FUN_ov16_020f52f4
+.public _ZN13MenuSelection12setSelectionEi
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gBgMenuManager
 .public _ZN14CBgMenuManager8deleteIDE12EngineSelectit

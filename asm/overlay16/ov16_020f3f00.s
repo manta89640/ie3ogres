@@ -1369,8 +1369,8 @@ _020F52E0:
 _020F52F0: .word gAllocator
 	arm_func_end FUN_ov16_020f52c4
 
-	arm_func_start FUN_ov16_020f52f4
-FUN_ov16_020f52f4: ; 0x020F52F4
+	arm_func_start _ZN13MenuSelection12setSelectionEi
+_ZN13MenuSelection12setSelectionEi: ; 0x020F52F4
 	ldr r12, [r0, #0xc]
 	ldr r3, [r0]
 	ldr r2, [r0, #4]
@@ -1423,7 +1423,7 @@ _020F537C:
 	moveq r1, #0
 	add r0, r1, r0
 	bx lr
-	arm_func_end FUN_ov16_020f52f4
+	arm_func_end _ZN13MenuSelection12setSelectionEi
 
 	arm_func_start FUN_ov16_020f53b0
 FUN_ov16_020f53b0: ; 0x020F53B0
@@ -1440,7 +1440,7 @@ FUN_ov16_020f53b0: ; 0x020F53B0
 _020F53D8:
 	mov r0, r4
 	mov r1, r2
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov16_020f53b0
 

@@ -59,7 +59,7 @@
 .public _ZN10C3DSprFile9uploadTexEiPvmhii
 .public gFont12Manager
 .public FUN_ov16_020eef40
-.public FUN_ov16_020f52f4
+.public _ZN13MenuSelection12setSelectionEi
 .public FUN_ov16_020f53e8
 .public MI_CpuFill8
 .public _ZN12C3DPlaneCtrl12setColorMaskEit

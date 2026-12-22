@@ -4028,7 +4028,7 @@ _0211D650:
 	bl FUN_ov46_0211be0c
 	ldr r1, [sp, #4]
 	mov r0, r9
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211D684: .word g3DPlaneCtrl

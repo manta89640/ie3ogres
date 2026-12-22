@@ -6934,7 +6934,7 @@ _0211FF48:
 	mov r1, #0
 	mov r0, r4
 	str r1, [r4, #0xc]
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r5
 	mov r1, r4
 	mov r2, #1

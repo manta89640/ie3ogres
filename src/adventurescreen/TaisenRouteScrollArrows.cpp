@@ -39,7 +39,7 @@ void CMainAdventureScreenTaisenRoute::positionScrollArrows()
     layout.arrows[1].plane = arrowPlanes[1];
     ScrollArrowLayout::Arrow *arrows = layout.arrows;
     for (unsigned i = 0; i < 2; ++i) {
-        if (previousPage == arrows[i].pageIndex) {
+        if (targetPage == arrows[i].pageIndex) {
             g3DPlaneCtrl->setPos(arrows[i].plane, 1, arrows[i].x, arrows[i].y);
             g3DPlaneCtrl->setGraphicIdx(arrows[i].plane, 1, arrows[i].graphic, false);
             break;

@@ -654,7 +654,7 @@ Overlay overlay47
 	Object main.nef.p/src_adventurescreen_TaisenRouteDetails.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_textures.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteAccess.cpp.o
-	Object main.nef.p/asm_overlay47_taisen_route_drawing.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteMap.cpp.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteMapPlanes.cpp.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteMarkers.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_map.s.o

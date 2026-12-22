@@ -3965,7 +3965,7 @@ _0211D56C:
 	bl FUN_ov57_0211da64
 	mov r0, r9
 	mov r1, r7
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r10
 	mov r1, r9
 	bl FUN_ov57_0211e9d4
@@ -5587,7 +5587,7 @@ _0211EC20:
 	bge _0211ECBC
 	add r0, r5, #0x1b8
 	add r0, r0, #0x400
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	add r1, r5, #0x1b8
 	mov r0, r5
 	add r1, r1, #0x400
@@ -5831,7 +5831,7 @@ _0211EFAC:
 	ldmgefd sp!, {r3, r4, r5, r6, r7, pc}
 	add r0, r6, #0x1b8
 	add r0, r0, #0x400
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	add r1, r6, #0x1b8
 	mov r0, r6
 	add r1, r1, #0x400

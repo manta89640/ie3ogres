@@ -1442,7 +1442,7 @@ _0211B340:
 	bl FUN_ov51_0211bed8
 	ldr r1, [sp, #0xc]
 	mov r0, r9
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r10
 	mov r1, r9
 	mov r2, #0
@@ -1543,7 +1543,7 @@ _0211B444:
 	bl FUN_ov51_0211bed8
 	ldr r1, [sp, #0xc]
 	mov r0, r9
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r1, r9
 	mov r0, r10
 	mov r2, r5
@@ -1707,7 +1707,7 @@ _0211B6B8:
 	bl FUN_ov51_0211bed8
 	ldr r1, [sp, #0xc]
 	mov r0, r9
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r1, r9
 	mov r0, r10
 	mov r2, r5
@@ -2000,7 +2000,7 @@ _0211BABC:
 	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	mov r1, r11
 	mov r0, r5
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r6
 	mov r1, r5
 	mov r2, r9
@@ -3283,7 +3283,7 @@ FUN_ov51_0211ccf8: ; 0x0211CCF8
 	add r1, r6, r1
 	add r0, r0, r3
 	ldr r6, [r2, #0x134]
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	ldr r1, [r4, r5, lsl #2]
 	cmp r6, r1
 	mulne r2, r5, r8
@@ -3317,7 +3317,7 @@ _0211CDE4:
 	mla r0, r5, r4, r0
 	add r1, sp, #0
 	ldr r1, [r1, r5, lsl #2]
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	add r0, r7, #0x134
 	mla r1, r5, r4, r0
 	mov r6, #0
@@ -3339,7 +3339,7 @@ _0211CE34:
 	mla r0, r5, r4, r0
 	add r1, sp, #0
 	ldr r1, [r1, r5, lsl #2]
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	add r0, r7, #0x134
 	mla r1, r5, r4, r0
 	mov r6, #0
@@ -3504,7 +3504,7 @@ FUN_ov51_0211d01c: ; 0x0211D01C
 	sub r4, r4, #1
 	add r0, r3, r2
 	add r1, r4, r1
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	add r0, r6, #0x134
 	mla r1, r5, r7, r0
 	mov r0, r6
@@ -3531,7 +3531,7 @@ _0211D0B4:
 	add r0, r6, #0x134
 	mla r0, r5, r7, r0
 	mov r1, r4
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211D108:
 	cmp r0, #2
@@ -3539,7 +3539,7 @@ _0211D108:
 	add r0, r6, #0x134
 	mla r0, r5, r7, r0
 	mov r1, #4
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211D124:
 	cmp r4, #0xb

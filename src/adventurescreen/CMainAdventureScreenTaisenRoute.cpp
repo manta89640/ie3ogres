@@ -145,7 +145,7 @@ void CMainAdventureScreenTaisenRoute::restoreNodeSelection(unsigned index)
         return;
     selectedNode = previousNode = index;
     page = nodes[selectedNode].page;
-    previousPage = nodes[selectedNode].page;
+    targetPage = nodes[selectedNode].page;
     scrollX = pageOffsets[page].x;
     scrollY = pageOffsets[page].y;
 }

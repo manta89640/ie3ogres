@@ -43,7 +43,7 @@ void CMainAdventureScreenTaisenRoute::updateMenuColors()
         for (i = 0; i < 32; ++i) {
             if (group->planes[i] <= 0 || group->planes[i] == markerPlane)
                 continue;
-            if (groups[0].planes[i] == pageDecorations[0] && cursorMode != 1 && cursorMode != 2 && cursorMode != 3)
+            if (groups[0].planes[i] == backButtonPlane && cursorMode != 1 && cursorMode != 2 && cursorMode != 3)
                 continue;
             g3DPlaneCtrl->setColorMask(group->planes[i], GX_RGB(16, 16, 16));
         }

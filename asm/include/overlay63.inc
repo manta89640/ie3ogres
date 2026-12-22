@@ -53,7 +53,7 @@
 .public FUN_0205ae4c
 .public MI_CpuFill8
 .public DC_FlushRange
-.public FUN_ov16_020f52f4
+.public _ZN13MenuSelection12setSelectionEi
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _Z19IsWirelessMatchModev
 .public _Z25GetPitchConditionSpeedModi

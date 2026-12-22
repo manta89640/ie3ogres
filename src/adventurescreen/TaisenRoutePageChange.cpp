@@ -33,7 +33,7 @@ BOOL CMainAdventureScreenTaisenRoute::changePage(int next, BOOL checkLink)
         beginScroll(pageOffsets[next].x, pageOffsets[next].y, 18);
     else
         beginScroll(pageOffsets[next].x, pageOffsets[next].y, 16);
-    previousPage = next;
+    targetPage = next;
     createNodeButtons(next);
     return TRUE;
 }
@@ -44,7 +44,7 @@ void CMainAdventureScreenTaisenRoute::finishScroll()
     pageFrames = 0;
     scrollSoundPlaying = FALSE;
     destroyPageBuffer(activeMap);
-    page = previousPage;
+    page = targetPage;
     g3DPlaneCtrl->setGraphicIdx(arrowPlanes[0], 1, 1, false);
     g3DPlaneCtrl->setGraphicIdx(arrowPlanes[1], 1, 0, false);
     g3DPlaneCtrl->setGraphicIdx(arrowPlanes[2], 1, 3, false);

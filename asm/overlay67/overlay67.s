@@ -1997,7 +1997,7 @@ _0211B9C0:
 	streq r5, [sp, #8]
 	ldr r1, [sp, #8]
 	mov r0, r7
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r8
 	mov r1, r7
 	mov r2, r5
@@ -3100,7 +3100,7 @@ FUN_ov67_0211c9cc: ; 0x0211C9CC
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
 	mov r1, r2
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r4, r0
 	tst r4, #1
 	beq _0211CA0C
@@ -3238,7 +3238,7 @@ FUN_ov67_0211cb40: ; 0x0211CB40
 	cmp r1, r0
 	bge _0211CC04
 	mov r0, r8
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r4
 	mov r1, r8
 	mov r2, #8
@@ -6891,7 +6891,7 @@ _0211FE28:
 	streq r5, [sp, #0x14]
 	ldr r1, [sp, #0x14]
 	mov r0, r7
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r8
 	mov r1, r7
 	mov r2, r5
@@ -7744,7 +7744,7 @@ FUN_ov67_02120ad8: ; 0x02120AD8
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
 	mov r1, r2
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r4, r0
 	tst r4, #1
 	beq _02120B18
@@ -8173,7 +8173,7 @@ FUN_ov67_02120fd0: ; 0x02120FD0
 	cmp r1, r0
 	bge _02121098
 	mov r0, r5
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r6
 	mov r1, r5
 	mov r2, #8

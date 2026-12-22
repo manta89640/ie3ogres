@@ -628,7 +628,7 @@ _0211A72C:
 	mov r0, r9
 	mov r1, r7
 	str r8, [r9, #0xc]
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r10
 	mov r1, r9
 	mov r2, #0
@@ -1847,7 +1847,7 @@ _0211B84C:
 _0211B8CC:
 	mov r0, r9
 	mov r1, r8
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r10
 	mov r1, r9
 	mov r2, #0

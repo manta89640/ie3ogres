@@ -44,7 +44,7 @@
 .public gRpgWorld
 .public MI_CpuFill8
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
-.public FUN_ov16_020f52f4
+.public _ZN13MenuSelection12setSelectionEi
 .public _ZN12C3DPlaneCtrl15setDepthStepAllEiii
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss

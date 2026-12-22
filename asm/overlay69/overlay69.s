@@ -871,7 +871,7 @@ _0211AAE4:
 	movgt r1, #0
 	strgth r1, [r0, #0xac]
 	mov r0, r4
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r0, r5
 	mov r1, r4
 	mov r2, #0
@@ -1666,7 +1666,7 @@ FUN_ov69_0211b5f0: ; 0x0211B5F0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
 	mov r1, r2
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r4, r0
 	tst r4, #1
 	beq _0211B630
@@ -1900,7 +1900,7 @@ _0211B8DC:
 _0211B940:
 	mov r0, r6
 	mov r1, r5
-	bl FUN_ov16_020f52f4
+	bl _ZN13MenuSelection12setSelectionEi
 	mov r5, #8
 	mov r0, r4
 	mov r1, r6

@@ -69,10 +69,20 @@ struct TaisenRouteDisplay
     u8 showOpenCondition;
 };
 
-struct TaisenRoutePlaneGroup
+struct MenuSelection
 {
+    int setSelection(int index);
     int selection;
-    u8 layout[24];
+    int itemCount;
+    int visibleRows;
+    int firstRow;
+    int selectedRow;
+    int previousFirstRow;
+    int previousSelectedRow;
+};
+
+struct TaisenRoutePlaneGroup : MenuSelection
+{
     int page;
     int planes[32];
     struct PlaneRange

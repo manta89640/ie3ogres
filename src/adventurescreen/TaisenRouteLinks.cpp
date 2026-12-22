@@ -28,8 +28,8 @@ void CMainAdventureScreenTaisenRoute::resolveNodeAccess()
                 continue;
             links[count].start = i;
             links[count].end = nodes[i].links[j];
-            links[count].offsetY = 0;
-            links[count].offsetX = 0;
+            links[count].angle = 0;
+            links[count].length = 0;
             links[count].marked = hasMarkerLink(links[count].start) && hasMarkerLink(links[count].end);
             links[count].unlocked = hasUnlockedLink(links[count].start) && hasUnlockedLink(links[count].end);
             if (!links[count].start || !links[count].end) {

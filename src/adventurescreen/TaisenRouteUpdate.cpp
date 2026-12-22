@@ -30,7 +30,7 @@ CMainAdventureScreenTaisenRoute::CMainAdventureScreenTaisenRoute(CScreenManager 
     heldDirection = 0;
     previousNode = 0;
     page = 0;
-    previousPage = 0;
+    targetPage = 0;
     directionChanged = FALSE;
     repeatPending = FALSE;
     directionHeld = FALSE;

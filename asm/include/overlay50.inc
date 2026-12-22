@@ -62,7 +62,7 @@
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink19getTeamAverageLevelEi
 .public _ZN12C3DPlaneCtrl8setDepthEiij
-.public FUN_ov16_020f52f4
+.public _ZN13MenuSelection12setSelectionEi
 .public FUN_0204eb2c
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN11CLogicThink19getFriendshipPointsEv

@@ -54,7 +54,7 @@
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public FUN_ov16_0210fc74
 .public _ZN7SButton9setBoundsEiiii
-.public FUN_ov16_020f52f4
+.public _ZN13MenuSelection12setSelectionEi
 .public _ZN11CLogicThink12setUnitLevelEP4Unitii
 .public _ZN4Unit12getCurrentTpEv
 .public _ZN4Unit8getMaxTpEv

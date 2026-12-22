@@ -44,7 +44,7 @@
 .public gSprButtonCtrl
 .public gRpgWorld
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
-.public FUN_ov16_020f52f4
+.public _ZN13MenuSelection12setSelectionEi
 .public _ZN14CSprButtonCtrl14addPlaneButtonEttii
 .public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 .public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii

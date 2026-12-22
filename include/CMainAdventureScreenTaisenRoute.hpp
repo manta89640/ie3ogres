@@ -114,12 +114,16 @@ private:
     int mapTexture;
     int nodeSprites[33];
     int arrowPlanes[4];
-    int pageDecorations[2];
+    int backButtonPlane;
+    int helpButtonPlane;
     int noticeTexture;
     int noticePlane;
     int choicePlanes[2];
     int markerPlane;
-    int linkPlanes[4];
+    int linkPlane;
+    int nodePlane;
+    int rankPlane;
+    int nodeOverlayPlane;
     int cursorPlane;
     TaisenRoutePlaneGroup groups[3];
     u32 savedPlanes;
@@ -130,7 +134,7 @@ private:
     u8 previousNode;
     u8 selectedNode;
     int page;
-    int previousPage;
+    int targetPage;
     u8 scrolling;
     u8 cursorMoving;
     s16 cursorOffset;
@@ -141,13 +145,14 @@ private:
     struct MapLink {
         s16 start;
         s16 end;
-        s16 offsetX, offsetY;
+        s16 length;
+        u16 angle;
         u8 marked;
         u8 unlocked;
     } links[132];
     int linkDisplayState;
     u8 pageNodeCounts[9];
-    u8 pageState[0x27];
+    int pagePlanes[9];
     u8 pageResident[9];
     u8 pageLoading;
     int loadedPage;

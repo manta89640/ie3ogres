@@ -69,7 +69,7 @@
 .public _ZN7SButton9setBoundsEiiii
 .public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 .public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
-.public FUN_ov16_020f52f4
+.public _ZN13MenuSelection12setSelectionEi
 .public _u32_div_f
 .public _ZN8CUnitMan13clearAllUnitsEv
 .public _ZN8CUnitMan13findEmptySlotEv
