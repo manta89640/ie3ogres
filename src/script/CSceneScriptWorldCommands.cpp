@@ -27,7 +27,6 @@ extern st_save_match_result gTaisenRouteProgress[];
 extern const char gIzTypeKey[];
 
 #ifndef NONMATCHING
-extern "C" void _ZN11CCameraCtrl18getCurrentRotationEv(void);
 extern "C" void _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable(void);
 extern "C" void _ZN7Archive14PackHeaderReadEPKcmPlPm(void);
 extern "C" void _ZN7CFileIO13getFileLengthEPKc(void);
@@ -47,139 +46,42 @@ BOOL CSceneScriptThread::scriptGetCameraSequenceFrames(SScriptEvent *event, s32 
     return TRUE;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_scalarize off
 BOOL CSceneScriptThread::scriptGetCameraRotationX(SScriptEvent *event, s32 *result)
 {
-    UScriptVariable argv[32];
-    MI_CpuFill8(argv, 0, sizeof(argv));
-    SScriptEvent *next = this->evaluateArguments(event, argv);
-    event->complete = TRUE;
+    UScriptVariable arguments[32];
+    MI_CpuFill8(arguments, 0, sizeof(arguments));
+    SScriptEvent *next = this->evaluateArguments(event, arguments);
     event->state++;
+    event->complete = TRUE;
     event->next = next;
-    const VecFx32 *angles = gCameraCtrl->getCurrentRotation();
     VecFx32 rotation;
-    VEC_Set(&rotation, angles->x, angles->y, angles->z);
+    rotation = *gCameraCtrl->getCurrentRotation();
     fx32 degrees = FX_IDX_TO_DEG(rotation.x);
     if (result != NULL) {
         *result = degrees;
     }
     return TRUE;
 }
-#else
-asm BOOL CSceneScriptThread::scriptGetCameraRotationX(SScriptEvent *event, s32 *result)
-{
-    stmfd sp!, {r4, r5, r6, r7, lr}
-    sub sp, sp, #0x8c
-    add r6, sp, #0xc
-    mov r7, r0
-    mov r4, r2
-    mov r3, #0
-    mov r5, r1
-    mov r0, r6
-    mov r1, r3
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r5
-    mov r2, r6
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r3, [r5, #0xb]
-    mov r2, #1
-    ldr r1, =gCameraCtrl
-    add r3, r3, #1
-    strb r3, [r5, #0xb]
-    strb r2, [r5, #0xa]
-    str r0, [r5, #4]
-    ldr r0, [r1]
-    bl _ZN11CCameraCtrl18getCurrentRotationEv
-    ldr r12, [r0]
-    mov r1, #0x1680000
-    umull r5, r3, r12, r1
-    mov r2, r12, asr #0x1f
-    mla r3, r2, r1, r3
-    adds r1, r5, #0x80000
-    ldr r5, [r0, #4]
-    ldr r2, [r0, #8]
-    adc r0, r3, #0
-    mov r1, r1, lsr #0x14
-    orr r1, r1, r0, lsl #12
-    cmp r4, #0
-    str r12, [sp]
-    str r5, [sp, #4]
-    str r2, [sp, #8]
-    strne r1, [r4]
-    mov r0, #1
-    add sp, sp, #0x8c
-    ldmfd sp!, {r4, r5, r6, r7, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 BOOL CSceneScriptThread::scriptGetCameraRotationY(SScriptEvent *event, s32 *result)
 {
-    UScriptVariable argv[32];
-    MI_CpuFill8(argv, 0, sizeof(argv));
-    SScriptEvent *next = this->evaluateArguments(event, argv);
-    event->complete = TRUE;
+    UScriptVariable arguments[32];
+    MI_CpuFill8(arguments, 0, sizeof(arguments));
+    SScriptEvent *next = this->evaluateArguments(event, arguments);
     event->state++;
+    event->complete = TRUE;
     event->next = next;
-    const VecFx32 *angles = gCameraCtrl->getCurrentRotation();
     VecFx32 rotation;
-    VEC_Set(&rotation, angles->x, angles->y, angles->z);
+    rotation = *gCameraCtrl->getCurrentRotation();
     fx32 degrees = FX_IDX_TO_DEG(rotation.y);
     if (result != NULL) {
         *result = degrees;
     }
     return TRUE;
 }
-#else
-asm BOOL CSceneScriptThread::scriptGetCameraRotationY(SScriptEvent *event, s32 *result)
-{
-    stmfd sp!, {r4, r5, r6, r7, lr}
-    sub sp, sp, #0x8c
-    add r6, sp, #0xc
-    mov r7, r0
-    mov r4, r2
-    mov r3, #0
-    mov r5, r1
-    mov r0, r6
-    mov r1, r3
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r5
-    mov r2, r6
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r3, [r5, #0xb]
-    mov r2, #1
-    ldr r1, =gCameraCtrl
-    add r3, r3, #1
-    strb r3, [r5, #0xb]
-    strb r2, [r5, #0xa]
-    str r0, [r5, #4]
-    ldr r0, [r1]
-    bl _ZN11CCameraCtrl18getCurrentRotationEv
-    ldr r12, [r0, #4]
-    mov r1, #0x1680000
-    umull r5, r3, r12, r1
-    mov r2, r12, asr #0x1f
-    mla r3, r2, r1, r3
-    adds r1, r5, #0x80000
-    ldr r5, [r0]
-    ldr r2, [r0, #8]
-    adc r0, r3, #0
-    mov r1, r1, lsr #0x14
-    orr r1, r1, r0, lsl #12
-    cmp r4, #0
-    str r12, [sp, #4]
-    str r5, [sp]
-    str r2, [sp, #8]
-    strne r1, [r4]
-    mov r0, #1
-    add sp, sp, #0x8c
-    ldmfd sp!, {r4, r5, r6, r7, pc}
-}
-#endif
+#pragma pop
 
 BOOL CSceneScriptThread::scriptGetWorldResultKind(SScriptEvent *event, s32 *result)
 {
