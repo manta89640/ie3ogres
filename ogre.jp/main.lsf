@@ -614,6 +614,8 @@ Overlay overlay47
 {
 	After overlay16
 	Object main.nef.p/asm_overlay47_overlay47.s.o
+	Object main.nef.p/src_adventurescreen_CMainAdventureScreenTaisenRoute.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_destructors.s.o
 }
 Overlay overlay48
 {

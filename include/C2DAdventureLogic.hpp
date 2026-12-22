@@ -12,7 +12,11 @@ public:
 
     /* 0x02054f60 */ void reset(void);
 
-    u8 unk4[0x191c];
+    void setRouteCursor(int node);
+
+    u8 adventureState[0x1914];
+    int routeCursor;
+    u8 resumeState[4];
 };
 
 extern C2DAdventureLogic *g2DAdventureLogic;

@@ -47,6 +47,7 @@ ie3ogre_cpp += files(
     'adventurescreen/CSubAdventureScreenConfig.cpp',
     'adventurescreen/CSubAdventureScreenTaisenRoute.cpp',
     'adventurescreen/TaisenRoutePresentation.cpp',
+    'adventurescreen/CMainAdventureScreenTaisenRoute.cpp',
     'CPhonePassword.cpp',
     'cardscreen/CCardScreenManager.cpp',
     'cardscreen/CMainCardScreenInit.cpp',

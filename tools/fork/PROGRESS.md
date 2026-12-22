@@ -102,3 +102,4 @@
 | 2026-12-21 | overlay16/scenescriptthread.s, scenedirection.s | split into 3 and 2 asm pieces (by function count) so parallel agents own disjoint files; SBINs unchanged | split asm for parallel decomp |
 | 2026-12-21 | separate mods from main | reverted the data of 28 mod commits (技テスト１, ザ・クレスト, New Game skip, 神 嬢) and removed tools/mods; mods live on custom-moves; make 3/3 | separate mods from main |
 | 2026-12-22 | overlay104/overlay104.s | Taisen Route lower screen, text layers, match totals, resource loading and display setup. Two assembly fallbacks for unpackPictures and update. 3/3 checksums. | decompile CSubAdventureScreenTaisenRoute.cpp |
+| 2026-12-22 | overlay47/overlay47.s | Matched all seven node validation, route traversal, reward recruitment and page cursor methods. ROM, filesystem and SBIN passed. | decompile CMainAdventureScreenTaisenRoute.cpp |

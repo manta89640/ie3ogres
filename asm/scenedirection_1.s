@@ -781,7 +781,7 @@ _0203097C:
 	ldr r0, _02030F48 ; =g2DAdventureLogic
 	mov r1, r7
 	ldr r0, [r0]
-	bl FUN_ov0_020cd0ec
+	bl _ZN17C2DAdventureLogic14setRouteCursorEi
 	ldr r5, [r9]
 	mov r4, #0x8a
 	mov r0, r5
@@ -1131,7 +1131,7 @@ _02030E98:
 	ldr r0, _02030F48 ; =g2DAdventureLogic
 	mov r1, r7
 	ldr r0, [r0]
-	bl FUN_ov0_020cd0ec
+	bl _ZN17C2DAdventureLogic14setRouteCursorEi
 	ldr r5, [r9]
 	mov r4, #0x8e
 	mov r0, r5

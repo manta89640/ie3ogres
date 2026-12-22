@@ -502,7 +502,7 @@ _020BD200:
 	cmp r0, #0
 	beq _020BD218
 	mov r1, r5
-	bl FUN_ov47_0211e17c
+	bl _ZN31CMainAdventureScreenTaisenRouteC1EP14CScreenManager
 _020BD218:
 	str r0, [r4, #4]
 	ldmfd sp!, {r4, r5, r6, pc}
@@ -18812,12 +18812,12 @@ _020CD0E4: .word g2DAdventureLogic
 _020CD0E8: .word 0x0B60B60B
 	arm_func_end FUN_ov0_020ccdbc
 
-	arm_func_start FUN_ov0_020cd0ec
-FUN_ov0_020cd0ec: ; 0x020CD0EC
+	arm_func_start _ZN17C2DAdventureLogic14setRouteCursorEi
+_ZN17C2DAdventureLogic14setRouteCursorEi: ; 0x020CD0EC
 	add r0, r0, #0x1000
 	str r1, [r0, #0x918]
 	bx lr
-	arm_func_end FUN_ov0_020cd0ec
+	arm_func_end _ZN17C2DAdventureLogic14setRouteCursorEi
 
 	arm_func_start FUN_ov0_020cd0f8
 FUN_ov0_020cd0f8: ; 0x020CD0F8

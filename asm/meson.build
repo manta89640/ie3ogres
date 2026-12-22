@@ -76,6 +76,7 @@ ie3ogre_asm += files(
     'overlay45/overlay45.s',
     'overlay46/overlay46.s',
     'overlay47/overlay47.s',
+    'overlay47/taisen_route_destructors.s',
     'overlay48/overlay48.s',
     'overlay49/overlay49.s',
     'overlay50/overlay50.s',

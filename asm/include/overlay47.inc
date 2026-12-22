@@ -96,9 +96,8 @@
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_ov0_020cd0ec
+.public _ZN17C2DAdventureLogic14setRouteCursorEi
 .public _ZN9CRpgWorld18setPendingJoinUnitEii
-.public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen8isPausedEv
 .public _ZN12CommonScreen17startWirelessSyncEv
@@ -119,3 +118,12 @@
 .public _ZN12CommonScreen8transferEPv
 .public _ZN12CommonScreen6signalEi
 .public _ZN12CommonScreen5stateEv
+.public _ZN31CMainAdventureScreenTaisenRoute11isNodeValidEPK15TaisenRouteNode
+.public _ZN31CMainAdventureScreenTaisenRoute11traceAccessEii
+.public _ZN31CMainAdventureScreenTaisenRoute20canClaimFirstRecruitEv
+.public _ZN31CMainAdventureScreenTaisenRoute21canClaimSecondRecruitEv
+.public _ZN31CMainAdventureScreenTaisenRoute16beginRecruitmentEv
+.public _ZN31CMainAdventureScreenTaisenRoute16claimRecruitmentEv
+.public _ZN31CMainAdventureScreenTaisenRoute15selectPageEntryEv
+.public _ZN31CMainAdventureScreenTaisenRouteD1Ev
+.public _ZN31CMainAdventureScreenTaisenRouteD0Ev
