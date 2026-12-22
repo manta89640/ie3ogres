@@ -1049,7 +1049,6 @@ Overlay overlay114
 {
 	After overlay57
 	Object main.nef.p/src_playscreen_CSubPlayScreenAction.cpp.o
-	Object main.nef.p/asm_overlay114_ov114_data.s.o
 }
 Overlay overlay115
 {

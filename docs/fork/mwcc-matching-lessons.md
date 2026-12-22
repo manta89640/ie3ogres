@@ -701,3 +701,10 @@ of the boolean moves. With `#pragma opt_rebuildlogicals off`, mwcc initializes
 a local `BOOL` to zero before testing the two pointers and conditionally
 sets it to one. Keep the screen pointer in a local inside the final branch
 so its load precedes the stack arguments to addStatic.
+
+### Two-row HUD tiles
+
+CSubPlayScreenAction::updateHud selects a six-column, two-row tile map.
+Using `period * 12` made mwcc load 12 and 6 separately. The expression
+`(period * 6 << 1)` reuses the width argument and combines the row shift
+with the size of a tile in the address calculation.

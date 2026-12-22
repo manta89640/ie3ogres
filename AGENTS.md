@@ -230,6 +230,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - `#pragma opt_rebuildlogicals off` keeps the initial false value and conditional true move
   for `BOOL ready = screen != NULL && tile != NULL` in CSubTitleScreenCollection::setupScreens.
 
+- For a two-row HUD graphic, `(period * 6 << 1)` keeps the width available for ScreenCopy
+  and combines the row shift with the 16-bit tile stride. See CSubPlayScreenAction::updateHud.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip
