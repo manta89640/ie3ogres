@@ -5,13 +5,14 @@ import tempfile
 from pathlib import Path
 
 import skip_prologue as story
-from great_valley import TEAM, WEAR, UNITS, MANUALS, GameData, table
+from great_valley import FORMATION, TEAM, WEAR, UNITS, MANUALS, ROSTER_SLOTS, GameData, table
 from actscript import ssd, text
 
 EVENTS = {6:32022000, 7:32031200, 9:32041600, 10:32052400, 11:32061700, 12:32061800, 15:32100800}
 PARTICIPANTS = {6:(2404,3001), 7:(3001,10), 9:(2338,2,3005,3002,3001,1,3,3006,10),
                 10:(1,30,3005), 11:(30,), 12:(2381,10,3004,3001), 15:(1,)}
 KINGDOM = 32091650
+SET_STARTING_FORMATION = 0x412E
 DEFAULT = bytes.fromhex('f3400201110000000100000001000000')
 
 
@@ -65,16 +66,21 @@ def free_lineup(nodes, code):
 def new_game(tree):
     old = story.initial_team()
     old[1] = call(0x40F3,TEAM,1)
-    if any(call(0x403E,UNITS[0],1,1) in part.get('block',[]) for part in tree):
-        return
+    bench = (1,3,30,10,2381)
+    lineup = UNITS[:11]+bench
+    setup = old[:2] + [call(SET_STARTING_FORMATION, FORMATION)]
+    for u,n in zip(lineup,ROSTER_SLOTS,strict=True):
+        setup.extend((call(0x403E,u,1,n),call(0x4073,u,n)))
+    for part in tree:
+        block = part.get('block', [])
+        if call(0x403E,UNITS[0],1,1) in block:
+            pos = block.index(old[1])-1
+            end = block.index(call(0x4073,bench[-1],16))+1
+            block[pos:end] = setup
+            return
     start, = (part['block'] for part in tree if old[2] in part.get('block',[]))
     pos = start.index(old[2])-2
     assert start[pos:pos+len(old)] == old
-    bench = (1,3,30,10,2381)
-    lineup = UNITS[:11]+bench
-    setup = old[:2]
-    for n,u in enumerate(lineup,1):
-        setup.extend((call(0x403E,u,1,n),call(0x4073,u,n)))
     for u in story.MATCH_LINEUP:
         if u not in bench:
             setup.append(call(0x403E,u,1))

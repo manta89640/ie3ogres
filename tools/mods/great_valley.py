@@ -20,8 +20,8 @@ LEARN = (
     (122, 1, 211, 10, 495, 25, 137, 41),
     (482, 1, 466, 13, 54, 24, 488, 45),
     (68, 1, 128, 1, 479, 15, 355, 37),
-    (59, 1, 213, 9, 484, 33, 115, 46),
-    (105, 1, 485, 18, 380, 30, 212, 42),
+    (59, 1, 499, 9, 484, 33, 115, 46),
+    (105, 1, 485, 18, 266, 30, 212, 42),
     (76, 1, 481, 17, 139, 28, 244, 40),
     (56, 1, 468, 10, 477, 32, 65, 48),
     (66, 1, 217, 1, 470, 17, 365, 40),
@@ -32,10 +32,37 @@ LEARN = (
     (63, 1, 151, 17, 490, 33, 306, 52),
     (433, 1, 235, 20, 52, 31, 491, 52),
     (146, 1, 70, 31, 61, 40, 492, 52),
-    (278, 1, 61, 1, 475, 30, 60, 51),
-    (187, 1, 61, 1, 474, 30, 51, 47),
+    (278, 1, 83, 1, 475, 30, 60, 51),
+    (187, 1, 83, 1, 474, 30, 51, 47),
 )
 MANUALS = {857: 473, 858: 486, 859: 487}
+# Formation 15 puts its wide midfielders in slots 5 and 8.
+FORMATION = 15
+ROSTER_SLOTS = (1, 2, 3, 4, 5, 8, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16)
+MID_HIGH, HIGH, TOP = 410, 435, 455
+START_PERCENT = {MID_HIGH: 30, HIGH: 34, TOP: 38}
+STATS = ('shoot', 'dribble', 'defense', 'pass', 'speed', 'guts', 'luck')
+# Position, element, tier, GP, TP, Kick, Body, Guard, Control, Speed, Guts, Stamina at Lv99.
+PROFILES = (
+    ('GK', '火', HIGH, 133, 147, 60, 53, 82, 56, 52, 76, 56),
+    ('DF', '林', MID_HIGH, 124, 128, 44, 60, 72, 58, 68, 58, 50),
+    ('DF', '山', HIGH, 135, 142, 65, 55, 81, 51, 50, 72, 61),
+    ('DF', '風', MID_HIGH, 126, 125, 43, 64, 70, 57, 71, 55, 50),
+    ('MF', '風', HIGH, 131, 145, 67, 75, 45, 68, 78, 51, 51),
+    ('MF', '林', MID_HIGH, 128, 127, 56, 70, 43, 64, 76, 52, 49),
+    ('MF', '山', HIGH, 135, 146, 62, 68, 67, 73, 56, 55, 54),
+    ('MF', '風', HIGH, 133, 143, 73, 72, 45, 70, 71, 56, 48),
+    ('FW', '林', HIGH, 134, 141, 77, 62, 60, 55, 65, 63, 53),
+    ('FW', '火', HIGH, 130, 150, 83, 60, 57, 60, 55, 68, 52),
+    ('FW', '山', HIGH, 132, 148, 81, 65, 43, 67, 61, 68, 50),
+    ('DF', '林', TOP, 145, 165, 70, 67, 85, 64, 56, 63, 50),
+    ('FW', '風', TOP, 144, 157, 82, 74, 57, 63, 78, 55, 46),
+    ('FW', '山', TOP, 140, 164, 87, 64, 44, 71, 67, 69, 53),
+    ('DF', '林', TOP, 148, 155, 62, 53, 84, 53, 76, 74, 53),
+    ('FW', '火', TOP, 141, 168, 91, 66, 40, 65, 63, 75, 55),
+    ('FW', '林', TOP, 150, 156, 87, 72, 42, 71, 74, 60, 49),
+    ('GK', '林', TOP, 148, 160, 48, 58, 90, 58, 55, 85, 61),
+)
 
 
 def register_png(source, directory, name):
@@ -201,10 +228,19 @@ def install_kit(game, assets):
 def squad(game):
     players = game.load_players()
     by_id = {p['unitNo']: p for p in players}
-    for n, (unit, moves) in enumerate(zip(UNITS, LEARN, strict=True), 1):
+    for n, (unit, moves, profile) in enumerate(zip(UNITS, LEARN, PROFILES, strict=True), 1):
         player = by_id[unit]
+        position, element, tier, gp, tp, *stats = profile
+        assert sum(stats) == tier
         player['defaultWearNo'] = WEAR
-        player['position'] = 1 if n in (1,18) else 2 if n <= 4 or n in (12,15) else 3 if n <= 8 else 4
+        player['position'] = ('GK', 'DF', 'MF', 'FW').index(position) + 1
+        player['element'] = '風林火山'.index(element) + 1
+        player['statTotalCap'] = tier + 20
+        for key, value in zip(('gp', 'tp', *STATS), (gp, tp, *stats), strict=True):
+            percent = {'gp': 50, 'tp': 60}.get(key, START_PERCENT[tier])
+            player[key+'Lv1'] = (value * percent + 50) // 100
+            player[key+'Lv99'] = value
+            player[key+'Curve'] = 1
         if n in (17,18):
             player['nickname'] = 'サーレム' if n == 17 else 'バルテミ'
         for j in range(4):
@@ -214,10 +250,10 @@ def squad(game):
     teams = game.load_teams()
     base = copy.deepcopy(teams[1])
     base.update(code=TEAM, teamNo=TEAM, name='グレイトヴァリー', wearNo=WEAR,
-                teamNameNoNext=0, captainUnitNo=UNITS[0])
+                teamNameNoNext=0, captainUnitNo=UNITS[0], fmtNormal=FORMATION)
     for number, member in enumerate(base['members'], 1):
         member.update(unitNo=UNITS[number-1] if number<=18 else 0,
-                      rosterSlot=number if number<=16 else 0, uniformNo=number if number<=18 else 0,
+                      rosterSlot=ROSTER_SLOTS[number-1] if number<=16 else 0, uniformNo=number if number<=18 else 0,
                       levelOffset=0, aiCmdMode=0)
     by_team = {team['code']: team for team in teams}
     assert TEAM not in by_team or by_team[TEAM]['name'] == base['name']

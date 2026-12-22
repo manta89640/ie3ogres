@@ -37,6 +37,7 @@ MATCHES = {
 PATH = ((0, 30, 28), (21, 81, 28), (22, 135, 28), (26, 187, 28), (23, 187, 79),
         (24, 135, 79), (27, 81, 79), (28, 81, 128), (25, 135, 128))
 BONUS = 511
+REMATCH_BONUS = 503
 OGRE_MATCH = 90
 DROPS = (859, 858, 857)
 CLEAR_MANUALS = {860: 474, 861: 475}
@@ -93,6 +94,8 @@ def rewards(game):
     bonuses = game.doc('clbonus.json')['entries']
     assert bonuses[BONUS]['dropItems'] in ([0, 0, 0], list(DROPS))
     bonuses[BONUS] = dict(bonuses[12], dropItems=list(DROPS), dropRates=[25]*3, extraDropRates=[0]*3)
+    assert bonuses[REMATCH_BONUS]['dropItems'] in ([0, 0, 0], list(DROPS))
+    bonuses[REMATCH_BONUS] = dict(bonuses[BONUS], dropRates=[100]*3)
     drops = [SOUTHAMPTON_KIT, 995, ENGLAND_KIT]
     assert bonuses[ENGLAND_BONUS]['dropItems'] in ([0, 0, 0], drops)
     bonuses[ENGLAND_BONUS] = dict(bonuses[79], dropItems=drops, dropRates=[25, 20, 25])
@@ -107,6 +110,7 @@ def route(game, teams):
         table.encode_record(schema, row, raw)
     assert struct.unpack_from('<HBB', raw, 23*48) == (54, 1, SHROUD_LEVEL)
     assert all(i in (702, 705) or struct.unpack_from('<H', raw, i*48+12)[0] != BONUS for i in range(len(raw)//48))
+    assert all(i == 705 or struct.unpack_from('<H', raw, i*48+12)[0] != REMATCH_BONUS for i in range(len(raw)//48))
     assert all(i in (703, 704) or struct.unpack_from('<H', raw, i*48+12)[0] != ENGLAND_BONUS for i in range(len(raw)//48))
     original = (LOGIC / 'PracticeGame0F.dat').read_bytes()
     nodes = list(NODE.iter_unpack(original))
@@ -129,7 +133,7 @@ def route(game, teams):
             struct.pack_into('<H', raw, start+4, ST_MARYS)
             struct.pack_into('<H', raw, start+12, ENGLAND_BONUS)
         if team in (TEAM, SHROUD_AWAY):
-            struct.pack_into('<H', raw, start+12, BONUS)
+            struct.pack_into('<H', raw, start+12, REMATCH_BONUS if team == SHROUD_AWAY else BONUS)
             ogre_bgm, = struct.unpack_from('<H', raw, OGRE_MATCH*48+18)
             struct.pack_into('<H', raw, start+18, ogre_bgm)
     commands = game.load_commands()

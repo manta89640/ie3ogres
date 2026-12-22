@@ -5,7 +5,7 @@ import zlib
 from great_valley import DATA, ROOT, GameData, ieutil, sprite_palette, table
 from great_valley_recruits import (PRINCIPAL, RAIMON_STUDENT, ROUTE_QUESTION, SCOUT_EVENT, SHROUD,
                                    SHROUD_ENCOUNTERS, SHROUD_NAMES, STUDENT_QUESTION, gate_route, route_choice)
-from shroud_academy import BONUS, CAPTAIN, KEEPER, MATCHES, NAME, NODE, ROSTER, TEAM, WEAR
+from shroud_academy import BONUS, CAPTAIN, KEEPER, MATCHES, NAME, NODE, REMATCH_BONUS, ROSTER, TEAM, WEAR
 from shroud_academy import ENGLAND, ENGLAND_AWAY, ENGLAND_SCOUTS, ENGLAND_WEAR, SHROUD_AWAY, england_names
 from england_kit import TILES
 from shroud_kit import GREAT_VALLEY_TILES, NAME_TILES, OUTLINES, source_label
@@ -67,11 +67,14 @@ def test_rewards():
     assert games[702*48+3] == games[23*48+3] == 34
     for match in (21, 27, 90, 431, 702, 705):
         assert struct.unpack_from('<H', games, match*48+18) == (40,)
-    assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == BONUS] == [702, 705]
     bonuses = game.doc('clbonus.json')
     schema = table.parse_schema(bonuses['schema'])
-    row = table.decode_record(schema, (BUILT / 'logic/clbonus.dat').read_bytes(), BONUS * table.record_size(schema))
-    assert row['dropItems'] == [859, 858, 857] and row['dropRates'] == [25]*3
+    packed_bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
+    for match, bonus, rate in ((702, BONUS, 25), (705, REMATCH_BONUS, 100)):
+        assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == bonus] == [match]
+        row = table.decode_record(schema, packed_bonuses, bonus * table.record_size(schema))
+        assert row['dropItems'] == [859, 858, 857] and row['dropRates'] == [rate]*3
+        assert row['extraDropRates'] == [0]*3
     items = (BUILT / 'logic/item.dat').read_bytes()
     order = list(struct.iter_unpack('<H', packed('logic/itemsortlist.dat').read_bytes()))
     for item, move in ((859, 487), (858, 486), (857, 473), (860, 474), (861, 475)):

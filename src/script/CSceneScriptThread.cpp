@@ -3,6 +3,7 @@
 #include <nitro.h>
 
 #include "CAllocator.hpp"
+#include "CLogicThink.hpp"
 #include "CSceneScriptData.hpp"
 #include "CSceneScriptFileContext.hpp"
 #include "CSceneScriptManager.hpp"
@@ -480,6 +481,8 @@ SScriptEvent *CSceneScriptThread::executeEvents(SScriptEvent *from, SScriptEvent
     return from;
 }
 
+static const u16 SetStartingFormation = 0x412E;
+
 BOOL CSceneScriptThread::executeEvent(SScriptEvent *event, s32 *result)
 {
     BOOL ret;
@@ -494,7 +497,19 @@ BOOL CSceneScriptThread::executeEvent(SScriptEvent *event, s32 *result)
         ret = this->event_3xxx(event, &v0);
         break;
     case 4:
-        ret = this->event_4xxx(event, &v0);
+        if (event->inst->id == SetStartingFormation && event->inst->argc == 1 &&
+            CSceneScriptData::getArgType(event->inst, 0) == SCRIPT_ARGTYPE_INT) {
+            st_team_info *team = gLogicThink.getTeamInfo(0);
+            team->tir.fmtNormal = CSceneScriptData::getArgs(event->inst)[0];
+            team->fmtWc = team->tir.fmtNormal;
+            event->next = event + 1;
+            event->complete = TRUE;
+            event->state++;
+            v0 = TRUE;
+            ret = TRUE;
+        } else {
+            ret = this->event_4xxx(event, &v0);
+        }
         break;
     case 6:
         ret = this->event_6xxx(event, &v0);

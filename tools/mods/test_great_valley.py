@@ -2,22 +2,44 @@
 import struct
 import zlib
 
-from great_valley import (DATA, LEARN, MANUALS, ROOT, SPRITE_SET, TEAM, UNITS, WEAR,
+from great_valley import (DATA, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SPRITE_SET, STATS, TEAM, UNITS, WEAR,
                           GameData, ieutil, sprite_palette, table)
-from great_valley_story import EVENTS, KINGDOM, PARTICIPANTS, call, expr, functions, story, ssd, text
+from great_valley_story import EVENTS, KINGDOM, PARTICIPANTS, call, encode, expr, functions, new_game, story, ssd, text
 from record_great_valley import jobs
+from test_save import stat_at
 from actscript.build import load_compression
 
 
 def check_players(game):
     players = {p['unitNo']: p for p in game.load_players()}
-    for unit, expected in zip(UNITS, LEARN, strict=True):
+    commands = game.load_commands()
+    curves = game.doc('status_up.json')['entries']
+    positions = [1] + [2]*3 + [3]*4 + [4]*3 + [2, 4, 4, 2, 4, 4, 1]
+    growth = {410: [], 435: [], 455: []}
+    for n, (unit, expected, profile) in enumerate(zip(UNITS, LEARN, PROFILES, strict=True), 1):
         player = players[unit]
         actual = tuple(player[f'learn{i}{field}'] for i in range(4) for field in ('Command', 'Level'))
         assert actual == expected and player['defaultWearNo'] == WEAR, unit
+        assert player['position'] == positions[n-1]
+        assert player['element'] == '風林火山'.index('火林山風風林山風林火山林風山林火林林'[n-1])+1
+        total = 455 if n >= 12 else 410 if n in (2, 4, 6) else 435
+        assert sum(player[s+'Lv99'] for s in STATS) == total
+        assert player['statTotalCap'] == total + 20
+        for key, maximum in zip(('gp', 'tp', *STATS), profile[3:], strict=True):
+            assert 0 < player[key+'Lv1'] < player[key+'Lv99'] == maximum
+            curve = curves[player[key+'Curve']]['curve']
+            assert curve[0] == 0 and curve[98] == 100
+        growth[total].append([sum(stat_at(player, key, level, curves) for key in STATS) for level in range(1, 100)])
+        for command, level in zip(actual[::2], actual[1::2]):
+            assert commands[command]['tpCost'] <= stat_at(player, 'tp', level, curves)
+    for medium, high, top in zip(*(zip(*tier) for tier in growth.values())):
+        assert max(medium) < min(high) and max(high) < min(top)
     team, = (t for t in game.load_teams() if t['code'] == TEAM)
     assert team['name'] == 'グレイトヴァリー' and team['wearNo'] == WEAR
     assert tuple(m['unitNo'] for m in team['members'][:18]) == UNITS
+    assert team['fmtNormal'] == 15
+    assert tuple(m['rosterSlot'] for m in team['members'][:16]) == ROSTER_SLOTS
+    assert [m['uniformNo'] for m in team['members'][:18]] == list(range(1, 19))
     return players
 
 
@@ -30,6 +52,8 @@ def check_items(game):
         assert struct.unpack_from('<BH', record, 29) == (15, command)
     bonus = game.doc('clbonus.json')['entries'][14]
     assert bonus['dropItems'] == list(MANUALS) and bonus['dropRates'] == [100]*3
+    games = (ROOT/'build/files/data_iz/logic/games.dat').read_bytes()
+    assert struct.unpack_from('<H10xH', games, 24*48) == (55, 14)
 
 
 def check_scripts(players):
@@ -40,12 +64,17 @@ def check_scripts(players):
     for scripts in (events, matches):
         assert not any('強制コマンド'.encode('cp932') in data for data in scripts.values())
     opening = ssd.parse(events[story.CHAPTER_1], False)
+    setup = text.tree_from_insts(opening)
+    new_game(setup)
+    assert encode(setup) == events[story.CHAPTER_1]
     lineup = UNITS[:11] + (1, 3, 30, 10, 2381)
     slots = [(i.args[0][1], i.args[1][1]) for i in opening if i.op == 0x4073]
-    assert slots[:16] == [(unit, slot) for slot, unit in enumerate(lineup, 1)]
+    assert slots[:16] == list(zip(lineup, ROSTER_SLOTS, strict=True))
+    assert [i.args[2][1] for i in opening if i.op == 0x403E and len(i.args) == 3][:16] == list(ROSTER_SLOTS)
     recruits = [i.args[0][1] for i in opening if i.op == 0x403E]
     assert recruits[:27] == list(lineup) + [u for u in story.MATCH_LINEUP if u not in lineup]
     assert ssd.Inst(0x40F3, 1, [(1, TEAM), (1, 1)]) in opening
+    assert [i.args for i in opening if i.op == 0x412E] == [[(1, 15)]]
     for item in (959, 979, 502):
         assert ssd.Inst(0x404B, 1, [(1, item)]) in ssd.parse(events[KINGDOM], False)
     grants = 0
@@ -141,6 +170,14 @@ def check_sprites(game):
 
 def check_build(game):
     built = ROOT/'build/files/data_iz'
+    header = (built/'logic/team.pkh').read_bytes()
+    count, = struct.unpack_from('<H', header, 22)
+    start = struct.unpack_from(f'<{count}I', header, 48).index(TEAM) * 352
+    teams = (built/'logic/team.pkb').read_bytes()
+    assert struct.unpack_from('<HH', teams, start+32) == (TEAM, 15)
+    for i, unit in enumerate(UNITS):
+        member = struct.unpack_from('<HBB', teams, start+64+i*8)
+        assert member == (unit, ROSTER_SLOTS[i] if i < 16 else 0, i+1)
     for path in ('script/eve', 'script/mch', 'face2d/ppu', 'spr/char/ppb', 'spr/char/pcb'):
         for ext in ('.pkb', '.pkh'):
             assert (built/(path+ext)).read_bytes() == (DATA/(path+ext)).read_bytes(), path
@@ -168,5 +205,5 @@ if __name__ == '__main__':
     check_items(game)
     check_sprites(game)
     check_build(game)
-    assert len(list(jobs())) == 36
+    assert len(list(jobs())) == 37
     print('Great Valley checks passed')
