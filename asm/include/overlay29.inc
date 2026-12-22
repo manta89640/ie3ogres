@@ -53,7 +53,7 @@
 .public gUnitMan
 .public _ZN12CSprAnimCtrl6updateEm
 .public _ZN12CSprAnimCtrl6isBusyEv
-.public _ZN8CUnitMan15removeCompanionEs
+.public _ZN8CUnitMan15removeCompanionEi
 .public _ZN8CUnitMan7addUnitEsiti
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN8Graphics15FadeScreenBlackE12EngineSelectl

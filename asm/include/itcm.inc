@@ -189,7 +189,7 @@
 .public _ZN11CLogicThink19freeScoutSearchDataEv
 .public FUN_0206f9dc
 .public _Z14GetUnitTeamIdxP4Unit
-.public _ZN8CUnitMan15removeCompanionEs
+.public _ZN8CUnitMan15removeCompanionEi
 .public _ZN4Unit15isStatusFlag200Ev
 .public _ZN4Unit17removeStatusFlagsEt
 .public _ZN4Unit15isStatusFlag100Ev

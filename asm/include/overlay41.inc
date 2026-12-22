@@ -214,7 +214,7 @@
 .public _ZN12C3DPlaneCtrl8setAlphaEiih
 .public _s32_div_f
 .public _ZN4Unit14addStatusFlagsEt
-.public _ZN8CUnitMan15removeCompanionEs
+.public _ZN8CUnitMan15removeCompanionEi
 .public gActiveUnitMan
 .public _ZN8CUnitMan9swapUnitsEss
 .public _ZN4Unit14setWirelessAidEi

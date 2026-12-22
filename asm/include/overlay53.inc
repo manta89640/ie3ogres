@@ -131,7 +131,7 @@
 .public _ZN11CLogicThink19removeUnitFromPartyEii
 .public _ZN11CLogicThink19getTeamRosterUnitNoEii
 .public _ZN8CUnitMan9swapUnitsEss
-.public _ZN8CUnitMan15removeCompanionEs
+.public _ZN8CUnitMan15removeCompanionEi
 .public gActiveUnitMan
 .public _ZN11CLogicThink21setUnitRosterPositionEiiii
 .public FUN_ov16_020edfb0

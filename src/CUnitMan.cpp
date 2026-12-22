@@ -11,7 +11,7 @@
 #ifndef NONMATCHING
 extern "C" {
 void _ZN8CUnitMan7hasUnitEti(void);
-void _ZN8CUnitMan15removeCompanionEs(void);
+void _ZN8CUnitMan15removeCompanionEi(void);
 void _ZN8CUnitMan13allocUnitSlotEv(void);
 void _Z13UnitSaveClearP12st_unit_save(void);
 void _ZN8CUnitMan15getManagerFlagsEv(void);
@@ -228,7 +228,7 @@ asm Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
 _skipHasUnit:
     mov r0, r5
     mov r1, r8
-    bl _ZN8CUnitMan15removeCompanionEs
+    bl _ZN8CUnitMan15removeCompanionEi
     mov r0, r5
     bl _ZN8CUnitMan13allocUnitSlotEv
     movs r4, r0
@@ -387,7 +387,7 @@ Unit *CUnitMan::copyUnit(s16 slotIdx, Unit *srcUnit)
     return dstUnit;
 }
 
-void CUnitMan::removeCompanion(s16 companionIdx)
+void CUnitMan::removeCompanion(int companionIdx)
 {
     Unit *unit = getUnit(companionIdx);
     if (unit == NULL) {
@@ -401,33 +401,12 @@ void CUnitMan::removeCompanion(s16 companionIdx)
     companions[companionIdx] = NULL;
 }
 
-#ifdef NONMATCHING
 void CUnitMan::clearAllUnits(void)
 {
     for (int i = 0; i < unitCount; i++) {
         removeCompanion(i);
     }
 }
-#else
-asm void CUnitMan::clearAllUnits(void)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r5, r0
-    ldrh r0, [r5, #0x18]
-    mov r4, #0
-    cmp r0, #0
-    ldmlefd sp!, {r3, r4, r5, pc}
-_loop:
-    mov r0, r5
-    mov r1, r4
-    bl _ZN8CUnitMan15removeCompanionEs
-    ldrh r0, [r5, #0x18]
-    add r4, r4, #1
-    cmp r4, r0
-    blt _loop
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
 
 void CUnitMan::swapUnits(s16 slotA, s16 slotB)
 {

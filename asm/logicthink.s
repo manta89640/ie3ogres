@@ -4394,7 +4394,7 @@ FUN_0204d4e8: ; 0x0204D4E8
 	ldr r2, _0204D520 ; =0x0209A11C
 	ldrsh r1, [r0, #0x94]
 	ldr r0, [r2]
-	bl _ZN8CUnitMan15removeCompanionEs
+	bl _ZN8CUnitMan15removeCompanionEi
 	mov r0, #1
 	ldmfd sp!, {r4, pc}
 _0204D520: .word gActiveUnitMan

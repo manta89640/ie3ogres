@@ -778,7 +778,7 @@ _0211A9D8:
 	bl FUN_ov29_0211f2dc
 	mov r1, r8
 	add r0, r9, #0x1a0
-	bl _ZN8CUnitMan15removeCompanionEs
+	bl _ZN8CUnitMan15removeCompanionEi
 	add r0, r9, #0x100
 	ldrh r1, [r0, #0xd8]
 	cmp r1, #0

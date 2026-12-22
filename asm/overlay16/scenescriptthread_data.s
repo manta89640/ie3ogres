@@ -607,7 +607,7 @@
 .public _Z17UnitSaveSetWearNoP12st_unit_savet
 .public _ZN4Unit12setUniformNoEhi
 .public _ZN11CLogicThink17equipUnitItemByNoEttii
-.public _ZN8CUnitMan15removeCompanionEs
+.public _ZN8CUnitMan15removeCompanionEi
 .public _ZN11CLogicThink19loadScoutSearchDataEv
 .public _ZN10CUtilLogic19getScoutSearchCountEv
 .public _ZN10CUtilLogic18getScoutCandidatesEP15SScoutCandidate

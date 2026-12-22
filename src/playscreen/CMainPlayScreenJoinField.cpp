@@ -216,7 +216,7 @@ extern "C" void _ZN14C3DFieldSprite13setUnitMotionEP4Unitihb(void);
 extern "C" void _ZN9CRpgWorld18getPendingJoinUnitEPiS0_(void);
 extern "C" void _ZN9CUtilGame11getTeamUnitEii(void);
 extern "C" void _ZN4Unit9getUnitIdEv(void);
-extern "C" void _ZN8CUnitMan15removeCompanionEs(void);
+extern "C" void _ZN8CUnitMan15removeCompanionEi(void);
 
 asm void CMainPlayScreenJoinField::setupUnits(void)
 {
@@ -307,7 +307,7 @@ _joinLoop:
     ldr r0, =gActiveUnitMan
     ldrsh r1, [r8, #0x94]
     ldr r0, [r0]
-    bl _ZN8CUnitMan15removeCompanionEs
+    bl _ZN8CUnitMan15removeCompanionEi
     b _joinNext
 _joinUnitFound:
     mov r0, r6

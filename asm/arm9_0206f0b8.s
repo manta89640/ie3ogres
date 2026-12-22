@@ -1231,7 +1231,7 @@ _02070148:
 	bne _02070180
 	ldr r0, [r6]
 	mov r1, r8
-	bl _ZN8CUnitMan15removeCompanionEs
+	bl _ZN8CUnitMan15removeCompanionEi
 _02070180:
 	add r8, r8, #1
 	cmp r8, #0x20
