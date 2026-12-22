@@ -366,6 +366,9 @@ public:
     BOOL scriptApplyMatchRecord(SScriptEvent *event, s32 *result);
     BOOL scriptLoadSlot(SScriptEvent *event, s32 *result);
     BOOL scriptReadChoice(SScriptEvent *event, s32 *result);
+    BOOL scriptRefreshParty(SScriptEvent *event, s32 *result);
+    BOOL scriptGetItemName(SScriptEvent *event, s32 *result);
+    BOOL scriptGetUnitNickname(SScriptEvent *event, s32 *result);
     BOOL scriptSetSetupActive(SScriptEvent *event, s32 *result, BOOL active);
     BOOL scriptCreateNameplate(SScriptEvent *event, s32 *result);
     BOOL scriptShowNameplate(SScriptEvent *event, s32 *result);
@@ -398,7 +401,7 @@ public:
     s32 activeAtFrameId;
     s32 atFrameCount;
     u8 unk18C[0x68]; // st_unit_base?
-    st_unit_base unitbase;
+    st_unit_base dialogueUnit;
     SMovieInfo movieInfo;
     BOOL setupActive;
     CUnitMan unitMan;

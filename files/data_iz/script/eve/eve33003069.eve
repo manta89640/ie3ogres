@@ -25,7 +25,7 @@ function 4, 0x2003, 5 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L5), "", ""[8] &
+    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", unit_nickname(L5), "", ""[8] &
     wait 240
     clear_text_input_flags 32
     close_message
@@ -34,7 +34,7 @@ function 5, 0x2004, 6 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed 4
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L6), ""
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L6), ""
     close_message
 }
 function 6, 0x2005, 7 {
@@ -43,7 +43,7 @@ function 6, 0x2005, 7 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L7), "" &
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L7), "" &
     wait 240
     clear_text_input_flags 32
     close_message
@@ -136,7 +136,7 @@ function 13, 0x200C, 17 {
     set_text_input_flags or(64, 32)
     set_text_speed -1
     open_message_window 4, 2, 0, 0, 0, 0
-    show_message @"%s\nを{手|て}に{入|い}れた！", op_4099(L17), "", "" &
+    show_message @"%s\nを{手|て}に{入|い}れた！", item_name(L17), "", "" &
     wait 240
     clear_text_input_flags 32
     close_message
@@ -214,8 +214,8 @@ function 23, 0x1023
 guard not(and(G58, 1)) {
     op_2008
     open_unit_message 1, 0, 0, 2
-    show_message @"%s　さんは\n{北東京|きたとうきょう}の　{公園|こうえん}があるグラウンドにいる\nと{言|い}ってましたよ！", op_4002(G15), "", "", ""[12]
-    show_message @"でも　%s　さんは\n{必|かなら}ずそこにいるとは\n{限|かぎ}らないみたいですね！", op_4002(G15), "", ""
+    show_message @"%s　さんは\n{北東京|きたとうきょう}の　{公園|こうえん}があるグラウンドにいる\nと{言|い}ってましたよ！", unit_nickname(G15), "", "", ""[12]
+    show_message @"でも　%s　さんは\n{必|かなら}ずそこにいるとは\n{限|かぎ}らないみたいですね！", unit_nickname(G15), "", ""
     show_message @"{場所|ばしょ}がわからなくなったら\nケータイで{連絡|れんらく}をくださいね。", "", ""
     show_message @"じゃあ　{後|あと}のことは{任|まか}せましたよ！", "", ""
     close_message
@@ -225,7 +225,7 @@ guard eq(op_401d(), 1), eq(G14, 3) {
     op_200b op_4045(0)
     open_unit_message 1, 0, 0, 2
     show_message @"はいはい　もしもし！\nあっ　イナズマジャパンですね！"
-    show_message @"%s　さんは\n{北東京|きたとうきょう}の　{公園|こうえん}があるグラウンドにいる\nと{言|い}ってましたよ！", op_4002(G15), "", "", ""
+    show_message @"%s　さんは\n{北東京|きたとうきょう}の　{公園|こうえん}があるグラウンドにいる\nと{言|い}ってましたよ！", unit_nickname(G15), "", "", ""
     show_message @"でも　{必|かなら}ずそこにいるとは\n{限|かぎ}らないみたいなので\nちょっと{探|さが}してみてください！", "", "", ""
     show_message @"がんばって\nチームを{強|つよ}くしてくださいね！", ""
     close_message

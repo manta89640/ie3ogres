@@ -1,7 +1,7 @@
 function 1, 0x2000 {
     open_unit_message 1, 0, 0, 2
     show_message @"もしもーし！\nイナズマジャパンですか？？"
-    show_message @"{探|さが}していた　%s　さんを\n{見|み}つけましたよ！", "", op_4002(G15), ""
+    show_message @"{探|さが}していた　%s　さんを\n{見|み}つけましたよ！", "", unit_nickname(G15), ""
     open_unit_message 1, 0, 0, 2
     show_message @"えーと　{場所|ばしょ}はですね…。", ""
     close_message

@@ -836,10 +836,10 @@ function 53, 0x2034, 42, 43, 4 {
     set_text_input_flags or(64, 32)
     open_message_window 4, 2, 0, 0, 0, 0
     if eq(L43, 1) {
-        show_message @"%sの\n{秘伝書|ひでんしょ}を{手|て}に{入|い}れた！", op_4099(L42), "", "", ""[8] &
+        show_message @"%sの\n{秘伝書|ひでんしょ}を{手|て}に{入|い}れた！", item_name(L42), "", "", ""[8] &
     }
     else 1 {
-        show_message @"%s\nを{手|て}に{入|い}れた！", op_4099(L42), "", "" &
+        show_message @"%s\nを{手|て}に{入|い}れた！", item_name(L42), "", "" &
     }
     wait 240
     clear_text_input_flags 32

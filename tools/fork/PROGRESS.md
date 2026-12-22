@@ -119,3 +119,4 @@
 | 2026-12-22 | CSceneScriptThreadActors.cpp | Nine matching player and ball commands, one motion loader fallback. Named player slot, model and shadow controls, recompiled 131 action scripts, stock checks 3/3. | decompile CSceneScriptThreadActors.cpp |
 | 2026-12-22 | CSceneScriptSlotCommands.cpp | Matched slot loading and choice readback. Named three commands and two dispatch tables. Added lookup tool and recompiled 1117 events and 83 matches. Stock checks 3/3. | decompile CSceneScriptSlotCommands.cpp |
 | 2026-12-22 | CSceneScriptNameplate.cpp | All four setup and nameplate functions match. Named the setupActive field and plane controls. Stock checks 3/3. | decompile CSceneScriptNameplate.cpp |
+| 2026-12-22 | CSceneScriptItemName.cpp and CSceneScriptUnitName.cpp | Three matching commands for party refresh, item names and unit nicknames. Updated 565 story scripts and verified through the authoring test and 3/3 stock checks. | decompile CSceneScriptItemName.cpp |

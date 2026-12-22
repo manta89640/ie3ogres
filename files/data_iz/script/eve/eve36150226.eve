@@ -936,7 +936,7 @@ function 50, 0x2031 {
             set &G16, op_40aa(G15)
             op_3070 "■UnitNo=%4d"[12], G15, G16
             open_unit_message 2, 0, 0, 1
-            show_message @"よし　わかった。\n%sを　{探|さが}してきますね。", op_4002(G15), "" &
+            show_message @"よし　わかった。\n%sを　{探|さが}してきますね。", unit_nickname(G15), "" &
             op_202d
             set &F7, 1
             break 3
@@ -1065,7 +1065,7 @@ function 53, 0x2034 {
             set &G16, op_40aa(G15)
             op_3070 "■UnitNo=%4d"[12], G15, G16
             open_unit_message 2, 0, 0, 1
-            show_message @"はい　わかりました。\n%sさんを　{引|ひ}き{抜|ぬ}くのですね！", op_4002(G15), "", "" &
+            show_message @"はい　わかりました。\n%sさんを　{引|ひ}き{抜|ぬ}くのですね！", unit_nickname(G15), "", "" &
             op_202d
             set &F7, 1
             break 3

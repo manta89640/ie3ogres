@@ -808,7 +808,7 @@ function 43, 0x202A {
             set &G16, op_40aa(G15)
             op_3070 "■UnitNo=%4d"[12], G15, G16
             open_unit_message 2, 0, 0, 1
-            show_message @"よし　わかった。\n%sを　{探|さが}してきますね。", op_4002(G15), "" &
+            show_message @"よし　わかった。\n%sを　{探|さが}してきますね。", unit_nickname(G15), "" &
             op_2026
             set &F8, 1
             break 3
@@ -937,7 +937,7 @@ function 46, 0x202D {
             set &G16, op_40aa(G15)
             op_3070 "■UnitNo=%4d"[12], G15, G16
             open_unit_message 2, 0, 0, 1
-            show_message @"はい　わかりました。\n%sさんを　{引|ひ}き{抜|ぬ}くのですね！", op_4002(G15), "", "" &
+            show_message @"はい　わかりました。\n%sさんを　{引|ひ}き{抜|ぬ}くのですね！", unit_nickname(G15), "", "" &
             op_2026
             set &F8, 1
             break 3
@@ -1141,7 +1141,7 @@ function 54, 0x2035
 guard eq(G14, 4) {
     open_unit_message 1, 0, 0, 2
     if ne(G15, 0) {
-        show_message @"{今|いま}　%s　を\n{探|さが}しているところだ。", "", op_4002(G15), ""
+        show_message @"{今|いま}　%s　を\n{探|さが}しているところだ。", "", unit_nickname(G15), ""
     }
     else 1 {
         show_message @"{今|いま}　{選手|せんしゅ}を\n{探|さが}しているところだ。", "", "", ""
@@ -1157,7 +1157,7 @@ function 55, 0x2036
 guard eq(G14, 3) {
     open_unit_message 1, 0, 0, 2
     if ne(G15, 0) {
-        show_message @"{今|いま}は　%s　さんを\n{仲間|なかま}にしようとしていますね！", "", op_4002(G15), ""
+        show_message @"{今|いま}は　%s　さんを\n{仲間|なかま}にしようとしていますね！", "", unit_nickname(G15), ""
     }
     else 1 {
         show_message @"{今|いま}は　{他|ほか}の{選手|せんしゅ}を\n{仲間|なかま}にしようとしていますね！", "", "", "", ""

@@ -128,6 +128,9 @@ op(0x303B, "set_effect_mode", "effect", "slot:slot, mode:int, unit:unit?, sub:in
 
 op(0x3FFF, "load_item_icon", "other", "target:int, item:int", "Loads an item icon texture into a model (not used by act scripts).")
 
+op(0x309C, "refresh_party", "script", "", "Rebuilds active party units.")
+op(0x4002, "unit_nickname", "message", "unit:unit", "Returns the nickname from the thread's unit record for a %s substitution.", expr=True)
+op(0x4099, "item_name", "message", "item:int", "Returns an item name for a %s substitution, or null if unavailable.", expr=True)
 op(0x4016, "queue_game_mode", "script", "mode:int, eventCode:code?", "Queues the next mode (2 play, 3 adventure). A nonzero event code replaces slot 2.")
 op(0x403D, "override_match_settings", "match", "field:int, opponent:int, rule:int", "Overrides the pending field, opponent and rule. Zero keeps the existing setting.")
 op(0x4020, "first_choice_selected", "message", "", "Returns true when the dialogue cursor is on option zero.", expr=True)

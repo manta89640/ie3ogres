@@ -53,6 +53,8 @@ ie3ogre_cpp += files(
     'script/CSceneScriptGameMode.cpp',
     'script/CSceneScriptNameplate.cpp',
     'script/CSceneScriptSlotCommands.cpp',
+    'script/CSceneScriptItemName.cpp',
+    'script/CSceneScriptUnitName.cpp',
     'script/CSceneScriptMatchSetup.cpp',
     'script/CSceneScriptGameEvents.cpp',
     'C3DPlaneCtrl.cpp',

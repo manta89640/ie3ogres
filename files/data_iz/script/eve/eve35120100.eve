@@ -9,7 +9,7 @@ function 1, 0x2000 {
         else 2
         if eq(G14, 4) {
             open_unit_message 1, 0, 0, 2
-            show_message @"{今|いま}　%s　を\n{探|さが}している{最中|さいちゅう}でーす。", "", op_4002(G15), "", ""
+            show_message @"{今|いま}　%s　を\n{探|さが}している{最中|さいちゅう}でーす。", "", unit_nickname(G15), "", ""
             open_unit_message 1, 0, 0, 2
             show_message @"{他|ほか}に　ご{用|よう}がある{際|さい}は\nキャラバンまで　いらしてください！", "", "", ""
         }
@@ -25,7 +25,7 @@ function 1, 0x2000 {
         else 2
         if eq(G14, 4) {
             open_unit_message 1, 0, 0, 2
-            show_message @"{今|いま}　%s　さんを\n{探|さが}しているみたいですね！", "", op_4002(G15), ""
+            show_message @"{今|いま}　%s　さんを\n{探|さが}しているみたいですね！", "", unit_nickname(G15), ""
             open_unit_message 1, 0, 0, 2
             show_message @"{他|ほか}に　ご{用|よう}がある{際|さい}は\nキャラバンまで　いらしてください！", "", "", ""
         }

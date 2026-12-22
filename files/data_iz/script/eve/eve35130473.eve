@@ -808,7 +808,7 @@ function 43, 0x202A {
             set &G16, op_40aa(G15)
             op_3070 "■UnitNo=%4d"[12], G15, G16
             open_unit_message 2, 0, 0, 1
-            show_message @"よし　わかった。\n%sを　{探|さが}してきますね。", op_4002(G15), "" &
+            show_message @"よし　わかった。\n%sを　{探|さが}してきますね。", unit_nickname(G15), "" &
             op_2026
             set &F6, 1
             break 3
@@ -937,7 +937,7 @@ function 46, 0x202D {
             set &G16, op_40aa(G15)
             op_3070 "■UnitNo=%4d"[12], G15, G16
             open_unit_message 2, 0, 0, 1
-            show_message @"はい　わかりました。\n%sさんを　{引|ひ}き{抜|ぬ}くのですね！", op_4002(G15), "", "" &
+            show_message @"はい　わかりました。\n%sさんを　{引|ひ}き{抜|ぬ}くのですね！", unit_nickname(G15), "", "" &
             op_2026
             set &F6, 1
             break 3
@@ -1106,7 +1106,7 @@ guard le(30700, G5) {
         show_message @"あっ！　イナズマジャパンですね！\n{今日|きょう}は　{人脈|じんみゃく}システムをするんですか？", "", ""[12]
         open_message_window 5, 1, 0, 0, 0, 0
         if ne(G15, 0) {
-            show_message @"あれれ？\n{今|いま}　%s　さんを\n{仲間|なかま}にしようとしていますよ？", "", op_4002(G15), ""
+            show_message @"あれれ？\n{今|いま}　%s　さんを\n{仲間|なかま}にしようとしていますよ？", "", unit_nickname(G15), ""
         }
         else 2 {
             show_message @"あれれ？\n{今|いま}　他の{選手|せんしゅ}を\n{仲間|なかま}にしようとしていますよ？", "", "", ""

@@ -649,7 +649,7 @@ function 38, 0x2025, 33 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L33), "", ""[8] &
+    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", unit_nickname(L33), "", ""[8] &
     wait 240
     clear_text_input_flags 32
     close_message
@@ -658,7 +658,7 @@ function 39, 0x2026, 34 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed 4
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L34), ""
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L34), ""
     close_message
 }
 function 40, 0x2027, 35 {
@@ -667,7 +667,7 @@ function 40, 0x2027, 35 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L35), "" &
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L35), "" &
     wait 240
     clear_text_input_flags 32
     close_message
@@ -760,7 +760,7 @@ function 47, 0x202E, 44 {
     set_text_input_flags or(64, 32)
     set_text_speed -1
     open_message_window 4, 2, 0, 0, 0, 0
-    show_message @"%s\nを{手|て}に{入|い}れた！", op_4099(L44), "", "" &
+    show_message @"%s\nを{手|て}に{入|い}れた！", item_name(L44), "", "" &
     wait 240
     clear_text_input_flags 32
     close_message
@@ -1038,7 +1038,7 @@ function 56, 0x1023
 guard not(and(G58, 1)) {
     op_202a
     open_unit_message 1, 0, 0, 2
-    show_message @"%s　さんは\n{虎|とら}ノ{屋|や}のとなりの　ミシン{屋|や}の{前|まえ}にいる\nと{言|い}ってましたよ！", op_4002(G15), "", "", "", "", ""
+    show_message @"%s　さんは\n{虎|とら}ノ{屋|や}のとなりの　ミシン{屋|や}の{前|まえ}にいる\nと{言|い}ってましたよ！", unit_nickname(G15), "", "", "", "", ""
     show_message @"{場所|ばしょ}がわからなくなったら\nケータイで{連絡|れんらく}をくださいね。", "", ""
     show_message @"じゃあ　{後|あと}のことは{任|まか}せましたよ！", "", ""
     close_message
@@ -1051,7 +1051,7 @@ guard eq(op_401d(), 1), eq(G14, 3) {
     op_202d op_4045(0)
     open_unit_message 1, 0, 0, 2
     show_message @"はいはい　もしもし！\nあっ　イナズマジャパンですね！"
-    show_message @"%s　さんは\n{虎|とら}ノ{屋|や}のとなりの　ミシン{屋|や}の{前|まえ}にいる\nと{言|い}ってましたよ！", op_4002(G15), "", "", "", "", ""
+    show_message @"%s　さんは\n{虎|とら}ノ{屋|や}のとなりの　ミシン{屋|や}の{前|まえ}にいる\nと{言|い}ってましたよ！", unit_nickname(G15), "", "", "", "", ""
     show_message @"がんばって\nチームを{強|つよ}くしてくださいね！", ""
     close_message
 }

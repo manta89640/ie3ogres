@@ -1034,7 +1034,7 @@ function 52, 0x1023 {
     op_3059 F9, 0
     op_3059 F10, 0
     op_40da 1
-    op_309c
+    refresh_party
     op_4065 0
     op_201d 254
     op_201a 51100

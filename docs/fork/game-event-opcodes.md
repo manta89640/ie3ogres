@@ -46,6 +46,7 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x3091 | `scriptUnloadScriptSlot9` |
 | 0x3092 | `scriptHoldMessage` |
 | 0x309A | `scriptUnloadSeBank` |
+| 0x309C | `scriptRefreshParty` |
 | 0x30F0 | `scriptSetSetupActive` enables setup |
 | 0x30F1 | `scriptSetSetupActive` disables setup |
 | 0x30F2 | `scriptPlayMatchResultJingle` |
@@ -60,6 +61,7 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x30FB | `scriptCreateNameplate` |
 | 0x30FC | `scriptShowNameplate` |
 | 0x30FD | `scriptDestroyNameplate` |
+| 0x4002 | `scriptGetUnitNickname` |
 | 0x4003 | `scriptGetUnitTeamSide` |
 | 0x4004 | `scriptGetMotionSequenceFrames` |
 | 0x4016 | `scriptQueueGameMode` in `CSceneScriptGameMode.cpp` |
@@ -81,6 +83,7 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x407F | `scriptSetFieldUsableWc` |
 | 0x408B | `scriptGetUnitSpCmdLevel` |
 | 0x4097 | `scriptResetWirelessMatch` |
+| 0x4099 | `scriptGetItemName` |
 | 0x409A | `scriptCheckComboCommand` |
 | 0x409C | `scriptReadChoice` returns the signed cursor index |
 | 0x40A3 | `scriptGetTeamUnitNo` |

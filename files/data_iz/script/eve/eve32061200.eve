@@ -774,7 +774,7 @@ function 53, 0x2034, 45 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L45), "", ""[8] &
+    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", unit_nickname(L45), "", ""[8] &
     wait 240
     clear_text_input_flags 32
     close_message
@@ -783,7 +783,7 @@ function 54, 0x2035, 46 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed 4
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L46), ""
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L46), ""
     close_message
 }
 function 55, 0x2036, 47 {
@@ -792,7 +792,7 @@ function 55, 0x2036, 47 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L47), "" &
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L47), "" &
     wait 240
     clear_text_input_flags 32
     close_message

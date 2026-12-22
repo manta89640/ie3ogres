@@ -80,24 +80,29 @@ show_message @"おまえらが\n{日本代表|にっぽんだいひょう}{候�
 - The compiler lays out the bank in the order the messages appear in the instruction stream and fills in the
   offsets, so messages can be added, removed, reordered or lengthened freely. One bank entry holds at most 251
   bytes of Shift-JIS (about 125 full-width characters).
-- `show_message` is the dialogue box opcode (41522 uses): the message, then one value per `%s` (e.g. `op_4099(L45)`),
+- `show_message` is the dialogue box opcode (41522 uses): the message, then one value per `%s` (e.g. `item_name(L45)`),
   then one empty string `""` per ruby. Keep those `""` in step when you add or remove `{base|ruby}`. The runtime reads the entire group into a 1024-byte buffer. Keep each group within that limit.
 - `.text @"..."` adds a message to the bank without referencing it (only `mch34010005`); `.text @[]` keeps an
   empty bank (`eve35010100`).
 
 ### Editing an exchange
 
-In `eve32010300.eve`, function `0x2034` takes the unit in local 46 and inserts its name into the line.
+In `eve32010300.eve`, function `0x2034` takes the unit in local 46 and inserts its nickname into the line.
 
 ```
 function 53, 0x2034, 46 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed 4
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L46), ""
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L46), ""
     close_message
 }
 ```
+
+Use `unit_nickname(unit)` for the short player name and `item_name(item)` for an inventory item.
+The unit lookup returns a pointer into the calling thread's single unit buffer. Another nickname lookup
+on the same thread overwrites it. Use separate lines for two names unless you have tested the result.
+For an item reward, see `eve32010200.eve` and its `item_name(L45)` call.
 
 To add another line, insert another `show_message` before `close_message`. Preserve the original wait
 behavior. A trailing `&` lets the next command run while the message is active. For a prompt, see

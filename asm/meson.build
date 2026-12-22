@@ -139,6 +139,8 @@ ie3ogre_asm += files(
     'overlay125/ov125_data.s',
     'overlay126/overlay126.s',
     'overlay131/overlay131.s',
+    'overlay131/scriptAdventureProgress.s',
+    'overlay131/scriptRosterQueries.s',
     'overlay131/scriptAdventureCommands.s',
     'overlay132/overlay132.s',
     'overlay132/overlay132_tail.s',

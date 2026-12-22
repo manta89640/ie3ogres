@@ -4,7 +4,7 @@ function 1, 0x2000, 1 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L1), "", ""[8] &
+    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", unit_nickname(L1), "", ""[8] &
     wait 240
     clear_text_input_flags 32
     close_message
@@ -13,7 +13,7 @@ function 2, 0x2001, 2 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed 4
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L2), ""
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L2), ""
     close_message
 }
 function 3, 0x2002, 3 {
@@ -22,7 +22,7 @@ function 3, 0x2002, 3 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L3), "" &
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L3), "" &
     wait 240
     clear_text_input_flags 32
     close_message
@@ -115,7 +115,7 @@ function 10, 0x2009, 13 {
     set_text_input_flags or(64, 32)
     set_text_speed -1
     open_message_window 4, 2, 0, 0, 0, 0
-    show_message @"%s\nを{手|て}に{入|い}れた！", op_4099(L13), "", "" &
+    show_message @"%s\nを{手|て}に{入|い}れた！", item_name(L13), "", "" &
     wait 240
     clear_text_input_flags 32
     close_message
@@ -169,7 +169,7 @@ function 16, 0x1023
 guard not(and(G58, 1)) {
     op_2005
     open_unit_message 1, 0, 0, 2
-    show_message @"%s　さんは\n{商店街|しょうてんがい}グラウンドの　{公園|こうえん}にいる\nと{言|い}ってましたよ！"[tight], op_4002(G15), "", "", ""
+    show_message @"%s　さんは\n{商店街|しょうてんがい}グラウンドの　{公園|こうえん}にいる\nと{言|い}ってましたよ！"[tight], unit_nickname(G15), "", "", ""
     show_message @"{場所|ばしょ}がわからなくなったら\nケータイで{連絡|れんらく}をくださいね。", "", ""
     show_message @"じゃあ　{後|あと}のことは{任|まか}せましたよ！", "", ""
     close_message
@@ -179,7 +179,7 @@ guard eq(op_401d(), 1), eq(G14, 3) {
     op_2008 op_4045(0)
     open_unit_message 1, 0, 0, 2
     show_message @"はいはい　もしもし！\nあっ　イナズマジャパンですね！"
-    show_message @"%s　さんは\n{商店街|しょうてんがい}グラウンドの　{公園|こうえん}にいる\nと{言|い}ってましたよ！", op_4002(G15), "", "", ""
+    show_message @"%s　さんは\n{商店街|しょうてんがい}グラウンドの　{公園|こうえん}にいる\nと{言|い}ってましたよ！", unit_nickname(G15), "", "", ""
     show_message @"がんばって\nチームを{強|つよ}くしてくださいね！", ""
     close_message
 }

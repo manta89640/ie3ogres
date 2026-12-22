@@ -857,10 +857,10 @@ function 56, 0x2037, 46, 47, 4 {
     set_text_input_flags or(64, 32)
     open_message_window 4, 2, 0, 0, 0, 0
     if eq(L47, 1) {
-        show_message @"%sの\n{秘伝書|ひでんしょ}を{手|て}に{入|い}れた！", op_4099(L46), "", "", ""[8] &
+        show_message @"%sの\n{秘伝書|ひでんしょ}を{手|て}に{入|い}れた！", item_name(L46), "", "", ""[8] &
     }
     else 1 {
-        show_message @"%s\nを{手|て}に{入|い}れた！", op_4099(L46), "", "" &
+        show_message @"%s\nを{手|て}に{入|い}れた！", item_name(L46), "", "" &
     }
     wait 240
     clear_text_input_flags 32
@@ -893,7 +893,7 @@ function 58, 0x2039, 48 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L48), "", ""[8] &
+    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", unit_nickname(L48), "", ""[8] &
     wait 240
     clear_text_input_flags 32
     close_message
@@ -902,7 +902,7 @@ function 59, 0x203A, 49 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed 4
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L49), ""
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L49), ""
     close_message
 }
 function 60, 0x203B, 50 {
@@ -911,7 +911,7 @@ function 60, 0x203B, 50 {
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
     open_message_window 3, 2, 0, 0, 0, 0
-    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L50), "" &
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L50), "" &
     wait 240
     clear_text_input_flags 32
     close_message

@@ -655,7 +655,7 @@
 .public FUN_ov131_02144074
 .public FUN_ov131_02144838
 .public FUN_ov131_02143fb8
-.public FUN_ov131_02145554
+.public _ZN18CSceneScriptThread18scriptRefreshPartyEP12SScriptEventPl
 .public _Z30ScriptCmdSetUnitAnimAndStaminaP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread23scriptStartTacticsEventEP12SScriptEventPl
 .public _ZN18CSceneScriptThread21scriptEndTacticsEventEP12SScriptEventPl
@@ -675,7 +675,7 @@
 .public _Z22ScriptCmdCameraEffectCP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02147a6c
 .public FUN_ov131_02147af4
-.public FUN_ov131_0214835c
+.public _ZN18CSceneScriptThread21scriptGetUnitNicknameEP12SScriptEventPl
 .public _Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z27ScriptCondEventPacketParamAP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread26scriptCondUnitStaminaCheckEP12SScriptEventPl
@@ -785,7 +785,7 @@
 .public FUN_ov131_02146450
 .public FUN_ov131_02148b44
 .public FUN_ov131_0214721c
-.public FUN_ov131_021455c4
+.public _ZN18CSceneScriptThread17scriptGetItemNameEP12SScriptEventPl
 .public FUN_ov131_02148bbc
 .public FUN_ov131_02146e94
 .public FUN_ov131_02148c30
@@ -1328,7 +1328,7 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread20scriptWaitBrightnessEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02145554
+	.word _ZN18CSceneScriptThread18scriptRefreshPartyEP12SScriptEventPl
 	.word 0
 	.word _Z30ScriptCmdSetUnitAnimAndStaminaP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -1437,7 +1437,7 @@ gSceneCommandHandlers:
 gGameCommandHandlers:
 	.word 0
 	.word 0
-	.word FUN_ov131_0214835c
+	.word _ZN18CSceneScriptThread21scriptGetUnitNicknameEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread21scriptGetUnitTeamSideEP12SScriptEventPl
 	.word 0
@@ -1739,7 +1739,7 @@ gGameCommandHandlers:
 	.word 0
 	.word FUN_ov131_0214721c
 	.word 0
-	.word FUN_ov131_021455c4
+	.word _ZN18CSceneScriptThread17scriptGetItemNameEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptCheckComboCommandEP12SScriptEventPl
 	.word 0

@@ -58,6 +58,8 @@ class EventAuthoringTest(unittest.TestCase):
         self.assertIn("apply_match_record L32", story)
         self.assertIn("queue_game_mode 2", story)
         self.assertIn("なったよ！", story)
+        self.assertIn("unit_nickname(L46)", story)
+        self.assertIn("load_script_slot 2, G26", opening)
         self.assertIn(f"0x1003 {{\n    {line}", opening)
 
 
