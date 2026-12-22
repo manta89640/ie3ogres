@@ -1,4 +1,4 @@
-"""Verify the Wembley resources and the final two English club fixtures in the mod build."""
+"""Verify the Wembley resources and the England and club fixtures in the mod build."""
 import struct
 
 from test_st_marys import BUILT, check_stadium
@@ -7,11 +7,12 @@ from wembley import WEMBLEY, stadium
 
 def test_wembley():
     games = (BUILT / 'logic/games.dat').read_bytes()
-    fixtures = list(struct.iter_unpack('<H2xHH10xH28x', games))
-    route = (BUILT / 'logic/PracticeGame11F.dat').read_bytes()
-    assert [i for i, row in enumerate(fixtures) if row[1] == WEMBLEY.field] == [710, 711]
-    for match, team, slot, kit, music in ((710, 677, 25, 567, 1), (711, 678, 26, 565, 37)):
-        assert fixtures[match] == (team, WEMBLEY.field, kit, music)
+    fixtures = list(struct.iter_unpack('<H2xH42x', games))
+    assert [i for i, row in enumerate(fixtures) if row[1] == WEMBLEY.field] == [703, 704, 710, 711]
+    for board, slot, match, team in ((10, 26, 703, 670), (10, 27, 704, 671),
+                                     (11, 25, 710, 677), (11, 26, 711, 678)):
+        route = (BUILT / f'logic/PracticeGame{board}F.dat').read_bytes()
+        assert fixtures[match] == (team, WEMBLEY.field)
         assert struct.unpack_from('<H48xH', route, slot*74+10) == (team, match)
 
     mesh = stadium()
@@ -27,4 +28,4 @@ def test_wembley():
 
 if __name__ == '__main__':
     test_wembley()
-    print('Wembley field, Arsenal and Manchester City fixtures, geometry and textures passed')
+    print('Wembley field, England and English club fixtures, geometry and textures passed')

@@ -14,7 +14,7 @@ ROSTER = (KEEPER, 345, 367, 431, 525, 387, 401, 534, CAPTAIN, 540, 512, 327, 451
 ENGLAND, ENGLAND_AWAY, SHROUD_AWAY = 670, 671, 672
 ENGLAND_WEAR = 573
 ENGLAND_BONUS = 510
-ST_MARYS = 151
+WEMBLEY = 153
 SOUTHAMPTON_KIT, ENGLAND_KIT = 969, 970
 ENGLAND_NAMES = {
     3690: 'マイケル　シャコー', 2776: 'ローズ　スネルグローブ', 3668: 'スティーブ　ネベッツ',
@@ -130,7 +130,7 @@ def route(game, teams):
         raw[start:start+46] = raw[template*48:template*48+46]
         struct.pack_into('<HBB', raw, start, team, 1, level)
         if team in (ENGLAND, ENGLAND_AWAY):
-            struct.pack_into('<H', raw, start+4, ST_MARYS)
+            struct.pack_into('<H', raw, start+4, WEMBLEY)
             struct.pack_into('<H', raw, start+12, ENGLAND_BONUS)
         if team in (TEAM, SHROUD_AWAY):
             struct.pack_into('<H', raw, start+12, REMATCH_BONUS if team == SHROUD_AWAY else BONUS)

@@ -60,7 +60,7 @@ def check_stadium(ground, surfaces, code, sheets):
 
 def test_stadium():
     games = (BUILT / 'logic/games.dat').read_bytes()
-    for match in (703, 704):
+    for match in (706, 708, 709):
         assert struct.unpack_from('<H', games, match*48+4)[0] == ST_MARYS.field
     assert struct.unpack_from('<H', games, 79*48+4)[0] == 102
     sheets = {'northam', 'chapel', 'screen', 'terrace', 'canopy', 'housing', 'entry', 'fence'}
