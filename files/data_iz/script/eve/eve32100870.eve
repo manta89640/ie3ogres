@@ -808,16 +808,16 @@ function 53, 0x2034, 45, 46 {
 }
 function 54, 0x1017
 guard eq(G8, 20) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2000 65502, current_map_name()
     op_2012
     op_3058 3203, 1, 529
@@ -1375,18 +1375,18 @@ guard eq(G8, 20) {
     op_3059 10, 1
     op_3059 30, 1
     op_3059 1810, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -26.0, 0.239990234375, -23.0
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -27.0, 0.239990234375, -24.0
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -26.0, 0.239990234375, -24.0
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -25.0, 0.239990234375, -24.0
-    op_305c op_4045(3), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -26.0, 0.239990234375, -23.0
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -27.0, 0.239990234375, -24.0
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -26.0, 0.239990234375, -24.0
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -25.0, 0.239990234375, -24.0
+    op_305c party_actor_unit(3), 0, 90.0
     op_3058 1812, 0
     op_305a 1812, 0, -26.0, 0.239990234375, -25.0
     op_305c 1812, 0, 90.0
@@ -1398,7 +1398,7 @@ guard eq(G8, 20) {
     op_4097
     op_201b 100900
     op_2002
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     op_2026 31
     fade_in 0
     op_201d 35080069, 1, "２人の手術は成功したのか…？病院へ！！"

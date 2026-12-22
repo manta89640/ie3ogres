@@ -166,7 +166,7 @@ FUN_ov42_0211a130: ; 0x0211A130
 	ldr r0, _0211A258 ; =g2DAdventureLogic
 	mov r1, #0
 	ldr r0, [r0]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	mov r4, r0
 	bl FUN_0205430c
 	ldr r2, [r0]

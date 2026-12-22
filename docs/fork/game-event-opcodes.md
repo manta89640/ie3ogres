@@ -70,6 +70,9 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x401F | `scriptGetTeamUnitNoBySide` |
 | 0x4020 | `scriptReadChoice` returns true for the first option |
 | 0x4027 | `scriptGetCurrentMapName` |
+| 0x4029 | `scriptGetSessionScriptValue` |
+| 0x402A | `scriptReturnZero` |
+| 0x4031 | `scriptGetUnitSchool` |
 | 0x403C | `scriptGetUnitCommand` |
 | 0x403D | `scriptOverrideMatchSettings` |
 | 0x403E | `scriptRecruitUnit` |
@@ -77,6 +80,9 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x4040 | `scriptCountPartyMembers` |
 | 0x4041 | `scriptGetPartyStatus` |
 | 0x4042 | `scriptCountRosterUnits` |
+| 0x4043 | `scriptCountCompanions` |
+| 0x4044 | `scriptHasCompanion` |
+| 0x4045 | `scriptGetPartyActorUnitNo` |
 | 0x4046 | `scriptApplyMatchRecord` in `CSceneScriptMatchSetup.cpp` |
 | 0x4047 | `scriptLoadSlot` queues a match or event by code |
 | 0x404B | `scriptAddItem` |

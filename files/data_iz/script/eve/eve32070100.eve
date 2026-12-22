@@ -927,7 +927,7 @@ function 60, 0x203B, 51, 52, 53, 54, 55 {
     if ne(party_status(L51), 0) {
         op_3058 L51, L52, 479
     }
-    if or(and(eq(L52, 0), not(op_4044(L51))), ne(L52, 0)) {
+    if or(and(eq(L52, 0), not(has_companion(L51))), ne(L52, 0)) {
         op_3059 L51, L52
     }
 }
@@ -935,16 +935,16 @@ function 61, 0x1023
 guard eq(G8, 0) {
     op_2013
     fade_out 1
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2000 65535, current_map_name()
     op_2012
     op_3058 1, 1
@@ -1162,16 +1162,16 @@ guard eq(G8, 0) {
     op_3059 2352, 1
     op_3059 2338, 1
     op_2037 "pdn_t07", "2D_020_07"
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2000 65535, current_map_name()
     op_2012
     op_3058 1, 1
@@ -2016,22 +2016,22 @@ guard eq(G8, 10) {
     op_412a 0
     op_203b 2338, 0, F6, 0, 1
     op_40d1 2338, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -12.0, 0.239990234375, -2.5
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -13.0, 0.239990234375, -3.5
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -12.0, 0.239990234375, -3.5
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -11.0, 0.239990234375, -3.5
-    op_305c op_4045(3), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -12.0, 0.239990234375, -2.5
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -13.0, 0.239990234375, -3.5
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -12.0, 0.239990234375, -3.5
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -11.0, 0.239990234375, -3.5
+    op_305c party_actor_unit(3), 0, 90.0
     op_201b 70200
     op_2000 65503, current_map_name()
     op_2002
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     op_202b 484
     fade_in 0
     op_201d 35080034, 1, "練習だ！日本街グラウンドへ行こう！"

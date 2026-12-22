@@ -676,42 +676,42 @@ function 38, 0x2025, 32 {
 }
 function 39, 0x1023 {
     op_2010
-    op_305d op_4045(0), 0, 180.0, 15, 1 &
+    op_305d party_actor_unit(0), 0, 180.0, 15, 1 &
     if eq(op_401d(), 290) {
-        open_unit_message 1, op_4045(0), 0, 2
+        open_unit_message 1, party_actor_unit(0), 0, 2
         show_message @"おっと…\nこっちは{危|あぶ}ないな。", ""
         close_message
-        op_3066 op_4045(0), 0, 0.5, 0.0, -0.5, 0.02099609375, 1 &
+        op_3066 party_actor_unit(0), 0, 0.5, 0.0, -0.5, 0.02099609375, 1 &
     }
     else 1
     if eq(op_401d(), 293) {
-        open_unit_message 1, op_4045(0), 0, 2
+        open_unit_message 1, party_actor_unit(0), 0, 2
         show_message @"おっと…\nこっちに{行|い}っても　{何|なに}もなさそうだ。", "", ""
         close_message
-        op_3066 op_4045(0), 0, 0.0, 0.0, -0.5, 0.02099609375, 1 &
+        op_3066 party_actor_unit(0), 0, 0.0, 0.0, -0.5, 0.02099609375, 1 &
     }
     else 1 {
-        op_3069 op_4045(0), 0
+        op_3069 party_actor_unit(0), 0
     }
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0 &
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0 &
     wait 4
-    op_3065 3, 0, op_4045(0), 0, 1, 4.0
+    op_3065 3, 0, party_actor_unit(0), 0, 1, 4.0
     op_2013
 }

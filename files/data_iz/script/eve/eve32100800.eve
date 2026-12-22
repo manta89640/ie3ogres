@@ -765,16 +765,16 @@ guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
 function 53, 0x1017
 guard eq(G8, 5) {
     op_2030 2, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_200f
     op_3058 1, 1
     op_3058 30, 1
@@ -1316,18 +1316,18 @@ function 56, 0x1013
 guard eq(G8, 10), ne(G9, 1) {
     op_2030 65535, current_map_name()
     op_2032
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 0.0, 0.139892578125, -34.5
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 1.0, 0.139892578125, -33.5
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 0.0, 0.139892578125, -33.5
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -1.0, 0.139892578125, -33.5
-    op_305c op_4045(3), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 0.0, 0.139892578125, -34.5
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 1.0, 0.139892578125, -33.5
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 0.0, 0.139892578125, -33.5
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -1.0, 0.139892578125, -33.5
+    op_305c party_actor_unit(3), 0, 270.0
     op_3058 1812, 0
     op_305a 1812, 0, 0.0, 0.139892578125, -32.5
     op_305c 1812, 0, 270.0
@@ -1337,7 +1337,7 @@ guard eq(G8, 10), ne(G9, 1) {
     op_3058 1802, 1
     op_305a 1802, 1, 0.0, 0.719970703125, -38.0
     op_305c 1802, 1, 90.0
-    op_2018 op_4045(0), 0
+    op_2018 party_actor_unit(0), 0
     fade_in 1, 15
     open_unit_message 1, 1802, 0, 2
     show_message @"{弱|よわ}い！！　キサマらごときに　\nわがチームが　{負|ま}けるわけが{無|な}いのだ！\nがははははははははははは！！！！", "", "", ""

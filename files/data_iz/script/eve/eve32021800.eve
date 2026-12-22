@@ -782,7 +782,7 @@ function 54, 0x2035 {
 function 55, 0x1023
 guard eq(G8, 0) {
     op_2013
-    op_306f 1118, 1, op_4045(0), 0
+    op_306f 1118, 1, party_actor_unit(0), 0
     open_unit_message 1, 1118, 0, 2
     show_message @"おっ　もう{準備|じゅんび}はできたのか？", "" &
     show_yes_no_choice
@@ -810,16 +810,16 @@ guard eq(G8, 0) {
 function 56, 0x1017
 guard eq(G8, 10) {
     op_2000 2, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     load_se_bank 1, "2D_340"
     play_se 1, 1 &
@@ -829,7 +829,7 @@ guard eq(G8, 10) {
     op_303c 22, "mo", 1457, current_map_name()
     op_303e 22, 0.0, 0.0, 0.0
     op_3040 22, 0.0, 0.0, 0.0
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     op_3062 3, 3.590087890625, 2.409912109375, 25.590087890625, 0, 0.0
     op_3063 2, -1.0, 56.0, 0.0, 0, 0.0
     timeline 0 {

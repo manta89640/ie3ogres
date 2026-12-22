@@ -1144,8 +1144,8 @@ FUN_020552cc: ; 0x020552CC
 _020552D8: .word FUN_020548c4
 	arm_func_end FUN_020552cc
 
-	arm_func_start FUN_020552dc
-FUN_020552dc: ; 0x020552DC
+	arm_func_start _ZN17C2DAdventureLogic13getPartyActorEi
+_ZN17C2DAdventureLogic13getPartyActorEi: ; 0x020552DC
 	stmfd sp!, {r3, lr}
 	cmp r1, #0
 	blt _020552F4
@@ -1161,16 +1161,16 @@ _020552FC:
 	mov r2, #0
 	bl FUN_020548c4
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_020552dc
+	arm_func_end _ZN17C2DAdventureLogic13getPartyActorEi
 
-	arm_func_start FUN_02055310
-FUN_02055310: ; 0x02055310
+	arm_func_start _ZN17C2DAdventureLogic18getExtraPartyActorEv
+_ZN17C2DAdventureLogic18getExtraPartyActorEv: ; 0x02055310
 	ldr r1, [r0, #0x3c]
 	ldr r12, _02055320 ; =FUN_020548c4
 	mov r2, #0
 	bx r12
 _02055320: .word FUN_020548c4
-	arm_func_end FUN_02055310
+	arm_func_end _ZN17C2DAdventureLogic18getExtraPartyActorEv
 
 	arm_func_start FUN_02055324
 FUN_02055324: ; 0x02055324
@@ -2232,7 +2232,7 @@ _020560D4:
 	bl FUN_02054938
 	movs r4, r0
 	beq _0205619C
-	bl FUN_020542b0
+	bl _ZN8CActor2D9getUnitNoEv
 	mov r1, r5, lsl #6
 	strh r0, [r6, r1]
 	mov r0, r4

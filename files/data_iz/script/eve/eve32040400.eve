@@ -747,16 +747,16 @@ function 52, 0x1023 {
     fade_out 1, 15
     op_2012
     op_3059 3002, 1
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     set_bgm 0, "P35", 1000
     play_bgm 0, 0
     op_3058 1, 1
@@ -1486,16 +1486,16 @@ function 52, 0x1023 {
 }
 function 53, 0x1017
 guard eq(G8, 20) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2029 1, "edn_bg00", 0
     set_text_speed 4
     open_message_window 5, 2, 0, 0, 0, 0
@@ -1667,27 +1667,27 @@ guard eq(G8, 20) {
     op_3059 2149, 1
     op_3059 2131, 1
     set &G57, and(G57, 65534)
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 0.0, 0.070068359375, 5.0
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -1.0, 0.070068359375, 6.0
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 0.0, 0.070068359375, 6.0
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 1.0, 0.070068359375, 6.0
-    op_305c op_4045(3), 0, 270.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 0.0, 0.070068359375, 7.0
-    op_305c op_4045(4), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 0.0, 0.070068359375, 5.0
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -1.0, 0.070068359375, 6.0
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 0.0, 0.070068359375, 6.0
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 1.0, 0.070068359375, 6.0
+    op_305c party_actor_unit(3), 0, 270.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 0.0, 0.070068359375, 7.0
+    op_305c party_actor_unit(4), 0, 270.0
     op_3058 3007, 1, 521
     op_305a 3007, 1, 0.0, 0.070068359375, 3.5
     op_305c 3007, 1, 90.0
     op_201a 40500
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     op_2027 22
     fade_in 1
     stop_bgm 0, 0, 500

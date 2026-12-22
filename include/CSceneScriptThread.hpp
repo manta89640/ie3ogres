@@ -244,6 +244,12 @@ public:
     BOOL scriptGetMotionSequenceFrames(SScriptEvent *event, s32 *result);
     BOOL scriptOverrideMatchSettings(SScriptEvent *event, s32 *result);
     BOOL scriptGetTeamMatchId(SScriptEvent *event, s32 *result);
+    BOOL scriptGetSessionScriptValue(SScriptEvent *event, s32 *result);
+    BOOL scriptReturnZero(SScriptEvent *event, s32 *result);
+    BOOL scriptGetUnitSchool(SScriptEvent *event, s32 *result);
+    BOOL scriptCountCompanions(SScriptEvent *event, s32 *result);
+    BOOL scriptHasCompanion(SScriptEvent *event, s32 *result);
+    BOOL scriptGetPartyActorUnitNo(SScriptEvent *event, s32 *result);
     BOOL scriptGetCurrentMapName(SScriptEvent *event, s32 *result);
     BOOL scriptSetCaptionText(SScriptEvent *event, s32 *result);
     BOOL scriptGetMatchEndRule(SScriptEvent *event, s32 *result);

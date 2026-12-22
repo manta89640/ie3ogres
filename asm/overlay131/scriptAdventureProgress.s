@@ -1299,7 +1299,7 @@ FUN_ov131_021467bc: ; 0x021467BC
 	mov r0, r7
 	mov r1, r5
 	mov r2, r2, lsr #0x10
-	bl FUN_0204c760
+	bl _ZN11CLogicThink12hasCompanionEit
 	cmp r0, #0
 	beq _02146864
 	ldr r1, [sp]

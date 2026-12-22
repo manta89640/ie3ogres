@@ -61,6 +61,8 @@ class EventAuthoringTest(unittest.TestCase):
         self.assertIn("override_match_settings map_field_id(current_map_name()), 0, 0", opening)
         self.assertIn("なったよ！", story)
         self.assertIn("unit_nickname(L46)", story)
+        self.assertIn("not(has_companion(L48))", story)
+        self.assertIn("party_actor_unit(0)", story)
         self.assertIn("load_script_slot 2, G26", opening)
         self.assertIn(f"0x1003 {{\n    {line}", opening)
 

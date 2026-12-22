@@ -755,21 +755,21 @@ function 51, 0x1023
 guard eq(G8, 0) {
     op_2012
     op_2000 33, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_303c 21, "mo", 1457, current_map_name()
     op_303e 21, 0.0, 5.0, -20.0
     op_3040 21, 0.0, 0.0, 0.0
     op_2001
-    op_201a op_4045(0), 0
+    op_201a party_actor_unit(0), 0
     op_40bc 1
     op_3062 3, 34.080078125, 3.159912109375, -9.02001953125, 0, 0.0
     op_3063 2, -359.0, 52.0, 0.0, 0, 0.0
@@ -791,18 +791,18 @@ guard eq(G8, 0) {
 }
 function 52, 0x1017
 guard eq(G8, 10) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2001
-    op_201a op_4045(0), 0
+    op_201a party_actor_unit(0), 0
     op_40bc 1
     op_3062 3, 10.85009765625, 12.489990234375, 37.090087890625, 0, 0.0
     op_3063 2, -27.0, 36.0, 0.0, 0, 0.0
@@ -838,7 +838,7 @@ guard eq(G8, 20) {
     op_2001
     op_201c 275
     op_201c 276
-    op_201a op_4045(0), 0
+    op_201a party_actor_unit(0), 0
     op_40bc 1
     op_3062 3, 16.0, 10.0, 15.0, 0, 0.0
     op_3061 3, 16.0, 17.72998046875, 37.43994140625, 0, 0.0

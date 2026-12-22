@@ -3950,7 +3950,7 @@ FUN_ov0_020c0044: ; 0x020C0044
 	mov r4, #0
 	ldr r0, [r7]
 	mov r1, r4
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r5, r0
 	addeq sp, sp, #0xc
 	moveq r0, r4
@@ -4059,7 +4059,7 @@ FUN_ov0_020c01e8: ; 0x020C01E8
 	mov r7, r1
 	mov r1, r5
 	mov r6, r2
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r0, #0
 	moveq r0, r5
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -4253,7 +4253,7 @@ _020C0498:
 	ldr r0, [r0]
 	ldr r5, [r2]
 	mov r1, r4
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r2, r0
 	cmpne r5, #0
 	addeq sp, sp, #0xc
@@ -4455,7 +4455,7 @@ FUN_ov0_020c073c: ; 0x020C073C
 	mov r5, #0
 	ldr r0, [r4]
 	mov r1, r5
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r0, #0
 	beq _020C077C
 	bl FUN_020542a8
@@ -4480,7 +4480,7 @@ FUN_ov0_020c0788: ; 0x020C0788
 	mov r7, #0
 	ldr r0, [r4]
 	mov r1, r7
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	ldr r0, [r4]
 	bl FUN_ov0_020cd1ac
 	cmp r0, #0
@@ -4581,7 +4581,7 @@ FUN_ov0_020c0904: ; 0x020C0904
 	mov r6, r1
 	mov r1, r5
 	ldr r8, _020C0AE8 ; =0x020AF81C
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	mov r4, r0
 	cmp r6, #0
 	moveq r0, r5
@@ -4726,7 +4726,7 @@ FUN_ov0_020c0af4: ; 0x020C0AF4
 	str r0, [sp, #0x24]
 	ldr r0, [r1]
 	ldr r1, [sp, #0x24]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r0, #0
 	ldreq r0, [sp, #0x24]
 	addeq sp, sp, #0xe8
@@ -5192,7 +5192,7 @@ FUN_ov0_020c11d8: ; 0x020C11D8
 	ldr r7, _020C12D0 ; =g2DAdventureLogic
 	mov r1, r5
 	ldr r0, [r7]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r4, r0
 	moveq r0, r5
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -5262,7 +5262,7 @@ FUN_ov0_020c12d4: ; 0x020C12D4
 	mov r5, #0
 	ldr r0, [r0]
 	mov r1, r5
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r4, r0
 	moveq r0, r5
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -5301,7 +5301,7 @@ FUN_ov0_020c1360: ; 0x020C1360
 	mov r9, r1
 	mov r1, r4
 	mov r8, r2
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	ldr r6, _020C14B8 ; =0x020A9C40
 	mov r7, r0
 	mov r0, r6
@@ -5401,7 +5401,7 @@ FUN_ov0_020c14bc: ; 0x020C14BC
 	ldr r0, [r0]
 	mov r1, r11
 	str r2, [sp, #4]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r8, r0
 	addeq sp, sp, #0xc
 	moveq r0, r11
@@ -7246,7 +7246,7 @@ _020C2E9C:
 	mov r4, #0
 	ldr r0, [r7]
 	mov r1, r4
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r8, r0
 	addeq sp, sp, #0x34
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -8506,7 +8506,7 @@ _020C40A8:
 	ldr r10, _020C4884 ; =g2DAdventureLogic
 	mov r1, r8
 	ldr r0, [r10]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	mov r7, r0
 	ldr r0, _020C488C ; =0x020AF81C
 	bl _ZN11CPlayLoader9isLoadingEv
@@ -8537,7 +8537,7 @@ _020C4114:
 _020C411C:
 	ldr r0, [r10]
 	mov r1, r8
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r5, r0
 	beq _020C4174
 	ldr r0, [r4]
@@ -8720,7 +8720,7 @@ _020C4368:
 	bne _020C4458
 	ldr r0, [r7]
 	mov r1, r5
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r0, #0
 	beq _020C43F8
 	bl FUN_020542a8
@@ -8818,7 +8818,7 @@ _020C44DC:
 	bne _020C456C
 	ldr r0, [r7]
 	mov r1, #0
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r0, #0
 	beq _020C456C
 	ldrb r0, [r0, #0x2d]
@@ -9172,7 +9172,7 @@ _020C4A30:
 	ldr r0, _020C4C70 ; =g2DAdventureLogic
 	mov r1, #0
 	ldr r0, [r0]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r4, r0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -9336,7 +9336,7 @@ FUN_ov0_020c4c80: ; 0x020C4C80
 	mov r5, #0
 	ldr r0, [r4]
 	mov r1, r5
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r3, r0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	strb r5, [r6, #0x138]
@@ -9935,7 +9935,7 @@ _020C54CC:
 	ldr r4, _020C55DC ; =g2DAdventureLogic
 	mov r1, #0
 	ldr r0, [r4]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r8, r0
 	addeq sp, sp, #0x20
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -9957,7 +9957,7 @@ _020C555C:
 	ldr r4, _020C55DC ; =g2DAdventureLogic
 	mov r1, r7
 	ldr r0, [r4]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r6, r0
 	beq _020C55A8
 	ldr r0, _020C55C4 ; =0x020D6100
@@ -13761,7 +13761,7 @@ FUN_ov0_020c8a78: ; 0x020C8A78
 	ldr r0, [r1]
 	mov r1, r8
 	mov r7, r8
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r4, r0
 	beq _020C8AFC
 	bl FUN_020543f4
@@ -16713,7 +16713,7 @@ _020CB3A8:
 	bne _020CB418
 	mov r0, r5
 	mov r1, #0
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r4, r0
 	moveq r0, #1
 	streqb r0, [r5, #0x24]
@@ -16753,7 +16753,7 @@ _020CB418:
 	mov r7, #1
 	mov r1, #0
 	strb r7, [r2, #0x908]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r4, r0
 	streqb r7, [r5, #0x24]
 _020CB480:
@@ -17096,7 +17096,7 @@ FUN_ov0_020cb910: ; 0x020CB910
 	mov r5, r1
 	mov r1, r4
 	mov r6, r0
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r5, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
@@ -17190,7 +17190,7 @@ FUN_ov0_020cb9c0: ; 0x020CB9C0
 	mov r0, r10
 	mov r1, r4
 	strb r4, [r2, #0x908]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r9, r0
 	streqb r4, [r10, #0x24]
 	ldrh r1, [r9, #0x6a]
@@ -17372,7 +17372,7 @@ FUN_ov0_020cbc84: ; 0x020CBC84
 	add r2, r7, #0x1000
 	mov r1, #0
 	strb r1, [r2, #0x908]
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r6, r0
 	moveq r0, #1
 	streqb r0, [r7, #0x24]
@@ -17449,7 +17449,7 @@ FUN_ov0_020cbe1c: ; 0x020CBE1C
 	mov r7, r1
 	mov r1, r6
 	mov r8, r0
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r7, #0
 	addeq sp, sp, #0x28
 	moveq r0, #1
@@ -17590,7 +17590,7 @@ FUN_ov0_020cc018: ; 0x020CC018
 	mov r1, r6
 	mov r8, r2
 	mov r7, r3
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r0, #0
 	moveq r0, r6
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -17631,7 +17631,7 @@ FUN_ov0_020cc0b8: ; 0x020CC0B8
 	mov r5, #0
 	ldr r0, [r1]
 	mov r1, r5
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	cmp r0, #0
 	moveq r0, r5
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -18615,7 +18615,7 @@ FUN_ov0_020ccdbc: ; 0x020CCDBC
 	mov r6, r0
 	ldr r0, [r1]
 	mov r1, r4
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	movs r5, r0
 	addeq sp, sp, #0x68
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}

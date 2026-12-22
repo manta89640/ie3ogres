@@ -890,14 +890,14 @@ guard lt(party_count(3), 11) {
 function 58, 0x1023
 guard and(le(110000, G5), ne(and(G57, 1024), 1024)) {
     op_2013
-    op_2006 op_4045(0), 0, 0, 1, 40
+    op_2006 party_actor_unit(0), 0, 0, 1, 40
     open_unit_message 1, 0, 0, 2
     show_message @"ん…？\n{何|なに}かあるようだ…。", ""
     close_message
-    op_305f op_4045(0), 0, 50002, 1
+    op_305f party_actor_unit(0), 0, 50002, 1
     wait 90
-    op_305f op_4045(0), 0, 50000, 1
-    op_2005 op_4045(0), 0, 0, 1
+    op_305f party_actor_unit(0), 0, 50000, 1
+    op_2005 party_actor_unit(0), 0, 0, 1
     open_unit_message 1, 0, 0, 2
     show_message @"こ…　これはっ！！"
     close_message

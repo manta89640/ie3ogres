@@ -705,15 +705,15 @@
 .public _ZN18CSceneScriptThread26scriptCondTeamControlCheckEP12SScriptEventPl
 .public FUN_ov131_021462a0
 .public _Z28ScriptCmdCheckUnitActiveSideP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_021483f4
-.public FUN_ov131_02148464
+.public _ZN18CSceneScriptThread27scriptGetSessionScriptValueEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptReturnZeroEP12SScriptEventPl
 .public _Z25ScriptCmdSetUnitFacingDirP18CSceneScriptThreadP12SScriptEvent
 .public _Z25ScriptCmdSetUnitPitchSideP18CSceneScriptThreadP12SScriptEvent
 .public _Z23ScriptCmdCheckUnitByArgP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02145e4c
 .public FUN_ov131_02146160
 .public _Z24ScriptCondTeamFeverCheckP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_021484cc
+.public _ZN18CSceneScriptThread19scriptGetUnitSchoolEP12SScriptEventPl
 .public _Z20ScriptCmdSetUnitPosAP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread24scriptCondSetPieceStateAEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptCondSetPieceStateBEP12SScriptEventPl
@@ -724,9 +724,9 @@
 .public _ZN18CSceneScriptThread22scriptCondShootResultBEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptCondSetPieceStateCEP12SScriptEventPl
 .public FUN_ov131_02145f04
-.public FUN_ov131_02148588
-.public FUN_ov131_02148600
-.public FUN_ov131_02148684
+.public _ZN18CSceneScriptThread21scriptCountCompanionsEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptHasCompanionEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptGetPartyActorUnitNoEP12SScriptEventPl
 .public _ZN18CSceneScriptThread22scriptApplyMatchRecordEP12SScriptEventPl
 .public FUN_ov131_0214879c
 .public FUN_ov131_02148810
@@ -1515,9 +1515,9 @@ gGameCommandHandlers:
 	.word 0
 	.word _Z28ScriptCmdCheckUnitActiveSideP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_021483f4
+	.word _ZN18CSceneScriptThread27scriptGetSessionScriptValueEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148464
+	.word _ZN18CSceneScriptThread16scriptReturnZeroEP12SScriptEventPl
 	.word 0
 	.word _Z25ScriptCmdSetUnitFacingDirP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -1531,7 +1531,7 @@ gGameCommandHandlers:
 	.word 0
 	.word _Z24ScriptCondTeamFeverCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_021484cc
+	.word _ZN18CSceneScriptThread19scriptGetUnitSchoolEP12SScriptEventPl
 	.word 0
 	.word _Z20ScriptCmdSetUnitPosAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -1567,11 +1567,11 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptCountRosterUnitsEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148588
+	.word _ZN18CSceneScriptThread21scriptCountCompanionsEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148600
+	.word _ZN18CSceneScriptThread18scriptHasCompanionEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148684
+	.word _ZN18CSceneScriptThread25scriptGetPartyActorUnitNoEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptApplyMatchRecordEP12SScriptEventPl
 	.word 0

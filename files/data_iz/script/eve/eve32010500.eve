@@ -750,18 +750,18 @@ function 52, 0x1023 {
         fade_out 1, 15
         op_3010 "a3m05a"
         unlock_movie 4
-        op_3059 op_4045(0), 0
-        op_3059 op_4045(1), 0
-        op_3059 op_4045(2), 0
-        op_3059 op_4045(3), 0
-        op_3059 op_4045(4), 0
+        op_3059 party_actor_unit(0), 0
+        op_3059 party_actor_unit(1), 0
+        op_3059 party_actor_unit(2), 0
+        op_3059 party_actor_unit(3), 0
+        op_3059 party_actor_unit(4), 0
         op_3059 3001, 1
         op_3059 2472, 1
-        op_3068 op_4045(0), 0, 0
-        op_3068 op_4045(1), 0, 0
-        op_3068 op_4045(2), 0, 0
-        op_3068 op_4045(3), 0, 0
-        op_3068 op_4045(4), 0, 0
+        op_3068 party_actor_unit(0), 0, 0
+        op_3068 party_actor_unit(1), 0, 0
+        op_3068 party_actor_unit(2), 0, 0
+        op_3068 party_actor_unit(3), 0, 0
+        op_3068 party_actor_unit(4), 0, 0
         op_3058 1, 1, 403
         op_3058 3002, 1, 360
         op_3058 11, 1, 403
@@ -918,12 +918,12 @@ function 52, 0x1023 {
             op_30ff 2472, 1, 1
         }
         op_30ff 3002, 1, 0
-        op_3068 op_4045(0), 0, 1
-        op_3068 op_4045(1), 0, 1
-        op_3068 op_4045(2), 0, 1
-        op_3068 op_4045(3), 0, 1
-        op_3068 op_4045(4), 0, 1
-        op_201b op_4045(0), 0
+        op_3068 party_actor_unit(0), 0, 1
+        op_3068 party_actor_unit(1), 0, 1
+        op_3068 party_actor_unit(2), 0, 1
+        op_3068 party_actor_unit(3), 0, 1
+        op_3068 party_actor_unit(4), 0, 1
+        op_201b party_actor_unit(0), 0
         if op_4124() {
         }
         else 2 {

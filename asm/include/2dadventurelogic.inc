@@ -29,5 +29,5 @@
 .public FUN_0205436c
 .public _s32_div_f
 .public _u32_div_f
-.public FUN_020542b0
+.public _ZN8CActor2D9getUnitNoEv
 .public FUN_020542bc

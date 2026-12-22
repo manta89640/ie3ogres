@@ -901,16 +901,16 @@ guard eq(G8, 15) {
     wait 30
     op_3010 "a3m81a"
     unlock_movie 12
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 3369, 1, 120
     op_3058 3366, 1, 120
     op_3058 3368, 1, 120
@@ -1540,25 +1540,25 @@ guard eq(G8, 15) {
 }
 function 58, 0x1017
 guard eq(G8, 20) {
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -19.5, 0.139892578125, -3.5
-    op_305c op_4045(0), 0, 180.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -18.5, 0.139892578125, -4.5
-    op_305c op_4045(1), 0, 180.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -18.5, 0.139892578125, -3.5
-    op_305c op_4045(2), 0, 180.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -18.5, 0.139892578125, -2.5
-    op_305c op_4045(3), 0, 180.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, -17.5, 0.139892578125, -3.5
-    op_305c op_4045(4), 0, 180.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -19.5, 0.139892578125, -3.5
+    op_305c party_actor_unit(0), 0, 180.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -18.5, 0.139892578125, -4.5
+    op_305c party_actor_unit(1), 0, 180.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -18.5, 0.139892578125, -3.5
+    op_305c party_actor_unit(2), 0, 180.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -18.5, 0.139892578125, -2.5
+    op_305c party_actor_unit(3), 0, 180.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, -17.5, 0.139892578125, -3.5
+    op_305c party_actor_unit(4), 0, 180.0
     op_201b 11200
     op_2000 65535, current_map_name()
     op_2002
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     fade_in 0, 20
     if not(and(G57, 8)) {
         op_201d 35080010, 0, "特訓だ！！雷門グラウンドへ行こう！"

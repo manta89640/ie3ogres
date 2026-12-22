@@ -462,7 +462,7 @@
 .public FUN_02055004
 .public FUN_02055890
 .public FUN_020552cc
-.public FUN_020552dc
+.public _ZN17C2DAdventureLogic13getPartyActorEi
 .public FUN_0204b2f4
 .public FUN_020560b4
 .public unk_020A0C3C

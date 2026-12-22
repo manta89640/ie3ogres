@@ -201,7 +201,7 @@
 .public G2_GetBG3CharPtr
 .public DC_FlushRange
 .public G2_GetBG3ScrPtr
-.public FUN_020552dc
+.public _ZN17C2DAdventureLogic13getPartyActorEi
 .public FUN_020552cc
 .public FUN_02053554
 .public FUN_02054398

@@ -651,7 +651,7 @@ function 48, 0x202F, 43, 44, 45, 46 {
     if ne(party_status(L43), 0) {
         op_3058 L43, 0, 479
     }
-    if not(op_4044(L43)) {
+    if not(has_companion(L43)) {
         op_3059 L43, 0
     }
 }
@@ -670,7 +670,7 @@ function 49, 0x2030, 43, 45, 46 {
     if ne(party_status(op_410a()), 0) {
         op_3058 L43, 0, 479
     }
-    if not(op_4044(L43)) {
+    if not(has_companion(L43)) {
         op_3059 L43, 0
     }
 }

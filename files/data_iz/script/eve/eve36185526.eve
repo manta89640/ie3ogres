@@ -1301,7 +1301,7 @@ guard eq(G10, 1), eq(and(G54, 8192), 8192) {
         op_2041
         clear_text_input_flags 64
         close_message
-        op_2024 op_4045(0), 0
+        op_2024 party_actor_unit(0), 0
         load_se_bank 1, "2D_343"
         op_3070 "SearchWindowResult=%d", F5
         fade_in 0
@@ -1331,7 +1331,7 @@ guard eq(G10, 1), eq(and(G54, 8192), 8192) {
 }
 function 70, 0x1013
 guard eq(G10, 4), eq(G8, 10) {
-    op_2024 op_4045(0), 0
+    op_2024 party_actor_unit(0), 0
     op_2034 65535, current_map_name()
     load_se_bank 1, "2D_343"
     fade_in 0
