@@ -37,7 +37,9 @@ T_LIFT_STEP = 0.16
 T_LIFT_PLANT = 0.34
 T_LIFT_KICK = 0.54
 T_LIFT_FOLLOW = 23 / KF
+T_FOOT_RETURN = 26 / KF
 T_LIFT_RECOVER = 30 / KF
+T_STANCE = 40 / KF
 
 T_FLANK_IN = 26 / KF
 T_PLANT = 49 / KF
@@ -265,8 +267,8 @@ CENTER_KEYS = [
 
 def center_waist_offset(t):
     keys = [
-        (0.00, -1.2), (T_LIFT_STEP, -1.6), (T_LIFT_PLANT, -1.7), (T_LIFT_KICK, -0.9), (T_LIFT_FOLLOW, -0.7),
-        (T_LIFT_RECOVER, -2.0), (1.14, -3.4), (T_TAKEOFF - 0.08, -4.2),
+        (0.00, -1.2), (T_LIFT_STEP, -1.6), (T_LIFT_PLANT, -1.7), (T_LIFT_KICK, -0.9), (T_LIFT_FOLLOW, -0.9),
+        (T_TAKEOFF - 0.08, -4.2),
         (T_TAKEOFF + 0.16, -0.2), (T_AIR_COIL, 0.0), (T_STRIKE, -0.2), (T_RELEASE, -0.4),
         (T_LAND - 0.04, -1.6), (T_LAND + 0.10, -4.8), (T_LAND + 0.34, -2.2), (CUT_TIMES[-1][2], -1.8),
     ]
@@ -299,10 +301,8 @@ def center_root_pos(t, rig):
     if t <= T_LIFT_PLANT:
         u = ease_out(span(t, 0.0, T_LIFT_PLANT), 1.4)
         return [x_lift, 0.0, lerp(-12.5 * s, z_lift, u)]
-    if t <= T_LIFT_RECOVER:
-        return [x_lift, 0.0, z_lift]
     if t <= T_TAKEOFF:
-        u = smooth(span(t, T_LIFT_RECOVER, T_TAKEOFF - 0.12))
+        u = smooth(span(t, T_LIFT_FOLLOW, T_STANCE))
         return [lerp(x_lift, x_strike, u), 0.0, lerp(z_lift, z_crouch, u)]
     if t <= T_STRIKE:
         u = ease_out(span(t, T_TAKEOFF, T_STRIKE), 1.5)
@@ -376,7 +376,7 @@ def center_track(body_nodes, body_type):
         (12, [-8, 108, -29]), (14, [-24, 99, -35]), (15, [-33, 83, -30]),
         (contact, [-41, 60, -19]), (17, [-46, 55, -27]), (18, [-60, 42, -17]),
         (19, [-73, 31, 0]), (21, [-82, 25, 14]), (k(T_LIFT_FOLLOW), [-78, 29, 12]),
-        (26, [-68, 42, 6]), (28, [-49, 74, -25]), (recover, [-40, 82, -42]),
+        (k(T_FOOT_RETURN), [-68, 42, 6]), (recover, [-46, 78, -32]),
     ], FRAMES)
     for f in range(step, recover + 1):
         thigh, knee, ankle = swing[f]
@@ -386,15 +386,13 @@ def center_track(body_nodes, body_type):
 
     # Anchor the level toe on the lower rear quadrant of the radius-two ball.
     shift = sub3(sub3(BALL_GROUND, [0.0, 1.2, 1.6]), kit.world_point(joints, kick_chain, contact, toe))
-    for f in range(k(1.14)):
-        weight = 1 - smooth(span(f, k(T_LIFT_FOLLOW), k(1.14)))
+    for f in range(k(T_STANCE)):
+        weight = 1 - smooth(span(f / KF, T_LIFT_FOLLOW, T_STANCE))
         joints["root"]["t"][f] = add3(joints["root"]["t"][f], kit.scale3(shift, weight))
 
     lift_plant_L = [max(3.0, 3.4 * s), 1.8, hip_world("L", contact)[2] + 0.9 * s]
     lift_plant_R = kit.world_point(joints, kick_chain, step)
-    lift_plant_R_end = kit.world_point(joints, kick_chain, recover)
-    crouch_L = [3.2 * s, 1.45, -4.6 * s]
-    crouch_R = [-0.4 * s, 1.45, -5.8 * s]
+    crouch_R = [-0.4 * s, 1.8, -5.8 * s]
 
     for f in range(FRAMES):
         t = f / KF
@@ -413,17 +411,14 @@ def center_track(body_nodes, body_type):
             p_L = add3(lerp3([3.2 * s, 1.8, lift_plant_L[2] - 8 * s], lift_plant_L, smooth(u)),
                        [0.0, 2.25 * s * math.sin(math.pi * u), 0.0])
             l_air = math.sin(math.pi * u) * 0.40
-        elif t <= T_LIFT_RECOVER:
-            p_L = lift_plant_L
         elif t <= T_TAKEOFF:
-            u = smooth(span(t, T_LIFT_RECOVER, T_TAKEOFF - 0.16))
-            p_L = add3(lerp3(lift_plant_L, crouch_L, u), [0.0, 1.8 * s * math.sin(math.pi * u), 0.0])
+            p_L = lift_plant_L
         elif t < T_LAND:
             tuck = [hip_L[0] + 0.5 * s, hip_L[1] - 0.54 * leg, hip_L[2] + 0.14 * leg]
             land_L = [root_t[0] + 1.8 * s, 1.45, root_t[2] + 0.9 * s]
             if t < T_TAKEOFF + 0.18:
                 u = ease_out(span(t, T_TAKEOFF, T_TAKEOFF + 0.18), 1.8)
-                p_L = lerp3(crouch_L, tuck, u)
+                p_L = lerp3(lift_plant_L, tuck, u)
                 l_air = smooth(span(t, T_TAKEOFF, T_TAKEOFF + 0.10))
             elif t <= T_RELEASE + 0.10:
                 p_L = tuck
@@ -439,17 +434,22 @@ def center_track(body_nodes, body_type):
         solve_leg_ik(joints, "L", f, local(p_L), l_pole, foot_frame_root=kit.IDENTITY,
                      air_foot_euler=l_air_euler, air_weight=l_air)
 
-        if step <= f <= recover:
+        if step <= f <= k(T_FOOT_RETURN):
             continue
+        foot_frame = kit.IDENTITY
         r_air = 0.0
         r_air_euler = [12.0, -8.0, 0.0]
         r_pole = [-0.14, 0.20, 1.0]
         if f < step:
             p_R = lift_plant_R
             r_pole = [0.0, 0.0, 1.0]
+        elif f < recover:
+            u = smooth(span(t, T_FOOT_RETURN, T_LIFT_RECOVER))
+            p_R = lerp3(kit.world_point(joints, kick_chain, f), crouch_R, u)
+            r_pole = lerp3([0.0, 0.0, 1.0], r_pole, u)
+            foot_frame = author.axis(0, sum(swing[f]) * (1 - u))
         elif t <= T_TAKEOFF:
-            u = smooth(span(t, T_LIFT_RECOVER, T_TAKEOFF - 0.16))
-            p_R = add3(lerp3(lift_plant_R_end, crouch_R, u), [0.0, 1.6 * s * math.sin(math.pi * u), 0.0])
+            p_R = crouch_R
         elif t <= T_AIR_COIL:
             u = smooth(span(t, T_TAKEOFF, T_AIR_COIL))
             chamber = [hip_R[0] - 0.72 * leg, hip_R[1] + 0.05 * leg, hip_R[2] - 0.44 * leg]
@@ -491,7 +491,7 @@ def center_track(body_nodes, body_type):
         else:
             p_R = [root_t[0] - 1.8 * s, 1.45, root_t[2] - 0.9 * s]
 
-        solve_leg_ik(joints, "R", f, local(p_R), r_pole, foot_frame_root=kit.IDENTITY,
+        solve_leg_ik(joints, "R", f, local(p_R), r_pole, foot_frame_root=foot_frame,
                      air_foot_euler=r_air_euler, air_weight=r_air)
 
     for f in range(step, recover + 1):
@@ -499,6 +499,12 @@ def center_track(body_nodes, body_type):
         gap = math.dist(tip, ball_path(f / KF)) - 2.0
         if gap < -0.01 or (f == contact and gap > 0.01):
             raise ValueError(f"Lift contact error for body {body_type} on frame {f}: gap {gap:.3f}")
+
+    for side, start, target in (("L", contact, lift_plant_L), ("R", recover, crouch_R)):
+        chain = ["leg3" + side, "leg2" + side, "leg1" + side, "waist", "root"]
+        for f in range(start, k(T_TAKEOFF) + 1):
+            if math.dist(kit.world_point(joints, chain, f), target) > 0.01:
+                raise ValueError(f"Foot {side} left its plant for body {body_type} on frame {f}")
 
     for f in range(FRAMES):
         t = f / KF
