@@ -74,7 +74,7 @@
 .public unk_020A1140
 .public unk_020A1278
 .public unk_020A1240
-.public unk_020A12C0
+.public gTaisenRouteProgress
 .public unk_020A1540
 .public unk_020A1612
 .public unk_020A1664
@@ -98,7 +98,7 @@
 .public _ZN11AudioPlayer12setBgmVolumeEt
 .public _ZN11AudioPlayer15setEffectVolumeEt
 .public unk_02091000
-.public unk_02099E8E
+.public gTaisenRouteIndex
 .public _ZN10CAllocator8allocateEmii
 .public _ZN10CAllocator10deallocateEPv
 .public STD_GetStringLength

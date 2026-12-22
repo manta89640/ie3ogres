@@ -902,7 +902,11 @@ Overlay overlay103
 Overlay overlay104
 {
 	After overlay57
-	Object main.nef.p/asm_overlay104_overlay104.s.o
+	Object main.nef.p/asm_overlay104_taisen_route_init.s.o
+	Object main.nef.p/src_adventurescreen_CSubAdventureScreenTaisenRoute.cpp.o
+	Object main.nef.p/asm_overlay104_taisen_route_update.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRoutePresentation.cpp.o
+	Object main.nef.p/asm_overlay104_taisen_route_strings.s.o
 }
 Overlay overlay105
 {

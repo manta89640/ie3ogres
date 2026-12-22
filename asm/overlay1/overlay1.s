@@ -32752,7 +32752,7 @@ _020D8DC4:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _020D8DD4: .word gTeamTacticsTable
 _020D8DD8: .word gWirelessUtil
-_020D8DDC: .word unk_020A12C0
+_020D8DDC: .word gTaisenRouteProgress
 _020D8DE0: .word gGameData
 _020D8DE4: .word unk_02099EE0
 _020D8DE8: .word gLogicThink

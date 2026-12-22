@@ -329,7 +329,7 @@
 .public _ZN7CFileIO13getFileLengthEPKc
 .public gRecordManager
 .public FUN_02072338
-.public unk_020A12C0
+.public gTaisenRouteProgress
 .public FUN_0204c560
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
 .public FUN_0204c420
@@ -434,8 +434,8 @@
 .public _ZN4Unit8getMaxStEv
 .public FUN_020725ac
 .public FUN_020724e8
-.public unk_02099E8E
-.public unk_020A1302
+.public gTaisenRouteIndex
+.public gTaisenRouteOpened
 .public FUN_0206f834
 .public FUN_02071d74
 .public _ZN4Unit11getSaveDataEv

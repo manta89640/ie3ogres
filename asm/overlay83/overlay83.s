@@ -478,9 +478,9 @@ _0211A580: .word gUtilGame
 _0211A584: .word gWirelessUtil
 _0211A588: .word gLogicThink
 _0211A58C: .word ov83_0211D804
-_0211A590: .word unk_02099E8E
+_0211A590: .word gTaisenRouteIndex
 _0211A594: .word ov83_0211D80C
-_0211A598: .word unk_020A12C0
+_0211A598: .word gTaisenRouteProgress
 _0211A59C: .word 0x0000FFE3
 _0211A5A0: .word 0x0000FFE0
 	arm_func_end FUN_ov83_0211a198

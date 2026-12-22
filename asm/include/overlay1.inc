@@ -546,7 +546,7 @@
 .public FUN_0204b2f4
 .public _ZN9CUtilGame26applyTeamMatchStatCountersEP4Uniti
 .public FUN_020626f4
-.public unk_020A12C0
+.public gTaisenRouteProgress
 .public unk_02099EE0
 .public unk_020A1608
 .public unk_020A160C

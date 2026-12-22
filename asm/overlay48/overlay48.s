@@ -540,7 +540,7 @@ _0211A608:
 	add sp, sp, #0x5c
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _0211A628: .word g3DPlaneCtrl
-_0211A62C: .word unk_020A12C0
+_0211A62C: .word gTaisenRouteProgress
 _0211A630: .word 0x0000098A
 _0211A634: .word 0x0000FFE0
 	arm_func_end FUN_ov48_0211a3c4

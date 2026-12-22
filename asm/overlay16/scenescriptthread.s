@@ -435,7 +435,7 @@
 .public _ZN7CFileIO13getFileLengthEPKc
 .public gRecordManager
 .public FUN_02072338
-.public unk_020A12C0
+.public gTaisenRouteProgress
 .public FUN_0204c560
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
 .public FUN_0204c420
@@ -540,8 +540,8 @@
 .public _ZN4Unit8getMaxStEv
 .public FUN_020725ac
 .public FUN_020724e8
-.public unk_02099E8E
-.public unk_020A1302
+.public gTaisenRouteIndex
+.public gTaisenRouteOpened
 .public FUN_0206f834
 .public FUN_02071d74
 .public _ZN4Unit11getSaveDataEv
@@ -4429,7 +4429,7 @@ _0210CDDC:
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0210CE04: .word unk_02099E8E
+_0210CE04: .word gTaisenRouteIndex
 	arm_func_end FUN_ov16_0210cd88
 
 	arm_func_start FUN_ov16_0210ce08
@@ -4469,7 +4469,7 @@ _0210CE68:
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0210CE90: .word unk_020A1302
+_0210CE90: .word gTaisenRouteOpened
 	arm_func_end FUN_ov16_0210ce08
 
 	arm_func_start FUN_ov16_0210ce94
@@ -4533,7 +4533,7 @@ _0210CF48:
 	mov r0, #1
 	add sp, sp, #0xd4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-_0210CF70: .word unk_020A12C0
+_0210CF70: .word gTaisenRouteProgress
 	arm_func_end FUN_ov16_0210ce94
 
 	arm_func_start FUN_ov16_0210cf74

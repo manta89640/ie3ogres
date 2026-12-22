@@ -6,8 +6,8 @@ unk_02099E8C:
 	.global unk_02099E8D
 unk_02099E8D:
 	.space 0x01
-	.global unk_02099E8E
-unk_02099E8E:
+	.global gTaisenRouteIndex
+gTaisenRouteIndex:
 	.space 0x01
 	.global unk_02099E8F
 unk_02099E8F:
@@ -759,11 +759,11 @@ unk_020A129F:
 	.global unk_020A12B4
 unk_020A12B4:
 	.space 0x0C
-	.global unk_020A12C0
-unk_020A12C0:
+	.global gTaisenRouteProgress
+gTaisenRouteProgress:
 	.space 0x42
-	.global unk_020A1302
-unk_020A1302:
+	.global gTaisenRouteOpened
+gTaisenRouteOpened:
 	.space 0x23E
 	.global unk_020A1540
 unk_020A1540:

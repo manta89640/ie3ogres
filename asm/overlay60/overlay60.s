@@ -5011,9 +5011,9 @@ _0211E5AC: .word gSpecialRuleCtxB
 _0211E5B0: .word gGameData
 _0211E5B4: .word unk_02099EA4
 _0211E5B8: .word gSceneParams
-_0211E5BC: .word unk_02099E8E
+_0211E5BC: .word gTaisenRouteIndex
 _0211E5C0: .word g2DAdventureLogic
-_0211E5C4: .word unk_020A12C0
+_0211E5C4: .word gTaisenRouteProgress
 _0211E5C8: .word 0x0000EFFF
 _0211E5CC: .word gAudioPlayer
 	arm_func_end FUN_ov60_0211e014

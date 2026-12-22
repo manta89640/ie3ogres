@@ -384,7 +384,7 @@ _0211A3F8:
 	add sp, sp, #0x4c
 	add sp, sp, #0x400
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211A440: .word unk_020A12C0
+_0211A440: .word gTaisenRouteProgress
 _0211A444: .word ov91_0211CA0C
 _0211A448: .word 0x0000FFFF
 _0211A44C: .word unk_020A1640

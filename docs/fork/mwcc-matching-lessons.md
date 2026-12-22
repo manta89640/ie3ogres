@@ -583,3 +583,10 @@ Whatever the outcome, record the rule here and in `AGENTS.md`'s "mwcc facts" aft
   order [T][P]. Use the build's own compile as the judge.
 - **Delegate one source file per agent** (scripts edit files in place) and brief it with the triage class and what
   was tried [P].
+
+### Splitting a screen around an assembly update
+
+Overlay 104 places its deleting and complete destructors after the final panel predicates. Declaring
+`updateLate` first among the non-inline overrides makes its translation unit own the vtable and
+destructors. The inherited slots retain their base-class order. This lets the linker place an
+assembly update between the C++ initialization and closing methods without a manual vtable.

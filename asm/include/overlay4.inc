@@ -473,7 +473,7 @@
 .public unk_020A1140
 .public unk_020A1278
 .public unk_020A1240
-.public unk_020A12C0
+.public gTaisenRouteProgress
 .public unk_020A1612
 .public unk_020A1664
 .public unk_020A17A8

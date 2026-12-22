@@ -82,7 +82,7 @@
 .public _ZN14CPhonePasswordC2Ev
 .public FUN_ov29_0211a158
 .public FUN_ov97_02124d00
-.public FUN_ov104_02124d00
+.public _ZN30CSubAdventureScreenTaisenRouteC1EP14CScreenManager
 .public FUN_ov111_02124d00
 .public _ZN10FileSystem13AllocateClearEii
 .public _ZN14CScreenManager16getNextSceneMainEv

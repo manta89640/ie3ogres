@@ -895,7 +895,7 @@ _020BD760:
 	cmp r0, #0
 	beq _020BD778
 	mov r1, r5
-	bl FUN_ov104_02124d00 ; may be ov92 to ov125 ; ov104(Mica)
+	bl _ZN30CSubAdventureScreenTaisenRouteC1EP14CScreenManager
 _020BD778:
 	str r0, [r4, #4]
 	ldmfd sp!, {r3, r4, r5, pc}

@@ -20,7 +20,7 @@
 .public _ZN12C3DPlaneCtrl6setTexEiih
 .public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
-.public unk_020A12C0
+.public gTaisenRouteProgress
 .public FUN_ov16_0210fbe8
 .public FUN_ov16_0210e674
 .public FUN_ov16_0210e6fc

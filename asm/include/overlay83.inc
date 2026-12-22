@@ -23,8 +23,8 @@
 .public gTeamTacticsTable
 .public gUtilGame
 .public gLogicThink
-.public unk_02099E8E
-.public unk_020A12C0
+.public gTaisenRouteIndex
+.public gTaisenRouteProgress
 .public _Z13LoadPlayPic2dPKcP9SFileData
 .public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry
 .public _ZN11CPlayLoader20getGlobalVariablePtrEi

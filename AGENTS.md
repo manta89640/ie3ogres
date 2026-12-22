@@ -182,6 +182,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - The tree is shared with other sessions: don't `git rm` (it stages into the shared index,
   and another session's commit can pick it up). Use plain `rm` and stage by name at commit.
 
+- For a screen split across objects, the first declared non-inline override selects the vtable and destructor TU.
+  In overlay 104, declaring updateLate before init keeps the inherited slots intact and the destructors last.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

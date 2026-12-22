@@ -18,8 +18,8 @@
 .public MI_CpuCopy8
 .public g2DAdventureLogic
 .public unk_02099E95
-.public unk_02099E8E
-.public unk_020A12C0
+.public gTaisenRouteIndex
+.public gTaisenRouteProgress
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _ZN12C3DPlaneCtrl7destroyEi

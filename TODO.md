@@ -13,6 +13,8 @@ there are many ways to contribute to this project:
 - 
 
 #### Non matchings
+- `CSubAdventureScreenTaisenRoute::unpackPictures` matches the loop but loads the first entry from the picture table directly. Grouping static constants reproduces the layout-relative load only when the layout stays in the same object section.
+- `CSubAdventureScreenTaisenRoute::update` differs in title and condition search loop scheduling and register allocation. Tried loop rotation, invariant motion, propagation, common subexpressions and optimization level 2. The fallback is in `asm/overlay104/taisen_route_update.s`.
 - anything inside the [wip](./wip/) folder
 - [CNsbResourceMan::getFromContainer](https://decomp.me/scratch/YsJPG)
 - `CThinkManager::isThinkDisabled` (`src/CThinkManager.cpp`): `#pragma opt_common_subs off` matches size (`0x150`) and `ldrb r3` reloads, but register allocation puts `timeUp` in `r6` (`mov r6, #1; cmp r5, r0; movlo r6, #0`) instead of `r4` (`cmp r4, r0; movhs r4, #1; movlo r4, #0`) and doesn't hoist `mov r6, #0` to prologue. Tried inline helpers, `bool`, `opt_lifetimes`/`opt_propagation`/`optimization_level 2`.

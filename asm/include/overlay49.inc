@@ -41,7 +41,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _Z17BuildPracticePathPcPKcii
-.public unk_02099E8E
+.public gTaisenRouteIndex
 .public FUN_ov16_0210e15c
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_0210efac

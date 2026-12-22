@@ -45,6 +45,8 @@ ie3ogre_cpp += files(
     'mainmenuscreen/CMainMenuScreenEnterName.cpp',
     'mainmenuscreen/CMainMenuScreenTournament.cpp',
     'adventurescreen/CSubAdventureScreenConfig.cpp',
+    'adventurescreen/CSubAdventureScreenTaisenRoute.cpp',
+    'adventurescreen/TaisenRoutePresentation.cpp',
     'CPhonePassword.cpp',
     'cardscreen/CCardScreenManager.cpp',
     'cardscreen/CMainCardScreenInit.cpp',

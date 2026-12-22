@@ -21891,7 +21891,7 @@ _020CFD28: .word unk_020A1140
 _020CFD2C: .word unk_020A11DC
 _020CFD30: .word unk_020A1278
 _020CFD34: .word unk_020A1240
-_020CFD38: .word unk_020A12C0
+_020CFD38: .word gTaisenRouteProgress
 _020CFD3C: .word unk_020A1540
 _020CFD40: .word unk_020A1612
 _020CFD44: .word unk_020A1640
@@ -22736,7 +22736,7 @@ _020D09B0: .word unk_020A1140
 _020D09B4: .word unk_020A11DC
 _020D09B8: .word unk_020A1278
 _020D09BC: .word unk_020A1240
-_020D09C0: .word unk_020A12C0
+_020D09C0: .word gTaisenRouteProgress
 _020D09C4: .word unk_020A1540
 _020D09C8: .word unk_020A1612
 _020D09CC: .word unk_020A1640
@@ -24024,7 +24024,7 @@ _020D1CBC: .word unk_020A1140
 _020D1CC0: .word unk_020A11DC
 _020D1CC4: .word unk_020A1278
 _020D1CC8: .word unk_020A1240
-_020D1CCC: .word unk_020A12C0
+_020D1CCC: .word gTaisenRouteProgress
 _020D1CD0: .word unk_020A1540
 _020D1CD4: .word unk_020A1612
 _020D1CD8: .word unk_020A1640

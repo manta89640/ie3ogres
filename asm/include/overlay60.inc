@@ -180,8 +180,8 @@
 .public gAudioPlayer
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public FUN_ov0_020cd0f8
-.public unk_02099E8E
-.public unk_020A12C0
+.public gTaisenRouteIndex
+.public gTaisenRouteProgress
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _s32_div_f
