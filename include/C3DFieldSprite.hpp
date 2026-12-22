@@ -18,6 +18,7 @@ public:
     int getUnitMotionFrameCount(Unit *unit);
     void setUnitMotion(Unit *unit, int motionNo, int direction, bool syncAngle);
     void setUnitVisibility(int idx, BOOL visible);
+    void hideEncountPower(void);
     BOOL isLoaded(void);
     void setDisplayFlags(int flags);
     void addDisplayFlags(int flags);

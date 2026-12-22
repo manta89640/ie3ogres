@@ -334,7 +334,7 @@ _ZN9CUtilGame23updateSpecialBallEffectEv: ; 0x01FF89C0
 	bl _ZN9CUtilGame20resetAllMatchTargetsEi
 	mov r0, r4
 	mov r1, r6
-	bl _ZN9CUtilGame17setBallBounceFlagEi
+	bl _ZN9CUtilGame21clearAntiShootDisplayEi
 	mov r0, r4
 	bl _ZN9CUtilGame17resetMatchRecordsEv
 	mov r0, r4
@@ -2738,7 +2738,7 @@ _01FFAC38: .word gSceneParams
 _01FFAC3C: .word unk_0209A320
 _01FFAC40: .word gRouteUsesSavedTeam
 _01FFAC44: .word gBall
-_01FFAC48: .word gPlayScreenCtx
+_01FFAC48: .word gShootBlockZones
 _01FFAC4C: .word gFieldEnvData
 _01FFAC50: .word gFieldEnvShootLines
 _01FFAC54: .word gWorldScale

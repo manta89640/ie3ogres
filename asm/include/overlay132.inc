@@ -31,7 +31,7 @@
 .public _ZN9CUtilGame17calcFieldDistanceEPvS0_
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 .public _ZN11CLogicThink17getTeamMatchStatsEi
-.public gPlayScreenCtx
+.public gShootBlockZones
 .public gBall
 .public gLogicThink
 .public g3DFieldSprite
@@ -225,7 +225,7 @@
 .public gFormationSlots
 .public gFieldEnvGoalZ
 .public gFieldEnvShootLines
-.public _Z26SetPlayScreenFieldOverlayBi
+.public _ZN16CShootBlockZones10setEnabledEi
 .public _Z22NotifyPlayScreenShootBi
 .public _Z22NotifyPlayScreenShootAi
 .public gGoalAreaBounds
@@ -236,8 +236,8 @@
 .public _Z26SetPlayScreenFieldOverlayCi
 .public _Z21NotifyPlayScreenEventi
 .public _ZN9CUtilGame26selectCpuAntiShootDecisionEP4Unit
-.public _Z26SetPlayScreenFieldOverlayAi
-.public _Z24UpdatePlayScreenHudTimeri
+.public _ZN16CShootBlockZones8clearAllEv
+.public _ZN14C3DFieldSprite16hideEncountPowerEv
 .public _ZN4Unit16addSpCmdUseCountEshPh
 .public _ZN4Unit8getShootEv
 .public _ZN4Unit10getDribbleEv

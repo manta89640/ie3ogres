@@ -25,7 +25,7 @@
 .public _ZN9CUtilGame22calcBallBounceVelocityEP9BallState
 .public _ZN9BallState12setBallStateEi
 .public unk_0209A2E8
-.public _ZN9CUtilGame17setBallBounceFlagEi
+.public _ZN9CUtilGame21clearAntiShootDisplayEi
 .public _ZN9CUtilGame17resetMatchRecordsEv
 .public _Z17IsFieldPosInvalidPKv
 .public _ZN9CUtilGame22clampPosInsetFromFieldEP8FieldPosl
@@ -155,7 +155,7 @@
 .public gSceneParams
 .public unk_0209A320
 .public gRouteUsesSavedTeam
-.public gPlayScreenCtx
+.public gShootBlockZones
 .public gFieldEnvShootLines
 .public gWorldScale
 .public gMatchPhysicsConsts

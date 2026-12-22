@@ -718,7 +718,7 @@ _020BD550: .word 0x000051C0
 _020BD554: .word g3DFieldSprite
 _020BD558: .word 0x0000E508
 _020BD55C: .word unk_0209A128
-_020BD560: .word gPlayScreenCtx
+_020BD560: .word gShootBlockZones
 _020BD564: .word unk_0209A3E0
 _020BD568: .word gPlayLoader
 	arm_func_end FUN_ov1_020bcfd4
@@ -883,7 +883,7 @@ _020BD7AC: .word gWirelessUtil
 _020BD7B0: .word gGameData
 _020BD7B4: .word gPlayLoader
 _020BD7B8: .word gAudioPlayer
-_020BD7BC: .word gPlayScreenCtx
+_020BD7BC: .word gShootBlockZones
 _020BD7C0: .word unk_0209A128
 _020BD7C4: .word g3DFieldSprite
 _020BD7C8: .word gSceneArchives
@@ -3516,7 +3516,7 @@ _020BFBC0:
 	strb r7, [r9, #0x24]
 	str r6, [r9, #0x18]
 	ldr r0, [r4]
-	bl _Z24UpdatePlayScreenHudTimeri
+	bl _ZN14C3DFieldSprite16hideEncountPowerEv
 	ldr r0, [r5]
 	mov r1, r7
 	bl _ZN9CUtilGame17setMatchHudActiveEi
@@ -3532,7 +3532,7 @@ _020BFBF8:
 	strb r8, [r9, #0x1d]
 	bl FUN_ov1_020d51bc
 	ldr r0, [r4]
-	bl _Z24UpdatePlayScreenHudTimeri
+	bl _ZN14C3DFieldSprite16hideEncountPowerEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFC10:
 	strb r8, [r9, #0x1d]
@@ -3597,7 +3597,7 @@ _020BFCD4:
 	strb r7, [r9, #0x24]
 	str r6, [r9, #0x18]
 	ldr r0, [r4]
-	bl _Z24UpdatePlayScreenHudTimeri
+	bl _ZN14C3DFieldSprite16hideEncountPowerEv
 	ldr r0, [r5]
 	mov r1, r7
 	bl _ZN9CUtilGame17setMatchHudActiveEi
@@ -3668,7 +3668,7 @@ _020BFDD4:
 	strb r7, [r9, #0x24]
 	str r6, [r9, #0x18]
 	ldr r0, [r4]
-	bl _Z24UpdatePlayScreenHudTimeri
+	bl _ZN14C3DFieldSprite16hideEncountPowerEv
 	ldr r0, _020BFFCC ; =0x020EAAC0
 	ldr r0, [r0]
 	bl _Z7GetUniti
@@ -3716,7 +3716,7 @@ _020BFE7C:
 	strb r7, [r9, #0x24]
 	str r6, [r9, #0x18]
 	ldr r0, [r4]
-	bl _Z24UpdatePlayScreenHudTimeri
+	bl _ZN14C3DFieldSprite16hideEncountPowerEv
 	ldr r0, [r5]
 	mov r1, r7
 	bl _ZN9CUtilGame17setMatchHudActiveEi
@@ -4194,7 +4194,7 @@ _020C04D8:
 	beq _020C051C
 	ldr r0, _020C05A8 ; =0x0209A114
 	ldr r0, [r0]
-	bl _Z26SetPlayScreenFieldOverlayAi
+	bl _ZN16CShootBlockZones8clearAllEv
 _020C051C:
 	ldr r0, _020C05A0 ; =0x020E9482
 	strb r6, [r0]
@@ -4204,7 +4204,7 @@ _020C0528:
 	bne _020C053C
 	ldr r0, _020C05A8 ; =0x0209A114
 	ldr r0, [r0]
-	bl _Z26SetPlayScreenFieldOverlayAi
+	bl _ZN16CShootBlockZones8clearAllEv
 _020C053C:
 	ldrb r0, [r4, #0x1a]
 	cmp r0, #0
@@ -4235,7 +4235,7 @@ _020C0598: .word 0x0000407C
 _020C059C: .word gWirelessUtil
 _020C05A0: .word ov1_020E9482
 _020C05A4: .word gPlayCounterValues
-_020C05A8: .word gPlayScreenCtx
+_020C05A8: .word gShootBlockZones
 _020C05AC: .word gPlayHudAlpha
 	arm_func_end FUN_ov1_020bffd4
 
@@ -7851,7 +7851,7 @@ _020C375C: .word gPlaySelectedUnitIdx
 _020C3760: .word gBgMenuManager
 _020C3764: .word gBgMenuRadioButton
 _020C3768: .word unk_0209A128
-_020C376C: .word gPlayScreenCtx
+_020C376C: .word gShootBlockZones
 _020C3770: .word gGameData
 _020C3774: .word gLogicThink
 _020C3778: .word g3DFieldSprite
@@ -8912,7 +8912,7 @@ FUN_ov1_020c45c8: ; 0x020C45C8
 	mov r7, r1
 	mov r5, r4
 	mov r6, r4
-	bl FUN_ov1_020de238
+	bl _ZN16CShootBlockZones9isEnabledEv
 	cmp r0, #0
 	beq _020C4674
 	ldr r0, [r8]
@@ -8960,7 +8960,7 @@ _020C4674:
 	mov r1, r6
 	bl FUN_ov1_020cbfd0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020C469C: .word gPlayScreenCtx
+_020C469C: .word gShootBlockZones
 	arm_func_end FUN_ov1_020c45c8
 
 	arm_func_start FUN_ov1_020c46a0
@@ -11081,7 +11081,7 @@ _020C64A4:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r0, [r9]
 	mov r1, #1
-	bl _Z26SetPlayScreenFieldOverlayBi
+	bl _ZN16CShootBlockZones10setEnabledEi
 	ldr r0, [r10, #0x18]
 	mov r1, r8
 	str r0, [sp]
@@ -11117,7 +11117,7 @@ _020C6540:
 	addne sp, sp, #0xc
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r0, [r9]
-	bl FUN_ov1_020de238
+	bl _ZN16CShootBlockZones9isEnabledEv
 	cmp r0, #0
 	bne _020C657C
 	ldr r0, [r9]
@@ -11131,12 +11131,12 @@ _020C6540:
 _020C657C:
 	ldr r0, [r9]
 	mov r1, #0
-	bl _Z26SetPlayScreenFieldOverlayBi
+	bl _ZN16CShootBlockZones10setEnabledEi
 	ldr r0, [r9]
-	bl _Z26SetPlayScreenFieldOverlayAi
+	bl _ZN16CShootBlockZones8clearAllEv
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-_020C6598: .word gPlayScreenCtx
+_020C6598: .word gShootBlockZones
 _020C659C: .word gBall
 _020C65A0: .word 0x0000191F
 _020C65A4: .word 0x00005044
@@ -18928,7 +18928,7 @@ _020CCBC4:
 	bl FUN_ov1_020dc708
 	ldr r0, _020CCC0C ; =0x0209A114
 	ldr r0, [r0]
-	bl _Z26SetPlayScreenFieldOverlayAi
+	bl _ZN16CShootBlockZones8clearAllEv
 _020CCBDC:
 	ldr r0, _020CCC00 ; =gCameraCtrl
 	ldr r0, [r0]
@@ -18942,7 +18942,7 @@ _020CCBFC: .word gDeltaTime
 _020CCC00: .word gCameraCtrl
 _020CCC04: .word gUtilGame
 _020CCC08: .word unk_0209A128
-_020CCC0C: .word gPlayScreenCtx
+_020CCC0C: .word gShootBlockZones
 	arm_func_end FUN_ov1_020ccae4
 
 	arm_func_start FUN_ov1_020ccc10
@@ -30898,7 +30898,7 @@ _020D751C:
 	ldr r0, [r6]
 	bl _Z25ResetPlayScreenTacticsGfxPv
 	ldr r0, [r6]
-	bl _Z24UpdatePlayScreenHudTimeri
+	bl _ZN14C3DFieldSprite16hideEncountPowerEv
 	ldr r0, _020D7590 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
@@ -31014,7 +31014,7 @@ _020D76D8:
 	mov r1, r5
 	strh r5, [r0, #4]
 	ldr r0, [r4]
-	bl _ZN9CUtilGame17setBallBounceFlagEi
+	bl _ZN9CUtilGame21clearAntiShootDisplayEi
 	mov r0, r9
 	mov r1, #4
 	b _020D76C4
@@ -31023,7 +31023,7 @@ _020D76F8:
 	mov r1, #0
 	strh r1, [r0, #4]
 	ldr r0, [r4]
-	bl _ZN9CUtilGame17setBallBounceFlagEi
+	bl _ZN9CUtilGame21clearAntiShootDisplayEi
 	mov r0, r9
 	mov r1, #4
 	bl FUN_ov1_020bffd4
@@ -31038,7 +31038,7 @@ _020D7724:
 	ldr r0, [r4]
 	bl _Z25ResetPlayScreenTacticsGfxPv
 	ldr r0, [r4]
-	bl _Z24UpdatePlayScreenHudTimeri
+	bl _ZN14C3DFieldSprite16hideEncountPowerEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020D7748: .word gUtilGame
 _020D774C: .word gPlayCounterValues
@@ -31794,7 +31794,7 @@ _020D81A8:
 _020D81B8:
 	ldr r0, _020D83E4 ; =0x0209A114
 	ldr r0, [r0]
-	bl _Z26SetPlayScreenFieldOverlayAi
+	bl _ZN16CShootBlockZones8clearAllEv
 	ldrb r0, [r7, #0x1a]
 	cmp r0, #0
 	ldrne r0, [r6, #8]
@@ -31947,7 +31947,7 @@ _020D83C8:
 _020D83D8: .word gUtilGame
 _020D83DC: .word gGameData
 _020D83E0: .word gPlayLoader
-_020D83E4: .word gPlayScreenCtx
+_020D83E4: .word gShootBlockZones
 _020D83E8: .word gWirelessUtil
 	arm_func_end FUN_ov1_020d80cc
 
@@ -38137,7 +38137,7 @@ FUN_ov1_020dd83c: ; 0x020DD83C
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	mov r5, r0
-	bl FUN_ov1_020de238
+	bl _ZN16CShootBlockZones9isEnabledEv
 	cmp r0, #0
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -38217,9 +38217,9 @@ _Z22NotifyPlayScreenShootBi: ; 0x020DD918
 	cmp r2, #2
 	addge sp, sp, #0x8c
 	ldmgefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	bl FUN_ov1_020de210
+	bl _ZN16CShootBlockZones9clearZoneEi
 	mov r0, r10
-	bl FUN_ov1_020de238
+	bl _ZN16CShootBlockZones9isEnabledEv
 	cmp r0, #0
 	addeq sp, sp, #0x8c
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -38793,23 +38793,23 @@ _ZN14C3DFieldSprite15playShootEffectEP4Uniti: ; 0x020DE1AC
 	bx lr
 	arm_func_end _ZN14C3DFieldSprite15playShootEffectEP4Uniti
 
-	arm_func_start _Z26SetPlayScreenFieldOverlayAi
-_Z26SetPlayScreenFieldOverlayAi: ; 0x020DE1E8
+	arm_func_start _ZN16CShootBlockZones8clearAllEv
+_ZN16CShootBlockZones8clearAllEv: ; 0x020DE1E8
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
-_020DE1F4:
+clearNextShootBlockZone:
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov1_020de210
+	bl _ZN16CShootBlockZones9clearZoneEi
 	add r4, r4, #1
 	cmp r4, #2
-	blt _020DE1F4
+	blt clearNextShootBlockZone
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end _Z26SetPlayScreenFieldOverlayAi
+	arm_func_end _ZN16CShootBlockZones8clearAllEv
 
-	arm_func_start FUN_ov1_020de210
-FUN_ov1_020de210: ; 0x020DE210
+	arm_func_start _ZN16CShootBlockZones9clearZoneEi
+_ZN16CShootBlockZones9clearZoneEi: ; 0x020DE210
 	cmp r1, #0
 	bxlt lr
 	cmp r1, #2
@@ -38818,19 +38818,19 @@ FUN_ov1_020de210: ; 0x020DE210
 	movlt r1, #0
 	strltb r1, [r0, #0x10d]
 	bx lr
-	arm_func_end FUN_ov1_020de210
+	arm_func_end _ZN16CShootBlockZones9clearZoneEi
 
-	arm_func_start _Z26SetPlayScreenFieldOverlayBi
-_Z26SetPlayScreenFieldOverlayBi: ; 0x020DE230
+	arm_func_start _ZN16CShootBlockZones10setEnabledEi
+_ZN16CShootBlockZones10setEnabledEi: ; 0x020DE230
 	strb r1, [r0, #0x3a4]
 	bx lr
-	arm_func_end _Z26SetPlayScreenFieldOverlayBi
+	arm_func_end _ZN16CShootBlockZones10setEnabledEi
 
-	arm_func_start FUN_ov1_020de238
-FUN_ov1_020de238: ; 0x020DE238
+	arm_func_start _ZN16CShootBlockZones9isEnabledEv
+_ZN16CShootBlockZones9isEnabledEv: ; 0x020DE238
 	ldrb r0, [r0, #0x3a4]
 	bx lr
-	arm_func_end FUN_ov1_020de238
+	arm_func_end _ZN16CShootBlockZones9isEnabledEv
 
 	arm_func_start _Z26SetPlayScreenFieldOverlayCi
 _Z26SetPlayScreenFieldOverlayCi: ; 0x020DE240
@@ -46234,17 +46234,17 @@ _020E4960: .word 0x66666667
 _020E4964: .word g3DPlaneCtrl
 	arm_func_end FUN_ov1_020e4784
 
-	arm_func_start _Z24UpdatePlayScreenHudTimeri
-_Z24UpdatePlayScreenHudTimeri: ; 0x020E4968
-	ldr r2, _020E4980 ; =g3DPlaneCtrl
+	arm_func_start _ZN14C3DFieldSprite16hideEncountPowerEv
+_ZN14C3DFieldSprite16hideEncountPowerEv: ; 0x020E4968
+	ldr r2, encountPowerPlanes ; =g3DPlaneCtrl
 	ldr r1, [r0, #0x114]
 	ldr r0, [r2]
-	ldr r12, _020E4984 ; =_ZN12C3DPlaneCtrl9clearFlagEit
+	ldr r12, clearEncountPowerFlag ; =_ZN12C3DPlaneCtrl9clearFlagEit
 	mov r2, #2
 	bx r12
-_020E4980: .word g3DPlaneCtrl
-_020E4984: .word _ZN12C3DPlaneCtrl9clearFlagEit
-	arm_func_end _Z24UpdatePlayScreenHudTimeri
+encountPowerPlanes: .word g3DPlaneCtrl
+clearEncountPowerFlag: .word _ZN12C3DPlaneCtrl9clearFlagEit
+	arm_func_end _ZN14C3DFieldSprite16hideEncountPowerEv
 
 	arm_func_start FUN_ov1_020e4988
 FUN_ov1_020e4988: ; 0x020E4988

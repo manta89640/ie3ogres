@@ -34,7 +34,7 @@ void _Z20SetMatchCameraTargetii(void);
 void _Z21GetUnitPitchSideByIdxi(void);
 void _Z22GetMiniBattleMatchFlagv(void);
 void _Z22ReflectAngleHorizontalti(void);
-void _Z24UpdatePlayScreenHudTimeri(void);
+void _ZN14C3DFieldSprite16hideEncountPowerEv(void);
 void _Z25FindActiveUnitByScriptArgPvi(void);
 void _Z25PlayBallBounceSoundEffecti(void);
 void _Z25ResetPlayScreenTacticsGfxPv(void);
@@ -1984,7 +1984,7 @@ extern "C" asm void _ZN9CUtilGame19finishActiveTacticsEv(void)
     ldr r0, [r4]
     bl _Z25ResetPlayScreenTacticsGfxPv
     ldr r0, [r4]
-    bl _Z24UpdatePlayScreenHudTimeri
+    bl _ZN14C3DFieldSprite16hideEncountPowerEv
     ldr r4, =gUtilGame
     ldr r0, [r4]
     bl _ZN9CUtilGame21getActiveTacticsStateEv

@@ -70,7 +70,7 @@
 .public _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
 .public _ZN9CUtilGame18getTeamOnPitchSideEi
 .public _ZN9CUtilGame14isEventPlayingEv
-.public _ZN9CUtilGame17setBallBounceFlagEi
+.public _ZN9CUtilGame21clearAntiShootDisplayEi
 .public _ZN9CUtilGame17getMatchPlayStateEv
 .public _ZN9CUtilGame19setBallTrailVisibleEi
 .public _ZN9CUtilGame14calcApproxDistEll
@@ -108,7 +108,7 @@
 .public _ZN9CUtilGame23updateSpecialBallEffectEv
 .public gGameData
 .public _Z14IsPosInGoalNetlll
-.public gPlayScreenCtx
+.public gShootBlockZones
 .public _ZN9CUtilGame17isMiniMatchActiveEv
 .public _ZN9CUtilGame20getPossessionTeamIdxEv
 .public _ZN11CLogicThink12isMiniBattleEv

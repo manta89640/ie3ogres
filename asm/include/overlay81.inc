@@ -24,7 +24,7 @@
 .public unk_0209A508
 .public _ZN14C3DFieldSprite15setDisplayFlagsEi
 .public FUN_ov1_020dc74c
-.public _Z26SetPlayScreenFieldOverlayBi
+.public _ZN16CShootBlockZones10setEnabledEi
 .public _ZN9CUtilGame16updateFieldUnitsEii
 .public FUN_ov1_020e45b8
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
@@ -33,7 +33,7 @@
 .public FUN_ov1_020e5030
 .public g3DFieldSprite
 .public unk_0209A128
-.public gPlayScreenCtx
+.public gShootBlockZones
 .public gGameData
 .public gUtilGame
 .public gBgMenuManager

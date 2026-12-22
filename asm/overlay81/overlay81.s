@@ -698,7 +698,7 @@ _0211A810:
 	ldr r0, _0211AA9C ; =0x0209A114
 	mov r1, r6
 	ldr r0, [r0]
-	bl _Z26SetPlayScreenFieldOverlayBi
+	bl _ZN16CShootBlockZones10setEnabledEi
 	strb r5, [r4, #0x33]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211A864:
@@ -727,7 +727,7 @@ _0211A898:
 	ldr r0, _0211AA9C ; =0x0209A114
 	mov r1, r5
 	ldr r0, [r0]
-	bl _Z26SetPlayScreenFieldOverlayBi
+	bl _ZN16CShootBlockZones10setEnabledEi
 	ldr r0, [r7]
 	mov r1, r5
 	bl FUN_ov1_020e45b8
@@ -813,7 +813,7 @@ _0211A9C4:
 	strb r6, [r4, #0x3f0]
 	ldr r0, [r0]
 	mov r1, r6
-	bl _Z26SetPlayScreenFieldOverlayBi
+	bl _ZN16CShootBlockZones10setEnabledEi
 	strb r5, [r4, #0x33]
 	strb r6, [r4, #0x35]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -856,7 +856,7 @@ _0211AA50:
 _0211AA90: .word gWirelessUtil
 _0211AA94: .word g3DFieldSprite
 _0211AA98: .word unk_0209A128
-_0211AA9C: .word gPlayScreenCtx
+_0211AA9C: .word gShootBlockZones
 _0211AAA0: .word gGameData
 _0211AAA4: .word gUtilGame
 _0211AAA8: .word 0x0000067F
@@ -3229,7 +3229,7 @@ _0211CC14: .word g3DGameMapObject
 _0211CC18: .word gDeltaTime
 _0211CC1C: .word gCameraCtrl
 _0211CC20: .word unk_0209A128
-_0211CC24: .word gPlayScreenCtx
+_0211CC24: .word gShootBlockZones
 	arm_func_end FUN_ov81_0211cb38
 
 	arm_func_start FUN_ov81_0211cc28
@@ -3502,7 +3502,7 @@ FUN_ov81_0211ced0: ; 0x0211CED0
 _0211CFD8: .word gBgMenuManager
 _0211CFDC: .word gUtilGame
 _0211CFE0: .word unk_0209A128
-_0211CFE4: .word gPlayScreenCtx
+_0211CFE4: .word gShootBlockZones
 _0211CFE8: .word g3DFieldSprite
 _0211CFEC: .word 0x00005E7F
 	arm_func_end FUN_ov81_0211ced0

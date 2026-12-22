@@ -54,7 +54,7 @@ void _ZN9CUtilGame16getHomePassRangeEv(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame16getGoalNetDepthYEil(void);
 void _ZN9CUtilGame25clearFinalWaypointIndicesEv(void);
-void _ZN9CUtilGame17setBallBounceFlagEi(void);
+void _ZN9CUtilGame21clearAntiShootDisplayEi(void);
 void _ZN9CUtilGame17setShootTargetPosEll(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
@@ -1202,7 +1202,7 @@ asm void CUtilGame::launchShootBall(fx32 targetX, fx32 targetY, int shootType, i
     bne p8_L0
     mov r0, r10
     mov r1, #0
-    bl _ZN9CUtilGame17setBallBounceFlagEi
+    bl _ZN9CUtilGame21clearAntiShootDisplayEi
 p8_L0:
     mov r0, r10
     bl _ZN9CUtilGame17getMatchPlayStateEv

@@ -40,7 +40,7 @@ void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN9CUtilGame10launchBallEP9BallStateP4Unitlttiiii(void);
 void _ZN9BallState14setShootFlag04Ei(void);
-void _ZN9CUtilGame17setBallBounceFlagEi(void);
+void _ZN9CUtilGame21clearAntiShootDisplayEi(void);
 }
 #endif
 
@@ -498,7 +498,7 @@ void CUtilGame::handleBallWallCollision(BallState *ball, fx32 *ioX, fx32 *ioY, i
     }
     *ioX = x;
     *ioY = y;
-    setBallBounceFlag(1);
+    clearAntiShootDisplay(TRUE);
 }
 #else
 asm void CUtilGame::handleBallWallCollision(BallState *ball, fx32 *ioX, fx32 *ioY, int arg4, u8 arg5, u8 arg6)
@@ -627,7 +627,7 @@ wall_done:
     ldr r2, [sp, #0x1c]
     mov r1, #1
     str r2, [r8]
-    bl _ZN9CUtilGame17setBallBounceFlagEi
+    bl _ZN9CUtilGame21clearAntiShootDisplayEi
     add sp, sp, #0x24
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 }
@@ -641,7 +641,7 @@ void CUtilGame::handleBallPostCollision(BallState *ball, fx32 *ioX, fx32 *ioY, u
     u8 groundFlag = ball->groundFlag;
     u16 bounceAngle;
     if (skipCheck != 0 || (playResetFlags & 2) != 0) {
-        setBallBounceFlag(1);
+        clearAntiShootDisplay(TRUE);
         return;
     }
     if (!ballPhysics->checkPostCollision(ball, &x, &y, &bounceAngle)) {
@@ -667,7 +667,7 @@ void CUtilGame::handleBallPostCollision(BallState *ball, fx32 *ioX, fx32 *ioY, u
     launchBall(ball, NULL, FX_Mul(ball->vel.y, FX32_CONST(0.8)), bounceAngle, 0x38E, groundFlag, 0, 0, 2);
     *ioX = x;
     *ioY = y;
-    setBallBounceFlag(1);
+    clearAntiShootDisplay(TRUE);
 }
 #else
 asm void CUtilGame::handleBallPostCollision(BallState *ball, fx32 *ioX, fx32 *ioY, u8 skipCheck)
@@ -695,7 +695,7 @@ asm void CUtilGame::handleBallPostCollision(BallState *ball, fx32 *ioX, fx32 *io
     beq do_post_check
     mov r0, r10
     mov r1, #1
-    bl _ZN9CUtilGame17setBallBounceFlagEi
+    bl _ZN9CUtilGame21clearAntiShootDisplayEi
     add sp, sp, #0x24
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 do_post_check:
@@ -786,7 +786,7 @@ post_launch:
     ldr r2, [sp, #0x1c]
     mov r1, #1
     str r2, [r7]
-    bl _ZN9CUtilGame17setBallBounceFlagEi
+    bl _ZN9CUtilGame21clearAntiShootDisplayEi
     add sp, sp, #0x24
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 }
@@ -862,5 +862,5 @@ void CUtilGame::handleBallGoalLineBounce(BallState *ball, fx32 *ioX, fx32 *ioY, 
     launchBall(ball, NULL, FX_Mul(ball->vel.y, FX32_CONST(0.8)), bounceAngle, 0x38E, groundFlag, 0, 0, 4);
     *ioX = x;
     *ioY = y;
-    setBallBounceFlag(1);
+    clearAntiShootDisplay(TRUE);
 }

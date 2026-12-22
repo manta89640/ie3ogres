@@ -11,7 +11,6 @@
 // clang-format on
 
 extern u8 gGameData[];
-extern u8 gPlayScreenCtx[];
 extern FieldPos gBallTargetPos;
 extern FieldPos gBallLaunchPos;
 
@@ -296,7 +295,7 @@ guka_L5:
     bl _ZN9CUtilGame16onShootGoalEventEP4Unit
     cmp r0, #1
     bne guka_L6
-    ldr r5, =gPlayScreenCtx
+    ldr r5, =gShootBlockZones
     ldr r6, =0x0000191F
     str r4, [sp]
     mov r11, #0x14
@@ -315,7 +314,7 @@ guka_L5:
     strb r4, [r0, #0x3a5]
     b guka_L7
 guka_L6:
-    ldr r5, =gPlayScreenCtx
+    ldr r5, =gShootBlockZones
     ldr r11, =0x00005044
     str r4, [sp]
     ldr r0, [r5]
@@ -364,7 +363,7 @@ guka_L8:
     bl _ZN9CUtilGame16onShootGoalEventEP4Unit
     cmp r0, #1
     bne guka_L9
-    ldr r5, =gPlayScreenCtx
+    ldr r5, =gShootBlockZones
     ldr r7, =0x0000191F
     str r6, [sp]
     mov r11, #0x14
@@ -383,7 +382,7 @@ guka_L8:
     strb r6, [r0, #0x3a5]
     b guka_L10
 guka_L9:
-    ldr r5, =gPlayScreenCtx
+    ldr r5, =gShootBlockZones
     ldr r11, =0x00005044
     str r6, [sp]
     ldr r0, [r5]

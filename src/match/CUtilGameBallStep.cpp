@@ -36,7 +36,7 @@ void _ZN9CUtilGame17onFielderTrapBallEP4Unit(void);
 void _ZN9CUtilGame17onKeeperCatchBallEP4Unit(void);
 void _ZN9CUtilGame17onLooseBallCaughtEP4Unit(void);
 void _ZN9CUtilGame17resetMatchRecordsEv(void);
-void _ZN9CUtilGame17setBallBounceFlagEi(void);
+void _ZN9CUtilGame21clearAntiShootDisplayEi(void);
 void _ZN9CUtilGame17setMatchEventModeEi(void);
 void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame17syncBallRenderPosEP9BallState(void);
@@ -75,7 +75,6 @@ void _ZN9CUtilGame24findNearestUnitToBallPosEP9BallStatePl(void);
 void _ZN9CUtilGame25getCurrentAntiShootRecordEv(void);
 void _ZN9CUtilGame25triggerShootChainCutsceneEiiiii(void);
 extern u8 gBallPickupScratch[];
-extern u8 gPlayScreenCtx[];
 }
 #endif
 
@@ -327,7 +326,7 @@ free_L5:
     ldrb r0, [r4, #0x5a]
     cmp r0, #1
     bne free_L7
-    ldr r0, =gPlayScreenCtx
+    ldr r0, =gShootBlockZones
     ldr r0, [r0]
     ldrb r0, [r0, #0x10d]
     cmp r0, #1
@@ -336,7 +335,7 @@ free_L5:
     beq free_L6
     mov r0, r10
     mov r1, #1
-    bl _ZN9CUtilGame17setBallBounceFlagEi
+    bl _ZN9CUtilGame21clearAntiShootDisplayEi
 free_L6:
     mov r0, r6
     bl _Z7GetUniti
@@ -893,7 +892,7 @@ pickup_L33:
     rsb r1, r1, r5, lsl #12
     add r5, sp, #0x18
     str r11, [sp, #0xc]
-    ldr r0, =gPlayScreenCtx
+    ldr r0, =gShootBlockZones
     str r5, [sp, #0x10]
     ldr r0, [r0]
     add r3, r3, r9, asr #1
@@ -1226,7 +1225,7 @@ pickup_L59:
     ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
     mov r0, r4
     mov r1, #1
-    bl _ZN9CUtilGame17setBallBounceFlagEi
+    bl _ZN9CUtilGame21clearAntiShootDisplayEi
     add sp, sp, #0x38
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 }

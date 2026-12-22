@@ -31,7 +31,6 @@ struct SFieldShootLines {
 extern SFieldShootLines gFieldEnvShootLines;
 extern u8 gFieldEnvShootParamA[];
 extern u8 gGoalAreaBounds[];
-extern u8 gPlayScreenCtx[];
 extern u8 gShootChainStrA[];
 extern u8 gShootChainStrB[];
 extern u8 gShootChainStrC[];
@@ -60,9 +59,7 @@ void _Z22CheckMatchSpecialRuleAPv(void);
 void _Z22CheckMatchSpecialRuleBPvi(void);
 void _Z22NotifyPlayScreenShootAi(void);
 void _Z22NotifyPlayScreenShootBi(void);
-void _Z24UpdatePlayScreenHudTimeri(void);
-void _Z26SetPlayScreenFieldOverlayAi(void);
-void _Z26SetPlayScreenFieldOverlayBi(void);
+void _ZN16CShootBlockZones10setEnabledEi(void);
 void _Z26SetPlayScreenFieldOverlayCi(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink11getTeamInfoEi(void);
@@ -1599,10 +1596,10 @@ f52_L7:
     cmp r4, #0x5a
     movgt r4, #0x5a
 f52_L8:
-    ldr r5, =gPlayScreenCtx
+    ldr r5, =gShootBlockZones
     mov r1, #1
     ldr r0, [r5]
-    bl _Z26SetPlayScreenFieldOverlayBi
+    bl _ZN16CShootBlockZones10setEnabledEi
     ldr r1, [sp, #0x68]
     ldr r0, [sp, #0x6c]
     str r1, [sp]
@@ -1654,7 +1651,7 @@ f52_L12:
     cmp r0, #1
     cmpeq r6, #1
 f52_L13:
-    ldr r0, =gPlayScreenCtx
+    ldr r0, =gShootBlockZones
     moveq r4, #1
     ldr r0, [r0]
     mov r1, r6
@@ -1993,7 +1990,7 @@ f53_L19:
     ldr r0, [r6, #0x84]
     mov r8, #0
     ldmia r0, {r2, r3}
-    ldr r7, =gPlayScreenCtx
+    ldr r7, =gShootBlockZones
     str r8, [sp]
     cmp r4, r5
     movne r1, r8
@@ -2111,54 +2108,21 @@ f53_L22:
 }
 #endif
 
-#ifdef NONMATCHING
-void CUtilGame::setBallBounceFlag(int flag)
+void CUtilGame::clearAntiShootDisplay(BOOL forceClear)
 {
-    (void)flag;
+    AntiShootRecord *record = getCurrentAntiShootRecord();
+    if (record == NULL) {
+        return;
+    }
+    if (record->hasBlockZone() || forceClear) {
+        gShootBlockZones->clearAll();
+        gShootBlockZones->setEnabled(FALSE);
+        if (forceClear) {
+            record->markCleared();
+        }
+    }
+    g3DFieldSprite->hideEncountPower();
 }
-#else
-asm void CUtilGame::setBallBounceFlag(int flag)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r6, r1
-    bl _ZN9CUtilGame25getCurrentAntiShootRecordEv
-    movs r4, r0
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    ldrb r0, [r4, #0x29]
-    mov r0, r0, lsl #0x1c
-    mov r0, r0, lsr #0x1c
-    tst r0, #1
-    movne r0, #1
-    moveq r0, #0
-    cmp r0, #0
-    bne f54_L0
-    cmp r6, #0
-    beq f54_L1
-f54_L0:
-    ldr r5, =gPlayScreenCtx
-    ldr r0, [r5]
-    bl _Z26SetPlayScreenFieldOverlayAi
-    ldr r0, [r5]
-    mov r1, #0
-    bl _Z26SetPlayScreenFieldOverlayBi
-    cmp r6, #0
-    beq f54_L1
-    ldrb r1, [r4, #0x29]
-    mov r0, r1, lsl #0x1c
-    mov r0, r0, lsr #0x1c
-    orr r0, r0, #4
-    and r0, r0, #0xff
-    bic r1, r1, #0xf
-    and r0, r0, #0xf
-    orr r0, r1, r0
-    strb r0, [r4, #0x29]
-f54_L1:
-    ldr r0, =g3DFieldSprite
-    ldr r0, [r0]
-    bl _Z24UpdatePlayScreenHudTimeri
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 void CUtilGame::finalizeAntiShootRecord(int arg1)
 {
@@ -2191,7 +2155,7 @@ void CUtilGame::addAntiShootCmdUseCount(void)
     }
     u8 commandSlot;
     shooter->addSpCmdUseCount(rec->shooterSkill, 1, &commandSlot);
-    setBallBounceFlag(0);
+    clearAntiShootDisplay(FALSE);
 }
 
 void CUtilGame::advanceShootMeter(int delta)

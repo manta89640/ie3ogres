@@ -201,9 +201,9 @@
 .public _ZN9CUtilGame17resetPkRoundStateEi
 .public _ZN9CUtilGame17resetMatchRecordsEv
 .public _ZN9CUtilGame14resetMatchSlotEv
-.public _Z26SetPlayScreenFieldOverlayAi
+.public _ZN16CShootBlockZones8clearAllEv
 .public gPlayGoalTimers
-.public gPlayScreenCtx
+.public gShootBlockZones
 .public _ZN14CScreenManager16getNextSceneMainEv
 .public _ZN9CUtilGame17resetSetPieceUnitEv
 .public _ZN7Archive5CloseEP9SFileDatai

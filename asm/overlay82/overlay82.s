@@ -6695,7 +6695,7 @@ _0211FD3C:
 	blt _0211FD30
 	ldr r0, _0211FD88 ; =0x0209A114
 	ldr r0, [r0]
-	bl _Z26SetPlayScreenFieldOverlayAi
+	bl _ZN16CShootBlockZones8clearAllEv
 	ldr r5, _0211FD84 ; =g3DFieldSprite
 	ldr r1, _0211FD8C ; =0x00005A69
 	ldr r0, [r5]
@@ -6710,7 +6710,7 @@ _0211FD78: .word gGameData
 _0211FD7C: .word gBgMenuManager
 _0211FD80: .word gUtilGame
 _0211FD84: .word g3DFieldSprite
-_0211FD88: .word gPlayScreenCtx
+_0211FD88: .word gShootBlockZones
 _0211FD8C: .word 0x00005A69
 	arm_func_end FUN_ov82_0211fad0
 

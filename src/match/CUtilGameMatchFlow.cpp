@@ -109,7 +109,7 @@ void _Z23CalcSegmentCircleHitPosPK8FieldPosS1_S1_lPS_(void);
 void _Z23GetOpponentTeamIdxByIdxi(void);
 void _Z23SetEncountAttackerPowerPvi(void);
 void _Z23SetEncountDefenderPowerPvi(void);
-void _Z26SetPlayScreenFieldOverlayBi(void);
+void _ZN16CShootBlockZones10setEnabledEi(void);
 void _Z26SetPlayScreenFieldOverlayCi(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink11getTeamInfoEi(void);
@@ -275,7 +275,6 @@ extern u8 gMatchTeamScores[];
 extern u8 gMatchScHoseiPerStrA[];
 extern u8 gMatchScHoseiPerStrB[];
 extern u8 gMatchScHoseiPerStrC[];
-extern u8 gPlayScreenCtx[];
 extern u8 gWirelessUtil[];
 }
 
@@ -697,7 +696,7 @@ extern "C" asm void _ZN9CUtilGame20updateHomeEventQueueEv(void)
     orr r0, r0, r2, lsl #10
     mov r0, r0, lsl #0x10
     mov r2, r0, lsr #0x10
-    ldr r0, =gPlayScreenCtx
+    ldr r0, =gShootBlockZones
     str r4, [sp]
     ldr r0, [r0]
     mov r1, r4
@@ -852,7 +851,7 @@ L__ZN9CUtilGame20updateHomeEventQueueEv__0214954C:
     mov r1, #0xa
     ldmia r0, {r2, r3}
     str r1, [sp]
-    ldr r5, =gPlayScreenCtx
+    ldr r5, =gShootBlockZones
     mov r1, #1
     ldr r0, [r5]
     bl _Z26SetPlayScreenFieldOverlayCi
@@ -1008,7 +1007,7 @@ extern "C" asm void _ZN9CUtilGame20updateAwayEventQueueEv(void)
     mov r2, r0, lsr #0x10
     mov r0, #1
     str r0, [sp]
-    ldr r0, =gPlayScreenCtx
+    ldr r0, =gShootBlockZones
     ldr r1, [sp, #0x24]
     ldr r0, [r0]
     mov r3, #0x14
@@ -1140,7 +1139,7 @@ L__ZN9CUtilGame20updateAwayEventQueueEv__0214996C:
     mov r6, #0
     ldmia r0, {r2, r3}
     mov r0, #0xa
-    ldr r5, =gPlayScreenCtx
+    ldr r5, =gShootBlockZones
     str r0, [sp]
     ldr r0, [r5]
     mov r1, r6
@@ -2034,10 +2033,10 @@ L__ZN9CUtilGame19notifyBallKickEventEi__0214A610:
     bl _ZN11ShootRecord17isSpecialShoot502Ev
     cmp r0, #0
     bne L__ZN9CUtilGame19notifyBallKickEventEi__0214A6E0
-    ldr r5, =gPlayScreenCtx
+    ldr r5, =gShootBlockZones
     mov r1, r11
     ldr r0, [r5]
-    bl _Z26SetPlayScreenFieldOverlayBi
+    bl _ZN16CShootBlockZones10setEnabledEi
     ldr r0, [r6, #0x18]
     ldr r1, [r9, #0x84]
     str r0, [sp]

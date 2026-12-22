@@ -201,3 +201,4 @@
 | 2026-12-22 | CUtilGameShootAndClock.cpp | Matched all four CPU shoot, pass, skill and move chance rolls with a shared inline helper. Recovered the signed formation adjustments and unified their data labels in the slot table. | decompile CUtilGameShootAndClock.cpp |
 | 2026-12-22 | CUtilGameShootAndClock.cpp | Matched five field coordinate functions covering percentages, conversion to and from script positions, range projection and opponent tactics orientation. | decompile CUtilGameShootAndClock.cpp |
 | 2026-12-22 | CUtilGameShootAndClock.cpp, CUtilGameBallArc.cpp | Matched waypoint clamping and ball target validation. Typed the penalty area parameter as a field position and removed the casts from set piece checks. | decompile CUtilGameShootAndClock.cpp |
+| 2026-12-22 | CUtilGameShootAndClock.cpp | Matched anti-shoot display cleanup. Traced both shoot block zones, their enable flag and the encounter power display. | decompile CUtilGameShootAndClock.cpp |

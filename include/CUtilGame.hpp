@@ -181,6 +181,16 @@ struct ShootRecord {
     void setKeeperPower(int power);
 };
 
+class CShootBlockZones {
+public:
+    void clearAll(void);
+    void clearZone(int index);
+    void setEnabled(BOOL enabled);
+    BOOL isEnabled(void);
+};
+
+extern CShootBlockZones *gShootBlockZones;
+
 struct AntiShootRecord {
     u8 eventInfo[0x20];
     s8 shooterIdx;
@@ -194,6 +204,9 @@ struct AntiShootRecord {
     s16 fieldZ;
     u8 blockerDuel;
     u8 keeperDuel;
+
+    BOOL hasBlockZone(void) const { return (resultFlagsLo & 1) != 0; }
+    void markCleared(void) { resultFlagsLo = (u8)(resultFlagsLo | 4); }
 };
 
 struct GoalRecord {
@@ -549,7 +562,7 @@ public:
     fx32 calcBallLaunchSpeed(fx32 dx, fx32 dy, u16 elevAngle, fx32 startZ, int arg5, u8 arg6, int arg7);
     int getTeamOnPitchSide(int sideIdx);
     void onBallStopped(void);
-    void setBallBounceFlag(int flag);
+    void clearAntiShootDisplay(BOOL forceClear);
     int evaluateBallTrapResult(Unit *unit, int arg2);
     BOOL shouldPlayTrapMotion(int trapResult);
     void onBallTrapSuccess(Unit *unit);

@@ -156,7 +156,7 @@
 .public gSceneArchives
 .public g3DFieldSprite
 .public unk_0209A128
-.public gPlayScreenCtx
+.public gShootBlockZones
 .public unk_0209A3E0
 .public _ZN14CScreenManager6updateE12EngineSelect
 .public _ZN10CAllocator10deallocateEPv
@@ -501,7 +501,7 @@
 .public _ZN9CUtilGame22selectCpuKeeperCommandEiPi
 .public _ZN9CUtilGame18applyShootCommandsEtth
 .public _ZN9CUtilGame24resolveAntiShootCommandsEtt
-.public _ZN9CUtilGame17setBallBounceFlagEi
+.public _ZN9CUtilGame21clearAntiShootDisplayEi
 .public _ZN9CUtilGame18applyKeeperCommandEt
 .public _ZN9CUtilGame20selectCpuTeamTacticsEi
 .public _ZN8Graphics11IsSubFadingEv
