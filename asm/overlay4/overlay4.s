@@ -21420,7 +21420,7 @@ _020CF630:
 	ldrh r2, [r0, #0x22]
 	mov r0, r11
 	mov r1, #2
-	bl FUN_0204d354
+	bl _ZN11CLogicThink14removeTeamUnitEit
 	add r0, r10, #0x900
 	ldrh r2, [r0, #0x22]
 	ldr r1, [r10, #0x67c]
@@ -22271,7 +22271,7 @@ _020D02B4:
 	ldrh r2, [r0, #0x22]
 	ldr r0, _020D09D8 ; =gLogicThink
 	mov r1, #2
-	bl FUN_0204d354
+	bl _ZN11CLogicThink14removeTeamUnitEit
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
 	bl _ZN4Unit12getRawUnitIdEv

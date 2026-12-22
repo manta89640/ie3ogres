@@ -1922,12 +1922,12 @@ _ZN19CMainPlayScreenBase11setPlayBgIdEh:
 	ldr r2, _020BE5D4 ; =0x020A0640
 	and r3, r1, #0xff
 	ldr r0, _020BE5D8 ; =gLogicThink
-	ldr r12, _020BE5DC ; =FUN_0206f834
+	ldr r12, _020BE5DC ; =_ZN11CLogicThink20loadFieldEnvironmentEt
 	strh r3, [r2, #0xa2] ; =_020a06e2
 	bx r12
 _020BE5D4: .word gGameData
 _020BE5D8: .word gLogicThink
-_020BE5DC: .word FUN_0206f834
+_020BE5DC: .word _ZN11CLogicThink20loadFieldEnvironmentEt
 	arm_func_end _ZN19CMainPlayScreenBase11setPlayBgIdEh
 
 	arm_func_start _ZN19CMainPlayScreenBase13setPlayModeIdEh

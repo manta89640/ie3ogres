@@ -3293,7 +3293,7 @@ _0211CBF4:
 	mov r1, r8
 	mov r0, r5
 	mov r2, r9
-	bl FUN_0204d354
+	bl _ZN11CLogicThink14removeTeamUnitEit
 	mov r0, r5
 	mov r1, r8
 	mov r2, r9
@@ -4924,7 +4924,7 @@ _0211E2A0:
 	beq _0211E2C4
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0204d354
+	bl _ZN11CLogicThink14removeTeamUnitEit
 _0211E2C4:
 	add r7, r7, #1
 	cmp r7, #0x10

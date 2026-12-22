@@ -5030,7 +5030,7 @@ _0211E4E4:
 	mov r1, r4
 	mov r0, r5
 	mov r2, r6
-	bl FUN_0204d354
+	bl _ZN11CLogicThink14removeTeamUnitEit
 	mov r0, r5
 	mov r1, r4
 	mov r2, r6
@@ -8282,7 +8282,7 @@ _02121300:
 	beq _02121324
 	mov r0, r7
 	mov r1, r6
-	bl FUN_0204d354
+	bl _ZN11CLogicThink14removeTeamUnitEit
 _02121324:
 	ldr r0, [r5, #0x358]
 	add r4, r4, #1

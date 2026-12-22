@@ -112,7 +112,7 @@
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210f48c
-.public FUN_ov131_0213c3a8
+.public _ZN10CUtilLogic19listScoutCandidatesEPt
 .public FUN_ov131_0213b778
 .public FUN_ov131_0213c4a0
 .public _ZN11CLogicThink11recruitUnitEitihib

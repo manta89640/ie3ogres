@@ -130,7 +130,7 @@ struct SUnitStatData {
 class CLogicThink
 {
 public:
-    BOOL FUN_0204ec3c(void);
+    BOOL releaseUnitSearchData(void);
     void resetWirelessMatchState(int mode);
     void initTeamFormation(int teamIdx, int arg2, int arg3);
     void initAwayTeamUnits(void);
@@ -161,7 +161,7 @@ public:
     void setUnitLevel(Unit *unit, int level, BOOL showMessage);
     int getUnitParam(Unit *unit, int param, int reserved);
     BOOL recruitUnit(int teamIdx, u16 unitNo, int positionIdx, u8 joinFlags, int level, bool silent);
-    void FUN_0204eba0(void);
+    void loadUnitSearchData(void);
     void FUN_0206f1e0(void);
     void FUN_0206f244(void);
     /* 0x0206f77c */ void initLiveTalk(void);

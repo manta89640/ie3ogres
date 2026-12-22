@@ -3442,7 +3442,7 @@ _ZN11CLogicThink11recruitUnitEitihib: ; 0x0204C778
 	mov r0, r8
 	mov r1, r6
 	mov r3, r7
-	bl FUN_02071d74
+	bl _ZN11CLogicThink13addRosterUnitEtsiih
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	moveq r0, r4
@@ -4259,8 +4259,8 @@ _0204D34C: .word 0x00000FFF
 _0204D350: .word gGameData
 	arm_func_end FUN_0204d2a4
 
-	arm_func_start FUN_0204d354
-FUN_0204d354: ; 0x0204D354
+	arm_func_start _ZN11CLogicThink14removeTeamUnitEit
+_ZN11CLogicThink14removeTeamUnitEit: ; 0x0204D354
 	stmfd sp!, {r4, r5, r6, lr}
 	add r0, r0, #0xc
 	add r0, r0, #0x400
@@ -4291,7 +4291,7 @@ _0204D3AC:
 	movne r0, #1
 	ldmfd sp!, {r4, r5, r6, pc}
 _0204D3BC: .word 0x00000FFF
-	arm_func_end FUN_0204d354
+	arm_func_end _ZN11CLogicThink14removeTeamUnitEit
 
 	arm_func_start FUN_0204d3c0
 FUN_0204d3c0: ; 0x0204D3C0
@@ -4315,7 +4315,7 @@ _0204D3F0:
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl FUN_0204d354
+	bl _ZN11CLogicThink14removeTeamUnitEit
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
@@ -6031,8 +6031,8 @@ _0204EB80:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end _ZN11CLogicThink23resetWirelessMatchStateEi
 
-	arm_func_start _ZN11CLogicThink12FUN_0204eba0Ev
-_ZN11CLogicThink12FUN_0204eba0Ev: ; 0x0204EBA0
+	arm_func_start _ZN11CLogicThink18loadUnitSearchDataEv
+_ZN11CLogicThink18loadUnitSearchDataEv: ; 0x0204EBA0
 	stmfd sp!, {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r6, r0
@@ -6074,10 +6074,10 @@ _0204EC04:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0204EC34: .word unk_02090548
 _0204EC38: .word 0xBA2E8BA3
-	arm_func_end _ZN11CLogicThink12FUN_0204eba0Ev
+	arm_func_end _ZN11CLogicThink18loadUnitSearchDataEv
 
-	arm_func_start _ZN11CLogicThink12FUN_0204ec3cEv
-_ZN11CLogicThink12FUN_0204ec3cEv: ; 0x0204EC3C
+	arm_func_start _ZN11CLogicThink21releaseUnitSearchDataEv
+_ZN11CLogicThink21releaseUnitSearchDataEv: ; 0x0204EC3C
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x7ec]
@@ -6091,7 +6091,7 @@ _ZN11CLogicThink12FUN_0204ec3cEv: ; 0x0204EC3C
 	mov r0, #1
 	ldmfd sp!, {r4, pc}
 _0204EC6C: .word gAllocator
-	arm_func_end _ZN11CLogicThink12FUN_0204ec3cEv
+	arm_func_end _ZN11CLogicThink21releaseUnitSearchDataEv
 
 	arm_func_start FUN_0204ec70
 FUN_0204ec70: ; 0x0204EC70
@@ -6102,7 +6102,7 @@ FUN_0204ec70: ; 0x0204EC70
 	cmp r2, #0
 	mov r1, #0
 	bne _0204EC94
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink18loadUnitSearchDataEv
 	mov r1, #1
 _0204EC94:
 	add r0, r5, #0x800
@@ -6121,7 +6121,7 @@ _0204ECAC:
 	cmp r1, #0
 	beq _0204ECD4
 	mov r0, r5
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0204ECD4:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
@@ -6134,7 +6134,7 @@ _0204ECEC:
 	cmp r1, #0
 	beq _0204ECFC
 	mov r0, r5
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0204ECFC:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
@@ -7899,7 +7899,7 @@ FUN_02050324: ; 0x02050324
 	mov r0, r7
 	mov r2, r6
 	mov r1, r5
-	bl FUN_0204d354
+	bl _ZN11CLogicThink14removeTeamUnitEit
 	mov r0, r4
 	mov r1, r5
 	mov r2, r5

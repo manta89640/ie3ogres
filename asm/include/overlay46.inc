@@ -141,8 +141,8 @@
 .public unk_020A11DC
 .public FUN_ov131_0213c7e8
 .public FUN_ov131_02142694
-.public _ZN11CLogicThink12FUN_0204eba0Ev
-.public _ZN11CLogicThink12FUN_0204ec3cEv
+.public _ZN11CLogicThink18loadUnitSearchDataEv
+.public _ZN11CLogicThink21releaseUnitSearchDataEv
 .public _ZN8CUnitManD1Ev
 .public _ZdlPv
 .public FX_Sqrt

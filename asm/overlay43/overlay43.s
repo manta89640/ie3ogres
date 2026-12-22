@@ -6075,7 +6075,7 @@ _0211F328:
 	mov r0, r8
 	mov r1, r7
 	mov r2, r9
-	bl FUN_0204d354
+	bl _ZN11CLogicThink14removeTeamUnitEit
 	mov r0, r9
 	mov r1, r7
 	bl _Z18FindActiveUnitByNoti

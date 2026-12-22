@@ -133,7 +133,7 @@
 .public FUN_02056a88
 .public FUN_02056e04
 .public FUN_02057020
-.public FUN_0204d354
+.public _ZN11CLogicThink14removeTeamUnitEit
 .public FUN_0204d3c0
 .public g2DGChar
 .public gGameData

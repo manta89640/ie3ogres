@@ -81,6 +81,9 @@ public:
 
     BOOL scriptGetTacticsUserSide(SScriptEvent *event, s32 *result);
     BOOL scriptIsDefenseTactics(SScriptEvent *event, s32 *result);
+    BOOL scriptSelectTaisenRoute(SScriptEvent *event, s32 *result);
+    BOOL scriptOpenTaisenRoute(SScriptEvent *event, s32 *result);
+    BOOL scriptCountTaisenRouteSRanks(SScriptEvent *event, s32 *result);
     BOOL scriptStartTacticsEvent(SScriptEvent *event, s32 *result);
     BOOL scriptEndTacticsEvent(SScriptEvent *event, s32 *result);
     BOOL scriptWaitMatchDialog(SScriptEvent *event, s32 *result);

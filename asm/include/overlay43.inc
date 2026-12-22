@@ -127,7 +127,7 @@
 .public FUN_02056e04
 .public FUN_02057020
 .public g2DGChar
-.public FUN_0204d354
+.public _ZN11CLogicThink14removeTeamUnitEit
 .public _ZN8CUnitMan9swapUnitsEss
 .public gActiveUnitMan
 .public FUN_0204fda4

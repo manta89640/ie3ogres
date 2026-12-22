@@ -108,7 +108,7 @@
 .public _s32_div_f
 .public _ZN12C3DPlaneCtrl8setAlphaEiih
 .public FUN_02050f4c
-.public FUN_0204d354
+.public _ZN11CLogicThink14removeTeamUnitEit
 .public FUN_0204c92c
 .public _ZdlPv
 .public FX_Sqrt

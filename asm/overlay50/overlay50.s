@@ -4438,7 +4438,7 @@ FUN_ov50_0211dd28: ; 0x0211DD28
 	ldr r5, _0211DEF0 ; =0x02099F44
 	add r1, r10, #0xc0
 	ldr r0, [r5]
-	bl FUN_ov131_0213c3a8
+	bl _ZN10CUtilLogic19listScoutCandidatesEPt
 	movs r6, r0
 	bne _0211DE18
 	ldr r0, [r5]

@@ -110,7 +110,7 @@
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210f48c
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov131_0213c50c
+.public _ZN10CUtilLogic22listHeadhuntCandidatesEPt
 .public FUN_ov131_0213bf70
 .public FUN_ov131_0213c58c
 .public _ZN11CLogicThink11recruitUnitEitihib

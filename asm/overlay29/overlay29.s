@@ -418,7 +418,7 @@ _0211A410:
 	add r1, r7, #0x24
 	bl _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 	ldr r0, _0211A660 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink18loadUnitSearchDataEv
 	add r0, r7, #0x1a0
 	mov r1, r4
 	bl _ZN8CUnitMan4initEt
@@ -590,7 +590,7 @@ _0211A71C:
 	add r0, r10, #0x198
 	bl FUN_ov16_020f52c4
 	ldr r0, _0211A7E8 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 	ldr r0, _0211A7EC ; =gUnitMan
 	bl FUN_ov16_020efa04
 	ldr r5, _0211A7F0 ; =gConfig

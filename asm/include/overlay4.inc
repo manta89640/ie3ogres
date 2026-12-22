@@ -451,7 +451,7 @@
 .public FUN_0205545c
 .public FUN_02055938
 .public FUN_02055274
-.public FUN_0204d354
+.public _ZN11CLogicThink14removeTeamUnitEit
 .public FUN_0204d3c0
 .public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public FUN_02050244

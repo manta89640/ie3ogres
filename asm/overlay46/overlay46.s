@@ -8097,7 +8097,7 @@ FUN_ov46_02120fc8: ; 0x02120FC8
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	mov r8, r0
 	ldr r0, _02121084 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink18loadUnitSearchDataEv
 	add r10, r8, #0x300
 	ldrh r0, [r10, #0xe0]
 	mov r6, #0
@@ -8143,7 +8143,7 @@ _02121068:
 	blt _02120FF8
 _02121078:
 	ldr r0, _02121084 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _02121084: .word gLogicThink
 	arm_func_end FUN_ov46_02120fc8

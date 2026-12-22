@@ -259,7 +259,7 @@ FUN_ov52_0211a214: ; 0x0211A214
 	bl _ZN12C3DPlaneCtrl7acquireEv
 	ldr r4, _0211A494 ; =gLogicThink
 	mov r0, r4
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink18loadUnitSearchDataEv
 	mov r0, r4
 	bl FUN_02071fac
 	add r0, r6, #0x28c
@@ -523,7 +523,7 @@ _0211A60C:
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldr r4, _0211A65C ; =gLogicThink
 	mov r0, r4
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 	mov r0, r4
 	bl FUN_02072020
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}

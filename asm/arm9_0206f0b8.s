@@ -536,8 +536,8 @@ _0206F82C: .word gAllocator
 _0206F830: .word unk_02091350
 	arm_func_end _ZN11CLogicThink12initLiveTalkEv
 
-	arm_func_start FUN_0206f834
-FUN_0206f834: ; 0x0206F834
+	arm_func_start _ZN11CLogicThink20loadFieldEnvironmentEt
+_ZN11CLogicThink20loadFieldEnvironmentEt: ; 0x0206F834
 	stmfd sp!, {r4, r5, lr}
 	sub sp, sp, #0x14
 	ldr r2, _0206F8C4 ; =0x0209A720
@@ -578,7 +578,7 @@ _0206F8A8:
 _0206F8C4: .word gFieldEnvData
 _0206F8C8: .word gAllocator
 _0206F8CC: .word unk_0209136C
-	arm_func_end FUN_0206f834
+	arm_func_end _ZN11CLogicThink20loadFieldEnvironmentEt
 
 	arm_func_start _ZN11CLogicThink17loadFieldResourceEtPv
 _ZN11CLogicThink17loadFieldResourceEtPv: ; 0x0206F8D0
@@ -1305,7 +1305,7 @@ _020702B4:
 	mov r3, r5
 	str r10, [sp, #4]
 	ldrh r1, [r8, r1]
-	bl FUN_02071d74
+	bl _ZN11CLogicThink13addRosterUnitEtsiih
 	add r1, r8, r9, lsl #3
 	ldrb r1, [r1, #3]
 	mov r10, r0
@@ -3223,8 +3223,8 @@ _02071D6C: .word 0x0000FFFF
 _02071D70: .word gLogicThink
 	arm_func_end FUN_02071c20
 
-	arm_func_start FUN_02071d74
-FUN_02071d74: ; 0x02071D74
+	arm_func_start _ZN11CLogicThink13addRosterUnitEtsiih
+_ZN11CLogicThink13addRosterUnitEtsiih: ; 0x02071D74
 	stmfd sp!, {r3, lr}
 	ldr r12, [sp, #8]
 	ldr r0, _02071DAC ; =0x0209A11C
@@ -3240,7 +3240,7 @@ FUN_02071d74: ; 0x02071D74
 	strneb r1, [r0, #0x83]
 	ldmfd sp!, {r3, pc}
 _02071DAC: .word gActiveUnitMan
-	arm_func_end FUN_02071d74
+	arm_func_end _ZN11CLogicThink13addRosterUnitEtsiih
 
 	arm_func_start FUN_02071db0
 FUN_02071db0: ; 0x02071DB0
@@ -5281,7 +5281,7 @@ FUN_0207371c: ; 0x0207371C
 	cmp r2, #0
 	ldr r5, _020737D4 ; =0x020A0DB0
 	bne _02073754
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink18loadUnitSearchDataEv
 	cmp r0, #0
 	moveq r0, r7
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -5321,7 +5321,7 @@ _020737B0:
 	cmp r11, #0
 	beq _020737CC
 	mov r0, r10
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _020737CC:
 	mov r0, r7
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}

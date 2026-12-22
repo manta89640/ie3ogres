@@ -197,7 +197,7 @@
 .public _Z20ResetSubGraphicsModev
 .public _ZN8CUnitManD1Ev
 .public _ZN14CScreenManagerD2Ev
-.public FUN_0206f834
+.public _ZN11CLogicThink20loadFieldEnvironmentEt
 .public G2_GetBG1CharPtr
 .public G2_GetBG2CharPtr
 .public G2_GetBG3CharPtr

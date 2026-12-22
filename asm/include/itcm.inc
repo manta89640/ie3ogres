@@ -173,7 +173,7 @@
 .public gTeamTacticsTable
 .public unk_0209BE4C
 .public unk_0209BEFC
-.public _ZN11CLogicThink12FUN_0204eba0Ev
+.public _ZN11CLogicThink18loadUnitSearchDataEv
 .public FUN_020732d8
 .public _ZN8CUnitMan7getUnitEi
 .public _ZN4Unit14isStatusFlag10Ev
@@ -186,7 +186,7 @@
 .public _ZN11STeamRoster9getUnitNoEi
 .public FUN_0204fbfc
 .public FUN_02050930
-.public _ZN11CLogicThink12FUN_0204ec3cEv
+.public _ZN11CLogicThink21releaseUnitSearchDataEv
 .public FUN_0206f9dc
 .public _Z14GetUnitTeamIdxP4Unit
 .public _ZN8CUnitMan15removeCompanionEs

@@ -54,7 +54,7 @@
 .public _ZN4Unit14isStatusFlag10Ev
 .public _ZN4Unit15isStatusFlag100Ev
 .public _ZN8CUnitMan13findEmptySlotEv
-.public FUN_02071d74
+.public _ZN11CLogicThink13addRosterUnitEtsiih
 .public _ZN4Unit8fullHealEv
 .public _Z14GetUserTeamIdxv
 .public gActiveUnitMan

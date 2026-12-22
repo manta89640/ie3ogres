@@ -1288,7 +1288,7 @@ _0213BE10:
 	cmp r0, #0
 	beq _0213BE28
 	ldr r0, _0213BE84 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0213BE28:
 	ldr r0, _0213BE88 ; =gAllocator
 	mov r1, r5
@@ -1552,7 +1552,7 @@ _0213C1C0:
 	cmp r0, #0
 	beq _0213C1D4
 	ldr r0, _0213C1F8 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0213C1D4:
 	ldr r0, _0213C1FC ; =gAllocator
 	mov r1, r5
@@ -1651,7 +1651,7 @@ _0213C30C:
 	cmp r6, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, _0213C324 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0213C320: .word unk_0209C094
 _0213C324: .word gLogicThink
@@ -1690,14 +1690,14 @@ _0213C38C:
 	cmp r6, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, _0213C3A4 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0213C3A0: .word unk_0209C094
 _0213C3A4: .word gLogicThink
 	arm_func_end FUN_ov131_0213c328
 
-	arm_func_start FUN_ov131_0213c3a8
-FUN_ov131_0213c3a8: ; 0x0213C3A8
+	arm_func_start _ZN10CUtilLogic19listScoutCandidatesEPt
+_ZN10CUtilLogic19listScoutCandidatesEPt: ; 0x0213C3A8
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r7, _0213C494 ; =0x020A1240
 	mov r6, r0
@@ -1750,7 +1750,7 @@ _0213C448:
 	cmp r0, #0
 	beq _0213C468
 	ldr r0, _0213C49C ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0213C468:
 	ldr r0, _0213C494 ; =0x020A1240
 	ldrh r0, [r0, #0x72]
@@ -1761,14 +1761,14 @@ _0213C47C:
 	cmp r0, #0
 	beq _0213C48C
 	ldr r0, _0213C49C ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0213C48C:
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0213C494: .word unk_020A1240
 _0213C498: .word unk_020A12B4
 _0213C49C: .word gLogicThink
-	arm_func_end FUN_ov131_0213c3a8
+	arm_func_end _ZN10CUtilLogic19listScoutCandidatesEPt
 
 	arm_func_start FUN_ov131_0213c4a0
 FUN_ov131_0213c4a0: ; 0x0213C4A0
@@ -1807,8 +1807,8 @@ FUN_ov131_0213c4f4: ; 0x0213C4F4
 _0213C508: .word unk_020A1240
 	arm_func_end FUN_ov131_0213c4f4
 
-	arm_func_start FUN_ov131_0213c50c
-FUN_ov131_0213c50c: ; 0x0213C50C
+	arm_func_start _ZN10CUtilLogic22listHeadhuntCandidatesEPt
+_ZN10CUtilLogic22listHeadhuntCandidatesEPt: ; 0x0213C50C
 	stmfd sp!, {r4, lr}
 	cmp r1, #0
 	beq _0213C584
@@ -1844,7 +1844,7 @@ _0213C57C:
 _0213C584:
 	mov r0, #0
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov131_0213c50c
+	arm_func_end _ZN10CUtilLogic22listHeadhuntCandidatesEPt
 
 	arm_func_start FUN_ov131_0213c58c
 FUN_ov131_0213c58c: ; 0x0213C58C
@@ -1965,7 +1965,7 @@ _0213C704:
 	cmp r0, #0
 	beq _0213C724
 	ldr r0, _0213C72C ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0213C724:
 	mov r0, r6
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -1974,8 +1974,8 @@ _0213C730: .word gActiveUnitMan
 _0213C734: .word gSpecialRuleCtxA
 	arm_func_end FUN_ov131_0213c608
 
-	arm_func_start FUN_ov131_0213c738
-FUN_ov131_0213c738: ; 0x0213C738
+	arm_func_start _ZN10CUtilLogic18getUnitSearchCountEv
+_ZN10CUtilLogic18getUnitSearchCountEv: ; 0x0213C738
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	bl FUN_ov131_02140dec
@@ -1983,12 +1983,12 @@ FUN_ov131_0213c738: ; 0x0213C738
 	ldrh r4, [r4, #8]
 	beq _0213C758
 	ldr r0, _0213C760 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0213C758:
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _0213C760: .word gLogicThink
-	arm_func_end FUN_ov131_0213c738
+	arm_func_end _ZN10CUtilLogic18getUnitSearchCountEv
 
 	arm_func_start FUN_ov131_0213c764
 FUN_ov131_0213c764: ; 0x0213C764
@@ -2022,7 +2022,7 @@ _0213C7C8:
 	cmp r4, #0
 	beq _0213C7D8
 	ldr r0, _0213C7E4 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0213C7D8:
 	mov r0, r5
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -2061,7 +2061,7 @@ _0213C844:
 	cmp r0, #0
 	beq _0213C854
 	ldr r0, _0213C864 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0213C854:
 	mov r0, r5
 	cmp r6, #0
@@ -2101,7 +2101,7 @@ _0213C8C4:
 	cmp r0, #0
 	beq _0213C8D4
 	ldr r0, _0213C8E4 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0213C8D4:
 	mov r0, r5
 	cmp r6, #0
@@ -2121,7 +2121,7 @@ FUN_ov131_0213c8e8: ; 0x0213C8E8
 	cmp lr, #0
 	bne _0213C918
 	mov r0, r6
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink18loadUnitSearchDataEv
 	ldr lr, [r6, #0x7ec]
 	mov r7, #1
 _0213C918:
@@ -2154,7 +2154,7 @@ _0213C974:
 	cmp r7, #0
 	beq _0213C984
 	ldr r0, _0213C98C ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _0213C984:
 	mov r0, r4
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -6982,7 +6982,7 @@ FUN_ov131_02140dec: ; 0x02140DEC
 	cmp r1, #0
 	bne _02140E20
 	mov r0, r4
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink18loadUnitSearchDataEv
 	ldr r1, [r4, #0x7ec]
 	mov r0, #1
 	str r1, [r5, #4]
@@ -7026,7 +7026,7 @@ _02140E98:
 	cmp r0, #0
 	beq _02140EA8
 	ldr r0, _02140EB0 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _02140EA8:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -7064,7 +7064,7 @@ _02140F14:
 	cmp r0, #0
 	beq _02140F24
 	ldr r0, _02140F2C ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _02140F24:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -7102,7 +7102,7 @@ _02140F90:
 	cmp r0, #0
 	beq _02140FA0
 	ldr r0, _02140FA8 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _02140FA0:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -7142,7 +7142,7 @@ _02141014:
 	cmp r0, #0
 	beq _02141024
 	ldr r0, _0214102C ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 _02141024:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -8343,7 +8343,7 @@ _02142014:
 	mov r0, r11
 	mov r8, r7
 	mov r9, r7
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink18loadUnitSearchDataEv
 	ldr r0, _021421E8 ; =0x0209C220
 	ldr r5, [r11, #0x7ec]
 	ldrh r6, [r0, #0x6a]

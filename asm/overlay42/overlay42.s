@@ -6655,7 +6655,7 @@ _0211FB4C:
 	beq _0211FB70
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0204d354
+	bl _ZN11CLogicThink14removeTeamUnitEit
 _0211FB70:
 	add r7, r7, #1
 	cmp r7, #0x10

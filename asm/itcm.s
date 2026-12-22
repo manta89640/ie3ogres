@@ -2880,7 +2880,7 @@ FUN_01ffae20: ; 0x01FFAE20
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r5, _01FFB108 ; =gLogicThink
 	mov r0, r5
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink18loadUnitSearchDataEv
 	mov r0, r5
 	bl FUN_020732d8
 	cmp r0, #0
@@ -2978,7 +2978,7 @@ _01FFAF98:
 _01FFAFA0:
 	ldr r5, _01FFB108 ; =gLogicThink
 	mov r0, r5
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 	mov r4, #1
 	mov r0, r5
 	mov r1, r4

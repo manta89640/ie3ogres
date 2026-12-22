@@ -3879,7 +3879,7 @@ FUN_ov80_0211d468: ; 0x0211D468
 	cmp r3, #0
 	bne _0211D48C
 	mov r0, r5
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink18loadUnitSearchDataEv
 	ldr r3, [r5, #0x7ec]
 _0211D48C:
 	ldr r0, _0211D4F4 ; =0x0209C220
@@ -3909,7 +3909,7 @@ _0211D4D4:
 	blt _0211D4A4
 _0211D4E4:
 	ldr r0, _0211D4F0 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink21releaseUnitSearchDataEv
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211D4F0: .word gLogicThink
 _0211D4F4: .word gPkDebugInput

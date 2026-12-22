@@ -4538,7 +4538,7 @@ FUN_ov20_0211de70: ; 0x0211DE70
 	ldr r5, _0211E01C ; =0x02099F44
 	add r1, r10, #0xb4
 	ldr r0, [r5]
-	bl FUN_ov131_0213c50c
+	bl _ZN10CUtilLogic22listHeadhuntCandidatesEPt
 	ands r6, r0, #0xff
 	bne _0211DF3C
 	ldr r0, [r5]
