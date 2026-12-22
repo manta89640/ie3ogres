@@ -48,14 +48,14 @@ function 1, 4097 {
     if eq(op_4003(L1), 2) {
         op_3074 5
     }
-    op_3051
-    op_3052 &
+    load_goal_scoreboard
+    show_goal_scoreboard &
     switch L3 {
         case 2, 0
         fade_in 1 &
         stop_bgm 0, 0, 1000 &
         play_result_jingle &
-        op_3053 50 &
+        update_goal_scoreboard 50 &
         set &L2, sub(camera_sequence_frames("00_cm"), 10)
         timeline 0 {
             at_frame 0 {
@@ -81,7 +81,7 @@ function 1, 4097 {
         fade_in 1 &
         stop_bgm 0, 0, 1000 &
         play_result_jingle &
-        op_3053 50 &
+        update_goal_scoreboard 50 &
         set &L2, sub(camera_sequence_frames("00_cm"), 10)
         timeline 0 {
             at_frame 0 {
@@ -107,7 +107,7 @@ function 1, 4097 {
         fade_in 1 &
         stop_bgm 0, 0, 1000 &
         play_result_jingle &
-        op_3053 50 &
+        update_goal_scoreboard 50 &
         set &L2, sub(camera_sequence_frames("00_cm"), 10)
         timeline 0 {
             at_frame 0 {
@@ -133,7 +133,7 @@ function 1, 4097 {
         fade_in 1 &
         stop_bgm 0, 0, 1000 &
         play_result_jingle &
-        op_3053 50 &
+        update_goal_scoreboard 50 &
         set &L2, sub(camera_sequence_frames("00_cm"), 10)
         timeline 0 {
             at_frame 0 {
@@ -159,6 +159,6 @@ function 1, 4097 {
     free_player L1, 0
     free_ball 0
     free_sprite 0
-    op_3054
+    release_goal_scoreboard
     op_304c
 }

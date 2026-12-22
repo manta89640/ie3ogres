@@ -380,7 +380,7 @@ Overlay overlay16
 	Object main.nef.p/src_script_CSceneScriptThreadSound.cpp.o
 	Object main.nef.p/src_script_CSceneScriptThreadActors.cpp.o
 	Object main.nef.p/src_script_CSceneScriptThreadStage.cpp.o
-	Object main.nef.p/asm_overlay16_scenescriptthread_2.s.o
+	Object main.nef.p/src_script_CSceneScriptMatchDisplay.cpp.o
 	Object main.nef.p/src_script_CSceneScriptNameplate.cpp.o
 	Object main.nef.p/src_script_CSceneScriptGameMode.cpp.o
 	Object main.nef.p/src_script_CSceneScriptSlotCommands.cpp.o

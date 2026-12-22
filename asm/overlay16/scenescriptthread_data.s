@@ -167,18 +167,18 @@
 .public _ZN18CSceneScriptThread20scriptSetStageAtBallEP12SScriptEventPl
 .public _ZN18CSceneScriptThread15scriptMoveStageEP12SScriptEventPl
 .public _ZN18CSceneScriptThread17scriptSetStageDirEP12SScriptEventPl
-.public FUN_ov16_02107e98
-.public FUN_ov16_021081fc
-.public FUN_ov16_021082c8
-.public FUN_ov16_02108394
-.public FUN_ov16_02108454
-.public FUN_ov16_02108514
-.public FUN_ov16_021085ac
-.public FUN_ov16_0210866c
-.public FUN_ov16_0210872c
-.public FUN_ov16_021087ec
-.public FUN_ov16_02108888
-.public FUN_ov16_02108948
+.public _ZN18CSceneScriptThread15scriptStageGoalEP12SScriptEventPl
+.public _ZN18CSceneScriptThread28scriptSeparateEncounterUnitsEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptShowEncounterPowerEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptResetEncounterPowerEP12SScriptEventPl
+.public _ZN18CSceneScriptThread27scriptAdvanceEncounterPowerEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptLoadGoalScoreboardEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptShowGoalScoreboardEP12SScriptEventPl
+.public _ZN18CSceneScriptThread27scriptReleaseGoalScoreboardEP12SScriptEventPl
+.public _ZN18CSceneScriptThread26scriptUpdateGoalScoreboardEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptLoadTpGaugeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptShowTpGaugeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptAdvanceSetPieceKickEP12SScriptEventPl
 .public _ZN18CSceneScriptThread21scriptCreateNameplateEP12SScriptEventPl
 .public _ZN18CSceneScriptThread19scriptShowNameplateEP12SScriptEventPl
 .public _ZN18CSceneScriptThread22scriptDestroyNameplateEP12SScriptEventPl
@@ -443,31 +443,31 @@
 .public _ZN15CSceneDirection12moveStageMapEiilllil
 .public _Z16DirectionToAngleh
 .public _ZN15CSceneDirection14rotateStageMapEillli
-.public FUN_02035988
+.public _ZN15CSceneDirection19setStageNodeVisibleEiPKci
 .public _Z14GetUserTeamIdxv
 .public _ZN9CUtilGame18findTeamGoalkeeperEi
 .public _Z19GetTeamByWirelessIdi
-.public unk_0209A760
-.public unk_0209A790
-.public unk_0209A740
-.public unk_0209A770
-.public unk_0209A750
-.public unk_0209A780
+.public gGoalModelVariant4
+.public gGoalMotionVariant4
+.public gGoalModelVariant2
+.public gGoalMotionVariant2
+.public gGoalModelVariant3
+.public gGoalMotionVariant3
 .public gPkSpotPos
 .public gPkSpotPosY
 .public gGameData
 .public _ZN9CUtilGame14isEventPlayingEv
-.public _ZN9CUtilGame22separateEncounterUnitsEtt
-.public FUN_02039598
-.public FUN_02039764
-.public FUN_02039750
-.public FUN_02038dec
-.public FUN_020390ac
-.public FUN_02039124
-.public FUN_020390e8
-.public FUN_02039b70
-.public FUN_02039fa4
-.public FUN_02039fcc
+.public _ZN9CUtilGame22separateEncounterUnitsEii
+.public _ZN15CSceneDirection18showEncounterPowerEi
+.public _ZN15CSceneDirection19resetEncounterPowerEv
+.public _ZN15CSceneDirection21advanceEncounterPowerEv
+.public _ZN15CSceneDirection18loadGoalScoreboardEv
+.public _ZN15CSceneDirection18showGoalScoreboardEv
+.public _ZN15CSceneDirection21releaseGoalScoreboardEv
+.public _ZN15CSceneDirection20updateGoalScoreboardEv
+.public _ZN15CSceneDirection11loadTpGaugeEi
+.public _ZN15CSceneDirection11showTpGaugeEv
+.public _ZN15CSceneDirection19advanceSetPieceKickEi
 .public _ZN15CSceneDirection15createNameplateEiii
 .public _ZN15CSceneDirection13showNameplateEi
 .public _ZN15CSceneDirection16destroyNameplateEv
@@ -1170,25 +1170,25 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread17scriptEndCutsceneEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021081fc
+	.word _ZN18CSceneScriptThread28scriptSeparateEncounterUnitsEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021082c8
+	.word _ZN18CSceneScriptThread24scriptShowEncounterPowerEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02108454
+	.word _ZN18CSceneScriptThread27scriptAdvanceEncounterPowerEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02108394
+	.word _ZN18CSceneScriptThread25scriptResetEncounterPowerEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02108514
+	.word _ZN18CSceneScriptThread24scriptLoadGoalScoreboardEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021085ac
+	.word _ZN18CSceneScriptThread24scriptShowGoalScoreboardEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210872c
+	.word _ZN18CSceneScriptThread26scriptUpdateGoalScoreboardEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210866c
+	.word _ZN18CSceneScriptThread27scriptReleaseGoalScoreboardEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread16scriptWaitStreamEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02107e98
+	.word _ZN18CSceneScriptThread15scriptStageGoalEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread21scriptShowYesNoChoiceEP12SScriptEventPl
 	.word 0
@@ -1254,11 +1254,11 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread27scriptResetFieldUnitsToIdleEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02108948
+	.word _ZN18CSceneScriptThread25scriptAdvanceSetPieceKickEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021087ec
+	.word _ZN18CSceneScriptThread17scriptLoadTpGaugeEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02108888
+	.word _ZN18CSceneScriptThread17scriptShowTpGaugeEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02144df4
 	.word 0
@@ -2110,8 +2110,8 @@ ScriptItemMapObjectPrefix:
 ScriptItemMapObjectMotion:
 	.asciz "mo0099"
 	.balign 4, 0
-	.global ov16_02119CF0
-ov16_02119CF0:
+	.global gGoalNodeName
+gGoalNodeName:
 	.asciz "goal"
 	.balign 4, 0
 	.global gIzTypeKey

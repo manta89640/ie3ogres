@@ -246,7 +246,7 @@ function 19, 0x1019 {
         call_external 3, L1, 0x1001
     }
     else 1 {
-        op_3053
+        update_goal_scoreboard
         play_result_jingle &
     }
 }
@@ -705,9 +705,9 @@ function 51, 0x2027 {
     else 1 {
         op_40c8 3001
     }
-    op_3051
-    op_3053
-    op_3054
+    load_goal_scoreboard
+    update_goal_scoreboard
+    release_goal_scoreboard
     op_40e7 1
     op_40fa 50, 0, 0, 2
     op_40e7 0
@@ -1000,9 +1000,9 @@ guard eq(F1, 0) {
     op_40e4 2
     op_404e 2, add(op_4006(2), 1)
     op_40c8 add(3067, 32768)
-    op_3051
-    op_3053
-    op_3054
+    load_goal_scoreboard
+    update_goal_scoreboard
+    release_goal_scoreboard
     op_40fa 50, 100, 0, 2
     op_3006 0
     fade_in 1
@@ -1215,9 +1215,9 @@ guard eq(F1, 10) {
     op_40e4 1
     op_404e 1, add(op_4006(1), 1)
     op_40c8 2
-    op_3051
-    op_3053
-    op_3054
+    load_goal_scoreboard
+    update_goal_scoreboard
+    release_goal_scoreboard
     op_40fa 50, 0, 0, 2
     op_3006 0
     resume_bgm 0, 0, 500 &

@@ -31,6 +31,27 @@ def pack_copy(directory, kind, code, source):
 
 
 class EventAuthoringTest(unittest.TestCase):
+    def test_match_display_opcodes(self):
+        commands = [
+            ("304d", "separate_encounter_units", " 1, 2"),
+            ("304e", "show_encounter_power", " &"),
+            ("304f", "advance_encounter_power", " 36 &"),
+            ("3050", "reset_encounter_power", ""),
+            ("3051", "load_goal_scoreboard", ""),
+            ("3052", "show_goal_scoreboard", " &"),
+            ("3053", "update_goal_scoreboard", " 70 &"),
+            ("3054", "release_goal_scoreboard", ""),
+            ("3056", "stage_goal", " 2, 3"),
+            ("3077", "advance_set_piece_kick", " 2 &"),
+            ("3078", "load_tp_gauge", " -1"),
+            ("3079", "show_tp_gauge", ""),
+        ]
+        for code, name, args in commands:
+            with self.subTest(name=name):
+                raw = build.compile_source(f"op_{code}{args}\n")
+                self.assertEqual(build.compile_source(f"{name}{args}\n"), raw)
+                self.assertEqual(build.decompile_script(raw).strip(), name + args)
+
     def test_new_match(self):
         games = json.loads((DATA / "logic/games.json").read_text())
         rows = games["entries"]

@@ -214,6 +214,18 @@ For optional dialogue, check `event_exists(L11)` before loading the event code i
 
 Use `unit_tp(unit, side)` and `command_tp_cost(unit, command, 0, side)` for a player's current TP and effective cost. A third argument of 1 requests the base cost. Side 1 selects the player team and 2 selects the opponent. A missing unit returns zero for both queries. Use `set_unit_tp unit, tp, side` to change the first matching unit.
 
+### Time a goal display
+
+See `act00110000.act` for the scoreboard sequence. Load the graphics once, show the scoreboard, schedule the score update against the animation, then release the graphics. The trailing `&` lets the following commands run while the update waits.
+
+```text
+load_goal_scoreboard
+show_goal_scoreboard &
+update_goal_scoreboard 70 &
+```
+
+Keep `release_goal_scoreboard` after the animation and pending update. For an encounter, `act00810021.act` uses `show_encounter_power &` followed by `advance_encounter_power 36 &`. For a TP gauge, pass a unit number to `load_tp_gauge`, or use -1 for the player team and -2 for the opponent. Follow it with `show_tp_gauge`.
+
 ## Event music
 
 In `eve35046130.eve`, `set_bgm 0, "M217", 300, 1` selects the pending track on channel 0.

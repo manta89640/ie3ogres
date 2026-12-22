@@ -244,6 +244,18 @@ public:
     BOOL scriptGetMotionSequenceFrames(SScriptEvent *event, s32 *result);
     BOOL scriptOverrideMatchSettings(SScriptEvent *event, s32 *result);
     BOOL scriptGetTeamMatchId(SScriptEvent *event, s32 *result);
+    BOOL scriptStageGoal(SScriptEvent *event, s32 *result);
+    BOOL scriptSeparateEncounterUnits(SScriptEvent *event, s32 *result);
+    BOOL scriptShowEncounterPower(SScriptEvent *event, s32 *result);
+    BOOL scriptResetEncounterPower(SScriptEvent *event, s32 *result);
+    BOOL scriptAdvanceEncounterPower(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadGoalScoreboard(SScriptEvent *event, s32 *result);
+    BOOL scriptShowGoalScoreboard(SScriptEvent *event, s32 *result);
+    BOOL scriptReleaseGoalScoreboard(SScriptEvent *event, s32 *result);
+    BOOL scriptUpdateGoalScoreboard(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadTpGauge(SScriptEvent *event, s32 *result);
+    BOOL scriptShowTpGauge(SScriptEvent *event, s32 *result);
+    BOOL scriptAdvanceSetPieceKick(SScriptEvent *event, s32 *result);
     BOOL scriptGetSessionScriptValue(SScriptEvent *event, s32 *result);
     BOOL scriptReturnZero(SScriptEvent *event, s32 *result);
     BOOL scriptGetUnitSchool(SScriptEvent *event, s32 *result);

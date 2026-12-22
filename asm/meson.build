@@ -42,7 +42,6 @@ ie3ogre_asm += files(
     'overlay16/scenescriptthread_1.s',
     'overlay16/scriptSpeakers.s',
     'overlay16/scriptMessageFormat.s',
-    'overlay16/scenescriptthread_2.s',
     'overlay16/scenescriptthread_data.s',
     'overlay16/ov16_graphics.s',
     'overlay16/ov16_rodata_021178a4.s',

@@ -22,6 +22,17 @@ public:
     void start(CScreenManager *screenManager, BOOL isSubScript);
     void stop(void);
     void update(void);
+    void setStageNodeVisible(int slot, const char *node, BOOL visible);
+    void showEncounterPower(int mode);
+    void resetEncounterPower();
+    void advanceEncounterPower();
+    void loadGoalScoreboard();
+    void showGoalScoreboard();
+    void releaseGoalScoreboard();
+    void updateGoalScoreboard();
+    void loadTpGauge(int unitNo);
+    void showTpGauge();
+    void advanceSetPieceKick(int action);
     int calcCameraSequenceFrames(int count, const char **clips);
     int calcMotionSequenceFrames(int charId, int arg, int count, s32 *motionIds);
     void openMessageWindow(char *speakerName, int style, int pos, int namePlateStyle, int animType, int layout,
