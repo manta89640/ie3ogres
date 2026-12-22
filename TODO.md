@@ -68,13 +68,13 @@ there are many ways to contribute to this project:
 
 - `CUtilGame::getUnitKickAccuracy` (`src/match/CUtilGameCore.cpp`, `overlay132`): 1 of 25 functions under `NONMATCHING` (24/25 matched 100% in pure C++).
 
-- `CUtilGame::calcEncountSupportBonus`, `CUtilGame::applyShootChainEffect`, `CUtilGame::calcCommandPowerFinal`, `CUtilGame::calcUnitMaxMoveSpeed`, `CUtilGame::calcUnitSprintSpeedBonus`, `CUtilGame::calcUnitTurnStepAngle`, `CUtilGame::startEventReplay`, `CUtilGame::updateFieldUnits`, `CUtilGame::recordReplayFrame` (`src/match/CUtilGamePowerAndEvents.cpp`, `overlay132`): 9 of 40 functions under `NONMATCHING` (31/40 matched 100% in pure C++).
+- `CUtilGame::calcEncountSupportBonus`, `CUtilGame::applyShootChainEffect`, `CUtilGame::calcCommandPowerFinal`, `CUtilGame::calcUnitMaxMoveSpeed`, `CUtilGame::startEventReplay`, `CUtilGame::updateFieldUnits`, `CUtilGame::recordReplayFrame` (`src/match/CUtilGamePowerAndEvents.cpp`, `overlay132`): 7 of 40 functions under `NONMATCHING` (33/40 matched 100% in pure C++).
 
 - `src/match/CUtilGameMatchAccessors.cpp` (`overlay132`): 2 of 80 functions under `NONMATCHING` (78/80 matched 100% in pure C++).
 
 - `src/match/CUtilGameShootAndClock.cpp` (`overlay132`): 6 of 80 functions under `NONMATCHING` (74/80 matched 100% in pure C++).
 
-- `src/match/CUtilGameMatchFlow.cpp` (`overlay132`): 47 of 80 functions under `NONMATCHING` (33/80 matched 100% in pure C++: camera target and field scroll, segment cross, clock freeze, time scale/slow-mo timer, event queues, goal area, ball stop, shoot block, goal recording, target reset and segment intersection helpers).
+- `src/match/CUtilGameMatchFlow.cpp` (`overlay132`): 45 of 80 functions under `NONMATCHING` (35/80 matched 100% in pure C++: nearest player, goal-line range, camera target and field scroll, segment cross, clock freeze, time scale/slow-mo timer, event queues, goal area, ball stop, shoot block, goal recording, target reset and segment intersection helpers).
 
 - `src/match/CUtilGameThinkActions.cpp` (`overlay132`): 71 of 80 functions under `NONMATCHING` (9/80 matched 100% in pure C++: loose ball runners, open play think, team strategy flag, command event state/sub-type/unit idx, tactics move dispatch & move path clamping).
 

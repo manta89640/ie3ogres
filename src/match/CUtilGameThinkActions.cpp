@@ -203,7 +203,7 @@ void _ZN9CUtilGame23checkKeeperInterceptionEP4UnitP9BallState(void);
 void _ZN9CUtilGame23clampAndSetUnitMovePathEP4UnitP8FieldPosii(void);
 void _ZN9CUtilGame23evalUnitSupportPositionEP4UnitP8FieldPosS2_i(void);
 void _ZN9CUtilGame23findNearestActiveKeeperEi(void);
-void _ZN9CUtilGame23findNearestUnitMatchingEllmiiii(void);
+void _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl(void);
 void _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit(void);
 void _ZN9CUtilGame23notifyBallLaunchToUnitsEP4UnitP9BallStatei(void);
 void _ZN9CUtilGame23tryAdvanceUnitInTacticsEP4Unit(void);
@@ -745,7 +745,7 @@ L__ZN9CUtilGame16onBallOutOfBoundsEv__021509D4:
     mov r2, r6
     mov r0, r9
     mov r3, r4
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     mov r6, r0
     mov r0, r8
     bl _ZN4Unit10isAwaySideEv
@@ -3251,7 +3251,7 @@ extern "C" asm void _ZN9CUtilGame26rollCpuSpecialCommandCheckEP4Unit(void)
     mov r0, r4
     mov r3, #1
     ldmia r2, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     mov r7, r0
     mov r2, #4
 L__ZN9CUtilGame26rollCpuSpecialCommandCheckEP4Unit__02152D24:
@@ -3314,7 +3314,7 @@ extern "C" asm void _ZN9CUtilGame24triggerCpuAutoShootCheckEv(void)
     mov r2, r7
     mov r3, #1
     str r12, [sp, #0xc]
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     cmp r0, #0
     addeq sp, sp, #0x14
     ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -3830,7 +3830,7 @@ L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__02153454:
     ldr r2, [r4, #0x84]
     mov r0, r5
     ldmia r2, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     str r0, [sp, #0x20]
 L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__021534D4:
     ldr r1, [sp, #0x20]
@@ -4122,7 +4122,7 @@ L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__0215389C:
     ldr r2, [r4, #0x84]
     mov r0, r5
     ldmia r2, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     str r0, [sp, #0x20]
 L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__02153920:
     ldr r1, [sp, #0x20]
@@ -4457,7 +4457,7 @@ L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153D90:
     ldr r2, [r7, #0x84]
     mov r0, r8
     ldmia r2, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     str r0, [sp, #0x20]
 L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153E14:
     ldr r1, [sp, #0x20]
@@ -4741,7 +4741,7 @@ L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__021541BC:
     ldr r2, [r4, #0x84]
     mov r0, r5
     ldmia r2, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     str r0, [sp, #0x20]
 L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__02154238:
     ldr r1, [sp, #0x20]
@@ -5026,7 +5026,7 @@ L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__021545E8:
     ldr r2, [r4, #0x84]
     mov r0, r5
     ldmia r2, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     str r0, [sp, #0x20]
 L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__02154668:
     ldr r1, [sp, #0x20]
@@ -5352,7 +5352,7 @@ L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154ADC:
     ldr r2, [r4, #0x84]
     mov r0, r5
     ldmia r2, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     str r0, [sp, #0x20]
 L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154B34:
     ldr r1, [sp, #0x20]
@@ -5659,7 +5659,7 @@ L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02154F5C:
     ldr r2, [r9, #0x84]
     mov r0, r10
     ldmia r2, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     str r0, [sp, #0x20]
 L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02154FB4:
     ldr r1, [sp, #0x20]
@@ -6177,7 +6177,7 @@ L__ZN9CUtilGame22thinkActionDropBackDefEP4Unit__02155724:
     sub r3, r10, #8
     ldmia r2, {r1, r2}
     mov r0, r9
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     str r0, [sp, #0x1c]
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionDropBackDefEP4Unit__021557B8
@@ -6812,7 +6812,7 @@ L__ZN9CUtilGame22thinkActionKeeperCatchEP4Unit__02156080:
     ldr r2, [r5, #0x84]
     mov r0, r8
     ldmia r2, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     str r0, [sp, #0x20]
     cmp r0, #0
     ldreq r1, [r7, #0x84]
@@ -7534,7 +7534,7 @@ extern "C" asm void _ZN9CUtilGame25findNearestOpponentToUnitEP4Unitl(void)
     mov r0, r6
     str r12, [sp, #8]
     str r12, [sp, #0xc]
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     cmp r0, #0
     beq L__ZN9CUtilGame25findNearestOpponentToUnitEP4Unitl__02156AE0
     cmp r4, #0
@@ -7679,7 +7679,7 @@ extern "C" asm void _ZN9CUtilGame24evalUnitElementAdvantageEP4Unit(void)
     str r1, [sp, #0xc]
     mov r0, r6
     ldmia r8, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     movs r7, r0
     ldrne r0, [sp, #0x10]
     cmpne r0, r4

@@ -822,3 +822,10 @@ Cache both lead offsets before choosing the ball or a fixed target in
 `updateFieldCamera`. With common subexpressions disabled this lets MWCC
 schedule both fixed-point conversions together. In `setFieldScroll`, put
 the stores in the changed-coordinate branch to retain the early return.
+
+### Nearest player search
+
+In `findNearestUnitMatching`, declare the best distance first, followed by
+the current player and the nearest player. Declare the slot index in the
+loop. Moving the current player into the loop changes the registers used
+for the best distance and both player pointers.

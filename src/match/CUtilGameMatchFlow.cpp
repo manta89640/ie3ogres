@@ -53,7 +53,7 @@ void _ZN9CUtilGame23calcBallSpinCurveParamsEllllPlS0_(void);
 void _ZN9CUtilGame23calcUnitFormationAnchorEP4UnitP8FieldPosS2_Ph(void);
 void _ZN9CUtilGame23clampPosToGoalSightLineEP4UnitP8FieldPosS2_(void);
 void _ZN9CUtilGame23evalAttackSupportOffsetEP4UnitP8FieldPos(void);
-void _ZN9CUtilGame23findNearestUnitMatchingEllmiiii(void);
+void _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl(void);
 void _ZN9CUtilGame23updateUserEncountStreakEi(void);
 void _ZN9CUtilGame24applyEncountSupportBuffsEP4UnitS1_Pv(void);
 void _ZN9CUtilGame24calcDefenderMarkPositionEP4UnitP8FieldPosS2_(void);
@@ -69,7 +69,6 @@ void _ZN9CUtilGame25triggerShootChainCutsceneEiiiii(void);
 void _ZN9CUtilGame25updateShootChainExecutionEv(void);
 void _ZN9CUtilGame26calcDefenseFormationTargetEP4UnitP8FieldPosS2_Ph(void);
 void _ZN9CUtilGame26findNearestChasingTeammateEP4Unit(void);
-void _ZN9CUtilGame26getTeamFormationPowerBonusEi(void);
 extern u8 gMatchFrameTimer[];
 void _Z10IsSameTeamii(void);
 void _Z14GetPenaltyAreai(void);
@@ -166,7 +165,6 @@ void _ZN9CUtilGame15stepEventReplayEv(void);
 void _ZN9CUtilGame16allocShootRecordEv(void);
 void _ZN9CUtilGame16assignBallToUnitEiiiii(void);
 void _ZN9CUtilGame16getFieldAreaRectEi(void);
-void _ZN9CUtilGame16getHomePassRangeEv(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16getUnitPassRangeEP4Unit(void);
 void _ZN9CUtilGame16hasBallTargetPosEP9BallState(void);
@@ -179,7 +177,6 @@ void _ZN9CUtilGame16updateFieldUnitsEii(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii(void);
 void _ZN9CUtilGame17isTeamFeverActiveEi(void);
-void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame17setMatchEventModeEi(void);
 void _ZN9CUtilGame19setCameraFollowModeEi(void);
 void _ZN9CUtilGame17setMatchPlayStateEi(void);
@@ -256,7 +253,7 @@ void _ZN9CUtilGame23resetSetPieceTimerStateEv(void);
 void _ZN9CUtilGame23updateOpenPlayUnitThinkEv(void);
 void _ZN9CUtilGame24assignUnitLooseBallChaseEP4Unit(void);
 void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i(void);
-void _ZN9CUtilGame24calcUnitSprintSpeedBonusEP4Unit(void);
+void _ZN9CUtilGame24shouldClearUnderPressureEP4Unit(void);
 void _ZN9CUtilGame24getAntiShootRecordBeforeEi(void);
 void _ZN9CUtilGame24isPkKeeperGuaranteedSaveEi(void);
 void _ZN9CUtilGame24isPosThreatenedByOppUnitEP8FieldPosP4Unitll(void);
@@ -3186,7 +3183,7 @@ extern "C" asm void _ZN9CUtilGame26calcDefenseFormationTargetEP4UnitP8FieldPosS2
     mov r3, #0x10
     ldmia r0, {r1, r2}
     mov r0, r9
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     add r2, sp, #0x10
     mov r10, r0
     str r2, [sp]
@@ -3737,7 +3734,7 @@ L__ZN9CUtilGame24calcDefenderMarkPositionEP4UnitP8FieldPosS2___0214BE5C:
     ldr r1, [sp, #0x5c]
     ldr r2, [sp, #0x60]
     mov r0, r10
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     ldr r2, [sp, #0x30]
     ldr r1, [sp, #0x64]
     mov r0, r9
@@ -4239,104 +4236,56 @@ extern "C" asm void _ZN9CUtilGame23applyBallDeflectImpulseEP9BallStatel(void)
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame23findNearestUnitMatchingEllmiiii(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame23findNearestUnitMatchingEllmiiii(void)
+Unit *CUtilGame::findNearestUnitMatching(fx32 x, fx32 z, u32 filterFlags, int skipUnitIdx, int teamIdx, Unit *refUnit, fx32 *outDistance)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0xc
-    mov r6, #0
-    mov r10, r0
-    ldr r0, [sp, #0x38]
-    ldr r5, [sp, #0x34]
-    sub r4, r6, #1
-    cmp r5, r4
-    str r1, [sp]
-    str r2, [sp, #4]
-    str r3, [sp, #8]
-    ldr r9, [sp, #0x30]
-    str r0, [sp, #0x38]
-    mvn r4, #0x80000000
-    beq L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C674
-    cmp r5, #0
-    beq L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C65C
-    cmp r5, #1
-    beq L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C668
-    b L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C67C
-L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C65C:
-    mov r8, r6
-    mov r7, #0xb
-    b L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C688
-L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C668:
-    mov r8, #0xb
-L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C66C:
-    mov r7, #0x16
-    b L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C688
-L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C674:
-    mov r8, r6
-    b L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C66C
-L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C67C:
-    add sp, sp, #0xc
-    mov r0, r6
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C688:
-    cmp r8, r7
-    bge L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C734
-    mvn r11, #0
-L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C694:
-    mov r0, r10
-    mov r1, r8
-    bl _ZN9CUtilGame18getThinkUnitBySlotEi
-    movs r5, r0
-    beq L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C728
-    cmp r9, r11
-    beq L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C6BC
-    ldrsh r0, [r5, #0x94]
-    cmp r9, r0
-    beq L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C728
-L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C6BC:
-    ldr r2, [sp, #8]
-    ldr r3, [sp, #0x38]
-    mov r0, r10
-    mov r1, r5
-    bl _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
-    cmp r0, #0
-    bne L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C728
-    ldr r2, [r5, #0x84]
-    ldr r0, [sp]
-    ldr r1, [r2]
-    ldr r2, [r2, #4]
-    subs r1, r0, r1
-    ldr r0, [sp, #4]
-    rsbmi r1, r1, #0
-    subs r2, r0, r2
-    rsbmi r2, r2, #0
-    cmp r1, r4
-    cmple r2, r4
-    bgt L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C728
-    mov r0, r10
-    bl _ZN9CUtilGame14calcApproxDistEll
-    cmp r6, #0
-    beq L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C720
-    cmp r4, r0
-    ble L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C728
-L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C720:
-    mov r4, r0
-    mov r6, r5
-L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C728:
-    add r8, r8, #1
-    cmp r8, r7
-    blt L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C694
-L__ZN9CUtilGame23findNearestUnitMatchingEllmiiii__0214C734:
-    ldr r0, [sp, #0x3c]
-    cmp r0, #0
-    strne r4, [r0]
-    mov r0, r6
-    add sp, sp, #0xc
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
+    fx32 bestDistance = 0x7FFFFFFF;
+    Unit *unit;
+    Unit *nearest = NULL;
+    int start, end;
+    switch (teamIdx) {
+    case 0:
+        start = 0;
+        end = 11;
+        break;
+    case 1:
+        start = 11;
+        end = 22;
+        break;
+    case -1:
+        start = 0;
+        end = 22;
+        break;
+    default:
+        return NULL;
+    }
+    for (int slot = start; slot < end; slot++) {
+        unit = getThinkUnitBySlot(slot);
+        if (unit == NULL || (skipUnitIdx != -1 && skipUnitIdx == unit->companionIdx) ||
+            isUnitFilteredOut(unit, filterFlags, refUnit)) {
+            continue;
+        }
+        fx32 dx = x - unit->getFieldX();
+        if (dx < 0) {
+            dx = -dx;
+        }
+        fx32 dz = z - unit->getFieldZ();
+        if (dz < 0) {
+            dz = -dz;
+        }
+        if (dx > bestDistance || dz > bestDistance) {
+            continue;
+        }
+        fx32 distance = calcApproxDist(dx, dz);
+        if (nearest == NULL || bestDistance > distance) {
+            bestDistance = distance;
+            nearest = unit;
+        }
+    }
+    if (outDistance != NULL) {
+        *outDistance = bestDistance;
+    }
+    return nearest;
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame22updateUnitActionMotionEP4Unit(void) {}
@@ -6045,7 +5994,7 @@ L__ZN9CUtilGame21checkAntiShootBlockEP4UnitP9BallState__0214DF7C:
     bhs L__ZN9CUtilGame21checkAntiShootBlockEP4UnitP9BallState__0214DFB8
     mov r0, r10
     mov r1, r9
-    bl _ZN9CUtilGame24calcUnitSprintSpeedBonusEP4Unit
+    bl _ZN9CUtilGame24shouldClearUnderPressureEP4Unit
     cmp r0, #0
     addne sp, sp, #0x18
     movne r0, #4
@@ -6933,32 +6882,15 @@ BOOL CUtilGame::canUseCommandInMatch(int cmdType)
     return cfg[0x1C] != 0;
 }
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame26getTeamFormationPowerBonusEi(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame26getTeamFormationPowerBonusEi(void)
+BOOL CUtilGame::isNearAttackingGoalLine(fx32 x, fx32 z, int teamIdx)
 {
-    stmfd sp!, {r3, r4, r5, lr}
-    ldr r1, =gGameData
-    mov r5, r0
-    ldrb r0, [r1, #0x9a]
-    mov r4, r2
-    mov r1, #1
-    cmp r3, r0
-    movne r1, #0
-    mov r0, r5
-    mov r2, #0
-    bl _ZN9CUtilGame12getGoalLineYEil
-    subs r4, r0, r4
-    mov r0, r5
-    rsbmi r4, r4, #0
-    bl _ZN9CUtilGame16getHomePassRangeEv
-    cmp r4, r0
-    movlt r0, #1
-    movge r0, #0
-    ldmfd sp!, {r3, r4, r5, pc}
+    int side = teamIdx == gGameData.home_team;
+    fx32 distance = getGoalLineY(side, 0) - z;
+    if (distance < 0) {
+        distance = -distance;
+    }
+    return distance < getHomePassRange();
 }
-#endif
 
 BOOL CUtilGame::isCoordInGoalArea(fx32 x, fx32 y, int sideIdx)
 {

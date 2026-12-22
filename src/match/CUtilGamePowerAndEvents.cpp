@@ -18,14 +18,11 @@ extern "C" {
 void _Z10IsSameTeamii(void);
 void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16AreUnitsSameTeamP4UnitS0_(void);
-void _Z16GetUnitPitchSideP4Unit(void);
 void _Z18FindActiveUnitByNoii(void);
-void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18IsAngleWithinRangettt(void);
 void _Z19GetUnitPositionTypeP4Unit(void);
 void _Z19IsWirelessMatchModev(void);
 void _Z20GetWeatherPowerBonusii(void);
-void _Z23GetOpponentTeamIdxByIdxi(void);
 void _Z25GetPitchConditionSpeedModi(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink11getTeamInfoEi(void);
@@ -35,7 +32,6 @@ void _ZN11CLogicThink20isWirelessBattleHostEv(void);
 void _ZN11CLogicThink22isWirelessBattleClientEv(void);
 void _ZN4Unit10getElementEv(void);
 void _ZN4Unit10getTeamIdxEv(void);
-void _ZN4Unit10isAwaySideEv(void);
 void _ZN4Unit11getSaveDataEv(void);
 void _ZN4Unit12getCurrentStEv(void);
 void _ZN4Unit12getCurrentTpEv(void);
@@ -55,21 +51,17 @@ void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16isUnitStaminaLowEP4Unit(void);
 void _ZN9CUtilGame16resetShootResultEv(void);
-void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17getMatchCalcParamEi(void);
 void _ZN9CUtilGame17isBallChaseActionEPK16SThinkActionData(void);
 void _ZN9CUtilGame17isTeamFeverActiveEi(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame18calcUnitTotalPowerEP4Unitii(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
-void _ZN9CUtilGame18isAwayClearAllowedEv(void);
 void _ZN9CUtilGame19getReplayBallPacketEii(void);
 void _ZN9CUtilGame19getReplayUnitPacketEiii(void);
 void _ZN9CUtilGame19hasElementAdvantageEii(void);
-void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19snapshotEventPacketEPhh(void);
-void _ZN9CUtilGame20calcUnitMaxMoveSpeedEP4Uniti(void);
 void _ZN9CUtilGame20getActiveEventPacketEi(void);
 void _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit(void);
 void _ZN9CUtilGame20isUnitFacingNearBallEP4Unitt(void);
@@ -81,13 +73,11 @@ void _ZN9CUtilGame21isUnitStaminaCriticalEP4Unit(void);
 void _ZN9CUtilGame22getUnitThinkActionDataEP4Unit(void);
 void _ZN9CUtilGame23calcElementMatchupBonusEP4UnitS1_i(void);
 void _ZN9CUtilGame23calcEncountSupportBonusEP4Uniti(void);
-void _ZN9CUtilGame23findNearestUnitMatchingEllmiiii(void);
 void _ZN9CUtilGame23getCurrentEncountRecordEv(void);
 void _ZN9CUtilGame23getTacticsPowerModifierEP4Uniti(void);
 void _ZN9CUtilGame23getUnitEffectiveElementEP4Unit(void);
 void _ZN9CUtilGame24calcUnitBasePowerForTypeEP4Uniti(void);
 void _ZN9CUtilGame24copyUnitPresenceToReplayEPvP4Unit(void);
-void _ZN9CUtilGame26getTeamFormationPowerBonusEi(void);
 void _s32_div_f(void);
 void memcpy(void);
 }
@@ -1459,136 +1449,47 @@ cumm_L8:
 }
 #endif
 
-#ifdef NONMATCHING
-int CUtilGame::calcUnitSprintSpeedBonus(Unit *unit)
+BOOL CUtilGame::shouldClearUnderPressure(Unit *unit)
 {
-    (void)unit;
-    return 0;
+    if (unit->isAwaySide() && !isAwayClearAllowed()) {
+        return FALSE;
+    }
+    if (!isTeamKeeperEnabled(GetUnitPitchSide(unit))) {
+        return FALSE;
+    }
+    if (!isNearAttackingGoalLine(unit->getFieldX(), unit->getFieldZ(), GetOpponentTeamIdx(unit))) {
+        return FALSE;
+    }
+    fx32 distance;
+    findNearestUnitMatching(unit->getFieldX(), unit->getFieldZ(), 1, unit->companionIdx,
+                            GetOpponentTeamIdxByIdx(GetUnitTeamIdx(unit)), NULL, &distance);
+    return distance < FX32_CONST(32);
 }
-#else
-asm int CUtilGame::calcUnitSprintSpeedBonus(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x14
-    mov r6, r1
-    mov r7, r0
-    mov r0, r6
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq cuss_L0
-    mov r0, r7
-    bl _ZN9CUtilGame18isAwayClearAllowedEv
-    cmp r0, #0
-    addeq sp, sp, #0x14
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-cuss_L0:
-    mov r0, r6
-    bl _Z16GetUnitPitchSideP4Unit
-    mov r1, r0
-    mov r0, r7
-    bl _ZN9CUtilGame19isTeamKeeperEnabledEi
-    cmp r0, #0
-    addeq sp, sp, #0x14
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-    ldr r1, [r6, #0x84]
-    mov r0, r6
-    ldr r4, [r1, #4]
-    ldr r5, [r1]
-    bl _Z18GetOpponentTeamIdxP4Unit
-    mov r3, r0
-    mov r0, r7
-    mov r1, r5
-    mov r2, r4
-    bl _ZN9CUtilGame26getTeamFormationPowerBonusEi
-    cmp r0, #0
-    addeq sp, sp, #0x14
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-    ldr r1, [r6, #0x84]
-    mov r0, r6
-    ldr r4, [r1, #4]
-    ldr r5, [r1]
-    bl _Z14GetUnitTeamIdxP4Unit
-    bl _Z23GetOpponentTeamIdxByIdxi
-    ldrsh r1, [r6, #0x94]
-    mov r6, #1
-    mov r8, #0
-    str r1, [sp]
-    stmib sp, {r0, r8}
-    add r12, sp, #0x10
-    mov r0, r7
-    mov r1, r5
-    mov r2, r4
-    mov r3, r6
-    str r12, [sp, #0xc]
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
-    ldr r0, [sp, #0x10]
-    cmp r0, #0x20000
-    movge r6, r8
-    mov r0, r6
-    add sp, sp, #0x14
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-}
-#endif
 
-#ifdef NONMATCHING
-u16 CUtilGame::calcUnitTurnStepAngle(Unit *unit, u16 targetAngle)
+#pragma push
+#pragma opt_rebuildconditionals off
+BOOL CUtilGame::canOutrunBallToTarget(Unit *unit, FieldPos *target)
 {
-    (void)unit; (void)targetAngle;
-    return 0;
+    if (gBall.isStopped()) {
+        return FALSE;
+    }
+    fx32 distance = calcFieldDistance(&gBall, target);
+    fx32 ballSpeed = gBall.vel.y;
+    if (distance <= 0 || ballSpeed <= 0) {
+        return FALSE;
+    }
+    int frames = distance / ballSpeed - 1;
+    if (frames <= 0) {
+        return FALSE;
+    }
+    fx32 remaining = calcFieldDistance(&gBall, target);
+    fx32 speed = calcUnitMaxMoveSpeed(unit, FALSE);
+    if (speed <= 0) {
+        return FALSE;
+    }
+    return speed * frames > remaining;
 }
-#else
-asm u16 CUtilGame::calcUnitTurnStepAngle(Unit *unit, u16 targetAngle)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    ldr r3, =gBall
-    mov r5, r0
-    ldrb r0, [r3, #0x5b]
-    mov r4, r1
-    mov r8, r2
-    tst r0, #1
-    movne r0, #1
-    moveq r0, #0
-    cmp r0, #0
-    movne r0, #0
-    ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
-    ldr r6, =gBall
-    mov r0, r5
-    mov r1, r6
-    mov r2, r8
-    bl _ZN9CUtilGame17calcFieldDistanceEPvS0_
-    ldr r1, [r6, #0x38]
-    cmp r0, #0
-    cmpgt r1, #0
-    movle r0, #0
-    ldmlefd sp!, {r4, r5, r6, r7, r8, pc}
-    bl _s32_div_f
-    sub r7, r0, #1
-    cmp r7, #0
-    movle r0, #0
-    ldmlefd sp!, {r4, r5, r6, r7, r8, pc}
-    mov r0, r5
-    mov r1, r6
-    mov r2, r8
-    bl _ZN9CUtilGame17calcFieldDistanceEPvS0_
-    mov r8, #0
-    mov r6, r0
-    mov r0, r5
-    mov r1, r4
-    mov r2, r8
-    bl _ZN9CUtilGame20calcUnitMaxMoveSpeedEP4Uniti
-    cmp r0, #0
-    movle r0, r8
-    ldmlefd sp!, {r4, r5, r6, r7, r8, pc}
-    mul r1, r0, r7
-    cmp r1, r6
-    movgt r8, #1
-    mov r0, r8
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-}
-#endif
+#pragma pop
 
 BOOL CUtilGame::isUnitDribbleBoostActive(Unit *unit)
 {

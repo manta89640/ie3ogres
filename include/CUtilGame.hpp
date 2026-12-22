@@ -326,8 +326,9 @@ public:
     int calcElementMatchupBonus(Unit *unit, Unit *opponent, int powerType);
     int calcCommandPowerFinal(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags);
     fx32 calcUnitMoveStep(Unit *unit);
-    int calcUnitSprintSpeedBonus(Unit *unit);
-    u16 calcUnitTurnStepAngle(Unit *unit, u16 targetAngle);
+    BOOL isNearAttackingGoalLine(fx32 x, fx32 z, int teamIdx);
+    BOOL shouldClearUnderPressure(Unit *unit);
+    BOOL canOutrunBallToTarget(Unit *unit, FieldPos *target);
     BOOL isUnitDribbleBoostActive(Unit *unit);
     int countTeamUnitsInRadius(fx32 x, fx32 y, fx32 radius, int teamIdx, Unit *refUnit, u32 filterFlags);
     BOOL shouldUnitChaseBall(int action);
@@ -787,7 +788,7 @@ public:
     void shiftTeamForThrowIn(int teamIdx);
     Unit *placeThrowInTaker(void);
     fx32 getSignedForwardOffset(int sideIdx, fx32 offset);
-    Unit *findNearestUnitMatching(fx32 x, fx32 y, u32 filterFlags, int skipUnitIdx, int teamIdx, int arg6, int arg7);
+    Unit *findNearestUnitMatching(fx32 x, fx32 z, u32 filterFlags, int skipUnitIdx, int teamIdx, Unit *refUnit, fx32 *outDistance);
     BOOL clampPosOutsidePenaltyArea(int sideIdx, SUnitFieldPresence *fp, FieldPos *outPos);
     fx32 getUnitOffsideLineY(Unit *unit, fx32 offset, BOOL recalc, u8 ignoreSetPieceExemption);
     void resetPassTargetState(void);

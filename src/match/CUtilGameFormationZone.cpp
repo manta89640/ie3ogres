@@ -22,7 +22,7 @@ void _ZN9CUtilGame22getSignedForwardOffsetEil(void);
 void _ZN9CUtilGame20getPossessionTeamIdxEv(void);
 void _ZN9CUtilGame15getFieldCenterYEv(void);
 void _Z16CalcMidpointFx32ll(void);
-void _ZN9CUtilGame23findNearestUnitMatchingEllmiiii(void);
+void _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl(void);
 void _ZN9CUtilGame19placeUnitBehindBallEP4Unitl(void);
 void _ZN4Unit12setDirectionEhi(void);
 void _ZN12CDistanceMap12refreshCacheEv(void);
@@ -81,7 +81,7 @@ Unit *CUtilGame::placeNearestUnitBehindBall(int teamIdx, fx32 yOffset)
 {
     fx32 ballX = gBall.pos.x;
     fx32 ballY = gBall.pos.y;
-    Unit *unit = findNearestUnitMatching(ballX, ballY, 0, -1, teamIdx, 0, 0);
+    Unit *unit = findNearestUnitMatching(ballX, ballY, 0, -1, teamIdx, NULL, NULL);
     if (unit == NULL) {
         return NULL;
     }
@@ -467,9 +467,9 @@ Unit *CUtilGame::placeThrowInTaker(void)
     fx32 ballY = gBall.pos.y;
     int possTeam = getPossessionTeamIdx();
     int skipIdx = zero - 1;
-    Unit *unit = findNearestUnitMatching(ballX, ballY, 0x10, skipIdx, possTeam, zero, zero);
+    Unit *unit = findNearestUnitMatching(ballX, ballY, 0x10, skipIdx, possTeam, NULL, NULL);
     if (unit == NULL) {
-        unit = findNearestUnitMatching(ballX, ballY, zero, skipIdx, possTeam, zero, zero);
+        unit = findNearestUnitMatching(ballX, ballY, zero, skipIdx, possTeam, NULL, NULL);
     }
     placeUnitBehindBall(unit, 0);
     if (unit != NULL) {
@@ -503,7 +503,7 @@ asm Unit *CUtilGame::placeThrowInTaker(void)
     mov r2, r10
     mov r3, #0x10
     str r8, [sp, #0xc]
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     movs r4, r0
     bne L_33AC
     stmia sp, {r6, r7, r8}
@@ -512,7 +512,7 @@ asm Unit *CUtilGame::placeThrowInTaker(void)
     mov r2, r10
     mov r3, r8
     str r8, [sp, #0xc]
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     mov r4, r0
 L_33AC:
     mov r0, r5

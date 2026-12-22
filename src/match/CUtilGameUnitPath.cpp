@@ -16,7 +16,7 @@ void _Z18ClampAngleDiffStepPttt(void);
 void _Z16IsUnitBallHolderP4Unit(void);
 void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
 void _ZN9CUtilGame19restartFieldPlayersEv(void);
-void _ZN9CUtilGame21calcUnitTurnStepAngleEP4Unitt(void);
+void _ZN9CUtilGame21canOutrunBallToTargetEP4UnitP8FieldPos(void);
 void _ZN9CUtilGame19shouldUnitChaseBallEi(void);
 void _ZN9CUtilGame21calcRemainingPathCostEP4UnitPK9SVec2Fx32(void);
 void _ZN9CUtilGame17rollCpuMoveChanceEP4Unit(void);
@@ -1298,7 +1298,7 @@ uutm_L8:
     mov r0, r10
     mov r1, r9
     mov r2, r8
-    bl _ZN9CUtilGame21calcUnitTurnStepAngleEP4Unitt
+    bl _ZN9CUtilGame21canOutrunBallToTargetEP4UnitP8FieldPos
     cmp r0, #0
     beq uutm_L9
     ldr r1, [r9, #0x84]

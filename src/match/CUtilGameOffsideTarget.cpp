@@ -63,7 +63,7 @@ void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame22getSignedForwardOffsetEil(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
 void _ZN9CUtilGame22isEventUnitFilteredOutEP4UnitmS1_PK10SBallEvent(void);
-void _ZN9CUtilGame23findNearestUnitMatchingEllmiiii(void);
+void _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl(void);
 }
 
 void CUtilGame::resetAllUnitTargets(void)
@@ -1125,7 +1125,7 @@ ftpt_L4:
     str r0, [sp, #0xc]
     mov r0, r7
     mov r3, #3
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     mov r5, r0
     bl _ZN4Unit14isActionLockedEv
     cmp r0, #0
@@ -1196,7 +1196,7 @@ epts_L0:
     str r1, [sp, #0xc]
     mov r0, r7
     ldmia r9, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     ldr r0, [sp, #0x10]
     cmp r0, #0x28000
     ble epts_L1

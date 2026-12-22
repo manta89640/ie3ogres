@@ -123,7 +123,7 @@
 .public _Z21NotifyPlayScreenEventi
 .public FX_Sqrt
 .public _Z23GetOpponentTeamIdxByIdxi
-.public _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+.public _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
 .public _ZN9CUtilGame18doesSegmentHitUnitEPK12FieldSegmentP4Uniti
 .public _ZN9CUtilGame17onLooseBallCaughtEP4Unit
 .public _Z10IsSameTeamii

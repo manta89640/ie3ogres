@@ -3245,7 +3245,7 @@ _01FFB310:
 	mov r0, r10
 	mov r1, r8
 	mov r2, r7
-	bl _ZN9CUtilGame26getTeamFormationPowerBonusEi
+	bl _ZN9CUtilGame23isNearAttackingGoalLineElli
 	cmp r0, #0
 	bne _01FFB394
 _01FFB348:
@@ -3285,7 +3285,7 @@ _01FFB394:
 	mov r1, r8
 	mov r2, r7
 	mov r3, #1
-	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+	bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
 	cmp r0, #0
 	movne r0, r4, asr #3
 	ldrne r1, [sp, #0x10]

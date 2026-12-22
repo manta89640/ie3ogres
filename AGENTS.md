@@ -282,6 +282,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - In updateFieldCamera, cache the two camera offsets before selecting the focus position.
   In setFieldScroll, test for changed coordinates before the stores with common subexpressions off.
 
+- In findNearestUnitMatching, declare the current player before the nearest player and use a
+  loop-local slot index. This preserves register allocation for the best distance and both players.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

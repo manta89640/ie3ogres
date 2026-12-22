@@ -67,7 +67,7 @@ void _ZN9CUtilGame22setTeamShootChainStateEii(void);
 void _ZN9CUtilGame22updateBallPhysicsFrameEP9BallStatellhh(void);
 void _ZN9CUtilGame23finalizeAntiShootRecordEi(void);
 void _ZN9CUtilGame23finalizeBallPhysicsStepEP9BallState(void);
-void _ZN9CUtilGame23findNearestUnitMatchingEllmiiii(void);
+void _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl(void);
 void _ZN9CUtilGame23handleBallPostCollisionEP9BallStatePlS2_h(void);
 void _ZN9CUtilGame23handleBallWallCollisionEP9BallStatePlS2_ihh(void);
 void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i(void);
@@ -1010,7 +1010,7 @@ pickup_L37:
     mov r0, r4
     mov r3, r11
     ldmia r6, {r1, r2}
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
+    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl
     mov r5, r0
     ldrb r0, [r6, #0x5c]
     ldr r6, =gBall
