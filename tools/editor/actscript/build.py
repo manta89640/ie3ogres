@@ -2,6 +2,7 @@
 """Builds a script archive (act, eve, mch, help, mr) from its text files, or unpacks one into text files.
 
   build.py compile MANIFEST PKB PKH --pack PACK_EXE [--text-pkb PKB --text-pkh PKH] [--depfile PATH]
+  build.py reformat MANIFEST    (rewrite sources after opcode renames)
   build.py unpack PKB PKH OUTDIR --pack PACK_EXE [--prefix eve --ext .eve] [--text-pkb PKB --text-pkh PKH]
                   [--name-suffix .mdjd,.mbld]
 
@@ -231,6 +232,25 @@ def unpack_archive(pkb: Path, pkh: Path, out: Path, pack_exe: Path | None, prefi
     print(f"{len(manifest_entries)} scripts written to {out}")
 
 
+def reformat_entry(path: str) -> str | None:
+    source = Path(path).read_text(encoding="utf-8")
+    data, bank = compile_script(source)
+    formatted = decompile_script(data, bank, hex_functions=not path.endswith(SOURCE_SUFFIX))
+    if compile_script(formatted) != (data, bank):
+        return f"{path}: reformatted text does not compile to the same bytes"
+    if formatted != source:
+        Path(path).write_text(formatted, encoding="utf-8")
+    return None
+
+
+def reformat_archive(manifest_path: Path):
+    """Rewrites every source with the current opcode names (comments and layout are regenerated)."""
+    manifest = read_manifest(manifest_path)
+    errors = [e for e in pool_map(reformat_entry, [str(manifest_path.parent / e["file"]) for e in manifest["entries"]]) if e]
+    if errors:
+        raise SystemExit("\n".join(errors))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -242,6 +262,8 @@ def main():
     build.add_argument("--depfile", type=Path)
     build.add_argument("--text-pkb", type=Path)
     build.add_argument("--text-pkh", type=Path)
+    reformat = sub.add_parser("reformat")
+    reformat.add_argument("manifest", type=Path)
     unpack = sub.add_parser("unpack")
     unpack.add_argument("pkb", type=Path)
     unpack.add_argument("pkh", type=Path)
@@ -255,6 +277,8 @@ def main():
     args = parser.parse_args()
     if args.command == "compile":
         compile_archive(args.manifest, args.pkb, args.pkh, args.pack, args.depfile, args.text_pkb, args.text_pkh)
+    elif args.command == "reformat":
+        reformat_archive(args.manifest)
     else:
         unpack_archive(args.pkb, args.pkh, args.out, args.pack, args.prefix, args.ext, args.text_pkb, args.text_pkh,
                        args.name_suffix)

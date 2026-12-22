@@ -46,6 +46,9 @@ to the PNG holds the cell metadata (`GXTexSizeS/T`, `GXTexFmt`, `Cells`, optiona
 only written when it differs from what the encoder infers (one cell covering the whole image, 8bpp
 when the palette has more than 16 colors). Keep the palette size and format when editing.
 
+Scripts (`files/data_iz/script/{act,eve,mch,help,mr}`, with the `evet`/`mcht` message banks) are SSD text:
+see `docs/fork/events.md`.
+
 Converted so far: `files/data_iz/model/{char,obj,pac}`, `files/data_iz/effect3d` and
 `files/data_iz/pic3d` (with `pic3d/script`).
 

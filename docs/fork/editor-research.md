@@ -83,7 +83,7 @@ About 75 opcodes are named in `actscript/opcodes.py`; 102 used opcodes are still
 0x0210c820. A guard byte (`ov16_021179BC`) says whether a 0x4xxx query needs overlay 131 or 132.
 `tools/fork/names/act_opcode_handlers.txt` maps the unnamed opcodes to their handlers.
 
-After renaming opcodes, regenerate the text files from the original archive
-(`git show 0d20db9f:files/data_iz/script/act.pkb`, and `.pkh`) with
-`python3 tools/editor/actscript/build.py unpack <act.pkb> <act.pkh> files/data_iz/script/act --pack build/tools/ie3tools/pack`.
+After renaming opcodes, rewrite the text files with
+`python3 tools/editor/actscript/build.py reformat files/data_iz/script/act/pack.json` (same for eve, mch, help, mr;
+see `docs/fork/events.md`).
 The drafted JS script editor (structured view, opcode palette, new-script dialog) was not finished.

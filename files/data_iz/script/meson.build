@@ -4,8 +4,6 @@ prebuilt_files = [
     'dgncrs.dat',
     'dgnmatch.dat',
     'dgntreasure.dat',
-    'mr.pkb',
-    'mr.pkh',
     'mrobj.pkb',
     'mrobj.pkh',
     'rpgencountf.dat',
@@ -18,7 +16,7 @@ endforeach
 
 script_build = files('../../../tools/editor/actscript/build.py')
 
-foreach name : ['act', 'help']
+foreach name : ['act', 'help', 'mr']
     nitrofs_files += custom_target(name + '_pack',
         input: name / 'pack.json',
         output: [name + '.pkb', name + '.pkh'],
