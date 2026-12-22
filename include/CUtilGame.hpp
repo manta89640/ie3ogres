@@ -287,7 +287,7 @@ public:
     BOOL comparePassCandidateScore(int sideIdx, const void *candA, const void *candB, FieldPos *ballPos);
     void getForwardPosFromBall(Unit *unit, fx32 dist, FieldPos *outPos);
     void getRandomForwardPosFromBall(Unit *unit, fx32 dist, FieldPos *outPos);
-    BOOL findThroughPassTargetPos(Unit *unit, FieldPos *outPos, u32 flags, int *outUnitIdx);
+    BOOL findThroughPassTargetPos(Unit *unit, FieldPos *outPos, FieldPos *runTarget, int *outUnitIdx);
     int evalPassTargetScore(Unit *passer, u32 flags, Unit *receiver, FieldPos *bestPos, fx32 dist, fx32 bestDist);
     BOOL calcBallInterceptPoint(Unit *unit, BallState *ball, FieldPos *outPos, BOOL arg4);
     BOOL assignBallInterceptThink(Unit *unit, BallState *ball);
@@ -299,6 +299,7 @@ public:
     void updateUnitWaypointArrival(Unit *unit);
     void updateUnitThinkMovement(Unit *unit);
     void updateUnitBallPossessionThink(Unit *unit);
+    BOOL thinkActionIdleDribble(Unit *unit);
     void assignUnitLooseBallChase(Unit *unit);
     void updateGoalkeeperThink(Unit *unit);
     void updatePkIdleUnitThink(Unit *unit);
@@ -306,8 +307,8 @@ public:
     void updateKickoffIdleUnitThink(Unit *unit);
     void updateDirectFreeKickUnitThink(Unit *unit);
     void updateFreeKickTakerThink(Unit *unit);
-    void updateCornerKickTakerThink(Unit *unit);
-    void updateGoalKickTakerThink(Unit *unit);
+    void updateThrowInTakerThink(Unit *unit);
+    void updateRestartThink(Unit *unit);
     void release(void);
     BOOL hasThinkManager(void);
     int getUnitKickAccuracy(Unit *unit);
@@ -870,7 +871,8 @@ public:
     u8 getTeamTacticsMode(int teamIdx);
     int getUnitEffectiveStat(int statType, Unit *unit);
     BOOL isMiniBattleActive(void);
-    void calcShootTargetPos(Unit *unit, u32 flags, FieldPos *outPos);
+    BOOL findOpenPassPosition(Unit *unit, FieldPos *outPos, u32 flags);
+    BOOL calcShootTargetPos(Unit *unit, u32 flags, FieldPos *outPos);
     void launchShootBall(fx32 targetX, fx32 targetY, int shootType, int zoneIdx, int arg5, int arg6, int arg7);
     int collectAvailableCommands(Unit *unit, Unit *opponent, int mode, BOOL isDefense, int *outCmds, int maxCount);
     void updateCommandEventState(Unit *unit, int cmdId);
@@ -954,7 +956,9 @@ private:
     int teamFeverTimer[2];
     fx32 passTargetPos[2];
     fx32 cachedOffsideLineY[2];
-    u8 midDataB4a1b[0x10];
+    u8 offsidePadding[4];
+    u32 teamPassFlags[2];
+    u8 rosterPadding[4];
     u16 activeRosterIds[32];
     u8 teamFeverActive[2];
     u8 teamFeverUsedCount[2];

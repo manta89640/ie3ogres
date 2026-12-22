@@ -219,7 +219,7 @@ void _ZN9CUtilGame24calcDefenderMarkPositionEP4UnitP8FieldPosS2_(void);
 void _ZN9CUtilGame24calcUnitForwardRunOffsetEP4Unit(void);
 void _ZN9CUtilGame24evalUnitDribbleDirectionEP4UnitP8FieldPos(void);
 void _ZN9CUtilGame24evalUnitElementAdvantageEP4Unit(void);
-void _ZN9CUtilGame24findThroughPassTargetPosEP4UnitP8FieldPosmPi(void);
+void _ZN9CUtilGame24findThroughPassTargetPosEP4UnitP8FieldPosS3_Pi(void);
 void _ZN9CUtilGame24getRelativeAngleToTargetEP4Unitll(void);
 void _ZN9CUtilGame24getUnitDistanceRankToPosEP4Unitllm(void);
 void _ZN9CUtilGame24isPosThreatenedByOppUnitEP8FieldPosP4Unitll(void);
@@ -7826,7 +7826,7 @@ extern "C" asm void _ZN9CUtilGame22evalUnitPressOrDribbleEP4Unit(void)
     mov r1, r4
     mov r2, r6
     str r7, [sp]
-    bl _ZN9CUtilGame24findThroughPassTargetPosEP4UnitP8FieldPosmPi
+    bl _ZN9CUtilGame24findThroughPassTargetPosEP4UnitP8FieldPosS3_Pi
     cmp r0, #0
     beq L__ZN9CUtilGame22evalUnitPressOrDribbleEP4Unit__02156EA8
     mov r0, r5
@@ -8775,9 +8775,9 @@ L__ZN9CUtilGame24isSpecialShootAnimActiveEv__02157C1C:
 #endif
 
 #ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame24thinkActionFormationMoveEP4Unit(void) {}
+extern "C" void _ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm(void) {}
 #else
-extern "C" asm void _ZN9CUtilGame24thinkActionFormationMoveEP4Unit(void)
+extern "C" asm void _ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm(void)
 {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #0x2c
@@ -8803,7 +8803,7 @@ extern "C" asm void _ZN9CUtilGame24thinkActionFormationMoveEP4Unit(void)
     movne r0, #0
     strne r0, [sp, #0x10]
     cmp r8, #0
-    beq L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157CAC
+    beq L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157CAC
     ldr r1, [sp, #0x1c]
     mov r0, r10
     sub r2, r4, #0xc000
@@ -8811,7 +8811,7 @@ extern "C" asm void _ZN9CUtilGame24thinkActionFormationMoveEP4Unit(void)
     str r4, [sp]
     bl _ZN9CUtilGame19getTeamOffsideLineYEilih
     str r0, [sp, #0x18]
-L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157CAC:
+L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157CAC:
     mov r0, r10
     mov r1, #0xa
     bl _ZN9CUtilGame16getFieldAreaRectEi
@@ -8821,7 +8821,7 @@ L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157CAC:
     bl _ZN6Random5RandBEm
     adds r0, r0, #0x18
     mov r0, r4
-    beq L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157CF4
+    beq L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157CF4
     bl _ZN6Random5RandBEm
     add r0, r0, #0x18
     mov r0, r0, lsl #0xc
@@ -8829,15 +8829,15 @@ L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157CAC:
     mov r1, r0
     mov r0, #0x3f000000
     bl _fadd
-    b L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157D0C
-L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157CF4:
+    b L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157D0C
+L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157CF4:
     bl _ZN6Random5RandBEm
     add r0, r0, #0x18
     mov r0, r0, lsl #0xc
     bl _ffltu
     mov r1, #0x3f000000
     bl _fsub
-L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157D0C:
+L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157D0C:
     bl _ffix
     mov r4, r0
     ldr r2, [r11, #8]
@@ -8870,14 +8870,14 @@ L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157D0C:
     mov r0, r0, lsl #0x18
     mov r0, r0, asr #0x18
     cmp r1, #0
-    bne L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157DA8
+    bne L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157DA8
     cmp r2, #0
     ldreq r3, [sp, #0x14]
     mov r0, #0
     sub r1, r0, #1
     str r3, [sp, #0x14]
     str r1, [sp, #0x20]
-L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157DA8:
+L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157DA8:
     tst r5, #0x20000
     ldrne r1, [sp, #0x20]
     rsbne r1, r1, #0
@@ -8891,8 +8891,8 @@ L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157DA8:
     cmp r0, r1, asr #24
     mov r0, r1, asr #0x18
     str r0, [sp, #0x24]
-    ble L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F58
-L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157DE0:
+    ble L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F58
+L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157DE0:
     ldr r0, [sp, #0x20]
     cmp r0, #0
     ldrgt r0, [sp, #0x24]
@@ -8905,33 +8905,33 @@ L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157DE0:
     cmp r0, #0
     ldr r0, [r11, #4]
     mla r6, r4, r1, r0
-    beq L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157E64
+    beq L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157E64
     mov r0, r10
     bl _ZN9CUtilGame14getBallZoneIdxEv
     mov r1, r0
     mov r0, r10
     bl _ZN9CUtilGame18isSetPieceBallZoneEi
     cmp r0, #0
-    bne L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157E64
+    bne L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157E64
     ldr r2, [sp, #0x18]
     ldr r3, [sp, #0x1c]
     mov r0, r10
     mov r1, r6
     bl _ZN9CUtilGame19isYCoordAheadOnSideElli
     cmp r0, #0
-    bne L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157E64
+    bne L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157E64
     cmp r8, #0
-    beq L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F38
+    beq L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F38
     mov r0, #3
     bl _ZN6Random5RandBEm
     cmp r0, #0
-    bne L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F38
-L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157E64:
+    bne L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F38
+L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157E64:
     ldr r0, [sp, #0x28]
     mov r5, #0
     cmp r0, #0
-    ble L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F38
-L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157E74:
+    ble L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F38
+L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157E74:
     ldr r1, [r11]
     mov r0, r9
     mla r7, r4, r5, r1
@@ -8947,7 +8947,7 @@ L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157E74:
     mov r3, r4
     bl _ZN9CUtilGame22countTeamUnitsInRadiusEllliP4Unitm
     cmp r0, #0
-    bne L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F20
+    bne L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F20
     mov r0, r9
     bl _Z14GetUnitTeamIdxP4Unit
     str r0, [sp]
@@ -8961,14 +8961,14 @@ L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157E74:
     mov r3, r4
     bl _ZN9CUtilGame22countTeamUnitsInRadiusEllliP4Unitm
     cmp r0, #0
-    bne L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F04
+    bne L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F04
     cmp r8, #0
-    beq L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F20
+    beq L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F20
     mov r0, #0x32
     bl _ZN6Random5RandBEm
     cmp r0, #0
-    bne L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F20
-L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F04:
+    bne L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F20
+L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F04:
     ldr r0, [sp, #0xc]
     add sp, sp, #0x2c
     cmp r0, #0
@@ -8976,14 +8976,14 @@ L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F04:
     strne r6, [r0, #4]
     mov r0, #1
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F20:
+L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F20:
     add r0, r5, #1
     mov r1, r0, lsl #0x18
     ldr r0, [sp, #0x28]
     mov r5, r1, asr #0x18
     cmp r0, r1, asr #24
-    bgt L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157E74
-L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F38:
+    bgt L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157E74
+L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F38:
     ldr r0, [sp, #0x24]
     add r0, r0, #1
     mov r1, r0, lsl #0x18
@@ -8991,8 +8991,8 @@ L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F38:
     cmp r0, r1, asr #24
     mov r0, r1, asr #0x18
     str r0, [sp, #0x24]
-    bgt L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157DE0
-L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157F58:
+    bgt L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157DE0
+L__ZN9CUtilGame20findOpenPassPositionEP4UnitP8FieldPosm__02157F58:
     mov r0, #0
     add sp, sp, #0x2c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}

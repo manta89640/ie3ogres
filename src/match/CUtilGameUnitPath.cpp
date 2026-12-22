@@ -19,10 +19,8 @@ void _ZN9CUtilGame19restartFieldPlayersEv(void);
 void _ZN9CUtilGame21canOutrunBallToTargetEP4UnitP8FieldPos(void);
 void _ZN9CUtilGame19shouldUnitChaseBallEi(void);
 void _ZN9CUtilGame21calcRemainingPathCostEP4UnitPK9SVec2Fx32(void);
-void _ZN9CUtilGame17rollCpuMoveChanceEP4Unit(void);
 void _ZN9CUtilGame22updateUnitActionMotionEP4Unit(void);
 void _ZN9CUtilGame21calcActionDestinationEP4UnitPK16SThinkActionDataP8FieldPos(void);
-void _ZN9CUtilGame22thinkActionIdleDribbleEP4Unit(void);
 void _ZN9CUtilGame22thinkActionAdvanceBallEP4Unit(void);
 void _ZN9CUtilGame22thinkActionPassOrShootEP4Unit(void);
 void _ZN9CUtilGame21thinkActionChaseLooseEP4Unit(void);
@@ -39,9 +37,6 @@ void _ZN9CUtilGame22thinkActionKeeperCatchEP4Unit(void);
 void _ZN9CUtilGame22thinkActionSetPiecePosEP4Unit(void);
 void _ZN9CUtilGame22thinkActionSetPieceRunEP4Unit(void);
 void _ZN9CUtilGame22thinkActionTacticsMoveEP4Unit(void);
-void _ZN9CUtilGame24thinkActionFormationMoveEP4Unit(void);
-void _Z10IsSameTeamii(void);
-void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16AngleToDirectiont(void);
 void _Z16AreUnitsSameTeamP4UnitS0_(void);
 void _Z16GetUnitPitchSideP4Unit(void);
@@ -50,14 +45,12 @@ void _Z17IsFieldPosInvalidPKv(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18InvalidateFieldPosPv(void);
 void _Z18IsAngleWithinRangettt(void);
-void _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl(void);
 void _Z20GetOpponentPitchSideP4Unit(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN15SUnitThinkState4initEi(void);
 void _ZN4Unit10getTeamIdxEv(void);
-void _ZN4Unit10isAwaySideEv(void);
 void _ZN4Unit12isFieldFlag1Ev(void);
 void _ZN4Unit12isFieldFlag2Ev(void);
 void _ZN4Unit12isFieldFlag4Ev(void);
@@ -78,7 +71,6 @@ void _ZN9CUtilGame12getDirToBallEll(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _ZN9CUtilGame15isAttackingUnitEP4Unit(void);
 void _ZN9CUtilGame15launchShootBallElliiiii(void);
-void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16hasBallTargetPosEP9BallState(void);
 void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
@@ -91,22 +83,15 @@ void _ZN9CUtilGame17calcUnitAccelStepEl(void);
 void _ZN9CUtilGame17isBallChaseActionEPK16SThinkActionData(void);
 void _ZN9CUtilGame17stepUnitAlongPathEP4UnitP8FieldPosPiS4_(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
-void _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos(void);
 void _ZN9CUtilGame18faceUnitTowardBallEP4Unit(void);
 void _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos(void);
-void _ZN9CUtilGame18setTeamLastKickPosEP4Unitll(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
-void _ZN9CUtilGame19findFreeOpponentPosEP4UnitP8FieldPosPi(void);
-void _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim(void);
 void _ZN9CUtilGame19stepUnitTowardCoordEP4UnitP8FieldPosPillll(void);
 void _ZN9CUtilGame20calcUnitMaxMoveSpeedEP4Uniti(void);
-void _ZN9CUtilGame20getPossessionTeamIdxEv(void);
 void _ZN9CUtilGame20resetUnitThinkActionEP4Uniti(void);
-void _ZN9CUtilGame21clampStepTowardTargetElllllP8FieldPos(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame21updatePkIdleUnitThinkEP4Unit(void);
 void _ZN9CUtilGame21updateUnitStrideSpeedEP4Unit(void);
-void _ZN9CUtilGame22calcBallInterceptPointEP4UnitP9BallStateP8FieldPosi(void);
 void _ZN9CUtilGame22getUnitThinkActionDataEP4Unit(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
 void _ZN9CUtilGame18isPeriodTransitionEv(void);
@@ -115,19 +100,13 @@ void _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit(void);
 void _ZN9CUtilGame23updateUnitThinkMovementEP4Unit(void);
 void _ZN9CUtilGame24assignUnitLooseBallChaseEP4Unit(void);
 void _ZN9CUtilGame24calcAcceleratedUnitSpeedEP4Unit(void);
-void _ZN9CUtilGame24findThroughPassTargetPosEP4UnitP8FieldPosmPi(void);
 void _ZN9CUtilGame24isPkKeeperGuaranteedSaveEi(void);
-void _ZN9CUtilGame24updateFreeKickTakerThinkEP4Unit(void);
-void _ZN9CUtilGame24updateGoalKickTakerThinkEP4Unit(void);
+void _ZN9CUtilGame18updateRestartThinkEP4Unit(void);
 void _ZN9CUtilGame24updateUnitSetPieceMotionEP4Unit(void);
-void _ZN9CUtilGame25findBestClearDirectionPosEP4UnitP8FieldPosil(void);
-void _ZN9CUtilGame17findSetPieceTakerEill(void);
 void _ZN9CUtilGame25isBallGroundTypeCatchableEh(void);
 void _ZN9CUtilGame25updateUnitWaypointArrivalEP4Unit(void);
 void _ZN9CUtilGame26faceUnitTowardOpponentGoalEP4Unit(void);
-void _ZN9CUtilGame26updateCornerKickTakerThinkEP4Unit(void);
 void _ZN9CUtilGame26updateKickoffIdleUnitThinkEP4Unit(void);
-void _ZN9CUtilGame29updateDirectFreeKickUnitThinkEP4Unit(void);
 }
 
 #ifdef NONMATCHING
@@ -330,77 +309,27 @@ cbip_L10:
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::assignBallInterceptThink(Unit *unit, BallState *ball)
 {
-    (void)unit; (void)ball;
-    return FALSE;
+    FieldPos point;
+    BOOL found = calcBallInterceptPoint(unit, ball, &point, TRUE);
+    if (found) {
+        if (rollCpuMoveChance(unit)) {
+            int action = 0x11;
+            if (ball->lastOwnerUnitIdx > -1 && IsSameTeam(ball->lastOwnerUnitIdx, unit->companionIdx)) {
+                action = 0x10;
+            } else if ((int)unit->thinkState->actionRepeatCount >= 8 || unit->getThinkAction() == 0x33) {
+                action = 0x33;
+            }
+            setUnitThinkTarget(unit, action, -1, &point, NULL, 0);
+        } else {
+            assignUnitLooseBallChase(unit);
+        }
+    } else {
+        resetUnitThinkAction(unit, FALSE);
+    }
+    return found;
 }
-#else
-asm BOOL CUtilGame::assignBallInterceptThink(Unit *unit, BallState *ball)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x14
-    mov r4, #1
-    add r3, sp, #0xc
-    mov r7, r0
-    mov r6, r1
-    mov r8, r2
-    str r4, [sp]
-    bl _ZN9CUtilGame22calcBallInterceptPointEP4UnitP9BallStateP8FieldPosi
-    movs r4, r0
-    mov r0, r7
-    mov r1, r6
-    beq abit_L4
-    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
-    cmp r0, #0
-    beq abit_L3
-    mov r5, #0x11
-    ldr r0, [r8, #0x4c]
-    sub r1, r5, #0x12
-    cmp r0, r1
-    ble abit_L0
-    ldrsh r1, [r6, #0x94]
-    bl _Z10IsSameTeamii
-    cmp r0, #0
-    movne r5, #0x10
-    bne abit_L2
-abit_L0:
-    ldr r0, [r6, #0x88]
-    ldrb r0, [r0, #0x89]
-    cmp r0, #8
-    bge abit_L1
-    mov r0, r6
-    bl _ZN4Unit14getThinkActionEv
-    cmp r0, #0x33
-    bne abit_L2
-abit_L1:
-    mov r5, #0x33
-abit_L2:
-    mov r12, #0
-    add r0, sp, #0xc
-    stmia sp, {r0, r12}
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    sub r3, r12, #1
-    str r12, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    b abit_L5
-abit_L3:
-    mov r0, r7
-    mov r1, r6
-    bl _ZN9CUtilGame24assignUnitLooseBallChaseEP4Unit
-    b abit_L5
-abit_L4:
-    mov r2, #0
-    bl _ZN9CUtilGame20resetUnitThinkActionEP4Uniti
-abit_L5:
-    mov r0, r4
-    add sp, sp, #0x14
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::updateUnitSetPieceMotion(Unit *unit)
@@ -1963,66 +1892,23 @@ uubp_L7:
 }
 #endif
 
-#ifdef NONMATCHING
 void CUtilGame::assignUnitLooseBallChase(Unit *unit)
 {
-    (void)unit;
+    const SThinkActionData *action = getUnitThinkActionData(unit);
+    unit->isFieldFlag20();
+    if (!UnitHasWaypoints(unit) && action->actionId == 10) {
+        setUnitThinkTarget(unit, 2, -1, NULL, NULL, 0);
+        return;
+    }
+    if (UnitHasWaypoints(unit) && action->actionId != 10) {
+        thinkActionIdleDribble(unit);
+        return;
+    }
+    unit->thinkState->actionSubState = action->actionDuration;
+    SUnitThinkState *state = unit->thinkState;
+    u8 attempts = state->actionRepeatCount;
+    state->actionRepeatCount = attempts + (attempts < 50);
 }
-#else
-asm void CUtilGame::assignUnitLooseBallChase(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, lr}
-    sub sp, sp, #0xc
-    mov r5, r1
-    mov r6, r0
-    bl _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
-    mov r4, r0
-    mov r0, r5
-    bl _ZN4Unit13isFieldFlag20Ev
-    mov r0, r5
-    bl _Z16UnitHasWaypointsPK4Unit
-    cmp r0, #0
-    ldreqsh r0, [r4]
-    cmpeq r0, #0xa
-    bne aulb_L0
-    mov r12, #0
-    str r12, [sp]
-    mov r2, #2
-    str r12, [sp, #4]
-    mov r0, r6
-    mov r1, r5
-    sub r3, r2, #3
-    str r12, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0xc
-    ldmfd sp!, {r3, r4, r5, r6, pc}
-aulb_L0:
-    mov r0, r5
-    bl _Z16UnitHasWaypointsPK4Unit
-    cmp r0, #0
-    ldrnesh r0, [r4]
-    cmpne r0, #0xa
-    beq aulb_L1
-    mov r0, r6
-    mov r1, r5
-    bl _ZN9CUtilGame22thinkActionIdleDribbleEP4Unit
-    add sp, sp, #0xc
-    ldmfd sp!, {r3, r4, r5, r6, pc}
-aulb_L1:
-    ldrb r1, [r4, #8]
-    ldr r0, [r5, #0x88]
-    mov r2, #1
-    strh r1, [r0, #0x20]
-    ldr r1, [r5, #0x88]
-    ldrb r0, [r1, #0x89]
-    cmp r0, #0x32
-    movhs r2, #0
-    add r0, r0, r2
-    strb r0, [r1, #0x89]
-    add sp, sp, #0xc
-    ldmfd sp!, {r3, r4, r5, r6, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::setUnitThinkTarget(Unit *unit, int action, int targetSlot, const FieldPos *destination, const FieldPos *aim, int minStunFrames)
@@ -2291,7 +2177,7 @@ ugkt_L2:
     mov r0, r6
     beq ugkt_L3
     mov r1, r5
-    bl _ZN9CUtilGame24updateGoalKickTakerThinkEP4Unit
+    bl _ZN9CUtilGame18updateRestartThinkEP4Unit
     add sp, sp, #0xc
     ldmfd sp!, {r4, r5, r6, r7, pc}
 ugkt_L3:
@@ -2531,469 +2417,131 @@ void CUtilGame::updateDirectFreeKickUnitThink(Unit *unit)
 }
 #pragma pop
 
-#ifdef NONMATCHING
 void CUtilGame::updateFreeKickTakerThink(Unit *unit)
 {
-    (void)unit;
+    Unit *taker = GetUnit(setPieceUnitIdx);
+    if (taker == NULL) {
+        taker = findSetPieceTaker(getPossessionTeamIdx(), gBall.pos.x, gBall.pos.y);
+        setPieceUnitIdx = (s8)taker->companionIdx;
+    }
+    if (!unit->isAwaySide()) {
+        return;
+    }
+    if (unit->companionIdx == setPieceUnitIdx) {
+        FieldPos target;
+        int receiver;
+        if (calcShootTargetPos(unit, 0, &target)) {
+            setUnitThinkTarget(unit, 0x23, -1, NULL, &target, 0);
+            return;
+        }
+        if (findFreeTeammatePos(unit, &target, &receiver, 0x27148F)) {
+            setUnitThinkTarget(unit, 0x22, receiver, NULL, &target, 0);
+            return;
+        }
+        if (findOpenPassPosition(unit, &target, 0x820000)) {
+            setUnitThinkTarget(unit, 0x22, -1, NULL, &target, 0);
+            return;
+        }
+        if (findBestClearDirectionPos(unit, &target, 15, FX32_CONST(140))) {
+            setUnitThinkTarget(unit, 0x22, receiver, NULL, &target, 0);
+        }
+    } else {
+        setUnitThinkTarget(unit, 0, -1, NULL, NULL, 0);
+    }
 }
-#else
-asm void CUtilGame::updateFreeKickTakerThink(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x18
-    mov r5, r0
-    add r0, r5, #0x300
-    ldrsb r0, [r0, #0x34]
-    mov r4, r1
-    bl _Z7GetUniti
-    cmp r0, #0
-    bne ufkt_L0
-    mov r0, r5
-    bl _ZN9CUtilGame20getPossessionTeamIdxEv
-    ldr r3, =gBall
-    mov r1, r0
-    mov r0, r5
-    ldmia r3, {r2, r3}
-    bl _ZN9CUtilGame17findSetPieceTakerEill
-    ldrsh r0, [r0, #0x94]
-    strb r0, [r5, #0x334]
-ufkt_L0:
-    mov r0, r4
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    addeq sp, sp, #0x18
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    add r0, r5, #0x300
-    ldrsh r1, [r4, #0x94]
-    ldrsb r0, [r0, #0x34]
-    cmp r1, r0
-    bne ufkt_L4
-    add r6, sp, #0x10
-    mov r7, #0
-    mov r0, r5
-    mov r1, r4
-    mov r2, r7
-    mov r3, r6
-    bl _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos
-    cmp r0, #0
-    beq ufkt_L1
-    mov r2, #0x23
-    str r7, [sp]
-    mov r0, r5
-    mov r1, r4
-    sub r3, r2, #0x24
-    stmib sp, {r6, r7}
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x18
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-ufkt_L1:
-    ldr r12, =0x0027148F
-    add r3, sp, #0xc
-    mov r0, r5
-    mov r1, r4
-    mov r2, r6
-    str r12, [sp]
-    bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
-    cmp r0, #0
-    beq ufkt_L2
-    str r7, [sp]
-    stmib sp, {r6, r7}
-    ldr r3, [sp, #0xc]
-    mov r0, r5
-    mov r1, r4
-    mov r2, #0x22
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x18
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-ufkt_L2:
-    mov r0, r5
-    mov r1, r4
-    mov r2, r6
-    mov r3, #0x820000
-    bl _ZN9CUtilGame24thinkActionFormationMoveEP4Unit
-    cmp r0, #0
-    beq ufkt_L3
-    mov r2, #0x22
-    str r7, [sp]
-    mov r0, r5
-    mov r1, r4
-    sub r3, r2, #0x23
-    stmib sp, {r6, r7}
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x18
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-ufkt_L3:
-    mov r12, #0x8c000
-    mov r0, r5
-    mov r1, r4
-    mov r2, r6
-    mov r3, #0xf
-    str r12, [sp]
-    bl _ZN9CUtilGame25findBestClearDirectionPosEP4UnitP8FieldPosil
-    cmp r0, #0
-    addeq sp, sp, #0x18
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    str r7, [sp]
-    stmib sp, {r6, r7}
-    ldr r3, [sp, #0xc]
-    mov r0, r5
-    mov r1, r4
-    mov r2, #0x22
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x18
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-ufkt_L4:
-    mov r2, #0
-    str r2, [sp]
-    str r2, [sp, #4]
-    mov r0, r5
-    mov r1, r4
-    sub r3, r2, #1
-    str r2, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x18
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
 
-#ifdef NONMATCHING
-void CUtilGame::updateCornerKickTakerThink(Unit *unit)
+#pragma push
+#pragma opt_propagation off
+void CUtilGame::updateThrowInTakerThink(Unit *unit)
 {
-    (void)unit;
+    FieldPos target;
+    int receiver = -1;
+    if (unit->isAwaySide() && IsUnitBallHolder(unit)) {
+        if (unit->getThinkAction() == 0x27) {
+            return;
+        }
+        if (!findFreeTeammatePos(unit, &target, &receiver, 0x4041F)) {
+            receiver = -1;
+            if (!findOpenPassPosition(unit, &target, 0x820080)) {
+                target.x = gFieldEnvData.fieldOrigin[0];
+                target.z = gFieldEnvData.fieldOrigin[1];
+                clampStepTowardTarget(unit->getFieldX(), unit->getFieldZ(), target.x, target.z, FX32_CONST(120), &target);
+            }
+        }
+        const FieldRect *area = getFieldAreaRect(4);
+        if (area != NULL) {
+            ClampPosToInsetRect(&target, area, 0);
+        }
+        setUnitThinkTarget(unit, 0x27, receiver, NULL, &target, FX32_CONST(8));
+    } else {
+        setUnitThinkTarget(unit, 0, -1, NULL, NULL, 0);
+    }
 }
-#else
-asm void CUtilGame::updateCornerKickTakerThink(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x18
-    mov r5, r1
-    mov r6, r0
-    mvn r7, #0
-    mov r0, r5
-    str r7, [sp, #0xc]
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq uckt_L2
-    mov r0, r5
-    bl _Z16IsUnitBallHolderP4Unit
-    cmp r0, #0
-    beq uckt_L2
-    mov r0, r5
-    bl _ZN4Unit14getThinkActionEv
-    cmp r0, #0x27
-    addeq sp, sp, #0x18
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    add r4, sp, #0x10
-    ldr r12, =0x0004041F
-    add r3, sp, #0xc
-    mov r0, r6
-    mov r1, r5
-    mov r2, r4
-    str r12, [sp]
-    bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
-    cmp r0, #0
-    bne uckt_L0
-    ldr r3, =0x00820080
-    mov r0, r6
-    mov r1, r5
-    mov r2, r4
-    str r7, [sp, #0xc]
-    bl _ZN9CUtilGame24thinkActionFormationMoveEP4Unit
-    cmp r0, #0
-    bne uckt_L0
-    ldr r1, =gFieldEnvData
-    mov r3, #0x78000
-    ldr r2, [r1, #0xd4]
-    mov r0, r6
-    str r2, [sp, #0x10]
-    ldr r12, [r1, #0xd8]
-    str r12, [sp, #0x14]
-    ldr r1, [r5, #0x84]
-    ldr r2, [r1, #4]
-    ldr r1, [r1]
-    str r12, [sp]
-    stmib sp, {r3, r4}
-    ldr r3, [sp, #0x10]
-    bl _ZN9CUtilGame21clampStepTowardTargetElllllP8FieldPos
-uckt_L0:
-    mov r0, r6
-    mov r1, #4
-    bl _ZN9CUtilGame16getFieldAreaRectEi
-    movs r1, r0
-    beq uckt_L1
-    add r0, sp, #0x10
-    mov r2, #0
-    bl _Z19ClampPosToInsetRectP8FieldPosPK9FieldRectl
-uckt_L1:
-    mov r1, #0
-    str r1, [sp]
-    add r0, sp, #0x10
-    str r0, [sp, #4]
-    mov r0, #0x8000
-    str r0, [sp, #8]
-    ldr r3, [sp, #0xc]
-    mov r0, r6
-    mov r1, r5
-    mov r2, #0x27
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x18
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-uckt_L2:
-    mov r2, #0
-    str r2, [sp]
-    str r2, [sp, #4]
-    mov r0, r6
-    mov r1, r5
-    sub r3, r2, #1
-    str r2, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x18
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
+#pragma pop
 
-#ifdef NONMATCHING
-void CUtilGame::updateGoalKickTakerThink(Unit *unit)
+void CUtilGame::updateRestartThink(Unit *unit)
 {
-    (void)unit;
+    FieldPos target;
+    int receiver;
+    FieldPos runTarget;
+    switch (getBallZoneIdx()) {
+    case 0:
+        break;
+    case 1:
+        if (unit->isAwaySide() && IsUnitBallHolder(unit)) {
+            if (unit->getThinkAction() == 0x25) {
+                return;
+            }
+            if (!findFreeOpponentPos(unit, &target, &receiver)) {
+                findFreeTeammatePos(unit, &target, &receiver, 0x10B0F);
+            }
+            setUnitThinkTarget(unit, 0x25, receiver, NULL, &target, 0);
+        } else {
+            setUnitThinkTarget(unit, 0, -1, NULL, NULL, 0);
+        }
+        break;
+    case 2:
+    case 3:
+        updateFreeKickTakerThink(unit);
+        break;
+    case 4:
+    case 8:
+        updateDirectFreeKickUnitThink(unit);
+        break;
+    case 5:
+        updateThrowInTakerThink(unit);
+        break;
+    case 6:
+        if (unit->isAwaySide() && IsUnitBallHolder(unit)) {
+            if (unit->getThinkAction() == 0x21) {
+                return;
+            }
+            if (!findFreeTeammatePos(unit, &target, &receiver, 0x4080F) &&
+                !findFreeTeammatePos(unit, &target, &receiver, 0x40B0F)) {
+                receiver = -1;
+                findBestClearDirectionPos(unit, &target, 15, FX32_CONST(140));
+            }
+            setUnitThinkTarget(unit, 0x21, receiver, NULL, &target, 0);
+        } else {
+            setUnitThinkTarget(unit, 0, -1, NULL, NULL, 0);
+        }
+        break;
+    case 7:
+        if (unit->isAwaySide() && IsUnitBallHolder(unit)) {
+            if (unit->getThinkAction() == 0x26) {
+                return;
+            }
+            if ((teamPassFlags[GetUnitTeamIdx(unit)] & 1) &&
+                findThroughPassTargetPos(unit, &target, &runTarget, &receiver)) {
+                setTeamLastKickPos(unit, runTarget.x, runTarget.z);
+                setUnitThinkTarget(unit, 0x26, receiver, NULL, &target, 0);
+            } else if (!findFreeTeammatePos(unit, &target, &receiver, 0x24000F)) {
+                findFreeTeammatePos(unit, &target, &receiver, 0x240B0F);
+            }
+            setUnitThinkTarget(unit, 0x26, receiver, NULL, &target, 0);
+        } else {
+            setUnitThinkTarget(unit, 0, -1, NULL, NULL, 0);
+        }
+        break;
+    }
 }
-#else
-asm void CUtilGame::updateGoalKickTakerThink(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    sub sp, sp, #0x20
-    mov r7, r0
-    mov r6, r1
-    add r5, sp, #0x18
-    mov r4, #0
-    bl _ZN9CUtilGame14getBallZoneIdxEv
-    cmp r0, #8
-    addls pc, pc, r0, lsl #2
-    b ugtt_L14
-ugtt_L0:
-    b ugtt_L14
-    b ugtt_L1
-    b ugtt_L4
-    b ugtt_L4
-    b ugtt_L5
-    b ugtt_L6
-    b ugtt_L7
-    b ugtt_L10
-    b ugtt_L5
-ugtt_L1:
-    mov r0, r6
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq ugtt_L3
-    mov r0, r6
-    bl _Z16IsUnitBallHolderP4Unit
-    cmp r0, #0
-    beq ugtt_L3
-    mov r0, r6
-    bl _ZN4Unit14getThinkActionEv
-    cmp r0, #0x25
-    addeq sp, sp, #0x20
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    add r9, sp, #0x14
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    mov r3, r9
-    bl _ZN9CUtilGame19findFreeOpponentPosEP4UnitP8FieldPosPi
-    cmp r0, #0
-    bne ugtt_L2
-    ldr r8, =0x00010B0F
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    mov r3, r9
-    str r8, [sp]
-    bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
-ugtt_L2:
-    stmia sp, {r4, r5}
-    str r4, [sp, #8]
-    ldr r3, [sp, #0x14]
-    mov r0, r7
-    mov r1, r6
-    mov r2, #0x25
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x20
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-ugtt_L3:
-    mov r2, #0
-    str r2, [sp]
-    str r2, [sp, #4]
-    mov r0, r7
-    mov r1, r6
-    sub r3, r2, #1
-    str r2, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x20
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-ugtt_L4:
-    mov r0, r7
-    mov r1, r6
-    bl _ZN9CUtilGame24updateFreeKickTakerThinkEP4Unit
-    add sp, sp, #0x20
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-ugtt_L5:
-    mov r0, r7
-    mov r1, r6
-    bl _ZN9CUtilGame29updateDirectFreeKickUnitThinkEP4Unit
-    add sp, sp, #0x20
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-ugtt_L6:
-    mov r0, r7
-    mov r1, r6
-    bl _ZN9CUtilGame26updateCornerKickTakerThinkEP4Unit
-    add sp, sp, #0x20
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-ugtt_L7:
-    mov r0, r6
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq ugtt_L9
-    mov r0, r6
-    bl _Z16IsUnitBallHolderP4Unit
-    cmp r0, #0
-    beq ugtt_L9
-    mov r0, r6
-    bl _ZN4Unit14getThinkActionEv
-    cmp r0, #0x21
-    addeq sp, sp, #0x20
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    add r9, sp, #0x14
-    ldr r8, =0x0004080F
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    mov r3, r9
-    str r8, [sp]
-    bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
-    cmp r0, #0
-    bne ugtt_L8
-    add r8, r8, #0x300
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    mov r3, r9
-    str r8, [sp]
-    bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
-    cmp r0, #0
-    bne ugtt_L8
-    mvn r3, #0
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    str r3, [sp, #0x14]
-    mov r5, #0x8c000
-    mov r3, #0xf
-    str r5, [sp]
-    bl _ZN9CUtilGame25findBestClearDirectionPosEP4UnitP8FieldPosil
-ugtt_L8:
-    add r0, sp, #0x18
-    str r4, [sp]
-    stmib sp, {r0, r4}
-    ldr r3, [sp, #0x14]
-    mov r0, r7
-    mov r1, r6
-    mov r2, #0x21
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x20
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-ugtt_L9:
-    mov r2, #0
-    str r2, [sp]
-    str r2, [sp, #4]
-    mov r0, r7
-    mov r1, r6
-    sub r3, r2, #1
-    str r2, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x20
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-ugtt_L10:
-    mov r0, r6
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq ugtt_L13
-    mov r0, r6
-    bl _Z16IsUnitBallHolderP4Unit
-    cmp r0, #0
-    beq ugtt_L13
-    mov r0, r6
-    bl _ZN4Unit14getThinkActionEv
-    cmp r0, #0x26
-    addeq sp, sp, #0x20
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    mov r0, r6
-    bl _Z14GetUnitTeamIdxP4Unit
-    add r0, r7, r0, lsl #2
-    ldr r0, [r0, #0x28c]
-    tst r0, #1
-    beq ugtt_L11
-    add r8, sp, #0x14
-    add r3, sp, #0xc
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    str r8, [sp]
-    bl _ZN9CUtilGame24findThroughPassTargetPosEP4UnitP8FieldPosmPi
-    cmp r0, #0
-    beq ugtt_L11
-    ldr r2, [sp, #0xc]
-    ldr r3, [sp, #0x10]
-    mov r0, r7
-    mov r1, r6
-    bl _ZN9CUtilGame18setTeamLastKickPosEP4Unitll
-    stmia sp, {r4, r5}
-    str r4, [sp, #8]
-    ldr r3, [sp, #0x14]
-    mov r0, r7
-    mov r1, r6
-    mov r2, #0x26
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    b ugtt_L12
-ugtt_L11:
-    add r8, sp, #0x14
-    ldr r9, =0x0024000F
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    mov r3, r8
-    str r9, [sp]
-    bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
-    cmp r0, #0
-    bne ugtt_L12
-    add r12, r9, #0xb00
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    mov r3, r8
-    str r12, [sp]
-    bl _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim
-ugtt_L12:
-    add r0, sp, #0x18
-    str r4, [sp]
-    stmib sp, {r0, r4}
-    ldr r3, [sp, #0x14]
-    mov r0, r7
-    mov r1, r6
-    mov r2, #0x26
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    add sp, sp, #0x20
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-ugtt_L13:
-    mov r2, #0
-    str r2, [sp]
-    str r2, [sp, #4]
-    mov r0, r7
-    mov r1, r6
-    sub r3, r2, #1
-    str r2, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-ugtt_L14:
-    add sp, sp, #0x20
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-}
-#endif

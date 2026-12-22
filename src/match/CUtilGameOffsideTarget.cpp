@@ -766,13 +766,13 @@ void CUtilGame::getRandomForwardPosFromBall(Unit *unit, fx32 dist, FieldPos *out
 }
 
 #ifdef NONMATCHING
-BOOL CUtilGame::findThroughPassTargetPos(Unit *unit, FieldPos *outPos, u32 flags, int *outUnitIdx)
+BOOL CUtilGame::findThroughPassTargetPos(Unit *unit, FieldPos *outPos, FieldPos *runTarget, int *outUnitIdx)
 {
-    (void)unit; (void)outPos; (void)flags; (void)outUnitIdx;
+    (void)unit; (void)outPos; (void)runTarget; (void)outUnitIdx;
     return FALSE;
 }
 #else
-asm BOOL CUtilGame::findThroughPassTargetPos(Unit *unit, FieldPos *outPos, u32 flags, int *outUnitIdx)
+asm BOOL CUtilGame::findThroughPassTargetPos(Unit *unit, FieldPos *outPos, FieldPos *runTarget, int *outUnitIdx)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #0x38

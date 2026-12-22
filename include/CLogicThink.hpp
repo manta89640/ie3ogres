@@ -97,8 +97,10 @@ struct SCommandInfo {
 };
 
 struct SThinkActionData {
-    u16 actionId;
-    u8 actionHeader[0x0C];
+    s16 actionId;
+    u8 actionHeader[6];
+    u8 actionDuration;
+    u8 actionParams[5];
     u8 walkSpeedScale;
     u8 sprintSpeedScale;
     u8 actionMid[0x02];

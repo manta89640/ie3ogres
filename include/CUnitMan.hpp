@@ -130,7 +130,9 @@ typedef struct SUnitThinkState {
     u8 waypointCount;
     s16 finalWaypointIdx;
     u8 lockedCmdBits;
-    u8 tail[7];
+    u8 actionRepeatCount;
+    u8 actionFlags;
+    u8 tail[5];
 
     void init(BOOL resetFlag);
 } SUnitThinkState;

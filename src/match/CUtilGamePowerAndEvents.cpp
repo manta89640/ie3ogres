@@ -751,7 +751,7 @@ int CUtilGame::calcElementMatchupBonus(Unit *unit, Unit *opponent, int powerType
     if (slot == 6) {
         return 0;
     }
-    if (unit->thinkState->tail[1] & 1) {
+    if (unit->thinkState->actionFlags & 1) {
         return 0;
     }
     if (unit->getMaxTp() == 0) {
