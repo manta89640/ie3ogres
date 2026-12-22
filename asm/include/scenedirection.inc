@@ -273,7 +273,7 @@
 .public FUN_020530e0
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public unk_0208FC20
-.public _ZN9CUtilGame16isCutsceneActiveEv
+.public _ZN9CUtilGame22isPenaltyShootoutPhaseEv
 .public _ZN9CUtilGame12getTeamScoreEi
 .public _ZN9CUtilGame14getTeamPkScoreEi
 .public _ZN9CUtilGame17updatePkTurnStateEv

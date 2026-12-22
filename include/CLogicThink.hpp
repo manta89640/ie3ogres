@@ -102,6 +102,9 @@ struct SThinkActionData {
 struct SMatchRuleConfig {
     u8 ruleData[0x0E];
     u8 matchKind;
+    u16 matchFlags;
+
+    enum { DisableEventReplay = 1 << 8 };
 };
 
 struct SCommandGrowthTable {

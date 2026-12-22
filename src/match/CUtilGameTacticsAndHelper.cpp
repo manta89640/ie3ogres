@@ -69,10 +69,10 @@ void _ZN9CUtilGame14calcApproxDistEll(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame15getPkGoalkeeperEi(void);
-void _ZN9CUtilGame15setTeamGoalFlagEih(void);
+void _ZN9CUtilGame22setTeamFeverPermissionEih(void);
 void _ZN9CUtilGame16getGoalNetDepthYEil(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
-void _ZN9CUtilGame16isCutsceneActiveEv(void);
+void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
 void _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17isMatchHudVisibleEv(void);
@@ -2178,7 +2178,7 @@ extern "C" asm void _ZN9CUtilGame22tryActivateUserTacticsEii(void)
     movne r0, r5
     ldmnefd sp!, {r4, r5, r6, pc}
     mov r0, r4
-    bl _ZN9CUtilGame16isCutsceneActiveEv
+    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
     cmp r0, #0
     movne r0, r5
     ldmnefd sp!, {r4, r5, r6, pc}
@@ -3671,9 +3671,9 @@ L__Z24ScriptCondTeamFeverCheckP18CSceneScriptThreadP12SScriptEvent__0215B3F4:
 #endif
 
 #ifdef NONMATCHING
-extern "C" void _Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent(void) {}
+extern "C" void _Z28ScriptSetTeamFeverPermissionP18CSceneScriptThreadP12SScriptEvent(void) {}
 #else
-extern "C" asm void _Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent(void)
+extern "C" asm void _Z28ScriptSetTeamFeverPermissionP18CSceneScriptThreadP12SScriptEvent(void)
 {
     stmfd sp!, {r4, r5, r6, r7, r8, lr}
     sub sp, sp, #0x80
@@ -3698,7 +3698,7 @@ extern "C" asm void _Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEv
     strb r0, [r7, #0xb]
     ldr r0, [sp, #4]
     cmp r0, #1
-    bne L__Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent__0215B498
+    bne selectOpponentFeverPermission
     bl _Z14GetUserTeamIdxv
     ldr r2, [sp]
     mov r1, r0
@@ -3707,8 +3707,8 @@ extern "C" asm void _Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEv
     moveq r5, r4
     mov r2, r5
     ldr r0, [r0]
-    b L__Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent__0215B4BC
-L__Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent__0215B498:
+    b applyTeamFeverPermission
+selectOpponentFeverPermission:
     bl _Z14GetUserTeamIdxv
     ldr r1, [sp]
     mov r3, r0
@@ -3718,8 +3718,8 @@ L__Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent__0215B498:
     ldr r0, [r0]
     mov r2, r5
     eor r1, r3, #1
-L__Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent__0215B4BC:
-    bl _ZN9CUtilGame15setTeamGoalFlagEih
+applyTeamFeverPermission:
+    bl _ZN9CUtilGame22setTeamFeverPermissionEih
     cmp r6, #0
     movne r0, #1
     strne r0, [r6]

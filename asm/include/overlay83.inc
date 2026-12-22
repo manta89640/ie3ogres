@@ -46,7 +46,7 @@
 .public _Z21IsPlayMiniBattleReadyv
 .public _ZN11AudioPlayer10stopStreamEil
 .public _ZN11AudioPlayer10stopAllBgmEl
-.public _ZN9CUtilGame16isCutsceneActiveEv
+.public _ZN9CUtilGame22isPenaltyShootoutPhaseEv
 .public _ZN9CUtilGame12endTeamFeverEi
 .public _ZN9CUtilGame17isTeamFeverActiveEi
 .public _ZN11AudioPlayer11playPrevBgmEill

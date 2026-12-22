@@ -66,7 +66,7 @@ void CUtilGame::resetPkRoundState(BOOL isRestart)
     resetPassTargetState();
     this->pkRoundTimer = 0;
     refreshAllFormationSlots();
-    if (!isCutsceneActive()) {
+    if (!isPenaltyShootoutPhase()) {
         updatePkTurnState();
     }
     rebuildThinkUnitTable();

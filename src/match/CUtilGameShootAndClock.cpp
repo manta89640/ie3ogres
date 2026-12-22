@@ -130,7 +130,7 @@ void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16getUnitPassRangeEP4Unit(void);
-void _ZN9CUtilGame16isCutsceneActiveEv(void);
+void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
 void _ZN9CUtilGame16setUnitMoveSpeedEP4Unitl(void);
 void _ZN9CUtilGame16stopUnitMovementEP4Unit(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
@@ -429,7 +429,7 @@ asm int CUtilGame::getMatchActionTimer(void)
     mov r6, r0
     ldrb r5, [r1, #0x8f]
     mov r4, #0
-    bl _ZN9CUtilGame16isCutsceneActiveEv
+    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
     cmp r0, #0
     mov r0, r6
     beq f6_L1
@@ -550,7 +550,7 @@ asm BOOL CUtilGame::hasActiveShootOrEvent(int arg1, int arg2)
     ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 f10_L0:
     mov r0, r9
-    bl _ZN9CUtilGame16isCutsceneActiveEv
+    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
     cmp r0, #0
     beq f10_L1
     mov r0, r9
@@ -939,31 +939,15 @@ f12_L17:
 }
 #endif
 
-#ifdef NONMATCHING
-void CUtilGame::clearMatchEventFlagA(void)
+BOOL CUtilGame::isEventReplayAllowed(void)
 {
+    const SMatchRuleConfig *rules = gLogicThink.getMatchRuleConfig();
+    if (isPenaltyShootoutPhase()) {
+        return FALSE;
+    }
+    return (rules->matchFlags & SMatchRuleConfig::DisableEventReplay) == 0;
+}
 
-}
-#else
-asm void CUtilGame::clearMatchEventFlagA(void)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r5, r0
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink18getMatchRuleConfigEv
-    mov r4, r0
-    mov r0, r5
-    bl _ZN9CUtilGame16isCutsceneActiveEv
-    cmp r0, #0
-    movne r0, #0
-    ldmnefd sp!, {r3, r4, r5, pc}
-    ldrh r0, [r4, #0x10]
-    tst r0, #0x100
-    moveq r0, #1
-    movne r0, #0
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
 
 BOOL CUtilGame::isMatchEventFlagASet(void)
 {
@@ -1065,33 +1049,16 @@ BOOL CUtilGame::isMatchRuleTimeLimitEnabled(void)
     return IsBattleRuleTimed(gLogicThink.getCurrentBattleInfo());
 }
 
-void CUtilGame::setTeamGoalFlag(int teamIdx, u8 val)
+void CUtilGame::setTeamFeverPermission(int teamIdx, u8 enabled)
 {
-    this->teamGoalFlags[teamIdx] = val;
+    this->teamFeverPermission[teamIdx] = enabled;
 }
 
-#ifdef NONMATCHING
-void CUtilGame::onGoalScoreUpdated(int teamIdx)
+BOOL CUtilGame::getTeamFeverPermission(int teamIdx)
 {
-    (void)teamIdx;
+    return this->thinkManager->isDefaultRuleEnabled() ? this->teamFeverPermission[teamIdx] : 0;
 }
-#else
-asm void CUtilGame::onGoalScoreUpdated(int teamIdx)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r5, r0
-    ldr r0, [r5, #0x198]
-    mov r4, r1
-    ldr r1, [r0]
-    ldr r1, [r1, #0x14]
-    blx r1
-    cmp r0, #0
-    addne r0, r5, r4
-    ldrneb r0, [r0, #0x347]
-    moveq r0, #0
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
+
 
 void CUtilGame::setMatchTimerParam(int val)
 {

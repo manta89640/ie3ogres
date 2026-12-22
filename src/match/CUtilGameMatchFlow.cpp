@@ -179,7 +179,7 @@ void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16getUnitPassRangeEP4Unit(void);
 void _ZN9CUtilGame16hasBallTargetPosEP9BallState(void);
-void _ZN9CUtilGame16isCutsceneActiveEv(void);
+void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
 void _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl(void);
 void _ZN9CUtilGame16isUnitMidfielderEP4Unit(void);
 void _ZN9CUtilGame16onShootGoalEventEP4Unit(void);
@@ -1811,7 +1811,7 @@ extern "C" asm void _ZN9CUtilGame25onSpecialCommandTriggeredEi(void)
     mov r0, r10
     mov r6, #6
     mov r7, #0xe
-    bl _ZN9CUtilGame16isCutsceneActiveEv
+    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
     cmp r0, #0
     beq L__ZN9CUtilGame25onSpecialCommandTriggeredEi__0214A2EC
     mov r0, r10
@@ -6965,7 +6965,7 @@ L__ZN9CUtilGame20findAntiShootBlockerEP4Unit__0214EC28:
 
 BOOL CUtilGame::canUseCommandInMatch(int cmdType)
 {
-    if (cmdType == 4 && this->isCutsceneActive())
+    if (cmdType == 4 && this->isPenaltyShootoutPhase())
     {
         return FALSE;
     }
@@ -7815,7 +7815,7 @@ extern "C" asm void _ZN9CUtilGame25updateShootChainExecutionEv(void)
     mov r7, r2
     str r3, [sp, #0xc]
     mov r4, #0
-    bl _ZN9CUtilGame16isCutsceneActiveEv
+    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
     cmp r0, #0
     addne sp, sp, #0x18
     ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -8058,7 +8058,7 @@ extern "C" asm void _ZN9CUtilGame19onFeverGaugeChangedEii(void)
     cmpne r6, #0
     mov r0, r9
     ldrnesb r4, [r6, #0xc]
-    bl _ZN9CUtilGame16isCutsceneActiveEv
+    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
     mov r10, #5
     mov r7, r0
     mov r0, r9

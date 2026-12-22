@@ -57,7 +57,7 @@ void _ZN9CUtilGame15getPkGoalkeeperEi(void);
 void _ZN9CUtilGame16allocShootRecordEv(void);
 void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
-void _ZN9CUtilGame16isCutsceneActiveEv(void);
+void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
 void _ZN9CUtilGame16isUnitStaminaLowEP4Unit(void);
 void _ZN9CUtilGame16onShootGoalEventEP4Unit(void);
 void _ZN9CUtilGame16onShootMissEventEP4Unit(void);
@@ -98,8 +98,8 @@ CUtilGame::CUtilGame()
     this->goalRecords = NULL;
     this->ballPhysics = NULL;
     this->thinkManager = NULL;
-    this->matchFlag374 = 0;
-    this->matchFlag375 = 0;
+    this->feverRequested = 0;
+    this->feverRequestHandled = 0;
     this->matchTimer398 = 0;
     this->goalRecords = static_cast<GoalRecord *>(gAllocator.allocate(0x400));
     this->replayEventPackets = gAllocator.allocate(0x384);
@@ -1202,7 +1202,7 @@ asm void CUtilGame::onSetPieceBallActivated(void)
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #0xc
     mov r10, r0
-    bl _ZN9CUtilGame16isCutsceneActiveEv
+    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
     cmp r0, #0
     bne ospb_L4
     mov r8, #0

@@ -102,7 +102,7 @@ void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16getUnitMoveSpeedEP4Unit(void);
 void _ZN9CUtilGame16hasBallTargetPosEP9BallState(void);
 void _ZN9CUtilGame16isAngleClockwiseEii(void);
-void _ZN9CUtilGame16isCutsceneActiveEv(void);
+void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
 void _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl(void);
 void _ZN9CUtilGame16isShootMeterFullEv(void);
 void _ZN9CUtilGame16onShootMissEventEP4Unit(void);
@@ -177,7 +177,7 @@ void _ZN9CUtilGame21hasActiveShootOrEventEii(void);
 void _ZN9CUtilGame21isBallAboveHeadHeightEl(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame17getMatchPlayStateEv(void);
-void _ZN9CUtilGame21isUnitInOwnPenaltyBoxEP4Unit(void);
+void _ZN9CUtilGame15resetFeverStateEi(void);
 void _ZN9CUtilGame21updateUnitStaminaStepEP4Unit(void);
 void _ZN9CUtilGame22calcUnitWingSupportPosEP4UnitP8FieldPosS2_i(void);
 void _ZN9CUtilGame22canUnitJoinShootBattleEP4UnitS1_(void);
@@ -270,7 +270,7 @@ extern "C" asm void _ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii(void)
     mov r4, r2
     mov r8, r3
     strb r7, [r6, #0x344]
-    bl _ZN9CUtilGame16isCutsceneActiveEv
+    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
     cmp r0, #0
     addne sp, sp, #0xc
     ldmnefd sp!, {r4, r5, r6, r7, r8, r9, pc}
@@ -697,7 +697,7 @@ L__ZN9CUtilGame26resetAllUnitDefenseTargetsEv__02150954:
     bl _ZN9CUtilGame20clearPassTargetStateEv
     mov r0, r6
     mov r1, #1
-    bl _ZN9CUtilGame21isUnitInOwnPenaltyBoxEP4Unit
+    bl _ZN9CUtilGame15resetFeverStateEi
     mov r0, r6
     bl _ZN9CUtilGame22clearAllUnitFieldFlagsEv
     ldmfd sp!, {r4, r5, r6, pc}

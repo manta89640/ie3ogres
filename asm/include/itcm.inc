@@ -29,7 +29,7 @@
 .public _ZN9CUtilGame17resetMatchRecordsEv
 .public _Z17IsFieldPosInvalidPKv
 .public _ZN9CUtilGame22clampPosInsetFromFieldEP8FieldPosl
-.public _ZN9CUtilGame16isCutsceneActiveEv
+.public _ZN9CUtilGame22isPenaltyShootoutPhaseEv
 .public _ZN9CUtilGame18recordPkKickResultEi
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN9CUtilGame22isBallBounceableGroundEi
@@ -132,7 +132,7 @@
 .public _Z19IsTeamCpuControlledi
 .public _ZN9CUtilGame25rebuildTeamTacticsCmdListEi
 .public _ZN9CUtilGame22clearSubstitutionQueueEv
-.public _ZN9CUtilGame21isUnitInOwnPenaltyBoxEP4Unit
+.public _ZN9CUtilGame15resetFeverStateEi
 .public _ZN9CUtilGame20clearPassTargetStateEv
 .public _ZN9CUtilGame19clearAllUnitTargetsEv
 .public _ZN9CUtilGame22clearAllUnitFieldFlagsEv

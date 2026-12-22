@@ -28,7 +28,7 @@ BOOL CThinkManager::isThinkDisabled(int arg1, int arg2)
     if (gUtilGame->hasActiveShootOrEvent(0, timer) || gUtilGame->hasActiveShootOrEvent(1, timer)) {
         return TRUE;
     }
-    if (gUtilGame->isCutsceneActive()) {
+    if (gUtilGame->isPenaltyShootoutPhase()) {
         return FALSE;
     }
     return timeUp;
@@ -37,7 +37,7 @@ BOOL CThinkManager::isThinkDisabled(int arg1, int arg2)
 // clang-format off
 extern "C" void _ZN9CUtilGame19getMatchActionTimerEv(void);
 extern "C" void _ZN9CUtilGame21hasActiveShootOrEventEii(void);
-extern "C" void _ZN9CUtilGame16isCutsceneActiveEv(void);
+extern "C" void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
 
 asm BOOL CThinkManager::isThinkDisabled(int arg1, int arg2)
 {
@@ -125,7 +125,7 @@ _ret_true:
     ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _check_cutscene:
     ldr r0, [r5]
-    bl _ZN9CUtilGame16isCutsceneActiveEv
+    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
     cmp r0, #0
     movne r0, r6
     moveq r0, r4

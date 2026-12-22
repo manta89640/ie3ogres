@@ -752,7 +752,7 @@
 .public FUN_ov131_02146cbc
 .public _Z24ScriptCondMatchHalfCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z25ScriptCondMatchTimerCheckP18CSceneScriptThreadP12SScriptEvent
-.public _Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent
+.public _Z28ScriptSetTeamFeverPermissionP18CSceneScriptThreadP12SScriptEvent
 .public _Z27ScriptCmdCheckTeamFormationP18CSceneScriptThreadP12SScriptEvent
 .public _Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread24scriptCondUserScoreCheckEP12SScriptEventPl
@@ -1643,7 +1643,7 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptSetBinderTeamOpenEP12SScriptEventPl
 	.word 0
-	.word _Z23ScriptCondTeamGoalCheckP18CSceneScriptThreadP12SScriptEvent
+	.word _Z28ScriptSetTeamFeverPermissionP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word _Z27ScriptCmdCheckTeamFormationP18CSceneScriptThreadP12SScriptEvent
 	.word 0

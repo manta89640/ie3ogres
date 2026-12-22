@@ -1974,7 +1974,7 @@ _02038F94:
 	b _02039094
 _02038FBC:
 	ldr r0, [r7]
-	bl _ZN9CUtilGame16isCutsceneActiveEv
+	bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
 	cmp r0, #0
 	ldr r0, [r7]
 	mov r1, r10

@@ -890,7 +890,7 @@ _0211AB18:
 _0211AB44:
 	ldr r8, _0211ACBC ; 0x02099EF0
 	ldr r0, [r8]
-	bl _ZN9CUtilGame16isCutsceneActiveEv
+	bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
 	cmp r0, #0
 	beq _0211AB7C
 	ldr r0, [r8]
@@ -905,7 +905,7 @@ _0211AB44:
 _0211AB7C:
 	ldr r0, _0211ACBC ; 0x02099EF0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame16isCutsceneActiveEv
+	bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
 	cmp r0, #0
 	beq _0211ABA0
 	ldr r0, _0211ACB4 ; =gAudioPlayer

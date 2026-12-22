@@ -263,7 +263,7 @@
 .public _ZN9CUtilGame17setMatchPlayStateEi
 .public _ZN11AudioPlayer11playPrevBgmEill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
-.public _ZN9CUtilGame16isCutsceneActiveEv
+.public _ZN9CUtilGame22isPenaltyShootoutPhaseEv
 .public _ZN4Unit16addSpCmdUseCountEthPh
 .public _ZN9CUtilGame18setTacticsUiHiddenEi
 .public _ZN9CUtilGame26applyUnitTacticsStartFlagsEi
@@ -278,9 +278,9 @@
 .public _ZN9CUtilGame17updatePkTurnStateEv
 .public _ZN9CUtilGame22isBallBounceableGroundEi
 .public _ZN8Graphics25IsAnyScreenBrightAdjustedEv
-.public _ZN9CUtilGame19resetAllFeverTimersEv
+.public _ZN9CUtilGame24shouldStartWirelessFeverEii
 .public _Z18GetOpponentTeamIdxv
-.public _ZN9CUtilGame22syncWirelessFeverStateEv
+.public _ZN9CUtilGame20shouldStartTeamFeverEi
 .public _ZN9CUtilGame18getFeverGaugeLevelEi
 .public _ZN9CUtilGame14setEventUiModeEi
 .public _ZN9CUtilGame18setEventCameraModeEi
@@ -607,7 +607,7 @@
 .public FUN_02072ac4
 .public FUN_02072a24
 .public FUN_02072adc
-.public _ZN9CUtilGame20clearMatchEventFlagAEv
+.public _ZN9CUtilGame20isEventReplayAllowedEv
 .public _ZN9CUtilGame27isMatchRuleTimeLimitEnabledEv
 .public FUN_02072b0c
 .public FUN_02072af4

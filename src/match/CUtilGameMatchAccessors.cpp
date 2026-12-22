@@ -6,6 +6,7 @@
 #include "CUnitMan.hpp"
 #include "CWirelessUtil.hpp"
 #include "GameData.hpp"
+#include "random.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 
@@ -25,12 +26,10 @@ void _Z18FindActiveUnitByNoii(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18InvalidateFieldPosPv(void);
 void _Z18IsAngleWithinRangettt(void);
-void _Z19GetTeamByWirelessIdi(void);
 void _Z20IsPointInsideGoalBoxll(void);
 void _Z23GetTeamCurrentGoalScorei(void);
 void _Z7GetUniti(void);
 void _ZN12CBallPhysics13getStepLengthEv(void);
-void _ZN13CWirelessUtil21getConnectedAidBitmapEv(void);
 void _ZN13SFieldEnvData12hasPitchWallEi(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getTeamIdxEv(void);
@@ -46,13 +45,11 @@ void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame15stepEventReplayEv(void);
 void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
-void _ZN9CUtilGame16isCutsceneActiveEv(void);
 void _ZN9CUtilGame16isUnitStaminaLowEP4Unit(void);
 void _ZN9CUtilGame16updateFieldUnitsEii(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17getMatchCalcParamEi(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
-void _ZN9CUtilGame18onGoalScoreUpdatedEi(void);
 void _ZN9CUtilGame17setGoalRecordHeadEii(void);
 void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
@@ -64,11 +61,9 @@ void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame21resetBallPhysicsStateEP9BallState(void);
 void _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState(void);
-void _ZN9CUtilGame22isEncountCheckDisabledEv(void);
 void _ZN9CUtilGame22turnAngleWithSpeedCostEiiPl(void);
 void _ZN9CUtilGame22updateBallPhysicsFrameEP9BallStatellhh(void);
 void _ZN9CUtilGame22updateMatchFeverTimersEv(void);
-void _ZN9CUtilGame24isTeamFeverTimerPositiveEi(void);
 void _ZN9CUtilGame27triggerGoalCelebrationEventEP4Uniti(void);
 }
 
@@ -1015,7 +1010,7 @@ void CUtilGame::setPkPhase(int phase)
     if (phase == 0) {
         ((u8 *)&gLogicThink)[0x87F] = 0;
     }
-    if (phase == 1 && isCutsceneActive()) {
+    if (phase == 1 && isPenaltyShootoutPhase()) {
         phase = 8;
     }
     this->ballZoneIdx = (s8)phase;
@@ -1169,12 +1164,12 @@ void CUtilGame::isTeamInOwnHalf(int delta)
 }
 #pragma optimization_level reset
 
-void CUtilGame::isUnitInOwnPenaltyBox(Unit *unit)
+void CUtilGame::resetFeverState(BOOL preserveFever)
 {
-    if (unit != NULL) {
+    if (preserveFever) {
         return;
     }
-    *((int *)((u8 *)this + 0x26C)) = 0;
+    this->cpuFeverCheckCount = 0;
     MI_CpuFill8(this->teamFeverUsedCount, 0, 2);
     MI_CpuFill8(this->teamFeverTimer, 0, 8);
     MI_CpuFill8(this->wirelessFeverUsed, 0, 4);
@@ -1182,8 +1177,8 @@ void CUtilGame::isUnitInOwnPenaltyBox(Unit *unit)
     this->wirelessFeverLimit[2] = 1;
     this->wirelessFeverLimit[1] = 1;
     this->wirelessFeverLimit[0] = 1;
-    this->matchFlag374 = 0;
-    this->matchFlag375 = 0;
+    this->feverRequested = 0;
+    this->feverRequestHandled = 0;
     this->teamFeverActive[0] = 0;
     this->teamFeverActive[1] = 0;
 }
@@ -1374,169 +1369,91 @@ asm void CUtilGame::updateTeamFeverGauge(int teamIdx)
 }
 #endif
 
-#ifdef NONMATCHING
-void CUtilGame::syncWirelessFeverState(void)
+#pragma push
+#pragma opt_rebuildconditionals off
+#pragma opt_propagation off
+BOOL CUtilGame::shouldStartTeamFever(int teamIdx)
 {
+    BOOL activate = FALSE;
+    if (isEncountCheckDisabled()) {
+        return activate;
+    }
+    if (isPenaltyShootoutPhase()) {
+        return activate;
+    }
+    if (this->teamFeverUsedCount[teamIdx] >= 1) {
+        return activate;
+    }
+    if (!this->thinkManager->isDefaultRuleEnabled()) {
+        return activate;
+    }
+    if (!getTeamFeverPermission(teamIdx)) {
+        return activate;
+    }
+    if (isTeamFeverTimerPositive(teamIdx)) {
+        return activate;
+    }
+    if (teamIdx == GetUserTeamIdx()) {
+        if (this->feverRequested) {
+            if (!this->feverRequestHandled) {
+                return TRUE;
+            }
+            return activate;
+        }
+        return activate;
+    }
 
+    u8 phase = gGameData.matchPhase;
+    u32 elapsed = gGameData.matchClockFrames;
+    if (phase == 1 && elapsed < 18000) {
+        return FALSE;
+    }
+    if (phase == 4 && elapsed > 36000) {
+        return FALSE;
+    }
+    if (++this->cpuFeverCheckCount % 100 != 0) {
+        return FALSE;
+    }
+    int chance = (gGameData.teamScores[0] - gGameData.teamScores[1]) * 4 + 2;
+    if (chance < 0) {
+        chance = 0;
+    }
+    if (chance > 12) {
+        chance = 12;
+    }
+    return (int)Random::RandB(100) < chance;
 }
-#else
-asm void CUtilGame::syncWirelessFeverState(void)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r5, r0
-    mov r6, r1
-    mov r4, #0
-    bl _ZN9CUtilGame22isEncountCheckDisabledEv
-    cmp r0, #0
-    movne r0, r4
-    ldmnefd sp!, {r4, r5, r6, pc}
-    mov r0, r5
-    bl _ZN9CUtilGame16isCutsceneActiveEv
-    cmp r0, #0
-    movne r0, r4
-    ldmnefd sp!, {r4, r5, r6, pc}
-    add r0, r5, r6
-    ldrb r0, [r0, #0x2da]
-    cmp r0, #1
-    movhs r0, r4
-    ldmhsfd sp!, {r4, r5, r6, pc}
-    ldr r0, [r5, #0x198]
-    ldr r1, [r0]
-    ldr r1, [r1, #0x14]
-    blx r1
-    cmp r0, #0
-    moveq r0, r4
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    mov r0, r5
-    mov r1, r6
-    bl _ZN9CUtilGame18onGoalScoreUpdatedEi
-    cmp r0, #0
-    moveq r0, r4
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    mov r0, r5
-    mov r1, r6
-    bl _ZN9CUtilGame24isTeamFeverTimerPositiveEi
-    cmp r0, #0
-    movne r0, r4
-    ldmnefd sp!, {r4, r5, r6, pc}
-    bl _Z14GetUserTeamIdxv
-    cmp r6, r0
-    bne swfs_L1
-    ldrb r0, [r5, #0x374]
-    cmp r0, #0
-    beq swfs_L0
-    ldrb r0, [r5, #0x375]
-    cmp r0, #0
-    moveq r0, #1
-    movne r0, r4
-    ldmfd sp!, {r4, r5, r6, pc}
-swfs_L0:
-    mov r0, r4
-    ldmfd sp!, {r4, r5, r6, pc}
-swfs_L1:
-    ldr r0, =gGameData
-    ldrb r1, [r0, #0x8f]
-    ldr r2, [r0]
-    cmp r1, #1
-    bne swfs_L2
-    ldr r0, =0x00004650
-    cmp r2, r0
-    movlo r0, r4
-    ldmlofd sp!, {r4, r5, r6, pc}
-swfs_L2:
-    cmp r1, #4
-    bne swfs_L3
-    ldr r0, =0x00008CA0
-    cmp r2, r0
-    movhi r0, #0
-    ldmhifd sp!, {r4, r5, r6, pc}
-swfs_L3:
-    ldr r1, [r5, #0x26c]
-    ldr r0, =0x51EB851F
-    add r3, r1, #1
-    umull r0, r1, r3, r0
-    mov r1, r1, lsr #5
-    mov r2, #0x64
-    umull r0, r1, r2, r1
-    subs r1, r3, r0
-    str r3, [r5, #0x26c]
-    movne r0, #0
-    ldmnefd sp!, {r4, r5, r6, pc}
-    ldr r0, =gGameData
-    ldrb r1, [r0, #0x98]
-    ldrb r0, [r0, #0x99]
-    sub r0, r1, r0
-    mov r0, r0, lsl #2
-    adds r4, r0, #2
-    movmi r4, #0
-    cmp r4, #0xc
-    mov r0, #0x64
-    movgt r4, #0xc
-    bl _ZN6Random5RandBEm
-    cmp r0, r4
-    movlt r0, #1
-    movge r0, #0
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
+#pragma pop
 
-#ifdef NONMATCHING
-void CUtilGame::resetAllFeverTimers(void)
-{
 
-}
-#else
-asm void CUtilGame::resetAllFeverTimers(void)
+BOOL CUtilGame::shouldStartWirelessFever(int teamIdx, int aid)
 {
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r6, r0
-    mov r5, r1
-    mov r4, r2
-    bl _ZN9CUtilGame22isEncountCheckDisabledEv
-    cmp r0, #0
-    movne r0, #0
-    ldmnefd sp!, {r4, r5, r6, pc}
-    mov r0, r6
-    bl _ZN9CUtilGame16isCutsceneActiveEv
-    cmp r0, #0
-    movne r0, #0
-    ldmnefd sp!, {r4, r5, r6, pc}
-    add r0, r6, r4
-    ldrb r1, [r0, #0x2dc]
-    ldrb r0, [r0, #0x2e0]
-    cmp r1, r0
-    movhs r0, #0
-    ldmhsfd sp!, {r4, r5, r6, pc}
-    mov r0, r6
-    mov r1, r5
-    bl _ZN9CUtilGame24isTeamFeverTimerPositiveEi
-    cmp r0, #0
-    movne r0, #0
-    ldmnefd sp!, {r4, r5, r6, pc}
-    bl _Z14GetUserTeamIdxv
-    cmp r5, r0
-    bne raft_L1
-    ldrb r0, [r6, #0x374]
-    cmp r0, #0
-    beq raft_L0
-    ldrb r0, [r6, #0x375]
-    cmp r0, #0
-    moveq r0, #1
-    movne r0, #0
-    ldmfd sp!, {r4, r5, r6, pc}
-raft_L0:
-    mov r0, #0
-    ldmfd sp!, {r4, r5, r6, pc}
-raft_L1:
-    mov r0, #0
-    ldmfd sp!, {r4, r5, r6, pc}
+    if (isEncountCheckDisabled()) {
+        return FALSE;
+    }
+    if (isPenaltyShootoutPhase()) {
+        return FALSE;
+    }
+    if (this->wirelessFeverUsed[aid] >= this->wirelessFeverLimit[aid]) {
+        return FALSE;
+    }
+    if (isTeamFeverTimerPositive(teamIdx)) {
+        return FALSE;
+    }
+    if (teamIdx == GetUserTeamIdx()) {
+        if (this->feverRequested) {
+            return !this->feverRequestHandled;
+        }
+        return FALSE;
+    }
+    return FALSE;
 }
-#endif
 
-BOOL CUtilGame::isCutsceneActive(void)
+
+BOOL CUtilGame::isPenaltyShootoutPhase(void)
 {
-    BOOL isCutscene = (gGameData.matchPhase == 13 || gGameData.matchPhase == 12);
-    return isCutscene ? TRUE : FALSE;
+    BOOL inShootout = (gGameData.matchPhase == 13 || gGameData.matchPhase == 12);
+    return inShootout ? TRUE : FALSE;
 }
 
 BOOL CUtilGame::isTeamFeverTimerPositive(int teamIdx)
@@ -1598,8 +1515,8 @@ BOOL CUtilGame::startTeamFever(int teamIdx)
         return FALSE;
     }
     if (teamIdx == GetUserTeamIdx()) {
-        if (this->matchFlag374 != 0) {
-            this->matchFlag375 = 1;
+        if (this->feverRequested != 0) {
+            this->feverRequestHandled = TRUE;
         }
     }
     this->teamFeverUsedCount[teamIdx]++;
@@ -1607,67 +1524,34 @@ BOOL CUtilGame::startTeamFever(int teamIdx)
     return TRUE;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma optimization_level 2
 BOOL CUtilGame::startWirelessTeamFever(int teamIdx, int aid)
 {
-    (void)teamIdx; (void)aid;
-    return FALSE;
+    if (this->wirelessFeverUsed[aid] >= this->wirelessFeverLimit[aid]) {
+        return FALSE;
+    }
+    if (teamIdx == GetUserTeamIdx() && this->feverRequested) {
+        this->feverRequestHandled = TRUE;
+    }
+    u16 connected = gWirelessUtil.getConnectedAidBitmap();
+    for (int player = 0; player < 4; player++) {
+        if ((connected & (1 << player)) && teamIdx == GetTeamByWirelessId(player)) {
+            this->wirelessFeverUsed[player]++;
+        }
+    }
+    this->teamFeverTimer[teamIdx] = this->feverMaxFrames;
+    return TRUE;
 }
-#else
-asm BOOL CUtilGame::startWirelessTeamFever(int teamIdx, int aid)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    mov r9, r0
-    add r0, r9, r2
-    ldrb r2, [r0, #0x2dc]
-    ldrb r0, [r0, #0x2e0]
-    mov r8, r1
-    cmp r2, r0
-    movhs r0, #0
-    ldmhsfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    bl _Z14GetUserTeamIdxv
-    cmp r8, r0
-    bne swtf_L0
-    ldrb r0, [r9, #0x374]
-    cmp r0, #0
-    movne r0, #1
-    strneb r0, [r9, #0x375]
-swtf_L0:
-    ldr r0, =gWirelessUtil
-    bl _ZN13CWirelessUtil21getConnectedAidBitmapEv
-    mov r6, r0
-    mov r7, #0
-    add r4, r9, #0x2dc
-    mov r5, #1
-    b swtf_L3
-swtf_L1:
-    tst r6, r5, lsl r7
-    beq swtf_L2
-    mov r0, r7
-    bl _Z19GetTeamByWirelessIdi
-    cmp r8, r0
-    ldreqb r0, [r4, r7]
-    addeq r0, r0, #1
-    streqb r0, [r4, r7]
-swtf_L2:
-    add r7, r7, #1
-swtf_L3:
-    cmp r7, #4
-    blt swtf_L1
-    ldr r1, [r9, #4]
-    add r0, r9, r8, lsl #2
-    str r1, [r0, #0x270]
-    mov r0, #1
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-}
-#endif
+#pragma pop
+
 
 void CUtilGame::endTeamFever(int teamIdx)
 {
     if (teamIdx == GetUserTeamIdx()) {
-        if (this->matchFlag374 != 0) {
-            this->matchFlag374 = 0;
-            this->matchFlag375 = 0;
+        if (this->feverRequested != 0) {
+            this->feverRequested = 0;
+            this->feverRequestHandled = 0;
         }
     }
     this->teamFeverTimer[teamIdx] = 0;

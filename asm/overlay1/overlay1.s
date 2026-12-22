@@ -4386,24 +4386,24 @@ _020C0794: ; jump table
 	b _020C08F0 ; case 2
 	b _020C08F0 ; case 3
 	b _020C08F0 ; case 4
-	b _020C07E8 ; case 5
+	b checkEventReplay ; case 5
 	b _020C09C0 ; case 6
 	b _020C09C0 ; case 7
 	b _020C09C0 ; case 8
 	b _020C09C0 ; case 9
-	b _020C07E8 ; case 10
+	b checkEventReplay ; case 10
 	b _020C09C0 ; case 11
 	b _020C09C0 ; case 12
 	b _020C09C0 ; case 13
 	b _020C08F0 ; case 14
-	b _020C07E8 ; case 15
-	b _020C07E8 ; case 16
-	b _020C07E8 ; case 17
+	b checkEventReplay ; case 15
+	b checkEventReplay ; case 16
+	b checkEventReplay ; case 17
 	b _020C0950 ; case 18
 	b _020C0954 ; case 19
 	b _020C0958 ; case 20
-_020C07E8:
-	bl FUN_ov1_020db2c0
+checkEventReplay:
+	bl IsMatchEventReplayAllowed
 	cmp r0, #0
 	beq _020C0804
 	mov r0, r6
@@ -4484,7 +4484,7 @@ _020C08F0:
 	bl FUN_ov1_020c10a4
 _020C090C:
 	ldr r0, [r7]
-	bl _ZN9CUtilGame16isCutsceneActiveEv
+	bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
 	cmp r0, #0
 	bne _020C0A68
 	ldr r0, [r7]
@@ -5247,7 +5247,7 @@ FUN_ov1_020c1304: ; 0x020C1304
 	and r2, r1, #0xff
 	ldr r0, [r8]
 	mov r1, r9
-	bl _ZN9CUtilGame19resetAllFeverTimersEv
+	bl _ZN9CUtilGame24shouldStartWirelessFeverEii
 	cmp r0, #0
 	beq _020C13B8
 	mov r0, r6
@@ -5269,7 +5269,7 @@ _020C13B8:
 	bl _Z18GetOpponentTeamIdxv
 	mov r1, r0
 	ldr r0, [r8]
-	bl _ZN9CUtilGame22syncWirelessFeverStateEv
+	bl _ZN9CUtilGame20shouldStartTeamFeverEi
 	cmp r0, #0
 	beq _020C1410
 	bl _Z18GetOpponentTeamIdxv
@@ -5287,7 +5287,7 @@ _020C1410:
 _020C1418:
 	ldr r0, [r8]
 	mov r1, r5
-	bl _ZN9CUtilGame22syncWirelessFeverStateEv
+	bl _ZN9CUtilGame20shouldStartTeamFeverEi
 	cmp r0, #0
 	beq _020C1460
 	ldr r0, [r6, #8]
@@ -5308,7 +5308,7 @@ _020C1454:
 _020C1460:
 	ldr r0, [r8]
 	mov r1, r4
-	bl _ZN9CUtilGame22syncWirelessFeverStateEv
+	bl _ZN9CUtilGame20shouldStartTeamFeverEi
 	cmp r0, #0
 	beq _020C14C8
 	mov r0, r4
@@ -35411,15 +35411,15 @@ _020DB2B8: .word gLogicThink
 _020DB2BC: .word FUN_02072adc
 	arm_func_end _Z21IsPlayMiniBattleReadyv
 
-	arm_func_start FUN_ov1_020db2c0
-FUN_ov1_020db2c0: ; 0x020DB2C0
-	ldr r0, _020DB2D0 ; 0x02099EF0
-	ldr r12, _020DB2D4 ; =_ZN9CUtilGame20clearMatchEventFlagAEv
+	arm_func_start IsMatchEventReplayAllowed
+IsMatchEventReplayAllowed: ; 0x020DB2C0
+	ldr r0, eventReplayUtilGame ; 0x02099EF0
+	ldr r12, eventReplayAllowedMethod ; =_ZN9CUtilGame20isEventReplayAllowedEv
 	ldr r0, [r0]
 	bx r12
-_020DB2D0: .word gUtilGame
-_020DB2D4: .word _ZN9CUtilGame20clearMatchEventFlagAEv
-	arm_func_end FUN_ov1_020db2c0
+eventReplayUtilGame: .word gUtilGame
+eventReplayAllowedMethod: .word _ZN9CUtilGame20isEventReplayAllowedEv
+	arm_func_end IsMatchEventReplayAllowed
 
 	arm_func_start FUN_ov1_020db2d8
 FUN_ov1_020db2d8: ; 0x020DB2D8

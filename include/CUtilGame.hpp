@@ -339,7 +339,7 @@ public:
     FieldPos *getUnitTeamBasePosPtr(Unit *unit);
     BOOL isUnitEligibleForClear(Unit *unit);
     void isTeamInOwnHalf(int teamIdx);
-    void isUnitInOwnPenaltyBox(Unit *unit);
+    void resetFeverState(BOOL preserveFever);
     void setFieldScrollBounds(int minX, int maxX, int minY, int maxY);
     fx32 calcSegmentPointCross(const fx32 *seg, const FieldPos *pt);
     void resetMatchClockFrozen(void);
@@ -385,8 +385,8 @@ public:
     s8 getTeamTacticsSlot(int teamIdx);
     void updateMatchFeverTimers(void);
     void updateTeamFeverGauge(int teamIdx);
-    void syncWirelessFeverState(void);
-    void resetAllFeverTimers(void);
+    BOOL shouldStartTeamFever(int teamIdx);
+    BOOL shouldStartWirelessFever(int teamIdx, int aid);
     BOOL isTeamFeverTimerPositive(int teamIdx);
     int getTeamFeverRemainingFrames(int teamIdx);
     void setTeamFeverLevel(int teamIdx, int level);
@@ -423,7 +423,7 @@ public:
     BOOL hasMetGoalLeadCondition(int teamIndex);
     void checkMatchEventTriggersA(void);
     void checkMatchEventTriggersB(void);
-    void clearMatchEventFlagA(void);
+    BOOL isEventReplayAllowed(void);
     BOOL isMatchEventFlagASet(void);
     u16 calcMoneyPenalty(int teamLevel, BOOL halve);
     u16 calcFriendshipPointPenalty(int teamLevel, BOOL halve);
@@ -434,7 +434,8 @@ public:
     BOOL hasTeamMatchFlags(int teamIdx, u16 mask);
     int getActiveGoalSideMode(void);
     BOOL isMatchRuleTimeLimitEnabled(void);
-    void setTeamGoalFlag(int teamIdx, u8 val);
+    BOOL getTeamFeverPermission(int teamIdx);
+    void setTeamFeverPermission(int teamIdx, u8 enabled);
     void setMatchTimerParam(int val);
     BOOL copyTeamFormationOrder(int teamIdx, u8 *outBuf, int maxLen);
     void setTeamTacticsMode(int teamIdx, int mode);
@@ -470,7 +471,6 @@ public:
     void updateMatchCameraOffsetB(void);
     void updateMatchCameraOffsetC(s32 *x, s32 *y, int mode);
     void updateBallCameraCenterOffset(void);
-    void onGoalScoreUpdated(int teamIdx);
     void onShootMissEvent(Unit *unit);
     void onShootGoalEvent(Unit *unit);
     BOOL canUnitInterceptPassNow(Unit *unit);
@@ -561,7 +561,7 @@ public:
     AntiShootRecord *getCurrentAntiShootRecord(void);
     AntiShootRecord *getAntiShootRecordBefore(int count);
     BOOL hasElementAdvantage(int element, int opponentElement);
-    BOOL isCutsceneActive(void);
+    BOOL isPenaltyShootoutPhase(void);
     int getMatchActionTimer(void);
     BOOL hasActiveShootOrEvent(int teamIdx, int timer);
     void setEventCameraMode(BOOL enabled);
@@ -909,7 +909,7 @@ private:
     };
     u8 *cmdEventStates;
     SUnitTacticsBackup unitTacticsBackup[22];
-    u8 midDataB4a1a[0x04];
+    u32 cpuFeverCheckCount;
     int teamFeverTimer[2];
     fx32 passTargetPos[2];
     fx32 cachedOffsideLineY[2];
@@ -948,7 +948,7 @@ private:
     u8 midDataB5a3a2[0x01];
     u8 dribbleStep;
     u8 dribbleBlockedFlag;
-    u8 teamGoalFlags[2];
+    u8 teamFeverPermission[2];
     u8 teamStrategyFlags[2][6];
     u8 midDataB5a3b2[0x0D];
     u8 pkKickerCount;
@@ -959,8 +959,8 @@ private:
     u8 midDataC[0x05];
     u8 ballControlFlag;
     u8 tailDataA1[0x06];
-    u8 matchFlag374;
-    u8 matchFlag375;
+    u8 feverRequested;
+    u8 feverRequestHandled;
     u8 eventCameraFlag;
     u8 tailDataA2a0;
     int matchHudActive;

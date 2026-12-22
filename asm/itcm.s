@@ -380,7 +380,7 @@ _01FF8A3C:
 	mov r0, r4
 	bl _ZN9CUtilGame15setPkActiveTeamEi
 	mov r0, r4
-	bl _ZN9CUtilGame16isCutsceneActiveEv
+	bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
 	cmp r0, #0
 	beq _01FF8ABC
 	mov r0, r4
@@ -2581,7 +2581,7 @@ _01FFA9C0:
 	bl _ZN9CUtilGame23resetSetPieceTimerStateEv
 	mov r0, r4
 	mov r1, r7
-	bl _ZN9CUtilGame21isUnitInOwnPenaltyBoxEP4Unit
+	bl _ZN9CUtilGame15resetFeverStateEi
 	mov r0, r4
 	bl _ZN9CUtilGame20clearPassTargetStateEv
 	mov r0, r4

@@ -81,7 +81,7 @@ void _ZN9CUtilGame15launchShootBallElliiiii(void);
 void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16hasBallTargetPosEP9BallState(void);
-void _ZN9CUtilGame16isCutsceneActiveEv(void);
+void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
 void _ZN9CUtilGame16isUnitStaminaLowEP4Unit(void);
 void _ZN9CUtilGame16setUnitMoveSpeedEP4Unitl(void);
 void _ZN9CUtilGame16stopUnitMovementEP4Unit(void);
@@ -2295,7 +2295,7 @@ ugkt_L2:
     add sp, sp, #0xc
     ldmfd sp!, {r4, r5, r6, r7, pc}
 ugkt_L3:
-    bl _ZN9CUtilGame16isCutsceneActiveEv
+    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
     cmp r0, #0
     beq ugkt_L4
     mov r0, r6
