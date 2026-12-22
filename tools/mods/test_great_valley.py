@@ -1,9 +1,12 @@
 """Check the installed Great Valley data and packed files after make mod."""
 import struct
+import zlib
 
-from great_valley import DATA, LEARN, MANUALS, ROOT, TEAM, UNITS, WEAR, GameData, ieutil, table
+from great_valley import (DATA, LEARN, MANUALS, ROOT, SPRITE_SET, TEAM, UNITS, WEAR,
+                          GameData, ieutil, sprite_palette, table)
 from great_valley_story import EVENTS, KINGDOM, PARTICIPANTS, call, expr, functions, story, ssd, text
 from record_great_valley import jobs
+from actscript.build import load_compression
 
 
 def check_players(game):
@@ -68,9 +71,55 @@ def check_scripts(players):
     assert grants == 13
 
 
+def check_sprites(game):
+    def archive(name):
+        path = DATA / 'spr/char' / name
+        payload = path.with_suffix('.pkb').read_bytes()
+        rows = list(struct.iter_unpack('<4I', path.with_suffix('.pkh').read_bytes()))
+        keys = [row[0] for row in rows]
+        assert keys == sorted(set(keys))
+        return {key: payload[offset:offset+size] for key, offset, size, _ in rows}
+
+    bodies = archive('pcb')
+    lz_uncompress = load_compression().lz_uncompress
+    palettes = archive('ppb')
+
+    def body(code):
+        key = zlib.crc32(f'pcb{code:08}.pac_'.encode())
+        return lz_uncompress(bodies[key])
+
+    def palette(code):
+        key = zlib.crc32(f'ppb{code:04}.plt'.encode())
+        return struct.unpack('<16H', palettes[key])
+
+    def silhouette(tiles):
+        return [(bool(pair & 15), bool(pair >> 4)) for pair in tiles]
+
+    kits = game.doc('wearset.json')['entries'][WEAR:WEAR+4]
+    assert [row['param4'] for row in kits] == [1, 24, 1, 24]
+    for variant, row in enumerate(kits, 1):
+        assert row['param5'] == SPRITE_SET
+        assert row['param6'] == 5100 + variant
+        colors = palette(row['param6'])
+        assert colors[2:13] == sprite_palette(row['param6'])
+        assert colors[:2] == palette(variant)[:2] and colors[13:] == palette(variant)[13:]
+
+    for row in kits[:2]:
+        for size in (0, 1):
+            for mode in (0, 50):
+                code = size * 10000 + row['param4'] * 100 + mode
+                stock = body(code)
+                edited = body(SPRITE_SET * 1000000 + code)
+                offset, length = struct.unpack_from('<II', stock, 12)
+                end = offset + length
+                assert edited[:offset] == stock[:offset] and edited[end:] == stock[end:], code
+                assert edited != stock, code
+                assert silhouette(edited[offset:end]) == silhouette(stock[offset:end]), code
+
+
 def check_build(game):
     built = ROOT/'build/files/data_iz'
-    for path in ('script/eve', 'script/mch', 'face2d/ppu', 'spr/char/ppb'):
+    for path in ('script/eve', 'script/mch', 'face2d/ppu', 'spr/char/ppb', 'spr/char/pcb'):
         for ext in ('.pkb', '.pkh'):
             assert (built/(path+ext)).read_bytes() == (DATA/(path+ext)).read_bytes(), path
     for name in ('games', 'unitstat', 'unitbase', 'wearset', 'clbonus', 'item'):
@@ -95,6 +144,7 @@ if __name__ == '__main__':
     game = GameData()
     check_scripts(check_players(game))
     check_items(game)
+    check_sprites(game)
     check_build(game)
     assert len(list(jobs())) == 36
     print('Great Valley checks passed')

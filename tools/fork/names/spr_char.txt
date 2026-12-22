@@ -261,6 +261,14 @@ pcb00019950.pac_
 pcb01005150.pac_
 pcb01005250.pac_
 pcb01015250.pac_
+pcb02000100.pac_
+pcb02000150.pac_
+pcb02002400.pac_
+pcb02002450.pac_
+pcb02010100.pac_
+pcb02010150.pac_
+pcb02012400.pac_
+pcb02012450.pac_
 pch00000100.pac_
 pch00000150.pac_
 pch00000200.pac_
@@ -2513,6 +2521,10 @@ ppb1193.PLT
 ppb1194.PLT
 ppb1201.PLT
 ppb1301.PLT
+ppb5101.PLT
+ppb5102.PLT
+ppb5103.PLT
+ppb5104.PLT
 ppb9000.PLT
 pph0001.PLT
 pph0002.PLT

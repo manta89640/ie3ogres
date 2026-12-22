@@ -1,9 +1,9 @@
-"""Install the saved Great Valley kit and squad on the custom-moves branch."""
+"""Install the saved Great Valley kit and squad, or sync mini-sprite palettes with --sprites."""
 import copy
-import json
 import shutil
 import struct
 import sys
+import zlib
 from pathlib import Path
 
 from skip_prologue import ROOT
@@ -12,6 +12,7 @@ from gamedata import GameData, ieutil, table
 DATA = ROOT / 'files/data_iz'
 TEAM = 668
 WEAR = 561
+SPRITE_SET = 2
 UNITS = (3754, 3784, 485, 2570, 504, 358, 3749, 3802, 3713, 460, 3844,
          3898, 3769, 3798, 3741, 3909, 686, 954)
 LEARN = (
@@ -101,29 +102,50 @@ def away_texture(home, keeper):
     return data
 
 
-def install_overworld():
-    import zlib
+def sprite_palette(code):
+    from nitro import nsbtx
+
+    data = (DATA / f'model/char/ptb/ptb{code:06}.nsbtx').read_bytes()
+    kit = nsbtx.read_tex0(data, nsbtx.find_tex0(data))
+
+    def palette(name):
+        offset = kit['palData'] + kit['palettes'][name + '_pl']
+        return struct.unpack_from('<16H', data, offset)
+
+    shirt = palette('uni00')
+    shorts = palette('pants00')
+    socks = palette('socks00')
+    if code in (5101, 5103):
+        boots = (0x1cc4, 0x3927)
+        return (*boots, socks[3], socks[5], shirt[0], shorts[9], shorts[14],
+                shirt[10], shirt[15], shirt[4], shirt[0])
+
+    gloves = palette('uni01')
+    return (socks[6], gloves[0], shirt[7], gloves[6], gloves[7], shorts[3],
+            shorts[14], shirt[1], shirt[4], shirt[10], shirt[15])
+
+
+def sync_sprite_palettes():
     path = DATA / 'spr/char'
     header = path / 'ppb.pkh'
     payload = path / 'ppb.pkb'
-    records = {row[0]:row for row in struct.iter_unpack('<4I',header.read_bytes())}
-    data = bytearray(payload.read_bytes())
-    ramps = (
-        '10614a 238b6a 102931 295262 e6b462 10524a 20836a 10524a 20836a b4ac9c eee6d5',
-        '733139 b45a4a 102931 295262 e6b462 182939 314a5a 182939 314a5a 944138 cd634a',
-        '9fa496 eee6d5 102931 295262 deaa52 104841 19755f b4b7aa f6eede 104841 19755f',
-        '3c496a 8196ad 102931 295262 e6b462 182939 314a5a 182939 314a5a 506281 94abc0',
-    )
-    for i, ramp in enumerate(ramps,1):
-        key = zlib.crc32(f'ppb{5100+i:04}.plt'.encode())
-        original = records[zlib.crc32(f'ppb{i:04}.plt'.encode())][1]
+    records = {row[0]: row for row in struct.iter_unpack('<4I', header.read_bytes())}
+    original = payload.read_bytes()
+    data = bytearray(original)
+    for code in range(5101, 5105):
+        key = zlib.crc32(f'ppb{code:04}.plt'.encode())
         if key not in records:
-            records[key] = (key,len(data),32,0)
-            data.extend(data[original:original+32])
-        offset = records[key][1]
-        data[offset+4:offset+26] = colors(ramp)
-    payload.write_bytes(data)
-    header.write_bytes(b''.join(struct.pack('<4I',*records[key]) for key in sorted(records)))
+            template = zlib.crc32(f'ppb{code - 5100:04}.plt'.encode())
+            offset = records[template][1]
+            records[key] = (key, len(data), 32, 0)
+            data.extend(original[offset:offset + 32])
+        _, offset, size, _ = records[key]
+        assert size == 32
+        struct.pack_into('<11H', data, offset + 4, *sprite_palette(code))
+    if data != original:
+        payload.write_bytes(data)
+    if len(data) != len(original):
+        header.write_bytes(b''.join(struct.pack('<4I', *records[key]) for key in sorted(records)))
 
 
 def install_kit(game, assets):
@@ -159,8 +181,9 @@ def install_kit(game, assets):
                 assert before in contents
                 manifest.write_text(contents.replace(before, '        {"code": %d, "file": "%s"},\n' % (key,path.name) + before))
     for variant in range(1, 5):
-        new_wear.append(dict(wear[variant], teamNo=51, palette=5100+variant, param6=5100+variant))
-    install_overworld()
+        new_wear.append(dict(wear[variant], teamNo=51, palette=5100+variant, param6=5100+variant,
+                             param4=1 if variant % 2 else 24, param5=SPRITE_SET))
+    sync_sprite_palettes()
     wear[WEAR:] = new_wear
     game.save_simple('wearset.json', wear)
     body = b''.join(palettes[key][0] for key in sorted(palettes))
@@ -230,6 +253,9 @@ def items(game):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--sprites']:
+        sync_sprite_palettes()
+        sys.exit(0)
     game = GameData()
     install_kit(game, Path(sys.argv[1]))
     squad(game)
