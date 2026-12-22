@@ -1325,7 +1325,7 @@ FUN_ov80_0211b0e0: ; 0x0211B0E0
 	mov r8, r0
 	ldr r0, _0211B238 ; =gLogicThink
 	mov r1, r11
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r9, r0
 _0211B114:
 	mov r0, r11
@@ -1670,12 +1670,12 @@ _0211B5AC:
 	ldr r1, [r6, #0x4d4]
 	mov r0, r7
 	add r1, r1, r2
-	bl FUN_02074538
+	bl _ZN11CLogicThink8SetMoneyEP12st_save_useri
 	ldr r2, [r5, #0x7c]
 	ldr r1, [r6, #0x4d8]
 	mov r0, r7
 	add r1, r1, r2
-	bl FUN_020744f0
+	bl _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 	bl FUN_ov1_020db304
 	cmp r0, #0
 	beq _0211B60C
@@ -6588,12 +6588,12 @@ _0211FA80:
 	ldr r1, [r5, #0x4d4]
 	mov r0, r7
 	add r1, r1, r2
-	bl FUN_02074538
+	bl _ZN11CLogicThink8SetMoneyEP12st_save_useri
 	ldr r2, [r6, #0x50]
 	ldr r1, [r5, #0x4d8]
 	mov r0, r7
 	add r1, r1, r2
-	bl FUN_020744f0
+	bl _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 	bl FUN_ov1_020db304
 	cmp r0, #0
 	beq _0211FAE0

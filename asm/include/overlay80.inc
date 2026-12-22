@@ -63,13 +63,13 @@
 .public FUN_0204df64
 .public FUN_0204dfb8
 .public _ZN11CLogicThink13getTeamRosterEi
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public FUN_02050244
 .public _ZN11STeamRoster9getUnitNoEi
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN11CLogicThink7addItemEii
-.public FUN_02074538
-.public FUN_020744f0
+.public _ZN11CLogicThink8SetMoneyEP12st_save_useri
+.public _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 .public FUN_ov1_020db304
 .public _ZN11AudioPlayer10stopStreamEil
 .public _ZN11AudioPlayer10stopAllBgmEl

@@ -954,7 +954,7 @@ _0211ABF8:
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r0, _0211B240 ; =gLogicThink
 	mov r1, r8
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r1, r8
 	mov r7, r0
 	bl FUN_02050244
@@ -1308,7 +1308,7 @@ _0211B158:
 	bne _0211B1C8
 	ldr r0, _0211B240 ; =gLogicThink
 	mov r1, r8
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	cmp r0, #0
 	beq _0211B1A8
 	bl FUN_0204fe90

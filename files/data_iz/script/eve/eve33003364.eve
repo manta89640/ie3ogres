@@ -88,7 +88,7 @@ function 9, 0x2008 {
     set &G58, 0
     set &G45, 0
     set &G36, 1
-    op_4048 op_40ca(10)
+    unload_event op_40ca(10)
 }
 function 10, 0x2009, 13, 14, 15 {
     set &G10, 6
@@ -214,7 +214,7 @@ function 24, 0x1014
 guard eq(op_4015(), G15), eq(op_405f(), 5), not(and(G58, 4)) {
     op_200d
     if first_choice_selected() {
-        if le(60, op_4096()) {
+        if le(60, team_average_level()) {
             op_200f
             op_200c
             op_4058 4

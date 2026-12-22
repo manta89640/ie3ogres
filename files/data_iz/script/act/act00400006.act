@@ -242,7 +242,7 @@ function 1, 4097 {
             op_40fd 1, 0, -50, 2
         }
         at_frame 250 {
-            advance_set_piece_kick 4 &
+            apply_command_costs 4 &
             op_406b L1, 70, 1
         }
         at_frame 290 {

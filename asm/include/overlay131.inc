@@ -6,7 +6,7 @@
 .public _ZN11CLogicThink11getItemDataEi
 .public FUN_ov16_020edeb4
 .public _ZN11CLogicThink8getMoneyEv
-.public FUN_02074538
+.public _ZN11CLogicThink8SetMoneyEP12st_save_useri
 .public FUN_ov16_020eef64
 .public gLogicThink
 .public unk_020A0700
@@ -172,7 +172,7 @@
 .public FUN_02045550
 .public FUN_02055890
 .public FUN_020559c0
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public FUN_02050038
 .public FUN_02050244
 .public _ZN17C2DAdventureLogic11detachActorEii
@@ -242,9 +242,9 @@
 .public _ZN19CSceneScriptManager13requestUnloadEll
 .public _ZN9CUtilGame19assignUnitUniformNoEth
 .public gUtilGame
-.public FUN_0204fff8
-.public FUN_02050144
-.public FUN_020744f0
+.public _ZN16SCompanionRoster17findCompanionSlotEt
+.public _ZN16SCompanionRoster20setCompanionPositionEiii
+.public _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 .public FUN_02046368
 .public _ZN19CSceneScriptManager11getFileCodeEi
 .public FUN_02046370

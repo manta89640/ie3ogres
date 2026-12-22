@@ -12,7 +12,7 @@
 .public _ZN4Unit10getTeamIdxEv
 .public _ZN4Unit14getPositionIdxEi
 .public _ZN11CLogicThink13getTeamRosterEi
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public _ZN11CLogicThink20isWirelessBattleHostEv
 .public _ZN11CLogicThink22isWirelessBattleClientEv
 .public FUN_0204fed8

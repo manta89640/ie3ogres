@@ -583,7 +583,7 @@ function 36, 0x2023, 28 {
     set &G10, 3
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record L28
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L28
@@ -2826,7 +2826,7 @@ guard eq(G8, 40) {
         }
     }
     op_4097
-    set &G18, op_404a(2338)
+    set &G18, unit_level(2338)
     op_4129 0, 2338
     op_4129 1, 3006
     op_40d1 2338, 0

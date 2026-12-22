@@ -83,7 +83,7 @@
 .public FS_SeekFile
 .public FS_ReadFile
 .public FS_CloseFile
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public FUN_020502a8
 .public _s32_div_f
 .public FUN_020463dc

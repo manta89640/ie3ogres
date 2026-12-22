@@ -272,7 +272,7 @@ function 1, 4097 {
             play_effect_clip 0, "00_ef", 2 &
         }
         at_frame 140 {
-            advance_set_piece_kick 4 &
+            apply_command_costs 4 &
         }
         at_frame 210 {
             set &L13, 0

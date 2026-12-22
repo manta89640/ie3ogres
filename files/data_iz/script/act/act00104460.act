@@ -87,7 +87,7 @@ function 1, 4097 {
             op_3048 "02_cm" &
         }
         at_frame 64 {
-            advance_set_piece_kick 3 &
+            apply_command_costs 3 &
         }
         at_frame 64 {
             free_ball 0

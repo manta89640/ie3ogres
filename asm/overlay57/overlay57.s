@@ -824,7 +824,7 @@ FUN_ov57_0211a9ac: ; 0x0211A9AC
 	mov r0, r9
 	mov r4, #3
 	mov r5, #0
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	ldrb r1, [r7, #0x31]
 	mov r6, r0
 	cmp r1, #0
@@ -1520,7 +1520,7 @@ FUN_ov57_0211b338: ; 0x0211B338
 	beq _0211B380
 	ldrb r1, [r0, #0x28]
 	ldr r0, _0211B3E0 ; =gLogicThink
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r4, r0
 	mov r0, r5
 	bl _ZN4Unit9getUnitIdEv

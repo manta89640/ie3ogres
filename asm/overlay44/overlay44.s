@@ -2010,7 +2010,7 @@ FUN_ov44_0211ba44: ; 0x0211BA44
 	str r0, [sp, #8]
 	mov r0, r6
 	mov r1, r4
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	str r0, [sp, #4]
 	add r0, sp, #0x1c
 	mov r1, r4
@@ -2431,7 +2431,7 @@ FUN_ov44_0211c040: ; 0x0211C040
 	bl MI_CpuCopy8
 	ldr r0, _0211C288 ; =gLogicThink
 	mov r1, r5
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r7, r0
 	mov r8, r5
 _0211C0B8:
@@ -8390,7 +8390,7 @@ FUN_ov44_02121464: ; 0x02121464
 	mov r10, r0
 	mov r0, r5
 	mov r1, r4
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r7, r0
 	mov r0, r5
 	mov r1, r4
@@ -8466,7 +8466,7 @@ _02121578:
 	mov r2, r5
 	mov r0, r7
 	mov r3, #1
-	bl FUN_02050144
+	bl _ZN16SCompanionRoster20setCompanionPositionEiii
 	mov r0, r4
 	mov r1, #0
 	bl _Z18FindActiveUnitByNoii

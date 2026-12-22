@@ -535,7 +535,7 @@ function 1, 4097 {
             play_effect_clip 0, "00_ef", 2 &
         }
         at_frame 360 {
-            advance_set_piece_kick 4 &
+            apply_command_costs 4 &
         }
         at_frame 360 {
             op_40f7 L3, 1000

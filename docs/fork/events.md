@@ -214,6 +214,19 @@ For optional dialogue, check `event_exists(L11)` before loading the event code i
 
 Use `unit_tp(unit, side)` and `command_tp_cost(unit, command, 0, side)` for a player's current TP and effective cost. A third argument of 1 requests the base cost. Side 1 selects the player team and 2 selects the opponent. A missing unit returns zero for both queries. Use `set_unit_tp unit, tp, side` to change the first matching unit.
 
+### Award money and friendship points
+
+In `eve31070000.eve`, a reward uses these two commands together.
+
+```text
+add_money 2000
+add_friendship_points 1000
+```
+
+Both accept signed changes and clamp the resulting balance to 0–999999. For a purchase, check `money()` before subtracting the price. For a level requirement, `team_average_level()` checks the team and `unit_level(1)` reads player 1's saved level, returning zero if the player is absent.
+
+Use `set_companion_position 2338, 4` to move an existing companion into the fourth position as in `eve32011800.eve`. An occupied position triggers a swap. The command returns false if the unit is missing.
+
 ### Time a goal display
 
 See `act00110000.act` for the scoreboard sequence. Load the graphics once, show the scoreboard, schedule the score update against the animation, then release the graphics. The trailing `&` lets the following commands run while the update waits.

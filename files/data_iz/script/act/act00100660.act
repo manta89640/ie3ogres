@@ -77,7 +77,7 @@ function 1, 4097 {
             play_effect_clip 2, "03_ef", 2 &
         }
         at_frame 0 {
-            advance_set_piece_kick 3 &
+            apply_command_costs 3 &
             op_3048 "03_cm" &
         }
     }

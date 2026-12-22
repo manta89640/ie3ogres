@@ -119,7 +119,7 @@
 .public _ZN4Unit17removeStatusFlagsEt
 .public _ZN8CUnitMan4initEt
 .public _ZN11CLogicThink12isMiniBattleEv
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public FUN_02050244
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN8CUnitMan8copyUnitEsP4Unit

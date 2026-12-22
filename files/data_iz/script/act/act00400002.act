@@ -269,7 +269,7 @@ function 1, 4097 {
             op_310d L14, 135, 10, 1
             op_40f7 L13, 350
             op_40f7 L14, 350
-            advance_set_piece_kick 4 &
+            apply_command_costs 4 &
         }
         at_frame 130 {
             play_effect_clip 0, "00_ef", 2 &

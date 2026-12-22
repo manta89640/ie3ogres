@@ -79,7 +79,7 @@ function 1, 4097 {
             op_3071 0.0, -18.0, -20.0, 0.0 &
         }
         at_frame 50 {
-            advance_set_piece_kick 3 &
+            apply_command_costs 3 &
         }
         at_frame 80 {
             move_sprite 0, -104, 162, 20

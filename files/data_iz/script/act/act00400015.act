@@ -28,7 +28,7 @@ function 1, 4097 {
             op_306a 0, 0.0, 1.0, 15
         }
         at_frame 30 {
-            advance_set_piece_kick 4 &
+            apply_command_costs 4 &
         }
         at_frame 30 {
             set_effect_pos 0, 128.0, 96.0, -3900.0

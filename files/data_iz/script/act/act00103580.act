@@ -81,7 +81,7 @@ function 1, 4097 {
                 op_3071 0.0, 0.0, 12.0, 0.0 &
             }
             at_frame 30 {
-                advance_set_piece_kick 2 &
+                apply_command_costs 2 &
             }
             at_frame 160 {
                 op_3071 0.0, 2000.0, 0.0, 0.0 &
@@ -145,7 +145,7 @@ function 1, 4097 {
                 op_3071 0.0, 0.0, 12.0, 0.0 &
             }
             at_frame 30 {
-                advance_set_piece_kick 2 &
+                apply_command_costs 2 &
             }
             at_frame 160 {
                 op_3071 0.0, 2000.0, 0.0, 0.0 &

@@ -3903,7 +3903,7 @@ _ZN11CLogicThink17rebuildPartyUnitsEv: ; 0x0204CE50
 	mov r11, r0
 	mov r1, r10
 	mov r5, r10
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r7, r0
 	mov r0, r11
 	mov r1, r10
@@ -3999,12 +3999,12 @@ _0204CF90:
 	bne _0204CFE4
 	mov r0, r7
 	mov r1, r4
-	bl FUN_0204fff8
+	bl _ZN16SCompanionRoster17findCompanionSlotEt
 	mov r2, #1
 	mov r1, r0
 	mov r0, r7
 	mov r3, r2
-	bl FUN_02050144
+	bl _ZN16SCompanionRoster20setCompanionPositionEiii
 	b _0204CFF8
 _0204CFE4:
 	add r0, r6, #1
@@ -4843,7 +4843,7 @@ _0204DB38:
 	beq _0204DC70
 	ldr r0, [sp, #8]
 	mov r1, r10
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r11, r0
 	ldr r0, [sp, #8]
 	mov r1, r10
@@ -7580,8 +7580,8 @@ _0204FF80:
 	bx lr
 	arm_func_end FUN_0204ff08
 
-	arm_func_start FUN_0204ffb4
-FUN_0204ffb4: ; 0x0204FFB4
+	arm_func_start _ZN16SCompanionRoster14isPositionFreeEi
+_ZN16SCompanionRoster14isPositionFreeEi: ; 0x0204FFB4
 	cmp r1, #0
 	ble _0204FFC4
 	cmp r1, #5
@@ -7602,10 +7602,10 @@ _0204FFD0:
 	blt _0204FFD0
 	mov r0, #1
 	bx lr
-	arm_func_end FUN_0204ffb4
+	arm_func_end _ZN16SCompanionRoster14isPositionFreeEi
 
-	arm_func_start FUN_0204fff8
-FUN_0204fff8: ; 0x0204FFF8
+	arm_func_start _ZN16SCompanionRoster17findCompanionSlotEt
+_ZN16SCompanionRoster17findCompanionSlotEt: ; 0x0204FFF8
 	ldr r2, _02050034 ; =0x00000FFF
 	tst r1, r2
 	subeq r0, r2, #0x1000
@@ -7623,7 +7623,7 @@ _0205000C:
 	mvn r0, #0
 	bx lr
 _02050034: .word 0x00000FFF
-	arm_func_end FUN_0204fff8
+	arm_func_end _ZN16SCompanionRoster17findCompanionSlotEt
 
 	arm_func_start FUN_02050038
 FUN_02050038: ; 0x02050038
@@ -7641,8 +7641,8 @@ _0205003C:
 	bx lr
 	arm_func_end FUN_02050038
 
-	arm_func_start _ZN19SWirelessTeamRoster9swapSlotsEii
-_ZN19SWirelessTeamRoster9swapSlotsEii: ; 0x02050064
+	arm_func_start _ZN16SCompanionRoster9swapSlotsEii
+_ZN16SCompanionRoster9swapSlotsEii: ; 0x02050064
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mvn r4, #0
 	mov r7, r1
@@ -7705,10 +7705,10 @@ _02050128:
 _0205013C:
 	mov r0, #1
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end _ZN19SWirelessTeamRoster9swapSlotsEii
+	arm_func_end _ZN16SCompanionRoster9swapSlotsEii
 
-	arm_func_start FUN_02050144
-FUN_02050144: ; 0x02050144
+	arm_func_start _ZN16SCompanionRoster20setCompanionPositionEiii
+_ZN16SCompanionRoster20setCompanionPositionEiii: ; 0x02050144
 	stmfd sp!, {r4, r5, r6, lr}
 	movs r5, r1
 	mov r6, r0
@@ -7721,7 +7721,7 @@ FUN_02050144: ; 0x02050144
 	cmp r1, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r1, r4
-	bl FUN_0204ffb4
+	bl _ZN16SCompanionRoster14isPositionFreeEi
 	cmp r0, #0
 	add r0, r6, r5
 	strneb r4, [r0, #0xa]
@@ -7729,15 +7729,15 @@ FUN_02050144: ; 0x02050144
 	ldrb r1, [r0, #0xa]
 	mov r0, r6
 	mov r2, r4
-	bl _ZN19SWirelessTeamRoster9swapSlotsEii
+	bl _ZN16SCompanionRoster9swapSlotsEii
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_02050144
+	arm_func_end _ZN16SCompanionRoster20setCompanionPositionEiii
 
 	arm_func_start FUN_0205019c
 FUN_0205019c: ; 0x0205019C
 	stmfd sp!, {r4, lr}
 	mov r4, r0
-	bl FUN_0204fff8
+	bl _ZN16SCompanionRoster17findCompanionSlotEt
 	cmp r0, #0
 	movlt r0, #0
 	addge r0, r4, r0
@@ -8088,7 +8088,7 @@ _ZN11CLogicThink22addUnitLockFlag400ByNoEt: ; 0x020505A8
 	mov r5, r0
 	mov r0, r7
 	mov r1, r4
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	cmp r5, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r1, r6
@@ -8921,13 +8921,13 @@ _02051058:
 _02051068: .word gLogicThink
 	arm_func_end FUN_02050f4c
 
-	arm_func_start _ZN11CLogicThink21getWirelessTeamRosterEi
-_ZN11CLogicThink21getWirelessTeamRosterEi: ; 0x0205106C
+	arm_func_start _ZN11CLogicThink18getCompanionRosterEi
+_ZN11CLogicThink18getCompanionRosterEi: ; 0x0205106C
 	add r0, r0, #0xcc
 	add r0, r0, #0x400
 	add r0, r0, r1, lsl #4
 	bx lr
-	arm_func_end _ZN11CLogicThink21getWirelessTeamRosterEi
+	arm_func_end _ZN11CLogicThink18getCompanionRosterEi
 
 	arm_func_start _ZN11CLogicThink13getTeamRosterEi
 _ZN11CLogicThink13getTeamRosterEi: ; 0x0205107C

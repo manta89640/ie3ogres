@@ -256,6 +256,14 @@ public:
     BOOL scriptLoadTpGauge(SScriptEvent *event, s32 *result);
     BOOL scriptShowTpGauge(SScriptEvent *event, s32 *result);
     BOOL scriptApplyCommandCosts(SScriptEvent *event, s32 *result);
+    BOOL scriptUnloadEvent(SScriptEvent *event, s32 *result);
+    BOOL scriptGetUnitLevel(SScriptEvent *event, s32 *result);
+    BOOL scriptAssignUniformNumber(SScriptEvent *event, s32 *result);
+    BOOL scriptSetCompanionPosition(SScriptEvent *event, s32 *result);
+    BOOL scriptGetMoney(SScriptEvent *event, s32 *result);
+    BOOL scriptAddMoney(SScriptEvent *event, s32 *result);
+    BOOL scriptAddFriendshipPoints(SScriptEvent *event, s32 *result);
+    BOOL scriptGetTeamAverageLevel(SScriptEvent *event, s32 *result);
     BOOL scriptGetSessionScriptValue(SScriptEvent *event, s32 *result);
     BOOL scriptReturnZero(SScriptEvent *event, s32 *result);
     BOOL scriptGetUnitSchool(SScriptEvent *event, s32 *result);

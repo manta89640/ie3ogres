@@ -327,7 +327,7 @@ function 1, 4097 {
             op_3101 L10, -42, -208, 0
         }
         at_frame 410 {
-            advance_set_piece_kick 4 &
+            apply_command_costs 4 &
         }
         at_frame 410 {
             op_310f L2, 20.0, 30 &

@@ -45,7 +45,7 @@
 .public FUN_ov16_02116654
 .public gDeltaTime
 .public g3DSpriteCtrl
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _Z14GetUserTeamIdxv
 .public _Z18IsTeamAttackingTopi
@@ -134,7 +134,7 @@
 .public _ZN11CLogicThink21setUnitRosterPositionEiiii
 .public FUN_ov16_020edfb0
 .public FUN_020501bc
-.public FUN_02050144
+.public _ZN16SCompanionRoster20setCompanionPositionEiii
 .public _ZN11CLogicThink17rebuildPartyUnitsEv
 .public _ZN4Unit11getSaveDataEv
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base

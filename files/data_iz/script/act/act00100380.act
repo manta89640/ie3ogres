@@ -169,7 +169,7 @@ function 1, 4097 {
             free_effect 2 &
         }
         at_frame 10 {
-            advance_set_piece_kick 3 &
+            apply_command_costs 3 &
         }
     }
     timeline 0 {

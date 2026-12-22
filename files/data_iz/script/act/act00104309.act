@@ -60,7 +60,7 @@ function 1, 4097 {
             move_sprite 1, 48, 157, 10
         }
         at_frame 145 {
-            advance_set_piece_kick 3 &
+            apply_command_costs 3 &
         }
     }
     timeline 0 {

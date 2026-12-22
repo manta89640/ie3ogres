@@ -1176,7 +1176,7 @@ FUN_ov43_0211ae84: ; 0x0211AE84
 	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r0, r4
 	mov r1, r9
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	add r7, sp, #0x20
 	mov r1, r9
 	mov r0, r7
@@ -1218,7 +1218,7 @@ FUN_ov43_0211ae84: ; 0x0211AE84
 	bl _ZN11CLogicThink18applyFormationDataEtiPb
 	mov r0, r4
 	mov r1, r9
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r6, r0
 	add r0, r10, #0x15c
 	mov r8, r9
@@ -6221,7 +6221,7 @@ FUN_ov43_0211f520: ; 0x0211F520
 	mov r10, r0
 	ldr r0, _0211F5DC ; =gLogicThink
 	mov r1, r7
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r9, r0
 	ldr r0, _0211F5DC ; =gLogicThink
 	mov r8, r7
@@ -6248,7 +6248,7 @@ _0211F554:
 	mov r2, r5
 	mov r3, #1
 	sub r1, r6, #1
-	bl FUN_02050144
+	bl _ZN16SCompanionRoster20setCompanionPositionEiii
 _0211F5A0:
 	mov r0, r4
 	mov r1, #0

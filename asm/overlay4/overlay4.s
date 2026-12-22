@@ -21441,7 +21441,7 @@ _020CF664:
 	mov r5, r0
 	ldr r1, [r10, #0x67c]
 	mov r0, r11
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r6, r0
 	ldr r7, [sp, #4]
 	b _020CF7E4
@@ -22340,7 +22340,7 @@ _020D0390:
 	beq _020D050C
 	ldr r1, [r10, #0x67c]
 	ldr r0, _020D09D8 ; =gLogicThink
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	add r1, r10, #0x374
 	mov r4, r0
 	add r0, r1, #0x400
@@ -22638,7 +22638,7 @@ _020D06AC:
 	rsb r2, r2, #0
 	ldr r0, _020D0994 ; =0x020A0B00
 	add r1, r1, r2
-	bl FUN_020744f0
+	bl _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 	add r6, r10, #0x374
 	ldr r5, _020D09D8 ; =gLogicThink
 	b _020D0888
@@ -23253,7 +23253,7 @@ _020D10F0:
 	bl FUN_02055d68
 	ldr r1, [r10, #0x67c]
 	mov r0, r5
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	ldr r1, [r10, #0x974]
 	str r0, [sp, #0xc]
 	cmp r1, #0
@@ -23668,7 +23668,7 @@ _020D15EC:
 	rsb r2, r2, #0
 	ldr r0, _020D1CA0 ; =0x020A0B00
 	add r1, r1, r2
-	bl FUN_020744f0
+	bl _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 	add r6, r10, #0x374
 	ldr r4, _020D1CE4 ; =gLogicThink
 	b _020D17C8
@@ -29078,7 +29078,7 @@ FUN_ov4_020d6384: ; 0x020D6384
 	ldr r0, _020D63A4 ; =gLogicThink
 	mov r4, r1
 	mov r1, #0
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r1, r4
 	bl FUN_0205019c
 	ldmfd sp!, {r4, pc}

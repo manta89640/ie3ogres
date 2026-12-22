@@ -604,7 +604,7 @@ function 39, 0x2026, 32 {
     set &G10, 3
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record L32
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L32
@@ -1371,7 +1371,7 @@ guard or(streq(current_map_name(), "mr17d01"), streq(current_map_name(), "mr17d0
     set &G10, 5
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     op_4058 4
     queue_game_mode 2
 }
@@ -1434,7 +1434,7 @@ guard or(streq(current_map_name(), "mr17d07"), streq(current_map_name(), "mr17d0
     set &G10, 5
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     op_4058 4
     queue_game_mode 2
 }
@@ -1567,7 +1567,7 @@ function 68, 0x1030 {
     open_message_window 5, 2, 0, 0, 0, 0
     show_message @"…{今|いま}は　{使|つか}えないようだ。", "", ""
     op_3070 "■■Script Item 実行終了■■"
-    op_4048 op_40ca(12)
+    unload_event op_40ca(12)
 }
 function 69, 0x1028
 guard eq(op_401d(), 1), ne(G14, 3) {

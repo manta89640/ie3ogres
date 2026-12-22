@@ -604,7 +604,7 @@ function 39, 0x2026, 32 {
     set &G10, 3
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record L32
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L32
@@ -1532,8 +1532,8 @@ guard eq(G5, 0) {
     op_403f 10, 1
     op_403f 11, 1
     op_403f 12, 1
-    op_408e 100
-    op_408f 10
+    add_money 100
+    add_friendship_points 10
     op_404b 101
     op_404b 450
     op_404b 491
@@ -1570,7 +1570,7 @@ guard eq(G5, 0) {
     op_4019 "mr88b41"
     ignore_min_players 1
     op_403e 2470, 5, 10, 0, 1, 1
-    op_4077 2470, 10
+    assign_uniform_number 2470, 10
     op_40d1 2470, 1
     op_40cd 2470, 1
     op_411c 2470, 1
@@ -2023,7 +2023,7 @@ function 175, 0x1024 {
     op_4058 4
     set &G10, 2
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record op_4075()
     queue_game_mode 2
 }
@@ -2063,5 +2063,5 @@ function 179, 0x1030 {
     op_3070 "■■Script Item 実行■■"
     call_external 1, op_40ca(12), 0x2000
     op_3070 "■■Script Item 実行終了■■"
-    op_4048 op_40ca(12)
+    unload_event op_40ca(12)
 }

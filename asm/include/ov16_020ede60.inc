@@ -6,8 +6,8 @@
 .public gUnitMan
 .public gGameData
 .public gTeamTacticsTable
-.public FUN_02074538
-.public FUN_020744f0
+.public _ZN11CLogicThink8SetMoneyEP12st_save_useri
+.public _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 .public _ZN4Unit11getSaveDataEv
 .public _ZN11CLogicThink23copyLogicRecordToBufferEPvm
 .public FUN_0204e79c

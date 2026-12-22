@@ -29,7 +29,7 @@ function 1, 4097 {
             op_306a 0, 0.0, 1.0, 15
         }
         at_frame 30 {
-            advance_set_piece_kick 4 &
+            apply_command_costs 4 &
             play_effect_clip 0, "00_ef", 2 &
             op_4115 10, 0.10009765625
         }

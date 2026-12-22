@@ -604,7 +604,7 @@ function 39, 0x2026, 32 {
     set &G10, 3
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record L32
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L32
@@ -893,7 +893,7 @@ guard eq(G8, 50) {
     ignore_min_players 0
     op_40f3 15, 1
     op_403e 1, 1, 1
-    op_4077 1, 1
+    assign_uniform_number 1, 1
     op_40d1 1, 1
     op_40cf 1, 1
     op_40cd 1, 1

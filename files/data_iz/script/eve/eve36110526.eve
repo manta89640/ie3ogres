@@ -660,7 +660,7 @@ function 47, 0x202E, 36 {
     set &G10, 3
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record L36
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L36
@@ -1322,7 +1322,7 @@ guard eq(G10, 1), not(and(le(21400, G5), lt(G5, 21800))) {
             set &G10, 4
             op_4058 4
             set &G26, op_40ca(2)
-            op_4048 op_40ca(2)
+            unload_event op_40ca(2)
             queue_game_mode 2
         }
     }

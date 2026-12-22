@@ -120,7 +120,7 @@ function 1, 4097 {
                 op_3048 "04_cm" &
             }
             at_frame 0 {
-                advance_set_piece_kick 2 &
+                apply_command_costs 2 &
             }
         }
         timeline 0 {
@@ -215,7 +215,7 @@ function 1, 4097 {
                 op_3048 "04_cm_1" &
             }
             at_frame 0 {
-                advance_set_piece_kick 2 &
+                apply_command_costs 2 &
             }
             at_frame 20 {
                 move_sprite 0, -104, 162, 20

@@ -52,6 +52,23 @@ class EventAuthoringTest(unittest.TestCase):
                 self.assertEqual(build.compile_source(f"{name}{args}\n"), raw)
                 self.assertEqual(build.decompile_script(raw).strip(), name + args)
 
+    def test_adventure_rewards(self):
+        commands = [
+            ("op_4048 32010300", "unload_event 32010300"),
+            ("set &L1, op_404a(1)", "set &L1, unit_level(1)"),
+            ("op_4077 1, 10", "assign_uniform_number 1, 10"),
+            ("op_408a 2338, 4", "set_companion_position 2338, 4"),
+            ("set &L1, op_408c()", "set &L1, money()"),
+            ("op_408e -100", "add_money -100"),
+            ("op_408f 1000", "add_friendship_points 1000"),
+            ("set &L1, op_4096()", "set &L1, team_average_level()"),
+        ]
+        for numeric, named in commands:
+            with self.subTest(command=named):
+                raw = build.compile_source(numeric + "\n")
+                self.assertEqual(build.compile_source(named + "\n"), raw)
+                self.assertEqual(build.decompile_script(raw).strip(), named)
+
     def test_new_match(self):
         games = json.loads((DATA / "logic/games.json").read_text())
         rows = games["entries"]

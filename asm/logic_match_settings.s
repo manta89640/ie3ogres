@@ -931,8 +931,8 @@ _ZN11CLogicThink22verifyAllSaveChecksumsEv: ; 0x020744B4
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end _ZN11CLogicThink22verifyAllSaveChecksumsEv
 
-	arm_func_start FUN_020744f0 ; https://decomp.me/scratch/ng4yN
-FUN_020744f0: ; 0x020744F0
+	arm_func_start _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri ; https://decomp.me/scratch/ng4yN
+_ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri: ; 0x020744F0
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, _02074530 ; =gLogicThink
@@ -952,10 +952,10 @@ _0207451C:
 	ldmfd sp!, {r3, r4, r5, pc}
 _02074530: .word gLogicThink
 _02074534: .word 0x000F423F
-	arm_func_end FUN_020744f0
+	arm_func_end _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 
-	arm_func_start FUN_02074538 ; same as above but with st_save_user::money_
-FUN_02074538: ; 0x02074538
+	arm_func_start _ZN11CLogicThink8SetMoneyEP12st_save_useri ; same as above but with st_save_user::money_
+_ZN11CLogicThink8SetMoneyEP12st_save_useri: ; 0x02074538
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, _02074578 ; =gLogicThink
@@ -975,7 +975,7 @@ _02074564:
 	ldmfd sp!, {r3, r4, r5, pc}
 _02074578: .word gLogicThink
 _0207457C: .word 0x000F423F
-	arm_func_end FUN_02074538
+	arm_func_end _ZN11CLogicThink8SetMoneyEP12st_save_useri
 
 	arm_func_start _ZN11CLogicThink14SetNextRuleIdxEP12st_save_userh ; nextRuleIdx
 _ZN11CLogicThink14SetNextRuleIdxEP12st_save_userh: ; 0x02074580

@@ -151,7 +151,7 @@ function 1, 4097 {
             set_player_shadow L3, 0, 1 &
         }
         at_frame 10 {
-            advance_set_piece_kick 1 &
+            apply_command_costs 1 &
         }
     }
     timeline 0 {
