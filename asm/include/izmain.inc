@@ -30,7 +30,7 @@
 .public _Znwm
 .public _ZN12CFontManagerC1Ev
 .public _ZN12CFontManager4initEPvmh
-.public _ZN13FontManager_2C1Ev
+.public _ZN14CFontManager_2C1Ev
 .public _ZN7CConfig8getParamEPKc
 .public unk_0208F800
 .public unk_0208F81C

@@ -159,7 +159,6 @@ ie3ogre_asm += files(
     'arm9_data_0208f680.s',
     'arm9_rodata_0208bfb0.s',
     'commonsubscreen.s',
-    'fontmanager_2.s',
     'gamemain.s',
     'gamemodes_0.s',
     'gamemodes_1.s',

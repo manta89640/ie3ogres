@@ -250,7 +250,7 @@ _02029AC8:
 	bl _Znwm
 	cmp r0, #0
 	beq _02029AF4
-	bl _ZN13FontManager_2C1Ev
+	bl _ZN14CFontManager_2C1Ev
 _02029AF4:
 	ldr r4, _02029B34 ; =0x02099E8C
 	mov r2, #0

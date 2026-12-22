@@ -1,8 +1,0 @@
-.public _ZN12CFontManager16drawTextTile8bppEiiPciNS_9AlignmentEPviiPNS_11GlyphBoundsEi
-.public _ZN12CFontManager16drawTextTile4bppEiiPciNS_9AlignmentEPviiPNS_11GlyphBoundsEi
-.public _ZN12CFontManagerC2Ev
-.public _ZN12CFontManager10setSpacingEii
-.public _ZTV14CFontManager_2
-.public _ZN12CFontManagerD2Ev
-.public _ZdlPv
-.public _ZN12CFontManager13writeCharByteEPvh

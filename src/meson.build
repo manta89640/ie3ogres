@@ -14,6 +14,7 @@ ie3ogre_cpp += files(
     'CConfig.cpp',
     'CScreenManager.cpp',
     'CFontManager.cpp',
+    'CFontManager_2.cpp',
     'CCalcMap.cpp',
     'CDistanceMap.cpp',
     'script/CSceneScriptManager.cpp',

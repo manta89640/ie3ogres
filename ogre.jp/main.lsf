@@ -131,7 +131,7 @@ Static main
 	# TwlSystem G3d
 	Object main.nef.p/lib_TwlSystem_asm_g3d_libnnsg3d.s.o
 
-	Object main.nef.p/asm_fontmanager_2.s.o
+	Object main.nef.p/src_CFontManager_2.cpp.o
 	Object main.nef.p/src_CUnitMan.cpp.o
 	Object main.nef.p/asm_init_arm9_init_020876f8.s.o
 	Object main.nef.p/src_thread.cpp.o
