@@ -18,8 +18,6 @@ extern u8 gBallLaunchPos[];
 extern "C" {
 void _ZN14C3DFieldSprite17setUnitVisibilityEii(void);
 void _ZN9CUtilGame14calcApproxDistEll(void);
-void _ZN9CUtilGame21calcActionDestinationEP4UnitPK16SThinkActionDataP8FieldPos(void);
-void _ZN9CUtilGame22getUnitThinkActionDataEP4Unit(void);
 void _s32_div_f(void);
 void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16GetUnitPitchSideP4Unit(void);
@@ -1161,15 +1159,15 @@ void CUtilGame::resetUnitAfterEncount(Unit *unit)
     } else {
         setUnitThinkTarget(unit, 0x0A, -1, NULL, NULL, 0);
     }
-    unit->thinkState->targetUnitIdx = -1;
+    unit->thinkState->finalWaypointIdx = -1;
 }
 
-void CUtilGame::clearAllUnitTargets(void)
+void CUtilGame::clearFinalWaypointIndices(void)
 {
-    for (int i = 0; i < 32; i++) {
-        Unit *u = GetUnit(i);
-        if (u != NULL) {
-            u->thinkState->targetUnitIdx = -1;
+    for (int slot = 0; slot < 32; slot++) {
+        Unit *unit = GetUnit(slot);
+        if (unit != NULL) {
+            unit->thinkState->finalWaypointIdx = -1;
         }
     }
 }
@@ -1430,51 +1428,19 @@ void CUtilGame::resetAllUnitSprites(void)
 }
 #pragma optimization_level reset
 
-#ifdef NONMATCHING
 BOOL CUtilGame::getUnitMoveTargetPos(Unit *unit, FieldPos *outPos)
 {
     const SThinkActionData *actionData = getUnitThinkActionData(unit);
     if (UnitHasWaypoints(unit)) {
-        SUnitThinkState *ts = unit->thinkState;
-        u8 idx = ts->waypointIdx;
-        outPos->x = ts->waypoints[idx].x;
-        outPos->z = ts->waypoints[idx].y;
+        SUnitThinkState *state = unit->thinkState;
+        u8 waypointIndex = state->waypointIdx;
+        const SVec2Fx32 *waypoint = &state->waypoints[waypointIndex];
+        outPos->x = waypoint->x;
+        outPos->z = waypoint->y;
         return TRUE;
     }
     return calcActionDestination(unit, actionData, outPos);
 }
-#else
-asm BOOL CUtilGame::getUnitMoveTargetPos(Unit *unit, FieldPos *outPos)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    mov r6, r1
-    mov r7, r0
-    mov r4, r2
-    bl _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
-    mov r5, r0
-    mov r0, r6
-    bl _Z16UnitHasWaypointsPK4Unit
-    cmp r0, #0
-    beq gumt_L0
-    ldr r1, [r6, #0x88]
-    mov r0, #1
-    ldrb r2, [r1, #0x84]
-    add r3, r1, #0x34
-    ldr r1, [r3, r2, lsl #3]
-    add r2, r3, r2, lsl #3
-    str r1, [r4]
-    ldr r1, [r2, #4]
-    str r1, [r4, #4]
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-gumt_L0:
-    mov r0, r7
-    mov r1, r6
-    mov r2, r5
-    mov r3, r4
-    bl _ZN9CUtilGame21calcActionDestinationEP4UnitPK16SThinkActionDataP8FieldPos
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
 
 void CUtilGame::applyUnitStunAndReleaseBall(u16 unitNo, int stunTime, BOOL setFlag)
 {

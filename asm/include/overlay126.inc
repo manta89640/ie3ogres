@@ -96,7 +96,7 @@
 .public _ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii
 .public gFieldBounds
 .public _ZN9CUtilGame20updateBallTargetMarkEv
-.public _ZN9CUtilGame19clearAllUnitTargetsEv
+.public _ZN9CUtilGame25clearFinalWaypointIndicesEv
 .public _ZN9CUtilGame25triggerShootChainCutsceneEiiiii
 .public _ZN9CUtilGame22startShootCameraEffectEi
 .public _ZN9CUtilGame20getUnitOffensePosPtrEi

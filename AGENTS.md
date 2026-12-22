@@ -250,6 +250,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - For a one-based script label index, `#pragma opt_treetransformation off` preserves the
   index calculation and register allocation in CSceneScriptThread::scriptCase.
 
+- In calcRemainingPathCost, a two-component vector for the displacement keeps the waypoint
+  pair in r6/r7 and the two deltas in r8/r9 with common subexpressions disabled.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

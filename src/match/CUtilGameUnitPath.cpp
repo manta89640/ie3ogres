@@ -18,7 +18,7 @@ void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
 void _ZN9CUtilGame23onSetPieceBallActivatedEv(void);
 void _ZN9CUtilGame21calcUnitTurnStepAngleEP4Unitt(void);
 void _ZN9CUtilGame19shouldUnitChaseBallEi(void);
-void _ZN9CUtilGame21isBallApproachingUnitEP4Unit(void);
+void _ZN9CUtilGame21calcRemainingPathCostEP4UnitPK9SVec2Fx32(void);
 void _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit(void);
 void _ZN9CUtilGame22updateUnitActionMotionEP4Unit(void);
 void _ZN9CUtilGame21calcActionDestinationEP4UnitPK16SThinkActionDataP8FieldPos(void);
@@ -1411,7 +1411,7 @@ uutm_L14:
     mov r0, r10
     ldrsh r5, [r2, #0x28]
     mov r1, r9
-    bl _ZN9CUtilGame21isBallApproachingUnitEP4Unit
+    bl _ZN9CUtilGame21calcRemainingPathCostEP4UnitPK9SVec2Fx32
     mul r1, r6, r5
     cmp r1, r0
     blt uutm_L15

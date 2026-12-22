@@ -2585,7 +2585,7 @@ _01FFA9C0:
 	mov r0, r4
 	bl _ZN9CUtilGame20clearPassTargetStateEv
 	mov r0, r4
-	bl _ZN9CUtilGame19clearAllUnitTargetsEv
+	bl _ZN9CUtilGame25clearFinalWaypointIndicesEv
 	mov r0, r4
 	bl _ZN9CUtilGame22clearAllUnitFieldFlagsEv
 	mov r0, r4

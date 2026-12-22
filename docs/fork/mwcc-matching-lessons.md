@@ -749,3 +749,10 @@ In `scriptAdvanceRegionalPlaces`, selecting a single place and then dividing it
 by 21 lost two branches. Keep the three cases for assigning a place, clearing a
 range and clearing a single place. Compute the region and index within each case
 in that order. MWCC shares the division and remainder code in the output.
+
+### Waypoint vectors
+
+In `calcRemainingPathCost`, an `SVec2Fx32` displacement keeps the waypoint and
+difference pairs in their expected registers with common subexpressions disabled.
+Two independent scalars reverse the register pairs. In `getUnitMoveTargetPos`,
+take the address of the selected waypoint once before copying its two coordinates.

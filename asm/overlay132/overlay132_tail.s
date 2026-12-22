@@ -7,7 +7,7 @@
 .public _ZN9CUtilGameD0Ev
 .public _ZN9CUtilGame20setupSetPieceBallPosEP4Uniti
 .public _ZN9CUtilGame22assignPassInterceptorsEP4UnitP9BallState
-.public _ZN9CUtilGame19clearAllUnitTargetsEv
+.public _ZN9CUtilGame25clearFinalWaypointIndicesEv
 .public _ZN9CUtilGame22invalidateOffsideLinesEv
 .public _ZN9CUtilGame22clearAllUnitFieldFlagsEv
 .public _ZN9CUtilGame18isShootActionStateEi

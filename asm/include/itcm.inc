@@ -134,7 +134,7 @@
 .public _ZN9CUtilGame22clearSubstitutionQueueEv
 .public _ZN9CUtilGame15resetFeverStateEi
 .public _ZN9CUtilGame20clearPassTargetStateEv
-.public _ZN9CUtilGame19clearAllUnitTargetsEv
+.public _ZN9CUtilGame25clearFinalWaypointIndicesEv
 .public _ZN9CUtilGame22clearAllUnitFieldFlagsEv
 .public _ZN9CUtilGame22invalidateOffsideLinesEv
 .public _ZN9CUtilGame27refreshTeamFormationMetricsEv

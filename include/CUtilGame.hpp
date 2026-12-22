@@ -14,6 +14,7 @@ typedef enum {
 } UnitElement;
 
 struct SUnitFieldPresence;
+struct SVec2Fx32;
 struct Unit;
 struct SThinkActionData;
 struct SCommandInfo;
@@ -284,7 +285,7 @@ public:
     void setupSetPieceBallPos(Unit *unit, int zoneIdx);
     void assignPassInterceptors(Unit *passer, BallState *ball);
     void resetUnitAfterEncount(Unit *unit);
-    void clearAllUnitTargets(void);
+    void clearFinalWaypointIndices(void);
     void clearAllUnitFieldFlags(void);
     void onSetPieceBallActivated(void);
     BOOL isUnitCollidingWithAny(Unit *unit);
@@ -410,7 +411,7 @@ public:
     void setShootMissSubState(int subState);
     void setShootMissReason(int reason);
     BOOL isMatchPlayStateLocked(void);
-    BOOL isBallApproachingUnit(Unit *unit);
+    fx32 calcRemainingPathCost(Unit *unit, const SVec2Fx32 *target);
     int calcBallTravelFrames(const BallState *ball, fx32 distance);
     BOOL isMiniMatchActive(void);
     void updateSetPieceAutoKickA(void);

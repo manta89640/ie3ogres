@@ -47,7 +47,6 @@ void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
 void _ZN9CUtilGame17getLatestTeamGoalEi(void);
 void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
-void _ZN9CUtilGame22turnAngleWithSpeedCostEiiPl(void);
 void _ZN9CUtilGame27triggerGoalCelebrationEventEP4Uniti(void);
 }
 
@@ -410,95 +409,41 @@ cbpi_L15:
 }
 #endif
 
-#ifdef NONMATCHING
-BOOL CUtilGame::isBallApproachingUnit(Unit *unit)
+#pragma push
+#pragma opt_common_subs off
+fx32 CUtilGame::calcRemainingPathCost(Unit *unit, const SVec2Fx32 *target)
 {
-    (void)unit;
-    return FALSE;
+    fx32 cost = 0;
+    // The original reads the waypoint index before checking the unit pointer.
+    int index = unit->thinkState->waypointIdx + 1;
+    if (unit == NULL || target == NULL) {
+        return FX32_MIN;
+    }
+    int angle = unit->fieldPresence->angle;
+    SVec2Fx32 current = {unit->fieldPresence->pos.x, unit->fieldPresence->pos.y};
+    for (; index <= unit->thinkState->finalWaypointIdx; index++) {
+        SVec2Fx32 next;
+        if (index == unit->thinkState->finalWaypointIdx) {
+            next = *target;
+        } else {
+            next = unit->thinkState->waypoints[index];
+        }
+        SVec2Fx32 delta = {next.x - current.x, next.y - current.y};
+        fx32 speed = FX32_MAX;
+        angle = turnAngleWithSpeedCost(angle, FX_Atan2Idx(delta.y, delta.x), &speed);
+        cost += FX32_MAX - speed;
+        if (delta.x < 0) {
+            delta.x = -delta.x;
+        }
+        if (delta.y < 0) {
+            delta.y = -delta.y;
+        }
+        cost += FX_Sqrt((FX_Mul(delta.x, delta.x) >> 4) + (FX_Mul(delta.y, delta.y) >> 4)) << 2;
+        current = next;
+    }
+    return cost;
 }
-#else
-asm BOOL CUtilGame::isBallApproachingUnit(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x10
-    movs r10, r1
-    ldr r1, [r10, #0x88]
-    str r0, [sp]
-    ldrb r0, [r1, #0x84]
-    str r2, [sp, #4]
-    mov r4, #0
-    add r5, r0, #1
-    beq ibau_L0
-    movs r0, r2
-    bne ibau_L1
-ibau_L0:
-    add sp, sp, #0x10
-    mov r0, #0x80000000
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-ibau_L1:
-    ldrsh r0, [r1, #0x86]
-    ldr r1, [r10, #0x84]
-    cmp r5, r0
-    ldrh r0, [r1, #0x18]
-    str r0, [sp, #8]
-    ldmia r1, {r0, r1}
-    bgt ibau_L3
-    mvn r11, #0x80000000
-ibau_L2:
-    ldr r3, [r10, #0x88]
-    ldrsh r2, [r3, #0x86]
-    cmp r5, r2
-    ldreq r2, [sp, #4]
-    ldmeqia r2, {r6, r7}
-    addne r2, r3, #0x34
-    addne r3, r2, r5, lsl #3
-    ldmneia r3, {r6, r7}
-    sub r8, r6, r0
-    sub r9, r7, r1
-    mov r0, r9
-    mov r1, r8
-    str r11, [sp, #0xc]
-    bl FX_Atan2Idx
-    mov r2, r0
-    ldr r0, [sp]
-    ldr r1, [sp, #8]
-    add r3, sp, #0xc
-    bl _ZN9CUtilGame22turnAngleWithSpeedCostEiiPl
-    str r0, [sp, #8]
-    ldr r0, [sp, #0xc]
-    cmp r8, #0
-    sub r0, r11, r0
-    rsblt r8, r8, #0
-    add r4, r4, r0
-    cmp r9, #0
-    smull r1, r0, r8, r8
-    rsblt r9, r9, #0
-    adds r8, r1, #0x800
-    adc r3, r0, #0
-    smull r2, r1, r9, r9
-    adds r2, r2, #0x800
-    mov r0, r8, lsr #0xc
-    adc r1, r1, #0
-    mov r2, r2, lsr #0xc
-    orr r2, r2, r1, lsl #20
-    orr r0, r0, r3, lsl #20
-    mov r1, r2, asr #4
-    add r0, r1, r0, asr #4
-    bl FX_Sqrt
-    ldr r2, [r10, #0x88]
-    add r4, r4, r0, lsl #2
-    ldrsh r2, [r2, #0x86]
-    add r5, r5, #1
-    mov r0, r6
-    mov r1, r7
-    cmp r5, r2
-    ble ibau_L2
-ibau_L3:
-    mov r0, r4
-    add sp, sp, #0x10
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
+#pragma pop
 
 int CUtilGame::calcBallTravelFrames(const BallState *ball, fx32 distance)
 {

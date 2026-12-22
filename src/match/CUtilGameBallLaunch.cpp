@@ -53,7 +53,7 @@ void _ZN9CUtilGame16calcMaxBallSpeedEP4Uniti(void);
 void _ZN9CUtilGame16getHomePassRangeEv(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame16getGoalNetDepthYEil(void);
-void _ZN9CUtilGame19clearAllUnitTargetsEv(void);
+void _ZN9CUtilGame25clearFinalWaypointIndicesEv(void);
 void _ZN9CUtilGame17setBallBounceFlagEi(void);
 void _ZN9CUtilGame17setShootTargetPosEll(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
@@ -2219,7 +2219,7 @@ asm void CUtilGame::setupShootRecordNow(Unit *shooter, Unit *keeper, ShootRecord
     ldrsh r2, [r9, #0x94]
     bl _ZN9CUtilGame20updateBallTargetMarkEv
     mov r0, r10
-    bl _ZN9CUtilGame19clearAllUnitTargetsEv
+    bl _ZN9CUtilGame25clearFinalWaypointIndicesEv
     ldr r0, =gLogicThink
     ldrb r0, [r0, #0x887]
     cmp r0, #0

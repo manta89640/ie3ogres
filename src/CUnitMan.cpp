@@ -1139,7 +1139,7 @@ void Unit::clearWaypoints(void)
     }
     thinkState->waypointIdx = 0;
     thinkState->waypointCount = 0;
-    thinkState->targetUnitIdx = -1;
+    thinkState->finalWaypointIdx = -1;
 }
 
 void Unit::addFieldFlags(u16 flags)

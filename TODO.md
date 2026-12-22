@@ -68,11 +68,11 @@ there are many ways to contribute to this project:
 
 - `CUtilGame::calcBallInterceptPoint`, `CUtilGame::assignBallInterceptThink`, `CUtilGame::updateUnitSetPieceMotion`, `CUtilGame::stepUnitTowardCoord`, `CUtilGame::stepUnitAlongPath`, `CUtilGame::updateUnitWaypointArrival`, `CUtilGame::updateUnitThinkMovement`, `CUtilGame::updateUnitBallPossessionThink`, `CUtilGame::assignUnitLooseBallChase`, `CUtilGame::setUnitThinkTarget`, `CUtilGame::updateGoalkeeperThink`, `CUtilGame::updateFreeKickTakerThink`, `CUtilGame::updateCornerKickTakerThink`, `CUtilGame::updateGoalKickTakerThink` (`src/match/CUtilGameUnitPath.cpp`, `overlay132`): 14 of 22 functions under `NONMATCHING` (8/22 matched 100% in pure C++: `getAngleToBall`, `getDirToBall`, `faceUnitTowardBall`, `faceUnitTowardOpponentGoal`, `updatePkIdleUnitThink`, `updateThrowInUnitThink`, `updateKickoffIdleUnitThink`, `updateDirectFreeKickUnitThink`).
 
-- `CUtilGame::getUnitKickAccuracy`, `CUtilGame::resetBallAndUnitsForSetPiece`, `CUtilGame::setBallHolderForSetPiece`, `CUtilGame::setupSetPieceBallPos`, `CUtilGame::assignPassInterceptors`, `CUtilGame::onSetPieceBallActivated`, `CUtilGame::checkUnitCollision`, `CUtilGame::getUnitMoveTargetPos`, `CUtilGame::setUnitActionState` (`src/match/CUtilGameCore.cpp`, `overlay132`): 9 of 25 functions under `NONMATCHING` (16/25 matched 100% in pure C++).
+- `CUtilGame::getUnitKickAccuracy`, `CUtilGame::resetBallAndUnitsForSetPiece`, `CUtilGame::setBallHolderForSetPiece`, `CUtilGame::setupSetPieceBallPos`, `CUtilGame::assignPassInterceptors`, `CUtilGame::onSetPieceBallActivated`, `CUtilGame::checkUnitCollision`, `CUtilGame::setUnitActionState` (`src/match/CUtilGameCore.cpp`, `overlay132`): 8 of 25 functions under `NONMATCHING` (17/25 matched 100% in pure C++).
 
 - `CUtilGame::calcEncountSupportBonus`, `CUtilGame::applyShootChainEffect`, `CUtilGame::calcCommandPowerFinal`, `CUtilGame::calcUnitMaxMoveSpeed`, `CUtilGame::calcUnitSprintSpeedBonus`, `CUtilGame::calcUnitTurnStepAngle`, `CUtilGame::startEventReplay`, `CUtilGame::updateFieldUnits`, `CUtilGame::recordReplayFrame` (`src/match/CUtilGamePowerAndEvents.cpp`, `overlay132`): 9 of 40 functions under `NONMATCHING` (31/40 matched 100% in pure C++).
 
-- `src/match/CUtilGameMatchAccessors.cpp` (`overlay132`): 4 of 80 functions under `NONMATCHING` (76/80 matched 100% in pure C++).
+- `src/match/CUtilGameMatchAccessors.cpp` (`overlay132`): 3 of 80 functions under `NONMATCHING` (77/80 matched 100% in pure C++).
 
 - `src/match/CUtilGameShootAndClock.cpp` (`overlay132`): 23 of 80 functions under `NONMATCHING` (57/80 matched 100% in pure C++).
   `getFieldCoordinatePercent` computes the same span and offset, but MWCC delays the subtraction for the divisor even with propagation disabled.

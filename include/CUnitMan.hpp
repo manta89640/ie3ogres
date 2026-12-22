@@ -78,10 +78,10 @@ typedef struct {
     u8 base_stats[7]; /* 0: shoot, 1: dribble, 2: pass, 3: defense, 4: speed, 5: luck, 6: guts */
 } st_unit_stats;
 
-typedef struct {
+struct SVec2Fx32 {
     fx32 x;
     fx32 y;
-} SVec2Fx32;
+};
 
 typedef struct SUnitFieldPresence {
     VecFx32 pos;
@@ -120,7 +120,7 @@ typedef struct SUnitThinkState {
     SVec2Fx32 waypoints[10];
     u8 waypointIdx;
     u8 waypointCount;
-    s16 targetUnitIdx;
+    s16 finalWaypointIdx;
     u8 lockedCmdBits;
     u8 tail[7];
 

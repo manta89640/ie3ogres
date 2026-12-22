@@ -208,7 +208,7 @@ void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame18updateBallSpinRateEv(void);
 void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
-void _ZN9CUtilGame19clearAllUnitTargetsEv(void);
+void _ZN9CUtilGame25clearFinalWaypointIndicesEv(void);
 void _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim(void);
 void _ZN9CUtilGame19getTeamOffsideLineYEilih(void);
 void _ZN9CUtilGame19getUnitHomePositionEP4UnitP8FieldPosi(void);
@@ -7819,7 +7819,7 @@ extern "C" asm void _ZN9CUtilGame25updateShootChainExecutionEv(void)
     bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r6, r0
     mov r0, r10
-    bl _ZN9CUtilGame19clearAllUnitTargetsEv
+    bl _ZN9CUtilGame25clearFinalWaypointIndicesEv
     ldr r0, =gLogicThink
     ldrb r0, [r0, #0x887]
     cmp r0, #0
@@ -8111,7 +8111,7 @@ void CUtilGame::resetAllMatchTargets(int resetFlags)
     for (int defender = 0; defender < 5; defender++) {
         InvalidateFieldPos(getUnitDefensePosPtr(defender));
     }
-    clearAllUnitTargets();
+    clearFinalWaypointIndices();
     clearAllUnitFieldFlags();
 }
 
