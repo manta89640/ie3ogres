@@ -247,7 +247,7 @@ void _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll(void);
 void _ZN9CUtilGame22thinkActionTacticsMoveEP4Unit(void);
 void _ZN9CUtilGame22triggerActionFlagUnitsEtmP4Unit(void);
 void _ZN9CUtilGame22updateBattleTransitionEv(void);
-void _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit(void);
+void _ZN9CUtilGame17rollCpuMoveChanceEP4Unit(void);
 void _ZN9CUtilGame23checkShootGoalCollisionEP9BallStatei(void);
 void _ZN9CUtilGame23findNearestActiveKeeperEi(void);
 void _ZN9CUtilGame23getCurrentEncountRecordEv(void);
@@ -7804,7 +7804,7 @@ L__ZN9CUtilGame25updateShootChainExecutionEv__0214F984:
     beq L__ZN9CUtilGame25updateShootChainExecutionEv__0214FA78
     mov r0, r10
     mov r1, r9
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     bne L__ZN9CUtilGame25updateShootChainExecutionEv__0214FA50
     mov r0, r10
@@ -7849,7 +7849,7 @@ L__ZN9CUtilGame25updateShootChainExecutionEv__0214FAB4:
     bl _ZN9CUtilGame19releaseBallFromUnitEP4Uniti
     b L__ZN9CUtilGame25updateShootChainExecutionEv__0214FB10
 L__ZN9CUtilGame25updateShootChainExecutionEv__0214FAD4:
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     bne L__ZN9CUtilGame25updateShootChainExecutionEv__0214FAF0
     mov r0, r10
@@ -8134,7 +8134,7 @@ L__ZN9CUtilGame26findNearestChasingTeammateEP4Unit__02150038:
     ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
     mov r0, r10
     mov r1, r4
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     bne L__ZN9CUtilGame26findNearestChasingTeammateEP4Unit__02150080
     mov r0, r10

@@ -80,8 +80,12 @@ struct STacticsState {
 };
 
 struct SFormationSlot {
-    u8 isActive;
-    u8 slotHeader[7];
+    u8 positionType;
+    s8 shootRateAdjustment;
+    s8 passRateAdjustment;
+    s8 skillRateAdjustment;
+    s8 moveRateAdjustment;
+    u8 slotPadding[3];
     fx32 posX;
     fx32 posY;
     fx32 kickoffDefensePos[2];
@@ -101,7 +105,7 @@ struct SFormationSlot {
 
     BOOL isSlotActive(void) const
     {
-        return this->isActive != 0;
+        return this->positionType != 0;
     }
 };
 
@@ -446,9 +450,9 @@ public:
     int getTeamShootPower(int teamIdx);
     void updateShootBattleStateA(void);
     void updateShootBattleStateB(void);
-    void updateShootBattleStateC(void);
-    void updateShootBattleStateD(void);
-    void updateShootBattleStateE(void);
+    BOOL rollCpuShootChance(Unit *unit);
+    BOOL rollCpuPassChance(Unit *unit);
+    BOOL rollCpuSkillChance(Unit *unit);
     int adjustUnitTpPercent(int unitNo, int percent, int useMaximum);
     int adjustUnitStaminaPercent(int unitNo, int percent, int useMaximum);
     void startScriptedPk(int side, BOOL resume);
@@ -476,7 +480,7 @@ public:
     void updateBallCameraCenterOffset(void);
     BOOL isPastFarShootLine(int teamIdx, fx32 y);
     void onShootGoalEvent(Unit *unit);
-    BOOL canUnitInterceptPassNow(Unit *unit);
+    BOOL rollCpuMoveChance(Unit *unit);
     fx32 getUnitPassRange(Unit *unit);
     fx32 getHomePassRange(void);
     fx32 getAwayPassRange(void);

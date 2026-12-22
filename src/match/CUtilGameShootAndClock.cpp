@@ -31,10 +31,6 @@ struct SFieldShootLines {
 extern SFieldShootLines gFieldEnvShootLines;
 extern u8 gFieldEnvShootParamA[];
 extern u8 gGoalAreaBounds[];
-extern u8 gMatchHudFlagA[];
-extern u8 gMatchHudFlagB[];
-extern u8 gMatchHudFlagC[];
-extern u8 gMatchHudFlagD[];
 extern u8 gPlayScreenCtx[];
 extern u8 gShootChainStrA[];
 extern u8 gShootChainStrB[];
@@ -84,7 +80,6 @@ void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
 void _ZN11CLogicThink19swapTeamRosterSlotsEiii(void);
 void _ZN11CLogicThink21getSpecialMatchRuleIdEv(void);
 void _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti(void);
-void _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit(void);
 void _ZN11STeamRoster9getUnitNoEi(void);
 void _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit(void);
 void _ZN13STacticsState10getTeamIdxEv(void);
@@ -101,7 +96,6 @@ void _ZN4Unit12setDirectionEhi(void);
 void _ZN4Unit13addFieldFlagsEt(void);
 void _ZN4Unit14isActionLockedEv(void);
 void _ZN4Unit6canActEv(void);
-void _ZN6Random5RandBEm(void);
 void _ZN7CConfig8getParamEPKc(void);
 void _ZN9CUtilGame12getGoalLineYEil(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
@@ -134,7 +128,6 @@ void _ZN9CUtilGame25getFieldCoordinatePercentEli(void);
 void _ZN9CUtilGame27getFieldCoordinateAtPercentEii(void);
 void _ZN9CUtilGame21getActiveTacticsStateEv(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
-void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll(void);
 void _ZN9CUtilGame24getAntiShootRecordBeforeEi(void);
 void _ZN9CUtilGame24updateShootChainSequenceEv(void);
@@ -1183,289 +1176,89 @@ f35_L11:
 }
 #endif
 
-#ifdef NONMATCHING
-void CUtilGame::updateShootBattleStateC(void)
-{
+enum CpuAction { CpuShoot, CpuPass, CpuSkill, CpuMove };
 
-}
-#else
-asm void CUtilGame::updateShootBattleStateC(void)
+static inline BOOL rollFormationAdjustedChance(Unit *unit, int baseRate, int teamBonus, CpuAction action)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    movs r7, r1
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    mov r0, r7
-    bl _ZN4Unit11getSaveDataEv
-    ldrb r4, [r0, #0x60]
-    mov r0, r7
-    bl _Z14GetUnitTeamIdxP4Unit
-    ldr r6, =gLogicThink
-    mov r1, r0
-    mov r0, r6
-    bl _ZN11CLogicThink11getTeamInfoEi
-    cmp r0, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    ldrsb r5, [r0, #0x36]
-    mov r0, r6
-    mov r1, r7
-    bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
-    mov r6, r0
-    mov r0, r7
-    bl _Z16GetUnitPitchSideP4Unit
-    mov r1, #0xb
-    mul lr, r0, r1
-    add r7, lr, #0xb
-    cmp lr, r7
-    mov r12, #0
-    bge f36_L1
-    ldr r2, =gFormationSlots
-    mov r0, #0x88
-f36_L0:
-    mul r3, lr, r0
-    ldrb r1, [r2, r3]
-    cmp r6, r1
-    ldreq r0, =gMatchHudFlagA
-    ldreqsb r12, [r0, r3]
-    beq f36_L1
-    add lr, lr, #1
-    cmp lr, r7
-    blt f36_L0
-f36_L1:
-    add r0, r4, r5
-    add r0, r12, r0
-    mov r0, r0, lsl #0x10
-    mov r4, r0, asr #0x10
-    cmp r4, #0x64
-    mov r0, #0x64
-    movgt r4, #0x64
-    bl _ZN6Random5RandBEm
-    mov r0, r0, lsl #0x18
-    mov r1, r0, asr #0x18
-    mov r0, r4, lsl #0x18
-    cmp r1, r0, asr #24
-    movlt r0, #1
-    movge r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    int positionType = gLogicThink.getUnitFormationPosType(unit);
+    int limit;
+    int slot = GetUnitPitchSide(unit) * 11;
+    limit = slot + 11;
+    int slotBonus = 0;
+    for (; slot < limit; slot++) {
+        if (gFormationSlots[slot].positionType == positionType) {
+            slotBonus = action == CpuShoot ? gFormationSlots[slot].shootRateAdjustment :
+                action == CpuPass ? gFormationSlots[slot].passRateAdjustment :
+                action == CpuSkill ? gFormationSlots[slot].skillRateAdjustment :
+                gFormationSlots[slot].moveRateAdjustment;
+            break;
+        }
+    }
+    s16 chance = baseRate + teamBonus + slotBonus;
+    if (chance > 100) {
+        chance = 100;
+    }
+    return (s8)Random::RandB(100) < (s8)chance;
 }
-#endif
 
-#ifdef NONMATCHING
-void CUtilGame::updateShootBattleStateD(void)
+BOOL CUtilGame::rollCpuShootChance(Unit *unit)
 {
+    if (unit == NULL) {
+        return FALSE;
+    }
+    int baseRate = unit->getSaveData()->shoot_percent_;
+    st_team_info *team = gLogicThink.getTeamInfo(GetUnitTeamIdx(unit));
+    if (team == NULL) {
+        return FALSE;
+    }
+    int teamBonus = team->tir.shoot_rate_correct;
+    return rollFormationAdjustedChance(unit, baseRate, teamBonus, CpuShoot);
+}
 
-}
-#else
-asm void CUtilGame::updateShootBattleStateD(void)
+BOOL CUtilGame::rollCpuPassChance(Unit *unit)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    movs r7, r1
-    mov r4, r0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    bl _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
-    cmp r0, #0
-    beq f37_L0
-    mov r0, r4
-    mov r1, r7
-    bl _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit
-    cmp r0, #0
-    movne r0, #1
-    ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-f37_L0:
-    mov r0, r7
-    bl _ZN4Unit11getSaveDataEv
-    ldrb r4, [r0, #0x61]
-    mov r0, r7
-    bl _Z14GetUnitTeamIdxP4Unit
-    ldr r6, =gLogicThink
-    mov r1, r0
-    mov r0, r6
-    bl _ZN11CLogicThink11getTeamInfoEi
-    cmp r0, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    ldrsb r5, [r0, #0x37]
-    mov r0, r6
-    mov r1, r7
-    bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
-    mov r6, r0
-    mov r0, r7
-    bl _Z16GetUnitPitchSideP4Unit
-    mov r1, #0xb
-    mul lr, r0, r1
-    add r7, lr, #0xb
-    cmp lr, r7
-    mov r12, #0
-    bge f37_L2
-    ldr r2, =gFormationSlots
-    mov r0, #0x88
-f37_L1:
-    mul r3, lr, r0
-    ldrb r1, [r2, r3]
-    cmp r6, r1
-    ldreq r0, =gMatchHudFlagB
-    ldreqsb r12, [r0, r3]
-    beq f37_L2
-    add lr, lr, #1
-    cmp lr, r7
-    blt f37_L1
-f37_L2:
-    add r0, r4, r5
-    add r0, r12, r0
-    mov r0, r0, lsl #0x10
-    mov r4, r0, asr #0x10
-    cmp r4, #0x64
-    mov r0, #0x64
-    movgt r4, #0x64
-    bl _ZN6Random5RandBEm
-    mov r0, r0, lsl #0x18
-    mov r1, r0, asr #0x18
-    mov r0, r4, lsl #0x18
-    cmp r1, r0, asr #24
-    movlt r0, #1
-    movge r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    if (unit == NULL) {
+        return FALSE;
+    }
+    if (isEffectiveGoalkeeper(unit) && isUnitInPenaltyArea(unit)) {
+        return TRUE;
+    }
+    int baseRate = unit->getSaveData()->pass_percent_;
+    st_team_info *team = gLogicThink.getTeamInfo(GetUnitTeamIdx(unit));
+    if (team == NULL) {
+        return FALSE;
+    }
+    int teamBonus = team->tir.pass_rate_correct;
+    return rollFormationAdjustedChance(unit, baseRate, teamBonus, CpuPass);
 }
-#endif
 
-#ifdef NONMATCHING
-void CUtilGame::updateShootBattleStateE(void)
+BOOL CUtilGame::rollCpuSkillChance(Unit *unit)
 {
+    if (unit == NULL) {
+        return FALSE;
+    }
+    int baseRate = unit->getSaveData()->skill_percent_;
+    st_team_info *team = gLogicThink.getTeamInfo(GetUnitTeamIdx(unit));
+    if (team == NULL) {
+        return FALSE;
+    }
+    int teamBonus = team->tir.skill_rate_correct;
+    return rollFormationAdjustedChance(unit, baseRate, teamBonus, CpuSkill);
+}
 
-}
-#else
-asm void CUtilGame::updateShootBattleStateE(void)
+BOOL CUtilGame::rollCpuMoveChance(Unit *unit)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    movs r7, r1
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    mov r0, r7
-    bl _ZN4Unit11getSaveDataEv
-    ldrb r4, [r0, #0x62]
-    mov r0, r7
-    bl _Z14GetUnitTeamIdxP4Unit
-    ldr r6, =gLogicThink
-    mov r1, r0
-    mov r0, r6
-    bl _ZN11CLogicThink11getTeamInfoEi
-    cmp r0, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    ldrsb r5, [r0, #0x38]
-    mov r0, r6
-    mov r1, r7
-    bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
-    mov r6, r0
-    mov r0, r7
-    bl _Z16GetUnitPitchSideP4Unit
-    mov r1, #0xb
-    mul lr, r0, r1
-    add r7, lr, #0xb
-    cmp lr, r7
-    mov r12, #0
-    bge f38_L1
-    ldr r2, =gFormationSlots
-    mov r0, #0x88
-f38_L0:
-    mul r3, lr, r0
-    ldrb r1, [r2, r3]
-    cmp r6, r1
-    ldreq r0, =gMatchHudFlagC
-    ldreqsb r12, [r0, r3]
-    beq f38_L1
-    add lr, lr, #1
-    cmp lr, r7
-    blt f38_L0
-f38_L1:
-    add r0, r4, r5
-    add r0, r12, r0
-    mov r0, r0, lsl #0x10
-    mov r4, r0, asr #0x10
-    cmp r4, #0x64
-    mov r0, #0x64
-    movgt r4, #0x64
-    bl _ZN6Random5RandBEm
-    mov r0, r0, lsl #0x18
-    mov r1, r0, asr #0x18
-    mov r0, r4, lsl #0x18
-    cmp r1, r0, asr #24
-    movlt r0, #1
-    movge r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    if (unit == NULL) {
+        return FALSE;
+    }
+    int baseRate = unit->getSaveData()->move_percent_;
+    st_team_info *team = gLogicThink.getTeamInfo(GetUnitTeamIdx(unit));
+    if (team == NULL) {
+        return FALSE;
+    }
+    int teamBonus = team->tir.move_rate_correct;
+    return rollFormationAdjustedChance(unit, baseRate, teamBonus, CpuMove);
 }
-#endif
-
-#ifdef NONMATCHING
-BOOL CUtilGame::canUnitInterceptPassNow(Unit *unit)
-{
-    (void)unit;
-    return FALSE;
-}
-#else
-asm BOOL CUtilGame::canUnitInterceptPassNow(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    movs r7, r1
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    mov r0, r7
-    bl _ZN4Unit11getSaveDataEv
-    ldrb r4, [r0, #0x63]
-    mov r0, r7
-    bl _Z14GetUnitTeamIdxP4Unit
-    ldr r6, =gLogicThink
-    mov r1, r0
-    mov r0, r6
-    bl _ZN11CLogicThink11getTeamInfoEi
-    cmp r0, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    ldrsb r5, [r0, #0x39]
-    mov r0, r6
-    mov r1, r7
-    bl _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit
-    mov r6, r0
-    mov r0, r7
-    bl _Z16GetUnitPitchSideP4Unit
-    mov r1, #0xb
-    mul lr, r0, r1
-    add r7, lr, #0xb
-    cmp lr, r7
-    mov r12, #0
-    bge f39_L1
-    ldr r2, =gFormationSlots
-    mov r0, #0x88
-f39_L0:
-    mul r3, lr, r0
-    ldrb r1, [r2, r3]
-    cmp r6, r1
-    ldreq r0, =gMatchHudFlagD
-    ldreqsb r12, [r0, r3]
-    beq f39_L1
-    add lr, lr, #1
-    cmp lr, r7
-    blt f39_L0
-f39_L1:
-    add r0, r4, r5
-    add r0, r12, r0
-    mov r0, r0, lsl #0x10
-    mov r4, r0, asr #0x10
-    cmp r4, #0x64
-    mov r0, #0x64
-    movgt r4, #0x64
-    bl _ZN6Random5RandBEm
-    mov r0, r0, lsl #0x18
-    mov r1, r0, asr #0x18
-    mov r0, r4, lsl #0x18
-    cmp r1, r0, asr #24
-    movlt r0, #1
-    movge r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
 
 int CUtilGame::adjustUnitTpPercent(int unitNo, int percent, int useMaximum)
 {

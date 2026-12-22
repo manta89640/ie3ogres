@@ -19,7 +19,7 @@ void _ZN9CUtilGame19restartFieldPlayersEv(void);
 void _ZN9CUtilGame21calcUnitTurnStepAngleEP4Unitt(void);
 void _ZN9CUtilGame19shouldUnitChaseBallEi(void);
 void _ZN9CUtilGame21calcRemainingPathCostEP4UnitPK9SVec2Fx32(void);
-void _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit(void);
+void _ZN9CUtilGame17rollCpuMoveChanceEP4Unit(void);
 void _ZN9CUtilGame22updateUnitActionMotionEP4Unit(void);
 void _ZN9CUtilGame21calcActionDestinationEP4UnitPK16SThinkActionDataP8FieldPos(void);
 void _ZN9CUtilGame22thinkActionIdleDribbleEP4Unit(void);
@@ -352,7 +352,7 @@ asm BOOL CUtilGame::assignBallInterceptThink(Unit *unit, BallState *ball)
     mov r0, r7
     mov r1, r6
     beq abit_L4
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     beq abit_L3
     mov r5, #0x11

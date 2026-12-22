@@ -620,19 +620,7 @@ gFileIO:
 	.space 0x94C
 	.global gFormationSlots
 gFormationSlots:
-	.space 0x01
-	.global gMatchHudFlagA
-gMatchHudFlagA:
-	.space 0x01
-	.global gMatchHudFlagB
-gMatchHudFlagB:
-	.space 0x01
-	.global gMatchHudFlagC
-gMatchHudFlagC:
-	.space 0x01
-	.global gMatchHudFlagD
-gMatchHudFlagD:
-	.space 0xBAC
+	.space 0xBB0
 	.global unk_0209D7C0
 unk_0209D7C0:
 	.space 0xF00

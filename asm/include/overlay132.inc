@@ -223,10 +223,6 @@
 .public _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti
 .public _ZN11CLogicThink19swapTeamRosterSlotsEiii
 .public gFormationSlots
-.public gMatchHudFlagA
-.public gMatchHudFlagB
-.public gMatchHudFlagC
-.public gMatchHudFlagD
 .public gFieldEnvGoalZ
 .public gFieldEnvShootLines
 .public _Z26SetPlayScreenFieldOverlayBi

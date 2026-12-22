@@ -198,7 +198,7 @@ void _ZN9CUtilGame22triggerActionFlagUnitsEtmP4Unit(void);
 void _ZN9CUtilGame22tryDribblePastDefenderEP4Unit(void);
 void _ZN9CUtilGame22tryStartUnitDribbleRunEP4UnitP8FieldPos(void);
 void _ZN9CUtilGame23advanceShootChainRecordEP11ShootRecordhh(void);
-void _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit(void);
+void _ZN9CUtilGame17rollCpuMoveChanceEP4Unit(void);
 void _ZN9CUtilGame23checkKeeperInterceptionEP4UnitP9BallState(void);
 void _ZN9CUtilGame23clampAndSetUnitMovePathEP4UnitP8FieldPosii(void);
 void _ZN9CUtilGame23evalUnitSupportPositionEP4UnitP8FieldPosS2_i(void);
@@ -209,9 +209,9 @@ void _ZN9CUtilGame23notifyBallLaunchToUnitsEP4UnitP9BallStatei(void);
 void _ZN9CUtilGame23tryAdvanceUnitInTacticsEP4Unit(void);
 void _ZN9CUtilGame23tryInterceptOrChaseBallEP4Unit(void);
 void _ZN9CUtilGame23updateCommandEventStateEP4Uniti(void);
-void _ZN9CUtilGame23updateShootBattleStateCEv(void);
-void _ZN9CUtilGame23updateShootBattleStateDEv(void);
-void _ZN9CUtilGame23updateShootBattleStateEEv(void);
+void _ZN9CUtilGame18rollCpuShootChanceEP4Unit(void);
+void _ZN9CUtilGame17rollCpuPassChanceEP4Unit(void);
+void _ZN9CUtilGame18rollCpuSkillChanceEP4Unit(void);
 void _ZN9CUtilGame23updateUnitFormationStepEP4Unit(void);
 void _ZN9CUtilGame24assignBallInterceptThinkEP4UnitP9BallState(void);
 void _ZN9CUtilGame24assignUnitLooseBallChaseEP4Unit(void);
@@ -1670,7 +1670,7 @@ L__ZN9CUtilGame25assignTeamDefenseMarkingsEv__021516BC:
     bne L__ZN9CUtilGame25assignTeamDefenseMarkingsEv__02151764
     mov r0, r10
     mov r1, r8
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     bne L__ZN9CUtilGame25assignTeamDefenseMarkingsEv__02151714
     mov r0, r10
@@ -2967,7 +2967,7 @@ L__ZN9CUtilGame18setUnitDribblePathEP4UnitP8FieldPosii__02152934:
     mov r0, r8
     mov r1, r7
     mov r5, #0
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     bne L__ZN9CUtilGame18setUnitDribblePathEP4UnitP8FieldPosii__02152970
     mov r0, r8
@@ -3017,7 +3017,7 @@ extern "C" asm void _ZN9CUtilGame22thinkActionAdvanceBallEP4Unit(void)
     beq L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152A30
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     bne L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152A04
     mov r0, r5
@@ -3094,7 +3094,7 @@ L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152AB4:
 L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152B00:
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     bne L__ZN9CUtilGame22thinkActionAdvanceBallEP4Unit__02152B28
     mov r0, r5
@@ -3623,7 +3623,7 @@ extern "C" asm void _ZN9CUtilGame18calcCpuCommandRateEP4Uniti(void)
 L__ZN9CUtilGame18calcCpuCommandRateEP4Uniti__021531D4:
     mov r0, r6
     mov r1, r5
-    bl _ZN9CUtilGame23updateShootBattleStateEEv
+    bl _ZN9CUtilGame18rollCpuSkillChanceEP4Unit
     cmp r0, #0
     movne r0, #0x64
     moveq r0, #0
@@ -3772,7 +3772,7 @@ L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__021533CC:
     beq L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__02153584
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23updateShootBattleStateDEv
+    bl _ZN9CUtilGame17rollCpuPassChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__02153584
     mov r0, r4
@@ -3881,7 +3881,7 @@ L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__02153528:
 L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__02153584:
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionPassOrShootEP4Unit__021535B0
     add r2, sp, #0x24
@@ -4064,7 +4064,7 @@ L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__0215381C:
     beq L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__021539C0
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23updateShootBattleStateDEv
+    bl _ZN9CUtilGame17rollCpuPassChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__021539C0
     mov r0, r4
@@ -4182,7 +4182,7 @@ L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__021539C0:
 L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__021539F0:
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionChaseLooseEP4Unit__02153A1C
     add r2, sp, #0x24
@@ -4399,7 +4399,7 @@ L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153D14:
     beq L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153E68
     mov r0, r8
     mov r1, r7
-    bl _ZN9CUtilGame23updateShootBattleStateDEv
+    bl _ZN9CUtilGame17rollCpuPassChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153E68
     mov r0, r7
@@ -4484,7 +4484,7 @@ L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153E14:
 L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153E68:
     mov r0, r8
     mov r1, r7
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionSupportRunEP4Unit__02153E94
     add r2, sp, #0x24
@@ -4683,7 +4683,7 @@ L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__02154134:
     beq L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__021542E8
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23updateShootBattleStateDEv
+    bl _ZN9CUtilGame17rollCpuPassChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__021542E8
     mov r0, r4
@@ -4792,7 +4792,7 @@ L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__0215428C:
 L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__021542E8:
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionMarkTargetEP4Unit__02154314
     add r2, sp, #0x24
@@ -4969,7 +4969,7 @@ L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__02154568:
     beq L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__0215472C
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23updateShootBattleStateDEv
+    bl _ZN9CUtilGame17rollCpuPassChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__0215472C
     mov r0, r4
@@ -5095,7 +5095,7 @@ L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__0215472C:
 L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__0215475C:
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionPressHolderEP4Unit__02154788
     add r2, sp, #0x24
@@ -5294,7 +5294,7 @@ L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154A34:
     beq L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154C70
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23updateShootBattleStateDEv
+    bl _ZN9CUtilGame17rollCpuPassChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154C70
     mov r0, r4
@@ -5439,7 +5439,7 @@ L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154C44:
 L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154C70:
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154C9C
     add r2, sp, #0x24
@@ -5611,7 +5611,7 @@ L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02154EDC:
     beq L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02155024
     mov r0, r10
     mov r1, r9
-    bl _ZN9CUtilGame23updateShootBattleStateDEv
+    bl _ZN9CUtilGame17rollCpuPassChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02155024
     mov r0, r9
@@ -5693,7 +5693,7 @@ L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02154FB4:
 L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02155024:
     mov r0, r10
     mov r1, r9
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkActionHoldLinePosEP4Unit__02155050
     add r2, sp, #0x24
@@ -7340,7 +7340,7 @@ L__ZN9CUtilGame24tryTriggerCpuShootActionEP4Unit__02156814:
 L__ZN9CUtilGame24tryTriggerCpuShootActionEP4Unit__02156834:
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23updateShootBattleStateCEv
+    bl _ZN9CUtilGame18rollCpuShootChanceEP4Unit
     cmp r0, #0
     moveq r0, #0
     ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -7632,7 +7632,7 @@ extern "C" asm void _ZN9CUtilGame23tryInterceptOrChaseBallEP4Unit(void)
     bl _ZN9CUtilGame24calcDefenderMarkPositionEP4UnitP8FieldPosS2_
     mov r0, r6
     mov r1, r5
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame23tryInterceptOrChaseBallEP4Unit__02156BFC
     mov r2, #0x18
@@ -7831,7 +7831,7 @@ extern "C" asm void _ZN9CUtilGame22evalUnitPressOrDribbleEP4Unit(void)
     beq L__ZN9CUtilGame22evalUnitPressOrDribbleEP4Unit__02156EA8
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame23updateShootBattleStateDEv
+    bl _ZN9CUtilGame17rollCpuPassChanceEP4Unit
     cmp r0, #0
     addeq sp, sp, #0x18
     moveq r0, r7
@@ -7980,7 +7980,7 @@ extern "C" asm void _ZN9CUtilGame22thinkTacticsAttackMoveEP4Unit(void)
 L__ZN9CUtilGame22thinkTacticsAttackMoveEP4Unit__02157074:
     mov r0, r10
     mov r1, r9
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame22thinkTacticsAttackMoveEP4Unit__021570A0
     add r2, sp, #0xc

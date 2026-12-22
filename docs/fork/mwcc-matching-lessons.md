@@ -794,3 +794,10 @@ rebuilding disabled. In `getNextMatchPhase`, a chain of equality tests on
 an unsigned phase emits the 0x1249 bit test for the five period ends.
 For `isMatchEnding`, store the logical result in a BOOL and test it against
 zero with logical rebuilding disabled to preserve the final normalization.
+
+### CPU formation adjustments
+
+The four CPU action rolls share an inline helper after the player and team
+rates have been loaded. A constant action enum folds to a single signed field
+load. Declaring the loop limit before the slot preserves r7 for the limit.
+The separate labels at offsets 1 through 4 are fields of the formation slots.

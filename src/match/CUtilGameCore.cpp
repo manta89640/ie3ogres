@@ -869,7 +869,7 @@ BOOL CUtilGame::assignPassInterceptor(int teamIdx, int excludedUnitIdx)
     }
     Unit *interceptor = GetUnit(bestUnitIdx);
     if (interceptor != NULL) {
-        if (!canUnitInterceptPassNow(interceptor)) {
+        if (!rollCpuMoveChance(interceptor)) {
             assignUnitLooseBallChase(interceptor);
             return FALSE;
         }

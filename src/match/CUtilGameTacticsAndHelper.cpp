@@ -112,7 +112,7 @@ void _ZN9CUtilGame26getCurrentMatchStatePacketEv(void);
 void _ZN9CUtilGame22getUnitTacticsRoleMaskEP4Unit(void);
 void _ZN9CUtilGame18isPeriodTransitionEv(void);
 void _ZN9CUtilGame22isTacticsBlockedByZoneEv(void);
-void _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit(void);
+void _ZN9CUtilGame17rollCpuMoveChanceEP4Unit(void);
 void _ZN9CUtilGame23countTeamUnitsAvailableEi(void);
 void _ZN9CUtilGame23getActiveTacticsElapsedEv(void);
 void _ZN9CUtilGame23getCpuShootFlagsForUnitEP4Uniti(void);
@@ -285,7 +285,7 @@ L__ZN9CUtilGame27calcUnitFormationMoveTargetEP4UnitP8FieldPosS2_i__02158114:
 L__ZN9CUtilGame27calcUnitFormationMoveTargetEP4UnitP8FieldPosS2_i__02158168:
     mov r0, r8
     mov r1, r7
-    bl _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit
+    bl _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
     cmp r0, #0
     beq L__ZN9CUtilGame27calcUnitFormationMoveTargetEP4UnitP8FieldPosS2_i__021581EC
     cmp r4, #0
