@@ -6,7 +6,7 @@ from english_clubs import CLUBS, FIRST_TEAM, FIRST_WEAR, NODE, PRINCIPAL, QUESTI
 from english_kits import LABELS, PORTRAITS, club_label, glyph, indexed, source_label
 from great_valley import DATA, ROOT, GameData, colors, ieutil, table
 from great_valley_recruits import SCOUT_EVENT
-from skip_prologue import read_archive, ssd
+from story_archive import read_archive, ssd
 from test_great_valley_recruits import archive, packed
 from test_great_valley_uniforms import indices, portrait_palettes, texture
 from test_shroud_academy import BUILT, check_kit

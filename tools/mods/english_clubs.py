@@ -8,7 +8,7 @@ from great_valley import DATA, GameData, items, table
 from great_valley_recruits import PRINCIPAL, RAIMON_STUDENT
 from great_valley_story import call, encode, expr
 from shroud_academy import LOGIC, NODE
-from skip_prologue import pack, read_archive, ssd, text
+from story_archive import pack, read_archive, ssd, text
 
 TITLE = 'イングランドクラブ対戦ルート'
 QUESTION = 'イングランドのクラブに挑戦する？'

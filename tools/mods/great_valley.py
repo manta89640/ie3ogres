@@ -6,7 +6,7 @@ import sys
 import zlib
 from pathlib import Path
 
-from skip_prologue import ROOT
+from story_archive import ROOT
 from gamedata import GameData, ieutil, table
 from great_v import FORMATION, install as install_formation
 

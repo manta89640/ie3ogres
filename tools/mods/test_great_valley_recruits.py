@@ -3,7 +3,7 @@ import struct
 
 from great_valley import DATA, ROOT, GameData
 from great_valley_recruits import ENCOUNTERS, MACHINE, RECRUITS, SCOUT_EVENT, name_search
-from skip_prologue import CHAPTER_1, read_archive, ssd
+from story_archive import CHAPTER_1, read_archive, ssd
 
 
 def packed(name):

@@ -4,7 +4,8 @@ import zlib
 
 from great_valley import (DATA, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SPRITE_SET, STATS, TEAM, UNITS, WEAR,
                           GameData, ieutil, sprite_palette, table)
-from great_valley_story import EVENTS, KINGDOM, PARTICIPANTS, call, encode, expr, functions, new_game, story, ssd, text
+from great_valley_story import (EVENTS, KINGDOM, PARTICIPANTS, TEAM_SELECTION, call, encode, expr, free_lineup,
+                                functions, set_starting_lineup, story, ssd, text)
 from great_v import DOT_PRISON, FORMATION, ITEM, NAME, RECORD, SLOT, formation_record
 from record_great_valley import jobs
 from test_save import stat_at
@@ -97,19 +98,28 @@ def check_scripts(players):
     events, matches = archive('eve'), archive('mch')
     for scripts in (events, matches):
         assert not any('強制コマンド'.encode('cp932') in data for data in scripts.values())
-    opening = ssd.parse(events[story.CHAPTER_1], False)
-    setup = text.tree_from_insts(opening)
-    new_game(setup)
-    assert encode(setup) == events[story.CHAPTER_1]
+    chapter = text.tree_from_insts(ssd.parse(events[story.CHAPTER_1], False))
+    opening, = (node['block'] for node in chapter if call(0x7001, {'ptr': 'G7'}, 35080000) in node.get('block', []))
+    assert [n for n in opening if n.get('op') in (0x201B, 0x202F, 0x4019, 0x403E, 0x40F3)] == [
+        call(0x201B, 10010), call(0x202F, 1, {'str': 'atdn_02'}, 0), call(0x202F, 1, {'str': 'mpd_m00'}, 0),
+        call(0x4019, {'str': 'mr88b41'}), call(0x403E, 2470, 5, 10, 0, 1, 1), call(0x40F3, 501, 1)]
+    assert call(0x40D3, 1) in opening and call(0x40CD, 2470, 1) in opening
+    selection = ssd.parse(events[TEAM_SELECTION], False)
+    setup = text.tree_from_insts(selection)
+    free_lineup(setup, TEAM_SELECTION)
+    set_starting_lineup(setup)
+    assert encode(setup) == events[TEAM_SELECTION]
     lineup = UNITS[:11] + (1, 3, 30, 10, 2381)
-    slots = [(i.args[0][1], i.args[1][1]) for i in opening if i.op == 0x4073]
-    assert slots[:16] == list(zip(lineup, ROSTER_SLOTS, strict=True))
-    assert [i.args[2][1] for i in opening if i.op == 0x403E and len(i.args) == 3][:16] == list(ROSTER_SLOTS)
-    recruits = [i.args[0][1] for i in opening if i.op == 0x403E]
-    assert recruits[:27] == list(lineup) + [u for u in story.MATCH_LINEUP if u not in lineup]
-    assert ssd.Inst(0x40F3, 1, [(1, TEAM), (1, 1)]) in opening
-    assert [i.args for i in opening if i.op == 0x412E] == [[(1, 50)]]
-    assert opening.count(ssd.Inst(0x404B, 1, [(1, 517)])) == 1
+    slots = [(i.args[0][1], i.args[1][1]) for i in selection if i.op == 0x4073]
+    assert slots == list(zip(lineup, ROSTER_SLOTS, strict=True))
+    assert ssd.Inst(0x40F4, 1, [(1, UNITS[0])]) in selection
+    assert ssd.Inst(0x40F3, 1, [(1, TEAM), (1, 1)]) in selection
+    recruits = [i.args[0][1] for code in (32010100, 32010200, TEAM_SELECTION)
+                for i in ssd.parse(events[code], False) if i.op == 0x403E]
+    assert all(recruits.count(unit) == 1 for unit in lineup)
+    assert [i.args for i in selection if i.op == 0x412E] == [[(1, FORMATION)]]
+    for item in (ITEM, 968):
+        assert selection.count(ssd.Inst(0x404B, 1, [(1, item)])) == 1
     for item in (959, 979, 502):
         assert ssd.Inst(0x404B, 1, [(1, item)]) in ssd.parse(events[KINGDOM], False)
     grants = 0

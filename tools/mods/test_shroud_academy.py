@@ -9,7 +9,7 @@ from shroud_academy import BONUS, CAPTAIN, KEEPER, MATCHES, NAME, NODE, REMATCH_
 from shroud_academy import ENGLAND, ENGLAND_AWAY, ENGLAND_SCOUTS, ENGLAND_WEAR, SHROUD_AWAY, england_names
 from england_kit import TILES
 from shroud_kit import GREAT_VALLEY_TILES, NAME_TILES, OUTLINES, source_label
-from skip_prologue import read_archive, ssd
+from story_archive import read_archive, ssd
 from test_great_valley_recruits import archive, packed
 from test_great_valley_uniforms import check_portraits, indices, portrait_palettes, texture
 from test_southampton import sprites

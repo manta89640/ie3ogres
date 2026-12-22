@@ -4,7 +4,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-import skip_prologue as story
+import story_archive as story
 from great_v import ITEM as GREAT_V_ITEM
 from great_valley import FORMATION, TEAM, WEAR, UNITS, MANUALS, ROSTER_SLOTS, GameData, table
 from actscript import ssd, text
@@ -12,6 +12,7 @@ from actscript import ssd, text
 EVENTS = {6:32022000, 7:32031200, 9:32041600, 10:32052400, 11:32061700, 12:32061800, 15:32100800}
 PARTICIPANTS = {6:(2404,3001), 7:(3001,10), 9:(2338,2,3005,3002,3001,1,3,3006,10),
                 10:(1,30,3005), 11:(30,), 12:(2381,10,3004,3001), 15:(1,)}
+TEAM_SELECTION = 32011000
 KINGDOM = 32091650
 SET_STARTING_FORMATION = 0x412E
 DEFAULT = bytes.fromhex('f3400201110000000100000001000000')
@@ -52,11 +53,11 @@ def free_lineup(nodes, code):
                 assert code == 32061730 and nodes[i+1]['op'] == 0x6009
                 del nodes[i:i+3]
                 continue
-            if op in (0x40CC,0x40CD,0x40CE) or (op == 0x40CB and code in (32011000,32011800,32011850,32061730)):
+            if op in (0x40CC,0x40CD,0x40CE) or (op == 0x40CB and code in (TEAM_SELECTION,32011800,32011850,32061730)):
                 args[1] = {'int':0}
             if op == 0x40D3:
                 args[0] = {'int':0}
-            if op == 0x4073 and code in (32011000,32011800,32011850):
+            if op == 0x4073 and code in (TEAM_SELECTION,32011800,32011850):
                 del nodes[i]
                 continue
             if op == 0x40F3 and args[1] == {'int':1} and args[0].get('int') in (1,15,16,17,54):
@@ -64,34 +65,20 @@ def free_lineup(nodes, code):
         i += 1
 
 
-def new_game(tree):
-    old = story.initial_team()
-    old[1] = call(0x40F3,TEAM,1)
-    bench = (1,3,30,10,2381)
-    lineup = UNITS[:11]+bench
-    setup = old[:2] + [call(0x404B, GREAT_V_ITEM), call(SET_STARTING_FORMATION, FORMATION)]
-    for u,n in zip(lineup,ROSTER_SLOTS,strict=True):
-        setup.extend((call(0x403E,u,1,n),call(0x4073,u,n)))
-    for part in tree:
-        block = part.get('block', [])
-        if call(0x403E,UNITS[0],1,1) in block:
-            pos = block.index(old[1])-1
-            end = block.index(call(0x4073,bench[-1],16))+1
-            block[pos:end] = setup
-            return
-    start, = (part['block'] for part in tree if old[2] in part.get('block',[]))
-    pos = start.index(old[2])-2
-    assert start[pos:pos+len(old)] == old
-    for u in story.MATCH_LINEUP:
-        if u not in bench:
-            setup.append(call(0x403E,u,1))
-        setup.append(call(0x40D1,u,1))
-    party = (UNITS[0],UNITS[2],UNITS[7],UNITS[9])
-    setup.extend(call(0x4022,u,0) for u in party)
-    setup.append(call(0x4021,party[0],0))
-    setup.extend(call(0x408A,u,n) for n,u in enumerate(party,1))
-    setup += [call(0x40F4,UNITS[0]),call(0x404B,968)]
-    start[pos:pos+len(old)] = setup
+def set_starting_lineup(tree):
+    scene, = (tree[b]['block'] for _, fn, b in functions(tree)
+              if fn == 0x1023 and call(0x403E, 2381, 1) in tree[b]['block'])
+    end = scene.index(call(0x4087, 1, 11))
+    setup = [call(0x404B, GREAT_V_ITEM), call(SET_STARTING_FORMATION, FORMATION), call(0x404B, 968)]
+    for unit, slot in zip(UNITS[:11], ROSTER_SLOTS[:11], strict=True):
+        setup.append(call(0x403E, unit, 1, slot))
+    for unit, slot in zip(UNITS[:11] + (1, 3, 30, 10, 2381), ROSTER_SLOTS, strict=True):
+        setup.append(call(0x4073, unit, slot))
+    setup.append(call(0x40F4, UNITS[0]))
+    start = scene.index(setup[0]) if setup[0] in scene else end
+    if start != end and scene[start:end] not in (setup, [n for n in setup if n['op'] != 0x4073]):
+        raise ValueError("Unexpected team selection commands")
+    scene[start:end] = setup
 
 
 def gate_scenes(tree, match):
@@ -145,11 +132,11 @@ def update_scripts(source):
         for key,data in records.items():
             if name=='mch' and key-34010000 not in PARTICIPANTS:
                 continue
-            if name=='eve' and not (key==story.CHAPTER_1 or key in rewards or key in (32011000,32011800,32011850)
+            if name=='eve' and not (key in rewards or key in (TEAM_SELECTION,32011800,32011850)
                     or '強制コマンド'.encode('cp932') in data or DEFAULT in data):
                 continue
             ins = ssd.parse(data,False)
-            if name=='eve' and key!=story.CHAPTER_1 and key not in rewards and key not in (32011000,32011800,32011850) and '強制コマンド'.encode('cp932') not in data:
+            if name=='eve' and key not in rewards and key not in (TEAM_SELECTION,32011800,32011850) and '強制コマンド'.encode('cp932') not in data:
                 for i in ins:
                     if i.op==0x40f3 and i.args==[(1,1),(1,1)]:
                         i.args[0]=(1,TEAM)
@@ -163,8 +150,8 @@ def update_scripts(source):
                     grants = [call(0x4059,i.args[0][1],i.args[1][1]) for i in ins if i.op==0x4059]
                     rewards[EVENTS[match]]=grants
                     gate_scenes(tree,match)
-                elif key==story.CHAPTER_1:
-                    new_game(tree)
+                elif key==TEAM_SELECTION:
+                    set_starting_lineup(tree)
                 elif key in rewards:
                     add_rewards(tree,rewards[key])
                 records[key]=encode(tree)

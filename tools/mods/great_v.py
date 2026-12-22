@@ -2,7 +2,7 @@
 
 import struct
 
-from skip_prologue import ROOT
+from story_archive import ROOT
 from gamedata import GameData, ieutil, table
 
 FORMATION = 50

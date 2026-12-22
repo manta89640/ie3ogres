@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 
 from great_valley import DATA, UNITS
-from skip_prologue import pack, read_archive, ssd, text
+from story_archive import pack, read_archive, ssd, text
 from great_valley_story import call, encode, expr
 
 LOGIC = DATA / 'logic'
