@@ -426,12 +426,12 @@ _ZN14BattleRuleInfo16getConditionTypeEi: ; 0x02073EA4
 	bx lr
 	arm_func_end _ZN14BattleRuleInfo16getConditionTypeEi
 
-	arm_func_start _Z23GetBattleRuleGoalTargetPv
-_Z23GetBattleRuleGoalTargetPv: ; 0x02073EAC
+	arm_func_start _ZN14BattleRuleInfo13getGoalTargetEi
+_ZN14BattleRuleInfo13getGoalTargetEi: ; 0x02073EAC
 	add r0, r0, r1, lsl #1
 	ldrsb r0, [r0, #1]
 	bx lr
-	arm_func_end _Z23GetBattleRuleGoalTargetPv
+	arm_func_end _ZN14BattleRuleInfo13getGoalTargetEi
 
 	arm_func_start FUN_02073eb8
 FUN_02073eb8: ; 0x02073EB8

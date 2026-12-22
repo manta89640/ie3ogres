@@ -416,8 +416,8 @@ public:
     void applyShooterCommandCost(void);
     void applyKeeperCommandCost(void);
     void applyActiveTacticsCost(void);
-    void updateMatchClockStep(void);
-    void updateMatchHalfEndCheck(void);
+    BOOL hasClinchedShootout(int teamIndex);
+    BOOL hasMetGoalLeadCondition(int teamIndex);
     void checkMatchEventTriggersA(void);
     void checkMatchEventTriggersB(void);
     void clearMatchEventFlagA(void);

@@ -36,6 +36,7 @@ struct BattleRuleInfo {
     BOOL isSpecialRuleEnabled(void);
     BOOL isDefaultRuleEnabled(void);
     BOOL isTeamKeeperRequired(int sideIdx);
+    int getGoalTarget(int teamIndex);
     u8 getConditionType(int idx);
 };
 
