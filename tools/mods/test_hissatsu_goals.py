@@ -1,11 +1,12 @@
 """Check the exported keeper and goal effects against the animated net."""
 
-from math import dist
+from math import atan2, dist, hypot, tau
 
 import hissatsu_goals as goals
 import hissatsu_keeper_impacts as keeper
 import hissatsu_kit as kit
 from effects import nsbma, nsbta
+from penguin_glide import contact_vertices
 
 
 def effect_path(code):
@@ -124,6 +125,17 @@ def test_inferno_flight():
                 assert abs(rates[name]-speeds[name]) <= 1, name
 
 
+def bark_center(faces, distance):
+    ring = set()
+    t = distance/goals.bloom.MASK_SPAN
+    for face in faces:
+        for (p, uv, _), (q, st, _) in zip(face, face[1:]+face[:1]):
+            if uv[1] <= t < st[1]:
+                ring.add(tuple(kit.lerp3(p, q, (t-uv[1])/(st[1]-uv[1]))))
+    assert ring
+    return [sum(axis)/len(ring) for axis in zip(*ring)]
+
+
 def test_bloom_flight():
     for code, contact, end in [(goals.BLOOM.code, goals.NET, goals.END),
                                (goals.BLOOM.code+10, keeper.CONTACT, goals.BLOOM.keeper_end)]:
@@ -158,19 +170,43 @@ def test_bloom_flight():
             points = list(zip(*[iter(geometry[name]["positions"])]*3))
             uvs = zip(*[iter(geometry[name]["uvs"])]*2)
             vertices = zip(points, uvs, geometry[name]["bind"], strict=True)
-            surfaces.append((name, list(zip(*[vertices]*3, strict=True))))
+            faces = list(zip(*[vertices]*3, strict=True))
+            surfaces.append((name, faces))
             middle = [y for x,y,z in points if abs(sign*(z-positions[0][2])-84) < 8]
             assert max(middle)-min(middle) > goals.bloom.SPINE_R*(1.25 if i else 1.6)
             distance = 0
+            curl = []
             for f, point in enumerate(positions):
                 distance = max(distance, sign*(point[2]-positions[0][2]))
                 front = max(0, distance-lag)
                 assert abs(masks[name][f]/4096-goals.bloom.mask_offset(front, 0)) < .001
-                if front:
-                    assert abs(sign*(tip["t"][f][2]-positions[0][2])-front) < .01
-                    axis = kit.apply3([0, 0, tip["s"][f][2]], tip["r"][f])
-                    end_point = kit.add3(tip["t"][f], axis)
-                    assert abs(dist(end_point, point)-(goals.bloom.TIP_GAP, 8, 12)[i]) < .01
+                if front <= 4:
+                    assert not tip["s"][f][2]
+                    continue
+                axis = kit.apply3([0, 0, tip["s"][f][2]], tip["r"][f])
+                x, y, z = kit.sub3(kit.add3(tip["t"][f], axis), point)
+                if front < 34:
+                    assert tip["s"][f][2] < dist(tip["t"][f], point)
+                    continue
+                gap = (goals.bloom.TIP_GAP, 8, 12)[i]
+                if sign < 0 and keeper.CONTACT-3 < f < keeper.BREAK+4:
+                    assert gap-.02 <= hypot(x, y, z) <= gap+4.02
+                else:
+                    assert abs(hypot(x, y, z)-gap) < .02
+                if i and (sign > 0 or f >= keeper.BREAK):
+                    curl.append((sign*x, y))
+            for a, b, pos, rot, scale in visible_poses(tip, opacity[f"tip{i}"]):
+                edge = goals.bloom.MASK_SPAN*(.5-(masks[name][a]+masks[name][b])/8192)
+                seat = sign*(pos[2]-positions[0][2])
+                assert 1.9 < edge-seat < 4.1, (code, name, a, b)
+                center = bark_center(faces, seat)
+                local = kit.apply3(kit.sub3(center, pos), kit.transpose(rot))
+                x, y, z = [v/s for v, s in zip(local, scale)]
+                assert hypot(x, y) < .7 and -.16 < z < .2, (code, name, a, b)
+            if i:
+                assert min(hypot(x, y) for x, y in curl) > (3 if sign > 0 else 6)
+                sweep = sum(atan2(y*u-x*v, x*u+y*v) for (x, y), (u, v) in zip(curl, curl[1:]))
+                assert sweep/tau > (.5 if sign > 0 else 1.5), (code, name)
         openings = []
         for name, bud in layers.items():
             if not name.startswith("flower"):
@@ -237,6 +273,68 @@ def visible_poses(joint, alpha):
             # Half-speed clips interpolate towards the first fully transparent key.
             yield (f, f+1, kit.lerp3(*joint["t"][f:f+2], .5),
                    kit.blend_rotation(*joint["r"][f:f+2], .5), kit.lerp3(*joint["s"][f:f+2], .5))
+
+
+def keeper_bounds(code, size):
+    parents, vertices = contact_vertices(size)
+    nodes = kit.node_list(f"model/char/pbb/pbb00{size:02}00.nsbmd")
+    joints = kit.api.motion_json(f"model/char/pcm/pcm{code}0{size}.pac/02.nsbca")["anims"][0]["joints"]
+    frames = len(joints[2]["t"])
+    for joint, node in zip(joints, nodes, strict=True):
+        for key in "tr":
+            if not joint[key]:
+                joint[key] = [node[key]]*frames
+    bounds = {}
+    for tick in range(2*frames-1):
+        a, b = tick//2, (tick+1)//2
+        positions, rotations = [], []
+        for joint, parent in zip(joints, parents, strict=True):
+            pos = kit.lerp3(joint["t"][a], joint["t"][b], .5)
+            rot = kit.blend_rotation(joint["r"][a], joint["r"][b], .5)
+            if parent >= 0:
+                pos = kit.add3(positions[parent], kit.apply3(pos, rotations[parent]))
+                rot = keeper.mul3(rot, rotations[parent])
+            positions.append(pos)
+            rotations.append(rot)
+        head = kit.add3(positions[10], kit.apply3([0, 3, 0], rotations[10]))
+        # Pad the body and boots for gloves, and reserve space for the separate head model.
+        extent = [head[0]+5, head[2]+5]
+        for vertex in vertices:
+            for k, axis in enumerate((0, 2)):
+                edge = sum(w*(positions[i][axis]+kit.apply3([x, y, z], rotations[i])[axis])
+                           for i, w, x, y, z in vertex)
+                extent[k] = max(extent[k], edge+1.5)
+        bounds[a, b] = extent
+    return bounds
+
+
+def test_bloom_keeper_clearance():
+    code = goals.BLOOM.code+10
+    bounds = [keeper_bounds(code, size) for size in range(3)]
+    path = effect_path(code)
+    joints = kit.api.motion_json(path+"/03.nsbca")["anims"][0]["joints"]
+    meshes = kit.api.model_json(path+"/01.nsbmd")["meshes"]
+    offsets = nsbta.decode((kit.DATA/path/"05.nsbta").read_bytes())["anims"][0]["materials"]
+    masks = {m["name"]: m["transT"]["data"] for m in offsets}
+    for mat, joint, mesh in zip(materials(path), joints[1:], meshes, strict=True):
+        name = mat["name"]
+        if not name.startswith(("root", "tip", "flower")):
+            continue
+        points = list(zip(*[iter(mesh["positions"])]*3))
+        if name in masks:
+            faces = list(zip(*[zip(points, mesh["uvs"][1::2], strict=True)]*3, strict=True))
+        for a, b, pos, rot, sc in visible_poses(joint, mat["alpha"]["data"]):
+            if name in masks:
+                # Include the entire triangle wherever the moving texture mask reveals any bark.
+                limit = .67-(masks[name][a]+masks[name][b])/8192
+                points = {p for face in faces if min(t for _, t in face) < limit for p, _ in face}
+                if not points:
+                    continue
+            world = [kit.add3(pos, kit.apply3([v*s for v, s in zip(p, sc)], rot)) for p in points]
+            left, back = min(p[0] for p in world), min(p[2] for p in world)
+            for size, body in enumerate(bounds):
+                x, z = body[a, b]
+                assert left > x or back > z, (name, size, a, b)
 
 
 def test_keeper_clearance():
@@ -326,5 +424,6 @@ if __name__ == "__main__":
     test_bloom_flight()
     test_trails()
     test_keeper_clearance()
+    test_bloom_keeper_clearance()
     test_sustained_motion()
     test_net_clearance()

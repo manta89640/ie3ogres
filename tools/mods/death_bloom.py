@@ -557,15 +557,22 @@ def bulges(s, seed, amount):
     return 1.0 + amount * (0.55 * math.sin(s / 21.0 + seed) + 0.35 * math.sin(s / 8.5 + seed * 2.3)) + 0.43 * knots + jitter
 
 
-def coil(index, phase, wind, base, swing):
+def coil_profile(index, s, wind=1.0, flare=0.0):
+    phase, base, swing = (0.4, 26.5, 6.5) if index == 1 else (3.4, 29.5, 7.5)
+    ramp = smooth(clamp01(s / 44.0))
+    knot = math.sin(s / 16.0 + phase) * math.sin(s / 31.0)
+    radius = ramp * (base + flare + swing * math.sin(s / 47.0 + phase) + 4.2 * knot)
+    angle = phase + wind * 2 * math.pi * s / (188.0 + 5 * index) + 0.58 * math.sin(s / 53.0 + phase) + 0.21 * knot
+    return radius, angle
+
+
+def coil(index):
     def centre(s):
         _, side, up = path_frame(s)
-        ramp = smooth(clamp01(s / 44.0))
         flare = 19.0 * smooth(span(s, D_STOP - 72.0, D_STOP))
-        knot = math.sin(s / 16.0 + phase) * math.sin(s / 31.0)
-        radius = ramp * (base + flare + swing * math.sin(s / 47.0 + phase) + 4.2 * knot)
-        angle = phase + wind * 2 * math.pi * s / (188.0 + 5 * index) + 0.58 * math.sin(s / 53.0 + phase) + 0.21 * knot
-        offset = add3(scale3(up, radius * math.cos(angle) + 6.0 * ramp), scale3(side, radius * math.sin(angle)))
+        radius, angle = coil_profile(index, s, flare=flare)
+        lift = 6.0 * smooth(clamp01(s / 44.0))
+        offset = add3(scale3(up, radius * math.cos(angle) + lift), scale3(side, radius * math.sin(angle)))
         point = add3(path(s), offset)
         point[1] = max(point[1], 4.0 + 1.2 * index)
         return point
@@ -583,9 +590,9 @@ TIP_GAP = BALL_R + 0.3
 D_STOP = D_END - 78.0
 TRUNKS = [
     Root("spine", path, spine_radius, lambda t: min(shot_dist(t) - TIP_GAP - 1.8 * SPINE_R, D_STOP), D_STOP + 4.0, 6, 1),
-    Root("coil_a", coil(1, 0.4, 1.0, 26.5, 6.5), lambda s: lerp(1.6, 10.6, smooth(clamp01(s / 26.0))) * bulges(s, 1.7, 0.12),
+    Root("coil_a", coil(1), lambda s: lerp(1.6, 10.6, smooth(clamp01(s / 26.0))) * bulges(s, 1.7, 0.12),
          lambda t: min(shot_dist(t) - 26.0, D_STOP - 16.0), D_STOP - 4.0, 5, 2),
-    Root("coil_b", coil(2, 3.4, 1.0, 29.5, 7.5), lambda s: lerp(1.6, 9.8, smooth(clamp01(s / 26.0))) * bulges(s, 3.1, 0.12),
+    Root("coil_b", coil(2), lambda s: lerp(1.6, 9.8, smooth(clamp01(s / 26.0))) * bulges(s, 3.1, 0.12),
          lambda t: min(shot_dist(t) - 32.0, D_STOP - 24.0), D_STOP - 10.0, 5, 3),
 ]
 
@@ -786,11 +793,13 @@ def tube_polygons(root, s_a, s_b, step, v_base):
     return polys
 
 
-def cone_polygons(sides=5, outer=False):
+def cone_polygons(sides=5, outer=False, joined=False):
     profile = [(-0.18, 0.90, 0.0, 0.0), (0.25, 0.66, -0.04, -0.09), (0.69, 0.28, 0.12, 0.12), (1.0, 0.0, 0.29, 0.35)]
     if outer:
         profile = [(-0.12, 0.96, 0.0, 0.0), (0.20, 0.8, 0.18, 0.38), (0.46, 0.55, 0.11, 0.73),
                    (0.72, 0.33, -0.11, 0.48), (0.88, 0.18, -0.04, 0.23), (1, 0, 0, 0)]
+    if joined:
+        profile[:1] = [(-0.25, 0, 0, 0), (-0.16, 0.82, 0, 0), (0.0, 1.09, 0, 0)]
     polys = []
     for (z0, r0, x0, y0), (z1, r1, x1, y1) in zip(profile, profile[1:]):
         for j in range(sides):
@@ -805,7 +814,9 @@ def cone_polygons(sides=5, outer=False):
                 normal = kit.unit([math.cos(a), math.sin(a) + 0.25, 0.35])
                 colour = lerp3(bark_colour(normal, zt * 18.0, 5, flute=flute), (0.94, 1.0, 0.84), tip_hi)
                 ring.append(((ox + rf * math.cos(a), oy + rf * math.sin(a), z), (jj / sides, 1.0 - zt), tuple(colour)))
-            if r1 == 0.0:
+            if r0 == 0.0:
+                ring = ring[1:]
+            elif r1 == 0.0:
                 ring = ring[:3]
             polys.append(ring)
     return polys

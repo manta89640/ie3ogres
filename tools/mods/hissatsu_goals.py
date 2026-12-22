@@ -825,20 +825,21 @@ class BloomTrail:
         self.surfaces = []
         for i, lag in enumerate((bloom.TIP_GAP+1.8*bloom.SPINE_R, 26, 32)):
             root = self.trunk(i, lag)
-            mesh = bloom.tube_polygons(root, 0, root.length, 12 if keeper else 8, 0)
+            step = (9 if i else 12) if keeper else 8
+            mesh = bloom.tube_polygons(root, 0, root.length, step, 0)
             wood = fx.part(root.name, bark, mesh)
             wood.max_alpha = 31
             for f in range(len(path)):
                 wood.show(f, [0, 0, 0])
             fx.scroll[root.name] = (True, [bloom.mask_offset(root.front(f), 0) for f in range(len(path))])
-            cone = fx.part(f"tip{i}", tip, bloom.cone_polygons(outer=i != 0))
+            cone = fx.part(f"tip{i}", tip, bloom.cone_polygons(outer=i != 0, joined=True))
             cone.max_alpha = 31
-            self.tips.append((cone, root))
+            self.tips.append((cone, root, step))
             self.surfaces.append((root, mesh))
 
-        buds = ([(126, 15, 15), (104, 24, 8), (151, 11, 13), (182, 18, 16), (218, 12, 17),
-                 (256, 24, 13), (291, 14, 19), (328, 18, 15), (367, 12, 17), (403, 23, 16)] if keeper
-                else [(99, 17, 15), (108, 24, 7), (104, 9, 7)])
+        buds = ([(113, 15, 15), (104, 24, 8), (151, 27, 13), (182, 18, 16), (218, 12, 17),
+                 (256, 14, 13), (291, 14, 19), (328, 12, 15), (367, 12, 17), (403, 23, 16)] if keeper
+                else [(101, 17, 15), (98, 24, 7), (104, 10, 7)])
         for i, (s, height, size) in enumerate(buds):
             point, start = self.attachment(s, height)
             flower = fx.part(f"flower{i}", petals, bloom.flower_polygons())
@@ -855,13 +856,19 @@ class BloomTrail:
                 return lerp3(p, q, span(s, a, b))
         return self.stations[-1][1][:]
 
+    def coil(self, i, s):
+        return bloom.coil_profile(i, s, wind=1.36 if self.keeper else 1.6)
+
     def center(self, i, s):
         point = self.sample(s)
         point[1] = max(point[1], 15)
         if i:
-            angle = tau*s/163 + (pi if i == 2 else 0)
-            point[0] += 14*sin(angle)
-            point[1] = max(10, min(22, point[1]+2+8*cos(angle)))
+            radius, angle = self.coil(i, s)
+            point[0] += (-1 if self.keeper else .65)*radius*sin(angle)
+            if self.keeper:
+                point[1] = max(8, point[1]+5+.85*radius*cos(angle))
+            else:
+                point[1] = 16+6*cos(angle)
         return point
 
     def radius(self, i, s):
@@ -874,15 +881,32 @@ class BloomTrail:
         start = next(f for f in range(len(self.path)) if root.front(f) >= distance)
         return [x, height, z], start
 
-    def show(self, f, b, eye, beat):
-        for i, (cone, root) in enumerate(self.tips):
+    def show(self, f, b, eye, beat, clearance):
+        for i, (cone, root, step) in enumerate(self.tips):
             front = root.front(f)
-            if front <= 0:
+            if front <= 4:
                 continue
-            base = root.centre(front)
-            target = sub3(b, scale3(unit(sub3(b, base)), (bloom.TIP_GAP, 8, 12)[i]))
+            # Anchor inside the revealed tube, interpolating the same rings as the rendered bark.
+            seat = front-4
+            a = seat//step*step
+            end = min(a+step, root.length)
+            base = lerp3(root.centre(a), root.centre(end), span(seat, a, end))
+            if i:
+                _, angle = self.coil(i, front)
+                up = [self.sign*sin(angle), cos(angle), 0]
+                curl = angle+(1.45 if self.keeper else 2.2)
+                offset = unit([self.sign*sin(curl), .85*cos(curl), .5 if self.keeper else -1.6])
+                target = add3(b, scale3(offset, 8 if i == 1 else 12))
+            else:
+                up = [0, 1, 0]
+                target = sub3(b, scale3(unit(sub3(b, base)), bloom.TIP_GAP))
+            target[2] += clearance
             radius = root.radius(front)*(1 if self.keeper else .85)
-            cone.show(f, base, kit.aim(sub3(target, base)), [radius, radius, dist(base, target)])
+            reach = dist(base, target)*smooth(span(seat, 0, 30))
+            rotation = kit.aim(sub3(target, base), up)
+            if not cone.vis[f-1]:
+                cone.show(f-1, root.centre(0), rotation, 0, 0)
+            cone.show(f, base, rotation, [radius, radius, reach])
         for i, (flower, point, start, size) in enumerate(self.flowers):
             age = (f-start)/bloom.KF
             opening = bloom.bloom_scale(age*(2 if self.keeper and i >= 3 else 1), 0, size*(1+.04*sin(age*7)+.03*beat))
@@ -929,7 +953,7 @@ class BloomFlight:
         if not keeper:
             self.plume = fx.part("plume", aura, compressed_fire())
 
-    def show(self, f, b, eye, axis, run, beat):
+    def show(self, f, b, eye, axis, run, beat, clearance=0):
         t = bloom.A_END+f/bloom.KF
         throb = .5+.5*sin(t*24)
         facing = kit.aim(axis)
@@ -943,7 +967,7 @@ class BloomFlight:
         self.flare.show(f, b, billboard(b, eye, t*180), [radius, radius, 1-.97*press], 28)
         if not self.keeper:
             self.plume.show(f, b, kit.IDENTITY, [1, .8+.13*throb, 1.04+.12*beat+.04*sin(f)], 26*press)
-        self.trail.show(f, b, eye, beat)
+        self.trail.show(f, b, eye, beat, clearance)
 
 
 def nightshade_shot(fx):

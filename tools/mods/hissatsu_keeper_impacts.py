@@ -84,13 +84,13 @@ def camera(goal, f, ball):
     start, close, pull = {
         ZEAL: ([-32, -6, 22], [-28, 1, 5], [-56, -7, 23]),
         TEMPEST: ([36, 6, 17], [31, -6, 15], [58, -5, 18]),
-        BLOOM: ([-69, 7, 8], [-77, -3, -15], [-105, 12, -68]),
+        BLOOM: ([-81, 7, 8], [-89, -3, -15], [-105, 12, -68]),
         INFERNO: ([-43, -6, -9], [-39, 10, -16], [-60, 7, 15]),
     }[goal]
     offset = FIELD_OFFSET[goal]
     hold = [ball[0], ball[1], min(-421+offset,ball[2])-4]
     if goal == BLOOM:
-        hold[2] += 23+24*exit_shot
+        hold[2] += 29-13*struggle+31*exit_shot
         hold[1] += 2
     anchor = lerp3([0, 11, -429+offset], hold, wind)
     if f > BREAK and goal != BLOOM:
@@ -146,9 +146,13 @@ class KeeperImpact:
                 waist["t"][f] = add3(waist["t"][f], displacement(self.goal,f))
                 if f > BREAK:
                     u = span(f, BREAK, END)
-                    side = -1 if self.goal in (BLOOM, TEMPEST) else 1
-                    arc = {ZEAL: 11, TEMPEST: 14, INFERNO: 16, BLOOM: 19}[self.goal]
-                    offset = [side*11*ease_out(u), arc*sin(pi*u), -49*ease_out(u,2.6)]
+                    if self.goal == BLOOM:
+                        lift = 44*sin(pi*span(f, BREAK, BREAK+23))
+                        offset = [-76*ease_out(u, 2), lift, -92*ease_out(u, 2.2)]
+                    else:
+                        side = -1 if self.goal == TEMPEST else 1
+                        arc = {ZEAL: 11, TEMPEST: 14, INFERNO: 16}[self.goal]
+                        offset = [side*11*ease_out(u), arc*sin(pi*u), -49*ease_out(u,2.6)]
                     waist["t"][f] = add3(waist["t"][BREAK], offset)
                 waist["r"][f] = mul3(waist["r"][f], spin(self.goal, f))
             pack("model/char/pcm", "pcm", size, "_df_s0", joints)
@@ -206,7 +210,8 @@ class KeeperImpact:
                 spread = 1-.5*resist+.08*beat+.035*force
                 inferno.show(f, b, eye, flight, 1-.57*resist, spread, .77-.3*resist+.08*beat)
             elif self.goal == BLOOM:
-                flowers.show(f, b, eye, flight, 1-.31*resist, beat)
+                gap = 4*smooth(span(f, CONTACT-3, CONTACT))*(1-smooth(span(f, BREAK, BREAK+4)))
+                flowers.show(f, b, eye, flight, 1-.31*resist, beat, gap)
             else:
                 behind = kit.sub3(b, scale3(flight, length))
                 beam.show(f, lerp3(b,behind,.5), kit.ribbon(behind,b,eye), [8+4*beat, length*.5, 1], 28)
