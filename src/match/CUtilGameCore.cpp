@@ -59,7 +59,7 @@ void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16isCutsceneActiveEv(void);
 void _ZN9CUtilGame16isUnitStaminaLowEP4Unit(void);
-void _ZN9CUtilGame16onShootGoalEventEP4Unit(void);
+void _ZN9CUtilGame22selectShootInterceptorEP4Unitllll(void);
 void _ZN9CUtilGame16onShootMissEventEP4Unit(void);
 void _ZN9CUtilGame16updateFieldUnitsEii(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
@@ -321,7 +321,7 @@ guka_L5:
     str r2, [sp, #4]
     ldr r3, [r9, #0x84]
     ldmia r3, {r2, r3}
-    bl _ZN9CUtilGame16onShootGoalEventEP4Unit
+    bl _ZN9CUtilGame22selectShootInterceptorEP4Unitllll
     cmp r0, #1
     bne guka_L6
     ldr r5, =gPlayScreenCtx
@@ -389,7 +389,7 @@ guka_L8:
     str r2, [sp, #4]
     ldr r3, [r9, #0x84]
     ldmia r3, {r2, r3}
-    bl _ZN9CUtilGame16onShootGoalEventEP4Unit
+    bl _ZN9CUtilGame22selectShootInterceptorEP4Unitllll
     cmp r0, #1
     bne guka_L9
     ldr r5, =gPlayScreenCtx

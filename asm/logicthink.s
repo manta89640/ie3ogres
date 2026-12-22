@@ -549,7 +549,7 @@ _0204A178:
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
-	bl FUN_0204a318
+	bl _ZN11CLogicThink22resolveCommandPartnersEP4UnitiPt
 	cmp r0, #0
 	bne _0204A1CC
 	cmp r5, #0
@@ -647,8 +647,8 @@ _ZN11CLogicThink14getCommandInfoEi: ; 0x0204A2C4
 	bx lr
 	arm_func_end _ZN11CLogicThink14getCommandInfoEi
 
-	arm_func_start FUN_0204a2dc
-FUN_0204a2dc: ; 0x0204A2DC
+	arm_func_start _ZN11CLogicThink19getSlotPartnerCountEP4Uniti
+_ZN11CLogicThink19getSlotPartnerCountEP4Uniti: ; 0x0204A2DC
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	cmp r1, #0
@@ -664,10 +664,10 @@ FUN_0204a2dc: ; 0x0204A2DC
 	ldrneb r0, [r0, #0xa]
 	moveq r0, #0
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_0204a2dc
+	arm_func_end _ZN11CLogicThink19getSlotPartnerCountEP4Uniti
 
-	arm_func_start FUN_0204a318
-FUN_0204a318: ; 0x0204A318
+	arm_func_start _ZN11CLogicThink22resolveCommandPartnersEP4UnitiPt
+_ZN11CLogicThink22resolveCommandPartnersEP4UnitiPt: ; 0x0204A318
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	movs r7, r1
@@ -698,13 +698,13 @@ _0204A360:
 	mov r2, r4
 	mov r3, r5
 	str r12, [sp]
-	bl FUN_0204a394
+	bl _ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_0204a318
+	arm_func_end _ZN11CLogicThink22resolveCommandPartnersEP4UnitiPt
 
-	arm_func_start FUN_0204a394
-FUN_0204a394: ; 0x0204A394
+	arm_func_start _ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti
+_ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti: ; 0x0204A394
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x74
 	mov r9, r3
@@ -961,7 +961,7 @@ _0204A734:
 _0204A740: .word gUtilGame
 _0204A744: .word 0x00060001
 _0204A748: .word 0x00000FFF
-	arm_func_end FUN_0204a394
+	arm_func_end _ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti
 
 	arm_func_start FUN_0204a74c
 FUN_0204a74c: ; 0x0204A74C

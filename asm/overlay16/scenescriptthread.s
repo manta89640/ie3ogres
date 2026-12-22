@@ -327,7 +327,7 @@
 .public _ZN11CLogicThink21deployUnitToFieldByNoEthll
 .public _ZN11CLogicThink13benchUnitByNoEth
 .public _ZN9CUtilGame16updateFieldUnitsEii
-.public FUN_0204a318
+.public _ZN11CLogicThink22resolveCommandPartnersEP4UnitiPt
 .public FUN_0204a918
 .public FUN_02049ea4
 .public _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii
@@ -14732,7 +14732,7 @@ FUN_ov16_0210a5dc: ; 0x0210A5DC
 	ldr r2, [sp, #8]
 	ldr r0, _0210A688 ; =gLogicThink
 	add r3, sp, #0
-	bl FUN_0204a318
+	bl _ZN11CLogicThink22resolveCommandPartnersEP4UnitiPt
 _0210A654:
 	ldr r0, [sp, #0xc]
 	cmp r0, #1

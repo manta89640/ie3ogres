@@ -14,7 +14,7 @@ upstream's included, is ours to rename, restructure and rewrite. Goal: keep the 
   messages from the user.
 - **Commit & push:** commit and push to `origin` (the fork) autonomously once verified; never
   force-push, and never push to or open anything on `upstream`. Subagents commit only; the
-  coordinating session verifies `make` (3/3 checksums), reviews diffs, runs
+  coordinating session verifies `make` for the current branch, reviews diffs, runs
   `tools/fork/check_names.sh`, and pushes to `origin`.
 - **Context discipline:** never dump whole `.s` files or long logs into context; run long jobs
   in the background.
@@ -24,8 +24,11 @@ upstream's included, is ours to rename, restructure and rewrite. Goal: keep the 
   upload `build/report.json` to ByteMatch (`bytematch_report.py` + `upload_report.py`).
 
 ## Hard rules
-- Never commit a tree where `make` doesn't report `Ok: 3 / Fail: 0` (SBIN, ROM and
-  filesystem checksums). "Done" means the build check passes, not that the code looks right.
+- **`custom-moves` is the mod branch.** Gameplay and asset changes intentionally change
+  the ROM. On this branch `make` runs `make mod` and skips all stock checksums. Verify
+  the mod build and relevant tests, then commit and push to `origin/custom-moves`.
+- On all other branches, never commit unless `make` reports `Ok: 3 / Fail: 0` (SBIN, ROM
+  and filesystem checksums).
 - One TU (or one tightly coupled group of TUs) per commit. Message: `decompile <Name>.cpp`.
 - If a TU can't be fully matched, don't commit a non-matching build. Put the attempt in
   `wip/<Name>/` with a `NOTES.md` (what matches, what doesn't, hypotheses), revert the
@@ -68,7 +71,7 @@ it needs a token in `.bytematch-token` (gitignored). Keep the `NONMATCHING` conv
 report stays honest.
 
 ## Environment (macOS, already set up)
-- `make` builds `build/ie3ogre.jp.nds` and runs the checksum tests. Incremental build ≈ 50 s.
+- `make` builds `build/ie3ogre.jp.nds` and runs the checksum tests except on `custom-moves`. Incremental build ≈ 50 s.
 - Toolchain: `tools/metroskrew` (mwccarm 4.0-1027 via wine, `-wrap:sdk dsi/1.2p1`).
 - SDK headers are copied into `lib/Twl*/include` (gitignored); `tools/fork/get_sdk_headers.sh`
   reinstalls them.

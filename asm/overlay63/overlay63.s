@@ -6419,7 +6419,7 @@ FUN_ov63_0211fb94: ; 0x0211FB94
 	mov r1, r5
 	mov r0, r11
 	mov r2, r8
-	bl FUN_0204a2dc
+	bl _ZN11CLogicThink19getSlotPartnerCountEP4Uniti
 	add r4, sp, #4
 	mov r6, r0
 	mov r0, r11
@@ -6427,7 +6427,7 @@ FUN_ov63_0211fb94: ; 0x0211FB94
 	mov r2, r8
 	mov r3, r4
 	str r7, [sp]
-	bl FUN_0204a394
+	bl _ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti
 	cmp r0, #0
 	cmpne r6, #0
 	ble _0211FC5C
@@ -6581,7 +6581,7 @@ FUN_ov63_0211fe0c: ; 0x0211FE0C
 	mov r1, r0
 	ldr r0, _0211FE44 ; =gLogicThink
 	mov r2, r5
-	bl FUN_0204a2dc
+	bl _ZN11CLogicThink19getSlotPartnerCountEP4Uniti
 	cmp r0, #1
 	movge r4, #1
 	mov r0, r4
@@ -6688,7 +6688,7 @@ FUN_ov63_0211ff2c: ; 0x0211FF2C
 	mov r1, r8
 	mov r0, r7
 	mov r2, r5
-	bl FUN_0204a2dc
+	bl _ZN11CLogicThink19getSlotPartnerCountEP4Uniti
 	add r1, r6, #0x2000
 	add r3, r6, #0xa4
 	strb r0, [r1, #0xa0]
@@ -6698,7 +6698,7 @@ FUN_ov63_0211ff2c: ; 0x0211FF2C
 	mov r2, r5
 	add r3, r3, #0x2000
 	str r4, [sp]
-	bl FUN_0204a394
+	bl _ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0211FFB4: .word gLogicThink

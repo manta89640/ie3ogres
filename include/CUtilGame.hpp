@@ -2,6 +2,7 @@
 
 // clang-format off
 #include <nitro.h>
+#include "ShootParticipants.hpp"
 // clang-format on
 
 typedef enum {
@@ -173,6 +174,8 @@ struct ShootRecord {
 };
 
 struct AntiShootRecord {
+    enum { ShootChain = 5 };
+
     u8 eventInfo[0x20];
     s8 shooterIdx;
     s16 shooterSkill;
@@ -468,7 +471,9 @@ public:
     void updateBallCameraCenterOffset(void);
     void onGoalScoreUpdated(int teamIdx);
     void onShootMissEvent(Unit *unit);
-    void onShootGoalEvent(Unit *unit);
+    BOOL selectShootInterceptor(Unit *shooter, fx32 x, fx32 y, fx32 targetX, fx32 targetY);
+    BOOL scanShootInterceptors(Unit *shooter, fx32 x, fx32 y, fx32 targetX, fx32 targetY);
+    BOOL canUseAntiShootCommand(Unit *candidate, Unit *shooter, int cmdId);
     BOOL canUnitInterceptPassNow(Unit *unit);
     fx32 getUnitPassRange(Unit *unit);
     fx32 getHomePassRange(void);
@@ -1013,6 +1018,7 @@ private:
     int ballTouchCooldown;
     u8 tailDataB2b[0x08];
     int pkRoundTimer;
+    ShootParticipants shootParticipants;
 };
 
 BOOL IsUserTeam(int teamIdx);

@@ -28,7 +28,7 @@ void _ZN9CUtilGame18triggerShootBattleEP4UnitS1_(void);
 void _ZN9CUtilGame19applyShootCurveSpinEP9BallStatel(void);
 void _ZN9CUtilGame19notifyBallKickEventEi(void);
 void _ZN9CUtilGame19onFeverGaugeChangedEii(void);
-void _ZN9CUtilGame19onMatchClockStartedEv(void);
+void _ZN9CUtilGame22canUseAntiShootCommandEP4UnitS1_i(void);
 void _ZN9CUtilGame19onSetPieceSetupDoneEP4Uniti(void);
 void _ZN9CUtilGame20evalDefenseLineDepthEP4UnitP8FieldPos(void);
 void _ZN9CUtilGame20findAntiShootBlockerEP4Unit(void);
@@ -182,11 +182,10 @@ void _ZN9CUtilGame16hasBallTargetPosEP9BallState(void);
 void _ZN9CUtilGame16isCutsceneActiveEv(void);
 void _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl(void);
 void _ZN9CUtilGame16isUnitMidfielderEP4Unit(void);
-void _ZN9CUtilGame16onShootGoalEventEP4Unit(void);
+void _ZN9CUtilGame22selectShootInterceptorEP4Unitllll(void);
 void _ZN9CUtilGame16stopUnitMovementEP4Unit(void);
 void _ZN9CUtilGame16updateFieldUnitsEii(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
-void _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii(void);
 void _ZN9CUtilGame17isMatchHudVisibleEv(void);
 void _ZN9CUtilGame17isTeamFeverActiveEi(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
@@ -759,7 +758,7 @@ L__ZN9CUtilGame20updateHomeEventQueueEv__021493B8:
     mov r3, r6, lsl #0x10
     mov r1, r4
     mov r3, r3, asr #0x10
-    bl _ZN9CUtilGame19onMatchClockStartedEv
+    bl _ZN9CUtilGame22canUseAntiShootCommandEP4UnitS1_i
     cmp r0, #0
     beq L__ZN9CUtilGame20updateHomeEventQueueEv__02149540
     ldr r0, =gLogicThink
@@ -1077,7 +1076,7 @@ L__ZN9CUtilGame20updateAwayEventQueueEv__02149848:
     mov r3, r6, lsl #0x10
     mov r1, r4
     mov r3, r3, asr #0x10
-    bl _ZN9CUtilGame19onMatchClockStartedEv
+    bl _ZN9CUtilGame22canUseAntiShootCommandEP4UnitS1_i
     cmp r0, #0
     beq L__ZN9CUtilGame20updateAwayEventQueueEv__02149960
     ldr r0, =gLogicThink
@@ -1313,55 +1312,18 @@ L__ZN9CUtilGame15stopAndFaceBallEP4Unit__02149B90:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame19onMatchClockStartedEv(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame19onMatchClockStartedEv(void)
+BOOL CUtilGame::canUseAntiShootCommand(Unit *candidate, Unit *shooter, int cmdId)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x14
-    ldr r0, =gUtilGame
-    mov r4, r1
-    ldr r0, [r0]
-    mov r8, r2
-    mov r7, r3
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    mov r6, r0
-    mov r0, r4
-    bl _ZN4Unit10getTeamIdxEv
-    mov r5, r0
-    mov r0, r8
-    bl _ZN4Unit10getTeamIdxEv
-    cmp r5, r0
-    ldreqsb r0, [r6, #0xd]
-    ldrnesb r0, [r6, #0xc]
-    bl _Z7GetUniti
-    mov r6, r0
-    mov r0, r4
-    bl _ZN4Unit10getTeamIdxEv
-    ldr r5, =gUtilGame
-    mov r1, r0
-    ldr r0, [r5]
-    bl _ZN9CUtilGame17isTeamFeverActiveEi
-    mov r1, r4
-    mov r4, #2
-    str r4, [sp]
-    mov r4, #0
-    str r4, [sp, #4]
-    str r0, [sp, #8]
-    str r4, [sp, #0xc]
-    str r4, [sp, #0x10]
-    ldr r0, [r5]
-    mov r2, r6
-    mov r3, r7
-    bl _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii
-    cmp r0, #1
-    moveq r4, #1
-    mov r0, r4
-    add sp, sp, #0x14
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
+    ShootRecord *shot = getCurrentShootRecord();
+    int team = candidate->getTeamIdx();
+    BOOL chaining = team == shooter->getTeamIdx();
+    if (chaining && shootParticipants.contains(candidate->getRawUnitId())) {
+        return FALSE;
+    }
+
+    Unit *opponent = GetUnit(chaining ? shot->keeperIdx : shot->shooterIdx);
+    return canUnitUseCommand(candidate, opponent, cmdId, 2, FALSE, isTeamFeverActive(team), NULL, FALSE);
 }
-#endif
 
 void CUtilGame::setEventReplayFlag(BOOL enabled)
 {
@@ -2061,7 +2023,7 @@ L__ZN9CUtilGame19notifyBallKickEventEi__0214A610:
     str r2, [sp, #4]
     ldmia r1, {r2, r3}
     mov r1, r9
-    bl _ZN9CUtilGame16onShootGoalEventEP4Unit
+    bl _ZN9CUtilGame22selectShootInterceptorEP4Unitllll
     cmp r0, #0
     str r11, [sp]
     beq L__ZN9CUtilGame19notifyBallKickEventEi__0214A6A4

@@ -73,7 +73,7 @@
 	.public _ZN9CUtilGame19applyShootCurveSpinEP9BallStatel
 	.public _ZN9CUtilGame19notifyBallKickEventEi
 	.public _ZN9CUtilGame19onFeverGaugeChangedEii
-	.public _ZN9CUtilGame19onMatchClockStartedEv
+	.public _ZN9CUtilGame22canUseAntiShootCommandEP4UnitS1_i
 	.public _ZN9CUtilGame19onSetPieceSetupDoneEP4Uniti
 	.public _ZN9CUtilGame19resetAwayEventQueueEv
 	.public _ZN9CUtilGame19resetHomeEventQueueEv
@@ -427,7 +427,7 @@
 .public _ZN9CUtilGame15resetShootMeterEv
 .public _ZN9CUtilGame15setTeamGoalFlagEih
 .public _ZN9CUtilGame16isShootMeterFullEv
-.public _ZN9CUtilGame16onShootGoalEventEP4Unit
+.public _ZN9CUtilGame22selectShootInterceptorEP4Unitllll
 .public _ZN9CUtilGame16onShootMissEventEP4Unit
 .public _ZN9CUtilGame17addTeamMatchFlagsEit
 .public _ZN9CUtilGame17advanceShootMeterEi

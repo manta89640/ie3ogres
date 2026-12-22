@@ -75,7 +75,9 @@ struct SCommandInfo {
     u8 skillBonus;
     u8 bodyB[0x02];
     u8 deflectRate;
-    u8 bodyC[0x09];
+    u8 partnerCount;
+    u8 partnerConditions[7];
+    u8 catchType;
     u8 chainFlags;
     u8 growthType;
     u8 tail[0x0F];
@@ -144,6 +146,9 @@ public:
     int getMatchType(void);
     u16 getMatchFieldId(void);
     SCommandInfo *getCommandInfo(int cmdId);
+    int getSlotPartnerCount(Unit *unit, int slot);
+    BOOL resolveCommandPartners(Unit *unit, int cmdId, u16 partners[2]);
+    BOOL resolveSlotPartners(Unit *unit, int slot, u16 partners[2], BOOL onField);
     STacticsCmdInfo *getTacticsCmdInfo(u32 tacticsId);
     void setMatchRuleFlag(int val);
     void clearFieldEffectList(int arg1, int arg2);

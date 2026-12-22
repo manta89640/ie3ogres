@@ -107,8 +107,8 @@
 .public FUN_ov16_020ee16c
 .public FUN_02074a2c
 .public FUN_0204aa60
-.public FUN_0204a2dc
-.public FUN_0204a394
+.public _ZN11CLogicThink19getSlotPartnerCountEP4Uniti
+.public _ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti
 .public FUN_ov16_020f0650
 .public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0204b2f4

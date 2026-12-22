@@ -155,7 +155,7 @@ void _ZN9CUtilGame19getTacticsStatBonusEP4Uniti(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
-void _ZN9CUtilGame19onMatchClockStartedEv(void);
+void _ZN9CUtilGame22canUseAntiShootCommandEP4UnitS1_i(void);
 void _ZN9CUtilGame20allocNextEventRecordEi(void);
 void _ZN9CUtilGame20resetPassTargetStateEv(void);
 void _ZN9CUtilGame20updateMatchClockStepEv(void);
@@ -2728,13 +2728,36 @@ f52_L13:
 }
 #endif
 
-#ifdef NONMATCHING
-void CUtilGame::onShootGoalEvent(Unit *unit)
+BOOL CUtilGame::selectShootInterceptor(Unit *shooter, fx32 x, fx32 y, fx32 targetX, fx32 targetY)
 {
-    (void)unit;
+    if (isEventPlaying() || !shooter) {
+        return FALSE;
+    }
+
+    ShootRecord *shot = getCurrentShootRecord();
+    AntiShootRecord *previous = getCurrentAntiShootRecord();
+    if (!shot || !previous) {
+        return FALSE;
+    }
+
+    bool continuingChain = previous->resultType == AntiShootRecord::ShootChain &&
+                           previous->shooterIdx == shooter->companionIdx && previous->shooterSkill == shot->shooterCmd;
+    u16 partners[2] = {0, 0};
+    SCommandInfo *move = gLogicThink.getCommandInfo(shot->shooterCmd);
+    if (move && move->partnerCount) {
+        gLogicThink.resolveCommandPartners(shooter, shot->shooterCmd, partners);
+    }
+    shootParticipants.record(shooter->getRawUnitId(), partners, continuingChain);
+    return scanShootInterceptors(shooter, x, y, targetX, targetY);
+}
+
+#ifdef NONMATCHING
+BOOL CUtilGame::scanShootInterceptors(Unit *shooter, fx32 x, fx32 y, fx32 targetX, fx32 targetY)
+{
+    return FALSE;
 }
 #else
-asm void CUtilGame::onShootGoalEvent(Unit *unit)
+asm BOOL CUtilGame::scanShootInterceptors(Unit *shooter, fx32 x, fx32 y, fx32 targetX, fx32 targetY)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #0x60
@@ -2873,7 +2896,7 @@ f53_L4:
     ldr r2, [sp, #0x14]
     mov r0, r10
     mov r1, r6
-    bl _ZN9CUtilGame19onMatchClockStartedEv
+    bl _ZN9CUtilGame22canUseAntiShootCommandEP4UnitS1_i
     cmp r0, #0
     beq f53_L17
     ldrb r0, [r8, #0x13]
