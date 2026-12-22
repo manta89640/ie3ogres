@@ -36,6 +36,8 @@ def test_freeze():
 def test_exit():
     camera = api.motion_json(f"model/pac/cmr/cmr{move.ACT}00.pac/01.nsbca")["anims"][0]
     eye = camera["joints"][1]["t"]
+    for f in range(move.FLICK, move.CATCH):
+        assert dist(eye[f], eye[f+1]) < 9
     first = move.CUTS[-1][1]
     distance = [dist(eye[f], move.runner(f)) for f in range(first, move.FRAMES)]
     assert all(a < b for a, b in zip(distance, distance[1:]))
@@ -85,6 +87,17 @@ def check_flick(rig, joints, ball):
             assert min(dist(center, p) for p in toe) < 2.06
 
 
+def check_dive(rig, joints):
+    launch, land = move.LAUNCH, move.FLOP
+    height = [y for _, y, _ in joints[2]["t"][:move.FRAMES]]
+    assert height[launch] < height[move.FLICK]-1
+    assert 26 <= (land-launch)/move.SPEED <= 34
+    clearance = [move.lowest_point(rig, joints, f)-move.ice_lift(f) for f in range(launch, land+1)]
+    assert clearance[0] < .5 and clearance[-1] < .5
+    assert max(clearance) > 8 and min(clearance[5:-2]) > 3
+    assert height[land+3] > height[land] > height[move.CATCH]-.1
+
+
 def test_glide():
     for size in range(3):
         act = move.ACT+1 if size == 1 else move.ACT
@@ -106,6 +119,7 @@ def test_glide():
         rig = move.contact_vertices(size)
         check_floor(rig, motion["joints"])
         check_flick(rig, motion["joints"], ball)
+        check_dive(rig, motion["joints"])
         for f in range(motion["frames"]):
             assert move.lowest_point(rig, motion["joints"], f) > move.ice_lift(f % move.FRAMES)
         for joint in motion["joints"]:

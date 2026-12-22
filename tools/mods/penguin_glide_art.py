@@ -55,7 +55,7 @@ def flock(m):
         for side in (-1, 1):
             bird = Track(f"penguin{len(birds)+1}", m.FRAMES)
             birds.append(bird)
-            start = m.FLOP+5*row+side
+            start = first+3*(row-1)+side+1
             for f in range(start, m.FRAMES):
                 dive = span(f, start, start+14)
                 height = sin(pi*dive)*11

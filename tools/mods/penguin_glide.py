@@ -15,11 +15,11 @@ from nitro import api, author
 from nitro.author import euler, mul3
 
 SLOT, ACT, BANK = 499, 109680, "3D_9680"
-CUTS = [("00", 0, 24), ("01", 25, 40), ("02", 41, 62), ("03", 63, 85),
+CUTS = [("00", 0, 24), ("01", 25, 50), ("02", 51, 68), ("03", 69, 85),
         ("04", 86, 118), ("05", 119, 134), ("06", 135, 173)]
 FRAMES = CUTS[-1][2]+1
 EFFECTS = {1: range(7), 2: range(2, 7), 3: range(7)}
-STOMP, FLICK, LAUNCH, FLOP, CATCH = 17, 30, 35, 45, 51
+STOMP, FLICK, LAUNCH, FLOP, CATCH = 17, 30, 35, 54, 61
 SKID, SLIP, PASS = 94, 108, 125
 GLIDE_SPEED = 5.15
 START_Z = -350
@@ -41,9 +41,11 @@ def runner(f):
     elif f < LAUNCH:
         z = 2*span(f, STOMP, LAUNCH)
     else:
-        # Push off over two keys, then carry the launch velocity across the ice.
         age = f-LAUNCH
-        z = 2+GLIDE_SPEED*(age*age/4 if age < 2 else age-1)
+        travel = age*age/6 if age < 3 else age-1.5
+        descent = max(0, f-FLOP+10)
+        boost = descent**2/20 if descent < 10 else descent-5
+        z = 2+3.65*travel+(GLIDE_SPEED-3.65)*boost
     return [19*smooth(span(f, 82, 116)), ice_lift(f), START_Z+z]
 
 
@@ -64,47 +66,52 @@ def ball(f, large=False):
     if f < CATCH:
         u = span(f, FLICK, CATCH)
         return add3(lerp3(runner(FLICK), runner(CATCH), u),
-                    [-1.9*(1-u), lerp(2.1, back, u)+89*u*(1-u), lerp(toe, -1.35, u)+2*sin(pi*u)])
+                    [-1.9*(1-u), lerp(2.1, back, u)+100*u*(1-u), lerp(toe, -1.35, u)+2*sin(pi*u)])
     return add3(runner(f), [.32*sin(f*.32), back+.5*pulse(f, CATCH+2, 2, 3), -1.35+.22*sin(f*.28)])
 
 
 def attacker(joints, height, size):
     low = [2.8, 5.95, 2.7][size]
     hip = track((11, height), (15, height+.3), (STOMP, height-2), (23, height-.4),
-                (30, height-1), (LAUNCH, height-3.5), (FLOP, low), (48, low+.6), (CATCH, low))
+                (30, height-1), (LAUNCH, height-3.5), (FLOP, low), (FLOP+3, low+.8), (CATCH, low))
     for f in range(LAUNCH, FLOP):
         u = span(f, LAUNCH, FLOP)
-        hip[f] = lerp(height-3.5, low, u)+24*u*(1-u)
-    waist = track((12, 17), (17, 28), (24, 4), (31, -9), (LAUNCH, 35), (40, 82),
-                  (FLOP, 91), (CATCH, 88))
-    chest = track((32, 8), (35, 14), (40, -22), (FLOP, -9), (CATCH, -19))
-    arms = track((12, -49), (19, -24), (30, -44), (35, -72), (40, 54),
-                 (FLOP, 17), (52, -24))
+        hip[f] = lerp(height-3.5, low, u)+34*u*(1-u)
+    waist = track((12, 17), (STOMP, 28), (24, 4), (31, -9), (LAUNCH, 31), (41, 68),
+                  (48, 82), (FLOP, 92), (CATCH, 88))
+    chest = track((32, 8), (LAUNCH, 14), (43, -12), (50, -19), (FLOP, -9), (CATCH, -19))
+    arms = track((12, -49), (19, -24), (30, -44), (LAUNCH, -72), (43, 53),
+                 (48, 47), (FLOP, 16), (CATCH, -24))
     for f in range(FRAMES):
         pos = runner(f)
         pos[1] = hip[f]
-        glide = smooth(span(f, 40, 49))
+        glide = smooth(span(f, FLOP-5, CATCH))
         joints["waist"]["t"][f] = pos
         joints["waist"]["r"][f] = euler([waist[f], 0, 2*glide*sin(f*.22)])
         joints["chest"]["r"][f] = euler([chest[f], 0, 0])
         joints["head"]["r"][f] = euler([-waist[f]-chest[f]+9-17*glide+25*pulse(f, 28, 7, 5),
                                         -34*pulse(f, 126, 12, 9), 0])
         for side, sign in (("L", 1), ("R", -1)):
-            paddle = arms[f]+glide*12*sin(f*.31)
-            joints["arm1"+side]["r"][f] = euler([0, -sign*(9-15*glide), sign*paddle])
-            joints["arm2"+side]["r"][f] = euler([0, -sign*19, -sign*6])
+            stretch = pulse(f, 45+sign, 6, 8)
+            paddle = arms[f]+glide*12*sin(f*.31)+11*stretch
+            joints["arm1"+side]["r"][f] = euler([0, -sign*(9+31*stretch-15*glide), sign*paddle])
+            bend = 19-11*pulse(f, 45, 8, 7)+13*pulse(f, FLOP, 3, 5)
+            joints["arm2"+side]["r"][f] = euler([0, -sign*bend, -sign*6])
             kick = 22+sign*10*sin(f*.42)
             joints["leg1"+side]["r"][f] = euler([5, 0, sign*6])
-            joints["leg2"+side]["r"][f] = euler([kick+30*pulse(f, 39, 4, 6), 0, 0])
+            tuck = 26*pulse(f, 41+sign, 6, 9)+15*pulse(f, FLOP+2, 4, 6)
+            joints["leg2"+side]["r"][f] = euler([kick+tuck, 0, 0])
             joints["leg3"+side]["r"][f] = euler([31, 0, 0])
             lift = pulse(f, 14, 5, 3) if sign == 1 else pulse(f, 33, 5, 6)
             scoop = pulse(f, FLICK, 4, 4) if sign == -1 and size == 2 else 0
             reach = (4+.8*scoop)*pulse(f, 32, 6, 6) if sign == -1 else 0
-            planted = 1-smooth(span(f, 32, 38))
+            planted = 1-smooth(span(f, LAUNCH+2, LAUNCH+7))
             ankle = min(1.85+lift*(2.4 if size == 2 else 3.5), hip[f]-3.6)
-            target = [pos[0]+sign*1.8+.5*scoop, ankle, pos[2]+sign+reach]
             if planted:
-                kit.place_foot(joints, side, f, target, planted, author.axis(0, -11*scoop))
+                push = smooth(span(f, LAUNCH, LAUNCH+3))
+                heel = ankle+2.6*push+1.5*smooth(span(f, LAUNCH+2, LAUNCH+5))
+                target = [pos[0]+sign*1.8+.5*scoop, heel, runner(min(f, LAUNCH))[2]+sign+reach+push]
+                kit.place_foot(joints, side, f, target, planted, author.axis(0, 36*push-11*scoop))
 
 
 def defender(joints, height):
@@ -223,8 +230,9 @@ def players(size):
             if not name.startswith(("leg", "arm")):
                 continue
             rotation = joint["r"]
-            for f in range(1, FRAMES-1):
-                if (pose == attacker and 9 <= f <= 42) or (pose == defender and 86 <= f <= 115):
+            spans = [(9, FLOP), (LAUNCH-2, LAUNCH+7)] if pose == attacker else [(86, 115)]
+            for start, end in spans:
+                for f in range(start, end+1):
                     middle = blend_rotation(rotation[f-1], rotation[f+1], .5)
                     rotation[f] = blend_rotation(rotation[f], middle, .5)
         ground_motion(joints, rig)
@@ -243,18 +251,15 @@ def camera(f):
         eye = add3(p, [13+9*u, 16-12*u, 38-15*u])
         target = add3(p, [0, 14-10*u, 4])
         return eye, add3(target, shake(f, STOMP, 1.8))
-    if f < 41:
-        u = smooth(span(f, 30, 40))
-        eye = [-44-20*u, 6+10*u, START_Z+20+8*u]
-        target = [0, 10+5*u, START_Z+5+21*u]
-        return eye, add3(target, shake(f, LAUNCH+1, 1.35))
-    if f < 63:
-        u = smooth(span(f, FLOP, 62))
-        eye = add3(p, [-58+36*u, 17-9*u, 12+15*u])
-        focus = add3(p, [0, 5+10*(1-smooth(span(f, FLOP, CATCH))), 3+6*(1-u)])
-        return eye, add3(focus, shake(f, FLOP, 2.2))
+    if f < 69:
+        launch = smooth(span(f, FLICK, 41))
+        pan = smooth(span(f, FLOP, 68))
+        fall = smooth(span(f, 46, CATCH))
+        eye = add3(p, [-44-18*launch+39*pan, 6+8*launch-6*fall+8*pulse(f, 45, 9, 11), 19-9*launch+17*pan])
+        focus = add3(p, [0, 10+7*launch-12*fall, 4+7*launch-8*fall])
+        return eye, add3(focus, shake(f, FLOP, 1.8))
     if f < 86:
-        u = span(f, 63, 85)
+        u = span(f, 69, 85)
         return add3(p, [6-12*u, 24+35*u, 56-25*u]), add3(p, [0, 2, -4])
     if f < 119:
         p = opponent(f)
@@ -289,7 +294,7 @@ def animate(folder, prefix, slot, ranges, joints, act=ACT):
 
 def motion():
     rig = "model/pac/cmr/cmr10002000.pac/00.nsbmd"
-    data = kit.camera_nsbca(kit.node_list(rig), CUTS, camera, lambda f: 4*pulse(f, 102, 8, 9)-5*pulse(f, LAUNCH+2, 4, 4), orient_eye=True)
+    data = kit.camera_nsbca(kit.node_list(rig), CUTS, camera, lambda f: 4*pulse(f, 102, 8, 9)-3*pulse(f, 41, 6, 10), orient_eye=True)
     pack("model/pac/cmr", "cmr", 0, [("00.nsbmd", (DATA/rig).read_bytes()), ("01.nsbca", data),
                                     ("02.ctb", clips("_cm"))])
     for size in range(3):
@@ -330,17 +335,20 @@ def lettering():
 
 
 CUES = {
-    "step": ("2600", 7, 1, .22, 97),
-    "stamp": ("2680", 5, .89, .39, 119),
-    "freeze": ("043", 327, 1.13, 1.52, 103),
-    "tap": ("2330", 5, 1.02, .21, 118),
-    "dive": ("032", 57, 1.23, .43, 93),
-    "flop": ("2680", 9, .91, .31, 110),
-    "glide": ("032", 56, 1.04, 1.45, 83),
-    "chirp": ("116", 78, 1.4, .38, 81),
-    "skid": ("043", 328, 1.07, .55, 114),
-    "thud": ("032", 58, .86, .41, 125),
-    "spring": ("007", 51, 1.07, .55, 105),
+    "step": ("2600", 7, 1, .22, 80),
+    "stamp": ("2680", 5, 1.04, .19, 79),
+    "freeze": ("043", 327, 1.18, .54, 95),
+    "tap": ("2330", 5, 1.12, .18, 112),
+    "spring": ("007", 51, 1.03, .51, 98),
+    "flop": ("2680", 9, .85, .25, 96),
+    "glide": ("1360", 13, .82, 1.09, 69),
+    "catch": ("4270", 11, .8, .19, 82),
+    "chirp": ("116", 78, 1.18, .123, 90),
+    "reply": ("116", 78, 1.47, .10, 76),
+    "skid": ("043", 326, 1.42, .48, 102),
+    "thud": ("032", 58, .92, .27, 94),
+    "pass": ("111", 200, 1.28, 1.1, 99),
+    "away": ("064", 291, .72, 1.2, 72),
 }
 
 
@@ -351,6 +359,9 @@ def sound():
     with (folder/"sound.pkb").open("rb") as archive:
         for name, (bank, sample, speed, duration, velocity) in CUES.items():
             pcm = ie3_wave(archive, entries, bank, sample, speed, duration)
+            if name in ("glide", "pass", "away"):
+                release = {"glide": .62, "pass": .33, "away": .24}[name]
+                pcm = [x*(1-smooth(span(i, release*len(pcm), len(pcm)))) for i, x in enumerate(pcm)]
             gain = 30000/max(map(abs, pcm))
             cues.append((name, kit.dse_encode_adpcm([round(x*gain) for x in pcm]), velocity))
     install_abbey_sew_bank(folder, BANK, cues)
@@ -379,10 +390,10 @@ def script(ball_act=ACT):
         "op_3087 0, 50, 0", "op_3078 L1", "op_3079", "nameplate_create 0, L1, L4", "nameplate_show 1",
         "setup_end &", 'set &L3, sub(op_4005("06_cm"), 12)', "fade_in 1 &")
     events = {10: ["move_sprite 0, 128, 162, 20 &"], SLIP: ["op_3077 1 &"], 113: ["move_sprite 0, -104, 162, 20 &"]}
-    for f, cue in [(2, "step"), (10, "step"), (STOMP, "stamp"), (STOMP, "freeze"), (FLICK, "tap"),
-                   (LAUNCH, "spring"), (LAUNCH+1, "dive"), (FLOP, "flop"), (FLOP, "glide"),
-                   (CATCH, "tap"), (55, "chirp"), (61, "chirp"), (80, "glide"), (89, "step"),
-                   (SKID, "skid"), (SLIP, "thud"), (117, "glide"), (PASS, "dive"), (140, "glide")]:
+    for f, cue in [(2, "step"), (10, "step"), (STOMP, "stamp"), (STOMP+1, "freeze"), (FLICK, "tap"),
+                   (LAUNCH, "spring"), (FLOP, "flop"), (FLOP+1, "glide"), (CATCH, "catch"),
+                   (65, "chirp"), (73, "reply"), (89, "step"), (SKID, "skid"), (SLIP, "thud"),
+                   (PASS-7, "pass"), (135, "away")]:
         events.setdefault(f, []).append(f"play_se 2, {list(CUES).index(cue)+1} &")
     for n, first, last in CUTS:
         add("timeline 0 {", "    at_frame 0 {",
