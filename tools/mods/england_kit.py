@@ -273,14 +273,17 @@ def uniform(variant):
     badge = indexed(16, HOME if home else AWAY)
     badge.paste(shield(10, not home), (0, 5))
     set_pixels(data, model, 'sch00', badge.tobytes())
-    socks = shirt if keeper else [shirt[i] for i in (1, 2, 9, 11, 13, 15, 3, 4)] + shirt[8:]
+    socks = shirt[:8] if keeper else [shirt[i] for i in (1, 2, 9, 11, 13, 15, 3, 4)]
     palettes = {'uni00': shirt, 'pants00': NAVY.split(), 'sch00': (HOME if home else AWAY).split(),
                 'no00': ['000000'] + (['101a35'] if home or keeper else ['ffffff'])*15,
-                'socks00': socks, 'uni01': shirt}
+                'socks00': socks}
+    if keeper:
+        palettes['uni01'] = shirt[:8]
     for key, palette in palettes.items():
         start = model['palData'] + model['palettes'][key + '_pl']
-        assert len(palette) == 16
-        data[start:start+32] = colors(' '.join(palette))
+        # The upper eight arm and leg colours are skin, including the default skin tone.
+        assert len(palette) == (8 if key in ('uni01', 'socks00') else 16)
+        data[start:start+2*len(palette)] = colors(' '.join(palette))
     register_texture(5400 + variant, data)
     slots = (0,1,2,3,4,5,6,7,10,13,15) if keeper else (6,8,10,12,15,3,4,5,2,1,0)
     return ' '.join(shirt[i] for i in slots)

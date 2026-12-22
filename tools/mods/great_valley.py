@@ -225,16 +225,22 @@ def squad(game):
     game.save_teams(list(by_team.values()))
 
 
-def items(game, manuals=None):
+def items(game, manuals=None, kits=None):
     commands = game.load_commands()
     doc = game.doc('item.json')
     schema = table.parse_schema(doc['schema'])
     descriptions = game.doc('item.str.json')
-    for item, cmd in (manuals.items() if manuals else [*MANUALS.items(), (968, None)]):
+    if manuals is None and kits is None:
+        manuals = MANUALS
+        kits = {968: ('グレイトヴァリー', WEAR)}
+    manuals = manuals or {}
+    kits = kits or {}
+    for item in (*manuals, *kits):
+        cmd = manuals.get(item)
         raw = bytearray()
         table.encode_record(schema, doc['entries'][item], raw)
         record = bytearray(ieutil.decrypt_dat(raw, 44))
-        name = commands[cmd]['name'] if cmd else 'グレイトヴァリーウェア'
+        name = commands[cmd]['name'] if cmd else kits[item][0] + 'ウェア'
         assert not record[29] or record.startswith(name.encode('cp932'))
         record[:29] = name.encode('cp932').ljust(29, b'\0')
         record[29:42] = bytes(13)
@@ -245,8 +251,8 @@ def items(game, manuals=None):
         else:
             record[29] = 21
             struct.pack_into('<H',record,34,0x835)
-            struct.pack_into('<H',record,38,WEAR)
-            desc = 'グレイトヴァリーのウェア。'
+            struct.pack_into('<H',record,38,kits[item][1])
+            desc = kits[item][0] + 'のウェア。'
         slot = descriptions['entries'][item]
         assert slot['slot'] == int.from_bytes(record[42:], 'little') and len(desc.encode('cp932')) < 32
         slot['text'] = desc

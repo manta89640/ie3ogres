@@ -13,6 +13,8 @@ CAPTAIN, KEEPER = SHROUD
 ROSTER = (KEEPER, 345, 367, 431, 525, 387, 401, 534, CAPTAIN, 540, 512, 327, 451, 305, 593, 487)
 ENGLAND, ENGLAND_AWAY, SHROUD_AWAY = 670, 671, 672
 ENGLAND_WEAR = 573
+ENGLAND_BONUS = 510
+SOUTHAMPTON_KIT, ENGLAND_KIT = 969, 970
 ENGLAND_NAMES = {
     3690: 'マイケル　シャコー', 2776: 'ローズ　スネルグローブ', 3668: 'スティーブ　ネベッツ',
     1059: 'デクスター　アンビー', 2748: 'ネブ　パファー', 3862: 'ベルニナ　ナイトオイル',
@@ -78,16 +80,21 @@ def squad(game):
 
 
 def rewards(game):
-    items(game, CLEAR_MANUALS)
+    items(game, CLEAR_MANUALS, {ENGLAND_KIT: ('イングランド', ENGLAND_WEAR)})
     path = LOGIC / 'itemsortlist.dat'
     order = [i for i, in struct.iter_unpack('<H', path.read_bytes())]
     for item in (*DROPS, *CLEAR_MANUALS):
         if item not in order:
             order.insert(order.index(856) + 1, item)
+    if ENGLAND_KIT not in order:
+        order.insert(order.index(SOUTHAMPTON_KIT) + 1, ENGLAND_KIT)
     path.write_bytes(struct.pack(f'<{len(order)}H', *order))
     bonuses = game.doc('clbonus.json')['entries']
     assert bonuses[BONUS]['dropItems'] in ([0, 0, 0], list(DROPS))
     bonuses[BONUS] = dict(bonuses[12], dropItems=list(DROPS), dropRates=[25]*3, extraDropRates=[0]*3)
+    drops = [SOUTHAMPTON_KIT, 995, ENGLAND_KIT]
+    assert bonuses[ENGLAND_BONUS]['dropItems'] in ([0, 0, 0], drops)
+    bonuses[ENGLAND_BONUS] = dict(bonuses[79], dropItems=drops, dropRates=[25, 20, 25])
     game.save_simple('clbonus.json', bonuses)
 
 
@@ -99,6 +106,7 @@ def route(game, teams):
         table.encode_record(schema, row, raw)
     assert struct.unpack_from('<HBB', raw, 23*48) == (54, 1, SHROUD_LEVEL)
     assert all(i in (702, 705) or struct.unpack_from('<H', raw, i*48+12)[0] != BONUS for i in range(len(raw)//48))
+    assert all(i in (703, 704) or struct.unpack_from('<H', raw, i*48+12)[0] != ENGLAND_BONUS for i in range(len(raw)//48))
     original = (LOGIC / 'PracticeGame0F.dat').read_bytes()
     nodes = list(NODE.iter_unpack(original))
     assert all(row[0] == 65535 for row in nodes[21:])
@@ -116,6 +124,8 @@ def route(game, teams):
         assert struct.unpack_from('<H', raw, start)[0] in (0, team)
         raw[start:start+46] = raw[template*48:template*48+46]
         struct.pack_into('<HBB', raw, start, team, 1, level)
+        if team in (ENGLAND, ENGLAND_AWAY):
+            struct.pack_into('<H', raw, start+12, ENGLAND_BONUS)
         if team in (TEAM, SHROUD_AWAY):
             struct.pack_into('<H', raw, start+12, BONUS)
             ogre_bgm, = struct.unpack_from('<H', raw, OGRE_MATCH*48+18)

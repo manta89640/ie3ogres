@@ -86,6 +86,23 @@ def test_rewards():
         assert struct.unpack_from('<H24xH', route, slot * NODE.size + 10) == prizes
 
 
+def test_england_drops():
+    games = (BUILT / 'logic/games.dat').read_bytes()
+    assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == 510] == [703, 704]
+    schema = table.parse_schema(GameData().doc('clbonus.json')['schema'])
+    bonus = table.decode_record(schema, (BUILT / 'logic/clbonus.dat').read_bytes(), 510 * table.record_size(schema))
+    assert bonus['dropItems'] == [969, 995, 970]
+    assert bonus['dropRates'] == [25, 20, 25] and bonus['extraDropRates'] == [0, 15, 0]
+    items = (BUILT / 'logic/item.dat').read_bytes()
+    order = [n for n, in struct.iter_unpack('<H', packed('logic/itemsortlist.dat').read_bytes())]
+    for number, name, wear in ((969, 'サウサンプトンウェア', 565), (970, 'イングランドウェア', ENGLAND_WEAR)):
+        record = ieutil.decrypt_dat(items[number*44:(number+1)*44], 44)
+        assert record[:29].rstrip(b'\0').decode('cp932') == name
+        assert struct.unpack_from('<B8xH', record, 29) == (21, wear)
+        assert order.count(number) == 1
+    assert order.index(970) == order.index(969)+1
+
+
 def test_lettering():
     for team, plates in ((TEAM, NAME_TILES), (668, GREAT_VALLEY_TILES)):
         for kind, tiles in plates.items():
@@ -214,6 +231,14 @@ def test_england():
             assert original.getpalette() != alternate.getpalette()
     for code in (5401, 5403):
         assert indices(texture(code), 'uni00') != indices(texture(5101), 'uni00')
+    for code in range(5401, 5405):
+        kit = texture(code)
+        template = texture(5101 if code % 2 else 5102)
+        for name in ('socks00_pl', 'uni01_pl'):
+            start = kit['palData'] + kit['palettes'][name]
+            original = template['palData'] + template['palettes'][name]
+            offset = 0 if name == 'uni01_pl' and code % 2 else 16
+            assert kit['data'][start+offset:start+32] == template['data'][original+offset:original+32]
     for kind, tiles in TILES.items():
         ink = {'pkup_t': 4, 'gmdn_s': 14}.get(kind, 15)
         expected = set()
@@ -260,6 +285,7 @@ def test_scouts():
 if __name__ == '__main__':
     test_route()
     test_rewards()
+    test_england_drops()
     test_lettering()
     test_valley_badge()
     test_art()
