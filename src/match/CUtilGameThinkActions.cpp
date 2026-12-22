@@ -88,7 +88,7 @@ void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame14isUnitDefenderEP4Unit(void);
 void _ZN9CUtilGame15getPkGoalkeeperEi(void);
-void _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence(void);
+void _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos(void);
 void _ZN9CUtilGame15launchClearBallEv(void);
 void _ZN9CUtilGame15launchShootBallElliiiii(void);
 void _ZN9CUtilGame15resetShootMeterEv(void);
@@ -2914,7 +2914,7 @@ L__ZN9CUtilGame18setUnitDribblePathEP4UnitP8FieldPosii__02152850:
     ldr r2, [r7, #0x84]
     ldr r1, [sp, #0x10]
     mov r0, r8
-    bl _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
+    bl _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos
     cmp r0, #0
     beq L__ZN9CUtilGame18setUnitDribblePathEP4UnitP8FieldPosii__02152908
     mov r0, r8
@@ -6009,7 +6009,7 @@ L__ZN9CUtilGame22thinkActionWingSupportEP4Unit__021554B4:
     mov r1, r0
     mov r0, r10
     mov r2, r4
-    bl _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
+    bl _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos
     cmp r0, #0
     ldrne r1, [r4]
     ldrne r0, [r4, #4]
@@ -6628,7 +6628,7 @@ L__ZN9CUtilGame21thinkActionKeeperRushEP4Unit__02155DD4:
     mov r1, r0
     mov r0, r10
     mov r2, r4
-    bl _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
+    bl _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos
     cmp r0, #0
     ldrne r1, [r4]
     ldrne r0, [r4, #4]
@@ -6889,7 +6889,7 @@ L__ZN9CUtilGame22thinkActionKeeperCatchEP4Unit__021561B0:
     mov r1, r0
     mov r0, r8
     mov r2, r4
-    bl _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
+    bl _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos
     cmp r0, #0
     ldrne r1, [r4]
     ldrne r0, [r4, #4]

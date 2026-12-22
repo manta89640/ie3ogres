@@ -173,7 +173,7 @@ BOOL CUtilGame::isEffectiveGoalkeeper(Unit *unit)
 BOOL CUtilGame::isUnitInPenaltyArea(Unit *unit)
 {
     int sideIdx = GetUnitPitchSideByIdx(unit->companionIdx);
-    return isInPenaltyArea(sideIdx, unit->fieldPresence);
+    return isInPenaltyArea(sideIdx, &unit->fieldPresence->fieldPos);
 }
 
 BOOL CUtilGame::isUnitMovingToTarget(Unit *unit)

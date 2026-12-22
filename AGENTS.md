@@ -276,6 +276,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - In getFieldCoordinatePercent, compute the span inside each axis branch before reading
   the origin. Disable common subexpressions and propagation to keep division setup intact.
 
+- In canSelectBallTarget, listing all nine ball zones, including unrestricted zones,
+  produces the original nine-entry switch table.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

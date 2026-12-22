@@ -85,7 +85,7 @@ void _ZN9CUtilGame11getTeamUnitEii(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame15getPkGoalkeeperEi(void);
-void _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence(void);
+void _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos(void);
 void _ZN9CUtilGame15setMatchFlag3B4Eh(void);
 void _ZN9CUtilGame15setMatchFlag3B6Eh(void);
 void _ZN9CUtilGame16allocShootRecordEv(void);
@@ -1436,7 +1436,7 @@ L__Z25ScriptCmdSetUnitPitchSideP18CSceneScriptThreadP12SScriptEvent__0215C970:
     ldr r0, [r0]
     eor r1, r1, #1
 L__Z25ScriptCmdSetUnitPitchSideP18CSceneScriptThreadP12SScriptEvent__0215C988:
-    bl _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
+    bl _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos
     cmp r4, #0
     strne r0, [r4]
     mov r0, #1

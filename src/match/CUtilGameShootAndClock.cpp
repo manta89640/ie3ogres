@@ -44,7 +44,6 @@ extern u8 gSpecialRuleCtxB[];
 extern "C" {
 void _ZN9CUtilGame19setCommandPauseFlagEii(void);
 void _Z21SetTeamTacticsModeRawPvii(void);
-void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16AngleToDirectiont(void);
 void _Z16GetUnitPitchSideP4Unit(void);
 void _Z16UnitHasWaypointsPK4Unit(void);
@@ -53,10 +52,8 @@ void _Z18CalcStepAngleDeltaP8FieldPosS0_t(void);
 void _Z18ClampAngleDiffStepPttt(void);
 void _Z18FindActiveUnitByNoii(void);
 void _Z18IsAngleWithinRangettt(void);
-void _Z18IsPointInFieldRectPK9FieldRectll(void);
 void _Z20GetOpponentPitchSideP4Unit(void);
 void _Z20SetMatchCameraTargetii(void);
-void _Z21ClampAngleToHalfRanget(void);
 void _Z21IsMatchCameraInvertedv(void);
 void _Z21NotifyPlayScreenEventi(void);
 void _Z22CheckMatchSpecialRuleAPv(void);
@@ -98,8 +95,6 @@ void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame14resetMatchSlotEv(void);
 void _ZN9CUtilGame14setFieldScrollEii(void);
 void _ZN9CUtilGame14setMatchActiveEi(void);
-void _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence(void);
-void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16getUnitPassRangeEP4Unit(void);
@@ -116,7 +111,6 @@ void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
 void _ZN9CUtilGame13isMatchEndingEv(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
-void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
 void _ZN9CUtilGame19onMatchClockStartedEv(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll(void);
@@ -135,157 +129,66 @@ void _fsub(void);
 void _s32_div_f(void);
 }
 
-#ifdef NONMATCHING
-void CUtilGame::updateSetPieceAutoKickA(void)
+BOOL CUtilGame::clampUnitWaypoint(Unit *unit, fx32 x, fx32 z, fx32 *outX, fx32 *outZ)
 {
+    int side = GetUnitPitchSide(unit);
+    BOOL clamped = FALSE;
+    const FieldRect *bounds = getFieldAreaRect(9);
+    if (bounds != NULL && !IsPointInFieldRect(bounds, x, z)) {
+        clamped = TRUE;
+        ClampCoordsToInsetRect(&x, &z, bounds, 1);
+    }
+    fx32 goalLine = getGoalLineY(side, 0);
+    if (!isYCoordAheadOnSide(z, goalLine, side)) {
+        if (outX != NULL && outZ != NULL) {
+            *outX = x;
+            *outZ = z;
+        }
+        return !clamped;
+    }
+    if (outX != NULL && outZ != NULL) {
+        *outX = x;
+        *outZ = goalLine;
+    }
+    return FALSE;
+}
 
-}
-#else
-asm void CUtilGame::updateSetPieceAutoKickA(void)
+BOOL CUtilGame::canSelectBallTarget(BallState *ball, unsigned int zone, fx32 x, fx32 z)
 {
-    stmfd sp!, {r0, r1, r2, r3}
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    mov r9, r0
-    mov r0, r1
-    ldr r6, [sp, #0x30]
-    ldr r5, [sp, #0x34]
-    bl _Z16GetUnitPitchSideP4Unit
-    mov r8, r0
-    mov r0, r9
-    mov r1, #9
-    mov r4, #0
-    bl _ZN9CUtilGame16getFieldAreaRectEi
-    movs r7, r0
-    beq f0_L0
-    ldr r1, [sp, #0x28]
-    ldr r2, [sp, #0x2c]
-    bl _Z18IsPointInFieldRectPK9FieldRectll
-    cmp r0, #0
-    bne f0_L0
-    mov r4, #1
-    add r0, sp, #0x28
-    add r1, sp, #0x2c
-    mov r2, r7
-    mov r3, r4
-    bl _Z21ClampAngleToHalfRanget
-f0_L0:
-    mov r0, r9
-    mov r1, r8
-    mov r2, #0
-    bl _ZN9CUtilGame12getGoalLineYEil
-    mov r7, r0
-    ldr r1, [sp, #0x2c]
-    mov r0, r9
-    mov r2, r7
-    mov r3, r8
-    bl _ZN9CUtilGame19isYCoordAheadOnSideElli
-    cmp r0, #0
-    bne f0_L1
-    cmp r6, #0
-    cmpne r5, #0
-    ldrne r0, [sp, #0x28]
-    strne r0, [r6]
-    ldrne r0, [sp, #0x2c]
-    strne r0, [r5]
-    mov r0, #1
-    cmp r4, #0
-    movne r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    add sp, sp, #0x10
-    bx lr
-f0_L1:
-    cmp r6, #0
-    cmpne r5, #0
-    ldrne r0, [sp, #0x28]
-    strne r0, [r6]
-    strne r7, [r5]
-    mov r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    add sp, sp, #0x10
-    bx lr
+    Unit *owner = GetUnit(ball->ownerUnitIdx);
+    if (isEventPlaying()) {
+        return TRUE;
+    }
+    if (owner == NULL) {
+        return FALSE;
+    }
+    switch (zone) {
+    case 6: {
+        // The goal-line check queries both team and pitch side.
+        GetUnitTeamIdx(owner);
+        int side = GetUnitPitchSide(owner);
+        fx32 goalLine = getGoalLineY(side, 0);
+        FieldPos target;
+        target.x = x;
+        target.z = z;
+        if (isInPenaltyArea(side, &target) || isYCoordAheadOnSide(z, goalLine, side)) {
+            return FALSE;
+        }
+        break;
+    }
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 5:
+    case 7:
+        break;
+    case 4:
+    case 8:
+        return FALSE;
+    }
+    return TRUE;
 }
-#endif
-
-#ifdef NONMATCHING
-void CUtilGame::updateSetPieceAutoKickB(void)
-{
-
-}
-#else
-asm void CUtilGame::updateSetPieceAutoKickB(void)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #8
-    mov r4, r0
-    ldr r0, [r1, #0x48]
-    mov r6, r2
-    mov r7, r3
-    bl _Z7GetUniti
-    mov r5, r0
-    mov r0, r4
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    addne sp, sp, #8
-    movne r0, #1
-    ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-    cmp r5, #0
-    addeq sp, sp, #8
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    cmp r6, #8
-    addls pc, pc, r6, lsl #2
-    b f1_L4
-f1_L0:
-    b f1_L4
-    b f1_L4
-    b f1_L4
-    b f1_L4
-    b f1_L3
-    b f1_L4
-    b f1_L1
-    b f1_L4
-    b f1_L3
-f1_L1:
-    mov r0, r5
-    bl _Z14GetUnitTeamIdxP4Unit
-    mov r0, r5
-    bl _Z16GetUnitPitchSideP4Unit
-    mov r6, r0
-    mov r0, r4
-    mov r1, r6
-    mov r2, #0
-    bl _ZN9CUtilGame12getGoalLineYEil
-    ldr r1, [sp, #0x20]
-    mov r5, r0
-    str r1, [sp, #4]
-    add r2, sp, #0
-    mov r0, r4
-    mov r1, r6
-    str r7, [sp]
-    bl _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
-    cmp r0, #0
-    bne f1_L2
-    ldr r1, [sp, #0x20]
-    mov r0, r4
-    mov r2, r5
-    mov r3, r6
-    bl _ZN9CUtilGame19isYCoordAheadOnSideElli
-    cmp r0, #0
-    beq f1_L4
-f1_L2:
-    add sp, sp, #8
-    mov r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-f1_L3:
-    add sp, sp, #8
-    mov r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-f1_L4:
-    mov r0, #1
-    add sp, sp, #8
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
 
 void CUtilGame::applyCurrentEncounterCosts(void)
 {

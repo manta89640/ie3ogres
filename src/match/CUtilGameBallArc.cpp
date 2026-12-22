@@ -541,9 +541,9 @@ iuls_L3:
 }
 #endif
 
-BOOL CUtilGame::isInPenaltyArea(int sideIdx, SUnitFieldPresence *fp)
+BOOL CUtilGame::isInPenaltyArea(int sideIdx, const FieldPos *position)
 {
-    return thinkManager->isInPenaltyArea(sideIdx, (const FieldPos *)fp);
+    return thinkManager->isInPenaltyArea(sideIdx, position);
 }
 
 BOOL CUtilGame::isInPenaltyAreaWithMargin(int sideIdx, SUnitFieldPresence *fp, int margin)

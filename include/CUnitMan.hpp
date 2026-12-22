@@ -3,6 +3,7 @@
 #include <nitro.h>
 
 #include "cnvdat.h"
+#include "CThinkManager.hpp"
 
 #define UNIT_COMPANIONS_NUMBER 4
 #define UNIT_PARTY_NUMBER 100
@@ -86,7 +87,8 @@ struct SVec2Fx32 {
 typedef struct SUnitFieldPresence {
     union {
         VecFx32 pos;
-        SVec2Fx32 fieldPos;
+        SVec2Fx32 waypointPos;
+        FieldPos fieldPos;
     };
     fx32 animFrame;
     u16 animNo;

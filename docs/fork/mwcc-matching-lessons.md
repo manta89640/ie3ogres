@@ -809,3 +809,9 @@ origin keeps the divisor in r2 with common subexpressions and propagation
 disabled. In `scriptToFieldPos`, assigning the converted coordinates back to
 the parameters in the centered case preserves both inputs in saved registers.
 In the inverse conversion compute both offsets before writing either result.
+
+### Ball target selection
+
+In `canSelectBallTarget`, list the unrestricted zones as explicit cases
+with a shared break. Omitting them makes MWCC replace the original full
+jump table with a smaller dispatch for the three restricted zones.

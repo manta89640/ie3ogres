@@ -26,7 +26,7 @@ void _Z14GetUnitTeamIdxP4Unit(void);
 void _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi(void);
 void _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl(void);
 void _ZN4Unit10isHomeSideEv(void);
-void _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence(void);
+void _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos(void);
 void _ZN9CUtilGame25isInPenaltyAreaWithMarginEiP18SUnitFieldPresencei(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
 void _Z17FieldRectContainsPK9FieldRectPK8FieldPos(void);
@@ -113,7 +113,7 @@ BOOL CUtilGame::isValidSetPieceUnitPos(Unit *unit, fx32 x, fx32 y, int zoneIdx, 
         }
         pos.x = x;
         pos.z = y;
-        if (isInPenaltyArea(oppSide, (SUnitFieldPresence *)&pos) && oppTeam == GetUnitTeamIdx(unit)) {
+        if (isInPenaltyArea(oppSide, &pos) && oppTeam == GetUnitTeamIdx(unit)) {
             return FALSE;
         }
         if (isEffectiveGoalkeeper(unit) && oppTeam == GetUnitTeamIdx(unit)) {
@@ -138,7 +138,7 @@ BOOL CUtilGame::isValidSetPieceUnitPos(Unit *unit, fx32 x, fx32 y, int zoneIdx, 
             pos.x = x;
             pos.z = y;
         }
-        if (isInPenaltyArea(possSide, (SUnitFieldPresence *)&pos) && oppTeam == GetUnitTeamIdx(unit)) {
+        if (isInPenaltyArea(possSide, &pos) && oppTeam == GetUnitTeamIdx(unit)) {
             if (outX != NULL && outY != NULL) {
                 *outX = x;
                 *outY = y;
@@ -240,7 +240,7 @@ int CUtilGame::checkSetPieceUnitPlacement(void)
                         return -4;
                     }
                 }
-                if (isInPenaltyArea(oppSide, unit->fieldPresence) ||
+                if (isInPenaltyArea(oppSide, &unit->fieldPresence->fieldPos) ||
                     isInPenaltyAreaWithMargin(oppSide, unit->fieldPresence, 0x87)) {
                     if (penUnitIdx != initPenIdx) {
                         return -3;
@@ -310,7 +310,7 @@ int CUtilGame::checkSetPieceUnitPlacement(void)
                 if (isPosAheadOfUnit(unit, goalCenter->z) && goalCenter->z != unit->fieldPresence->pos.y) {
                     return -4;
                 }
-                if (isInPenaltyArea(oppSide, unit->fieldPresence)) {
+                if (isInPenaltyArea(oppSide, &unit->fieldPresence->fieldPos)) {
                     return -3;
                 }
             }
@@ -441,7 +441,7 @@ L_41D4:
     mov r0, r9
     mov r1, r11
     ldr r2, [r6, #0x84]
-    bl _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
+    bl _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos
     cmp r0, #0
     bne L_4208
     ldr r2, [r6, #0x84]
@@ -610,7 +610,7 @@ L_43F4:
     ldr r2, [r6, #0x84]
     mov r0, r9
     mov r1, r11
-    bl _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
+    bl _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos
     cmp r0, #0
     addne sp, sp, #0x1c
     mvnne r0, #2

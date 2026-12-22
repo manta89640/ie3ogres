@@ -773,7 +773,7 @@ BOOL CUtilGame::intersectUnitPath(const FieldSegment *segment, Unit *unit, Field
 {
     int index = unit->thinkState->waypointIdx;
     const SVec2Fx32 *waypoint = &unit->thinkState->waypoints[index];
-    const SVec2Fx32 *start = &unit->fieldPresence->fieldPos;
+    const SVec2Fx32 *start = &unit->fieldPresence->waypointPos;
     for (; index < unit->thinkState->waypointCount; index++) {
         FieldSegment step;
         step.set(start->x, start->y, waypoint->x, waypoint->y);

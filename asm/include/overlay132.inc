@@ -179,7 +179,7 @@
 .public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public _Z19GetTeamByWirelessIdi
 .public _Z18IsPointInFieldRectPK9FieldRectll
-.public _Z21ClampAngleToHalfRanget
+.public _Z22ClampCoordsToInsetRectPlS_PK9FieldRectl
 .public _ZN9CUtilGame24applyEncountCommandCostsEP13EncountRecord
 .public _ZN4Unit18isExemptFromTpCostEv
 .public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit

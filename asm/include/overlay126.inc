@@ -230,7 +230,7 @@
 .public _ZN9CUtilGame19resetAllUnitTargetsEv
 .public _ZN9CUtilGame21clearTeamStrategyFlagEii
 .public _Z13GetGoalCenteri
-.public _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
+.public _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos
 .public _Z21ClampPosToFieldBoundsPlS_
 .public _Z16IsYInFieldBoundsl
 .public _ZN9CUtilGame25isInPenaltyAreaWithMarginEiP18SUnitFieldPresencei

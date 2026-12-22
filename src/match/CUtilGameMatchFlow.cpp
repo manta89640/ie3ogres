@@ -100,7 +100,7 @@ void _Z20GetOpponentPitchSideP4Unit(void);
 void _Z20IsAngleInSectorRangetttii(void);
 void _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos(void);
 void _Z20NotifyMatchBallEventi(void);
-void _Z21ClampAngleToHalfRanget(void);
+void _Z22ClampCoordsToInsetRectPlS_PK9FieldRectl(void);
 void _Z21ClampPosToFieldRectExP8FieldPosPK9FieldRecti(void);
 void _Z21NotifyPlayScreenEventi(void);
 void _Z21ReflectAngleInBounds2ti(void);
@@ -160,7 +160,7 @@ void _ZN9CUtilGame14isUnitDefenderEP4Unit(void);
 void _ZN9CUtilGame14updateBallMainEv(void);
 void _ZN9CUtilGame15getPkGoalkeeperEi(void);
 void _ZN9CUtilGame15isAttackingUnitEP4Unit(void);
-void _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence(void);
+void _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos(void);
 void _ZN9CUtilGame15isTacticsActiveEv(void);
 void _ZN9CUtilGame15launchShootBallElliiiii(void);
 void _ZN9CUtilGame15stepEventReplayEv(void);
@@ -2518,7 +2518,7 @@ L__ZN9CUtilGame21calcKeeperBoxPositionEP4UnitP8FieldPosS2___0214AC64:
     mov r0, r7
     add r1, r7, #4
     mov r3, #0x4000
-    bl _Z21ClampAngleToHalfRanget
+    bl _Z22ClampCoordsToInsetRectPlS_PK9FieldRectl
     cmp r6, #0
     add sp, sp, #0x14
     strneb r11, [r6]
@@ -5149,7 +5149,7 @@ L__ZN9CUtilGame19onSetPieceSetupDoneEP4Uniti__0214D27C:
     mov r0, r10
     mov r1, r6
     mov r2, r7
-    bl _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
+    bl _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos
     cmp r0, #0
     bne L__ZN9CUtilGame19onSetPieceSetupDoneEP4Uniti__0214D308
     mov r0, r10
@@ -7579,7 +7579,7 @@ L__ZN9CUtilGame25triggerShootChainCutsceneEiiiii__0214F6B0:
     ldr r0, [r0, #4]
     str r0, [r10, #0x78]
     mov r0, r10
-    bl _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence
+    bl _ZN9CUtilGame15isInPenaltyAreaEiPK8FieldPos
     cmp r0, #0
     beq L__ZN9CUtilGame25triggerShootChainCutsceneEiiiii__0214F708
     cmp r7, #2

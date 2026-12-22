@@ -425,8 +425,8 @@ public:
     fx32 calcRemainingPathCost(Unit *unit, const SVec2Fx32 *target);
     int calcBallTravelFrames(const BallState *ball, fx32 distance);
     BOOL isMiniMatchActive(void);
-    void updateSetPieceAutoKickA(void);
-    void updateSetPieceAutoKickB(void);
+    BOOL clampUnitWaypoint(Unit *unit, fx32 x, fx32 z, fx32 *outX, fx32 *outZ);
+    BOOL canSelectBallTarget(BallState *ball, unsigned int zone, fx32 x, fx32 z);
     void applyCurrentEncounterCosts(void);
     void applyShooterCommandCost(void);
     void applyKeeperCommandCost(void);
@@ -838,7 +838,7 @@ public:
     fx32 calcUnitAccelStep(fx32 maxSpeed);
     fx32 calcAcceleratedUnitSpeed(Unit *unit);
     fx32 calcUnitMaxMoveSpeed(Unit *unit, BOOL forceSprint);
-    BOOL isInPenaltyArea(int sideIdx, SUnitFieldPresence *fp);
+    BOOL isInPenaltyArea(int sideIdx, const FieldPos *position);
     void swapUnitPositions(SUnitFieldPresence *a, SUnitFieldPresence *b);
     BOOL stopUnitMovement(Unit *unit);
     s8 getBallZoneIdx(void);
@@ -1080,6 +1080,7 @@ BOOL IsPosInGoalNet(fx32 x, fx32 y, fx32 z);
 u16 ReflectAngleHorizontal(u16 angle, int mode);
 int AngleToDiagonalDirection(u16 angle);
 fx32 SolveQuadraticFx32(fx32 a, fx32 b, fx32 c, BOOL pickPositive);
+void ClampCoordsToInsetRect(fx32 *x, fx32 *z, const FieldRect *rect, fx32 inset);
 void ClampPosToInsetRect(FieldPos *pos, const FieldRect *rect, fx32 inset);
 BOOL IsUnitBallHolder(Unit *unit);
 extern FieldPos gPkSpotPos[2];

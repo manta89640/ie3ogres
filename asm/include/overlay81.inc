@@ -66,7 +66,7 @@
 .public _Z21IsUnitOnHomeSideByIdxi
 .public _Z16ScreenToFieldPosiiPlS_
 .public _ZN4Unit14clearWaypointsEv
-.public _ZN9CUtilGame23updateSetPieceAutoKickAEv
+.public _ZN9CUtilGame17clampUnitWaypointEP4UnitllPlS2_
 .public FUN_ov1_020be6c8
 .public _Z14IsPlayPeriodPkv
 .public FUN_ov1_020e4354

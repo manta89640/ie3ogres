@@ -21608,7 +21608,7 @@ _020CF1BC:
 	str r6, [sp]
 	ldr r0, [r9]
 	mov r3, r7
-	bl _ZN9CUtilGame23updateSetPieceAutoKickBEv
+	bl _ZN9CUtilGame19canSelectBallTargetEP9BallStatejll
 	cmp r0, #0
 	bne _020CF1FC
 	ldr r0, _020CF2B0 ; =gAudioPlayer
@@ -22182,7 +22182,7 @@ _020CF960:
 	ldr r2, [sp, #0xc]
 	ldr r3, [sp, #8]
 	mov r1, r5
-	bl _ZN9CUtilGame23updateSetPieceAutoKickAEv
+	bl _ZN9CUtilGame17clampUnitWaypointEP4UnitllPlS2_
 	ldr r1, [r5, #0x88]
 	ldrb r0, [r1, #0x85]
 	cmp r0, #0

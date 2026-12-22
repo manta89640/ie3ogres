@@ -1394,7 +1394,7 @@ _0211B1C4:
 	ldr r0, [r0]
 	ldr r3, [sp, #8]
 	mov r1, r5
-	bl _ZN9CUtilGame23updateSetPieceAutoKickAEv
+	bl _ZN9CUtilGame17clampUnitWaypointEP4UnitllPlS2_
 	ldr r6, [r5, #0x88]
 	ldrb r4, [r6, #0x85]
 	cmp r4, #0
