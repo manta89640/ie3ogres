@@ -20,15 +20,6 @@
 #include "random.hpp"
 // clang-format on
 
-#ifndef NONMATCHING
-extern "C" {
-void _ZN11CLogicThink19getTeamAverageLevelEi(void);
-void _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable(void);
-void _ZN18CSceneScriptThread7readU16EPPt(void);
-void _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih(void);
-}
-#endif
-
 extern const char sScoutDataPath[];
 extern const char sHeadhuntDataPath[];
 extern const char sJinmyakuLevelPath[];
@@ -192,23 +183,25 @@ BOOL CSceneScriptThread::scriptGetScoutDataValue(SScriptEvent *event, s32 *resul
     return TRUE;
 }
 
-#ifdef NONMATCHING
 BOOL CSceneScriptThread::scriptGetJinmyakuLevel(SScriptEvent *event, s32 *result)
 {
+    // The event script must supply an ID present in JinmyakuLV.dat.
     int level;
+    int i;
     UScriptVariable argv[32];
-    u8 buf[0x400];
+    u16 table[512];
     u16 *cursor;
     MI_CpuFill8(argv, 0, sizeof(argv));
     event->next = this->evaluateArguments(event, argv);
     event->state++;
     event->complete = 1;
-    cursor = (u16 *)buf;
+    cursor = table;
+    const char *path = sJinmyakuLevelPath;
     if (gAllocator.fileIO) {
-        gAllocator.fileIO->readDirect(sJinmyakuLevelPath, (void **)&cursor, &gAllocator, 0, 0, FALSE, 1);
+        gAllocator.fileIO->readDirect(path, (void **)&cursor, &gAllocator, 0, 0, FALSE, 1);
     }
     int count = this->readU16(&cursor);
-    for (int i = 0; i < count; i++) {
+    for (i = 0; i < count; i++) {
         int key = this->readU16(&cursor);
         int value = this->readU16(&cursor);
         if (key == argv[0].i) {
@@ -221,97 +214,29 @@ BOOL CSceneScriptThread::scriptGetJinmyakuLevel(SScriptEvent *event, s32 *result
     }
     return TRUE;
 }
-#else
-asm BOOL CSceneScriptThread::scriptGetJinmyakuLevel(SScriptEvent *event, s32 *result)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
-    sub sp, sp, #0x94
-    sub sp, sp, #0x400
-    add r9, sp, #0x400
-    add r9, r9, #0x14
-    mov r5, r0
-    mov r4, r2
-    mov r6, #0
-    mov r7, r1
-    mov r0, r9
-    mov r1, r6
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r5
-    mov r2, r9
-    mov r1, r7
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r7, #4]
-    ldrsb r0, [r7, #0xb]
-    mov r9, #1
-    ldr r3, =gAllocator
-    add r0, r0, #1
-    strb r0, [r7, #0xb]
-    strb r9, [r7, #0xa]
-    add r0, sp, #0x14
-    str r0, [sp, #0x10]
-    ldr r0, [r3]
-    ldr r1, =sJinmyakuLevelPath
-    cmp r0, #0
-    beq L_scriptGetJinmyakuLevel_0210D53C
-    str r6, [sp]
-    str r6, [sp, #4]
-    str r6, [sp, #8]
-    add r2, sp, #0x10
-    str r9, [sp, #0xc]
-    bl _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
-L_scriptGetJinmyakuLevel_0210D53C:
-    add r7, sp, #0x10
-    mov r0, r5
-    mov r1, r7
-    bl _ZN18CSceneScriptThread7readU16EPPt
-    mov r10, r0
-    cmp r10, #0
-    mov r9, #0
-    ble L_scriptGetJinmyakuLevel_0210D594
-L_scriptGetJinmyakuLevel_0210D55C:
-    mov r0, r5
-    mov r1, r7
-    bl _ZN18CSceneScriptThread7readU16EPPt
-    mov r6, r0
-    mov r0, r5
-    mov r1, r7
-    bl _ZN18CSceneScriptThread7readU16EPPt
-    ldr r1, [sp, #0x414]
-    cmp r6, r1
-    moveq r8, r0
-    beq L_scriptGetJinmyakuLevel_0210D594
-    add r9, r9, #1
-    cmp r9, r10
-    blt L_scriptGetJinmyakuLevel_0210D55C
-L_scriptGetJinmyakuLevel_0210D594:
-    cmp r4, #0
-    strne r8, [r4]
-    mov r0, #1
-    add sp, sp, #0x94
-    add sp, sp, #0x400
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-}
-#endif
 
-#ifdef NONMATCHING
 BOOL CSceneScriptThread::scriptGetRestPointValue(SScriptEvent *event, s32 *result)
 {
+    int teamLevel;
+    int i;
+    int count;
+    int value;
     UScriptVariable argv[32];
-    u8 buf[0x400];
+    u16 table[512];
     u16 *cursor;
     MI_CpuFill8(argv, 0, sizeof(argv));
     event->next = this->evaluateArguments(event, argv);
     event->state++;
     event->complete = 1;
-    cursor = (u16 *)buf;
+    cursor = table;
+    const char *path = sRestPointPath;
     if (gAllocator.fileIO) {
-        gAllocator.fileIO->readDirect(sRestPointPath, (void **)&cursor, &gAllocator, 0, 0, FALSE, 1);
+        gAllocator.fileIO->readDirect(path, (void **)&cursor, &gAllocator, 0, 0, FALSE, 1);
     }
-    int count = this->readU16(&cursor);
-    int teamLevel = gLogicThink.getTeamAverageLevel(0);
-    int value = 50;
-    for (int i = 0; i < count; i++) {
+    count = this->readU16(&cursor);
+    teamLevel = gLogicThink.getTeamAverageLevel(0);
+    value = 50;
+    for (i = 0; i < count; i++) {
         u16 key = this->readU16(&cursor);
         value = this->readU16(&cursor);
         if (teamLevel == key) {
@@ -323,81 +248,6 @@ BOOL CSceneScriptThread::scriptGetRestPointValue(SScriptEvent *event, s32 *resul
     }
     return TRUE;
 }
-#else
-asm BOOL CSceneScriptThread::scriptGetRestPointValue(SScriptEvent *event, s32 *result)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
-    sub sp, sp, #0x94
-    sub sp, sp, #0x400
-    add r8, sp, #0x400
-    add r8, r8, #0x14
-    mov r7, r0
-    mov r5, r2
-    mov r4, #0
-    mov r6, r1
-    mov r0, r8
-    mov r1, r4
-    mov r2, #0x80
-    bl MI_CpuFill8
-    mov r0, r7
-    mov r1, r6
-    mov r2, r8
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r6, #4]
-    ldrsb r0, [r6, #0xb]
-    mov r12, #1
-    ldr r3, =gAllocator
-    add r0, r0, #1
-    strb r0, [r6, #0xb]
-    strb r12, [r6, #0xa]
-    add r0, sp, #0x14
-    str r0, [sp, #0x10]
-    ldr r0, [r3]
-    ldr r1, =sRestPointPath
-    cmp r0, #0
-    beq L_scriptGetRestPointValue_0210D644
-    str r4, [sp]
-    str r4, [sp, #4]
-    str r4, [sp, #8]
-    add r2, sp, #0x10
-    str r12, [sp, #0xc]
-    bl _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
-L_scriptGetRestPointValue_0210D644:
-    add r6, sp, #0x10
-    mov r0, r7
-    mov r1, r6
-    bl _ZN18CSceneScriptThread7readU16EPPt
-    mov r10, r0
-    mov r9, #0
-    ldr r0, =gLogicThink
-    mov r1, r9
-    bl _ZN11CLogicThink19getTeamAverageLevelEi
-    mov r8, r0
-    cmp r10, #0
-    mov r0, #0x32
-    ble L_scriptGetRestPointValue_0210D6A8
-L_scriptGetRestPointValue_0210D678:
-    mov r0, r7
-    mov r1, r6
-    bl _ZN18CSceneScriptThread7readU16EPPt
-    mov r4, r0
-    mov r0, r7
-    mov r1, r6
-    bl _ZN18CSceneScriptThread7readU16EPPt
-    cmp r8, r4
-    beq L_scriptGetRestPointValue_0210D6A8
-    add r9, r9, #1
-    cmp r9, r10
-    blt L_scriptGetRestPointValue_0210D678
-L_scriptGetRestPointValue_0210D6A8:
-    cmp r5, #0
-    strne r0, [r5]
-    mov r0, #1
-    add sp, sp, #0x94
-    add sp, sp, #0x400
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-}
-#endif
 
 u16 CSceneScriptThread::readU16(u16 **cursor)
 {
