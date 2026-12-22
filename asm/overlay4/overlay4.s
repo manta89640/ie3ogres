@@ -5584,7 +5584,7 @@ _020C1590:
 _020C1604:
 	mov r1, #2
 _020C1608:
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	strb r0, [r7, #0x27]
 	ldrb r0, [r6, #0x2d]
 	strb r0, [r7, #0x41]
@@ -6166,7 +6166,7 @@ _020C1DC8:
 	mov r10, r0
 	mov r0, r11
 	mov r1, r8
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	ldrb r2, [r9, #0x71]
 	mov r1, r0
 	cmp r2, #0
@@ -6180,11 +6180,11 @@ _020C1DC8:
 	cmp r0, #0
 	mov r0, r11
 	beq _020C1E2C
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	mov r1, r0
 	b _020C1E38
 _020C1E2C:
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	mov r1, r0
 	strb r8, [r5, #0x302]
 _020C1E38:
@@ -6295,14 +6295,14 @@ _020C1F84:
 	mov r10, r0
 	mov r0, r11
 	mov r1, r8
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	ldrb r2, [r9, #0x71]
 	mov r1, r0
 	cmp r2, #0
 	beq _020C2000
 	mov r0, r11
 	mov r1, r6
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	mov r2, #1
 	mov r1, r0
 	str r2, [sp]

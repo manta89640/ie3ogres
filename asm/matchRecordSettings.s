@@ -24,7 +24,7 @@
 	.public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 	.public AddMatchUnitFromSave
 	.public _ZN11CLogicThink11getTeamInfoEi
-	.public _ZN11CLogicThink15getWirelessSeedEv
+	.public _ZN11CLogicThink19getTeamAverageLevelEi
 	.text
 	.public _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 	arm_func_start _ZN11CLogicThink18setNextEnemyTeamNoEi
@@ -926,7 +926,7 @@ _020733B4:
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r10
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	mov r6, r0
 	cmp r6, #0x63
 	movgt r6, #0x63

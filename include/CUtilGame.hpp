@@ -422,8 +422,8 @@ public:
     void checkMatchEventTriggersB(void);
     void clearMatchEventFlagA(void);
     BOOL isMatchEventFlagASet(void);
-    void updateSpecialMatchConditionA(void);
-    void updateSpecialMatchConditionB(void);
+    u16 calcMoneyPenalty(int teamLevel, BOOL halve);
+    u16 calcFriendshipPointPenalty(int teamLevel, BOOL halve);
     BOOL isSpecialRuleFlagA(void);
     BOOL isSpecialRuleFlagB(void);
     void addTeamMatchFlags(int teamIdx, u16 mask);

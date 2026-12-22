@@ -19,7 +19,7 @@ void CMainPlayScreenInit::initMatchTeams(void)
 
     if (gGameData.isWirelessMatch != 0) {
         if (gWirelessUtil.isHost != 0) {
-            gPlayMatchSeed = gLogicThink.getWirelessSeed();
+            gPlayTeamAverageLevel = gLogicThink.getTeamAverageLevel(0);
         }
         if (gGameData.isMultiPlayer != 0) {
             int team0Count = GetTeamPlayerCount(0);
@@ -123,7 +123,7 @@ void CMainPlayScreenInit::init(void)
 #else // NONMATCHING
 // clang-format off
 extern "C" void _ZN11CLogicThink12getMatchSeedEv(void);
-extern "C" void _ZN11CLogicThink15getWirelessSeedEv(void);
+extern "C" void _ZN11CLogicThink19getTeamAverageLevelEi(void);
 extern "C" void _ZN11CLogicThink23resetWirelessMatchStateEi(void);
 extern "C" void _Z18GetTeamPlayerCounti(void);
 extern "C" void _ZN13CWirelessUtil11getLocalAidEv(void);
@@ -157,8 +157,8 @@ asm void CMainPlayScreenInit::initMatchTeams(void)
     cmp r0, #0
     beq _check_multi
     mov r0, r6
-    bl _ZN11CLogicThink15getWirelessSeedEv
-    ldr r1, =gPlayMatchSeed
+    bl _ZN11CLogicThink19getTeamAverageLevelEi
+    ldr r1, =gPlayTeamAverageLevel
     str r0, [r1]
 _check_multi:
     ldrb r0, [r5, #0x1b]

@@ -43,8 +43,8 @@
 .public _ZN8CUnitMan7getUnitEi
 .public gUnitMan
 .public _ZN8CUnitMan7hasUnitEti
-.public _Z22StartShootSoundEffectBi
-.public _Z22StartShootSoundEffectAi
+.public _ZN11CLogicThink19getFriendshipPointsEv
+.public _ZN11CLogicThink8getMoneyEv
 .public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public gLogicThink
 .public gTeamTacticsTable

@@ -255,7 +255,7 @@
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public FUN_ov16_020f03fc
-.public _ZN11CLogicThink15getWirelessSeedEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
 .public unk_020A1540
 .public _ZN13CWirelessUtil21getConnectedAidBitmapEv
 .public unk_020A0672

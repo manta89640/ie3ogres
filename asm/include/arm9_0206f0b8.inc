@@ -150,7 +150,7 @@
 .public FUN_0204b20c
 .public strcmp
 .public _ZN12CDistanceMap15distanceBetweenEP7VecFx32S1_
-.public FUN_0204f7c0
+.public _ZN11CLogicThink19getTeamAverageParamEiii
 .public unk_02091664
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN11CLogicThink12getUnitParamEP4Unitii

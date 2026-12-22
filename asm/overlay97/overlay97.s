@@ -1534,7 +1534,7 @@ _02126234:
 	bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 _021262A4:
 	ldr r0, _02126324 ; =gLogicThink
-	bl _Z22StartShootSoundEffectBi
+	bl _ZN11CLogicThink19getFriendshipPointsEv
 	ldr r1, _02126328 ; =0x000F423F
 	mov r4, #0x12
 	str r1, [sp]

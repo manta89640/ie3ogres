@@ -166,9 +166,9 @@
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
 .public _ZN12C3DPlaneCtrl7destroyEi
-.public _Z22StartShootSoundEffectAi
+.public _ZN11CLogicThink8getMoneyEv
 .public sprintf
-.public _Z22StartShootSoundEffectBi
+.public _ZN11CLogicThink19getFriendshipPointsEv
 .public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public _ZN14CSprButtonCtrl11removeGroupEt
 .public FUN_02045ce0
@@ -484,7 +484,7 @@
 .public _ZN4Unit8getMaxTpEv
 .public FUN_0204df64
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
-.public _ZN11CLogicThink15getWirelessSeedEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
 .public _ZN11CLogicThink20countActiveTeamUnitsEi
 .public _ZN11CLogicThink17initTeamFormationEiii
 .public _ZN14CBgMenuManager4initE12EngineSelect

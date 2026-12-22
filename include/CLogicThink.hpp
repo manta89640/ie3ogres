@@ -246,7 +246,10 @@ public:
     STeamRoster *getTeamRoster(int teamIdx);
     /* 0x0207249c */ st_team_info *getTeamInfo(int teamIdx);
     /* 0x020724b8 */ void updateKeys(u16 pressed, u16 held);
-    u32 getWirelessSeed(void);
+    u32 getMoney(void);
+    u32 getFriendshipPoints(void);
+    int getTeamAverageLevel(int teamIdx);
+    int getTeamAverageParam(int teamIdx, int param, int mode);
     u16 getMatchSeed(void);
     int benchUnit(Unit *unit, int posIdx);
     int benchUnitByNo(u16 unitNo, u8 posIdx);

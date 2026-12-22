@@ -1870,7 +1870,7 @@ _0211B820: ; jump table
 	b _0211B8E0 ; case 9
 _0211B848:
 	ldr r0, _0211B954 ; =gLogicThink
-	bl _Z22StartShootSoundEffectBi
+	bl _ZN11CLogicThink19getFriendshipPointsEv
 	cmp r5, r0
 	movls r0, #1
 	movhi r0, #0
@@ -1888,7 +1888,7 @@ _0211B870:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211B884:
 	ldr r0, _0211B954 ; =gLogicThink
-	bl _Z22StartShootSoundEffectAi
+	bl _ZN11CLogicThink8getMoneyEv
 	cmp r5, r0
 	movls r0, #1
 	movhi r0, #0
@@ -6005,7 +6005,7 @@ FUN_ov46_0211f2a4: ; 0x0211F2A4
 	ldr r5, _0211F384 ; =gLogicThink
 	mov r4, r0
 	mov r0, r5
-	bl _Z22StartShootSoundEffectBi
+	bl _ZN11CLogicThink19getFriendshipPointsEv
 	ldr r1, [r4, #0x99c]
 	cmp r1, r0
 	bls _0211F2E0
@@ -6018,7 +6018,7 @@ FUN_ov46_0211f2a4: ; 0x0211F2A4
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211F2E0:
 	mov r0, r5
-	bl _Z22StartShootSoundEffectBi
+	bl _ZN11CLogicThink19getFriendshipPointsEv
 	mov r2, r0
 	ldr r1, [r4, #0x99c]
 	mov r0, r5

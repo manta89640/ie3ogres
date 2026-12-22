@@ -2237,14 +2237,14 @@ FUN_ov0_020be8c0: ; 0x020BE8C0
 	mov r2, #0x8d
 	mov r0, r9
 	str r2, [r1, #0x84]
-	bl _Z22StartShootSoundEffectAi
+	bl _ZN11CLogicThink8getMoneyEv
 	add r7, sp, #0x38
 	mov r2, r0
 	ldr r1, _020BEE70 ; =0x020D58D8
 	mov r0, r7
 	bl sprintf
 	mov r0, r9
-	bl _Z22StartShootSoundEffectBi
+	bl _ZN11CLogicThink19getFriendshipPointsEv
 	add r9, sp, #0x58
 	mov r2, r0
 	ldr r1, _020BEE74 ; =0x020D58DC
@@ -16306,7 +16306,7 @@ FUN_ov0_020cae30: ; 0x020CAE30
 	mov r4, #0
 	mov r0, r5
 	mov r1, r4
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	str r0, [r7, #0x30]
 	mov r0, r5
 	mov r1, r4

@@ -3848,14 +3848,14 @@ _ZN11CLogicThink10updateKeysEtt: ; 0x020724B8
 	bx lr
 	arm_func_end _ZN11CLogicThink10updateKeysEtt
 
-	arm_func_start _ZN11CLogicThink15getWirelessSeedEv
-_ZN11CLogicThink15getWirelessSeedEv: ; 0x020724C8
-	ldr r12, _020724D8 ; =FUN_0204f7c0
+	arm_func_start _ZN11CLogicThink19getTeamAverageLevelEi
+_ZN11CLogicThink19getTeamAverageLevelEi: ; 0x020724C8
+	ldr r12, _020724D8 ; =_ZN11CLogicThink19getTeamAverageParamEiii
 	mov r2, #0x25
 	mov r3, #0
 	bx r12
-_020724D8: .word FUN_0204f7c0
-	arm_func_end _ZN11CLogicThink15getWirelessSeedEv
+_020724D8: .word _ZN11CLogicThink19getTeamAverageParamEiii
+	arm_func_end _ZN11CLogicThink19getTeamAverageLevelEi
 
 	arm_func_start _ZN11CLogicThink17getTeamMatchStatsEi
 _ZN11CLogicThink17getTeamMatchStatsEi: ; 0x020724DC
@@ -4040,7 +4040,7 @@ _ZN11CLogicThink12getMatchTypeEv: ; 0x020726F8
 	cmp r2, #0
 	bne _02072720
 	mov r1, #0
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	add r4, r4, r0
 _02072720:
 	cmp r4, #0

@@ -38,7 +38,7 @@
 .public gLogicThink
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
 .public _ZN14CBgMenuManager8deleteIDE12EngineSelectit
-.public _Z22StartShootSoundEffectBi
+.public _ZN11CLogicThink19getFriendshipPointsEv
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public _ZN8Graphics11SetupScreenEPvmii
 .public GXS_LoadBG1Char

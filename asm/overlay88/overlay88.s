@@ -2329,7 +2329,7 @@ FUN_ov88_0211bea4: ; 0x0211BEA4
 	movgt r2, #0x63
 	mov r0, r2
 	bx lr
-_0211BECC: .word gPlayMatchSeed
+_0211BECC: .word gPlayTeamAverageLevel
 	arm_func_end FUN_ov88_0211bea4
 
 	arm_func_start FUN_ov88_0211bed0

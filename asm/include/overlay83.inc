@@ -34,9 +34,9 @@
 .public _ZN9CUtilGame21hasActiveShootOrEventEii
 .public _Z16IsLocalLinkMatchv
 .public _ZN11CLogicThink12isMiniBattleEv
-.public _ZN11CLogicThink15getWirelessSeedEv
-.public _ZN9CUtilGame28updateSpecialMatchConditionBEv
-.public _ZN9CUtilGame28updateSpecialMatchConditionAEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
+.public _ZN9CUtilGame26calcFriendshipPointPenaltyEii
+.public _ZN9CUtilGame16calcMoneyPenaltyEii
 .public gRouteTeamState
 .public unk_02099E91
 .public unk_02099E8C

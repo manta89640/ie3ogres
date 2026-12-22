@@ -62,7 +62,7 @@
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _s32_div_f
 .public _ZN11CLogicThink14readGameRecordEiP11SGameRecord
-.public gPlayMatchSeed
+.public gPlayTeamAverageLevel
 .public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public FUN_ov16_0210fc74

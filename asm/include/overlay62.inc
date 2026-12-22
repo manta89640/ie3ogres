@@ -46,7 +46,7 @@
 .public _ZN14CSprButtonCtrl10findButtonEt
 .public FUN_ov16_0210ef88
 .public _s32_div_f
-.public _Z22StartShootSoundEffectAi
+.public _ZN11CLogicThink8getMoneyEv
 .public gLogicThink
 .public _ZN12C3DPlaneCtrl12setColorMaskEiit
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm

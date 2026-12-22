@@ -62,7 +62,7 @@
 .public _ZN4Unit8getMaxStEv
 .public FUN_0204eb2c
 .public _ZN4Unit12getRawUnitIdEv
-.public _Z22StartShootSoundEffectBi
+.public _ZN11CLogicThink19getFriendshipPointsEv
 .public _u32_div_f
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public _ZN14CSprButtonCtrl14addPlaneButtonEttii
@@ -121,7 +121,7 @@
 .public _ZN14CSprButtonCtrl5resetEv
 .public _ZN12CSprAnimCtrl5resetEv
 .public _Z14GetUserTeamIdxv
-.public _ZN11CLogicThink15getWirelessSeedEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
 .public FUN_ov16_020efa04
 .public _ZN8CUnitMan4initEt
 .public FUN_ov16_020f5278

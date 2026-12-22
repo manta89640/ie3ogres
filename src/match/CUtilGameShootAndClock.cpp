@@ -1,6 +1,7 @@
 // clang-format off
 #include "CTeamTacticsTable.hpp"
 #include "CUtilGame.hpp"
+#include "random.hpp"
 #include "C3DFieldSprite.hpp"
 #include "CConfig.hpp"
 #include "CLogicThink.hpp"
@@ -68,8 +69,6 @@ void _Z22CheckMatchSpecialRuleAPv(void);
 void _Z22CheckMatchSpecialRuleBPvi(void);
 void _Z22NotifyPlayScreenShootAi(void);
 void _Z22NotifyPlayScreenShootBi(void);
-void _Z22StartShootSoundEffectAi(void);
-void _Z22StartShootSoundEffectBi(void);
 void _ZN14BattleRuleInfo13getGoalTargetEi(void);
 void _Z23GetOpponentTeamIdxByIdxi(void);
 void _Z23GetTeamCurrentGoalScorei(void);
@@ -976,100 +975,36 @@ BOOL CUtilGame::isMatchEventFlagASet(void)
     return (*(u16 *)(cfg + 0x1E) & 8) != 0;
 }
 
-#ifdef NONMATCHING
-void CUtilGame::updateSpecialMatchConditionA(void)
+u16 CUtilGame::calcMoneyPenalty(int teamLevel, BOOL halve)
 {
+    float base = (float)(teamLevel * 2);
+    float scale = 0.01f * (Random::RandB(41) + 80);
+    u16 penalty = (u16)(base * scale);
+    if (halve) {
+        penalty /= 2;
+    }
+    if (penalty > gLogicThink.getMoney()) {
+        penalty = (u16)gLogicThink.getMoney();
+    }
+    return penalty;
+}
 
-}
-#else
-asm void CUtilGame::updateSpecialMatchConditionA(void)
+u16 CUtilGame::calcFriendshipPointPenalty(int teamLevel, BOOL halve)
 {
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r0, r1, lsl #1
-    mov r5, r2
-    bl _fflt
-    mov r4, r0
-    mov r0, #0x29
-    bl _ZN6Random5RandBEm
-    add r0, r0, #0x50
-    bl _ffltu
-    mov r1, r0
-    ldr r0, =0x3C23D70A
-    bl _fmul
-    mov r1, r0
-    mov r0, r4
-    bl _fmul
-    bl _ffixu
-    mov r0, r0, lsl #0x10
-    cmp r5, #0
-    mov r5, r0, lsr #0x10
-    movne r0, r5, lsl #0xf
-    ldr r4, =gLogicThink
-    movne r5, r0, lsr #0x10
-    mov r0, r4
-    bl _Z22StartShootSoundEffectAi
-    cmp r5, r0
-    bls f15_L0
-    mov r0, r4
-    bl _Z22StartShootSoundEffectAi
-    mov r0, r0, lsl #0x10
-    mov r5, r0, lsr #0x10
-f15_L0:
-    mov r0, r5
-    ldmfd sp!, {r3, r4, r5, pc}
+    float base = 0.5f * teamLevel;
+    if (base > 30.0f) {
+        base = 30.0f;
+    }
+    float scale = 0.01f * (Random::RandB(41) + 80);
+    u16 penalty = (u16)(base * scale);
+    if (halve) {
+        penalty /= 2;
+    }
+    if (penalty > gLogicThink.getFriendshipPoints()) {
+        penalty = (u16)gLogicThink.getFriendshipPoints();
+    }
+    return penalty;
 }
-#endif
-
-#ifdef NONMATCHING
-void CUtilGame::updateSpecialMatchConditionB(void)
-{
-
-}
-#else
-asm void CUtilGame::updateSpecialMatchConditionB(void)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r0, r1
-    mov r6, r2
-    bl _fflt
-    mov r4, #0x3f000000
-    mov r1, r0
-    mov r0, r4
-    bl _fmul
-    add r1, r4, #0x2f00000
-    mov r5, r0
-    bl _fgr
-    mov r0, #0x29
-    addhi r5, r4, #0x2f00000
-    bl _ZN6Random5RandBEm
-    add r0, r0, #0x50
-    bl _ffltu
-    mov r1, r0
-    ldr r0, =0x3C23D70A
-    bl _fmul
-    mov r1, r0
-    mov r0, r5
-    bl _fmul
-    bl _ffixu
-    mov r0, r0, lsl #0x10
-    mov r5, r0, lsr #0x10
-    cmp r6, #0
-    movne r0, r5, lsl #0xf
-    ldr r4, =gLogicThink
-    movne r5, r0, lsr #0x10
-    mov r0, r4
-    bl _Z22StartShootSoundEffectBi
-    cmp r5, r0
-    bls f16_L0
-    mov r0, r4
-    bl _Z22StartShootSoundEffectBi
-    mov r0, r0, lsl #0x10
-    mov r5, r0, lsr #0x10
-f16_L0:
-    mov r0, r5
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 BOOL CUtilGame::isSpecialRuleFlagA(void)
 {

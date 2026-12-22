@@ -81,7 +81,7 @@ there are many ways to contribute to this project:
 
 - `src/match/CUtilGameMatchAccessors.cpp` (`overlay132`): 16 of 80 functions under `NONMATCHING` (64/80 matched 100% in pure C++).
 
-- `src/match/CUtilGameShootAndClock.cpp` (`overlay132`): 35 of 80 functions under `NONMATCHING` (45/80 matched 100% in pure C++).
+- `src/match/CUtilGameShootAndClock.cpp` (`overlay132`): 33 of 80 functions under `NONMATCHING` (47/80 matched 100% in pure C++).
   `getFieldCoordinatePercent` computes the same span and offset, but MWCC delays the subtraction for the divisor even with propagation disabled.
 
 - `src/match/CUtilGameMatchFlow.cpp` (`overlay132`): 52 of 80 functions under `NONMATCHING` (28/80 matched 100% in pure C++: field scroll bounds, segment cross, clock freeze, time scale/slow-mo timer, event queues, goal area, ball stop and shoot block helpers).
@@ -102,7 +102,7 @@ there are many ways to contribute to this project:
   `scriptSetUnitRosterPosition`: register allocation of the four saved field positions differs (`fp` vs stack slot) and 8 bytes shorter;
   `scriptGetEventUnitTeamNo`: ground flag load is scheduled before the unit save in the original (`r9` kept, `r3/r9` pushed);
   `scriptGetJinmyakuLevel`, `scriptGetRestPointValue`: the file path literal is loaded before the `gAllocator.fileIO` test and loop registers swap
-  (likely an inline file-read helper); `getWirelessSeed` is called with `r1 = 0` though other callers pass nothing.
+  (likely an inline file-read helper).
 - `CPlayLoader::update` & `startLoad` (`src/CPlayLoader.cpp`): `update` loops need `#pragma opt_rotateloops off` (entered with `b` to the test); then `this` sits in `r8` (ours `r4`), the 0x1021-0x1023 event compare stays a `cmpne` chain (ours folds to a range check), `delta` is loaded after `abs()` (ours before) and `arePKHsLoaded` gets `r1 = 0`. `startLoad` reloads `gGameData.matchPhase` in every `getMatchPeriod` test and enters both slot loops with `b` to the test. 41 of 43 functions match.
 
 - `src/CFontManager_2.cpp` has three glyph rasterizer fallbacks. With the nested pixel loops and clipping branches

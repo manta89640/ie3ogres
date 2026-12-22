@@ -131,7 +131,7 @@
 .public _ZN11CLogicThink19countActiveStartersEi
 .public strlen
 .public sprintf
-.public _ZN11CLogicThink15getWirelessSeedEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
 .public _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 .public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public MI_CpuCopy

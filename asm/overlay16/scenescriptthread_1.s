@@ -482,7 +482,7 @@
 .public _ZN10CUtilLogic21getHeadhuntCandidatesEP15SScoutCandidate
 .public _ZN11CLogicThink19freeScoutSearchDataEv
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
-.public _ZN11CLogicThink15getWirelessSeedEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
 .public FX_Sqrt
 .public FUN_ov16_020fe4f0
 .public FUN_ov16_020fe4c8

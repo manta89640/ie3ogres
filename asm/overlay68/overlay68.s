@@ -613,7 +613,7 @@ FUN_ov68_0211a728: ; 0x0211A728
 	ldr r0, _0211A7FC ; =gLogicThink
 	mov r9, r1
 	mov r8, r2
-	bl _Z22StartShootSoundEffectAi
+	bl _ZN11CLogicThink8getMoneyEv
 	mov r6, r0
 	mov r7, #0x80
 	mov r5, #0
@@ -5719,7 +5719,7 @@ FUN_ov68_0211f0d8: ; 0x0211F0D8
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, _0211F104 ; =gLogicThink
-	bl _Z22StartShootSoundEffectAi
+	bl _ZN11CLogicThink8getMoneyEv
 	ldr r1, [r4, #0x228]
 	add r1, r4, r1, lsl #2
 	ldr r1, [r1, #0x238]

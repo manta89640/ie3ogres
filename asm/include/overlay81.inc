@@ -47,9 +47,9 @@
 .public gSceneParams
 .public gLogicThink
 .public _ZN11AudioPlayer10stopAllBgmEl
-.public _ZN11CLogicThink15getWirelessSeedEv
-.public _ZN9CUtilGame28updateSpecialMatchConditionBEv
-.public _ZN9CUtilGame28updateSpecialMatchConditionAEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
+.public _ZN9CUtilGame26calcFriendshipPointPenaltyEii
+.public _ZN9CUtilGame16calcMoneyPenaltyEii
 .public gAudioPlayer
 .public _Z10IsUserTeami
 .public FUN_ov1_020e3a24

@@ -3140,10 +3140,10 @@ _0211CA64:
 	mov r5, #0
 	mov r0, r7
 	mov r4, r5
-	bl _Z22StartShootSoundEffectAi
+	bl _ZN11CLogicThink8getMoneyEv
 	mov r6, r0
 	mov r0, r7
-	bl _Z22StartShootSoundEffectBi
+	bl _ZN11CLogicThink19getFriendshipPointsEv
 	ldr r1, [r8, #0x44]
 	mov r7, r0
 	cmp r1, #1
@@ -3677,7 +3677,7 @@ FUN_ov80_0211d1f4: ; 0x0211D1F4
 	mov r4, #0
 	ldr r0, _0211D240 ; =gLogicThink
 	mov r1, r4
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	mov r2, r4
 _0211D210:
 	add r1, r5, r2, lsl #4
@@ -9216,7 +9216,7 @@ _02121F5C:
 	mov r0, r7
 	mov r1, r4
 	strh r3, [r2, #0x54]
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	add r5, sp, #0
 	strb r0, [r6, #0x964]
 	mov r0, r5

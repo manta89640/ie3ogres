@@ -782,18 +782,18 @@ _0211A988:
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r9
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	mov r9, r0
 	ldr r0, [r4]
 	mov r1, r9
 	strb r5, [r7, #0x9d]
 	mov r2, r5
-	bl _ZN9CUtilGame28updateSpecialMatchConditionBEv
+	bl _ZN9CUtilGame26calcFriendshipPointPenaltyEii
 	mov r1, r9
 	mov r2, r5
 	strh r0, [r7, #0x9e]
 	ldr r0, [r4]
-	bl _ZN9CUtilGame28updateSpecialMatchConditionAEv
+	bl _ZN9CUtilGame16calcMoneyPenaltyEii
 	strh r0, [r7, #0xa0]
 _0211A9F8:
 	ldr r0, _0211AA50 ; =0x02099E91

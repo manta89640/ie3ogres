@@ -200,9 +200,9 @@
 .public _ffltu
 .public _fmul
 .public _ffixu
-.public _Z22StartShootSoundEffectAi
+.public _ZN11CLogicThink8getMoneyEv
 .public _fgr
-.public _Z22StartShootSoundEffectBi
+.public _ZN11CLogicThink19getFriendshipPointsEv
 .public _Z22CheckMatchSpecialRuleAPv
 .public gSpecialRuleCtxA
 .public _ZN11CLogicThink21getSpecialMatchRuleIdEv

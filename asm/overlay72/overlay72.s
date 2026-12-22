@@ -9509,7 +9509,7 @@ FUN_ov72_021223a8: ; 0x021223A8
 	add r2, sp, #0x400
 	ldr r0, _021227E4 ; =gLogicThink
 	strh r3, [r2]
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	strb r0, [sp, #0x410]
 	add r5, sp, #0x364
 	add r4, sp, #0x3e4

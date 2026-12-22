@@ -108,8 +108,8 @@
 .public _ZN4Unit8getMaxStEv
 .public _ZN4Unit12getCurrentTpEv
 .public _ZN4Unit8getMaxTpEv
-.public _Z22StartShootSoundEffectAi
-.public _Z22StartShootSoundEffectBi
+.public _ZN11CLogicThink8getMoneyEv
+.public _ZN11CLogicThink19getFriendshipPointsEv
 .public _Z13ClearCanvasesP7SCanvasi
 .public FUN_02071fac
 .public _Z12CreateCanvasP7SCanvasii
@@ -128,7 +128,7 @@
 .public _ZN19CMainPlayScreenBase20resetScoreboardStateEv
 .public _ZN11CPlayLoader17getGlobalVariableEi
 .public gPlayLoader
-.public _ZN11CLogicThink15getWirelessSeedEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
 .public _ZN8CUnitMan7hasUnitEti
 .public _ZN7CConfig8getParamEPKc
 .public gConfig

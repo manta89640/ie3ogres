@@ -22,7 +22,7 @@
 
 #ifndef NONMATCHING
 extern "C" {
-void _ZN11CLogicThink15getWirelessSeedEv(void);
+void _ZN11CLogicThink19getTeamAverageLevelEi(void);
 void _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable(void);
 void _ZN18CSceneScriptThread7readU16EPPt(void);
 void _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih(void);
@@ -309,12 +309,12 @@ BOOL CSceneScriptThread::scriptGetRestPointValue(SScriptEvent *event, s32 *resul
         gAllocator.fileIO->readDirect(sRestPointPath, (void **)&cursor, &gAllocator, 0, 0, FALSE, 1);
     }
     int count = this->readU16(&cursor);
-    u32 seed = gLogicThink.getWirelessSeed();
+    int teamLevel = gLogicThink.getTeamAverageLevel(0);
     int value = 50;
     for (int i = 0; i < count; i++) {
         u16 key = this->readU16(&cursor);
         value = this->readU16(&cursor);
-        if (seed == key) {
+        if (teamLevel == key) {
             break;
         }
     }
@@ -371,7 +371,7 @@ L_scriptGetRestPointValue_0210D644:
     mov r9, #0
     ldr r0, =gLogicThink
     mov r1, r9
-    bl _ZN11CLogicThink15getWirelessSeedEv
+    bl _ZN11CLogicThink19getTeamAverageLevelEi
     mov r8, r0
     cmp r10, #0
     mov r0, #0x32

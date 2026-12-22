@@ -195,7 +195,7 @@ FUN_ov131_021489cc: ; 0x021489CC
 	ldr r0, _02148A38 ; =gLogicThink
 	strb r2, [r6, #0xb]
 	strb r1, [r6, #0xa]
-	bl _Z22StartShootSoundEffectAi
+	bl _ZN11CLogicThink8getMoneyEv
 	cmp r5, #0
 	strne r0, [r5]
 	mov r0, #1
@@ -303,7 +303,7 @@ FUN_ov131_02148b44: ; 0x02148B44
 	ldr r0, _02148BB8 ; =gLogicThink
 	mov r1, r4
 	strb r2, [r7, #0xa]
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	cmp r6, #0
 	strne r0, [r6]
 	mov r0, #1
@@ -4269,7 +4269,7 @@ _0214C3AC:
 	str r1, [r0, #0x348]
 _0214C3C4:
 	ldr r0, _0214C494 ; =gLogicThink
-	bl _Z22StartShootSoundEffectAi
+	bl _ZN11CLogicThink8getMoneyEv
 	mov r9, #0
 	mov r8, r0
 	add r4, r10, #0x1000

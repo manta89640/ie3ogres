@@ -58,10 +58,10 @@
 .public FUN_020560b4
 .public FUN_0205feb8
 .public DC_FlushRange
-.public _ZN11CLogicThink15getWirelessSeedEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
 .public _ZN11CLogicThink20countActiveTeamUnitsEi
-.public _Z22StartShootSoundEffectAi
+.public _ZN11CLogicThink8getMoneyEv
 .public MIi_CpuClear16
 .public FUN_020552cc
 .public unk_020A0700

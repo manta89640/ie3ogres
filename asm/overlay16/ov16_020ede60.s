@@ -96,13 +96,13 @@ _020EDF74: .word unk_020A0700
 _020EDF78: .word gUnitMan
 	arm_func_end FUN_ov16_020edec4
 
-	arm_func_start _Z22StartShootSoundEffectAi
-_Z22StartShootSoundEffectAi: ; 0x020EDF7C
+	arm_func_start _ZN11CLogicThink8getMoneyEv
+_ZN11CLogicThink8getMoneyEv: ; 0x020EDF7C
 	ldr r0, _020EDF88 ; =0x020A0640
 	ldr r0, [r0, #0x4d4]
 	bx lr
 _020EDF88: .word gGameData
-	arm_func_end _Z22StartShootSoundEffectAi
+	arm_func_end _ZN11CLogicThink8getMoneyEv
 
 	arm_func_start FUN_ov16_020edf8c
 FUN_ov16_020edf8c: ; 0x020EDF8C
@@ -125,13 +125,13 @@ FUN_ov16_020edfb0: ; 0x020EDFB0
 _020EDFBC: .word gGameData
 	arm_func_end FUN_ov16_020edfb0
 
-	arm_func_start _Z22StartShootSoundEffectBi
-_Z22StartShootSoundEffectBi: ; 0x020EDFC0
+	arm_func_start _ZN11CLogicThink19getFriendshipPointsEv
+_ZN11CLogicThink19getFriendshipPointsEv: ; 0x020EDFC0
 	ldr r0, _020EDFCC ; =0x020A0640
 	ldr r0, [r0, #0x4d8]
 	bx lr
 _020EDFCC: .word gGameData
-	arm_func_end _Z22StartShootSoundEffectBi
+	arm_func_end _ZN11CLogicThink19getFriendshipPointsEv
 
 	arm_func_start FUN_ov16_020edfd0
 FUN_ov16_020edfd0: ; 0x020EDFD0

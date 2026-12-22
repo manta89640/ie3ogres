@@ -32620,7 +32620,7 @@ _020D8BDC:
 	ldr r6, [r7, #0x200]
 	mov r0, r4
 	mov r1, r5
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	strb r0, [r6, #0x15]
 	mov r0, r4
 	mov r1, r5
@@ -51572,8 +51572,8 @@ ov1_020E9488:
 	.global ov1_020E948C
 ov1_020E948C:
 	.space 0x04
-	.global gPlayMatchSeed
-gPlayMatchSeed:
+	.global gPlayTeamAverageLevel
+gPlayTeamAverageLevel:
 	.space 0x04
 	.global ov1_020E9494
 ov1_020E9494:

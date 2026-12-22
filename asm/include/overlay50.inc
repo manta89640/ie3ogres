@@ -60,12 +60,12 @@
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _Z14GetUserTeamIdxv
-.public _ZN11CLogicThink15getWirelessSeedEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public FUN_ov16_020f52f4
 .public FUN_0204eb2c
 .public _ZN4Unit12getRawUnitIdEv
-.public _Z22StartShootSoundEffectBi
+.public _ZN11CLogicThink19getFriendshipPointsEv
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public _ZN14CSprButtonCtrl14addPlaneButtonEttii
 .public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii

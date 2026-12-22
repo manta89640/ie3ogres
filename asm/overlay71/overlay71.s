@@ -506,7 +506,7 @@ FUN_ov71_0211a478: ; 0x0211A478
 	ldr r0, _0211AA20 ; =gLogicThink
 	cmp r2, #0
 	movne r1, #2
-	bl _ZN11CLogicThink15getWirelessSeedEv
+	bl _ZN11CLogicThink19getTeamAverageLevelEi
 	mov r8, r0
 	cmp r0, #0x63
 	str r0, [sp, #0x10]

@@ -6939,8 +6939,8 @@ _0204F7B0:
 _0204F7BC: .word gBall
 	arm_func_end _ZN11CLogicThink12getUnitParamEP4Unitii
 
-	arm_func_start FUN_0204f7c0
-FUN_0204f7c0: ; 0x0204F7C0
+	arm_func_start _ZN11CLogicThink19getTeamAverageParamEiii
+_ZN11CLogicThink19getTeamAverageParamEiii: ; 0x0204F7C0
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r10, r0
 	mov r9, r2
@@ -6995,7 +6995,7 @@ _0204F854:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0204F880: .word gLogicThink
 _0204F884: .word gUnitMan
-	arm_func_end FUN_0204f7c0
+	arm_func_end _ZN11CLogicThink19getTeamAverageParamEiii
 
 	arm_func_start FUN_0204f888
 FUN_0204f888: ; 0x0204F888
@@ -7057,37 +7057,37 @@ _0204F954:
 _0204F95C:
 	mov r1, r12
 	mov r2, #0x22
-	bl FUN_0204f7c0
+	bl _ZN11CLogicThink19getTeamAverageParamEiii
 	ldmfd sp!, {r3, pc}
 _0204F96C:
 	mov r1, r12
 	mov r2, #0x23
-	bl FUN_0204f7c0
+	bl _ZN11CLogicThink19getTeamAverageParamEiii
 	ldmfd sp!, {r3, pc}
 _0204F97C:
 	mov r1, r12
 	mov r2, #0x21
-	bl FUN_0204f7c0
+	bl _ZN11CLogicThink19getTeamAverageParamEiii
 	ldmfd sp!, {r3, pc}
 _0204F98C:
 	mov r1, r12
 	mov r2, #0x20
-	bl FUN_0204f7c0
+	bl _ZN11CLogicThink19getTeamAverageParamEiii
 	ldmfd sp!, {r3, pc}
 _0204F99C:
 	mov r1, r12
 	mov r2, #0x24
-	bl FUN_0204f7c0
+	bl _ZN11CLogicThink19getTeamAverageParamEiii
 	ldmfd sp!, {r3, pc}
 _0204F9AC:
 	mov r1, r12
 	mov r2, #0x1e
-	bl FUN_0204f7c0
+	bl _ZN11CLogicThink19getTeamAverageParamEiii
 	ldmfd sp!, {r3, pc}
 _0204F9BC:
 	mov r1, r12
 	mov r2, #0x1f
-	bl FUN_0204f7c0
+	bl _ZN11CLogicThink19getTeamAverageParamEiii
 	ldmfd sp!, {r3, pc}
 _0204F9CC:
 	ldr r0, [lr, #0x4d4]

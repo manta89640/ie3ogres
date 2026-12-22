@@ -5,7 +5,7 @@
 .public gGameData
 .public _ZN11CLogicThink11getItemDataEi
 .public FUN_ov16_020edeb4
-.public _Z22StartShootSoundEffectAi
+.public _ZN11CLogicThink8getMoneyEv
 .public FUN_02074538
 .public FUN_ov16_020eef64
 .public gLogicThink
@@ -104,7 +104,7 @@
 .public gWirelessUtil
 .public unk_0208BFB0
 .public FUN_0207371c
-.public _ZN11CLogicThink15getWirelessSeedEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
 .public FUN_02072d28
 .public FUN_02046508
 .public FUN_02046d60

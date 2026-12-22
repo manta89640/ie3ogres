@@ -122,7 +122,7 @@
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN14CSprButtonCtrl12removeButtonEt
 .public _ZN11CLogicThink13getTeamRosterEi
-.public _ZN11CLogicThink15getWirelessSeedEv
+.public _ZN11CLogicThink19getTeamAverageLevelEi
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9getUnitIdEv

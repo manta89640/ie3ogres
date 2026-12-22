@@ -55,7 +55,7 @@ protected:
     CScreenManager *screenManager;
 };
 
-extern u32 gPlayMatchSeed;
+extern u32 gPlayTeamAverageLevel;
 extern u8 gPlayHudVisible;
 extern u8 gPlayHudAlertFlag;
 extern u32 gPlayCameraMode;
