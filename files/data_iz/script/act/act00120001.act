@@ -1,4 +1,81 @@
 function 1, 4097 {
+    set &L3, 0
+    switch op_400b() {
+        case 2, 492
+        fade_out 1
+        op_304a 120010
+        load_se_bank 2, "3D_9730"
+        set &L3, 3
+        set &L4, 22
+        set &L5, 15
+        set &L6, 21
+        set &L7, 10
+        break 2
+        case 2, 496
+        fade_out 1
+        op_304a 120011
+        load_se_bank 2, "3D_9690"
+        set &L3, 2
+        set &L4, 10
+        set &L5, 11
+        set &L6, 6
+        set &L7, 7
+        break 2
+        case 2, 487
+        fade_out 1
+        op_304a 120012
+        load_se_bank 2, "3D_9780"
+        set &L3, 4
+        set &L4, 9
+        set &L5, 2
+        set &L6, 8
+        set &L7, 5
+        break 2
+    }
+    if ne(L3, 0) {
+        op_3047
+        if eq(op_4025(), 1) {
+            op_3056 2, L3
+        }
+        else 2 {
+            op_3056 1, L3
+        }
+        load_ball 0, 1
+        load_ball_motion 0
+        set_ball_pos 0, 0.0, 0.0, 0.0
+        op_3081 0, 0
+        load_effect 1, 1
+        set_effect_pos 1, 0.0, 0.0, 0.0
+        fade_in 1 &
+        timeline 0 {
+            at_frame 0 {
+                play_ball_clip 0, "00_bl" &
+                play_effect_clip 1, "00_ef", 2 &
+                op_3048 "00_cm" &
+                play_se 2, L4 &
+            }
+            at_frame 40 {
+                play_se 2, L5 &
+            }
+            at_frame 54 {
+                op_3043 16, "goal00" &
+            }
+            at_frame 61 {
+                play_se 2, L6 &
+            }
+            at_frame 72 {
+                play_se 2, L7 &
+                stop_bgm 0, 0, 1500 &
+            }
+            at_frame 108 {
+                fade_out 1
+            }
+        }
+        free_ball 0
+        free_effect 1
+        op_304c
+        return 0
+    }
     if eq(op_400b(), 501) {
         set &L2, 2
     }
