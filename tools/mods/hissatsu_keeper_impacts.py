@@ -18,6 +18,7 @@ from nitro import author
 from nitro.author import euler, mul3
 
 CONTACT, BREAK, END = 10, 53, 65
+FIELD_OFFSET = {ZEAL: 72, TEMPEST: 72, INFERNO: 0}
 FRAMES = range(END+1)
 CUTS = [("00", 0, END)]
 CUES = [
@@ -56,9 +57,9 @@ def displacement(goal, f):
     push = smooth(span(f, CONTACT+2, BREAK))
     launch = ease_out(span(f, BREAK, END), 2)
     if goal == ZEAL:
-        return [0, 0, -3*pulse(f, 33, 6, 9)]
+        return [0, 0, FIELD_OFFSET[goal]-3*pulse(f, 33, 6, 9)]
     if goal == TEMPEST:
-        return [5*sin(2*pi*push)*push, 6*push, 0]
+        return [5*sin(2*pi*push)*push, 6*push, FIELD_OFFSET[goal]]
     return [-4*push, 1.6*pulse(f, 19, 7, 9)+3*launch, -3*pulse(f, 36, 4, 7)]
 
 
@@ -80,10 +81,11 @@ def camera(goal, f, ball):
         TEMPEST: ([36, 6, 17], [31, -6, 15], [58, -5, 18]),
         INFERNO: ([-43, -6, -9], [-39, 10, -16], [-60, 7, 15]),
     }[goal]
-    hold = [ball[0], ball[1], min(-421,ball[2])-4]
-    anchor = lerp3([0, 11, -429], hold, wind)
+    offset = FIELD_OFFSET[goal]
+    hold = [ball[0], ball[1], min(-421+offset,ball[2])-4]
+    anchor = lerp3([0, 11, -429+offset], hold, wind)
     if f > BREAK:
-        anchor = lerp3(add3([0,12,-489], displacement(goal,BREAK)), [0,19,-539], exit_shot)
+        anchor = lerp3(add3([0,12,-489], displacement(goal,BREAK)), [0,19,-539+offset], exit_shot)
     angle = lerp3(lerp3(start,close,struggle),pull,exit_shot)
     angle = scale3(angle, 1+.17*pulse(f, CONTACT+1, 2, 5))
     if goal == TEMPEST:
@@ -110,7 +112,10 @@ class KeeperImpact:
                 u = span(f, BREAK, END)
                 x = 8 if goal==TEMPEST else -8
                 height = {ZEAL: 14, TEMPEST: 24, INFERNO: 6}[goal]
-                self.path[f] = lerp3(self.path[BREAK], [x, height, -638], u)
+                if goal == INFERNO:
+                    self.path[f] = lerp3(self.path[BREAK], [x, height, -638], u)
+                else:
+                    self.path[f] = lerp3(self.path[BREAK], [x, height, -500], u*(1.6-.6*u))
 
     @staticmethod
     def clips(suffix, cuts=CUTS):

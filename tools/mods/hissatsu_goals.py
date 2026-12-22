@@ -19,9 +19,10 @@ from hissatsu_kit import (DATA, add3, billboard, ease_out, lerp3, pulse, scale3,
                           smooth, span, sub3, unit)
 from kaen_ippitsu import Track
 from nitro import author
-from nitro.author import euler, mul3
+from nitro.author import ctb, euler, mul3, nsbca
 
 NET = 11
+NET_SPEED = 1229/4096
 HIT = NET + 5
 RELEASES = (HIT, HIT+18, HIT+43)
 END = HIT + 59
@@ -92,7 +93,60 @@ def sound_events(cues, events=()):
 
 
 def net_frame(f):
-    return min(20, 1 + max(0,f-NET)*2*1229/4096)
+    return 1 + max(0, f-NET)*2*NET_SPEED
+
+
+def net_motion(variant):
+    return f"model/pac/gol_pac/gol12000{variant}0{variant}.pac"
+
+
+def tension(variant, key):
+    f = NET+(key-1)/(2*NET_SPEED)
+    t = f-HIT
+    if t <= 2:
+        return [0, 0, 0]
+    beat = surge(f-1)
+    depth = .62+.52*cos(.76*t)+1.45*beat
+    if variant == TEMPEST.variant:
+        return [.67*sin(.49*t), .5*cos(.49*t), depth]
+    return [.18*sin(.65*t), .4*sin(.8*t), depth+.28*sin(1.24*t)]
+
+
+def extend_net(variant):
+    folder = DATA / net_motion(variant)
+    doc = ctb.to_json(ctb.parse((folder / "01.ctb").read_bytes()))
+    records = doc["records"]
+    data = nsbca.parse((folder / "02.nsbca").read_bytes())
+    anim = data["anims"][0]
+    clip = next((r for r in records if r["args"][:1] == ["pressure"]), None)
+    if not clip:
+        index = records[0]["args"][0]+1
+        clip = dict(num=index, id=1001, wait=0, args=["pressure", anim["frames"]*4096])
+        for record in records[index:]+doc["orphanStrings"]:
+            record["num"] += 1
+        records.insert(index, clip)
+        records[0]["args"][0] += 1
+    start = clip["args"][1]//4096
+    count = int(net_frame(END))+1
+    anim["frames"] = start+count
+    clip["args"][2:] = [(anim["frames"]-1)*4096, round(NET_SPEED*4096)]
+    nodes = kit.node_list(f"model/obj/gol_nsbmd/gol0000301{variant}.nsbmd")
+    for node, joint in zip(nodes, anim["nodes"], strict=True):
+        channels = list(enumerate(joint.get("t", [])))
+        for axis, channel in [*channels, (None, joint.get("r", {}))]:
+            if "values" not in channel:
+                continue
+            assert channel["step"] == 1
+            values = channel["values"]
+            del values[start:]
+            for key in range(1, count+1):
+                value = values[min(key, 20)]
+                if node["name"] == "net" and axis is not None:
+                    value += round(tension(variant, key)[axis]*4096)
+                values.append(value)
+            channel["lastInterp"] = anim["frames"]
+    kit.write_pac(folder, [("00.bin", b""), ("01.ctb", ctb.serialize(ctb.from_json(doc))),
+                           ("02.nsbca", nsbca.build(data)), ("03.bin", b""), ("04.bin", b""), ("05.bin", b"")])
 
 
 def ball_path(goal):
@@ -102,11 +156,16 @@ def ball_path(goal):
     positions = []
     for f in FRAMES:
         if f >= NET:
-            index = net_frame(f)
+            index = min(20, net_frame(f))
             i = int(index)
             contact = lerp3(recoil[i], recoil[min(i+1, 20)], index-i)
             if goal == INFERNO:
                 contact[2] -= smooth(span(f, NET, HIT))*(.88+.18*surge(f-2))
+            else:
+                key = net_frame(f)
+                i = int(key)
+                offset = lerp3(tension(goal.variant, i), tension(goal.variant, i+1), key-i)
+                contact = add3(contact, offset)
             positions.append(contact)
             continue
         u = (NET-f)/NET
@@ -188,18 +247,22 @@ class Net:
     def __init__(self, variant):
         model = kit.api.model_json(f"model/obj/gol_nsbmd/gol0000301{variant}.nsbmd")
         mesh = next(m for m in model["meshes"] if len(set(m["bind"])) > 1)
-        path = f"model/pac/gol_pac/gol12000{variant}0{variant}.pac/02.nsbca"
-        joints = kit.api.motion_json(path)["anims"][0]["joints"]
+        folder = net_motion(variant)
+        table = ctb.to_json(ctb.parse((DATA / folder / "01.ctb").read_bytes()))
+        name = "goal00" if variant == INFERNO.variant else "pressure"
+        clip = next(r["args"] for r in table["records"] if r["args"][:1] == [name])
+        _, start, end, speed = clip
+        joints = kit.api.motion_json(folder+"/02.nsbca")["anims"][0]["joints"]
         driver = next(i for i, node in enumerate(model["nodes"]) if node["name"] == "net")
         weights = [dict(b.get("mix", [])).get(driver, 0) for b in model["bindings"]]
         points = list(zip(*[iter(mesh["positions"])]*3))
         self.grids = []
         self.stretch = []
         for f in FRAMES:
-            clock = net_frame(f)
+            clock = min(end, start+max(0, f-NET)*2*speed)/4096
             def sample(track):
                 i = int(clock)
-                return lerp3(track[i], track[min(i+1, 20)], clock-i)
+                return lerp3(track[i], track[min(i+1, len(track)-1)], clock-i)
             pull = sub3(sample(joints[driver]["t"]), model["nodes"][driver]["t"])
             self.stretch.append(pull[2])
             offset = sample(joints[0]["t"])
@@ -346,7 +409,11 @@ def discharge(fx, spray):
         grain = .11*sin(25*x+8*v)+.09*cos(42*x-16*v)
         return 1.26-.72*abs(x)-.31*v+grain, smooth((1-abs(x))*4)*smooth((1-v)*2.2)
 
-    core = fx.part("contact", storm.texture("heat", heat, palette, 64, 32), flare_mesh())
+    if fx.goal == INFERNO:
+        core = fx.part("contact", storm.texture("heat", heat, palette, 64, 32), flare_mesh())
+    else:
+        core = fx.part("contact", storm.texture("stream", stream, palette, 64, 64), stream_mesh())
+        fx.scroll[core.name] = (False, -.105 if fx.goal == ZEAL else -.078)
     edges = []
     if fx.goal == INFERNO:
         edges = [fx.part(f"arc{i}", tex, flare_mesh(edge)) for i, (tex, edge) in enumerate(zip(spray[1:], (-1,1)))]
@@ -357,7 +424,10 @@ def discharge(fx, spray):
         b = fx.positions[f]
         strength = surge(f)
         opening = smooth(span(f, NET-1, NET+2))
-        core.show(f, b, euler([tilt, 0, 0]), [1, .95+.2*strength, 1], 30*opening)
+        width = .95+.2*strength
+        if fx.goal != INFERNO:
+            width += .15*sin(.87*f)+.07*cos(1.65*f)
+        core.show(f, b, euler([tilt, 0, 0]), [1, width, 1], 30*opening)
         for i, arc in enumerate(edges):
             arc.show(f, b, euler([tilt+3*sin(2*f+i), 0, 0]), [1, 1+.08*sin(f+i), 1],
                      (26+4*sin(1.8*f+i))*opening)
@@ -380,6 +450,24 @@ def discharge(fx, spray):
             if fx.goal!=ZEAL:
                 pos[1] += (height-2)*(1 if fx.goal==INFERNO else -1)
             tr.show(f, pos, euler([0, 48*side, spin]), [radius, height, radius], 30*pulse(age, 4, 4, 11))
+
+
+def stream(x, y):
+    phase = pi*y
+    u = x+.13*sin(phase+4*x)+.06*cos(3*phase-5*x)
+    grain = .16*cos(31*u+2*phase)+.11*sin(57*x-3*phase)
+    ridge = .32*cos(10*u+phase)+.14*cos(21*u-2*phase)
+    light = .85-.78*abs(u)+grain+ridge
+    return light, smooth(6*(.78-abs(u)+grain))*smooth((1-abs(x))*6)
+
+
+def stream_mesh():
+    rows = []
+    for i in range(21):
+        t = i/20
+        radius = (1.65+17*t)*(1-smooth(span(t, .44, 1)))
+        rows.append([((0, side*radius, -36*t), ((side+1)*.5, 2.5*t), (1,1,1)) for side in (-1,1)])
+    return [a+b[::-1] for a,b in zip(rows,rows[1:])]
 
 
 def flare_mesh(edge=0):
@@ -499,18 +587,33 @@ def tapered_tail():
     return [a+b[::-1] for a,b in zip(rows,rows[1:])]
 
 
+def spiral(turns, width):
+    rows = []
+    for i in range(33):
+        t = i/32
+        a = tau*turns*t
+        r = 1.2+7.4*sin(t*pi*.73)
+        half = width*sin(t*pi)**.66
+        rows.append([((r*cos(a), r*sin(a), -36*t+side*half),
+                      ((side+1)*.5, 2*t), (1,1,1)) for side in (-1,1)])
+    return [a+b[::-1] for a,b in zip(rows,rows[1:])]
+
+
 def red_shift(fx):
     tail = fx.part("comet", trail_texture(zeal.texture("jet")), tapered_tail())
     core = fx.part("redSun", zeal.texture("blaze"))
     streak = fx.part("star", zeal.texture("glow"))
-    coils = [fx.part(f"coil{i}", trail_texture(zeal.texture("current")), storm.swirl(1.3, .38, 6)) for i in range(2)]
+    coils = [fx.part(f"coil{i}", zeal.texture("current"), spiral(1.23, 2.8)) for i in range(2)]
+    for coil in coils:
+        fx.scroll[coil.name] = (False, .16)
     pressure(fx, zeal.texture("pulse"), [zeal.texture("current"), zeal.texture("point")])
     for f, b, eye, axis, run, hit in fx.frames():
         back = sub3(b, scale3(axis, 68))
         tail.show(f, lerp3(b, back, .5*run), kit.ribbon(back, b, eye), [4+6*run, 34*run, 1], 30*run)
         for i, tr in enumerate(coils):
-            rot = mul3(euler([0, 0, 19*f+180*i]), kit.aim(axis))
-            tr.show(f, b, rot, [6*run, 6*run, 8*run], 29*run)
+            rot = mul3(euler([0, 0, 24*f+180*i]), kit.aim(axis))
+            radius = .92*run+.19+.1*sin(.88*f+i)
+            tr.show(f, b, rot, [radius, radius, .7+.34*run], 30)
         press = smooth(span(f, NET-2, NET+2))
         front = add3(b, scale3(unit(sub3(eye, b)), 2.3*(1-press)))
         core.show(f, front, billboard(b, eye, f*13), (6+cos(f*.8))*(1-.55*press), 22)
@@ -523,7 +626,10 @@ def vortex(fx):
     cloud = storm.texture("cloud", storm.wall_cloud, storm.STORM, 64, 64)
     halo = fx.part("halo", storm.texture("rim", storm.corona, storm.ICE, 64, 64))
     clouds = [fx.part(f"sky{i}", cloud) for i in range(2)]
-    bands = [fx.part(f"band{i}", trail_texture(tex), storm.swirl(1.52, .42, 4)) for i, tex in enumerate((ice, gold, ice))]
+    bands = [fx.part(f"band{i}", tex, spiral(1.78, 2.45 if i!=1 else 1.65))
+             for i, tex in enumerate((ice, gold, ice))]
+    for band in bands:
+        fx.scroll[band.name] = (False, .086)
     jets = fx.part("gust", ice, storm.jetstream(1))
     bolts = fx.part("fork", ice, storm.lightning(2))
     pressure(fx, storm.texture("wave", storm.wind_ring, storm.ICE, 64, 64), [ice, gold, ice])
@@ -538,9 +644,9 @@ def vortex(fx):
         rot = mul3(euler([0, 0, twist]), kit.aim(axis))
         jets.show(f, b, rot, [.8*run, .8*run, run], 29*run)
         for i, tr in enumerate(bands):
-            radius = 2+10*run
+            radius = .4+.65*run
             tr.show(f, b, mul3(euler([0, 0, twist+120*i]), kit.aim(axis)),
-                    [radius, radius, 15*run+.35], 30)
+                    [radius, radius, .8+.27*run], 30)
         bolts.show(f, b, rot, [.7*run, .7*run, .85*run], (18+12*cos(f*2))*run)
 
 
@@ -618,6 +724,12 @@ def wildfire(fx):
 
 
 def special_goals():
+    net_clip = f"""if eq(L3, {INFERNO.net}) {{
+                    op_3043 16, "goal00" &
+                }}
+                else 1 {{
+                    op_3043 16, "pressure" &
+                }}"""
     cases = []
     for g in GOALS:
         cases.extend([f"        case 2, {g.command}", "        fade_out 1", f"        op_304a {g.code}",
@@ -650,7 +762,7 @@ def special_goals():
                 op_3048 "00_cm" &
                 play_se 2, L4 &
             }}
-{sound_events(NET_CUES, [(NET*2, 'op_3043 16, "goal00" &'), (HIT*2+8, "stop_bgm 0, 0, 1500 &")])}
+{sound_events(NET_CUES, [(NET*2, net_clip), (HIT*2+8, "stop_bgm 0, 0, 1500 &")])}
             at_frame {END*2-10} {{
                 fade_out 1
             }}
@@ -665,6 +777,8 @@ def special_goals():
 
 def main():
     for goal, animate in zip(GOALS, (red_shift, vortex, wildfire), strict=True):
+        if goal != INFERNO:
+            extend_net(goal.variant)
         positions = ball_path(goal)
         motion(goal, positions)
         fx = Finish(goal, positions)

@@ -102,13 +102,50 @@ def test_trails():
 
 
 def visible_poses(joint, alpha):
-    for f in range(goals.NET-7, goals.END+1):
+    for f in range(len(alpha)):
         if alpha[f]:
             yield f, f, joint["t"][f], joint["r"][f], joint["s"][f]
-        if f < goals.END and (alpha[f] or alpha[f+1]):
+        if f+1 < len(alpha) and (alpha[f] or alpha[f+1]):
             # Half-speed clips interpolate towards the first fully transparent key.
             yield (f, f+1, kit.lerp3(*joint["t"][f:f+2], .5),
                    kit.blend_rotation(*joint["r"][f:f+2], .5), kit.lerp3(*joint["s"][f:f+2], .5))
+
+
+def test_keeper_clearance():
+    for goal in (goals.ZEAL, goals.TEMPEST):
+        code = goal.code+10
+        ball = kit.api.motion_json(f"model/pac/bal_pac/bal{code}01.pac/02.nsbca")
+        path = ball["anims"][0]["joints"][2]["t"]
+        assert min(p[2] for p in path) >= -500
+        assert all(a[2]-b[2] > 2 for a,b in zip(path[keeper.BREAK:], path[keeper.BREAK+1:]))
+        for size in range(3):
+            pose = kit.api.motion_json(f"model/char/pcm/pcm{code}0{size}.pac/02.nsbca")
+            root, _, waist = pose["anims"][0]["joints"][:3]
+            assert min(a[2]+b[2] for a,b in zip(root["t"], waist["t"], strict=True)) > -490
+        fx = effect_path(code)
+        meshes = kit.api.model_json(fx+"/01.nsbmd")["meshes"]
+        joints = kit.api.motion_json(fx+"/03.nsbca")["anims"][0]["joints"]
+        for material, joint, mesh in zip(materials(fx), joints[1:], meshes, strict=True):
+            points = set(zip(*[iter(mesh["positions"])]*3))
+            for f, _, pos, rotation, scale in visible_poses(joint, material["alpha"]["data"]):
+                for point in points:
+                    local = [v*s for v, s in zip(point, scale)]
+                    assert pos[2]+kit.apply3(local, rotation)[2] > -510, (code, material["name"], f)
+
+
+def test_sustained_motion():
+    for goal, layers in [(goals.ZEAL, ("coil0", "coil1")), (goals.TEMPEST, ("band0", "band1", "band2"))]:
+        fx = kit.DATA / effect_path(goal.code)
+        scroll = nsbta.decode((fx / "05.nsbta").read_bytes())["anims"][0]
+        keys = {m["name"]: m["transT"]["data"] for m in scroll["materials"]}
+        for name in ("contact", *layers):
+            values = keys[name]
+            assert len(values) == goals.END+1
+            assert all((a-b) % 4096 for a,b in zip(values, values[1:])), (goal.command, name)
+        stretch = goals.Net(goal.variant).stretch
+        for f in range(goals.HIT, len(stretch)-11):
+            window = stretch[f:f+12]
+            assert max(window)-min(window) > .5, (goal.command, f)
 
 
 def test_net_clearance():
@@ -156,4 +193,6 @@ if __name__ == "__main__":
     test_impact_timing()
     test_inferno_flight()
     test_trails()
+    test_keeper_clearance()
+    test_sustained_motion()
     test_net_clearance()

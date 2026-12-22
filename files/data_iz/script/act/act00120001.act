@@ -79,7 +79,12 @@ function 1, 4097 {
                 play_se 2, L6 &
             }
             at_frame 22 {
-                op_3043 16, "goal00" &
+                if eq(L3, 4) {
+                    op_3043 16, "goal00" &
+                }
+                else 1 {
+                    op_3043 16, "pressure" &
+                }
             }
             at_frame 30 {
                 play_se 2, L7 &
