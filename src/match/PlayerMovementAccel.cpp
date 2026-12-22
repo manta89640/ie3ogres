@@ -11,13 +11,14 @@ fx32 CUtilGame::calcUnitAccelStep(fx32 maxSpeed)
     return FX_Mul(maxSpeed, 0x266);
 }
 
-#pragma opt_propagation off
 fx32 CUtilGame::calcAcceleratedUnitSpeed(Unit *unit)
 {
+    return calcAcceleratedUnitSpeed(unit, calcUnitMaxMoveSpeed(unit, FALSE));
+}
+
+fx32 CUtilGame::calcAcceleratedUnitSpeed(Unit *unit, fx32 maxSpeed)
+{
     SThinkActionData *actionData = getUnitThinkActionData(unit);
-    fx32 maxSpeed;
-    fx32 minSpeed = 0;
-    maxSpeed = calcUnitMaxMoveSpeed(unit, minSpeed);
     fx32 speed = unit->thinkState->moveSpeed;
 
     if (speed < maxSpeed) {
@@ -41,9 +42,8 @@ fx32 CUtilGame::calcAcceleratedUnitSpeed(Unit *unit)
 
     if (speed > maxSpeed) {
         speed = maxSpeed;
-    } else if (speed < minSpeed) {
-        speed = minSpeed;
+    } else if (speed < 0) {
+        speed = 0;
     }
     return speed;
 }
-#pragma opt_propagation reset

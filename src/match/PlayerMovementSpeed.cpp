@@ -46,7 +46,11 @@ fx32 CUtilGame::applyUnitTurnCost(Unit *unit, int targetAngle, fx32 speed)
 
 void CUtilGame::setUnitMoveSpeed(Unit *unit, fx32 speed)
 {
-    fx32 maxSpeed = calcUnitMaxMoveSpeed(unit, FALSE);
+    SetUnitMoveSpeedWithLimit(unit, speed, calcUnitMaxMoveSpeed(unit, FALSE));
+}
+
+void SetUnitMoveSpeedWithLimit(Unit *unit, fx32 speed, fx32 maxSpeed)
+{
     if (speed > maxSpeed) {
         speed = maxSpeed;
     } else if (speed < 0) {

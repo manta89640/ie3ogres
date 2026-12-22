@@ -98,7 +98,7 @@
 	.public _ZN9CUtilGame21resolveAntiShootChainEP4UnitP9BallState
 	.public _ZN9CUtilGame21setSlowMoTimerSecondsEi
 	.public _ZN9CUtilGame22calcBallBounceVelocityEP9BallState
-	.public _ZN9CUtilGame22canUnitJoinShootBattleEP4UnitS1_
+	.public _ZN9CUtilGame22canUnitJoinShootBattleEP4UnitS1_i
 	.public _ZN9CUtilGame22evaluateBallTrapResultEP4Uniti
 	.public _ZN9CUtilGame22findNearestSupportUnitEP4Unit
 	.public _ZN9CUtilGame22isMatchPlayStateLockedEv
@@ -179,7 +179,7 @@
 	.public _ZN9CUtilGame23tryAdvanceUnitInTacticsEP4Unit
 	.public _ZN9CUtilGame23tryInterceptOrChaseBallEP4Unit
 	.public _ZN9CUtilGame23updateOpenPlayUnitThinkEv
-	.public _ZN9CUtilGame23updateUnitFormationStepEP4Unit
+	.public _ZN9CUtilGame23updateUnitFormationStepEP4UnitS1_i
 	.public _ZN9CUtilGame23updateUnitOpenPlayThinkEP4Unit
 	.public _ZN9CUtilGame24calcUnitForwardRunOffsetEP4Unit
 	.public _ZN9CUtilGame24evalUnitDribbleDirectionEP4UnitP8FieldPos
@@ -205,7 +205,7 @@
 	.public _ZN9CUtilGame26isUnitWithinBallHolderDistEP4Unitl
 	.public _ZN9CUtilGame26resetAllUnitDefenseTargetsEv
 	.public _ZN9CUtilGame26rollCpuSpecialCommandCheckEP4Unit
-	.public _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit
+	.public _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4UnitS1_iii
 	.public _ZN9CUtilGame26updateUnitDistanceRankingsEv
 	.public _ZN9CUtilGame27refreshTeamFormationMetricsEv
 	.public _ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit

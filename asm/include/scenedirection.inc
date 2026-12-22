@@ -356,7 +356,7 @@
 .public FUN_ov1_020e2830
 .public _ZN9CUtilGame21findNearestUnitToBallEv
 .public _ZN4Unit14isActionLockedEv
-.public _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit
+.public _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4UnitS1_iii
 .public _ZN9CUtilGame20updateMatchHudStateAEv
 .public _ZN9CUtilGame19setUnitFieldPosByNoEtll
 .public _Z16GetUnitPitchSideP4Unit

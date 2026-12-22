@@ -468,8 +468,8 @@ Unit *CUnitMan::getUnit(int slotIdx)
 Unit *CUnitMan::findUnitByNo(u16 unitNo)
 {
     for (u16 i = 0; i < unitCount; i++) {
-        Unit *unit = getUnit(i);
-        if (unit != NULL && unit->isActive() && unit->getRawUnitId() == unitNo) {
+        Unit *unit = companions[i];
+        if (unit != NULL && unit->base.unitNo == unitNo && unit->isActive()) {
             return unit;
         }
     }

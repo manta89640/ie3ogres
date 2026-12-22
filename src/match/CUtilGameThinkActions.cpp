@@ -120,7 +120,6 @@ void _ZN9CUtilGame17onFielderTrapBallEP4Unit(void);
 void _ZN9CUtilGame17setMatchEventModeEi(void);
 void _ZN9CUtilGame17setMatchPlayStateEh(void);
 void _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos(void);
-void _ZN9CUtilGame18checkUnitCollisionEP4UnitS1_Pl(void);
 void _ZN9CUtilGame18faceUnitTowardBallEP4Unit(void);
 void _ZN9CUtilGame18getEventPacketDataEi(void);
 void _ZN9CUtilGame18getTeamOnPitchSideEi(void);
@@ -179,7 +178,6 @@ void _ZN9CUtilGame21isMatchStoppedOrEventEv(void);
 void _ZN9CUtilGame21isUnitInOwnPenaltyBoxEP4Unit(void);
 void _ZN9CUtilGame21updateUnitStaminaStepEP4Unit(void);
 void _ZN9CUtilGame22calcUnitWingSupportPosEP4UnitP8FieldPosS2_i(void);
-void _ZN9CUtilGame22canUnitJoinShootBattleEP4UnitS1_(void);
 void _ZN9CUtilGame22clearAllUnitFieldFlagsEv(void);
 void _ZN9CUtilGame22countTeamUnitsInRadiusEllliP4Unitm(void);
 void _ZN9CUtilGame22evalUnitPressOrDribbleEP4Unit(void);
@@ -211,7 +209,6 @@ void _ZN9CUtilGame23updateCommandEventStateEP4Uniti(void);
 void _ZN9CUtilGame23updateShootBattleStateCEv(void);
 void _ZN9CUtilGame23updateShootBattleStateDEv(void);
 void _ZN9CUtilGame23updateShootBattleStateEEv(void);
-void _ZN9CUtilGame23updateUnitFormationStepEP4Unit(void);
 void _ZN9CUtilGame24assignBallInterceptThinkEP4UnitP9BallState(void);
 void _ZN9CUtilGame24assignUnitLooseBallChaseEP4Unit(void);
 void _ZN9CUtilGame24calcDefenderMarkPositionEP4UnitP8FieldPosS2_(void);
@@ -1595,16 +1592,14 @@ L__ZN9CUtilGame26updateUnitDistanceRankingsEv__021515C0:
 
 void CUtilGame::updateOpenPlayUnitThink(void)
 {
-    if (this->getBallZoneIdx() != 0)
-    {
+    if (getBallZoneIdx() != 0 || thinkManager == NULL) {
         return;
     }
-    for (int i = 0; i < 22; i++)
-    {
-        Unit *unit = this->getThinkUnitBySlot(i);
-        if (unit != NULL)
-        {
-            this->updateUnitOpenPlayThink(unit);
+    Unit *const *slots = thinkManager->getUnitTable();
+    for (int i = 0; i < 22; i++) {
+        Unit *unit = slots[i];
+        if (unit != NULL) {
+            updateUnitOpenPlayThink(unit);
         }
     }
     (*(CDistanceMap **)((u8 *)&gLogicThink + 0x860))->refreshCache();
@@ -1842,162 +1837,23 @@ L__ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit__0215192C:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit(void)
+void CUtilGame::updateUnitDefenseMarkThink(Unit *first, Unit *second, int firstPower, int secondPower, int duration)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    sub sp, sp, #8
-    mov r5, #0
-    mov r4, r3
-    mov r3, r5
-    ldr r6, [sp, #0x2c]
-    mov r9, r0
-    mov r8, r1
-    mov r7, r2
-    bl _ZN9CUtilGame18checkUnitCollisionEP4UnitS1_Pl
-    cmp r0, #0
-    addeq sp, sp, #8
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    ldrb r0, [sp, #0x28]
-    cmp r4, r0
-    mov r4, #1
-    mov r0, r9
-    blo L__ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit__02151A18
-    mov r1, r7
-    mov r2, r8
-    mov r3, r4
-    bl _ZN9CUtilGame23updateUnitFormationStepEP4Unit
-    mov r0, r8
-    bl _ZN4Unit10getTeamIdxEv
-    mov r8, r0
-    mov r0, r7
-    bl _ZN4Unit10getTeamIdxEv
-    cmp r8, r0
-    addeq sp, sp, #8
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    mov r0, r7
-    bl _ZN4Unit14isActionLockedEv
-    cmp r0, #0
-    addne sp, sp, #8
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    cmp r6, #0
-    addle sp, sp, #8
-    ldmlefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    mov r2, r6, lsl #0x10
-    str r5, [sp]
-    mov r0, r9
-    mov r1, r7
-    mov r3, r4
-    mov r2, r2, lsr #0x10
-    str r5, [sp, #4]
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
-    add sp, sp, #8
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-L__ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit__02151A18:
-    mov r1, r8
-    mov r2, r7
-    mov r3, r4
-    bl _ZN9CUtilGame23updateUnitFormationStepEP4Unit
-    mov r0, r8
-    bl _ZN4Unit10getTeamIdxEv
-    mov r10, r0
-    mov r0, r7
-    bl _ZN4Unit10getTeamIdxEv
-    cmp r10, r0
-    addeq sp, sp, #8
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    mov r0, r8
-    bl _ZN4Unit14isActionLockedEv
-    cmp r0, #0
-    addne sp, sp, #8
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    cmp r6, #0
-    addle sp, sp, #8
-    ldmlefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    mov r2, r6, lsl #0x10
-    str r5, [sp]
-    mov r0, r9
-    mov r1, r8
-    mov r3, r4
-    mov r2, r2, lsr #0x10
-    str r5, [sp, #4]
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
-    add sp, sp, #8
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
+    if (!checkUnitCollision(first, second, NULL)) {
+        return;
+    }
+    Unit *displaced = firstPower >= secondPower ? second : first;
+    Unit *other = firstPower >= secondPower ? first : second;
+    updateUnitFormationStep(displaced, other, TRUE);
+    if (first->getTeamIdx() != second->getTeamIdx() && !displaced->isActionLocked() && duration > 0) {
+        setUnitActionState(displaced, duration, 1, 0, 0);
+    }
 }
-#endif
 
 #ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame23updateUnitOpenPlayThinkEP4Unit(void) {}
+void CUtilGame::updateUnitFormationStep(Unit *first, Unit *second, BOOL sameTeam) {}
 #else
-extern "C" asm void _ZN9CUtilGame23updateUnitOpenPlayThinkEP4Unit(void)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
-    sub sp, sp, #4
-    mov r9, r1
-    mov r10, r0
-    mov r0, r9
-    bl _Z16IsUnitBallHolderP4Unit
-    cmp r0, #0
-    addne sp, sp, #4
-    ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-    mov r6, #0x15
-    mov r4, #1
-    add r5, sp, #0
-L__ZN9CUtilGame23updateUnitOpenPlayThinkEP4Unit__02151AC0:
-    mov r0, r10
-    mov r1, r6
-    bl _ZN9CUtilGame18getThinkUnitBySlotEi
-    movs r7, r0
-    beq L__ZN9CUtilGame23updateUnitOpenPlayThinkEP4Unit__02151B58
-    mov r0, r10
-    mov r1, r9
-    mov r2, r7
-    mov r3, r5
-    bl _ZN9CUtilGame18checkUnitCollisionEP4UnitS1_Pl
-    cmp r0, #0
-    beq L__ZN9CUtilGame23updateUnitOpenPlayThinkEP4Unit__02151B58
-    mov r0, r9
-    mov r1, r7
-    bl _Z16AreUnitsSameTeamP4UnitS0_
-    mov r8, r0
-    mov r0, r9
-    bl _ZN4Unit14isActionLockedEv
-    cmp r0, #0
-    cmpeq r8, #0
-    bne L__ZN9CUtilGame23updateUnitOpenPlayThinkEP4Unit__02151B24
-    mov r0, r7
-    bl _Z16IsUnitBallHolderP4Unit
-    cmp r0, #0
-    bne L__ZN9CUtilGame23updateUnitOpenPlayThinkEP4Unit__02151B58
-L__ZN9CUtilGame23updateUnitOpenPlayThinkEP4Unit__02151B24:
-    mov r0, r10
-    mov r1, r7
-    mov r2, r9
-    mov r3, r4
-    bl _ZN9CUtilGame22canUnitJoinShootBattleEP4UnitS1_
-    cmp r0, #0
-    movne r2, r7
-    movne r7, r9
-    moveq r2, r9
-    mov r0, r10
-    mov r1, r7
-    mov r3, r8
-    bl _ZN9CUtilGame23updateUnitFormationStepEP4Unit
-L__ZN9CUtilGame23updateUnitOpenPlayThinkEP4Unit__02151B58:
-    subs r6, r6, #1
-    bpl L__ZN9CUtilGame23updateUnitOpenPlayThinkEP4Unit__02151AC0
-    add sp, sp, #4
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-}
-#endif
-
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame23updateUnitFormationStepEP4Unit(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame23updateUnitFormationStepEP4Unit(void)
+asm void CUtilGame::updateUnitFormationStep(Unit *first, Unit *second, BOOL sameTeam)
 {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #0x14

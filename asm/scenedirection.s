@@ -14317,7 +14317,7 @@ _0203C834:
 	str r0, [sp, #4]
 	ldr r0, [r11]
 	mov r1, r10
-	bl _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit
+	bl _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4UnitS1_iii
 _0203C854:
 	add r6, r6, #1
 	cmp r6, #0x16

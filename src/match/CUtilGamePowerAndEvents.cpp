@@ -1671,11 +1671,11 @@ BOOL CUtilGame::isUnitDribbleBoostActive(Unit *unit)
 
 int CUtilGame::countTeamUnitsInRadius(fx32 x, fx32 y, fx32 radius, int teamIdx, Unit *refUnit, u32 filterFlags)
 {
-    int i;
+    Unit *const *team = thinkManager->getUnitTable() + teamIdx * 11;
     int count = 0;
-    for (i = 0; i < 11; i++) {
-        Unit *unit = this->getThinkTeamUnit(teamIdx, i);
-        if (unit != NULL && !this->isUnitFilteredOut(unit, filterFlags, refUnit)) {
+    for (int i = 0; i < 11; i++) {
+        Unit *unit = team[i];
+        if (unit != NULL && (!filterFlags || !isUnitFilteredOut(unit, filterFlags, refUnit))) {
             SUnitFieldPresence *fp = unit->fieldPresence;
             fx32 dy = fp->pos.y - y;
             if (dy < 0) {

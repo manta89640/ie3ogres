@@ -87,7 +87,6 @@ void _ZN9CUtilGame16setUnitMoveSpeedEP4Unitl(void);
 void _ZN9CUtilGame16stopUnitMovementEP4Unit(void);
 void _ZN9CUtilGame17applyUnitTurnCostEP4Unitil(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
-void _ZN9CUtilGame17calcUnitAccelStepEl(void);
 void _ZN9CUtilGame17isBallChaseActionEPK16SThinkActionData(void);
 void _ZN9CUtilGame17stepUnitAlongPathEP4UnitP8FieldPosPiS4_(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
@@ -1023,13 +1022,13 @@ asm void CUtilGame::updateUnitWaypointArrival(Unit *unit)
     bl _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
     str r0, [sp, #4]
     ldr r2, [r6, #0x84]
-    mov r0, r8
+    mov r0, r6
     ldr r1, [r6, #0x88]
     ldrh r8, [r2, #0x18]
-    ldr r2, [r1, #0x10]
-    mov r1, r6
-    sub r2, r2, r9
-    bl _ZN9CUtilGame16setUnitMoveSpeedEP4Unitl
+    ldr r1, [r1, #0x10]
+    mov r2, r11
+    sub r1, r1, r9
+    bl SetUnitMoveSpeedWithLimit
     ldr r2, [r6, #0x88]
     ldr r0, [r2, #0x10]
     cmp r0, #0
@@ -1116,6 +1115,18 @@ uuwa_L2:
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 }
 #endif
+
+static fx32 CalcMovementAcceleration(CUtilGame *game, Unit *unit, fx32 *speedLimit)
+{
+    fx32 limit = game->calcUnitMaxMoveSpeed(unit, FALSE);
+    *speedLimit = limit;
+    fx32 delta = game->calcAcceleratedUnitSpeed(unit, limit) - unit->thinkState->moveSpeed;
+    fx32 step = game->calcUnitAccelStep(limit);
+    if (delta < step) {
+        delta = step;
+    }
+    return delta > limit ? limit : delta;
+}
 
 #ifdef NONMATCHING
 void CUtilGame::updateUnitThinkMovement(Unit *unit)
@@ -1489,34 +1500,14 @@ uutm_L19:
     sub r0, r4, r0
     sub r1, r11, r1
     str r2, [sp, #0x20]
-    mov r5, #0
     bl FX_Atan2Idx
     str r0, [sp, #0x1c]
-    mov r2, r5
+    add r2, sp, #0x18
     mov r0, r10
     mov r1, r9
-    bl _ZN9CUtilGame20calcUnitMaxMoveSpeedEP4Uniti
-    ldr r1, [r9, #0x88]
-    str r0, [sp, #0x18]
-    ldr r5, [r1, #0x10]
-    mov r0, r10
-    mov r1, r9
-    bl _ZN9CUtilGame24calcAcceleratedUnitSpeedEP4Unit
-    sub r6, r0, r5
-    ldr r1, [sp, #0x18]
-    mov r0, r10
-    bl _ZN9CUtilGame17calcUnitAccelStepEl
-    cmp r6, r0
-    bge uutm_L20
-    ldr r1, [sp, #0x18]
-    mov r0, r10
-    bl _ZN9CUtilGame17calcUnitAccelStepEl
+    bl CalcMovementAcceleration
     mov r6, r0
-uutm_L20:
-    ldr r0, [sp, #0x18]
     ldr r1, [sp, #0x1c]
-    cmp r6, r0
-    movgt r6, r0
     ldr r0, [sp, #0x20]
     ldr r2, =0x0000038E
     bl _Z18IsAngleWithinRangettt
@@ -1652,10 +1643,10 @@ uutm_L25:
     mov r0, r0, lsr #0x10
     str r0, [sp, #0x24]
 uutm_L26:
-    mov r0, r10
-    mov r1, r9
-    mov r2, r5
-    bl _ZN9CUtilGame16setUnitMoveSpeedEP4Unitl
+    mov r0, r9
+    mov r1, r5
+    ldr r2, [sp, #0x18]
+    bl SetUnitMoveSpeedWithLimit
     ldr r1, [r9, #0x84]
     ldr r0, [sp, #0x24]
     cmp r7, #0

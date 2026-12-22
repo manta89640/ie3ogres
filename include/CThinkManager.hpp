@@ -132,6 +132,7 @@ public:
     virtual void setLogicThink(CLogicThink *logicThink);
 
     void rebuildUnitTable(void);
+    Unit *const *getUnitTable() const { return units; }
     Unit *getUnitBySlot(int slot);
     Unit *getTeamUnit(int teamIdx, int memberIdx);
 

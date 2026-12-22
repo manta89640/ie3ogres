@@ -363,7 +363,7 @@ Unit *CUtilGame::getThinkUnitBySlot(int slot)
     if (thinkManager == NULL) {
         return NULL;
     }
-    return thinkManager->getUnitBySlot(slot);
+    return thinkManager->getUnitTable()[slot];
 }
 
 int CUtilGame::countTeamFieldUnits(int teamIdx)
@@ -474,7 +474,7 @@ asm void CUtilGame::sortUnitsByBallDistance(u8 *outSlots)
 
 Unit *CUtilGame::getThinkTeamUnit(int teamIdx, int memberIdx)
 {
-    return thinkManager->getTeamUnit(teamIdx, memberIdx);
+    return thinkManager->getUnitTable()[teamIdx * 11 + memberIdx];
 }
 
 Unit *CUtilGame::getTeamUnit(int teamIdx, int memberIdx)

@@ -44,7 +44,6 @@ void _ZN9CUtilGame21collectPassCandidatesEP4UnitPvi(void);
 void _ZN9CUtilGame21isPosNearOpponentGoalEP8FieldPosi(void);
 void _ZN9CUtilGame21resolveAntiShootChainEP4UnitP9BallState(void);
 void _ZN9CUtilGame22calcBallBounceVelocityEP9BallState(void);
-void _ZN9CUtilGame22canUnitJoinShootBattleEP4UnitS1_(void);
 void _ZN9CUtilGame22evaluateBallTrapResultEP4Uniti(void);
 void _ZN9CUtilGame22findNearestSupportUnitEP4Unit(void);
 void _ZN9CUtilGame22notifyTeamGoalConcededEP4Unit(void);
@@ -249,7 +248,6 @@ void _ZN9CUtilGame21rebuildThinkUnitTableEv(void);
 void _ZN9CUtilGame22applyShootCommandBonusEP4UnitPK12SCommandInfo(void);
 void _ZN9CUtilGame22assignPassInterceptorsEP4UnitP9BallState(void);
 void _ZN9CUtilGame22clearAllUnitFieldFlagsEv(void);
-void _ZN9CUtilGame22countTeamUnitsInRadiusEllliP4Unitm(void);
 void _ZN9CUtilGame22getSignedForwardOffsetEil(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
 void _ZN9CUtilGame22isBallCornerKickGroundEi(void);
@@ -3488,6 +3486,47 @@ L__ZN9CUtilGame23clampPosToGoalSightLineEP4UnitP8FieldPosS2___0214BA34:
 }
 #endif
 
+struct MarkCandidate {
+    FieldPos pos;
+    fx32 distance;
+    fx32 clearance;
+    s16 opponents;
+    s16 teammates;
+};
+
+static void ScoreMarkCandidate(CUtilGame *game, Unit *unit, MarkCandidate *candidate)
+{
+    int team = GetUnitTeamIdx(unit);
+    int opponents = GetOpponentTeamIdxByIdx(team);
+    const fx32 radius = FX32_CONST(32);
+    fx32 nearest = 0x7fffffff;
+    int nearby = 0;
+    for (int i = 0; i < 11; ++i) {
+        Unit *other = game->getThinkTeamUnit(opponents, i);
+        if (other == NULL) {
+            continue;
+        }
+        const VecFx32 &pos = other->fieldPresence->pos;
+        fx32 dx = MATH_ABS(pos.x - candidate->pos.x);
+        fx32 dy = MATH_ABS(pos.y - candidate->pos.z);
+        BOOL inBox = dx <= radius && dy <= radius;
+        BOOL canImprove = dx <= nearest && dy <= nearest && other->companionIdx != unit->companionIdx;
+        if (!inBox && !canImprove) {
+            continue;
+        }
+        fx32 distance = game->calcApproxDist(dx, dy);
+        if (inBox && distance <= radius) {
+            ++nearby;
+        }
+        if (canImprove && distance < nearest && !game->isUnitFilteredOut(other, 1, NULL)) {
+            nearest = distance;
+        }
+    }
+    candidate->clearance = nearest - candidate->distance;
+    candidate->opponents = nearby;
+    candidate->teammates = game->countTeamUnitsInRadius(candidate->pos.x, candidate->pos.z, radius, team, NULL, 0);
+}
+
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame24calcDefenderMarkPositionEP4UnitP8FieldPosS2_(void) {}
 #else
@@ -3726,49 +3765,10 @@ L__ZN9CUtilGame24calcDefenderMarkPositionEP4UnitP8FieldPosS2___0214BE5C:
     mov r0, r10
     bl _ZN9CUtilGame14calcApproxDistEll
     str r0, [sp, #0x64]
-    mov r0, r9
-    bl _Z14GetUnitTeamIdxP4Unit
-    bl _Z23GetOpponentTeamIdxByIdxi
-    ldrsh r1, [r9, #0x94]
-    mov r3, #1
-    str r1, [sp]
-    str r0, [sp, #4]
-    mov r0, #0
-    str r0, [sp, #8]
-    add r0, sp, #0x30
-    str r0, [sp, #0xc]
-    ldr r1, [sp, #0x5c]
-    ldr r2, [sp, #0x60]
     mov r0, r10
-    bl _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
-    ldr r2, [sp, #0x30]
-    ldr r1, [sp, #0x64]
-    mov r0, r9
-    sub r1, r2, r1
-    str r1, [sp, #0x68]
-    bl _Z18GetOpponentTeamIdxP4Unit
-    str r0, [sp]
-    mov r0, #0
-    str r0, [sp, #4]
-    str r0, [sp, #8]
-    ldr r1, [sp, #0x5c]
-    ldr r2, [sp, #0x60]
-    mov r0, r10
-    mov r3, #0x20000
-    bl _ZN9CUtilGame22countTeamUnitsInRadiusEllliP4Unitm
-    strh r0, [sp, #0x6c]
-    mov r0, r9
-    bl _Z14GetUnitTeamIdxP4Unit
-    str r0, [sp]
-    mov r0, #0
-    str r0, [sp, #4]
-    str r0, [sp, #8]
-    ldr r1, [sp, #0x5c]
-    ldr r2, [sp, #0x60]
-    mov r0, r10
-    mov r3, #0x20000
-    bl _ZN9CUtilGame22countTeamUnitsInRadiusEllliP4Unitm
-    strh r0, [sp, #0x6e]
+    mov r1, r9
+    add r2, sp, #0x5c
+    bl ScoreMarkCandidate
     cmp r11, #0
     blt L__ZN9CUtilGame24calcDefenderMarkPositionEP4UnitP8FieldPosS2___0214BF68
     mov r0, r9
@@ -7209,9 +7209,9 @@ L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EFA0:
 #endif
 
 #ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame22canUnitJoinShootBattleEP4UnitS1_(void) {}
+BOOL CUtilGame::canUnitJoinShootBattle(Unit *first, Unit *second, BOOL consumeStamina) { return FALSE; }
 #else
-extern "C" asm void _ZN9CUtilGame22canUnitJoinShootBattleEP4UnitS1_(void)
+asm BOOL CUtilGame::canUnitJoinShootBattle(Unit *first, Unit *second, BOOL consumeStamina)
 {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
     mov r7, r1

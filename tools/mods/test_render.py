@@ -3,33 +3,23 @@
 
 import argparse
 import json
-import re
 import struct
 import zlib
 from pathlib import Path
 
-from ingame_capture import Core, ROOT, play_opening_match
+from ingame_capture import OpeningMatchReplay, play_opening_match
 
 
 MATCH_START = 2968
 PLAYER_POOL_BYTES = 22 * 1024
 
 
-class RenderReplay(Core):
+class RenderReplay(OpeningMatchReplay):
     def __init__(self):
-        super().__init__(str(ROOT / "build" / "ie3ogre.jp.nds"), loglevel=4)
-        link_map = (ROOT / "build" / "main.nef.xMAP").read_text(errors="ignore")
-
-        def address(name):
-            match = re.search(r"^\s*([\da-fA-F]{8})\s+\w+\s+\.bss\s+" + re.escape(name) + r"\s", link_map, re.M)
-            if not match:
-                raise RuntimeError(f"Missing {name} in the ROM map")
-            return int(match[1], 16)
-
-        self.stats = address("gRenderStats")
-        self.elapsed = address("sEvenFrames")
-        self.pool = address("Vram::sTexPool")
-        self.force_upload = address("Vram::sUploadAll") - 0x02000000
+        super().__init__()
+        self.stats = self.address("gRenderStats")
+        self.pool = self.address("Vram::sTexPool")
+        self.force_upload = self.address("Vram::sUploadAll") - 0x02000000
         self.samples = []
         self.inputs = []
         self.start = None

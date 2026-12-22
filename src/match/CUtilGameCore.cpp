@@ -1312,8 +1312,7 @@ ospb_L11:
 }
 #endif
 
-#ifdef NONMATCHING
-BOOL CUtilGame::checkUnitCollision(Unit *a, Unit *b, fx32 *outDist)
+static inline BOOL CheckUnitCollision(CUtilGame *game, Unit *a, Unit *b, fx32 *outDist)
 {
     if (a->companionIdx == b->companionIdx) {
         return FALSE;
@@ -1324,14 +1323,17 @@ BOOL CUtilGame::checkUnitCollision(Unit *a, Unit *b, fx32 *outDist)
     if (dx < 0) {
         dx = -dx;
     }
+    if (dx > 0xC000) {
+        return FALSE;
+    }
     fx32 dy = fpA->pos.y - fpB->pos.y;
     if (dy < 0) {
         dy = -dy;
     }
-    if (dx > 0xC000 || dy > 0xC000) {
+    if (dy > 0xC000) {
         return FALSE;
     }
-    fx32 dist = calcApproxDist(dx, dy);
+    fx32 dist = game->calcApproxDist(dx, dy);
     if (dist >= 0xC000) {
         return FALSE;
     }
@@ -1340,40 +1342,34 @@ BOOL CUtilGame::checkUnitCollision(Unit *a, Unit *b, fx32 *outDist)
     }
     return TRUE;
 }
-#else
-asm BOOL CUtilGame::checkUnitCollision(Unit *a, Unit *b, fx32 *outDist)
+
+BOOL CUtilGame::checkUnitCollision(Unit *a, Unit *b, fx32 *outDist)
 {
-    stmfd sp!, {r4, lr}
-    ldrsh lr, [r1, #0x94]
-    ldrsh r12, [r2, #0x94]
-    mov r4, r3
-    cmp lr, r12
-    moveq r0, #0
-    ldmeqfd sp!, {r4, pc}
-    ldr r3, [r2, #0x84]
-    ldr r12, [r1, #0x84]
-    ldr r2, [r3]
-    ldr r1, [r12]
-    ldr r3, [r3, #4]
-    subs r1, r1, r2
-    ldr r2, [r12, #4]
-    rsbmi r1, r1, #0
-    subs r2, r2, r3
-    rsbmi r2, r2, #0
-    cmp r1, #0xc000
-    cmple r2, #0xc000
-    movgt r0, #0
-    ldmgtfd sp!, {r4, pc}
-    bl _ZN9CUtilGame14calcApproxDistEll
-    cmp r0, #0xc000
-    movge r0, #0
-    ldmgefd sp!, {r4, pc}
-    cmp r4, #0
-    strne r0, [r4]
-    mov r0, #1
-    ldmfd sp!, {r4, pc}
+    return CheckUnitCollision(this, a, b, outDist);
 }
-#endif
+
+void CUtilGame::updateUnitOpenPlayThink(Unit *unit)
+{
+    if (thinkManager == NULL || IsUnitBallHolder(unit)) {
+        return;
+    }
+    Unit *const *slots = thinkManager->getUnitTable();
+    for (int i = 21; i >= 0; --i) {
+        Unit *other = slots[i];
+        if (other == NULL || !CheckUnitCollision(this, unit, other, NULL)) {
+            continue;
+        }
+        BOOL sameTeam = AreUnitsSameTeam(unit, other);
+        if (!unit->isActionLocked() && !sameTeam && IsUnitBallHolder(other)) {
+            continue;
+        }
+        if (canUnitJoinShootBattle(other, unit, TRUE)) {
+            updateUnitFormationStep(unit, other, sameTeam);
+        } else {
+            updateUnitFormationStep(other, unit, sameTeam);
+        }
+    }
+}
 
 BOOL CUtilGame::isUnitCollidingWithAny(Unit *unit)
 {

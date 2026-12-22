@@ -5,6 +5,7 @@ below (ザ・クレスト in Gouenji's list) and writes an MP4.
 Usage: ingame_capture.py OUT.mp4 [--frames 440]"""
 
 import argparse
+import re
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,35 @@ from ndscore import A, START, UP, Core  # noqa: E402
 
 FPS = 59.8261
 SCREEN = 256 * 192 * 4
+
+
+class OpeningMatchReplay(Core):
+    def __init__(self, rom=ROOT / "build/ie3ogre.jp.nds", symbols=ROOT / "build/main.nef.xMAP"):
+        super().__init__(str(rom), loglevel=4)
+        self.link_map = symbols.read_text(errors="ignore")
+        self.random_states = [self.address("gRNGState" + name) for name in "AB"]
+        self.seeded = False
+        self.elapsed = self.address("sEvenFrames")
+        self.match_delay = 0
+
+    def address(self, name):
+        match = re.search(r"^\s*([\da-fA-F]{8})\s+\w+\s+\.bss\s+" + re.escape(name) + r"\s", self.link_map, re.M)
+        if not match:
+            raise RuntimeError(f"Missing {name} in the ROM map")
+        return int(match[1], 16)
+
+    def frame(self, keys=0, touch=None):
+        super().frame(keys, touch)
+        if self.seeded:
+            return
+        # Random::Init seeds from scanline timing. Replay the recording's draw of the opening teams.
+        if all(self.u32(addr + 16) == 2531011 for addr in self.random_states):
+            for addr in self.random_states:
+                offset = addr - 0x02000000
+                self.mv[offset:offset + 8] = (210).to_bytes(8, "little")
+            self.seeded = True
+        elif self.frame_no == 180:
+            raise RuntimeError("Opening match RNG did not initialise")
 
 
 def play_opening_match(core, shoot=True):
@@ -39,7 +69,12 @@ def play_opening_match(core, shoot=True):
     core.run(180); touch(124, 106); core.run(811); taps(1, START); core.run(130); touch(100, 100); core.run(240)
     touch(120, 94); core.run(100); touch(120, 100); core.run(65); touch(120, 100); core.run(40); touch(32, 64)
     touch(73, 173); core.run(315); taps(80)
-    touch(203, 176); core.run(100); touch(127, 55); touch(228, 180); core.run(70); touch(63, 176); core.run(130)
+    touch(203, 176); core.run(100); touch(127, 55); touch(228, 180); core.run(70); touch(63, 176); core.run(23)
+    # Sample the drag on the same half of the two-refresh match update after loading.
+    if isinstance(core, OpeningMatchReplay) and core.u32(core.elapsed) == 0:
+        core.match_delay = 1
+        core.run(1)
+    core.run(107)
     touch(199, 93); core.run(28); touch(82, 140); core.run(33); drag((191, 92), (168, 5), 18); core.run(16)
     if not shoot:
         return
@@ -53,7 +88,7 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--frames", type=int, default=440)
     args = parser.parse_args()
-    core = Core(str(ROOT / "build" / "ie3ogre.jp.nds"), loglevel=4)
+    core = OpeningMatchReplay()
 
     play_opening_match(core)
     core.capture_audio(True)

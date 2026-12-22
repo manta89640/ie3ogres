@@ -368,6 +368,9 @@ public:
     void assignTeamLooseBallRunners(int teamIdx, int flag);
     void updateOpenPlayUnitThink(void);
     void updateUnitOpenPlayThink(Unit *unit);
+    void updateUnitDefenseMarkThink(Unit *first, Unit *second, int firstPower, int secondPower, int duration);
+    BOOL canUnitJoinShootBattle(Unit *first, Unit *second, BOOL consumeStamina);
+    void updateUnitFormationStep(Unit *first, Unit *second, BOOL sameTeam);
     void updateMatchThinkTick(void);
     BOOL isCommandEventActive(void);
     u8 getActiveEventSubType(void);
@@ -825,6 +828,7 @@ public:
     BOOL isUnitFacingNearBall(Unit *unit, u16 maxAngleDiff);
     fx32 calcUnitAccelStep(fx32 maxSpeed);
     fx32 calcAcceleratedUnitSpeed(Unit *unit);
+    fx32 calcAcceleratedUnitSpeed(Unit *unit, fx32 maxSpeed);
     fx32 calcUnitMaxMoveSpeed(Unit *unit, BOOL forceSprint);
     BOOL isInPenaltyArea(int sideIdx, SUnitFieldPresence *fp);
     void swapUnitPositions(SUnitFieldPresence *a, SUnitFieldPresence *b);
@@ -1065,6 +1069,7 @@ int AngleToDiagonalDirection(u16 angle);
 fx32 SolveQuadraticFx32(fx32 a, fx32 b, fx32 c, BOOL pickPositive);
 void ClampPosToInsetRect(FieldPos *pos, const FieldRect *rect, fx32 inset);
 BOOL IsUnitBallHolder(Unit *unit);
+void SetUnitMoveSpeedWithLimit(Unit *unit, fx32 speed, fx32 maxSpeed);
 extern FieldPos gPkSpotPos[2];
 
 class CUtilLogic
