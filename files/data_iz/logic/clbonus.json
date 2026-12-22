@@ -12127,23 +12127,23 @@
       ]
     },
     {
-      "exp": 24,
-      "prestige": 10,
-      "bonusExp": 4,
+      "exp": 360,
+      "prestige": 35,
+      "bonusExp": 115,
       "dropItems": [
-        0,
+        928,
         0,
         0
       ],
       "dropRates": [
         100,
-        100,
-        100
+        0,
+        0
       ],
       "extraDropRates": [
-        100,
-        100,
-        100
+        0,
+        0,
+        0
       ],
       "reserved": [
         0,
@@ -12151,23 +12151,23 @@
       ]
     },
     {
-      "exp": 24,
-      "prestige": 10,
-      "bonusExp": 4,
+      "exp": 485,
+      "prestige": 50,
+      "bonusExp": 231,
       "dropItems": [
-        0,
+        929,
         0,
         0
       ],
       "dropRates": [
         100,
-        100,
-        100
+        0,
+        0
       ],
       "extraDropRates": [
-        100,
-        100,
-        100
+        0,
+        0,
+        0
       ],
       "reserved": [
         0,
@@ -12175,23 +12175,23 @@
       ]
     },
     {
-      "exp": 24,
-      "prestige": 10,
-      "bonusExp": 4,
+      "exp": 900,
+      "prestige": 85,
+      "bonusExp": 399,
       "dropItems": [
-        0,
+        930,
         0,
         0
       ],
       "dropRates": [
         100,
-        100,
-        100
+        0,
+        0
       ],
       "extraDropRates": [
-        100,
-        100,
-        100
+        0,
+        0,
+        0
       ],
       "reserved": [
         0,
@@ -12199,23 +12199,23 @@
       ]
     },
     {
-      "exp": 10,
-      "prestige": 10,
-      "bonusExp": 0,
+      "exp": 970,
+      "prestige": 90,
+      "bonusExp": 420,
       "dropItems": [
-        0,
+        931,
         0,
         0
       ],
       "dropRates": [
         100,
-        100,
-        100
+        0,
+        0
       ],
       "extraDropRates": [
-        100,
-        100,
-        100
+        0,
+        0,
+        0
       ],
       "reserved": [
         0,
@@ -12223,23 +12223,23 @@
       ]
     },
     {
-      "exp": 10,
-      "prestige": 10,
-      "bonusExp": 0,
+      "exp": 970,
+      "prestige": 90,
+      "bonusExp": 462,
       "dropItems": [
-        0,
+        932,
         0,
         0
       ],
       "dropRates": [
         100,
-        100,
-        100
+        0,
+        0
       ],
       "extraDropRates": [
-        100,
-        100,
-        100
+        0,
+        0,
+        0
       ],
       "reserved": [
         0,
@@ -12247,23 +12247,23 @@
       ]
     },
     {
-      "exp": 10,
-      "prestige": 10,
-      "bonusExp": 0,
+      "exp": 970,
+      "prestige": 100,
+      "bonusExp": 504,
       "dropItems": [
-        0,
+        933,
         0,
         0
       ],
       "dropRates": [
         100,
-        100,
-        100
+        0,
+        0
       ],
       "extraDropRates": [
-        100,
-        100,
-        100
+        0,
+        0,
+        0
       ],
       "reserved": [
         0,

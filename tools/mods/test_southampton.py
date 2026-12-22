@@ -2,9 +2,9 @@
 import struct
 import zlib
 
-from great_valley import DATA, ROOT, GameData, ieutil, table
+from great_valley import DATA, ROOT, GameData, colors, ieutil, table
 from actscript.build import load_compression, read_archive
-from southampton_kit import CREST, PALETTE
+from southampton_kit import CREST, PALETTE, PORTRAITS
 from test_great_valley_uniforms import portrait_palettes, texture, indices
 
 BUILT = ROOT / 'build/files/data_iz'
@@ -80,7 +80,11 @@ def test_uniforms():
         shirt = struct.unpack_from('<16H', kit['data'], kit['palData'] + kit['palettes']['uni00_pl'])
         accents = (2, 5) if variant % 2 else (10, 15)
         assert mini[11:13] == tuple(shirt[i] for i in accents)
-        assert portraits[code][11] == shirt[15]
+        assert portraits[code][1:12] == struct.unpack('<11H', colors(PORTRAITS[code]))
+        for body in (DATA / 'face2d/fab').glob(f'fab{code}*.png'):
+            data = body.read_bytes()
+            start = data.index(b'PLTE') + 7
+            assert data[start:start+33] == bytes.fromhex(PORTRAITS[code])
         if variant % 2:
             assert indices(kit, 'uni00') != indices(original, 'uni00')
     unpack = load_compression().lz_uncompress

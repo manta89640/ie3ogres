@@ -5,6 +5,7 @@
 #include "CThinkManager.hpp"
 #include "CUnitMan.hpp"
 #include "CUtilGame.hpp"
+#include "EnglishClubRoute.hpp"
 #include "GameData.hpp"
 #include "graphics.hpp"
 // clang-format on
@@ -194,7 +195,9 @@ void CMainPlayScreenBeginGame::initOpponentTeam(void)
     gLogicThink.initTeamFormation(1, 1, 1);
     if (!IsWirelessBattle()) {
         gLogicThink.initAwayTeamUnits();
-        equipEnglandSquad(gLogicThink.getTeamInfo(1)->tir.teamNo);
+        u16 opponent = gLogicThink.getTeamInfo(1)->tir.teamNo;
+        equipEnglandSquad(opponent);
+        EnglishClubRoute::applyPlayerBadge(opponent);
     } else {
         gLogicThink.setupMiniTeamMembers(1, 4);
         gLogicThink.setupMiniTeamPositions(1, 4);
@@ -288,7 +291,10 @@ void CMainPlayScreenBeginGame::close(void)
 
     u16 wear0 = team0->tir.wearNoNext_ != 0 ? team0->tir.wearNoNext_ : team0->tir.wearNo_;
     u16 wear1 = team1->tir.wearNoNext_ != 0 ? team1->tir.wearNoNext_ : team1->tir.wearNo_;
-    if (wear0 == wear1) {
+    if (team1->tir.teamNo == EnglishClubRoute::Liverpool && wear0 == EnglishClubRoute::SouthamptonHome &&
+        wear1 == EnglishClubRoute::LiverpoolHome && !IsWirelessBattle()) {
+        team1->tir.homeUniformFlg = 0;
+    } else if (wear0 == wear1) {
         u16 checkWear = team0->tir.wearNoNext_ != 0 ? team0->tir.wearNoNext_ : team0->tir.wearNo_;
         BOOL useHome = (GetUniformInfo(checkWear)->kind != 3) ? TRUE : FALSE;
         if (useHome == FALSE) {

@@ -223,6 +223,13 @@ gmdn_s_png_files = files(
     'gmdn_s00000670.png',
     'gmdn_s00000671.png',
     'gmdn_s00000672.png',
+    'gmdn_s00000673.png',
+    'gmdn_s00000674.png',
+    'gmdn_s00000675.png',
+    'gmdn_s00000676.png',
+    'gmdn_s00000677.png',
+    'gmdn_s00000678.png',
+    'gmdn_s00000679.png',
 )
 
 gmdn_s_pac_files = []

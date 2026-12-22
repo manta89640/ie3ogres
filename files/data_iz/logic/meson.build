@@ -178,6 +178,7 @@ prebuilt_files = [
     'PracticeGame8F.dat',
     'PracticeGame9F.dat',
     'PracticeGame10F.dat',
+    'PracticeGame11F.dat',
     'PracticeGameCursor.dat',
     'premiumcondition.dat',
     'premiumcondition_hurri.dat',

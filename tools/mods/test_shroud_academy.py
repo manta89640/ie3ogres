@@ -24,7 +24,7 @@ def test_route():
         rom.seek(offset)
         assert b'PracticeGame10F.dat' in rom.read(size)
     titles = packed('logic/BattleRouteTitle.dat').read_bytes()
-    assert titles[330] == 10 and titles[363] == 255
+    assert titles[330] == 10 and titles[-33] == 255
     assert titles[331:363].rstrip(b'\0').decode('cp932') == 'シュラウド対戦ルート'
     route = list(NODE.iter_unpack(packed('logic/PracticeGame10F.dat').read_bytes()))
     stock = list(NODE.iter_unpack(packed('logic/PracticeGame0F.dat').read_bytes()))

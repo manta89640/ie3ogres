@@ -1,0 +1,143 @@
+"""Check the English route, its six scout squads and packed assets after make."""
+import re
+import struct
+
+from english_clubs import CLUBS, FIRST_TEAM, FIRST_WEAR, NODE, PRINCIPAL, QUESTION, RAIMON_STUDENT, TITLE
+from english_kits import LABELS, glyph, indexed, source_label
+from great_valley import DATA, ROOT, GameData, ieutil, table
+from great_valley_recruits import SCOUT_EVENT
+from skip_prologue import read_archive, ssd
+from test_great_valley_recruits import archive, packed
+from test_great_valley_uniforms import indices, texture
+from test_shroud_academy import BUILT, check_kit
+
+
+def test_route():
+    with (ROOT / 'build/ie3ogre.jp.nds').open('rb') as rom:
+        rom.seek(0x40)
+        offset, size = struct.unpack('<II', rom.read(8))
+        rom.seek(offset)
+        assert b'PracticeGame11F.dat' in rom.read(size)
+    titles = packed('logic/BattleRouteTitle.dat').read_bytes()
+    assert titles[363:396] == struct.pack('<B32s', 11, TITLE.encode('cp932'))
+    assert titles[396] == 255
+    stock, board = [list(NODE.iter_unpack(packed(f'logic/PracticeGame{i}F.dat').read_bytes())) for i in (1, 11)]
+    assert len(stock) == len(board) == 34 and board[0][9] == 21
+    assert all(n[0] == 65535 for n in board[1:21] + board[28:])
+    results = list(struct.iter_unpack('<9H', packed('logic/PracticeDataF.dat').read_bytes()))
+    games = (BUILT / 'logic/games.dat').read_bytes()
+    bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
+    items = (BUILT / 'logic/item.dat').read_bytes()
+    order = list(struct.iter_unpack('<H', packed('logic/itemsortlist.dat').read_bytes()))
+    schema = table.parse_schema(GameData().doc('clbonus.json')['schema'])
+    assert [level for _, level, _ in CLUBS] == [14, 22, 34, 37, 44, 49]
+    assert CLUBS[5][0] == 'マンシティ'
+    assert board[27][:2] == (2, 27) and board[27][8:13] == (0, 26, -1, -1, -1)
+    assert results[211][:2] == (0, 27)
+    prize, label = struct.unpack('<H22s', board[27][6][-2:]+board[27][7])
+    assert board[27][5] == 0 and prize == 263
+    manual = ieutil.decrypt_dat(items[prize*44:prize*44+44], 44)
+    assert label.rstrip(b'\0') == manual[:29].rstrip(b'\0') == 'プライムレジェンド'.encode('cp932')
+    assert struct.unpack_from('<BH', manual, 29) == (15, 457)
+    for i, (name, level, _) in enumerate(CLUBS):
+        match, slot, bonus, item = 706+i, 21+i, 504+i, 928+i
+        row = board[slot]
+        assert stock[slot][0] == 65535
+        assert row[:2] == (1, slot) and row[5] == FIRST_TEAM+i and row[8] == match
+        assert row[6].rstrip(b'\0').decode('cp932') == name
+        assert row[9:13] == (slot-1 if i else 0, slot+1, -1, -1)
+        assert [r[1] for r in results if r[0] == match] == [slot]
+        assert (struct.unpack_from('<H', games, match*48+4)[0] == 151) == (i in (0, 2, 3))
+        assert struct.unpack_from('<HBB2xH4xH4xH', games, match*48) == (
+            FIRST_TEAM+i, 1, level, 567 if i == 4 else 565, bonus, (1, 4, 1, 1, 1, 37)[i])
+        assert [j for j in range(len(games)//48) if struct.unpack_from('<H', games, j*48+12)[0] == bonus] == [match]
+        reward = table.decode_record(schema, bonuses, bonus*table.record_size(schema))
+        assert reward['dropItems'] == [item, 0, 0] and reward['dropRates'] == [100, 0, 0]
+        record = ieutil.decrypt_dat(items[item*44:item*44+44], 44)
+        assert record[:29].rstrip(b'\0').decode('cp932') == name+'ウェア'
+        assert struct.unpack_from('<B8xH', record, 29) == (21, FIRST_WEAR+4*i)
+        assert order.count((item,)) == 1
+
+
+def test_scouts():
+    game = GameData()
+    events = archive('eve')
+    assert QUESTION.encode('cp932') in archive('evet')[RAIMON_STUDENT]
+    assert any(op.op == 0x30F5 and op.args == [(1, 1)] for op in ssd.parse(events[PRINCIPAL], False))
+    index = packed('logic/usearch.dat').read_bytes()
+    tiers = {struct.unpack_from('<H', index, p+36)[0]: index[p+38] for p in range(0, len(index), 44)}
+    players = {p['unitNo']: p for p in game.load_players()}
+    teams = {t['code']: t for t in game.load_teams()}
+    excluded = {m['unitNo'] for code, t in teams.items() if code < 100 or 338 <= code < 352 or 668 <= code <= 672
+                for m in t['members']}
+    header = (BUILT / 'logic/team.pkh').read_bytes()
+    keys = struct.unpack_from(f"<{struct.unpack_from('<H', header, 22)[0]}I", header, 48)
+    data = (BUILT / 'logic/team.pkb').read_bytes()
+    seen = set()
+    for i, (name, _, roster) in enumerate(CLUBS):
+        code = FIRST_TEAM+i
+        start = keys.index(code)*352
+        assert data[start:start+32].rstrip(b'\0').decode('cp932') == name
+        assert struct.unpack_from('<H4xH6xH', data, start+32) == (code, FIRST_WEAR+4*i, roster[9])
+        assert tuple(struct.unpack_from('<H', data, start+64+j*8)[0] for j in range(16)) == roster
+        assert all(m['levelOffset'] == 0 for m in teams[code]['members'])
+        assert [players[u]['position'] for u in roster] == [1,2,2,2,2,3,3,3,4,4,4,1,2,3,4,4]
+        for unit in roster:
+            assert unit not in excluded and unit not in seen
+            assert tiers[unit] in (201, 251) and SCOUT_EVENT+unit in events
+            seen.add(unit)
+    assert len(seen) == len({players[u]['faceNo'] for u in seen}) == 96
+
+
+def test_liverpool_dakuten():
+    assert CLUBS[3][0] == 'リヴァプール'
+    for kind, x, y, width, height, ink in (
+        ('po_t', 41, 2, 2, 6, 15), ('po_n', 30, 14, 1, 3, 15),
+        ('gmdn_s', 35, 3, 2, 5, 14), ('mgu_td', 46, 3, 1, 3, 15),
+        ('po_s', 134, 10, 1, 3, 15), ('pkup_t', 16, 3, 1, 2, 4),
+    ):
+        label = source_label(kind, FIRST_TEAM+3)
+        for row in range(y-1, y+height+1):
+            strokes = [label.getpixel((col, row)) == ink for col in range(x-1, x+width*2+2)]
+            line = [True] * width if y <= row < y+height else [False] * width
+            assert strokes == [False, *line, False, *line, False], (kind, row)
+
+
+def test_art():
+    for kind in (*LABELS, 'po_e', 'mgu_tu', 'pkup_e'):
+        path = BUILT / 'pic2d/team' / kind
+        assets = dict(read_archive(path.with_suffix('.pkb'), path.with_suffix('.pkh')))
+        for team in range(673, 680):
+            assert assets[team] == (path / f'{kind}{team:08}.pac').read_bytes()
+    for i in range(7):
+        for kind, size in [('po_e', 64), ('mgu_tu', 32)]:
+            icon = source_label(kind, FIRST_TEAM+i)
+            expected = indexed(i, size)
+            assert icon.tobytes() == expected.tobytes() and icon.getpalette() == expected.getpalette()
+        assert source_label('pkup_e', FIRST_TEAM+i).crop((4,4,36,36)).tobytes() == icon.tobytes()
+    for kind in LABELS:
+        for token in set(re.findall('ヴァ|.', ''.join(name for name, _, _ in CLUBS))):
+            tile = glyph(kind, token)
+            points = {(x,y) for x in range(tile.width) for y in range(tile.height) if tile.getpixel((x,y))}
+            assert points and all(any((x+dx,y+dy) in points for dx in (-1,0,1) for dy in (-1,0,1) if dx or dy)
+                                  for x,y in points), (kind, token)
+    for i in range(6):
+        check_kit(55+i, FIRST_WEAR+i*4)
+        for variant in range(1, 5):
+            kit = texture((55+i)*100+variant)
+            stock = texture(2402 if variant%2 == 0 else 2401)
+            for key in ('pants00', 'socks00'):
+                assert indices(kit, key) == indices(stock, key)
+    for prefix in ('pbb', 'psb'):
+        path = BUILT / 'model/char' / prefix
+        models = dict(read_archive(path.with_suffix('.pkb'), path.with_suffix('.pkh')))
+        for code in (0, 1, 4, 5, 100, 102, 200):
+            assert models[600000+code] == (DATA / 'model/char' / prefix / f'{prefix}60{code:04}.nsbmd').read_bytes()
+
+
+if __name__ == '__main__':
+    test_route()
+    test_scouts()
+    test_liverpool_dakuten()
+    test_art()
+    print('English club route, 96 scouts, music, rewards, badges and kits OK')
