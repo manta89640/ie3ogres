@@ -169,9 +169,6 @@ function 1, 4097 {
         at_frame 48 {
             play_se 2, 3 &
         }
-        at_frame 56 {
-            play_se 2, 5 &
-        }
     }
     timeline 0 {
         at_frame 0 {
@@ -185,25 +182,28 @@ function 1, 4097 {
             play_effect_clip 4, "03_ef", 2 &
             op_3048 "03_cm" &
         }
-        at_frame 37 {
+        at_frame 49 {
             op_3077 1 &
         }
-        at_frame 4 {
+        at_frame 2 {
+            play_se 2, 5 &
+        }
+        at_frame 16 {
             play_se 2, 6 &
         }
-        at_frame 19 {
+        at_frame 31 {
             play_se 2, 7 &
         }
-        at_frame 21 {
+        at_frame 33 {
             play_se 2, 4 &
         }
-        at_frame 36 {
+        at_frame 48 {
             play_se 2, 8 &
         }
-        at_frame 38 {
+        at_frame 50 {
             play_se 2, 2 &
         }
-        at_frame 52 {
+        at_frame 64 {
             play_se 2, 7 &
         }
     }

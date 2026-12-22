@@ -46,8 +46,11 @@ def clamp_u(v):
 T_ROAR_1 = 0.22
 T_ROAR_2 = 0.50
 
-T_COIL = 4.40
+T_COIL = 4.20
+T_CROUCH = 4.40
+T_POUNCE = 4.60
 T_TRANSFORM = 4.72
+T_BALL_HIDE = round(T_TRANSFORM * LION_KF) / LION_KF
 T_HIT = 5.02
 T_LAUNCH = 5.12
 T_DF_SLAM = 6 + 8 / VFX_KF
@@ -66,8 +69,8 @@ T_END = 10.00
 CUT_TIMES = [
     ("00", 0.00, 1.90),  # Twin Charge
     ("01", 1.90, 3.30),  # Storm Gallop
-    ("02", 3.30, 4.40),  # Panic
-    ("03", 4.40, 5.60),  # Lightning Transform
+    ("02", 3.30, T_COIL),  # Panic
+    ("03", T_COIL, 5.60),  # Lightning Transform
     ("04", 5.60, 7.10),  # Thunder Launch
     ("05", 7.10, T_END),  # Re-form through landing
 ]
@@ -116,7 +119,7 @@ SOLE_Y = base_raion.SOLE_Y
 FOOTFALLS = base_raion.FOOTFALLS
 
 GALLOP_STRIDES = 10
-GALLOP_FREQ = GALLOP_STRIDES / T_COIL
+GALLOP_FREQ = GALLOP_STRIDES / T_CROUCH
 PHASE_OFF = (0.0, 0.14)
 
 LION_NODES = [
@@ -137,7 +140,7 @@ def _lion_root_kinematics(idx, t):
 
     # Phase 1: Full-speed rotary gallop from frame 0 -> T_COIL
     if t < T_COIL:
-        u = span(t, 0.0, T_COIL)
+        u = span(t, 0.0, T_CROUCH)
         phase = (t * GALLOP_FREQ + p_off) % 1.0
         angle = math.tau * (phase - 0.125)
         dist_u = 0.84 * u + 0.16 * (u ** 1.25)
@@ -161,21 +164,22 @@ def _lion_root_kinematics(idx, t):
             "alpha": 31.0, "scale": 1.0, "flash": roar_fl, "mode": "gallop",
         }
 
-    # Phase 2: Deep coil & blinding flash into lightning transform (T_COIL -> T_TRANSFORM)
+    # Land on the forepaws, gather the hind legs, then spring into the flash.
     if t < T_TRANSFORM:
-        u = span(t, T_COIL, T_TRANSFORM)
-        flash_u = ease_in(span(u, 0.55, 1.0), 1.8)
-        z = lerp(GALLOP_Z_COIL, GALLOP_Z_COIL + 14.0, ease_out(u, 1.5))
-        height = lerp(15.6, 11.4, smooth(u)) + 2.0 * flash_u
-        body_pitch = lerp(6.0, -24.0, smooth(u))
-        spine_flex = lerp(10.0, -28.0, smooth(u))
-        sc = lerp(1.0, 1.18, flash_u)
-        alpha = lerp(31.0, 10.0, ease_in(span(u, 0.78, 1.0), 1.6))
+        crouch = smooth(span(t, T_COIL, T_CROUCH))
+        spring = smooth(span(t, T_CROUCH, T_POUNCE))
+        flight = span(t, T_POUNCE, T_TRANSFORM)
+        z = GALLOP_Z_COIL - 11 + 8 * ease_out(span(t, T_COIL, T_CROUCH))
+        z += 15 * ease_in(span(t, T_CROUCH, T_TRANSFORM), 1.5)
+        height = 16 - 6.5 * crouch + 8 * spring + 1.5 * flight
+        body_pitch = 3 + 9 * crouch - 26 * spring + 8 * flight
+        spine_flex = 10 - 24 * crouch + 30 * spring
         return {
-            "pos": [x_base, height, z], "pitch": body_pitch, "yaw": -6.0 * sgn * smooth(u),
-            "roll": -5.0 * sgn * smooth(u), "flex": spine_flex,
-            "jaw": JAW_CLAMP if idx == 0 else lerp(22.0, 52.0, smooth(u)),
-            "gphase": 0.0, "gw": 0.0, "alpha": alpha, "scale": sc, "flash": 0.5 + 0.5 * flash_u, "mode": "coil",
+            "pos": [x_base, height, z], "pitch": body_pitch, "yaw": -6 * sgn * spring,
+            "roll": sgn * (5 * crouch - 10 * spring), "flex": spine_flex,
+            "jaw": JAW_CLAMP if idx == 0 else 32 - 16 * crouch + 40 * spring,
+            "gphase": 0.0, "gw": 0.0, "alpha": 31 - 21 * flight ** 2,
+            "scale": 1.0 + .12 * flight, "flash": .3 + .7 * spring, "mode": "coil",
         }
 
     # Phase 3: Hidden while transformed into the twin zigzag lightning bolts (T_TRANSFORM -> T_REFORM - 0.04)
@@ -260,10 +264,20 @@ def _paw_goal(idx, t, code, origin, kin):
         return target, pitch
 
     if kin["mode"] == "coil":
-        u = smooth(span(t, T_COIL, T_TRANSFORM))
-        reach = (10.5 if front else -10.5) + side * 0.6
-        plant = [kin["pos"][0] + side * (4.2 if front else 5.8), SOLE_Y, kin["pos"][2] + reach]
-        return plant, -8.0 * u
+        lead = side * (1 - 2 * idx)
+        plant = [LION_X[idx] + side * 6, SOLE_Y, GALLOP_Z_COIL + (8 if front else -13) + lead]
+        if front:
+            land = smooth(span(t, T_COIL, T_CROUCH - .08))
+            lift = smooth(span(t, T_CROUCH, T_POUNCE))
+            reach = smooth(span(t, T_CROUCH + .08, T_TRANSFORM))
+            target = add3(origin, [side * (2 + lift), -8 + 5 * reach + lead, 5 + 7 * reach + lead])
+            airborne = 1 - land + lift
+            return lerp3(plant, target, airborne), 36 * airborne - 44 * reach
+        gather = smooth(span(t, T_COIL, T_CROUCH))
+        push = smooth(span(t, T_CROUCH + .10, T_TRANSFORM))
+        trailing = add3(origin, [side * 1.5, -9, -11 + lead])
+        airborne = 1 - gather + push
+        return lerp3(plant, trailing, airborne), 48 * airborne
 
     contacts = CONTACTS[idx][code]
     for i, (start, end, plant) in enumerate(contacts):
@@ -406,7 +420,7 @@ def lion_at(idx, t):
 # ---------------------------------------------------------------- Ball trajectory
 
 def ball_path(t):
-    if t < T_TRANSFORM:
+    if t < T_BALL_HIDE:
         return lion_at(0, t)["mouth"]
     if t < T_REFORM:
         return [0.0, -96.0, DEFENDER_Z]
@@ -439,7 +453,7 @@ def ball_track():
         elif t >= T_BALL_SETTLE:
             angle += 240.0 * (1.0 - span(t, T_BALL_SETTLE, T_END)) / KF
         spin.append(author.euler([angle % 360.0, 0.0, 0.0]))
-        if T_TRANSFORM <= t < T_REFORM:
+        if T_BALL_HIDE <= t < T_REFORM:
             scale.append([0.01, 0.01, 0.01])
         else:
             sq = max(0.28 * pulse(t, T_BALL_BOUNCE, 0.02, 0.07), 0.12 * pulse(t, T_BALL_SETTLE, 0.02, 0.06))
@@ -867,13 +881,14 @@ def camera_at(cut_nn, t):
     if cut_nn == "03":
         j = add3(kit.shake(t * KF, T_TRANSFORM * KF, 2.4, decay=2.4, length=8),
                  kit.shake(t * KF, T_HIT * KF, 6.5, decay=3.2, length=18))
-        sweep = smooth(span(t, T_COIL, T_HIT + 0.08))
+        sweep = smooth(span(t, T_CROUCH - .06, T_HIT + .08))
         rise = smooth(span(t, T_HIT, c_end))
-        eye = add3([lerp(-16.0, -68.0, sweep), 20.0 + 32 * sweep - 17 * rise,
+        eye = add3([-68.0 * sweep, 20.0 + 32 * sweep - 17 * rise,
                     DEFENDER_Z + lerp(67.0, 33.0, sweep)], j)
         center = defender_center(t)
         follow = smooth(span(t, T_HIT - .16, T_LAUNCH))
-        look = [0, lerp(13, center[1], follow), lerp(DEFENDER_Z - 11, center[2], follow)]
+        leap = pulse(t, T_POUNCE + .08, .28, .24)
+        look = [0, lerp(13 + 9 * leap, center[1], follow), lerp(DEFENDER_Z - 11 + 7 * leap, center[2], follow)]
         return eye, look
 
     # Follow the hip through the flip, then hold the turf in frame.
@@ -1087,7 +1102,7 @@ def build_lion_pac(idx, code):
         a_base = kin["alpha"]
         mane_a = min(28.0, a_base * 0.90 + 2.5 * kin["flash"])
         for nm, (pos, rot, sc) in lk["parts"].items():
-            # The head-on transform hides the hindquarters behind the mane.
+            # Keep the tunnel and HUD within the DS geometry budget in the three-player shot.
             if kin["mode"] == "coil" and nm.startswith(("tail_", "torso_hip", "leg_b", "paw_b", "hock_")):
                 continue
             is_glow = (nm == "mane_outer")
@@ -1173,10 +1188,10 @@ def lightning_and_bolts_effect():
         return [Part(f"{prefix}{i}", tex, twin_bolt(length, width, i), poly_id + i,
                      scroll_v=scroll, frames=NF, repeat=(False, True)) for i, tex in enumerate(textures)]
 
-    bolt_g0, bolt_g1 = pair("bolt_g", 90, 12, 30, -8)
-    bolt_h0, bolt_h1 = pair("bolt_h", 90, 19, 32, -6, True)
-    bolt_s0, bolt_s1 = pair("bolt_s", 125, 13, 34, -9)
-    bolt_sh0, bolt_sh1 = pair("bolt_sh", 125, 21, 36, -7, True)
+    bolt_g0, bolt_g1 = pair("bolt_g", 90, 22, 30, -8)
+    bolt_h0, bolt_h1 = pair("bolt_h", 90, 28, 32, -6, True)
+    bolt_s0, bolt_s1 = pair("bolt_s", 125, 24, 34, -9)
+    bolt_sh0, bolt_sh1 = pair("bolt_sh", 125, 31, 36, -7, True)
 
     br0 = Part("br_0", "elec_bolt_a",  bridge_arc_mesh(4.6, 0.7, (0.86, 0.99, 1.0)), 38, frames=NF)
     br1 = Part("br_1", "elec_bolt_b",  bridge_arc_mesh(4.2, 3.1, (1.0, 0.96, 0.62)), 39, frames=NF)
@@ -1204,7 +1219,7 @@ def lightning_and_bolts_effect():
                   frames=NF, repeat=(True, True))
     for f in range(round(CUT_MAP["04"][0] * VFX_KF) + 1):
         t = f / VFX_KF
-        z = min(DEFENDER_Z, GALLOP_Z0 + (GALLOP_Z_COIL - GALLOP_Z0) * t / T_COIL)
+        z = min(DEFENDER_Z, GALLOP_Z0 + (GALLOP_Z_COIL - GALLOP_Z0) * t / T_CROUCH)
         tunnel.show(f, [0, 18, z], kit.IDENTITY, 1, 31, max_alpha=31)
 
     # Alternating discharges run from each mane back over the flank.
@@ -1257,7 +1272,7 @@ def lightning_and_bolts_effect():
         if T_TRANSFORM - .14 <= t <= T_TRANSFORM + .14:
             env = pulse(t, T_TRANSFORM, .14, .14)
             for idx, fl in enumerate((tr_fl0, tr_fl1)):
-                pos = [LION_X[idx], 13.0, GALLOP_Z_COIL + 12.0]
+                pos = [LION_X[idx], 19.0, GALLOP_Z_COIL + 12.0]
                 fl.billboard(f, pos, eye, lerp(2.0, 5.0, env), 28 * env, f * 24 * (1 - 2 * idx))
 
         def discharge(pair, pos, direction, length, alpha):
@@ -1273,7 +1288,7 @@ def lightning_and_bolts_effect():
             length = .56 * approach + .44 * ease_out(exit_u, 2)
             for idx, pair in enumerate(((bolt_g0, bolt_h0), (bolt_g1, bolt_h1))):
                 x = lerp(14.5, 9.0, smooth(approach)) * (1 - 2 * idx)
-                pos = [x, 13.5, GALLOP_Z_COIL - 17 * approach + 30 * exit_u]
+                pos = [x, lerp(19, 13.5, approach), GALLOP_Z_COIL - 17 * approach + 30 * exit_u]
                 discharge(pair, pos, [0, 0, 1], length, 1 - smooth(exit_u))
 
         for idx, pair in enumerate(((bolt_s0, bolt_sh0), (bolt_s1, bolt_sh1))):
@@ -1607,9 +1622,9 @@ CUES = [
     ("02", 3.55,       "snap"),
     ("02", 3.84,       "zap"),
     ("02", 4.10,       "paw"),
-    ("02", 4.24,       "snap"),
 
-    # Cut 03: Lightning Transform — transform flash + parallel bolt streak + MASSIVE impact boom!
+    # Cut 03: Lightning Transform
+    ("03", 4.24,       "snap"),
     ("03", 4.46,       "surge"),
     ("03", T_TRANSFORM,"streak"),
     ("03", T_TRANSFORM + 0.03, "zap"),
