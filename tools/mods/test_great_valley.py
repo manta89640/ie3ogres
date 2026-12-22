@@ -71,6 +71,27 @@ def check_scripts(players):
     assert grants == 13
 
 
+def check_sprite_crests(body, code, keeper):
+    header, tiles = struct.unpack_from('<I4xI', body, 4)
+    cells, = struct.unpack_from('<I', body, header+4)
+    badge = (6, 4) if keeper else (12, 11)
+    frames = list(range(40))
+    if code % 100 == 50:
+        frames.extend(range(40, 50))
+    else:
+        frames.extend((53, 54))
+    for frame in frames:
+        cell, = struct.unpack_from('<I', body, header+cells+4+frame*4)
+        width_shift, height_shift, offset = struct.unpack_from('<HHI', body, header+cell+20)
+        width, height = 8 << width_shift, 8 << height_shift
+        start = tiles + offset
+        data = body[start:start + width*height//2]
+        pixels = [color for pair in data for color in (pair & 15, pair >> 4)]
+        crests = sum(pair == badge for pair in zip(pixels, pixels[width:]))
+        visible = frame < 12 or 20 <= frame < 32 or 40 <= frame < 46 or frame == 53
+        assert crests == int(visible), (code, frame, crests)
+
+
 def check_sprites(game):
     def archive(name):
         path = DATA / 'spr/char' / name
@@ -115,6 +136,7 @@ def check_sprites(game):
                 assert edited[:offset] == stock[:offset] and edited[end:] == stock[end:], code
                 assert edited != stock, code
                 assert silhouette(edited[offset:end]) == silhouette(stock[offset:end]), code
+                check_sprite_crests(edited, code, row['type'] == 2)
 
 
 def check_build(game):
