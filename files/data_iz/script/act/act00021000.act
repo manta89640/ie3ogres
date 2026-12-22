@@ -182,31 +182,46 @@ function 15, 4097 {
         fade_out 1
         op_304a 120020
         load_se_bank 2, "3D_9730"
-        set &L4, 22
-        set &L5, 19
-        set &L6, 5
-        set &L7, 14
-        set &L8, 21
+        set &L4, 15
+        set &L5, 18
+        set &L6, 19
+        set &L7, 20
+        set &L8, 7
+        set &L9, 5
+        set &L10, 8
+        set &L11, 17
+        set &L12, 21
+        set &L13, 23
         break 2
         case 2, 496
         fade_out 1
         op_304a 120021
         load_se_bank 2, "3D_9690"
-        set &L4, 10
-        set &L5, 12
-        set &L6, 13
-        set &L7, 7
-        set &L8, 14
+        set &L4, 7
+        set &L5, 11
+        set &L6, 12
+        set &L7, 13
+        set &L8, 10
+        set &L9, 6
+        set &L10, 5
+        set &L11, 13
+        set &L12, 14
+        set &L13, 7
         break 2
         case 2, 487
         fade_out 1
         op_304a 120022
         load_se_bank 2, "3D_9780"
-        set &L4, 9
-        set &L5, 7
-        set &L6, 3
-        set &L7, 4
-        set &L8, 8
+        set &L4, 6
+        set &L5, 1
+        set &L6, 7
+        set &L7, 2
+        set &L8, 4
+        set &L9, 5
+        set &L10, 2
+        set &L11, 6
+        set &L12, 8
+        set &L13, 2
         break 2
     }
     if ne(L4, 0) {
@@ -238,19 +253,34 @@ function 15, 4097 {
                 op_3048 "00_cm" &
                 play_se 2, L4 &
             }
-            at_frame 30 {
+            at_frame 12 {
                 play_se 2, L5 &
             }
-            at_frame 41 {
+            at_frame 19 {
                 play_se 2, L6 &
             }
-            at_frame 78 {
+            at_frame 24 {
                 play_se 2, L7 &
             }
-            at_frame 131 {
+            at_frame 32 {
                 play_se 2, L8 &
             }
-            at_frame 152 {
+            at_frame 57 {
+                play_se 2, L9 &
+            }
+            at_frame 75 {
+                play_se 2, L10 &
+            }
+            at_frame 88 {
+                play_se 2, L11 &
+            }
+            at_frame 104 {
+                play_se 2, L12 &
+            }
+            at_frame 109 {
+                play_se 2, L13 &
+            }
+            at_frame 120 {
                 fade_out 1
             }
         }

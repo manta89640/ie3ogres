@@ -5,20 +5,23 @@ from math import cos, dist, pi, sin, tau
 
 import hissatsu_kit as kit
 import kaen_ippitsu_art as fire
-import raion
 import raion_art as lightning
+import raiou_inferno as raiou
 import raiou_inferno_art as inferno
+import tempest_break
 import tempest_break_art as storm
+import zeal_beyond
 import zeal_beyond_art as zeal
 from actscript.store import Store
 from crown_head_art import save
+from effects import nsbta
 from hissatsu_kit import (DATA, add3, billboard, ease_out, lerp3, pulse, scale3,
                           smooth, span, sub3, unit)
 from kaen_ippitsu import Track
 from nitro import author
 from nitro.author import euler, mul3
 
-NET = 27
+NET = 11
 HIT = NET + 5
 END = HIT + 59
 FRAMES = range(END + 1)
@@ -30,7 +33,10 @@ class Goal:
     code: int
     net: int
     bank: str
-    cues: tuple
+    sounds: tuple
+
+    def cue_ids(self, names):
+        return [self.sounds.index(name)+1 for name in names]
 
     @property
     def variant(self):
@@ -51,10 +57,37 @@ class Goal:
         return kit.clip_table([(name + suffix, a, b) for name, a, b in cuts], .5)
 
 
-ZEAL = Goal(492, 120010, 3, "3D_9730", (22, 15, 21, 10))
-TEMPEST = Goal(496, 120011, 2, "3D_9690", (10, 11, 6, 7))
-INFERNO = Goal(487, 120012, 4, "3D_9780", (9, 2, 8, 5))
+ZEAL = Goal(492, 120010, 3, zeal_beyond.BANK, tuple(sound[0] for sound in zeal_beyond.SOUNDS))
+TEMPEST = Goal(496, 120011, 2, tempest_break.BANK, tuple(sound[0] for sound in tempest_break.SOUNDS))
+INFERNO = Goal(487, 120012, 4, inferno.SOUND_BANK, tuple(inferno.SOUND_INDEX))
 GOALS = (ZEAL, TEMPEST, INFERNO)
+
+# Rows are display ticks followed by one cue per move in GOALS order.
+NET_CUES = [
+    (0, "pass", "sweep", "shot_roar"),
+    (NET*2-10, "whip", "whip", "fire_ignite"),
+    (NET*2-1, "kick", "hit", "kick_smash"),
+    (HIT*2-2, "break", "turn", "thunder_crack"),
+    (HIT*2+6, "strain", "strain", "elec_surge"),
+    (HIT*2+29, "torrent", "rush", "shot_roar"),
+    (HIT*2+35, "cross", "thunder", "thunder_crack"),
+    (HIT*2+59, "rush", "whip", "fire_ignite"),
+    (HIT*2+79, "final", "break", "elec_shock"),
+    (HIT*2+86, "flight", "sweep", "thunder_crack"),
+]
+
+
+def cue_assignments(goal, cues):
+    names = [row[1+GOALS.index(goal)] for row in cues]
+    return [f"        set &L{i}, {cue}" for i, cue in enumerate(goal.cue_ids(names), 4)]
+
+
+def sound_events(cues, events=()):
+    lines = []
+    sounds = [(tick, f"play_se 2, L{i} &") for i, (tick, *_) in enumerate(cues, 4) if tick]
+    for tick, event in sorted([*sounds, *events]):
+        lines.extend([f"            at_frame {tick} {{", f"                {event}", "            }"])
+    return "\n".join(lines)
 
 
 def net_frame(f):
@@ -73,7 +106,7 @@ def ball_path(goal):
             positions.append(lerp3(recoil[i], recoil[min(i+1, 20)], index-i))
             continue
         u = (NET-f)/NET
-        depth = (NET-f)*(5.25-1.25*u)
+        depth = (NET-f)*(13-3*u)
         if goal == ZEAL:
             offset = [-.105*depth, .067*depth, -depth]
         elif goal == TEMPEST:
@@ -87,7 +120,7 @@ def ball_path(goal):
 
 def camera(goal, positions, f):
     b = positions[f]
-    u = smooth(span(f, 2, NET))
+    u = smooth(span(f, 0, NET))
     v = ease_out(span(f, NET, HIT+3), 2)
     w = smooth(span(f, HIT+1, END))
     if goal == ZEAL:
@@ -98,9 +131,11 @@ def camera(goal, positions, f):
         start, swing, pull, finish = [7, -13, 24], [33, 9, -8], [32, 11, 7], [22, 5, 9]
     offset = lerp3(lerp3(start, swing, u), lerp3(pull, finish, w), v)
     anchor = lerp3(b, positions[NET+1], .25*pulse(f, HIT, 4, 11))
-    eye = add3(anchor, offset)
+    recoil = pulse(f, NET+1, 2, 5)
+    eye = add3(anchor, scale3(offset, 1+.22*recoil))
     look = add3(anchor, [0, 0, -2 + 8*u - 9*v + w])
-    return eye, add3(look, kit.shake(f, HIT, 2.1, 3.3, 12))
+    shock = add3(kit.shake(f, NET, 3, 2.1), kit.shake(f, HIT, 2.1, 3.3, 12))
+    return eye, add3(look, shock)
 
 
 def roll(goal, f):
@@ -120,10 +155,10 @@ def motion(goal, positions):
     spins, squash = [], []
     angle = 0
     for f in FRAMES:
-        angle += 58 - 34*ease_out(span(f, HIT, END), 1.7)
+        angle += 58 + 27*(1-smooth(span(f, NET, HIT))) - 34*ease_out(span(f, HIT, END), 1.7)
         spins.append(euler([angle, angle*.43 if goal == TEMPEST else angle*.11, 0]))
         crush = pulse(f, HIT, 2, 5) + .24*pulse(f, HIT+18, 6, 13)
-        squash.append([1+.2*crush, 1+.2*crush, 1-.34*crush+.4*pulse(f, NET, 10, 3)])
+        squash.append([1+.2*crush, 1+.2*crush, 1-.42*crush+.67*pulse(f, NET-1, 7, 3)])
     tracks["waist"]["r"] = spins
     tracks["add"]["s"] = squash
     data = author.build_nsbca("goal", len(FRAMES), list(tracks.values()))
@@ -340,8 +375,8 @@ def red_shift(fx):
     coils = [fx.part(f"coil{i}", trail_texture(zeal.texture("current")), storm.swirl(1.3, .38, 6)) for i in range(2)]
     pressure(fx, zeal.texture("pulse"), [zeal.texture("current"), zeal.texture("point")])
     for f, b, eye, axis, run, hit in fx.frames():
-        back = sub3(b, scale3(axis, 46))
-        tail.show(f, lerp3(b, back, .5*run), kit.ribbon(back, b, eye), [4+6*run, 23*run, 1], 30*run)
+        back = sub3(b, scale3(axis, 68))
+        tail.show(f, lerp3(b, back, .5*run), kit.ribbon(back, b, eye), [4+6*run, 34*run, 1], 30*run)
         for i, tr in enumerate(coils):
             rot = mul3(euler([0, 0, 19*f+180*i]), kit.aim(axis))
             tr.show(f, b, rot, [6*run, 6*run, 8*run], 29*run)
@@ -374,7 +409,7 @@ def vortex(fx):
         for i, tr in enumerate(bands):
             radius = 2+10*run
             tr.show(f, b, mul3(euler([0, 0, twist+120*i]), kit.aim(axis)),
-                    [radius, radius, 11*run+.35], 30)
+                    [radius, radius, 15*run+.35], 30)
         bolts.show(f, b, rot, [.7*run, .7*run, .85*run], (18+12*cos(f*2))*run)
 
 
@@ -386,25 +421,42 @@ def inferno_textures():
 
 class InfernoFlight:
     def __init__(self, fx, paint):
+        kick = f"effect3d/eff/eff{raiou.ACT}03.pac"
+        nodes = kit.api.model_json(kick+"/01.nsbmd")["nodes"]
+        motion = kit.api.motion_json(kick+"/03.nsbca")["anims"][0]["joints"]
+        ball = kit.api.motion_json(f"model/pac/bal_pac/bal{raiou.ACT}01.pac/02.nsbca")
+        scale = next(j["s"][-1][0] for j in ball["anims"][0]["joints"] if j["s"])
+        sizes = {n["name"]: scale3(j["s"][-1], 1/scale)
+                 for n, j in zip(nodes, motion, strict=True) if j["s"]}
+        self.width, _, self.length = sizes["shot_trail"]
+        self.diameter = 32*sizes["shot_head"][0]
         self.trail = fx.part("shot_trail", paint["ri_brush"], inferno.shot_trail())
-        self.embers = fx.part("embers", paint["ri_embers"], inferno.flame_edges())
-        self.head = fx.part("shot_head", paint["ri_head"], raion.square(32))
+        self.trail.max_alpha = 31
+        self.waves = [fx.part(f"bow{i}", paint["ri_bow"], inferno.bow_wave()) for i in range(2)]
         self.bolts = [fx.part(f"bolt{i}", paint[tex], inferno.shot_bolt(side))
                       for i, (tex, side) in enumerate((("ri_edge_a", -1), ("ri_edge_b", 1)))]
-        fx.scroll = {"shot_trail": (True, -5.4/30), "embers": (False, -1.15/30),
-                     "bolt0": (False, -1.63/30), "bolt1": (False, -1.94/30)}
-        self.waves = [fx.part(f"bow{i}", paint["ri_bow"], inferno.bow_wave()) for i in range(2)]
+        self.embers = fx.part("embers", paint["ri_embers"], inferno.flame_edges())
+        self.head = fx.part("shot_head", paint["ri_head"], inferno.shot_head())
+        scroll = nsbta.decode((DATA/kick/"05.nsbta").read_bytes())["anims"][0]
+        for mat in scroll["materials"]:
+            name = mat["name"]
+            if name in sizes and any(track.name == name for track, _, _ in fx.parts):
+                keys = mat["transT"]["data"]
+                fx.scroll[name] = (name == "shot_trail", (keys[-1]-keys[-21])/(20*4096))
 
-    def show(self, f, b, eye, axis, length, width, diameter):
-        t = f/30
+    def show(self, f, b, eye, axis, run, spread, flare):
+        length = 100*self.length*run
+        width = self.width*spread
+        t = raiou.T_END-raiou.T_BURST+f/30
         frame = kit.aim(axis, up=sub3(eye, b))
         for part in (self.trail, self.embers, *self.bolts):
-            part.show(f, b, frame, [width, width, length/100], 30)
+            part.show(f, b, frame, [width, width, length/100], 31)
+        size = width/1.36
         for i, wave in enumerate(self.waves):
             age = (t*1.25+.5*i) % 1
-            origin = add3(b, scale3(axis, width*7-length*.52*age**2))
-            wave.show(f, origin, frame, width*(19+36*ease_out(age,2)), 21*sin(pi*age)**.75)
-        self.head.show(f, b, billboard(b, eye, t*285), diameter/32, 30)
+            origin = add3(b, scale3(axis, size*10-length*.52*age**2))
+            wave.show(f, origin, frame, size*(21+38*ease_out(age,2)), 21*sin(pi*age)**.75)
+        self.head.show(f, b, billboard(b, eye, up=axis), self.diameter*flare/32, 31)
 
 
 def wildfire(fx):
@@ -412,8 +464,8 @@ def wildfire(fx):
     flight = InfernoFlight(fx, paint)
     pressure(fx, paint["elec_ring"], [paint["ki_ember"], paint["ri_arc_b"], paint["ri_arc_a"]])
     for f, b, eye, axis, run, _ in fx.frames():
-        diameter = 6+12*(1-smooth(span(f, NET-4, HIT-1)))
-        flight.show(f, b, eye, axis, 71*run, .43*run, diameter)
+        squeeze = smooth(span(f, NET-4, HIT))
+        flight.show(f, b, eye, axis, run*(1-.39*squeeze), run*(1-.36*squeeze), 1-.68*squeeze)
 
 
 def special_goals():
@@ -421,7 +473,7 @@ def special_goals():
     for g in GOALS:
         cases.extend([f"        case 2, {g.command}", "        fade_out 1", f"        op_304a {g.code}",
                       f'        load_se_bank 2, "{g.bank}"', f"        set &L3, {g.net}"])
-        cases.extend(f"        set &L{i}, {cue}" for i, cue in enumerate(g.cues, 4))
+        cases.extend(cue_assignments(g, NET_CUES))
         cases.append("        break 2")
     return """    set &L3, 0
     switch op_400b() {
@@ -449,19 +501,7 @@ def special_goals():
                 op_3048 "00_cm" &
                 play_se 2, L4 &
             }}
-            at_frame {NET*2-14} {{
-                play_se 2, L5 &
-            }}
-            at_frame {NET*2} {{
-                op_3043 16, "goal00" &
-            }}
-            at_frame {HIT*2-3} {{
-                play_se 2, L6 &
-            }}
-            at_frame {HIT*2+8} {{
-                play_se 2, L7 &
-                stop_bgm 0, 0, 1500 &
-            }}
+{sound_events(NET_CUES, [(NET*2, 'op_3043 16, "goal00" &'), (HIT*2+8, "stop_bgm 0, 0, 1500 &")])}
             at_frame {END*2-10} {{
                 fade_out 1
             }}

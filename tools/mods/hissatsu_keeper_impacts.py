@@ -8,7 +8,8 @@ import tempest_break_art as storm
 import zeal_beyond_art as zeal
 from actscript.store import Store
 from crown_head_art import save
-from hissatsu_goals import GOALS, ZEAL, TEMPEST, INFERNO, InfernoFlight, inferno_textures, tapered_tail, trail_texture
+from hissatsu_goals import (GOALS, ZEAL, TEMPEST, INFERNO, InfernoFlight, cue_assignments,
+                            inferno_textures, sound_events, tapered_tail, trail_texture)
 from hissatsu_kit import (DATA, add3, billboard, ease_out, lerp, lerp3, pulse, scale3,
                           shake, smooth, span)
 from kaen_ippitsu import Track
@@ -16,16 +17,27 @@ from kaen_ippitsu_art import billboard_quad
 from nitro import author
 from nitro.author import euler, mul3
 
-CONTACT, BREAK, END = 16, 67, 82
+CONTACT, BREAK, END = 10, 53, 65
 FRAMES = range(END+1)
 CUTS = [("00", 0, END)]
-CUES = {ZEAL: (22, 19, 5, 14, 21), TEMPEST: (10, 12, 13, 7, 14), INFERNO: (9, 7, 3, 4, 8)}
+CUES = [
+    (0, "rush", "sweep", "leap_whoosh"),
+    (CONTACT*2-8, "whip", "whip", "cmd_snap"),
+    (CONTACT*2-1, "kick", "hit", "kick_smash"),
+    (CONTACT*2+4, "strain", "strain", "thunder_crack"),
+    (CONTACT*2+12, "snarl", "gale", "elec_surge"),
+    (CONTACT*2+37, "heart", "thunder", "fire_ignite"),
+    (CONTACT*2+55, "surge", "turn", "thunder_crack"),
+    (BREAK*2-18, "draw", "strain", "leap_whoosh"),
+    (BREAK*2-2, "break", "break", "elec_shock"),
+    (BREAK*2+3, "pass", "sweep", "thunder_crack"),
+]
 
 
 def source_frame(goal, f):
     # Follow the chain keeper's gloves through contact, then vary the timing of the slide.
     beats = {ZEAL: (15, 21, 33), TEMPEST: (19, 28, 38), INFERNO: (21, 24, 40)}[goal]
-    times = [(0, 2), (CONTACT, 13), (27, beats[0]), (41, beats[1]), (54, beats[2]), (BREAK, 46), (END, 55)]
+    times = [(0, 2), (CONTACT, 13), (19, beats[0]), (31, beats[1]), (42, beats[2]), (BREAK, 46), (END, 55)]
     for (a,x), (b,y) in zip(times, times[1:]):
         if a <= f <= b:
             return lerp(x, y, span(f, a, b))
@@ -44,10 +56,10 @@ def displacement(goal, f):
     push = smooth(span(f, CONTACT+2, BREAK))
     launch = ease_out(span(f, BREAK, END), 2)
     if goal == ZEAL:
-        return [0, 0, -3*pulse(f, 44, 6, 9)]
+        return [0, 0, -3*pulse(f, 33, 6, 9)]
     if goal == TEMPEST:
         return [5*sin(2*pi*push)*push, 6*push, 0]
-    return [-4*push, 1.6*pulse(f, 26, 7, 9)+3*launch, -3*pulse(f, 48, 4, 7)]
+    return [-4*push, 1.6*pulse(f, 19, 7, 9)+3*launch, -3*pulse(f, 36, 4, 7)]
 
 
 def spin(goal, f):
@@ -73,9 +85,10 @@ def camera(goal, f, ball):
     if f > BREAK:
         anchor = lerp3(add3([0,12,-489], displacement(goal,BREAK)), [0,19,-539], exit_shot)
     angle = lerp3(lerp3(start,close,struggle),pull,exit_shot)
+    angle = scale3(angle, 1+.17*pulse(f, CONTACT+1, 2, 5))
     if goal == TEMPEST:
         angle[2] -= 20*sin(pi*struggle)
-    shock = add3(shake(f, CONTACT, 2, 3), shake(f, BREAK, 3.5, 4))
+    shock = add3(shake(f, CONTACT, 3.1, 2.6), shake(f, BREAK, 3.5, 4))
     return add3(anchor,angle), add3(anchor,shock)
 
 
@@ -97,7 +110,7 @@ class KeeperImpact:
                 u = span(f, BREAK, END)
                 x = 8 if goal==TEMPEST else -8
                 height = {ZEAL: 14, TEMPEST: 24, INFERNO: 6}[goal]
-                self.path[f] = lerp3(self.path[BREAK], [x, height, -564], u)
+                self.path[f] = lerp3(self.path[BREAK], [x, height, -638], u)
 
     @staticmethod
     def clips(suffix, cuts=CUTS):
@@ -169,8 +182,8 @@ class KeeperImpact:
             force = sin(.52*f)**2
             length = 62-31*resist+4*force-13*smooth(span(f, BREAK, BREAK+8))
             if self.goal == INFERNO:
-                width = .46-.19*resist+.07*beat+.03*force
-                inferno.show(f, b, eye, flight, 1.25*length, width, 16+3*beat-3*resist)
+                spread = 1-.5*resist+.08*beat+.035*force
+                inferno.show(f, b, eye, flight, 1-.57*resist, spread, 1-.41*resist+.1*beat)
             else:
                 behind = kit.sub3(b, scale3(flight, length))
                 beam.show(f, lerp3(b,behind,.5), kit.ribbon(behind,b,eye), [8+4*beat, length*.5, 1], 28)
@@ -180,10 +193,10 @@ class KeeperImpact:
                     tr.show(f,b,mul3(euler([0,0,19*f+360*i/len(curls)]),direction),[radius,radius,length*.22],29)
             palm = add3(self.path[min(f, BREAK)], [0,0,-2.6])
             press.show(f,palm,euler([0,0,f*11]), 6+1.4*force+4*beat, 29*resist)
-            for start,tr in zip((CONTACT,40,BREAK), waves):
+            for start,tr in zip((CONTACT,31,BREAK), waves):
                 u = span(f, start, start+13)
                 tr.show(f,palm,euler([10,15,f*5]),4+19*ease_out(u,2),30*sin(pi*u)**.6)
-            center = self.path[CONTACT if f < 40 else BREAK]
+            center = self.path[CONTACT if f < 31 else BREAK]
             blast.show(f,center,billboard(center,eye,2*f),6+22*beat,30*beat)
             u = span(f,BREAK-1,END)
             spray.show(f,center,billboard(center,eye), 4+30*ease_out(u), 30*sin(pi*u)**.45)
@@ -205,7 +218,7 @@ def special_impacts(basic_save=False):
     for goal in GOALS:
         cases.extend([f"        case 2, {goal.command}", "        fade_out 1", f"        op_304a {goal.code+10}",
                       f'        load_se_bank 2, "{goal.bank}"'])
-        cases.extend(f"        set &L{i}, {cue}" for i,cue in enumerate(CUES[goal], 4))
+        cases.extend(cue_assignments(goal, CUES))
         cases.append("        break 2")
     return setup + f"""    set &L4, 0
     switch {selector} {{
@@ -240,19 +253,8 @@ def special_impacts(basic_save=False):
                 op_3048 "00_cm" &
                 play_se 2, L4 &
             }}
-            at_frame {CONTACT*2-2} {{
-                play_se 2, L5 &
-            }}
-            at_frame {CONTACT*2+9} {{
-                play_se 2, L6 &
-            }}
-            at_frame 78 {{
-                play_se 2, L7 &
-            }}
-            at_frame {BREAK*2-3} {{
-                play_se 2, L8 &
-            }}
-            at_frame {END*2-12} {{
+{sound_events(CUES)}
+            at_frame {END*2-10} {{
                 fade_out 1
             }}
         }}

@@ -3,7 +3,7 @@
 import hissatsu_goals as goals
 import hissatsu_keeper_impacts as keeper
 import hissatsu_kit as kit
-from effects import nsbma
+from effects import nsbma, nsbta
 
 
 def effect_path(code):
@@ -12,6 +12,47 @@ def effect_path(code):
 
 def materials(path):
     return nsbma.decode((kit.DATA / path / "04.nsbma").read_bytes())["anims"][0]["materials"]
+
+
+def test_impact_timing():
+    for goal in goals.GOALS:
+        path = goals.ball_path(goal)
+        assert goals.NET*2 <= 24 and path[goals.NET][2]-path[0][2] > 100
+        keeper_path = keeper.KeeperImpact(goal).path
+        assert keeper.CONTACT*2 <= 22 and keeper_path[0][2]-keeper_path[keeper.CONTACT][2] > 145
+        assert keeper_path[keeper.BREAK][2]-keeper_path[keeper.BREAK+3][2] > 30
+    for cues, end in [(goals.NET_CUES, goals.END), (keeper.CUES, keeper.END)]:
+        ticks = [row[0] for row in cues] + [end*2-10]
+        assert ticks[0] == 0 and all(0 < b-a <= 25 for a, b in zip(ticks, ticks[1:]))
+        assert all(len(row) == len(goals.GOALS)+1 for row in cues)
+        assert len(cues) <= 12
+
+
+def test_inferno_flight():
+    def parts(path):
+        model = kit.api.model_json(path+"/01.nsbmd")
+        meshes = {m["name"]: mesh for m, mesh in zip(materials(path), model["meshes"], strict=True)}
+        scroll = nsbta.decode((kit.DATA / path / "05.nsbta").read_bytes())["anims"][0]
+        rates = {m["name"]: m["transT"]["data"][-1]-m["transT"]["data"][-21] for m in scroll["materials"]}
+        textures = kit.api.texture_sources([path+"/01.nsbmd"])
+        art = {}
+        for material in model["materials"]:
+            tex = material["texture"]
+            if tex:
+                name = tex["name"]
+                art[material["name"]] = kit.api.nsbtx.decode(textures[name][1], name, tex["palette"])
+        return meshes, rates, art
+
+    kick, speeds, art = parts(f"effect3d/eff/eff{goals.raiou.ACT}03.pac")
+    for code in (goals.INFERNO.code, goals.INFERNO.code+10):
+        meshes, rates, images = parts(effect_path(code))
+        for name in ("shot_trail", "shot_head", "embers", "bolt0", "bolt1", "bow0", "bow1"):
+            assert meshes[name]["uvs"] == kick[name]["uvs"], name
+            assert images[name] == art[name], name
+            for a, b in zip(meshes[name]["positions"], kick[name]["positions"], strict=True):
+                assert abs(a-b*goals.raiou.EFFECT_SCALE) < .01, name
+            if name in speeds:
+                assert abs(rates[name]-speeds[name]) <= 1, name
 
 
 def test_trails():
@@ -43,8 +84,6 @@ def test_trails():
             else:
                 beam = "shot_trail" if goal == goals.INFERNO else "beam"
                 assert all(opacity[beam][keeper.CONTACT:keeper.END+1]), code
-            if goal == goals.INFERNO:
-                assert {"ri_brush", "ri_embers", "ri_head", "ri_bow", "ri_edge_a", "ri_edge_b"} <= textures.keys()
 
 
 def visible_poses(joint, alpha):
@@ -85,5 +124,7 @@ def test_net_clearance():
 
 
 if __name__ == "__main__":
+    test_impact_timing()
+    test_inferno_flight()
     test_trails()
     test_net_clearance()
