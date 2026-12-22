@@ -8,8 +8,8 @@ import tempest_break_art as storm
 import zeal_beyond_art as zeal
 from actscript.store import Store
 from crown_head_art import save
-from hissatsu_goals import (GOALS, ZEAL, TEMPEST, INFERNO, InfernoFlight, cue_assignments,
-                            inferno_textures, sound_events, tapered_tail, trail_texture)
+from hissatsu_goals import (GOALS, ZEAL, TEMPEST, INFERNO, InfernoFlight, ZealHead, impact_timelines,
+                            inferno_textures, tapered_tail, trail_texture)
 from hissatsu_kit import (DATA, add3, billboard, ease_out, lerp, lerp3, pulse, scale3,
                           shake, smooth, span)
 from kaen_ippitsu import Track
@@ -21,18 +21,18 @@ CONTACT, BREAK, END = 10, 53, 65
 FIELD_OFFSET = {ZEAL: 72, TEMPEST: 72, INFERNO: 0}
 FRAMES = range(END+1)
 CUTS = [("00", 0, END)]
-CUES = [
-    (0, "rush", "sweep", "leap_whoosh"),
-    (CONTACT*2-8, "whip", "whip", "cmd_snap"),
-    (CONTACT*2-1, "kick", "hit", "kick_smash"),
-    (CONTACT*2+4, "strain", "strain", "thunder_crack"),
-    (CONTACT*2+12, "snarl", "gale", "elec_surge"),
-    (CONTACT*2+37, "heart", "thunder", "fire_ignite"),
-    (CONTACT*2+55, "surge", "turn", "thunder_crack"),
-    (BREAK*2-18, "draw", "strain", "leap_whoosh"),
-    (BREAK*2-2, "break", "break", "elec_shock"),
-    (BREAK*2+3, "pass", "sweep", "thunder_crack"),
-]
+CUES = {
+    ZEAL: [(0,"rush"), (8,"whip"), (CONTACT*2-1,"kick"), (26,"strain"),
+           (34,"heart"), (43,"snarl"), (60,"heart"), (73,"surge"),
+           (87,"heart"), (97,"draw"), (BREAK*2,"break"), (113,"flight")],
+    TEMPEST: [(0,"sweep"), (14,"swing"), (CONTACT*2,"hit"), (23,"gale"),
+              (42,"turn"), (61,"volley"), (75,"draft"), (88,"sweep"),
+              (100,"whip"), (BREAK*2,"break"), (112,"rush")],
+    INFERNO: [(0,"fire_ignite"), (11,"cmd_snap"), (CONTACT*2,"kick_smash"),
+              (25,"lion_roar"), (40,"elec_surge"), (58,"thunder_crack"),
+              (65,"fire_ignite"), (84,"elec_surge"), (98,"thunder_crack"),
+              (BREAK*2,"elec_shock"), (111,"shot_roar")],
+}
 
 
 def source_frame(goal, f):
@@ -154,10 +154,11 @@ class KeeperImpact:
 
     def effects(self):
         if self.goal == ZEAL:
-            core, trail, ring, sparks = [zeal.texture(name) for name in ("blaze", "jet", "pulse", "point")]
+            head = ZealHead(self)
+            trail, ring, sparks = [zeal.texture(name) for name in ("jet", "pulse", "point")]
             bands = [zeal.texture("current"), zeal.texture("flow")]
         elif self.goal == TEMPEST:
-            core = storm.texture("core", storm.corona, storm.ICE, 64,64)
+            glow = self.part("glow", storm.texture("core", storm.corona, storm.ICE, 64,64))
             trail = storm.texture("wind", storm.brush, storm.ICE)
             ring = storm.texture("wave", storm.wind_ring, storm.ICE, 64,64)
             sparks = storm.texture("sun", storm.brush, storm.GOLD)
@@ -167,7 +168,6 @@ class KeeperImpact:
             ring, sparks = paint["elec_ring"], paint["ki_ember"]
             inferno = InfernoFlight(self, paint)
         if self.goal != INFERNO:
-            glow = self.part("glow", core)
             beam = self.part("beam", trail_texture(trail), tapered_tail())
             curls = [self.part(f"curl{i}", trail_texture(tex), storm.swirl(1.45 if self.goal==TEMPEST else .69,.42,4))
                      for i,tex in enumerate(bands)]
@@ -192,7 +192,11 @@ class KeeperImpact:
             else:
                 behind = kit.sub3(b, scale3(flight, length))
                 beam.show(f, lerp3(b,behind,.5), kit.ribbon(behind,b,eye), [8+4*beat, length*.5, 1], 28)
-                glow.show(f,b,billboard(b,eye, f*13), 5+force+5*beat, 30)
+                if self.goal == ZEAL:
+                    stretch = max(1, *self.ball[-1]["s"][f][:2])+.55*resist
+                    head.show(f, b, eye, .53*resist, beat, stretch)
+                else:
+                    glow.show(f,b,billboard(b,eye, f*13), 5+force+5*beat, 30)
                 for i,tr in enumerate(curls):
                     radius = (11 if self.goal==TEMPEST else 6)+4*beat+force
                     tr.show(f,b,mul3(euler([0,0,19*f+360*i/len(curls)]),direction),[radius,radius,length*.22],29)
@@ -223,7 +227,7 @@ def special_impacts(basic_save=False):
     for goal in GOALS:
         cases.extend([f"        case 2, {goal.command}", "        fade_out 1", f"        op_304a {goal.code+10}",
                       f'        load_se_bank 2, "{goal.bank}"'])
-        cases.extend(cue_assignments(goal, CUES))
+        cases.append(f"        set &L4, {goal.command}")
         cases.append("        break 2")
     return setup + f"""    set &L4, 0
     switch {selector} {{
@@ -250,19 +254,7 @@ def special_impacts(basic_save=False):
         load_effect 1, 1
         set_effect_pos 1, 0.0, 0.0, 0.0
         fade_in 1 &
-        timeline 0 {{
-            at_frame 0 {{
-                play_player_clip L1, 0, "00_df_s0" &
-                play_ball_clip 0, "00_bl" &
-                play_effect_clip 1, "00_ef", 2 &
-                op_3048 "00_cm" &
-                play_se 2, L4 &
-            }}
-{sound_events(CUES)}
-            at_frame {END*2-10} {{
-                fade_out 1
-            }}
-        }}
+{impact_timelines(CUES, END, keeper=True)}
         free_player L1, 0
         free_ball 0
         free_effect 1

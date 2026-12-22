@@ -21,11 +21,57 @@ def test_impact_timing():
         keeper_path = keeper.KeeperImpact(goal).path
         assert keeper.CONTACT*2 <= 22 and keeper_path[0][2]-keeper_path[keeper.CONTACT][2] > 145
         assert keeper_path[keeper.BREAK][2]-keeper_path[keeper.BREAK+3][2] > 30
+    signatures = {goals.ZEAL: "heart", goals.TEMPEST: "gale", goals.INFERNO: "elec_shock"}
     for cues, end in [(goals.NET_CUES, goals.END), (keeper.CUES, keeper.END)]:
-        ticks = [row[0] for row in cues] + [end*2-10]
-        assert ticks[0] == 0 and all(0 < b-a <= 25 for a, b in zip(ticks, ticks[1:]))
-        assert all(len(row) == len(goals.GOALS)+1 for row in cues)
-        assert len(cues) <= 12
+        schedules = set()
+        for goal in goals.GOALS:
+            ticks = [tick for tick, _ in cues[goal]] + [end*2-10]
+            assert ticks[0] == 0 and all(0 < b-a <= 25 for a, b in zip(ticks, ticks[1:]))
+            sounds = {name for _, name in cues[goal]}
+            assert signatures[goal] in sounds and sounds <= set(goal.sounds)
+            schedules.add(tuple(ticks))
+        assert len(schedules) == len(goals.GOALS)
+
+
+def test_impact_sounds():
+    store = goals.Store()
+    for code in (120000, 120001, 120002, 100001, 21000, 21010):
+        source = store.source(code)
+        cues = goals.NET_CUES if code >= 120000 else keeper.CUES
+        for goal in goals.GOALS:
+            setup = source.split(f"case 2, {goal.command}\n", 1)[1].split("break 2", 1)[0]
+            assert f'load_se_bank 2, "{goal.bank}"' in setup
+            assert f"set &L4, {goal.command}" in setup
+            timeline = source.split(f"case 3, {goal.command}\n", 1)[1].split("break 3", 1)[0]
+            for tick, name in cues[goal]:
+                block = timeline.split(f"at_frame {tick} {{", 1)[1].split("}", 1)[0]
+                assert f"play_se 2, {goal.sounds.index(name)+1} &" in block, (code, goal.command, name)
+
+
+def test_zeal_head():
+    for code in (goals.ZEAL.code, goals.ZEAL.code+10):
+        path = effect_path(code)
+        ball = kit.api.motion_json(f"model/pac/bal_pac/bal{code}01.pac/02.nsbca")
+        nodes = kit.node_list("model/obj/ball_nsbmd/ball00000001.nsbmd")
+        waist = next(i for i, node in enumerate(nodes) if node["name"] == "waist")
+        positions = ball["anims"][0]["joints"][waist]["t"]
+        scales = ball["anims"][0]["joints"][-1]["s"]
+        joints = kit.api.motion_json(path+"/03.nsbca")["anims"][0]["joints"]
+        meshes = kit.api.model_json(path+"/01.nsbmd")["meshes"]
+        layers = {m["name"]: (m,j,mesh) for m,j,mesh in zip(materials(path), joints[1:], meshes, strict=True)}
+        for name in ("heat", "redSun", "star"):
+            mat, track, mesh = layers[name]
+            assert track["t"] == positions and min(mat["alpha"]["data"]) >= 18
+            front = max(mesh["positions"][2::3])
+            for f, b in enumerate(positions):
+                if code == goals.ZEAL.code:
+                    eye, _ = goals.camera(goals.ZEAL, positions, f)
+                else:
+                    eye, _ = keeper.camera(goals.ZEAL, f, b)
+                normal = track["r"][f][6:9]
+                lift = front*track["s"][f][2]*kit.dot(normal, kit.unit(kit.sub3(eye, b)))
+                radius = 2 if code == goals.ZEAL.code else 2*max(scales[f][:2])
+                assert lift > radius, (code, name, f)
 
 
 def test_inferno_flight():
@@ -191,6 +237,8 @@ def test_net_clearance():
 
 if __name__ == "__main__":
     test_impact_timing()
+    test_impact_sounds()
+    test_zeal_head()
     test_inferno_flight()
     test_trails()
     test_keeper_clearance()

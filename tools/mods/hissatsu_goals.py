@@ -37,9 +37,6 @@ class Goal:
     bank: str
     sounds: tuple
 
-    def cue_ids(self, names):
-        return [self.sounds.index(name)+1 for name in names]
-
     @property
     def variant(self):
         return {3: 0, 4: 1, 2: 2}[self.net]
@@ -64,32 +61,43 @@ TEMPEST = Goal(496, 120011, 2, tempest_break.BANK, tuple(sound[0] for sound in t
 INFERNO = Goal(487, 120012, 4, inferno.SOUND_BANK, tuple(inferno.SOUND_INDEX))
 GOALS = (ZEAL, TEMPEST, INFERNO)
 
-# Rows are display ticks followed by one cue per move in GOALS order.
-NET_CUES = [
-    (0, "pass", "sweep", "shot_roar"),
-    (NET*2-10, "whip", "whip", "fire_ignite"),
-    (NET*2-1, "kick", "hit", "kick_smash"),
-    (HIT*2-2, "break", "turn", "thunder_crack"),
-    (HIT*2+6, "strain", "strain", "elec_surge"),
-    (HIT*2+29, "torrent", "rush", "shot_roar"),
-    (HIT*2+35, "cross", "thunder", "thunder_crack"),
-    (HIT*2+59, "rush", "whip", "fire_ignite"),
-    (HIT*2+79, "final", "break", "elec_shock"),
-    (HIT*2+86, "flight", "sweep", "thunder_crack"),
-]
+NET_CUES = {
+    ZEAL: [(0,"pass"), (10,"heart"), (NET*2-1,"kick"), (HIT*2,"break"),
+           (42,"roar"), (57,"heart"), (67,"cross"), (81,"fold"),
+           (96,"heart"), (108,"draw"), (118,"final")],
+    TEMPEST: [(0,"rush"), (14,"whip"), (NET*2,"volley"), (HIT*2+3,"gale"),
+              (53,"turn"), (68,"thunder"), (88,"sweep"), (103,"turn"),
+              (117,"break"), (130,"draft")],
+    INFERNO: [(0,"shot_roar"), (8,"elec_surge"), (NET*2,"kick_smash"),
+              (HIT*2,"elec_shock"), (48,"fire_ignite"), (64,"thunder_crack"),
+              (73,"elec_surge"), (92,"lion_roar"), (111,"thunder_crack"),
+              (118,"elec_shock"), (129,"fire_ignite")],
+}
 
 
-def cue_assignments(goal, cues):
-    names = [row[1+GOALS.index(goal)] for row in cues]
-    return [f"        set &L{i}, {cue}" for i, cue in enumerate(goal.cue_ids(names), 4)]
-
-
-def sound_events(cues, events=()):
-    lines = []
-    sounds = [(tick, f"play_se 2, L{i} &") for i, (tick, *_) in enumerate(cues, 4) if tick]
-    for tick, event in sorted([*sounds, *events]):
-        lines.extend([f"            at_frame {tick} {{", f"                {event}", "            }"])
-    return "\n".join(lines)
+def impact_timelines(cues, end, keeper=False):
+    lines = ["        switch L4 {"]
+    for goal, sequence in cues.items():
+        start = ['play_ball_clip 0, "00_bl"', 'play_effect_clip 1, "00_ef", 2', 'op_3048 "00_cm"']
+        events = {0: start, end*2-10: ["fade_out 1"]}
+        if keeper:
+            start.insert(0, 'play_player_clip L1, 0, "00_df_s0"')
+        else:
+            clip = "goal00" if goal == INFERNO else "pressure"
+            events[NET*2] = [f'op_3043 16, "{clip}"']
+            events[HIT*2+8] = ["stop_bgm 0, 0, 1500"]
+        for tick, name in sequence:
+            cue = goal.sounds.index(name)+1
+            events.setdefault(tick, []).append(f"play_se 2, {cue}")
+        lines.extend([f"            case 3, {goal.command}", "            timeline 0 {"])
+        for tick, actions in sorted(events.items()):
+            lines.append(f"                at_frame {tick} {{")
+            for action in actions:
+                suffix = "" if action == "fade_out 1" else " &"
+                lines.append(f"                    {action}{suffix}")
+            lines.append("                }")
+        lines.extend(["            }", "            break 3"])
+    return "\n".join(lines+["        }"])
 
 
 def net_frame(f):
@@ -166,6 +174,8 @@ def ball_path(goal):
                 i = int(key)
                 offset = lerp3(tension(goal.variant, i), tension(goal.variant, i+1), key-i)
                 contact = add3(contact, offset)
+                if goal == ZEAL:
+                    contact[2] -= .9*smooth(span(f, NET, HIT-1))
             positions.append(contact)
             continue
         u = (NET-f)/NET
@@ -327,7 +337,7 @@ class Net:
         for poly in polygons:
             for p, q in zip(poly, poly[1:]+poly[:1]):
                 samples.add(tuple(lerp3(p[0], q[0], .5)))
-        if track.name in ("shot_head", "shot_trail", "bolt0", "bolt1", "embers", "contact", "arc0", "arc1"):
+        if track.name in ("redSun", "heat", "star", "shot_head", "shot_trail", "bolt0", "bolt1", "embers", "contact", "arc0", "arc1"):
             self.fit_attached(track, samples, path)
             return
         fit = [1.0]*len(FRAMES)
@@ -599,15 +609,42 @@ def spiral(turns, width):
     return [a+b[::-1] for a,b in zip(rows,rows[1:])]
 
 
+def zeal_cap():
+    rows = []
+    for ring in range(6):
+        a = ring*pi/10
+        row = []
+        for i in range(17):
+            x, y = sin(a)*cos(i*tau/16), sin(a)*sin(i*tau/16)
+            row.append(((x, y, cos(a)), (.5+.5*x, .5-.5*y), (1,1,1)))
+        rows.append(row)
+    return [[a[i], b[i], b[i+1], a[i+1]] for a,b in zip(rows,rows[1:]) for i in range(16)]
+
+
+class ZealHead:
+    def __init__(self, fx):
+        cap = zeal_cap()
+        self.heat = fx.part("heat", zeal.texture("glow"), cap)
+        self.sun = fx.part("redSun", zeal.texture("blaze"), cap)
+        self.glint = fx.part("star", zeal.texture("glow"), cap)
+
+    def show(self, f, b, eye, press, burst, stretch=1):
+        face = billboard(b, eye)
+        width = 2.48+4.8*(1-press)
+        size = width*(1+(.18-.14*press)*cos(f*.72)+.06*burst)
+        self.heat.show(f, b, face, [width, width, 2.36*stretch], 19+6*burst)
+        self.sun.show(f, b, billboard(b, eye, 13*f), [size, size, 2.49*stretch], 28)
+        self.glint.show(f, b, face, [width*1.6, .61+.4*burst, 2.63*stretch], 20+7*burst)
+
+
 def red_shift(fx):
     tail = fx.part("comet", trail_texture(zeal.texture("jet")), tapered_tail())
-    core = fx.part("redSun", zeal.texture("blaze"))
-    streak = fx.part("star", zeal.texture("glow"))
+    head = ZealHead(fx)
     coils = [fx.part(f"coil{i}", zeal.texture("current"), spiral(1.23, 2.8)) for i in range(2)]
     for coil in coils:
         fx.scroll[coil.name] = (False, .16)
     pressure(fx, zeal.texture("pulse"), [zeal.texture("current"), zeal.texture("point")])
-    for f, b, eye, axis, run, hit in fx.frames():
+    for f, b, eye, axis, run, _ in fx.frames():
         back = sub3(b, scale3(axis, 68))
         tail.show(f, lerp3(b, back, .5*run), kit.ribbon(back, b, eye), [4+6*run, 34*run, 1], 30*run)
         for i, tr in enumerate(coils):
@@ -615,9 +652,7 @@ def red_shift(fx):
             radius = .92*run+.19+.1*sin(.88*f+i)
             tr.show(f, b, rot, [radius, radius, .7+.34*run], 30)
         press = smooth(span(f, NET-2, NET+2))
-        front = add3(b, scale3(unit(sub3(eye, b)), 2.3*(1-press)))
-        core.show(f, front, billboard(b, eye, f*13), (6+cos(f*.8))*(1-.55*press), 22)
-        streak.show(f, front, billboard(b, eye), [13-10*press, .65+hit, 1], 19)
+        head.show(f, b, eye, press, surge(f))
 
 
 def vortex(fx):
@@ -724,17 +759,11 @@ def wildfire(fx):
 
 
 def special_goals():
-    net_clip = f"""if eq(L3, {INFERNO.net}) {{
-                    op_3043 16, "goal00" &
-                }}
-                else 1 {{
-                    op_3043 16, "pressure" &
-                }}"""
     cases = []
     for g in GOALS:
         cases.extend([f"        case 2, {g.command}", "        fade_out 1", f"        op_304a {g.code}",
                       f'        load_se_bank 2, "{g.bank}"', f"        set &L3, {g.net}"])
-        cases.extend(cue_assignments(g, NET_CUES))
+        cases.append(f"        set &L4, {g.command}")
         cases.append("        break 2")
     return """    set &L3, 0
     switch op_400b() {
@@ -755,18 +784,7 @@ def special_goals():
         load_effect 1, 1
         set_effect_pos 1, 0.0, 0.0, 0.0
         fade_in 1 &
-        timeline 0 {{
-            at_frame 0 {{
-                play_ball_clip 0, "00_bl" &
-                play_effect_clip 1, "00_ef", 2 &
-                op_3048 "00_cm" &
-                play_se 2, L4 &
-            }}
-{sound_events(NET_CUES, [(NET*2, net_clip), (HIT*2+8, "stop_bgm 0, 0, 1500 &")])}
-            at_frame {END*2-10} {{
-                fade_out 1
-            }}
-        }}
+{impact_timelines(NET_CUES, END)}
         free_ball 0
         free_effect 1
         op_304c

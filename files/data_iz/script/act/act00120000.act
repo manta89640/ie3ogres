@@ -6,48 +6,21 @@ function 1, 4097 {
         op_304a 120010
         load_se_bank 2, "3D_9730"
         set &L3, 3
-        set &L4, 23
-        set &L5, 18
-        set &L6, 19
-        set &L7, 21
-        set &L8, 20
-        set &L9, 14
-        set &L10, 10
-        set &L11, 15
-        set &L12, 24
-        set &L13, 22
+        set &L4, 492
         break 2
         case 2, 496
         fade_out 1
         op_304a 120011
         load_se_bank 2, "3D_9690"
         set &L3, 2
-        set &L4, 7
-        set &L5, 11
-        set &L6, 12
-        set &L7, 5
-        set &L8, 13
-        set &L9, 15
-        set &L10, 6
-        set &L11, 11
-        set &L12, 14
-        set &L13, 7
+        set &L4, 496
         break 2
         case 2, 487
         fade_out 1
         op_304a 120012
         load_se_bank 2, "3D_9780"
         set &L3, 4
-        set &L4, 9
-        set &L5, 5
-        set &L6, 7
-        set &L7, 2
-        set &L8, 4
-        set &L9, 9
-        set &L10, 2
-        set &L11, 5
-        set &L12, 8
-        set &L13, 2
+        set &L4, 487
         break 2
     }
     if ne(L3, 0) {
@@ -65,54 +38,147 @@ function 1, 4097 {
         load_effect 1, 1
         set_effect_pos 1, 0.0, 0.0, 0.0
         fade_in 1 &
-        timeline 0 {
-            at_frame 0 {
-                play_ball_clip 0, "00_bl" &
-                play_effect_clip 1, "00_ef", 2 &
-                op_3048 "00_cm" &
-                play_se 2, L4 &
-            }
-            at_frame 12 {
-                play_se 2, L5 &
-            }
-            at_frame 21 {
-                play_se 2, L6 &
-            }
-            at_frame 22 {
-                if eq(L3, 4) {
-                    op_3043 16, "goal00" &
+        switch L4 {
+            case 3, 492
+            timeline 0 {
+                at_frame 0 {
+                    play_ball_clip 0, "00_bl" &
+                    play_effect_clip 1, "00_ef", 2 &
+                    op_3048 "00_cm" &
+                    play_se 2, 23 &
                 }
-                else 1 {
+                at_frame 10 {
+                    play_se 2, 5 &
+                }
+                at_frame 21 {
+                    play_se 2, 19 &
+                }
+                at_frame 22 {
                     op_3043 16, "pressure" &
                 }
+                at_frame 32 {
+                    play_se 2, 21 &
+                }
+                at_frame 40 {
+                    stop_bgm 0, 0, 1500 &
+                }
+                at_frame 42 {
+                    play_se 2, 16 &
+                }
+                at_frame 57 {
+                    play_se 2, 5 &
+                }
+                at_frame 67 {
+                    play_se 2, 10 &
+                }
+                at_frame 81 {
+                    play_se 2, 9 &
+                }
+                at_frame 96 {
+                    play_se 2, 5 &
+                }
+                at_frame 108 {
+                    play_se 2, 17 &
+                }
+                at_frame 118 {
+                    play_se 2, 24 &
+                }
+                at_frame 140 {
+                    fade_out 1
+                }
             }
-            at_frame 30 {
-                play_se 2, L7 &
+            break 3
+            case 3, 496
+            timeline 0 {
+                at_frame 0 {
+                    play_ball_clip 0, "00_bl" &
+                    play_effect_clip 1, "00_ef", 2 &
+                    op_3048 "00_cm" &
+                    play_se 2, 15 &
+                }
+                at_frame 14 {
+                    play_se 2, 11 &
+                }
+                at_frame 22 {
+                    op_3043 16, "pressure" &
+                    play_se 2, 8 &
+                }
+                at_frame 35 {
+                    play_se 2, 10 &
+                }
+                at_frame 40 {
+                    stop_bgm 0, 0, 1500 &
+                }
+                at_frame 53 {
+                    play_se 2, 5 &
+                }
+                at_frame 68 {
+                    play_se 2, 6 &
+                }
+                at_frame 88 {
+                    play_se 2, 7 &
+                }
+                at_frame 103 {
+                    play_se 2, 5 &
+                }
+                at_frame 117 {
+                    play_se 2, 14 &
+                }
+                at_frame 130 {
+                    play_se 2, 4 &
+                }
+                at_frame 140 {
+                    fade_out 1
+                }
             }
-            at_frame 38 {
-                play_se 2, L8 &
+            break 3
+            case 3, 487
+            timeline 0 {
+                at_frame 0 {
+                    play_ball_clip 0, "00_bl" &
+                    play_effect_clip 1, "00_ef", 2 &
+                    op_3048 "00_cm" &
+                    play_se 2, 9 &
+                }
+                at_frame 8 {
+                    play_se 2, 4 &
+                }
+                at_frame 22 {
+                    op_3043 16, "goal00" &
+                    play_se 2, 7 &
+                }
+                at_frame 32 {
+                    play_se 2, 8 &
+                }
+                at_frame 40 {
+                    stop_bgm 0, 0, 1500 &
+                }
+                at_frame 48 {
+                    play_se 2, 5 &
+                }
+                at_frame 64 {
+                    play_se 2, 2 &
+                }
+                at_frame 73 {
+                    play_se 2, 4 &
+                }
+                at_frame 92 {
+                    play_se 2, 3 &
+                }
+                at_frame 111 {
+                    play_se 2, 2 &
+                }
+                at_frame 118 {
+                    play_se 2, 8 &
+                }
+                at_frame 129 {
+                    play_se 2, 5 &
+                }
+                at_frame 140 {
+                    fade_out 1
+                }
             }
-            at_frame 40 {
-                stop_bgm 0, 0, 1500 &
-            }
-            at_frame 61 {
-                play_se 2, L9 &
-            }
-            at_frame 67 {
-                play_se 2, L10 &
-            }
-            at_frame 91 {
-                play_se 2, L11 &
-            }
-            at_frame 111 {
-                play_se 2, L12 &
-            }
-            at_frame 118 {
-                play_se 2, L13 &
-            }
-            at_frame 140 {
-                fade_out 1
-            }
+            break 3
         }
         free_ball 0
         free_effect 1
