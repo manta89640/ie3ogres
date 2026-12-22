@@ -23,7 +23,6 @@ REPLACED = 195  # トライアングルＺ (keep ザ・クレスト in slot 466)
 
 KF = 30
 SPEED = 0.5
-LIFT_SPEED = 0.4
 
 
 def k(seconds):
@@ -37,8 +36,8 @@ HIT = [0.0, 8.8, 4.6]
 T_LIFT_STEP = 0.16
 T_LIFT_PLANT = 0.34
 T_LIFT_KICK = 0.54
-T_LIFT_FOLLOW = 24 / KF
-T_LIFT_RECOVER = 31 / KF
+T_LIFT_FOLLOW = 23 / KF
+T_LIFT_RECOVER = 30 / KF
 
 T_FLANK_IN = 26 / KF
 T_PLANT = 49 / KF
@@ -372,8 +371,8 @@ def center_track(body_nodes, body_type):
     swing = kit.pose_track([
         (step, [-32, 70, -38]), (8, [-24, 115, -44]), (10, [2, 107, -30]),
         (12, [-8, 108, -29]), (14, [-29, 92, -36]), (contact, [-41, 60, -19]),
-        (18, [-54, 50, 1]), (21, [-74, 34, 12]), (k(T_LIFT_FOLLOW), [-82, 25, 14]),
-        (27, [-68, 42, 6]), (29, [-49, 74, -25]), (recover, [-40, 82, -42]),
+        (18, [-54, 50, 1]), (20, [-72, 35, 12]), (k(T_LIFT_FOLLOW), [-82, 25, 14]),
+        (26, [-68, 42, 6]), (28, [-49, 74, -25]), (recover, [-40, 82, -42]),
     ], FRAMES)
     for f in range(step, recover + 1):
         thigh, knee, ankle = swing[f]
@@ -408,8 +407,8 @@ def center_track(body_nodes, body_type):
         if t < T_LIFT_PLANT:
             u = span(t, 0.0, T_LIFT_PLANT)
             p_L = add3(lerp3([3.2 * s, 1.8, lift_plant_L[2] - 8 * s], lift_plant_L, smooth(u)),
-                       [0.0, 3.0 * s * math.sin(math.pi * u), 0.0])
-            l_air = math.sin(math.pi * u) * 0.55
+                       [0.0, 2.25 * s * math.sin(math.pi * u), 0.0])
+            l_air = math.sin(math.pi * u) * 0.40
         elif t <= T_LIFT_RECOVER:
             p_L = lift_plant_L
         elif t <= T_TAKEOFF:
@@ -1271,25 +1270,21 @@ def build_effect_pacs():
 
 # ---------------------------------------------------------------- pacs
 
-def clip_speed(cut):
-    return LIFT_SPEED if cut == "00" else SPEED
-
-
 def clips(suffix, camera=False):
     ranges, at = [], 0
     for nn, start, end in CUTS:
         if camera:
             start, end = at, at + end - start
             at = end + 1
-        ranges.append((f"{nn}_{suffix}", start, end, clip_speed(nn)))
-    return author.build_ctb(ranges)
+        ranges.append((f"{nn}_{suffix}", start, end))
+    return kit.clip_table(ranges, SPEED)
 
 
 def player_clips():
     ranges = []
     for slot, offset in enumerate((0, FRAMES, 2 * FRAMES)):
-        ranges += [(f"{nn}_at_s{slot}", start + offset, end + offset, clip_speed(nn)) for nn, start, end in CUTS]
-    return author.build_ctb(ranges)
+        ranges += [(f"{nn}_at_s{slot}", start + offset, end + offset) for nn, start, end in CUTS]
+    return kit.clip_table(ranges, SPEED)
 
 
 def camera_motion(rig_nodes):
@@ -1558,7 +1553,7 @@ def sound_cues(cut):
         if cut_nn != nn:
             continue
         frame = seconds * KF
-        tick = max(0, round((frame - start) / clip_speed(nn)))
+        tick = max(0, round((frame - start) / SPEED))
         lines.append(f"        at_frame {tick} {{\n            play_se 2, {SOUND_INDEX[sound]} &\n        }}\n")
     return "".join(lines)
 
@@ -1631,7 +1626,7 @@ def act_script():
         if i == 0:
             extra = "        at_frame 0 {\n            move_sprite 0, 128, 162, 20\n        }\n"
         elif nn == "04":
-            tick = max(0, round((T_STRIKE * KF - CUTS[i][1]) / clip_speed(nn)))
+            tick = max(0, round((T_STRIKE * KF - CUTS[i][1]) / SPEED))
             extra = (
                 "        at_frame 0 {\n"
                 "            set_effect_mode 0, 0 &\n"
