@@ -4,6 +4,7 @@ import zlib
 
 from great_valley import DATA, ROOT, GameData, ieutil, table
 from actscript.build import load_compression, read_archive
+from southampton_kit import CREST, PALETTE
 from test_great_valley_uniforms import portrait_palettes, texture, indices
 
 BUILT = ROOT / 'build/files/data_iz'
@@ -69,6 +70,13 @@ def test_uniforms():
         original = texture(2801 if variant % 2 else 1502)
         kit = texture(code)
         assert kit['textures'] == original['textures']
+        badge = indices(kit, 'sch00')
+        pixels = [n for b in badge for n in (b & 15, b >> 4)]
+        rows = [''.join(str(n) if n else '.' for n in pixels[i:i+16]) for i in range(0, 256, 16)]
+        assert rows == ['.'*16]*2 + [row + '.'*6 for row in CREST] + ['.'*16]
+        assert set(pixels) == set(range(7)) and kit['textures']['sch00']['transparent0']
+        palette = kit['palData'] + kit['palettes']['sch00_pl']
+        assert kit['data'][palette:palette+32] == PALETTE
         shirt = struct.unpack_from('<16H', kit['data'], kit['palData'] + kit['palettes']['uni00_pl'])
         accents = (2, 5) if variant % 2 else (10, 15)
         assert mini[11:13] == tuple(shirt[i] for i in accents)
