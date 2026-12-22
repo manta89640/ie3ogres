@@ -110,7 +110,7 @@ function 1, 4097 {
             op_3071 0.0, -15.0, 0.0, 5.0 &
         }
         at_frame 20 {
-            advance_set_piece_kick 1 &
+            apply_command_costs 1 &
         }
     }
     timeline 0 {

@@ -92,7 +92,7 @@ function 1, 4097 {
                 set_player_shadow L1, 2, 0 &
             }
             at_frame 30 {
-                advance_set_piece_kick 2 &
+                apply_command_costs 2 &
             }
         }
         timeline 0 {
@@ -158,7 +158,7 @@ function 1, 4097 {
                 set_player_shadow L1, 2, 0 &
             }
             at_frame 30 {
-                advance_set_piece_kick 2 &
+                apply_command_costs 2 &
             }
         }
         timeline 0 {

@@ -344,7 +344,7 @@ function 26, 0x2019, 26 {
     set &G10, 3
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record L26
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L26

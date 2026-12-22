@@ -129,7 +129,7 @@ function 1, 4097 {
             op_3048 "05_cm" &
         }
         at_frame 0 {
-            advance_set_piece_kick 3 &
+            apply_command_costs 3 &
         }
         at_frame 60 {
             op_3071 0.0, 0.0, 0.0, 0.0 &

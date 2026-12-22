@@ -283,7 +283,7 @@ _0211A29C:
 	beq _0211A328
 	mov r0, r4
 	mov r1, r6
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r4, r0
 	mov r8, #0
 	b _0211A31C

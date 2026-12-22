@@ -181,6 +181,14 @@ op(0x40DF, "set_unit_tp", "match", "unit:unit, tp:int, side:int?", "Sets current
 op(0x40E0, "unit_tp", "query", "unit:unit, side:int?", "Reads current TP, or zero when absent. Side 1 player, 2 opponent, otherwise either.", expr=True)
 op(0x40E1, "command_tp_cost", "query", "unit:unit, command:int, base:int, side:int?", "Nonzero base selects the unmodified cost. Zero applies unit modifiers. Side 1 player, 2 opponent, otherwise either.", expr=True)
 op(0x40E2, "map_field_id", "query", "map:str", "Looks up the match field ID for a map name.", expr=True)
+op(0x4048, "unload_event", "script", "code:code", "Cancels a queued event or requests unloading by event code.")
+op(0x404A, "unit_level", "query", "unit:unit", "Reads the active player's saved level or returns zero if absent.", expr=True)
+op(0x4077, "assign_uniform_number", "match", "unit:unit, number:int", "Assigns the player's uniform number.")
+op(0x408A, "set_companion_position", "script", "unit:unit, position:int", "Moves a companion to position 1 through 4, swapping occupied positions. Returns false if absent.", expr=True)
+op(0x408C, "money", "query", "", "Reads the current money balance.", expr=True)
+op(0x408E, "add_money", "script", "amount:int", "Adds a signed amount and clamps the balance to 0 through 999999.")
+op(0x408F, "add_friendship_points", "script", "amount:int", "Adds a signed amount and clamps friendship points to 0 through 999999.")
+op(0x4096, "team_average_level", "query", "", "Returns the player team's average level.", expr=True)
 
 _BY_NAME = {entry["name"]: code for code, entry in OPCODES.items()}
 assert len(_BY_NAME) == len(OPCODES), "duplicate mnemonic"

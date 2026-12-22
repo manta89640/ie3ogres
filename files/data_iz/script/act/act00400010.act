@@ -353,7 +353,7 @@ function 1, 4097 {
             op_40fd 1, 0, -300, 90
         }
         at_frame 150 {
-            advance_set_piece_kick 4 &
+            apply_command_costs 4 &
             op_3070 "■たくてぃくす4"
         }
         at_frame 450 {

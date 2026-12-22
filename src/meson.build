@@ -57,6 +57,7 @@ ie3ogre_cpp += files(
     'script/CSceneScriptItemName.cpp',
     'script/CSceneScriptUnitName.cpp',
     'script/CSceneScriptRosterQueries.cpp',
+    'script/CSceneScriptAdventureRewards.cpp',
     'script/CSceneScriptMatchSetup.cpp',
     'script/CSceneScriptGameEvents.cpp',
     'script/TaisenRouteScript.cpp',

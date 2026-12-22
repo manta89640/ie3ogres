@@ -245,7 +245,7 @@ function 1, 4097 {
             set &L7, 0
         }
         at_frame 200 {
-            advance_set_piece_kick 4 &
+            apply_command_costs 4 &
             op_40f7 L3, 1000
             op_40f7 L4, 1000
             op_40f7 L5, 1000

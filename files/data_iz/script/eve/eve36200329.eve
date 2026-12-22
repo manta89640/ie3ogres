@@ -583,7 +583,7 @@ function 36, 0x2023, 28 {
     set &G10, 3
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record L28
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L28
@@ -959,7 +959,7 @@ guard eq(G10, 1) {
     fade_out 0, 15
     if ne(F4, 0) {
         op_3058 F4, 26
-        op_2037 F4, 26, op_4096(), 0, 0
+        op_2037 F4, 26, team_average_level(), 0, 0
         if ne(party_status(F4), 0) {
             op_40d1 F4, 1
             switch F4 {

@@ -18,8 +18,8 @@
 .public _Z18InvalidateFieldPosPv
 .public _ZN4Unit9isOnFieldEv
 .public _ZN11CLogicThink20isWirelessBattleHostEv
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
-.public _ZN19SWirelessTeamRoster9swapSlotsEii
+.public _ZN11CLogicThink18getCompanionRosterEi
+.public _ZN16SCompanionRoster9swapSlotsEii
 .public _ZN11CLogicThink22isWirelessBattleClientEv
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN11STeamRoster9swapSlotsEii

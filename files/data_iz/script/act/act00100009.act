@@ -106,7 +106,7 @@ function 1, 4097 {
             op_3048 "w00_kic" &
         }
         at_frame 30 {
-            advance_set_piece_kick 3 &
+            apply_command_costs 3 &
         }
     }
     timeline 0 {

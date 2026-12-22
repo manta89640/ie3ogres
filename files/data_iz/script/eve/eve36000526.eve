@@ -583,7 +583,7 @@ function 36, 0x2023, 28 {
     set &G10, 3
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record L28
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L28
@@ -803,7 +803,7 @@ function 46, 0x1023 {
     op_2010
     open_unit_message 1, 5, 0, 2
     show_message @"みんな！　{久|ひさ}しぶりでやんす！\n{早|はや}くイナズマジャパンに{戻|もど}りたくて\nずっと　ここで{特訓|とっくん}していたでやんす！", "", "", "", ""
-    if le(40, op_4096()) {
+    if le(40, team_average_level()) {
         open_unit_message 1, 5, 0, 2
         show_message @"{生|う}まれ{変|か}わった　{栗松|くりまつ}　{鉄平|てっぺい}の\nプレーで　{世界一|せかいいち}まっしぐらでやんす！", "", "", "", "", ""
         close_message

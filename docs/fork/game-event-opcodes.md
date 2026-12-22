@@ -97,6 +97,8 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x4045 | `scriptGetPartyActorUnitNo` |
 | 0x4046 | `scriptApplyMatchRecord` in `CSceneScriptMatchSetup.cpp` |
 | 0x4047 | `scriptLoadSlot` queues a match or event by code |
+| 0x4048 | `scriptUnloadEvent` |
+| 0x404A | `scriptGetUnitLevel` |
 | 0x404B | `scriptAddItem` |
 | 0x4059 | `scriptLearnSpCmd` |
 | 0x4068 | `scriptSetBinderTeamOpen` |
@@ -104,10 +106,16 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x4071 | `scriptGetWorldResultValue` |
 | 0x4072 | `scriptGetUnitRosterPosition` |
 | 0x4073 | `scriptSetUnitRosterPosition` |
+| 0x4077 | `scriptAssignUniformNumber` |
 | 0x407A | `scriptGetCameraRotationX` |
 | 0x407B | `scriptGetCameraRotationY` |
 | 0x407F | `scriptSetFieldUsableWc` |
+| 0x408A | `scriptSetCompanionPosition` |
 | 0x408B | `scriptGetUnitSpCmdLevel` |
+| 0x408C | `scriptGetMoney` |
+| 0x408E | `scriptAddMoney` |
+| 0x408F | `scriptAddFriendshipPoints` |
+| 0x4096 | `scriptGetTeamAverageLevel` |
 | 0x4097 | `scriptResetWirelessMatch` |
 | 0x4099 | `scriptGetItemName` |
 | 0x409A | `scriptCheckComboCommand` |

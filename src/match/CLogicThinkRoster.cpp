@@ -115,7 +115,7 @@ BOOL CLogicThink::swapTeamRosterSlots(int teamIdx, int posA, int posB)
         assignUnitPosition(unitB, posA, posAField.x, posAField.z);
     }
     if (isWirelessBattleHost()) {
-        getWirelessTeamRoster(teamIdx)->swapSlots(posA, posB);
+        getCompanionRoster(teamIdx)->swapSlots(posA, posB);
     } else {
         STeamRoster *roster;
         if (isWirelessBattleClient()) {

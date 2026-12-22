@@ -86,7 +86,7 @@ function 7, 0x2006 {
     set &G58, 0
     set &G45, 0
     set &G36, 1
-    op_4048 op_40ca(10)
+    unload_event op_40ca(10)
 }
 function 8, 0x2007, 9, 10, 11 {
     set &G10, 6

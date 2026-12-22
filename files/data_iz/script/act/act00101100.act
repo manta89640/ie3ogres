@@ -75,7 +75,7 @@ function 1, 4097 {
             op_3048 "03_cm" &
         }
         at_frame 35 {
-            advance_set_piece_kick 1 &
+            apply_command_costs 1 &
         }
         at_frame 30 {
             move_sprite 0, -104, 162, 20

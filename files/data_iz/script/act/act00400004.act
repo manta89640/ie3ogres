@@ -290,7 +290,7 @@ function 1, 4097 {
         }
         at_frame 380 {
             op_406b L8, 50, 1
-            advance_set_piece_kick 4 &
+            apply_command_costs 4 &
         }
         at_frame 400 {
             move_sprite 0, -256, 162, 20

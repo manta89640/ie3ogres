@@ -55,7 +55,7 @@
 .public _Z20SetupSubGraphicsModei
 .public MIi_CpuClear16
 .public _ZN14CBgMenuManager4initE12EngineSelect
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _Z7GetUniti
 .public _ZN4Unit9getUnitIdEv

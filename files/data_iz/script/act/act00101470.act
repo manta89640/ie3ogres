@@ -87,7 +87,7 @@ function 1, 4097 {
             op_3048 "03_cm" &
         }
         at_frame 0 {
-            advance_set_piece_kick 1 &
+            apply_command_costs 1 &
         }
     }
     timeline 0 {

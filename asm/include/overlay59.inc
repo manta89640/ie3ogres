@@ -16,7 +16,7 @@
 .public g3DSpriteCtrl
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _Z25GetPitchConditionSpeedModi
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public FUN_02050244
 .public _Z18FindActiveUnitByNoii
 .public _ZN4Unit12getRawUnitIdEv

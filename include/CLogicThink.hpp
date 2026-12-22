@@ -120,9 +120,15 @@ struct STeamRoster {
     int findEmptyPosition(void);
 };
 
-struct SWirelessTeamRoster {
-    u8 data[0x20];
+struct SCompanionRoster {
+    u16 unitIds[4];
+    u16 reserved;
+    u8 positions[4];
+    u8 reservedTail[2];
 
+    BOOL isPositionFree(int position);
+    int findCompanionSlot(u16 unitNo);
+    void setCompanionPosition(int slot, int position, BOOL unused);
     void swapSlots(int posA, int posB);
 };
 
@@ -272,7 +278,7 @@ public:
     void clearUnitGoalkeeperFlag(Unit *unit);
     void rebuildRosterCache(void);
     BOOL isGoalkeeperPosition(int teamIdx, int posIdx, int mode);
-    SWirelessTeamRoster *getWirelessTeamRoster(int teamIdx);
+    SCompanionRoster *getCompanionRoster(int teamIdx);
     void syncTeamRosterPositions(int teamIdx);
     void applyFormationData(u16 formationId, int sideIdx, bool *outChanged);
 
@@ -315,6 +321,8 @@ public:
     static void SetMinnaSortType(st_save_user *user, u8 sortType);
     static void SetPartyMemberMax(st_save_user *user, u8 maximum);
     static void SetRouteBattleCount(st_save_user *user, u16 count);
+    static void SetMoney(st_save_user *user, int money);
+    static void SetFriendshipPoints(st_save_user *user, int points);
     static void SetPlayTime(st_save_user *user, u32 frames);
     static void SetSaveSlotIdx(st_save_user *user, u8 slot);
     static void SetRightHand(st_save_user *saveUser, u8 rightHand);

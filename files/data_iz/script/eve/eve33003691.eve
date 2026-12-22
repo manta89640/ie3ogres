@@ -504,7 +504,7 @@ function 33, 0x2020, 28 {
     set &G10, 3
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record L28
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L28
@@ -731,7 +731,7 @@ function 44, 0x202B {
     set &G58, 0
     set &G45, 0
     set &G36, 1
-    op_4048 op_40ca(10)
+    unload_event op_40ca(10)
 }
 function 45, 0x202C, 41, 42, 43 {
     set &G10, 6

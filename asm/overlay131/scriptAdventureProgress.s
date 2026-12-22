@@ -1141,7 +1141,7 @@ FUN_ov131_02146570: ; 0x02146570
 _021465E8:
 	ldr r0, _021467B0 ; =gLogicThink
 	mov r1, r7
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	ldr r1, [sp, #0x38]
 	ldr r2, _021467B4 ; =0x0209A11C
 	mov r8, r0

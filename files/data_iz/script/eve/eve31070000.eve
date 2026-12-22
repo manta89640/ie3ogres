@@ -660,7 +660,7 @@ function 47, 0x202E, 36 {
     set &G10, 3
     set &G45, 1
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record L36
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L36
@@ -843,12 +843,12 @@ function 54, 0x2035, 44 {
     }
     op_3070 "--------------------チーム　の情報--------------------"
     for &L45, 1, 16, 1 {
-        op_3070 "■Pos=%2d■UnitNo=%4d■UnitLv=%2d■inParty=%1d■Pri=%2d", L45, op_40a3(L45), op_404a(op_40a3(L45)), has_companion(op_40a3(L45)), party_status(op_40a3(L45))
+        op_3070 "■Pos=%2d■UnitNo=%4d■UnitLv=%2d■inParty=%1d■Pri=%2d", L45, op_40a3(L45), unit_level(op_40a3(L45)), has_companion(op_40a3(L45)), party_status(op_40a3(L45))
     }
     op_3070 "--------------------スカウトの情報--------------------"
     op_3070 "■ScoutMode=%d■UnitNo=%4d■UnitLv=%2d■script=%8d", G14, G15, G16, op_40ca(10)
     op_3070 "--------------------その他　の情報--------------------"
-    op_3070 "■GameMode=%d■GameClear=%d■TeamLv=%d■FuruPin=0x%04x", G10, G11, op_4096(), G60
+    op_3070 "■GameMode=%d■GameClear=%d■TeamLv=%d■FuruPin=0x%04x", G10, G11, team_average_level(), G60
 }
 function 55, 0x2036, 46 {
     op_403f 2
@@ -1014,8 +1014,8 @@ function 55, 0x2036, 46 {
     op_3058 1, 0
     op_4022 1, 0
     op_4021 1, 0
-    op_408e 2000
-    op_408f 1000
+    add_money 2000
+    add_friendship_points 1000
     op_404b 101
     op_404b 450
     op_404b 491
@@ -2041,7 +2041,7 @@ function 138, 0x1024 {
     op_4058 4
     set &G10, 2
     set &G26, op_40ca(2)
-    op_4048 op_40ca(2)
+    unload_event op_40ca(2)
     apply_match_record op_4075()
     queue_game_mode 2
 }
@@ -2081,5 +2081,5 @@ function 142, 0x1030 {
     op_3070 "■■Script Item 実行■■"
     call_external 1, op_40ca(12), 0x2000
     op_3070 "■■Script Item 実行終了■■"
-    op_4048 op_40ca(12)
+    unload_event op_40ca(12)
 }

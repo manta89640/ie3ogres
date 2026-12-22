@@ -41,7 +41,7 @@
 .public FUN_020576a0
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0204fe48
 .public _ZN11STeamRoster9getUnitNoEi

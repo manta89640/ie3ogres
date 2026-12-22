@@ -728,8 +728,8 @@
 .public _ZN18CSceneScriptThread18scriptHasCompanionEP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptGetPartyActorUnitNoEP12SScriptEventPl
 .public _ZN18CSceneScriptThread22scriptApplyMatchRecordEP12SScriptEventPl
-.public FUN_ov131_0214879c
-.public FUN_ov131_02148810
+.public _ZN18CSceneScriptThread17scriptUnloadEventEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptGetUnitLevelEP12SScriptEventPl
 .public _Z24ScriptCondScoreDiffCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z27ScriptCmdPositionMatchUnitsP18CSceneScriptThreadP12SScriptEvent
 .public _Z27ScriptCondEventPacketParamBP18CSceneScriptThreadP12SScriptEvent
@@ -761,7 +761,7 @@
 .public _Z24ScriptCmdPlayFieldEffectP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_02146d30
 .public FUN_ov131_02146e20
-.public FUN_ov131_02148894
+.public _ZN18CSceneScriptThread25scriptAssignUniformNumberEP12SScriptEventPl
 .public FUN_ov131_02146ac8
 .public FUN_ov131_02146b4c
 .public FUN_ov131_02146a54
@@ -773,17 +773,17 @@
 .public FUN_ov131_021472a0
 .public _Z20ScriptCmdSetUnitPosBP18CSceneScriptThreadP12SScriptEvent
 .public FUN_ov131_021471a0
-.public FUN_ov131_0214891c
-.public FUN_ov131_021489cc
-.public FUN_ov131_02148a3c
-.public FUN_ov131_02148ac0
+.public _ZN18CSceneScriptThread26scriptSetCompanionPositionEP12SScriptEventPl
+.public _ZN18CSceneScriptThread14scriptGetMoneyEP12SScriptEventPl
+.public _ZN18CSceneScriptThread14scriptAddMoneyEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptAddFriendshipPointsEP12SScriptEventPl
 .public FUN_ov131_02146314
 .public FUN_ov131_0214702c
 .public FUN_ov131_02147128
 .public FUN_ov131_021470ac
 .public FUN_ov131_021463dc
 .public FUN_ov131_02146450
-.public FUN_ov131_02148b44
+.public _ZN18CSceneScriptThread25scriptGetTeamAverageLevelEP12SScriptEventPl
 .public FUN_ov131_0214721c
 .public _ZN18CSceneScriptThread17scriptGetItemNameEP12SScriptEventPl
 .public FUN_ov131_02148bbc
@@ -1577,11 +1577,11 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread14scriptLoadSlotEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_0214879c
+	.word _ZN18CSceneScriptThread17scriptUnloadEventEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov131_02148810
+	.word _ZN18CSceneScriptThread18scriptGetUnitLevelEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread13scriptAddItemEP12SScriptEventPl
 	.word 0
@@ -1671,7 +1671,7 @@ gGameCommandHandlers:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov131_02148894
+	.word _ZN18CSceneScriptThread25scriptAssignUniformNumberEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
@@ -1709,17 +1709,17 @@ gGameCommandHandlers:
 	.word 0
 	.word FUN_ov131_021471a0
 	.word 0
-	.word FUN_ov131_0214891c
+	.word _ZN18CSceneScriptThread26scriptSetCompanionPositionEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptGetUnitSpCmdLevelEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021489cc
+	.word _ZN18CSceneScriptThread14scriptGetMoneyEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov131_02148a3c
+	.word _ZN18CSceneScriptThread14scriptAddMoneyEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148ac0
+	.word _ZN18CSceneScriptThread25scriptAddFriendshipPointsEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02146314
 	.word 0
@@ -1733,7 +1733,7 @@ gGameCommandHandlers:
 	.word 0
 	.word FUN_ov131_02146450
 	.word 0
-	.word FUN_ov131_02148b44
+	.word _ZN18CSceneScriptThread25scriptGetTeamAverageLevelEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptResetWirelessMatchEP12SScriptEventPl
 	.word 0

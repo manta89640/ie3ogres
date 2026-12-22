@@ -453,7 +453,7 @@
 .public _ZN17C2DAdventureLogic11removeActorEi
 .public _ZN11CLogicThink22removeUnitFromTeamListEii
 .public _ZN11CLogicThink18removeUnitFromTeamEii
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public FUN_02050244
 .public _ZN8CUnitMan7hasUnitEti
 .public FUN_020502a8
@@ -499,7 +499,7 @@
 .public _Z20UnitSaveSetStCurrentP12st_unit_saves
 .public _Z20UnitSaveSetTpCurrentP12st_unit_saves
 .public _Z16RegisterUnitRulePvi
-.public FUN_020744f0
+.public _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 .public _ZN11STeamRoster16findUnitPositionEi
 .public _ZN11CLogicThink18setTeamCaptainByNoEit
 .public _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData

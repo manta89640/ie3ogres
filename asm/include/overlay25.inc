@@ -54,7 +54,7 @@
 .public _ZN10CSprDialog14setTextTexSizeEii
 .public _ZN10CSprDialog4openEiPcih
 .public _ZN10CSprDialog12updateChoiceEii
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public FUN_02050244
 .public _Z18FindActiveUnitByNoii
 .public _ZN4Unit12getRawUnitIdEv

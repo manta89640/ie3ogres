@@ -1963,7 +1963,7 @@ _02070BB8:
 	beq _02070C04
 	mov r0, r11
 	mov r1, #0
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r1, r10, lsl #0x10
 	mov r1, r1, lsr #0x10
 	bl FUN_020502a8

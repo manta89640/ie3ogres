@@ -107,7 +107,7 @@ function 10, 0x2009 {
     set &G58, 0
     set &G45, 0
     set &G36, 1
-    op_4048 op_40ca(10)
+    unload_event op_40ca(10)
 }
 function 11, 0x200A, 13, 14, 15 {
     set &G10, 6

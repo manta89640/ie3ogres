@@ -109,12 +109,12 @@ FUN_ov16_020edf8c: ; 0x020EDF8C
 	ldr r2, _020EDFA4 ; =0x020A0640
 	ldr r0, _020EDFA8 ; =0x020A0B00
 	ldr r2, [r2, #0x4d4]
-	ldr r12, _020EDFAC ; =FUN_02074538
+	ldr r12, _020EDFAC ; =_ZN11CLogicThink8SetMoneyEP12st_save_useri
 	add r1, r2, r1
 	bx r12
 _020EDFA4: .word gGameData
 _020EDFA8: .word gTeamTacticsTable
-_020EDFAC: .word FUN_02074538
+_020EDFAC: .word _ZN11CLogicThink8SetMoneyEP12st_save_useri
 	arm_func_end FUN_ov16_020edf8c
 
 	arm_func_start FUN_ov16_020edfb0
@@ -136,10 +136,10 @@ _020EDFCC: .word gGameData
 	arm_func_start FUN_ov16_020edfd0
 FUN_ov16_020edfd0: ; 0x020EDFD0
 	ldr r0, _020EDFDC ; =0x020A0B00
-	ldr r12, _020EDFE0 ; =FUN_020744f0
+	ldr r12, _020EDFE0 ; =_ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 	bx r12
 _020EDFDC: .word gTeamTacticsTable
-_020EDFE0: .word FUN_020744f0
+_020EDFE0: .word _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 	arm_func_end FUN_ov16_020edfd0
 
 	arm_func_start FUN_ov16_020edfe4
@@ -147,12 +147,12 @@ FUN_ov16_020edfe4: ; 0x020EDFE4
 	ldr r2, _020EDFFC ; =0x020A0640
 	ldr r0, _020EE000 ; =0x020A0B00
 	ldr r2, [r2, #0x4d8]
-	ldr r12, _020EE004 ; =FUN_020744f0
+	ldr r12, _020EE004 ; =_ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 	add r1, r2, r1
 	bx r12
 _020EDFFC: .word gGameData
 _020EE000: .word gTeamTacticsTable
-_020EE004: .word FUN_020744f0
+_020EE004: .word _ZN11CLogicThink19SetFriendshipPointsEP12st_save_useri
 	arm_func_end FUN_ov16_020edfe4
 
 	arm_func_start FUN_ov16_020ee008

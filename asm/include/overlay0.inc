@@ -454,7 +454,7 @@
 .public FUN_02046330
 .public _ZN14CScreenManager17getLoadedSceneSubEv
 .public _ZN8Graphics11IsSubFadingEv
-.public _ZN11CLogicThink21getWirelessTeamRosterEi
+.public _ZN11CLogicThink18getCompanionRosterEi
 .public FUN_02050244
 .public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile

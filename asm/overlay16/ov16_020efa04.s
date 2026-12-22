@@ -145,7 +145,7 @@ _020EFBA8:
 _020EFBB4:
 	ldr r0, _020EFC64 ; =gLogicThink
 	mov r1, r6
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r8, r0
 	b _020EFC28
 _020EFBC8:

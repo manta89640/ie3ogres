@@ -130,7 +130,7 @@ _0213AD7C:
 	ldr r1, [r0, #0x4d4]
 	ldr r0, _0213ADD8 ; =0x020A0B00
 	add r1, r1, r2
-	bl FUN_02074538
+	bl _ZN11CLogicThink8SetMoneyEP12st_save_useri
 	ldr r0, _0213ADDC ; =0x020A0700
 	mov r1, r5
 	ldrb r2, [r0, r5]
@@ -315,7 +315,7 @@ FUN_ov131_0213af98: ; 0x0213AF98
 	add r12, r0, r12, asr #5
 	mla r1, r4, r12, r1
 	ldr r0, _0213B048 ; =0x020A0B00
-	bl FUN_02074538
+	bl _ZN11CLogicThink8SetMoneyEP12st_save_useri
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0213B03C: .word gLogicThink

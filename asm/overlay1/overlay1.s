@@ -412,7 +412,7 @@ _020BD0C0:
 	mov r6, #0
 	mov r0, r7
 	mov r1, r6
-	bl _ZN11CLogicThink21getWirelessTeamRosterEi
+	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r5, r0
 	ldr r4, _020BD51C ; =gUnitMan
 	b _020BD13C
