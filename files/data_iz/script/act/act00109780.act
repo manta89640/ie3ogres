@@ -130,10 +130,10 @@ function 1, 4097 {
             play_se 2, 5 &
         }
         at_frame 32 {
-            play_se 2, 7 &
+            play_se 2, 1 &
         }
-        at_frame 32 {
-            play_se 2, 10 &
+        at_frame 36 {
+            play_se 2, 6 &
         }
         at_frame 58 {
             play_se 2, 6 &

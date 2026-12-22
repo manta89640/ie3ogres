@@ -234,7 +234,7 @@ def heading(t, side):
 
 
 def kick_camera_yaw(t):
-    return lerp(-49, -72, smooth(span(t, T_CUT4, T_WHIP)))
+    return lerp(-57, -90, smooth(span(t, T_CUT4, T_COIL)))
 
 
 def _lion_kin(t, side):
@@ -833,19 +833,17 @@ def camera_at(cut_nn, t):
         return eye, add3(cp, [0, lerp(5, 9, u), 2])
 
     if cut_nn == "04":
-        zoom = smooth(span(t, T_ROAR - .04, T_WHIP + .04))
-        target = add3(IMPACT_PT, [1, lerp(2, 1.6, zoom), lerp(-9, -11, zoom)])
-        framing = smooth(span(t, T_ROAR, T_COIL)) * (1 - smooth(span(t, T_IMPACT, T_HITSTOP)))
-        target[1] += framing * (4 + 4 * pulse(t, T_AIR_KICK, .24, .25))
-        target[2] += 5 * framing
-        press = ease_out(span(t, T_IMPACT, T_HITSTOP), 2)
-        eye = add3(target, kit.apply3([0, lerp(-20, -4, zoom), lerp(103, 52, zoom) + 19 * framing - 3 * press],
-                                       kit.yaw(kick_camera_yaw(t))))
+        rise = smooth(span(t, T_CUT4, T_COIL))
+        swing = smooth(span(t, T_AIR_KICK, T_IMPACT))
+        focus = lerp3([0, 2, -9], [0, 13, -7], rise)
+        target = add3(IMPACT_PT, lerp3(focus, [0, 1, -9], swing))
+        offset = lerp3([0, -20, 103], [0, -5, 84], rise)
+        eye = add3(target, kit.apply3(lerp3(offset, [0, 8, 59], swing), kit.yaw(kick_camera_yaw(t))))
         u = span(t, T_HITSTOP, T_CUT5)
         eye = lerp3(eye, add3(IMPACT_PT, [-145, 122, -54]), u ** 1.08)
         look = lerp3(target, ball_path(t), .46 * ease_out(u, 2) + .40 * math.sin(math.pi * u))
         sh = shake(t * KF, T_BURST * KF, 2.4, decay=6, length=9)
-        recoil = shake(t * KF, T_IMPACT * KF, 1.15, decay=4, length=5)
+        recoil = shake(t * KF, T_IMPACT * KF, .45, decay=4, length=5)
         return add3(eye, sh), add3(look, recoil)
 
     if cut_nn == "05":
@@ -1280,8 +1278,9 @@ def build_vfx_pac(ref_joints):
             flash = add3(bp, scale3(unit(sub3(bp, eye)), 4))
             u = span(t, T_IMPACT, T_HITSTOP)
             tracks["shock"].show(f, flash, kit.billboard(flash, eye), .21 + .74 * ease_out(u, 2), 31 * (1 - u))
-            tracks["imp_rays"].show(f, flash, kit.billboard(flash, eye, spin=22 * u), .92 - .46 * u, 31)
-            tracks["ball_orb"].show(f, flash, kit.billboard(flash, eye), .85, 29)
+            bloom = span(t, T_IMPACT, T_IMPACT + 1 / VFX_KF)
+            tracks["imp_rays"].show(f, flash, kit.billboard(flash, eye, spin=22 * u), (.92 - .46 * u) * bloom, 31)
+            tracks["ball_orb"].show(f, flash, kit.billboard(flash, eye), .85 * bloom, 29)
         if T_BURST <= t < T_CUT5:
             blast = ball_path(T_BURST + .05)
             age = t - T_BURST
@@ -1430,7 +1429,8 @@ CUES = [
     ("01", T_CUT1,           "elec_surge"),
     # Cut 02: かえんいっぴつ leg spiral + skyward leap!
     ("02", T_CUT2 + 0.04,    "fire_ignite"),
-    ("02", T_LAUNCH,         "kick_smash"),
+    ("02", T_LAUNCH,         "cmd_snap"),
+    ("02", T_LAUNCH + 2 / KF, "leap_whoosh"),
     ("02", T_LEAP,           "leap_whoosh"),
     ("02", T_LEAP + 0.04,    "fire_ignite"),
     ("02", T_LION_LEAP,      "elec_surge"),
@@ -1458,6 +1458,8 @@ def paw_cues():
         touchdown = T_LION_DASH + (stride + front - STRIDE_OFFSET) / STRIDE_HZ
         frame = math.ceil(touchdown * VFX_KF)
         cue = frame / VFX_KF
+        if cue == T_LAUNCH:
+            continue
         cut = next(nn for nn, start, end in CUT_TIMES if start <= cue < end)
         yield cut, cue, "paw_thud"
 
