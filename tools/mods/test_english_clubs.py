@@ -47,7 +47,7 @@ def test_route():
         assert row[6].rstrip(b'\0').decode('cp932') == name
         assert row[9:13] == (slot-1 if i else 0, slot+1, -1, -1)
         assert [r[1] for r in results if r[0] == match] == [slot]
-        assert (struct.unpack_from('<H', games, match*48+4)[0] == 151) == (i in (0, 2, 3))
+        assert struct.unpack_from('<H', games, match*48+4)[0] == (151, 152, 151, 151, 153, 153)[i]
         assert struct.unpack_from('<HBB2xH4xH4xH', games, match*48) == (
             FIRST_TEAM+i, 1, level, 567 if i == 4 else 565, bonus, (1, 4, 1, 1, 1, 37)[i])
         assert [j for j in range(len(games)//48) if struct.unpack_from('<H', games, j*48+12)[0] == bonus] == [match]

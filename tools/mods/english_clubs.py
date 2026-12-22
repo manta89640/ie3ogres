@@ -29,8 +29,9 @@ CLUBS = (
 )
 POSITIONS = ((30, 44), (84, 44), (138, 44), (192, 44), (192, 106), (138, 106), (84, 106))
 TEMPLATES = (77, 76, 79, 81, 83, 86)
-ST_MARYS, FRATTON_PARK = 151, 152
-STADIUMS = {706: ST_MARYS, 707: FRATTON_PARK, 708: ST_MARYS, 709: ST_MARYS}
+ST_MARYS, FRATTON_PARK, WEMBLEY = 151, 152, 153
+STADIUMS = {706: ST_MARYS, 707: FRATTON_PARK, 708: ST_MARYS, 709: ST_MARYS,
+            ARSENAL_MATCH: WEMBLEY, 711: WEMBLEY}
 
 
 def squads(game):
@@ -73,8 +74,7 @@ def fixtures(game):
         assert struct.unpack_from('<H', raw, start)[0] in (0, FIRST_TEAM+i)
         raw[start:start+46] = raw[source:source+46]
         struct.pack_into('<HBB', raw, start, FIRST_TEAM+i, 1, level)
-        if FIRST_MATCH+i in STADIUMS:
-            struct.pack_into('<H', raw, start+4, STADIUMS[FIRST_MATCH+i])
+        struct.pack_into('<H', raw, start+4, STADIUMS[FIRST_MATCH+i])
         player_kit = SOUTHAMPTON_AWAY if FIRST_MATCH+i == ARSENAL_MATCH else SOUTHAMPTON_HOME
         struct.pack_into('<H', raw, start+6, player_kit)
         struct.pack_into('<H', raw, start+12, bonus)

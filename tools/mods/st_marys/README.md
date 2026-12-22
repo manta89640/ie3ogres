@@ -1,6 +1,6 @@
 # St Mary’s
 
-Field 151 uses `mf99g11` for the overhead match and `mv99g11` for 3D scenes. The two England games on the Shroud route are matches 703 and 704. In Hissatsu Debug, step left twice from stadium 3 to reach 151.
+Field 151 uses `mf99g11` for the overhead match and `mv99g11` for 3D scenes. The two England games on the Shroud route are matches 703 and 704. In Hissatsu Debug, step left three times from stadium 3 to reach 151.
 
 Edit the stand profiles in `tools/mods/st_marys.py` and the indexed PNGs here. Keep the original sheet dimensions and 16-colour palettes. In `terrace`, index zero takes the FFI spectators and recolours them with the sheet palette. Keep the gaps around the white seats in `northam` and `chapel` transparent so the crowd and stairways continue behind both inscriptions. The roof trusses and railings use the same transparency index. The portals, screen housings, dugouts and roof walkways have separate faces.
 

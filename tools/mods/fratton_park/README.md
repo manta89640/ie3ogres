@@ -1,6 +1,6 @@
 # Fratton Park
 
-The Portsmouth fixture on the English clubs route uses match 707 and field 152. In Hissatsu Debug, step left from stadium 3 to preview the 3D stage. The overhead match uses `mf99g12` and 3D scenes use `mv99g12`.
+The Portsmouth fixture on the English clubs route uses match 707 and field 152. In Hissatsu Debug, step left twice from stadium 3 to preview the 3D stage. The overhead match uses `mf99g12` and 3D scenes use `mv99g12`.
 
 The [ground guide photographs](https://tothe92.co.uk/groundguide/portsmouth.html) and [panoramas](https://www.doof92.co.uk/grounds/portsmouth) informed the four different stand profiles in `tools/mods/fratton_park.py`. The Fratton End faces the Milton End screen. The North Stand has two tiers and the South Stand has the clock gable, press box and dugouts.
 
