@@ -60,8 +60,8 @@ def compile_source(source: str) -> bytes:
     return data
 
 
-def decompile_script(data: bytes, bank: bytes | None = None, hex_functions: bool = True) -> str:
-    return text.format_tree(text.tree_from_insts(ssd.parse(data, strict=False), bank), hex_functions=hex_functions)
+def decompile_script(data: bytes, bank: bytes | None = None, hex_functions: bool = True, map_records: bool = False) -> str:
+    return text.format_tree(text.tree_from_insts(ssd.parse(data, strict=False), bank), hex_functions=hex_functions, map_records=map_records)
 
 
 def decompile_binary(data: bytes) -> str:
@@ -180,7 +180,7 @@ def hashed_name(code: int, data: bytes, suffixes: list[str]) -> str | None:
 
 def unpack_entry(job: tuple[str, bytes, bytes | None, bool]) -> tuple[str, str | None]:
     label, data, bank, hex_functions = job
-    source = decompile_script(data, bank, hex_functions)
+    source = decompile_script(data, bank, hex_functions, map_records=label.endswith(".mr"))
     if compile_script(source) != (data, bank):
         return label, None
     return label, source
@@ -235,7 +235,7 @@ def unpack_archive(pkb: Path, pkh: Path, out: Path, pack_exe: Path | None, prefi
 def reformat_entry(path: str) -> str | None:
     source = Path(path).read_text(encoding="utf-8")
     data, bank = compile_script(source)
-    formatted = decompile_script(data, bank, hex_functions=not path.endswith(SOURCE_SUFFIX))
+    formatted = decompile_script(data, bank, hex_functions=not path.endswith(SOURCE_SUFFIX), map_records=path.endswith(".mr"))
     if compile_script(formatted) != (data, bank):
         return f"{path}: reformatted text does not compile to the same bytes"
     if formatted != source:

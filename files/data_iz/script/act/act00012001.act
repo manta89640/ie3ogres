@@ -23,7 +23,7 @@ function 1, 4097 {
     set_player_pos L1, 0, 0.0, 0.0, 0.0
     set_player_pos L2, 0, 0.0, 0.0, 0.0
     set_ball_pos 0, 0.0, 0.0, 0.0
-    load_sprite 0, op_40d8("mbv_c%d", op_4012(2))
+    load_sprite 0, format_caption("mbv_c%d", op_4012(2))
     set_sprite_pos 0, 360, 90
     show_sprite 0, 1
     op_3087 0, 50, 0

@@ -23,7 +23,7 @@ function 1, 4097 {
         break 2
     }
     op_3047
-    if ge(op_40e8(2), 400) {
+    if ge(team_match_id(2), 400) {
         if eq(G31, 2) {
             load_se_bank 2, "3D_003_92"
         }
@@ -40,7 +40,7 @@ function 1, 4097 {
         }
     }
     else 1 {
-        load_se_bank 2, op_40d8("3D_003_%02d", op_40e8(2))
+        load_se_bank 2, format_caption("3D_003_%02d", team_match_id(2))
     }
     create_player L2, 0, 1
     create_player L3, 0, 2

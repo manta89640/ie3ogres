@@ -103,6 +103,16 @@ op(0x303B, "set_effect_mode", "effect", "slot:slot, mode:int, unit:unit?, sub:in
 
 op(0x3FFF, "load_item_icon", "other", "target:int, item:int", "Loads an item icon texture into a model (not used by act scripts).")
 
+op(0x4016, "queue_game_mode", "script", "mode:int, eventCode:code?", "Queues the next mode (2 play, 3 adventure). A nonzero event code replaces slot 2.")
+op(0x403D, "override_match_settings", "match", "field:int, opponent:int, rule:int", "Overrides the pending field, opponent and rule. Zero keeps the existing setting.")
+op(0x4046, "apply_match_record", "match", "row:int", "Loads the zero-based games.json row, including its match script.")
+op(0x40C0, "adjust_stamina_percent", "match", "unit:unit, percent:int, useMax:int", "Adds a percentage of current stamina, or maximum stamina when useMax is 1.")
+op(0x40C1, "adjust_tp_percent", "match", "unit:unit, percent:int, useMax:int", "Adds a percentage of current TP, or maximum TP when useMax is 1.")
+op(0x40D8, "format_caption", "script", "format:str, value:any...", "Formats a short string in a 20-byte buffer.", expr=True)
+op(0x40DC, "match_end_rule", "query", "", "Returns the rule used in end-of-period event conditions.", expr=True)
+op(0x40E8, "team_match_id", "query", "side:int", "Returns the match identifier for the player (1) or opponent (2).", expr=True)
+op(0x412B, "apply_dungeon_match", "match", "", "Applies the current dungeon encounter's game record.")
+
 _BY_NAME = {entry["name"]: code for code, entry in OPCODES.items()}
 assert len(_BY_NAME) == len(OPCODES), "duplicate mnemonic"
 

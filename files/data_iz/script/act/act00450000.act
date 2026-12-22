@@ -1,6 +1,6 @@
 function 1, 4097 {
     load_se_bank 2, "2D_000"
-    load_sprite 0, op_40d8("tcv_c%03d", op_40ee(op_410e()))
+    load_sprite 0, format_caption("tcv_c%03d", op_40ee(op_410e()))
     load_sprite 1, "mbv_c010"
     set_sprite_pos 0, 256, 64
     set_sprite_pos 1, 256, 96

@@ -403,7 +403,7 @@ function 24, 0x2017, 15 {
     op_4097
     op_2016
     op_3070 "★次の章へ⇒⇒⇒%d★", G6
-    op_4016 3, G6
+    queue_game_mode 3, G6
 }
 function 25, 0x2018, 16 {
     set &G8, L16
@@ -521,8 +521,8 @@ function 35, 0x2022, 30 {
     set &G45, 1
     set &G26, op_40ca(2)
     op_4048 op_40ca(2)
-    op_4046 L30
-    op_4016 2
+    apply_match_record L30
+    queue_game_mode 2
     op_3070 "■試合番号＝%d■", L30
     op_3070 "■ゲームモード＝%d■", G10
 }

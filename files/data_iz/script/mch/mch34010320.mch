@@ -130,11 +130,11 @@ function 13, 0x200C {
     set &G21, 0
     set &G26, 0
     op_3018 0, 0, 500
-    op_4016 3
+    queue_game_mode 3
 }
 function 14, 0x200D {
     op_3070 "■MatchFieldSelect"
-    op_403d op_40e2(op_4027()), 0, 0
+    override_match_settings op_40e2(op_4027()), 0, 0
 }
 function 15, 0x200E {
     op_308a 0

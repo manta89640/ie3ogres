@@ -384,7 +384,7 @@ function 22, 0x2015, 13 {
     op_4097
     op_2014
     op_3070 "★次の章へ⇒⇒⇒%d★", G6
-    op_4016 3, G6
+    queue_game_mode 3, G6
 }
 function 23, 0x2016, 14 {
     set &G8, L14
@@ -502,8 +502,8 @@ function 33, 0x2020, 28 {
     set &G45, 1
     set &G26, op_40ca(2)
     op_4048 op_40ca(2)
-    op_4046 L28
-    op_4016 2
+    apply_match_record L28
+    queue_game_mode 2
     op_3070 "■試合番号＝%d■", L28
     op_3070 "■ゲームモード＝%d■", G10
 }

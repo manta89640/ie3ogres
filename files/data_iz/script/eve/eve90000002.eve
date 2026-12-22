@@ -279,11 +279,11 @@ function 20, 0x2013 {
     set &G21, 0
     set &G26, 0
     op_3018 0, 0, 500
-    op_4016 3
+    queue_game_mode 3
 }
 function 21, 0x2014 {
     op_3070 "■MatchFieldSelect"
-    op_403d op_40e2(op_4027()), 0, 0
+    override_match_settings op_40e2(op_4027()), 0, 0
 }
 function 22, 0x2015 {
     op_308a 0
@@ -328,14 +328,14 @@ function 25, 0x100E {
 }
 function 26, 0x1004 {
     fade_out 1
-    op_4016 1
+    queue_game_mode 1
 }
 function 27, 0x1006
-guard or(eq(op_40dc(), 1), ne(op_4006(2), op_4006(1))) {
+guard or(eq(match_end_rule(), 1), ne(op_4006(2), op_4006(1))) {
     op_2012
 }
 function 28, 0x1008
-guard or(eq(op_40dc(), 2), ne(op_4006(2), op_4006(1))) {
+guard or(eq(match_end_rule(), 2), ne(op_4006(2), op_4006(1))) {
     op_2012
 }
 function 29, 0x1029 {

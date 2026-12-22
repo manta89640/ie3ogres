@@ -418,7 +418,7 @@ function 23, 0x2016, 13 {
     op_40f3 1, 1
     op_2015
     op_3070 "★次の章へ⇒⇒⇒%d★", G6
-    op_4016 3, G6
+    queue_game_mode 3, G6
 }
 function 24, 0x2017, 14 {
     set &G8, L14
@@ -584,8 +584,8 @@ function 36, 0x2023, 28 {
     set &G45, 1
     set &G26, op_40ca(2)
     op_4048 op_40ca(2)
-    op_4046 L28
-    op_4016 2
+    apply_match_record L28
+    queue_game_mode 2
     op_3070 "■試合番号＝%d■", L28
     op_3070 "■ゲームモード＝%d■", G10
 }
@@ -773,7 +773,7 @@ guard streq("mr88b04", op_4027()) {
     fade_out 1, 20
     op_4126 0
     set &G8, 0
-    op_4016 3, G6
+    queue_game_mode 3, G6
 }
 function 43, 0x1017
 guard streq("mr88b05", op_4027()) {
@@ -798,7 +798,7 @@ guard streq("mr88b05", op_4027()) {
     fade_out 1, 20
     op_4126 0
     set &G8, 0
-    op_4016 3, G6
+    queue_game_mode 3, G6
 }
 function 44, 0x1023 {
     switch op_2026(op_4053()) {

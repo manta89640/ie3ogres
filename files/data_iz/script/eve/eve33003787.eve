@@ -73,10 +73,10 @@ function 7, 0x2006, 9, 10, 11 {
     set &G10, 6
     set &G45, 1
     set &G36, 0
-    op_4046 L9
-    op_403d 0, L10, L11
+    apply_match_record L9
+    override_match_settings 0, L10, L11
     op_40a4 G15
-    op_4016 2
+    queue_game_mode 2
     op_3070 "■ ScoutBattle ■games=%3d■team=%3d■rule=%2d", L9, L10, L11
 }
 function 8, 0x2007, 12 {

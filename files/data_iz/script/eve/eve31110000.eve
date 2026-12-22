@@ -495,7 +495,7 @@ function 34, 0x2021, 21 {
     op_40f3 1, 1
     op_2020
     op_3070 "★次の章へ⇒⇒⇒%d★", G6
-    op_4016 3, G6
+    queue_game_mode 3, G6
 }
 function 35, 0x2022, 22 {
     set &G8, L22
@@ -661,8 +661,8 @@ function 47, 0x202E, 36 {
     set &G45, 1
     set &G26, op_40ca(2)
     op_4048 op_40ca(2)
-    op_4046 L36
-    op_4016 2
+    apply_match_record L36
+    queue_game_mode 2
     op_3070 "■試合番号＝%d■", L36
     op_3070 "■ゲームモード＝%d■", G10
 }
@@ -2076,8 +2076,8 @@ function 150, 0x1024 {
     set &G10, 2
     set &G26, op_40ca(2)
     op_4048 op_40ca(2)
-    op_4046 op_4075()
-    op_4016 2
+    apply_match_record op_4075()
+    queue_game_mode 2
 }
 function 151, 0x1013
 guard eq(G10, 2) {

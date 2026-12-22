@@ -159,11 +159,11 @@ function 15, 0x200D {
     set &G21, 0
     set &G26, 0
     op_3018 0, 0, 500
-    op_4016 3
+    queue_game_mode 3
 }
 function 16, 0x200E {
     op_3070 "■MatchFieldSelect"
-    op_403d op_40e2(op_4027()), 0, 0
+    override_match_settings op_40e2(op_4027()), 0, 0
 }
 function 17, 0x200F {
     op_308a 0
@@ -345,7 +345,7 @@ function 27, 0x201A {
 }
 function 28, 0x201B {
     op_3070 "■前半終了"
-    if ne(op_40dc(), 9) {
+    if ne(match_end_rule(), 9) {
         if eq(op_4006(2), op_4006(1)) {
             set &G12, 14
             op_2013 1
@@ -387,8 +387,8 @@ function 28, 0x201B {
 }
 function 29, 0x201C {
     op_3070 "■後半戦終了"
-    if and(eq(op_4006(2), op_4006(1)), and(ne(op_40dc(), 10), and(ne(op_40dc(), 1), not(and(le(5, op_40dc()), lt(op_40dc(), 8)))))) {
-        if eq(op_40dc(), 3) {
+    if and(eq(op_4006(2), op_4006(1)), and(ne(match_end_rule(), 10), and(ne(match_end_rule(), 1), not(and(le(5, match_end_rule()), lt(match_end_rule(), 8)))))) {
+        if eq(match_end_rule(), 3) {
             set &G12, 23
             op_2013 1
             set &F2, op_2012(F2)
@@ -453,7 +453,7 @@ function 30, 0x201D {
 }
 function 31, 0x201E {
     op_3070 "■延長後半終了"
-    if and(eq(op_4006(2), op_4006(1)), or(eq(op_40dc(), 3), eq(op_40dc(), 4), eq(op_40dc(), 8))) {
+    if and(eq(op_4006(2), op_4006(1)), or(eq(match_end_rule(), 3), eq(match_end_rule(), 4), eq(match_end_rule(), 8))) {
         set &G12, 23
         op_2013 1
         set &F2, op_2012(F2)

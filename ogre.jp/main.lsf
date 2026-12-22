@@ -1069,6 +1069,8 @@ Overlay overlay131
 {
 	After overlay126
 	Object main.nef.p/asm_overlay131_overlay131.s.o
+	Object main.nef.p/src_script_CSceneScriptMatchSetup.cpp.o
+	Object main.nef.p/asm_overlay131_scriptAdventureCommands.s.o
 }
 Overlay overlay132
 {

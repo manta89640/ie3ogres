@@ -305,11 +305,11 @@ function 21, 0x2013 {
     set &G21, 0
     set &G26, 0
     op_3018 0, 0, 500
-    op_4016 3
+    queue_game_mode 3
 }
 function 22, 0x2014 {
     op_3070 "■MatchFieldSelect"
-    op_403d op_40e2(op_4027()), 0, 0
+    override_match_settings op_40e2(op_4027()), 0, 0
 }
 function 23, 0x2015 {
     op_308a 0
@@ -491,7 +491,7 @@ function 33, 0x2020 {
 }
 function 34, 0x2021 {
     op_3070 "■前半終了"
-    if ne(op_40dc(), 9) {
+    if ne(match_end_rule(), 9) {
         if eq(op_4006(2), op_4006(1)) {
             set &G12, 14
             op_2019 1
@@ -533,8 +533,8 @@ function 34, 0x2021 {
 }
 function 35, 0x2022 {
     op_3070 "■後半戦終了"
-    if and(eq(op_4006(2), op_4006(1)), and(ne(op_40dc(), 10), and(ne(op_40dc(), 1), not(and(le(5, op_40dc()), lt(op_40dc(), 8)))))) {
-        if eq(op_40dc(), 3) {
+    if and(eq(op_4006(2), op_4006(1)), and(ne(match_end_rule(), 10), and(ne(match_end_rule(), 1), not(and(le(5, match_end_rule()), lt(match_end_rule(), 8)))))) {
+        if eq(match_end_rule(), 3) {
             set &G12, 23
             op_2019 1
             set &F6, op_2018(F6)
@@ -599,7 +599,7 @@ function 36, 0x2023 {
 }
 function 37, 0x2024 {
     op_3070 "■延長後半終了"
-    if and(eq(op_4006(2), op_4006(1)), or(eq(op_40dc(), 3), eq(op_40dc(), 4), eq(op_40dc(), 8))) {
+    if and(eq(op_4006(2), op_4006(1)), or(eq(match_end_rule(), 3), eq(match_end_rule(), 4), eq(match_end_rule(), 8))) {
         set &G12, 23
         op_2019 1
         set &F6, op_2018(F6)
@@ -796,7 +796,7 @@ guard eq(F1, 10) {
     op_301d @"それは　{気|き}のせいでしょ。\nまあ　{確|たし}かにデザートライオンは\nよく{走|はし}りますがね。", "", "", ""
     op_301e
     for &F2, 1, 11, 1 {
-        op_40c0 op_406a(1, F2), -25, 0
+        adjust_stamina_percent op_406a(1, F2), -25, 0
     }
     set &F1, 20
     op_306b 4
@@ -1116,7 +1116,7 @@ guard eq(F1, 30) {
     op_301d @"{虎丸|とらまる}のＴＰが{全|ぜん}{回復|かいふく}！\n{虎丸|とらまる}にボールを{回|まわ}して\nシュートを{打|う}たせよう！", "", "", "", "", "", ""
     op_301e
     load_se_bank 1, "2D_000"
-    op_40c1 3001, 100, 1
+    adjust_tp_percent 3001, 100, 1
     op_4059 3001, 160
     op_40fd 0
     op_40fc 1
@@ -1133,7 +1133,7 @@ guard eq(F1, 40), eq(op_4009(), 3001), eq(op_40eb(), 0) {
     op_301d @"{虎丸|とらまる}の{力|ちから}がみなぎる…。\n{虎丸|とらまる}のＴＰが{全|ぜん}{回復|かいふく}！", "", "", "", "", ""
     op_301e
     load_se_bank 1, "2D_000"
-    op_40c1 3001, 100, 1
+    adjust_tp_percent 3001, 100, 1
     set &F1, 50
     op_406f 1, 3001, 160
     set &F5, or(F5, 15)
@@ -1254,5 +1254,5 @@ function 65, 0x201B {
     play_se 1, 1 &
     op_2007 1, "go_01", 180
     op_307c
-    op_4016 1
+    queue_game_mode 1
 }

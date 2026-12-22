@@ -305,11 +305,11 @@ function 21, 0x2013 {
     set &G21, 0
     set &G26, 0
     op_3018 0, 0, 500
-    op_4016 3
+    queue_game_mode 3
 }
 function 22, 0x2014 {
     op_3070 "■MatchFieldSelect"
-    op_403d op_40e2(op_4027()), 0, 0
+    override_match_settings op_40e2(op_4027()), 0, 0
 }
 function 23, 0x2015 {
     op_308a 0
@@ -491,7 +491,7 @@ function 33, 0x2020 {
 }
 function 34, 0x2021 {
     op_3070 "■前半終了"
-    if ne(op_40dc(), 9) {
+    if ne(match_end_rule(), 9) {
         if eq(op_4006(2), op_4006(1)) {
             set &G12, 14
             op_2019 1
@@ -533,8 +533,8 @@ function 34, 0x2021 {
 }
 function 35, 0x2022 {
     op_3070 "■後半戦終了"
-    if and(eq(op_4006(2), op_4006(1)), and(ne(op_40dc(), 10), and(ne(op_40dc(), 1), not(and(le(5, op_40dc()), lt(op_40dc(), 8)))))) {
-        if eq(op_40dc(), 3) {
+    if and(eq(op_4006(2), op_4006(1)), and(ne(match_end_rule(), 10), and(ne(match_end_rule(), 1), not(and(le(5, match_end_rule()), lt(match_end_rule(), 8)))))) {
+        if eq(match_end_rule(), 3) {
             set &G12, 23
             op_2019 1
             set &F7, op_2018(F7)
@@ -599,7 +599,7 @@ function 36, 0x2023 {
 }
 function 37, 0x2024 {
     op_3070 "■延長後半終了"
-    if and(eq(op_4006(2), op_4006(1)), or(eq(op_40dc(), 3), eq(op_40dc(), 4), eq(op_40dc(), 8))) {
+    if and(eq(op_4006(2), op_4006(1)), or(eq(match_end_rule(), 3), eq(match_end_rule(), 4), eq(match_end_rule(), 8))) {
         set &G12, 23
         op_2019 1
         set &F7, op_2018(F7)
@@ -673,7 +673,7 @@ function 50, 0x2026 {
     op_301a 1, 3001, 0, 2
     op_301d @"うおおおぉーー！"
     op_301e
-    op_40c1 3001, 100, 1
+    adjust_tp_percent 3001, 100, 1
     load_se_bank 1, "2D_015"
     play_se 1, 220
     op_306b 4
@@ -1013,7 +1013,7 @@ guard eq(F1, 0) {
     op_301e
     fade_out 1
     op_4059 2338, 184
-    op_40c0 2338, -30, 1
+    adjust_stamina_percent 2338, -30, 1
     op_4067 0
     op_40cd 2338, 0
     op_411c 2338, 0
@@ -1239,7 +1239,7 @@ guard eq(F1, 10) {
     op_301e
     load_se_bank 1, "2D_000"
     fade_out 1
-    op_40c0 3006, -30, 1
+    adjust_stamina_percent 3006, -30, 1
     op_404b 881
     op_4059 2, 236
     op_40cd 3006, 0
@@ -2256,5 +2256,5 @@ function 66, 0x201B {
     play_se 1, 1 &
     op_2007 1, "go_01", 180
     op_307c
-    op_4016 1
+    queue_game_mode 1
 }

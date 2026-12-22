@@ -418,7 +418,7 @@ function 23, 0x2016, 13 {
     op_40f3 1, 1
     op_2015
     op_3070 "★次の章へ⇒⇒⇒%d★", G6
-    op_4016 3, G6
+    queue_game_mode 3, G6
 }
 function 24, 0x2017, 14 {
     set &G8, L14
@@ -584,8 +584,8 @@ function 36, 0x2023, 28 {
     set &G45, 1
     set &G26, op_40ca(2)
     op_4048 op_40ca(2)
-    op_4046 L28
-    op_4016 2
+    apply_match_record L28
+    queue_game_mode 2
     op_3070 "■試合番号＝%d■", L28
     op_3070 "■ゲームモード＝%d■", G10
 }
@@ -865,7 +865,7 @@ guard eq(and(G59, 6144), 6144), eq(G10, 1) {
             op_2017 10
             op_4058 4
             op_2023 43
-            op_403d 0, 0, 23
+            override_match_settings 0, 0, 23
             op_40a4 2476
         }
         else 2 {
@@ -900,7 +900,7 @@ guard eq(G8, 10), eq(G9, 1) {
     op_4058 4
     op_2017 20
     op_2023 43
-    op_403d 0, 0, 26
+    override_match_settings 0, 0, 26
     op_40a4 2476
 }
 function 54, 0x1013
@@ -909,7 +909,7 @@ guard eq(G8, 20), eq(G9, 1) {
     op_4058 4
     op_2017 30
     op_2023 43
-    op_403d 0, 0, 29
+    override_match_settings 0, 0, 29
     op_40a4 2476
 }
 function 55, 0x1013

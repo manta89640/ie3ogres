@@ -60,8 +60,7 @@ Opcode names come from `tools/editor/actscript/opcodes.py`; unnamed ones are wri
 always keeps working after a name is added, so renaming opcodes changes only the text, never the binary. After
 adding or changing names run `build.py reformat files/data_iz/script/<dir>/pack.json` for each script directory
 to rewrite the sources (it checks the bytes stay the same; comments are not kept). To rename an opcode that
-already has a name, put the old name in `opcodes.ALIASES` first. Event
-opcode meanings are being worked out on the interpreter side (`docs/fork/events/opcodes-*.md` when merged).
+already has a name, put the old name in `opcodes.ALIASES` first. See [game event opcodes](game-event-opcodes.md) for the runtime handlers.
 
 ### Messages
 
@@ -125,15 +124,38 @@ the `custom-moves` branch) become plain edits of `eve/eve31010000.eve`: the star
 `set &G7, 35080000` calls `op_201b 10010` (story flag) and `op_4019 "mr88b41"` (change map); change those to
 `11100` / `"mr02b09"` and delete the notice-card blocks to get the same result.
 
-### Add a new match
+### Add a match or change the opponent
 
-1. Write `mch/mchNNNNNNNN.mch` (copy a similar match, e.g. `mch34010001.mch`) and add it to `mch/pack.json`.
-2. The match table is `files/data_iz/logic/games.json` (`games.dat`): its records are 48 bytes and hold the match
-   script code as a u32 at offset 0x14 (record 0 = `34010000`, record 1 = `34010001`, ...). The JSON schema
-   currently describes 60-byte records, so the code shows up at shifting `params` offsets; fixing that schema is
-   needed before adding a record cleanly.
-3. Open: which event opcode starts a match (with the `games.dat` record index), and how teams, field and rules in
-   the record are used; see `docs/fork/game-data.md`.
+Start with [eve32010300.eve](../../files/data_iz/script/eve/eve32010300.eve). The call
+`op_2023 36` invokes that file's function `0x2023`. It sets up story globals and passes local
+`L32` to `apply_match_record`. Row 36 selects team 71, field 25, rule 26 and script 34010036.
+[The match script](../../files/data_iz/script/mch/mch34010036.mch) handles the opening in
+function `0x1003`. Local function numbers vary by event. Look up the definition in the same file.
+
+1. Copy a similar match script to an unused code and register its code and file in `mch/pack.json`.
+   Reuse the existing script if only the teams, venue or rules change.
+2. In [games.json](../../files/data_iz/logic/games.json), copy the matching row into a new slot.
+   Keep existing indices stable. Set `scriptCode`, `teamId`, `fieldId`, `ruleId`, and a distinct
+   `matchId` where needed. Preserve the source row's other settings until tested.
+3. Call the local match helper with the **zero-based row index**. The engine reads 48 bytes at
+   `row * 48`. The final two bytes hold `matchId`, which can differ from the index.
+   For example, row 500 contains ID 535. Check the caller for limits when adding rows.
+4. Keep the surrounding story setup and return path. The core transition in the helper looks like this.
+
+```
+apply_match_record 36
+override_match_settings 0, 17, 0
+queue_game_mode 2
+```
+
+The optional middle command changes the opponent to team 17. Its arguments are field, opponent,
+rule, in that order. Zero preserves the applied setting. A nonzero script code at offset 0x14
+requests a type 2 script in slot 1. Mode 2 enters play. Mode 3 returns to adventure, and a
+second nonzero argument to `queue_game_mode` queues a type 1 event in slot 2.
+
+Use [the trigger table](events/loading-evtext.md) to choose a match function and
+[the opcode list](game-event-opcodes.md) to find its C++ handler. Test both winning and losing
+and try skipping the event. A stock checksum pass verifies the original bytes only.
 
 ## Tools
 

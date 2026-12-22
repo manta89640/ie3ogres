@@ -439,7 +439,7 @@ function 26, 0x2019, 17 {
     op_40f3 1, 1
     op_2018
     op_3070 "★次の章へ⇒⇒⇒%d★", G6
-    op_4016 3, G6
+    queue_game_mode 3, G6
 }
 function 27, 0x201A, 18 {
     set &G8, L18
@@ -605,8 +605,8 @@ function 39, 0x2026, 32 {
     set &G45, 1
     set &G26, op_40ca(2)
     op_4048 op_40ca(2)
-    op_4046 L32
-    op_4016 2
+    apply_match_record L32
+    queue_game_mode 2
     op_3070 "■試合番号＝%d■", L32
     op_3070 "■ゲームモード＝%d■", G10
 }
@@ -1363,7 +1363,7 @@ guard or(streq(op_4027(), "mr17d01"), streq(op_4027(), "mr17d02"), streq(op_4027
 }
 function 61, 0x1014
 guard or(streq(op_4027(), "mr17d01"), streq(op_4027(), "mr17d02"), streq(op_4027(), "mr17d03"), streq(op_4027(), "mr17d04"), streq(op_4027(), "mr17d05"), streq(op_4027(), "mr17d06"), streq(op_4027(), "mr17d91"), streq(op_4027(), "mr17d92")) {
-    op_412b
+    apply_dungeon_match
     op_301a 1, op_4015(), 0, 2
     op_301d @"{先|さき}ヘ　ススミタイナラ\nワタシニ　{勝|か}ッテミロ！", "", ""
     op_301e
@@ -1373,7 +1373,7 @@ guard or(streq(op_4027(), "mr17d01"), streq(op_4027(), "mr17d02"), streq(op_4027
     set &G26, op_40ca(2)
     op_4048 op_40ca(2)
     op_4058 4
-    op_4016 2
+    queue_game_mode 2
 }
 function 62, 0x1013
 guard or(streq(op_4027(), "mr17d01"), streq(op_4027(), "mr17d02"), streq(op_4027(), "mr17d03"), streq(op_4027(), "mr17d04"), streq(op_4027(), "mr17d05"), streq(op_4027(), "mr17d06"), streq(op_4027(), "mr17d91"), streq(op_4027(), "mr17d92")), eq(G10, 5) {
@@ -1426,7 +1426,7 @@ guard or(streq(op_4027(), "mr17d07"), streq(op_4027(), "mr17d08"), streq(op_4027
 }
 function 64, 0x1014
 guard or(streq(op_4027(), "mr17d07"), streq(op_4027(), "mr17d08"), streq(op_4027(), "mr17d09"), streq(op_4027(), "mr17d10"), streq(op_4027(), "mr17d11"), streq(op_4027(), "mr17d12"), streq(op_4027(), "mr17d93"), streq(op_4027(), "mr17d94")) {
-    op_412b
+    apply_dungeon_match
     op_301a 1, op_4015(), 0, 2
     op_301d @"ヨクゾ　ココマデ{来|き}タ。\n{最後|さいご}ノ{試練|しれん}ハ　１５{分|ふん}ハーフノ{試合|しあい}ダガ\n{勝|か}チ{残|のこ}レルカナ？", "", "", "", "", "", "", ""
     op_301e
@@ -1436,7 +1436,7 @@ guard or(streq(op_4027(), "mr17d07"), streq(op_4027(), "mr17d08"), streq(op_4027
     set &G26, op_40ca(2)
     op_4048 op_40ca(2)
     op_4058 4
-    op_4016 2
+    queue_game_mode 2
 }
 function 65, 0x1013
 guard or(streq(op_4027(), "mr17d07"), streq(op_4027(), "mr17d08"), streq(op_4027(), "mr17d09"), streq(op_4027(), "mr17d10"), streq(op_4027(), "mr17d11"), streq(op_4027(), "mr17d12"), streq(op_4027(), "mr17d93"), streq(op_4027(), "mr17d94")), eq(G10, 5) {

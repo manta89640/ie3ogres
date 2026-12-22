@@ -246,8 +246,8 @@ def format_call(node: dict) -> str:
 FUNCTION_NUMBER_ARGS = {0x3001: 1, 0x3003: 2}
 
 
-def format_statement(node: dict, hex_functions: bool = False) -> str:
-    text = opcodes.mnemonic(node["op"])
+def format_statement(node: dict, hex_functions: bool = False, map_records: bool = False) -> str:
+    text = f"op_{node['op']:04x}" if map_records and 0x4000 <= node["op"] < 0x5000 else opcodes.mnemonic(node["op"])
     if node["args"]:
         args = list(map(format_arg, node["args"]))
         index = FUNCTION_NUMBER_ARGS.get(node["op"])
@@ -261,7 +261,7 @@ def format_statement(node: dict, hex_functions: bool = False) -> str:
     return text
 
 
-def format_tree(tree: list, header: str = "", hex_functions: bool = False) -> str:
+def format_tree(tree: list, header: str = "", hex_functions: bool = False, map_records: bool = False) -> str:
     lines = [f"; {line}" for line in header.splitlines()]
 
     def emit(items: list, depth: int):
@@ -276,7 +276,7 @@ def format_tree(tree: list, header: str = "", hex_functions: bool = False) -> st
                 emit(node["block"], depth + 1)
                 lines.append(INDENT * depth + "}")
             else:
-                lines.append(INDENT * depth + format_statement(node, hex_functions))
+                lines.append(INDENT * depth + format_statement(node, hex_functions, map_records))
 
     emit(tree, 0)
     return "\n".join(lines) + "\n"
