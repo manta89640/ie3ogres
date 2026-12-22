@@ -23,6 +23,7 @@ REPLACED = 195  # トライアングルＺ (keep ザ・クレスト in slot 466)
 
 KF = 30
 SPEED = 0.5
+LIFT_SPEED = 0.4
 
 
 def k(seconds):
@@ -35,10 +36,9 @@ HIT = [0.0, 8.8, 4.6]
 
 T_LIFT_STEP = 0.16
 T_LIFT_PLANT = 0.34
-T_LIFT_BACK = 0.42
 T_LIFT_KICK = 0.54
-T_LIFT_FOLLOW = 0.72
-T_LIFT_RECOVER = 0.90
+T_LIFT_FOLLOW = 24 / KF
+T_LIFT_RECOVER = 31 / KF
 
 T_FLANK_IN = 26 / KF
 T_PLANT = 49 / KF
@@ -242,10 +242,9 @@ def run_direction(side):
 CENTER_KEYS = [
     (0.00, {"waist": [22, 8, 0], "chest": [10, -8, 0], **arms((50, 30, 74), (50, -24, 74))}),
     (T_LIFT_STEP, {"waist": [20, -10, 0], "chest": [8, 10, 0], **arms((48, -22, 70), (48, 34, 70))}),
-    (T_LIFT_PLANT, {"waist": [18, -30, -10], "chest": [6, 20, -4], **arms((32, 50, 50), (42, -36, 66))}),
-    (T_LIFT_BACK, {"waist": [16, -38, -12], "chest": [6, 26, -6], **arms((22, 58, 42), (38, -38, 70))}),
-    (T_LIFT_KICK, {"waist": [-10, 18, -8], "chest": [-6, -12, -4], **arms((40, -28, 52), (22, 56, 40))}),
-    (T_LIFT_FOLLOW, {"waist": [-22, 32, -6], "chest": [-12, -18, -2], **arms((38, -36, 44), (16, 62, 32))}),
+    (T_LIFT_PLANT, {"waist": [15, -24, -8], "chest": [6, 18, -4], **arms((28, 42, 52), (42, -30, 66))}),
+    (T_LIFT_KICK, {"waist": [3, 4, -9], "chest": [1, 2, -4], **arms((29, 20, 47), (42, -21, 48))}),
+    (T_LIFT_FOLLOW, {"waist": [-12, 19, -6], "chest": [-7, -11, -2], **arms((34, -13, 42), (34, -8, 34))}),
     (T_LIFT_RECOVER, {"waist": [14, 0, 0], "chest": [4, 0, 0], **arms((50, 22, 62), (50, 22, 62))}),
     (1.14, {"waist": [18, 0, 0], "chest": [6, 0, 0], **arms((48, -22, 74), (48, -22, 74))}),
     (T_TAKEOFF - 0.03, {"waist": [22, 0, 0], "chest": [6, 0, 0], **arms((44, -36, 80), (44, -36, 80))}),
@@ -264,7 +263,7 @@ CENTER_KEYS = [
 
 def center_waist_offset(t):
     keys = [
-        (0.00, -1.2), (T_LIFT_STEP, -1.6), (T_LIFT_PLANT, -2.5), (T_LIFT_KICK, -1.2), (T_LIFT_FOLLOW, -0.4),
+        (0.00, -1.2), (T_LIFT_STEP, -1.6), (T_LIFT_PLANT, -1.7), (T_LIFT_KICK, -0.9), (T_LIFT_FOLLOW, -0.7),
         (T_LIFT_RECOVER, -2.0), (1.14, -3.4), (T_TAKEOFF - 0.08, -4.2),
         (T_TAKEOFF + 0.16, -0.2), (T_AIR_COIL, 0.0), (T_STRIKE, -0.2), (T_RELEASE, -0.4),
         (T_LAND - 0.04, -1.6), (T_LAND + 0.10, -4.8), (T_LAND + 0.34, -2.2), (CUT_TIMES[-1][2], -1.8),
@@ -297,7 +296,7 @@ def center_root_pos(t, rig):
 
     if t <= T_LIFT_PLANT:
         u = ease_out(span(t, 0.0, T_LIFT_PLANT), 1.4)
-        return [x_lift, 0.0, lerp(-14.0 * s, z_lift, u)]
+        return [x_lift, 0.0, lerp(-12.5 * s, z_lift, u)]
     if t <= T_LIFT_RECOVER:
         return [x_lift, 0.0, z_lift]
     if t <= T_TAKEOFF:
@@ -365,13 +364,32 @@ def center_track(body_nodes, body_type):
         off = add3(kit.apply3(joints["leg1" + side]["t"][f], joints["waist"]["r"][f]), joints["waist"]["t"][f])
         return add3(joints["root"]["t"][f], kit.apply3(off, joints["root"]["r"][f]))
 
-    z_lift = BALL_GROUND[2] - 0.62 * leg
     toe = boot_toe(body_type)
-    # The level boot meets the lower rear quadrant of the radius-two ball.
-    kick_pt = sub3(sub3(BALL_GROUND, [0.0, 1.2, 1.6]), toe)
-    contact = k(T_LIFT_KICK) / KF
-    lift_plant_L = [max(3.0, 3.4 * s), 1.45, z_lift + 0.6 * s]
-    lift_plant_R_end = [0.2 * s, 1.45, z_lift - 0.6 * s]
+    contact = k(T_LIFT_KICK)
+    step, recover = k(T_LIFT_STEP), k(T_LIFT_RECOVER)
+    kick_chain = ["leg3R", "leg2R", "leg1R", "waist", "root"]
+    # Thigh pitch, knee flexion and ankle pitch. The knee leads the boot through contact.
+    swing = kit.pose_track([
+        (step, [-32, 70, -38]), (8, [-24, 115, -44]), (10, [2, 107, -30]),
+        (12, [-8, 108, -29]), (14, [-29, 92, -36]), (contact, [-41, 60, -19]),
+        (18, [-54, 50, 1]), (21, [-74, 34, 12]), (k(T_LIFT_FOLLOW), [-82, 25, 14]),
+        (27, [-68, 42, 6]), (29, [-49, 74, -25]), (recover, [-40, 82, -42]),
+    ], FRAMES)
+    for f in range(step, recover + 1):
+        thigh, knee, ankle = swing[f]
+        joints["leg1R"]["r"][f] = author.mul3(author.axis(0, thigh), kit.transpose(joints["waist"]["r"][f]))
+        joints["leg2R"]["r"][f] = author.axis(0, knee)
+        joints["leg3R"]["r"][f] = author.axis(0, ankle)
+
+    # Anchor the level toe on the lower rear quadrant of the radius-two ball.
+    shift = sub3(sub3(BALL_GROUND, [0.0, 1.2, 1.6]), kit.world_point(joints, kick_chain, contact, toe))
+    for f in range(k(1.14)):
+        weight = 1 - smooth(span(f, k(T_LIFT_FOLLOW), k(1.14)))
+        joints["root"]["t"][f] = add3(joints["root"]["t"][f], kit.scale3(shift, weight))
+
+    lift_plant_L = [max(3.0, 3.4 * s), 1.8, hip_world("L", contact)[2] + 0.9 * s]
+    lift_plant_R = kit.world_point(joints, kick_chain, step)
+    lift_plant_R_end = kit.world_point(joints, kick_chain, recover)
     crouch_L = [3.2 * s, 1.45, -4.6 * s]
     crouch_R = [-0.4 * s, 1.45, -5.8 * s]
 
@@ -380,7 +398,6 @@ def center_track(body_nodes, body_type):
         root_t, root_r = joints["root"]["t"][f], joints["root"]["r"][f]
         hip_L = hip_world("L", f)
         hip_R = hip_world("R", f)
-        follow_pt = [0.2 * s, hip_R[1] + 0.10 * leg, hip_R[2] + 0.93 * leg]
 
         def local(pt):
             return kit.apply3(sub3(pt, root_t), kit.transpose(root_r))
@@ -390,7 +407,7 @@ def center_track(body_nodes, body_type):
         l_pole = [0.12, 0.16, 1.0]
         if t < T_LIFT_PLANT:
             u = span(t, 0.0, T_LIFT_PLANT)
-            p_L = add3(lerp3([3.2 * s, 1.45, -13.0 * s], lift_plant_L, smooth(u)),
+            p_L = add3(lerp3([3.2 * s, 1.8, lift_plant_L[2] - 8 * s], lift_plant_L, smooth(u)),
                        [0.0, 3.0 * s * math.sin(math.pi * u), 0.0])
             l_air = math.sin(math.pi * u) * 0.55
         elif t <= T_LIFT_RECOVER:
@@ -419,44 +436,14 @@ def center_track(body_nodes, body_type):
         solve_leg_ik(joints, "L", f, local(p_L), l_pole, foot_frame_root=kit.IDENTITY,
                      air_foot_euler=l_air_euler, air_weight=l_air)
 
+        if step <= f <= recover:
+            continue
         r_air = 0.0
-        foot_frame = kit.IDENTITY
         r_air_euler = [12.0, -8.0, 0.0]
         r_pole = [-0.14, 0.20, 1.0]
-        if t < T_LIFT_STEP:
-            u = span(t, 0.0, T_LIFT_STEP)
-            p_R = add3(lerp3([-0.2 * s, 1.45, -11.2 * s], [0.0, 1.45, -6.4 * s], smooth(u)),
-                       [0.0, 2.4 * s * math.sin(math.pi * u), 0.0])
-            r_air = math.sin(math.pi * u) * 0.45
-        elif t < T_LIFT_BACK:
-            u = smooth(span(t, T_LIFT_STEP, T_LIFT_BACK))
-            back_pt = [hip_R[0] - 0.35 * s, hip_R[1] - 0.36 * leg, hip_R[2] - 0.74 * leg]
-            p_R = lerp3([0.0, 1.45, -6.4 * s], back_pt, u)
-            r_air = smooth(span(t, T_LIFT_STEP, T_LIFT_STEP + 0.14))
-            r_air_euler = [lerp(8.0, 28.0, u), lerp(0.0, -6.0, u), 0.0]
-            r_pole = [-0.10, lerp(0.18, -0.42, u), 0.90]
-        elif t <= contact:
-            u = ease_in(span(t, T_LIFT_BACK, contact), 1.65)
-            back_pt = [hip_R[0] - 0.35 * s, hip_R[1] - 0.36 * leg, hip_R[2] - 0.74 * leg]
-            p_R = lerp3(back_pt, kick_pt, u)
-            r_air = 1.0 - smooth(span(u, 0.1, 0.6))
-            r_air_euler = [lerp(28.0, -14.0, u), -6.0, 0.0]
-            foot_frame = author.axis(0, 42 * (1 - u))
-            r_pole = [-0.14, lerp(-0.42, 0.30, smooth(u)), 0.90]
-        elif t <= T_LIFT_FOLLOW:
-            u = span(t, contact, T_LIFT_FOLLOW)
-            p_R = lerp3(kick_pt, follow_pt, smooth(u ** 1.18))
-            p_R[2] = lerp(kick_pt[2], follow_pt[2], smooth(u))
-            foot_frame = author.axis(0, -3 * math.sin(math.pi * u))
-            r_air = smooth(span(u, 0.35, 0.92))
-            r_air_euler = [10.0, -8.0, 0.0]
-            r_pole = [-0.14, 0.30 + 0.7 * u, 0.90 - 0.8 * u]
-        elif t <= T_LIFT_RECOVER:
-            u = smooth(span(t, T_LIFT_FOLLOW, T_LIFT_RECOVER))
-            p_R = lerp3(follow_pt, lift_plant_R_end, u)
-            r_air = 1.0 - smooth(span(t, T_LIFT_RECOVER - 0.08, T_LIFT_RECOVER))
-            r_air_euler = [10.0, -8.0, 0.0]
-            r_pole = [-0.14, lerp(0.65, 0.20, u), 0.90]
+        if f < step:
+            p_R = lift_plant_R
+            r_pole = [0.0, 0.0, 1.0]
         elif t <= T_TAKEOFF:
             u = smooth(span(t, T_LIFT_RECOVER, T_TAKEOFF - 0.16))
             p_R = add3(lerp3(lift_plant_R_end, crouch_R, u), [0.0, 1.6 * s * math.sin(math.pi * u), 0.0])
@@ -501,13 +488,13 @@ def center_track(body_nodes, body_type):
         else:
             p_R = [root_t[0] - 1.8 * s, 1.45, root_t[2] - 0.9 * s]
 
-        solve_leg_ik(joints, "R", f, local(p_R), r_pole, foot_frame_root=foot_frame,
+        solve_leg_ik(joints, "R", f, local(p_R), r_pole, foot_frame_root=kit.IDENTITY,
                      air_foot_euler=r_air_euler, air_weight=r_air)
 
-    for f in range(k(T_LIFT_BACK), k(T_LIFT_FOLLOW) + 1):
-        tip = kit.world_point(joints, ["leg3R", "leg2R", "leg1R", "waist", "root"], f, toe)
+    for f in range(step, recover + 1):
+        tip = kit.world_point(joints, kick_chain, f, toe)
         gap = math.dist(tip, ball_path(f / KF)) - 2.0
-        if gap < -0.01 or (f == k(T_LIFT_KICK) and gap > 0.01):
+        if gap < -0.01 or (f == contact and gap > 0.01):
             raise ValueError(f"Lift contact error for body {body_type} on frame {f}: gap {gap:.3f}")
 
     for f in range(FRAMES):
@@ -762,9 +749,9 @@ def camera_at(cut_nn, t):
 
     if cut_nn == "00":
         j = kit.shake(t * KF, T_LIFT_KICK * KF, 1.5, decay=2.6, length=8)
-        eye = [lerp(-44.0, -37.0, smooth(u)) + j[0], lerp(7.5, 12.2, smooth(u)) + j[1], lerp(14.0, 18.0, smooth(u)) + j[2]]
-        tilt = smooth(span(t, T_LIFT_BACK, c_end))
-        look = [lerp(0.2, -0.5, smooth(u)), lerp(8.6, 17.5, tilt), lerp(-2.7, 2.2, tilt)]
+        eye = [lerp(-44.0, -47.0, smooth(u)) + j[0], lerp(7.5, 12.2, smooth(u)) + j[1], lerp(14.0, 18.0, smooth(u)) + j[2]]
+        tilt = smooth(span(t, T_LIFT_KICK, c_end))
+        look = [lerp(0.2, -0.5, smooth(u)), lerp(8.6, 15.5, tilt), lerp(-2.7, 2.2, tilt)]
         return eye, look
 
     if cut_nn == "01":
@@ -1284,21 +1271,25 @@ def build_effect_pacs():
 
 # ---------------------------------------------------------------- pacs
 
+def clip_speed(cut):
+    return LIFT_SPEED if cut == "00" else SPEED
+
+
 def clips(suffix, camera=False):
-    if not camera:
-        return kit.clip_table([(f"{nn}_{suffix}", start, end) for nn, start, end in CUTS], SPEED)
     ranges, at = [], 0
     for nn, start, end in CUTS:
-        ranges.append((f"{nn}_{suffix}", at, at + end - start))
-        at += end - start + 1
-    return kit.clip_table(ranges, SPEED)
+        if camera:
+            start, end = at, at + end - start
+            at = end + 1
+        ranges.append((f"{nn}_{suffix}", start, end, clip_speed(nn)))
+    return author.build_ctb(ranges)
 
 
 def player_clips():
     ranges = []
-    for slot, offset in (("s0", 0), ("s1", FRAMES), ("s2", 2 * FRAMES)):
-        ranges += [(f"{nn}_at_{slot}", start + offset, end + offset) for nn, start, end in CUTS]
-    return kit.clip_table(ranges, SPEED)
+    for slot, offset in enumerate((0, FRAMES, 2 * FRAMES)):
+        ranges += [(f"{nn}_at_s{slot}", start + offset, end + offset, clip_speed(nn)) for nn, start, end in CUTS]
+    return author.build_ctb(ranges)
 
 
 def camera_motion(rig_nodes):
@@ -1567,7 +1558,7 @@ def sound_cues(cut):
         if cut_nn != nn:
             continue
         frame = seconds * KF
-        tick = max(0, round((frame - start) / SPEED))
+        tick = max(0, round((frame - start) / clip_speed(nn)))
         lines.append(f"        at_frame {tick} {{\n            play_se 2, {SOUND_INDEX[sound]} &\n        }}\n")
     return "".join(lines)
 
@@ -1640,7 +1631,7 @@ def act_script():
         if i == 0:
             extra = "        at_frame 0 {\n            move_sprite 0, 128, 162, 20\n        }\n"
         elif nn == "04":
-            tick = max(0, round((T_STRIKE * KF - CUTS[i][1]) / SPEED))
+            tick = max(0, round((T_STRIKE * KF - CUTS[i][1]) / clip_speed(nn)))
             extra = (
                 "        at_frame 0 {\n"
                 "            set_effect_mode 0, 0 &\n"
