@@ -203,26 +203,8 @@ function 1, 4097 {
                 at_frame 26 {
                     play_se 2, 3 &
                 }
-                at_frame 32 {
-                    play_se 2, 4 &
-                }
                 at_frame 40 {
                     stop_bgm 0, 0, 1500 &
-                }
-                at_frame 46 {
-                    play_se 2, 5 &
-                }
-                at_frame 68 {
-                    play_se 2, 6 &
-                }
-                at_frame 81 {
-                    play_se 2, 7 &
-                }
-                at_frame 97 {
-                    play_se 2, 8 &
-                }
-                at_frame 118 {
-                    play_se 2, 9 &
                 }
                 at_frame 140 {
                     fade_out 1

@@ -25,13 +25,17 @@ def test_impact_timing():
         keeper_path = keeper.KeeperImpact(goal).path
         assert keeper.CONTACT*2 <= 22 and keeper_path[0][2]-keeper_path[keeper.CONTACT][2] > 145
         assert keeper_path[keeper.BREAK][2]-keeper_path[keeper.BREAK+3][2] > 30
-    signatures = {goals.ZEAL: "heart", goals.TEMPEST: "gale", goals.INFERNO: "elec_shock",
-                  goals.BLOOM: "rupture"}
     for cues in (goals.NET_CUES, keeper.CUES):
+        signatures = {goals.ZEAL: "heart", goals.TEMPEST: "gale", goals.INFERNO: "elec_shock",
+                      goals.BLOOM: "snap" if cues is goals.NET_CUES else "rupture"}
         schedules = set()
         for goal in goals.GOALS:
             end = goals.END if cues is goals.NET_CUES else goal.keeper_end
-            ticks = [tick for tick, _ in cues[goal]] + [end*2-10]
+            ticks = [tick for tick, _ in cues[goal]]
+            if goal == goals.BLOOM and cues is goals.NET_CUES:
+                assert ticks[-1] == goals.BLOOM_CONTACT*2
+            else:
+                ticks.append(end*2-10)
             assert ticks[0] == 0 and all(0 < b-a <= 25 for a, b in zip(ticks, ticks[1:]))
             sounds = {name for _, name in cues[goal]}
             _, available = goals.impact_audio(goal, keeper=cues is keeper.CUES)
@@ -52,6 +56,7 @@ def test_impact_sounds():
             assert f'load_se_bank 2, "{bank}"' in setup
             assert f"set &L4, {goal.command}" in setup
             timeline = source.split(f"case 3, {goal.command}\n", 1)[1].split("break 3", 1)[0]
+            assert timeline.count("play_se ") == len(cues[goal])
             end = goals.END if code >= 120000 else goal.keeper_end
             fade = timeline.split(f"at_frame {end*2-10} {{", 1)[1].split("}", 1)[0]
             assert "fade_out 1" in fade
@@ -67,7 +72,7 @@ def test_bloom_goal_audio():
     cues = dict(goals.NET_CUES[goals.BLOOM])
     assert set(cues.values()) == set(sounds)
     assert cues[2*goals.BLOOM_CONTACT] == "snap"
-    assert [cues[2*f] for f in goals.RELEASES] == ["rupture", "surge", "bloom"]
+    assert list(cues.values()) == ["flight", "spin", "snap"]
     directory = kit.DATA / "sound"
     index = {key: (offset, size, flags) for key, offset, size, flags in
              struct.iter_unpack("<4I", (directory / "sound.pkh").read_bytes())}
@@ -76,6 +81,9 @@ def test_bloom_goal_audio():
             _, expected, _ = goals.bloom._mix_layers(archive, index, layers)
             _, sample, _ = goals.bloom._extract_sample(archive, index, bank, slot)
             assert sample == expected, name
+            if name == "snap":
+                tail = len(kit.dse_decode_adpcm(sample)) / 22050
+                assert tail < (goals.RELEASES[1]-goals.BLOOM_CONTACT) / 30
 
 
 def test_bloom_goal_impact():
