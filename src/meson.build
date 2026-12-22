@@ -77,6 +77,8 @@ ie3ogre_cpp += files(
     'adventurescreen/TaisenRouteLayout.cpp',
     'adventurescreen/TaisenRouteLinks.cpp',
     'adventurescreen/TaisenRouteMap.cpp',
+    'menuscreen/CWirelessOpponentMenu.cpp',
+    'menuscreen/CVsComOpponentMenu.cpp',
     'adventurescreen/TaisenRouteMenu.cpp',
     'adventurescreen/TaisenRouteMenuColors.cpp',
     'adventurescreen/TaisenRouteCursor.cpp',

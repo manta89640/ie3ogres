@@ -906,6 +906,8 @@ Overlay overlay88
 {
 	After overlay16
 	Object main.nef.p/asm_overlay88_overlay88.s.o
+	Object main.nef.p/src_menuscreen_CWirelessOpponentMenu.cpp.o
+	Object main.nef.p/asm_overlay88_opponent_display.s.o
 }
 Overlay overlay89
 {
@@ -921,6 +923,8 @@ Overlay overlay91
 {
 	After overlay16
 	Object main.nef.p/asm_overlay91_overlay91.s.o
+	Object main.nef.p/src_menuscreen_CVsComOpponentMenu.cpp.o
+	Object main.nef.p/asm_overlay91_opponent_display.s.o
 }
 Overlay overlay92
 {

@@ -20,14 +20,16 @@ extern RouteMatchState gRouteMatchState;
 
 struct RouteTeamState
 {
-    u8 teamSettings[0x22];
+    u8 teamSettings[16];
+    u16 lastOpponent;
+    u8 matchSettings[16];
     u8 slot;
 };
 
 struct RouteSaveState
 {
     RouteTeamState team;
-    u8 teamData[0xdd];
+    u8 teamData[0x100 - sizeof(RouteTeamState)];
     RouteMatchState match;
 };
 
@@ -51,7 +53,7 @@ struct TaisenRouteNode
     char secondName[22];
     s16 matchNo;
     s16 links[4];
-    u8 icon;
+    u8 opponentSlot;
     u8 clearConditionId;
     u8 openConditionId;
     u8 level;
