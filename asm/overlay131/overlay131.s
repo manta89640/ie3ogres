@@ -2121,7 +2121,7 @@ FUN_ov131_0213c8e8: ; 0x0213C8E8
 	cmp lr, #0
 	bne _0213C918
 	mov r0, r6
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink14loadScoutIndexEv
 	ldr lr, [r6, #0x7ec]
 	mov r7, #1
 _0213C918:
@@ -6982,7 +6982,7 @@ FUN_ov131_02140dec: ; 0x02140DEC
 	cmp r1, #0
 	bne _02140E20
 	mov r0, r4
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink14loadScoutIndexEv
 	ldr r1, [r4, #0x7ec]
 	mov r0, #1
 	str r1, [r5, #4]
@@ -8343,7 +8343,7 @@ _02142014:
 	mov r0, r11
 	mov r8, r7
 	mov r9, r7
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink14loadScoutIndexEv
 	ldr r0, _021421E8 ; =0x0209C220
 	ldr r5, [r11, #0x7ec]
 	ldrh r6, [r0, #0x6a]

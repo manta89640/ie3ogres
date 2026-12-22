@@ -3412,7 +3412,7 @@ _02062F7C: .word gAudioPlayer
 _02062F80: .word gLogicThink
 _02062F84: .word g2DAdventureLogic
 _02062F88: .word g3DGameMapObject
-_02062F8C: .word unk_02099E8E
+_02062F8C: .word gPracticeRouteIndex
 _02062F90: .word unk_020A17F0
 	arm_func_end FUN_0206296c
 

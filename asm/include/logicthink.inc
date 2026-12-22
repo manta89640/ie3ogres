@@ -145,7 +145,7 @@
 .public _ZN10FileSystem16ReadFileDeferredEPPvPKcPall
 .public _ZN10FileSystem10IsFileBusyEa
 .public OS_Sleep
-.public unk_02090548
+.public _ZN11CLogicThink14loadScoutIndexEv
 .public _ZN10CAllocator10deallocateEPv
 .public STD_GetStringLength
 .public STD_CopyString

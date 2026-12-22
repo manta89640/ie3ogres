@@ -4,17 +4,12 @@
 
 bool CMainMenuScreenEnterName::isPasswordUnit(int unitNo)
 {
-    SLogicThink_7EC *v0 = gLogicThink.unk7EC;
-    int v1 = gLogicThink.unk86A;
-
-    for (int i = 0; i < v1; i++) {
-        if ((v0->unitNo == unitNo) && (v0->unk26 == 253)) {
+    for (int i = 0; i < gLogicThink.scoutCount; i++) {
+        const ScoutSearchEntry &entry = gLogicThink.scoutIndex[i];
+        if (entry.unitNo == unitNo && entry.searchTier == 253) {
             return true;
         }
-
-        v0++;
     }
-
     return false;
 }
 
@@ -1541,7 +1536,7 @@ void CMainMenuScreenEnterName::setupMenu(void)
 
 void CMainMenuScreenEnterName::init(void)
 {
-    gLogicThink.FUN_0204eba0();
+    gLogicThink.loadScoutIndex();
 
     this->state = 0;
     this->mode = MODE_INPUT;

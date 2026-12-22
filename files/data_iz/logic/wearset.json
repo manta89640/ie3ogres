@@ -6869,6 +6869,54 @@
       "param9": 4,
       "kind": 4,
       "paramB": 1
+    },
+    {
+      "teamNo": 53,
+      "type": 1,
+      "palette": 5301,
+      "param4": 1,
+      "param5": 2,
+      "param6": 5301,
+      "param8": 0,
+      "param9": 1,
+      "kind": 1,
+      "paramB": 1
+    },
+    {
+      "teamNo": 53,
+      "type": 2,
+      "palette": 5302,
+      "param4": 24,
+      "param5": 2,
+      "param6": 5302,
+      "param8": 1,
+      "param9": 2,
+      "kind": 2,
+      "paramB": 1
+    },
+    {
+      "teamNo": 53,
+      "type": 1,
+      "palette": 5303,
+      "param4": 1,
+      "param5": 2,
+      "param6": 5303,
+      "param8": 0,
+      "param9": 3,
+      "kind": 3,
+      "paramB": 1
+    },
+    {
+      "teamNo": 53,
+      "type": 2,
+      "palette": 5304,
+      "param4": 24,
+      "param5": 2,
+      "param6": 5304,
+      "param8": 1,
+      "param9": 4,
+      "kind": 4,
+      "paramB": 1
     }
   ]
 }

@@ -30,7 +30,7 @@
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov16_020f5278
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
-.public _ZN11CLogicThink12FUN_0204eba0Ev
+.public _ZN11CLogicThink14loadScoutIndexEv
 .public _ZN8CUnitMan4initEt
 .public FUN_ov16_020efa04
 .public gAudioPlayer

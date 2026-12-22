@@ -677,7 +677,7 @@ FUN_ov104_0212565c: ; 0x0212565C
 	mov r0, #0x54
 	mla r0, r1, r0, r2
 	bx lr
-_02125674: .word unk_02099E8E
+_02125674: .word gPracticeRouteIndex
 _02125678: .word unk_020A12C0
 	arm_func_end FUN_ov104_0212565c
 
@@ -1090,9 +1090,9 @@ _02125B74:
 	ldr r2, _02125FB8 ; =0x021262F4
 	add r0, sp, #0x2a
 	bl sprintf
-	ldr r0, _02125FBC ; =0x02099E8E
+	bl _Z21GetPracticeTitleIndexv
 	ldr r5, _02125FC0 ; =0x021260B8
-	ldrb r2, [r0]
+	mov r2, r0
 	mov r7, #1
 	b _02125C68
 _02125C1C:
@@ -1350,7 +1350,6 @@ _02125FAC: .word gSubScreen1
 _02125FB0: .word gSubScreen2
 _02125FB4: .word ov104_021262F0
 _02125FB8: .word ov104_021262F4
-_02125FBC: .word unk_02099E8E
 _02125FC0: .word ov104_021260B8
 _02125FC4: .word ov104_02126300
 _02125FC8: .word ov104_02126304

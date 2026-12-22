@@ -6031,51 +6031,6 @@ _0204EB80:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end _ZN11CLogicThink23resetWirelessMatchStateEi
 
-	arm_func_start _ZN11CLogicThink12FUN_0204eba0Ev
-_ZN11CLogicThink12FUN_0204eba0Ev: ; 0x0204EBA0
-	stmfd sp!, {r4, r5, r6, lr}
-	sub sp, sp, #8
-	mov r6, r0
-	ldr r0, [r6, #0x7ec]
-	cmp r0, #0
-	addne sp, sp, #8
-	movne r0, #1
-	ldmnefd sp!, {r4, r5, r6, pc}
-	add r0, r6, #0x3ec
-	mvn r4, #0
-	ldr r1, _0204EC34 ; =0x02090548
-	add r2, sp, #4
-	add r0, r0, #0x400
-	mov r3, #0
-	str r4, [sp]
-	bl _ZN10FileSystem16ReadFileDeferredEPPvPKcPall
-	mov r5, r0
-	mov r4, #1
-_0204EBE8:
-	ldrsb r0, [sp, #4]
-	bl _ZN10FileSystem10IsFileBusyEa
-	cmp r0, #0
-	beq _0204EC04
-	mov r0, r4
-	bl OS_Sleep
-	b _0204EBE8
-_0204EC04:
-	cmp r5, #0
-	addeq sp, sp, #8
-	moveq r0, #0
-	ldmeqfd sp!, {r4, r5, r6, pc}
-	ldr r0, _0204EC38 ; =0xBA2E8BA3
-	add r1, r6, #0x800
-	umull r0, r2, r5, r0
-	mov r2, r2, lsr #5
-	strh r2, [r1, #0x6a]
-	mov r0, #1
-	add sp, sp, #8
-	ldmfd sp!, {r4, r5, r6, pc}
-_0204EC34: .word unk_02090548
-_0204EC38: .word 0xBA2E8BA3
-	arm_func_end _ZN11CLogicThink12FUN_0204eba0Ev
-
 	arm_func_start _ZN11CLogicThink12FUN_0204ec3cEv
 _ZN11CLogicThink12FUN_0204ec3cEv: ; 0x0204EC3C
 	stmfd sp!, {r4, lr}
@@ -6102,7 +6057,7 @@ FUN_0204ec70: ; 0x0204EC70
 	cmp r2, #0
 	mov r1, #0
 	bne _0204EC94
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink14loadScoutIndexEv
 	mov r1, #1
 _0204EC94:
 	add r0, r5, #0x800
@@ -8963,8 +8918,4 @@ unk_0209050C:
 	.global unk_02090528
 unk_02090528:
 	.asciz "/data_iz/logic/unitbase_npc.dat"
-	.balign 4, 0
-	.global unk_02090548
-unk_02090548:
-	.asciz "logic/usearch.dat"
 	.balign 4, 0

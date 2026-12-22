@@ -1787,7 +1787,7 @@ _0211B7F4:
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _0211B828: .word ov49_0211C940
-_0211B82C: .word unk_02099E8E
+_0211B82C: .word gPracticeRouteIndex
 _0211B830: .word ov49_0211C9FC
 	arm_func_end FUN_ov49_0211b7d8
 

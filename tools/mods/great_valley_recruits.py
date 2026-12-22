@@ -12,6 +12,11 @@ RECRUITS = UNITS[11:16]
 SCOUT_EVENT = 33000000
 # Existing early-game encounters supply the spawn, phone directions and dialogue.
 ENCOUNTERS = ((3848, 147), (3611, 302), (3910, 108), (3706, 275), (399, 329))
+SHROUD = UNITS[16:]
+SHROUD_ENCOUNTERS = ((3611, 105), (3706, 219))
+SHROUD_NAMES = (('サーレム', 'さーれむ'), ('バルテミ', 'ばるてみ'))
+PRINCIPAL = 36110526
+ROUTE_QUESTION = 'シュラウドルートに挑むかい？\\n「いいえ」で通常ルートだよ。'
 MACHINE = 35130473
 CHAPTER_FOUR = 31040000
 SEARCH_TIER = 204
@@ -44,6 +49,28 @@ def name_search(script, messages):
     return encode(tree), messages + struct.pack('>I', size) + body
 
 
+def route_choice(script, messages):
+    if ROUTE_QUESTION.encode('cp932') in messages:
+        return script, messages
+    tree = text.tree_from_insts(ssd.parse(script, False))
+    blocks = [node['block'] for node in tree if 'block' in node]
+    talk, = (body for body in blocks if any(n.get('op') == 0x30F5 for n in body))
+    result, = (body for body in blocks if body[-2:] == [call(0x4097), call(0x201E)])
+    menu = talk[7]['block']
+    assert menu[2] == call(0x2041)
+    body = ROUTE_QUESTION.encode('cp932') + b'\0'
+    body += bytes(-len(body) % 4)
+    size = len(body) + 4
+    prompt = call(0x301D, {'str': f'@{len(messages)},{size}'})
+    prompt['wait'] = 0
+    clear = call(0x7001, {'ptr': 'G63'}, 0)
+    menu[1:1] = [clear, talk[3], prompt, call(0x3057), call(0x6008, expr(0x4020)),
+                 {'block': [call(0x7001, {'ptr': 'G63'}, 669)]}, call(0x301E)]
+    talk[-1]['block'].insert(0, clear)
+    result.insert(-1, clear)
+    return encode(tree), messages + struct.pack('>I', size) + body
+
+
 def install_recruits():
     search = LOGIC / 'usearch.dat'
     scout = LOGIC / 'ScoutData.dat'
@@ -55,8 +82,16 @@ def install_recruits():
         index[target+38] = SEARCH_TIER
         index[target+40] = index[donor+40]
         index[target+43] &= ~16
+    assert all(index[p+38] != 203 for p in offsets.values())
+    for unit, (source, _), (name, reading) in zip(SHROUD, SHROUD_ENCOUNTERS, SHROUD_NAMES, strict=True):
+        target = offsets[unit]
+        struct.pack_into('<16s18s', index, target, name.encode('cp932'), reading.encode('cp932'))
+        index[target+38] = 201
+        index[target+40] = index[offsets[source]+40]
+        index[target+43] = 2
     tiers = bytearray(scout.read_bytes())
     struct.pack_into('<H', tiers, 2 + (SEARCH_TIER-1)*4, 8)
+    struct.pack_into('<HH', tiers, 2 + 202*4, 32, 100)
     updates = {search: index, scout: tiers}
     archives = {}
     for name in ('eve', 'evet'):
@@ -64,10 +99,11 @@ def install_recruits():
         archives[name] = dict(read_archive(*paths))
     events, messages = archives['eve'], archives['evet']
     events[MACHINE], messages[MACHINE] = name_search(events[MACHINE], messages[MACHINE])
+    events[PRINCIPAL], messages[PRINCIPAL] = route_choice(events[PRINCIPAL], messages[PRINCIPAL])
     with tempfile.TemporaryDirectory() as temp:
         for name, records in archives.items():
             paths = [DATA / 'script' / (name + ext) for ext in ('.pkb', '.pkh')]
-            for unit, (source, team) in zip(RECRUITS, ENCOUNTERS, strict=True):
+            for unit, (source, team) in zip(RECRUITS + SHROUD, ENCOUNTERS + SHROUD_ENCOUNTERS, strict=True):
                 event = records[SCOUT_EVENT + source]
                 if name == 'eve':
                     instructions = ssd.parse(event, False)

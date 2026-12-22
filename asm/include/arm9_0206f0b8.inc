@@ -175,7 +175,7 @@
 .public unk_020916F4
 .public unk_02091710
 .public unk_0209172C
-.public _ZN11CLogicThink12FUN_0204eba0Ev
+.public _ZN11CLogicThink14loadScoutIndexEv
 .public _Z22CheckMatchSpecialRuleBPvi
 .public _ZN11CLogicThink12FUN_0204ec3cEv
 .public gSpecialRuleCtxB

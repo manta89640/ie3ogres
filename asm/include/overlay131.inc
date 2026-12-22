@@ -53,7 +53,7 @@
 .public unk_020A0C64
 .public FUN_0205076c
 .public unk_020A12B4
-.public _ZN11CLogicThink12FUN_0204eba0Ev
+.public _ZN11CLogicThink14loadScoutIndexEv
 .public gPkDebugInput
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_020509d8

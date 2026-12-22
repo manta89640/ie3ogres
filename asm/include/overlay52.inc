@@ -4,7 +4,7 @@
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public _ZN11CLogicThink12FUN_0204eba0Ev
+.public _ZN11CLogicThink14loadScoutIndexEv
 .public FUN_02071fac
 .public MI_CpuFill8
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData

@@ -115,7 +115,7 @@ def sprite_palette(code):
     shirt = palette('uni00')
     shorts = palette('pants00')
     socks = palette('socks00')
-    if code in (5101, 5103):
+    if code % 100 in (1, 3):
         boots = (0x1cc4, 0x3927)
         return (*boots, socks[3], socks[5], shirt[0], shorts[9], shorts[14],
                 shirt[10], shirt[15], shirt[4], shirt[0])
@@ -125,17 +125,17 @@ def sprite_palette(code):
             shorts[14], shirt[1], shirt[4], shirt[10], shirt[15])
 
 
-def sync_sprite_palettes():
+def sync_sprite_palettes(codes=range(5101, 5105)):
     path = DATA / 'spr/char'
     header = path / 'ppb.pkh'
     payload = path / 'ppb.pkb'
     records = {row[0]: row for row in struct.iter_unpack('<4I', header.read_bytes())}
     original = payload.read_bytes()
     data = bytearray(original)
-    for code in range(5101, 5105):
+    for code in codes:
         key = zlib.crc32(f'ppb{code:04}.plt'.encode())
         if key not in records:
-            template = zlib.crc32(f'ppb{code - 5100:04}.plt'.encode())
+            template = zlib.crc32(f'ppb{code % 100:04}.plt'.encode())
             offset = records[template][1]
             records[key] = (key, len(data), 32, 0)
             data.extend(original[offset:offset + 32])
@@ -158,7 +158,7 @@ def install_kit(game, assets):
     keys = struct.unpack_from(f'<{count}I', index, 48)
     palettes = dict(zip(keys, struct.iter_unpack('32s', payload.read_bytes()), strict=True))
     wear = game.doc('wearset.json')['entries']
-    assert len(wear) == WEAR or (len(wear) == WEAR + 4 and wear[WEAR]['teamNo'] == 51)
+    assert len(wear) == WEAR or (len(wear) >= WEAR + 4 and wear[WEAR]['teamNo'] == 51)
     new_wear = []
     for number, role in enumerate(('Field', 'Keeper'), 1):
         for path in sorted((assets / 'Portraits' / role).glob('*.png')):
@@ -184,7 +184,7 @@ def install_kit(game, assets):
         new_wear.append(dict(wear[variant], teamNo=51, palette=5100+variant, param6=5100+variant,
                              param4=1 if variant % 2 else 24, param5=SPRITE_SET))
     sync_sprite_palettes()
-    wear[WEAR:] = new_wear
+    wear[WEAR:WEAR+4] = new_wear
     game.save_simple('wearset.json', wear)
     body = b''.join(palettes[key][0] for key in sorted(palettes))
     head = index[:48] + struct.pack(f'<{len(palettes)}I', *sorted(palettes))
@@ -218,8 +218,10 @@ def squad(game):
         member.update(unitNo=UNITS[number-1] if number<=18 else 0,
                       rosterSlot=number if number<=16 else 0, uniformNo=number if number<=18 else 0,
                       levelOffset=0, aiCmdMode=0)
-    assert teams[-1]['code'] < TEAM or teams[-1]['name']==base['name']
-    game.write('team.json', dict(game.doc('team.json'), entries=[t for t in teams if t['code'] != TEAM]+[base]))
+    by_team = {team['code']: team for team in teams}
+    assert TEAM not in by_team or by_team[TEAM]['name'] == base['name']
+    by_team[TEAM] = base
+    game.save_teams(list(by_team.values()))
 
 
 def items(game):

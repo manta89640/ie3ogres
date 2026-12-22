@@ -23,7 +23,7 @@
 .public gTeamTacticsTable
 .public gUtilGame
 .public gLogicThink
-.public unk_02099E8E
+.public gPracticeRouteIndex
 .public unk_020A12C0
 .public _Z13LoadPlayPic2dPKcP9SFileData
 .public _Z13UnpackPlaySfpPvP9SFileDataPK13SPlaySfpEntry

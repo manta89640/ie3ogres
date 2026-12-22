@@ -18,7 +18,7 @@
 .public MI_CpuCopy8
 .public g2DAdventureLogic
 .public unk_02099E95
-.public unk_02099E8E
+.public gPracticeRouteIndex
 .public unk_020A12C0
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData

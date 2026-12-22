@@ -173,7 +173,7 @@
 .public gTeamTacticsTable
 .public unk_0209BE4C
 .public unk_0209BEFC
-.public _ZN11CLogicThink12FUN_0204eba0Ev
+.public _ZN11CLogicThink14loadScoutIndexEv
 .public FUN_020732d8
 .public _ZN8CUnitMan7getUnitEi
 .public _ZN4Unit14isStatusFlag10Ev

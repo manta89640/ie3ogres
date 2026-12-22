@@ -219,6 +219,8 @@ pkup_t_png_files = files(
     'pkup_t00000665.png',
     'pkup_t00000666.png',
     'pkup_t00000667.png',
+    'pkup_t00000668.png',
+    'pkup_t00000669.png',
 )
 
 pkup_t_pac_files = []

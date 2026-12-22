@@ -19,6 +19,7 @@ ie3ogre_cpp += files(
     'CDistanceMap.cpp',
     'script/CSceneScriptManager.cpp',
     'script/CSceneScriptFileContext.cpp',
+    'CLogicThinkScout.cpp',
     'CThinkManagerMini.cpp',
     'CThinkManager.cpp',
     'C3DDevice.cpp',

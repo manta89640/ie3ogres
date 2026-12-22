@@ -393,7 +393,7 @@
 .public _ZN4Unit8getMaxStEv
 .public FUN_020725ac
 .public FUN_020724e8
-.public unk_02099E8E
+.public gPracticeRouteIndex
 .public unk_020A1302
 .public FUN_0206f834
 .public FUN_02071d74
@@ -402,7 +402,7 @@
 .public _ZN4Unit12setUniformNoEhi
 .public _ZN11CLogicThink17equipUnitItemByNoEttii
 .public _ZN8CUnitMan15removeCompanionEs
-.public _ZN11CLogicThink12FUN_0204eba0Ev
+.public _ZN11CLogicThink14loadScoutIndexEv
 .public FUN_ov131_0213c738
 .public FUN_ov131_0213c3a8
 .public FUN_ov131_0213c50c
@@ -17656,7 +17656,7 @@ _0210CDDC:
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0210CE04: .word unk_02099E8E
+_0210CE04: .word gPracticeRouteIndex
 	arm_func_end FUN_ov16_0210cd88
 
 	arm_func_start FUN_ov16_0210ce08
@@ -18035,7 +18035,7 @@ FUN_ov16_0210d2e0: ; 0x0210D2E0
 	cmp r6, #0
 	bne _0210D358
 	mov r0, r7
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink14loadScoutIndexEv
 	ldr r6, [r7, #0x7ec]
 	mov r5, r9
 _0210D358:

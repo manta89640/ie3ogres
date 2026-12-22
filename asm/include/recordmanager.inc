@@ -98,7 +98,7 @@
 .public _ZN11AudioPlayer12setBgmVolumeEt
 .public _ZN11AudioPlayer15setEffectVolumeEt
 .public unk_02091000
-.public unk_02099E8E
+.public gPracticeRouteIndex
 .public _ZN10CAllocator8allocateEmii
 .public _ZN10CAllocator10deallocateEPv
 .public STD_GetStringLength

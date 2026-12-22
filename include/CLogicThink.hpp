@@ -11,17 +11,19 @@ typedef enum {
     UNIT_PARAM_ELEMENT = 15,
 } UnitParam;
 
-typedef struct {
-    char unk0[16];
-    u8 pad10[0x14];
+struct ScoutSearchEntry {
+    char nickname[16];
+    char reading[18];
+    u8 nameFlags;
+    u8 category;
     u16 unitNo;
-    u8 unk26;
-    u8 unk27;
-    u8 unk28;
-    u8 unk29;
+    u8 searchTier;
+    u8 position;
+    u8 area;
+    u8 element;
     u8 scoutType;
-    u8 unk2b;
-} SLogicThink_7EC;
+    u8 flags;
+};
 
 struct BattleRuleInfo {
     u8 ruleHeader[5];
@@ -169,7 +171,7 @@ public:
     void setUnitLevel(Unit *unit, int level, BOOL showMessage);
     int getUnitParam(Unit *unit, int param, int reserved);
     BOOL recruitUnit(int teamIdx, u16 unitNo, int positionIdx, u8 joinFlags, int level, bool silent);
-    void FUN_0204eba0(void);
+    BOOL loadScoutIndex(void);
     void FUN_0206f1e0(void);
     void FUN_0206f244(void);
     /* 0x0206f77c */ void initLiveTalk(void);
@@ -238,14 +240,14 @@ public:
     u8 headerDataB[0x484];
     SThinkActionData *actionTable;
     u8 tablePointers[0x18];
-    SLogicThink_7EC *unk7EC;
+    ScoutSearchEntry *scoutIndex;
     u8 thinkBuffer[0x59];
     u8 matchReadyFlag;
     u8 readyBufferA[0x16];
     CDistanceMap *distanceMap;
     u8 readyBufferB[0x04];
     s16 unk868;
-    u16 unk86A;
+    u16 scoutCount;
     u8 logicStateHead[0x13];
     u8 pkResetPendingFlag;
     u8 logicStateHeadPad;

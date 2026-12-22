@@ -3879,7 +3879,7 @@ FUN_ov80_0211d468: ; 0x0211D468
 	cmp r3, #0
 	bne _0211D48C
 	mov r0, r5
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink14loadScoutIndexEv
 	ldr r3, [r5, #0x7ec]
 _0211D48C:
 	ldr r0, _0211D4F4 ; =0x0209C220

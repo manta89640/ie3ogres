@@ -1,6 +1,7 @@
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
 .public MI_CpuFill8
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
+.public _Z21GetPracticeTitleIndexv
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public gAllocator
 .public _ZN7Archive5CloseEP9SFileDatai
@@ -13,7 +14,7 @@
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gBgMenuManager
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
-.public unk_02099E8E
+.public gPracticeRouteIndex
 .public unk_020A12C0
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN8Graphics11SetupScreenEPvii

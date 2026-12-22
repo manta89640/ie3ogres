@@ -6,8 +6,8 @@ unk_02099E8C:
 	.global unk_02099E8D
 unk_02099E8D:
 	.space 0x01
-	.global unk_02099E8E
-unk_02099E8E:
+	.global gPracticeRouteIndex
+gPracticeRouteIndex:
 	.space 0x01
 	.global unk_02099E8F
 unk_02099E8F:

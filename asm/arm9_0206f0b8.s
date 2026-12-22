@@ -5281,7 +5281,7 @@ FUN_0207371c: ; 0x0207371C
 	cmp r2, #0
 	ldr r5, _020737D4 ; =0x020A0DB0
 	bne _02073754
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink14loadScoutIndexEv
 	cmp r0, #0
 	moveq r0, r7
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}

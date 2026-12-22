@@ -180,7 +180,7 @@
 .public gAudioPlayer
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public FUN_ov0_020cd0f8
-.public unk_02099E8E
+.public gPracticeRouteIndex
 .public unk_020A12C0
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
