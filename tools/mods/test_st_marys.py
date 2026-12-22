@@ -1,6 +1,8 @@
 """Verify the stadium packed into the mod and the fixtures that use it."""
 import struct
 
+from PIL import Image
+
 from st_marys import ST_MARYS, stadium
 from stadium import DATA, OBJECTS
 from actscript.build import read_archive
@@ -68,6 +70,10 @@ def test_stadium():
     assert not textures['terrace']['transparent0']
     for lettering in ('northam', 'chapel'):
         assert textures[lettering]['transparent0']
+        with Image.open(ST_MARYS.art / f'{lettering}.png') as seats:
+            left, top, right, bottom = seats.getbbox()
+            assert 0 < left < right < seats.width and 0 < top < bottom < seats.height
+            assert seats.histogram()[0] > seats.width * seats.height // 2
 
 
 if __name__ == '__main__':
