@@ -78,7 +78,7 @@ BOOL CMainAdventureScreenTaisenRoute::canClaimSecondRecruit()
 #pragma opt_common_subs off
 void CMainAdventureScreenTaisenRoute::beginRecruitment()
 {
-    recruitClaimed = FALSE;
+    display.forceRefresh = FALSE;
     g2DAdventureLogic->setRouteCursor(selectedNode);
     exitAction = 3;
     phase = 7;
@@ -94,7 +94,7 @@ void CMainAdventureScreenTaisenRoute::beginRecruitment()
 
 void CMainAdventureScreenTaisenRoute::claimRecruitment()
 {
-    recruitClaimed = TRUE;
+    display.forceRefresh = TRUE;
     st_save_match_result *progress = currentRoute();
     if (usesSecondRecruit(selectedNode)) {
         if (canClaimSecondRecruit()) {
@@ -137,3 +137,16 @@ void CMainAdventureScreenTaisenRoute::selectPageEntry()
     else
         selectedNode = cursors[gTaisenRouteIndex].nextPage;
 }
+
+#ifdef NONMATCHING
+void CMainAdventureScreenTaisenRoute::restoreNodeSelection(unsigned index)
+{
+    if (index >= 33)
+        return;
+    selectedNode = previousNode = index;
+    page = nodes[selectedNode].page;
+    previousPage = nodes[selectedNode].page;
+    scrollX = pageOffsets[page].x;
+    scrollY = pageOffsets[page].y;
+}
+#endif

@@ -45,7 +45,7 @@ struct TaisenRouteNode
     s16 links[4];
     u8 icon;
     u8 clearConditionId;
-    u8 rank;
+    u8 openConditionId;
     u8 level;
 };
 

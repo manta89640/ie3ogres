@@ -8,7 +8,7 @@
 .public _ZN31CMainAdventureScreenTaisenRoute13uploadSpritesEv
 .public TaisenRouteRebuildMenu
 .public TaisenRouteUpdateMenuColors
-.public TaisenRouteUpdateDetailsPanel
+.public _ZN31CMainAdventureScreenTaisenRoute18updateDetailsPanelEv
 .public TaisenRouteUpdatePageTextures
 .public _ZN31CMainAdventureScreenTaisenRoute12updateScrollEv
 .public _ZN31CMainAdventureScreenTaisenRoute11launchMatchEv
@@ -373,7 +373,7 @@ _0211F014:
 	bl _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 _0211F03C:
 	mov r0, r6
-	bl TaisenRouteUpdateDetailsPanel
+	bl _ZN31CMainAdventureScreenTaisenRoute18updateDetailsPanelEv
 	add r0, r6, #0x1000
 	ldr r2, [r0, #0x374]
 	ldr r1, _0211F07C ; =gDeltaTime

@@ -3,7 +3,7 @@
 .public FUN_ov0_020cd110
 .public _ZN31CMainAdventureScreenTaisenRoute12updateCursorEi
 .public _ZN31CMainAdventureScreenTaisenRoute15hasMarkedAccessEi
-.public TaisenRoutePositionChoiceCursor
+.public _ZN31CMainAdventureScreenTaisenRoute20positionChoiceCursorEii
 .public _ZN31CMainAdventureScreenTaisenRoute9beginExitEv
 .public _ZN31CMainAdventureScreenTaisenRoute12requestMatchEv
 .public _ZN31CMainAdventureScreenTaisenRoute14confirmRecruitEv
@@ -505,7 +505,7 @@ _0211E81C:
 	mov r0, r9
 	mov r1, r6
 	str r2, [r9, #0x2a0]
-	bl TaisenRoutePositionChoiceCursor
+	bl _ZN31CMainAdventureScreenTaisenRoute20positionChoiceCursorEii
 	ldr r0, [r4]
 	mov r1, #7
 	bl _ZN14CSprButtonCtrl11pressButtonEt
@@ -534,12 +534,12 @@ _0211E870:
 	bne _0211E8A8
 	mov r1, #1
 	mov r2, #0
-	bl TaisenRoutePositionChoiceCursor
+	bl _ZN31CMainAdventureScreenTaisenRoute20positionChoiceCursorEii
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211E8A8:
 	mov r1, #0
 	mov r2, #1
-	bl TaisenRoutePositionChoiceCursor
+	bl _ZN31CMainAdventureScreenTaisenRoute20positionChoiceCursorEii
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211E8B8:
 	tst r8, #1
@@ -575,7 +575,7 @@ _0211E91C:
 	mov r0, r9
 	mov r1, r6
 	str r2, [r9, #0x2a0]
-	bl TaisenRoutePositionChoiceCursor
+	bl _ZN31CMainAdventureScreenTaisenRoute20positionChoiceCursorEii
 	ldr r0, [r4]
 	mov r1, #7
 	bl _ZN14CSprButtonCtrl11pressButtonEt
@@ -604,12 +604,12 @@ _0211E970:
 	bne _0211E9A8
 	mov r1, #1
 	mov r2, #0
-	bl TaisenRoutePositionChoiceCursor
+	bl _ZN31CMainAdventureScreenTaisenRoute20positionChoiceCursorEii
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211E9A8:
 	mov r1, #0
 	mov r2, #1
-	bl TaisenRoutePositionChoiceCursor
+	bl _ZN31CMainAdventureScreenTaisenRoute20positionChoiceCursorEii
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211E9B8:
 	ldrb r0, [r0, #0x378]

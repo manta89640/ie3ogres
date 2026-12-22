@@ -68,7 +68,18 @@ private:
     BOOL usesSecondRecruit(int index);
     void setCursorMode(int mode);
 
-    u8 mapTransform[0x48];
+    void updateDetailsPanel();
+    void releasePageSprite(int index);
+    void restoreNodeSelection(unsigned index);
+    void destroyPageBuffer(int buffer);
+    void restoreMapColors();
+    void positionCursor();
+    void positionChoiceCursor(BOOL first, BOOL second);
+    void selectNode(int index);
+
+    struct PageOffset {
+        int x, y;
+    } pageOffsets[9];
     CScreenManager *manager;
     u8 activeMap;
     int mapPlanes[2];
@@ -79,9 +90,14 @@ private:
     int sprites[38];
     int mapTexture;
     int nodeSprites[33];
-    u8 nodeGraphics[0x18];
+    int arrowPlanes[4];
+    int pageDecorations[2];
     int noticeTexture;
-    u8 menuGraphics[0x24];
+    int noticePlane;
+    int choicePlanes[2];
+    int markerPlane;
+    int linkPlanes[4];
+    int cursorPlane;
     TaisenRoutePlaneGroup groups[3];
     int savedPlanes;
     int scrollX, scrollY;
@@ -96,12 +112,19 @@ private:
     u8 cursorState[3];
     u8 scrollSoundPlaying;
     u8 cursorVisible;
-    u8 recruitClaimed;
-    u8 panelState[0x33];
+    TaisenRouteDisplay display;
     TaisenRouteNode nodes[33];
     u8 routeGraphics[0x52c];
     u8 pageNodeCounts[9];
-    u8 pageState[0x5f];
+    u8 pageState[0x27];
+    u8 pageResident[16];
+    struct ChoicePosition {
+        s16 x, y;
+    } choices[2];
+    u8 menuState[0x14];
+    int focusedNode;
+    u8 cursorFrame;
+    u8 focusState[7];
     int exitAction;
     u8 transitionState[7];
     TaisenRoutePageCursor cursors[10];
