@@ -6,7 +6,7 @@
 .public MI_CpuFill8
 .public _ZN18CBgMenuRadioButton4initEi
 .public _Z16IsWirelessBattlev
-.public FUN_020727a8
+.public _ZN11CLogicThink15applyGameRecordEi
 .public FUN_02044734
 .public FUN_020737f0
 .public _ZN11CLogicThink12getMatchSeedEv
@@ -104,7 +104,7 @@
 .public unk_020A0676
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020ee0f8
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public _Z19IsTeamCpuControlledi
 .public FUN_0204b7b0
 .public FUN_ov1_020e5634
@@ -117,7 +117,7 @@
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_0204ca5c
 .public _ZN4Unit20getClientPositionIdxEv
-.public FUN_0204c92c
+.public _ZN11CLogicThink21setUnitRosterPositionEiiii
 .public _ZN8Graphics13FadeMainBlackEl
 .public _ZN11CLogicThink23syncTeamRosterPositionsEi
 .public _ZN9CUtilGame14initMatchStateEv
@@ -128,7 +128,7 @@
 .public gSceneParams
 .public gUtilGame
 .public _ZN11CLogicThink19getTeamRosterUnitNoEii
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit8isActiveEv
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN4Unit9getUnitIdEv

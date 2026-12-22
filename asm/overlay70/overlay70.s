@@ -1044,7 +1044,7 @@ _0211ADE4:
 	ldrh r0, [r0, #0xf2]
 	mov r10, #0
 	mov r1, r10
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r4, r0
 	beq _0211AFE0
 	mov r9, #0x1c
@@ -1228,7 +1228,7 @@ _0211B094:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r9, r9, #1
 	cmp r9, #6
 	blt _0211B094
@@ -1351,7 +1351,7 @@ _0211B244:
 	beq _0211B268
 	ldr r0, _0211B4A0 ; =gLogicThink
 	mov r1, r9
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 _0211B268:
 	ldrh r3, [r10, #0xee]
 	mov r0, r6
@@ -1447,7 +1447,7 @@ _0211B3C4:
 	add r0, r10, r6, lsl #1
 	ldrh r0, [r0, #0xf2]
 	mov r1, r11
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	beq _0211B440
 	mov r1, #4
@@ -4000,7 +4000,7 @@ FUN_ov70_0211d7ac: ; 0x0211D7AC
 	ldmlefd sp!, {r4, pc}
 	mov r0, r1
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	bl _ZN4Unit9getUnitIdEv
 	add r1, r4, #0xc4
 	bl FUN_ov16_020f5738

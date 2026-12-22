@@ -95,7 +95,7 @@
 .public _ZdlPv
 .public FUN_ov16_020f57b0
 .public _s32_div_f
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
 .public gLogicThink
 .public unk_020A1540
@@ -144,9 +144,9 @@
 .public FUN_0204dfb8
 .public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0204fca0
-.public FUN_0204fd68
+.public _ZN11STeamRoster16findUnitPositionEi
 .public _ZN4Unit8getSpCmdEi
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public unk_0209A3E0
 .public FUN_02071fac
 .public _ZN10CAllocator8allocateEmii

@@ -856,8 +856,8 @@ FUN_02044734: ; 0x02044734
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02044734
 
-	arm_func_start FUN_02044754
-FUN_02044754: ; 0x02044754
+	arm_func_start _ZN11CPlayLoader16unloadScriptSlotEii
+_ZN11CPlayLoader16unloadScriptSlotEii: ; 0x02044754
 	stmfd sp!, {r3, lr}
 	add r3, r0, #0x6000
 	ldr r3, [r3, #0x210]
@@ -873,7 +873,7 @@ _0204477C:
 	add r0, r0, #0x90
 	bl _ZN19CSceneScriptManager17requestUnloadSlotEi
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_02044754
+	arm_func_end _ZN11CPlayLoader16unloadScriptSlotEii
 
 	arm_func_start FUN_02044788
 FUN_02044788: ; 0x02044788

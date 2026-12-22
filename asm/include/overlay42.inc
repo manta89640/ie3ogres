@@ -55,7 +55,7 @@
 .public FUN_0204b540
 .public _ZN4Unit8isActiveEv
 .public _ZN11CLogicThink19getTeamRosterUnitNoEii
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _ZN4Unit9getUnitIdEv
@@ -108,8 +108,8 @@
 .public _s32_div_f
 .public _ZN12C3DPlaneCtrl8setAlphaEiih
 .public FUN_02050f4c
-.public FUN_0204d354
-.public FUN_0204c92c
+.public _ZN11CLogicThink22removeUnitFromTeamListEii
+.public _ZN11CLogicThink21setUnitRosterPositionEiiii
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen8isPausedEv

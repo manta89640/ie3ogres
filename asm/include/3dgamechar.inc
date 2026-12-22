@@ -25,7 +25,7 @@
 .public _ZN10CAllocator10deallocateEPv
 .public __cxa_vec_delete
 .public FUN_ov16_020fb4f8
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public FUN_ov16_020fc288
 .public FUN_ov16_020fb504
 .public g3DDevice

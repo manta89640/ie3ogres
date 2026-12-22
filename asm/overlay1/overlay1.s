@@ -1922,12 +1922,12 @@ _ZN19CMainPlayScreenBase11setPlayBgIdEh:
 	ldr r2, _020BE5D4 ; =0x020A0640
 	and r3, r1, #0xff
 	ldr r0, _020BE5D8 ; =gLogicThink
-	ldr r12, _020BE5DC ; =FUN_0206f834
+	ldr r12, _020BE5DC ; =_ZN11CLogicThink13loadFieldInfoEt
 	strh r3, [r2, #0xa2] ; =_020a06e2
 	bx r12
 _020BE5D4: .word gGameData
 _020BE5D8: .word gLogicThink
-_020BE5DC: .word FUN_0206f834
+_020BE5DC: .word _ZN11CLogicThink13loadFieldInfoEt
 	arm_func_end _ZN19CMainPlayScreenBase11setPlayBgIdEh
 
 	arm_func_start _ZN19CMainPlayScreenBase13setPlayModeIdEh
@@ -12506,7 +12506,7 @@ _020C7910:
 	cmp r0, #0
 	beq _020C7A50
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r6, r0
 	beq _020C7A50
 	ldrsh r1, [r6, #0x94]
@@ -29405,7 +29405,7 @@ _020D6070:
 	ldr r0, _020D6198 ; =gLogicThink
 	ldr r2, [r4, r7, lsl #2]
 	mov r1, r9
-	bl FUN_0207224c
+	bl _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 	ldrb r2, [r6, #0x14]
 	cmp r2, #0
 	moveq r3, #0
@@ -32752,7 +32752,7 @@ _020D8DC4:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _020D8DD4: .word gTeamTacticsTable
 _020D8DD8: .word gWirelessUtil
-_020D8DDC: .word unk_020A12C0
+_020D8DDC: .word gPracticeRecords
 _020D8DE0: .word gGameData
 _020D8DE4: .word unk_02099EE0
 _020D8DE8: .word gLogicThink
@@ -48497,7 +48497,7 @@ _020E6928:
 	cmp r0, #0
 	beq _020E6A6C
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r8, r0
 	beq _020E6A6C
 	mla r0, r10, r5, r9

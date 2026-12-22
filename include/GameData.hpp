@@ -67,7 +67,7 @@ public:
     u8 isBonusDrop;
     u8 unk8E;
     u8 matchPhase;
-    u8 unk90;
+    u8 matchEndRule;
     u8 unk91;
     union {
         struct {
@@ -123,3 +123,13 @@ public:
 };
 
 extern CGameData gGameData;
+
+typedef struct {
+    u16 cells[33];
+    u8 unlocked;
+    u8 reserved;
+    u32 extra[4];
+} SPracticeRecord;
+
+extern u8 gCurrentPracticeIdx;
+extern SPracticeRecord gPracticeRecords[16];

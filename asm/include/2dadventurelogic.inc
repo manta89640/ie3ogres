@@ -15,7 +15,7 @@
 .public _ZdlPv
 .public MI_CpuFill8
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit11getSaveDataEv
 .public _Z17UnitSaveSetWearNoP12st_unit_savet
 .public FUN_02054268

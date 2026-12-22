@@ -21,7 +21,7 @@ typedef struct {
     u8 unk29;
     u8 scoutType;
     u8 unk2b;
-} SLogicThink_7EC;
+} SScoutSearchEntry;
 
 struct BattleRuleInfo {
     u8 ruleHeader[5];
@@ -107,6 +107,8 @@ struct STeamRoster {
 
     u16 getUnitNo(int slot);
     void swapSlots(int posA, int posB);
+    int findUnitPosition(int unitNo);
+    int findEmptyPosition(void);
 };
 
 struct SWirelessTeamRoster {
@@ -130,7 +132,7 @@ struct SUnitStatData {
 class CLogicThink
 {
 public:
-    BOOL FUN_0204ec3c(void);
+    BOOL freeScoutSearchData(void);
     void resetWirelessMatchState(int mode);
     void initTeamFormation(int teamIdx, int arg2, int arg3);
     void initAwayTeamUnits(void);
@@ -149,7 +151,7 @@ public:
     void clearFieldEffectList(int arg1, int arg2);
     int buildTeamTacticsList(void *outBuf, int flag);
     s32 *getTeamTacticsBuffer(int teamIdx);
-    SItemData *getItemData(u16 itemId);
+    SItemData *getItemData(int itemId);
     int selectKeeperBaseCmd(Unit *unit, int randBit, int reserved);
     int selectBestUnitCmd(Unit *unit, int category, int arg3, int maxRange, int arg5);
     s8 getCommandActionOffset(int cmdId);
@@ -161,7 +163,51 @@ public:
     void setUnitLevel(Unit *unit, int level, BOOL showMessage);
     int getUnitParam(Unit *unit, int param, int reserved);
     BOOL recruitUnit(int teamIdx, u16 unitNo, int positionIdx, u8 joinFlags, int level, bool silent);
-    void FUN_0204eba0(void);
+    void markCommandSeen(int cmdId);
+    BOOL removeUnitFromParty(int teamIdx, int unitNo);
+    BOOL removeUnitFromTeamList(int teamIdx, int unitNo);
+    BOOL removeUnitFromTeam(int teamIdx, int unitNo);
+    void compactTeamRoster(int teamIdx);
+    void rebuildPartyUnits(void);
+    int addItem(int itemId, int count);
+    int collectActiveTeamUnitNos(int teamIdx, u16 *out, int maxCount, int arg);
+    int getUnitRosterPosition(u16 unitNo);
+    void setUnitRosterPosition(int teamIdx, int unitNo, int posIdx, BOOL arg);
+    void getUnitSpCmdLevels(Unit *unit, int cmdId, u16 *out);
+    BOOL canUseComboCommand(Unit *unit, int cmdId, Unit *partnerA, Unit *partnerB);
+    BOOL learnSpCmdByNo(u16 unitNo, int cmdId, int slot);
+    int getUnitSpCmdGrade(Unit *unit, int cmdId);
+    void setNextFieldNo(int fieldNo);
+    void setNextEnemyTeamNo(int teamNo);
+    void setNextRuleIdx(int ruleIdx);
+    BOOL isLossRetryEnabled(void);
+    void updateTeamMaxTp(int teamIdx);
+    int getTeamMaxTp(int teamIdx);
+    BOOL loadFieldInfo(u16 fieldId);
+    Unit *spawnUnit(u16 unitNo, int slotIdx, int teamIdx, int level, u8 joinFlag);
+    void setUnitSpCmdActiveByNo(int unitNo, int cmdId, BOOL active);
+    void setTeamCaptainByNo(int teamIdx, u16 unitNo);
+    BOOL readGameRecord(int gameIdx, void *out);
+    BOOL applyGameRecord(int gameIdx);
+    void addUnitLockFlag1ByNo(u16 unitNo);
+    void removeUnitLockFlag1ByNo(u16 unitNo);
+    void addUnitLockFlag20ByNo(u16 unitNo);
+    void removeUnitLockFlag20ByNo(u16 unitNo);
+    void addUnitLockFlag40AndRemoveFromTeam(u16 unitNo);
+    void removeUnitLockFlag40ByNo(u16 unitNo);
+    void addUnitLockFlag80ByNo(u16 unitNo);
+    void removeUnitLockFlag80ByNo(u16 unitNo);
+    void addUnitLockFlag100ByNo(u16 unitNo);
+    void removeUnitLockFlag100ByNo(u16 unitNo);
+    void addUnitLockFlag200ByNo(u16 unitNo);
+    void removeUnitLockFlag200ByNo(u16 unitNo);
+    void addUnitLockFlag400ByNo(u16 unitNo);
+    void removeUnitLockFlag400ByNo(u16 unitNo);
+    void addUnitLockFlag800ByNo(u16 unitNo);
+    void removeUnitLockFlag800ByNo(u16 unitNo);
+    void addUnitLockFlag1000ByNo(u16 unitNo);
+    void removeUnitLockFlag1000ByNo(u16 unitNo);
+    BOOL loadScoutSearchData(void);
     void FUN_0206f1e0(void);
     void FUN_0206f244(void);
     /* 0x0206f77c */ void initLiveTalk(void);
@@ -230,7 +276,7 @@ public:
     u8 headerDataB[0x484];
     SThinkActionData *actionTable;
     u8 tablePointers[0x18];
-    SLogicThink_7EC *unk7EC;
+    SScoutSearchEntry *scoutSearchData;
     u8 thinkBuffer[0x59];
     u8 matchReadyFlag;
     u8 readyBufferA[0x16];

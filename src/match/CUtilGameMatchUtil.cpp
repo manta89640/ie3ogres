@@ -15,7 +15,7 @@ void _Z16GetUnitPitchSideP4Unit(void);
 void _Z16UnitHasWaypointsPK4Unit(void);
 void _Z17FlipFieldPositionPv(void);
 void _Z17IsFieldPosInvalidPKv(void);
-void _Z18FindActiveUnitByNoti(void);
+void _Z18FindActiveUnitByNoii(void);
 void _Z19GetTeamByWirelessIdi(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
@@ -817,7 +817,7 @@ asm int CUtilGame::getUnitFieldPosXPct(u16 unitNo)
     mov r0, r1
     ldr r5, =gFieldBounds
     mov r1, r4
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     moveq r0, r4
     ldmeqfd sp!, {r3, r4, r5, pc}
@@ -870,7 +870,7 @@ asm int CUtilGame::getUnitFieldPosYPct(u16 unitNo)
     mov r0, r1
     ldr r5, =gFieldBounds
     mov r1, r4
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     moveq r0, r4
     ldmeqfd sp!, {r3, r4, r5, pc}

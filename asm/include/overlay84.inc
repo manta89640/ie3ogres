@@ -17,7 +17,7 @@
 .public FUN_ov16_020f5450
 .public gGameData
 .public _ZN11CLogicThink11getTeamInfoEi
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public FUN_02056ed4
 .public FUN_02056af0
@@ -69,7 +69,7 @@
 .public gSprAnimCtrl
 .public FUN_ov16_0210ec34
 .public FUN_ov16_0210ef88
-.public FUN_02056a88
+.public _ZN8C2DGChar12findUnitCharEii
 .public FUN_020571e0
 .public FUN_ov16_0211702c
 .public FUN_ov16_02117598

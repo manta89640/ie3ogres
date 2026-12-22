@@ -14,7 +14,7 @@
 .public gGameData
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
-.public _ZN11CLogicThink12FUN_0204ec3cEv
+.public _ZN11CLogicThink19freeScoutSearchDataEv
 .public gLogicThink
 .public FUN_ov16_0210e15c
 .public FUN_ov16_0210f20c

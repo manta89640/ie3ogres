@@ -617,7 +617,7 @@ _0211A6CC:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211A714: .word gGameData
 _0211A718: .word gWirelessUtil
-_0211A71C: .word unk_020A12C0
+_0211A71C: .word gPracticeRecords
 _0211A720: .word ov88_0211D1E4
 _0211A724: .word 0x0000FFFF
 _0211A728: .word unk_020A1640

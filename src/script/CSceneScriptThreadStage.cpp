@@ -27,7 +27,7 @@ void _ZN10C3DSprFile11tryFinalizeEi(void);
 void _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm(void);
 void _ZN10C3DSprFile7releaseEi(void);
 void _ZN10CAllocator10deallocateEPv(void);
-void _ZN11CLogicThink11getItemDataEt(void);
+void _ZN11CLogicThink11getItemDataEi(void);
 void _ZN12C3DPlaneCtrl14getSheetHeaderEi(void);
 void _ZN12C3DPlaneCtrl15getSheetTexDataEi(void);
 void _ZN12C3DPlaneCtrl16getSheetPlttDataEi(void);
@@ -1329,7 +1329,7 @@ L__ZN18CSceneScriptThread23scriptLoadItemMapObjectEP12SScriptEventPl_021069E0:
     cmp r1, #0x400
     bge L__ZN18CSceneScriptThread23scriptLoadItemMapObjectEP12SScriptEventPl_02106A08
     ldr r0, =gLogicThink
-    bl _ZN11CLogicThink11getItemDataEt
+    bl _ZN11CLogicThink11getItemDataEi
     cmp r0, #0
     ldrneh r9, [r0, #0x22]
 L__ZN18CSceneScriptThread23scriptLoadItemMapObjectEP12SScriptEventPl_02106A08:

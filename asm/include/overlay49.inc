@@ -41,7 +41,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _Z17BuildPracticePathPcPKcii
-.public unk_02099E8E
+.public gCurrentPracticeIdx
 .public FUN_ov16_0210e15c
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_0210efac
@@ -54,7 +54,7 @@
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_020737fc
-.public FUN_020727a8
+.public _ZN11CLogicThink15applyGameRecordEi
 .public FUN_02074758
 .public unk_020A0B40
 .public gTeamTacticsTable
@@ -80,7 +80,7 @@
 .public gUtilLogic
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN11STeamRoster9getUnitNoEi
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public FUN_0204c50c
 .public FUN_02073808
 .public MI_CpuCopy8

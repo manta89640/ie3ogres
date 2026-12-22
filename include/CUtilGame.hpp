@@ -442,11 +442,11 @@ public:
     void updateShootBattleStateC(void);
     void updateShootBattleStateD(void);
     void updateShootBattleStateE(void);
-    void updateShootBattleStateF(void);
-    void updateShootBattleStateG(void);
-    void updateShootBattleStateH(void);
-    void updateShootBattleStateI(void);
-    void clearShootBattleState(void);
+    int adjustUnitTpPercent(int unitNo, int percent, int useMaximum);
+    int adjustUnitStaminaPercent(int unitNo, int percent, int useMaximum);
+    void startScriptedPk(int side, BOOL resume);
+    void startScriptedShootBattle(int unitNo, int mode, int value);
+    void clearShootBattleState(int teamIdx);
     fx32 getTeamShootLineNearY(int teamIdx);
     fx32 getTeamShootLineFarY(int teamIdx);
     void setShootChainBonus(s16 val);
@@ -1060,10 +1060,22 @@ void ClampPosToInsetRect(FieldPos *pos, const FieldRect *rect, fx32 inset);
 BOOL IsUnitBallHolder(Unit *unit);
 extern FieldPos gPkSpotPos[2];
 
+typedef struct {
+    u16 unitNo;
+    u8 param2;
+    u8 param3;
+    u8 dataIdx;
+    u8 extra[3];
+} SScoutCandidate;
+
 class CUtilLogic
 {
 public:
     CUtilLogic();
+    void setLogicActive(u8 active);
+    u16 getScoutSearchCount(void);
+    int getScoutCandidates(SScoutCandidate *out);
+    int getHeadhuntCandidates(SScoutCandidate *out);
     ~CUtilLogic() {}
 
 private:

@@ -146,7 +146,7 @@ _0211A088:
 	bne _0211A100
 	ldr r0, _0211A3E8 ; =gLogicThink
 	add r1, r6, #0x1f4
-	bl FUN_020727a8
+	bl _ZN11CLogicThink15applyGameRecordEi
 	ldr r0, _0211A3EC ; =0x020AF81C
 	ldr r1, _0211A3F0 ; =0x055D4A82
 	bl FUN_02044734
@@ -156,7 +156,7 @@ _0211A100:
 	ldr r8, _0211A3E8 ; =gLogicThink
 	ldrsh r1, [r7, #0x7e]
 	mov r0, r8
-	bl FUN_020727a8
+	bl _ZN11CLogicThink15applyGameRecordEi
 	ldrh r1, [r7, #0x7e]
 	mov r0, r8
 	bl FUN_020737f0
@@ -2784,7 +2784,7 @@ _0211C4E4:
 	mov r0, r7, lsl #1
 	ldrh r1, [r4, r0]
 	mov r0, r5
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	beq _0211C514
 	ldrh r1, [r0, #0x26]
@@ -3302,7 +3302,7 @@ _0211CBDC:
 	ldr r0, _0211CE3C ; =gLogicThink
 	mov r2, r5
 	mov r1, r7
-	bl FUN_0204c92c
+	bl _ZN11CLogicThink21setUnitRosterPositionEiiii
 	cmp r0, #0
 	addne r8, r8, #1
 _0211CC24:
@@ -3518,7 +3518,7 @@ _0211CF18:
 	mov r1, r7
 	bl _ZN11CLogicThink19getTeamRosterUnitNoEii
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r6, r0
 	beq _0211D120
 	bl _ZN4Unit8isActiveEv
@@ -3995,7 +3995,7 @@ FUN_ov41_0211d5cc: ; 0x0211D5CC
 	mov r5, r0
 	mov r0, r1
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, pc}
@@ -6514,7 +6514,7 @@ FUN_ov41_0211f958: ; 0x0211F958
 	ldmeqfd sp!, {r3, r4, pc}
 	mov r4, #0
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	str r0, [sp]
 	cmp r0, #0
 	addeq sp, sp, #4

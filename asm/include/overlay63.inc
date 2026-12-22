@@ -37,7 +37,7 @@
 .public _ZN12C3DPlaneCtrl9setPosAllEiss
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit8getSpCmdEi
 .public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN12C3DPlaneCtrl8setDepthEiij
@@ -79,7 +79,7 @@
 .public MIi_CpuClear16
 .public FUN_ov16_020ee0f8
 .public memset
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public FUN_ov16_020eef40
 .public FUN_ov16_020edec4
 .public FUN_ov16_0210fba4
@@ -93,7 +93,7 @@
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
 .public _ZN9CUtilGame17isTeamFeverActiveEi
 .public FUN_0204b0c4
-.public FUN_0207224c
+.public _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 .public gUtilGame
 .public _s32_div_f
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm
@@ -103,9 +103,9 @@
 .public _ZN12CFontManager12resetSpacingEv
 .public _ZN10C3DSprFile9uploadTexEiPvmhii
 .public gFont12Manager
-.public FUN_02049ea4
+.public _ZN11CLogicThink14learnSpCmdByNoEtii
 .public FUN_ov16_020ee16c
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public FUN_0204aa60
 .public FUN_0204a2dc
 .public FUN_0204a394

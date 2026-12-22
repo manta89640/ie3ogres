@@ -1229,7 +1229,7 @@ _0211AF70:
 	mov r1, r8
 	bl FUN_02050244
 	mov r1, r11
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211AFC0
 	bl _ZN4Unit8isActiveEv
@@ -1356,7 +1356,7 @@ _0211B150:
 	mov r0, r4, lsl #1
 	ldrh r0, [r7, r0]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	beq _0211B300
 	bl _ZN4Unit8isActiveEv
@@ -1395,7 +1395,7 @@ _0211B150:
 	mov r1, r4, lsl #1
 	ldrh r1, [r7, r1]
 	ldr r0, [sp, #4]
-	bl FUN_0204fd68
+	bl _ZN11STeamRoster16findUnitPositionEi
 	str r0, [r8, #0x658]
 	mov r1, r4, lsl #1
 	ldrh r1, [r7, r1]
@@ -1496,7 +1496,7 @@ _0211B36C:
 	mov r0, r4, lsl #1
 	ldrh r0, [r11, r0]
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	beq _0211B5E4
 	mov r0, #0x5c
@@ -1533,7 +1533,7 @@ _0211B36C:
 	mov r1, r4, lsl #1
 	ldrh r1, [r11, r1]
 	ldr r0, [sp, #4]
-	bl FUN_0204fd68
+	bl _ZN11STeamRoster16findUnitPositionEi
 	str r0, [r9, #0xc18]
 	mov r1, r4, lsl #1
 	ldrh r1, [r11, r1]
@@ -2421,7 +2421,7 @@ FUN_ov43_0211c040: ; 0x0211C040
 	mov r5, r1
 	mov r0, r2
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -2442,7 +2442,7 @@ FUN_ov43_0211c084: ; 0x0211C084
 	mov r5, r1
 	mov r0, r2
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -6021,27 +6021,27 @@ _0211F26C:
 	ldr r0, _0211F30C ; =gLogicThink
 	mov r1, r8
 	mov r2, r9
-	bl FUN_0204d2a4
+	bl _ZN11CLogicThink19removeUnitFromPartyEii
 	ldr r0, [r5]
 	mov r1, r9
 	mov r2, r8
-	bl FUN_020554b0
+	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	mov r7, r0
 	ldr r0, [r5]
 	mov r1, r7
 	mov r2, r6
-	bl FUN_02055938
+	bl _ZN17C2DAdventureLogic11detachActorEii
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_02055274
+	bl _ZN17C2DAdventureLogic11removeActorEi
 	ldr r0, [r4]
 	mov r1, r9
 	mov r2, r8
-	bl FUN_02056a88
+	bl _ZN8C2DGChar12findUnitCharEii
 	mov r1, r0
 	ldr r0, [r4]
 	mov r2, r6
-	bl FUN_02056e04
+	bl _ZN8C2DGChar10removeCharEii
 	ldr r0, [r4]
 	mov r1, r6
 	bl FUN_02057020
@@ -6075,10 +6075,10 @@ _0211F328:
 	mov r0, r8
 	mov r1, r7
 	mov r2, r9
-	bl FUN_0204d354
+	bl _ZN11CLogicThink22removeUnitFromTeamListEii
 	mov r0, r9
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211F36C
 	mov r1, r7
@@ -6109,12 +6109,12 @@ _0211F39C:
 	cmp r0, r1
 	beq _0211F3EC
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	add r1, r6, #0x600
 	mov r6, r0
 	ldrh r0, [r1, #0x50]
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r6, #0
 	cmpne r0, #0
 	beq _0211F3EC
@@ -6187,12 +6187,12 @@ _0211F49C:
 	cmp r6, #0
 	bne _0211F4D0
 	mov r0, r8
-	bl FUN_0204fda4
+	bl _ZN11STeamRoster17findEmptyPositionEv
 	mov r6, r0
 _0211F4D0:
 	mov r0, r4
 	mov r1, r11
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211F4F0
 	mov r1, r9
@@ -6205,7 +6205,7 @@ _0211F4F0:
 	mov r1, r5
 	mov r3, r6
 	str r4, [sp]
-	bl FUN_0204c92c
+	bl _ZN11CLogicThink21setUnitRosterPositionEiiii
 _0211F50C:
 	add r7, r7, #1
 	cmp r7, #0x10
@@ -6252,7 +6252,7 @@ _0211F554:
 _0211F5A0:
 	mov r0, r4
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r0, r10
 	mov r1, r4
 	bl FUN_ov43_0211f5e0
@@ -6265,7 +6265,7 @@ _0211F5BC:
 	blt _0211F554
 _0211F5D0:
 	ldr r0, _0211F5DC ; =gLogicThink
-	bl FUN_0204ce50
+	bl _ZN11CLogicThink17rebuildPartyUnitsEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211F5DC: .word gLogicThink
 	arm_func_end FUN_ov43_0211f520
@@ -6283,7 +6283,7 @@ FUN_ov43_0211f5e0: ; 0x0211F5E0
 	mov r4, r0
 	mov r0, r10
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mov r9, #0x32
 	beq _0211F634
@@ -6399,7 +6399,7 @@ _0211F7B0:
 	mov r1, r9
 	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	beq _0211F828
 	bl _ZN4Unit12getRawUnitIdEv
@@ -6420,7 +6420,7 @@ _0211F800:
 	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r6
-	bl FUN_0204fd68
+	bl _ZN11STeamRoster16findUnitPositionEi
 	cmp r0, #1
 	bne _0211F828
 	mov r0, r5
@@ -6436,7 +6436,7 @@ _0211F828:
 	mov r2, #1
 	mov r1, #0
 	strh r2, [r7, #0x2e]
-	bl FUN_0204d864
+	bl _ZN11CLogicThink18setTeamCaptainByNoEit
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211F854:
 	tst r10, #2
@@ -6446,7 +6446,7 @@ _0211F854:
 	mov r1, #0
 	mov r2, #0x1e
 	strh r3, [r7, #0x2e]
-	bl FUN_0204d864
+	bl _ZN11CLogicThink18setTeamCaptainByNoEit
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211F878:
 	tst r10, #4
@@ -6455,7 +6455,7 @@ _0211F878:
 	mov r2, #2
 	mov r1, #0
 	strh r2, [r7, #0x2e]
-	bl FUN_0204d864
+	bl _ZN11CLogicThink18setTeamCaptainByNoEit
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211F898:
 	cmp r8, #0
@@ -6464,7 +6464,7 @@ _0211F898:
 	mov r2, r8
 	mov r1, #0
 	strh r8, [r7, #0x2e]
-	bl FUN_0204d864
+	bl _ZN11CLogicThink18setTeamCaptainByNoEit
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211F8B8: .word gLogicThink
 _0211F8BC: .word 0x00000449

@@ -608,7 +608,7 @@ _0211A6E0:
 	movs r6, r0
 	beq _0211A7A0
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r8, r0
 	beq _0211A7A0
 	sub r0, r4, #1
@@ -882,7 +882,7 @@ _0211AA90:
 	mov r1, r9
 	bl FUN_02050244
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211AABC
 	bl _ZN4Unit11getSaveDataEv
@@ -916,7 +916,7 @@ _0211AB0C:
 	mov r1, r9
 	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211AB38
 	bl _ZN4Unit11getSaveDataEv
@@ -1123,7 +1123,7 @@ FUN_ov57_0211ad9c: ; 0x0211AD9C
 	mov r3, r5
 	bl FUN_ov16_020efb6c
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
@@ -1226,7 +1226,7 @@ FUN_ov57_0211af3c: ; 0x0211AF3C
 	mov r0, r1
 	mov r1, r4
 	mov r6, r2
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	moveq r0, #9
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -1422,11 +1422,11 @@ _0211B1F8:
 	mov r8, #0
 	mov r0, r9
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r9, r0
 	mov r0, r4
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r6, #1
 	mov r4, r0
 	cmpne r5, #1
@@ -1540,7 +1540,7 @@ _0211B380:
 	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r4
-	bl FUN_0204fd68
+	bl _ZN11STeamRoster16findUnitPositionEi
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211B3B4:
 	ldrb r1, [r0, #0x28]
@@ -1551,7 +1551,7 @@ _0211B3B4:
 	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r4
-	bl FUN_0204fd68
+	bl _ZN11STeamRoster16findUnitPositionEi
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211B3DC: .word gSceneParams
 _0211B3E0: .word gLogicThink
@@ -2000,7 +2000,7 @@ _0211BA14:
 	mov r0, r8, lsl #1
 	ldrh r0, [r11, r0]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r9, r0
 	beq _0211BA68
 	mov r0, r10
@@ -2086,7 +2086,7 @@ FUN_ov57_0211bb24: ; 0x0211BB24
 	add r0, r0, #0x600
 	ldrh r1, [r0, #0x88]
 	ldr r0, _0211BB58 ; =gLogicThink
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	ldrneh r0, [r0, #0x26]
 	moveq r0, #0
@@ -2112,7 +2112,7 @@ _0211BB88:
 	add r0, r0, #0x600
 	ldrh r1, [r0, #0x88]
 	mov r0, r4
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	beq _0211BBB4
 	ldrh r0, [r0, #0x26]
@@ -2146,7 +2146,7 @@ FUN_ov57_0211bbd0: ; 0x0211BBD0
 _0211BBFC:
 	mov r0, r4
 	mov r1, r5
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	beq _0211BC20
 	ldrh r0, [r0, #0x26]
@@ -2176,7 +2176,7 @@ FUN_ov57_0211bc38: ; 0x0211BC38
 _0211BC58:
 	mov r0, r5
 	mov r1, r6
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	beq _0211BCA0
 	ldrb r0, [r0, #0x1d]
@@ -2304,7 +2304,7 @@ FUN_ov57_0211bdbc: ; 0x0211BDBC
 	mov r3, r4
 	bl FUN_ov16_020efb6c
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	bne _0211BE00
 	ldr r0, _0211BE44 ; =gAudioPlayer
@@ -2391,7 +2391,7 @@ _0211BEF0:
 	strh r0, [r1, #0x98]
 	ldrh r0, [r1, #0x98]
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	bne _0211BF48
 	ldr r0, [r4, #0x10]
@@ -3368,7 +3368,7 @@ _0211CCA4:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r0, r7
 	mov r1, r5
-	bl FUN_020725ac
+	bl _ZN11CLogicThink15updateTeamMaxTpEi
 	ldr r0, _0211CE10 ; =g3DPlaneCtrl
 	mov r1, #7
 	ldr r0, [r0]
@@ -3380,7 +3380,7 @@ _0211CCA4:
 	ldrb r8, [r6, #0x43]
 	mov r0, r7
 	mov r5, #0
-	bl FUN_020724e8
+	bl _ZN11CLogicThink12getTeamMaxTpEi
 	str r5, [sp]
 	mov r9, r0
 	mov r0, #0x98
@@ -5353,7 +5353,7 @@ FUN_ov57_0211e8b0: ; 0x0211E8B0
 	movs r1, r0
 	bmi _0211E8F8
 	ldr r0, _0211E9C8 ; =gLogicThink
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	mov r5, r0
 _0211E8F8:
 	ldr r8, _0211E9CC ; =g3DPlaneCtrl
@@ -5452,7 +5452,7 @@ _0211EA3C:
 	add r0, r0, #0x600
 	ldrh r1, [r0, #0x88]
 	ldr r0, _0211EB34 ; =gLogicThink
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	movs r5, r0
 	beq _0211EAD8
 	cmp r8, #0
@@ -7674,7 +7674,7 @@ _02120994:
 	mov r1, r9
 	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r6, r0
 	beq _021209E0
 	mov r1, r5
@@ -7969,7 +7969,7 @@ _02120DFC:
 	mov r1, r6
 	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _02120E28
 	bl _ZN4Unit11getSaveDataEv
@@ -10852,7 +10852,7 @@ _021236F8:
 	cmp r1, #0
 	beq _0212391C
 	ldr r0, _0212393C ; =gLogicThink
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	movs r7, r0
 	beq _0212391C
 	ldrh r1, [r7, #0x26]

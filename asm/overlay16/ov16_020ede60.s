@@ -3,8 +3,8 @@
 	.include "/include/ov16_020ede60.inc"
 
 	.text
-	arm_func_start FUN_ov16_020ede60
-FUN_ov16_020ede60: ; 0x020EDE60
+	arm_func_start _ZN11CLogicThink7addItemEii
+_ZN11CLogicThink7addItemEii: ; 0x020EDE60
 	stmfd sp!, {r3, lr}
 	cmp r1, #1
 	blt _020EDE74
@@ -28,7 +28,7 @@ _020EDE7C:
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
 _020EDEB0: .word unk_020A0700
-	arm_func_end FUN_ov16_020ede60
+	arm_func_end _ZN11CLogicThink7addItemEii
 
 	arm_func_start FUN_ov16_020edeb4
 FUN_ov16_020edeb4: ; 0x020EDEB4
@@ -166,12 +166,12 @@ FUN_ov16_020ee008: ; 0x020EE008
 	add r0, r0, r1, lsl #1
 	ldrh r1, [r0, #0x10]
 	mov r0, r5
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_ov16_020ee008
 
-	arm_func_start _ZN11CLogicThink11getItemDataEt
-_ZN11CLogicThink11getItemDataEt: ; 0x020EE034
+	arm_func_start _ZN11CLogicThink11getItemDataEi
+_ZN11CLogicThink11getItemDataEi: ; 0x020EE034
 	stmfd sp!, {r3, lr}
 	cmp r1, #0x400
 	movhs r0, #0
@@ -184,7 +184,7 @@ _ZN11CLogicThink11getItemDataEt: ; 0x020EE034
 	mla r1, r3, r2, r1
 	bl FUN_020748c8
 	ldmfd sp!, {r3, pc}
-	arm_func_end _ZN11CLogicThink11getItemDataEt
+	arm_func_end _ZN11CLogicThink11getItemDataEi
 
 	arm_func_start FUN_ov16_020ee064
 FUN_ov16_020ee064: ; 0x020EE064
@@ -194,7 +194,7 @@ FUN_ov16_020ee064: ; 0x020EE064
 	bl _ZN4Unit11getSaveDataEv
 	ldrh r1, [r0, #0x10]
 	mov r0, r4
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov16_020ee064
 
@@ -249,7 +249,7 @@ FUN_ov16_020ee0f8: ; 0x020EE0F8
 _020EE11C:
 	mov r0, r9
 	mov r1, r4
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	ldrb r0, [r0, #0x1d]
 	cmp r0, r8
 	bne _020EE158
@@ -277,7 +277,7 @@ FUN_ov16_020ee16c: ; 0x020EE16C
 	mov r7, r1
 	mov r6, r2
 	mov r5, r3
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	movs r4, r0
 	moveq r0, #0xd
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -322,7 +322,7 @@ FUN_ov16_020ee1e4: ; 0x020EE1E4
 	bl FUN_0204e79c
 	mov r0, r7
 	mov r1, r4
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	movs r5, r0
 	addeq sp, sp, #0x18
 	moveq r0, #0xd
@@ -354,7 +354,7 @@ FUN_ov16_020ee278: ; 0x020EE278
 	mov r4, r1
 	mov r1, r6
 	mov r5, r0
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	beq _020EE2A8
 	ldrb r0, [r0, #0x1d]
@@ -517,7 +517,7 @@ FUN_ov16_020ee498: ; 0x020EE498
 	bl FUN_ov16_020ee468
 	mov r1, r0
 	mov r0, r4
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov16_020ee498
 
@@ -527,7 +527,7 @@ FUN_ov16_020ee4b4: ; 0x020EE4B4
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	beq _020EE4F0
 	mov r0, r6
@@ -604,7 +604,7 @@ FUN_ov16_020ee58c: ; 0x020EE58C
 _020EE5BC:
 	mov r0, r6
 	mov r1, r5
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	mov r1, r0
 	mov r0, r6
 	mov r2, r4
@@ -639,7 +639,7 @@ FUN_ov16_020ee5dc: ; 0x020EE5DC
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r8
 	mov r1, r7
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	ldrb r1, [r0, #0x1d]
 	cmp r1, #0x1e
 	addls pc, pc, r1, lsl #2
@@ -798,7 +798,7 @@ FUN_ov16_020ee840: ; 0x020EE840
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r8
 	mov r1, r6
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	mov r4, r0
 	ldrb r1, [r4, #0x1d]
 	cmp r1, #0x10
@@ -901,7 +901,7 @@ _020EE9C4:
 _020EE9E4:
 	mov r0, r8
 	mov r1, r4
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	ldrneb r1, [r0, #0x1d]
 	cmpne r1, #0xf
@@ -924,7 +924,7 @@ _020EEA18:
 	mov r0, r8
 	mov r1, r4
 	mov r2, #1
-	bl FUN_ov16_020ede60
+	bl _ZN11CLogicThink7addItemEii
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020EEA4C:
@@ -1005,7 +1005,7 @@ _ZN11CLogicThink17equipUnitItemByNoEttii: ; 0x020EEB24
 	mov r1, r4
 	mov r6, r2
 	mov r5, r3
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	ldrb r2, [sp, #0x20]
 	mov r1, r0
 	mov r0, r7
@@ -1052,7 +1052,7 @@ _020EEBE0:
 	mov r9, #0
 	mov r0, r6
 	mov r1, r9
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r8, r0
 	beq _020EEC30
 	bl _ZN4Unit11getSaveDataEv
@@ -1272,7 +1272,7 @@ FUN_ov16_020eeec0: ; 0x020EEEC0
 	mov r5, r2
 	mov r4, r3
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r0
 	mov r0, r6
 	mov r2, r5
@@ -1773,7 +1773,7 @@ _020EF538:
 	mov r0, r7, lsl #1
 	ldrh r1, [r9, r0]
 	mov r0, r4
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	ldrneh r1, [r0, #0x26]
 	movne r0, r7, lsl #1

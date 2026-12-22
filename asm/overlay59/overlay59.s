@@ -297,7 +297,7 @@ _0211A2D8:
 	mov r1, r8
 	bl FUN_02050244
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211A318
 	bl _ZN4Unit12getRawUnitIdEv
@@ -322,7 +322,7 @@ _0211A340:
 	mov r1, r8
 	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r4, r0
 	beq _0211A37C
 	bl _ZN4Unit8isActiveEv
@@ -362,7 +362,7 @@ _0211A3D0:
 	mov r0, r8, lsl #1
 	ldrh r0, [r11, r0]
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r6, r0
 	beq _0211A470
 	bl _ZN4Unit8isActiveEv
@@ -598,7 +598,7 @@ _0211A70C:
 	cmp r0, r1
 	bne _0211A75C
 	mov r0, r11
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	beq _0211A75C
 	ldrb r1, [r0, #0x1d]
@@ -734,7 +734,7 @@ _0211A8F0:
 	add r0, r0, #0x300
 	ldrh r1, [r0, #0x80]
 	mov r0, r7
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	beq _0211A930
 	str r6, [sp]
@@ -2097,7 +2097,7 @@ _0211BB68:
 	ldrh r1, [r1, #0x80]
 	ldr r0, _0211BDB4 ; =gLogicThink
 	mov r7, r8, lsl #4
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	str r0, [sp, #0x18]
 	cmp r0, #0
 	beq _0211BD94
@@ -3201,7 +3201,7 @@ FUN_ov59_0211cb5c: ; 0x0211CB5C
 	ldr r4, _0211CBA8 ; =gLogicThink
 	mov r5, r1
 	mov r0, r4
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
@@ -3805,7 +3805,7 @@ _0211D3B0:
 	mov r0, r6
 	mov r1, r5
 	mov r2, #1
-	bl FUN_02044754
+	bl _ZN11CPlayLoader16unloadScriptSlotEii
 	add r3, r8, r7
 	mov r1, r5
 	mov r2, #1
@@ -3864,7 +3864,7 @@ _0211D468:
 	mov r1, r4
 	bl FUN_ov59_0211d700
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	ldrnesh r1, [r0, #0x94]
 	ldrne r2, [r5, #0x78]
@@ -3955,7 +3955,7 @@ FUN_ov59_0211d608: ; 0x0211D608
 	mov r0, r7
 	mov r1, r8
 	mov r4, #0
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	mov r5, r0
 	cmp r9, #5
 	addls pc, pc, r9, lsl #2

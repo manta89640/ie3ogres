@@ -56,7 +56,7 @@
 .public FUN_ov16_02110a04
 .public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public FUN_02050244
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN4Unit8getLevelEv
 .public memcpy

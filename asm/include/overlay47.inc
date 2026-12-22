@@ -18,8 +18,8 @@
 .public MI_CpuCopy8
 .public g2DAdventureLogic
 .public unk_02099E95
-.public unk_02099E8E
-.public unk_020A12C0
+.public gCurrentPracticeIdx
+.public gPracticeRecords
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _ZN12C3DPlaneCtrl7destroyEi
@@ -56,7 +56,7 @@
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
 .public FUN_ov16_020ee4b4
-.public FUN_ov16_020ede60
+.public _ZN11CLogicThink7addItemEii
 .public _ZN11AudioPlayer12FUN_0202c4a0El
 .public _ZN11AudioPlayer10playStreamEiPKc
 .public gLogicThink

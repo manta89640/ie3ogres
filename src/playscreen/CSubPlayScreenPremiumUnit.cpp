@@ -464,7 +464,7 @@ void CSubPlayScreenPremiumUnit::renderPendingTexts(int phase)
 }
 #else
 extern "C" {
-void _Z18FindActiveUnitByNoti(void);
+void _Z18FindActiveUnitByNoii(void);
 void _ZN25CSubPlayScreenPremiumUnit14renderUnitNameEiP4Unit(void);
 }
 asm void CSubPlayScreenPremiumUnit::renderPendingTexts(int phase)
@@ -484,7 +484,7 @@ asm void CSubPlayScreenPremiumUnit::renderPendingTexts(int phase)
     cmp r0, #0
     beq _021255D8
     mov r1, r4
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     b _021255D4
 _021255D4:
     mov r4, r0

@@ -637,14 +637,14 @@ _020F8B50: .word gActiveUnitMan
 _020F8B54: .word 0x00000FFF
 	arm_func_end FUN_ov16_020f8a14
 
-	arm_func_start FUN_ov16_020f8b58
-FUN_ov16_020f8b58: ; 0x020F8B58
+	arm_func_start _ZN15CDungeonManager16getCurrentGameIdEv
+_ZN15CDungeonManager16getCurrentGameIdEv: ; 0x020F8B58
 	add r1, r0, #0x100
 	ldrsh r1, [r1, #0x34]
 	add r0, r0, r1, lsl #3
 	ldrh r0, [r0, #8]
 	bx lr
-	arm_func_end FUN_ov16_020f8b58
+	arm_func_end _ZN15CDungeonManager16getCurrentGameIdEv
 
 	arm_func_start FUN_ov16_020f8b6c
 FUN_ov16_020f8b6c: ; 0x020F8B6C

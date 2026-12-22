@@ -13,8 +13,8 @@
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gBgMenuManager
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
-.public unk_02099E8E
-.public unk_020A12C0
+.public gCurrentPracticeIdx
+.public gPracticeRecords
 .public _ZN8Graphics11SetupScreenEPvmii
 .public _ZN8Graphics11SetupScreenEPvii
 .public GXS_LoadBG1Char

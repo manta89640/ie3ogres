@@ -41,6 +41,7 @@ void RenderPlayGoalHistory(struct SCanvas *canvas, int teamIdx, const int *indic
 class CPlayLoader
 {
 public:
+    void unloadScriptSlot(int slot, BOOL immediate);
     void reset(void);
     void stepLoad(int mode);
     BOOL isFadeActive(void);

@@ -21,7 +21,7 @@
 .public gDeltaTime
 .public g3DSpriteCtrl
 .public _ZN11CLogicThink13getTeamRosterEi
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit8isActiveEv
 .public _ZN11STeamRoster9getUnitNoEi
 .public _ZN4Unit12getRawUnitIdEv
@@ -39,7 +39,7 @@
 .public _ZN11CLogicThink21releaseMatchResourcesEv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020eee4c
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public FUN_ov16_020ee084
 .public FUN_ov16_020edec4
 .public FUN_ov16_020edeb4

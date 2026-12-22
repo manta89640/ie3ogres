@@ -52,7 +52,7 @@
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm
 .public _ZN12C3DPlaneCtrl12getTexHeightEi
 .public _ZN12CFontManager10setSpacingEii
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public _ZN12CFontManager15drawTextTex4bppEPcPviiiiiPNS_11GlyphBoundsEiiNS_9AlignmentE
 .public DC_FlushRange
 .public _ZN12CFontManager12resetSpacingEv
@@ -86,7 +86,7 @@
 .public FUN_ov16_02110a04
 .public FUN_ov16_021108d8
 .public FUN_ov16_02110930
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_ov16_0210f48c
 .public gAudioPlayer
@@ -95,7 +95,7 @@
 .public FUN_ov16_020edec4
 .public FUN_ov131_0213b0b0
 .public FUN_ov16_020ee58c
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public MIi_CpuClear16
@@ -148,7 +148,7 @@
 .public MI_CpuCopy8
 .public FUN_0204b2f4
 .public FUN_0204b540
-.public FUN_0204fd68
+.public _ZN11STeamRoster16findUnitPositionEi
 .public FUN_ov16_020f5738
 .public FUN_02054070
 .public _ZN12C3DPlaneCtrl11getTexWidthEi

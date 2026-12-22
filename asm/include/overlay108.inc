@@ -1,5 +1,5 @@
 .public _ZN8Graphics12FadeSubBlackEl
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public MI_CpuFill8

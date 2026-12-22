@@ -1511,7 +1511,7 @@ _0211B358:
 	bl _ZN11CLogicThink19getTeamRosterUnitNoEii
 	mov r8, #0
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r7, r0
 	beq _0211B46C
 	bl _ZN4Unit8isActiveEv
@@ -1587,7 +1587,7 @@ _0211B48C:
 	ldrh r0, [r0, r1]
 	mov r9, #0
 	mov r1, r9
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r4, r0
 	beq _0211B674
 	bl _ZN4Unit8isActiveEv
@@ -2444,7 +2444,7 @@ FUN_ov42_0211c060: ; 0x0211C060
 	mov r5, r1
 	mov r0, r2
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -2465,7 +2465,7 @@ FUN_ov42_0211c0a4: ; 0x0211C0A4
 	mov r5, r1
 	mov r0, r2
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -6655,7 +6655,7 @@ _0211FB4C:
 	beq _0211FB70
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0204d354
+	bl _ZN11CLogicThink22removeUnitFromTeamListEii
 _0211FB70:
 	add r7, r7, #1
 	cmp r7, #0x10
@@ -6685,7 +6685,7 @@ _0211FBA8:
 	mov r1, r7
 	add r3, r4, #1
 	str r9, [sp]
-	bl FUN_0204c92c
+	bl _ZN11CLogicThink21setUnitRosterPositionEiiii
 _0211FBD0:
 	add r4, r4, #1
 	cmp r4, #0x10

@@ -90,3 +90,10 @@ there are many ways to contribute to this project:
   `scriptSetEffectMode` is four bytes short with the state switch. `scriptLoadMapObject` saves an extra register and runs four bytes long.
   `scriptLoadItemMapObject` has the right length but different stack offsets and saved registers with local path buffers.
   `scriptSetStageDir` matches the length with FX_IDX_TO_DEG but schedules the multiply before the stack stores.
+
+- `src/script/CSceneScriptGameEvents.cpp` (`overlay16`): 5 of 86 functions under `NONMATCHING` (81/86 matched in pure C++).
+  `scriptSetUnitRosterPosition`: register allocation of the four saved field positions differs (`fp` vs stack slot) and 8 bytes shorter;
+  `scriptGetEventUnitTeamNo`: ground flag load is scheduled before the unit save in the original (`r9` kept, `r3/r9` pushed);
+  `scriptAssignVariable`: `r0/r1` swap between the destination pointer and the `complete` constant;
+  `scriptGetJinmyakuLevel`, `scriptGetRestPointValue`: the file path literal is loaded before the `gAllocator.fileIO` test and loop registers swap
+  (likely an inline file-read helper); `getWirelessSeed` is called with `r1 = 0` though other callers pass nothing.

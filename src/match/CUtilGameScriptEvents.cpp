@@ -17,7 +17,7 @@ void _Z14GetUserTeamIdxv(void);
 void _Z16AngleToDirectiont(void);
 void _Z17GetScriptUnitRefAPvi(void);
 void _Z17GetScriptUnitRefBPvi(void);
-void _Z18FindActiveUnitByNoti(void);
+void _Z18FindActiveUnitByNoii(void);
 void _Z18GetOpponentTeamIdxv(void);
 void _Z18SceneDirCameraPanAPviii(void);
 void _Z18SceneDirCameraPanBPviii(void);
@@ -688,7 +688,7 @@ extern "C" asm void _Z28ScriptCondUnitPossessionSideP18CSceneScriptThreadP12SScr
     str r0, [r5, #4]
     ldr r0, [sp, #0xbc]
     mov r1, r6
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     movs r5, r0
     beq L__Z28ScriptCondUnitPossessionSideP18CSceneScriptThreadP12SScriptEvent__0215BF7C
     mov r7, r6
@@ -803,7 +803,7 @@ L__Z27ScriptCmdSetUnitScriptStateP18CSceneScriptThreadP12SScriptEvent__0215BFF8:
     mov r2, r5
     bl _Z19SetScriptMatchParamPvii
     mov r1, r6
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     movs r4, r0
     add r5, r5, #1
     beq L__Z27ScriptCmdSetUnitScriptStateP18CSceneScriptThreadP12SScriptEvent__0215BFF8
@@ -912,7 +912,7 @@ extern "C" asm void _Z28ScriptCmdCheckUnitActiveSideP18CSceneScriptThreadP12SScr
     mov r1, r4
     mov r4, r0
     ldr r0, [sp]
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     ldrneb r6, [r5, #0x1a]
     cmp r0, #0
@@ -1059,7 +1059,7 @@ extern "C" asm void _Z20ScriptCmdSetUnitPosAP18CSceneScriptThreadP12SScriptEvent
     bl _Z17GetScriptUnitRefBPvi
     mov r1, r4
     str r0, [sp]
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     beq L__Z20ScriptCmdSetUnitPosAP18CSceneScriptThreadP12SScriptEvent__0215C3B0
     mov r1, r4
@@ -1105,7 +1105,7 @@ extern "C" asm void _Z20ScriptCmdSetUnitPosBP18CSceneScriptThreadP12SScriptEvent
     bl _Z17GetScriptUnitRefBPvi
     mov r1, r4
     str r0, [sp]
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     ldr r1, =gUtilGame
     mov r6, r0
     ldr r0, [r1]
@@ -1279,7 +1279,7 @@ L__Z22ScriptCmdSetUnitMotionP18CSceneScriptThreadP12SScriptEvent__0215C660:
     bl _ZN9CUtilGame22setUnitFieldPosPercentEtii
     ldr r0, [sp]
     mov r1, #0
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     beq L__Z22ScriptCmdSetUnitMotionP18CSceneScriptThreadP12SScriptEvent__0215C690
     bl _ZN4Unit14clearWaypointsEv
@@ -1412,7 +1412,7 @@ extern "C" asm void _Z25ScriptCmdSetUnitPitchSideP18CSceneScriptThreadP12SScript
     strb r1, [r5, #0xb]
     ldr r0, [sp]
     mov r1, r7
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     mov r7, r0
     ldr r1, [sp]
     mov r0, r6
@@ -1541,7 +1541,7 @@ L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CAE4:
     mov r0, r5, lsl #1
     ldrh r0, [r10, r0]
     mov r1, r9
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     beq L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CB40
     ldr r1, [sp, #0x34]
@@ -1586,7 +1586,7 @@ L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CB88:
     mov r0, r5, lsl #1
     ldrh r0, [r10, r0]
     mov r1, r9
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     beq L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CBE4
     ldr r1, [sp, #0x34]
@@ -1617,7 +1617,7 @@ L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CBF4:
     bl _Z17GetScriptUnitRefBPvi
     mov r1, r5
     str r0, [sp, #0x28]
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     beq L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CC5C
     ldr r1, [sp, #0x34]
@@ -1730,7 +1730,7 @@ L__Z22ScriptCmdCameraPresetAP18CSceneScriptThreadP12SScriptEvent__0215CD54:
     b L__Z22ScriptCmdCameraPresetAP18CSceneScriptThreadP12SScriptEvent__0215CDB8
 L__Z22ScriptCmdCameraPresetAP18CSceneScriptThreadP12SScriptEvent__0215CD8C:
     mov r1, #0
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     mov r1, r0
     ldr r0, [r6]
     ldr r2, [sp, #4]
@@ -2873,7 +2873,7 @@ L__Z27ScriptCmdSetUnitCameraFocusP18CSceneScriptThreadP12SScriptEvent__0215DF00:
     b L__Z27ScriptCmdSetUnitCameraFocusP18CSceneScriptThreadP12SScriptEvent__0215DF38
 L__Z27ScriptCmdSetUnitCameraFocusP18CSceneScriptThreadP12SScriptEvent__0215DF10:
     mov r1, #0
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     movs r1, r0
     beq L__Z27ScriptCmdSetUnitCameraFocusP18CSceneScriptThreadP12SScriptEvent__0215DF38
     ldr r0, [sp, #0x10]
@@ -3738,7 +3738,7 @@ extern "C" asm void _Z28ScriptCmdStopUnitFieldEffectP18CSceneScriptThreadP12SScr
     bl _Z17GetScriptUnitRefBPvi
     mov r1, r7
     str r0, [sp, #4]
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     beq L__Z28ScriptCmdStopUnitFieldEffectP18CSceneScriptThreadP12SScriptEvent__0215EE38
     ldr r1, [sp]

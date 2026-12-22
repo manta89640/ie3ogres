@@ -106,3 +106,4 @@
 | 2026-12-22 | files/data_iz/script eve+evet | stock event scripts and texts converted to text (messages inline), rebuilt byte-identical, sbins match | convert event scripts (eve+evet) |
 | 2026-12-22 | files/data_iz/script mr, docs | 714 map scripts converted to text (names <map>.mdjd/.mbld recovered), rebuilt byte-identical, sbins match; docs/fork/events.md; build.py reformat | convert map scripts (mr), document event/match scripts |
 | 2026-12-22 | CSceneScriptThreadStage.cpp | Extended the stage dispatch to 49 handlers, 43 matching and six documented fallbacks. Includes camera, map objects and cutscene control. | decompile CSceneScriptThreadStage.cpp |
+| 2026-12-22 | CSceneScriptGameEvents.cpp | Integrated 86 game event and expression functions with stage dispatch. Five fallbacks in TODO.md. Named match setting overrides, stamina and TP adjustments, match end rules and scripted penalty kicks. | decompile CSceneScriptGameEvents.cpp |

@@ -959,26 +959,26 @@ _0211ABF8:
 	mov r7, r0
 	bl FUN_02050244
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r4, r6
 	str r0, [sp, #0x1c]
 	mov r0, r7
 	mov r1, r4
 	bl FUN_02050244
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	str r0, [sp, #0x20]
 	mov r0, r7
 	mov r1, r10
 	bl FUN_02050244
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	str r0, [sp, #0x24]
 	mov r0, r7
 	mov r1, #3
 	bl FUN_02050244
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	add r7, sp, #0x10
 	str r0, [sp, #0x28]
 	add r1, sp, #0x22c

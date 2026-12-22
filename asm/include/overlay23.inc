@@ -82,7 +82,7 @@
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210efac
-.public FUN_ov16_020ede60
+.public _ZN11CLogicThink7addItemEii
 .public gLogicThink
 .public FUN_ov16_02110578
 .public _ZdlPv

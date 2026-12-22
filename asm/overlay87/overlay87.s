@@ -3450,7 +3450,7 @@ FUN_ov87_0211ce10: ; 0x0211CE10
 	ldr r4, _0211CEA8 ; =gLogicThink
 	ldrh r1, [r5, #0x12]
 	mov r0, r4
-	bl FUN_020728a8
+	bl _ZN11CLogicThink14setNextFieldNoEi
 	mov r0, r5
 	bl FUN_ov87_0211c8c0
 	add r0, r5, #0x94

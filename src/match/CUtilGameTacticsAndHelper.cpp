@@ -21,7 +21,7 @@ void _Z16GetUnitPitchSideP4Unit(void);
 void _Z17GetTeamGoalBoundsi(void);
 void _Z17IsFieldPosInvalidPKv(void);
 void _Z18CalcAngleDiffShorttt(void);
-void _Z18FindActiveUnitByNoti(void);
+void _Z18FindActiveUnitByNoii(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18GetOpponentTeamIdxv(void);
 void _Z18IsCoordInFieldRectllPK9FieldRect(void);
@@ -3042,7 +3042,7 @@ extern "C" asm void _Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScrip
     mov r6, r0
     ldrsb r0, [r5, #4]
     mov r1, r4
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     b L__Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScriptEvent__0215A9F0
 L__Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScriptEvent__0215A9DC:
     mov r0, r7

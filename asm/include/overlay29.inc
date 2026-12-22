@@ -30,7 +30,7 @@
 .public _ZN7Archive10DeallocateEP9SFileData
 .public FUN_ov16_020f5278
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
-.public _ZN11CLogicThink12FUN_0204eba0Ev
+.public _ZN11CLogicThink19loadScoutSearchDataEv
 .public _ZN8CUnitMan4initEt
 .public FUN_ov16_020efa04
 .public gAudioPlayer
@@ -44,7 +44,7 @@
 .public FUN_ov16_021105c0
 .public FUN_ov16_020f57b0
 .public FUN_ov16_020f52c4
-.public _ZN11CLogicThink12FUN_0204ec3cEv
+.public _ZN11CLogicThink19freeScoutSearchDataEv
 .public FUN_ov16_020eef64
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
@@ -77,7 +77,7 @@
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public gDeltaTime
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public FUN_ov16_020f55b4
 .public FUN_ov16_020f5738
 .public _ZN11AudioPlayer10playEffectEi
@@ -104,7 +104,7 @@
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN10C3DSprFile11tryFinalizeEi
-.public FUN_ov16_020ede60
+.public _ZN11CLogicThink7addItemEii
 .public FUN_ov16_0210efac
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210f20c

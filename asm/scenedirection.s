@@ -2981,7 +2981,7 @@ _02039D38:
 _02039DE8:
 	mov r1, r0
 	mov r0, r5
-	bl FUN_020724e8
+	bl _ZN11CLogicThink12getTeamMaxTpEi
 	mov r2, #0x64
 	mov r1, r0
 	smulbb r0, r6, r2
@@ -3007,7 +3007,7 @@ _02039E18:
 _02039E48:
 	mov r0, r11
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r5, r0
 	bl _ZN4Unit12getCurrentTpEv
 	mov r4, r0
@@ -3185,7 +3185,7 @@ FUN_0203a058: ; 0x0203A058
 _0203A0A8:
 	mov r1, r0
 	mov r0, r7
-	bl FUN_020724e8
+	bl _ZN11CLogicThink12getTeamMaxTpEi
 	mov r0, r0, lsl #0x10
 	mov r7, r0, asr #0x10
 	b _0203A110
@@ -3203,7 +3203,7 @@ _0203A0C0:
 	b _0203A0A8
 _0203A0EC:
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r8, r0
 	beq _0203A110
 	bl _ZN4Unit12getCurrentTpEv
@@ -3582,7 +3582,7 @@ FUN_0203a5e4: ; 0x0203A5E4
 _0203A660:
 	mov r0, r6
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r1, r0
 	bne _0203A690
 	add r0, r5, #0x1300
@@ -3612,7 +3612,7 @@ _0203A690:
 	mov r0, r11
 	mov r2, r10
 	strb r8, [r3, #0x395]
-	bl FUN_0207224c
+	bl _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 	add r1, r5, #0x1000
 	strb r0, [r1, #0x394]
 	ldr r0, [r6]
@@ -5215,7 +5215,7 @@ _Z21SceneDirCameraPresetCPvii: ; 0x0203BDCC
 	mov r8, #0
 	mov r0, r1
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r9, r0
 	add r7, r11, #0x3ac0
 	mov r4, #0x58
@@ -5342,7 +5342,7 @@ _Z20SceneDirIsCameraBusyPv: ; 0x0203BF6C
 	ble _0203BFE8
 	mov r0, r1
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	subeq r0, r8, #0x17
@@ -5352,7 +5352,7 @@ _0203BFE8:
 	mov r5, #0
 	mov r0, r4
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	str r0, [sp, #8]
 	cmp r0, #0
 	addeq sp, sp, #0xc
@@ -5516,7 +5516,7 @@ _ZN15CSceneDirection10cameraPanAEiiiiiii: ; 0x0203C230
 	mov r10, r2
 	mov r7, r3
 	ldr r9, [sp, #0x3c]
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r6, r0
 	ldrne r0, _0203C3EC ; =0x0209A7FC
 	cmpne r0, #0
@@ -6384,7 +6384,7 @@ _ZN15CSceneDirection10cameraPanBEiiiii: ; 0x0203CDC4
 	mov r0, r2
 	mov r1, r7
 	mov r5, r3
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r7
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -6485,7 +6485,7 @@ _ZN15CSceneDirection10cameraPanCEiiii: ; 0x0203CF34
 	mov r1, #0
 	mov r6, r2
 	mov r5, r3
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	ldrne r1, _0203CFBC ; =0x0209A7FC
 	cmpne r1, #0

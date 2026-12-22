@@ -26,7 +26,7 @@ void _Z10IsSameTeamii(void);
 void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16AreUnitsSameTeamP4UnitS0_(void);
 void _Z16GetUnitPitchSideP4Unit(void);
-void _Z18FindActiveUnitByNoti(void);
+void _Z18FindActiveUnitByNoii(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18IsAngleWithinRangettt(void);
 void _Z19GetUnitPositionTypeP4Unit(void);
@@ -322,7 +322,7 @@ asce_L0:
     mov r2, r4
     bl _ZN11CLogicThink19getTeamRosterUnitNoEii
     mov r1, #0
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     str r0, [sp, #0x14]
     cmp r0, #0
     beq asce_L13

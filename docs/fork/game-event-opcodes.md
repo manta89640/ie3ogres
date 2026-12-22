@@ -1,0 +1,87 @@
+# Game event opcodes
+
+Handlers in `src/script/CSceneScriptGameEvents.cpp`. `0x3xxx`/`0x4xxx` handlers come from the `event_3xxx`/`event_4xxx`
+tables (`0x3001 + index`, `0x4001 + index`) or their fallbacks `event_3xxx_extra`/`event_4xxx_extra`; `0x70xx` are expression
+operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instruction.
+
+| opcode | handler |
+|---|---|
+| 0x308F | `scriptActivateUtilLogic` |
+| 0x3090 | `scriptUnloadScriptSlot10` |
+| 0x3091 | `scriptUnloadScriptSlot9` |
+| 0x30F2 | `scriptPlayMatchResultJingle` |
+| 0x30F3 | `scriptWaitCharModelsReady` |
+| 0x30F4 | `scriptIsUserTeamFullyRecovered` |
+| 0x30F5 | `scriptSetCurrentPractice` |
+| 0x30F6 | `scriptUnlockPracticeRecord` |
+| 0x30F7 | `scriptCountPracticeRecordCleared` |
+| 0x30F8 | `scriptSetMatchField` |
+| 0x30F9 | `scriptAddGuestUnit` |
+| 0x30FA | `scriptRemoveGuestUnit` |
+| 0x4003 | `scriptGetUnitTeamSide` |
+| 0x4004 | `scriptGetMotionSequenceFrames` |
+| 0x401E | `scriptGetEventUnitTeamNo` |
+| 0x401F | `scriptGetTeamUnitNoBySide` |
+| 0x4027 | `scriptGetWorldProgress` |
+| 0x403C | `scriptGetUnitCommand` |
+| 0x403D | `scriptOverrideMatchSettings` |
+| 0x403E | `scriptRecruitUnit` |
+| 0x403F | `scriptDismissUnit` |
+| 0x404B | `scriptAddItem` |
+| 0x4059 | `scriptLearnSpCmd` |
+| 0x4068 | `scriptSetBinderTeamOpen` |
+| 0x4072 | `scriptGetUnitRosterPosition` |
+| 0x4073 | `scriptSetUnitRosterPosition` |
+| 0x407F | `scriptSetFieldUsableWc` |
+| 0x408B | `scriptGetUnitSpCmdLevel` |
+| 0x4097 | `scriptResetWirelessMatch` |
+| 0x409A | `scriptCheckComboCommand` |
+| 0x40A3 | `scriptGetTeamUnitNo` |
+| 0x40A9 | `scriptGetUnitTrainingCount` |
+| 0x40AA | `scriptGetScoutDataValue` |
+| 0x40AB | `scriptGetJinmyakuLevel` |
+| 0x40B0 | `scriptGetRestPointValue` |
+| 0x40C0 | `scriptAdjustStaminaPercent` |
+| 0x40C1 | `scriptAdjustTpPercent` |
+| 0x40C2 | `scriptSetSpCmdActive` |
+| 0x40C3 | `scriptStartShootBattlePk` |
+| 0x40C8 | `scriptStartShootBattleEvent` |
+| 0x40C9 | `scriptSetBinderSchoolOpen` |
+| 0x40CB | `scriptSetUnitLockFlag40` |
+| 0x40CC | `scriptSetUnitLockFlag80` |
+| 0x40CD | `scriptSetUnitLockFlag100` |
+| 0x40CE | `scriptSetUnitLockFlag200` |
+| 0x40CF | `scriptSetUnitLockFlag400` |
+| 0x40D0 | `scriptSetUnitLockFlag800` |
+| 0x40D1 | `scriptSetUnitLockFlag1000` |
+| 0x40D7 | `scriptSetUnitLockFlag20` |
+| 0x40D8 | `scriptSetCaptionText` |
+| 0x40DC | `scriptGetMatchEndRule` |
+| 0x40DD | `scriptCountTeamFieldUnits` |
+| 0x40E4 | `scriptCountShootBattleResult` |
+| 0x40E8 | `scriptGetTeamMatchId` |
+| 0x40E9 | `scriptGetUnitSpCmdGrade` |
+| 0x40F4 | `scriptSetTeamCaptain` |
+| 0x411C | `scriptSetUnitLockFlag1` |
+| 0x4120 | `scriptRefreshFieldUnits` |
+| 0x412B | `scriptApplyDungeonGame` |
+| 0x412D | `scriptSetUnitLockFlag2` |
+| 0x7001 | `scriptAssignVariable` |
+| 0x7002 | `scriptLogicalNot` |
+| 0x7003 | `scriptCompareEqual` |
+| 0x7004 | `scriptCompareNotEqual` |
+| 0x7005 | `scriptCompareLess` |
+| 0x7006 | `scriptCompareLessEqual` |
+| 0x7007 | `scriptCompareGreater` |
+| 0x7008 | `scriptCompareGreaterEqual` |
+| 0x7009 | `scriptAdd` |
+| 0x700A | `scriptSubtract` |
+| 0x700B | `scriptMultiply` |
+| 0x700C | `scriptDivide` |
+| 0x700D | `scriptModulo` |
+| 0x700E | `scriptBitOr` |
+| 0x700F | `scriptBitAnd` |
+| 0x7010 | `scriptRandomRange` |
+| 0x7011 | `scriptStringEqual` |
+| 0x7012 | `scriptIntToFx32` |
+| 0x7013 | `scriptFx32ToInt` |

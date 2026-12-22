@@ -431,12 +431,12 @@ FUN_02045938: ; 0x02045938
 _0204594C: .word STD_CopyString
 	arm_func_end FUN_02045938
 
-	arm_func_start FUN_02045950
-FUN_02045950: ; 0x02045950
+	arm_func_start _ZN9CRpgWorld15getProgressDataEv
+_ZN9CRpgWorld15getProgressDataEv: ; 0x02045950
 	add r0, r0, #0x128
 	add r0, r0, #0x400
 	bx lr
-	arm_func_end FUN_02045950
+	arm_func_end _ZN9CRpgWorld15getProgressDataEv
 
 	arm_func_start FUN_0204595c
 FUN_0204595c: ; 0x0204595C
@@ -1347,8 +1347,8 @@ FUN_02046378: ; 0x02046378
 	bx lr
 	arm_func_end FUN_02046378
 
-	arm_func_start FUN_02046380
-FUN_02046380: ; 0x02046380
+	arm_func_start _ZN9CRpgWorld14setCaptionTextEPKc
+_ZN9CRpgWorld14setCaptionTextEPKc: ; 0x02046380
 	stmfd sp!, {r3, lr}
 	add r2, r0, #0x85
 	add lr, r2, #0x5b00
@@ -1364,7 +1364,7 @@ _02046390:
 	add r0, r0, #0x85
 	add r0, r0, #0x5b00
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_02046380
+	arm_func_end _ZN9CRpgWorld14setCaptionTextEPKc
 
 	arm_func_start FUN_020463b8
 FUN_020463b8: ; 0x020463B8

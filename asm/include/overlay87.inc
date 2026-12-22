@@ -106,7 +106,7 @@
 .public _ZN14CBgMenuManager4drawE12EngineSelect
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
-.public FUN_020728a8
+.public _ZN11CLogicThink14setNextFieldNoEi
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN11CLogicThink21releaseMatchResourcesEv
 .public _ZN12C3DPlaneCtrl7releaseEv

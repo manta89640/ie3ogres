@@ -3,7 +3,7 @@
 .public gTeamTacticsTable
 .public FUN_02074748
 .public gGameData
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public FUN_ov16_020edeb4
 .public _Z22StartShootSoundEffectAi
 .public FUN_02074538
@@ -37,7 +37,7 @@
 .public _ZN6Random5RandAEm
 .public _ZN4Vram7MemMoveEPKvPvm
 .public FUN_02050740
-.public _ZN11CLogicThink12FUN_0204ec3cEv
+.public _ZN11CLogicThink19freeScoutSearchDataEv
 .public _ZN10CAllocator10deallocateEPv
 .public gActiveUnitMan
 .public unk_020A11DC
@@ -53,7 +53,7 @@
 .public unk_020A0C64
 .public FUN_0205076c
 .public unk_020A12B4
-.public _ZN11CLogicThink12FUN_0204eba0Ev
+.public _ZN11CLogicThink19loadScoutSearchDataEv
 .public gPkDebugInput
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_020509d8
@@ -146,7 +146,7 @@
 .public _ZN15CSceneDirection17setMapObjectLayerEii
 .public _ZN15CSceneDirection17getMapObjectFlagsEi
 .public gAudioPlayer
-.public FUN_0204ce50
+.public _ZN11CLogicThink17rebuildPartyUnitsEv
 .public FUN_0204ead8
 .public FUN_0207461c
 .public FUN_020747c0
@@ -156,7 +156,7 @@
 .public FUN_020462e4
 .public OS_Terminate
 .public FUN_0204630c
-.public FUN_02045950
+.public _ZN9CRpgWorld15getProgressDataEv
 .public FUN_02045938
 .public FUN_020722f4
 .public _ZN8Graphics20IsMainBrightAdjustedEv
@@ -175,7 +175,7 @@
 .public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public FUN_02050038
 .public FUN_02050244
-.public FUN_02055938
+.public _ZN17C2DAdventureLogic11detachActorEii
 .public FUN_020501bc
 .public FUN_0204d524
 .public FUN_02055a68
@@ -187,7 +187,7 @@
 .public FUN_020555e8
 .public FUN_02055558
 .public FUN_0204c760
-.public FUN_0204d2a4
+.public _ZN11CLogicThink19removeUnitFromPartyEii
 .public FUN_02045570
 .public FUN_0204557c
 .public FUN_02045594
@@ -230,7 +230,7 @@
 .public FUN_ov16_020efa04
 .public _ZN8CUnitMan8finalizeEv
 .public unk_020AEC40
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _Z20UnitSaveSetUniformNoP12st_unit_saveh
 .public unk_020A1664
 .public unk_020AF740
@@ -238,7 +238,7 @@
 .public FUN_020552dc
 .public FUN_02055310
 .public FUN_020542b0
-.public FUN_020727a8
+.public _ZN11CLogicThink15applyGameRecordEi
 .public _ZN19CSceneScriptManager13requestUnloadEll
 .public _ZN9CUtilGame19assignUnitUniformNoEth
 .public gUtilGame
@@ -284,22 +284,22 @@
 .public FUN_020388f8
 .public _ZN15CSceneDirection15getMapObjectKeyEi
 .public FUN_0205fb80
-.public FUN_ov16_020ede60
+.public _ZN11CLogicThink7addItemEii
 .public STD_ConcatenateString
 .public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public FUN_ov16_020edf8c
 .public FUN_ov16_020edfe4
 .public g3DGameMapObject
 .public strlen
-.public FUN_020554b0
+.public _ZN17C2DAdventureLogic13findUnitActorEii
 .public FUN_02055004
 .public FUN_02055528
 .public FUN_02056ed4
 .public g2DGChar
 .public FUN_020559a0
 .public FUN_02055324
-.public FUN_02056e04
-.public FUN_02055274
+.public _ZN8C2DGChar10removeCharEii
+.public _ZN17C2DAdventureLogic11removeActorEi
 .public FUN_0204bcd8
 .public FUN_02055388
 .public FUN_02056b24

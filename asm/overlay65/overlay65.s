@@ -970,7 +970,7 @@ _0211AC08:
 	mov r0, r4, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r11
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r7, r0
 	beq _0211AC98
 	bl _ZN4Unit8isActiveEv
@@ -1474,7 +1474,7 @@ FUN_ov65_0211b1c8: ; 0x0211B1C8
 	mla r0, r1, r0, r10
 	ldrh r0, [r0, #0xb0]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	ldr r3, [sp, #0xb8]
 	mov r1, #0x2c
 	mla r1, r3, r1, r10
@@ -1998,7 +1998,7 @@ FUN_ov65_0211b96c: ; 0x0211B96C
 	strh r0, [r5, #0x8a]
 	ldrh r0, [r5, #0x8a]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r7, r0
 	ldr r0, _0211BB60 ; =0x0211CC8C
 	ldr r6, _0211BB64 ; =0x02099F44
@@ -2235,7 +2235,7 @@ _0211BD04:
 	bne _0211BD04
 	ldrh r0, [r10, #0x8a]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r9, r0
 	ldr r0, _0211BF5C ; =0x020A9C40
 	bl FUN_020460fc
@@ -2407,7 +2407,7 @@ FUN_ov65_0211bf6c: ; 0x0211BF6C
 	str r7, [r9, #0x3e0]
 	ldr r6, [r9, #0x498]
 	mov r4, r1
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	ldr r0, _0211C14C ; =gLogicThink
 	bl _Z22StartShootSoundEffectAi
 	mov r8, r0

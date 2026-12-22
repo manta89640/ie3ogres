@@ -15,7 +15,7 @@
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_020727a8
+.public _ZN11CLogicThink15applyGameRecordEi
 .public _Z11SetNextMode8GameMode
 .public unk_020A1640
 .public unk_02099E98
@@ -108,7 +108,7 @@
 .public g3DSpriteCtrl
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
-.public FUN_020728a8
+.public _ZN11CLogicThink14setNextFieldNoEi
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN11CLogicThink21releaseMatchResourcesEv
 .public _ZN12C3DPlaneCtrl7releaseEv

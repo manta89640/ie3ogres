@@ -6658,7 +6658,7 @@ FUN_02035c98: ; 0x02035C98
 	mov r6, #0
 	mov r0, r10
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	addeq sp, sp, #0xc
 	moveq r0, r6
@@ -6964,8 +6964,8 @@ _02036110: .word 0x0B60B60B
 _02036114: .word g3DGameChar
 	arm_func_end FUN_02035fe4
 
-	arm_func_start FUN_02036118
-FUN_02036118: ; 0x02036118
+	arm_func_start _ZN15CSceneDirection24calcMotionSequenceFramesEiiiPl
+_ZN15CSceneDirection24calcMotionSequenceFramesEiiiPl: ; 0x02036118
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r4, r3
 	cmp r1, #0
@@ -7010,7 +7010,7 @@ _020361A4:
 	mov r0, r7
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020361B4: .word g3DGameChar
-	arm_func_end FUN_02036118
+	arm_func_end _ZN15CSceneDirection24calcMotionSequenceFramesEiiiPl
 
 	arm_func_start FUN_020361b8
 FUN_020361b8: ; 0x020361B8
@@ -8116,7 +8116,7 @@ _020370AC:
 _020370CC:
 	mov r0, r7
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _020370F4
 	ldrsh r2, [r0, #0x94]

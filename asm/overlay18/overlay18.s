@@ -1437,7 +1437,7 @@ _0211B2B0:
 _0211B2B8:
 	mov r0, r7
 	mov r1, r8
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	mov r9, r0
 	ldrb r0, [r9, #0x25]
 	cmp r0, #0
@@ -1446,7 +1446,7 @@ _0211B2B8:
 	bne _0211B2F0
 	mov r0, r7
 	mov r1, r8
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	mov r9, r0
 	b _0211B2FC
 _0211B2F0:

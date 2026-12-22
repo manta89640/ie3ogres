@@ -10,6 +10,8 @@ public:
     void setPendingJoinUnit(int unitNo, int level);
     void getPendingJoinUnit(int *unitNo, int *level);
     void setScriptResult(int kind, int value);
+    void *getProgressData(void);
+    char *setCaptionText(const char *text);
 };
 
 extern CRpgWorld gRpgWorld;

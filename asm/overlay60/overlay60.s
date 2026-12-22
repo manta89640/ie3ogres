@@ -205,12 +205,12 @@ _0211A1D4:
 	ldr r4, _0211A214 ; =gLogicThink
 	mov r1, #0
 	mov r0, r4
-	bl FUN_0204d0b4
+	bl _ZN11CLogicThink17compactTeamRosterEi
 	mov r0, r4
 	mov r1, #2
-	bl FUN_0204d0b4
+	bl _ZN11CLogicThink17compactTeamRosterEi
 	mov r0, r4
-	bl FUN_0204ce50
+	bl _ZN11CLogicThink17rebuildPartyUnitsEv
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A1FC: .word gUnitMan
 _0211A200: .word gPlayLoader
@@ -473,7 +473,7 @@ _0211A564:
 	add r0, sp, #0xc
 	ldrh r0, [r0, r1]
 	mov r1, r11
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r4, r0
 	beq _0211A6F0
 	bl _ZN4Unit8isActiveEv
@@ -2827,7 +2827,7 @@ FUN_ov60_0211c54c: ; 0x0211C54C
 	rsb r0, r7, #0x1000
 	mov r1, r8
 	and r0, r2, r0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	beq _0211C698
 	bl _ZN4Unit11getSaveDataEv
@@ -3309,7 +3309,7 @@ FUN_ov60_0211ccb8: ; 0x0211CCB8
 	beq _0211CEF0
 	mov r0, r9
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r4, r0
 	beq _0211CD8C
 	mov r6, r7
@@ -3320,7 +3320,7 @@ _0211CD68:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r5
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r6, r6, #1
 _0211CD84:
 	cmp r6, #6
@@ -3332,7 +3332,7 @@ _0211CD8C:
 	mov r1, r8
 	bl _ZN11CLogicThink13getTeamRosterEi
 	mov r1, r9
-	bl FUN_0204fd68
+	bl _ZN11STeamRoster16findUnitPositionEi
 	str r0, [sp, #0xc]
 	mov r0, r6
 	mov r1, r8
@@ -3354,7 +3354,7 @@ _0211CD8C:
 	mov r1, r9
 	ldr r0, [r4]
 	mov r2, r8
-	bl FUN_020554b0
+	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	str r0, [sp, #0x14]
 	ldr r0, [r4]
 	bl FUN_02055c20
@@ -3411,15 +3411,15 @@ _0211CEC0:
 	ldr r1, [sp, #0x14]
 	ldr r0, [r4]
 	mov r2, #1
-	bl FUN_02055938
+	bl _ZN17C2DAdventureLogic11detachActorEii
 	ldr r0, [r4]
 	ldr r1, [sp, #0x14]
-	bl FUN_02055274
+	bl _ZN17C2DAdventureLogic11removeActorEi
 _0211CEE0:
 	ldr r0, _0211D128 ; =gLogicThink
 	mov r2, r9
 	mov r1, #0
-	bl FUN_0204d3c0
+	bl _ZN11CLogicThink18removeUnitFromTeamEii
 _0211CEF0:
 	cmp r10, #0
 	beq _0211D10C
@@ -3434,7 +3434,7 @@ _0211CEF0:
 	ldr r0, _0211D128 ; =gLogicThink
 	mov r1, #0
 	bl _ZN11CLogicThink13getTeamRosterEi
-	bl FUN_0204fda4
+	bl _ZN11STeamRoster17findEmptyPositionEv
 	str r0, [sp, #0xc]
 _0211CF2C:
 	ldr r0, [sp, #4]
@@ -3458,7 +3458,7 @@ _0211CF2C:
 	mov r2, r10
 	mov r1, #0
 	str r5, [sp]
-	bl FUN_0204c92c
+	bl _ZN11CLogicThink21setUnitRosterPositionEiiii
 _0211CF84:
 	ldr r0, [sp, #0x18]
 	cmp r0, #1
@@ -3559,7 +3559,7 @@ _0211D0E8:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	ldr r0, _0211D128 ; =gLogicThink
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r6, r6, #1
 _0211D104:
 	cmp r6, #6
@@ -5011,9 +5011,9 @@ _0211E5AC: .word gSpecialRuleCtxB
 _0211E5B0: .word gGameData
 _0211E5B4: .word unk_02099EA4
 _0211E5B8: .word gSceneParams
-_0211E5BC: .word unk_02099E8E
+_0211E5BC: .word gCurrentPracticeIdx
 _0211E5C0: .word g2DAdventureLogic
-_0211E5C4: .word unk_020A12C0
+_0211E5C4: .word gPracticeRecords
 _0211E5C8: .word 0x0000EFFF
 _0211E5CC: .word gAudioPlayer
 	arm_func_end FUN_ov60_0211e014

@@ -11,7 +11,7 @@
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN10CAllocator8allocateEm
 .public gAllocator
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
@@ -110,14 +110,14 @@
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210f48c
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov131_0213c50c
+.public _ZN10CUtilLogic21getHeadhuntCandidatesEP15SScoutCandidate
 .public FUN_ov131_0213bf70
 .public FUN_ov131_0213c58c
 .public _ZN11CLogicThink11recruitUnitEitihib
 .public _Z19GetUnitPositionTypeP4Unit
 .public FUN_ov16_020eea8c
 .public gGameData
-.public FUN_0204d3c0
+.public _ZN11CLogicThink18removeUnitFromTeamEii
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _Z14GetUserTeamIdxv

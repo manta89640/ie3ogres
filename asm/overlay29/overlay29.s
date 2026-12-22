@@ -418,7 +418,7 @@ _0211A410:
 	add r1, r7, #0x24
 	bl _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 	ldr r0, _0211A660 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink19loadScoutSearchDataEv
 	add r0, r7, #0x1a0
 	mov r1, r4
 	bl _ZN8CUnitMan4initEt
@@ -590,7 +590,7 @@ _0211A71C:
 	add r0, r10, #0x198
 	bl FUN_ov16_020f52c4
 	ldr r0, _0211A7E8 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink19freeScoutSearchDataEv
 	ldr r0, _0211A7EC ; =gUnitMan
 	bl FUN_ov16_020efa04
 	ldr r5, _0211A7F0 ; =gConfig
@@ -1774,7 +1774,7 @@ _0211B874:
 	add r0, r9, #0x100
 	ldrh r1, [r0, #0xe4]
 	ldr r0, _0211C7A0 ; =gLogicThink
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	str r10, [sp]
 	str r10, [sp, #4]
 	mov r1, #1
@@ -1833,7 +1833,7 @@ _0211B914:
 	bne _0211B9A8
 	ldrh r1, [r0, #0xe4]
 	ldr r0, _0211C7A0 ; =gLogicThink
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	ldrh r0, [r0, #0x22]
 	add r1, r9, #0x198
 	bl FUN_ov16_020f5738
@@ -2320,7 +2320,7 @@ _0211C080:
 	add r1, r9, #0x100
 	ldrh r1, [r1, #0xe4]
 	ldr r0, _0211C7A0 ; =gLogicThink
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	mov r2, r0
 	ldr r1, _0211C800 ; =0x02123B40
 	mov r0, r7
@@ -3643,7 +3643,7 @@ _0211D3DC:
 	ldrh r1, [r0, #0xe4]
 	ldr r0, _0211D40C ; =gLogicThink
 	mov r2, #1
-	bl FUN_ov16_020ede60 ; may be ov17 ; ov16(Mica)
+	bl _ZN11CLogicThink7addItemEii ; may be ov17 ; ov16(Mica)
 	ldr r0, _0211D410 ; =gAudioPlayer
 	mov r1, #0x10
 	bl _ZN11AudioPlayer10playEffectEi
@@ -3748,7 +3748,7 @@ _0211D538:
 	ldrh r1, [r0, #0xe4]
 	ldr r0, _0211D568 ; =gLogicThink
 	mov r2, #1
-	bl FUN_ov16_020ede60 ; may be ov17 ; ov16(Mica)
+	bl _ZN11CLogicThink7addItemEii ; may be ov17 ; ov16(Mica)
 	ldr r0, _0211D56C ; =gAudioPlayer
 	mov r1, #0x10
 	bl _ZN11AudioPlayer10playEffectEi

@@ -43,7 +43,7 @@
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0204fca0
 .public _ZN4Unit12getRawUnitIdEv
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _Z19GetUnitPositionTypeP4Unit

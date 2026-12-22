@@ -29,7 +29,7 @@ void _Z18IsTeamAttackingTopi(void);
 void _ZN9CUtilGame28getCurrentPkOrSetPieceKickerEi(void);
 void _ZN9CUtilGame19placeUnitBehindBallEP4Unitl(void);
 void _ZN9CUtilGame15getPkKickerListEiPti(void);
-void _Z18FindActiveUnitByNoti(void);
+void _Z18FindActiveUnitByNoii(void);
 void _ZN4Unit12getRawUnitIdEv(void);
 void _ZN4Unit12isGoalkeeperEv(void);
 void _Z19GetTeamByWirelessIdi(void);
@@ -526,7 +526,7 @@ loop_body:
     add r0, sp, #0xc
     ldrh r0, [r0, r1]
     mov r1, #0
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     movs r5, r0
     beq loop_next
     cmp r8, #0

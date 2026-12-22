@@ -28,14 +28,14 @@
 .public _Z14LoadPlayFace2dPKcP9SFileData
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public _Z13GetUnitWearNoP4Uniti
 .public _ZN7Archive20GetBodyOffsetAndSizeEPvP4UnitiiPlPm
 .public _Z16LoadPlayFace2dExPKcP9SFileDatalmb
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _Z21IsPlayMiniBattleReadyv
@@ -67,7 +67,7 @@
 .public FUN_02050244
 .public _ZN11STeamRoster9getUnitNoEi
 .public _ZN8Graphics16FadeScreensBlackEl
-.public FUN_ov16_020ede60
+.public _ZN11CLogicThink7addItemEii
 .public FUN_02074538
 .public FUN_020744f0
 .public FUN_ov1_020db304
@@ -133,8 +133,8 @@
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
 .public _ZN9CRpgWorld18setPendingJoinUnitEii
-.public _ZN11CLogicThink12FUN_0204eba0Ev
-.public _ZN11CLogicThink12FUN_0204ec3cEv
+.public _ZN11CLogicThink19loadScoutSearchDataEv
+.public _ZN11CLogicThink19freeScoutSearchDataEv
 .public gPkDebugInput
 .public _ZN4Unit9getUnitIdEv
 .public _ZN4Unit10isAwaySideEv
@@ -142,7 +142,7 @@
 .public _ZN4Unit14getPositionIdxEi
 .public _u32_div_f
 .public _ZN4Unit8getSpCmdEi
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public printf
 .public abort
 .public memmove
@@ -187,7 +187,7 @@
 .public unk_020A1640
 .public unk_02099EE0
 .public FUN_0204fca0
-.public FUN_0204fd68
+.public _ZN11STeamRoster16findUnitPositionEi
 .public unk_0209A3E0
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0

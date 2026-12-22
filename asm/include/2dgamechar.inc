@@ -28,7 +28,7 @@
 .public FUN_ov16_02116aa8
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public FUN_ov16_020ee064
 .public FUN_ov16_020ee478
 .public _ZN7Archive20GetOverworldHeadCodeEii
@@ -65,7 +65,7 @@
 .public gShoesInfoFile
 .public FUN_ov16_02117598
 .public FUN_ov16_02117744
-.public FUN_020554b0
+.public _ZN17C2DAdventureLogic13findUnitActorEii
 .public FUN_020552cc
 .public FUN_ov16_0211689c
 .public FUN_ov16_0211685c

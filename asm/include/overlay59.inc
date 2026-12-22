@@ -18,7 +18,7 @@
 .public _Z25GetPitchConditionSpeedModi
 .public _ZN11CLogicThink21getWirelessTeamRosterEi
 .public FUN_02050244
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN11STeamRoster9getUnitNoEi
@@ -41,7 +41,7 @@
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN11CLogicThink21releaseMatchResourcesEv
 .public FUN_ov16_020ee084
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public FUN_ov16_020f55b4
@@ -97,7 +97,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
-.public FUN_02044754
+.public _ZN11CPlayLoader16unloadScriptSlotEii
 .public FUN_02044690
 .public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public FUN_ov16_020eeec0

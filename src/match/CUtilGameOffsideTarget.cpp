@@ -30,7 +30,7 @@ void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16AreUnitsSameTeamP4UnitS0_(void);
 void _Z16GetUnitPitchSideP4Unit(void);
 void _Z17GetTeamGoalBoundsi(void);
-void _Z18FindActiveUnitByNoti(void);
+void _Z18FindActiveUnitByNoii(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18InvalidateFieldPosPv(void);
 void _Z18IsPosInFieldBoundsll(void);
@@ -1404,7 +1404,7 @@ fbpt_L1:
     mov r1, r5, lsl #1
     ldrh r0, [r0, r1]
     mov r1, #0
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     movs r4, r0
     beq fbpt_L6
     bl _ZN4Unit14isActionLockedEv

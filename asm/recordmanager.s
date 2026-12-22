@@ -2796,7 +2796,7 @@ _020626AC: .word unk_020A1140
 _020626B0: .word unk_020A11DC
 _020626B4: .word unk_020A1278
 _020626B8: .word unk_020A1240
-_020626BC: .word unk_020A12C0
+_020626BC: .word gPracticeRecords
 _020626C0: .word unk_020A1540
 _020626C4: .word unk_020A1612
 _020626C8: .word unk_020A1640
@@ -3398,7 +3398,7 @@ _02062F44: .word unk_020A1140
 _02062F48: .word unk_020A11DC
 _02062F4C: .word unk_020A1278
 _02062F50: .word unk_020A1240
-_02062F54: .word unk_020A12C0
+_02062F54: .word gPracticeRecords
 _02062F58: .word unk_020A1540
 _02062F5C: .word unk_020A1612
 _02062F60: .word unk_020A1640
@@ -3412,7 +3412,7 @@ _02062F7C: .word gAudioPlayer
 _02062F80: .word gLogicThink
 _02062F84: .word g2DAdventureLogic
 _02062F88: .word g3DGameMapObject
-_02062F8C: .word unk_02099E8E
+_02062F8C: .word gCurrentPracticeIdx
 _02062F90: .word unk_020A17F0
 	arm_func_end FUN_0206296c
 

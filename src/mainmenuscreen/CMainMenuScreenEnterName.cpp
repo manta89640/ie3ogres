@@ -4,7 +4,7 @@
 
 bool CMainMenuScreenEnterName::isPasswordUnit(int unitNo)
 {
-    SLogicThink_7EC *v0 = gLogicThink.unk7EC;
+    SScoutSearchEntry *v0 = gLogicThink.scoutSearchData;
     int v1 = gLogicThink.unk86A;
 
     for (int i = 0; i < v1; i++) {
@@ -1541,7 +1541,7 @@ void CMainMenuScreenEnterName::setupMenu(void)
 
 void CMainMenuScreenEnterName::init(void)
 {
-    gLogicThink.FUN_0204eba0();
+    gLogicThink.loadScoutSearchData();
 
     this->state = 0;
     this->mode = MODE_INPUT;
@@ -1654,7 +1654,7 @@ void CMainMenuScreenEnterName::updateLate(void)
 
 void CMainMenuScreenEnterName::close(void)
 {
-    gLogicThink.FUN_0204ec3c();
+    gLogicThink.freeScoutSearchData();
 
     gBgMenuManager.setScreens(ENGINE_MAIN, G2_GetBG3ScrPtr(), G2_GetBG1ScrPtr(), G2_GetBG2ScrPtr());
     gBgMenuManager.finalize(ENGINE_MAIN);

@@ -7543,7 +7543,7 @@ FUN_ov46_021207e4: ; 0x021207E4
 	mov r0, r7
 	mov r1, r8
 	mov r2, r4
-	bl FUN_ov16_020ede60 ; may be ov17 ; ov16(Mica)
+	bl _ZN11CLogicThink7addItemEii ; may be ov17 ; ov16(Mica)
 	ldrb r2, [r5, #0x3d7]
 	ldr r1, [r5, #0x4f8]
 	mov r0, r5
@@ -8097,7 +8097,7 @@ FUN_ov46_02120fc8: ; 0x02120FC8
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	mov r8, r0
 	ldr r0, _02121084 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink19loadScoutSearchDataEv
 	add r10, r8, #0x300
 	ldrh r0, [r10, #0xe0]
 	mov r6, #0
@@ -8143,7 +8143,7 @@ _02121068:
 	blt _02120FF8
 _02121078:
 	ldr r0, _02121084 ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink19freeScoutSearchDataEv
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _02121084: .word gLogicThink
 	arm_func_end FUN_ov46_02120fc8

@@ -475,7 +475,7 @@ void CSubPlayScreenPlayerIntro::addPlayerElements(int x, int y, int slotIdx, int
 extern "C" void _ZN14CBgMenuManager8finalizeE12EngineSelect(void);
 extern "C" void _ZN14CBgMenuManager4initE12EngineSelect(void);
 extern "C" void _Z14SetupPlaySubBgPvii(void);
-extern "C" void _Z18FindActiveUnitByNoti(void);
+extern "C" void _Z18FindActiveUnitByNoii(void);
 extern "C" void _ZN8Graphics15LoadTempPaletteEP10GXBGPltt1612EngineSelecti(void);
 extern "C" void _ZN8Graphics11SetupScreenEPvmii(void);
 extern "C" void _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti(void);
@@ -578,7 +578,7 @@ body_loop:
     cmpne r9, #0
     beq body_next
     mov r1, #0
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     beq body_next
     add r1, r10, #0x11
@@ -762,7 +762,7 @@ asm void CSubPlayScreenPlayerIntro::addPlayerElements(int x, int y, int slotIdx,
     add r0, r9, r6, lsl #2
     ldrh r0, [r0, #0x28]
     mov r1, #0
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     str r0, [sp, #0x14]
     cmp r0, #0
     addeq sp, sp, #0x30

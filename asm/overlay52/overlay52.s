@@ -259,7 +259,7 @@ FUN_ov52_0211a214: ; 0x0211A214
 	bl _ZN12C3DPlaneCtrl7acquireEv
 	ldr r4, _0211A494 ; =gLogicThink
 	mov r0, r4
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink19loadScoutSearchDataEv
 	mov r0, r4
 	bl FUN_02071fac
 	add r0, r6, #0x28c
@@ -523,7 +523,7 @@ _0211A60C:
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldr r4, _0211A65C ; =gLogicThink
 	mov r0, r4
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink19freeScoutSearchDataEv
 	mov r0, r4
 	bl FUN_02072020
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -6909,7 +6909,7 @@ _0211FD94:
 	mov r0, r6
 	mov r1, r7
 	mov r10, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r9, r0
 	beq _0211FDC0
 	bl _ZN4Unit15getPositionTypeEv
@@ -8494,7 +8494,7 @@ FUN_ov52_02121384: ; 0x02121384
 	mov r1, r4
 	mov r6, r2
 	mov r5, r3
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -8721,7 +8721,7 @@ FUN_ov52_021216b8: ; 0x021216B8
 	mov r1, r4
 	mov r6, r2
 	mov r5, r3
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}

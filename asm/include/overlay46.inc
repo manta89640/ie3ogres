@@ -125,7 +125,7 @@
 .public FUN_02072020
 .public unk_020A129F
 .public FUN_ov16_020ee4b4
-.public FUN_ov16_020ede60
+.public _ZN11CLogicThink7addItemEii
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
@@ -141,8 +141,8 @@
 .public unk_020A11DC
 .public FUN_ov131_0213c7e8
 .public FUN_ov131_02142694
-.public _ZN11CLogicThink12FUN_0204eba0Ev
-.public _ZN11CLogicThink12FUN_0204ec3cEv
+.public _ZN11CLogicThink19loadScoutSearchDataEv
+.public _ZN11CLogicThink19freeScoutSearchDataEv
 .public _ZN8CUnitManD1Ev
 .public _ZdlPv
 .public FX_Sqrt

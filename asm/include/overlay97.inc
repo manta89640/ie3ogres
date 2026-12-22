@@ -2,7 +2,7 @@
 .public _ZN10CAllocator10deallocateEPv
 .public gBgMenuManager
 .public gAllocator
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public MI_CpuFill8

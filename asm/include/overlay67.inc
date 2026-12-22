@@ -2,7 +2,7 @@
 .public FUN_ov16_020f5450
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit12isGoalkeeperEv
 .public FUN_0205aa80
 .public FUN_0205a828
@@ -43,7 +43,7 @@
 .public gWirelessUtil
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN12CFontManager10setSpacingEii
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public gFont12Manager
 .public _ZN12C3DPlaneCtrl11getTexWidthEi
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm

@@ -23,7 +23,7 @@ void _Z14GetUnitTeamIdxi(void);
 void _Z14GetUserTeamIdxv(void);
 void _Z16ScreenToFieldPosiiPlS_(void);
 void _Z17IsFieldPosInvalidPKv(void);
-void _Z18FindActiveUnitByNoti(void);
+void _Z18FindActiveUnitByNoii(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18InvalidateFieldPosPv(void);
 void _Z18IsAngleWithinRangettt(void);
@@ -973,7 +973,7 @@ ugcs_L1:
     mov r0, r8, lsl #1
     ldrh r0, [r6, r0]
     mov r1, r5
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     movs r1, r0
     beq ugcs_L2
     str r5, [sp]

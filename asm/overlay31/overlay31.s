@@ -257,7 +257,7 @@ FUN_ov31_0211a254: ; 0x0211A254
 	mov r1, #1
 	bl FUN_ov31_0211a9cc
 	ldr r0, _0211A2CC ; =gLogicThink
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink19freeScoutSearchDataEv
 	ldmfd sp!, {r4, pc}
 _0211A2C0: .word gGameData
 _0211A2C4: .word gSprButtonCtrl

@@ -169,7 +169,7 @@
 .public FUN_0205e254
 .public FUN_0205de18
 .public FUN_0205cc5c
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_0205a828
 .public g3DGameChar
@@ -294,7 +294,7 @@
 .public _ZN6Random5RandBEm
 .public _ZN13EncountRecord17matchesResultSideEi
 .public _ZN9CUtilGame21getActiveTacticsStateEv
-.public FUN_020724e8
+.public _ZN11CLogicThink12getTeamMaxTpEi
 .public _Z18GetOpponentTeamIdxv
 .public _ZN4Unit12getCurrentTpEv
 .public _ZN4Unit8getMaxTpEv
@@ -310,7 +310,7 @@
 .public unk_0208FECC
 .public unk_0208FEE4
 .public _ZN11CLogicThink14getCommandInfoEi
-.public FUN_0207224c
+.public _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 .public _ZN9CUtilGame27getCurrentCommandEventStateEv
 .public _ZN11CLogicThink21getCommandGrowthGradeEP12SCommandInfoh
 .public _ZN12C3DPlaneCtrl13getAnchorPctXEii

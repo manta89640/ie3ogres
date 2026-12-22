@@ -5,6 +5,7 @@
 class CSceneDirection
 {
 public:
+    int calcMotionSequenceFrames(int charId, int arg, int count, s32 *motionIds);
     BOOL isCameraCtrlBusy(void);
     void cameraZoomA(int arg1, int arg2);
     void cameraZoomB(u8 arg1, int arg2);

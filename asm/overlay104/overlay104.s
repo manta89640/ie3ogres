@@ -677,8 +677,8 @@ FUN_ov104_0212565c: ; 0x0212565C
 	mov r0, #0x54
 	mla r0, r1, r0, r2
 	bx lr
-_02125674: .word unk_02099E8E
-_02125678: .word unk_020A12C0
+_02125674: .word gCurrentPracticeIdx
+_02125678: .word gPracticeRecords
 	arm_func_end FUN_ov104_0212565c
 
 	arm_func_start FUN_ov104_0212567c
@@ -1350,7 +1350,7 @@ _02125FAC: .word gSubScreen1
 _02125FB0: .word gSubScreen2
 _02125FB4: .word ov104_021262F0
 _02125FB8: .word ov104_021262F4
-_02125FBC: .word unk_02099E8E
+_02125FBC: .word gCurrentPracticeIdx
 _02125FC0: .word ov104_021260B8
 _02125FC4: .word ov104_02126300
 _02125FC8: .word ov104_02126304

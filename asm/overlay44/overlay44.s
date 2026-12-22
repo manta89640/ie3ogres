@@ -207,13 +207,13 @@ FUN_ov44_0211a0fc: ; 0x0211A0FC
 	bl FUN_020542c8
 	ldr r5, _0211A28C ; =gLogicThink
 	mov r0, r5
-	bl FUN_0204ce50
+	bl _ZN11CLogicThink17rebuildPartyUnitsEv
 	mov r0, r5
 	mov r1, r7
-	bl FUN_0204d0b4
+	bl _ZN11CLogicThink17compactTeamRosterEi
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0204d0b4
+	bl _ZN11CLogicThink17compactTeamRosterEi
 	mov r5, #1
 	mov r4, r7
 	b _0211A26C
@@ -2176,7 +2176,7 @@ _0211BCD4:
 	mov r0, r5, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r4, r0
 	beq _0211BF30
 	mov r0, #0x6c
@@ -2198,7 +2198,7 @@ _0211BCD4:
 	mov r1, r5, lsl #1
 	ldrh r1, [r8, r1]
 	ldr r0, [sp, #8]
-	bl FUN_0204fd68
+	bl _ZN11STeamRoster16findUnitPositionEi
 	str r0, [r9, #0x8c]
 	mov r1, r5, lsl #1
 	ldrh r1, [r8, r1]
@@ -2821,7 +2821,7 @@ FUN_ov44_0211c5ec: ; 0x0211C5EC
 	mov r4, r0
 	mov r0, r1
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	bl _ZN4Unit9getUnitIdEv
 	add r2, r4, #0x9000
 	add r1, r4, #0x38c
@@ -4970,7 +4970,7 @@ _0211E3FC:
 	mov r1, r6
 	ldr r0, [r0]
 	mov r2, r4
-	bl FUN_020554b0
+	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	add r1, r9, #0x9000
 	ldr r2, [r1, #0x598]
 	ldr r1, [r1, #0x538]
@@ -4981,7 +4981,7 @@ _0211E3FC:
 	mov r0, r6
 	mov r1, r4
 	ldrb r8, [r2, #0x96]
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r10, r0
 	beq _0211E478
 	ldr r5, _0211E5AC ; =gLogicThink
@@ -4992,7 +4992,7 @@ _0211E454:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r5
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r4, r4, #1
 _0211E470:
 	cmp r4, #6
@@ -5004,24 +5004,24 @@ _0211E478:
 	ldr r0, _0211E5AC ; =gLogicThink
 	mov r1, r4
 	mov r2, r6
-	bl FUN_0204d2a4
+	bl _ZN11CLogicThink19removeUnitFromPartyEii
 	ldr r5, _0211E5A8 ; =g2DAdventureLogic
 	mov r1, r7
 	ldr r0, [r5]
 	mov r2, r11
-	bl FUN_02055938
+	bl _ZN17C2DAdventureLogic11detachActorEii
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_02055274
+	bl _ZN17C2DAdventureLogic11removeActorEi
 	ldr r5, _0211E5B0 ; =g2DGChar
 	mov r2, r4
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_02056a88
+	bl _ZN8C2DGChar12findUnitCharEii
 	mov r1, r0
 	ldr r0, [r5]
 	mov r2, r11
-	bl FUN_02056e04
+	bl _ZN8C2DGChar10removeCharEii
 	ldr r0, [r5]
 	mov r1, r11
 	bl FUN_02057020
@@ -5030,11 +5030,11 @@ _0211E4E4:
 	mov r1, r4
 	mov r0, r5
 	mov r2, r6
-	bl FUN_0204d354
+	bl _ZN11CLogicThink22removeUnitFromTeamListEii
 	mov r0, r5
 	mov r1, r4
 	mov r2, r6
-	bl FUN_0204d3c0
+	bl _ZN11CLogicThink18removeUnitFromTeamEii
 	add r0, r9, #0x9000
 	ldr r0, [r0, #0x53c]
 	mov r3, #0
@@ -6717,7 +6717,7 @@ _0211FD34:
 	add r0, r10, r9
 	ldrh r0, [r0, #0x80]
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	beq _0211FD80
 	mov r1, r11
@@ -6740,7 +6740,7 @@ _0211FD8C:
 	mov r0, r10
 	bl FUN_ov44_02120afc
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r4, #1
 	mov r1, r7
 	mov r2, r4
@@ -8148,7 +8148,7 @@ FUN_ov44_02121138: ; 0x02121138
 	bl FUN_ov44_02120afc
 	mov r4, #0
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r5, r0
 	ldr r0, _02121178 ; =gLogicThink
 	mov r1, r4
@@ -8210,27 +8210,27 @@ _021211E8:
 	ldr r0, _021212A4 ; =gLogicThink
 	mov r1, r8
 	mov r2, r9
-	bl FUN_0204d2a4
+	bl _ZN11CLogicThink19removeUnitFromPartyEii
 	ldr r0, [r5]
 	mov r1, r9
 	mov r2, r8
-	bl FUN_020554b0
+	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	mov r7, r0
 	ldr r0, [r5]
 	mov r1, r7
 	mov r2, r6
-	bl FUN_02055938
+	bl _ZN17C2DAdventureLogic11detachActorEii
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_02055274
+	bl _ZN17C2DAdventureLogic11removeActorEi
 	ldr r0, [r4]
 	mov r1, r9
 	mov r2, r8
-	bl FUN_02056a88
+	bl _ZN8C2DGChar12findUnitCharEii
 	mov r1, r0
 	ldr r0, [r4]
 	mov r2, r6
-	bl FUN_02056e04
+	bl _ZN8C2DGChar10removeCharEii
 	ldr r0, [r4]
 	mov r1, r6
 	bl FUN_02057020
@@ -8282,7 +8282,7 @@ _02121300:
 	beq _02121324
 	mov r0, r7
 	mov r1, r6
-	bl FUN_0204d354
+	bl _ZN11CLogicThink22removeUnitFromTeamListEii
 _02121324:
 	ldr r0, [r5, #0x358]
 	add r4, r4, #1
@@ -8371,7 +8371,7 @@ _02121438:
 	mov r1, #0
 	mov r2, r8
 	str r6, [sp]
-	bl FUN_0204c92c
+	bl _ZN11CLogicThink21setUnitRosterPositionEiiii
 _0212144C:
 	ldr r0, [r5, #0x358]
 	add r9, r9, #1
@@ -8469,7 +8469,7 @@ _02121578:
 	bl FUN_02050144
 	mov r0, r4
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _021215C4
 	mov r0, r10
@@ -8498,7 +8498,7 @@ FUN_ov44_021215dc: ; 0x021215DC
 	mov r4, r0
 	mov r0, r10
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mov r9, #0x32
 	beq _02121630

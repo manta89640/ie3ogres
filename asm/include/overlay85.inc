@@ -26,7 +26,7 @@
 .public gAudioPlayer
 .public _Z19FindFieldUnitByRoleiii
 .public _ZN4Unit12getRawUnitIdEv
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public MIi_CpuCopy16

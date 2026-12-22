@@ -42,6 +42,7 @@ ie3ogre_cpp += files(
     'CNsbResourceMan.cpp',
     'script/CSceneScriptThread.cpp',
     'script/CSceneScriptThreadStage.cpp',
+    'script/CSceneScriptGameEvents.cpp',
     'C3DPlaneCtrl.cpp',
     'mainmenuscreen/CMainMenuScreenEnterName.cpp',
     'mainmenuscreen/CMainMenuScreenTournament.cpp',

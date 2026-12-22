@@ -73,7 +73,7 @@
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_0204c470
 .public FUN_ov131_0213c288
-.public FUN_02044754
+.public _ZN11CPlayLoader16unloadScriptSlotEii
 .public FUN_ov131_0213c5fc
 .public gKeysRepeated
 .public gLogicThink

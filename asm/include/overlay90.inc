@@ -24,7 +24,7 @@
 .public gDeltaTime
 .public g3DSpriteCtrl
 .public _ZN11CLogicThink11getTeamInfoEi
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public MI_CpuCopy8
 .public FUN_ov16_020edeb4
 .public gLogicThink
@@ -82,7 +82,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
-.public FUN_ov16_020ede60
+.public _ZN11CLogicThink7addItemEii
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _s32_div_f

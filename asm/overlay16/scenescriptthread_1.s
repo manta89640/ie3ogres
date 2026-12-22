@@ -1,26 +1,26 @@
 .public _ZN18CSceneScriptThread23scriptLoadItemMapObjectEP12SScriptEventPl
 .public FUN_ov16_02108a14
-.public FUN_ov16_0210be48
-.public FUN_ov16_0210becc
-.public FUN_ov16_0210bf48
-.public FUN_ov16_0210bfc4
-.public FUN_ov16_0210c040
-.public FUN_ov16_0210c0bc
-.public FUN_ov16_0210c138
-.public FUN_ov16_0210c1b4
-.public FUN_ov16_0210c224
-.public FUN_ov16_0210c294
-.public FUN_ov16_0210c304
-.public FUN_ov16_0210c374
-.public FUN_ov16_0210c3e4
-.public FUN_ov16_0210c470
-.public FUN_ov16_0210c500
-.public FUN_ov16_0210c574
-.public FUN_ov16_0210c5f4
-.public FUN_ov16_0210c670
-.public FUN_ov16_0210c6dc
-.public FUN_ov16_0210c820
-.public FUN_ov16_0210c970
+.public _ZN18CSceneScriptThread20scriptAssignVariableEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptCompareEqualEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptCompareNotEqualEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptCompareLessEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptCompareLessEqualEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptCompareGreaterEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptCompareGreaterEqualEP12SScriptEventPl
+.public _ZN18CSceneScriptThread9scriptAddEP12SScriptEventPl
+.public _ZN18CSceneScriptThread14scriptSubtractEP12SScriptEventPl
+.public _ZN18CSceneScriptThread14scriptMultiplyEP12SScriptEventPl
+.public _ZN18CSceneScriptThread12scriptDivideEP12SScriptEventPl
+.public _ZN18CSceneScriptThread12scriptModuloEP12SScriptEventPl
+.public _ZN18CSceneScriptThread12scriptBitAndEP12SScriptEventPl
+.public _ZN18CSceneScriptThread11scriptBitOrEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptLogicalNotEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptRandomRangeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptStringEqualEP12SScriptEventPl
+.public _ZN18CSceneScriptThread15scriptIntToFx32EP12SScriptEventPl
+.public _ZN18CSceneScriptThread15scriptFx32ToIntEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16event_3xxx_extraEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16event_4xxx_extraEP12SScriptEventPl
 .public ov16_0211798C
 .public ov16_021179BC
 .public ov16_02118A3C
@@ -101,12 +101,12 @@
 .public FUN_02032040
 .public FUN_020326e0
 .public FUN_020326b4
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _Z14GetCurrentModev
 .public FUN_02045570
 .public FUN_0204557c
-.public FUN_020554b0
+.public _ZN17C2DAdventureLogic13findUnitActorEii
 .public FUN_020552cc
 .public _Z14GetUnitTeamIdxP4Unit
 .public _ZN11CLogicThink11getTeamInfoEi
@@ -226,7 +226,7 @@
 .public _ZN15CSceneDirection17playMapObjectClipEiPKci
 .public _ZN7CFileIO12readDeferredEPKcPPvP10CAllocatorlmih
 .public _ZN7CFileIO11tryFinalizeEPv
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public _ZN10CAllocator10deallocateEPv
@@ -329,125 +329,125 @@
 .public _ZN7CFileIO13getFileLengthEPKc
 .public gRecordManager
 .public FUN_02072338
-.public unk_020A12C0
+.public gPracticeRecords
 .public FUN_0204c560
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
 .public FUN_0204c420
 .public FUN_0204c3e0
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN8CUnitMan7hasUnitEti
-.public FUN_0204fd68
+.public _ZN11STeamRoster16findUnitPositionEi
 .public gActiveUnitMan
 .public _ZN11CLogicThink11recruitUnitEitihib
 .public _ZN4Unit8getSpCmdEi
-.public FUN_02074a2c
-.public FUN_02055938
-.public FUN_02055274
-.public FUN_02056a88
-.public FUN_02056e04
-.public FUN_0204d2a4
-.public FUN_0204d354
-.public FUN_0204d3c0
-.public FUN_0204d0b4
-.public FUN_0204ce50
+.public _ZN11CLogicThink15markCommandSeenEi
+.public _ZN17C2DAdventureLogic11detachActorEii
+.public _ZN17C2DAdventureLogic11removeActorEi
+.public _ZN8C2DGChar12findUnitCharEii
+.public _ZN8C2DGChar10removeCharEii
+.public _ZN11CLogicThink19removeUnitFromPartyEii
+.public _ZN11CLogicThink22removeUnitFromTeamListEii
+.public _ZN11CLogicThink18removeUnitFromTeamEii
+.public _ZN11CLogicThink17compactTeamRosterEi
+.public _ZN11CLogicThink17rebuildPartyUnitsEv
 .public g2DGChar
 .public gUnitMan
 .public _ZN11CLogicThink23resetWirelessMatchStateEi
-.public FUN_ov16_020ede60
+.public _ZN11CLogicThink7addItemEii
 .public _ZN9CUtilGame25refreshTeamTacticsCmdListEi
-.public FUN_0207467c
+.public _ZN17CTeamTacticsTable16setFieldUsableWcEii
 .public gTeamTacticsTable
-.public FUN_02074594
+.public _ZN17CTeamTacticsTable17setBinderTeamOpenEii
 .public _ZN11CLogicThink19getTeamRosterUnitNoEii
-.public FUN_0204b438
-.public FUN_0204eb00
-.public FUN_0204fda4
+.public _ZN11CLogicThink24collectActiveTeamUnitNosEiPtii
+.public _ZN11CLogicThink21getUnitRosterPositionEt
+.public _ZN11STeamRoster17findEmptyPositionEv
 .public _ZN11STeamRoster9getUnitNoEi
-.public FUN_0204c92c
+.public _ZN11CLogicThink21setUnitRosterPositionEiiii
 .public _ZN4Unit9isOnFieldEv
 .public _ZN11CLogicThink21deployUnitToFieldByNoEthll
 .public _ZN11CLogicThink13benchUnitByNoEth
 .public _ZN9CUtilGame16updateFieldUnitsEii
-.public FUN_0204a318
-.public FUN_0204a918
-.public FUN_02049ea4
+.public _ZN11CLogicThink18getUnitSpCmdLevelsEP4UnitiPt
+.public _ZN11CLogicThink18canUseComboCommandEP4UnitiS1_S1_
+.public _ZN11CLogicThink14learnSpCmdByNoEtii
 .public _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii
-.public FUN_0207224c
+.public _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 .public _ZN9CUtilGame22isBallBounceableGroundEi
 .public _ZN9CUtilGame21getCurrentShootRecordEv
 .public _ZN9CUtilGame23getCurrentEncountRecordEv
 .public _Z14GetUnitTeamIdxi
-.public FUN_02036118
-.public FUN_020728a8
-.public FUN_0207287c
-.public FUN_020728d4
+.public _ZN15CSceneDirection24calcMotionSequenceFramesEiiiPl
+.public _ZN11CLogicThink14setNextFieldNoEi
+.public _ZN11CLogicThink18setNextEnemyTeamNoEi
+.public _ZN11CLogicThink14setNextRuleIdxEi
 .public unk_020A06D2
-.public FUN_02045950
-.public FUN_02046380
+.public _ZN9CRpgWorld15getProgressDataEv
+.public _ZN9CRpgWorld14setCaptionTextEPKc
 .public _ZN9CUtilGame19countTeamFieldUnitsEi
-.public _ZN9CUtilGame23updateShootBattleStateGEv
-.public _ZN9CUtilGame23updateShootBattleStateFEv
+.public _ZN9CUtilGame24adjustUnitStaminaPercentEiii
+.public _ZN9CUtilGame19adjustUnitTpPercentEiii
 .public _ZN9CUtilGame22collectTeamRosterUnitsEiPtiii
-.public FUN_0204afd0
-.public _ZN9CUtilGame23updateShootBattleStateHEv
-.public FUN_020745d8
-.public FUN_ov16_020f8b58
-.public FUN_020727a8
+.public _ZN11CLogicThink22setUnitSpCmdActiveByNoEiii
+.public _ZN9CUtilGame15startScriptedPkEii
+.public _ZN17CTeamTacticsTable19setBinderSchoolOpenEii
+.public _ZN15CDungeonManager16getCurrentGameIdEv
+.public _ZN11CLogicThink15applyGameRecordEi
 .public gDungeonManager
-.public _ZN9CUtilGame23updateShootBattleStateIEv
-.public _ZN9CUtilGame21clearShootBattleStateEv
+.public _ZN9CUtilGame24startScriptedShootBattleEiii
+.public _ZN9CUtilGame21clearShootBattleStateEi
 .public _ZN4Unit15removeLockFlagsEt
 .public _ZN4Unit12addLockFlagsEt
-.public FUN_020503c0
-.public FUN_02050324
-.public FUN_02050470
-.public FUN_020503e4
-.public FUN_020504d4
-.public FUN_02050494
-.public FUN_0205052c
-.public FUN_020504f8
-.public FUN_02050584
-.public FUN_02050550
-.public FUN_02050618
-.public FUN_020505a8
-.public FUN_02050670
-.public FUN_0205063c
-.public FUN_020506b8
-.public FUN_02050694
-.public FUN_02050300
-.public FUN_020502dc
+.public _ZN11CLogicThink24removeUnitLockFlag40ByNoEt
+.public _ZN11CLogicThink34addUnitLockFlag40AndRemoveFromTeamEt
+.public _ZN11CLogicThink24removeUnitLockFlag80ByNoEt
+.public _ZN11CLogicThink21addUnitLockFlag80ByNoEt
+.public _ZN11CLogicThink25removeUnitLockFlag100ByNoEt
+.public _ZN11CLogicThink22addUnitLockFlag100ByNoEt
+.public _ZN11CLogicThink25removeUnitLockFlag200ByNoEt
+.public _ZN11CLogicThink22addUnitLockFlag200ByNoEt
+.public _ZN11CLogicThink23removeUnitLockFlag1ByNoEt
+.public _ZN11CLogicThink20addUnitLockFlag1ByNoEt
+.public _ZN11CLogicThink25removeUnitLockFlag400ByNoEt
+.public _ZN11CLogicThink22addUnitLockFlag400ByNoEt
+.public _ZN11CLogicThink25removeUnitLockFlag800ByNoEt
+.public _ZN11CLogicThink22addUnitLockFlag800ByNoEt
+.public _ZN11CLogicThink26removeUnitLockFlag1000ByNoEt
+.public _ZN11CLogicThink23addUnitLockFlag1000ByNoEt
+.public _ZN11CLogicThink24removeUnitLockFlag20ByNoEt
+.public _ZN11CLogicThink21addUnitLockFlag20ByNoEt
 .public _ZN11CLogicThink23syncTeamRosterPositionsEi
 .public _ZN9CUtilGame21rebuildThinkUnitTableEv
-.public FUN_0204d864
+.public _ZN11CLogicThink18setTeamCaptainByNoEit
 .public _s32_div_f
 .public _ZN6Random5RandAEm
 .public _ZN9CUtilGame20getUnitFieldPosByIdxEii
-.public FUN_ov131_02141b2c
-.public FUN_02044754
+.public _ZN10CUtilLogic14setLogicActiveEh
+.public _ZN11CPlayLoader16unloadScriptSlotEii
 .public _ZN9CUtilGame20getActiveEventRecordEv
-.public FUN_02072b3c
-.public FUN_0205b438
+.public _ZN11CLogicThink18isLossRetryEnabledEv
+.public _ZN11C3DGameChar14areModelsReadyEv
 .public g3DGameChar
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit8getMaxTpEv
 .public _ZN4Unit12getCurrentStEv
 .public _ZN4Unit8getMaxStEv
-.public FUN_020725ac
-.public FUN_020724e8
-.public unk_02099E8E
+.public _ZN11CLogicThink15updateTeamMaxTpEi
+.public _ZN11CLogicThink12getTeamMaxTpEi
+.public gCurrentPracticeIdx
 .public unk_020A1302
-.public FUN_0206f834
-.public FUN_02071d74
+.public _ZN11CLogicThink13loadFieldInfoEt
+.public _ZN11CLogicThink9spawnUnitEtiiih
 .public _ZN4Unit11getSaveDataEv
 .public _Z17UnitSaveSetWearNoP12st_unit_savet
 .public _ZN4Unit12setUniformNoEhi
 .public _ZN11CLogicThink17equipUnitItemByNoEttii
 .public _ZN8CUnitMan15removeCompanionEs
-.public _ZN11CLogicThink12FUN_0204eba0Ev
-.public FUN_ov131_0213c738
-.public FUN_ov131_0213c3a8
-.public FUN_ov131_0213c50c
-.public _ZN11CLogicThink12FUN_0204ec3cEv
+.public _ZN11CLogicThink19loadScoutSearchDataEv
+.public _ZN10CUtilLogic19getScoutSearchCountEv
+.public _ZN10CUtilLogic18getScoutCandidatesEP15SScoutCandidate
+.public _ZN10CUtilLogic21getHeadhuntCandidatesEP15SScoutCandidate
+.public _ZN11CLogicThink19freeScoutSearchDataEv
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public FX_Sqrt
@@ -1956,7 +1956,7 @@ _020FF560:
 	add r2, sp, #0x10
 	mov r0, lr
 	mov r1, r12
-	bl FUN_ov16_0210c820
+	bl _ZN18CSceneScriptThread16event_3xxx_extraEP12SScriptEventPl
 _020FF570:
 	cmp r4, #0
 	ldrne r1, [sp, #0x10]
@@ -2154,7 +2154,7 @@ _020FF844:
 	add r2, sp, #0x10
 	mov r0, r7
 	mov r1, r6
-	bl FUN_ov16_0210c970
+	bl _ZN18CSceneScriptThread16event_4xxx_extraEP12SScriptEventPl
 _020FF854:
 	mov r4, r0
 _020FF858:
@@ -2205,79 +2205,79 @@ _020FF8AC: ; jump table
 	b _020FF9D0 ; case 18
 _020FF8F8:
 	add r2, sp, #0
-	bl FUN_ov16_0210be48
+	bl _ZN18CSceneScriptThread20scriptAssignVariableEP12SScriptEventPl
 	b _020FF9E4
 _020FF904:
 	add r2, sp, #0
-	bl FUN_ov16_0210c500
+	bl _ZN18CSceneScriptThread16scriptLogicalNotEP12SScriptEventPl
 	b _020FF9E4
 _020FF910:
 	add r2, sp, #0
-	bl FUN_ov16_0210becc
+	bl _ZN18CSceneScriptThread18scriptCompareEqualEP12SScriptEventPl
 	b _020FF9E4
 _020FF91C:
 	add r2, sp, #0
-	bl FUN_ov16_0210bf48
+	bl _ZN18CSceneScriptThread21scriptCompareNotEqualEP12SScriptEventPl
 	b _020FF9E4
 _020FF928:
 	add r2, sp, #0
-	bl FUN_ov16_0210bfc4
+	bl _ZN18CSceneScriptThread17scriptCompareLessEP12SScriptEventPl
 	b _020FF9E4
 _020FF934:
 	add r2, sp, #0
-	bl FUN_ov16_0210c040
+	bl _ZN18CSceneScriptThread22scriptCompareLessEqualEP12SScriptEventPl
 	b _020FF9E4
 _020FF940:
 	add r2, sp, #0
-	bl FUN_ov16_0210c0bc
+	bl _ZN18CSceneScriptThread20scriptCompareGreaterEP12SScriptEventPl
 	b _020FF9E4
 _020FF94C:
 	add r2, sp, #0
-	bl FUN_ov16_0210c138
+	bl _ZN18CSceneScriptThread25scriptCompareGreaterEqualEP12SScriptEventPl
 	b _020FF9E4
 _020FF958:
 	add r2, sp, #0
-	bl FUN_ov16_0210c1b4
+	bl _ZN18CSceneScriptThread9scriptAddEP12SScriptEventPl
 	b _020FF9E4
 _020FF964:
 	add r2, sp, #0
-	bl FUN_ov16_0210c224
+	bl _ZN18CSceneScriptThread14scriptSubtractEP12SScriptEventPl
 	b _020FF9E4
 _020FF970:
 	add r2, sp, #0
-	bl FUN_ov16_0210c294
+	bl _ZN18CSceneScriptThread14scriptMultiplyEP12SScriptEventPl
 	b _020FF9E4
 _020FF97C:
 	add r2, sp, #0
-	bl FUN_ov16_0210c304
+	bl _ZN18CSceneScriptThread12scriptDivideEP12SScriptEventPl
 	b _020FF9E4
 _020FF988:
 	add r2, sp, #0
-	bl FUN_ov16_0210c374
+	bl _ZN18CSceneScriptThread12scriptModuloEP12SScriptEventPl
 	b _020FF9E4
 _020FF994:
 	add r2, sp, #0
-	bl FUN_ov16_0210c470
+	bl _ZN18CSceneScriptThread11scriptBitOrEP12SScriptEventPl
 	b _020FF9E4
 _020FF9A0:
 	add r2, sp, #0
-	bl FUN_ov16_0210c3e4
+	bl _ZN18CSceneScriptThread12scriptBitAndEP12SScriptEventPl
 	b _020FF9E4
 _020FF9AC:
 	add r2, sp, #0
-	bl FUN_ov16_0210c574
+	bl _ZN18CSceneScriptThread17scriptRandomRangeEP12SScriptEventPl
 	b _020FF9E4
 _020FF9B8:
 	add r2, sp, #0
-	bl FUN_ov16_0210c5f4
+	bl _ZN18CSceneScriptThread17scriptStringEqualEP12SScriptEventPl
 	b _020FF9E4
 _020FF9C4:
 	add r2, sp, #0
-	bl FUN_ov16_0210c670
+	bl _ZN18CSceneScriptThread15scriptIntToFx32EP12SScriptEventPl
 	b _020FF9E4
 _020FF9D0:
 	add r2, sp, #0
-	bl FUN_ov16_0210c6dc
+	bl _ZN18CSceneScriptThread15scriptFx32ToIntEP12SScriptEventPl
 	b _020FF9E4
 _020FF9DC:
 	add r2, sp, #0
@@ -5390,7 +5390,7 @@ FUN_ov16_02102478: ; 0x02102478
 	mov r1, #0
 	mov r7, r2
 	mov r6, r3
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r4, r0
 	bne _021024BC
 	mov r1, r8, lsl #0x10
@@ -5457,7 +5457,7 @@ _0210254C:
 	movne r2, r5
 	ldr r0, [r4]
 	mov r1, r8
-	bl FUN_020554b0
+	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	movs r1, r0
 	ldreqh r6, [sp, #0x58]
 	beq _0210261C
@@ -5561,7 +5561,7 @@ _021026F8:
 	str r0, [r5, #4]
 	ldr r0, [sp, #0x6c]
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _02102838
 	add r7, sp, #0xe8

@@ -980,7 +980,7 @@ FUN_02055004: ; 0x02055004
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r4
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _020550BC
 	bl _ZN4Unit11getSaveDataEv
@@ -1086,7 +1086,7 @@ FUN_020551a0: ; 0x020551A0
 	mov r7, #0
 	mov r0, r5
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r0, r6
 	mov r1, r8
 	mov r2, r7
@@ -1105,8 +1105,8 @@ _0205526C: .word 0x00000FFF
 _02055270: .word gLogicThink
 	arm_func_end FUN_020551a0
 
-	arm_func_start FUN_02055274
-FUN_02055274: ; 0x02055274
+	arm_func_start _ZN17C2DAdventureLogic11removeActorEi
+_ZN17C2DAdventureLogic11removeActorEi: ; 0x02055274
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r2, #0
@@ -1115,7 +1115,7 @@ FUN_02055274: ; 0x02055274
 	mov r0, r4
 	bl FUN_02054d54
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_02055274
+	arm_func_end _ZN17C2DAdventureLogic11removeActorEi
 
 	arm_func_start FUN_02055294
 FUN_02055294: ; 0x02055294
@@ -1298,8 +1298,8 @@ _02055498:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_0205545c
 
-	arm_func_start FUN_020554b0
-FUN_020554b0: ; 0x020554B0
+	arm_func_start _ZN17C2DAdventureLogic13findUnitActorEii
+_ZN17C2DAdventureLogic13findUnitActorEii: ; 0x020554B0
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r4, [r0]
 	ldr r3, _02055510 ; =0x00000FFF
@@ -1326,7 +1326,7 @@ _02055508:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
 _02055510: .word 0x00000FFF
-	arm_func_end FUN_020554b0
+	arm_func_end _ZN17C2DAdventureLogic13findUnitActorEii
 
 	arm_func_start FUN_02055514
 FUN_02055514: ; 0x02055514
@@ -1642,8 +1642,8 @@ FUN_02055890: ; 0x02055890
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_02055890
 
-	arm_func_start FUN_02055938
-FUN_02055938: ; 0x02055938
+	arm_func_start _ZN17C2DAdventureLogic11detachActorEii
+_ZN17C2DAdventureLogic11detachActorEii: ; 0x02055938
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r5, #0
 	mov r6, r2
@@ -1671,7 +1671,7 @@ FUN_02055938: ; 0x02055938
 _02055998:
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_02055938
+	arm_func_end _ZN17C2DAdventureLogic11detachActorEii
 
 	arm_func_start FUN_020559a0
 FUN_020559a0: ; 0x020559A0

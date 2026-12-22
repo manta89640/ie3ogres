@@ -125,7 +125,7 @@ FUN_ov105_02124e98: ; 0x02124E98
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 _02124EC0:
 	cmp r0, #0
 	ldrne r1, [r4, #0x180]
@@ -220,7 +220,7 @@ FUN_ov105_02124fcc: ; 0x02124FCC
 	bne _02124FF4
 	ldrh r0, [r4, #0x18]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r6, r0
 _02124FF4:
 	cmp r6, #0
@@ -313,7 +313,7 @@ FUN_ov105_02125100: ; 0x02125100
 	bne _0212514C
 	ldrh r0, [r10, #0x18]
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r0
 _0212514C:
 	cmp r1, #0
@@ -405,7 +405,7 @@ _0212526C:
 	bne _02125284
 	ldrh r0, [r4, #0x18]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 _02125284:
 	cmp r0, #0
 	addeq sp, sp, #4
@@ -423,7 +423,7 @@ _02125284:
 _021252B8:
 	ldrh r1, [r4, #0x1c]
 	ldr r0, _02125348 ; =gLogicThink
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, pc}
@@ -937,7 +937,7 @@ FUN_ov105_021259b4: ; 0x021259B4
 	cmp r0, #0
 	beq _021259FC
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	b _021259F8
 _021259F8:
 	mov r5, r0
@@ -1918,7 +1918,7 @@ FUN_ov105_02126818: ; 0x02126818
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r4, r0
 _02126844:
 	cmp r4, #0
@@ -1952,7 +1952,7 @@ FUN_ov105_02126878: ; 0x02126878
 	addeq sp, sp, #0x20
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r1, r10
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r6, r0
 _021268B8:
 	cmp r6, #0
@@ -2187,7 +2187,7 @@ FUN_ov105_02126bec: ; 0x02126BEC
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r4, r0
 _02126C18:
 	cmp r4, #0

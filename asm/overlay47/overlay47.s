@@ -573,8 +573,8 @@ FUN_ov47_0211a6dc: ; 0x0211A6DC
 	mov r0, #0x54
 	mla r0, r1, r0, r2
 	bx lr
-_0211A6F4: .word unk_02099E8E
-_0211A6F8: .word unk_020A12C0
+_0211A6F4: .word gCurrentPracticeIdx
+_0211A6F8: .word gPracticeRecords
 	arm_func_end FUN_ov47_0211a6dc
 
 	arm_func_start FUN_ov47_0211a6fc
@@ -3617,7 +3617,7 @@ _0211D078:
 	mov r0, r4
 	mov r1, r7
 	mov r2, r8
-	bl FUN_ov16_020ede60 ; may be ov17 ; ov16(Mica)
+	bl _ZN11CLogicThink7addItemEii ; may be ov17 ; ov16(Mica)
 _0211D1C0:
 	mov r4, #1
 	add r2, sp, #0x14
@@ -4838,7 +4838,7 @@ _0211E258:
 	strb r3, [r4, #0x41c]
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211E298: .word ov47_0211F9B0
-_0211E29C: .word unk_02099E8E
+_0211E29C: .word gCurrentPracticeIdx
 _0211E2A0: .word ov47_0211FBA4
 _0211E2A4: .word ov47_0211FBAC
 	arm_func_end FUN_ov47_0211e17c
@@ -5487,7 +5487,7 @@ FUN_ov47_0211eb54: ; 0x0211EB54
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211EBC8: .word gLogicThink
 _0211EBCC: .word unk_020A1740
-_0211EBD0: .word unk_02099E8E
+_0211EBD0: .word gCurrentPracticeIdx
 _0211EBD4: .word unk_020A1640
 	arm_func_end FUN_ov47_0211eb54
 
@@ -6218,7 +6218,7 @@ _0211F5EC:
 	ldrb r1, [r1, #0x37b]
 	strb r1, [r0, #0x40f]
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211F608: .word unk_02099E8E
+_0211F608: .word gCurrentPracticeIdx
 	arm_func_end FUN_ov47_0211f574
 
 	arm_func_start FUN_ov47_0211f60c

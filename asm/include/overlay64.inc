@@ -28,7 +28,7 @@
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN6Random5RandAEm
 .public FUN_02073a10
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public FUN_020460fc
 .public _ZN4Unit8getShootEv
 .public _ZN4Unit10getDribbleEv

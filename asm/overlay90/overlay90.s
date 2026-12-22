@@ -288,7 +288,7 @@ _0211A2C8:
 	mov r0, r7, lsl #1
 	ldrh r1, [r6, r0]
 	mov r0, r11
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	movs r4, r0
 	beq _0211A394
 	mov r1, #0x3c
@@ -2871,7 +2871,7 @@ _0211C638:
 	add r1, r1, r2
 	ldr r2, [r1, #0x24]
 	mov r1, r5
-	bl FUN_ov16_020ede60 ; may be ov17 ; ov16(Mica)
+	bl _ZN11CLogicThink7addItemEii ; may be ov17 ; ov16(Mica)
 	mov r7, r6
 	b _0211C704
 _0211C6D4:

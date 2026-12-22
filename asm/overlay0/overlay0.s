@@ -1858,7 +1858,7 @@ FUN_ov0_020be3c4: ; 0x020BE3C4
 	add r2, r4, #0x54
 	mov r3, #0x20
 	str r1, [sp]
-	bl FUN_0204b438
+	bl _ZN11CLogicThink24collectActiveTeamUnitNosEiPtii
 	str r0, [r4, #0x124]
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
@@ -3122,7 +3122,7 @@ _020BF548:
 	cmp r1, #0
 	bne _020BF584
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r0
 	mov r0, r8
 	mov r2, r10
@@ -3171,7 +3171,7 @@ _020BF5E0:
 	mov r0, r10, lsl #2
 	ldrh r0, [r11, r0]
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r0
 	mov r0, r5
 	add r1, r1, #0x1c
@@ -6352,7 +6352,7 @@ FUN_ov0_020c2260: ; 0x020C2260
 	ldr r4, _020C2304 ; =0x020A9C40
 	mov r5, r0
 	mov r0, r4
-	bl FUN_02045950
+	bl _ZN9CRpgWorld15getProgressDataEv
 	mov r1, r0
 	mov r0, r5
 	bl FUN_ov0_020c55e0
@@ -7801,7 +7801,7 @@ FUN_ov0_020c369c: ; 0x020C369C
 	bl FUN_02045edc
 	mov r1, r0
 	ldr r0, _020C36C0 ; =gLogicThink
-	bl FUN_020727a8
+	bl _ZN11CLogicThink15applyGameRecordEi
 	ldmfd sp!, {r3, pc}
 _020C36BC: .word gRpgWorld
 _020C36C0: .word gLogicThink
@@ -7833,7 +7833,7 @@ _020C3714:
 	mov r0, r9, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r5
 	mov r6, r0
 	bl _ZN4Unit9getItemIdEi
@@ -7883,7 +7883,7 @@ _020C37BC:
 	mov r0, r9, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r5
 	mov r6, r0
 	bl _ZN4Unit9getItemIdEi
@@ -7934,7 +7934,7 @@ _020C3868:
 	mov r0, r9, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r5
 	mov r6, r0
 	bl _ZN4Unit9getItemIdEi
@@ -9099,7 +9099,7 @@ FUN_ov0_020c48e4: ; 0x020C48E4
 	cmp r0, #0x1f
 	bne _020C4948
 	ldr r0, [r4]
-	bl FUN_ov131_02141b2c
+	bl _ZN10CUtilLogic14setLogicActiveEh
 _020C4948:
 	mov r2, #0
 	add r0, sp, #4
@@ -9131,7 +9131,7 @@ _020C499C:
 	beq _020C49E4
 	ldr r0, [r5]
 	mov r2, r7
-	bl FUN_02056a88
+	bl _ZN8C2DGChar12findUnitCharEii
 	mov r1, r0
 	ldr r0, [r5]
 	bl FUN_020571e0
@@ -10010,7 +10010,7 @@ _020C5618:
 	mov r0, r4
 	mov r2, r10
 	add r1, r5, #0xd
-	bl FUN_02044754
+	bl _ZN11CPlayLoader16unloadScriptSlotEii
 	add r5, r5, #1
 _020C562C:
 	cmp r5, #3
@@ -10973,7 +10973,7 @@ _020C63FC:
 	add r6, sp, #0x108
 _020C6448:
 	mov r0, r8
-	bl FUN_02045950
+	bl _ZN9CRpgWorld15getProgressDataEv
 	mov r1, r0
 	ldr r0, [r6, r9, lsl #2]
 	bl STD_CompareString
@@ -14669,7 +14669,7 @@ _020C96E0:
 	cmp r0, #0
 	beq _020C9714
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mlane r1, r7, r4, r8
 	ldrne r1, [r1, #0x1cc]
@@ -14734,7 +14734,7 @@ _020C97BC:
 	cmp r0, #0
 	beq _020C9860
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r7, r0
 	beq _020C9860
 	mov r0, #0x14
@@ -15051,7 +15051,7 @@ _020C9C64:
 	cmp r0, #0
 	beq _020C9DAC
 	mov r1, r11
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r6, r0
 	beq _020C9DAC
 	ldr r0, [r10, #0x1fc]
@@ -15236,7 +15236,7 @@ _020C9EF0:
 	cmp r0, #0
 	beq _020C9F94
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _020C9F94
 	mla r8, r7, r11, r10
@@ -15315,7 +15315,7 @@ _020CA014:
 	cmp r0, #0
 	beq _020CA064
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mlane r0, r6, r8, r10
 	ldrne r9, [r0, #0x19c]
@@ -15507,7 +15507,7 @@ _020CA2D8:
 	cmp r0, #0
 	beq _020CA370
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _020CA370
 	mla r0, r8, r11, r10
@@ -15579,7 +15579,7 @@ _020CA3E4:
 	cmp r0, #0
 	beq _020CA420
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mlane r0, r5, r7, r10
 	ldrne r1, [r0, #0x19c]
@@ -16119,7 +16119,7 @@ _020CABB0:
 	cmp r0, #0
 	beq _020CABDC
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r2, r0
 	beq _020CABDC
 	mov r0, r4
@@ -18793,7 +18793,7 @@ _020CD068:
 	str r7, [sp, #0x14]
 	str r5, [sp, #0x18]
 	str r3, [sp, #0x1c]
-	bl FUN_020554b0
+	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	mov r2, #0x100
 	add r1, sp, #0x14
 	str r2, [sp, #4]
@@ -18856,7 +18856,7 @@ _020CD134:
 	mov r1, r0
 	mov r0, r8
 	mov r2, r5
-	bl FUN_020554b0
+	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	mov r1, r0
 	mov r0, r8
 	mov r2, r5

@@ -531,7 +531,7 @@ _0211A5E8:
 	cmp r0, #0
 	beq _0211A620
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mlane r1, r4, r6, r5
 	ldrne r1, [r1, #0x5a8]
@@ -900,7 +900,7 @@ _0211AB28:
 	cmp r0, #0
 	beq _0211AC80
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r7, r0
 	beq _0211AC80
 	ldr r0, [r4, #0x14]
@@ -1562,7 +1562,7 @@ _0211B440:
 	cmpne r8, #0
 	beq _0211B4BC
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211B4BC
 	add r1, r9, #0x1f
@@ -1664,7 +1664,7 @@ _0211B5B8:
 	add r0, r0, #0x400
 	ldrh r0, [r0, #0x1c]
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	beq _0211B644
 	bl G2_GetBG3CharPtr
@@ -1866,7 +1866,7 @@ FUN_ov85_0211b86c: ; 0x0211B86C
 	add r0, r0, #0x400
 	ldrh r0, [r0, #0x1c]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	str r0, [sp, #0x14]
 	cmp r0, #0
 	addeq sp, sp, #0x30

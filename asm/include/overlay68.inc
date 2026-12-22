@@ -6,7 +6,7 @@
 .public g3DPlaneCtrl
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN7Archive20GetFaceOffsetAndSizeEPvP4UnithPlPm
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public _ZN11CLogicThink11getTeamInfoEi
@@ -100,7 +100,7 @@
 .public _ZN9CRpgWorld15setScriptResultEii
 .public gRpgWorld
 .public _ZN11CLogicThink22canUnitUseChainCommandEP4UnitP12SCommandInfoi
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public FUN_ov16_020eef40
 .public FUN_ov16_0210f940
 .public FUN_ov16_0210e5f0

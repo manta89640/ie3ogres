@@ -26,7 +26,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public MI_CpuFill8
 .public FUN_ov16_020efb6c
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public FUN_02056ed4
 .public FUN_02056b24
@@ -69,7 +69,7 @@
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0205019c
 .public _ZN4Unit12getRawUnitIdEv
-.public FUN_0204fd68
+.public _ZN11STeamRoster16findUnitPositionEi
 .public FUN_ov16_0210eb3c
 .public FUN_ov16_021109a0
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
@@ -81,7 +81,7 @@
 .public FUN_ov16_02110a04
 .public FUN_0204b540
 .public FUN_ov16_020ee0f8
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public FUN_ov16_0210e7d0
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl6setTexEiih
@@ -114,8 +114,8 @@
 .public FUN_ov16_0210e674
 .public FUN_02072560
 .public _Z18GetOpponentTeamIdxv
-.public FUN_020725ac
-.public FUN_020724e8
+.public _ZN11CLogicThink15updateTeamMaxTpEi
+.public _ZN11CLogicThink12getTeamMaxTpEi
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN12C3DPlaneCtrl10setPlttIdxEiih

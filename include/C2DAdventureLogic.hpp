@@ -11,6 +11,9 @@ public:
     /* 0x02054f48 */ virtual ~C2DAdventureLogic();
 
     /* 0x02054f60 */ void reset(void);
+    int findUnitActor(int unitNo, int arg);
+    BOOL detachActor(int actorId, BOOL checkLeader);
+    BOOL removeActor(int actorId);
 
     u8 unk4[0x191c];
 };

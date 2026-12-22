@@ -10,7 +10,7 @@
 .public g3DPlaneCtrl
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN10CAllocator8allocateEm
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN11CLogicThink12setUnitLevelEP4Unitii
 .public gAllocator
 .public gLogicThink
@@ -103,7 +103,7 @@
 .public FUN_ov16_020f53b0
 .public FUN_ov131_0213c4f4
 .public FUN_ov16_020edfd0
-.public FUN_02044754
+.public _ZN11CPlayLoader16unloadScriptSlotEii
 .public gKeysRepeated
 .public gUnitMan
 .public gUtilLogic
@@ -112,14 +112,14 @@
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210f48c
-.public FUN_ov131_0213c3a8
+.public _ZN10CUtilLogic18getScoutCandidatesEP15SScoutCandidate
 .public FUN_ov131_0213b778
 .public FUN_ov131_0213c4a0
 .public _ZN11CLogicThink11recruitUnitEitihib
 .public _Z19GetUnitPositionTypeP4Unit
 .public FUN_ov16_020eea8c
 .public gGameData
-.public FUN_0204d3c0
+.public _ZN11CLogicThink18removeUnitFromTeamEii
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _ZN8CUnitMan4initEt

@@ -1,5 +1,5 @@
 .public _ZN8Graphics12FadeSubBlackEl
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _Z24ApplyUnitFaceSkinPaletteP4UnitPvS1_
 .public gPalSkinFaceFile
 .public MI_CpuFill8
@@ -19,7 +19,7 @@
 .public FUN_0204aae8
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public sprintf
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public _ZN11CLogicThink14getCommandInfoEi
 .public _ZN11CLogicThink17getTacticsCmdInfoEm
 .public MIi_CpuClearFast
@@ -82,7 +82,7 @@
 .public FUN_ov16_020eea8c
 .public FUN_ov16_020ee1e4
 .public FUN_0204b0c4
-.public FUN_0207224c
+.public _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
 .public _ZN14CBgMenuManager8deleteIDE12EngineSelectit
 .public _ZN13CWirelessUtil14getSignalLevelEv

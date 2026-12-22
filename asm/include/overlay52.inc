@@ -4,7 +4,7 @@
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public _ZN11CLogicThink12FUN_0204eba0Ev
+.public _ZN11CLogicThink19loadScoutSearchDataEv
 .public FUN_02071fac
 .public MI_CpuFill8
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
@@ -23,7 +23,7 @@
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public _ZN11CLogicThink12FUN_0204ec3cEv
+.public _ZN11CLogicThink19freeScoutSearchDataEv
 .public FUN_02072020
 .public FUN_ov16_0210e10c
 .public FUN_ov16_0210e15c
@@ -142,7 +142,7 @@
 .public _ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit
 .public FUN_ov16_020ee278
 .public FUN_ov16_020eea8c
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public FUN_0205a87c
 .public FUN_0205ab68
 .public FUN_0205acb0

@@ -199,7 +199,7 @@ _0211A1B4:
 	add r0, r6, r5, lsl #3
 	ldrh r0, [r0, #0xc0]
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r1, r0
 	addne r0, r6, r5, lsl #3
 	ldrneb r3, [r0, #0xc4]
@@ -256,7 +256,7 @@ FUN_ov50_0211a238: ; 0x0211A238
 	ldrh r0, [r6, #0xe8]
 	mov r7, #0
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	add r1, sp, #0x14
 	str r1, [sp]
 	mov r5, r0
@@ -536,7 +536,7 @@ _0211A62C:
 	add r0, r5, r4, lsl #3
 	ldrh r0, [r0, #0xc0]
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211A66C
 	bl _ZN4Unit9getUnitIdEv
@@ -566,7 +566,7 @@ FUN_ov50_0211a688: ; 0x0211A688
 	mov r5, r0
 	mov r0, r1
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211A6B8
 	bl _ZN4Unit9getUnitIdEv
@@ -660,7 +660,7 @@ _0211A79C:
 	bl _ZN12C3DPlaneCtrl17convertTilesToTexEi
 	ldrh r0, [r6, #0xe8]
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r9, r0
 	ldrne r1, [r6, #0xa4]
 	cmpne r1, #0
@@ -1628,7 +1628,7 @@ FUN_ov50_0211b554: ; 0x0211B554
 	ldrh r0, [r0, #0xc0]
 	mov r6, #0
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	ldr r1, [r7, #0xf0]
 	mov r5, r0
 	add r0, r7, r1, lsl #3
@@ -2798,7 +2798,7 @@ _0211C6B4:
 	add r0, r8, r6, lsl #3
 	ldrh r0, [r0, #0xc0]
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	ldreq r1, [r9, #0x34]
 	addne r0, r0, #0x1c
@@ -2926,7 +2926,7 @@ _0211C86C:
 	add r0, r9, r6, lsl #3
 	ldrh r0, [r0, #0xc0]
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	ldreq r0, [r10, #4]
 	add r6, r6, #1
@@ -3038,7 +3038,7 @@ _0211C9A4:
 	mov r1, r6
 	ldr r4, [r7, #0x370]
 	ldr r5, [r7, #0x364]
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	add r2, r0, #0x2c
 	ldrh r3, [r7, #0xe8]
 	ldr r1, _0211CD74 ; =0x00000FFF
@@ -4183,7 +4183,7 @@ _0211D978:
 	ldr r0, _0211DB6C ; =0x020AF81C
 	mov r1, #0xa
 	mov r2, #1
-	bl FUN_02044754
+	bl _ZN11CPlayLoader16unloadScriptSlotEii
 	ldrh r1, [r9, #0xe8]
 	ldr r0, _0211DB70 ; =0x02099EA4
 	add sp, sp, #4
@@ -4438,7 +4438,7 @@ FUN_ov50_0211dd28: ; 0x0211DD28
 	ldr r5, _0211DEF0 ; =0x02099F44
 	add r1, r10, #0xc0
 	ldr r0, [r5]
-	bl FUN_ov131_0213c3a8
+	bl _ZN10CUtilLogic18getScoutCandidatesEP15SScoutCandidate
 	movs r6, r0
 	bne _0211DE18
 	ldr r0, [r5]
@@ -4492,7 +4492,7 @@ _0211DE28:
 	beq _0211DEB4
 	ldrh r0, [r0, #0xc0]
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r9, r0
 	beq _0211DEB4
 	bl _Z19GetUnitPositionTypeP4Unit
@@ -4543,7 +4543,7 @@ _0211DF14:
 	and r2, r2, r8
 	mov r2, r2, lsl #0x10
 	mov r2, r2, lsr #0x10
-	bl FUN_0204d3c0
+	bl _ZN11CLogicThink18removeUnitFromTeamEii
 	add r6, r6, #1
 _0211DF38:
 	ldr r0, [r7, #0xbc]
@@ -4571,7 +4571,7 @@ FUN_ov50_0211df60: ; 0x0211DF60
 	and r2, r5, r2
 	mov r2, r2, lsl #0x10
 	mov r2, r2, lsr #0x10
-	bl FUN_0204d3c0
+	bl _ZN11CLogicThink18removeUnitFromTeamEii
 	ldr r3, [r4, #0xbc]
 	mov r2, #0
 	cmp r3, #0

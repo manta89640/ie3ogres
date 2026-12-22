@@ -37,7 +37,7 @@
 .public FUN_ov1_020e5328
 .public unk_0209A508
 .public _ZN14CScreenManager14getCurSceneSubEv
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _Z16ClearCanvasTilesP7SCanvas
 .public DC_FlushRange
 .public gFont8

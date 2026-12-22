@@ -24,7 +24,7 @@
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN11CLogicThink13getTeamRosterEi
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit8getSpCmdEi
 .public _ZN4Unit8getLevelEv
 .public _Z19GetUnitPositionTypeP4Unit
@@ -43,7 +43,7 @@
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9getUnitIdEv
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN11CLogicThink14getCommandInfoEi

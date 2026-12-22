@@ -330,7 +330,7 @@ extern "C" void _Z16FillCanvasScreenPtii(void);
 extern "C" void _ZN8Graphics11SetupScreenEPvmii(void);
 extern "C" void _ZN8Graphics15LoadTempPaletteEP10GXBGPltt1612EngineSelecti(void);
 extern "C" void _Z16ClearCanvasTilesP7SCanvas(void);
-extern "C" void _ZN11CLogicThink11getItemDataEt(void);
+extern "C" void _ZN11CLogicThink11getItemDataEi(void);
 extern "C" void _ZN8Graphics10ScreenCopyEiiiiPtS0_(void);
 extern "C" void _ZN8Graphics14LoadBGXCharSubEiPvm(void);
 extern "C" void _ZN8Graphics16LoadBGPaletteSubEv(void);
@@ -520,7 +520,7 @@ item_name_loop:
     cmp r1, #0
     beq item_name_flush
     mov r0, r9
-    bl _ZN11CLogicThink11getItemDataEt
+    bl _ZN11CLogicThink11getItemDataEi
     movs r3, r0
     beq item_name_next
     str r8, [sp]

@@ -99,9 +99,9 @@
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN8Graphics16FadeScreensBlackEl
 .public FUN_02044680
-.public FUN_02044754
+.public _ZN11CPlayLoader16unloadScriptSlotEii
 .public FUN_0204457c
-.public FUN_020727a8
+.public _ZN11CLogicThink15applyGameRecordEi
 .public FUN_020726e4
 .public FUN_020729dc
 .public _ZN11CLogicThink23resetWirelessMatchStateEi
@@ -138,7 +138,7 @@
 .public _ZN12C3DPlaneCtrl11setTexScaleEiiss
 .public _ZN12C3DPlaneCtrl12setRotAnchorEiihh
 .public _ZN12C3DPlaneCtrl11setRotationEiit
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public STD_CompareString
 .public FUN_ov16_020edeb4

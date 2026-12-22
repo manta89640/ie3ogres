@@ -1787,7 +1787,7 @@ _0211B7F4:
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _0211B828: .word ov49_0211C940
-_0211B82C: .word unk_02099E8E
+_0211B82C: .word gCurrentPracticeIdx
 _0211B830: .word ov49_0211C9FC
 	arm_func_end FUN_ov49_0211b7d8
 
@@ -2178,7 +2178,7 @@ FUN_ov49_0211bd80: ; 0x0211BD80
 	bl FUN_020737fc
 	mov r1, r0
 	mov r0, r5
-	bl FUN_020727a8
+	bl _ZN11CLogicThink15applyGameRecordEi
 	ldr r0, _0211BDEC ; =0x020A0B40
 	ldr r2, _0211BDF0 ; =0x0000270F
 	ldrh r0, [r0, #0xf4]
@@ -2707,7 +2707,7 @@ _0211C4D8:
 	mov r1, r9
 	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	strne r0, [r7, r4, lsl #2]
 	add r9, r9, #1

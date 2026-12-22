@@ -43,7 +43,7 @@ ie3ogre_asm += files(
     'overlay16/ov16_020f3f00.s',
     'overlay16/scenescriptthread_1.s',
     'overlay16/scenescriptthread_2.s',
-    'overlay16/scenescriptthread.s',
+    'overlay16/scenescriptthread_data.s',
     'overlay16/ov16_graphics.s',
     'overlay16/ov16_rodata_021178a4.s',
     'overlay18/overlay18.s',

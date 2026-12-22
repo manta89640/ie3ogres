@@ -197,7 +197,7 @@
 .public _Z20ResetSubGraphicsModev
 .public _ZN8CUnitManD1Ev
 .public _ZN14CScreenManagerD2Ev
-.public FUN_0206f834
+.public _ZN11CLogicThink13loadFieldInfoEt
 .public G2_GetBG1CharPtr
 .public G2_GetBG2CharPtr
 .public G2_GetBG3CharPtr
@@ -380,7 +380,7 @@
 .public _ZN9CUtilGame16allocShootRecordEv
 .public _ZN9CUtilGame18setShootChainBonusEs
 .public _ZN9CUtilGame17allocTacticsStateEv
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN9CUtilGame19getEventRecordCountEh
 .public _ZN9CUtilGame20allocNextEventRecordEi
 .public _ZN9CUtilGame17updateShootResultEPK15AntiShootRecord
@@ -485,7 +485,7 @@
 .public _ZN9CUtilGame18setTeamTacticsSlotEia
 .public _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 .public STD_CopyString
-.public FUN_0207224c
+.public _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 .public _ZN9CUtilGame24isBallTrajectoryNearUnitEP4Unitll
 .public _ZN11ShootRecord16isFirstShootStepEv
 .public _ZN9CUtilGame26setShootMissReasonAndPauseEii
@@ -546,7 +546,7 @@
 .public FUN_0204b2f4
 .public _ZN9CUtilGame26applyTeamMatchStatCountersEP4Uniti
 .public FUN_020626f4
-.public unk_020A12C0
+.public gPracticeRecords
 .public unk_02099EE0
 .public unk_020A1608
 .public unk_020A160C

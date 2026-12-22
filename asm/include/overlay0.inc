@@ -153,7 +153,7 @@
 .public FUN_0204de70
 .public gLogicThink
 .public FUN_0204b540
-.public FUN_0204b438
+.public _ZN11CLogicThink24collectActiveTeamUnitNosEiPtii
 .public MI_CpuFill8
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl11setTexSTAllEiss
@@ -175,7 +175,7 @@
 .public gSceneParams
 .public gSprButtonCtrl
 .public _ZN11AudioPlayer10playEffectEi
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public strcat
 .public gKeysRepeated
 .public unk_020A1640
@@ -259,7 +259,7 @@
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public unk_02099E94
 .public FUN_ov16_020fe47c
-.public FUN_02045950
+.public _ZN9CRpgWorld15getProgressDataEv
 .public FUN_0204590c
 .public unk_020AA044
 .public FUN_0205d630
@@ -319,7 +319,7 @@
 .public _ZN6Random5RandBEm
 .public gConfig
 .public FUN_02045edc
-.public FUN_020727a8
+.public _ZN11CLogicThink15applyGameRecordEi
 .public FUN_0204b2f4
 .public _ZN4Unit9getItemIdEi
 .public _ZN10FileSystem8AllocateEii
@@ -366,8 +366,8 @@
 .public FUN_ov16_020f792c
 .public gScreenFades
 .public FUN_ov131_02141b24
-.public FUN_ov131_02141b2c
-.public FUN_02056a88
+.public _ZN10CUtilLogic14setLogicActiveEh
+.public _ZN8C2DGChar12findUnitCharEii
 .public FUN_020571e0
 .public FUN_ov16_02116e94
 .public gUtilLogic
@@ -386,7 +386,7 @@
 .public FUN_ov16_0210ee78
 .public FUN_02045cf0
 .public _ZN16CSceneScriptDataC1Ev
-.public FUN_02044754
+.public _ZN11CPlayLoader16unloadScriptSlotEii
 .public STD_TSPrintf
 .public _ZN10FileSystem14ReadFileByNameEPPviPKc
 .public _ZN16CSceneScriptDataD1Ev
@@ -521,7 +521,7 @@
 .public unk_0209A1A8
 .public FUN_02053cf4
 .public FUN_0205361c
-.public FUN_020554b0
+.public _ZN17C2DAdventureLogic13findUnitActorEii
 .public FUN_02055cb0
 .public FUN_0205e604
 .public FUN_ov16_020fa6d4

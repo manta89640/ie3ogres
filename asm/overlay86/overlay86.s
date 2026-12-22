@@ -217,7 +217,7 @@ _0211A164:
 	ldr r0, _0211A24C ; =gLogicThink
 	ldr r1, _0211A250 ; =0x000001FD
 	streqb r4, [r5, #0x2c]
-	bl FUN_020727a8
+	bl _ZN11CLogicThink15applyGameRecordEi
 	mov r0, #6
 	bl _ZN8Graphics16FadeScreensBlackEl
 	mov r0, #2
@@ -3269,7 +3269,7 @@ _0211CBF8:
 	ldr r5, _0211CC54 ; =gLogicThink
 	ldrh r1, [r4, #0x10]
 	mov r0, r5
-	bl FUN_020728a8
+	bl _ZN11CLogicThink14setNextFieldNoEi
 	add r0, r4, #0x7c
 	add r0, r0, #0x400
 	mov r1, #0xa

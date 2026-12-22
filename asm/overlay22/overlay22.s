@@ -2175,7 +2175,7 @@ FUN_ov22_0211bc9c: ; 0x0211BC9C
 	mov r1, r6
 	mov r2, r5
 	strb r5, [r3]
-	bl FUN_02044754
+	bl _ZN11CPlayLoader16unloadScriptSlotEii
 	mov r0, r7
 	bl FUN_0204457c
 _0211BD50:
@@ -2244,7 +2244,7 @@ _0211BE20:
 _0211BE2C:
 	ldr r9, _0211C0F4 ; =gLogicThink
 	mov r0, r9
-	bl FUN_020727a8
+	bl _ZN11CLogicThink15applyGameRecordEi
 	mov r0, r9
 	mov r1, r6
 	bl FUN_020726e4
@@ -5299,7 +5299,7 @@ _0211EA04:
 	add r0, r1, #0x400
 	ldrh r1, [r0, #0xec]
 	ldr r0, _0211EB98 ; =gLogicThink
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	movs r1, r0
 	beq _0211EAE8
 	mov r0, r5
@@ -5538,7 +5538,7 @@ _0211ED54:
 	ldrh r8, [r0, #0xec]
 	mov r0, r6
 	mov r1, r8
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	beq _0211EE00
 	mov r1, r11

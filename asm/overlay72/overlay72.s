@@ -6039,7 +6039,7 @@ FUN_ov72_0211f450: ; 0x0211F450
 	mov r2, r5
 	mov r1, #2
 	mov r4, r5
-	bl FUN_02044754
+	bl _ZN11CPlayLoader16unloadScriptSlotEii
 	ldr r0, _0211F788 ; =0x020A1640
 	mov r7, #0x23
 	strb r5, [r0, #0x245]

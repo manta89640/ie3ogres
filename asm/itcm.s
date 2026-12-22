@@ -1630,7 +1630,7 @@ _01FF9C74:
 	mov r0, r6, lsl #1
 	ldrh r0, [r5, r0]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r9, r0
 	beq _01FF9CB4
 	mov r1, #0
@@ -2223,10 +2223,10 @@ _01FFA458:
 	str r5, [sp, #8]
 	str r3, [sp, #0xc]
 	strb r1, [r2, #0x30]
-	bl FUN_020725ac
+	bl _ZN11CLogicThink15updateTeamMaxTpEi
 	mov r0, r6
 	mov r1, #1
-	bl FUN_020725ac
+	bl _ZN11CLogicThink15updateTeamMaxTpEi
 	ldrb r0, [r8, #0x1a]
 	cmp r0, #0
 	ldreq r0, _01FFAC40 ; =0x02099E98
@@ -2880,7 +2880,7 @@ FUN_01ffae20: ; 0x01FFAE20
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r5, _01FFB108 ; =gLogicThink
 	mov r0, r5
-	bl _ZN11CLogicThink12FUN_0204eba0Ev
+	bl _ZN11CLogicThink19loadScoutSearchDataEv
 	mov r0, r5
 	bl FUN_020732d8
 	cmp r0, #0
@@ -2978,7 +2978,7 @@ _01FFAF98:
 _01FFAFA0:
 	ldr r5, _01FFB108 ; =gLogicThink
 	mov r0, r5
-	bl _ZN11CLogicThink12FUN_0204ec3cEv
+	bl _ZN11CLogicThink19freeScoutSearchDataEv
 	mov r4, #1
 	mov r0, r5
 	mov r1, r4
