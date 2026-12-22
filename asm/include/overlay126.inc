@@ -192,7 +192,7 @@
 .public _ZN9CUtilGame23updateUserEncountStreakEi
 .public _ZN4Unit10isHomeSideEv
 .public gPkDebugEnable
-.public gPkDebugInput
+.public gGameParameters
 .public _ZN4Unit18isExemptFromTpCostEv
 .public _ZN4Unit12setCurrentTpEs
 .public _Z21IsUnitOnHomeSideByIdxi

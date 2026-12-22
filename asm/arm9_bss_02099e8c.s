@@ -612,8 +612,8 @@ unk_0209C094:
 	.global gMatchFrameTimer
 gMatchFrameTimer:
 	.space 0x100
-	.global gPkDebugInput
-gPkDebugInput:
+	.global gGameParameters
+gGameParameters:
 	.space 0xA4
 	.global gFileIO
 gFileIO:

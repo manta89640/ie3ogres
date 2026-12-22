@@ -22,6 +22,15 @@ struct STeamRoster;
 
 struct SFieldEnvData;
 
+struct SGameParameters {
+    u8 header[0x66];
+    u16 debugKeys;
+    s16 shotStunFrames;
+    u8 tail[0x3A];
+};
+
+extern SGameParameters gGameParameters;
+
 class CMatchCollisionHelper
 {
 public:
@@ -1076,6 +1085,7 @@ void InvalidateFieldPos(void *pos);
 BOOL IsFieldPosInvalid(const void *pos);
 BOOL UnitHasWaypoints(const Unit *unit);
 u8 AngleToDirection(u16 angle);
+BOOL IsAngleInSectorRange(u16 angle, u16 start, u16 end, BOOL inside, BOOL includeEdges);
 BOOL IsAngleWithinRange(u16 angleA, u16 angleB, u16 maxDiff);
 BOOL IsCoordInFieldRect(fx32 x, fx32 y, const FieldRect *rect);
 u16 CalcAngleBetweenPos(const void *from, const void *to);

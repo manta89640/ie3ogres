@@ -829,3 +829,9 @@ In `findNearestUnitMatching`, declare the best distance first, followed by
 the current player and the nearest player. Declare the slot index in the
 loop. Moving the current player into the loop changes the registers used
 for the best distance and both player pointers.
+
+### Shot stun branches
+
+In `applyShootStunToUnits`, keep the teammate test and the goalkeeper test
+in separate branches. With loop rotation disabled, MWCC merges the two
+calls that clear the timer while retaining the original branch order.

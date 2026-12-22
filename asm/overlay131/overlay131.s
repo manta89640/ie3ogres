@@ -2212,7 +2212,7 @@ _0213C984:
 	mov r0, r4
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0213C98C: .word gLogicThink
-_0213C990: .word gPkDebugInput
+_0213C990: .word gGameParameters
 	arm_func_end _ZN10CUtilLogic21getUnitScoutEventFlagEt
 
 	arm_func_start FUN_ov131_0213c994
@@ -3192,7 +3192,7 @@ _0213D698: .word gLogicThink
 _0213D69C: .word unk_020A108A
 _0213D6A0: .word gSpecialRuleCtxB
 _0213D6A4: .word unk_020A0EF8
-_0213D6A8: .word gPkDebugInput
+_0213D6A8: .word gGameParameters
 	arm_func_end FUN_ov131_0213d4fc
 
 	arm_func_start FUN_ov131_0213d6ac
@@ -3309,7 +3309,7 @@ _0213D850: .word gLogicThink
 _0213D854: .word unk_020A0EF8
 _0213D858: .word unk_020A108A
 _0213D85C: .word gSpecialRuleCtxB
-_0213D860: .word gPkDebugInput
+_0213D860: .word gGameParameters
 	arm_func_end FUN_ov131_0213d6ac
 
 	arm_func_start FUN_ov131_0213d864
@@ -3449,7 +3449,7 @@ _0213DA5C: .word gUtilLogic
 _0213DA60: .word unk_020A108A
 _0213DA64: .word gSpecialRuleCtxB
 _0213DA68: .word unk_020A0EF8
-_0213DA6C: .word gPkDebugInput
+_0213DA6C: .word gGameParameters
 	arm_func_end FUN_ov131_0213d864
 
 	arm_func_start FUN_ov131_0213da70
@@ -3585,7 +3585,7 @@ _0213DC54: .word 0x00000449
 _0213DC58: .word gSpecialRuleCtxA
 _0213DC5C: .word gSpecialRuleCtxB
 _0213DC60: .word unk_020A0EF8
-_0213DC64: .word gPkDebugInput
+_0213DC64: .word gGameParameters
 	arm_func_end FUN_ov131_0213da70
 
 	arm_func_start FUN_ov131_0213dc68
@@ -3765,7 +3765,7 @@ _0213DEE4:
 	blo _0213DEB4
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0213DEF8: .word gPkDebugInput
+_0213DEF8: .word gGameParameters
 _0213DEFC: .word gLogicThink
 _0213DF00: .word gUtilLogic
 _0213DF04: .word unk_020A108A
@@ -7045,7 +7045,7 @@ _02140E20:
 	strh r1, [r5, #8]
 	ldmfd sp!, {r3, r4, r5, pc}
 _02140E30: .word gLogicThink
-_02140E34: .word gPkDebugInput
+_02140E34: .word gGameParameters
 	arm_func_end FUN_ov131_02140dec
 
 	arm_func_start FUN_ov131_02140e38
@@ -8509,7 +8509,7 @@ _021421D8: .word gRouteTeamState
 _021421DC: .word gRouteBattleStats
 _021421E0: .word gLogicThink
 _021421E4: .word gSpecialRuleCtxB
-_021421E8: .word gPkDebugInput
+_021421E8: .word gGameParameters
 _021421EC: .word gSpecialRuleCtxA
 _021421F0: .word unk_020A108A
 	arm_func_end FUN_ov131_02141e78

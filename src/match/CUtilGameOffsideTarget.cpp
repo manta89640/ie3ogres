@@ -8,28 +8,21 @@
 #include "random.hpp"
 // clang-format on
 
-extern u8 gPkDebugInput[];
-
 extern "C" {
-void _ZN4Unit9isOnFieldEv(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _ZN9CUtilGame16getGoalNetDepthYEil(void);
-void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame18getTeamOnPitchSideEi(void);
 void _ZN9CUtilGame18isSetPieceBallZoneEi(void);
 void _ZN9CUtilGame19getTeamOffsideLineYEilih(void);
 void _ZN9CUtilGame20isPassCandidateValidEP4UnitS1_P8FieldPosmPi(void);
 void _ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm(void);
 void _ZN9CUtilGame20calcDistBetweenUnitsEP4UnitS1_(void);
-void _Z20IsAngleInSectorRangetttii(void);
 void _ZN9CUtilGame21getUnitFieldPosBySlotEii(void);
 void _ZN9CUtilGame17leadPassTargetPosEP4UnitP8FieldPosS3_ll(void);
 void _ZN9CUtilGame24isPosThreatenedByOppUnitEP8FieldPosP4Unitll(void);
 void _Z14GetPenaltyAreai(void);
 void _Z14GetUnitTeamIdxP4Unit(void);
-void _Z16AreUnitsSameTeamP4UnitS0_(void);
 void _Z16GetUnitPitchSideP4Unit(void);
-void _Z17GetTeamGoalBoundsi(void);
 void _Z18FindActiveUnitByNoii(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18InvalidateFieldPosPv(void);
@@ -40,7 +33,6 @@ void _Z23GetOpponentTeamIdxByIdxi(void);
 void _Z7GetUniti(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit10isAwaySideEv(void);
-void _ZN4Unit12setStunTimerEs(void);
 void _ZN4Unit14isActionLockedEv(void);
 void _ZN6Random5RandBEm(void);
 void _ZN9CUtilGame10isSameUnitEP4UnitS1_(void);
@@ -59,9 +51,7 @@ void _ZN9CUtilGame19evalPassTargetScoreEP4UnitmS1_P8FieldPosll(void);
 void _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih(void);
 void _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
-void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame22getSignedForwardOffsetEil(void);
-void _ZN9CUtilGame22isBallBounceableGroundEi(void);
 void _ZN9CUtilGame22isEventUnitFilteredOutEP4UnitmS1_PK10SBallEvent(void);
 void _ZN9CUtilGame23findNearestUnitMatchingEllmiiP4UnitPl(void);
 }
@@ -76,103 +66,44 @@ void CUtilGame::resetAllUnitTargets(void)
     }
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_rotateloops off
 void CUtilGame::applyShootStunToUnits(Unit *shooter, int groundType)
 {
-    (void)shooter; (void)groundType;
+    const BallState *ball = &gBall;
+    int slot;
+    Unit *unit;
+    if (shooter == NULL) {
+        return;
+    }
+    int side = GetOpponentPitchSide(shooter);
+    const fx32 *goal = GetTeamGoalBounds(side);
+    fx32 left = goal[0] - FX32_CONST(2);
+    fx32 right = goal[2] + FX32_CONST(2);
+    u16 leftAngle, rightAngle;
+    if (side == 1) {
+        leftAngle = FX_Atan2Idx(goal[3] - ball->pos.y, left - ball->pos.x);
+        rightAngle = FX_Atan2Idx(goal[3] - ball->pos.y, right - ball->pos.x);
+    } else {
+        leftAngle = FX_Atan2Idx(goal[1] - ball->pos.y, left - ball->pos.x);
+        rightAngle = FX_Atan2Idx(goal[1] - ball->pos.y, right - ball->pos.x);
+    }
+    for (slot = 0; slot < 22; slot++) {
+        unit = getThinkUnitBySlot(slot);
+        if (unit == NULL) {
+            continue;
+        }
+        if (AreUnitsSameTeam(unit, shooter)) {
+            unit->setStunTimer(0);
+        } else if (isEffectiveGoalkeeper(unit) && (isBallBounceableGround(groundType) ||
+                   IsAngleInSectorRange(ball->moveAngle, leftAngle, rightAngle, TRUE, TRUE))) {
+            unit->setStunTimer(0);
+        } else {
+            unit->setStunTimer(gGameParameters.shotStunFrames);
+        }
+    }
 }
-#else
-asm void CUtilGame::applyShootStunToUnits(Unit *shooter, int groundType)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    ldr r11, =gBall
-    movs r9, r1
-    mov r10, r0
-    mov r8, r2
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    mov r0, r9
-    bl _Z20GetOpponentPitchSideP4Unit
-    mov r4, r0
-    bl _Z17GetTeamGoalBoundsi
-    mov r5, r0
-    ldr r0, [r5]
-    ldr r1, [r5, #8]
-    cmp r4, #1
-    sub r0, r0, #0x2000
-    add r4, r1, #0x2000
-    bne asstu_L0
-    ldr r3, [r5, #0xc]
-    ldmia r11, {r1, r2}
-    sub r1, r0, r1
-    sub r0, r3, r2
-    bl FX_Atan2Idx
-    ldr r3, [r5, #0xc]
-    b asstu_L1
-asstu_L0:
-    ldr r3, [r5, #4]
-    ldmia r11, {r1, r2}
-    sub r1, r0, r1
-    sub r0, r3, r2
-    bl FX_Atan2Idx
-    ldr r3, [r5, #4]
-asstu_L1:
-    ldmia r11, {r1, r2}
-    mov r6, r0
-    sub r0, r3, r2
-    sub r1, r4, r1
-    bl FX_Atan2Idx
-    mov r7, r0
-    mov r4, #0
-    b asstu_L8
-asstu_L2:
-    mov r0, r10
-    mov r1, r4
-    bl _ZN9CUtilGame18getThinkUnitBySlotEi
-    movs r5, r0
-    beq asstu_L7
-    mov r1, r9
-    bl _Z16AreUnitsSameTeamP4UnitS0_
-    cmp r0, #0
-    beq asstu_L3
-    b asstu_L4
-asstu_L3:
-    mov r0, r10
-    mov r1, r5
-    bl _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
-    cmp r0, #0
-    beq asstu_L5
-    mov r0, r10
-    mov r1, r8
-    bl _ZN9CUtilGame22isBallBounceableGroundEi
-    cmp r0, #0
-    bne asstu_L4
-    mov r0, #1
-    str r0, [sp]
-    ldrh r0, [r11, #0x52]
-    mov r1, r6
-    mov r2, r7
-    mov r3, #1
-    bl _Z20IsAngleInSectorRangetttii
-    cmp r0, #0
-    beq asstu_L5
-asstu_L4:
-    mov r0, r5
-    mov r1, #0
-    b asstu_L6
-asstu_L5:
-    ldr r0, =gPkDebugInput
-    ldrsh r1, [r0, #0x68]
-    mov r0, r5
-asstu_L6:
-    bl _ZN4Unit12setStunTimerEs
-asstu_L7:
-    add r4, r4, #1
-asstu_L8:
-    cmp r4, #0x16
-    blt asstu_L2
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
+#pragma pop
 
 void CUtilGame::triggerActionFlagUnits(u16 actionMask, u32 filterFlags, Unit *refUnit)
 {
@@ -622,101 +553,42 @@ cstt_L0:
 }
 #endif
 
-#ifdef NONMATCHING
 int CUtilGame::getUnitDistanceRankToPos(Unit *unit, fx32 x, fx32 y, u32 filterFlags)
 {
-    SUnitFieldPresence *fp = unit->fieldPresence;
-    fx32 dx = fp->pos.x - x;
+    Unit *other;
+    int unitIdx;
+    fx32 unitDistance;
+    int closerCount = 0;
+    SUnitFieldPresence *presence = unit->fieldPresence;
+    fx32 dx = presence->pos.x - x;
     if (dx < 0) {
         dx = -dx;
     }
-    fx32 dy = fp->pos.y - y;
+    fx32 dy = presence->pos.y - y;
     if (dy < 0) {
         dy = -dy;
     }
-    fx32 myDist = calcApproxDist(dx, dy);
-    int rank = 0;
-    for (int i = 31; i >= 0; i--) {
-        Unit *other = GetUnit(i);
+    unitDistance = calcApproxDist(dx, dy);
+    for (unitIdx = 31; unitIdx >= 0; unitIdx--) {
+        other = GetUnit(unitIdx);
         if (other != NULL && other->isOnField() && unit->companionIdx != other->companionIdx &&
             !isUnitFilteredOut(other, filterFlags, unit)) {
-            SUnitFieldPresence *ofp = other->fieldPresence;
-            fx32 odx = ofp->pos.x - x;
-            if (odx < 0) {
-                odx = -odx;
+            SUnitFieldPresence *otherPresence = other->fieldPresence;
+            fx32 otherDx = otherPresence->pos.x - x;
+            if (otherDx < 0) {
+                otherDx = -otherDx;
             }
-            fx32 ody = ofp->pos.y - y;
-            if (ody < 0) {
-                ody = -ody;
+            fx32 otherDy = otherPresence->pos.y - y;
+            if (otherDy < 0) {
+                otherDy = -otherDy;
             }
-            if (odx <= myDist && ody <= myDist && calcApproxDist(odx, ody) < myDist) {
-                rank++;
+            if (otherDx <= unitDistance && otherDy <= unitDistance && calcApproxDist(otherDx, otherDy) < unitDistance) {
+                closerCount++;
             }
         }
     }
-    return rank + 1;
+    return closerCount + 1;
 }
-#else
-asm int CUtilGame::getUnitDistanceRankToPos(Unit *unit, fx32 x, fx32 y, u32 filterFlags)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    mov r9, r1
-    ldr r4, [r9, #0x84]
-    mov r10, r0
-    ldr r0, [sp, #0x28]
-    ldr r1, [r4]
-    mov r8, r2
-    str r0, [sp, #0x28]
-    subs r1, r1, r8
-    ldr r0, [r4, #4]
-    mov r11, r3
-    rsbmi r1, r1, #0
-    subs r2, r0, r11
-    rsbmi r2, r2, #0
-    mov r0, r10
-    mov r7, #0
-    bl _ZN9CUtilGame14calcApproxDistEll
-    mov r6, r0
-    mov r5, #0x1f
-gudr_L0:
-    mov r0, r5
-    bl _Z7GetUniti
-    movs r4, r0
-    beq gudr_L1
-    bl _ZN4Unit9isOnFieldEv
-    cmp r0, #0
-    ldrnesh r1, [r9, #0x94]
-    ldrnesh r0, [r4, #0x94]
-    cmpne r1, r0
-    beq gudr_L1
-    ldr r2, [sp, #0x28]
-    mov r0, r10
-    mov r1, r4
-    mov r3, r9
-    bl _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
-    cmp r0, #0
-    bne gudr_L1
-    ldr r2, [r4, #0x84]
-    ldr r0, [r2]
-    subs r1, r0, r8
-    ldr r0, [r2, #4]
-    rsbmi r1, r1, #0
-    subs r2, r0, r11
-    rsbmi r2, r2, #0
-    cmp r1, r6
-    cmple r2, r6
-    bgt gudr_L1
-    mov r0, r10
-    bl _ZN9CUtilGame14calcApproxDistEll
-    cmp r0, r6
-    addlt r7, r7, #1
-gudr_L1:
-    subs r5, r5, #1
-    bpl gudr_L0
-    add r0, r7, #1
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 BOOL CUtilGame::comparePassCandidateScore(int sideIdx, const void *candA, const void *candB, FieldPos *ballPos)

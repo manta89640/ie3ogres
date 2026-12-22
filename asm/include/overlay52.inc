@@ -49,7 +49,7 @@
 .public _ZN11CLogicThink21getSpecialMatchRuleIdEv
 .public FS_CloseFile
 .public _ZN10CAllocator10deallocateEPv
-.public gPkDebugInput
+.public gGameParameters
 .public gAllocator
 .public FUN_020509d8
 .public _Z22CheckMatchSpecialRuleBPvi

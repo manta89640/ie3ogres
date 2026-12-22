@@ -7,13 +7,7 @@
 #include "Random.hpp"
 // clang-format on
 
-struct SPkDebugInput {
-    u8 header[0x66];
-    u16 heldKeys;
-};
-
 extern u8 gPkDebugEnable;
-extern SPkDebugInput gPkDebugInput;
 extern int gLastEncountResult;
 
 #ifndef NONMATCHING
@@ -551,7 +545,7 @@ int CUtilGame::executeEncountBattle(int homeCmdId, int unused, int awayCmdId)
     if (gPkDebugEnable != 0 && (!gGameData.isWirelessMatch || gWirelessUtil.isHost)) {
         if (!(homeCmd->category == 5 || homeCmd->category == 6 || homeCmd->category == 7 || homeCmd->category == 8) &&
             !(awayCmd->category == 5 || awayCmd->category == 6 || awayCmd->category == 7 || awayCmd->category == 8) &&
-            (gPkDebugInput.heldKeys & 0x200) != 0) {
+            (gGameParameters.debugKeys & 0x200) != 0) {
             int cmds[2];
             if (attacker->isHomeSide()) {
                 getBasicCommands(attacker, 0, FALSE, allowSpecial, cmds);
@@ -801,7 +795,7 @@ check_away_8:
 check_away_done:
     cmp r1, #0
     bne consume_all
-    ldr r0, =gPkDebugInput
+    ldr r0, =gGameParameters
     ldrh r0, [r0, #0x66]
     tst r0, #0x200
     beq consume_all

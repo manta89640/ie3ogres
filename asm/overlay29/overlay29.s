@@ -6140,7 +6140,7 @@ _0211F67C: .word gLogicThink
 _0211F680: .word unk_020A108A
 _0211F684: .word gUnitMan
 _0211F688: .word gUtilLogic
-_0211F68C: .word gPkDebugInput
+_0211F68C: .word gGameParameters
 _0211F690: .word ov29_02123550
 _0211F694: .word 0xCCCCCCCD
 	arm_func_end FUN_ov29_0211f2dc

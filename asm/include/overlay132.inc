@@ -109,7 +109,7 @@
 .public _Z17GetTeamGoalBoundsi
 .public _Z20IsAngleInSectorRangetttii
 .public _ZN4Unit12setStunTimerEs
-.public gPkDebugInput
+.public gGameParameters
 .public _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_
 .public _ZN9CUtilGame22isEventUnitFilteredOutEP4UnitmS1_PK10SBallEvent
 .public _ZN9CUtilGame22getSignedForwardOffsetEil

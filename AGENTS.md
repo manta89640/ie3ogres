@@ -285,6 +285,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - In findNearestUnitMatching, declare the current player before the nearest player and use a
   loop-local slot index. This preserves register allocation for the best distance and both players.
 
+- In applyShootStunToUnits, separate the teammate and goalkeeper checks. MWCC shares the
+  zero-duration assignment but keeps the two branches when loop rotation is disabled.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

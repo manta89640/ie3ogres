@@ -1335,7 +1335,7 @@ _0211B104:
 	mov r0, #1
 	add sp, sp, #0x1d4
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211B124: .word gPkDebugInput
+_0211B124: .word gGameParameters
 _0211B128: .word gAllocator
 _0211B12C: .word ov52_021246B8
 _0211B130: .word ov52_021246D0
@@ -1579,7 +1579,7 @@ _0211B48C:
 	mov r0, #1
 	add sp, sp, #0x104
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211B4A4: .word gPkDebugInput
+_0211B4A4: .word gGameParameters
 _0211B4A8: .word gLogicThink
 _0211B4AC: .word unk_020A108A
 _0211B4B0: .word gSpecialRuleCtxB
@@ -1707,7 +1707,7 @@ _0211B650:
 	mov r0, #1
 	add sp, sp, #0x100
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211B664: .word gPkDebugInput
+_0211B664: .word gGameParameters
 _0211B668: .word gLogicThink
 _0211B66C: .word unk_020A108A
 _0211B670: .word gSpecialRuleCtxB

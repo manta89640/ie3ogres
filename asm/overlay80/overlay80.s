@@ -3912,7 +3912,7 @@ _0211D4E4:
 	bl _ZN11CLogicThink19freeScoutSearchDataEv
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211D4F0: .word gLogicThink
-_0211D4F4: .word gPkDebugInput
+_0211D4F4: .word gGameParameters
 	arm_func_end FUN_ov80_0211d468
 
 	arm_func_start FUN_ov80_0211d4f8

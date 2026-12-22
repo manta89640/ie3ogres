@@ -135,7 +135,7 @@
 .public _ZN9CRpgWorld18setPendingJoinUnitEii
 .public _ZN11CLogicThink19loadScoutSearchDataEv
 .public _ZN11CLogicThink19freeScoutSearchDataEv
-.public gPkDebugInput
+.public gGameParameters
 .public _ZN4Unit9getUnitIdEv
 .public _ZN4Unit10isAwaySideEv
 .public _Z14GetUnitTeamIdxP4Unit

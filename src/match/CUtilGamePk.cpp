@@ -9,13 +9,7 @@
 #include "random.hpp"
 // clang-format on
 
-struct SPkDebugInput {
-    u8 header[0x66];
-    u16 heldKeys;
-};
-
 extern u8 gPkDebugEnable;
-extern SPkDebugInput gPkDebugInput;
 
 extern const char sMatchPkPuComPer[];
 extern const char sMatchPkPuKickerHoseiPer[];
@@ -148,7 +142,7 @@ int CUtilGame::resolvePkCommands(u16 homeCmd, u16 awayCmd, int homeDir, int away
     }
 
     if (gPkDebugEnable != 0) {
-        u16 held = gPkDebugInput.heldKeys;
+        u16 held = gGameParameters.debugKeys;
         if (held & 0x200) {
             rec->chainStep = 2;
         } else if (held & 0x100) {
