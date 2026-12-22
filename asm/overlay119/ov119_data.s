@@ -2,24 +2,6 @@
 	.include "/macros/function.inc"
 	.include "/include/overlay119.inc"
 
-	.rodata
-	.global gWcPackEntries
-	.global gWcPackEntriesBase
-gWcPackEntries:
-gWcPackEntriesBase:
-	.word sWcBg00Pac
-	.word 1
-	.word sWcLevelPac
-	.word 2
-	.word sWcWin00Pac
-	.word 3
-	.word sWcTitle00Pac
-	.word 4
-	.word sWcWin03Pac
-	.word 6
-	.word 0
-	.word 0
-
 	.section .init, 4
 	arm_func_start __sinit_CSubPlayScreenWc_cpp
 __sinit_CSubPlayScreenWc_cpp:
@@ -52,18 +34,3 @@ _BallisticScale: .word 0x0000EA3C
 	.data
 WcFxConstants:
 	.space 0x18
-sWcWin00Pac:
-	.asciz "wmu_w00.pac"
-	.balign 4
-sWcTitle00Pac:
-	.asciz "wmu_t00.pac"
-	.balign 4
-sWcLevelPac:
-	.asciz "wc_level.pac"
-	.balign 4
-sWcWin03Pac:
-	.asciz "wmup_w03.pac"
-	.balign 4
-sWcBg00Pac:
-	.asciz "wmup_bg00.pac"
-	.balign 4

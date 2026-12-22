@@ -683,3 +683,11 @@ the fallback's `static` array in `#pragma section screen_templates begin` and
 `#pragma section screen_templates end`. Omit `const` on this template so the
 compiler emits a separate section. The template stays in read-only data.
 Check the order of both sections and the two literal loads before linking.
+
+### Canvas checks that retain the screen pointer
+
+In CSubPlayScreenWc::drawMessage and setupScreens, the first screen load
+survives both null checks. Assigning the conjunction of the screen and tile
+tests to a local `BOOL` gives the initial zero, conditional one and final
+comparison. Calling the inline validity helper here made mwcc load the
+screen pointer again before passing it to the graphics routine.

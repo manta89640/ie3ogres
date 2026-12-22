@@ -224,6 +224,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
   place the fallback static in a named `.rodata` section without the `const` qualifier.
   This preserves the original table order and the two literals in `unpackFiles`.
 
+- For a canvas check that keeps its screen pointer across the null tests, assign the two
+  tests joined by `&&` directly to a `BOOL` local and branch on that local. See CSubPlayScreenWc.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip
