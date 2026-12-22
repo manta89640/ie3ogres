@@ -65,8 +65,8 @@ void CMainPlayScreenInit::init(void)
     this->resetScoreboardState();
     this->resetTimerState();
 
-    gPlayFrameCount = 0;
-    gPlayEventCount = 0;
+    gFieldScrollX = 0;
+    gFieldScrollY = 0;
     gPlayHudVisible = 1;
 
     gPlayHudPos0.x = 232;
@@ -238,9 +238,9 @@ asm void CMainPlayScreenInit::init(void)
     mov r0, r5
     bl _ZN19CMainPlayScreenBase15resetTimerStateEv
     ldr r1, =gPlayHudVisible
-    ldr r3, =gPlayFrameCount
+    ldr r3, =gFieldScrollX
     mov r12, #0
-    ldr r2, =gPlayEventCount
+    ldr r2, =gFieldScrollY
     ldr r0, =gPlayHudPos0
     mov r6, #0xe8
     str r12, [r3]

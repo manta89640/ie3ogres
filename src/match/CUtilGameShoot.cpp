@@ -53,7 +53,7 @@ void _ZN9CUtilGame18calcCpuCommandRateEP4Uniti(void);
 void _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame18findTeamGoalkeeperEi(void);
-void _ZN9CUtilGame18getEventPacketDataEi(void);
+void _ZN9CUtilGame20getCurrentReplayBallEi(void);
 void _ZN9CUtilGame18getShootChainBonusEv(void);
 void _ZN9CUtilGame11setUnitStunEP4Unittibi(void);
 void _ZN9CUtilGame18setUnitAngleAndDirEP4Unitt(void);
@@ -1814,8 +1814,8 @@ void CUtilGame::launchDeflectedShoot(AntiShootRecord *rec, Unit *unit, const SCo
     s16 skillId = rec->shooterSkill;
     s8 shooterIdx = rec->shooterIdx;
     if (gGameData.isWirelessMatch == 1 && gWirelessUtil.isHost == 0) {
-        gBall.groundFlag = getEventPacketData(0)[0x25];
-        gBall.bounceFlag = getEventPacketData(0)[0x26];
+        gBall.groundFlag = getCurrentReplayBall(FALSE)->groundFlag;
+        gBall.bounceFlag = getCurrentReplayBall(FALSE)->bounceFlag;
     }
     finalizeAntiShootRecord(0);
     ShootRecord *shootRec = getCurrentShootRecord();

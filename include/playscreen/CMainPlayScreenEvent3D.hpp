@@ -30,7 +30,15 @@ struct SWirelessMatchPacket {
 };
 
 struct SFieldEnvData {
-    u8 envData[0xC4];
+    u8 envData[0xA8];
+    s16 mapWidth;
+    s16 mapHeight;
+    s16 pitchWidth;
+    s16 pitchHeight;
+    u8 pitchSettings[0x0C];
+    s16 pitchLeft;
+    s16 pitchTop;
+    u8 pitchPadding[4];
     s16 wallFlags;
     u16 clearColor;
     u16 passRange;

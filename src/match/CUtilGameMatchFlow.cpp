@@ -22,7 +22,6 @@ void _ZN9CUtilGame19resetAwayEventQueueEv(void);
 void _ZN9CUtilGame17getAwayEventQueueEv(void);
 void _ZN9CUtilGame23getShootBlockActionTypeEP4UnitP11ShootRecord(void);
 void _ZN9CUtilGame20canUseCommandInMatchEi(void);
-void _ZN9CUtilGame14setFieldScrollEii(void);
 void _ZN9CUtilGame15stopAndFaceBallEP4Unit(void);
 void _ZN9CUtilGame17leadPassTargetPosEP4UnitP8FieldPosS3_ll(void);
 void _ZN9CUtilGame17onLooseBallCaughtEP4Unit(void);
@@ -182,7 +181,7 @@ void _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii(void);
 void _ZN9CUtilGame17isTeamFeverActiveEi(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame17setMatchEventModeEi(void);
-void _ZN9CUtilGame17setMatchHudActiveEi(void);
+void _ZN9CUtilGame19setCameraFollowModeEi(void);
 void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame17setSetPieceStateAEi(void);
 void _ZN9CUtilGame17setSetPieceStateBEi(void);
@@ -190,7 +189,7 @@ void _ZN9CUtilGame18allocEncountRecordEv(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
 void _ZN9CUtilGame18canUnitControlBallEP4Unit(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
-void _ZN9CUtilGame18getEventPacketDataEi(void);
+void _ZN9CUtilGame20getCurrentReplayBallEi(void);
 void _ZN9CUtilGame18getShootChainBonusEv(void);
 void _ZN9CUtilGame18getTeamOnPitchSideEi(void);
 void _ZN9CUtilGame18getTeamTacticsModeEi(void);
@@ -278,78 +277,54 @@ extern u8 gMatchScHoseiPerStrC[];
 extern u8 gWirelessUtil[];
 }
 
-void CUtilGame::setFieldScrollBounds(int minX, int maxX, int minY, int maxY)
+void CUtilGame::configureCameraTarget(int useTarget, int smoothing, fx32 x, fx32 y)
 {
-    this->fieldScrollMinX = minX;
-    this->fieldScrollMaxX = maxX;
-    this->fieldScrollMinY = minY;
-    this->fieldScrollMaxY = maxY;
+    this->useCameraTarget = useTarget;
+    this->cameraSmoothing = smoothing;
+    this->cameraTargetX = x;
+    this->cameraTargetY = y;
 }
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame14setFieldScrollEii(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame14setFieldScrollEii(void)
+#pragma push
+#pragma opt_common_subs off
+BOOL CUtilGame::setFieldScroll(int x, int y)
 {
-    ldr r0, =gPlayFrameCount
-    ldr r3, =gFieldEnvData
-    ldr r0, [r0]
-    cmp r1, r0
-    beq L__ZN9CUtilGame14setFieldScrollEii__02148DC8
-    ldrsh r12, [r3, #0xbc]
-    ldrsh r0, [r3, #0xac]
-    add r0, r12, r0
-    sub r0, r0, #0xf0
-    cmp r1, r0
-    movgt r1, r0
-    ldrsh r0, [r3, #0xa8]
-    sub r0, r0, #0x100
-    cmp r1, r0
-    movgt r1, r0
-    ldrsh r0, [r3, #0xbc]
-    sub r0, r0, #0x10
-    cmp r1, r0
-    movlt r1, r0
-    cmp r1, #0
-    movlt r1, #0
-L__ZN9CUtilGame14setFieldScrollEii__02148DC8:
-    ldr r0, =gPlayEventCount
-    ldr r0, [r0]
-    cmp r2, r0
-    beq L__ZN9CUtilGame14setFieldScrollEii__02148E18
-    ldrsh r0, [r3, #0xbe]
-    ldrsh r12, [r3, #0xbe]
-    sub r0, r0, #0x1a
-    cmp r2, r0
-    movlt r2, r0
-    ldrsh r0, [r3, #0xae]
-    cmp r2, #0
-    movlt r2, #0
-    add r0, r12, r0
-    sub r0, r0, #0xa6
-    cmp r2, r0
-    movgt r2, r0
-    ldrsh r0, [r3, #0xaa]
-    sub r0, r0, #0xc0
-    cmp r2, r0
-    movgt r2, r0
-L__ZN9CUtilGame14setFieldScrollEii__02148E18:
-    ldr r0, =gPlayFrameCount
-    ldr r0, [r0]
-    cmp r0, r1
-    ldreq r0, =gPlayEventCount
-    ldreq r0, [r0]
-    cmpeq r0, r2
-    moveq r0, #0
-    bxeq lr
-    ldr r3, =gPlayFrameCount
-    ldr r0, =gPlayEventCount
-    str r1, [r3]
-    str r2, [r0]
-    mov r0, #1
-    bx lr
+    if (x != gFieldScrollX) {
+        if (x > gFieldEnvData.pitchLeft + gFieldEnvData.pitchWidth - (GX_LCD_SIZE_X - 16)) {
+            x = gFieldEnvData.pitchLeft + gFieldEnvData.pitchWidth - (GX_LCD_SIZE_X - 16);
+        }
+        if (x > gFieldEnvData.mapWidth - GX_LCD_SIZE_X) {
+            x = gFieldEnvData.mapWidth - GX_LCD_SIZE_X;
+        }
+        if (x < gFieldEnvData.pitchLeft - 16) {
+            x = gFieldEnvData.pitchLeft - 16;
+        }
+        if (x < 0) {
+            x = 0;
+        }
+    }
+    if (y != gFieldScrollY) {
+        if (y < gFieldEnvData.pitchTop - 26) {
+            y = gFieldEnvData.pitchTop - 26;
+        }
+        if (y < 0) {
+            y = 0;
+        }
+        if (y > gFieldEnvData.pitchTop + gFieldEnvData.pitchHeight - (GX_LCD_SIZE_Y - 26)) {
+            y = gFieldEnvData.pitchTop + gFieldEnvData.pitchHeight - (GX_LCD_SIZE_Y - 26);
+        }
+        if (y > gFieldEnvData.mapHeight - GX_LCD_SIZE_Y) {
+            y = gFieldEnvData.mapHeight - GX_LCD_SIZE_Y;
+        }
+    }
+    if (gFieldScrollX != x || gFieldScrollY != y) {
+        gFieldScrollX = x;
+        gFieldScrollY = y;
+        return TRUE;
+    }
+    return FALSE;
 }
-#endif
+#pragma pop
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame23calcBallSpinCurveParamsEllllPlS0_(void) {}
@@ -1781,7 +1756,7 @@ extern "C" asm void _ZN9CUtilGame25onSpecialCommandTriggeredEi(void)
     mov r10, r0
     mov r9, r2
     mov r8, r3
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldrb r0, [sp, #0x2c]
     cmp r0, #0
     beq L__ZN9CUtilGame25onSpecialCommandTriggeredEi__0214A2E4
@@ -2156,7 +2131,7 @@ L__ZN9CUtilGame20updateMatchFrameMainEv__0214A780:
     ldr r0, =gUtilGame
     mov r1, #2
     ldr r0, [r0]
-    bl _ZN9CUtilGame17setMatchHudActiveEi
+    bl _ZN9CUtilGame19setCameraFollowModeEi
     ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 L__ZN9CUtilGame20updateMatchFrameMainEv__0214A808:
     ldrb r0, [r6, #0x330]

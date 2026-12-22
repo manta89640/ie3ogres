@@ -335,8 +335,8 @@ _020EFE1C:
 	bl _ffix
 	str r0, [r5]
 	ldmfd sp!, {r4, r5, r6, pc}
-_020EFE28: .word gPlayFrameCount
-_020EFE2C: .word gPlayEventCount
+_020EFE28: .word gFieldScrollX
+_020EFE2C: .word gFieldScrollY
 	arm_func_end _Z16ScreenToFieldPosiiPlS_
 
 	arm_func_start _Z16FieldToScreenPosllPiS_
@@ -389,8 +389,8 @@ _020EFEC4:
 	mov r0, r0, asr #0xc
 	str r0, [r4]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_020EFEE0: .word gPlayFrameCount
-_020EFEE4: .word gPlayEventCount
+_020EFEE0: .word gFieldScrollX
+_020EFEE4: .word gFieldScrollY
 	arm_func_end _Z16FieldToScreenPosllPiS_
 
 	arm_func_start _Z18WorldToMatchCamerallPlS_
@@ -405,8 +405,8 @@ _Z18WorldToMatchCamerallPlS_: ; 0x020EFEE8
 	sub r0, r1, r0
 	str r0, [r3]
 	ldmfd sp!, {r3, pc}
-_020EFF10: .word gPlayFrameCount
-_020EFF14: .word gPlayEventCount
+_020EFF10: .word gFieldScrollX
+_020EFF14: .word gFieldScrollY
 	arm_func_end _Z18WorldToMatchCamerallPlS_
 
 	arm_func_start FUN_ov16_020eff18
@@ -1328,29 +1328,29 @@ _Z19IsTeamCpuControlledi: ; 0x020F0A30
 _020F0A48: .word unk_020A06D6
 	arm_func_end _Z19IsTeamCpuControlledi
 
-	arm_func_start _Z20SetMatchCameraTargetii
-_Z20SetMatchCameraTargetii: ; 0x020F0A4C
+	arm_func_start _Z21GetBallPossessionTeamv
+_Z21GetBallPossessionTeamv: ; 0x020F0A4C
 	stmfd sp!, {r3, lr}
-	ldr r1, _020F0A8C ; =0x0209A2C0
+	ldr r1, possessionBall ; =0x0209A2C0
 	ldr r0, [r1, #0x48]
 	cmp r0, #0
-	blt _020F0A68
+	blt checkLastOwnerTeam
 	bl _Z14GetUnitTeamIdxi
 	ldmfd sp!, {r3, pc}
-_020F0A68:
+checkLastOwnerTeam:
 	ldr r0, [r1, #0x4c]
 	cmp r0, #0
-	blt _020F0A7C
+	blt usePossessionTeam
 	bl _Z14GetUnitTeamIdxi
 	ldmfd sp!, {r3, pc}
-_020F0A7C:
-	ldr r0, _020F0A90 ; 0x02099EF0
+usePossessionTeam:
+	ldr r0, possessionGameUtil ; 0x02099EF0
 	ldr r0, [r0]
 	bl _ZN9CUtilGame20getPossessionTeamIdxEv
 	ldmfd sp!, {r3, pc}
-_020F0A8C: .word gBall
-_020F0A90: .word gUtilGame
-	arm_func_end _Z20SetMatchCameraTargetii
+possessionBall: .word gBall
+possessionGameUtil: .word gUtilGame
+	arm_func_end _Z21GetBallPossessionTeamv
 
 	arm_func_start _Z21IsMatchCameraInvertedv
 _Z21IsMatchCameraInvertedv: ; 0x020F0A94

@@ -52,7 +52,6 @@ void _Z18ClampAngleDiffStepPttt(void);
 void _Z18FindActiveUnitByNoii(void);
 void _Z18IsAngleWithinRangettt(void);
 void _Z20GetOpponentPitchSideP4Unit(void);
-void _Z20SetMatchCameraTargetii(void);
 void _Z21IsMatchCameraInvertedv(void);
 void _Z21NotifyPlayScreenEventi(void);
 void _Z22CheckMatchSpecialRuleAPv(void);
@@ -90,8 +89,6 @@ void _ZN7CConfig8getParamEPKc(void);
 void _ZN9CUtilGame12getGoalLineYEil(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame14resetMatchSlotEv(void);
-void _ZN9CUtilGame14setFieldScrollEii(void);
-void _ZN9CUtilGame14setMatchActiveEi(void);
 void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16getUnitPassRangeEP4Unit(void);
@@ -101,7 +98,6 @@ void _ZN9CUtilGame17isMiniMatchActiveEv(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame17updatePkTurnStateEv(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
-void _ZN9CUtilGame18getEventPacketDataEi(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN9CUtilGame18setShootChainBonusEs(void);
 void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
@@ -2796,7 +2792,7 @@ void CUtilGame::orientTacticsCoordinates(s32 *x, s32 *z, int mode)
     }
 }
 
-void CUtilGame::setMatchActive(int mode)
+void CUtilGame::setCameraLead(int mode)
 {
     this->matchCamOffsetX = 0;
     if (mode == 0) {
@@ -2820,137 +2816,69 @@ void CUtilGame::updateBallCameraCenterOffset(void)
 {
     int bx = gBall.pos.x / FX32_ONE;
     int by = gBall.pos.y / FX32_ONE;
-    int camX = (s32)gPlayFrameCount;
-    int camY = (s32)gPlayEventCount;
+    int camX = gFieldScrollX;
+    int camY = gFieldScrollY;
     if (bx >= camX && bx < camX + 256 && by >= camY && by < camY + 192) {
         this->matchCamOffsetX = 128 - (bx - camX);
         this->matchCamOffsetY = 96 - (by - camY);
     }
 }
 
-void CUtilGame::setMatchHudActive(int active)
+void CUtilGame::setCameraFollowMode(int mode)
 {
-    this->matchHudActive = active;
+    this->cameraFollowMode = mode;
 }
 
-#ifdef NONMATCHING
-void CUtilGame::startMatchClock(void)
+#pragma push
+#pragma opt_common_subs off
+BOOL CUtilGame::updateFieldCamera(void)
 {
-
+    if (gUtilGame->isEventPlaying()) {
+        const SBallSyncState *packet = gUtilGame->getCurrentReplayBall(TRUE);
+        if (packet != NULL) {
+            return setFieldScroll(packet->pos.x / FX32_ONE - GX_LCD_SIZE_X / 2, packet->pos.y / FX32_ONE - GX_LCD_SIZE_Y / 2);
+        }
+    }
+    if (cameraFollowMode == 0) {
+        return FALSE;
+    }
+    int x = gFieldScrollX;
+    int y = gFieldScrollY;
+    int team = GetBallPossessionTeam();
+    if (cameraTeam != team) {
+        cameraTeam = team;
+        setCameraLead(1);
+    }
+    fx32 focusX, focusY;
+    int offsetX = matchCamOffsetX;
+    int offsetY = matchCamOffsetY;
+    if (useCameraTarget == 1) {
+        focusX = cameraTargetX;
+        focusY = cameraTargetY;
+    } else {
+        focusX = gBall.pos.x;
+        focusY = gBall.pos.y;
+    }
+    int targetX = offsetX + focusX / FX32_ONE - GX_LCD_SIZE_X / 2;
+    int targetY = offsetY + focusY / FX32_ONE - GX_LCD_SIZE_Y / 2;
+    if (cameraFollowMode == 2 && cameraSmoothing != 0) {
+        if (targetX < x) {
+            x -= (cameraSmoothing - 1 + (x - targetX)) / cameraSmoothing;
+        }
+        if (targetX > x) {
+            x += (cameraSmoothing - 1 + (targetX - x)) / cameraSmoothing;
+        }
+        if (targetY < y) {
+            y -= (cameraSmoothing - 1 + (y - targetY)) / cameraSmoothing;
+        }
+        if (targetY > y) {
+            y += (cameraSmoothing - 1 + (targetY - y)) / cameraSmoothing;
+        }
+    } else {
+        x = targetX;
+        y = targetY;
+        cameraSmoothing = 8;
+    }
+    return setFieldScroll(x, y);
 }
-#else
-asm void CUtilGame::startMatchClock(void)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    ldr r4, =gUtilGame
-    mov r8, r0
-    ldr r0, [r4]
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    beq f79_L0
-    ldr r0, [r4]
-    mov r1, #1
-    bl _ZN9CUtilGame18getEventPacketDataEi
-    cmp r0, #0
-    beq f79_L0
-    ldr r2, [r0, #4]
-    ldr r3, [r0]
-    mov r1, r2, asr #0xb
-    mov r0, r3, asr #0xb
-    add r0, r3, r0, lsr #20
-    add r1, r2, r1, lsr #20
-    mov r3, r0, asr #0xc
-    mov r2, r1, asr #0xc
-    mov r0, r8
-    sub r1, r3, #0x80
-    sub r2, r2, #0x60
-    bl _ZN9CUtilGame14setFieldScrollEii
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-f79_L0:
-    ldr r0, [r8, #0x378]
-    cmp r0, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
-    ldr r1, =gPlayFrameCount
-    ldr r0, =gPlayEventCount
-    ldr r4, [r1]
-    ldr r5, [r0]
-    bl _Z20SetMatchCameraTargetii
-    ldr r1, [r8, #0x384]
-    cmp r1, r0
-    beq f79_L1
-    str r0, [r8, #0x384]
-    mov r0, r8
-    mov r1, #1
-    bl _ZN9CUtilGame14setMatchActiveEi
-f79_L1:
-    ldr r1, [r8, #0x388]
-    ldr r0, [r8, #0x37c]
-    cmp r1, #1
-    ldreq r6, [r8, #0x38c]
-    ldreq r7, [r8, #0x390]
-    ldrne r2, =gBall
-    ldr r1, [r8, #0x380]
-    ldmneia r2, {r6, r7}
-    mov r2, r6, asr #0xb
-    add r2, r6, r2, lsr #20
-    mov r3, r7, asr #0xb
-    ldr r6, [r8, #0x378]
-    add r3, r7, r3, lsr #20
-    add r2, r0, r2, asr #12
-    add r0, r1, r3, asr #12
-    cmp r6, #2
-    sub r6, r2, #0x80
-    sub r7, r0, #0x60
-    bne f79_L5
-    ldr r1, [r8, #0x394]
-    cmp r1, #0
-    beq f79_L5
-    cmp r6, r4
-    bge f79_L2
-    sub r2, r1, #1
-    sub r0, r4, r6
-    add r0, r2, r0
-    bl _s32_div_f
-    sub r4, r4, r0
-f79_L2:
-    cmp r6, r4
-    ble f79_L3
-    ldr r1, [r8, #0x394]
-    sub r0, r6, r4
-    sub r2, r1, #1
-    add r0, r2, r0
-    bl _s32_div_f
-    add r4, r4, r0
-f79_L3:
-    cmp r7, r5
-    bge f79_L4
-    ldr r1, [r8, #0x394]
-    sub r0, r5, r7
-    sub r2, r1, #1
-    add r0, r2, r0
-    bl _s32_div_f
-    sub r5, r5, r0
-f79_L4:
-    cmp r7, r5
-    ble f79_L6
-    ldr r1, [r8, #0x394]
-    sub r0, r7, r5
-    sub r2, r1, #1
-    add r0, r2, r0
-    bl _s32_div_f
-    add r5, r5, r0
-    b f79_L6
-f79_L5:
-    mov r0, #8
-    mov r4, r6
-    mov r5, r7
-    str r0, [r8, #0x394]
-f79_L6:
-    mov r0, r8
-    mov r1, r4
-    mov r2, r5
-    bl _ZN9CUtilGame14setFieldScrollEii
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-}
-#endif
+#pragma pop

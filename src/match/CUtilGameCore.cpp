@@ -74,7 +74,7 @@ CUtilGame::CUtilGame()
     this->matchTimer398 = 0;
     this->goalRecords = static_cast<GoalRecord *>(gAllocator.allocate(0x400));
     this->replayEventPackets = gAllocator.allocate(0x384);
-    this->replayBallPackets = gAllocator.allocate(0xF78);
+    this->replayBallPackets = (SBallSyncState *)gAllocator.allocate(90 * sizeof(SBallSyncState));
     this->replayUnitPackets = gAllocator.allocate(0xF780);
     this->shootRecords = (ShootRecord *)gAllocator.allocate(0x180);
     this->encountRecords = (EncountRecord *)gAllocator.allocate(0x180);

@@ -2298,21 +2298,21 @@ FUN_ov82_0211bf0c: ; 0x0211BF0C
 	mov r5, #1
 	ldr r0, [r4]
 	mov r1, r5
-	bl _ZN9CUtilGame14setMatchActiveEi
+	bl _ZN9CUtilGame13setCameraLeadEi
 	ldr r0, [r4]
 	mov r1, r5
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldr r0, [r4]
-	bl _ZN9CUtilGame15startMatchClockEv
+	bl _ZN9CUtilGame17updateFieldCameraEv
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211BF48:
 	ldr r5, _0211BFB8 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r5]
-	bl _ZN9CUtilGame14setMatchActiveEi
+	bl _ZN9CUtilGame13setCameraLeadEi
 	ldr r0, [r5]
 	mov r1, #1
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldr r3, _0211BFBC ; =0x0209A720
 	ldr r1, [r3, #0xd4]
 	mov r0, r1, asr #0xb
@@ -2497,7 +2497,7 @@ _0211C1DC:
 	ldr r0, _0211C65C ; 0x02099EF0
 	mov r1, r7
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	mov r0, r9
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
@@ -3280,7 +3280,7 @@ _0211CC80:
 	ldr r0, _0211CD18 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 _0211CCE8:
 	ldr r0, _0211CD18 ; 0x02099EF0
 	mov r1, r4
@@ -3292,8 +3292,8 @@ _0211CD00: .word unk_0209A3E0
 _0211CD04: .word gGameData
 _0211CD08: .word gAudioPlayer
 _0211CD0C: .word 0x00000CF3
-_0211CD10: .word gPlayFrameCount
-_0211CD14: .word gPlayEventCount
+_0211CD10: .word gFieldScrollX
+_0211CD14: .word gFieldScrollY
 _0211CD18: .word gUtilGame
 	arm_func_end FUN_ov82_0211cb84
 

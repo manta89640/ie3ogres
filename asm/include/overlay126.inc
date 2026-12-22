@@ -133,7 +133,7 @@
 .public _ZN4Unit10isAwaySideEv
 .public _ZN9CUtilGame18isAwayClearAllowedEv
 .public _ZN9CUtilGame17resetMatchRecordsEv
-.public _ZN9CUtilGame18getEventPacketDataEi
+.public _ZN9CUtilGame20getCurrentReplayBallEi
 .public _ZN9CUtilGame19onShootChainTriggerEP4Unit
 .public _ZN9CUtilGame15onBallTrapLooseEP4Uniti
 .public _ZN9CUtilGame17onFielderTrapBallEP4Unit

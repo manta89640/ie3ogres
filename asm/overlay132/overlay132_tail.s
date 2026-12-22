@@ -83,7 +83,7 @@
 	.public _ZN9CUtilGame20evalDefenseLineDepthEP4UnitP8FieldPos
 	.public _ZN9CUtilGame20findAntiShootBlockerEP4Unit
 	.public _ZN9CUtilGame20resetAllMatchTargetsEi
-	.public _ZN9CUtilGame20setFieldScrollBoundsEiiii
+	.public _ZN9CUtilGame21configureCameraTargetEiill
 	.public _ZN9CUtilGame20updateAwayEventQueueEv
 	.public _ZN9CUtilGame20updateHomeEventQueueEv
 	.public _ZN9CUtilGame20updateMatchFrameMainEv
@@ -378,7 +378,7 @@
 .public _ZN9CUtilGame15stepEventReplayEv
 .public _ZN9CUtilGame16calcUnitMoveStepEP4Unit
 .public _ZN9CUtilGame16updateFieldUnitsEii
-.public _ZN9CUtilGame18getEventPacketDataEi
+.public _ZN9CUtilGame20getCurrentReplayBallEi
 .public _ZN9CUtilGame19hasElementAdvantageEii
 .public _ZN9CUtilGame19setCommandPauseFlagEii
 .public _ZN9CUtilGame20calcUnitMaxMoveSpeedEP4Uniti
@@ -432,7 +432,7 @@
 .public _ZN9CUtilGame17addTeamMatchFlagsEit
 .public _ZN9CUtilGame17advanceShootMeterEi
 .public _ZN9CUtilGame17isMatchHudVisibleEv
-.public _ZN9CUtilGame17setMatchHudActiveEi
+.public _ZN9CUtilGame19setCameraFollowModeEi
 .public _ZN9CUtilGame18getShootChainBonusEv
 .public _ZN9CUtilGame18getTeamTacticsModeEi
 .public _ZN9CUtilGame18setMatchTimerParamEi

@@ -114,7 +114,7 @@
 .public _fsub
 .public _ffix
 .public _ZN9CUtilGame18setTeamTacticsModeEii
-.public _ZN9CUtilGame20setFieldScrollBoundsEiiii
+.public _ZN9CUtilGame21configureCameraTargetEiill
 .public _ZN9CUtilGame15resetShootMeterEv
 .public _ZN11CLogicThink15updateTeamMaxTpEi
 .public FUN_02072560

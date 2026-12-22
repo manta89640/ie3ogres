@@ -123,7 +123,7 @@ void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos(void);
 void _ZN9CUtilGame18checkUnitCollisionEP4UnitS1_Pl(void);
 void _ZN9CUtilGame18faceUnitTowardBallEP4Unit(void);
-void _ZN9CUtilGame18getEventPacketDataEi(void);
+void _ZN9CUtilGame20getCurrentReplayBallEi(void);
 void _ZN9CUtilGame18getTeamOnPitchSideEi(void);
 void _ZN9CUtilGame18getTeamTacticsModeEi(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
@@ -851,7 +851,7 @@ extern "C" asm void _ZN9CUtilGame15onBallTrapLooseEP4Uniti(void)
     mov r0, r6
     mov r1, r8
     ldrb r11, [r2, #0x1a]
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     mov r7, r0
     mov r0, r6
     bl _ZN9CUtilGame21getCurrentShootRecordEv

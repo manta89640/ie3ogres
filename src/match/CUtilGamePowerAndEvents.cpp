@@ -1699,7 +1699,7 @@ int CUtilGame::findNextReplayFrameIdx(int startOffset, BOOL skipEvents)
 }
 #pragma pop
 
-u8 *CUtilGame::getReplayBallPacket(int frameOffset, BOOL skipEvents)
+SBallSyncState *CUtilGame::getReplayBallPacket(int frameOffset, BOOL skipEvents)
 {
     if (frameOffset >= this->replayFrameCount) {
         return NULL;
@@ -1711,7 +1711,7 @@ u8 *CUtilGame::getReplayBallPacket(int frameOffset, BOOL skipEvents)
     if (idx < 0) {
         idx += 90;
     }
-    return (u8 *)this->replayBallPackets + idx * 0x2C;
+    return &this->replayBallPackets[idx];
 }
 
 #pragma push
@@ -1772,7 +1772,7 @@ u8 *CUtilGame::getUnitFieldPosByIdx(int unitIdx, BOOL skipEvents)
     return getUnitFieldPosBySlot(slot, skipEvents);
 }
 
-u8 *CUtilGame::getEventPacketData(int skipEvents)
+SBallSyncState *CUtilGame::getCurrentReplayBall(BOOL skipEvents)
 {
     return getReplayBallPacket(getEffectiveReplayOffset(), skipEvents);
 }

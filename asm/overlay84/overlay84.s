@@ -2105,7 +2105,7 @@ FUN_ov84_0211baec: ; 0x0211BAEC
 	ldr r0, [r4]
 	bl _ZN9CUtilGame17resetPkRoundStateEi
 	ldr r0, [r4]
-	bl _ZN9CUtilGame15startMatchClockEv
+	bl _ZN9CUtilGame17updateFieldCameraEv
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211BBAC: .word gSprButtonCtrl
 _0211BBB0: .word gSprAnimCtrl

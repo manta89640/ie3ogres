@@ -24,7 +24,7 @@
 .public gPlayLoader
 .public FX_Div
 .public _ZN9CUtilGame14setFieldScrollEii
-.public _ZN9CUtilGame17setMatchHudActiveEi
+.public _ZN9CUtilGame19setCameraFollowModeEi
 .public gFieldBounds
 .public _Z7GetUniti
 .public _Z16ScreenToFieldPosiiPlS_

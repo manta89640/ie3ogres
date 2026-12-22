@@ -141,9 +141,9 @@ void CMainPlayScreenBeginGame::update(BOOL param1)
     if (gGameData.isMultiPlayer == 0) {
         gLogicThink.initTeamFormation(0, 1, 1);
     }
-    gUtilGame->setMatchActive(TRUE);
-    gUtilGame->setMatchHudActive(TRUE);
-    gUtilGame->startMatchClock();
+    gUtilGame->setCameraLead(1);
+    gUtilGame->setCameraFollowMode(1);
+    gUtilGame->updateFieldCamera();
 
     if (gGameData.isWirelessMatch == 0 || IsWirelessBattle()) {
         this->initOpponentTeam();

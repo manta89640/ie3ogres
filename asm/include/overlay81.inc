@@ -58,11 +58,11 @@
 .public FUN_ov16_020fe47c
 .public _ZN9CUtilGame14setFieldScrollEii
 .public unk_0209A3E0
-.public gPlayFrameCount
-.public gPlayEventCount
+.public gFieldScrollX
+.public gFieldScrollY
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public FUN_ov16_020f0944
-.public _Z20SetMatchCameraTargetii
+.public _Z21GetBallPossessionTeamv
 .public _Z21IsUnitOnHomeSideByIdxi
 .public _Z16ScreenToFieldPosiiPlS_
 .public _ZN4Unit14clearWaypointsEv
@@ -139,7 +139,7 @@
 .public FUN_ov1_020dc3f0
 .public FUN_ov1_020dd834
 .public _ZN14C3DFieldSprite9initFieldEii
-.public _ZN9CUtilGame17setMatchHudActiveEi
+.public _ZN9CUtilGame19setCameraFollowModeEi
 .public FUN_ov1_020dc2f0
 .public _ZN14CScreenManager16getNextSceneMainEv
 .public _ZN14C3DFieldSprite8finalizeEi

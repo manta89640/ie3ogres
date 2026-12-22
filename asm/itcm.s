@@ -2131,7 +2131,7 @@ _01FFA2E8:
 	mov r1, r10
 	mov r2, #8
 	mov r3, r10
-	bl _ZN9CUtilGame20setFieldScrollBoundsEiiii
+	bl _ZN9CUtilGame21configureCameraTargetEiill
 	add r0, r4, #0x200
 	strb r5, [r4, #0x348]
 	strb r5, [r4, #0x347]

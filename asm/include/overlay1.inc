@@ -217,14 +217,14 @@
 .public _ZN9CUtilGame20resolveEncountBattleEi
 .public _ZN9CUtilGame16resetMatchEventsEv
 .public _ZN9CUtilGame19finishActiveTacticsEv
-.public _ZN9CUtilGame20setFieldScrollBoundsEiiii
+.public _ZN9CUtilGame21configureCameraTargetEiill
 .public _ZN9CUtilGame17setMatchEventModeEi
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
 .public _ZN9CUtilGame14getMatchResultEv
 .public gBgMenuManager
 .public _ZN9CUtilGame20isMatchEventFlagASetEv
-.public _ZN9CUtilGame14setMatchActiveEi
-.public _ZN9CUtilGame17setMatchHudActiveEi
+.public _ZN9CUtilGame13setCameraLeadEi
+.public _ZN9CUtilGame19setCameraFollowModeEi
 .public _ZN9CUtilGame27getActiveEncountAttackerIdxEv
 .public _ZN9CUtilGame27getActiveEncountDefenderIdxEv
 .public _Z7GetUniti
@@ -267,7 +267,7 @@
 .public _ZN4Unit16addSpCmdUseCountEshPh
 .public _ZN9CUtilGame18setTacticsUiHiddenEi
 .public _ZN9CUtilGame26applyUnitTacticsStartFlagsEi
-.public _Z20SetMatchCameraTargetii
+.public _Z21GetBallPossessionTeamv
 .public _ZN9CUtilGame18setPassTargetStateEillihh
 .public _ZN9CUtilGame23addAntiShootCmdUseCountEv
 .public _ZN9CUtilGame20tryFinishMatchPeriodEv
@@ -295,7 +295,7 @@
 .public _ZN14CBgMenuManager11updateRadioEv
 .public _ZN9CUtilGame14setBallZoneIdxEi
 .public _ZN9CUtilGame17prepareNextPkKickEv
-.public _ZN9CUtilGame15startMatchClockEv
+.public _ZN9CUtilGame17updateFieldCameraEv
 .public _ZN11AudioPlayer12FUN_0202c3c8Eiil
 .public _ZN11AudioPlayer12FUN_0202c3b4Eil
 .public _ZN9CUtilGame25findNearestOpponentInConeEP4Unitlt
@@ -332,7 +332,7 @@
 .public _ZN4Unit14getThinkActionEv
 .public VEC_Distance
 .public FX_Div
-.public _ZN9CUtilGame18getEventPacketDataEi
+.public _ZN9CUtilGame20getCurrentReplayBallEi
 .public _ZN9BallState13setBallFlag10Ei
 .public FUN_ov16_020f056c
 .public _ZN9CUtilGame21getActiveEventUnitIdxEv
@@ -433,8 +433,8 @@
 .public FUN_ov16_020fe47c
 .public _ZN9CUtilGame14setFieldScrollEii
 .public _ZN9CUtilGame28updateBallCameraCenterOffsetEv
-.public gPlayFrameCount
-.public gPlayEventCount
+.public gFieldScrollX
+.public gFieldScrollY
 .public _ZN9CUtilGame17setUnitOffensePosEill
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public _ZN9CUtilGame24focusCameraOnTacticsTeamEi

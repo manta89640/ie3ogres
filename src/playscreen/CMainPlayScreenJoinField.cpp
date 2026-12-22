@@ -135,7 +135,7 @@ void CMainPlayScreenJoinField::setupCamera(void)
     fx32 centerX = FX_Div(width, FX32_CONST(2.0));
     fx32 centerZ = FX_Div(depth, FX32_CONST(2.0));
     gUtilGame->setFieldScroll(centerX / FX32_ONE, centerZ / FX32_ONE);
-    gUtilGame->setMatchHudActive(TRUE);
+    gUtilGame->setCameraFollowMode(1);
 }
 #pragma opt_propagation reset
 

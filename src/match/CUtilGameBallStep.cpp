@@ -40,7 +40,7 @@ void _ZN9CUtilGame21clearAntiShootDisplayEi(void);
 void _ZN9CUtilGame17setMatchEventModeEi(void);
 void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame17syncBallRenderPosEP9BallState(void);
-void _ZN9CUtilGame18getEventPacketDataEi(void);
+void _ZN9CUtilGame20getCurrentReplayBallEi(void);
 void _ZN9CUtilGame18onPassInterceptedEP4Unit(void);
 void _ZN9CUtilGame18doesSegmentHitUnitEPK12FieldSegmentP4Uniti(void);
 void _ZN9CUtilGame19calcBallNextStepPosEP9BallStatePlS2_(void);
@@ -1139,7 +1139,7 @@ pickup_L44:
     bl _ZN9CUtilGame17resetMatchRecordsEv
     mov r0, r4
     mov r1, #0
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldrb r1, [r0, #0x25]
     cmp r1, #0x13
     cmpne r1, #0x16

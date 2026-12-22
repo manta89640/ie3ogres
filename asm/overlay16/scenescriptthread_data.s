@@ -436,7 +436,7 @@
 .public _ZN15CSceneDirection17releaseEncountHudEv
 .public _ZN15CSceneDirection14releaseTpGaugeEv
 .public _ZN15CSceneDirection16releaseReplayHudEv
-.public _ZN9CUtilGame18getEventPacketDataEi
+.public _ZN9CUtilGame20getCurrentReplayBallEi
 .public _ZN15CSceneDirection13setStageMapAtEiP7VecFx32illi
 .public gBall
 .public gFieldEnvData

@@ -30,7 +30,7 @@ void _Z18IsTeamAttackingTopi(void);
 void _Z20GetOpponentPitchSideP4Unit(void);
 void _Z20IsBallHolderSameTeami(void);
 void _Z20NotifyMatchBallEventi(void);
-void _Z20SetMatchCameraTargetii(void);
+void _Z21GetBallPossessionTeamv(void);
 void _Z21GetUnitPitchSideByIdxi(void);
 void _Z22GetMiniBattleMatchFlagv(void);
 void _Z22ReflectAngleHorizontalti(void);
@@ -81,7 +81,7 @@ void _ZN9CUtilGame17leadPassTargetPosEP4UnitP8FieldPosS3_ll(void);
 void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos(void);
 void _ZN9CUtilGame18findTeamGoalkeeperEi(void);
-void _ZN9CUtilGame18getEventPacketDataEi(void);
+void _ZN9CUtilGame20getCurrentReplayBallEi(void);
 void _ZN9CUtilGame18getTeamOnPitchSideEi(void);
 void _ZN9CUtilGame18getTeamTacticsSlotEi(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
@@ -166,7 +166,7 @@ extern "C" asm void _ZN9CUtilGame27calcUnitFormationMoveTargetEP4UnitP8FieldPosS
     cmp r4, #0x15
     bne L__ZN9CUtilGame27calcUnitFormationMoveTargetEP4UnitP8FieldPosS2_i__02157FD4
     mov r4, #0x17
-    bl _Z20SetMatchCameraTargetii
+    bl _Z21GetBallPossessionTeamv
     mov r10, r0
     mov r0, r7
     bl _Z14GetUnitTeamIdxP4Unit
@@ -181,7 +181,7 @@ L__ZN9CUtilGame27calcUnitFormationMoveTargetEP4UnitP8FieldPosS2_i__02157FD4:
     beq L__ZN9CUtilGame27calcUnitFormationMoveTargetEP4UnitP8FieldPosS2_i__02158018
     cmp r4, #0x16
     bne L__ZN9CUtilGame27calcUnitFormationMoveTargetEP4UnitP8FieldPosS2_i__0215800C
-    bl _Z20SetMatchCameraTargetii
+    bl _Z21GetBallPossessionTeamv
     mov r10, r0
     mov r0, r7
     bl _Z14GetUnitTeamIdxP4Unit
@@ -2126,7 +2126,7 @@ extern "C" asm void _ZN9CUtilGame24focusCameraOnTacticsTeamEi(void)
     mov r4, #1
     beq L__ZN9CUtilGame24focusCameraOnTacticsTeamEi__02159AF4
     mov r5, #0
-    bl _Z20SetMatchCameraTargetii
+    bl _Z21GetBallPossessionTeamv
     cmp r7, r0
     bne L__ZN9CUtilGame24focusCameraOnTacticsTeamEi__02159AEC
     sub r0, r6, #2
@@ -2577,7 +2577,7 @@ extern "C" asm void _ZN9CUtilGame27collectAvailableTacticsCmdsEiiPi(void)
     mov r5, #0
     str r0, [sp, #4]
     bne L__ZN9CUtilGame27collectAvailableTacticsCmdsEiiPi__0215A1D4
-    bl _Z20SetMatchCameraTargetii
+    bl _Z21GetBallPossessionTeamv
     cmp r9, r0
     addne sp, sp, #0x10
     movne r0, r5
@@ -3360,7 +3360,7 @@ extern "C" asm void _Z25ScriptCondScoreComparisonP18CSceneScriptThreadP12SScript
     ldr r0, =gUtilGame
     mov r1, r5
     ldr r0, [r0]
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldr r1, =gFieldEnvData
     ldr r2, [r0, #4]
     ldr r0, [r1, #0xd8]

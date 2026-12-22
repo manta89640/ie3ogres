@@ -815,3 +815,10 @@ In the inverse conversion compute both offsets before writing either result.
 In `canSelectBallTarget`, list the unrestricted zones as explicit cases
 with a shared break. Omitting them makes MWCC replace the original full
 jump table with a smaller dispatch for the three restricted zones.
+
+### Field camera updates
+
+Cache both lead offsets before choosing the ball or a fixed target in
+`updateFieldCamera`. With common subexpressions disabled this lets MWCC
+schedule both fixed-point conversions together. In `setFieldScroll`, put
+the stores in the changed-coordinate branch to retain the early return.

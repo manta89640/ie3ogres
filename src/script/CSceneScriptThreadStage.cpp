@@ -2055,10 +2055,10 @@ BOOL CSceneScriptThread::scriptSetStageAtBall(SScriptEvent *event, s32 *result)
         if (this->skip) {
             break;
         }
-        u8 *packet = gUtilGame->getEventPacketData(0);
-        int unit = *(s16 *)(packet + 0x1c);
+        const SBallSyncState *packet = gUtilGame->getCurrentReplayBall(FALSE);
+        int unit = packet->ownerUnitIdx;
         if (unit < 0) {
-            unit = *(s16 *)(packet + 0x1e);
+            unit = packet->lastOwnerUnitIdx;
         }
         this->direction->setStageMapAt(0, &pos, unit, argv[0].fx, argv[1].fx, argv[2].i);
         event->state++;

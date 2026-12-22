@@ -72,9 +72,9 @@
 .public GX_LoadBG3Char
 .public G2x_SetBlendBrightness_
 .public _ZN8Graphics13FadeMainBlackEl
-.public _ZN9CUtilGame14setMatchActiveEi
-.public _ZN9CUtilGame17setMatchHudActiveEi
-.public _ZN9CUtilGame15startMatchClockEv
+.public _ZN9CUtilGame13setCameraLeadEi
+.public _ZN9CUtilGame19setCameraFollowModeEi
+.public _ZN9CUtilGame17updateFieldCameraEv
 .public _ZN9CUtilGame14setFieldScrollEii
 .public gFieldEnvData
 .public _ZN14C3DFieldSprite15setDisplayFlagsEi
@@ -113,8 +113,8 @@
 .public FUN_ov1_020db2d8
 .public FUN_ov16_020fe47c
 .public unk_0209A3E0
-.public gPlayFrameCount
-.public gPlayEventCount
+.public gFieldScrollX
+.public gFieldScrollY
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public FUN_ov1_020be6c8
 .public _Z21IsUnitOnHomeSideByIdxi

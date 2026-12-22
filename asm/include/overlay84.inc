@@ -118,7 +118,7 @@
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _ZN9BallState12setBallStateEi
 .public _ZN9CUtilGame17resetPkRoundStateEi
-.public _ZN9CUtilGame15startMatchClockEv
+.public _ZN9CUtilGame17updateFieldCameraEv
 .public gBall
 .public _ZdlPv
 .public FX_Sqrt

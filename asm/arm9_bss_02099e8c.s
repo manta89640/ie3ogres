@@ -360,8 +360,8 @@ unk_0209A124:
 	.global unk_0209A128
 unk_0209A128:
 	.space 0x04
-	.global gPlayFrameCount
-gPlayFrameCount:
+	.global gFieldScrollX
+gFieldScrollX:
 	.space 0x04
 	.global unk_0209A130
 unk_0209A130:
@@ -375,8 +375,8 @@ unk_0209A138:
 	.global gMatchCollisionHelper
 gMatchCollisionHelper:
 	.space 0x04
-	.global gPlayEventCount
-gPlayEventCount:
+	.global gFieldScrollY
+gFieldScrollY:
 	.space 0x04
 	.global gDebugFont
 gDebugFont:

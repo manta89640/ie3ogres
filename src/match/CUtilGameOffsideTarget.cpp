@@ -50,7 +50,7 @@ void _ZN9CUtilGame14isUnitDefenderEP4Unit(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
-void _ZN9CUtilGame18getEventPacketDataEi(void);
+void _ZN9CUtilGame20getCurrentReplayBallEi(void);
 void _ZN9CUtilGame18getTeamTacticsModeEi(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN9CUtilGame18isAwayClearAllowedEv(void);
@@ -236,7 +236,7 @@ fnup_L3:
     mov r0, r8
     mov r1, r4
     str r2, [sp, #0xc]
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     str r0, [sp, #0x10]
 fnup_L4:
     mov r0, r8

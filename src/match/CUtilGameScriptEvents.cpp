@@ -96,9 +96,9 @@ void _ZN9CUtilGame17getSetPieceStateAEv(void);
 void _ZN9CUtilGame17getSetPieceStateBEv(void);
 void _ZN9CUtilGame17getSetPieceStateCEv(void);
 void _ZN9CUtilGame17isMatchHudVisibleEv(void);
-void _ZN9CUtilGame17setMatchHudActiveEi(void);
+void _ZN9CUtilGame19setCameraFollowModeEi(void);
 void _ZN9CUtilGame17setMatchTimeScaleEl(void);
-void _ZN9CUtilGame18getEventPacketDataEi(void);
+void _ZN9CUtilGame20getCurrentReplayBallEi(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN9CUtilGame18giveBallToUnitByNoEt(void);
 void _ZN9CUtilGame18isMiniBattleActiveEv(void);
@@ -109,7 +109,7 @@ void _ZN9CUtilGame19getUnitFieldPosYPctEt(void);
 void _ZN9CUtilGame19setUnitFieldPosByNoEtll(void);
 void _ZN9CUtilGame20getUnitFieldPosByIdxEii(void);
 void _ZN9CUtilGame20removeTeamMatchFlagsEit(void);
-void _ZN9CUtilGame20setFieldScrollBoundsEiiii(void);
+void _ZN9CUtilGame21configureCameraTargetEiill(void);
 void _ZN9CUtilGame20setUnitIdleMotionDirEii(void);
 void _ZN9CUtilGame21calcSegmentPointCrossEPKlPK8FieldPos(void);
 void _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit(void);
@@ -171,7 +171,7 @@ extern "C" asm void _Z21ScriptCondUnitOnPitchP18CSceneScriptThreadP12SScriptEven
     str r0, [r6, #4]
     ldr r0, [r1]
     mov r1, r4
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldrsh r0, [r0, #0x1c]
     bl _Z7GetUniti
     cmp r0, #0
@@ -261,7 +261,7 @@ extern "C" asm void _Z26ScriptCondEventPacketFlagAP18CSceneScriptThreadP12SScrip
     str r0, [r5, #4]
     ldr r0, [r1]
     mov r1, r6
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldrb r1, [r0, #0x25]
     ldr r5, =gUtilGame
     mov r6, #0
@@ -315,7 +315,7 @@ extern "C" asm void _Z26ScriptCondEventPacketFlagBP18CSceneScriptThreadP12SScrip
     str r0, [r5, #4]
     ldr r0, [r1]
     mov r1, r6
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldrb r1, [r0, #0x25]
     ldr r5, =gUtilGame
     mov r6, #0
@@ -371,7 +371,7 @@ extern "C" asm void _Z25ScriptCondLastCommandInfoP18CSceneScriptThreadP12SScript
     str r0, [r5, #4]
     ldr r0, [r1]
     mov r1, r6
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldrb r1, [r0, #0x25]
     ldr r5, =gUtilGame
     mov r6, #0
@@ -428,7 +428,7 @@ extern "C" asm void _Z26ScriptCondEventPacketFlagCP18CSceneScriptThreadP12SScrip
     str r0, [r5, #4]
     ldr r0, [r1]
     mov r1, r6
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldrb r1, [r0, #0x25]
     ldr r5, =gUtilGame
     mov r6, #0
@@ -481,7 +481,7 @@ extern "C" asm void _Z26ScriptCondEventPacketFlagDP18CSceneScriptThreadP12SScrip
     str r0, [r5, #4]
     ldr r0, [r1]
     mov r1, r6
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldrb r1, [r0, #0x25]
     ldr r5, =gUtilGame
     mov r6, #0
@@ -573,7 +573,7 @@ extern "C" asm void _Z26ScriptCondEventPacketFlagEP18CSceneScriptThreadP12SScrip
     str r0, [r5, #4]
     ldr r0, [r1]
     mov r1, r6
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldrb r1, [r0, #0x25]
     ldr r5, =gUtilGame
     mov r6, #0
@@ -836,7 +836,7 @@ L__Z27ScriptCmdSetUnitScriptStateP18CSceneScriptThreadP12SScriptEvent__0215C068:
     ldr r0, [r8]
     mov r1, r6
     orrne r5, r5, #0x10
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     add r1, sp, #0xc
     stmia sp, {r1, r5}
     str r4, [sp, #8]
@@ -908,7 +908,7 @@ extern "C" asm void _Z28ScriptCmdCheckUnitActiveSideP18CSceneScriptThreadP12SScr
     mov r5, r0
     ldr r0, [r1]
     mov r1, r4
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     mov r1, r4
     mov r4, r0
     ldr r0, [sp]
@@ -1959,13 +1959,13 @@ L__Z26ScriptCmdSetMatchHudActiveP18CSceneScriptThreadP12SScriptEvent__0215D070:
     ldr r0, [r10]
     mov r1, #2
     moveq r7, #8
-    bl _ZN9CUtilGame17setMatchHudActiveEi
+    bl _ZN9CUtilGame19setCameraFollowModeEi
     str r6, [sp]
     ldr r0, [r10]
     ldr r1, [sp, #4]
     mov r2, r7
     add r3, r4, r5
-    bl _ZN9CUtilGame20setFieldScrollBoundsEiiii
+    bl _ZN9CUtilGame21configureCameraTargetEiill
     ldrsb r0, [r9, #0xb]
     mov r1, #1
     strb r1, [r9, #0xa]
@@ -2490,7 +2490,7 @@ extern "C" asm void _Z25ScriptCmdSetCameraOffsetAP18CSceneScriptThreadP12SScript
     cmp r0, #0
     beq L__Z25ScriptCmdSetCameraOffsetAP18CSceneScriptThreadP12SScriptEvent__0215DA1C
     mov r1, #1
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     movs r3, r0
     beq L__Z25ScriptCmdSetCameraOffsetAP18CSceneScriptThreadP12SScriptEvent__0215DA1C
     ldr r0, [sp, #0x14]
@@ -2551,7 +2551,7 @@ extern "C" asm void _Z25ScriptCmdSetCameraOffsetBP18CSceneScriptThreadP12SScript
     cmp r0, #0
     beq L__Z25ScriptCmdSetCameraOffsetBP18CSceneScriptThreadP12SScriptEvent__0215DAF0
     mov r1, #1
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     movs r3, r0
     beq L__Z25ScriptCmdSetCameraOffsetBP18CSceneScriptThreadP12SScriptEvent__0215DAF0
     ldr r0, [sp, #0x14]
@@ -2700,7 +2700,7 @@ L__Z25ScriptCmdSetBallScriptPosP18CSceneScriptThreadP12SScriptEvent__0215DC7C:
     ldr r0, =gUtilGame
     mov r1, #1
     ldr r0, [r0]
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     cmp r0, #0
     beq L__Z25ScriptCmdSetBallScriptPosP18CSceneScriptThreadP12SScriptEvent__0215DD5C
     ldr r1, [r4]
@@ -3947,7 +3947,7 @@ extern "C" asm void _Z27ScriptCondEventPacketParamAP18CSceneScriptThreadP12SScri
     str r0, [r5, #4]
     ldr r0, [r1]
     mov r1, r6
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldr r0, [r0, #8]
     cmp r4, #0
     mov r0, r0, asr #0xc
@@ -3987,7 +3987,7 @@ extern "C" asm void _Z27ScriptCondEventPacketParamBP18CSceneScriptThreadP12SScri
     str r0, [r5, #4]
     ldr r0, [r1]
     mov r1, r6
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldr r0, [r0, #0x18]
     cmp r4, #0
     mov r0, r0, asr #0xc
@@ -4027,7 +4027,7 @@ extern "C" asm void _Z25ScriptCmdSetUnitFacingDirP18CSceneScriptThreadP12SScript
     str r0, [r5, #4]
     ldr r0, [r1]
     mov r1, r6
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     ldrb r0, [r0, #0x27]
     mov r0, r0, lsl #8
     orr r0, r0, #0x7f

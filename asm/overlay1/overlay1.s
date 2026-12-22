@@ -2425,7 +2425,7 @@ _020BEC3C:
 	mov r1, r6
 	mov r2, r6
 	mov r3, r6
-	bl _ZN9CUtilGame20setFieldScrollBoundsEiiii
+	bl _ZN9CUtilGame21configureCameraTargetEiill
 	mov r0, r4
 	bl FUN_ov1_020be758
 	ldr r0, [r5]
@@ -2544,10 +2544,10 @@ _020BEDFC:
 	ldr r5, _020BEE30 ; 0x02099EF0
 	str r2, [r4, #0x4c]
 	ldr r0, [r5]
-	bl _ZN9CUtilGame14setMatchActiveEi
+	bl _ZN9CUtilGame13setCameraLeadEi
 	ldr r0, [r5]
 	mov r1, #2
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020BEE30: .word gUtilGame
 _020BEE34: .word g3DFieldSprite
@@ -2629,10 +2629,10 @@ _020BEF34:
 	mov r6, #2
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN9CUtilGame14setMatchActiveEi
+	bl _ZN9CUtilGame13setCameraLeadEi
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 _020BEF5C:
 	mov r0, r5
 	bl FUN_ov1_020d4a48
@@ -2754,10 +2754,10 @@ _020BF108:
 	mov r6, #2
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN9CUtilGame14setMatchActiveEi
+	bl _ZN9CUtilGame13setCameraLeadEi
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	b _020BF13C
 _020BF134:
 	mov r0, r5
@@ -2926,10 +2926,10 @@ _020BF364:
 	mov r8, #2
 	ldr r0, [r5]
 	mov r1, r8
-	bl _ZN9CUtilGame14setMatchActiveEi
+	bl _ZN9CUtilGame13setCameraLeadEi
 	ldr r0, [r5]
 	mov r1, r8
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	bl _Z14GetUserTeamIdxv
 	mov r1, r0
 	mov r0, r10
@@ -3096,10 +3096,10 @@ _020BF598:
 	ldr r4, _020BF670 ; 0x02099EF0
 	mov r1, r6
 	ldr r0, [r4]
-	bl _ZN9CUtilGame14setMatchActiveEi
+	bl _ZN9CUtilGame13setCameraLeadEi
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	b _020BF5FC
 _020BF5F4:
 	mov r0, r5
@@ -3260,10 +3260,10 @@ _020BF81C:
 	mov r4, #2
 	ldr r0, [r7]
 	mov r1, r4
-	bl _ZN9CUtilGame14setMatchActiveEi
+	bl _ZN9CUtilGame13setCameraLeadEi
 	ldr r0, [r7]
 	mov r1, r4
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 _020BF840:
 	ldrb r0, [r6, #0x1a]
 	cmp r0, #0
@@ -3365,7 +3365,7 @@ FUN_ov1_020bf970: ; 0x020BF970
 	str r4, [r5, #0x4c]
 	ldr r0, [r6]
 	mov r1, r4
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldr r0, _020BF9E8 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -3509,7 +3509,7 @@ _020BFB78:
 _020BFBB0:
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFBC0:
 	strb r8, [r9, #0x1d]
@@ -3519,13 +3519,13 @@ _020BFBC0:
 	bl _ZN14C3DFieldSprite16hideEncountPowerEv
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFBE4:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFBF8:
 	mov r1, r7
@@ -3565,13 +3565,13 @@ _020BFC38:
 _020BFC70:
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFC80:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFC94:
 	bl _Z14GetUserTeamIdxv
@@ -3590,7 +3590,7 @@ _020BFCBC:
 _020BFCC4:
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFCD4:
 	strb r8, [r9, #0x1d]
@@ -3600,7 +3600,7 @@ _020BFCD4:
 	bl _ZN14C3DFieldSprite16hideEncountPowerEv
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFCF8:
 	strb r8, [r9, #0x1d]
@@ -3655,13 +3655,13 @@ _020BFD64:
 _020BFDB0:
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFDC0:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFDD4:
 	strb r8, [r9, #0x1d]
@@ -3703,13 +3703,13 @@ _020BFE20:
 _020BFE58:
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFE68:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFE7C:
 	strb r8, [r9, #0x1d]
@@ -3719,7 +3719,7 @@ _020BFE7C:
 	bl _ZN14C3DFieldSprite16hideEncountPowerEv
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFEA0:
 	strb r8, [r9, #0x1d]
@@ -3743,13 +3743,13 @@ _020BFEC8:
 _020BFEE0:
 	ldr r0, [r5]
 	mov r1, #0
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFEF0:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFF04:
 	ldr r0, [r5]
@@ -3792,7 +3792,7 @@ _020BFF78:
 _020BFF80:
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFF90:
 	mov r1, r7
@@ -3800,13 +3800,13 @@ _020BFF90:
 	strb r1, [r9, #0x24]
 	str r6, [r9, #0x18]
 	ldr r0, [r5]
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFFAC:
 	strb r8, [r9, #0x1d]
 	ldr r0, [r5]
 	mov r1, r7
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020BFFC0: .word g3DFieldSprite
 _020BFFC4: .word gUtilGame
@@ -4061,13 +4061,13 @@ _020C030C:
 _020C0338:
 	ldr r0, [r5]
 	mov r1, #0
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	b _020C0564
 _020C0348:
 	mov r1, r6
 	str r1, [r8, #0x4c]
 	ldr r0, [r5]
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	strb r7, [r8, #0x1d]
 	str r7, [r8, #0x14]
 	ldr r0, [r5]
@@ -4082,7 +4082,7 @@ _020C0380:
 	mov r1, r6
 	str r1, [r8, #0x4c]
 	ldr r0, [r5]
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	strb r7, [r4, #0x8c]
 	strb r7, [r8, #0x1d]
 	str r7, [r8, #0x14]
@@ -4117,7 +4117,7 @@ _020C03F4:
 _020C0400:
 	ldr r0, [r5]
 	mov r1, r6
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	mov r0, #0x3c
 	strb r7, [r8, #0x1d]
 	str r0, [r8, #0x14]
@@ -4548,7 +4548,7 @@ _020C09C4:
 	b _020C0A68
 _020C09EC:
 	bl _ZN9CUtilGame20resolveEncountBattleEi
-	bl _Z20SetMatchCameraTargetii
+	bl _Z21GetBallPossessionTeamv
 	ldr r2, _020C0A90 ; =0x020EAB04
 	mov r12, r0
 	ldr r0, [r2, r12, lsl #3]
@@ -5761,7 +5761,7 @@ _020C1A64:
 	mov r1, #0
 _020C1A6C:
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	mov r0, r4
 	bl FUN_ov1_020c1660
 	ldr r0, _020C1BE8 ; =0x020A0640
@@ -6778,9 +6778,9 @@ _020C2844:
 	bl _ZN9CUtilGame17prepareNextPkKickEv
 	ldr r0, [r7]
 	mov r1, #1
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldr r0, [r7]
-	bl _ZN9CUtilGame15startMatchClockEv
+	bl _ZN9CUtilGame17updateFieldCameraEv
 	mov r0, r4
 	mov r1, #0x1c
 _020C2898:
@@ -7417,7 +7417,7 @@ _020C3144:
 	bgt _020C3170
 	ldr r0, _020C3194 ; 0x02099EF0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame15startMatchClockEv
+	bl _ZN9CUtilGame17updateFieldCameraEv
 _020C3170:
 	ldr r0, [sp, #4]
 	cmp r0, #0
@@ -7840,9 +7840,9 @@ _020C36D8:
 _020C3738:
 	ldr r0, [r4]
 	mov r1, #1
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldr r0, [r4]
-	bl _ZN9CUtilGame15startMatchClockEv
+	bl _ZN9CUtilGame17updateFieldCameraEv
 	ldr r0, [r4]
 	bl _ZN9CUtilGame16resetMatchEventsEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -8981,7 +8981,7 @@ _020C46D0:
 	ldr r0, _020C4BEC ; 0x02099EF0
 	mov r1, #1
 	ldr r0, [r0]
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	mov r4, r0
 	b _020C4778
 _020C46E8:
@@ -10127,7 +10127,7 @@ FUN_ov1_020c56e0: ; 0x020C56E0
 	beq _020C5774
 	ldr r0, [r6]
 	mov r1, #1
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	mov r1, r0
 	mov r0, r9
 	bl _ZN9BallState13loadSyncStateEP14SBallSyncState
@@ -10147,7 +10147,7 @@ _020C5774:
 	bl FUN_ov1_020cb4a0
 	ldr r0, [r6]
 	mov r1, r8
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	add r1, r4, #0x18
 	mov r2, #0x2c
 	bl MI_CpuCopy8
@@ -12635,7 +12635,7 @@ FUN_ov1_020c7a64: ; 0x020C7A64
 _020C7AFC:
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	ldr r2, _020C7F24 ; =0x0209A2C0
 	mov r1, #1
 	ldr r3, [r2]
@@ -12673,7 +12673,7 @@ _020C7AFC:
 	ldrb r2, [r2, #0x5b]
 	strb r2, [r0, #0x29]
 	ldr r0, [r4]
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	mov r5, r0
 	mov r1, r5
 	add r0, r7, #0x18
@@ -17110,7 +17110,7 @@ FUN_ov1_020cb4a0: ; 0x020CB4A0
 	ldr r0, [r2]
 	mov r5, r1
 	mov r1, #0
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	mov r4, r0
 	ldr r2, [r4]
 	mov r0, r6
@@ -21185,8 +21185,8 @@ _020CEBDC: .word gAudioPlayer
 _020CEBE0: .word gPlayLoader
 _020CEBE4: .word gUtilGame
 _020CEBE8: .word 0x00000CF3
-_020CEBEC: .word gPlayFrameCount
-_020CEBF0: .word gPlayEventCount
+_020CEBEC: .word gFieldScrollX
+_020CEBF0: .word gFieldScrollY
 	arm_func_end FUN_ov1_020cea38
 
 	arm_func_start FUN_ov1_020cebf4
@@ -29605,7 +29605,7 @@ FUN_ov1_020d6324: ; 0x020D6324
 	mov r6, #0
 	ldr r0, [r5]
 	mov r1, r6
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	cmp r0, #0
 	bne _020D6364
 	mov r0, r4
@@ -29690,7 +29690,7 @@ FUN_ov1_020d6450: ; 0x020D6450
 	mov r6, #0
 	ldr r0, [r5]
 	mov r1, r6
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	cmp r0, #0
 	bne _020D6490
 	mov r0, r4
@@ -29853,7 +29853,7 @@ FUN_ov1_020d6694: ; 0x020D6694
 	mov r6, r0
 	ldr r0, [r5]
 	mov r1, #0
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	mov r7, #0
 	ldr r0, _020D6774 ; =0x020AF81C
 	ldr r1, _020D6778 ; =0x00010004
@@ -30182,7 +30182,7 @@ _020D6B5C:
 _020D6B6C:
 	ldr r0, [r8]
 	mov r1, r5
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	ldrsh r0, [r0, #0x1c]
 	cmp r0, #0
 	addlt sp, sp, #0xc
@@ -31369,10 +31369,10 @@ _020D7B94:
 	bl _ZN9CUtilGame18setTacticsUiHiddenEi
 	ldr r0, [r5]
 	mov r1, r6
-	bl _ZN9CUtilGame14setMatchActiveEi
+	bl _ZN9CUtilGame13setCameraLeadEi
 	ldr r0, [r5]
 	mov r1, #2
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 _020D7BF8:
 	mov r0, r4
 	mov r1, #0x47
@@ -36695,8 +36695,8 @@ _020DC3B8:
 	blt _020DC3B8
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020DC3E0: .word gPlayFrameCount
-_020DC3E4: .word gPlayEventCount
+_020DC3E0: .word gFieldScrollX
+_020DC3E4: .word gFieldScrollY
 	arm_func_end FUN_ov1_020dc344
 
 	arm_func_start FUN_ov1_020dc3e8
@@ -38183,8 +38183,8 @@ _020DD8E0:
 	blt _020DD88C
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020DD8F4: .word gPlayFrameCount
-_020DD8F8: .word gPlayEventCount
+_020DD8F4: .word gFieldScrollX
+_020DD8F8: .word gFieldScrollY
 	arm_func_end FUN_ov1_020dd83c
 
 	arm_func_start _Z22NotifyPlayScreenShootAi
@@ -42488,7 +42488,7 @@ FUN_ov1_020e151c: ; 0x020E151C
 	mov r4, #1
 	ldr r0, [r0]
 	mov r1, r4
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	movs r1, r0
 	addeq sp, sp, #0x14
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
@@ -42575,7 +42575,7 @@ FUN_ov1_020e1650: ; 0x020E1650
 	mov r9, #1
 	ldr r0, [r0]
 	mov r1, r9
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	movs r7, r0
 	bne _020E16AC
 	ldr r0, _020E19B4 ; =g3DSpriteCtrl
@@ -43347,7 +43347,7 @@ FUN_ov1_020e216c: ; 0x020E216C
 	bl _ZN9CUtilGame14getBallZoneIdxEv
 	ldr r0, [r4]
 	mov r1, #1
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	movs r7, r0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -43549,8 +43549,8 @@ _020E247C: .word gLogicThink
 _020E2480: .word g3DPlaneCtrl
 _020E2484: .word g3DGameMapObject
 _020E2488: .word gFieldEnvData
-_020E248C: .word gPlayEventCount
-_020E2490: .word gPlayFrameCount
+_020E248C: .word gFieldScrollY
+_020E2490: .word gFieldScrollX
 _020E2494: .word 0x0004CCCD
 	arm_func_end FUN_ov1_020e22c0
 
@@ -45303,7 +45303,7 @@ _Z25PlayBallBounceSoundEffecti: ; 0x020E3CD0
 	mov r6, r0
 	ldr r0, [r1]
 	mov r1, #1
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	movs r4, r0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	ldr r3, [r4]
@@ -45402,7 +45402,7 @@ FUN_ov1_020e3df4: ; 0x020E3DF4
 	mov r6, #1
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	mov r5, r0
 	ldr r0, [r4]
 	bl _ZN9CUtilGame14isEventPlayingEv
@@ -45457,7 +45457,7 @@ FUN_ov1_020e3e9c: ; 0x020E3E9C
 	ldr r0, [r0]
 	mov r1, r5
 	mov r4, r5
-	bl _ZN9CUtilGame18getEventPacketDataEi
+	bl _ZN9CUtilGame20getCurrentReplayBallEi
 	ldrb r0, [r0, #0x24]
 	cmp r0, #0
 	movne r0, r5

@@ -1508,7 +1508,7 @@ BOOL CPlayLoader::trySkipPlayEvent(void)
         return FALSE;
     }
     BOOL canSkip = FALSE;
-    gUtilGame->getEventPacketData(0);
+    gUtilGame->getCurrentReplayBall(0);
     BOOL miniMatch = gUtilGame->isMiniMatchActive();
     if (this->nextSubScene == SCENE_PLAY_ENCOUNT) {
         SCommandInfo *attackerCmd = gLogicThink.getCommandInfo(encount->attackerCmd);

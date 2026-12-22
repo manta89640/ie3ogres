@@ -253,9 +253,9 @@
 .public _Z10IsUserTeami
 .public _Z20FlipFieldCoordinatesPlS_
 .public _Z21IsMatchCameraInvertedv
-.public gPlayFrameCount
-.public gPlayEventCount
-.public _Z20SetMatchCameraTargetii
+.public gFieldScrollX
+.public gFieldScrollY
+.public _Z21GetBallPossessionTeamv
 .public FX_AsinIdx
 .public gMatchFrameTimer
 .public _ZN9CUtilGame20clearPassTargetStateEv

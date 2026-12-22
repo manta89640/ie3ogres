@@ -37,7 +37,7 @@ void _ZN18CSceneScriptThread27evaluateExpressionArgumentsEP12SScriptEventP15UScr
 void _ZN4Unit12isGoalkeeperEv(void);
 void _ZN4Unit9isOnFieldEv(void);
 void _ZN9CUtilGame16updateFieldUnitsEii(void);
-void _ZN9CUtilGame18getEventPacketDataEi(void);
+void _ZN9CUtilGame20getCurrentReplayBallEi(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
 void _ZN9CUtilGame23getCurrentEncountRecordEv(void);
@@ -591,11 +591,11 @@ BOOL CSceneScriptThread::scriptGetEventUnitTeamNo(SScriptEvent *event, s32 *resu
     event->state++;
     event->complete = 1;
     s32 unitNo = argv[0].i;
-    u8 *packet = gUtilGame->getEventPacketData(0);
-    Unit *unit = GetUnit(*(s16 *)(packet + 0x1c));
-    int ground = packet[0x25];
+    const SBallSyncState *packet = gUtilGame->getCurrentReplayBall(FALSE);
+    Unit *unit = GetUnit(packet->ownerUnitIdx);
+    int ground = packet->groundFlag;
     int unitIdx;
-    if (gUtilGame->isBallBounceableGround(ground) || ((ground == 0 || ground == 15) && unit != NULL && unit->isGoalkeeper() && gUtilGame->isBallBounceableGround(packet[0x26]))) {
+    if (gUtilGame->isBallBounceableGround(ground) || ((ground == 0 || ground == 15) && unit != NULL && unit->isGoalkeeper() && gUtilGame->isBallBounceableGround(packet->bounceFlag))) {
         unitIdx = gUtilGame->getCurrentShootRecord()->shooterIdx;
     } else {
         unitIdx = gUtilGame->getCurrentEncountRecord()->attackerIds[0];
@@ -641,7 +641,7 @@ asm BOOL CSceneScriptThread::scriptGetEventUnitTeamNo(SScriptEvent *event, s32 *
     ldr r0, [r6]
     mov r1, r7
     ldr r4, [sp]
-    bl _ZN9CUtilGame18getEventPacketDataEi
+    bl _ZN9CUtilGame20getCurrentReplayBallEi
     mov r7, r0
     ldrsh r0, [r7, #0x1c]
     bl _Z7GetUniti

@@ -80,8 +80,8 @@ BOOL CSceneScriptThread::scriptStartTacticsEvent(SScriptEvent *event, s32 *resul
     gUtilGame->setMatchEventMode(20);
     gUtilGame->setMatchPlayState(6);
     if (gLogicThink.getTacticsCmdInfo(tacticsId)->tacticsType == 1) {
-        gUtilGame->setMatchActive(TRUE);
-        gUtilGame->setMatchHudActive(2);
+        gUtilGame->setCameraLead(1);
+        gUtilGame->setCameraFollowMode(2);
         gUtilGame->setTacticsUiHidden(TRUE);
         this->direction->setMatchSceneFlag(FALSE);
     }

@@ -26,8 +26,8 @@
 .public _fadd
 .public _fsub
 .public _ffix
-.public gPlayFrameCount
-.public gPlayEventCount
+.public gFieldScrollX
+.public gFieldScrollY
 .public FX_Div
 .public _s32_div_f
 .public gWorldScale

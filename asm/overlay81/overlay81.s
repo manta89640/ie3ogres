@@ -1155,8 +1155,8 @@ _0211AEA8: .word unk_0209A3E0
 _0211AEAC: .word gGameData
 _0211AEB0: .word gAudioPlayer
 _0211AEB4: .word 0x00000CF3
-_0211AEB8: .word gPlayFrameCount
-_0211AEBC: .word gPlayEventCount
+_0211AEB8: .word gFieldScrollX
+_0211AEBC: .word gFieldScrollY
 _0211AEC0: .word gUtilGame
 	arm_func_end FUN_ov81_0211ad98
 
@@ -1226,7 +1226,7 @@ _0211AF90:
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211AFAC:
-	bl _Z20SetMatchCameraTargetii
+	bl _Z21GetBallPossessionTeamv
 	bl _Z10IsUserTeami
 	cmp r0, #0
 	addeq sp, sp, #8
@@ -3236,7 +3236,7 @@ _0211CC24: .word gShootBlockZones
 FUN_ov81_0211cc28: ; 0x0211CC28
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl _Z20SetMatchCameraTargetii
+	bl _Z21GetBallPossessionTeamv
 	mov r4, r0
 	bl _Z10IsUserTeami
 	cmp r0, #0
@@ -3497,7 +3497,7 @@ FUN_ov81_0211ced0: ; 0x0211CED0
 	ldr r0, _0211CFDC ; 0x02099EF0
 	mov r1, r5
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchHudActiveEi
+	bl _ZN9CUtilGame19setCameraFollowModeEi
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211CFD8: .word gBgMenuManager
 _0211CFDC: .word gUtilGame
