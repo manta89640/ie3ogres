@@ -194,6 +194,8 @@ class CShootBlockZones {
 public:
     void clearAll(void);
     void clearZone(int index);
+    void setZoneActive(int zone, BOOL active);
+    void buildZone(int zone, fx32 fromX, fx32 fromZ, fx32 toX, fx32 toZ, int angle);
     void setEnabled(BOOL enabled);
     BOOL isEnabled(void);
 };
@@ -490,7 +492,7 @@ public:
     fx32 getTeamShootLineNearY(int teamIdx);
     fx32 getTeamShootLineFarY(int teamIdx);
     void setShootChainBonus(s16 val);
-    void updateShootChainSequence(void);
+    void configureShotZone(Unit *unit, fx32 fromX, fx32 fromZ, fx32 toX, fx32 toZ, int zone);
     void addAntiShootCmdUseCount(void);
     void advanceShootMeter(int delta);
     BOOL isShootMeterFull(void);

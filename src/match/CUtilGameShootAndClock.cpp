@@ -29,14 +29,13 @@ struct SFieldShootLines {
 };
 
 extern SFieldShootLines gFieldEnvShootLines;
-extern u8 gFieldEnvShootParamA[];
-extern u8 gGoalAreaBounds[];
-extern u8 gShootChainStrA[];
-extern u8 gShootChainStrB[];
-extern u8 gShootChainStrC[];
-extern u8 gShootChainStrD[];
-extern u8 gShootChainStrE[];
-extern u8 gShootChainStrF[];
+extern FieldRect gGoalBounds[2];
+extern const char gShotBlockZoneMaxAngleKey[];
+extern const char gShotBlockZoneMinAngleKey[];
+extern const char gShotBlockZoneBonusPercentKey[];
+extern const char gShotChainZoneMaxAngleKey[];
+extern const char gShotChainZoneMinAngleKey[];
+extern const char gShotChainZoneBonusPercentKey[];
 extern u8 gSpecialRuleCtxA[];
 extern u8 gSpecialRuleCtxB[];
 
@@ -55,12 +54,8 @@ void _Z21IsMatchCameraInvertedv(void);
 void _Z21NotifyPlayScreenEventi(void);
 void _Z22CheckMatchSpecialRuleAPv(void);
 void _Z22CheckMatchSpecialRuleBPvi(void);
-void _Z22NotifyPlayScreenShootAi(void);
-void _Z22NotifyPlayScreenShootBi(void);
-void _ZN16CShootBlockZones10setEnabledEi(void);
 void _Z26SetPlayScreenFieldOverlayCi(void);
 void _Z7GetUniti(void);
-void _ZN11CLogicThink12isMiniBattleEv(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
 void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
 void _ZN11CLogicThink21getSpecialMatchRuleIdEv(void);
@@ -74,7 +69,6 @@ void _ZN4Unit12setDirectionEhi(void);
 void _ZN4Unit13addFieldFlagsEt(void);
 void _ZN4Unit14isActionLockedEv(void);
 void _ZN4Unit6canActEv(void);
-void _ZN7CConfig8getParamEPKc(void);
 void _ZN9CUtilGame12getGoalLineYEil(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame14resetMatchSlotEv(void);
@@ -96,7 +90,7 @@ void _ZN9CUtilGame19onMatchClockStartedEv(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll(void);
 void _ZN9CUtilGame24getAntiShootRecordBeforeEi(void);
-void _ZN9CUtilGame24updateShootChainSequenceEv(void);
+void _ZN9CUtilGame17configureShotZoneEP4Unitlllli(void);
 void _ZN9CUtilGame25getCurrentAntiShootRecordEv(void);
 void _ZN9CUtilGame26selectCpuAntiShootDecisionEP4Unit(void);
 void _fadd(void);
@@ -1239,192 +1233,80 @@ void CUtilGame::setShootChainBonus(s16 val)
     this->matchTimer398 = val;
 }
 
-#ifdef NONMATCHING
-void CUtilGame::updateShootChainSequence(void)
+void CUtilGame::configureShotZone(Unit *unit, fx32 fromX, fx32 fromZ, fx32 toX, fx32 toZ, int zone)
 {
-
+    if (fromX == FX32_MIN && fromZ == FX32_MIN) {
+        return;
+    }
+    if (toX == FX32_MIN && toZ == FX32_MIN) {
+        return;
+    }
+    int maxAngle;
+    int minAngle;
+    int bonusPercent;
+    switch (zone) {
+    case 0:
+        maxAngle = gConfig.getParam(gShotBlockZoneMaxAngleKey);
+        minAngle = gConfig.getParam(gShotBlockZoneMinAngleKey);
+        bonusPercent = gConfig.getParam(gShotBlockZoneBonusPercentKey);
+        break;
+    case 1:
+        maxAngle = gConfig.getParam(gShotChainZoneMaxAngleKey);
+        minAngle = gConfig.getParam(gShotChainZoneMinAngleKey);
+        bonusPercent = gConfig.getParam(gShotChainZoneBonusPercentKey);
+        break;
+    default:
+        maxAngle = 30;
+        minAngle = 1;
+        bonusPercent = 50;
+        break;
+    }
+    FieldRect goal = gGoalBounds[GetUnitPitchSide(unit)];
+    int distance = (goal.maxZ >> FX32_SHIFT) - (gBall.pos.y >> FX32_SHIFT);
+    if (distance < 0) {
+        distance = -distance;
+    }
+    FieldRect home = gGoalBounds[1];
+    FieldRect away = gGoalBounds[0];
+    int length = (home.maxZ >> FX32_SHIFT) - (away.maxZ >> FX32_SHIFT);
+    if (length < 0) {
+        length = -length;
+    }
+    int angle = minAngle + (maxAngle - minAngle) * (length - distance) / length;
+    BOOL longShot = isUnitInLongShootRange(unit, unit->getFieldX(), unit->getFieldZ()) ? TRUE : FALSE;
+    if (longShot == TRUE) {
+        angle += angle * bonusPercent / 100;
+    }
+    if (angle < 1) {
+        angle = 1;
+    } else if (angle > 90) {
+        angle = 90;
+    }
+    gShootBlockZones->setEnabled(TRUE);
+    gShootBlockZones->buildZone(zone, fromX, fromZ, toX, toZ, angle);
+    BOOL active = FALSE;
+    if (!gLogicThink.isMiniBattle()) {
+        SCommandInfo *command = gLogicThink.getCommandInfo(getCurrentShootRecord()->shooterCmd);
+        if (command == NULL || command->category != 7) {
+            if (GetUnitPitchSide(unit) == 0) {
+                if (fromZ >= gFieldEnvData.fieldOrigin[1]) {
+                    active = TRUE;
+                }
+            } else if (fromZ <= gFieldEnvData.fieldOrigin[1]) {
+                active = TRUE;
+            }
+        }
+    }
+    int side = GetUnitPitchSide(unit);
+    if (side == 0) {
+        if (zone == 0) {
+            active = TRUE;
+        }
+    } else if (side == 1 && zone == 1) {
+        active = TRUE;
+    }
+    gShootBlockZones->setZoneActive(zone, active);
 }
-#else
-asm void CUtilGame::updateShootChainSequence(void)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x40
-    mov r8, r2
-    str r0, [sp, #0xc]
-    mov r9, r1
-    mov r7, r3
-    cmp r8, #0x80000000
-    ldr r6, [sp, #0x70]
-    bne f52_L0
-    cmp r7, #0x80000000
-    addeq sp, sp, #0x40
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-f52_L0:
-    ldr r0, [sp, #0x68]
-    cmp r0, #0x80000000
-    bne f52_L1
-    ldr r0, [sp, #0x6c]
-    cmp r0, #0x80000000
-    addeq sp, sp, #0x40
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-f52_L1:
-    cmp r6, #0
-    beq f52_L2
-    cmp r6, #1
-    beq f52_L4
-    b f52_L5
-f52_L2:
-    ldr r5, =gConfig
-    ldr r1, =gShootChainStrA
-    mov r0, r5
-    bl _ZN7CConfig8getParamEPKc
-    mov r11, r0
-    ldr r1, =gShootChainStrB
-    mov r0, r5
-    bl _ZN7CConfig8getParamEPKc
-    mov r4, r0
-    ldr r1, =gShootChainStrC
-f52_L3:
-    mov r0, r5
-    bl _ZN7CConfig8getParamEPKc
-    mov r5, r0
-    b f52_L6
-f52_L4:
-    ldr r5, =gConfig
-    ldr r1, =gShootChainStrD
-    mov r0, r5
-    bl _ZN7CConfig8getParamEPKc
-    mov r11, r0
-    ldr r1, =gShootChainStrE
-    mov r0, r5
-    bl _ZN7CConfig8getParamEPKc
-    mov r4, r0
-    ldr r1, =gShootChainStrF
-    b f52_L3
-f52_L5:
-    mov r11, #0x1e
-    mov r4, #1
-    mov r5, #0x32
-f52_L6:
-    mov r0, r9
-    bl _Z16GetUnitPitchSideP4Unit
-    ldr r2, =gGoalAreaBounds
-    ldr r1, =gBall
-    add r2, r2, r0, lsl #4
-    ldr r0, [r1, #4]
-    add r10, sp, #0x30
-    mov r12, r0, asr #0xc
-    ldmia r2, {r0, r1, r2, r3}
-    stmia r10, {r0, r1, r2, r3}
-    ldr r0, [sp, #0x3c]
-    rsbs r10, r12, r0, asr #12
-    ldr r0, =gFieldEnvShootParamA
-    add r12, sp, #0x20
-    ldmia r0, {r0, r1, r2, r3}
-    stmia r12, {r0, r1, r2, r3}
-    ldr r0, =gGoalAreaBounds
-    add r12, sp, #0x10
-    ldmia r0, {r0, r1, r2, r3}
-    stmia r12, {r0, r1, r2, r3}
-    ldr r0, [sp, #0x1c]
-    ldr lr, [sp, #0x2c]
-    mov r0, r0, asr #0xc
-    rsbmi r10, r10, #0
-    rsbs r1, r0, lr, asr #12
-    rsbmi r1, r1, #0
-    sub r2, r11, r4
-    sub r0, r1, r10
-    mul r0, r2, r0
-    bl _s32_div_f
-    ldr r1, [r9, #0x84]
-    add r4, r4, r0
-    ldmia r1, {r2, r3}
-    ldr r0, [sp, #0xc]
-    mov r1, r9
-    bl _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll
-    cmp r0, #0
-    movne r0, #1
-    moveq r0, #0
-    cmp r0, #1
-    bne f52_L7
-    mul r1, r4, r5
-    ldr r2, =0x51EB851F
-    mov r0, r1, lsr #0x1f
-    smull r1, r3, r2, r1
-    add r3, r0, r3, asr #5
-    add r4, r4, r3
-f52_L7:
-    cmp r4, #1
-    movlt r4, #1
-    blt f52_L8
-    cmp r4, #0x5a
-    movgt r4, #0x5a
-f52_L8:
-    ldr r5, =gShootBlockZones
-    mov r1, #1
-    ldr r0, [r5]
-    bl _ZN16CShootBlockZones10setEnabledEi
-    ldr r1, [sp, #0x68]
-    ldr r0, [sp, #0x6c]
-    str r1, [sp]
-    stmib sp, {r0, r4}
-    ldr r0, [r5]
-    mov r1, r6
-    mov r2, r8
-    mov r3, r7
-    bl _Z22NotifyPlayScreenShootBi
-    ldr r5, =gLogicThink
-    mov r4, #0
-    mov r0, r5
-    bl _ZN11CLogicThink12isMiniBattleEv
-    cmp r0, #0
-    bne f52_L11
-    ldr r0, [sp, #0xc]
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    ldrsh r1, [r0, #8]
-    mov r0, r5
-    bl _ZN11CLogicThink14getCommandInfoEi
-    cmp r0, #0
-    beq f52_L9
-    ldrb r0, [r0]
-    cmp r0, #7
-    beq f52_L11
-f52_L9:
-    mov r0, r9
-    bl _Z16GetUnitPitchSideP4Unit
-    cmp r0, #0
-    bne f52_L10
-    ldr r0, =gFieldEnvData
-    ldr r0, [r0, #0xd8]
-    cmp r7, r0
-    movge r4, #1
-    b f52_L11
-f52_L10:
-    ldr r0, =gFieldEnvData
-    ldr r0, [r0, #0xd8]
-    cmp r7, r0
-    movle r4, #1
-f52_L11:
-    mov r0, r9
-    bl _Z16GetUnitPitchSideP4Unit
-    cmp r0, #0
-    bne f52_L12
-    cmp r6, #0
-    b f52_L13
-f52_L12:
-    cmp r0, #1
-    cmpeq r6, #1
-f52_L13:
-    ldr r0, =gShootBlockZones
-    moveq r4, #1
-    ldr r0, [r0]
-    mov r1, r6
-    mov r2, r4
-    bl _Z22NotifyPlayScreenShootAi
-    add sp, sp, #0x40
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::onShootGoalEvent(Unit *unit)
@@ -1494,7 +1376,7 @@ asm void CUtilGame::onShootGoalEvent(Unit *unit)
     ldr r4, [sp, #0x44]
     sub r4, r4, #0x80000001
     str r4, [sp, #0x38]
-    bl _ZN9CUtilGame24updateShootChainSequenceEv
+    bl _ZN9CUtilGame17configureShotZoneEP4Unitlllli
     ldr r0, [sp, #0x88]
     ldr r1, [sp, #0x14]
     str r0, [sp]
@@ -1505,7 +1387,7 @@ asm void CUtilGame::onShootGoalEvent(Unit *unit)
     str r0, [sp, #8]
     ldr r3, [sp, #0x1c]
     mov r0, r10
-    bl _ZN9CUtilGame24updateShootChainSequenceEv
+    bl _ZN9CUtilGame17configureShotZoneEP4Unitlllli
     ldr r0, [sp, #0x44]
     b f53_L21
 f53_L0:

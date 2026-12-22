@@ -11090,7 +11090,7 @@ _020C64A4:
 	ldr r3, [r7, #0x84]
 	ldr r0, [r9]
 	ldmia r3, {r2, r3}
-	bl _Z22NotifyPlayScreenShootBi
+	bl _ZN16CShootBlockZones9buildZoneEilllli
 	str r4, [sp]
 	ldr r2, _020C65A0 ; =0x0000191F
 	cmp r5, #1
@@ -11103,13 +11103,13 @@ _020C64A4:
 	ldr r0, [r9]
 	mov r1, r8
 	mov r2, r5
-	bl _Z22NotifyPlayScreenShootAi
+	bl _ZN16CShootBlockZones13setZoneActiveEii
 	cmp r8, #1
 	movne r5, r4
 	ldr r0, [r9]
 	mov r1, r5
 	mov r2, #1
-	bl _Z22NotifyPlayScreenShootAi
+	bl _ZN16CShootBlockZones13setZoneActiveEii
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _020C6540:
@@ -21540,7 +21540,7 @@ _020CF0E4: .word gBall
 _020CF0E8: .word gUtilGame
 _020CF0EC: .word gAudioPlayer
 _020CF0F0: .word gGameData
-_020CF0F4: .word gGoalAreaBounds
+_020CF0F4: .word gGoalBounds
 	arm_func_end FUN_ov1_020ceea0
 
 	arm_func_start FUN_ov1_020cf0f8
@@ -38187,8 +38187,8 @@ _020DD8F4: .word gFieldScrollX
 _020DD8F8: .word gFieldScrollY
 	arm_func_end FUN_ov1_020dd83c
 
-	arm_func_start _Z22NotifyPlayScreenShootAi
-_Z22NotifyPlayScreenShootAi: ; 0x020DD8FC
+	arm_func_start _ZN16CShootBlockZones13setZoneActiveEii
+_ZN16CShootBlockZones13setZoneActiveEii: ; 0x020DD8FC
 	cmp r2, #0
 	mov r2, #0x114
 	mla r0, r1, r2, r0
@@ -38196,10 +38196,10 @@ _Z22NotifyPlayScreenShootAi: ; 0x020DD8FC
 	moveq r3, #0
 	strb r3, [r0, #0x110]
 	bx lr
-	arm_func_end _Z22NotifyPlayScreenShootAi
+	arm_func_end _ZN16CShootBlockZones13setZoneActiveEii
 
-	arm_func_start _Z22NotifyPlayScreenShootBi
-_Z22NotifyPlayScreenShootBi: ; 0x020DD918
+	arm_func_start _ZN16CShootBlockZones9buildZoneEilllli
+_ZN16CShootBlockZones9buildZoneEilllli: ; 0x020DD918
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x8c
 	mov r9, r2
@@ -38772,7 +38772,7 @@ _020DE18C:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020DE1A4: .word 0xB60B60B7
 _020DE1A8: .word FX_SinCosTable_
-	arm_func_end _Z22NotifyPlayScreenShootBi
+	arm_func_end _ZN16CShootBlockZones9buildZoneEilllli
 
 	arm_func_start _ZN14C3DFieldSprite15playShootEffectEP4Uniti
 _ZN14C3DFieldSprite15playShootEffectEP4Uniti: ; 0x020DE1AC

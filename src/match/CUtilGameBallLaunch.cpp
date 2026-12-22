@@ -103,7 +103,7 @@ void _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit(void);
 void _ZN9CUtilGame25isBallDribbleOrPassGroundEi(void);
 void _ZN9CUtilGame25triggerShootChainCutsceneEiiiii(void);
 void _ZN9CUtilGame26calcPassLaunchSpeedAndElevElliPlPti(void);
-extern u8 gGoalAreaBounds[];
+extern FieldRect gGoalBounds[2];
 extern u8 gPassArcTableA[];
 extern u8 gPassArcTableB[];
 }
@@ -346,7 +346,7 @@ asm void CUtilGame::launchPassBall(void)
     mov r8, r0
     mov r0, r7
     bl _ZN9CUtilGame16getHomePassRangeEv
-    ldr r1, =gGoalAreaBounds
+    ldr r1, =gGoalBounds
     ldr r3, =FX_SinCosTable_
     ldr r2, [r1, #8]
     ldr r1, [r1]
@@ -1402,7 +1402,7 @@ p8_L10:
     mov r2, r2, lsl #0x10
     str r0, [sp, #0x38]
     str r0, [sp, #0x40]
-    ldr r0, =gGoalAreaBounds
+    ldr r0, =gGoalBounds
     mov r2, r2, lsr #0x10
     ldr r1, [r0, #8]
     ldr r0, [r0]
@@ -1430,10 +1430,10 @@ p8_L10:
     ldr r0, [r0, #0xd4]
     ldr r8, [sp, #0x18]
     cmp r9, r0
-    ldrlt r0, =gGoalAreaBounds
+    ldrlt r0, =gGoalBounds
     ldrlt r0, [r0]
     sublt r9, r0, #0x4000
-    ldrge r0, =gGoalAreaBounds
+    ldrge r0, =gGoalBounds
     ldrge r0, [r0, #8]
     addge r9, r0, #0x4000
     ldr r0, [sp, #0x18]
@@ -2078,7 +2078,7 @@ p11_L1:
     str r0, [sp, #0x1c]
     mov r0, r9
     bl _Z20GetOpponentPitchSideP4Unit
-    ldr r2, =gGoalAreaBounds
+    ldr r2, =gGoalBounds
     add r1, r10, #0x18
     add r0, r2, r0, lsl #4
     bl _Z17FieldRectContainsPK9FieldRectPK8FieldPos

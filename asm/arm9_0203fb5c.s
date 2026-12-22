@@ -449,7 +449,7 @@ _Z17GetTeamGoalBoundsi: ; 0x02040170
 	ldr r1, _02040184 ; =0x0209A80C
 	add r0, r1, r0, lsl #4
 	ldmfd sp!, {r3, pc}
-_02040184: .word gGoalAreaBounds
+_02040184: .word gGoalBounds
 	arm_func_end _Z17GetTeamGoalBoundsi
 
 	arm_func_start _Z14GetPenaltyAreai

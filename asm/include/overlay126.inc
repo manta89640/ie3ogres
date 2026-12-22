@@ -58,7 +58,7 @@
 .public _ZN6Random5RandBEm
 .public _ZN9CUtilGame18updateBallSpinRateEv
 .public _ZN9CUtilGame17calcFieldDistanceEPvS0_
-.public gGoalAreaBounds
+.public gGoalBounds
 .public _Z16AngleToDirectiont
 .public _Z17GetTeamGoalBoundsi
 .public _ZN9CUtilGame16getGoalNetDepthYEil

@@ -257,7 +257,7 @@ void _ZN9CUtilGame24shouldClearUnderPressureEP4Unit(void);
 void _ZN9CUtilGame24getAntiShootRecordBeforeEi(void);
 void _ZN9CUtilGame24isPkKeeperGuaranteedSaveEi(void);
 void _ZN9CUtilGame24isPosThreatenedByOppUnitEP8FieldPosP4Unitll(void);
-void _ZN9CUtilGame24updateShootChainSequenceEv(void);
+void _ZN9CUtilGame17configureShotZoneEP4Unitlllli(void);
 void _ZN9CUtilGame25assignTeamDefenseMarkingsEv(void);
 void _ZN9CUtilGame25calcKeeperInterceptTargetEP4UnitP8FieldPosS2_(void);
 void _ZN9CUtilGame25comparePassCandidateScoreEiPKvS1_P8FieldPos(void);
@@ -660,7 +660,7 @@ extern "C" asm void _ZN9CUtilGame20updateHomeEventQueueEv(void)
     stmib sp, {r0, r4}
     ldr r1, [sp, #0x20]
     mov r0, r10
-    bl _ZN9CUtilGame24updateShootChainSequenceEv
+    bl _ZN9CUtilGame17configureShotZoneEP4Unitlllli
     mov r0, #8
     mov r0, r0, lsl #5
     orr r0, r0, #0x1f
@@ -969,7 +969,7 @@ extern "C" asm void _ZN9CUtilGame20updateAwayEventQueueEv(void)
     ldr r1, [sp, #0x24]
     str r1, [sp, #8]
     ldr r1, [sp, #0x20]
-    bl _ZN9CUtilGame24updateShootChainSequenceEv
+    bl _ZN9CUtilGame17configureShotZoneEP4Unitlllli
     mov r0, #8
     mov r0, r0, lsl #5
     orr r0, r0, #0x1f

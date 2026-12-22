@@ -7,7 +7,7 @@
 .public _Z14GetUnitTeamIdxP4Unit
 .public gGoalAreaHome
 .public gGoalAreaAway
-.public gGoalAreaBounds
+.public gGoalBounds
 .public unk_0209A85C
 .public gFieldAreaRects
 .public unk_0209A884

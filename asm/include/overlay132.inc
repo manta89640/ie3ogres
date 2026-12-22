@@ -226,10 +226,10 @@
 .public gFieldEnvGoalZ
 .public gFieldEnvShootLines
 .public _ZN16CShootBlockZones10setEnabledEi
-.public _Z22NotifyPlayScreenShootBi
-.public _Z22NotifyPlayScreenShootAi
-.public gGoalAreaBounds
-.public gFieldEnvShootParamA
+.public _ZN16CShootBlockZones9buildZoneEilllli
+.public _ZN16CShootBlockZones13setZoneActiveEii
+.public gGoalBounds
+.public gHomeGoalBounds
 .public _ZN9CUtilGame24getAntiShootRecordBeforeEi
 .public _ZN4Unit12isGoalkeeperEv
 .public _ZN4Unit6canActEv

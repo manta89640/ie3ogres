@@ -528,11 +528,11 @@ unk_0209A7F4:
 	.global gFieldBounds
 gFieldBounds:
 	.space 0x10
-	.global gGoalAreaBounds
-gGoalAreaBounds:
+	.global gGoalBounds
+gGoalBounds:
 	.space 0x10
-	.global gFieldEnvShootParamA
-gFieldEnvShootParamA:
+	.global gHomeGoalBounds
+gHomeGoalBounds:
 	.space 0x04
 	.global gFieldEnvShootLines
 gFieldEnvShootLines:

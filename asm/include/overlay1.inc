@@ -438,7 +438,7 @@
 .public _ZN9CUtilGame17setUnitOffensePosEill
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public _ZN9CUtilGame24focusCameraOnTacticsTeamEi
-.public gGoalAreaBounds
+.public gGoalBounds
 .public _ZN9CUtilGame19canSelectBallTargetEP9BallStatejll
 .public _ZN9CUtilGame15launchShootBallElliiiii
 .public _ZN9CUtilGame19restartFieldPlayersEv
