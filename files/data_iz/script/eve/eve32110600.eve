@@ -186,7 +186,7 @@ function 11, 0x200A, 8 {
 }
 function 12, 0x200B, 9 {
     set &G56, or(G56, 256)
-    op_4047 2, L9
+    load_script_slot 2, L9
 }
 function 13, 0x200C, 10 {
     timeline 0 {
@@ -257,7 +257,7 @@ function 19, 0x2012 {
         }
     }
     op_3070 "■イベント終了_NOFADEIN"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 20, 0x2013 {
     timeline 0 {
@@ -279,7 +279,7 @@ function 20, 0x2013 {
     fade_in 2 &
     fade_in 1 &
     op_3070 "■イベント終了"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 21, 0x2014 {
     op_4055 20, G6
@@ -1096,7 +1096,7 @@ guard and(G51, 32768), eq(G10, 1) {
         show_message @"かーっかっかァ！　まだオレたちに\n{刃向|はむ}かうってのかァ？", "" &
     }
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         open_unit_message 1, 1879, 0, 1, 557
         show_message @"ハハッ！　{天空|てんくう}と{魔界|まかい}！\n２つの{力|ちから}が{合|あ}わさった\nオレたちは{無敵|むてき}ィ！", "", "", "", "", ""
         open_unit_message 1, 1880, 12, 1, 557

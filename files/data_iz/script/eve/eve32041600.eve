@@ -186,7 +186,7 @@ function 11, 0x200A, 8 {
 }
 function 12, 0x200B, 9 {
     set &G56, or(G56, 256)
-    op_4047 2, L9
+    load_script_slot 2, L9
 }
 function 13, 0x200C, 10 {
     timeline 0 {
@@ -257,7 +257,7 @@ function 19, 0x2012 {
         }
     }
     op_3070 "■イベント終了_NOFADEIN"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 20, 0x2013 {
     timeline 0 {
@@ -279,7 +279,7 @@ function 20, 0x2013 {
     fade_in 2 &
     fade_in 1 &
     op_3070 "■イベント終了"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 21, 0x2014 {
     op_4055 20, G6
@@ -903,7 +903,7 @@ guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
     open_unit_message 1, 15, 2, 2
     show_message @"{円堂|えんどう}くん　{準備|じゅんび}はできた？", "", "" &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         open_unit_message 1, 15, 2, 1
         show_message @"ついに　{決勝戦|けっしょうせん}が{始|はじ}まるね。\nでも　みんななら{勝|か}てるよ！\nがんばって！", "", "", ""
         close_message

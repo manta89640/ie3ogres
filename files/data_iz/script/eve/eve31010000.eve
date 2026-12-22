@@ -207,7 +207,7 @@ function 14, 0x200D, 12 {
 }
 function 15, 0x200E, 13 {
     set &G56, or(G56, 256)
-    op_4047 2, L13
+    load_script_slot 2, L13
 }
 function 16, 0x200F, 14 {
     timeline 0 {
@@ -278,7 +278,7 @@ function 22, 0x2015 {
         }
     }
     op_3070 "■イベント終了_NOFADEIN"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 23, 0x2016 {
     timeline 0 {
@@ -300,7 +300,7 @@ function 23, 0x2016 {
     fade_in 2 &
     fade_in 1 &
     op_3070 "■イベント終了"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 24, 0x2017 {
     op_4055 20, G6
@@ -1584,7 +1584,7 @@ guard streq(op_4027(), "globalmap") {
         if not(or(or(eq(mod(op_4053(), 21), 18), eq(mod(op_4053(), 21), 20)), eq(op_202a(G25), op_202a(L48)))) {
             op_3070 "■GlobalmapMove"
             set &G56, or(G56, 2048)
-            op_4047 2, 35010200
+            load_script_slot 2, 35010200
         }
         else 2 {
             op_3070 "■Globalmap2 ■Get_RPG_PLACE_ENTER_NO = %d ■sCmd_Get_PLACE_NO = %d", op_4053(), op_2029(op_4053())
@@ -1684,7 +1684,7 @@ guard not(streq(op_4027(), "mr99i03")), le(21850, G5) {
     open_message_window 5, 1, 0, 0, 0, 0
     show_message @"どこへ{行|い}きますか？", "" &
     show_picture_choice 0, 3
-    switch op_409c() {
+    switch choice_index() {
         case 2, 0
         timeline 0 {
             at_frame 0 {
@@ -1729,7 +1729,7 @@ guard not(streq(op_4027(), "mr99i03")), lt(G5, 21850) {
     open_message_window 5, 1, 0, 0, 0, 0
     show_message @"{全体|ぜんたい}マップに　{移動|いどう}しますか？", "", "" &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         timeline 0 {
             at_frame 0 {
                 close_message

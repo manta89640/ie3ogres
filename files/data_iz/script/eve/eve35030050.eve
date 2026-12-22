@@ -17,7 +17,7 @@ function 1, 0x2000 {
     open_message_window 5, 1, 0, 0, 0, 0
     show_message @"%dポイントかかります。\nよろしいでしょうか？", F1 &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         if lt(op_408c(), F1) {
             set_text_speed 4
             open_message_window 5, 1, 0, 0, 0, 0

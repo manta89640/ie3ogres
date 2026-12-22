@@ -231,7 +231,7 @@ guard streq(op_4027(), "mr25b01") {
 function 25, 0x1014
 guard eq(op_4015(), G15), eq(op_405f(), 5), not(and(G58, 4)) {
     op_200e
-    if op_4020() {
+    if first_choice_selected() {
         if or(eq(op_40bd(op_4045(0)), 2), eq(op_40bd(op_4045(1)), 2), eq(op_40bd(op_4045(2)), 2), eq(op_40bd(op_4045(3)), 2), eq(op_40bd(op_4045(4)), 2)) {
             op_2010
             op_200d
@@ -249,7 +249,7 @@ guard eq(op_4015(), G15), eq(op_405f(), 5), not(and(G58, 4)) {
 function 26, 0x1014
 guard eq(op_4015(), G15), eq(op_405f(), 5), and(G58, 4) {
     op_2012
-    if op_4020() {
+    if first_choice_selected() {
         if or(eq(op_40bd(op_4045(0)), 2), eq(op_40bd(op_4045(1)), 2), eq(op_40bd(op_4045(2)), 2), eq(op_40bd(op_4045(3)), 2), eq(op_40bd(op_4045(4)), 2)) {
             op_2010
             op_200d

@@ -207,7 +207,7 @@ function 14, 0x200D, 12 {
 }
 function 15, 0x200E, 13 {
     set &G56, or(G56, 256)
-    op_4047 2, L13
+    load_script_slot 2, L13
 }
 function 16, 0x200F, 14 {
     timeline 0 {
@@ -278,7 +278,7 @@ function 22, 0x2015 {
         }
     }
     op_3070 "■イベント終了_NOFADEIN"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 23, 0x2016 {
     timeline 0 {
@@ -300,7 +300,7 @@ function 23, 0x2016 {
     fade_in 2 &
     fade_in 1 &
     op_3070 "■イベント終了"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 24, 0x2017 {
     op_4055 20, G6
@@ -813,7 +813,7 @@ function 53, 0x1023 {
     open_unit_message 1, 1810, 5, 2
     show_message @"え…　マモルくん\nいっしょに{行|い}ってくれるの？", "" &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         open_unit_message 1, 1810, 2, 1
         show_message @"ありがとう。\n{本当|ほんとう}は　こんなに{人|ひと}が{多|おお}いところを\n{１人|ひとり}で{歩|ある}くのは{不安|ふあん}だったの。", "", "", "", "", "", ""
         open_unit_message 1, 1810, 2, 1

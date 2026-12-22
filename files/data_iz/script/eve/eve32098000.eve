@@ -202,7 +202,7 @@ function 13, 0x200C, 10 {
 }
 function 14, 0x200D, 11 {
     set &G56, or(G56, 256)
-    op_4047 2, L11
+    load_script_slot 2, L11
 }
 function 15, 0x200E, 12 {
     timeline 0 {
@@ -273,7 +273,7 @@ function 21, 0x2014 {
         }
     }
     op_3070 "■イベント終了_NOFADEIN"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 22, 0x2015 {
     timeline 0 {
@@ -295,7 +295,7 @@ function 22, 0x2015 {
     fade_in 2 &
     fade_in 1 &
     op_3070 "■イベント終了"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 23, 0x2016 {
     op_4055 20, G6

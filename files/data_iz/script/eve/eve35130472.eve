@@ -186,7 +186,7 @@ function 11, 0x200A, 8 {
 }
 function 12, 0x200B, 9 {
     set &G56, or(G56, 256)
-    op_4047 2, L9
+    load_script_slot 2, L9
 }
 function 13, 0x200C, 10 {
     timeline 0 {
@@ -257,7 +257,7 @@ function 19, 0x2012 {
         }
     }
     op_3070 "■イベント終了_NOFADEIN"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 20, 0x2013 {
     timeline 0 {
@@ -279,7 +279,7 @@ function 20, 0x2013 {
     fade_in 2 &
     fade_in 1 &
     op_3070 "■イベント終了"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 21, 0x2014 {
     op_4055 20, G6
@@ -1085,7 +1085,7 @@ function 51, 0x2032 {
     set &G58, 0
     set &G56, and(G56, 49151)
     set &G14, 3
-    op_4047 10, add(33000000, G15)
+    load_script_slot 10, add(33000000, G15)
 }
 function 52, 0x2033
 guard 1 {
@@ -1149,7 +1149,7 @@ guard eq(G14, 4) {
     open_unit_message 1, 0, 0, 2
     show_message @"あれ？\n{違|ちが}う{人|ひと}を　{探|さが}したいんですか？", "", "", ""[12] &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         op_2033
     }
 }
@@ -1165,7 +1165,7 @@ guard eq(G14, 3) {
     open_unit_message 1, 0, 0, 2
     show_message @"それとも　{別|べつ}の{選手|せんしゅ}を\n{引|ひ}き{抜|ぬ}きしたいのですか？", "", "", "", "" &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         op_2033
     }
 }
@@ -1192,7 +1192,7 @@ guard le(50500, G5) {
     open_unit_message 1, 0, 0, 2
     show_message @"やあ！　イナズマジャパンですね！\n{今日|きょう}は　{引|ひ}き{抜|ぬ}きするんですか？", "", "", "" &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         op_201f
         switch G14 {
             case 3, 0

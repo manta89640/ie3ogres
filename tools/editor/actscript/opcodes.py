@@ -4,7 +4,7 @@ An argument spec is "name:kind" with an optional "?" (may be left out) or "..." 
 fixed, str, frames, unit, slot, var, ptr, cond, any, clip_camera, clip_effect, clip_ball, clip_player, code.
 """
 
-GROUPS = ["flow", "expression", "script", "screen", "sprite", "sound", "camera", "player", "ball", "effect", "match", "query", "other"]
+GROUPS = ["flow", "expression", "script", "screen", "sprite", "sound", "message", "camera", "player", "ball", "effect", "match", "query", "other"]
 
 OPCODES: dict[int, dict] = {}
 
@@ -130,6 +130,9 @@ op(0x3FFF, "load_item_icon", "other", "target:int, item:int", "Loads an item ico
 
 op(0x4016, "queue_game_mode", "script", "mode:int, eventCode:code?", "Queues the next mode (2 play, 3 adventure). A nonzero event code replaces slot 2.")
 op(0x403D, "override_match_settings", "match", "field:int, opponent:int, rule:int", "Overrides the pending field, opponent and rule. Zero keeps the existing setting.")
+op(0x4020, "first_choice_selected", "message", "", "Returns true when the dialogue cursor is on option zero.", expr=True)
+op(0x4047, "load_script_slot", "script", "slot:int, code:code", "Requests a match in slot 1 or a story event in slot 2, 3 or 10.")
+op(0x409C, "choice_index", "message", "", "Returns the signed dialogue cursor index.", expr=True)
 op(0x4046, "apply_match_record", "match", "row:int", "Loads the zero-based games.json row, including its match script.")
 op(0x40C0, "adjust_stamina_percent", "match", "unit:unit, percent:int, useMax:int", "Adds a percentage of current stamina, or maximum stamina when useMax is 1.")
 op(0x40C1, "adjust_tp_percent", "match", "unit:unit, percent:int, useMax:int", "Adds a percentage of current TP, or maximum TP when useMax is 1.")

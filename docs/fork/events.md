@@ -102,6 +102,8 @@ function 53, 0x2034, 46 {
 To add another line, insert another `show_message` before `close_message`. Preserve the original wait
 behavior. A trailing `&` lets the next command run while the message is active. For a prompt, see
 `show_yes_no_choice` in `eve33003250.eve`. Both choice handlers wait for flag 0x100 to clear.
+Use `if first_choice_selected() {` to branch on the first option, as in function `0x200E`'s caller.
+Use `switch choice_index() {` for the signed cursor index, as in `eve35070441.eve`.
 See [script flow](script-flow.md) for branching and [opcode handlers](game-event-opcodes.md) for the runtime names.
 The two speaker selectors and the formatter are still in `scriptSpeakers.s` and `scriptMessageFormat.s` in overlay 16.
 
@@ -167,6 +169,11 @@ override_match_settings 0, 17, 0
 queue_game_mode 2
 ```
 
+In `mch34010036.mch`, `load_script_slot 2, G26` queues a return event when G26 is nonzero.
+`load_script_slot` takes a script code. Slot 1 loads a match. Slots 2 and 10 load an event.
+These slots queue an unload first. Slot 3 loads an event directly with step 1. The command
+completes immediately, so it does not establish that the new script is ready.
+
 The optional middle command changes the opponent to team 17. Its arguments are field, opponent,
 rule, in that order. Zero preserves the applied setting. A nonzero script code at offset 0x14
 requests a type 2 script in slot 1. Mode 2 enters play. Mode 3 returns to adventure, and a
@@ -200,6 +207,11 @@ Use `stop_se` only with a corresponding earlier `play_se`. The original handler 
 before accessing the previous event and assumes a matching event exists.
 
 ## Tools
+
+Run `python3 tools/fork/script_lookup.py show_message 0x4020 load_script_slot apply_match_record`
+to find editor arguments, handler names, C++ locations and stock examples. It reads the overlay 16
+dispatch tables and the extra command switches. Some entries still resolve to assembly symbols.
+It covers 3xxx and 4xxx event commands. Map records use a separate namespace.
 
 - `build.py unpack PKB PKH OUT --pack build/tools/ie3tools/pack [--prefix eve --ext .eve] [--text-pkb evet.pkb
   --text-pkh evet.pkh] [--name-suffix .mdjd,.mbld]` converts an archive to text and refuses unless the text

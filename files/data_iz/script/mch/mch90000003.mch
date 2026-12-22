@@ -206,7 +206,7 @@ function 18, 0x2011 {
         show_message @"イナズマジャパンと{共|とも}に\n{世界|せかい}{一|いち}になることを\n{夢|ゆめ}{見|み}ているようです！", "", "", "", "", ""
         show_message @"{仲間|なかま}にしますか？", "" &
         show_yes_no_choice
-        if op_4020() {
+        if first_choice_selected() {
             close_message
             fade_out 0
             op_307e 29
@@ -215,7 +215,7 @@ function 18, 0x2011 {
         else 2 {
             show_message @"{本当|ほんとう}に{仲間|なかま}にしなくていいのですね？", "", "" &
             show_yes_no_choice
-            if op_4020() {
+            if first_choice_selected() {
                 close_message
                 fade_out 0
                 op_307e 30
@@ -272,7 +272,7 @@ function 20, 0x2013 {
         op_3070 "■■■試合勝敗結果=%d■■■", G9
     }
     if ne(G26, 0) {
-        op_4047 2, G26
+        load_script_slot 2, G26
     }
     set &F1, 0
     set &G12, 0

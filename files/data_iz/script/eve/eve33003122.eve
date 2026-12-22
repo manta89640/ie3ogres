@@ -214,7 +214,7 @@ guard streq(op_4027(), "mr30b12"), eq(rand(1, 4), 1) {
 function 24, 0x1014
 guard eq(op_4015(), G15), eq(op_405f(), 5), not(and(G58, 4)) {
     op_200d
-    if op_4020() {
+    if first_choice_selected() {
         op_200e
         op_200c
         set &G17, 10
@@ -228,7 +228,7 @@ guard eq(op_4015(), G15), eq(op_405f(), 5), not(and(G58, 4)) {
 function 25, 0x1014
 guard eq(op_4015(), G15), eq(op_405f(), 5), and(G58, 4) {
     op_2010
-    if op_4020() {
+    if first_choice_selected() {
         op_200e
         op_200c
         set &G17, 10

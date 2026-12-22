@@ -192,7 +192,7 @@ guard streq(op_4027(), "mr28i01") {
 function 19, 0x1014
 guard eq(op_4015(), G15), eq(op_405f(), 5) {
     op_200b
-    if op_4020() {
+    if first_choice_selected() {
         if le(60, add(op_4040(3), op_4040(4))) {
             op_200d
             stop_bgm 0, 0, 500

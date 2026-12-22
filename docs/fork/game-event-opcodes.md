@@ -60,12 +60,14 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x4016 | `scriptQueueGameMode` in `CSceneScriptGameMode.cpp` |
 | 0x401E | `scriptGetEventUnitTeamNo` |
 | 0x401F | `scriptGetTeamUnitNoBySide` |
+| 0x4020 | `scriptReadChoice` returns true for the first option |
 | 0x4027 | `scriptGetWorldProgress` |
 | 0x403C | `scriptGetUnitCommand` |
 | 0x403D | `scriptOverrideMatchSettings` |
 | 0x403E | `scriptRecruitUnit` |
 | 0x403F | `scriptDismissUnit` |
 | 0x4046 | `scriptApplyMatchRecord` in `CSceneScriptMatchSetup.cpp` |
+| 0x4047 | `scriptLoadSlot` queues a match or event by code |
 | 0x404B | `scriptAddItem` |
 | 0x4059 | `scriptLearnSpCmd` |
 | 0x4068 | `scriptSetBinderTeamOpen` |
@@ -75,6 +77,7 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x408B | `scriptGetUnitSpCmdLevel` |
 | 0x4097 | `scriptResetWirelessMatch` |
 | 0x409A | `scriptCheckComboCommand` |
+| 0x409C | `scriptReadChoice` returns the signed cursor index |
 | 0x40A3 | `scriptGetTeamUnitNo` |
 | 0x40A9 | `scriptGetUnitTrainingCount` |
 | 0x40AA | `scriptGetScoutDataValue` |

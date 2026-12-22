@@ -56,8 +56,8 @@
 .public _ZN18CSceneScriptThread16event_4xxx_extraEP12SScriptEventPl
 .public ov16_0211798C
 .public ov16_021179BC
-.public ov16_02118A3C
-.public ov16_021192C4
+.public gSceneCommandHandlers
+.public gGameCommandHandlers
 .public gScriptPrintFormat
 .public speakerFacePathFormat
 .public speakerBodyPathFormat
@@ -1998,7 +1998,7 @@ _020FF570:
 	add sp, sp, #0x800
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _020FF588: .word 0x000030F0
-_020FF58C: .word ov16_02118A3C
+_020FF58C: .word gSceneCommandHandlers
 _020FF590: .word unk_0208BFB0
 _020FF594: .word 0x00003FFF
 _020FF598: .word 0x00000222
@@ -2198,7 +2198,7 @@ _020FF858:
 	add sp, sp, #0x2ac
 	add sp, sp, #0x800
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-_020FF874: .word ov16_021192C4
+_020FF874: .word gGameCommandHandlers
 _020FF878: .word unk_0208BFB0
 _020FF87C: .word ov16_021179BC
 _020FF880: .word 0x0000025A

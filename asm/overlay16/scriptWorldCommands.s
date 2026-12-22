@@ -15,9 +15,6 @@
 .public gCameraCtrl
 .public _ZN11CCameraCtrl18getCurrentRotationEv
 .public _Z14GetUserTeamIdxv
-.public _ZN19CSceneScriptManager17requestUnloadSlotEi
-.public _ZN19CSceneScriptManager11requestLoadEilli
-.public _ZN15CSceneDirection15getChoiceCursorEv
 .public FUN_02038d70
 .public FUN_020460c0
 .public _ZN11AudioPlayer10setBgmGainEt
@@ -49,119 +46,6 @@
 	.include "/macros/function.inc"
 
 	.text
-
-
-	arm_func_start FUN_ov16_02108d04
-FUN_ov16_02108d04: ; 0x02108D04
-	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
-	sub sp, sp, #0x84
-	add r8, sp, #4
-	mov r7, r0
-	mov r5, r2
-	mov r4, #0
-	mov r6, r1
-	mov r0, r8
-	mov r1, r4
-	mov r2, #0x80
-	bl MI_CpuFill8
-	mov r0, r7
-	mov r1, r6
-	mov r2, r8
-	bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-	mov r1, #1
-	ldrsb r2, [r6, #0xb]
-	str r0, [r6, #4]
-	strb r1, [r6, #0xa]
-	add r0, r2, #1
-	strb r0, [r6, #0xb]
-	ldr r2, [sp, #4]
-	cmp r2, #0xa
-	addls pc, pc, r2, lsl #2
-	b _02108DDC
-_02108D68: ; jump table
-	b _02108DDC ; case 0
-	b _02108D94 ; case 1
-	b _02108DB4 ; case 2
-	b _02108DC4 ; case 3
-	b _02108DDC ; case 4
-	b _02108DDC ; case 5
-	b _02108DDC ; case 6
-	b _02108DDC ; case 7
-	b _02108DDC ; case 8
-	b _02108DDC ; case 9
-	b _02108DB4 ; case 10
-_02108D94:
-	ldr r0, [r7, #4]
-	bl _ZN19CSceneScriptManager17requestUnloadSlotEi
-	str r4, [sp]
-	ldr r0, [r7, #4]
-	ldr r1, [sp, #4]
-	ldr r3, [sp, #8]
-	mov r2, #2
-	b _02108DD8
-_02108DB4:
-	ldr r0, [r7, #4]
-	mov r1, r2
-	bl _ZN19CSceneScriptManager17requestUnloadSlotEi
-	mov r1, r4
-_02108DC4:
-	str r1, [sp]
-	ldr r0, [r7, #4]
-	ldr r1, [sp, #4]
-	ldr r3, [sp, #8]
-	mov r2, #1
-_02108DD8:
-	bl _ZN19CSceneScriptManager11requestLoadEilli
-_02108DDC:
-	cmp r5, #0
-	movne r0, #1
-	strne r0, [r5]
-	mov r0, #1
-	add sp, sp, #0x84
-	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov16_02108d04
-
-	arm_func_start FUN_ov16_02108df4
-FUN_ov16_02108df4: ; 0x02108DF4
-	stmfd sp!, {r4, r5, r6, r7, r8, lr}
-	sub sp, sp, #0x80
-	add r5, sp, #0
-	mov r8, r0
-	mov r6, r2
-	mov r4, #0
-	mov r7, r1
-	mov r0, r5
-	mov r1, r4
-	mov r2, #0x80
-	bl MI_CpuFill8
-	mov r0, r8
-	mov r1, r7
-	mov r2, r5
-	bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-	ldrsb r1, [r7, #0xb]
-	mov r5, #1
-	strb r5, [r7, #0xa]
-	add r1, r1, #1
-	strb r1, [r7, #0xb]
-	str r0, [r7, #4]
-	ldr r0, [r8]
-	bl _ZN15CSceneDirection15getChoiceCursorEv
-	ldr r2, [r7]
-	ldr r1, _02108E84 ; =0x00004020
-	ldrh r2, [r2, #4]
-	cmp r2, r1
-	bne _02108E70
-	cmp r0, #0
-	movne r5, r4
-	mov r0, r5
-_02108E70:
-	cmp r6, #0
-	strne r0, [r6]
-	mov r0, #1
-	add sp, sp, #0x80
-	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_02108E84: .word 0x00004020
-	arm_func_end FUN_ov16_02108df4
 
 	arm_func_start FUN_ov16_02108e88
 FUN_ov16_02108e88: ; 0x02108E88

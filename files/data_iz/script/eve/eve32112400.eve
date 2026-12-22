@@ -186,7 +186,7 @@ function 11, 0x200A, 8 {
 }
 function 12, 0x200B, 9 {
     set &G56, or(G56, 256)
-    op_4047 2, L9
+    load_script_slot 2, L9
 }
 function 13, 0x200C, 10 {
     timeline 0 {
@@ -257,7 +257,7 @@ function 19, 0x2012 {
         }
     }
     op_3070 "■イベント終了_NOFADEIN"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 20, 0x2013 {
     timeline 0 {
@@ -279,7 +279,7 @@ function 20, 0x2013 {
     fade_in 2 &
     fade_in 1 &
     op_3070 "■イベント終了"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 21, 0x2014 {
     op_4055 20, G6
@@ -942,7 +942,7 @@ guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
     open_unit_message 1, 3369, 0, 2, 553
     show_message @"{円堂|えんどう}　{守|まもる}。\n{戦闘|せんとう}を{始|はじ}めるか？", "", "", "", "" &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         close_message
         fade_out 0, 12
         op_3059 3369, 1
@@ -1118,7 +1118,7 @@ guard eq(G8, 5) {
     open_unit_message 1, 0, 0, 2
     show_message @"カノンを　チームに{入|い}れますか？", "" &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         close_message
         fade_out 1, 20
         op_202b 1, 0
@@ -1148,7 +1148,7 @@ guard and(G57, 1), eq(G10, 1) {
     open_unit_message 1, 3369, 0, 2, 553
     show_message @"{円堂|えんどう}　{守|まもる}。\nもう{一度|いちど}　{戦闘|せんとう}を{始|はじ}めるか？", "", "", "", "", "" &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         open_unit_message 1, 3369, 0, 1, 553
         show_message @"では　ミッション{開始|かいし}だ！", ""
         close_message

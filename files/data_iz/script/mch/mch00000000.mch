@@ -129,7 +129,7 @@ function 7, 0x2006 {
         show_message @"イナズマジャパンと{共|とも}に\n{世界|せかい}{一|いち}になることを\n{夢|ゆめ}{見|み}ているようです！", "", "", "", "", ""
         show_message @"{仲間|なかま}にしますか？", "" &
         show_yes_no_choice
-        if op_4020() {
+        if first_choice_selected() {
             close_message
             fade_out 0
             op_307e 29
@@ -138,7 +138,7 @@ function 7, 0x2006 {
         else 2 {
             show_message @"{本当|ほんとう}に{仲間|なかま}にしなくていいのですね？", "", "" &
             show_yes_no_choice
-            if op_4020() {
+            if first_choice_selected() {
                 close_message
                 fade_out 0
                 op_307e 30

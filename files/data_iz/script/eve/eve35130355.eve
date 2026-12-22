@@ -186,7 +186,7 @@ function 11, 0x200A, 8 {
 }
 function 12, 0x200B, 9 {
     set &G56, or(G56, 256)
-    op_4047 2, L9
+    load_script_slot 2, L9
 }
 function 13, 0x200C, 10 {
     timeline 0 {
@@ -257,7 +257,7 @@ function 19, 0x2012 {
         }
     }
     op_3070 "■イベント終了_NOFADEIN"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 20, 0x2013 {
     timeline 0 {
@@ -279,7 +279,7 @@ function 20, 0x2013 {
     fade_in 2 &
     fade_in 1 &
     op_3070 "■イベント終了"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 21, 0x2014 {
     op_4055 20, G6
@@ -834,7 +834,7 @@ guard eq(G8, 0) {
     open_message_window 5, 1, 0, 0, 0, 0
     show_message @"ガチャマシンを　つかいますか？" &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         close_message
         fade_out 0
         op_4058 0
@@ -855,7 +855,7 @@ guard eq(G8, 0) {
     }
     else 1 {
         if eq(op_40ca(10), 0) {
-            op_4047 10, add(33000000, op_4110())
+            load_script_slot 10, add(33000000, op_4110())
         }
         op_2013
     }

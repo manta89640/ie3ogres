@@ -187,7 +187,7 @@ guard streq(op_4027(), "mr21b02") {
 function 18, 0x1014
 guard eq(op_4015(), G15), eq(op_405f(), 5) {
     op_200b
-    if op_4020() {
+    if first_choice_selected() {
         op_200c
         stop_bgm 0, 0, 500
         op_2002 G15

@@ -183,8 +183,8 @@
 .public FUN_ov16_02108b24
 .public FUN_ov16_02108bd8
 .public _ZN18CSceneScriptThread19scriptQueueGameModeEP12SScriptEventPl
-.public FUN_ov16_02108d04
-.public FUN_ov16_02108df4
+.public _ZN18CSceneScriptThread14scriptLoadSlotEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptReadChoiceEP12SScriptEventPl
 .public FUN_ov16_02108e88
 .public FUN_ov16_02108f00
 .public FUN_ov16_02108fb0
@@ -1016,8 +1016,8 @@ ov16_02118A20:
 ov16_02118A28:
 	.asciz "/data_iz/script/"
 	.balign 4, 0
-	.global ov16_02118A3C
-ov16_02118A3C:
+	.global gSceneCommandHandlers
+gSceneCommandHandlers:
 	.word 0
 	.word 0
 	.word _ZN18CSceneScriptThread10scriptWaitEP12SScriptEventPl
@@ -1433,8 +1433,8 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov131_02147af4
 	.word 0
-	.global ov16_021192C4
-ov16_021192C4:
+	.global gGameCommandHandlers
+gGameCommandHandlers:
 	.word 0
 	.word 0
 	.word FUN_ov131_0214835c
@@ -1497,7 +1497,7 @@ ov16_021192C4:
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptGetTeamUnitNoBySideEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02108df4
+	.word _ZN18CSceneScriptThread16scriptReadChoiceEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_021464c4
 	.word 0
@@ -1575,7 +1575,7 @@ ov16_021192C4:
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptApplyMatchRecordEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02108d04
+	.word _ZN18CSceneScriptThread14scriptLoadSlotEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_0214879c
 	.word 0
@@ -1745,7 +1745,7 @@ ov16_021192C4:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov16_02108df4
+	.word _ZN18CSceneScriptThread16scriptReadChoiceEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02148bbc
 	.word 0

@@ -144,7 +144,7 @@ function 17, 0x2010, 14 {
 }
 function 18, 0x2011, 15 {
     set &G56, or(G56, 256)
-    op_4047 2, L15
+    load_script_slot 2, L15
 }
 function 19, 0x2012, 16 {
     timeline 0 {
@@ -215,7 +215,7 @@ function 25, 0x2018 {
         }
     }
     op_3070 "■イベント終了_NOFADEIN"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 26, 0x2019 {
     timeline 0 {
@@ -237,7 +237,7 @@ function 26, 0x2019 {
     fade_in 2 &
     fade_in 1 &
     op_3070 "■イベント終了"
-    op_4047 2, G6
+    load_script_slot 2, G6
 }
 function 27, 0x201A {
     op_4055 20, G6
@@ -686,7 +686,7 @@ guard eq(G10, 2) {
     open_message_window 5, 1, 0, 0, 0, 0
     show_message @"なかまにしますか？" &
     show_yes_no_choice
-    if op_4020() {
+    if first_choice_selected() {
         op_2030 op_410a(), 1, 0
         close_message
         fade_out 0
@@ -706,6 +706,6 @@ guard eq(G10, 2) {
     op_4037 1
     wait 5
     fade_in 0
-    op_4047 2, G6
+    load_script_slot 2, G6
     op_3070 "■■■JOIN_END■■■"
 }

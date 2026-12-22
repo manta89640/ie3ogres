@@ -123,7 +123,7 @@ function 13, 0x200C {
         op_3070 "■■■試合勝敗結果=%d■■■", G9
     }
     if ne(G26, 0) {
-        op_4047 2, G26
+        load_script_slot 2, G26
     }
     set &F1, 0
     set &G12, 0

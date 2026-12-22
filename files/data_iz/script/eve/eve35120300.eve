@@ -6,6 +6,6 @@ function 1, 0x2000 {
     show_message @"えーと　{場所|ばしょ}はですね…。", ""
     close_message
     wait 30
-    op_4047 10, add(33000000, G15)
+    load_script_slot 10, add(33000000, G15)
     set &G14, 3
 }
