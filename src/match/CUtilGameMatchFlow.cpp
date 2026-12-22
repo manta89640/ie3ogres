@@ -6,9 +6,11 @@
 #include "CLogicThink.hpp"
 #include "CThinkManager.hpp"
 #include "CUnitMan.hpp"
+#include "GameData.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 
+int GetTeamCurrentGoalScore(int teamIndex);
 extern FieldRect gGoalAreaHome;
 extern FieldRect gGoalAreaAway;
 
@@ -27,12 +29,10 @@ void _ZN9CUtilGame17onLooseBallCaughtEP4Unit(void);
 void _ZN9CUtilGame18triggerShootBattleEP4UnitS1_(void);
 void _ZN9CUtilGame19applyShootCurveSpinEP9BallStatel(void);
 void _ZN9CUtilGame19notifyBallKickEventEi(void);
-void _ZN9CUtilGame19onFeverGaugeChangedEii(void);
 void _ZN9CUtilGame19onMatchClockStartedEv(void);
 void _ZN9CUtilGame19onSetPieceSetupDoneEP4Uniti(void);
 void _ZN9CUtilGame20evalDefenseLineDepthEP4UnitP8FieldPos(void);
 void _ZN9CUtilGame20findAntiShootBlockerEP4Unit(void);
-void _ZN9CUtilGame20resetAllMatchTargetsEv(void);
 void _ZN9CUtilGame20updateAwayEventQueueEv(void);
 void _ZN9CUtilGame20updateHomeEventQueueEv(void);
 void _ZN9CUtilGame20updateMatchFrameMainEv(void);
@@ -109,7 +109,6 @@ void _Z21ReflectAngleInBounds2ti(void);
 void _Z23CalcRayRectIntersectionPK8FieldPosS1_PK9FieldRectPS_(void);
 void _Z23CalcSegmentCircleHitPosPK8FieldPosS1_S1_lPS_(void);
 void _Z23GetOpponentTeamIdxByIdxi(void);
-void _Z23GetTeamCurrentGoalScorei(void);
 void _Z23SetEncountAttackerPowerPvi(void);
 void _Z23SetEncountDefenderPowerPvi(void);
 void _Z26SetPlayScreenFieldOverlayBi(void);
@@ -146,10 +145,8 @@ void _ZN4Unit14clearWaypointsEv(void);
 void _ZN4Unit14getThinkActionEv(void);
 void _ZN4Unit14isActionLockedEv(void);
 void _ZN4Unit15incrementStatA0Ev(void);
-void _ZN4Unit16addSpCmdUseCountEshPh(void);
 void _ZN4Unit16removeFieldFlagsEt(void);
 void _ZN4Unit19getFieldActionParamEv(void);
-void _ZN4Unit20incrementGoalsScoredEv(void);
 void _ZN4Unit6canActEv(void);
 void _ZN4Unit8getLevelEv(void);
 void _ZN4Unit9isOnFieldEv(void);
@@ -157,7 +154,6 @@ void _ZN6Random5RandAEm(void);
 void _ZN6Random5RandBEm(void);
 void _ZN7CConfig8getParamEPKc(void);
 void _ZN9BallState12setNoArcFlagEh(void);
-void _ZN9CUtilGame10setPkPhaseEi(void);
 void _ZN9CUtilGame12getGoalLineYEil(void);
 void _ZN9CUtilGame14calcApproxDistEll(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
@@ -169,13 +165,11 @@ void _ZN9CUtilGame15isAttackingUnitEP4Unit(void);
 void _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence(void);
 void _ZN9CUtilGame15isTacticsActiveEv(void);
 void _ZN9CUtilGame15launchShootBallElliiiii(void);
-void _ZN9CUtilGame15setPkActiveTeamEi(void);
 void _ZN9CUtilGame15stepEventReplayEv(void);
 void _ZN9CUtilGame16allocShootRecordEv(void);
 void _ZN9CUtilGame16assignBallToUnitEiiiii(void);
 void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getHomePassRangeEv(void);
-void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16getUnitPassRangeEP4Unit(void);
 void _ZN9CUtilGame16hasBallTargetPosEP9BallState(void);
@@ -224,14 +218,11 @@ void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
 void _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i(void);
 void _ZN9CUtilGame19releaseBallFromUnitEP4Uniti(void);
-void _ZN9CUtilGame19allocNextGoalRecordEi(void);
 void _ZN9CUtilGame20calcUnitMaxMoveSpeedEP4Uniti(void);
 void _ZN9CUtilGame20countActiveTeamUnitsEi(void);
 void _ZN9CUtilGame20getTeamShootLineFarYEi(void);
-void _ZN9CUtilGame20getUnitDefensePosPtrEi(void);
 void _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit(void);
 void _ZN9CUtilGame20getUnitOffensePosPtrEi(void);
-void _ZN9CUtilGame20resetPassTargetStateEv(void);
 void _ZN9CUtilGame20resetUnitThinkActionEP4Uniti(void);
 void _ZN9CUtilGame20updateBallHolderStepEv(void);
 void _ZN9CUtilGame20updateMatchEventTickEv(void);
@@ -259,7 +250,6 @@ void _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll(void);
 void _ZN9CUtilGame22thinkActionTacticsMoveEP4Unit(void);
 void _ZN9CUtilGame22triggerActionFlagUnitsEtmP4Unit(void);
 void _ZN9CUtilGame22updateBattleTransitionEv(void);
-void _ZN9CUtilGame22updateThrowInUnitThinkEP4Unit(void);
 void _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit(void);
 void _ZN9CUtilGame23checkShootGoalCollisionEP9BallStatei(void);
 void _ZN9CUtilGame23findNearestActiveKeeperEi(void);
@@ -284,8 +274,7 @@ void _ZN9CUtilGame25isBallGroundTypeCatchableEh(void);
 void _ZN9CUtilGame26updateUnitDistanceRankingsEv(void);
 void _ZN9CUtilGame29checkBallOrEncountInteractionEv(void);
 void _s32_div_f(void);
-extern u8 gGameData[];
-extern u8 gMatchBattleCtrl[];
+extern u8 gMatchTeamScores[];
 extern u8 gMatchScHoseiPerStrA[];
 extern u8 gMatchScHoseiPerStrB[];
 extern u8 gMatchScHoseiPerStrC[];
@@ -8035,144 +8024,65 @@ L__ZN9CUtilGame25updateShootChainExecutionEv__0214FB10:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame19onFeverGaugeChangedEii(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame19onFeverGaugeChangedEii(void)
+void CUtilGame::recordGoal(int teamIndex)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
-    sub sp, sp, #4
-    mov r9, r0
-    mov r8, r1
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    ldr r1, =gBall
-    mov r6, r0
-    ldr r4, [r1, #0x48]
-    mov r0, r9
-    cmp r4, #0
-    ldrlt r4, [r1, #0x4c]
-    ldr r1, =gBall
-    ldrb r1, [r1, #0x58]
-    bl _ZN9CUtilGame22isBallBounceableGroundEi
-    cmp r0, #0
-    cmpne r6, #0
-    mov r0, r9
-    ldrnesb r4, [r6, #0xc]
-    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
-    mov r10, #5
-    mov r7, r0
-    mov r0, r9
-    mov r1, r10
-    bl _ZN9CUtilGame17setMatchEventModeEi
-    mov r0, r9
-    mov r1, r10
-    bl _ZN9CUtilGame17setMatchPlayStateEi
-    cmp r7, #0
-    bne L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FBD0
-    mov r0, r9
-    mov r1, #1
-    bl _ZN9CUtilGame10setPkPhaseEi
-L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FBD0:
-    cmp r8, #0
-    mov r0, r9
-    bne L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FBE4
-    mov r1, #1
-    b L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FBE8
-L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FBE4:
-    mov r1, #0
-L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FBE8:
-    bl _ZN9CUtilGame15setPkActiveTeamEi
-    mov r0, r8
-    bl _Z23GetTeamCurrentGoalScorei
-    cmp r0, #0xfa
-    bge L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FC20
-    cmp r7, #0
-    ldreq r1, =gMatchBattleCtrl
-    ldreqb r0, [r1, r8]
-    addeq r0, r0, #1
-    streqb r0, [r1, r8]
-    beq L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FC20
-    mov r0, r9
-    mov r1, #1
-    bl _ZN9CUtilGame18recordPkKickResultEi
-L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FC20:
-    cmp r6, #0
-    ldrne r0, =gBall
-    ldrne r1, [r0]
-    strne r1, [r6]
-    ldrne r0, [r0, #4]
-    mov r1, r8
-    strne r0, [r6, #4]
-    mov r0, r9
-    bl _ZN9CUtilGame19allocNextGoalRecordEi
-    ldr r10, =gGameData
-    mov r1, r8
-    str r0, [r10, #0xbc]
-    strh r4, [r0, #4]
-    ldr r2, [r10, #0xbc]
-    mov r0, r9
-    strb r8, [r2, #6]
-    bl _ZN9CUtilGame16getTeamPitchSideEi
-    ldr r1, [r10, #0xbc]
-    strb r0, [r1, #7]
-    ldrb r2, [r10, #0x8f]
-    ldr r1, [r10, #0xbc]
-    mov r0, #0
-    strb r2, [r1, #8]
-    bl _Z23GetTeamCurrentGoalScorei
-    ldr r1, [r10, #0xbc]
-    strb r0, [r1, #9]
-    mov r0, #1
-    bl _Z23GetTeamCurrentGoalScorei
-    ldr r1, [r10, #0xbc]
-    cmp r7, #0
-    strb r0, [r1, #0xa]
-    ldr r1, [r10]
-    ldr r0, [r10, #0xbc]
-    str r1, [r0]
-    bne L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FD0C
-    mov r0, r4
-    bl _Z7GetUniti
-    mov r5, r0
-    ldr r0, =gLogicThink
-    mov r1, r8
-    bl _ZN11CLogicThink17getTeamMatchStatsEi
-    mov r4, r0
-    ldrb r1, [r4, #0xa]
-    mov r0, r5
-    add r1, r1, #1
-    strb r1, [r4, #0xa]
-    bl _Z14GetUnitTeamIdxP4Unit
-    cmp r8, r0
-    bne L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FD0C
-    mov r0, r5
-    bl _ZN4Unit20incrementGoalsScoredEv
-    ldr r1, =gBall
-    mov r0, r9
-    ldrb r1, [r1, #0x58]
-    bl _ZN9CUtilGame22isBallBounceableGroundEi
-    cmp r0, #0
-    ldreqb r0, [r4, #0xb]
-    addeq r0, r0, #1
-    streqb r0, [r4, #0xb]
-L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FD0C:
-    mov r0, r9
-    mov r1, #2
-    bl _ZN9CUtilGame20resetAllMatchTargetsEv
-    mov r0, r9
-    bl _ZN9CUtilGame20resetPassTargetStateEv
-    cmp r7, #0
-    addne sp, sp, #4
-    ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-    ldrsh r1, [r6, #8]
-    add r3, sp, #0
-    mov r0, r5
-    mov r2, #1
-    bl _ZN4Unit16addSpCmdUseCountEshPh
-    add sp, sp, #4
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
+    Unit *scorer;
+    ShootRecord *shot = getCurrentShootRecord();
+    int scorerIndex = gBall.ownerUnitIdx;
+    if (scorerIndex < 0) {
+        scorerIndex = gBall.lastOwnerUnitIdx;
+    }
+    if (isBallBounceableGround(gBall.groundFlag) && shot != NULL) {
+        scorerIndex = shot->shooterIdx;
+    }
+    BOOL shootout = isPenaltyShootoutPhase();
+    setMatchEventMode(5);
+    setMatchPlayState(5);
+    if (!shootout) {
+        setBallZoneIdx(1);
+    }
+    if (teamIndex == 0) {
+        setPossessionTeamIdx(1);
+    } else {
+        setPossessionTeamIdx(0);
+    }
+    if (GetTeamCurrentGoalScore(teamIndex) < 250) {
+        if (!shootout) {
+            gMatchTeamScores[teamIndex]++;
+        } else {
+            recordPkKickResult(1);
+        }
+    }
+    if (shot != NULL) {
+        shot->goalPos.x = gBall.pos.x;
+        shot->goalPos.z = gBall.pos.y;
+    }
+    gGameData.latestGoal = allocNextGoalRecord(teamIndex);
+    gGameData.latestGoal->scorerIdx = scorerIndex;
+    gGameData.latestGoal->teamIdx = teamIndex;
+    gGameData.latestGoal->pitchSide = getTeamPitchSide(teamIndex);
+    gGameData.latestGoal->phase = gGameData.matchPhase;
+    gGameData.latestGoal->score[0] = GetTeamCurrentGoalScore(0);
+    gGameData.latestGoal->score[1] = GetTeamCurrentGoalScore(1);
+    gGameData.latestGoal->goalTimeFrames = gGameData.matchClockFrames;
+    if (!shootout) {
+        scorer = GetUnit(scorerIndex);
+        STeamMatchStats *stats = gLogicThink.getTeamMatchStats(teamIndex);
+        stats->goalsScored++;
+        if (teamIndex == GetUnitTeamIdx(scorer)) {
+            scorer->incrementGoalsScored();
+            if (!isBallBounceableGround(gBall.groundFlag)) {
+                stats->shootBattleCount++;
+            }
+        }
+    }
+    resetAllMatchTargets(2);
+    resetPassTargetState();
+    if (!shootout) {
+        u8 commandSlot;
+        scorer->addSpCmdUseCount(shot->shooterCmd, 1, &commandSlot);
+    }
 }
-#endif
 
 void CUtilGame::onBallStopped(void)
 {
@@ -8186,54 +8096,24 @@ void CUtilGame::onBallStopped(void)
     }
 }
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame20resetAllMatchTargetsEv(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame20resetAllMatchTargetsEv(void)
+void CUtilGame::resetAllMatchTargets(int resetFlags)
 {
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r4, r0
-    ldrb r2, [r4, #0x328]
-    and r0, r1, #0xff
-    mov r5, #0
-    orr r0, r2, r0
-    strb r0, [r4, #0x328]
-L__ZN9CUtilGame20resetAllMatchTargetsEv__0214FDBC:
-    mov r0, r4
-    mov r1, r5
-    bl _ZN9CUtilGame18getThinkUnitBySlotEi
-    movs r1, r0
-    beq L__ZN9CUtilGame20resetAllMatchTargetsEv__0214FDD8
-    mov r0, r4
-    bl _ZN9CUtilGame22updateThrowInUnitThinkEP4Unit
-L__ZN9CUtilGame20resetAllMatchTargetsEv__0214FDD8:
-    add r5, r5, #1
-    cmp r5, #0x16
-    blt L__ZN9CUtilGame20resetAllMatchTargetsEv__0214FDBC
-    mov r6, #0
-    add r5, r4, #0xa4
-L__ZN9CUtilGame20resetAllMatchTargetsEv__0214FDEC:
-    add r0, r5, r6, lsl #3
-    bl _Z18InvalidateFieldPosPv
-    add r6, r6, #1
-    cmp r6, #2
-    blt L__ZN9CUtilGame20resetAllMatchTargetsEv__0214FDEC
-    mov r5, #0
-L__ZN9CUtilGame20resetAllMatchTargetsEv__0214FE04:
-    mov r0, r4
-    mov r1, r5
-    bl _ZN9CUtilGame20getUnitDefensePosPtrEi
-    bl _Z18InvalidateFieldPosPv
-    add r5, r5, #1
-    cmp r5, #5
-    blt L__ZN9CUtilGame20resetAllMatchTargetsEv__0214FE04
-    mov r0, r4
-    bl _ZN9CUtilGame19clearAllUnitTargetsEv
-    mov r0, r4
-    bl _ZN9CUtilGame22clearAllUnitFieldFlagsEv
-    ldmfd sp!, {r4, r5, r6, pc}
+    playResetFlags |= (u8)resetFlags;
+    for (int slot = 0; slot < 22; slot++) {
+        Unit *unit = getThinkUnitBySlot(slot);
+        if (unit != NULL) {
+            updateThrowInUnitThink(unit);
+        }
+    }
+    for (int team = 0; team < 2; team++) {
+        InvalidateFieldPos(&teamLastKickPos[team]);
+    }
+    for (int defender = 0; defender < 5; defender++) {
+        InvalidateFieldPos(getUnitDefensePosPtr(defender));
+    }
+    clearAllUnitTargets();
+    clearAllUnitFieldFlags();
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame22notifyTeamGoalConcededEP4Unit(void) {}

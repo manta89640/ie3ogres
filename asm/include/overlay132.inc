@@ -306,7 +306,7 @@
 .public _ZN12SCommandInfo15isNotFlag200BitEv
 .public _ZN9CUtilGame20countActiveTeamUnitsEi
 .public _ZN4Unit20incrementGoalsScoredEv
-.public gMatchBattleCtrl
+.public gMatchTeamScores
 .public _ZN12SCommandInfo15isNotFlag100BitEv
 .public _Z24ResetPlayScreenBallPlanePv
 .public _ZN9CUtilGame19setupShootRecordNowEP4UnitS1_P11ShootRecord

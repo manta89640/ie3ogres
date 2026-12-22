@@ -293,7 +293,7 @@
 .public _ZN9CUtilGame27collectAvailableTacticsCmdsEiiPi
 .public _ZN9CUtilGame24selectDefaultTeamTacticsEi
 .public _ZN14CBgMenuManager11updateRadioEv
-.public _ZN9CUtilGame10setPkPhaseEi
+.public _ZN9CUtilGame14setBallZoneIdxEi
 .public _ZN9CUtilGame17prepareNextPkKickEv
 .public _ZN9CUtilGame15startMatchClockEv
 .public _ZN11AudioPlayer12FUN_0202c3c8Eiil
@@ -392,7 +392,7 @@
 .public _ZN9CUtilGame20setShootMissSubStateEi
 .public _ZN9CUtilGame18setShootMissReasonEi
 .public _ZN9CUtilGame16setShootTeamFlagEii
-.public _ZN9CUtilGame15setPkActiveTeamEi
+.public _ZN9CUtilGame20setPossessionTeamIdxEi
 .public _ZN9CUtilGame21resetUnitAfterEncountEP4Unit
 .public _ZN9CUtilGame22setTeamShootChainStateEii
 .public _ZN9CUtilGame23isBallUncatchableInPlayEv
@@ -486,9 +486,9 @@
 .public _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 .public STD_CopyString
 .public _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
-.public _ZN9CUtilGame24isBallTrajectoryNearUnitEP4Unitll
+.public _ZN9CUtilGame17applyGoalPositionEPK8FieldPos
 .public _ZN11ShootRecord16isFirstShootStepEv
-.public _ZN9CUtilGame26setShootMissReasonAndPauseEii
+.public _ZN9CUtilGame18getRecordedGoalPosEP8FieldPosi
 .public _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 .public _ZN9CUtilGame23resetUnitAndReleaseBallEP4Unit
 .public _ZN9CUtilGame23updateCommandEventStateEP4Uniti

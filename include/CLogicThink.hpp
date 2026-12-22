@@ -67,7 +67,8 @@ struct STeamMatchStats {
     u8 statsHead[4];
     u16 attackCommandCount;
     u16 defenseCommandCount;
-    u8 teamCounters[3];
+    u8 teamCounters[2];
+    u8 goalsScored;
     u8 shootBattleCount;
     u8 statsTail[4];
 };

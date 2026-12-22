@@ -173,7 +173,7 @@ void CUtilGame::checkEncountTrigger(void)
     if (isUnitExemptFromEncount(GetUnit(gBall.ownerUnitIdx))) {
         return;
     }
-    if (pkStateResetFlag != 0 && getBallZoneIdx() != 0) {
+    if (playResetFlags != 0 && getBallZoneIdx() != 0) {
         return;
     }
     int oppTeam = GetOpponentTeamIdxByIdx(GetUnitTeamIdx(gBall.ownerUnitIdx));
@@ -469,7 +469,7 @@ void CUtilGame::handleBallWallCollision(BallState *ball, fx32 *ioX, fx32 *ioY, i
     fx32 y = *ioY;
     u8 groundFlag = ball->groundFlag;
     u16 bounceAngle;
-    u8 flags = (u8)((arg5 != 0 || (pkStateResetFlag & 2) != 0) ? 1 : 0);
+    u8 flags = (u8)((arg5 != 0 || (playResetFlags & 2) != 0) ? 1 : 0);
     int hitFlags = ballPhysics->checkWallCollision(ball, &x, &y, &bounceAngle, arg4, flags);
     if (hitFlags == 0) {
         return;
@@ -640,7 +640,7 @@ void CUtilGame::handleBallPostCollision(BallState *ball, fx32 *ioX, fx32 *ioY, u
     fx32 y = *ioY;
     u8 groundFlag = ball->groundFlag;
     u16 bounceAngle;
-    if (skipCheck != 0 || (pkStateResetFlag & 2) != 0) {
+    if (skipCheck != 0 || (playResetFlags & 2) != 0) {
         setBallBounceFlag(1);
         return;
     }

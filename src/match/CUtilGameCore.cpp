@@ -76,7 +76,7 @@ void _ZN9CUtilGame19setCommandPauseFlagEii(void);
 void _ZN9CUtilGame20getUnitDefensePosPtrEi(void);
 void _ZN9CUtilGame20resetUnitThinkActionEP4Uniti(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
-void _ZN9CUtilGame21onShootEventTriggeredEP4Unit(void);
+void _ZN9CUtilGame20calcBallTravelFramesEPK9BallStatel(void);
 void _ZN9CUtilGame22applyShootCommandBonusEP4UnitPK12SCommandInfo(void);
 void _ZN9CUtilGame22getTeamShootChainStateEi(void);
 void _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit(void);
@@ -1144,7 +1144,7 @@ api_L3:
     mov r2, r0
     mov r0, r9
     mov r1, r5
-    bl _ZN9CUtilGame21onShootEventTriggeredEP4Unit
+    bl _ZN9CUtilGame20calcBallTravelFramesEPK9BallStatel
     ldr r1, [r4, #0x88]
     strh r0, [r1, #0x28]
 api_L4:

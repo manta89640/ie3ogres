@@ -145,7 +145,7 @@ void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
 void _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i(void);
 void _ZN9CUtilGame19notifyBallKickEventEi(void);
-void _ZN9CUtilGame19onFeverGaugeChangedEii(void);
+void _ZN9CUtilGame10recordGoalEi(void);
 void _ZN9CUtilGame19releaseBallFromUnitEP4Uniti(void);
 void _ZN9CUtilGame19setupShootRecordNowEP4UnitS1_P11ShootRecord(void);
 void _ZN9CUtilGame20calcDistBetweenUnitsEP4UnitS1_(void);
@@ -8738,7 +8738,7 @@ L__ZN9CUtilGame24isSpecialShootAnimActiveEv__02157B94:
 L__ZN9CUtilGame24isSpecialShootAnimActiveEv__02157BB4:
     mov r1, r0
     mov r0, r7
-    bl _ZN9CUtilGame19onFeverGaugeChangedEii
+    bl _ZN9CUtilGame10recordGoalEi
     b L__ZN9CUtilGame24isSpecialShootAnimActiveEv__02157C10
 L__ZN9CUtilGame24isSpecialShootAnimActiveEv__02157BC4:
     cmp r4, #0

@@ -60,7 +60,7 @@ void CUtilGame::resetPkRoundState(BOOL isRestart)
     }
 
     gLogicThink.distanceMap->refreshCache();
-    this->pkStateResetFlag = 0;
+    this->playResetFlags = 0;
     gLogicThink.pkResetPendingFlag = 1;
     this->pkActiveFlag = 1;
     resetPassTargetState();

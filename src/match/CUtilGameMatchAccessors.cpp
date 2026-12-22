@@ -18,10 +18,8 @@ extern "C" {
 void _ZN4Unit14clearWaypointsEv(void);
 void _ZN9CUtilGame22getUnitThinkActionDataEP4Unit(void);
 void _s32_div_f(void);
-void _Z14GetUnitTeamIdxi(void);
 void _Z14GetUserTeamIdxv(void);
 void _Z16ScreenToFieldPosiiPlS_(void);
-void _Z17IsFieldPosInvalidPKv(void);
 void _Z18FindActiveUnitByNoii(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18InvalidateFieldPosPv(void);
@@ -29,7 +27,6 @@ void _Z18IsAngleWithinRangettt(void);
 void _Z20IsPointInsideGoalBoxll(void);
 void _Z23GetTeamCurrentGoalScorei(void);
 void _Z7GetUniti(void);
-void _ZN12CBallPhysics13getStepLengthEP9BallState(void);
 void _ZN13SFieldEnvData12hasPitchWallEi(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getTeamIdxEv(void);
@@ -42,7 +39,6 @@ void _ZN6Random5RandBEm(void);
 void _ZN9CUtilGame14calcApproxDistEll(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
-void _ZN9CUtilGame15stepEventReplayEv(void);
 void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16isUnitStaminaLowEP4Unit(void);
@@ -54,15 +50,10 @@ void _ZN9CUtilGame17setGoalRecordHeadEii(void);
 void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
-void _ZN9CUtilGame19onFeverGaugeChangedEii(void);
 void _ZN9CUtilGame17getLatestTeamGoalEi(void);
 void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
-void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
-void _ZN9CUtilGame21resetBallPhysicsStateEP9BallState(void);
-void _ZN9CUtilGame21stepBallFlightPhysicsEP9BallStatell(void);
 void _ZN9CUtilGame22turnAngleWithSpeedCostEiiPl(void);
-void _ZN9CUtilGame22updateBallPhysicsFrameEP9BallStatellhh(void);
 void _ZN9CUtilGame22updateMatchFeverTimersEv(void);
 void _ZN9CUtilGame27triggerGoalCelebrationEventEP4Uniti(void);
 }
@@ -216,107 +207,37 @@ void CUtilGame::clearShootMissAndRestoreState(void)
     }
 }
 
-#ifdef NONMATCHING
-void CUtilGame::setShootMissReasonAndPause(int reason, int subState)
+BOOL CUtilGame::getRecordedGoalPos(FieldPos *outPos, BOOL allowLivePlay)
 {
-    (void)reason; (void)subState;
-}
-#else
-asm void CUtilGame::setShootMissReasonAndPause(int reason, int subState)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    mov r4, r1
-    mov r7, r0
-    mov r6, r2
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    mov r5, r0
-    mov r0, r4
-    bl _Z18InvalidateFieldPosPv
-    ldrb r0, [r5, #0x10]
-    tst r0, #0x10
-    movne r0, #1
-    moveq r0, #0
-    cmp r0, #0
-    movne r6, #1
-    mov r0, r7
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    cmpeq r6, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    ldrb r0, [r5, #0x10]
-    tst r0, #0x10
-    movne r0, #1
-    moveq r0, #0
-    cmp r0, #0
-    beq ssmr_L0
-    mov r0, r5
-    bl _Z17IsFieldPosInvalidPKv
-    cmp r0, #0
-    bne ssmr_L0
-    ldr r1, [r5]
-    mov r0, #1
-    str r1, [r4]
-    ldr r1, [r5, #4]
-    str r1, [r4, #4]
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-ssmr_L0:
-    mov r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
-
-#ifdef NONMATCHING
-BOOL CUtilGame::isBallTrajectoryNearUnit(Unit *unit, fx32 x, fx32 y)
-{
-    (void)unit; (void)x; (void)y;
+    ShootRecord *record = getCurrentShootRecord();
+    InvalidateFieldPos(outPos);
+    if (record->hasGoalPosition()) {
+        allowLivePlay = TRUE;
+    }
+    if (!isEventPlaying() && !allowLivePlay) {
+        return FALSE;
+    }
+    if (record->hasGoalPosition() && !IsFieldPosInvalid(&record->goalPos)) {
+        outPos->x = record->goalPos.x;
+        outPos->z = record->goalPos.z;
+        return TRUE;
+    }
     return FALSE;
 }
-#else
-asm BOOL CUtilGame::isBallTrajectoryNearUnit(Unit *unit, fx32 x, fx32 y)
+
+void CUtilGame::applyGoalPosition(const FieldPos *position)
 {
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r6, r0
-    mov r5, r1
-    bl _ZN9CUtilGame21getCurrentShootRecordEv
-    mov r4, r0
-    mov r0, r6
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    bne ibtn_L1
-    ldr r0, =gGameData
-    ldrb r0, [r0, #0x1a]
-    cmp r0, #0
-    beq ibtn_L0
-    ldr r0, =gWirelessUtil
-    ldrb r0, [r0, #0x64]
-    cmp r0, #0
-    beq ibtn_L1
-ibtn_L0:
-    ldr r2, [r5]
-    ldr r0, =gBall
-    ldr r1, [r5, #4]
-    str r2, [r0]
-    str r1, [r0, #4]
-    ldrb r0, [r4, #0x10]
-    orr r0, r0, #0x10
-    strb r0, [r4, #0x10]
-    ldrsb r0, [r4, #0xc]
-    bl _Z14GetUnitTeamIdxi
-    mov r1, r0
-    mov r0, r6
-    bl _ZN9CUtilGame19onFeverGaugeChangedEii
-    mov r1, #1
-    mov r0, r6
-    mov r2, r1
-    bl _ZN9CUtilGame16updateFieldUnitsEii
-    ldmfd sp!, {r4, r5, r6, pc}
-ibtn_L1:
-    mov r0, r6
-    bl _ZN9CUtilGame15stepEventReplayEv
-    ldmfd sp!, {r4, r5, r6, pc}
+    ShootRecord *record = getCurrentShootRecord();
+    if (!isEventPlaying() && (!gGameData.isWirelessMatch || gWirelessUtil.isHost)) {
+        gBall.pos.x = position->x;
+        gBall.pos.y = position->z;
+        record->chainFlags |= 0x10;
+        recordGoal(GetUnitTeamIdx(record->shooterIdx));
+        updateFieldUnits(TRUE, TRUE);
+    } else {
+        stepEventReplay();
+    }
 }
-#endif
 
 #ifdef NONMATCHING
 BOOL CUtilGame::checkBallPassInterception(Unit *unit)
@@ -586,66 +507,22 @@ ibau_L3:
 }
 #endif
 
-#ifdef NONMATCHING
-void CUtilGame::onShootEventTriggered(Unit *unit)
+int CUtilGame::calcBallTravelFrames(const BallState *ball, fx32 distance)
 {
-    (void)unit;
+    BallState prediction = *ball;
+    int frames = 0;
+    while (distance > 0) {
+        if (prediction.vel.y <= 0) {
+            return -1;
+        }
+        distance -= ballPhysics->getStepLength(&prediction);
+        resetBallPhysicsState(&prediction);
+        stepBallFlightPhysics(&prediction, prediction.pos.x, prediction.pos.y);
+        updateBallPhysicsFrame(&prediction, prediction.pos.x, prediction.pos.y, FALSE, TRUE);
+        frames++;
+    }
+    return frames;
 }
-#else
-asm void CUtilGame::onShootEventTriggered(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    sub sp, sp, #0x68
-    add r7, sp, #8
-    mov r5, r0
-    mov r8, r1
-    mov r4, r2
-    mov r6, #6
-oset_L0:
-    ldmia r8!, {r0, r1, r2, r3}
-    stmia r7!, {r0, r1, r2, r3}
-    subs r6, r6, #1
-    bne oset_L0
-    cmp r4, #0
-    mov r9, #0
-    ble oset_L2
-    add r8, sp, #8
-    mov r7, r9
-    mov r6, #1
-oset_L1:
-    ldr r0, [sp, #0x40]
-    cmp r0, #0
-    addle sp, sp, #0x68
-    mvnle r0, #0
-    ldmlefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    ldr r0, [r5, #0x194]
-    mov r1, r8
-    bl _ZN12CBallPhysics13getStepLengthEP9BallState
-    sub r4, r4, r0
-    mov r0, r5
-    mov r1, r8
-    bl _ZN9CUtilGame21resetBallPhysicsStateEP9BallState
-    mov r0, r5
-    mov r1, r8
-    ldr r2, [sp, #8]
-    ldr r3, [sp, #0xc]
-    bl _ZN9CUtilGame21stepBallFlightPhysicsEP9BallStatell
-    str r7, [sp]
-    str r6, [sp, #4]
-    mov r0, r5
-    mov r1, r8
-    ldr r2, [sp, #8]
-    ldr r3, [sp, #0xc]
-    bl _ZN9CUtilGame22updateBallPhysicsFrameEP9BallStatellhh
-    cmp r4, #0
-    add r9, r9, #1
-    bgt oset_L1
-oset_L2:
-    mov r0, r9
-    add sp, sp, #0x68
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::triggerGoalCelebrationEvent(Unit *unit, int eventType)
@@ -995,7 +872,7 @@ int CUtilGame::getPossessionTeamIdx(void)
     return this->possessionTeamIdx;
 }
 
-void CUtilGame::setPkActiveTeam(int teamIdx)
+void CUtilGame::setPossessionTeamIdx(int teamIdx)
 {
     this->possessionTeamIdx = (u8)teamIdx;
 }
@@ -1005,15 +882,15 @@ s8 CUtilGame::getBallZoneIdx(void)
     return this->ballZoneIdx;
 }
 
-void CUtilGame::setPkPhase(int phase)
+void CUtilGame::setBallZoneIdx(int zoneIndex)
 {
-    if (phase == 0) {
+    if (zoneIndex == 0) {
         gLogicThink.pkResetPendingFlag = 0;
     }
-    if (phase == 1 && isPenaltyShootoutPhase()) {
-        phase = 8;
+    if (zoneIndex == 1 && isPenaltyShootoutPhase()) {
+        zoneIndex = 8;
     }
-    this->ballZoneIdx = (s8)phase;
+    this->ballZoneIdx = (s8)zoneIndex;
 }
 
 int CUtilGame::getMatchPlayState(void)

@@ -114,7 +114,7 @@ void CMainPlayScreenInit::init(void)
     gPlayHudAlpha = 1;
     gPlayHudEnabled = 1;
     gPlayTeamBannerFlags[1] = 0;
-    gGameData.matchResultFlags = 0;
+    gGameData.latestGoal = NULL;
     gWirelessUtil.isHost = (gWirelessUtil.connectionRole == 1) ? 1 : 0;
 
     this->initMatchTeams();

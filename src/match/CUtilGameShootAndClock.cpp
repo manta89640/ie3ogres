@@ -114,14 +114,14 @@ void _ZN4Unit14isActionLockedEv(void);
 void _ZN4Unit6canActEv(void);
 void _ZN6Random5RandBEm(void);
 void _ZN7CConfig8getParamEPKc(void);
-void _ZN9CUtilGame10setPkPhaseEi(void);
+void _ZN9CUtilGame14setBallZoneIdxEi(void);
 void _ZN9CUtilGame12getGoalLineYEil(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame14resetMatchSlotEv(void);
 void _ZN9CUtilGame14setFieldScrollEii(void);
 void _ZN9CUtilGame14setMatchActiveEi(void);
 void _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence(void);
-void _ZN9CUtilGame15setPkActiveTeamEi(void);
+void _ZN9CUtilGame20setPossessionTeamIdxEi(void);
 void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
@@ -901,7 +901,7 @@ f12_L14:
     mov r0, r4
     mov r1, #0
 f12_L15:
-    bl _ZN9CUtilGame15setPkActiveTeamEi
+    bl _ZN9CUtilGame20setPossessionTeamIdxEi
     ldr r1, =gGameData
     ldr r3, [r4, #0x1c4]
     ldr r2, [r1, #4]
@@ -916,7 +916,7 @@ f12_L15:
     bne f12_L16
     mov r0, r4
     mov r1, #0
-    bl _ZN9CUtilGame15setPkActiveTeamEi
+    bl _ZN9CUtilGame20setPossessionTeamIdxEi
 f12_L16:
     cmp r5, #0xf
     bne f12_L17
@@ -930,7 +930,7 @@ f12_L17:
     bl _ZN9CUtilGame20resetPassTargetStateEv
     mov r0, r4
     mov r1, #1
-    bl _ZN9CUtilGame10setPkPhaseEi
+    bl _ZN9CUtilGame14setBallZoneIdxEi
     ldmfd sp!, {r4, r5, r6, pc}
 }
 #endif
@@ -1840,16 +1840,16 @@ int CUtilGame::adjustUnitStaminaPercent(int unitNo, int percent, int useMaximum)
 void CUtilGame::startScriptedPk(int side, BOOL resume)
 {
     if (!resume) {
-        setPkPhase(6);
+        setBallZoneIdx(6);
     } else {
-        setPkPhase(1);
+        setBallZoneIdx(1);
     }
     setMatchPlayState(15);
     setMatchClockFrozen(TRUE);
     if (side == 1) {
-        setPkActiveTeam(0);
+        setPossessionTeamIdx(0);
     } else {
-        setPkActiveTeam(1);
+        setPossessionTeamIdx(1);
     }
     scriptedPkActive = TRUE;
 }

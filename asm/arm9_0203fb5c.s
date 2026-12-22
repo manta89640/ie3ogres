@@ -709,10 +709,10 @@ _020404A8:
 
 	arm_func_start _Z23GetTeamCurrentGoalScorei
 _Z23GetTeamCurrentGoalScorei: ; 0x020404BC
-	ldr r1, _020404C8 ; =0x020A06D8
+	ldr r1, matchTeamScoresAddress ; =0x020A06D8
 	ldrb r0, [r1, r0]
 	bx lr
-_020404C8: .word gMatchBattleCtrl
+matchTeamScoresAddress: .word gMatchTeamScores
 	arm_func_end _Z23GetTeamCurrentGoalScorei
 
 	arm_func_start _Z18InvalidateFieldPosPv

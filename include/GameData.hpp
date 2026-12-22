@@ -4,6 +4,8 @@
 
 #include "cnvdat.h"
 
+struct GoalRecord;
+
 class CGameData
 {
 public:
@@ -87,7 +89,7 @@ public:
     u32 eventCountdown;
     u32 pendingEventId;
     u32 eventParameter;
-    u32 matchResultFlags;
+    GoalRecord *latestGoal;
     st_save_game_data saveGameData;
     st_save_practice savePractice;
     u8 practiceSaveFlags[4];

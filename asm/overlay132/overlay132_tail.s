@@ -72,7 +72,7 @@
 	.public _ZN9CUtilGame18triggerShootBattleEP4UnitS1_
 	.public _ZN9CUtilGame19applyShootCurveSpinEP9BallStatel
 	.public _ZN9CUtilGame19notifyBallKickEventEi
-	.public _ZN9CUtilGame19onFeverGaugeChangedEii
+	.public _ZN9CUtilGame10recordGoalEi
 	.public _ZN9CUtilGame19onMatchClockStartedEv
 	.public _ZN9CUtilGame19onSetPieceSetupDoneEP4Uniti
 	.public _ZN9CUtilGame19resetAwayEventQueueEv
@@ -82,7 +82,7 @@
 	.public _ZN9CUtilGame20canUseCommandInMatchEi
 	.public _ZN9CUtilGame20evalDefenseLineDepthEP4UnitP8FieldPos
 	.public _ZN9CUtilGame20findAntiShootBlockerEP4Unit
-	.public _ZN9CUtilGame20resetAllMatchTargetsEv
+	.public _ZN9CUtilGame20resetAllMatchTargetsEi
 	.public _ZN9CUtilGame20setFieldScrollBoundsEiiii
 	.public _ZN9CUtilGame20updateAwayEventQueueEv
 	.public _ZN9CUtilGame20updateHomeEventQueueEv
@@ -391,12 +391,12 @@
 .public _ZN9CUtilGame24calcUnitSprintSpeedBonusEP4Unit
 .public _ZN9CUtilGame26getTeamFormationPowerBonusEi
 .public gExecReplayConfigKey
-.public _ZN9CUtilGame10setPkPhaseEi
+.public _ZN9CUtilGame14setBallZoneIdxEi
 .public _ZN9CUtilGame14getBallZoneIdxEv
 .public _ZN9CUtilGame15getPkGoalkeeperEi
 .public _ZN9CUtilGame15setMatchFlag3B4Eh
 .public _ZN9CUtilGame15setMatchFlag3B6Eh
-.public _ZN9CUtilGame15setPkActiveTeamEi
+.public _ZN9CUtilGame20setPossessionTeamIdxEi
 .public _ZN9CUtilGame16getFieldAreaRectEi
 .public _ZN9CUtilGame16getTeamPitchSideEi
 .public _ZN9CUtilGame22isPenaltyShootoutPhaseEv

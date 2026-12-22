@@ -6770,7 +6770,7 @@ _020C2844:
 	bne _020C2C30
 	ldr r0, [r7]
 	mov r1, #8
-	bl _ZN9CUtilGame10setPkPhaseEi
+	bl _ZN9CUtilGame14setBallZoneIdxEi
 	ldr r0, [r7]
 	mov r1, r8
 	bl _ZN9CUtilGame17setMatchPlayStateEi
@@ -13293,7 +13293,7 @@ _020C83B8:
 	ldr r5, _020C8838 ; 0x02099EF0
 	mov r1, r0
 	ldr r0, [r5]
-	bl _ZN9CUtilGame15setPkActiveTeamEi
+	bl _ZN9CUtilGame20setPossessionTeamIdxEi
 	ldr r0, [r5]
 	bl _ZN9CUtilGame14getBallZoneIdxEv
 	mov r8, r0
@@ -13305,7 +13305,7 @@ _020C83B8:
 	bl FUN_ov1_020cbf60
 	mov r1, r0
 	ldr r0, [r5]
-	bl _ZN9CUtilGame10setPkPhaseEi
+	bl _ZN9CUtilGame14setBallZoneIdxEi
 	mov r0, #1
 	strb r0, [r9, #0x1d]
 _020C8480:
@@ -21852,7 +21852,7 @@ _020CF504:
 	cmp r1, #0
 	bne _020CF538
 	mov r1, r4
-	bl _ZN9CUtilGame10setPkPhaseEi
+	bl _ZN9CUtilGame14setBallZoneIdxEi
 _020CF538:
 	mov r4, #1
 	strb r4, [r9, #0x1d]
@@ -29721,7 +29721,7 @@ _020D64C4:
 	movs r1, r0
 	beq _020D64E0
 	ldr r0, [r5]
-	bl _ZN9CUtilGame24isBallTrajectoryNearUnitEP4Unitll
+	bl _ZN9CUtilGame17applyGoalPositionEPK8FieldPos
 _020D64E0:
 	ldr r6, _020D657C ; =0x020AF81C
 	mov r7, #0
@@ -29808,12 +29808,12 @@ FUN_ov1_020d658c: ; 0x020D658C
 	mov r1, r6
 	mov r2, r7
 	mov r3, #0
-	bl _ZN9CUtilGame26setShootMissReasonAndPauseEii
+	bl _ZN9CUtilGame18getRecordedGoalPosEP8FieldPosi
 	cmp r0, #0
 	beq _020D6640
 	ldr r0, [r5]
 	mov r1, r6
-	bl _ZN9CUtilGame24isBallTrajectoryNearUnitEP4Unitll
+	bl _ZN9CUtilGame17applyGoalPositionEPK8FieldPos
 	mov r0, r4
 	mov r1, #1
 	bl FUN_ov1_020d6244
@@ -29874,12 +29874,12 @@ FUN_ov1_020d6694: ; 0x020D6694
 	mov r1, r6
 	mov r2, r7
 	mov r3, #0
-	bl _ZN9CUtilGame26setShootMissReasonAndPauseEii
+	bl _ZN9CUtilGame18getRecordedGoalPosEP8FieldPosi
 	cmp r0, #0
 	beq _020D6730
 	ldr r0, [r5]
 	mov r1, r6
-	bl _ZN9CUtilGame24isBallTrajectoryNearUnitEP4Unitll
+	bl _ZN9CUtilGame17applyGoalPositionEPK8FieldPos
 	mov r0, r4
 	mov r1, #1
 	bl FUN_ov1_020d6244
@@ -30153,12 +30153,12 @@ _020D6AC8:
 	mov r1, r4
 	mov r2, r5
 	mov r3, r9
-	bl _ZN9CUtilGame26setShootMissReasonAndPauseEii
+	bl _ZN9CUtilGame18getRecordedGoalPosEP8FieldPosi
 	cmp r0, #0
 	beq _020D6B30
 	ldr r0, [r8]
 	mov r1, r4
-	bl _ZN9CUtilGame24isBallTrajectoryNearUnitEP4Unitll
+	bl _ZN9CUtilGame17applyGoalPositionEPK8FieldPos
 	mov r0, r6
 	mov r1, #1
 	bl FUN_ov1_020d6244
@@ -35585,7 +35585,7 @@ _020DB47C:
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r0, [r4]
 	mov r1, #8
-	bl _ZN9CUtilGame10setPkPhaseEi
+	bl _ZN9CUtilGame14setBallZoneIdxEi
 	ldr r0, [r4]
 	mov r1, r6
 	bl _ZN9CUtilGame17setMatchPlayStateEi
@@ -48453,10 +48453,10 @@ _020E6860:
 	ldrb r1, [r6, #0x39]
 	strb r1, [r5, #0x99]
 	ldrb r1, [r6, #0x3a]
-	bl _ZN9CUtilGame15setPkActiveTeamEi
+	bl _ZN9CUtilGame20setPossessionTeamIdxEi
 	ldrb r1, [r6, #0x3b]
 	ldr r0, [r4]
-	bl _ZN9CUtilGame10setPkPhaseEi
+	bl _ZN9CUtilGame14setBallZoneIdxEi
 	b _020E6D90
 _020E68A8:
 	add r0, r6, r8

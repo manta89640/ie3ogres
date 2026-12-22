@@ -136,7 +136,7 @@ void _ZN9CUtilGame27isTacticsCmdValidForContextEii(void);
 void _ZdlPv(void);
 void _s32_div_f(void);
 extern u8 gGameData[];
-extern u8 gMatchBattleCtrl[];
+extern u8 gMatchTeamScores[];
 extern u8 gMatchCollisionHelperVtbl[];
 extern u8 gMatchFrameTimer[];
 extern u8 gWirelessUtil[];
@@ -2220,7 +2220,7 @@ BOOL CUtilGame::rollTacticsTargetTeam(int unused)
 {
     int userTeam = GetUserTeamIdx();
     int oppTeam = GetOpponentTeamIdx();
-    int chance = (gMatchBattleCtrl[userTeam] - gMatchBattleCtrl[oppTeam]) * 5;
+    int chance = (gMatchTeamScores[userTeam] - gMatchTeamScores[oppTeam]) * 5;
     chance += 5;
     if (chance < 0)
     {
@@ -3443,11 +3443,11 @@ extern "C" asm void _Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEv
     cmp r0, #1
     bne L__Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEvent__0215B0D4
     bl _Z14GetUserTeamIdxv
-    ldr r1, =gMatchBattleCtrl
+    ldr r1, =gMatchTeamScores
     b L__Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEvent__0215B0E0
 L__Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEvent__0215B0D4:
     bl _Z14GetUserTeamIdxv
-    ldr r1, =gMatchBattleCtrl
+    ldr r1, =gMatchTeamScores
     eor r0, r0, #1
 L__Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEvent__0215B0E0:
     ldrb r0, [r1, r0]
@@ -3489,12 +3489,12 @@ extern "C" asm void _Z24ScriptCondScoreDiffCheckP18CSceneScriptThreadP12SScriptE
     bne L__Z24ScriptCondScoreDiffCheckP18CSceneScriptThreadP12SScriptEvent__0215B168
     bl _Z14GetUserTeamIdxv
     ldr r2, [sp, #4]
-    ldr r1, =gMatchBattleCtrl
+    ldr r1, =gMatchTeamScores
     b L__Z24ScriptCondScoreDiffCheckP18CSceneScriptThreadP12SScriptEvent__0215B178
 L__Z24ScriptCondScoreDiffCheckP18CSceneScriptThreadP12SScriptEvent__0215B168:
     bl _Z14GetUserTeamIdxv
     ldr r2, [sp, #4]
-    ldr r1, =gMatchBattleCtrl
+    ldr r1, =gMatchTeamScores
     eor r0, r0, #1
 L__Z24ScriptCondScoreDiffCheckP18CSceneScriptThreadP12SScriptEvent__0215B178:
     strb r2, [r1, r0]

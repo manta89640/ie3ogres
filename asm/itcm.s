@@ -269,7 +269,7 @@ _01FF88E4:
 _01FF88F8:
 	mov r1, #3
 _01FF88FC:
-	bl _ZN9CUtilGame10setPkPhaseEi
+	bl _ZN9CUtilGame14setBallZoneIdxEi
 	mov r0, r4
 	mov r1, #7
 	bl _ZN9CUtilGame17setMatchPlayStateEi
@@ -277,14 +277,14 @@ _01FF88FC:
 	bl _Z18GetOpponentTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r4
-	bl _ZN9CUtilGame15setPkActiveTeamEi
+	bl _ZN9CUtilGame20setPossessionTeamIdxEi
 	mov r5, #4
 	ldr r2, _01FF8954 ; =0x00010008
 	mov r0, r4
 	mov r1, r5
 	str r5, [r4, #0x1c0]
 	str r2, [r4, #0x1bc]
-	bl _ZN9CUtilGame20resetAllMatchTargetsEv
+	bl _ZN9CUtilGame20resetAllMatchTargetsEi
 	sub r0, r5, #5
 	strb r0, [r4, #0x332]
 	strb r0, [r4, #0x333]
@@ -331,7 +331,7 @@ _ZN9CUtilGame23updateSpecialBallEffectEv: ; 0x01FF89C0
 	mov r4, r0
 	mov r1, r6
 	ldr r5, _01FF8BE8 ; =0x0209A2C0
-	bl _ZN9CUtilGame20resetAllMatchTargetsEv
+	bl _ZN9CUtilGame20resetAllMatchTargetsEi
 	mov r0, r4
 	mov r1, r6
 	bl _ZN9CUtilGame17setBallBounceFlagEi
@@ -378,7 +378,7 @@ _01FF8A3C:
 	bl _Z18GetOpponentTeamIdxP4Unit
 	mov r1, r0
 	mov r0, r4
-	bl _ZN9CUtilGame15setPkActiveTeamEi
+	bl _ZN9CUtilGame20setPossessionTeamIdxEi
 	mov r0, r4
 	bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
 	cmp r0, #0
@@ -390,7 +390,7 @@ _01FF8A3C:
 _01FF8AB0:
 	mov r0, r4
 	mov r1, #0
-	bl _ZN9CUtilGame15setPkActiveTeamEi
+	bl _ZN9CUtilGame20setPossessionTeamIdxEi
 _01FF8ABC:
 	ldr r0, _01FF8BEC ; =0x0209A720
 	ldr r1, [r0, #0xe0]
@@ -407,7 +407,7 @@ _01FF8ABC:
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
 	mov r1, #5
-	bl _ZN9CUtilGame10setPkPhaseEi
+	bl _ZN9CUtilGame14setBallZoneIdxEi
 	mov r0, r4
 	mov r1, #2
 	bl _ZN9CUtilGame17setMatchPlayStateEi
@@ -438,7 +438,7 @@ _01FF8B2C:
 _01FF8B64:
 	mov r0, r4
 	mov r1, #6
-	bl _ZN9CUtilGame10setPkPhaseEi
+	bl _ZN9CUtilGame14setBallZoneIdxEi
 	mov r6, #3
 	mov r0, r4
 	mov r1, r6
@@ -455,7 +455,7 @@ _01FF8BA0:
 	mov r6, #7
 	mov r0, r4
 	mov r1, r6
-	bl _ZN9CUtilGame10setPkPhaseEi
+	bl _ZN9CUtilGame14setBallZoneIdxEi
 	mov r0, r4
 	mov r1, #4
 	bl _ZN9CUtilGame17setMatchPlayStateEi
@@ -2314,7 +2314,7 @@ _01FFA594:
 	mov r0, r4
 	beq _01FFA620
 	mov r1, r5
-	bl _ZN9CUtilGame10setPkPhaseEi
+	bl _ZN9CUtilGame14setBallZoneIdxEi
 	ldrb r0, [r11, #4]
 	cmp r0, #1
 	mov r0, r4
@@ -2325,12 +2325,12 @@ _01FFA618:
 	b _01FFA630
 _01FFA620:
 	mov r1, #8
-	bl _ZN9CUtilGame10setPkPhaseEi
+	bl _ZN9CUtilGame14setBallZoneIdxEi
 	mov r0, r4
 _01FFA62C:
 	mov r1, r7
 _01FFA630:
-	bl _ZN9CUtilGame15setPkActiveTeamEi
+	bl _ZN9CUtilGame20setPossessionTeamIdxEi
 	mov r8, #0
 	mov r0, r4
 	mov r1, r8

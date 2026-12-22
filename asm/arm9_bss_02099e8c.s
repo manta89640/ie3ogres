@@ -669,8 +669,8 @@ unk_020A06D2:
 	.global unk_020A06D6
 unk_020A06D6:
 	.space 0x02
-	.global gMatchBattleCtrl
-gMatchBattleCtrl:
+	.global gMatchTeamScores
+gMatchTeamScores:
 	.space 0x28
 	.global unk_020A0700
 unk_020A0700:

@@ -73,7 +73,7 @@ void _ZN4Unit14setThinkActionEi(void);
 void _ZN4Unit16removeFieldFlagsEt(void);
 void _ZN4Unit9isStunnedEv(void);
 void _ZN9CUtilGame10isSameUnitEP4UnitS1_(void);
-void _ZN9CUtilGame10setPkPhaseEi(void);
+void _ZN9CUtilGame14setBallZoneIdxEi(void);
 void _ZN9CUtilGame12getDirToBallEll(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _ZN9CUtilGame15isAttackingUnitEP4Unit(void);
@@ -530,7 +530,7 @@ uusm_L5:
     beq uusm_L6
     mov r0, r9
     mov r1, r4
-    bl _ZN9CUtilGame10setPkPhaseEi
+    bl _ZN9CUtilGame14setBallZoneIdxEi
     mov r0, r9
     bl _ZN9CUtilGame23onSetPieceBallActivatedEv
 uusm_L6:

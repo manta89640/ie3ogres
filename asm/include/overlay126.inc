@@ -102,7 +102,7 @@
 .public _ZN9CUtilGame20getUnitOffensePosPtrEi
 .public _ZN9CUtilGame20getUnitDefensePosPtrEi
 .public _ZN9CUtilGame17isBallZonePkShootEi
-.public _ZN9CUtilGame10setPkPhaseEi
+.public _ZN9CUtilGame14setBallZoneIdxEi
 .public _ZN9CUtilGame22updateBallGroundShadowEv
 .public _ZN9CUtilGame24isSpecialShootAnimActiveEv
 .public _ZN9CUtilGame23updateSpecialBallEffectEv
@@ -265,7 +265,7 @@
 .public _ZN9CUtilGame19setCommandPauseFlagEii
 .public _ZN11CLogicThink14sortUnitIdListEPtiii
 .public _ZN9CUtilGame12isPkFinishedEv
-.public _ZN9CUtilGame15setPkActiveTeamEi
+.public _ZN9CUtilGame20setPossessionTeamIdxEi
 .public _ZN9CUtilGame17getMatchCalcParamEi
 .public _Z19IsWirelessMatchModev
 .public _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos

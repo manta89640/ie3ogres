@@ -2,6 +2,7 @@
 
 // clang-format off
 #include <nitro.h>
+#include "CThinkManager.hpp"
 // clang-format on
 
 typedef enum {
@@ -12,16 +13,12 @@ typedef enum {
     ELEMENT_EARTH = 4,
 } UnitElement;
 
-struct FieldPos;
-struct FieldRect;
 struct SUnitFieldPresence;
 struct Unit;
-class CThinkManager;
 struct SThinkActionData;
 struct SCommandInfo;
 struct STeamRoster;
 
-struct BallState;
 struct SFieldEnvData;
 
 class CMatchCollisionHelper
@@ -149,7 +146,7 @@ struct EncountRecord {
 };
 
 struct ShootRecord {
-    u8 shotInfo[8];
+    FieldPos goalPos;
     s16 shooterCmd;
     s16 keeperCmd;
     s8 shooterIdx;
@@ -165,6 +162,7 @@ struct ShootRecord {
     u8 keeperPowerLo;
     u8 powerHiBits;
 
+    BOOL hasGoalPosition(void) const { return (chainFlags & 0x10) != 0; }
     BOOL isSpecialShoot502(void);
     BOOL isFirstShootStep(void);
     int getShooterPower(void);
@@ -330,8 +328,10 @@ public:
     GoalRecord *getGoalRecordAt(int teamIdx, int idx);
     u8 getTeamPkScore(int teamIdx);
     void clearShootMissAndRestoreState(void);
-    void setShootMissReasonAndPause(int reason, int subState);
-    BOOL isBallTrajectoryNearUnit(Unit *unit, fx32 x, fx32 y);
+    BOOL getRecordedGoalPos(FieldPos *outPos, BOOL allowLivePlay);
+    void recordGoal(int teamIndex);
+    void resetAllMatchTargets(int resetFlags);
+    void applyGoalPosition(const FieldPos *position);
     BOOL checkBallPassInterception(Unit *unit);
     void triggerGoalCelebrationEvent(Unit *unit, int eventType);
     void updateGoalCelebrationStep(void);
@@ -411,7 +411,7 @@ public:
     void setShootMissReason(int reason);
     BOOL isMatchPlayStateLocked(void);
     BOOL isBallApproachingUnit(Unit *unit);
-    void onShootEventTriggered(Unit *unit);
+    int calcBallTravelFrames(const BallState *ball, fx32 distance);
     BOOL isMiniMatchActive(void);
     void updateSetPieceAutoKickA(void);
     void updateSetPieceAutoKickB(void);
@@ -688,8 +688,8 @@ public:
     void resetPkRoundState(int arg);
     void updatePkTurnState(void);
     BOOL isPkFinished(void);
-    void setPkActiveTeam(int teamIdx);
-    void setPkPhase(int phase);
+    void setPossessionTeamIdx(int teamIdx);
+    void setBallZoneIdx(int zoneIndex);
 
     u8 getShootTeamFlag(int teamIdx);
     void setShootSelectedCmd(int teamIdx, int cmdId);
@@ -928,7 +928,7 @@ private:
     u8 teamPkScores[2];
     u8 midDataB5a1[0x02];
     u8 minTeamPlayers[2];
-    u8 pkStateResetFlag;
+    u8 playResetFlags;
     u8 encountResolvedFlag;
     u8 replayAbortFlag;
     u8 scriptedPkActive;

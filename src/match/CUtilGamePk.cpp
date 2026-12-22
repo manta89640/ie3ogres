@@ -281,8 +281,8 @@ void CUtilGame::recordPkKickResult(int result)
         teamIdx = 1;
     }
     pkState.kickResult[teamIdx] = result;
-    setPkActiveTeam(GetOpponentTeamIdxByIdx(teamIdx));
-    setPkPhase(8);
+    setPossessionTeamIdx(GetOpponentTeamIdxByIdx(teamIdx));
+    setBallZoneIdx(8);
     if (result == 1) {
         pkState.score[teamIdx]++;
         if (pkState.score[teamIdx] == 200) {

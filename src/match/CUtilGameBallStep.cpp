@@ -97,7 +97,7 @@ void CUtilGame::updateBallMain(void)
     } else if (!gBall.isStopped()) {
         updateFreeBallFlight();
     } else if (isBallZonePkShoot(getBallZoneIdx()) && gGameData.matchPhase == 13) {
-        setPkPhase(8);
+        setBallZoneIdx(8);
         recordPkKickResult(2);
         return;
     }

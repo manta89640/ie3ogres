@@ -14,11 +14,11 @@
 .public _ZN9CUtilGame17getMatchPlayStateEv
 .public _ZN9CUtilGame17getSetPieceStateAEv
 .public _ZN9CUtilGame14getBallZoneIdxEv
-.public _ZN9CUtilGame10setPkPhaseEi
+.public _ZN9CUtilGame14setBallZoneIdxEi
 .public _ZN9CUtilGame17setMatchPlayStateEi
 .public _Z18GetOpponentTeamIdxP4Unit
-.public _ZN9CUtilGame15setPkActiveTeamEi
-.public _ZN9CUtilGame20resetAllMatchTargetsEv
+.public _ZN9CUtilGame20setPossessionTeamIdxEi
+.public _ZN9CUtilGame20resetAllMatchTargetsEi
 .public gLogicThink
 .public gBall
 .public _ZN9CUtilGame18updateBallArcStateEP9BallStatei
