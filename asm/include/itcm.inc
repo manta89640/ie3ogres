@@ -11,11 +11,11 @@
 .public _Z7GetUniti
 .public _ZN12SCommandInfo15isNotFlag200BitEv
 .public _ZN9CUtilGame23resetSetPieceTimerStateEv
-.public _ZN9CUtilGame21isMatchStoppedOrEventEv
+.public _ZN9CUtilGame17getMatchPlayStateEv
 .public _ZN9CUtilGame17getSetPieceStateAEv
 .public _ZN9CUtilGame14getBallZoneIdxEv
 .public _ZN9CUtilGame10setPkPhaseEi
-.public _ZN9CUtilGame17setMatchPlayStateEh
+.public _ZN9CUtilGame17setMatchPlayStateEi
 .public _Z18GetOpponentTeamIdxP4Unit
 .public _ZN9CUtilGame15setPkActiveTeamEi
 .public _ZN9CUtilGame20resetAllMatchTargetsEv

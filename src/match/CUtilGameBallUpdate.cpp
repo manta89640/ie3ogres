@@ -472,7 +472,7 @@ void CUtilGame::syncBallRenderPos(BallState *ball)
 void CUtilGame::updateBallPhysicsFrame(BallState *ball, fx32 arg2, fx32 arg3, u8 arg4, u8 arg5)
 {
     BOOL wasStopped = ball->isStopped() ? TRUE : FALSE;
-    ballPhysics->updateFrame(ball, arg2, arg3, isMatchStoppedOrEvent(), arg4 != 0);
+    ballPhysics->updateFrame(ball, arg2, arg3, getMatchPlayState(), arg4 != 0);
     if (arg5 == 0 && !wasStopped && ball->isStopped()) {
         onBallStopped();
     }

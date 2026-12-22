@@ -4038,7 +4038,7 @@ _020C02E0:
 	str r6, [r8, #0x4c]
 	strb r7, [r8, #0x1d]
 	ldr r0, [r5]
-	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+	bl _ZN9CUtilGame17getMatchPlayStateEv
 	cmp r0, #0xf
 	bne _020C030C
 	str r7, [r8, #0x14]
@@ -4370,7 +4370,7 @@ _020C0740:
 	bne _020C0774
 	ldr r0, [r7]
 	mov r1, r4
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 _020C0774:
 	ldr r0, _020C0A84 ; =g3DFieldSprite
 	mov r1, r5
@@ -4531,7 +4531,7 @@ _020C0994:
 _020C09B0:
 	ldr r0, [r7]
 	mov r1, #0
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	b _020C0A4C
 _020C09C0:
 	b _020C0A4C
@@ -4966,7 +4966,7 @@ FUN_ov1_020c0f4c: ; 0x020C0F4C
 	bl _ZN9CUtilGame17updatePkTurnStateEv
 	ldr r0, [r5]
 	mov r1, #0xc
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldr r0, _020C10A0 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -5002,7 +5002,7 @@ _020C1000:
 	bl _ZN9CUtilGame17updatePkTurnStateEv
 	ldr r0, [r5]
 	mov r1, #0xc
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldr r0, _020C10A0 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -5045,7 +5045,7 @@ FUN_ov1_020c10a4: ; 0x020C10A4
 	mov r6, #0
 	ldr r0, [r5]
 	mov r1, r6
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldr r1, _020C11D8 ; =0x0209A2C0
 	ldr r0, [r5]
 	ldrb r1, [r1, #0x59]
@@ -5092,7 +5092,7 @@ _020C1144:
 	beq _020C11AC
 	ldr r0, [r5]
 	mov r1, #0xc
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldr r0, _020C11E0 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -5424,7 +5424,7 @@ _020C15D0:
 _020C15E0:
 	ldr r5, _020C1658 ; 0x02099EF0
 	ldr r0, [r5]
-	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+	bl _ZN9CUtilGame17getMatchPlayStateEv
 	cmp r0, #0xd
 	bne _020C1638
 	ldr r0, [r4, #4]
@@ -5452,7 +5452,7 @@ _020C1644:
 	ldr r0, _020C1658 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C1658: .word gUtilGame
 _020C165C: .word gPlayLoader
@@ -6773,7 +6773,7 @@ _020C2844:
 	bl _ZN9CUtilGame10setPkPhaseEi
 	ldr r0, [r7]
 	mov r1, r8
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldr r0, [r7]
 	bl _ZN9CUtilGame17prepareNextPkKickEv
 	ldr r0, [r7]
@@ -6952,7 +6952,7 @@ _020C2AE8:
 	cmp r6, #0
 	bne _020C2B24
 	ldr r0, [r7]
-	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+	bl _ZN9CUtilGame17getMatchPlayStateEv
 	cmp r0, #0
 	mov r1, #1
 	ldr r0, [r7]
@@ -12354,7 +12354,7 @@ _020C76C4:
 	bl _ZN9CUtilGame17setMatchEventModeEi
 	ldr r0, [r4]
 	mov r1, #6
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	mov r0, r7
 	bl FUN_ov1_020c404c
 	ldr r0, [r4]
@@ -12831,7 +12831,7 @@ _020C7DB8:
 	bl _ZN9CUtilGame17setMatchEventModeEi
 	ldr r0, [r4]
 	mov r1, #6
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldr r0, [r8, #0x338]
 	cmp r0, #1
 	bne _020C7E50
@@ -14493,7 +14493,7 @@ _020C9518:
 	bl _ZN9CUtilGame17setMatchEventModeEi
 	ldr r0, [r7]
 	mov r1, #6
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	mov r0, r6
 	bl FUN_ov1_020d6784
 	b _020C95B0
@@ -29613,7 +29613,7 @@ FUN_ov1_020d6324: ; 0x020D6324
 	bl FUN_ov1_020bffd4
 	ldr r0, [r5]
 	mov r1, r6
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D6364:
 	ldrsh r7, [r0, #0x1c]
@@ -29640,7 +29640,7 @@ _020D63A4:
 	ldr r0, _020D6438 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D63C4:
 	mov r2, #0
@@ -29669,7 +29669,7 @@ _020D6418:
 	ldr r0, _020D6438 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldr r0, _020D644C ; =g3DFieldSprite
 	ldr r0, [r0]
 	bl _Z25ResetPlayScreenTacticsGfxPv
@@ -29698,7 +29698,7 @@ FUN_ov1_020d6450: ; 0x020D6450
 	bl FUN_ov1_020bffd4
 	ldr r0, [r5]
 	mov r1, r6
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D6490:
 	ldrsh r1, [r0, #0x1c]
@@ -29712,7 +29712,7 @@ _020D6490:
 	ldr r0, _020D6578 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D64C4:
 	ldr r5, _020D6578 ; 0x02099EF0
@@ -30714,7 +30714,7 @@ _020D72A0:
 	ldr r0, _020D72F4 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldmfd sp!, {r4, pc}
 _020D72D0:
 	bl FUN_ov1_020d6ef8
@@ -30846,7 +30846,7 @@ _020D7498:
 	ldr r0, _020D74B8 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldr r0, _020D74C4 ; =g3DFieldSprite
 	ldr r0, [r0]
 	bl _Z25ResetPlayScreenTacticsGfxPv
@@ -30902,7 +30902,7 @@ _020D751C:
 	ldr r0, _020D7590 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	mov r0, r5
 	mov r1, #4
 	bl FUN_ov1_020bffd4
@@ -31033,7 +31033,7 @@ _020D76F8:
 _020D7724:
 	ldr r0, [r4]
 	mov r1, #0
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldr r4, _020D7764 ; =g3DFieldSprite
 	ldr r0, [r4]
 	bl _Z25ResetPlayScreenTacticsGfxPv
@@ -31381,7 +31381,7 @@ _020D7C04:
 	ldr r0, _020D7C1C ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _020D7C1C: .word gUtilGame
@@ -31439,7 +31439,7 @@ _020D7CB0:
 	bl _ZN9CUtilGame17setMatchEventModeEi
 	ldr r0, [r4]
 	mov r1, #6
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldmfd sp!, {r3, r4, r5, pc}
 _020D7CDC: .word gGameData
 _020D7CE0: .word gUtilGame
@@ -31673,7 +31673,7 @@ _020D8008:
 	ldr r0, _020D8034 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldr r0, _020D8048 ; =g3DFieldSprite
 	ldr r0, [r0]
 	bl _Z25ResetPlayScreenTacticsGfxPv
@@ -31733,7 +31733,7 @@ FUN_ov1_020d80cc: ; 0x020D80CC
 	mov r6, r0
 	ldr r0, [r4]
 	ldr r7, _020D83DC ; =0x020A0640
-	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+	bl _ZN9CUtilGame17getMatchPlayStateEv
 	cmp r0, #0x11
 	addls pc, pc, r0, lsl #2
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -31895,7 +31895,7 @@ _020D8310:
 _020D831C:
 	ldr r0, [r4]
 	mov r1, #0
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020D832C:
 	ldrb r0, [r7, #0x1a]
@@ -31909,7 +31909,7 @@ _020D8348:
 	mov r5, #0
 	ldr r0, [r4]
 	mov r1, r5
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldrb r0, [r7, #0x1a]
 	cmp r0, #0
 	beq _020D8374
@@ -35567,7 +35567,7 @@ _020DB47C:
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r4, _020DB4EC ; 0x02099EF0
 	ldr r0, [r4]
-	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+	bl _ZN9CUtilGame17getMatchPlayStateEv
 	cmp r0, #0xc
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r6, #0
@@ -35588,7 +35588,7 @@ _020DB47C:
 	bl _ZN9CUtilGame10setPkPhaseEi
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldmfd sp!, {r4, r5, r6, pc}
 _020DB4E8: .word gGameData
 _020DB4EC: .word gUtilGame

@@ -192,7 +192,7 @@ void _ZN9CUtilGame17isTeamFeverActiveEi(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame17setMatchEventModeEi(void);
 void _ZN9CUtilGame17setMatchHudActiveEi(void);
-void _ZN9CUtilGame17setMatchPlayStateEh(void);
+void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame17setSetPieceStateAEi(void);
 void _ZN9CUtilGame17setSetPieceStateBEi(void);
 void _ZN9CUtilGame18allocEncountRecordEv(void);
@@ -244,7 +244,7 @@ void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame21getUnitTeamBasePosPtrEP4Unit(void);
 void _ZN9CUtilGame21isBallAboveHeadHeightEl(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
-void _ZN9CUtilGame21isMatchStoppedOrEventEv(void);
+void _ZN9CUtilGame17getMatchPlayStateEv(void);
 void _ZN9CUtilGame21markOpponentBallTouchEP4UnitS1_P9BallState(void);
 void _ZN9CUtilGame21rebuildThinkUnitTableEv(void);
 void _ZN9CUtilGame22applyShootCommandBonusEP4UnitPK12SCommandInfo(void);
@@ -1763,7 +1763,7 @@ L__ZN9CUtilGame17onLooseBallCaughtEP4Unit__0214A1D0:
     strneb r1, [r0, #0x12]
     mov r0, r7
     mov r1, r4
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r7
     mov r1, r4
     bl _ZN9CUtilGame17setMatchEventModeEi
@@ -1909,7 +1909,7 @@ L__ZN9CUtilGame25onSpecialCommandTriggeredEi__0214A410:
     ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
     mov r0, r10
     mov r1, r6
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r10
     mov r1, r7
     bl _ZN9CUtilGame17setMatchEventModeEi
@@ -1992,7 +1992,7 @@ L__ZN9CUtilGame19notifyBallKickEventEi__0214A530:
     bl _ZN9CUtilGame23checkShootGoalCollisionEP9BallStatei
     mov r0, r10
     mov r1, #6
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r10
     mov r1, #0xa
     bl _ZN9CUtilGame17setMatchEventModeEi
@@ -2010,7 +2010,7 @@ L__ZN9CUtilGame19notifyBallKickEventEi__0214A580:
     bne L__ZN9CUtilGame19notifyBallKickEventEi__0214A610
     mov r0, r10
     mov r1, #6
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r10
     mov r1, #0xb
     bl _ZN9CUtilGame17setMatchEventModeEi
@@ -2159,7 +2159,7 @@ L__ZN9CUtilGame20updateMatchFrameMainEv__0214A780:
     beq L__ZN9CUtilGame20updateMatchFrameMainEv__0214A808
     mov r0, r6
     mov r1, #0xd
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r2, #0xa
     sub r1, r2, #0xb
     mov r3, #5
@@ -2223,7 +2223,7 @@ L__ZN9CUtilGame20updateMatchFrameMainEv__0214A854:
     cmp r0, #0
     bne L__ZN9CUtilGame20updateMatchFrameMainEv__0214A8CC
     mov r0, r6
-    bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+    bl _ZN9CUtilGame17getMatchPlayStateEv
     cmp r0, #0
     bne L__ZN9CUtilGame20updateMatchFrameMainEv__0214A970
 L__ZN9CUtilGame20updateMatchFrameMainEv__0214A8CC:
@@ -5755,7 +5755,7 @@ extern "C" asm void _ZN9CUtilGame21checkAntiShootBlockEP4UnitP9BallState(void)
     mov r9, r1
     mov r5, r2
     ldr r4, =gBall
-    bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+    bl _ZN9CUtilGame17getMatchPlayStateEv
     cmp r0, #0
     bne L__ZN9CUtilGame21checkAntiShootBlockEP4UnitP9BallState__0214DB00
     cmp r9, #0
@@ -8066,7 +8066,7 @@ extern "C" asm void _ZN9CUtilGame19onFeverGaugeChangedEii(void)
     bl _ZN9CUtilGame17setMatchEventModeEi
     mov r0, r9
     mov r1, r10
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     cmp r7, #0
     bne L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FBD0
     mov r0, r9

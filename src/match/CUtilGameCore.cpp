@@ -66,7 +66,7 @@ void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17isTeamFeverActiveEi(void);
 void _ZN9CUtilGame17resetMatchRecordsEv(void);
 void _ZN9CUtilGame17setMatchEventModeEi(void);
-void _ZN9CUtilGame17setMatchPlayStateEh(void);
+void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame18calcBallLandingPosEP9BallStateP8FieldPos(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame18triggerShootBattleEP4UnitS1_(void);
@@ -102,9 +102,9 @@ CUtilGame::CUtilGame()
     this->matchFlag375 = 0;
     this->matchTimer398 = 0;
     this->matchEventBuf = gAllocator.allocate(0x400);
-    this->recordBuf1F4 = gAllocator.allocate(0x384);
-    this->recordBuf1F8 = gAllocator.allocate(0xF78);
-    this->recordBuf1FC = gAllocator.allocate(0xF780);
+    this->replayEventPackets = gAllocator.allocate(0x384);
+    this->replayBallPackets = gAllocator.allocate(0xF78);
+    this->replayUnitPackets = gAllocator.allocate(0xF780);
     this->shootRecords = (ShootRecord *)gAllocator.allocate(0x180);
     this->encountRecords = (EncountRecord *)gAllocator.allocate(0x180);
     this->antiShootRecords = (AntiShootRecord *)gAllocator.allocate(0x300);
@@ -122,9 +122,9 @@ CUtilGame::~CUtilGame()
 void CUtilGame::release(void)
 {
     gAllocator.deallocate(this->matchEventBuf);
-    gAllocator.deallocate(this->recordBuf1F4);
-    gAllocator.deallocate(this->recordBuf1F8);
-    gAllocator.deallocate(this->recordBuf1FC);
+    gAllocator.deallocate(this->replayEventPackets);
+    gAllocator.deallocate(this->replayBallPackets);
+    gAllocator.deallocate(this->replayUnitPackets);
     gAllocator.deallocate(this->shootRecords);
     gAllocator.deallocate(this->encountRecords);
     gAllocator.deallocate(this->antiShootRecords);
@@ -273,7 +273,7 @@ guka_L2:
     mov r0, r10
     orr r2, r2, #0x40
     strb r2, [r5, #0xf]
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     ldrb r1, [r8, #0x5e]
     mov r0, r10
     bl _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi

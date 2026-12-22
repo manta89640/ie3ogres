@@ -39,7 +39,7 @@ void CMainPlayScreenPeriodNormal::recordTaisenRouteResult()
             count = 9999;
         CLogicThink::SetRouteBattleCount(&gTeamTacticsTable, count);
     }
-    if (gUtilGame->isMatchStoppedOrEvent() != 12)
+    if (gUtilGame->getMatchPlayState() != 12)
         return;
     if (gGameData.isWirelessMatch && (!gWirelessUtil.isHost || !IsWirelessBattle()))
         return;
@@ -72,7 +72,7 @@ void CMainPlayScreenPeriodNormal::recordTaisenRouteResult()
             gUtilGame->getPkState(&pk);
             score[0] = pk.score[0];
             score[1] = pk.score[1];
-        } else if (gGameData.teamScores[0] == gGameData.teamScores[1] && gUtilGame->isMatchStoppedOrEvent() != 11) {
+        } else if (gGameData.teamScores[0] == gGameData.teamScores[1] && gUtilGame->getMatchPlayState() != 11) {
             Archive::Deallocate(&scoreFile);
             return;
         }

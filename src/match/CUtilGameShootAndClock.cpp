@@ -139,7 +139,7 @@ void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17isMatchHudVisibleEv(void);
 void _ZN9CUtilGame17isMiniMatchActiveEv(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
-void _ZN9CUtilGame17setMatchPlayStateEh(void);
+void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame17updatePkTurnStateEv(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
 void _ZN9CUtilGame18getEventPacketDataEi(void);
@@ -847,7 +847,7 @@ f12_L2:
     mov r0, r4
     mov r1, #8
 f12_L3:
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r6
     bl _Z23GetOpponentTeamIdxByIdxi
     mov r1, r0
@@ -872,7 +872,7 @@ f12_L6:
     mov r0, r4
     mov r1, #9
 f12_L7:
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r4
     mov r1, r6
     b f12_L15
@@ -899,12 +899,12 @@ f12_L11:
     mov r0, r4
     mov r1, #0xb
 f12_L12:
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     b f12_L14
 f12_L13:
     mov r0, r4
     mov r1, #0xc
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
 f12_L14:
     mov r0, r4
     mov r1, #0
@@ -930,7 +930,7 @@ f12_L16:
     bne f12_L17
     mov r0, r4
     mov r1, #0xc
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
 f12_L17:
     mov r0, #0x38
     bl _Z27TriggerPlayScreenGoalBanneri
@@ -1991,7 +1991,7 @@ f42_L1:
     bl _ZN9CUtilGame10setPkPhaseEi
     mov r0, r6
     mov r1, #0xf
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r4, #1
     mov r0, r6
     mov r1, r4

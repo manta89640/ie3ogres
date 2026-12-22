@@ -11,7 +11,7 @@
 .public gGameData
 .public _Z16IsWirelessBattlev
 .public _ZN11CLogicThink19SetRouteBattleCountEP12st_save_usert
-.public _ZN9CUtilGame21isMatchStoppedOrEventEv
+.public _ZN9CUtilGame17getMatchPlayStateEv
 .public _ZN11CLogicThink13getRouteMatchEv
 .public _Z17BuildPracticePathPcPKcii
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData

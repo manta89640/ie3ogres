@@ -82,7 +82,7 @@ void _ZN9CUtilGame21checkBallPhysicsBoundEP9BallStatellPv(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame21isBallAboveHeadHeightEl(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
-void _ZN9CUtilGame21isMatchStoppedOrEventEv(void);
+void _ZN9CUtilGame17getMatchPlayStateEv(void);
 void _ZN9CUtilGame21markOpponentBallTouchEP4UnitS1_P9BallState(void);
 void _ZN9CUtilGame21resetBallPhysicsStateEP9BallState(void);
 void _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState(void);
@@ -1205,7 +1205,7 @@ asm void CUtilGame::launchShootBall(fx32 targetX, fx32 targetY, int shootType, i
     bl _ZN9CUtilGame17setBallBounceFlagEi
 p8_L0:
     mov r0, r10
-    bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+    bl _ZN9CUtilGame17getMatchPlayStateEv
     cmp r0, #0
     beq p8_L1
     cmp r0, #1
@@ -1761,7 +1761,7 @@ asm void CUtilGame::launchGoalKickBall(void)
     mov r8, r2
     mov r7, r3
     ldr r5, [sp, #0x58]
-    bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+    bl _ZN9CUtilGame17getMatchPlayStateEv
     ldr r1, [r6, #0x48]
     cmp r1, #0
     addlt sp, sp, #0x28

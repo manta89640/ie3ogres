@@ -47,7 +47,7 @@ void _ZN9CUtilGame15stopAndFaceBallEP4Unit(void);
 void _ZN9CUtilGame16assignBallToUnitEiiiii(void);
 void _ZN9CUtilGame16stopUnitMovementEP4Unit(void);
 void _ZN9CUtilGame17getMatchCalcParamEi(void);
-void _ZN9CUtilGame17setMatchPlayStateEh(void);
+void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame18addShootChainBonusEs(void);
 void _ZN9CUtilGame18calcCpuCommandRateEP4Uniti(void);
 void _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos(void);
@@ -495,7 +495,7 @@ ShootRecord *CUtilGame::getCurrentShootRecord(void)
         return shootRecords;
     }
     if (isEventPlaying()) {
-        idx = (s8)getActiveRecordIndices()[3];
+        idx = (s8)getCurrentMatchStatePacket()[3];
     }
     if (idx < 0) {
         return NULL;
@@ -551,7 +551,7 @@ AntiShootRecord *CUtilGame::getCurrentAntiShootRecord(void)
         return antiShootRecords;
     }
     if (isEventPlaying()) {
-        idx = (s8)getActiveRecordIndices()[7];
+        idx = (s8)getCurrentMatchStatePacket()[7];
     }
     if (idx < 0) {
         return NULL;
@@ -566,7 +566,7 @@ AntiShootRecord *CUtilGame::getAntiShootRecordBefore(int count)
         return antiShootRecords;
     }
     if (isEventPlaying()) {
-        idx = (s8)getActiveRecordIndices()[7];
+        idx = (s8)getCurrentMatchStatePacket()[7];
     }
     if (idx < 0) {
         return NULL;

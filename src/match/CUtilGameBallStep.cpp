@@ -38,7 +38,7 @@ void _ZN9CUtilGame17onLooseBallCaughtEP4Unit(void);
 void _ZN9CUtilGame17resetMatchRecordsEv(void);
 void _ZN9CUtilGame17setBallBounceFlagEi(void);
 void _ZN9CUtilGame17setMatchEventModeEi(void);
-void _ZN9CUtilGame17setMatchPlayStateEh(void);
+void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame17syncBallRenderPosEP9BallState(void);
 void _ZN9CUtilGame18getEventPacketDataEi(void);
 void _ZN9CUtilGame18onPassInterceptedEP4Unit(void);
@@ -59,7 +59,7 @@ void _ZN9CUtilGame21checkAntiShootBlockEP4UnitP9BallState(void);
 void _ZN9CUtilGame21checkBallPhysicsBoundEP9BallStatellPv(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
-void _ZN9CUtilGame21isMatchStoppedOrEventEv(void);
+void _ZN9CUtilGame17getMatchPlayStateEv(void);
 void _ZN9CUtilGame21resetBallPhysicsStateEP9BallState(void);
 void _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
@@ -81,7 +81,7 @@ extern u8 gPlayScreenCtx[];
 
 void CUtilGame::updateBallMain(void)
 {
-    if (isMatchStoppedOrEvent() == TRUE) {
+    if (getMatchPlayState() == 1) {
         return;
     }
     gBall.setBallFlag80(FALSE);
@@ -475,7 +475,7 @@ void CUtilGame::checkBallOrEncountInteraction(void)
 #ifdef NONMATCHING
 void CUtilGame::checkLooseBallPickup(void)
 {
-    if (isMatchStoppedOrEvent()) {
+    if (getMatchPlayState()) {
         return;
     }
     fx32 bestDist = FX32_CONST(500.0);
@@ -512,7 +512,7 @@ pickup_L0:
     ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 pickup_L1:
     mov r0, r4
-    bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+    bl _ZN9CUtilGame17getMatchPlayStateEv
     cmp r0, #6
     bne pickup_L2
     mov r0, r4
@@ -710,7 +710,7 @@ pickup_L26:
 pickup_L27:
     mov r0, r4
     mov r1, #6
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r4
     mov r1, #0x12
     bl _ZN9CUtilGame17setMatchEventModeEi
@@ -940,7 +940,7 @@ pickup_L33:
     bge pickup_L34
     mov r0, r4
     mov r1, #6
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r4
     mov r1, #0x13
     bl _ZN9CUtilGame17setMatchEventModeEi
@@ -951,7 +951,7 @@ pickup_L34:
     bge pickup_L35
     mov r0, r4
     mov r1, #6
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r4
     mov r1, #0x13
     bl _ZN9CUtilGame17setMatchEventModeEi
@@ -1091,7 +1091,7 @@ pickup_L40:
     bne pickup_L41
     mov r0, r4
     mov r1, #0x11
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     add sp, sp, #0x38
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 pickup_L41:
@@ -1214,7 +1214,7 @@ pickup_L56:
 pickup_L57:
     mov r0, r4
     mov r1, #0x11
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     b pickup_L59
 pickup_L58:
     add sp, sp, #0x38

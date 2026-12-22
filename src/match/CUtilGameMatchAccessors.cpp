@@ -4,19 +4,17 @@
 #include "CLogicThink.hpp"
 #include "CThinkManager.hpp"
 #include "CUnitMan.hpp"
+#include "CWirelessUtil.hpp"
+#include "GameData.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 
 extern int GetTeamCurrentGoalScore(int teamIdx);
-extern u8 gGameData[];
 
-extern u8 gWirelessUtil[];
 extern u8 gFieldAreaRects[];
 
 extern "C" {
 void _ZN4Unit14clearWaypointsEv(void);
-void _ZN9CUtilGame17setMatchPlayStateEh(void);
-void _ZN9CUtilGame21isMatchStoppedOrEventEv(void);
 void _ZN9CUtilGame22getUnitThinkActionDataEP4Unit(void);
 void _s32_div_f(void);
 void _Z14GetUnitTeamIdxi(void);
@@ -251,9 +249,9 @@ BOOL CUtilGame::isGoalHistoryDirty(void)
 int CUtilGame::getTeamOnPitchSide(int sideIdx)
 {
     if (sideIdx == 0) {
-        return gGameData[0x9A];
+        return gGameData.home_team;
     }
-    return gGameData[0x9A] == 0 ? 1 : 0;
+    return gGameData.home_team == 0 ? 1 : 0;
 }
 
 int CUtilGame::getTeamPitchSide(int teamIdx)
@@ -261,32 +259,14 @@ int CUtilGame::getTeamPitchSide(int teamIdx)
     return IsTeamAttackingTop(teamIdx);
 }
 
-#ifdef NONMATCHING
 void CUtilGame::clearShootMissAndRestoreState(void)
 {
     this->shootMissSubState = 0;
     this->shootMissReason = 0;
-    if (this->isMatchStoppedOrEvent() == 13) {
-        this->setMatchPlayState((u8)this->prevPlayState);
+    if (this->getMatchPlayState() == 13) {
+        this->setMatchPlayState(this->prevPlayState);
     }
 }
-#else
-asm void CUtilGame::clearShootMissAndRestoreState(void)
-{
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    mov r1, #0
-    str r1, [r4, #0x1c0]
-    str r1, [r4, #0x1bc]
-    bl _ZN9CUtilGame21isMatchStoppedOrEventEv
-    cmp r0, #0xd
-    ldmnefd sp!, {r4, pc}
-    ldr r1, [r4, #0x1b4]
-    mov r0, r4
-    bl _ZN9CUtilGame17setMatchPlayStateEh
-    ldmfd sp!, {r4, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::setShootMissReasonAndPause(int reason, int subState)
@@ -1088,12 +1068,12 @@ void CUtilGame::setPkPhase(int phase)
     this->ballZoneIdx = (s8)phase;
 }
 
-BOOL CUtilGame::isMatchStoppedOrEvent(void)
+int CUtilGame::getMatchPlayState(void)
 {
     return this->matchPlayState;
 }
 
-void CUtilGame::setMatchPlayState(u8 state)
+void CUtilGame::setMatchPlayState(int state)
 {
     if (isMatchPlayStateLocked() != 1) {
         this->matchPlayState = state;
@@ -1122,7 +1102,7 @@ fx32 *CUtilGame::getUnitDefensePosPtr(int idx)
 
 FieldPos *CUtilGame::getUnitTeamBasePosPtr(Unit *unit)
 {
-    if (gGameData[0x1A] == 0) {
+    if (gGameData.isWirelessMatch == 0) {
         return (FieldPos *)this->unitBasePos[unit->getTeamIdx()];
     }
     return (FieldPos *)this->unitBasePos[unit->getActiveWirelessAid()];
@@ -1223,8 +1203,8 @@ BOOL CUtilGame::isUnitEligibleForClear(Unit *unit)
 #pragma optimization_level 2
 void CUtilGame::isTeamInOwnHalf(int delta)
 {
-    if (gGameData[0x1A] != 0) {
-        if (gWirelessUtil[0x64] == 0) {
+    if (gGameData.isWirelessMatch != 0) {
+        if (gWirelessUtil.isHost == 0) {
             return;
         }
     }
@@ -1602,7 +1582,7 @@ raft_L1:
 
 BOOL CUtilGame::isCutsceneActive(void)
 {
-    BOOL isCutscene = (gGameData[0x8F] == 13 || gGameData[0x8F] == 12);
+    BOOL isCutscene = (gGameData.matchPhase == 13 || gGameData.matchPhase == 12);
     return isCutscene ? TRUE : FALSE;
 }
 

@@ -9,7 +9,7 @@
 
 #ifndef NONMATCHING
 extern "C" {
-void _ZN9CUtilGame21isMatchStoppedOrEventEv(void);
+void _ZN9CUtilGame17getMatchPlayStateEv(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _Z21GetUnitPitchSideByIdxi(void);
 void _Z7GetUniti(void);
@@ -25,7 +25,7 @@ void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i(void)
 void _Z23SetEncountAttackerPowerPvi(void);
 void _Z23SetEncountDefenderPowerPvi(void);
 void _ZN9CUtilGame20resetPassTargetStateEv(void);
-void _ZN9CUtilGame17setMatchPlayStateEh(void);
+void _ZN9CUtilGame17setMatchPlayStateEi(void);
 }
 #endif
 
@@ -97,7 +97,7 @@ u8 *CUtilGame::getCurrentCommandEventState(void)
         return cmdEventStates;
     }
     if (isEventPlaying()) {
-        idx = getActiveRecordIndices()[8];
+        idx = getCurrentMatchStatePacket()[8];
     }
     if (idx < 0) {
         return NULL;
@@ -151,7 +151,7 @@ void CUtilGame::startEncountBattle(int attackerIdx, int defenderIdx)
     if (gGameData.isWirelessMatch && !gWirelessUtil.isHost) {
         return;
     }
-    if (isMatchStoppedOrEvent()) {
+    if (getMatchPlayState()) {
         return;
     }
     if (getBallZoneIdx() != 0) {
@@ -288,7 +288,7 @@ asm void CUtilGame::startEncountBattle(int attackerIdx, int defenderIdx)
     ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 check_stopped:
     mov r0, r5
-    bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+    bl _ZN9CUtilGame17getMatchPlayStateEv
     cmp r0, #0
     addne sp, sp, #0x50
     ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -570,7 +570,7 @@ fill_cond:
     bl _ZN9CUtilGame20resetPassTargetStateEv
     mov r0, r5
     mov r1, r4
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     add sp, sp, #0x50
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 }

@@ -119,7 +119,7 @@ void _ZN9CUtilGame17launchThrowInBallEv(void);
 void _ZN9CUtilGame17leadPassTargetPosEP4UnitP8FieldPosS3_ll(void);
 void _ZN9CUtilGame17onFielderTrapBallEP4Unit(void);
 void _ZN9CUtilGame17setMatchEventModeEi(void);
-void _ZN9CUtilGame17setMatchPlayStateEh(void);
+void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos(void);
 void _ZN9CUtilGame18checkUnitCollisionEP4UnitS1_Pl(void);
 void _ZN9CUtilGame18faceUnitTowardBallEP4Unit(void);
@@ -176,7 +176,7 @@ void _ZN9CUtilGame21getUnitTeamBasePosPtrEP4Unit(void);
 void _ZN9CUtilGame21hasActiveShootOrEventEii(void);
 void _ZN9CUtilGame21isBallAboveHeadHeightEl(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
-void _ZN9CUtilGame21isMatchStoppedOrEventEv(void);
+void _ZN9CUtilGame17getMatchPlayStateEv(void);
 void _ZN9CUtilGame21isUnitInOwnPenaltyBoxEP4Unit(void);
 void _ZN9CUtilGame21updateUnitStaminaStepEP4Unit(void);
 void _ZN9CUtilGame22calcUnitWingSupportPosEP4UnitP8FieldPosS2_i(void);
@@ -1037,7 +1037,7 @@ L__ZN9CUtilGame15onBallTrapLooseEP4Uniti__02150D7C:
     ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
     mov r0, r6
     mov r1, #0xd
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r1, #2
     mov r0, #7
     add sp, sp, #0x20
@@ -1106,7 +1106,7 @@ extern "C" asm void _ZN9CUtilGame17onKeeperCatchBallEP4Unit(void)
 L__ZN9CUtilGame17onKeeperCatchBallEP4Unit__02150F34:
     mov r0, r6
     mov r1, #6
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r6
     mov r1, #7
     bl _ZN9CUtilGame17setMatchEventModeEi
@@ -1384,7 +1384,7 @@ L__ZN9CUtilGame18onPassInterceptedEP4Unit__021512DC:
     bne L__ZN9CUtilGame18onPassInterceptedEP4Unit__02151328
     mov r0, r6
     mov r1, #6
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r6
     mov r1, #0xe
 L__ZN9CUtilGame18onPassInterceptedEP4Unit__02151308:
@@ -1405,7 +1405,7 @@ L__ZN9CUtilGame18onPassInterceptedEP4Unit__02151328:
     bne L__ZN9CUtilGame18onPassInterceptedEP4Unit__02151358
     mov r0, r6
     mov r1, #6
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r6
     mov r1, #9
     b L__ZN9CUtilGame18onPassInterceptedEP4Unit__02151308
@@ -1617,7 +1617,7 @@ extern "C" asm void _ZN9CUtilGame20updateMatchThinkTickEv(void)
 {
     stmfd sp!, {r4, lr}
     mov r4, r0
-    bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+    bl _ZN9CUtilGame17getMatchPlayStateEv
     cmp r0, #0
     ldmnefd sp!, {r4, pc}
     mov r0, r4
@@ -3449,7 +3449,7 @@ L__ZN9CUtilGame25activateCommandEventTimerEiii__02152F30:
 
 u8 CUtilGame::getActiveEventSubType(void)
 {
-    u8 *rec = this->getActiveRecordIndices();
+    u8 *rec = this->getCurrentMatchStatePacket();
     if (rec != NULL)
     {
         return rec[5];
@@ -3477,7 +3477,7 @@ extern "C" asm void _ZN9CUtilGame25getCommandEventTableEntryEiPt(void)
 
 s8 CUtilGame::getActiveEventUnitIdx(void)
 {
-    u8 *rec = this->getActiveRecordIndices();
+    u8 *rec = this->getCurrentMatchStatePacket();
     if (rec == NULL || !this->isCommandEventActive())
     {
         return -1;

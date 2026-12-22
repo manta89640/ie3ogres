@@ -78,7 +78,7 @@ void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17isMatchHudVisibleEv(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame17leadPassTargetPosEP4UnitP8FieldPosS3_ll(void);
-void _ZN9CUtilGame17setMatchPlayStateEh(void);
+void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos(void);
 void _ZN9CUtilGame18findTeamGoalkeeperEi(void);
 void _ZN9CUtilGame18getEventPacketDataEi(void);
@@ -108,7 +108,7 @@ void _ZN9CUtilGame21hasActiveShootOrEventEii(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame21rollTacticsTargetTeamEi(void);
 void _ZN9CUtilGame22calcUnitWingSupportPosEP4UnitP8FieldPosS2_i(void);
-void _ZN9CUtilGame22getActiveRecordIndicesEv(void);
+void _ZN9CUtilGame26getCurrentMatchStatePacketEv(void);
 void _ZN9CUtilGame22getUnitTacticsRoleMaskEP4Unit(void);
 void _ZN9CUtilGame22isEncountCheckDisabledEv(void);
 void _ZN9CUtilGame22isTacticsBlockedByZoneEv(void);
@@ -1989,7 +1989,7 @@ extern "C" asm void _ZN9CUtilGame19finishActiveTacticsEv(void)
     stmfd sp!, {r4, r5, r6, lr}
     mov r6, #0
     mov r1, r6
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     ldr r4, =g3DFieldSprite
     ldr r0, [r4]
     bl _Z25ResetPlayScreenTacticsGfxPv
@@ -2351,7 +2351,7 @@ STacticsState *CUtilGame::getActiveTacticsState(void)
     }
     if (this->isEventPlaying())
     {
-        u8 *rec = this->getActiveRecordIndices();
+        u8 *rec = this->getCurrentMatchStatePacket();
         if (rec != NULL)
         {
             idx = (s8)rec[9];

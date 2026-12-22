@@ -5,22 +5,18 @@
 #include "CLogicThink.hpp"
 #include "CThinkManager.hpp"
 #include "CUnitMan.hpp"
+#include "CWirelessUtil.hpp"
+#include "GameData.hpp"
 #include "Random.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 
-extern u8 gGameData[];
-extern u8 gWirelessUtil[];
 extern fx32 gMatchPhysicsConsts[];
 extern u8 gExecReplayConfigKey[];
 
 extern "C" {
-void _ZN9CUtilGame17setMatchEventModeEi(void);
-void _ZN9CUtilGame17setMatchPlayStateEh(void);
 void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _ZN9CUtilGame21isReplayEventPlayableEi(void);
-void _ZN9CUtilGame22findNextReplayFrameIdxEii(void);
-void _ZN9CUtilGame22getActiveRecordIndicesEv(void);
 void _ZN9CUtilGame24getReplayPacketPlayStateEPKh(void);
 void _Z10IsSameTeamii(void);
 void _Z14GetUnitTeamIdxP4Unit(void);
@@ -82,7 +78,7 @@ void _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit(void);
 void _ZN9CUtilGame20isUnitFacingNearBallEP4Unitt(void);
 void _ZN9CUtilGame21calcCommandPowerFinalEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
-void _ZN9CUtilGame21isMatchStoppedOrEventEv(void);
+void _ZN9CUtilGame17getMatchPlayStateEv(void);
 void _ZN9CUtilGame21isReplayPacketSkippedEPKh(void);
 void _ZN9CUtilGame21isUnitStaminaCriticalEP4Unit(void);
 void _ZN9CUtilGame22getUnitThinkActionDataEP4Unit(void);
@@ -1650,7 +1646,7 @@ asm u16 CUtilGame::calcUnitTurnStepAngle(Unit *unit, u16 targetAngle)
 
 BOOL CUtilGame::isUnitDribbleBoostActive(Unit *unit)
 {
-    if (isMatchStoppedOrEvent()) {
+    if (getMatchPlayState()) {
         return FALSE;
     }
     if (unit->getThinkAction() != 0x12) {
@@ -1704,7 +1700,7 @@ u8 *CUtilGame::getActiveEventPacket(int frameOffset)
     if (idx < 0) {
         idx += 90;
     }
-    return (u8 *)this->recordBuf1F4 + idx * 10;
+    return (u8 *)this->replayEventPackets + idx * 10;
 }
 
 BOOL CUtilGame::isReplayEventPlayable(int eventMode)
@@ -1715,7 +1711,7 @@ BOOL CUtilGame::isReplayEventPlayable(int eventMode)
 #ifdef NONMATCHING
 BOOL CUtilGame::isReplayPacketSkipped(const u8 *packet)
 {
-    if (gGameData[0x1A] != 0 && gWirelessUtil[0x64] == 0) {
+    if (gGameData.isWirelessMatch != 0 && gWirelessUtil.isHost == 0) {
         return FALSE;
     }
     u8 state = isEventPlaying() ? getReplayPacketPlayState(packet) : packet[0];
@@ -1770,7 +1766,7 @@ irps2_L3:
 #ifdef NONMATCHING
 int CUtilGame::findNextReplayFrameIdx(int startOffset, BOOL skipEvents)
 {
-    if (gGameData[0x1A] != 0 && gWirelessUtil[0x64] == 0) {
+    if (gGameData.isWirelessMatch != 0 && gWirelessUtil.isHost == 0) {
         return skipEvents ? 1 : 0;
     }
     if (!skipEvents) {
@@ -1854,10 +1850,11 @@ u8 *CUtilGame::getReplayBallPacket(int frameOffset, BOOL skipEvents)
     if (idx < 0) {
         idx += 90;
     }
-    return (u8 *)this->recordBuf1F8 + idx * 0x2C;
+    return (u8 *)this->replayBallPackets + idx * 0x2C;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_propagation off
 u8 *CUtilGame::getReplayUnitPacket(int slotIdx, int frameOffset, BOOL skipEvents)
 {
     if (frameOffset >= this->replayFrameCount) {
@@ -1869,52 +1866,24 @@ u8 *CUtilGame::getReplayUnitPacket(int slotIdx, int frameOffset, BOOL skipEvents
     if (skipEvents) {
         frameOffset = findNextReplayFrameIdx(frameOffset, skipEvents);
     }
-    int idx = this->replayWriteIdx - frameOffset;
-    if (idx < 0) {
-        idx += 90;
+    int frameIndex = this->replayWriteIdx - frameOffset;
+    if (frameIndex < 0) {
+        frameIndex += 90;
     }
-    return (u8 *)this->recordBuf1FC + ((idx * 22 + slotIdx) << 5);
+    int packetIndex = frameIndex * 22 + slotIdx;
+    return static_cast<u8 *>(this->replayUnitPackets) + packetIndex * 32;
 }
-#else
-asm u8 *CUtilGame::getReplayUnitPacket(int slotIdx, int frameOffset, BOOL skipEvents)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r5, r0
-    ldr r12, [r5, #0x1e8]
-    mov r4, r1
-    cmp r2, r12
-    movge r0, #0
-    ldmgefd sp!, {r3, r4, r5, pc}
-    cmp r4, #0x16
-    movhs r0, #0
-    ldmhsfd sp!, {r3, r4, r5, pc}
-    cmp r3, #0
-    beq grup_L0
-    mov r1, r2
-    mov r2, r3
-    bl _ZN9CUtilGame22findNextReplayFrameIdxEii
-    mov r2, r0
-grup_L0:
-    ldr r0, [r5, #0x1ec]
-    subs r2, r0, r2
-    addmi r2, r2, #0x5a
-    mov r0, #0x16
-    mla r1, r2, r0, r4
-    ldr r0, [r5, #0x1fc]
-    add r0, r0, r1, lsl #5
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
+#pragma pop
 
 int CUtilGame::getEffectiveReplayOffset(void)
 {
-    if (gGameData[0x1A] != 0 && gWirelessUtil[0x64] == 0) {
+    if (gGameData.isWirelessMatch != 0 && gWirelessUtil.isHost == 0) {
         return 0;
     }
     return (this->replayReadOffset < 0) ? 0 : this->replayReadOffset;
 }
 
-u8 *CUtilGame::getActiveRecordIndices(void)
+u8 *CUtilGame::getCurrentMatchStatePacket(void)
 {
     if (!isEventPlaying()) {
         return &this->matchPlayState;
@@ -2159,7 +2128,6 @@ u8 CUtilGame::getReplayPacketPlayState(const u8 *packet)
     return 0;
 }
 
-#ifdef NONMATCHING
 void CUtilGame::stepEventReplay(void)
 {
     if (this->replayAbortFlag != 0) {
@@ -2168,74 +2136,20 @@ void CUtilGame::stepEventReplay(void)
         if (this->replayReadOffset < 0) {
             return;
         }
-        if (gGameData[0x1A] == 0 || gWirelessUtil[0x64] != 0) {
+        if (gGameData.isWirelessMatch == 0 || gWirelessUtil.isHost != 0) {
             this->replayReadOffset--;
         }
     }
     if (this->replayReadOffset >= 0) {
-        u8 *pkt = getActiveRecordIndices();
-        setMatchPlayState(getReplayPacketPlayState(pkt));
-        setMatchEventMode(pkt[1]);
+        u8 *packet = getCurrentMatchStatePacket();
+        setMatchPlayState(getReplayPacketPlayState(packet));
+        setMatchEventMode(packet[1]);
     } else {
-        setMatchPlayState((u8)this->savedPlayState);
+        setMatchPlayState(this->savedPlayState);
         setMatchEventMode(0);
         this->savedPlayState = 0;
     }
 }
-#else
-asm void CUtilGame::stepEventReplay(void)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r4, r0
-    ldrb r0, [r4, #0x32a]
-    cmp r0, #0
-    mvnne r0, #0
-    strne r0, [r4, #0x1f0]
-    bne stepr_L1
-    ldr r0, [r4, #0x1f0]
-    cmp r0, #0
-    ldmltfd sp!, {r3, r4, r5, pc}
-    ldr r0, =gGameData
-    ldrb r0, [r0, #0x1a]
-    cmp r0, #0
-    beq stepr_L0
-    ldr r0, =gWirelessUtil
-    ldrb r0, [r0, #0x64]
-    cmp r0, #0
-    beq stepr_L1
-stepr_L0:
-    ldr r0, [r4, #0x1f0]
-    sub r0, r0, #1
-    str r0, [r4, #0x1f0]
-stepr_L1:
-    ldr r0, [r4, #0x1f0]
-    cmp r0, #0
-    blt stepr_L2
-    mov r0, r4
-    bl _ZN9CUtilGame22getActiveRecordIndicesEv
-    mov r5, r0
-    mov r0, r4
-    mov r1, r5
-    bl _ZN9CUtilGame24getReplayPacketPlayStateEPKh
-    mov r1, r0
-    mov r0, r4
-    bl _ZN9CUtilGame17setMatchPlayStateEh
-    ldrb r1, [r5, #1]
-    mov r0, r4
-    bl _ZN9CUtilGame17setMatchEventModeEi
-    ldmfd sp!, {r3, r4, r5, pc}
-stepr_L2:
-    ldr r1, [r4, #0x1b8]
-    mov r0, r4
-    bl _ZN9CUtilGame17setMatchPlayStateEh
-    mov r5, #0
-    mov r0, r4
-    mov r1, r5
-    bl _ZN9CUtilGame17setMatchEventModeEi
-    str r5, [r4, #0x1b8]
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
 
 BOOL CUtilGame::isEventPlaying(void)
 {
@@ -2250,7 +2164,7 @@ BOOL CUtilGame::isReplayPlayStateValid(int playState)
 void CUtilGame::resetMatchActionTimer(void)
 {
     this->replayWriteIdx = 0;
-    if (gGameData[0x1A] != 0 && gWirelessUtil[0x64] == 0) {
+    if (gGameData.isWirelessMatch != 0 && gWirelessUtil.isHost == 0) {
         this->replayFrameCount = 2;
     } else {
         this->replayFrameCount = 0;
@@ -2439,7 +2353,7 @@ ufu_L6:
     cmp r9, #0x16
     blt ufu_L4
     mov r0, r6
-    bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+    bl _ZN9CUtilGame17getMatchPlayStateEv
     mov r5, r0
     mov r0, r6
     mov r1, r4

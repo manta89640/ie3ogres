@@ -385,7 +385,7 @@
 .public _ZN9CUtilGame20getUnitFieldPosByIdxEii
 .public _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
 .public _ZN9CUtilGame22countTeamUnitsInRadiusEllliP4Unitm
-.public _ZN9CUtilGame22getActiveRecordIndicesEv
+.public _ZN9CUtilGame26getCurrentMatchStatePacketEv
 .public _ZN9CUtilGame23getTacticsPowerModifierEP4Uniti
 .public _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitPK12SCommandInfoiiiS1_i
 .public _ZN9CUtilGame24calcUnitSprintSpeedBonusEP4Unit
@@ -409,7 +409,7 @@
 .public _ZN9CUtilGame17isMiniMatchActiveEv
 .public _ZN9CUtilGame17isTeamFeverActiveEi
 .public _ZN9CUtilGame17setMatchEventModeEi
-.public _ZN9CUtilGame17setMatchPlayStateEh
+.public _ZN9CUtilGame17setMatchPlayStateEi
 .public _ZN9CUtilGame17setSetPieceStateAEi
 .public _ZN9CUtilGame17setSetPieceStateBEi
 .public _ZN9CUtilGame17updatePkTurnStateEv
@@ -420,7 +420,7 @@
 .public _ZN9CUtilGame20getUnitDefensePosPtrEi
 .public _ZN9CUtilGame20getUnitOffensePosPtrEi
 .public _ZN9CUtilGame21getUnitTeamBasePosPtrEP4Unit
-.public _ZN9CUtilGame21isMatchStoppedOrEventEv
+.public _ZN9CUtilGame17getMatchPlayStateEv
 .public _ZN9CUtilGame21isUnitInOwnPenaltyBoxEP4Unit
 .public _ZN9CUtilGame23resetSetPieceTimerStateEv
 .public _ZN9CUtilGame24isTeamFeverTimerPositiveEi

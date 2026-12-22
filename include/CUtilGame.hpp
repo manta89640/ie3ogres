@@ -547,7 +547,7 @@ public:
     u8 *getCurrentCommandEventState(void);
     u8 *getActiveEventPacket(int idx);
     void startEncountBattle(int attackerIdx, int defenderIdx);
-    BOOL isMatchStoppedOrEvent(void);
+    int getMatchPlayState(void);
     int calcUnitCommandBasePower(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags);
     void updateUserEncountStreak(BOOL userWon);
     fx32 calcMaxBallSpeed(Unit *unit, int kickType);
@@ -836,10 +836,10 @@ public:
     int collectAvailableCommands(Unit *unit, Unit *opponent, int mode, BOOL isDefense, int *outCmds, int maxCount);
     void updateCommandEventState(Unit *unit, int cmdId);
     int applyShootChainEffect(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags);
-    u8 *getActiveRecordIndices(void);
+    u8 *getCurrentMatchStatePacket(void);
     u8 *getEventPacketData(int idx);
     void setCommandPauseFlag(BOOL paused, BOOL setFlag);
-    void setMatchPlayState(u8 state);
+    void setMatchPlayState(int state);
     void setUnitAngleAndDir(Unit *unit, u16 angle);
     void applyShootCommandBonus(Unit *unit, const SCommandInfo *cmdInfo);
     s16 getShootChainBonus(void);
@@ -892,9 +892,9 @@ private:
     int replayFrameCount;
     int replayWriteIdx;
     int replayReadOffset;
-    void *recordBuf1F4;
-    void *recordBuf1F8;
-    void *recordBuf1FC;
+    void *replayEventPackets;
+    void *replayBallPackets;
+    void *replayUnitPackets;
     ShootRecord *shootRecords;
     EncountRecord *encountRecords;
     AntiShootRecord *antiShootRecords;

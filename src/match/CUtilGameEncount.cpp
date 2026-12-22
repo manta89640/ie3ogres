@@ -49,7 +49,7 @@ EncountRecord *CUtilGame::getCurrentEncountRecord(void)
         return encountRecords;
     }
     if (isEventPlaying()) {
-        idx = (s8)getActiveRecordIndices()[2];
+        idx = (s8)getCurrentMatchStatePacket()[2];
     }
     if (idx < 0) {
         return NULL;
@@ -59,7 +59,7 @@ EncountRecord *CUtilGame::getCurrentEncountRecord(void)
 
 int CUtilGame::getActiveEncountAttackerIdx(void)
 {
-    s8 idx = (s8)getActiveRecordIndices()[2];
+    s8 idx = (s8)getCurrentMatchStatePacket()[2];
     if (idx < 0) {
         return -1;
     }
@@ -71,7 +71,7 @@ int CUtilGame::getActiveEncountAttackerIdx(void)
 
 int CUtilGame::getActiveEncountDefenderIdx(void)
 {
-    s8 idx = (s8)getActiveRecordIndices()[2];
+    s8 idx = (s8)getCurrentMatchStatePacket()[2];
     if (idx < 0) {
         return -1;
     }

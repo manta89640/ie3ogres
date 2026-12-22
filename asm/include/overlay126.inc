@@ -71,7 +71,7 @@
 .public _ZN9CUtilGame18getTeamOnPitchSideEi
 .public _ZN9CUtilGame14isEventPlayingEv
 .public _ZN9CUtilGame17setBallBounceFlagEi
-.public _ZN9CUtilGame21isMatchStoppedOrEventEv
+.public _ZN9CUtilGame17getMatchPlayStateEv
 .public _ZN9CUtilGame19setBallTrailVisibleEi
 .public _ZN9CUtilGame14calcApproxDistEll
 .public _ZN9CUtilGame19calcPassErrorRadiusEP4Unitli
@@ -113,7 +113,7 @@
 .public _ZN9CUtilGame20getPossessionTeamIdxEv
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
-.public _ZN9CUtilGame17setMatchPlayStateEh
+.public _ZN9CUtilGame17setMatchPlayStateEi
 .public _ZN9CUtilGame17setMatchEventModeEi
 .public _ZN9CUtilGame23finalizeAntiShootRecordEi
 .public MI_CpuCopy8
@@ -176,7 +176,7 @@
 .public _ZN11CLogicThink22canUnitUseChainCommandEP4UnitP12SCommandInfoi
 .public _ZN11CLogicThink20getUnitCommandInModeEP4Unitiiii
 .public gWirelessUtil
-.public _ZN9CUtilGame22getActiveRecordIndicesEv
+.public _ZN9CUtilGame26getCurrentMatchStatePacketEv
 .public _ZN4Unit11getSaveDataEv
 .public _ZN9CUtilGame20getActiveEventPacketEi
 .public _ZN4Unit12getCurrentTpEv

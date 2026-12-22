@@ -253,14 +253,14 @@
 .public _ZN11AudioPlayer7stopBgmEil
 .public _ZN9CUtilGame12endTeamFeverEi
 .public _ZN9CUtilGame17isTeamFeverActiveEi
-.public _ZN9CUtilGame21isMatchStoppedOrEventEv
+.public _ZN9CUtilGame17getMatchPlayStateEv
 .public _ZN9CUtilGame19setMatchClockFrozenEh
 .public _ZN9CUtilGame17getSetPieceStateBEv
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN9CUtilGame18getThinkUnitBySlotEi
 .public _ZN11CPlayLoader11startQueuedEP14CScreenManager
 .public _ZN9CUtilGame18getEventReplayFlagEv
-.public _ZN9CUtilGame17setMatchPlayStateEh
+.public _ZN9CUtilGame17setMatchPlayStateEi
 .public _ZN11AudioPlayer11playPrevBgmEill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public _ZN9CUtilGame16isCutsceneActiveEv

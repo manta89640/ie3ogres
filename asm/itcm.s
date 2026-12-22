@@ -217,7 +217,7 @@ _ZN9CUtilGame22updateBattleTransitionEv: ; 0x01FF87F8
 	bl _ZN9CUtilGame23resetSetPieceTimerStateEv
 	ldmfd sp!, {r4, r5, r6, pc}
 _01FF8844:
-	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+	bl _ZN9CUtilGame17getMatchPlayStateEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	mov r0, r4
@@ -272,7 +272,7 @@ _01FF88FC:
 	bl _ZN9CUtilGame10setPkPhaseEi
 	mov r0, r4
 	mov r1, #7
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	mov r0, r6
 	bl _Z18GetOpponentTeamIdxP4Unit
 	mov r1, r0
@@ -342,7 +342,7 @@ _ZN9CUtilGame23updateSpecialBallEffectEv: ; 0x01FF89C0
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
-	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+	bl _ZN9CUtilGame17getMatchPlayStateEv
 	cmp r0, #7
 	bne _01FF8A3C
 	add r0, r4, #0x74
@@ -359,7 +359,7 @@ _ZN9CUtilGame23updateSpecialBallEffectEv: ; 0x01FF89C0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _01FF8A3C:
 	mov r0, r4
-	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+	bl _ZN9CUtilGame17getMatchPlayStateEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r5, #0x48]
@@ -410,7 +410,7 @@ _01FF8ABC:
 	bl _ZN9CUtilGame10setPkPhaseEi
 	mov r0, r4
 	mov r1, #2
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldrb r1, [r5, #0x58]
 	mov r0, r4
 	bl _ZN9CUtilGame22isBallBounceableGroundEi
@@ -442,7 +442,7 @@ _01FF8B64:
 	mov r6, #3
 	mov r0, r4
 	mov r1, r6
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldrb r1, [r5, #0x58]
 	mov r0, r4
 	bl _ZN9CUtilGame22isBallBounceableGroundEi
@@ -458,7 +458,7 @@ _01FF8BA0:
 	bl _ZN9CUtilGame10setPkPhaseEi
 	mov r0, r4
 	mov r1, #4
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldrb r1, [r5, #0x59]
 	mov r0, r4
 	bl _ZN9CUtilGame22isBallBounceableGroundEi
@@ -924,7 +924,7 @@ _01FF9224:
 	beq _01FF9288
 	mov r0, r10
 	mov r1, #0xd
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	mov r1, #2
 	mov r0, #7
 	str r1, [r10, #0x1c0]
@@ -1117,7 +1117,7 @@ _01FF9520: .word g3DFieldSprite
 _ZN9CUtilGame20updateMatchStateStepEv: ; 0x01FF9524
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+	bl _ZN9CUtilGame17getMatchPlayStateEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN9CUtilGame14getBallZoneIdxEv
@@ -1142,7 +1142,7 @@ _ZN9CUtilGame20updateMatchStateStepEv: ; 0x01FF9524
 _ZN9CUtilGame22isEncountCheckDisabledEv: ; 0x01FF9578
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl _ZN9CUtilGame21isMatchStoppedOrEventEv
+	bl _ZN9CUtilGame17getMatchPlayStateEv
 	mov r4, r0
 	mov r0, r5
 	bl _ZN9CUtilGame14getBallZoneIdxEv
@@ -2334,7 +2334,7 @@ _01FFA630:
 	mov r8, #0
 	mov r0, r4
 	mov r1, r8
-	bl _ZN9CUtilGame17setMatchPlayStateEh
+	bl _ZN9CUtilGame17setMatchPlayStateEi
 	sub r5, r8, #1
 	str r8, [r4, #0x1b4]
 	str r8, [r4, #0x1b8]
@@ -3096,10 +3096,10 @@ _01FFB140: .word gFieldEnvData
 
 	arm_func_start FUN_01ffb144
 FUN_01ffb144: ; 0x01FFB144
-	ldr r12, _01FFB150 ; = _ZN9CUtilGame17setMatchPlayStateEh
+	ldr r12, _01FFB150 ; = _ZN9CUtilGame17setMatchPlayStateEi
 	mov r1, #0
 	bx r12
-_01FFB150: .word _ZN9CUtilGame17setMatchPlayStateEh
+_01FFB150: .word _ZN9CUtilGame17setMatchPlayStateEi
 	arm_func_end FUN_01ffb144
 
 	arm_func_start _ZN9CUtilGame20updateBallHolderStepEv

@@ -16,7 +16,7 @@ void _ZN9CUtilGame23getCurrentEncountRecordEv(void);
 void _ZN13EncountRecord17matchesResultSideEi(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
-void _ZN9CUtilGame17setMatchPlayStateEh(void);
+void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame25triggerShootChainCutsceneEiiiii(void);
 void _ZN6Random5RandBEm(void);
@@ -285,7 +285,7 @@ finish_draw:
     mov r0, r8
     orr r2, r2, #0x80
     strb r2, [r5, #0x12]
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r8
     bl _ZN9CUtilGame14isEventPlayingEv
     cmp r0, #0
@@ -613,7 +613,7 @@ finish_resolve:
     mov r1, #0
     orr r2, r2, #0x80
     strb r2, [r5, #0x12]
-    bl _ZN9CUtilGame17setMatchPlayStateEh
+    bl _ZN9CUtilGame17setMatchPlayStateEi
     mov r0, r8
     bl _ZN9CUtilGame14isEventPlayingEv
     cmp r0, #0
