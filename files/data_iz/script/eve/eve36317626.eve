@@ -752,32 +752,32 @@ function 41, 0x2028, 33 {
 }
 function 42, 0x2029, 34 {
     op_3017 0, "J10.SAD"[8] &
-    op_306c or(64, 32)
-    op_301b 0, 0, 0, -1, 0
-    op_306b -1
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L34), "", ""[8] &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L34), "", ""[8] &
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 43, 0x202A, 35 {
-    op_301b 0, 0, 0, -1, 0
-    op_306b 4
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{仲間|なかま}になった！", op_4002(L35), ""
-    op_301e
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed 4
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L35), ""
+    close_message
 }
 function 44, 0x202B, 36 {
     op_3017 0, "J10.SAD"[8] &
-    op_306c or(64, 32)
-    op_301b 0, 0, 0, -1, 0
-    op_306b -1
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{仲間|なかま}になった！", op_4002(L36), "" &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L36), "" &
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 45, 0x202C, 37, 38, 39, 40, 41 {
     if eq(L40, 1) {
@@ -808,9 +808,9 @@ function 46, 0x1023 {
     }
     else 1 {
         op_2004 3176, 26, 0, 0, 30
-        op_301a 1, 3176, 0, 2
-        op_301d @"…{合言葉|あいことば}は？", ""
-        op_301e
+        open_unit_message 1, 3176, 0, 2
+        show_message @"…{合言葉|あいことば}は？", ""
+        close_message
         fade_out 0
         op_4058 0
         op_307e 35
@@ -818,9 +818,9 @@ function 46, 0x1023 {
             if streq(op_4117(), "いまをまもれ") {
                 op_3070 "■パスワードが一致した"
                 fade_in 0
-                op_301a 1, 3176, 0, 2
-                op_301d @"よしっ！\nおまえたちの　{力|ちから}になろう！", ""
-                op_301e
+                open_unit_message 1, 3176, 0, 2
+                show_message @"よしっ！\nおまえたちの　{力|ちから}になろう！", ""
+                close_message
                 stop_bgm 0, 0, 500
                 op_202b 3176
                 op_3075 0, 0, 500
@@ -830,19 +830,19 @@ function 46, 0x1023 {
             else 3 {
                 op_3070 "■パスワードが一致してない"
                 fade_in 0
-                op_301a 1, 3176, 0, 2
-                op_301d @"ん…？\n{合言葉|あいことば}が{違|ちが}うみたいだな…。", "", ""
-                op_301a 1, 3176, 0, 2
-                op_301d @"{合言葉|あいことば}は　ゲームには{出|で}てこない。\nどこかで{合言葉|あいことば}をゲットしたら\nまた　{声|こえ}をかけてくれ。", "", "", "", ""
-                op_301e
+                open_unit_message 1, 3176, 0, 2
+                show_message @"ん…？\n{合言葉|あいことば}が{違|ちが}うみたいだな…。", "", ""
+                open_unit_message 1, 3176, 0, 2
+                show_message @"{合言葉|あいことば}は　ゲームには{出|で}てこない。\nどこかで{合言葉|あいことば}をゲットしたら\nまた　{声|こえ}をかけてくれ。", "", "", "", ""
+                close_message
                 op_2013
             }
         }
         else 2 {
             fade_in 0
-            op_301a 1, 3176, 0, 2
-            op_301d @"…。"
-            op_301e
+            open_unit_message 1, 3176, 0, 2
+            show_message @"…。"
+            close_message
             op_2013
         }
         set &G24, 0

@@ -902,13 +902,13 @@ guard eq(G8, 10) {
         op_202d 1, "edn_bg00", 0
         fade_in 1, 15
         op_3012 0, 0 &
-        op_306d 32
-        op_306c or(64, 32)
-        op_301c -1, 0, 0, 0, 0, 0
-        op_301d @"そして　{伝説|でんせつ}は\n{次|つぎ}の{時代|じだい}へとつながっていく…。", "", "", "" &
+        clear_text_input_flags 32
+        set_text_input_flags or(64, 32)
+        open_message_window -1, 0, 0, 0, 0, 0
+        show_message @"そして　{伝説|でんせつ}は\n{次|つぎ}の{時代|じだい}へとつながっていく…。", "", "", "" &
         wait 240
-        op_306d 32
-        op_301e
+        clear_text_input_flags 32
+        close_message
         wait 45
         fade_out 1, 20
         free_sprite 0

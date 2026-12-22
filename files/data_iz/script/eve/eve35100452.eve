@@ -646,8 +646,8 @@ function 39, 0x2026 {
     call_external 1, F4, 0x2000
 }
 function 40, 0x2027 {
-    op_301c 5, 1, 0, 0, 0, 0
-    op_301d @"ここは　スタミナをあげる{特訓|とっくん}が\nできる{場所|ばしょ}のようです。", "", ""
+    open_message_window 5, 1, 0, 0, 0, 0
+    show_message @"ここは　スタミナをあげる{特訓|とっくん}が\nできる{場所|ばしょ}のようです。", "", ""
 }
 function 41, 0x1023
 guard eq(G8, 0) {
@@ -655,16 +655,16 @@ guard eq(G8, 0) {
     if or(and(le(21600, G5), and(ne(op_401d(), 451), and(ne(op_401d(), 453), ne(op_401d(), 454)))), and(le(50700, G5), eq(op_401d(), 454)), and(le(41300, G5), eq(op_401d(), 453)), and(le(21600, G5), eq(op_401d(), 451))) {
         load_se_bank 1, "2D_002"
         play_se 1, 165
-        op_306b 4
+        set_text_speed 4
         op_2027
-        op_301c 5, 1, 0, 0, 0, 0
-        op_301d @"{特訓|とっくん}をしますか？", "" &
+        open_message_window 5, 1, 0, 0, 0, 0
+        show_message @"{特訓|とっくん}をしますか？", "" &
     }
     else 1 {
-        op_306b 4
-        op_301c 5, 1, 0, 0, 0, 0
-        op_301d @"…？"
-        op_301e
+        set_text_speed 4
+        open_message_window 5, 1, 0, 0, 0, 0
+        show_message @"…？"
+        close_message
         if and(eq(21500, G5), eq(op_401d(), 451)) {
             op_200d 32021500
             return 0
@@ -674,9 +674,9 @@ guard eq(G8, 0) {
             return 0
         }
     }
-    op_3057
+    show_yes_no_choice
     if op_4020() {
-        op_301e
+        close_message
         fade_out 0
         op_4058 0
         op_4037 0
@@ -703,7 +703,7 @@ guard eq(G8, 0) {
         }
     }
     else 1 {
-        op_301e
+        close_message
         op_2013
     }
 }

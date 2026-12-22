@@ -806,9 +806,9 @@ guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
             stop_bgm 0, 0, 2000
         }
         at_frame 100 {
-            op_301c 5, 2, 0, 0, 0, 0
-            op_301d @"フフフ…。"
-            op_301e
+            open_message_window 5, 2, 0, 0, 0, 0
+            show_message @"フフフ…。"
+            close_message
         }
     }
     timeline 0 {
@@ -990,10 +990,10 @@ function 53, 0x1023
 guard and(G57, 1), eq(G10, 1) {
     op_2010
     op_306f 1831, 1, op_4045(0), 0 &
-    op_301a 1, 1831, 0, 2, 37
-    op_3019 "アフロ？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-    op_301d @"フフフ…。"
-    op_301e
+    open_unit_message 1, 1831, 0, 2, 37
+    open_message_with_speakers "アフロ？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    show_message @"フフフ…。"
+    close_message
     op_2007
     op_3059 1831, 1
     op_4058 4
@@ -1040,10 +1040,10 @@ guard eq(G8, 10), eq(G9, 1) {
     op_3062 3, -11.0, 0.239990234375, -24.0, 0, 0.0
     op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
     fade_in 0, 15
-    op_301a 1, 1831, 0, 2, 37
-    op_3019 "アフロ？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-    op_301d @"フフフ…。"
-    op_301e
+    open_unit_message 1, 1831, 0, 2, 37
+    open_message_with_speakers "アフロ？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    show_message @"フフフ…。"
+    close_message
     op_305f 1831, 1, 50002, 1
     wait 60
     op_305f 1831, 1, 50000, 1
@@ -1153,9 +1153,9 @@ guard eq(G8, 10), eq(G9, 1) {
             call_2003 15, 1, 0, 1, 45
         }
         at_frame 40 {
-            op_301a 1, 15, 5, 2
-            op_301d @"{今度|こんど}は{世宇子|ぜうす}{中|ちゅう}？\nどうなっているの…。", "", "", ""
-            op_301e
+            open_unit_message 1, 15, 5, 2
+            show_message @"{今度|こんど}は{世宇子|ぜうす}{中|ちゅう}？\nどうなっているの…。", "", "", ""
+            close_message
         }
     }
     fade_out 1, 15

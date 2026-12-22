@@ -741,8 +741,8 @@ function 51, 0x2032, 44 {
 }
 function 52, 0x1023 {
     op_2013
-    op_301a 1, 1811, 0, 2
-    op_301d @"{冬花|ふゆか}…。", ""
-    op_301e
+    open_unit_message 1, 1811, 0, 2
+    show_message @"{冬花|ふゆか}…。", ""
+    close_message
     op_2016
 }

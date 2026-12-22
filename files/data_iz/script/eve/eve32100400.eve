@@ -788,9 +788,9 @@ guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
     op_3063 2, -36.0, 315.0, 0.0, 0, 0.0
     fade_in 1, 15
     stop_bgm 0, 0, 2000
-    op_301c 5, 2, 0, 0, 0, 0
-    op_301d @"フフフ…。"
-    op_301e
+    open_message_window 5, 2, 0, 0, 0, 0
+    show_message @"フフフ…。"
+    close_message
     timeline 0 {
         at_frame 0 {
             op_305d 1, 1, 90.0, 18, 1
@@ -908,10 +908,10 @@ function 53, 0x1023
 guard and(G57, 1), eq(G10, 1) {
     op_2010
     op_306f 1830, 1, op_4045(0), 0 &
-    op_301a 1, 1830, 2, 2, 5
-    op_3019 "きどう？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-    op_301d @"フフフ…。"
-    op_301e
+    open_unit_message 1, 1830, 2, 2, 5
+    open_message_with_speakers "きどう？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    show_message @"フフフ…。"
+    close_message
     op_2007
     op_3059 1830, 1
     op_4058 4
@@ -958,10 +958,10 @@ guard eq(G8, 10), eq(G9, 1) {
     op_3062 3, 8.5, -4.260009765625, 11.0, 0, 0.0
     op_3063 2, -36.0, 315.0, 0.0, 0, 0.0
     fade_in 0, 15
-    op_301a 1, 1830, 2, 2, 5
-    op_3019 "きどう？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-    op_301d @"フフフ…。"
-    op_301e
+    open_unit_message 1, 1830, 2, 2, 5
+    open_message_with_speakers "きどう？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    show_message @"フフフ…。"
+    close_message
     op_305f 1830, 1, 50002, 1
     wait 60
     op_305f 1830, 1, 50000, 1
@@ -989,9 +989,9 @@ guard eq(G8, 10), eq(G9, 1) {
             call_2003 1, 1, 0, 1, 45
         }
         at_frame 45 {
-            op_301a 1, 1, 8, 2
-            op_301d @"い　{今|いま}のって　{帝国|ていこく}{学園|がくえん}？\nいや　そんなことって。", "", "", ""
-            op_301e
+            open_unit_message 1, 1, 8, 2
+            show_message @"い　{今|いま}のって　{帝国|ていこく}{学園|がくえん}？\nいや　そんなことって。", "", "", ""
+            close_message
         }
     }
     fade_out 1, 15

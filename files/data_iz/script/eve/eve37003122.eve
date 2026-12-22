@@ -2,277 +2,277 @@ function 1, 0x2000 {
     switch G12 {
         case 2, 1
         if eq(op_4003(op_4008()), 1) {
-            op_301a 1, op_4008(), 0, 2
+            open_unit_message 1, op_4008(), 0, 2
         }
         else 2 {
-            op_301a 2, op_4008(), 0, 2
+            open_unit_message 2, op_4008(), 0, 2
         }
-        op_301d @"フン　{守|まも}りが{甘|あま}いな。", "", ""
-        op_301e
+        show_message @"フン　{守|まも}りが{甘|あま}いな。", "", ""
+        close_message
         wait 10
         break 2
         case 2, 2
         if eq(op_4003(op_4008()), 1) {
-            op_301a 2, op_406a(2, 1), 0, 2
+            open_unit_message 2, op_406a(2, 1), 0, 2
         }
         else 2 {
-            op_301a 1, op_406a(1, 1), 0, 2
+            open_unit_message 1, op_406a(1, 1), 0, 2
         }
-        op_301d @"そんな！　オレの{鉄壁|てっぺき}の{守|まも}りが\n{破|やぶ}られるなんて！", "", "", ""
-        op_301e
+        show_message @"そんな！　オレの{鉄壁|てっぺき}の{守|まも}りが\n{破|やぶ}られるなんて！", "", "", ""
+        close_message
         wait 10
         break 2
         case 2, 3
         if eq(op_4003(op_4008()), 1) {
-            op_301a 1, op_4008(), 0, 2
+            open_unit_message 1, op_4008(), 0, 2
         }
         else 2 {
-            op_301a 2, op_4008(), 0, 2
+            open_unit_message 2, op_4008(), 0, 2
         }
-        op_301d @"ちいっ！　そんなバカな！"
-        op_301e
+        show_message @"ちいっ！　そんなバカな！"
+        close_message
         wait 10
         break 2
         case 2, 4
         if eq(op_4003(op_4008()), 1) {
-            op_301a 2, op_406a(2, 1), 0, 2
+            open_unit_message 2, op_406a(2, 1), 0, 2
         }
         else 2 {
-            op_301a 1, op_406a(1, 1), 0, 2
+            open_unit_message 1, op_406a(1, 1), 0, 2
         }
-        op_301d @"おいおい　{本気|ほんき}でやれよ。", ""
-        op_301e
+        show_message @"おいおい　{本気|ほんき}でやれよ。", ""
+        close_message
         wait 10
         break 2
         case 2, 5
         if eq(op_4003(op_4009()), 1) {
-            op_301a 1, op_4009(), 0, 2
+            open_unit_message 1, op_4009(), 0, 2
         }
         else 2 {
-            op_301a 2, op_4009(), 0, 2
+            open_unit_message 2, op_4009(), 0, 2
         }
-        op_301d @"ふん！　いい{気|き}になるなよ！", ""
-        op_301e
+        show_message @"ふん！　いい{気|き}になるなよ！", ""
+        close_message
         wait 10
         break 2
         case 2, 6
         if eq(op_4003(op_4009()), 1) {
-            op_301a 2, op_406a(2, 1), 0, 2
+            open_unit_message 2, op_406a(2, 1), 0, 2
         }
         else 2 {
-            op_301a 1, op_406a(1, 1), 0, 2
+            open_unit_message 1, op_406a(1, 1), 0, 2
         }
-        op_301d @"このオレの{守|まも}りを\nくずせるとでも{思|おも}ったか？", "", ""
-        op_301e
+        show_message @"このオレの{守|まも}りを\nくずせるとでも{思|おも}ったか？", "", ""
+        close_message
         wait 10
         break 2
         case 2, 7
         if eq(op_4003(op_4009()), 1) {
-            op_301a 1, op_4009(), 0, 2
+            open_unit_message 1, op_4009(), 0, 2
         }
         else 2 {
-            op_301a 2, op_4009(), 0, 2
+            open_unit_message 2, op_4009(), 0, 2
         }
-        op_301d @"くそっ！　ミスったぜ…。"
-        op_301e
+        show_message @"くそっ！　ミスったぜ…。"
+        close_message
         wait 10
         break 2
         case 2, 8
         if eq(op_4003(op_4009()), 1) {
-            op_301a 2, op_406a(2, 1), 0, 2
+            open_unit_message 2, op_406a(2, 1), 0, 2
         }
         else 2 {
-            op_301a 1, op_406a(1, 1), 0, 2
+            open_unit_message 1, op_406a(1, 1), 0, 2
         }
-        op_301d @"おいおい　{本気|ほんき}でやれよ。", ""
-        op_301e
+        show_message @"おいおい　{本気|ほんき}でやれよ。", ""
+        close_message
         wait 10
         break 2
         case 2, 9
         if op_406c() {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"オレたちの{勝|か}ちだ！\nまあ　{相手|あいて}が{悪|わる}かったな。", "", "", ""
-        op_301e
+        show_message @"オレたちの{勝|か}ちだ！\nまあ　{相手|あいて}が{悪|わる}かったな。", "", "", ""
+        close_message
         wait 10
         break 2
         case 2, 10
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"{同点|どうてん}か…\nはっきりしねえ{結果|けっか}だな。", "", ""
-        op_301e
+        show_message @"{同点|どうてん}か…\nはっきりしねえ{結果|けっか}だな。", "", ""
+        close_message
         wait 10
         break 2
         case 2, 11
         if 1 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"{同点|どうてん}だと？　ありえねえな。", ""
-        op_301e
+        show_message @"{同点|どうてん}だと？　ありえねえな。", ""
+        close_message
         wait 10
         break 2
         case 2, 12
         if op_406c() {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"オレたちの{負|ま}けだ…。\nこのくやしさ　{忘|わす}れねえぜ！！", "", ""
-        op_301e
+        show_message @"オレたちの{負|ま}けだ…。\nこのくやしさ　{忘|わす}れねえぜ！！", "", ""
+        close_message
         wait 10
         break 2
         case 2, 13
         if lt(op_4006(2), op_4006(1)) {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"これが　{実力|じつりょく}の{差|さ}ってやつだ。\nもうあきらめな。", "", ""
-        op_301e
+        show_message @"これが　{実力|じつりょく}の{差|さ}ってやつだ。\nもうあきらめな。", "", ""
+        close_message
         wait 10
         break 2
         case 2, 14
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"{同点|どうてん}だと？　はっきりしねえな…。", ""
-        op_301e
+        show_message @"{同点|どうてん}だと？　はっきりしねえな…。", ""
+        close_message
         wait 10
         break 2
         case 2, 15
         if 1 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"へえ　{思|おも}ったよりやるじゃないか。", ""
-        op_301e
+        show_message @"へえ　{思|おも}ったよりやるじゃないか。", ""
+        close_message
         wait 10
         break 2
         case 2, 16
         if lt(op_4006(2), op_4006(1)) {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"そろそろ　オレたちの{力|ちから}を\n{教|おし}えてやるか…。", "", ""
-        op_301e
+        show_message @"そろそろ　オレたちの{力|ちから}を\n{教|おし}えてやるか…。", "", ""
+        close_message
         wait 10
         break 2
         case 2, 17
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"{同点|どうてん}だと？　はっきりしねえな…。", ""
-        op_301e
+        show_message @"{同点|どうてん}だと？　はっきりしねえな…。", ""
+        close_message
         wait 10
         break 2
         case 2, 18
         if 1 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"へえ　{思|おも}ったよりやるじゃないか。", ""
-        op_301e
+        show_message @"へえ　{思|おも}ったよりやるじゃないか。", ""
+        close_message
         wait 10
         break 2
         case 2, 19
         if lt(op_4006(2), op_4006(1)) {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"これが　{実力|じつりょく}の{差|さ}ってやつだ。\nもうあきらめな。", "", ""
-        op_301e
+        show_message @"これが　{実力|じつりょく}の{差|さ}ってやつだ。\nもうあきらめな。", "", ""
+        close_message
         wait 10
         break 2
         case 2, 20
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"{同点|どうてん}だと？　はっきりしねえな…。", ""
-        op_301e
+        show_message @"{同点|どうてん}だと？　はっきりしねえな…。", ""
+        close_message
         wait 10
         break 2
         case 2, 21
         if 1 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"へえ　{思|おも}ったよりやるじゃないか。", ""
-        op_301e
+        show_message @"へえ　{思|おも}ったよりやるじゃないか。", ""
+        close_message
         wait 10
         break 2
         case 2, 22
         if lt(op_4006(2), op_4006(1)) {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"そろそろ　オレたちの{力|ちから}を\n{教|おし}えてやるか…。", "", ""
-        op_301e
+        show_message @"そろそろ　オレたちの{力|ちから}を\n{教|おし}えてやるか…。", "", ""
+        close_message
         wait 10
         break 2
         case 2, 23
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"ＰＫまでくるとはな\nなかなか　やるじゃないか。"
-        op_301e
+        show_message @"ＰＫまでくるとはな\nなかなか　やるじゃないか。"
+        close_message
         wait 10
         break 2
         case 2, 24
         if 1 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"オレたちのシュート\nおまえなんかに{止|と}められるかよ。", ""
-        op_301e
+        show_message @"オレたちのシュート\nおまえなんかに{止|と}められるかよ。", ""
+        close_message
         wait 10
         break 2
         case 2, 25
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @""
-        op_301e
+        show_message @""
+        close_message
         wait 10
         break 2
     }

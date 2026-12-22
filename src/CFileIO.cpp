@@ -353,7 +353,7 @@ size_t CFileIO::readDeferred(const char *path, void **dest, CAllocator *allocato
     return size;
 }
 
-size_t CFileIO::readRaw(FSFileID *fileID, void **dest, BOOL compressed, s32 offset, size_t size)
+size_t CFileIO::readRaw(FSFileID *fileID, void **dest, CAllocator *allocator, s32 offset, size_t size, BOOL compressed)
 {
     FSFile file;
     size_t result;

@@ -752,32 +752,32 @@ function 41, 0x2028, 33 {
 }
 function 42, 0x2029, 34 {
     op_3017 0, "J10.SAD"[8] &
-    op_306c or(64, 32)
-    op_301b 0, 0, 0, -1, 0
-    op_306b -1
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L34), "", ""[8] &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L34), "", ""[8] &
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 43, 0x202A, 35 {
-    op_301b 0, 0, 0, -1, 0
-    op_306b 4
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{仲間|なかま}になった！", op_4002(L35), ""
-    op_301e
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed 4
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L35), ""
+    close_message
 }
 function 44, 0x202B, 36 {
     op_3017 0, "J10.SAD"[8] &
-    op_306c or(64, 32)
-    op_301b 0, 0, 0, -1, 0
-    op_306b -1
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{仲間|なかま}になった！", op_4002(L36), "" &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L36), "" &
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 45, 0x202C, 37, 38, 39, 40, 41 {
     if eq(L40, 1) {
@@ -801,12 +801,12 @@ function 45, 0x202C, 37, 38, 39, 40, 41 {
 }
 function 46, 0x1023 {
     op_2010
-    op_301a 1, 5, 0, 2
-    op_301d @"みんな！　{久|ひさ}しぶりでやんす！\n{早|はや}くイナズマジャパンに{戻|もど}りたくて\nずっと　ここで{特訓|とっくん}していたでやんす！", "", "", "", ""
+    open_unit_message 1, 5, 0, 2
+    show_message @"みんな！　{久|ひさ}しぶりでやんす！\n{早|はや}くイナズマジャパンに{戻|もど}りたくて\nずっと　ここで{特訓|とっくん}していたでやんす！", "", "", "", ""
     if le(40, op_4096()) {
-        op_301a 1, 5, 0, 2
-        op_301d @"{生|う}まれ{変|か}わった　{栗松|くりまつ}　{鉄平|てっぺい}の\nプレーで　{世界一|せかいいち}まっしぐらでやんす！", "", "", "", "", ""
-        op_301e
+        open_unit_message 1, 5, 0, 2
+        show_message @"{生|う}まれ{変|か}わった　{栗松|くりまつ}　{鉄平|てっぺい}の\nプレーで　{世界一|せかいいち}まっしぐらでやんす！", "", "", "", "", ""
+        close_message
         stop_bgm 0, 0, 500
         op_202b 5
         op_3075 0, 0, 500
@@ -816,11 +816,11 @@ function 46, 0x1023 {
         op_2013
     }
     else 1 {
-        op_301a 1, 5, 0, 2
-        op_301d @"また　みんなと{一緒|いっしょ}に{特訓|とっくん}するために\nもう{少|すこ}しだけ　ここで{練習|れんしゅう}しているで\nやんすよ！", "", "", "", ""
-        op_301a 1, 5, 0, 2
-        op_301d @"{足手|あしで}まといは　イヤでやんすからね！\nみんなも　{特訓|とっくん}をサボったりしちゃ\nいけないでやんすよ！", "", ""
-        op_301e
+        open_unit_message 1, 5, 0, 2
+        show_message @"また　みんなと{一緒|いっしょ}に{特訓|とっくん}するために\nもう{少|すこ}しだけ　ここで{練習|れんしゅう}しているで\nやんすよ！", "", "", "", ""
+        open_unit_message 1, 5, 0, 2
+        show_message @"{足手|あしで}まといは　イヤでやんすからね！\nみんなも　{特訓|とっくん}をサボったりしちゃ\nいけないでやんすよ！", "", ""
+        close_message
         op_2013
     }
 }

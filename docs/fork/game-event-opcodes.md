@@ -6,9 +6,21 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 
 | opcode | handler |
 |---|---|
+| 0x3019 | `scriptOpenMessageWithSpeakers` |
+| 0x301A | `scriptOpenUnitMessage` |
+| 0x301B | `scriptOpenPortraitMessage` |
+| 0x301C | `scriptOpenMessageWindow` |
+| 0x301D | `scriptShowMessage` |
+| 0x301E | `scriptCloseMessage` |
+| 0x3057 | `scriptShowYesNoChoice` |
+| 0x306B | `scriptSetTextSpeed` |
+| 0x306C | `scriptSetTextInputFlags` |
+| 0x306D | `scriptClearTextInputFlags` |
+| 0x308E | `scriptShowPictureChoice` |
 | 0x308F | `scriptActivateUtilLogic` |
 | 0x3090 | `scriptUnloadScriptSlot10` |
 | 0x3091 | `scriptUnloadScriptSlot9` |
+| 0x3092 | `scriptHoldMessage` |
 | 0x30F2 | `scriptPlayMatchResultJingle` |
 | 0x30F3 | `scriptWaitCharModelsReady` |
 | 0x30F4 | `scriptIsUserTeamFullyRecovered` |

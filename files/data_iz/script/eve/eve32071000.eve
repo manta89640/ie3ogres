@@ -774,25 +774,25 @@ function 52, 0x2033, 44 {
 }
 function 53, 0x2034 {
     op_3017 0, "J13.SAD" &
-    op_306c or(64, 32)
-    op_306b -1
+    set_text_input_flags or(64, 32)
+    set_text_speed -1
 }
 function 54, 0x2035 {
     wait 120
     wait -1, 20467
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 55, 0x1023
 guard eq(G5, 71000) {
     op_2013
-    op_301a 1, 1751, 0, 2
-    op_301d @"ここからクジャク{島|とう}へ{行|い}くよ。\n{準備|じゅんび}は　できているかい？", "", "", "" &
-    op_3057
+    open_unit_message 1, 1751, 0, 2
+    show_message @"ここからクジャク{島|とう}へ{行|い}くよ。\n{準備|じゅんび}は　できているかい？", "", "", "" &
+    show_yes_no_choice
     if op_4020() {
-        op_301a 1, 1751, 0, 1
-        op_301d @"ようし　{出発|しゅっぱつ}だー！！", ""
-        op_301e
+        open_unit_message 1, 1751, 0, 1
+        show_message @"ようし　{出発|しゅっぱつ}だー！！", ""
+        close_message
         stop_bgm 0, 0, 1000 &
         fade_out 2, 25 &
         fade_out 1, 25
@@ -808,9 +808,9 @@ guard eq(G5, 71000) {
         op_307e 15, 223
     }
     else 1 {
-        op_301a 1, 1751, 0, 1
-        op_301d @"{準備|じゅんび}ができたら\n{声|こえ}をかけてくれよ。", "", ""
-        op_301e
+        open_unit_message 1, 1751, 0, 1
+        show_message @"{準備|じゅんび}ができたら\n{声|こえ}をかけてくれよ。", "", ""
+        close_message
         op_2016
     }
 }

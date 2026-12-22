@@ -162,7 +162,7 @@
 .public _ZN8Graphics20IsMainBrightAdjustedEv
 .public STD_CopyLString
 .public unk_020AA044
-.public FUN_ov16_02103044
+.public _ZN18CSceneScriptThread13formatMessageEP15UScriptVariablePcPhS3_
 .public FUN_020455a0
 .public FUN_0204595c
 .public FUN_02045980

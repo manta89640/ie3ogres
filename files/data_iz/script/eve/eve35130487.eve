@@ -850,32 +850,32 @@ function 55, 0x2036, 45 {
 }
 function 56, 0x2037 {
     op_3017 0, "J13.SAD" &
-    op_306c or(64, 32)
-    op_306b -1
+    set_text_input_flags or(64, 32)
+    set_text_speed -1
 }
 function 57, 0x2038 {
     wait 120
     wait -1, 20467
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 58, 0x2039, 46, 47, 8 {
-    op_306b 4
+    set_text_speed 4
     if L8 {
         op_3017 0, "J12.SAD"[8] &
-        op_306b -1
+        set_text_speed -1
     }
-    op_306c or(64, 32)
-    op_301c 4, 2, 0, 0, 0, 0
+    set_text_input_flags or(64, 32)
+    open_message_window 4, 2, 0, 0, 0, 0
     if eq(L47, 1) {
-        op_301d @"%sの\n{秘伝書|ひでんしょ}を{手|て}に{入|い}れた！", op_4099(L46), "", "", ""[8] &
+        show_message @"%sの\n{秘伝書|ひでんしょ}を{手|て}に{入|い}れた！", op_4099(L46), "", "", ""[8] &
     }
     else 1 {
-        op_301d @"%s\nを{手|て}に{入|い}れた！", op_4099(L46), "", "" &
+        show_message @"%s\nを{手|て}に{入|い}れた！", op_4099(L46), "", "" &
     }
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
     op_404b L46
 }
 function 59, 0x203A
@@ -885,10 +885,10 @@ guard lt(op_4040(3), 11) {
         fade_out 1
         wait 90
         op_202d 1, "edn_bg00", 0
-        op_306b 4
-        op_301c 5, 1, 0, 0, 0, 0
-        op_301d @"チームメンバーを\n１１{人|にん}{以上|いじょう}にしてください。", "", ""
-        op_301e
+        set_text_speed 4
+        open_message_window 5, 1, 0, 0, 0, 0
+        show_message @"チームメンバーを\n１１{人|にん}{以上|いじょう}にしてください。", "", ""
+        close_message
         fade_out 1
         op_202e 1, 0
         op_4058 0
@@ -1263,17 +1263,17 @@ guard and(eq(and(G51, 128), 128), ne(and(G51, 64), 64)) {
     wait 10
     load_se_bank 1, "2D_015"
     play_se 1, 220
-    op_306b 4
-    op_301c 5, 2, 0, 0, 0, 0
-    op_301d @"どこかで　トビラが{開|ひら}いたようだ！", ""
-    op_301e
+    set_text_speed 4
+    open_message_window 5, 2, 0, 0, 0, 0
+    show_message @"どこかで　トビラが{開|ひら}いたようだ！", ""
+    close_message
     op_2016
 }
 function 61, 0x1023
 guard eq(and(G51, 64), 64) {
     op_2013
-    op_301c 5, 1, 0, 0, 0, 0
-    op_301d @"…もう　{反応|はんのう}はないようだ。", ""
-    op_301e
+    open_message_window 5, 1, 0, 0, 0, 0
+    show_message @"…もう　{反応|はんのう}はないようだ。", ""
+    close_message
     op_2016
 }

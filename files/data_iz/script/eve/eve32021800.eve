@@ -770,30 +770,30 @@ function 52, 0x2033, 44 {
 }
 function 53, 0x2034 {
     op_3017 0, "J13.SAD" &
-    op_306c or(64, 32)
-    op_306b -1
+    set_text_input_flags or(64, 32)
+    set_text_speed -1
 }
 function 54, 0x2035 {
     wait 120
     wait -1, 20467
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 55, 0x1023
 guard eq(G8, 0) {
     op_2013
     op_306f 1118, 1, op_4045(0), 0
-    op_301a 1, 1118, 0, 2
-    op_301d @"おっ　もう{準備|じゅんび}はできたのか？", "" &
-    op_3057
+    open_unit_message 1, 1118, 0, 2
+    show_message @"おっ　もう{準備|じゅんび}はできたのか？", "" &
+    show_yes_no_choice
     if op_4020() {
-        op_301a 1, 1118, 0, 1
-        op_301d @"よし　{会場|かいじょう}へ{出発|しゅっぱつ}だ！\nオーストラリアにドカーンッと\n{一発|いっぱつ}かましてこいよっ！", "", "", ""
-        op_301e
+        open_unit_message 1, 1118, 0, 1
+        show_message @"よし　{会場|かいじょう}へ{出発|しゅっぱつ}だ！\nオーストラリアにドカーンッと\n{一発|いっぱつ}かましてこいよっ！", "", "", ""
+        close_message
         stop_bgm 0, 0, 500
         op_2034
-        op_301c 2, 2, 0, 0, 0, 0
-        op_301d @"{南東京|みなみとうきょう}エリアの\nフロンティアスタジアムに\n{行|い}けるようになりました！", "", "" &
+        open_message_window 2, 2, 0, 0, 0, 0
+        show_message @"{南東京|みなみとうきょう}エリアの\nフロンティアスタジアムに\n{行|い}けるようになりました！", "", "" &
         op_2035
         fade_out 0, 25
         op_3059 1118, 1
@@ -801,9 +801,9 @@ guard eq(G8, 0) {
         op_4090 "mr07b03", -1, 0.0, 0.0, 0.0, 0.0
     }
     else 1 {
-        op_301a 1, 1118, 0, 1
-        op_301d @"{準備|じゅんび}ができたら\nワシに{声|こえ}をかけてくれよっ。", "", ""
-        op_301e
+        open_unit_message 1, 1118, 0, 1
+        show_message @"{準備|じゅんび}ができたら\nワシに{声|こえ}をかけてくれよっ。", "", ""
+        close_message
         op_2016
     }
 }

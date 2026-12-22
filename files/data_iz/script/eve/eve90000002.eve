@@ -202,21 +202,21 @@ function 17, 0x2010 {
 }
 function 18, 0x2011 {
     while 1 {
-        op_301c 5, 1, 0, 0, 0, 0
-        op_301d "@0,144"[8, "7d"], "", "", "", "", ""
-        op_301d "@144,40"[8], "" &
-        op_3057
+        open_message_window 5, 1, 0, 0, 0, 0
+        show_message "@0,144"[8, "7d"], "", "", "", "", ""
+        show_message "@144,40"[8], "" &
+        show_yes_no_choice
         if op_4020() {
-            op_301e
+            close_message
             fade_out 0
             op_307e 29
             break 3
         }
         else 2 {
-            op_301d "@184,76"[8], "", "" &
-            op_3057
+            show_message "@184,76"[8], "", "" &
+            show_yes_no_choice
             if op_4020() {
-                op_301e
+                close_message
                 fade_out 0
                 op_307e 30
                 break 4

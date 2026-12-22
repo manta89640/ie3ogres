@@ -589,25 +589,25 @@ function 41, 0x2028, 38 {
 function 42, 0x1023 {
     op_200a
     if eq(op_4045(4), 15) {
-        op_301a 1, 15, 5, 2
-        op_301d @"{円堂|えんどう}くん　どこへ{行|い}くの？", "", ""
+        open_unit_message 1, 15, 5, 2
+        show_message @"{円堂|えんどう}くん　どこへ{行|い}くの？", "", ""
     }
     else 1
     if eq(op_4045(4), 14) {
-        op_301a 1, 14, 5, 2
-        op_301d @"キャプテン　どこへ{行|い}くんですか。", ""
+        open_unit_message 1, 14, 5, 2
+        show_message @"キャプテン　どこへ{行|い}くんですか。", ""
     }
     else 1
     if eq(op_4045(4), 1810) {
-        op_301a 1, 1810, 0, 2
-        op_301d @"マモルくん　どこへ{行|い}くの？", ""
+        open_unit_message 1, 1810, 0, 2
+        show_message @"マモルくん　どこへ{行|い}くの？", ""
     }
     else 1
     if or(eq(op_4045(1), 3), eq(op_4045(4), 3)) {
-        op_301a 1, 3, 5, 2
-        op_301d @"キャプテン　どこ{行|い}くッスか？", ""
+        open_unit_message 1, 3, 5, 2
+        show_message @"キャプテン　どこ{行|い}くッスか？", ""
     }
-    op_301e
+    close_message
     op_3069 op_4045(0), 0
     op_305d op_4045(0), 0, 180.0, 0, 1
     op_200d

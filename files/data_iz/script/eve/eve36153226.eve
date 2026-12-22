@@ -752,14 +752,14 @@ function 41, 0x2028, 33 {
 }
 function 42, 0x2029 {
     op_3017 0, "J13.SAD" &
-    op_306c or(64, 32)
-    op_306b -1
+    set_text_input_flags or(64, 32)
+    set_text_speed -1
 }
 function 43, 0x202A {
     wait 120
     wait -1, 20467
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 44, 0x202B, 34, 35 {
     set &F4, add(35040000, op_40d9(L35))
@@ -784,98 +784,98 @@ function 46, 0x202D {
 }
 function 47, 0x202E {
     wait 30
-    op_306d 32
+    clear_text_input_flags 32
     wait 30, or(or(or(16385, 2), 512), 256)
     fade_out 1
-    op_306c 64
-    op_301d @"" &
-    op_301e
+    set_text_input_flags 64
+    show_message @"" &
+    close_message
 }
 function 48, 0x202F {
     wait 30
-    op_306d 32
+    clear_text_input_flags 32
     wait -1, 20467
     fade_out 1
-    op_306c 64
-    op_301d @"" &
-    op_301e
+    set_text_input_flags 64
+    show_message @"" &
+    close_message
 }
 function 49, 0x2030 {
     wait 30
-    op_306d 32
+    clear_text_input_flags 32
     fade_out 2
     fade_out 1
-    op_306c 64
-    op_301d @"" &
-    op_301e
+    set_text_input_flags 64
+    show_message @"" &
+    close_message
 }
 function 50, 0x2031 {
-    op_306c 32
+    set_text_input_flags 32
     set &F7, 0
     while 1 {
         op_3085
         set &F5, op_4070()
         switch F5 {
             case 3, 51
-            op_301a 2, 0, 0, 1
-            op_301d @"どんな{方法|ほうほう}で　{探|さが}すんですか？", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"どんな{方法|ほうほう}で　{探|さが}すんですか？", "", "" &
             break 3
             case 3, 54
-            op_301a 2, 0, 0, 1
-            op_301d @"{選手|せんしゅ}の{名前|なまえ}を　{教|おし}えてください。", "", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{選手|せんしゅ}の{名前|なまえ}を　{教|おし}えてください。", "", "", "" &
             break 3
             case 3, 60
-            op_301a 2, 0, 0, 1
-            op_301d @"どんな{選手|せんしゅ}を　{探|さが}すんですか？", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"どんな{選手|せんしゅ}を　{探|さが}すんですか？", "", "" &
             break 3
             case 3, 55
-            op_301a 2, 0, 0, 1
-            op_301d @"{場所|ばしょ}を{選|えら}んでください。", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{場所|ばしょ}を{選|えら}んでください。", "", "" &
             break 3
             case 3, 56
-            op_301a 2, 0, 0, 1
-            op_301d @"ポジションを{選|えら}んでください。", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"ポジションを{選|えら}んでください。", "" &
             break 3
             case 3, 57
-            op_301a 2, 0, 0, 1
-            op_301d @"{能力|のうりょく}を{選|えら}んでください。", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{能力|のうりょく}を{選|えら}んでください。", "", "" &
             break 3
             case 3, 59
-            op_301a 2, 0, 0, 1
-            op_301d @"{属性|ぞくせい}を{選|えら}んでください。", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{属性|ぞくせい}を{選|えら}んでください。", "", "" &
             break 3
             case 3, 61
-            op_301d @"" &
-            op_301e
+            show_message @"" &
+            close_message
             fade_out 1
             break 3
             case 3, 52
-            op_301a 2, 0, 0, 1
-            op_301d @"それじゃ　やめますね。" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"それじゃ　やめますね。" &
             set &F7, 1
             op_202f
             break 3
             case 3, 58
-            op_301a 2, 0, 0, 1
-            op_301d @"よしっ！\nちょっとまっててくださいね。" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"よしっ！\nちょっとまっててくださいね。" &
             set &F7, 1
             op_202f
             break 3
             case 3, 62
-            op_301a 2, 0, 0, 1
-            op_301d @"よしっ！\nちょっとまっててくださいね。" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"よしっ！\nちょっとまっててくださいね。" &
             set &F7, 1
             op_202f
             break 3
             case 3, 63
-            op_301a 2, 0, 0, 1
-            op_301d @"よしっ！\nちょっとまっててくださいね。" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"よしっ！\nちょっとまっててくださいね。" &
             set &F7, 1
             op_202f
             break 3
             case 3, 64
-            op_301a 2, 0, 0, 1
-            op_301d @"よしっ！\nちょっとまっててくださいね。" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"よしっ！\nちょっとまっててくださいね。" &
             set &F7, 1
             op_202f
             break 3
@@ -890,7 +890,7 @@ function 50, 0x2031 {
 }
 function 51, 0x2032 {
     fade_out 1
-    op_301e
+    close_message
     op_4058 0
     op_307e 2 &
     op_2031
@@ -898,8 +898,8 @@ function 51, 0x2032 {
 }
 function 52, 0x2033 {
     fade_out 1
-    op_301e
-    op_306c 32
+    close_message
+    set_text_input_flags 32
     set &F7, 0
     op_4058 0
     op_307e 3 &
@@ -908,61 +908,61 @@ function 52, 0x2033 {
         set &F5, op_4070()
         switch F5 {
             case 3, 101
-            op_301a 2, 0, 0, 1
-            op_301d @"{気|き}になる{選手|せんしゅ}は\n{見|み}つかりそうですか？", "", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{気|き}になる{選手|せんしゅ}は\n{見|み}つかりそうですか？", "", "", "" &
             break 3
             case 3, 105
             fade_out 1
-            op_301d @"" &
-            op_301e
+            show_message @"" &
+            close_message
             break 3
             case 3, 112
-            op_301a 2, 0, 0, 1
-            op_301d @"こいつは\nもうチームにいるみたいですよ。" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"こいつは\nもうチームにいるみたいですよ。" &
             break 3
             case 3, 104
-            op_301a 2, 0, 0, 1
-            op_301d @["こいつを　チームに\\nさそうのですか？", "ひと"], "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @["こいつを　チームに\\nさそうのですか？", "ひと"], "" &
             break 3
             case 3, 107
-            op_301a 2, 0, 0, 1
-            op_301d @"{他|ほか}をさがすのですか？", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{他|ほか}をさがすのですか？", "" &
             break 3
             case 3, 108
-            op_301a 2, 0, 0, 1
-            op_301d @"{同|おな}じ{条件|じょうけん}でもう{一度|いちど}{探|さが}しますね。", "", "", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{同|おな}じ{条件|じょうけん}でもう{一度|いちど}{探|さが}しますね。", "", "", "", "" &
             op_202f
-            op_306c 32 &
+            set_text_input_flags 32 &
             break 3
             case 3, 110
-            op_301a 2, 0, 0, 1
-            op_301d @"こいつでいいのですか？" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"こいつでいいのですか？" &
             break 3
             case 3, 111
-            op_301a 2, 0, 0, 1
-            op_301d @"こいつをさそうには\nゆうじょうポイントが　たりてないですね。" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"こいつをさそうには\nゆうじょうポイントが　たりてないですね。" &
             break 3
             case 3, 106
             set &G15, op_4071()
             set &G16, op_40aa(G15)
             op_3070 "■UnitNo=%4d"[12], G15, G16
-            op_301a 2, 0, 0, 1
-            op_301d @"よし　わかった。\n%sを　{探|さが}してきますね。", op_4002(G15), "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"よし　わかった。\n%sを　{探|さが}してきますね。", op_4002(G15), "" &
             op_202f
             set &F7, 1
             break 3
             case 3, 102
-            op_301a 2, 0, 0, 1
-            op_301d @"それじゃ　やめますね。" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"それじゃ　やめますね。" &
             op_202f
             set &F7, 1
             break 3
             case 3, 109
             fade_out 1
-            op_306c 64
-            op_301d @"" &
-            op_301e
-            op_306d 64
+            set_text_input_flags 64
+            show_message @"" &
+            close_message
+            clear_text_input_flags 64
             set &F7, 1
             break 3
             case 3, 103
@@ -979,34 +979,34 @@ function 52, 0x2033 {
 }
 function 53, 0x2034 {
     set &F7, 0
-    op_306c 32
+    set_text_input_flags 32
     while 1 {
         op_3085
         set &F5, op_4070()
         switch F5 {
             case 3, 151
-            op_301a 2, 0, 0, 1
-            op_301d @"どこから{引|ひ}き{抜|ぬ}くんですか？", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"どこから{引|ひ}き{抜|ぬ}くんですか？", "", "" &
             break 3
             case 3, 154
-            op_301a 2, 0, 0, 1
-            op_301d @"このチームからでいいのですか？" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"このチームからでいいのですか？" &
             break 3
             case 3, 155
-            op_301a 2, 0, 0, 1
-            op_301d @"このチームから　{探|さが}してきますね。", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"このチームから　{探|さが}してきますね。", "" &
             op_202f
             set &F7, 1
             break 3
             case 3, 152
-            op_301a 2, 0, 0, 1
-            op_301d @"それじゃ　やめますね。" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"それじゃ　やめますね。" &
             op_202f
             set &F7, 1
             break 3
             case 3, 156
-            op_301a 2, 0, 0, 1
-            op_301d @"このチームからは\nこれ{以上|いじょう}{引|ひ}き{抜|ぬ}けません。\n{他|ほか}のチームにしてください。", "", "", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"このチームからは\nこれ{以上|いじょう}{引|ひ}き{抜|ぬ}けません。\n{他|ほか}のチームにしてください。", "", "", "", "" &
             break 3
             case 3, 203
             break 3
@@ -1019,7 +1019,7 @@ function 53, 0x2034 {
 }
 function 54, 0x2035 {
     fade_out 1
-    op_301e
+    close_message
     op_4058 0
     op_307e 4 &
     op_2034
@@ -1027,8 +1027,8 @@ function 54, 0x2035 {
 }
 function 55, 0x2036 {
     fade_out 1
-    op_301e
-    op_306c 32
+    close_message
+    set_text_input_flags 32
     set &F7, 0
     op_4058 0
     op_307e 5 &
@@ -1037,61 +1037,61 @@ function 55, 0x2036 {
         set &F5, op_4070()
         switch F5 {
             case 3, 201
-            op_301a 2, 0, 0, 1
-            op_301d @"{気|き}になる{選手|せんしゅ}はいますか？", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{気|き}になる{選手|せんしゅ}はいますか？", "", "" &
             break 3
             case 3, 205
             fade_out 1
-            op_301d @"" &
-            op_301e
+            show_message @"" &
+            close_message
             break 3
             case 3, 212
-            op_301a 2, 0, 0, 1
-            op_301d @"この{人|ひと}は\nすでにチームにいるようですね…。\nマシンの{故障|こしょう}かもです。　すみません！", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"この{人|ひと}は\nすでにチームにいるようですね…。\nマシンの{故障|こしょう}かもです。　すみません！", "", "" &
             break 3
             case 3, 204
-            op_301a 2, 0, 0, 1
-            op_301d @"この{選手|せんしゅ}をチームにさそうのですか？", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"この{選手|せんしゅ}をチームにさそうのですか？", "" &
             break 3
             case 3, 207
-            op_301a 2, 0, 0, 1
-            op_301d @"{他|ほか}を{探|さが}すのですか？", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{他|ほか}を{探|さが}すのですか？", "", "" &
             break 3
             case 3, 208
-            op_301a 2, 0, 0, 1
-            op_301d @"{同|おな}じ{条件|じょうけん}でもう{一度|いちど}{探|さが}しますね。", "", "", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{同|おな}じ{条件|じょうけん}でもう{一度|いちど}{探|さが}しますね。", "", "", "", "" &
             op_202f
-            op_306c 32 &
+            set_text_input_flags 32 &
             break 3
             case 3, 210
-            op_301a 2, 0, 0, 1
-            op_301d @"この{選手|せんしゅ}でいいのですか？", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"この{選手|せんしゅ}でいいのですか？", "" &
             break 3
             case 3, 211
-            op_301a 2, 0, 0, 1
-            op_301d @"{引|ひ}き{抜|ぬ}くには　ゆうじょうポイントが\nたりないようです。", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{引|ひ}き{抜|ぬ}くには　ゆうじょうポイントが\nたりないようです。", "", "" &
             break 3
             case 3, 206
             set &G15, op_4071()
             set &G16, op_40aa(G15)
             op_3070 "■UnitNo=%4d"[12], G15, G16
-            op_301a 2, 0, 0, 1
-            op_301d @"はい　わかりました。\n%sさんを　{引|ひ}き{抜|ぬ}くのですね！", op_4002(G15), "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"はい　わかりました。\n%sさんを　{引|ひ}き{抜|ぬ}くのですね！", op_4002(G15), "", "" &
             op_202f
             set &F7, 1
             break 3
             case 3, 202
-            op_301a 2, 0, 0, 1
-            op_301d @"{引|ひ}き{抜|ぬ}きの{結果|けっか}が{見|み}たいときは\n{連絡|れんらく}してきてくださいね。", "", "", "", "", "" &
+            open_unit_message 2, 0, 0, 1
+            show_message @"{引|ひ}き{抜|ぬ}きの{結果|けっか}が{見|み}たいときは\n{連絡|れんらく}してきてくださいね。", "", "", "", "", "" &
             op_202f
             set &F7, 1
             break 3
             case 3, 209
             fade_out 1
-            op_306c 64
-            op_301d @"" &
-            op_301e
-            op_306d 64
+            set_text_input_flags 64
+            show_message @"" &
+            close_message
+            clear_text_input_flags 64
             set &F7, 1
             break 3
             case 3, 203
@@ -1108,8 +1108,8 @@ function 55, 0x2036 {
 }
 function 56, 0x2037 {
     fade_out 1
-    op_301e
-    op_306c 32
+    close_message
+    set_text_input_flags 32
     set &F7, 0
     op_4058 0
     op_307e 24 &
@@ -1122,7 +1122,7 @@ function 56, 0x2037 {
             set &G16, op_40ab(G15)
             op_3070 "■UnitNo=%4d, ■UnitLv=%2d", G15, G16
             set &F7, 1
-            op_306d 32
+            clear_text_input_flags 32
             case 3, 102
             op_202e
             set &F7, 1
@@ -1138,8 +1138,8 @@ function 56, 0x2037 {
     op_3086
 }
 function 57, 0x2038 {
-    op_301e
-    op_306c 32
+    close_message
+    set_text_input_flags 32
     set &F7, 0
     op_4058 0
     op_307e 7 &
@@ -1164,8 +1164,8 @@ function 57, 0x2038 {
 }
 function 58, 0x2039, 38 {
     fade_out 1
-    op_301e
-    op_306c 32
+    close_message
+    set_text_input_flags 32
     set &F7, 0
     op_4058 0
     op_307e 11, L38 &
@@ -1195,8 +1195,8 @@ function 58, 0x2039, 38 {
     op_3086
 }
 function 59, 0x203A, 39 {
-    op_301e
-    op_306c 32
+    close_message
+    set_text_input_flags 32
     set &F7, 0
     op_4058 0
     op_307e 34, L39
@@ -1220,17 +1220,17 @@ function 59, 0x203A, 39 {
     op_3086
 }
 function 60, 0x203B {
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"イナズマジャパンかっ！\nオレたち　{御影|みかげ}{専農|せんのう}{中|ちゅう}と\nエクストラ{対戦|たいせん}をしよう！", "", "", "", ""
-    op_301e
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"イナズマジャパンかっ！\nオレたち　{御影|みかげ}{専農|せんのう}{中|ちゅう}と\nエクストラ{対戦|たいせん}をしよう！", "", "", "", ""
+    close_message
 }
 function 61, 0x203C
 guard ne(and(G54, 1), 1) {
     fade_in 0
     stop_bgm 0, 0, 500
     op_2029
-    op_301c 2, 2, 0, 0, 0, 0
-    op_301d @"{北海道|ほっかいどう}へ　{行|い}けるようになりました！", "", "" &
+    open_message_window 2, 2, 0, 0, 0, 0
+    show_message @"{北海道|ほっかいどう}へ　{行|い}けるようになりました！", "", "" &
     op_202a
     op_3075 0, 0, 500
     op_4054 1, 3, 3
@@ -1243,12 +1243,12 @@ guard ne(and(G54, 1), 1) {
 }
 function 62, 0x203D {
     fade_in 0
-    op_306b 4
-    op_301c 5, 2, 0, 0, 0, 0
-    op_301d @"ここで　お{得|とく}な{情報|じょうほう}だ！", "", ""
-    op_301c 5, 2, 0, 0, 0, 0
-    op_301d @"エキシビション{対戦|たいせん}ルートの{状態|じょうたい}は\n{雷門|らいもん}{中|ちゅう}の　{部室|ぶしつ}{前|まえ}のマシンから\n{確認|かくにん}することができるぞ！", "", "", "", "", "", "", ""
-    op_301e
+    set_text_speed 4
+    open_message_window 5, 2, 0, 0, 0, 0
+    show_message @"ここで　お{得|とく}な{情報|じょうほう}だ！", "", ""
+    open_message_window 5, 2, 0, 0, 0, 0
+    show_message @"エキシビション{対戦|たいせん}ルートの{状態|じょうたい}は\n{雷門|らいもん}{中|ちゅう}の　{部室|ぶしつ}{前|まえ}のマシンから\n{確認|かくにん}することができるぞ！", "", "", "", "", "", "", ""
+    close_message
 }
 function 63, 0x1023
 guard eq(G10, 1) {

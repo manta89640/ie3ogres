@@ -1,13 +1,13 @@
 function 1, 0x2000 {
     if and(le(100000, G5), lt(G5, 100900)) {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"ぶるぶる…。"
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ぶるぶる…。"
+        close_message
     }
     else 1 {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"おっきなゾウさんのまわりに\nちっさなゾウさんがいっぱい！\nきっと　ゾウさんの{親子|おやこ}なのね。", ""
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"おっきなゾウさんのまわりに\nちっさなゾウさんがいっぱい！\nきっと　ゾウさんの{親子|おやこ}なのね。", ""
+        close_message
     }
     op_305c 1726, 9, 90.0
 }

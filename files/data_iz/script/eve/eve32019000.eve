@@ -397,9 +397,9 @@ function 27, 0x201A, 27 {
 }
 function 28, 0x1023 {
     op_2008
-    op_301a 1, 1, 0, 2
-    op_301d @"{商店街|しょうてんがい}は…\nおっと　こっちじゃないな。", ""
-    op_301e
+    open_unit_message 1, 1, 0, 2
+    show_message @"{商店街|しょうてんがい}は…\nおっと　こっちじゃないな。", ""
+    close_message
     op_3069 op_4045(0), 0
     op_305d op_4045(0), 0, 180.0, 0, 1
     op_200a

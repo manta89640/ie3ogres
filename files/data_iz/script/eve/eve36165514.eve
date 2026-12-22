@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    op_301a 1, op_4015(), 0, 1
-    op_301d @"こら！\n{危|あぶ}ないから　{下|お}りてきなさーい！", "", ""
-    op_301e
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"こら！\n{危|あぶ}ないから　{下|お}りてきなさーい！", "", ""
+    close_message
 }

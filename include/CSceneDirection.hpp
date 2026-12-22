@@ -21,6 +21,22 @@ public:
     void stop(void);
     void update(void);
     int calcMotionSequenceFrames(int charId, int arg, int count, s32 *motionIds);
+    void openMessageWindow(char *speakerName, int style, int pos, int namePlateStyle, int animType, int layout,
+                           int namePlateGraphic, int wrapWidth, int wrapLines, int textWait);
+    void setSpeaker(int side, const char *name, const char *faceFile, const char *altFile, int expression, int blink,
+                    u8 nameColor);
+    void showYesNoChoice(void);
+    void showPictureChoice(int slot, int count);
+    s8 getChoiceCursor(void);
+    void holdMessage(void);
+    void setMessageText(const char *text, const void *rubyData, const void *controlData);
+    void wrapText(char *dest, const char *src, int maxWidth, int maxLines);
+    void setTextInputFlags(int flags);
+    void clearTextInputFlags(int flags);
+    void setTextWait(int frames);
+    void setMessageOpen(BOOL open);
+    void requestTextEnd(int mode);
+    u32 getMessageFlags(void);
     BOOL isCameraCtrlBusy(void);
     void cameraZoomA(int arg1, int arg2);
     void cameraZoomB(u8 arg1, int arg2);

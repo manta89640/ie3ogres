@@ -1698,15 +1698,15 @@ guard le(500, op_401d()), le(op_401d(), 600) {
 function 122, 0x102C
 guard not(streq(op_4027(), "mr99i03")), le(21850, G5) {
     load_sprite 0, "gmapdn_w01"
-    op_306b 4
-    op_301c 5, 1, 0, 0, 0, 0
-    op_301d @"どこへ{行|い}きますか？", "" &
-    op_308e 0, 3
+    set_text_speed 4
+    open_message_window 5, 1, 0, 0, 0, 0
+    show_message @"どこへ{行|い}きますか？", "" &
+    show_picture_choice 0, 3
     switch op_409c() {
         case 2, 0
         timeline 0 {
             at_frame 0 {
-                op_301e
+                close_message
                 fade_out 0
             }
             at_frame 0 {
@@ -1721,7 +1721,7 @@ guard not(streq(op_4027(), "mr99i03")), le(21850, G5) {
         case 2, 1
         timeline 0 {
             at_frame 0 {
-                op_301e
+                close_message
                 fade_out 0
             }
             at_frame 0 {
@@ -1733,7 +1733,7 @@ guard not(streq(op_4027(), "mr99i03")), le(21850, G5) {
         op_4090 "mr99i03", -1, 90.0, 0.0, 0.0, 0.0
         break 2
         default 2
-        op_301e
+        close_message
         op_3069 op_4045(0), 0
         op_305d op_4045(0), 0, 180.0, 0, 1
         break 2
@@ -1743,14 +1743,14 @@ guard not(streq(op_4027(), "mr99i03")), le(21850, G5) {
 }
 function 123, 0x102C
 guard not(streq(op_4027(), "mr99i03")), lt(G5, 21850) {
-    op_306b 4
-    op_301c 5, 1, 0, 0, 0, 0
-    op_301d @"{全体|ぜんたい}マップに　{移動|いどう}しますか？", "", "" &
-    op_3057
+    set_text_speed 4
+    open_message_window 5, 1, 0, 0, 0, 0
+    show_message @"{全体|ぜんたい}マップに　{移動|いどう}しますか？", "", "" &
+    show_yes_no_choice
     if op_4020() {
         timeline 0 {
             at_frame 0 {
-                op_301e
+                close_message
                 fade_out 0
             }
             at_frame 0 {
@@ -1761,7 +1761,7 @@ guard not(streq(op_4027(), "mr99i03")), lt(G5, 21850) {
         op_307e 15, op_401d()
     }
     else 1 {
-        op_301e
+        close_message
         op_3069 op_4045(0), 0
         op_305d op_4045(0), 0, 180.0, 0, 1
     }
@@ -1770,7 +1770,7 @@ function 124, 0x102C
 guard streq(op_4027(), "mr99i03") {
     timeline 0 {
         at_frame 0 {
-            op_301e
+            close_message
             fade_out 0
         }
         at_frame 0 {
@@ -1794,7 +1794,7 @@ function 125, 0x1016
 guard eq(op_401d(), 301) {
     timeline 0 {
         at_frame 0 {
-            op_301e
+            close_message
             fade_out 0
         }
         at_frame 0 {
@@ -1813,7 +1813,7 @@ function 126, 0x1016
 guard eq(op_401d(), 302) {
     timeline 0 {
         at_frame 0 {
-            op_301e
+            close_message
             fade_out 0
         }
         at_frame 0 {
@@ -1831,7 +1831,7 @@ function 127, 0x1016
 guard eq(op_401d(), 303) {
     timeline 0 {
         at_frame 0 {
-            op_301e
+            close_message
             fade_out 0
         }
         at_frame 0 {
@@ -1910,10 +1910,10 @@ guard eq(op_401d(), 494) {
         op_306e op_4045(0), 0, 5.669921875, 0.449951171875
         wait 30
         op_200e op_4045(0), 0, 0, 0, 45
-        op_306b 4
-        op_301c 5, 1, 0, 0, 0, 0
-        op_301d @"どこかに　{通|つう}じていそうなのだが…。\n{今|いま}は　{開|ひら}かないみたいだ。", "", "", ""
-        op_301e
+        set_text_speed 4
+        open_message_window 5, 1, 0, 0, 0, 0
+        show_message @"どこかに　{通|つう}じていそうなのだが…。\n{今|いま}は　{開|ひら}かないみたいだ。", "", "", ""
+        close_message
     }
     else 1 {
         timeline 0 {
@@ -1947,10 +1947,10 @@ guard eq(op_401d(), 494) {
         wait 10
         load_se_bank 1, "2D_002"
         if ne(and(G55, 4096), 4096) {
-            op_306b 4
-            op_301c 5, 1, 0, 0, 0, 0
-            op_301d @"{地下|ちか}に{行|い}けそうだ！", "", ""
-            op_301e
+            set_text_speed 4
+            open_message_window 5, 1, 0, 0, 0, 0
+            show_message @"{地下|ちか}に{行|い}けそうだ！", "", ""
+            close_message
             set &G55, or(G55, 4096)
         }
         timeline 0 {
@@ -2004,9 +2004,9 @@ guard eq(op_401d(), 309) {
 function 136, 0x1016
 guard eq(op_401d(), 310) {
     if lt(G5, 110600) {
-        op_301c 5, 1, 0, 0, 0, 0
-        op_301d @"…{今|いま}は　{開|ひら}きそうにない。", "", ""
-        op_301e
+        open_message_window 5, 1, 0, 0, 0, 0
+        show_message @"…{今|いま}は　{開|ひら}きそうにない。", "", ""
+        close_message
     }
     else 1 {
         load_se_bank 1, "2D_002"
@@ -2023,9 +2023,9 @@ guard eq(op_401d(), 311) {
     }
     else 1
     if and(eq(and(G51, 32), 32), ne(and(G51, 2), 2)) {
-        op_301c 5, 1, 0, 0, 0, 0
-        op_301d @"…{誰|だれ}もいないようだ。", ""
-        op_301e
+        open_message_window 5, 1, 0, 0, 0, 0
+        show_message @"…{誰|だれ}もいないようだ。", ""
+        close_message
     }
     else 1 {
         load_se_bank 1, "2D_002"

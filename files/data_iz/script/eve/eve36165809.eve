@@ -1,12 +1,12 @@
 function 1, 0x2000 {
     if and(le(100000, G5), lt(G5, 100900)) {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"ぶるぶる…　ボ　ボクはここに\nかくれているわけじゃないぞ！"
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ぶるぶる…　ボ　ボクはここに\nかくれているわけじゃないぞ！"
+        close_message
     }
     else 1 {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"うわー　でっかい{魚|さかな}だなあ…。", ""
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"うわー　でっかい{魚|さかな}だなあ…。", ""
+        close_message
     }
 }

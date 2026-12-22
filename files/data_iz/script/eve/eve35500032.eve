@@ -5,19 +5,19 @@ function 1, 0x2000 {
         play_se 1, 1
         fade_out 33, 30
         fade_in 33, 30
-        op_306b 4
-        op_301c 2, 2, 0, 0, 0, 0
-        op_301d @"{限界|げんかい}{値|ち}とっぱ！", "", ""
-        op_301c 2, 2, 0, 0, 0, 0
-        op_301d @"これで　{選手|せんしゅ}たちを\nさらに　{強化|きょうか}することが\nできるようになったぞ！", "", ""
-        op_301e
+        set_text_speed 4
+        open_message_window 2, 2, 0, 0, 0, 0
+        show_message @"{限界|げんかい}{値|ち}とっぱ！", "", ""
+        open_message_window 2, 2, 0, 0, 0, 0
+        show_message @"これで　{選手|せんしゅ}たちを\nさらに　{強化|きょうか}することが\nできるようになったぞ！", "", ""
+        close_message
         op_3075 0, 0, 500
         op_411e 11
     }
     else 1 {
-        op_306b 4
-        op_301c 2, 2, 0, 0, 0, 0
-        op_301d @"このノートは\nすでに{習得|しゅうとく}{済|ず}みのようだ…。", "", ""
-        op_301e
+        set_text_speed 4
+        open_message_window 2, 2, 0, 0, 0, 0
+        show_message @"このノートは\nすでに{習得|しゅうとく}{済|ず}みのようだ…。", "", ""
+        close_message
     }
 }

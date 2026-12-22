@@ -751,18 +751,18 @@ function 41, 0x2028, 33 {
     set &G56, and(G56, 65503)
 }
 function 42, 0x2029 {
-    op_301a 1, 0, 0, 2
-    op_301d @"いらっしゃい！\n{万屋|よろずや}　{虎|とら}ノ{屋|や}{店|てん}だよ。", "", "", "", "" &
-    op_308e 0, 3
+    open_unit_message 1, 0, 0, 2
+    show_message @"いらっしゃい！\n{万屋|よろずや}　{虎|とら}ノ{屋|や}{店|てん}だよ。", "", "", "", "" &
+    show_picture_choice 0, 3
 }
 function 43, 0x202A {
-    op_301a 1, 0, 0, 2
-    op_301d @"{他|ほか}に{用|よう}はあるかい？", "", "" &
-    op_308e 0, 3
+    open_unit_message 1, 0, 0, 2
+    show_message @"{他|ほか}に{用|よう}はあるかい？", "", "" &
+    show_picture_choice 0, 3
 }
 function 44, 0x202B {
-    op_301a 1, 0, 0, 2
-    op_301d @"ありがとうございました。\nまた{来|き}てくださいね。", ""
+    open_unit_message 1, 0, 0, 2
+    show_message @"ありがとうございました。\nまた{来|き}てくださいね。", ""
 }
 function 45, 0x1023
 guard le(10150, G5) {
@@ -776,7 +776,7 @@ guard le(10150, G5) {
         }
         switch op_409c() {
             case 3, 0
-            op_301e
+            close_message
             fade_out 0
             op_4058 0
             op_4089 0, 5
@@ -785,7 +785,7 @@ guard le(10150, G5) {
             set &F4, 1
             break 3
             case 3, 1
-            op_301e
+            close_message
             fade_out 0
             op_4058 0
             op_4089 0, 5
@@ -794,9 +794,9 @@ guard le(10150, G5) {
             set &F4, 1
             break 3
             default 3
-            op_301a 1, 1731, 0, 1
+            open_unit_message 1, 1731, 0, 1
             op_202b
-            op_301e
+            close_message
             set &F4, 2
             break 3
         }

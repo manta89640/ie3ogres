@@ -607,8 +607,8 @@ function 44, 0x202B, 39 {
 }
 function 45, 0x1023 {
     op_200d
-    op_301a 1, 3085, 0, 2, 233
-    op_301d @"……。"
-    op_301e
+    open_unit_message 1, 3085, 0, 2, 233
+    show_message @"……。"
+    close_message
     op_2010
 }

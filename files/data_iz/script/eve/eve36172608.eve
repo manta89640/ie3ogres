@@ -1,6 +1,6 @@
 function 1, 0x2000 {
-    op_301a 1, op_4015(), 0, 1
-    op_301d @"あたち　パパといっしょに\nサッカーをみにきたの！\nたのしみだなー。"
-    op_301e
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"あたち　パパといっしょに\nサッカーをみにきたの！\nたのしみだなー。"
+    close_message
     op_305c 1726, 8, 45.0
 }

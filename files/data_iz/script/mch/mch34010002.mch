@@ -178,9 +178,9 @@ function 18, 0x1022 {
 }
 function 19, 0x1003 {
     op_200e
-    op_301a 1, 30, 2, 2
-    op_301d @"よしっ！\nしまっていこう！"
-    op_301e
+    open_unit_message 1, 30, 2, 2
+    show_message @"よしっ！\nしまっていこう！"
+    close_message
 }
 function 20, 0x1005 {
     op_2010

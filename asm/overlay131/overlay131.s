@@ -13116,7 +13116,7 @@ _021461D8:
 	mov r0, r5
 	mov r2, r6
 	str r3, [sp]
-	bl FUN_ov16_02103044
+	bl _ZN18CSceneScriptThread13formatMessageEP15UScriptVariablePcPhS3_
 	mov r1, r6
 	add r0, r7, #0x86
 	mov r2, #0x40

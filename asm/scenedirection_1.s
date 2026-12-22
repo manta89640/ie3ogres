@@ -2291,8 +2291,8 @@ _02031E58:
 _02031E64: .word g3DPlaneCtrl
 	arm_func_end FUN_02031b1c
 
-	arm_func_start FUN_02031e68
-FUN_02031e68: ; 0x02031E68
+	arm_func_start _ZN15CSceneDirection17openMessageWindowEPciiiiiiiii
+_ZN15CSceneDirection17openMessageWindowEPciiiiiiiii: ; 0x02031E68
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0x28
 	mov r5, r0
@@ -2412,10 +2412,10 @@ _02031EA4:
 _02032034: .word g3DPlaneCtrl
 _02032038: .word gFont8
 _0203203C: .word unk_0208C364
-	arm_func_end FUN_02031e68
+	arm_func_end _ZN15CSceneDirection17openMessageWindowEPciiiiiiiii
 
-	arm_func_start FUN_02032040
-FUN_02032040: ; 0x02032040
+	arm_func_start _ZN15CSceneDirection10setSpeakerEiPKcS1_S1_iih
+_ZN15CSceneDirection10setSpeakerEiPKcS1_S1_iih: ; 0x02032040
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r9, r1
 	mov r10, r0
@@ -2587,10 +2587,10 @@ _02032280:
 _020322B0: .word g3DPlaneCtrl
 _020322B4: .word 0x00007FFF
 _020322B8: .word 0x0000318C
-	arm_func_end FUN_02032040
+	arm_func_end _ZN15CSceneDirection10setSpeakerEiPKcS1_S1_iih
 
-	arm_func_start FUN_020322bc
-FUN_020322bc: ; 0x020322BC
+	arm_func_start _ZN15CSceneDirection15showYesNoChoiceEv
+_ZN15CSceneDirection15showYesNoChoiceEv: ; 0x020322BC
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
@@ -2641,10 +2641,10 @@ FUN_020322bc: ; 0x020322BC
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _02032380: .word g3DPlaneCtrl
-	arm_func_end FUN_020322bc
+	arm_func_end _ZN15CSceneDirection15showYesNoChoiceEv
 
-	arm_func_start FUN_02032384
-FUN_02032384: ; 0x02032384
+	arm_func_start _ZN15CSceneDirection17showPictureChoiceEii
+_ZN15CSceneDirection17showPictureChoiceEii: ; 0x02032384
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	mov r7, r0
@@ -2707,25 +2707,25 @@ FUN_02032384: ; 0x02032384
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _02032478: .word g3DPlaneCtrl
-	arm_func_end FUN_02032384
+	arm_func_end _ZN15CSceneDirection17showPictureChoiceEii
 
-	arm_func_start FUN_0203247c
-FUN_0203247c: ; 0x0203247C
+	arm_func_start _ZN15CSceneDirection15getChoiceCursorEv
+_ZN15CSceneDirection15getChoiceCursorEv: ; 0x0203247C
 	add r0, r0, #0x1300
 	ldrsb r0, [r0, #0x25]
 	bx lr
-	arm_func_end FUN_0203247c
+	arm_func_end _ZN15CSceneDirection15getChoiceCursorEv
 
-	arm_func_start FUN_02032488
-FUN_02032488: ; 0x02032488
+	arm_func_start _ZN15CSceneDirection11holdMessageEv
+_ZN15CSceneDirection11holdMessageEv: ; 0x02032488
 	ldr r1, [r0, #0x10]
 	orr r1, r1, #0x200
 	str r1, [r0, #0x10]
 	bx lr
-	arm_func_end FUN_02032488
+	arm_func_end _ZN15CSceneDirection11holdMessageEv
 
-	arm_func_start FUN_02032498
-FUN_02032498: ; 0x02032498
+	arm_func_start _ZN15CSceneDirection14setMessageTextEPKcPKvS3_
+_ZN15CSceneDirection14setMessageTextEPKcPKvS3_: ; 0x02032498
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -2784,7 +2784,7 @@ _02032558:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _02032578: .word g3DPlaneCtrl
-	arm_func_end FUN_02032498
+	arm_func_end _ZN15CSceneDirection14setMessageTextEPKcPKvS3_
 
 	arm_func_start FUN_0203257c
 FUN_0203257c: ; 0x0203257C
@@ -2858,18 +2858,18 @@ _02032660:
 _0203266C: .word gFont12Manager
 	arm_func_end FUN_0203257c
 
-	arm_func_start FUN_02032670
-FUN_02032670: ; 0x02032670
+	arm_func_start _ZN15CSceneDirection17setTextInputFlagsEi
+_ZN15CSceneDirection17setTextInputFlagsEi: ; 0x02032670
 	add r2, r0, #0x1300
 	ldrsb r2, [r2, #0xe]
 	add r0, r0, #0x1000
 	orr r1, r2, r1
 	strb r1, [r0, #0x30e]
 	bx lr
-	arm_func_end FUN_02032670
+	arm_func_end _ZN15CSceneDirection17setTextInputFlagsEi
 
-	arm_func_start FUN_02032688
-FUN_02032688: ; 0x02032688
+	arm_func_start _ZN15CSceneDirection19clearTextInputFlagsEi
+_ZN15CSceneDirection19clearTextInputFlagsEi: ; 0x02032688
 	add r2, r0, #0x1300
 	ldrsb r2, [r2, #0xe]
 	mvn r1, r1
@@ -2878,39 +2878,39 @@ FUN_02032688: ; 0x02032688
 	add r0, r0, #0x1000
 	strb r1, [r0, #0x30e]
 	bx lr
-	arm_func_end FUN_02032688
+	arm_func_end _ZN15CSceneDirection19clearTextInputFlagsEi
 
-	arm_func_start FUN_020326a8
-FUN_020326a8: ; 0x020326A8
+	arm_func_start _ZN15CSceneDirection11setTextWaitEi
+_ZN15CSceneDirection11setTextWaitEi: ; 0x020326A8
 	add r0, r0, #0x1000
 	str r1, [r0, #0x104]
 	bx lr
-	arm_func_end FUN_020326a8
+	arm_func_end _ZN15CSceneDirection11setTextWaitEi
 
-	arm_func_start FUN_020326b4
-FUN_020326b4: ; 0x020326B4
+	arm_func_start _ZN15CSceneDirection14setMessageOpenEi
+_ZN15CSceneDirection14setMessageOpenEi: ; 0x020326B4
 	cmp r1, #0
 	ldr r1, [r0, #0x10]
 	orrne r1, r1, #1
 	biceq r1, r1, #1
 	str r1, [r0, #0x10]
 	bx lr
-	arm_func_end FUN_020326b4
+	arm_func_end _ZN15CSceneDirection14setMessageOpenEi
 
-	arm_func_start FUN_020326cc
-FUN_020326cc: ; 0x020326CC
+	arm_func_start _ZN15CSceneDirection14requestTextEndEi
+_ZN15CSceneDirection14requestTextEndEi: ; 0x020326CC
 	cmp r1, #4
 	mov r1, #1
 	strb r1, [r0, #0x3f]
 	strneb r1, [r0, #0x34]
 	bx lr
-	arm_func_end FUN_020326cc
+	arm_func_end _ZN15CSceneDirection14requestTextEndEi
 
-	arm_func_start FUN_020326e0
-FUN_020326e0: ; 0x020326E0
+	arm_func_start _ZN15CSceneDirection15getMessageFlagsEv
+_ZN15CSceneDirection15getMessageFlagsEv: ; 0x020326E0
 	ldr r0, [r0, #0x10]
 	bx lr
-	arm_func_end FUN_020326e0
+	arm_func_end _ZN15CSceneDirection15getMessageFlagsEv
 
 	arm_func_start FUN_020326e8
 FUN_020326e8: ; 0x020326E8

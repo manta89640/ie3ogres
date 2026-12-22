@@ -744,16 +744,16 @@ function 51, 0x2032, 44 {
 function 52, 0x1023
 guard ne(G5, 21700) {
     op_2013
-    op_301a 1, 3005, 1, 2
-    op_301d @"チッ　うるせえヤツらだ…。\nまだ　{気|き}づかねえのかよ…。", ""
-    op_301e
+    open_unit_message 1, 3005, 1, 2
+    show_message @"チッ　うるせえヤツらだ…。\nまだ　{気|き}づかねえのかよ…。", ""
+    close_message
     op_2016
 }
 function 53, 0x1023
 guard eq(G5, 21700) {
     op_2013
-    op_301a 1, 3005, 0, 2
-    op_301d @"フン　やっと{気|き}がついたか…。\nま　せいぜい　がんばりな。", ""
-    op_301e
+    open_unit_message 1, 3005, 0, 2
+    show_message @"フン　やっと{気|き}がついたか…。\nま　せいぜい　がんばりな。", ""
+    close_message
     op_2016
 }

@@ -672,32 +672,32 @@ function 38, 0x2025, 32 {
 }
 function 39, 0x2026, 33 {
     op_3017 0, "J10.SAD"[8] &
-    op_306c or(64, 32)
-    op_301b 0, 0, 0, -1, 0
-    op_306b -1
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L33), "", ""[8] &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L33), "", ""[8] &
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 40, 0x2027, 34 {
-    op_301b 0, 0, 0, -1, 0
-    op_306b 4
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{仲間|なかま}になった！", op_4002(L34), ""
-    op_301e
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed 4
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L34), ""
+    close_message
 }
 function 41, 0x2028, 35 {
     op_3017 0, "J10.SAD"[8] &
-    op_306c or(64, 32)
-    op_301b 0, 0, 0, -1, 0
-    op_306b -1
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{仲間|なかま}になった！", op_4002(L35), "" &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L35), "" &
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 42, 0x2029, 36, 37, 38, 39, 40 {
     if eq(L39, 1) {
@@ -824,25 +824,25 @@ function 45, 0x1023
 guard eq(G8, 0) {
     op_2010
     if lt(G5, 20200) {
-        op_306b 4
-        op_301c 5, 1, 0, 0, 0, 0
-        op_301d @"おもしろそうなマシンがある…。"
-        op_301e
+        set_text_speed 4
+        open_message_window 5, 1, 0, 0, 0, 0
+        show_message @"おもしろそうなマシンがある…。"
+        close_message
         op_2013
         return 0
     }
-    op_306b 4
-    op_301c 5, 1, 0, 0, 0, 0
-    op_301d @"ガチャマシンを　つかいますか？" &
-    op_3057
+    set_text_speed 4
+    open_message_window 5, 1, 0, 0, 0, 0
+    show_message @"ガチャマシンを　つかいますか？" &
+    show_yes_no_choice
     if op_4020() {
-        op_301e
+        close_message
         fade_out 0
         op_4058 0
         op_307e 33, 101
     }
     else 1 {
-        op_301e
+        close_message
         op_2013
         return 0
     }

@@ -771,25 +771,25 @@ function 52, 0x2033, 44 {
 }
 function 53, 0x2034 {
     op_3017 0, "J13.SAD" &
-    op_306c or(64, 32)
-    op_306b -1
+    set_text_input_flags or(64, 32)
+    set_text_speed -1
 }
 function 54, 0x2035 {
     wait 120
     wait -1, 20467
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 55, 0x1023 {
     op_2013
     op_306f 1118, 26, op_4045(0), 0
-    op_301a 1, 1118, 0, 2
-    op_301d @"いよいよ　{世界|せかい}{大会|たいかい}の{開会|かいかい}{式|しき}じゃ！\n{準備|じゅんび}はできとるかの？", "", "", "", "", "" &
-    op_3057
+    open_unit_message 1, 1118, 0, 2
+    show_message @"いよいよ　{世界|せかい}{大会|たいかい}の{開会|かいかい}{式|しき}じゃ！\n{準備|じゅんび}はできとるかの？", "", "", "", "", "" &
+    show_yes_no_choice
     if op_4020() {
-        op_301a 1, 1118, 0, 1
-        op_301d @"よし！\nタイタニックスタジアムへ　{出発|しゅっぱつ}だ！", ""
-        op_301e
+        open_unit_message 1, 1118, 0, 1
+        show_message @"よし！\nタイタニックスタジアムへ　{出発|しゅっぱつ}だ！", ""
+        close_message
         fade_out 0, 15
         op_3059 1118, 26
         op_4037 0
@@ -800,9 +800,9 @@ function 55, 0x1023 {
         op_307e 15, 230
     }
     else 1 {
-        op_301a 1, 1118, 0, 1
-        op_301d @"{準備|じゅんび}ができたら\n{声|こえ}をかけてくれよっ。", "", ""
-        op_301e
+        open_unit_message 1, 1118, 0, 1
+        show_message @"{準備|じゅんび}ができたら\n{声|こえ}をかけてくれよっ。", "", ""
+        close_message
         op_2016
     }
 }

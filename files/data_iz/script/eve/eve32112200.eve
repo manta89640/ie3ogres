@@ -774,32 +774,32 @@ function 52, 0x2033, 44 {
 }
 function 53, 0x2034 {
     op_3017 0, "J13.SAD" &
-    op_306c or(64, 32)
-    op_306b -1
+    set_text_input_flags or(64, 32)
+    set_text_speed -1
 }
 function 54, 0x2035 {
     wait 120
     wait -1, 20467
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 55, 0x2036, 45, 46, 8 {
-    op_306b 4
+    set_text_speed 4
     if L8 {
         op_3017 0, "J12.SAD"[8] &
-        op_306b -1
+        set_text_speed -1
     }
-    op_306c or(64, 32)
-    op_301c 4, 2, 0, 0, 0, 0
+    set_text_input_flags or(64, 32)
+    open_message_window 4, 2, 0, 0, 0, 0
     if eq(L46, 1) {
-        op_301d @"%sの\n{秘伝書|ひでんしょ}を{手|て}に{入|い}れた！", op_4099(L45), "", "", ""[8] &
+        show_message @"%sの\n{秘伝書|ひでんしょ}を{手|て}に{入|い}れた！", op_4099(L45), "", "", ""[8] &
     }
     else 1 {
-        op_301d @"%s\nを{手|て}に{入|い}れた！", op_4099(L45), "", "" &
+        show_message @"%s\nを{手|て}に{入|い}れた！", op_4099(L45), "", "" &
     }
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
     op_404b L45
 }
 function 56, 0x2037
@@ -809,10 +809,10 @@ guard lt(op_4040(3), 11) {
         fade_out 1
         wait 90
         op_202a 1, "edn_bg00", 0
-        op_306b 4
-        op_301c 5, 1, 0, 0, 0, 0
-        op_301d @"チームメンバーを\n１１{人|にん}{以上|いじょう}にしてください。", "", ""
-        op_301e
+        set_text_speed 4
+        open_message_window 5, 1, 0, 0, 0, 0
+        show_message @"チームメンバーを\n１１{人|にん}{以上|いじょう}にしてください。", "", ""
+        close_message
         fade_out 1
         op_202b 1, 0
         op_4058 0
@@ -861,13 +861,13 @@ function 57, 0x1023 {
     timeline 0 {
         at_frame 0 {
             op_3017 0, "J12.SAD" &
-            op_306b -1
-            op_306c or(64, 32)
-            op_301c 4, 2, 0, 0, 0, 0
-            op_301d @"{地下道|ちかどう}の{鍵|かぎ}\nを{手|て}に{入|い}れた！", "", "", "", "" &
+            set_text_speed -1
+            set_text_input_flags or(64, 32)
+            open_message_window 4, 2, 0, 0, 0, 0
+            show_message @"{地下道|ちかどう}の{鍵|かぎ}\nを{手|て}に{入|い}れた！", "", "", "", "" &
             wait 240
-            op_306d 32
-            op_301e
+            clear_text_input_flags 32
+            close_message
             op_404b 85
         }
         at_frame 0 {
@@ -875,9 +875,9 @@ function 57, 0x1023 {
         }
     }
     wait 10
-    op_301a 1, 1, 2, 2
-    op_301d @"これが　{地下道|ちかどう}へのカギだな！\nこれを{使|つか}って\n「オーガスタジアム」まで{行|い}こう！", "", "", ""
-    op_301e
+    open_unit_message 1, 1, 2, 2
+    show_message @"これが　{地下道|ちかどう}へのカギだな！\nこれを{使|つか}って\n「オーガスタジアム」まで{行|い}こう！", "", "", ""
+    close_message
     fade_out 1, 15
     op_3059 1, 1
     op_3059 2003, 1

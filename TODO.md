@@ -107,3 +107,4 @@ there are many ways to contribute to this project:
   before the valid flag masks. The C++ ruby and plain-text branches in `renderText` run 8 bytes short and
   `layout` runs 40 bytes long with the shared frame and button positioning code.
 - `CSceneScriptThread` flow ops `scriptBlockEnd`, `scriptGuard`, `scriptElse`, `scriptWhile`, `scriptFor`, `scriptSwitch`, `scriptBreak`, `scriptContinue`, `scriptCase`, `scriptTimeline`, `scriptAtFrame`, plus `scriptCallExternal`, `scriptPlayMovie` (`src/script/CSceneScriptThreadCommands.cpp`): register allocation / loop shape (guard rotates r4/r5/r6, the loops come out one instruction short); `scriptDebugPrint` matches in C but its string literal must stay in the overlay16 data asm.
+- `CSceneScriptThread::scriptShowMessage` in CSceneScriptMessageText.cpp has the correct 440-byte size. Changing declaration order and decimal parsing loops still assigns the bank cursor to a different register and changes 36 instructions.

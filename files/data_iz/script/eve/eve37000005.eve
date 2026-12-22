@@ -2,277 +2,277 @@ function 1, 0x2000 {
     switch G12 {
         case 2, 1
         if eq(op_4003(op_4008()), 1) {
-            op_301a 1, op_4008(), 0, 2
+            open_unit_message 1, op_4008(), 0, 2
         }
         else 2 {
-            op_301a 2, op_4008(), 0, 2
+            open_unit_message 2, op_4008(), 0, 2
         }
-        op_301d @"よっしゃー！\n１{点|てん}　いただきでやんすっ！", ""
-        op_301e
+        show_message @"よっしゃー！\n１{点|てん}　いただきでやんすっ！", ""
+        close_message
         wait 10
         break 2
         case 2, 2
         if eq(op_4003(op_4008()), 1) {
-            op_301a 2, op_406a(2, 1), 0, 2
+            open_unit_message 2, op_406a(2, 1), 0, 2
         }
         else 2 {
-            op_301a 1, op_406a(1, 1), 0, 2
+            open_unit_message 1, op_406a(1, 1), 0, 2
         }
-        op_301d @"ガガーンッ！\n{止|と}められるって{思|おも}ったのに…。\nショックでやんす…。", "", ""
-        op_301e
+        show_message @"ガガーンッ！\n{止|と}められるって{思|おも}ったのに…。\nショックでやんす…。", "", ""
+        close_message
         wait 10
         break 2
         case 2, 3
         if eq(op_4003(op_4008()), 1) {
-            op_301a 1, op_4008(), 0, 2
+            open_unit_message 1, op_4008(), 0, 2
         }
         else 2 {
-            op_301a 2, op_4008(), 0, 2
+            open_unit_message 2, op_4008(), 0, 2
         }
-        op_301d @"しまったでやんす！\nゆ　ゆるしてほしいでやんすっ！"
-        op_301e
+        show_message @"しまったでやんす！\nゆ　ゆるしてほしいでやんすっ！"
+        close_message
         wait 10
         break 2
         case 2, 4
         if eq(op_4003(op_4008()), 1) {
-            op_301a 2, op_406a(2, 1), 0, 2
+            open_unit_message 2, op_406a(2, 1), 0, 2
         }
         else 2 {
-            op_301a 1, op_406a(1, 1), 0, 2
+            open_unit_message 1, op_406a(1, 1), 0, 2
         }
-        op_301d @"へへ～ん！\nオレたちのサッカーに\nビビっちゃったでやんすか～？"
-        op_301e
+        show_message @"へへ～ん！\nオレたちのサッカーに\nビビっちゃったでやんすか～？"
+        close_message
         wait 10
         break 2
         case 2, 5
         if eq(op_4003(op_4009()), 1) {
-            op_301a 1, op_4009(), 0, 2
+            open_unit_message 1, op_4009(), 0, 2
         }
         else 2 {
-            op_301a 2, op_4009(), 0, 2
+            open_unit_message 2, op_4009(), 0, 2
         }
-        op_301d @"ええ～っ！\n{決|き}まらなかったでやんすか～？\nがっくり…。", ""
-        op_301e
+        show_message @"ええ～っ！\n{決|き}まらなかったでやんすか～？\nがっくり…。", ""
+        close_message
         wait 10
         break 2
         case 2, 6
         if eq(op_4003(op_4009()), 1) {
-            op_301a 2, op_406a(2, 1), 0, 2
+            open_unit_message 2, op_406a(2, 1), 0, 2
         }
         else 2 {
-            op_301a 1, op_406a(1, 1), 0, 2
+            open_unit_message 1, op_406a(1, 1), 0, 2
         }
-        op_301d @"へへ～！\nそんなかんたんに\n{点|てん}は{取|と}らせないでやんすよ！", "", ""
-        op_301e
+        show_message @"へへ～！\nそんなかんたんに\n{点|てん}は{取|と}らせないでやんすよ！", "", ""
+        close_message
         wait 10
         break 2
         case 2, 7
         if eq(op_4003(op_4009()), 1) {
-            op_301a 1, op_4009(), 0, 2
+            open_unit_message 1, op_4009(), 0, 2
         }
         else 2 {
-            op_301a 2, op_4009(), 0, 2
+            open_unit_message 2, op_4009(), 0, 2
         }
-        op_301d @"ああっ！\n{失敗|しっぱい}したでやんす！", ""
-        op_301e
+        show_message @"ああっ！\n{失敗|しっぱい}したでやんす！", ""
+        close_message
         wait 10
         break 2
         case 2, 8
         if eq(op_4003(op_4009()), 1) {
-            op_301a 2, op_406a(2, 1), 0, 2
+            open_unit_message 2, op_406a(2, 1), 0, 2
         }
         else 2 {
-            op_301a 1, op_406a(1, 1), 0, 2
+            open_unit_message 1, op_406a(1, 1), 0, 2
         }
-        op_301d @"ふうっ！\n{危|あぶ}ないところでやんした！", ""
-        op_301e
+        show_message @"ふうっ！\n{危|あぶ}ないところでやんした！", ""
+        close_message
         wait 10
         break 2
         case 2, 9
         if op_406c() {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"オレたちの{勝|か}ちでやんす！\nガハハハハハ～！", ""
-        op_301e
+        show_message @"オレたちの{勝|か}ちでやんす！\nガハハハハハ～！", ""
+        close_message
         wait 10
         break 2
         case 2, 10
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"うーん　あんたたちも\nなかなか　やるでやんすね～。"
-        op_301e
+        show_message @"うーん　あんたたちも\nなかなか　やるでやんすね～。"
+        close_message
         wait 10
         break 2
         case 2, 11
         if 1 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"いい{勝負|しょうぶ}だったでやんす！\nこの{次|つぎ}は　オレたちが{勝|か}つでやんすよ！", "", "", ""
-        op_301e
+        show_message @"いい{勝負|しょうぶ}だったでやんす！\nこの{次|つぎ}は　オレたちが{勝|か}つでやんすよ！", "", "", ""
+        close_message
         wait 10
         break 2
         case 2, 12
         if op_406c() {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"ううーっ\nオレたちの{負|ま}けでやんすか…！", ""
-        op_301e
+        show_message @"ううーっ\nオレたちの{負|ま}けでやんすか…！", ""
+        close_message
         wait 10
         break 2
         case 2, 13
         if lt(op_4006(2), op_4006(1)) {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"よっしゃー！\nこのまま　{逃|に}げ{切|き}るでやんすよ～！", "", ""
-        op_301e
+        show_message @"よっしゃー！\nこのまま　{逃|に}げ{切|き}るでやんすよ～！", "", ""
+        close_message
         wait 10
         break 2
         case 2, 14
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"ふふん！\nなかなか　ねばるでやんすね。"
-        op_301e
+        show_message @"ふふん！\nなかなか　ねばるでやんすね。"
+        close_message
         wait 10
         break 2
         case 2, 15
         if 1 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"ここまでは{互角|ごかく}みたいでやんすね！", ""
-        op_301e
+        show_message @"ここまでは{互角|ごかく}みたいでやんすね！", ""
+        close_message
         wait 10
         break 2
         case 2, 16
         if lt(op_4006(2), op_4006(1)) {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"わかってないでやんすね！\nここからが{勝負|しょうぶ}なんでやんす！", ""
-        op_301e
+        show_message @"わかってないでやんすね！\nここからが{勝負|しょうぶ}なんでやんす！", ""
+        close_message
         wait 10
         break 2
         case 2, 17
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"もー！\nしつこいヤツらでやんすね！"
-        op_301e
+        show_message @"もー！\nしつこいヤツらでやんすね！"
+        close_message
         wait 10
         break 2
         case 2, 18
         if 1 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"ここまで{来|き}たら\n{勝|か}つっきゃないでやんす！", "", ""
-        op_301e
+        show_message @"ここまで{来|き}たら\n{勝|か}つっきゃないでやんす！", "", ""
+        close_message
         wait 10
         break 2
         case 2, 19
         if lt(op_4006(2), op_4006(1)) {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"なんとしても\nこのリードを{守|まも}るでやんす！\n…もう　つかれてきたでやんすし。", ""
-        op_301e
+        show_message @"なんとしても\nこのリードを{守|まも}るでやんす！\n…もう　つかれてきたでやんすし。", ""
+        close_message
         wait 10
         break 2
         case 2, 20
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"えー　まだ{同点|どうてん}でやんすか？\nホント　しつこいヤツらでやんす！", ""
-        op_301e
+        show_message @"えー　まだ{同点|どうてん}でやんすか？\nホント　しつこいヤツらでやんす！", ""
+        close_message
         wait 10
         break 2
         case 2, 21
         if 1 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"ふふんっ！\n{最後|さいご}に{笑|わら}うのは　このオレたち\nなんでやんすよ！", "", ""
-        op_301e
+        show_message @"ふふんっ！\n{最後|さいご}に{笑|わら}うのは　このオレたち\nなんでやんすよ！", "", ""
+        close_message
         wait 10
         break 2
         case 2, 22
         if lt(op_4006(2), op_4006(1)) {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"ムキーッ！　ここまで{来|き}たら\n{勝|か}つっきゃないでやんす！", "", ""
-        op_301e
+        show_message @"ムキーッ！　ここまで{来|き}たら\n{勝|か}つっきゃないでやんす！", "", ""
+        close_message
         wait 10
         break 2
         case 2, 23
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @"ムキーッ！\nＰＫで{決着|けっちゃく}をつけるでやんす！", ""
-        op_301e
+        show_message @"ムキーッ！\nＰＫで{決着|けっちゃく}をつけるでやんす！", ""
+        close_message
         wait 10
         break 2
         case 2, 24
         if 1 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
         else 2 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
-        op_301d @"ええ～！\nまだ　{同点|どうてん}でやんすか？\nちょっと　つかれたでやんすよ…。", ""
-        op_301e
+        show_message @"ええ～！\nまだ　{同点|どうてん}でやんすか？\nちょっと　つかれたでやんすよ…。", ""
+        close_message
         wait 10
         break 2
         case 2, 25
         if 1 {
-            op_301a 1, G21, 0, 2
+            open_unit_message 1, G21, 0, 2
         }
         else 2 {
-            op_301a 2, G21, 0, 2
+            open_unit_message 2, G21, 0, 2
         }
-        op_301d @""
-        op_301e
+        show_message @""
+        close_message
         wait 10
         break 2
     }

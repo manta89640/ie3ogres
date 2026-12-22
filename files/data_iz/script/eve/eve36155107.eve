@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    op_301a 1, op_4015(), 0, 1
-    op_301d @"へー　ほー。\nこれが　イナズマキャラバンの\n{模型|もけい}か～。", ""
-    op_301e
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"へー　ほー。\nこれが　イナズマキャラバンの\n{模型|もけい}か～。", ""
+    close_message
 }

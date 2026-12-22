@@ -1,18 +1,18 @@
 function 1, 0x2000 {
     if and(le(71300, G5), lt(G5, 71400)) {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"へっ　イナズマジャパンが{勝|か}ったのは\nまぐれだろ！　はあ　はあ…。", ""
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"へっ　イナズマジャパンが{勝|か}ったのは\nまぐれだろ！　はあ　はあ…。", ""
+        close_message
     }
     else 1
     if and(le(71400, G5), lt(G5, 80000)) {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"へっ　イナズマジャパンが{勝|か}ったのは\nまぐれだろ！　はあ　はあ…。", ""
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"へっ　イナズマジャパンが{勝|か}ったのは\nまぐれだろ！　はあ　はあ…。", ""
+        close_message
     }
     else 1 {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"へっ　イナズマジャパンといっしょで\nサポーターもだらしねえなあ。\nはあ　はあ…。"
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"へっ　イナズマジャパンといっしょで\nサポーターもだらしねえなあ。\nはあ　はあ…。"
+        close_message
     }
 }

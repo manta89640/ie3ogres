@@ -727,8 +727,8 @@ function 49, 0x2030, 41 {
 }
 function 50, 0x1023 {
     op_2012
-    op_301a 1, 3002, 0, 2
-    op_301d @"…{１人|ひとり}にしておいてもらえませんか。", ""
-    op_301e
+    open_unit_message 1, 3002, 0, 2
+    show_message @"…{１人|ひとり}にしておいてもらえませんか。", ""
+    close_message
     op_2015
 }

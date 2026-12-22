@@ -753,31 +753,31 @@ function 41, 0x2028, 33 {
 function 42, 0x1023
 guard eq(and(G52, 16384), 16384) {
     op_2010
-    op_301a 1, op_4015(), 0, 1
-    op_301d @"ふー　やっとナゾがとけてよかった。"
-    op_301e
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"ふー　やっとナゾがとけてよかった。"
+    close_message
     op_2013
 }
 function 43, 0x1023
 guard ne(and(G52, 16384), 16384) {
     op_2010
     if lt(G32, 3) {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"うーむ…　わからん。"
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"うーむ…　わからん。"
+        close_message
         set &G32, add(G32, 1)
     }
     else 1
     if eq(G32, 3) {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"あれ？\n{今|いま}　ちょっとだけ\nわかったような{気|き}がするぞ！？", "", ""
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"あれ？\n{今|いま}　ちょっとだけ\nわかったような{気|き}がするぞ！？", "", ""
+        close_message
         set &G32, add(G32, 1)
     }
     else 1 {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"うーむ…　わからん。"
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"うーむ…　わからん。"
+        close_message
         set &G32, 0
     }
     op_305c op_4015(), op_405f(), 180.0

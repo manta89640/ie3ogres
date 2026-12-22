@@ -827,9 +827,9 @@ guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
             stop_bgm 0, 0, 2000
         }
         at_frame 100 {
-            op_301c 5, 2, 0, 0, 0, 0
-            op_301d @"フフフ…。"
-            op_301e
+            open_message_window 5, 2, 0, 0, 0, 0
+            show_message @"フフフ…。"
+            close_message
         }
     }
     timeline 0 {
@@ -1572,10 +1572,10 @@ function 53, 0x1023
 guard and(G57, 1), eq(G10, 1) {
     op_2010
     op_306f 1832, 1, op_4045(0), 0 &
-    op_301a 1, 1832, 0, 2, 217
-    op_3019 "グラン？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-    op_301d @"フフフ…。"
-    op_301e
+    open_unit_message 1, 1832, 0, 2, 217
+    open_message_with_speakers "グラン？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    show_message @"フフフ…。"
+    close_message
     op_2007
     op_3059 1832, 1
     op_4058 4
@@ -1625,10 +1625,10 @@ guard eq(G8, 10), eq(G9, 1) {
     op_3062 3, 18.5, 0.139892578125, -15.5, 0, 0.0
     op_3063 2, -36.0, 315.0, 0.0, 0, 0.0
     fade_in 0, 15
-    op_301a 1, 1832, 0, 2, 217
-    op_3019 "グラン？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-    op_301d @"フフフ…。"
-    op_301e
+    open_unit_message 1, 1832, 0, 2, 217
+    open_message_with_speakers "グラン？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    show_message @"フフフ…。"
+    close_message
     op_305d 1832, 1, 180.0, 25, 1
     op_305f 1832, 1, 50002, 1
     wait 60
@@ -1680,9 +1680,9 @@ guard eq(G8, 10), eq(G9, 1) {
             op_305f 13, 1, 50000, 1
         }
         at_frame 40 {
-            op_301a 1, 13, 0, 2, 408
-            op_301d @"エイリア{学園|がくえん}まで…。\nこれはいったい？", ""
-            op_301e
+            open_unit_message 1, 13, 0, 2, 408
+            show_message @"エイリア{学園|がくえん}まで…。\nこれはいったい？", ""
+            close_message
         }
     }
     fade_out 1, 15

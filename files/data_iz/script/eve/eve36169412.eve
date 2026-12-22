@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    op_301a 1, op_4015(), 0, 1
-    op_301d @"…なんじゃい？\nよく{聞|き}こえんのー。", ""
-    op_301e
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"…なんじゃい？\nよく{聞|き}こえんのー。", ""
+    close_message
 }

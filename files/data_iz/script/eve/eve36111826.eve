@@ -755,17 +755,17 @@ function 42, 0x2029 {
     while not(eq(F4, 2)) {
         load_sprite 0, "hmd_w02", 0, 7000
         if eq(F4, 0) {
-            op_301a 1, 1118, 0, 1
-            op_301d @"ところで　どのチームを\n{編成|へんせい}するかのう？", "" &
+            open_unit_message 1, 1118, 0, 1
+            show_message @"ところで　どのチームを\n{編成|へんせい}するかのう？", "" &
         }
         else 2 {
-            op_301a 1, 1118, 0, 2
-            op_301d @"どのチームを\n{編成|へんせい}するかのう？", "" &
+            open_unit_message 1, 1118, 0, 2
+            show_message @"どのチームを\n{編成|へんせい}するかのう？", "" &
         }
-        op_308e 0, 5
+        show_picture_choice 0, 5
         switch op_409c() {
             case 3, 0
-            op_301e
+            close_message
             fade_out 2 &
             fade_out 1
             set &F4, 1
@@ -775,7 +775,7 @@ function 42, 0x2029 {
             fade_in 0
             break 3
             case 3, 1, 2, 3
-            op_301e
+            close_message
             fade_out 2 &
             fade_out 1
             set &F4, 1
@@ -785,9 +785,9 @@ function 42, 0x2029 {
             fade_in 0
             break 3
             default 3
-            op_301a 1, 1118, 0, 1
-            op_301d @"チームを　{編成|へんせい}したいときは\nワシに　{頼|たの}むといいぞ！", "", ""
-            op_301e
+            open_unit_message 1, 1118, 0, 1
+            show_message @"チームを　{編成|へんせい}したいときは\nワシに　{頼|たの}むといいぞ！", "", ""
+            close_message
             set &F4, 2
             break 3
         }
@@ -796,8 +796,8 @@ function 42, 0x2029 {
 function 43, 0x1023
 guard 1 {
     op_2010
-    op_301a 1, 1118, 0, 2
-    op_301d @"おおっ　おまえたちか。\nがんばって　{練習|れんしゅう}しとるかのう？", ""
+    open_unit_message 1, 1118, 0, 2
+    show_message @"おおっ　おまえたちか。\nがんばって　{練習|れんしゅう}しとるかのう？", ""
     op_2029
     op_2013
 }

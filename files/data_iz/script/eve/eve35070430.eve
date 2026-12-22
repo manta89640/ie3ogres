@@ -644,18 +644,18 @@ function 37, 0x2024, 32 {
     set &G56, and(G56, 65503)
 }
 function 38, 0x2025 {
-    op_301a 1, 0, 0, 2
-    op_301d @"コンビニＧマートへようこそ！\n{今日|きょう}は　どうしますか？", "" &
-    op_308e 0, 3
+    open_unit_message 1, 0, 0, 2
+    show_message @"コンビニＧマートへようこそ！\n{今日|きょう}は　どうしますか？", "" &
+    show_picture_choice 0, 3
 }
 function 39, 0x2026 {
-    op_301a 1, 0, 0, 2
-    op_301d @"{他|ほか}に{用|よう}はありますか？", "", "" &
-    op_308e 0, 3
+    open_unit_message 1, 0, 0, 2
+    show_message @"{他|ほか}に{用|よう}はありますか？", "", "" &
+    show_picture_choice 0, 3
 }
 function 40, 0x2027 {
-    op_301a 1, 0, 0, 2
-    op_301d @"ありがとうございました。"
+    open_unit_message 1, 0, 0, 2
+    show_message @"ありがとうございました。"
 }
 function 41, 0x1023
 guard le(10150, G5) {
@@ -669,7 +669,7 @@ guard le(10150, G5) {
         }
         switch op_409c() {
             case 3, 0
-            op_301e
+            close_message
             fade_out 0
             op_4058 0
             op_4089 0, 30
@@ -678,7 +678,7 @@ guard le(10150, G5) {
             set &F4, 1
             break 3
             case 3, 1
-            op_301e
+            close_message
             fade_out 0
             op_4058 0
             op_4089 0, 30
@@ -687,9 +687,9 @@ guard le(10150, G5) {
             set &F4, 1
             break 3
             default 3
-            op_301a 1, 1731, 0, 1
+            open_unit_message 1, 1731, 0, 1
             op_2027
-            op_301e
+            close_message
             set &F4, 2
             break 3
         }

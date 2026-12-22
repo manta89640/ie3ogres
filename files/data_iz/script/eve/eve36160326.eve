@@ -751,20 +751,20 @@ function 41, 0x2028, 33 {
     set &G56, and(G56, 65503)
 }
 function 42, 0x2029 {
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"おい　{少年|しょうねん}！\nすごいものを{発見|はっけん}したぞ！！", "", ""
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"どうじゃ？\nよかったら　{見|み}て{行|い}かんか？", "", "" &
-    op_308e 0, 3
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"おい　{少年|しょうねん}！\nすごいものを{発見|はっけん}したぞ！！", "", ""
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"どうじゃ？\nよかったら　{見|み}て{行|い}かんか？", "", "" &
+    show_picture_choice 0, 3
 }
 function 43, 0x202A {
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"うーむ…　やはりすごい…。\nもっと{見|み}て{行|い}かんか？", "", "" &
-    op_308e 0, 3
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"うーむ…　やはりすごい…。\nもっと{見|み}て{行|い}かんか？", "", "" &
+    show_picture_choice 0, 3
 }
 function 44, 0x202B {
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"なぬっ！？\nまた　{見|み}たくなったら\n{声|こえ}をかけるとよい。", "", ""
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"なぬっ！？\nまた　{見|み}たくなったら\n{声|こえ}をかけるとよい。", "", ""
     op_305c op_4015(), op_405f(), 135.0
 }
 function 45, 0x1023
@@ -779,7 +779,7 @@ guard le(10150, G5) {
         }
         switch op_409c() {
             case 3, 0
-            op_301e
+            close_message
             fade_out 0
             op_4058 0
             op_4089 1, 50
@@ -788,7 +788,7 @@ guard le(10150, G5) {
             set &F4, 1
             break 3
             case 3, 1
-            op_301e
+            close_message
             fade_out 0
             op_4058 0
             op_4089 1, 50
@@ -797,9 +797,9 @@ guard le(10150, G5) {
             set &F4, 1
             break 3
             default 3
-            op_301a 1, 1731, 0, 1
+            open_unit_message 1, 1731, 0, 1
             op_202b
-            op_301e
+            close_message
             set &F4, 2
             break 3
         }

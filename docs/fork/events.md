@@ -68,7 +68,7 @@ Dialogue does not live in the script: the script passes a string `"@OFFSET,SIZE"
 message bank (the `evet`/`mcht` entry with the same code). The text form writes the message inline:
 
 ```
-op_301d @"おまえらが\n{日本代表|にっぽんだいひょう}{候補|こうほ}だな！", "", ""
+show_message @"おまえらが\n{日本代表|にっぽんだいひょう}{候補|こうほ}だな！", "", ""
 ```
 
 - The text is the game's own string: `\n` is a line break (the two bytes `\` `n`), `\f` and `%s` are kept as
@@ -80,11 +80,30 @@ op_301d @"おまえらが\n{日本代表|にっぽんだいひょう}{候補|こ
 - The compiler lays out the bank in the order the messages appear in the instruction stream and fills in the
   offsets, so messages can be added, removed, reordered or lengthened freely. One bank entry holds at most 251
   bytes of Shift-JIS (about 125 full-width characters).
-- `op_301d` is the dialogue box opcode (41522 uses): the message, then one value per `%s` (e.g. `op_4099(L45)`),
-  then one empty string `""` per ruby. Keep those `""` in step when you add or remove `{base|ruby}`. The
-  speaker and portrait seem to come from the `op_301a` before it (unconfirmed).
+- `show_message` is the dialogue box opcode (41522 uses): the message, then one value per `%s` (e.g. `op_4099(L45)`),
+  then one empty string `""` per ruby. Keep those `""` in step when you add or remove `{base|ruby}`. The runtime reads the entire group into a 1024-byte buffer. Keep each group within that limit.
 - `.text @"..."` adds a message to the bank without referencing it (only `mch34010005`); `.text @[]` keeps an
   empty bank (`eve35010100`).
+
+### Editing an exchange
+
+In `eve32010300.eve`, function `0x2034` takes the unit in local 46 and inserts its name into the line.
+
+```
+function 53, 0x2034, 46 {
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed 4
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L46), ""
+    close_message
+}
+```
+
+To add another line, insert another `show_message` before `close_message`. Preserve the original wait
+behavior. A trailing `&` lets the next command run while the message is active. For a prompt, see
+`show_yes_no_choice` in `eve33003250.eve`. Both choice handlers wait for flag 0x100 to clear.
+See [script flow](script-flow.md) for branching and [opcode handlers](game-event-opcodes.md) for the runtime names.
+The two speaker selectors and the formatter are still in `scriptSpeakers.s` and `scriptMessageFormat.s` in overlay 16.
 
 ### Layout suffixes (byte-exact only)
 

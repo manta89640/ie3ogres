@@ -753,16 +753,16 @@ function 41, 0x2028, 33 {
 function 42, 0x1023
 guard ne(and(G51, 64), 64) {
     op_2010
-    op_301c 5, 1, 0, 0, 0, 0
-    op_301d @"…{今|いま}は　{開|ひら}きそうにない。", "", ""
-    op_301e
+    open_message_window 5, 1, 0, 0, 0, 0
+    show_message @"…{今|いま}は　{開|ひら}きそうにない。", "", ""
+    close_message
     op_2013
 }
 function 43, 0x1023
 guard eq(and(G51, 64), 64) {
     op_2010
-    op_301c 5, 1, 0, 0, 0, 0
-    op_301d @"…もう　{扉|とびら}は{開|ひら}いている。", "", ""
-    op_301e
+    open_message_window 5, 1, 0, 0, 0, 0
+    show_message @"…もう　{扉|とびら}は{開|ひら}いている。", "", ""
+    close_message
     op_2013
 }

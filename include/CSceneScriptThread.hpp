@@ -82,6 +82,19 @@ public:
 
     BOOL requireUtilGame(SScriptEvent *event);
     BOOL requireUtilLogic(SScriptEvent *event);
+    BOOL scriptOpenMessageWithSpeakers(SScriptEvent *event, s32 *result);
+    BOOL scriptOpenUnitMessage(SScriptEvent *event, s32 *result);
+    BOOL scriptOpenPortraitMessage(SScriptEvent *event, s32 *result);
+    BOOL scriptOpenMessageWindow(SScriptEvent *event, s32 *result);
+    BOOL scriptSetTextInputFlags(SScriptEvent *event, s32 *result);
+    BOOL scriptClearTextInputFlags(SScriptEvent *event, s32 *result);
+    BOOL scriptCloseMessage(SScriptEvent *event, s32 *result);
+    BOOL scriptShowMessage(SScriptEvent *event, s32 *result);
+    BOOL scriptSetTextSpeed(SScriptEvent *event, s32 *result);
+    BOOL scriptShowYesNoChoice(SScriptEvent *event, s32 *result);
+    BOOL scriptShowPictureChoice(SScriptEvent *event, s32 *result);
+    BOOL scriptHoldMessage(SScriptEvent *event, s32 *result);
+    void formatMessage(UScriptVariable *args, char *text, u8 *ruby, u8 *controls);
     BOOL scriptBlockBegin(SScriptEvent *event, s32 *result);
     BOOL scriptBlockEnd(SScriptEvent *event, s32 *result);
     BOOL scriptIf(SScriptEvent *event, s32 *result);

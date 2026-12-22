@@ -21,32 +21,32 @@ function 3, 0x2002 {
 }
 function 4, 0x2003, 5 {
     op_3017 0, "J10.SAD"[8] &
-    op_306c or(64, 32)
-    op_301b 0, 0, 0, -1, 0
-    op_306b -1
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L5), "", ""[8] &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L5), "", ""[8] &
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 5, 0x2004, 6 {
-    op_301b 0, 0, 0, -1, 0
-    op_306b 4
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{仲間|なかま}になった！", op_4002(L6), ""
-    op_301e
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed 4
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L6), ""
+    close_message
 }
 function 6, 0x2005, 7 {
     op_3017 0, "J10.SAD"[8] &
-    op_306c or(64, 32)
-    op_301b 0, 0, 0, -1, 0
-    op_306b -1
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{仲間|なかま}になった！", op_4002(L7), "" &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L7), "" &
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 7, 0x2006, 8, 9, 10, 11, 12 {
     if eq(L11, 1) {
@@ -133,13 +133,13 @@ function 12, 0x200B, 16 {
 }
 function 13, 0x200C, 17 {
     op_3017 0, "J12.SAD"[8] &
-    op_306c or(64, 32)
-    op_306b -1
-    op_301c 4, 2, 0, 0, 0, 0
-    op_301d @"%s\nを{手|て}に{入|い}れた！", op_4099(L17), "", "" &
+    set_text_input_flags or(64, 32)
+    set_text_speed -1
+    open_message_window 4, 2, 0, 0, 0, 0
+    show_message @"%s\nを{手|て}に{入|い}れた！", op_4099(L17), "", "" &
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
     op_404b L17
 }
 function 14, 0x200D {
@@ -166,54 +166,54 @@ function 14, 0x200D {
     free_effect 0
 }
 function 15, 0x200E {
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"オレをスカウトしたいだって？\nいいぜ　ただし{条件|じょうけん}がある。", ""
-    op_301d @"おまえたちの{実力|じつりょく}…\nここでオレに{見|み}せてくれ。", "", "" &
-    op_3057
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"オレをスカウトしたいだって？\nいいぜ　ただし{条件|じょうけん}がある。", ""
+    show_message @"おまえたちの{実力|じつりょく}…\nここでオレに{見|み}せてくれ。", "", "" &
+    show_yes_no_choice
 }
 function 16, 0x200F {
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"じゃあ{勝負|しょうぶ}を{始|はじ}めよう！", "", ""
-    op_301e
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"じゃあ{勝負|しょうぶ}を{始|はじ}めよう！", "", ""
+    close_message
 }
 function 17, 0x2010 {
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"オレの{要求|ようきゅう}を{断|ことわ}るなんて…。\nあとで{後悔|こうかい}しても{知|し}らないぜ。", "", "", "", ""
-    op_301e
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"オレの{要求|ようきゅう}を{断|ことわ}るなんて…。\nあとで{後悔|こうかい}しても{知|し}らないぜ。", "", "", "", ""
+    close_message
 }
 function 18, 0x2011 {
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"オレにイナズマジャパンへ\n{来|き}て{欲|ほ}しいか？　なら　おまえたちの\n{実力|じつりょく}をここで{見|み}せてくれ。", "", "", "", "" &
-    op_3057
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"オレにイナズマジャパンへ\n{来|き}て{欲|ほ}しいか？　なら　おまえたちの\n{実力|じつりょく}をここで{見|み}せてくれ。", "", "", "", "" &
+    show_yes_no_choice
 }
 function 19, 0x2012 {
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"{強|つよ}いな　おまえたち。", ""
-    op_301d @"いいぜ　オレもイナズマジャパンで\nこれから{頑張|がんば}るよ。", ""
-    op_301e
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"{強|つよ}いな　おまえたち。", ""
+    show_message @"いいぜ　オレもイナズマジャパンで\nこれから{頑張|がんば}るよ。", ""
+    close_message
 }
 function 20, 0x2013 {
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"…なんだ　その{程度|ていど}か？\n{大|たい}した{事|こと}ないな。", "", "", ""[12]
-    op_301e
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"…なんだ　その{程度|ていど}か？\n{大|たい}した{事|こと}ないな。", "", "", ""[12]
+    close_message
 }
 function 21, 0x1023
 guard not(and(G58, 1)) {
     op_2008
-    op_301a 1, 0, 0, 2
-    op_301d @"%s　さんは\nコンドル{島|とう}の　コンドルタワーにいる\nと{言|い}ってましたよ！"[tight], op_4002(G15), "", ""
-    op_301d @"{場所|ばしょ}がわからなくなったら\nケータイで{連絡|れんらく}をくださいね。", "", ""
-    op_301d @"じゃあ　{後|あと}のことは{任|まか}せましたよ！", "", ""
-    op_301e
+    open_unit_message 1, 0, 0, 2
+    show_message @"%s　さんは\nコンドル{島|とう}の　コンドルタワーにいる\nと{言|い}ってましたよ！"[tight], op_4002(G15), "", ""
+    show_message @"{場所|ばしょ}がわからなくなったら\nケータイで{連絡|れんらく}をくださいね。", "", ""
+    show_message @"じゃあ　{後|あと}のことは{任|まか}せましたよ！", "", ""
+    close_message
 }
 function 22, 0x1028
 guard eq(op_401d(), 1), eq(G14, 3) {
     op_200b op_4045(0)
-    op_301a 1, 0, 0, 2
-    op_301d @"はいはい　もしもし！\nあっ　イナズマジャパンですね！"
-    op_301d @"%s　さんは\nコンドル{島|とう}の　コンドルタワーにいる\nと{言|い}ってましたよ！", op_4002(G15), "", ""
-    op_301d @"がんばって\nチームを{強|つよ}くしてくださいね！", ""
-    op_301e
+    open_unit_message 1, 0, 0, 2
+    show_message @"はいはい　もしもし！\nあっ　イナズマジャパンですね！"
+    show_message @"%s　さんは\nコンドル{島|とう}の　コンドルタワーにいる\nと{言|い}ってましたよ！", op_4002(G15), "", ""
+    show_message @"がんばって\nチームを{強|つよ}くしてくださいね！", ""
+    close_message
 }
 function 23, 0x1017
 guard streq(op_4027(), "mr32b11") {

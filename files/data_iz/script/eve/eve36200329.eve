@@ -829,32 +829,32 @@ function 52, 0x2033, 41 {
 }
 function 53, 0x2034, 42 {
     op_3017 0, "J10.SAD"[8] &
-    op_306c or(64, 32)
-    op_301b 0, 0, 0, -1, 0
-    op_306b -1
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L42), "", ""[8] &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", op_4002(L42), "", ""[8] &
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 54, 0x2035, 43 {
-    op_301b 0, 0, 0, -1, 0
-    op_306b 4
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{仲間|なかま}になった！", op_4002(L43), ""
-    op_301e
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed 4
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L43), ""
+    close_message
 }
 function 55, 0x2036, 44 {
     op_3017 0, "J10.SAD"[8] &
-    op_306c or(64, 32)
-    op_301b 0, 0, 0, -1, 0
-    op_306b -1
-    op_301c 3, 2, 0, 0, 0, 0
-    op_301d @"%s\nが{仲間|なかま}になった！", op_4002(L44), "" &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", op_4002(L44), "" &
     wait 240
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 56, 0x2037, 45, 46, 47, 48, 49 {
     if eq(L48, 1) {
@@ -1056,10 +1056,10 @@ guard eq(G10, 1) {
                 fade_out 1
                 wait 90
                 op_202a 1, "edn_bg00", 0
-                op_306b 4
-                op_301c 5, 1, 0, 0, 0, 0
-                op_301d @"{円堂|えんどう}を\nパーティの{先頭|せんとう}にしてください。", "", ""
-                op_301e
+                set_text_speed 4
+                open_message_window 5, 1, 0, 0, 0, 0
+                show_message @"{円堂|えんどう}を\nパーティの{先頭|せんとう}にしてください。", "", ""
+                close_message
                 fade_out 1
                 op_202b 1, 0
                 op_4058 0

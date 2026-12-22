@@ -651,9 +651,9 @@ function 38, 0x1023 {
             op_306f op_4045(0), 0, 1810, 1, 15
         }
         at_frame 0 {
-            op_301a 1, 1810, 5, 2
-            op_301d @"マモルくん\nその…　お{店|みせ}の{場所|ばしょ}はわかる？", "", ""
-            op_301e
+            open_unit_message 1, 1810, 5, 2
+            show_message @"マモルくん\nその…　お{店|みせ}の{場所|ばしょ}はわかる？", "", ""
+            close_message
         }
     }
     timeline 0 {

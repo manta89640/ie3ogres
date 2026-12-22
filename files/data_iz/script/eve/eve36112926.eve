@@ -774,22 +774,22 @@ function 44, 0x202B {
 function 45, 0x1023
 guard eq(G10, 1) {
     op_2010
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"{練習|れんしゅう}{試合|じあい}をするかい？", "", "" &
-    op_3057
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"{練習|れんしゅう}{試合|じあい}をするかい？", "", "" &
+    show_yes_no_choice
     if op_4020() {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"それでは　{勝負|しょうぶ}だ！", ""
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"それでは　{勝負|しょうぶ}だ！", ""
+        close_message
         op_2007
         op_4058 4
         op_2017 10
         op_2023 55
     }
     else 1 {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"やる{気|き}になったら　また{来|こ}い。", "", ""
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"やる{気|き}になったら　また{来|こ}い。", "", ""
+        close_message
         op_2013
     }
 }
@@ -803,8 +803,8 @@ function 47, 0x1013
 guard eq(G8, 10), eq(G9, 3) {
     op_2029 65535, op_4027()
     fade_in 1
-    op_301a 1, op_4015(), 0, 2
-    op_301d @"またの{挑戦|ちょうせん}を{待|ま}っている。", "", ""
-    op_301e
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"またの{挑戦|ちょうせん}を{待|ま}っている。", "", ""
+    close_message
     op_2013
 }

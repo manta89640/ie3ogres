@@ -742,14 +742,14 @@ function 51, 0x2032, 44 {
 }
 function 52, 0x2033 {
     op_3017 0, "J13.SAD" &
-    op_306c or(64, 32)
-    op_306b -1
+    set_text_input_flags or(64, 32)
+    set_text_speed -1
 }
 function 53, 0x2034 {
     wait 120
     wait -1, 20467
-    op_306d 32
-    op_301e
+    clear_text_input_flags 32
+    close_message
 }
 function 54, 0x1023 {
     op_2013

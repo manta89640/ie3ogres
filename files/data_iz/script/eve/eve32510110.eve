@@ -820,10 +820,10 @@ function 53, 0x1023 {
             }
         }
         at_frame 0 {
-            op_306b 3
-            op_301c 5, 2, 0, 0, 0, 0
-            op_301d @"ガルルルル！"
-            op_301e
+            set_text_speed 3
+            open_message_window 5, 2, 0, 0, 0, 0
+            show_message @"ガルルルル！"
+            close_message
             fade_out 1, 15
             set &F5, 0
         }
@@ -903,9 +903,9 @@ function 53, 0x1023 {
             }
         }
         at_frame 160 {
-            op_301a 1, 1722, 0, 2
-            op_301d @"きゃあっ！\nの　ノラいぬだあ！"
-            op_301e
+            open_unit_message 1, 1722, 0, 2
+            show_message @"きゃあっ！\nの　ノラいぬだあ！"
+            close_message
             set &F5, 0
         }
     }
@@ -935,10 +935,10 @@ function 53, 0x1023 {
             }
         }
         at_frame 0 {
-            op_306b 3
-            op_301c 5, 2, 0, 0, 0, 0
-            op_301d @"ガルルルル！"
-            op_301e
+            set_text_speed 3
+            open_message_window 5, 2, 0, 0, 0, 0
+            show_message @"ガルルルル！"
+            close_message
             wait 20
             op_305d 3010, 1, -45.0, 7, 1
             wait 15
@@ -976,9 +976,9 @@ function 53, 0x1023 {
             }
         }
         at_frame 0 {
-            op_301a 1, 3010, 5, 2, 117
-            op_301d @"う…　うわあ…\nこ　こわいよお…。"
-            op_301e
+            open_unit_message 1, 3010, 5, 2, 117
+            show_message @"う…　うわあ…\nこ　こわいよお…。"
+            close_message
             op_305f 3010, 1, 50002, 1 &
             op_305b 3010, 1, -0.25, 0.139892578125, -5.25, 90 &
             wait 10
@@ -1015,16 +1015,16 @@ function 53, 0x1023 {
             op_305d 3010, 1, 90.0, 12, 1
         }
         at_frame 30 {
-            op_301a 1, 1722, 0, 2
-            op_301d @"えーん　えーん\nたすけて　ロココー！"
-            op_301e
+            open_unit_message 1, 1722, 0, 2
+            show_message @"えーん　えーん\nたすけて　ロココー！"
+            close_message
             wait 40
             op_3067 3010, 1, 0.199951171875, 15, 0.10009765625 &
             op_2004 3010, 1, 0
             op_305d 3010, 1, -90.0, 10, 1
-            op_301a 1, 3010, 5, 1, 117
-            op_301d @"…！\nう……。"
-            op_301e
+            open_unit_message 1, 3010, 5, 1, 117
+            show_message @"…！\nう……。"
+            close_message
             set &F5, 0
         }
     }
@@ -1068,9 +1068,9 @@ function 53, 0x1023 {
             }
         }
         at_frame 160 {
-            op_301a 1, 3010, 5, 1, 117
-            op_301d @"うおおおおおお！\nあっちへ　いけーっ！！"
-            op_301e
+            open_unit_message 1, 3010, 5, 1, 117
+            show_message @"うおおおおおお！\nあっちへ　いけーっ！！"
+            close_message
             set &F5, 0
         }
     }
@@ -1141,10 +1141,10 @@ function 53, 0x1023 {
             op_3067 1643, 3, 0.199951171875, 20, 0.10009765625
         }
         at_frame 180 {
-            op_306b 2
-            op_301c 5, 2, 0, 0, 0, 0
-            op_301d @"きゃいんっ！　きゃいんっ！"
-            op_301e
+            set_text_speed 2
+            open_message_window 5, 2, 0, 0, 0, 0
+            show_message @"きゃいんっ！　きゃいんっ！"
+            close_message
         }
     }
     op_3059 1643, 1
@@ -1159,9 +1159,9 @@ function 53, 0x1023 {
             op_305b 3010, 1, -0.25, 0.139892578125, -6.449951171875, 80
         }
         at_frame 80 {
-            op_301a 1, 3010, 5, 2, 117
-            op_301d @"はあ　はあ…。"
-            op_301e
+            open_unit_message 1, 3010, 5, 2, 117
+            show_message @"はあ　はあ…。"
+            close_message
         }
     }
     op_3011 0, "M206"
@@ -1182,10 +1182,10 @@ function 53, 0x1023 {
             op_305f 3010, 1, 50000, 1
         }
         at_frame 110 {
-            op_306b 1
-            op_301c 5, 2, 0, 0, 0, 0
-            op_301d @"ほう　{小僧|こぞう}。\nなかなか{度胸|どきょう}があるじゃないか。", "", ""
-            op_301e
+            set_text_speed 1
+            open_message_window 5, 2, 0, 0, 0, 0
+            show_message @"ほう　{小僧|こぞう}。\nなかなか{度胸|どきょう}があるじゃないか。", "", ""
+            close_message
             op_3058 1812, 1
             op_305a 1812, 1, -0.25, 0.139892578125, -16.0
         }
@@ -1215,9 +1215,9 @@ function 53, 0x1023 {
             op_305f 3010, 1, 50000, 1
         }
         at_frame 130 {
-            op_301a 1, 3010, 0, 2, 117
-            op_301d @"もしかして！\nあなたが　サッカーがうまいおじさん？"
-            op_301e
+            open_unit_message 1, 3010, 0, 2, 117
+            show_message @"もしかして！\nあなたが　サッカーがうまいおじさん？"
+            close_message
         }
     }
     timeline 0 {
@@ -1232,9 +1232,9 @@ function 53, 0x1023 {
             op_305f 3010, 1, 50000, 1
         }
         at_frame 55 {
-            op_301a 1, 3010, 0, 2, 117
-            op_301d @"おねがい！\nボクを　でしにして！\nボクにサッカーをおしえて！"
-            op_301e
+            open_unit_message 1, 3010, 0, 2, 117
+            show_message @"おねがい！\nボクを　でしにして！\nボクにサッカーをおしえて！"
+            close_message
         }
     }
     fade_out 0, 60
@@ -1271,15 +1271,15 @@ guard eq(G8, 3) {
     fade_out 1
     op_2029 1, "edn_bg00", 0
     fade_in 1, 15
-    op_306b 2
-    op_301c 5, 2, 0, 0, 0, 0
-    op_301d @"ロココ…。\nねえ　ロココったら！"
-    op_301e
+    set_text_speed 2
+    open_message_window 5, 2, 0, 0, 0, 0
+    show_message @"ロココ…。\nねえ　ロココったら！"
+    close_message
     wait 30
-    op_306b 4
-    op_301c 5, 2, 0, 0, 0, 0
-    op_301d @"－　{現代|げんだい}　－\n{南|みなみ}アフリカの　とある{小国|しょうこく}…。", "", "", ""
-    op_301e
+    set_text_speed 4
+    open_message_window 5, 2, 0, 0, 0, 0
+    show_message @"－　{現代|げんだい}　－\n{南|みなみ}アフリカの　とある{小国|しょうこく}…。", "", "", ""
+    close_message
     fade_out 1, 20
     wait 45
     free_sprite 0
@@ -1291,12 +1291,12 @@ guard eq(G8, 3) {
     op_3063 2, -31.0, 45.0, 0.0, 0, 0.0
     fade_in 0, 60
     wait 60
-    op_301a 1, 1833, 6, 2, 518
-    op_301d @"う　う～ん…　{師匠|ししょう}。\nオレを…　{弟子|でし}にしてください…。", "", ""
+    open_unit_message 1, 1833, 6, 2, 518
+    show_message @"う　う～ん…　{師匠|ししょう}。\nオレを…　{弟子|でし}にしてください…。", "", ""
     op_3067 1586, 1, 0.25, 20, 0.10009765625 &
-    op_301a 1, 1586, 0, 1, 325
-    op_301d @"なーに　{寝|ね}ぼけてるの！\nこれから{南|みなみ}アフリカの{代表|だいひょう}を{決|き}める\n{大事|だいじ}な{試合|しあい}なんでしょう！", "", "", "", "", "", ""
-    op_301e
+    open_unit_message 1, 1586, 0, 1, 325
+    show_message @"なーに　{寝|ね}ぼけてるの！\nこれから{南|みなみ}アフリカの{代表|だいひょう}を{決|き}める\n{大事|だいじ}な{試合|しあい}なんでしょう！", "", "", "", "", "", ""
+    close_message
     op_305f 1833, 1, 50000, 1 &
     op_2004 2004, 1, 0
     free_sprite 1 &
@@ -1311,9 +1311,9 @@ guard eq(G8, 3) {
             op_305f 1833, 1, 50000, 1
         }
         at_frame 0 {
-            op_301a 1, 1833, 1, 2, 518
-            op_301d @"うわっ！　そ　そうだった！\nやばいぞ　{遅刻|ちこく}だ！", ""
-            op_301e
+            open_unit_message 1, 1833, 1, 2, 518
+            show_message @"うわっ！　そ　そうだった！\nやばいぞ　{遅刻|ちこく}だ！", ""
+            close_message
         }
     }
     timeline 0 {
@@ -1330,17 +1330,17 @@ guard eq(G8, 3) {
             op_305d 1586, 1, 90.0, 10, 1
         }
         at_frame 30 {
-            op_301a 1, 1586, 0, 2, 325
-            op_301d @"がんばってね　ロココ！\nあなたなら　きっと\n{世界一|せかいいち}になれるわ！", ""
-            op_301e
+            open_unit_message 1, 1586, 0, 2, 325
+            show_message @"がんばってね　ロココ！\nあなたなら　きっと\n{世界一|せかいいち}になれるわ！", ""
+            close_message
         }
     }
     wait 30
     op_305d 1833, 1, 135.0, 12, 1
     wait 30
-    op_301a 1, 1833, 0, 2, 518
-    op_301d @"そうだ　ボクは{誓|ちか}ったんだ。\n{世界一|せかいいち}になると！\n{世界一|せかいいち}になって　{強|つよ}くなるって！", "", "", "", ""
-    op_301e
+    open_unit_message 1, 1833, 0, 2, 518
+    show_message @"そうだ　ボクは{誓|ちか}ったんだ。\n{世界一|せかいいち}になると！\n{世界一|せかいいち}になって　{強|つよ}くなるって！", "", "", "", ""
+    close_message
     wait 30
     op_305d 1833, 1, 180.0, 18, 1
     timeline 0 {

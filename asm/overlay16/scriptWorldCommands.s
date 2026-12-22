@@ -17,7 +17,7 @@
 .public _Z14GetUserTeamIdxv
 .public _ZN19CSceneScriptManager17requestUnloadSlotEi
 .public _ZN19CSceneScriptManager11requestLoadEilli
-.public FUN_0203247c
+.public _ZN15CSceneDirection15getChoiceCursorEv
 .public FUN_02038d70
 .public FUN_020460c0
 .public _ZN11AudioPlayer10setBgmGainEt
@@ -145,7 +145,7 @@ FUN_ov16_02108df4: ; 0x02108DF4
 	strb r1, [r7, #0xb]
 	str r0, [r7, #4]
 	ldr r0, [r8]
-	bl FUN_0203247c
+	bl _ZN15CSceneDirection15getChoiceCursorEv
 	ldr r2, [r7]
 	ldr r1, _02108E84 ; =0x00004020
 	ldrh r2, [r2, #4]

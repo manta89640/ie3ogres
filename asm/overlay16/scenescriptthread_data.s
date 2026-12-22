@@ -84,18 +84,18 @@
 .public _ZN18CSceneScriptThread20scriptSetSpriteDepthEP12SScriptEventPl
 .public _ZN18CSceneScriptThread16scriptShowSpriteEP12SScriptEventPl
 .public _ZN18CSceneScriptThread22scriptSpriteFullscreenEP12SScriptEventPl
-.public FUN_ov16_02102310
-.public FUN_ov16_021026b0
-.public FUN_ov16_02102b50
-.public FUN_ov16_02102d08
-.public FUN_ov16_02102e14
-.public FUN_ov16_02102ec0
-.public FUN_ov16_02102f6c
-.public FUN_ov16_021033e8
-.public FUN_ov16_021035a0
-.public FUN_ov16_0210369c
-.public FUN_ov16_0210374c
-.public FUN_ov16_02103804
+.public _ZN18CSceneScriptThread29scriptOpenMessageWithSpeakersEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptOpenUnitMessageEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptOpenPortraitMessageEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptOpenMessageWindowEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptSetTextInputFlagsEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptClearTextInputFlagsEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptCloseMessageEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptShowMessageEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptSetTextSpeedEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptShowYesNoChoiceEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptShowPictureChoiceEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptHoldMessageEP12SScriptEventPl
 .public FUN_ov16_021038b4
 .public FUN_ov16_0210396c
 .public FUN_ov16_02103a94
@@ -262,10 +262,10 @@
 .public _ZN15CSceneDirection14setSpriteDepthEii
 .public _ZN15CSceneDirection10showSpriteEii
 .public _ZN15CSceneDirection19setSpriteFullscreenEi
-.public FUN_02031e68
-.public FUN_02032040
-.public FUN_020326e0
-.public FUN_020326b4
+.public _ZN15CSceneDirection17openMessageWindowEPciiiiiiiii
+.public _ZN15CSceneDirection10setSpeakerEiPKcS1_S1_iih
+.public _ZN15CSceneDirection15getMessageFlagsEv
+.public _ZN15CSceneDirection14setMessageOpenEi
 .public _Z18FindActiveUnitByNoii
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _Z14GetCurrentModev
@@ -288,22 +288,22 @@
 .public strlen
 .public strcmp
 .public _Z25GetPitchConditionSpeedModi
-.public FUN_02032670
-.public FUN_02032688
-.public FUN_020326cc
+.public _ZN15CSceneDirection17setTextInputFlagsEi
+.public _ZN15CSceneDirection19clearTextInputFlagsEi
+.public _ZN15CSceneDirection14requestTextEndEi
 .public STD_GetStringLength
 .public STD_CopyString
 .public _ZN12CFontManager12getTextWidthEPc
 .public STD_ConcatenateString
 .public _ZN12CFontManager12getCharWidthEPc
 .public gFont12Manager
-.public _ZN7CFileIO7readRawEP8FSFileIDPPvilm
-.public FUN_02032498
+.public _ZN7CFileIO7readRawEP8FSFileIDPPvP10CAllocatorlmi
+.public _ZN15CSceneDirection14setMessageTextEPKcPKvS3_
 .public gFileIO
-.public FUN_020326a8
-.public FUN_020322bc
-.public FUN_02032384
-.public FUN_02032488
+.public _ZN15CSceneDirection11setTextWaitEi
+.public _ZN15CSceneDirection15showYesNoChoiceEv
+.public _ZN15CSceneDirection17showPictureChoiceEii
+.public _ZN15CSceneDirection11holdMessageEv
 .public _ZN11AudioPlayer12FUN_0202ceb0EiPKc
 .public _ZN11AudioPlayer12FUN_0202b7f0Ev
 .public gAudioPlayer
@@ -475,7 +475,7 @@
 .public _ZN19CSceneScriptManager17requestUnloadSlotEi
 .public _ZN19CSceneScriptManager11requestLoadEilli
 .public gPlayLoader
-.public FUN_0203247c
+.public _ZN15CSceneDirection15getChoiceCursorEv
 .public FUN_02038d70
 .public FUN_020460c0
 .public _ZN11AudioPlayer10setBgmGainEt
@@ -1066,17 +1066,17 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov16_0210437c
 	.word 0
-	.word FUN_ov16_02102310
+	.word _ZN18CSceneScriptThread29scriptOpenMessageWithSpeakersEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021026b0
+	.word _ZN18CSceneScriptThread21scriptOpenUnitMessageEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02102b50
+	.word _ZN18CSceneScriptThread25scriptOpenPortraitMessageEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02102d08
+	.word _ZN18CSceneScriptThread23scriptOpenMessageWindowEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021033e8
+	.word _ZN18CSceneScriptThread17scriptShowMessageEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02102f6c
+	.word _ZN18CSceneScriptThread18scriptCloseMessageEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_02104548
 	.word 0
@@ -1190,7 +1190,7 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov16_02107e98
 	.word 0
-	.word FUN_ov16_0210369c
+	.word _ZN18CSceneScriptThread21scriptShowYesNoChoiceEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02144218
 	.word 0
@@ -1230,11 +1230,11 @@ ov16_02118A3C:
 	.word 0
 	.word _ZN18CSceneScriptThread21scriptFadeSpriteAlphaEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021035a0
+	.word _ZN18CSceneScriptThread18scriptSetTextSpeedEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02102e14
+	.word _ZN18CSceneScriptThread23scriptSetTextInputFlagsEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02102ec0
+	.word _ZN18CSceneScriptThread25scriptClearTextInputFlagsEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02144c34
 	.word 0
@@ -1300,7 +1300,7 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov131_0214536c
 	.word 0
-	.word FUN_ov16_0210374c
+	.word _ZN18CSceneScriptThread23scriptShowPictureChoiceEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
@@ -1308,7 +1308,7 @@ ov16_02118A3C:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov16_02103804
+	.word _ZN18CSceneScriptThread17scriptHoldMessageEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_021445b4
 	.word 0
@@ -2041,41 +2041,41 @@ ov16_021192C4:
 gScriptPrintFormat:
 	.asciz "SCRIPT PRINT[ %s ]\n"
 	.balign 4, 0
-	.global ov16_02119C40
-ov16_02119C40:
+	.global speakerFacePathFormat
+speakerFacePathFormat:
 	.asciz "*%08d.pkb_"
 	.balign 4, 0
-	.global ov16_02119C4C
-ov16_02119C4C:
+	.global speakerBodyPathFormat
+speakerBodyPathFormat:
 	.asciz "*%08d.pkb_"
 	.balign 4, 0
-	.global ov16_02119C58
-ov16_02119C58:
+	.global speakerPalettePathFormat
+speakerPalettePathFormat:
 	.asciz "*%08d.pkb"
 	.balign 4, 0
-	.global ov16_02119C64
-ov16_02119C64:
+	.global emptySpeakerName
+emptySpeakerName:
 	.byte 0x00, 0x00, 0x00, 0x00
-	.global ov16_02119C68
-ov16_02119C68:
+	.global emptyFacePath
+emptyFacePath:
 	.byte 0x00, 0x00, 0x00, 0x00
-	.global ov16_02119C6C
-ov16_02119C6C:
+	.global emptyPalettePath
+emptyPalettePath:
 	.byte 0x00, 0x00, 0x00, 0x00
-	.global ov16_02119C70
-ov16_02119C70: ; shift-jis string
+	.global natsumiPortraitKey
+natsumiPortraitKey: ; shift-jis string
 	.byte 0x82, 0xC8, 0x82, 0xC2, 0x82, 0xDD, 0x82, 0xD4, 0x82, 0xA9, 0x00, 0x00
-	.global ov16_02119C7C
-ov16_02119C7C:
+	.global emptySpeakerAlias
+emptySpeakerAlias:
 	.byte 0x00, 0x00, 0x00, 0x00
-	.global ov16_02119C80
-ov16_02119C80: ; shift-jis string
+	.global zeusPortraitKey
+zeusPortraitKey: ; shift-jis string
 	.byte 0x82, 0xBA, 0x82, 0xA4, 0x82, 0xB7, 0x82, 0xAD, 0x82, 0xEB, 0x00, 0x00
-	.global ov16_02119C8C
-ov16_02119C8C:
+	.global emptySpeakerFallback
+emptySpeakerFallback:
 	.byte 0x00, 0x00, 0x00, 0x00
-	.global ov16_02119C90
-ov16_02119C90:
+	.global messageIntegerFormat
+messageIntegerFormat:
 	.asciz "%d"
 	.balign 4, 0
 	.global ov16_02119C94

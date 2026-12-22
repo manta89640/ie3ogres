@@ -1,18 +1,18 @@
 function 1, 0x2000 {
     if and(le(80310, G5), lt(G5, 80400)) {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"チーム・オーガ？\nはて　そんなチームは\nいたかのう。"
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"チーム・オーガ？\nはて　そんなチームは\nいたかのう。"
+        close_message
     }
     else 1
     if and(le(80400, G5), lt(G5, 90000)) {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"チーム・オーガ？\nはて　そんなチームは\nいたかのう。"
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"チーム・オーガ？\nはて　そんなチームは\nいたかのう。"
+        close_message
     }
     else 1 {
-        op_301a 1, op_4015(), 0, 1
-        op_301d @"ひょーっ！\nやはり{世界|せかい}{大会|たいかい}のスタジアムは\nでっかいのう。", "", ""
-        op_301e
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ひょーっ！\nやはり{世界|せかい}{大会|たいかい}のスタジアムは\nでっかいのう。", "", ""
+        close_message
     }
 }
