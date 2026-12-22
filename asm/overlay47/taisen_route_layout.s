@@ -1,106 +1,13 @@
 	.include "/macros/function.inc"
 .public MI_CpuCopy8
-.public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
-.public _ZN17C2DAdventureLogic14getRouteCursorEv
 .public _ZN31CMainAdventureScreenTaisenRoute11hasWonMatchEi
 .public _ZN31CMainAdventureScreenTaisenRoute11isNodeValidEPK15TaisenRouteNode
 .public _ZN31CMainAdventureScreenTaisenRoute11traceAccessEii
-.public _ZN31CMainAdventureScreenTaisenRoute12releaseFilesEi
 .public _ZN31CMainAdventureScreenTaisenRoute13hasMarkerLinkEi
 .public _ZN31CMainAdventureScreenTaisenRoute15hasUnlockedLinkEi
 .public _ZN31CMainAdventureScreenTaisenRoute17usesSecondRecruitEi
-.public _ZN7Archive19SFPGetOffsetAndSizeEPcS0_PlPm
-.public g2DAdventureLogic
-.public g3DPlaneCtrl
-.public gRouteRulesActive
-.public gTaisenRouteSpriteNameFormat
-.public gTaisenRouteSpriteNames
-.public gTaisenRouteSpritePath
-.public sprintf
 
 	.text
-	arm_func_start TaisenRouteLoadRouteLayout
-TaisenRouteLoadRouteLayout: ; 0x0211A2A4
-	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-	sub sp, sp, #0x21c
-	add r11, sp, #0x1c
-	mov r10, r0
-	ldr r1, _0211A3B0 ; =0x0211FB60
-	mov r0, r11
-	bl sprintf
-	mov r9, #9
-	mov r6, #0
-	mov r5, #1
-	add r8, sp, #0x11c
-	ldr r7, _0211A3B4 ; =0x0211FA20
-	ldr r4, _0211A3B8 ; =g3DPlaneCtrl
-	b _0211A340
-_0211A2DC:
-	ldr r2, [r7, r9, lsl #2]
-	ldr r1, _0211A3BC ; =0x0211FB7C
-	mov r0, r8
-	bl sprintf
-	ldr r1, [r10, #0x68]
-	mov r0, r8
-	add r2, sp, #0x18
-	add r3, sp, #0x14
-	bl _ZN7Archive19SFPGetOffsetAndSizeEPcS0_PlPm
-	cmp r0, #0
-	beq _0211A33C
-	ldr r3, [sp, #0x14]
-	ldr r2, [sp, #0x18]
-	ldr r0, [r4]
-	mov r1, #5
-	str r6, [sp]
-	stmib sp, {r5, r6}
-	str r2, [sp, #0xc]
-	str r3, [sp, #0x10]
-	mov r2, r11
-	mov r3, r6
-	bl _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
-	add r1, r10, r9, lsl #2
-	str r0, [r1, #0x98]
-_0211A33C:
-	add r9, r9, #1
-_0211A340:
-	cmp r9, #0x26
-	blt _0211A2DC
-	mov r0, r10
-	bl TaisenRouteResolveNodeAccess
-	ldr r0, _0211A3C0 ; =g2DAdventureLogic
-	ldr r0, [r0]
-	bl _ZN17C2DAdventureLogic14getRouteCursorEv ; may be ov15 ; ov0(Mica)
-	ands r1, r0, #0xff
-	beq _0211A36C
-	mov r0, r10
-	b _0211A378
-_0211A36C:
-	ldr r1, _0211A3C4 ; =0x02099E95
-	mov r0, r10
-	ldrb r1, [r1]
-_0211A378:
-	bl _ZN31CMainAdventureScreenTaisenRoute20restoreNodeSelectionEj
-	mov r0, r10
-	mov r1, #1
-	bl _ZN31CMainAdventureScreenTaisenRoute12releaseFilesEi
-	add r1, r10, #0x7b
-	ldr r0, [r10, #0x8c]
-	add r1, r1, #0x1300
-	mov r2, #0x14
-	bl MI_CpuCopy8
-	mov r0, r10
-	mov r1, #3
-	bl _ZN31CMainAdventureScreenTaisenRoute12releaseFilesEi
-	add sp, sp, #0x21c
-	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211A3B0: .word gTaisenRouteSpritePath
-_0211A3B4: .word gTaisenRouteSpriteNames
-_0211A3B8: .word g3DPlaneCtrl
-_0211A3BC: .word gTaisenRouteSpriteNameFormat
-_0211A3C0: .word g2DAdventureLogic
-_0211A3C4: .word gRouteRulesActive
-	arm_func_end TaisenRouteLoadRouteLayout
-
 	arm_func_start _ZN31CMainAdventureScreenTaisenRoute20restoreNodeSelectionEj
 _ZN31CMainAdventureScreenTaisenRoute20restoreNodeSelectionEj: ; 0x0211A3C8
 	cmp r1, #0x21
@@ -122,8 +29,8 @@ _ZN31CMainAdventureScreenTaisenRoute20restoreNodeSelectionEj: ; 0x0211A3C8
 	bx lr
 	arm_func_end _ZN31CMainAdventureScreenTaisenRoute20restoreNodeSelectionEj
 
-	arm_func_start TaisenRouteResolveNodeAccess
-TaisenRouteResolveNodeAccess: ; 0x0211A40C
+	arm_func_start _ZN31CMainAdventureScreenTaisenRoute17resolveNodeAccessEv
+_ZN31CMainAdventureScreenTaisenRoute17resolveNodeAccessEv: ; 0x0211A40C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r10, r0
 	add r1, r10, #0x52
@@ -316,4 +223,4 @@ _0211A6C0:
 	blo _0211A568
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211A6D8: .word 0x0000098A
-	arm_func_end TaisenRouteResolveNodeAccess
+	arm_func_end _ZN31CMainAdventureScreenTaisenRoute17resolveNodeAccessEv

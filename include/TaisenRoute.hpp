@@ -2,6 +2,14 @@
 
 #include "cnvdat.h"
 
+struct RouteBattleStats
+{
+    u8 settings[0xf4];
+    u16 battleCount;
+};
+
+extern RouteBattleStats gRouteBattleStats;
+
 struct RouteMatchState
 {
     u8 saveData[0x7c];

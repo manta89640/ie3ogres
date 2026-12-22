@@ -1702,7 +1702,7 @@ FUN_ov82_0211b69c: ; 0x0211B69C
 	ldr r2, _0211B6E4 ; =0x021201E8
 	mov r0, r5
 	mov r1, r4
-	bl _ZN11AudioPlayer12FUN_0202cdd4EiPKc
+	bl _ZN11AudioPlayer14loadSeBankSyncEiPKc
 	mov r0, r5
 	add r1, r4, #0x4000
 	bl _ZN11AudioPlayer10playEffectEi

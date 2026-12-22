@@ -1,5 +1,5 @@
 	.include "/macros/function.inc"
-.public TaisenRouteLoadPageSprite
+.public _ZN31CMainAdventureScreenTaisenRoute14loadPageSpriteEi
 .public _ZN31CMainAdventureScreenTaisenRoute17releasePageSpriteEi
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN10C3DSprFile11tryFinalizeEi
@@ -107,7 +107,7 @@ _0211B788:
 	beq _0211B7A0
 	mov r0, r10
 	mov r1, r9
-	bl TaisenRouteLoadPageSprite
+	bl _ZN31CMainAdventureScreenTaisenRoute14loadPageSpriteEi
 _0211B7A0:
 	add r0, r10, r9, lsl #2
 	ldr r1, [r0, #0x98]

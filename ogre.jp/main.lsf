@@ -634,8 +634,9 @@ Overlay overlay46
 Overlay overlay47
 {
 	After overlay16
-	Object main.nef.p/asm_overlay47_overlay47.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteLoading.cpp.o
 	Object main.nef.p/src_adventurescreen_TaisenRoutePageSprite.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenRouteLayout.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_layout.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRouteResources.cpp.o
 	Object main.nef.p/asm_overlay47_taisen_route_pages.s.o
@@ -670,7 +671,6 @@ Overlay overlay48
 {
 	After overlay16
 	Object main.nef.p/src_adventurescreen_TaisenResultFiles.cpp.o
-	Object main.nef.p/asm_overlay48_taisen_result_load.s.o
 	Object main.nef.p/src_adventurescreen_TaisenResultSprites.cpp.o
 	Object main.nef.p/asm_overlay48_taisen_result_group.s.o
 	Object main.nef.p/src_adventurescreen_TaisenResultLayout.cpp.o
@@ -685,7 +685,6 @@ Overlay overlay49
 {
 	After overlay16
 	Object main.nef.p/src_adventurescreen_TaisenRuleResources.cpp.o
-	Object main.nef.p/asm_overlay49_taisen_rule_sprites.s.o
 	Object main.nef.p/src_adventurescreen_TaisenRuleSprites.cpp.o
 	Object main.nef.p/src_adventurescreen_TaisenRuleMenu.cpp.o
 	Object main.nef.p/asm_overlay49_taisen_rule_menu_group.s.o
@@ -870,6 +869,7 @@ Overlay overlay82
 Overlay overlay83
 {
 	After overlay16
+	Object main.nef.p/src_playscreen_CMainPlayScreenPeriodNormal.cpp.o
 	Object main.nef.p/asm_overlay83_overlay83.s.o
 }
 Overlay overlay84

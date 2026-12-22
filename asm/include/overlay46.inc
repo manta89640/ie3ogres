@@ -1,6 +1,6 @@
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN11AudioPlayer12unloadSeBankEi
-.public _ZN11AudioPlayer12FUN_0202cdd4EiPKc
+.public _ZN11AudioPlayer14loadSeBankSyncEiPKc
 .public gAudioPlayer
 .public MIi_CpuClearFast
 .public DC_FlushRange

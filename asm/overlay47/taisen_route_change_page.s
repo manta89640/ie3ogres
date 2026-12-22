@@ -1,5 +1,5 @@
 	.include "/macros/function.inc"
-.public TaisenRouteCheckNeighborPages
+.public _ZN31CMainAdventureScreenTaisenRoute18neighborPagesReadyEi
 .public TaisenRouteCreateNodeButtons
 .public TaisenRouteCreatePageBuffer
 .public TaisenRouteCreateScrollButtons
@@ -93,7 +93,7 @@ _0211DEA4:
 _0211DEB0:
 	mov r0, r7
 	mov r1, r4
-	bl TaisenRouteCheckNeighborPages
+	bl _ZN31CMainAdventureScreenTaisenRoute18neighborPagesReadyEi
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}

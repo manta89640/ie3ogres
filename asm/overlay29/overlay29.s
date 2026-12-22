@@ -262,7 +262,7 @@ FUN_ov29_0211a228: ; 0x0211A228
 	ldr r2, _0211A624 ; =0x021236D0
 	mov r0, r5
 	mov r1, r4
-	bl _ZN11AudioPlayer12FUN_0202cdd4EiPKc
+	bl _ZN11AudioPlayer14loadSeBankSyncEiPKc
 	mov r0, r7
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]

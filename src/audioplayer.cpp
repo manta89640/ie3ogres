@@ -225,39 +225,39 @@ BOOL AudioPlayer::FUN_0202b838(int param1, int param2, int param3)
     case 1:
         break;
     case 2:
-        if (!this->FUN_0202cdd4(0, "SY_001")) {
+        if (!this->loadSeBankSync(0, "SY_001")) {
             return FALSE;
         }
         break;
     case 3:
         BOOL v0;
         if (gLogicThink.isMiniBattle()) {
-            v0 = this->FUN_0202cdd4(0, "SY_000");
+            v0 = this->loadSeBankSync(0, "SY_000");
         } else {
-            v0 = this->FUN_0202cdd4(0, "SY_002");
+            v0 = this->loadSeBankSync(0, "SY_002");
         }
         if (!v0) {
             return FALSE;
         }
         break;
     case 4:
-        if (!this->FUN_0202cdd4(2, "3D_900")) {
+        if (!this->loadSeBankSync(2, "3D_900")) {
             return FALSE;
         }
         break;
     case 5:
         this->FUN_0202bea4(0, 6);
-        if (!this->FUN_0202cdd4(2, "3D_901")) {
+        if (!this->loadSeBankSync(2, "3D_901")) {
             return FALSE;
         }
         break;
     case 7:
-        if (!this->FUN_0202cdd4(1, "2D_001")) {
+        if (!this->loadSeBankSync(1, "2D_001")) {
             return FALSE;
         }
         break;
     case 6:
-        this->FUN_0202cdd4(1, "2D_002");
+        this->loadSeBankSync(1, "2D_002");
         if (prev == 5) {
             for (int i = 0; i < 2; i++) {
                 this->playPendingBgm(i, 0, 0);
@@ -284,7 +284,7 @@ BOOL AudioPlayer::FUN_0202b838(int param1, int param2, int param3)
     case 9:
         BOOL v2;
         this->sleep(4);
-        v2 = this->FUN_0202cdd4(1, "2D_000");
+        v2 = this->loadSeBankSync(1, "2D_000");
         this->sleep(4);
         if (!v2) {
             return FALSE;
@@ -431,7 +431,7 @@ void AudioPlayer::loadSoundRecordData(SSoundRecordData *record)
 {
     for (int i = 0; i < 2; i++) {
         if ((record->effidx[i] > 0) && (FileSystem::GetFile(sArcKey, record->effidx[i] - 1))) {
-            this->FUN_0202cd48(i, record->effidx[i] - 1);
+            this->loadSeBankByIndexSync(i, record->effidx[i] - 1);
         }
     }
 
@@ -965,37 +965,37 @@ BOOL AudioPlayer::isFileSlotReady(int param1)
     return TRUE;
 }
 
-BOOL AudioPlayer::FUN_0202cd48(int param1, int param2)
+BOOL AudioPlayer::loadSeBankByIndexSync(int bank, int fileIndex)
 {
-    if (param1 >= 2) {
-        param1 = 1;
+    if (bank >= 2) {
+        bank = 1;
     }
 
-    sCurrentEffectBank = param1;
+    sCurrentEffectBank = bank;
 
-    if (param2 != this->fileSlots[this->effectSlots[param1].slotIdx].fileIdx) {
-        if (this->effectSlots[param1].active) {
-            this->unloadFileSlot(this->effectSlots[param1].slotIdx);
+    if (fileIndex != this->fileSlots[this->effectSlots[bank].slotIdx].fileIdx) {
+        if (this->effectSlots[bank].active) {
+            this->unloadFileSlot(this->effectSlots[bank].slotIdx);
         }
 
-        this->effectSlots[param1].slotIdx = this->loadBgmFileSync(2, param2);
-        if (this->effectSlots[param1].slotIdx < 0) {
+        this->effectSlots[bank].slotIdx = this->loadBgmFileSync(2, fileIndex);
+        if (this->effectSlots[bank].slotIdx < 0) {
             return FALSE;
         }
     }
 
-    this->effectSlots[param1].active = 1;
+    this->effectSlots[bank].active = 1;
 
     return TRUE;
 }
 
-BOOL AudioPlayer::FUN_0202cdd4(int param1, const char *param2)
+BOOL AudioPlayer::loadSeBankSync(int bank, const char *name)
 {
     char filename[128];
 
-    STD_TSPrintf(filename, "%s.SEW", param2);
+    STD_TSPrintf(filename, "%s.SEW", name);
 
-    return this->FUN_0202cd48(param1, FileSystem::FindFileIdx(sArcKey, filename));
+    return this->loadSeBankByIndexSync(bank, FileSystem::FindFileIdx(sArcKey, filename));
 }
 
 BOOL AudioPlayer::loadSeBankByIndex(int bank, int fileIndex)

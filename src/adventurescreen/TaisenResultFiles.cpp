@@ -1,6 +1,6 @@
 // clang-format off
 #include "CMainAdventureScreenTaisenResult.hpp"
-#include "C3DPlaneCtrl.hpp"
+#include "TaisenRouteSprites.hpp"
 #include "Canvas.hpp"
 #include <stdio.h>
 // clang-format on
@@ -30,7 +30,7 @@ void CMainAdventureScreenTaisenResult::loadFiles()
     }
 }
 
-#ifdef NONMATCHING
+#pragma opt_propagation off
 #pragma opt_rotateloops off
 void CMainAdventureScreenTaisenResult::loadSprites()
 {
@@ -42,8 +42,8 @@ void CMainAdventureScreenTaisenResult::loadSprites()
     for (int i = 0; i < 10; ++i) {
         sprintf(name, gResultSpriteFormat, gResultSpriteNames[i]);
         if (Archive::SFPGetOffsetAndSize(name, static_cast<char *>(files[0].data), &offset, &size))
-            sprites[i] = g3DPlaneCtrl->file.loadFromPath(5, path, FALSE, false, true, NULL, offset, size);
+            sprites[i] = LoadRouteSheet(g3DPlaneCtrl, path, FALSE, offset, size);
     }
 }
 #pragma opt_rotateloops reset
-#endif
+#pragma opt_propagation reset

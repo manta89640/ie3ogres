@@ -73,7 +73,7 @@
 .public ov60_02120110
 .public ov90_0211D680
 .public ov40_0211C948
-.public ov83_0211D788
+.public gMainPlayPeriodNormalVTable
 .public ov82_02120160
 .public _ZTV19CMainPlayScreenInit
 .public _ZTV24CMainPlayScreenBeginGame

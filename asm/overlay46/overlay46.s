@@ -30,7 +30,7 @@ FUN_ov46_02119f00: ; 0x02119F00
 	mov r0, r5
 	mov r1, r4
 	ldr r2, _02119F84 ; =0x02121528
-	bl _ZN11AudioPlayer12FUN_0202cdd4EiPKc
+	bl _ZN11AudioPlayer14loadSeBankSyncEiPKc
 	ldmfd sp!, {r3, r4, r5, pc}
 _02119F6C: .word ov46_0212148C
 _02119F70: .word ov46_021214A8

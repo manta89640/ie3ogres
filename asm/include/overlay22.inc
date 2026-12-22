@@ -4,7 +4,7 @@
 .public _ZN14CSprButtonCtrl5resetEv
 .public _ZN12CSprAnimCtrl5resetEv
 .public _ZN11AudioPlayer12unloadSeBankEi
-.public _ZN11AudioPlayer12FUN_0202cdd4EiPKc
+.public _ZN11AudioPlayer14loadSeBankSyncEiPKc
 .public MI_CpuFill8
 .public MI_CpuCopy8
 .public unk_0209A0E0
