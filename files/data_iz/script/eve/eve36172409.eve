@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"チ・ヨ・コ・レ・イ・ト！\nちょきで{勝|か}ったから　６{段|だん}すすめるの！\nお{兄|にい}ちゃんも　やってみる？", "", "", ""
+    close_message
+}

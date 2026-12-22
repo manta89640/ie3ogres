@@ -1,0 +1,13 @@
+function 1, 0x2000 {
+    if and(le(100000, G5), lt(G5, 100900)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"うう…　いたいよお～！"
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"こんにちは！\nコトアール{街|がい}へようこそ。", ""
+        show_message @"コトアールは{小|ち}っちゃい{国|くに}だけど\n{自然|しぜん}がいーっぱいの\nすてきなところなんだ！", "", "", ""
+        close_message
+    }
+}

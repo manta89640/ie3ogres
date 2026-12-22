@@ -76,7 +76,7 @@
 .public FUN_ov16_020f9e9c
 .public FUN_ov16_020fa504
 .public unk_02090DA4
-.public unk_0208F6F0
+.public gWorldScale
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public FUN_ov16_020f9e24
 .public _ZN15CNsbResourceMan10getFromDirEiPKchi

@@ -351,7 +351,7 @@ _0211A360:
 	cmp r0, #0
 	beq _0211A3D8
 	mov r1, r11
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r1, r0
 	beq _0211A3D8
 	mov r0, r9
@@ -858,7 +858,7 @@ _0211A9D4:
 	mov r1, r4
 	mov r3, r6
 	mov r2, r2, lsr #0x10
-	bl _ZN14CSprButtonCtrl17createPlaneButtonEttii
+	bl _ZN14CSprButtonCtrl14addPlaneButtonEttii
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
@@ -899,22 +899,22 @@ FUN_ov84_0211aab8: ; 0x0211AAB8
 	mov r2, r6
 	mov r3, r5
 	add r0, r4, #0x3a
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	mov r1, r5
 	mov r2, r5
 	mov r3, r5
 	add r0, r4, #0x3a
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	mov r1, r5
 	mov r2, r6
 	mov r3, r5
 	add r0, r4, #0x3e
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r4, #0x3e
 	mov r2, r6
 	mov r1, r5
 	mov r3, r5
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	add sp, sp, #0x1c
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 	arm_func_end FUN_ov84_0211aab8
@@ -955,7 +955,7 @@ _0211AB88:
 	mov r2, r0, lsr #0x10
 	ldr r0, [r4]
 	mov r1, r11
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	cmp r0, #0
 	strneb r5, [r0, #0x12]
 	add r9, r9, #1
@@ -1195,7 +1195,7 @@ _0211AEE4:
 	ldrh r1, [r0, #0xb0]
 	ldr r0, [r5]
 	mov r2, r8
-	bl FUN_02056a88
+	bl _ZN8C2DGChar12findUnitCharEii
 	mov r1, r0
 	cmp r1, #0
 	addle sp, sp, #8
@@ -1245,7 +1245,7 @@ FUN_ov84_0211af68: ; 0x0211AF68
 	ldr r7, _0211B124 ; =g2DGChar
 	mov r2, #0
 	ldr r0, [r7]
-	bl FUN_02056a88
+	bl _ZN8C2DGChar12findUnitCharEii
 	mov r1, r0
 	cmp r1, #0
 	addle sp, sp, #0x1c
@@ -1288,7 +1288,7 @@ FUN_ov84_0211af68: ; 0x0211AF68
 	add r0, r6, r5, lsl #1
 	ldrh r0, [r0, #0xb0]
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r8, r0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}

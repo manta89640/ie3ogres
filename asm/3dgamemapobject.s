@@ -1293,7 +1293,7 @@ _0205F390:
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0205F3C4: .word unk_02090DA4
-_0205F3C8: .word unk_0208F6F0
+_0205F3C8: .word gWorldScale
 _0205F3CC: .word 0x00001001
 	arm_func_end FUN_0205f2b8
 
@@ -1405,7 +1405,7 @@ _0205F524:
 	ldr r0, [r4]
 	add sp, sp, #0x18
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_0205F564: .word unk_0208F6F0
+_0205F564: .word gWorldScale
 _0205F568: .word 0x00001001
 	arm_func_end FUN_0205f3d0
 
@@ -1756,8 +1756,8 @@ FUN_0205f9c0: ; 0x0205F9C0
 	ldmfd sp!, {r3, r4, pc}
 	arm_func_end FUN_0205f9c0
 
-	arm_func_start FUN_0205fa18
-FUN_0205fa18: ; 0x0205FA18
+	arm_func_start _ZN16C3DGameMapObject14getObjectModelEi
+_ZN16C3DGameMapObject14getObjectModelEi: ; 0x0205FA18
 	stmfd sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, #0
@@ -1770,7 +1770,7 @@ FUN_0205fa18: ; 0x0205FA18
 	mov r0, r4
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
-	arm_func_end FUN_0205fa18
+	arm_func_end _ZN16C3DGameMapObject14getObjectModelEi
 
 	arm_func_start FUN_0205fa48
 FUN_0205fa48: ; 0x0205FA48

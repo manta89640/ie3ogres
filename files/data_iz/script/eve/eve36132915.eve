@@ -1,0 +1,6 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"スタジアムまでの{道|みち}は{遠|とお}い！\nおまえたちも　しっかりと\nそうびをして{行|い}け！", "", "", ""
+    show_message @"…とはいえ　ちょっと\n{着|き}こみすぎたかなあ。", ""
+    close_message
+}

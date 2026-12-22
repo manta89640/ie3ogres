@@ -9,7 +9,7 @@
 .public _ZN11MoviePlayerC1Ev
 .public _ZN14CScreenManagerC2Ev
 .public _ZN19CSceneScriptManagerC1Ev
-.public FUN_0202ffa4
+.public _ZN15CSceneDirectionC1Ev
 .public FUN_020453e0
 .public FUN_0206f0b8
 .public _ZN13CThinkManagerC1Ev
@@ -47,8 +47,8 @@
 .public unk_0209A3E0
 .public ov16_02118988
 .public gPlayLoader
-.public unk_0209007C
-.public FUN_02029d18
+.public _ZTV11CPlayLoader
+.public _ZN11CPlayLoaderD1Ev
 .public unk_02099FFC
 .public gRpgWorld
 .public FUN_02045458
@@ -83,7 +83,6 @@
 .public unk_0208FF74
 .public unk_0209000C
 .public unk_02090034
-.public unk_0209005C
 .public unk_0209010C
 .public unk_020901D0
 .public unk_02090224

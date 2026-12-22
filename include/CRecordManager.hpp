@@ -40,6 +40,7 @@ typedef struct {
 class CRecordManager
 {
 public:
+    void unlockMovie(u8 movieNo) { recordInfo.movie_flag |= 1ULL << (movieNo - 1); }
     CRecordManager();
     ~CRecordManager();
 

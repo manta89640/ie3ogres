@@ -88,3 +88,29 @@ there are many ways to contribute to this project:
 - `src/match/CUtilGameTacticsAndHelper.cpp` (`overlay132`): 44 of 85 functions under `NONMATCHING` (41/85 matched 100% in pure C++).
 
 - `src/match/CUtilGameScriptEvents.cpp` (`overlay132`): 79 of 79 match script event condition/command handlers under `NONMATCHING`. Completes 100% of `overlay132_tail.s` `.text`.
+
+- `src/script/CSceneScriptThreadStage.cpp` (overlay 16), six assembly fallbacks tested with `-DNONMATCHING`.
+  `scriptLoadBallMotion` and `scriptLoadMagicCamera` fold the act-code branch to a conditional load with either an inline if or switch (8 bytes short).
+  `scriptSetEffectMode` is four bytes short with the state switch. `scriptLoadMapObject` saves an extra register and runs four bytes long.
+  `scriptLoadItemMapObject` has the right length but different stack offsets and saved registers with local path buffers.
+  `scriptSetStageDir` matches the length with FX_IDX_TO_DEG but schedules the multiply before the stack stores.
+
+- `CSceneScriptGameEvents.cpp` and `CSceneScriptRosterEvents.cpp` in `src/script` still have five assembly fallbacks.
+  `scriptSetUnitRosterPosition`: register allocation of the four saved field positions differs (`fp` vs stack slot) and 8 bytes shorter;
+  `scriptGetEventUnitTeamNo`: ground flag load is scheduled before the unit save in the original (`r9` kept, `r3/r9` pushed);
+  `scriptAssignVariable`: `r0/r1` swap between the destination pointer and the `complete` constant;
+  `scriptGetJinmyakuLevel`, `scriptGetRestPointValue`: the file path literal is loaded before the `gAllocator.fileIO` test and loop registers swap
+  (likely an inline file-read helper); `getWirelessSeed` is called with `r1 = 0` though other callers pass nothing.
+- `CPlayLoader::update` & `startLoad` (`src/CPlayLoader.cpp`): `update` loops need `#pragma opt_rotateloops off` (entered with `b` to the test); then `this` sits in `r8` (ours `r4`), the 0x1021-0x1023 event compare stays a `cmpne` chain (ours folds to a range check), `delta` is loaded after `abs()` (ours before) and `arePKHsLoaded` gets `r1 = 0`. `startLoad` reloads `gGameData.matchPhase` in every `getMatchPeriod` test and enters both slot loops with `b` to the test. 41 of 43 functions match.
+
+- `src/CFontManager_2.cpp` has three glyph rasterizer fallbacks. With the nested pixel loops and clipping branches
+  compiled under `NONMATCHING`, `drawGlyphTile4bpp` is 4 bytes short, `drawGlyphTile8bpp` is 16 bytes long and
+  `drawGlyphTex4bpp` is 4 bytes long. The 8-bit texture path matches.
+
+- `src/CSprDialog.cpp` has three fallbacks. With loop rotation disabled, `applyButtonGraphic` moves the first argument
+  before the valid flag masks. The C++ ruby and plain-text branches in `renderText` run 8 bytes short and
+  `layout` runs 40 bytes long with the shared frame and button positioning code.
+- `CSceneScriptThread` flow ops `scriptBlockEnd`, `scriptGuard`, `scriptElse`, `scriptWhile`, `scriptFor`, `scriptSwitch`, `scriptBreak`, `scriptContinue`, `scriptCase`, `scriptTimeline`, `scriptAtFrame`, plus `scriptCallExternal`, `scriptPlayMovie` (`src/script/CSceneScriptThreadCommands.cpp`): register allocation / loop shape (guard rotates r4/r5/r6, the loops come out one instruction short); `scriptDebugPrint` matches in C but its string literal must stay in the overlay16 data asm.
+- `CSceneScriptThread::scriptShowMessage` in CSceneScriptMessageText.cpp has the correct 440-byte size. Changing declaration order and decimal parsing loops still assigns the bank cursor to a different register and changes 36 instructions.
+- `CSceneScriptThread::scriptLoadPlayerMotion` in CSceneScriptThreadActors.cpp folds the optional act code into a conditional load, 272 bytes instead of 280. The inline resolver and disabling conditional assignments both produced the shorter form.
+- `CSceneScriptWorldCommands.cpp` retains four assembly fallbacks. For `scriptGetCameraRotationX` and `scriptGetCameraRotationY`, copying the vector emits a block load and `VEC_Set` eliminates the three stack stores. For `scriptEventExists`, indexing the location table with common subexpressions disabled still changes register allocation and loop setup. For `scriptUnlockMovie`, the inline 64-bit flag update matches in size but changing the success variable and store order still leaves a different register allocation.

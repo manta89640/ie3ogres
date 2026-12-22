@@ -1,0 +1,67 @@
+function 1, 0x2000 {
+    if eq(and(G61, 1), 1) {
+        op_3070 "■MAPINIT_BGMENTRY" &
+        set_bgm 0, "M213", 300, 1
+        if lt(G61, 2) {
+            return 0
+        }
+    }
+    if eq(and(G61, 2), 2) {
+        op_3070 "■MAPINIT_MINIMAP" &
+        op_4037 1, "mr15b03_mn", "沖縄市街地", 118, 73, 3.8798828125, 4.06005859375, 1
+        op_40bb 0
+        if lt(G61, 4) {
+            return 0
+        }
+    }
+    if eq(and(G61, 4), 4) {
+        op_3070 "■MAPINIT_ENCTABLE" &
+        if le(11200, G5) {
+            op_4064 15
+            op_4065 1
+        }
+        else 2 {
+            op_4064 0
+            op_4065 0
+        }
+        op_407d 1
+        if lt(G61, 8) {
+            return 0
+        }
+    }
+    if eq(and(G61, 8), 8) {
+        op_3070 "■MAPINIT_CAMERA" &
+        op_40bc 0
+        op_40bf 0
+        op_4094 -38.0
+        op_3063 2, -38.0, camera_rotation_y(), 0.0, 0, 0.0
+        if lt(G61, 16) {
+            return 0
+        }
+    }
+    if eq(and(G61, 16), 16) {
+        op_3070 "■MAPINIT_ADDINFO" &
+        op_303c 11, "mo", 1507, current_map_name()
+        op_303e 11, -10.179931640625, 6.830078125, -9.699951171875
+        op_3040 11, 0.0, 0.0, 0.0
+        op_303c 7, "mo", 1019, current_map_name()
+        op_303e 7, -19.418701171875, 6.739990234375, -6.947998046875
+        op_3040 7, 0.0, 69.76611328125, 0.0
+        op_3042 7, "mo1001", 0, -1
+        op_3099 1, 198, 160
+        op_3099 2, 154, 130
+        op_3099 3, 148, 20
+        op_3099 6, 72, 26
+        if lt(G61, 32) {
+            return 0
+        }
+    }
+    if eq(and(G61, 32), 32) {
+        op_3070 "■MAPINIT_BGMPLAY" &
+        play_bgm 0, 0, 0, 1
+        if lt(G61, 64) {
+            return 0
+        }
+    }
+    op_3070 "■MAPINIT_END" &
+}

@@ -1,0 +1,12 @@
+function 1, 0x2000 {
+    if and(le(0, G5), lt(G5, 20000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"えーっと　わたしの{乗|の}る{便|びん}は\n{何番|なんばん}ゲートだったかしら？", "", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"バインダーって{便利|べんり}よね！\nそれを{見|み}れば　その{人|ひと}とどこで{会|あ}って\n{仲間|なかま}にする{方法|ほうほう}までわかるのよ！", "", "", "", "", "", ""
+        close_message
+    }
+}

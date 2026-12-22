@@ -40,7 +40,7 @@
 .public unk_02091388
 .public _ZN11AudioPlayer5sleepEm
 .public gAudioPlayer
-.public unk_020913A4
+.public gGameRulesPath
 .public unk_020913C0
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN10CAllocator10deallocateEPv
@@ -66,9 +66,9 @@
 .public _Z19IsTeamCpuControlledi
 .public _ZN4Unit12setUniformNoEhi
 .public _ZN4Unit12getRawUnitIdEv
-.public FUN_0204c92c
+.public _ZN11CLogicThink21setUnitRosterPositionEiiii
 .public _Z16IsLocalLinkMatchv
-.public FUN_0204d864
+.public _ZN11CLogicThink18setTeamCaptainByNoEit
 .public gUnitMan
 .public MIi_CpuClearFast
 .public unk_0209140C
@@ -91,7 +91,7 @@
 .public _ZN4Unit14getPositionIdxEi
 .public FUN_0204ee18
 .public _ZN8CUnitMan12getUnitCountEv
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public STD_GetStringLength
 .public STD_CopyString
 .public STD_ConcatenateString
@@ -139,7 +139,7 @@
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _Z17UnitSaveSetItemIdP12st_unit_saveit
 .public gLogicThink
-.public FUN_0204c420
+.public _ZN11CLogicThink20countActiveTeamUnitsEi
 .public _ZN4Unit13isStatusFlag2Ev
 .public unk_0209162C
 .public unk_02091648
@@ -154,8 +154,8 @@
 .public unk_02091664
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
-.public unk_02091684
-.public FUN_02044690
+.public gMatchRecordsPath
+.public _ZN11CPlayLoader10loadScriptEilli
 .public unk_020A0A40
 .public FUN_ov16_020efa04
 .public _Z22UnitSaveSetPositionIdxP12st_unit_savei
@@ -163,8 +163,8 @@
 .public _ZN11CLogicThink21getSpecialMatchRuleIdEv
 .public _ZN11CLogicThink21releaseMatchResourcesEv
 .public _ZN4Unit12getUniformNoEi
-.public FUN_0204ce50
-.public FUN_0204d0b4
+.public _ZN11CLogicThink17rebuildPartyUnitsEv
+.public _ZN11CLogicThink17compactTeamRosterEi
 .public unk_020916A0
 .public unk_020916BC
 .public gSceneParams
@@ -175,9 +175,9 @@
 .public unk_020916F4
 .public unk_02091710
 .public unk_0209172C
-.public _ZN11CLogicThink18loadUnitSearchDataEv
+.public _ZN11CLogicThink19loadScoutSearchDataEv
 .public _Z22CheckMatchSpecialRuleBPvi
-.public _ZN11CLogicThink21releaseUnitSearchDataEv
+.public _ZN11CLogicThink19freeScoutSearchDataEv
 .public gSpecialRuleCtxB
 .public unk_0208C504
 .public _Z18InvalidateFieldPosPv

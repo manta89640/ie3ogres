@@ -1,0 +1,1222 @@
+function 1, 0x2000, 1, 2, 3 {
+    load_sprite L3, "ie0103"
+    op_3087 L3, 50, 100
+    op_3088 L3, L1, L2, 0.0, 0.0, 0.0
+    move_sprite L3, 0, -30, 0, 1
+    show_sprite L3, 1
+    move_sprite L3, 0, 0, 3, 1
+    move_sprite L3, 0, -6, 3, 1
+    move_sprite L3, 0, 6, 3, 1
+    wait 30
+    free_sprite L3
+}
+function 2, 0x2001, 1, 2, 3 {
+    load_sprite L3, "ie0103"
+    op_3087 L3, 50, 100
+    op_3088 L3, L1, L2, 0.0, 0.0, 0.0
+    move_sprite L3, 0, -30, 0, 1
+    play_se 0, 17 &
+    show_sprite L3, 1
+    move_sprite L3, 0, 0, 3, 1
+    move_sprite L3, 0, -6, 3, 1
+    move_sprite L3, 0, 6, 3, 1
+    wait 30
+    free_sprite L3
+}
+function 3, 0x2002, 1, 2, 3, 4 {
+    load_sprite L3, "ie0201"
+    op_3087 L3, 50, 100
+    op_3088 L3, L1, L2, 0.0, 0.0, 0.0
+    move_sprite L3, 0, -24, 0, 1
+    op_306a L3, 0.0, 0.0, 1
+    show_sprite L3, 1
+    if L4 {
+        play_se 0, 17 &
+    }
+    move_sprite L3, 0, -5, 7, 1 &
+    op_306a L3, 0.0, 1.0, 7
+    wait 30
+    op_306a L3, 1.0, 0.0, 1
+    free_sprite L3
+}
+function 4, 0x2003, 1, 2, 3, 4, 5 {
+    load_sprite L3, "ie0202"
+    op_3087 L3, 50, 100
+    op_3088 L3, L1, L2, 0.0, 0.0, 0.0
+    move_sprite L3, 2, -25, 0, 1
+    op_306a L3, 0.0, 0.0, 1
+    show_sprite L3, 1
+    op_306a L3, 0.0, 1.0, 10 &
+    move_sprite L3, 0, -5, 7, 1
+    wait L5
+    move_sprite L3, 0, 5, 7, 1 &
+    op_306a L3, 1.0, 0.0, 10
+    op_306a L3, 1.0, 1.0, 1
+    free_sprite L3
+}
+function 5, 0x2004, 1, 2, 3, 4, 5 {
+    load_sprite L3, "ie0203", 0
+    load_sprite add(L3, 1), "ie0203", 1
+    load_sprite add(L3, 2), "ie0203", 2
+    op_3087 L3, 50, 100
+    op_3087 add(L3, 1), 50, 100
+    op_3087 add(L3, 2), 50, 100
+    op_3088 L3, L1, L2, 0.0, 0.0, 0.0
+    op_3088 add(L3, 1), L1, L2, 0.0, 0.0, 0.0
+    op_3088 add(L3, 2), L1, L2, 0.0, 0.0, 0.0
+    move_sprite L3, 0, -30, 0, 1
+    move_sprite add(L3, 1), 0, -30, 0, 1
+    move_sprite add(L3, 2), 0, -30, 0, 1
+    show_sprite L3, 1
+    wait L5
+    show_sprite L3, 0
+    show_sprite add(L3, 1), 1
+    wait L5
+    show_sprite add(L3, 1), 0
+    show_sprite add(L3, 2), 1
+    wait L5
+    show_sprite add(L3, 2), 0
+    free_sprite L3
+    free_sprite add(L3, 1)
+    free_sprite add(L3, 2)
+}
+function 6, 0x2005, 1, 2, 3, 4, 6 {
+    load_sprite L3, "ie0204"
+    op_3087 L3, 50, 100
+    op_3088 L3, L1, L2, 0.0, 0.0, 0.0
+    move_sprite L3, 0, -30, 0, 1
+    op_306a L3, 0.0, 0.0, 1
+    show_sprite L3, 1
+    op_306a L3, 0.0, 1.0, 10 &
+    if ne(L6, -1) {
+        for &F2, 1, sub(L6, 1), 1 {
+            move_sprite L3, 0, -3, 10, 1
+            move_sprite L3, 0, 3, 10, 1
+        }
+    }
+    else 1 {
+        set &F3, 0
+        while eq(F3, 0) {
+            move_sprite L3, 0, -3, 10, 1
+            move_sprite L3, 0, 3, 10, 1
+        }
+    }
+    move_sprite L3, 0, -3, 10, 1
+    move_sprite L3, 0, 3, 10, 1 &
+    op_306a L3, 1.0, 0.0, 10
+    free_sprite L3
+    op_306a L3, 1.0, 1.0, 1
+}
+function 7, 0x2006, 1, 2, 3, 4, 5, 6 {
+    load_sprite L3, "ie0205", 0
+    load_sprite add(L3, 1), "ie0205", 1
+    op_3087 L3, 50, 100
+    op_3087 add(L3, 1), 50, 100
+    op_3088 L3, L1, L2, 0.0, 0.0, 0.0
+    op_3088 add(L3, 1), L1, L2, 0.0, 0.0, 0.0
+    move_sprite L3, 0, -30, 0, 1
+    move_sprite add(L3, 1), 0, -30, 0, 1
+    if ne(L6, -1) {
+        for &F2, 1, L6, 1 {
+            show_sprite L3, 1
+            wait L5
+            show_sprite L3, 0
+            show_sprite add(L3, 1), 1
+            wait L5
+            show_sprite add(L3, 1), 0
+            show_sprite L3, 1
+        }
+    }
+    else 1 {
+        set &F3, 0
+        while eq(F3, 0) {
+            show_sprite L3, 1
+            wait L5
+            show_sprite L3, 0
+            show_sprite add(L3, 1), 1
+            wait L5
+            show_sprite add(L3, 1), 0
+            show_sprite L3, 1
+        }
+    }
+    free_sprite L3
+    free_sprite add(L3, 1)
+}
+function 8, 0x2007 {
+    op_3070 "■Encount Effect"
+    stop_bgm 0, 0, 500
+    load_se_bank 1, "2D_010"
+    play_se 1, 200
+    load_effect 0, 0, 6
+    set_effect_mode 0, 4
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 3.699951171875
+    timeline 0 {
+        at_frame 0 {
+            play_effect_clip 0, "00", 2
+        }
+        at_frame 28 {
+            fade_out 34, 12
+        }
+    }
+    wait 5
+    op_4037 0
+    wait 5
+    fade_out 0, 10
+    free_effect 0
+}
+function 9, 0x2008 {
+    load_se_bank 1, "2D_010"
+    play_se 1, 200
+    load_effect 0, 0, 6
+    set_effect_mode 0, 4
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 3.699951171875
+    play_effect_clip 0, "00", 2
+    fade_out 33, 2
+    free_effect 0
+}
+function 10, 0x2009, 7 {
+    set &G56, or(G56, 512)
+    op_4055 L7, 0
+    set &G25, L7
+}
+function 11, 0x200A, 8 {
+    op_4055 L8, G6
+}
+function 12, 0x200B, 9 {
+    set &G56, or(G56, 256)
+    load_script_slot 2, L9
+}
+function 13, 0x200C, 10 {
+    timeline 0 {
+        at_frame 0 {
+            op_403b L10
+        }
+        at_frame 0 {
+            op_402f L10
+        }
+        at_frame 0 {
+            op_4084 0, L10
+        }
+    }
+}
+function 14, 0x200D, 11 {
+    timeline 0 {
+        at_frame 0 {
+            op_200c 0
+        }
+        at_frame 0 {
+            op_200b L11
+        }
+    }
+}
+function 15, 0x200E, 12 {
+    set &G56, and(G56, 65023)
+    op_200d L12
+}
+function 16, 0x200F {
+    op_3093 1101, 2000
+}
+function 17, 0x2010 {
+    timeline 0 {
+        at_frame 0 {
+            set &G56, or(G56, 256)
+        }
+        at_frame 0 {
+            op_3070 "■イベント開始"
+        }
+        at_frame 0 {
+            op_40ec 1, 1
+        }
+    }
+}
+function 18, 0x2011 {
+    if le(2, G10) {
+        set &G10, 1
+        set &G9, 0
+        set &G45, 0
+    }
+    set &G8, 0
+}
+function 19, 0x2012 {
+    timeline 0 {
+        at_frame 0 {
+            op_2011
+        }
+        at_frame 0 {
+        }
+        at_frame 0 {
+            op_200c 1
+        }
+        at_frame 0 {
+            op_30fe
+        }
+        at_frame 0 {
+            set &G56, and(G56, 65279)
+        }
+    }
+    op_3070 "■イベント終了_NOFADEIN"
+    load_script_slot 2, G6
+}
+function 20, 0x2013 {
+    timeline 0 {
+        at_frame 0 {
+            op_2011
+        }
+        at_frame 0 {
+        }
+        at_frame 0 {
+            op_200c 1
+        }
+        at_frame 0 {
+            op_30fe
+        }
+        at_frame 0 {
+            set &G56, and(G56, 65279)
+        }
+    }
+    fade_in 2 &
+    fade_in 1 &
+    op_3070 "■イベント終了"
+    load_script_slot 2, G6
+}
+function 21, 0x2014 {
+    op_4055 20, G6
+    op_4055 22, G6
+    op_4055 23, G6
+    op_4055 24, G6
+    op_4055 25, G6
+    op_4055 26, G6
+    op_4055 27, G6
+    op_4055 28, G6
+    op_4055 29, G6
+    op_4055 30, G6
+    op_4055 41, G6
+    op_4055 43, G6
+    op_4055 44, G6
+    op_4055 62, G6
+    op_4055 64, G6
+    op_4055 65, G6
+    op_4055 66, G6
+    op_4055 83, G6
+    op_4055 85, G6
+    op_4055 86, G6
+    op_4055 104, G6
+    op_4055 106, G6
+    op_4055 107, G6
+    op_4055 125, G6
+    op_4055 127, G6
+    op_4055 128, G6
+    op_4055 146, G6
+    op_4055 148, G6
+    op_4055 149, G6
+    op_4055 167, G6
+    op_4055 169, G6
+    op_4055 170, G6
+    op_4055 188, G6
+    op_4055 190, G6
+    op_4055 191, G6
+    op_4055 192, G6
+    op_4055 193, G6
+    op_4055 209, G6
+    op_4055 230, G6
+    op_4055 233, G6
+    op_4055 232, G6
+    op_4055 251, G6
+    op_4055 253, G6
+    op_4055 254, G6
+    op_4055 272, G6
+    op_4055 274, G6
+    op_4055 275, G6
+    op_4055 276, G6
+    op_4055 293, G6
+    op_4055 295, G6
+    op_4055 296, G6
+    op_4055 297, G6
+    op_4055 314, G6
+    op_4055 316, G6
+    op_4055 317, G6
+    op_4055 318, G6
+    op_4055 335, G6
+    op_4055 337, G6
+    op_4055 338, G6
+    op_4055 339, G6
+    op_4055 356, G6
+    op_4055 358, G6
+    op_4055 359, G6
+    op_4055 377, G6
+    op_4055 379, G6
+    op_4055 380, G6
+    op_4055 381, G6
+    op_4055 398, G6
+    op_4055 400, G6
+    op_4055 401, G6
+    op_4055 402, G6
+    op_4055 419, G6
+    op_4055 421, G6
+    op_4055 422, G6
+    op_4055 423, G6
+    op_4055 440, G6
+    op_4055 442, G6
+    op_4055 443, G6
+    op_4055 461, G6
+    op_4055 463, G6
+    op_4055 464, G6
+    op_4055 465, G6
+    op_4055 482, G6
+    op_4055 484, G6
+    op_4055 485, G6
+    op_4055 486, G6
+    op_4055 503, G6
+    op_4055 487, G6
+    op_4055 488, G6
+    op_4055 224, G6
+    op_4055 18, G6
+    op_4055 228, G6
+}
+function 22, 0x2015, 13 {
+    op_2011
+    set &G6, add(31000000, mul(L13, 10000))
+    op_4063 L13
+    set &G20, 0
+    if lt(L13, 12) {
+        set &G37, add(90, mul(L13, 10))
+    }
+    op_4097
+    op_2014
+    set &G31, 0
+    op_40f3 1, 1
+    op_3070 "★次の章へ⇒⇒⇒%d★", G6
+    queue_game_mode 3, G6
+}
+function 23, 0x2016, 14 {
+    set &G8, L14
+    op_3070 "■イベントカウント＝%d", G8
+}
+function 24, 0x2017, 15 {
+    set &G5, L15
+    op_3070 "■ストーリーフラグ＝%d", G5
+}
+function 25, 0x2018, 16, 17 {
+    op_3065 3, 0, L16, L17
+    op_3073 2, 0.0, 0, 0.0
+    op_3064 2, 28.5, 0, 0.0
+    op_3063 2, -38.0, 0.0, 0.0, 0, 0.0
+}
+function 26, 0x2019, 18, 19, 20 {
+    set &G7, L18
+    op_402f 0
+    wait 20
+    if not(eq(L20, 0)) {
+        op_402f 1, "もくてき", L20
+    }
+    else 1 {
+        op_402f 0
+    }
+    if eq(L19, 1) {
+        play_stream 0, "J14.SAD"
+        wait 20
+        op_402f 0
+        wait 20
+        op_402f 1
+        wait 20
+        op_402f 0
+        wait 20
+        op_402f 1
+        wait 20
+        op_402f 0
+        wait 20
+        op_402f 1
+        wait 40
+    }
+    call_external 1, G7, 0x2000
+}
+function 27, 0x201A, 21 {
+    op_4054 L21, L21, G6
+}
+function 28, 0x201B {
+    stop_bgm 0, 0, 1000
+    wait 30
+    set &G56, or(G56, 16)
+    op_307e 1
+    set &G56, and(G56, 65519)
+}
+function 29, 0x201C, 22, 23 {
+    op_3070 "■ケータイ着信"
+    timeline 0 {
+        at_frame 10 {
+            load_se_bank 1, "2D_011"
+            play_se 1, 202
+            wait 150
+        }
+        at_frame 0 {
+            load_sprite 0, "ie0108"
+            op_3087 0, 50, 100
+            op_3088 0, L22, L23, 0.0, 0.0, 0.0
+            move_sprite 0, 0, -30, 0, 1
+            move_sprite 0, 1, 0, 5, 1
+            show_sprite 0, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            wait 30
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            wait 30
+        }
+    }
+}
+function 30, 0x201D, 24, 25 {
+    op_3070 "■ケータイアイコン表示"
+    load_sprite 0, "ie0108"
+    op_3087 0, 50, 100
+    op_3088 0, L24, L25, 0.0, 0.0, 0.0
+    move_sprite 0, 0, -30, 0, 1
+    show_sprite 0, 1
+}
+function 31, 0x201E, 26, 27 {
+    op_3070 "■ケータイ発信"
+    load_se_bank 1, "2D_011"
+    play_se 1, 201
+    wait 100
+    op_201d L26, L27
+    wait 50
+}
+function 32, 0x201F {
+    free_sprite 0
+}
+function 33, 0x2020, 28 {
+    set &G10, 3
+    set &G45, 1
+    set &G26, op_40ca(2)
+    op_4048 op_40ca(2)
+    apply_match_record L28
+    queue_game_mode 2
+    op_3070 "■試合番号＝%d■", L28
+    op_3070 "■ゲームモード＝%d■", G10
+}
+function 34, 0x2021, 29 {
+    op_4091 L29
+    load_sprite 0, "ie0106"
+    set_sprite_pos 0, 256, 41
+    show_sprite 0, 1
+    move_sprite 0, 230, 41, 20
+    play_se 0, 26 &
+    show_sprite 0, 1
+    wait 5
+    show_sprite 0, 0
+    wait 5
+    show_sprite 0, 1
+    wait 5
+    show_sprite 0, 0
+    wait 5
+    show_sprite 0, 1
+    wait 40
+    move_sprite 0, 256, 41, 20
+    free_sprite 0
+}
+function 35, 0x2022, 30 {
+    op_4093 L30
+}
+function 36, 0x2023, 31 {
+    if and(le(21, L31), lt(L31, 42)) {
+        return 1
+    }
+    else 1
+    if and(le(42, L31), lt(L31, 63)) {
+        return 2
+    }
+    else 1
+    if and(le(63, L31), lt(L31, 84)) {
+        return 3
+    }
+    else 1
+    if and(le(84, L31), lt(L31, 105)) {
+        return 4
+    }
+    else 1
+    if and(le(105, L31), lt(L31, 126)) {
+        return 5
+    }
+    else 1
+    if and(le(126, L31), lt(L31, 147)) {
+        return 6
+    }
+    else 1
+    if and(le(147, L31), lt(L31, 168)) {
+        return 7
+    }
+    else 1
+    if and(le(168, L31), lt(L31, 189)) {
+        return 8
+    }
+    else 1
+    if and(le(189, L31), lt(L31, 210)) {
+        return 9
+    }
+    else 1
+    if and(le(231, L31), lt(L31, 252)) {
+        return 11
+    }
+    else 1
+    if and(le(252, L31), lt(L31, 273)) {
+        return 12
+    }
+    else 1
+    if and(le(273, L31), lt(L31, 294)) {
+        return 13
+    }
+    else 1
+    if and(le(294, L31), lt(L31, 315)) {
+        return 14
+    }
+    else 1
+    if and(le(315, L31), lt(L31, 336)) {
+        return 15
+    }
+    else 1
+    if and(le(336, L31), lt(L31, 357)) {
+        return 16
+    }
+    else 1
+    if and(le(357, L31), lt(L31, 378)) {
+        return 17
+    }
+    else 1
+    if and(le(378, L31), lt(L31, 399)) {
+        return 18
+    }
+    else 1
+    if and(le(399, L31), lt(L31, 420)) {
+        return 19
+    }
+    else 1
+    if and(le(420, L31), lt(L31, 441)) {
+        return 20
+    }
+    else 1
+    if and(le(441, L31), lt(L31, 462)) {
+        return 21
+    }
+    else 1
+    if and(le(462, L31), lt(L31, 483)) {
+        return 22
+    }
+    else 1
+    if and(le(483, L31), lt(L31, 504)) {
+        return 23
+    }
+    else 1
+    if and(le(0, L31), lt(L31, 17)) {
+        return L31
+    }
+    else 1
+    if and(le(210, L31), lt(L31, 228)) {
+        set &L31, sub(L31, 200)
+        return L31
+    }
+    else 1 {
+        op_3070 "■sCmd_Get_PLACENO = %d", L31
+        return 0
+    }
+}
+function 37, 0x2024, 32 {
+    set &G13, L32
+    set &L32, op_2023(L32)
+    if ne(L32, 0) {
+        set &G25, L32
+    }
+    set &G56, and(G56, 65503)
+}
+function 38, 0x2025, 33, 34, 5 {
+    load_sprite 0, L34
+    sprite_fullscreen 0
+    show_sprite 0, 1
+    op_306a 0, 1.0, 1.0, 1
+    fade_in 1
+    wait L5, 16385
+    fade_out 1
+    free_sprite 0
+}
+function 39, 0x2026, 33, 34, 35 {
+    load_sprite L35, L34
+    sprite_fullscreen L35
+    show_sprite L35, 1
+    op_306a L35, 1.0, 1.0, 1
+    fade_in 1
+}
+function 40, 0x2027, 33, 35 {
+    fade_out 1
+    free_sprite 0
+}
+function 41, 0x2028, 33, 34, 35, 36, 37, 5, 38 {
+    load_sprite L35, L34, L38
+    set_sprite_pos L35, L36, L37
+    show_sprite L35, 1
+    op_306a L35, 0.0, 1.0, 30
+    wait L5, 16385
+    op_306a L35, 1.0, 0.0, 30
+    free_sprite L35
+}
+function 42, 0x2029, 33, 34, 35, 36, 37, 5 {
+    op_2028 L33, L34, L35, L36, L37, L5, 0
+}
+function 43, 0x202A, 33, 34, 35, 36, 37 {
+    load_sprite L35, L34
+    set_sprite_pos L35, L36, L37
+    show_sprite L35, 1
+    op_306a L35, 0.0, 1.0, 30
+}
+function 44, 0x202B, 33, 35 {
+    op_306a L35, 1.0, 0.0, 30
+    free_sprite L35
+}
+function 45, 0x202C, 33, 34, 35, 36, 37, 5 {
+    load_sprite L35, L34
+    set_sprite_pos L35, sub(L36, 256), L37
+    show_sprite L35, 1
+    move_sprite L35, L36, L37, L5 &33
+}
+function 46, 0x202D, 33, 35, 36, 37, 5 {
+    move_sprite L35, add(L36, 256), L37, L5
+    free_sprite L35
+}
+function 47, 0x202E, 39 {
+    fade_in 1 &
+    load_se_bank 1, "2D_014"
+    load_sprite 0, L39, 0, 25000
+    set_sprite_pos 0, -256, 0
+    show_sprite 0, 1
+    play_se 1, 215 &
+    move_sprite 0, 0, 0, 16
+    wait -1, 16385
+    play_se 0, 1
+    move_sprite 0, 256, 0, 6
+    free_sprite 0
+}
+function 48, 0x202F, 40 {
+    fade_in 1 &
+    load_sprite 0, L40, 0, 25000
+    set_sprite_pos 0, -256, 0
+    show_sprite 0, 1
+    move_sprite 0, 0, 0, 16
+    wait -1, 16385
+    play_se 0, 1
+    move_sprite 0, 256, 0, 6
+    free_sprite 0
+}
+function 49, 0x2030, 41, 42 {
+    set &F4, add(35040000, op_40d9(L42))
+    if not(event_exists(F4)) {
+        set &F4, 35040000
+        op_3070 "■■■■■マップ情報がありません■■■■■"
+    }
+    set &G61, L41
+    op_3070 "■MapSetting : %8d InitMode : 0x%04x MapName : %s", F4, G61, L42
+    call_external 1, F4, 0x2000
+    set &G61, 65535
+}
+function 50, 0x2031, 43, 44 {
+    set &G56, or(G56, 128)
+    op_3070 "■MapSetting_EX" &
+    op_2030 L43, L44
+}
+function 51, 0x2032 {
+    set &F4, add(35020000, op_40d9(current_map_name()))
+    op_3070 "■NPCSet : %8d", F4
+    call_external 1, F4, 0x2000
+}
+function 52, 0x1023
+guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
+    op_2010
+    fade_out 1, 15
+    op_3059 op_4045(0), 0
+    op_3059 op_4045(1), 0
+    op_3059 op_4045(2), 0
+    op_3059 op_4045(3), 0
+    op_3059 op_4045(4), 0
+    op_3068 op_4045(0), 0, 0
+    op_3068 op_4045(1), 0, 0
+    op_3068 op_4045(2), 0, 0
+    op_3068 op_4045(3), 0, 0
+    op_3068 op_4045(4), 0, 0
+    op_200f
+    op_3058 1, 1
+    op_3058 10, 1
+    op_3058 15, 1
+    op_3058 1831, 1, 37
+    op_3058 1847, 1, 38
+    op_3058 1848, 1, 37
+    op_3058 1849, 1, 37
+    op_305a 1, 1, -7.5, 0.239990234375, -24.5
+    op_305a 10, 1, -6.800048828125, 0.239990234375, -23.199951171875
+    op_305a 15, 1, -5.0, 0.239990234375, -24.10009765625
+    op_305a 1831, 1, -13.0, 0.239990234375, -24.5
+    op_305a 1847, 1, -14.5, 0.239990234375, -24.5
+    op_305a 1848, 1, -14.0, 0.239990234375, -23.199951171875
+    op_305a 1849, 1, -14.0, 0.239990234375, -25.800048828125
+    op_305c 1, 1, 180.0
+    op_305c 10, 1, 180.0
+    op_305c 15, 1, 180.0
+    op_305c 1831, 1, 0.0
+    op_305c 1847, 1, 0.0
+    op_305c 1848, 1, 0.0
+    op_305c 1849, 1, 0.0
+    op_3068 1831, 1, 0
+    op_3068 1847, 1, 0
+    op_3068 1848, 1, 0
+    op_3068 1849, 1, 0
+    load_se_bank 1, "2D_414"
+    op_2018 1, 1
+    op_3062 3, -7.0, 0.239990234375, -24.0, 0, 0.0
+    op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
+    timeline 0 {
+        at_frame 0 {
+            fade_in 1, 15
+        }
+        at_frame 0 {
+            op_3062 3, -9.5, 0.239990234375, -24.0, 1, 90.0
+        }
+        at_frame 0 {
+            op_3066 1, 1, -10.5, 0.239990234375, -24.5, 0.02099609375
+        }
+        at_frame 0 {
+            op_3066 10, 1, -10.10009765625, 0.239990234375, -23.199951171875, 0.02099609375
+        }
+        at_frame 0 {
+            op_3066 15, 1, -8.449951171875, 0.239990234375, -24.10009765625, 0.02099609375
+        }
+        at_frame 100 {
+            stop_bgm 0, 0, 2000
+        }
+        at_frame 100 {
+            open_message_window 5, 2, 0, 0, 0, 0
+            show_message @"フフフ…。"
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_3066 1831, 1, -12.0, 0.239990234375, -24.5, 0.02099609375
+        }
+        at_frame 0 {
+            play_se 1, 11
+        }
+        at_frame 0 {
+            op_3068 1831, 1, 1, 4
+        }
+        at_frame 3 {
+            op_3068 1831, 1, 0, 4
+        }
+        at_frame 6 {
+            op_3068 1831, 1, 1, 4
+        }
+        at_frame 9 {
+            op_3068 1831, 1, 0, 4
+        }
+        at_frame 12 {
+            op_3068 1831, 1, 1, 4
+        }
+        at_frame 15 {
+            op_3068 1831, 1, 0, 4
+        }
+        at_frame 18 {
+            op_3068 1831, 1, 1, 4
+        }
+        at_frame 7 {
+            op_3066 1847, 1, -13.5, 0.239990234375, -24.5, 0.02099609375
+        }
+        at_frame 7 {
+            play_se 1, 11
+        }
+        at_frame 7 {
+            op_3068 1847, 1, 1, 4
+        }
+        at_frame 10 {
+            op_3068 1847, 1, 0, 4
+        }
+        at_frame 13 {
+            op_3068 1847, 1, 1, 4
+        }
+        at_frame 16 {
+            op_3068 1847, 1, 0, 4
+        }
+        at_frame 19 {
+            op_3068 1847, 1, 1, 4
+        }
+        at_frame 22 {
+            op_3068 1847, 1, 0, 4
+        }
+        at_frame 25 {
+            op_3068 1847, 1, 1, 4
+        }
+        at_frame 14 {
+            op_3066 1848, 1, -13.0, 0.239990234375, -23.199951171875, 0.02099609375
+        }
+        at_frame 14 {
+            play_se 1, 11
+        }
+        at_frame 14 {
+            op_3068 1848, 1, 1, 4
+        }
+        at_frame 17 {
+            op_3068 1848, 1, 0, 4
+        }
+        at_frame 20 {
+            op_3068 1848, 1, 1, 4
+        }
+        at_frame 23 {
+            op_3068 1848, 1, 0, 4
+        }
+        at_frame 26 {
+            op_3068 1848, 1, 1, 4
+        }
+        at_frame 29 {
+            op_3068 1848, 1, 0, 4
+        }
+        at_frame 32 {
+            op_3068 1848, 1, 1, 4
+        }
+        at_frame 21 {
+            op_3066 1849, 1, -13.0, 0.239990234375, -25.800048828125, 0.02099609375
+        }
+        at_frame 21 {
+            play_se 1, 11
+        }
+        at_frame 21 {
+            op_3068 1849, 1, 1, 4
+        }
+        at_frame 24 {
+            op_3068 1849, 1, 0, 4
+        }
+        at_frame 27 {
+            op_3068 1849, 1, 1, 4
+        }
+        at_frame 30 {
+            op_3068 1849, 1, 0, 4
+        }
+        at_frame 33 {
+            op_3068 1849, 1, 1, 4
+        }
+        at_frame 36 {
+            op_3068 1849, 1, 0, 4
+        }
+        at_frame 39 {
+            op_3068 1849, 1, 1, 4
+        }
+        at_frame 0 {
+            op_3062 3, -11.0, 0.239990234375, -24.0, 1, 30.0
+        }
+        at_frame 40 {
+            op_2001 1, 1, 0
+        }
+        at_frame 40 {
+            op_2000 10, 1, 1
+        }
+        at_frame 40 {
+            op_2000 15, 1, 2
+        }
+        at_frame 40 {
+            op_3067 1, 1, 0.199951171875, 20, 0.10009765625
+        }
+        at_frame 40 {
+            op_3067 10, 1, 0.199951171875, 20, 0.10009765625
+        }
+        at_frame 40 {
+            op_3067 15, 1, 0.199951171875, 20, 0.10009765625
+        }
+    }
+    op_305f 1831, 1, 50002, 1
+    wait 60
+    op_305f 1831, 1, 50000, 1
+    op_305d 1831, 1, 720.0, 30, 1
+    timeline 0 {
+        at_frame 0 {
+            op_305f 1831, 1, 50001, 1
+            wait 20
+            op_305f 1831, 1, 50000, 1
+        }
+        at_frame 0 {
+            op_305f 1847, 1, 50001, 1
+            wait 20
+            op_305f 1847, 1, 50000, 1
+        }
+        at_frame 0 {
+            op_305f 1848, 1, 50001, 1
+            wait 20
+            op_305f 1848, 1, 50000, 1
+        }
+        at_frame 0 {
+            op_305f 1849, 1, 50001, 1
+            wait 20
+            op_305f 1849, 1, 50000, 1
+        }
+        at_frame 0 {
+            op_2007
+        }
+    }
+    op_3058 1831, 1
+    op_3058 1847, 1
+    op_3058 1848, 1
+    op_3058 1849, 1
+    op_3059 1, 1
+    op_3059 10, 1
+    op_3059 15, 1
+    op_3059 1831, 1
+    op_3059 1847, 1
+    op_3059 1848, 1
+    op_3059 1849, 1
+    op_4058 4
+    op_2016 10
+    op_2020 41
+}
+function 53, 0x1023
+guard and(G57, 1), eq(G10, 1) {
+    op_2010
+    op_306f 1831, 1, op_4045(0), 0 &
+    open_unit_message 1, 1831, 0, 2, 37
+    open_message_with_speakers "アフロ？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    show_message @"フフフ…。"
+    close_message
+    op_2007
+    op_3059 1831, 1
+    op_4058 4
+    op_2016 10
+    op_2020 41
+}
+function 54, 0x1013
+guard eq(G8, 10), eq(G9, 1) {
+    op_2030 65503, current_map_name()
+    op_3059 op_4045(0), 0
+    op_3059 op_4045(1), 0
+    op_3059 op_4045(2), 0
+    op_3059 op_4045(3), 0
+    op_3059 op_4045(4), 0
+    op_3068 op_4045(0), 0, 0
+    op_3068 op_4045(1), 0, 0
+    op_3068 op_4045(2), 0, 0
+    op_3068 op_4045(3), 0, 0
+    op_3068 op_4045(4), 0, 0
+    op_200f
+    op_3058 1, 1
+    op_3058 10, 1
+    op_3058 15, 1
+    op_3058 1831, 1, 37
+    op_3058 1847, 1, 38
+    op_3058 1848, 1, 37
+    op_3058 1849, 1, 37
+    op_305a 1, 1, -10.5, 0.239990234375, -24.5
+    op_305a 10, 1, -10.10009765625, 0.239990234375, -23.199951171875
+    op_305a 15, 1, -8.449951171875, 0.239990234375, -24.10009765625
+    op_305a 1831, 1, -12.5, 0.239990234375, -24.5
+    op_305a 1847, 1, -14.0, 0.239990234375, -24.5
+    op_305a 1848, 1, -13.5, 0.239990234375, -23.199951171875
+    op_305a 1849, 1, -13.5, 0.239990234375, -25.800048828125
+    op_305c 1, 1, 180.0
+    op_305c 10, 1, 180.0
+    op_305c 15, 1, 180.0
+    op_305c 1831, 1, 0.0
+    op_305c 1847, 1, 0.0
+    op_305c 1848, 1, 0.0
+    op_305c 1849, 1, 0.0
+    load_se_bank 1, "2D_414"
+    op_2018 1, 1
+    op_3062 3, -11.0, 0.239990234375, -24.0, 0, 0.0
+    op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
+    fade_in 0, 15
+    open_unit_message 1, 1831, 0, 2, 37
+    open_message_with_speakers "アフロ？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    show_message @"フフフ…。"
+    close_message
+    op_305f 1831, 1, 50002, 1
+    wait 60
+    op_305f 1831, 1, 50000, 1
+    op_305d 1831, 1, 720.0, 30, 1
+    timeline 0 {
+        at_frame 0 {
+            play_se 1, 11
+        }
+        at_frame 0 {
+            op_3068 1831, 1, 0, 4
+        }
+        at_frame 3 {
+            op_3068 1831, 1, 1, 4
+        }
+        at_frame 6 {
+            op_3068 1831, 1, 0, 4
+        }
+        at_frame 9 {
+            op_3068 1831, 1, 1, 4
+        }
+        at_frame 12 {
+            op_3068 1831, 1, 0, 4
+        }
+        at_frame 15 {
+            op_3068 1831, 1, 1, 4
+        }
+        at_frame 18 {
+            op_3068 1831, 1, 0, 4
+        }
+        at_frame 7 {
+            play_se 1, 11
+        }
+        at_frame 7 {
+            op_3068 1847, 1, 0, 4
+        }
+        at_frame 10 {
+            op_3068 1847, 1, 1, 4
+        }
+        at_frame 13 {
+            op_3068 1847, 1, 0, 4
+        }
+        at_frame 16 {
+            op_3068 1847, 1, 1, 4
+        }
+        at_frame 19 {
+            op_3068 1847, 1, 0, 4
+        }
+        at_frame 22 {
+            op_3068 1847, 1, 1, 4
+        }
+        at_frame 25 {
+            op_3068 1847, 1, 0, 4
+        }
+        at_frame 14 {
+            play_se 1, 11
+        }
+        at_frame 14 {
+            op_3068 1848, 1, 0, 4
+        }
+        at_frame 17 {
+            op_3068 1848, 1, 1, 4
+        }
+        at_frame 20 {
+            op_3068 1848, 1, 0, 4
+        }
+        at_frame 23 {
+            op_3068 1848, 1, 1, 4
+        }
+        at_frame 26 {
+            op_3068 1848, 1, 0, 4
+        }
+        at_frame 29 {
+            op_3068 1848, 1, 1, 4
+        }
+        at_frame 32 {
+            op_3068 1848, 1, 0, 4
+        }
+        at_frame 21 {
+            play_se 1, 11
+        }
+        at_frame 21 {
+            op_3068 1849, 1, 0, 4
+        }
+        at_frame 24 {
+            op_3068 1849, 1, 1, 4
+        }
+        at_frame 27 {
+            op_3068 1849, 1, 0, 4
+        }
+        at_frame 30 {
+            op_3068 1849, 1, 1, 4
+        }
+        at_frame 33 {
+            op_3068 1849, 1, 0, 4
+        }
+        at_frame 36 {
+            op_3068 1849, 1, 1, 4
+        }
+        at_frame 39 {
+            op_3068 1849, 1, 0, 4
+        }
+    }
+    wait 60
+    op_3062 3, -9.5, 0.239990234375, -24.0, 1, 45.0
+    timeline 0 {
+        at_frame 0 {
+            call_2003 15, 1, 0, 1, 45
+        }
+        at_frame 40 {
+            open_unit_message 1, 15, 5, 2
+            show_message @"{今度|こんど}は{世宇子|ぜうす}{中|ちゅう}？\nどうなっているの…。", "", "", ""
+            close_message
+        }
+    }
+    fade_out 1, 15
+    op_3058 1831, 1
+    op_3058 1847, 1
+    op_3058 1848, 1
+    op_3058 1849, 1
+    op_3059 1, 1
+    op_3059 10, 1
+    op_3059 15, 1
+    op_3059 1831, 1
+    op_3059 1847, 1
+    op_3059 1848, 1
+    op_3059 1849, 1
+    set &G57, and(G57, 65534)
+    op_3058 op_4045(0), 0
+    op_305a op_4045(0), 0, -7.0, 0.239990234375, -24.5
+    op_305c op_4045(0), 0, 180.0
+    op_3058 op_4045(1), 0
+    op_305a op_4045(1), 0, -6.0, 0.239990234375, -25.5
+    op_305c op_4045(1), 0, 180.0
+    op_3058 op_4045(2), 0
+    op_305a op_4045(2), 0, -6.0, 0.239990234375, -24.5
+    op_305c op_4045(2), 0, 180.0
+    op_3058 op_4045(3), 0
+    op_305a op_4045(3), 0, -6.0, 0.239990234375, -23.5
+    op_305c op_4045(3), 0, 180.0
+    op_3058 1812, 0
+    op_305a 1812, 0, -5.0, 0.239990234375, -24.5
+    op_305c 1812, 0, 180.0
+    op_2017 100600
+    op_2032
+    op_2018 op_4045(0), 0
+    fade_in 1
+    play_bgm 0, 0
+    op_2013
+}
+function 55, 0x1013
+guard eq(G8, 10), ne(G9, 1) {
+    op_2030 65535, current_map_name()
+    op_3058 op_4045(0), 0
+    op_305a op_4045(0), 0, -7.0, 0.239990234375, -24.5
+    op_305c op_4045(0), 0, 180.0
+    op_3058 op_4045(1), 0
+    op_305a op_4045(1), 0, -6.0, 0.239990234375, -25.5
+    op_305c op_4045(1), 0, 180.0
+    op_3058 op_4045(2), 0
+    op_305a op_4045(2), 0, -6.0, 0.239990234375, -24.5
+    op_305c op_4045(2), 0, 180.0
+    op_3058 op_4045(3), 0
+    op_305a op_4045(3), 0, -6.0, 0.239990234375, -23.5
+    op_305c op_4045(3), 0, 180.0
+    op_3058 1812, 0
+    op_305a 1812, 0, -5.0, 0.239990234375, -24.5
+    op_305c 1812, 0, 180.0
+    op_3058 1831, 1, 37
+    op_305a 1831, 1, -8.5, 0.239990234375, -24.5
+    op_305c 1831, 1, 0.0
+    op_2032
+    op_2018 op_4045(0), 0
+    fade_in 1, 15
+    set &G57, or(G57, 1)
+    op_2013
+}

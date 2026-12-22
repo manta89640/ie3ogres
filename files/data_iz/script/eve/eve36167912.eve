@@ -1,0 +1,6 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"アルゼンチン{代表|だいひょう}ジ・エンパイアは\nまるで　ケモノみたいな\nすばやい{動|うご}きをするのよ。", "", ""
+    show_message @"ヤマネコスタジアムだなんて\nぴったりなネーミングを\nするわよね。"
+    close_message
+}

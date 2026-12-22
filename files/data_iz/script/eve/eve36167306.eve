@@ -1,0 +1,12 @@
+function 1, 0x2000 {
+    if and(le(50300, G5), lt(G5, 50350)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"えっ　ドロボウ？\nそんなのがいるだなんて\n{気|き}をつけなくっちゃ！", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ここは　セントラルパーク。\n{色|いろ}んな{国|くに}のサッカーファンが\n{集|あつ}まるスポットなのよ。", "", "", ""
+        close_message
+    }
+}

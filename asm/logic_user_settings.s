@@ -246,8 +246,8 @@ _02074A24: .word unk_020B9DD4
 _02074A28: .word unk_020B9DD8
 	arm_func_end _ZN11CLogicThink23copyLogicRecordToBufferEPvm
 
-	arm_func_start FUN_02074a2c
-FUN_02074a2c: ; 0x02074A2C
+	arm_func_start _ZN11CLogicThink15markCommandSeenEi
+_ZN11CLogicThink15markCommandSeenEi: ; 0x02074A2C
 	cmp r1, #0x1e0
 	bxgt lr
 	cmp r1, #0
@@ -264,7 +264,7 @@ FUN_02074a2c: ; 0x02074A2C
 	strb r0, [r3, r1, asr #3]
 	bx lr
 _02074A68: .word unk_020A1612
-	arm_func_end FUN_02074a2c
+	arm_func_end _ZN11CLogicThink15markCommandSeenEi
 
 	.rodata
 	.global gShootChainPath
@@ -309,8 +309,8 @@ unk_0209136C:
 unk_02091388:
 	.asciz "/data_iz/logic/fieldinf.dat"
 	.balign 4, 0
-	.global unk_020913A4
-unk_020913A4:
+	.global gGameRulesPath
+gGameRulesPath:
 	.asciz "/data_iz/logic/gamerule.dat"
 	.balign 4, 0
 	.global unk_020913C0
@@ -425,8 +425,8 @@ unk_02091648:
 unk_02091664:
 	.asciz "/data_iz/logic/teamtpmax.dat"
 	.balign 4, 0
-	.global unk_02091684
-unk_02091684:
+	.global gMatchRecordsPath
+gMatchRecordsPath:
 	.asciz "/data_iz/logic/games.dat"
 	.balign 4, 0
 	.global unk_020916A0

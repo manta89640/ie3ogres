@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"{日本|にっぽん}には{無|な}いような\nフルーツがたくさんあるの。\n{見|み}ているだけで　{面白|おもしろ}いわ。", "", "", "", ""
+    close_message
+}

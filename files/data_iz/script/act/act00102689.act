@@ -44,7 +44,7 @@ function 1, 4097 {
     nameplate_create 0, L1, L3
     nameplate_show 1
     setup_end &
-    set &L2, sub(op_4005("03_cm_1"), 10)
+    set &L2, sub(camera_sequence_frames("03_cm_1"), 10)
     fade_in 1 &
     play_se 2, 5 &
     timeline 0 {
@@ -66,7 +66,7 @@ function 1, 4097 {
             play_effect_clip 1, "01_ef", 2 &
             play_effect_clip 2, "01_ef", 2 &
             op_3048 "01_cm" &
-            op_3083 L1, 0, 0 &
+            set_player_shadow L1, 0, 0 &
         }
         at_frame 56 {
             move_sprite 1, 48, 157, 10

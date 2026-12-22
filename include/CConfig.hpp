@@ -9,7 +9,7 @@
 typedef struct {
     fx32 defaultScaleChar;
     fx32 defaultScaleEffect;
-    fx32 unkDefaultScale;
+    fx32 defaultScaleMap;
     fx32 defaultScaleMapObject;
     fx32 defaultScaleCamera;
     fx32 scaleChar;
@@ -21,8 +21,8 @@ typedef struct {
     fx32 defaultFieldHeight;
     fx32 defaultFieldMarginW;
     fx32 defaultFieldMarginH;
-} UnkStruct_0208F6F0;
-extern UnkStruct_0208F6F0 unk_0208F6F0;
+} SWorldScale;
+extern SWorldScale gWorldScale;
 
 typedef struct {
     u8 izType; // 0: Ogre, 1: Bomber (or Spark idk)

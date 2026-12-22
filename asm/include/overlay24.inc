@@ -27,14 +27,14 @@
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public gAllocator
 .public _ZN14CSprButtonCtrl10findButtonEt
-.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_0210e69c
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public FUN_ov16_0210fc74
-.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 .public _Z21ResetMainGraphicsModev
 .public GX_SetGraphicsMode
 .public _ZN14CSprButtonCtrl5resetEv
@@ -45,7 +45,7 @@
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public FUN_ov16_0210eb78
 .public _ZN11AudioPlayer13playBgmByNameEiPcl
-.public _ZN11AudioPlayer12FUN_0202c44cEil
+.public _ZN11AudioPlayer7stopBgmEil
 .public gDeltaTime
 .public gAudioPlayer
 .public _ZN10C3DSprFile8isInVramEi
@@ -60,9 +60,9 @@
 .public _ZN10CAllocator10deallocateEPv
 .public gUnitMan
 .public _ZN5Movie6UpdateEv
-.public _ZN14CSprButtonCtrl14activateButtonEt
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN11AudioPlayer10playEffectEi
-.public _ZN11MoviePlayer12FUN_0202e958Ev
+.public _ZN11MoviePlayer11requestStopEv
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gMoviePlayer
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai

@@ -3,7 +3,7 @@
 .public _ZN12C3DPlaneCtrl6createEib
 .public FUN_ov16_021169b0
 .public unk_0208FCB8
-.public unk_0209A200
+.public gSceneArchives
 .public g3DPlaneCtrl
 .public g3DSpriteCtrl
 .public FUN_ov131_0214bd84
@@ -32,9 +32,9 @@
 .public unk_0208FCF8
 .public gPlayLoader
 .public _ZN8Graphics17IsAnyScreenFadingEv
-.public FUN_0204457c
+.public _ZN11CPlayLoader10clearQueueEv
 .public unk_020B581C
-.public _ZN11CPlayLoader8stepLoadEi
+.public _ZN11CPlayLoader10setEnabledEi
 .public _ZN14CScreenManager16getNextSceneMainEv
 .public _ZN9CUtilGame14isEventPlayingEv
 .public _ZN8Graphics15BlackOutScreensEv
@@ -145,7 +145,7 @@
 .public unk_0208FDDC
 .public unk_0208FDE4
 .public unk_0208FDEC
-.public FUN_0205e1e8
+.public _ZN10C3DGameMap14findNodeByNameEPKc
 .public FUN_0205d734
 .public FUN_0205d9a4
 .public FUN_0205dbdc
@@ -169,7 +169,7 @@
 .public FUN_0205e254
 .public FUN_0205de18
 .public FUN_0205cc5c
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit12getRawUnitIdEv
 .public FUN_0205a828
 .public g3DGameChar
@@ -294,7 +294,7 @@
 .public _ZN6Random5RandBEm
 .public _ZN13EncountRecord17matchesResultSideEi
 .public _ZN9CUtilGame21getActiveTacticsStateEv
-.public FUN_020724e8
+.public _ZN11CLogicThink12getTeamMaxTpEi
 .public _Z18GetOpponentTeamIdxv
 .public _ZN4Unit12getCurrentTpEv
 .public _ZN4Unit8getMaxTpEv
@@ -310,7 +310,7 @@
 .public unk_0208FECC
 .public unk_0208FEE4
 .public _ZN11CLogicThink14getCommandInfoEi
-.public FUN_0207224c
+.public _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 .public _ZN9CUtilGame27getCurrentCommandEventStateEv
 .public _ZN11CLogicThink21getCommandGrowthGradeEP12SCommandInfoh
 .public _ZN12C3DPlaneCtrl13getAnchorPctXEii

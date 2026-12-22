@@ -1,0 +1,4 @@
+function 1, 0x2000 {
+    open_unit_message 1, 0, 0, 1, 0, 4
+    show_message @"どうやら　{入|はい}れないようだ…。", ""
+}

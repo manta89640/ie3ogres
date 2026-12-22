@@ -17,7 +17,7 @@
 .public FUN_ov16_020f5450
 .public gGameData
 .public _ZN11CLogicThink11getTeamInfoEi
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public FUN_02056ed4
 .public FUN_02056af0
@@ -56,11 +56,11 @@
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
 .public _ZN12C3DPlaneCtrl6setPosEiss
-.public _ZN14CSprButtonCtrl17createPlaneButtonEttii
+.public _ZN14CSprButtonCtrl14addPlaneButtonEttii
 .public gSprButtonCtrl
-.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
-.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public _ZN12C3DPlaneCtrl15setPosAnchorAllEihh
 .public _Z19IsWirelessMatchModev
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
@@ -69,7 +69,7 @@
 .public gSprAnimCtrl
 .public FUN_ov16_0210ec34
 .public FUN_ov16_0210ef88
-.public FUN_02056a88
+.public _ZN8C2DGChar12findUnitCharEii
 .public FUN_020571e0
 .public FUN_ov16_0211702c
 .public FUN_ov16_02117598

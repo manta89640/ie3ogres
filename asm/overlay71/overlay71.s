@@ -773,7 +773,7 @@ _0211A9D4:
 	str r3, [sp, #0xc]
 	ldr r0, [r0]
 	mov r2, r1
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211AA18: .word g3DPlaneCtrl

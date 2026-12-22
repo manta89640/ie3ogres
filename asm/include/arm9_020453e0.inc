@@ -1,6 +1,6 @@
 .public MI_CpuFill8
 .public _ZN7CConfig8getParamEPKc
-.public _ZN11AudioPlayer12FUN_0202bfb8EiPcl
+.public _ZN11AudioPlayer13setPendingBgmEiPcl
 .public gConfig
 .public unk_02090124
 .public gAudioPlayer

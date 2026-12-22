@@ -1,0 +1,24 @@
+function 1, 0x2000 {
+    if ne(G11, 0) {
+        stop_bgm 0, 0, 500
+        load_se_bank 1, "2D_010"
+        play_se 1, 200 &
+        fade_out 33
+        wait 10
+        fade_in 33, 17
+        wait 20
+        set_text_speed 4
+        open_message_window 2, 2, 0, 0, 0, 0
+        show_message @"おや…？\nどこかの{対戦|たいせん}ルートに\n{変化|へんか}があったみたいだ！", "", ""
+        close_message
+        resume_bgm 0, 0, 500
+        op_40a5 51, 1
+        set &G62, or(G62, 256)
+    }
+    else 1 {
+        set_text_speed 4
+        open_message_window 2, 2, 0, 0, 0, 0
+        show_message @"{今|いま}は　{何|なに}も{起|お}きないようだ。\n{使|つか}い{方|かた}がわかってから\nもう{一度|いちど}　{使|つか}ってみよう！", "", "", "", "", "", "", ""
+        close_message
+    }
+}

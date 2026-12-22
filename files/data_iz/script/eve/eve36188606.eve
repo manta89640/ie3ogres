@@ -1,0 +1,12 @@
+function 1, 0x2000 {
+    if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"いいか！　{向|む}こうにある\n{黄色|きいろ}いスイッチにさわるんじゃないぞ！\nわかったな！", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"いいか！\n{向|む}こうにある{黄色|きいろ}いスイッチに…。\nまあ　さわってもいいよ。", "", ""
+        close_message
+    }
+}

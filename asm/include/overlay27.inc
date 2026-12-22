@@ -23,8 +23,8 @@
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public FUN_ov16_0210fc74
 .public _ZN14CSprButtonCtrl10findButtonEt
-.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
-.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_0210e69c
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
@@ -39,7 +39,7 @@
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN14CSprButtonCtrl12getFocusedIdEv
-.public _ZN14CSprButtonCtrl14activateButtonEt
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN7Archive11TryFinalizeEP9SFileDatai

@@ -259,7 +259,7 @@ FUN_ov52_0211a214: ; 0x0211A214
 	bl _ZN12C3DPlaneCtrl7acquireEv
 	ldr r4, _0211A494 ; =gLogicThink
 	mov r0, r4
-	bl _ZN11CLogicThink18loadUnitSearchDataEv
+	bl _ZN11CLogicThink19loadScoutSearchDataEv
 	mov r0, r4
 	bl FUN_02071fac
 	add r0, r6, #0x28c
@@ -523,7 +523,7 @@ _0211A60C:
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldr r4, _0211A65C ; =gLogicThink
 	mov r0, r4
-	bl _ZN11CLogicThink21releaseUnitSearchDataEv
+	bl _ZN11CLogicThink19freeScoutSearchDataEv
 	mov r0, r4
 	bl FUN_02072020
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -1057,7 +1057,7 @@ FUN_ov52_0211acbc: ; 0x0211ACBC
 	ldr r0, _0211AD60 ; =gSprButtonCtrl
 	mov r1, #0xe
 	ldr r0, [r0]
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	ldr r0, _0211AD64 ; =gAudioPlayer
 	mov r1, #4
 	bl _ZN11AudioPlayer10playEffectEi
@@ -3021,7 +3021,7 @@ _0211C758:
 	ldr r0, _0211C7E0 ; =gSprButtonCtrl
 	mov r1, #0xd
 	ldr r0, [r0]
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	b _0211C7C8
 _0211C774:
 	ldr r0, _0211C7E4 ; =gAudioPlayer
@@ -3033,7 +3033,7 @@ _0211C780:
 	ldr r0, _0211C7E0 ; =gSprButtonCtrl
 	mov r1, #0xe
 	ldr r0, [r0]
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	mov r6, #8
 	mov r1, r6
 	mov r0, #0
@@ -3309,7 +3309,7 @@ _0211CB2C:
 	ldr r0, _0211CB70 ; =gSprButtonCtrl
 	mov r1, #0xd
 	ldr r0, [r0]
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	b _0211CB58
 _0211CB40:
 	tst r0, #2
@@ -3932,7 +3932,7 @@ _0211D40C:
 	ldr r0, _0211D544 ; =gSprButtonCtrl
 	mov r1, #0xd
 	ldr r0, [r0]
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	b _0211D46C
 _0211D424:
 	add r0, r5, r1
@@ -4001,7 +4001,7 @@ _0211D4F0:
 	mov r1, #0x10
 _0211D510:
 	ldr r0, [r0]
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	mov r0, r5
 	bl FUN_ov52_0211b8a0
 	mov r1, #6
@@ -4565,7 +4565,7 @@ _0211DC9C:
 	ldr r0, _0211DCF8 ; =gSprButtonCtrl
 	mov r1, #0xd
 	ldr r0, [r0]
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	b _0211DCE0
 _0211DCC8:
 	tst r0, #2
@@ -5013,7 +5013,7 @@ FUN_ov52_0211e25c: ; 0x0211E25C
 	ldr r0, _0211E2FC ; =gSprButtonCtrl
 	mov r1, #0xd
 	ldr r0, [r0]
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	b _0211E2E4
 _0211E2CC:
 	tst r0, #2
@@ -5301,7 +5301,7 @@ _0211E65C:
 	mov r0, r5
 	bl FUN_ov16_020f7be0
 	mov r0, r5
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	str r0, [r6, #0x1bc]
 	ldr r1, [r0, #0x24]
 	mov r2, #0x64000
@@ -5813,7 +5813,7 @@ _0211EDD0:
 	mov r1, r7
 	mov r2, r2, lsr #0x10
 	add r3, r3, #0x18
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	add r8, r8, #1
 _0211EE00:
 	cmp r8, #0xa
@@ -5878,7 +5878,7 @@ _0211EE08:
 	mov r1, r4
 	mov r2, #0x4a
 	mov r3, r8
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	ldr r2, _0211EF74 ; =FUN_ov16_0210f940
 	ldr r1, _0211EF78 ; =FUN_ov16_0210fa20
 	str r2, [r0, #0x1c]
@@ -6085,7 +6085,7 @@ _0211F1CC:
 	bl FUN_ov52_0211acbc
 	ldr r0, [r7]
 	mov r1, #0x3e
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	ldr r0, _0211F594 ; =gAudioPlayer
 	mov r1, #4
 _0211F1FC:
@@ -6175,7 +6175,7 @@ _0211F2F8:
 	str r2, [r9, #0x158]
 	ldr r0, [r0]
 	mov r1, #0x4b
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	ldr r0, _0211F594 ; =gAudioPlayer
 	mov r1, #1
 	bl _ZN11AudioPlayer10playEffectEi
@@ -6362,7 +6362,7 @@ FUN_ov52_0211f598: ; 0x0211F598
 	ldr r0, _0211F5E0 ; =gSprButtonCtrl
 	mov r1, #0x3c
 	ldr r0, [r0]
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 _0211F5C0:
 	ldr r0, [r4, #0xe8]
 	tst r0, #0x100
@@ -6370,7 +6370,7 @@ _0211F5C0:
 	ldr r0, _0211F5E0 ; =gSprButtonCtrl
 	mov r1, #0x3d
 	ldr r0, [r0]
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	ldmfd sp!, {r4, pc}
 _0211F5E0: .word gSprButtonCtrl
 	arm_func_end FUN_ov52_0211f598
@@ -6909,7 +6909,7 @@ _0211FD94:
 	mov r0, r6
 	mov r1, r7
 	mov r10, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r9, r0
 	beq _0211FDC0
 	bl _ZN4Unit15getPositionTypeEv
@@ -7556,7 +7556,7 @@ _02120694:
 	mov r1, r0, lsl #0x10
 	ldr r0, [r7]
 	mov r1, r1, lsr #0x10
-	bl FUN_ov16_0210eab4
+	bl _ZN14CSprButtonCtrl12removeButtonEt
 	add r6, r6, #1
 _021206AC:
 	cmp r6, #0xa
@@ -7639,7 +7639,7 @@ _021207B0:
 	mov r1, r5
 	mov r2, r2, lsr #0x10
 	add r3, r3, #0x18
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	add r7, r7, #1
 _021207E0:
 	cmp r7, #0xa
@@ -7755,7 +7755,7 @@ _02120950:
 	mov r1, r9
 	mov r2, r2, lsr #0x10
 	add r3, r3, #0x40
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	add r7, r7, #1
 _02120984:
 	cmp r7, r5
@@ -8494,7 +8494,7 @@ FUN_ov52_02121384: ; 0x02121384
 	mov r1, r4
 	mov r6, r2
 	mov r5, r3
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -8721,7 +8721,7 @@ FUN_ov52_021216b8: ; 0x021216B8
 	mov r1, r4
 	mov r6, r2
 	mov r5, r3
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}

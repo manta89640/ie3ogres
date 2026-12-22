@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"どっちが{先|さき}に\nスタジアムへ{着|つ}くか　{競争|きょうそう}だ！", "", "", ""
+    close_message
+}

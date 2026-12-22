@@ -161,7 +161,7 @@ FUN_0202a7a8: ; 0x0202A7A8
 _0202A844: .word gCameraCtrl
 _0202A848: .word gConfig
 _0202A84C: .word unk_0208F978
-_0202A850: .word unk_0208F6F0
+_0202A850: .word gWorldScale
 _0202A854: .word unk_0208F988
 _0202A858: .word unk_0208F99C
 _0202A85C: .word unk_0208F9B0
@@ -644,7 +644,7 @@ _0202AEA8:
 	bl FUN_ov16_020fe23c
 	ldr r0, _0202AF88 ; =0x020AF81C
 	str r0, [r4, #0x2c]
-	bl FUN_02043c80
+	bl _ZN11CPlayLoader4initEv
 	ldr r0, _0202AF8C ; =0x02FFFC20
 	ldr r0, [r0]
 	cmp r0, #0x11
@@ -805,7 +805,7 @@ _0202B100:
 	str r1, [r2]
 	cmp r0, #0
 	beq _0202B120
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 _0202B120:
 	ldr r5, _0202B19C ; =gWaitVBlank
 _0202B124:

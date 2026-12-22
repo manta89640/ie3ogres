@@ -48,7 +48,7 @@ function 1, 4097 {
     nameplate_create 0, L2, L6
     nameplate_show 1
     setup_end &
-    set &L5, sub(op_4005("03_cm"), 10)
+    set &L5, sub(camera_sequence_frames("03_cm"), 10)
     fade_in 1 &
     play_se 2, 1 &
     timeline 0 {
@@ -61,9 +61,9 @@ function 1, 4097 {
             play_effect_clip 1, "00_ef", 2 &
             play_effect_clip 2, "00_ef", 2 &
             play_effect_clip 3, "00_ef", 2 &
-            op_3083 L2, 0, 0 &
-            op_3083 L3, 0, 0 &
-            op_3083 L4, 0, 0 &
+            set_player_shadow L2, 0, 0 &
+            set_player_shadow L3, 0, 0 &
+            set_player_shadow L4, 0, 0 &
             op_3071 0.0, 2000.0, 0.0, 0.0 &
             op_3048 "00_cm" &
         }
@@ -108,9 +108,9 @@ function 1, 4097 {
             play_player_clip L4, 0, "03_df_b1" &
             play_ball_clip 0, "03_bl" &
             play_effect_clip 3, "03_ef", 2 &
-            op_3083 L2, 0, 1 &
-            op_3083 L3, 0, 1 &
-            op_3083 L4, 0, 1 &
+            set_player_shadow L2, 0, 1 &
+            set_player_shadow L3, 0, 1 &
+            set_player_shadow L4, 0, 1 &
             op_3048 "03_cm" &
         }
         at_frame 20 {

@@ -335,7 +335,7 @@ _0211A348:
 	strh r0, [r4, #0x58]
 	ldrh r0, [r4, #0x58]
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r6, r0
 	ldr r0, _0211A618 ; =0x020A9C40
 	bl FUN_020460fc
@@ -783,7 +783,7 @@ FUN_ov64_0211a93c: ; 0x0211A93C
 	mov r1, #0
 	ldr r11, _0211ACA0 ; =g3DPlaneCtrl
 	mov r7, r1
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r4, r0
 	bl _Z14GetUserTeamIdxv
 	ldr r5, _0211ACA4 ; =gLogicThink
@@ -1019,7 +1019,7 @@ FUN_ov64_0211acc0: ; 0x0211ACC0
 	ldrh r0, [r8, #0x58]
 	mov r7, #0
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r4, #1
 	ldr r1, _0211AE20 ; =g3DPlaneCtrl
 	mov r6, r0
@@ -1318,7 +1318,7 @@ FUN_ov64_0211b13c: ; 0x0211B13C
 	ldrh r0, [r4, #0x58]
 	mov r8, #0
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r6, #1
 	ldr r1, _0211B4B4 ; =g3DPlaneCtrl
 	str r0, [sp, #0x18]

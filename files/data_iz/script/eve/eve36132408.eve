@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"うちの{子|こ}も　そろそろ{海|うみ}に\nデビューさせようと{思|おも}ってさ！\nどの　うきわがいいかなあ。", "", "", ""
+    close_message
+}

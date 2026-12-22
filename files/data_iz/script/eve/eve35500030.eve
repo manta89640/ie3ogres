@@ -1,0 +1,23 @@
+function 1, 0x2000 {
+    if not(op_411f(9)) {
+        stop_bgm 0, 0, 500
+        load_se_bank 1, "2D_409"
+        play_se 1, 1
+        fade_out 33, 30
+        fade_in 33, 30
+        set_text_speed 4
+        open_message_window 2, 2, 0, 0, 0, 0
+        show_message @"{限界|げんかい}{値|ち}とっぱ！", "", ""
+        open_message_window 2, 2, 0, 0, 0, 0
+        show_message @"これで　{選手|せんしゅ}たちを\nさらに　{強化|きょうか}することが\nできるようになったぞ！", "", ""
+        close_message
+        resume_bgm 0, 0, 500
+        op_411e 9
+    }
+    else 1 {
+        set_text_speed 4
+        open_message_window 2, 2, 0, 0, 0, 0
+        show_message @"このノートは\nすでに{習得|しゅうとく}{済|ず}みのようだ…。", "", ""
+        close_message
+    }
+}

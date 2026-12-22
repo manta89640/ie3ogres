@@ -16,7 +16,7 @@
 .public FUN_ov16_020fa8a0
 .public FUN_ov16_020fa8b8
 .public unk_0208C460
-.public unk_0208F6F0
+.public gWorldScale
 .public FUN_ov16_020fa448
 .public FUN_ov16_020fa464
 .public FUN_ov16_020fa4a0

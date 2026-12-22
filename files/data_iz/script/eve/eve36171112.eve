@@ -1,0 +1,6 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"ハーイ！　ちょうしはどう？\nミーのちょうしは\nギンギンだよ！"
+    show_message @"ユニコーンのエースストライカー\nディランのマネなんだ！\nイエーイ！"
+    close_message
+}

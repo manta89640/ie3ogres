@@ -1,0 +1,67 @@
+function 1, 0x2000 {
+    if and(le(81150, G5), lt(G5, 90000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"…{決勝|けっしょう}トーナメントも\n{楽|たの}しみにしている。", "", ""
+        close_message
+    }
+    else 1
+    if and(le(90000, G5), lt(G5, 90500)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"…{決勝|けっしょう}トーナメントも\n{楽|たの}しみにしている。", "", ""
+        close_message
+    }
+    else 1
+    if and(le(90500, G5), lt(G5, 91700)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"…{決勝|けっしょう}トーナメントも\n{楽|たの}しみにしている。", "", ""
+        close_message
+    }
+    else 1
+    if and(le(91700, G5), lt(G5, 100000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"…このあいだのブラジル{戦|せん}\nなかなか　いい{試合|しあい}だった。", "", ""
+        close_message
+    }
+    else 1
+    if and(le(100000, G5), lt(G5, 100900)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"…このあいだのブラジル{戦|せん}\nなかなか　いい{試合|しあい}だった。", "", ""
+        close_message
+    }
+    else 1
+    if and(le(100900, G5), lt(G5, 101500)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"…このあいだのブラジル{戦|せん}\nなかなか　いい{試合|しあい}だった。", "", ""
+        close_message
+    }
+    else 1
+    if and(le(101500, G5), lt(G5, 110000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"…{決勝戦|けっしょうせん}　{期待|きたい}している。\nがんばれよ　{修也|しゅうや}。", "", "", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), lt(G5, 110600)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"…{決勝戦|けっしょうせん}　{期待|きたい}している。\nがんばれよ　{修也|しゅうや}。", "", "", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"…{決勝戦|けっしょうせん}　{期待|きたい}している。\nがんばれよ　{修也|しゅうや}。", "", "", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), lt(G5, 200000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"…{決勝戦|けっしょうせん}　{期待|きたい}している。\nがんばれよ　{修也|しゅうや}。", "", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"{病院|びょういん}は　{遊|あそ}び{場|ば}では{無|な}い。\n{用|よう}が{無|な}いなら{帰|かえ}りたまえ。", "", "", "", "", "", "", ""
+        close_message
+    }
+    op_305c 1815, 6, 90.0
+}

@@ -11,20 +11,20 @@ void CMainAdventureScreenTaisenResult::configureButton(int plane, int part, u16 
     g3DPlaneCtrl->setDepth(plane, part, depth);
     g3DPlaneCtrl->setTex(plane, part, sprites[sprite]);
     g3DPlaneCtrl->setGraphicIdx(plane, part, normal, false);
-    SButton *button = gSprButtonCtrl->createPlaneButton(id, groupId, plane, 100);
+    SButton *button = gSprButtonCtrl->addPlaneButton(id, groupId, plane, 100);
     if (button) {
         button->setBounds(x, y, width, height);
-        CSprButtonCtrl::setGraphicFlags(&button->graphicParams[0], false, true, false);
-        CSprButtonCtrl::setGraphicIndices(&button->graphicParams[0], 0, normal, 0);
-        CSprButtonCtrl::setGraphicFlags(&button->graphicParams[1], false, true, false);
-        CSprButtonCtrl::setGraphicIndices(&button->graphicParams[1], 0, pressed, 0);
+        CSprButtonCtrl::setGraphicValid(&button->graphicParams[0], false, true, false);
+        CSprButtonCtrl::setGraphic(&button->graphicParams[0], 0, normal, 0);
+        CSprButtonCtrl::setGraphicValid(&button->graphicParams[1], false, true, false);
+        CSprButtonCtrl::setGraphic(&button->graphicParams[1], 0, pressed, 0);
     }
     g3DPlaneCtrl->setPos(plane, part, x, y);
 }
 
 void CMainAdventureScreenTaisenResult::createBackButton(TaisenRoutePlaneGroup *group, int *count)
 {
-    gSprButtonCtrl->clearGroup(1);
+    gSprButtonCtrl->removeGroup(1);
     backButtonPlane = createPlane(group, count, 0, 1);
     configureButton(backButtonPlane, 1, 1, 1, 208, 168, 48, 24, 0, 1, 1, 50);
 }

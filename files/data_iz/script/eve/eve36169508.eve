@@ -1,0 +1,19 @@
+function 1, 0x2000 {
+    if and(le(80310, G5), lt(G5, 80400)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ワシの{今大会|こんたいかい}での{優勝|ゆうしょう}{予想|よそう}は\nチーム・オーガじゃ！", "", "", ""
+        close_message
+    }
+    else 1
+    if and(le(80400, G5), lt(G5, 90000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ワシの{今大会|こんたいかい}での{優勝|ゆうしょう}{予想|よそう}は\nザ・キングダムじゃ！", "", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ウミヘビ{島|とう}っちゅーのは\n{島|しま}の{形|かたち}がウミヘビみたいじゃから\nつけられた{名前|なまえ}なんじゃよ。", "", "", "", ""
+        show_message @"…ところで　ワシは\nヘビが{大|だい}の{苦手|にがて}なんじゃ！！\nぶるぶる。", "", ""
+        close_message
+    }
+}

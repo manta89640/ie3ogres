@@ -1,0 +1,53 @@
+function 1, 0x2000 {
+    if and(le(0, G5), lt(G5, 20000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"なあ　あそこの{入|い}り{口|ぐち}にある\nマシンって　いったい\nなんなんだろうな？", "", ""
+        close_message
+    }
+    else 1
+    if and(le(20000, G5), lt(G5, 21800)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"なあ　あそこの{入|い}り{口|ぐち}にある\nマシンって　いったい\nなんなんだろうな？", "", ""
+        close_message
+    }
+    else 1
+    if and(le(20600, G5), lt(G5, 20800)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"なあ　あそこの{入|い}り{口|ぐち}にある\nマシンって　いったい\nなんなんだろうな？", "", ""
+        close_message
+    }
+    else 1
+    if and(le(20000, G5), lt(G5, 21100)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"なあ　あそこの{入|い}り{口|ぐち}にある\nマシンって　いったい\nなんなんだろうな？", "", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), lt(G5, 110600)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"「エクストラ{対戦|たいせん}ルート」には\nかくされたボードが\nまだまだ　あるらしいぜ！", ""
+        show_message @"これは　なんとしても\nさがしだして　{全部|ぜんぶ}にチャレンジ\nしてみないとな！", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"「エクストラ{対戦|たいせん}ルート」には\nかくされたボードが\nまだまだ　あるらしいぜ！", ""
+        show_message @"これは　なんとしても\nさがしだして　{全部|ぜんぶ}にチャレンジ\nしてみないとな！", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), lt(G5, 200000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"「エクストラ{対戦|たいせん}ルート」には\nかくされたボードが\nまだまだ　あるらしいぜ！", ""
+        show_message @"これは　なんとしても\nさがしだして　{全部|ぜんぶ}にチャレンジ\nしてみないとな！", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"「エクストラ{対戦|たいせん}ルート」を\n{使|つか}いたいなら　そこにいる\n{火|ひ}{来|らい}{校長|こうちょう}に　{声|こえ}をかけなよ。", "", "", "", "", "", ""
+        show_message @"ちなみに {火|ひ}{来|らい}{校長|こうちょう}{以外|いがい}にも\nエクストラ{対戦|たいせん}ルートのボードを\nもっている{人|ひと}がいるらしいぜ。", "", "", "", "", "", ""
+        show_message @"さがして　{挑戦|ちょうせん}してみても\n{面白|おもしろ}いかもしれないぞ！", "", ""
+        close_message
+    }
+}

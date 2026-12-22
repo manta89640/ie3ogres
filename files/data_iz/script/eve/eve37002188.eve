@@ -1,0 +1,279 @@
+function 1, 0x2000 {
+    switch G12 {
+        case 2, 1
+        if eq(op_4003(op_4008()), 1) {
+            open_unit_message 1, op_4008(), 0, 2
+        }
+        else 2 {
+            open_unit_message 2, op_4008(), 0, 2
+        }
+        show_message @"やった！　{決|き}まったでありますぞ！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 2
+        if eq(op_4003(op_4008()), 1) {
+            open_unit_message 2, op_406a(2, 1), 0, 2
+        }
+        else 2 {
+            open_unit_message 1, op_406a(1, 1), 0, 2
+        }
+        show_message @"うむむ！\n{任務|にんむ}{失敗|しっぱい}でありますぞ…！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 3
+        if eq(op_4003(op_4008()), 1) {
+            open_unit_message 1, op_4008(), 0, 2
+        }
+        else 2 {
+            open_unit_message 2, op_4008(), 0, 2
+        }
+        show_message @"な　なんたること！\n{穴|あな}があったら　{入|はい}りたいであります…！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 4
+        if eq(op_4003(op_4008()), 1) {
+            open_unit_message 2, op_406a(2, 1), 0, 2
+        }
+        else 2 {
+            open_unit_message 1, op_406a(1, 1), 0, 2
+        }
+        show_message @"{諸君|しょくん}！\nわれらは　{気|き}を{抜|ぬ}かずにいくぞぉ！", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 5
+        if eq(op_4003(op_4009()), 1) {
+            open_unit_message 1, op_4009(), 0, 2
+        }
+        else 2 {
+            open_unit_message 2, op_4009(), 0, 2
+        }
+        show_message @"なんと！　{次|つぎ}は{絶対|ぜったい}\n{決|き}めてみせるでありますぞ！", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 6
+        if eq(op_4003(op_4009()), 1) {
+            open_unit_message 2, op_406a(2, 1), 0, 2
+        }
+        else 2 {
+            open_unit_message 1, op_406a(1, 1), 0, 2
+        }
+        show_message @"よーし！　{任務|にんむ}{完了|かんりょう}であります！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 7
+        if eq(op_4003(op_4009()), 1) {
+            open_unit_message 1, op_4009(), 0, 2
+        }
+        else 2 {
+            open_unit_message 2, op_4009(), 0, 2
+        }
+        show_message @"なんたること！\n{穴|あな}があったら　{入|はい}りたいであります…！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 8
+        if eq(op_4003(op_4009()), 1) {
+            open_unit_message 2, op_406a(2, 1), 0, 2
+        }
+        else 2 {
+            open_unit_message 1, op_406a(1, 1), 0, 2
+        }
+        show_message @"ふふーん。\nどこを　ねらっているでありますか！"
+        close_message
+        wait 10
+        break 2
+        case 2, 9
+        if op_406c() {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"{任務|にんむ}{完了|かんりょう}！\nエモノをゲットでありますぞっ！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 10
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"むむっ！　{同点|どうてん}でありますか！？\nこのエモノ　なかなか\n{手|て}ごたえがありますなっ！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 11
+        if 1 {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"ががーんっ！\nせっかくのエモノ\n{逃|に}がしてしまったであります～！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 12
+        if op_406c() {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"に　{任務|にんむ}{失敗|しっぱい}でありますか！\nむ　{無念|むねん}であります…！", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 13
+        if lt(op_4006(2), op_4006(1)) {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"{自分|じぶん}たちのリードであります！\nこのまま　ガンガンいくであります！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 14
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"サバイバルサッカーの\n{本当|ほんとう}の{力|ちから}　そろそろ\n{見|み}せてやるでありますぞっ！", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 15
+        if 1 {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"むむっ！\n{思|おも}ったよりもやるようでありますな！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 16
+        if lt(op_4006(2), op_4006(1)) {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"{自分|じぶん}たちが　おされるなんて\nありえないであります！\n{後半|こうはん}　{覚悟|かくご}するであります！", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 17
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"うぬぬぬ～！\nいまいましいでありますなっ！"
+        close_message
+        wait 10
+        break 2
+        case 2, 18
+        if 1 {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"サバイバルサッカーのほこりにかけて\n{絶対|ぜったい}に{勝|か}つでありますよ！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 19
+        if lt(op_4006(2), op_4006(1)) {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"われらのリードであります！\nこのまま　{一気|いっき}に{勝|か}つであります！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 20
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"むむむっ！\nそろそろ{終|お}わりにするでありますよ！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 21
+        if 1 {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"{同点|どうてん}だとっ！？\nわれらのサバイバルサッカーを\nナメるなでありますぞ！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 22
+        if lt(op_4006(2), op_4006(1)) {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"まだまだあっ！\n{絶対|ぜったい}に　{追|お}いついてみせるで\nありますぞっ！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 23
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"むむむっ！\nＰＫで{勝負|しょうぶ}であります！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 24
+        if 1 {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"こうなったら　このエモノ\n{絶対|ぜったい}にゲットするで\nありますぞっ！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 25
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @""
+        close_message
+        wait 10
+        break 2
+    }
+}

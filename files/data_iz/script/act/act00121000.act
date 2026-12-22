@@ -24,7 +24,7 @@ function 1, 4097 {
     play_effect_clip 0, "00", 1 &
     load_effect 1, 1
     set_effect_pos 1, 0.0, 0.0, 0.0
-    set &L1, sub(op_4005("goal00"), 10)
+    set &L1, sub(camera_sequence_frames("goal00"), 10)
     fade_in 1 &
     timeline 0 {
         at_frame 0 {

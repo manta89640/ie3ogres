@@ -5,7 +5,7 @@ function 1, 4097 {
     load_sprite 0, "mbv_c901"
     set_sprite_pos 0, 48, 70
     show_sprite 0, 1
-    set &L1, sub(op_4005("02_cm"), 10)
+    set &L1, sub(camera_sequence_frames("02_cm"), 10)
     fade_in 1 &
     timeline 0 {
         at_frame 0 {

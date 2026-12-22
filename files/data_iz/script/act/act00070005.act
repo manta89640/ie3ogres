@@ -19,7 +19,7 @@ function 1, 4097 {
     load_ball_motion 0
     set_ball_pos 0, 0.0, 0.0, 0.0
     fade_in 1 &
-    set &L3, sub(op_4005("sh00_p_l"), 20)
+    set &L3, sub(camera_sequence_frames("sh00_p_l"), 20)
     play_se 2, 2 &
     timeline 0 {
         at_frame 0 {

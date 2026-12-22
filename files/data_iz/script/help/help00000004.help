@@ -1,0 +1,36 @@
+function 1, 0x2000, 1 {
+    fade_in 1 &
+    load_sprite 0, L1, 0, 25000
+    set_sprite_pos 0, -256, 0
+    show_sprite 0, 1
+    move_sprite 0, 0, 0, 16
+    wait -1, 16385
+    play_se 0, 1
+    move_sprite 0, 256, 0, 6
+    free_sprite 0
+}
+function 2, 0x2001, 1 {
+    load_sprite 0, L1, 0, 25000
+    set_sprite_pos 0, -256, 0
+    show_sprite 0, 1
+    move_sprite 0, 0, 0, 6
+    wait -1, 16385
+    play_se 0, 1
+    move_sprite 0, 256, 0, 6
+    free_sprite 0
+}
+function 3, 0x2002, 1 {
+    fade_in 1 &
+    load_sprite 0, L1, 0, 25000
+    set_sprite_pos 0, -256, 0
+    show_sprite 0, 1
+    move_sprite 0, 0, 0, 16
+    wait -1, 16385
+    play_se 0, 1
+    move_sprite 0, 256, 0, 6
+    free_sprite 0
+}
+function 4, 0x1020 {
+    op_2000 "tt92"
+    set &G1, or(G1, 8)
+}

@@ -14,7 +14,7 @@
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0204fca0
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public MI_CpuCopy8
 .public FUN_0204b540
 .public FUN_0204b2f4
@@ -46,7 +46,7 @@
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN10C3DSprFile11createTex16Ehh
 .public FUN_ov16_020f52f4
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public _ZN12C3DPlaneCtrl6setTexEiih
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
@@ -59,7 +59,7 @@
 .public FUN_ov16_0210fa20
 .public FUN_ov16_0210fb10
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
-.public _ZN14CSprButtonCtrl14activateButtonEt
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN12CFontManager10setSpacingEii
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm
 .public _ZN12C3DPlaneCtrl12getTexHeightEi
@@ -85,11 +85,11 @@
 .public _ZN12C3DPlaneCtrl9setTexAllEih
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
-.public _ZN14CSprButtonCtrl17createPlaneButtonEttii
-.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
-.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl14addPlaneButtonEttii
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_0210ebd4
-.public FUN_ov16_0210ee80
+.public _ZN14CSprButtonCtrl13refreshButtonEP7SButton
 .public _ZN14CSprButtonCtrl5clearEv
 .public _ZN12CSprAnimCtrl5clearEv
 .public _ZN12C3DPlaneCtrl7releaseEv
@@ -103,7 +103,7 @@
 .public gRpgWorld
 .public FUN_020739e4
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
-.public _ZN14CSprButtonCtrl10clearGroupEt
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public _ZN4Unit8getSpCmdEi
 .public FUN_ov16_0210e3f0
 .public _ZdlPv

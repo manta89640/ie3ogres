@@ -17,6 +17,6 @@
 .public _Z10IsSameTeamii
 .public gBall
 .public gFieldBounds
-.public FUN_02073194
+.public CheckTeamKeeperRule
 .public gUtilGame
 .public gLogicThink

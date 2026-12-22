@@ -51,10 +51,10 @@
 .public FUN_ov16_0210eeec
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _s32_div_f
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public FUN_ov16_0210e68c
-.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
-.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 .public gSubScreen0
 .public GXS_LoadBG2Scr
 .public GXS_LoadBG1Scr

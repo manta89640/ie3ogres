@@ -54,7 +54,7 @@
 .public FUN_02046378
 .public _ZN18CBgMenuRadioButton4initEi
 .public _ZN14CScreenManager18getLoadedSceneMainEv
-.public FUN_02044788
+.public _ZN11CPlayLoader16resetScriptsSoftEv
 .public gSceneParams
 .public gRpgWorld
 .public gPlayLoader

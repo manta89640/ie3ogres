@@ -15,6 +15,25 @@ FX_ONE = 4096
 ENCODING = "cp932"
 
 
+class StrEntry:
+    """A string table entry kept byte for byte: the bytes after its 4-byte header (text, NUL, padding)."""
+
+    __slots__ = ("raw",)
+
+    def __init__(self, raw: bytes):
+        self.raw = bytes(raw)
+
+    @property
+    def text(self) -> str:
+        return self.raw.split(b"\0", 1)[0].decode(ENCODING)
+
+    def __eq__(self, other):
+        return isinstance(other, StrEntry) and self.raw == other.raw
+
+    def __repr__(self):
+        return f"StrEntry({self.raw!r})"
+
+
 class Inst:
     """One instruction; args are (type, value) with strings as text and EXPR values as instruction numbers."""
 
@@ -38,7 +57,20 @@ def string_entry_size(text: bytes) -> int:
     return (STRING.size + len(text) + 1 + 4) & ~3
 
 
+def canonical_raw(text: bytes) -> bytes:
+    return text + bytes(string_entry_size(text) - STRING.size - len(text))
+
+
+def entry_bytes(value) -> bytes:
+    """The bytes after the header of the entry a string argument (str or StrEntry) is stored in."""
+    raw = value.raw if isinstance(value, StrEntry) else canonical_raw(value.encode(ENCODING))
+    if STRING.size + len(raw) > 0xFF:
+        raise ValueError(f"string {raw.split(bytes(1))[0].decode(ENCODING)!r} is too long for a string entry (max 251 bytes)")
+    return raw
+
+
 def parse(data: bytes, strict: bool = True) -> list[Inst]:
+    """String arguments become str when stored canonically, else StrEntry (strict=False) or an error."""
     magic, version, file_size, inst_count, str_count, inst_size, str_size, pad0, pad1 = HEADER.unpack_from(data)
     if magic != MAGIC or version >> 16 != 3:
         raise ValueError("not an SSD v3 file")
@@ -65,18 +97,27 @@ def parse(data: bytes, strict: bool = True) -> list[Inst]:
         insts.append(Inst(op, wait, args))
         off += size
 
+    if off != HEADER.size + inst_size:
+        raise ValueError("instruction records do not fill the instruction table")
     if len(string_slots) != str_count:
         raise ValueError("string count does not match the string arguments")
     for num, slot, index, value in string_slots:
         entry_num, entry_slot, size = STRING.unpack_from(data, off)
         raw = data[off + STRING.size : off + size]
-        text, _, tail = raw.partition(b"\0")
-        canonical = (entry_num, entry_slot) == (num, slot) and value == index and size == string_entry_size(text)
-        if strict and not (canonical and not tail.strip(b"\0")):
+        if (entry_num, entry_slot) != (num, slot) or value != index or size < STRING.size:
+            raise ValueError(f"instruction {num}: string entry out of order")
+        text = raw.partition(b"\0")[0]
+        if raw == canonical_raw(text):
+            string = text.decode(ENCODING)
+        elif strict:
             raise ValueError(f"instruction {num}: non-canonical string entry")
+        else:
+            string = StrEntry(raw)
         inst = insts[num - 1]
-        inst.args[slot - type_words(len(inst.args))] = (T_STRING, text.decode(ENCODING))
+        inst.args[slot - type_words(len(inst.args))] = (T_STRING, string)
         off += size
+    if off != len(data):
+        raise ValueError("data after the string table")
     return insts
 
 
@@ -91,9 +132,8 @@ def serialize(insts: list[Inst]) -> bytes:
         for n, (arg_type, value) in enumerate(inst.args):
             type_bits[n // 8] |= arg_type << ((n & 7) * 4)
             if arg_type == T_STRING:
-                text = value.encode(ENCODING)
-                size = string_entry_size(text)
-                strings += STRING.pack(num, words + n, size) + text + bytes(size - STRING.size - len(text))
+                raw = entry_bytes(value)
+                strings += STRING.pack(num, words + n, STRING.size + len(raw)) + raw
                 value = string_count
                 string_count += 1
             values.append(value)

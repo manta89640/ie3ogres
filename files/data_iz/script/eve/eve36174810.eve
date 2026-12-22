@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"ここから{先|さき}は　{立|た}ち{入|い}り{禁止|きんし}なの。\nごめんなさいね。", "", "", "", ""
+    close_message
+}

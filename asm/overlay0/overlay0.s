@@ -45,12 +45,12 @@ FUN_ov0_020bcb40: ; 0x020BCB40
 	ldr r9, _020BCC98 ; =0x020AF81C
 	mov r1, r8
 	mov r0, r9
-	bl FUN_02044464
+	bl _ZN11CPlayLoader16setScreenManagerEP14CScreenManager
 	mov r0, r9
 	mov r1, #0x83
-	bl FUN_02044e98
+	bl _ZN11CPlayLoader13setEventParamEi
 	mov r0, r9
-	bl FUN_020443c0
+	bl _ZN11CPlayLoader22reloadDirectionSpritesEv
 	mov r0, r8
 	ldr r1, [r0]
 	ldr r1, [r1, #0x34]
@@ -132,7 +132,7 @@ _020BCD10:
 	mvn r2, #0
 	ldr r0, _020BCDC8 ; =0x020AF81C
 	str r2, [r1, #0x2c]
-	bl FUN_020443d4
+	bl _ZN11CPlayLoader25releaseDirectionResourcesEv
 	mov r0, r4
 	ldr r2, [r0]
 	mov r8, #2
@@ -895,7 +895,7 @@ _020BD760:
 	cmp r0, #0
 	beq _020BD778
 	mov r1, r5
-	bl _ZN30CSubAdventureScreenTaisenRouteC1EP14CScreenManager
+	bl _ZN30CSubAdventureScreenTaisenRouteC1EP14CScreenManager ; may be ov92 to ov125 ; ov104(Mica)
 _020BD778:
 	str r0, [r4, #4]
 	ldmfd sp!, {r3, r4, r5, pc}
@@ -1232,13 +1232,13 @@ _020BDBCC:
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov0_020bdba8
 
-	arm_func_start FUN_ov0_020bdbe8
-FUN_ov0_020bdbe8: ; 0x020BDBE8
+	arm_func_start _ZN23CAdventureScreenManager12getFieldModeEv
+_ZN23CAdventureScreenManager12getFieldModeEv: ; 0x020BDBE8
 	ldr r12, _020BDBF4 ; =FUN_ov0_020c6ca0
 	add r0, r0, #0x104
 	bx r12
 _020BDBF4: .word FUN_ov0_020c6ca0
-	arm_func_end FUN_ov0_020bdbe8
+	arm_func_end _ZN23CAdventureScreenManager12getFieldModeEv
 
 	arm_func_start FUN_ov0_020bdbf8
 FUN_ov0_020bdbf8: ; 0x020BDBF8
@@ -1278,7 +1278,7 @@ FUN_ov0_020bdc58: ; 0x020BDC58
 	tst r1, #8
 	ldmeqfd sp!, {r3, pc}
 	ldr r0, _020BDC70 ; =gMoviePlayer
-	bl _ZN11MoviePlayer12FUN_0202e958Ev
+	bl _ZN11MoviePlayer11requestStopEv
 	ldmfd sp!, {r3, pc}
 _020BDC70: .word gMoviePlayer
 	arm_func_end FUN_ov0_020bdc58
@@ -1304,11 +1304,11 @@ FUN_ov0_020bdc78: ; 0x020BDC78
 	arm_func_start FUN_ov0_020bdc9c
 FUN_ov0_020bdc9c: ; 0x020BDC9C
 	ldr r0, _020BDCAC ; =0x020AF81C
-	ldr r12, _020BDCB0 ; =_ZN11CPlayLoader8stepLoadEi
+	ldr r12, _020BDCB0 ; =_ZN11CPlayLoader10setEnabledEi
 	mov r1, #1
 	bx r12
 _020BDCAC: .word gPlayLoader
-_020BDCB0: .word _ZN11CPlayLoader8stepLoadEi
+_020BDCB0: .word _ZN11CPlayLoader10setEnabledEi
 	arm_func_end FUN_ov0_020bdc9c
 
 	arm_func_start FUN_ov0_020bdcb4
@@ -1479,9 +1479,9 @@ FUN_ov0_020bdeb8: ; 0x020BDEB8
 	ldr r4, _020BDFA4 ; =0x020AF81C
 	mov r1, #1
 	mov r0, r4
-	bl _ZN11CPlayLoader8stepLoadEi
+	bl _ZN11CPlayLoader10setEnabledEi
 	mov r0, r4
-	bl _ZN11CPlayLoader12isFadeActiveEv
+	bl _ZN11CPlayLoader14getQueuedCountEv
 	cmp r0, #0
 	bne _020BDF38
 	ldr r0, _020BDFA8 ; =g3DDevice
@@ -1575,7 +1575,7 @@ FUN_ov0_020bdfb8: ; 0x020BDFB8
 	bl _ZN11C3DGameBase9closeFileEi
 	mov r1, r5
 	ldr r0, _020BE0AC ; =gAudioPlayer
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	ldr r0, _020BE0B0 ; =g3DMagicCamera
 	ldr r0, [r0]
 	bl FUN_02052928
@@ -1653,7 +1653,7 @@ FUN_ov0_020be0dc: ; 0x020BE0DC
 	b _020BE154
 _020BE138:
 	mov r0, r6
-	bl _ZN11AudioPlayer12FUN_0202b7b4Ev
+	bl _ZN11AudioPlayer9isBgmIdleEv
 	cmp r0, #0
 	bne _020BE15C
 	mov r0, r5
@@ -1669,7 +1669,7 @@ _020BE15C:
 	b _020BE188
 _020BE16C:
 	mov r0, r6
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	bne _020BE190
 	mov r0, r5
@@ -1722,7 +1722,7 @@ _020BE218:
 	mov r8, #1
 	mov r0, r5
 	mov r1, r8
-	bl _ZN11CPlayLoader8stepLoadEi
+	bl _ZN11CPlayLoader10setEnabledEi
 	mov r0, r5
 	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
@@ -1809,7 +1809,7 @@ FUN_ov0_020be32c: ; 0x020BE32C
 	mov r7, r0
 	mov r0, r5
 	mov r1, r6
-	bl FUN_0204c3e0
+	bl _ZN11CLogicThink15countCompanionsEi
 	str r0, [r7, #0x11c]
 	cmp r0, #0
 	ldmlefd sp!, {r3, r4, r5, r6, r7, pc}
@@ -1858,7 +1858,7 @@ FUN_ov0_020be3c4: ; 0x020BE3C4
 	add r2, r4, #0x54
 	mov r3, #0x20
 	str r1, [sp]
-	bl FUN_0204b438
+	bl _ZN11CLogicThink24collectActiveTeamUnitNosEiPtii
 	str r0, [r4, #0x124]
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
@@ -2285,7 +2285,7 @@ _020BE984:
 	mov r7, #0x80
 	ldr r0, [r0]
 	mov r1, r7
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	cmp r10, #1
 	bne _020BEA84
 	ldr r0, _020BEE84 ; =0x020A9C40
@@ -3122,7 +3122,7 @@ _020BF548:
 	cmp r1, #0
 	bne _020BF584
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r0
 	mov r0, r8
 	mov r2, r10
@@ -3171,7 +3171,7 @@ _020BF5E0:
 	mov r0, r10, lsl #2
 	ldrh r0, [r11, r0]
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r0
 	mov r0, r5
 	add r1, r1, #0x1c
@@ -3697,7 +3697,7 @@ FUN_ov0_020bfc68: ; 0x020BFC68
 	strh r0, [r5, #2]
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-_020BFD30: .word unk_0209A200
+_020BFD30: .word gSceneArchives
 _020BFD34: .word g3DPlaneCtrl
 _020BFD38: .word 0x0000014A
 	arm_func_end FUN_ov0_020bfc68
@@ -3812,32 +3812,32 @@ FUN_ov0_020bfde8: ; 0x020BFDE8
 	mov r3, r8
 	strh r6, [r4, #0x34]
 	strb r5, [r4, #0xf]
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r4, #0x3a
 	mov r1, r8
 	mov r2, r8
 	mov r3, r8
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	add r0, r4, #0x3e
 	mov r1, r8
 	mov r2, r5
 	mov r3, r8
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	mov r2, r5
 	add r0, r4, #0x3e
 	mov r1, r8
 	mov r3, r8
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	ldr r0, [r7]
 	mov r1, r4
-	bl FUN_ov16_0210ee80
+	bl _ZN14CSprButtonCtrl13refreshButtonEP7SButton
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020BFF14:
 	ldr r0, _020BFF30 ; =gSprButtonCtrl
 	ldrh r1, [r6]
 	ldr r0, [r0]
-	bl FUN_ov16_0210eab4
+	bl _ZN14CSprButtonCtrl12removeButtonEt
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020BFF2C: .word g3DPlaneCtrl
@@ -4040,7 +4040,7 @@ _020C0128:
 	movne r0, #1
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r4
-	bl FUN_0204556c
+	bl _ZN9CRpgWorld14notifyEventEndEv
 _020C01D0:
 	mov r0, #0
 	add sp, sp, #0xc
@@ -4087,7 +4087,7 @@ FUN_ov0_020c0238: ; 0x020C0238
 	beq _020C0298
 	ldr r0, _020C03B0 ; =gCameraCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	add r3, sp, #0
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
@@ -4109,7 +4109,7 @@ _020C0298:
 	strb r4, [r5, #0x99]
 	strb r4, [r5, #0x98]
 	ldr r0, [r0]
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	ldrh r0, [r0, #0x3a]
 	add sp, sp, #0xc
 	and r0, r0, #4
@@ -4294,7 +4294,7 @@ FUN_ov0_020c0518: ; 0x020C0518
 	ldr r4, [r0]
 	mov r5, r2
 	mov r0, r4
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	add r3, sp, #0xc
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
@@ -4361,7 +4361,7 @@ FUN_ov0_020c05fc: ; 0x020C05FC
 	ldr r0, [r3]
 	mov r5, r1
 	mov r4, r2
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	add r3, sp, #0
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
@@ -4412,7 +4412,7 @@ FUN_ov0_020c06ac: ; 0x020C06AC
 	ldr r4, [r0]
 	mov r5, r2
 	mov r0, r4
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	add r3, sp, #0xc
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
@@ -4631,7 +4631,7 @@ _020C09C4:
 	b _020C0A50
 _020C09D0:
 	mov r0, r8
-	bl _ZN11CPlayLoader12isFadeActiveEv
+	bl _ZN11CPlayLoader14getQueuedCountEv
 	cmp r0, #0
 	movne r0, r5
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
@@ -4677,7 +4677,7 @@ _020C0A50:
 	bne _020C0A80
 	ldr r1, [r7, #4]
 	ldr r0, _020C0AE8 ; =0x020AF81C
-	bl FUN_02044de0
+	bl _ZN11CPlayLoader11startQueuedEP14CScreenManager
 	cmp r0, #0
 	bne _020C0AA4
 	mov r0, #0
@@ -5070,7 +5070,7 @@ _020C1028:
 	stmia r2!, {r0, r1}
 	str r0, [r2]
 	mov r0, r10
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	ldr r1, [r0, #4]
 	cmp r1, #0
 	beq _020C109C
@@ -6097,7 +6097,7 @@ _020C1E8C:
 _020C1ED8:
 	ldr r1, [r9, #4]
 	ldr r0, _020C2124 ; =0x020AF81C
-	bl FUN_02044de0
+	bl _ZN11CPlayLoader11startQueuedEP14CScreenManager
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _020C1EEC:
@@ -6352,7 +6352,7 @@ FUN_ov0_020c2260: ; 0x020C2260
 	ldr r4, _020C2304 ; =0x020A9C40
 	mov r5, r0
 	mov r0, r4
-	bl FUN_02045950
+	bl _ZN9CRpgWorld17getCurrentMapNameEv
 	mov r1, r0
 	mov r0, r5
 	bl FUN_ov0_020c55e0
@@ -6978,7 +6978,7 @@ FUN_ov0_020c2a78: ; 0x020C2A78
 	bl _ZN12C3DPlaneCtrl11setDepthAllEij
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, pc}
-_020C2B34: .word unk_0209A200
+_020C2B34: .word gSceneArchives
 _020C2B38: .word g3DPlaneCtrl
 _020C2B3C: .word ov0_020D5AD0
 	arm_func_end FUN_ov0_020c2a78
@@ -7094,7 +7094,7 @@ _020C2C74:
 	mov r5, #0x1a
 	ldr r0, [r8]
 	mov r1, r5
-	bl FUN_ov16_0210eab4
+	bl _ZN14CSprButtonCtrl12removeButtonEt
 	ldrsh r0, [r6, #6]
 	ldrsh r3, [r6, #4]
 	mov r1, #0x10
@@ -7108,7 +7108,7 @@ _020C2C74:
 	ldr r0, [r8]
 	mov r2, r5
 	mov r1, #1
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	cmp r0, #0
 	strneh r4, [r0, #0xc]
 	mov r0, #1
@@ -7132,9 +7132,9 @@ FUN_ov0_020c2d18: ; 0x020C2D18
 	mov r7, r3
 	mov r5, r1
 	mov r4, r2
-	bl FUN_02044494
+	bl _ZN11CPlayLoader12getDirectionEv
 	mov r1, r7
-	bl FUN_020385dc
+	bl _ZN15CSceneDirection15getMapObjectKeyEi
 	mov r2, r0
 	cmp r2, #0
 	addle sp, sp, #0x1c
@@ -7206,7 +7206,7 @@ _020C2E28:
 	cmp r7, #0
 	bne _020C2E40
 	ldr r0, _020C3394 ; =0x020AF81C
-	bl _ZN11CPlayLoader12isFadeActiveEv
+	bl _ZN11CPlayLoader14getQueuedCountEv
 	cmp r0, #0
 	moveq r4, #0
 _020C2E40:
@@ -7222,7 +7222,7 @@ _020C2E5C:
 	mov r1, r0, lsl #0x10
 	ldr r0, [r5]
 	mov r1, r1, lsr #0x10
-	bl FUN_ov16_0210eab4
+	bl _ZN14CSprButtonCtrl12removeButtonEt
 	add r4, r4, #1
 _020C2E74:
 	cmp r4, #8
@@ -7234,14 +7234,14 @@ _020C2E84:
 	mov r1, r0, lsl #0x10
 	ldr r0, [r5]
 	mov r1, r1, lsr #0x10
-	bl FUN_ov16_0210eab4
+	bl _ZN14CSprButtonCtrl12removeButtonEt
 	add r4, r4, #1
 _020C2E9C:
 	cmp r4, #0x40
 	blt _020C2E84
 	ldr r0, [r5]
 	mov r1, #0x64
-	bl FUN_ov16_0210eab4
+	bl _ZN14CSprButtonCtrl12removeButtonEt
 	ldr r7, _020C339C ; =g2DAdventureLogic
 	mov r4, #0
 	ldr r0, [r7]
@@ -7311,7 +7311,7 @@ _020C2F8C:
 	add r1, r9, #0x1b
 	mov r1, r1, lsl #0x10
 	mov r1, r1, lsr #0x10
-	bl FUN_ov16_0210eab4
+	bl _ZN14CSprButtonCtrl12removeButtonEt
 	add r9, r9, #1
 _020C2FBC:
 	cmp r9, #1
@@ -7352,7 +7352,7 @@ _020C2FF0:
 	mov r1, r6
 	mov r2, r2, lsr #0x10
 	sub r3, r3, #8
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	mov r1, #0
 	strh r1, [r0, #0xc]
 	add r9, r9, #1
@@ -7393,12 +7393,12 @@ _020C3080:
 	mov r1, r6
 	mov r2, #0x1a
 	mov r3, #0x100
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	add r1, r9, #0x1b
 	mov r1, r1, lsl #0x10
 	ldr r0, [r5]
 	mov r1, r1, lsr #0x10
-	bl FUN_ov16_0210eab4
+	bl _ZN14CSprButtonCtrl12removeButtonEt
 	b _020C3188
 _020C3104:
 	ldrsh r0, [r7, #4]
@@ -7483,7 +7483,7 @@ _020C3214:
 	cmpne r0, #0xe
 	bne _020C3250
 	mov r0, r11
-	bl FUN_02044494
+	bl _ZN11CPlayLoader12getDirectionEv
 	ldrsh r1, [r7, #0x22]
 	bl FUN_020388f8
 	cmp r0, #0
@@ -7510,7 +7510,7 @@ _020C3250:
 	ldr r0, [r4]
 	sub r3, r3, #0x14
 	mov r1, #1
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	strh r5, [r0, #0xc]
 _020C32AC:
 	add r9, r9, #1
@@ -7561,7 +7561,7 @@ _020C32DC:
 	sub r3, r1, #0x14
 	mov r1, #1
 	mov r2, #0x64
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	add sp, sp, #0x34
 	strh r4, [r0, #0xc]
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -7626,7 +7626,7 @@ _020C342C:
 	add r0, r8, r9, lsl #2
 	ldrh r1, [r0, #4]
 	mov r0, r7
-	bl FUN_0207273c
+	bl _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 	add r9, r9, #1
 	cmp r9, #8
 	blt _020C342C
@@ -7682,7 +7682,7 @@ FUN_ov0_020c34f0: ; 0x020C34F0
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r4, r0
 	ldr r0, _020C367C ; =0x020AF81C
-	bl _ZN11CPlayLoader12isFadeActiveEv
+	bl _ZN11CPlayLoader14getQueuedCountEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r5, _020C3680 ; =0x020A9C40
@@ -7801,7 +7801,7 @@ FUN_ov0_020c369c: ; 0x020C369C
 	bl FUN_02045edc
 	mov r1, r0
 	ldr r0, _020C36C0 ; =gLogicThink
-	bl FUN_020727a8
+	bl _ZN11CLogicThink15applyGameRecordEi
 	ldmfd sp!, {r3, pc}
 _020C36BC: .word gRpgWorld
 _020C36C0: .word gLogicThink
@@ -7833,7 +7833,7 @@ _020C3714:
 	mov r0, r9, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r5
 	mov r6, r0
 	bl _ZN4Unit9getItemIdEi
@@ -7883,7 +7883,7 @@ _020C37BC:
 	mov r0, r9, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r5
 	mov r6, r0
 	bl _ZN4Unit9getItemIdEi
@@ -7934,7 +7934,7 @@ _020C3868:
 	mov r0, r9, lsl #1
 	ldrh r0, [r8, r0]
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r5
 	mov r6, r0
 	bl _ZN4Unit9getItemIdEi
@@ -8129,7 +8129,7 @@ _020C3B3C:
 	ldr r0, _020C3BEC ; =0x020AF81C
 	mov r1, r4
 	str r4, [r7, #0xc]
-	bl _ZN11CPlayLoader8stepLoadEi
+	bl _ZN11CPlayLoader10setEnabledEi
 	ldr r0, _020C3BF0 ; =g3DSpriteCtrl
 	ldr r0, [r0]
 	bl _ZN13C3DSpriteCtrl7acquireEv
@@ -8429,14 +8429,14 @@ _020C3F58:
 	ldr r4, _020C488C ; =0x020AF81C
 	mov r1, r5
 	mov r0, r4
-	bl _ZN11CPlayLoader8stepLoadEi
+	bl _ZN11CPlayLoader10setEnabledEi
 	mov r0, r4
 	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
 	bne _020C4304
 	ldr r1, [r9, #4]
 	mov r0, r4
-	bl FUN_02044de0
+	bl _ZN11CPlayLoader11startQueuedEP14CScreenManager
 	cmp r0, #0
 	bne _020C4304
 	mov r4, #6
@@ -8449,12 +8449,12 @@ _020C3F58:
 	mov r0, r4
 	mov r2, r8
 	mov r3, r8
-	bl _ZN11AudioPlayer12FUN_0202c364Eill
+	bl _ZN11AudioPlayer14playPendingBgmEill
 	mov r0, r4
 	mov r1, r5
 	mov r2, r8
 	mov r3, r8
-	bl _ZN11AudioPlayer12FUN_0202c364Eill
+	bl _ZN11AudioPlayer14playPendingBgmEill
 	b _020C4304
 _020C3FFC:
 	mov r0, r9
@@ -8513,7 +8513,7 @@ _020C40A8:
 	cmp r0, #0
 	bne _020C40E8
 	ldr r0, _020C488C ; =0x020AF81C
-	bl _ZN11CPlayLoader12isFadeActiveEv
+	bl _ZN11CPlayLoader14getQueuedCountEv
 	cmp r0, #0
 	bne _020C40E8
 	ldrb r0, [r9, #0x1f]
@@ -8713,7 +8713,7 @@ _020C4368:
 	bne _020C4458
 	mov r0, r7
 	ldr r7, _020C4884 ; =g2DAdventureLogic
-	bl _ZN11CPlayLoader12isFadeActiveEv
+	bl _ZN11CPlayLoader14getQueuedCountEv
 	cmp r0, #0
 	ldreqb r0, [r9, #0x1f]
 	cmpeq r0, #0
@@ -8770,7 +8770,7 @@ _020C4458:
 	cmp r0, #0
 	bne _020C449C
 	mov r0, r10
-	bl _ZN11CPlayLoader12isFadeActiveEv
+	bl _ZN11CPlayLoader14getQueuedCountEv
 	cmp r0, #0
 	moveq r7, #0
 _020C449C:
@@ -8850,7 +8850,7 @@ _020C45A8:
 	cmp r0, #0
 	bne _020C45D4
 	mov r0, r10
-	bl _ZN11CPlayLoader12isFadeActiveEv
+	bl _ZN11CPlayLoader14getQueuedCountEv
 	cmp r0, #0
 	bne _020C45D4
 	ldrb r0, [r9, #0x1f]
@@ -9099,7 +9099,7 @@ FUN_ov0_020c48e4: ; 0x020C48E4
 	cmp r0, #0x1f
 	bne _020C4948
 	ldr r0, [r4]
-	bl FUN_ov131_02141b2c
+	bl _ZN10CUtilLogic14setLogicActiveEh
 _020C4948:
 	mov r2, #0
 	add r0, sp, #4
@@ -9131,7 +9131,7 @@ _020C499C:
 	beq _020C49E4
 	ldr r0, [r5]
 	mov r2, r7
-	bl FUN_02056a88
+	bl _ZN8C2DGChar12findUnitCharEii
 	mov r1, r0
 	ldr r0, [r5]
 	bl FUN_020571e0
@@ -9523,7 +9523,7 @@ _020C4F10:
 	ldr r0, _020C5000 ; =0x020A9C40
 	add r1, sp, #4
 	add r2, sp, #0
-	bl FUN_020460c0
+	bl _ZN9CRpgWorld15getScriptResultEPiS0_
 	ldr r1, [sp, #4]
 	ldr r0, _020C500C ; =0x00000192
 	cmp r1, r0
@@ -9581,7 +9581,7 @@ _020C4FBC:
 	bl FUN_0205e164
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C4FEC: .word unk_0209A200
+_020C4FEC: .word gSceneArchives
 _020C4FF0: .word ov0_020D6100
 _020C4FF4: .word g3DDevice
 _020C4FF8: .word gSprButtonCtrl
@@ -9648,7 +9648,7 @@ FUN_ov0_020c5054: ; 0x020C5054
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r7
-	bl _ZN11CPlayLoader12isFadeActiveEv
+	bl _ZN11CPlayLoader14getQueuedCountEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, _020C5174 ; =0x0209A3E0
@@ -9739,7 +9739,7 @@ FUN_ov0_020c5180: ; 0x020C5180
 	addne sp, sp, #0x20
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r8
-	bl _ZN11CPlayLoader12isFadeActiveEv
+	bl _ZN11CPlayLoader14getQueuedCountEv
 	cmp r0, #0
 	addne sp, sp, #0x20
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -9833,7 +9833,7 @@ _020C5384:
 	ldr r2, _020C55D8 ; =gSprButtonCtrl
 	ldrh r1, [r5, #0xfa]
 	ldr r0, [r2]
-	bl FUN_ov16_0210eab4
+	bl _ZN14CSprButtonCtrl12removeButtonEt
 	add r0, r5, #0x100
 	ldrsh r1, [r0, #4]
 	ldrsh r2, [r0, #6]
@@ -10010,7 +10010,7 @@ _020C5618:
 	mov r0, r4
 	mov r2, r10
 	add r1, r5, #0xd
-	bl FUN_02044754
+	bl _ZN11CPlayLoader12unloadScriptEii
 	add r5, r5, #1
 _020C562C:
 	cmp r5, #3
@@ -10753,7 +10753,7 @@ _020C60C4:
 	bl FUN_ov16_020f7c44
 	mov r11, r0
 	mov r0, r7
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	ldr r1, [r8, #0xa0]
 	ldrsh r3, [r9, #0x22]
 	add r1, r1, #0x164
@@ -10860,7 +10860,7 @@ _020C6294:
 _020C62B0: .word 0x000051F4
 _020C62B4: .word gPlayLoader
 _020C62B8: .word ov0_020D5B94
-_020C62BC: .word unk_0209A200
+_020C62BC: .word gSceneArchives
 _020C62C0: .word 0x4BB834C8
 _020C62C4: .word 0x0000044D
 _020C62C8: .word 0x000003E9
@@ -10973,7 +10973,7 @@ _020C63FC:
 	add r6, sp, #0x108
 _020C6448:
 	mov r0, r8
-	bl FUN_02045950
+	bl _ZN9CRpgWorld17getCurrentMapNameEv
 	mov r1, r0
 	ldr r0, [r6, r9, lsl #2]
 	bl STD_CompareString
@@ -10998,7 +10998,7 @@ _020C6474:
 	str r1, [r4, #0x30]
 	moveq r9, #0
 	ldrsh r8, [r4, #0x22]
-	bl FUN_02044494
+	bl _ZN11CPlayLoader12getDirectionEv
 	ldr r2, [r7, #0x434]
 	ldr r1, [r7, #0x438]
 	add r2, r7, r2, lsl #6
@@ -11020,10 +11020,10 @@ _020C6474:
 	mov r1, r8
 	mov r3, r10
 	str r9, [sp, #0xc]
-	bl FUN_02037c98
+	bl _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
 	mov r0, r6
 	mov r1, r8
-	bl FUN_02037fb0
+	bl _ZN15CSceneDirection14startMapObjectEi
 	ldr r2, _020C6A00 ; =0x0000052E
 	mov r0, r6
 	mov r1, r8
@@ -11040,11 +11040,11 @@ _020C6474:
 	mov r0, r6
 	mov r1, r8
 	sub r3, r10, #5
-	bl FUN_02038554
+	bl _ZN15CSceneDirection17playMapObjectClipEiPKci
 	mov r0, r6
 	mov r1, r8
 	mov r2, r9
-	bl FUN_020388c0
+	bl _ZN15CSceneDirection17setMapObjectLayerEii
 	b _020C65A8
 _020C656C:
 	add r1, sp, #0x84
@@ -11058,10 +11058,10 @@ _020C656C:
 	mov r1, r8
 	mov r3, #4
 	str r10, [sp, #0xc]
-	bl FUN_02037c98
+	bl _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
 	mov r0, r6
 	mov r1, r8
-	bl FUN_02037fb0
+	bl _ZN15CSceneDirection14startMapObjectEi
 _020C65A8:
 	ldr r0, [r4, #8]
 	mov r9, #0
@@ -11069,7 +11069,7 @@ _020C65A8:
 	ldmia r4, {r2, r3}
 	mov r0, r6
 	mov r1, r8
-	bl FUN_02038058
+	bl _ZN15CSceneDirection15setMapObjectPosEillli
 	str r9, [sp]
 	str r9, [sp, #4]
 	ldr r3, [r4, #0x24]
@@ -11077,7 +11077,7 @@ _020C65A8:
 	mov r1, r8
 	mov r2, r9
 	rsb r3, r3, #0x168000
-	bl FUN_020381a0
+	bl _ZN15CSceneDirection15setMapObjectRotEillli
 	ldr r0, [r4, #0x30]
 	ldr r3, [r5, #0xa0]
 	sub r0, r0, #1
@@ -11198,7 +11198,7 @@ _020C6764:
 	ldr r0, _020C69F8 ; =0x020AF81C
 	orr r1, r1, #8
 	strh r1, [r2, r3]
-	bl FUN_02044494
+	bl _ZN11CPlayLoader12getDirectionEv
 	ldr r2, [r7, #0x434]
 	ldr r1, [r7, #0x438]
 	add r2, r7, r2, lsl #6
@@ -11216,20 +11216,20 @@ _020C6764:
 	mov r1, r10
 	mov r3, #4
 	str r8, [sp, #0xc]
-	bl FUN_02037c98
+	bl _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
 	mov r0, r7
 	mov r1, r10
-	bl FUN_02037fb0
+	bl _ZN15CSceneDirection14startMapObjectEi
 	ldr r2, _020C6A10 ; =0x020D5BB0
 	mov r0, r7
 	mov r1, r10
-	bl FUN_020383c4
+	bl _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc
 	ldr r1, [r4, #8]
 	mov r0, r7
 	stmia sp, {r1, r6}
 	ldmia r4, {r2, r3}
 	mov r1, r10
-	bl FUN_02038058
+	bl _ZN15CSceneDirection15setMapObjectPosEillli
 	str r6, [sp]
 	str r6, [sp, #4]
 	ldr r3, [r4, #0x24]
@@ -11237,7 +11237,7 @@ _020C6764:
 	mov r1, r10
 	mov r2, r6
 	rsb r3, r3, #0x168000
-	bl FUN_020381a0
+	bl _ZN15CSceneDirection15setMapObjectRotEillli
 	ldr r0, [r9]
 	bl FUN_ov16_020f8b6c
 	ldr r2, [r4, #0x24]
@@ -11526,7 +11526,7 @@ _020C6C64:
 	add sp, sp, #0x2ec
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C6C90: .word ov0_020D5BB8
-_020C6C94: .word unk_0209A200
+_020C6C94: .word gSceneArchives
 	arm_func_end FUN_ov0_020c6a1c
 
 	arm_func_start FUN_ov0_020c6c98
@@ -11550,7 +11550,7 @@ FUN_ov0_020c6ca8: ; 0x020C6CA8
 	add r1, sp, #4
 	add r2, sp, #0
 	mov r0, r5
-	bl FUN_020460c0
+	bl _ZN9CRpgWorld15getScriptResultEPiS0_
 	ldr r1, [sp, #4]
 	ldr r0, _020C6D60 ; =0x00000192
 	cmp r1, r0
@@ -11563,7 +11563,7 @@ FUN_ov0_020c6ca8: ; 0x020C6CA8
 	ldr r4, _020C6D64 ; =0x020AF81C
 	mov r1, #1
 	mov r0, r4
-	bl _ZN11CPlayLoader8stepLoadEi
+	bl _ZN11CPlayLoader10setEnabledEi
 	mov r0, r4
 	bl _ZN11CPlayLoader9isLoadingEv
 	cmp r0, #0
@@ -11700,7 +11700,7 @@ _020C6E9C:
 	b _020C6E9C
 _020C6EA4: .word g2DGChar
 _020C6EA8: .word ov0_020D5BC0
-_020C6EAC: .word unk_0209A200
+_020C6EAC: .word gSceneArchives
 _020C6EB0: .word ov0_020D5BCC
 _020C6EB4: .word ov0_020D5BDC
 _020C6EB8: .word ov0_020D6100
@@ -13339,7 +13339,7 @@ _020C849C:
 	bl _ZN10FileSystem22ReadFileByNameDeferredEPPviPKcPa
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C84E8: .word unk_0209A200
+_020C84E8: .word gSceneArchives
 _020C84EC: .word ov0_020D5D3C
 _020C84F0: .word ov0_020D5D48
 _020C84F4: .word ov0_020D5D58
@@ -14223,7 +14223,7 @@ _020C90D0:
 	ldmfd sp!, {r4, r5, r6, pc}
 _020C9104: .word unk_020AA044
 _020C9108: .word ov0_020D5D9C
-_020C910C: .word unk_0209A200
+_020C910C: .word gSceneArchives
 	arm_func_end FUN_ov0_020c8f24
 
 	arm_func_start FUN_ov0_020c9110
@@ -14556,7 +14556,7 @@ FUN_ov0_020c954c: ; 0x020C954C
 	ldr r1, [r1, #0x18]
 	blx r1
 	ldmfd sp!, {r3, r4, r5, pc}
-_020C95B4: .word unk_0209A200
+_020C95B4: .word gSceneArchives
 _020C95B8: .word 0x04001010
 	arm_func_end FUN_ov0_020c954c
 
@@ -14669,7 +14669,7 @@ _020C96E0:
 	cmp r0, #0
 	beq _020C9714
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mlane r1, r7, r4, r8
 	ldrne r1, [r1, #0x1cc]
@@ -14734,7 +14734,7 @@ _020C97BC:
 	cmp r0, #0
 	beq _020C9860
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r7, r0
 	beq _020C9860
 	mov r0, #0x14
@@ -15051,7 +15051,7 @@ _020C9C64:
 	cmp r0, #0
 	beq _020C9DAC
 	mov r1, r11
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r6, r0
 	beq _020C9DAC
 	ldr r0, [r10, #0x1fc]
@@ -15236,7 +15236,7 @@ _020C9EF0:
 	cmp r0, #0
 	beq _020C9F94
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _020C9F94
 	mla r8, r7, r11, r10
@@ -15315,7 +15315,7 @@ _020CA014:
 	cmp r0, #0
 	beq _020CA064
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mlane r0, r6, r8, r10
 	ldrne r9, [r0, #0x19c]
@@ -15507,7 +15507,7 @@ _020CA2D8:
 	cmp r0, #0
 	beq _020CA370
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _020CA370
 	mla r0, r8, r11, r10
@@ -15579,7 +15579,7 @@ _020CA3E4:
 	cmp r0, #0
 	beq _020CA420
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mlane r0, r5, r7, r10
 	ldrne r1, [r0, #0x19c]
@@ -16119,7 +16119,7 @@ _020CABB0:
 	cmp r0, #0
 	beq _020CABDC
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r2, r0
 	beq _020CABDC
 	mov r0, r4
@@ -16310,7 +16310,7 @@ FUN_ov0_020cae30: ; 0x020CAE30
 	str r0, [r7, #0x30]
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0204c420
+	bl _ZN11CLogicThink20countActiveTeamUnitsEi
 	str r0, [r7, #0x34]
 	ldr r0, _020CAEFC ; =0x0209A454
 	strb r4, [r0, #0x30]
@@ -17675,7 +17675,7 @@ _020CC140:
 	ldrh r1, [r12]
 	ldr r0, [r0]
 	strh r1, [r2]
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	add r3, sp, #0xc
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
@@ -18160,7 +18160,7 @@ FUN_ov0_020cc844: ; 0x020CC844
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, _020CC928 ; =gCameraCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_020f7c34
+	bl _ZN11CCameraCtrl18getCurrentRotationEv
 	mov r1, r0
 	add r0, r7, #0x420
 	add r0, r0, #0x1000
@@ -18793,7 +18793,7 @@ _020CD068:
 	str r7, [sp, #0x14]
 	str r5, [sp, #0x18]
 	str r3, [sp, #0x1c]
-	bl FUN_020554b0
+	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	mov r2, #0x100
 	add r1, sp, #0x14
 	str r2, [sp, #4]
@@ -18856,7 +18856,7 @@ _020CD134:
 	mov r1, r0
 	mov r0, r8
 	mov r2, r5
-	bl FUN_020554b0
+	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	mov r1, r0
 	mov r0, r8
 	mov r2, r5
@@ -18907,7 +18907,7 @@ FUN_ov0_020cd1b8: ; 0x020CD1B8
 	bl FUN_ov0_020d2854
 	mov r0, #1
 	ldmfd sp!, {r3, pc}
-_020CD1E8: .word unk_0209A200
+_020CD1E8: .word gSceneArchives
 _020CD1EC: .word gAllocator
 	arm_func_end FUN_ov0_020cd1b8
 
@@ -19652,7 +19652,7 @@ _020CDCE0:
 	add sp, sp, #0x110
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020CDCF0: .word ov0_020D6028
-_020CDCF4: .word unk_0209A200
+_020CDCF4: .word gSceneArchives
 _020CDCF8: .word g3DPlaneCtrl
 _020CDCFC: .word ov0_020D6050
 	arm_func_end FUN_ov0_020cdc74
@@ -21147,22 +21147,22 @@ FUN_ov0_020cf0b0: ; 0x020CF0B0
 	mov r2, r4
 	mov r3, r6
 	strb r6, [r5, #0x38]
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	mov r2, r7
 	add r0, r5, #0x3a
 	mov r1, r6
 	mov r3, r6
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	mov r2, r4
 	add r0, r5, #0x3e
 	mov r1, r6
 	mov r3, r6
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r5, #0x3e
 	mov r1, r6
 	mov r3, r6
 	mov r2, #0x15
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	add sp, sp, #0x18
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020CF258: .word g3DPlaneCtrl
@@ -21403,22 +21403,22 @@ FUN_ov0_020cf47c: ; 0x020CF47C
 	mov r2, r5
 	mov r3, r6
 	strb r6, [r10, #0x38]
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	mov r2, r4
 	add r0, r10, #0x3a
 	mov r1, r6
 	mov r3, r6
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	mov r2, r5
 	add r0, r10, #0x3e
 	mov r1, r6
 	mov r3, r6
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r10, #0x3e
 	mov r1, r6
 	mov r3, r6
 	mov r2, #0x18
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	add sp, sp, #0x18
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _020CF630: .word g3DPlaneCtrl
@@ -21525,22 +21525,22 @@ FUN_ov0_020cf638: ; 0x020CF638
 	mov r2, r5
 	mov r3, r6
 	strb r6, [r10, #0x38]
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	mov r2, r4
 	add r0, r10, #0x3a
 	mov r1, r6
 	mov r3, r6
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	mov r2, r5
 	add r0, r10, #0x3e
 	mov r1, r6
 	mov r3, r6
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r10, #0x3e
 	mov r1, r6
 	mov r3, r6
 	mov r2, #0x1a
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	add sp, sp, #0x18
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _020CF808: .word g3DPlaneCtrl
@@ -21654,22 +21654,22 @@ FUN_ov0_020cf810: ; 0x020CF810
 	mov r2, r5
 	mov r3, r6
 	strb r6, [r8, #0x38]
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	mov r2, r4
 	add r0, r8, #0x3a
 	mov r1, r6
 	mov r3, r6
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	mov r2, r5
 	add r0, r8, #0x3e
 	mov r1, r6
 	mov r3, r6
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r8, #0x3e
 	mov r1, r6
 	mov r3, r6
 	mov r2, #0x1c
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	add sp, sp, #0x18
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _020CF9FC: .word g3DPlaneCtrl
@@ -22756,7 +22756,7 @@ _020D096C:
 	mov r1, r1, lsl #0x10
 	ldr r0, [r0]
 	mov r1, r1, lsr #0x10
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	str r5, [r4, #0x14c]
 	str r5, [r4, #0x150]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -23469,7 +23469,7 @@ FUN_ov0_020d1300: ; 0x020D1300
 	bl _ZN10C3DSprFile10loadToVramEihi
 	add sp, sp, #0xc
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_020D1358: .word unk_0209A200
+_020D1358: .word gSceneArchives
 _020D135C: .word g3DPlaneCtrl
 _020D1360: .word ov0_020D609C
 	arm_func_end FUN_ov0_020d1300

@@ -61,9 +61,9 @@
 .public _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
 .public _ZN12C3DPlaneCtrl6setPosEiss
-.public _ZN14CSprButtonCtrl17createPlaneButtonEttii
-.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
-.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl14addPlaneButtonEttii
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_0210e69c
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gBgMenuManager
@@ -79,9 +79,9 @@
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _s32_div_f
-.public FUN_0207273c
+.public _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 .public gPlayMatchSeed
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public FUN_ov16_0210fc74
 .public FUN_ov16_0210ec34

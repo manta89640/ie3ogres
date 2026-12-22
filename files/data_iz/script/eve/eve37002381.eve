@@ -1,0 +1,279 @@
+function 1, 0x2000 {
+    switch G12 {
+        case 2, 1
+        if eq(op_4003(op_4008()), 1) {
+            open_unit_message 1, op_4008(), 0, 2
+        }
+        else 2 {
+            open_unit_message 2, op_4008(), 0, 2
+        }
+        show_message @"やった！　{決|き}まったぞ！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 2
+        if eq(op_4003(op_4008()), 1) {
+            open_unit_message 2, op_406a(2, 1), 0, 2
+        }
+        else 2 {
+            open_unit_message 1, op_406a(1, 1), 0, 2
+        }
+        show_message @"くそっ！\n{次|つぎ}は　{絶対|ぜったい}に{止|と}めてみせる！", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 3
+        if eq(op_4003(op_4008()), 1) {
+            open_unit_message 1, op_4008(), 0, 2
+        }
+        else 2 {
+            open_unit_message 2, op_4008(), 0, 2
+        }
+        show_message @"ああっ！　し　しまった！"
+        close_message
+        wait 10
+        break 2
+        case 2, 4
+        if eq(op_4003(op_4008()), 1) {
+            open_unit_message 2, op_406a(2, 1), 0, 2
+        }
+        else 2 {
+            open_unit_message 1, op_406a(1, 1), 0, 2
+        }
+        show_message @"オレたちは　{気|き}を{抜|ぬ}かないで\nいきましょう！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 5
+        if eq(op_4003(op_4009()), 1) {
+            open_unit_message 1, op_4009(), 0, 2
+        }
+        else 2 {
+            open_unit_message 2, op_4009(), 0, 2
+        }
+        show_message @"くそっ！　{次|つぎ}は{決|き}めてやるぞ！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 6
+        if eq(op_4003(op_4009()), 1) {
+            open_unit_message 2, op_406a(2, 1), 0, 2
+        }
+        else 2 {
+            open_unit_message 1, op_406a(1, 1), 0, 2
+        }
+        show_message @"そうかんたんに　{点|てん}はやらないぞ！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 7
+        if eq(op_4003(op_4009()), 1) {
+            open_unit_message 1, op_4009(), 0, 2
+        }
+        else 2 {
+            open_unit_message 2, op_4009(), 0, 2
+        }
+        show_message @"くそっ！　{決|き}まらなかったか！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 8
+        if eq(op_4003(op_4009()), 1) {
+            open_unit_message 2, op_406a(2, 1), 0, 2
+        }
+        else 2 {
+            open_unit_message 1, op_406a(1, 1), 0, 2
+        }
+        show_message @"{今|いま}のシュート　もしも\nまっすぐ{決|き}まっていたら…！\n{油断|ゆだん}は{禁物|きんもつ}だぞ！", "", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 9
+        if op_406c() {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"やったあ！\nオレたちが　{勝|か}ったんだ！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 10
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"くそっ　{同点|どうてん}か。\n{次|つぎ}こそは　{勝|か}ってみせるぞ！", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 11
+        if 1 {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"うん　いい{試合|しあい}だ！\nみんな　{最後|さいご}までがんばろう！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 12
+        if op_406c() {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"く　くそっ…！\nもっと　がんばって{特訓|とっくん}しないと！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 13
+        if lt(op_4006(2), op_4006(1)) {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"まだまだ　{油断|ゆだん}は{禁物|きんもつ}です！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 14
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"{次|つぎ}で{勝負|しょうぶ}を{決|き}める！\nみんな　がんばりましょう！", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 15
+        if 1 {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"{同点|どうてん}か。\nでも　まだチャンスはある！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 16
+        if lt(op_4006(2), op_4006(1)) {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"{最後|さいご}まで　あきらめないぞ！\n{勝負|しょうぶ}はこれからだ！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 17
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"{最後|さいご}まで　あきらめない！\n{円堂|えんどう}さんに　そう{教|おそ}わったんだ！", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 18
+        if 1 {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"ふう　すごい{試合|しあい}だ…。\nいい{特訓|とっくん}になりそうです！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 19
+        if lt(op_4006(2), op_4006(1)) {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"まだまだ　{油断|ゆだん}は{禁物|きんもつ}です！\nみんな　がんばりましょう！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 20
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"ふう　まだ{同点|どうてん}か。\nこれは　いい{特訓|とっくん}になるぞ！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 21
+        if 1 {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"{最後|さいご}まで　あきらめない！\n{円堂|えんどう}さんに　そう{教|おそ}わったんだ！", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 22
+        if lt(op_4006(2), op_4006(1)) {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"{最後|さいご}まであきらめないヤツに\n{勝利|しょうり}の{女神|めがみ}は　ほほえむ！\n{円堂|えんどう}さんに　そう{教|おそ}わったんだ！", "", "", "", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 23
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @"よし　ＰＫだ！\n{気合|きあい}を{入|い}れていきましょう！", "", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 24
+        if 1 {
+            open_unit_message 2, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 1, G21, 0, 2
+        }
+        show_message @"{負|ま}けたく…　ない！", ""
+        close_message
+        wait 10
+        break 2
+        case 2, 25
+        if 1 {
+            open_unit_message 1, G21, 0, 2
+        }
+        else 2 {
+            open_unit_message 2, G21, 0, 2
+        }
+        show_message @""
+        close_message
+        wait 10
+        break 2
+    }
+}

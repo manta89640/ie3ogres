@@ -35,7 +35,7 @@ void CMainAdventureScreenTaisenResult::updateKeys(u16 pressed, u16 held)
     }
     if (phase == 5 && page == 0 && (pressed & PAD_BUTTON_B)) {
         gAudioPlayer.playEffect(4);
-        gSprButtonCtrl->activateButton(1);
+        gSprButtonCtrl->pressButton(1);
         beginExit();
     }
 }

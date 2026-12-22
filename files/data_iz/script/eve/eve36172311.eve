@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"エドガーさまが\nこの{白|しろ}い　お{馬|うま}にのったら\n{王子|おうじ}さまみたいだろうなあ。", "", "", ""
+    close_message
+}

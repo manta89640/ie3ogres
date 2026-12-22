@@ -25,7 +25,7 @@
 .public _ZN10CAllocator10deallocateEPv
 .public __cxa_vec_delete
 .public FUN_ov16_020fb4f8
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public FUN_ov16_020fc288
 .public FUN_ov16_020fb504
 .public g3DDevice
@@ -36,7 +36,7 @@
 .public FUN_ov16_020fbf60
 .public FUN_ov16_020fbe94
 .public FUN_ov16_020fbee8
-.public unk_0208F6F0
+.public gWorldScale
 .public _ZN7Archive22GetCharacterMotionPathEP4UnitiPcS2_
 .public _ZN7Archive31GetCharacterMotionSizeAndOffsetEPviiPlPm
 .public FUN_ov16_020fb94c

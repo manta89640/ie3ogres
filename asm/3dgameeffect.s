@@ -368,7 +368,7 @@ _0205B998:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _0205B9AC: .word unk_0208C460
 _0205B9B0: .word gNsbResourceMan
-_0205B9B4: .word unk_0208F6F0
+_0205B9B4: .word gWorldScale
 	arm_func_end FUN_0205b768
 
 	arm_func_start FUN_0205b9b8

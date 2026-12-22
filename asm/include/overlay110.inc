@@ -5,7 +5,7 @@
 .public sprintf
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
 .public gRouteTeamState
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 .public gLogicThink
 .public MIi_CpuClearFast
@@ -20,7 +20,7 @@
 .public FUN_ov16_020eef1c
 .public FUN_ov16_020eee80
 .public gFont12Manager
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public MI_CpuCopy8
 .public _ZN4Unit11getSaveDataEv
 .public _Z12UnitSaveCopyP12st_unit_savePKS_

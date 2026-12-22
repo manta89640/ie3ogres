@@ -990,8 +990,8 @@ _ZN11CLogicThink17SetNextEnemyLevelEP12st_save_userha: ; 0x02074588
 	bx lr
 	arm_func_end _ZN11CLogicThink17SetNextEnemyLevelEP12st_save_userha
 
-	arm_func_start FUN_02074594 ; https://decomp.me/scratch/jvNFq
-FUN_02074594: ; 0x02074594
+	arm_func_start _ZN17CTeamTacticsTable17setBinderTeamOpenEii ; https://decomp.me/scratch/jvNFq
+_ZN17CTeamTacticsTable17setBinderTeamOpenEii: ; 0x02074594
 	stmfd sp!, {r3, lr}
 	mov r3, #0
 	mov lr, r3, lsl r1
@@ -1009,10 +1009,10 @@ FUN_02074594: ; 0x02074594
 	str r2, [r0, #0x34]
 	str r3, [r0, #0x38]
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_02074594
+	arm_func_end _ZN17CTeamTacticsTable17setBinderTeamOpenEii
 
-	arm_func_start FUN_020745d8 ; binder_open_ScoolFlg
-FUN_020745d8: ; 0x020745D8
+	arm_func_start _ZN17CTeamTacticsTable19setBinderSchoolOpenEii ; binder_open_ScoolFlg
+_ZN17CTeamTacticsTable19setBinderSchoolOpenEii: ; 0x020745D8
 	stmfd sp!, {r3, lr}
 	mov r3, #0
 	mov lr, r3, lsl r1
@@ -1030,7 +1030,7 @@ FUN_020745d8: ; 0x020745D8
 	str r2, [r0, #0x3c]
 	str r3, [r0, #0x40]
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_020745d8
+	arm_func_end _ZN17CTeamTacticsTable19setBinderSchoolOpenEii
 
 	arm_func_start FUN_0207461c ; https://decomp.me/scratch/cRL8z
 FUN_0207461c: ; 0x0207461C
@@ -1061,8 +1061,8 @@ _02074658:
 	bx lr
 	arm_func_end FUN_0207461c
 
-	arm_func_start FUN_0207467c ; usableFieldFlgWC_
-FUN_0207467c: ; 0x0207467C
+	arm_func_start _ZN17CTeamTacticsTable16setFieldUsableWcEii ; usableFieldFlgWC_
+_ZN17CTeamTacticsTable16setFieldUsableWcEii: ; 0x0207467C
 	cmp r1, #0
 	bxlt lr
 	cmp r1, #0x100
@@ -1088,7 +1088,7 @@ _020746B8:
 	and r0, r2, r0
 	strb r0, [r3, r1, asr #3]
 	bx lr
-	arm_func_end FUN_0207467c
+	arm_func_end _ZN17CTeamTacticsTable16setFieldUsableWcEii
 
 	arm_func_start _ZN4Unit15incrementStat90Ev ; miniGameTotal
 _ZN4Unit15incrementStat90Ev: ; 0x020746DC

@@ -95,7 +95,7 @@
 .public _ZN9BallState13setBallLockedEi
 .public _ZN11CLogicThink20isWirelessBattleHostEv
 .public FUN_0204b540
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit14getPositionIdxEi
 .public OS_Terminate
 .public _ZN9CUtilGame19clearUnitSkillFlagsEP4Unit
@@ -116,7 +116,7 @@
 .public _ZN9CUtilGame18setTeamTacticsModeEii
 .public _ZN9CUtilGame20setFieldScrollBoundsEiiii
 .public _ZN9CUtilGame15resetShootMeterEv
-.public FUN_020725ac
+.public _ZN11CLogicThink15updateTeamMaxTpEi
 .public FUN_02072560
 .public _ZN11CLogicThink18applyFormationDataEtiPb
 .public FUN_0204fb58
@@ -157,11 +157,11 @@
 .public unk_02099E98
 .public gPlayScreenCtx
 .public gFieldEnvShootLines
-.public unk_0208F6F0
+.public gWorldScale
 .public gMatchPhysicsConsts
 .public gPkDebugEnable
 .public _ZN9CUtilGame24recordUnitMatchStatEventEP4Uniti
-.public FUN_020726d0
+.public _ZN11CLogicThink13setEnemyLevelEii
 .public _ZN11CLogicThink14SetNextRuleIdxEP12st_save_userh
 .public _ZN14BattleRuleInfo17enableSpecialRuleEv
 .public FUN_0206f19c
@@ -173,7 +173,7 @@
 .public gTeamTacticsTable
 .public unk_0209BE4C
 .public unk_0209BEFC
-.public _ZN11CLogicThink18loadUnitSearchDataEv
+.public _ZN11CLogicThink19loadScoutSearchDataEv
 .public FUN_020732d8
 .public _ZN8CUnitMan7getUnitEi
 .public _ZN4Unit14isStatusFlag10Ev
@@ -186,7 +186,7 @@
 .public _ZN11STeamRoster9getUnitNoEi
 .public FUN_0204fbfc
 .public FUN_02050930
-.public _ZN11CLogicThink21releaseUnitSearchDataEv
+.public _ZN11CLogicThink19freeScoutSearchDataEv
 .public FUN_0206f9dc
 .public _Z14GetUnitTeamIdxP4Unit
 .public _ZN8CUnitMan15removeCompanionEs

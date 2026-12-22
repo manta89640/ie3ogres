@@ -49,7 +49,7 @@ void _Z16UnitHasWaypointsPK4Unit(void);
 void _Z17IsBattleRuleTimedPv(void);
 void _Z18CalcStepAngleDeltaP8FieldPosS0_t(void);
 void _Z18ClampAngleDiffStepPttt(void);
-void _Z18FindActiveUnitByNoti(void);
+void _Z18FindActiveUnitByNoii(void);
 void _Z18GetBattleRuleFlagAPv(void);
 void _Z18GetBattleRuleFlagBPv(void);
 void _Z18GetBattleRuleFlagCPv(void);
@@ -151,7 +151,7 @@ void _ZN9CUtilGame19setMatchClockFrozenEh(void);
 void _ZN9CUtilGame18setShootChainBonusEs(void);
 void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
 void _ZN9CUtilGame19getMatchActionTimerEv(void);
-void _ZN9CUtilGame19getTacticsStatBonusEP4Uniti(void);
+void _ZN13STacticsState18getActiveTacticsIdEv(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
@@ -525,7 +525,7 @@ asm void CUtilGame::resetSetPieceAutoKick(void)
     bl _ZN11CLogicThink11getTeamInfoEi
     mov r4, r0
     mov r0, r5
-    bl _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
+    bl _ZN13STacticsState18getActiveTacticsIdEv
     mov r5, r0
     mov r0, r6
     mov r1, r5
@@ -1601,7 +1601,7 @@ f35_L0:
     tst r1, #0x4000
     orrne r0, r0, #0x8000
     mov r1, r6
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     ldrnesh r0, [r0, #0x94]
     strneh r0, [r4, #4]
@@ -1689,7 +1689,7 @@ f35_L4:
     add r0, r0, #0x400
     ldrh r0, [r0, #0x68]
     mov r1, r6
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     movs r8, r0
     beq f35_L5
     mla r1, r9, r10, r7
@@ -1748,7 +1748,7 @@ f35_L8:
     mov r0, r10, lsl #1
     ldrh r0, [r5, r0]
     mov r1, r6
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     cmp r0, #0
     strneb r4, [r0, #0x83]
     add r10, r10, #1
@@ -2054,12 +2054,30 @@ f39_L1:
 #endif
 
 #ifdef NONMATCHING
-void CUtilGame::updateShootBattleStateF(void)
+int CUtilGame::adjustUnitTpPercent(int unitNo, int percent, int useMaximum)
 {
-
+    Unit *unit = FindActiveUnitByNo(unitNo, 0);
+    if (!unit) {
+        return -1;
+    }
+    int current = unit->getCurrentTp();
+    if (isEventPlaying()) {
+        return current;
+    }
+    int base = useMaximum == 1 ? unit->getMaxTp() : current;
+    s16 adjusted = current + (s16)(base * percent / 100);
+    int maximum = unit->getMaxTp();
+    if (adjusted < 0) {
+        adjusted = 0;
+    }
+    if (adjusted > maximum) {
+        adjusted = maximum;
+    }
+    unit->setCurrentTp(adjusted);
+    return adjusted;
 }
 #else
-asm void CUtilGame::updateShootBattleStateF(void)
+asm int CUtilGame::adjustUnitTpPercent(int unitNo, int percent, int useMaximum)
 {
     stmfd sp!, {r4, r5, r6, r7, r8, lr}
     mov r5, #0
@@ -2068,7 +2086,7 @@ asm void CUtilGame::updateShootBattleStateF(void)
     mov r1, r5
     mov r7, r2
     mov r6, r3
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     movs r4, r0
     subeq r0, r5, #1
     ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -2114,12 +2132,30 @@ f40_L2:
 #endif
 
 #ifdef NONMATCHING
-void CUtilGame::updateShootBattleStateG(void)
+int CUtilGame::adjustUnitStaminaPercent(int unitNo, int percent, int useMaximum)
 {
-
+    Unit *unit = FindActiveUnitByNo(unitNo, 0);
+    if (!unit) {
+        return -1;
+    }
+    int current = unit->getCurrentSt();
+    if (isEventPlaying()) {
+        return current;
+    }
+    int base = useMaximum == 1 ? unit->getMaxSt() : current;
+    s16 adjusted = current + (s16)(base * percent / 100);
+    int maximum = unit->getMaxSt();
+    if (adjusted < 0) {
+        adjusted = 0;
+    }
+    if (adjusted > maximum) {
+        adjusted = maximum;
+    }
+    unit->setCurrentSt(adjusted);
+    return adjusted;
 }
 #else
-asm void CUtilGame::updateShootBattleStateG(void)
+asm int CUtilGame::adjustUnitStaminaPercent(int unitNo, int percent, int useMaximum)
 {
     stmfd sp!, {r4, r5, r6, r7, r8, lr}
     mov r5, #0
@@ -2128,7 +2164,7 @@ asm void CUtilGame::updateShootBattleStateG(void)
     mov r1, r5
     mov r7, r2
     mov r6, r3
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     movs r4, r0
     subeq r0, r5, #1
     ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -2174,12 +2210,12 @@ f41_L2:
 #endif
 
 #ifdef NONMATCHING
-void CUtilGame::updateShootBattleStateH(void)
+void CUtilGame::startScriptedPk(int side, BOOL resume)
 {
 
 }
 #else
-asm void CUtilGame::updateShootBattleStateH(void)
+asm void CUtilGame::startScriptedPk(int side, BOOL resume)
 {
     stmfd sp!, {r4, r5, r6, lr}
     mov r6, r0
@@ -2215,12 +2251,12 @@ f42_L3:
 #endif
 
 #ifdef NONMATCHING
-void CUtilGame::updateShootBattleStateI(void)
+void CUtilGame::startScriptedShootBattle(int unitNo, int mode, int value)
 {
 
 }
 #else
-asm void CUtilGame::updateShootBattleStateI(void)
+asm void CUtilGame::startScriptedShootBattle(int unitNo, int mode, int value)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
     mov r7, r0
@@ -2228,7 +2264,7 @@ asm void CUtilGame::updateShootBattleStateI(void)
     mov r1, #0
     mov r6, r2
     mov r5, r3
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     movs r9, r0
     ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
     bl _ZN4Unit10getTeamIdxEv
@@ -2299,12 +2335,12 @@ f43_L8:
 #endif
 
 #ifdef NONMATCHING
-void CUtilGame::clearShootBattleState(void)
+void CUtilGame::clearShootBattleState(int teamIdx)
 {
 
 }
 #else
-asm void CUtilGame::clearShootBattleState(void)
+asm void CUtilGame::clearShootBattleState(int teamIdx)
 {
     stmfd sp!, {r3, lr}
     ldr r0, =gLogicThink

@@ -1,0 +1,7 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"キミ　{今|いま}までまともに\nサッカーしたこと{無|な}いの？", "", ""
+    show_message @"そんなんで　よく\nテストを{受|う}けようと{思|おも}ったね…。", "", ""
+    close_message
+    op_305c 1713, 25, 90.0
+}

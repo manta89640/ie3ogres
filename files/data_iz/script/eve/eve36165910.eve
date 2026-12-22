@@ -1,0 +1,12 @@
+function 1, 0x2000 {
+    if and(le(50300, G5), lt(G5, 50350)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"さっき　{男|おとこ}の{人|ひと}が\n{北|きた}の{方|ほう}へ{走|はし}って{行|い}ったよ。\nなんだか　あやしかったなあ。", "", "", "", "", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"はい　チーズ！\nライオコット{島|とう}に{来|き}た\n{記念|きねん}{写真|しゃしん}をとらないとね。", "", "", "", ""
+        close_message
+    }
+}

@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"ピーピポポポ…。\nココハ　キラード{博士|はかせ}ノ{研究所|けんきゅうじょ}デス。", "", ""
+    close_message
+}

@@ -250,7 +250,7 @@ _02029AC8:
 	bl _Znwm
 	cmp r0, #0
 	beq _02029AF4
-	bl _ZN13FontManager_2C1Ev
+	bl _ZN14CFontManager_2C1Ev
 _02029AF4:
 	ldr r4, _02029B34 ; =0x02099E8C
 	mov r2, #0
@@ -286,7 +286,7 @@ FUN_02029b40: ; 0x02029B40
 	mov r1, #2
 	bl _ZN11AudioPlayer12FUN_0202b838Eiii
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7b4Ev
+	bl _ZN11AudioPlayer9isBgmIdleEv
 	cmp r0, #0
 	bne _02029B94
 	mov r4, #0x14
@@ -294,13 +294,13 @@ _02029B7C:
 	mov r0, r4
 	bl OS_Sleep
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7b4Ev
+	bl _ZN11AudioPlayer9isBgmIdleEv
 	cmp r0, #0
 	beq _02029B7C
 _02029B94:
 	ldr r5, _02029BC8 ; =gAudioPlayer
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, pc}
 	mov r4, #0x14
@@ -308,7 +308,7 @@ _02029BAC:
 	mov r0, r4
 	bl OS_Sleep
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	beq _02029BAC
 	ldmfd sp!, {r3, r4, r5, pc}
@@ -466,20 +466,20 @@ FUN_02029d14: ; 0x02029D14
 	bx lr
 	arm_func_end FUN_02029d14
 
-	arm_func_start FUN_02029d18
-FUN_02029d18: ; 0x02029D18
+	arm_func_start _ZN11CPlayLoaderD1Ev
+_ZN11CPlayLoaderD1Ev: ; 0x02029D18
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x324
 	add r0, r0, #0x1c00
-	bl FUN_0203000c
+	bl _ZN15CSceneDirectionD1Ev
 	add r0, r4, #0x90
 	bl _ZN19CSceneScriptManagerD1Ev
 	mov r0, r4
 	bl _ZN14CScreenManagerD2Ev
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_02029d18
+	arm_func_end _ZN11CPlayLoaderD1Ev
 
 	.data
 	.global unk_0208F800

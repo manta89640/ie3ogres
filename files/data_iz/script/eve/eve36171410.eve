@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"ボクたち　{日本|にっぽん}から\nおうえんに{来|き}たんだ！\nがんばってね　イナズマジャパン！", "", ""
+    close_message
+}

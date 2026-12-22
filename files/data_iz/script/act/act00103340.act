@@ -46,7 +46,7 @@ function 1, 4097 {
     setup_end &
     switch L3 {
         case 2, 0
-        set &L4, sub(op_4005("05_cm"), 10)
+        set &L4, sub(camera_sequence_frames("05_cm"), 10)
         fade_in 1 &
         play_se 2, 1 &
         timeline 0 {
@@ -124,7 +124,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 1
-        set &L4, sub(op_4005("05_cm_1"), 10)
+        set &L4, sub(camera_sequence_frames("05_cm_1"), 10)
         fade_in 1 &
         play_se 2, 2 &
         timeline 0 {

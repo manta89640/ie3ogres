@@ -4,7 +4,7 @@
 .public _ZN4Unit12isGoalkeeperEv
 .public _ZN11CLogicThink23clearUnitGoalkeeperFlagEP4Unit
 .public _ZN11CLogicThink18rebuildRosterCacheEv
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _Z18IsFieldPositionIdxi
 .public _ZN4Unit10getTeamIdxEv
 .public _ZN11CLogicThink20isGoalkeeperPositionEiii

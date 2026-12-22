@@ -1,0 +1,6 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"にゃー。（{芝生|しばふ}に{入|はい}っちゃ\nダメ！）", "", ""
+    close_message
+    op_305c 1641, 8, 90.0
+}

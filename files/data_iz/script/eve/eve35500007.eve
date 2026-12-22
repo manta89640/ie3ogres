@@ -1,0 +1,17 @@
+function 1, 0x2000 {
+    unlock_taisen_match 9, 0, 0, 0
+    unlock_taisen_match 9, 0, 1, 0
+    stop_bgm 0, 0, 500
+    load_se_bank 1, "2D_409"
+    play_se 1, 1
+    fade_out 33, 30
+    fade_in 33, 30
+    set_text_speed 4
+    open_message_window 2, 2, 0, 0, 0, 0
+    show_message @"アジア{予選|よせん}の{思|おも}い{出|で}が　よみがえる…！\nエクストラ{対戦|たいせん}ルートに\n{変化|へんか}があったみたいだ！", "", "", "", "", ""
+    open_message_window 2, 2, 0, 0, 0, 0
+    show_message @"{雷門中|らいもんちゅう}の{合宿所|がっしゅくじょ}にいる\n{火来|ひらい}{校長|こうちょう}に{話|はな}しかけてみよう！", "", "", "", "", ""
+    close_message
+    resume_bgm 0, 0, 500
+    op_40a5 37, 1
+}

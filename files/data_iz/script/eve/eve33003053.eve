@@ -1,0 +1,274 @@
+function 1, 0x2000, 1, 2 {
+    set &F2, add(35040000, op_40d9(L2))
+    if not(event_exists(F2)) {
+        set &F2, 35040000
+        op_3070 "■■■■■マップ情報がありません■■■■■"
+    }
+    set &G61, L1
+    op_3070 "■MapSetting : %8d InitMode : 0x%04x MapName : %s", F2, G61, L2
+    call_external 1, F2, 0x2000
+    set &G61, 65535
+}
+function 2, 0x2001, 3, 4 {
+    set &G56, or(G56, 128)
+    op_3070 "■MapSetting_EX" &
+    op_2000 L3, L4
+}
+function 3, 0x2002 {
+    set &F2, add(35020000, op_40d9(current_map_name()))
+    op_3070 "■NPCSet : %8d", F2
+    call_external 1, F2, 0x2000
+}
+function 4, 0x2003, 5 {
+    play_stream 0, "J10.SAD"[8] &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{一緒|いっしょ}に{行|い}くことになった！", unit_nickname(L5), "", ""[8] &
+    wait 240
+    clear_text_input_flags 32
+    close_message
+}
+function 5, 0x2004, 6 {
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed 4
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L6), ""
+    close_message
+}
+function 6, 0x2005, 7 {
+    play_stream 0, "J10.SAD"[8] &
+    set_text_input_flags or(64, 32)
+    open_portrait_message 0, 0, 0, -1, 0
+    set_text_speed -1
+    open_message_window 3, 2, 0, 0, 0, 0
+    show_message @"%s\nが{仲間|なかま}になった！", unit_nickname(L7), "" &
+    wait 240
+    clear_text_input_flags 32
+    close_message
+}
+function 7, 0x2006, 8, 9, 10, 11, 12 {
+    if eq(L11, 1) {
+        op_2005 L8
+    }
+    fade_out 0
+    set &G40, L12
+    op_407c L8, L10
+    op_4058 0
+    op_307e 6
+    set &G40, 0
+    if eq(L12, 1) {
+        op_40d1 L8, 1
+    }
+    if ne(party_status(L8), 0) {
+        op_3058 L8, L9, 479
+    }
+    if or(and(eq(L9, 0), not(op_4044(L8))), ne(L9, 0)) {
+        op_3059 L8, L9
+    }
+}
+function 8, 0x2007, 8, 11, 12 {
+    if eq(L11, 1) {
+        op_2005 L8
+    }
+    fade_out 0
+    set &G40, L12
+    op_4058 0
+    op_307e 29
+    set &G40, 0
+    if eq(L12, 1) {
+        op_40d1 L8, 1
+    }
+    if ne(party_status(op_410a()), 0) {
+        op_3058 L8, 0, 479
+    }
+    if not(op_4044(L8)) {
+        op_3059 L8, 0
+    }
+}
+function 9, 0x2008 {
+    op_3070 "■スカウトイベント開始"
+    set &G58, or(G58, 1)
+}
+function 10, 0x2009 {
+    op_3070 "■スカウトイベント終了"
+    set &G14, 1
+    if ne(party_status(G15), 0) {
+        if eq(op_4031(G15), 1) {
+            op_4092 1, G15
+        }
+        else 2 {
+            op_4092 2, G15
+        }
+    }
+    set &G15, 0
+    set &G16, 0
+    set &G58, 0
+    set &G45, 0
+    set &G36, 1
+    op_4048 op_40ca(10)
+}
+function 11, 0x200A, 13, 14, 15 {
+    set &G10, 6
+    set &G45, 1
+    set &G36, 0
+    apply_match_record L13
+    override_match_settings 0, L14, L15
+    op_40a4 G15
+    queue_game_mode 2
+    op_3070 "■ ScoutBattle ■games=%3d■team=%3d■rule=%2d", L13, L14, L15
+}
+function 12, 0x200B, 16 {
+    load_se_bank 1, "2D_011"
+    play_se 1, 201
+    wait 100
+    fade_in 2
+    load_sprite 0, "ie0108"
+    op_3087 0, 50, 100
+    op_3088 0, L16, 0, 0.0, 0.0, 0.0
+    move_sprite 0, 0, -30, 0, 1
+    show_sprite 0, 1
+    wait 50
+}
+function 13, 0x200C, 17 {
+    play_stream 0, "J12.SAD"[8] &
+    set_text_input_flags or(64, 32)
+    set_text_speed -1
+    open_message_window 4, 2, 0, 0, 0, 0
+    show_message @"%s\nを{手|て}に{入|い}れた！", item_name(L17), "", "" &
+    wait 240
+    clear_text_input_flags 32
+    close_message
+    op_404b L17
+}
+function 14, 0x200D {
+    op_3070 "■Scout Encount Effect■"
+    stop_bgm 0, 0, 500
+    load_se_bank 1, "2D_010"
+    play_se 1, 200
+    load_effect 0, 0, 6
+    set_effect_mode 0, 4
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 3.699951171875
+    timeline 0 {
+        at_frame 0 {
+            play_effect_clip 0, "00", 2
+        }
+        at_frame 28 {
+            fade_out 34, 12
+        }
+    }
+    wait 5
+    op_4037 0
+    wait 5
+    fade_out 0, 10
+    free_effect 0
+}
+function 15, 0x200E {
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"オレを{引|ひ}き{抜|ぬ}きたいだと？\nふん　{面白|おもしろ}いではないか。", "", "", ""
+    show_message @"ではオレと{勝負|しょうぶ}をしろ！\nおまえたちが{勝|か}てば{仲間|なかま}に{入|はい}ろう。\nどうするんだ？", "", "", "", "" &
+    show_yes_no_choice
+}
+function 16, 0x200F {
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"そうこなくてはな。\nでは　{始|はじ}めるぞ！", ""
+    close_message
+}
+function 17, 0x2010 {
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"やらないのか？\nではオレの{事|こと}はあきらめてくれ。", ""
+    close_message
+}
+function 18, 0x2011 {
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"やはりオレを{引|ひ}き{抜|ぬ}きたいのか？\nならここでオレとの{勝負|しょうぶ}に\n{勝|か}ってみせろ。", "", "", "", "" &
+    show_yes_no_choice
+}
+function 19, 0x2012 {
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"オ　オレが{負|ま}けた…？", ""
+    show_message @"{仕方|しかた}ない　{約束|やくそく}だからな。\nおまえたちのチームに{入|はい}ろう。", "", "", ""
+    close_message
+}
+function 20, 0x2013 {
+    open_unit_message 1, op_4015(), 0, 2
+    show_message @"…おまえたちの{負|ま}けだ。\nオレの{事|こと}はあきらめろ。", "", ""[8]
+    close_message
+}
+function 21, 0x1023
+guard not(and(G58, 1)) {
+    op_2008
+    open_unit_message 1, 0, 0, 2
+    show_message @"%s　さんは\n{住宅街|じゅうたくがい}の　どこかにいる\nと{言|い}ってましたよ！", unit_nickname(G15), "", ""
+    show_message @"{場所|ばしょ}がわからなくなったら\nケータイで{連絡|れんらく}をくださいね。", "", ""
+    show_message @"じゃあ　{後|あと}のことは{任|まか}せましたよ！", "", ""
+    close_message
+}
+function 22, 0x1028
+guard eq(op_401d(), 1), eq(G14, 3) {
+    op_200b op_4045(0)
+    open_unit_message 1, 0, 0, 2
+    show_message @"はいはい　もしもし！\nあっ　イナズマジャパンですね！"
+    show_message @"%s　さんは\n{住宅街|じゅうたくがい}の　どこかにいる\nと{言|い}ってましたよ！", unit_nickname(G15), "", ""
+    show_message @"がんばって\nチームを{強|つよ}くしてくださいね！", ""
+    close_message
+}
+function 23, 0x1017
+guard streq(current_map_name(), "mr02b05") {
+    op_3058 G15, 5
+    op_305a G15, 5, -6.590087890625, 0.2099609375, -18.5
+    op_305c G15, 5, 180.0
+}
+function 24, 0x1014
+guard eq(op_4015(), G15), eq(op_405f(), 5), not(and(G58, 4)) {
+    op_200e
+    if first_choice_selected() {
+        op_200f
+        op_200d
+        op_4058 4
+        op_200a 333, 27, 26
+    }
+    else 1 {
+        op_2010
+    }
+}
+function 25, 0x1014
+guard eq(op_4015(), G15), eq(op_405f(), 5), and(G58, 4) {
+    op_2011
+    if first_choice_selected() {
+        op_200f
+        op_200d
+        op_4058 4
+        op_200a 333, 27, 26
+    }
+    else 1 {
+        op_2010
+    }
+}
+function 26, 0x1013
+guard eq(G10, 6) {
+    op_2000 33, current_map_name()
+    if eq(G9, 1) {
+        op_4037 1
+        fade_in 0
+        op_2012
+        stop_bgm 0, 0, 500
+        op_2005 G15
+        resume_bgm 0, 0, 500
+        op_2006 G15, 5, G16, 0, 0
+        call_2009
+    }
+    else 1 {
+        set &G58, or(G58, 4)
+        op_4037 1
+        fade_in 0
+        op_2013
+    }
+    set &G9, 0
+    set &G10, 1
+    set &G45, 0
+    set &G36, 1
+    fade_in 0
+}

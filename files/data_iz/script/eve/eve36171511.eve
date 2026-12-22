@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"ここは{大阪|おおさか}ナニワランド！\nナウなヤングに{大人気|だいにんき}な\n{遊園地|ゆうえんち}なんや！", "", "", ""
+    close_message
+}

@@ -29,7 +29,7 @@
 .public _ZN4Unit13setExtraSpCmdEiti
 .public _ZN4Unit16removeExtraSpCmdEi
 .public _Z17UnitSaveSetItemIdP12st_unit_saveit
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public gAllocator

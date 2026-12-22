@@ -1,0 +1,10 @@
+function 1, 0x2000 {
+    wait 30
+    load_se_bank 1, "2D_333"
+    play_se 1, 1 &
+    wait 60
+    set_text_speed 4
+    open_message_window 5, 1, 0, 0, 0, 0
+    show_message @"{今|いま}は　ケータイが{使|つか}えないようだ…。", "", ""
+    close_message
+}

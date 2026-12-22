@@ -22,7 +22,7 @@
 .public _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 .public FUN_02062888
 .public gTeamTacticsTable
-.public FUN_ov16_020f2604
+.public _Z19ResetSystemWithFadeii
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public _ZN14CBgMenuManager13releaseButtonEi
 .public gBgMenuRadioButton
@@ -63,13 +63,13 @@
 .public gFileIO
 .public _ZN14CBgMenuManager9isVisibleE12EngineSelecti
 .public _ZN18CBgMenuRadioButton6createEhhhi
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public sprintf
 .public STD_ConcatenateString
 .public gFont12Manager
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN18CBgMenuRadioButton5resetEv
-.public _ZN14CSprButtonCtrl10clearGroupEt
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public _ZN10CAllocator8allocateEm
 .public _ZN6Thread6CreateEPFvPvES0_S0_
 .public FUN_ov16_020f5248

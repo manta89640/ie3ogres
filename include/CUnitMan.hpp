@@ -360,12 +360,13 @@ struct SUniformInfo {
 BOOL IsLocalLinkMatch(void);
 BOOL IsWirelessBattle(void);
 extern CUnitMan *gActiveUnitMan;
+extern CUnitMan gUnitMan;
 extern void *gPalSkinFaceFile;
 SUniformInfo *GetUniformInfo(u16 wearNo);
 BOOL IsUserTeam(int teamIdx);
 BOOL IsSameTeam(int unitIdxA, int unitIdxB);
 BOOL IsFemaleVariantWear(int wearNo);
-Unit *FindActiveUnitByNo(u16 unitNo, BOOL unused);
+Unit *FindActiveUnitByNo(int unitNo, BOOL unused);
 Unit *FindFieldUnitByRole(int teamIdx, int role, int arg2);
 int GetUnitWearNo(Unit *unit, int defaultWearNo);
 int GetTeamUnitWearType(st_team_info *teamInfo, Unit *unit);

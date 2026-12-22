@@ -1,0 +1,6 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"おーい　みんな！\nシュートを　うってきてよお。\nボク　たいくつだよお。"
+    close_message
+    op_305c 1713, 9, 90.0
+}

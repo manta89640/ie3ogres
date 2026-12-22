@@ -5,10 +5,10 @@
 #include "C3DPlaneCtrl.hpp"
 
 typedef struct {
+    u8 texIdx;
     u8 graphicIdx;
-    u8 subGraphicIdx;
-    u8 alternateIndex;
-    u8 flags;
+    u8 paletteIdx;
+    u8 validFlags;
 } SButtonGraphicParam;
 
 typedef struct SButton {
@@ -68,18 +68,20 @@ class CSprButtonCtrl
 public:
     virtual ~CSprButtonCtrl(); // should be inlined
 
-    static void setGraphicFlags(SButtonGraphicParam *param, bool graphic, bool subGraphic, bool alternate);
-    static void setGraphicIndices(SButtonGraphicParam *param, int graphicIdx, int subGraphicIdx, int alternate);
+    static void setGraphicValid(SButtonGraphicParam *param, BOOL texValid, BOOL graphicValid, BOOL paletteValid);
+    static void setGraphic(SButtonGraphicParam *param, int texIdx, int graphicIdx, int paletteIdx);
 
     SButton *findButton(u16 id);
-    void clearGroup(u16 groupId);
-    void setPriorityLimit(int priority);
-    SButton *FUN_ov16_0210fba4(u16 param1, u16 param2, int x, int y, s16 width, s16 height, u16 priority);
-    SButton *createPlaneButton(u16 id, u16 groupId, pskey_t set, int priority);
+    void removeButton(u16 id);
+    void removeGroup(u16 group);
+    void refreshButton(SButton *button);
+    void pressButton(u16 id);
+    SButton *addRectButton(u16 group, u16 id, int x, int y, s16 width, s16 height, u16 priority);
+    SButton *addPlaneButton(u16 group, u16 id, pskey_t set, int priority);
 
     void reset();
     void clear();
-    void activateButton(u16 id);
+    void setPriorityLimit(int priority);
     int handleTouch(TPData *tp, BOOL mode);
     int getFocusedId();
     u16 handleKeys(u16 pressed);

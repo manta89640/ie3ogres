@@ -1,0 +1,48 @@
+function 1, 0x2000 {
+    if op_30f4&() {
+        set_text_speed 4
+        open_message_window 5, 1, 0, 0, 0, 0
+        show_message "%1F今は　まんたん\\n%2F元気いっぱい！", "いま", "げんき"
+        close_message
+        return
+    }
+    load_se_bank 1, "2D_002"
+    play_se 1, 165
+    set_text_speed 4
+    open_message_window 5, 1, 0, 0, 0, 0
+    show_message "ねっけつポイントを　つかって\\n%2F回復できます。", "かいふく"
+    set &F1, op_40b0(1)
+    op_3070 "◆◆◆消費ポイント＝%d", F1
+    op_4098 1
+    set_text_speed 4
+    open_message_window 5, 1, 0, 0, 0, 0
+    show_message "%dポイントかかります。\\nよろしいでしょうか？", F1 &
+    show_yes_no_choice
+    if first_choice_selected() {
+        if lt(op_408c(), F1) {
+            set_text_speed 4
+            open_message_window 5, 1, 0, 0, 0, 0
+            show_message "ねっけつポイントが　たりません。"
+            close_message
+        }
+        else 2 {
+            op_4097
+            set &F2, F1
+            set &F2, mul(F2, 2)
+            set &F1, sub(F1, F2)
+            op_3070 "◆◆◆消費ポイント＝%d", F1
+            op_408e F1
+            op_4098 1
+            load_se_bank 1, "2D_402"
+            play_se 1, 852 &
+            op_308f
+            set_text_speed 4
+            open_message_window 5, 1, 0, 0, 0, 0
+            show_message "%2F円堂たちの\\nＧＰとＴＰが　%3F全回復した！", "えんどう", "ぜんかいふく"
+            close_message
+        }
+    }
+    else 1 {
+    }
+    op_4098 0
+}

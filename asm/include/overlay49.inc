@@ -9,7 +9,7 @@
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
-.public _ZN14CSprButtonCtrl10clearGroupEt
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public gSprButtonCtrl
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public MI_CpuFill8
@@ -17,10 +17,10 @@
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl6setTexEiih
 .public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
-.public _ZN14CSprButtonCtrl17createPlaneButtonEttii
+.public _ZN14CSprButtonCtrl14addPlaneButtonEttii
 .public _ZN7SButton9setBoundsEiiii
-.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
-.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
@@ -44,7 +44,7 @@
 .public gTaisenRouteIndex
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv
-.public _ZN14CSprButtonCtrl14activateButtonEt
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN9CRpgWorld15setScriptResultEii
 .public _ZN17C2DAdventureLogic14getRouteCursorEv
 .public gSprAnimCtrl
@@ -54,7 +54,7 @@
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public _ZN11CLogicThink13getRouteMatchEv
-.public FUN_020727a8
+.public _ZN11CLogicThink15applyGameRecordEi
 .public _ZN11CLogicThink19SetRouteBattleCountEP12st_save_usert
 .public unk_020A0B40
 .public gTeamTacticsTable
@@ -80,7 +80,7 @@
 .public gUtilLogic
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN11STeamRoster9getUnitNoEi
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN11CLogicThink19countActiveStartersEi
 .public _ZN11CLogicThink19meetsRouteConditionEhPP4Uniti
 .public MI_CpuCopy8

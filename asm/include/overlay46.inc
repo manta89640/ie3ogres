@@ -1,5 +1,5 @@
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
-.public _ZN11AudioPlayer12FUN_0202cf00Ei
+.public _ZN11AudioPlayer12unloadSeBankEi
 .public _ZN11AudioPlayer12FUN_0202cdd4EiPKc
 .public gAudioPlayer
 .public MIi_CpuClearFast
@@ -36,7 +36,7 @@
 .public FUN_ov16_020f5738
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
-.public _ZN14CSprButtonCtrl10clearGroupEt
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public gSprButtonCtrl
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public _ZN8CUnitMan12getUnitCountEv
@@ -65,10 +65,10 @@
 .public VEC_Mag
 .public _ZN12C3DPlaneCtrl11setTexScaleEiiss
 .public _ZN12C3DPlaneCtrl11setRotationEiit
-.public _ZN14CSprButtonCtrl17createPlaneButtonEttii
+.public _ZN14CSprButtonCtrl14addPlaneButtonEttii
 .public _ZN7SButton9setBoundsEiiii
-.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
-.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_020f52f4
 .public _u32_div_f
 .public _ZN8CUnitMan13clearAllUnitsEv
@@ -87,7 +87,7 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CSprButtonCtrl16setPriorityLimitEi
 .public _ZN14CSprButtonCtrl10findButtonEt
-.public _ZN14CSprButtonCtrl14activateButtonEt
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN9CRpgWorld15setScriptResultEii
 .public gRpgWorld
 .public FUN_ov16_0210f48c
@@ -110,11 +110,11 @@
 .public _ZN8CUnitMan4initEt
 .public FUN_ov16_020efa04
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public FUN_ov16_020f5868
 .public _ZN11AudioPlayer12FUN_0202dbd0Ei
 .public _ZN11AudioPlayer12FUN_0202d578Ei
-.public _ZN11AudioPlayer12FUN_0202c560Ei
+.public _ZN11AudioPlayer21isCurrentTrackPlayingEi
 .public _ZN11AudioPlayer12FUN_0202c530El
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN12CSprAnimCtrl6updateEm
@@ -125,7 +125,7 @@
 .public FUN_02072020
 .public unk_020A129F
 .public FUN_ov16_020ee4b4
-.public FUN_ov16_020ede60
+.public _ZN11CLogicThink7addItemEii
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
@@ -141,8 +141,8 @@
 .public unk_020A11DC
 .public FUN_ov131_0213c7e8
 .public FUN_ov131_02142694
-.public _ZN11CLogicThink18loadUnitSearchDataEv
-.public _ZN11CLogicThink21releaseUnitSearchDataEv
+.public _ZN11CLogicThink19loadScoutSearchDataEv
+.public _ZN11CLogicThink19freeScoutSearchDataEv
 .public _ZN8CUnitManD1Ev
 .public _ZdlPv
 .public FX_Sqrt

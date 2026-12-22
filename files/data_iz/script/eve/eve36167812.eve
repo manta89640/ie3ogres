@@ -1,0 +1,48 @@
+function 1, 0x2000 {
+    if and(le(91700, G5), lt(G5, 100000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"まさか　ブラジル{代表|だいひょう}{監督|かんとく}が\nあんなひどいヤツだったなんて…。\nゆるせないわ！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(100000, G5), lt(G5, 100900)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"まさか　ブラジル{代表|だいひょう}{監督|かんとく}が\nあんなひどいヤツだったなんて…。\nゆるせないわ！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(100900, G5), lt(G5, 101500)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"まさか　ブラジル{代表|だいひょう}{監督|かんとく}が\nあんなひどいヤツだったなんて…。\nゆるせないわ！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(101500, G5), lt(G5, 110000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"まさか　ブラジル{代表|だいひょう}{監督|かんとく}が\nあんなひどいヤツだったなんて…。\nゆるせないわ！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), lt(G5, 110600)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"まさか　ブラジル{代表|だいひょう}{監督|かんとく}が\nあんなひどいヤツだったなんて…。\nゆるせないわ！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"まさか　ブラジル{代表|だいひょう}{監督|かんとく}が\nあんなひどいヤツだったなんて…。\nゆるせないわ！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), lt(G5, 200000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"まさか　ブラジル{代表|だいひょう}{監督|かんとく}が\nあんなひどいヤツだったなんて…。\nゆるせないわ！", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ボアタージ！\nようこそ　ブラジル{街|がい}へ！\nゆっくりしていってね。", ""
+        close_message
+    }
+}

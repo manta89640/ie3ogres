@@ -80,11 +80,10 @@ Static main
 	Object main.nef.p/src_CCalcMap.cpp.o
 	Object main.nef.p/src_CDistanceMap.cpp.o
 
-	Object main.nef.p/asm_init_arm9_init_02086e84.s.o
+	Object main.nef.p/src_CPlayLoader.cpp.o
 	Object main.nef.p/asm_init_arm9_init_02086ed8.s.o
 	Object main.nef.p/asm_init_arm9_init_02086f2c.s.o
 
-	Object main.nef.p/asm_eventscreenmanager.s.o
 	Object main.nef.p/asm_arm9_020453e0.s.o
 	Object main.nef.p/asm_wirelessutil.s.o
 	Object main.nef.p/src_script_CSceneScriptManager.cpp.o
@@ -132,11 +131,13 @@ Static main
 	# TwlSystem G3d
 	Object main.nef.p/lib_TwlSystem_asm_g3d_libnnsg3d.s.o
 
-	Object main.nef.p/asm_fontmanager_2.s.o
+	Object main.nef.p/src_CFontManager_2.cpp.o
 	Object main.nef.p/src_CUnitMan.cpp.o
 	Object main.nef.p/asm_init_arm9_init_020876f8.s.o
 	Object main.nef.p/src_thread.cpp.o
 	Object main.nef.p/asm_arm9_0206f0b8.s.o
+	Object main.nef.p/src_match_CLogicThinkGameRecord.cpp.o
+	Object main.nef.p/asm_matchRecordSettings.s.o
 	Object main.nef.p/src_TaisenRouteLogic.cpp.o
 	Object main.nef.p/asm_logic_match_settings.s.o
 	Object main.nef.p/src_TaisenRouteSave.cpp.o
@@ -370,13 +371,27 @@ Overlay overlay16
 	Object main.nef.p/asm_overlay16_CQuitMenuManager.s.o
 	Object main.nef.p/src_script_CSceneScriptThread.cpp.o
 	Object main.nef.p/asm_overlay16_scenescriptthread_1.s.o
+	Object main.nef.p/src_script_CSceneScriptThreadCommands.cpp.o
+	Object main.nef.p/src_script_CSceneScriptMessageOpen.cpp.o
+	Object main.nef.p/asm_overlay16_scriptSpeakers.s.o
+	Object main.nef.p/src_script_CSceneScriptMessageWindow.cpp.o
+	Object main.nef.p/asm_overlay16_scriptMessageFormat.s.o
+	Object main.nef.p/src_script_CSceneScriptMessageText.cpp.o
+	Object main.nef.p/src_script_CSceneScriptThreadSound.cpp.o
+	Object main.nef.p/src_script_CSceneScriptThreadActors.cpp.o
+	Object main.nef.p/src_script_CSceneScriptThreadStage.cpp.o
 	Object main.nef.p/asm_overlay16_scenescriptthread_2.s.o
-	Object main.nef.p/asm_overlay16_scenescriptthread.s.o
+	Object main.nef.p/src_script_CSceneScriptNameplate.cpp.o
+	Object main.nef.p/src_script_CSceneScriptGameMode.cpp.o
+	Object main.nef.p/src_script_CSceneScriptSlotCommands.cpp.o
+	Object main.nef.p/src_script_CSceneScriptWorldCommands.cpp.o
+	Object main.nef.p/src_script_CSceneScriptGameEvents.cpp.o
 	Object main.nef.p/src_script_TaisenRouteScript.cpp.o
-	Object main.nef.p/asm_overlay16_scene_roster_events.s.o
+	Object main.nef.p/src_script_CSceneScriptRosterEvents.cpp.o
+	Object main.nef.p/asm_overlay16_scenescriptthread_data.s.o
 	Object main.nef.p/asm_overlay16_CSprAnimeCtrl.s.o
 	Object main.nef.p/asm_overlay16_CSprButtonCtrl.s.o
-	Object main.nef.p/asm_overlay16_CSprDialog.s.o
+	Object main.nef.p/src_CSprDialog.cpp.o
 	Object main.nef.p/asm_overlay16_CTexture.s.o
 	Object main.nef.p/src_C3DPlaneCtrl.cpp.o
 	Object main.nef.p/asm_overlay16_C3DSpriteCtrl.s.o
@@ -1093,6 +1108,12 @@ Overlay overlay131
 {
 	After overlay126
 	Object main.nef.p/asm_overlay131_overlay131.s.o
+	Object main.nef.p/src_script_CSceneScriptItemName.cpp.o
+	Object main.nef.p/asm_overlay131_scriptAdventureProgress.s.o
+	Object main.nef.p/src_script_CSceneScriptUnitName.cpp.o
+	Object main.nef.p/asm_overlay131_scriptRosterQueries.s.o
+	Object main.nef.p/src_script_CSceneScriptMatchSetup.cpp.o
+	Object main.nef.p/asm_overlay131_scriptAdventureCommands.s.o
 }
 Overlay overlay132
 {

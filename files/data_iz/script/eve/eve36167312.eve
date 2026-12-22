@@ -1,0 +1,12 @@
+function 1, 0x2000 {
+    if and(le(60700, G5), lt(G5, 70000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"なんか{今|いま}　なんにも{無|な}いところから\n{人|ひと}が{現|あらわ}れたような…。\nほほほ…　つかれているのかしら。", "", "", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"あら！　イナズマジャパンじゃない！\nサインちょうだいよ！"
+        close_message
+    }
+}

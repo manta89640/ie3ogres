@@ -1,0 +1,18 @@
+function 1, 0x2000 {
+    if and(le(71300, G5), lt(G5, 71400)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"この{先|さき}は{手術室|しゅじゅつしつ}だよ。\nキミたちのお{友|とも}だちは２{階|かい}にいる。\n{早|はや}く{行|い}ってあげたまえ。", "", "", "", "", "", ""
+        close_message
+    }
+    else 1
+    if and(le(100000, G5), lt(G5, 100900)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"コトアール{街|がい}でも\nケガ{人|にん}がたくさん{出|で}ているらしい。\nこれから　いそがしくなるぞ…。", "", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"この{先|さき}は{手術室|しゅじゅつしつ}だよ。", "", ""
+        close_message
+    }
+}

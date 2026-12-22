@@ -1,0 +1,3004 @@
+function 1, 0x2000, 1, 2 {
+    set &F2, add(35040000, op_40d9(L2))
+    if not(event_exists(F2)) {
+        set &F2, 35040000
+        op_3070 "■■■■■マップ情報がありません■■■■■"
+    }
+    set &G61, L1
+    op_3070 "■MapSetting : %8d InitMode : 0x%04x MapName : %s", F2, G61, L2
+    call_external 1, F2, 0x2000
+    set &G61, 65535
+}
+function 2, 0x2001, 3, 4 {
+    set &G56, or(G56, 128)
+    op_3070 "■MapSetting_EX" &
+    op_2000 L3, L4
+}
+function 3, 0x2002 {
+    set &F2, add(35020000, op_40d9(current_map_name()))
+    op_3070 "■NPCSet : %8d", F2
+    call_external 1, F2, 0x2000
+}
+function 4, 0x2003, 5, 6, 7 {
+    load_sprite L7, "ie0103"
+    op_3087 L7, 50, 100
+    op_3088 L7, L5, L6, 0.0, 0.0, 0.0
+    move_sprite L7, 0, -30, 0, 1
+    show_sprite L7, 1
+    move_sprite L7, 0, 0, 3, 1
+    move_sprite L7, 0, -6, 3, 1
+    move_sprite L7, 0, 6, 3, 1
+    wait 30
+    free_sprite L7
+}
+function 5, 0x2004, 5, 6, 7 {
+    load_sprite L7, "ie0103"
+    op_3087 L7, 50, 100
+    op_3088 L7, L5, L6, 0.0, 0.0, 0.0
+    move_sprite L7, 0, -30, 0, 1
+    play_se 0, 17 &
+    show_sprite L7, 1
+    move_sprite L7, 0, 0, 3, 1
+    move_sprite L7, 0, -6, 3, 1
+    move_sprite L7, 0, 6, 3, 1
+    wait 30
+    free_sprite L7
+}
+function 6, 0x2005, 5, 6, 7, 8 {
+    load_sprite L7, "ie0201"
+    op_3087 L7, 50, 100
+    op_3088 L7, L5, L6, 0.0, 0.0, 0.0
+    move_sprite L7, 0, -24, 0, 1
+    op_306a L7, 0.0, 0.0, 1
+    show_sprite L7, 1
+    if L8 {
+        play_se 0, 17 &
+    }
+    move_sprite L7, 0, -5, 7, 1 &
+    op_306a L7, 0.0, 1.0, 7
+    wait 30
+    op_306a L7, 1.0, 0.0, 1
+    free_sprite L7
+}
+function 7, 0x2006, 5, 6, 7, 8, 9 {
+    load_sprite L7, "ie0202"
+    op_3087 L7, 50, 100
+    op_3088 L7, L5, L6, 0.0, 0.0, 0.0
+    move_sprite L7, 2, -25, 0, 1
+    op_306a L7, 0.0, 0.0, 1
+    show_sprite L7, 1
+    op_306a L7, 0.0, 1.0, 10 &
+    move_sprite L7, 0, -5, 7, 1
+    wait L9
+    move_sprite L7, 0, 5, 7, 1 &
+    op_306a L7, 1.0, 0.0, 10
+    op_306a L7, 1.0, 1.0, 1
+    free_sprite L7
+}
+function 8, 0x2007, 5, 6, 7, 8, 9 {
+    load_sprite L7, "ie0203", 0
+    load_sprite add(L7, 1), "ie0203", 1
+    load_sprite add(L7, 2), "ie0203", 2
+    op_3087 L7, 50, 100
+    op_3087 add(L7, 1), 50, 100
+    op_3087 add(L7, 2), 50, 100
+    op_3088 L7, L5, L6, 0.0, 0.0, 0.0
+    op_3088 add(L7, 1), L5, L6, 0.0, 0.0, 0.0
+    op_3088 add(L7, 2), L5, L6, 0.0, 0.0, 0.0
+    move_sprite L7, 0, -30, 0, 1
+    move_sprite add(L7, 1), 0, -30, 0, 1
+    move_sprite add(L7, 2), 0, -30, 0, 1
+    show_sprite L7, 1
+    wait L9
+    show_sprite L7, 0
+    show_sprite add(L7, 1), 1
+    wait L9
+    show_sprite add(L7, 1), 0
+    show_sprite add(L7, 2), 1
+    wait L9
+    show_sprite add(L7, 2), 0
+    free_sprite L7
+    free_sprite add(L7, 1)
+    free_sprite add(L7, 2)
+}
+function 9, 0x2008, 5, 6, 7, 8, 10 {
+    load_sprite L7, "ie0204"
+    op_3087 L7, 50, 100
+    op_3088 L7, L5, L6, 0.0, 0.0, 0.0
+    move_sprite L7, 0, -30, 0, 1
+    op_306a L7, 0.0, 0.0, 1
+    show_sprite L7, 1
+    op_306a L7, 0.0, 1.0, 10 &
+    if ne(L10, -1) {
+        for &F3, 1, sub(L10, 1), 1 {
+            move_sprite L7, 0, -3, 10, 1
+            move_sprite L7, 0, 3, 10, 1
+        }
+    }
+    else 1 {
+        set &F4, 0
+        while eq(F4, 0) {
+            move_sprite L7, 0, -3, 10, 1
+            move_sprite L7, 0, 3, 10, 1
+        }
+    }
+    move_sprite L7, 0, -3, 10, 1
+    move_sprite L7, 0, 3, 10, 1 &
+    op_306a L7, 1.0, 0.0, 10
+    free_sprite L7
+    op_306a L7, 1.0, 1.0, 1
+}
+function 10, 0x2009, 5, 6, 7, 8, 9, 10 {
+    load_sprite L7, "ie0205", 0
+    load_sprite add(L7, 1), "ie0205", 1
+    op_3087 L7, 50, 100
+    op_3087 add(L7, 1), 50, 100
+    op_3088 L7, L5, L6, 0.0, 0.0, 0.0
+    op_3088 add(L7, 1), L5, L6, 0.0, 0.0, 0.0
+    move_sprite L7, 0, -30, 0, 1
+    move_sprite add(L7, 1), 0, -30, 0, 1
+    if ne(L10, -1) {
+        for &F3, 1, L10, 1 {
+            show_sprite L7, 1
+            wait L9
+            show_sprite L7, 0
+            show_sprite add(L7, 1), 1
+            wait L9
+            show_sprite add(L7, 1), 0
+            show_sprite L7, 1
+        }
+    }
+    else 1 {
+        set &F4, 0
+        while eq(F4, 0) {
+            show_sprite L7, 1
+            wait L9
+            show_sprite L7, 0
+            show_sprite add(L7, 1), 1
+            wait L9
+            show_sprite add(L7, 1), 0
+            show_sprite L7, 1
+        }
+    }
+    free_sprite L7
+    free_sprite add(L7, 1)
+}
+function 11, 0x200A {
+    op_3070 "■Encount Effect"
+    stop_bgm 0, 0, 500
+    load_se_bank 1, "2D_010"
+    play_se 1, 200
+    load_effect 0, 0, 6
+    set_effect_mode 0, 4
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 3.699951171875
+    timeline 0 {
+        at_frame 0 {
+            play_effect_clip 0, "00", 2
+        }
+        at_frame 28 {
+            fade_out 34, 12
+        }
+    }
+    wait 5
+    op_4037 0
+    wait 5
+    fade_out 0, 10
+    free_effect 0
+}
+function 12, 0x200B {
+    load_se_bank 1, "2D_010"
+    play_se 1, 200
+    load_effect 0, 0, 6
+    set_effect_mode 0, 4
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 3.699951171875
+    play_effect_clip 0, "00", 2
+    fade_out 33, 2
+    free_effect 0
+}
+function 13, 0x200C, 11 {
+    set &G56, or(G56, 512)
+    op_4055 L11, 0
+    set &G25, L11
+}
+function 14, 0x200D, 12 {
+    op_4055 L12, G6
+}
+function 15, 0x200E, 13 {
+    set &G56, or(G56, 256)
+    load_script_slot 2, L13
+}
+function 16, 0x200F, 14 {
+    timeline 0 {
+        at_frame 0 {
+            op_403b L14
+        }
+        at_frame 0 {
+            op_402f L14
+        }
+        at_frame 0 {
+            op_4084 0, L14
+        }
+    }
+}
+function 17, 0x2010, 15 {
+    timeline 0 {
+        at_frame 0 {
+            op_200f 0
+        }
+        at_frame 0 {
+            op_200e L15
+        }
+    }
+}
+function 18, 0x2011, 16 {
+    set &G56, and(G56, 65023)
+    op_2010 L16
+}
+function 19, 0x2012 {
+    op_3093 1101, 2000
+}
+function 20, 0x2013 {
+    timeline 0 {
+        at_frame 0 {
+            set &G56, or(G56, 256)
+        }
+        at_frame 0 {
+            op_3070 "■イベント開始"
+        }
+        at_frame 0 {
+            op_40ec 1, 1
+        }
+    }
+}
+function 21, 0x2014 {
+    if le(2, G10) {
+        set &G10, 1
+        set &G9, 0
+        set &G45, 0
+    }
+    set &G8, 0
+}
+function 22, 0x2015 {
+    timeline 0 {
+        at_frame 0 {
+            op_2014
+        }
+        at_frame 0 {
+        }
+        at_frame 0 {
+            op_200f 1
+        }
+        at_frame 0 {
+            op_30fe
+        }
+        at_frame 0 {
+            set &G56, and(G56, 65279)
+        }
+    }
+    op_3070 "■イベント終了_NOFADEIN"
+    load_script_slot 2, G6
+}
+function 23, 0x2016 {
+    timeline 0 {
+        at_frame 0 {
+            op_2014
+        }
+        at_frame 0 {
+        }
+        at_frame 0 {
+            op_200f 1
+        }
+        at_frame 0 {
+            op_30fe
+        }
+        at_frame 0 {
+            set &G56, and(G56, 65279)
+        }
+    }
+    fade_in 2 &
+    fade_in 1 &
+    op_3070 "■イベント終了"
+    load_script_slot 2, G6
+}
+function 24, 0x2017 {
+    op_4055 20, G6
+    op_4055 22, G6
+    op_4055 23, G6
+    op_4055 24, G6
+    op_4055 25, G6
+    op_4055 26, G6
+    op_4055 27, G6
+    op_4055 28, G6
+    op_4055 29, G6
+    op_4055 30, G6
+    op_4055 31, G6
+    op_4055 41, G6
+    op_4055 43, G6
+    op_4055 44, G6
+    op_4055 62, G6
+    op_4055 64, G6
+    op_4055 65, G6
+    op_4055 66, G6
+    op_4055 83, G6
+    op_4055 85, G6
+    op_4055 86, G6
+    op_4055 104, G6
+    op_4055 106, G6
+    op_4055 107, G6
+    op_4055 125, G6
+    op_4055 127, G6
+    op_4055 128, G6
+    op_4055 146, G6
+    op_4055 148, G6
+    op_4055 149, G6
+    op_4055 167, G6
+    op_4055 169, G6
+    op_4055 170, G6
+    op_4055 188, G6
+    op_4055 190, G6
+    op_4055 191, G6
+    op_4055 192, G6
+    op_4055 193, G6
+    op_4055 209, G6
+    op_4055 230, G6
+    op_4055 233, G6
+    op_4055 232, G6
+    op_4055 251, G6
+    op_4055 253, G6
+    op_4055 254, G6
+    op_4055 272, G6
+    op_4055 274, G6
+    op_4055 275, G6
+    op_4055 276, G6
+    op_4055 293, G6
+    op_4055 295, G6
+    op_4055 296, G6
+    op_4055 297, G6
+    op_4055 314, G6
+    op_4055 316, G6
+    op_4055 317, G6
+    op_4055 318, G6
+    op_4055 335, G6
+    op_4055 337, G6
+    op_4055 338, G6
+    op_4055 339, G6
+    op_4055 356, G6
+    op_4055 358, G6
+    op_4055 359, G6
+    op_4055 377, G6
+    op_4055 379, G6
+    op_4055 380, G6
+    op_4055 381, G6
+    op_4055 398, G6
+    op_4055 400, G6
+    op_4055 401, G6
+    op_4055 402, G6
+    op_4055 419, G6
+    op_4055 421, G6
+    op_4055 422, G6
+    op_4055 423, G6
+    op_4055 440, G6
+    op_4055 442, G6
+    op_4055 443, G6
+    op_4055 461, G6
+    op_4055 463, G6
+    op_4055 464, G6
+    op_4055 465, G6
+    op_4055 482, G6
+    op_4055 484, G6
+    op_4055 485, G6
+    op_4055 486, G6
+    op_4055 503, G6
+    op_4055 487, G6
+    op_4055 488, G6
+    op_4055 524, G6
+    op_4055 505, G6
+    op_4055 506, G6
+    op_4055 224, G6
+    op_4055 18, G6
+    op_4055 228, G6
+}
+function 25, 0x2018 {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
+        op_3070 "■キャプテン：円堂"
+        op_40f4 1
+    }
+    else 1
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
+        op_3070 "■キャプテン：鬼道"
+        op_40f4 30
+    }
+    else 1
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
+        op_3070 "■キャプテン：風丸"
+        op_40f4 2
+    }
+    else 1 {
+        if ne(op_40a3(1), 0) {
+            op_3070 "■キャプテン：ＧＫ"
+            op_40f4 op_40a3(1)
+        }
+        else 2 {
+            op_3070 "■キャプテン：操作なし"
+        }
+    }
+}
+function 26, 0x2019, 17 {
+    op_2014
+    set &G6, add(31000000, mul(L17, 10000))
+    op_4063 L17
+    set &G20, 0
+    if lt(L17, 12) {
+        set &G37, add(90, mul(L17, 10))
+    }
+    op_4097
+    op_2017
+    set &G31, 0
+    op_40f3 1, 1
+    op_2018
+    op_3070 "★次の章へ⇒⇒⇒%d★", G6
+    queue_game_mode 3, G6
+}
+function 27, 0x201A, 18 {
+    set &G8, L18
+    op_3070 "■イベントカウント＝%d", G8
+}
+function 28, 0x201B, 19 {
+    set &G5, L19
+    op_3070 "■ストーリーフラグ＝%d", G5
+}
+function 29, 0x201C, 20, 21 {
+    op_3065 3, 0, L20, L21
+    op_3073 2, 0.0, 0, 0.0
+    op_3064 2, 28.5, 0, 0.0
+    op_3063 2, -38.0, 0.0, 0.0, 0, 0.0
+}
+function 30, 0x201D, 22, 23, 24 {
+    set &G7, L22
+    op_402f 0
+    wait 20
+    if not(eq(L24, 0)) {
+        op_402f 1, "もくてき", L24
+    }
+    else 1 {
+        op_402f 0
+    }
+    if eq(L23, 1) {
+        play_stream 0, "J14.SAD"
+        wait 20
+        op_402f 0
+        wait 20
+        op_402f 1
+        wait 20
+        op_402f 0
+        wait 20
+        op_402f 1
+        wait 20
+        op_402f 0
+        wait 20
+        op_402f 1
+        wait 40
+    }
+    call_external 1, G7, 0x2000
+}
+function 31, 0x201E, 25 {
+    op_4054 L25, L25, G6
+}
+function 32, 0x201F {
+    stop_bgm 0, 0, 1000
+    wait 30
+    set &G56, or(G56, 16)
+    op_307e 1
+    set &G56, and(G56, 65519)
+}
+function 33, 0x2020, 26, 27 {
+    op_3070 "■ケータイ着信"
+    timeline 0 {
+        at_frame 10 {
+            load_se_bank 1, "2D_011"
+            play_se 1, 202
+            wait 150
+        }
+        at_frame 0 {
+            load_sprite 0, "ie0108"
+            op_3087 0, 50, 100
+            op_3088 0, L26, L27, 0.0, 0.0, 0.0
+            move_sprite 0, 0, -30, 0, 1
+            move_sprite 0, 1, 0, 5, 1
+            show_sprite 0, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            wait 30
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            wait 30
+        }
+    }
+}
+function 34, 0x2021, 28, 29 {
+    op_3070 "■ケータイアイコン表示"
+    load_sprite 0, "ie0108"
+    op_3087 0, 50, 100
+    op_3088 0, L28, L29, 0.0, 0.0, 0.0
+    move_sprite 0, 0, -30, 0, 1
+    show_sprite 0, 1
+}
+function 35, 0x2022, 30, 31 {
+    op_3070 "■ケータイ発信"
+    load_se_bank 1, "2D_011"
+    play_se 1, 201
+    wait 100
+    op_2021 L30, L31
+    wait 50
+}
+function 36, 0x2023 {
+    free_sprite 0
+}
+function 37, 0x2024, 26, 27 {
+    op_3070 "■ケータイ着信"
+    timeline 0 {
+        at_frame 10 {
+            load_se_bank 1, "2D_011"
+            play_se 1, 1
+            wait 150
+        }
+        at_frame 0 {
+            load_sprite 0, "ie0206"
+            op_3087 0, 50, 100
+            op_3088 0, L26, L27, 0.0, 0.0, 0.0
+            move_sprite 0, 0, -30, 0, 1
+            move_sprite 0, 1, 0, 5, 1
+            show_sprite 0, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            wait 30
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            move_sprite 0, -2, 0, 3, 1
+            move_sprite 0, 2, 0, 3, 1
+            wait 30
+        }
+    }
+}
+function 38, 0x2025, 28, 29 {
+    op_3070 "■ケータイアイコン表示"
+    load_sprite 0, "ie0206"
+    op_3087 0, 50, 100
+    op_3088 0, L28, L29, 0.0, 0.0, 0.0
+    move_sprite 0, 0, -30, 0, 1
+    show_sprite 0, 1
+}
+function 39, 0x2026, 32 {
+    set &G10, 3
+    set &G45, 1
+    set &G26, op_40ca(2)
+    op_4048 op_40ca(2)
+    apply_match_record L32
+    queue_game_mode 2
+    op_3070 "■試合番号＝%d■", L32
+    op_3070 "■ゲームモード＝%d■", G10
+}
+function 40, 0x2027, 33 {
+    op_4091 L33
+    load_sprite 0, "ie0106"
+    set_sprite_pos 0, 256, 41
+    show_sprite 0, 1
+    move_sprite 0, 230, 41, 20
+    play_se 0, 26 &
+    show_sprite 0, 1
+    wait 5
+    show_sprite 0, 0
+    wait 5
+    show_sprite 0, 1
+    wait 5
+    show_sprite 0, 0
+    wait 5
+    show_sprite 0, 1
+    wait 40
+    move_sprite 0, 256, 41, 20
+    free_sprite 0
+}
+function 41, 0x2028, 34 {
+    op_4093 L34
+}
+function 42, 0x2029, 35 {
+    if and(le(21, L35), lt(L35, 42)) {
+        return 1
+    }
+    else 1
+    if and(le(42, L35), lt(L35, 63)) {
+        return 2
+    }
+    else 1
+    if and(le(63, L35), lt(L35, 84)) {
+        return 3
+    }
+    else 1
+    if and(le(84, L35), lt(L35, 105)) {
+        return 4
+    }
+    else 1
+    if and(le(105, L35), lt(L35, 126)) {
+        return 5
+    }
+    else 1
+    if and(le(126, L35), lt(L35, 147)) {
+        return 6
+    }
+    else 1
+    if and(le(147, L35), lt(L35, 168)) {
+        return 7
+    }
+    else 1
+    if and(le(168, L35), lt(L35, 189)) {
+        return 8
+    }
+    else 1
+    if and(le(189, L35), lt(L35, 210)) {
+        return 9
+    }
+    else 1
+    if and(le(231, L35), lt(L35, 252)) {
+        return 11
+    }
+    else 1
+    if and(le(252, L35), lt(L35, 273)) {
+        return 12
+    }
+    else 1
+    if and(le(273, L35), lt(L35, 294)) {
+        return 13
+    }
+    else 1
+    if and(le(294, L35), lt(L35, 315)) {
+        return 14
+    }
+    else 1
+    if and(le(315, L35), lt(L35, 336)) {
+        return 15
+    }
+    else 1
+    if and(le(336, L35), lt(L35, 357)) {
+        return 16
+    }
+    else 1
+    if and(le(357, L35), lt(L35, 378)) {
+        return 17
+    }
+    else 1
+    if and(le(378, L35), lt(L35, 399)) {
+        return 18
+    }
+    else 1
+    if and(le(399, L35), lt(L35, 420)) {
+        return 19
+    }
+    else 1
+    if and(le(420, L35), lt(L35, 441)) {
+        return 20
+    }
+    else 1
+    if and(le(441, L35), lt(L35, 462)) {
+        return 21
+    }
+    else 1
+    if and(le(462, L35), lt(L35, 483)) {
+        return 22
+    }
+    else 1
+    if and(le(483, L35), lt(L35, 504)) {
+        return 23
+    }
+    else 1
+    if and(le(504, L35), lt(L35, 525)) {
+        return 25
+    }
+    else 1
+    if and(le(0, L35), lt(L35, 17)) {
+        if eq(L35, 10) {
+            return 25
+        }
+        return L35
+    }
+    else 1
+    if and(le(210, L35), lt(L35, 228)) {
+        if eq(L35, 224) {
+            return 24
+        }
+        set &L35, sub(L35, 200)
+        return L35
+    }
+    else 1 {
+        op_3070 "■sCmd_Get_PLACENO = %d", L35
+        return 0
+    }
+}
+function 43, 0x202A, 36 {
+    if or(and(le(1, L36), le(L36, 9)), eq(L36, 25)) {
+        return 1
+    }
+    else 1
+    if or(and(le(11, L36), le(L36, 17)), and(le(23, L36), le(L36, 24))) {
+        return 2
+    }
+    else 1
+    if and(le(18, L36), le(L36, 22)) {
+        set &L36, sub(L36, sub(18, 3))
+        return L36
+    }
+    else 1 {
+        op_3070 "★sCmd_Get_GMAP_COUNTRY ERROR !!!"
+        return 0
+    }
+}
+function 44, 0x202B, 37 {
+    set &G13, L37
+    set &L37, op_2029(L37)
+    if ne(L37, 0) {
+        set &G25, L37
+    }
+    set &G56, and(G56, 65503)
+}
+function 45, 0x202C, 38, 39, 9 {
+    load_sprite 0, L39
+    sprite_fullscreen 0
+    show_sprite 0, 1
+    op_306a 0, 1.0, 1.0, 1
+    fade_in 1
+    wait L9, 16385
+    fade_out 1
+    free_sprite 0
+}
+function 46, 0x202D, 38, 39, 40 {
+    load_sprite L40, L39
+    sprite_fullscreen L40
+    show_sprite L40, 1
+    op_306a L40, 1.0, 1.0, 1
+    fade_in 1
+}
+function 47, 0x202E, 38, 40 {
+    fade_out 1
+    free_sprite 0
+}
+function 48, 0x202F, 38, 39, 40, 41, 42, 9, 43 {
+    load_sprite L40, L39, L43
+    set_sprite_pos L40, L41, L42
+    show_sprite L40, 1
+    op_306a L40, 0.0, 1.0, 30
+    wait L9, 16385
+    op_306a L40, 1.0, 0.0, 30
+    free_sprite L40
+}
+function 49, 0x2030, 38, 39, 40, 41, 42, 9 {
+    op_202f L38, L39, L40, L41, L42, L9, 0
+}
+function 50, 0x2031, 38, 39, 40, 41, 42 {
+    load_sprite L40, L39
+    set_sprite_pos L40, L41, L42
+    show_sprite L40, 1
+    op_306a L40, 0.0, 1.0, 30
+}
+function 51, 0x2032, 38, 40 {
+    op_306a L40, 1.0, 0.0, 30
+    free_sprite L40
+}
+function 52, 0x2033, 38, 39, 40, 41, 42, 9 {
+    load_sprite L40, L39
+    set_sprite_pos L40, sub(L41, 256), L42
+    show_sprite L40, 1
+    move_sprite L40, L41, L42, L9 &38
+}
+function 53, 0x2034, 38, 40, 41, 42, 9 {
+    move_sprite L40, add(L41, 256), L42, L9
+    free_sprite L40
+}
+function 54, 0x2035, 44 {
+    fade_in 1 &
+    load_se_bank 1, "2D_014"
+    load_sprite 0, L44, 0, 25000
+    set_sprite_pos 0, -256, 0
+    show_sprite 0, 1
+    play_se 1, 215 &
+    move_sprite 0, 0, 0, 16
+    wait -1, 16385
+    play_se 0, 1
+    move_sprite 0, 256, 0, 6
+    free_sprite 0
+}
+function 55, 0x2036, 45 {
+    fade_in 1 &
+    load_sprite 0, L45, 0, 25000
+    set_sprite_pos 0, -256, 0
+    show_sprite 0, 1
+    move_sprite 0, 0, 0, 16
+    wait -1, 16385
+    play_se 0, 1
+    move_sprite 0, 256, 0, 6
+    free_sprite 0
+}
+function 56, 0x2037, 46, 47, 48, 49 {
+    set &L50, op_4045(0)
+    set &L51, op_4045(1)
+    set &L52, op_4045(2)
+    set &L53, op_4045(3)
+    op_40cf L50, 0
+    op_4023 L50, 0
+    op_4023 L51, 0
+    op_4023 L52, 0
+    op_4023 L53, 0
+    op_4023 op_4045(4), 0
+    op_3070 "■tmp1=%d,tmp2=%d,tmp3=%d,tmp4=%d", L50, L51, L52, L53
+    op_3070 "■pt1=%d,pt2=%d,pt3=%d,pt4=%d,ptG=%d", op_4045(0), op_4045(1), op_4045(2), op_4045(3), op_4045(4)
+    op_3059 L50, 0
+    op_3059 L51, 0
+    op_3059 L52, 0
+    op_3059 L53, 0
+    op_3058 L46, 0
+    op_305a L46, 0, 0.0, 0.0, 0.0
+    op_3058 L47, 0
+    op_305a L47, 0, 0.0, 0.0, 0.0
+    op_3058 L48, 0
+    op_305a L48, 0, 0.0, 0.0, 0.0
+    op_3058 L49, 0
+    op_305a L49, 0, 0.0, 0.0, 0.0
+    op_4022 L46, 0
+    op_4022 L47, 0
+    op_4022 L48, 0
+    op_4022 L49, 0
+    op_4021 L46, 0
+    op_3059 L46, 0
+    op_3059 L47, 0
+    op_3059 L48, 0
+    op_3059 L49, 0
+}
+function 57, 0x2038, 54 {
+    op_40d0 1, 0
+    if eq(L54, 1) {
+        op_3070 "■円堂チームに変更"
+        op_40cb 3004, 0
+        op_40cb 2338, 0
+        op_40cb 11, 0
+        op_40cb 31, 0
+        op_40cb 9, 0
+        op_40cb 169, 0
+        op_40cb 3, 0
+        op_40cb 2404, 0
+        op_40cb 3002, 0
+        op_40cb 2472, 0
+        op_40cb 1, 0
+        op_4073 3004, 11
+        op_4073 2338, 10
+        op_4073 11, 9
+        op_4073 31, 8
+        op_4073 9, 7
+        op_4073 169, 6
+        op_4073 3, 5
+        op_4073 2404, 4
+        op_4073 3002, 3
+        op_4073 2472, 2
+        op_4073 1, 1
+        op_40cb 10, 1
+        op_40cb 3006, 1
+        op_40cb 30, 1
+        op_40cb 3005, 1
+        op_40cb 3001, 1
+        op_40cb 1098, 1
+        op_40cb 5, 1
+        op_40cb 2352, 1
+        op_40cb 3003, 1
+        op_40cb 2, 1
+        op_40cb 2381, 1
+        op_40ce 1, 1
+        op_40f4 1
+        op_307e 25
+        op_2037 1, 3, 11, 2338
+        op_40cf 1, 1
+        op_408a 2338, 4
+        op_408a 11, 3
+        op_408a 3, 2
+        op_408a 1, 1
+        set &G31, 1
+    }
+    else 1
+    if eq(L54, 2) {
+        op_3070 "■鬼道チームに変更"
+        op_40cb 10, 0
+        op_40cb 3006, 0
+        op_40cb 30, 0
+        op_40cb 3005, 0
+        op_40cb 3001, 0
+        op_40cb 1098, 0
+        op_40cb 5, 0
+        op_40cb 2352, 0
+        op_40cb 3003, 0
+        op_40cb 2, 0
+        op_40cb 2381, 0
+        op_4073 10, 11
+        op_4073 3006, 10
+        op_4073 30, 9
+        op_4073 3005, 8
+        op_4073 3001, 7
+        op_4073 1098, 6
+        op_4073 5, 5
+        op_4073 2352, 4
+        op_4073 3003, 3
+        op_4073 2, 2
+        op_4073 2381, 1
+        op_40cb 3004, 1
+        op_40cb 2338, 1
+        op_40cb 11, 1
+        op_40cb 31, 1
+        op_40cb 9, 1
+        op_40cb 169, 1
+        op_40cb 3, 1
+        op_40cb 2404, 1
+        op_40cb 3002, 1
+        op_40cb 2472, 1
+        op_40cb 1, 1
+        op_40cd 2381, 1
+        op_40ce 2381, 1
+        op_40f4 30
+        op_307e 25
+        op_2037 30, 2, 10, 2381
+        op_40cf 30, 1
+        op_408a 10, 4
+        op_408a 30, 3
+        op_408a 2, 2
+        op_408a 2381, 1
+        set &G31, 2
+    }
+    else 1 {
+        op_3070 "■チーム変更なし"
+    }
+}
+function 58, 0x2039 {
+    op_40cb 3004, 0
+    op_40cb 2338, 0
+    op_40cb 11, 0
+    op_40cb 31, 0
+    op_40cb 9, 0
+    op_40cb 169, 0
+    op_40cb 3, 0
+    op_40cb 2404, 0
+    op_40cb 3002, 0
+    op_40cb 2472, 0
+    op_40cb 1, 0
+    op_40cb 10, 0
+    op_40cb 3006, 0
+    op_40cb 30, 0
+    op_40cb 3005, 0
+    op_40cb 3001, 0
+    op_40cb 1098, 0
+    op_40cb 5, 0
+    op_40cb 2352, 0
+    op_40cb 3003, 0
+    op_40cb 2, 0
+    op_40cb 2381, 0
+    op_40d1 3004, 0
+    op_40d1 2338, 0
+    op_40d1 11, 0
+    op_40d1 31, 0
+    op_40d1 9, 0
+    op_40d1 169, 0
+    op_40d1 3, 0
+    op_40d1 2404, 0
+    op_40d1 3002, 0
+    op_40d1 2472, 0
+    op_40d1 1, 0
+    op_40d1 10, 0
+    op_40d1 3006, 0
+    op_40d1 30, 0
+    op_40d1 3005, 0
+    op_40d1 3001, 0
+    op_40d1 1098, 0
+    op_40d1 5, 0
+    op_40d1 2352, 0
+    op_40d1 3003, 0
+    op_40d1 2, 0
+    op_40d1 2381, 0
+    op_40cf 1, 0
+    op_40cf 30, 0
+    op_40cd 1, 0
+    op_40cd 2381, 0
+    op_40ce 1, 0
+    op_40ce 2381, 0
+    op_4073 10, 11
+    op_4073 3001, 10
+    op_4073 3004, 9
+    op_4073 30, 8
+    op_4073 3002, 7
+    op_4073 3006, 6
+    op_4073 2404, 5
+    op_4073 2472, 4
+    op_4073 3, 3
+    op_4073 2, 2
+    op_4073 1, 1
+    op_4073 2338, 12
+    op_4073 2352, 13
+    op_4073 5, 14
+    op_4073 3005, 15
+    op_4073 2381, 16
+    op_40d1 10, 1
+    op_40d1 3001, 1
+    op_40d1 3004, 1
+    op_40d1 30, 1
+    op_40d1 3002, 1
+    op_40d1 3006, 1
+    op_40d1 2404, 1
+    op_40d1 2472, 1
+    op_40d1 3, 1
+    op_40d1 2, 1
+    op_40d1 1, 1
+    op_40d1 2338, 1
+    op_40d1 2352, 1
+    op_40d1 5, 1
+    op_40d1 3005, 1
+    op_40d1 2381, 1
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
+        op_3070 "■円堂をパーティにいれる"
+        op_2037 1, 3, 30, 10
+        op_40cf 1, 1
+        op_408a 1, 1
+        op_408a 3, 2
+        op_408a 30, 3
+        op_408a 10, 4
+        op_40f4 1
+    }
+    set &G31, 0
+    op_40f3 1, 1
+}
+function 59, 0x1023
+guard eq(G8, 0) {
+    op_2013
+    open_unit_message 1, 15, 2, 2
+    show_message @"{響木|ひびき}{監督|かんとく}が{来|く}るまで\n{少|すこ}し{休|やす}んでおく？", "", "", "", "", "" &
+    show_yes_no_choice
+    if first_choice_selected() {
+        open_unit_message 1, 15, 2, 1
+        show_message @"うん　わかった。\nおつかれさま。"
+        close_message
+        stop_bgm 0, 0, 2000 &
+        fade_out 0, 25
+        op_3059 2404, 1
+        op_3059 2472, 1
+        op_3059 2381, 1
+        op_3059 3006, 1
+        op_3059 3004, 1
+        op_3059 3002, 1
+        op_3059 3003, 1
+        op_3059 2352, 1
+        op_201a 10
+        op_4090 "mr07b03", -1, 0.0, 0.0, 0.0, 0.0
+    }
+    else 1 {
+        open_unit_message 1, 15, 5, 1
+        show_message @"そう？　ムリしないでね。"
+        close_message
+        op_2016
+    }
+}
+function 60, 0x1017
+guard eq(G8, 10) {
+    op_2000 2, current_map_name()
+    op_2012
+    op_3059 op_4045(0), 0
+    op_3059 op_4045(1), 0
+    op_3059 op_4045(2), 0
+    op_3059 op_4045(3), 0
+    op_3059 op_4045(4), 0
+    op_3068 op_4045(0), 0, 0
+    op_3068 op_4045(1), 0, 0
+    op_3068 op_4045(2), 0, 0
+    op_3068 op_4045(3), 0, 0
+    op_3068 op_4045(4), 0, 0
+    op_3058 1, 1
+    op_3058 10, 1
+    op_3058 30, 1
+    op_3058 2338, 1
+    op_3058 2352, 1
+    op_3058 2, 1
+    op_3058 11, 1
+    op_3058 3, 1
+    op_3058 5, 1
+    op_3058 3004, 1
+    op_3058 3006, 1
+    op_3058 3005, 1
+    op_3058 3001, 1
+    op_3058 261, 1
+    op_305a 1, 1, 0.300048828125, 0.070068359375, 3.449951171875
+    op_305a 10, 1, -0.949951171875, 0.070068359375, 3.10009765625
+    op_305a 30, 1, 1.050048828125, 0.070068359375, 2.949951171875
+    op_305a 2338, 1, -2.0, 0.070068359375, 2.550048828125
+    op_305a 2352, 1, 1.550048828125, 0.070068359375, 2.050048828125
+    op_305a 2, 1, -0.800048828125, 0.070068359375, 1.949951171875
+    op_305a 11, 1, 0.14990234375, 0.070068359375, 1.449951171875
+    op_305a 3, 1, -1.75, 0.070068359375, 0.64990234375
+    op_305a 5, 1, -2.10009765625, 0.070068359375, 1.550048828125
+    op_305a 3004, 1, -3.5, 0.070068359375, 2.050048828125
+    op_305a 3006, 1, -3.800048828125, 0.070068359375, 3.0
+    op_305a 3005, 1, 2.5, 0.070068359375, 2.0
+    op_305a 3001, 1, -2.60009765625, 0.070068359375, 3.35009765625
+    op_305a 261, 1, 0.35009765625, 0.070068359375, 6.5
+    op_306f 1, 1, 261, 1
+    op_306f 10, 1, 261, 1
+    op_306f 30, 1, 261, 1
+    op_306f 2338, 1, 261, 1
+    op_306f 2352, 1, 261, 1
+    op_306f 2, 1, 261, 1
+    op_306f 11, 1, 261, 1
+    op_306f 3, 1, 261, 1
+    op_306f 5, 1, 261, 1
+    op_306f 3004, 1, 261, 1
+    op_306f 3006, 1, 261, 1
+    op_306f 3005, 1, 261, 1
+    op_306f 3001, 1, 261, 1
+    op_306f 261, 1, 1, 1
+    op_201c 1, 1
+    op_3062 3, 0.0, 0.070068359375, 4.5, 0, 0.0
+    op_3063 2, -38.0, 45.0, 0.0, 0, 0.0
+    timeline 0 {
+        at_frame 0 {
+            fade_in 0, 25 &
+        }
+        at_frame 0 {
+            op_3066 261, 1, 0.35009765625, 0.070068359375, 5.5, 0.02099609375
+        }
+    }
+    open_unit_message 1, 261, 0, 2
+    show_message @"それでは　{日本代表|にっぽんだいひょう}\n{最終選考|さいしゅうせんこう}の{通過者|つうかしゃ}を{発表|はっぴょう}する。", "", "", "", ""
+    open_unit_message 1, 3, 0, 1
+    show_message @"…ごくっ。"
+    close_message
+    wait 30
+    stop_bgm 0, 0, 500 &
+    fade_out 2, 20 &
+    fade_out 1, 20
+    op_3010 "a3m12a"
+    unlock_movie 20
+    op_3059 op_4045(0), 0
+    op_3059 op_4045(1), 0
+    op_3059 op_4045(2), 0
+    op_3059 op_4045(3), 0
+    op_3059 op_4045(4), 0
+    op_3068 op_4045(0), 0, 0
+    op_3068 op_4045(1), 0, 0
+    op_3068 op_4045(2), 0, 0
+    op_3068 op_4045(3), 0, 0
+    op_3068 op_4045(4), 0, 0
+    op_3058 1811, 1
+    op_305a 1, 1, 0.300048828125, 0.070068359375, 3.449951171875
+    op_305a 10, 1, -0.949951171875, 0.070068359375, 3.10009765625
+    op_305a 30, 1, 1.050048828125, 0.070068359375, 2.949951171875
+    op_305a 2338, 1, -2.0, 0.070068359375, 2.550048828125
+    op_305a 2352, 1, 1.550048828125, 0.070068359375, 2.050048828125
+    op_305a 2, 1, -0.800048828125, 0.070068359375, 1.5
+    op_305a 11, 1, 0.14990234375, 0.070068359375, 1.449951171875
+    op_305a 3, 1, -1.75, 0.070068359375, 0.64990234375
+    op_305a 5, 1, -2.10009765625, 0.070068359375, 1.550048828125
+    op_305a 3004, 1, -3.5, 0.070068359375, 2.050048828125
+    op_305a 3006, 1, -3.800048828125, 0.070068359375, 3.0
+    op_305a 3005, 1, 2.5, 0.070068359375, 2.0
+    op_305a 3001, 1, -2.60009765625, 0.070068359375, 3.35009765625
+    op_305a 261, 1, -0.64990234375, 0.070068359375, 6.5
+    op_305a 1811, 1, 0.35009765625, 0.070068359375, 5.5
+    op_306f 1, 1, 1811, 1
+    op_306f 10, 1, 1811, 1
+    op_306f 30, 1, 1811, 1
+    op_306f 2338, 1, 1811, 1
+    op_306f 2352, 1, 1811, 1
+    op_306f 2, 1, 1811, 1
+    op_306f 11, 1, 1811, 1
+    op_306f 3, 1, 1811, 1
+    op_306f 5, 1, 1811, 1
+    op_306f 3004, 1, 1811, 1
+    op_306f 3006, 1, 1811, 1
+    op_306f 3005, 1, 1811, 1
+    op_306f 3001, 1, 1811, 1
+    op_306f 261, 1, 1, 1
+    op_306f 1811, 1, 1, 1
+    op_201c 1, 1
+    op_3062 3, 0.5, 0.070068359375, 4.5, 0, 0.0
+    op_3063 2, -38.0, 45.0, 0.0, 0, 0.0
+    fade_in 2, 20 &
+    fade_in 1, 20
+    op_3066 2, 1, -0.800048828125, 0.070068359375, 2.0, 0.044921875 &
+    open_unit_message 1, 2, 0, 2
+    show_message @"{待|ま}ってください！\nなぜ　{響木|ひびき}{監督|かんとく}が\n{代表監督|だいひょうかんとく}じゃないんですか！？", "", "", "", ""
+    timeline 0 {
+        at_frame 0 {
+            op_3066 261, 1, -0.64990234375, 0.070068359375, 5.39990234375, 0.02099609375
+            op_306f 261, 1, 1811, 1
+        }
+        at_frame 0 {
+            open_unit_message 1, 261, 0, 1
+            show_message @"{久遠|くどう}は　{俺|おれ}{以上|いじょう}に\nおまえらの{力|ちから}を{引|ひ}き{出|だ}してくれる。\nそう{判断|はんだん}したからだ。", "", "", "", "", "", "", ""
+            open_unit_message 1, 5, 5, 1
+            show_message @"そ　そんな…。\n{急|きゅう}に{言|い}われても…。", "", ""
+            close_message
+        }
+    }
+    op_3066 1, 1, 0.300048828125, 0.070068359375, 4.0, 0.02099609375
+    timeline 0 {
+        at_frame 0 {
+            op_3067 1, 1, 0.199951171875, 20, 0.10009765625
+        }
+        at_frame 45 {
+            op_305f 1, 1, 50002, 1
+        }
+        at_frame 105 {
+            op_305f 1, 1, 50000, 1
+        }
+        at_frame 20 {
+            op_306f 10, 1, 1, 1
+        }
+        at_frame 30 {
+            op_306f 30, 1, 1, 1
+        }
+        at_frame 40 {
+            op_306f 2338, 1, 1, 1
+        }
+        at_frame 25 {
+            op_306f 2352, 1, 1, 1
+        }
+        at_frame 35 {
+            op_306f 2, 1, 1, 1
+        }
+        at_frame 45 {
+            op_306f 11, 1, 1, 1
+        }
+        at_frame 35 {
+            op_306f 3, 1, 1, 1
+        }
+        at_frame 45 {
+            op_306f 5, 1, 1, 1
+        }
+        at_frame 25 {
+            op_306f 3004, 1, 1, 1
+        }
+        at_frame 45 {
+            op_306f 3006, 1, 1, 1
+        }
+        at_frame 25 {
+            op_306f 3005, 1, 1, 1
+        }
+        at_frame 35 {
+            op_306f 3001, 1, 1, 1
+        }
+        at_frame 45 {
+            op_306f 261, 1, 1, 1
+        }
+        at_frame 0 {
+            open_unit_message 1, 1, 0, 2
+            show_message @"……はい！　わかりました。\nオレ　{響木|ひびき}{監督|かんとく}を{信|しん}じます！", "", "", ""
+            open_unit_message 1, 2, 0, 1
+            show_message @"{円堂|えんどう}…。", ""
+            open_unit_message 1, 5, 0, 1
+            show_message @"キャプテン…。"
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_305f 1811, 1, 50002, 1
+        }
+        at_frame 60 {
+            op_305f 1811, 1, 50000, 1
+        }
+        at_frame 0 {
+            open_unit_message 1, 1811, 0, 1
+            show_message @"{話|はなし}はすんだか？\nでは　{代表|だいひょう}メンバーを{発表|はっぴょう}する。", "", "", ""
+            close_message
+        }
+    }
+    fade_out 0, 25
+    op_3059 1, 1
+    op_3059 10, 1
+    op_3059 30, 1
+    op_3059 2338, 1
+    op_3059 2352, 1
+    op_3059 2, 1
+    op_3059 11, 1
+    op_3059 3, 1
+    op_3059 5, 1
+    op_3059 3004, 1
+    op_3059 3006, 1
+    op_3059 3005, 1
+    op_3059 3001, 1
+    op_3059 261, 1
+    op_3059 1811, 1
+    op_3058 2472, 1
+    op_3058 2404, 1
+    op_3058 3004, 1
+    op_3058 2338, 1
+    op_3058 11, 1
+    op_3058 1, 1
+    op_3058 9, 1
+    op_3058 3, 1
+    op_3058 2352, 1
+    op_3058 2381, 1
+    op_3058 2, 1
+    op_3058 10, 1
+    op_3058 30, 1
+    op_3058 3006, 1
+    op_3058 1811, 1
+    op_305a 2472, 1, -5.949951171875, 0.070068359375, 3.0
+    op_305a 2404, 1, -4.75, 0.070068359375, 3.0
+    op_305a 3004, 1, -3.550048828125, 0.070068359375, 3.0
+    op_305a 2338, 1, -2.35009765625, 0.070068359375, 3.0
+    op_305a 11, 1, -1.14990234375, 0.070068359375, 3.0
+    op_305a 1, 1, 0.050048828125, 0.070068359375, 3.0
+    op_305a 9, 1, 1.25, 0.070068359375, 3.0
+    op_305a 3, 1, 2.449951171875, 0.070068359375, 3.0
+    op_305a 3006, 1, -5.5, 0.070068359375, 0.5
+    op_305a 2381, 1, -4.199951171875, 0.070068359375, 0.5
+    op_305a 2352, 1, -2.89990234375, 0.070068359375, 0.5
+    op_305a 2, 1, -1.60009765625, 0.070068359375, 0.5
+    op_305a 30, 1, -0.300048828125, 0.070068359375, 0.5
+    op_305a 10, 1, 0.89990234375, 0.070068359375, 0.5
+    op_305a 1811, 1, -4.0, 0.070068359375, 5.5
+    op_305c 2472, 1, 90.0
+    op_305c 2404, 1, 90.0
+    op_305c 3004, 1, 90.0
+    op_305c 2338, 1, 90.0
+    op_305c 11, 1, 90.0
+    op_305c 1, 1, 90.0
+    op_305c 9, 1, 90.0
+    op_305c 3, 1, 90.0
+    op_305c 2352, 1, 90.0
+    op_305c 2381, 1, 90.0
+    op_305c 2, 1, 90.0
+    op_305c 10, 1, 90.0
+    op_305c 30, 1, 90.0
+    op_305c 3006, 1, 90.0
+    op_305c 1811, 1, 270.0
+    wait 60
+    set_bgm 0, "M307"
+    play_bgm 0, 0
+    op_201c 1, 1
+    op_3062 3, -3.800048828125, 0.070068359375, 6.800048828125, 0, 0.0
+    op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
+    timeline 0 {
+        at_frame 0 {
+            fade_in 0, 25
+        }
+        at_frame 0 {
+            op_3062 3, -1.800048828125, 0.070068359375, 4.800048828125, 1, 130.0
+        }
+        at_frame 0 {
+            op_3066 1811, 1, -1.0, 0.070068359375, 5.5, 0.02099609375
+        }
+        at_frame 160 {
+            play_stream 0, "V0112a01.SAD", 0, 1 &
+            open_unit_message 1, 1, 0, 2, 0, -1
+            show_message @"…。"
+            stop_stream 0, 0, 0
+            close_message
+            op_305d 1811, 1, -90.0, 25, 1
+            play_stream 0, "V0112a02.SAD", 0, 1 &
+            open_unit_message 1, 1811, 0, 2, 0, -1
+            show_message @"まず{１人|ひとり}{目|め}は…　「{鬼道|きどう}　{有人|ゆうと}」。", "", "", "", ""
+        }
+    }
+    timeline 0 {
+        at_frame 15 {
+            op_3066 30, 1, 0.0, 0.0, 0.5, 0.02099609375, 1
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a03.SAD", 0, 1 &
+            open_unit_message 1, 30, 0, 1, 0, -1
+            show_message @"はい！"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    wait 30
+    op_3066 1811, 1, 0.0, 0.070068359375, 5.5, 0.02099609375
+    wait 30
+    op_305d 1811, 1, -90.0, 25, 1
+    play_stream 0, "V0112a04.SAD", 0, 1 &
+    open_unit_message 1, 1811, 0, 2, 0, -1
+    show_message @"{次|つぎ}に「{豪炎寺|ごうえんじ}　{修也|しゅうや}」。", "", "", ""
+    timeline 0 {
+        at_frame 15 {
+            op_3066 10, 1, 0.0, 0.0, 0.510009765625, 0.02099609375, 1
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a05.SAD", 0, 1 &
+            open_unit_message 1, 10, 0, 1, 0, -1
+            show_message @"はい！"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    wait 30
+    op_3066 1811, 1, -2.75, 0.070068359375, 5.5, 0.02099609375
+    wait 30
+    op_305d 1811, 1, 270.0, 25
+    play_stream 0, "V0112a06.SAD", 0, 1 &
+    open_unit_message 1, 1811, 0, 2, 0, -1
+    show_message @"「{基山|きやま}　ヒロト」。\n「{吹雪|ふぶき}　{士郎|しろう}」。", "", "", ""
+    close_message
+    timeline 0 {
+        at_frame 15 {
+            op_3066 3004, 1, 0.0, 0.0, 0.5, 0.02099609375, 1
+        }
+        at_frame 15 {
+            op_3066 2338, 1, 0.0, 0.0, 0.5, 0.02099609375, 1
+        }
+        at_frame 0 {
+            open_portrait_message 2, 3004, 0, 1, 2
+        }
+        at_frame 0 {
+            open_portrait_message 1, 2338, 0, 1, 2
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a07.SAD", 0, 1 &
+            open_message_window 5, 1, 0, 0, 0, 0
+            open_message_with_speakers "ふぶき", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            show_message @"はい！"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    wait 45
+    timeline 0 {
+        at_frame 0 {
+            op_305f 1811, 1, 50002, 1
+        }
+        at_frame 60 {
+            op_305f 1811, 1, 50000, 1
+        }
+        at_frame 20 {
+            play_stream 0, "V0112a08.SAD", 0, 1 &
+            open_unit_message 1, 1811, 0, 2, 0, -1
+            show_message @"「{風丸|かぜまる}　{一郎太|いちろうた}」。\n「{木暮|こぐれ}　{夕弥|ゆうや}」。\n「{綱海|つなみ}　{条介|じょうすけ}」。", "", "", "", "", "", ""
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 15 {
+            op_3066 2, 1, 0.0, 0.0, 0.5, 0.02099609375, 1
+        }
+        at_frame 15 {
+            op_3066 2352, 1, 0.0, 0.0, 0.5, 0.0625, 1
+        }
+        at_frame 0 {
+            open_portrait_message 2, 2, 0, 1, 2
+        }
+        at_frame 0 {
+            open_portrait_message 1, 2352, 0, 1, 2
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a09.SAD", 0, 1 &
+            open_message_window 5, 1, 0, 0, 0, 0
+            open_message_with_speakers "こぐれ", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            show_message @"はい！"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_3066 2404, 1, 0.0, 0.0, 0.5, 0.0625, 1
+            op_3067 2404, 1, 0.25, 25, 0.10009765625 &
+            op_305d 2404, 1, 720.0, 25, 1
+        }
+        at_frame 20 {
+            play_stream 0, "V0112a10.SAD", 0, 1 &
+            open_unit_message 1, 2404, 0, 2, 0, -1
+            show_message @"おう！"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    wait 30
+    op_3066 1811, 1, -4.5, 0.070068359375, 5.5, 0.02099609375
+    wait 30
+    op_305d 1811, 1, 270.0, 25
+    play_stream 0, "V0112a11.SAD", 0, 1 &
+    open_unit_message 1, 1811, 0, 2, 0, -1
+    show_message @"「{土方|ひじかた}　{雷電|らいでん}」。\n「{立向居|たちむかい}　{勇気|ゆうき}」。\n「{緑川|みどりかわ}　リュウジ」。", "", "", "", "", ""
+    timeline 0 {
+        at_frame 0 {
+            op_3066 2472, 1, 0.0, 0.0, 0.5, 0.02099609375, 1
+            op_3067 2472, 1, 0.14990234375, 15, 0.10009765625
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a12.SAD", 0, 1 &
+            open_unit_message 1, 2472, 0, 1, 0, -1
+            show_message @"ウォッス！"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 15 {
+            op_3066 2381, 1, 0.0, 0.0, 0.5, 0.034912109375, 1
+        }
+        at_frame 15 {
+            op_3066 3006, 1, 0.0, 0.0, 0.5, 0.02099609375, 1
+        }
+        at_frame 0 {
+            open_portrait_message 2, 2381, 0, 1, 2
+        }
+        at_frame 0 {
+            open_portrait_message 1, 3006, 0, 1, 2
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a13.SAD", 0, 1 &
+            open_message_window 5, 1, 0, 0, 0, 0
+            open_message_with_speakers "みどりかわ", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            show_message @"はい！"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    op_305d 1811, 1, 45.0, 20, 1
+    wait 15
+    timeline 0 {
+        at_frame 0 {
+            op_3066 1811, 1, 0.35009765625, 0.070068359375, 5.5, 0.02099609375
+            wait 45
+            op_305d 1811, 1, -90.0, 25, 1
+            wait 45
+        }
+        at_frame 150 {
+            play_stream 0, "V0112a14.SAD", 0, 1 &
+            open_unit_message 1, 1, 0, 2, 0, -1
+            show_message @"……。"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_3066 1811, 1, 3.0, 0.070068359375, 5.5, 0.02099609375
+        }
+        at_frame 15 {
+            fade_out 1, 20
+            op_305b 1811, 1, 3.0, 0.070068359375, 5.5, 1
+        }
+    }
+    op_3059 2472, 1
+    op_3059 3006, 1
+    op_3059 2404, 1
+    op_3059 11, 1
+    op_3059 2338, 1
+    op_3059 1, 1
+    op_3059 3004, 1
+    op_3059 31, 1
+    op_3059 2352, 1
+    op_3059 2381, 1
+    op_3059 2, 1
+    op_3059 10, 1
+    op_3059 30, 1
+    op_3059 1098, 1
+    op_3058 2338, 1
+    op_3058 11, 1
+    op_3058 1, 1
+    op_3058 9, 1
+    op_3058 3, 1
+    op_3058 3002, 1
+    op_3058 169, 1
+    op_3058 31, 1
+    op_3058 10, 1
+    op_3058 1098, 1
+    op_3058 5, 1
+    op_3058 3001, 1
+    op_3058 3003, 1
+    op_3058 3005, 1
+    op_305a 2338, 1, -2.5, 0.070068359375, 3.5
+    op_305a 11, 1, -1.300048828125, 0.070068359375, 3.0
+    op_305a 1, 1, 0.0, 0.070068359375, 3.0
+    op_305a 9, 1, 1.300048828125, 0.070068359375, 3.0
+    op_305a 3, 1, 2.60009765625, 0.070068359375, 3.0
+    op_305a 3002, 1, 3.89990234375, 0.070068359375, 3.0
+    op_305a 169, 1, 5.199951171875, 0.070068359375, 3.0
+    op_305a 31, 1, 6.5, 0.070068359375, 3.0
+    op_305a 10, 1, -0.800048828125, 0.070068359375, 0.5
+    op_305a 1098, 1, 0.5, 0.070068359375, 0.5
+    op_305a 3003, 1, 1.800048828125, 0.070068359375, 0.5
+    op_305a 5, 1, 3.10009765625, 0.070068359375, 0.5
+    op_305a 3001, 1, 4.39990234375, 0.070068359375, 0.5
+    op_305a 3005, 1, 5.699951171875, 0.070068359375, 0.5
+    op_305a 1811, 1, 2.5, 0.070068359375, 5.5
+    op_305c 2338, 1, 90.0
+    op_305c 11, 1, 90.0
+    op_305c 1, 1, 90.0
+    op_305c 9, 1, 90.0
+    op_305c 3, 1, 90.0
+    op_305c 3002, 1, 90.0
+    op_305c 169, 1, 90.0
+    op_305c 31, 1, 90.0
+    op_305c 10, 1, 90.0
+    op_305c 1098, 1, 90.0
+    op_305c 5, 1, 90.0
+    op_305c 3001, 1, 90.0
+    op_305c 3003, 1, 90.0
+    op_305c 3005, 1, 90.0
+    op_305c 1811, 1, 270.0
+    wait 30
+    op_201c 1, 1
+    op_3062 3, 4.199951171875, 0.070068359375, 4.800048828125, 0, 0.0
+    op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
+    timeline 0 {
+        at_frame 0 {
+            fade_in 1, 20
+        }
+        at_frame 0 {
+            op_3066 1811, 1, 5.5, 0.070068359375, 5.5, 0.02099609375
+            wait 30
+            op_305d 1811, 1, -90.0, 25, 1
+            play_stream 0, "V0112a15.SAD", 0, 1 &
+            open_unit_message 1, 1811, 0, 2, 0, -1
+            show_message @"「{不動|ふどう}　{明王|あきお}」。", "", ""
+            play_stream 0, "V0112a16.SAD", 0, 1 &
+            open_unit_message 1, 3005, 0, 1, 0, -1
+            show_message @"…へっ。"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    op_3066 3005, 1, 0.0, 0.0, 0.5, 0.02099609375, 1
+    wait 30
+    op_3066 1811, 1, 4.0, 0.070068359375, 5.5, 0.02099609375
+    wait 30
+    op_305d 1811, 1, 270.0, 25
+    play_stream 0, "V0112a17.SAD", 0, 1 &
+    open_unit_message 1, 1811, 0, 2, 0, -1
+    show_message @"「{宇都宮|うつのみや}　{虎丸|とらまる}」。\n「{飛鷹|とびたか}　{征矢|せいや}」。", "", "", "", ""
+    timeline 0 {
+        at_frame 15 {
+            op_3066 3001, 1, 0.0, 0.0, 0.5, 0.02099609375, 1
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a18.SAD", 0, 1 &
+            open_unit_message 1, 3001, 1, 1, 0, -1
+            show_message @"はいっ！！"
+            stop_stream 0, 0, 0
+        }
+    }
+    timeline 0 {
+        at_frame 25 {
+            op_3066 3002, 1, 0.0, 0.0, 0.5, 0.02099609375, 1
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a19.SAD", 0, 1 &
+            open_unit_message 1, 3002, 0, 1, 0, -1
+            show_message @"…はい！"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    wait 30
+    op_3066 1811, 1, 2.5, 0.070068359375, 5.5, 0.02099609375
+    wait 30
+    op_305d 1811, 1, 270.0, 25
+    play_stream 0, "V0112a20.SAD", 0, 1 &
+    open_unit_message 1, 1811, 0, 2, 0, -1
+    show_message @"「{壁山|かべやま}　{塀吾郎|へいごろう}」。", "", ""
+    timeline 0 {
+        at_frame 15 {
+            op_3066 3, 1, 0.0, 0.0, 0.5, 0.02099609375, 1
+            op_3067 3, 1, 0.14990234375, 15, 0.10009765625
+            op_3067 3, 1, 0.14990234375, 15, 0.10009765625
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a21.SAD", 0, 1 &
+            open_unit_message 1, 3, 0, 1, 0, -1
+            show_message @"は　はいッス！"
+            op_3067 5, 1, 0.25, 25, 0.10009765625 &
+            play_stream 0, "V0112a22.SAD", 0, 1 &
+            open_unit_message 1, 5, 0, 1, 0, -1
+            show_message @"おめでとうでやんす　{壁山|かべやま}！", ""
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_305f 1811, 1, 50002, 1
+        }
+        at_frame 60 {
+            op_305f 1811, 1, 50000, 1
+        }
+        at_frame 35 {
+            play_stream 0, "V0112a23.SAD", 0, 1 &
+            open_unit_message 1, 1811, 0, 2, 0, -1
+            show_message @"「{栗松|くりまつ}　{鉄平|てっぺい}」。", "", ""
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    op_2004 5, 1, 0
+    op_3067 5, 1, 0.199951171875, 20, 0.10009765625
+    timeline 0 {
+        at_frame 0 {
+            op_305c 5, 1, 135.0
+        }
+        at_frame 20 {
+            op_305c 5, 1, 45.0
+        }
+        at_frame 40 {
+            op_305c 5, 1, 135.0
+        }
+        at_frame 60 {
+            op_305c 5, 1, 45.0
+        }
+        at_frame 75 {
+            op_3066 5, 1, 0.0, 0.0, 0.5, 0.0400390625, 1
+            op_3067 5, 1, 0.199951171875, 20, 0.10009765625
+            op_3067 5, 1, 0.199951171875, 20, 0.10009765625
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a24.SAD", 0, 1 &
+            open_unit_message 1, 5, 0, 2, 0, -1
+            show_message @"え？\nオ　オレでやんすか！"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_3066 1811, 1, 0.0, 0.070068359375, 5.5, 0.02099609375
+        }
+        at_frame 45 {
+            play_stream 0, "V0112a25.SAD", 0, 1 &
+            open_unit_message 1, 1811, 0, 2, 0, -1
+            show_message @"…{最後|さいご}に。", ""
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    wait 30
+    op_305d 1811, 1, 270.0, 25
+    play_stream 0, "V0112a26.SAD", 0, 1 &
+    open_unit_message 1, 1811, 0, 2, 0, -1
+    show_message @"キャプテン「{円堂|えんどう}　{守|まもる}」。", "", ""
+    timeline 0 {
+        at_frame 0 {
+            op_3066 1, 1, 0.0, 0.0, 0.5, 0.02099609375, 1
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a27.SAD", 0, 1 &
+            open_unit_message 1, 1, 2, 1, 0, -1
+            show_message @"はい！"
+            play_stream 0, "V0112a28.SAD", 0, 1 &
+            open_unit_message 1, 1811, 0, 1, 0, -1
+            show_message @"{以上|いじょう}　１６{名|めい}だ。", "", ""
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    wait 30
+    op_305d 11, 1, 180.0, 18, 1
+    wait 30
+    play_stream 0, "V0112a29.SAD", 0, 1 &
+    open_unit_message 1, 11, 0, 2, 0, -1
+    show_message @"…！　くそっ　なんでだ！"
+    stop_stream 0, 0, 0
+    close_message
+    wait 50
+    timeline 0 {
+        at_frame 0 {
+            op_3067 3003, 1, 0.25, 20, 0.10009765625
+            op_3067 3003, 1, 0.25, 20, 0.10009765625
+        }
+        at_frame 0 {
+            play_stream 0, "V0112a30.SAD", 0, 1 &
+            open_unit_message 1, 3003, 7, 2, 0, -1
+            show_message @"ええっ！　このボクが\n{代表|だいひょう}{落|お}ちするなんてえ。", "", ""
+            stop_stream 0, 0, 0
+            close_message
+            wait 25
+            op_305d 31, 1, 90.0, 10, 1
+            wait 40
+            play_stream 0, "V0112a31.SAD", 0, 1 &
+            open_unit_message 1, 31, 0, 2, 0, -1
+            show_message @"…おめでとう　{鬼道|きどう}。", ""
+            stop_stream 0, 0, 0
+            close_message
+            wait 30
+        }
+    }
+    op_3058 2352, 1
+    op_305a 2352, 1, -5.5, 0.0, 2.199951171875
+    timeline 0 {
+        at_frame 0 {
+            op_305c 3, 1, 135.0
+        }
+        at_frame 15 {
+            op_305c 3, 1, 45.0
+        }
+        at_frame 30 {
+            op_305c 3, 1, 135.0
+        }
+        at_frame 45 {
+            op_305c 3, 1, 45.0
+        }
+        at_frame 50 {
+            op_3067 3, 1, 0.199951171875, 20, 0.10009765625
+        }
+        at_frame 80 {
+            op_305c 3, 1, 135.0
+        }
+        at_frame 95 {
+            op_305c 3, 1, 45.0
+        }
+        at_frame 110 {
+            op_305c 3, 1, 135.0
+        }
+        at_frame 125 {
+            op_305c 3, 1, 45.0
+        }
+        at_frame 60 {
+            open_unit_message 1, 3, 0, 2
+            show_message @"オ　オレが{日本代表|にっぽんだいひょう}！？\n{夢|ゆめ}を{見|み}てるんじゃないッスかね…。", "", "", ""
+            close_message
+        }
+    }
+    op_3066 2352, 1, 2.800048828125, 0.0, 2.199951171875, 0.090087890625
+    op_306f 2352, 1, 3, 1
+    timeline 0 {
+        at_frame 0 {
+            op_3067 2352, 1, 0.10009765625, 10, 0.10009765625
+            op_3067 2352, 1, 0.10009765625, 10, 0.10009765625
+            op_3067 2352, 1, 0.10009765625, 10, 0.10009765625
+            op_3067 2352, 1, 0.10009765625, 10, 0.10009765625
+            op_305b 2352, 1, 0.0, 0.0, 0.64990234375, 15, 1
+            op_305f 2352, 1, 50002, 1
+        }
+        at_frame 0 {
+            open_unit_message 1, 2352, 0, 2
+            show_message @"うしし　オレがほっぺたを\nつねってやるよ。\nぎゅう～。"
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_3067 3, 1, 0.300048828125, 30, 0.10009765625
+            op_305d 3, 1, 1080.0, 30, 1
+            op_3067 3, 1, 0.199951171875, 20, 0.10009765625
+            op_3067 3, 1, 0.199951171875, 20, 0.10009765625
+            op_3067 3, 1, 0.199951171875, 20, 0.10009765625
+            op_3067 3, 1, 0.199951171875, 20, 0.10009765625
+        }
+        at_frame 0 {
+            op_3067 2352, 1, 0.25, 20, 0.10009765625
+        }
+        at_frame 0 {
+            op_305b 2352, 1, 0.0, 0.0, -0.60009765625, 20, 1
+        }
+        at_frame 40 {
+            call_2009 3, 1, 0, 1, 15, -1
+        }
+        at_frame 0 {
+            open_unit_message 1, 3, 4, 1
+            show_message @"いったーーっい！！！\nで　でも{夢|ゆめ}じゃ{無|な}いッス！\nオレ　うれしいッス～！", "", ""
+            close_message
+            wait 45
+            stop_bgm 0, 0, 2500 &
+            fade_out 0, 25
+            set &F4, 1
+        }
+    }
+    op_305f 2352, 1, 50002, 1
+    op_3059 2338, 1
+    op_3059 11, 1
+    op_3059 1, 1
+    op_3059 9, 1
+    op_3059 3, 1
+    op_3059 31, 1
+    op_3059 169, 1
+    op_3059 3002, 1
+    op_3059 10, 1
+    op_3059 1098, 1
+    op_3059 5, 1
+    op_3059 3001, 1
+    op_3059 3003, 1
+    op_3059 3005, 1
+    op_3059 1811, 1
+    op_3059 2352, 1
+    wait 60
+    op_3058 9, 1
+    op_3058 1098, 1
+    op_3058 169, 1
+    op_3058 3, 1
+    op_3058 5, 1
+    op_3058 2352, 1
+    op_305a 9, 1, 1.5, 0.070068359375, -1.14990234375
+    op_305a 1098, 1, 1.449951171875, 0.070068359375, -5.550048828125
+    op_305a 169, 1, 5.39990234375, 0.070068359375, -4.550048828125
+    op_305a 3, 1, 0.89990234375, 0.070068359375, 0.14990234375
+    op_305a 5, 1, 1.89990234375, 0.070068359375, 0.14990234375
+    op_305a 2352, 1, 1.449951171875, 0.070068359375, 1.14990234375
+    op_305c 9, 1, 90.0
+    op_305c 1098, 1, 90.0
+    op_305c 169, 1, 45.0
+    op_305c 3, 1, 0.0
+    op_305c 5, 1, 180.0
+    op_305c 2352, 1, 225.0
+    op_2000 33, current_map_name()
+    op_201c 1, 1
+    op_3062 3, 2.39990234375, 0.070068359375, -2.39990234375, 0, 0.0
+    op_3063 2, -38.0, 45.0, 0.0, 0, 0.0
+    fade_in 0, 25
+    wait 55
+    op_305d 9, 1, 180.0, 35, 1
+    wait 30
+    op_3066 9, 1, 1.5, 0.070068359375, -2.449951171875, 0.02099609375
+    open_unit_message 1, 9, 0, 2
+    show_message @"はあ…　ダメだったかあ。"
+    open_unit_message 1, 1098, 0, 1
+    show_message @"…。"
+    close_message
+    op_3066 1098, 1, -10.0, 0.070068359375, -5.550048828125, 0.02099609375 &
+    wait 45
+    timeline 0 {
+        at_frame 0 {
+            op_305c 169, 1, 45.0
+        }
+        at_frame 25 {
+            op_305c 169, 1, 90.0
+        }
+        at_frame 50 {
+            op_305c 169, 1, 45.0
+        }
+        at_frame 75 {
+            op_305c 169, 1, 90.0
+        }
+        at_frame 100 {
+            op_305c 169, 1, 45.0
+        }
+        at_frame 80 {
+            open_unit_message 1, 169, 0, 2
+            show_message @"オレ　{落選|らくせん}しちゃった。\nみたいな？", ""
+            close_message
+        }
+    }
+    op_3058 12, 1
+    op_3058 3003, 1
+    op_3058 15, 1
+    op_3058 1810, 1
+    op_305a 12, 1, 8.199951171875, 0.070068359375, 2.5
+    op_305a 3003, 1, 8.199951171875, 0.070068359375, 3.64990234375
+    op_305a 15, 1, 10.25, 0.070068359375, 4.14990234375
+    op_305a 1810, 1, 10.5, 0.070068359375, 3.0
+    op_305c 12, 1, 90.0
+    op_305c 3003, 1, 270.0
+    op_305c 15, 1, 180.0
+    op_305c 1810, 1, 180.0
+    op_3058 30, 1
+    op_3058 31, 1
+    op_3058 14, 1
+    op_3058 3005, 1
+    op_305a 30, 1, 1.199951171875, 0.070068359375, 7.300048828125
+    op_305a 31, 1, 6.5, 0.070068359375, 7.300048828125
+    op_305a 14, 1, 0.449951171875, 0.070068359375, 7.89990234375
+    op_305a 3005, 1, 5.0, 0.070068359375, 10.0
+    op_305c 30, 1, 90.0
+    op_305c 31, 1, 180.0
+    op_305c 14, 1, 0.0
+    op_305c 3005, 1, 0.0
+    op_3062 3, 9.60009765625, 0.070068359375, 4.800048828125, 1, 120.0
+    op_3059 9, 1
+    op_3059 1098, 1
+    op_3059 169, 1
+    op_3059 3, 1
+    op_3059 5, 1
+    op_3059 2352, 1
+    timeline 0 {
+        at_frame 0 {
+            op_3067 3003, 1, 0.14990234375, 15, 0.10009765625
+            op_3067 3003, 1, 0.14990234375, 15, 0.10009765625
+            op_305f 3003, 1, 50002, 1
+        }
+        at_frame 0 {
+            open_unit_message 1, 3003, 7, 2
+            show_message @"そ　そんなあ。\nボクが{落|お}ちるなんて…。\nもうダメだぁ　うわあぁ～ん！！", ""
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_3067 12, 1, 0.25, 25, 0.10009765625
+        }
+        at_frame 25 {
+            op_305f 12, 1, 50002, 1
+        }
+        at_frame 85 {
+            op_305f 12, 1, 50000, 1
+        }
+        at_frame 0 {
+            open_unit_message 1, 12, 0, 1
+            show_message @"{泣|な}くな　{一斗|かずと}！\nおまえの{無念|むねん}はボクが{晴|は}らす！", "", "", "", ""
+            op_305f 3003, 1, 50002, 1
+            op_3067 3003, 1, 0.25, 25, 0.10009765625 &
+            open_unit_message 1, 3003, 7, 1
+            show_message @"どうやってぇ！"
+            close_message
+            op_305f 3003, 1, 50000, 1
+            op_3067 3003, 1, 0.14990234375, 15, 0.10009765625
+            op_3067 3003, 1, 0.14990234375, 15, 0.10009765625
+            op_3067 3003, 1, 0.14990234375, 15, 0.10009765625
+            op_3067 3003, 1, 0.14990234375, 15, 0.10009765625
+            op_3067 3003, 1, 0.14990234375, 15, 0.10009765625
+            op_305f 3003, 1, 50002, 1
+        }
+    }
+    wait 25
+    op_305c 15, 1, 225.0 &
+    open_unit_message 1, 15, 5, 2
+    show_message @"あはは…。\n{精神的|せいしんてき}に　ものすごく\n{弱|よわ}かったのね…。", "", ""
+    close_message
+    op_3058 11, 1
+    op_3058 2338, 1
+    op_3058 3004, 1
+    op_305a 11, 1, -3.0, 0.070068359375, 8.75
+    op_305a 2338, 1, -5.10009765625, 0.070068359375, 10.300048828125
+    op_305a 3004, 1, -3.89990234375, 0.070068359375, 10.300048828125
+    op_306f 11, 1, 30, 1
+    op_306f 2338, 1, 30, 1
+    op_306f 3004, 1, 30, 1
+    timeline 0 {
+        at_frame 0 {
+            op_3062 3, 3.60009765625, 0.070068359375, 10.800048828125, 1, 160.0
+            op_3059 12, 1
+            op_3059 3003, 1
+            op_3059 15, 1
+            op_3059 1810, 1
+        }
+        at_frame 0 {
+            op_3066 31, 1, 2.25, 0.070068359375, 7.300048828125, 0.02099609375
+        }
+        at_frame 60 {
+            op_305d 3005, 1, 225.0, 30
+        }
+        at_frame 125 {
+            op_305c 30, 1, 0.0
+        }
+        at_frame 140 {
+            open_unit_message 1, 31, 0, 2
+            show_message @"{鬼道|きどう}…。", ""
+            close_message
+            wait 45
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_305f 31, 1, 50002, 1
+        }
+        at_frame 60 {
+            op_305f 31, 1, 50000, 1
+        }
+    }
+    open_unit_message 1, 31, 0, 2
+    show_message @"がんばってくれよ。\nおまえは　オレたち{帝国|ていこく}イレブンの\n{代表|だいひょう}でもあるんだからな。", "", ""
+    timeline 0 {
+        at_frame 0 {
+            op_305f 30, 1, 50002, 1
+        }
+        at_frame 60 {
+            op_305f 30, 1, 50000, 1
+        }
+        at_frame 0 {
+            open_unit_message 1, 30, 0, 1
+            show_message @"{佐久間|さくま}…　ああ！", ""
+            close_message
+            wait 45
+            op_305d 3005, 1, 90.0, 10
+            wait 30
+            open_unit_message 1, 3005, 1, 2
+            show_message @"…フン。"
+            close_message
+        }
+    }
+    op_3058 1, 1
+    op_3058 10, 1
+    op_3058 2381, 1
+    op_3058 2404, 1
+    op_3058 2472, 1
+    op_305a 1, 1, -6.39990234375, 0.070068359375, 8.75
+    op_305a 10, 1, -6.10009765625, 0.070068359375, 10.300048828125
+    op_305a 2381, 1, -7.60009765625, 0.070068359375, 9.0
+    op_305a 2404, 1, -8.0, 0.070068359375, 7.5
+    op_305a 2472, 1, -7.10009765625, 0.070068359375, 10.60009765625
+    op_306f 1, 1, 10, 1
+    op_306f 10, 1, 1, 1
+    op_306f 2381, 1, 1, 1
+    op_306f 2404, 1, 1, 1
+    op_306f 2472, 1, 1, 1
+    timeline 0 {
+        at_frame 0 {
+            op_3062 3, -5.39990234375, 0.070068359375, 10.800048828125, 1, 120.0
+            op_3059 30, 1
+            op_3059 31, 1
+            op_3059 14, 1
+            op_3059 3005, 1
+            op_3058 261, 1
+            op_3058 1811, 1
+            op_305a 261, 1, -6.449951171875, 0.070068359375, 0.0
+            op_305a 1811, 1, -5.60009765625, 0.070068359375, 0.0
+        }
+        at_frame 0 {
+            op_3066 11, 1, -5.050048828125, 0.070068359375, 8.75, 0.02099609375
+        }
+        at_frame 50 {
+            op_306f 1, 1, 11, 1
+        }
+        at_frame 45 {
+            op_306f 10, 1, 11, 1
+        }
+        at_frame 55 {
+            op_306f 2338, 1, 11, 1
+        }
+        at_frame 65 {
+            op_306f 2381, 1, 11, 1
+        }
+        at_frame 70 {
+            op_306f 2404, 1, 11, 1
+        }
+        at_frame 55 {
+            op_306f 2472, 1, 11, 1
+        }
+        at_frame 60 {
+            op_306f 3004, 1, 11, 1
+        }
+        at_frame 90 {
+            op_306f 1, 1, 11, 1
+        }
+        at_frame 95 {
+            op_306f 10, 1, 11, 1
+        }
+        at_frame 85 {
+            op_306f 2338, 1, 11, 1
+        }
+        at_frame 90 {
+            op_306f 2381, 1, 11, 1
+        }
+        at_frame 95 {
+            op_306f 2404, 1, 11, 1
+        }
+        at_frame 90 {
+            op_306f 2472, 1, 11, 1
+        }
+        at_frame 85 {
+            op_306f 3004, 1, 11, 1
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_305f 11, 1, 50002, 1
+        }
+        at_frame 45 {
+            op_305f 11, 1, 50000, 1
+            op_3067 11, 1, 0.25, 25, 0.10009765625
+        }
+        at_frame 0 {
+            open_unit_message 1, 11, 2, 2
+            show_message @"みんな　オレたちのぶんまで\n{暴|あば}れてこいよ。\n{世界|せかい}を{相手|あいて}に！", "", "", ""
+            open_unit_message 1, 1, 0, 1
+            show_message @"{染岡|そめおか}…。", ""
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_3066 261, 1, -6.449951171875, 0.070068359375, 7.300048828125, 0.034912109375
+        }
+        at_frame 30 {
+            op_3066 1811, 1, -5.60009765625, 0.070068359375, 7.0, 0.034912109375
+        }
+        at_frame 60 {
+            op_306f 1, 1, 261, 1
+        }
+        at_frame 65 {
+            op_306f 11, 1, 261, 1
+        }
+        at_frame 60 {
+            op_306f 10, 1, 261, 1
+        }
+        at_frame 65 {
+            op_306f 2338, 1, 261, 1
+        }
+        at_frame 75 {
+            op_306f 2381, 1, 261, 1
+        }
+        at_frame 70 {
+            op_306f 2404, 1, 261, 1
+        }
+        at_frame 75 {
+            op_306f 2472, 1, 261, 1
+        }
+        at_frame 70 {
+            op_306f 3004, 1, 261, 1
+        }
+        at_frame 190 {
+            op_306f 1, 1, 261, 1
+        }
+        at_frame 180 {
+            op_306f 11, 1, 261, 1
+        }
+        at_frame 185 {
+            op_306f 10, 1, 261, 1
+        }
+        at_frame 175 {
+            op_306f 2338, 1, 261, 1
+        }
+        at_frame 190 {
+            op_306f 2381, 1, 261, 1
+        }
+        at_frame 195 {
+            op_306f 2404, 1, 261, 1
+        }
+        at_frame 195 {
+            op_306f 2472, 1, 261, 1
+        }
+        at_frame 200 {
+            op_306f 3004, 1, 261, 1
+        }
+        at_frame 200 {
+            open_unit_message 1, 261, 0, 2
+            show_message @"{選|えら}ばれた{者|もの}は\n{選|えら}ばれなかった{者|もの}の\n{想|おも}いを{背負|せお}うのだ。", "", "", "", "", "", ""
+            op_3067 1, 1, 0.199951171875, 20, 0.10009765625 &
+            open_unit_message 1, 1, 0, 1
+            show_message @"…はい！"
+            close_message
+        }
+    }
+    stop_bgm 0, 0, 2500 &
+    fade_out 0, 30
+    op_3059 1, 1
+    op_3059 11, 1
+    op_3059 10, 1
+    op_3059 2338, 1
+    op_3059 2381, 1
+    op_3059 2404, 1
+    op_3059 2472, 1
+    op_3059 3004, 1
+    op_3059 261, 1
+    op_3059 1811, 1
+    op_3058 1, 1, 482
+    op_3058 10, 1, 481
+    op_3058 30, 1, 481
+    op_3058 2, 1, 481
+    op_3058 3, 1, 481
+    op_3058 2352, 1, 481
+    op_3058 3004, 1, 481
+    op_3058 2338, 1, 481
+    op_3058 3005, 1, 481
+    op_3058 3001, 1, 481
+    op_3058 3002, 1, 481
+    op_3058 15, 1
+    op_3058 1810, 1
+    op_3058 261, 1
+    op_3058 1811, 1
+    op_305a 1, 1, 0.25, 0.070068359375, 0.550048828125
+    op_305a 10, 1, -1.0, 0.070068359375, 0.550048828125
+    op_305a 30, 1, 1.35009765625, 0.070068359375, 0.550048828125
+    op_305a 2, 1, -1.0, 0.070068359375, -1.14990234375
+    op_305a 3, 1, -2.25, 0.070068359375, 0.300048828125
+    op_305a 2352, 1, -3.35009765625, 0.070068359375, -1.0
+    op_305a 3004, 1, 0.10009765625, 0.070068359375, -1.14990234375
+    op_305a 2338, 1, 1.300048828125, 0.070068359375, -1.25
+    op_305a 3005, 1, 2.5, 0.070068359375, -1.0
+    op_305a 3001, 1, -2.14990234375, 0.070068359375, -0.949951171875
+    op_305a 3002, 1, 2.550048828125, 0.070068359375, 0.25
+    op_305a 15, 1, -2.25, 0.070068359375, 2.64990234375
+    op_305a 1810, 1, -2.60009765625, 0.070068359375, 1.449951171875
+    op_305a 261, 1, 0.199951171875, 0.070068359375, 4.0
+    op_305a 1811, 1, 2.199951171875, 0.070068359375, 3.300048828125
+    op_306f 1, 1, 261, 1
+    op_306f 10, 1, 261, 1
+    op_306f 30, 1, 261, 1
+    op_306f 2, 1, 261, 1
+    op_306f 3, 1, 261, 1
+    op_306f 2352, 1, 261, 1
+    op_306f 3004, 1, 261, 1
+    op_306f 2338, 1, 261, 1
+    op_306f 3005, 1, 261, 1
+    op_306f 3001, 1, 261, 1
+    op_306f 3002, 1, 261, 1
+    op_306f 15, 1, 1, 1
+    op_306f 1810, 1, 1, 1
+    op_306f 261, 1, 1, 1
+    op_306f 1811, 1, 1, 1
+    set_bgm 0, "M307"
+    play_bgm 0, 0
+    op_201c 1, 1
+    op_3062 3, 0.5, 0.070068359375, 2.0, 0, 0.0
+    op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
+    fade_in 2 &
+    fade_in 1
+    op_3066 261, 1, 0.199951171875, 0.070068359375, 3.0, 0.02099609375
+    open_unit_message 1, 261, 0, 2
+    show_message @"{今日|きょう}からおまえたちは\n{日本代表|にっぽんだいひょう}「イナズマジャパン」だ！", "", ""
+    op_3067 1, 1, 0.25, 20, 0.10009765625 &
+    open_unit_message 1, 1, 2, 1, 482
+    show_message @"「イナズマジャパン」…！"
+    op_305d 3, 1, 360.0, 20, 1 &
+    op_3067 3, 1, 0.25, 20, 0.10009765625 &
+    open_unit_message 1, 3, 2, 1, 481
+    show_message @"か　カッコ{良|い}いッス！", ""
+    open_unit_message 1, 15, 2, 1
+    show_message @"さあ　みんな！\nイナズマジャパン{誕生|たんじょう}の\n{記念|きねん}{写真|しゃしん}を　とりましょう！", "", "", ""
+    close_message
+    fade_out 1, 15
+    load_se_bank 1, "2D_412"
+    op_202d 1, "c3t0103", 0
+    wait 90
+    play_se 1, 1 &
+    fade_out 33, 3
+    fade_in 33, 3
+    wait 60
+    set_text_speed -1
+    open_message_window -1, 0, 0, 0, 0, 0
+    show_message @"　"
+    op_202e 1, 0
+    op_306f 1, 1, 3004, 1
+    op_306f 10, 1, 1, 1
+    op_306f 30, 1, 1, 1
+    op_306f 2, 1, 1, 1
+    op_306f 3, 1, 1, 1
+    op_306f 2352, 1, 1, 1
+    op_306f 3004, 1, 1, 1
+    op_306f 2338, 1, 1, 1
+    op_306f 3005, 1, 1, 1
+    op_306f 3001, 1, 1, 1
+    op_306f 3002, 1, 1, 1
+    op_306f 15, 1, 1, 1
+    op_306f 1810, 1, 1, 1
+    op_306f 1811, 1, 1, 1
+    op_306f 261, 1, 1, 1
+    wait 20
+    fade_in 1, 30
+    wait 20
+    play_stream 0, "V0113a01.SAD", 0, 1 &
+    open_unit_message 1, 10, 2, 2, 481, -1
+    show_message @"いよいよ{世界|せかい}か…。", ""
+    play_stream 0, "V0113a02.SAD", 0, 1 &
+    open_unit_message 1, 2, 2, 1, 481, -1
+    show_message @"{長|なが}かったな。\nこれが{頂上|ちょうじょう}への{第|だい}{一歩|いっぽ}だ…。", "", "", "", ""
+    play_stream 0, "V0113a03.SAD", 0, 1 &
+    open_unit_message 1, 3004, 2, 1, 481, -1
+    show_message @"どんな{相手|あいて}が{待|ま}っているのか\n{楽|たの}しみだね。", "", "", ""
+    play_stream 0, "V0113a04.SAD", 0, 1 &
+    open_unit_message 1, 30, 2, 1, 481, -1
+    show_message @"このメンバーなら\n{負|ま}ける{気|き}がしないな。", "", ""
+    stop_stream 0, 0, 0
+    op_306f 1, 1, 30, 1
+    op_3067 1, 1, 0.25, 25, 0.10009765625 &
+    play_stream 0, "V0113a05.SAD", 0, 1 &
+    open_unit_message 1, 1, 2, 1, 482, -1
+    show_message @"ああ！　なんてったって\nオレたちは「{日本代表|にっぽんだいひょう}」だ！\nそして{次|つぎ}は　{絶対|ぜったい}に{世界一|せかいいち}だ！", "", "", "", ""
+    stop_stream 0, 0, 0
+    close_message
+    timeline 0 {
+        at_frame 0 {
+            op_3066 1, 1, 0.0, 0.0, 0.64990234375, 0.0625, 1
+            op_305f 1, 1, 50001, 1
+            op_305d 1, 1, 180.0, 20, 1
+            op_305f 1, 1, 50000, 1
+            op_3067 1, 1, 0.25, 25, 0.10009765625
+            op_3067 1, 1, 0.25, 25, 0.10009765625
+            op_305f 1, 1, 50001, 1
+            wait 60
+            op_305f 1, 1, 50000, 1
+        }
+        at_frame 25 {
+            op_306f 10, 1, 1, 1
+        }
+        at_frame 35 {
+            op_306f 30, 1, 1, 1
+        }
+        at_frame 25 {
+            op_306f 2, 1, 1, 1
+        }
+        at_frame 20 {
+            op_306f 3, 1, 1, 1
+        }
+        at_frame 35 {
+            op_306f 2352, 1, 1, 1
+        }
+        at_frame 20 {
+            op_306f 3004, 1, 1, 1
+        }
+        at_frame 35 {
+            op_306f 2338, 1, 1, 1
+        }
+        at_frame 55 {
+            op_306f 3005, 1, 1, 1
+        }
+        at_frame 30 {
+            op_306f 3001, 1, 1, 1
+        }
+        at_frame 35 {
+            op_306f 3002, 1, 1, 1
+            play_stream 0, "V0113a06.SAD", 0, 1 &
+        }
+        at_frame 35 {
+            open_unit_message 1, 1, 2, 2, 482, -1
+            show_message @"やってやろうぜ！\nオレたちはイナズマジャパンだ！"
+            op_3067 2, 1, 0.25, 25, 0.10009765625 &
+            play_stream 0, "V0113a07.SAD", 0, 1 &
+            open_unit_message 1, 0, 0, 1, 481, -1
+            show_message @"おおーーっ！"
+            stop_stream 0, 0, 0
+            close_message
+        }
+    }
+    wait 60
+    timeline 0 {
+        at_frame 0 {
+            op_3066 1811, 1, -1.0, 0.0, -1.0, 0.02099609375, 1
+        }
+        at_frame 30 {
+            open_unit_message 1, 1811, 0, 2
+            show_message @"{絶対|ぜったい}？\n{何|なに}を{根拠|こんきょ}に　そんなことが{言|い}える。", "", "", "", ""
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_2004 1, 1, 0
+        }
+        at_frame 0 {
+            call_2003 10, 1, 1
+        }
+        at_frame 0 {
+            call_2003 30, 1, 2
+        }
+        at_frame 0 {
+            call_2003 2338, 1, 3
+        }
+        at_frame 0 {
+            call_2003 3004, 1, 4
+        }
+        at_frame 0 {
+            call_2003 2, 1, 5
+        }
+        at_frame 0 {
+            call_2003 3, 1, 6
+        }
+        at_frame 15 {
+            op_306f 1, 1, 1811, 1
+        }
+        at_frame 25 {
+            op_306f 10, 1, 1811, 1
+        }
+        at_frame 20 {
+            op_306f 30, 1, 1811, 1
+        }
+        at_frame 25 {
+            op_306f 2, 1, 1811, 1
+        }
+        at_frame 15 {
+            op_306f 3, 1, 1811, 1
+        }
+        at_frame 20 {
+            op_306f 2352, 1, 1811, 1
+        }
+        at_frame 25 {
+            op_306f 3004, 1, 1811, 1
+        }
+        at_frame 10 {
+            op_306f 2338, 1, 1811, 1
+        }
+        at_frame 25 {
+            op_306f 3005, 1, 1811, 1
+        }
+        at_frame 20 {
+            op_306f 3001, 1, 1811, 1
+        }
+        at_frame 15 {
+            op_306f 3002, 1, 1811, 1
+        }
+        at_frame 20 {
+            op_306f 15, 1, 1811, 1
+        }
+        at_frame 25 {
+            op_306f 1810, 1, 1811, 1
+        }
+    }
+    open_unit_message 1, 1811, 0, 2
+    show_message @"いいか　オレはこのチームを\nこわすために{来|き}た。", ""
+    timeline 0 {
+        at_frame 0 {
+            op_3067 1, 1, 0.14990234375, 15, 0.10009765625
+        }
+        at_frame 60 {
+            op_3067 1, 1, 0.25, 25, 0.10009765625
+            op_3067 1, 1, 0.25, 25, 0.10009765625
+            op_3067 1, 1, 0.25, 25, 0.10009765625
+            op_3067 1, 1, 0.25, 25, 0.10009765625
+            op_3067 1, 1, 0.25, 25, 0.10009765625
+        }
+        at_frame 0 {
+            open_unit_message 1, 1, 10, 1, 482
+            show_message @"…えっ？\nええーーーー！？"
+            close_message
+            wait 25
+        }
+    }
+    op_3066 1811, 1, 1.0, 0.0, 0.0, 0.02099609375, 1
+    wait 45
+    op_305d 1811, 1, 225.0, 25, 1
+    open_unit_message 1, 1811, 0, 2
+    show_message @"はっきり{言|い}おう。\n{今|いま}のおまえたちでは\n{世界|せかい}では{通用|つうよう}しない。", "", "", "", ""
+    open_unit_message 1, 1811, 0, 1
+    show_message @"{世界|せかい}は「{努力|どりょく}」や「{熱血|ねっけつ}」で\n{勝|か}てるほど{甘|あま}いものでは{無|な}い。", "", "", "", "", "", ""
+    op_305d 1811, 1, 0.0, 25, 1 &
+    open_unit_message 1, 1811, 0, 1
+    show_message @"{今後|こんご}　わたしのやり{方|かた}に\n{口答|くちごた}えは{一切|いっさい}{許|ゆる}さん　{以上|いじょう}だ。", "", "", "", "", "", ""
+    close_message
+    timeline 0 {
+        at_frame 0 {
+            op_3066 1811, 1, 10.0, 0.0, 0.0, 0.034912109375, 1
+        }
+        at_frame 35 {
+            op_306f 1, 1, 1811, 1
+        }
+        at_frame 45 {
+            op_306f 10, 1, 1811, 1
+        }
+        at_frame 35 {
+            op_306f 30, 1, 1811, 1
+        }
+        at_frame 45 {
+            op_306f 2, 1, 1811, 1
+        }
+        at_frame 30 {
+            op_306f 3, 1, 1811, 1
+        }
+        at_frame 40 {
+            op_306f 2352, 1, 1811, 1
+        }
+        at_frame 35 {
+            op_306f 3004, 1, 1811, 1
+        }
+        at_frame 45 {
+            op_306f 2338, 1, 1811, 1
+        }
+        at_frame 50 {
+            op_306f 3005, 1, 1811, 1
+        }
+        at_frame 35 {
+            op_306f 3001, 1, 1811, 1
+        }
+        at_frame 45 {
+            op_306f 3002, 1, 1811, 1
+        }
+        at_frame 50 {
+            op_306f 15, 1, 1811, 1
+        }
+        at_frame 55 {
+            op_306f 1810, 1, 1811, 1
+        }
+        at_frame 55 {
+            op_306f 261, 1, 1811, 1
+        }
+        at_frame 90 {
+            op_306f 1, 1, 1811, 1
+        }
+        at_frame 95 {
+            op_306f 10, 1, 1811, 1
+        }
+        at_frame 100 {
+            op_306f 30, 1, 1811, 1
+        }
+        at_frame 105 {
+            op_306f 2, 1, 1811, 1
+        }
+        at_frame 95 {
+            op_306f 3, 1, 1811, 1
+        }
+        at_frame 85 {
+            op_306f 2352, 1, 1811, 1
+        }
+        at_frame 100 {
+            op_306f 3004, 1, 1811, 1
+        }
+        at_frame 110 {
+            op_306f 2338, 1, 1811, 1
+        }
+        at_frame 95 {
+            op_306f 3005, 1, 1811, 1
+        }
+        at_frame 90 {
+            op_306f 3001, 1, 1811, 1
+        }
+        at_frame 100 {
+            op_306f 3002, 1, 1811, 1
+        }
+        at_frame 110 {
+            op_306f 15, 1, 1811, 1
+        }
+        at_frame 105 {
+            op_306f 1810, 1, 1811, 1
+        }
+        at_frame 105 {
+            op_306f 261, 1, 1811, 1
+        }
+        at_frame 160 {
+            open_unit_message 1, 3, 5, 2, 481
+            show_message @"な　なんか　{久遠|くどう}{監督|かんとく}って\nとっても{恐|こわ}そうッス…。\nとんでもない{監督|かんとく}が{来|き}ちゃったッスね。", "", "", "", "", ""
+            open_unit_message 1, 1, 0, 1, 482
+            show_message @"あれ　そういえば「{久遠|くどう}」って…。", ""
+            close_message
+        }
+    }
+    op_3066 1810, 1, 1.0, 0.0, 0.0, 0.02099609375, 1
+    timeline 0 {
+        at_frame 30 {
+            op_306f 1, 1, 1810, 1
+        }
+        at_frame 25 {
+            op_306f 10, 1, 1810, 1
+        }
+        at_frame 35 {
+            op_306f 30, 1, 1810, 1
+        }
+        at_frame 45 {
+            op_306f 2, 1, 1810, 1
+        }
+        at_frame 50 {
+            op_306f 3, 1, 1810, 1
+        }
+        at_frame 35 {
+            op_306f 2352, 1, 1810, 1
+        }
+        at_frame 60 {
+            op_306f 3004, 1, 1810, 1
+        }
+        at_frame 50 {
+            op_306f 2338, 1, 1810, 1
+        }
+        at_frame 55 {
+            op_306f 3005, 1, 1810, 1
+        }
+        at_frame 65 {
+            op_306f 3001, 1, 1810, 1
+        }
+        at_frame 30 {
+            op_306f 3002, 1, 1810, 1
+        }
+        at_frame 45 {
+            op_306f 15, 1, 1810, 1
+        }
+        at_frame 0 {
+            open_unit_message 1, 1810, 0, 2
+            show_message @"{久遠|くどう}　{道也|みちや}は\nわたしの{父|ちち}です。", "", "", ""
+            close_message
+        }
+    }
+    op_2004 3, 1, 0
+    open_unit_message 1, 3, 2, 2, 481
+    show_message @"そっか　それで{冬花|ふゆか}さんが\nイナズマジャパンの\nマネージャーになったッスね。", ""
+    op_306f 1, 1, 1811, 1
+    open_unit_message 1, 1, 0, 1, 482
+    show_message @"{久遠|くどう}{監督|かんとく}が　フユッペのお{父|とう}さん？", "", "", ""
+    open_unit_message 1, 1, 6, 1, 482
+    show_message @"…う～ん。\nフユッペのお{父|とう}さんって\nあんな{顔|かお}だったっけ？", "", ""
+    close_message
+    stop_bgm 0, 0, 2000
+    fade_out 2, 20 &
+    fade_out 1, 20
+    op_3058 1, 1, 479
+    op_3058 10, 1, 479
+    op_3058 30, 1, 479
+    op_3058 2, 1, 479
+    op_3058 3, 1, 479
+    op_3058 2352, 1, 479
+    op_3058 3004, 1, 479
+    op_3058 2338, 1, 479
+    op_3058 3005, 1, 479
+    op_3058 3001, 1, 479
+    op_3058 3002, 1, 479
+    op_3059 1, 1
+    op_3059 10, 1
+    op_3059 30, 1
+    op_3059 2, 1
+    op_3059 3, 1
+    op_3059 2352, 1
+    op_3059 3004, 1
+    op_3059 2338, 1
+    op_3059 3005, 1
+    op_3059 3001, 1
+    op_3059 3002, 1
+    op_3059 15, 1
+    op_3059 1810, 1
+    op_3059 261, 1
+    op_3059 1811, 1
+    op_3058 14, 1
+    op_3058 12, 1
+    op_305a 14, 1, -8.89990234375, 0.070068359375, 7.14990234375
+    op_305a 12, 1, -8.89990234375, 0.070068359375, 3.949951171875
+    op_305c 14, 1, 180.0
+    op_305c 12, 1, 0.0
+    wait 60
+    set_bgm 0, "E307", 500
+    op_201c 14, 1
+    op_3062 3, -12.5, 0.070068359375, 9.5, 0, 0.0
+    op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
+    timeline 0 {
+        at_frame 0 {
+            fade_in 2, 20 &
+        }
+        at_frame 0 {
+            fade_in 1, 20
+        }
+        at_frame 0 {
+            op_3062 3, -9.0, 0.070068359375, 6.0, 1, 180.0
+        }
+        at_frame 0 {
+            op_305f 14, 1, 50002, 1
+            load_se_bank 1, "2D_165"
+            play_se 1, 765 &
+            wait 60
+            op_305f 14, 1, 50000, 1
+            wait 30
+            op_305f 14, 1, 50002, 1
+            play_se 1, 765 &
+            wait 60
+            op_305f 14, 1, 50000, 1
+            wait 15
+            op_305f 14, 1, 50002, 1
+            play_se 1, 765 &
+            wait 60
+            op_305f 14, 1, 50000, 1
+        }
+        at_frame 200 {
+            open_unit_message 1, 14, 5, 2
+            show_message @"{久遠|くどう}…　{久遠|くどう}…。\nおかしい　そんなことって…。", "", ""
+            close_message
+        }
+    }
+    op_305d 12, 1, 90.0, 14
+    wait 10
+    op_2004 12, 1, 0
+    timeline 0 {
+        at_frame 0 {
+            op_3066 12, 1, -8.89990234375, 0.070068359375, 6.25, 0.030029296875
+        }
+        at_frame 0 {
+            op_3062 3, -9.0, 0.070068359375, 7.14990234375, 1, 75.0
+        }
+        at_frame 85 {
+            open_unit_message 1, 12, 0, 2
+            show_message @"どうしたんです？　{音無|おとなし}さん。\nパソコンなんか{開|ひら}いて。", "", ""
+            open_unit_message 1, 14, 1, 1
+            show_message @"{久遠|くどう}{監督|かんとく}がどんな{経歴|けいれき}の{人|ひと}なのか\nちょっと{調|しら}べてみているんです。\nそうしたら…。", "", "", "", "", ""
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 15 {
+            op_305c 14, 1, 180.0
+        }
+        at_frame 60 {
+            op_305f 14, 1, 50002, 1
+            play_se 1, 766 &
+            wait 60
+            op_305f 14, 1, 50000, 1
+        }
+        at_frame 45 {
+            op_305c 12, 1, 135.0
+        }
+        at_frame 130 {
+            op_3067 12, 1, 0.25, 20, 0.10009765625
+        }
+        at_frame 130 {
+            op_2004 12, 1, 0
+            play_bgm 0, 0
+            open_unit_message 1, 12, 0, 2
+            show_message @"…！　ええっ？\nそんなバカな！"
+            open_unit_message 1, 12, 0, 1
+            show_message @"{響木|ひびき}{監督|かんとく}は　どうしてこんな{人|ひと}を\n{代表監督|だいひょうかんとく}に…？", "", "", "", ""
+            close_message
+        }
+    }
+    wait 45
+    fade_out 0, 25
+    op_3059 14, 1
+    op_3059 12, 1
+    op_3058 1, 1, 479
+    op_3058 2338, 1, 479
+    op_3058 3004, 1, 479
+    op_3058 2472, 1, 479
+    op_3058 3002, 1, 479
+    op_3058 30, 1, 479
+    op_3058 10, 1, 479
+    op_3058 2352, 1, 479
+    op_3058 3006, 1, 479
+    op_3058 3001, 1, 479
+    op_3058 12, 1, 479
+    op_3059 1, 1
+    op_3059 2338, 1
+    op_3059 3004, 1
+    op_3059 2472, 1
+    op_3059 3002, 1
+    op_3059 30, 1
+    op_3059 10, 1
+    op_3059 2352, 1
+    op_3059 3006, 1
+    op_3059 3001, 1
+    op_3059 15, 1
+    op_3059 14, 1
+    op_3059 12, 1
+    op_3059 261, 1
+    op_3059 1811, 1
+    op_3058 3203, 1, 302
+    op_3058 3201, 1, 302
+    op_3058 3204, 1, 302
+    op_305a 3203, 1, 0.550048828125, 0.159912109375, 26.5
+    op_305a 3201, 1, -0.39990234375, 0.159912109375, 26.800048828125
+    op_305a 3204, 1, 1.75, 0.159912109375, 26.800048828125
+    op_305c 3203, 1, 270.0
+    op_305c 3201, 1, 270.0
+    op_305c 3204, 1, 270.0
+    wait 75
+    op_3098 4, 0.0
+    op_201c 3203, 1
+    op_3062 3, 1.5, 0.159912109375, 22.0, 0, 0.0
+    op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
+    timeline 0 {
+        at_frame 0 {
+            fade_in 0, 25
+        }
+        at_frame 0 {
+            op_3062 3, 1.5, 0.159912109375, 26.699951171875, 1, 130.0
+        }
+        at_frame 0 {
+            op_3066 3203, 1, 0.550048828125, 0.159912109375, 25.10009765625, 0.02099609375
+            wait 30
+            op_305f 3203, 1, 50002, 1
+            wait 60
+            op_305f 3203, 1, 50000, 1
+        }
+        at_frame 220 {
+            open_unit_message 1, 3203, 0, 2, 302
+            open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            show_message @"これで　イナズマジャパンのデータは\n{手|て}に{入|はい}りました。\nもう　{日本|にっぽん}に{用|よう}はありませんね。", "", "", "", ""
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_3066 3201, 1, -0.39990234375, 0.159912109375, 25.64990234375, 0.02099609375
+        }
+        at_frame 45 {
+            open_unit_message 1, 0, 0, 2, 302
+            show_message @"しかし　あれが「エンドウ」ですか。\nたしかに{似|に}ていますね…。", ""
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_3066 3204, 1, 1.75, 0.159912109375, 25.64990234375, 0.02099609375
+            op_305d 3204, 1, -45.0, 5, 1
+            op_305f 3204, 1, 50002, 1
+            wait 60
+            op_305f 3204, 1, 50000, 1
+        }
+        at_frame 55 {
+            open_unit_message 1, 0, 0, 2, 302
+            show_message @"あの{方|かた}に{報告|ほうこく}しますか？", "", ""
+            close_message
+        }
+    }
+    wait 20
+    op_305d 3203, 1, 180.0, 24, 1
+    open_unit_message 1, 3203, 0, 2, 302
+    open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    show_message @"ふん　この{程度|ていど}のチームのこと\n{報告|ほうこく}する{必要|ひつよう}はありません。", "", "", ""
+    close_message
+    wait 20
+    op_2005 3203, 1, 0, 1
+    timeline 0 {
+        at_frame 0 {
+            op_3066 3203, 1, 0.550048828125, 0.159912109375, 27.300048828125, 0.02099609375
+        }
+        at_frame 30 {
+            op_305d 3201, 1, 135.0, 28, 1
+        }
+        at_frame 25 {
+            op_305d 3204, 1, -90.0, 20, 1
+        }
+        at_frame 60 {
+            open_unit_message 1, 3203, 0, 2, 302
+            open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            show_message @"そうだ　{例|れい}のあいつに\n{教|おし}えてあげてはどうかな。", "", ""
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            op_305f 3203, 1, 50002, 1
+            wait 60
+            op_305f 3203, 1, 50000, 1
+            op_3067 3203, 1, 0.10009765625, 10, 0.10009765625
+            op_3067 3203, 1, 0.10009765625, 10, 0.10009765625
+            op_3067 3203, 1, 0.10009765625, 10, 0.10009765625
+            op_3067 3203, 1, 0.10009765625, 10, 0.10009765625
+        }
+        at_frame 0 {
+            open_unit_message 1, 3203, 0, 1, 302
+            open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            show_message @"あいつは　エンドウの{名前|なまえ}に\n{復讐|ふくしゅう}{心|しん}を{持|も}ってますから…　フフ。", "", "", "", ""
+            close_message
+        }
+    }
+    timeline 0 {
+        at_frame 40 {
+            op_3063 1, -20.0, 45.0, 0.0, 1, 175.0
+        }
+        at_frame 45 {
+            op_40bc 1
+        }
+        at_frame 25 {
+            op_305d 3201, 1, 45.0, 10, 1
+        }
+        at_frame 20 {
+            op_305d 3204, 1, -45.0, 8, 1
+        }
+        at_frame 15 {
+            op_3066 3203, 1, 0.550048828125, 0.159912109375, 33.0, 0.02099609375
+        }
+        at_frame 50 {
+            op_3066 3201, 1, -0.39990234375, 0.159912109375, 33.0, 0.02099609375
+        }
+        at_frame 40 {
+            op_3066 3204, 1, 1.75, 0.159912109375, 33.0, 0.02099609375
+        }
+        at_frame 100 {
+            stop_bgm 0, 0, 2000
+        }
+        at_frame 100 {
+            fade_out 0, 25
+            op_3063 1, -20.0, 45.0, 0.0, 1, 1.0
+            op_40bc 0
+            op_305b 3203, 1, 0.550048828125, 0.159912109375, 33.0, 1
+            op_305b 3201, 1, -0.39990234375, 0.159912109375, 33.0, 1
+            op_305b 3204, 1, 1.75, 0.159912109375, 33.0, 1
+        }
+    }
+    op_3058 3203, 1, 479
+    op_3058 3201, 1, 479
+    op_3058 3204, 1, 479
+    op_3059 3203, 1
+    op_3059 3201, 1
+    op_3059 3204, 1
+    op_3098 4, 1.0
+    op_201a 20
+    op_4090 "mr32b07", -1, 0.0, 0.0, 0.0, 0.0
+    op_2010 32011830
+}

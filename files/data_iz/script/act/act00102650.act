@@ -35,7 +35,7 @@ function 1, 4097 {
     nameplate_create 0, L2, L4
     nameplate_show 1
     setup_end &
-    set &L3, sub(op_4005("04_cm"), 10)
+    set &L3, sub(camera_sequence_frames("04_cm"), 10)
     fade_in 1 &
     play_se 2, 1 &
     timeline 0 {
@@ -84,8 +84,8 @@ function 1, 4097 {
             play_ball_clip 0, "04_bl" &
             play_effect_clip 1, "04_ef", 2 &
             op_3048 "04_cm" &
-            op_3083 L1, 0, 0 &
-            op_3083 L2, 0, 0 &
+            set_player_shadow L1, 0, 0 &
+            set_player_shadow L2, 0, 0 &
             op_3081 0, 0 &
         }
         at_frame 55 {

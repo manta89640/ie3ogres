@@ -89,12 +89,12 @@ FUN_0204545c: ; 0x0204545C
 	mov r0, r7
 	ldr r2, _02045548 ; =0x02090138
 	mov r3, r5
-	bl _ZN11AudioPlayer12FUN_0202bfb8EiPcl
+	bl _ZN11AudioPlayer13setPendingBgmEiPcl
 	mov r0, r7
 	mov r1, r4
 	ldr r2, _0204554C ; =0x0209013C
 	mov r3, r5
-	bl _ZN11AudioPlayer12FUN_0202bfb8EiPcl
+	bl _ZN11AudioPlayer13setPendingBgmEiPcl
 	add r0, r6, #0x5000
 	strb r5, [r0, #0xbd8]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -122,10 +122,10 @@ FUN_0204555c: ; 0x0204555C
 	bx lr
 	arm_func_end FUN_0204555c
 
-	arm_func_start FUN_0204556c
-FUN_0204556c: ; 0x0204556C
+	arm_func_start _ZN9CRpgWorld14notifyEventEndEv
+_ZN9CRpgWorld14notifyEventEndEv: ; 0x0204556C
 	bx lr
-	arm_func_end FUN_0204556c
+	arm_func_end _ZN9CRpgWorld14notifyEventEndEv
 
 	arm_func_start FUN_02045570
 FUN_02045570: ; 0x02045570
@@ -431,12 +431,12 @@ FUN_02045938: ; 0x02045938
 _0204594C: .word STD_CopyString
 	arm_func_end FUN_02045938
 
-	arm_func_start FUN_02045950
-FUN_02045950: ; 0x02045950
+	arm_func_start _ZN9CRpgWorld17getCurrentMapNameEv
+_ZN9CRpgWorld17getCurrentMapNameEv: ; 0x02045950
 	add r0, r0, #0x128
 	add r0, r0, #0x400
 	bx lr
-	arm_func_end FUN_02045950
+	arm_func_end _ZN9CRpgWorld17getCurrentMapNameEv
 
 	arm_func_start FUN_0204595c
 FUN_0204595c: ; 0x0204595C
@@ -1076,25 +1076,25 @@ _ZN9CRpgWorld15setScriptResultEii: ; 0x020460A8
 	bx lr
 	arm_func_end _ZN9CRpgWorld15setScriptResultEii
 
-	arm_func_start FUN_020460c0
-FUN_020460c0: ; 0x020460C0
+	arm_func_start _ZN9CRpgWorld15getScriptResultEPiS0_
+_ZN9CRpgWorld15getScriptResultEPiS0_: ; 0x020460C0
 	add r0, r0, #0x5000
 	ldr r3, [r0, #0xba8]
 	str r3, [r1]
 	ldr r0, [r0, #0xbac]
 	str r0, [r2]
 	bx lr
-	arm_func_end FUN_020460c0
+	arm_func_end _ZN9CRpgWorld15getScriptResultEPiS0_
 
-	arm_func_start FUN_020460d8
-FUN_020460d8: ; 0x020460D8
+	arm_func_start _ZN9CRpgWorld12pollMapReadyEi
+_ZN9CRpgWorld12pollMapReadyEi: ; 0x020460D8
 	add r2, r0, #0x5000
 	ldr r0, [r2, #0xba0]
 	cmp r1, #0
 	moveq r1, #0
 	streq r1, [r2, #0xba0]
 	bx lr
-	arm_func_end FUN_020460d8
+	arm_func_end _ZN9CRpgWorld12pollMapReadyEi
 
 	arm_func_start FUN_020460f0
 FUN_020460f0: ; 0x020460F0
@@ -1347,8 +1347,8 @@ FUN_02046378: ; 0x02046378
 	bx lr
 	arm_func_end FUN_02046378
 
-	arm_func_start FUN_02046380
-FUN_02046380: ; 0x02046380
+	arm_func_start _ZN9CRpgWorld14setCaptionTextEPKc
+_ZN9CRpgWorld14setCaptionTextEPKc: ; 0x02046380
 	stmfd sp!, {r3, lr}
 	add r2, r0, #0x85
 	add lr, r2, #0x5b00
@@ -1364,7 +1364,7 @@ _02046390:
 	add r0, r0, #0x85
 	add r0, r0, #0x5b00
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_02046380
+	arm_func_end _ZN9CRpgWorld14setCaptionTextEPKc
 
 	arm_func_start FUN_020463b8
 FUN_020463b8: ; 0x020463B8

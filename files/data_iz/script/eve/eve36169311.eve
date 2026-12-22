@@ -1,0 +1,13 @@
+function 1, 0x2000 {
+    if and(le(100000, G5), lt(G5, 100900)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ほっ　ワシの{作品|さくひん}は\n{無事|ぶじ}じゃったか…。\nじゃが　{誰|だれ}がこんなひどいことを。", "", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"あの{作品|さくひん}のタイトルは\n「ＴＶを{観|み}る{妻|つま}」\nわれながら　いいできじゃわい。", "", "", ""
+        close_message
+    }
+    op_305c 1693, 11, -45.0
+}

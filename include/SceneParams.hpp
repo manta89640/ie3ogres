@@ -31,7 +31,7 @@ typedef struct {
     u8 unk36;
     u8 unk37;
     u8 unk38;
-    u8 unk39;
+    u8 scriptScreenActive;
     u8 unk3A;
     u8 unk3B;
     u16 unk3C;

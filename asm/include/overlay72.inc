@@ -74,7 +74,7 @@
 .public G2x_SetBlendBrightness_
 .public _ZN14CBgMenuManager11resetBoundsE12EngineSelect
 .public _ZN14CBgMenuManager11updateRadioEv
-.public FUN_02044754
+.public _ZN11CPlayLoader12unloadScriptEii
 .public _ZN18CBgMenuRadioButton4initEi
 .public _Z13ClearCanvasesP7SCanvasi
 .public _Z21ResetMainGraphicsModev
@@ -132,7 +132,7 @@
 .public strlen
 .public sprintf
 .public _ZN11CLogicThink15getWirelessSeedEv
-.public FUN_0207273c
+.public _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 .public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public MI_CpuCopy
 .public FX_Sqrt

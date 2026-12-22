@@ -1,0 +1,61 @@
+function 1, 0x2000 {
+    if and(le(90000, G5), lt(G5, 90500)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フィディオ　{負|ま}けちゃって\nかわいそう…。\nわたしが　なぐさめてあげたいわ！", ""
+        close_message
+    }
+    else 1
+    if and(le(90500, G5), lt(G5, 91700)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フィディオ　{負|ま}けちゃって\nかわいそう…。\nわたしが　なぐさめてあげたいわ！", ""
+        close_message
+    }
+    else 1
+    if and(le(91700, G5), lt(G5, 100000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フィディオ　{負|ま}けちゃって\nかわいそう…。\nわたしが　なぐさめてあげたいわ！", ""
+        close_message
+    }
+    else 1
+    if and(le(100000, G5), lt(G5, 100900)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フィディオ　{負|ま}けちゃって\nかわいそう…。\nわたしが　なぐさめてあげたいわ！", ""
+        close_message
+    }
+    else 1
+    if and(le(100900, G5), lt(G5, 101500)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フィディオ　{負|ま}けちゃって\nかわいそう…。\nわたしが　なぐさめてあげたいわ！", ""
+        close_message
+    }
+    else 1
+    if and(le(101500, G5), lt(G5, 110000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フィディオ　{負|ま}けちゃって\nかわいそう…。\nわたしが　なぐさめてあげたいわ！", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), lt(G5, 110600)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フィディオ　{負|ま}けちゃって\nかわいそう…。\nわたしが　なぐさめてあげたいわ！", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フィディオ　{負|ま}けちゃって\nかわいそう…。\nわたしが　なぐさめてあげたいわ！", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), lt(G5, 200000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フィディオ　{負|ま}けちゃって\nかわいそう…。\nわたしが　なぐさめてあげたいわ！", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"{今度|こんど}　{試合|しあい}を{観|み}に{来|き}てくれって\nフィディオに{言|い}われちゃったの♪", "", "", "", "", ""
+        show_message @"あの　ブルーのひとみで\nウインクされると\nメロメロっときちゃうのよね！"
+        close_message
+    }
+}

@@ -21,7 +21,7 @@ void _Z16GetUnitPitchSideP4Unit(void);
 void _Z17GetTeamGoalBoundsi(void);
 void _Z17IsFieldPosInvalidPKv(void);
 void _Z18CalcAngleDiffShorttt(void);
-void _Z18FindActiveUnitByNoti(void);
+void _Z18FindActiveUnitByNoii(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18GetOpponentTeamIdxv(void);
 void _Z18IsCoordInFieldRectllPK9FieldRect(void);
@@ -92,7 +92,7 @@ void _ZN9CUtilGame18setUnitFreezeTimerEP4Uniti(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii(void);
 void _ZN9CUtilGame18updateBallSpinRateEv(void);
 void _ZN9CUtilGame19canTeamStartTacticsEii(void);
-void _ZN9CUtilGame19getTacticsStatBonusEP4Uniti(void);
+void _ZN13STacticsState18getActiveTacticsIdEv(void);
 void _ZN9CUtilGame19getUnitHomePositionEP4UnitP8FieldPosi(void);
 void _ZN9CUtilGame19hasTeamTpForTacticsEii(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
@@ -2748,9 +2748,9 @@ int STacticsState::getTeamIdx(void)
 }
 
 #ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame19getTacticsStatBonusEP4Uniti(void) {}
+extern "C" void _ZN13STacticsState18getActiveTacticsIdEv(void) {}
 #else
-extern "C" asm void _ZN9CUtilGame19getTacticsStatBonusEP4Uniti(void)
+extern "C" asm void _ZN13STacticsState18getActiveTacticsIdEv(void)
 {
     stmfd sp!, {r4, lr}
     mov r1, #1
@@ -2775,7 +2775,7 @@ extern "C" void _ZN9CUtilGame23getTacticsPowerModifierEP4Uniti(void) {}
 extern "C" asm void _ZN9CUtilGame23getTacticsPowerModifierEP4Uniti(void)
 {
     stmfd sp!, {r3, lr}
-    bl _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
+    bl _ZN13STacticsState18getActiveTacticsIdEv
     mov r1, r0
     ldr r0, =gLogicThink
     bl _ZN11CLogicThink17getTacticsCmdInfoEm
@@ -3042,7 +3042,7 @@ extern "C" asm void _Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScrip
     mov r6, r0
     ldrsb r0, [r5, #4]
     mov r1, r4
-    bl _Z18FindActiveUnitByNoti
+    bl _Z18FindActiveUnitByNoii
     b L__Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScriptEvent__0215A9F0
 L__Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScriptEvent__0215A9DC:
     mov r0, r7

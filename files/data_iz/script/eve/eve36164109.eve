@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"ニャー。\n（ここは　ひみつの{倉庫|そうこ}ニャ。\n{何|なに}がひみつかは　ひみつだニャー。）", "", ""
+    close_message
+}

@@ -96,7 +96,7 @@
 .public _ZN7CFileIO6isBusyEv
 .public _ZN14CScreenManager15getCurSceneMainEv
 .public _ZN14CScreenManager16getNextSceneMainEv
-.public FUN_02044620
+.public _ZN11CPlayLoader9setPausedEi
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public STD_CopyLString
@@ -142,8 +142,8 @@
 .public _Znwm
 .public _ZN16CameraController21SetDefaultPerspectiveEv
 .public _ZN14CScreenManager8setSceneE12EngineSelect9SceneType
-.public FUN_020443c0
-.public FUN_02044e98
+.public _ZN11CPlayLoader22reloadDirectionSpritesEv
+.public _ZN11CPlayLoader13setEventParamEi
 .public gLogicThink
 .public gAllocator
 .public gAudioPlayer
@@ -153,7 +153,7 @@
 .public gActiveUnitMan
 .public g3DGameMap
 .public g3DGameMapObject
-.public unk_0209A200
+.public gSceneArchives
 .public g3DFieldSprite
 .public unk_0209A128
 .public gPlayScreenCtx
@@ -161,7 +161,7 @@
 .public _ZN14CScreenManager6updateE12EngineSelect
 .public _ZN10CAllocator10deallocateEPv
 .public FUN_0204665c
-.public FUN_020443d4
+.public _ZN11CPlayLoader25releaseDirectionResourcesEv
 .public _ZN11AudioPlayer10stopAllBgmEl
 .public _ZN11AudioPlayer14stopAllEffectsEm
 .public _ZN11AudioPlayer10stopStreamEil
@@ -172,9 +172,9 @@
 .public _ZN8CUnitMan17detachThinkStatesEv
 .public _ZN8CUnitMan8finalizeEv
 .public _ZN11CLogicThink18getMatchRuleConfigEv
-.public _ZN11AudioPlayer12FUN_0202b7b4Ev
+.public _ZN11AudioPlayer9isBgmIdleEv
 .public OS_Sleep
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public _ZN7Overlay4LoadEm
 .public FUN_ov57_0211f8f8
 .public FUN_ov63_021223fc
@@ -197,7 +197,7 @@
 .public _Z20ResetSubGraphicsModev
 .public _ZN8CUnitManD1Ev
 .public _ZN14CScreenManagerD2Ev
-.public _ZN11CLogicThink20loadFieldEnvironmentEt
+.public _ZN11CLogicThink13loadFieldInfoEt
 .public G2_GetBG1CharPtr
 .public G2_GetBG2CharPtr
 .public G2_GetBG3CharPtr
@@ -250,7 +250,7 @@
 .public _ZN9CUtilGame18setTeamFeverActiveEih
 .public _ZN9CUtilGame14startTeamFeverEi
 .public _ZN9CUtilGame22startWirelessTeamFeverEii
-.public _ZN11AudioPlayer12FUN_0202c44cEil
+.public _ZN11AudioPlayer7stopBgmEil
 .public _ZN9CUtilGame12endTeamFeverEi
 .public _ZN9CUtilGame17isTeamFeverActiveEi
 .public _ZN9CUtilGame21isMatchStoppedOrEventEv
@@ -258,10 +258,10 @@
 .public _ZN9CUtilGame17getSetPieceStateBEv
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN9CUtilGame18getThinkUnitBySlotEi
-.public FUN_02044de0
+.public _ZN11CPlayLoader11startQueuedEP14CScreenManager
 .public _ZN9CUtilGame18getEventReplayFlagEv
 .public _ZN9CUtilGame17setMatchPlayStateEh
-.public _ZN11AudioPlayer12FUN_0202c314Eill
+.public _ZN11AudioPlayer11playPrevBgmEill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public _ZN9CUtilGame16isCutsceneActiveEv
 .public _ZN4Unit16addSpCmdUseCountEthPh
@@ -302,7 +302,7 @@
 .public _ZN9CUtilGame19resetAllUnitSpritesEv
 .public _ZN9CUtilGame16updateFieldUnitsEii
 .public _ZN9CUtilGame17isTacticsUiHiddenEv
-.public _ZN11CPlayLoader8stepLoadEi
+.public _ZN11CPlayLoader10setEnabledEi
 .public _ZN11CPlayLoader9isLoadingEv
 .public _ZN9CUtilGame29clearShootMissAndRestoreStateEv
 .public _ZN9CUtilGame26selectCpuAntiShootDecisionEP4Unit
@@ -380,7 +380,7 @@
 .public _ZN9CUtilGame16allocShootRecordEv
 .public _ZN9CUtilGame18setShootChainBonusEs
 .public _ZN9CUtilGame17allocTacticsStateEv
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN9CUtilGame19getEventRecordCountEh
 .public _ZN9CUtilGame20allocNextEventRecordEi
 .public _ZN9CUtilGame17updateShootResultEPK15AntiShootRecord
@@ -485,7 +485,7 @@
 .public _ZN9CUtilGame18setTeamTacticsSlotEia
 .public _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii
 .public STD_CopyString
-.public FUN_0207224c
+.public _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 .public _ZN9CUtilGame24isBallTrajectoryNearUnitEP4Unitll
 .public _ZN11ShootRecord16isFirstShootStepEv
 .public _ZN9CUtilGame26setShootMissReasonAndPauseEii
@@ -506,13 +506,13 @@
 .public _ZN9CUtilGame20selectCpuTeamTacticsEi
 .public _ZN8Graphics11IsSubFadingEv
 .public _ZN9CUtilGame22tickActiveTacticsStateEv
-.public _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
+.public _ZN13STacticsState18getActiveTacticsIdEv
 .public _ZN9CUtilGame22tryActivateUserTacticsEii
 .public _ZN9CUtilGame21tryActivateCpuTacticsEii
 .public _ZN9CUtilGame18selectCpuPkCommandEiPiS0_
 .public _ZN9CUtilGame17resolvePkCommandsEttii
 .public _ZN9CUtilGame17isMiniMatchActiveEv
-.public _ZN11MoviePlayer12FUN_0202e958Ev
+.public _ZN11MoviePlayer11requestStopEv
 .public gMoviePlayer
 .public FUN_ov16_020f1d64
 .public _ZN5Movie6UpdateEv
@@ -521,8 +521,8 @@
 .public FUN_02073384
 .public _ZN11CPlayLoader5resetEv
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public FUN_ov16_020f2604
-.public FUN_02044690
+.public _Z19ResetSystemWithFadeii
+.public _ZN11CPlayLoader10loadScriptEilli
 .public g3DPlaneCtrl
 .public _ZN9CUtilGame21recordUserAppearancesEv
 .public _ZN9CUtilGame12cleanupMatchEv
@@ -541,7 +541,7 @@
 .public FUN_ov16_020eef64
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
-.public FUN_0204c420
+.public _ZN11CLogicThink20countActiveTeamUnitsEi
 .public FUN_02072b54
 .public FUN_0204b2f4
 .public _ZN9CUtilGame26applyTeamMatchStatCountersEP4Uniti
@@ -753,7 +753,7 @@
 .public FUN_ov16_021170b0
 .public _ZN9CUtilGame18getMatchEventParamEv
 .public _Z19IsWirelessMatchModev
-.public FUN_02073194
+.public CheckTeamKeeperRule
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN9CUtilGame25checkBallPassInterceptionEP4Unit
 .public _ZN12C3DPlaneCtrl12setRotAnchorEiihh
@@ -775,8 +775,8 @@
 .public FUN_ov16_02116974
 .public FUN_02053fc0
 .public _ZN10C3DSprFile9createTexEhhh
-.public _ZN12C3DPlaneCtrl18FUN_ov16__021113ccEi
-.public _ZN12C3DPlaneCtrl18FUN_ov16__021113f0Ei
+.public _ZN12C3DPlaneCtrl15getSheetTexDataEi
+.public _ZN12C3DPlaneCtrl16getSheetPlttDataEi
 .public _ZN10C3DSprFile15allocPlttBufferEiPPvPm
 .public strlen
 .public strcpy

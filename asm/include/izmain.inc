@@ -30,7 +30,7 @@
 .public _Znwm
 .public _ZN12CFontManagerC1Ev
 .public _ZN12CFontManager4initEPvmh
-.public _ZN13FontManager_2C1Ev
+.public _ZN14CFontManager_2C1Ev
 .public _ZN7CConfig8getParamEPKc
 .public unk_0208F800
 .public unk_0208F81C
@@ -40,9 +40,9 @@
 .public unk_0208F870
 .public _ZN11AudioPlayer7initDSEEP10CAllocator
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
-.public _ZN11AudioPlayer12FUN_0202b7b4Ev
+.public _ZN11AudioPlayer9isBgmIdleEv
 .public OS_Sleep
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public gAudioPlayer
 .public gAllocator
 .public gWirelessUtil
@@ -64,6 +64,6 @@
 .public _ZdlPv
 .public _ZN11C3DGameChar8finalizeEv
 .public _ZTV11C3DGameChar
-.public FUN_0203000c
+.public _ZN15CSceneDirectionD1Ev
 .public _ZN19CSceneScriptManagerD1Ev
 .public _ZN14CScreenManagerD2Ev

@@ -1,0 +1,6 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"あわわっ　ボートが{凍|こお}ってる！\nちゃんと{点検|てんけん}しといたのになあ。\nしくしく。", "", ""
+    close_message
+    op_305c 1330, 7, -135.0
+}

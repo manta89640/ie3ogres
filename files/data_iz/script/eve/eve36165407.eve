@@ -1,0 +1,6 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"…この{温泉|おんせん}　{外|そと}から\n{丸見|まるみ}えじゃないのかなあ。", "", "", ""
+    close_message
+    op_305c 1654, 7, 45.0
+}

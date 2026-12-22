@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"もー　{服|ふく}が{汚|よご}れちゃったわ。\n{早|はや}く{他|ほか}のところへ{行|い}きましょうよ！", "", "", "", "", ""
+    close_message
+}

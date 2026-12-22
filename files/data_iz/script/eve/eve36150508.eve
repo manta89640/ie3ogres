@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"くそー！　また{同|おな}じのが{出|で}た！\nもう{一回|いっかい}チャレンジだ！", "", "", ""
+    close_message
+}

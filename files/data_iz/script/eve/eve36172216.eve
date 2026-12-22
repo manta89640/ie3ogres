@@ -1,0 +1,13 @@
+function 1, 0x2000 {
+    if and(le(70400, G5), lt(G5, 70800)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"おにーちゃん　{人|ひと}さがしをしているの？\nだったら　{広場|ひろば}の{方|ほう}で\n{聞|き}いてみたら？", "", "", "", ""
+        show_message @"{広場|ひろば}は　ここから{北|きた}へ\nまっすぐ{行|い}ったところにあるよ。", "", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ふう　おなかすいたあ。\nはやくかえって　ママのつくった\nアップルパイをたべたいなあ。"
+        close_message
+    }
+}

@@ -38,7 +38,7 @@
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public gSceneParams
 .public gSprButtonCtrl
 .public _ZN12CSprAnimCtrl6isBusyEv

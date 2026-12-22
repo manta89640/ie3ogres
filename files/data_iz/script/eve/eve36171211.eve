@@ -1,0 +1,12 @@
+function 1, 0x2000 {
+    if and(le(100000, G5), lt(G5, 100900)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"えーん　えーん！"
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"アラヤ{監督|かんとく}が{来|き}てからコトアールの\nサッカーは{強|つよ}くなったんだって！\nうちのおばあちゃんが{言|い}ってたよ！", "", "", "", ""
+        close_message
+    }
+}

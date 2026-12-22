@@ -686,7 +686,7 @@ _0211A78C:
 _0211A7B0:
 	mov r0, #0x13
 	mov r1, #1
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 	b _0211A824
 _0211A7C0:
 	ldr r1, [r5, #0x28]
@@ -2337,7 +2337,7 @@ FUN_ov61_0211be90: ; 0x0211BE90
 	str r3, [sp, #0xc]
 	ldr r0, [r0]
 	mov r2, r1
-	bl FUN_ov16_0210fba4
+	bl _ZN14CSprButtonCtrl13addRectButtonEttiisst
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, pc}
 _0211BED0: .word gSprButtonCtrl
@@ -3558,7 +3558,7 @@ FUN_ov61_0211d060: ; 0x0211D060
 	ldr r0, _0211D1B4 ; =gSprButtonCtrl
 	mov r1, #1
 	ldr r0, [r0]
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r0, [r5, #0xc]
 	str r4, [r5, #0x28]
 	cmp r0, #0xc
@@ -4521,7 +4521,7 @@ _0211DD48:
 _0211DD88:
 	mov r0, #0x13
 	mov r1, #1
-	bl FUN_ov16_020f2604
+	bl _Z19ResetSystemWithFadeii
 _0211DD94:
 	mov r0, #4
 	bl _ZN6Thread5SleepEi

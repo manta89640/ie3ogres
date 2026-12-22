@@ -1,0 +1,19 @@
+function 1, 0x2000 {
+    if and(le(50300, G5), lt(G5, 50350)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"はて　ドロボウとな？\nさっき　{北|きた}の{方|ほう}へ{走|はし}って{行|い}った\n{男|おとこ}がおったが　そいつのことかのう？", "", "", "", "", ""
+        close_message
+    }
+    else 1
+    if and(le(70000, G5), lt(G5, 80000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ワシは{見|み}たんじゃ！\n{赤|あか}いバンダナの{少年|しょうねん}が\nいっしゅんにして{消|き}えるのを！", "", "", "", ""
+        show_message @"きっとアレは\nタイムスリップして{来|き}た\n{未来人|みらいじん}にちがいないぞい！", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ふう　この{島|しま}は{暑|あつ}いのう。", "", ""
+        close_message
+    }
+}

@@ -1630,7 +1630,7 @@ _01FF9C74:
 	mov r0, r6, lsl #1
 	ldrh r0, [r5, r0]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r9, r0
 	beq _01FF9CB4
 	mov r1, #0
@@ -2223,10 +2223,10 @@ _01FFA458:
 	str r5, [sp, #8]
 	str r3, [sp, #0xc]
 	strb r1, [r2, #0x30]
-	bl FUN_020725ac
+	bl _ZN11CLogicThink15updateTeamMaxTpEi
 	mov r0, r6
 	mov r1, #1
-	bl FUN_020725ac
+	bl _ZN11CLogicThink15updateTeamMaxTpEi
 	ldrb r0, [r8, #0x1a]
 	cmp r0, #0
 	ldreq r0, _01FFAC40 ; =0x02099E98
@@ -2741,7 +2741,7 @@ _01FFAC44: .word gBall
 _01FFAC48: .word gPlayScreenCtx
 _01FFAC4C: .word gFieldEnvData
 _01FFAC50: .word gFieldEnvShootLines
-_01FFAC54: .word unk_0208F6F0
+_01FFAC54: .word gWorldScale
 _01FFAC58: .word gMatchPhysicsConsts
 _01FFAC5C: .word gPkDebugEnable
 	arm_func_end _ZN9CUtilGame14initMatchStateEv
@@ -2799,7 +2799,7 @@ _01FFAD00:
 	mov r0, r8
 	mov r1, r7
 	mov r2, r7
-	bl FUN_020726d0
+	bl _ZN11CLogicThink13setEnemyLevelEii
 	mov r6, #1
 	ldr r0, _01FFAE14 ; =0x020A0B00
 	mov r1, r6
@@ -2880,7 +2880,7 @@ FUN_01ffae20: ; 0x01FFAE20
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	ldr r5, _01FFB108 ; =gLogicThink
 	mov r0, r5
-	bl _ZN11CLogicThink18loadUnitSearchDataEv
+	bl _ZN11CLogicThink19loadScoutSearchDataEv
 	mov r0, r5
 	bl FUN_020732d8
 	cmp r0, #0
@@ -2978,7 +2978,7 @@ _01FFAF98:
 _01FFAFA0:
 	ldr r5, _01FFB108 ; =gLogicThink
 	mov r0, r5
-	bl _ZN11CLogicThink21releaseUnitSearchDataEv
+	bl _ZN11CLogicThink19freeScoutSearchDataEv
 	mov r4, #1
 	mov r0, r5
 	mov r1, r4

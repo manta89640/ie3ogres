@@ -4,6 +4,7 @@
 #include <nitro.h>
 #include "CommonScreen.hpp"
 #include "CScreenManager.hpp"
+#include "CPlayLoader.hpp"
 #include "archive.hpp"
 // clang-format on
 
@@ -38,19 +39,6 @@ BOOL IsPlayPeriodPk(void);
 void RenderPlayCustomTeamName(struct SCanvas *canvas, int teamIdx);
 void RenderPlayGoalHistory(struct SCanvas *canvas, int teamIdx, const int *indices, int count);
 
-class CPlayLoader
-{
-public:
-    void reset(void);
-    void stepLoad(int mode);
-    BOOL isFadeActive(void);
-    BOOL isLoading(void);
-    int getEventId(void);
-    s32 *getGlobalVariablePtr(int idx);
-    BOOL startLoad(int mode, int arg2, int arg3, CScreenManager *screenManager);
-    void setNextScenes(SceneType mainScene, SceneType subScene);
-};
-
 class CMainPlayScreenBase : public CommonMainScreen
 {
 public:
@@ -67,7 +55,6 @@ protected:
     CScreenManager *screenManager;
 };
 
-extern CPlayLoader gPlayLoader;
 extern u32 gPlayMatchSeed;
 extern u8 gPlayHudVisible;
 extern u8 gPlayHudAlertFlag;

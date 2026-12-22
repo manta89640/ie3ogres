@@ -584,7 +584,7 @@ FUN_ov111_021254bc: ; 0x021254BC
 	mov r4, r0
 	mov r0, #1
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r1, r0
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r4

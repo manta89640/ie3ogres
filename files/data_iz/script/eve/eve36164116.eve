@@ -1,0 +1,12 @@
+function 1, 0x2000 {
+    if and(le(100000, G5), lt(G5, 100900)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"にゃ　にゃー…。\n（こ　こわいニャー。）"
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"にゃー。\n（お{魚|さかな}　{食|た}べたいにゃー。）", "", ""
+        close_message
+    }
+}

@@ -373,7 +373,7 @@ _020F73F0:
 	str r5, [sp, #8]
 	bl FUN_ov16_020f7848
 	mov r0, r4
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	mov r3, r0
 	str r6, [sp]
 	ldr r2, [r3, #0x7c]
@@ -389,7 +389,7 @@ _020F73F0:
 	bl _ZN11CCameraCtrl10updateViewEi
 	str r6, [r4, #0x5dc]
 	mov r0, r4
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	mov r3, r0
 	str r6, [sp]
 	ldr r1, [r3, #0x7c]
@@ -417,7 +417,7 @@ _ZN11CCameraCtrl10updateViewEi: ; 0x020F74DC
 	sub sp, sp, #0x28
 	mov r9, r0
 	mov r8, r1
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	mov r7, r0
 	add r0, r7, #0x64
 	add r3, sp, #0
@@ -610,7 +610,7 @@ _ZN11CCameraCtrl14setPerspectiveElllll: ; 0x020F77B0
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	str r6, [r0]
 	str r5, [r0, #4]
 	ldr r2, [sp, #0x10]
@@ -626,7 +626,7 @@ _ZN11CCameraCtrl16applyPerspectiveEv: ; 0x020F77E4
 	stmfd sp!, {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	mov r3, r0
 	ldr r0, [r3, #0x10]
 	mov r1, #0x1000
@@ -656,7 +656,7 @@ FUN_ov16_020f7848: ; 0x020F7848
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	ldr r1, [sp, #0x10]
 	mov r2, r5, lsl #0xc
 	str r2, [r0, #0x14]
@@ -678,7 +678,7 @@ FUN_ov16_020f7894: ; 0x020F7894
 	stmfd sp!, {r4, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	mov r3, r0
 	ldr r0, [r3, #0x24]
 	mov r1, #0x1800
@@ -737,7 +737,7 @@ FUN_ov16_020f794c: ; 0x020F794C
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r5, [sp, #0x18]
 	ldr r4, [sp, #0x1c]
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	ldrh r2, [sp, #0x20]
 	ldrh r1, [sp, #0x24]
 	ldr r3, [sp, #0x14]
@@ -781,7 +781,7 @@ _ZN11CCameraCtrl9setTargetE7VecFx32iil: ; 0x020F79EC
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r5, [sp, #0x18]
 	ldr r4, [sp, #0x1c]
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	ldrh r2, [sp, #0x20]
 	ldrh r1, [sp, #0x24]
 	ldr r3, [sp, #0x14]
@@ -825,7 +825,7 @@ _ZN11CCameraCtrl11setRotationE7VecFx32iil: ; 0x020F7A8C
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r5, [sp, #0x18]
 	ldr r4, [sp, #0x1c]
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	ldrh r3, [sp, #0x20]
 	ldrh r1, [sp, #0x24]
 	ldr r2, [sp, #0x14]
@@ -879,7 +879,7 @@ _ZN11CCameraCtrl11setDistanceEliil: ; 0x020F7B50
 	mov r6, r2
 	mov r4, r1
 	mov r5, r3
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	orr r1, r6, #4
 	strh r1, [r0, #0x38]
 	ldr r1, [r0, #0x7c]
@@ -905,7 +905,7 @@ _020F7BAC: .word 0x0000FFF7
 FUN_ov16_020f7bb0: ; 0x020F7BB0
 	stmfd sp!, {r0, r1, r2, r3}
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #0x10]
 	str r1, [r0, #0x2c]
@@ -926,18 +926,18 @@ FUN_ov16_020f7be0: ; 0x020F7BE0
 	bx lr
 	arm_func_end FUN_ov16_020f7be0
 
-	arm_func_start FUN_ov16_020f7bf4
-FUN_ov16_020f7bf4: ; 0x020F7BF4
+	arm_func_start _ZN11CCameraCtrl16getCurrentCameraEv
+_ZN11CCameraCtrl16getCurrentCameraEv: ; 0x020F7BF4
 	ldr r2, [r0, #0x5dc]
 	mov r1, #0x12c
 	mla r0, r2, r1, r0
 	bx lr
-	arm_func_end FUN_ov16_020f7bf4
+	arm_func_end _ZN11CCameraCtrl16getCurrentCameraEv
 
 	arm_func_start FUN_ov16_020f7c04
 FUN_ov16_020f7c04: ; 0x020F7C04
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	add r0, r0, #0x2c
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020f7c04
@@ -945,7 +945,7 @@ FUN_ov16_020f7c04: ; 0x020F7C04
 	arm_func_start FUN_ov16_020f7c14
 FUN_ov16_020f7c14: ; 0x020F7C14
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	add r0, r0, #0x3c
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020f7c14
@@ -953,23 +953,23 @@ FUN_ov16_020f7c14: ; 0x020F7C14
 	arm_func_start FUN_ov16_020f7c24
 FUN_ov16_020f7c24: ; 0x020F7C24
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	add r0, r0, #0x48
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020f7c24
 
-	arm_func_start FUN_ov16_020f7c34
-FUN_ov16_020f7c34: ; 0x020F7C34
+	arm_func_start _ZN11CCameraCtrl18getCurrentRotationEv
+_ZN11CCameraCtrl18getCurrentRotationEv: ; 0x020F7C34
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	add r0, r0, #0x58
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov16_020f7c34
+	arm_func_end _ZN11CCameraCtrl18getCurrentRotationEv
 
 	arm_func_start FUN_ov16_020f7c44
 FUN_ov16_020f7c44: ; 0x020F7C44
 	stmfd sp!, {r3, lr}
-	bl FUN_ov16_020f7bf4
+	bl _ZN11CCameraCtrl16getCurrentCameraEv
 	ldr r0, [r0, #0x54]
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020f7c44

@@ -1,0 +1,6 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"カノジョに　かっこいいところ\n{見|み}せたくてウソついちゃった。\nオレ　{本当|ほんとう}はカナヅチなんだ…。", "", ""
+    close_message
+    op_305c 1318, 7, 0.0
+}

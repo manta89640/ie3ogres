@@ -545,7 +545,7 @@ _0205A6BC:
 _0205A6E8:
 	ldr r0, [r7]
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r1, r0
 	ldrb r2, [r7, #0xf]
 	ldr r0, [r7, #0x10]
@@ -648,7 +648,7 @@ FUN_0205a828: ; 0x0205A828
 	mov r1, #0
 	mov r5, r2
 	mov r4, r3
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	ldrb r2, [sp, #0x20]
 	mov r1, r0
 	ldrb r0, [sp, #0x24]
@@ -762,7 +762,7 @@ _0205A958:
 	strb r2, [r1, #0xf]
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0205A9F4: .word unk_0208F6F0
+_0205A9F4: .word gWorldScale
 	arm_func_end FUN_0205a87c
 
 	arm_func_start FUN_0205a9f8
@@ -918,7 +918,7 @@ _0205ABE4:
 	mov r7, #0
 	ldr r0, [r8]
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	add r5, sp, #0xc
 	add r4, sp, #0x8c
 	mov r1, r9
@@ -1590,8 +1590,8 @@ _0205B41C:
 	bx lr
 	arm_func_end FUN_0205b3cc
 
-	arm_func_start FUN_0205b438
-FUN_0205b438: ; 0x0205B438
+	arm_func_start _ZN11C3DGameChar14areModelsReadyEv
+_ZN11C3DGameChar14areModelsReadyEv: ; 0x0205B438
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r6, #0
 	mov r9, r0
@@ -1645,7 +1645,7 @@ _0205B4DC:
 	blt _0205B44C
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-	arm_func_end FUN_0205b438
+	arm_func_end _ZN11C3DGameChar14areModelsReadyEv
 
 	.data
 	.global unk_02090894

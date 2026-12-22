@@ -40,7 +40,7 @@ function 1, 4097 {
     setup_end &
     switch L2 {
         case 2, 0
-        set &L3, sub(op_4005("03_cm"), 10)
+        set &L3, sub(camera_sequence_frames("03_cm"), 10)
         fade_in 1 &
         play_se 2, 1 &
         timeline 0 {
@@ -49,7 +49,7 @@ function 1, 4097 {
                 play_ball_clip 0, "00_bl" &
                 play_effect_clip 1, "00_ef", 2 &
                 op_3048 "00_cm" &
-                op_3083 L1, 0, 0 &
+                set_player_shadow L1, 0, 0 &
                 op_3071 0.0, -1.0, 15.0, 0.0 &
             }
             at_frame 20 {
@@ -74,7 +74,7 @@ function 1, 4097 {
                 play_ball_clip 0, "02_bl" &
                 play_effect_clip 1, "02_ef", 2 &
                 op_3048 "02_cm" &
-                op_3083 L1, 0, 1 &
+                set_player_shadow L1, 0, 1 &
             }
         }
         timeline 0 {
@@ -93,7 +93,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 1
-        set &L3, sub(op_4005("02_cm_1"), 10)
+        set &L3, sub(camera_sequence_frames("02_cm_1"), 10)
         fade_in 1 &
         play_se 2, 2 &
         timeline 0 {
@@ -102,7 +102,7 @@ function 1, 4097 {
                 play_ball_clip 0, "00_bl" &
                 play_effect_clip 1, "00_ef", 2 &
                 op_3048 "00_cm" &
-                op_3083 L1, 0, 0 &
+                set_player_shadow L1, 0, 0 &
                 op_3071 0.0, -1.0, 15.0, 0.0 &
             }
             at_frame 20 {
@@ -127,7 +127,7 @@ function 1, 4097 {
                 play_ball_clip 0, "02_bl_1" &
                 play_effect_clip 1, "02_ef_1", 2 &
                 op_3048 "02_cm_1" &
-                op_3083 L1, 0, 1 &
+                set_player_shadow L1, 0, 1 &
             }
             at_frame 20 {
                 move_sprite 0, -104, 162, 20

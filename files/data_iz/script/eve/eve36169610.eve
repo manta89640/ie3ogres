@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"ひょっひょっ\nライオコット{島|とう}は\nまるで{南国|なんごく}リゾートのようじゃの。", "", ""
+    close_message
+}

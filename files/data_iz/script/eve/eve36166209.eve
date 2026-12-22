@@ -1,0 +1,12 @@
+function 1, 0x2000 {
+    if and(le(60600, G5), lt(G5, 60700)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"えっ　{情報屋|じょうほうや}？\nボ　ボクの{何|なに}をさぐろうって\nいうんだ！！", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"アルゼンチンのワインは{最高|さいこう}さ！\nキミも{大人|おとな}になったら\n{飲|の}んでみなよ！", "", "", ""
+        close_message
+    }
+}

@@ -53,7 +53,7 @@
 .public FUN_ov4_020bf6dc
 .public STD_CopyLString
 .public STD_GetStringLength
-.public FUN_020460c0
+.public _ZN9CRpgWorld15getScriptResultEPiS0_
 .public _ZN14CBgMenuManager14updateGraphicsE12EngineSelect
 .public gSceneParams
 .public unk_0209A460

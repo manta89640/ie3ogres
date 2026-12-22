@@ -49,7 +49,7 @@
 .public _ZN9CUtilGame16isCutsceneActiveEv
 .public _ZN9CUtilGame12endTeamFeverEi
 .public _ZN9CUtilGame17isTeamFeverActiveEi
-.public _ZN11AudioPlayer12FUN_0202c314Eill
+.public _ZN11AudioPlayer11playPrevBgmEill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public gAudioPlayer
 .public gPlayFeverActive

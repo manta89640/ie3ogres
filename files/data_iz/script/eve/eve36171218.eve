@@ -1,0 +1,18 @@
+function 1, 0x2000 {
+    if and(le(80310, G5), lt(G5, 80400)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"え？　チーム・オーガを\n{知|し}っているかって？\nもちろん！　だって{優勝候補|ゆうしょうこうほ}じゃん！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(80400, G5), lt(G5, 90000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"え？　チーム・オーガを\n{知|し}っているかって？\n…{何|なに}それ？", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"えへへっ　{探検|たんけん}だー！", ""
+        close_message
+    }
+}

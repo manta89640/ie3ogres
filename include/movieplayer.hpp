@@ -61,7 +61,7 @@ public:
     BOOL playMovie(const char *name, SMovieInfo *movieInfo, BOOL hasNotSound, u8 loadOverlay);
     u32 FUN_0202e784(void);
     BOOL FUN_0202e78c(void);
-    void FUN_0202e958(void);
+    void requestStop(void);
     void sleep(void);
     void wakeUp(void);
     BOOL FUN_0202ea50(void);

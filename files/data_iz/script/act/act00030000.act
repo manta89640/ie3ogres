@@ -96,7 +96,7 @@ function 1, 4097 {
     fade_in 1 &
     switch L3 {
         case 2, 0
-        set &L4, sub(op_4005("hd00"), 10)
+        set &L4, sub(camera_sequence_frames("hd00"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "hdl0"
@@ -128,7 +128,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 1
-        set &L4, sub(op_4005("hd00"), 10)
+        set &L4, sub(camera_sequence_frames("hd00"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "hdl1"
@@ -160,7 +160,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 2
-        set &L4, sub(op_4005("kc00"), 10)
+        set &L4, sub(camera_sequence_frames("kc00"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "kcl0"
@@ -195,7 +195,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 3
-        set &L4, sub(op_4005("kc01"), 10)
+        set &L4, sub(camera_sequence_frames("kc01"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "kcl1"
@@ -230,7 +230,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 4
-        set &L4, sub(op_4005("gk_00"), 10)
+        set &L4, sub(camera_sequence_frames("gk_00"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "gk_l_l0"
@@ -262,7 +262,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 5
-        set &L4, sub(op_4005("gk_01"), 10)
+        set &L4, sub(camera_sequence_frames("gk_01"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "gk_l_l1"
@@ -294,7 +294,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 6
-        set &L4, sub(op_4005("gk_00"), 10)
+        set &L4, sub(camera_sequence_frames("gk_00"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "gk_r_l1"
@@ -326,7 +326,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 7
-        set &L4, sub(op_4005("gk_01"), 10)
+        set &L4, sub(camera_sequence_frames("gk_01"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "gk_r_l0"
@@ -358,7 +358,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 8
-        set &L4, sub(op_4005("kp00"), 10)
+        set &L4, sub(camera_sequence_frames("kp00"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "kpl0"
@@ -390,7 +390,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 9
-        set &L4, sub(op_4005("kp01"), 10)
+        set &L4, sub(camera_sequence_frames("kp01"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "kpl1"

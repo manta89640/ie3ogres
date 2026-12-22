@@ -29,7 +29,7 @@
 .public g2DGChar
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN11CLogicThink11recruitUnitEitihib
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit8isActiveEv
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
@@ -96,9 +96,9 @@
 .public gFont12Manager
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public _ZN12C3DPlaneCtrl6createEib
-.public FUN_ov16_0210fba4
-.public _ZN14CSprButtonCtrl10clearGroupEt
-.public FUN_ov16_0210eab4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
+.public _ZN14CSprButtonCtrl11removeGroupEt
+.public _ZN14CSprButtonCtrl12removeButtonEt
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
@@ -108,9 +108,9 @@
 .public gKeysRepeated
 .public _s32_div_f
 .public FUN_ov16_0210fc74
-.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
-.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
-.public _ZN14CSprButtonCtrl14activateButtonEt
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN14CSprButtonCtrl10findButtonEt
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN14CSprButtonCtrl12getFocusedIdEv

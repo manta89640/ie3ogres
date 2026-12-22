@@ -88,6 +88,8 @@ bytes (details and how to add an asset: `docs/fork/assets.md`).
 - Player, hissatsu and team tables (`files/data_iz/logic`, team.pkb as `team.json`) are edited with
   `python3 tools/editor/serve.py`; formats in `docs/fork/game-data.md` and `hissatsu-animation.md`.
   `make mod` builds a modded ROM without the ROM/filesystem checksum tests.
+- Scripts (`files/data_iz/script/{act,eve,mch,help,mr}`) are SSD text with event/match messages inline
+  (`@"...{base|ruby}"`); built by `tools/editor/actscript/build.py`, documented in `docs/fork/events.md`.
 - Convert more with `tools/fork/unpack_archives.py` (verifies byte-identical repacking before it
   removes anything).
 
@@ -185,9 +187,19 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
   `#pragma optimization_level 2` around the function, one counter declared at the top.
 - If the `arm9_init.hpp` fx32 statics land in another order than the ROM and moving the TU's own tables doesn't
   fix it, keep tables, `.init`/`.sinit` and the fx32 block in `asm/overlayNN/ovNN_data.s` before the C object.
+- Loops that enter with `b` to the bottom test although the first test is known true: `#pragma opt_rotateloops off`
+  (whole file for overlay16 `CSprDialog.cpp`, single function for `CPlayLoader::update`).
+- When a complete destructor already lives in earlier asm, use a strong D1 there and
+  `__declspec(weak)` on the inline virtual destructor. MWLD keeps the earlier D1 and emits D0 with the vtable.
 - The tree is shared with other sessions: don't `git rm` (it stages into the shared index,
   and another session's commit can pick it up). Use plain `rm` and stage by name at commit.
 
+- In `scriptStopSe`, declaring the event cursor and packed sound ID before the zeroed counter
+  assigns r6, r7 and r8 in order. Moving only the declarations into case 0 swapped those registers.
+
+- For a read into a caller's supplied buffer, use a typed parameter and copy it to a local
+  `void *dest`. Taking the parameter's address directly spills all four argument registers
+  in `CLogicThink::readGameRecord`.
 - For a screen split across objects, the first declared non-inline override selects the vtable and destructor TU.
   In overlay 104, declaring updateLate before init keeps the inherited slots intact and the destructors last.
 

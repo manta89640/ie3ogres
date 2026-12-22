@@ -820,22 +820,22 @@ FUN_ov58_0211a8e0: ; 0x0211A8E0
 	mov r2, r5
 	mov r3, r11
 	add r0, r4, #0x3a
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	mov r1, r11
 	mov r2, r7
 	mov r3, r11
 	add r0, r4, #0x3a
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	mov r1, r11
 	mov r2, r5
 	mov r3, r11
 	add r0, r4, #0x3e
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r4, #0x3e
 	add r2, r7, #1
 	mov r1, r11
 	mov r3, r11
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211AA60: .word g3DPlaneCtrl
@@ -1482,7 +1482,7 @@ FUN_ov58_0211b2bc: ; 0x0211B2BC
 _0211B2E0:
 	ldr r0, [r4]
 	mov r1, r5
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	add r0, r5, #1
 	mov r0, r0, lsl #0x10
 	mov r5, r0, lsr #0x10
@@ -1566,7 +1566,7 @@ FUN_ov58_0211b3c4: ; 0x0211B3C4
 	bl FUN_02046304
 	ldr r0, _0211B410 ; =0x020AF81C
 	mov r1, r4
-	bl FUN_02044734
+	bl _ZN11CPlayLoader15loadEventScriptEl
 	ldr r0, [r5, #4]
 	mov r1, #0
 	mov r2, #0x82

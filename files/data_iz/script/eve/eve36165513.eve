@@ -1,0 +1,6 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"{海|うみ}がまっ{黒|くろ}だ…。\nいったい　どうしたんだろう？", "", ""
+    close_message
+    op_305c 1655, 13, 45.0
+}

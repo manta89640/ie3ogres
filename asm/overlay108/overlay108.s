@@ -76,7 +76,7 @@ _02124DF8:
 	beq _02124E1C
 	mov r6, #0
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r6
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -120,7 +120,7 @@ FUN_ov108_02124e8c: ; 0x02124E8C
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	ldrne r1, [r4, #0x144]
 	cmpne r1, #0
@@ -237,7 +237,7 @@ FUN_ov108_02125014: ; 0x02125014
 	ldrh r0, [r6, #0x18]
 	mov r7, #0
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r4, r0
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -330,7 +330,7 @@ FUN_ov108_02125168: ; 0x02125168
 	ldrh r0, [r5, #0x18]
 	mov r4, #0
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	str r4, [sp]
@@ -578,7 +578,7 @@ FUN_ov108_021254a4: ; 0x021254A4
 	ldrh r0, [r6, #0x18]
 	mov r4, #0
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -1153,7 +1153,7 @@ FUN_ov108_02125d08: ; 0x02125D08
 	cmp r0, #0
 	beq _02125D40
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r4, r0
 _02125D40:
 	cmp r5, #1
@@ -1460,7 +1460,7 @@ FUN_ov108_02126170: ; 0x02126170
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r4, #0
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	addeq sp, sp, #0x20
 	ldmeqfd sp!, {r4, r5, r6, pc}

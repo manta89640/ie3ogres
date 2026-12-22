@@ -53,8 +53,8 @@ _020EFA94: .word gActiveUnitMan
 _020EFA98: .word _ZN8CUnitMan7getUnitEi
 	arm_func_end _Z7GetUniti
 
-	arm_func_start _Z18FindActiveUnitByNoti
-_Z18FindActiveUnitByNoti: ; 0x020EFA9C
+	arm_func_start _Z18FindActiveUnitByNoii
+_Z18FindActiveUnitByNoii: ; 0x020EFA9C
 	ldr r2, _020EFAB4 ; =0x0209A11C
 	mov r1, r0, lsl #0x10
 	ldr r0, [r2]
@@ -63,7 +63,7 @@ _Z18FindActiveUnitByNoti: ; 0x020EFA9C
 	bx r12
 _020EFAB4: .word gActiveUnitMan
 _020EFAB8: .word _ZN8CUnitMan12findUnitByNoEt
-	arm_func_end _Z18FindActiveUnitByNoti
+	arm_func_end _Z18FindActiveUnitByNoii
 
 	arm_func_start _Z19FindFieldUnitByRoleiii
 _Z19FindFieldUnitByRoleiii: ; 0x020EFABC
@@ -115,7 +115,7 @@ _Z20FindUnitByTeamAndPosiii: ; 0x020EFB44
 	mov r3, r4
 	bl FUN_ov16_020efb6c
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	ldmfd sp!, {r4, pc}
 	arm_func_end _Z20FindUnitByTeamAndPosiii
 
@@ -531,7 +531,7 @@ _020F0064:
 	str r1, [r6, #8]
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020F00D0: .word unk_0208F6F0
+_020F00D0: .word gWorldScale
 _020F00D4: .word gFieldEnvData
 	arm_func_end FUN_ov16_020eff18
 

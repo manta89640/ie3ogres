@@ -1,0 +1,23 @@
+function 1, 0x2000 {
+    if le(50000, G5) {
+        unlock_taisen_match 10, 2, 0, 0
+        unlock_taisen_match 10, 2, 1, 0
+        stop_bgm 0, 0, 500
+        load_se_bank 1, "2D_321"
+        play_se 1, 1
+        fade_out 1, 45
+        fade_in 1, 45
+        set_text_speed 4
+        open_message_window 2, 2, 0, 0, 0, 0
+        show_message @"{雷門|らいもん}{中|ちゅう}の{地下|ちか}にある\nエクストラ{対戦|たいせん}ルートで\n{変化|へんか}があったみたいだ！", "", "", "", "", ""
+        close_message
+        resume_bgm 0, 0, 500
+        op_40a5 44, 1
+    }
+    else 1 {
+        set_text_speed 4
+        open_message_window 2, 2, 0, 0, 0, 0
+        show_message @"{今|いま}は　{何|なに}も{起|お}きないようだ。\n{使|つか}い{方|かた}がわかってから\nもう{一度|いちど}　{使|つか}ってみよう！", "", "", "", "", "", "", ""
+        close_message
+    }
+}

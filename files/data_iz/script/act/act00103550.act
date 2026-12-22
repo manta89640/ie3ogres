@@ -44,7 +44,7 @@ function 1, 4097 {
     setup_end &
     switch L2 {
         case 2, 0
-        set &L3, sub(op_4005("05_cm"), 10)
+        set &L3, sub(camera_sequence_frames("05_cm"), 10)
         fade_in 1 &
         play_se 2, 1 &
         timeline 0 {
@@ -68,7 +68,7 @@ function 1, 4097 {
                 play_effect_clip 2, "01_ef", 2 &
                 play_effect_clip 3, "01_ef", 2 &
                 op_3048 "01_cm" &
-                op_3083 L1, 0, 0 &
+                set_player_shadow L1, 0, 0 &
                 op_3081 0, 0 &
                 op_3071 0.0, 2000.0, 0.0, 0.0 &
             }
@@ -114,7 +114,7 @@ function 1, 4097 {
                 play_effect_clip 2, "05_ef", 2 &
                 play_effect_clip 3, "05_ef", 2 &
                 op_3048 "05_cm" &
-                op_3083 L1, 0, 1 &
+                set_player_shadow L1, 0, 1 &
                 op_3081 0, 1 &
                 op_3071 0.0, 0.0, 0.0, 0.0 &
             }
@@ -127,7 +127,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 1
-        set &L3, sub(op_4005("05_cm_1"), 10)
+        set &L3, sub(camera_sequence_frames("05_cm_1"), 10)
         fade_in 1 &
         play_se 2, 2 &
         timeline 0 {
@@ -151,7 +151,7 @@ function 1, 4097 {
                 play_effect_clip 2, "01_ef", 2 &
                 play_effect_clip 3, "01_ef", 2 &
                 op_3048 "01_cm" &
-                op_3083 L1, 0, 0 &
+                set_player_shadow L1, 0, 0 &
                 op_3081 0, 0 &
                 op_3071 0.0, 2000.0, 0.0, 0.0 &
             }
@@ -197,7 +197,7 @@ function 1, 4097 {
                 play_effect_clip 2, "05_ef_1", 2 &
                 play_effect_clip 3, "05_ef_1", 2 &
                 op_3048 "05_cm_1" &
-                op_3083 L1, 0, 1 &
+                set_player_shadow L1, 0, 1 &
                 op_3081 0, 1 &
                 op_3071 0.0, 0.0, 0.0, 0.0 &
             }

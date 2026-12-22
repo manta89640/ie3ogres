@@ -1,0 +1,12 @@
+function 1, 0x2000 {
+    if and(le(71400, G5), lt(G5, 80000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"{今|いま}の{声|こえ}　なんだったんだろう？", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"あいたたっ　おなか{痛|いた}い～。\nライオコット{島|とう}のフルーツが\nおいしくって　{食|た}べすぎちゃったよ。", "", "", ""
+        close_message
+    }
+}

@@ -12,43 +12,43 @@ FUN_ov49_0211a234: ; 0x0211A234
 	ldr r0, [r4]
 	mov r8, r1
 	mov r1, #3
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r7, #4
 	ldr r0, [r4]
 	mov r1, r7
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r6, #5
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r0, [r4]
 	mov r1, #6
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r5, #7
 	ldr r0, [r4]
 	mov r1, r5
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r10, #0xa
 	ldr r0, [r4]
 	mov r1, r10
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r11, #0xb
 	ldr r0, [r4]
 	mov r1, r11
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r0, [r4]
 	mov r1, #0xc
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r0, [r4]
 	mov r1, #0xd
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r0, [r4]
 	mov r1, #8
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r0, [r4]
 	mov r4, #9
 	mov r1, r4
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r0, r9
 	str r6, [r9, #0x204]
 	str r7, [r9, #0x20c]
@@ -462,7 +462,7 @@ FUN_ov49_0211a830: ; 0x0211A830
 	ldr r0, [r0]
 	mov r1, r5
 	mov r3, r7
-	bl _ZN14CSprButtonCtrl17createPlaneButtonEttii
+	bl _ZN14CSprButtonCtrl14addPlaneButtonEttii
 	movs r8, r0
 	beq _0211A928
 	ldr r5, [sp, #0x30]
@@ -476,22 +476,22 @@ FUN_ov49_0211a830: ; 0x0211A830
 	mov r2, r5
 	mov r3, r4
 	add r0, r8, #0x3a
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	ldr r2, [sp, #0x34]
 	add r0, r8, #0x3a
 	mov r1, r4
 	mov r3, r4
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	mov r2, r5
 	add r0, r8, #0x3e
 	mov r1, r4
 	mov r3, r4
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r8, #0x3e
 	mov r1, r4
 	mov r3, r4
 	ldr r2, [sp, #0x38]
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 _0211A928:
 	ldr r0, [sp, #0x28]
 	ldr r1, [sp, #0x24]
@@ -522,11 +522,11 @@ FUN_ov49_0211a968: ; 0x0211A968
 	mov r9, r1
 	mov r1, r7
 	mov r8, r2
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r6, #2
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	str r7, [sp]
 	mov r0, r10
 	mov r1, r9
@@ -605,11 +605,11 @@ FUN_ov49_0211aa78: ; 0x0211AA78
 	str r0, [r10, #0x208]
 	ldr r0, [r4]
 	mov r1, r7
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r6, #2
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r0, r10
 	mov r1, r9
 	mov r3, #0
@@ -803,10 +803,10 @@ FUN_ov49_0211ad88: ; 0x0211AD88
 	str r0, [r9, #0x1c]
 	ldr r0, [r5]
 	mov r1, r6
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r0, [r5]
 	mov r1, #2
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r0, r10
 	mov r1, r9
 	mov r3, r11
@@ -933,10 +933,10 @@ FUN_ov49_0211af80: ; 0x0211AF80
 	str r0, [r9, #0x1c]
 	ldr r0, [r5]
 	mov r1, r11
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	ldr r0, [r5]
 	mov r1, #2
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	mov r0, r10
 	mov r1, r9
 	add r2, sp, #0x14
@@ -1086,7 +1086,7 @@ _0211B094:
 	ldr r0, [r0]
 	mov r2, r5
 	mov r1, #9
-	bl _ZN14CSprButtonCtrl17createPlaneButtonEttii
+	bl _ZN14CSprButtonCtrl14addPlaneButtonEttii
 	movs r5, r0
 	addeq sp, sp, #0x18
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -1100,22 +1100,22 @@ _0211B094:
 	mov r2, r8
 	mov r3, r11
 	add r0, r5, #0x3a
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	mov r1, r11
 	mov r2, r11
 	mov r3, r11
 	add r0, r5, #0x3a
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	add r0, r5, #0x3e
 	mov r1, r11
 	mov r2, r8
 	mov r3, r11
-	bl _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
+	bl _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 	add r0, r5, #0x3e
 	mov r2, r8
 	mov r1, r11
 	mov r3, r11
-	bl _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+	bl _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 	add sp, sp, #0x18
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211B2A8: .word gSprButtonCtrl
@@ -1580,7 +1580,7 @@ _0211B8BC:
 	beq _0211B960
 	ldr r0, [r4]
 	mov r1, r6
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	mov r0, r9
 	bl _ZN30CMainAdventureScreenTaisenRule11checkLineupEv
 	movs r8, r0
@@ -1636,7 +1636,7 @@ _0211B988:
 	bl _ZN11AudioPlayer10playEffectEi
 	ldr r0, [r4]
 	mov r1, #2
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	mov r0, r9
 	bl FUN_ov49_0211b3ac
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -1679,13 +1679,13 @@ _0211BA2C:
 	beq _0211BAF4
 	ldr r0, [r4]
 	mov r1, #1
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	ldr r0, [r9, #0x144]
 	cmp r0, #0
 	bne _0211BAD8
 	ldr r0, [r4]
 	mov r1, #3
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	ldr r0, _0211BCE0 ; =gAudioPlayer
 	mov r1, #6
 	bl _ZN11AudioPlayer10playEffectEi
@@ -1734,7 +1734,7 @@ _0211BAF4:
 	beq _0211BB24
 	ldr r0, [r4]
 	mov r1, #2
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	ldr r0, _0211BCE0 ; =gAudioPlayer
 	mov r1, #4
 	bl _ZN11AudioPlayer10playEffectEi
@@ -1772,7 +1772,7 @@ _0211BB7C:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, [r4]
 	mov r1, #0xa
-	bl _ZN14CSprButtonCtrl14activateButtonEt
+	bl _ZN14CSprButtonCtrl11pressButtonEt
 	ldr r0, _0211BCE0 ; =gAudioPlayer
 	mov r1, #6
 	bl _ZN11AudioPlayer10playEffectEi
@@ -1924,7 +1924,7 @@ FUN_ov49_0211bd80: ; 0x0211BD80
 	bl _ZN11CLogicThink13getRouteMatchEv
 	mov r1, r0
 	mov r0, r5
-	bl FUN_020727a8
+	bl _ZN11CLogicThink15applyGameRecordEi
 	ldr r0, _0211BDEC ; =0x020A0B40
 	ldr r2, _0211BDF0 ; =0x0000270F
 	ldrh r0, [r0, #0xf4]
@@ -2453,7 +2453,7 @@ _0211C4D8:
 	mov r1, r9
 	bl _ZN11STeamRoster9getUnitNoEi
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	strne r0, [r7, r4, lsl #2]
 	add r9, r9, #1

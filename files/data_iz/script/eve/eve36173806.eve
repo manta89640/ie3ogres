@@ -1,0 +1,30 @@
+function 1, 0x2000 {
+    if and(le(40000, G5), lt(G5, 41200)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"あっ　ご{主人|しゅじん}さま！\n{決勝戦|けっしょうせん}もがんばってくださーい☆", "", ""
+        close_message
+    }
+    else 1
+    if and(le(41200, G5), lt(G5, 41400)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"あっ　ご{主人|しゅじん}さま！\n{決勝戦|けっしょうせん}もがんばってくださーい☆", "", ""
+        close_message
+    }
+    else 1
+    if and(le(41400, G5), lt(G5, 41700)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"あっ　ご{主人|しゅじん}さま！\n{決勝戦|けっしょうせん}もがんばってくださーい☆", "", ""
+        close_message
+    }
+    else 1
+    if and(le(41700, G5), lt(G5, 50000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"あっ　ご{主人|しゅじん}さま！\n{世界|せかい}{大会|たいかい}がんばってくださーい☆", "", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"あっ　ご{主人|しゅじん}さま。\n{今日|きょう}も　すてきです～☆", "", ""
+        close_message
+    }
+}

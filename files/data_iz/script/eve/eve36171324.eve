@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"ぶつぶつ…。\n{絶対|ぜったい}に{受|う}かってみせるぞ。\nぶつぶつ…。", "", ""
+    close_message
+}

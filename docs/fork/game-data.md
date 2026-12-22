@@ -33,7 +33,7 @@ Each player is one row in four parallel tables: `unitno.json`, `unitbase.json`, 
   - `element`: 1 wind 風, 2 wood 林, 3 fire 火, 4 earth 山.
   - `descriptionIdx` is the `.STR` slot.
   - `roleFlags` (0x5E) and `positionFlags` (0x63) keep the converter's names. Their meaning is unknown: 0x5E is only set on 11 special players, and 0x63 holds 170..229 on recruitable players.
-- **`unitstat`** (0x48 bytes) is stored encrypted. `tools/ie3tools/ieutil.py` `decrypt_dat(record, 0x48)` is the same as `FUN_020748c8`. Decrypted layout:
+- **`unitstat`** (0x48 bytes) is stored encrypted. `tools/ie3tools/ieutil.py` `decrypt_dat(record, 0x48)` is the same as `DecodeUnitDataRecord`. Decrypted layout:
 
 | off | fields |
 |---|---|
@@ -63,7 +63,7 @@ has category 0 and an empty name.
 | off | field |
 |---|---|
 | 0x00 | category: 1-4 basic dribble/block/shoot/catch, 5 hissatsu dribble, 6 block, 7 shoot, 8 keeper, 9 skill, 20 system |
-| 0x01 | extra GP cost (x0.1) |
+| 0x01 | `stCost` supplies extra GP cost (×0.1) and the base foul rate in encounter resolution |
 | 0x04 | s16 TP cost |
 | 0x06 | power (signed in the match calc, so keep <= 127 for 5-8; effect % for skills) |
 | 0x07 | `cmd_cond` index of the use condition |

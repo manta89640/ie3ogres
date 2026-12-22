@@ -74,7 +74,7 @@ void CMainAdventureScreenTaisenResult::uploadSprites()
 
 void CMainAdventureScreenTaisenResult::resetPage(int page)
 {
-    gSprButtonCtrl->clearGroup(1);
+    gSprButtonCtrl->removeGroup(1);
     if (page == 0)
         buildResults(&groups[0]);
 }

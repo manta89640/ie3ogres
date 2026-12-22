@@ -48,7 +48,7 @@ function 1, 4097 {
     setup_end &
     switch L4 {
         case 2, 0
-        set &L5, sub(op_4005("04_cm"), 10)
+        set &L5, sub(camera_sequence_frames("04_cm"), 10)
         fade_in 1 &
         play_se 2, 680 &
         timeline 0 {
@@ -103,9 +103,9 @@ function 1, 4097 {
                 play_player_clip L1, 0, "04_df_s0" &
                 play_player_clip L2, 0, "04_df_b0" &
                 play_player_clip L3, 0, "04_df_b1" &
-                op_3083 L1, 0, 0 &
-                op_3083 L2, 0, 0 &
-                op_3083 L3, 0, 0 &
+                set_player_shadow L1, 0, 0 &
+                set_player_shadow L2, 0, 0 &
+                set_player_shadow L3, 0, 0 &
                 play_ball_clip 0, "04_bl" &
                 play_effect_clip 1, "04_ef", 2 &
                 play_effect_clip 2, "04_ef", 2 &
@@ -124,7 +124,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 1
-        set &L5, sub(op_4005("04_cm_1"), 10)
+        set &L5, sub(camera_sequence_frames("04_cm_1"), 10)
         fade_in 1 &
         play_se 2, 681 &
         timeline 0 {
@@ -179,9 +179,9 @@ function 1, 4097 {
                 play_player_clip L1, 0, "04_df_s0_1" &
                 play_player_clip L2, 0, "04_df_b0_1" &
                 play_player_clip L3, 0, "04_df_b1_1" &
-                op_3083 L1, 0, 0 &
-                op_3083 L2, 0, 0 &
-                op_3083 L3, 0, 0 &
+                set_player_shadow L1, 0, 0 &
+                set_player_shadow L2, 0, 0 &
+                set_player_shadow L3, 0, 0 &
                 play_ball_clip 0, "04_bl_1" &
                 play_effect_clip 1, "04_ef_1", 2 &
                 play_effect_clip 2, "04_ef_1", 2 &

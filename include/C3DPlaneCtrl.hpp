@@ -95,12 +95,19 @@ struct S3DPlaneSet {
     S3DPlaneSet *next;
 };
 
+struct SSprSheetHeader {
+    u8 header[2];
+    u8 s;
+    u8 t;
+    u8 format;
+};
+
 class C3DPlaneCtrl
 {
 public:
-    void *FUN_ov16__021113cc(sfkey_t key);
-    void *FUN_ov16__021113f0(sfkey_t key);
-    void *FUN_ov16__02111414(sfkey_t key);
+    void *getSheetTexData(sfkey_t key);
+    void *getSheetPlttData(sfkey_t key);
+    void *getSheetHeader(sfkey_t key);
     s32 getTexWidth(sfkey_t key);
     s32 getTexHeight(sfkey_t key);
     void setUpdateFlag(S3DPlanePart *p, u8 mask);

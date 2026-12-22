@@ -1,0 +1,6 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"なんだかとっても\nおもーい　ふんいきだよね。\nどうしたんだろう？"
+    close_message
+    op_305c 1713, 23, 90.0
+}

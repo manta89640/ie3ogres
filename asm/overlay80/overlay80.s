@@ -421,7 +421,7 @@ _0211A42C:
 	cmp r0, #0
 	beq _0211A578
 	mov r1, r11
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r7, r0
 	beq _0211A578
 	ldr r0, [r4, #0x10]
@@ -520,7 +520,7 @@ _0211A5A4:
 	cmp r1, #0
 	beq _0211A608
 	mov r0, r9
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	cmp r0, #0
 	beq _0211A5FC
 	ldrh r1, [r0, #0x22]
@@ -661,7 +661,7 @@ _0211A77C:
 	cmp r0, #0
 	beq _0211A7B0
 	mov r1, r9
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mlane r1, r4, r6, r5
 	ldrne r1, [r1, #0x2f0]
@@ -968,7 +968,7 @@ _0211AB8C:
 _0211ABEC:
 	ldrh r1, [r0, #0xa]
 	ldr r0, _0211ADDC ; =gLogicThink
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	ldrh r1, [r0, #0x20]
 	ldrb r0, [r10, #0x13]
 	mul r0, r1, r0
@@ -1017,7 +1017,7 @@ _0211AC80:
 	cmpne r1, #0
 	beq _0211ADB4
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r8, r0
 	mov r2, #0x98
 	bne _0211ACD0
@@ -1193,7 +1193,7 @@ _0211AEEC:
 	mov r0, r8, lsl #1
 	ldrh r0, [r5, r0]
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211B0BC
 	add r0, r9, r8, lsl #2
@@ -1543,7 +1543,7 @@ _0211B3BC:
 	ldrh r0, [r4, r0]
 	mov r8, #0
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211B4B4
 	add r1, r10, #0x8c
@@ -1658,7 +1658,7 @@ _0211B584:
 	beq _0211B5AC
 	mov r0, r6
 	mov r2, r8
-	bl FUN_ov16_020ede60 ; may be ov17 ; ov16(Mica)
+	bl _ZN11CLogicThink7addItemEii ; may be ov17 ; ov16(Mica)
 	add r7, r7, #1
 _0211B5A4:
 	cmp r7, #3
@@ -1746,12 +1746,12 @@ _0211B6A4:
 	mov r1, r4
 	mov r2, r6
 	mov r3, r4
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	mov r0, r7
 	mov r1, r8
 	mov r2, r6
 	mov r3, r4
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	b _0211B738
 _0211B704:
 	ldr r7, _0211B770 ; =gAudioPlayer
@@ -1766,7 +1766,7 @@ _0211B704:
 	mov r2, r6
 	mov r3, r4
 	mov r1, #1
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 _0211B738:
 	ldr r4, [r5, #4]
 	mov r1, #0
@@ -2036,7 +2036,7 @@ _0211BA8C:
 	ldrh r0, [r0, #0x8c]
 	mov r1, #0
 	mov r6, #8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211BAC8
 	bl _ZN4Unit18getHostPositionIdxEv
@@ -2103,7 +2103,7 @@ _0211BB90:
 	mla r0, r9, r0, r10
 	ldrh r0, [r0, #0x8c]
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211BBF0
 	stmia sp, {r6, r11}
@@ -2506,7 +2506,7 @@ _0211C184:
 	cmp r1, #0
 	beq _0211C1FC
 	mov r0, r8
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	movs r3, r0
 	beq _0211C1F0
 	mov r0, #3
@@ -2972,7 +2972,7 @@ _0211C7D4:
 _0211C810:
 	ldrh r0, [r6]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	addne r0, r10, r7, lsl #2
 	ldrne r0, [r0, #0x150]
@@ -3293,7 +3293,7 @@ _0211CCA8:
 	mla r0, r9, r5, r10
 	ldrh r0, [r0, #0x8c]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211CD1C
 	mov r1, r8, lsr #0x1f
@@ -3639,7 +3639,7 @@ FUN_ov80_0211d160: ; 0x0211D160
 	ldmnefd sp!, {r4, pc}
 	ldr r0, _0211D1F0 ; =0x020AF81C
 	mov r1, #0x24
-	bl FUN_02044644
+	bl _ZN11CPlayLoader17getGlobalVariableEi
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r4
@@ -3879,7 +3879,7 @@ FUN_ov80_0211d468: ; 0x0211D468
 	cmp r3, #0
 	bne _0211D48C
 	mov r0, r5
-	bl _ZN11CLogicThink18loadUnitSearchDataEv
+	bl _ZN11CLogicThink19loadScoutSearchDataEv
 	ldr r3, [r5, #0x7ec]
 _0211D48C:
 	ldr r0, _0211D4F4 ; =0x0209C220
@@ -3909,7 +3909,7 @@ _0211D4D4:
 	blt _0211D4A4
 _0211D4E4:
 	ldr r0, _0211D4F0 ; =gLogicThink
-	bl _ZN11CLogicThink21releaseUnitSearchDataEv
+	bl _ZN11CLogicThink19freeScoutSearchDataEv
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211D4F0: .word gLogicThink
 _0211D4F4: .word gPkDebugInput
@@ -4057,7 +4057,7 @@ _0211D6D8:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r5, r5, #1
 	cmp r5, #6
 	blt _0211D6D8
@@ -6576,7 +6576,7 @@ _0211FA58:
 	beq _0211FA80
 	mov r0, r7
 	mov r2, r5
-	bl FUN_ov16_020ede60 ; may be ov17 ; ov16(Mica)
+	bl _ZN11CLogicThink7addItemEii ; may be ov17 ; ov16(Mica)
 	add r8, r8, #1
 _0211FA78:
 	cmp r8, #3
@@ -6657,12 +6657,12 @@ _0211FB58:
 	mov r1, r4
 	mov r2, r7
 	mov r3, r4
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	mov r0, r8
 	mov r1, r5
 	mov r2, r7
 	mov r3, r4
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	b _0211FBEC
 _0211FBB8:
 	ldr r7, _0211FC2C ; =gAudioPlayer
@@ -6677,7 +6677,7 @@ _0211FBB8:
 	mov r2, r5
 	mov r3, r4
 	mov r1, #1
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 _0211FBEC:
 	ldr r4, [r6, #4]
 	mov r1, #0
@@ -6729,7 +6729,7 @@ FUN_ov80_0211fc74: ; 0x0211FC74
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, #3
-	bl _ZN14CSprButtonCtrl10clearGroupEt
+	bl _ZN14CSprButtonCtrl11removeGroupEt
 	add r1, r4, #8
 	mov r0, r4
 	add r1, r1, #0x800
@@ -7416,7 +7416,7 @@ _02120624:
 	mla r0, r8, r4, r9
 	ldrh r0, [r0, #0x78]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mlane r1, r8, r11, r9
 	addne r0, r0, #0x1c
@@ -8188,7 +8188,7 @@ _02121118:
 _02121178:
 	ldrh r1, [r0, #0xa]
 	mov r0, r4
-	bl _ZN11CLogicThink11getItemDataEt
+	bl _ZN11CLogicThink11getItemDataEi
 	add r1, r6, r9
 	ldrh r2, [r0, #0x20]
 	ldrb r0, [r1, #0x13]
@@ -8245,7 +8245,7 @@ _02121218:
 	adds r1, r2, r1
 	beq _021213B8
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r4, r0
 	beq _021213B8
 	add r1, r10, r6, lsl #2
@@ -8452,7 +8452,7 @@ _02121504:
 	mov r0, r8, lsl #1
 	ldrh r0, [r5, r0]
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _021216D4
 	add r0, r9, r8, lsl #2
@@ -8603,7 +8603,7 @@ _02121730:
 	ldrh r0, [r4, r0]
 	mov r8, #0
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _02121828
 	add r1, r10, #0x78
@@ -8701,7 +8701,7 @@ _0212187C:
 	bl _ZN4Unit12getRawUnitIdEv
 	mov r1, r0
 	mov r0, r6
-	bl FUN_0204fd68
+	bl _ZN11STeamRoster16findUnitPositionEi
 	cmp r0, #0xc
 	bge _02121964
 	ldr r0, _021219AC ; =0x02099E99
@@ -8897,7 +8897,7 @@ _02121B5C:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r5, r5, #1
 	cmp r5, #6
 	blt _02121B5C

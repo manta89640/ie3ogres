@@ -1,0 +1,6 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"このお{面|めん}…　ママの{怒|おこ}った{顔|かお}に\nそっくりだあ！", "", "", ""
+    close_message
+    op_305c 1712, 16, -90.0
+}

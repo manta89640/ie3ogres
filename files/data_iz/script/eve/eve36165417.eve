@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"{息子|むすこ}よ！　パパはやったぞ！！\nついに{観戦|かんせん}チケットを\n{忘|わす}れずにもってきたぞーー！！", "", "", ""
+    close_message
+}

@@ -753,7 +753,7 @@ _0211A908:
 	add r0, r10, r9, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r7, r0
 	beq _0211A998
 	ldr r0, [r8]
@@ -1028,7 +1028,7 @@ _0211ACF0:
 	add r0, r10, r8, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	movne r0, #0xc
 	mlane r9, r8, r0, r10
@@ -1210,7 +1210,7 @@ _0211AFB0:
 	add r0, r10, r8, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211B024
 	ldr r1, [r9, #0xc]
@@ -1256,7 +1256,7 @@ _0211B05C:
 	add r0, r10, r8, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r5, r0
 	beq _0211B100
 	add r0, r10, r8, lsl #1
@@ -1698,7 +1698,7 @@ FUN_ov82_0211b69c: ; 0x0211B69C
 	mov r6, r0
 	mov r0, r5
 	mov r1, r4
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	ldr r2, _0211B6E4 ; =0x021201E8
 	mov r0, r5
 	mov r1, r4
@@ -2830,7 +2830,7 @@ _0211C698:
 	ldr r5, _0211C7EC ; =gAudioPlayer
 	mov r1, #1
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	mov r2, #0
 	mov r0, r5
 	mov r3, r2
@@ -5193,7 +5193,7 @@ _0211E844:
 	add r0, r10, r7, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211E8D4
 	add r1, r7, #0x21
@@ -5396,7 +5396,7 @@ _0211EB40:
 	add r0, r10, r7, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211EB7C
 	add r1, r7, #0x1d
@@ -5554,7 +5554,7 @@ _0211ED70:
 	add r0, r5, r4, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r7
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211EDB0
 	mov r0, r5
@@ -5665,7 +5665,7 @@ _0211EEFC:
 	add r0, r5, r4, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	mlane r1, r4, r6, r5
 	ldrne r1, [r1, #0x6dc]
@@ -5706,7 +5706,7 @@ _0211EF88:
 	mov r0, r7, lsl #1
 	ldrh r0, [r5, r0]
 	mov r1, r4
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	beq _0211EFBC
 	bl _ZN4Unit9isOnFieldEv
@@ -5803,7 +5803,7 @@ _0211F0D8:
 	add r0, r10, r8, lsl #1
 	ldrh r0, [r0, #0x58]
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r6, r0
 	beq _0211F20C
 	ldr r0, [r10, #0x658]

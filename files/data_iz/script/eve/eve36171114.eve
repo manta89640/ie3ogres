@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"オランダに　{誰|だれ}もおらんだ！\nドイツに{行|い}くのはどいつだ？\nうーん　{今日|きょう}もさえてるぞ！", "", "", ""
+    close_message
+}

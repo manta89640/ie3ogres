@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"ここは　{居酒屋|いざかや}{金閣寺|きんかくじ}よ。\nオトナになったら　また{来|き}てね。\nボ・ウ・ヤ♪", "", "", ""
+    close_message
+}

@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"ドガガガ！　ぎゅいんぎゅいん！\nカンカンカーン！！\nここから{聞|き}こえる　{音|おと}のモノマネだよ。", "", ""
+    close_message
+}

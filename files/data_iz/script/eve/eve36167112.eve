@@ -1,0 +1,31 @@
+function 1, 0x2000 {
+    if and(le(50000, G5), lt(G5, 52100)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"きゃーっ　イナズマジャパンだわ！\nきゃーっ　きゃーっ！"
+        close_message
+    }
+    else 1
+    if and(le(52250, G5), lt(G5, 60000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！\nきゃーっ　きゃーっ！！"
+        close_message
+    }
+    else 1
+    if and(le(60000, G5), lt(G5, 60600)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"きゃーっ　イナズマジャパンだわ！\nきゃーっ　きゃーっ！"
+        close_message
+    }
+    else 1
+    if and(le(60600, G5), lt(G5, 60700)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"きゃーっ　イナズマジャパンだわ！\nきゃーっ　きゃーっ！"
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"{今日|きょう}のわたしはヤル{気|き}じゅうぶん！\nヘアスタイルが　わたしの\nイメージにぴったりなのよね♪", "", ""
+        show_message @"{必殺技|ひっさつわざ}も{同|おな}じ！　キャラと{属性|ぞくせい}が\n{同|おな}じだと　{威力|いりょく}がアップするの。\nそーじょー{効果|こうか}ってヤツね。", "", "", "", "", "", ""
+        close_message
+    }
+}

@@ -1,12 +1,12 @@
 
 	.include "/macros/function.inc"
 	.include "/include/scenedirection.inc"
-.public FUN_02035c50
+.public _ZN15CSceneDirection14findPlayerSlotEii
 
     .text
 
-	arm_func_start FUN_02037514
-FUN_02037514: ; 0x02037514
+	arm_func_start _ZN15CSceneDirection15releaseSprite3DEi
+_ZN15CSceneDirection15releaseSprite3DEi: ; 0x02037514
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	add r0, r5, #0xf0
@@ -51,7 +51,7 @@ FUN_02037514: ; 0x02037514
 _020375B8: .word g3DSpriteCtrl
 _020375BC: .word 0x0000FFFE
 _020375C0: .word g3DPlaneCtrl
-	arm_func_end FUN_02037514
+	arm_func_end _ZN15CSceneDirection15releaseSprite3DEi
 
 	arm_func_start FUN_020375c4
 FUN_020375c4: ; 0x020375C4
@@ -61,15 +61,15 @@ FUN_020375c4: ; 0x020375C4
 _020375D0:
 	mov r0, r5
 	mov r1, r4
-	bl FUN_02037514
+	bl _ZN15CSceneDirection15releaseSprite3DEi
 	add r4, r4, #1
 	cmp r4, #0x20
 	blt _020375D0
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_020375c4
 
-	arm_func_start FUN_020375ec
-FUN_020375ec: ; 0x020375EC
+	arm_func_start _ZN15CSceneDirection13startSprite3DEi
+_ZN15CSceneDirection13startSprite3DEi: ; 0x020375EC
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	add r0, r7, #0xf0
@@ -152,10 +152,10 @@ _02037710:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02037720: .word g3DSpriteCtrl
 _02037724: .word 0x0000FFFE
-	arm_func_end FUN_020375ec
+	arm_func_end _ZN15CSceneDirection13startSprite3DEi
 
-	arm_func_start FUN_02037728
-FUN_02037728: ; 0x02037728
+	arm_func_start _ZN15CSceneDirection16getSprite3DFlagsEi
+_ZN15CSceneDirection16getSprite3DFlagsEi: ; 0x02037728
 	mov r2, #0x3c
 	mla r0, r1, r2, r0
 	add r0, r0, #0x2000
@@ -163,10 +163,10 @@ FUN_02037728: ; 0x02037728
 	tst r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_02037728
+	arm_func_end _ZN15CSceneDirection16getSprite3DFlagsEi
 
-	arm_func_start FUN_02037744
-FUN_02037744: ; 0x02037744
+	arm_func_start _ZN15CSceneDirection14setSprite3DPosEillli
+_ZN15CSceneDirection14setSprite3DPosEillli: ; 0x02037744
 	stmfd sp!, {r4, r5, lr}
 	sub sp, sp, #0xc
 	add lr, r0, #0xf0
@@ -223,10 +223,10 @@ _020377E0:
 	ldmfd sp!, {r4, r5, pc}
 _02037810: .word g3DSpriteCtrl
 _02037814: .word 0x0000FFF7
-	arm_func_end FUN_02037744
+	arm_func_end _ZN15CSceneDirection14setSprite3DPosEillli
 
-	arm_func_start FUN_02037818
-FUN_02037818: ; 0x02037818
+	arm_func_start _ZN15CSceneDirection12moveSprite3DEillii
+_ZN15CSceneDirection12moveSprite3DEillii: ; 0x02037818
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	add r0, r0, #0xf0
 	add r4, r0, #0x2000
@@ -304,10 +304,10 @@ _020378A4:
 	strh r0, [r4, #0xe]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02037938: .word gFieldEnvData
-	arm_func_end FUN_02037818
+	arm_func_end _ZN15CSceneDirection12moveSprite3DEillii
 
-	arm_func_start FUN_0203793c
-FUN_0203793c: ; 0x0203793C
+	arm_func_start _ZN15CSceneDirection14rotateSprite3DEitii
+_ZN15CSceneDirection14rotateSprite3DEitii: ; 0x0203793C
 	stmfd sp!, {r3, r4, r5, lr}
 	add r4, r0, #0xf0
 	mov r12, r1
@@ -345,7 +345,7 @@ _020379A4:
 	strh r0, [r4, #0xe]
 	ldmfd sp!, {r3, r4, r5, pc}
 _020379C8: .word g3DSpriteCtrl
-	arm_func_end FUN_0203793c
+	arm_func_end _ZN15CSceneDirection14rotateSprite3DEitii
 
 	arm_func_start FUN_020379cc
 FUN_020379cc: ; 0x020379CC
@@ -556,8 +556,8 @@ FUN_02037c78: ; 0x02037C78
 _02037C94: .word MI_CpuCopy8
 	arm_func_end FUN_02037c78
 
-	arm_func_start FUN_02037c98
-FUN_02037c98: ; 0x02037C98
+	arm_func_start _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
+_ZN15CSceneDirection18loadMapObjectModelEiPKciiiii: ; 0x02037C98
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10c
 	add r0, r0, #0x870
@@ -644,10 +644,10 @@ _02037D90:
 	add sp, sp, #0x10c
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _02037DD4: .word g3DGameMapObject
-	arm_func_end FUN_02037c98
+	arm_func_end _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
 
-	arm_func_start FUN_02037dd8
-FUN_02037dd8: ; 0x02037DD8
+	arm_func_start _ZN15CSceneDirection13loadMapObjectEiPKciiii
+_ZN15CSceneDirection13loadMapObjectEiPKciiii: ; 0x02037DD8
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x104
 	add r0, r0, #0x870
@@ -724,10 +724,10 @@ _02037EA8:
 	add sp, sp, #0x104
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _02037EEC: .word g3DGameMapObject
-	arm_func_end FUN_02037dd8
+	arm_func_end _ZN15CSceneDirection13loadMapObjectEiPKciiii
 
-	arm_func_start FUN_02037ef0
-FUN_02037ef0: ; 0x02037EF0
+	arm_func_start _ZN15CSceneDirection16releaseMapObjectEi
+_ZN15CSceneDirection16releaseMapObjectEi: ; 0x02037EF0
 	stmfd sp!, {r3, r4, r5, lr}
 	add r0, r0, #0x870
 	add r0, r0, #0x2000
@@ -746,7 +746,7 @@ FUN_02037ef0: ; 0x02037EF0
 	bl MI_CpuFill8
 	ldmfd sp!, {r3, r4, r5, pc}
 _02037F34: .word g3DGameMapObject
-	arm_func_end FUN_02037ef0
+	arm_func_end _ZN15CSceneDirection16releaseMapObjectEi
 
 	arm_func_start FUN_02037f38
 FUN_02037f38: ; 0x02037F38
@@ -785,8 +785,8 @@ _02037FA0:
 _02037FAC: .word g3DGameMapObject
 	arm_func_end FUN_02037f38
 
-	arm_func_start FUN_02037fb0
-FUN_02037fb0: ; 0x02037FB0
+	arm_func_start _ZN15CSceneDirection14startMapObjectEi
+_ZN15CSceneDirection14startMapObjectEi: ; 0x02037FB0
 	stmfd sp!, {r3, lr}
 	add r0, r0, #0x870
 	add r2, r0, #0x2000
@@ -801,10 +801,10 @@ FUN_02037fb0: ; 0x02037FB0
 	bl FUN_0205f56c
 	ldmfd sp!, {r3, pc}
 _02037FE4: .word g3DGameMapObject
-	arm_func_end FUN_02037fb0
+	arm_func_end _ZN15CSceneDirection14startMapObjectEi
 
-	arm_func_start FUN_02037fe8
-FUN_02037fe8: ; 0x02037FE8
+	arm_func_start _ZN15CSceneDirection18setMapObjectShadowEii
+_ZN15CSceneDirection18setMapObjectShadowEii: ; 0x02037FE8
 	stmfd sp!, {r3, lr}
 	add r0, r0, #0x870
 	add r3, r0, #0x2000
@@ -819,10 +819,10 @@ FUN_02037fe8: ; 0x02037FE8
 	bl FUN_0205fdf0
 	ldmfd sp!, {r3, pc}
 _0203801C: .word g3DGameMapObject
-	arm_func_end FUN_02037fe8
+	arm_func_end _ZN15CSceneDirection18setMapObjectShadowEii
 
-	arm_func_start FUN_02038020
-FUN_02038020: ; 0x02038020
+	arm_func_start _ZN15CSceneDirection24setMapObjectShadowOffsetEiii
+_ZN15CSceneDirection24setMapObjectShadowOffsetEiii: ; 0x02038020
 	stmfd sp!, {r3, lr}
 	add r0, r0, #0x870
 	add r3, r0, #0x2000
@@ -837,10 +837,10 @@ FUN_02038020: ; 0x02038020
 	bl FUN_0205fdac
 	ldmfd sp!, {r3, pc}
 _02038054: .word g3DGameMapObject
-	arm_func_end FUN_02038020
+	arm_func_end _ZN15CSceneDirection24setMapObjectShadowOffsetEiii
 
-	arm_func_start FUN_02038058
-FUN_02038058: ; 0x02038058
+	arm_func_start _ZN15CSceneDirection15setMapObjectPosEillli
+_ZN15CSceneDirection15setMapObjectPosEillli: ; 0x02038058
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x1c
 	add r0, r0, #0x870
@@ -925,10 +925,10 @@ _02038100:
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _02038198: .word g3DGameMapObject
 _0203819C: .word g3DGameMap
-	arm_func_end FUN_02038058
+	arm_func_end _ZN15CSceneDirection15setMapObjectPosEillli
 
-	arm_func_start FUN_020381a0
-FUN_020381a0: ; 0x020381A0
+	arm_func_start _ZN15CSceneDirection15setMapObjectRotEillli
+_ZN15CSceneDirection15setMapObjectRotEillli: ; 0x020381A0
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x1c
 	add r0, r0, #0x870
@@ -1067,10 +1067,10 @@ _02038264:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _020383BC: .word 0x0B60B60B
 _020383C0: .word g3DGameMapObject
-	arm_func_end FUN_020381a0
+	arm_func_end _ZN15CSceneDirection15setMapObjectRotEillli
 
-	arm_func_start FUN_020383c4
-FUN_020383c4: ; 0x020383C4
+	arm_func_start _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc
+_ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc: ; 0x020383C4
 	stmfd sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x100
 	add r0, r0, #0x870
@@ -1098,10 +1098,10 @@ FUN_020383c4: ; 0x020383C4
 	ldmfd sp!, {r3, r4, r5, pc}
 _02038428: .word unk_0208FE10
 _0203842C: .word g3DGameMapObject
-	arm_func_end FUN_020383c4
+	arm_func_end _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc
 
-	arm_func_start FUN_02038430
-FUN_02038430: ; 0x02038430
+	arm_func_start _ZN15CSceneDirection19loadMapObjectMotionEiPKcii
+_ZN15CSceneDirection19loadMapObjectMotionEiPKcii: ; 0x02038430
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x104
 	add r0, r0, #0x870
@@ -1131,7 +1131,7 @@ FUN_02038430: ; 0x02038430
 	add sp, sp, #0x104
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _020384A0: .word g3DGameMapObject
-	arm_func_end FUN_02038430
+	arm_func_end _ZN15CSceneDirection19loadMapObjectMotionEiPKcii
 
 	arm_func_start FUN_020384a4
 FUN_020384a4: ; 0x020384A4
@@ -1167,8 +1167,8 @@ _02038514: .word unk_0208FE18
 _02038518: .word g3DGameMapObject
 	arm_func_end FUN_020384a4
 
-	arm_func_start FUN_0203851c
-FUN_0203851c: ; 0x0203851C
+	arm_func_start _ZN15CSceneDirection25finishMapObjectMotionLoadEii
+_ZN15CSceneDirection25finishMapObjectMotionLoadEii: ; 0x0203851C
 	stmfd sp!, {r3, lr}
 	add r0, r0, #0x870
 	add r2, r0, #0x2000
@@ -1183,10 +1183,10 @@ FUN_0203851c: ; 0x0203851C
 	bl FUN_0205f56c
 	ldmfd sp!, {r3, pc}
 _02038550: .word g3DGameMapObject
-	arm_func_end FUN_0203851c
+	arm_func_end _ZN15CSceneDirection25finishMapObjectMotionLoadEii
 
-	arm_func_start FUN_02038554
-FUN_02038554: ; 0x02038554
+	arm_func_start _ZN15CSceneDirection17playMapObjectClipEiPKci
+_ZN15CSceneDirection17playMapObjectClipEiPKci: ; 0x02038554
 	stmfd sp!, {r3, r4, r5, lr}
 	add r0, r0, #0x870
 	add r12, r0, #0x2000
@@ -1214,10 +1214,10 @@ FUN_02038554: ; 0x02038554
 	strh r1, [r4, #0xa]
 	ldmfd sp!, {r3, r4, r5, pc}
 _020385BC: .word g3DGameMapObject
-	arm_func_end FUN_02038554
+	arm_func_end _ZN15CSceneDirection17playMapObjectClipEiPKci
 
-	arm_func_start FUN_020385c0
-FUN_020385c0: ; 0x020385C0
+	arm_func_start _ZN15CSceneDirection17getMapObjectFlagsEi
+_ZN15CSceneDirection17getMapObjectFlagsEi: ; 0x020385C0
 	mov r2, #0x48
 	mla r0, r1, r2, r0
 	add r0, r0, #0x2800
@@ -1225,10 +1225,10 @@ FUN_020385c0: ; 0x020385C0
 	tst r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_020385c0
+	arm_func_end _ZN15CSceneDirection17getMapObjectFlagsEi
 
-	arm_func_start FUN_020385dc
-FUN_020385dc: ; 0x020385DC
+	arm_func_start _ZN15CSceneDirection15getMapObjectKeyEi
+_ZN15CSceneDirection15getMapObjectKeyEi: ; 0x020385DC
 	add r0, r0, #0x870
 	add r2, r0, #0x2000
 	mov r0, #0x48
@@ -1238,7 +1238,7 @@ FUN_020385dc: ; 0x020385DC
 	ldrne r0, [r2, #4]
 	moveq r0, #0
 	bx lr
-	arm_func_end FUN_020385dc
+	arm_func_end _ZN15CSceneDirection15getMapObjectKeyEi
 
 	arm_func_start FUN_02038600
 FUN_02038600: ; 0x02038600
@@ -1440,8 +1440,8 @@ _020388B8: .word 0x0000FEFF
 _020388BC: .word 0x0000FDFF
 	arm_func_end FUN_02038670
 
-	arm_func_start FUN_020388c0
-FUN_020388c0: ; 0x020388C0
+	arm_func_start _ZN15CSceneDirection17setMapObjectLayerEii
+_ZN15CSceneDirection17setMapObjectLayerEii: ; 0x020388C0
 	stmfd sp!, {r3, lr}
 	add r0, r0, #0x870
 	add r3, r0, #0x2000
@@ -1456,7 +1456,7 @@ FUN_020388c0: ; 0x020388C0
 	bl FUN_0205fe64
 	ldmfd sp!, {r3, pc}
 _020388F4: .word g3DGameMapObject
-	arm_func_end FUN_020388c0
+	arm_func_end _ZN15CSceneDirection17setMapObjectLayerEii
 
 	arm_func_start FUN_020388f8
 FUN_020388f8: ; 0x020388F8
@@ -1471,8 +1471,8 @@ FUN_020388f8: ; 0x020388F8
 	bx lr
 	arm_func_end FUN_020388f8
 
-	arm_func_start FUN_0203891c
-FUN_0203891c: ; 0x0203891C
+	arm_func_start _ZN15CSceneDirection14placeMapObjectEillli
+_ZN15CSceneDirection14placeMapObjectEillli: ; 0x0203891C
 	stmfd sp!, {r3, r4, r5, lr}
 	add r0, r0, #0x870
 	add r3, r0, #0x2000
@@ -1501,10 +1501,10 @@ _0203895C:
 	bl FUN_0205fe34
 	ldmfd sp!, {r3, r4, r5, pc}
 _02038980: .word g3DGameMapObject
-	arm_func_end FUN_0203891c
+	arm_func_end _ZN15CSceneDirection14placeMapObjectEillli
 
-	arm_func_start FUN_02038984
-FUN_02038984: ; 0x02038984
+	arm_func_start _ZN15CSceneDirection17setMapObjectScaleEillli
+_ZN15CSceneDirection17setMapObjectScaleEillli: ; 0x02038984
 	stmfd sp!, {r3, lr}
 	add r0, r0, #0x870
 	add r12, r0, #0x2000
@@ -1524,10 +1524,10 @@ FUN_02038984: ; 0x02038984
 	bl FUN_0205faf8
 	ldmfd sp!, {r3, pc}
 _020389CC: .word g3DGameMapObject
-	arm_func_end FUN_02038984
+	arm_func_end _ZN15CSceneDirection17setMapObjectScaleEillli
 
-	arm_func_start FUN_020389d0
-FUN_020389d0: ; 0x020389D0
+	arm_func_start _ZN15CSceneDirection13moveCameraPosE7VecFx32iii
+_ZN15CSceneDirection13moveCameraPosE7VecFx32iii: ; 0x020389D0
 	stmfd sp!, {r0, r1, r2, r3}
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
@@ -1552,10 +1552,10 @@ FUN_020389d0: ; 0x020389D0
 	add sp, sp, #0x10
 	bx lr
 _02038A2C: .word gCameraCtrl
-	arm_func_end FUN_020389d0
+	arm_func_end _ZN15CSceneDirection13moveCameraPosE7VecFx32iii
 
-	arm_func_start FUN_02038a30
-FUN_02038a30: ; 0x02038A30
+	arm_func_start _ZN15CSceneDirection16moveCameraTargetE7VecFx32iii
+_ZN15CSceneDirection16moveCameraTargetE7VecFx32iii: ; 0x02038A30
 	stmfd sp!, {r0, r1, r2, r3}
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
@@ -1583,10 +1583,10 @@ FUN_02038a30: ; 0x02038A30
 	add sp, sp, #0x10
 	bx lr
 _02038A98: .word gCameraCtrl
-	arm_func_end FUN_02038a30
+	arm_func_end _ZN15CSceneDirection16moveCameraTargetE7VecFx32iii
 
-	arm_func_start FUN_02038a9c
-FUN_02038a9c: ; 0x02038A9C
+	arm_func_start _ZN15CSceneDirection12rotateCameraE7VecFx32iii
+_ZN15CSceneDirection12rotateCameraE7VecFx32iii: ; 0x02038A9C
 	stmfd sp!, {r0, r1, r2, r3}
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
@@ -1611,10 +1611,10 @@ FUN_02038a9c: ; 0x02038A9C
 	add sp, sp, #0x10
 	bx lr
 _02038AF8: .word gCameraCtrl
-	arm_func_end FUN_02038a9c
+	arm_func_end _ZN15CSceneDirection12rotateCameraE7VecFx32iii
 
-	arm_func_start FUN_02038afc
-FUN_02038afc: ; 0x02038AFC
+	arm_func_start _ZN15CSceneDirection17setCameraDistanceEliii
+_ZN15CSceneDirection17setCameraDistanceEliii: ; 0x02038AFC
 	stmfd sp!, {r3, lr}
 	ldr r12, [sp, #8]
 	ldr r0, _02038B2C ; =gCameraCtrl
@@ -1628,17 +1628,17 @@ FUN_02038afc: ; 0x02038AFC
 	bl _ZN11CCameraCtrl11setDistanceEliil
 	ldmfd sp!, {r3, pc}
 _02038B2C: .word gCameraCtrl
-	arm_func_end FUN_02038afc
+	arm_func_end _ZN15CSceneDirection17setCameraDistanceEliii
 
-	arm_func_start FUN_02038b30
-FUN_02038b30: ; 0x02038B30
+	arm_func_start _ZN15CSceneDirection18moveCameraTargetToEllliii
+_ZN15CSceneDirection18moveCameraTargetToEllliii: ; 0x02038B30
 	stmfd sp!, {r4, lr}
 	cmp r1, #0
 	mov r1, r2
 	mov r4, r0
 	mov r2, r3
 	beq _02038B5C
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection14findPlayerSlotEii
 	add r1, r4, #0x4000
 	str r0, [r1, #0x250]
 	mov r12, #2
@@ -1661,15 +1661,15 @@ _02038B6C:
 	strb r2, [r0, #0x255]
 	str r1, [r0, #0x258]
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_02038b30
+	arm_func_end _ZN15CSceneDirection18moveCameraTargetToEllliii
 
-	arm_func_start FUN_02038b9c
-FUN_02038b9c: ; 0x02038B9C
+	arm_func_start _ZN15CSceneDirection13restoreCameraEv
+_ZN15CSceneDirection13restoreCameraEv: ; 0x02038B9C
 	add r0, r0, #0x4000
 	mov r1, #0
 	strb r1, [r0, #0x254]
 	bx lr
-	arm_func_end FUN_02038b9c
+	arm_func_end _ZN15CSceneDirection13restoreCameraEv
 
 	arm_func_start FUN_02038bac
 FUN_02038bac: ; 0x02038BAC
@@ -1747,7 +1747,7 @@ _02038C6C:
 	str r12, [sp, #4]
 	ldr r4, [r4, #0x258]
 	str r4, [sp, #8]
-	bl FUN_02038a30
+	bl _ZN15CSceneDirection16moveCameraTargetE7VecFx32iii
 	add sp, sp, #0x24
 	ldmfd sp!, {r4, r5, pc}
 _02038CD0: .word gCameraCtrl
@@ -1755,8 +1755,8 @@ _02038CD4: .word g2DAdventureLogic
 _02038CD8: .word g3DGameChar
 	arm_func_end FUN_02038bac
 
-	arm_func_start FUN_02038cdc
-FUN_02038cdc: ; 0x02038CDC
+	arm_func_start _ZN15CSceneDirection15loadMagicCameraEi
+_ZN15CSceneDirection15loadMagicCameraEi: ; 0x02038CDC
 	ldr r0, _02038CF0 ; =g3DMagicCamera
 	ldr r12, _02038CF4 ; =FUN_020529d8
 	ldr r0, [r0]
@@ -1764,10 +1764,10 @@ FUN_02038cdc: ; 0x02038CDC
 	bx r12
 _02038CF0: .word g3DMagicCamera
 _02038CF4: .word FUN_020529d8
-	arm_func_end FUN_02038cdc
+	arm_func_end _ZN15CSceneDirection15loadMagicCameraEi
 
-	arm_func_start FUN_02038cf8
-FUN_02038cf8: ; 0x02038CF8
+	arm_func_start _ZN15CSceneDirection19isMagicCameraLoadedEv
+_ZN15CSceneDirection19isMagicCameraLoadedEv: ; 0x02038CF8
 	stmfd sp!, {r4, lr}
 	ldr r4, _02038D24 ; =g3DMagicCamera
 	ldr r0, [r4]
@@ -1780,10 +1780,10 @@ FUN_02038cf8: ; 0x02038CF8
 	mov r0, #1
 	ldmfd sp!, {r4, pc}
 _02038D24: .word g3DMagicCamera
-	arm_func_end FUN_02038cf8
+	arm_func_end _ZN15CSceneDirection19isMagicCameraLoadedEv
 
-	arm_func_start FUN_02038d28
-FUN_02038d28: ; 0x02038D28
+	arm_func_start _ZN15CSceneDirection19playMagicCameraClipEPKc
+_ZN15CSceneDirection19playMagicCameraClipEPKc: ; 0x02038D28
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r4, _02038D54 ; =g3DMagicCamera
 	mov r5, r1
@@ -1796,20 +1796,20 @@ FUN_02038d28: ; 0x02038D28
 	bl FUN_020530a0
 	ldmfd sp!, {r3, r4, r5, pc}
 _02038D54: .word g3DMagicCamera
-	arm_func_end FUN_02038d28
+	arm_func_end _ZN15CSceneDirection19playMagicCameraClipEPKc
 
-	arm_func_start FUN_02038d58
-FUN_02038d58: ; 0x02038D58
+	arm_func_start _ZN15CSceneDirection21isMagicCameraClipDoneEv
+_ZN15CSceneDirection21isMagicCameraClipDoneEv: ; 0x02038D58
 	ldr r0, _02038D68 ; =g3DMagicCamera
 	ldr r12, _02038D6C ; =FUN_020530e0
 	ldr r0, [r0]
 	bx r12
 _02038D68: .word g3DMagicCamera
 _02038D6C: .word FUN_020530e0
-	arm_func_end FUN_02038d58
+	arm_func_end _ZN15CSceneDirection21isMagicCameraClipDoneEv
 
-	arm_func_start FUN_02038d70
-FUN_02038d70: ; 0x02038D70
+	arm_func_start _ZN15CSceneDirection24calcCameraSequenceFramesEiPPKc
+_ZN15CSceneDirection24calcCameraSequenceFramesEiPPKc: ; 0x02038D70
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r0, _02038DE8 ; =g3DMagicCamera
 	mov r5, r1
@@ -1844,7 +1844,7 @@ _02038DD8:
 	mov r0, r7
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02038DE8: .word g3DMagicCamera
-	arm_func_end FUN_02038d70
+	arm_func_end _ZN15CSceneDirection24calcCameraSequenceFramesEiPPKc
 
 	arm_func_start FUN_02038dec
 FUN_02038dec: ; 0x02038DEC
@@ -2115,8 +2115,8 @@ FUN_02039124: ; 0x02039124
 _020391A4: .word g3DPlaneCtrl
 	arm_func_end FUN_02039124
 
-	arm_func_start FUN_020391a8
-FUN_020391a8: ; 0x020391A8
+	arm_func_start _ZN15CSceneDirection14loadEncountHudEv
+_ZN15CSceneDirection14loadEncountHudEv: ; 0x020391A8
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x90
 	mov r10, r0
@@ -2380,10 +2380,10 @@ _0203957C: .word unk_0208FE4C
 _02039580: .word unk_0208FE5C
 _02039584: .word unk_0208FE70
 _02039588: .word unk_0208FE84
-_0203958C: .word unk_0209A200
+_0203958C: .word gSceneArchives
 _02039590: .word g3DPlaneCtrl
 _02039594: .word unk_0208FE94
-	arm_func_end FUN_020391a8
+	arm_func_end _ZN15CSceneDirection14loadEncountHudEv
 
 	arm_func_start FUN_02039598
 FUN_02039598: ; 0x02039598
@@ -2543,8 +2543,8 @@ _02039798:
 _020397B0: .word g3DPlaneCtrl
 	arm_func_end FUN_02039764
 
-	arm_func_start FUN_020397b4
-FUN_020397b4: ; 0x020397B4
+	arm_func_start _ZN15CSceneDirection17releaseEncountHudEv
+_ZN15CSceneDirection17releaseEncountHudEv: ; 0x020397B4
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	add r0, r5, #0x1000
@@ -2594,7 +2594,7 @@ _02039844:
 	bl MI_CpuFill8
 	ldmfd sp!, {r4, r5, r6, pc}
 _02039864: .word g3DPlaneCtrl
-	arm_func_end FUN_020397b4
+	arm_func_end _ZN15CSceneDirection17releaseEncountHudEv
 
 	arm_func_start FUN_02039868
 FUN_02039868: ; 0x02039868
@@ -2981,7 +2981,7 @@ _02039D38:
 _02039DE8:
 	mov r1, r0
 	mov r0, r5
-	bl FUN_020724e8
+	bl _ZN11CLogicThink12getTeamMaxTpEi
 	mov r2, #0x64
 	mov r1, r0
 	smulbb r0, r6, r2
@@ -3007,7 +3007,7 @@ _02039E18:
 _02039E48:
 	mov r0, r11
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r5, r0
 	bl _ZN4Unit12getCurrentTpEv
 	mov r4, r0
@@ -3052,12 +3052,12 @@ _02039EF0: .word unk_0208C374
 _02039EF4: .word gUtilGame
 _02039EF8: .word g3DPlaneCtrl
 _02039EFC: .word unk_0208FEA4
-_02039F00: .word unk_0209A200
+_02039F00: .word gSceneArchives
 _02039F04: .word gLogicThink
 	arm_func_end FUN_02039b70
 
-	arm_func_start FUN_02039f08
-FUN_02039f08: ; 0x02039F08
+	arm_func_start _ZN15CSceneDirection14releaseTpGaugeEv
+_ZN15CSceneDirection14releaseTpGaugeEv: ; 0x02039F08
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	add r0, r5, #0x1000
@@ -3099,7 +3099,7 @@ _02039F6C:
 	bl MI_CpuFill8
 	ldmfd sp!, {r4, r5, r6, pc}
 _02039FA0: .word g3DPlaneCtrl
-	arm_func_end FUN_02039f08
+	arm_func_end _ZN15CSceneDirection14releaseTpGaugeEv
 
 	arm_func_start FUN_02039fa4
 FUN_02039fa4: ; 0x02039FA4
@@ -3185,7 +3185,7 @@ FUN_0203a058: ; 0x0203A058
 _0203A0A8:
 	mov r1, r0
 	mov r0, r7
-	bl FUN_020724e8
+	bl _ZN11CLogicThink12getTeamMaxTpEi
 	mov r0, r0, lsl #0x10
 	mov r7, r0, asr #0x10
 	b _0203A110
@@ -3203,7 +3203,7 @@ _0203A0C0:
 	b _0203A0A8
 _0203A0EC:
 	mov r1, r6
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r8, r0
 	beq _0203A110
 	bl _ZN4Unit12getCurrentTpEv
@@ -3345,8 +3345,8 @@ _0203A2F8: .word gLogicThink
 _0203A2FC: .word g3DPlaneCtrl
 	arm_func_end FUN_0203a058
 
-	arm_func_start FUN_0203a300
-FUN_0203a300: ; 0x0203A300
+	arm_func_start _ZN15CSceneDirection13loadReplayHudEv
+_ZN15CSceneDirection13loadReplayHudEv: ; 0x0203A300
 	stmfd sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	ldr r1, _0203A460 ; 0x02099EF0
@@ -3439,13 +3439,13 @@ _0203A460: .word gUtilGame
 _0203A464: .word gConfig
 _0203A468: .word unk_0208FEB4
 _0203A46C: .word unk_0208FECC
-_0203A470: .word unk_0209A200
+_0203A470: .word gSceneArchives
 _0203A474: .word g3DPlaneCtrl
 _0203A478: .word unk_0208FEE4
-	arm_func_end FUN_0203a300
+	arm_func_end _ZN15CSceneDirection13loadReplayHudEv
 
-	arm_func_start FUN_0203a47c
-FUN_0203a47c: ; 0x0203A47C
+	arm_func_start _ZN15CSceneDirection16releaseReplayHudEv
+_ZN15CSceneDirection16releaseReplayHudEv: ; 0x0203A47C
 	stmfd sp!, {r4, r5, r6, lr}
 	ldr r1, _0203A514 ; 0x02099EF0
 	mov r4, r0
@@ -3488,7 +3488,7 @@ _0203A4F4:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0203A514: .word gUtilGame
 _0203A518: .word g3DPlaneCtrl
-	arm_func_end FUN_0203a47c
+	arm_func_end _ZN15CSceneDirection16releaseReplayHudEv
 
 	arm_func_start FUN_0203a51c
 FUN_0203a51c: ; 0x0203A51C
@@ -3546,8 +3546,8 @@ _0203A5DC: .word gUtilGame
 _0203A5E0: .word g3DPlaneCtrl
 	arm_func_end FUN_0203a51c
 
-	arm_func_start FUN_0203a5e4
-FUN_0203a5e4: ; 0x0203A5E4
+	arm_func_start _ZN15CSceneDirection15createNameplateEiii
+_ZN15CSceneDirection15createNameplateEiii: ; 0x0203A5E4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x58
 	mov r5, r0
@@ -3582,7 +3582,7 @@ FUN_0203a5e4: ; 0x0203A5E4
 _0203A660:
 	mov r0, r6
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r1, r0
 	bne _0203A690
 	add r0, r5, #0x1300
@@ -3612,7 +3612,7 @@ _0203A690:
 	mov r0, r11
 	mov r2, r10
 	strb r8, [r3, #0x395]
-	bl FUN_0207224c
+	bl _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 	add r1, r5, #0x1000
 	strb r0, [r1, #0x394]
 	ldr r0, [r6]
@@ -3840,11 +3840,11 @@ _0203AA38: .word 0x51EB851F
 _0203AA3C: .word gGameData
 _0203AA40: .word g3DPlaneCtrl
 _0203AA44: .word unk_0208FEF4
-_0203AA48: .word unk_0209A200
-	arm_func_end FUN_0203a5e4
+_0203AA48: .word gSceneArchives
+	arm_func_end _ZN15CSceneDirection15createNameplateEiii
 
-	arm_func_start FUN_0203aa4c
-FUN_0203aa4c: ; 0x0203AA4C
+	arm_func_start _ZN15CSceneDirection13showNameplateEi
+_ZN15CSceneDirection13showNameplateEi: ; 0x0203AA4C
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -3888,10 +3888,10 @@ _0203AAB4:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _0203AAF0: .word g3DPlaneCtrl
-	arm_func_end FUN_0203aa4c
+	arm_func_end _ZN15CSceneDirection13showNameplateEi
 
-	arm_func_start FUN_0203aaf4
-FUN_0203aaf4: ; 0x0203AAF4
+	arm_func_start _ZN15CSceneDirection16destroyNameplateEv
+_ZN15CSceneDirection16destroyNameplateEv: ; 0x0203AAF4
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -3927,7 +3927,7 @@ FUN_0203aaf4: ; 0x0203AAF4
 	bl MI_CpuFill8
 	ldmfd sp!, {r3, r4, r5, pc}
 _0203AB7C: .word g3DPlaneCtrl
-	arm_func_end FUN_0203aaf4
+	arm_func_end _ZN15CSceneDirection16destroyNameplateEv
 
 	arm_func_start FUN_0203ab80
 FUN_0203ab80: ; 0x0203AB80
@@ -5215,7 +5215,7 @@ _Z21SceneDirCameraPresetCPvii: ; 0x0203BDCC
 	mov r8, #0
 	mov r0, r1
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	mov r9, r0
 	add r7, r11, #0x3ac0
 	mov r4, #0x58
@@ -5342,7 +5342,7 @@ _Z20SceneDirIsCameraBusyPv: ; 0x0203BF6C
 	ble _0203BFE8
 	mov r0, r1
 	mov r1, #0
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	subeq r0, r8, #0x17
@@ -5352,7 +5352,7 @@ _0203BFE8:
 	mov r5, #0
 	mov r0, r4
 	mov r1, r5
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	str r0, [sp, #8]
 	cmp r0, #0
 	addeq sp, sp, #0xc
@@ -5516,7 +5516,7 @@ _ZN15CSceneDirection10cameraPanAEiiiiiii: ; 0x0203C230
 	mov r10, r2
 	mov r7, r3
 	ldr r9, [sp, #0x3c]
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r6, r0
 	ldrne r0, _0203C3EC ; =0x0209A7FC
 	cmpne r0, #0
@@ -6384,7 +6384,7 @@ _ZN15CSceneDirection10cameraPanBEiiiii: ; 0x0203CDC4
 	mov r0, r2
 	mov r1, r7
 	mov r5, r3
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	moveq r0, r7
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -6485,7 +6485,7 @@ _ZN15CSceneDirection10cameraPanCEiiii: ; 0x0203CF34
 	mov r1, #0
 	mov r6, r2
 	mov r5, r3
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
 	ldrne r1, _0203CFBC ; =0x0209A7FC
 	cmpne r1, #0
@@ -7534,7 +7534,7 @@ _0203DC9C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0203DDC0: .word gGameData
 _0203DDC4: .word gUtilGame
-_0203DDC8: .word unk_0209A200
+_0203DDC8: .word gSceneArchives
 _0203DDCC: .word g3DPlaneCtrl
 _0203DDD0: .word unk_0208FF04
 	arm_func_end _ZN15CSceneDirection16startMatchDialogEv

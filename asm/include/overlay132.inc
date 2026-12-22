@@ -55,7 +55,7 @@
 .public _ZN9CUtilGame18getThinkUnitBySlotEi
 .public _ZN14C3DFieldSprite17setUnitVisibilityEii
 .public _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN9CUtilGame19releaseBallFromUnitEP4Uniti
 .public _s32_div_f
 .public _ZN9BallState14setBallStoppedEi

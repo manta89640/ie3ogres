@@ -1,0 +1,5 @@
+function 1, 0x2000 {
+    open_unit_message 1, op_4015(), 0, 1
+    show_message @"あら　ご{主人|しゅじん}さま。\nご{主人|しゅじん}さまも　いっしょに\nおどります？　うふふ☆", "", ""
+    close_message
+}

@@ -28,8 +28,8 @@
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public FUN_ov16_0210fc74
 .public _ZN14CSprButtonCtrl10findButtonEt
-.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
-.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_0210e69c
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
@@ -48,7 +48,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN14CSprButtonCtrl12getFocusedIdEv
-.public _ZN14CSprButtonCtrl14activateButtonEt
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public FUN_020747e0
@@ -62,8 +62,8 @@
 .public _ZN11CLogicThink13loadTeamUnitsEiti
 .public _ZN11CLogicThink11getTeamInfoEi
 .public sprintf
-.public FUN_020443b0
-.public FUN_02044734
+.public _ZN11CPlayLoader12resetScriptsEv
+.public _ZN11CPlayLoader15loadEventScriptEl
 .public FUN_0204545c
 .public _Z11SetNextMode8GameMode
 .public gRouteTeamState

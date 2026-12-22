@@ -30,7 +30,7 @@ function 1, 4097 {
     if eq(op_4050(252, 1), 1) {
         load_effect 1, 1
         set_effect_pos 1, 0.0, 0.0, 0.0
-        set &L2, sub(op_4005("01_cm"), 10)
+        set &L2, sub(camera_sequence_frames("01_cm"), 10)
         fade_in 1 &
         play_se 2, 1 &
         timeline 0 {
@@ -40,7 +40,7 @@ function 1, 4097 {
                 play_effect_clip 1, "00_ef", 2 &
                 op_3048 "00_cm" &
                 op_3071 0.0, 2000.0, 0.0, 0.0 &
-                op_3083 L1, 0, 0 &
+                set_player_shadow L1, 0, 0 &
                 op_3081 0, 0 &
             }
             at_frame 10 {
@@ -76,7 +76,7 @@ function 1, 4097 {
     else 1 {
         load_effect 2, 2
         set_effect_pos 2, 0.0, 0.0, 0.0
-        set &L2, sub(op_4005("01_cm"), 10)
+        set &L2, sub(camera_sequence_frames("01_cm"), 10)
         fade_in 1 &
         play_se 2, 1 &
         timeline 0 {
@@ -86,7 +86,7 @@ function 1, 4097 {
                 play_effect_clip 2, "00_ef_1", 2 &
                 op_3048 "00_cm_1" &
                 op_3071 0.0, 2000.0, 0.0, 0.0 &
-                op_3083 L1, 0, 0 &
+                set_player_shadow L1, 0, 0 &
                 op_3081 0, 0 &
             }
             at_frame 10 {

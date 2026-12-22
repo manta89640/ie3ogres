@@ -4,7 +4,7 @@
 .public _ZN14CSprButtonCtrl5resetEv
 .public _ZN12CSprAnimCtrl5resetEv
 .public _ZN12C3DPlaneCtrl7acquireEv
-.public _ZN11CLogicThink18loadUnitSearchDataEv
+.public _ZN11CLogicThink19loadScoutSearchDataEv
 .public FUN_02071fac
 .public MI_CpuFill8
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
@@ -23,7 +23,7 @@
 .public _ZN14CSprButtonCtrl5clearEv
 .public _ZN12CSprAnimCtrl5clearEv
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public _ZN11CLogicThink21releaseUnitSearchDataEv
+.public _ZN11CLogicThink19freeScoutSearchDataEv
 .public FUN_02072020
 .public _ZN12CSprAnimCtrl6updateEm
 .public _ZN12CSprAnimCtrl6isBusyEv
@@ -37,7 +37,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _u32_div_f
-.public _ZN14CSprButtonCtrl14activateButtonEt
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public FUN_ov16_020f5450
 .public MIi_CpuClearFast
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
@@ -95,7 +95,7 @@
 .public _ZN11C3DGameChar9openFilesEv
 .public FUN_0205a5e8
 .public FUN_ov16_020f7be0
-.public FUN_ov16_020f7bf4
+.public _ZN11CCameraCtrl16getCurrentCameraEv
 .public _ZN8CUnitMan4initEt
 .public FUN_ov16_020efa04
 .public gConfig
@@ -108,7 +108,7 @@
 .public FUN_ov16_020f57b0
 .public FUN_ov16_020f52c4
 .public gUnitMan
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public FUN_ov16_0210f940
 .public FUN_ov16_0210fa20
 .public FUN_ov16_0210fb10
@@ -142,7 +142,7 @@
 .public _ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit
 .public FUN_ov16_020ee278
 .public FUN_ov16_020eea8c
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public FUN_0205a87c
 .public FUN_0205ab68
 .public FUN_0205acb0
@@ -154,7 +154,7 @@
 .public pow
 .public _ddiv
 .public _dfix
-.public FUN_ov16_0210eab4
+.public _ZN14CSprButtonCtrl12removeButtonEt
 .public FUN_ov16_020f5738
 .public FUN_ov131_0213d864
 .public FUN_ov131_0213d4fc

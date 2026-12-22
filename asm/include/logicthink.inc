@@ -3,7 +3,7 @@
 .public _ZN4Unit8getSpCmdEi
 .public _ZN4Unit16setSpCmdPartnersEitt
 .public _ZN4Unit12getPartnerNoEii
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _ZN4Unit10learnSpCmdEt
 .public _ZN4Unit13setExtraSpCmdEiti
 .public _ZN4Unit12getCurrentTpEv
@@ -54,7 +54,7 @@
 .public _ZN4Unit14isStatusFlag10Ev
 .public _ZN4Unit15isStatusFlag100Ev
 .public _ZN8CUnitMan13findEmptySlotEv
-.public _ZN11CLogicThink13addRosterUnitEtsiih
+.public _ZN11CLogicThink9spawnUnitEtiiih
 .public _ZN4Unit8fullHealEv
 .public _Z14GetUserTeamIdxv
 .public gActiveUnitMan
@@ -84,14 +84,14 @@
 .public FUN_02057020
 .public g2DAdventureLogic
 .public g2DGChar
-.public FUN_020554b0
+.public _ZN17C2DAdventureLogic13findUnitActorEii
 .public FUN_020552dc
 .public FUN_0205430c
 .public FUN_02055310
-.public FUN_02055938
-.public FUN_02055274
-.public FUN_02056a88
-.public FUN_02056e04
+.public _ZN17C2DAdventureLogic11detachActorEii
+.public _ZN17C2DAdventureLogic11removeActorEi
+.public _ZN8C2DGChar12findUnitCharEii
+.public _ZN8C2DGChar10removeCharEii
 .public _ZN11CLogicThink12isMiniBattleEv
 .public gSceneParams
 .public _ZN4Unit17removeStatusFlagsEt
@@ -127,7 +127,7 @@
 .public _Z21UnitSaveSetLuckAdjustP12st_unit_savea
 .public unk_020A1540
 .public _ZN4Unit9getItemIdEi
-.public _ZN11CLogicThink11getItemDataEt
+.public _ZN11CLogicThink11getItemDataEi
 .public FUN_ov16_020eef1c
 .public FUN_ov16_020eee80
 .public FUN_ov16_020ee468
@@ -179,7 +179,7 @@
 .public _ZN4Unit12isLockFlag80Ev
 .public unk_020A0EF8
 .public FUN_02073a1c
-.public FUN_02071c20
+.public AddMatchUnitFromSave
 .public _ZN8CUnitMan7getUnitEi
 .public unk_020A06BC
 .public _Z23UnitSaveRemoveLockFlagsP12st_unit_savet

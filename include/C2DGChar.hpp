@@ -11,6 +11,8 @@ public:
     /* 0x020567b0 */ virtual ~C2DGChar();
 
     /* 0x02056828 */ void reset(void);
+    int findUnitChar(int unitNo, int arg);
+    void removeChar(int charId, BOOL arg);
     void FUN_02057238(void);
     void FUN_02057250(void);
 

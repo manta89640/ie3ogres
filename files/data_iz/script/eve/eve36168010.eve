@@ -1,0 +1,12 @@
+function 1, 0x2000 {
+    if and(le(41700, G5), lt(G5, 50000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"きゃーっ！　イナズマジャパン！？\nこんなところで{見|み}られるなんて\nラッキー♪", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"どうして　あんな{鉄|てつ}のかたまりが\n{空|そら}を{飛|と}ぶのかしら…。\n{飛行機|ひこうき}って　{不思議|ふしぎ}よね。", "", "", "", "", ""
+        close_message
+    }
+}

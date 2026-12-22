@@ -32,12 +32,12 @@ static char *gBgmNameTable[] = {
 extern const u32 dummy[3] = {0, 0, 0};
 
 static archandle_t sArcKey;
-static int sUnkIdx;
+static int sCurrentEffectBank;
 
 BOOL AudioPlayer::loadSoundFile(s32 fileIdx, void **data, BOOL withHandle, int param3, filekey_t *keyOut)
 {
     if (!*data) {
-        if ((param3 == 2) && (sUnkIdx >= 1)) {
+        if ((param3 == 2) && (sCurrentEffectBank >= 1)) {
             gAllocator.setNextArena(258);
         } else {
             gAllocator.setNextArena(2);
@@ -71,7 +71,7 @@ AudioPlayer::~AudioPlayer()
         this->FUN_0202d08c(i);
     }
     for (int i = 0; i < 2; i++) {
-        this->FUN_0202cf00(i);
+        this->unloadSeBank(i);
     }
     this->stopStream(0, 0);
     this->FUN_0202d578(0);
@@ -159,9 +159,9 @@ void AudioPlayer::wakeUp(void)
 {
     DSE_SsdResume(0);
 
-    if (this->streamParam[0].unk26 & 0x4) {
+    if (this->streamParam[0].playbackFlags & 0x4) {
         DSE_SsdStopStream(this->streamParam[0].streamID, 0);
-        this->streamParam[0].unk26 &= 0xFFFB;
+        this->streamParam[0].playbackFlags &= 0xFFFB;
     }
 }
 
@@ -173,7 +173,7 @@ void AudioPlayer::quit(void)
 void AudioPlayer::FUN_0202b768(void)
 {
     this->FUN_0202c5e8();
-    this->FUN_0202d228();
+    this->updateBgmChannels();
     this->FUN_0202d7ec();
 
     for (int i = 0; i < 2; i++) {
@@ -183,9 +183,9 @@ void AudioPlayer::FUN_0202b768(void)
     }
 }
 
-BOOL AudioPlayer::FUN_0202b7b4(void)
+BOOL AudioPlayer::isBgmIdle(void)
 {
-    this->FUN_0202d228();
+    this->updateBgmChannels();
 
     for (int i = 0; i < 2; i++) {
         if (this->bgmChannel[i].flags & 0x11) {
@@ -196,7 +196,7 @@ BOOL AudioPlayer::FUN_0202b7b4(void)
     return TRUE;
 }
 
-BOOL AudioPlayer::FUN_0202b7f0(void)
+BOOL AudioPlayer::areSeBanksReady(void)
 {
     for (int i = 0; i < 2; i++) {
         if (this->effectSlots[i].active) {
@@ -260,7 +260,7 @@ BOOL AudioPlayer::FUN_0202b838(int param1, int param2, int param3)
         this->FUN_0202cdd4(1, "2D_002");
         if (prev == 5) {
             for (int i = 0; i < 2; i++) {
-                this->FUN_0202c364(i, 0, 0);
+                this->playPendingBgm(i, 0, 0);
                 this->resetBgmSlot(&this->bgmPending[i]);
             }
         }
@@ -311,26 +311,26 @@ void AudioPlayer::FUN_0202bad8(void)
     case 3:
         break;
     case 4:
-        this->FUN_0202cf00(2);
+        this->unloadSeBank(2);
         break;
     case 5:
-        this->FUN_0202cf00(2);
+        this->unloadSeBank(2);
         break;
     case 7:
-        this->FUN_0202cf00(1);
+        this->unloadSeBank(1);
         break;
     case 6:
-        this->FUN_0202cf00(1);
-        this->FUN_0202cf00(2);
+        this->unloadSeBank(1);
+        this->unloadSeBank(2);
         break;
     case 8:
         break;
     case 9:
-        this->FUN_0202cf00(1);
+        this->unloadSeBank(1);
         break;
     case 10:
-        this->FUN_0202cf00(1);
-        this->FUN_0202cf00(2);
+        this->unloadSeBank(1);
+        this->unloadSeBank(2);
         break;
     case 11:
         break;
@@ -377,7 +377,7 @@ void AudioPlayer::updateBgmVolume(u16 gain)
             DSE_SsdSetSequenceParam(this->fileSlots[this->bgmChannel[i].active].sequence, &this->playParam);
         }
     }
-    if (this->streamParam[0].unk26 & 2) {
+    if (this->streamParam[0].playbackFlags & 2) {
         DSE_SsdSetStreamParam(this->streamParam[0].streamID, &this->playParam);
     }
 }
@@ -485,29 +485,29 @@ void AudioPlayer::requestBgmByName(int param1, char *param2, s32 param3)
         if (this->bgmCurrent[param1].trackType != 1) {
             this->setBgmSlotIdx(param1, this->bgmPrev[param1].idx);
         } else if ((this->bgmChannel[param1].bgmIdx != this->bgmPrev[param1].idx) && (param3 != 0)) {
-            this->FUN_0202c44c(param1, param3);
+            this->stopBgm(param1, param3);
             this->setBgmSlotIdx(param1, this->bgmPrev[param1].idx);
         }
     }
 }
 
-void AudioPlayer::FUN_0202bfb8(int param1, char *param2, s32 param3)
+void AudioPlayer::setPendingBgm(int channel, char *name, s32 fade)
 {
-    int v0 = 1;
-    char *extension = strrchr(param2, '.');
+    int trackType = 1;
+    char *extension = strrchr(name, '.');
     if ((extension) && ((STD_CompareString(extension, ".SAD") == 0) || (STD_CompareString(extension, ".sad") == 0))) {
-        v0 = 2;
+        trackType = 2;
     }
 
-    this->bgmPending[param1].trackType = v0;
+    this->bgmPending[channel].trackType = trackType;
 
-    this->setBgmSlotName(&this->bgmPending[param1], param2);
-    if (v0 == 1) {
-        if (this->bgmCurrent[param1].trackType != 1) {
-            this->setBgmSlotIdx(param1, this->bgmPending[param1].idx);
-        } else if ((this->bgmChannel[param1].bgmIdx != this->bgmPending[param1].idx) && (param3 != 0)) {
-            this->FUN_0202c44c(param1, param3);
-            this->setBgmSlotIdx(param1, this->bgmPending[param1].idx);
+    this->setBgmSlotName(&this->bgmPending[channel], name);
+    if (trackType == 1) {
+        if (this->bgmCurrent[channel].trackType != 1) {
+            this->setBgmSlotIdx(channel, this->bgmPending[channel].idx);
+        } else if ((this->bgmChannel[channel].bgmIdx != this->bgmPending[channel].idx) && (fade != 0)) {
+            this->stopBgm(channel, fade);
+            this->setBgmSlotIdx(channel, this->bgmPending[channel].idx);
         }
     }
 }
@@ -594,27 +594,27 @@ void AudioPlayer::requestBgmName(int param1, char *param2, s32 param3, s32 param
     this->setBgmSlotName(&this->bgmNext[param1], param2);
 }
 
-void AudioPlayer::FUN_0202c314(int param1, s32 param2, s32 param3)
+void AudioPlayer::playPrevBgm(int channel, s32 fade, s32 nextFade)
 {
-    if (this->bgmPrev[param1].trackType == 1) {
-        this->requestBgmIdx(param1, this->bgmPrev[param1].idx, param2, param3);
+    if (this->bgmPrev[channel].trackType == 1) {
+        this->requestBgmIdx(channel, this->bgmPrev[channel].idx, fade, nextFade);
     } else {
-        this->requestBgmName(param1, this->bgmPrev[param1].name, param2, param3);
+        this->requestBgmName(channel, this->bgmPrev[channel].name, fade, nextFade);
     }
 }
 
-void AudioPlayer::FUN_0202c364(int param1, s32 param2, s32 param3)
+void AudioPlayer::playPendingBgm(int channel, s32 fade, s32 nextFade)
 {
-    if (this->bgmPending[param1].trackType == 1) {
-        this->requestBgmIdx(param1, this->bgmPending[param1].idx, param2, param3);
+    if (this->bgmPending[channel].trackType == 1) {
+        this->requestBgmIdx(channel, this->bgmPending[channel].idx, fade, nextFade);
     } else {
-        this->requestBgmName(param1, this->bgmPending[param1].name, param2, param3);
+        this->requestBgmName(channel, this->bgmPending[channel].name, fade, nextFade);
     }
 }
 
 void AudioPlayer::FUN_0202c3b4(int param1, s32 param2)
 {
-    this->FUN_0202c314(param1, 0, param2);
+    this->playPrevBgm(param1, 0, param2);
 }
 
 void AudioPlayer::FUN_0202c3c8(int param1, int param2, s32 param3)
@@ -635,17 +635,17 @@ void AudioPlayer::playBgmByName(int param1, char *param2, s32 param3)
     this->requestBgmName(param1, filename, 0, param3);
 }
 
-void AudioPlayer::FUN_0202c44c(int param1, s32 param2)
+void AudioPlayer::stopBgm(int channel, s32 fade)
 {
-    this->bgmCurrent[param1].fade = param2;
-    this->bgmNext[param1].trackType = -1;
-    this->bgmNext[param1].fade = 0;
+    this->bgmCurrent[channel].fade = fade;
+    this->bgmNext[channel].trackType = -1;
+    this->bgmNext[channel].fade = 0;
 }
 
 void AudioPlayer::stopAllBgm(s32 param1)
 {
     for (int i = 0; i < 2; i++) {
-        this->FUN_0202c44c(i, param1);
+        this->stopBgm(i, param1);
     }
 }
 
@@ -654,44 +654,44 @@ void AudioPlayer::FUN_0202c4a0(s32 param1)
     this->stopAllBgm(param1);
 }
 
-void AudioPlayer::FUN_0202c4ac(int param1, s32 param2)
+void AudioPlayer::resumeSavedBgm(int channel, s32 fade)
 {
 #ifndef VSCODE_INTELLISENSE
-    this->bgmNext[param1].name = this->bgmSaved[param1].name;
+    this->bgmNext[channel].name = this->bgmSaved[channel].name;
 #endif
-    this->bgmNext[param1].idx = this->bgmSaved[param1].idx;
-    this->bgmNext[param1].trackType = this->bgmSaved[param1].trackType;
-    this->bgmNext[param1].resume = this->bgmSaved[param1].resume;
-    this->bgmNext[param1].fade = this->bgmSaved[param1].fade;
-    this->bgmNext[param1].resume = 1;
-    this->bgmNext[param1].fade = param2;
+    this->bgmNext[channel].idx = this->bgmSaved[channel].idx;
+    this->bgmNext[channel].trackType = this->bgmSaved[channel].trackType;
+    this->bgmNext[channel].resume = this->bgmSaved[channel].resume;
+    this->bgmNext[channel].fade = this->bgmSaved[channel].fade;
+    this->bgmNext[channel].resume = 1;
+    this->bgmNext[channel].fade = fade;
 
-    this->resetBgmSlot(&this->bgmSaved[param1]);
+    this->resetBgmSlot(&this->bgmSaved[channel]);
 }
 
 void AudioPlayer::FUN_0202c530(s32 param1)
 {
     for (int i = 0; i < 2; i++) {
-        this->FUN_0202c4ac(i, param1);
+        this->resumeSavedBgm(i, param1);
     }
 }
 
-BOOL AudioPlayer::FUN_0202c560(int param1)
+BOOL AudioPlayer::isCurrentTrackPlaying(int channel)
 {
-    switch (this->bgmCurrent[param1].trackType) {
+    switch (this->bgmCurrent[channel].trackType) {
     case 1:
-        return this->FUN_0202d184(param1);
+        return this->isSequencePlaying(channel);
     case 2:
-        return this->FUN_0202d6c4(0);
+        return this->isStreamPlaying(0);
     default:
         return FALSE;
     }
 }
 
-BOOL AudioPlayer::FUN_0202c5a4(int param1)
+BOOL AudioPlayer::isPrevBgmCurrent(int channel)
 {
-    if (STD_CompareString(this->bgmCurrent[param1].name, this->bgmPrev[param1].name) == 0) {
-        return this->FUN_0202c560(param1);
+    if (STD_CompareString(this->bgmCurrent[channel].name, this->bgmPrev[channel].name) == 0) {
+        return this->isCurrentTrackPlaying(channel);
     }
 
     return FALSE;
@@ -732,13 +732,13 @@ void AudioPlayer::FUN_0202c5e8(void)
                 continue;
             }
         } else if (this->bgmCurrent[i].trackType == 2) {
-            if (this->streamParam[0].unk26 & 2) {
+            if (this->streamParam[0].playbackFlags & 2) {
                 if (this->bgmCurrent[i].fade >= 0) {
                     this->stopStream(0, this->bgmCurrent[i].fade);
                 }
                 continue;
             }
-            if (this->streamParam[0].unk26 & 4) {
+            if (this->streamParam[0].playbackFlags & 4) {
                 continue;
             }
         }
@@ -971,7 +971,7 @@ BOOL AudioPlayer::FUN_0202cd48(int param1, int param2)
         param1 = 1;
     }
 
-    sUnkIdx = param1;
+    sCurrentEffectBank = param1;
 
     if (param2 != this->fileSlots[this->effectSlots[param1].slotIdx].fileIdx) {
         if (this->effectSlots[param1].active) {
@@ -998,48 +998,48 @@ BOOL AudioPlayer::FUN_0202cdd4(int param1, const char *param2)
     return this->FUN_0202cd48(param1, FileSystem::FindFileIdx(sArcKey, filename));
 }
 
-BOOL AudioPlayer::FUN_0202ce24(int param1, int param2)
+BOOL AudioPlayer::loadSeBankByIndex(int bank, int fileIndex)
 {
-    if (param1 >= 2) {
-        param1 = 1;
+    if (bank >= 2) {
+        bank = 1;
     }
 
-    sUnkIdx = param1;
+    sCurrentEffectBank = bank;
 
-    if (param2 != this->fileSlots[this->effectSlots[param1].slotIdx].fileIdx) {
-        if (this->effectSlots[param1].active) {
-            this->unloadFileSlot(this->effectSlots[param1].slotIdx);
+    if (fileIndex != this->fileSlots[this->effectSlots[bank].slotIdx].fileIdx) {
+        if (this->effectSlots[bank].active) {
+            this->unloadFileSlot(this->effectSlots[bank].slotIdx);
         }
 
-        this->effectSlots[param1].slotIdx = this->loadBgmFile(2, param2);
-        if (this->effectSlots[param1].slotIdx < 0) {
+        this->effectSlots[bank].slotIdx = this->loadBgmFile(2, fileIndex);
+        if (this->effectSlots[bank].slotIdx < 0) {
             return FALSE;
         }
     }
 
-    this->effectSlots[param1].active = 1;
+    this->effectSlots[bank].active = 1;
 
     return TRUE;
 }
 
-BOOL AudioPlayer::FUN_0202ceb0(int param1, const char *param2)
+BOOL AudioPlayer::loadSeBank(int bank, const char *name)
 {
     char filename[128];
 
-    STD_TSPrintf(filename, "%s.SEW", param2);
+    STD_TSPrintf(filename, "%s.SEW", name);
 
-    return this->FUN_0202ce24(param1, FileSystem::FindFileIdx(sArcKey, filename));
+    return this->loadSeBankByIndex(bank, FileSystem::FindFileIdx(sArcKey, filename));
 }
 
-void AudioPlayer::FUN_0202cf00(int param1)
+void AudioPlayer::unloadSeBank(int bank)
 {
-    if (param1 >= 2) {
-        param1 = 1;
+    if (bank >= 2) {
+        bank = 1;
     }
 
-    if (this->effectSlots[param1].active) {
-        this->unloadFileSlot(this->effectSlots[param1].slotIdx);
-        this->effectSlots[param1].active = 0;
+    if (this->effectSlots[bank].active) {
+        this->unloadFileSlot(this->effectSlots[bank].slotIdx);
+        this->effectSlots[bank].active = 0;
     }
 }
 
@@ -1086,13 +1086,13 @@ void AudioPlayer::setBgmSlotIdx(int param1, int param2)
     }
 }
 
-BOOL AudioPlayer::FUN_0202d060(int param1)
+BOOL AudioPlayer::isBgmPlaying(int channel)
 {
-    if (this->bgmChannel[param1].flags & 0x10) {
+    if (this->bgmChannel[channel].flags & 0x10) {
         return FALSE;
     }
 
-    if (this->bgmChannel[param1].stateFlags & 0x1) {
+    if (this->bgmChannel[channel].stateFlags & 0x1) {
         return TRUE;
     }
 
@@ -1129,18 +1129,18 @@ void AudioPlayer::resumeBgmSeq(int param1, s32 param2)
     this->bgmChannel[param1].fadeTime = param2;
 }
 
-BOOL AudioPlayer::FUN_0202d184(int param1)
+BOOL AudioPlayer::isSequencePlaying(int channel)
 {
-    if (this->bgmChannel[param1].stateFlags & 0x4) {
+    if (this->bgmChannel[channel].stateFlags & 0x4) {
         return FALSE;
     }
 
-    if ((this->bgmChannel[param1].stateFlags & 0x2) &&
-        (DSE_SsdIsPlaySequence(this->fileSlots[this->bgmChannel[param1].active].sequence) > 0)) {
+    if ((this->bgmChannel[channel].stateFlags & 0x2) &&
+        (DSE_SsdIsPlaySequence(this->fileSlots[this->bgmChannel[channel].active].sequence) > 0)) {
         return TRUE;
     }
 
-    this->bgmChannel[param1].stateFlags &= 0xFFFD;
+    this->bgmChannel[channel].stateFlags &= 0xFFFD;
 
     return FALSE;
 }
@@ -1152,7 +1152,7 @@ void AudioPlayer::fadeOutBgm(int param1, s32 param2)
     this->bgmChannel[param1].fadeTime = param2;
 }
 
-void AudioPlayer::FUN_0202d228(void)
+void AudioPlayer::updateBgmChannels(void)
 {
     s32 id;
 
@@ -1245,20 +1245,20 @@ BOOL AudioPlayer::openStream(int param1, const char *filename, s8 param3)
     STD_CopyString(this->streamParam[param1].name, filename);
 
     this->streamParam[param1].unk21 = param3;
-    this->streamParam[param1].unk24 |= 0x1;
+    this->streamParam[param1].requestFlags |= 0x1;
 
     return TRUE;
 }
 
 void AudioPlayer::FUN_0202d578(int param1)
 {
-    this->streamParam[param1].unk24 |= 0xC;
+    this->streamParam[param1].requestFlags |= 0xC;
 }
 
 void AudioPlayer::playStream(int param1, const char *filename)
 {
     if ((!filename) || (this->openStream(param1, filename, 0))) {
-        this->streamParam[param1].unk24 |= 0x2;
+        this->streamParam[param1].requestFlags |= 0x2;
     }
 }
 
@@ -1279,24 +1279,24 @@ BOOL AudioPlayer::FUN_0202d5d4(int param1, int param2)
         DSE_SsdSetStreamPlayPositionByTime(this->streamParam[param1].streamID, 0);
     }
 
-    this->streamParam[param1].unk24 |= 0x82;
+    this->streamParam[param1].requestFlags |= 0x82;
 
     return TRUE;
 }
 
-BOOL AudioPlayer::FUN_0202d6c4(int param1)
+BOOL AudioPlayer::isStreamPlaying(int stream)
 {
-    if (this->streamParam[param1].unk24 & 0x4) {
+    if (this->streamParam[stream].requestFlags & 0x4) {
         return FALSE;
     }
 
-    if (this->streamParam[param1].unk26 & 0x2) {
-        if (DSE_SsdIsPlayStream(this->streamParam[param1].streamID) > 0) {
+    if (this->streamParam[stream].playbackFlags & 0x2) {
+        if (DSE_SsdIsPlayStream(this->streamParam[stream].streamID) > 0) {
             return TRUE;
         }
     }
 
-    this->streamParam[param1].unk26 &= 0xFFFD;
+    this->streamParam[stream].playbackFlags &= 0xFFFD;
 
     return FALSE;
 }
@@ -1305,7 +1305,7 @@ BOOL AudioPlayer::FUN_0202d724(const char *name)
 {
     for (int i = 0; i < 1; i++) {
         if (STD_CompareString(this->streamParam[i].name, name) == 0) {
-            return this->FUN_0202d6c4(i);
+            return this->isStreamPlaying(i);
         }
     }
 
@@ -1315,7 +1315,7 @@ BOOL AudioPlayer::FUN_0202d724(const char *name)
 void AudioPlayer::stopStream(int param1, s32 param2)
 {
     this->streamParam[param1].unk2C = param2;
-    this->streamParam[param1].unk24 |= 0x4;
+    this->streamParam[param1].requestFlags |= 0x4;
 }
 
 void AudioPlayer::FUN_0202d798(const char *name, s32 param2)
@@ -1335,58 +1335,58 @@ void AudioPlayer::FUN_0202d7ec(void)
     for (int i = 0; i < 1; i++) {
         id = this->streamParam[i].streamID;
 
-        if (this->streamParam[i].unk20) {
-            this->streamParam[i].unk20 -= gDeltaTime;
+        if (this->streamParam[i].playDelay) {
+            this->streamParam[i].playDelay -= gDeltaTime;
 
-            if (this->streamParam[i].unk20 < 0) {
-                this->streamParam[i].unk20 = 0;
+            if (this->streamParam[i].playDelay < 0) {
+                this->streamParam[i].playDelay = 0;
             }
         }
 
-        if (this->streamParam[i].unk24 & 0x4) {
-            this->streamParam[i].unk24 &= 0xFFFB;
+        if (this->streamParam[i].requestFlags & 0x4) {
+            this->streamParam[i].requestFlags &= 0xFFFB;
 
             if (DSE_SsdIsPlayStream(id) > 0) {
                 DSE_SsdStopStream(id, this->streamParam[i].unk2C);
             }
 
-            this->streamParam[i].unk26 |= 0x4;
-            this->streamParam[i].unk26 &= 0xFFFD;
+            this->streamParam[i].playbackFlags |= 0x4;
+            this->streamParam[i].playbackFlags &= 0xFFFD;
             this->streamParam[i].unk2C = 0;
         }
 
-        if (this->streamParam[i].unk26 & 0x4) {
+        if (this->streamParam[i].playbackFlags & 0x4) {
             if (DSE_SsdIsPlayStream(id) > 0) {
                 return;
             }
 
-            this->streamParam[i].unk26 &= 0xFFFB;
-            this->streamParam[i].unk20 = 0;
+            this->streamParam[i].playbackFlags &= 0xFFFB;
+            this->streamParam[i].playDelay = 0;
         }
 
-        if ((this->streamParam[i].unk24 & 0x8) && ((this->streamParam[i].unk26 & 0x4) == FALSE)) {
-            if (this->streamParam[i].unk26 & 0x1) {
+        if ((this->streamParam[i].requestFlags & 0x8) && ((this->streamParam[i].playbackFlags & 0x4) == FALSE)) {
+            if (this->streamParam[i].playbackFlags & 0x1) {
                 DSE_SsdCloseStream(id);
-                this->streamParam[i].unk26 |= 0x8;
+                this->streamParam[i].playbackFlags |= 0x8;
             }
 
-            this->streamParam[i].unk26 &= 0xFFDE;
-            this->streamParam[i].unk24 &= 0xFFF7;
+            this->streamParam[i].playbackFlags &= 0xFFDE;
+            this->streamParam[i].requestFlags &= 0xFFF7;
         }
 
-        if (this->streamParam[i].unk26 & 0x8) {
+        if (this->streamParam[i].playbackFlags & 0x8) {
             if (DSE_SsdIsOpenStream(id) > 0) {
                 return;
             }
 
-            this->streamParam[i].unk26 &= 0xFFF7;
-            this->streamParam[i].unk20 = 0;
+            this->streamParam[i].playbackFlags &= 0xFFF7;
+            this->streamParam[i].playDelay = 0;
         }
 
-        if (this->streamParam[i].unk24 & 0x1) {
-            this->streamParam[i].unk24 &= 0xFFFE;
+        if (this->streamParam[i].requestFlags & 0x1) {
+            this->streamParam[i].requestFlags &= 0xFFFE;
 
-            if ((this->streamParam[i].unk26 & 0x1) == FALSE) {
+            if ((this->streamParam[i].playbackFlags & 0x1) == FALSE) {
                 char path[64];
                 STD_CopyString(path, "/data_iz/sound/");
                 STD_ConcatenateString(path, this->streamParam[i].name);
@@ -1404,35 +1404,35 @@ void AudioPlayer::FUN_0202d7ec(void)
                 id = this->streamParam[i].streamID;
             }
 
-            this->streamParam[i].unk26 |= 0x1;
+            this->streamParam[i].playbackFlags |= 0x1;
         }
 
-        if ((this->streamParam[i].unk24 & 0x2) && (this->streamParam[i].unk20 == 0)) {
-            if (this->streamParam[i].unk26 & 0x1) {
+        if ((this->streamParam[i].requestFlags & 0x2) && (this->streamParam[i].playDelay == 0)) {
+            if (this->streamParam[i].playbackFlags & 0x1) {
                 if (DSE_SsdIsOpenStream(id) <= 0) {
                     return;
                 }
 
-                if ((this->streamParam[i].unk26 & 0x20) == FALSE) {
-                    this->streamParam[i].unk26 |= 0x20;
+                if ((this->streamParam[i].playbackFlags & 0x20) == FALSE) {
+                    this->streamParam[i].playbackFlags |= 0x20;
                     return;
                 }
 
-                if (!this->FUN_0202d6c4(i)) {
+                if (!this->isStreamPlaying(i)) {
                     int v0 = ((this->bgmVolume * this->bgmGain * this->unk258) >> 7) / 1000;
                     this->setPlayParamVolume(v0, this->streamParam[i].unk2C);
-                    if ((this->streamParam[i].unk24 & 0x80) == FALSE) {
+                    if ((this->streamParam[i].requestFlags & 0x80) == FALSE) {
                         DSE_SsdPlayStream(id, &this->playParam, TRUE);
                     } else {
                         DSE_SsdPlayStream(id, &this->playParam, FALSE);
                     }
                 }
-                this->streamParam[i].unk26 |= 2;
+                this->streamParam[i].playbackFlags |= 2;
             }
-            this->streamParam[i].unk24 &= 0xFF7D;
+            this->streamParam[i].requestFlags &= 0xFF7D;
         }
 
-        if (this->streamParam[i].unk26 & 0x2) {
+        if (this->streamParam[i].playbackFlags & 0x2) {
             if (DSE_SsdIsPlayStream(id) == 0) {
                 this->FUN_0202d578(i);
             }
@@ -1442,7 +1442,7 @@ void AudioPlayer::FUN_0202d7ec(void)
 
 void AudioPlayer::sleep(u32 msec)
 {
-    if ((this->streamParam[0].unk24 | this->streamParam[0].unk26) & 0x3) {
+    if ((this->streamParam[0].requestFlags | this->streamParam[0].playbackFlags) & 0x3) {
         if (DSE_SsdIsPlayStream(this->streamParam[0].streamID) != 0) {
             OS_Sleep(msec);
         }
@@ -1451,12 +1451,12 @@ void AudioPlayer::sleep(u32 msec)
 
 u32 AudioPlayer::FUN_0202dbd0(int param1)
 {
-    u32 v0 = (this->streamParam[param1].unk26 | (this->streamParam[param1].unk24 << 0x10));
+    u32 v0 = (this->streamParam[param1].playbackFlags | (this->streamParam[param1].requestFlags << 0x10));
 
-    if (this->streamParam[param1].unk24 & 0xC) {
+    if (this->streamParam[param1].requestFlags & 0xC) {
         v0 = 0;
     }
-    if (this->streamParam[param1].unk26 & 0xC) {
+    if (this->streamParam[param1].playbackFlags & 0xC) {
         v0 = 0;
     }
 

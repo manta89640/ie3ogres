@@ -20,7 +20,7 @@ function 1, 4097 {
     fade_in 1 &
     switch 1 {
         case 2, 1
-        set &L1, sub(op_4005("goal00_c0"), 10)
+        set &L1, sub(camera_sequence_frames("goal00_c0"), 10)
         timeline 0 {
             at_frame 0 {
                 op_3043 16, "goal00" &

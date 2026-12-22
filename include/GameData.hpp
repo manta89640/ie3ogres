@@ -67,7 +67,7 @@ public:
     u8 isBonusDrop;
     u8 unk8E;
     u8 matchPhase;
-    u8 unk90;
+    u8 matchEndRule;
     u8 unk91;
     union {
         struct {

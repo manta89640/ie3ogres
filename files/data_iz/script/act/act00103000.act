@@ -43,7 +43,7 @@ function 1, 4097 {
         setup_end &
         switch L2 {
             case 3, 0
-            set &L3, sub(op_4005("04_cm"), 10)
+            set &L3, sub(camera_sequence_frames("04_cm"), 10)
             fade_in 1 &
             play_se 2, 1 &
             timeline 0 {
@@ -105,7 +105,7 @@ function 1, 4097 {
             }
             break 3
             case 3, 1
-            set &L3, sub(op_4005("03_cm_1"), 10)
+            set &L3, sub(camera_sequence_frames("03_cm_1"), 10)
             fade_in 1 &
             play_se 2, 2 &
             timeline 0 {
@@ -207,7 +207,7 @@ function 1, 4097 {
         setup_end &
         switch L2 {
             case 3, 0
-            set &L3, sub(op_4005("04_cm"), 10)
+            set &L3, sub(camera_sequence_frames("04_cm"), 10)
             fade_in 1 &
             play_se 2, 340 &
             timeline 0 {
@@ -264,7 +264,7 @@ function 1, 4097 {
             }
             break 3
             case 3, 1
-            set &L3, sub(op_4005("03_cm_1"), 10)
+            set &L3, sub(camera_sequence_frames("03_cm_1"), 10)
             fade_in 1 &
             play_se 2, 341 &
             timeline 0 {

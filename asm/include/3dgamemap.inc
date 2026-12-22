@@ -66,7 +66,7 @@
 .public FUN_ov16_020fa230
 .public FUN_ov16_020fa2bc
 .public NNS_G3dGlbFlushP
-.public unk_0208F6F0
+.public gWorldScale
 .public STD_TSPrintf
 .public _ZN10FileSystem19OpenArchiveDeferredEPvPKc
 .public _ZN10FileSystem17OpenArchiveDirectEPvPKc

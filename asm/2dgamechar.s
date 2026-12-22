@@ -676,8 +676,8 @@ _02056A80: .word g3DSpriteCtrl
 _02056A84: .word gAllocator
 	arm_func_end FUN_020569c0
 
-	arm_func_start FUN_02056a88
-FUN_02056a88: ; 0x02056A88
+	arm_func_start _ZN8C2DGChar12findUnitCharEii
+_ZN8C2DGChar12findUnitCharEii: ; 0x02056A88
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r3, [r7, #0x94]
@@ -706,7 +706,7 @@ _02056AC0:
 _02056AE8:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_02056a88
+	arm_func_end _ZN8C2DGChar12findUnitCharEii
 
 	arm_func_start FUN_02056af0
 FUN_02056af0: ; 0x02056AF0
@@ -748,16 +748,16 @@ FUN_02056b24: ; 0x02056B24
 	mov r1, r10
 	mov r2, r6
 	beq _02056B80
-	bl FUN_02056a88
+	bl _ZN8C2DGChar12findUnitCharEii
 	b _02056BAC
 _02056B80:
-	bl FUN_02056a88
+	bl _ZN8C2DGChar12findUnitCharEii
 	movs r4, r0
 	bne _02056BAC
 	mov r0, r5
 	mov r1, r8
 	mov r2, r8
-	bl FUN_02056a88
+	bl _ZN8C2DGChar12findUnitCharEii
 	movs r4, r0
 	addeq sp, sp, #0x70
 	moveq r0, r8
@@ -772,7 +772,7 @@ _02056BAC:
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r10
 	mov r1, r8
-	bl _Z18FindActiveUnitByNoti
+	bl _Z18FindActiveUnitByNoii
 	movs r7, r0
 	beq _02056C14
 	ldr r0, _02056DFC ; =gLogicThink
@@ -920,8 +920,8 @@ _02056DFC: .word gLogicThink
 _02056E00: .word g3DSpriteCtrl
 	arm_func_end FUN_02056b24
 
-	arm_func_start FUN_02056e04
-FUN_02056e04: ; 0x02056E04
+	arm_func_start _ZN8C2DGChar10removeCharEii
+_ZN8C2DGChar10removeCharEii: ; 0x02056E04
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r4, r2
@@ -963,7 +963,7 @@ _02056E7C:
 	bl MIi_CpuClearFast
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02056E90: .word g3DSpriteCtrl
-	arm_func_end FUN_02056e04
+	arm_func_end _ZN8C2DGChar10removeCharEii
 
 	arm_func_start FUN_02056e94
 FUN_02056e94: ; 0x02056E94
@@ -978,7 +978,7 @@ _02056EB0:
 	mov r0, r6
 	mov r1, r4
 	mov r2, r5
-	bl FUN_02056e04
+	bl _ZN8C2DGChar10removeCharEii
 	ldr r0, [r6, #0x98]
 	add r4, r4, #1
 	cmp r4, r0
@@ -1706,7 +1706,7 @@ _02057844:
 	ldr r4, _02057B80 ; =g2DAdventureLogic
 	ldrb r2, [r7, #8]
 	ldr r0, [r4]
-	bl FUN_020554b0
+	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	mov r1, r0
 	ldr r0, [r4]
 	bl FUN_020552cc

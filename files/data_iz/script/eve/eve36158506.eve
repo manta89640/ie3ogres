@@ -1,0 +1,153 @@
+function 1, 0x2000 {
+    if and(le(10900, G5), lt(G5, 20000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"{合宿所|がっしゅくじょ}なら　{左|ひだり}にあるわよ。\n１{年生|ねんせい}の{校舎|こうしゃ}を　まるっと{使|つか}えるなんて\nぜーたくねえ。", "", "", "", "", ""
+        close_message
+    }
+    else 1
+    if and(le(20600, G5), lt(G5, 20800)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"あの{金|きん}パツの{人|ひと}…　ハンサム。\nぽっ。", "", ""
+        close_message
+    }
+    else 1
+    if and(le(21800, G5), lt(G5, 30000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ついにイナズマジャパンの\n{初|はじ}めての{試合|しあい}ね！\nわたしも{応援|おうえん}するわ　がんばって！", "", "", ""
+        close_message
+    }
+    else 1
+    if and(le(30000, G5), lt(G5, 31100)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"このあいだのオーストラリア{戦|せん}\nかっこよかったわ！\nわたし　ファンになっちゃった♪", ""
+        show_message @"…え？　{円堂|えんどう}くんたちじゃないわ。\nニースのファンよ。\n{負|ま}けてもさわやかなのっていいわよね！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(31100, G5), lt(G5, 40000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"デザートライオンだなんて\nちょっと　おいしそうな\n{名前|なまえ}よね！", ""
+        show_message @"…えっ　そっちの\nデザートじゃないって？"
+        close_message
+    }
+    else 1
+    if and(le(40000, G5), lt(G5, 41200)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"ふー　この{雷|らい}{門中|もんちゅう}にいると\nびっくりすることが{多|おお}くって\n{心臓|しんぞう}に{悪|わる}いわあ…。", "", "", "", "", ""
+        close_message
+    }
+    else 1
+    if and(le(41200, G5), lt(G5, 41400)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"{円堂|えんどう}くん　かわいそうに…。", ""
+        show_message @"ううん　なんでもないの。\nあんな{特訓|とっくん}させられて\nあなたも{大変|たいへん}ねえ。", "", ""
+        close_message
+    }
+    else 1
+    if and(le(41400, G5), lt(G5, 41700)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nわたしも{応援|おうえん}に{行|い}くわ！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(60000, G5), lt(G5, 60600)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"このあいだの{試合|しあい}　{観|み}たわよ。\n{円堂|えんどう}くんたち　{強|つよ}くなったのねえ。\nしみじみ…。", "", "", "", ""
+        close_message
+    }
+    else 1
+    if and(le(70000, G5), lt(G5, 70400)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nまだまだ　これからよ！"
+        close_message
+    }
+    else 1
+    if and(le(70400, G5), lt(G5, 70800)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nまだまだ　これからよ！"
+        close_message
+    }
+    else 1
+    if and(le(71300, G5), lt(G5, 71400)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(71400, G5), lt(G5, 80000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(80000, G5), lt(G5, 81150)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(81150, G5), lt(G5, 90000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(90000, G5), lt(G5, 90500)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(90500, G5), lt(G5, 91700)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(91700, G5), lt(G5, 100000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(100000, G5), lt(G5, 100900)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(100900, G5), lt(G5, 101500)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(101500, G5), lt(G5, 110000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), lt(G5, 110600)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1
+    if and(le(110000, G5), lt(G5, 200000)) {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"フレー　フレー！\nイナズマジャパン！！\nこの{調子|ちょうし}で{優勝|ゆうしょう}をねらいましょう！", "", ""
+        close_message
+    }
+    else 1 {
+        open_unit_message 1, op_4015(), 0, 1
+        show_message @"あっ　こんにちは！\n{今日|きょう}も　はりきってるわねえ。", ""
+        close_message
+    }
+}

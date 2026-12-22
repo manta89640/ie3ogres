@@ -1891,8 +1891,8 @@ _020F25F8:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	arm_func_end FUN_ov16_020f24e8
 
-	arm_func_start FUN_ov16_020f2604
-FUN_ov16_020f2604: ; 0x020F2604
+	arm_func_start _Z19ResetSystemWithFadeii
+_Z19ResetSystemWithFadeii: ; 0x020F2604
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r11, r0
 	mov r7, #0x10
@@ -1959,7 +1959,7 @@ _020F26F0: .word gAudioPlayer
 _020F26F4: .word 0x00008003
 _020F26F8: .word gWirelessUtil
 _020F26FC: .word 0x04000208
-	arm_func_end FUN_ov16_020f2604
+	arm_func_end _Z19ResetSystemWithFadeii
 
 	arm_func_start _Z17GetMiniBattleRulev
 _Z17GetMiniBattleRulev: ; 0x020F2700

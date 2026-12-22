@@ -52,7 +52,7 @@
 .public OS_CreateThread
 .public OS_WakeupThreadDirect
 .public FUN_020455b8
-.public FUN_020444a0
+.public _ZN11CPlayLoader10saveRecordEPh
 .public _ZN11AudioPlayer18getSoundRecordDataEP16SSoundRecordData
 .public FUN_02072b54
 .public FUN_020560b4
@@ -60,7 +60,7 @@
 .public DC_FlushRange
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
-.public FUN_0204c420
+.public _ZN11CLogicThink20countActiveTeamUnitsEi
 .public _Z22StartShootSoundEffectAi
 .public MIi_CpuClear16
 .public FUN_020552cc
@@ -89,7 +89,7 @@
 .public unk_020A17C1
 .public OS_IsThreadTerminated
 .public FUN_0204576c
-.public FUN_020444dc
+.public _ZN11CPlayLoader10loadRecordEPh
 .public _ZN11AudioPlayer19loadSoundRecordDataEP16SSoundRecordData
 .public FUN_02072dcc
 .public FUN_02055d68

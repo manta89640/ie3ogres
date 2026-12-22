@@ -22,9 +22,9 @@
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public FUN_ov16_0210fc74
-.public _ZN14CSprButtonCtrl15setGraphicFlagsEP19SButtonGraphicParambbb
-.public _ZN14CSprButtonCtrl17setGraphicIndicesEP19SButtonGraphicParamiii
-.public _ZN14CSprButtonCtrl14activateButtonEt
+.public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
+.public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public FUN_ov16_0210f48c
@@ -43,7 +43,7 @@
 .public _ZN4Unit9getUnitIdEv
 .public FUN_0204fca0
 .public _ZN4Unit12getRawUnitIdEv
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public MI_CpuCopy8
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
 .public _Z19GetUnitPositionTypeP4Unit
@@ -95,10 +95,10 @@
 .public gRpgWorld
 .public gUtilLogic
 .public _Z22StartShootSoundEffectAi
-.public _ZN14CSprButtonCtrl10clearGroupEt
+.public _ZN14CSprButtonCtrl11removeGroupEt
 .public _ZN4Unit11getSaveDataEv
 .public sprintf
-.public FUN_ov16_0210fba4
+.public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public FUN_ov16_020edf8c
 .public _ZN9CRpgWorld15setScriptResultEii
 .public FUN_02073a04

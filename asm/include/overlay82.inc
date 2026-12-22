@@ -37,7 +37,7 @@
 .public FUN_ov1_020e5328
 .public unk_0209A508
 .public _ZN14CScreenManager14getCurSceneSubEv
-.public _Z18FindActiveUnitByNoti
+.public _Z18FindActiveUnitByNoii
 .public _Z16ClearCanvasTilesP7SCanvas
 .public DC_FlushRange
 .public gFont8
@@ -59,7 +59,7 @@
 .public gSpecialRuleCtxB
 .public unk_020A0EF8
 .public unk_020A108A
-.public _ZN11AudioPlayer12FUN_0202cf00Ei
+.public _ZN11AudioPlayer12unloadSeBankEi
 .public _ZN11AudioPlayer12FUN_0202cdd4EiPKc
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
