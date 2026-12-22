@@ -158,12 +158,15 @@ def ball_path(t):
     return lerp3(launch, GOAL, flight)
 
 
-def cut_samples(cuts):
+def cut_samples(cuts, double_rate=()):
     # Each clip owns its endpoint.
     samples, ranges = [], []
     for nn, start, end in cuts:
         first = len(samples)
-        samples.extend(range(start, end))
+        if nn in double_rate:
+            samples.extend(f * .5 for f in range(start * 2, end * 2))
+        else:
+            samples.extend(range(start, end))
         samples.append(end)
         ranges.append((nn, first, len(samples) - 1))
     return samples, ranges
@@ -763,32 +766,33 @@ def build_signal_track(body_nodes):
     point = k(T_POINT)
     contact = k(T_PASS)
     poses = [
-        (0, [9, -9, 2], [4, -6, 1], (58, 4, 38)),
-        (8, [16, -15, 6], [7, -15, 5], (47, 27, 58)),
-        (14, [9, -19, 4], [-3, -14, 1], (38, 24, 52)),
-        (point - 6, [6, -12, 1], [-6, -16, -3], (32, 18, 47)),
-        (point - 3, [12, 3, -1], [-1, -5, -4], (37, -6, 42)),
-        (point, [17, 11, -3], [4, 10, -4], (42, -37, 30)),
-        (contact, [19, 13, -2], [6, 13, -3], (43, -51, 22)),
-        (contact + 8, [18, 12, -2], [5, 11, -3], (44, -46, 24)),
-        (contact + 17, [11, 4, 0], [3, 1, 0], (55, -14, 33)),
+        (0, [10, -8, 2], [4, -6, 1], (57, 6, 38)),
+        (11, [11, -9, 3], [4, -7, 1], (54, 8, 40)),
+        (15, [16, -17, 5], [6, -14, 3], (41, 24, 56)),
+        (point - 5, [7, -16, 1], [-5, -15, -3], (33, 19, 45)),
+        (point - 3, [9, -9, 0], [-5, -14, -4], (33, 16, 45)),
+        (point - 1, [16, 9, -3], [2, 4, -5], (40, -24, 31)),
+        (point, [19, 14, -3], [6, 13, -4], (42, -46, 21)),
+        (point + 2, [20, 14, -3], [6, 14, -3], (42, -49, 20)),
+        (contact + 9, [19, 13, -3], [6, 13, -3], (43, -47, 21)),
+        (contact + 16, [10, 1, 0], [3, 0, 0], (57, -7, 32)),
         (k(T_CUT1), [7, -2, 0], [1, -2, 0], (63, 1, 24)),
     ]
     _apply_keys(joints, [(f / KF, {"waist": hips, "chest": chest, **_arm("L", *left)})
                          for f, hips, chest, left in poses])
     gesture = kit.pose_track([
-        (0, [-1.7, -5.5, 2.6]), (7, [-2.1, -2.1, 3.9]),
-        (13, [-2.1, 2.2, 3.25]), (point - 6, [-1.9, 4.2, 2.1]),
-        (point - 3, [-3.45, 4.6, 2.45]), (point - 1, [-5.25, 4.1, 3.45]),
-        (point, [-6.2, 3.4, 3.32]), (contact, [-6.35, 2.33, 3.88]),
-        (contact + 8, [-6.1, 1.45, 4.52]), (contact + 16, [-4.3, -2.4, 4.4]),
-        (k(T_CUT1), [-1.9, -5.9, 2.8]),
+        (0, [-1.7, -4.6, 3.5]), (11, [-1.9, -4.2, 3.6]), (15, [-2.4, -1, 4.2]),
+        (point - 5, [-2.2, 3.9, 2.15]), (point - 3, [-2.25, 4, 2.1]),
+        (point - 2, [-3.2, 4.45, 2.5]), (point - 1, [-5.1, 4.15, 3.1]),
+        (point, [-6.25, 3.65, 3.2]), (point + 2, [-6.3, 2.98, 3.54]),
+        (contact + 9, [-6.31, 2.87, 3.6]), (contact + 13, [-4.4, -2.5, 4.5]),
+        (contact + 18, [-2, -5.7, 3.1]), (k(T_CUT1), [-1.9, -5.9, 2.8]),
     ], FRAMES)
     weight = kit.pose_track([
-        (0, [.1, -1.1, 0]), (8, [.8, -2.25, -.5]), (17, [1, -1.4, -.8]),
-        (point - 5, [.85, -1.25, -.65]), (point, [-1, -2.25, 1.35]),
-        (contact, [-1.3, -2.6, 1.85]), (contact + 9, [-.8, -2, 1.2]),
-        (k(T_CUT1), [-.2, -1.2, .25]),
+        (0, [.1, -1.25, 0]), (11, [.2, -1.33, 0]), (15, [.85, -2.35, -.55]),
+        (19, [1, -1.45, -.8]), (point - 3, [.6, -1.4, -.5]), (point, [-1.1, -2.4, 1.55]),
+        (point + 2, [-1.28, -2.6, 1.84]), (contact + 9, [-1.17, -2.42, 1.7]),
+        (contact + 17, [-.32, -1.38, .3]), (k(T_CUT1), [-.2, -1.2, .25]),
     ], FRAMES)
     left = [rig["hip"] + scale, rig["ankle_h"], -scale]
     right = [-rig["hip"] - scale, rig["ankle_h"], 1.4 * scale]
@@ -799,7 +803,7 @@ def build_signal_track(body_nodes):
         raion_mod.solve_leg_ik(joints, "R", f, right, [-.16, .28, .94], foot_frame_root=IDENTITY)
         shoulder = kit.world_point(joints, ["arm1R", "chest", "waist", "root"], f)
         arm_ik(joints, "R", f, add3(shoulder, scale3(gesture[f], reach / 7.8)), [-.72, -1, -.55])
-        gaze = lerp3([-12, 13, PARTNER_Z + 16], [2, 16, PARTNER_Z + 24], smooth(span(f, 7, point - 4)))
+        gaze = lerp3([-12, 13, PARTNER_Z + 16], [2, 16, PARTNER_Z + 24], smooth(span(f, 12, point - 5)))
         joints["head"]["r"][f] = raion_mod.safe_look_at(joints, f, gaze, weight=.94)
 
     _animate_secondary(joints, body_nodes, lambda t: 54.0 * pulse(t, T_LION_DASH + 0.35, 0.18, 0.55))
@@ -957,7 +961,8 @@ class Track:
                 self.r[i] = list(self.r[ref])
 
 
-def _write_eff_pac(slot_num, model_name, parts_spec, textures, tracks, nframes=VFX_FRAMES, kf=VFX_KF, cuts=VFX_CUTS, speed=VFX_SPEED):
+def _write_eff_pac(slot_num, model_name, parts_spec, textures, tracks, nframes=VFX_FRAMES, kf=VFX_KF, cuts=VFX_CUTS, speed=VFX_SPEED,
+                   double_rate=(), samples=None):
     # Local coordinates keep the full animation rate while fitting DS fx16 tracks.
     for part in parts_spec:
         part["polygons"] = [[(scale3(pos, 1 / EFFECT_SCALE), uv, rgb) for pos, uv, rgb in polygon]
@@ -991,6 +996,7 @@ def _write_eff_pac(slot_num, model_name, parts_spec, textures, tracks, nframes=V
     })
 
     ta_mats = []
+    times = [f / kf for f in (samples if samples is not None else range(nframes))]
     for tr in ordered:
         if tr.scroll_u != 0.0 or tr.scroll_v != 0.0:
             mat = {
@@ -998,9 +1004,9 @@ def _write_eff_pac(slot_num, model_name, parts_spec, textures, tracks, nframes=V
                 "scaleS": {"last": nframes, "flags": 48, "const": 4096},
                 "scaleT": {"last": nframes, "flags": 48, "const": 4096},
                 "rotation": {"last": nframes, "flags": 32, "const": 0x10000000},
-                "transS": ({"last": nframes, "flags": 0, "data": [round((tr.scroll_u * (ef / kf)) * 4096) for ef in range(nframes)]}
+                "transS": ({"last": nframes, "flags": 0, "data": [round(tr.scroll_u * t * 4096) for t in times]}
                            if tr.scroll_u != 0.0 else {"last": nframes, "flags": 48, "const": 0}),
-                "transT": ({"last": nframes, "flags": 0, "data": [round((tr.scroll_v * (ef / kf)) * 4096) for ef in range(nframes)]}
+                "transT": ({"last": nframes, "flags": 0, "data": [round(tr.scroll_v * t * 4096) for t in times]}
                            if tr.scroll_v != 0.0 else {"last": nframes, "flags": 48, "const": 0}),
             }
             ta_mats.append(mat)
@@ -1010,11 +1016,12 @@ def _write_eff_pac(slot_num, model_name, parts_spec, textures, tracks, nframes=V
         if ta_mats else b""
     )
     slot5 = ("05.nsbta", nsbta_bytes) if nsbta_bytes else ("05.bin", b"")
-    clip_list = [(f"{nn}_ef", s, min(nframes - 1, e)) for nn, s, e in cuts]
+    clip_list = [(f"{nn}_ef", s, min(nframes - 1, e), speed * (2 if nn in double_rate else 1))
+                 for nn, s, e in cuts]
     code = ACT * 100 + slot_num
     pac = DATA / "effect3d" / "eff" / f"eff{code:08d}.pac"
     kit.write_pac(pac, [
-        ("00.efct", EFCT_HEADER), ("01.nsbmd", nsbmd), ("02.ctb", kit.clip_table(clip_list, speed)),
+        ("00.efct", EFCT_HEADER), ("01.nsbmd", nsbmd), ("02.ctb", author.build_ctb(clip_list)),
         ("03.nsbca", motion_bytes), ("04.nsbma", nsbma_bytes), slot5, ("06.bin", b""),
     ])
     tot = sum(fp.stat().st_size for fp in pac.iterdir() if fp.is_file())
@@ -1062,9 +1069,10 @@ def _lion_parts_spec():
 LION_START_TICK = round(T_LION_DASH * KF / SPEED) + round(1 / VFX_SPEED)
 # A delayed ACT cue advances one player sample on its first update.
 LION_START_F = (LION_START_TICK - 1 / SPEED) * VFX_SPEED
-LION_END_F = round(T_IMPACT * VFX_KF) + 2
+LION_FIRST_F = int(LION_START_F)
+LION_END_F = round(T_IMPACT * VFX_KF) + 2 - LION_FIRST_F
 LION_CUTS = [
-    (nn, max(s, LION_START_F), e) if nn in ("00", "01", "02") else (nn, 0, 1)
+    (nn, max(s, LION_START_F) - LION_FIRST_F, e - LION_FIRST_F) if nn in ("00", "01", "02") else (nn, 0, 1)
     for nn, s, e in VFX_CUTS
 ]
 
@@ -1073,7 +1081,7 @@ def build_lion_pac(slot_num, side, lion_tex):
     specs = _lion_parts_spec()
     tracks = {p["name"]: Track(p["name"], LION_END_F, 28 if p["name"] == "mane_outer" else 31) for p in specs}
     for f in range(LION_END_F):
-        t = f / VFX_KF
+        t = (f + LION_FIRST_F) / VFX_KF
         lk = _lion_parts_at(t, side)
         if not lk["visible"]:
             continue
@@ -1164,7 +1172,7 @@ def shot_flight(tracks, f, t, eye, bp):
         tracks[f"bow{i}"].show(f, origin, frame, wave, 21 * math.sin(math.pi * age) ** .75)
 
     diameter = 9 + (43 - 7 * flare) * size
-    tracks["shot_head"].show(f, bp, kit.billboard(bp, eye, spin=t * 285), diameter / 32, 31)
+    tracks["shot_head"].show(f, bp, kit.billboard(bp, eye, up=axis), diameter / 32, 31)
 
 
 def build_vfx_pac(ref_joints):
@@ -1207,9 +1215,10 @@ def build_vfx_pac(ref_joints):
         part["depthUpdate"] = part["name"] == "shot_trail"
     scrolls = {
         "climb_tr0": -10.5, "climb_tr1": -12.0, "kick_arc": -11.0,
-        "shot_trail": -5.4, "embers": -1.15, "bolt0": -1.63, "bolt1": -1.94,
+        "shot_trail": -3.6, "embers": -1.15, "bolt0": -1.63, "bolt1": -1.94,
     }
-    samples, ranges = cut_samples(VFX_CUTS)
+    flight_cuts = ("05", "06")
+    samples, ranges = cut_samples(VFX_CUTS, flight_cuts)
     tracks = {p["name"]: Track(p["name"], len(samples), 31, scroll_v=scrolls.get(p["name"], 0.0)) for p in specs}
     chain_r_knee  = ["leg2R", "leg1R", "waist", "root"]
 
@@ -1359,7 +1368,8 @@ def build_vfx_pac(ref_joints):
         if t > T_HITSTOP:
             shot_flight(tracks, f, t, eye, bp)
 
-    return _write_eff_pac(3, "ri_vfx", specs, art.make_vfx_textures(), tracks, nframes=len(samples), cuts=ranges)
+    return _write_eff_pac(3, "ri_vfx", specs, art.make_vfx_textures(), tracks,
+                          nframes=len(samples), cuts=ranges, double_rate=flight_cuts, samples=samples)
 
 
 # ---------------------------------------------------------------- Build Motion, Camera, Ball & Effect PACs

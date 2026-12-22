@@ -195,9 +195,12 @@ def shot_head_texture():
             flame = .76 + .06 * math.sin(9 * a + 5 * r) + .035 * math.sin(17 * a)
             colour = round(8 * clamp01((flame - r) * 3))
             alpha = clamp01((flame + .15 - r) * 7)
-            arc = abs(r - .73 - .045 * math.sin(11 * a) - .03 * math.cos(19 * a))
-            if arc < .085:
-                colour = 8 if arc < .025 else (9 if dx < 0 else 12) + round(2 * (1 - arc / .085))
+            rim = .79 + .055 * math.sin(13 * a) + .033 * math.cos(21 * a)
+            arc = abs(r - rim)
+            tip = math.hypot(abs(dx) - .42, dy + .68)
+            distance = min(arc / .098, tip / .21)
+            if distance < 1:
+                colour = 8 if distance < .35 else (9 if dx > 0 else 12) + round(2 * (1 - distance))
                 alpha = 1
             colours.append(colour)
             opacity.append(round(7 * alpha))
