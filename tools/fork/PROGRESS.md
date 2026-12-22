@@ -180,3 +180,4 @@
 | 2026-12-22 | CUtilGameOffsideTarget.cpp | Matched getUnitOffsideLineY. Both offside functions read a byte flag that bypasses the set piece exemption. | decompile CUtilGameOffsideTarget.cpp |
 | 2026-12-22 | CSubTitleScreenCollection.cpp | Matched setupScreens including the local layer table, canvas tests and palette selection with logical expression rebuilding disabled. | decompile CSubTitleScreenCollection.cpp |
 | 2026-12-22 | CSubTitleScreenMovieLink.cpp | Matched setupScreens including the local layer table, canvas tests and palette selection with logical expression rebuilding disabled. | decompile CSubTitleScreenMovieLink.cpp |
+| 2026-12-22 | CUtilGameMatchUtil.cpp | Matched both coordinate percentages with a zero-initialized result and common subexpressions and propagation disabled. Explicit slot locals narrowed sortUnitsByBallDistance to eight differing bytes. | decompile CUtilGameMatchUtil.cpp |

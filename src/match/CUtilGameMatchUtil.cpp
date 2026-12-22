@@ -790,111 +790,43 @@ void CUtilGame::setUnitFieldPosPercent(u16 unitNo, int xPct, int yPct)
 }
 #pragma opt_common_subs reset
 
-#ifdef NONMATCHING
-#pragma optimization_level 2
+#pragma push
 #pragma opt_common_subs off
+#pragma opt_propagation off
 int CUtilGame::getUnitFieldPosXPct(u16 unitNo)
 {
+    int percent = 0;
     const stRectFx32 *bounds = &gFieldBounds;
     Unit *unit = FindActiveUnitByNo(unitNo, FALSE);
     if (unit == NULL) {
-        return 0;
+        return percent;
     }
     int width = (bounds->x1 - bounds->x0) / FX32_ONE;
     int offset = (unit->fieldPresence->pos.x - bounds->x0) / FX32_ONE;
     if (width <= 0) {
-        return 0;
+        return percent;
     }
-    return (offset * 100) / width;
+    percent = (offset * 100) / width;
+    return percent;
 }
-#pragma opt_common_subs reset
-#pragma optimization_level reset
-#else
-asm int CUtilGame::getUnitFieldPosXPct(u16 unitNo)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r4, #0
-    mov r0, r1
-    ldr r5, =gFieldBounds
-    mov r1, r4
-    bl _Z18FindActiveUnitByNoii
-    cmp r0, #0
-    moveq r0, r4
-    ldmeqfd sp!, {r3, r4, r5, pc}
-    ldr r0, [r0, #0x84]
-    ldr r3, [r5, #8]
-    ldr r2, [r5]
-    ldr r1, [r0]
-    sub r12, r3, r2
-    mov r0, r12, asr #0xb
-    sub r3, r1, r2
-    add r0, r12, r0, lsr #20
-    mov r1, r0, asr #0xc
-    mov r2, r3, asr #0xb
-    add r0, r3, r2, lsr #20
-    cmp r1, #0
-    mov r2, r0, asr #0xc
-    movle r0, r4
-    ldmlefd sp!, {r3, r4, r5, pc}
-    mov r0, #0x64
-    mul r0, r2, r0
-    bl _s32_div_f
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
 
-#ifdef NONMATCHING
-#pragma optimization_level 2
-#pragma opt_common_subs off
 int CUtilGame::getUnitFieldPosYPct(u16 unitNo)
 {
+    int percent = 0;
     const stRectFx32 *bounds = &gFieldBounds;
     Unit *unit = FindActiveUnitByNo(unitNo, FALSE);
     if (unit == NULL) {
-        return 0;
+        return percent;
     }
     int height = (bounds->z1 - bounds->z0) / FX32_ONE;
     int offset = (unit->fieldPresence->pos.y - bounds->z0) / FX32_ONE;
     if (height <= 0) {
-        return 0;
+        return percent;
     }
-    return (offset * 100) / height;
+    percent = (offset * 100) / height;
+    return percent;
 }
-#pragma opt_common_subs reset
-#pragma optimization_level reset
-#else
-asm int CUtilGame::getUnitFieldPosYPct(u16 unitNo)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    mov r4, #0
-    mov r0, r1
-    ldr r5, =gFieldBounds
-    mov r1, r4
-    bl _Z18FindActiveUnitByNoii
-    cmp r0, #0
-    moveq r0, r4
-    ldmeqfd sp!, {r3, r4, r5, pc}
-    ldr r0, [r0, #0x84]
-    ldr r3, [r5, #0xc]
-    ldr r2, [r5, #4]
-    ldr r1, [r0, #4]
-    sub r12, r3, r2
-    mov r0, r12, asr #0xb
-    sub r3, r1, r2
-    add r0, r12, r0, lsr #20
-    mov r1, r0, asr #0xc
-    mov r2, r3, asr #0xb
-    add r0, r3, r2, lsr #20
-    cmp r1, #0
-    mov r2, r0, asr #0xc
-    movle r0, r4
-    ldmlefd sp!, {r3, r4, r5, pc}
-    mov r0, #0x64
-    mul r0, r2, r0
-    bl _s32_div_f
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
+#pragma pop
 
 void CUtilGame::separateEncounterUnits(int unitNoA, int unitNoB)
 {
