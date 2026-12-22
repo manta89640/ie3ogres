@@ -984,7 +984,7 @@ BOOL CSceneScriptThread::scriptCountShootBattleResult(SScriptEvent *event, s32 *
     } else {
         argv[0].i = GetUserTeamIdx() ^ 1;
     }
-    gUtilGame->clearShootBattleState(argv[0].i);
+    gUtilGame->countShootBattleResult(argv[0].i);
     if (result != NULL) {
         *result = TRUE;
     }
@@ -1268,7 +1268,8 @@ BOOL CSceneScriptThread::evaluateExpressionArguments(SScriptEvent *event, UScrip
     return done;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_propagation off
 BOOL CSceneScriptThread::scriptAssignVariable(SScriptEvent *event, s32 *result)
 {
     s32 value = 0;
@@ -1279,10 +1280,10 @@ BOOL CSceneScriptThread::scriptAssignVariable(SScriptEvent *event, s32 *result)
         event->state++;
     case 1:
         if (this->evaluateExpressionArguments(event, event->variable)) {
-            s32 *dst = event->variable[0].p;
             event->complete = 1;
+            s32 *destination = event->variable[0].p;
             value = event->variable[1].i;
-            *dst = value;
+            *destination = value;
         }
         break;
     }
@@ -1291,47 +1292,7 @@ BOOL CSceneScriptThread::scriptAssignVariable(SScriptEvent *event, s32 *result)
     }
     return TRUE;
 }
-#else
-asm BOOL CSceneScriptThread::scriptAssignVariable(SScriptEvent *event, s32 *result)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    mov r6, r1
-    ldrsb r3, [r6, #0xb]
-    mov r7, r0
-    mov r5, r2
-    cmp r3, #0
-    mov r4, #0
-    beq L_scriptAssignVariable_0210BE74
-    cmp r3, #1
-    beq L_scriptAssignVariable_0210BE94
-    b L_scriptAssignVariable_0210BEBC
-L_scriptAssignVariable_0210BE74:
-    add r2, r6, #0xc
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    ldrsb r1, [r6, #0xb]
-    mov r2, #1
-    str r0, [r6, #4]
-    add r0, r1, #1
-    strb r2, [r6, #9]
-    strb r0, [r6, #0xb]
-L_scriptAssignVariable_0210BE94:
-    mov r0, r7
-    mov r1, r6
-    add r2, r6, #0xc
-    bl _ZN18CSceneScriptThread27evaluateExpressionArgumentsEP12SScriptEventP15UScriptVariable
-    cmp r0, #0
-    movne r1, #1
-    ldrne r0, [r6, #0xc]
-    ldrne r4, [r6, #0x10]
-    strneb r1, [r6, #0xa]
-    strne r4, [r0]
-L_scriptAssignVariable_0210BEBC:
-    cmp r5, #0
-    strne r4, [r5]
-    mov r0, #1
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
+#pragma pop
 
 BOOL CSceneScriptThread::scriptCompareEqual(SScriptEvent *event, s32 *result)
 {

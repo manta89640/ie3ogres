@@ -68,7 +68,7 @@ void _ZN9CUtilGame17resetMatchRecordsEv(void);
 void _ZN9CUtilGame17setMatchEventModeEi(void);
 void _ZN9CUtilGame17setMatchPlayStateEh(void);
 void _ZN9CUtilGame18calcBallLandingPosEP9BallStateP8FieldPos(void);
-void _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii(void);
+void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame18triggerShootBattleEP4UnitS1_(void);
 void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
 void _ZN9CUtilGame19onSetPieceSetupDoneEP4Uniti(void);
@@ -483,7 +483,7 @@ guka_L12:
     sub r3, r2, #0x1f
     str r4, [sp, #8]
 guka_L13:
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     b guka_L32
 guka_L14:
     mov r2, #0x20
@@ -494,7 +494,7 @@ guka_L14:
     mov r1, r4
     sub r3, r2, #0x21
     str r7, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     mov r0, r4
     bl _Z16GetUnitPitchSideP4Unit
     cmp r0, #0
@@ -585,7 +585,7 @@ guka_L18:
     mov r1, r4
     sub r3, r2, #0x32
     str r6, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     mov r0, r4
     bl _Z16GetUnitPitchSideP4Unit
     cmp r0, #0
@@ -642,7 +642,7 @@ guka_L24:
     mov r1, r4
     sub r3, r2, #0x1e
     str r7, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     mov r0, r4
     bl _Z16GetUnitPitchSideP4Unit
     cmp r0, #0
@@ -681,7 +681,7 @@ guka_L27:
     mov r1, r4
     sub r3, r2, #0x1f
     str r6, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     mov r0, r4
     bl _Z16GetUnitPitchSideP4Unit
     cmp r0, #0
@@ -1130,7 +1130,7 @@ api_L3:
     mov r1, r4
     str r5, [sp, #8]
     sub r3, r2, #0x13
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     ldr r1, [r4, #0x88]
     ldr r0, [sp, #0x10]
     ldr r5, =gBall
@@ -1157,9 +1157,9 @@ api_L4:
 void CUtilGame::resetUnitAfterEncount(Unit *unit)
 {
     if (IsUnitBallHolder(unit)) {
-        setUnitThinkTarget(unit, 0x19, -1, 0, 0, 0);
+        setUnitThinkTarget(unit, 0x19, -1, NULL, NULL, 0);
     } else {
-        setUnitThinkTarget(unit, 0x0A, -1, 0, 0, 0);
+        setUnitThinkTarget(unit, 0x0A, -1, NULL, NULL, 0);
     }
     unit->thinkState->targetUnitIdx = -1;
 }
@@ -1238,7 +1238,7 @@ ospb_L0:
     mov r2, r5
     mov r3, r4
     str r6, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
 ospb_L1:
     mov r0, r10
     mov r1, r9

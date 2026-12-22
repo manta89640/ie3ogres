@@ -36,10 +36,13 @@ struct RouteTextLayout
     char hiddenName[14];
 };
 
-extern const RouteTextLayout gRouteTextLayout = { 22, 9, { { 24, 3 }, { 28, 9 }, { 30, 3 }, { 28, 3 }, { 28, 3 } }, "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48" };
 static char sPictureNames[][16] = {
     "prup_n01.pac", "prup_t00.pac", "prup_bg01.pac", "prup_bg02.pac", "prup_bg03.pac"
 };
+
+#pragma define_section route_constants ".rodata" ".rodata"
+#pragma section route_constants begin
+extern const RouteTextLayout gRouteTextLayout = { 22, 9, { { 24, 3 }, { 28, 9 }, { 30, 3 }, { 28, 3 }, { 28, 3 } }, "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48" };
 static const RoutePicture sPictures[] = {
     { sPictureNames[2], 1 },
     { sPictureNames[3], 2 },
@@ -48,6 +51,7 @@ static const RoutePicture sPictures[] = {
     { sPictureNames[1], 5 },
     { NULL, 0 }
 };
+#pragma section route_constants end
 
 CSubAdventureScreenTaisenRoute::CSubAdventureScreenTaisenRoute(CScreenManager *manager)
 {
@@ -72,7 +76,6 @@ int CSubAdventureScreenTaisenRoute::transfer(void *arg)
     return TRUE;
 }
 
-#ifdef NONMATCHING
 void CSubAdventureScreenTaisenRoute::unpackPictures()
 {
     char *archive = static_cast<char *>(pictures[0].data);
@@ -81,36 +84,6 @@ void CSubAdventureScreenTaisenRoute::unpackPictures()
             Archive::ReadFromSFP(entry->name, &pictures[entry->slot], archive);
     }
 }
-
-#else
-using Archive::ReadFromSFP;
-
-// clang-format off
-asm void CSubAdventureScreenTaisenRoute::unpackPictures()
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    ldr r6, [r0, #0x7c]
-    cmp r6, #0
-    ldrne r1, =gRouteTextLayout
-    ldrne r7, =sPictures
-    ldrne r1, [r1, #0x24]
-    cmpne r1, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    add r5, r0, #0x7c
-    mov r4, #0xc
-readPicture:
-    ldr r2, [r7, #4]
-    mov r0, r1
-    mla r1, r2, r4, r5
-    mov r2, r6
-    bl ReadFromSFP
-    ldr r1, [r7, #8]!
-    cmp r1, #0
-    bne readPicture
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-// clang-format on
-#endif
 
 static inline void readTable(const char *path, void **table)
 {

@@ -209,7 +209,7 @@ typedef struct Unit {
     BOOL isStatusFlag200(void);
     BOOL isStatusFlag400(void);
     BOOL isStunned(void);
-    BOOL isFieldFlag4000(void);
+    BOOL isExemptFromTpCost(void);
     BOOL isFieldFlag20(void);
     void setGamesPlayed(int games);
     void incrementGamesPlayed(void);
@@ -259,7 +259,7 @@ public:
     u16 getUnitCount(void);
     Unit *addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level);
     Unit *copyUnit(s16 slotIdx, Unit *srcUnit);
-    void removeCompanion(s16 companionIdx);
+    void removeCompanion(int companionIdx);
     void clearAllUnits(void);
     void swapUnits(s16 slotA, s16 slotB);
     void moveUnit(s16 srcSlot, s16 dstSlot);

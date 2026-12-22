@@ -42,7 +42,7 @@ class EventAuthoringTest(unittest.TestCase):
             ("3053", "update_goal_scoreboard", " 70 &"),
             ("3054", "release_goal_scoreboard", ""),
             ("3056", "stage_goal", " 2, 3"),
-            ("3077", "advance_set_piece_kick", " 2 &"),
+            ("3077", "apply_command_costs", " 2 &"),
             ("3078", "load_tp_gauge", " -1"),
             ("3079", "show_tp_gauge", ""),
         ]

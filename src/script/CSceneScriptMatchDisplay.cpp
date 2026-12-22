@@ -575,7 +575,7 @@ BOOL CSceneScriptThread::scriptShowTpGauge(SScriptEvent *event, s32 *result)
     return event->complete != 0;
 }
 
-BOOL CSceneScriptThread::scriptAdvanceSetPieceKick(SScriptEvent *event, s32 *result)
+BOOL CSceneScriptThread::scriptApplyCommandCosts(SScriptEvent *event, s32 *result)
 {
     UScriptVariable argv[32];
     MI_CpuFill8(argv, 0, sizeof(argv));
@@ -590,7 +590,7 @@ BOOL CSceneScriptThread::scriptAdvanceSetPieceKick(SScriptEvent *event, s32 *res
         if (event->variable[1].i > 0) {
             break;
         }
-        this->direction->advanceSetPieceKick(event->variable[0].i);
+        this->direction->applyCommandCosts(event->variable[0].i);
         event->complete = TRUE;
         event->state++;
         break;

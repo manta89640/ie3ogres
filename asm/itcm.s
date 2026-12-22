@@ -3013,7 +3013,7 @@ _01FFAFE8:
 _01FFB024:
 	ldr r0, [r9]
 	mov r1, r7
-	bl _ZN8CUnitMan15removeCompanionEs
+	bl _ZN8CUnitMan15removeCompanionEi
 	b _01FFB0F4
 _01FFB034:
 	ldr r1, [r8, #0x84]

@@ -181,13 +181,13 @@
 .public _Z18IsPointInFieldRectPK9FieldRectll
 .public _Z21ClampAngleToHalfRanget
 .public _ZN9CUtilGame24applyEncountCommandCostsEP13EncountRecord
-.public _ZN4Unit15isFieldFlag4000Ev
+.public _ZN4Unit18isExemptFromTpCostEv
 .public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public _ZN11CLogicThink17getTacticsCmdInfoEm
 .public gUtilGame
 .public _ZN9CUtilGame17getCurrentPkStateEP8SPkState
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
-.public _Z23GetBattleRuleGoalTargetPv
+.public _ZN14BattleRuleInfo13getGoalTargetEi
 .public _ZN14BattleRuleInfo16getConditionTypeEi
 .public _Z18GetBattleRuleFlagAPv
 .public _Z18GetBattleRuleFlagBPv

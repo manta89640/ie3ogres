@@ -45,7 +45,7 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x306C | `scriptSetTextInputFlags` |
 | 0x306D | `scriptClearTextInputFlags` |
 | 0x3075 | `scriptResumeBgm` |
-| 0x3077 | `scriptAdvanceSetPieceKick` |
+| 0x3077 | `scriptApplyCommandCosts` |
 | 0x3078 | `scriptLoadTpGauge` |
 | 0x3079 | `scriptShowTpGauge` |
 | 0x3083 | `scriptSetPlayerShadow` |

@@ -255,7 +255,7 @@ public:
     BOOL scriptUpdateGoalScoreboard(SScriptEvent *event, s32 *result);
     BOOL scriptLoadTpGauge(SScriptEvent *event, s32 *result);
     BOOL scriptShowTpGauge(SScriptEvent *event, s32 *result);
-    BOOL scriptAdvanceSetPieceKick(SScriptEvent *event, s32 *result);
+    BOOL scriptApplyCommandCosts(SScriptEvent *event, s32 *result);
     BOOL scriptGetSessionScriptValue(SScriptEvent *event, s32 *result);
     BOOL scriptReturnZero(SScriptEvent *event, s32 *result);
     BOOL scriptGetUnitSchool(SScriptEvent *event, s32 *result);

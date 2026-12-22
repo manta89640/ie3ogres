@@ -8687,7 +8687,7 @@ _02121798:
 	ldr r0, _021217D0 ; =0x0209A11C
 	mov r1, r10
 	ldr r0, [r0]
-	bl _ZN8CUnitMan15removeCompanionEs
+	bl _ZN8CUnitMan15removeCompanionEi
 _021217B0:
 	add r10, r10, #1
 _021217B4:

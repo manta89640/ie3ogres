@@ -5002,7 +5002,7 @@ _0211E3A4:
 _0211E3BC:
 	ldr r0, [r4]
 	mov r1, r10
-	bl _ZN8CUnitMan15removeCompanionEs
+	bl _ZN8CUnitMan15removeCompanionEi
 	add r10, r10, #1
 	cmp r10, #0x10
 	blt _0211E3BC

@@ -3115,8 +3115,8 @@ _02039FC4: .word g3DPlaneCtrl
 _02039FC8: .word _ZN12C3DPlaneCtrl7setFlagEitb
 	arm_func_end _ZN15CSceneDirection11showTpGaugeEv
 
-	arm_func_start _ZN15CSceneDirection19advanceSetPieceKickEi
-_ZN15CSceneDirection19advanceSetPieceKickEi: ; 0x02039FCC
+	arm_func_start _ZN15CSceneDirection17applyCommandCostsEi
+_ZN15CSceneDirection17applyCommandCostsEi: ; 0x02039FCC
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -3135,22 +3135,22 @@ _02039FF0: ; jump table
 _0203A004:
 	ldr r0, _0203A054 ; 0x02099EF0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame23isSetPieceAutoKickReadyEv
+	bl _ZN9CUtilGame26applyCurrentEncounterCostsEv
 	b _0203A040
 _0203A014:
 	ldr r0, _0203A054 ; 0x02099EF0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame23updateSetPieceAutoKickDEv
+	bl _ZN9CUtilGame22applyKeeperCommandCostEv
 	b _0203A040
 _0203A024:
 	ldr r0, _0203A054 ; 0x02099EF0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame23updateSetPieceAutoKickCEv
+	bl _ZN9CUtilGame23applyShooterCommandCostEv
 	b _0203A040
 _0203A034:
 	ldr r0, _0203A054 ; 0x02099EF0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame21resetSetPieceAutoKickEv
+	bl _ZN9CUtilGame22applyActiveTacticsCostEv
 _0203A040:
 	add r0, r4, #0x1000
 	ldr r1, [r0, #0x364]
@@ -3158,7 +3158,7 @@ _0203A040:
 	str r1, [r0, #0x364]
 	ldmfd sp!, {r4, pc}
 _0203A054: .word gUtilGame
-	arm_func_end _ZN15CSceneDirection19advanceSetPieceKickEi
+	arm_func_end _ZN15CSceneDirection17applyCommandCostsEi
 
 	arm_func_start FUN_0203a058
 FUN_0203a058: ; 0x0203A058
@@ -6454,7 +6454,7 @@ _0203CEC8:
 	ldr r0, _0203CF28 ; 0x02099EF0
 	mov r2, r6
 	ldr r0, [r0]
-	bl _ZN9CUtilGame20updateMatchHudStateAEv
+	bl _ZN9CUtilGame25getFieldCoordinatePercentEli
 	mov r1, r0
 	b _0203CF1C
 _0203CF00:

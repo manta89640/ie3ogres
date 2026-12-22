@@ -58,7 +58,7 @@ void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame18onGoalScoreUpdatedEi(void);
 void _ZN9CUtilGame18setEventRecordHeadEii(void);
 void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
-void _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii(void);
+void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19onFeverGaugeChangedEii(void);
 void _ZN9CUtilGame20getLatestEventRecordEi(void);
@@ -1777,7 +1777,7 @@ void CUtilGame::resetAllFieldUnitsToIdle(void)
     for (int i = 0; i < 32; i++) {
         Unit *u = GetUnit(i);
         if (u != NULL && u->isOnField()) {
-            this->setUnitThinkTarget(u, 0, -1, 0, 0, 0);
+            this->setUnitThinkTarget(u, 0, -1, NULL, NULL, 0);
             g3DFieldSprite->setUnitMotion(u, 0, u->fieldPresence->direction, FALSE);
         }
     }
@@ -1814,7 +1814,7 @@ rafu_L0:
     mov r2, r6
     mov r3, r5
     str r6, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
     ldr r0, [r7, #0x84]
     mov r1, r7
     ldrb r3, [r0, #0x1a]
@@ -1841,7 +1841,7 @@ void CUtilGame::resetUnitAndReleaseBall(Unit *unit)
     if (unit == NULL || !unit->isOnField() || isEventPlaying()) {
         return;
     }
-    setUnitThinkTarget(unit, 0, -1, 0, 0, 0);
+    setUnitThinkTarget(unit, 0, -1, NULL, NULL, 0);
     releaseBallFromUnit(unit, TRUE);
 }
 

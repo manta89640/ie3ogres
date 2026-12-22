@@ -63,22 +63,22 @@ void CUtilGame::applyEncountCommandCosts(EncountRecord *rec)
         defStats = gLogicThink.getTeamMatchStats(GetUnitTeamIdx(defender));
     }
     if (rec->matchesResultSide(1)) {
-        if (attacker != NULL && !attacker->isFieldFlag4000() && gLogicThink.consumeTpFlag != 0) {
+        if (attacker != NULL && !attacker->isExemptFromTpCost() && gLogicThink.consumeTpFlag != 0) {
             int tp = attacker->getCurrentTp();
             int cost = (atkCmd->calcEffectiveTpCost(attacker) * 100) / 100;
             attacker->setCurrentTp((s16)(tp - cost));
         }
         if (atkCmd != NULL && atkCmd->category == 5 && atkStats != NULL) {
-            atkStats->dribbleWins++;
+            atkStats->attackCommandCount++;
         }
     } else if (rec->matchesResultSide(2)) {
-        if (defender != NULL && !defender->isFieldFlag4000() && gLogicThink.consumeTpFlag != 0) {
+        if (defender != NULL && !defender->isExemptFromTpCost() && gLogicThink.consumeTpFlag != 0) {
             int tp = defender->getCurrentTp();
             int cost = (defCmd->calcEffectiveTpCost(defender) * 100) / 100;
             defender->setCurrentTp((s16)(tp - cost));
         }
         if (defCmd != NULL && defCmd->category == 6 && defStats != NULL) {
-            defStats->blockWins++;
+            defStats->defenseCommandCount++;
         }
     }
 }

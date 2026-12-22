@@ -68,7 +68,7 @@
 .public _ZN4Unit18setHostPositionIdxEi
 .public FUN_ov16_020edfb0
 .public _ZN4Unit11getSaveDataEv
-.public _ZN8CUnitMan15removeCompanionEs
+.public _ZN8CUnitMan15removeCompanionEi
 .public FUN_02055004
 .public FUN_02055890
 .public FUN_020552cc

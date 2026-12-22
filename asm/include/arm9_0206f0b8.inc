@@ -60,7 +60,7 @@
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
 .public _Z14GetUnitTeamIdxP4Unit
-.public _ZN8CUnitMan15removeCompanionEs
+.public _ZN8CUnitMan15removeCompanionEi
 .public gActiveUnitMan
 .public _ZN8CUnitMan7hasUnitEti
 .public _Z19IsTeamCpuControlledi

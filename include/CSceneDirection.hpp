@@ -16,6 +16,7 @@ public:
     BOOL updateTP(TPData *tp);
     void init(void);
     void reloadSprites(void);
+    void applyCommandCosts(int commandType);
     void releaseResources(void);
     void saveRecord(void *record);
     void loadRecord(void *record);
@@ -32,7 +33,6 @@ public:
     void updateGoalScoreboard();
     void loadTpGauge(int unitNo);
     void showTpGauge();
-    void advanceSetPieceKick(int action);
     int calcCameraSequenceFrames(int count, const char **clips);
     int calcMotionSequenceFrames(int charId, int arg, int count, s32 *motionIds);
     void openMessageWindow(char *speakerName, int style, int pos, int namePlateStyle, int animType, int layout,

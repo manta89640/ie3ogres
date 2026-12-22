@@ -92,7 +92,7 @@ op(0x3052, "show_goal_scoreboard", "match", "delay:frames?", "Shows the goal sco
 op(0x3053, "update_goal_scoreboard", "match", "delay:frames?", "Advances the penalty turn and refreshes the displayed score.")
 op(0x3054, "release_goal_scoreboard", "match", "delay:frames?", "Releases the goal scoreboard graphics.")
 op(0x3056, "stage_goal", "match", "side:int, variant:int?", "Positions the stage at the goalkeeper. Side 1 selects the player team. Omitting the variant or using 0 hides the goal. Variant 1 keeps it and 2 to 4 load replacement models.")
-op(0x3077, "advance_set_piece_kick", "match", "action:int, delay:frames?", "Applies the set piece kick action after the delay.")
+op(0x3077, "apply_command_costs", "match", "command_type:int, delay:frames?", "Applies encounter, keeper, shooter or tactics costs after the delay.")
 op(0x3078, "load_tp_gauge", "match", "target:int", "Prepares the TP gauge for a unit number, the player team (-1) or the opponent (-2).")
 op(0x3079, "show_tp_gauge", "match", "delay:frames?", "Shows the TP gauge after the delay.")
 op(0x3055, "wait_stream", "sound", "slot:int, delay:frames, option:int", "Waits for stream 0 to finish, then for the specified delay.")
@@ -184,6 +184,7 @@ op(0x40E2, "map_field_id", "query", "map:str", "Looks up the match field ID for 
 
 _BY_NAME = {entry["name"]: code for code, entry in OPCODES.items()}
 assert len(_BY_NAME) == len(OPCODES), "duplicate mnemonic"
+_BY_NAME["advance_set_piece_kick"] = 0x3077
 
 # Former names still accepted by the parser, so `build.py reformat` can rewrite sources after a rename.
 ALIASES: dict[str, int] = {}

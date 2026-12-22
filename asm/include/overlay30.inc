@@ -32,7 +32,7 @@
 .public _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 .public _ZN9CUtilGame11getTeamUnitEii
 .public _ZN4Unit9getUnitIdEv
-.public _ZN8CUnitMan15removeCompanionEs
+.public _ZN8CUnitMan15removeCompanionEi
 .public gRpgWorld
 .public gActiveUnitMan
 .public _Z14GetUserTeamIdxv
