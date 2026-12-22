@@ -7,7 +7,7 @@
 .public FUN_ov0_020cd2a8
 .public FUN_02054194
 .public FUN_ov0_020cd1f0
-.public FUN_020535bc
+.public _Z17GetPlanarDistancePK7VecFx32S1_
 .public g3DGameMapObject
 .public g3DGameMap
 .public FUN_020543dc
@@ -24,7 +24,7 @@
 .public FUN_0205413c
 .public gLogicThink
 .public FUN_02054398
-.public FUN_02054424
+.public _ZN8CActor2D10setVisibleEi
 .public FUN_02054204
 .public FUN_0205436c
 .public _s32_div_f

@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"オレは「Ｇハンター・ヒロ」！\n{世界中|せかいじゅう}のグルメを{食|た}べつくすため\n{今|いま}から{旅立|たびだ}つところなのだ！", "", "", "", ""
     close_message
 }

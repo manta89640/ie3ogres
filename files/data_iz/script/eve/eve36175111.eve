@@ -1,17 +1,17 @@
 function 1, 0x2000 {
     if and(le(41400, G5), lt(G5, 41700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ここは　フロンティアスタジアムだよ。\nついに{決勝戦|けっしょうせん}だね…。\n{応援|おうえん}してるよ　がんばってね。", "", ""
         close_message
     }
     else 1
     if and(le(41700, G5), lt(G5, 50000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ここは　フロンティアスタジアムだよ。\nついに{世界|せかい}{大会|たいかい}だね！\n{応援|おうえん}してるよ　がんばってね。", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ここは　フロンティアスタジアムだよ。\n{応援|おうえん}してるよ　がんばってね。", ""
         close_message
     }

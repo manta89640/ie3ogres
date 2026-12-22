@@ -1,7 +1,7 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"わしは{見|み}たんじゃ！\nちょっと{前|まえ}　ここにでっかい{船|ふね}が\nしずんでいったのを…。", "", "", ""
     show_message @"じゃが　だーれも{信|しん}じてくれん。\nあれはやっぱり\n{夢|ゆめ}じゃったのかのう。", "", ""
     close_message
-    op_305c 1692, 11, -90.0
+    set_actor_angle 1692, 11, -90.0
 }

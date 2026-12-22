@@ -1,6 +1,6 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"{軍|ぐん}のヤツらが　よくこの{階段|かいだん}を\n{下|お}りていくのを{見|み}かけるんだ。\nいったい{何|なに}があるんだろう？", "", "", "", "", ""
     close_message
-    op_305c 1657, 14, 180.0
+    set_actor_angle 1657, 14, 180.0
 }

@@ -108,7 +108,7 @@
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public FUN_02071fac
 .public _ZN8CUnitMan4initEt
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN11AudioPlayer15areSeBanksReadyEv
 .public FUN_ov16_020f5868

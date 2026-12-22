@@ -987,7 +987,7 @@ _02030C60:
 	add r1, sp, #0
 	mov r0, r10
 	mov r2, r5
-	bl FUN_02045938
+	bl _ZN9CRpgWorld17setDestinationMapEPKci
 	mov r1, #0
 	strh r7, [r10]
 	str r1, [r4]
@@ -1772,7 +1772,7 @@ _ZN15CSceneDirection16moveSpriteToUnitEiiiiiii: ; 0x02031718
 	ldmeqfd sp!, {r4, r5, pc}
 	mov r1, r2
 	mov r2, r3
-	bl FUN_ov131_0214aabc ; may be ov132 ; ov131(Mica)
+	bl _ZN15CSceneDirection18findAdventureActorEii ; may be ov132 ; ov131(Mica)
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r4, r5, pc}
@@ -1783,7 +1783,7 @@ _ZN15CSceneDirection16moveSpriteToUnitEiiiiiii: ; 0x02031718
 	ldr r2, _020317EC ; =g2DAdventureLogic
 	ldr r1, [r0, #4]
 	ldr r0, [r2]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r4, r5, pc}
@@ -2039,8 +2039,8 @@ _02031AD0:
 _02031ADC: .word g3DPlaneCtrl
 	arm_func_end FUN_02031a2c
 
-	arm_func_start FUN_02031ae0
-FUN_02031ae0: ; 0x02031AE0
+	arm_func_start _ZN15CSceneDirection16selectSpriteCellEii
+_ZN15CSceneDirection16selectSpriteCellEii: ; 0x02031AE0
 	stmfd sp!, {r3, lr}
 	mov r3, #0x30
 	mla r3, r2, r3, r0
@@ -2056,7 +2056,7 @@ FUN_02031ae0: ; 0x02031AE0
 	bl _ZN12C3DPlaneCtrl7setPlttEiih
 	ldmfd sp!, {r3, pc}
 _02031B18: .word g3DPlaneCtrl
-	arm_func_end FUN_02031ae0
+	arm_func_end _ZN15CSceneDirection16selectSpriteCellEii
 
 	arm_func_start FUN_02031b1c
 FUN_02031b1c: ; 0x02031B1C

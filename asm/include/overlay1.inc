@@ -120,7 +120,7 @@
 .public _ZN8CUnitMan4initEt
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN11CLogicThink18getCompanionRosterEi
-.public FUN_02050244
+.public _ZN16SCompanionRoster11getSlotUnitEi
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN8CUnitMan8copyUnitEsP4Unit
 .public _Z16IsLocalLinkMatchv
@@ -132,7 +132,7 @@
 .public _ZN11CLogicThink23syncTeamRosterPositionsEi
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN11STeamRoster9getUnitNoEi
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public _ZN8CUnitMan20attachFieldPresencesEP18SUnitFieldPresence
 .public _ZN8CUnitMan17attachThinkStatesEP15SUnitThinkState
 .public _ZN8CUnitMan12getUnitCountEv

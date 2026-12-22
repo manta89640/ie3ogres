@@ -21,7 +21,7 @@
 .public _ZN17C2DAdventureLogic22setSkipRouteExitResultEi
 .public _ZN17C2DAdventureLogic14setRouteCursorEi
 .public FUN_020460f0
-.public FUN_02045938
+.public _ZN9CRpgWorld17setDestinationMapEPKci
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN11CPlayLoader13setNextScenesE9SceneTypeS0_
 .public _Z14GetUserTeamIdxv
@@ -65,8 +65,8 @@
 .public unk_0208FD0C
 .public unk_0208FD14
 .public _s32_div_f
-.public FUN_ov131_0214aabc
-.public FUN_020552cc
+.public _ZN15CSceneDirection18findAdventureActorEii
+.public _ZN17C2DAdventureLogic12getActorByIdEi
 .public NNS_G3dWorldPosToScrPos
 .public _ZN12C3DPlaneCtrl11setTexScaleEiiss
 .public _ZN12C3DPlaneCtrl7setFlagEiitb

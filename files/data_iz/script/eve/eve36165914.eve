@@ -1,13 +1,13 @@
 function 1, 0x2000 {
     if and(le(60600, G5), lt(G5, 60700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"えっ　{情報屋|じょうほうや}を{知|し}らないかって？\n{任|まか}せてくれよ　アミーゴ！", "", "", ""
         show_message @"と　{言|い}いたいとこだけど\nちょっとわからないなあ。", ""
         show_message @"でも　{見|み}かけないハデなヤツが\n{秘宝|ひほう}{堂|どう}にいたみたいだよ。\nもしかして　そいつじゃないかい？", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"アミーゴ！　イナズマジャパン！\nここは{銅像|どうぞう}{広場|ひろば}だよ。", "", ""
         close_message
     }

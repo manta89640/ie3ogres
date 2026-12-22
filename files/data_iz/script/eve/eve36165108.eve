@@ -1,47 +1,47 @@
 function 1, 0x2000 {
     if and(le(50000, G5), lt(G5, 52100)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパン！\nようこそ　{日本|にっぽん}{街|がい}へ！\nキミたちの{宿舎|しゅくしゃ}は{東|ひがし}にあるよ。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(52250, G5), lt(G5, 60000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{準備|じゅんび}はばっちりか？\nがんばれよ　イナズマジャパン！", ""
         close_message
     }
     else 1
     if and(le(70000, G5), lt(G5, 80000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"キミに　よく{似|に}た{男|おとこ}の{子|こ}を\nたまにライオコット{島|とう}で{見|み}かけるよ。\nひょっとして{兄弟|きょうだい}とかかい？", "", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(80310, G5), lt(G5, 80400)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"キミに　よく{似|に}た{男|おとこ}の{子|こ}を\nたまにライオコット{島|とう}で{見|み}かけるよ。\nひょっとして{兄弟|きょうだい}とかかい？", "", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(80400, G5), lt(G5, 90000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"キミに　よく{似|に}た{男|おとこ}の{子|こ}を\nたまにライオコット{島|とう}で{見|み}かけるよ。\nひょっとして{兄弟|きょうだい}とかかい？", "", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(80000, G5), lt(G5, 81150)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"キミに　よく{似|に}た{男|おとこ}の{子|こ}を\nたまにライオコット{島|とう}で{見|み}かけるよ。\nひょっとして{兄弟|きょうだい}とかかい？", "", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(81150, G5), lt(G5, 90000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"キミに　よく{似|に}た{男|おとこ}の{子|こ}を\nたまにライオコット{島|とう}で{見|み}かけるよ。\nひょっとして{兄弟|きょうだい}とかかい？", "", "", "", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"「キーマン」って{知|し}ってるよな？\nチーム{全体|ぜんたい}のパラメータに\n{影響|えいきょう}を　およぼすヤツだ。", "", "", ""
         show_message @"たとえば　キーマンがＦＷなら\nチーム{全体|ぜんたい}のキックがアップしたり…。\n{色々|いろいろ}　{試|ため}してみるといいぞ！", "", "", ""
         close_message

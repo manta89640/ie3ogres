@@ -42,7 +42,7 @@
 .public _ZN11CLogicThink11getItemDataEi
 .public FUN_ov16_020ee084
 .public FUN_ov16_020edec4
-.public FUN_ov16_020edeb4
+.public _ZN11CLogicThink12getItemCountEi
 .public FUN_ov16_020f7be0
 .public _ZN11CCameraCtrl16getCurrentCameraEv
 .public gCameraCtrl
@@ -112,7 +112,7 @@
 .public FUN_0205b174
 .public _ZN14CSprButtonCtrl12removeButtonEt
 .public _s32_div_f
-.public FUN_0204e79c
+.public _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 .public _ZN4Unit18getHostPositionIdxEv
 .public _Z17UnitSaveSetItemIdP12st_unit_saveit
 .public FUN_ov16_020ee278

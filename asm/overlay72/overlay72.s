@@ -324,7 +324,7 @@ FUN_ov72_0211a2d4: ; 0x0211A2D4
 	ldr r0, [r9, #4]
 	add r0, r0, #0x15c
 	add r0, r0, #0x1800
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	mla r2, r5, r10, r6
 	ldr r0, _0211A3D4 ; =gLogicThink
 	mov r1, r7
@@ -6435,7 +6435,7 @@ _0211FA0C:
 	add r0, r0, #0x1800
 	bl _ZN8CUnitMan8finalizeEv
 	ldr r0, _0211FB00 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 _0211FA24:
 	ldr r1, [r6, #4]
 	mov r0, r6

@@ -30,7 +30,7 @@
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public FUN_02056ed4
 .public FUN_02056b24
-.public FUN_0204e79c
+.public _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 .public g2DGChar
 .public gLogicThink
 .public _ZN7Archive5CloseEP9SFileDatai
@@ -45,7 +45,7 @@
 .public _ZN11CLogicThink13getTeamRosterEi
 .public FUN_0204fe48
 .public _ZN11STeamRoster9getUnitNoEi
-.public FUN_02050244
+.public _ZN16SCompanionRoster11getSlotUnitEi
 .public FUN_0204fed8
 .public _ZN9CUtilGame18validateTeamRosterEi
 .public gUtilGame

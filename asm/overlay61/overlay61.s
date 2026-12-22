@@ -5208,7 +5208,7 @@ _0211E5FC:
 _0211E610:
 	ldr r0, _0211E630 ; =0x020A9C40
 	mov r1, #8
-	bl FUN_020455a0
+	bl _ZN9CRpgWorld16setAdventureModeEi
 	mov r0, #3
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r4, r5, r6, pc}

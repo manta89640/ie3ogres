@@ -5049,7 +5049,7 @@ FUN_ov53_0211e444: ; 0x0211E444
 	mov r10, r0
 	ldr r0, _0211E51C ; =gLogicThink
 	mov r7, #0
-	bl FUN_ov16_020edfb0
+	bl _ZN11CLogicThink19getPartyMemberLimitEv
 	mov r8, r0
 	cmp r8, #0
 	ble _0211E470
@@ -5151,21 +5151,21 @@ _0211E594:
 	ldr r0, [r4]
 	mov r1, r6
 	sub r2, r7, #1
-	bl FUN_02055890
+	bl _ZN17C2DAdventureLogic14setLeaderActorEii
 	ldr r0, [r4]
 	mov r1, r6
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	mov r5, #1
 	mov r1, r5
-	bl FUN_02054424
+	bl _ZN8CActor2D10setVisibleEi
 	ldr r0, [r4]
-	bl FUN_02055c20
+	bl _ZN17C2DAdventureLogic17getPartyActorListEv
 	mov r1, r6
-	bl FUN_02054854
+	bl _ZN15SPartyActorList13registerActorEi
 	mov r2, r0
 	ldr r1, [r4]
 	add r0, sp, #0x20
-	bl FUN_02055c28
+	bl _ZN17C2DAdventureLogic13getPartyTrailEi
 	ldr r3, [sp, #0x20]
 	ldr r2, [sp, #0x24]
 	ldr r1, [sp, #0x28]
@@ -5179,13 +5179,13 @@ _0211E594:
 	add r0, sp, #0x14
 	mov r2, r6
 	str r3, [sp, #0x2c]
-	bl FUN_020555e8
+	bl _ZN17C2DAdventureLogic10placeActorEillliii
 	ldr r2, [sp, #0x34]
 	ldr r0, [r4]
 	mov r2, r2, lsl #0x10
 	mov r1, r6
 	mov r2, r2, lsr #0x10
-	bl FUN_02055558
+	bl _ZN17C2DAdventureLogic13setActorAngleEit
 	ldr r0, [r4]
 	mov r1, r6
 	bl FUN_02055324

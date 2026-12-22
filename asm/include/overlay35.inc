@@ -63,7 +63,7 @@
 .public _ZN14CBgMenuManager11resetBoundsE12EngineSelect
 .public gGameData
 .public FUN_ov131_02140eb4
-.public FUN_02045b74
+.public _ZN9CRpgWorld12addMapNoticeEii
 .public unk_0209B13C
 .public gUtilLogic
 .public gRpgWorld

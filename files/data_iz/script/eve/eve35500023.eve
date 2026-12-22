@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    if not(op_411f(2)) {
+    if not(is_scene_seen(2)) {
         stop_bgm 0, 0, 500
         load_se_bank 1, "2D_409"
         play_se 1, 1
@@ -12,7 +12,7 @@ function 1, 0x2000 {
         show_message @"これで　{選手|せんしゅ}たちを\nさらに　{強化|きょうか}することが\nできるようになったぞ！", "", ""
         close_message
         resume_bgm 0, 0, 500
-        op_411e 2
+        mark_scene_seen 2
     }
     else 1 {
         set_text_speed 4

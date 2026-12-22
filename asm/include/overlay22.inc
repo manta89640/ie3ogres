@@ -113,7 +113,7 @@
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN11CPlayLoader10loadScriptEilli
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_020455a0
+.public _ZN9CRpgWorld16setAdventureModeEi
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public gPlayLoader
 .public gScriptFileCode
@@ -141,7 +141,7 @@
 .public _ZN11CLogicThink11getItemDataEi
 .public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public STD_CompareString
-.public FUN_ov16_020edeb4
+.public _ZN11CLogicThink12getItemCountEi
 .public FUN_ov16_020eef64
 .public FUN_ov16_020edf8c
 .public FUN_ov16_020edfe4

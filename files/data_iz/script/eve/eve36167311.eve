@@ -1,11 +1,11 @@
 function 1, 0x2000 {
     if and(le(60600, G5), lt(G5, 60700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{情報屋|じょうほうや}を{知|し}らないかって？\nごめんなさい　わたし\n{観光|かんこう}に{来|き}ているだけだから。", "", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あーん　{暑|あつ}い！\n{日焼|ひや}けをしちゃうわ！", "", ""
         close_message
     }

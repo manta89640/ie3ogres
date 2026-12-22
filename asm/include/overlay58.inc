@@ -57,7 +57,7 @@
 .public _ZN11CPlayLoader15loadEventScriptEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gPlayLoader
-.public FUN_02045938
+.public _ZN9CRpgWorld17setDestinationMapEPKci
 .public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public _ZdlPv
 .public FX_Sqrt

@@ -1,13 +1,13 @@
 function 1, 0x2000 {
     if and(le(71400, G5), lt(G5, 80000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"おや　{今|いま}{何|なに}か\n{近|ちか}くで{叫|さけ}び{声|ごえ}がしたような…。", "", "", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"おや　イナズマジャパン。\nどこかケガでもしたのかい？"
         close_message
     }
-    op_305c 1742, 8, 90.0
+    set_actor_angle 1742, 8, 90.0
 }

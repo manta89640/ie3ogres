@@ -290,12 +290,12 @@ _0211A29C:
 _0211A2D8:
 	mov r0, r4
 	mov r1, r8
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	cmp r0, #0
 	beq _0211A318
 	mov r0, r4
 	mov r1, r8
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r1, r7
 	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
@@ -3924,7 +3924,7 @@ _0211D5AC:
 	mov r2, #1
 	mov r1, r1, lsr #0x10
 	mov r3, r4
-	bl FUN_ov16_020ee16c
+	bl _ZN11CLogicThink10removeItemEiii
 	add r1, r10, #0x1000
 	mov r0, #1
 	str r0, [r1, #0x20c]

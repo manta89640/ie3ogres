@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"{稲妻|いなずま}{商店街|しょうてんがい}へ　ようこちょ！\nここは　プラモ{屋|や}さんやゲーム{屋|や}さん\nメイド{喫茶|きっさ}にラーメン{屋|や}さん…。", "", "", "", "", "", ""
     show_message @"とにかく　めずらしいものが\nもりだくさんのスポットでちゅ！\nたのしんでって　くだちゃいね！"
     close_message

@@ -1,13 +1,13 @@
 function 1, 0x2000 {
     if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"この{先|さき}の{道|みち}は　カギが{無|な}ければ\n{進|すす}むことはできない！\n{大人|おとな}しく{立|た}ち{去|さ}るのだ！", "", "", "", "", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ボソッ…　{本当|ほんとう}はオレも\nサッカーが{好|す}きなんだ。\nヒビキ{提督|ていとく}にはナイショだぞ。", "", "", ""
         close_message
     }
-    op_305c 1885, 6, 90.0
+    set_actor_angle 1885, 6, 90.0
 }

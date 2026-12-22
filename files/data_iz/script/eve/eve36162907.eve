@@ -1,29 +1,29 @@
 function 1, 0x2000 {
     if and(le(40000, G5), lt(G5, 41200)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"なんだか　さっき\n{軍服|ぐんぷく}みたいなかっこうをした{人|ひと}が\nこっちを{見|み}ていた{気|き}がするわ…。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(41200, G5), lt(G5, 41400)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"なんだか　さっき\n{軍服|ぐんぷく}みたいなかっこうをした{人|ひと}が\nこっちを{見|み}ていた{気|き}がするわ…。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(41400, G5), lt(G5, 41700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"なんだか　さっき\n{軍服|ぐんぷく}みたいなかっこうをした{人|ひと}が\nこっちを{見|み}ていた{気|き}がするわ…。", "", "", "", ""
         close_message
     }
     else 1
     if and(le(41700, G5), lt(G5, 50000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"なんだか　さっき\n{軍服|ぐんぷく}みたいなかっこうをした{人|ひと}が\nこっちを{見|み}ていた{気|き}がするわ…。", "", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"まったく！　あなたはどうして\nいつも{先生|せんせい}を{怒|おこ}らせるような\nことをするの！", "", ""
         close_message
     }

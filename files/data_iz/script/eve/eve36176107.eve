@@ -1,13 +1,13 @@
 function 1, 0x2000 {
     if and(le(20000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"プレミアムアイテム{情報|じょうほう}です。\n「デスゾーン２」の{秘伝書|ひでんしょ}を\nゲットするには…。", "", ""
         show_message @"そのためには　やっぱり\n「きどう」さんをイナズマ２で\n{育|そだ}てておく{必要|ひつよう}があるんです。", "", ""
         show_message @"もちろんイナズマ２で\n「デスゾーン２」をパワーアップして\nおかないとダメですからね！"
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"イナズマジャパンよ\n{鬼道|きどう}さんは　{元気|げんき}にやっているか？", "", ""
         close_message
     }

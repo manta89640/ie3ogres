@@ -2020,7 +2020,7 @@ _0211BA5C: .word gFont12T
 FUN_ov54_0211ba60: ; 0x0211BA60
 	ldr r0, _0211BA68 ; =0x0209A460
 	bx lr
-_0211BA68: .word unk_0209A460
+_0211BA68: .word gEnteredPassword
 	arm_func_end FUN_ov54_0211ba60
 
 	arm_func_start FUN_ov54_0211ba6c
@@ -2605,7 +2605,7 @@ _0211C2A8: .word gAudioPlayer
 _0211C2AC: .word gRpgWorld
 _0211C2B0: .word 0x0000012D
 _0211C2B4: .word gLogicThink
-_0211C2B8: .word unk_0209A460
+_0211C2B8: .word gEnteredPassword
 _0211C2BC: .word gSceneParams
 	arm_func_end FUN_ov54_0211bf80
 

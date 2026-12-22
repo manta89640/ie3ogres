@@ -5600,7 +5600,7 @@ _020C1608:
 _020C163C: .word gWirelessUtil
 _020C1640: .word gLogicThink
 _020C1644: .word gGameData
-_020C1648: .word unk_020A1540
+_020C1648: .word gStorySceneProgress
 	arm_func_end FUN_ov4_020c1520
 
 	arm_func_start FUN_ov4_020c164c
@@ -16556,7 +16556,7 @@ _020CB118:
 	str r0, [r7, #0x40]
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_020CB128: .word unk_0209A460
+_020CB128: .word gEnteredPassword
 _020CB12C: .word gRpgWorld
 _020CB130: .word gSceneParams
 _020CB134: .word gGameData
@@ -20700,7 +20700,7 @@ _020CEAD0:
 	strh r9, [r10, #0xda]
 	str r6, [sp]
 	str r3, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	ldr r0, [r4, #0x34]
 	cmp r0, #8
 	bne _020CEBE8
@@ -21448,7 +21448,7 @@ _020CF664:
 _020CF6A0:
 	mov r0, r6
 	mov r1, r7
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r1, r0
 	ldr r0, _020CFD58 ; =0x0209A11C
 	mov r2, #0
@@ -21481,7 +21481,7 @@ _020CF6D4:
 	mov r1, r7
 	mov r2, r4
 	mov r3, r11
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	mov r0, r4
 	mov r1, r11
 	bl _Z18FindActiveUnitByNoii
@@ -21535,7 +21535,7 @@ _020CF7E0:
 	add r7, r7, #1
 _020CF7E4:
 	ldr r0, _020CFD50 ; =gLogicThink
-	bl FUN_ov16_020edfb0
+	bl _ZN11CLogicThink19getPartyMemberLimitEv
 	cmp r7, r0
 	blt _020CF6A0
 	ldr r0, [sp, #4]
@@ -21564,12 +21564,12 @@ _020CF7E4:
 	ldr r0, [r5]
 	mov r1, r4
 	sub r2, r2, #1
-	bl FUN_02055890
+	bl _ZN17C2DAdventureLogic14setLeaderActorEii
 _020CF860:
 	ldr r5, _020CFD54 ; =g2DAdventureLogic
 	mov r1, r4
 	ldr r0, [r5]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldr r1, [r10, #0x878]
 	mov r4, r0
 	cmp r1, #0
@@ -21892,10 +21892,10 @@ _020CFD2C: .word unk_020A11DC
 _020CFD30: .word unk_020A1278
 _020CFD34: .word unk_020A1240
 _020CFD38: .word gTaisenRouteProgress
-_020CFD3C: .word unk_020A1540
+_020CFD3C: .word gStorySceneProgress
 _020CFD40: .word unk_020A1612
 _020CFD44: .word gRouteTeamState
-_020CFD48: .word unk_020A1664
+_020CFD48: .word gRecruitmentCandidates
 _020CFD4C: .word unk_020A17A8
 _020CFD50: .word gLogicThink
 _020CFD54: .word g2DAdventureLogic
@@ -22350,7 +22350,7 @@ _020D0390:
 	ldr r3, [r10, #0x980]
 	mov r0, r4
 	sub r1, r1, #1
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -22375,12 +22375,12 @@ _020D0390:
 	ldr r0, [r4]
 	mov r1, r7
 	sub r2, r2, #1
-	bl FUN_02055890
+	bl _ZN17C2DAdventureLogic14setLeaderActorEii
 _020D045C:
 	ldr r4, _020D09DC ; =g2DAdventureLogic
 	mov r1, r7
 	ldr r0, [r4]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldr r1, [r10, #0x878]
 	mov r7, r0
 	cmp r1, #0
@@ -22571,7 +22571,7 @@ _020D06AC:
 	ldr r0, _020D09D8 ; =gLogicThink
 	mov r2, #1
 	mov r1, r6
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	mov r0, r10
 	mov r1, r6
 	bl FUN_ov4_020d1cf4
@@ -22737,10 +22737,10 @@ _020D09B4: .word unk_020A11DC
 _020D09B8: .word unk_020A1278
 _020D09BC: .word unk_020A1240
 _020D09C0: .word gTaisenRouteProgress
-_020D09C4: .word unk_020A1540
+_020D09C4: .word gStorySceneProgress
 _020D09C8: .word unk_020A1612
 _020D09CC: .word gRouteTeamState
-_020D09D0: .word unk_020A1664
+_020D09D0: .word gRecruitmentCandidates
 _020D09D4: .word unk_020A17A8
 _020D09D8: .word gLogicThink
 _020D09DC: .word g2DAdventureLogic
@@ -23259,7 +23259,7 @@ _020D10F0:
 	cmp r1, #0
 	beq _020D1240
 	sub r1, r1, #1
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	movs r5, r0
 	beq _020D1240
 	ldr r0, [r11]
@@ -23315,7 +23315,7 @@ _020D120C:
 	sub r1, r0, #1
 	ldr r0, [sp, #0xc]
 	mov r3, r2
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 _020D1240:
 	add r0, r10, #0x374
 	add r0, r0, #0x400
@@ -23381,7 +23381,7 @@ _020D12E8:
 	ldr r3, [r10, #0x980]
 	ldr r0, [sp, #0xc]
 	sub r1, r1, #1
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	add r0, r10, #0x374
 	add r0, r0, #0x400
 	bl _ZN4Unit11getSaveDataEv
@@ -23405,12 +23405,12 @@ _020D12E8:
 	ldr r0, [r5]
 	mov r1, r7
 	sub r2, r2, #1
-	bl FUN_02055890
+	bl _ZN17C2DAdventureLogic14setLeaderActorEii
 _020D139C:
 	ldr r5, _020D1CE8 ; =g2DAdventureLogic
 	mov r1, r7
 	ldr r0, [r5]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldr r1, [r10, #0x878]
 	mov r7, r0
 	cmp r1, #0
@@ -23601,7 +23601,7 @@ _020D15EC:
 	ldr r0, _020D1CE4 ; =gLogicThink
 	mov r2, #1
 	mov r1, r6
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	mov r0, r10
 	mov r1, r6
 	bl FUN_ov4_020d1cf4
@@ -24025,10 +24025,10 @@ _020D1CC0: .word unk_020A11DC
 _020D1CC4: .word unk_020A1278
 _020D1CC8: .word unk_020A1240
 _020D1CCC: .word gTaisenRouteProgress
-_020D1CD0: .word unk_020A1540
+_020D1CD0: .word gStorySceneProgress
 _020D1CD4: .word unk_020A1612
 _020D1CD8: .word gRouteTeamState
-_020D1CDC: .word unk_020A1664
+_020D1CDC: .word gRecruitmentCandidates
 _020D1CE0: .word unk_020A17A8
 _020D1CE4: .word gLogicThink
 _020D1CE8: .word g2DAdventureLogic
@@ -24120,11 +24120,11 @@ _020D1DFC:
 	mov r1, r9
 	mov r2, #1
 	str r3, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 	add sp, sp, #0x50
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020D1E2C: .word gLogicThink
-_020D1E30: .word unk_020A1540
+_020D1E30: .word gStorySceneProgress
 _020D1E34: .word 0x00007FFF
 	arm_func_end FUN_ov4_020d1cf4
 

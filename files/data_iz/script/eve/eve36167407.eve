@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"ふー　ちょっと{休|きゅう}けい。\nアメリカのファストフードって\nどれもこれも{大|おお}きいのよねえ…　げふ。", "", ""
     close_message
 }

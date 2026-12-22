@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"{見|み}てよ　ボクのイナズマ{焼|や}き！\nマヨネーズがイナズマの{形|かたち}に\nなっとるんや。", "", "", ""
     show_message @"これ　ここの{看板|かんばん}ムスメの\nリカちゃんが\n{考|かんが}えたメニューなんやって。", "", ""
     close_message

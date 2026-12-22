@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"この{噴水|ふんすい}に　コインをなげたら\n{願|ねが}いが　かなうらしいよ。", "", ""
     show_message @"ボクは　イナズマジャパンが\n{勝|か}てるように　お{願|ねが}いしたんだ。\n{絶対|ぜったい}　{優勝|ゆうしょう}してくれよな。", "", "", "", ""
     close_message

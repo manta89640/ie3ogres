@@ -1687,7 +1687,7 @@ _0211B698: .word gRouteTeamState
 _0211B69C: .word gSceneParams
 _0211B6A0: .word gTeamTacticsTable
 _0211B6A4: .word ov28_0211B864
-_0211B6A8: .word unk_0209A460
+_0211B6A8: .word gEnteredPassword
 _0211B6AC: .word gRecordManager
 _0211B6B0: .word g2DAdventureLogic
 _0211B6B4: .word g3DGameMapObject

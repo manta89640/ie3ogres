@@ -423,7 +423,7 @@ _0211A410:
 	mov r1, r4
 	bl _ZN8CUnitMan4initEt
 	add r0, r7, #0x1a0
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	add r0, r7, #0xf4
 	bl FUN_ov29_021204e8
 	add r0, r7, #0x10c
@@ -592,7 +592,7 @@ _0211A71C:
 	ldr r0, _0211A7E8 ; =gLogicThink
 	bl _ZN11CLogicThink19freeScoutSearchDataEv
 	ldr r0, _0211A7EC ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldr r5, _0211A7F0 ; =gConfig
 	ldr r1, _0211A7F4 ; =0x02123768
 	mov r0, r5
@@ -4386,7 +4386,7 @@ FUN_ov29_0211ddf8: ; 0x0211DDF8
 	bl _ZN9CRpgWorld18setPendingJoinUnitEii
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211DE4C: .word gAudioPlayer
-_0211DE50: .word unk_020AF740
+_0211DE50: .word gCapsuleSelection
 _0211DE54: .word gRpgWorld
 	arm_func_end FUN_ov29_0211ddf8
 
@@ -5409,7 +5409,7 @@ FUN_ov29_0211ec2c: ; 0x0211EC2C
 	bl _ZN9CRpgWorld18setPendingJoinUnitEii
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211EC84: .word gAudioPlayer
-_0211EC88: .word unk_020AF740
+_0211EC88: .word gCapsuleSelection
 _0211EC8C: .word gRpgWorld
 	arm_func_end FUN_ov29_0211ec2c
 

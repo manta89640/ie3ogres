@@ -12,7 +12,7 @@ function 1, 0x2000 {
         show_message @"{雷門|らいもん}{中|ちゅう}の{地下|ちか}にある\nエクストラ{対戦|たいせん}ルートで\n{変化|へんか}があったみたいだ！", "", "", "", "", ""
         close_message
         resume_bgm 0, 0, 500
-        op_40a5 43, 1
+        remove_item 43, 1
     }
     else 1 {
         set_text_speed 4

@@ -735,7 +735,7 @@ _0211F070:
 	mov r1, #8
 	bl _ZN11AudioPlayer10playEffectEi
 	ldr r0, _0211F210 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	add r0, r7, #0x3000
 	mov r1, #0xa
 	str r1, [r0, #0x3b8]

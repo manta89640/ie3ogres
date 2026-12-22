@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"オレは　{夏未|なつみ}さまファンクラブ{会長|かいちょう}！\n{夏未|なつみ}さまが{海外|かいがい}{留学|りゅうがく}から　ぶじに\nお{戻|もど}りになって{良|よ}かったのだ！", "", "", "", "", "", "", ""
     close_message
 }

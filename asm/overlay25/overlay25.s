@@ -957,26 +957,26 @@ _0211ABF8:
 	bl _ZN11CLogicThink18getCompanionRosterEi
 	mov r1, r8
 	mov r7, r0
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r1, r8
 	bl _Z18FindActiveUnitByNoii
 	mov r4, r6
 	str r0, [sp, #0x1c]
 	mov r0, r7
 	mov r1, r4
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r1, r8
 	bl _Z18FindActiveUnitByNoii
 	str r0, [sp, #0x20]
 	mov r0, r7
 	mov r1, r10
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r1, r8
 	bl _Z18FindActiveUnitByNoii
 	str r0, [sp, #0x24]
 	mov r0, r7
 	mov r1, #3
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r1, r8
 	bl _Z18FindActiveUnitByNoii
 	add r7, sp, #0x10
@@ -1429,7 +1429,7 @@ _0211B2F0:
 	mov r0, #1
 	bl _Z21SetupMainGraphicsModei
 	ldr r0, _0211B34C ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211B340: .word gSprButtonCtrl
 _0211B344: .word gSprAnimCtrl

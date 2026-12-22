@@ -1,5 +1,5 @@
 function 1, 0x2000, 1, 2 {
-    set &F2, add(35040000, op_40d9(L2))
+    set &F2, add(35040000, map_number(L2))
     if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(current_map_name()))
+    set &F2, add(35020000, map_number(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -181,7 +181,7 @@ function 11, 0x200A {
         }
     }
     wait 5
-    op_4037 0
+    set_minimap 0
     wait 5
     fade_out 0, 10
     free_effect 0
@@ -199,11 +199,11 @@ function 12, 0x200B {
 }
 function 13, 0x200C, 11 {
     set &G56, or(G56, 512)
-    op_4055 L11, 0
+    set_place_event L11, 0
     set &G25, L11
 }
 function 14, 0x200D, 12 {
-    op_4055 L12, G6
+    set_place_event L12, G6
 }
 function 15, 0x200E, 13 {
     set &G56, or(G56, 256)
@@ -212,13 +212,13 @@ function 15, 0x200E, 13 {
 function 16, 0x200F, 14 {
     timeline 0 {
         at_frame 0 {
-            op_403b L14
+            set_map_icons_visible L14
         }
         at_frame 0 {
-            op_402f L14
+            set_objective_text L14
         }
         at_frame 0 {
-            op_4084 0, L14
+            set_styled_map_marker 0, L14
         }
     }
 }
@@ -237,7 +237,7 @@ function 18, 0x2011, 16 {
     op_2010 L16
 }
 function 19, 0x2012 {
-    op_3093 1101, 2000
+    remove_actor_range 1101, 2000
 }
 function 20, 0x2013 {
     timeline 0 {
@@ -248,7 +248,7 @@ function 20, 0x2013 {
             op_3070 "■イベント開始"
         }
         at_frame 0 {
-            op_40ec 1, 1
+            set_event_movement_lock 1, 1
         }
     }
 }
@@ -271,7 +271,7 @@ function 22, 0x2015 {
             op_200f 1
         }
         at_frame 0 {
-            op_30fe
+            wait_event_movement
         }
         at_frame 0 {
             set &G56, and(G56, 65279)
@@ -291,7 +291,7 @@ function 23, 0x2016 {
             op_200f 1
         }
         at_frame 0 {
-            op_30fe
+            wait_event_movement
         }
         at_frame 0 {
             set &G56, and(G56, 65279)
@@ -303,103 +303,103 @@ function 23, 0x2016 {
     load_script_slot 2, G6
 }
 function 24, 0x2017 {
-    op_4055 20, G6
-    op_4055 22, G6
-    op_4055 23, G6
-    op_4055 24, G6
-    op_4055 25, G6
-    op_4055 26, G6
-    op_4055 27, G6
-    op_4055 28, G6
-    op_4055 29, G6
-    op_4055 30, G6
-    op_4055 41, G6
-    op_4055 43, G6
-    op_4055 44, G6
-    op_4055 62, G6
-    op_4055 64, G6
-    op_4055 65, G6
-    op_4055 66, G6
-    op_4055 83, G6
-    op_4055 85, G6
-    op_4055 86, G6
-    op_4055 104, G6
-    op_4055 106, G6
-    op_4055 107, G6
-    op_4055 125, G6
-    op_4055 127, G6
-    op_4055 128, G6
-    op_4055 146, G6
-    op_4055 148, G6
-    op_4055 149, G6
-    op_4055 167, G6
-    op_4055 169, G6
-    op_4055 170, G6
-    op_4055 188, G6
-    op_4055 190, G6
-    op_4055 191, G6
-    op_4055 192, G6
-    op_4055 193, G6
-    op_4055 209, G6
-    op_4055 230, G6
-    op_4055 233, G6
-    op_4055 232, G6
-    op_4055 251, G6
-    op_4055 253, G6
-    op_4055 254, G6
-    op_4055 272, G6
-    op_4055 274, G6
-    op_4055 275, G6
-    op_4055 276, G6
-    op_4055 293, G6
-    op_4055 295, G6
-    op_4055 296, G6
-    op_4055 297, G6
-    op_4055 314, G6
-    op_4055 316, G6
-    op_4055 317, G6
-    op_4055 318, G6
-    op_4055 335, G6
-    op_4055 337, G6
-    op_4055 338, G6
-    op_4055 339, G6
-    op_4055 356, G6
-    op_4055 358, G6
-    op_4055 359, G6
-    op_4055 377, G6
-    op_4055 379, G6
-    op_4055 380, G6
-    op_4055 381, G6
-    op_4055 398, G6
-    op_4055 400, G6
-    op_4055 401, G6
-    op_4055 402, G6
-    op_4055 419, G6
-    op_4055 421, G6
-    op_4055 422, G6
-    op_4055 423, G6
-    op_4055 440, G6
-    op_4055 442, G6
-    op_4055 443, G6
-    op_4055 461, G6
-    op_4055 463, G6
-    op_4055 464, G6
-    op_4055 465, G6
-    op_4055 482, G6
-    op_4055 484, G6
-    op_4055 485, G6
-    op_4055 486, G6
-    op_4055 503, G6
-    op_4055 487, G6
-    op_4055 488, G6
-    op_4055 224, G6
-    op_4055 18, G6
-    op_4055 228, G6
+    set_place_event 20, G6
+    set_place_event 22, G6
+    set_place_event 23, G6
+    set_place_event 24, G6
+    set_place_event 25, G6
+    set_place_event 26, G6
+    set_place_event 27, G6
+    set_place_event 28, G6
+    set_place_event 29, G6
+    set_place_event 30, G6
+    set_place_event 41, G6
+    set_place_event 43, G6
+    set_place_event 44, G6
+    set_place_event 62, G6
+    set_place_event 64, G6
+    set_place_event 65, G6
+    set_place_event 66, G6
+    set_place_event 83, G6
+    set_place_event 85, G6
+    set_place_event 86, G6
+    set_place_event 104, G6
+    set_place_event 106, G6
+    set_place_event 107, G6
+    set_place_event 125, G6
+    set_place_event 127, G6
+    set_place_event 128, G6
+    set_place_event 146, G6
+    set_place_event 148, G6
+    set_place_event 149, G6
+    set_place_event 167, G6
+    set_place_event 169, G6
+    set_place_event 170, G6
+    set_place_event 188, G6
+    set_place_event 190, G6
+    set_place_event 191, G6
+    set_place_event 192, G6
+    set_place_event 193, G6
+    set_place_event 209, G6
+    set_place_event 230, G6
+    set_place_event 233, G6
+    set_place_event 232, G6
+    set_place_event 251, G6
+    set_place_event 253, G6
+    set_place_event 254, G6
+    set_place_event 272, G6
+    set_place_event 274, G6
+    set_place_event 275, G6
+    set_place_event 276, G6
+    set_place_event 293, G6
+    set_place_event 295, G6
+    set_place_event 296, G6
+    set_place_event 297, G6
+    set_place_event 314, G6
+    set_place_event 316, G6
+    set_place_event 317, G6
+    set_place_event 318, G6
+    set_place_event 335, G6
+    set_place_event 337, G6
+    set_place_event 338, G6
+    set_place_event 339, G6
+    set_place_event 356, G6
+    set_place_event 358, G6
+    set_place_event 359, G6
+    set_place_event 377, G6
+    set_place_event 379, G6
+    set_place_event 380, G6
+    set_place_event 381, G6
+    set_place_event 398, G6
+    set_place_event 400, G6
+    set_place_event 401, G6
+    set_place_event 402, G6
+    set_place_event 419, G6
+    set_place_event 421, G6
+    set_place_event 422, G6
+    set_place_event 423, G6
+    set_place_event 440, G6
+    set_place_event 442, G6
+    set_place_event 443, G6
+    set_place_event 461, G6
+    set_place_event 463, G6
+    set_place_event 464, G6
+    set_place_event 465, G6
+    set_place_event 482, G6
+    set_place_event 484, G6
+    set_place_event 485, G6
+    set_place_event 486, G6
+    set_place_event 503, G6
+    set_place_event 487, G6
+    set_place_event 488, G6
+    set_place_event 224, G6
+    set_place_event 18, G6
+    set_place_event 228, G6
 }
 function 25, 0x2018, 17 {
     op_2014
     set &G6, add(31000000, mul(L17, 10000))
-    op_4063 L17
+    set_chapter_number L17
     set &G20, 0
     if lt(L17, 12) {
         set &G37, add(90, mul(L17, 10))
@@ -407,7 +407,7 @@ function 25, 0x2018, 17 {
     op_4097
     op_2017
     set &G31, 0
-    op_40f3 1, 1
+    apply_team_defaults 1, 1
     op_3070 "★次の章へ⇒⇒⇒%d★", G6
     queue_game_mode 3, G6
 }
@@ -427,34 +427,34 @@ function 28, 0x201B, 20, 21 {
 }
 function 29, 0x201C, 22, 23, 24 {
     set &G7, L22
-    op_402f 0
+    set_objective_text 0
     wait 20
     if not(eq(L24, 0)) {
-        op_402f 1, "もくてき", L24
+        set_objective_text 1, "もくてき", L24
     }
     else 1 {
-        op_402f 0
+        set_objective_text 0
     }
     if eq(L23, 1) {
         play_stream 0, "J14.SAD"
         wait 20
-        op_402f 0
+        set_objective_text 0
         wait 20
-        op_402f 1
+        set_objective_text 1
         wait 20
-        op_402f 0
+        set_objective_text 0
         wait 20
-        op_402f 1
+        set_objective_text 1
         wait 20
-        op_402f 0
+        set_objective_text 0
         wait 20
-        op_402f 1
+        set_objective_text 1
         wait 40
     }
     call_external 1, G7, 0x2000
 }
 function 30, 0x201D, 25 {
-    op_4054 L25, L25, G6
+    set_place_range L25, L25, G6
 }
 function 31, 0x201E {
     stop_bgm 0, 0, 1000
@@ -525,15 +525,15 @@ function 35, 0x2022 {
 function 36, 0x2023, 32 {
     set &G10, 3
     set &G45, 1
-    set &G26, op_40ca(2)
-    unload_event op_40ca(2)
+    set &G26, script_file_code(2)
+    unload_event script_file_code(2)
     apply_match_record L32
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L32
     op_3070 "■ゲームモード＝%d■", G10
 }
 function 37, 0x2024, 33 {
-    op_4091 L33
+    add_indexed_notice L33
     load_sprite 0, "ie0106"
     set_sprite_pos 0, 256, 41
     show_sprite 0, 1
@@ -553,7 +553,7 @@ function 37, 0x2024, 33 {
     free_sprite 0
 }
 function 38, 0x2025, 34 {
-    op_4093 L34
+    remove_indexed_notice L34
 }
 function 39, 0x2026, 35 {
     if and(le(21, L35), lt(L35, 42)) {
@@ -777,18 +777,18 @@ function 55, 0x2036, 48, 49, 50, 51, 52 {
     }
     fade_out 0
     set &G40, L52
-    op_407c L48, L50
-    op_4058 0
+    set_pending_join_unit L48, L50
+    set_adventure_mode 0
     op_307e 6
     set &G40, 0
     if eq(L52, 1) {
         op_40d1 L48, 1
     }
     if ne(party_status(L48), 0) {
-        op_3058 L48, L49, 479
+        load_adventure_actor L48, L49, 479
     }
     if or(and(eq(L49, 0), not(has_companion(L48))), ne(L49, 0)) {
-        op_3059 L48, L49
+        remove_adventure_actor L48, L49
     }
 }
 function 56, 0x2037, 48, 51, 52 {
@@ -797,17 +797,17 @@ function 56, 0x2037, 48, 51, 52 {
     }
     fade_out 0
     set &G40, L52
-    op_4058 0
+    set_adventure_mode 0
     op_307e 29
     set &G40, 0
     if eq(L52, 1) {
         op_40d1 L48, 1
     }
     if ne(party_status(op_410a()), 0) {
-        op_3058 L48, 0, 479
+        load_adventure_actor L48, 0, 479
     }
     if not(has_companion(L48)) {
-        op_3059 L48, 0
+        remove_adventure_actor L48, 0
     }
 }
 function 57, 0x2038 {
@@ -830,91 +830,91 @@ guard not(and(G57, 1)), eq(G10, 1) {
     op_2005 3001, 1, 0, 1
     timeline 0 {
         at_frame 0 {
-            op_306f 3001, 1, party_actor_unit(0), 0
+            face_adventure_actor 3001, 1, party_actor_unit(0), 0
         }
         at_frame 20 {
-            op_306f 3606, 1, party_actor_unit(0), 0
+            face_adventure_actor 3606, 1, party_actor_unit(0), 0
         }
         at_frame 30 {
-            op_306f 3747, 1, party_actor_unit(0), 0
+            face_adventure_actor 3747, 1, party_actor_unit(0), 0
         }
         at_frame 15 {
-            op_306f 3818, 1, party_actor_unit(0), 0
+            face_adventure_actor 3818, 1, party_actor_unit(0), 0
             open_unit_message 1, 3001, 1, 2, 389
             open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             show_message @"あっ！　あなたは…。"
-            op_3067 3606, 1, 0.199951171875, 20, 0.10009765625 &
+            jump_adventure_actor 3606, 1, 0.199951171875, 20, 0.10009765625 &
             open_unit_message 1, 3606, 0, 1, 402
             show_message @"うん？　おまえらもしかして\n{雷門|らいもん}サッカー{部|ぶ}か。\nＴＶで{見|み}たことがあるぜ。", "", "", ""
         }
     }
     timeline 0 {
         at_frame 0 {
-            op_305f 3818, 2, 50002, 1
+            play_actor_animation 3818, 2, 50002, 1
         }
         at_frame 60 {
-            op_305f 3818, 2, 50000, 1
-            op_3067 3818, 1, 0.199951171875, 20, 0.10009765625
+            play_actor_animation 3818, 2, 50000, 1
+            jump_adventure_actor 3818, 1, 0.199951171875, 20, 0.10009765625
         }
         at_frame 0 {
             open_unit_message 1, 3818, 0, 1, 401
             show_message @"へえ…　そりゃいいや。\nちょうど　ムシャクシャしてたんだ。\nオレたちとサッカーで{勝負|しょうぶ}しな！", ""
-            op_3067 1, 1, 0.199951171875, 20, 0.10009765625 &
+            jump_adventure_actor 1, 1, 0.199951171875, 20, 0.10009765625 &
             open_unit_message 1, 1, 0, 1, 403
             show_message @"{望|のぞ}むところだっ！\nサッカーバトルなら{負|ま}けないぞ！", "", ""
             close_message
         }
     }
-    op_4058 4
+    set_adventure_mode 4
     op_200a
-    op_3059 3001, 1
-    op_3059 3606, 1
-    op_3059 3747, 1
-    op_3059 3818, 1
+    remove_adventure_actor 3001, 1
+    remove_adventure_actor 3606, 1
+    remove_adventure_actor 3747, 1
+    remove_adventure_actor 3818, 1
     op_2019 10
     op_2023 36
 }
 function 60, 0x1013
 guard eq(G8, 10) {
     op_2000 65503, current_map_name()
-    op_3059 party_actor_unit(0), 0
-    op_3059 party_actor_unit(1), 0
-    op_3059 party_actor_unit(2), 0
-    op_3059 party_actor_unit(3), 0
-    op_3059 party_actor_unit(4), 0
-    op_3068 party_actor_unit(0), 0, 0
-    op_3068 party_actor_unit(1), 0, 0
-    op_3068 party_actor_unit(2), 0, 0
-    op_3068 party_actor_unit(3), 0, 0
-    op_3068 party_actor_unit(4), 0, 0
+    remove_adventure_actor party_actor_unit(0), 0
+    remove_adventure_actor party_actor_unit(1), 0
+    remove_adventure_actor party_actor_unit(2), 0
+    remove_adventure_actor party_actor_unit(3), 0
+    remove_adventure_actor party_actor_unit(4), 0
+    set_actor_visibility party_actor_unit(0), 0, 0
+    set_actor_visibility party_actor_unit(1), 0, 0
+    set_actor_visibility party_actor_unit(2), 0, 0
+    set_actor_visibility party_actor_unit(3), 0, 0
+    set_actor_visibility party_actor_unit(4), 0, 0
     op_2012
-    op_3058 1, 1, 403
-    op_3058 2, 1, 403
-    op_3058 11, 1, 403
-    op_3058 3, 1, 403
-    op_3058 3001, 1, 389
-    op_3058 3002, 1, 360
-    op_3058 3606, 1, 402
-    op_3058 3747, 1, 401
-    op_3058 3818, 1, 401
-    op_305a 1, 1, 22.550048828125, 0.2099609375, -10.10009765625
-    op_305a 2, 1, 23.85009765625, 0.2099609375, -11.14990234375
-    op_305a 11, 1, 23.449951171875, 0.2099609375, -9.60009765625
-    op_305a 3, 1, 22.300048828125, 0.2099609375, -11.199951171875
-    op_305a 3001, 1, 20.25, 0.2099609375, -13.25
-    op_305a 3002, 1, 29.14990234375, 0.2099609375, -8.10009765625
-    op_305a 3606, 1, 20.699951171875, 0.2099609375, -9.949951171875
-    op_305a 3747, 1, 20.550048828125, 0.2099609375, -11.14990234375
-    op_305a 3818, 1, 22.10009765625, 0.2099609375, -8.949951171875
-    op_306f 1, 1, 3606, 1
-    op_306f 2, 1, 3606, 1
-    op_306f 11, 1, 3606, 1
-    op_306f 3, 1, 3606, 1
-    op_306f 3001, 1, 3606, 1
-    op_305c 3002, 1, 180.0
-    op_306f 3606, 1, 1, 1
-    op_306f 3747, 1, 1, 1
-    op_306f 3818, 1, 1, 1
+    load_adventure_actor 1, 1, 403
+    load_adventure_actor 2, 1, 403
+    load_adventure_actor 11, 1, 403
+    load_adventure_actor 3, 1, 403
+    load_adventure_actor 3001, 1, 389
+    load_adventure_actor 3002, 1, 360
+    load_adventure_actor 3606, 1, 402
+    load_adventure_actor 3747, 1, 401
+    load_adventure_actor 3818, 1, 401
+    place_adventure_actor 1, 1, 22.550048828125, 0.2099609375, -10.10009765625
+    place_adventure_actor 2, 1, 23.85009765625, 0.2099609375, -11.14990234375
+    place_adventure_actor 11, 1, 23.449951171875, 0.2099609375, -9.60009765625
+    place_adventure_actor 3, 1, 22.300048828125, 0.2099609375, -11.199951171875
+    place_adventure_actor 3001, 1, 20.25, 0.2099609375, -13.25
+    place_adventure_actor 3002, 1, 29.14990234375, 0.2099609375, -8.10009765625
+    place_adventure_actor 3606, 1, 20.699951171875, 0.2099609375, -9.949951171875
+    place_adventure_actor 3747, 1, 20.550048828125, 0.2099609375, -11.14990234375
+    place_adventure_actor 3818, 1, 22.10009765625, 0.2099609375, -8.949951171875
+    face_adventure_actor 1, 1, 3606, 1
+    face_adventure_actor 2, 1, 3606, 1
+    face_adventure_actor 11, 1, 3606, 1
+    face_adventure_actor 3, 1, 3606, 1
+    face_adventure_actor 3001, 1, 3606, 1
+    set_actor_angle 3002, 1, 180.0
+    face_adventure_actor 3606, 1, 1, 1
+    face_adventure_actor 3747, 1, 1, 1
+    face_adventure_actor 3818, 1, 1, 1
     op_201b 1, 1
     op_3062 3, 21.570068359375, 0.2099609375, -10.0400390625, 0, 0.0
     op_3063 2, -36.0, 330.0, 0.0, 0, 0.0
@@ -932,10 +932,10 @@ guard eq(G8, 10) {
     wait 30
     timeline 0 {
         at_frame 0 {
-            op_3067 3606, 1, 0.199951171875, 20, 0.10009765625
-            op_305f 3606, 1, 50002, 1
+            jump_adventure_actor 3606, 1, 0.199951171875, 20, 0.10009765625
+            play_actor_animation 3606, 1, 50002, 1
             wait 60
-            op_305f 3606, 1, 50000, 1
+            play_actor_animation 3606, 1, 50000, 1
         }
         at_frame 0 {
             play_stream 0, "V0105a01.SAD", 0, 1 &
@@ -947,20 +947,20 @@ guard eq(G8, 10) {
     }
     timeline 0 {
         at_frame 0 {
-            op_3066 3606, 1, 21.5, 0.2099609375, -10.25, 0.0625
+            move_actor_speed 3606, 1, 21.5, 0.2099609375, -10.25, 0.0625
         }
         at_frame 15 {
-            op_3067 3, 1, 0.199951171875, 20, 0.10009765625
-            op_305f 3, 1, 50002, 1
-            op_305b 3, 1, 23.10009765625, 0.2099609375, -12.89990234375, 45
-            op_305f 3, 1, 50000, 1
+            jump_adventure_actor 3, 1, 0.199951171875, 20, 0.10009765625
+            play_actor_animation 3, 1, 50002, 1
+            move_actor_frames 3, 1, 23.10009765625, 0.2099609375, -12.89990234375, 45
+            play_actor_animation 3, 1, 50000, 1
         }
         at_frame 90 {
             op_3062 3, 24.31005859375, 0.2099609375, -9.550048828125, 1, 95.0
         }
         at_frame 0 {
-            op_3066 3002, 1, 27.25, 0.2099609375, -11.75, 0.02099609375
-            op_305c 3002, 1, 180.0
+            move_actor_speed 3002, 1, 27.25, 0.2099609375, -11.75, 0.02099609375
+            set_actor_angle 3002, 1, 180.0
             play_stream 0, "V0105a02.SAD", 0, 1 &
             open_unit_message 1, 3002, 0, 2, 360, -1
             open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
@@ -974,40 +974,40 @@ guard eq(G8, 10) {
             op_3062 3, 21.7900390625, 0.2099609375, -9.919921875, 1, 70.0
         }
         at_frame 70 {
-            op_305c 3818, 1, 0.0
+            set_actor_angle 3818, 1, 0.0
             op_2004 3818, 1, 0
-            op_3067 3818, 1, 0.25, 15, 0.10009765625
+            jump_adventure_actor 3818, 1, 0.25, 15, 0.10009765625
             wait 10
         }
     }
     timeline 0 {
         at_frame 0 {
-            op_305d 3818, 1, -90.0, 11, 1
+            rotate_adventure_actor 3818, 1, -90.0, 11, 1
         }
         at_frame 20 {
-            op_305d 3818, 1, 90.0, 11, 1
+            rotate_adventure_actor 3818, 1, 90.0, 11, 1
         }
         at_frame 40 {
-            op_305d 3818, 1, -90.0, 11, 1
+            rotate_adventure_actor 3818, 1, -90.0, 11, 1
         }
         at_frame 60 {
-            op_305d 3818, 1, 90.0, 11, 1
+            rotate_adventure_actor 3818, 1, 90.0, 11, 1
         }
         at_frame 72 {
-            op_305f 3818, 1, 50002, 1
-            op_305b 3818, 1, 21.550048828125, 0.2099609375, -8.699951171875, 48
+            play_actor_animation 3818, 1, 50002, 1
+            move_actor_frames 3818, 1, 21.550048828125, 0.2099609375, -8.699951171875, 48
         }
         at_frame 0 {
             op_2008 3818, 1, 0, 1, 3
         }
         at_frame 125 {
-            op_305d 3606, 1, 90.0, 14, 1
+            rotate_adventure_actor 3606, 1, 90.0, 14, 1
         }
         at_frame 135 {
-            op_305d 3747, 1, 45.0, 10, 1
+            rotate_adventure_actor 3747, 1, 45.0, 10, 1
         }
         at_frame 100 {
-            op_305d 3818, 1, -90.0, 11, 1 &
+            rotate_adventure_actor 3818, 1, -90.0, 11, 1 &
         }
         at_frame 110 {
             play_stream 0, "V0105a03.SAD", 0, 1 &
@@ -1015,8 +1015,8 @@ guard eq(G8, 10) {
             show_message @"うっ！\nな　なあ　これ{以上|いじょう}さわぐと\nマズいって…。", ""
             stop_stream 0, 0, 0
             close_message
-            op_305d 3606, 1, -90.0, 11, 1 &
-            op_305d 3747, 1, -90.0, 11, 1
+            rotate_adventure_actor 3606, 1, -90.0, 11, 1 &
+            rotate_adventure_actor 3747, 1, -90.0, 11, 1
             wait 10
         }
     }
@@ -1030,14 +1030,14 @@ guard eq(G8, 10) {
     }
     timeline 0 {
         at_frame 0 {
-            op_305f 3606, 1, 50002, 1
-            op_305b 3606, 1, 20.699951171875, 0.2099609375, -9.85009765625, 60
-            op_305f 3606, 1, 50000, 1
+            play_actor_animation 3606, 1, 50002, 1
+            move_actor_frames 3606, 1, 20.699951171875, 0.2099609375, -9.85009765625, 60
+            play_actor_animation 3606, 1, 50000, 1
         }
         at_frame 10 {
-            op_305f 3747, 1, 50002, 1
-            op_305b 3747, 1, 20.050048828125, 0.2099609375, -10.949951171875, 60
-            op_305f 3747, 1, 50000, 1
+            play_actor_animation 3747, 1, 50002, 1
+            move_actor_frames 3747, 1, 20.050048828125, 0.2099609375, -10.949951171875, 60
+            play_actor_animation 3747, 1, 50000, 1
         }
         at_frame 0 {
             play_stream 0, "V0105a04.SAD", 0, 1 &
@@ -1049,71 +1049,71 @@ guard eq(G8, 10) {
     }
     timeline 0 {
         at_frame 0 {
-            op_305d 3606, 1, 540.0, 25, 1
+            rotate_adventure_actor 3606, 1, 540.0, 25, 1
         }
         at_frame 0 {
-            op_3067 3606, 1, 0.25, 25, 0.10009765625
+            jump_adventure_actor 3606, 1, 0.25, 25, 0.10009765625
         }
         at_frame 0 {
-            op_305d 3747, 1, 540.0, 20, 1
+            rotate_adventure_actor 3747, 1, 540.0, 20, 1
         }
         at_frame 0 {
-            op_3067 3747, 1, 0.25, 20, 0.10009765625
+            jump_adventure_actor 3747, 1, 0.25, 20, 0.10009765625
         }
         at_frame 0 {
-            op_305d 3818, 1, -450.0, 20, 1
+            rotate_adventure_actor 3818, 1, -450.0, 20, 1
         }
         at_frame 0 {
-            op_3067 3818, 1, 0.25, 20, 0.10009765625
+            jump_adventure_actor 3818, 1, 0.25, 20, 0.10009765625
         }
     }
-    op_3066 3606, 1, 13.0, 0.2099609375, -5.75, 0.080078125 &
+    move_actor_speed 3606, 1, 13.0, 0.2099609375, -5.75, 0.080078125 &
     wait 10
-    op_3066 3747, 1, 12.5, 0.2099609375, -7.25, 0.074951171875 &
+    move_actor_speed 3747, 1, 12.5, 0.2099609375, -7.25, 0.074951171875 &
     wait 5
-    op_3066 3818, 1, 13.64990234375, 0.2099609375, -4.449951171875, 0.090087890625 &
+    move_actor_speed 3818, 1, 13.64990234375, 0.2099609375, -4.449951171875, 0.090087890625 &
     wait 25
     op_2005 3, 1, 0, 1
-    op_3066 3, 1, 22.25, 0.2099609375, -11.699951171875, 0.0625
-    op_306f 3, 1, 3606, 1
-    op_3066 3002, 1, 22.800048828125, 0.2099609375, -20.39990234375, 0.031005859375 &
-    op_3067 3, 1, 0.199951171875, 20, 0.10009765625
-    op_3067 3, 1, 0.199951171875, 20, 0.10009765625
-    op_3067 3, 1, 0.199951171875, 20, 0.10009765625 &
+    move_actor_speed 3, 1, 22.25, 0.2099609375, -11.699951171875, 0.0625
+    face_adventure_actor 3, 1, 3606, 1
+    move_actor_speed 3002, 1, 22.800048828125, 0.2099609375, -20.39990234375, 0.031005859375 &
+    jump_adventure_actor 3, 1, 0.199951171875, 20, 0.10009765625
+    jump_adventure_actor 3, 1, 0.199951171875, 20, 0.10009765625
+    jump_adventure_actor 3, 1, 0.199951171875, 20, 0.10009765625 &
     wait 20
-    op_3066 1, 1, 21.35009765625, 0.2099609375, -9.5, 0.02099609375
+    move_actor_speed 1, 1, 21.35009765625, 0.2099609375, -9.5, 0.02099609375
     wait 30
     open_unit_message 1, 1, 8, 2, 403
     show_message @"あいつら　{急|きゅう}にどうしたんだろ？", ""
     open_unit_message 1, 3, 0, 1, 403
     show_message @"{何|なに}かおどろいているみたい\nだったッスけど\nもしかして{誰|だれ}かいたんッスかね？", "", ""
     close_message
-    op_305d 3, 1, -225.0, 23, 1
+    rotate_adventure_actor 3, 1, -225.0, 23, 1
     wait 15
-    op_305d 3, 1, 90.0, 11, 1
+    rotate_adventure_actor 3, 1, 90.0, 11, 1
     wait 15
-    op_305d 3, 1, -90.0, 11, 1
+    rotate_adventure_actor 3, 1, -90.0, 11, 1
     wait 15
-    op_305d 3, 1, 90.0, 11, 1
+    rotate_adventure_actor 3, 1, 90.0, 11, 1
     wait 15
-    op_305d 3, 1, -90.0, 11, 1
+    rotate_adventure_actor 3, 1, -90.0, 11, 1
     wait 25
     wait 20
-    op_305a 3606, 1, -30.0, 0.2099609375, -9.949951171875
-    op_305a 3747, 1, -30.0, 0.2099609375, -11.14990234375
-    op_305a 3818, 1, -30.0, 0.2099609375, -8.449951171875
+    place_adventure_actor 3606, 1, -30.0, 0.2099609375, -9.949951171875
+    place_adventure_actor 3747, 1, -30.0, 0.2099609375, -11.14990234375
+    place_adventure_actor 3818, 1, -30.0, 0.2099609375, -8.449951171875
     timeline 0 {
         at_frame 15 {
-            op_305d 1, 1, 90.0, 14, 1
+            rotate_adventure_actor 1, 1, 90.0, 14, 1
         }
         at_frame 20 {
-            op_306f 2, 1, 3001, 1
+            face_adventure_actor 2, 1, 3001, 1
         }
         at_frame 25 {
-            op_306f 11, 1, 3001, 1
+            face_adventure_actor 11, 1, 3001, 1
         }
         at_frame 35 {
-            op_306f 3, 1, 3001, 1
+            face_adventure_actor 3, 1, 3001, 1
         }
         at_frame 0 {
             open_unit_message 1, 3001, 1, 2, 389
@@ -1124,30 +1124,30 @@ guard eq(G8, 10) {
     }
     timeline 0 {
         at_frame 0 {
-            op_3066 3001, 1, 21.050048828125, 0.2099609375, -10.60009765625, 0.0625
+            move_actor_speed 3001, 1, 21.050048828125, 0.2099609375, -10.60009765625, 0.0625
         }
         at_frame 0 {
             op_3062 3, 20.919921875, 0.2099609375, -10.409912109375, 1, 45.0
         }
         at_frame 45 {
-            op_306f 2, 1, 3001, 1
+            face_adventure_actor 2, 1, 3001, 1
         }
         at_frame 40 {
-            op_306f 11, 1, 3001, 1
+            face_adventure_actor 11, 1, 3001, 1
         }
         at_frame 35 {
-            op_306f 3, 1, 3001, 1
+            face_adventure_actor 3, 1, 3001, 1
         }
         at_frame 55 {
-            op_306f 3, 1, 3001, 1
+            face_adventure_actor 3, 1, 3001, 1
         }
     }
     timeline 0 {
         at_frame 0 {
-            op_305f 3001, 1, 50002, 1
+            play_actor_animation 3001, 1, 50002, 1
         }
         at_frame 60 {
-            op_305f 3001, 1, 50000, 1
+            play_actor_animation 3001, 1, 50000, 1
         }
         at_frame 0 {
             open_unit_message 1, 3001, 1, 2, 389
@@ -1156,15 +1156,15 @@ guard eq(G8, 10) {
             open_unit_message 1, 3001, 0, 1, 389
             open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             show_message @"あ　でも　{円堂|えんどう}さんのサッカーが\nこの{目|め}で{見|み}られたのは\nラッキーだったかな。", "", "", ""
-            op_3067 1, 1, 0.14990234375, 15, 0.10009765625 &
+            jump_adventure_actor 1, 1, 0.14990234375, 15, 0.10009765625 &
             open_unit_message 1, 1, 2, 1, 403
             show_message @"えっ？\nオレのこと　{知|し}っているのか。", ""
         }
     }
     timeline 0 {
         at_frame 0 {
-            op_3067 3001, 1, 0.199951171875, 15, 0.10009765625
-            op_3067 3001, 1, 0.199951171875, 15, 0.10009765625
+            jump_adventure_actor 3001, 1, 0.199951171875, 15, 0.10009765625
+            jump_adventure_actor 3001, 1, 0.199951171875, 15, 0.10009765625
         }
         at_frame 0 {
             open_unit_message 1, 3001, 0, 1, 389
@@ -1174,10 +1174,10 @@ guard eq(G8, 10) {
     }
     timeline 0 {
         at_frame 0 {
-            op_305f 3001, 1, 50002, 1
+            play_actor_animation 3001, 1, 50002, 1
         }
         at_frame 60 {
-            op_305f 3001, 1, 50000, 1
+            play_actor_animation 3001, 1, 50000, 1
         }
         at_frame 0 {
             open_unit_message 1, 3001, 0, 1, 389
@@ -1188,10 +1188,10 @@ guard eq(G8, 10) {
     }
     timeline 0 {
         at_frame 0 {
-            op_3066 2, 1, 22.800048828125, 0.2099609375, -10.64990234375, 0.034912109375
+            move_actor_speed 2, 1, 22.800048828125, 0.2099609375, -10.64990234375, 0.034912109375
         }
         at_frame 15 {
-            op_305d 3001, 1, -90.0, 14, 1
+            rotate_adventure_actor 3001, 1, -90.0, 14, 1
         }
         at_frame 35 {
             open_unit_message 1, 2, 2, 2, 403
@@ -1200,30 +1200,30 @@ guard eq(G8, 10) {
     }
     timeline 0 {
         at_frame 0 {
-            op_305d 3001, 1, 90.0, 15, 1
+            rotate_adventure_actor 3001, 1, 90.0, 15, 1
         }
         at_frame 20 {
-            op_305f 3001, 1, 50002, 1
+            play_actor_animation 3001, 1, 50002, 1
         }
         at_frame 80 {
-            op_305f 3001, 1, 50000, 1
+            play_actor_animation 3001, 1, 50000, 1
         }
         at_frame 0 {
             open_unit_message 1, 3001, 0, 1, 389
             open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             show_message @"あの　{学校|がっこう}まで\nいっしょに{行|い}っていいですか？\n{道|みち}　よくわからなくって…　へへ。", "", "", ""
-            op_3067 1, 1, 0.25, 22, 0.10009765625 &
+            jump_adventure_actor 1, 1, 0.25, 22, 0.10009765625 &
             open_unit_message 1, 1, 2, 1, 403
             show_message @"もちろん！\nよろしくな　えーっと…。"
         }
     }
     timeline 0 {
         at_frame 0 {
-            op_305f 3001, 1, 50002, 1
+            play_actor_animation 3001, 1, 50002, 1
         }
         at_frame 45 {
-            op_305f 3001, 1, 50000, 1
-            op_3067 3001, 1, 0.25, 25, 0.10009765625
+            play_actor_animation 3001, 1, 50000, 1
+            jump_adventure_actor 3001, 1, 0.25, 25, 0.10009765625
         }
         at_frame 0 {
             open_unit_message 1, 3001, 0, 1, 389
@@ -1233,16 +1233,16 @@ guard eq(G8, 10) {
     }
     timeline 0 {
         at_frame 0 {
-            op_305f 1, 1, 50002, 1
+            play_actor_animation 1, 1, 50002, 1
         }
         at_frame 60 {
-            op_305f 1, 1, 50000, 1
+            play_actor_animation 1, 1, 50000, 1
         }
         at_frame 45 {
-            op_305f 3001, 1, 50002, 1
+            play_actor_animation 3001, 1, 50002, 1
         }
         at_frame 105 {
-            op_305f 3001, 1, 50000, 1
+            play_actor_animation 3001, 1, 50000, 1
         }
         at_frame 0 {
             stop_bgm 0, 0, 500
@@ -1255,22 +1255,22 @@ guard eq(G8, 10) {
             op_201f 3, 1
         }
         at_frame 80 {
-            op_305f 3, 1, 50002, 1
+            play_actor_animation 3, 1, 50002, 1
         }
         at_frame 140 {
-            op_305f 3, 1, 50000, 1
+            play_actor_animation 3, 1, 50000, 1
         }
         at_frame 80 {
-            op_306f 1, 1, 3, 1
+            face_adventure_actor 1, 1, 3, 1
         }
         at_frame 100 {
-            op_306f 2, 1, 3, 1
+            face_adventure_actor 2, 1, 3, 1
         }
         at_frame 110 {
-            op_306f 11, 1, 3, 1
+            face_adventure_actor 11, 1, 3, 1
         }
         at_frame 160 {
-            op_306f 3001, 1, 3, 1
+            face_adventure_actor 3001, 1, 3, 1
         }
         at_frame 150 {
             open_unit_message 1, 3, 0, 2, 403
@@ -1317,25 +1317,25 @@ guard eq(G8, 10) {
     play_se 1, 203
     op_2022
     wait 30
-    op_305f 3, 1, 50002, 1
+    play_actor_animation 3, 1, 50002, 1
     wait 60
-    op_305f 3, 1, 50000, 1
+    play_actor_animation 3, 1, 50000, 1
     open_unit_message 1, 3, 5, 2, 403
     show_message @"び　びっくりした…。\nまだ{耳|みみ}がキンキンするッス。", ""
     open_unit_message 1, 1, 2, 1, 403
     show_message @"は　はは…。\nでも　とっても{驚|おどろ}くことって\nいったいなんだろう？", ""
     timeline 0 {
         at_frame 10 {
-            op_306f 1, 1, 2, 1
+            face_adventure_actor 1, 1, 2, 1
         }
         at_frame 15 {
-            op_306f 11, 1, 2, 1
+            face_adventure_actor 11, 1, 2, 1
         }
         at_frame 20 {
-            op_306f 3, 1, 2, 1
+            face_adventure_actor 3, 1, 2, 1
         }
         at_frame 20 {
-            op_306f 3001, 1, 2, 1
+            face_adventure_actor 3001, 1, 2, 1
         }
         at_frame 0 {
             open_unit_message 1, 2, 2, 1, 403
@@ -1344,15 +1344,15 @@ guard eq(G8, 10) {
     }
     timeline 0 {
         at_frame 0 {
-            op_3067 3, 1, 0.25, 25, 0.10009765625
-            op_3067 3, 1, 0.050048828125, 5, 0.10009765625
-            op_3067 3, 1, 0.050048828125, 5, 0.10009765625
-            op_3067 3, 1, 0.050048828125, 5, 0.10009765625
-            op_3067 3, 1, 0.050048828125, 5, 0.10009765625
-            op_3067 3, 1, 0.050048828125, 5, 0.10009765625
-            op_3067 3, 1, 0.050048828125, 5, 0.10009765625
-            op_3067 3, 1, 0.050048828125, 5, 0.10009765625
-            op_3067 3, 1, 0.050048828125, 5, 0.10009765625
+            jump_adventure_actor 3, 1, 0.25, 25, 0.10009765625
+            jump_adventure_actor 3, 1, 0.050048828125, 5, 0.10009765625
+            jump_adventure_actor 3, 1, 0.050048828125, 5, 0.10009765625
+            jump_adventure_actor 3, 1, 0.050048828125, 5, 0.10009765625
+            jump_adventure_actor 3, 1, 0.050048828125, 5, 0.10009765625
+            jump_adventure_actor 3, 1, 0.050048828125, 5, 0.10009765625
+            jump_adventure_actor 3, 1, 0.050048828125, 5, 0.10009765625
+            jump_adventure_actor 3, 1, 0.050048828125, 5, 0.10009765625
+            jump_adventure_actor 3, 1, 0.050048828125, 5, 0.10009765625
         }
         at_frame 0 {
             open_unit_message 1, 3, 5, 1, 403
@@ -1367,40 +1367,40 @@ guard eq(G8, 10) {
     show_message @"{雷門|らいもん}{中|ちゅう}へ\n{行|い}けるようになりました！", "", "", "" &
     op_2039
     fade_out 1, 15
-    op_3058 1, 1, 403
-    op_3058 2, 1, 403
-    op_3058 11, 1, 403
-    op_3058 3, 1, 403
-    op_3058 3001, 1, 403
-    op_3058 3002, 1, 403
-    op_3058 3606, 1, 479
-    op_3058 3747, 1, 479
-    op_3058 3818, 1, 479
-    op_3059 1, 1
-    op_3059 2, 1
-    op_3059 11, 1
-    op_3059 3, 1
-    op_3059 3001, 1
-    op_3059 3002, 1
-    op_3059 3606, 1
-    op_3059 3747, 1
-    op_3059 3818, 1
-    op_3058 party_actor_unit(0), 0, 403
-    op_305a party_actor_unit(0), 0, 23.25, 0.2099609375, -10.35009765625
-    op_305c party_actor_unit(0), 0, 0.0
-    op_3058 party_actor_unit(1), 0, 403
-    op_305a party_actor_unit(1), 0, 21.75, 0.2099609375, -10.64990234375
-    op_305c party_actor_unit(1), 0, 0.0
-    op_3058 party_actor_unit(2), 0, 403
-    op_305a party_actor_unit(2), 0, 22.10009765625, 0.2099609375, -9.85009765625
-    op_305c party_actor_unit(2), 0, 0.0
-    op_3058 party_actor_unit(3), 0, 403
-    op_305a party_actor_unit(3), 0, 22.550048828125, 0.2099609375, -8.89990234375
-    op_305c party_actor_unit(3), 0, 0.0
-    op_3058 3001, 0, 389
-    op_305a 3001, 0, 21.10009765625, 0.2099609375, -9.300048828125
-    op_305c 3001, 0, 0.0
-    op_4022 3001, 0, 1, 4
+    load_adventure_actor 1, 1, 403
+    load_adventure_actor 2, 1, 403
+    load_adventure_actor 11, 1, 403
+    load_adventure_actor 3, 1, 403
+    load_adventure_actor 3001, 1, 403
+    load_adventure_actor 3002, 1, 403
+    load_adventure_actor 3606, 1, 479
+    load_adventure_actor 3747, 1, 479
+    load_adventure_actor 3818, 1, 479
+    remove_adventure_actor 1, 1
+    remove_adventure_actor 2, 1
+    remove_adventure_actor 11, 1
+    remove_adventure_actor 3, 1
+    remove_adventure_actor 3001, 1
+    remove_adventure_actor 3002, 1
+    remove_adventure_actor 3606, 1
+    remove_adventure_actor 3747, 1
+    remove_adventure_actor 3818, 1
+    load_adventure_actor party_actor_unit(0), 0, 403
+    place_adventure_actor party_actor_unit(0), 0, 23.25, 0.2099609375, -10.35009765625
+    set_actor_angle party_actor_unit(0), 0, 0.0
+    load_adventure_actor party_actor_unit(1), 0, 403
+    place_adventure_actor party_actor_unit(1), 0, 21.75, 0.2099609375, -10.64990234375
+    set_actor_angle party_actor_unit(1), 0, 0.0
+    load_adventure_actor party_actor_unit(2), 0, 403
+    place_adventure_actor party_actor_unit(2), 0, 22.10009765625, 0.2099609375, -9.85009765625
+    set_actor_angle party_actor_unit(2), 0, 0.0
+    load_adventure_actor party_actor_unit(3), 0, 403
+    place_adventure_actor party_actor_unit(3), 0, 22.550048828125, 0.2099609375, -8.89990234375
+    set_actor_angle party_actor_unit(3), 0, 0.0
+    load_adventure_actor 3001, 0, 389
+    place_adventure_actor 3001, 0, 21.10009765625, 0.2099609375, -9.300048828125
+    set_actor_angle 3001, 0, 0.0
+    attach_companion 3001, 0, 1, 4
     op_201a 10400
     op_2002
     op_201d 22

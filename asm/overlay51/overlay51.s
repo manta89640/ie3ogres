@@ -2875,7 +2875,7 @@ _0211C7B8:
 	add sp, sp, #0x18
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211C7D4: .word ov51_0211E190
-_0211C7D8: .word unk_0209A460
+_0211C7D8: .word gEnteredPassword
 _0211C7DC: .word ov51_0211E1DC
 _0211C7E0: .word ov51_0211E1B4
 _0211C7E4: .word ov51_0211E1F0
@@ -4628,7 +4628,7 @@ _0211E04C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211E068: .word gSceneParams
 _0211E06C: .word gSprAnimCtrl
-_0211E070: .word unk_0209A460
+_0211E070: .word gEnteredPassword
 _0211E074: .word gDeltaTime
 	arm_func_end FUN_ov51_0211de34
 

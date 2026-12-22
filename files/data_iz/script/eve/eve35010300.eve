@@ -13,7 +13,7 @@ function 1, 0x2000 {
     show_message "ねっけつポイントを　つかって\\n%2F回復できます。", "かいふく"
     set &F1, op_40b0(1)
     op_3070 "◆◆◆消費ポイント＝%d", F1
-    op_4098 1
+    set_money_display 1
     set_text_speed 4
     open_message_window 5, 1, 0, 0, 0, 0
     show_message "%dポイントかかります。\\nよろしいでしょうか？", F1 &
@@ -32,7 +32,7 @@ function 1, 0x2000 {
             set &F1, sub(F1, F2)
             op_3070 "◆◆◆消費ポイント＝%d", F1
             add_money F1
-            op_4098 1
+            set_money_display 1
             load_se_bank 1, "2D_402"
             play_se 1, 852 &
             op_308f
@@ -44,5 +44,5 @@ function 1, 0x2000 {
     }
     else 1 {
     }
-    op_4098 0
+    set_money_display 0
 }

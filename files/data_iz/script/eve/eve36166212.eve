@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"サッカー{協会|きょうかい}の{会長|かいちょう}は\n{雷門|らいもん}　{総一郎|そういちろう}さんっていうんだ。\nキミたちは　よく{知|し}ってるかな。", "", "", "", "", ""
     close_message
 }

@@ -66,11 +66,11 @@
 .public FUN_ov16_02117598
 .public FUN_ov16_02117744
 .public _ZN17C2DAdventureLogic13findUnitActorEii
-.public FUN_020552cc
+.public _ZN17C2DAdventureLogic12getActorByIdEi
 .public FUN_ov16_0211689c
 .public FUN_ov16_0211685c
 .public FUN_ov16_02114bf8
-.public FUN_020543f4
+.public _ZN8CActor2D9isVisibleEv
 .public FUN_02055bf8
 .public FUN_ov16_02117414
 .public FUN_ov16_0211748c

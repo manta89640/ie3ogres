@@ -98,7 +98,7 @@
 .public _Z18FindActiveUnitByNoii
 .public _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
 .public gLogicThink
-.public unk_020A1540
+.public gStorySceneProgress
 .public _ZN12C3DPlaneCtrl9clearFlagEit
 .public _ZN4Unit9getUnitIdEv
 .public _ZN4Unit8getLevelEv

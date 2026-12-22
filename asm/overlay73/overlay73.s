@@ -2220,7 +2220,7 @@ _0211BE38:
 	add r0, r0, #0x1800
 	bl _ZN8CUnitMan8finalizeEv
 	ldr r0, _0211BEBC ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldr r0, [r6, #4]
 	add r0, r0, #0x1000
 	ldrb r0, [r0, #0x958]
@@ -2246,7 +2246,7 @@ _0211BE6C:
 _0211BEA4: .word gBgMenuRadioButton
 _0211BEA8: .word g3DPlaneCtrl
 _0211BEAC: .word 0x0400000E
-_0211BEB0: .word unk_020A1540
+_0211BEB0: .word gStorySceneProgress
 _0211BEB4: .word gGameData
 _0211BEB8: .word gRouteTeamState
 _0211BEBC: .word gUnitMan
@@ -2683,7 +2683,7 @@ _0211C434:
 	ldr r0, [r4, #4]
 	add r0, r0, #0x15c
 	add r0, r0, #0x1800
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	mov r1, #0x63
 	ldr r0, _0211C900 ; =gLogicThink
 	strb r1, [r5, #0x22]

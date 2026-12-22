@@ -314,8 +314,8 @@ _0205484C:
 	bx lr
 	arm_func_end FUN_02054834
 
-	arm_func_start FUN_02054854
-FUN_02054854: ; 0x02054854
+	arm_func_start _ZN15SPartyActorList13registerActorEi
+_ZN15SPartyActorList13registerActorEi: ; 0x02054854
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -330,7 +330,7 @@ FUN_02054854: ; 0x02054854
 	ldrne r4, [r6, #0x10]
 	mov r0, r4
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_02054854
+	arm_func_end _ZN15SPartyActorList13registerActorEi
 
 	arm_func_start FUN_0205488c
 FUN_0205488c: ; 0x0205488C
@@ -665,7 +665,7 @@ _02054C80:
 _02054C90:
 	add r1, sp, #0
 	mov r0, r4
-	bl FUN_020535bc
+	bl _Z17GetPlanarDistancePK7VecFx32S1_
 	ldrb r1, [sp, #0x34]
 	cmp r1, #0
 	beq _02054CD0
@@ -1047,8 +1047,8 @@ _02055198: .word gLogicThink
 _0205519C: .word 0x00000555
 	arm_func_end FUN_02055004
 
-	arm_func_start FUN_020551a0
-FUN_020551a0: ; 0x020551A0
+	arm_func_start _ZN17C2DAdventureLogic15updateUnitActorEiii
+_ZN17C2DAdventureLogic15updateUnitActorEiii: ; 0x020551A0
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x68
 	mov r5, r1
@@ -1103,7 +1103,7 @@ _02055260:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0205526C: .word 0x00000FFF
 _02055270: .word gLogicThink
-	arm_func_end FUN_020551a0
+	arm_func_end _ZN17C2DAdventureLogic15updateUnitActorEiii
 
 	arm_func_start _ZN17C2DAdventureLogic11removeActorEi
 _ZN17C2DAdventureLogic11removeActorEi: ; 0x02055274
@@ -1136,13 +1136,13 @@ _020552AC:
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_02055294
 
-	arm_func_start FUN_020552cc
-FUN_020552cc: ; 0x020552CC
+	arm_func_start _ZN17C2DAdventureLogic12getActorByIdEi
+_ZN17C2DAdventureLogic12getActorByIdEi: ; 0x020552CC
 	ldr r12, _020552D8 ; =FUN_020548c4
 	mov r2, #0
 	bx r12
 _020552D8: .word FUN_020548c4
-	arm_func_end FUN_020552cc
+	arm_func_end _ZN17C2DAdventureLogic12getActorByIdEi
 
 	arm_func_start _ZN17C2DAdventureLogic13getPartyActorEi
 _ZN17C2DAdventureLogic13getPartyActorEi: ; 0x020552DC
@@ -1353,8 +1353,8 @@ FUN_02055528: ; 0x02055528
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_02055528
 
-	arm_func_start FUN_02055558
-FUN_02055558: ; 0x02055558
+	arm_func_start _ZN17C2DAdventureLogic13setActorAngleEit
+_ZN17C2DAdventureLogic13setActorAngleEit: ; 0x02055558
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r5, #0
 	mov r6, r2
@@ -1373,7 +1373,7 @@ FUN_02055558: ; 0x02055558
 	bl FUN_02054398
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_02055558
+	arm_func_end _ZN17C2DAdventureLogic13setActorAngleEit
 
 	arm_func_start FUN_020555a0
 FUN_020555a0: ; 0x020555A0
@@ -1398,8 +1398,8 @@ _020555C0:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_020555a0
 
-	arm_func_start FUN_020555e8
-FUN_020555e8: ; 0x020555E8
+	arm_func_start _ZN17C2DAdventureLogic10placeActorEillliii
+_ZN17C2DAdventureLogic10placeActorEillliii: ; 0x020555E8
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x14
 	mov r5, r1
@@ -1432,7 +1432,7 @@ FUN_020555e8: ; 0x020555E8
 	beq _02055690
 	ldr r1, [r4, #0x5c]
 	add r0, r5, #0x28
-	bl FUN_02054854
+	bl _ZN15SPartyActorList13registerActorEi
 	cmp r0, #0
 	blt _02055690
 	ldr r1, [sp, #0x40]
@@ -1480,7 +1480,7 @@ _0205570C:
 	stmia r6, {r0, r1, r2}
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_020555e8
+	arm_func_end _ZN17C2DAdventureLogic10placeActorEillliii
 
 	arm_func_start FUN_02055720
 FUN_02055720: ; 0x02055720
@@ -1517,8 +1517,8 @@ _02055778:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_02055720
 
-	arm_func_start FUN_02055798
-FUN_02055798: ; 0x02055798
+	arm_func_start _ZN17C2DAdventureLogic18setActorUpdateFlagEi
+_ZN17C2DAdventureLogic18setActorUpdateFlagEi: ; 0x02055798
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, #0
 	mov r4, r1
@@ -1530,13 +1530,13 @@ FUN_02055798: ; 0x02055798
 _020557B8:
 	mov r0, r5
 	mov r1, r4
-	bl FUN_02054424
+	bl _ZN8CActor2D10setVisibleEi
 	add r6, r6, #1
 	cmp r6, #0x18
 	add r5, r5, #0xd4
 	blt _020557B8
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_02055798
+	arm_func_end _ZN17C2DAdventureLogic18setActorUpdateFlagEi
 
 	arm_func_start FUN_020557d8
 FUN_020557d8: ; 0x020557D8
@@ -1596,8 +1596,8 @@ FUN_0205586c: ; 0x0205586C
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_0205586c
 
-	arm_func_start FUN_02055890
-FUN_02055890: ; 0x02055890
+	arm_func_start _ZN17C2DAdventureLogic14setLeaderActorEii
+_ZN17C2DAdventureLogic14setLeaderActorEii: ; 0x02055890
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r5, #0
 	mov r6, r2
@@ -1640,7 +1640,7 @@ FUN_02055890: ; 0x02055890
 	bl FUN_020557d8
 	mov r0, #1
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_02055890
+	arm_func_end _ZN17C2DAdventureLogic14setLeaderActorEii
 
 	arm_func_start _ZN17C2DAdventureLogic11detachActorEii
 _ZN17C2DAdventureLogic11detachActorEii: ; 0x02055938
@@ -1685,8 +1685,8 @@ FUN_020559a0: ; 0x020559A0
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_020559a0
 
-	arm_func_start FUN_020559c0
-FUN_020559c0: ; 0x020559C0
+	arm_func_start _ZN17C2DAdventureLogic18refreshLeaderActorEi
+_ZN17C2DAdventureLogic18refreshLeaderActorEi: ; 0x020559C0
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	add r0, r6, #0x28
@@ -1713,7 +1713,7 @@ FUN_020559c0: ; 0x020559C0
 	bl FUN_020557d8
 	mov r0, #1
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_020559c0
+	arm_func_end _ZN17C2DAdventureLogic18refreshLeaderActorEi
 
 	arm_func_start FUN_02055a28
 FUN_02055a28: ; 0x02055A28
@@ -1739,8 +1739,8 @@ FUN_02055a48: ; 0x02055A48
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_02055a48
 
-	arm_func_start FUN_02055a68
-FUN_02055a68: ; 0x02055A68
+	arm_func_start _ZN17C2DAdventureLogic16attachGuestActorEi
+_ZN17C2DAdventureLogic16attachGuestActorEi: ; 0x02055A68
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r5, #0
 	mov r2, r5
@@ -1775,7 +1775,7 @@ FUN_02055a68: ; 0x02055A68
 	bl FUN_020557d8
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_02055a68
+	arm_func_end _ZN17C2DAdventureLogic16attachGuestActorEi
 
 	arm_func_start FUN_02055af0
 FUN_02055af0: ; 0x02055AF0
@@ -1841,8 +1841,8 @@ FUN_02055b8c: ; 0x02055B8C
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_02055b8c
 
-	arm_func_start FUN_02055bb0
-FUN_02055bb0: ; 0x02055BB0
+	arm_func_start _ZN17C2DAdventureLogic13setActorFlagsEii
+_ZN17C2DAdventureLogic13setActorFlagsEii: ; 0x02055BB0
 	stmfd sp!, {r4, lr}
 	mov r4, r2
 	mov r2, #0
@@ -1852,7 +1852,7 @@ FUN_02055bb0: ; 0x02055BB0
 	and r1, r4, #0x5e
 	bl FUN_020543dc
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_02055bb0
+	arm_func_end _ZN17C2DAdventureLogic13setActorFlagsEii
 
 	arm_func_start FUN_02055bd4
 FUN_02055bd4: ; 0x02055BD4
@@ -1885,14 +1885,14 @@ FUN_02055bf8: ; 0x02055BF8
 _02055C1C: .word 0x10624DD3
 	arm_func_end FUN_02055bf8
 
-	arm_func_start FUN_02055c20
-FUN_02055c20: ; 0x02055C20
+	arm_func_start _ZN17C2DAdventureLogic17getPartyActorListEv
+_ZN17C2DAdventureLogic17getPartyActorListEv: ; 0x02055C20
 	add r0, r0, #0x28
 	bx lr
-	arm_func_end FUN_02055c20
+	arm_func_end _ZN17C2DAdventureLogic17getPartyActorListEv
 
-	arm_func_start FUN_02055c28
-FUN_02055c28: ; 0x02055C28
+	arm_func_start _ZN17C2DAdventureLogic13getPartyTrailEi
+_ZN17C2DAdventureLogic13getPartyTrailEi: ; 0x02055C28
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	mov r12, #0
@@ -1930,7 +1930,7 @@ _02055C9C:
 	stmia r3, {r0, r1, r2}
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
-	arm_func_end FUN_02055c28
+	arm_func_end _ZN17C2DAdventureLogic13getPartyTrailEi
 
 	arm_func_start FUN_02055cb0
 FUN_02055cb0: ; 0x02055CB0
@@ -1967,8 +1967,8 @@ FUN_02055cb0: ; 0x02055CB0
 	bx lr
 	arm_func_end FUN_02055cb0
 
-	arm_func_start FUN_02055d2c
-FUN_02055d2c: ; 0x02055D2C
+	arm_func_start _ZN17C2DAdventureLogic12setActorModeEii
+_ZN17C2DAdventureLogic12setActorModeEii: ; 0x02055D2C
 	stmfd sp!, {r4, lr}
 	mov r4, r2
 	mov r2, #0
@@ -1976,7 +1976,7 @@ FUN_02055d2c: ; 0x02055D2C
 	cmp r0, #0
 	strneb r4, [r0, #0xa7]
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_02055d2c
+	arm_func_end _ZN17C2DAdventureLogic12setActorModeEii
 
 	arm_func_start FUN_02055d48
 FUN_02055d48: ; 0x02055D48

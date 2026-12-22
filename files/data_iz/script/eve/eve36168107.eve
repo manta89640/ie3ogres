@@ -1,13 +1,13 @@
 function 1, 0x2000 {
     if and(le(20000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"プレミアムアイテム{情報|じょうほう}よ！\n「ロックウォールダム」の{秘伝書|ひでんしょ}を\nゲットするには「かべやま」くんを！", "", ""
         show_message @"そして「トリプルダッシュ」は\n「えんどう」くんと「かべやま」くんを\nイナズマ２で{育|そだ}てておくの！", ""
         show_message @"２つも{教|おし}えてあげたんだから\n{絶対|ぜったい}にゲットしてね！", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あら　イナズマジャパン！？\nサインちょうだいよ！"
         close_message
     }

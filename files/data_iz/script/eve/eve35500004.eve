@@ -1,7 +1,7 @@
 function 1, 0x2000 {
-    op_4054 1, 8, 8
-    op_4054 169, 169, G6
-    op_4054 170, 170, G6
+    set_place_range 1, 8, 8
+    set_place_range 169, 169, G6
+    set_place_range 170, 170, G6
     stop_bgm 0, 0, 500
     play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
@@ -13,5 +13,5 @@ function 1, 0x2000 {
     clear_text_input_flags 32
     close_message
     resume_bgm 0, 0, 500
-    op_40a5 34, 1
+    remove_item 34, 1
 }

@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"めんそーれ！\nここは{大海原|おうみはら}{中|ちゅう}さー。\nイナズマジャパン　よく{来|き}たさー♪", "", "", ""
     close_message
 }

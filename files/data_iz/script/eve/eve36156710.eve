@@ -1,6 +1,6 @@
 function 1, 0x2000 {
     if and(le(20000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あなたに【２→３プレミアムアイテム】\nについて　{説明|せつめい}してあげる！", ""
         show_message @"イナズマ２で{選手|せんしゅ}や{技|わざ}を{育|そだ}てておけば\nイナズマ３でレアなアイテムを\nゲットすることができるのよ！", "", "", ""
         show_message @"たとえば「グングニル」の{秘伝書|ひでんしょ}を\nゲットするには　２でデザームを\n{育|そだ}てておけば{良|よ}かったりね。", "", "", ""
@@ -9,7 +9,7 @@ function 1, 0x2000 {
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あとで　とーっておきの\n{情報|じょうほう}を{教|おし}えてあげる！\nまた　{話|はな}しかけてみてね！", "", "", ""
         close_message
     }

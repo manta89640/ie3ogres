@@ -63,7 +63,7 @@
 .public _ZN11CLogicThink20countActiveTeamUnitsEi
 .public _ZN11CLogicThink8getMoneyEv
 .public MIi_CpuClear16
-.public FUN_020552cc
+.public _ZN17C2DAdventureLogic12getActorByIdEi
 .public unk_020A0700
 .public gTeamTacticsTable
 .public unk_020A0C3C
@@ -75,9 +75,9 @@
 .public unk_020A1278
 .public unk_020A1240
 .public gTaisenRouteProgress
-.public unk_020A1540
+.public gStorySceneProgress
 .public unk_020A1612
-.public unk_020A1664
+.public gRecruitmentCandidates
 .public unk_020A17A8
 .public gRpgWorld
 .public gPlayLoader

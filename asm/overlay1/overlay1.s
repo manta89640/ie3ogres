@@ -419,7 +419,7 @@ _020BD0C0:
 _020BD100:
 	mov r0, r5
 	mov r1, r6
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	movs r1, r0
 	beq _020BD130
 	mov r0, r4
@@ -552,7 +552,7 @@ _020BD2CC:
 	add r0, r10, #0x1200
 	ldr r6, _020BD508 ; =0x020A0640
 	mov r5, #0
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldr r0, _020BD524 ; 0x02099EF0
 	ldr r4, _020BD528 ; =0x0209A11C
 	ldr r0, [r0]
@@ -854,7 +854,7 @@ _020BD69C:
 	add r0, r5, #0x1200
 	bl _ZN8CUnitMan8finalizeEv
 	ldr r0, _020BD7D8 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldr r6, _020BD7A0 ; =0x020E9480
 	ldr r1, [r6, #0xc]
 	cmp r1, #0

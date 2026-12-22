@@ -320,8 +320,8 @@ FUN_02053554: ; 0x02053554
 	ldmfd sp!, {r4, r5, pc}
 	arm_func_end FUN_02053554
 
-	arm_func_start FUN_020535bc
-FUN_020535bc: ; 0x020535BC
+	arm_func_start _Z17GetPlanarDistancePK7VecFx32S1_
+_Z17GetPlanarDistancePK7VecFx32S1_: ; 0x020535BC
 	stmfd sp!, {r3, lr}
 	sub sp, sp, #0x18
 	ldr r2, [r0, #8]
@@ -340,7 +340,7 @@ FUN_020535bc: ; 0x020535BC
 	bl VEC_Distance
 	add sp, sp, #0x18
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_020535bc
+	arm_func_end _Z17GetPlanarDistancePK7VecFx32S1_
 
 	arm_func_start FUN_02053604
 FUN_02053604: ; 0x02053604

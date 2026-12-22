@@ -1227,7 +1227,7 @@ FUN_ov43_0211ae84: ; 0x0211AE84
 _0211AF70:
 	mov r0, r6
 	mov r1, r8
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	mov r1, r11
 	bl _Z18FindActiveUnitByNoii
 	cmp r0, #0
@@ -1237,7 +1237,7 @@ _0211AF70:
 	beq _0211AFC0
 	mov r0, r6
 	mov r1, r8
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	ldrb r1, [r4, #0x15c]
 	add r9, r9, #1
 	mov r1, r1, lsl #1
@@ -6225,7 +6225,7 @@ FUN_ov43_0211f520: ; 0x0211F520
 	mov r9, r0
 	ldr r0, _0211F5DC ; =gLogicThink
 	mov r8, r7
-	bl FUN_ov16_020edfb0
+	bl _ZN11CLogicThink19getPartyMemberLimitEv
 	cmp r0, #0
 	ble _0211F5D0
 	mov r11, #0x5c
@@ -6241,7 +6241,7 @@ _0211F554:
 	mov r2, r4
 	sub r1, r6, #1
 	mov r3, #0
-	bl FUN_020501bc
+	bl _ZN16SCompanionRoster15assignCompanionEiti
 	cmp r5, #0
 	beq _0211F5A0
 	mov r0, r9
@@ -6260,7 +6260,7 @@ _0211F5A0:
 _0211F5BC:
 	ldr r0, _0211F5DC ; =gLogicThink
 	add r8, r8, #1
-	bl FUN_ov16_020edfb0
+	bl _ZN11CLogicThink19getPartyMemberLimitEv
 	cmp r8, r0
 	blt _0211F554
 _0211F5D0:
@@ -6315,21 +6315,21 @@ _0211F654:
 	ldr r0, [r4]
 	mov r1, r6
 	sub r2, r7, #1
-	bl FUN_02055890
+	bl _ZN17C2DAdventureLogic14setLeaderActorEii
 	ldr r0, [r4]
 	mov r1, r6
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	mov r5, #1
 	mov r1, r5
-	bl FUN_02054424
+	bl _ZN8CActor2D10setVisibleEi
 	ldr r0, [r4]
-	bl FUN_02055c20
+	bl _ZN17C2DAdventureLogic17getPartyActorListEv
 	mov r1, r6
-	bl FUN_02054854
+	bl _ZN15SPartyActorList13registerActorEi
 	mov r2, r0
 	ldr r1, [r4]
 	add r0, sp, #0x20
-	bl FUN_02055c28
+	bl _ZN17C2DAdventureLogic13getPartyTrailEi
 	ldr r3, [sp, #0x20]
 	ldr r2, [sp, #0x24]
 	ldr r1, [sp, #0x28]
@@ -6343,13 +6343,13 @@ _0211F654:
 	add r0, sp, #0x14
 	mov r2, r6
 	str r3, [sp, #0x2c]
-	bl FUN_020555e8
+	bl _ZN17C2DAdventureLogic10placeActorEillliii
 	ldr r2, [sp, #0x34]
 	ldr r0, [r4]
 	mov r2, r2, lsl #0x10
 	mov r1, r6
 	mov r2, r2, lsr #0x10
-	bl FUN_02055558
+	bl _ZN17C2DAdventureLogic13setActorAngleEit
 	ldr r0, [r4]
 	mov r1, r6
 	bl FUN_02055324

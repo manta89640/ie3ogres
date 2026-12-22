@@ -75,7 +75,7 @@
 .public _ZN4Unit14getWirelessAidEv
 .public unk_020A06BC
 .public gGameData
-.public unk_020A1540
+.public gStorySceneProgress
 .public MI_CpuCopy8
 .public _Z12UnitSaveCopyP12st_unit_savePKS_
 .public _ZN4Unit10getTeamIdxEv

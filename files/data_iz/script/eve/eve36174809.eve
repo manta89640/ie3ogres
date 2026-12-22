@@ -1,23 +1,23 @@
 function 1, 0x2000 {
     if and(le(70400, G5), lt(G5, 70800)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"えっ　{日本人|にっぽんじん}の{女|おんな}の{子|こ}？\nさあ　ここでは{見|み}ていないわね。\nもしかして{外|そと}へ{出|で}たんじゃない？", "", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(71400, G5), lt(G5, 80000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"えっ　{叫|さけ}び{声|ごえ}？\nさあ　いそがしすぎて\n{気|き}がつかなかったわ。", "", "", ""
         close_message
     }
     else 1
     if and(le(100000, G5), lt(G5, 100900)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"コトアール{街|がい}をおそうなんて！\nいったい{誰|だれ}が　そんな\nひどいことしたのかしら？", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"このライオコット{病院|びょういん}には\n{最新|さいしん}の{設備|せつび}がととのっているのよ。\nすごいでしょう。", "", "", ""
         close_message
     }

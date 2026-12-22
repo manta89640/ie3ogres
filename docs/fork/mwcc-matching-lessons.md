@@ -708,3 +708,24 @@ CSubPlayScreenAction::updateHud selects a six-column, two-row tile map.
 Using `period * 12` made mwcc load 12 and 6 separately. The expression
 `(period * 6 << 1)` reuses the width argument and combines the row shift
 with the size of a tile in the address calculation.
+
+### Script result stores
+
+In `CSceneScriptAdventureProgress.cpp`, several commands write success to an optional
+output pointer and return TRUE independently. If the target loads 1 before the null
+check and MWCC emits a conditional move after it, declare `BOOL success = TRUE;`
+immediately before the check and assign `*result = success;` inside it. Wrap just
+that handler in `#pragma opt_propagation off` and reset the pragma afterwards.
+This matched `scriptPrepareMapWarp` and `scriptWaitEventMovement` among others.
+
+### Party trail copies and place ranges
+
+In `scriptAttachCompanion`, direct initialization of the three-word party trail
+from the return value emits an LDM/STM copy. Declare the local first, then assign
+the return value with `#pragma opt_scalarize off` around the handler. This retains
+the individual loads and stores and the angle reload after positioning the actor.
+
+In `scriptAdvanceRegionalPlaces`, selecting a single place and then dividing it
+by 21 lost two branches. Keep the three cases for assigning a place, clearing a
+range and clearing a single place. Compute the region and index within each case
+in that order. MWCC shares the division and remainder code in the output.

@@ -122,7 +122,7 @@
 .public _ZN12CSprAnimCtrl5resetEv
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink19getTeamAverageLevelEi
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public _ZN8CUnitMan4initEt
 .public FUN_ov16_020f5278
 .public _ZN14CScreenManager18getLoadedSceneMainEv

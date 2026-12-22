@@ -68,7 +68,7 @@
 .public _Z11SetNextMode8GameMode
 .public gRouteTeamState
 .public gTeamTacticsTable
-.public unk_0209A460
+.public gEnteredPassword
 .public g2DAdventureLogic
 .public g3DGameMapObject
 .public gLogicThink

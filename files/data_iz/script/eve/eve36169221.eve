@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"うむむ　{樹海|じゅかい}の{奥|おく}から\n{何|なに}やら{強|つよ}いパワーを{感|かん}じるぞい。", "", "", "", "", ""
     close_message
 }

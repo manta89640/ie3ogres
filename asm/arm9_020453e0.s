@@ -74,7 +74,7 @@ FUN_0204545c: ; 0x0204545C
 	strb r5, [r2, #0xbd5]
 	strb r3, [r2, #0xbd4]
 	str r7, [r6, #0x5c4]
-	bl FUN_020455a0
+	bl _ZN9CRpgWorld16setAdventureModeEi
 	ldr r2, _02045538 ; =0x0000E4FA
 	ldr r0, _0204553C ; =gConfig
 	ldr r1, _02045540 ; =0x02090124
@@ -107,12 +107,12 @@ _02045548: .word unk_02090138
 _0204554C: .word unk_0209013C
 	arm_func_end FUN_0204545c
 
-	arm_func_start FUN_02045550
-FUN_02045550: ; 0x02045550
+	arm_func_start _ZN9CRpgWorld14setLeaderActorEi
+_ZN9CRpgWorld14setLeaderActorEi: ; 0x02045550
 	add r0, r0, #0x5000
 	str r1, [r0, #0xab8]
 	bx lr
-	arm_func_end FUN_02045550
+	arm_func_end _ZN9CRpgWorld14setLeaderActorEi
 
 	arm_func_start FUN_0204555c
 FUN_0204555c: ; 0x0204555C
@@ -127,19 +127,19 @@ _ZN9CRpgWorld14notifyEventEndEv: ; 0x0204556C
 	bx lr
 	arm_func_end _ZN9CRpgWorld14notifyEventEndEv
 
-	arm_func_start FUN_02045570
-FUN_02045570: ; 0x02045570
+	arm_func_start _ZN9CRpgWorld18getInteractionUnitEv
+_ZN9CRpgWorld18getInteractionUnitEv: ; 0x02045570
 	add r0, r0, #0x5000
 	ldr r0, [r0, #0xad0]
 	bx lr
-	arm_func_end FUN_02045570
+	arm_func_end _ZN9CRpgWorld18getInteractionUnitEv
 
-	arm_func_start FUN_0204557c
-FUN_0204557c: ; 0x0204557C
+	arm_func_start _ZN9CRpgWorld22getInteractionInstanceEv
+_ZN9CRpgWorld22getInteractionInstanceEv: ; 0x0204557C
 	add r0, r0, #0x5000
 	ldr r0, [r0, #0xad4]
 	bx lr
-	arm_func_end FUN_0204557c
+	arm_func_end _ZN9CRpgWorld22getInteractionInstanceEv
 
 	arm_func_start FUN_02045588
 FUN_02045588: ; 0x02045588
@@ -148,19 +148,19 @@ FUN_02045588: ; 0x02045588
 	bx lr
 	arm_func_end FUN_02045588
 
-	arm_func_start FUN_02045594
-FUN_02045594: ; 0x02045594
+	arm_func_start _ZN9CRpgWorld18getInteractionCodeEv
+_ZN9CRpgWorld18getInteractionCodeEv: ; 0x02045594
 	add r0, r0, #0x5000
 	ldr r0, [r0, #0xab4]
 	bx lr
-	arm_func_end FUN_02045594
+	arm_func_end _ZN9CRpgWorld18getInteractionCodeEv
 
-	arm_func_start FUN_020455a0
-FUN_020455a0: ; 0x020455A0
+	arm_func_start _ZN9CRpgWorld16setAdventureModeEi
+_ZN9CRpgWorld16setAdventureModeEi: ; 0x020455A0
 	add r0, r0, #0x5000
 	str r1, [r0, #0xab0]
 	bx lr
-	arm_func_end FUN_020455a0
+	arm_func_end _ZN9CRpgWorld16setAdventureModeEi
 
 	arm_func_start FUN_020455ac
 FUN_020455ac: ; 0x020455AC
@@ -294,7 +294,7 @@ FUN_0204576c: ; 0x0204576C
 	mov r4, r1
 	ldrb r1, [r4, #0x5a2]
 	mov r5, r0
-	bl FUN_02045e08
+	bl _ZN9CRpgWorld18loadEncounterTableEh
 	mov r8, r4
 	mov r7, r5
 	mov r6, #0x40
@@ -398,12 +398,12 @@ _020458C8:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_0204576c
 
-	arm_func_start FUN_02045900
-FUN_02045900: ; 0x02045900
+	arm_func_start _ZN9CRpgWorld20getLeaderTransitionsEv
+_ZN9CRpgWorld20getLeaderTransitionsEv: ; 0x02045900
 	add r0, r0, #0xbc
 	add r0, r0, #0x800
 	bx lr
-	arm_func_end FUN_02045900
+	arm_func_end _ZN9CRpgWorld20getLeaderTransitionsEv
 
 	arm_func_start FUN_0204590c
 FUN_0204590c: ; 0x0204590C
@@ -421,15 +421,15 @@ _02045914:
 	bx lr
 	arm_func_end FUN_0204590c
 
-	arm_func_start FUN_02045938
-FUN_02045938: ; 0x02045938
+	arm_func_start _ZN9CRpgWorld17setDestinationMapEPKci
+_ZN9CRpgWorld17setDestinationMapEPKci: ; 0x02045938
 	add r3, r0, #0x128
 	str r2, [r0, #0x548]
 	ldr r12, _0204594C ; =STD_CopyString
 	add r0, r3, #0x400
 	bx r12
 _0204594C: .word STD_CopyString
-	arm_func_end FUN_02045938
+	arm_func_end _ZN9CRpgWorld17setDestinationMapEPKci
 
 	arm_func_start _ZN9CRpgWorld17getCurrentMapNameEv
 _ZN9CRpgWorld17getCurrentMapNameEv: ; 0x02045950
@@ -438,12 +438,12 @@ _ZN9CRpgWorld17getCurrentMapNameEv: ; 0x02045950
 	bx lr
 	arm_func_end _ZN9CRpgWorld17getCurrentMapNameEv
 
-	arm_func_start FUN_0204595c
-FUN_0204595c: ; 0x0204595C
+	arm_func_start _ZN9CRpgWorld20setMapTransitionModeEi
+_ZN9CRpgWorld20setMapTransitionModeEi: ; 0x0204595C
 	add r0, r0, #0x5000
 	str r1, [r0, #0xaf8]
 	bx lr
-	arm_func_end FUN_0204595c
+	arm_func_end _ZN9CRpgWorld20setMapTransitionModeEi
 
 	arm_func_start FUN_02045968
 FUN_02045968: ; 0x02045968
@@ -459,8 +459,8 @@ FUN_02045974: ; 0x02045974
 	bx lr
 	arm_func_end FUN_02045974
 
-	arm_func_start FUN_02045980
-FUN_02045980: ; 0x02045980
+	arm_func_start _ZN9CRpgWorld14prepareMapWarpEPKcillll
+_ZN9CRpgWorld14prepareMapWarpEPKcillll: ; 0x02045980
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r6, r0
 	add r0, r6, #0x1e
@@ -493,7 +493,7 @@ FUN_02045980: ; 0x02045980
 	str r2, [r1, #0xb48]
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020459FC: .word 0x0477D1A9
-	arm_func_end FUN_02045980
+	arm_func_end _ZN9CRpgWorld14prepareMapWarpEPKcillll
 
 	arm_func_start FUN_02045a00
 FUN_02045a00: ; 0x02045A00
@@ -509,8 +509,8 @@ FUN_02045a00: ; 0x02045A00
 	bx lr
 	arm_func_end FUN_02045a00
 
-	arm_func_start FUN_02045a28
-FUN_02045a28: ; 0x02045A28
+	arm_func_start _ZN9CRpgWorld17setMapCameraAngleEl
+_ZN9CRpgWorld17setMapCameraAngleEl: ; 0x02045A28
 	stmfd sp!, {r3, lr}
 	ldr r2, _02045A5C ; =0x0B60B60B
 	mov r3, #0xb6
@@ -525,7 +525,7 @@ FUN_02045a28: ; 0x02045A28
 	str r1, [r0, #0x54c]
 	ldmfd sp!, {r3, pc}
 _02045A5C: .word 0x0B60B60B
-	arm_func_end FUN_02045a28
+	arm_func_end _ZN9CRpgWorld17setMapCameraAngleEl
 
 	arm_func_start FUN_02045a60
 FUN_02045a60: ; 0x02045A60
@@ -533,11 +533,11 @@ FUN_02045a60: ; 0x02045A60
 	bx lr
 	arm_func_end FUN_02045a60
 
-	arm_func_start FUN_02045a68
-FUN_02045a68: ; 0x02045A68
+	arm_func_start _ZN9CRpgWorld20setMapCameraDistanceEl
+_ZN9CRpgWorld20setMapCameraDistanceEl: ; 0x02045A68
 	str r1, [r0, #0x550]
 	bx lr
-	arm_func_end FUN_02045a68
+	arm_func_end _ZN9CRpgWorld20setMapCameraDistanceEl
 
 	arm_func_start FUN_02045a70
 FUN_02045a70: ; 0x02045A70
@@ -545,14 +545,14 @@ FUN_02045a70: ; 0x02045A70
 	bx lr
 	arm_func_end FUN_02045a70
 
-	arm_func_start FUN_02045a78
-FUN_02045a78: ; 0x02045A78
+	arm_func_start _ZN9CRpgWorld21setMapEncounterOptionEi
+_ZN9CRpgWorld21setMapEncounterOptionEi: ; 0x02045A78
 	strb r1, [r0, #0x5a3]
 	bx lr
-	arm_func_end FUN_02045a78
+	arm_func_end _ZN9CRpgWorld21setMapEncounterOptionEi
 
-	arm_func_start FUN_02045a80
-FUN_02045a80: ; 0x02045A80
+	arm_func_start _ZN9CRpgWorld21registerEncounterUnitEiiii
+_ZN9CRpgWorld21registerEncounterUnitEiiii: ; 0x02045A80
 	stmfd sp!, {r4, r5, r6, lr}
 	ldr r6, [sp, #0x10]
 	mov r5, #0
@@ -583,7 +583,7 @@ _02045AD4:
 	blt _02045A90
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_02045a80
+	arm_func_end _ZN9CRpgWorld21registerEncounterUnitEiiii
 
 	arm_func_start FUN_02045ae8
 FUN_02045ae8: ; 0x02045AE8
@@ -634,8 +634,8 @@ _ZN9CRpgWorld18getPendingJoinUnitEPiS0_: ; 0x02045B50
 	bx lr
 	arm_func_end _ZN9CRpgWorld18getPendingJoinUnitEPiS0_
 
-	arm_func_start FUN_02045b74
-FUN_02045b74: ; 0x02045B74
+	arm_func_start _ZN9CRpgWorld12addMapNoticeEii
+_ZN9CRpgWorld12addMapNoticeEii: ; 0x02045B74
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, #0
 	mov r12, r5
@@ -707,10 +707,10 @@ _02045C28:
 	orrlt r0, r0, #0x20
 	strltb r0, [r1, r3, lsl #2]
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_02045b74
+	arm_func_end _ZN9CRpgWorld12addMapNoticeEii
 
-	arm_func_start FUN_02045c74
-FUN_02045c74: ; 0x02045C74
+	arm_func_start _ZN9CRpgWorld15removeMapNoticeEi
+_ZN9CRpgWorld15removeMapNoticeEi: ; 0x02045C74
 	mov r3, #0
 _02045C78:
 	add r2, r0, r3, lsl #2
@@ -728,7 +728,7 @@ _02045CA0:
 	cmp r3, #0xbc
 	blt _02045C78
 	bx lr
-	arm_func_end FUN_02045c74
+	arm_func_end _ZN9CRpgWorld15removeMapNoticeEi
 
 	arm_func_start FUN_02045cb0
 FUN_02045cb0: ; 0x02045CB0
@@ -737,8 +737,8 @@ FUN_02045cb0: ; 0x02045CB0
 	bx lr
 	arm_func_end FUN_02045cb0
 
-	arm_func_start FUN_02045cbc
-FUN_02045cbc: ; 0x02045CBC
+	arm_func_start _ZN9CRpgWorld16setMapNoticeFlagEii
+_ZN9CRpgWorld16setMapNoticeFlagEii: ; 0x02045CBC
 	cmp r1, #0
 	ldrne r1, [r0, #0x5c4]
 	mov r3, #1
@@ -748,7 +748,7 @@ FUN_02045cbc: ; 0x02045CBC
 	andeq r1, r2, r1
 	str r1, [r0, #0x5c4]
 	bx lr
-	arm_func_end FUN_02045cbc
+	arm_func_end _ZN9CRpgWorld16setMapNoticeFlagEii
 
 	arm_func_start FUN_02045ce0
 FUN_02045ce0: ; 0x02045CE0
@@ -794,8 +794,8 @@ _02045D50:
 	bx lr
 	arm_func_end FUN_02045d00
 
-	arm_func_start FUN_02045d58
-FUN_02045d58: ; 0x02045D58
+	arm_func_start _ZN9CRpgWorld22enableRandomEncountersEi
+_ZN9CRpgWorld22enableRandomEncountersEi: ; 0x02045D58
 	cmp r1, #0
 	add r1, r0, #0x500
 	ldrsb r1, [r1, #0xa0]
@@ -803,7 +803,7 @@ FUN_02045d58: ; 0x02045D58
 	biceq r1, r1, #1
 	strb r1, [r0, #0x5a0]
 	bx lr
-	arm_func_end FUN_02045d58
+	arm_func_end _ZN9CRpgWorld22enableRandomEncountersEi
 
 	arm_func_start FUN_02045d74
 FUN_02045d74: ; 0x02045D74
@@ -858,11 +858,11 @@ FUN_02045dec: ; 0x02045DEC
 	bx lr
 	arm_func_end FUN_02045dec
 
-	arm_func_start FUN_02045df8
-FUN_02045df8: ; 0x02045DF8
+	arm_func_start _ZN9CRpgWorld22setEncounterTableIndexEh
+_ZN9CRpgWorld22setEncounterTableIndexEh: ; 0x02045DF8
 	strb r1, [r0, #0x5a1]
 	bx lr
-	arm_func_end FUN_02045df8
+	arm_func_end _ZN9CRpgWorld22setEncounterTableIndexEh
 
 	arm_func_start FUN_02045e00
 FUN_02045e00: ; 0x02045E00
@@ -870,8 +870,8 @@ FUN_02045e00: ; 0x02045E00
 	bx lr
 	arm_func_end FUN_02045e00
 
-	arm_func_start FUN_02045e08
-FUN_02045e08: ; 0x02045E08
+	arm_func_start _ZN9CRpgWorld18loadEncounterTableEh
+_ZN9CRpgWorld18loadEncounterTableEh: ; 0x02045E08
 	stmfd sp!, {r4, r5, lr}
 	sub sp, sp, #0x14
 	mov r5, r0
@@ -924,7 +924,7 @@ _02045EC0: .word unk_02090140
 _02045EC4: .word unk_02090148
 _02045EC8: .word unk_02090168
 _02045ECC: .word gAllocator
-	arm_func_end FUN_02045e08
+	arm_func_end _ZN9CRpgWorld18loadEncounterTableEh
 
 	arm_func_start FUN_02045ed0
 FUN_02045ed0: ; 0x02045ED0
@@ -933,8 +933,8 @@ FUN_02045ed0: ; 0x02045ED0
 	bx lr
 	arm_func_end FUN_02045ed0
 
-	arm_func_start FUN_02045edc
-FUN_02045edc: ; 0x02045EDC
+	arm_func_start _ZN9CRpgWorld20chooseEncounterMatchEi
+_ZN9CRpgWorld20chooseEncounterMatchEi: ; 0x02045EDC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0x58
 	mov r7, r0
@@ -1064,7 +1064,7 @@ _02046098: .word unk_02090190
 _0204609C: .word unk_020901B0
 _020460A0: .word gAllocator
 _020460A4: .word gLogicThink
-	arm_func_end FUN_02045edc
+	arm_func_end _ZN9CRpgWorld20chooseEncounterMatchEi
 
 	arm_func_start _ZN9CRpgWorld15setScriptResultEii
 _ZN9CRpgWorld15setScriptResultEii: ; 0x020460A8
@@ -1175,8 +1175,8 @@ FUN_020461b4: ; 0x020461B4
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_020461b4
 
-	arm_func_start FUN_020461cc
-FUN_020461cc: ; 0x020461CC
+	arm_func_start _ZN9CRpgWorld13setPlaceRangeEiii
+_ZN9CRpgWorld13setPlaceRangeEiii: ; 0x020461CC
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	mov r4, r2
@@ -1215,10 +1215,10 @@ _0204620C:
 _02046254:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_020461cc
+	arm_func_end _ZN9CRpgWorld13setPlaceRangeEiii
 
-	arm_func_start FUN_0204625c
-FUN_0204625c: ; 0x0204625C
+	arm_func_start _ZN9CRpgWorld15clearPlaceRangeEii
+_ZN9CRpgWorld15clearPlaceRangeEii: ; 0x0204625C
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r2
@@ -1254,10 +1254,10 @@ _0204629C:
 	str r3, [r1, #8]
 	ble _0204629C
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_0204625c
+	arm_func_end _ZN9CRpgWorld15clearPlaceRangeEii
 
-	arm_func_start FUN_020462e4
-FUN_020462e4: ; 0x020462E4
+	arm_func_start _ZN9CRpgWorld13setPlaceEventEii
+_ZN9CRpgWorld13setPlaceEventEii: ; 0x020462E4
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, r2
 	mov r5, r0
@@ -1266,7 +1266,7 @@ FUN_020462e4: ; 0x020462E4
 	addne r0, r5, r0, lsl #3
 	strne r4, [r0, #8]
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_020462e4
+	arm_func_end _ZN9CRpgWorld13setPlaceEventEii
 
 	arm_func_start FUN_02046304
 FUN_02046304: ; 0x02046304
@@ -1274,14 +1274,14 @@ FUN_02046304: ; 0x02046304
 	bx lr
 	arm_func_end FUN_02046304
 
-	arm_func_start FUN_0204630c
-FUN_0204630c: ; 0x0204630C
+	arm_func_start _ZN9CRpgWorld15getEnteredPlaceEv
+_ZN9CRpgWorld15getEnteredPlaceEv: ; 0x0204630C
 	ldrh r0, [r0, #2]
 	bx lr
-	arm_func_end FUN_0204630c
+	arm_func_end _ZN9CRpgWorld15getEnteredPlaceEv
 
-	arm_func_start FUN_02046314
-FUN_02046314: ; 0x02046314
+	arm_func_start _ZN9CRpgWorld14setMapTrackingEi
+_ZN9CRpgWorld14setMapTrackingEi: ; 0x02046314
 	str r1, [r0, #0x594]
 	cmp r1, #0
 	addne r0, r0, #0x5000
@@ -1289,7 +1289,7 @@ FUN_02046314: ; 0x02046314
 	strne r1, [r0, #0xb7c]
 	strne r1, [r0, #0xb80]
 	bx lr
-	arm_func_end FUN_02046314
+	arm_func_end _ZN9CRpgWorld14setMapTrackingEi
 
 	arm_func_start FUN_02046330
 FUN_02046330: ; 0x02046330
@@ -1311,11 +1311,11 @@ FUN_02046344: ; 0x02046344
 	bx lr
 	arm_func_end FUN_02046344
 
-	arm_func_start FUN_02046350
-FUN_02046350: ; 0x02046350
+	arm_func_start _ZN9CRpgWorld19setMapCameraControlEi
+_ZN9CRpgWorld19setMapCameraControlEi: ; 0x02046350
 	str r1, [r0, #0x59c]
 	bx lr
-	arm_func_end FUN_02046350
+	arm_func_end _ZN9CRpgWorld19setMapCameraControlEi
 
 	arm_func_start FUN_02046358
 FUN_02046358: ; 0x02046358
@@ -1329,23 +1329,23 @@ FUN_02046360: ; 0x02046360
 	bx lr
 	arm_func_end FUN_02046360
 
-	arm_func_start FUN_02046368
-FUN_02046368: ; 0x02046368
+	arm_func_start _ZN9CRpgWorld16setMapCameraModeEh
+_ZN9CRpgWorld16setMapCameraModeEh: ; 0x02046368
 	strb r1, [r0, #0x598]
 	bx lr
-	arm_func_end FUN_02046368
+	arm_func_end _ZN9CRpgWorld16setMapCameraModeEh
 
-	arm_func_start FUN_02046370
-FUN_02046370: ; 0x02046370
+	arm_func_start _ZN9CRpgWorld18setMapCameraOptionEh
+_ZN9CRpgWorld18setMapCameraOptionEh: ; 0x02046370
 	strb r1, [r0, #0x599]
 	bx lr
-	arm_func_end FUN_02046370
+	arm_func_end _ZN9CRpgWorld18setMapCameraOptionEh
 
-	arm_func_start FUN_02046378
-FUN_02046378: ; 0x02046378
+	arm_func_start _ZN9CRpgWorld18getMapCameraOptionEv
+_ZN9CRpgWorld18getMapCameraOptionEv: ; 0x02046378
 	ldrb r0, [r0, #0x599]
 	bx lr
-	arm_func_end FUN_02046378
+	arm_func_end _ZN9CRpgWorld18getMapCameraOptionEv
 
 	arm_func_start _ZN9CRpgWorld14setCaptionTextEPKc
 _ZN9CRpgWorld14setCaptionTextEPKc: ; 0x02046380
@@ -1366,12 +1366,12 @@ _02046390:
 	ldmfd sp!, {r3, pc}
 	arm_func_end _ZN9CRpgWorld14setCaptionTextEPKc
 
-	arm_func_start FUN_020463b8
-FUN_020463b8: ; 0x020463B8
+	arm_func_start _ZN9CRpgWorld11getMapIconsEv
+_ZN9CRpgWorld11getMapIconsEv: ; 0x020463B8
 	add r0, r0, #0xf8
 	add r0, r0, #0x400
 	bx lr
-	arm_func_end FUN_020463b8
+	arm_func_end _ZN9CRpgWorld11getMapIconsEv
 
 	arm_func_start _Z25SetFieldSpriteOverlayFlagPvi
 _Z25SetFieldSpriteOverlayFlagPvi: ; 0x020463C4

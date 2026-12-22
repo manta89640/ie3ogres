@@ -11,7 +11,7 @@
 .public gAllocator
 .public gWirelessUtil
 .public gGameData
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public _ZN8CUnitMan8finalizeEv
 .public _ZN14CSprButtonCtrl5clearEv
 .public _ZN12CSprAnimCtrl5clearEv

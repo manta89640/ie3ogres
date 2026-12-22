@@ -1,11 +1,11 @@
 function 1, 0x2000 {
     if and(le(30000, G5), lt(G5, 31100)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{虎|とら}ノ{屋|や}？\nだったら　すぐそこさ！\nボクのオススメのお{店|みせ}だよ。", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"そこにある　{虎|とら}ノ{屋|や}のごはんは\nおふくろの{味|あじ}って{感|かん}じで\nおいしいんだよなあ。", "", "", "", ""
         close_message
     }

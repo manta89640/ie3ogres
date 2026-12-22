@@ -441,8 +441,8 @@ unk_0209A3E0:
 	.global gSceneParams
 gSceneParams:
 	.space 0x0C
-	.global unk_0209A460
-unk_0209A460:
+	.global gEnteredPassword
+gEnteredPassword:
 	.space 0x30
 	.global unk_0209A490
 unk_0209A490:
@@ -765,8 +765,8 @@ gTaisenRouteProgress:
 	.global gTaisenRouteOpened
 gTaisenRouteOpened:
 	.space 0x23E
-	.global unk_020A1540
-unk_020A1540:
+	.global gStorySceneProgress
+gStorySceneProgress:
 	.space 0xC8
 	.global unk_020A1608
 unk_020A1608:
@@ -788,8 +788,8 @@ unk_020A1656:
 	.global unk_020A165C
 unk_020A165C:
 	.space 0x08
-	.global unk_020A1664
-unk_020A1664:
+	.global gRecruitmentCandidates
+gRecruitmentCandidates:
 	.space 0xDC
 	.global gRouteMatchState
 gRouteMatchState:
@@ -838,14 +838,14 @@ gSubScreen2:
 	.global gRpgWorld
 gRpgWorld:
 	.space 0x404
-	.global unk_020AA044
-unk_020AA044:
+	.global gAdventureMapDisplay
+gAdventureMapDisplay:
 	.space 0x4BFC
-	.global unk_020AEC40
-unk_020AEC40:
+	.global gMapTransitionSettings
+gMapTransitionSettings:
 	.space 0xB00
-	.global unk_020AF740
-unk_020AF740:
+	.global gCapsuleSelection
+gCapsuleSelection:
 	.space 0xD8
 	.global gAdventureEventSkipRequest
 gAdventureEventSkipRequest:

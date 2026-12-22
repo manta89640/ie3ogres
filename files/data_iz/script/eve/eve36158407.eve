@@ -1,13 +1,13 @@
 function 1, 0x2000 {
     if and(le(0, G5), lt(G5, 20000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ちょっと！　おしゃべりの\nジャマしないでよね！"
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"{合宿所|がっしゅくじょ}なら　ここから{行|い}けるわよ。\nわかったら　おしゃべりの\nジャマしないでよね！", "", ""
         close_message
     }
-    op_305c 1584, 7, 45.0
+    set_actor_angle 1584, 7, 45.0
 }

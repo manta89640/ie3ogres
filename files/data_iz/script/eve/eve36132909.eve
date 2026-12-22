@@ -1,8 +1,8 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"オレは「Ｇハンター・ヒロ」！\nまずはイギリスのグルメを\n{食|た}べつくすぜ！", ""
     show_message @"{紅茶|こうちゃ}を{楽|たの}しみながら{食|た}べる\nジャムたっぷりのスコーン…。\nうーん　ゆうがだぜ！", "", "", ""
     show_message @"…！　げふっ　がふっ！\nスコーンがのどにつまった…。\nごほごほ！"
     close_message
-    op_305c 1329, 9, 180.0
+    set_actor_angle 1329, 9, 180.0
 }

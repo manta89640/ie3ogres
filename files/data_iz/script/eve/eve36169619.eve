@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"この{先|さき}は　この{世|よ}ならざる{者|もの}の{地|ち}…。\n{悪|わる}いことは{言|い}わぬ\nすぐに{立|た}ち{去|さ}りなされ…。", "", "", "", "", "", "", "", ""
     close_message
 }

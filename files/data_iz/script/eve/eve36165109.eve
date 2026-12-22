@@ -1,6 +1,6 @@
 function 1, 0x2000 {
     if and(le(20000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"オーガプレミアムアイテム{情報|じょうほう}だ！\nすごい{秘伝書|ひでんしょ}を４つもゲットする{方法|ほうほう}を\n{教|おし}えてやるぞ！", "", "", "", ""
         show_message @"「フレイムベール」「バーンアウト」\n「イグナイトスティール」\n「ビッグバン」をゲットするには…。"
         show_message @"それぞれ　プロミネンスの\nとある{選手|せんしゅ}を{仲間|なかま}にして　その{技|わざ}を\n{覚|おぼ}えておく{必要|ひつよう}があるんだ。", "", "", "", "", ""
@@ -8,7 +8,7 @@ function 1, 0x2000 {
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ういー　{食|く}いすぎたあ…。\nアルゼンチンのステーキは\nうまいなあ。", ""
         close_message
     }

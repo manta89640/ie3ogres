@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"はふはふっ\n{寒|さむ}い{中|なか}で　{食|た}べるボルシチは\n{最高|さいこう}じゃのう。", "", "", "", ""
     show_message @"…ところで　ボルシチっちゅーのは\nどこの{国|くに}の{料理|りょうり}なんじゃ？", "", ""
     close_message

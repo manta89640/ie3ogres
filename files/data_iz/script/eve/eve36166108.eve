@@ -1,31 +1,31 @@
 function 1, 0x2000 {
     if and(le(101500, G5), lt(G5, 110000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ここはタイタニックスタジアム！\n{決勝戦|けっしょうせん}ということで\n{会場|かいじょう}も{最高|さいこう}に{盛|も}り{上|あ}がっているよ！", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 110600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ここはタイタニックスタジアム！\n{決勝戦|けっしょうせん}ということで\n{会場|かいじょう}も{最高|さいこう}に{盛|も}り{上|あ}がっているよ！", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ここはタイタニックスタジアム！\n{決勝戦|けっしょうせん}ということで\n{会場|かいじょう}も{最高|さいこう}に{盛|も}り{上|あ}がっているよ！", "", "", "", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ここはタイタニックスタジアム！\n{決勝戦|けっしょうせん}ということで\n{会場|かいじょう}も{最高|さいこう}に{盛|も}り{上|あ}がっているよ！", "", "", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ここはタイタニックスタジアム。\nＦＦＩの{開会式|かいかいしき}と\n{決勝戦|けっしょうせん}があるスタジアムなんだ。", "", ""
         close_message
     }
-    op_305c 1661, 8, 0.0
+    set_actor_angle 1661, 8, 0.0
 }

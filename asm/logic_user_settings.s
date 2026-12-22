@@ -36,11 +36,11 @@ FUN_020747b8: ; 0x020747B8
 	bx lr
 	arm_func_end FUN_020747b8
 
-	arm_func_start FUN_020747c0 ; chapterNo
-FUN_020747c0: ; 0x020747C0
+	arm_func_start _ZN11CLogicThink12SetChapterNoEP12st_save_userh ; chapterNo
+_ZN11CLogicThink12SetChapterNoEP12st_save_userh: ; 0x020747C0
 	strb r1, [r0, #0x4a]
 	bx lr
-	arm_func_end FUN_020747c0
+	arm_func_end _ZN11CLogicThink12SetChapterNoEP12st_save_userh
 
 	arm_func_start _ZN4Unit16setStatCounter20Ei ; wcPlayGames
 _ZN4Unit16setStatCounter20Ei: ; 0x020747C8

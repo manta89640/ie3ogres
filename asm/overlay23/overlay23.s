@@ -2303,7 +2303,7 @@ _0211BF20:
 	mov r0, r4
 	bl _Z20SetupSubGraphicsModei
 	ldr r0, _0211BF88 ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211BF7C: .word gSprButtonCtrl
 _0211BF80: .word gSprAnimCtrl

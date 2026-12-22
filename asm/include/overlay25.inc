@@ -55,7 +55,7 @@
 .public _ZN10CSprDialog4openEiPcih
 .public _ZN10CSprDialog12updateChoiceEii
 .public _ZN11CLogicThink18getCompanionRosterEi
-.public FUN_02050244
+.public _ZN16SCompanionRoster11getSlotUnitEi
 .public _Z18FindActiveUnitByNoii
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN4Unit8getLevelEv
@@ -73,7 +73,7 @@
 .public _ZN14CSprButtonCtrl5clearEv
 .public _ZN12CSprAnimCtrl5clearEv
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public gUnitMan
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public _ZN10CSprDialog9getChoiceEv

@@ -5685,7 +5685,7 @@ FUN_ov70_0211ef44: ; 0x0211EF44
 	ldr r0, [r4]
 	bl FUN_0205a5f4
 	ldr r0, _0211EFAC ; =gUnitMan
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldmfd sp!, {r4, pc}
 _0211EF9C: .word gSprButtonCtrl
 _0211EFA0: .word gSprAnimCtrl

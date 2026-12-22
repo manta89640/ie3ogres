@@ -269,10 +269,10 @@
 .public _Z18FindActiveUnitByNoii
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _Z14GetCurrentModev
-.public FUN_02045570
-.public FUN_0204557c
+.public _ZN9CRpgWorld18getInteractionUnitEv
+.public _ZN9CRpgWorld22getInteractionInstanceEv
 .public _ZN17C2DAdventureLogic13findUnitActorEii
-.public FUN_020552cc
+.public _ZN17C2DAdventureLogic12getActorByIdEi
 .public _Z14GetUnitTeamIdxP4Unit
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020f0ba4
@@ -634,47 +634,47 @@
 .public FUN_ov16_020fe4dc
 .public FUN_ov16_020fe47c
 .public FUN_ov16_020fe3d0
-.public FUN_ov131_02144218
-.public FUN_ov131_02144504
-.public FUN_ov131_02144400
-.public FUN_ov131_02144304
-.public FUN_ov131_02144b54
-.public FUN_ov131_02144f54
-.public FUN_ov131_0214501c
-.public FUN_ov131_02145110
-.public FUN_ov131_0214473c
-.public FUN_ov131_02144a74
-.public FUN_ov131_02144678
-.public FUN_ov131_02144e90
-.public FUN_ov131_02144c34
-.public FUN_ov131_02144d14
-.public FUN_ov131_02144df4
-.public FUN_ov131_021451fc
-.public FUN_ov131_0214536c
-.public FUN_ov131_021445b4
-.public FUN_ov131_02144074
-.public FUN_ov131_02144838
-.public FUN_ov131_02143fb8
+.public _ZN18CSceneScriptThread24scriptLoadAdventureActorEP12SScriptEventPl
+.public _ZN18CSceneScriptThread26scriptRemoveAdventureActorEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptPlaceAdventureActorEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptMoveActorFramesEP12SScriptEventPl
+.public _ZN18CSceneScriptThread26scriptRotateAdventureActorEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptChangeActorGraphicEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptPlayActorAnimationEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptWaitActorAnimationEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptMoveActorSpeedEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptJumpAdventureActorEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptSetActorVisibilityEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptStopAdventureActorEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptFaceAdventurePointEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptFaceAdventureActorEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptSetActorBoundsEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptSpawnActorAtEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptOpenMapObjectsEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptRemoveActorRangeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptBlinkSpriteEP12SScriptEventPl
+.public _ZN18CSceneScriptThread28scriptMoveActorToDestinationEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptAddMapIconEP12SScriptEventPl
 .public _ZN18CSceneScriptThread18scriptRefreshPartyEP12SScriptEventPl
 .public _Z30ScriptCmdSetUnitAnimAndStaminaP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread23scriptStartTacticsEventEP12SScriptEventPl
 .public _ZN18CSceneScriptThread21scriptEndTacticsEventEP12SScriptEventPl
 .public _ZN18CSceneScriptThread21scriptWaitMatchDialogEP12SScriptEventPl
-.public FUN_ov131_02147c7c
-.public FUN_ov131_02147cd8
-.public FUN_ov131_02147494
-.public FUN_ov131_021475a0
+.public _ZN18CSceneScriptThread26scriptBeginTemporaryRosterEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptEndTemporaryRosterEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptWaitEventMovementEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptUpdateUnitActorEP12SScriptEventPl
 .public _Z22ScriptCmdCameraPresetAP18CSceneScriptThreadP12SScriptEvent
 .public _Z22ScriptCmdCameraPresetBP18CSceneScriptThreadP12SScriptEvent
 .public _Z20ScriptCmdCameraMoveAP18CSceneScriptThreadP12SScriptEvent
 .public _Z20ScriptCmdCameraMoveBP18CSceneScriptThreadP12SScriptEvent
 .public _Z22ScriptCmdCameraTargetBP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_02147944
+.public _ZN18CSceneScriptThread27scriptWaitForLeaderMovementEP12SScriptEventPl
 .public _Z22ScriptCmdCameraEffectAP18CSceneScriptThreadP12SScriptEvent
 .public _Z22ScriptCmdCameraEffectBP18CSceneScriptThreadP12SScriptEvent
 .public _Z22ScriptCmdCameraEffectCP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_02147a6c
-.public FUN_ov131_02147af4
+.public _ZN18CSceneScriptThread24scriptSetActorUpdateFlagEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptAcceptPartyCommandEP12SScriptEventPl
 .public _ZN18CSceneScriptThread21scriptGetUnitNicknameEP12SScriptEventPl
 .public _Z23ScriptCondOppScoreCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z27ScriptCondEventPacketParamAP18CSceneScriptThreadP12SScriptEvent
@@ -691,27 +691,27 @@
 .public _ZN18CSceneScriptThread23scriptCondEncountResultEP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptCondEncountUnitSideEP12SScriptEventPl
 .public _ZN18CSceneScriptThread27scriptCondEncountWinnerSideEP12SScriptEventPl
-.public FUN_ov131_02146904
+.public _ZN18CSceneScriptThread24scriptGetInteractionUnitEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptCondEncountCmdTypeEP12SScriptEventPl
 .public _Z24ScriptCondUnitPossessionP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_02145b68
+.public _ZN18CSceneScriptThread23scriptSetDestinationMapEP12SScriptEventPl
 .public _Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z25ScriptCondScoreComparisonP18CSceneScriptThreadP12SScriptEvent
 .public _Z21ScriptCondUnitOnPitchP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_021469e4
-.public FUN_ov131_021464c4
-.public FUN_ov131_02146570
-.public FUN_ov131_021467bc
+.public _ZN18CSceneScriptThread24scriptGetInteractionCodeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptSetAdventureLeaderEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptAttachCompanionEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptDetachCompanionEP12SScriptEventPl
 .public _ZN18CSceneScriptThread26scriptCondTeamControlCheckEP12SScriptEventPl
-.public FUN_ov131_021462a0
+.public _ZN18CSceneScriptThread26scriptSetMapTransitionModeEP12SScriptEventPl
 .public _Z28ScriptCmdCheckUnitActiveSideP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread27scriptGetSessionScriptValueEP12SScriptEventPl
 .public _ZN18CSceneScriptThread16scriptReturnZeroEP12SScriptEventPl
 .public _Z25ScriptCmdSetUnitFacingDirP18CSceneScriptThreadP12SScriptEvent
 .public _Z25ScriptCmdSetUnitPitchSideP18CSceneScriptThreadP12SScriptEvent
 .public _Z23ScriptCmdCheckUnitByArgP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_02145e4c
-.public FUN_ov131_02146160
+.public _ZN18CSceneScriptThread23scriptSetMinimapTextureEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptSetObjectiveTextEP12SScriptEventPl
 .public _Z24ScriptCondTeamFeverCheckP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread19scriptGetUnitSchoolEP12SScriptEventPl
 .public _Z20ScriptCmdSetUnitPosAP18CSceneScriptThreadP12SScriptEvent
@@ -719,11 +719,11 @@
 .public _ZN18CSceneScriptThread24scriptCondSetPieceStateBEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptCondMatchPlayStateEP12SScriptEventPl
 .public _ZN18CSceneScriptThread29scriptCmdSetFieldDisplayFlagsEP12SScriptEventPl
-.public FUN_ov131_02145d18
+.public _ZN18CSceneScriptThread16scriptSetMinimapEP12SScriptEventPl
 .public _ZN18CSceneScriptThread22scriptCondShootResultAEP12SScriptEventPl
 .public _ZN18CSceneScriptThread22scriptCondShootResultBEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptCondSetPieceStateCEP12SScriptEventPl
-.public FUN_ov131_02145f04
+.public _ZN18CSceneScriptThread24scriptSetMapIconsVisibleEP12SScriptEventPl
 .public _ZN18CSceneScriptThread21scriptCountCompanionsEP12SScriptEventPl
 .public _ZN18CSceneScriptThread18scriptHasCompanionEP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptGetPartyActorUnitNoEP12SScriptEventPl
@@ -734,22 +734,22 @@
 .public _Z27ScriptCmdPositionMatchUnitsP18CSceneScriptThreadP12SScriptEvent
 .public _Z27ScriptCondEventPacketParamBP18CSceneScriptThreadP12SScriptEvent
 .public _Z26ScriptCondEventPacketFlagCP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_02145af8
-.public FUN_ov131_021457cc
-.public FUN_ov131_02145994
-.public FUN_ov131_02146f10
+.public _ZN18CSceneScriptThread21scriptGetEnteredPlaceEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptSetPlaceRangeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptSetPlaceEventEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptAddMapNoticeEP12SScriptEventPl
 .public _ZN18CSceneScriptThread26scriptIsEncountBothSpecialEP12SScriptEventPl
-.public FUN_ov131_0214622c
-.public FUN_ov131_02145648
+.public _ZN18CSceneScriptThread22scriptSetAdventureModeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptSetSearchLevelEP12SScriptEventPl
 .public _Z26ScriptCmdSetUnitScriptFlagP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread26scriptCmdClearFieldEffectsEP12SScriptEventPl
-.public FUN_ov131_02145f7c
+.public _ZN18CSceneScriptThread18scriptSetMapMarkerEP12SScriptEventPl
 .public _Z25ScriptCondTeamGoalHistoryP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_02146974
+.public _ZN18CSceneScriptThread28scriptGetInteractionInstanceEP12SScriptEventPl
 .public _ZN18CSceneScriptThread23scriptCmdGiveBallToUnitEP12SScriptEventPl
-.public FUN_ov131_02145754
-.public FUN_ov131_02146da8
-.public FUN_ov131_02146cbc
+.public _ZN18CSceneScriptThread22scriptSetChapterNumberEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptLoadEncounterTableEP12SScriptEventPl
+.public _ZN18CSceneScriptThread28scriptEnableRandomEncountersEP12SScriptEventPl
 .public _Z24ScriptCondMatchHalfCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z25ScriptCondMatchTimerCheckP18CSceneScriptThreadP12SScriptEvent
 .public _Z28ScriptSetTeamFeverPermissionP18CSceneScriptThreadP12SScriptEvent
@@ -757,72 +757,72 @@
 .public _Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread24scriptCondUserScoreCheckEP12SScriptEventPl
 .public _Z24ScriptCondUnitHasCommandP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_021468a0
+.public _ZN18CSceneScriptThread23scriptAcceptInteractionEP12SScriptEventPl
 .public _Z24ScriptCmdPlayFieldEffectP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_02146d30
-.public FUN_ov131_02146e20
+.public _ZN18CSceneScriptThread28scriptSetEncounterTableIndexEP12SScriptEventPl
+.public _ZN18CSceneScriptThread26scriptChooseEncounterMatchEP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptAssignUniformNumberEP12SScriptEventPl
-.public FUN_ov131_02146ac8
-.public FUN_ov131_02146b4c
-.public FUN_ov131_02146a54
-.public FUN_ov131_02146fa0
-.public FUN_ov131_021456bc
-.public FUN_ov131_02146060
+.public _ZN18CSceneScriptThread27scriptRegisterEncounterUnitEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptSetPendingJoinUnitEP12SScriptEventPl
+.public _ZN18CSceneScriptThread27scriptSetMapEncounterOptionEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptRemoveMapNoticeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptSetFieldUsableEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptSetStyledMapMarkerEP12SScriptEventPl
 .public _ZN18CSceneScriptThread23scriptCondBallZoneCheckEP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptSetTeamTacticsStateEP12SScriptEventPl
-.public FUN_ov131_021472a0
+.public _ZN18CSceneScriptThread22scriptSetMapNoticeFlagEP12SScriptEventPl
 .public _Z20ScriptCmdSetUnitPosBP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_021471a0
+.public _ZN18CSceneScriptThread31scriptSetAdventureMenuSelectionEP12SScriptEventPl
 .public _ZN18CSceneScriptThread26scriptSetCompanionPositionEP12SScriptEventPl
 .public _ZN18CSceneScriptThread14scriptGetMoneyEP12SScriptEventPl
 .public _ZN18CSceneScriptThread14scriptAddMoneyEP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptAddFriendshipPointsEP12SScriptEventPl
-.public FUN_ov131_02146314
-.public FUN_ov131_0214702c
-.public FUN_ov131_02147128
-.public FUN_ov131_021470ac
-.public FUN_ov131_021463dc
-.public FUN_ov131_02146450
+.public _ZN18CSceneScriptThread20scriptPrepareMapWarpEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptAddIndexedNoticeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptAddUnitNoticeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptRemoveIndexedNoticeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptSetMapCameraAngleEP12SScriptEventPl
+.public _ZN18CSceneScriptThread26scriptSetMapCameraDistanceEP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptGetTeamAverageLevelEP12SScriptEventPl
-.public FUN_ov131_0214721c
+.public _ZN18CSceneScriptThread21scriptSetMoneyDisplayEP12SScriptEventPl
 .public _ZN18CSceneScriptThread17scriptGetItemNameEP12SScriptEventPl
-.public FUN_ov131_02148bbc
-.public FUN_ov131_02146e94
-.public FUN_ov131_02148c30
+.public _ZN18CSceneScriptThread18scriptGetItemCountEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptSetScoutBattleUnitEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptRemoveItemEP12SScriptEventPl
 .public _Z28ScriptCmdStopUnitFieldEffectP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_02145cb4
+.public _ZN18CSceneScriptThread22scriptAcceptMapCommandEP12SScriptEventPl
 .public _ZN18CSceneScriptThread23scriptCondMatchRuleFlagEP12SScriptEventPl
 .public _Z22ScriptCmdSetUnitMotionP18CSceneScriptThreadP12SScriptEvent
 .public _Z20ScriptCmdSetUnitDirAP18CSceneScriptThreadP12SScriptEvent
 .public _Z20ScriptCmdSetUnitDirBP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread26scriptCondEncountTypeMatchEP12SScriptEventPl
 .public _Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_02145888
-.public FUN_ov131_02145a0c
-.public FUN_ov131_02145ae8
-.public FUN_ov131_02147318
-.public FUN_ov131_0214738c
-.public FUN_ov131_02148cb8
-.public FUN_ov131_02148d30
-.public FUN_ov131_02148da0
-.public FUN_ov131_02148e18
-.public FUN_ov131_02145c40
-.public FUN_ov131_02148e88
-.public FUN_ov131_02148f04
+.public _ZN18CSceneScriptThread27scriptAdvanceRegionalPlacesEP12SScriptEventPl
+.public _ZN18CSceneScriptThread28scriptSetRegionalPlaceEventsEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptTerminateGameEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptSetMapTrackingEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptSetMapCameraControlEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptSetMapCameraModeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptGetScriptFileCodeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptSetMapCameraOptionEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptGetMapCameraOptionEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptGetMapNumberEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptSetPartyMemberLimitEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptGetPartyMemberLimitEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptCmdSetMatchFlag3B4EP12SScriptEventPl
 .public _ZN18CSceneScriptThread27scriptCmdSetFieldSpriteFlagEP12SScriptEventPl
 .public _ZN18CSceneScriptThread28scriptCmdCheckBallHolderTeamEP12SScriptEventPl
 .public _ZN18CSceneScriptThread27scriptCmdSetTacticsUiHiddenEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptCmdSetMatchFlag3B6EP12SScriptEventPl
 .public _ZN18CSceneScriptThread27scriptCondShootRecordActiveEP12SScriptEventPl
-.public FUN_ov131_02147400
-.public FUN_ov131_02147528
+.public _ZN18CSceneScriptThread26scriptSetEventMovementLockEP12SScriptEventPl
+.public _ZN18CSceneScriptThread31scriptRequestEventMovementResetEP12SScriptEventPl
 .public _ZN18CSceneScriptThread27scriptCondActiveTacticsTeamEP12SScriptEventPl
 .public _Z24ScriptCondTacticsCmdInfoP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread24scriptGetTacticsUserSideEP12SScriptEventPl
 .public _ZN18CSceneScriptThread26scriptGetBallTeamShootFlagEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptGetKeeperShootFlagEP12SScriptEventPl
-.public FUN_ov131_02147630
+.public _ZN18CSceneScriptThread23scriptApplyTeamDefaultsEP12SScriptEventPl
 .public _Z23ScriptCmdCameraWaitDoneP18CSceneScriptThreadP12SScriptEvent
 .public _ZN18CSceneScriptThread20scriptCmdCameraZoomBEP12SScriptEventPl
 .public _ZN18CSceneScriptThread20scriptCmdCameraZoomAEP12SScriptEventPl
@@ -841,36 +841,36 @@
 .public _ZN18CSceneScriptThread19scriptCmdCameraPanCEP12SScriptEventPl
 .public _ZN18CSceneScriptThread19scriptCmdCameraPanDEP12SScriptEventPl
 .public _ZN18CSceneScriptThread19scriptCmdCameraPanEEP12SScriptEventPl
-.public FUN_ov131_021478c8
+.public _ZN18CSceneScriptThread17scriptSetRpgTitleEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptCondTacticsActiveAEP12SScriptEventPl
 .public _ZN18CSceneScriptThread22scriptIsDefenseTacticsEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptCondTacticsActiveBEP12SScriptEventPl
-.public FUN_ov131_02148f74
-.public FUN_ov131_0214826c
-.public FUN_ov131_021482dc
-.public FUN_ov131_02147b58
+.public _ZN18CSceneScriptThread24scriptUseCompanionLineupEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptGetCapsuleUnitEP12SScriptEventPl
+.public _ZN18CSceneScriptThread27scriptGetUnitScoutEventFlagEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptSetPracticeMatchEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptSetEventCameraFlagEP12SScriptEventPl
 .public _ZN18CSceneScriptThread20scriptCmdCameraShakeEP12SScriptEventPl
 .public _ZN18CSceneScriptThread23scriptCmdSetMatchSlowMoEP12SScriptEventPl
 .public _ZN18CSceneScriptThread20scriptCmdCameraResetEP12SScriptEventPl
-.public FUN_ov131_02147bf4
+.public _ZN18CSceneScriptThread24scriptGetEnteredPasswordEP12SScriptEventPl
 .public _ZN18CSceneScriptThread24scriptIsPrevShootResult5EP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptGetAntiShootOutcomeEP12SScriptEventPl
-.public FUN_ov131_02146bc4
-.public FUN_ov131_02146c40
+.public _ZN18CSceneScriptThread24scriptGetPendingJoinUnitEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptGetPendingJoinLevelEP12SScriptEventPl
 .public _Z27ScriptCmdTriggerDirectionFxP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_02148048
-.public FUN_ov131_021480ec
-.public FUN_ov131_0214818c
+.public _ZN18CSceneScriptThread19scriptMarkSceneSeenEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptIsSceneSeenEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptGetMiniGameWinsEP12SScriptEventPl
 .public _Z25ScriptCondLastCommandInfoP18CSceneScriptThreadP12SScriptEvent
-.public FUN_ov131_021481fc
+.public _ZN18CSceneScriptThread22scriptGetMiniGameCountEP12SScriptEventPl
 .public AntiPiracyCheck
 .public _ZN18CSceneScriptThread22scriptSetDirectionFlagEP12SScriptEventPl
-.public FUN_ov131_02147d34
-.public FUN_ov131_02147db8
-.public FUN_ov131_02147e40
-.public FUN_ov131_02147eb4
-.public FUN_ov131_02147fb4
+.public _ZN18CSceneScriptThread26scriptSetMapTransitionFlagEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptSelectRecruitSlotEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptSetRecruitmentModeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread27scriptStoreRecruitCandidateEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptSetRecruitChoiceEP12SScriptEventPl
 .public _ZN18CSceneScriptThread20scriptSetEventUiFlagEP12SScriptEventPl
 	.include "/macros/function.inc"
 
@@ -1192,23 +1192,23 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread21scriptShowYesNoChoiceEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144218
+	.word _ZN18CSceneScriptThread24scriptLoadAdventureActorEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144504
+	.word _ZN18CSceneScriptThread26scriptRemoveAdventureActorEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144400
+	.word _ZN18CSceneScriptThread25scriptPlaceAdventureActorEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144304
+	.word _ZN18CSceneScriptThread21scriptMoveActorFramesEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144b54
+	.word _ZN18CSceneScriptThread26scriptRotateAdventureActorEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144b54
+	.word _ZN18CSceneScriptThread26scriptRotateAdventureActorEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144f54
+	.word _ZN18CSceneScriptThread24scriptChangeActorGraphicEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_0214501c
+	.word _ZN18CSceneScriptThread24scriptPlayActorAnimationEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02145110
+	.word _ZN18CSceneScriptThread24scriptWaitActorAnimationEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread19scriptMoveCameraPosEP12SScriptEventPl
 	.word 0
@@ -1220,13 +1220,13 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptMoveCameraTargetToEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_0214473c
+	.word _ZN18CSceneScriptThread20scriptMoveActorSpeedEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144a74
+	.word _ZN18CSceneScriptThread24scriptJumpAdventureActorEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144678
+	.word _ZN18CSceneScriptThread24scriptSetActorVisibilityEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144e90
+	.word _ZN18CSceneScriptThread24scriptStopAdventureActorEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread21scriptFadeSpriteAlphaEP12SScriptEventPl
 	.word 0
@@ -1236,9 +1236,9 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptClearTextInputFlagsEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144c34
+	.word _ZN18CSceneScriptThread24scriptFaceAdventurePointEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144d14
+	.word _ZN18CSceneScriptThread24scriptFaceAdventureActorEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread16scriptDebugPrintEP12SScriptEventPl
 	.word 0
@@ -1260,7 +1260,7 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread17scriptShowTpGaugeEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144df4
+	.word _ZN18CSceneScriptThread20scriptSetActorBoundsEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptInitFieldSpritesEP12SScriptEventPl
 	.word 0
@@ -1296,9 +1296,9 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptSetMapObjectLayerEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021451fc
+	.word _ZN18CSceneScriptThread18scriptSpawnActorAtEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_0214536c
+	.word _ZN18CSceneScriptThread20scriptOpenMapObjectsEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptShowPictureChoiceEP12SScriptEventPl
 	.word 0
@@ -1310,19 +1310,19 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread17scriptHoldMessageEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021445b4
+	.word _ZN18CSceneScriptThread22scriptRemoveActorRangeEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144074
+	.word _ZN18CSceneScriptThread17scriptBlinkSpriteEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptStartFunctionSlotEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02144838
+	.word _ZN18CSceneScriptThread28scriptMoveActorToDestinationEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread17scriptNoOperationEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptSetMapObjectScaleEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02143fb8
+	.word _ZN18CSceneScriptThread16scriptAddMapIconEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread18scriptUnloadSeBankEP12SScriptEventPl
 	.word 0
@@ -1338,9 +1338,9 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread21scriptWaitMatchDialogEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147c7c
+	.word _ZN18CSceneScriptThread26scriptBeginTemporaryRosterEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147cd8
+	.word _ZN18CSceneScriptThread24scriptEndTemporaryRosterEP12SScriptEventPl
 	.word 0
 	.word 0
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -1393,9 +1393,9 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptDestroyNameplateEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147494
+	.word _ZN18CSceneScriptThread23scriptWaitEventMovementEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021475a0
+	.word _ZN18CSceneScriptThread21scriptUpdateUnitActorEP12SScriptEventPl
 	.word 0
 	.word _Z22ScriptCmdCameraPresetAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -1421,7 +1421,7 @@ gSceneCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread20scriptRotateSprite3DEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147944
+	.word _ZN18CSceneScriptThread27scriptWaitForLeaderMovementEP12SScriptEventPl
 	.word 0
 	.word _Z22ScriptCmdCameraEffectAP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -1429,9 +1429,9 @@ gSceneCommandHandlers:
 	.word 0
 	.word _Z22ScriptCmdCameraEffectCP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_02147a6c
+	.word _ZN18CSceneScriptThread24scriptSetActorUpdateFlagEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147af4
+	.word _ZN18CSceneScriptThread24scriptAcceptPartyCommandEP12SScriptEventPl
 	.word 0
 	.global gGameCommandHandlers
 gGameCommandHandlers:
@@ -1475,7 +1475,7 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread27scriptCondEncountWinnerSideEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146904
+	.word _ZN18CSceneScriptThread24scriptGetInteractionUnitEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread19scriptQueueGameModeEP12SScriptEventPl
 	.word 0
@@ -1483,7 +1483,7 @@ gGameCommandHandlers:
 	.word 0
 	.word _Z24ScriptCondUnitPossessionP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_02145b68
+	.word _ZN18CSceneScriptThread23scriptSetDestinationMapEP12SScriptEventPl
 	.word 0
 	.word _Z26ScriptCondUnitOnFieldCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -1491,7 +1491,7 @@ gGameCommandHandlers:
 	.word 0
 	.word _Z21ScriptCondUnitOnPitchP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_021469e4
+	.word _ZN18CSceneScriptThread24scriptGetInteractionCodeEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptGetEventUnitTeamNoEP12SScriptEventPl
 	.word 0
@@ -1499,17 +1499,17 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread16scriptReadChoiceEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021464c4
+	.word _ZN18CSceneScriptThread24scriptSetAdventureLeaderEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146570
+	.word _ZN18CSceneScriptThread21scriptAttachCompanionEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021467bc
+	.word _ZN18CSceneScriptThread21scriptDetachCompanionEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
 	.word _ZN18CSceneScriptThread26scriptCondTeamControlCheckEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021462a0 ; ov131(Mica)
+	.word _ZN18CSceneScriptThread26scriptSetMapTransitionModeEP12SScriptEventPl ; ov131(Mica)
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptGetCurrentMapNameEP12SScriptEventPl
 	.word 0
@@ -1525,9 +1525,9 @@ gGameCommandHandlers:
 	.word 0
 	.word _Z23ScriptCmdCheckUnitByArgP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_02145e4c
+	.word _ZN18CSceneScriptThread23scriptSetMinimapTextureEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146160
+	.word _ZN18CSceneScriptThread22scriptSetObjectiveTextEP12SScriptEventPl
 	.word 0
 	.word _Z24ScriptCondTeamFeverCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -1543,7 +1543,7 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread29scriptCmdSetFieldDisplayFlagsEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02145d18
+	.word _ZN18CSceneScriptThread16scriptSetMinimapEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptCondShootResultAEP12SScriptEventPl
 	.word 0
@@ -1551,7 +1551,7 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptCondSetPieceStateCEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02145f04
+	.word _ZN18CSceneScriptThread24scriptSetMapIconsVisibleEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread20scriptGetUnitCommandEP12SScriptEventPl
 	.word 0
@@ -1599,31 +1599,31 @@ gGameCommandHandlers:
 	.word 0
 	.word _Z26ScriptCondEventPacketFlagCP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_02145af8
+	.word _ZN18CSceneScriptThread21scriptGetEnteredPlaceEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021457cc
+	.word _ZN18CSceneScriptThread19scriptSetPlaceRangeEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02145994
+	.word _ZN18CSceneScriptThread19scriptSetPlaceEventEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146f10
+	.word _ZN18CSceneScriptThread18scriptAddMapNoticeEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread26scriptIsEncountBothSpecialEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_0214622c
+	.word _ZN18CSceneScriptThread22scriptSetAdventureModeEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread16scriptLearnSpCmdEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02145648
+	.word _ZN18CSceneScriptThread20scriptSetSearchLevelEP12SScriptEventPl
 	.word 0
 	.word _Z26ScriptCmdSetUnitScriptFlagP18CSceneScriptThreadP12SScriptEvent
 	.word 0
 	.word _ZN18CSceneScriptThread26scriptCmdClearFieldEffectsEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02145f7c
+	.word _ZN18CSceneScriptThread18scriptSetMapMarkerEP12SScriptEventPl
 	.word 0
 	.word _Z25ScriptCondTeamGoalHistoryP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_02146974
+	.word _ZN18CSceneScriptThread28scriptGetInteractionInstanceEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptCmdGiveBallToUnitEP12SScriptEventPl
 	.word 0
@@ -1631,11 +1631,11 @@ gGameCommandHandlers:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov131_02145754
+	.word _ZN18CSceneScriptThread22scriptSetChapterNumberEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146da8
+	.word _ZN18CSceneScriptThread24scriptLoadEncounterTableEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146cbc
+	.word _ZN18CSceneScriptThread28scriptEnableRandomEncountersEP12SScriptEventPl
 	.word 0
 	.word _Z24ScriptCondMatchHalfCheckP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -1653,7 +1653,7 @@ gGameCommandHandlers:
 	.word 0
 	.word _Z24ScriptCondUnitHasCommandP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_021468a0
+	.word _ZN18CSceneScriptThread23scriptAcceptInteractionEP12SScriptEventPl
 	.word 0
 	.word _Z24ScriptCmdPlayFieldEffectP18CSceneScriptThreadP12SScriptEvent
 	.word 0
@@ -1665,9 +1665,9 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread27scriptSetUnitRosterPositionEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146d30
+	.word _ZN18CSceneScriptThread28scriptSetEncounterTableIndexEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146e20
+	.word _ZN18CSceneScriptThread26scriptChooseEncounterMatchEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
@@ -1675,21 +1675,21 @@ gGameCommandHandlers:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov131_02146ac8
+	.word _ZN18CSceneScriptThread27scriptRegisterEncounterUnitEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptGetCameraRotationXEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptGetCameraRotationYEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146b4c
+	.word _ZN18CSceneScriptThread24scriptSetPendingJoinUnitEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146a54
+	.word _ZN18CSceneScriptThread27scriptSetMapEncounterOptionEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146fa0
+	.word _ZN18CSceneScriptThread21scriptRemoveMapNoticeEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptSetFieldUsableWcEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021456bc
+	.word _ZN18CSceneScriptThread20scriptSetFieldUsableEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
@@ -1697,17 +1697,17 @@ gGameCommandHandlers:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov131_02146060
+	.word _ZN18CSceneScriptThread24scriptSetStyledMapMarkerEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptCondBallZoneCheckEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptSetTeamTacticsStateEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021472a0
+	.word _ZN18CSceneScriptThread22scriptSetMapNoticeFlagEP12SScriptEventPl
 	.word 0
 	.word _Z20ScriptCmdSetUnitPosBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_021471a0
+	.word _ZN18CSceneScriptThread31scriptSetAdventureMenuSelectionEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread26scriptSetCompanionPositionEP12SScriptEventPl
 	.word 0
@@ -1721,23 +1721,23 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptAddFriendshipPointsEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146314
+	.word _ZN18CSceneScriptThread20scriptPrepareMapWarpEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_0214702c
+	.word _ZN18CSceneScriptThread22scriptAddIndexedNoticeEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147128
+	.word _ZN18CSceneScriptThread19scriptAddUnitNoticeEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021470ac
+	.word _ZN18CSceneScriptThread25scriptRemoveIndexedNoticeEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021463dc
+	.word _ZN18CSceneScriptThread23scriptSetMapCameraAngleEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146450
+	.word _ZN18CSceneScriptThread26scriptSetMapCameraDistanceEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptGetTeamAverageLevelEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptResetWirelessMatchEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_0214721c
+	.word _ZN18CSceneScriptThread21scriptSetMoneyDisplayEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread17scriptGetItemNameEP12SScriptEventPl
 	.word 0
@@ -1747,7 +1747,7 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread16scriptReadChoiceEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148bbc
+	.word _ZN18CSceneScriptThread18scriptGetItemCountEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
@@ -1761,15 +1761,15 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread19scriptGetTeamUnitNoEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146e94
+	.word _ZN18CSceneScriptThread24scriptSetScoutBattleUnitEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148c30
+	.word _ZN18CSceneScriptThread16scriptRemoveItemEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
 	.word _Z28ScriptCmdStopUnitFieldEffectP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_02145cb4
+	.word _ZN18CSceneScriptThread22scriptAcceptMapCommandEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
@@ -1793,11 +1793,11 @@ gGameCommandHandlers:
 	.word 0
 	.word _Z26ScriptCondShootBattleStateP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_02145888
+	.word _ZN18CSceneScriptThread27scriptAdvanceRegionalPlacesEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02145a0c
+	.word _ZN18CSceneScriptThread28scriptSetRegionalPlaceEventsEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02145ae8
+	.word _ZN18CSceneScriptThread19scriptTerminateGameEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread17scriptEventExistsEP12SScriptEventPl
 	.word 0
@@ -1807,15 +1807,15 @@ gGameCommandHandlers:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov131_02147318
+	.word _ZN18CSceneScriptThread20scriptSetMapTrackingEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_0214738c
+	.word _ZN18CSceneScriptThread25scriptSetMapCameraControlEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread19scriptGetUnitGenderEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptUnlockTaisenMatchEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148cb8
+	.word _ZN18CSceneScriptThread22scriptSetMapCameraModeEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread26scriptAdjustStaminaPercentEP12SScriptEventPl
 	.word 0
@@ -1837,7 +1837,7 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptSetBinderSchoolOpenEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148d30
+	.word _ZN18CSceneScriptThread23scriptGetScriptFileCodeEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptSetUnitLockFlag40EP12SScriptEventPl
 	.word 0
@@ -1857,9 +1857,9 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptSetIgnoreMinPlayersEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148da0
+	.word _ZN18CSceneScriptThread24scriptSetMapCameraOptionEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148e18
+	.word _ZN18CSceneScriptThread24scriptGetMapCameraOptionEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
@@ -1867,11 +1867,11 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread20scriptSetCaptionTextEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02145c40 ; ov131(Mica)
+	.word _ZN18CSceneScriptThread18scriptGetMapNumberEP12SScriptEventPl ; ov131(Mica)
 	.word 0
-	.word FUN_ov131_02148e88
+	.word _ZN18CSceneScriptThread25scriptSetPartyMemberLimitEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148f04
+	.word _ZN18CSceneScriptThread25scriptGetPartyMemberLimitEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread21scriptGetMatchEndRuleEP12SScriptEventPl
 	.word 0
@@ -1905,9 +1905,9 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread27scriptCondShootRecordActiveEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147400
+	.word _ZN18CSceneScriptThread26scriptSetEventMovementLockEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147528
+	.word _ZN18CSceneScriptThread31scriptRequestEventMovementResetEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread27scriptCondActiveTacticsTeamEP12SScriptEventPl
 	.word 0
@@ -1919,7 +1919,7 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptGetKeeperShootFlagEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147630
+	.word _ZN18CSceneScriptThread23scriptApplyTeamDefaultsEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread20scriptSetTeamCaptainEP12SScriptEventPl
 	.word 0
@@ -1961,7 +1961,7 @@ gGameCommandHandlers:
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov131_021478c8
+	.word _ZN18CSceneScriptThread17scriptSetRpgTitleEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptCondTacticsActiveAEP12SScriptEventPl
 	.word 0
@@ -1975,13 +1975,13 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptCondTacticsActiveBEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02148f74
+	.word _ZN18CSceneScriptThread24scriptUseCompanionLineupEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_0214826c
+	.word _ZN18CSceneScriptThread20scriptGetCapsuleUnitEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021482dc
+	.word _ZN18CSceneScriptThread27scriptGetUnitScoutEventFlagEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147b58
+	.word _ZN18CSceneScriptThread22scriptSetPracticeMatchEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptSetEventCameraFlagEP12SScriptEventPl
 	.word 0
@@ -1991,45 +1991,45 @@ gGameCommandHandlers:
 	.word 0
 	.word _ZN18CSceneScriptThread20scriptCmdCameraResetEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147bf4
+	.word _ZN18CSceneScriptThread24scriptGetEnteredPasswordEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptIsPrevShootResult5EP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptGetAntiShootOutcomeEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146bc4
+	.word _ZN18CSceneScriptThread24scriptGetPendingJoinUnitEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02146c40
+	.word _ZN18CSceneScriptThread25scriptGetPendingJoinLevelEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptSetUnitLockFlag1EP12SScriptEventPl
 	.word 0
 	.word _Z27ScriptCmdTriggerDirectionFxP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_02148048
+	.word _ZN18CSceneScriptThread19scriptMarkSceneSeenEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_021480ec
+	.word _ZN18CSceneScriptThread17scriptIsSceneSeenEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptRefreshFieldUnitsEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_0214818c
+	.word _ZN18CSceneScriptThread21scriptGetMiniGameWinsEP12SScriptEventPl
 	.word 0
 	.word _Z25ScriptCondLastCommandInfoP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov131_021481fc
+	.word _ZN18CSceneScriptThread22scriptGetMiniGameCountEP12SScriptEventPl
 	.word 0
 	.word AntiPiracyCheck
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptSetDirectionFlagEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147d34
+	.word _ZN18CSceneScriptThread26scriptSetMapTransitionFlagEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147db8
+	.word _ZN18CSceneScriptThread23scriptSelectRecruitSlotEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147e40
+	.word _ZN18CSceneScriptThread24scriptSetRecruitmentModeEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147eb4
+	.word _ZN18CSceneScriptThread27scriptStoreRecruitCandidateEP12SScriptEventPl
 	.word 0
-	.word FUN_ov131_02147fb4
+	.word _ZN18CSceneScriptThread22scriptSetRecruitChoiceEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptApplyDungeonGameEP12SScriptEventPl
 	.word 0

@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"いえ～いっ　ノッてるかーい！？\n{明|あか}るく{生|い}きれば　いやなことも\nふっとんじまうのさー！", "", ""
     close_message
 }

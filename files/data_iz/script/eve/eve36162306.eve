@@ -1,13 +1,13 @@
 function 1, 0x2000 {
     if and(le(20000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"プレミアムスカウト{情報|じょうほう}よ！\nエイリア{学園|がくえん}{最強|さいきょう}の「あの{戦士|せんし}」を\nイナズマ３で{仲間|なかま}にするには…。", "", "", "", "", ""
         show_message @"それには　{彼|かれ}{自身|じしん}と{彼|かれ}が{興味|きょうみ}をもった\nとあるチームのキャプテンの{２人|ふたり}を\n２で{仲間|なかま}にして{育|そだ}てておけばいいの。", "", "", "", "", "", "", ""
         show_message @"えっ　そのキャプテンって\n{誰|だれ}かって？\nそれはもちろん…　わかるよね？", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"キミたち　こんなところで\n{寄|よ}り{道|みち}をしていないで\n{早|はや}く{帰|かえ}りなさいよ。", "", "", "", ""
         close_message
     }

@@ -237,7 +237,7 @@ function 19, 0x2012 {
         }
     }
     wait 5
-    op_4037 0
+    set_minimap 0
     wait 5
     fade_out 0, 10
     free_effect 0
@@ -255,11 +255,11 @@ function 20, 0x2013 {
 }
 function 21, 0x2014, 15 {
     set &G56, or(G56, 512)
-    op_4055 L15, 0
+    set_place_event L15, 0
     set &G25, L15
 }
 function 22, 0x2015, 16 {
-    op_4055 L16, G6
+    set_place_event L16, G6
 }
 function 23, 0x2016, 17 {
     set &G56, or(G56, 256)
@@ -268,13 +268,13 @@ function 23, 0x2016, 17 {
 function 24, 0x2017, 18 {
     timeline 0 {
         at_frame 0 {
-            op_403b L18
+            set_map_icons_visible L18
         }
         at_frame 0 {
-            op_402f L18
+            set_objective_text L18
         }
         at_frame 0 {
-            op_4084 0, L18
+            set_styled_map_marker 0, L18
         }
     }
 }
@@ -293,7 +293,7 @@ function 26, 0x2019, 20 {
     op_2018 L20
 }
 function 27, 0x201A {
-    op_3093 1101, 2000
+    remove_actor_range 1101, 2000
 }
 function 28, 0x201B {
     timeline 0 {
@@ -304,7 +304,7 @@ function 28, 0x201B {
             op_3070 "■イベント開始"
         }
         at_frame 0 {
-            op_40ec 1, 1
+            set_event_movement_lock 1, 1
         }
     }
 }
@@ -327,7 +327,7 @@ function 30, 0x201D {
             op_2017 1
         }
         at_frame 0 {
-            op_30fe
+            wait_event_movement
         }
         at_frame 0 {
             set &G56, and(G56, 65279)
@@ -347,7 +347,7 @@ function 31, 0x201E {
             op_2017 1
         }
         at_frame 0 {
-            op_30fe
+            wait_event_movement
         }
         at_frame 0 {
             set &G56, and(G56, 65279)
@@ -359,102 +359,102 @@ function 31, 0x201E {
     load_script_slot 2, G6
 }
 function 32, 0x201F {
-    op_4055 20, G6
-    op_4055 22, G6
-    op_4055 23, G6
-    op_4055 24, G6
-    op_4055 25, G6
-    op_4055 26, G6
-    op_4055 27, G6
-    op_4055 28, G6
-    op_4055 29, G6
-    op_4055 30, G6
-    op_4055 31, G6
-    op_4055 41, G6
-    op_4055 43, G6
-    op_4055 44, G6
-    op_4055 62, G6
-    op_4055 64, G6
-    op_4055 65, G6
-    op_4055 66, G6
-    op_4055 83, G6
-    op_4055 85, G6
-    op_4055 86, G6
-    op_4055 104, G6
-    op_4055 106, G6
-    op_4055 107, G6
-    op_4055 125, G6
-    op_4055 127, G6
-    op_4055 128, G6
-    op_4055 146, G6
-    op_4055 148, G6
-    op_4055 149, G6
-    op_4055 167, G6
-    op_4055 169, G6
-    op_4055 170, G6
-    op_4055 188, G6
-    op_4055 190, G6
-    op_4055 191, G6
-    op_4055 192, G6
-    op_4055 193, G6
-    op_4055 209, G6
-    op_4055 230, G6
-    op_4055 233, G6
-    op_4055 232, G6
-    op_4055 251, G6
-    op_4055 253, G6
-    op_4055 254, G6
-    op_4055 272, G6
-    op_4055 274, G6
-    op_4055 275, G6
-    op_4055 276, G6
-    op_4055 293, G6
-    op_4055 295, G6
-    op_4055 296, G6
-    op_4055 297, G6
-    op_4055 314, G6
-    op_4055 316, G6
-    op_4055 317, G6
-    op_4055 318, G6
-    op_4055 335, G6
-    op_4055 337, G6
-    op_4055 338, G6
-    op_4055 339, G6
-    op_4055 356, G6
-    op_4055 358, G6
-    op_4055 359, G6
-    op_4055 377, G6
-    op_4055 379, G6
-    op_4055 380, G6
-    op_4055 381, G6
-    op_4055 398, G6
-    op_4055 400, G6
-    op_4055 401, G6
-    op_4055 402, G6
-    op_4055 419, G6
-    op_4055 421, G6
-    op_4055 422, G6
-    op_4055 423, G6
-    op_4055 440, G6
-    op_4055 442, G6
-    op_4055 443, G6
-    op_4055 461, G6
-    op_4055 463, G6
-    op_4055 464, G6
-    op_4055 465, G6
-    op_4055 482, G6
-    op_4055 484, G6
-    op_4055 485, G6
-    op_4055 486, G6
-    op_4055 503, G6
-    op_4055 487, G6
-    op_4055 488, G6
-    op_4055 524, G6
-    op_4055 505, G6
-    op_4055 506, G6
-    op_4055 224, G6
-    op_4055 18, G6
-    op_4055 228, G6
+    set_place_event 20, G6
+    set_place_event 22, G6
+    set_place_event 23, G6
+    set_place_event 24, G6
+    set_place_event 25, G6
+    set_place_event 26, G6
+    set_place_event 27, G6
+    set_place_event 28, G6
+    set_place_event 29, G6
+    set_place_event 30, G6
+    set_place_event 31, G6
+    set_place_event 41, G6
+    set_place_event 43, G6
+    set_place_event 44, G6
+    set_place_event 62, G6
+    set_place_event 64, G6
+    set_place_event 65, G6
+    set_place_event 66, G6
+    set_place_event 83, G6
+    set_place_event 85, G6
+    set_place_event 86, G6
+    set_place_event 104, G6
+    set_place_event 106, G6
+    set_place_event 107, G6
+    set_place_event 125, G6
+    set_place_event 127, G6
+    set_place_event 128, G6
+    set_place_event 146, G6
+    set_place_event 148, G6
+    set_place_event 149, G6
+    set_place_event 167, G6
+    set_place_event 169, G6
+    set_place_event 170, G6
+    set_place_event 188, G6
+    set_place_event 190, G6
+    set_place_event 191, G6
+    set_place_event 192, G6
+    set_place_event 193, G6
+    set_place_event 209, G6
+    set_place_event 230, G6
+    set_place_event 233, G6
+    set_place_event 232, G6
+    set_place_event 251, G6
+    set_place_event 253, G6
+    set_place_event 254, G6
+    set_place_event 272, G6
+    set_place_event 274, G6
+    set_place_event 275, G6
+    set_place_event 276, G6
+    set_place_event 293, G6
+    set_place_event 295, G6
+    set_place_event 296, G6
+    set_place_event 297, G6
+    set_place_event 314, G6
+    set_place_event 316, G6
+    set_place_event 317, G6
+    set_place_event 318, G6
+    set_place_event 335, G6
+    set_place_event 337, G6
+    set_place_event 338, G6
+    set_place_event 339, G6
+    set_place_event 356, G6
+    set_place_event 358, G6
+    set_place_event 359, G6
+    set_place_event 377, G6
+    set_place_event 379, G6
+    set_place_event 380, G6
+    set_place_event 381, G6
+    set_place_event 398, G6
+    set_place_event 400, G6
+    set_place_event 401, G6
+    set_place_event 402, G6
+    set_place_event 419, G6
+    set_place_event 421, G6
+    set_place_event 422, G6
+    set_place_event 423, G6
+    set_place_event 440, G6
+    set_place_event 442, G6
+    set_place_event 443, G6
+    set_place_event 461, G6
+    set_place_event 463, G6
+    set_place_event 464, G6
+    set_place_event 465, G6
+    set_place_event 482, G6
+    set_place_event 484, G6
+    set_place_event 485, G6
+    set_place_event 486, G6
+    set_place_event 503, G6
+    set_place_event 487, G6
+    set_place_event 488, G6
+    set_place_event 524, G6
+    set_place_event 505, G6
+    set_place_event 506, G6
+    set_place_event 224, G6
+    set_place_event 18, G6
+    set_place_event 228, G6
 }
 function 33, 0x2020 {
     if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
@@ -484,7 +484,7 @@ function 33, 0x2020 {
 function 34, 0x2021, 21 {
     op_201c
     set &G6, add(31000000, mul(L21, 10000))
-    op_4063 L21
+    set_chapter_number L21
     set &G20, 0
     if lt(L21, 12) {
         set &G37, add(90, mul(L21, 10))
@@ -492,7 +492,7 @@ function 34, 0x2021, 21 {
     op_4097
     op_201f
     set &G31, 0
-    op_40f3 1, 1
+    apply_team_defaults 1, 1
     op_2020
     op_3070 "★次の章へ⇒⇒⇒%d★", G6
     queue_game_mode 3, G6
@@ -513,34 +513,34 @@ function 37, 0x2024, 24, 25 {
 }
 function 38, 0x2025, 26, 27, 28 {
     set &G7, L26
-    op_402f 0
+    set_objective_text 0
     wait 20
     if not(eq(L28, 0)) {
-        op_402f 1, "もくてき", L28
+        set_objective_text 1, "もくてき", L28
     }
     else 1 {
-        op_402f 0
+        set_objective_text 0
     }
     if eq(L27, 1) {
         play_stream 0, "J14.SAD"
         wait 20
-        op_402f 0
+        set_objective_text 0
         wait 20
-        op_402f 1
+        set_objective_text 1
         wait 20
-        op_402f 0
+        set_objective_text 0
         wait 20
-        op_402f 1
+        set_objective_text 1
         wait 20
-        op_402f 0
+        set_objective_text 0
         wait 20
-        op_402f 1
+        set_objective_text 1
         wait 40
     }
     call_external 1, G7, 0x2000
 }
 function 39, 0x2026, 29 {
-    op_4054 L29, L29, G6
+    set_place_range L29, L29, G6
 }
 function 40, 0x2027 {
     stop_bgm 0, 0, 1000
@@ -659,15 +659,15 @@ function 46, 0x202D, 32, 33 {
 function 47, 0x202E, 36 {
     set &G10, 3
     set &G45, 1
-    set &G26, op_40ca(2)
-    unload_event op_40ca(2)
+    set &G26, script_file_code(2)
+    unload_event script_file_code(2)
     apply_match_record L36
     queue_game_mode 2
     op_3070 "■試合番号＝%d■", L36
     op_3070 "■ゲームモード＝%d■", G10
 }
 function 48, 0x202F, 37 {
-    op_4091 L37
+    add_indexed_notice L37
     load_sprite 0, "ie0106"
     set_sprite_pos 0, 256, 41
     show_sprite 0, 1
@@ -687,7 +687,7 @@ function 48, 0x202F, 37 {
     free_sprite 0
 }
 function 49, 0x2030, 38 {
-    op_4093 L38
+    remove_indexed_notice L38
 }
 function 50, 0x2031, 39 {
     if and(le(21, L39), lt(L39, 42)) {
@@ -846,7 +846,7 @@ function 54, 0x2035, 44 {
         op_3070 "■Pos=%2d■UnitNo=%4d■UnitLv=%2d■inParty=%1d■Pri=%2d", L45, op_40a3(L45), unit_level(op_40a3(L45)), has_companion(op_40a3(L45)), party_status(op_40a3(L45))
     }
     op_3070 "--------------------スカウトの情報--------------------"
-    op_3070 "■ScoutMode=%d■UnitNo=%4d■UnitLv=%2d■script=%8d", G14, G15, G16, op_40ca(10)
+    op_3070 "■ScoutMode=%d■UnitNo=%4d■UnitLv=%2d■script=%8d", G14, G15, G16, script_file_code(10)
     op_3070 "--------------------その他　の情報--------------------"
     op_3070 "■GameMode=%d■GameClear=%d■TeamLv=%d■FuruPin=0x%04x", G10, G11, team_average_level(), G60
 }
@@ -993,27 +993,27 @@ function 55, 0x2036, 46 {
     }
     set &L47, party_actor_unit(0)
     op_3070 "■外すパーティ１ = %d", L47
-    op_4023 L47, 0
+    detach_companion L47, 0
     wait 5
-    op_3059 L47, 0
+    remove_adventure_actor L47, 0
     set &L47, party_actor_unit(0)
     op_3070 "■外すパーティ２ = %d", L47
-    op_4023 L47, 0
+    detach_companion L47, 0
     wait 5
-    op_3059 L47, 0
+    remove_adventure_actor L47, 0
     set &L47, party_actor_unit(0)
     op_3070 "■外すパーティ３ = %d", L47
-    op_4023 L47, 0
+    detach_companion L47, 0
     wait 5
-    op_3059 L47, 0
+    remove_adventure_actor L47, 0
     set &L47, party_actor_unit(0)
     op_3070 "■外すパーティ４ = %d", L47
-    op_4023 L47, 0
+    detach_companion L47, 0
     wait 5
-    op_3059 L47, 0
-    op_3058 1, 0
-    op_4022 1, 0
-    op_4021 1, 0
+    remove_adventure_actor L47, 0
+    load_adventure_actor 1, 0
+    attach_companion 1, 0
+    set_adventure_leader 1, 0
     add_money 2000
     add_friendship_points 1000
     op_404b 101
@@ -1050,8 +1050,8 @@ function 55, 0x2036, 46 {
     op_3070 "■現在のパーティ４ = %d", party_actor_unit(3)
     set &L47, 1
     for &L47, 1, 16, 1 {
-        op_3058 op_40a3(L47), 0, 479
-        op_3059 op_40a3(L47), 0
+        load_adventure_actor op_40a3(L47), 0, 479
+        remove_adventure_actor op_40a3(L47), 0
     }
     if le(L46, 10) {
         op_40cf 1, 1
@@ -1060,188 +1060,188 @@ function 55, 0x2036, 46 {
 }
 function 56, 0x2037, 50 {
     op_3070 ".■dbg_地図開示"
-    op_4054 1, 1, 1
-    op_4054 20, 20, G6
-    op_4054 1, 40, 40
-    op_4054 22, 22, G6
-    op_4054 24, 24, G6
-    op_4054 25, 25, G6
-    op_4054 26, 26, G6
+    set_place_range 1, 1, 1
+    set_place_range 20, 20, G6
+    set_place_range 1, 40, 40
+    set_place_range 22, 22, G6
+    set_place_range 24, 24, G6
+    set_place_range 25, 25, G6
+    set_place_range 26, 26, G6
     if le(2, L50) {
-        op_4054 1, 9, 9
-        op_4054 192, 192, G6
+        set_place_range 1, 9, 9
+        set_place_range 192, 192, G6
     }
     if le(3, L50) {
-        op_4054 193, 193, G6
-        op_4054 191, 191, G6
+        set_place_range 193, 193, G6
+        set_place_range 191, 191, G6
     }
     if le(4, L50) {
-        op_4054 190, 190, G6
+        set_place_range 190, 190, G6
     }
     if le(5, L50) {
-        op_4054 1, 17, 17
-        op_4054 30, 30, G6
-        op_4054 23, 23, G6
+        set_place_range 1, 17, 17
+        set_place_range 30, 30, G6
+        set_place_range 23, 23, G6
     }
     if le(6, L50) {
-        op_4054 1, 223, 223
-        op_4054 1, 211, 211
-        op_4054 1, 212, 212
-        op_4054 1, 218, 218
-        op_4054 484, 484, G6
-        op_4054 486, 486, G6
-        op_4054 233, 233, G6
-        op_4054 232, 232, G6
-        op_4054 488, 488, G6
-        op_4054 253, 253, G6
-        op_4054 254, 254, G6
-        op_4054 485, 485, G6
-        op_4054 379, 379, G6
-        op_4054 380, 380, G6
-        op_4054 381, 381, G6
+        set_place_range 1, 223, 223
+        set_place_range 1, 211, 211
+        set_place_range 1, 212, 212
+        set_place_range 1, 218, 218
+        set_place_range 484, 484, G6
+        set_place_range 486, 486, G6
+        set_place_range 233, 233, G6
+        set_place_range 232, 232, G6
+        set_place_range 488, 488, G6
+        set_place_range 253, 253, G6
+        set_place_range 254, 254, G6
+        set_place_range 485, 485, G6
+        set_place_range 379, 379, G6
+        set_place_range 380, 380, G6
+        set_place_range 381, 381, G6
     }
     if le(7, L50) {
-        op_4054 1, 214, 214
-        op_4054 1, 219, 219
-        op_4054 295, 295, G6
-        op_4054 296, 296, G6
-        op_4054 297, 297, G6
-        op_4054 400, 400, G6
-        op_4054 401, 401, G6
-        op_4054 402, 402, G6
+        set_place_range 1, 214, 214
+        set_place_range 1, 219, 219
+        set_place_range 295, 295, G6
+        set_place_range 296, 296, G6
+        set_place_range 297, 297, G6
+        set_place_range 400, 400, G6
+        set_place_range 401, 401, G6
+        set_place_range 402, 402, G6
     }
     if le(8, L50) {
-        op_4054 1, 215, 215
-        op_4054 1, 220, 220
-        op_4054 316, 316, G6
-        op_4054 317, 317, G6
-        op_4054 318, 318, G6
-        op_4054 487, 487, G6
-        op_4054 421, 421, G6
-        op_4054 422, 422, G6
-        op_4054 423, 423, G6
+        set_place_range 1, 215, 215
+        set_place_range 1, 220, 220
+        set_place_range 316, 316, G6
+        set_place_range 317, 317, G6
+        set_place_range 318, 318, G6
+        set_place_range 487, 487, G6
+        set_place_range 421, 421, G6
+        set_place_range 422, 422, G6
+        set_place_range 423, 423, G6
     }
     if le(9, L50) {
-        op_4054 1, 213, 213
-        op_4054 1, 221, 221
-        op_4054 274, 274, G6
-        op_4054 442, 442, G6
-        op_4054 443, 443, G6
-        op_4054 31, 31, G6
+        set_place_range 1, 213, 213
+        set_place_range 1, 221, 221
+        set_place_range 274, 274, G6
+        set_place_range 442, 442, G6
+        set_place_range 443, 443, G6
+        set_place_range 31, 31, G6
     }
     if le(10, L50) {
-        op_4054 1, 213, 213
-        op_4054 1, 216, 216
-        op_4054 1, 222, 222
-        op_4054 274, 274, G6
-        op_4054 337, 337, G6
-        op_4054 338, 338, G6
-        op_4054 339, 339, G6
-        op_4054 463, 463, G6
-        op_4054 464, 464, G6
-        op_4054 465, 465, G6
+        set_place_range 1, 213, 213
+        set_place_range 1, 216, 216
+        set_place_range 1, 222, 222
+        set_place_range 274, 274, G6
+        set_place_range 337, 337, G6
+        set_place_range 338, 338, G6
+        set_place_range 339, 339, G6
+        set_place_range 463, 463, G6
+        set_place_range 464, 464, G6
+        set_place_range 465, 465, G6
     }
     if le(11, L50) {
-        op_4054 22, 22, G6
-        op_4054 23, 23, G6
-        op_4054 24, 24, G6
-        op_4054 25, 25, G6
-        op_4054 26, 26, G6
-        op_4054 27, 27, G6
-        op_4054 28, 28, G6
-        op_4054 29, 29, G6
-        op_4054 30, 30, G6
-        op_4054 31, 31, G6
-        op_4054 43, 43, G6
-        op_4054 44, 44, G6
-        op_4054 64, 64, G6
-        op_4054 65, 65, G6
-        op_4054 66, 66, G6
-        op_4054 85, 85, G6
-        op_4054 86, 86, G6
-        op_4054 106, 106, G6
-        op_4054 107, 107, G6
-        op_4054 127, 127, G6
-        op_4054 128, 128, G6
-        op_4054 148, 148, G6
-        op_4054 149, 149, G6
-        op_4054 169, 169, G6
-        op_4054 170, 170, G6
-        op_4054 190, 190, G6
-        op_4054 191, 191, G6
-        op_4054 192, 192, G6
-        op_4054 193, 193, G6
-        op_4054 233, 233, G6
-        op_4054 232, 232, G6
-        op_4054 253, 253, G6
-        op_4054 254, 254, G6
-        op_4054 274, 274, G6
-        op_4054 275, 275, G6
-        op_4054 276, 276, G6
-        op_4054 295, 295, G6
-        op_4054 296, 296, G6
-        op_4054 297, 297, G6
-        op_4054 316, 316, G6
-        op_4054 317, 317, G6
-        op_4054 318, 318, G6
-        op_4054 337, 337, G6
-        op_4054 338, 338, G6
-        op_4054 339, 339, G6
-        op_4054 358, 358, G6
-        op_4054 359, 359, G6
-        op_4054 379, 379, G6
-        op_4054 380, 380, G6
-        op_4054 381, 381, G6
-        op_4054 400, 400, G6
-        op_4054 401, 401, G6
-        op_4054 402, 402, G6
-        op_4054 421, 421, G6
-        op_4054 422, 422, G6
-        op_4054 423, 423, G6
-        op_4054 442, 442, G6
-        op_4054 443, 443, G6
-        op_4054 463, 463, G6
-        op_4054 464, 464, G6
-        op_4054 465, 465, G6
-        op_4054 484, 484, G6
-        op_4054 485, 485, G6
-        op_4054 486, 486, G6
-        op_4054 505, 505, G6
-        op_4054 506, 506, G6
-        op_4054 1, 2, 2
-        op_4054 1, 3, 3
-        op_4054 1, 4, 4
-        op_4054 1, 5, 5
-        op_4054 1, 6, 6
-        op_4054 1, 7, 7
-        op_4054 1, 8, 8
-        op_4054 1, 9, 9
-        op_4054 1, 211, 211
-        op_4054 1, 212, 212
-        op_4054 1, 213, 213
-        op_4054 1, 214, 214
-        op_4054 1, 215, 215
-        op_4054 1, 216, 216
-        op_4054 1, 217, 217
-        op_4054 1, 218, 218
-        op_4054 1, 219, 219
-        op_4054 1, 220, 220
-        op_4054 1, 221, 221
-        op_4054 1, 222, 222
-        op_4054 1, 223, 223
-        op_4054 1, 10, 10
+        set_place_range 22, 22, G6
+        set_place_range 23, 23, G6
+        set_place_range 24, 24, G6
+        set_place_range 25, 25, G6
+        set_place_range 26, 26, G6
+        set_place_range 27, 27, G6
+        set_place_range 28, 28, G6
+        set_place_range 29, 29, G6
+        set_place_range 30, 30, G6
+        set_place_range 31, 31, G6
+        set_place_range 43, 43, G6
+        set_place_range 44, 44, G6
+        set_place_range 64, 64, G6
+        set_place_range 65, 65, G6
+        set_place_range 66, 66, G6
+        set_place_range 85, 85, G6
+        set_place_range 86, 86, G6
+        set_place_range 106, 106, G6
+        set_place_range 107, 107, G6
+        set_place_range 127, 127, G6
+        set_place_range 128, 128, G6
+        set_place_range 148, 148, G6
+        set_place_range 149, 149, G6
+        set_place_range 169, 169, G6
+        set_place_range 170, 170, G6
+        set_place_range 190, 190, G6
+        set_place_range 191, 191, G6
+        set_place_range 192, 192, G6
+        set_place_range 193, 193, G6
+        set_place_range 233, 233, G6
+        set_place_range 232, 232, G6
+        set_place_range 253, 253, G6
+        set_place_range 254, 254, G6
+        set_place_range 274, 274, G6
+        set_place_range 275, 275, G6
+        set_place_range 276, 276, G6
+        set_place_range 295, 295, G6
+        set_place_range 296, 296, G6
+        set_place_range 297, 297, G6
+        set_place_range 316, 316, G6
+        set_place_range 317, 317, G6
+        set_place_range 318, 318, G6
+        set_place_range 337, 337, G6
+        set_place_range 338, 338, G6
+        set_place_range 339, 339, G6
+        set_place_range 358, 358, G6
+        set_place_range 359, 359, G6
+        set_place_range 379, 379, G6
+        set_place_range 380, 380, G6
+        set_place_range 381, 381, G6
+        set_place_range 400, 400, G6
+        set_place_range 401, 401, G6
+        set_place_range 402, 402, G6
+        set_place_range 421, 421, G6
+        set_place_range 422, 422, G6
+        set_place_range 423, 423, G6
+        set_place_range 442, 442, G6
+        set_place_range 443, 443, G6
+        set_place_range 463, 463, G6
+        set_place_range 464, 464, G6
+        set_place_range 465, 465, G6
+        set_place_range 484, 484, G6
+        set_place_range 485, 485, G6
+        set_place_range 486, 486, G6
+        set_place_range 505, 505, G6
+        set_place_range 506, 506, G6
+        set_place_range 1, 2, 2
+        set_place_range 1, 3, 3
+        set_place_range 1, 4, 4
+        set_place_range 1, 5, 5
+        set_place_range 1, 6, 6
+        set_place_range 1, 7, 7
+        set_place_range 1, 8, 8
+        set_place_range 1, 9, 9
+        set_place_range 1, 211, 211
+        set_place_range 1, 212, 212
+        set_place_range 1, 213, 213
+        set_place_range 1, 214, 214
+        set_place_range 1, 215, 215
+        set_place_range 1, 216, 216
+        set_place_range 1, 217, 217
+        set_place_range 1, 218, 218
+        set_place_range 1, 219, 219
+        set_place_range 1, 220, 220
+        set_place_range 1, 221, 221
+        set_place_range 1, 222, 222
+        set_place_range 1, 223, 223
+        set_place_range 1, 10, 10
     }
     if le(12, L50) {
-        op_4054 224, 224, G6
+        set_place_range 224, 224, G6
     }
     op_3070 "!■dbg_地図開示時間:"
 }
 function 57, 0x2038, 51 {
     if eq(G5, 0) {
         op_3070 "■dbg_%d章スタートデータ作成", L51
-        op_4063 L51
-        op_405a 10
-        op_40da 4
+        set_chapter_number L51
+        set_search_level 10
+        set_party_member_limit 4
         if lt(L51, 12) {
             set &G37, add(90, mul(L51, 10))
         }
@@ -1255,7 +1255,7 @@ function 57, 0x2038, 51 {
     }
 }
 function 58, 0x2039, 52, 53 {
-    set &F4, add(35040000, op_40d9(L53))
+    set &F4, add(35040000, map_number(L53))
     if not(event_exists(F4)) {
         set &F4, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
@@ -1271,226 +1271,226 @@ function 59, 0x203A, 54, 55 {
     op_2039 L54, L55
 }
 function 60, 0x203B {
-    set &F4, add(35020000, op_40d9(current_map_name()))
+    set &F4, add(35020000, map_number(current_map_name()))
     op_3070 "■NPCSet : %8d", F4
     call_external 1, F4, 0x2000
 }
 function 61, 0x1017
 guard streq(current_map_name(), "mr07b03"), eq(20200, G5) {
-    op_3058 1811, 1
-    op_305a 1811, 1, 0.0, 0.070068359375, -2.0
-    op_305c 1811, 1, 90.0
+    load_adventure_actor 1811, 1
+    place_adventure_actor 1811, 1, 0.0, 0.070068359375, -2.0
+    set_actor_angle 1811, 1, 90.0
 }
 function 62, 0x1014
-guard streq(current_map_name(), "mr07b03"), eq(20200, G5), eq(op_4015(), 1811) {
+guard streq(current_map_name(), "mr07b03"), eq(20200, G5), eq(interaction_unit(), 1811) {
     op_2018 32020200
 }
 function 63, 0x1017
 guard streq(current_map_name(), "mr07b03"), eq(20300, G5) {
-    op_3058 15, 1
-    op_305a 15, 1, 9.760009765625, 0.070068359375, 3.6298828125
-    op_305c 15, 1, 180.0
+    load_adventure_actor 15, 1
+    place_adventure_actor 15, 1, 9.760009765625, 0.070068359375, 3.6298828125
+    set_actor_angle 15, 1, 180.0
 }
 function 64, 0x1014
-guard streq(current_map_name(), "mr07b03"), eq(20300, G5), eq(op_4015(), 15) {
+guard streq(current_map_name(), "mr07b03"), eq(20300, G5), eq(interaction_unit(), 15) {
     op_2018 32020300
 }
 function 65, 0x1017
 guard streq(current_map_name(), "mr07b03"), eq(20600, G5) {
-    op_3058 1105, 1
-    op_305a 1105, 1, -3.6201171875, 0.070068359375, -4.159912109375
-    op_305c 1105, 1, 270.0
-    op_30ff 1105, 1, 1
-    op_3058 3029, 1, 485
-    op_305a 3029, 1, -3.6201171875, 0.070068359375, -5.639892578125
-    op_305c 3029, 1, 90.0
-    op_30ff 3029, 1, 1
-    op_3058 3027, 1, 485
-    op_305a 3027, 1, -2.820068359375, 0.070068359375, -6.639892578125
-    op_305c 3027, 1, 90.0
-    op_30ff 3027, 1, 1
-    op_3058 3022, 1, 485
-    op_305a 3022, 1, -4.419921875, 0.070068359375, -6.639892578125
-    op_305c 3022, 1, 90.0
-    op_30ff 3022, 1, 1
-    op_3058 3026, 1, 485
-    op_305a 3026, 1, -3.6201171875, 0.070068359375, -7.639892578125
-    op_305c 3026, 1, 90.0
-    op_30ff 3026, 1, 1
+    load_adventure_actor 1105, 1
+    place_adventure_actor 1105, 1, -3.6201171875, 0.070068359375, -4.159912109375
+    set_actor_angle 1105, 1, 270.0
+    update_unit_actor 1105, 1, 1
+    load_adventure_actor 3029, 1, 485
+    place_adventure_actor 3029, 1, -3.6201171875, 0.070068359375, -5.639892578125
+    set_actor_angle 3029, 1, 90.0
+    update_unit_actor 3029, 1, 1
+    load_adventure_actor 3027, 1, 485
+    place_adventure_actor 3027, 1, -2.820068359375, 0.070068359375, -6.639892578125
+    set_actor_angle 3027, 1, 90.0
+    update_unit_actor 3027, 1, 1
+    load_adventure_actor 3022, 1, 485
+    place_adventure_actor 3022, 1, -4.419921875, 0.070068359375, -6.639892578125
+    set_actor_angle 3022, 1, 90.0
+    update_unit_actor 3022, 1, 1
+    load_adventure_actor 3026, 1, 485
+    place_adventure_actor 3026, 1, -3.6201171875, 0.070068359375, -7.639892578125
+    set_actor_angle 3026, 1, 90.0
+    update_unit_actor 3026, 1, 1
 }
 function 66, 0x1014
-guard streq(current_map_name(), "mr07b03"), eq(20600, G5), or(eq(op_4015(), 3029), eq(op_4015(), 3027), eq(op_4015(), 3022), eq(op_4015(), 3026), eq(op_4015(), 1105)) {
+guard streq(current_map_name(), "mr07b03"), eq(20600, G5), or(eq(interaction_unit(), 3029), eq(interaction_unit(), 3027), eq(interaction_unit(), 3022), eq(interaction_unit(), 3026), eq(interaction_unit(), 1105)) {
     op_2018 32020600
 }
 function 67, 0x1017
 guard streq(current_map_name(), "mr07b03"), eq(20700, G5) {
-    op_3058 15, 1
-    op_305a 15, 1, 9.760009765625, 0.070068359375, 3.6298828125
-    op_305c 15, 1, 180.0
+    load_adventure_actor 15, 1
+    place_adventure_actor 15, 1, 9.760009765625, 0.070068359375, 3.6298828125
+    set_actor_angle 15, 1, 180.0
 }
 function 68, 0x1014
-guard streq(current_map_name(), "mr07b03"), eq(20700, G5), eq(op_4015(), 15) {
+guard streq(current_map_name(), "mr07b03"), eq(20700, G5), eq(interaction_unit(), 15) {
     op_2018 32020700
 }
 function 69, 0x1017
 guard streq(current_map_name(), "mr07b03"), eq(21200, G5) {
-    op_3058 1811, 1
-    op_305a 1811, 1, -9.699951171875, 0.070068359375, 3.35009765625
-    op_305c 1811, 1, 0.0
+    load_adventure_actor 1811, 1
+    place_adventure_actor 1811, 1, -9.699951171875, 0.070068359375, 3.35009765625
+    set_actor_angle 1811, 1, 0.0
 }
 function 70, 0x1014
-guard streq(current_map_name(), "mr07b03"), eq(21200, G5), eq(op_4015(), 1811) {
+guard streq(current_map_name(), "mr07b03"), eq(21200, G5), eq(interaction_unit(), 1811) {
     op_2018 32021200
 }
 function 71, 0x1017
 guard streq(current_map_name(), "mr07b03"), eq(21800, G5) {
-    op_3058 1118, 1
-    op_305a 1118, 1, 1.169921875, 0.159912109375, 4.800048828125
-    op_305c 1118, 1, 90.0
+    load_adventure_actor 1118, 1
+    place_adventure_actor 1118, 1, 1.169921875, 0.159912109375, 4.800048828125
+    set_actor_angle 1118, 1, 90.0
     op_303c 21, "mo", 1434, current_map_name()
     op_303e 21, -2.5, 0.159912109375, 3.5
     op_3040 21, 0.0, 90.0, 0.0
 }
 function 72, 0x1014
-guard streq(current_map_name(), "mr07b03"), eq(21800, G5), eq(op_4015(), 1118) {
+guard streq(current_map_name(), "mr07b03"), eq(21800, G5), eq(interaction_unit(), 1118) {
     op_2018 32021800
 }
 function 73, 0x1017
 guard streq(current_map_name(), "mr19b01"), eq(20400, G5) {
-    op_3058 16, 1, 401
-    op_305a 16, 1, 6.5, 0.0, -12.5
-    op_305c 16, 1, 315.0
+    load_adventure_actor 16, 1, 401
+    place_adventure_actor 16, 1, 6.5, 0.0, -12.5
+    set_actor_angle 16, 1, 315.0
 }
 function 74, 0x1014
-guard streq(current_map_name(), "mr19b01"), eq(20400, G5), eq(op_4015(), 16) {
+guard streq(current_map_name(), "mr19b01"), eq(20400, G5), eq(interaction_unit(), 16) {
     op_2016 32028500
 }
 function 75, 0x1016
-guard streq(current_map_name(), "mr19i03"), eq(20150, G5), eq(op_401d(), 287) {
+guard streq(current_map_name(), "mr19i03"), eq(20150, G5), eq(interaction_code(), 287) {
     op_2018 32020150
 }
 function 76, 0x1017
 guard streq(current_map_name(), "mr19i03"), eq(21300, G5) {
-    op_3058 1810, 1
-    op_305a 1810, 1, 8.139892578125, 0.239990234375, -1.3798828125
-    op_305c 1810, 1, 90.0
+    load_adventure_actor 1810, 1
+    place_adventure_actor 1810, 1, 8.139892578125, 0.239990234375, -1.3798828125
+    set_actor_angle 1810, 1, 90.0
 }
 function 77, 0x1014
-guard streq(current_map_name(), "mr19i03"), eq(21300, G5), eq(op_4015(), 1810) {
+guard streq(current_map_name(), "mr19i03"), eq(21300, G5), eq(interaction_unit(), 1810) {
     op_2018 32021300
 }
 function 78, 0x1017
 guard streq(current_map_name(), "mr19i03"), eq(21400, G5) {
-    op_3058 3002, 1
-    op_305a 3002, 1, -7.89990234375, 0.080078125, 4.72998046875
-    op_305c 3002, 1, 270.0
-    op_30ff 3002, 1, 1
-    op_3058 1804, 1
-    op_305a 1804, 1, -7.89990234375, 0.080078125, 3.830078125
-    op_305c 1804, 1, 90.0
-    op_30ff 1804, 1, 1
-    op_3058 15, 1
-    op_305a 15, 1, -7.0, 0.080078125, 4.10009765625
-    op_305c 15, 1, 180.0
+    load_adventure_actor 3002, 1
+    place_adventure_actor 3002, 1, -7.89990234375, 0.080078125, 4.72998046875
+    set_actor_angle 3002, 1, 270.0
+    update_unit_actor 3002, 1, 1
+    load_adventure_actor 1804, 1
+    place_adventure_actor 1804, 1, -7.89990234375, 0.080078125, 3.830078125
+    set_actor_angle 1804, 1, 90.0
+    update_unit_actor 1804, 1, 1
+    load_adventure_actor 15, 1
+    place_adventure_actor 15, 1, -7.0, 0.080078125, 4.10009765625
+    set_actor_angle 15, 1, 180.0
 }
 function 79, 0x1014
-guard streq(current_map_name(), "mr19i03"), eq(21400, G5), or(eq(op_4015(), 3002), eq(op_4015(), 1804), eq(op_4015(), 15)) {
+guard streq(current_map_name(), "mr19i03"), eq(21400, G5), or(eq(interaction_unit(), 3002), eq(interaction_unit(), 1804), eq(interaction_unit(), 15)) {
     op_2018 32021400
 }
 function 80, 0x1016
-guard streq(current_map_name(), "mr19i03"), or(eq(op_401d(), 252), eq(op_401d(), 253)), le(21400, G5), lt(G5, 21800) {
+guard streq(current_map_name(), "mr19i03"), or(eq(interaction_code(), 252), eq(interaction_code(), 253)), le(21400, G5), lt(G5, 21800) {
     op_2016 32029000
 }
 function 81, 0x1017
 guard streq(current_map_name(), "mr19i05"), le(21400, G5), lt(G5, 21800) {
-    op_3058 30, 1
-    op_305a 30, 1, -3.0, 0.10009765625, 14.0
-    op_305c 30, 1, 270.0
-    op_3058 3005, 1
-    op_305a 3005, 1, -2.0, 0.10009765625, 21.0
-    op_305c 3005, 1, 45.0
-    op_3058 3004, 1
-    op_305a 3004, 1, -4.0, 0.10009765625, -15.5
-    op_305c 3004, 1, 180.0
-    op_3058 3, 1
-    op_305a 3, 1, -1.5, 0.10009765625, -23.0
-    op_305c 3, 1, 90.0
+    load_adventure_actor 30, 1
+    place_adventure_actor 30, 1, -3.0, 0.10009765625, 14.0
+    set_actor_angle 30, 1, 270.0
+    load_adventure_actor 3005, 1
+    place_adventure_actor 3005, 1, -2.0, 0.10009765625, 21.0
+    set_actor_angle 3005, 1, 45.0
+    load_adventure_actor 3004, 1
+    place_adventure_actor 3004, 1, -4.0, 0.10009765625, -15.5
+    set_actor_angle 3004, 1, 180.0
+    load_adventure_actor 3, 1
+    place_adventure_actor 3, 1, -1.5, 0.10009765625, -23.0
+    set_actor_angle 3, 1, 90.0
 }
 function 82, 0x1014
-guard streq(current_map_name(), "mr19i05"), le(21400, G5), lt(G5, 21800), eq(op_4015(), 30) {
+guard streq(current_map_name(), "mr19i05"), le(21400, G5), lt(G5, 21800), eq(interaction_unit(), 30) {
     op_2016 32028300
 }
 function 83, 0x1014
-guard streq(current_map_name(), "mr19i05"), le(21400, G5), lt(G5, 21800), eq(op_4015(), 3005) {
+guard streq(current_map_name(), "mr19i05"), le(21400, G5), lt(G5, 21800), eq(interaction_unit(), 3005) {
     op_2016 32028310
 }
 function 84, 0x1014
-guard streq(current_map_name(), "mr19i05"), le(21400, G5), lt(G5, 21800), eq(op_4015(), 3004) {
+guard streq(current_map_name(), "mr19i05"), le(21400, G5), lt(G5, 21800), eq(interaction_unit(), 3004) {
     op_2016 32028320
 }
 function 85, 0x1014
-guard streq(current_map_name(), "mr19i05"), le(21400, G5), lt(G5, 21800), eq(op_4015(), 3) {
+guard streq(current_map_name(), "mr19i05"), le(21400, G5), lt(G5, 21800), eq(interaction_unit(), 3) {
     op_2016 32028330
 }
 function 86, 0x1017
 guard streq(current_map_name(), "mr19i05"), eq(21600, G5) {
-    op_3058 1118, 1
-    op_305a 1118, 1, -1.5, 0.10009765625, 8.5
-    op_305c 1118, 1, 180.0
-    op_3058 1118, 2
-    op_305a 1118, 2, -1.5, 0.10009765625, 7.5
-    op_305c 1118, 2, 180.0
-    op_3058 1118, 3
-    op_305a 1118, 3, -1.5, 0.10009765625, 6.5
-    op_305c 1118, 3, 180.0
+    load_adventure_actor 1118, 1
+    place_adventure_actor 1118, 1, -1.5, 0.10009765625, 8.5
+    set_actor_angle 1118, 1, 180.0
+    load_adventure_actor 1118, 2
+    place_adventure_actor 1118, 2, -1.5, 0.10009765625, 7.5
+    set_actor_angle 1118, 2, 180.0
+    load_adventure_actor 1118, 3
+    place_adventure_actor 1118, 3, -1.5, 0.10009765625, 6.5
+    set_actor_angle 1118, 3, 180.0
 }
 function 87, 0x1014
-guard streq(current_map_name(), "mr19i05"), eq(21600, G5), eq(op_4015(), 1118) {
+guard streq(current_map_name(), "mr19i05"), eq(21600, G5), eq(interaction_unit(), 1118) {
     op_2016 32028400
 }
 function 88, 0x1017
 guard streq(current_map_name(), "mr19i05"), eq(21700, G5) {
-    op_3058 15, 1
-    op_305a 15, 1, 2.0, 0.10009765625, 0.0
-    op_305c 15, 1, 90.0
+    load_adventure_actor 15, 1
+    place_adventure_actor 15, 1, 2.0, 0.10009765625, 0.0
+    set_actor_angle 15, 1, 90.0
 }
 function 89, 0x1014
-guard streq(current_map_name(), "mr19i05"), eq(21700, G5), eq(op_4015(), 15) {
+guard streq(current_map_name(), "mr19i05"), eq(21700, G5), eq(interaction_unit(), 15) {
     op_2018 32021700
 }
 function 90, 0x1017
 guard streq(current_map_name(), "mr19i08"), eq(20400, G5) {
-    op_3058 14, 1
-    op_305a 14, 1, -3.199951171875, 0.239990234375, 1.64990234375
-    op_305c 14, 1, 270.0
-    op_30ff 14, 1, 1
-    op_3058 12, 1
-    op_305a 12, 1, -3.199951171875, 0.239990234375, 0.39990234375
-    op_305c 12, 1, 90.0
-    op_30ff 12, 1, 1
+    load_adventure_actor 14, 1
+    place_adventure_actor 14, 1, -3.199951171875, 0.239990234375, 1.64990234375
+    set_actor_angle 14, 1, 270.0
+    update_unit_actor 14, 1, 1
+    load_adventure_actor 12, 1
+    place_adventure_actor 12, 1, -3.199951171875, 0.239990234375, 0.39990234375
+    set_actor_angle 12, 1, 90.0
+    update_unit_actor 12, 1, 1
 }
 function 91, 0x1014
-guard streq(current_map_name(), "mr19i08"), eq(20400, G5), or(eq(op_4015(), 14), eq(op_4015(), 12)) {
+guard streq(current_map_name(), "mr19i08"), eq(20400, G5), or(eq(interaction_unit(), 14), eq(interaction_unit(), 12)) {
     op_2018 32020400
 }
 function 92, 0x1017
 guard streq(current_map_name(), "mr20i03"), eq(21900, G5) {
-    op_3058 1811, 1
-    op_305a 1811, 1, -13.43994140625, 0.239990234375, -16.070068359375
-    op_305c 1811, 1, 90.0
+    load_adventure_actor 1811, 1
+    place_adventure_actor 1811, 1, -13.43994140625, 0.239990234375, -16.070068359375
+    set_actor_angle 1811, 1, 90.0
 }
 function 93, 0x1014
-guard streq(current_map_name(), "mr20i03"), eq(21900, G5), eq(op_4015(), 1811) {
+guard streq(current_map_name(), "mr20i03"), eq(21900, G5), eq(interaction_unit(), 1811) {
     op_2018 32021900
 }
 function 94, 0x1017
 guard streq(current_map_name(), "mr20i03"), eq(22000, G5) {
-    op_3058 15, 1
-    op_305a 15, 1, -11.3798828125, 0.239990234375, -6.0
-    op_305c 15, 1, 90.0
+    load_adventure_actor 15, 1
+    place_adventure_actor 15, 1, -11.3798828125, 0.239990234375, -6.0
+    set_actor_angle 15, 1, 90.0
 }
 function 95, 0x1014
-guard streq(current_map_name(), "mr20i03"), eq(22000, G5), eq(op_4015(), 15) {
+guard streq(current_map_name(), "mr20i03"), eq(22000, G5), eq(interaction_unit(), 15) {
     op_2018 32022000
 }
 function 96, 0x1017
@@ -1499,10 +1499,10 @@ guard streq(current_map_name(), "mr20b04"), eq(G5, 21850) {
 }
 function 97, 0x1017
 guard streq(current_map_name(), "mr20i06"), eq(20550, G5) {
-    op_308c 2003, 1, -4.02001953125, 0.89990234375, -5.300048828125
+    spawn_actor_at 2003, 1, -4.02001953125, 0.89990234375, -5.300048828125
 }
 function 98, 0x1014
-guard streq(current_map_name(), "mr20i06"), eq(20550, G5), eq(op_4015(), 2003) {
+guard streq(current_map_name(), "mr20i06"), eq(20550, G5), eq(interaction_unit(), 2003) {
     op_2018 32020550
 }
 function 99, 0x1017
@@ -1511,15 +1511,15 @@ guard streq(current_map_name(), "mr20b05"), eq(G5, 20500) {
 }
 function 100, 0x1017
 guard streq(current_map_name(), "mr20b05"), eq(21100, G5) {
-    op_3058 1103, 1
-    op_305a 1103, 1, 2.5, 0.219970703125, -6.719970703125
-    op_305c 1103, 1, 0.0
-    op_3058 1811, 1
-    op_305a 1811, 1, 3.5, 0.219970703125, -6.719970703125
-    op_305c 1811, 1, 180.0
+    load_adventure_actor 1103, 1
+    place_adventure_actor 1103, 1, 2.5, 0.219970703125, -6.719970703125
+    set_actor_angle 1103, 1, 0.0
+    load_adventure_actor 1811, 1
+    place_adventure_actor 1811, 1, 3.5, 0.219970703125, -6.719970703125
+    set_actor_angle 1811, 1, 180.0
 }
 function 101, 0x1014
-guard streq(current_map_name(), "mr20b05"), eq(21100, G5), or(eq(op_4015(), 1103), eq(op_4015(), 1811)) {
+guard streq(current_map_name(), "mr20b05"), eq(21100, G5), or(eq(interaction_unit(), 1103), eq(interaction_unit(), 1811)) {
     op_2018 32021100
 }
 function 102, 0x1017
@@ -1551,55 +1551,55 @@ guard streq(current_map_name(), "mr35i02"), eq(G5, 20100) {
 }
 function 103, 0x1017
 guard streq(current_map_name(), "mr02b15"), eq(20800, G5) {
-    op_3058 2310, 1, 233
-    op_305a 2310, 1, -0.7099609375, 0.139892578125, 0.6298828125
-    op_305c 2310, 1, 270.0
-    op_30ff 2310, 1, 1
-    op_3058 2450, 1, 261
-    op_305a 2450, 1, 0.43994140625, 0.139892578125, -0.219970703125
-    op_305c 2450, 1, 270.0
-    op_30ff 2450, 1, 1
+    load_adventure_actor 2310, 1, 233
+    place_adventure_actor 2310, 1, -0.7099609375, 0.139892578125, 0.6298828125
+    set_actor_angle 2310, 1, 270.0
+    update_unit_actor 2310, 1, 1
+    load_adventure_actor 2450, 1, 261
+    place_adventure_actor 2450, 1, 0.43994140625, 0.139892578125, -0.219970703125
+    set_actor_angle 2450, 1, 270.0
+    update_unit_actor 2450, 1, 1
 }
 function 104, 0x1014
-guard streq(current_map_name(), "mr02b15"), eq(20800, G5), or(eq(op_4015(), 2310), eq(op_4015(), 2450)) {
+guard streq(current_map_name(), "mr02b15"), eq(20800, G5), or(eq(interaction_unit(), 2310), eq(interaction_unit(), 2450)) {
     op_2018 32020800
 }
 function 105, 0x1017
 guard streq(current_map_name(), "mr02b15"), le(20900, G5), lt(G5, 21100) {
-    op_3058 2310, 1, 233
-    op_305a 2310, 1, -0.5, 0.139892578125, 0.0
-    op_305c 2310, 1, 90.0
-    op_3058 2450, 1, 261
-    op_305a 2450, 1, 0.5, 0.139892578125, 0.0
-    op_305c 2450, 1, 90.0
+    load_adventure_actor 2310, 1, 233
+    place_adventure_actor 2310, 1, -0.5, 0.139892578125, 0.0
+    set_actor_angle 2310, 1, 90.0
+    load_adventure_actor 2450, 1, 261
+    place_adventure_actor 2450, 1, 0.5, 0.139892578125, 0.0
+    set_actor_angle 2450, 1, 90.0
 }
 function 106, 0x1014
-guard streq(current_map_name(), "mr02b15"), eq(20900, G5), eq(op_4015(), 2310) {
+guard streq(current_map_name(), "mr02b15"), eq(20900, G5), eq(interaction_unit(), 2310) {
     op_2018 32020900
 }
 function 107, 0x1014
-guard streq(current_map_name(), "mr02b15"), eq(21000, G5), eq(op_4015(), 2310) {
+guard streq(current_map_name(), "mr02b15"), eq(21000, G5), eq(interaction_unit(), 2310) {
     op_2018 32021000
 }
 function 108, 0x1014
-guard streq(current_map_name(), "mr02b15"), le(20900, G5), lt(G5, 21100), eq(op_4015(), 2450) {
+guard streq(current_map_name(), "mr02b15"), le(20900, G5), lt(G5, 21100), eq(interaction_unit(), 2450) {
     op_2016 32028000
 }
 function 109, 0x1017
 guard streq(current_map_name(), "mr02b15"), eq(21100, G5) {
-    op_3058 2310, 1, 233
-    op_305a 2310, 1, -0.5, 0.139892578125, 0.0
-    op_305c 2310, 1, 90.0
-    op_3058 2450, 1, 261
-    op_305a 2450, 1, 0.5, 0.139892578125, 0.0
-    op_305c 2450, 1, 90.0
+    load_adventure_actor 2310, 1, 233
+    place_adventure_actor 2310, 1, -0.5, 0.139892578125, 0.0
+    set_actor_angle 2310, 1, 90.0
+    load_adventure_actor 2450, 1, 261
+    place_adventure_actor 2450, 1, 0.5, 0.139892578125, 0.0
+    set_actor_angle 2450, 1, 90.0
 }
 function 110, 0x1014
-guard streq(current_map_name(), "mr02b15"), eq(21100, G5), eq(op_4015(), 2310) {
+guard streq(current_map_name(), "mr02b15"), eq(21100, G5), eq(interaction_unit(), 2310) {
     op_2016 32028100
 }
 function 111, 0x1014
-guard streq(current_map_name(), "mr02b15"), eq(21100, G5), eq(op_4015(), 2450) {
+guard streq(current_map_name(), "mr02b15"), eq(21100, G5), eq(interaction_unit(), 2450) {
     op_2016 32028200
 }
 function 112, 0x1021
@@ -1607,7 +1607,7 @@ guard or(eq(G5, 0), eq(G5, 20000)) {
     op_2038 2
     op_2023 20100
     op_2025 35080000, 0, 0
-    op_4019 "mr35i02"
+    set_destination_map "mr35i02"
 }
 function 113, 0x1025
 guard and(G56, 16) {
@@ -1623,17 +1623,17 @@ guard and(and(le(21850, G5), le(G5, 22000)), streq(current_map_name(), "mr20i04"
 function 115, 0x1021
 guard streq(current_map_name(), "globalmap") {
     if not(and(G56, 512)) {
-        set &L56, op_2031(op_4053())
-        if not(or(or(eq(mod(op_4053(), 21), 18), eq(mod(op_4053(), 21), 20)), eq(op_2032(G25), op_2032(L56)))) {
+        set &L56, op_2031(entered_place())
+        if not(or(or(eq(mod(entered_place(), 21), 18), eq(mod(entered_place(), 21), 20)), eq(op_2032(G25), op_2032(L56)))) {
             op_3070 "■GlobalmapMove"
             set &G56, or(G56, 2048)
             load_script_slot 2, 35010200
         }
         else 2 {
-            op_3070 "■Globalmap2 ■Get_RPG_PLACE_ENTER_NO = %d ■sCmd_Get_PLACE_NO = %d", op_4053(), op_2031(op_4053())
-            if and(ne(mod(op_4053(), 21), 18), ne(mod(op_4053(), 21), 20)) {
-                set &G13, op_4053()
-                set &G25, op_2031(op_4053())
+            op_3070 "■Globalmap2 ■Get_RPG_PLACE_ENTER_NO = %d ■sCmd_Get_PLACE_NO = %d", entered_place(), op_2031(entered_place())
+            if and(ne(mod(entered_place(), 21), 18), ne(mod(entered_place(), 21), 20)) {
+                set &G13, entered_place()
+                set &G25, op_2031(entered_place())
             }
             call_external 1, 35010100, 0x2000
         }
@@ -1642,11 +1642,11 @@ guard streq(current_map_name(), "globalmap") {
 function 116, 0x1021
 guard and(G56, 2048) {
     if not(and(G56, 512)) {
-        if and(ne(mod(op_4053(), 21), 18), ne(mod(op_4053(), 21), 20)) {
-            set &G13, op_4053()
-            set &G25, op_2031(op_4053())
+        if and(ne(mod(entered_place(), 21), 18), ne(mod(entered_place(), 21), 20)) {
+            set &G13, entered_place()
+            set &G25, op_2031(entered_place())
         }
-        op_3070 "■Globalmap1 ■Get_RPG_PLACE_ENTER_NO = %d ■sCmd_Get_PLACE_NO = %d", op_4053(), op_2031(op_4053())
+        op_3070 "■Globalmap1 ■Get_RPG_PLACE_ENTER_NO = %d ■sCmd_Get_PLACE_NO = %d", entered_place(), op_2031(entered_place())
         call_external 1, 35010100, 0x2000
         set &G56, and(G56, 63487)
     }
@@ -1658,11 +1658,11 @@ guard streq(current_map_name(), "mr24b01"), le(80200, G5), not(and(G55, 2048)) {
 function 118, 0x1017
 guard eq(G10, 1), streq(current_map_name(), "mr99i03") {
     if or(eq(party_status(1), 0), eq(party_status(30), 0), eq(party_status(10), 0), eq(party_status(3004), 0), eq(party_status(2), 0), eq(party_status(3), 0), eq(party_status(2352), 0), eq(party_status(3005), 0), eq(party_status(2381), 0), eq(party_status(2404), 0), eq(party_status(2472), 0), eq(party_status(3001), 0), eq(party_status(3002), 0), and(eq(party_status(3006), 0), lt(G5, 41700)), and(eq(party_status(11), 0), le(50000, G5)), and(eq(party_status(31), 0), le(50000, G5)), and(eq(party_status(5), 0), lt(G5, 70000)), and(eq(party_status(2338), 0), or(lt(G5, 41700), le(70000, G5)))) {
-        op_308c 2003, 29, 4.159912109375, 0.4599609375, -7.139892578125
+        spawn_actor_at 2003, 29, 4.159912109375, 0.4599609375, -7.139892578125
         op_3070 "★★AftSpt1★★"
     }
     if and(ne(party_actor_unit(0), 1), and(eq(G11, 0), not(and(le(61750, G5), lt(G5, 70000))))) {
-        op_308c 2003, 29, 4.159912109375, 0.4599609375, -7.139892578125
+        spawn_actor_at 2003, 29, 4.159912109375, 0.4599609375, -7.139892578125
         op_3070 "★★AftSpt2★★"
     }
 }
@@ -1680,43 +1680,43 @@ guard eq(G10, 1) {
     }
 }
 function 120, 0x1014
-guard and(le(6, op_405f()), lt(op_405f(), 26)) {
-    set &F4, add(add(36000000, op_405f()), mul(100, op_4015()))
+guard and(le(6, interaction_instance()), lt(interaction_instance(), 26)) {
+    set &F4, add(add(36000000, interaction_instance()), mul(100, interaction_unit()))
     op_3070 "■NpcTalkFile : %8d", F4
     call_external 1, F4, 0x2000
 }
 function 121, 0x1014
-guard and(le(26, op_405f()), lt(op_405f(), 31)) {
-    set &F4, add(add(36000000, op_405f()), mul(100, op_4015()))
+guard and(le(26, interaction_instance()), lt(interaction_instance(), 31)) {
+    set &F4, add(add(36000000, interaction_instance()), mul(100, interaction_unit()))
     op_3070 "■SpecialNpcTalkFile : %8d", F4
     op_2018 F4
 }
 function 122, 0x102A
-guard le(401, op_401d()), lt(op_401d(), 451) {
-    set &F4, add(35070000, op_401d())
+guard le(401, interaction_code()), lt(interaction_code(), 451) {
+    set &F4, add(35070000, interaction_code())
     op_3070 "■ShopFile : %8d", F4
     op_2018 F4
 }
 function 123, 0x1016
-guard le(451, op_401d()), lt(op_401d(), 461) {
-    set &F4, add(35100000, op_401d())
+guard le(451, interaction_code()), lt(interaction_code(), 461) {
+    set &F4, add(35100000, interaction_code())
     op_3070 "■TokkunSiteFile : %8d", F4
     op_2018 F4
 }
 function 124, 0x1016
-guard eq(470, op_401d()) {
+guard eq(470, interaction_code()) {
     op_3070 "■RecoverFile : %8d", 35030050
     call_external 1, 35030050, 0x2000
 }
 function 125, 0x1016
-guard or(and(le(350, op_401d()), lt(op_401d(), 371)), and(le(471, op_401d()), lt(op_401d(), 493))) {
-    set &F4, add(35130000, op_401d())
+guard or(and(le(350, interaction_code()), lt(interaction_code(), 371)), and(le(471, interaction_code()), lt(interaction_code(), 493))) {
+    set &F4, add(35130000, interaction_code())
     op_3070 "■SysFuncPointFile : %8d", F4
     op_2018 F4
 }
 function 126, 0x1016
-guard le(500, op_401d()), le(op_401d(), 600) {
-    set &F4, add(35090000, op_401d())
+guard le(500, interaction_code()), le(interaction_code(), 600) {
+    set &F4, add(35090000, interaction_code())
     op_3070 "■FuncTextFile : %8d", F4
     call_external 1, F4, 0x2000
 }
@@ -1735,13 +1735,13 @@ guard not(streq(current_map_name(), "mr99i03")), le(21850, G5) {
                 fade_out 0
             }
             at_frame 0 {
-                op_310c
+                wait_for_leader_movement
             }
         }
-        set &G13, op_401d()
+        set &G13, interaction_code()
         set_bgm 0, "M301", 300
         play_bgm 0, 0
-        op_307e 15, op_401d()
+        op_307e 15, interaction_code()
         break 2
         case 2, 1
         timeline 0 {
@@ -1750,17 +1750,17 @@ guard not(streq(current_map_name(), "mr99i03")), le(21850, G5) {
                 fade_out 0
             }
             at_frame 0 {
-                op_310c
+                wait_for_leader_movement
             }
         }
-        set &G13, op_401d()
+        set &G13, interaction_code()
         set &G56, or(G56, 32)
-        op_4090 "mr99i03", -1, 90.0, 0.0, 0.0, 0.0
+        prepare_map_warp "mr99i03", -1, 90.0, 0.0, 0.0, 0.0
         break 2
         default 2
         close_message
-        op_3069 party_actor_unit(0), 0
-        op_305d party_actor_unit(0), 0, 180.0, 0, 1
+        stop_adventure_actor party_actor_unit(0), 0
+        rotate_adventure_actor party_actor_unit(0), 0, 180.0, 0, 1
         break 2
     }
     op_3070 "■g_gMapBackPlaceNo=%d", G13
@@ -1779,16 +1779,16 @@ guard not(streq(current_map_name(), "mr99i03")), lt(G5, 21850) {
                 fade_out 0
             }
             at_frame 0 {
-                op_310c
+                wait_for_leader_movement
             }
         }
-        set &G13, op_401d()
-        op_307e 15, op_401d()
+        set &G13, interaction_code()
+        op_307e 15, interaction_code()
     }
     else 1 {
         close_message
-        op_3069 party_actor_unit(0), 0
-        op_305d party_actor_unit(0), 0, 180.0, 0, 1
+        stop_adventure_actor party_actor_unit(0), 0
+        rotate_adventure_actor party_actor_unit(0), 0, 180.0, 0, 1
     }
 }
 function 129, 0x102C
@@ -1799,7 +1799,7 @@ guard streq(current_map_name(), "mr99i03") {
             fade_out 0
         }
         at_frame 0 {
-            op_310c
+            wait_for_leader_movement
         }
     }
     if and(G56, 32) {
@@ -1816,66 +1816,66 @@ guard streq(current_map_name(), "mr99i03") {
     }
 }
 function 130, 0x1016
-guard eq(op_401d(), 301) {
+guard eq(interaction_code(), 301) {
     timeline 0 {
         at_frame 0 {
             close_message
             fade_out 0
         }
         at_frame 0 {
-            op_310c
+            wait_for_leader_movement
         }
     }
     if and(G57, 256) {
-        op_4090 "mr17d00", -1, 180.0, 2.6201171875, 0.47998046875, 8.4599609375
+        prepare_map_warp "mr17d00", -1, 180.0, 2.6201171875, 0.47998046875, 8.4599609375
     }
     else 1 {
-        op_4090 "mr13b03", -1, 180.0, -13.550048828125, 0.139892578125, -6.219970703125
+        prepare_map_warp "mr13b03", -1, 180.0, -13.550048828125, 0.139892578125, -6.219970703125
     }
     set &G57, and(G57, 65279)
 }
 function 131, 0x1016
-guard eq(op_401d(), 302) {
+guard eq(interaction_code(), 302) {
     timeline 0 {
         at_frame 0 {
             close_message
             fade_out 0
         }
         at_frame 0 {
-            op_310c
+            wait_for_leader_movement
         }
     }
     if lt(G5, 11300) {
-        op_4090 "mr07b02", -1, 0.0, -21.5, -1.0, 18.0
+        prepare_map_warp "mr07b02", -1, 0.0, -21.5, -1.0, 18.0
     }
     else 1 {
-        op_4090 "mr07b05", -1, 0.0, -21.5, -1.0, 18.0
+        prepare_map_warp "mr07b05", -1, 0.0, -21.5, -1.0, 18.0
     }
 }
 function 132, 0x1016
-guard eq(op_401d(), 303) {
+guard eq(interaction_code(), 303) {
     timeline 0 {
         at_frame 0 {
             close_message
             fade_out 0
         }
         at_frame 0 {
-            op_310c
+            wait_for_leader_movement
         }
     }
     if lt(G5, 11300) {
-        op_4090 "mr07b02", -1, 0.0, 13.340087890625, 0.2900390625, -19.0
+        prepare_map_warp "mr07b02", -1, 0.0, 13.340087890625, 0.2900390625, -19.0
     }
     else 1 {
-        op_4090 "mr07b05", -1, 0.0, 13.340087890625, 0.2900390625, -19.0
+        prepare_map_warp "mr07b05", -1, 0.0, 13.340087890625, 0.2900390625, -19.0
     }
 }
 function 133, 0x1016
-guard eq(op_401d(), 496) {
+guard eq(interaction_code(), 496) {
     timeline 0 {
         at_frame 0 {
-            op_3066 party_actor_unit(0), 0, 6.0, 3.300048828125, -3.919921875, 0.02099609375
-            op_305c party_actor_unit(0), 0, 270.0
+            move_actor_speed party_actor_unit(0), 0, 6.0, 3.300048828125, -3.919921875, 0.02099609375
+            set_actor_angle party_actor_unit(0), 0, 270.0
         }
         at_frame 0 {
             op_3062 3, 6.0, 3.300048828125, -3.919921875, 1, 30.0
@@ -1883,9 +1883,9 @@ guard eq(op_401d(), 496) {
     }
     timeline 0 {
         at_frame 0 {
-            op_305f party_actor_unit(0), 0, 50001, 1
-            op_305b party_actor_unit(0), 0, 6.0, 7.300048828125, -4.75, 90
-            op_305f party_actor_unit(0), 0, 50000, 1
+            play_actor_animation party_actor_unit(0), 0, 50001, 1
+            move_actor_frames party_actor_unit(0), 0, 6.0, 7.300048828125, -4.75, 90
+            play_actor_animation party_actor_unit(0), 0, 50000, 1
         }
         at_frame 0 {
             op_3062 3, 6.0, 6.300048828125, -4.75, 1, 100.0
@@ -1895,17 +1895,17 @@ guard eq(op_401d(), 496) {
         }
         at_frame 30 {
             fade_out 2, 30
-            op_4037 0
+            set_minimap 0
         }
     }
-    op_4090 "mr02b13", -1, 0.0, 0.0, 7.97998046875, 2.35009765625
+    prepare_map_warp "mr02b13", -1, 0.0, 0.0, 7.97998046875, 2.35009765625
 }
 function 134, 0x1016
-guard eq(op_401d(), 495) {
+guard eq(interaction_code(), 495) {
     timeline 0 {
         at_frame 0 {
-            op_3066 party_actor_unit(0), 0, 0.0, 0.169921875, -6.659912109375, 0.02099609375
-            op_305c party_actor_unit(0), 0, 270.0
+            move_actor_speed party_actor_unit(0), 0, 0.0, 0.169921875, -6.659912109375, 0.02099609375
+            set_actor_angle party_actor_unit(0), 0, 270.0
         }
         at_frame 0 {
             op_3062 3, 0.0, 0.169921875, -6.659912109375, 1, 45.0
@@ -1916,9 +1916,9 @@ guard eq(op_401d(), 495) {
     }
     timeline 0 {
         at_frame 0 {
-            op_305f party_actor_unit(0), 0, 50001, 1
-            op_305b party_actor_unit(0), 0, 0.0, 4.570068359375, -8.330078125, 120
-            op_305f party_actor_unit(0), 0, 50000, 1
+            play_actor_animation party_actor_unit(0), 0, 50001, 1
+            move_actor_frames party_actor_unit(0), 0, 0.0, 4.570068359375, -8.330078125, 120
+            play_actor_animation party_actor_unit(0), 0, 50000, 1
         }
         at_frame 30 {
             op_3062 3, 0.0, 5.25, -8.5, 1, 150.0
@@ -1927,12 +1927,12 @@ guard eq(op_401d(), 495) {
             fade_out 0, 30
         }
     }
-    op_4090 "mr31b05", -1, 0.0, 0.0, 0.0, 21.0
+    prepare_map_warp "mr31b05", -1, 0.0, 0.0, 0.0, 21.0
 }
 function 135, 0x1016
-guard eq(op_401d(), 494) {
+guard eq(interaction_code(), 494) {
     if lt(G5, 50500) {
-        op_306e party_actor_unit(0), 0, 5.669921875, 0.449951171875
+        face_adventure_point party_actor_unit(0), 0, 5.669921875, 0.449951171875
         wait 30
         op_200e party_actor_unit(0), 0, 0, 0, 45
         set_text_speed 4
@@ -1943,24 +1943,24 @@ guard eq(op_401d(), 494) {
     else 1 {
         timeline 0 {
             at_frame 0 {
-                op_3066 party_actor_unit(0), 0, 4.25, 0.239990234375, 0.449951171875, 0.02099609375
-                op_306e party_actor_unit(0), 0, 5.669921875, 0.449951171875
+                move_actor_speed party_actor_unit(0), 0, 4.25, 0.239990234375, 0.449951171875, 0.02099609375
+                face_adventure_point party_actor_unit(0), 0, 5.669921875, 0.449951171875
             }
             at_frame 0 {
-                op_3066 party_actor_unit(1), 0, 3.25, 0.239990234375, -0.550048828125, 0.02099609375
-                op_306e party_actor_unit(1), 0, 5.669921875, 0.449951171875
+                move_actor_speed party_actor_unit(1), 0, 3.25, 0.239990234375, -0.550048828125, 0.02099609375
+                face_adventure_point party_actor_unit(1), 0, 5.669921875, 0.449951171875
             }
             at_frame 0 {
-                op_3066 party_actor_unit(2), 0, 3.25, 0.239990234375, 0.449951171875, 0.02099609375
-                op_306e party_actor_unit(2), 0, 5.669921875, 0.449951171875
+                move_actor_speed party_actor_unit(2), 0, 3.25, 0.239990234375, 0.449951171875, 0.02099609375
+                face_adventure_point party_actor_unit(2), 0, 5.669921875, 0.449951171875
             }
             at_frame 0 {
-                op_3066 party_actor_unit(3), 0, 3.25, 0.239990234375, 1.449951171875, 0.02099609375
-                op_306e party_actor_unit(3), 0, 5.669921875, 0.449951171875
+                move_actor_speed party_actor_unit(3), 0, 3.25, 0.239990234375, 1.449951171875, 0.02099609375
+                face_adventure_point party_actor_unit(3), 0, 5.669921875, 0.449951171875
             }
             at_frame 0 {
-                op_3066 party_actor_unit(4), 0, 2.25, 0.239990234375, 0.449951171875, 0.02099609375
-                op_306e party_actor_unit(4), 0, 5.669921875, 0.449951171875
+                move_actor_speed party_actor_unit(4), 0, 2.25, 0.239990234375, 0.449951171875, 0.02099609375
+                face_adventure_point party_actor_unit(4), 0, 5.669921875, 0.449951171875
             }
             at_frame 10 {
                 op_3062 3, 4.25, 0.239990234375, 0.449951171875, 1, 60.0
@@ -1980,7 +1980,7 @@ guard eq(op_401d(), 494) {
         }
         timeline 0 {
             at_frame 0 {
-                op_3067 party_actor_unit(0), 0, 0.199951171875, 20, 0.10009765625
+                jump_adventure_actor party_actor_unit(0), 0, 0.199951171875, 20, 0.10009765625
             }
             at_frame 0 {
                 op_3043 11, "move", 1
@@ -1991,43 +1991,43 @@ guard eq(op_401d(), 494) {
             }
         }
         fade_out 0
-        op_4090 "mr07i01", -1, 270.0, 0.0, 0.159912109375, 7.0
+        prepare_map_warp "mr07i01", -1, 270.0, 0.0, 0.159912109375, 7.0
     }
 }
 function 136, 0x1016
-guard le(0, G5), lt(G5, 41200), or(eq(op_401d(), 267), eq(op_401d(), 268)) {
+guard le(0, G5), lt(G5, 41200), or(eq(interaction_code(), 267), eq(interaction_code(), 268)) {
     op_2018 35140267
 }
 function 137, 0x1016
-guard le(0, G5), lt(G5, 110000), eq(op_401d(), 286) {
+guard le(0, G5), lt(G5, 110000), eq(interaction_code(), 286) {
     op_2018 35140267
 }
 function 138, 0x1016
-guard eq(op_401d(), 493) {
+guard eq(interaction_code(), 493) {
     load_se_bank 1, "2D_002"
     play_se 1, 164 &
     op_3043 4, "open"
     fade_out 0
-    op_4090 "mr22i03", -1, 0.0, 1.0, 0.0, 10.5
+    prepare_map_warp "mr22i03", -1, 0.0, 1.0, 0.0, 10.5
 }
 function 139, 0x1016
-guard eq(op_401d(), 308) {
+guard eq(interaction_code(), 308) {
     load_se_bank 1, "2D_002"
     play_se 1, 164 &
     op_3043 7, "open"
     fade_out 0
-    op_4090 "mr15i05", -1, 0.0, 3.31005859375, 0.139892578125, 2.39990234375
+    prepare_map_warp "mr15i05", -1, 0.0, 3.31005859375, 0.139892578125, 2.39990234375
 }
 function 140, 0x1016
-guard eq(op_401d(), 309) {
+guard eq(interaction_code(), 309) {
     load_se_bank 1, "2D_002"
     play_se 1, 163 &
     op_3043 2, "open"
     fade_out 0
-    op_4090 "mr16i05", -1, 0.0, 0.0, 0.10009765625, 8.39990234375
+    prepare_map_warp "mr16i05", -1, 0.0, 0.0, 0.10009765625, 8.39990234375
 }
 function 141, 0x1016
-guard eq(op_401d(), 310) {
+guard eq(interaction_code(), 310) {
     if lt(G5, 110600) {
         open_message_window 5, 1, 0, 0, 0, 0
         show_message @"…{今|いま}は　{開|ひら}きそうにない。", "", ""
@@ -2038,11 +2038,11 @@ guard eq(op_401d(), 310) {
         play_se 1, 162 &
         op_3043 1, "open"
         fade_out 0
-        op_4090 "mr34b21", -1, 0.0, 7.39990234375, 0.10009765625, 0.75
+        prepare_map_warp "mr34b21", -1, 0.0, 7.39990234375, 0.10009765625, 0.75
     }
 }
 function 142, 0x1016
-guard eq(op_401d(), 311) {
+guard eq(interaction_code(), 311) {
     if ne(and(G51, 32), 32) {
         op_2018 32112050
     }
@@ -2057,17 +2057,17 @@ guard eq(op_401d(), 311) {
         play_se 1, 161 &
         op_3043 3, "open"
         fade_out 0
-        op_4090 "mr88i24", -1, 0.0, 4.5, 1.0, 3.0
+        prepare_map_warp "mr88i24", -1, 0.0, 4.5, 1.0, 3.0
     }
 }
 function 143, 0x1024 {
     op_2012
     op_3070 "■■Random Encount■■"
-    op_4058 4
+    set_adventure_mode 4
     set &G10, 2
-    set &G26, op_40ca(2)
-    unload_event op_40ca(2)
-    apply_match_record op_4075()
+    set &G26, script_file_code(2)
+    unload_event script_file_code(2)
+    apply_match_record choose_encounter_match()
     queue_game_mode 2
 }
 function 144, 0x1013
@@ -2075,12 +2075,12 @@ guard eq(G10, 2) {
     op_2039 33, current_map_name()
     set &G9, 0
     set &G10, 1
-    op_4037 1
+    set_minimap 1
     wait 5
     fade_in 0
 }
 function 145, 0x1028
-guard eq(op_401d(), 1), ne(G14, 3) {
+guard eq(interaction_code(), 1), ne(G14, 3) {
     timeline 0 {
         at_frame 0 {
             op_202a party_actor_unit(0), 0
@@ -2098,13 +2098,13 @@ guard eq(op_401d(), 1), ne(G14, 3) {
     }
 }
 function 146, 0x1027
-guard eq(op_401d(), 498), eq(G14, 4) {
+guard eq(interaction_code(), 498), eq(G14, 4) {
     op_2028 party_actor_unit(0), 0
     call_external 1, 35120300, 0x2000
 }
 function 147, 0x1030 {
     op_3070 "■■Script Item 実行■■"
-    call_external 1, op_40ca(12), 0x2000
+    call_external 1, script_file_code(12), 0x2000
     op_3070 "■■Script Item 実行終了■■"
-    unload_event op_40ca(12)
+    unload_event script_file_code(12)
 }

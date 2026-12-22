@@ -56,7 +56,7 @@
 .public _ZN8Graphics15FadeScreenBlackE12EngineSelectl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gGameData
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public _ZN10CAllocator10deallocateEPv
 .public gUnitMan
 .public _ZN5Movie6UpdateEv

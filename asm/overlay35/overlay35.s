@@ -2107,7 +2107,7 @@ _0211BBC8:
 	ldrh r2, [r7, r0]
 	mov r0, r6
 	mov r1, r4
-	bl FUN_02045b74
+	bl _ZN9CRpgWorld12addMapNoticeEii
 _0211BBF4:
 	add r9, r9, #1
 _0211BBF8:
@@ -2138,7 +2138,7 @@ _0211BC38:
 	mov r0, r7
 	mov r1, r6
 	add r2, r4, #0x65
-	bl FUN_02045b74
+	bl _ZN9CRpgWorld12addMapNoticeEii
 _0211BC60:
 	add r4, r4, #1
 _0211BC64:

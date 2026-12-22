@@ -1,6 +1,6 @@
 function 1, 0x2000 {
     if and(le(20000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"プレミアムスカウト{情報|じょうほう}だ！\n{響|ひび}{木|き}たちが{若|わか}いころイナズマイレブンと\n{呼|よ}ばれていたのは{知|し}ってるな？", "", "", "", "", "", ""
         show_message @"{彼|かれ}ら「ヤングイナズマ」は\nイナズマ２の{雷|らい}{門|もん}メンバーと\nそれぞれ{会|あ}いたがっているらしい。", "", "", "", ""
         show_message @"たとえば　「ひびき」は「えんどう」\n「うきしま」は「じん」を\n２で{仲間|なかま}にして{育|そだ}てておくんだ。", "", ""
@@ -9,7 +9,7 @@ function 1, 0x2000 {
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"キミたちサッカー{部|ぶ}のおかげで\n{雷|らい}{門中|もんちゅう}のスポーツ{全体|ぜんたい}が\n{盛|も}り{上|あ}がっているようだ。", "", "", "", "", "", ""
         close_message
     }

@@ -3,8 +3,8 @@
 	.include "/include/ov16_020efa04.inc"
 
 	.text
-	arm_func_start FUN_ov16_020efa04
-FUN_ov16_020efa04: ; 0x020EFA04
+	arm_func_start _Z20SetActiveUnitManagerP8CUnitMan
+_Z20SetActiveUnitManagerP8CUnitMan: ; 0x020EFA04
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r4, _020EFA44 ; =0x0209A11C
 	mov r7, r0
@@ -23,7 +23,7 @@ FUN_ov16_020efa04: ; 0x020EFA04
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020EFA44: .word gActiveUnitMan
 _020EFA48: .word gLogicThink
-	arm_func_end FUN_ov16_020efa04
+	arm_func_end _Z20SetActiveUnitManagerP8CUnitMan
 
 	arm_func_start FUN_ov16_020efa4c
 FUN_ov16_020efa4c: ; 0x020EFA4C
@@ -33,7 +33,7 @@ FUN_ov16_020efa4c: ; 0x020EFA4C
 	mov r0, r4
 	bl _ZN8CUnitMan4initEt
 	mov r0, r4
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldr r0, _020EFA7C ; =0x0209A11C
 	ldr r0, [r0]
 	bl _ZN8CUnitMan13clearAllUnitsEv

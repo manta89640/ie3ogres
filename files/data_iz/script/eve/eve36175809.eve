@@ -1,23 +1,23 @@
 function 1, 0x2000 {
     if and(le(110000, G5), lt(G5, 110600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ようこそ。　これからは{何度|なんど}でも\n{修練|しゅうれん}をできるようになりました。\nどうぞ　{末永|すえなが}くごひいきに。", "", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ようこそ。　これからは{何度|なんど}でも\n{修練|しゅうれん}をできるようになりました。\nどうぞ　{末永|すえなが}くごひいきに。", "", "", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ようこそ。　これからは{何度|なんど}でも\n{修練|しゅうれん}をできるようになりました。\nどうぞ　{末永|すえなが}くごひいきに。", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"この{修練場|しゅうれんじょう}は　それぞれの{章|しょう}で\n{最大|さいだい}１５{回|かい}までしか{使|つか}えません。\nどうぞ　{有効|ゆうこう}にお{使|つか}いください。", "", "", "", "", "", "", ""
         close_message
     }

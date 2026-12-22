@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"コンドルスタジアムには\n{行|い}きたくないわ。\n{人|ひと}がいっぱいで　コンドルもん。", "", ""
     close_message
 }

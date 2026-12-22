@@ -171,7 +171,7 @@ _0211A0E0:
 	ldr r0, _0211A188 ; =gUnitMan
 	ldr r1, [r1]
 	str r1, [r8, #0xc]
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 	ldr r0, _0211A190 ; 0x02099EF0
 	mov r1, #0
 	ldr r0, [r0]
@@ -304,7 +304,7 @@ _0211A2BC:
 	cmp r4, #0x20
 	blt _0211A244
 	ldr r0, [r5, #0xc]
-	bl FUN_ov16_020efa04
+	bl _Z20SetActiveUnitManagerP8CUnitMan
 _0211A2D0:
 	ldr r4, _0211A2F0 ; =gLogicThink
 	mov r0, r4
@@ -1348,7 +1348,7 @@ _0211B14C:
 	mov r5, r0
 	mov r0, r9
 	mov r1, r10
-	bl FUN_02050244
+	bl _ZN16SCompanionRoster11getSlotUnitEi
 	cmp r5, r0
 	bne _0211B18C
 	ldr r0, [sp, #4]

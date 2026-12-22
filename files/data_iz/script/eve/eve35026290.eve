@@ -1,18 +1,18 @@
 function 1, 0x2000 {
     if and(le(0, G5), lt(G5, 120000)) {
-        op_3058 1658, 26, 379
-        op_305a 1658, 26, -12.3798828125, 0.0, 2.669921875
-        op_305c 1658, 26, 0.0
-        op_3058 1887, 27, 81
-        op_305a 1887, 27, 0.5, 0.0, -12.56005859375
-        op_305c 1887, 27, 90.0
-        op_3058 1888, 27, 81
-        op_305a 1888, 27, -0.5, 0.0, -12.56005859375
-        op_305c 1888, 27, 90.0
+        load_adventure_actor 1658, 26, 379
+        place_adventure_actor 1658, 26, -12.3798828125, 0.0, 2.669921875
+        set_actor_angle 1658, 26, 0.0
+        load_adventure_actor 1887, 27, 81
+        place_adventure_actor 1887, 27, 0.5, 0.0, -12.56005859375
+        set_actor_angle 1887, 27, 90.0
+        load_adventure_actor 1888, 27, 81
+        place_adventure_actor 1888, 27, -0.5, 0.0, -12.56005859375
+        set_actor_angle 1888, 27, 90.0
     }
     if and(ne(G11, 0), eq(and(G62, 1), 1)) {
-        op_3058 1856, 26
-        op_305a 1856, 26, 0.2099609375, 0.0, 0.219970703125
-        op_305c 1856, 26, 90.0
+        load_adventure_actor 1856, 26
+        place_adventure_actor 1856, 26, 0.2099609375, 0.0, 0.219970703125
+        set_actor_angle 1856, 26, 90.0
     }
 }

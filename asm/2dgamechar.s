@@ -1709,7 +1709,7 @@ _02057844:
 	bl _ZN17C2DAdventureLogic13findUnitActorEii
 	mov r1, r0
 	ldr r0, [r4]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	mov r8, r0
 	ldr r0, _02057B84 ; =g3DSpriteCtrl
 	ldrh r1, [r7, #4]
@@ -1734,11 +1734,11 @@ _02057844:
 	bl FUN_ov16_02114bf8
 	mov r4, r0
 	mov r0, r8
-	bl FUN_020543f4
+	bl _ZN8CActor2D9isVisibleEv
 	cmp r4, r0
 	beq _02057924
 	mov r0, r8
-	bl FUN_020543f4
+	bl _ZN8CActor2D9isVisibleEv
 	cmp r0, #0
 	ldrh r1, [r7, #4]
 	bne _02057910
@@ -1756,7 +1756,7 @@ _02057910:
 _02057924:
 	mov r0, r8
 	ldr r4, _02057B84 ; =g3DSpriteCtrl
-	bl FUN_020543f4
+	bl _ZN8CActor2D9isVisibleEv
 	cmp r0, #0
 	beq _02057B68
 	ldr r0, [r8, #0x60]

@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"ここは　わたしのお{父|とう}さんの\nそのまた{父|とう}さんの{時代|じだい}からある\n{歴史|れきし}の{古|ふる}ーい{学校|がっこう}ったい！", "", "", "", "", "", ""
     show_message @"…そして　{校舎|こうしゃ}も{古|ふる}いったい。", "", ""
     close_message

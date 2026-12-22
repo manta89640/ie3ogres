@@ -19,10 +19,10 @@
 .public _Z18FindActiveUnitByNoii
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _Z14GetCurrentModev
-.public FUN_02045570
-.public FUN_0204557c
+.public _ZN9CRpgWorld18getInteractionUnitEv
+.public _ZN9CRpgWorld22getInteractionInstanceEv
 .public _ZN17C2DAdventureLogic13findUnitActorEii
-.public FUN_020552cc
+.public _ZN17C2DAdventureLogic12getActorByIdEi
 .public _Z14GetUnitTeamIdxP4Unit
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_ov16_020f0ba4
@@ -108,10 +108,10 @@ _0210254C:
 	bne _021025B4
 	ldr r6, _0210269C ; =0x020A9C40
 	mov r0, r6
-	bl FUN_02045570
+	bl _ZN9CRpgWorld18getInteractionUnitEv
 	mov r4, r0
 	mov r0, r6
-	bl FUN_0204557c
+	bl _ZN9CRpgWorld22getInteractionInstanceEv
 	cmp r4, r8
 	mov r2, r0
 	ldr r4, _021026A0 ; =g2DAdventureLogic
@@ -123,7 +123,7 @@ _0210254C:
 	ldreqh r6, [sp, #0x58]
 	beq _0210261C
 	ldr r0, [r4]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic12getActorByIdEi
 	ldrh r6, [r0, #0xa8]
 	b _0210261C
 _021025B4:

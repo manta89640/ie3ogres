@@ -1,65 +1,65 @@
 function 1, 0x2000 {
     if and(le(40000, G5), lt(G5, 41200)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あなた　どうか\n{気|き}をつけて{行|い}って{来|き}てください…。", "", "", ""
         close_message
     }
     else 1
     if and(le(41200, G5), lt(G5, 41400)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あなた　どうか\n{気|き}をつけて{行|い}って{来|き}てください…。", "", "", ""
         close_message
     }
     else 1
     if and(le(41400, G5), lt(G5, 41700)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あなた　どうか\n{気|き}をつけて{行|い}って{来|き}てください…。", "", "", ""
         close_message
     }
     else 1
     if and(le(41700, G5), lt(G5, 50000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あなた　どうか\n{気|き}をつけて{行|い}って{来|き}てください…。", "", "", ""
         close_message
     }
     else 1
     if and(le(100000, G5), lt(G5, 100900)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あなた　おかえりなさい！\n{帰|かえ}ったらごはんにしましょうね。", ""
         close_message
     }
     else 1
     if and(le(100900, G5), lt(G5, 101500)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あなた　おかえりなさい！\n{帰|かえ}ったらごはんにしましょうね。", ""
         close_message
     }
     else 1
     if and(le(101500, G5), lt(G5, 110000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あなた　おかえりなさい！\n{帰|かえ}ったらごはんにしましょうね。", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 110600)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あなた　おかえりなさい！\n{帰|かえ}ったらごはんにしましょうね。", ""
         close_message
     }
     else 1
     if and(le(110000, G5), and(eq(and(G51, 1), 1), ne(and(G51, 16), 16))) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あなた　おかえりなさい！\n{帰|かえ}ったらごはんにしましょうね。", ""
         close_message
     }
     else 1
     if and(le(110000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"あなた　おかえりなさい！\n{帰|かえ}ったらごはんにしましょうね。", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"…わたしの{夫|おっと}は　{世界中|せかいじゅう}の\nグルメを{食|た}べつくすために\nここから{旅立|たびだ}ってしまいました。", "", "", "", ""
         show_message @"その{名|な}は「Ｇハンター・ヒロ」…。\nもし　どこかで{出会|であ}うことがあれば\nよろしく{伝|つた}えてください…。", "", "", ""
         close_message

@@ -65,7 +65,7 @@
 .public STD_CopyLString
 .public STD_GetStringLength
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
-.public unk_0209A460
+.public gEnteredPassword
 .public _ZN12C3DPlaneCtrl12getTexHeightEi
 .public _ZN12CFontManager15drawTextTex4bppEPcPviiiiiPNS_11GlyphBoundsEiiNS_9AlignmentE
 .public gFont12Manager

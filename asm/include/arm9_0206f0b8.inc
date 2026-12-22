@@ -48,7 +48,7 @@
 .public unk_020913F4
 .public _ZN4Unit12isGoalkeeperEv
 .public _ZN4Unit14addStatusFlagsEt
-.public FUN_0204e79c
+.public _ZN11CLogicThink16refreshUnitStatsEP4Unitiiii
 .public _ZN4Unit17removeStatusFlagsEt
 .public _ZN11CLogicThink20isTeamKeeperRequiredEi
 .public gFormationSlots
@@ -157,7 +157,7 @@
 .public gMatchRecordsPath
 .public _ZN11CPlayLoader10loadScriptEilli
 .public unk_020A0A40
-.public FUN_ov16_020efa04
+.public _Z20SetActiveUnitManagerP8CUnitMan
 .public _Z22UnitSaveSetPositionIdxP12st_unit_savei
 .public _ZN8CUnitMan13clearAllUnitsEv
 .public _ZN11CLogicThink21getSpecialMatchRuleIdEv

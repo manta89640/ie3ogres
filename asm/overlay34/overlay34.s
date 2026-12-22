@@ -2825,11 +2825,11 @@ FUN_ov34_0211c4ac: ; 0x0211C4AC
 	str r6, [r8, #0x28]
 	str r6, [r8, #0x2c]
 	strb r6, [r8, #0x48]
-	bl FUN_02046378
+	bl _ZN9CRpgWorld18getMapCameraOptionEv
 	cmp r0, #1
 	beq _0211C604
 	mov r0, r4
-	bl FUN_02046378
+	bl _ZN9CRpgWorld18getMapCameraOptionEv
 	cmp r0, #2
 	bne _0211C608
 _0211C604:

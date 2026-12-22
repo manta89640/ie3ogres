@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"みなさん　アイテムの{買|か}いもれは\nございませんか？", ""
     show_message @"{試合中|しあいちゅう}は３{回|かい}までしか\nアイテムを{使|つか}えませんが\nミニバトルでは{無制限|むせいげん}です。", "", "", "", ""
     show_message @"アイテムがあれば{試合中|しあいちゅう}でも\n{回復|かいふく}することもできますよ。", "", ""

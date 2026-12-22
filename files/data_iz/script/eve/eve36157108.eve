@@ -1,12 +1,12 @@
 function 1, 0x2000 {
     if and(le(0, G5), lt(G5, 20000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"まったく　となりの{彼|かれ}\nなんのために{学校|がっこう}へ\n{来|き}ているのかしら？", "", "", ""
         close_message
     }
     else 1
     if and(le(20000, G5), lt(G5, 200000)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"キミに【２→３プレミアムスカウト】\nについて　{説明|せつめい}してあげる！", ""
         show_message @"イナズマ２で{対戦|たいせん}したチーム\nたとえば　{白|はく}{恋|れん}やエイリア{学園|がくえん}の{選手|せんしゅ}を\n２で{仲間|なかま}にしておいて…。", "", "", "", "", "", ""
         show_message @"そして　{育|そだ}てておくと\n【２→３プレミアムスカウト】を{使|つか}って\n３でも{仲間|なかま}にできるのよ！", "", "", ""
@@ -14,7 +14,7 @@ function 1, 0x2000 {
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"まったく　となりの{彼|かれ}\nなんのために{学校|がっこう}へ\n{来|き}ているのかしら？", "", "", ""
         close_message
     }

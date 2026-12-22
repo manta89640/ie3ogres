@@ -1,20 +1,20 @@
 function 1, 0x2000 {
     if and(le(0, G5), lt(G5, 120000)) {
-        op_3058 1656, 7
-        op_305a 1656, 7, 7.5, 0.2099609375, -4.5
-        op_305c 1656, 7, 225.0
-        op_30ff 1656, 7, 1
-        op_3058 1695, 9
-        op_305a 1695, 9, 2.25, 0.2099609375, -1.5
-        op_305c 1695, 9, -90.0
-        op_30ff 1695, 9, 1
-        op_3058 1715, 11
-        op_305a 1715, 11, -5.699951171875, 0.2099609375, 1.800048828125
-        op_305c 1715, 11, 0.0
-        op_307a 1715, 11, -7.25, 0.56005859375, -4.580078125, 2.260009765625
-        op_3058 1725, 12
-        op_305a 1725, 12, 1.25, 0.2099609375, -1.5
-        op_305c 1725, 12, -90.0
-        op_30ff 1725, 12, 1
+        load_adventure_actor 1656, 7
+        place_adventure_actor 1656, 7, 7.5, 0.2099609375, -4.5
+        set_actor_angle 1656, 7, 225.0
+        update_unit_actor 1656, 7, 1
+        load_adventure_actor 1695, 9
+        place_adventure_actor 1695, 9, 2.25, 0.2099609375, -1.5
+        set_actor_angle 1695, 9, -90.0
+        update_unit_actor 1695, 9, 1
+        load_adventure_actor 1715, 11
+        place_adventure_actor 1715, 11, -5.699951171875, 0.2099609375, 1.800048828125
+        set_actor_angle 1715, 11, 0.0
+        set_actor_bounds 1715, 11, -7.25, 0.56005859375, -4.580078125, 2.260009765625
+        load_adventure_actor 1725, 12
+        place_adventure_actor 1725, 12, 1.25, 0.2099609375, -1.5
+        set_actor_angle 1725, 12, -90.0
+        update_unit_actor 1725, 12, 1
     }
 }

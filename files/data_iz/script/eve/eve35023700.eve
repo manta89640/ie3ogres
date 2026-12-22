@@ -1,7 +1,7 @@
 function 1, 0x2000 {
     if and(ne(G11, 0), eq(and(G62, 32), 32)) {
-        op_3058 1857, 27
-        op_305a 1857, 27, -18.35009765625, 0.080078125, -3.5
-        op_305c 1857, 27, 90.0
+        load_adventure_actor 1857, 27
+        place_adventure_actor 1857, 27, -18.35009765625, 0.080078125, -3.5
+        set_actor_angle 1857, 27, 90.0
     }
 }

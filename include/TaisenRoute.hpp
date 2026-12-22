@@ -24,6 +24,7 @@ struct RouteTeamState
     u16 lastOpponent;
     u8 matchSettings[16];
     u8 slot;
+    u8 recruitmentMode;
 };
 
 struct RouteSaveState

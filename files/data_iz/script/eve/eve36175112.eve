@@ -1,5 +1,5 @@
 function 1, 0x2000 {
-    open_unit_message 1, op_4015(), 0, 1
+    open_unit_message 1, interaction_unit(), 0, 1
     show_message @"ここは　サッカー{協会|きょうかい}だ。\n{建物|たてもの}の{中|なか}では　{静|しず}かにするんだぞ。", "", "", "", ""
     close_message
 }

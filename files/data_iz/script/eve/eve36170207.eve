@@ -1,15 +1,15 @@
 function 1, 0x2000 {
     if and(le(50000, G5), lt(G5, 52100)) {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"ふがふが…　かぽっ。"
         show_message @"ふー　タイタニックスタジアムは\nでっかいのう。　おったまげて\n{入|い}れ{歯|ば}が{抜|ぬ}けてしもうたわい。", "", "", ""
         close_message
     }
     else 1 {
-        open_unit_message 1, op_4015(), 0, 1
+        open_unit_message 1, interaction_unit(), 0, 1
         show_message @"タッチ　タッチ！\nボールをもったキャラを\nタッチしつづけてみるのじゃ！"
         show_message @"そうすれば「とっぱ」アイコンが\n{表示|ひょうじ}されて　{追|お}いかけてきた\n{相手|あいて}をふりはらえるぞい。", "", "", ""
         close_message
     }
-    op_305c 1702, 7, 90.0
+    set_actor_angle 1702, 7, 90.0
 }
