@@ -3940,7 +3940,7 @@ _ZN9CUtilGame18canUnitControlBallEP4Unit: ; 0x01FFBC60
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r5
 	mov r1, r4
-	bl _ZN9CUtilGame21updateGoalkeeperThinkEP4Unit
+	bl _ZN9CUtilGame17dispatchUnitThinkEP4Unit
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end _ZN9CUtilGame18canUnitControlBallEP4Unit

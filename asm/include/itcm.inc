@@ -228,4 +228,4 @@
 .public _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
 .public _Z16UnitHasWaypointsPK4Unit
 .public _ZN9CUtilGame21resetUnitAfterEncountEP4Unit
-.public _ZN9CUtilGame21updateGoalkeeperThinkEP4Unit
+.public _ZN9CUtilGame17dispatchUnitThinkEP4Unit

@@ -772,7 +772,7 @@ void CUtilGame::separateEncounterUnits(int unitNoA, int unitNoB)
         int nextDir;
         int nextWpIdx;
         unitA->thinkState->moveSpeed = FX32_ONE;
-        stepUnitAlongPath(unitA, &nextPos, &nextDir, &nextWpIdx);
+        advanceUnitAlongPath(unitA, &nextPos, &nextDir, &nextWpIdx);
         if (prevX == nextPos.x && prevY == nextPos.z) {
             stopUnitMovement(unitA);
             break;

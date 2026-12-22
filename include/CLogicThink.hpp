@@ -157,7 +157,12 @@ struct SUnitLearnCmd {
 };
 
 struct SUnitMatchData {
-    u8 matchState[0x1F];
+    u8 matchState[8];
+    FieldPos pendingDestination;
+    FieldPos pendingAim;
+    u8 pendingActionData[4];
+    u16 pendingAction;
+    s8 pendingTargetSlot;
     u8 modifiedStat;
     u8 statPercent;
     u8 matchStateTail[0x23];
