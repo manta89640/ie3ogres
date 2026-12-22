@@ -120,7 +120,14 @@ private:
     u8 cursorVisible;
     TaisenRouteDisplay display;
     TaisenRouteNode nodes[33];
-    u8 routeGraphics[0x52c];
+    struct MapLink {
+        s16 start;
+        s16 end;
+        s16 offsetX, offsetY;
+        u8 marked;
+        u8 unlocked;
+    } links[132];
+    int linkDisplayState;
     u8 pageNodeCounts[9];
     u8 pageState[0x27];
     u8 pageResident[16];
