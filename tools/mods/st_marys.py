@@ -60,6 +60,8 @@ def stadium():
         face('canopy', -length, length, (45, 55), (45, 58), repeat=bays, bottom=.58, top=.4)
         face('fence', -length, length, (45, 54.75), (47, 54.75), repeat=bays*2, bottom=.74, top=.74)
         face('fence', -length, length, (3, 18), (5, 18), repeat=bays*2)
+        if side != 1:
+            face('supporters', -length, length, (4, 19), (10, 19), repeat=bays//2)
         for j in range(bays):
             x = length * (2*j/bays - 1)
             rafter(lambda y, r: point(x, y, r))
@@ -84,8 +86,6 @@ def stadium():
                 for y in (7, 10, 13, 16):
                     setback = 18 + (y-4)*23/14
                     face('fence', -length, length, (y, setback), (y+1, setback), repeat=18, top=.66, bottom=.58)
-            span = 47 if side == 0 else 60
-            face('northam' if side == 0 else 'chapel', -span, span, (22, 47), (39, 75.5), bottom=.82, top=.68)
             face('screen', -20, 20, (39, 13), (58, 14))
             face('housing', -20, 20, (39, 13), (39, 17), repeat=4, top=.47, bottom=.78)
             face('housing', -20, 20, (58, 14), (58, 18), repeat=4)
@@ -102,6 +102,7 @@ def stadium():
         elif side == 1:
             for l, r in ((-length, -36), (36, length)):
                 face('boards', l, r, (0, 14), (3, 14.5), repeat=3)
+                face('supporters', l, r, (4, 19), (10, 19), repeat=2)
             face('tunnel', -9, 9, (0, 13), (9, 20))
             face('carpet', -9, 9, (9, 20), (9, 27))
             face('fence', -18, 18, (25, 40), (27, 40), repeat=4)
@@ -109,9 +110,9 @@ def stadium():
                 panel('carpet', point(x, 0, 10), point(x, 0, 20), point(x, 9, 20), point(x, 5, 10))
                 panel('fence', point(x, 5, 10), point(x, 9, 20), point(x, 11, 20), point(x, 7, 10))
             for l, r in ((-36, -9), (9, 36)):
-                face('bench', l, r, (0, 12), (5, 19))
+                face('bench', l, r, (0, 12), (5, 19), repeat=2)
                 face('housing', l, r, (5, 19), (6, 19), repeat=3)
-                face('bench', l, r, (6, 19), (10, 27))
+                face('bench', l, r, (6, 19), (10, 27), repeat=2)
                 face('boxes', l, r, (10, 27), (11, 23), repeat=2)
                 for x in (l, r):
                     panel('carpet', point(x, 0, 12), point(x, 0, 18), point(x, 10, 27), point(x, 11, 23))
@@ -119,8 +120,6 @@ def stadium():
             face('boxes', -16, 16, (20, 40), (25, 40))
             face('bench', -16, 16, (25, 40), (29, 56), repeat=2)
         else:
-            for x in (-47, 47):
-                face('white_seats', x-4, x+4, (4, 18), (40, 78), top=.58, bottom=.94)
             face('boxes', -13, 13, (32, 64), (39, 64), bottom=.72)
             face('canopy', -13, 13, (39, 64), (39, 78))
             face('fence', -13, 13, (32, 63), (34, 63), repeat=4)

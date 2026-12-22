@@ -20,14 +20,12 @@ def test_fratton_park():
     dial = [p for p, _, _ in mesh['clock'][0]]
     assert all(x < -68 for x, _, _ in dial)
     assert dial[2][1] - dial[1][1] == abs(dial[1][2] - dial[0][2])
-    sheets = {'clock', 'gable', 'legend', 'crescent', 'screen', 'terrace', 'beam'}
+    sheets = {'clock', 'gable', 'honours', 'screen', 'terrace', 'beam'}
     textures = check_stadium(FRATTON_PARK, mesh, 358012, sheets)
-    assert not textures['terrace']['transparent0']
-    for emblem in ('legend', 'crescent'):
-        assert textures[emblem]['transparent0']
-        with Image.open(FRATTON_PARK.art / f'{emblem}.png') as seats:
-            assert seats.histogram()[0] > seats.width * seats.height // 4
-            assert seats.getpixel((seats.width // 2, seats.height // 2)) != 0
+    assert {'legend', 'crescent'}.isdisjoint(textures)
+    fascia = {p[1:] for p, _, _ in mesh['home'][0]}
+    assert all({p[1:] for p, _, _ in panel} == fascia for panel in mesh['honours'])
+    assert [{uv[0] for _, uv, _ in panel} for panel in mesh['honours']] == [{0, .5}, {.5, 1}]
     assert textures['clock']['transparent0']
     with Image.open(FRATTON_PARK.art / 'clock.png') as clock:
         face = clock.convert('RGBA').getchannel('A')

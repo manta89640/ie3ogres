@@ -22,6 +22,26 @@ def geometry_counts(stage):
     return struct.unpack_from('<HH', model.decode(stage)['models'][0]['info'], 16)
 
 
+def check_crowd(ground, surfaces, textures):
+    assert not textures['terrace']['transparent0'] and not textures['bench']['transparent0']
+    assert textures['supporters']['transparent0']
+    with Image.open(ground.art / 'supporters.png') as fans:
+        assert fans.histogram()[0] > 0
+        assert fans.crop((0, fans.height//2, fans.width, fans.height)).getbbox() is not None
+    stands = set()
+    for panel in surfaces['supporters']:
+        left, right, upper_right, upper_left = [p for p, _, _ in panel]
+        for bottom, top in ((left, upper_left), (right, upper_right)):
+            assert bottom[::2] == top[::2] and top[1] > bottom[1]
+        if left[0] == right[0]:
+            assert abs(left[0]) > 68
+            stands.add(('side', left[0] > 0))
+        else:
+            assert left[2] == right[2] and abs(left[2]) > 105
+            stands.add(('end', left[2] > 0))
+    assert len(stands) == 4
+
+
 def check_stadium(ground, surfaces, code, sheets):
     fields = (BUILT / 'logic/fieldinf.dat').read_bytes()
     assert fields[ground.field*384:(ground.field+1)*384] == ground.field_record(fields)
@@ -43,6 +63,7 @@ def check_stadium(ground, surfaces, code, sheets):
     assert len(stage) <= len(reference)
     assert all(n <= limit for n, limit in zip(geometry_counts(stage), geometry_counts(reference)))
     assert sheets <= block['textures'].keys()
+    check_crowd(ground, surfaces, block['textures'])
     for draw in nsbmd.run_sbc(mesh)[2]:
         material = mesh['materials'][draw['material']]
         node = {'net': 1, 'posts': 1, 'sky': 2}.get(material['texture'], 0)
@@ -65,15 +86,9 @@ def test_stadium():
     for match in (706, 708, 709):
         assert struct.unpack_from('<H', games, match*48+4)[0] == ST_MARYS.field
     assert struct.unpack_from('<H', games, 79*48+4)[0] == 102
-    sheets = {'northam', 'chapel', 'screen', 'terrace', 'canopy', 'housing', 'entry', 'fence'}
+    sheets = {'screen', 'terrace', 'canopy', 'housing', 'entry', 'fence'}
     textures = check_stadium(ST_MARYS, stadium(), 358011, sheets)
-    assert not textures['terrace']['transparent0']
-    for lettering in ('northam', 'chapel'):
-        assert textures[lettering]['transparent0']
-        with Image.open(ST_MARYS.art / f'{lettering}.png') as seats:
-            left, top, right, bottom = seats.getbbox()
-            assert 0 < left < right < seats.width and 0 < top < bottom < seats.height
-            assert seats.histogram()[0] > seats.width * seats.height // 2
+    assert {'northam', 'chapel', 'white_seats'}.isdisjoint(textures)
 
 
 if __name__ == '__main__':

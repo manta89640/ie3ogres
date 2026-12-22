@@ -19,8 +19,9 @@ class Stand:
         z = -self.depth - setback
         return ((x, y, z), (-z, y, x), (-x, y, -z), (z, y, -x))[self.side]
 
-    def panel(self, sheet, a, b, c, d, repeat=1, bottom=1, top=1, v0=0, v1=1):
-        corners = ((a, 0, v1, bottom), (b, repeat, v1, bottom), (c, repeat, v0, top), (d, 0, v0, top))
+    def panel(self, sheet, a, b, c, d, repeat=1, bottom=1, top=1, v0=0, v1=1, u0=0):
+        u1 = u0 + repeat
+        corners = ((a, u0, v1, bottom), (b, u1, v1, bottom), (c, u1, v0, top), (d, u0, v0, top))
         self.surfaces[sheet].append([(self.point(*pos), (u, v), (shade,)*3) for pos, u, v, shade in corners])
 
     def band(self, sheet, low, high, repeat=1, left=None, right=None, **options):
@@ -67,12 +68,13 @@ class Stand:
         self.band('rail', (0, 9), (0, 14), 5, top=.7)
         self.band('rail', (0, 13), (3, 13), 6, bottom=.6)
         self.band('fence', (3, 12.8), (4.4, 12.8), 16, top=.85)
-        if self.side != SOUTH:
-            self.band('rail', (2.8, 10.5), (2.8, 12), 6, bottom=.8, top=.5)
         if self.side == SOUTH:
-            for l, r in ((-112, -35), (35, 112)):
-                self.band('boards', (0, 10), (2.8, 10.5), 3, l, r)
+            for left, right in ((-112, -35), (35, 112)):
+                self.band('supporters', (3, 13), (9, 13), 2, left, right)
+                self.band('boards', (0, 10), (2.8, 10.5), 3, left, right)
         else:
+            self.band('supporters', (3, 13), (9, 13), 4 if self.end else 5)
+            self.band('rail', (2.8, 10.5), (2.8, 12), 6, bottom=.8, top=.5)
             self.band('boards', (0, 10), (2.8, 10.5), 5 if self.end else 7)
         height, run = ((32, 60), (29, 52), (17, 39), (29, 52))[self.side]
         for x in (-self.span, self.span):
@@ -81,13 +83,13 @@ class Stand:
     def home(self):
         self.band('terrace', (3, 13), (19, 39), 5, v0=.5, bottom=1, top=.88)
         self.band('terrace', (19, 39), (32, 60), 5, v1=.5, bottom=.88, top=.58)
-        self.band('legend', (5, 15), (22, 42), 1, -58, -35, top=.91)
-        self.band('crescent', (5, 15), (22, 42), 1, 34, 58, top=.91)
         for x in (-62, -31, 0, 31, 62):
             self.entrance(x, 17, 35)
         self.roof((43, 10), (37, 60), 10)
         self.band('rail', (41, 10), (44, 10), 6)
         self.band('home', (40.5, 9.5), (46, 9.5), 1, -26, 26)
+        self.band('honours', (40.5, 9.5), (46, 9.5), .5, -32, -26)
+        self.band('honours', (40.5, 9.5), (46, 9.5), .5, 26, 32, u0=.5)
         for x in (-52, 52):
             self.band('banner', (40.9, 9.7), (44.1, 9.7), 1, x-10, x+10)
         self.lights((-65, -35, 35, 65), 44, 11)

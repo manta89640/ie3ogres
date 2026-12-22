@@ -1,4 +1,4 @@
-"""Build match and cutscene stadium resources using IE3’s pitch, crowd, goals and sky."""
+"""Build match and cutscene stadium resources using IE3’s pitch, goals and sky."""
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -44,18 +44,6 @@ def stock_texture(name, stage, index):
     start = block['texData'] + entry['offset']
     palette = block['palData'] + block['palettes'][key + '_pl']
     return dict(entry, name=name, texels=data[start:start+size], palette=data[palette:palette+32])
-
-
-def supporters(art):
-    # Transparent areas in the seating sheets use the FFI crowd with the sheet's palette.
-    crowd = stock_texture('crowd', 'mv03g11', 4)['texels']
-    sheet = texture(art, 'terrace')
-    pixels = bytearray(sheet['texels'])
-    for i, pair in enumerate(pixels):
-        y, x = divmod(i, sheet['width']//2)
-        fans = crowd[(y % 64)*32 + x % 32]
-        pixels[i] = ((pair & 15) or (fans & 15)) | ((pair & 240) or (fans & 240))
-    return dict(sheet, texels=bytes(pixels), transparent0=False)
 
 
 def fixtures(surfaces):
@@ -119,7 +107,6 @@ class Stadium:
         textures['pitch'] = stock_texture('pitch', 'mv04g11', 2)
         textures['apron'] = stock_texture('apron', 'mv04g11', 1)
         textures['lamps'] = stock_texture('lamps', 'mv08g11', 5)
-        textures['terrace'] = supporters(self.art)
         parts = []
         for name, polygons in surfaces.items():
             if name not in textures:

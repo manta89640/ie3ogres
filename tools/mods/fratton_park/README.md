@@ -6,7 +6,7 @@ The [ground guide photographs](https://tothe92.co.uk/groundguide/portsmouth.html
 
 The [South Stand plans, pages 35–36](https://portsmouth.moderngov.co.uk/documents/g4243/Public%20reports%20pack%2017th-Jul-2019%2013.00%20Planning%20Committee.pdf?T=10#page=35) give a 20.8 m gantry rising 6.7 m above the eaves, with four light columns on each side. The model approximates these measurements at two field units per metre.
 
-Edit the 16-colour indexed PNGs at their current size. On `terrace`, index zero fills in the FFI crowd using the local palette. Keep index zero transparent around the Fratton End portrait (`legend`) and crest (`crescent`) so the crowd continues behind them. The clock, gable, roof beams, flags and fences also use index zero for transparency. The overhead pitch uses `dugouts`. The shared builder in `tools/mods/stadium.py` keeps the original pitch markings, lamps, sky and goal nodes.
+Edit the 16-colour indexed PNGs at their current size. The opaque `terrace` sheet covers the sloped stands. The upright `supporters` panels use transparent index zero around the front rows and flags. The `bench` sheet shows substitutes and staff. Each half of `honours` occupies one panel beside the Fratton End sign, with Jimmy Dickinson on the left and the crest on the right. The overhead pitch uses `dugouts`. The shared builder in `tools/mods/stadium.py` keeps the original pitch markings, lamps, sky and goal nodes.
 
 From the project root, rebuild and verify with
 

@@ -59,6 +59,7 @@ def stadium():
         edges = [-68, 68] if end else [-105, -35, 35, 105]
         for left, right in zip(edges, edges[1:]):
             section(stand(left), stand(right), 7 if end else 3)
+        face('supporters', -span, span, (4, 23), (10, 23), repeat=3 if end else 5)
         for i in range(3):
             section(corner(i*pi/6), corner((i+1)*pi/6), 1, corner=True)
 
