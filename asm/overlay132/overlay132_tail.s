@@ -446,7 +446,7 @@
 .public _ZN9CUtilGame20setUnitIdleMotionDirEii
 .public _ZN9CUtilGame22countTeamUnitsAheadOfYEiilmi
 .public _ZN9CUtilGame21getTeamShootLineNearYEi
-.public _ZN9CUtilGame21hasActiveShootOrEventEii
+.public _ZN9CUtilGame10hasTeamWonEii
 .public _ZN9CUtilGame22applyShootCommandBonusEP4UnitPK12SCommandInfo
 .public _ZN9CUtilGame22setTeamShootChainStateEii
 .public _ZN9CUtilGame22updateMatchCameraFocusEv

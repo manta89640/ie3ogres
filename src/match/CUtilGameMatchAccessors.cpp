@@ -956,7 +956,7 @@ void CUtilGame::initFieldAreaRects(void)
 BOOL CUtilGame::shouldStartTeamFever(int teamIdx)
 {
     BOOL activate = FALSE;
-    if (isEncountCheckDisabled()) {
+    if (isPeriodTransition()) {
         return activate;
     }
     if (isPenaltyShootoutPhase()) {
@@ -1009,7 +1009,7 @@ BOOL CUtilGame::shouldStartTeamFever(int teamIdx)
 
 BOOL CUtilGame::shouldStartWirelessFever(int teamIdx, int aid)
 {
-    if (isEncountCheckDisabled()) {
+    if (isPeriodTransition()) {
         return FALSE;
     }
     if (isPenaltyShootoutPhase()) {

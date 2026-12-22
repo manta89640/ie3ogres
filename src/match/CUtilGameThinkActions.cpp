@@ -173,7 +173,7 @@ void _ZN9CUtilGame21getForwardPosFromBallEP4UnitlP8FieldPos(void);
 void _ZN9CUtilGame21getTeamOffenseFormPosEiP14SFormationSlot(void);
 void _ZN9CUtilGame21getTeamShootLineNearYEi(void);
 void _ZN9CUtilGame21getUnitTeamBasePosPtrEP4Unit(void);
-void _ZN9CUtilGame21hasActiveShootOrEventEii(void);
+void _ZN9CUtilGame10hasTeamWonEii(void);
 void _ZN9CUtilGame21isBallAboveHeadHeightEl(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame17getMatchPlayStateEv(void);
@@ -189,7 +189,7 @@ void _ZN9CUtilGame22getSignedForwardOffsetEil(void);
 void _ZN9CUtilGame22getUnitThinkActionDataEP4Unit(void);
 void _ZN9CUtilGame22invalidateOffsideLinesEv(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
-void _ZN9CUtilGame22isEncountCheckDisabledEv(void);
+void _ZN9CUtilGame18isPeriodTransitionEv(void);
 void _ZN9CUtilGame22notifyTeamGoalConcededEP4Unit(void);
 void _ZN9CUtilGame22setTeamShootChainStateEii(void);
 void _ZN9CUtilGame22startShootCameraEffectEi(void);
@@ -1779,7 +1779,7 @@ L__ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit__02151854:
     cmp r0, #0
     beq L__ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit__02151890
     mov r0, r7
-    bl _ZN9CUtilGame22isEncountCheckDisabledEv
+    bl _ZN9CUtilGame18isPeriodTransitionEv
     cmp r0, #0
     bne L__ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit__02151890
     ldrb r0, [r7, #0x328]
@@ -3145,7 +3145,7 @@ L__ZN9CUtilGame24recordUnitMatchStatEventEP4Uniti__02152B9C:
     mov r0, r7
     mov r1, r5
     mov r2, r4
-    bl _ZN9CUtilGame21hasActiveShootOrEventEii
+    bl _ZN9CUtilGame10hasTeamWonEii
     cmp r0, #0
     beq L__ZN9CUtilGame24recordUnitMatchStatEventEP4Uniti__02152BC8
     mov r0, r6
@@ -3157,7 +3157,7 @@ L__ZN9CUtilGame24recordUnitMatchStatEventEP4Uniti__02152BC8:
     mov r1, r0
     mov r0, r7
     mov r2, r4
-    bl _ZN9CUtilGame21hasActiveShootOrEventEii
+    bl _ZN9CUtilGame10hasTeamWonEii
     cmp r0, #0
     ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
     mov r0, r6
@@ -3193,7 +3193,7 @@ L__ZN9CUtilGame26applyTeamMatchStatCountersEP4Uniti__02152C40:
     mov r0, r6
     mov r1, r4
     mov r2, r7
-    bl _ZN9CUtilGame21hasActiveShootOrEventEii
+    bl _ZN9CUtilGame10hasTeamWonEii
     cmp r0, #0
     ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
     ldr r1, [r5, #0x24]

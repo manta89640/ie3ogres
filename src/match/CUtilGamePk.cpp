@@ -221,7 +221,7 @@ void CUtilGame::initPkShootout(void)
 BOOL CUtilGame::prepareNextPkKick(void)
 {
     updatePkTurnState();
-    if (isPkFinished()) {
+    if (getMatchResult()) {
         return TRUE;
     }
 

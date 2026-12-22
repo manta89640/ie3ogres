@@ -266,6 +266,10 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - In sortUnitsByBallDistance, read each slot and its distance together. Declare each loop
   counter in its own for statement under optimization level 2 with propagation disabled.
 
+- In shouldEndPeriod, keep the zero-based period index separate with propagation, common
+  subexpressions and conditional rebuilding disabled. In getNextMatchPhase, comparing an
+  unsigned phase to the five period ends with logical OR generates a bit mask test.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

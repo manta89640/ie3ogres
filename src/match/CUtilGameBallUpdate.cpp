@@ -15,7 +15,7 @@ void _Z16AngleToDirectiont(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN9CUtilGame17onBallTrapSuccessEP4Unit(void);
 void _ZN9CUtilGame15onBallTrapLooseEP4Uniti(void);
-void _ZN9CUtilGame22isEncountCheckDisabledEv(void);
+void _ZN9CUtilGame18isPeriodTransitionEv(void);
 void _Z7GetUniti(void);
 void _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
@@ -165,7 +165,7 @@ do_loose:
 #ifdef NONMATCHING
 void CUtilGame::checkEncountTrigger(void)
 {
-    if (isEncountCheckDisabled()) {
+    if (isPeriodTransition()) {
         return;
     }
     int bestUnitIdx = -1;
@@ -213,7 +213,7 @@ asm void CUtilGame::checkEncountTrigger(void)
     stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
     sub sp, sp, #4
     mov r9, r0
-    bl _ZN9CUtilGame22isEncountCheckDisabledEv
+    bl _ZN9CUtilGame18isPeriodTransitionEv
     cmp r0, #0
     addne sp, sp, #4
     ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}

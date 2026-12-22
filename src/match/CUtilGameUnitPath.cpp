@@ -109,7 +109,7 @@ void _ZN9CUtilGame21updateUnitStrideSpeedEP4Unit(void);
 void _ZN9CUtilGame22calcBallInterceptPointEP4UnitP9BallStateP8FieldPosi(void);
 void _ZN9CUtilGame22getUnitThinkActionDataEP4Unit(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
-void _ZN9CUtilGame22isEncountCheckDisabledEv(void);
+void _ZN9CUtilGame18isPeriodTransitionEv(void);
 void _ZN9CUtilGame22updateThrowInUnitThinkEP4Unit(void);
 void _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit(void);
 void _ZN9CUtilGame23updateUnitThinkMovementEP4Unit(void);
@@ -175,7 +175,7 @@ asm BOOL CUtilGame::calcBallInterceptPoint(Unit *unit, BallState *ball, FieldPos
     cmp r0, #0
     bne cbip_L0
     mov r0, r10
-    bl _ZN9CUtilGame22isEncountCheckDisabledEv
+    bl _ZN9CUtilGame18isPeriodTransitionEv
     cmp r0, #0
     beq cbip_L1
 cbip_L0:
@@ -2277,7 +2277,7 @@ ugkt_L0:
     bl _ZN9CUtilGame22updateThrowInUnitThinkEP4Unit
 ugkt_L1:
     mov r0, r6
-    bl _ZN9CUtilGame22isEncountCheckDisabledEv
+    bl _ZN9CUtilGame18isPeriodTransitionEv
     cmp r0, #0
     mov r0, r6
     beq ugkt_L2

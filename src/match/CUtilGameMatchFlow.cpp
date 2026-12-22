@@ -224,7 +224,7 @@ void _ZN9CUtilGame20resetUnitThinkActionEP4Uniti(void);
 void _ZN9CUtilGame20updateBallHolderStepEv(void);
 void _ZN9CUtilGame20updateMatchEventTickEv(void);
 void _ZN9CUtilGame22countTeamUnitsAheadOfYEiilmi(void);
-void _ZN9CUtilGame20updateMatchStateStepEv(void);
+void _ZN9CUtilGame20tryFinishMatchPeriodEv(void);
 void _ZN9CUtilGame20updateMatchThinkTickEv(void);
 void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _ZN9CUtilGame21findNearestUnitsToPosEP8FieldPosiPiPlmP4Unit(void);
@@ -242,7 +242,7 @@ void _ZN9CUtilGame22countTeamUnitsInRadiusEllliP4Unitm(void);
 void _ZN9CUtilGame22getSignedForwardOffsetEil(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
 void _ZN9CUtilGame22isBallCornerKickGroundEi(void);
-void _ZN9CUtilGame22isEncountCheckDisabledEv(void);
+void _ZN9CUtilGame18isPeriodTransitionEv(void);
 void _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll(void);
 void _ZN9CUtilGame22thinkActionTacticsMoveEP4Unit(void);
 void _ZN9CUtilGame22triggerActionFlagUnitsEtmP4Unit(void);
@@ -2187,7 +2187,7 @@ L__ZN9CUtilGame20updateMatchFrameMainEv__0214A854:
     mov r0, r6
     bl _ZN9CUtilGame21rebuildThinkUnitTableEv
     mov r0, r6
-    bl _ZN9CUtilGame20updateMatchStateStepEv
+    bl _ZN9CUtilGame20tryFinishMatchPeriodEv
     mov r0, r6
     bl _ZN9CUtilGame23refreshMatchDistanceMapEv
     mov r0, r6
@@ -2205,7 +2205,7 @@ L__ZN9CUtilGame20updateMatchFrameMainEv__0214A854:
     mov r0, r6
     bl _ZN9CUtilGame20updateMatchThinkTickEv
     mov r0, r6
-    bl _ZN9CUtilGame22isEncountCheckDisabledEv
+    bl _ZN9CUtilGame18isPeriodTransitionEv
     cmp r0, #0
     bne L__ZN9CUtilGame20updateMatchFrameMainEv__0214A8CC
     mov r0, r6

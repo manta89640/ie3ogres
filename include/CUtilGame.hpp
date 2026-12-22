@@ -424,8 +424,8 @@ public:
     void applyActiveTacticsCost(void);
     BOOL hasClinchedShootout(int teamIndex);
     BOOL hasMetGoalLeadCondition(int teamIndex);
-    void checkMatchEventTriggersA(void);
-    void checkMatchEventTriggersB(void);
+    int getNextMatchPhase(unsigned int phase);
+    void finishMatchPeriod(void);
     BOOL isEventReplayAllowed(void);
     BOOL isMatchEventFlagASet(void);
     u16 calcMoneyPenalty(int teamLevel, BOOL halve);
@@ -546,7 +546,8 @@ public:
     void onBallTrapSuccess(Unit *unit);
     void onBallTrapLoose(Unit *unit, int arg2);
     BOOL isUnitExemptFromEncount(Unit *unit);
-    BOOL isEncountCheckDisabled(void);
+    BOOL tryFinishMatchPeriod(void);
+    BOOL isPeriodTransition(void);
     BOOL hasAnyCommandInMode(Unit *unit, int mode, BOOL isDefense);
     BOOL hasAnyUsableCommand(Unit *unit, Unit *opponent, int mode, BOOL isDefense);
     u8 *allocCommandEventState(void);
@@ -565,8 +566,8 @@ public:
     AntiShootRecord *getAntiShootRecordBefore(int count);
     BOOL hasElementAdvantage(int element, int opponentElement);
     BOOL isPenaltyShootoutPhase(void);
-    int getMatchActionTimer(void);
-    BOOL hasActiveShootOrEvent(int teamIdx, int timer);
+    BOOL isMatchEnding(void);
+    BOOL hasTeamWon(int teamIdx, BOOL matchEnding);
     void setEventCameraMode(BOOL enabled);
     void setEventUiMode(BOOL enabled);
     BOOL isEventPlaying(void);
@@ -690,7 +691,7 @@ public:
     BOOL isPkKeeperGuaranteedSave(int teamIdx);
     void resetPkRoundState(int arg);
     void updatePkTurnState(void);
-    BOOL isPkFinished(void);
+    int getMatchResult(void);
     void setPossessionTeamIdx(int teamIdx);
     void setBallZoneIdx(int zoneIndex);
 
@@ -894,7 +895,7 @@ private:
     int savedPlayState;
     int shootMissReason;
     int shootMissSubState;
-    u8 midDataB3b1[0x04];
+    u32 completedPeriodTime;
     GoalRecord *goalRecords;
     int goalRecordTail[2];
     int goalRecordHead[2];

@@ -142,7 +142,7 @@
 .public _ZN9CUtilGame18onPassInterceptedEP4Unit
 .public _ZN9CUtilGame22evaluateBallTrapResultEP4Uniti
 .public _ZN9CUtilGame17onBallTrapSuccessEP4Unit
-.public _ZN9CUtilGame22isEncountCheckDisabledEv
+.public _ZN9CUtilGame18isPeriodTransitionEv
 .public _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit
 .public _Z14GetUnitTeamIdxi
 .public _ZN4Unit13isStatusFlag2Ev
@@ -264,7 +264,7 @@
 .public _s32_div_f
 .public _ZN9CUtilGame19setCommandPauseFlagEii
 .public _ZN11CLogicThink14sortUnitIdListEPtiii
-.public _ZN9CUtilGame12isPkFinishedEv
+.public _ZN9CUtilGame14getMatchResultEv
 .public _ZN9CUtilGame20setPossessionTeamIdxEi
 .public _ZN9CUtilGame17getMatchCalcParamEi
 .public _Z19IsWirelessMatchModev

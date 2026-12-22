@@ -93,7 +93,7 @@
 .public ov1_020EAAB4
 .public _ZN9CUtilGame26checkSetPieceUnitPlacementEv
 .public _ZN14CScreenManager15getCurSceneMainEv
-.public _Z27TriggerPlayScreenGoalBanneri
+.public _Z25AdvanceMatchPhaseForEventi
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN9CUtilGame25finalizeSetPiecePositionsEv
 .public FUN_01ff9c08

@@ -31,7 +31,7 @@
 .public gPlayLoader
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _Z14GetUserTeamIdxv
-.public _ZN9CUtilGame21hasActiveShootOrEventEii
+.public _ZN9CUtilGame10hasTeamWonEii
 .public _Z16IsLocalLinkMatchv
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN11CLogicThink19getTeamAverageLevelEi
@@ -41,7 +41,7 @@
 .public unk_02099E91
 .public unk_02099E8C
 .public _ZN14CScreenManager15getCurSceneMainEv
-.public _Z27TriggerPlayScreenGoalBanneri
+.public _Z25AdvanceMatchPhaseForEventi
 .public FUN_ov1_020db304
 .public _Z21IsPlayMiniBattleReadyv
 .public _ZN11AudioPlayer10stopStreamEil

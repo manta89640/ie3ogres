@@ -2453,7 +2453,7 @@ _020BECC8:
 	ldr r0, _020BED24 ; 0x02099EF0
 	ldr r5, _020BED34 ; =0x00005810
 	ldr r0, [r0]
-	bl _ZN9CUtilGame12isPkFinishedEv
+	bl _ZN9CUtilGame14getMatchResultEv
 	mov r7, #1
 	cmp r0, #0
 	moveq r7, r6
@@ -4412,7 +4412,7 @@ checkEventReplay:
 	b _020C0A64
 _020C0804:
 	ldr r0, [r7]
-	bl _ZN9CUtilGame12isPkFinishedEv
+	bl _ZN9CUtilGame14getMatchResultEv
 	cmp r0, #0
 	bne _020C08BC
 	ldr r9, _020C0A88 ; =gAudioPlayer
@@ -4614,7 +4614,7 @@ FUN_ov1_020c0a98: ; 0x020C0A98
 	bne _020C0AE0
 	ldr r0, _020C0B40 ; 0x02099EF0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame20updateMatchStateStepEv
+	bl _ZN9CUtilGame20tryFinishMatchPeriodEv
 	cmp r0, #0
 	beq _020C0AE0
 	mov r0, r4
@@ -4730,7 +4730,7 @@ _020C0C40:
 	mov r1, r0
 	ldr r0, [r2]
 	mov r2, #1
-	bl _ZN9CUtilGame21hasActiveShootOrEventEii
+	bl _ZN9CUtilGame10hasTeamWonEii
 	cmp r0, #0
 	bne _020C0C7C
 	ldr r0, _020C0CB4 ; =gAudioPlayer
@@ -4959,7 +4959,7 @@ FUN_ov1_020c0f4c: ; 0x020C0F4C
 	beq _020C0FF0
 	ldr r5, _020C109C ; 0x02099EF0
 	ldr r0, [r5]
-	bl _ZN9CUtilGame12isPkFinishedEv
+	bl _ZN9CUtilGame14getMatchResultEv
 	cmp r0, #0
 	beq _020C0FE0
 	ldr r0, [r5]
@@ -4995,7 +4995,7 @@ _020C1000:
 	beq _020C1070
 	ldr r5, _020C109C ; 0x02099EF0
 	ldr r0, [r5]
-	bl _ZN9CUtilGame12isPkFinishedEv
+	bl _ZN9CUtilGame14getMatchResultEv
 	cmp r0, #0
 	beq _020C1060
 	ldr r0, [r5]
@@ -5087,7 +5087,7 @@ _020C1144:
 	ldr r0, [r5]
 	bl _ZN9CUtilGame17updatePkTurnStateEv
 	ldr r0, [r5]
-	bl _ZN9CUtilGame12isPkFinishedEv
+	bl _ZN9CUtilGame14getMatchResultEv
 	cmp r0, #0
 	beq _020C11AC
 	ldr r0, [r5]
@@ -7800,7 +7800,7 @@ _020C368C:
 	cmp r0, #0
 	ldr r0, [r4]
 	movne r6, #1
-	bl _ZN9CUtilGame12isPkFinishedEv
+	bl _ZN9CUtilGame14getMatchResultEv
 	cmp r0, #0
 	bne _020C36C4
 	bl _Z14IsPlayPeriodPkv
@@ -19824,7 +19824,7 @@ FUN_ov1_020cd8a8: ; 0x020CD8A8
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
 	ldr r1, _020CDA28 ; =0x020A0640
 	ldrb r1, [r1, #0x8f]
-	bl _ZN9CUtilGame24checkMatchEventTriggersAEv ; may be ov131 ; ov132(Mica)
+	bl _ZN9CUtilGame17getNextMatchPhaseEj ; may be ov131 ; ov132(Mica)
 	cmp r0, #0xc
 	bgt _020CD920
 	cmp r0, #0
@@ -19979,13 +19979,13 @@ _020CDA6C:
 	ldr r0, [r5]
 	mov r2, r6
 	add r4, r4, #0x70
-	bl _ZN9CUtilGame21hasActiveShootOrEventEii
+	bl _ZN9CUtilGame10hasTeamWonEii
 	cmp r0, #0
 	bne _020CDB28
 	ldr r0, [r5]
 	mov r2, r6
 	mov r1, #1
-	bl _ZN9CUtilGame21hasActiveShootOrEventEii
+	bl _ZN9CUtilGame10hasTeamWonEii
 	cmp r0, #0
 	beq _020CDB2C
 _020CDB28:
@@ -35516,56 +35516,56 @@ _020DB3D8: .word gLogicThink
 _020DB3DC: .word FUN_02072af4
 	arm_func_end FUN_ov1_020db3cc
 
-	arm_func_start _Z27TriggerPlayScreenGoalBanneri
-_Z27TriggerPlayScreenGoalBanneri: ; 0x020DB3E0
+	arm_func_start _Z25AdvanceMatchPhaseForEventi
+_Z25AdvanceMatchPhaseForEventi: ; 0x020DB3E0
 	stmfd sp!, {r4, r5, r6, lr}
-	ldr r5, _020DB4E8 ; =0x020A0640
+	ldr r5, phaseEventGameData ; =0x020A0640
 	ldrb r1, [r5, #0x8f]
 	cmp r1, #0xe
 	addls pc, pc, r1, lsl #2
 	ldmfd sp!, {r4, r5, r6, pc}
-_020DB3F8: ; jump table
-	b _020DB434 ; case 0
-	b _020DB458 ; case 1
-	b _020DB47C ; case 2
-	b _020DB434 ; case 3
-	b _020DB458 ; case 4
-	b _020DB47C ; case 5
-	b _020DB434 ; case 6
-	b _020DB458 ; case 7
-	b _020DB47C ; case 8
-	b _020DB434 ; case 9
-	b _020DB458 ; case 10
-	b _020DB47C ; case 11
-	b _020DB434 ; case 12
-	b _020DB458 ; case 13
-	b _020DB47C ; case 14
-_020DB434:
+matchPhaseEventTable: ; jump table
+	b checkPeriodStartEvent ; case 0
+	b checkPeriodEndEvent ; case 1
+	b checkAdvancePeriodEvent ; case 2
+	b checkPeriodStartEvent ; case 3
+	b checkPeriodEndEvent ; case 4
+	b checkAdvancePeriodEvent ; case 5
+	b checkPeriodStartEvent ; case 6
+	b checkPeriodEndEvent ; case 7
+	b checkAdvancePeriodEvent ; case 8
+	b checkPeriodStartEvent ; case 9
+	b checkPeriodEndEvent ; case 10
+	b checkAdvancePeriodEvent ; case 11
+	b checkPeriodStartEvent ; case 12
+	b checkPeriodEndEvent ; case 13
+	b checkAdvancePeriodEvent ; case 14
+checkPeriodStartEvent:
 	cmp r0, #0x37
-	beq _020DB444
+	beq enterPeriodPlay
 	cmp r0, #0x47
 	ldmnefd sp!, {r4, r5, r6, pc}
-_020DB444:
-	ldr r0, _020DB4E8 ; =0x020A0640
+enterPeriodPlay:
+	ldr r0, phaseEventGameData ; =0x020A0640
 	ldrb r1, [r0, #0x8f]
 	add r1, r1, #1
 	strb r1, [r0, #0x8f]
 	ldmfd sp!, {r4, r5, r6, pc}
-_020DB458:
+checkPeriodEndEvent:
 	cmp r0, #0x38
-	beq _020DB468
+	beq enterPeriodEnd
 	cmp r0, #0x46
 	ldmnefd sp!, {r4, r5, r6, pc}
-_020DB468:
-	ldr r0, _020DB4E8 ; =0x020A0640
+enterPeriodEnd:
+	ldr r0, phaseEventGameData ; =0x020A0640
 	ldrb r1, [r0, #0x8f]
 	add r1, r1, #1
 	strb r1, [r0, #0x8f]
 	ldmfd sp!, {r4, r5, r6, pc}
-_020DB47C:
+checkAdvancePeriodEvent:
 	cmp r0, #0x3c
 	ldmnefd sp!, {r4, r5, r6, pc}
-	ldr r4, _020DB4EC ; 0x02099EF0
+	ldr r4, phaseEventGameUtil ; 0x02099EF0
 	ldr r0, [r4]
 	bl _ZN9CUtilGame17getMatchPlayStateEv
 	cmp r0, #0xc
@@ -35575,7 +35575,7 @@ _020DB47C:
 	str r6, [r5, #4]
 	ldrb r1, [r5, #0x8f]
 	ldr r0, [r4]
-	bl _ZN9CUtilGame24checkMatchEventTriggersAEv ; may be ov131 ; ov132(Mica)
+	bl _ZN9CUtilGame17getNextMatchPhaseEj ; may be ov131 ; ov132(Mica)
 	strb r0, [r5, #0x8f]
 	ldr r0, [r4]
 	bl _ZN9CUtilGame14getBallZoneIdxEv
@@ -35590,9 +35590,9 @@ _020DB47C:
 	mov r1, r6
 	bl _ZN9CUtilGame17setMatchPlayStateEi
 	ldmfd sp!, {r4, r5, r6, pc}
-_020DB4E8: .word gGameData
-_020DB4EC: .word gUtilGame
-	arm_func_end _Z27TriggerPlayScreenGoalBanneri
+phaseEventGameData: .word gGameData
+phaseEventGameUtil: .word gUtilGame
+	arm_func_end _Z25AdvanceMatchPhaseForEventi
 
 	arm_func_start _Z24RenderPlayCustomTeamNameP7SCanvasi
 _Z24RenderPlayCustomTeamNameP7SCanvasi: ; 0x020DB4F0

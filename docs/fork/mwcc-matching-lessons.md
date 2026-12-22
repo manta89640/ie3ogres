@@ -785,3 +785,12 @@ In `sortUnitsByBallDistance`, read the first slot and its distance, then the
 second slot and its distance. Separate counters scoped to each loop keep the
 distance array in r3 under optimization level 2 with propagation disabled.
 Reusing the counter from the initialization loop changes register allocation.
+
+### Period boundaries
+
+A separate zero-based index in `shouldEndPeriod` keeps the clock in r4 and
+the index in r5 with common subexpressions, propagation and conditional
+rebuilding disabled. In `getNextMatchPhase`, a chain of equality tests on
+an unsigned phase emits the 0x1249 bit test for the five period ends.
+For `isMatchEnding`, store the logical result in a BOOL and test it against
+zero with logical rebuilding disabled to preserve the final normalization.

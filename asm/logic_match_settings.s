@@ -305,41 +305,41 @@ _ZN14BattleRuleInfo17enableSpecialRuleEv: ; 0x02073D8C
 	bx lr
 	arm_func_end _ZN14BattleRuleInfo17enableSpecialRuleEv
 
-	arm_func_start _Z18GetBattleRuleFlagAPv
-_Z18GetBattleRuleFlagAPv: ; 0x02073D9C
+	arm_func_start _ZN14BattleRuleInfo13hasSecondHalfEv
+_ZN14BattleRuleInfo13hasSecondHalfEv: ; 0x02073D9C
 	ldrh r0, [r0, #6]
 	tst r0, #2
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end _Z18GetBattleRuleFlagAPv
+	arm_func_end _ZN14BattleRuleInfo13hasSecondHalfEv
 
-	arm_func_start _Z18GetBattleRuleFlagBPv
-_Z18GetBattleRuleFlagBPv: ; 0x02073DB0
+	arm_func_start _ZN14BattleRuleInfo12hasExtraTimeEv
+_ZN14BattleRuleInfo12hasExtraTimeEv: ; 0x02073DB0
 	ldrh r0, [r0, #6]
 	tst r0, #4
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end _Z18GetBattleRuleFlagBPv
+	arm_func_end _ZN14BattleRuleInfo12hasExtraTimeEv
 
-	arm_func_start _Z18GetBattleRuleFlagCPv
-_Z18GetBattleRuleFlagCPv: ; 0x02073DC4
+	arm_func_start _ZN14BattleRuleInfo22hasExtraTimeSecondHalfEv
+_ZN14BattleRuleInfo22hasExtraTimeSecondHalfEv: ; 0x02073DC4
 	ldrh r0, [r0, #6]
 	tst r0, #8
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end _Z18GetBattleRuleFlagCPv
+	arm_func_end _ZN14BattleRuleInfo22hasExtraTimeSecondHalfEv
 
-	arm_func_start _Z18GetBattleRuleFlagDPv
-_Z18GetBattleRuleFlagDPv: ; 0x02073DD8
+	arm_func_start _ZN14BattleRuleInfo18hasPenaltyShootoutEv
+_ZN14BattleRuleInfo18hasPenaltyShootoutEv: ; 0x02073DD8
 	ldrh r0, [r0, #6]
 	tst r0, #0x10
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end _Z18GetBattleRuleFlagDPv
+	arm_func_end _ZN14BattleRuleInfo18hasPenaltyShootoutEv
 
 	arm_func_start FUN_02073dec
 FUN_02073dec: ; 0x02073DEC

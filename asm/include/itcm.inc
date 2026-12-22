@@ -75,7 +75,7 @@
 .public _Z16AngleToDirectiont
 .public _ZN4Unit12setDirectionEhi
 .public _ZN9CUtilGame26resetAllUnitDefenseTargetsEv
-.public _ZN9CUtilGame24checkMatchEventTriggersBEv
+.public _ZN9CUtilGame17finishMatchPeriodEv
 .public _ZN11CPlayLoader10getEventIdEv
 .public _ZN9CUtilGame17getMatchTimeScaleEv
 .public _ZN9CUtilGame15isTeamInOwnHalfEi
@@ -169,7 +169,7 @@
 .public FUN_020732d0
 .public _ZN11CLogicThink18setScoutBattleUnitEt
 .public _ZN11CLogicThink16setMatchRuleFlagEi
-.public _ZN9CUtilGame21hasActiveShootOrEventEii
+.public _ZN9CUtilGame10hasTeamWonEii
 .public gTeamTacticsTable
 .public unk_0209BE4C
 .public unk_0209BEFC

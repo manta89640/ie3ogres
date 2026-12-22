@@ -65,7 +65,7 @@
 .public _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit
 .public _ZN9CUtilGame16hasBallTargetPosEP9BallState
 .public _ZN9CUtilGame22isBallBounceableGroundEi
-.public _ZN9CUtilGame22isEncountCheckDisabledEv
+.public _ZN9CUtilGame18isPeriodTransitionEv
 .public _ZN9CUtilGame25isBallGroundTypeCatchableEh
 .public _Z16AreUnitsSameTeamP4UnitS0_
 .public _ZN9CUtilGame10isSameUnitEP4UnitS1_
@@ -189,13 +189,13 @@
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public _ZN14BattleRuleInfo13getGoalTargetEi
 .public _ZN14BattleRuleInfo16getConditionTypeEi
-.public _Z18GetBattleRuleFlagAPv
-.public _Z18GetBattleRuleFlagBPv
-.public _Z18GetBattleRuleFlagCPv
-.public _Z18GetBattleRuleFlagDPv
-.public _Z23GetUnitEquipmentStatModP4Uniti
+.public _ZN14BattleRuleInfo13hasSecondHalfEv
+.public _ZN14BattleRuleInfo12hasExtraTimeEv
+.public _ZN14BattleRuleInfo22hasExtraTimeSecondHalfEv
+.public _ZN14BattleRuleInfo18hasPenaltyShootoutEv
+.public _ZN11CLogicThink19getFirstKickoffTeamEv
 .public _ZN11CLogicThink18getMatchRuleConfigEv
-.public _Z27TriggerPlayScreenGoalBanneri
+.public _Z25AdvanceMatchPhaseForEventi
 .public _fflt
 .public _ffltu
 .public _fmul
@@ -276,7 +276,7 @@
 .public _ZN9CUtilGame23checkShootGoalCollisionEP9BallStatei
 .public _ZN9BallState12setNoArcFlagEh
 .public _ZN9CUtilGame21rebuildThinkUnitTableEv
-.public _ZN9CUtilGame20updateMatchStateStepEv
+.public _ZN9CUtilGame20tryFinishMatchPeriodEv
 .public _ZN9CUtilGame23refreshMatchDistanceMapEv
 .public _ZN9CUtilGame22updateBattleTransitionEv
 .public _ZN9CUtilGame14updateBallMainEv

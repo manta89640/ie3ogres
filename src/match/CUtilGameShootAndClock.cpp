@@ -11,6 +11,7 @@
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 int GetTeamCurrentGoalScore(int teamIndex);
+void AdvanceMatchPhaseForEvent(int eventId);
 extern BOOL CheckMatchSpecialRuleA(void *ctx);
 extern BOOL CheckMatchSpecialRuleB(void *ctx, int ruleId);
 extern BOOL IsBattleRuleTimed(void *battleInfo);
@@ -56,10 +57,6 @@ void _Z17IsBattleRuleTimedPv(void);
 void _Z18CalcStepAngleDeltaP8FieldPosS0_t(void);
 void _Z18ClampAngleDiffStepPttt(void);
 void _Z18FindActiveUnitByNoii(void);
-void _Z18GetBattleRuleFlagAPv(void);
-void _Z18GetBattleRuleFlagBPv(void);
-void _Z18GetBattleRuleFlagCPv(void);
-void _Z18GetBattleRuleFlagDPv(void);
 void _Z18IsAngleWithinRangettt(void);
 void _Z18IsPointInFieldRectPK9FieldRectll(void);
 void _Z20GetOpponentPitchSideP4Unit(void);
@@ -73,15 +70,10 @@ void _Z22CheckMatchSpecialRuleAPv(void);
 void _Z22CheckMatchSpecialRuleBPvi(void);
 void _Z22NotifyPlayScreenShootAi(void);
 void _Z22NotifyPlayScreenShootBi(void);
-void _ZN14BattleRuleInfo13getGoalTargetEi(void);
-void _Z23GetOpponentTeamIdxByIdxi(void);
-void _Z23GetTeamCurrentGoalScorei(void);
-void _Z23GetUnitEquipmentStatModP4Uniti(void);
 void _Z24UpdatePlayScreenHudTimeri(void);
 void _Z26SetPlayScreenFieldOverlayAi(void);
 void _Z26SetPlayScreenFieldOverlayBi(void);
 void _Z26SetPlayScreenFieldOverlayCi(void);
-void _Z27TriggerPlayScreenGoalBanneri(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink11getTeamInfoEi(void);
 void _ZN11CLogicThink12isMiniBattleEv(void);
@@ -89,16 +81,13 @@ void _ZN11CLogicThink13getTeamRosterEi(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
 void _ZN11CLogicThink17getTeamMatchStatsEi(void);
 void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
-void _ZN11CLogicThink18getMatchRuleConfigEv(void);
 void _ZN11CLogicThink19swapTeamRosterSlotsEiii(void);
-void _ZN11CLogicThink20getCurrentBattleInfoEv(void);
 void _ZN11CLogicThink21getSpecialMatchRuleIdEv(void);
 void _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti(void);
 void _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit(void);
 void _ZN11STeamRoster9getUnitNoEi(void);
 void _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit(void);
 void _ZN13STacticsState10getTeamIdxEv(void);
-void _ZN14BattleRuleInfo16getConditionTypeEi(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit11getSaveDataEv(void);
@@ -114,49 +103,39 @@ void _ZN4Unit14isActionLockedEv(void);
 void _ZN4Unit6canActEv(void);
 void _ZN6Random5RandBEm(void);
 void _ZN7CConfig8getParamEPKc(void);
-void _ZN9CUtilGame14setBallZoneIdxEi(void);
 void _ZN9CUtilGame12getGoalLineYEil(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame14resetMatchSlotEv(void);
 void _ZN9CUtilGame14setFieldScrollEii(void);
 void _ZN9CUtilGame14setMatchActiveEi(void);
 void _ZN9CUtilGame15isInPenaltyAreaEiP18SUnitFieldPresence(void);
-void _ZN9CUtilGame20setPossessionTeamIdxEi(void);
 void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getTeamPitchSideEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16getUnitPassRangeEP4Unit(void);
-void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
 void _ZN9CUtilGame16setUnitMoveSpeedEP4Unitl(void);
 void _ZN9CUtilGame16stopUnitMovementEP4Unit(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17isMatchHudVisibleEv(void);
 void _ZN9CUtilGame17isMiniMatchActiveEv(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
-void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame17updatePkTurnStateEv(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
 void _ZN9CUtilGame18getEventPacketDataEi(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN9CUtilGame18setShootChainBonusEs(void);
 void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
-void _ZN9CUtilGame19getMatchActionTimerEv(void);
+void _ZN9CUtilGame13isMatchEndingEv(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
 void _ZN9CUtilGame19onMatchClockStartedEv(void);
-void _ZN9CUtilGame20resetPassTargetStateEv(void);
-void _ZN9CUtilGame19hasClinchedShootoutEi(void);
 void _ZN9CUtilGame25getFieldCoordinatePercentEli(void);
 void _ZN9CUtilGame27getFieldCoordinateAtPercentEii(void);
 void _ZN9CUtilGame21getActiveTacticsStateEv(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
-void _ZN9CUtilGame21hasActiveShootOrEventEii(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
-void _ZN9CUtilGame22isEncountCheckDisabledEv(void);
 void _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll(void);
-void _ZN9CUtilGame23hasMetGoalLeadConditionEi(void);
-void _ZN9CUtilGame24checkMatchEventTriggersAEv(void);
 void _ZN9CUtilGame24getAntiShootRecordBeforeEi(void);
 void _ZN9CUtilGame24updateShootChainSequenceEv(void);
 void _ZN9CUtilGame25getCurrentAntiShootRecordEv(void);
@@ -412,73 +391,50 @@ void CUtilGame::applyActiveTacticsCost(void)
     }
 }
 
-#ifdef NONMATCHING
-int CUtilGame::getMatchActionTimer(void)
-{
-    return 0;
-}
-#else
-asm int CUtilGame::getMatchActionTimer(void)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    ldr r1, =gGameData
-    mov r6, r0
-    ldrb r5, [r1, #0x8f]
-    mov r4, #0
-    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
-    cmp r0, #0
-    mov r0, r6
-    beq f6_L1
-    mov r1, r4
-    mov r5, #1
-    bl _ZN9CUtilGame19hasClinchedShootoutEi
-    cmp r0, #0
-    bne f6_L0
-    mov r0, r6
-    mov r1, r5
-    bl _ZN9CUtilGame19hasClinchedShootoutEi
-    cmp r0, #0
-    moveq r5, r4
-f6_L0:
-    mov r0, #1
-    cmp r5, #0
-    moveq r0, #0
-    ldmfd sp!, {r4, r5, r6, pc}
-f6_L1:
-    mov r1, r5
-    bl _ZN9CUtilGame24checkMatchEventTriggersAEv
-    cmp r5, #0xf
-    mov r4, r0
-    mov r5, #1
-    beq f6_L3
-    mov r0, r6
-    mov r6, #0
-    bl _ZN9CUtilGame22isEncountCheckDisabledEv
-    cmp r0, #0
-    beq f6_L2
-    cmp r4, #0xf
-    moveq r6, r5
-f6_L2:
-    cmp r6, #0
-    moveq r5, #0
-f6_L3:
-    mov r0, #1
-    cmp r5, #0
-    moveq r0, #0
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
+enum MatchPhase {
+    FirstHalfStart,
+    FirstHalfPlay,
+    FirstHalfEnd,
+    SecondHalfStart,
+    SecondHalfPlay,
+    SecondHalfEnd,
+    ExtraTimeStart,
+    ExtraTimePlay,
+    ExtraTimeEnd,
+    ExtraSecondHalfStart,
+    ExtraSecondHalfPlay,
+    ExtraSecondHalfEnd,
+    ShootoutStart,
+    ShootoutPlay,
+    ShootoutEnd,
+    MatchFinished,
+};
 
-BOOL CUtilGame::isPkFinished(void)
+#pragma push
+#pragma opt_rebuildlogicals off
+BOOL CUtilGame::isMatchEnding(void)
 {
-    int timer = this->getMatchActionTimer();
-    if (this->hasActiveShootOrEvent(0, timer)) {
+    int phase = gGameData.matchPhase;
+    if (isPenaltyShootoutPhase()) {
+        BOOL ended = hasClinchedShootout(0) || hasClinchedShootout(1);
+        return ended != 0;
+    }
+    int nextPhase = getNextMatchPhase(phase);
+    BOOL ended = phase == MatchFinished || (isPeriodTransition() && nextPhase == MatchFinished);
+    return ended != 0;
+}
+#pragma pop
+
+int CUtilGame::getMatchResult(void)
+{
+    BOOL matchEnding = this->isMatchEnding();
+    if (this->hasTeamWon(0, matchEnding)) {
         return 1;
     }
-    if (this->hasActiveShootOrEvent(1, timer)) {
+    if (this->hasTeamWon(1, matchEnding)) {
         return 2;
     }
-    return timer != 0 ? 3 : 0;
+    return matchEnding != 0 ? 3 : 0;
 }
 
 BOOL CUtilGame::hasClinchedShootout(int teamIndex)
@@ -514,426 +470,164 @@ BOOL CUtilGame::hasMetGoalLeadCondition(int teamIndex)
     return hasClinchedShootout(teamIndex);
 }
 
-#ifdef NONMATCHING
-BOOL CUtilGame::hasActiveShootOrEvent(int arg1, int arg2)
+BOOL CUtilGame::hasTeamWon(int teamIdx, BOOL matchEnding)
 {
-    (void)arg1; (void)arg2;
+    int opponent = GetOpponentTeamIdxByIdx(teamIdx);
+    BattleRuleInfo *rules = gLogicThink.getCurrentBattleInfo();
+    int target = rules->getGoalTarget(teamIdx);
+    if (gGameData.hasMatchPenalty && teamIdx == 0) {
+        return FALSE;
+    }
+    if (isPenaltyShootoutPhase()) {
+        return hasClinchedShootout(teamIdx);
+    }
+    if (matchEnding && rules->tiebreakWinner != 0) {
+        switch (rules->tiebreakWinner) {
+        case 1:
+            if (teamIdx == 0 && !hasTeamWon(1, matchEnding)) {
+                return TRUE;
+            }
+            break;
+        case 2:
+            if (teamIdx == 1 && !hasTeamWon(0, matchEnding)) {
+                return TRUE;
+            }
+            break;
+        }
+    }
+    switch (rules->getConditionType(teamIdx)) {
+    case 0:
+        return FALSE;
+    case 7:
+        if (!matchEnding) {
+            return FALSE;
+        }
+        if (rules->getConditionType(opponent) == 7) {
+            return FALSE;
+        }
+        return !hasTeamWon(opponent, matchEnding);
+    case 1:
+        if (!matchEnding) {
+            return FALSE;
+        }
+        if (hasMetGoalLeadCondition(teamIdx)) {
+            return TRUE;
+        }
+        break;
+    case 6:
+        if (GetTeamCurrentGoalScore(teamIdx) >= target + GetTeamCurrentGoalScore(opponent)) {
+            return TRUE;
+        }
+        if (hasClinchedShootout(teamIdx)) {
+            return TRUE;
+        }
+        break;
+    case 8:
+        if (teamEncountWins[teamIdx] >= target) {
+            return TRUE;
+        }
+        break;
+    }
     return FALSE;
 }
-#else
-asm BOOL CUtilGame::hasActiveShootOrEvent(int arg1, int arg2)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    mov r8, r1
-    mov r9, r0
-    mov r0, r8
-    mov r7, r2
-    mov r10, #1
-    bl _Z23GetOpponentTeamIdxByIdxi
-    mov r4, r0
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink20getCurrentBattleInfoEv
-    mov r1, r8
-    mov r5, r0
-    bl _ZN14BattleRuleInfo13getGoalTargetEi
-    ldr r1, =gGameData
-    mov r6, r0
-    ldrb r0, [r1, #0x9d]
-    cmp r0, #0
-    beq f10_L0
-    cmp r8, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-f10_L0:
-    mov r0, r9
-    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
-    cmp r0, #0
-    beq f10_L1
-    mov r0, r9
-    mov r1, r8
-    bl _ZN9CUtilGame19hasClinchedShootoutEi
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-f10_L1:
-    cmp r7, #0
-    ldrneb r0, [r5, #0xf]
-    cmpne r0, #0
-    beq f10_L4
-    cmp r0, #1
-    beq f10_L2
-    cmp r0, #2
-    beq f10_L3
-    b f10_L4
-f10_L2:
-    cmp r8, #0
-    bne f10_L4
-    mov r0, r9
-    mov r1, r10
-    mov r2, r7
-    bl _ZN9CUtilGame21hasActiveShootOrEventEii
-    cmp r0, #0
-    bne f10_L4
-    mov r0, r10
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-f10_L3:
-    cmp r8, #1
-    bne f10_L4
-    mov r0, r9
-    mov r2, r7
-    mov r1, #0
-    bl _ZN9CUtilGame21hasActiveShootOrEventEii
-    cmp r0, #0
-    moveq r0, #1
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-f10_L4:
-    mov r0, r5
-    mov r1, r8
-    bl _ZN14BattleRuleInfo16getConditionTypeEi
-    cmp r0, #8
-    addls pc, pc, r0, lsl #2
-    b f10_L11
-f10_L5:
-    b f10_L6
-    b f10_L8
-    b f10_L11
-    b f10_L11
-    b f10_L11
-    b f10_L11
-    b f10_L9
-    b f10_L7
-    b f10_L10
-f10_L6:
-    mov r0, #0
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-f10_L7:
-    cmp r7, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    mov r0, r5
-    mov r1, r4
-    bl _ZN14BattleRuleInfo16getConditionTypeEi
-    cmp r0, #7
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    mov r0, r9
-    mov r1, r4
-    mov r2, r7
-    bl _ZN9CUtilGame21hasActiveShootOrEventEii
-    cmp r0, #0
-    moveq r0, #1
-    movne r0, #0
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-f10_L8:
-    cmp r7, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    mov r0, r9
-    mov r1, r8
-    bl _ZN9CUtilGame23hasMetGoalLeadConditionEi
-    cmp r0, #0
-    beq f10_L11
-    mov r0, #1
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-f10_L9:
-    mov r0, r8
-    bl _Z23GetTeamCurrentGoalScorei
-    mov r5, r0
-    mov r0, r4
-    bl _Z23GetTeamCurrentGoalScorei
-    add r0, r6, r0
-    cmp r5, r0
-    movge r0, #1
-    ldmgefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    mov r0, r9
-    mov r1, r8
-    bl _ZN9CUtilGame19hasClinchedShootoutEi
-    cmp r0, #0
-    beq f10_L11
-    mov r0, #1
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-f10_L10:
-    add r0, r9, r8, lsl #1
-    add r0, r0, #0x200
-    ldrh r0, [r0, #0xe8]
-    cmp r0, r6
-    movge r0, #1
-    ldmgefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-f10_L11:
-    mov r0, #0
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-}
-#endif
 
-#ifdef NONMATCHING
-void CUtilGame::checkMatchEventTriggersA(void)
+int CUtilGame::getNextMatchPhase(unsigned int phase)
 {
+    BOOL periodEnded = phase == FirstHalfEnd || phase == SecondHalfEnd || phase == ExtraTimeEnd ||
+                       phase == ExtraSecondHalfEnd || phase == ShootoutEnd;
+    if (hasTeamWon(0, FALSE) || hasTeamWon(1, FALSE)) {
+        return MatchFinished;
+    }
+    BattleRuleInfo *rules = gLogicThink.getCurrentBattleInfo();
+    switch (phase) {
+    case FirstHalfStart:
+    case SecondHalfStart:
+    case ExtraTimeStart:
+    case ExtraSecondHalfStart:
+    case ShootoutStart:
+        return phase;
+    case FirstHalfPlay:
+    case FirstHalfEnd:
+        if (rules->hasSecondHalf()) {
+            return SecondHalfStart;
+        }
+    case SecondHalfPlay:
+    case SecondHalfEnd:
+        if ((hasMetGoalLeadCondition(0) || hasMetGoalLeadCondition(1)) && periodEnded) {
+            return MatchFinished;
+        }
+        if (rules->hasExtraTime()) {
+            return ExtraTimeStart;
+        }
+    case ExtraTimePlay:
+    case ExtraTimeEnd:
+        if (rules->hasExtraTimeSecondHalf()) {
+            return ExtraSecondHalfStart;
+        }
+    case ExtraSecondHalfPlay:
+    case ExtraSecondHalfEnd:
+        if ((hasMetGoalLeadCondition(0) || hasMetGoalLeadCondition(1)) && periodEnded) {
+            return MatchFinished;
+        }
+        return rules->hasPenaltyShootout() ? ShootoutStart : MatchFinished;
+    case ShootoutPlay:
+    case ShootoutEnd:
+        return MatchFinished;
+    case MatchFinished:
+        return phase;
+    }
+    return phase + 1;
+}
 
-}
-#else
-asm void CUtilGame::checkMatchEventTriggersA(void)
+void CUtilGame::finishMatchPeriod(void)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    mov r5, r1
-    sub r2, r5, #2
-    mov r6, r0
-    cmp r2, #0xc
-    mov r4, #0
-    bhi f11_L0
-    ldr r0, =0x00001249
-    mov r1, #1
-    tst r0, r1, lsl r2
-    movne r4, r1
-f11_L0:
-    mov r7, #0
-    mov r0, r6
-    mov r1, r7
-    mov r2, r7
-    bl _ZN9CUtilGame21hasActiveShootOrEventEii
-    cmp r0, #0
-    bne f11_L1
-    mov r0, r6
-    mov r2, r7
-    mov r1, #1
-    bl _ZN9CUtilGame21hasActiveShootOrEventEii
-    cmp r0, #0
-    beq f11_L2
-f11_L1:
-    mov r0, #0xf
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-f11_L2:
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink20getCurrentBattleInfoEv
-    mov r7, r0
-    cmp r5, #0xf
-    addls pc, pc, r5, lsl #2
-    b f11_L15
-f11_L3:
-    b f11_L4
-    b f11_L5
-    b f11_L5
-    b f11_L4
-    b f11_L6
-    b f11_L6
-    b f11_L4
-    b f11_L9
-    b f11_L9
-    b f11_L4
-    b f11_L10
-    b f11_L10
-    b f11_L4
-    b f11_L13
-    b f11_L13
-    b f11_L14
-f11_L4:
-    mov r0, r5
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-f11_L5:
-    bl _Z18GetBattleRuleFlagAPv
-    cmp r0, #0
-    movne r0, #3
-    ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-f11_L6:
-    mov r0, r6
-    mov r1, #0
-    bl _ZN9CUtilGame23hasMetGoalLeadConditionEi
-    cmp r0, #0
-    bne f11_L7
-    mov r0, r6
-    mov r1, #1
-    bl _ZN9CUtilGame23hasMetGoalLeadConditionEi
-    cmp r0, #0
-    beq f11_L8
-f11_L7:
-    cmp r4, #0
-    movne r0, #0xf
-    ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-f11_L8:
-    mov r0, r7
-    bl _Z18GetBattleRuleFlagBPv
-    cmp r0, #0
-    movne r0, #6
-    ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-f11_L9:
-    mov r0, r7
-    bl _Z18GetBattleRuleFlagCPv
-    cmp r0, #0
-    movne r0, #9
-    ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-f11_L10:
-    mov r0, r6
-    mov r1, #0
-    bl _ZN9CUtilGame23hasMetGoalLeadConditionEi
-    cmp r0, #0
-    bne f11_L11
-    mov r0, r6
-    mov r1, #1
-    bl _ZN9CUtilGame23hasMetGoalLeadConditionEi
-    cmp r0, #0
-    beq f11_L12
-f11_L11:
-    cmp r4, #0
-    movne r0, #0xf
-    ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-f11_L12:
-    mov r0, r7
-    bl _Z18GetBattleRuleFlagDPv
-    cmp r0, #0
-    movne r0, #0xc
-    moveq r0, #0xf
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-f11_L13:
-    mov r0, #0xf
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-f11_L14:
-    mov r0, r5
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-f11_L15:
-    add r0, r5, #1
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    int kickoffTeam = gLogicThink.getFirstKickoffTeam();
+    if (gLogicThink.getMatchRuleConfig()->matchKind == 2) {
+        kickoffTeam = GetOpponentTeamIdxByIdx(kickoffTeam);
+    }
+    switch (gGameData.matchPhase) {
+    case FirstHalfPlay:
+        setMatchPlayState(8);
+        setPossessionTeamIdx(GetOpponentTeamIdxByIdx(kickoffTeam));
+        break;
+    case SecondHalfPlay:
+        if (hasMetGoalLeadCondition(0) || hasMetGoalLeadCondition(1)) {
+            setMatchPlayState(12);
+        } else {
+            setMatchPlayState(9);
+        }
+        setPossessionTeamIdx(kickoffTeam);
+        break;
+    case ExtraTimePlay:
+        setMatchPlayState(10);
+        setPossessionTeamIdx(GetOpponentTeamIdxByIdx(kickoffTeam));
+        break;
+    case ExtraSecondHalfPlay:
+        if (hasMetGoalLeadCondition(0) || hasMetGoalLeadCondition(1)) {
+            setMatchPlayState(12);
+        } else {
+            setMatchPlayState(11);
+        }
+        setPossessionTeamIdx(0);
+        break;
+    case ShootoutPlay:
+    default:
+        setMatchPlayState(12);
+        setPossessionTeamIdx(0);
+        break;
+    }
+    completedPeriodTime += gGameData.matchTime;
+    int nextPhase = getNextMatchPhase(gGameData.matchPhase + 1);
+    if (nextPhase == ShootoutStart) {
+        setPossessionTeamIdx(0);
+    }
+    if (nextPhase == MatchFinished) {
+        setMatchPlayState(12);
+    }
+    AdvanceMatchPhaseForEvent(0x38);
+    resetPassTargetState();
+    setBallZoneIdx(1);
 }
-#endif
-
-#ifdef NONMATCHING
-void CUtilGame::checkMatchEventTriggersB(void)
-{
-
-}
-#else
-asm void CUtilGame::checkMatchEventTriggersB(void)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    ldr r5, =gLogicThink
-    mov r4, r0
-    mov r0, r5
-    bl _Z23GetUnitEquipmentStatModP4Uniti
-    mov r6, r0
-    mov r0, r5
-    bl _ZN11CLogicThink18getMatchRuleConfigEv
-    ldrb r0, [r0, #0xe]
-    cmp r0, #2
-    bne f12_L0
-    mov r0, r6
-    bl _Z23GetOpponentTeamIdxByIdxi
-    mov r6, r0
-f12_L0:
-    ldr r0, =gGameData
-    ldrb r0, [r0, #0x8f]
-    cmp r0, #0xa
-    bgt f12_L13
-    cmp r0, #0
-    addge pc, pc, r0, lsl #2
-    b f12_L13
-f12_L1:
-    b f12_L13
-    b f12_L2
-    b f12_L13
-    b f12_L13
-    b f12_L4
-    b f12_L13
-    b f12_L13
-    b f12_L8
-    b f12_L13
-    b f12_L13
-    b f12_L9
-    b f12_L13
-f12_L2:
-    mov r0, r4
-    mov r1, #8
-f12_L3:
-    bl _ZN9CUtilGame17setMatchPlayStateEi
-    mov r0, r6
-    bl _Z23GetOpponentTeamIdxByIdxi
-    mov r1, r0
-    mov r0, r4
-    b f12_L15
-f12_L4:
-    mov r0, r4
-    mov r1, #0
-    bl _ZN9CUtilGame23hasMetGoalLeadConditionEi
-    cmp r0, #0
-    bne f12_L5
-    mov r0, r4
-    mov r1, #1
-    bl _ZN9CUtilGame23hasMetGoalLeadConditionEi
-    cmp r0, #0
-    beq f12_L6
-f12_L5:
-    mov r0, r4
-    mov r1, #0xc
-    b f12_L7
-f12_L6:
-    mov r0, r4
-    mov r1, #9
-f12_L7:
-    bl _ZN9CUtilGame17setMatchPlayStateEi
-    mov r0, r4
-    mov r1, r6
-    b f12_L15
-f12_L8:
-    mov r0, r4
-    mov r1, #0xa
-    b f12_L3
-f12_L9:
-    mov r0, r4
-    mov r1, #0
-    bl _ZN9CUtilGame23hasMetGoalLeadConditionEi
-    cmp r0, #0
-    bne f12_L10
-    mov r0, r4
-    mov r1, #1
-    bl _ZN9CUtilGame23hasMetGoalLeadConditionEi
-    cmp r0, #0
-    beq f12_L11
-f12_L10:
-    mov r0, r4
-    mov r1, #0xc
-    b f12_L12
-f12_L11:
-    mov r0, r4
-    mov r1, #0xb
-f12_L12:
-    bl _ZN9CUtilGame17setMatchPlayStateEi
-    b f12_L14
-f12_L13:
-    mov r0, r4
-    mov r1, #0xc
-    bl _ZN9CUtilGame17setMatchPlayStateEi
-f12_L14:
-    mov r0, r4
-    mov r1, #0
-f12_L15:
-    bl _ZN9CUtilGame20setPossessionTeamIdxEi
-    ldr r1, =gGameData
-    ldr r3, [r4, #0x1c4]
-    ldr r2, [r1, #4]
-    mov r0, r4
-    add r2, r3, r2
-    str r2, [r4, #0x1c4]
-    ldrb r1, [r1, #0x8f]
-    add r1, r1, #1
-    bl _ZN9CUtilGame24checkMatchEventTriggersAEv
-    mov r5, r0
-    cmp r5, #0xc
-    bne f12_L16
-    mov r0, r4
-    mov r1, #0
-    bl _ZN9CUtilGame20setPossessionTeamIdxEi
-f12_L16:
-    cmp r5, #0xf
-    bne f12_L17
-    mov r0, r4
-    mov r1, #0xc
-    bl _ZN9CUtilGame17setMatchPlayStateEi
-f12_L17:
-    mov r0, #0x38
-    bl _Z27TriggerPlayScreenGoalBanneri
-    mov r0, r4
-    bl _ZN9CUtilGame20resetPassTargetStateEv
-    mov r0, r4
-    mov r1, #1
-    bl _ZN9CUtilGame14setBallZoneIdxEi
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
 
 BOOL CUtilGame::isEventReplayAllowed(void)
 {

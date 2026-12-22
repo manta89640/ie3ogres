@@ -571,7 +571,7 @@ _0211A698:
 	mov r1, r0
 	ldr r0, [r4]
 	mov r2, r5
-	bl _ZN9CUtilGame21hasActiveShootOrEventEii
+	bl _ZN9CUtilGame10hasTeamWonEii
 	cmp r0, #0
 	beq _0211A8CC
 	bl _Z16IsLocalLinkMatchv ; may be ov17 ; ov16(Mica)
@@ -833,7 +833,7 @@ FUN_ov83_0211aa5c: ; 0x0211AA5C
 	mov r4, #1
 	mov r5, #0
 	bl _ZN14CScreenManager15getCurSceneMainEv
-	bl _Z27TriggerPlayScreenGoalBanneri
+	bl _Z25AdvanceMatchPhaseForEventi
 	ldr r0, _0211ACB8 ; =0x020A0640
 	ldrb r0, [r0, #0x8c]
 	cmp r0, #0
@@ -854,7 +854,7 @@ _0211AAA0:
 	mov r1, r0
 	ldr r0, [r2]
 	mov r2, #1
-	bl _ZN9CUtilGame21hasActiveShootOrEventEii
+	bl _ZN9CUtilGame10hasTeamWonEii
 	cmp r0, #0
 	bne _0211AAF8
 _0211AAD8:

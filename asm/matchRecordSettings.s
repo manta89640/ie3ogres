@@ -88,12 +88,12 @@ FUN_020728f8: ; 0x020728F8
 	bx lr
 	arm_func_end FUN_020728f8
 
-	arm_func_start _Z23GetUnitEquipmentStatModP4Uniti
-_Z23GetUnitEquipmentStatModP4Uniti: ; 0x02072900
+	arm_func_start _ZN11CLogicThink19getFirstKickoffTeamEv
+_ZN11CLogicThink19getFirstKickoffTeamEv: ; 0x02072900
 	ldrb r0, [r0, #0x2f0]
 	and r0, r0, #1
 	bx lr
-	arm_func_end _Z23GetUnitEquipmentStatModP4Uniti
+	arm_func_end _ZN11CLogicThink19getFirstKickoffTeamEv
 
 	arm_func_start FUN_0207290c
 FUN_0207290c: ; 0x0207290C

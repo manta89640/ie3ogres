@@ -363,5 +363,5 @@
 .public _ZN9CUtilGame25getTeamOffsideLineYCachedEili
 .public _ZN4Unit12isGoalkeeperEv
 .public _Z14GetUnitTeamIdxP4Unit
-.public _ZN9CUtilGame24checkMatchEventTriggersAEv
+.public _ZN9CUtilGame17getNextMatchPhaseEj
 .public unk_0208FF04

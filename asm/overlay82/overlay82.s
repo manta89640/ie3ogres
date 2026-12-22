@@ -2971,7 +2971,7 @@ FUN_ov82_0211c864: ; 0x0211C864
 	bl FUN_ov82_0211bfc0
 	ldr r0, [r4, #4]
 	bl _ZN14CScreenManager15getCurSceneMainEv
-	bl _Z27TriggerPlayScreenGoalBanneri
+	bl _Z25AdvanceMatchPhaseForEventi
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x50]

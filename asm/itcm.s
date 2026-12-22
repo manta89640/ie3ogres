@@ -338,7 +338,7 @@ _ZN9CUtilGame23updateSpecialBallEffectEv: ; 0x01FF89C0
 	mov r0, r4
 	bl _ZN9CUtilGame17resetMatchRecordsEv
 	mov r0, r4
-	bl _ZN9CUtilGame22isEncountCheckDisabledEv
+	bl _ZN9CUtilGame18isPeriodTransitionEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
@@ -1113,8 +1113,8 @@ _01FF951C: .word gBall
 _01FF9520: .word g3DFieldSprite
 	arm_func_end _ZN9CUtilGame19releaseBallFromUnitEP4Uniti
 
-	arm_func_start _ZN9CUtilGame20updateMatchStateStepEv
-_ZN9CUtilGame20updateMatchStateStepEv: ; 0x01FF9524
+	arm_func_start _ZN9CUtilGame20tryFinishMatchPeriodEv
+_ZN9CUtilGame20tryFinishMatchPeriodEv: ; 0x01FF9524
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	bl _ZN9CUtilGame17getMatchPlayStateEv
@@ -1133,13 +1133,13 @@ _ZN9CUtilGame20updateMatchStateStepEv: ; 0x01FF9524
 	mov r0, r5
 	bl _ZN9CUtilGame26resetAllUnitDefenseTargetsEv
 	mov r0, r5
-	bl _ZN9CUtilGame24checkMatchEventTriggersBEv
+	bl _ZN9CUtilGame17finishMatchPeriodEv
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end _ZN9CUtilGame20updateMatchStateStepEv
+	arm_func_end _ZN9CUtilGame20tryFinishMatchPeriodEv
 
-	arm_func_start _ZN9CUtilGame22isEncountCheckDisabledEv
-_ZN9CUtilGame22isEncountCheckDisabledEv: ; 0x01FF9578
+	arm_func_start _ZN9CUtilGame18isPeriodTransitionEv
+_ZN9CUtilGame18isPeriodTransitionEv: ; 0x01FF9578
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	bl _ZN9CUtilGame17getMatchPlayStateEv
@@ -1147,15 +1147,15 @@ _ZN9CUtilGame22isEncountCheckDisabledEv: ; 0x01FF9578
 	mov r0, r5
 	bl _ZN9CUtilGame14getBallZoneIdxEv
 	cmp r0, #1
-	bne _01FF95A8
+	bne outsidePeriodTransition
 	sub r0, r4, #8
 	cmp r0, #4
 	movls r0, #1
 	ldmlsfd sp!, {r3, r4, r5, pc}
-_01FF95A8:
+outsidePeriodTransition:
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end _ZN9CUtilGame22isEncountCheckDisabledEv
+	arm_func_end _ZN9CUtilGame18isPeriodTransitionEv
 
 	arm_func_start _ZN9CUtilGame18setEventCameraModeEi
 _ZN9CUtilGame18setEventCameraModeEi: ; 0x01FF95B0
@@ -2852,11 +2852,11 @@ _01FFAD00:
 	strb r6, [r5, #0x376]
 	mov r0, r5
 	mov r2, r6
-	bl _ZN9CUtilGame21hasActiveShootOrEventEii
+	bl _ZN9CUtilGame10hasTeamWonEii
 	mov r0, r5
 	mov r1, r6
 	mov r2, r6
-	bl _ZN9CUtilGame21hasActiveShootOrEventEii
+	bl _ZN9CUtilGame10hasTeamWonEii
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _01FFAE0C: .word gLogicThink
@@ -2946,7 +2946,7 @@ _01FFAF28:
 	mov r1, r0
 	mov r0, r4
 	mov r2, #1
-	bl _ZN9CUtilGame21hasActiveShootOrEventEii
+	bl _ZN9CUtilGame10hasTeamWonEii
 	cmp r0, #0
 	beq _01FFAFA0
 	bl _Z18GetOpponentTeamIdxv

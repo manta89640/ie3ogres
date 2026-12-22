@@ -136,7 +136,7 @@ public:
     CThinkManager();
     virtual ~CThinkManager();
 
-    virtual BOOL isThinkDisabled(int arg1, int arg2);
+    virtual BOOL shouldEndPeriod(int playState, int ballZone);
     virtual void clearUnits(void);
     virtual BOOL isSpecialRuleEnabled(void);
     virtual BOOL isDefaultRuleEnabled(void);

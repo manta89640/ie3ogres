@@ -23,7 +23,6 @@ there are many ways to contribute to this project:
 - `CSubAdventureScreenTaisenRoute::update` differs in title and condition search loop scheduling and register allocation. Tried loop rotation, invariant motion, propagation, common subexpressions and optimization level 2. The fallback is in `asm/overlay104/taisen_route_update.s`.
 - anything inside the [wip](./wip/) folder
 - [CNsbResourceMan::getFromContainer](https://decomp.me/scratch/YsJPG)
-- `CThinkManager::isThinkDisabled` (`src/CThinkManager.cpp`): `#pragma opt_common_subs off` matches size (`0x150`) and `ldrb r3` reloads, but register allocation puts `timeUp` in `r6` (`mov r6, #1; cmp r5, r0; movlo r6, #0`) instead of `r4` (`cmp r4, r0; movhs r4, #1; movlo r4, #0`) and doesn't hoist `mov r6, #0` to prologue. Tried inline helpers, `bool`, `opt_lifetimes`/`opt_propagation`/`optimization_level 2`.
 - `CMainPlayScreenInit::initMatchTeams` & `CMainPlayScreenInit::init` (`src/playscreen/CMainPlayScreenInit.cpp`): `initMatchTeams` differs by 1 instruction (`mov r1, r4` before storing 0 to `home_team`/`teamControl[0]`); `init` matches size (`0x224`) but differs in store scheduling across 35 global resets and `sub r6, r0, #1` vs `mvn r6, #0`.
 - `CMainPlayScreenJoinField::setupUnits` & `walkJoinUnit` (`src/playscreen/CMainPlayScreenJoinField.cpp`): `walkJoinUnit` loads `fieldPresence->direction` after the stacked `false` argument (original loads it first); `setupUnits` differs in register allocation and load scheduling. Tried a `direction` local, a sprite pointer local, `false`/`FALSE`/`0`, `opt_propagation off`. The tables, static fx32 init and its data stay in `asm/overlay30/ov30_data.s` (mwcc orders same-size data objects differently).
 - `CSubMenuScreenWazaBinder::setupScreens`, `drawDescText` (`src/menuscreen/CSubMenuScreenWazaBinder.cpp`): `setupScreens` loops enter with `b` to the bottom test (needs `#pragma optimization_level 2`), then `r4/r5/r11` constants and the `ldm {r1, r9}` entry load differ (tried locals, struct copy, level 1); `drawDescText` swaps `r0/r1` in the 192-tile fill loop (tried `u16`, index, hoisted declarations).
@@ -73,7 +72,7 @@ there are many ways to contribute to this project:
 
 - `src/match/CUtilGameMatchAccessors.cpp` (`overlay132`): 2 of 80 functions under `NONMATCHING` (78/80 matched 100% in pure C++).
 
-- `src/match/CUtilGameShootAndClock.cpp` (`overlay132`): 23 of 80 functions under `NONMATCHING` (57/80 matched 100% in pure C++).
+- `src/match/CUtilGameShootAndClock.cpp` (`overlay132`): 19 of 80 functions under `NONMATCHING` (61/80 matched 100% in pure C++).
   `getFieldCoordinatePercent` computes the same span and offset, but MWCC delays the subtraction for the divisor even with propagation disabled.
 
 - `src/match/CUtilGameMatchFlow.cpp` (`overlay132`): 48 of 80 functions under `NONMATCHING` (32/80 matched 100% in pure C++: field scroll bounds, segment cross, clock freeze, time scale/slow-mo timer, event queues, goal area, ball stop, shoot block, goal recording, target reset and segment intersection helpers).

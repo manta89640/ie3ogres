@@ -7418,7 +7418,7 @@ _ZN15CSceneDirection16startMatchDialogEv: ; 0x0203DC00
 	ldrb r1, [r1, #0x8f]
 	mov r8, r0
 	ldr r0, [r2]
-	bl _ZN9CUtilGame24checkMatchEventTriggersAEv ; may be ov131 ; ov132(Mica)
+	bl _ZN9CUtilGame17getNextMatchPhaseEj ; may be ov131 ; ov132(Mica)
 	cmp r0, #0xc
 	bgt _0203DC68
 	cmp r0, #0
@@ -7625,7 +7625,7 @@ _0203DED0:
 	ldr r2, _0203DF70 ; 0x02099EF0
 	ldrb r1, [r0, #0x8f]
 	ldr r0, [r2]
-	bl _ZN9CUtilGame24checkMatchEventTriggersAEv ; may be ov131 ; ov132(Mica)
+	bl _ZN9CUtilGame17getNextMatchPhaseEj ; may be ov131 ; ov132(Mica)
 	cmp r0, #0xf
 	beq _0203DF10
 	ldr r0, _0203DF74 ; =gAudioPlayer

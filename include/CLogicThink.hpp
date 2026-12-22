@@ -30,12 +30,18 @@ struct BattleRuleInfo {
     u16 ruleFlags;
     u8 ruleBody[4];
     u8 maxTeamPlayers[2];
-    u8 ruleTail[0x12];
+    u8 matchKind;
+    u8 tiebreakWinner;
+    u8 ruleTail[0x10];
     char description[0x40];
 
     BOOL isSpecialRuleEnabled(void);
     BOOL isDefaultRuleEnabled(void);
     BOOL isTeamKeeperRequired(int sideIdx);
+    BOOL hasSecondHalf(void);
+    BOOL hasExtraTime(void);
+    BOOL hasExtraTimeSecondHalf(void);
+    BOOL hasPenaltyShootout(void);
     int getGoalTarget(int teamIndex);
     u8 getConditionType(int idx);
 };
@@ -317,6 +323,7 @@ public:
     int selectShootSpecialCmd(Unit *unit, int slotIdx, int flags, BOOL isFever);
     int selectKeeperSpecialCmd(Unit *unit, int slotIdx, int flags, BOOL isFever);
     BattleRuleInfo *getCurrentBattleInfo(void);
+    int getFirstKickoffTeam(void);
     SMatchRuleConfig *getMatchRuleConfig(void);
     int getSpecialMatchRuleId(void);
     BOOL isMiniBattle(void);

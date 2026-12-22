@@ -104,13 +104,13 @@ void _ZN9CUtilGame20isTeamTacticsFlagSetEii(void);
 void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _ZN9CUtilGame21getActiveTacticsStateEv(void);
 void _ZN9CUtilGame21getTeamTacticsContextEi(void);
-void _ZN9CUtilGame21hasActiveShootOrEventEii(void);
+void _ZN9CUtilGame10hasTeamWonEii(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame21rollTacticsTargetTeamEi(void);
 void _ZN9CUtilGame22calcUnitWingSupportPosEP4UnitP8FieldPosS2_i(void);
 void _ZN9CUtilGame26getCurrentMatchStatePacketEv(void);
 void _ZN9CUtilGame22getUnitTacticsRoleMaskEP4Unit(void);
-void _ZN9CUtilGame22isEncountCheckDisabledEv(void);
+void _ZN9CUtilGame18isPeriodTransitionEv(void);
 void _ZN9CUtilGame22isTacticsBlockedByZoneEv(void);
 void _ZN9CUtilGame23canUnitInterceptPassNowEP4Unit(void);
 void _ZN9CUtilGame23countTeamUnitsAvailableEi(void);
@@ -2163,7 +2163,7 @@ extern "C" asm void _ZN9CUtilGame22tryActivateUserTacticsEii(void)
     mov r4, r0
     mov r6, r1
     mov r5, #0
-    bl _ZN9CUtilGame22isEncountCheckDisabledEv
+    bl _ZN9CUtilGame18isPeriodTransitionEv
     cmp r0, #0
     movne r0, r5
     ldmnefd sp!, {r4, r5, r6, pc}
@@ -3407,9 +3407,9 @@ BOOL CSceneScriptThread::scriptCondUserScoreCheck(SScriptEvent *event, s32 *resu
     event->next = this->evaluateArguments(event, argv);
     event->complete = 1;
     event->state++;
-    int val = gUtilGame->hasActiveShootOrEvent(GetUserTeamIdx(), 1);
+    BOOL userWon = gUtilGame->hasTeamWon(GetUserTeamIdx(), TRUE);
     if (result != NULL) {
-        *result = val;
+        *result = userWon;
     }
     return TRUE;
 }

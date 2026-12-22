@@ -220,7 +220,7 @@
 .public _ZN9CUtilGame20setFieldScrollBoundsEiiii
 .public _ZN9CUtilGame17setMatchEventModeEi
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
-.public _ZN9CUtilGame12isPkFinishedEv
+.public _ZN9CUtilGame14getMatchResultEv
 .public gBgMenuManager
 .public _ZN9CUtilGame20isMatchEventFlagASetEv
 .public _ZN9CUtilGame14setMatchActiveEi
@@ -270,8 +270,8 @@
 .public _Z20SetMatchCameraTargetii
 .public _ZN9CUtilGame18setPassTargetStateEillihh
 .public _ZN9CUtilGame23addAntiShootCmdUseCountEv
-.public _ZN9CUtilGame20updateMatchStateStepEv
-.public _ZN9CUtilGame21hasActiveShootOrEventEii
+.public _ZN9CUtilGame20tryFinishMatchPeriodEv
+.public _ZN9CUtilGame10hasTeamWonEii
 .public _ZN11AudioPlayer17requestStreamStopEi
 .public _ZN9CUtilGame14resetMatchSlotEv
 .public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
@@ -419,7 +419,7 @@
 .public _ZN15CBgAnimeManager6updateEh
 .public _ZN14CBgMenuManager6setPosE12EngineSelectiii
 .public gBgAnimeManager
-.public _ZN9CUtilGame24checkMatchEventTriggersAEv
+.public _ZN9CUtilGame17getNextMatchPhaseEj
 .public _ZN8Graphics17SetBGPalettePulseE12EngineSelectii
 .public _ZN9CUtilGame21findNearestUnitToBallEv
 .public _ZN14CBgMenuManager8hideTempE12EngineSelectit
