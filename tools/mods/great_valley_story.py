@@ -11,9 +11,6 @@ from actscript import ssd, text
 EVENTS = {6:32022000, 7:32031200, 9:32041600, 10:32052400, 11:32061700, 12:32061800, 15:32100800}
 PARTICIPANTS = {6:(2404,3001), 7:(3001,10), 9:(2338,2,3005,3002,3001,1,3,3006,10),
                 10:(1,30,3005), 11:(30,), 12:(2381,10,3004,3001), 15:(1,)}
-RECOVERY = 35030050
-CHAPTER_FOUR = 31040000
-RECRUIT_LEVEL = 8
 KINGDOM = 32091650
 DEFAULT = bytes.fromhex('f3400201110000000100000001000000')
 
@@ -133,56 +130,6 @@ def encode(tree):
     return result
 
 
-def recovery_offers(script, messages, names):
-    tree = text.tree_from_insts(ssd.parse(script, False))
-    full = tree[1]['block'][1]['block']
-    if 'block' in full[-2]:
-        assert [i.args for i in ssd.parse(script, False) if i.op == 0x403E] == [
-            [(1, unit), (1, RECRUIT_LEVEL)] for unit in UNITS[11:16]]
-        first = full[-2]['block'][1]['block'][2]['args'][0]['str']
-        messages = messages[:int(first[1:].split(',')[0])]
-        del full[-3:-1]
-    assert full[-1] == call(0x6010)
-    level = str(RECRUIT_LEVEL).translate(str.maketrans("0123456789", "０１２３４５６７８９"))
-    offers = []
-    for unit in UNITS[11:16]:
-        line = f'グレイトヴァリー　Ｌｖ{level}\\n{names[unit]}を　仲間にしますか？'
-        body = line.encode('cp932') + b'\0'
-        body += bytes(-len(body) % 4)
-        size = len(body) + 4
-        prompt = call(0x301D, {'str': f'@{len(messages)},{size}'})
-        prompt['wait'] = 0
-        messages += struct.pack('>I', size) + body
-        offers.extend([
-            call(0x6008, expr(0x7003, expr(0x4041, unit), 0)),
-            {'block': [
-                call(0x306B, 4), call(0x301C, 5, 1, 0, 0, 0, 0), prompt, call(0x3057),
-                call(0x6008, expr(0x4020)), {'block': [call(0x403E, unit, RECRUIT_LEVEL)]},
-            ]},
-        ])
-    full[-1:-1] = [call(0x6008, expr(0x7008, {'var':'G6'}, CHAPTER_FOUR)), {'block': offers}]
-    return encode(tree), messages
-
-
-def install_recruits():
-    archives = {}
-    for name in ('eve', 'evet'):
-        paths = [story.SCRIPTS / (name + ext) for ext in ('.pkb', '.pkh')]
-        archives[name] = dict(story.read_archive(*paths))
-    events, messages = archives.values()
-    names = {p['unitNo']: p['nickname'] for p in GameData().load_players()}
-    events[RECOVERY], messages[RECOVERY] = recovery_offers(events[RECOVERY], messages[RECOVERY], names)
-    with tempfile.TemporaryDirectory() as temp:
-        for name, records in archives.items():
-            paths = [Path(temp) / (name + ext) for ext in ('.pkb', '.pkh')]
-            story.pack(records.items(), *paths, compress=name == 'eve')
-            assert dict(story.read_archive(*paths)) == records
-            for path in paths:
-                dest = story.SCRIPTS / path.name
-                if dest.read_bytes() != path.read_bytes():
-                    dest.write_bytes(path.read_bytes())
-
-
 def update_scripts(source):
     rewards = {KINGDOM:[call(0x404B,i) for i in (959,979,502)]}
     for name in ('mch','eve'):
@@ -266,6 +213,8 @@ def game_data(rewards):
 
 
 if __name__=='__main__':
+    from great_valley_recruits import install_recruits
+
     if sys.argv[1] != '--recruits':
         game_data(update_scripts(Path(sys.argv[1])))
     install_recruits()
