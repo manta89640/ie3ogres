@@ -161,7 +161,7 @@ void _ZN9CUtilGame20isCommandEventActiveEv(void);
 void _ZN9CUtilGame20isMatchEventFlagASetEv(void);
 void _ZN9CUtilGame20resetPassTargetStateEv(void);
 void _ZN9CUtilGame20resetUnitThinkActionEP4Uniti(void);
-void _ZN9CUtilGame20setupSetPieceBallPosEP4Uniti(void);
+void _ZN9CUtilGame21doesBallPathCrossUnitEP4Unit(void);
 void _ZN9CUtilGame22countTeamUnitsAheadOfYEiilmi(void);
 void _ZN9CUtilGame21applyShootStunToUnitsEP4Uniti(void);
 void _ZN9CUtilGame21calcActionDestinationEP4UnitPK16SThinkActionDataP8FieldPos(void);
@@ -1665,7 +1665,7 @@ L__ZN9CUtilGame25assignTeamDefenseMarkingsEv__021516BC:
     bne L__ZN9CUtilGame25assignTeamDefenseMarkingsEv__02151764
     mov r0, r10
     mov r1, r8
-    bl _ZN9CUtilGame20setupSetPieceBallPosEP4Uniti
+    bl _ZN9CUtilGame21doesBallPathCrossUnitEP4Unit
     cmp r0, #0
     bne L__ZN9CUtilGame25assignTeamDefenseMarkingsEv__02151764
     mov r0, r10

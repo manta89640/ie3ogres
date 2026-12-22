@@ -115,6 +115,7 @@ struct BallState {
         inFlight = 0;
         spinAngleStep = 0;
     }
+    BOOL hasOwner(void) const { return ownerUnitIdx >= 0; }
     BOOL isStopped(void) const { return (stateFlags & 1) != 0; }
     BOOL isInSpecialState(void) const { return (stateFlags & 2) != 0; }
     BOOL isInFlight(void) const { return inFlight != 0; }

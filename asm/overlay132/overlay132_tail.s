@@ -5,8 +5,8 @@
 .public gMatchPhysicsConsts
 .public _ZN9CUtilGameD1Ev
 .public _ZN9CUtilGameD0Ev
-.public _ZN9CUtilGame20setupSetPieceBallPosEP4Uniti
-.public _ZN9CUtilGame22assignPassInterceptorsEP4UnitP9BallState
+.public _ZN9CUtilGame21doesBallPathCrossUnitEP4Unit
+.public _ZN9CUtilGame21assignPassInterceptorEii
 .public _ZN9CUtilGame25clearFinalWaypointIndicesEv
 .public _ZN9CUtilGame22invalidateOffsideLinesEv
 .public _ZN9CUtilGame22clearAllUnitFieldFlagsEv
@@ -69,7 +69,7 @@
 	.public _ZN9CUtilGame18getMatchEventParamEv
 	.public _ZN9CUtilGame18setEventReplayFlagEi
 	.public _ZN9CUtilGame18setMatchEventParamEi
-	.public _ZN9CUtilGame18triggerShootBattleEP4UnitS1_
+	.public _ZN9CUtilGame18doesSegmentHitUnitEPK12FieldSegmentP4Uniti
 	.public _ZN9CUtilGame19applyShootCurveSpinEP9BallStatel
 	.public _ZN9CUtilGame19notifyBallKickEventEi
 	.public _ZN9CUtilGame10recordGoalEi
@@ -128,7 +128,7 @@
 	.public _ZN9CUtilGame26calcDefenseFormationTargetEP4UnitP8FieldPosS2_Ph
 	.public _ZN9CUtilGame26findNearestChasingTeammateEP4Unit
 	.public _ZN9CUtilGame27resetFieldAndDefenseTargetsEv
-	.public _ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli
+	.public _ZN9CUtilGame18doesSegmentHitRectEPK12FieldSegmentPK9FieldRect
 	.public _ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii
 	.public _ZN9CUtilGame15onBallTrapLooseEP4Uniti
 	.public _ZN9CUtilGame16onBallOutOfBoundsEv

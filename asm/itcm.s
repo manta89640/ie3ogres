@@ -3181,7 +3181,7 @@ _01FFB1FC:
 	mov r1, r10
 	mov r2, r4
 	mov r3, r9
-	bl _ZN9CUtilGame18triggerShootBattleEP4UnitS1_
+	bl _ZN9CUtilGame18doesSegmentHitUnitEPK12FieldSegmentP4Uniti
 	cmp r0, #0
 	addne sp, sp, #0x10
 	movne r0, #1

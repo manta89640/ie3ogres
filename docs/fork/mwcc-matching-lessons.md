@@ -764,3 +764,10 @@ loads of the owner's field pointer while the other unit uses a cached pointer.
 Direct expressions share a load even with common subexpressions and propagation
 disabled. With loop rotation disabled, use a strict comparison with the exclusive
 edge limit to avoid a second comparison before the switch.
+
+### Interception candidates
+
+In `assignPassInterceptor`, declare the slot before the best distance and initialize
+it at the loop. With propagation and loop rotation disabled, this puts the slot
+in r6 and the best distance in r7. Saving the unit index before the distance
+also lets MWCC overlap the index load with the distance update.

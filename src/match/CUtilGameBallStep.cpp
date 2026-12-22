@@ -42,7 +42,7 @@ void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame17syncBallRenderPosEP9BallState(void);
 void _ZN9CUtilGame18getEventPacketDataEi(void);
 void _ZN9CUtilGame18onPassInterceptedEP4Unit(void);
-void _ZN9CUtilGame18triggerShootBattleEP4UnitS1_(void);
+void _ZN9CUtilGame18doesSegmentHitUnitEPK12FieldSegmentP4Uniti(void);
 void _ZN9CUtilGame19calcBallNextStepPosEP9BallStatePlS2_(void);
 void _ZN9CUtilGame18checkBallGoalCrossElllP8FieldPosi(void);
 void _ZN9CUtilGame18isAwayClearAllowedEv(void);
@@ -1034,7 +1034,7 @@ pickup_L37:
     mov r0, r4
     mov r2, r7
     mov r3, r10
-    bl _ZN9CUtilGame18triggerShootBattleEP4UnitS1_
+    bl _ZN9CUtilGame18doesSegmentHitUnitEPK12FieldSegmentP4Uniti
     cmp r0, #0
     beq pickup_L39
     add r3, sp, #0x14

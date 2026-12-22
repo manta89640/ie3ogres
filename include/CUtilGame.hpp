@@ -280,10 +280,12 @@ public:
     void release(void);
     BOOL hasThinkManager(void);
     int getUnitKickAccuracy(Unit *unit);
-    void resetBallAndUnitsForSetPiece(Unit *unit, int zoneIdx, BOOL flag);
-    void setBallHolderForSetPiece(Unit *unit, int zoneIdx, BOOL flag);
-    void setupSetPieceBallPos(Unit *unit, int zoneIdx);
-    void assignPassInterceptors(Unit *passer, BallState *ball);
+    BOOL intersectUnitPath(const FieldSegment *segment, Unit *unit, FieldPos *intersection, int *waypointIndex);
+    void setFieldSegmentByAngle(FieldSegment *segment, fx32 x, fx32 z, u16 angle, fx32 startDistance, fx32 endDistance);
+    BOOL doesBallPathCrossUnit(Unit *unit);
+    BOOL assignPassInterceptor(int teamIdx, int excludedUnitIdx);
+    BOOL doesSegmentHitUnit(const FieldSegment *segment, Unit *unit, int reachMode);
+    BOOL doesSegmentHitRect(const FieldSegment *segment, const FieldRect *rect);
     void resetUnitAfterEncount(Unit *unit);
     void clearFinalWaypointIndices(void);
     void clearAllUnitFieldFlags(void);
@@ -813,7 +815,7 @@ public:
     BOOL isZoneFreeKickOrGoalKick(int zoneIdx);
     void setupSetPieceUnits(int zoneIdx);
     BOOL isYCoordAheadOnSide(fx32 yA, fx32 yB, int sideIdx);
-    BOOL checkUnitCollision(Unit *a, Unit *b, fx32 *outDist);
+    BOOL checkUnitCollision(Unit *first, Unit *second, fx32 *outDistance);
     void setUnitActionState(Unit *unit, int duration, int arg3, int arg4, int arg5);
     void stepUnitAlongPath(Unit *unit, FieldPos *outPos, int *outDir, int *outWaypointIdx);
     BOOL isBallChaseAction(const SThinkActionData *actionData);

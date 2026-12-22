@@ -84,7 +84,10 @@ struct SVec2Fx32 {
 };
 
 typedef struct SUnitFieldPresence {
-    VecFx32 pos;
+    union {
+        VecFx32 pos;
+        SVec2Fx32 fieldPos;
+    };
     fx32 animFrame;
     u16 animNo;
     u16 stateTimer;
@@ -111,7 +114,10 @@ typedef struct SUnitThinkState {
     s16 stunTimer;
     u16 moveTimer;
     s16 freezeTimer;
-    u16 actionParamA;
+    union {
+        u16 actionParamA;
+        u16 interceptFrames;
+    };
     u16 actionParamB;
     u8 thinkSlot;
     u8 stridePhase;

@@ -257,6 +257,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
   pointer loads with common subexpressions and propagation disabled. Turning off loop
   rotation keeps the edge test at the start of the loop.
 
+- In assignPassInterceptor, declaring the slot before the best distance but initializing it
+  in the loop keeps the slot in r6. Store the winning unit index before its distance.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

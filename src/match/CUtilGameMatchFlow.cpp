@@ -26,7 +26,7 @@ void _ZN9CUtilGame14setFieldScrollEii(void);
 void _ZN9CUtilGame15stopAndFaceBallEP4Unit(void);
 void _ZN9CUtilGame17leadPassTargetPosEP4UnitP8FieldPosS3_ll(void);
 void _ZN9CUtilGame17onLooseBallCaughtEP4Unit(void);
-void _ZN9CUtilGame18triggerShootBattleEP4UnitS1_(void);
+void _ZN9CUtilGame18doesSegmentHitUnitEPK12FieldSegmentP4Uniti(void);
 void _ZN9CUtilGame19applyShootCurveSpinEP9BallStatel(void);
 void _ZN9CUtilGame19notifyBallKickEventEi(void);
 void _ZN9CUtilGame19onMatchClockStartedEv(void);
@@ -71,7 +71,6 @@ void _ZN9CUtilGame25updateShootChainExecutionEv(void);
 void _ZN9CUtilGame26calcDefenseFormationTargetEP4UnitP8FieldPosS2_Ph(void);
 void _ZN9CUtilGame26findNearestChasingTeammateEP4Unit(void);
 void _ZN9CUtilGame26getTeamFormationPowerBonusEi(void);
-void _ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli(void);
 extern u8 gMatchFrameTimer[];
 void _Z10IsSameTeamii(void);
 void _Z14GetPenaltyAreai(void);
@@ -91,7 +90,6 @@ void _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18InvalidateFieldPosPv(void);
 void _Z18IsAngleWithinRangettt(void);
-void _Z18IsCoordInFieldRectllPK9FieldRect(void);
 void _Z18IsPointInFieldRectPK9FieldRectll(void);
 void _Z18IsPosInFieldBoundsll(void);
 void _Z19CalcAngleBetweenPosPKvS0_(void);
@@ -181,7 +179,6 @@ void _ZN9CUtilGame16stopUnitMovementEP4Unit(void);
 void _ZN9CUtilGame16updateFieldUnitsEii(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17canUnitUseCommandEP4UnitS1_iiiiPii(void);
-void _ZN9CUtilGame17isMatchHudVisibleEv(void);
 void _ZN9CUtilGame17isTeamFeverActiveEi(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame17setMatchEventModeEi(void);
@@ -239,7 +236,7 @@ void _ZN9CUtilGame17getMatchPlayStateEv(void);
 void _ZN9CUtilGame21markOpponentBallTouchEP4UnitS1_P9BallState(void);
 void _ZN9CUtilGame21rebuildThinkUnitTableEv(void);
 void _ZN9CUtilGame22applyShootCommandBonusEP4UnitPK12SCommandInfo(void);
-void _ZN9CUtilGame22assignPassInterceptorsEP4UnitP9BallState(void);
+void _ZN9CUtilGame21assignPassInterceptorEii(void);
 void _ZN9CUtilGame22clearAllUnitFieldFlagsEv(void);
 void _ZN9CUtilGame22countTeamUnitsInRadiusEllliP4Unitm(void);
 void _ZN9CUtilGame22getSignedForwardOffsetEil(void);
@@ -5960,7 +5957,7 @@ L__ZN9CUtilGame21checkAntiShootBlockEP4UnitP9BallState__0214DDC4:
     str r7, [sp, #0xc]
     str r8, [sp, #0x10]
     str r11, [sp, #0x14]
-    bl _ZN9CUtilGame18triggerShootBattleEP4UnitS1_
+    bl _ZN9CUtilGame18doesSegmentHitUnitEPK12FieldSegmentP4Uniti
     cmp r0, #0
     addeq sp, sp, #0x18
     moveq r0, #9
@@ -6129,7 +6126,7 @@ L__ZN9CUtilGame22evaluateBallTrapResultEP4Uniti__0214E030:
     str lr, [sp, #4]
     str r8, [sp, #8]
     str r9, [sp, #0xc]
-    bl _ZN9CUtilGame18triggerShootBattleEP4UnitS1_
+    bl _ZN9CUtilGame18doesSegmentHitUnitEPK12FieldSegmentP4Uniti
     cmp r0, #0
     addeq sp, sp, #0x10
     moveq r0, r4
@@ -6272,7 +6269,7 @@ L__ZN9CUtilGame21resolveAntiShootChainEP4UnitP9BallState__0214E230:
     ldr r3, [sp, #4]
     mov r0, r10
     mov r2, r9
-    bl _ZN9CUtilGame18triggerShootBattleEP4UnitS1_
+    bl _ZN9CUtilGame18doesSegmentHitUnitEPK12FieldSegmentP4Uniti
     cmp r0, #0
     bne L__ZN9CUtilGame21resolveAntiShootChainEP4UnitP9BallState__0214E37C
     ldr r0, =gBall
@@ -6286,7 +6283,7 @@ L__ZN9CUtilGame21resolveAntiShootChainEP4UnitP9BallState__0214E230:
     mov r0, r10
     mov r2, r9
     mov r3, #3
-    bl _ZN9CUtilGame18triggerShootBattleEP4UnitS1_
+    bl _ZN9CUtilGame18doesSegmentHitUnitEPK12FieldSegmentP4Uniti
     cmp r0, #0
     beq L__ZN9CUtilGame21resolveAntiShootChainEP4UnitP9BallState__0214E370
     mov r0, r9
@@ -7015,202 +7012,63 @@ BOOL CUtilGame::isCoordInGoalArea(fx32 x, fx32 y, int sideIdx)
     return TRUE;
 }
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli(void)
+BOOL CUtilGame::doesSegmentHitRect(const FieldSegment *segment, const FieldRect *rect)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x10
-    mov r7, r1
-    mov r6, r2
-    ldr r2, [r6]
-    ldr r0, [r7]
-    cmp r0, r2
-    bge L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214ED64
-    ldr r1, [r7, #8]
-    cmp r1, r2
-    blt L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDA8
-L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214ED64:
-    ldr r2, [r6, #8]
-    cmp r0, r2
-    ble L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214ED7C
-    ldr r1, [r7, #8]
-    cmp r1, r2
-    bgt L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDA8
-L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214ED7C:
-    ldr r3, [r6, #4]
-    ldr r1, [r7, #4]
-    cmp r1, r3
-    ldrlt r2, [r7, #0xc]
-    cmplt r2, r3
-    blt L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDA8
-    ldr r3, [r6, #0xc]
-    cmp r1, r3
-    ldrgt r2, [r7, #0xc]
-    cmpgt r2, r3
-    ble L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDB4
-L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDA8:
-    add sp, sp, #0x10
-    mov r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDB4:
-    mov r2, r6
-    bl _Z18IsCoordInFieldRectllPK9FieldRect
-    cmp r0, #0
-    bne L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDDC
-    ldr r0, [r7, #8]
-    ldr r1, [r7, #0xc]
-    mov r2, r6
-    bl _Z18IsCoordInFieldRectllPK9FieldRect
-    cmp r0, #0
-    beq L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDE8
-L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDDC:
-    add sp, sp, #0x10
-    mov r0, #1
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-L__ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli__0214EDE8:
-    add r5, sp, #0
-    ldr r12, [r6, #8]
-    ldmia r6, {r3, lr}
-    mov r4, #0
-    mov r0, r7
-    mov r1, r5
-    mov r2, r4
-    str r3, [sp]
-    str lr, [sp, #4]
-    str r12, [sp, #8]
-    str lr, [sp, #0xc]
-    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
-    cmp r0, #0
-    addne sp, sp, #0x10
-    movne r0, #1
-    ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-    ldr lr, [r6, #0xc]
-    ldr r12, [r6, #8]
-    ldr r3, [r6]
-    mov r0, r7
-    mov r1, r5
-    mov r2, r4
-    str r3, [sp]
-    str lr, [sp, #4]
-    str r12, [sp, #8]
-    str lr, [sp, #0xc]
-    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
-    cmp r0, #0
-    addne sp, sp, #0x10
-    movne r0, #1
-    ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-    ldr r12, [r6]
-    ldr lr, [r6, #0xc]
-    ldr r3, [r6, #4]
-    mov r0, r7
-    mov r1, r5
-    mov r2, r4
-    str r12, [sp]
-    str r3, [sp, #4]
-    str r12, [sp, #8]
-    str lr, [sp, #0xc]
-    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
-    cmp r0, #0
-    addne sp, sp, #0x10
-    movne r0, #1
-    ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-    mov r0, r7
-    ldmib r6, {r3, r12, lr}
-    mov r1, r5
-    mov r2, r4
-    str r12, [sp]
-    str r3, [sp, #4]
-    str r12, [sp, #8]
-    str lr, [sp, #0xc]
-    bl _Z22IntersectFieldSegmentsPK12FieldSegmentS1_P8FieldPos
-    add sp, sp, #0x10
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
+    if ((segment->start.x < rect->minX && segment->end.x < rect->minX) ||
+        (segment->start.x > rect->maxX && segment->end.x > rect->maxX) ||
+        (segment->start.z < rect->minZ && segment->end.z < rect->minZ) ||
+        (segment->start.z > rect->maxZ && segment->end.z > rect->maxZ)) {
+        return FALSE;
+    }
+    if (IsCoordInFieldRect(segment->start.x, segment->start.z, rect) ||
+        IsCoordInFieldRect(segment->end.x, segment->end.z, rect)) {
+        return TRUE;
+    }
+    FieldSegment edge;
+    edge.set(rect->minX, rect->minZ, rect->maxX, rect->minZ);
+    if (IntersectFieldSegments(segment, &edge, NULL)) {
+        return TRUE;
+    }
+    edge.set(rect->minX, rect->maxZ, rect->maxX, rect->maxZ);
+    if (IntersectFieldSegments(segment, &edge, NULL)) {
+        return TRUE;
+    }
+    edge.set(rect->minX, rect->minZ, rect->minX, rect->maxZ);
+    if (IntersectFieldSegments(segment, &edge, NULL)) {
+        return TRUE;
+    }
+    edge.set(rect->maxX, rect->minZ, rect->maxX, rect->maxZ);
+    return IntersectFieldSegments(segment, &edge, NULL);
 }
-#endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame18triggerShootBattleEP4UnitS1_(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame18triggerShootBattleEP4UnitS1_(void)
+BOOL CUtilGame::doesSegmentHitUnit(const FieldSegment *segment, Unit *unit, int reachMode)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    sub sp, sp, #0x10
-    mov r6, r2
-    mov r7, r1
-    mov r4, #0x8000
-    mov r1, r6
-    mov r8, r0
-    mov r9, r3
-    mov r5, r4
-    bl _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
-    cmp r0, #0
-    addne r4, r4, #0x4000
-    movne r5, r4
-    cmp r9, #2
-    moveq r4, #0x40000
-    beq L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EFA0
-    cmp r9, #1
-    moveq r4, #0x10000
-    beq L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EFA0
-    cmp r9, #3
-    moveq r4, #0x20000
-    moveq r5, #0x1000
-    beq L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EFA0
-    ldr r0, =gUtilGame
-    ldr r0, [r0]
-    bl _ZN9CUtilGame17isMatchHudVisibleEv
-    cmp r0, #0
-    bne L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EFA0
-    mov r0, r8
-    mov r1, r6
-    bl _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
-    cmp r0, #0
-    beq L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EFA0
-    ldr r9, =gBall
-    ldr r0, [r9, #0x48]
-    cmn r0, #1
-    bgt L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EFA0
-    ldrb r1, [r9, #0x58]
-    mov r0, r8
-    bl _ZN9CUtilGame22isBallBounceableGroundEi
-    cmp r0, #0
-    beq L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EF9C
-    ldrb r1, [r9, #0x58]
-    mov r0, r8
-    bl _ZN9CUtilGame22isBallBounceableGroundEi
-    cmp r0, #0
-    beq L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EFA0
-    mov r0, r8
-    mov r1, r9
-    bl _ZN9CUtilGame16hasBallTargetPosEP9BallState
-    cmp r0, #0
-    bne L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EFA0
-L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EF9C:
-    mov r4, #0x18000
-L__ZN9CUtilGame18triggerShootBattleEP4UnitS1___0214EFA0:
-    ldr r3, [r6, #0x84]
-    add r2, sp, #0
-    ldr r1, [r3]
-    mov r0, r8
-    sub r1, r1, r4
-    str r1, [sp]
-    ldr r6, [r3, #4]
-    mov r1, r7
-    sub r6, r6, r5
-    str r6, [sp, #4]
-    ldr r6, [r3]
-    add r4, r4, r6
-    str r4, [sp, #8]
-    ldr r3, [r3, #4]
-    add r3, r5, r3
-    str r3, [sp, #0xc]
-    bl _ZN9CUtilGame28isSegmentIntersectingGoalBoxElllli
-    add sp, sp, #0x10
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+    fx32 halfWidth = FX32_CONST(8);
+    fx32 halfDepth = halfWidth;
+    if (isEffectiveGoalkeeper(unit)) {
+        halfWidth += FX32_CONST(4);
+        halfDepth = halfWidth;
+    }
+    if (reachMode == 2) {
+        halfWidth = FX32_CONST(64);
+    } else if (reachMode == 1) {
+        halfWidth = FX32_CONST(16);
+    } else if (reachMode == 3) {
+        halfWidth = FX32_CONST(32);
+        halfDepth = FX32_CONST(1);
+    } else if (!gUtilGame->isMatchHudVisible() && isEffectiveGoalkeeper(unit) &&
+               gBall.ownerUnitIdx <= -1 && (!isBallBounceableGround(gBall.groundFlag) ||
+               (isBallBounceableGround(gBall.groundFlag) && !hasBallTargetPos(&gBall)))) {
+        halfWidth = FX32_CONST(24);
+    }
+    SUnitFieldPresence *presence = unit->fieldPresence;
+    FieldRect bounds;
+    bounds.minX = presence->pos.x - halfWidth;
+    bounds.minZ = presence->pos.y - halfDepth;
+    bounds.maxX = halfWidth + presence->pos.x;
+    bounds.maxZ = halfDepth + presence->pos.y;
+    return doesSegmentHitRect(segment, &bounds);
 }
-#endif
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame22canUnitJoinShootBattleEP4UnitS1_(void) {}
@@ -8362,7 +8220,7 @@ extern "C" asm void _ZN9CUtilGame22findNearestSupportUnitEP4Unit(void)
     ldrsh r2, [r4, #0x94]
     mov r0, r10
     mov r1, r9
-    bl _ZN9CUtilGame22assignPassInterceptorsEP4UnitP9BallState
+    bl _ZN9CUtilGame21assignPassInterceptorEii
     cmp r0, #0
     addne sp, sp, #0x24
     ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
