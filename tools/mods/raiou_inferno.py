@@ -75,22 +75,23 @@ T_LION_DASH = T_PASS
 T_CUT1 = 29 / VFX_KF
 T_CUT2 = 47 / VFX_KF
 T_LAUNCH = 55 / VFX_KF
-T_LEAP = 123 / KF
-T_LION_LEAP = 67 / VFX_KF
-T_SKY_CHASE = 74 / VFX_KF
-T_APEX = 86 / VFX_KF
-T_ROAR = 91 / VFX_KF
-T_LUNGE = 95 / VFX_KF
-T_WHIP = 99 / VFX_KF
+LEAP_FRAME = k(T_LAUNCH) + 21
+T_LEAP = LEAP_FRAME / KF
+T_LION_LEAP = (LEAP_FRAME + 11) / KF
+T_SKY_CHASE = (LEAP_FRAME + 25) / KF
+T_APEX = (LEAP_FRAME + 49) / KF
+T_ROAR = (LEAP_FRAME + 59) / KF
+T_LUNGE = (LEAP_FRAME + 67) / KF
+T_WHIP = (LEAP_FRAME + 75) / KF
 T_COIL = T_WHIP - 6 / KF
 T_AIR_KICK = T_WHIP - 1 / VFX_KF
 T_DRIVE = T_WHIP + 3 / KF
-T_IMPACT = 102 / VFX_KF
-T_HITSTOP = 105 / VFX_KF
-T_BURST = 106 / VFX_KF
-T_CUT5 = 112 / VFX_KF
-T_CUT6 = 133 / VFX_KF
-T_END = 149 / VFX_KF
+T_IMPACT = (LEAP_FRAME + 81) / KF
+T_HITSTOP = (LEAP_FRAME + 87) / KF
+T_BURST = (LEAP_FRAME + 89) / KF
+T_CUT5 = (LEAP_FRAME + 101) / KF
+T_CUT6 = (LEAP_FRAME + 143) / KF
+T_END = (LEAP_FRAME + 175) / KF
 
 CUT_TIMES = [
     ("00", 0.00,   T_CUT1),
@@ -214,24 +215,31 @@ def build_ball_track(samples):
 # ---------------------------------------------------------------- Twin Golden Electric Lions
 
 STRIDES = 7
-STRIDE_HZ = STRIDES / (T_LION_LEAP - T_LION_DASH)
+RUN_DURATION = 106 / KF
+STRIDE_HZ = STRIDES / RUN_DURATION
 STRIDE_OFFSET = -.10
 OUTSIDE_LANE = 45
 CHASE_LANE = 13
 RUN_START = PARTNER_Z - 33
 RUN_END = CASTER_Z0 - 9
-RUN_SPEED = (RUN_END - RUN_START) / (T_LION_LEAP - T_LION_DASH)
+RUN_SPEED = (RUN_END - RUN_START) / RUN_DURATION
 
 
-def run_position(t, side):
-    z = RUN_START + RUN_SPEED * (t - T_LION_DASH)
+def run_elapsed(t):
+    # Stretch the chase between cuts so the final approach stays locked to takeoff.
+    delay = T_LION_LEAP - T_LION_DASH - RUN_DURATION
+    return t - T_LION_DASH - delay * smooth(span(t, T_CUT1, T_LAUNCH))
+
+
+def run_position(elapsed, side):
+    z = RUN_START + RUN_SPEED * elapsed
     turn = smooth(span(z, PARTNER_Z + 66, PARTNER_Z + 159))
     return side * lerp(OUTSIDE_LANE, CHASE_LANE, turn), z
 
 
-def heading(t, side):
-    before, _ = run_position(t - .025, side)
-    after, _ = run_position(t + .025, side)
+def heading(elapsed, side):
+    before, _ = run_position(elapsed - .025, side)
+    after, _ = run_position(elapsed + .025, side)
     return math.degrees(math.atan2(after - before, .05 * RUN_SPEED))
 
 
@@ -244,10 +252,11 @@ def _lion_kin(t, side):
         return {"visible": False, "pos": [0, 0, -72], "scale": 0.0}
 
     if t <= T_LION_LEAP:
-        x, z = run_position(t, side)
-        phase = ((t - T_LION_DASH) * STRIDE_HZ + STRIDE_OFFSET + side * .025) % 1
+        elapsed = run_elapsed(t)
+        x, z = run_position(elapsed, side)
+        phase = (elapsed * STRIDE_HZ + STRIDE_OFFSET + side * .025) % 1
         angle = math.tau * (phase - .34)
-        yaw = heading(t, side)
+        yaw = heading(elapsed, side)
         settle = smooth(span(t, T_LION_LEAP - .13, T_LION_LEAP))
         size = lerp(.86, 1, smooth(span(t, T_LION_DASH, T_CUT1)))
         y = lerp(13.6 - 1.35 * math.cos(2 * angle) - 1.75 * math.cos(angle - .74), 10.8, settle)
@@ -374,7 +383,8 @@ def _lion_parts_at(t, side):
             phase = (kin["gphase"] - land) % 1
             stance = min(release - land, .16)
             swing = span(phase, stance, 1)
-            plant = t + (stance / 2 - phase) / STRIDE_HZ
+            elapsed = run_elapsed(t)
+            plant = elapsed + (stance / 2 - phase) / STRIDE_HZ
             def footprint(time):
                 x, z = run_position(time, side)
                 step = [sign * (4 if front else 5.4) * s, 0, (8 if front else -9) * s]
@@ -382,7 +392,7 @@ def _lion_parts_at(t, side):
             goal = lerp3(footprint(plant), footprint(plant + 1 / STRIDE_HZ), smooth(swing))
             goal[1] += 7.3 * s * math.sin(math.pi * swing)**2
             goal[2] -= 1.7 * s * math.sin(math.tau * swing) * math.sin(math.pi * swing)
-            goal = lerp3(footprint(t), goal, kin["gw"])
+            goal = lerp3(footprint(elapsed), goal, kin["gw"])
             curl = 41 * pulse(swing, .41, .33, .38) * kin["gw"]
             raion_mod.place_paw(code, origin, s, goal, curl, parts)
             continue
@@ -465,11 +475,11 @@ def _animate_secondary(joints, body_nodes, wind_boost_fn):
         fl2 = (7.5 + 0.10 * billow) * math.sin(t * 20.0 - 1.1)
         m1 = max(4.0, min(68.0, billow + fl1))
         m2 = max(-10.0, min(46.0, 0.40 * billow + fl2))
-        hair = max(0.0, min(40.0, 0.42 * billow + 0.4 * fl1))
+        hair = round(max(0, min(40, .42 * billow + .4 * fl1)))
         if "mant1" in joints:
-            joints["mant1"]["r"][f] = author.mul3(author.euler([0.0, 3.0 * math.sin(t * 10.0), m1]), bind["mant1"])
+            joints["mant1"]["r"][f] = author.mul3(author.euler([0, round(3 * math.sin(t * 10)), round(m1)]), bind["mant1"])
         if "mant2" in joints:
-            joints["mant2"]["r"][f] = author.mul3(author.euler([0.0, 2.0 * math.sin(t * 10.0), m2]), bind["mant2"])
+            joints["mant2"]["r"][f] = author.mul3(author.euler([0, round(2 * math.sin(t * 10)), round(m2)]), bind["mant2"])
         if "hair_buck" in joints:
             joints["hair_buck"]["r"][f] = author.mul3(author.euler([0.0, 0.0, hair]), bind["hair_buck"])
         for side, sign in (("hailL", 1.0), ("hairR", -1.0)):
@@ -495,13 +505,15 @@ def caster_root_pos(t):
 INSTEP = [0, -.65, 1.55]
 CASTER_KEYS = [
     (T_CUT2, {"waist": [16, -12, -4], "chest": [11, 4, -6], **_arms((44, 21, 62), (31, -25, 44))}),
-    (T_LAUNCH - .27, {"waist": [38, -45, -14], "chest": [24, 12, 5], **_arms((3, 59, 59), (-17, -68, 27))}),
-    (T_LAUNCH - .13, {"waist": [33, -41, -17], "chest": [28, 9, 8], **_arms((-14, 66, 56), (-27, -76, 13))}),
-    (T_LAUNCH - .06, {"waist": [7, -10, -15], "chest": [21, -11, 8], **_arms((-19, 41, 72), (1, -62, 42))}),
+    (T_LAUNCH - .27, {"waist": [42, -48, -14], "chest": [26, 14, 5], **_arms((3, 59, 59), (-17, -68, 27))}),
+    (T_LAUNCH - .13, {"waist": [43, -47, -17], "chest": [30, 11, 8], **_arms((-14, 66, 56), (-32, -80, 13))}),
+    (T_LAUNCH - .06, {"waist": [14, -16, -15], "chest": [26, -9, 8], **_arms((-19, 41, 72), (1, -62, 42))}),
     (T_LAUNCH, {"waist": [-21, 18, -9], "chest": [2, -28, 8], **_arms((9, -7, 54), (32, -13, 78))}),
     (T_LAUNCH + .10, {"waist": [-48, 39, -5], "chest": [-24, -16, 4], **_arms((17, -72, 21), (3, 66, 51))}),
-    (T_LAUNCH + .17, {"waist": [-41, 49, -8], "chest": [-25, -11, 2], **_arms((7, -79, 18), (-9, 67, 38))}),
-    (T_LAUNCH + .23, {"waist": [2, 27, -9], "chest": [-8, -9, 4], **_arms((14, -63, 25), (26, 32, 58))}),
+    (T_LAUNCH + .20, {"waist": [-44, 49, -8], "chest": [-25, -11, 2], **_arms((7, -79, 18), (-9, 67, 38))}),
+    (T_LAUNCH + .30, {"waist": [-9, 31, -9], "chest": [-12, -9, 4], **_arms((14, -63, 25), (26, 32, 58))}),
+    (T_LAUNCH + .43, {"waist": [29, 13, -6], "chest": [9, -11, 3], **_arms((26, -39, 37), (42, -12, 73))}),
+    (T_LEAP - .20, {"waist": [35, 10, -5], "chest": [13, -9, 2], **_arms((23, -46, 32), (37, -24, 69))}),
     (T_LEAP - .10, {"waist": [47, 5, -4], "chest": [20, -8, 0], **_arms((12, -66, 23), (22, -49, 51))}),
     (T_LEAP - .07, {"waist": [38, 1, 1], "chest": [29, -5, 1], **_arms((4, -82, 19), (11, -75, 28))}),
     (T_LEAP, {"waist": [1, -4, 3], "chest": [17, 7, -4], **_arms((51, 8, 87), (45, -24, 63))}),
@@ -569,16 +581,18 @@ def caster_pose(body_nodes):
 
     contact_frame = k(T_LAUNCH)
     weight = kit.pose_track([
-        (k(T_CUT2), [0, -1.4, -.7]), (contact_frame - 7, [2.2, -4.3, -1.25]),
-        (contact_frame - 4, [2.1, -4.4, -.9]), (contact_frame - 2, [1.2, -3.8, -1.5]),
-        (contact_frame, [.45, -1.8, -.95]), (contact_frame + 3, [1.1, -1.3, -.4]),
-        (contact_frame + 5, [1.4, -1.7, .7]), (k(T_LEAP) - 3, [.4, -5.2, -.7]),
-        (k(T_LEAP) - 2, [.2, -4.8, -.8]), (k(T_LEAP), [0, -.8, 0]),
+        (k(T_CUT2), [0, -1.4, -.7]), (contact_frame - 7, [2.4, -4.9, -1.5]),
+        (contact_frame - 4, [2.3, -5.4, -1.25]), (contact_frame - 2, [1.35, -4.6, -1.5]),
+        (contact_frame, [.45, -1.8, -.95]), (contact_frame + 3, [1.1, -1, -.4]),
+        (contact_frame + 6, [1.4, -1.45, .7]), (contact_frame + 9, [1.55, -2, .3]),
+        (contact_frame + 13, [.85, -3.9, -.4]), (LEAP_FRAME - 6, [.63, -4.1, -.5]),
+        (LEAP_FRAME - 3, [.4, -5.2, -.7]), (LEAP_FRAME - 2, [.2, -4.8, -.8]),
+        (LEAP_FRAME, [0, -.8, 0]),
     ], FRAMES)
     launch_foot = kit.pose_track([
         (k(T_CUT2), [-hip_x - s, 0, -s, 0]),
-        (contact_frame - 7, [-1.8 * s, 9.2 * s, -8.3 * s, 99]),
-        (contact_frame - 4, [-2.2 * s, 6.85 * s, -7.7 * s, 84]),
+        (contact_frame - 7, [-1.8 * s, 10.25 * s, -8.5 * s, 104]),
+        (contact_frame - 4, [-2.2 * s, 7.9 * s, -8.1 * s, 89]),
         (contact_frame - 3, [-1.85 * s, 4.05 * s, -6.4 * s, 70]),
         (contact_frame - 2, [-1.8 * s, 1.22 * s, -3.4 * s, 36]),
         (contact_frame - 1, [-2.9, .03, .9, 4]),
@@ -586,10 +600,12 @@ def caster_pose(body_nodes):
         (contact_frame + 1, [-4 * s, 6.1 * s, 8.55 * s, -34]),
         (contact_frame + 2, [-3.9 * s, 10.4 * s, 10.5 * s, -56]),
         (contact_frame + 4, [-3.4 * s, 16.7 * s, 7.6 * s, -73]),
-        (contact_frame + 5, [-3.1 * s, 16.4 * s, 8.1 * s, -67]),
-        (contact_frame + 7, [-2.65 * s, 9.4 * s, 8.5 * s, -25]),
-        (k(T_LEAP) - 3, [-hip_x - s, 0, -s, 0]),
-        (k(T_LEAP), [-hip_x - s, .5 * s, -1.8 * s, 18]),
+        (contact_frame + 6, [-3.1 * s, 16.6 * s, 8 * s, -69]),
+        (contact_frame + 9, [-2.65 * s, 9.4 * s, 8.5 * s, -25]),
+        (contact_frame + 12, [-hip_x - s, .8 * s, .6 * s, 8]),
+        (contact_frame + 13, [-hip_x - s, 0, -s, 0]),
+        (LEAP_FRAME - 2, [-hip_x - s, 0, -s, 0]),
+        (LEAP_FRAME, [-hip_x - s, .5 * s, -1.8 * s, 18]),
     ], FRAMES)
     for f in range(FRAMES):
         t = f / KF
@@ -855,7 +871,7 @@ def camera_at(cut_nn, t):
         return add3(eye, shake(t * KF, T_PASS * KF, .85, decay=5, length=7)), target
     if cut_nn == "01":
         u = span(t, T_CUT1, T_CUT2)
-        _, z = run_position(t, 1)
+        _, z = run_position(run_elapsed(t), 1)
         dive = smooth(span(u, .18, .9))
         focus = lerp(z, ball_path(t)[2], lerp(.54, .53, u))
         eye = [lerp(-15, -120, smooth(u)), lerp(91, 9, dive), focus + lerp(108, 89, u)]
@@ -965,7 +981,11 @@ def _write_eff_pac(slot_num, model_name, parts_spec, textures, tracks, nframes=V
                    double_rate=(), samples=None):
     # Local coordinates keep the full animation rate while fitting DS fx16 tracks.
     for part in parts_spec:
-        part["polygons"] = [[(scale3(pos, 1 / EFFECT_SCALE), uv, rgb) for pos, uv, rgb in polygon]
+        # Keep both the scale and its reciprocal in fx16 without changing the rendered size.
+        factor = {"spark_l": 2, "spark_r": 2, "shock": 2, "cinders": 4}.get(part["name"], 1)
+        track = tracks[part["name"]]
+        track.s = [scale3(s, factor) for s in track.s]
+        part["polygons"] = [[(scale3(pos, 1 / (EFFECT_SCALE * factor)), uv, rgb) for pos, uv, rgb in polygon]
                             for polygon in part["polygons"]]
     nsbmd = effectmodel.build(model_name, parts_spec, textures)
     for tr in tracks.values():
@@ -1123,7 +1143,8 @@ def discharge_lion(tracks, f, t, side, tag, eye, bp):
     trail = lerp3(launch["paw_bl"][0], launch["paw_br"][0], .5)
     if t <= T_WHIP:
         burst = span(t, T_AIR_KICK, T_WHIP)
-        scale = [.33 + .12 * burst, .66 + .52 * burst, 1]
+        width = .33 + .12 * burst
+        scale = [width, .66 + .52 * burst, width]
         tracks[f"spark_{tag}"].show(f, trail, kit.billboard(trail, eye, spin=side * 14), scale, 31 - 12 * burst)
     if t < T_WHIP:
         return
@@ -1281,7 +1302,7 @@ def build_vfx_pac(ref_joints):
             lk = _lion_kin(t, side)
             if T_PASS - .38 <= t < T_PASS + .27:
                 charge = span(t, T_PASS - .38, T_PASS + .27)
-                x, z = run_position(max(t, T_PASS), side)
+                x, z = run_position(run_elapsed(max(t, T_PASS)), side)
                 center = [x, 11, z]
                 size = lerp(.24, 1.32, ease_out(charge, 2))
                 tracks[f"cage_{tag}"].show(f, center, author.axis(2, side * t * 715), size, 31)
@@ -1492,9 +1513,8 @@ CUES = [
 def paw_cues():
     front = min(land for code, (land, _) in raion_mod.FOOTFALLS.items() if code.startswith("f"))
     for stride in range(STRIDES):
-        touchdown = T_LION_DASH + (stride + front - STRIDE_OFFSET) / STRIDE_HZ
-        frame = math.ceil(touchdown * VFX_KF)
-        cue = frame / VFX_KF
+        touchdown = (stride + front - STRIDE_OFFSET) / STRIDE_HZ
+        cue = next(f / VFX_KF for f in range(VFX_FRAMES) if run_elapsed(f / VFX_KF) >= touchdown)
         if cue == T_LAUNCH:
             continue
         cut = next(nn for nn, start, end in CUT_TIMES if start <= cue < end)
