@@ -691,3 +691,13 @@ survives both null checks. Assigning the conjunction of the screen and tile
 tests to a local `BOOL` gives the initial zero, conditional one and final
 comparison. Calling the inline validity helper here made mwcc load the
 screen pointer again before passing it to the graphics routine.
+
+### Canvas checks that reload the screen pointer
+
+In CSubTitleScreenCollection::setupScreens, level 2 preserves the one-canvas
+loop. Disabling common subexpressions and propagation reproduces the pointer
+reload and the initial tile offset. The remaining difference is the order
+of the boolean moves. With `#pragma opt_rebuildlogicals off`, mwcc initializes
+a local `BOOL` to zero before testing the two pointers and conditionally
+sets it to one. Keep the screen pointer in a local inside the final branch
+so its load precedes the stack arguments to addStatic.

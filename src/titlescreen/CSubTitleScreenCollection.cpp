@@ -63,15 +63,17 @@ void CSubTitleScreenCollection::freeFiles(void)
     }
 }
 
-#ifdef NONMATCHING
+#pragma push
 #pragma optimization_level 2
 #pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_rebuildlogicals off
 void CSubTitleScreenCollection::setupScreens(void)
 {
-    int tileIdx;
+    int tileOffset = 0;
     void *pac = this->files[1].data;
     if (pac != NULL) {
-        Graphics::SetupScreen(PAC_PSC_GetScreenPtr(pac), PAC_PSC_GetScreenSize(pac), 0, 1);
+        Graphics::SetupScreen(PAC_PSC_GetScreenPtr(pac), PAC_PSC_GetScreenSize(pac), tileOffset, 1);
         Graphics::LoadTempPaletteFromPac(pac, ENGINE_SUB, 1);
     }
 
@@ -80,13 +82,14 @@ void CSubTitleScreenCollection::setupScreens(void)
         { -1, -1 },
     };
 
-    tileIdx = 0;
+    tileOffset = 0;
     for (SCollectionLayer *layer = layers; layer->fileIndex != -1; layer++) {
         int fileIndex = layer->fileIndex;
         int palette = layer->palette;
         pac = this->files[fileIndex].data;
         if (pac != NULL) {
-            tileIdx = Graphics::SetupScreen(PAC_PSC_GetScreenPtr(pac), PAC_PSC_GetScreenSize(pac), tileIdx + 1, palette);
+            tileOffset = Graphics::SetupScreen(
+                PAC_PSC_GetScreenPtr(pac), PAC_PSC_GetScreenSize(pac), tileOffset + 1, palette);
             Graphics::LoadTempPaletteFromPac(pac, ENGINE_SUB, palette);
         }
     }
@@ -97,162 +100,23 @@ void CSubTitleScreenCollection::setupScreens(void)
     u32 charOffset = 0x20;
     SCanvas *canvas = this->canvases;
     for (int i = 0; i < 1; i++, canvas++) {
-        if (IsCanvasReady(canvas)) {
-            tileIdx = Graphics::SetupScreen(canvas->screen, canvas->width * canvas->height * 2, tileIdx + 1, 0);
+        BOOL ready = canvas->screen != NULL && canvas->tile != NULL;
+        if (ready) {
+            tileOffset = Graphics::SetupScreen(canvas->screen, canvas->width * canvas->height * 2, tileOffset + 1, 0);
             canvas->offset = charOffset;
             charOffset += canvas->width * canvas->height * 0x20;
         }
     }
 
-    if (IsCanvasReady(&this->canvases[0])) {
-        gBgMenuManager.addStatic(ENGINE_SUB, 0, 0, 1, 1, 0, 15, 32, 8, 0, this->canvases[0].screen);
+    BOOL textReady = this->canvases[0].screen != NULL && this->canvases[0].tile != NULL;
+    if (textReady) {
+        u16 *screen = this->canvases[0].screen;
+        gBgMenuManager.addStatic(ENGINE_SUB, 0, 0, 1, 1, 0, 15, 32, 8, 0, screen);
     }
 
     Graphics::LoadBGPaletteSub();
 }
-#pragma opt_common_subs reset
-#pragma optimization_level reset
-#else
-extern "C" {
-void _ZN8Graphics11SetupScreenEPvmii(void);
-void _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti(void);
-void _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv(void);
-void _ZN8Graphics16LoadBGPaletteSubEv(void);
-}
-
-// Keep the fallback templates separate from the archive directory in .rodata.
-#pragma define_section screen_templates ".rodata" ".rodata"
-#pragma section screen_templates begin
-static SCollectionLayer sScreenLayers[] = {
-    { 2, 2 },
-    { -1, -1 },
-};
-#pragma section screen_templates end
-
-asm void CSubTitleScreenCollection::setupScreens(void)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x30
-    mov r10, r0
-    ldr r7, [r10, #0x48]
-    mov r5, #0
-    mov r11, #1
-    cmp r7, #0
-    mov r2, r5
-    beq _02124E34
-    ldr r0, [r7, #0xc]
-    ldr r1, [r7, #0x10]
-    mov r3, r11
-    add r0, r7, r0
-    bl _ZN8Graphics11SetupScreenEPvmii
-    mov r0, r7
-    mov r1, r11
-    mov r2, r11
-    bl _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti
-_02124E34:
-    ldr r0, =sScreenLayers
-    add r8, sp, #0x20
-    ldmia r0, {r0, r1, r2, r3}
-    stmia r8, {r0, r1, r2, r3}
-    mov r6, #0
-    mvn r4, #0
-    b _02124E98
-_02124E50:
-    mov r0, #0xc
-    ldmia r8, {r1, r9}
-    mla r0, r1, r0, r10
-    ldr r7, [r0, #0x3c]
-    cmp r7, #0
-    beq _02124E94
-    ldr r0, [r7, #0xc]
-    ldr r1, [r7, #0x10]
-    mov r3, r9
-    add r0, r7, r0
-    add r2, r6, #1
-    bl _ZN8Graphics11SetupScreenEPvmii
-    mov r6, r0
-    mov r0, r7
-    mov r1, r11
-    mov r2, r9
-    bl _ZN8Graphics22LoadTempPaletteFromPacEPv12EngineSelecti
-_02124E94:
-    add r8, r8, #8
-_02124E98:
-    ldr r0, [r8]
-    cmp r0, r4
-    bne _02124E50
-    ldr r7, =gSubScreen0
-    mov r8, #0
-    mov r4, #0x800
-    mov r0, r8
-    mov r1, r7
-    mov r2, r4
-    bl MIi_CpuClearFast
-    mov r0, r7
-    mov r1, r4
-    bl DC_FlushRange
-    add r7, r10, #0x10
-    mov r4, #0x20
-    b _02124F38
-_02124ED8:
-    ldr r0, [r7]
-    mov r1, r5
-    cmp r0, #0
-    ldrne r0, [r7, #4]
-    cmpne r0, #0
-    movne r1, r11
-    cmp r1, #0
-    beq _02124F30
-    ldrh r2, [r7, #0xc]
-    ldrh r1, [r7, #0xe]
-    ldr r0, [r7]
-    mov r3, r5
-    mul r1, r2, r1
-    mov r1, r1, lsl #1
-    add r2, r6, #1
-    bl _ZN8Graphics11SetupScreenEPvmii
-    str r4, [r7, #8]
-    ldrh r2, [r7, #0xc]
-    ldrh r1, [r7, #0xe]
-    mov r6, r0
-    mul r0, r2, r1
-    add r4, r4, r0, lsl #5
-_02124F30:
-    add r8, r8, #1
-    add r7, r7, #0x14
-_02124F38:
-    cmp r8, #1
-    blt _02124ED8
-    ldr r0, [r10, #0x10]
-    mov r1, #0
-    cmp r0, #0
-    ldrne r0, [r10, #0x14]
-    cmpne r0, #0
-    movne r1, #1
-    cmp r1, #0
-    beq _02124FA0
-    ldr r4, [r10, #0x10]
-    mov r1, #1
-    mov r2, #0
-    str r1, [sp]
-    stmib sp, {r1, r2}
-    mov r0, #0xf
-    str r0, [sp, #0xc]
-    mov r0, #0x20
-    str r0, [sp, #0x10]
-    mov r0, #8
-    str r0, [sp, #0x14]
-    str r2, [sp, #0x18]
-    ldr r0, =gBgMenuManager
-    mov r3, r2
-    str r4, [sp, #0x1c]
-    bl _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
-_02124FA0:
-    bl _ZN8Graphics16LoadBGPaletteSubEv
-    add sp, sp, #0x30
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
+#pragma pop
 
 void CSubTitleScreenCollection::uploadGraphics(void)
 {

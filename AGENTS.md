@@ -227,6 +227,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - For a canvas check that keeps its screen pointer across the null tests, assign the two
   tests joined by `&&` directly to a `BOOL` local and branch on that local. See CSubPlayScreenWc.
 
+- `#pragma opt_rebuildlogicals off` keeps the initial false value and conditional true move
+  for `BOOL ready = screen != NULL && tile != NULL` in CSubTitleScreenCollection::setupScreens.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip
