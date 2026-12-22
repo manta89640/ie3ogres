@@ -61,7 +61,7 @@ void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame17getMatchPlayStateEv(void);
 void _ZN9CUtilGame21resetBallPhysicsStateEP9BallState(void);
-void _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState(void);
+void _ZN9CUtilGame21stepBallFlightPhysicsEP9BallStatell(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
 void _ZN9CUtilGame22setTeamShootChainStateEii(void);
 void _ZN9CUtilGame22updateBallPhysicsFrameEP9BallStatellhh(void);
@@ -117,7 +117,7 @@ void CUtilGame::updateFreeBallFlight(void)
     gBall.setBallStopped(FALSE);
     fx32 nextX, nextY;
     calcBallNextStepPos(&gBall, &nextX, &nextY);
-    stepBallFlightPhysics(&gBall);
+    stepBallFlightPhysics(&gBall, nextX, nextY);
     updateBallPhysicsFrame(&gBall, nextX, nextY, 1, 0);
     syncBallRenderPos(&gBall);
     checkBallPhysicsBound(&gBall, nextX, nextY, (void *)gBall.flightHeight);
@@ -152,7 +152,7 @@ asm void CUtilGame::updateFreeBallFlight(void)
     ldr r3, [sp, #0x20]
     mov r0, r10
     mov r1, r4
-    bl _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState
+    bl _ZN9CUtilGame21stepBallFlightPhysicsEP9BallStatell
     ldr r1, [r10, #0x288]
     ldr r0, [r4, #0x30]
     cmp r0, r1
@@ -363,7 +363,7 @@ void CUtilGame::updateSimpleBallFlight(void)
     gBall.setBallStopped(FALSE);
     fx32 nextX, nextY;
     calcBallNextStepPos(&gBall, &nextX, &nextY);
-    stepBallFlightPhysics(&gBall);
+    stepBallFlightPhysics(&gBall, nextX, nextY);
     updateBallPhysicsFrame(&gBall, nextX, nextY, 1, 0);
     syncBallRenderPos(&gBall);
     checkBallPhysicsBound(&gBall, nextX, nextY, (void *)gBall.flightHeight);
@@ -396,7 +396,7 @@ asm void CUtilGame::updateSimpleBallFlight(void)
     ldr r3, [sp, #0x1c]
     mov r0, r10
     mov r1, r4
-    bl _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState
+    bl _ZN9CUtilGame21stepBallFlightPhysicsEP9BallStatell
     mov r2, r11
     mov r0, r10
     mov r1, #1

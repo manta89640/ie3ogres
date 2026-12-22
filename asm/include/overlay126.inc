@@ -89,7 +89,7 @@
 .public g3DFieldSprite
 .public _ZN9CUtilGame19calcBallFlightRangeEltlh
 .public _ZN6Random5RandAEm
-.public _ZN12CBallPhysics13getStepLengthEv
+.public _ZN12CBallPhysics13getStepLengthEP9BallState
 .public _Z17FieldRectContainsPK9FieldRectPK8FieldPos
 .public _Z19CalcAngleBetweenPosPKvS0_
 .public _Z18IsAngleWithinRangettt
@@ -390,7 +390,7 @@
 .public _ZN9CUtilGame19checkEncountTriggerEv
 .public _ZN9CUtilGame21resetBallPhysicsStateEP9BallState
 .public _ZN9CUtilGame19calcBallNextStepPosEP9BallStatePlS2_
-.public _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState
+.public _ZN9CUtilGame21stepBallFlightPhysicsEP9BallStatell
 .public _ZN9CUtilGame17syncBallRenderPosEP9BallState
 .public _ZN9CUtilGame22updateBallPhysicsFrameEP9BallStatellhh
 .public _ZN9CUtilGame21checkBallPhysicsBoundEP9BallStatellPv

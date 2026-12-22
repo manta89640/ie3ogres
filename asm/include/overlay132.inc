@@ -167,7 +167,7 @@
 .public _Z14GetUserTeamIdxv
 .public _Z16ScreenToFieldPosiiPlS_
 .public _ZN9CUtilGame21resetBallPhysicsStateEP9BallState
-.public _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState
+.public _ZN9CUtilGame21stepBallFlightPhysicsEP9BallStatell
 .public _ZN9CUtilGame22updateBallPhysicsFrameEP9BallStatellhh
 .public _ZN4Unit19getFieldActionParamEv
 .public MI_CpuFill8

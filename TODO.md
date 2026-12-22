@@ -61,7 +61,7 @@ there are many ways to contribute to this project:
 
 - `CUtilGame::findNearestUnitToBallPos`, `CUtilGame::updateDribblingBallPos` (`src/match/CUtilGameBallControl.cpp`, `overlay126`): 2 of 11 functions under `NONMATCHING` (9/11 matched 100% in pure C++).
 
-- `CUtilGame::onUnitReceiveBall`, `CUtilGame::checkEncountTrigger`, `CUtilGame::calcBallNextStepPos`, `CUtilGame::stepBallFlightPhysics`, `CUtilGame::handleBallWallCollision`, `CUtilGame::handleBallPostCollision` (`src/match/CUtilGameBallUpdate.cpp`, `overlay126`): 6 of 11 functions under `NONMATCHING` (5/11 matched 100% in pure C++ incl. 556B `handleBallGoalLineBounce`).
+- `CUtilGame::onUnitReceiveBall`, `CUtilGame::checkEncountTrigger`, `CUtilGame::calcBallNextStepPos`, `CUtilGame::handleBallWallCollision`, `CUtilGame::handleBallPostCollision` (`src/match/CUtilGameBallUpdate.cpp`, `overlay126`): 5 of 11 functions under `NONMATCHING` (6/11 matched 100% in pure C++ incl. 556B `handleBallGoalLineBounce`).
 
 - `CUtilGame::updateFreeBallFlight`, `CUtilGame::updateSimpleBallFlight`, `CUtilGame::checkLooseBallPickup` (`src/match/CUtilGameBallStep.cpp`, `overlay126`): 3 of 5 functions under `NONMATCHING` (`updateBallMain` and `checkBallOrEncountInteraction` matched 100% in pure C++).
 
@@ -86,7 +86,7 @@ there are many ways to contribute to this project:
 
 - `src/match/CUtilGameThinkActions.cpp` (`overlay132`): 71 of 80 functions under `NONMATCHING` (9/80 matched 100% in pure C++: loose ball runners, open play think, team strategy flag, command event state/sub-type/unit idx, tactics move dispatch & move path clamping).
 
-- `src/match/CUtilGameTacticsAndHelper.cpp` (`overlay132`): 44 of 85 functions under `NONMATCHING` (41/85 matched 100% in pure C++).
+- `src/match/CUtilGameTacticsAndHelper.cpp` (`overlay132`): 43 of 85 functions under `NONMATCHING` (42/85 matched 100% in pure C++).
 
 - `src/match/CUtilGameScriptEvents.cpp` (`overlay132`): 79 of 79 match script event condition/command handlers under `NONMATCHING`. Completes 100% of `overlay132_tail.s` `.text`.
 

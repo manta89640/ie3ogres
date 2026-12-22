@@ -53,7 +53,7 @@ void _ZN11CLogicThink17getTeamMatchStatsEi(void);
 void _ZN11CLogicThink17updateUnitStaminaEP4Unit(void);
 void _ZN11CLogicThink18getMatchRuleConfigEv(void);
 void _ZN11CLogicThink18getShootCommandIdxEP4Unit(void);
-void _ZN12CBallPhysics13getStepLengthEv(void);
+void _ZN12CBallPhysics13getStepLengthEP9BallState(void);
 void _ZN12CDistanceMap12refreshCacheEv(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getElementEv(void);
@@ -2933,7 +2933,7 @@ L__ZN9CUtilGame18setUnitDribblePathEP4UnitP8FieldPosii__0215289C:
     mov r5, r0
     ldr r0, [r8, #0x194]
     ldr r1, =gBall
-    bl _ZN12CBallPhysics13getStepLengthEv
+    bl _ZN12CBallPhysics13getStepLengthEP9BallState
     smull r0, r2, r5, r0
     adds r3, r0, #0x800
     ldr r0, [sp, #0x1c]

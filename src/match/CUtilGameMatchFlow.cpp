@@ -123,7 +123,7 @@ void _ZN11CLogicThink20getCurrentBattleInfoEv(void);
 void _ZN11CLogicThink22getCommandActionOffsetEi(void);
 void _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit(void);
 void _ZN11ShootRecord17isSpecialShoot502Ev(void);
-void _ZN12CBallPhysics13getStepLengthEv(void);
+void _ZN12CBallPhysics13getStepLengthEP9BallState(void);
 void _ZN12SCommandInfo15isNotFlag100BitEv(void);
 void _ZN12SCommandInfo15isNotFlag200BitEv(void);
 void _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit(void);
@@ -4463,7 +4463,7 @@ extern "C" asm void _ZN9CUtilGame22updateUnitActionMotionEP4Unit(void)
 L__ZN9CUtilGame22updateUnitActionMotionEP4Unit__0214C880:
     ldr r0, [r10, #0x194]
     mov r1, r9
-    bl _ZN12CBallPhysics13getStepLengthEv
+    bl _ZN12CBallPhysics13getStepLengthEP9BallState
     str r0, [sp, #4]
     ldrh r11, [r9, #0x52]
     mov r0, r10
@@ -4578,7 +4578,7 @@ L__ZN9CUtilGame22updateUnitActionMotionEP4Unit__0214C9A8:
     cmp r0, #2
     ldr r0, [r10, #0x194]
     moveq r5, r5, asr #1
-    bl _ZN12CBallPhysics13getStepLengthEv
+    bl _ZN12CBallPhysics13getStepLengthEP9BallState
     ldrh r2, [r9, #0x52]
     mul r1, r5, r0
     mov r0, r2, asr #4

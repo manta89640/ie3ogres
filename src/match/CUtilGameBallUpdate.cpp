@@ -28,7 +28,7 @@ void _ZN4Unit6canActEv(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
 void _ZN9CUtilGame27getActiveEncountDefenderIdxEv(void);
 void _ZN9CUtilGame18startEncountBattleEii(void);
-void _ZN12CBallPhysics13getStepLengthEv(void);
+void _ZN12CBallPhysics13getStepLengthEP9BallState(void);
 void _fflt(void);
 void _fdiv(void);
 void _fgr(void);
@@ -322,7 +322,7 @@ void CUtilGame::resetBallPhysicsState(BallState *ball)
 #ifdef NONMATCHING
 void CUtilGame::calcBallNextStepPos(BallState *ball, fx32 *outX, fx32 *outY)
 {
-    fx32 stepLen = ballPhysics->getStepLength();
+    fx32 stepLen = ballPhysics->getStepLength(ball);
     *outX = FX32_CONST(FX_FX32_TO_F32(FX_CosIdx(ball->moveAngle)));
     *outY = FX32_CONST(FX_FX32_TO_F32(FX_SinIdx(ball->moveAngle)));
     *outX = ball->pos.x + FX_Mul(stepLen, *outX);
@@ -336,7 +336,7 @@ asm void CUtilGame::calcBallNextStepPos(BallState *ball, fx32 *outX, fx32 *outY)
     mov r7, r1
     mov r6, r2
     mov r5, r3
-    bl _ZN12CBallPhysics13getStepLengthEv
+    bl _ZN12CBallPhysics13getStepLengthEP9BallState
     ldrh r2, [r7, #0x52]
     mov r4, r0
     ldr r1, =FX_SinCosTable_
@@ -434,35 +434,14 @@ sin_fix:
 }
 #endif
 
-#ifdef NONMATCHING
-void CUtilGame::stepBallFlightPhysics(BallState *ball)
+void CUtilGame::stepBallFlightPhysics(BallState *ball, fx32 nextX, fx32 nextY)
 {
-    ballPhysics->stepFlight(ball);
-    if (ball->isShootFlag40()) {
-        ball->moveAngle = (u16)(ball->moveAngle + ball->spinTimer);
+    ballPhysics->stepFlight(ball, nextX, nextY);
+    if (ball->hasCurveSpin()) {
+        ball->moveAngle = (u16)(ball->moveAngle + ball->spinAngleStep);
     }
 }
-#else
-asm void CUtilGame::stepBallFlightPhysics(BallState *ball)
-{
-    stmfd sp!, {r4, lr}
-    ldr r0, [r0, #0x194]
-    mov r4, r1
-    ldr r12, [r0]
-    ldr r12, [r12, #0x1c]
-    blx r12
-    ldrb r0, [r4, #0x5f]
-    tst r0, #0x40
-    movne r0, #1
-    moveq r0, #0
-    cmp r0, #0
-    ldrneh r1, [r4, #0x52]
-    ldrnesh r0, [r4, #0x54]
-    addne r0, r1, r0
-    strneh r0, [r4, #0x52]
-    ldmfd sp!, {r4, pc}
-}
-#endif
+
 
 void CUtilGame::syncBallRenderPos(BallState *ball)
 {

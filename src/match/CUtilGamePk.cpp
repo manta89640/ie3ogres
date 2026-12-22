@@ -254,7 +254,7 @@ BOOL CUtilGame::prepareNextPkKick(void)
     gBall.groundFlag = 0;
     gBall.bounceFlag = 0;
     gBall.shootFlag = 0;
-    gBall.spinTimer = 0;
+    gBall.spinAngleStep = 0;
 
     resetPkRoundState(0);
     gUtilGame->setShootTeamFlag(0, 0);

@@ -29,7 +29,7 @@ void _Z24AngleToDiagonalDirectiont(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink17getTeamMatchStatsEi(void);
 void _ZN11CLogicThink18getShootCommandIdxEP4Unit(void);
-void _ZN12CBallPhysics13getStepLengthEv(void);
+void _ZN12CBallPhysics13getStepLengthEP9BallState(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN6Random5RandAEm(void);
@@ -85,7 +85,7 @@ void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame17getMatchPlayStateEv(void);
 void _ZN9CUtilGame21markOpponentBallTouchEP4UnitS1_P9BallState(void);
 void _ZN9CUtilGame21resetBallPhysicsStateEP9BallState(void);
-void _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState(void);
+void _ZN9CUtilGame21stepBallFlightPhysicsEP9BallStatell(void);
 void _ZN9CUtilGame22calcPassInterceptPointEv(void);
 void _ZN9CUtilGame22getTeamShootChainStateEi(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
@@ -1147,7 +1147,7 @@ p7_L0:
     ldr r3, [sp, #0x10]
     mov r0, r10
     mov r1, r6
-    bl _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState
+    bl _ZN9CUtilGame21stepBallFlightPhysicsEP9BallStatell
     str r5, [sp]
     str r4, [sp, #4]
     ldr r2, [sp, #0x14]
@@ -2028,7 +2028,7 @@ p11_L1:
     ldr r2, [sp, #0x18]
     mov r1, r10
     mov r4, r2, lsr #0x10
-    bl _ZN12CBallPhysics13getStepLengthEv
+    bl _ZN12CBallPhysics13getStepLengthEP9BallState
     add r1, r11, r11, lsr #31
     str r0, [sp, #0x10]
     mov r0, r1, asr #1

@@ -29,7 +29,7 @@ void _Z18IsAngleWithinRangettt(void);
 void _Z20IsPointInsideGoalBoxll(void);
 void _Z23GetTeamCurrentGoalScorei(void);
 void _Z7GetUniti(void);
-void _ZN12CBallPhysics13getStepLengthEv(void);
+void _ZN12CBallPhysics13getStepLengthEP9BallState(void);
 void _ZN13SFieldEnvData12hasPitchWallEi(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getTeamIdxEv(void);
@@ -60,7 +60,7 @@ void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame21resetBallPhysicsStateEP9BallState(void);
-void _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState(void);
+void _ZN9CUtilGame21stepBallFlightPhysicsEP9BallStatell(void);
 void _ZN9CUtilGame22turnAngleWithSpeedCostEiiPl(void);
 void _ZN9CUtilGame22updateBallPhysicsFrameEP9BallStatellhh(void);
 void _ZN9CUtilGame22updateMatchFeverTimersEv(void);
@@ -620,7 +620,7 @@ oset_L1:
     ldmlefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
     ldr r0, [r5, #0x194]
     mov r1, r8
-    bl _ZN12CBallPhysics13getStepLengthEv
+    bl _ZN12CBallPhysics13getStepLengthEP9BallState
     sub r4, r4, r0
     mov r0, r5
     mov r1, r8
@@ -629,7 +629,7 @@ oset_L1:
     mov r1, r8
     ldr r2, [sp, #8]
     ldr r3, [sp, #0xc]
-    bl _ZN9CUtilGame21stepBallFlightPhysicsEP9BallState
+    bl _ZN9CUtilGame21stepBallFlightPhysicsEP9BallStatell
     str r7, [sp]
     str r6, [sp, #4]
     mov r0, r5

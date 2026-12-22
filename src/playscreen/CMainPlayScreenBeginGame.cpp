@@ -114,7 +114,7 @@ void CMainPlayScreenBeginGame::init(void)
     gBall.groundFlag = 0;
     gBall.bounceFlag = 0;
     gBall.shootFlag = 0;
-    gBall.spinTimer = 0;
+    gBall.spinAngleStep = 0;
 
     gUtilGame->resetMatchRecords();
     for (int i = 0; i < 16; i++) {

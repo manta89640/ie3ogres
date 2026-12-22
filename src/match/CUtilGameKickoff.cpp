@@ -64,7 +64,7 @@ void CUtilGame::setupKickoffOrPkPositions(BOOL isRestart)
     ball->passFlag = 0;
     ball->bounceFlag = 0;
     ball->shootFlag = 0;
-    ball->spinTimer = 0;
+    ball->spinAngleStep = 0;
     ball->ownerUnitIdx = -1;
     ball->lastOwnerUnitIdx = -1;
     ball->flightHeight = 0;

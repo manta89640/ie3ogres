@@ -48,13 +48,13 @@ public:
     virtual void vfunc10(BallState *ball, int zoneIdx, int arg3);
     virtual void vfunc14(BallState *ball);
     virtual void updateFrame(BallState *ball, fx32 arg2, fx32 arg3, BOOL stoppedOrEvent, BOOL arg5);
-    virtual void stepFlight(BallState *ball);
+    virtual void stepFlight(BallState *ball, fx32 nextX, fx32 nextY);
     virtual void syncRenderPos(BallState *ball);
     virtual void resetState(BallState *ball);
     virtual void vfunc28(void);
     virtual BOOL checkBound(BallState *ball, fx32 arg2, fx32 arg3, void *arg4);
 
-    fx32 getStepLength(void);
+    fx32 getStepLength(BallState *ball);
     void advanceFlightTimer(BallState *ball);
     void rewindFlightTimer(BallState *ball);
     void advanceBallRollAngle(BallState *ball);
@@ -491,7 +491,7 @@ public:
     void checkEncountTrigger(void);
     void resetBallPhysicsState(BallState *ball);
     void calcBallNextStepPos(BallState *ball, fx32 *outX, fx32 *outY);
-    void stepBallFlightPhysics(BallState *ball);
+    void stepBallFlightPhysics(BallState *ball, fx32 nextX, fx32 nextY);
     void updateBallPhysicsFrame(BallState *ball, fx32 arg2, fx32 arg3, u8 arg4, u8 arg5);
     BOOL checkBallPhysicsBound(BallState *ball, fx32 arg2, fx32 arg3, void *arg4);
     void handleBallWallCollision(BallState *ball, fx32 *ioX, fx32 *ioY, int arg4, u8 arg5, u8 arg6);

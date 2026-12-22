@@ -52,7 +52,7 @@ struct BallState {
     int lastOwnerUnitIdx;
     u16 kickParam;
     u16 moveAngle;
-    s16 spinTimer;
+    s16 spinAngleStep;
     u16 syncParam;
     u8 groundFlag;
     u8 bounceFlag;
@@ -95,12 +95,12 @@ struct BallState {
         flightHeight = 0;
         flightTimer = 0;
         inFlight = 0;
-        spinTimer = 0;
+        spinAngleStep = 0;
     }
     BOOL isStopped(void) const { return (stateFlags & 1) != 0; }
     BOOL isInSpecialState(void) const { return (stateFlags & 2) != 0; }
     BOOL isInFlight(void) const { return inFlight != 0; }
-    BOOL isShootFlag40(void) const { return (shootFlag & 0x40) != 0; }
+    BOOL hasCurveSpin(void) const { return (shootFlag & 0x40) != 0; }
 };
 
 extern BallState gBall;

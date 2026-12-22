@@ -345,7 +345,7 @@ void CUtilGame::updateDribblingBallPos(Unit *unit)
         ball->flightHeight = 0;
         ball->flightTimer = 0;
         ball->inFlight = 0;
-        ball->spinTimer = 0;
+        ball->spinAngleStep = 0;
     }
     if (getBallZoneIdx() != 0) {
         return;
@@ -401,7 +401,7 @@ void CUtilGame::updateDribblingBallPos(Unit *unit)
         ball->flightHeight = 0;
         ball->flightTimer = 0;
         ball->inFlight = 0;
-        ball->spinTimer = 0;
+        ball->spinAngleStep = 0;
     }
 }
 #else

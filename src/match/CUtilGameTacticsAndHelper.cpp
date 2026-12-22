@@ -1453,21 +1453,11 @@ void CMatchCollisionHelper::resetBounceFlags(BallState *ball)
     }
 }
 
-#ifdef NONMATCHING
-extern "C" void _ZN12CBallPhysics13getStepLengthEv(void) {}
-#else
-extern "C" asm void _ZN12CBallPhysics13getStepLengthEv(void)
+fx32 CBallPhysics::getStepLength(BallState *ball)
 {
-    ldr r2, [r0, #8]
-    ldr r0, [r1, #0x38]
-    smull r1, r0, r2, r0
-    adds r2, r1, #0x800
-    adc r1, r0, #0
-    mov r0, r2, lsr #0xc
-    orr r0, r0, r1, lsl #20
-    bx lr
+    return FX_Mul(this->timeStep, ball->vel.y);
 }
-#endif
+
 
 void CBallPhysics::advanceFlightTimer(BallState *ball)
 {
