@@ -260,6 +260,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - In assignPassInterceptor, declaring the slot before the best distance but initializing it
   in the loop keeps the slot in r6. Store the winning unit index before its distance.
 
+- In setUnitStun, a local think-state pointer for the final display speed reset with
+  propagation disabled preserves the register order of the load and zero store.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

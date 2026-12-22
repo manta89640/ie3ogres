@@ -672,7 +672,7 @@ BOOL CUtilGame::isUnitActionSpecial(Unit *unit)
 void CUtilGame::stunUnitOnPitch(Unit *unit)
 {
     unit->setFieldState(2, 30);
-    setUnitActionState(unit, 30, 0, 0, 1);
+    setUnitStun(unit, 30, FALSE, false, TRUE);
     releaseBallFromUnit(unit, FALSE);
 }
 

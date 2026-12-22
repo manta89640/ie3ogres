@@ -201,7 +201,7 @@ void _ZN9CUtilGame18isSetPieceBallZoneEi(void);
 void _ZN9CUtilGame18isShootActionStateEi(void);
 void _ZN9CUtilGame18launchGoalKickBallEv(void);
 void _ZN9CUtilGame18recordPkKickResultEi(void);
-void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
+void _ZN9CUtilGame11setUnitStunEP4Unittibi(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame18updateBallSpinRateEv(void);
 void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
@@ -1670,7 +1670,7 @@ L__ZN9CUtilGame17onLooseBallCaughtEP4Unit__0214A030:
     mov r0, r7
     mov r3, r11
     mov r2, #0x5a
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
 L__ZN9CUtilGame17onLooseBallCaughtEP4Unit__0214A108:
     add sp, sp, #0x84
     mov r0, #5
@@ -1725,7 +1725,7 @@ L__ZN9CUtilGame17onLooseBallCaughtEP4Unit__0214A1A4:
     ldr r1, [sp, #0x1c]
     mov r0, r7
     mov r2, #0x5a
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
 L__ZN9CUtilGame17onLooseBallCaughtEP4Unit__0214A1D0:
     ldr r1, [sp, #0x20]
     cmp r1, #0

@@ -60,7 +60,7 @@ void _ZN9CUtilGame18calcExactCoordDistEllll(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN9CUtilGame19getUnitKickAccuracyEP4Unit(void);
-void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
+void _ZN9CUtilGame11setUnitStunEP4Unittibi(void);
 void _ZN9CUtilGame18updateBallSpinRateEv(void);
 void _ZN9CUtilGame19calcBallLaunchSpeedElltlihi(void);
 void _ZN9CUtilGame19calcBallNextStepPosEP9BallStatePlS2_(void);
@@ -1525,7 +1525,7 @@ p8_L21:
     mov r3, r9
     mov r2, #0xf
     str r5, [sp, #4]
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     ldr r0, [r8, #0x48]
     bl _Z7GetUniti
     ldr r1, [sp, #0x20]

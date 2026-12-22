@@ -864,7 +864,7 @@ _01FF913C:
 	mov r2, #1
 	str r2, [sp, #4]
 	mov r2, #0x3c
-	bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+	bl _ZN9CUtilGame11setUnitStunEP4Unittibi
 _01FF9194:
 	cmn r5, #1
 	ble _01FF91F4

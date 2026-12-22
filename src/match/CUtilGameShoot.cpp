@@ -55,7 +55,7 @@ void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame18findTeamGoalkeeperEi(void);
 void _ZN9CUtilGame18getEventPacketDataEi(void);
 void _ZN9CUtilGame18getShootChainBonusEv(void);
-void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
+void _ZN9CUtilGame11setUnitStunEP4Unittibi(void);
 void _ZN9CUtilGame18setUnitAngleAndDirEP4Unitt(void);
 void _ZN9CUtilGame19setCommandPauseFlagEii(void);
 void _ZN9CUtilGame20launchDeflectedShootEP15AntiShootRecordP4UnitPK12SCommandInfoi(void);
@@ -789,7 +789,7 @@ int CUtilGame::resolveAntiShootCommands(u16 unitIdx, u16 cmdId)
 dispatch_result:
     switch (result) {
     case 0:
-        setUnitActionState(GetUnit(antiRec->shooterIdx), 0x1E, 1, 0, 1);
+        setUnitStun(GetUnit(antiRec->shooterIdx), 0x1E, TRUE, false, TRUE);
         blocker->setFieldState(3, 0x1E);
         if (IsUnitOnHomeSideByIdx(antiRec->shooterIdx)) {
             gAudioPlayer.playEffect(0x20);
@@ -798,12 +798,12 @@ dispatch_result:
         }
         break;
     case 2:
-        setUnitActionState(GetUnit(shootRec->shooterIdx), 0x0F, 1, 0, 1);
+        setUnitStun(GetUnit(shootRec->shooterIdx), 0x0F, TRUE, false, TRUE);
         launchDeflectedShoot(antiRec, blocker, antiInfo, 2);
         break;
     case 3: {
-        setUnitActionState(GetUnit(shootRec->shooterIdx), 0x1E, 1, 0, 1);
-        setUnitActionState(GetUnit(antiRec->shooterIdx), 0x1E, 1, 0, 1);
+        setUnitStun(GetUnit(shootRec->shooterIdx), 0x1E, TRUE, false, TRUE);
+        setUnitStun(GetUnit(antiRec->shooterIdx), 0x1E, TRUE, false, TRUE);
         addShootChainBonus(-50);
         finalizeAntiShootRecord(1);
         EncountRecord *enc = getCurrentEncountRecord();
@@ -822,7 +822,7 @@ dispatch_result:
         break;
     }
     case 4: {
-        setUnitActionState(GetUnit(shootRec->shooterIdx), 0x1E, 1, 0, 1);
+        setUnitStun(GetUnit(shootRec->shooterIdx), 0x1E, TRUE, false, TRUE);
         assignBallToUnit(antiRec->shooterIdx, 0, 1, 0, 0);
         int side = GetUnitPitchSide(blocker);
         u16 angle;
@@ -1284,7 +1284,7 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     str r3, [sp]
     mov r3, #1
     str r3, [sp, #4]
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     mov r0, r9
     mov r2, r6
     mov r1, #3
@@ -1312,7 +1312,7 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     mov r3, #1
     mov r2, #0xf
     str r3, [sp, #4]
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     mov r3, r11
     mov r0, #2
     str r0, [sp]
@@ -1331,7 +1331,7 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     mov r0, r5
     mov r2, r11
     mov r3, r10
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     ldrsb r0, [r8, #0x20]
     bl _Z7GetUniti
     mov r1, r0
@@ -1339,7 +1339,7 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     mov r2, r11
     mov r3, r10
     stmia sp, {r6, r10}
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     sub r1, r11, #0x50
     mov r0, r5
     bl _ZN9CUtilGame18addShootChainBonusEs
@@ -1383,7 +1383,7 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
     mov r0, r5
     mov r2, #0x1e
     mov r3, r6
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     str r10, [sp]
     str r10, [sp, #4]
     ldrsb r1, [r8, #0x20]

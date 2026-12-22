@@ -6,10 +6,10 @@
 #include "CLogicThink.hpp"
 #include "CThinkManager.hpp"
 #include "CUnitMan.hpp"
+#include "CWirelessUtil.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 
-extern u8 gWirelessUtil[];
 extern u8 gGameData[];
 extern u8 gPlayScreenCtx[];
 extern FieldPos gBallTargetPos;
@@ -20,12 +20,9 @@ void _ZN14C3DFieldSprite17setUnitVisibilityEii(void);
 void _s32_div_f(void);
 void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16GetUnitPitchSideP4Unit(void);
-void _Z16IsUnitBallHolderP4Unit(void);
 void _Z16UnitHasWaypointsPK4Unit(void);
-void _Z17IsFieldPosInvalidPKv(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18InvalidateFieldPosPv(void);
-void _Z19IsWirelessMatchModev(void);
 void _Z21GetUnitPitchSideByIdxi(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
@@ -38,21 +35,13 @@ void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN14C3DFieldSprite15playShootEffectEP4Uniti(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit12setDirectionEhi(void);
-void _ZN4Unit13addFieldFlagsEt(void);
-void _ZN4Unit14addStatusFlagsEt(void);
-void _ZN4Unit14getThinkActionEv(void);
-void _ZN4Unit16removeFieldFlagsEt(void);
 void _ZN4Unit9isOnFieldEv(void);
-void _ZN9BallState13setBallLockedEi(void);
-void _ZN9BallState14setBallStoppedEi(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
-void _ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii(void);
 void _ZN9CUtilGame14resetMatchSlotEv(void);
 void _ZN9CUtilGame15calcPkTargetPosEP4UnitP8FieldPosii(void);
 void _ZN9CUtilGame15getPkGoalkeeperEi(void);
 void _ZN9CUtilGame16allocShootRecordEv(void);
 void _ZN9CUtilGame16getTeamPitchSideEi(void);
-void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
 void _ZN9CUtilGame16onShootGoalEventEP4Unit(void);
 void _ZN9CUtilGame18isPastFarShootLineEil(void);
 void _ZN9CUtilGame16updateFieldUnitsEii(void);
@@ -64,12 +53,9 @@ void _ZN9CUtilGame17setMatchPlayStateEi(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame19onSetPieceSetupDoneEP4Uniti(void);
 void _ZN9CUtilGame19setCommandPauseFlagEii(void);
-void _ZN9CUtilGame20getUnitDefensePosPtrEi(void);
-void _ZN9CUtilGame20resetUnitThinkActionEP4Uniti(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame22applyShootCommandBonusEP4UnitPK12SCommandInfo(void);
 void _ZN9CUtilGame22getTeamShootChainStateEi(void);
-void _ZN9CUtilGame23resetSetPieceTimerStateEv(void);
 void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i(void);
 void _ZN9CUtilGame24isBallClearOrThrowGroundEi(void);
 void _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi(void);
@@ -933,126 +919,42 @@ void CUtilGame::clearAllUnitFieldFlags(void)
     }
 }
 
-#ifdef NONMATCHING
-void CUtilGame::onSetPieceBallActivated(void)
+#pragma push
+#pragma opt_rotateloops off
+void CUtilGame::restartFieldPlayers(void)
 {
-
+    if (!isPenaltyShootoutPhase()) {
+        for (int slot = 0; slot < 32; slot++) {
+            Unit *unit = GetUnit(slot);
+            if (unit == NULL || !unit->isOnField()) {
+                continue;
+            }
+            unit->addStatusFlags(0x10);
+            if (UnitHasWaypoints(unit)) {
+                continue;
+            }
+            if (unit->getThinkAction() != 2) {
+                setUnitThinkTarget(unit, 2, -1, NULL, NULL, 0);
+            }
+            resetUnitThinkAction(unit, TRUE);
+        }
+    }
+    Unit *kicker = GetUnit(gBall.lastOwnerUnitIdx);
+    if (kicker != NULL && !IsFieldPosInvalid(&gBall)) {
+        onBallLaunched(kicker, &gBall, gBall.groundFlag, gBall.passFlag);
+    }
+    for (int team = 0; team < 2; team++) {
+        InvalidateFieldPos(teamLastKickPos[team]);
+    }
+    for (int index = 0; index < 5; index++) {
+        InvalidateFieldPos(getUnitDefensePosPtr(index));
+    }
+    if (!isZoneFreeKickOrGoalKick(gBall.passFlag) && (!IsWirelessMatchMode() || gWirelessUtil.isHost)) {
+        replayFrameCount = 1;
+    }
+    resetSetPieceTimerState();
 }
-#else
-asm void CUtilGame::onSetPieceBallActivated(void)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0xc
-    mov r10, r0
-    bl _ZN9CUtilGame22isPenaltyShootoutPhaseEv
-    cmp r0, #0
-    bne ospb_L4
-    mov r8, #0
-    mov r6, r8
-    mov r5, #2
-    mvn r4, #0
-    mov r11, #1
-    mov r7, #0x10
-    b ospb_L3
-ospb_L0:
-    mov r0, r8
-    bl _Z7GetUniti
-    movs r9, r0
-    beq ospb_L2
-    bl _ZN4Unit9isOnFieldEv
-    cmp r0, #0
-    beq ospb_L2
-    mov r0, r9
-    mov r1, r7
-    bl _ZN4Unit14addStatusFlagsEt
-    mov r0, r9
-    bl _Z16UnitHasWaypointsPK4Unit
-    cmp r0, #0
-    bne ospb_L2
-    mov r0, r9
-    bl _ZN4Unit14getThinkActionEv
-    cmp r0, #2
-    beq ospb_L1
-    str r6, [sp]
-    str r6, [sp, #4]
-    mov r0, r10
-    mov r1, r9
-    mov r2, r5
-    mov r3, r4
-    str r6, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-ospb_L1:
-    mov r0, r10
-    mov r1, r9
-    mov r2, r11
-    bl _ZN9CUtilGame20resetUnitThinkActionEP4Uniti
-ospb_L2:
-    add r8, r8, #1
-ospb_L3:
-    cmp r8, #0x20
-    blt ospb_L0
-ospb_L4:
-    ldr r4, =gBall
-    ldr r0, [r4, #0x4c]
-    bl _Z7GetUniti
-    movs r5, r0
-    beq ospb_L5
-    mov r0, r4
-    bl _Z17IsFieldPosInvalidPKv
-    cmp r0, #0
-    bne ospb_L5
-    ldrb r2, [r4, #0x5e]
-    mov r0, r10
-    mov r1, r5
-    str r2, [sp]
-    ldrb r3, [r4, #0x58]
-    mov r2, r4
-    bl _ZN9CUtilGame14onBallLaunchedEP4UnitP9BallStateii
-ospb_L5:
-    mov r5, #0
-    add r4, r10, #0xa4
-    b ospb_L7
-ospb_L6:
-    add r0, r4, r5, lsl #3
-    bl _Z18InvalidateFieldPosPv
-    add r5, r5, #1
-ospb_L7:
-    cmp r5, #2
-    blt ospb_L6
-    mov r4, #0
-    b ospb_L9
-ospb_L8:
-    mov r0, r10
-    mov r1, r4
-    bl _ZN9CUtilGame20getUnitDefensePosPtrEi
-    bl _Z18InvalidateFieldPosPv
-    add r4, r4, #1
-ospb_L9:
-    cmp r4, #5
-    blt ospb_L8
-    ldr r1, =gBall
-    mov r0, r10
-    ldrb r1, [r1, #0x5e]
-    bl _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi
-    cmp r0, #0
-    bne ospb_L11
-    bl _Z19IsWirelessMatchModev
-    cmp r0, #0
-    beq ospb_L10
-    ldr r0, =gWirelessUtil
-    ldrb r0, [r0, #0x64]
-    cmp r0, #0
-    beq ospb_L11
-ospb_L10:
-    mov r0, #1
-    str r0, [r10, #0x1e8]
-ospb_L11:
-    mov r0, r10
-    bl _ZN9CUtilGame23resetSetPieceTimerStateEv
-    add sp, sp, #0xc
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
+#pragma pop
 
 #pragma push
 #pragma opt_propagation off
@@ -1152,117 +1054,53 @@ BOOL CUtilGame::getUnitMoveTargetPos(Unit *unit, FieldPos *outPos)
     return calcActionDestination(unit, actionData, outPos);
 }
 
-void CUtilGame::applyUnitStunAndReleaseBall(u16 unitNo, int stunTime, BOOL setFlag)
+void CUtilGame::applyUnitStunAndReleaseBall(u16 unitNo, u16 stunTime, BOOL showStun)
 {
-    Unit *u = FindActiveUnitByNo(unitNo, 0);
-    if (u == NULL) {
+    Unit *unit = FindActiveUnitByNo(unitNo, 0);
+    if (unit == NULL) {
         return;
     }
-    setUnitActionState(u, stunTime, setFlag, TRUE, TRUE);
-    releaseBallFromUnit(u, FALSE);
+    setUnitStun(unit, stunTime, showStun, true, TRUE);
+    releaseBallFromUnit(unit, FALSE);
 }
 
-#ifdef NONMATCHING
-void CUtilGame::setUnitActionState(Unit *unit, int duration, int arg3, int arg4, int arg5)
+#pragma push
+#pragma opt_propagation off
+void CUtilGame::setUnitStun(Unit *unit, u16 duration, BOOL showStun, bool dropBall, BOOL applySkillBonus)
 {
-    (void)unit; (void)duration; (void)arg3; (void)arg4; (void)arg5;
+    if (unit == NULL) {
+        return;
+    }
+    if (duration != 0) {
+        if (applySkillBonus && (unit->skillsFlags & 0x20)) {
+            SCommandInfo *skill = gLogicThink.getCommandInfo(0x38);
+            duration = duration * 100 / skill->skillBonus;
+        }
+        if (dropBall && IsUnitBallHolder(unit)) {
+            gBall.ownerUnitIdx = -1;
+            gBall.lastOwnerUnitIdx = unit->companionIdx;
+            gBall.resetMotion(FALSE);
+        }
+        if (duration > unit->thinkState->stateLock) {
+            unit->thinkState->stateLock = duration;
+        }
+        if (duration > unit->thinkState->freezeTimer) {
+            unit->thinkState->freezeTimer = duration;
+        }
+        if (showStun) {
+            unit->addFieldFlags(0x100);
+        } else {
+            unit->removeFieldFlags(0x100);
+        }
+    } else {
+        unit->thinkState->stateLock = 0;
+        unit->thinkState->freezeTimer = 0;
+        unit->removeFieldFlags(0x100);
+    }
+    SUnitThinkState *state = unit->thinkState;
+    state->displaySpeed = 0;
 }
-#else
-asm void CUtilGame::setUnitActionState(Unit *unit, int duration, int arg3, int arg4, int arg5)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    movs r6, r1
-    mov r5, r2
-    mov r4, r3
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
-    cmp r5, #0
-    beq suas_L3
-    ldr r0, [sp, #0x1c]
-    cmp r0, #0
-    beq suas_L0
-    ldr r0, [r6, #0x90]
-    tst r0, #0x20
-    beq suas_L0
-    ldr r0, =gLogicThink
-    mov r1, #0x38
-    bl _ZN11CLogicThink14getCommandInfoEi
-    mov r1, r0
-    mov r0, #0x64
-    mul r0, r5, r0
-    ldrb r1, [r1, #6]
-    bl _s32_div_f
-    mov r0, r0, lsl #0x10
-    mov r5, r0, lsr #0x10
-suas_L0:
-    ldrb r0, [sp, #0x18]
-    cmp r0, #0
-    beq suas_L1
-    mov r0, r6
-    bl _Z16IsUnitBallHolderP4Unit
-    cmp r0, #0
-    beq suas_L1
-    ldr r8, =gBall
-    mvn r0, #0
-    str r0, [r8, #0x48]
-    ldrsh r2, [r6, #0x94]
-    mov r1, #0x80000000
-    mov r0, r8
-    str r2, [r8, #0x4c]
-    str r1, [r8, #0x18]
-    str r1, [r8, #0x1c]
-    ldr r2, [r8]
-    mov r1, #1
-    str r2, [r8, #0xc]
-    ldr r2, [r8, #4]
-    str r2, [r8, #0x10]
-    ldr r2, [r8, #8]
-    str r2, [r8, #0x14]
-    bl _ZN9BallState14setBallStoppedEi
-    mov r7, #0
-    mov r0, r8
-    mov r1, r7
-    bl _ZN9BallState13setBallLockedEi
-    str r7, [r8, #0x34]
-    str r7, [r8, #0x38]
-    str r7, [r8, #0x3c]
-    str r7, [r8, #0x30]
-    str r7, [r8, #0x40]
-    strb r7, [r8, #0x5c]
-    strh r7, [r8, #0x54]
-suas_L1:
-    ldr r1, [r6, #0x88]
-    ldrh r0, [r1, #0x1e]
-    cmp r5, r0
-    strhih r5, [r1, #0x1e]
-    ldr r1, [r6, #0x88]
-    ldrsh r0, [r1, #0x26]
-    cmp r5, r0
-    strgth r5, [r1, #0x26]
-    cmp r4, #0
-    mov r0, r6
-    mov r1, #0x100
-    beq suas_L2
-    bl _ZN4Unit13addFieldFlagsEt
-    b suas_L5
-suas_L2:
-    b suas_L4
-suas_L3:
-    ldr r0, [r6, #0x88]
-    mov r3, #0
-    strh r3, [r0, #0x1e]
-    ldr r2, [r6, #0x88]
-    mov r0, r6
-    mov r1, #0x100
-    strh r3, [r2, #0x26]
-suas_L4:
-    bl _ZN4Unit16removeFieldFlagsEt
-suas_L5:
-    ldr r1, [r6, #0x88]
-    mov r0, #0
-    str r0, [r1, #0x14]
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-}
-#endif
+#pragma pop
 
 void CUtilGame::setUnitFreezeTimer(Unit *unit, int freezeTime)
 {

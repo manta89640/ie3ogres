@@ -132,7 +132,7 @@ void _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos(void);
 void _ZN9CUtilGame18isSetPieceBallZoneEi(void);
 void _ZN9CUtilGame18setTeamLastKickPosEP4Unitll(void);
 void _ZN9CUtilGame18setTeamTacticsModeEii(void);
-void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
+void _ZN9CUtilGame11setUnitStunEP4Unittibi(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame19applyShootCurveSpinEP9BallStatel(void);
 void _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim(void);
@@ -649,7 +649,7 @@ L__ZN9CUtilGame23notifyBallLaunchToUnitsEP4UnitP9BallStatei__02150858:
     mov r2, #0x3c
     mov r3, r6
     stmia sp, {r5, r6}
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     mov r0, r6
     add sp, sp, #0x6c
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -1089,7 +1089,7 @@ extern "C" asm void _ZN9CUtilGame17onKeeperCatchBallEP4Unit(void)
     mov r0, r6
     mov r1, r5
     mov r3, r7
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     mov r2, r7
     mov r0, r6
     mov r1, r5
@@ -1333,7 +1333,7 @@ extern "C" asm void _ZN9CUtilGame19onShootChainTriggerEP4Unit(void)
     str r4, [sp]
     mov r12, #1
     str r12, [sp, #4]
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     mov r0, r7
     mov r1, r6
     mov r2, r4
@@ -1365,7 +1365,7 @@ extern "C" asm void _ZN9CUtilGame18onPassInterceptedEP4Unit(void)
     str r4, [sp]
     mov r12, #1
     str r12, [sp, #4]
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     ldr r1, =gBall
     mov r0, r6
     ldrb r1, [r1, #0x58]
@@ -1892,7 +1892,7 @@ extern "C" asm void _ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit(void)
     mov r3, r4
     mov r2, r2, lsr #0x10
     str r5, [sp, #4]
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     add sp, sp, #8
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 L__ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit__02151A18:
@@ -1923,7 +1923,7 @@ L__ZN9CUtilGame26updateUnitDefenseMarkThinkEP4Unit__02151A18:
     mov r3, r4
     mov r2, r2, lsr #0x10
     str r5, [sp, #4]
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     add sp, sp, #8
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 }

@@ -15,7 +15,7 @@ void _Z18CalcStepAngleDeltaP8FieldPosS0_t(void);
 void _Z18ClampAngleDiffStepPttt(void);
 void _Z16IsUnitBallHolderP4Unit(void);
 void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
-void _ZN9CUtilGame23onSetPieceBallActivatedEv(void);
+void _ZN9CUtilGame19restartFieldPlayersEv(void);
 void _ZN9CUtilGame21calcUnitTurnStepAngleEP4Unitt(void);
 void _ZN9CUtilGame19shouldUnitChaseBallEi(void);
 void _ZN9CUtilGame21calcRemainingPathCostEP4UnitPK9SVec2Fx32(void);
@@ -532,7 +532,7 @@ uusm_L5:
     mov r1, r4
     bl _ZN9CUtilGame14setBallZoneIdxEi
     mov r0, r9
-    bl _ZN9CUtilGame23onSetPieceBallActivatedEv
+    bl _ZN9CUtilGame19restartFieldPlayersEv
 uusm_L6:
     mov r0, r8
     bl _ZN4Unit12isFieldFlag1Ev

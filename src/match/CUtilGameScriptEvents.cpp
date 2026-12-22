@@ -129,7 +129,7 @@ void _ZN9CUtilGame24getAntiShootRecordBeforeEi(void);
 void _ZN9CUtilGame24updateMatchCameraOffsetAEv(void);
 void _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i(void);
 void _ZN9CUtilGame25getCurrentAntiShootRecordEv(void);
-void _ZN9CUtilGame27applyUnitStunAndReleaseBallEtii(void);
+void _ZN9CUtilGame27applyUnitStunAndReleaseBallEtti(void);
 void _ZN9CUtilGame28getRelativeDirectionToActionEP18SUnitFieldPresencePKh(void);
 void _fadd(void);
 void _ffix(void);
@@ -1561,7 +1561,7 @@ L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CB14:
     ldr r0, [r7]
     moveq r3, r9
     mov r2, r2, lsr #0x10
-    bl _ZN9CUtilGame27applyUnitStunAndReleaseBallEtii
+    bl _ZN9CUtilGame27applyUnitStunAndReleaseBallEtti
 L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CB40:
     add r5, r5, #1
     cmp r5, r4
@@ -1606,7 +1606,7 @@ L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CBB8:
     ldr r0, [r7]
     moveq r3, r9
     mov r2, r2, lsr #0x10
-    bl _ZN9CUtilGame27applyUnitStunAndReleaseBallEtii
+    bl _ZN9CUtilGame27applyUnitStunAndReleaseBallEtti
 L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CBE4:
     add r5, r5, #1
     cmp r5, r4
@@ -1639,7 +1639,7 @@ L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CC28:
     moveq r3, #0
     mov r1, r1, lsr #0x10
     mov r2, r2, lsr #0x10
-    bl _ZN9CUtilGame27applyUnitStunAndReleaseBallEtii
+    bl _ZN9CUtilGame27applyUnitStunAndReleaseBallEtti
 L__Z27ScriptCmdSetupScriptedMatchP18CSceneScriptThreadP12SScriptEvent__0215CC5C:
     mov r0, #1
     cmp r6, #0

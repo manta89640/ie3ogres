@@ -98,7 +98,7 @@ struct BallState {
     void setNoArcFlag(u8 flag);
     void loadSyncState(SBallSyncState *sync);
     int getCurrentOrLastOwnerIdx(void);
-    void resetMotion(void)
+    void resetMotion(BOOL locked = TRUE)
     {
         targetX = (fx32)0x80000000;
         targetZ = (fx32)0x80000000;
@@ -106,7 +106,7 @@ struct BallState {
         prevPos.y = pos.y;
         prevPos.z = pos.z;
         setBallStopped(TRUE);
-        setBallLocked(TRUE);
+        setBallLocked(locked);
         vel.x = 0;
         vel.y = 0;
         vel.z = 0;

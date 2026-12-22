@@ -68,7 +68,7 @@ there are many ways to contribute to this project:
 
 - `CUtilGame::calcBallInterceptPoint`, `CUtilGame::assignBallInterceptThink`, `CUtilGame::updateUnitSetPieceMotion`, `CUtilGame::stepUnitTowardCoord`, `CUtilGame::stepUnitAlongPath`, `CUtilGame::updateUnitWaypointArrival`, `CUtilGame::updateUnitThinkMovement`, `CUtilGame::updateUnitBallPossessionThink`, `CUtilGame::assignUnitLooseBallChase`, `CUtilGame::setUnitThinkTarget`, `CUtilGame::updateGoalkeeperThink`, `CUtilGame::updateFreeKickTakerThink`, `CUtilGame::updateCornerKickTakerThink`, `CUtilGame::updateGoalKickTakerThink` (`src/match/CUtilGameUnitPath.cpp`, `overlay132`): 14 of 22 functions under `NONMATCHING` (8/22 matched 100% in pure C++: `getAngleToBall`, `getDirToBall`, `faceUnitTowardBall`, `faceUnitTowardOpponentGoal`, `updatePkIdleUnitThink`, `updateThrowInUnitThink`, `updateKickoffIdleUnitThink`, `updateDirectFreeKickUnitThink`).
 
-- `CUtilGame::getUnitKickAccuracy`, `CUtilGame::onSetPieceBallActivated`, `CUtilGame::setUnitActionState` (`src/match/CUtilGameCore.cpp`, `overlay132`): 3 of 25 functions under `NONMATCHING` (22/25 matched 100% in pure C++).
+- `CUtilGame::getUnitKickAccuracy` (`src/match/CUtilGameCore.cpp`, `overlay132`): 1 of 25 functions under `NONMATCHING` (24/25 matched 100% in pure C++).
 
 - `CUtilGame::calcEncountSupportBonus`, `CUtilGame::applyShootChainEffect`, `CUtilGame::calcCommandPowerFinal`, `CUtilGame::calcUnitMaxMoveSpeed`, `CUtilGame::calcUnitSprintSpeedBonus`, `CUtilGame::calcUnitTurnStepAngle`, `CUtilGame::startEventReplay`, `CUtilGame::updateFieldUnits`, `CUtilGame::recordReplayFrame` (`src/match/CUtilGamePowerAndEvents.cpp`, `overlay132`): 9 of 40 functions under `NONMATCHING` (31/40 matched 100% in pure C++).
 

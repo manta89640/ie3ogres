@@ -58,7 +58,7 @@
 .public _ZN9CUtilGame23advanceShootChainRecordEP11ShootRecordhh
 .public _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit
 .public _ZN4Unit10isAwaySideEv
-.public _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+.public _ZN9CUtilGame11setUnitStunEP4Unittibi
 .public _ZN4Unit14getThinkActionEv
 .public _ZN9CUtilGame25onSpecialCommandTriggeredEi
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib

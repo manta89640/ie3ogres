@@ -441,7 +441,7 @@
 .public gGoalAreaBounds
 .public _ZN9CUtilGame23updateSetPieceAutoKickBEv
 .public _ZN9CUtilGame15launchShootBallElliiiii
-.public _ZN9CUtilGame23onSetPieceBallActivatedEv
+.public _ZN9CUtilGame19restartFieldPlayersEv
 .public _ZN4Unit10isAwaySideEv
 .public _Z20IsUnitUserControlledP4Unit
 .public _ZN4Unit12isGoalkeeperEv

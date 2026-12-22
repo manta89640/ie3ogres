@@ -289,12 +289,12 @@ public:
     void resetUnitAfterEncount(Unit *unit);
     void clearFinalWaypointIndices(void);
     void clearAllUnitFieldFlags(void);
-    void onSetPieceBallActivated(void);
+    void restartFieldPlayers(void);
     BOOL isUnitCollidingWithAny(Unit *unit);
     BOOL isShootActionState(int action);
     void resetAllUnitSprites(void);
     BOOL getUnitMoveTargetPos(Unit *unit, FieldPos *outPos);
-    void applyUnitStunAndReleaseBall(u16 unitNo, int stunTime, BOOL setFlag);
+    void applyUnitStunAndReleaseBall(u16 unitNo, u16 stunTime, BOOL showStun);
     void setUnitFreezeTimer(Unit *unit, int freezeTime);
     BOOL calcActionDestination(Unit *unit, const SThinkActionData *actionData, FieldPos *outPos);
     int calcEncountSupportBonus(Unit *unit, int statType);
@@ -816,7 +816,7 @@ public:
     void setupSetPieceUnits(int zoneIdx);
     BOOL isYCoordAheadOnSide(fx32 yA, fx32 yB, int sideIdx);
     BOOL checkUnitCollision(Unit *first, Unit *second, fx32 *outDistance);
-    void setUnitActionState(Unit *unit, int duration, int arg3, int arg4, int arg5);
+    void setUnitStun(Unit *unit, u16 duration, BOOL showStun, bool dropBall, BOOL applySkillBonus);
     void stepUnitAlongPath(Unit *unit, FieldPos *outPos, int *outDir, int *outWaypointIdx);
     BOOL isBallChaseAction(const SThinkActionData *actionData);
     u16 turnAngleWithSpeedCost(int curAngle, int targetAngle, fx32 *ioSpeed);

@@ -25,7 +25,7 @@ void _Z10IsSameTeamii(void);
 void _Z21IsUnitOnHomeSideByIdxi(void);
 void _ZN11AudioPlayer10playEffectEi(void);
 void _ZN4Unit13setFieldStateEht(void);
-void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
+void _ZN9CUtilGame11setUnitStunEP4Unittibi(void);
 void _ZN9CUtilGame19releaseBallFromUnitEP4Uniti(void);
 void _ZN4Unit14clearWaypointsEv(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
@@ -169,7 +169,7 @@ void CUtilGame::resolveEncountBattle(BOOL isSpecialCutscene)
             } else {
                 unit->setFieldState(0, 0);
             }
-            setUnitActionState(unit, 90, 1, 0, 1);
+            setUnitStun(unit, 90, TRUE, false, TRUE);
             releaseBallFromUnit(unit, 0);
             unit->clearWaypoints();
             u16 pushAngle = FX_Atan2Idx(
@@ -179,7 +179,7 @@ void CUtilGame::resolveEncountBattle(BOOL isSpecialCutscene)
             unit->fieldPresence->pos.y += FX_Mul(FX_SinIdx(pushAngle), FX32_CONST(10.0));
         } else {
             unit->setFieldState(0, 0);
-            setUnitActionState(unit, 0, 0, 0, 1);
+            setUnitStun(unit, 0, FALSE, false, TRUE);
         }
         consumeUnitStamina(0x1C, unit, NULL);
     }
@@ -428,7 +428,7 @@ set_loser_state:
     mov r1, r4
     mov r2, #0x5a
     mov r3, #1
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     mov r0, r8
     mov r1, r4
     mov r2, #0
@@ -494,7 +494,7 @@ winner_team_unit:
     mov r0, r8
     mov r1, r4
     mov r3, r2
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
 consume_stamina:
     mov r2, r4
     mov r0, r8

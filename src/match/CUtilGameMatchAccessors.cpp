@@ -36,7 +36,7 @@ void _ZN9CUtilGame16isUnitStaminaLowEP4Unit(void);
 void _ZN9CUtilGame17getMatchCalcParamEi(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame17setGoalRecordHeadEii(void);
-void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
+void _ZN9CUtilGame11setUnitStunEP4Unittibi(void);
 void _ZN9CUtilGame17getLatestTeamGoalEi(void);
 void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
@@ -622,7 +622,7 @@ ugcs_L1:
     mov r2, r11
     mov r3, r4
     str r4, [sp, #4]
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
 ugcs_L2:
     add r8, r8, #1
 ugcs_L3:

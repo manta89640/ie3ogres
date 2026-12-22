@@ -80,7 +80,7 @@
 .public _Z24IsAngleWithinSegmentSpanlltPK12FieldSegment
 .public _Z20NotifyMatchBallEventi
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
-.public _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+.public _ZN9CUtilGame11setUnitStunEP4Unittibi
 .public _Z14GetUnitTeamIdxP4Unit
 .public _ZN11CLogicThink17getTeamMatchStatsEi
 .public _ZN9CUtilGame19notifyBallKickEventEi

@@ -33,7 +33,7 @@ void _ZN9CUtilGame24clearTeamTargetPositionsEi(void);
 void _ZN9CUtilGame21rebuildThinkUnitTableEv(void);
 void _Z7GetUniti(void);
 void _ZN4Unit14clearWaypointsEv(void);
-void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
+void _ZN9CUtilGame11setUnitStunEP4Unittibi(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit9isOnFieldEv(void);
@@ -771,7 +771,7 @@ void CUtilGame::refreshTeamFormationSlots(int teamIdx)
         unit->thinkState->displaySpeed = 0;
         unit->thinkState->accelSpeed = 0;
         unit->clearWaypoints();
-        setUnitActionState(unit, 0, 0, 0, 1);
+        setUnitStun(unit, 0, FALSE, false, TRUE);
         unit->fieldPresence->state = 0;
         unit->fieldPresence->stateTimer = 0;
         unit->fieldPresence->stateTime = 0;
@@ -941,7 +941,7 @@ L_365C:
     mov r1, r4
     mov r2, r8
     mov r3, r8
-    bl _ZN9CUtilGame18setUnitActionStateEP4Unitiiii
+    bl _ZN9CUtilGame11setUnitStunEP4Unittibi
     ldr r1, [r4, #0x84]
     mov r0, r4
     strb r8, [r1, #0x1c]

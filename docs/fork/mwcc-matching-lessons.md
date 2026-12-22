@@ -771,3 +771,10 @@ In `assignPassInterceptor`, declare the slot before the best distance and initia
 it at the loop. With propagation and loop rotation disabled, this puts the slot
 in r6 and the best distance in r7. Saving the unit index before the distance
 also lets MWCC overlap the index load with the distance update.
+
+### Stun timer updates
+
+In `setUnitStun`, the duration compares unsigned against the state lock and
+signed against the freeze timer. A `u16` duration and a signed freeze timer
+give both conditions. A local think-state pointer for the final speed reset
+with propagation disabled keeps the load in r1 and zero in r0.
