@@ -136,6 +136,34 @@ def bark_center(faces, distance):
     return [sum(axis)/len(ring) for axis in zip(*ring)]
 
 
+def check_bloom_fire(layers, opacity, offsets, positions, contact):
+    scroll = {m["name"]: m for m in offsets}
+    for name, across, along in (("inner", .9, -2.6), ("outer", -.7, -1.9)):
+        for channel, rate in (("transS", across), ("transT", along)):
+            keys = scroll[name][channel]["data"]
+            assert all(abs(key-4096*f*rate/goals.bloom.KF) <= .5 for f, key in enumerate(keys))
+        lengths = [scale[2] for scale in layers[name]["s"]]
+        assert 0 < min(lengths) < max(lengths) < 45
+        assert lengths[contact-2] > 1.4*lengths[contact+6]
+        if contact == keeper.CONTACT:
+            assert lengths[keeper.BREAK+3] > 1.4*lengths[keeper.BREAK-6]
+    for i in range(4):
+        name = f"mote{i}"
+        alpha = opacity[name]
+        starts = [f for f in range(1, len(alpha)) if alpha[f] and not alpha[f-1]]
+        assert len(starts) >= 4
+        for f in starts:
+            radius = 15 if contact == goals.NET and f >= contact else 6
+            assert dist(layers[name]["t"][f], positions[f]) < radius
+            if f > 1:
+                assert alpha[f-2] == 0
+        for f, value in enumerate(alpha):
+            if value:
+                assert 3 < dist(layers[name]["t"][f], positions[f]) < 30
+    for f in range(contact, len(positions)):
+        assert sum(opacity[f"mote{i}"][f] > 0 for i in range(4)) >= 2
+
+
 def test_bloom_flight():
     for code, contact, end in [(goals.BLOOM.code, goals.NET, goals.END),
                                (goals.BLOOM.code+10, keeper.CONTACT, goals.BLOOM.keeper_end)]:
@@ -161,6 +189,7 @@ def test_bloom_flight():
             assert min(scale[0] for scale in layers["flare"]["s"][keeper.BREAK:]) >= 32
         offsets = nsbta.decode((kit.DATA/path/"05.nsbta").read_bytes())["anims"][0]["materials"]
         masks = {m["name"]: m["transT"]["data"] for m in offsets}
+        check_bloom_fire(layers, opacity, offsets, positions, contact)
         sign = 1 if code == goals.BLOOM.code else -1
         surfaces = []
         for i, lag in enumerate((goals.bloom.TIP_GAP+1.8*goals.bloom.SPINE_R, 26, 32)):
@@ -178,8 +207,14 @@ def test_bloom_flight():
             curl = []
             for f, point in enumerate(positions):
                 distance = max(distance, sign*(point[2]-positions[0][2]))
-                front = max(0, distance-lag)
-                assert abs(masks[name][f]/4096-goals.bloom.mask_offset(front, 0)) < .001
+                front = goals.bloom.MASK_SPAN*(.5-masks[name][f]/4096)
+                target = max(0, distance-lag)
+                assert 0 <= front <= target+.002
+                if not i:
+                    assert abs(front-target) < .002
+                elif f:
+                    assert masks[name][f] <= masks[name][f-1]
+                    assert masks[name][f] >= masks[f"root{i-1}"][f]
                 if front <= 4:
                     assert not tip["s"][f][2]
                     continue
@@ -207,6 +242,9 @@ def test_bloom_flight():
                 assert min(hypot(x, y) for x, y in curl) > (3 if sign > 0 else 6)
                 sweep = sum(atan2(y*u-x*v, x*u+y*v) for (x, y), (u, v) in zip(curl, curl[1:]))
                 assert sweep/tau > (.5 if sign > 0 else 1.5), (code, name)
+        stop = goals.HIT if sign > 0 else keeper.CONTACT
+        assert masks["root0"][stop] == masks["root0"][stop+3]
+        assert masks["root2"][stop] > masks["root2"][stop+3]
         openings = []
         for name, bud in layers.items():
             if not name.startswith("flower"):
@@ -222,7 +260,9 @@ def test_bloom_flight():
             assert bud["s"][-1][0] > (14 if name == "flower0" else 4)
         assert len(openings) >= 3
         if code == goals.BLOOM.code+10:
-            assert min(openings) <= contact and max(openings) > keeper.BREAK+20
+            assert contact <= min(openings) <= contact+2
+            assert keeper.BREAK+20 <= max(openings) <= end-5
+            assert layers["flower9"]["s"][end][0] > 14
 
 
 def test_trails():

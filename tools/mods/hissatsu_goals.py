@@ -541,7 +541,7 @@ def pressure(fx, wave, spray):
         ring.show(f, [b[0], b[1], z], euler([-27, 0, 0]), radius+2*load_pulse,
                   30*pulse(f, HIT-1, 6, 8)+21*load_pulse)
 
-    count = 10 if fx.goal == BLOOM else 16
+    count = 6 if fx.goal == BLOOM else 16
     for i in range(count):
         track = fx.part(f"rebound{i}", spray[i % len(spray)])
         angle = tau*i/count
@@ -837,8 +837,8 @@ class BloomTrail:
             self.tips.append((cone, root, step))
             self.surfaces.append((root, mesh))
 
-        buds = ([(113, 15, 15), (104, 24, 8), (151, 27, 13), (182, 18, 16), (218, 12, 17),
-                 (256, 14, 13), (291, 14, 19), (328, 12, 15), (367, 12, 17), (403, 23, 16)] if keeper
+        buds = ([(114, 14, 15), (96, 22, 8), (151, 27, 13), (182, 18, 16), (218, 12, 17),
+                 (256, 14, 13), (291, 14, 19), (328, 12, 15), (355, 14, 17), (382, 21, 17)] if keeper
                 else [(101, 17, 15), (98, 24, 7), (104, 10, 7)])
         for i, (s, height, size) in enumerate(buds):
             point, start = self.attachment(s, height)
@@ -847,8 +847,14 @@ class BloomTrail:
             self.flowers.append((flower, point, start, size))
 
     def trunk(self, i, lag):
+        # The spine leads. Each coil takes a little longer to catch up when the shot slows.
+        response = (1, .68, .48)[i]
+        fronts = [0.0]
+        for d in self.distance[1:]:
+            target = max(0, d-lag)
+            fronts.append(kit.lerp(fronts[-1], target, response))
         return bloom.Root(f"root{i}", lambda s: self.center(i, s), lambda s: self.radius(i, s),
-                          lambda f: max(0, self.distance[f]-lag), self.distance[-1]-lag, 5 if i else 6, 2*i+2)
+                          lambda f: fronts[f], self.distance[-1]-lag, 5 if i else 6, 2*i+2)
 
     def sample(self, s):
         for (a, p), (b, q) in zip(self.stations, self.stations[1:]):
@@ -866,7 +872,8 @@ class BloomTrail:
             radius, angle = self.coil(i, s)
             point[0] += (-1 if self.keeper else .65)*radius*sin(angle)
             if self.keeper:
-                point[1] = max(8, point[1]+5+.85*radius*cos(angle))
+                height = point[1]+5+.85*radius*cos(angle)
+                point[1] = 8+(height-8)*smooth(span(height, 8, 19))
             else:
                 point[1] = 16+6*cos(angle)
         return point
@@ -894,7 +901,8 @@ class BloomTrail:
             if i:
                 _, angle = self.coil(i, front)
                 up = [self.sign*sin(angle), cos(angle), 0]
-                curl = angle+(1.45 if self.keeper else 2.2)
+                wind = smooth(span(front/root.length, .45, .95))
+                curl = angle+1.45+.84*wind+.18*beat+.10*sin(.38*f+i*pi)
                 offset = unit([self.sign*sin(curl), .85*cos(curl), .5 if self.keeper else -1.6])
                 target = add3(b, scale3(offset, 8 if i == 1 else 12))
             else:
@@ -902,7 +910,7 @@ class BloomTrail:
                 target = sub3(b, scale3(unit(sub3(b, base)), bloom.TIP_GAP))
             target[2] += clearance
             radius = root.radius(front)*(1 if self.keeper else .85)
-            reach = dist(base, target)*smooth(span(seat, 0, 30))
+            reach = dist(base, target)*smooth(span(front, 0, 34))
             rotation = kit.aim(sub3(target, base), up)
             if not cone.vis[f-1]:
                 cone.show(f-1, root.centre(0), rotation, 0, 0)
@@ -946,27 +954,50 @@ class BloomFlight:
             "db_flame", "db_glow", "db_aura", "db_ring", "db_spark"])
         self.inner = fx.part("inner", flame, bloom.flame_cone_polygons(tint=(.42, 1, .34)))
         self.outer = fx.part("outer", flame, bloom.flame_cone_polygons(tint=(.94, .42, 1), seed=1.9))
+        self.inner.scroll_u = .9/bloom.KF
+        self.outer.scroll_u = -.7/bloom.KF
         fx.scroll["inner"] = (True, -2.6/bloom.KF)
         fx.scroll["outer"] = (True, -1.9/bloom.KF)
         self.core = fx.part("core", glow, bloom.square(1, (.65, 1, .55)))
         self.flare = fx.part("flare", aura, witch_fire_head())
         if not keeper:
             self.plume = fx.part("plume", aura, compressed_fire())
+        self.motes = [fx.part(f"mote{i}", self.spark, bloom.square()) for i in range(4)]
+
+    def sparks(self, f, b, eye, facing, beat):
+        side, up, axis = facing[:3], facing[3:6], facing[6:]
+        for i, mote in enumerate(self.motes):
+            cycle, tick = divmod(f+4*i, 16)
+            born = f-tick
+            if born < 0:
+                continue
+            age = tick/15
+            angle = 2.4*(4*cycle-i)+age*1.3
+            drift = add3(scale3(side, cos(angle)), scale3(up, sin(angle)))
+            origin = self.trail.path[born]
+            pos = lerp3(b, origin, .10)
+            pos = sub3(pos, scale3(axis, 1+7*age))
+            pos = add3(pos, scale3(drift, 4+13*age))
+            size = (8+beat*2)*(1-.56*age)
+            mote.show(f, pos, billboard(pos, eye, 10*f), size, 30*sin(pi*age)**.65)
 
     def show(self, f, b, eye, axis, run, beat, clearance=0):
         t = bloom.A_END+f/bloom.KF
         throb = .5+.5*sin(t*24)
         facing = kit.aim(axis)
-        width = run*(.98+.16*beat)
+        travel = self.trail.distance
+        advance = smooth(span(travel[f]-travel[max(f-2, 0)], 2, 20))
+        width = run*(.92+.17*beat+.12*throb)
         for tr, speed, radius, length, alpha in ((self.inner, 210, 11.5, 28, 18), (self.outer, -155, 17.5, 39, 12)):
             rot = mul3(euler([0,0,t*speed]), facing)
-            tr.show(f, b, rot, [radius*width, radius*width, length*run], alpha)
-        self.core.show(f, b, billboard(b, eye), 16+3*throb, 28)
+            tr.show(f, b, rot, [radius*width, radius*width, length*run*(.88+.24*advance)], alpha)
+        self.core.show(f, b, billboard(b, eye), 14.5+2.5*throb+4*beat, 25)
         press = 0 if self.keeper else smooth(span(f, NET-4, NET))
-        radius = (32+4*throb+4*beat)*(1-.85*press)
-        self.flare.show(f, b, billboard(b, eye, t*180), [radius, radius, 1-.97*press], 28)
+        radius = (32+5*throb+5*beat)*(1-.67*press)
+        self.flare.show(f, b, billboard(b, eye, t*180), [radius, radius, 1-.97*press], 24+5*beat)
         if not self.keeper:
             self.plume.show(f, b, kit.IDENTITY, [1, .8+.13*throb, 1.04+.12*beat+.04*sin(f)], 26*press)
+        self.sparks(f, b, eye, facing, beat)
         self.trail.show(f, b, eye, beat, clearance)
 
 
