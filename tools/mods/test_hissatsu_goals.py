@@ -20,22 +20,31 @@ def test_trails():
             path = effect_path(code)
             textures = kit.api.texture_sources([path+"/01.nsbmd"])
             tips = [name for name in textures if name.endswith("_tip")]
-            assert tips, code
+            assert tips or goal == goals.INFERNO, code
             for name in tips:
                 width, height, rgba = kit.api.nsbtx.decode(textures[name][1], name)
                 alpha = rgba[3::4]
                 assert max(alpha) and not any(alpha[(height-2)*width:]), (code, name)
             opacity = {m["name"]: m["alpha"]["data"] for m in materials(path)}
             if code == goal.code:
-                trail = {goals.ZEAL: "comet", goals.TEMPEST: "band0", goals.INFERNO: "trail0"}[goal]
-                assert all(opacity[trail][:goals.HIT+1]), code
-                for name in (trail, "fold0", "rebound0"):
+                trail = {goals.ZEAL: "comet", goals.TEMPEST: "band0", goals.INFERNO: "shot_trail"}[goal]
+                assert len(opacity[trail]) == goals.END+1 and min(opacity[trail]) >= 19, code
+                for name in ("fold0", "rebound0"):
                     alpha = opacity[name]
-                    assert alpha[goals.HIT] and not alpha[-1], (code, name)
+                    assert alpha[goals.HIT], (code, name)
                     assert max(a-b for a, b in zip(alpha, alpha[1:])) <= 8, (code, name)
-                assert not any(data[goals.END] for data in opacity.values()), code
+                meshes = kit.api.model_json(path+"/01.nsbmd")["meshes"]
+                joints = kit.api.motion_json(path+"/03.nsbca")["anims"][0]["joints"]
+                index = list(opacity).index(trail)
+                points = list(zip(*[iter(meshes[index]["positions"])]*3))
+                extent = [max(axis)-min(axis) for axis in zip(*points)]
+                for scale in joints[index+1]["s"][goals.HIT:]:
+                    assert max(d*s for d, s in zip(extent, scale)) > 20, code
             else:
-                assert all(opacity["beam"][keeper.CONTACT:keeper.END+1]), code
+                beam = "shot_trail" if goal == goals.INFERNO else "beam"
+                assert all(opacity[beam][keeper.CONTACT:keeper.END+1]), code
+            if goal == goals.INFERNO:
+                assert {"ri_brush", "ri_embers", "ri_head", "ri_bow", "ri_edge_a", "ri_edge_b"} <= textures.keys()
 
 
 def visible_poses(joint, alpha):
@@ -52,6 +61,11 @@ def test_net_clearance():
     for goal in goals.GOALS:
         path = effect_path(goal.code)
         net = goals.Net(goal.variant)
+        ball = kit.api.motion_json(f"model/pac/bal_pac/bal{goal.code}01.pac/02.nsbca")
+        path_keys = ball["anims"][0]["joints"][1]["t"]
+        assert len(path_keys) - 1 - goals.HIT >= 59
+        for f, point in enumerate(path_keys[goals.HIT:], goals.HIT):
+            assert net.stretch[f] > 15 and abs(path_keys[goals.HIT][2] - point[2]) < 3, (goal.command, f)
         meshes = kit.api.model_json(path+"/01.nsbmd")["meshes"]
         joints = kit.api.motion_json(path+"/03.nsbca")["anims"][0]["joints"]
         for material, joint, mesh in zip(materials(path), joints[1:], meshes, strict=True):

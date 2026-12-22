@@ -15,12 +15,12 @@ from crown_head_art import save
 from hissatsu_kit import (DATA, add3, billboard, ease_out, lerp3, pulse, scale3,
                           smooth, span, sub3, unit)
 from kaen_ippitsu import Track
-from nitro import author, effectmodel
+from nitro import author
 from nitro.author import euler, mul3
 
 NET = 27
 HIT = NET + 5
-END = NET + 32
+END = HIT + 59
 FRAMES = range(END + 1)
 
 
@@ -91,11 +91,11 @@ def camera(goal, positions, f):
     v = ease_out(span(f, NET, HIT+3), 2)
     w = smooth(span(f, HIT+1, END))
     if goal == ZEAL:
-        start, swing, pull, finish = [10, -4, 21], [35, 4, -8], [32, 6, 6], [17, -3, 2]
+        start, swing, pull, finish = [10, -4, 21], [35, 4, -8], [32, 6, 6], [22, -3, 2]
     elif goal == TEMPEST:
-        start, swing, pull, finish = [-19, 9, 20], [-38, -12, -12], [-31, -9, 3], [-14, -6, 8]
+        start, swing, pull, finish = [-19, 9, 20], [-38, -12, -12], [-31, -9, 3], [-22, -6, 8]
     else:
-        start, swing, pull, finish = [7, -13, 24], [33, 9, -8], [32, 11, 7], [15, 5, 9]
+        start, swing, pull, finish = [7, -13, 24], [33, 9, -8], [32, 11, 7], [22, 5, 9]
     offset = lerp3(lerp3(start, swing, u), lerp3(pull, finish, w), v)
     anchor = lerp3(b, positions[NET+1], .25*pulse(f, HIT, 4, 11))
     eye = add3(anchor, offset)
@@ -120,9 +120,9 @@ def motion(goal, positions):
     spins, squash = [], []
     angle = 0
     for f in FRAMES:
-        angle += 58 - 45*ease_out(span(f, HIT, END))
+        angle += 58 - 34*ease_out(span(f, HIT, END), 1.7)
         spins.append(euler([angle, angle*.43 if goal == TEMPEST else angle*.11, 0]))
-        crush = pulse(f, HIT, 2, 5)
+        crush = pulse(f, HIT, 2, 5) + .24*pulse(f, HIT+18, 6, 13)
         squash.append([1+.2*crush, 1+.2*crush, 1-.34*crush+.4*pulse(f, NET, 10, 3)])
     tracks["waist"]["r"] = spins
     tracks["add"]["s"] = squash
@@ -248,7 +248,9 @@ def pressure(fx, wave, spray):
             tr.show(f, pos, euler([0,0,spin]), [spread, min(spread, 14 if fx.goal==ZEAL else 5.4),
                     spread*(.35+.89*load)], 30*pulse(f, HIT+i, 4, 13))
         z = min(b[2]+2.4, fx.net.depth(f,b[0],b[1])-1)
-        ring.show(f, [b[0], b[1], z], euler([-27, 0, 0]), radius, 30*pulse(f, HIT-1, 6, 8))
+        surge = pulse(f, HIT+18, 7, 13) + pulse(f, HIT+43, 8, 14)
+        ring.show(f, [b[0], b[1], z], euler([-27, 0, 0]), radius+2*surge,
+                  30*pulse(f, HIT-1, 6, 8)+21*surge)
 
     for i in range(16):
         track = fx.part(f"rebound{i}", spray[i % len(spray)])
@@ -258,12 +260,13 @@ def pressure(fx, wave, spray):
         for f in range(NET+1, END+1):
             b = fx.positions[f]
             eye, _ = camera(fx.goal, fx.positions, f)
-            age = max(0, f-NET-1-delay)
+            burst, elapsed = divmod(f-NET-1, 24)
+            age = max(0, elapsed-delay)
             release = max(0, age-6)
             curl = {ZEAL: .03, TEMPEST: .32, INFERNO: -.054}[fx.goal]
             def point(t):
-                a = angle + curl*t
-                r = 1.2+speed*(.42*t+.45*max(0,t-4))
+                a = angle + curl*t + .4*burst
+                r = 1.2+speed*(.42*t+.45*max(0,t-4))*(.85 if burst else 1)
                 x = b[0] + r*cos(a)
                 y = b[1] + r*sin(a)
                 if fx.goal == INFERNO:
@@ -279,7 +282,7 @@ def pressure(fx, wave, spray):
                 continue
             width = (.92 if i%2 else 1.42)*(1-.6*span(release, 1, 12))
             track.show(f, lerp3(root,tip,.5), kit.ribbon(root,tip,eye), [width,length*.5,1],
-                       30*pulse(age, 6, 5, 16-i%4))
+                       (25 if burst else 30)*pulse(age, 6, 5, 16-i%4))
 
 
 class Finish:
@@ -287,6 +290,7 @@ class Finish:
         self.goal = goal
         self.net = Net(goal.variant)
         self.parts = []
+        self.scroll = {}
         self.positions = positions
 
     def part(self, name, texture, mesh=None):
@@ -300,14 +304,14 @@ class Finish:
             head = min(NET, f)
             axis = unit(sub3(self.positions[head+1], self.positions[max(0, head-3)]))
             tension = self.net.stretch[f]/16.5
-            run = (1-.67*tension)*(1-smooth(span(f, HIT, HIT+8)))
+            run = 1-tension*(.27+.07*cos((f-HIT)*tau/12))
             yield f, pos, eye, axis, run, pulse(f, HIT, 3, 7)
 
     def write(self):
         for track, _, polygons in self.parts:
             self.net.contain(track, polygons, self.positions)
         textures = {tex["name"]: tex for _, tex, _ in self.parts}
-        save(self.goal, 1, "goal", list(textures.values()), self.parts)
+        save(self.goal, 1, "goal", list(textures.values()), self.parts, self.scroll)
 
 
 def trail_texture(texture):
@@ -343,9 +347,8 @@ def red_shift(fx):
             tr.show(f, b, rot, [6*run, 6*run, 8*run], 29*run)
         press = smooth(span(f, NET-2, NET+2))
         front = add3(b, scale3(unit(sub3(eye, b)), 2.3*(1-press)))
-        burn = 1-smooth(span(f, HIT+3, END-4))
-        core.show(f, front, billboard(b, eye, f*13), (6+cos(f*.8))*(1-.62*press), 22*burn)
-        streak.show(f, front, billboard(b, eye), [13-10*press, .65+hit, 1], 19*burn)
+        core.show(f, front, billboard(b, eye, f*13), (6+cos(f*.8))*(1-.55*press), 22)
+        streak.show(f, front, billboard(b, eye), [13-10*press, .65+hit, 1], 19)
 
 
 def vortex(fx):
@@ -362,7 +365,7 @@ def vortex(fx):
         t = span(f, HIT, END)
         twist = f*21-235*t*t
         face = billboard(b, eye, twist)
-        halo.show(f, b, face, 2+2*run, 30*(1-t))
+        halo.show(f, b, face, 2+2*run, 30)
         for i, tr in enumerate(clouds):
             pos = sub3(b, scale3(axis, (4+i*11)*run))
             tr.show(f, pos, billboard(pos, eye, twist*.34+90*i), (10+7*i)*run, 27*run)
@@ -371,39 +374,46 @@ def vortex(fx):
         for i, tr in enumerate(bands):
             radius = 2+10*run
             tr.show(f, b, mul3(euler([0, 0, twist+120*i]), kit.aim(axis)),
-                    [radius, radius, 11*run+.35], 30*(1-smooth(t*2)))
+                    [radius, radius, 11*run+.35], 30)
         bolts.show(f, b, rot, [.7*run, .7*run, .85*run], (18+12*cos(f*2))*run)
 
 
 def inferno_textures():
-    plasma = lightning.paint((64, 64), inferno._plasma_core_shader)
-    textures = [*fire.make_textures().values(), *lightning.build(["elec_bolt_a", "elec_bolt_b", "elec_ring"]),
-                effectmodel.texture("ri_plasma", 64, 64, *plasma, inferno.PAL_PLASMA),
-                storm.texture("ri_flare", zeal.flare, fire.PAL_BRUSH_ORANGE, 64, 64)]
+    textures = [inferno.shot_head_texture(), inferno.brush_texture(), inferno.bow_texture(), inferno.ember_texture(),
+                *inferno.lightning_textures(), *lightning.build(["elec_ring"]), fire.make_textures()["ember"]]
     return {tex["name"]: tex for tex in textures}
+
+
+class InfernoFlight:
+    def __init__(self, fx, paint):
+        self.trail = fx.part("shot_trail", paint["ri_brush"], inferno.shot_trail())
+        self.embers = fx.part("embers", paint["ri_embers"], inferno.flame_edges())
+        self.head = fx.part("shot_head", paint["ri_head"], raion.square(32))
+        self.bolts = [fx.part(f"bolt{i}", paint[tex], inferno.shot_bolt(side))
+                      for i, (tex, side) in enumerate((("ri_edge_a", -1), ("ri_edge_b", 1)))]
+        fx.scroll = {"shot_trail": (True, -5.4/30), "embers": (False, -1.15/30),
+                     "bolt0": (False, -1.63/30), "bolt1": (False, -1.94/30)}
+        self.waves = [fx.part(f"bow{i}", paint["ri_bow"], inferno.bow_wave()) for i in range(2)]
+
+    def show(self, f, b, eye, axis, length, width, diameter):
+        t = f/30
+        frame = kit.aim(axis, up=sub3(eye, b))
+        for part in (self.trail, self.embers, *self.bolts):
+            part.show(f, b, frame, [width, width, length/100], 30)
+        for i, wave in enumerate(self.waves):
+            age = (t*1.25+.5*i) % 1
+            origin = add3(b, scale3(axis, width*7-length*.52*age**2))
+            wave.show(f, origin, frame, width*(19+36*ease_out(age,2)), 21*sin(pi*age)**.75)
+        self.head.show(f, b, billboard(b, eye, t*285), diameter/32, 30)
 
 
 def wildfire(fx):
     paint = inferno_textures()
-    bolt = paint["elec_bolt_a"]
-    plasma = fx.part("plasma", paint["ri_plasma"])
-    flare = fx.part("flare", paint["ri_flare"])
-    flames = [fx.part(f"trail{i}", trail_texture(paint[tex]), tapered_tail()) for i, tex in enumerate(("ki_rib_or", "ki_rib_sc", "ki_ip_red"))]
-    cage = fx.part("cage", bolt, raion.bolt_cage_mesh(8, 5, 5, 9, 3.6, 7.7))
-    forks = [fx.part(f"arc{i}", bolt, raion.burst_star_mesh(7, 3, 23, 5, i*.54)) for i in range(2)]
-    pressure(fx, paint["elec_ring"], [paint["ki_ember"], bolt, paint["ki_ip_red"]])
+    flight = InfernoFlight(fx, paint)
+    pressure(fx, paint["elec_ring"], [paint["ki_ember"], paint["ri_arc_b"], paint["ri_arc_a"]])
     for f, b, eye, axis, run, _ in fx.frames():
-        t = span(f, HIT, END)
-        face = billboard(b, eye)
-        for i, tr in enumerate(flames, -1):
-            back = add3(sub3(b, scale3(axis, 49)), [i*9, i*7+3*sin(f*.53+i), 0])
-            tr.show(f, lerp3(b, back, .50*run), kit.ribbon(back, b, eye), [3+6*run, dist(b, back)*.5*run, 1], 30*run)
-        flare.show(f, b, billboard(b, eye, 5*f), 3+7*run, 30*(1-t))
-        plasma.show(f, b, billboard(b, eye, f*19), 2+(4+sin(f*1.4))*run, 30*(1-t))
-        cage.show(f, b, mul3(euler([0, 0, f*28]), kit.aim(axis)), run, 30*run)
-        for i, tr in enumerate(forks):
-            rot = mul3(euler([87, 0, i*120+4*f]), face)
-            tr.show(f, b, rot, .57*run, (22+8*cos(f*1.9+i*pi))*run)
+        diameter = 6+12*(1-smooth(span(f, NET-4, HIT-1)))
+        flight.show(f, b, eye, axis, 71*run, .43*run, diameter)
 
 
 def special_goals():

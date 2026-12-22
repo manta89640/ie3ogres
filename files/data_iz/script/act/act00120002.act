@@ -67,7 +67,7 @@ function 1, 4097 {
                 play_se 2, L7 &
                 stop_bgm 0, 0, 1500 &
             }
-            at_frame 108 {
+            at_frame 172 {
                 fade_out 1
             }
         }

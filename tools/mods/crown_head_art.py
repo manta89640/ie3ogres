@@ -4,7 +4,7 @@ from math import cos, exp, hypot, pi, sin
 
 import hissatsu_kit as kit
 from castle_wall_art import paint_a5i3
-from effects import nsbma
+from effects import nsbma, nsbta
 from hissatsu_kit import (add3, billboard, ease_out, pulse, scale3, smooth,
                           span, sub3, unit)
 from kaen_ippitsu import Track
@@ -95,29 +95,40 @@ def stock(code, name):
     return stock_texture(name, f"effect3d/eff/eff{code}.pac/01.nsbmd", name, name)
 
 
-def save(move, slot, name, textures, parts):
+def save(move, slot, name, textures, parts, scroll=None):
     keys, clips = [], []
     for n, a, b in move.CUTS:
         if int(n) in move.EFFECTS[slot]:
             clips.append((n, len(keys), len(keys)+b-a))
             keys.extend(range(a, b+1))
     frames = len(keys)
-    meshes, joints, mats = [], [dict(t=None, r=None)], []
+    meshes, joints, mats, scrolling = [], [dict(t=None, r=None)], [], []
     white = dict(info=0x2000 | frames, const=32767)
     black = dict(info=0x2000 | frames, const=0)
     for i, (tr, texture, polygons) in enumerate(parts):
         tr.finalize()
         meshes.append(dict(name=tr.name, texture=texture["name"], polygons=polygons,
                            polyId=16*slot+i, alpha=tr.max_alpha, quadStrips=True, depthUpdate=tr.max_alpha == 31))
+        if scroll and tr.name in scroll:
+            repeat_s, step = scroll[tr.name]
+            meshes[-1]["repeat"] = (repeat_s, True)
+            scrolling.append(dict(name=tr.name,
+                scaleS=dict(last=frames, flags=48, const=4096), scaleT=dict(last=frames, flags=48, const=4096),
+                rotation=dict(last=frames, flags=32, const=0x10000000), transS=dict(last=frames, flags=48, const=0),
+                transT=dict(last=frames, flags=0, data=[round(step*f*4096) for f in keys])))
         joints.append({k: [getattr(tr, k)[f] for f in keys] for k in "trs"})
         mats.append(dict(name=tr.name, diffuse=white, ambient=white, specular=black, emission=black,
                          alpha=dict(info=frames, data=[tr.a[f] for f in keys])))
     material = dict(name=name, frames=frames, flag=1, materials=mats)
+    uv = ("05.bin", b"")
+    if scrolling:
+        pattern = dict(name=name, frames=frames, flag=1, mode=3, materials=scrolling)
+        uv = ("05.nsbta", nsbta.encode(dict(format="nsbta", version=1, anims=[pattern])))
     move.pack("effect3d/eff", "eff", slot, [
         ("00.efct", b"EFCT_20070702"+bytes(19)), ("01.nsbmd", effectmodel.build(name, meshes, textures)),
         ("02.ctb", move.clips("_ef", clips)), ("03.nsbca", author.build_nsbca(name, frames, joints)),
         ("04.nsbma", nsbma.encode(dict(format="nsbma", version=1, anims=[material]))),
-        ("05.bin", b""), ("06.bin", b"")])
+        uv, ("06.bin", b"")])
 
 
 def flare(x, y):
