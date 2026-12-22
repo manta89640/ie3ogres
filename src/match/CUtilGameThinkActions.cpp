@@ -226,7 +226,7 @@ void _ZN9CUtilGame24isPosThreatenedByOppUnitEP8FieldPosP4Unitll(void);
 void _ZN9CUtilGame24rollUnitPassTargetChanceEP4Unit(void);
 void _ZN9CUtilGame24setUnitDribbleHoldActionEP4Uniti(void);
 void _ZN9CUtilGame24triggerCpuAutoShootCheckEv(void);
-void _ZN9CUtilGame24updateMatchCameraOffsetBEv(void);
+void _ZN9CUtilGame18projectWithinRangeEP8FieldPosS1_S1_l(void);
 void _ZN9CUtilGame24updateUnitSetPieceMotionEP4Unit(void);
 void _ZN9CUtilGame25activateCommandEventTimerEiii(void);
 void _ZN9CUtilGame25applyTacticsMoveModifierAEP4UnitP8FieldPos(void);
@@ -5896,7 +5896,7 @@ L__ZN9CUtilGame22thinkActionWingSupportEP4Unit__021552C4:
     ldr r0, [r0]
     add r1, sp, #0x20
     mov r3, r6
-    bl _ZN9CUtilGame24updateMatchCameraOffsetBEv
+    bl _ZN9CUtilGame18projectWithinRangeEP8FieldPosS1_S1_l
     cmp r0, #0
     ldrne r1, [sp, #0x24]
     ldrne r0, [sp, #0x20]
@@ -6047,7 +6047,7 @@ L__ZN9CUtilGame22thinkActionWingSupportEP4Unit__021554B4:
     ldr r0, [r0]
     add r1, sp, #0x20
     mov r3, r7
-    bl _ZN9CUtilGame24updateMatchCameraOffsetBEv
+    bl _ZN9CUtilGame18projectWithinRangeEP8FieldPosS1_S1_l
     cmp r0, #0
     ldrne r1, [sp, #0x24]
     ldrne r0, [sp, #0x20]
@@ -6515,7 +6515,7 @@ L__ZN9CUtilGame21thinkActionKeeperRushEP4Unit__02155BF4:
     ldr r0, [r0]
     add r1, sp, #0x20
     mov r3, r11
-    bl _ZN9CUtilGame24updateMatchCameraOffsetBEv
+    bl _ZN9CUtilGame18projectWithinRangeEP8FieldPosS1_S1_l
     cmp r0, #0
     ldrne r1, [sp, #0x24]
     ldrne r0, [sp, #0x20]
@@ -6666,7 +6666,7 @@ L__ZN9CUtilGame21thinkActionKeeperRushEP4Unit__02155DD4:
     ldr r0, [r0]
     add r1, sp, #0x20
     mov r3, r7
-    bl _ZN9CUtilGame24updateMatchCameraOffsetBEv
+    bl _ZN9CUtilGame18projectWithinRangeEP8FieldPosS1_S1_l
     cmp r0, #0
     ldrne r1, [sp, #0x24]
     ldrne r0, [sp, #0x20]

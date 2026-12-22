@@ -121,13 +121,13 @@ void _ZN9CUtilGame22collectTeamRosterUnitsEiPtiii(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
 void _ZN9CUtilGame22setUnitActionParamByNoEti(void);
 void _ZN9CUtilGame22setUnitFieldPosPercentEtii(void);
-void _ZN9CUtilGame22updateMatchCameraFocusEv(void);
+void _ZN9CUtilGame16scriptToFieldPosEP8FieldPosiii(void);
 void _ZN9CUtilGame23getCurrentEncountRecordEv(void);
 void _ZN9CUtilGame24calcUnitCommandBasePowerEP4UnitiiihS1_i(void);
 void _ZN9CUtilGame24getActiveAntiShootRecordEv(void);
 void _ZN9CUtilGame24getAntiShootRecordBeforeEi(void);
-void _ZN9CUtilGame24updateMatchCameraOffsetAEv(void);
-void _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i(void);
+void _ZN9CUtilGame16fieldToScriptPosEP14ScriptFieldPoslli(void);
+void _ZN9CUtilGame24orientTacticsCoordinatesEPlS0_i(void);
 void _ZN9CUtilGame25getCurrentAntiShootRecordEv(void);
 void _ZN9CUtilGame27applyUnitStunAndReleaseBallEtti(void);
 void _ZN9CUtilGame28getRelativeDirectionToActionEP18SUnitFieldPresencePKh(void);
@@ -1169,7 +1169,7 @@ extern "C" asm void _Z20ScriptCmdSetUnitDirAP18CSceneScriptThreadP12SScriptEvent
     add r1, sp, #4
     add r2, sp, #0
     mov r3, #2
-    bl _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i
+    bl _ZN9CUtilGame24orientTacticsCoordinatesEPlS0_i
 L__Z20ScriptCmdSetUnitDirAP18CSceneScriptThreadP12SScriptEvent__0215C510:
     cmp r4, #0
     ldrne r0, [sp, #4]
@@ -1222,7 +1222,7 @@ extern "C" asm void _Z20ScriptCmdSetUnitDirBP18CSceneScriptThreadP12SScriptEvent
     add r1, sp, #0
     add r2, sp, #4
     mov r3, #2
-    bl _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i
+    bl _ZN9CUtilGame24orientTacticsCoordinatesEPlS0_i
 L__Z20ScriptCmdSetUnitDirBP18CSceneScriptThreadP12SScriptEvent__0215C5C4:
     cmp r4, #0
     ldrne r0, [sp, #4]
@@ -1269,7 +1269,7 @@ extern "C" asm void _Z22ScriptCmdSetUnitMotionP18CSceneScriptThreadP12SScriptEve
     add r1, sp, #4
     add r2, sp, #8
     mov r3, #2
-    bl _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i
+    bl _ZN9CUtilGame24orientTacticsCoordinatesEPlS0_i
 L__Z22ScriptCmdSetUnitMotionP18CSceneScriptThreadP12SScriptEvent__0215C660:
     ldr r0, =gUtilGame
     ldr r1, [sp]
@@ -1799,7 +1799,7 @@ L__Z22ScriptCmdCameraPresetBP18CSceneScriptThreadP12SScriptEvent__0215CE5C:
     ldr r3, [sp, #0x10]
     add r1, sp, #8
     add r2, sp, #0xc
-    bl _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i
+    bl _ZN9CUtilGame24orientTacticsCoordinatesEPlS0_i
 L__Z22ScriptCmdCameraPresetBP18CSceneScriptThreadP12SScriptEvent__0215CE7C:
     ldr r0, [sp, #0x10]
     str r0, [sp]
@@ -1915,7 +1915,7 @@ extern "C" asm void _Z26ScriptCmdSetMatchHudActiveP18CSceneScriptThreadP12SScrip
     add r1, sp, #8
     add r2, sp, #0xc
     mov r3, r4
-    bl _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i
+    bl _ZN9CUtilGame24orientTacticsCoordinatesEPlS0_i
 L__Z26ScriptCmdSetMatchHudActiveP18CSceneScriptThreadP12SScriptEvent__0215CFFC:
     ldr r0, [sp, #8]
     ldr r6, [sp, #0xc]
@@ -2334,7 +2334,7 @@ L__Z20ScriptCmdCameraMoveBP18CSceneScriptThreadP12SScriptEvent__0215D5E4:
     ldr r3, [sp, #0x18]
     add r1, sp, #0xc
     add r2, sp, #0x10
-    bl _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i
+    bl _ZN9CUtilGame24orientTacticsCoordinatesEPlS0_i
 L__Z20ScriptCmdCameraMoveBP18CSceneScriptThreadP12SScriptEvent__0215D604:
     ldr r0, [sp, #0x14]
     str r0, [sp]
@@ -2498,7 +2498,7 @@ extern "C" asm void _Z25ScriptCmdSetCameraOffsetAP18CSceneScriptThreadP12SScript
     str r0, [sp]
     ldr r0, [r7]
     ldmia r3, {r2, r3}
-    bl _ZN9CUtilGame24updateMatchCameraOffsetAEv
+    bl _ZN9CUtilGame16fieldToScriptPosEP14ScriptFieldPoslli
     cmp r0, #0
     beq L__Z25ScriptCmdSetCameraOffsetAP18CSceneScriptThreadP12SScriptEvent__0215DA1C
     ldr r12, [sp, #0xc]
@@ -2509,7 +2509,7 @@ extern "C" asm void _Z25ScriptCmdSetCameraOffsetAP18CSceneScriptThreadP12SScript
     add r2, sp, #4
     str r12, [sp, #8]
     str r4, [sp, #4]
-    bl _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i
+    bl _ZN9CUtilGame24orientTacticsCoordinatesEPlS0_i
     ldr r4, [sp, #8]
 L__Z25ScriptCmdSetCameraOffsetAP18CSceneScriptThreadP12SScriptEvent__0215DA1C:
     ldrsb r0, [r6, #0xb]
@@ -2559,7 +2559,7 @@ extern "C" asm void _Z25ScriptCmdSetCameraOffsetBP18CSceneScriptThreadP12SScript
     str r0, [sp]
     ldr r0, [r7]
     ldmia r3, {r2, r3}
-    bl _ZN9CUtilGame24updateMatchCameraOffsetAEv
+    bl _ZN9CUtilGame16fieldToScriptPosEP14ScriptFieldPoslli
     cmp r0, #0
     beq L__Z25ScriptCmdSetCameraOffsetBP18CSceneScriptThreadP12SScriptEvent__0215DAF0
     ldr r12, [sp, #0xc]
@@ -2570,7 +2570,7 @@ extern "C" asm void _Z25ScriptCmdSetCameraOffsetBP18CSceneScriptThreadP12SScript
     add r2, sp, #4
     str r12, [sp, #8]
     str r4, [sp, #4]
-    bl _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i
+    bl _ZN9CUtilGame24orientTacticsCoordinatesEPlS0_i
     ldr r4, [sp, #4]
 L__Z25ScriptCmdSetCameraOffsetBP18CSceneScriptThreadP12SScriptEvent__0215DAF0:
     ldrsb r0, [r6, #0xb]
@@ -2631,7 +2631,7 @@ extern "C" asm void _Z25ScriptCmdSetBallScriptPosP18CSceneScriptThreadP12SScript
     ldr r3, [sp, #0x18]
     add r1, sp, #0xc
     add r2, sp, #0x10
-    bl _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i
+    bl _ZN9CUtilGame24orientTacticsCoordinatesEPlS0_i
 L__Z25ScriptCmdSetBallScriptPosP18CSceneScriptThreadP12SScriptEvent__0215DBC0:
     cmp r4, #0
     ldrne r5, =gUtilGame
@@ -2667,7 +2667,7 @@ L__Z25ScriptCmdSetBallScriptPosP18CSceneScriptThreadP12SScriptEvent__0215DBC0:
     ldr r2, [sp, #0xc]
     ldr r3, [sp, #0x10]
     add r1, sp, #4
-    bl _ZN9CUtilGame22updateMatchCameraFocusEv
+    bl _ZN9CUtilGame16scriptToFieldPosEP8FieldPosiii
     cmp r0, #0
     beq L__Z25ScriptCmdSetBallScriptPosP18CSceneScriptThreadP12SScriptEvent__0215DC7C
     ldr r1, [sp, #4]
@@ -3001,7 +3001,7 @@ BOOL CSceneScriptThread::scriptCmdCameraPanA(SScriptEvent *event, s32 *result)
     MI_CpuFill8(argv, 0, sizeof(argv));
     event->next = this->evaluateArguments(event, argv);
     if (gUtilGame != NULL) {
-        gUtilGame->updateMatchCameraOffsetC(&argv[1].i, &argv[2].i, argv[3].i);
+        gUtilGame->orientTacticsCoordinates(&argv[1].i, &argv[2].i, argv[3].i);
     }
     this->direction->cameraPanA(argv[0].i, argv[1].i, argv[2].i, argv[3].i, argv[4].i, argv[5].i, argv[6].i);
     event->complete = 1;
@@ -3020,9 +3020,9 @@ BOOL CSceneScriptThread::scriptCmdCameraPanB(SScriptEvent *event, s32 *result)
     event->complete = 1;
     event->state++;
     s32 x = this->direction->cameraPanB(1, argv[0].i, argv[1].i, argv[2].i, argv[3].i);
-    s32 dummy = (s32)0x80000000;
+    s32 unusedZ = (s32)0x80000000;
     if (gUtilGame != NULL) {
-        gUtilGame->updateMatchCameraOffsetC(&x, &dummy, argv[1].i);
+        gUtilGame->orientTacticsCoordinates(&x, &unusedZ, argv[1].i);
     }
     if (result != NULL) {
         *result = x;
@@ -3037,13 +3037,13 @@ BOOL CSceneScriptThread::scriptCmdCameraPanC(SScriptEvent *event, s32 *result)
     event->next = this->evaluateArguments(event, argv);
     event->complete = 1;
     event->state++;
-    s32 y = this->direction->cameraPanB(0, argv[0].i, argv[1].i, argv[2].i, argv[3].i);
-    s32 dummy = (s32)0x80000000;
+    s32 z = this->direction->cameraPanB(0, argv[0].i, argv[1].i, argv[2].i, argv[3].i);
+    s32 unusedX = (s32)0x80000000;
     if (gUtilGame != NULL) {
-        gUtilGame->updateMatchCameraOffsetC(&dummy, &y, argv[1].i);
+        gUtilGame->orientTacticsCoordinates(&unusedX, &z, argv[1].i);
     }
     if (result != NULL) {
-        *result = y;
+        *result = z;
     }
     return TRUE;
 }
@@ -3056,7 +3056,7 @@ BOOL CSceneScriptThread::scriptCmdCameraPanD(SScriptEvent *event, s32 *result)
     event->complete = 1;
     event->state++;
     if (gUtilGame != NULL) {
-        gUtilGame->updateMatchCameraOffsetC(&argv[1].i, &argv[2].i, argv[3].i);
+        gUtilGame->orientTacticsCoordinates(&argv[1].i, &argv[2].i, argv[3].i);
     }
     this->direction->cameraPanC(argv[0].i, argv[1].i, argv[2].i, argv[3].i);
     if (result != NULL) {

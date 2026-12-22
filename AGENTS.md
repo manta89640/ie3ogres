@@ -273,6 +273,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - In the four CPU action rolls, pass an enum to an inline helper after reading the player
   and team rates. MWCC folds the formation adjustment selection to the correct byte.
 
+- In getFieldCoordinatePercent, compute the span inside each axis branch before reading
+  the origin. Disable common subexpressions and propagation to keep division setup intact.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

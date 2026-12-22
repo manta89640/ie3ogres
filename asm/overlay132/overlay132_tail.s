@@ -449,7 +449,7 @@
 .public _ZN9CUtilGame10hasTeamWonEii
 .public _ZN9CUtilGame22applyShootCommandBonusEP4UnitPK12SCommandInfo
 .public _ZN9CUtilGame22setTeamShootChainStateEii
-.public _ZN9CUtilGame22updateMatchCameraFocusEv
+.public _ZN9CUtilGame16scriptToFieldPosEP8FieldPosiii
 .public _ZN9CUtilGame17rollCpuMoveChanceEP4Unit
 .public _ZN9CUtilGame23updateShootBattleStateAEv
 .public _ZN9CUtilGame23updateShootBattleStateBEv
@@ -457,9 +457,9 @@
 .public _ZN9CUtilGame17rollCpuPassChanceEP4Unit
 .public _ZN9CUtilGame18rollCpuSkillChanceEP4Unit
 .public _ZN9CUtilGame24isPkKeeperGuaranteedSaveEi
-.public _ZN9CUtilGame24updateMatchCameraOffsetAEv
-.public _ZN9CUtilGame24updateMatchCameraOffsetBEv
-.public _ZN9CUtilGame24updateMatchCameraOffsetCEPlS0_i
+.public _ZN9CUtilGame16fieldToScriptPosEP14ScriptFieldPoslli
+.public _ZN9CUtilGame18projectWithinRangeEP8FieldPosS1_S1_l
+.public _ZN9CUtilGame24orientTacticsCoordinatesEPlS0_i
 .public _ZN9CUtilGame24updateShootChainSequenceEv
 
 

@@ -8005,7 +8005,7 @@ _020C396C:
 	beq _020C3998
 	add r0, sp, #0x2c
 	add r1, sp, #0x30
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _020C3998:
 	ldr r0, [sp, #0x2c]
 	ldr r1, [sp, #0x30]
@@ -14762,7 +14762,7 @@ _020C98D0:
 	beq _020C9904
 	add r0, sp, #0xc
 	add r1, sp, #0x8
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _020C9904:
 	ldr r1, [r6, #0x88]
 	ldrb r0, [r1, #0x85]
@@ -14854,7 +14854,7 @@ _020C9A24:
 	beq _020C9A58
 	add r0, sp, #0xc
 	add r1, sp, #0x8
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _020C9A58:
 	mov r4, #0x0
 _020C9A5C:
@@ -14924,7 +14924,7 @@ _020C9B20:
 	beq _020C9B54
 	add r0, sp, #0xc
 	add r1, sp, #0x8
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _020C9B54:
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #0x8]
@@ -14984,7 +14984,7 @@ _020C9BF8:
 	beq _020C9C2C
 	add r0, sp, #0xc
 	add r1, sp, #0x8
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _020C9C2C:
 	ldr r2, [sp, #0xc]
 	ldr r3, [sp, #0x8]
@@ -15055,7 +15055,7 @@ _020C9D04:
 	beq _020C9D2C
 	add r0, sp, #0xc
 	add r1, sp, #0x8
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _020C9D2C:
 	b _020C9A5C
 _020C9D30:
@@ -15295,7 +15295,7 @@ _020CA050:
 	beq _020CA084
 	add r0, sp, #0x20
 	add r1, sp, #0x1c
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _020CA084:
 	ldr r2, [r6, #0x88]
 	ldrb r1, [r2, #0x85]
@@ -15388,7 +15388,7 @@ _020CA1A4:
 	beq _020CA1D8
 	add r0, sp, #0x20
 	add r1, sp, #0x1c
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _020CA1D8:
 	mov r0, r7
 	mov r4, #1
@@ -15593,7 +15593,7 @@ _020CA48C:
 	beq _020CA4C0
 	add r0, sp, #0x20
 	add r1, sp, #0x1c
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _020CA4C0:
 	ldr r2, [r6, #0x88]
 	ldrb r0, [r2, #0x85]
@@ -15704,7 +15704,7 @@ _020CA624:
 	beq _020CA658
 	add r0, sp, #0x20
 	add r1, sp, #0x1c
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _020CA658:
 	ldr r0, [sp, #8]
 	mov r5, #1
@@ -48359,7 +48359,7 @@ _020E66FC:
 	ble _020E6734
 	add r0, sp, #0x18
 	add r1, sp, #0x14
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _020E6734:
 	ldr r0, _020E6DB0 ; =0x020EAB04
 	ldr r1, [sp, #0x18]

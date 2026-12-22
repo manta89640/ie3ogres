@@ -13,7 +13,7 @@
 .public _fsub
 .public _ffix
 .public _Z14GetUserTeamIdxv
-.public _Z20UpdateMatchCameraPanii
+.public _Z20FlipFieldCoordinatesPlS_
 .public _ZN4Unit20getActiveWirelessAidEv
 .public FUN_ov1_020db97c
 .public gBall

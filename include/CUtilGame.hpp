@@ -79,6 +79,11 @@ struct STacticsState {
     void setDurationB(int dur);
 };
 
+struct ScriptFieldPos {
+    int x;
+    int z;
+};
+
 struct SFormationSlot {
     u8 positionType;
     s8 shootRateAdjustment;
@@ -473,10 +478,10 @@ public:
     int getFieldCoordinatePercent(fx32 coordinate, BOOL horizontal);
     fx32 getFieldCoordinateAtPercent(int percent, BOOL horizontal);
     int countTeamUnitsAheadOfY(int attackingTeam, int countedTeam, fx32 y, u32 filterFlags, int excludedUnitIdx);
-    void updateMatchCameraFocus(void);
-    void updateMatchCameraOffsetA(void);
-    void updateMatchCameraOffsetB(void);
-    void updateMatchCameraOffsetC(s32 *x, s32 *y, int mode);
+    BOOL scriptToFieldPos(FieldPos *out, int x, int z, int mode);
+    BOOL fieldToScriptPos(ScriptFieldPos *out, fx32 x, fx32 z, int mode);
+    BOOL projectWithinRange(FieldPos *out, FieldPos *start, FieldPos *target, fx32 range);
+    void orientTacticsCoordinates(s32 *x, s32 *z, int mode);
     void updateBallCameraCenterOffset(void);
     BOOL isPastFarShootLine(int teamIdx, fx32 y);
     void onShootGoalEvent(Unit *unit);
@@ -1061,6 +1066,7 @@ BOOL IsAngleWithinRange(u16 angleA, u16 angleB, u16 maxDiff);
 BOOL IsCoordInFieldRect(fx32 x, fx32 y, const FieldRect *rect);
 u16 CalcAngleBetweenPos(const void *from, const void *to);
 BOOL AreUnitsSameTeam(Unit *a, Unit *b);
+void FlipFieldCoordinates(fx32 *x, fx32 *z);
 BOOL ClampPosToFieldBounds(fx32 *ioX, fx32 *ioY);
 BOOL IsYInFieldBounds(fx32 y);
 BOOL IsPointInFieldRect(const FieldRect *rect, fx32 x, fx32 y);

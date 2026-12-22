@@ -324,7 +324,7 @@
 .public _ZN7Archive5CloseEP9SFileDatai
 .public unk_0209A4E4
 .public _ZN9CUtilGame22getTeamShootChainStateEi
-.public _Z20UpdateMatchCameraPanii
+.public _Z20FlipFieldCoordinatesPlS_
 .public FUN_ov16_020f02f0
 .public FUN_02046e28
 .public FUN_ov16_020f02d0

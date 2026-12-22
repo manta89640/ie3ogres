@@ -337,7 +337,7 @@
 .public FX_Atan2Idx
 .public _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
 .public _ZN4Unit10getTeamIdxEv
-.public _ZN9CUtilGame24updateMatchCameraOffsetBEv
+.public _ZN9CUtilGame18projectWithinRangeEP8FieldPosS1_S1_l
 .public _Z16AngleToDirectiont
 .public g3DFieldSprite
 .public gBall
@@ -350,7 +350,7 @@
 .public _ZN9CUtilGame27resetFieldAndDefenseTargetsEv
 .public _Z24ResetPlayScreenBallPlanePv
 .public _ZN4Unit14clearWaypointsEv
-.public _ZN9CUtilGame22updateMatchCameraFocusEv
+.public _ZN9CUtilGame16scriptToFieldPosEP8FieldPosiii
 .public gFieldBounds
 .public _Z7GetUniti
 .public FUN_ov1_020e2830

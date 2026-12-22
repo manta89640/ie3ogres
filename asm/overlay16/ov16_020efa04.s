@@ -644,14 +644,14 @@ FUN_ov16_020f0238: ; 0x020F0238
 	bx lr
 	arm_func_end FUN_ov16_020f0238
 
-	arm_func_start _Z20UpdateMatchCameraPanii
-_Z20UpdateMatchCameraPanii: ; 0x020F025C
+	arm_func_start _Z20FlipFieldCoordinatesPlS_
+_Z20FlipFieldCoordinatesPlS_: ; 0x020F025C
 	ldr r12, [r0]
 	cmp r12, #0x80000000
 	ldrne r2, [r1]
 	cmpne r2, #0x80000000
 	bxeq lr
-	ldr r2, _020F0294 ; =0x0209A720
+	ldr r2, flipCoordinatesFieldEnv ; =0x0209A720
 	ldr r3, [r2, #0xd4]
 	rsb r3, r12, r3, lsl #1
 	str r3, [r0]
@@ -660,8 +660,8 @@ _Z20UpdateMatchCameraPanii: ; 0x020F025C
 	rsb r0, r0, r2, lsl #1
 	str r0, [r1]
 	bx lr
-_020F0294: .word gFieldEnvData
-	arm_func_end _Z20UpdateMatchCameraPanii
+flipCoordinatesFieldEnv: .word gFieldEnvData
+	arm_func_end _Z20FlipFieldCoordinatesPlS_
 
 	arm_func_start _Z17FlipFieldPositionPv
 _Z17FlipFieldPositionPv: ; 0x020F0298

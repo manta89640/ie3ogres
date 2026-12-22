@@ -44,7 +44,6 @@ extern u8 gSpecialRuleCtxB[];
 extern "C" {
 void _ZN9CUtilGame19setCommandPauseFlagEii(void);
 void _Z21SetTeamTacticsModeRawPvii(void);
-void _Z10IsUserTeami(void);
 void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16AngleToDirectiont(void);
 void _Z16GetUnitPitchSideP4Unit(void);
@@ -57,9 +56,7 @@ void _Z18IsAngleWithinRangettt(void);
 void _Z18IsPointInFieldRectPK9FieldRectll(void);
 void _Z20GetOpponentPitchSideP4Unit(void);
 void _Z20SetMatchCameraTargetii(void);
-void _Z20UpdateMatchCameraPanii(void);
 void _Z21ClampAngleToHalfRanget(void);
-void _Z21ClampPosToFieldBoundsPlS_(void);
 void _Z21IsMatchCameraInvertedv(void);
 void _Z21NotifyPlayScreenEventi(void);
 void _Z22CheckMatchSpecialRuleAPv(void);
@@ -82,7 +79,6 @@ void _ZN11CLogicThink21getSpecialMatchRuleIdEv(void);
 void _ZN11CLogicThink22getUnitStatBonusByRuleEP4Uniti(void);
 void _ZN11STeamRoster9getUnitNoEi(void);
 void _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit(void);
-void _ZN13STacticsState10getTeamIdxEv(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit11getSaveDataEv(void);
@@ -109,8 +105,6 @@ void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16getUnitPassRangeEP4Unit(void);
 void _ZN9CUtilGame16setUnitMoveSpeedEP4Unitl(void);
 void _ZN9CUtilGame16stopUnitMovementEP4Unit(void);
-void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
-void _ZN9CUtilGame17isMatchHudVisibleEv(void);
 void _ZN9CUtilGame17isMiniMatchActiveEv(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame17updatePkTurnStateEv(void);
@@ -124,9 +118,6 @@ void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
 void _ZN9CUtilGame19onMatchClockStartedEv(void);
-void _ZN9CUtilGame25getFieldCoordinatePercentEli(void);
-void _ZN9CUtilGame27getFieldCoordinateAtPercentEii(void);
-void _ZN9CUtilGame21getActiveTacticsStateEv(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame22isUnitInLongShootRangeEP4Unitll(void);
 void _ZN9CUtilGame24getAntiShootRecordBeforeEi(void);
@@ -2693,48 +2684,28 @@ BOOL CUtilGame::isMatchHudVisible(void)
     return this->isMiniMatchActive() == 20;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
 int CUtilGame::getFieldCoordinatePercent(fx32 coordinate, BOOL horizontal)
 {
     const stRectFx32 *bounds = &gFieldBounds;
     int result = 0;
     if (bounds != NULL) {
-        fx32 end, start;
+        fx32 span, start;
         if (horizontal) {
-            end = bounds->x1;
+            span = bounds->x1 - bounds->x0;
             start = bounds->x0;
         } else {
-            end = bounds->z1;
+            span = bounds->z1 - bounds->z0;
             start = bounds->z0;
         }
-        fx32 span = end - start;
         coordinate -= start;
         result = coordinate * 100 / span;
     }
     return result;
 }
-#else
-asm int CUtilGame::getFieldCoordinatePercent(fx32 coordinate, BOOL horizontal)
-{
-    stmfd sp!, {r3, lr}
-    ldr r3, =gFieldBounds
-    mov r0, #0
-    cmp r3, #0
-    ldmeqfd sp!, {r3, pc}
-    cmp r2, #0
-    ldrne r0, [r3, #8]
-    ldrne r3, [r3]
-    ldreq r0, [r3, #0xc]
-    ldreq r3, [r3, #4]
-    sub r2, r0, r3
-    sub r1, r1, r3
-    mov r0, #0x64
-    mul r0, r1, r0
-    mov r1, r2
-    bl _s32_div_f
-    ldmfd sp!, {r3, pc}
-}
-#endif
+#pragma pop
 
 fx32 CUtilGame::getFieldCoordinateAtPercent(int percent, BOOL horizontal)
 {
@@ -2822,377 +2793,141 @@ int CUtilGame::getUnitEffectiveStat(int statType, Unit *unit)
     return value * percent / 100;
 }
 
-#ifdef NONMATCHING
-void CUtilGame::updateMatchCameraFocus(void)
-{
+enum ScriptCoordinateMode { FromFieldCenter, FromFieldCorner, FieldPercent };
 
-}
-#else
-asm void CUtilGame::updateMatchCameraFocus(void)
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+BOOL CUtilGame::scriptToFieldPos(FieldPos *out, int x, int z, int mode)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    movs r7, r1
-    mov r8, r0
-    mov r6, r2
-    mov r5, r3
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
-    ldr r4, =gFieldBounds
-    cmp r4, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
-    ldr r1, [sp, #0x18]
-    cmp r1, #0
-    beq f72_L5
-    cmp r1, #1
-    beq f72_L0
-    cmp r1, #2
-    bne f72_L5
-    mov r1, r6
-    mov r2, #1
-    bl _ZN9CUtilGame27getFieldCoordinateAtPercentEii
-    str r0, [r7]
-    mov r0, r8
-    mov r1, r5
-    mov r2, #0
-    bl _ZN9CUtilGame27getFieldCoordinateAtPercentEii
-    b f72_L10
-f72_L0:
-    cmp r6, #0
-    mov r0, r6, lsl #0xc
-    ble f72_L1
-    bl _fflt
-    mov r1, r0
-    mov r0, #0x3f000000
-    bl _fadd
-    b f72_L2
-f72_L1:
-    bl _fflt
-    mov r1, #0x3f000000
-    bl _fsub
-f72_L2:
-    bl _ffix
-    ldr r1, [r4]
-    cmp r5, #0
-    add r0, r1, r0
-    str r0, [r7]
-    mov r0, r5, lsl #0xc
-    ble f72_L3
-    bl _fflt
-    mov r1, r0
-    mov r0, #0x3f000000
-    bl _fadd
-    b f72_L4
-f72_L3:
-    bl _fflt
-    mov r1, #0x3f000000
-    bl _fsub
-f72_L4:
-    bl _ffix
-    ldr r1, [r4, #4]
-    add r0, r1, r0
-    b f72_L10
-f72_L5:
-    cmp r6, #0
-    mov r0, r6, lsl #0xc
-    ble f72_L6
-    bl _fflt
-    mov r1, r0
-    mov r0, #0x3f000000
-    bl _fadd
-    b f72_L7
-f72_L6:
-    bl _fflt
-    mov r1, #0x3f000000
-    bl _fsub
-f72_L7:
-    bl _ffix
-    ldr r1, [r4]
-    cmp r5, #0
-    add r6, r1, r0
-    mov r0, r5, lsl #0xc
-    ble f72_L8
-    bl _fflt
-    mov r1, r0
-    mov r0, #0x3f000000
-    bl _fadd
-    b f72_L9
-f72_L8:
-    bl _fflt
-    mov r1, #0x3f000000
-    bl _fsub
-f72_L9:
-    bl _ffix
-    ldmia r4, {r1, r3}
-    ldr r2, [r4, #8]
-    add r3, r3, r0
-    sub r0, r2, r1
-    add r0, r6, r0, asr #1
-    str r0, [r7]
-    ldr r1, [r4, #0xc]
-    ldr r0, [r4, #4]
-    sub r0, r1, r0
-    add r0, r3, r0, asr #1
-f72_L10:
-    str r0, [r7, #4]
-    ldr r1, [r7]
-    ldr r0, [r4]
-    cmp r1, r0
-    strlt r0, [r7]
-    blt f72_L11
-    ldr r0, [r4, #8]
-    cmp r1, r0
-    strgt r0, [r7]
-f72_L11:
-    ldr r1, [r7, #4]
-    ldr r0, [r4, #4]
-    cmp r1, r0
-    strlt r0, [r7, #4]
-    blt f72_L12
-    ldr r0, [r4, #0xc]
-    cmp r1, r0
-    strgt r0, [r7, #4]
-f72_L12:
-    mov r0, #1
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    if (out == NULL) {
+        return FALSE;
+    }
+    const stRectFx32 *bounds = &gFieldBounds;
+    if (bounds == NULL) {
+        return FALSE;
+    }
+    switch (mode) {
+    case FieldPercent:
+        out->x = getFieldCoordinateAtPercent(x, TRUE);
+        out->z = getFieldCoordinateAtPercent(z, FALSE);
+        break;
+    case FromFieldCorner:
+        out->x = bounds->x0 + FX32_CONST(x);
+        out->z = bounds->z0 + FX32_CONST(z);
+        break;
+    case FromFieldCenter:
+    default:
+        x = bounds->x0 + FX32_CONST(x);
+        z = bounds->z0 + FX32_CONST(z);
+        out->x = x + ((bounds->x1 - bounds->x0) >> 1);
+        out->z = z + ((bounds->z1 - bounds->z0) >> 1);
+        break;
+    }
+    if (out->x < bounds->x0) {
+        out->x = bounds->x0;
+    } else if (out->x > bounds->x1) {
+        out->x = bounds->x1;
+    }
+    if (out->z < bounds->z0) {
+        out->z = bounds->z0;
+    } else if (out->z > bounds->z1) {
+        out->z = bounds->z1;
+    }
+    return TRUE;
 }
-#endif
+#pragma pop
 
-#ifdef NONMATCHING
-void CUtilGame::updateMatchCameraOffsetA(void)
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+BOOL CUtilGame::fieldToScriptPos(ScriptFieldPos *out, fx32 x, fx32 z, int mode)
 {
+    if (out == NULL) {
+        return FALSE;
+    }
+    const stRectFx32 *bounds = &gFieldBounds;
+    if (bounds == NULL) {
+        return FALSE;
+    }
+    fx32 dx, dz;
+    switch (mode) {
+    case FieldPercent:
+        out->x = getFieldCoordinatePercent(x, TRUE);
+        out->z = getFieldCoordinatePercent(z, FALSE);
+        break;
+    case FromFieldCorner:
+        dx = x - bounds->x0;
+        dz = z - bounds->z0;
+        out->x = dx / FX32_ONE;
+        out->z = dz / FX32_ONE;
+        break;
+    case FromFieldCenter:
+    default:
+        x -= (bounds->x1 - bounds->x0) >> 1;
+        z -= (bounds->z1 - bounds->z0) >> 1;
+        dx = x - bounds->x0;
+        dz = z - bounds->z0;
+        out->x = dx / FX32_ONE;
+        out->z = dz / FX32_ONE;
+        break;
+    }
+    return TRUE;
+}
+#pragma pop
 
-}
-#else
-asm void CUtilGame::updateMatchCameraOffsetA(void)
+BOOL CUtilGame::projectWithinRange(FieldPos *out, FieldPos *start, FieldPos *target, fx32 range)
 {
-    stmfd sp!, {r4, r5, r6, lr}
-    movs r5, r1
-    mov r6, r0
-    mov r4, r3
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    ldr lr, =gFieldBounds
-    cmp lr, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    ldr r1, [sp, #0x10]
-    cmp r1, #0
-    beq f73_L1
-    cmp r1, #1
-    beq f73_L0
-    cmp r1, #2
-    bne f73_L1
-    mov r1, r2
-    mov r2, #1
-    bl _ZN9CUtilGame25getFieldCoordinatePercentEli
-    str r0, [r5]
-    mov r0, r6
-    mov r1, r4
-    mov r2, #0
-    bl _ZN9CUtilGame25getFieldCoordinatePercentEli
-    b f73_L3
-f73_L0:
-    ldr r1, [lr]
-    ldr r0, [lr, #4]
-    sub r3, r2, r1
-    sub r2, r4, r0
-    b f73_L2
-f73_L1:
-    ldr r3, [lr]
-    ldr r1, [lr, #0xc]
-    ldmib lr, {r0, r12}
-    sub r12, r12, r3
-    sub r1, r1, r0
-    sub r2, r2, r12, asr #1
-    sub r1, r4, r1, asr #1
-    sub r3, r2, r3
-    sub r2, r1, r0
-f73_L2:
-    mov r0, r3, asr #0xb
-    mov r1, r2, asr #0xb
-    add r0, r3, r0, lsr #20
-    add r1, r2, r1, lsr #20
-    mov r2, r0, asr #0xc
-    mov r0, r1, asr #0xc
-    str r2, [r5]
-f73_L3:
-    str r0, [r5, #4]
-    mov r0, #1
-    ldmfd sp!, {r4, r5, r6, pc}
+    if (calcFieldDistance(start, target) > range) {
+        if (out != NULL) {
+            out->x = FX32_MIN;
+            out->z = FX32_MIN;
+        }
+        return FALSE;
+    }
+    u16 angle = FX_Atan2Idx(target->z - start->z, target->x - start->x);
+    if (out != NULL) {
+        fx32 x = start->x + FX_Mul(range, FX_CosIdx(angle));
+        fx32 z = start->z + FX_Mul(range, FX_SinIdx(angle));
+        out->x = x;
+        out->z = z;
+        ClampPosToFieldBounds(&out->x, &out->z);
+    }
+    return TRUE;
 }
-#endif
 
-#ifdef NONMATCHING
-void CUtilGame::updateMatchCameraOffsetB(void)
+void CUtilGame::orientTacticsCoordinates(s32 *x, s32 *z, int mode)
 {
-
+    if (x == NULL || z == NULL) {
+        return;
+    }
+    if (!isMatchHudVisible()) {
+        return;
+    }
+    STacticsState *tactics = getActiveTacticsState();
+    if (tactics == NULL || IsUserTeam(tactics->getTeamIdx())) {
+        return;
+    }
+    switch (mode) {
+    case FieldPercent:
+        *x = 100 - *x;
+        *z = 100 - *z;
+        break;
+    case FromFieldCorner: {
+        fx32 fieldX = FX32_CONST(*x);
+        fx32 fieldZ = FX32_CONST(*z);
+        FlipFieldCoordinates(&fieldX, &fieldZ);
+        *x = fieldX / FX32_ONE;
+        *z = fieldZ / FX32_ONE;
+        break;
+    }
+    case FromFieldCenter:
+    default:
+        *x = -*x;
+        *z = -*z;
+        break;
+    }
 }
-#else
-asm void CUtilGame::updateMatchCameraOffsetB(void)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r4, r2
-    mov r6, r3
-    mov r5, r1
-    mov r1, r4
-    mov r2, r6
-    bl _ZN9CUtilGame17calcFieldDistanceEPvS0_
-    ldr r1, [sp, #0x10]
-    cmp r0, r1
-    ble f74_L0
-    cmp r5, #0
-    movne r0, #0x80000000
-    strne r0, [r5]
-    strne r0, [r5, #4]
-    mov r0, #0
-    ldmfd sp!, {r4, r5, r6, pc}
-f74_L0:
-    ldr r0, [r4, #4]
-    ldr r1, [r4]
-    ldmia r6, {r2, r3}
-    sub r0, r3, r0
-    sub r1, r2, r1
-    bl FX_Atan2Idx
-    cmp r5, #0
-    beq f74_L1
-    mov r0, r0, asr #4
-    mov r1, r0, lsl #1
-    add r0, r1, #1
-    ldr r2, =FX_SinCosTable_
-    mov r1, r1, lsl #1
-    mov r0, r0, lsl #1
-    ldrsh r1, [r2, r1]
-    ldr r12, [sp, #0x10]
-    ldrsh r0, [r2, r0]
-    smull r1, r2, r12, r1
-    adds r3, r1, #0x800
-    smull r1, r0, r12, r0
-    adc r2, r2, #0
-    adds r1, r1, #0x800
-    mov r3, r3, lsr #0xc
-    orr r3, r3, r2, lsl #20
-    ldr r12, [r4, #4]
-    adc r0, r0, #0
-    mov r1, r1, lsr #0xc
-    orr r1, r1, r0, lsl #20
-    ldr r2, [r4]
-    add r3, r12, r3
-    add r2, r2, r1
-    mov r0, r5
-    add r1, r5, #4
-    stmia r5, {r2, r3}
-    bl _Z21ClampPosToFieldBoundsPlS_
-f74_L1:
-    mov r0, #1
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
-
-#ifdef NONMATCHING
-void CUtilGame::updateMatchCameraOffsetC(s32 *x, s32 *y, int mode)
-{
-
-}
-#else
-asm void CUtilGame::updateMatchCameraOffsetC(s32 *x, s32 *y, int mode)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #8
-    mov r4, r2
-    movs r5, r1
-    cmpne r4, #0
-    mov r7, r0
-    mov r6, r3
-    addeq sp, sp, #8
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    bl _ZN9CUtilGame17isMatchHudVisibleEv
-    cmp r0, #0
-    addeq sp, sp, #8
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    mov r0, r7
-    bl _ZN9CUtilGame21getActiveTacticsStateEv
-    cmp r0, #0
-    addeq sp, sp, #8
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-    bl _ZN13STacticsState10getTeamIdxEv
-    bl _Z10IsUserTeami
-    cmp r0, #0
-    addne sp, sp, #8
-    ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
-    cmp r6, #0
-    beq f75_L5
-    cmp r6, #1
-    beq f75_L0
-    cmp r6, #2
-    bne f75_L5
-    ldr r0, [r5]
-    add sp, sp, #8
-    rsb r0, r0, #0x64
-    str r0, [r5]
-    ldr r0, [r4]
-    rsb r0, r0, #0x64
-    str r0, [r4]
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-f75_L0:
-    ldr r0, [r5]
-    cmp r0, #0
-    mov r0, r0, lsl #0xc
-    ble f75_L1
-    bl _fflt
-    mov r1, r0
-    mov r0, #0x3f000000
-    bl _fadd
-    b f75_L2
-f75_L1:
-    bl _fflt
-    mov r1, #0x3f000000
-    bl _fsub
-f75_L2:
-    bl _ffix
-    str r0, [sp, #4]
-    ldr r0, [r4]
-    cmp r0, #0
-    mov r0, r0, lsl #0xc
-    ble f75_L3
-    bl _fflt
-    mov r1, r0
-    mov r0, #0x3f000000
-    bl _fadd
-    b f75_L4
-f75_L3:
-    bl _fflt
-    mov r1, #0x3f000000
-    bl _fsub
-f75_L4:
-    bl _ffix
-    str r0, [sp]
-    add r0, sp, #4
-    add r1, sp, #0
-    bl _Z20UpdateMatchCameraPanii
-    ldr r1, [sp, #4]
-    mov r0, r1, asr #0xb
-    add r0, r1, r0, lsr #20
-    mov r0, r0, asr #0xc
-    str r0, [r5]
-    ldr r1, [sp]
-    add sp, sp, #8
-    mov r0, r1, asr #0xb
-    add r0, r1, r0, lsr #20
-    mov r0, r0, asr #0xc
-    str r0, [r4]
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-f75_L5:
-    ldr r0, [r5]
-    rsb r0, r0, #0
-    str r0, [r5]
-    ldr r0, [r4]
-    rsb r0, r0, #0
-    str r0, [r4]
-    add sp, sp, #8
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
 
 void CUtilGame::setMatchActive(int mode)
 {

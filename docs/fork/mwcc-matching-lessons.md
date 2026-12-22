@@ -801,3 +801,11 @@ The four CPU action rolls share an inline helper after the player and team
 rates have been loaded. A constant action enum folds to a single signed field
 load. Declaring the loop limit before the slot preserves r7 for the limit.
 The separate labels at offsets 1 through 4 are fields of the formation slots.
+
+### Field coordinate conversions
+
+In `getFieldCoordinatePercent`, computing the span in each branch before the
+origin keeps the divisor in r2 with common subexpressions and propagation
+disabled. In `scriptToFieldPos`, assigning the converted coordinates back to
+the parameters in the centered case preserves both inputs in saved registers.
+In the inverse conversion compute both offsets before writing either result.

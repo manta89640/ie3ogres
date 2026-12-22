@@ -4655,7 +4655,7 @@ _0203B5C4:
 	ldr r0, _0203B854 ; 0x02099EF0
 	ldr r2, [r5, #0x84]
 	ldr r0, [r0]
-	bl _ZN9CUtilGame24updateMatchCameraOffsetBEv
+	bl _ZN9CUtilGame18projectWithinRangeEP8FieldPosS1_S1_l
 	ldr r0, [sp, #0x14]
 	cmp r0, #0x80000000
 	ldreq r0, [sp, #0x18]
@@ -5269,7 +5269,7 @@ _0203BE18:
 	ldr r3, [sp, #8]
 	ldr r0, [r0]
 	add r1, sp, #0xc
-	bl _ZN9CUtilGame22updateMatchCameraFocusEv
+	bl _ZN9CUtilGame16scriptToFieldPosEP8FieldPosiii
 	cmp r0, #0
 	addeq sp, sp, #0x14
 	subeq r0, r5, #0xd
@@ -5529,7 +5529,7 @@ _ZN15CSceneDirection10cameraPanAEiiiiiii: ; 0x0203C230
 	add r1, sp, #4
 	mov r2, r10
 	mov r3, r7
-	bl _ZN9CUtilGame22updateMatchCameraFocusEv
+	bl _ZN9CUtilGame16scriptToFieldPosEP8FieldPosiii
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
@@ -5732,7 +5732,7 @@ _0203C520:
 	ldr r3, [sp, #4]
 	add r1, sp, #8
 	mov r2, r11
-	bl _ZN9CUtilGame22updateMatchCameraFocusEv
+	bl _ZN9CUtilGame16scriptToFieldPosEP8FieldPosiii
 	cmp r0, #0
 	ldrne r0, [sp, #8]
 	strne r0, [r7, #0x50]
@@ -6501,7 +6501,7 @@ _ZN15CSceneDirection10cameraPanCEiiii: ; 0x0203CF34
 	ldr r0, [r4]
 	mov r2, r6
 	mov r3, r5
-	bl _ZN9CUtilGame22updateMatchCameraFocusEv
+	bl _ZN9CUtilGame16scriptToFieldPosEP8FieldPosiii
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeqfd sp!, {r4, r5, r6, r7, pc}
@@ -7305,7 +7305,7 @@ _0203DA88:
 	ldr r2, [r6, #0x84]
 	ldr r3, [r7, #0x84]
 	mov r1, r11
-	bl _ZN9CUtilGame24updateMatchCameraOffsetBEv
+	bl _ZN9CUtilGame18projectWithinRangeEP8FieldPosS1_S1_l
 	cmp r0, #0
 	ldrne r2, [sp, #8]
 	ldrne r1, [r7, #0x84]

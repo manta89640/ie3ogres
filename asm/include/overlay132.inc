@@ -251,7 +251,7 @@
 .public _ffix
 .public _Z21ClampPosToFieldBoundsPlS_
 .public _Z10IsUserTeami
-.public _Z20UpdateMatchCameraPanii
+.public _Z20FlipFieldCoordinatesPlS_
 .public _Z21IsMatchCameraInvertedv
 .public gPlayFrameCount
 .public gPlayEventCount

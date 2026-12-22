@@ -235,7 +235,7 @@ _0211A204:
 	beq _0211A224
 	add r0, sp, #0x20
 	add r1, sp, #0x1c
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _0211A224:
 	ldr r1, [sp, #0x20]
 	ldr r0, [r6, #0x88]
@@ -315,7 +315,7 @@ _0211A31C:
 	beq _0211A33C
 	add r0, sp, #0x18
 	add r1, sp, #0x14
-	bl _Z20UpdateMatchCameraPanii
+	bl _Z20FlipFieldCoordinatesPlS_
 _0211A33C:
 	ldr r0, _0211A574 ; =0x020EAB04
 	ldr r2, [sp, #0x18]
