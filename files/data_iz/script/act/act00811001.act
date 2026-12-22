@@ -95,7 +95,7 @@ function 1, 4097 {
     op_3071 0.0, 0.0, 10.0, 0.10009765625 &
     switch L7 {
         case 2, 0
-        set &L8, sub(op_4005("c1vs1_l0_c0"), 10)
+        set &L8, sub(camera_sequence_frames("c1vs1_l0_c0"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d0" &
@@ -119,7 +119,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 1
-        set &L8, sub(op_4005("c1vs1_l1_c0"), 10)
+        set &L8, sub(camera_sequence_frames("c1vs1_l1_c0"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d1" &
@@ -143,7 +143,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 2
-        set &L8, sub(op_4005("c1vs1_r0_c0"), 10)
+        set &L8, sub(camera_sequence_frames("c1vs1_r0_c0"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d0" &
@@ -167,7 +167,7 @@ function 1, 4097 {
         }
         break 2
         case 2, 3
-        set &L8, sub(op_4005("c1vs1_r1_c0"), 10)
+        set &L8, sub(camera_sequence_frames("c1vs1_r1_c0"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d1" &
@@ -195,7 +195,7 @@ function 1, 4097 {
         set_player_rot_y L3, 0, 0.0
         set_player_pos L2, 0, -4.0, 0.0, -6.0
         set_player_rot_y L2, 0, 0.0
-        set &L8, sub(op_4005("c3vs1_l0_c0"), 15)
+        set &L8, sub(camera_sequence_frames("c3vs1_l0_c0"), 15)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d0" &
@@ -225,7 +225,7 @@ function 1, 4097 {
         set_player_rot_y L3, 0, 0.0
         set_player_pos L2, 0, -4.0, 0.0, -6.0
         set_player_rot_y L2, 0, 0.0
-        set &L8, sub(op_4005("c3vs1_l1_c0"), 15)
+        set &L8, sub(camera_sequence_frames("c3vs1_l1_c0"), 15)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d1" &
@@ -261,7 +261,7 @@ function 1, 4097 {
         set_player_rot_y L2, 0, 0.0
         set_player_pos L3, 0, -4.0, 0.0, -6.0
         set_player_rot_y L3, 0, 0.0
-        set &L8, sub(op_4005("c3vs1_r0_c0"), 15)
+        set &L8, sub(camera_sequence_frames("c3vs1_r0_c0"), 15)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d0" &
@@ -291,7 +291,7 @@ function 1, 4097 {
         set_player_rot_y L2, 0, 0.0
         set_player_pos L3, 0, -4.0, 0.0, -6.0
         set_player_rot_y L3, 0, 0.0
-        set &L8, sub(op_4005("c3vs1_r1_c0"), 15)
+        set &L8, sub(camera_sequence_frames("c3vs1_r1_c0"), 15)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d1" &
@@ -327,15 +327,15 @@ function 1, 4097 {
         set_player_rot_y L5, 0, 180.0
         set_player_pos L6, 0, -9.0, 0.0, 17.0
         set_player_rot_y L6, 0, 180.0
-        set &L8, sub(op_4005("c1vs3_l0_c0"), 15)
+        set &L8, sub(camera_sequence_frames("c1vs3_l0_c0"), 15)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d0" &
                 play_player_clip L4, 0, "df0_n1" &
                 play_player_clip L5, 0, "run", 1 &
                 play_player_clip L6, 0, "run", 1 &
-                move_player L5, 0, -4.0, 0.0, -3.0, op_4005("c1vs3_l0_c0") &
-                move_player L6, 0, -9.0, 0.0, -7.0, op_4005("c1vs3_l0_c0") &
+                move_player L5, 0, -4.0, 0.0, -3.0, camera_sequence_frames("c1vs3_l0_c0") &
+                move_player L6, 0, -9.0, 0.0, -7.0, camera_sequence_frames("c1vs3_l0_c0") &
                 play_ball_clip 0, "bl0_d0" &
                 play_effect_clip 1, "c1vs1_r0_c0", 2 &
                 op_3048 "c1vs3_l0_c0" &
@@ -365,15 +365,15 @@ function 1, 4097 {
         set_player_rot_y L5, 0, 180.0
         set_player_pos L6, 0, -9.0, 0.0, 17.0
         set_player_rot_y L6, 0, 180.0
-        set &L8, sub(op_4005("c1vs3_l1_c0"), 15)
+        set &L8, sub(camera_sequence_frames("c1vs3_l1_c0"), 15)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d1" &
                 play_player_clip L4, 0, "df0_n0" &
                 play_player_clip L5, 0, "run", 1 &
                 play_player_clip L6, 0, "run", 1 &
-                move_player L5, 0, -4.0, 0.0, -1.0, op_4005("c1vs3_l1_c0") &
-                move_player L6, 0, -9.0, 0.0, -5.0, op_4005("c1vs3_l1_c0") &
+                move_player L5, 0, -4.0, 0.0, -1.0, camera_sequence_frames("c1vs3_l1_c0") &
+                move_player L6, 0, -9.0, 0.0, -5.0, camera_sequence_frames("c1vs3_l1_c0") &
                 play_ball_clip 0, "bl0_d1" &
                 play_effect_clip 1, "c1vs1_r1_c0", 2 &
                 op_3048 "c1vs3_l1_c0" &
@@ -397,15 +397,15 @@ function 1, 4097 {
         set_player_rot_y L5, 0, 180.0
         set_player_pos L6, 0, 9.0, 0.0, 13.0
         set_player_rot_y L6, 0, 180.0
-        set &L8, sub(op_4005("c1vs3_r0_c0"), 15)
+        set &L8, sub(camera_sequence_frames("c1vs3_r0_c0"), 15)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d0" &
                 play_player_clip L4, 0, "df0_n1" &
                 play_player_clip L5, 0, "run", 1 &
                 play_player_clip L6, 0, "run", 1 &
-                move_player L5, 0, 4.0, 0.0, -1.0, op_4005("c1vs3_r0_c0") &
-                move_player L6, 0, 9.0, 0.0, -4.0, op_4005("c1vs3_r0_c0") &
+                move_player L5, 0, 4.0, 0.0, -1.0, camera_sequence_frames("c1vs3_r0_c0") &
+                move_player L6, 0, 9.0, 0.0, -4.0, camera_sequence_frames("c1vs3_r0_c0") &
                 play_ball_clip 0, "bl0_d0" &
                 play_effect_clip 1, "c1vs1_r0_c0", 2 &
                 op_3048 "c1vs3_r0_c0" &
@@ -435,15 +435,15 @@ function 1, 4097 {
         set_player_rot_y L5, 0, 180.0
         set_player_pos L6, 0, 9.0, 0.0, 15.0
         set_player_rot_y L6, 0, 180.0
-        set &L8, sub(op_4005("c1vs3_r1_c0"), 15)
+        set &L8, sub(camera_sequence_frames("c1vs3_r1_c0"), 15)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "at0_d1" &
                 play_player_clip L4, 0, "df0_n0" &
                 play_player_clip L5, 0, "run", 1 &
                 play_player_clip L6, 0, "run", 1 &
-                move_player L5, 0, 4.0, 0.0, -1.0, op_4005("c1vs3_r1_c0") &
-                move_player L6, 0, 9.0, 0.0, -7.0, op_4005("c1vs3_r1_c0") &
+                move_player L5, 0, 4.0, 0.0, -1.0, camera_sequence_frames("c1vs3_r1_c0") &
+                move_player L6, 0, 9.0, 0.0, -7.0, camera_sequence_frames("c1vs3_r1_c0") &
                 play_ball_clip 0, "bl0_d1" &
                 play_effect_clip 1, "c1vs1_r1_c0", 2 &
                 op_3048 "c1vs3_r1_c0" &

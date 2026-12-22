@@ -24,7 +24,7 @@ function 1, 4097 {
         case 2, 0
         load_effect 1, 1
         set_effect_pos 1, 0.0, 0.0, 0.0
-        set &L3, sub(op_4005("01_cm"), 10)
+        set &L3, sub(camera_sequence_frames("01_cm"), 10)
         fade_in 1 &
         play_se 2, 671 &
         timeline 0 {
@@ -50,7 +50,7 @@ function 1, 4097 {
         case 2, 1
         load_effect 1, 2
         set_effect_pos 1, 0.0, 0.0, 0.0
-        set &L3, sub(op_4005("01_cm"), 10)
+        set &L3, sub(camera_sequence_frames("01_cm"), 10)
         fade_in 1 &
         play_se 2, 671 &
         timeline 0 {
@@ -76,7 +76,7 @@ function 1, 4097 {
         case 2, 2
         load_effect 1, 3
         set_effect_pos 1, 0.0, 0.0, 0.0
-        set &L3, sub(op_4005("01_cm"), 10)
+        set &L3, sub(camera_sequence_frames("01_cm"), 10)
         fade_in 1 &
         play_se 2, 671 &
         timeline 0 {
@@ -102,7 +102,7 @@ function 1, 4097 {
         case 2, 3
         load_effect 1, 4
         set_effect_pos 1, 0.0, 0.0, 0.0
-        set &L3, sub(op_4005("01_cm"), 10)
+        set &L3, sub(camera_sequence_frames("01_cm"), 10)
         fade_in 1 &
         play_se 2, 671 &
         timeline 0 {

@@ -741,7 +741,7 @@ function 49, 0x2030, 41, 42, 4 {
     op_404b L41
 }
 function 50, 0x2031
-guard lt(op_4040(3), 11) {
+guard lt(party_count(3), 11) {
     op_3070 "■１１人以上にしてください"
     while 1 {
         fade_out 1
@@ -755,7 +755,7 @@ guard lt(op_4040(3), 11) {
         op_2027 1, 0
         op_4058 0
         op_307e 26
-        if or(le(11, op_4040(3)), lt(add(op_4040(3), op_4040(4)), 11)) {
+        if or(le(11, party_count(3)), lt(add(party_count(3), party_count(4)), 11)) {
             break 3
         }
     }

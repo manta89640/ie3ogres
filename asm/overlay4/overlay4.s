@@ -16284,7 +16284,7 @@ _020CAD24:
 	ldr r0, _020CB12C ; =0x020A9C40
 	add r1, sp, #0xc
 	add r2, sp, #8
-	bl FUN_020460c0
+	bl _ZN9CRpgWorld15getScriptResultEPiS0_
 	ldr r0, [sp, #8]
 	cmp r0, #1
 	mov r0, r7
@@ -16301,7 +16301,7 @@ _020CAD60:
 	ldr r0, _020CB12C ; =0x020A9C40
 	add r1, sp, #4
 	add r2, sp, #0
-	bl FUN_020460c0
+	bl _ZN9CRpgWorld15getScriptResultEPiS0_
 	ldr r0, [sp]
 	cmp r0, #1
 	bne _020CAD8C

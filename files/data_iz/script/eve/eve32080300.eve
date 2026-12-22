@@ -1,6 +1,6 @@
 function 1, 0x2000, 1, 2 {
     set &F2, add(35040000, op_40d9(L2))
-    if not(op_40b7(F2)) {
+    if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(op_4027()))
+    set &F2, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -401,17 +401,17 @@ function 24, 0x2017 {
     op_4055 228, G6
 }
 function 25, 0x2018 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -1151,7 +1151,7 @@ function 57, 0x1023 {
             close_message
         }
     }
-    op_2000 1, op_4027()
+    op_2000 1, current_map_name()
     timeline 0 {
         at_frame 0 {
             op_305f 15, 1, 50002, 1

@@ -40,7 +40,7 @@ function 1, 4097 {
     nameplate_create 0, L1, L4
     nameplate_show 1
     setup_end &
-    set &L3, sub(op_4005("05_cm"), 10)
+    set &L3, sub(camera_sequence_frames("05_cm"), 10)
     fade_in 1 &
     play_se 2, 1 &
     timeline 0 {

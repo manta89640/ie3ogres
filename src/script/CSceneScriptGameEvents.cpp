@@ -781,16 +781,16 @@ BOOL CSceneScriptThread::scriptGetTeamMatchId(SScriptEvent *event, s32 *result)
     return TRUE;
 }
 
-BOOL CSceneScriptThread::scriptGetWorldProgress(SScriptEvent *event, s32 *result)
+BOOL CSceneScriptThread::scriptGetCurrentMapName(SScriptEvent *event, s32 *result)
 {
     UScriptVariable argv[32];
     MI_CpuFill8(argv, 0, sizeof(argv));
     event->next = this->evaluateArguments(event, argv);
     event->state++;
     event->complete = 1;
-    void *progress = gRpgWorld.getProgressData();
+    const char *mapName = gRpgWorld.getCurrentMapName();
     if (result != NULL) {
-        *result = (s32)progress;
+        *result = (s32)mapName;
     }
     return TRUE;
 }

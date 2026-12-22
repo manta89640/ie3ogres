@@ -241,7 +241,7 @@ function 18, 0x2011 {
 }
 function 19, 0x2012 {
     op_3070 "■MatchFieldSelect"
-    override_match_settings op_40e2(op_4027()), 0, 0
+    override_match_settings map_field_id(current_map_name()), 0, 0
 }
 function 20, 0x2013 {
     set_bgm 0, "P10"

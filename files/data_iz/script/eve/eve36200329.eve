@@ -380,17 +380,17 @@ function 21, 0x2014 {
     op_4055 228, G6
 }
 function 22, 0x2015 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -869,7 +869,7 @@ function 56, 0x2037, 45, 46, 47, 48, 49 {
     if eq(L49, 1) {
         op_40d1 L45, 1
     }
-    if ne(op_4041(L45), 0) {
+    if ne(party_status(L45), 0) {
         op_3058 L45, L46, 479
     }
     if or(and(eq(L46, 0), not(op_4044(L45))), ne(L46, 0)) {
@@ -883,75 +883,75 @@ guard eq(G10, 1) {
     load_se_bank 1, "2D_409"
     play_se 1, 1
     fade_out 32, 30
-    if eq(op_4041(1), 0) {
+    if eq(party_status(1), 0) {
         set &F4, 1
     }
     else 1
-    if eq(op_4041(30), 0) {
+    if eq(party_status(30), 0) {
         set &F4, 30
     }
     else 1
-    if eq(op_4041(10), 0) {
+    if eq(party_status(10), 0) {
         set &F4, 10
     }
     else 1
-    if eq(op_4041(3004), 0) {
+    if eq(party_status(3004), 0) {
         set &F4, 3004
     }
     else 1
-    if eq(op_4041(2), 0) {
+    if eq(party_status(2), 0) {
         set &F4, 2
     }
     else 1
-    if eq(op_4041(3), 0) {
+    if eq(party_status(3), 0) {
         set &F4, 3
     }
     else 1
-    if eq(op_4041(2352), 0) {
+    if eq(party_status(2352), 0) {
         set &F4, 2352
     }
     else 1
-    if eq(op_4041(3005), 0) {
+    if eq(party_status(3005), 0) {
         set &F4, 3005
     }
     else 1
-    if eq(op_4041(2381), 0) {
+    if eq(party_status(2381), 0) {
         set &F4, 2381
     }
     else 1
-    if eq(op_4041(2404), 0) {
+    if eq(party_status(2404), 0) {
         set &F4, 2404
     }
     else 1
-    if eq(op_4041(2472), 0) {
+    if eq(party_status(2472), 0) {
         set &F4, 2472
     }
     else 1
-    if eq(op_4041(3001), 0) {
+    if eq(party_status(3001), 0) {
         set &F4, 3001
     }
     else 1
-    if eq(op_4041(3002), 0) {
+    if eq(party_status(3002), 0) {
         set &F4, 3002
     }
     else 1
-    if and(eq(op_4041(3006), 0), lt(G5, 41700)) {
+    if and(eq(party_status(3006), 0), lt(G5, 41700)) {
         set &F4, 3006
     }
     else 1
-    if and(eq(op_4041(11), 0), le(50000, G5)) {
+    if and(eq(party_status(11), 0), le(50000, G5)) {
         set &F4, 11
     }
     else 1
-    if and(eq(op_4041(31), 0), le(50000, G5)) {
+    if and(eq(party_status(31), 0), le(50000, G5)) {
         set &F4, 31
     }
     else 1
-    if and(eq(op_4041(5), 0), lt(G5, 70000)) {
+    if and(eq(party_status(5), 0), lt(G5, 70000)) {
         set &F4, 5
     }
     else 1
-    if and(eq(op_4041(2338), 0), or(lt(G5, 41700), le(70000, G5))) {
+    if and(eq(party_status(2338), 0), or(lt(G5, 41700), le(70000, G5))) {
         set &F4, 2338
     }
     fade_in 32, 30
@@ -960,7 +960,7 @@ guard eq(G10, 1) {
     if ne(F4, 0) {
         op_3058 F4, 26
         op_2037 F4, 26, op_4096(), 0, 0
-        if ne(op_4041(F4), 0) {
+        if ne(party_status(F4), 0) {
             op_40d1 F4, 1
             switch F4 {
                 case 4, 1
@@ -1049,7 +1049,7 @@ guard eq(G10, 1) {
         }
     }
     if and(eq(G11, 0), not(and(le(61750, G5), lt(G5, 70000)))) {
-        if and(ne(op_4045(0), 1), ne(op_4041(1), 0)) {
+        if and(ne(op_4045(0), 1), ne(party_status(1), 0)) {
             op_3070 "■メンバー強制コマンド 2009/7/14版"
             op_40cf 1, 0
             while 1 {

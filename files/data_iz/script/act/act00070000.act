@@ -22,7 +22,7 @@ function 1, 4097 {
         set &L2, rand(0, 2)
         switch L2 {
             case 3, 0
-            set &L3, sub(op_4005("sh00_f"), 20)
+            set &L3, sub(camera_sequence_frames("sh00_f"), 20)
             fade_in 1 &
             timeline 0 {
                 at_frame 0 {
@@ -46,7 +46,7 @@ function 1, 4097 {
             }
             break 3
             case 3, 1
-            set &L3, sub(op_4005("sh00_l"), 20)
+            set &L3, sub(camera_sequence_frames("sh00_l"), 20)
             fade_in 1 &
             timeline 0 {
                 at_frame 0 {
@@ -70,7 +70,7 @@ function 1, 4097 {
             }
             break 3
             case 3, 2
-            set &L3, sub(op_4005("sh00_r"), 20)
+            set &L3, sub(camera_sequence_frames("sh00_r"), 20)
             fade_in 1 &
             timeline 0 {
                 at_frame 0 {
@@ -100,7 +100,7 @@ function 1, 4097 {
         set &L2, rand(0, 1)
         switch L2 {
             case 3, 0
-            set &L3, sub(op_4005("sh00_p_r"), 20)
+            set &L3, sub(camera_sequence_frames("sh00_p_r"), 20)
             fade_in 1 &
             play_se 2, 1 &
             timeline 0 {
@@ -117,7 +117,7 @@ function 1, 4097 {
             }
             break 3
             case 3, 1
-            set &L3, sub(op_4005("sh00_p_l"), 20)
+            set &L3, sub(camera_sequence_frames("sh00_p_l"), 20)
             fade_in 1 &
             play_se 2, 2 &
             timeline 0 {

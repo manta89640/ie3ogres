@@ -19,7 +19,7 @@ function 1, 4097 {
     fade_in 1 &
     switch op_4028(L1) {
         case 2, 8, 7, 6, 5
-        set &L3, sub(op_4005("c000"), 10)
+        set &L3, sub(camera_sequence_frames("c000"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "m0l0" &
@@ -52,7 +52,7 @@ function 1, 4097 {
         }
         break 2
         default 2
-        set &L3, sub(op_4005("c010"), 10)
+        set &L3, sub(camera_sequence_frames("c010"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "m0r0" &

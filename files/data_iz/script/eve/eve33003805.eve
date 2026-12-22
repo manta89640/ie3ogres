@@ -1,6 +1,6 @@
 function 1, 0x2000, 1, 2 {
     set &F2, add(35040000, op_40d9(L2))
-    if not(op_40b7(F2)) {
+    if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(op_4027()))
+    set &F2, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -61,7 +61,7 @@ function 7, 0x2006, 8, 9, 10, 11, 12 {
     if eq(L12, 1) {
         op_40d1 L8, 1
     }
-    if ne(op_4041(L8), 0) {
+    if ne(party_status(L8), 0) {
         op_3058 L8, L9, 479
     }
     if or(and(eq(L9, 0), not(op_4044(L8))), ne(L9, 0)) {
@@ -80,7 +80,7 @@ function 8, 0x2007, 8, 11, 12 {
     if eq(L12, 1) {
         op_40d1 L8, 1
     }
-    if ne(op_4041(op_410a()), 0) {
+    if ne(party_status(op_410a()), 0) {
         op_3058 L8, 0, 479
     }
     if not(op_4044(L8)) {
@@ -94,7 +94,7 @@ function 9, 0x2008 {
 function 10, 0x2009 {
     op_3070 "■スカウトイベント終了"
     set &G14, 1
-    if ne(op_4041(G15), 0) {
+    if ne(party_status(G15), 0) {
         if eq(op_4031(G15), 1) {
             op_4092 1, G15
         }
@@ -223,7 +223,7 @@ guard eq(op_401d(), 1), eq(G14, 3) {
     close_message
 }
 function 24, 0x1017
-guard streq(op_4027(), "mr32b14"), eq(rand(1, 2), 1) {
+guard streq(current_map_name(), "mr32b14"), eq(rand(1, 2), 1) {
     op_3058 G15, 5
     op_305a G15, 5, 5.080078125, 0.159912109375, 0.72998046875
     op_305c G15, 5, 270.0
@@ -258,7 +258,7 @@ guard eq(op_4015(), G15), eq(op_405f(), 5), and(G58, 4) {
 }
 function 27, 0x1013
 guard eq(G10, 6), eq(G17, 10) {
-    op_2000 33, op_4027()
+    op_2000 33, current_map_name()
     if eq(G9, 1) {
         op_4037 1
         fade_in 0
@@ -282,7 +282,7 @@ guard eq(G10, 6), eq(G17, 10) {
 }
 function 28, 0x1013
 guard eq(G10, 6), eq(G17, 20) {
-    op_2000 33, op_4027()
+    op_2000 33, current_map_name()
     if eq(G9, 1) {
         op_4037 1
         fade_in 0

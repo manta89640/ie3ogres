@@ -42,7 +42,7 @@ function 1, 4097 {
     set_sprite_pos 0, 256, 162
     show_sprite 0, 1
     setup_end &
-    set &L4, sub(op_4005("05_cm"), 10)
+    set &L4, sub(camera_sequence_frames("05_cm"), 10)
     fade_in 1 &
     play_se 2, 1 &
     timeline 0 {

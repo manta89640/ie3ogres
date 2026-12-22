@@ -376,17 +376,17 @@ function 21, 0x2014 {
     op_4055 228, G6
 }
 function 22, 0x2015 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -712,7 +712,7 @@ function 42, 0x2029, 36, 37, 38, 39, 40 {
     if eq(L40, 1) {
         op_40d1 L36, 1
     }
-    if ne(op_4041(L36), 0) {
+    if ne(party_status(L36), 0) {
         op_3058 L36, L37, 479
     }
     if or(and(eq(L37, 0), not(op_4044(L36))), ne(L37, 0)) {
@@ -731,7 +731,7 @@ function 43, 0x202A, 36, 39, 40 {
     if eq(L40, 1) {
         op_40d1 L36, 1
     }
-    if ne(op_4041(op_410a()), 0) {
+    if ne(party_status(op_410a()), 0) {
         op_3058 L36, 0, 479
     }
     if not(op_4044(L36)) {

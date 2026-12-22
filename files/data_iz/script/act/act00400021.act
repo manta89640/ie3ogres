@@ -30,7 +30,7 @@ function 1, 4097 {
     if eq(op_4050(252, 1), 1) {
         load_effect 1, 1
         set_effect_pos 1, 0.0, 0.0, 0.0
-        set &L2, sub(op_4005("01_cm"), 10)
+        set &L2, sub(camera_sequence_frames("01_cm"), 10)
         fade_in 1 &
         play_se 2, 1 &
         timeline 0 {
@@ -76,7 +76,7 @@ function 1, 4097 {
     else 1 {
         load_effect 2, 2
         set_effect_pos 2, 0.0, 0.0, 0.0
-        set &L2, sub(op_4005("01_cm"), 10)
+        set &L2, sub(camera_sequence_frames("01_cm"), 10)
         fade_in 1 &
         play_se 2, 1 &
         timeline 0 {

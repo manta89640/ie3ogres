@@ -63,7 +63,7 @@ has category 0 and an empty name.
 | off | field |
 |---|---|
 | 0x00 | category: 1-4 basic dribble/block/shoot/catch, 5 hissatsu dribble, 6 block, 7 shoot, 8 keeper, 9 skill, 20 system |
-| 0x01 | extra GP cost (x0.1) |
+| 0x01 | `stCost` supplies extra GP cost (×0.1) and the base foul rate in encounter resolution |
 | 0x04 | s16 TP cost |
 | 0x06 | power (signed in the match calc, so keep <= 127 for 5-8; effect % for skills) |
 | 0x07 | `cmd_cond` index of the use condition |

@@ -58,6 +58,7 @@ ie3ogre_cpp += files(
     'script/CSceneScriptMatchSetup.cpp',
     'script/CSceneScriptGameEvents.cpp',
     'script/TaisenRouteScript.cpp',
+    'script/CSceneScriptWorldCommands.cpp',
     'script/CSceneScriptRosterEvents.cpp',
     'C3DPlaneCtrl.cpp',
     'mainmenuscreen/CMainMenuScreenEnterName.cpp',

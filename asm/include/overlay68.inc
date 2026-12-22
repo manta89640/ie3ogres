@@ -32,7 +32,7 @@
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public _Z22StartShootSoundEffectAi
 .public _ZN11CLogicThink14getCommandInfoEi
-.public FUN_0204b0c4
+.public _ZN12SCommandInfo16calcScaledTpCostEii
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss

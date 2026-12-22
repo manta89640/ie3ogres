@@ -51,7 +51,7 @@ function 1, 4097 {
         stop_bgm 0, 0, 1000 &
         play_result_jingle &
         op_3053 50 &
-        set &L2, sub(op_4005("00_cm"), 10)
+        set &L2, sub(camera_sequence_frames("00_cm"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "00_df_s0" &
@@ -77,7 +77,7 @@ function 1, 4097 {
         stop_bgm 0, 0, 1000 &
         play_result_jingle &
         op_3053 50 &
-        set &L2, sub(op_4005("00_cm"), 10)
+        set &L2, sub(camera_sequence_frames("00_cm"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "00_df_s0" &
@@ -103,7 +103,7 @@ function 1, 4097 {
         stop_bgm 0, 0, 1000 &
         play_result_jingle &
         op_3053 50 &
-        set &L2, sub(op_4005("00_cm"), 10)
+        set &L2, sub(camera_sequence_frames("00_cm"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "00_df_s0" &
@@ -129,7 +129,7 @@ function 1, 4097 {
         stop_bgm 0, 0, 1000 &
         play_result_jingle &
         op_3053 50 &
-        set &L2, sub(op_4005("00_cm"), 10)
+        set &L2, sub(camera_sequence_frames("00_cm"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "00_df_s0" &

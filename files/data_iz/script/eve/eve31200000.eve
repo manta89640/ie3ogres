@@ -1,6 +1,6 @@
 function 1, 0x2000, 1, 2 {
     set &F2, add(35040000, op_40d9(L2))
-    if not(op_40b7(F2)) {
+    if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(op_4027()))
+    set &F2, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -401,17 +401,17 @@ function 24, 0x2017 {
     op_4055 228, G6
 }
 function 25, 0x2018 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -1038,7 +1038,7 @@ function 57, 0x2038 {
 }
 function 58, 0x1017
 guard eq(G8, 500) {
-    op_2000 2, op_4027()
+    op_2000 2, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -1328,7 +1328,7 @@ guard eq(G8, 500) {
 }
 function 59, 0x1017
 guard eq(G8, 510) {
-    op_2000 65503, op_4027()
+    op_2000 65503, current_map_name()
     op_3058 op_4045(0), 0
     op_305a op_4045(0), 0, 7.0, 0.300048828125, 12.5
     op_305c op_4045(0), 0, 0.0
@@ -1355,14 +1355,14 @@ guard eq(G8, 510) {
     op_2016
 }
 function 60, 0x1017
-guard or(streq(op_4027(), "mr17d01"), streq(op_4027(), "mr17d02"), streq(op_4027(), "mr17d03"), streq(op_4027(), "mr17d04"), streq(op_4027(), "mr17d05"), streq(op_4027(), "mr17d06"), streq(op_4027(), "mr17d91"), streq(op_4027(), "mr17d92")) {
+guard or(streq(current_map_name(), "mr17d01"), streq(current_map_name(), "mr17d02"), streq(current_map_name(), "mr17d03"), streq(current_map_name(), "mr17d04"), streq(current_map_name(), "mr17d05"), streq(current_map_name(), "mr17d06"), streq(current_map_name(), "mr17d91"), streq(current_map_name(), "mr17d92")) {
     set_bgm 0, "M306", 300
     play_bgm 0, 0
     op_4037 1, "", "", 0, 0, 0.0, 0.0, 4
     fade_in 0
 }
 function 61, 0x1014
-guard or(streq(op_4027(), "mr17d01"), streq(op_4027(), "mr17d02"), streq(op_4027(), "mr17d03"), streq(op_4027(), "mr17d04"), streq(op_4027(), "mr17d05"), streq(op_4027(), "mr17d06"), streq(op_4027(), "mr17d91"), streq(op_4027(), "mr17d92")) {
+guard or(streq(current_map_name(), "mr17d01"), streq(current_map_name(), "mr17d02"), streq(current_map_name(), "mr17d03"), streq(current_map_name(), "mr17d04"), streq(current_map_name(), "mr17d05"), streq(current_map_name(), "mr17d06"), streq(current_map_name(), "mr17d91"), streq(current_map_name(), "mr17d92")) {
     apply_dungeon_match
     open_unit_message 1, op_4015(), 0, 2
     show_message @"{先|さき}ヘ　ススミタイナラ\nワタシニ　{勝|か}ッテミロ！", "", ""
@@ -1376,7 +1376,7 @@ guard or(streq(op_4027(), "mr17d01"), streq(op_4027(), "mr17d02"), streq(op_4027
     queue_game_mode 2
 }
 function 62, 0x1013
-guard or(streq(op_4027(), "mr17d01"), streq(op_4027(), "mr17d02"), streq(op_4027(), "mr17d03"), streq(op_4027(), "mr17d04"), streq(op_4027(), "mr17d05"), streq(op_4027(), "mr17d06"), streq(op_4027(), "mr17d91"), streq(op_4027(), "mr17d92")), eq(G10, 5) {
+guard or(streq(current_map_name(), "mr17d01"), streq(current_map_name(), "mr17d02"), streq(current_map_name(), "mr17d03"), streq(current_map_name(), "mr17d04"), streq(current_map_name(), "mr17d05"), streq(current_map_name(), "mr17d06"), streq(current_map_name(), "mr17d91"), streq(current_map_name(), "mr17d92")), eq(G10, 5) {
     set_bgm 0, "M306", 300
     play_bgm 0, 0
     op_4037 1, "", "", 0, 0, 0.0, 0.0, 4
@@ -1408,7 +1408,7 @@ guard or(streq(op_4027(), "mr17d01"), streq(op_4027(), "mr17d02"), streq(op_4027
         fade_out 0
         set &G9, 3
         set &G45, 0
-        if or(streq(op_4027(), "mr17d91"), streq(op_4027(), "mr17d92"), streq(op_4027(), "mr17d93"), streq(op_4027(), "mr17d94")) {
+        if or(streq(current_map_name(), "mr17d91"), streq(current_map_name(), "mr17d92"), streq(current_map_name(), "mr17d93"), streq(current_map_name(), "mr17d94")) {
             op_4090 "mr21i10", -1, 0.0, 0.0, 0.0, 0.0
         }
         else 2 {
@@ -1418,14 +1418,14 @@ guard or(streq(op_4027(), "mr17d01"), streq(op_4027(), "mr17d02"), streq(op_4027
     }
 }
 function 63, 0x1017
-guard or(streq(op_4027(), "mr17d07"), streq(op_4027(), "mr17d08"), streq(op_4027(), "mr17d09"), streq(op_4027(), "mr17d10"), streq(op_4027(), "mr17d11"), streq(op_4027(), "mr17d12"), streq(op_4027(), "mr17d93"), streq(op_4027(), "mr17d94")) {
+guard or(streq(current_map_name(), "mr17d07"), streq(current_map_name(), "mr17d08"), streq(current_map_name(), "mr17d09"), streq(current_map_name(), "mr17d10"), streq(current_map_name(), "mr17d11"), streq(current_map_name(), "mr17d12"), streq(current_map_name(), "mr17d93"), streq(current_map_name(), "mr17d94")) {
     set_bgm 0, "M306", 300
     play_bgm 0, 0
     op_4037 1, "", "", 0, 0, 0.0, 0.0, 4
     fade_in 0
 }
 function 64, 0x1014
-guard or(streq(op_4027(), "mr17d07"), streq(op_4027(), "mr17d08"), streq(op_4027(), "mr17d09"), streq(op_4027(), "mr17d10"), streq(op_4027(), "mr17d11"), streq(op_4027(), "mr17d12"), streq(op_4027(), "mr17d93"), streq(op_4027(), "mr17d94")) {
+guard or(streq(current_map_name(), "mr17d07"), streq(current_map_name(), "mr17d08"), streq(current_map_name(), "mr17d09"), streq(current_map_name(), "mr17d10"), streq(current_map_name(), "mr17d11"), streq(current_map_name(), "mr17d12"), streq(current_map_name(), "mr17d93"), streq(current_map_name(), "mr17d94")) {
     apply_dungeon_match
     open_unit_message 1, op_4015(), 0, 2
     show_message @"ヨクゾ　ココマデ{来|き}タ。\n{最後|さいご}ノ{試練|しれん}ハ　１５{分|ふん}ハーフノ{試合|しあい}ダガ\n{勝|か}チ{残|のこ}レルカナ？", "", "", "", "", "", "", ""
@@ -1439,7 +1439,7 @@ guard or(streq(op_4027(), "mr17d07"), streq(op_4027(), "mr17d08"), streq(op_4027
     queue_game_mode 2
 }
 function 65, 0x1013
-guard or(streq(op_4027(), "mr17d07"), streq(op_4027(), "mr17d08"), streq(op_4027(), "mr17d09"), streq(op_4027(), "mr17d10"), streq(op_4027(), "mr17d11"), streq(op_4027(), "mr17d12"), streq(op_4027(), "mr17d93"), streq(op_4027(), "mr17d94")), eq(G10, 5) {
+guard or(streq(current_map_name(), "mr17d07"), streq(current_map_name(), "mr17d08"), streq(current_map_name(), "mr17d09"), streq(current_map_name(), "mr17d10"), streq(current_map_name(), "mr17d11"), streq(current_map_name(), "mr17d12"), streq(current_map_name(), "mr17d93"), streq(current_map_name(), "mr17d94")), eq(G10, 5) {
     set_bgm 0, "M306", 300
     play_bgm 0, 0
     op_4037 1, "", "", 0, 0, 0.0, 0.0, 4
@@ -1452,7 +1452,7 @@ guard or(streq(op_4027(), "mr17d07"), streq(op_4027(), "mr17d08"), streq(op_4027
         fade_out 0
         set &G9, 1
         set &G45, 0
-        if or(streq(op_4027(), "mr17d91"), streq(op_4027(), "mr17d92"), streq(op_4027(), "mr17d93"), streq(op_4027(), "mr17d94")) {
+        if or(streq(current_map_name(), "mr17d91"), streq(current_map_name(), "mr17d92"), streq(current_map_name(), "mr17d93"), streq(current_map_name(), "mr17d94")) {
             op_4090 "mr21i10", -1, 0.0, 0.0, 0.0, 0.0
         }
         else 2 {
@@ -1466,7 +1466,7 @@ guard or(streq(op_4027(), "mr17d07"), streq(op_4027(), "mr17d08"), streq(op_4027
         fade_out 0
         set &G9, 3
         set &G45, 0
-        if or(streq(op_4027(), "mr17d91"), streq(op_4027(), "mr17d92"), streq(op_4027(), "mr17d93"), streq(op_4027(), "mr17d94")) {
+        if or(streq(current_map_name(), "mr17d91"), streq(current_map_name(), "mr17d92"), streq(current_map_name(), "mr17d93"), streq(current_map_name(), "mr17d94")) {
             op_4090 "mr21i10", -1, 0.0, 0.0, 0.0, 0.0
         }
         else 2 {
@@ -1476,7 +1476,7 @@ guard or(streq(op_4027(), "mr17d07"), streq(op_4027(), "mr17d08"), streq(op_4027
     }
 }
 function 66, 0x1017
-guard streq(op_4027(), "mr22i05") {
+guard streq(current_map_name(), "mr22i05") {
     op_4087 1, 4
     op_305a op_4045(0), 0, 2.780029296875, 1.22998046875, -0.219970703125
     op_305c op_4045(0), 0, 270.0
@@ -1491,7 +1491,7 @@ guard streq(op_4027(), "mr22i05") {
     op_201c op_4045(0), 0
     op_2017
     op_2002
-    op_2000 65535, op_4027()
+    op_2000 65535, current_map_name()
     switch G9 {
         case 2, 1
         fade_in 0
@@ -1524,7 +1524,7 @@ guard streq(op_4027(), "mr22i05") {
     }
 }
 function 67, 0x1017
-guard streq(op_4027(), "mr21i10") {
+guard streq(current_map_name(), "mr21i10") {
     op_4087 1, 4
     op_305a op_4045(0), 0, 0.06005859375, 0.139892578125, 6.050048828125
     op_305c op_4045(0), 0, 225.0
@@ -1539,7 +1539,7 @@ guard streq(op_4027(), "mr21i10") {
     op_201c op_4045(0), 0
     op_2017
     op_2002
-    op_2000 65535, op_4027()
+    op_2000 65535, current_map_name()
     switch G9 {
         case 2, 1
         fade_in 0

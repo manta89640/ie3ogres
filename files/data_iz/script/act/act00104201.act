@@ -27,7 +27,7 @@ function 1, 4097 {
     op_3078 L1
     op_3079
     setup_end &
-    set &L2, sub(op_4005("02_cm_1"), 10)
+    set &L2, sub(camera_sequence_frames("02_cm_1"), 10)
     fade_in 1 &
     play_se 2, 1 &
     timeline 0 {

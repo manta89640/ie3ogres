@@ -31,7 +31,7 @@ function 1, 4097 {
     load_sprite 0, "tcv_c021"
     set_sprite_pos 0, 256, 162
     show_sprite 0, 1
-    set &L2, sub(op_4005("01_cm"), 10)
+    set &L2, sub(camera_sequence_frames("01_cm"), 10)
     fade_in 1 &
     play_se 2, 1 &
     if eq(op_4050(251, 1), 1) {

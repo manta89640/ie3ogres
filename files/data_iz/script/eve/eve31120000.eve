@@ -457,17 +457,17 @@ function 32, 0x201F {
     op_4055 228, G6
 }
 function 33, 0x2020 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -843,7 +843,7 @@ function 54, 0x2035, 44 {
     }
     op_3070 "--------------------チーム　の情報--------------------"
     for &L45, 1, 16, 1 {
-        op_3070 "■Pos=%2d■UnitNo=%4d■UnitLv=%2d■inParty=%1d■Pri=%2d", L45, op_40a3(L45), op_404a(op_40a3(L45)), op_4044(op_40a3(L45)), op_4041(op_40a3(L45))
+        op_3070 "■Pos=%2d■UnitNo=%4d■UnitLv=%2d■inParty=%1d■Pri=%2d", L45, op_40a3(L45), op_404a(op_40a3(L45)), op_4044(op_40a3(L45)), party_status(op_40a3(L45))
     }
     op_3070 "--------------------スカウトの情報--------------------"
     op_3070 "■ScoutMode=%d■UnitNo=%4d■UnitLv=%2d■script=%8d", G14, G15, G16, op_40ca(10)
@@ -1256,7 +1256,7 @@ function 57, 0x2038, 51 {
 }
 function 58, 0x2039, 52, 53 {
     set &F4, add(35040000, op_40d9(L53))
-    if not(op_40b7(F4)) {
+    if not(event_exists(F4)) {
         set &F4, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -1271,40 +1271,40 @@ function 59, 0x203A, 54, 55 {
     op_2039 L54, L55
 }
 function 60, 0x203B {
-    set &F4, add(35020000, op_40d9(op_4027()))
+    set &F4, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F4
     call_external 1, F4, 0x2000
 }
 function 61, 0x1017
-guard streq(op_4027(), "mr88b51"), eq(G5, 120100) {
+guard streq(current_map_name(), "mr88b51"), eq(G5, 120100) {
     op_2018 32120100
 }
 function 62, 0x1016
-guard streq(op_4027(), "mr88b51"), eq(120200, G5), eq(op_401d(), 298) {
+guard streq(current_map_name(), "mr88b51"), eq(120200, G5), eq(op_401d(), 298) {
     op_2018 32120200
 }
 function 63, 0x1017
-guard streq(op_4027(), "mr88b51"), eq(120300, G5) {
+guard streq(current_map_name(), "mr88b51"), eq(120300, G5) {
     op_3058 1893, 1, 41
     op_305a 1893, 1, 0.0, 0.139892578125, 0.0
     op_305c 1893, 1, 90.0
 }
 function 64, 0x1014
-guard streq(op_4027(), "mr88b51"), and(eq(120300, G5), eq(op_4015(), 1893)) {
+guard streq(current_map_name(), "mr88b51"), and(eq(120300, G5), eq(op_4015(), 1893)) {
     op_2018 32120300
 }
 function 65, 0x1017
-guard streq(op_4027(), "mr88b51"), eq(120400, G5) {
+guard streq(current_map_name(), "mr88b51"), eq(120400, G5) {
     op_3058 1893, 1, 41
     op_305a 1893, 1, 0.0, 0.139892578125, 0.0
     op_305c 1893, 1, 90.0
 }
 function 66, 0x1014
-guard streq(op_4027(), "mr88b51"), and(eq(120400, G5), eq(op_4015(), 1893)) {
+guard streq(current_map_name(), "mr88b51"), and(eq(120400, G5), eq(op_4015(), 1893)) {
     op_2018 32120400
 }
 function 67, 0x1016
-guard streq(op_4027(), "mr88b51"), le(120000, G5), or(eq(op_401d(), 294), eq(op_401d(), 295), eq(op_401d(), 296), eq(op_401d(), 297)) {
+guard streq(current_map_name(), "mr88b51"), le(120000, G5), or(eq(op_401d(), 294), eq(op_401d(), 295), eq(op_401d(), 296), eq(op_401d(), 297)) {
     op_2016 32129000
 }
 function 68, 0x1021
@@ -1348,7 +1348,7 @@ guard or(eq(G5, 0), eq(G5, 120000)) {
     op_407d 0
     op_40da 1
     op_4019 "mr88b51"
-    op_40d3 1
+    ignore_min_players 1
     op_403e 1889, 5, 10, 0, 1, 1
     op_4077 1889, 10
     op_40d1 1889, 1
@@ -1357,7 +1357,7 @@ guard or(eq(G5, 0), eq(G5, 120000)) {
     op_40f3 501, 1
 }
 function 69, 0x1021
-guard streq(op_4027(), "globalmap") {
+guard streq(current_map_name(), "globalmap") {
     if not(and(G56, 512)) {
         set &L56, op_2031(op_4053())
         if not(or(or(eq(mod(op_4053(), 21), 18), eq(mod(op_4053(), 21), 20)), eq(op_2032(G25), op_2032(L56)))) {
@@ -1388,12 +1388,12 @@ guard and(G56, 2048) {
     }
 }
 function 71, 0x1017
-guard streq(op_4027(), "mr24b01"), le(80200, G5), not(and(G55, 2048)) {
+guard streq(current_map_name(), "mr24b01"), le(80200, G5), not(and(G55, 2048)) {
     op_2018 32080150
 }
 function 72, 0x1017
-guard eq(G10, 1), streq(op_4027(), "mr99i03") {
-    if or(eq(op_4041(1), 0), eq(op_4041(30), 0), eq(op_4041(10), 0), eq(op_4041(3004), 0), eq(op_4041(2), 0), eq(op_4041(3), 0), eq(op_4041(2352), 0), eq(op_4041(3005), 0), eq(op_4041(2381), 0), eq(op_4041(2404), 0), eq(op_4041(2472), 0), eq(op_4041(3001), 0), eq(op_4041(3002), 0), and(eq(op_4041(3006), 0), lt(G5, 41700)), and(eq(op_4041(11), 0), le(50000, G5)), and(eq(op_4041(31), 0), le(50000, G5)), and(eq(op_4041(5), 0), lt(G5, 70000)), and(eq(op_4041(2338), 0), or(lt(G5, 41700), le(70000, G5)))) {
+guard eq(G10, 1), streq(current_map_name(), "mr99i03") {
+    if or(eq(party_status(1), 0), eq(party_status(30), 0), eq(party_status(10), 0), eq(party_status(3004), 0), eq(party_status(2), 0), eq(party_status(3), 0), eq(party_status(2352), 0), eq(party_status(3005), 0), eq(party_status(2381), 0), eq(party_status(2404), 0), eq(party_status(2472), 0), eq(party_status(3001), 0), eq(party_status(3002), 0), and(eq(party_status(3006), 0), lt(G5, 41700)), and(eq(party_status(11), 0), le(50000, G5)), and(eq(party_status(31), 0), le(50000, G5)), and(eq(party_status(5), 0), lt(G5, 70000)), and(eq(party_status(2338), 0), or(lt(G5, 41700), le(70000, G5)))) {
         op_308c 2003, 29, 4.159912109375, 0.4599609375, -7.139892578125
         op_3070 "★★AftSpt1★★"
     }
@@ -1406,7 +1406,7 @@ function 73, 0x1017
 guard eq(G10, 1) {
     if not(and(G56, 256)) {
         if not(and(G56, 128)) {
-            op_2039 65535, op_4027()
+            op_2039 65535, current_map_name()
         }
         op_203b
         op_3070 "■MarkerSetting"
@@ -1457,7 +1457,7 @@ guard le(500, op_401d()), le(op_401d(), 600) {
     call_external 1, F4, 0x2000
 }
 function 81, 0x102C
-guard not(streq(op_4027(), "mr99i03")), le(21850, G5) {
+guard not(streq(current_map_name(), "mr99i03")), le(21850, G5) {
     load_sprite 0, "gmapdn_w01"
     set_text_speed 4
     open_message_window 5, 1, 0, 0, 0, 0
@@ -1503,7 +1503,7 @@ guard not(streq(op_4027(), "mr99i03")), le(21850, G5) {
     free_sprite 0
 }
 function 82, 0x102C
-guard not(streq(op_4027(), "mr99i03")), lt(G5, 21850) {
+guard not(streq(current_map_name(), "mr99i03")), lt(G5, 21850) {
     set_text_speed 4
     open_message_window 5, 1, 0, 0, 0, 0
     show_message @"{全体|ぜんたい}マップに　{移動|いどう}しますか？", "", "" &
@@ -1528,7 +1528,7 @@ guard not(streq(op_4027(), "mr99i03")), lt(G5, 21850) {
     }
 }
 function 83, 0x102C
-guard streq(op_4027(), "mr99i03") {
+guard streq(current_map_name(), "mr99i03") {
     timeline 0 {
         at_frame 0 {
             close_message
@@ -1808,7 +1808,7 @@ function 97, 0x1024 {
 }
 function 98, 0x1013
 guard eq(G10, 2) {
-    op_2039 33, op_4027()
+    op_2039 33, current_map_name()
     set &G9, 0
     set &G10, 1
     op_4037 1

@@ -1372,7 +1372,7 @@ _0211B268:
 	ldrb r12, [r6]
 	mla r3, r8, r4, r10
 	strb r12, [r3, #0xccd]
-	bl FUN_0204b0c4
+	bl _ZN12SCommandInfo16calcScaledTpCostEii
 	ldrh r3, [r10, #0xee]
 	mov r1, r9
 	mla r2, r3, r4, r10

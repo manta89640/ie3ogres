@@ -309,7 +309,7 @@ function 21, 0x2013 {
 }
 function 22, 0x2014 {
     op_3070 "■MatchFieldSelect"
-    override_match_settings op_40e2(op_4027()), 0, 0
+    override_match_settings map_field_id(current_map_name()), 0, 0
 }
 function 23, 0x2015 {
     play_previous_bgm 0
@@ -353,15 +353,15 @@ function 26, 0x2018, 14 {
     if le(37032768, L14) {
         set &L14, sub(L14, 32768)
     }
-    if op_40b7(L14) {
+    if event_exists(L14) {
         op_3070 "■MatchTalkFile=%d", L14
     }
     else 1 {
-        if eq(op_40bd(sub(L14, 37000000)), 1) {
+        if eq(unit_gender(sub(L14, 37000000)), 1) {
             set &L15, rand(9995, 9996)
         }
         else 2
-        if eq(op_40bd(sub(L14, 37000000)), 2) {
+        if eq(unit_gender(sub(L14, 37000000)), 2) {
             set &L15, rand(9997, 9998)
         }
         else 2 {
@@ -686,7 +686,7 @@ function 51, 0x2027 {
     stop_bgm 0, 0, 500
     op_3006 2
     op_3010 "a3m15a", 1
-    op_40b8 23
+    unlock_movie 23
     op_3006 1
     set &G22, op_401b(2)
     call_external 3, 905106, 0x1001
@@ -840,7 +840,7 @@ guard 1 {
     fade_out 0
     op_40d7 3001, 0
     op_412c 1
-    if or(and(ne(op_4041(10), 1), ne(op_4041(10), 0)), and(ne(op_4041(3001), 1), ne(op_4041(3001), 0))) {
+    if or(and(ne(party_status(10), 1), ne(party_status(10), 0)), and(ne(party_status(3001), 1), ne(party_status(3001), 0))) {
         op_3070 "■ポジション強制コマンド 2009/7/14版"
         while 1 {
             fade_out 1
@@ -854,7 +854,7 @@ guard 1 {
             call_2009 1, 0
             op_307e 25
             fade_out 0
-            if and(eq(op_4041(10), 1), eq(op_4041(3001), 1)) {
+            if and(eq(party_status(10), 1), eq(party_status(3001), 1)) {
                 break 4
             }
         }
@@ -972,7 +972,7 @@ guard eq(F1, 30) {
     show_message @"どういう{意味|いみ}だ　{虎丸|とらまる}！", "", ""
     close_message
     fade_out 0
-    op_409f 500
+    set_bgm_gain 500
     op_2008 1, "c3t0302", 0
     wait 30
     open_unit_message 2, 1114, 0, 1
@@ -1033,7 +1033,7 @@ guard eq(F1, 30) {
     close_message
     fade_out 0
     call_2009 1, 0
-    op_409f 1000
+    set_bgm_gain 1000
     op_40ad add(3045, 32768), 60, 35
     op_40fc -1
     op_40fd 1, 32, -236, 0

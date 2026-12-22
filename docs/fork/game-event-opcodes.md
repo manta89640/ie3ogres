@@ -64,33 +64,46 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x4002 | `scriptGetUnitNickname` |
 | 0x4003 | `scriptGetUnitTeamSide` |
 | 0x4004 | `scriptGetMotionSequenceFrames` |
+| 0x4005 | `scriptGetCameraSequenceFrames` |
 | 0x4016 | `scriptQueueGameMode` in `CSceneScriptGameMode.cpp` |
 | 0x401E | `scriptGetEventUnitTeamNo` |
 | 0x401F | `scriptGetTeamUnitNoBySide` |
 | 0x4020 | `scriptReadChoice` returns true for the first option |
-| 0x4027 | `scriptGetWorldProgress` |
+| 0x4027 | `scriptGetCurrentMapName` |
 | 0x403C | `scriptGetUnitCommand` |
 | 0x403D | `scriptOverrideMatchSettings` |
 | 0x403E | `scriptRecruitUnit` |
 | 0x403F | `scriptDismissUnit` |
+| 0x4040 | `scriptCountPartyMembers` |
+| 0x4041 | `scriptGetPartyStatus` |
+| 0x4042 | `scriptCountRosterUnits` |
 | 0x4046 | `scriptApplyMatchRecord` in `CSceneScriptMatchSetup.cpp` |
 | 0x4047 | `scriptLoadSlot` queues a match or event by code |
 | 0x404B | `scriptAddItem` |
 | 0x4059 | `scriptLearnSpCmd` |
 | 0x4068 | `scriptSetBinderTeamOpen` |
+| 0x4070 | `scriptGetWorldResultKind` |
+| 0x4071 | `scriptGetWorldResultValue` |
 | 0x4072 | `scriptGetUnitRosterPosition` |
 | 0x4073 | `scriptSetUnitRosterPosition` |
+| 0x407A | `scriptGetCameraRotationX` |
+| 0x407B | `scriptGetCameraRotationY` |
 | 0x407F | `scriptSetFieldUsableWc` |
 | 0x408B | `scriptGetUnitSpCmdLevel` |
 | 0x4097 | `scriptResetWirelessMatch` |
 | 0x4099 | `scriptGetItemName` |
 | 0x409A | `scriptCheckComboCommand` |
 | 0x409C | `scriptReadChoice` returns the signed cursor index |
+| 0x409F | `scriptSetBgmGain` |
 | 0x40A3 | `scriptGetTeamUnitNo` |
 | 0x40A9 | `scriptGetUnitTrainingCount` |
 | 0x40AA | `scriptGetScoutDataValue` |
 | 0x40AB | `scriptGetJinmyakuLevel` |
 | 0x40B0 | `scriptGetRestPointValue` |
+| 0x40B7 | `scriptEventExists` |
+| 0x40B8 | `scriptUnlockMovie` |
+| 0x40BD | `scriptGetUnitGender` |
+| 0x40BE | `scriptUnlockTaisenMatch` |
 | 0x40C0 | `scriptAdjustStaminaPercent` |
 | 0x40C1 | `scriptAdjustTpPercent` |
 | 0x40C2 | `scriptSetSpCmdActive` |
@@ -104,10 +117,16 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x40CF | `scriptSetUnitLockFlag400` |
 | 0x40D0 | `scriptSetUnitLockFlag800` |
 | 0x40D1 | `scriptSetUnitLockFlag1000` |
+| 0x40D2 | `scriptGetIzType` |
+| 0x40D3 | `scriptSetIgnoreMinPlayers` |
 | 0x40D7 | `scriptSetUnitLockFlag20` |
 | 0x40D8 | `scriptSetCaptionText` |
 | 0x40DC | `scriptGetMatchEndRule` |
 | 0x40DD | `scriptCountTeamFieldUnits` |
+| 0x40DF | `scriptSetUnitTp` |
+| 0x40E0 | `scriptGetUnitTp` |
+| 0x40E1 | `scriptGetCommandTpCost` |
+| 0x40E2 | `scriptGetMapFieldId` |
 | 0x40E4 | `scriptCountShootBattleResult` |
 | 0x40E8 | `scriptGetTeamMatchId` |
 | 0x40E9 | `scriptGetUnitSpCmdGrade` |

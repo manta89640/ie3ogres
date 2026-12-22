@@ -160,7 +160,7 @@ function 14, 0x200C {
 }
 function 15, 0x200D {
     op_3070 "■MatchFieldSelect"
-    override_match_settings op_40e2(op_4027()), 0, 0
+    override_match_settings map_field_id(current_map_name()), 0, 0
 }
 function 16, 0x200E {
     play_previous_bgm 0
@@ -204,15 +204,15 @@ function 19, 0x2011, 11 {
     if le(37032768, L11) {
         set &L11, sub(L11, 32768)
     }
-    if op_40b7(L11) {
+    if event_exists(L11) {
         op_3070 "■MatchTalkFile=%d", L11
     }
     else 1 {
-        if eq(op_40bd(sub(L11, 37000000)), 1) {
+        if eq(unit_gender(sub(L11, 37000000)), 1) {
             set &L12, rand(9995, 9996)
         }
         else 2
-        if eq(op_40bd(sub(L11, 37000000)), 2) {
+        if eq(unit_gender(sub(L11, 37000000)), 2) {
             set &L12, rand(9997, 9998)
         }
         else 2 {
@@ -547,7 +547,7 @@ guard eq(F3, 30) {
     op_40e6 add(3190, 32768), 5
     op_4105 add(3190, 32768), 50, 53, 2
     op_3010 "a3m39a"
-    op_40b8 51
+    unlock_movie 51
     resume_bgm 0, 0, 500 &
     fade_in 0
     op_40e7 1

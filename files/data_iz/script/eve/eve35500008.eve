@@ -1,7 +1,7 @@
 function 1, 0x2000 {
     if le(50000, G5) {
-        op_40be 2, 2, 0, 0
-        op_40be 2, 2, 1, 0
+        unlock_taisen_match 2, 2, 0, 0
+        unlock_taisen_match 2, 2, 1, 0
         stop_bgm 0, 0, 500
         load_se_bank 1, "2D_321"
         play_se 1, 1

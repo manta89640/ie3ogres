@@ -1,6 +1,6 @@
 function 1, 0x2000, 1, 2 {
     set &F2, add(35040000, op_40d9(L2))
-    if not(op_40b7(F2)) {
+    if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(op_4027()))
+    set &F2, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -1098,7 +1098,7 @@ guard eq(G8, 0) {
 }
 function 54, 0x1017
 guard eq(G8, 10) {
-    op_2000 65502, op_4027()
+    op_2000 65502, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -1243,7 +1243,7 @@ guard eq(G8, 10) {
         op_202a 1, 0
         op_4058 0
         op_307e 26
-        if and(eq(op_4041(3001), 4), ne(op_4041(3001), 0)) {
+        if and(eq(party_status(3001), 4), ne(party_status(3001), 0)) {
             op_2029 1, "edn_bg00", 0
             open_unit_message 1, 0, 0, 2
             show_message @"チームに{戻|もど}したい{時|とき}は\n{合宿所|がっしゅくじょ}やキャラバンにいる\n{古株|ふるかぶ}さんに{話|はな}しかけてください。", "", "", "", "", ""
@@ -1262,7 +1262,7 @@ guard eq(G8, 10) {
 }
 function 55, 0x1017
 guard eq(G8, 20) {
-    op_2000 65502, op_4027()
+    op_2000 65502, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -1596,7 +1596,7 @@ guard eq(G8, 20) {
             stop_bgm 0, 0, 2000 &
         }
     }
-    op_2000 33, op_4027()
+    op_2000 33, current_map_name()
     open_unit_message 1, 2338, 5, 2
     show_message @"はぁ…　はぁ…\nあ…　{暑|あつ}い……。", ""
     open_unit_message 1, 2381, 1, 1
@@ -1849,7 +1849,7 @@ guard eq(G8, 20) {
             op_305f 1, 1, 50000, 1
         }
         at_frame 195 {
-            op_303c 21, "mo", 1423, op_4027()
+            op_303c 21, "mo", 1423, current_map_name()
             op_303e 21, 5.300048828125, 0.070068359375, -5.5
         }
         at_frame 200 {
@@ -2544,7 +2544,7 @@ guard eq(G8, 20) {
     op_305c op_4045(3), 0, 90.0
     op_4087 1, 1
     op_201a 30700
-    op_2000 16, op_4027()
+    op_2000 16, current_map_name()
     op_2002
     op_201b op_4045(0), 0
     op_2027 22

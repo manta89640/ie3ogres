@@ -37,7 +37,7 @@ function 1, 4097 {
         case 2, 8
         set_player_pos L1, 0, 0.0, 0.0, 0.0
         set_player_pos L2, 0, 0.0, 0.0, 0.0
-        set &L4, sub(op_4005("kp00"), 10)
+        set &L4, sub(camera_sequence_frames("kp00"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "kpl0"
@@ -71,7 +71,7 @@ function 1, 4097 {
         case 2, 9
         set_player_pos L1, 0, 0.0, 0.0, 0.0
         set_player_pos L2, 0, 0.0, 0.0, 0.0
-        set &L4, sub(op_4005("kp01"), 10)
+        set &L4, sub(camera_sequence_frames("kp01"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "kpl1"

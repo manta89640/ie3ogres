@@ -1,6 +1,6 @@
 function 1, 0x2000 {
-    op_40be 9, 0, 0, 0
-    op_40be 9, 0, 1, 0
+    unlock_taisen_match 9, 0, 0, 0
+    unlock_taisen_match 9, 0, 1, 0
     stop_bgm 0, 0, 500
     load_se_bank 1, "2D_409"
     play_se 1, 1

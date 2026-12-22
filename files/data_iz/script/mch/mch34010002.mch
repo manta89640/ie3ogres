@@ -134,7 +134,7 @@ function 13, 0x200C {
 }
 function 14, 0x200D {
     op_3070 "■MatchFieldSelect"
-    override_match_settings op_40e2(op_4027()), 0, 0
+    override_match_settings map_field_id(current_map_name()), 0, 0
 }
 function 15, 0x200E {
     play_previous_bgm 0

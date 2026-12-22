@@ -918,7 +918,7 @@ _0211AB44:
 	mov r0, r4
 	mov r1, r6
 	mov r2, #0x64
-	bl FUN_0204b0c4
+	bl _ZN12SCommandInfo16calcScaledTpCostEii
 	mov r9, r0
 	cmp r9, #0xa
 	blt _0211AC54
@@ -1020,7 +1020,7 @@ _0211ACD8:
 	mov r0, r9
 	mov r1, r6
 	mov r2, #0x64
-	bl FUN_0204b0c4
+	bl _ZN12SCommandInfo16calcScaledTpCostEii
 	mov r9, r0
 	cmp r9, #0xa
 	blt _0211ADE0
@@ -1344,7 +1344,7 @@ _0211B1BC:
 	mov r0, r8
 	mov r1, r5
 	mov r2, #0x64
-	bl FUN_0204b0c4
+	bl _ZN12SCommandInfo16calcScaledTpCostEii
 	mov r8, r0
 	cmp r8, #0xa
 	blt _0211B2C8
@@ -1445,7 +1445,7 @@ _0211B34C:
 	mov r0, r8
 	mov r1, r5
 	mov r2, #0x64
-	bl FUN_0204b0c4
+	bl _ZN12SCommandInfo16calcScaledTpCostEii
 	mov r8, r0
 	cmp r8, #0xa
 	blt _0211B454

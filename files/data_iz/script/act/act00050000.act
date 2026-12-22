@@ -25,7 +25,7 @@ function 1, 4097 {
     if eq(2, op_4017()) {
         set_player_pos L1, 0, 0.0, 0.0, 0.0
         set_player_pos L2, 0, 0.0, 0.0, 0.0
-        set &L5, sub(op_4005("c1vs1_c0"), 10)
+        set &L5, sub(camera_sequence_frames("c1vs1_c0"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "p1vs1_at0" &
@@ -59,7 +59,7 @@ function 1, 4097 {
         set_player_pos L2, 0, 0.0, 0.0, 0.0
         set_player_pos L3, 0, -1.199951171875, 0.0, 0.0
         set_player_pos L4, 0, 0.0, 0.0, 0.0
-        set &L5, sub(op_4005("c2vs2_c0"), 10)
+        set &L5, sub(camera_sequence_frames("c2vs2_c0"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "p2vs2_at0" &

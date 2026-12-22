@@ -431,12 +431,12 @@ FUN_02045938: ; 0x02045938
 _0204594C: .word STD_CopyString
 	arm_func_end FUN_02045938
 
-	arm_func_start _ZN9CRpgWorld15getProgressDataEv
-_ZN9CRpgWorld15getProgressDataEv: ; 0x02045950
+	arm_func_start _ZN9CRpgWorld17getCurrentMapNameEv
+_ZN9CRpgWorld17getCurrentMapNameEv: ; 0x02045950
 	add r0, r0, #0x128
 	add r0, r0, #0x400
 	bx lr
-	arm_func_end _ZN9CRpgWorld15getProgressDataEv
+	arm_func_end _ZN9CRpgWorld17getCurrentMapNameEv
 
 	arm_func_start FUN_0204595c
 FUN_0204595c: ; 0x0204595C
@@ -1076,15 +1076,15 @@ _ZN9CRpgWorld15setScriptResultEii: ; 0x020460A8
 	bx lr
 	arm_func_end _ZN9CRpgWorld15setScriptResultEii
 
-	arm_func_start FUN_020460c0
-FUN_020460c0: ; 0x020460C0
+	arm_func_start _ZN9CRpgWorld15getScriptResultEPiS0_
+_ZN9CRpgWorld15getScriptResultEPiS0_: ; 0x020460C0
 	add r0, r0, #0x5000
 	ldr r3, [r0, #0xba8]
 	str r3, [r1]
 	ldr r0, [r0, #0xbac]
 	str r0, [r2]
 	bx lr
-	arm_func_end FUN_020460c0
+	arm_func_end _ZN9CRpgWorld15getScriptResultEPiS0_
 
 	arm_func_start _ZN9CRpgWorld12pollMapReadyEi
 _ZN9CRpgWorld12pollMapReadyEi: ; 0x020460D8

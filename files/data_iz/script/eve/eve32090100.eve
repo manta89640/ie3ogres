@@ -1,6 +1,6 @@
 function 1, 0x2000, 1, 2 {
     set &F2, add(35040000, op_40d9(L2))
-    if not(op_40b7(F2)) {
+    if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(op_4027()))
+    set &F2, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -783,7 +783,7 @@ function 54, 0x1023
 guard eq(G8, 0) {
     op_2013
     fade_out 1
-    op_2000 65535, op_4027()
+    op_2000 65535, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -1137,7 +1137,7 @@ guard eq(G8, 0) {
 }
 function 55, 0x1017
 guard eq(G8, 10) {
-    op_2000 2, op_4027()
+    op_2000 2, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -1336,7 +1336,7 @@ guard eq(G8, 10) {
 }
 function 56, 0x1017
 guard eq(G8, 20) {
-    op_2000 2, op_4027()
+    op_2000 2, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -2030,7 +2030,7 @@ guard eq(G8, 20) {
     op_306f 3004, 1, 10, 1
     op_306f 15, 1, 1, 1
     wait 60
-    op_2000 65535, op_4027()
+    op_2000 65535, current_map_name()
     load_se_bank 1, "2D_011"
     op_201b 1, 1
     op_40bc 1

@@ -57,6 +57,8 @@ class EventAuthoringTest(unittest.TestCase):
         self.assertIn(f"op_2023 {index}", story)
         self.assertIn("apply_match_record L32", story)
         self.assertIn("queue_game_mode 2", story)
+        self.assertIn("if not(event_exists(F2))", story)
+        self.assertIn("override_match_settings map_field_id(current_map_name()), 0, 0", opening)
         self.assertIn("なったよ！", story)
         self.assertIn("unit_nickname(L46)", story)
         self.assertIn("load_script_slot 2, G26", opening)

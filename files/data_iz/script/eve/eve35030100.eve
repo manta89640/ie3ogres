@@ -591,7 +591,7 @@ function 42, 0x2029, 37 {
 }
 function 43, 0x202A, 38, 39 {
     set &F3, add(35040000, op_40d9(L39))
-    if not(op_40b7(F3)) {
+    if not(event_exists(F3)) {
         set &F3, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -601,7 +601,7 @@ function 43, 0x202A, 38, 39 {
     set &G61, 65535
 }
 function 44, 0x202B {
-    set &F3, add(35020000, op_40d9(op_4027()))
+    set &F3, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F3
     call_external 1, F3, 0x2000
 }
@@ -648,7 +648,7 @@ function 48, 0x202F, 43, 44, 45, 46 {
     if eq(L46, 1) {
         op_40d1 L43, 1
     }
-    if ne(op_4041(L43), 0) {
+    if ne(party_status(L43), 0) {
         op_3058 L43, 0, 479
     }
     if not(op_4044(L43)) {
@@ -667,7 +667,7 @@ function 49, 0x2030, 43, 45, 46 {
     if eq(L46, 1) {
         op_40d1 L43, 1
     }
-    if ne(op_4041(op_410a()), 0) {
+    if ne(party_status(op_410a()), 0) {
         op_3058 L43, 0, 479
     }
     if not(op_4044(L43)) {
@@ -698,7 +698,7 @@ guard eq(G10, 2) {
         op_4058 0
         op_307e 31
     }
-    op_202a 33, op_4027()
+    op_202a 33, current_map_name()
     op_3059 op_410a(), 1
     op_3110 1
     set &G9, 0

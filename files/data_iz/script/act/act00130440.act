@@ -3,9 +3,9 @@ function 1, 4097 {
     op_304a 130440
     op_3047
     load_se_bank 2, "3D_804"
-    create_player op_4071(), 0, 1
-    load_player_motion op_4071(), 0
-    set_player_pos op_4071(), 0, 0.0, 0.0, 0.0
+    create_player world_result_value(), 0, 1
+    load_player_motion world_result_value(), 0
+    set_player_pos world_result_value(), 0, 0.0, 0.0, 0.0
     load_effect 0, 0, 4
     set_effect_mode 0, 4
     set_effect_pos 0, 128.0, 96.0, -150.0
@@ -15,12 +15,12 @@ function 1, 4097 {
     set_effect_pos 1, 0.0, 0.0, 0.0
     load_effect 2, 1
     set_effect_pos 2, 0.0, 0.0, 0.0
-    set &L1, sub(op_4005("00_cm"), 10)
+    set &L1, sub(camera_sequence_frames("00_cm"), 10)
     fade_in 1 &
     play_se 2, 1 &
     timeline 0 {
         at_frame 0 {
-            play_player_clip op_4071(), 0, "00_s0" &
+            play_player_clip world_result_value(), 0, "00_s0" &
             play_effect_clip 1, "00_ef", 2 &
             play_effect_clip 2, "00_ef", 2 &
             op_3048 "00_cm" &
@@ -29,7 +29,7 @@ function 1, 4097 {
             fade_out 1
         }
     }
-    free_player op_4071(), 0
+    free_player world_result_value(), 0
     free_effect 0
     free_effect 1
     free_effect 2

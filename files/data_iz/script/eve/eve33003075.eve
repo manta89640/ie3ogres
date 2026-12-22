@@ -40,7 +40,7 @@ function 4, 0x2003, 4, 5, 6, 7, 8 {
     if eq(L8, 1) {
         op_40d1 L4, 1
     }
-    if ne(op_4041(L4), 0) {
+    if ne(party_status(L4), 0) {
         op_3058 L4, L5, 479
     }
     if or(and(eq(L5, 0), not(op_4044(L4))), ne(L5, 0)) {
@@ -59,7 +59,7 @@ function 5, 0x2004, 4, 7, 8 {
     if eq(L8, 1) {
         op_40d1 L4, 1
     }
-    if ne(op_4041(op_410a()), 0) {
+    if ne(party_status(op_410a()), 0) {
         op_3058 L4, 0, 479
     }
     if not(op_4044(L4)) {
@@ -73,7 +73,7 @@ function 6, 0x2005 {
 function 7, 0x2006 {
     op_3070 "■スカウトイベント終了"
     set &G14, 1
-    if ne(op_4041(G15), 0) {
+    if ne(party_status(G15), 0) {
         if eq(op_4031(G15), 1) {
             op_4092 1, G15
         }
@@ -183,7 +183,7 @@ guard eq(op_401d(), 1), eq(G14, 3) {
     close_message
 }
 function 18, 0x1017
-guard streq(op_4027(), "mr02i01") {
+guard streq(current_map_name(), "mr02i01") {
     op_3058 G15, 5
     op_305a G15, 5, -6.080078125, 0.10009765625, 8.64990234375
     op_305c G15, 5, 180.0
@@ -192,7 +192,7 @@ function 19, 0x1014
 guard eq(op_4015(), G15), eq(op_405f(), 5) {
     op_200b
     if first_choice_selected() {
-        if le(32, add(op_4040(3), op_4040(4))) {
+        if le(32, add(party_count(3), party_count(4))) {
             op_200d
             stop_bgm 0, 0, 500
             op_2002 G15

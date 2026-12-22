@@ -22,7 +22,7 @@ function 1, 4097 {
     set_effect_pos 2, 0.0, 0.0, 0.0
     load_effect 1, 2
     set_effect_pos 1, 0.0, 0.0, 0.0
-    set &L2, sub(op_4005("00_cm"), 15)
+    set &L2, sub(camera_sequence_frames("00_cm"), 15)
     fade_in 1 &
     play_se 2, 1 &
     timeline 0 {

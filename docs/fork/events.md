@@ -200,6 +200,20 @@ Use [the trigger table](events/loading-evtext.md) to choose a match function and
 [the opcode list](game-event-opcodes.md) to find its C++ handler. Test both winning and losing
 and try skipping the event. A stock checksum pass verifies the original bytes only.
 
+### Pick a map field and check an optional event
+
+In `mch34010053.mch`, the match takes its field from the current RPG map and keeps the existing opponent and rule.
+
+```text
+override_match_settings map_field_id(current_map_name()), 0, 0
+```
+
+For optional dialogue, check `event_exists(L11)` before loading the event code in `L11`. The engine checks the event archive index first, then looks for a loose file. See `eve31010000.eve` for a fallback event code and `mch34010053.mch` for a fallback based on `unit_gender`. Map record files (`.mr`) use a separate opcode namespace.
+
+### Check a player's TP
+
+Use `unit_tp(unit, side)` and `command_tp_cost(unit, command, 0, side)` for a player's current TP and effective cost. A third argument of 1 requests the base cost. Side 1 selects the player team and 2 selects the opponent. A missing unit returns zero for both queries. Use `set_unit_tp unit, tp, side` to change the first matching unit.
+
 ## Event music
 
 In `eve35046130.eve`, `set_bgm 0, "M217", 300, 1` selects the pending track on channel 0.

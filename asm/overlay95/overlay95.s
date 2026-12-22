@@ -2260,7 +2260,7 @@ _02126CB8:
 	mov r0, r4
 	mov r1, r10
 	mov r2, #0x64
-	bl FUN_0204b0c4
+	bl _ZN12SCommandInfo16calcScaledTpCostEii
 	mov r9, r0
 	ldr r0, [r5, #0x368]
 	str r0, [sp, #0x24]

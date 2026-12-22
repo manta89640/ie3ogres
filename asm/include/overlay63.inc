@@ -72,7 +72,7 @@
 .public _ZN4Unit9isOnFieldEv
 .public _ZN11CLogicThink12isMiniBattleEv
 .public _ZN4Unit16setSpCmdPartnersEitt
-.public FUN_0204c3e0
+.public _ZN11CLogicThink15countCompanionsEi
 .public FUN_ov16_020f06bc
 .public FUN_0204b540
 .public gSceneParams
@@ -92,7 +92,7 @@
 .public _ZN12C3DPlaneCtrl11getTexWidthEi
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
 .public _ZN9CUtilGame17isTeamFeverActiveEi
-.public FUN_0204b0c4
+.public _ZN12SCommandInfo16calcScaledTpCostEii
 .public _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 .public gUtilGame
 .public _s32_div_f

@@ -90,7 +90,7 @@
 .public unk_020A1540
 .public _ZN11CLogicThink17SetPartyMemberMaxEP12st_save_userh
 .public _ZN4Unit8isActiveEv
-.public FUN_0204c420
+.public _ZN11CLogicThink20countActiveTeamUnitsEi
 .public unk_020A0B40
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _Z20UnitSaveAddLockFlagsP12st_unit_savet
@@ -156,7 +156,7 @@
 .public FUN_020462e4
 .public OS_Terminate
 .public FUN_0204630c
-.public _ZN9CRpgWorld15getProgressDataEv
+.public _ZN9CRpgWorld17getCurrentMapNameEv
 .public FUN_02045938
 .public FUN_020722f4
 .public _ZN8Graphics20IsMainBrightAdjustedEv
@@ -234,7 +234,7 @@
 .public _Z20UnitSaveSetUniformNoP12st_unit_saveh
 .public unk_020A1664
 .public unk_020AF740
-.public FUN_0204c3e0
+.public _ZN11CLogicThink15countCompanionsEi
 .public FUN_020552dc
 .public FUN_02055310
 .public FUN_020542b0

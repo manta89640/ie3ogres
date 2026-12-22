@@ -457,17 +457,17 @@ function 32, 0x201F {
     op_4055 228, G6
 }
 function 33, 0x2020 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -843,7 +843,7 @@ function 54, 0x2035, 44 {
     }
     op_3070 "--------------------チーム　の情報--------------------"
     for &L45, 1, 16, 1 {
-        op_3070 "■Pos=%2d■UnitNo=%4d■UnitLv=%2d■inParty=%1d■Pri=%2d", L45, op_40a3(L45), op_404a(op_40a3(L45)), op_4044(op_40a3(L45)), op_4041(op_40a3(L45))
+        op_3070 "■Pos=%2d■UnitNo=%4d■UnitLv=%2d■inParty=%1d■Pri=%2d", L45, op_40a3(L45), op_404a(op_40a3(L45)), op_4044(op_40a3(L45)), party_status(op_40a3(L45))
     }
     op_3070 "--------------------スカウトの情報--------------------"
     op_3070 "■ScoutMode=%d■UnitNo=%4d■UnitLv=%2d■script=%8d", G14, G15, G16, op_40ca(10)
@@ -1256,7 +1256,7 @@ function 57, 0x2038, 51 {
 }
 function 58, 0x2039, 52, 53 {
     set &F4, add(35040000, op_40d9(L53))
-    if not(op_40b7(F4)) {
+    if not(event_exists(F4)) {
         set &F4, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -1271,148 +1271,148 @@ function 59, 0x203A, 54, 55 {
     op_2039 L54, L55
 }
 function 60, 0x203B {
-    set &F4, add(35020000, op_40d9(op_4027()))
+    set &F4, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F4
     call_external 1, F4, 0x2000
 }
 function 61, 0x1017
-guard streq(op_4027(), "mr22b02"), or(eq(G5, 110100), eq(and(G57, 16384), 16384)) {
+guard streq(current_map_name(), "mr22b02"), or(eq(G5, 110100), eq(and(G57, 16384), 16384)) {
     set &G57, and(G57, 49151)
     op_2027
     op_2018 32110100
 }
 function 62, 0x1017
-guard streq(op_4027(), "mr21b04"), and(le(110200, G5), le(G5, 120000)) {
+guard streq(current_map_name(), "mr21b04"), and(le(110200, G5), le(G5, 120000)) {
     op_3058 1691, 1
     op_305a 1691, 1, 12.27001953125, -0.2900390625, 2.10009765625
     op_305c 1691, 1, 90.0
 }
 function 63, 0x1014
-guard streq(op_4027(), "mr21b04"), and(le(110200, G5), le(G5, 120000)), eq(op_4015(), 1691) {
+guard streq(current_map_name(), "mr21b04"), and(le(110200, G5), le(G5, 120000)), eq(op_4015(), 1691) {
     op_2016 32110200
 }
 function 64, 0x1017
-guard streq(op_4027(), "mr21b04"), and(le(110200, G5), le(G5, 120000)), not(and(G51, 1)) {
+guard streq(current_map_name(), "mr21b04"), and(le(110200, G5), le(G5, 120000)), not(and(G51, 1)) {
     op_3058 1715, 1
     op_305a 1715, 1, 20.0400390625, -0.7900390625, -5.510009765625
     op_305c 1715, 1, 90.0
 }
 function 65, 0x1014
-guard streq(op_4027(), "mr21b04"), and(le(110200, G5), le(G5, 120000)), eq(op_4015(), 1715), not(and(G51, 1)) {
+guard streq(current_map_name(), "mr21b04"), and(le(110200, G5), le(G5, 120000)), eq(op_4015(), 1715), not(and(G51, 1)) {
     op_2018 32112000
 }
 function 66, 0x1017
-guard streq(op_4027(), "mr24b02"), and(le(110100, G5), le(G5, 120000)) {
+guard streq(current_map_name(), "mr24b02"), and(le(110100, G5), le(G5, 120000)) {
     op_3058 1695, 1
     op_305a 1695, 1, 0.4599609375, 0.239990234375, 13.6298828125
     op_305c 1695, 1, 0.0
 }
 function 67, 0x1014
-guard streq(op_4027(), "mr24b02"), and(le(110100, G5), le(G5, 120000)), eq(op_4015(), 1695) {
+guard streq(current_map_name(), "mr24b02"), and(le(110100, G5), le(G5, 120000)), eq(op_4015(), 1695) {
     op_2016 32118010
 }
 function 68, 0x1017
-guard streq(op_4027(), "mr25b02"), and(le(110100, G5), le(G5, 120000)) {
+guard streq(current_map_name(), "mr25b02"), and(le(110100, G5), le(G5, 120000)) {
     op_3058 1714, 1
     op_305a 1714, 1, -11.820068359375, 0.239990234375, 8.0400390625
     op_305c 1714, 1, 135.0
 }
 function 69, 0x1014
-guard streq(op_4027(), "mr25b02"), and(le(110100, G5), le(G5, 120000)), eq(op_4015(), 1714) {
+guard streq(current_map_name(), "mr25b02"), and(le(110100, G5), le(G5, 120000)), eq(op_4015(), 1714) {
     op_2016 32118000
 }
 function 70, 0x1017
-guard streq(op_4027(), "mr28b02"), and(le(110100, G5), le(G5, 120000)) {
+guard streq(current_map_name(), "mr28b02"), and(le(110100, G5), le(G5, 120000)) {
     op_3058 1673, 1
     op_305a 1673, 1, 18.330078125, 0.139892578125, -1.89990234375
     op_305c 1673, 1, 45.0
 }
 function 71, 0x1014
-guard streq(op_4027(), "mr28b02"), and(le(110100, G5), le(G5, 120000)), eq(op_4015(), 1673) {
+guard streq(current_map_name(), "mr28b02"), and(le(110100, G5), le(G5, 120000)), eq(op_4015(), 1673) {
     op_2016 32118020
 }
 function 72, 0x1017
-guard streq(op_4027(), "mr33b12"), eq(G5, 110300) {
+guard streq(current_map_name(), "mr33b12"), eq(G5, 110300) {
     op_308c 2003, 1, 5.5, 0.080078125, 9.5
 }
 function 73, 0x1014
-guard streq(op_4027(), "mr33b12"), eq(G5, 110300), eq(op_4015(), 2003) {
+guard streq(current_map_name(), "mr33b12"), eq(G5, 110300), eq(op_4015(), 2003) {
     op_2018 32110300
 }
 function 74, 0x1017
-guard streq(op_4027(), "mr88i10"), and(le(110400, G5), le(G5, 110500)), ne(and(G51, 512), 512) {
+guard streq(current_map_name(), "mr88i10"), and(le(110400, G5), le(G5, 110500)), ne(and(G51, 512), 512) {
     op_2018 32501400
 }
 function 75, 0x1017
-guard streq(op_4027(), "mr88i10"), eq(G5, 110500), ne(and(G51, 8192), 8192), eq(and(G51, 512), 512) {
+guard streq(current_map_name(), "mr88i10"), eq(G5, 110500), ne(and(G51, 8192), 8192), eq(and(G51, 512), 512) {
     op_3058 3411, 1, 471
     op_305a 3411, 1, 1.64990234375, 0.159912109375, 0.0
     op_305c 3411, 1, 90.0
 }
 function 76, 0x1014
-guard streq(op_4027(), "mr88i10"), eq(G5, 110500), eq(op_4015(), 3411), ne(and(G51, 8192), 8192), eq(and(G51, 512), 512) {
+guard streq(current_map_name(), "mr88i10"), eq(G5, 110500), eq(op_4015(), 3411), ne(and(G51, 8192), 8192), eq(and(G51, 512), 512) {
     op_2018 32501500
 }
 function 77, 0x1017
-guard streq(op_4027(), "mr88i10"), eq(G5, 110600), eq(and(G55, 1024), 1024) {
+guard streq(current_map_name(), "mr88i10"), eq(G5, 110600), eq(and(G55, 1024), 1024) {
     op_3058 3411, 1, 471
     op_305a 3411, 1, 1.64990234375, 0.159912109375, 0.0
     op_305c 3411, 1, 90.0
 }
 function 78, 0x1014
-guard streq(op_4027(), "mr88i10"), eq(G5, 110600), eq(op_4015(), 3411), eq(and(G55, 1024), 1024) {
+guard streq(current_map_name(), "mr88i10"), eq(G5, 110600), eq(op_4015(), 3411), eq(and(G55, 1024), 1024) {
     op_2018 32110700
 }
 function 79, 0x1017
-guard streq(op_4027(), "mr88i10"), le(110200, G5) {
+guard streq(current_map_name(), "mr88i10"), le(110200, G5) {
     op_3058 1627, 1, 301
     op_305a 1627, 1, -10.860107421875, 0.320068359375, 3.43994140625
     op_305c 1627, 1, 90.0
 }
 function 80, 0x1014
-guard streq(op_4027(), "mr88i10"), le(110200, G5), eq(op_4015(), 1627) {
+guard streq(current_map_name(), "mr88i10"), le(110200, G5), eq(op_4015(), 1627) {
     op_2018 32117000
 }
 function 81, 0x1017
-guard streq(op_4027(), "mr88i11"), and(le(110400, G5), le(G5, 110500)), ne(and(G51, 1024), 1024) {
+guard streq(current_map_name(), "mr88i11"), and(le(110400, G5), le(G5, 110500)), ne(and(G51, 1024), 1024) {
     op_2018 32511400
 }
 function 82, 0x1017
-guard streq(op_4027(), "mr88i11"), eq(G5, 110500), ne(and(G51, 16384), 16384), eq(and(G51, 1024), 1024) {
+guard streq(current_map_name(), "mr88i11"), eq(G5, 110500), ne(and(G51, 16384), 16384), eq(and(G51, 1024), 1024) {
     op_3058 3431, 1, 475
     op_305a 3431, 1, 1.64990234375, 0.159912109375, 0.0
     op_305c 3431, 1, 90.0
 }
 function 83, 0x1014
-guard streq(op_4027(), "mr88i11"), eq(G5, 110500), eq(op_4015(), 3431), ne(and(G51, 16384), 16384), eq(and(G51, 1024), 1024) {
+guard streq(current_map_name(), "mr88i11"), eq(G5, 110500), eq(op_4015(), 3431), ne(and(G51, 16384), 16384), eq(and(G51, 1024), 1024) {
     op_2018 32511500
 }
 function 84, 0x1017
-guard streq(op_4027(), "mr88i11"), eq(G5, 110600), eq(and(G55, 1024), 1024) {
+guard streq(current_map_name(), "mr88i11"), eq(G5, 110600), eq(and(G55, 1024), 1024) {
     op_3058 3431, 1, 475
     op_305a 3431, 1, 1.64990234375, 0.159912109375, 0.0
     op_305c 3431, 1, 90.0
 }
 function 85, 0x1014
-guard streq(op_4027(), "mr88i11"), eq(G5, 110600), eq(op_4015(), 3431), eq(and(G55, 1024), 1024) {
+guard streq(current_map_name(), "mr88i11"), eq(G5, 110600), eq(op_4015(), 3431), eq(and(G55, 1024), 1024) {
     op_2018 32110800
 }
 function 86, 0x1017
-guard streq(op_4027(), "mr88i11"), le(110200, G5) {
+guard streq(current_map_name(), "mr88i11"), le(110200, G5) {
     op_3058 1383, 1, 301
     op_305a 1383, 1, -10.860107421875, 0.320068359375, 3.43994140625
     op_305c 1383, 1, 90.0
 }
 function 87, 0x1014
-guard streq(op_4027(), "mr88i11"), le(110200, G5), eq(op_4015(), 1383) {
+guard streq(current_map_name(), "mr88i11"), le(110200, G5), eq(op_4015(), 1383) {
     op_2018 32117000
 }
 function 88, 0x1017
-guard streq(op_4027(), "mr34i01"), eq(G5, 110600), ne(and(G51, 256), 256) {
+guard streq(current_map_name(), "mr34i01"), eq(G5, 110600), ne(and(G51, 256), 256) {
     op_2018 32110550
 }
 function 89, 0x1017
-guard streq(op_4027(), "mr34i01"), eq(G5, 110600), ne(and(G55, 1024), 1024) {
+guard streq(current_map_name(), "mr34i01"), eq(G5, 110600), ne(and(G55, 1024), 1024) {
     op_3058 1880, 1, 557
     op_305a 1880, 1, 2.300048828125, 0.159912109375, 0.5
     op_305c 1880, 1, 90.0
@@ -1427,11 +1427,11 @@ guard streq(op_4027(), "mr34i01"), eq(G5, 110600), ne(and(G55, 1024), 1024) {
     }
 }
 function 90, 0x1014
-guard streq(op_4027(), "mr34i01"), eq(G5, 110600), or(eq(op_4015(), 1880), eq(op_4015(), 1879)), ne(and(G55, 1024), 1024) {
+guard streq(current_map_name(), "mr34i01"), eq(G5, 110600), or(eq(op_4015(), 1880), eq(op_4015(), 1879)), ne(and(G55, 1024), 1024) {
     op_2018 32110600
 }
 function 91, 0x1017
-guard streq(op_4027(), "mr34i01"), eq(G5, 110600), eq(and(G55, 1024), 1024) {
+guard streq(current_map_name(), "mr34i01"), eq(G5, 110600), eq(and(G55, 1024), 1024) {
     op_3058 1880, 1, 557
     op_305a 1880, 1, 2.300048828125, 0.159912109375, 0.5
     op_305c 1880, 1, 90.0
@@ -1440,96 +1440,96 @@ guard streq(op_4027(), "mr34i01"), eq(G5, 110600), eq(and(G55, 1024), 1024) {
     op_305c 1879, 1, 90.0
 }
 function 92, 0x1014
-guard streq(op_4027(), "mr34i01"), eq(G5, 110600), or(eq(op_4015(), 1880), eq(op_4015(), 1879)), eq(and(G55, 1024), 1024) {
+guard streq(current_map_name(), "mr34i01"), eq(G5, 110600), or(eq(op_4015(), 1880), eq(op_4015(), 1879)), eq(and(G55, 1024), 1024) {
     op_2018 32110900
 }
 function 93, 0x1017
-guard streq(op_4027(), "mr34i01"), le(110200, G5) {
+guard streq(current_map_name(), "mr34i01"), le(110200, G5) {
     op_3058 1368, 1, 301
     op_305a 1368, 1, -13.2900390625, 0.10009765625, 5.35009765625
     op_305c 1368, 1, 90.0
 }
 function 94, 0x1014
-guard streq(op_4027(), "mr34i01"), le(110200, G5), eq(op_4015(), 1368) {
+guard streq(current_map_name(), "mr34i01"), le(110200, G5), eq(op_4015(), 1368) {
     op_2018 32117000
 }
 function 95, 0x1017
-guard streq(op_4027(), "mr88i24"), ne(and(G51, 4), 4), eq(and(G51, 2), 2) {
+guard streq(current_map_name(), "mr88i24"), ne(and(G51, 4), 4), eq(and(G51, 2), 2) {
     op_308c 2003, 1, -0.2099609375, 0.550048828125, 3.169921875
 }
 function 96, 0x1014
-guard streq(op_4027(), "mr88i24"), eq(op_4015(), 2003), ne(and(G51, 4), 4), eq(and(G51, 2), 2) {
+guard streq(current_map_name(), "mr88i24"), eq(op_4015(), 2003), ne(and(G51, 4), 4), eq(and(G51, 2), 2) {
     op_2018 32112200
 }
 function 97, 0x1017
-guard streq(op_4027(), "mr35i02"), ne(and(G51, 8), 8), eq(and(G51, 4), 4) {
+guard streq(current_map_name(), "mr35i02"), ne(and(G51, 8), 8), eq(and(G51, 4), 4) {
     op_3058 3369, 1, 553
     op_305a 3369, 1, 0.0, 0.10009765625, -1.639892578125
     op_305c 3369, 1, 90.0
 }
 function 98, 0x1014
-guard streq(op_4027(), "mr35i02"), eq(op_4015(), 3369), ne(and(G51, 8), 8), eq(and(G51, 4), 4) {
+guard streq(current_map_name(), "mr35i02"), eq(op_4015(), 3369), ne(and(G51, 8), 8), eq(and(G51, 4), 4) {
     op_2018 32112300
 }
 function 99, 0x1017
-guard streq(op_4027(), "mr35i02"), ne(and(G51, 16), 16), eq(and(G51, 8), 8) {
+guard streq(current_map_name(), "mr35i02"), ne(and(G51, 16), 16), eq(and(G51, 8), 8) {
     op_3058 3369, 1, 553
     op_305a 3369, 1, 0.0, 0.139892578125, -6.300048828125
     op_305c 3369, 1, 90.0
 }
 function 100, 0x1014
-guard streq(op_4027(), "mr35i02"), eq(op_4015(), 3369), ne(and(G51, 16), 16), eq(and(G51, 8), 8) {
+guard streq(current_map_name(), "mr35i02"), eq(op_4015(), 3369), ne(and(G51, 16), 16), eq(and(G51, 8), 8) {
     op_2018 32112400
 }
 function 101, 0x1016
-guard streq(op_4027(), "mr35b01"), le(110200, G5), eq(op_401d(), 293) {
+guard streq(current_map_name(), "mr35b01"), le(110200, G5), eq(op_401d(), 293) {
     op_2016 32119000
 }
 function 102, 0x1016
-guard streq(op_4027(), "mr88b41"), le(110200, G5), eq(op_401d(), 290) {
+guard streq(current_map_name(), "mr88b41"), le(110200, G5), eq(op_401d(), 290) {
     op_2016 32119000
 }
 function 103, 0x1017
-guard streq(op_4027(), "mr88i23"), ne(and(G51, 2), 2), eq(and(G51, 32), 32) {
+guard streq(current_map_name(), "mr88i23"), ne(and(G51, 2), 2), eq(and(G51, 32), 32) {
     op_3058 1883, 1
     op_305a 1883, 1, 0.0, 0.919921875, 4.070068359375
     op_305c 1883, 1, 0.0
     op_30ff 1883, 1, 1
 }
 function 104, 0x1014
-guard streq(op_4027(), "mr88i23"), eq(op_4015(), 1883), ne(and(G51, 2), 2), eq(and(G51, 32), 32) {
+guard streq(current_map_name(), "mr88i23"), eq(op_4015(), 1883), ne(and(G51, 2), 2), eq(and(G51, 32), 32) {
     op_2018 32112100
 }
 function 105, 0x1017
-guard streq(op_4027(), "mr21i03"), eq(G5, 101500) {
+guard streq(current_map_name(), "mr21i03"), eq(G5, 101500) {
     op_2018 32101500
 }
 function 106, 0x1017
-guard streq(op_4027(), "mr21i03"), le(101600, G5) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5) {
     op_3058 1811, 1
     op_305a 1811, 1, -2.0, 0.239990234375, -8.64990234375
     op_305c 1811, 1, 90.0
-    if eq(op_4041(3221), 0) {
+    if eq(party_status(3221), 0) {
         op_3058 1833, 1, 518
         op_305a 1833, 1, 7.0, 0.239990234375, -11.300048828125
         op_305c 1833, 1, 135.0
     }
-    if eq(op_4041(3230), 0) {
+    if eq(party_status(3230), 0) {
         op_3058 1842, 1, 517
         op_305a 1842, 1, 6.300048828125, 0.239990234375, -13.199951171875
         op_305c 1842, 1, 90.0
     }
-    if eq(op_4041(3235), 0) {
+    if eq(party_status(3235), 0) {
         op_3058 3235, 1, 517
         op_305a 3235, 1, 9.0, 0.239990234375, -13.699951171875
         op_305c 3235, 1, 135.0
     }
-    if eq(op_4041(3222), 0) {
+    if eq(party_status(3222), 0) {
         op_3058 1834, 1, 517
         op_305a 1834, 1, 9.0, 0.239990234375, -9.64990234375
         op_305c 1834, 1, 225.0
     }
-    if eq(op_4041(3231), 0) {
+    if eq(party_status(3231), 0) {
         op_3058 1843, 1, 517
         op_305a 1843, 1, 8.199951171875, 0.239990234375, -12.39990234375
         op_305c 1843, 1, 315.0
@@ -1537,22 +1537,22 @@ guard streq(op_4027(), "mr21i03"), le(101600, G5) {
     op_3058 1812, 1
     op_305a 1812, 1, 6.0, 0.239990234375, -10.800048828125
     op_305c 1812, 1, 90.0
-    if eq(op_4041(2475), 0) {
+    if eq(party_status(2475), 0) {
         op_3058 15, 1
         op_305a 15, 1, -5.5, 0.239990234375, -12.14990234375
         op_305c 15, 1, 135.0
     }
-    if eq(op_4041(2473), 0) {
+    if eq(party_status(2473), 0) {
         op_3058 13, 1
         op_305a 13, 1, -6.800048828125, 0.239990234375, -12.699951171875
         op_305c 13, 1, 90.0
     }
-    if eq(op_4041(2474), 0) {
+    if eq(party_status(2474), 0) {
         op_3058 14, 1
         op_305a 14, 1, -8.0, 0.239990234375, -11.75
         op_305c 14, 1, 45.0
     }
-    if eq(op_4041(3008), 0) {
+    if eq(party_status(3008), 0) {
         op_3058 1810, 1
         op_305a 1810, 1, -8.85009765625, 0.239990234375, -10.0
         op_305c 1810, 1, 0.0
@@ -1562,51 +1562,51 @@ guard streq(op_4027(), "mr21i03"), le(101600, G5) {
     op_305c 261, 1, 45.0
 }
 function 107, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 1811) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 1811) {
     op_2018 32101600
 }
 function 108, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 1833) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 1833) {
     op_2016 32108300
 }
 function 109, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 1842) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 1842) {
     op_2016 32108310
 }
 function 110, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 3235) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 3235) {
     op_2016 32108320
 }
 function 111, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 1834) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 1834) {
     op_2016 32108330
 }
 function 112, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 1843) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 1843) {
     op_2016 32108340
 }
 function 113, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 1812) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 1812) {
     op_2016 32108350
 }
 function 114, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 15) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 15) {
     op_2016 32108400
 }
 function 115, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 13) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 13) {
     op_2016 32108410
 }
 function 116, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 14) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 14) {
     op_2016 32108420
 }
 function 117, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 1810) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 1810) {
     op_2016 32108430
 }
 function 118, 0x1014
-guard streq(op_4027(), "mr21i03"), le(101600, G5), eq(op_4015(), 261) {
+guard streq(current_map_name(), "mr21i03"), le(101600, G5), eq(op_4015(), 261) {
     op_2016 32108440
 }
 function 119, 0x1021
@@ -1624,13 +1624,13 @@ guard and(G56, 16) {
     op_2018 32110100
 }
 function 121, 0x1017
-guard and(le(101600, G5), streq(op_4027(), "mr21i03")) {
-    op_203a 65502, op_4027()
+guard and(le(101600, G5), streq(current_map_name(), "mr21i03")) {
+    op_203a 65502, current_map_name()
     set_bgm 0, "SR_106", 300
     play_bgm 0, 0
 }
 function 122, 0x1021
-guard streq(op_4027(), "globalmap") {
+guard streq(current_map_name(), "globalmap") {
     if not(and(G56, 512)) {
         set &L56, op_2031(op_4053())
         if not(or(or(eq(mod(op_4053(), 21), 18), eq(mod(op_4053(), 21), 20)), eq(op_2032(G25), op_2032(L56)))) {
@@ -1661,12 +1661,12 @@ guard and(G56, 2048) {
     }
 }
 function 124, 0x1017
-guard streq(op_4027(), "mr24b01"), le(80200, G5), not(and(G55, 2048)) {
+guard streq(current_map_name(), "mr24b01"), le(80200, G5), not(and(G55, 2048)) {
     op_2018 32080150
 }
 function 125, 0x1017
-guard eq(G10, 1), streq(op_4027(), "mr99i03") {
-    if or(eq(op_4041(1), 0), eq(op_4041(30), 0), eq(op_4041(10), 0), eq(op_4041(3004), 0), eq(op_4041(2), 0), eq(op_4041(3), 0), eq(op_4041(2352), 0), eq(op_4041(3005), 0), eq(op_4041(2381), 0), eq(op_4041(2404), 0), eq(op_4041(2472), 0), eq(op_4041(3001), 0), eq(op_4041(3002), 0), and(eq(op_4041(3006), 0), lt(G5, 41700)), and(eq(op_4041(11), 0), le(50000, G5)), and(eq(op_4041(31), 0), le(50000, G5)), and(eq(op_4041(5), 0), lt(G5, 70000)), and(eq(op_4041(2338), 0), or(lt(G5, 41700), le(70000, G5)))) {
+guard eq(G10, 1), streq(current_map_name(), "mr99i03") {
+    if or(eq(party_status(1), 0), eq(party_status(30), 0), eq(party_status(10), 0), eq(party_status(3004), 0), eq(party_status(2), 0), eq(party_status(3), 0), eq(party_status(2352), 0), eq(party_status(3005), 0), eq(party_status(2381), 0), eq(party_status(2404), 0), eq(party_status(2472), 0), eq(party_status(3001), 0), eq(party_status(3002), 0), and(eq(party_status(3006), 0), lt(G5, 41700)), and(eq(party_status(11), 0), le(50000, G5)), and(eq(party_status(31), 0), le(50000, G5)), and(eq(party_status(5), 0), lt(G5, 70000)), and(eq(party_status(2338), 0), or(lt(G5, 41700), le(70000, G5)))) {
         op_308c 2003, 29, 4.159912109375, 0.4599609375, -7.139892578125
         op_3070 "★★AftSpt1★★"
     }
@@ -1679,7 +1679,7 @@ function 126, 0x1017
 guard eq(G10, 1) {
     if not(and(G56, 256)) {
         if not(and(G56, 128)) {
-            op_2039 65535, op_4027()
+            op_2039 65535, current_map_name()
         }
         op_203b
         op_3070 "■MarkerSetting"
@@ -1730,7 +1730,7 @@ guard le(500, op_401d()), le(op_401d(), 600) {
     call_external 1, F4, 0x2000
 }
 function 134, 0x102C
-guard not(streq(op_4027(), "mr99i03")), le(21850, G5) {
+guard not(streq(current_map_name(), "mr99i03")), le(21850, G5) {
     load_sprite 0, "gmapdn_w01"
     set_text_speed 4
     open_message_window 5, 1, 0, 0, 0, 0
@@ -1776,7 +1776,7 @@ guard not(streq(op_4027(), "mr99i03")), le(21850, G5) {
     free_sprite 0
 }
 function 135, 0x102C
-guard not(streq(op_4027(), "mr99i03")), lt(G5, 21850) {
+guard not(streq(current_map_name(), "mr99i03")), lt(G5, 21850) {
     set_text_speed 4
     open_message_window 5, 1, 0, 0, 0, 0
     show_message @"{全体|ぜんたい}マップに　{移動|いどう}しますか？", "", "" &
@@ -1801,7 +1801,7 @@ guard not(streq(op_4027(), "mr99i03")), lt(G5, 21850) {
     }
 }
 function 136, 0x102C
-guard streq(op_4027(), "mr99i03") {
+guard streq(current_map_name(), "mr99i03") {
     timeline 0 {
         at_frame 0 {
             close_message
@@ -2081,7 +2081,7 @@ function 150, 0x1024 {
 }
 function 151, 0x1013
 guard eq(G10, 2) {
-    op_2039 33, op_4027()
+    op_2039 33, current_map_name()
     set &G9, 0
     set &G10, 1
     op_4037 1

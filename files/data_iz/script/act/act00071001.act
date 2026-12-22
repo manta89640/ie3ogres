@@ -75,16 +75,16 @@ function 11, 8202, 9, 10, 11, 12 {
     return L14
 }
 function 12, 8203 {
-    set &F1, op_407b()
+    set &F1, camera_rotation_y()
 }
 function 13, 8204, 3 {
-    set &F1, op_407b()
+    set &F1, camera_rotation_y()
     if ne(F1, int_to_fx(0)) {
         op_3073 2, 0.0, 1, int_to_fx(L3)
     }
 }
 function 14, 8205, 3 {
-    if ne(F1, op_407b()) {
+    if ne(F1, camera_rotation_y()) {
         op_3073 2, F1, 1, int_to_fx(L3)
     }
 }
@@ -126,7 +126,7 @@ function 15, 4097 {
     fade_in 1 &
     switch L16 {
         case 2, 330
-        set &L20, sub(op_4005("c_l"), 10)
+        set &L20, sub(camera_sequence_frames("c_l"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "c_l" &
@@ -150,7 +150,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 331
-        set &L20, sub(op_4005("t_l"), 10)
+        set &L20, sub(camera_sequence_frames("t_l"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "t_l" &
@@ -171,7 +171,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 320
-        set &L20, sub(op_4005("s_l"), 10)
+        set &L20, sub(camera_sequence_frames("s_l"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "s_l" &
@@ -195,7 +195,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 321
-        set &L20, sub(op_4005("a_l"), 10)
+        set &L20, sub(camera_sequence_frames("a_l"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "a_l" &
@@ -216,7 +216,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 310
-        set &L20, sub(op_4005("s_l"), 10)
+        set &L20, sub(camera_sequence_frames("s_l"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "s_l" &
@@ -240,7 +240,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 311
-        set &L20, sub(op_4005("a_l"), 10)
+        set &L20, sub(camera_sequence_frames("a_l"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "a_l" &
@@ -261,7 +261,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 230
-        set &L20, sub(op_4005("s_fr_l"), 10)
+        set &L20, sub(camera_sequence_frames("s_fr_l"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "s_fr_l" &
@@ -285,7 +285,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 231
-        set &L20, sub(op_4005("a_fr_l"), 10)
+        set &L20, sub(camera_sequence_frames("a_fr_l"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "a_fr_l" &
@@ -306,7 +306,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 220
-        set &L20, sub(op_4005("c_fr"), 10)
+        set &L20, sub(camera_sequence_frames("c_fr"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "c_fr" &
@@ -330,7 +330,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 221
-        set &L20, sub(op_4005("t_fr"), 10)
+        set &L20, sub(camera_sequence_frames("t_fr"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "t_fr" &
@@ -357,7 +357,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 210
-        set &L20, sub(op_4005("s_fr_r"), 10)
+        set &L20, sub(camera_sequence_frames("s_fr_r"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "s_fr_r" &
@@ -381,7 +381,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 211
-        set &L20, sub(op_4005("a_fr_r"), 10)
+        set &L20, sub(camera_sequence_frames("a_fr_r"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "a_fr_r" &
@@ -402,7 +402,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 130
-        set &L20, sub(op_4005("s_r"), 10)
+        set &L20, sub(camera_sequence_frames("s_r"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "s_r" &
@@ -426,7 +426,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 131
-        set &L20, sub(op_4005("a_r"), 10)
+        set &L20, sub(camera_sequence_frames("a_r"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "a_r" &
@@ -447,7 +447,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 120
-        set &L20, sub(op_4005("s_r"), 10)
+        set &L20, sub(camera_sequence_frames("s_r"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "s_r" &
@@ -471,7 +471,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 121
-        set &L20, sub(op_4005("a_r"), 10)
+        set &L20, sub(camera_sequence_frames("a_r"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "a_r" &
@@ -492,7 +492,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 110
-        set &L20, sub(op_4005("c_r"), 10)
+        set &L20, sub(camera_sequence_frames("c_r"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "c_r" &
@@ -516,7 +516,7 @@ function 15, 4097 {
         }
         break 2
         case 2, 111
-        set &L20, sub(op_4005("t_r"), 10)
+        set &L20, sub(camera_sequence_frames("t_r"), 10)
         timeline 0 {
             at_frame 0 {
                 play_player_clip L15, 0, "t_r" &

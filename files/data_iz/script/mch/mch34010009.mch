@@ -309,7 +309,7 @@ function 21, 0x2013 {
 }
 function 22, 0x2014 {
     op_3070 "■MatchFieldSelect"
-    override_match_settings op_40e2(op_4027()), 0, 0
+    override_match_settings map_field_id(current_map_name()), 0, 0
 }
 function 23, 0x2015 {
     play_previous_bgm 0
@@ -353,15 +353,15 @@ function 26, 0x2018, 14 {
     if le(37032768, L14) {
         set &L14, sub(L14, 32768)
     }
-    if op_40b7(L14) {
+    if event_exists(L14) {
         op_3070 "■MatchTalkFile=%d", L14
     }
     else 1 {
-        if eq(op_40bd(sub(L14, 37000000)), 1) {
+        if eq(unit_gender(sub(L14, 37000000)), 1) {
             set &L15, rand(9995, 9996)
         }
         else 2
-        if eq(op_40bd(sub(L14, 37000000)), 2) {
+        if eq(unit_gender(sub(L14, 37000000)), 2) {
             set &L15, rand(9997, 9998)
         }
         else 2 {
@@ -686,7 +686,7 @@ function 51, 0x2027 {
     stop_bgm 0, 0, 500
     op_3006 2
     op_3010 "a3m18a", 1
-    op_40b8 28
+    unlock_movie 28
     op_3006 1
     set &G22, op_401b(2)
     call_external 3, 905105, 0x1001
@@ -719,7 +719,7 @@ function 51, 0x2027 {
     open_unit_message 1, 3001, 0, 1
     show_message @"はい！"
     close_message
-    op_409f 500
+    set_bgm_gain 500
     fade_out 1
     op_40fd 1, op_4103(10), op_4104(10)
     op_40e7 0
@@ -746,7 +746,7 @@ function 51, 0x2027 {
     op_40fd 0
     op_306a 1, 0.39990234375, 1.0, 30
     free_sprite 1
-    op_409f 1000
+    set_bgm_gain 1000
 }
 function 52, 0x2028 {
     if op_406c() {
@@ -844,7 +844,7 @@ guard eq(F1, 0) {
     stop_bgm 0, 0, 500 &
     op_3006 2
     op_3010 "a3m20a", 1
-    op_40b8 26
+    unlock_movie 26
     op_3006 1
     op_40e7 1
     op_40fc 1
@@ -1205,7 +1205,7 @@ guard eq(F1, 10) {
     stop_bgm 0, 0, 500 &
     op_3006 2
     op_3010 "a3m19a", 1
-    op_40b8 27
+    unlock_movie 27
     op_3006 1
     set &G22, op_401b(2)
     call_external 3, 905103, 0x1001
@@ -1319,7 +1319,7 @@ guard 1 {
     fade_out 1
     op_40d7 3005, 0
     op_412c 1
-    if or(and(ne(op_4041(3005), 1), ne(op_4041(3005), 0)), and(ne(op_4041(10), 1), ne(op_4041(10), 0)), and(ne(op_4041(3001), 1), ne(op_4041(3001), 0)), and(ne(op_4041(3002), 1), ne(op_4041(3002), 0))) {
+    if or(and(ne(party_status(3005), 1), ne(party_status(3005), 0)), and(ne(party_status(10), 1), ne(party_status(10), 0)), and(ne(party_status(3001), 1), ne(party_status(3001), 0)), and(ne(party_status(3002), 1), ne(party_status(3002), 0))) {
         op_3070 "■ポジション強制コマンド 2009/7/14版"
         while 1 {
             fade_out 1
@@ -1333,7 +1333,7 @@ guard 1 {
             fade_out 1
             call_2009 1, 0
             op_307e 25
-            if and(and(eq(op_4041(3005), 1), eq(op_4041(10), 1)), and(eq(op_4041(3001), 1), eq(op_4041(3002), 1))) {
+            if and(and(eq(party_status(3005), 1), eq(party_status(10), 1)), and(eq(party_status(3001), 1), eq(party_status(3002), 1))) {
                 break 4
             }
         }
@@ -1342,7 +1342,7 @@ guard 1 {
     op_40cd 10, 1
     op_40cd 3001, 1
     op_40cd 3002, 1
-    if and(eq(op_4072(3005), 1), ne(op_4041(3005), 0)) {
+    if and(eq(op_4072(3005), 1), ne(party_status(3005), 0)) {
         op_3070 "■ポジション強制コマンド 2009/7/14版"
         while 1 {
             fade_out 1
@@ -1412,7 +1412,7 @@ guard eq(F1, 20) {
     open_unit_message 1, 261, 0, 1
     show_message @"{不動|ふどう}が　あれほどまでに「{力|ちから}」を\n{得|え}ようとするのには{理由|りゆう}がある…。", "", "", "", ""
     close_message
-    op_409f 500
+    set_bgm_gain 500
     fade_out 1
     load_sprite 0, "edn_bg00"
     load_sprite 1, "c3t0405"
@@ -1464,7 +1464,7 @@ guard eq(F1, 20) {
     free_sprite 0
     free_sprite 1
     op_40ad add(3070, 32768), 25, 20
-    op_409f 1000
+    set_bgm_gain 1000
     fade_in 1
     open_unit_message 1, 1811, 0, 2
     show_message @"このままだと\n{日本|にっぽん}は{間違|まちが}いなく{負|ま}ける。\nどうする　{円堂|えんどう}？", "", "", "", ""
@@ -1555,7 +1555,7 @@ guard eq(F1, 20) {
     open_unit_message 1, 1, 10, 1
     show_message @"もしかして！"
     close_message
-    op_409f 500
+    set_bgm_gain 500
     fade_out 1
     op_40e7 0
     load_sprite 1, "edn_bg00"
@@ -1577,7 +1577,7 @@ guard eq(F1, 20) {
             op_306a 1, 0.39990234375, 0.0, 30
         }
         at_frame 0 {
-            op_409f 1000
+            set_bgm_gain 1000
         }
         at_frame 0 {
             op_40fd 1, op_4103(3002), op_4104(3002)
@@ -1594,7 +1594,7 @@ guard eq(F1, 20) {
             op_306a 1, 0.0, 0.39990234375, 30
         }
         at_frame 0 {
-            op_409f 500
+            set_bgm_gain 500
         }
     }
     open_unit_message 1, 1, 8, 2
@@ -1610,7 +1610,7 @@ guard eq(F1, 20) {
             op_306a 1, 0.39990234375, 0.0, 30
         }
         at_frame 0 {
-            op_409f 1000
+            set_bgm_gain 1000
         }
         at_frame 0 {
             op_40fd 1, op_4103(10), op_4104(10)
@@ -1629,7 +1629,7 @@ guard eq(F1, 20) {
             op_306a 1, 0.0, 0.39990234375, 30
         }
         at_frame 0 {
-            op_409f 500
+            set_bgm_gain 500
         }
     }
     open_unit_message 1, 1, 8, 2
@@ -1647,7 +1647,7 @@ guard eq(F1, 20) {
             op_306a 1, 0.39990234375, 0.0, 30
         }
         at_frame 0 {
-            op_409f 1000
+            set_bgm_gain 1000
             set_bgm 0, "E205", 1000
         }
     }
@@ -1678,7 +1678,7 @@ guard eq(F1, 20) {
     free_sprite 1
     op_40d7 1, 0
     op_412c 1
-    if and(ne(op_4041(1), 1), ne(op_4041(1), 0)) {
+    if and(ne(party_status(1), 1), ne(party_status(1), 0)) {
         op_3070 "■ポジション強制コマンド 2009/7/14版"
         while 1 {
             fade_out 1
@@ -1690,7 +1690,7 @@ guard eq(F1, 20) {
             fade_out 1
             call_2009 1, 0
             op_307e 25
-            if eq(op_4041(1), 1) {
+            if eq(party_status(1), 1) {
                 break 4
             }
         }
@@ -2214,7 +2214,7 @@ function 65, 0x1004 {
     op_40d7 3001, 0
     op_40d7 3002, 0
     op_411c 3005, 0
-    op_40b8 28
+    unlock_movie 28
     op_2013
 }
 function 66, 0x201B {

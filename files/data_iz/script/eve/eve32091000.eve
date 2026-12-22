@@ -1,6 +1,6 @@
 function 1, 0x2000, 1, 2 {
     set &F2, add(35040000, op_40d9(L2))
-    if not(op_40b7(F2)) {
+    if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(op_4027()))
+    set &F2, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -773,7 +773,7 @@ function 54, 0x2035, 45, 46, 8 {
     op_404b L45
 }
 function 55, 0x2036
-guard lt(op_4040(3), 11) {
+guard lt(party_count(3), 11) {
     op_3070 "■１１人以上にしてください"
     while 1 {
         fade_out 1
@@ -787,7 +787,7 @@ guard lt(op_4040(3), 11) {
         op_202a 1, 0
         op_4058 0
         op_307e 26
-        if or(le(11, op_4040(3)), lt(add(op_4040(3), op_4040(4)), 11)) {
+        if or(le(11, party_count(3)), lt(add(party_count(3), party_count(4)), 11)) {
             break 3
         }
     }
@@ -833,7 +833,7 @@ guard eq(G8, 0) {
     op_305c 15, 1, 270.0
     op_305c 1741, 1, 180.0
     op_303d 11
-    op_303c 21, "mo", 1509, op_4027()
+    op_303c 21, "mo", 1509, current_map_name()
     op_303e 21, 3.718017578125, 0.0, -4.733154296875
     op_3040 21, 0.0, 0.0, 0.0
     set_bgm 0, "E207", 500
@@ -1174,7 +1174,7 @@ guard eq(G8, 10) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_2000 65502, op_4027()
+    op_2000 65502, current_map_name()
     op_2012
     op_3058 1, 1
     op_3058 10, 1
@@ -1283,7 +1283,7 @@ guard eq(G8, 10) {
     op_305a op_4045(4), 0, 0.0, 0.159912109375, -21.0
     op_305c op_4045(4), 0, 90.0
     op_201a 91100
-    op_2000 1, op_4027()
+    op_2000 1, current_map_name()
     op_2002
     op_201b op_4045(0), 0
     fade_in 0

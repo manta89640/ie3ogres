@@ -1693,8 +1693,8 @@ _ZN11CLogicThink17getTacticsCmdInfoEm: ; 0x0204B0AC
 	bx lr
 	arm_func_end _ZN11CLogicThink17getTacticsCmdInfoEm
 
-	arm_func_start FUN_0204b0c4
-FUN_0204b0c4: ; 0x0204B0C4
+	arm_func_start _ZN12SCommandInfo16calcScaledTpCostEii
+_ZN12SCommandInfo16calcScaledTpCostEii: ; 0x0204B0C4
 	ldrsh r0, [r0, #4]
 	cmp r0, #0
 	rsblt r0, r0, #0
@@ -1715,7 +1715,7 @@ FUN_0204b0c4: ; 0x0204B0C4
 	mov r0, r0, lsr #0x10
 	bx lr
 _0204B110: .word 0x51EB851F
-	arm_func_end FUN_0204b0c4
+	arm_func_end _ZN12SCommandInfo16calcScaledTpCostEii
 
 	arm_func_start _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit: ; 0x0204B114
@@ -1758,7 +1758,7 @@ _0204B198:
 	mov r0, r6
 	mov r1, r4
 	mov r2, r5
-	bl FUN_0204b0c4
+	bl _ZN12SCommandInfo16calcScaledTpCostEii
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0204B1AC: .word gUtilGame
 _0204B1B0: .word gLogicThink
@@ -3124,8 +3124,8 @@ _0204C3CC:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_0204c32c
 
-	arm_func_start FUN_0204c3e0
-FUN_0204c3e0: ; 0x0204C3E0
+	arm_func_start _ZN11CLogicThink15countCompanionsEi
+_ZN11CLogicThink15countCompanionsEi: ; 0x0204C3E0
 	stmfd sp!, {r4, r5, r6, lr}
 	add r0, r0, #0xcc
 	add r0, r0, #0x400
@@ -3143,10 +3143,10 @@ _0204C3F8:
 	blt _0204C3F8
 	mov r0, r5
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_0204c3e0
+	arm_func_end _ZN11CLogicThink15countCompanionsEi
 
-	arm_func_start FUN_0204c420
-FUN_0204c420: ; 0x0204C420
+	arm_func_start _ZN11CLogicThink20countActiveTeamUnitsEi
+_ZN11CLogicThink20countActiveTeamUnitsEi: ; 0x0204C420
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, #0
 	mov r7, r1
@@ -3169,7 +3169,7 @@ _0204C45C:
 	blt _0204C430
 	mov r0, r6
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_0204c420
+	arm_func_end _ZN11CLogicThink20countActiveTeamUnitsEi
 
 	arm_func_start FUN_0204c470
 FUN_0204c470: ; 0x0204C470
@@ -3248,8 +3248,8 @@ _0204C54C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end _ZN11CLogicThink19countActiveStartersEi
 
-	arm_func_start FUN_0204c560
-FUN_0204c560: ; 0x0204C560
+	arm_func_start _ZN11CLogicThink18countStartingUnitsEii
+_ZN11CLogicThink18countStartingUnitsEii: ; 0x0204C560
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r6, #0
 	mov r8, r1
@@ -3280,7 +3280,7 @@ _0204C5BC:
 	blt _0204C574
 	mov r0, r6
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_0204c560
+	arm_func_end _ZN11CLogicThink18countStartingUnitsEii
 
 	arm_func_start FUN_0204c5d0
 FUN_0204c5d0: ; 0x0204C5D0

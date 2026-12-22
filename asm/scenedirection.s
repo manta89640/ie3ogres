@@ -1808,8 +1808,8 @@ _02038D68: .word g3DMagicCamera
 _02038D6C: .word FUN_020530e0
 	arm_func_end _ZN15CSceneDirection21isMagicCameraClipDoneEv
 
-	arm_func_start FUN_02038d70
-FUN_02038d70: ; 0x02038D70
+	arm_func_start _ZN15CSceneDirection24calcCameraSequenceFramesEiPPKc
+_ZN15CSceneDirection24calcCameraSequenceFramesEiPPKc: ; 0x02038D70
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r0, _02038DE8 ; =g3DMagicCamera
 	mov r5, r1
@@ -1844,7 +1844,7 @@ _02038DD8:
 	mov r0, r7
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _02038DE8: .word g3DMagicCamera
-	arm_func_end FUN_02038d70
+	arm_func_end _ZN15CSceneDirection24calcCameraSequenceFramesEiPPKc
 
 	arm_func_start FUN_02038dec
 FUN_02038dec: ; 0x02038DEC

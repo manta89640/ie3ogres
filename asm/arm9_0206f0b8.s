@@ -3299,7 +3299,7 @@ FUN_02071df8: ; 0x02071DF8
 	mov r5, #0
 	mov r6, r1
 	mov r1, r5
-	bl FUN_0204c420
+	bl _ZN11CLogicThink20countActiveTeamUnitsEi
 	cmp r0, #0x64
 	subge r0, r5, #1
 	ldmgefd sp!, {r4, r5, r6, pc}
@@ -3346,7 +3346,7 @@ FUN_02071e90: ; 0x02071E90
 	beq _02071EB4
 	mov r4, #0
 	mov r1, r4
-	bl FUN_0204c420
+	bl _ZN11CLogicThink20countActiveTeamUnitsEi
 	cmp r0, #0x64
 	subge r0, r4, #1
 	ldmgefd sp!, {r3, r4, r5, pc}
@@ -3380,7 +3380,7 @@ FUN_02071f00: ; 0x02071F00
 	mov r4, #1
 	mov r6, r1
 	mov r1, r4
-	bl FUN_0204c420
+	bl _ZN11CLogicThink20countActiveTeamUnitsEi
 	cmp r0, #0x10
 	subge r0, r4, #2
 	ldmgefd sp!, {r4, r5, r6, pc}
@@ -3709,8 +3709,8 @@ _02072308:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_020722f4
 
-	arm_func_start FUN_02072338
-FUN_02072338: ; 0x02072338
+	arm_func_start _ZN11CLogicThink13getMapFieldIdEPKc
+_ZN11CLogicThink13getMapFieldIdEPKc: ; 0x02072338
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r7, [r0, #0x840]
 	mov r8, r1
@@ -3729,7 +3729,7 @@ _0207234C:
 	blt _0207234C
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_02072338
+	arm_func_end _ZN11CLogicThink13getMapFieldIdEPKc
 
 	arm_func_start FUN_0207237c
 FUN_0207237c: ; 0x0207237C

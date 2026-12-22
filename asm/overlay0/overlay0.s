@@ -1809,7 +1809,7 @@ FUN_ov0_020be32c: ; 0x020BE32C
 	mov r7, r0
 	mov r0, r5
 	mov r1, r6
-	bl FUN_0204c3e0
+	bl _ZN11CLogicThink15countCompanionsEi
 	str r0, [r7, #0x11c]
 	cmp r0, #0
 	ldmlefd sp!, {r3, r4, r5, r6, r7, pc}
@@ -6352,7 +6352,7 @@ FUN_ov0_020c2260: ; 0x020C2260
 	ldr r4, _020C2304 ; =0x020A9C40
 	mov r5, r0
 	mov r0, r4
-	bl _ZN9CRpgWorld15getProgressDataEv
+	bl _ZN9CRpgWorld17getCurrentMapNameEv
 	mov r1, r0
 	mov r0, r5
 	bl FUN_ov0_020c55e0
@@ -9523,7 +9523,7 @@ _020C4F10:
 	ldr r0, _020C5000 ; =0x020A9C40
 	add r1, sp, #4
 	add r2, sp, #0
-	bl FUN_020460c0
+	bl _ZN9CRpgWorld15getScriptResultEPiS0_
 	ldr r1, [sp, #4]
 	ldr r0, _020C500C ; =0x00000192
 	cmp r1, r0
@@ -10973,7 +10973,7 @@ _020C63FC:
 	add r6, sp, #0x108
 _020C6448:
 	mov r0, r8
-	bl _ZN9CRpgWorld15getProgressDataEv
+	bl _ZN9CRpgWorld17getCurrentMapNameEv
 	mov r1, r0
 	ldr r0, [r6, r9, lsl #2]
 	bl STD_CompareString
@@ -11550,7 +11550,7 @@ FUN_ov0_020c6ca8: ; 0x020C6CA8
 	add r1, sp, #4
 	add r2, sp, #0
 	mov r0, r5
-	bl FUN_020460c0
+	bl _ZN9CRpgWorld15getScriptResultEPiS0_
 	ldr r1, [sp, #4]
 	ldr r0, _020C6D60 ; =0x00000192
 	cmp r1, r0
@@ -16310,7 +16310,7 @@ FUN_ov0_020cae30: ; 0x020CAE30
 	str r0, [r7, #0x30]
 	mov r0, r5
 	mov r1, r4
-	bl FUN_0204c420
+	bl _ZN11CLogicThink20countActiveTeamUnitsEi
 	str r0, [r7, #0x34]
 	ldr r0, _020CAEFC ; =0x0209A454
 	strb r4, [r0, #0x30]

@@ -384,7 +384,7 @@ Overlay overlay16
 	Object main.nef.p/src_script_CSceneScriptNameplate.cpp.o
 	Object main.nef.p/src_script_CSceneScriptGameMode.cpp.o
 	Object main.nef.p/src_script_CSceneScriptSlotCommands.cpp.o
-	Object main.nef.p/asm_overlay16_scriptWorldCommands.s.o
+	Object main.nef.p/src_script_CSceneScriptWorldCommands.cpp.o
 	Object main.nef.p/src_script_CSceneScriptGameEvents.cpp.o
 	Object main.nef.p/src_script_TaisenRouteScript.cpp.o
 	Object main.nef.p/src_script_CSceneScriptRosterEvents.cpp.o

@@ -60,7 +60,7 @@
 .public DC_FlushRange
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
-.public FUN_0204c420
+.public _ZN11CLogicThink20countActiveTeamUnitsEi
 .public _Z22StartShootSoundEffectAi
 .public MIi_CpuClear16
 .public FUN_020552cc

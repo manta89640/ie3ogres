@@ -380,17 +380,17 @@ function 21, 0x2014 {
     op_4055 228, G6
 }
 function 22, 0x2015 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -829,7 +829,7 @@ function 52, 0x2033, 41 {
 }
 function 53, 0x2034, 42, 43 {
     set &F4, add(35040000, op_40d9(L43))
-    if not(op_40b7(F4)) {
+    if not(event_exists(F4)) {
         set &F4, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -844,7 +844,7 @@ function 54, 0x2035, 44, 45 {
     op_2034 L44, L45
 }
 function 55, 0x2036 {
-    set &F4, add(35020000, op_40d9(op_4027()))
+    set &F4, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F4
     call_external 1, F4, 0x2000
 }
@@ -890,7 +890,7 @@ function 59, 0x203A, 49, 50, 51, 52, 53 {
     if eq(L53, 1) {
         op_40d1 L49, 1
     }
-    if ne(op_4041(L49), 0) {
+    if ne(party_status(L49), 0) {
         op_3058 L49, L50, 479
     }
     if or(and(eq(L50, 0), not(op_4044(L49))), ne(L50, 0)) {
@@ -909,7 +909,7 @@ guard not(and(G57, 1)), eq(G8, 20) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_2034 2, op_4027()
+    op_2034 2, current_map_name()
     op_200f
     op_3058 3170, 1, 509
     op_3058 3161, 1, 510
@@ -2117,7 +2117,7 @@ guard eq(G8, 30), eq(G9, 1) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_2034 2, op_4027()
+    op_2034 2, current_map_name()
     op_200f
     op_3058 3170, 1, 509
     op_3058 30, 1, 481
@@ -2172,7 +2172,7 @@ guard eq(G8, 30), eq(G9, 1) {
     op_3059 30, 1
     op_3059 1806, 1
     op_3010 "a3m36a"
-    op_40b8 48
+    unlock_movie 48
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -2688,7 +2688,7 @@ guard eq(G8, 30), eq(G9, 1) {
 }
 function 62, 0x1017
 guard eq(G8, 35) {
-    op_2034 65503, op_4027()
+    op_2034 65503, current_map_name()
     op_200f
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
@@ -2829,7 +2829,7 @@ guard eq(G8, 40) {
     close_message
     fade_out 1, 15
     op_202b 1, 0
-    op_2034 65503, op_4027()
+    op_2034 65503, current_map_name()
     op_200f
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0

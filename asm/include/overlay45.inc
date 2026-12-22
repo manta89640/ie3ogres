@@ -86,7 +86,7 @@
 .public _ZN12CSprAnimCtrl6updateEm
 .public gDeltaTime
 .public _ZN8Graphics12ClearBGXMainEi10CharFormat
-.public FUN_020460c0
+.public _ZN9CRpgWorld15getScriptResultEPiS0_
 .public FUN_ov16_020f82bc
 .public _ZN14CSprButtonCtrl5clearEv
 .public _ZN12CSprAnimCtrl5clearEv

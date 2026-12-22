@@ -541,7 +541,7 @@
 .public FUN_ov16_020eef64
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
-.public FUN_0204c420
+.public _ZN11CLogicThink20countActiveTeamUnitsEi
 .public FUN_02072b54
 .public FUN_0204b2f4
 .public _ZN9CUtilGame26applyTeamMatchStatCountersEP4Uniti

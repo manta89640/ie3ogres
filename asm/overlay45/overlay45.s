@@ -2185,7 +2185,7 @@ FUN_ov45_0211bcb8: ; 0x0211BCB8
 	ldr r0, _0211BD60 ; =0x020A9C40
 	add r1, sp, #4
 	add r2, sp, #0
-	bl FUN_020460c0
+	bl _ZN9CRpgWorld15getScriptResultEPiS0_
 	ldr r1, [sp, #4]
 	add r0, r5, #0x160
 	cmp r1, r0

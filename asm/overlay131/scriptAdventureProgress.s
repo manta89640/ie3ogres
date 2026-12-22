@@ -425,7 +425,7 @@ _02145BC4:
 	bne _02145BC4
 	ldr r5, _02145C3C ; =0x020A9C40
 	mov r0, r5
-	bl _ZN9CRpgWorld15getProgressDataEv
+	bl _ZN9CRpgWorld17getCurrentMapNameEv
 	add r1, sp, #0
 	bl STD_CompareString
 	cmp r0, #0

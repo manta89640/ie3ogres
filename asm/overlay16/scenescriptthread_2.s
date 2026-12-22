@@ -1,6 +1,6 @@
 .public ItemIconPlttResName
 .public ItemIconTexResName
-.public ov16_02118A0C
+.public gEventScriptLocations
 .public ScriptMapObjectModelPrefix
 .public ScriptItemIconPkhPath
 .public ScriptItemIconNameFormat
@@ -8,10 +8,10 @@
 .public ScriptItemMapObjectPrefix
 .public ScriptItemMapObjectMotion
 .public ov16_02119CF0
-.public ov16_02119CF8
-.public ov16_02119D00
-.public ov16_02119D08
-.public ov16_02119D14
+.public gIzTypeKey
+.public gEventScriptEndMarker
+.public gEventIndexPathFormat
+.public gLooseEventPathFormat
 
 .public unk_0208BFB0
 .public MI_CpuFill8
@@ -281,8 +281,8 @@
 .public _ZN19CSceneScriptManager11requestLoadEilli
 .public gPlayLoader
 .public _ZN15CSceneDirection15getChoiceCursorEv
-.public FUN_02038d70
-.public FUN_020460c0
+.public _ZN15CSceneDirection24calcCameraSequenceFramesEiPPKc
+.public _ZN9CRpgWorld15getScriptResultEPiS0_
 .public _ZN11AudioPlayer10setBgmGainEt
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
@@ -293,17 +293,17 @@
 .public _ZN4Unit12setCurrentTpEs
 .public _ZN4Unit12getCurrentTpEv
 .public _ZN11CLogicThink14getCommandInfoEi
-.public FUN_0204b0c4
+.public _ZN12SCommandInfo16calcScaledTpCostEii
 .public _ZN12SCommandInfo19calcEffectiveTpCostEP4Unit
 .public _ZN7Archive14PackHeaderReadEPKcmPlPm
 .public _ZN7CFileIO13getFileLengthEPKc
 .public gRecordManager
-.public FUN_02072338
+.public _ZN11CLogicThink13getMapFieldIdEPKc
 .public gTaisenRouteProgress
-.public FUN_0204c560
+.public _ZN11CLogicThink18countStartingUnitsEii
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
-.public FUN_0204c420
-.public FUN_0204c3e0
+.public _ZN11CLogicThink20countActiveTeamUnitsEi
+.public _ZN11CLogicThink15countCompanionsEi
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _ZN8CUnitMan7hasUnitEti
 .public _ZN11STeamRoster16findUnitPositionEi
@@ -352,7 +352,7 @@
 .public _ZN11CLogicThink18setNextEnemyTeamNoEi
 .public _ZN11CLogicThink14setNextRuleIdxEi
 .public unk_020A06D2
-.public _ZN9CRpgWorld15getProgressDataEv
+.public _ZN9CRpgWorld17getCurrentMapNameEv
 .public _ZN9CRpgWorld14setCaptionTextEPKc
 .public _ZN9CUtilGame19countTeamFieldUnitsEi
 .public _ZN9CUtilGame24adjustUnitStaminaPercentEiii

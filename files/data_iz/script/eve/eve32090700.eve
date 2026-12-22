@@ -1,6 +1,6 @@
 function 1, 0x2000, 1, 2 {
     set &F2, add(35040000, op_40d9(L2))
-    if not(op_40b7(F2)) {
+    if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(op_4027()))
+    set &F2, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -767,13 +767,13 @@ guard eq(G8, 0) {
             op_3067 1833, 1, 0.219970703125, 18, 0.10009765625
         }
         at_frame 0 {
-            if eq(op_40d2(), 0) {
+            if eq(iz_type(), 0) {
                 open_unit_message 1, 1833, 0, 1, 518
                 open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
                 show_message @"ほら　こっち！！　これだよ！\nこのボートを{使|つか}って{逃|に}げるんだ！", "", ""
             }
             else 3
-            if eq(op_40d2(), 1) {
+            if eq(iz_type(), 1) {
                 open_unit_message 1, 1833, 0, 1, 518
                 show_message @"ほら　こっち！！　これだよ！\nこのボートを{使|つか}って{逃|に}げるんだ！", "", ""
             }
@@ -790,7 +790,7 @@ guard eq(G8, 0) {
 }
 function 55, 0x1017
 guard eq(G8, 5) {
-    op_2000 65535, op_4027()
+    op_2000 65535, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -857,13 +857,13 @@ guard eq(G8, 5) {
             op_305f 1833, 1, 50000, 1
         }
         at_frame 200 {
-            if eq(op_40d2(), 0) {
+            if eq(iz_type(), 0) {
                 open_unit_message 1, 1833, 0, 2, 518
                 open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
                 show_message @"はあ　はあ…。\nふうー　もう{追|お}ってこないみたいだね。", ""
             }
             else 3
-            if eq(op_40d2(), 1) {
+            if eq(iz_type(), 1) {
                 open_unit_message 1, 1833, 0, 2, 518
                 show_message @"はあ　はあ…。\nふうー　もう{追|お}ってこないみたいだね。", ""
             }

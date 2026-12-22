@@ -2733,7 +2733,7 @@ _02062554:
 	strb r0, [r4, #0x16]
 	mov r0, r9
 	mov r1, r8
-	bl FUN_0204c420
+	bl _ZN11CLogicThink20countActiveTeamUnitsEi
 	strb r0, [r4, #0x17]
 	mov r0, r9
 	bl _Z22StartShootSoundEffectAi

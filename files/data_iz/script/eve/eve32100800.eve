@@ -723,7 +723,7 @@ function 48, 0x202F, 40 {
 }
 function 49, 0x2030, 41, 42 {
     set &F4, add(35040000, op_40d9(L42))
-    if not(op_40b7(F4)) {
+    if not(event_exists(F4)) {
         set &F4, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -738,7 +738,7 @@ function 50, 0x2031, 43, 44 {
     op_2030 L43, L44
 }
 function 51, 0x2032 {
-    set &F4, add(35020000, op_40d9(op_4027()))
+    set &F4, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F4
     call_external 1, F4, 0x2000
 }
@@ -764,7 +764,7 @@ guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
 }
 function 53, 0x1017
 guard eq(G8, 5) {
-    op_2030 2, op_4027()
+    op_2030 2, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -1239,7 +1239,7 @@ guard eq(G8, 5) {
     op_3059 3203, 1
     free_sprite 1
     free_sprite 2
-    if and(eq(op_4041(1), 4), ne(op_4041(1), 0)) {
+    if and(eq(party_status(1), 4), ne(party_status(1), 0)) {
         op_3070 "■メンバー強制コマンド 2009/7/14版"
         while 1 {
             fade_out 1
@@ -1253,7 +1253,7 @@ guard eq(G8, 5) {
             op_2027 1, 0
             op_4058 0
             op_307e 26
-            if ne(op_4041(1), 4) {
+            if ne(party_status(1), 4) {
                 break 4
             }
         }
@@ -1314,7 +1314,7 @@ guard eq(G8, 10), eq(G9, 1) {
 }
 function 56, 0x1013
 guard eq(G8, 10), ne(G9, 1) {
-    op_2030 65535, op_4027()
+    op_2030 65535, current_map_name()
     op_2032
     op_3058 op_4045(0), 0
     op_305a op_4045(0), 0, 0.0, 0.139892578125, -34.5

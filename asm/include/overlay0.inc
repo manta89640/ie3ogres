@@ -149,7 +149,7 @@
 .public _ZN11CPlayLoader9isLoadingEv
 .public FUN_0205f1cc
 .public FUN_0205d5e8
-.public FUN_0204c3e0
+.public _ZN11CLogicThink15countCompanionsEi
 .public FUN_0204de70
 .public gLogicThink
 .public FUN_0204b540
@@ -259,7 +259,7 @@
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public unk_02099E94
 .public FUN_ov16_020fe47c
-.public _ZN9CRpgWorld15getProgressDataEv
+.public _ZN9CRpgWorld17getCurrentMapNameEv
 .public FUN_0204590c
 .public unk_020AA044
 .public FUN_0205d630
@@ -377,7 +377,7 @@
 .public _ZN10FileSystem10DeallocateEPv
 .public _ZN14CSprButtonCtrl5clearEv
 .public _ZN12CSprAnimCtrl5clearEv
-.public FUN_020460c0
+.public _ZN9CRpgWorld15getScriptResultEPiS0_
 .public FUN_ov131_02149b24
 .public FUN_020568a4
 .public FUN_02057c38
@@ -485,7 +485,7 @@
 .public FUN_0204df64
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN11CLogicThink15getWirelessSeedEv
-.public FUN_0204c420
+.public _ZN11CLogicThink20countActiveTeamUnitsEi
 .public _ZN11CLogicThink17initTeamFormationEiii
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _ZN8Graphics12FadeSubBlackEl

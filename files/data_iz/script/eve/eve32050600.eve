@@ -1,6 +1,6 @@
 function 1, 0x2000, 1, 2 {
     set &F2, add(35040000, op_40d9(L2))
-    if not(op_40b7(F2)) {
+    if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(op_4027()))
+    set &F2, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -401,17 +401,17 @@ function 24, 0x2017 {
     op_4055 228, G6
 }
 function 25, 0x2018 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -872,7 +872,7 @@ guard eq(G8, 0) {
 }
 function 57, 0x1017
 guard eq(G8, 10) {
-    op_2000 2, op_4027()
+    op_2000 2, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -1101,7 +1101,7 @@ guard eq(G8, 10) {
     op_3059 14, 1
     op_3059 1810, 1
     op_3068 1, 1, 0, 0
-    op_303c 21, "mo", 1458, op_4027()
+    op_303c 21, "mo", 1458, current_map_name()
     op_303e 21, 0.0, 5.0, -20.0
     op_3040 21, 0.0, 0.0, 0.0
     wait 90
@@ -1427,13 +1427,13 @@ guard eq(G8, 10) {
     op_305c 1833, 1, 315.0
     wait 45
     play_stream 0, "V0502a20.SAD", 0, 1 &
-    if eq(op_40d2(), 0) {
+    if eq(iz_type(), 0) {
         open_unit_message 1, 1833, 0, 2, 518, -1
         open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
         show_message @"…フッ。\nあれが…　マモル。"
     }
     else 1
-    if eq(op_40d2(), 1) {
+    if eq(iz_type(), 1) {
         open_unit_message 1, 1833, 0, 2, 518, -1
         show_message @"…フッ。\nあれが…　マモル。"
     }
@@ -1491,7 +1491,7 @@ guard eq(G8, 10) {
     op_305a op_4045(4), 0, 25.0, 0.25, 3.0
     op_305c op_4045(4), 0, 90.0
     op_201b 50700
-    op_2000 65503, op_4027()
+    op_2000 65503, current_map_name()
     op_2002
     op_201c op_4045(0), 0
     fade_in 0

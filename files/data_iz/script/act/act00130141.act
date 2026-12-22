@@ -16,7 +16,7 @@ function 1, 4097 {
     set_effect_pos 1, 0.0, 0.0, 0.0
     load_effect 2, 1
     set_effect_pos 2, 0.0, 0.0, 0.0
-    set &L1, sub(op_4005("01_cm"), 10)
+    set &L1, sub(camera_sequence_frames("01_cm"), 10)
     fade_in 1 &
     play_se 2, 1 &
     timeline 0 {

@@ -1,6 +1,6 @@
 function 1, 0x2000, 1, 2 {
     set &F2, add(35040000, op_40d9(L2))
-    if not(op_40b7(F2)) {
+    if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(op_4027()))
+    set &F2, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -401,17 +401,17 @@ function 24, 0x2017 {
     op_4055 228, G6
 }
 function 25, 0x2018 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -898,7 +898,7 @@ guard eq(G8, 0) {
 }
 function 59, 0x1017
 guard eq(G8, 10) {
-    op_2000 65502, op_4027()
+    op_2000 65502, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -955,7 +955,7 @@ guard eq(G8, 10) {
     op_3068 3364, 1, 0
     op_3068 3367, 1, 0
     op_3068 3361, 1, 0
-    op_303c 21, "mo", 1423, op_4027()
+    op_303c 21, "mo", 1423, current_map_name()
     op_303e 21, -0.97998046875, 0.159912109375, -9.10009765625
     op_3040 21, 0.0, 0.0, 0.0
     op_3080 21, 0.139892578125
@@ -1501,7 +1501,7 @@ guard eq(G8, 10) {
 }
 function 60, 0x1017
 guard eq(G8, 20) {
-    op_2000 65502, op_4027()
+    op_2000 65502, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -1913,7 +1913,7 @@ guard eq(G8, 20) {
     op_305c op_4045(3), 0, 90.0
     op_3043 2, "close"
     op_201b 80350
-    op_2000 65503, op_4027()
+    op_2000 65503, current_map_name()
     op_2002
     op_201c op_4045(0), 0
     fade_in 1

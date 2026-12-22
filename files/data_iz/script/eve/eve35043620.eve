@@ -34,14 +34,14 @@ function 1, 0x2000 {
         op_40bc 0
         op_40bf 0
         op_4094 -38.0
-        op_3063 2, -38.0, op_407b(), 0.0, 0, 0.0
+        op_3063 2, -38.0, camera_rotation_y(), 0.0, 0, 0.0
         if lt(G61, 16) {
             return 0
         }
     }
     if eq(and(G61, 16), 16) {
         op_3070 "■MAPINIT_ADDINFO" &
-        op_303c 11, "mo", 1427, op_4027()
+        op_303c 11, "mo", 1427, current_map_name()
         op_303e 11, 1.6201171875, 0.0, 1.5400390625
         op_3040 11, 0.0, 0.0, 0.0
         op_3042 11, "mo1427", 0, -1

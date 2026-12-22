@@ -3718,7 +3718,7 @@ _0211D41C:
 	str r0, [sp, #8]
 	mov r0, r5
 	mov r1, r6
-	bl FUN_0204c3e0
+	bl _ZN11CLogicThink15countCompanionsEi
 	bl FUN_ov16_020f06bc
 	cmp r0, #1
 	bne _0211D4D8
@@ -5234,7 +5234,7 @@ _0211EAE0:
 	mov r0, r4
 	mov r1, r8
 	mov r2, r11
-	bl FUN_0204b0c4
+	bl _ZN12SCommandInfo16calcScaledTpCostEii
 	ldr r7, _0211F2B4 ; =0x66666667
 	mov r1, r0, lsr #0x1f
 	smull r2, r3, r7, r0
@@ -5245,7 +5245,7 @@ _0211EAE0:
 	mov r1, r8
 	mov r2, r11
 	str r3, [sp, #0x10]
-	bl FUN_0204b0c4
+	bl _ZN12SCommandInfo16calcScaledTpCostEii
 	smull r1, r2, r7, r0
 	mov r0, r0, lsr #0x1f
 	add r2, r0, r2, asr #2

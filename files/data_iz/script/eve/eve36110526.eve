@@ -457,17 +457,17 @@ function 32, 0x201F {
     op_4055 228, G6
 }
 function 33, 0x2020 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -829,7 +829,7 @@ function 52, 0x2033, 41 {
 }
 function 53, 0x2034, 42, 43 {
     set &F4, add(35040000, op_40d9(L43))
-    if not(op_40b7(F4)) {
+    if not(event_exists(F4)) {
         set &F4, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -844,7 +844,7 @@ function 54, 0x2035, 44, 45 {
     op_2034 L44, L45
 }
 function 55, 0x2036 {
-    set &F4, add(35020000, op_40d9(op_4027()))
+    set &F4, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F4
     call_external 1, F4, 0x2000
 }
@@ -880,7 +880,7 @@ function 59, 0x203A {
     set &F7, 0
     while 1 {
         op_3085
-        set &F5, op_4070()
+        set &F5, world_result_kind()
         switch F5 {
             case 3, 51
             open_unit_message 2, 0, 0, 1
@@ -971,7 +971,7 @@ function 61, 0x203C {
     op_307e 3 &
     while 1 {
         op_3085
-        set &F5, op_4070()
+        set &F5, world_result_kind()
         switch F5 {
             case 3, 101
             open_unit_message 2, 0, 0, 1
@@ -1009,7 +1009,7 @@ function 61, 0x203C {
             show_message @"こいつをさそうには\nゆうじょうポイントが　たりてないですね。" &
             break 3
             case 3, 106
-            set &G15, op_4071()
+            set &G15, world_result_value()
             set &G16, op_40aa(G15)
             op_3070 "■UnitNo=%4d"[12], G15, G16
             open_unit_message 2, 0, 0, 1
@@ -1048,7 +1048,7 @@ function 62, 0x203D {
     set_text_input_flags 32
     while 1 {
         op_3085
-        set &F5, op_4070()
+        set &F5, world_result_kind()
         switch F5 {
             case 3, 151
             open_unit_message 2, 0, 0, 1
@@ -1100,7 +1100,7 @@ function 64, 0x203F {
     op_307e 5 &
     while 1 {
         op_3085
-        set &F5, op_4070()
+        set &F5, world_result_kind()
         switch F5 {
             case 3, 201
             open_unit_message 2, 0, 0, 1
@@ -1138,7 +1138,7 @@ function 64, 0x203F {
             show_message @"{引|ひ}き{抜|ぬ}くには　ゆうじょうポイントが\nたりないようです。", "", "" &
             break 3
             case 3, 206
-            set &G15, op_4071()
+            set &G15, world_result_value()
             set &G16, op_40aa(G15)
             op_3070 "■UnitNo=%4d"[12], G15, G16
             open_unit_message 2, 0, 0, 1
@@ -1181,10 +1181,10 @@ function 65, 0x2040 {
     op_307e 24 &
     while 1 {
         op_3085
-        set &F5, op_4070()
+        set &F5, world_result_kind()
         switch F5 {
             case 3, 106
-            set &G15, op_4071()
+            set &G15, world_result_value()
             set &G16, op_40ab(G15)
             op_3070 "■UnitNo=%4d, ■UnitLv=%2d", G15, G16
             set &F7, 1
@@ -1211,7 +1211,7 @@ function 66, 0x2041 {
     op_307e 7 &
     while 1 {
         op_3085
-        set &F5, op_4070()
+        set &F5, world_result_kind()
         switch F5 {
             case 3, 255
             case 3, 252
@@ -1237,12 +1237,12 @@ function 67, 0x2042, 46 {
     op_307e 11, L46 &
     while 1 {
         op_3085
-        set &F5, op_4070()
+        set &F5, world_result_kind()
         switch F5 {
             case 3, 351
             break 3
             case 3, 354
-            set &F6, op_4071()
+            set &F6, world_result_value()
             op_2039
             set &F7, 1
             break 3
@@ -1268,7 +1268,7 @@ function 68, 0x2043, 47 {
     op_307e 34, L47
     while 1 {
         op_3085
-        set &F5, op_4070()
+        set &F5, world_result_kind()
         switch F5 {
             case 3, 255
             case 3, 252
@@ -1337,7 +1337,7 @@ guard eq(G10, 1), not(and(le(21400, G5), lt(G5, 21800))) {
 function 71, 0x1013
 guard eq(G10, 4), eq(G8, 10) {
     op_2024 op_4045(0), 0
-    op_2034 65535, op_4027()
+    op_2034 65535, current_map_name()
     fade_in 0
     open_unit_message 1, 1105, 0, 2
     show_message @"お{疲|つか}れさんじゃ！\nエクストラ{対戦|たいせん}ルートがしたいときは\nワシに　{頼|たの}むがよい！", "", "", ""

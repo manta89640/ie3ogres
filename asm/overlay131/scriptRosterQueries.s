@@ -142,7 +142,7 @@ FUN_ov131_02148588: ; 0x02148588
 	ldr r0, _021485FC ; =gLogicThink
 	mov r1, r4
 	strb r2, [r7, #0xa]
-	bl FUN_0204c3e0
+	bl _ZN11CLogicThink15countCompanionsEi
 	cmp r6, #0
 	strne r0, [r6]
 	mov r0, #1

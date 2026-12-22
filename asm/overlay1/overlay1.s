@@ -32628,7 +32628,7 @@ _020D8BDC:
 	strb r0, [r6, #0x16]
 	mov r0, r4
 	mov r1, r5
-	bl FUN_0204c420
+	bl _ZN11CLogicThink20countActiveTeamUnitsEi
 	ldr r1, _020D8DE0 ; =0x020A0640
 	strb r0, [r6, #0x17]
 	ldrb r0, [r1, #0x88]

@@ -380,17 +380,17 @@ function 21, 0x2014 {
     op_4055 228, G6
 }
 function 22, 0x2015 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -829,7 +829,7 @@ function 52, 0x2033, 41 {
 }
 function 53, 0x2034, 42, 43 {
     set &F4, add(35040000, op_40d9(L43))
-    if not(op_40b7(F4)) {
+    if not(event_exists(F4)) {
         set &F4, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -844,7 +844,7 @@ function 54, 0x2035, 44, 45 {
     op_2034 L44, L45
 }
 function 55, 0x2036 {
-    set &F4, add(35020000, op_40d9(op_4027()))
+    set &F4, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F4
     call_external 1, F4, 0x2000
 }
@@ -890,7 +890,7 @@ function 59, 0x203A, 49, 50, 51, 52, 53 {
     if eq(L53, 1) {
         op_40d1 L49, 1
     }
-    if ne(op_4041(L49), 0) {
+    if ne(party_status(L49), 0) {
         op_3058 L49, L50, 479
     }
     if or(and(eq(L50, 0), not(op_4044(L49))), ne(L50, 0)) {
@@ -1040,7 +1040,7 @@ guard eq(G8, 6) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_2034 2, op_4027()
+    op_2034 2, current_map_name()
     op_200f
     op_3058 1, 1, 482
     op_3058 10, 1, 481
@@ -1443,8 +1443,8 @@ guard eq(G8, 6) {
     op_4059 2472, 237
     op_40cd 1, 0
     op_40cd 3005, 0
-    op_40d3 1
-    if or(and(eq(op_4041(30), 4), ne(op_4041(30), 0)), and(eq(op_4041(3006), 4), ne(op_4041(3006), 0)), and(eq(op_4041(2338), 4), ne(op_4041(2338), 0)), and(eq(op_4041(2), 4), ne(op_4041(2), 0)), and(eq(op_4041(3), 4), ne(op_4041(3), 0))) {
+    ignore_min_players 1
+    if or(and(eq(party_status(30), 4), ne(party_status(30), 0)), and(eq(party_status(3006), 4), ne(party_status(3006), 0)), and(eq(party_status(2338), 4), ne(party_status(2338), 0)), and(eq(party_status(2), 4), ne(party_status(2), 0)), and(eq(party_status(3), 4), ne(party_status(3), 0))) {
         op_3070 "■メンバー強制コマンド 2009/7/14版 _ 応用版"
         while 1 {
             fade_out 1
@@ -1459,7 +1459,7 @@ guard eq(G8, 6) {
             op_202b 1, 0
             op_4058 0
             op_307e 26
-            if and(and(and(ne(op_4041(30), 4), ne(op_4041(3006), 4)), and(ne(op_4041(2338), 4), ne(op_4041(2), 4))), ne(op_4041(3), 4)) {
+            if and(and(and(ne(party_status(30), 4), ne(party_status(3006), 4)), and(ne(party_status(2338), 4), ne(party_status(2), 4))), ne(party_status(3), 4)) {
                 break 4
             }
         }
@@ -1469,7 +1469,7 @@ guard eq(G8, 6) {
     op_40cc 2, 1
     op_40cc 3, 1
     op_40cc 30, 1
-    if or(and(eq(op_4041(3005), 4), ne(op_4041(3005), 0)), and(eq(op_4041(1), 4), ne(op_4041(1), 0)), and(eq(op_4041(10), 4), ne(op_4041(10), 0)), and(eq(op_4041(3001), 4), ne(op_4041(3001), 0)), and(eq(op_4041(3002), 4), ne(op_4041(3002), 0))) {
+    if or(and(eq(party_status(3005), 4), ne(party_status(3005), 0)), and(eq(party_status(1), 4), ne(party_status(1), 0)), and(eq(party_status(10), 4), ne(party_status(10), 0)), and(eq(party_status(3001), 4), ne(party_status(3001), 0)), and(eq(party_status(3002), 4), ne(party_status(3002), 0))) {
         op_3070 "■メンバー強制コマンド 2009/7/14版 _ 応用版"
         while 1 {
             fade_out 1
@@ -1484,7 +1484,7 @@ guard eq(G8, 6) {
             op_202b 1, 0
             op_4058 0
             op_307e 26
-            if and(and(and(ne(op_4041(3005), 4), ne(op_4041(1), 4)), and(ne(op_4041(10), 4), ne(op_4041(3001), 4))), ne(op_4041(3002), 4)) {
+            if and(and(and(ne(party_status(3005), 4), ne(party_status(1), 4)), and(ne(party_status(10), 4), ne(party_status(3001), 4))), ne(party_status(3002), 4)) {
                 break 4
             }
         }
@@ -1493,7 +1493,7 @@ guard eq(G8, 6) {
     op_40cc 10, 1
     op_40cc 3001, 1
     op_40cc 3002, 1
-    if or(and(ne(op_4041(3006), 1), ne(op_4041(3006), 0)), and(ne(op_4041(2338), 1), ne(op_4041(2338), 0)), and(ne(op_4041(2), 1), ne(op_4041(2), 0)), and(ne(op_4041(3), 1), ne(op_4041(3), 0)), and(ne(op_4041(30), 1), ne(op_4041(30), 0))) {
+    if or(and(ne(party_status(3006), 1), ne(party_status(3006), 0)), and(ne(party_status(2338), 1), ne(party_status(2338), 0)), and(ne(party_status(2), 1), ne(party_status(2), 0)), and(ne(party_status(3), 1), ne(party_status(3), 0)), and(ne(party_status(30), 1), ne(party_status(30), 0))) {
         op_3070 "■ポジション強制コマンド 2009/7/14版 _ 応用版"
         while 1 {
             fade_out 1
@@ -1508,7 +1508,7 @@ guard eq(G8, 6) {
             fade_out 1
             op_202b 1, 0
             op_307e 25
-            if and(and(and(eq(op_4041(3006), 1), eq(op_4041(2338), 1)), and(eq(op_4041(2), 1), eq(op_4041(3), 1))), and(eq(op_4041(30), 1), 1)) {
+            if and(and(and(eq(party_status(3006), 1), eq(party_status(2338), 1)), and(eq(party_status(2), 1), eq(party_status(3), 1))), and(eq(party_status(30), 1), 1)) {
                 break 4
             }
         }
@@ -1518,7 +1518,7 @@ guard eq(G8, 6) {
     op_40cd 2, 1
     op_40cd 3, 1
     op_40cd 30, 1
-    if or(and(ne(op_4041(1), 2), ne(op_4041(1), 0)), and(ne(op_4041(3005), 2), ne(op_4041(3005), 0))) {
+    if or(and(ne(party_status(1), 2), ne(party_status(1), 0)), and(ne(party_status(3005), 2), ne(party_status(3005), 0))) {
         op_3070 "■ポジション強制コマンド 2009/7/14版 _ 応用版"
         while 1 {
             fade_out 1
@@ -1531,14 +1531,14 @@ guard eq(G8, 6) {
             fade_out 1
             op_202b 1, 0
             op_307e 25
-            if and(eq(op_4041(3005), 2), eq(op_4041(1), 2)) {
+            if and(eq(party_status(3005), 2), eq(party_status(1), 2)) {
                 break 4
             }
         }
     }
     op_40d7 1, 1
     op_40d7 3005, 1
-    if and(eq(op_4072(2338), 1), ne(op_4041(2338), 0)) {
+    if and(eq(op_4072(2338), 1), ne(party_status(2338), 0)) {
         op_3070 "■ポジション強制コマンド 2009/7/14版"
         while 1 {
             fade_out 1
@@ -1564,7 +1564,7 @@ guard eq(G8, 6) {
 function 63, 0x1013
 guard eq(G8, 10), eq(G9, 1) {
     op_3010 "a3m21a"
-    op_40b8 29
+    unlock_movie 29
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -1575,7 +1575,7 @@ guard eq(G8, 10), eq(G9, 1) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_2034 2, op_4027()
+    op_2034 2, current_map_name()
     op_200f
     set_bgm 0, "M301"
     op_3058 1, 1, 482
@@ -2191,7 +2191,7 @@ guard eq(G8, 20) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_2034 65502, op_4027()
+    op_2034 65502, current_map_name()
     op_200f
     op_3058 1, 1, 482
     op_3058 10, 1, 481
@@ -2369,7 +2369,7 @@ guard eq(G8, 40) {
     fade_out 1, 30
     wait 30
     op_202b 1, 0
-    op_2034 65502, op_4027()
+    op_2034 65502, current_map_name()
     op_200f
     set_bgm 0, "E304", 500
     play_bgm 0, 0
@@ -2923,14 +2923,14 @@ guard eq(G8, 40) {
     op_40d7 3005, 0
     op_40cd 30, 0
     op_411c 2338, 0
-    op_40d3 0
+    ignore_min_players 0
     op_40c9 1, 21
     op_4097
     set &G23, 8
     op_40a5 89
     op_40a5 89
     op_2018 41700
-    op_2034 1, op_4027()
+    op_2034 1, current_map_name()
     op_2036
     op_2019 op_4045(0), 0
     op_2028 22

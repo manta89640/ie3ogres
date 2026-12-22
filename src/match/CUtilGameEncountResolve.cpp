@@ -130,12 +130,12 @@ void CUtilGame::resolveEncountBattle(BOOL isSpecialCutscene)
         }
     }
 
-    if (!gGameData.isWirelessMatch || (gWirelessUtil.isHost && winCmdInfo->tpCost != 0)) {
+    if (!gGameData.isWirelessMatch || (gWirelessUtil.isHost && winCmdInfo->stCost != 0)) {
         u8 roll = (u8)Random::RandB(100);
-        u8 foulRate = winCmdInfo->tpCost;
+        u8 foulRate = winCmdInfo->stCost;
         if (loserUnit->skillsFlags & 0x40) {
             SCommandInfo *skillInfo = gLogicThink.getCommandInfo(0x39);
-            foulRate = (u8)(winCmdInfo->tpCost + skillInfo->skillBonus);
+            foulRate = (u8)(winCmdInfo->stCost + skillInfo->skillBonus);
         }
         if (foulRate > roll) {
             BOOL check = rollDummyEncountCheck(winCmdInfo);

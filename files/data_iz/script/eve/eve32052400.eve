@@ -380,17 +380,17 @@ function 21, 0x2014 {
     op_4055 228, G6
 }
 function 22, 0x2015 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -829,7 +829,7 @@ function 52, 0x2033, 41 {
 }
 function 53, 0x2034, 42, 43 {
     set &F4, add(35040000, op_40d9(L43))
-    if not(op_40b7(F4)) {
+    if not(event_exists(F4)) {
         set &F4, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -844,7 +844,7 @@ function 54, 0x2035, 44, 45 {
     op_2034 L44, L45
 }
 function 55, 0x2036 {
-    set &F4, add(35020000, op_40d9(op_4027()))
+    set &F4, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F4
     call_external 1, F4, 0x2000
 }
@@ -874,7 +874,7 @@ guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
 }
 function 57, 0x1017
 guard eq(G8, 10) {
-    op_2034 2, op_4027()
+    op_2034 2, current_map_name()
     op_200f
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
@@ -1139,7 +1139,7 @@ guard eq(G8, 10) {
     op_4059 3001, 240
     wait 45
     op_3010 "a3m27a"
-    op_40b8 35
+    unlock_movie 35
     op_2017 20
     op_4090 "mr88i05", -1, 0.0, 0.0, 0.0, 0.0
 }
@@ -1243,13 +1243,13 @@ guard eq(G8, 20) {
             op_3067 1833, 1, 0.14990234375, 15, 0.10009765625
         }
         at_frame 0 {
-            if eq(op_40d2(), 0) {
+            if eq(iz_type(), 0) {
                 open_unit_message 1, 1833, 1, 1, 518
                 open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
                 show_message @"あー　{師匠|ししょう}！\nまたお{酒|さけ}なんかもってきて。\n「{彼女|かのじょ}」に{怒|おこ}られるよ。", "", "", "", ""
             }
             else 3
-            if eq(op_40d2(), 1) {
+            if eq(iz_type(), 1) {
                 open_unit_message 1, 1833, 1, 1, 518
                 show_message @"あー　{師匠|ししょう}！\nまたお{酒|さけ}なんかもってきて。\n「{彼女|かのじょ}」に{怒|おこ}られるよ。", "", "", "", ""
             }
@@ -1404,7 +1404,7 @@ guard eq(G8, 30) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_2034 2, op_4027()
+    op_2034 2, current_map_name()
     op_200f
     op_3058 1, 1, 482
     op_3058 30, 1, 481
@@ -1514,7 +1514,7 @@ guard eq(G8, 30) {
     op_3059 3088, 1
     op_3059 3089, 1
     op_3059 3091, 1
-    if or(and(eq(op_4041(1), 4), ne(op_4041(1), 0)), and(eq(op_4041(30), 4), ne(op_4041(30), 0)), and(eq(op_4041(3005), 4), ne(op_4041(3005), 0))) {
+    if or(and(eq(party_status(1), 4), ne(party_status(1), 0)), and(eq(party_status(30), 4), ne(party_status(30), 0)), and(eq(party_status(3005), 4), ne(party_status(3005), 0))) {
         op_3070 "■メンバー強制コマンド 2009/7/14版"
         while 1 {
             fade_out 1
@@ -1528,7 +1528,7 @@ guard eq(G8, 30) {
             op_202b 1, 0
             op_4058 0
             op_307e 26
-            if and(ne(op_4041(1), 4), and(ne(op_4041(30), 4), ne(op_4041(3005), 4))) {
+            if and(ne(party_status(1), 4), and(ne(party_status(30), 4), ne(party_status(3005), 4))) {
                 break 4
             }
         }
@@ -1574,7 +1574,7 @@ guard and(G57, 1), eq(G10, 1) {
 function 61, 0x1013
 guard eq(G8, 30), eq(G9, 1) {
     fade_out 1
-    op_2034 2, op_4027()
+    op_2034 2, current_map_name()
     op_200f
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
@@ -1972,13 +1972,13 @@ guard eq(G8, 40) {
     }
     wait 20
     play_stream 0, "V0506a02.SAD", 0, 1 &
-    if eq(op_40d2(), 0) {
+    if eq(iz_type(), 0) {
         open_unit_message 1, 1833, 1, 2, 518, -1
         open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
         show_message @"…。"
     }
     else 1
-    if eq(op_40d2(), 1) {
+    if eq(iz_type(), 1) {
         open_unit_message 1, 1833, 1, 2, 518, -1
         show_message @"…。"
     }
@@ -2039,7 +2039,7 @@ guard eq(G8, 40) {
 function 63, 0x1017
 guard eq(G8, 50) {
     op_200f
-    op_2034 2, op_4027()
+    op_2034 2, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -2175,7 +2175,7 @@ guard eq(G8, 50) {
 function 64, 0x1017
 guard eq(G8, 60) {
     op_200f
-    op_2034 65503, op_4027()
+    op_2034 65503, current_map_name()
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0
@@ -2192,7 +2192,7 @@ guard eq(G8, 60) {
     op_305a 3007, 1, 20.5, 0.239990234375, -4.9599609375
     op_305c 3006, 1, 0.0
     op_305c 3007, 1, 180.0
-    op_303c 21, "mo", 1454, op_4027()
+    op_303c 21, "mo", 1454, current_map_name()
     op_303e 21, 13.949951171875, 0.0, -14.274169921875
     op_3040 21, 0.0, 0.0, 0.0
     op_3042 21, "mo1454", 2, -1

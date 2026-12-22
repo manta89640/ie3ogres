@@ -22,6 +22,7 @@ public:
     void start(CScreenManager *screenManager, BOOL isSubScript);
     void stop(void);
     void update(void);
+    int calcCameraSequenceFrames(int count, const char **clips);
     int calcMotionSequenceFrames(int charId, int arg, int count, s32 *motionIds);
     void openMessageWindow(char *speakerName, int style, int pos, int namePlateStyle, int animType, int layout,
                            int namePlateGraphic, int wrapWidth, int wrapLines, int textWait);

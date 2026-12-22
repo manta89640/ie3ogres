@@ -66,7 +66,7 @@
 .public FUN_ov16_020eea8c
 .public FUN_ov16_020ee1e4
 .public _ZN11CLogicThink14getCommandInfoEi
-.public FUN_0204b0c4
+.public _ZN12SCommandInfo16calcScaledTpCostEii
 .public _ZN11CLogicThink17getUnitSpCmdGradeEP4Uniti
 .public _ZN14CBgMenuManager11deleteGroupE12EngineSelectit
 .public _ZN14CBgMenuManager8deleteIDE12EngineSelectit

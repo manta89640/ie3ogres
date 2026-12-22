@@ -139,7 +139,7 @@
 .public _ZN11CLogicThink13getTeamRosterEi
 .public _Z17UnitSaveSetItemIdP12st_unit_saveit
 .public gLogicThink
-.public FUN_0204c420
+.public _ZN11CLogicThink20countActiveTeamUnitsEi
 .public _ZN4Unit13isStatusFlag2Ev
 .public unk_0209162C
 .public unk_02091648

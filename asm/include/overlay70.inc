@@ -48,7 +48,7 @@
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_ov16_020edec4
-.public FUN_0204b0c4
+.public _ZN12SCommandInfo16calcScaledTpCostEii
 .public _ZN10CAllocator10deallocateEPv
 .public gAllocator
 .public _ZN14CSprButtonCtrl11pressButtonEt

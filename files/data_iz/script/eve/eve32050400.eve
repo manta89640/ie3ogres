@@ -1,6 +1,6 @@
 function 1, 0x2000, 1, 2 {
     set &F2, add(35040000, op_40d9(L2))
-    if not(op_40b7(F2)) {
+    if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(op_4027()))
+    set &F2, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -1292,18 +1292,18 @@ function 53, 0x1023 {
     op_2002
     op_201b op_4045(0), 0
     op_2033 64
-    op_40be 6, 0
-    op_40be 1, 2, 0, 1
-    op_40be 2, 2, 0, 1
-    op_40be 3, 2, 0, 1
-    op_40be 4, 2, 0, 1
-    op_40be 7, 2, 0, 1
-    op_40be 8, 2, 0, 1
-    op_40be 9, 2, 0, 1
-    op_40be 10, 2, 0, 1
-    op_40be 11, 2, 0, 1
-    op_40be 11, 2, 0, 1
-    op_40be 12, 2, 0, 1
+    unlock_taisen_match 6, 0
+    unlock_taisen_match 1, 2, 0, 1
+    unlock_taisen_match 2, 2, 0, 1
+    unlock_taisen_match 3, 2, 0, 1
+    unlock_taisen_match 4, 2, 0, 1
+    unlock_taisen_match 7, 2, 0, 1
+    unlock_taisen_match 8, 2, 0, 1
+    unlock_taisen_match 9, 2, 0, 1
+    unlock_taisen_match 10, 2, 0, 1
+    unlock_taisen_match 11, 2, 0, 1
+    unlock_taisen_match 11, 2, 0, 1
+    unlock_taisen_match 12, 2, 0, 1
     fade_in 0, 8
     stop_bgm 0, 0, 500
     op_201c 35080034, 1, "特訓だ！！日本街グラウンドへ行こう！"

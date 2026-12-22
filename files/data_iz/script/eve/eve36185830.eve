@@ -380,17 +380,17 @@ function 21, 0x2014 {
     op_4055 228, G6
 }
 function 22, 0x2015 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -841,7 +841,7 @@ function 54, 0x1023 {
         op_4058 0
         op_307e 19
         fade_in 1
-        if eq(op_4070(), 452) {
+        if eq(world_result_kind(), 452) {
             open_unit_message 1, op_4015(), 0, 2
             show_message @"ピーガガガ…\n{技伝授|わざでんじゅ}　{完了|かんりょう}デス！", "", ""
         }

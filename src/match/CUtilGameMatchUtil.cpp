@@ -1124,8 +1124,8 @@ void CUtilGame::consumeUnitStamina(int costType, Unit *unit, const void *arg)
     case 0x1E:
         if (arg != NULL) {
             SCommandInfo *cmdInfo = gLogicThink.getCommandInfo(*(const int *)arg);
-            if (cmdInfo != NULL && cmdInfo->tpCost != 0) {
-                fx32 extra = FX_Mul(FX32_CONST(cmdInfo->tpCost), 0x19A);
+            if (cmdInfo != NULL && cmdInfo->stCost != 0) {
+                fx32 extra = FX_Mul(FX32_CONST(cmdInfo->stCost), 0x19A);
                 cost = (s16)(cost + (extra + FX32_HALF) / FX32_ONE);
             }
         }

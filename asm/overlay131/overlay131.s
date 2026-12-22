@@ -8386,7 +8386,7 @@ _02142014:
 	movgt r7, r5
 	mov r1, #0
 	strh r7, [r10, #0xb0]
-	bl FUN_0204c420
+	bl _ZN11CLogicThink20countActiveTeamUnitsEi
 	mov r7, #0
 	ldr r1, _021421CC ; =0x000003E7
 	ldr r11, _021421E0 ; =gLogicThink

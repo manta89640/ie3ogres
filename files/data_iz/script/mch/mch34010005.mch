@@ -163,7 +163,7 @@ function 15, 0x200D {
 }
 function 16, 0x200E {
     op_3070 "■MatchFieldSelect"
-    override_match_settings op_40e2(op_4027()), 0, 0
+    override_match_settings map_field_id(current_map_name()), 0, 0
 }
 function 17, 0x200F {
     play_previous_bgm 0
@@ -207,15 +207,15 @@ function 20, 0x2012, 12 {
     if le(37032768, L12) {
         set &L12, sub(L12, 32768)
     }
-    if op_40b7(L12) {
+    if event_exists(L12) {
         op_3070 "■MatchTalkFile=%d", L12
     }
     else 1 {
-        if eq(op_40bd(sub(L12, 37000000)), 1) {
+        if eq(unit_gender(sub(L12, 37000000)), 1) {
             set &L13, rand(9995, 9996)
         }
         else 2
-        if eq(op_40bd(sub(L12, 37000000)), 2) {
+        if eq(unit_gender(sub(L12, 37000000)), 2) {
             set &L13, rand(9997, 9998)
         }
         else 2 {

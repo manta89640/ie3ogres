@@ -338,7 +338,7 @@
 .public _ZN14CBgMenuManager11updateRadioEv
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public STD_CopyLString
-.public FUN_020460c0
+.public _ZN9CRpgWorld15getScriptResultEPiS0_
 .public _ZN10C3DVramMan5resetEv
 .public _ZN14CSprButtonCtrl5resetEv
 .public _ZN12CSprAnimCtrl5resetEv

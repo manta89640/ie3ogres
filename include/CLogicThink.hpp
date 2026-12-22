@@ -71,8 +71,9 @@ struct STeamMatchStats {
 
 struct SCommandInfo {
     u8 category;
-    u8 tpCost;
-    u8 bodyA[0x04];
+    u8 stCost;
+    u8 reserved[2];
+    s16 tpCost;
     u8 skillBonus;
     u8 bodyB[0x02];
     u8 deflectRate;
@@ -81,6 +82,7 @@ struct SCommandInfo {
     u8 growthType;
     u8 tail[0x0F];
 
+    int calcScaledTpCost(BOOL fever, int percent);
     int calcEffectiveTpCost(Unit *unit);
 };
 
@@ -279,6 +281,10 @@ public:
     SMatchRuleConfig *getMatchRuleConfig(void);
     int getSpecialMatchRuleId(void);
     BOOL isMiniBattle(void);
+    int getMapFieldId(const char *mapName);
+    int countStartingUnits(int teamIdx, int positionMode);
+    int countActiveTeamUnits(int teamIdx);
+    int countCompanions(int teamIdx);
     int countTeamRosterUnits(int teamIdx);
     int countActiveStarters(int teamIdx);
     BOOL meetsRouteCondition(u8 condition, Unit **members, int count);

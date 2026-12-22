@@ -34,7 +34,7 @@ function 1, 4097 {
     show_sprite 0, 1
     op_3087 0, 50, 0
     setup_end &
-    set &L2, sub(op_4005("03_cm"), 10)
+    set &L2, sub(camera_sequence_frames("03_cm"), 10)
     fade_in 1 &
     play_se 2, 1 &
     timeline 0 {

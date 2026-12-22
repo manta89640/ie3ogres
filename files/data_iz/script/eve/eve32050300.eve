@@ -1,6 +1,6 @@
 function 1, 0x2000, 1, 2 {
     set &F2, add(35040000, op_40d9(L2))
-    if not(op_40b7(F2)) {
+    if not(event_exists(F2)) {
         set &F2, 35040000
         op_3070 "■■■■■マップ情報がありません■■■■■"
     }
@@ -15,7 +15,7 @@ function 2, 0x2001, 3, 4 {
     op_2000 L3, L4
 }
 function 3, 0x2002 {
-    set &F2, add(35020000, op_40d9(op_4027()))
+    set &F2, add(35020000, op_40d9(current_map_name()))
     op_3070 "■NPCSet : %8d", F2
     call_external 1, F2, 0x2000
 }
@@ -401,17 +401,17 @@ function 24, 0x2017 {
     op_4055 228, G6
 }
 function 25, 0x2018 {
-    if or(eq(op_4041(1), 1), eq(op_4041(1), 2)) {
+    if or(eq(party_status(1), 1), eq(party_status(1), 2)) {
         op_3070 "■キャプテン：円堂"
         op_40f4 1
     }
     else 1
-    if or(eq(op_4041(30), 1), eq(op_4041(30), 2)) {
+    if or(eq(party_status(30), 1), eq(party_status(30), 2)) {
         op_3070 "■キャプテン：鬼道"
         op_40f4 30
     }
     else 1
-    if or(eq(op_4041(2), 1), eq(op_4041(2), 2)) {
+    if or(eq(party_status(2), 1), eq(party_status(2), 2)) {
         op_3070 "■キャプテン：風丸"
         op_40f4 2
     }
@@ -815,7 +815,7 @@ function 55, 0x1023 {
     op_3058 3170, 1, 304
     op_305a 3170, 1, 1.5, 1.159912109375, -21.5
     op_305c 3170, 1, 270.0
-    op_303c 21, "mo", 1423, op_4027()
+    op_303c 21, "mo", 1423, current_map_name()
     op_303e 21, 1.5, 1.159912109375, -22.0
     op_3040 21, 0.0, 0.0, 0.0
     op_3080 21, 0.139892578125
@@ -1110,7 +1110,7 @@ function 55, 0x1023 {
     op_3059 3170, 1
     op_303d 21
     wait 45
-    op_2000 33, op_4027()
+    op_2000 33, current_map_name()
     op_3058 1, 1
     op_3058 3, 1
     op_3058 11, 1
@@ -1188,12 +1188,12 @@ function 55, 0x1023 {
         }
         at_frame 120 {
             play_stream 0, "V0501a07.SAD", 0, 1 &
-            if eq(op_40d2(), 0) {
+            if eq(iz_type(), 0) {
                 open_unit_message 1, 3170, 0, 2, 304, -1
                 show_message @"はい。\nこれ　キミのなんだろう？"
             }
             else 3
-            if eq(op_40d2(), 1) {
+            if eq(iz_type(), 1) {
                 open_unit_message 1, 3170, 0, 2, 304, -1
                 open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
                 show_message @"はい。\nこれ　キミのなんだろう？"
@@ -1236,12 +1236,12 @@ function 55, 0x1023 {
         }
         at_frame 0 {
             play_stream 0, "V0501a09.SAD", 0, 1 &
-            if eq(op_40d2(), 0) {
+            if eq(iz_type(), 0) {
                 open_unit_message 1, 3170, 0, 2, 304, -1
                 show_message @"この{辺|あた}りは　ドロボウが{多|おお}いんだ。\n{気|き}をつけた{方|ほう}がいい。\nそれじゃあ。", "", "", "", ""
             }
             else 3
-            if eq(op_40d2(), 1) {
+            if eq(iz_type(), 1) {
                 open_unit_message 1, 3170, 0, 2, 304, -1
                 open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
                 show_message @"この{辺|あた}りは　ドロボウが{多|おお}いんだ。\n{気|き}をつけた{方|ほう}がいい。\nそれじゃあ。", "", "", "", ""
