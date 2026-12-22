@@ -21,11 +21,11 @@ def portrait_palettes():
 
 def check_portraits(source, target, palette):
     folder = DATA / 'face2d/fab'
-    bodies = sorted(folder.glob(f'fab{source}*.png'))
+    bodies = sorted(folder.glob(f'fab{source:04}*.png'))
     assert len(bodies) == 7
     for body in bodies:
         original = body.read_bytes()
-        edited = (folder / body.name.replace(f'fab{source}', f'fab{target}')).read_bytes()
+        edited = (folder / body.name.replace(f'fab{source:04}', f'fab{target}')).read_bytes()
         start = original.index(b'PLTE') + 4
         assert edited[:start + 3] == original[:start + 3], body
         assert edited[start + 36:start + 48] == original[start + 36:start + 48], body

@@ -350,7 +350,7 @@ def install_kit(game, team, wear_no):
     install_uniforms(game, wear_no, 53, uniform)
 
 
-def install_uniforms(game, wear_no, number, make_uniform):
+def install_uniforms(game, wear_no, number, make_uniform, portrait_sources=(5101, 5102)):
     header = DATA / 'face2d/ppu.pkh'
     payload = DATA / 'face2d/ppu.pkb'
     index = header.read_bytes()
@@ -367,14 +367,15 @@ def install_uniforms(game, wear_no, number, make_uniform):
             source, = palettes[5100 + variant]
             palettes[code] = (source[:2] + colors(palette) + source[24:],)
             if variant <= 2:
-                for body in folder.glob(f'fab510{variant}*.png'):
+                template = portrait_sources[variant-1]
+                for body in folder.glob(f'fab{template:04}*.png'):
                     data = bytearray(body.read_bytes())
                     start = data.index(b'PLTE')
                     data[start+7:start+40] = bytes.fromhex(palette)
                     struct.pack_into('>I', data, start+52, zlib.crc32(data[start:start+52]))
                     path = Path(temp) / body.name
                     path.write_bytes(data)
-                    register_png(path, folder, body.name.replace('fab51', f'fab{number}'))
+                    register_png(path, folder, f'fab{code}{body.name[7:]}')
             row = dict(wear[560+variant], teamNo=number, palette=code, param6=code)
             offset = wear_no + variant - 1
             wear[offset:offset+1] = [row]

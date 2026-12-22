@@ -5,7 +5,7 @@ import struct
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageChops, ImageFilter
 
 from english_clubs import CLUBS, FIRST_TEAM, FIRST_WEAR
 from england_kit import TILES, set_pixels
@@ -31,47 +31,124 @@ KITS = (
 )
 
 
+# Outfield and keeper cuts, then home, home keeper, away and away keeper colours.
+PORTRAITS = (
+    ((3801, 1502), (
+        '101942 152959 193682 194ab4 2662ce 748cb4 bccce9 f2f6ff 9cacd4 deeaff ffffff',
+        '261b26 503039 813429 b54a1c ec711c ff9d3a 9c391a e0611a e76c17 ff9425 ffd05a',
+        '0c2a33 16454c 237b77 45c3ab 78ecd2 142334 203945 346162 121f31 20344b 355261',
+        '201934 32204a 582167 792787 a43ab5 c960d6 652479 9732ab b03fc4 cf5de1 e788ef',
+    )),
+    ((1902, 2702), (
+        '0a143e 10245e 143886 194eb8 3369cb 556c9c 829ac2 9bb1d7 c4d6ed e6eeff ffffff',
+        '0c231c 357e34 73ce43 132b22 163126 1a4a27 33872a 79d644 a0f167 d3ffa8 173630',
+        '16233e 7789a6 c0cfe2 edf3fc ffffff 0c1d42 11255c 173478 194ab1 275ec8 3775de',
+        '24182a 994023 e87432 3a222b 46232c 74362b ab4b25 ef8f37 ffb659 ffde94 392632',
+    )),
+    ((501, 3202), (
+        '1b2130 3b4555 697185 a6b2c4 d4dcea f9fafc 111622 202533 323749 43495c 5a6274',
+        '112231 174636 2e8962 4db989 287758 4ec693 102f2a 376653 71cda3 9de7c4 e4fff2',
+        '0d2234 143c42 27664a 389448 5ac95c 79e77b 0d192c 162944 1a3450 234359 315969',
+        '2b1b27 642b21 c05322 ff912f 9c4320 e16a27 573128 895241 e99a5b ffc773 fff1d2',
+    )),
+    ((1501, 4002), (
+        '3c091e 7d1029 a00d2d d31032 f3434b a00825 610c25 965563 d4979b f4d6d4 fffaf3',
+        '0d2530 1e684e 2dac69 60de8e 0c1d28 142f36 1c403b 24594c 337664 215043 36745c',
+        '291a22 aa9b87 e3d8c1 fff4de cb1635 97102a 660a20 251c25 352731 473338 63494c',
+        '101c3d 1d3571 295599 427fd3 080e22 1a2947 203764 285594 477bbc 2d4972 446592',
+    )),
+    ((4101, 4102), (
+        '510c23 8c112d e31b36 360d22 961426 99162b c9162b ed2137 9da6ba d4dce8 fffdf9',
+        '23182a a55914 af6918 e9a31e ffc030 916323 ce8422 a76614 e69a19 ffc72f ffe27b',
+        '540f28 972139 df3049 081022 152545 172b52 1b396d 234c98 101a3c 142653 213e7c',
+        '0d222b 133b40 16474b 226560 368778 419780 52aa88 207963 41b48e 6ce2ac aaf6cd',
+    )),
+    ((4801, 1902), (
+        '152d53 7594b1 deeaf3 ffffff 78a1c5 284571 36658c 467dae 549ace 67afe3 82c5f1',
+        '2d1a24 8f391a e65c1c ff8c38 ffab5e 361f27 422530 603b32 79482b 97532d bb6329',
+        '080e19 424858 596374 757b89 aab1b9 10131c 131723 1c202b 222834 292f3d 343b4b',
+        '17212c 41652b 76ad38 a9e853 cafa6c 141826 18273a 213a43 325750 457361 589366',
+    )),
+)
+
+
 BADGES = (
     ('Eastleigh', '252678 ffffff'),
     ('Portsmouth', '293f9c ffffff e4e1f3'),
     ('Fulham', '000000 ffffff cc0000'),
-    ('Liverpool', '00957e ffffff d10019 630b0d f39b40'),
-    ('Arsenal', '9c824a db0007 ef0107 ffffff 023474'),
+    ('Liverpool', '00957e ffffff d10019 630b0d f39b40 006357'),
+    ('Arsenal', '9c824a db0007 ef0107 ffffff 023474 e4d2ac'),
     ('Manchester_City', '00285e ffffff 6caddf ffc758 d4a11e ee3124'),
     ('Southampton', '000000 ffffff d71921 ffc20e 22b24c 00aeef'),
 )
 
 
-def indexed(club, size, count=15):
-    filename, anchors = BADGES[club]
-    with Image.open(Path(__file__).with_suffix('') / (filename+'.png')) as source:
-        source.thumbnail((size, size), Image.Resampling.LANCZOS)
-        square = Image.new('RGBA', (size, size))
-        square.paste(source, ((size-source.width)//2, (size-source.height)//2))
-    mask = square.getchannel('A').point(lambda a: 255 if a >= 112 else 0)
-    rgb = square.convert('RGB').filter(ImageFilter.UnsharpMask(.65, 75, 3))
-    # Keep identity colours even when details such as City's red rose cover very few pixels.
-    palette = [tuple(bytes.fromhex(c)) for c in anchors.split()]
-    pixels = list(rgb.get_flattened_data())
-    visible = Counter(c for c, a in zip(pixels, mask.tobytes()) if a)
-    while len(palette) < count:
-        nearest = {color: min(range(len(palette)), key=lambda i: distance(color, palette[i])) for color in visible}
-        errors = {c: visible[c]*distance(c, palette[nearest[c]]) for c in visible}
-        if max(errors.values()) == 0:
-            break
-        groups = [sum(errors[c] for c in visible if nearest[c] == i) for i in range(len(palette))]
-        group = groups.index(max(groups))
-        members = [c for c in visible if nearest[c] == group]
-        palette.append(tuple(round(sum(c[k]*errors[c] for c in members)/groups[group]) for k in range(3)))
-    result = Image.new('P', square.size)
-    result.putpalette((b'\xff\x00\xde' + b''.join(bytes(c) for c in palette)).ljust(48, b'\0'))
-    indices = {c: 1+min(range(len(palette)), key=lambda i: distance(c, palette[i])) for c in visible}
-    result.frombytes(bytes(indices[c] if a else 0 for c, a in zip(pixels, mask.tobytes())))
-    return result
+def ds_color(rgb):
+    return tuple(round(round(value*31/255)*255/31) for value in rgb)
 
 
 def distance(a, b):
-    return sum((x-y)**2 for x, y in zip(a, b))
+    red, green, blue = (x-y for x, y in zip(a, b))
+    return 3*red*red + 4*green*green + 2*blue*blue
+
+
+def fit_palette(histogram, anchors, count):
+    palette = list(dict.fromkeys(ds_color(bytes.fromhex(value)) for value in anchors.split()))
+    fixed = len(palette)
+    error = {c: min(distance(c, p) for p in palette) for c in histogram}
+    while len(palette) < count:
+        color = max(histogram, key=lambda c: histogram[c]*error[c])
+        if not error[color]:
+            break
+        palette.append(color)
+        for c in histogram:
+            error[c] = min(error[c], distance(c, color))
+
+    for _ in range(12):
+        groups = [[] for p in palette]
+        for c in histogram:
+            groups[min(range(len(palette)), key=lambda i: distance(c, palette[i]))].append(c)
+        refined = palette[:fixed]
+        for group in groups[fixed:]:
+            if group:
+                weight = sum(histogram[c] for c in group)
+                refined.append(ds_color(sum(c[k]*histogram[c] for c in group)/weight for k in range(3)))
+        if refined == palette:
+            break
+        palette = refined
+    return palette
+
+
+def sample_crest(source, bounds, filename):
+    # Preserve narrow strokes against broad fills, particularly the cannon's white spokes.
+    coverage = source.getchannel('A').resize(bounds, Image.Resampling.BICUBIC)
+    if filename in ('Liverpool', 'Manchester_City', 'Arsenal'):
+        if filename == 'Arsenal':
+            strength = source.getchannel('G').point(lambda v: 75 + max(0, v-145)*180//110)
+        else:
+            strength = source.convert('L').point(lambda v: 255 - v*115//255)
+        source.putalpha(ImageChops.multiply(source.getchannel('A'), strength))
+    crest = source.resize(bounds, Image.Resampling.LANCZOS).convert('RGB')
+    if max(bounds) >= 32:
+        backdrop = Image.new('RGB', bounds, (39, 58, 91))
+        crest = Image.composite(crest, backdrop, coverage)
+    return [ds_color(c) if a >= 90 else None for c, a in zip(crest.get_flattened_data(), coverage.tobytes())]
+
+
+def indexed(club, size, count=15):
+    filename, anchors = BADGES[club]
+    with Image.open(Path(__file__).with_suffix('') / (filename+'.png')) as source:
+        scale = size/max(source.size)
+        bounds = tuple(2*round(dim*scale/2) for dim in source.size)
+        visible = sample_crest(source, bounds, filename)
+    histogram = Counter(c for c in visible if c is not None)
+    palette = fit_palette(histogram, anchors, count)
+    lookup = {c: 1+min(range(len(palette)), key=lambda i: distance(c, palette[i])) for c in histogram}
+    image = Image.new('P', (size, size))
+    image.putpalette((b'\xff\x00\xde' + b''.join(bytes(c) for c in palette)).ljust(48, b'\0'))
+    pixels = bytes(lookup.get(c, 0) for c in visible)
+    image.paste(Image.frombytes('P', bounds, pixels), ((size-bounds[0])//2, (size-bounds[1])//2))
+    return image
 
 
 # Inclusive columns from the six existing team-name sheets, in screen order.
@@ -284,7 +361,7 @@ def uniform(club, variant):
         assert len(palette) == (8 if key in ('uni01', 'socks00') else 16)
         data[start:start+2*len(palette)] = colors(' '.join(palette))
     register_texture((55+club)*100 + variant, data)
-    return ' '.join(shirt[i] for i in (6, 8, 10, 12, 15, 0, 1, 2, 4, 5, 3))
+    return PORTRAITS[club][1][variant-1]
 
 
 def sash_models():
@@ -334,7 +411,8 @@ def install():
     with tempfile.TemporaryDirectory() as temp:
         for i, (name, _, _) in enumerate(CLUBS):
             graphics(Path(temp), FIRST_TEAM+i, name)
-            install_uniforms(game, FIRST_WEAR+4*i, 55+i, lambda variant: uniform(i, variant))
+            install_uniforms(game, FIRST_WEAR+4*i, 55+i, lambda variant: uniform(i, variant),
+                             portrait_sources=PORTRAITS[i][0])
 
         graphics(Path(temp), 679, SOUTHAMPTON)
     wear = game.doc('wearset.json')['entries']

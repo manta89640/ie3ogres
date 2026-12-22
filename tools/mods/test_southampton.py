@@ -81,6 +81,7 @@ def test_uniforms():
         accents = (2, 5) if variant % 2 else (10, 15)
         assert mini[11:13] == tuple(shirt[i] for i in accents)
         assert portraits[code][1:12] == struct.unpack('<11H', colors(PORTRAITS[code]))
+        assert len(set(portraits[code][1:12])) == 11
         for body in (DATA / 'face2d/fab').glob(f'fab{code}*.png'):
             data = body.read_bytes()
             start = data.index(b'PLTE') + 7

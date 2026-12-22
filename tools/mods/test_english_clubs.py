@@ -3,12 +3,12 @@ import re
 import struct
 
 from english_clubs import CLUBS, FIRST_TEAM, FIRST_WEAR, NODE, PRINCIPAL, QUESTION, RAIMON_STUDENT, TITLE
-from english_kits import LABELS, club_label, glyph, indexed, source_label
-from great_valley import DATA, ROOT, GameData, ieutil, table
+from english_kits import LABELS, PORTRAITS, club_label, glyph, indexed, source_label
+from great_valley import DATA, ROOT, GameData, colors, ieutil, table
 from great_valley_recruits import SCOUT_EVENT
 from skip_prologue import read_archive, ssd
 from test_great_valley_recruits import archive, packed
-from test_great_valley_uniforms import indices, texture
+from test_great_valley_uniforms import indices, portrait_palettes, texture
 from test_shroud_academy import BUILT, check_kit
 
 
@@ -104,6 +104,8 @@ def test_liverpool_dakuten():
 
 
 def test_art():
+    palettes = portrait_palettes()
+    assert (BUILT / 'face2d/ppu.pkb').read_bytes() == (DATA / 'face2d/ppu.pkb').read_bytes()
     for kind in (*LABELS, 'po_e', 'mgu_tu', 'pkup_e'):
         path = BUILT / 'pic2d/team' / kind
         assets = dict(read_archive(path.with_suffix('.pkb'), path.with_suffix('.pkh')))
@@ -123,10 +125,14 @@ def test_art():
             points = {(x,y) for x in range(tile.width) for y in range(tile.height) if tile.getpixel((x,y))}
             assert points and all(any((x+dx,y+dy) in points for dx in (-1,0,1) for dy in (-1,0,1) if dx or dy)
                                   for x,y in points), (kind, token)
-    for i in range(6):
-        check_kit(55+i, FIRST_WEAR+i*4)
+    assert len(PORTRAITS) == len(CLUBS)
+    for i, (templates, shades) in enumerate(PORTRAITS):
+        check_kit(55+i, FIRST_WEAR+i*4, templates)
         for variant in range(1, 5):
-            kit = texture((55+i)*100+variant)
+            code = (55+i)*100+variant
+            assert palettes[code][1:12] == struct.unpack('<11H', colors(shades[variant-1]))
+            assert len(set(palettes[code][1:12])) == 11
+            kit = texture(code)
             stock = texture(2402 if variant%2 == 0 else 2401)
             for key in ('pants00', 'socks00'):
                 assert indices(kit, key) == indices(stock, key)

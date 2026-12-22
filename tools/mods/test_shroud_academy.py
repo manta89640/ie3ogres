@@ -172,7 +172,7 @@ def test_art():
         check_kit(code, start)
 
 
-def check_kit(number, start):
+def check_kit(number, start, portrait_sources=(5101, 5102)):
     palettes = portrait_palettes()
     minis = sprites('ppb')
     wear = GameData().doc('wearset.json')['entries']
@@ -193,7 +193,7 @@ def check_kit(number, start):
         mini = minis[zlib.crc32(f'ppb{code}.plt'.encode())]
         assert struct.unpack_from('<11H', mini, 4) == sprite_palette(code)
         if i < 2:
-            check_portraits(5101+i, code, palettes[code])
+            check_portraits(portrait_sources[i], code, palettes[code])
 
 
 def test_england():

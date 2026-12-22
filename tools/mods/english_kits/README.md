@@ -8,8 +8,17 @@ The six team-name sheets reuse indexed lettering from other teams. The two
 smallest Liverpool labels take their dakuten from Great Valley’s グ and its
 menu ヴ so that both strokes stay separate at native resolution.
 
-Each crest is resized from its own source for each target palette. The shirt
-textures retain the game's shading and simplify fine details at DS resolution.
+Each crest comes directly from the club artwork below. The converter samples
+each size separately, reserves the club colours and fits the remaining shades
+to the DS palette. Match badges have 15 visible colours and nameplates have 11.
+
+Each entry in `PORTRAITS` in `english_kits.py` selects two original IE3 shirt
+illustrations for the outfield players and keeper. The four palettes cover
+home, home keeper, away and away keeper. Match each colour to its role in
+the source illustration, including seams, collar shadows and shoulder highlights.
+Run `.venv/bin/python tools/mods/southampton_kit.py` for Southampton's separate
+kit. The club and Southampton tests check that all 11 shirt shades remain
+distinct after conversion to BGR555.
 
 | Club | Crest source | 2025–26 kit references |
 | --- | --- | --- |
