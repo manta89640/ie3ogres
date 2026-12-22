@@ -173,3 +173,4 @@
 | 2026-12-22 | CUtilGameBallUpdate.cpp | Matched stepBallFlightPhysics by forwarding nextX and nextY to the virtual method. Named the signed spin angle increment. calcBallNextStepPos still differs around the sine load. | decompile CUtilGameBallUpdate.cpp |
 | 2026-12-22 | CUtilGameTacticsAndHelper.cpp | Matched CBallPhysics::getStepLength with the ball parameter passed by all callers and the fixed-point time step. | decompile CUtilGameBallUpdate.cpp |
 | 2026-12-22 | CSubTitleScreenCollection.cpp | Matched unpackFiles by separating the fallback screen templates from the archive entry array in .rodata. | decompile CSubTitleScreenCollection.cpp |
+| 2026-12-22 | CSubTitleScreenMovieLink.cpp | Matched unpackFiles by separating the fallback screen templates from the archive entry array in .rodata. | decompile CSubTitleScreenMovieLink.cpp |

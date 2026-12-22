@@ -9,7 +9,7 @@
 
 struct SMovieLinkPackEntry {
     char *name;
-    int index;
+    int fileIndex;
 };
 
 struct SMovieLinkScreenLayer {
@@ -39,7 +39,6 @@ void CSubTitleScreenMovieLink::loadFiles(void)
     this->screenState = 1;
 }
 
-#ifdef NONMATCHING
 void CSubTitleScreenMovieLink::unpackFiles(void)
 {
     char *archiveData = static_cast<char *>(this->files[0].data);
@@ -48,63 +47,13 @@ void CSubTitleScreenMovieLink::unpackFiles(void)
     }
 
     for (const SMovieLinkPackEntry *entry = sPackEntries; entry->name != NULL; entry++) {
-        Archive::ReadFromSFP(entry->name, &this->files[entry->index], archiveData);
+        Archive::ReadFromSFP(entry->name, &this->files[entry->fileIndex], archiveData);
     }
 
     while (!Archive::TryFinalize(this->files, 3)) {
         OS_Sleep(1);
     }
 }
-#else
-extern "C" {
-void _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_(void);
-void _ZN7Archive11TryFinalizeEP9SFileDatai(void);
-}
-
-asm void CSubTitleScreenMovieLink::unpackFiles(void)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    mov r4, r0
-    ldr r7, [r4, #0x2c]
-    cmp r7, #0
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
-    ldr r0, [pc, #0x6c]
-    ldr r8, [pc, #0x6c]
-    ldr r0, [r0]
-    cmp r0, #0
-    beq _02124D80
-    add r6, r4, #0x2c
-    mov r5, #0xc
-_02124D64:
-    ldr r3, [r8, #4]
-    mov r2, r7
-    mla r1, r3, r5, r6
-    bl _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
-    ldr r0, [r8, #8]!
-    cmp r0, #0
-    bne _02124D64
-_02124D80:
-    add r0, r4, #0x2c
-    mov r1, #3
-    bl _ZN7Archive11TryFinalizeEP9SFileDatai
-    cmp r0, #0
-    ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
-    mov r6, #1
-    mov r5, #3
-_02124D9C:
-    mov r0, r6
-    bl OS_Sleep
-    mov r1, r5
-    add r0, r4, #0x2c
-    bl _ZN7Archive11TryFinalizeEP9SFileDatai
-    cmp r0, #0
-    beq _02124D9C
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-    dcd sPackEntries
-    dcd sPackEntries
-
-}
-#endif
 
 void CSubTitleScreenMovieLink::freeFiles(void)
 {
@@ -167,10 +116,14 @@ void _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv(void);
 void _ZN8Graphics16LoadBGPaletteSubEv(void);
 }
 
-static const SMovieLinkScreenLayer sScreenLayers[] = {
+// Keep the fallback templates separate from the archive directory in .rodata.
+#pragma define_section screen_templates ".rodata" ".rodata"
+#pragma section screen_templates begin
+static SMovieLinkScreenLayer sScreenLayers[] = {
     { 2, 2 },
     { -1, -1 },
 };
+#pragma section screen_templates end
 
 asm void CSubTitleScreenMovieLink::setupScreens(void)
 {
@@ -405,8 +358,10 @@ extern "C" void _ZN8Graphics20DrawTextTileWithRubyEPcPviiiiiiiiN12CFontManager9A
 extern char gMovieLinkQuestionHeader[];
 extern char gMovieLinkQuestionFormat[];
 
-static const char sColumnBase[4] = "\x82\x60";
-static const char sRowBase[4] = "\x82\x50";
+#pragma section screen_templates begin
+static char sColumnBase[4] = "\x82\x60";
+static char sRowBase[4] = "\x82\x50";
+#pragma section screen_templates end
 
 asm void CSubTitleScreenMovieLink::drawQuestionText(void)
 {
