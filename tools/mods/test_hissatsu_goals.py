@@ -1,5 +1,7 @@
 """Check the exported keeper and goal effects against the animated net."""
 
+from math import dist
+
 import hissatsu_goals as goals
 import hissatsu_keeper_impacts as keeper
 import hissatsu_kit as kit
@@ -21,10 +23,12 @@ def test_impact_timing():
         keeper_path = keeper.KeeperImpact(goal).path
         assert keeper.CONTACT*2 <= 22 and keeper_path[0][2]-keeper_path[keeper.CONTACT][2] > 145
         assert keeper_path[keeper.BREAK][2]-keeper_path[keeper.BREAK+3][2] > 30
-    signatures = {goals.ZEAL: "heart", goals.TEMPEST: "gale", goals.INFERNO: "elec_shock"}
-    for cues, end in [(goals.NET_CUES, goals.END), (keeper.CUES, keeper.END)]:
+    signatures = {goals.ZEAL: "heart", goals.TEMPEST: "gale", goals.INFERNO: "elec_shock",
+                  goals.BLOOM: "rupture"}
+    for cues in (goals.NET_CUES, keeper.CUES):
         schedules = set()
         for goal in goals.GOALS:
+            end = goals.END if cues is goals.NET_CUES else goal.keeper_end
             ticks = [tick for tick, _ in cues[goal]] + [end*2-10]
             assert ticks[0] == 0 and all(0 < b-a <= 25 for a, b in zip(ticks, ticks[1:]))
             sounds = {name for _, name in cues[goal]}
@@ -40,9 +44,13 @@ def test_impact_sounds():
         cues = goals.NET_CUES if code >= 120000 else keeper.CUES
         for goal in goals.GOALS:
             setup = source.split(f"case 2, {goal.command}\n", 1)[1].split("break 2", 1)[0]
+            assert f"op_304a {goal.code if code >= 120000 else goal.code+10}\n" in setup
             assert f'load_se_bank 2, "{goal.bank}"' in setup
             assert f"set &L4, {goal.command}" in setup
             timeline = source.split(f"case 3, {goal.command}\n", 1)[1].split("break 3", 1)[0]
+            end = goals.END if code >= 120000 else goal.keeper_end
+            fade = timeline.split(f"at_frame {end*2-10} {{", 1)[1].split("}", 1)[0]
+            assert "fade_out 1" in fade
             for tick, name in cues[goal]:
                 block = timeline.split(f"at_frame {tick} {{", 1)[1].split("}", 1)[0]
                 assert f"play_se 2, {goal.sounds.index(name)+1} &" in block, (code, goal.command, name)
@@ -116,21 +124,65 @@ def test_inferno_flight():
                 assert abs(rates[name]-speeds[name]) <= 1, name
 
 
+def test_bloom_flight():
+    for code, contact, end in [(goals.BLOOM.code, goals.NET, goals.END),
+                               (goals.BLOOM.code+10, keeper.CONTACT, goals.BLOOM.keeper_end)]:
+        path = effect_path(code)
+        joints = kit.api.motion_json(path+"/03.nsbca")["anims"][0]["joints"]
+        meshes = kit.api.model_json(path+"/01.nsbmd")["meshes"]
+        layers = {m["name"]: j for m, j in zip(materials(path), joints[1:], strict=True)}
+        geometry = dict(zip(layers, meshes, strict=True))
+        ball = kit.api.motion_json(f"model/pac/bal_pac/bal{code}01.pac/02.nsbca")
+        positions = ball["anims"][0]["joints"][2]["t"]
+        assert len(positions) == end+1
+        if code == goals.BLOOM.code+10:
+            assert end-keeper.BREAK >= 24
+            assert positions[keeper.BREAK][2]-positions[end][2] > 200
+        opacity = {m["name"]: m["alpha"]["data"] for m in materials(path)}
+        for name in ("core", "flare", "inner", "outer"):
+            assert layers[name]["t"] == positions and min(opacity[name]) >= 12, (code, name)
+        order = list(layers)
+        assert order.index("root2") < order.index("flare")
+        if code == goals.BLOOM.code:
+            assert layers["plume"]["t"] == positions and min(opacity["plume"][contact:]) >= 25
+        else:
+            assert min(scale[0] for scale in layers["flare"]["s"][keeper.BREAK:]) >= 32
+        for i, side in enumerate((0, 1, -1)):
+            root, bud = layers[f"root{i}"], layers[f"flower{i}"]
+            points = list(zip(*[iter(geometry[f"root{i}"]["positions"])]*3))
+            assert tuple(goals.crown_tip(side)) in points
+            middle = [y for x,y,z in points if -23 < z < -16]
+            assert max(middle)-min(middle) > goals.bloom.SPINE_R*(1.25 if side else 1.6)
+            sprout = next(f for f, scale in enumerate(root["s"]) if scale[0])
+            opening = next(f for f, scale in enumerate(bud["s"]) if scale[0])
+            assert sprout < opening and bud["s"][opening][0] < bud["s"][opening][2]
+            assert contact < opening < end-10
+            assert all(scale[0] > (4 if side else 14) for scale in bud["s"][opening+9:])
+            assert root["t"][sprout:] == positions[sprout:]
+            for f, size in enumerate(bud["s"]):
+                if not size[0]:
+                    continue
+                offset = [v*s for v,s in zip(goals.crown_tip(side), root["s"][f])]
+                tip = kit.add3(root["t"][f], kit.apply3(offset, root["r"][f]))
+                assert dist(tip, bud["t"][f]) < .02, (code, i, f)
+
+
 def test_trails():
     for goal in goals.GOALS:
         for code in (goal.code, goal.code+10):
             path = effect_path(code)
             textures = kit.api.texture_sources([path+"/01.nsbmd"])
             tips = [name for name in textures if name.endswith("_tip")]
-            assert tips or goal == goals.INFERNO, code
+            assert tips or goal == goals.INFERNO or (goal == goals.BLOOM and code != goal.code), code
             for name in tips:
                 width, height, rgba = kit.api.nsbtx.decode(textures[name][1], name)
                 alpha = rgba[3::4]
                 assert max(alpha) and not any(alpha[(height-2)*width:]), (code, name)
             opacity = {m["name"]: m["alpha"]["data"] for m in materials(path)}
             if code == goal.code:
-                trail = {goals.ZEAL: "comet", goals.TEMPEST: "band0", goals.INFERNO: "shot_trail"}[goal]
-                assert len(opacity[trail]) == goals.END+1 and min(opacity[trail]) >= 19, code
+                trail = {goals.ZEAL: "comet", goals.TEMPEST: "band0", goals.INFERNO: "shot_trail",
+                         goals.BLOOM: "inner"}[goal]
+                assert len(opacity[trail]) == goals.END+1 and min(opacity[trail]) >= (18 if goal == goals.BLOOM else 19), code
                 for name in ("fold0", "rebound0"):
                     alpha = opacity[name]
                     assert alpha[goals.HIT], (code, name)
@@ -143,8 +195,8 @@ def test_trails():
                 for scale in joints[index+1]["s"][goals.HIT:]:
                     assert max(d*s for d, s in zip(extent, scale)) > 20, code
             else:
-                beam = "shot_trail" if goal == goals.INFERNO else "beam"
-                assert all(opacity[beam][keeper.CONTACT:keeper.END+1]), code
+                beam = {goals.INFERNO: "shot_trail", goals.BLOOM: "inner"}.get(goal, "beam")
+                assert all(opacity[beam][keeper.CONTACT:goal.keeper_end+1]), code
 
 
 def visible_poses(joint, alpha):
@@ -158,7 +210,7 @@ def visible_poses(joint, alpha):
 
 
 def test_keeper_clearance():
-    for goal in (goals.ZEAL, goals.TEMPEST):
+    for goal in (goals.ZEAL, goals.TEMPEST, goals.BLOOM):
         code = goal.code+10
         ball = kit.api.motion_json(f"model/pac/bal_pac/bal{code}01.pac/02.nsbca")
         path = ball["anims"][0]["joints"][2]["t"]
@@ -180,7 +232,8 @@ def test_keeper_clearance():
 
 
 def test_sustained_motion():
-    for goal, layers in [(goals.ZEAL, ("coil0", "coil1")), (goals.TEMPEST, ("band0", "band1", "band2"))]:
+    for goal, layers in [(goals.ZEAL, ("coil0", "coil1")), (goals.TEMPEST, ("band0", "band1", "band2")),
+                         (goals.BLOOM, ("inner", "outer"))]:
         fx = kit.DATA / effect_path(goal.code)
         scroll = nsbta.decode((fx / "05.nsbta").read_bytes())["anims"][0]
         keys = {m["name"]: m["transT"]["data"] for m in scroll["materials"]}
@@ -240,6 +293,7 @@ if __name__ == "__main__":
     test_impact_sounds()
     test_zeal_head()
     test_inferno_flight()
+    test_bloom_flight()
     test_trails()
     test_keeper_clearance()
     test_sustained_motion()

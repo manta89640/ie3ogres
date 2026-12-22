@@ -22,6 +22,13 @@ function 1, 4097 {
         set &L3, 4
         set &L4, 487
         break 2
+        case 2, 475
+        fade_out 1
+        op_304a 120013
+        load_se_bank 2, "3D_9910"
+        set &L3, 3
+        set &L4, 475
+        break 2
     }
     if ne(L3, 0) {
         op_3047
@@ -173,6 +180,50 @@ function 1, 4097 {
                 }
                 at_frame 129 {
                     play_se 2, 5 &
+                }
+                at_frame 140 {
+                    fade_out 1
+                }
+            }
+            break 3
+            case 3, 475
+            timeline 0 {
+                at_frame 0 {
+                    play_ball_clip 0, "00_bl" &
+                    play_effect_clip 1, "00_ef", 2 &
+                    op_3048 "00_cm" &
+                    play_se 2, 8 &
+                }
+                at_frame 12 {
+                    play_se 2, 6 &
+                }
+                at_frame 22 {
+                    op_3043 16, "pressure" &
+                    play_se 2, 7 &
+                }
+                at_frame 32 {
+                    play_se 2, 9 &
+                }
+                at_frame 40 {
+                    stop_bgm 0, 0, 1500 &
+                }
+                at_frame 45 {
+                    play_se 2, 10 &
+                }
+                at_frame 68 {
+                    play_se 2, 11 &
+                }
+                at_frame 82 {
+                    play_se 2, 2 &
+                }
+                at_frame 99 {
+                    play_se 2, 1 &
+                }
+                at_frame 118 {
+                    play_se 2, 9 &
+                }
+                at_frame 131 {
+                    play_se 2, 6 &
                 }
                 at_frame 140 {
                     fade_out 1

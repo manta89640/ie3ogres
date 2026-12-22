@@ -196,6 +196,12 @@ function 15, 4097 {
         load_se_bank 2, "3D_9780"
         set &L4, 487
         break 2
+        case 2, 475
+        fade_out 1
+        op_304a 120023
+        load_se_bank 2, "3D_9910"
+        set &L4, 475
+        break 2
     }
     if ne(L4, 0) {
         if eq(op_4003(op_4009()), 1) {
@@ -350,6 +356,56 @@ function 15, 4097 {
                     play_se 2, 9 &
                 }
                 at_frame 120 {
+                    fade_out 1
+                }
+            }
+            break 3
+            case 3, 475
+            timeline 0 {
+                at_frame 0 {
+                    play_player_clip L1, 0, "00_df_s0" &
+                    play_ball_clip 0, "00_bl" &
+                    play_effect_clip 1, "00_ef", 2 &
+                    op_3048 "00_cm" &
+                    play_se 2, 6 &
+                }
+                at_frame 8 {
+                    play_se 2, 8 &
+                }
+                at_frame 20 {
+                    play_se 2, 4 &
+                }
+                at_frame 27 {
+                    play_se 2, 5 &
+                }
+                at_frame 39 {
+                    play_se 2, 10 &
+                }
+                at_frame 55 {
+                    play_se 2, 11 &
+                }
+                at_frame 64 {
+                    play_se 2, 9 &
+                }
+                at_frame 78 {
+                    play_se 2, 1 &
+                }
+                at_frame 93 {
+                    play_se 2, 2 &
+                }
+                at_frame 106 {
+                    play_se 2, 7 &
+                }
+                at_frame 110 {
+                    play_se 2, 8 &
+                }
+                at_frame 127 {
+                    play_se 2, 11 &
+                }
+                at_frame 139 {
+                    play_se 2, 6 &
+                }
+                at_frame 148 {
                     fade_out 1
                 }
             }

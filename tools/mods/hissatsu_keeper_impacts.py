@@ -1,4 +1,4 @@
-"""Build the three keeper struggles that precede the matching net impacts."""
+"""Build keeper struggles that precede the matching net impacts."""
 
 from dataclasses import replace
 from math import cos, sin, pi
@@ -8,8 +8,8 @@ import tempest_break_art as storm
 import zeal_beyond_art as zeal
 from actscript.store import Store
 from crown_head_art import save
-from hissatsu_goals import (GOALS, ZEAL, TEMPEST, INFERNO, InfernoFlight, ZealHead, impact_timelines,
-                            inferno_textures, tapered_tail, trail_texture)
+from hissatsu_goals import (GOALS, ZEAL, TEMPEST, INFERNO, BLOOM, BloomFlight, InfernoFlight,
+                            ZealHead, impact_timelines, inferno_textures, tapered_tail, trail_texture)
 from hissatsu_kit import (DATA, add3, billboard, ease_out, lerp, lerp3, pulse, scale3,
                           shake, smooth, span)
 from kaen_ippitsu import Track
@@ -18,9 +18,7 @@ from nitro import author
 from nitro.author import euler, mul3
 
 CONTACT, BREAK, END = 10, 53, 65
-FIELD_OFFSET = {ZEAL: 72, TEMPEST: 72, INFERNO: 0}
-FRAMES = range(END+1)
-CUTS = [("00", 0, END)]
+FIELD_OFFSET = {ZEAL: 72, TEMPEST: 72, INFERNO: 0, BLOOM: 250}
 CUES = {
     ZEAL: [(0,"rush"), (8,"whip"), (CONTACT*2-1,"kick"), (26,"strain"),
            (34,"heart"), (43,"snarl"), (60,"heart"), (73,"surge"),
@@ -32,12 +30,15 @@ CUES = {
               (25,"lion_roar"), (40,"elec_surge"), (58,"thunder_crack"),
               (65,"fire_ignite"), (84,"elec_surge"), (98,"thunder_crack"),
               (BREAK*2,"elec_shock"), (111,"shot_roar")],
+    BLOOM: [(0,"spin"), (8,"release"), (CONTACT*2,"kick1"), (27,"freeze"),
+            (39,"groan"), (55,"surge"), (64,"rupture"), (78,"curse"),
+            (93,"lift"), (BREAK*2,"kick2"), (110,"release"), (127,"surge"), (139,"spin")],
 }
 
 
 def source_frame(goal, f):
     # Follow the chain keeper's gloves through contact, then vary the timing of the slide.
-    beats = {ZEAL: (15, 21, 33), TEMPEST: (19, 28, 38), INFERNO: (21, 24, 40)}[goal]
+    beats = {ZEAL: (15, 21, 33), TEMPEST: (19, 28, 38), INFERNO: (21, 24, 40), BLOOM: (16, 26, 31)}[goal]
     times = [(0, 2), (CONTACT, 13), (19, beats[0]), (31, beats[1]), (42, beats[2]), (BREAK, 46), (END, 55)]
     for (a,x), (b,y) in zip(times, times[1:]):
         if a <= f <= b:
@@ -60,6 +61,8 @@ def displacement(goal, f):
         return [0, 0, FIELD_OFFSET[goal]-3*pulse(f, 33, 6, 9)]
     if goal == TEMPEST:
         return [5*sin(2*pi*push)*push, 6*push, FIELD_OFFSET[goal]]
+    if goal == BLOOM:
+        return [3*sin(2*pi*push), 4*push, FIELD_OFFSET[goal]-4*pulse(f, 31, 4, 8)]
     return [-4*push, 1.6*pulse(f, 19, 7, 9)+3*launch, -3*pulse(f, 36, 4, 7)]
 
 
@@ -69,6 +72,8 @@ def spin(goal, f):
         return euler([0, -50*t, 205*t])
     if goal == INFERNO:
         return euler([-65*t, 0, -49*t])
+    if goal == BLOOM:
+        return euler([-42*t, 25*t, 82*t])
     return euler([32*t, 0, 0])
 
 
@@ -79,12 +84,16 @@ def camera(goal, f, ball):
     start, close, pull = {
         ZEAL: ([-32, -6, 22], [-28, 1, 5], [-56, -7, 23]),
         TEMPEST: ([36, 6, 17], [31, -6, 15], [58, -5, 18]),
+        BLOOM: ([-69, 7, 8], [-71, -3, -17], [-76, 8, -12]),
         INFERNO: ([-43, -6, -9], [-39, 10, -16], [-60, 7, 15]),
     }[goal]
     offset = FIELD_OFFSET[goal]
     hold = [ball[0], ball[1], min(-421+offset,ball[2])-4]
+    if goal == BLOOM:
+        hold[2] += 20
+        hold[1] += 2
     anchor = lerp3([0, 11, -429+offset], hold, wind)
-    if f > BREAK:
+    if f > BREAK and goal != BLOOM:
         anchor = lerp3(add3([0,12,-489], displacement(goal,BREAK)), [0,19,-539+offset], exit_shot)
     angle = lerp3(lerp3(start,close,struggle),pull,exit_shot)
     angle = scale3(angle, 1+.17*pulse(f, CONTACT+1, 2, 5))
@@ -95,60 +104,64 @@ def camera(goal, f, ball):
 
 
 class KeeperImpact:
-    CUTS = CUTS
     EFFECTS = {1: [0]}
 
     def __init__(self, goal):
         self.goal = goal
+        self.frames = range(goal.keeper_end+1)
+        self.CUTS = [("00", 0, goal.keeper_end)]
         self.pack = replace(goal, code=goal.code+10).pack
         self.parts = []
         self.scroll = {}
-        self.clock = [source_frame(goal, f) for f in FRAMES]
+        self.clock = [source_frame(goal, min(f, END)) for f in self.frames]
         self.ball = resample("model/pac/bal_pac/bal10000201.pac/02.nsbca", self.clock)
         self.path = self.ball[2]["t"]
-        for f in FRAMES:
+        for f in self.frames:
             self.path[f] = add3(self.path[f], displacement(goal,f))
             if f > BREAK:
-                u = span(f, BREAK, END)
+                u = span(f, BREAK, goal.keeper_end)
                 x = 8 if goal==TEMPEST else -8
-                height = {ZEAL: 14, TEMPEST: 24, INFERNO: 6}[goal]
+                height = {ZEAL: 14, TEMPEST: 24, INFERNO: 6, BLOOM: 19}[goal]
                 if goal == INFERNO:
                     self.path[f] = lerp3(self.path[BREAK], [x, height, -638], u)
+                elif goal == BLOOM:
+                    self.path[f] = lerp3(self.path[BREAK], [x, height, -484], u*(1.2-.2*u))
+                    self.ball[2]["r"][f] = mul3(euler([59*(f-BREAK), 0, 0]), self.ball[2]["r"][f])
                 else:
                     self.path[f] = lerp3(self.path[BREAK], [x, height, -500], u*(1.6-.6*u))
 
-    @staticmethod
-    def clips(suffix, cuts=CUTS):
+    def clips(self, suffix, cuts=None):
+        cuts = self.CUTS if cuts is None else cuts
         return kit.clip_table([(n+suffix,a,b) for n,a,b in cuts], .5)
 
     def motion(self):
         def pack(folder, prefix, slot, suffix, joints):
-            data = author.build_nsbca(prefix, len(FRAMES), joints)
+            data = author.build_nsbca(prefix, len(self.frames), joints)
             self.pack(folder, prefix, slot, [("00.bin", b""), ("01.ctb", self.clips(suffix)),
                                             ("02.nsbca", data), ("03.bin", b""), ("04.bin", b""), ("05.bin", b"")])
         for size in range(3):
             joints = resample(f"model/char/pcm/pcm1000020{size}.pac/02.nsbca", self.clock)
             waist = joints[2]
-            for f in FRAMES:
+            for f in self.frames:
                 waist["t"][f] = add3(waist["t"][f], displacement(self.goal,f))
                 if f > BREAK:
                     u = span(f, BREAK, END)
-                    side = -1 if self.goal==TEMPEST else 1
-                    arc = {ZEAL: 11, TEMPEST: 14, INFERNO: 16}[self.goal]
+                    side = -1 if self.goal in (BLOOM, TEMPEST) else 1
+                    arc = {ZEAL: 11, TEMPEST: 14, INFERNO: 16, BLOOM: 19}[self.goal]
                     offset = [side*11*ease_out(u), arc*sin(pi*u), -49*ease_out(u,2.6)]
                     waist["t"][f] = add3(waist["t"][BREAK], offset)
                 waist["r"][f] = mul3(waist["r"][f], spin(self.goal, f))
             pack("model/char/pcm", "pcm", size, "_df_s0", joints)
         pack("model/pac/bal_pac", "bal", 1, "_bl", self.ball)
         rig = "model/pac/cmr/cmr10002000.pac/00.nsbmd"
-        lean = {ZEAL: -9, TEMPEST: 28, INFERNO: -18}[self.goal]
-        data = kit.camera_nsbca(kit.node_list(rig), CUTS, lambda f: camera(self.goal,f,self.path[f]),
+        lean = {ZEAL: -9, TEMPEST: 28, INFERNO: -18, BLOOM: 14}[self.goal]
+        data = kit.camera_nsbca(kit.node_list(rig), self.CUTS, lambda f: camera(self.goal,f,self.path[f]),
                                 lambda f: lean*cos(pi*f/BREAK), orient_eye=True)
         self.pack("model/pac/cmr", "cmr", 0, [("00.nsbmd",(DATA/rig).read_bytes()),
                                              ("01.nsbca",data), ("02.ctb",self.clips("_cm"))])
 
     def part(self, name, texture, mesh=None):
-        track = Track(name, len(FRAMES), 30)
+        track = Track(name, len(self.frames), 30)
         self.parts.append((track, texture, mesh or billboard_quad(1,1)))
         return track
 
@@ -163,11 +176,14 @@ class KeeperImpact:
             ring = storm.texture("wave", storm.wind_ring, storm.ICE, 64,64)
             sparks = storm.texture("sun", storm.brush, storm.GOLD)
             bands = [trail, sparks, trail]
+        elif self.goal == BLOOM:
+            flowers = BloomFlight(self, keeper=True)
+            ring, sparks = flowers.ring, flowers.spark
         else:
             paint = inferno_textures()
             ring, sparks = paint["elec_ring"], paint["ki_ember"]
             inferno = InfernoFlight(self, paint)
-        if self.goal != INFERNO:
+        if self.goal in (ZEAL, TEMPEST):
             beam = self.part("beam", trail_texture(trail), tapered_tail())
             curls = [self.part(f"curl{i}", trail_texture(tex), storm.swirl(1.45 if self.goal==TEMPEST else .69,.42,4))
                      for i,tex in enumerate(bands)]
@@ -189,6 +205,8 @@ class KeeperImpact:
             if self.goal == INFERNO:
                 spread = 1-.5*resist+.08*beat+.035*force
                 inferno.show(f, b, eye, flight, 1-.57*resist, spread, .77-.3*resist+.08*beat)
+            elif self.goal == BLOOM:
+                flowers.show(f, b, eye, flight, 1-.31*resist, beat, CONTACT)
             else:
                 behind = kit.sub3(b, scale3(flight, length))
                 beam.show(f, lerp3(b,behind,.5), kit.ribbon(behind,b,eye), [8+4*beat, length*.5, 1], 28)
@@ -254,7 +272,7 @@ def special_impacts(basic_save=False):
         load_effect 1, 1
         set_effect_pos 1, 0.0, 0.0, 0.0
         fade_in 1 &
-{impact_timelines(CUES, END, keeper=True)}
+{impact_timelines(CUES, keeper=True)}
         free_player L1, 0
         free_ball 0
         free_effect 1
