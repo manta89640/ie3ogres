@@ -236,6 +236,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - For an unsigned sine sample multiplied by a signed fx32 bonus, `#pragma opt_arithtransformation off`
   keeps the signed long multiply (`smull`) after `ldrh` in `calcUnitMoveStep`.
 
+- When a save pointer changes temporarily, declare the working pointer before the original,
+  initialize it after the getter, and try disabling propagation and lifetimes. See CUnitMan::addUnit.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

@@ -8,44 +8,6 @@
 #include "init/arm9_init.hpp"
 // clang-format on
 
-#ifndef NONMATCHING
-extern "C" {
-void _ZN8CUnitMan7hasUnitEti(void);
-void _ZN8CUnitMan15removeCompanionEi(void);
-void _ZN8CUnitMan13allocUnitSlotEv(void);
-void _Z13UnitSaveClearP12st_unit_save(void);
-void _ZN8CUnitMan15getManagerFlagsEv(void);
-void _ZN8CUnitMan19assignFieldPresenceEP4Unit(void);
-void _ZN8CUnitMan16assignThinkStateEP4Unit(void);
-void _ZN8CUnitMan14assignSaveSlotEP4Unit(void);
-void _ZN4Unit14setStatusFlagsEt(void);
-void _ZN4Unit14addStatusFlagsEt(void);
-void _ZN11CLogicThink11getUnitBaseEtP12st_unit_base(void);
-void _ZN4Unit11getSaveDataEv(void);
-void _Z12UnitSaveCopyP12st_unit_savePKS_(void);
-void _Z18UnitSaveSetTeamIdxP12st_unit_savei(void);
-void _Z17UnitSaveSetUnitNoP12st_unit_savet(void);
-void _Z19UnitSaveSetSchoolNoP12st_unit_saveh(void);
-void _ZN11CLogicThink11getTeamInfoEi(void);
-void _Z17UnitSaveSetWearNoP12st_unit_savet(void);
-void _ZN4Unit12setEnemyFlagEi(void);
-void _ZN4Unit12getRawUnitIdEv(void);
-void _ZN4Unit10isAwaySideEv(void);
-void _Z17UnitSaveSetItemIdP12st_unit_saveit(void);
-void _ZN11CLogicThink17equipUnitItemByNoEttii(void);
-void _ZN11CLogicThink12setUnitLevelEP4Unitii(void);
-void _ZN4Unit8fullHealEv(void);
-void _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData(void);
-void _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData(void);
-void _ZN9CUtilGame14isEventPlayingEv(void);
-void _ZN4Unit13findSpCmdSlotEs(void);
-void _ZN11CLogicThink14getCommandInfoEi(void);
-void _ZN4Unit15willSpCmdEvolveEshh(void);
-void _ZN4Unit13setFieldStateEht(void);
-void _Z19UnitSaveSetSpCmdCntP12st_unit_saveih(void);
-}
-#endif
-
 CUnitMan::CUnitMan()
 {
     units = NULL;
@@ -130,7 +92,9 @@ u16 CUnitMan::getUnitCount(void)
     return unitCount;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
 {
     Unit *unit = NULL;
@@ -146,8 +110,8 @@ Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
     if (unit != NULL) {
         companions[slotIdx] = unit;
         MI_CpuFill8(unit, 0, sizeof(Unit));
-        st_unit_save tempSave;
-        UnitSaveClear(&tempSave);
+        st_unit_save temporarySave;
+        UnitSaveClear(&temporarySave);
         unit->companionIdx = slotIdx;
 
         if (getManagerFlags() & 1) {
@@ -168,26 +132,28 @@ Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
             if (!gLogicThink.getUnitBase(unitNo, &unit->base)) {
                 return unit;
             }
-            st_unit_save *origSave = unit->getSaveData();
-            UnitSaveCopy(&tempSave, origSave);
-            unit->save = &tempSave;
-            UnitSaveClear(&tempSave);
-            UnitSaveSetTeamIdx(&tempSave, (u8)teamIdx);
-            UnitSaveSetUnitNo(&tempSave, unitNo);
-            UnitSaveSetSchoolNo(&tempSave, unit->base.schoolNo);
+            st_unit_save *workingSave;
+            st_unit_save *originalSave = unit->getSaveData();
+            workingSave = &temporarySave;
+            UnitSaveCopy(workingSave, originalSave);
+            unit->save = workingSave;
+            UnitSaveClear(workingSave);
+            UnitSaveSetTeamIdx(workingSave, teamIdx);
+            UnitSaveSetUnitNo(workingSave, unitNo);
+            UnitSaveSetSchoolNo(workingSave, unit->base.schoolNo);
 
             if (gLogicThink.getTeamInfo(teamIdx) != NULL) {
-                UnitSaveSetWearNo(&tempSave, unit->base.defaultWearNo);
+                UnitSaveSetWearNo(workingSave, unit->base.defaultWearNo);
             }
 
             unit->setEnemyFlag(teamIdx);
-            u16 rawId = unit->getRawUnitId();
+            unitNo = unit->getRawUnitId();
             st_team_info *teamInfo = gLogicThink.getTeamInfo(teamIdx);
             if (teamInfo != NULL && teamInfo->tir.defaultShoes != 0) {
                 if (unit->isAwaySide()) {
-                    UnitSaveSetItemId(&tempSave, 0, teamInfo->tir.defaultShoes);
+                    UnitSaveSetItemId(workingSave, 0, teamInfo->tir.defaultShoes);
                 } else {
-                    gLogicThink.equipUnitItemByNo(rawId, teamInfo->tir.defaultShoes, 0, FALSE);
+                    gLogicThink.equipUnitItemByNo(unitNo, teamInfo->tir.defaultShoes, 0, FALSE);
                 }
             }
 
@@ -195,184 +161,17 @@ Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
             unit->fullHeal();
 
             SUnitStatData statData;
-            if (gLogicThink.getUnitStatData(rawId, &statData)) {
+            if (gLogicThink.getUnitStatData(unitNo, &statData)) {
                 gLogicThink.applyUnitStatData((u16)slotIdx, &statData);
             }
 
-            unit->save = origSave;
-            UnitSaveCopy(unit->getSaveData(), &tempSave);
+            unit->save = originalSave;
+            UnitSaveCopy(unit->getSaveData(), workingSave);
         }
     }
     return unit;
 }
-#else
-asm Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    sub sp, sp, #0xb8
-    ldr r4, =gGameData
-    mov r5, r0
-    ldrb r4, [r4, #0x1a]
-    mov r8, r1
-    mov r9, r2
-    mov r7, r3
-    cmp r4, #0
-    mov r4, #0
-    bne _skipHasUnit
-    mov r1, r7
-    bl _ZN8CUnitMan7hasUnitEti
-    cmp r0, #0
-    addne sp, sp, #0xb8
-    movne r0, r4
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_skipHasUnit:
-    mov r0, r5
-    mov r1, r8
-    bl _ZN8CUnitMan15removeCompanionEi
-    mov r0, r5
-    bl _ZN8CUnitMan13allocUnitSlotEv
-    movs r4, r0
-    beq _done
-    ldr r3, [r5, #8]
-    mov r1, #0
-    mov r2, #0x98
-    str r4, [r3, r8, lsl #2]
-    bl MI_CpuFill8
-    add r0, sp, #0x4c
-    bl _Z13UnitSaveClearP12st_unit_save
-    mov r0, r5
-    strh r8, [r4, #0x94]
-    bl _ZN8CUnitMan15getManagerFlagsEv
-    tst r0, #1
-    beq _skipField
-    mov r0, r5
-    mov r1, r4
-    bl _ZN8CUnitMan19assignFieldPresenceEP4Unit
-_skipField:
-    mov r0, r5
-    bl _ZN8CUnitMan15getManagerFlagsEv
-    tst r0, #2
-    beq _skipThink
-    mov r0, r5
-    mov r1, r4
-    bl _ZN8CUnitMan16assignThinkStateEP4Unit
-_skipThink:
-    mov r0, r5
-    mov r1, r4
-    bl _ZN8CUnitMan14assignSaveSlotEP4Unit
-    mov r0, r4
-    mov r1, #1
-    bl _ZN4Unit14setStatusFlagsEt
-    cmp r9, #0
-    mov r0, r4
-    bne _awayFlag
-    mov r1, #0x20
-    b _setSideFlag
-_awayFlag:
-    mov r1, #0x40
-_setSideFlag:
-    bl _ZN4Unit14addStatusFlagsEt
-    cmp r7, #0
-    beq _done
-    ldr r10, =gLogicThink
-    mov r1, r7
-    mov r0, r10
-    mov r2, r4
-    bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
-    cmp r0, #0
-    addeq sp, sp, #0xb8
-    mov r0, r4
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    bl _ZN4Unit11getSaveDataEv
-    mov r6, r0
-    add r5, sp, #0x4c
-    mov r1, r6
-    mov r0, r5
-    bl _Z12UnitSaveCopyP12st_unit_savePKS_
-    mov r0, r5
-    str r5, [r4, #0x68]
-    bl _Z13UnitSaveClearP12st_unit_save
-    mov r0, r5
-    mov r1, r9
-    bl _Z18UnitSaveSetTeamIdxP12st_unit_savei
-    mov r1, r7
-    mov r0, r5
-    bl _Z17UnitSaveSetUnitNoP12st_unit_savet
-    ldrb r1, [r4, #0x4d]
-    mov r0, r5
-    bl _Z19UnitSaveSetSchoolNoP12st_unit_saveh
-    mov r0, r10
-    mov r1, r9
-    bl _ZN11CLogicThink11getTeamInfoEi
-    cmp r0, #0
-    beq _skipWear
-    ldrh r1, [r4, #0x58]
-    mov r0, r5
-    bl _Z17UnitSaveSetWearNoP12st_unit_savet
-_skipWear:
-    mov r0, r4
-    mov r1, r9
-    bl _ZN4Unit12setEnemyFlagEi
-    mov r0, r4
-    bl _ZN4Unit12getRawUnitIdEv
-    ldr r10, =gLogicThink
-    mov r7, r0
-    mov r0, r10
-    mov r1, r9
-    bl _ZN11CLogicThink11getTeamInfoEi
-    movs r9, r0
-    ldrneh r0, [r9, #0x30]
-    cmpne r0, #0
-    beq _skipShoes
-    mov r0, r4
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq _homeShoes
-    ldrh r2, [r9, #0x30]
-    mov r0, r5
-    mov r1, #0
-    bl _Z17UnitSaveSetItemIdP12st_unit_saveit
-    b _skipShoes
-_homeShoes:
-    mov r3, #0
-    str r3, [sp]
-    ldrh r2, [r9, #0x30]
-    mov r0, r10
-    mov r1, r7
-    bl _ZN11CLogicThink17equipUnitItemByNoEttii
-_skipShoes:
-    ldr r10, =gLogicThink
-    ldr r2, [sp, #0xd8]
-    mov r0, r10
-    mov r1, r4
-    mov r3, #0
-    bl _ZN11CLogicThink12setUnitLevelEP4Unitii
-    mov r0, r4
-    bl _ZN4Unit8fullHealEv
-    add r9, sp, #4
-    mov r0, r10
-    mov r1, r7
-    mov r2, r9
-    bl _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
-    cmp r0, #0
-    beq _restoreSave
-    mov r1, r8, lsl #0x10
-    mov r0, r10
-    mov r2, r9
-    mov r1, r1, lsr #0x10
-    bl _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData
-_restoreSave:
-    mov r0, r4
-    str r6, [r4, #0x68]
-    bl _ZN4Unit11getSaveDataEv
-    mov r1, r5
-    bl _Z12UnitSaveCopyP12st_unit_savePKS_
-_done:
-    mov r0, r4
-    add sp, sp, #0xb8
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-}
-#endif
+#pragma pop
 
 Unit *CUnitMan::copyUnit(s16 slotIdx, Unit *srcUnit)
 {
@@ -890,7 +689,16 @@ int Unit::findSpCmdSlotUnused(u16 cmdId)
     return 0;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_rebuildlogicals off
+#pragma opt_common_subs off
+static inline BOOL isHissatsuCommand(const SCommandInfo *command)
+{
+    enum { Dribble = 5, Block = 6, Shoot = 7, Catch = 8 };
+    return (((command->category == Dribble || command->category == Block) ? TRUE : FALSE) ||
+            command->category == Shoot || command->category == Catch) ? TRUE : FALSE;
+}
+
 BOOL Unit::addSpCmdUseCount(s16 cmdId, u8 delta, u8 *outSlot)
 {
     if (gGameData.isWirelessMatch == 0 && !gUtilGame->isEventPlaying()) {
@@ -900,109 +708,24 @@ BOOL Unit::addSpCmdUseCount(s16 cmdId, u8 delta, u8 *outSlot)
         }
         if (slot < 6) {
             SCommandInfo *cmdInfo = gLogicThink.getCommandInfo(cmdId);
-            if (cmdInfo == NULL ||
-                !((((cmdInfo->category == 5 || cmdInfo->category == 6) ? TRUE : FALSE) || cmdInfo->category == 7) ||
-                  cmdInfo->category == 8)) {
+            if (cmdInfo == NULL || !isHissatsuCommand(cmdInfo)) {
                 return FALSE;
             }
             if (willSpCmdEvolve(cmdId, slot, delta)) {
                 setFieldState(9, 40);
             }
-            st_unit_save *sv = getSaveData();
-            int nextCnt = sv->spCmdCnt[slot] + delta;
-            if (nextCnt > 255) {
-                nextCnt = 255;
+            st_unit_save *saveData = getSaveData();
+            int useCount = saveData->spCmdCnt[slot] + delta;
+            if (useCount > 255) {
+                useCount = 255;
             }
-            UnitSaveSetSpCmdCnt(sv, slot, (u8)nextCnt);
+            UnitSaveSetSpCmdCnt(saveData, slot, (u8)useCount);
             return TRUE;
         }
     }
     return FALSE;
 }
-#else
-asm BOOL Unit::addSpCmdUseCount(s16 cmdId, u8 delta, u8 *outSlot)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    ldr r4, =gGameData
-    mov r7, r0
-    ldrb r0, [r4, #0x1a]
-    mov r6, r1
-    mov r5, r2
-    mov r8, r3
-    cmp r0, #0
-    bne _retFalse
-    ldr r0, =gUtilGame
-    ldr r0, [r0]
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    bne _retFalse
-    mov r0, r7
-    mov r1, r6
-    bl _ZN4Unit13findSpCmdSlotEs
-    mov r4, r0
-    cmp r8, #0
-    strneb r4, [r8]
-    cmp r4, #6
-    bhs _retFalse
-    ldr r0, =gLogicThink
-    mov r1, r6
-    bl _ZN11CLogicThink14getCommandInfoEi
-    cmp r0, #0
-    beq _retFalseEarly
-    ldrb r1, [r0]
-    mov r2, #1
-    mov r12, r2
-    cmp r1, #5
-    cmpne r1, #6
-    movne r12, #0
-    mov r3, r2
-    cmp r12, #0
-    bne _chk8
-    ldrb r1, [r0]
-    cmp r1, #7
-    movne r3, #0
-_chk8:
-    cmp r3, #0
-    bne _chkDone
-    ldrb r0, [r0]
-    cmp r0, #8
-    movne r2, #0
-_chkDone:
-    cmp r2, #0
-    bne _doAdd
-_retFalseEarly:
-    mov r0, #0
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_doAdd:
-    mov r0, r7
-    mov r1, r6
-    mov r2, r4
-    mov r3, r5
-    bl _ZN4Unit15willSpCmdEvolveEshh
-    cmp r0, #0
-    beq _updateCnt
-    mov r0, r7
-    mov r1, #9
-    mov r2, #0x28
-    bl _ZN4Unit13setFieldStateEht
-_updateCnt:
-    mov r0, r7
-    bl _ZN4Unit11getSaveDataEv
-    add r1, r0, r4
-    ldrb r1, [r1, #0x44]
-    add r2, r5, r1
-    cmp r2, #0xff
-    movgt r2, #0xff
-    mov r1, r4
-    and r2, r2, #0xff
-    bl _Z19UnitSaveSetSpCmdCntP12st_unit_saveih
-    mov r0, #1
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_retFalse:
-    mov r0, #0
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-}
-#endif
+#pragma pop
 
 BOOL Unit::willSpCmdEvolve(s16 cmdId, u8 slot, u8 delta)
 {

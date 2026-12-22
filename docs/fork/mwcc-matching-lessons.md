@@ -715,3 +715,10 @@ In `CUtilGame::calcUnitMoveStep`, `fx32 scale = (u16)FX_SinIdx(angle)` loads the
 sample with `ldrh`. By default MWCC lowers `FX_Mul(moveStepBonus, scale)` to
 `umull` with sign correction. With `#pragma opt_arithtransformation off` around
 the function it emits the original `smull` and rounding sequence.
+
+### Temporary save records
+
+In `CUnitMan::addUnit`, declare the working save pointer before the original save
+pointer and assign it after `getSaveData()`. With propagation and lifetimes off,
+the compiler keeps both pointers in their original registers through the final
+copy. Passing the full team index to `UnitSaveSetTeamIdx` avoids an extra mask.
