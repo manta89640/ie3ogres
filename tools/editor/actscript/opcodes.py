@@ -106,6 +106,9 @@ op(0x3FFF, "load_item_icon", "other", "target:int, item:int", "Loads an item ico
 _BY_NAME = {entry["name"]: code for code, entry in OPCODES.items()}
 assert len(_BY_NAME) == len(OPCODES), "duplicate mnemonic"
 
+# Former names still accepted by the parser, so `build.py reformat` can rewrite sources after a rename.
+ALIASES: dict[str, int] = {}
+
 
 def mnemonic(code: int) -> str:
     entry = OPCODES.get(code)
@@ -115,6 +118,8 @@ def mnemonic(code: int) -> str:
 def opcode_of(name: str) -> int | None:
     if name in _BY_NAME:
         return _BY_NAME[name]
+    if name in ALIASES:
+        return ALIASES[name]
     if name.startswith("op_") and len(name) == 7:
         try:
             return int(name[3:], 16)

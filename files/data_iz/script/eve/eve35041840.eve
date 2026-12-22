@@ -1,0 +1,64 @@
+function 1, 0x2000 {
+    if eq(and(G61, 1), 1) {
+        op_3070 "■MAPINIT_BGMENTRY" &
+        op_3011 0, "M302", 300, 1
+        if lt(G61, 2) {
+            return 0
+        }
+    }
+    if eq(and(G61, 2), 2) {
+        op_3070 "■MAPINIT_MINIMAP" &
+        op_4037 1, "mr19i08_mn", "サッカー部室", 127, 128, 8.929931640625, 9.030029296875, 0
+        op_40bb 0
+        if lt(G61, 4) {
+            return 0
+        }
+    }
+    if eq(and(G61, 4), 4) {
+        op_3070 "■MAPINIT_ENCTABLE" &
+        if le(11200, G5) {
+            op_4064 0
+            op_4065 0
+        }
+        else 2 {
+            op_4064 0
+            op_4065 0
+        }
+        op_407d 0
+        if lt(G61, 8) {
+            return 0
+        }
+    }
+    if eq(and(G61, 8), 8) {
+        op_3070 "■MAPINIT_CAMERA" &
+        op_40bc 0
+        op_40bf 0
+        op_4094 -38.0
+        op_3063 2, -38.0, op_407b(), 0.0, 0, 0.0
+        if lt(G61, 16) {
+            return 0
+        }
+    }
+    if eq(and(G61, 16), 16) {
+        op_3070 "■MAPINIT_ADDINFO" &
+        op_303c 11, "mo", 1514, op_4027()
+        op_303e 11, 6.60009765625, 0.080078125, 1.090087890625
+        op_3040 11, 0.0, 0.0, 0.0
+        op_3042 11, "mo1514", 0, -1
+        op_308b 11, 0
+        if and(le(110000, G5), ne(and(G57, 1024), 1024)) {
+            op_308c 2003, 28, -2.419921875, 0.0, 3.179931640625
+        }
+        if lt(G61, 32) {
+            return 0
+        }
+    }
+    if eq(and(G61, 32), 32) {
+        op_3070 "■MAPINIT_BGMPLAY" &
+        op_3012 0, 0, 0, 1
+        if lt(G61, 64) {
+            return 0
+        }
+    }
+    op_3070 "■MAPINIT_END" &
+}

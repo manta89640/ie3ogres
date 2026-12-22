@@ -102,3 +102,6 @@
 | 2026-12-21 | overlay16/scenescriptthread.s, scenedirection.s | split into 3 and 2 asm pieces (by function count) so parallel agents own disjoint files; SBINs unchanged | split asm for parallel decomp |
 | 2026-12-21 | separate mods from main | reverted the data of 28 mod commits (技テスト１, ザ・クレスト, New Game skip, 神 嬢) and removed tools/mods; mods live on custom-moves; make 3/3 | separate mods from main |
 | 2026-12-22 | CSceneScriptThreadStage.cpp (sst2) | first 31 of 87 scenescriptthread_2.s handlers (ball/effect/sprite3D/map-object stage ops) to C++: 26 matched, 5 NONMATCHING; named 41 CSceneDirection/C3DGameMap callees | checkpoint |
+| 2026-12-22 | files/data_iz/script mch+mcht, help | SSD text tool generalised (exact string layouts, inline messages); archives rebuilt byte-identical, sbins match | convert match scripts (mch+mcht) and help |
+| 2026-12-22 | files/data_iz/script eve+evet | stock event scripts and texts converted to text (messages inline), rebuilt byte-identical, sbins match | convert event scripts (eve+evet) |
+| 2026-12-22 | files/data_iz/script mr, docs | 714 map scripts converted to text (names <map>.mdjd/.mbld recovered), rebuilt byte-identical, sbins match; docs/fork/events.md; build.py reformat | convert map scripts (mr), document event/match scripts |

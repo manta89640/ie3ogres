@@ -88,6 +88,8 @@ bytes (details and how to add an asset: `docs/fork/assets.md`).
 - Player, hissatsu and team tables (`files/data_iz/logic`, team.pkb as `team.json`) are edited with
   `python3 tools/editor/serve.py`; formats in `docs/fork/game-data.md` and `hissatsu-animation.md`.
   `make mod` builds a modded ROM without the ROM/filesystem checksum tests.
+- Scripts (`files/data_iz/script/{act,eve,mch,help,mr}`) are SSD text with event/match messages inline
+  (`@"...{base|ruby}"`); built by `tools/editor/actscript/build.py`, documented in `docs/fork/events.md`.
 - Convert more with `tools/fork/unpack_archives.py` (verifies byte-identical repacking before it
   removes anything).
 

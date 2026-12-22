@@ -1,0 +1,144 @@
+# Event and match scripts
+
+Story events, matches, map scripts and the help screens are SSD bytecode scripts, the same format as the hissatsu
+act scripts (`docs/fork/hissatsu/opcodes.md`). All of them are stored as text in the repo and meson compiles them
+back into the original archives byte for byte.
+
+| Source | Built into | Game file name | Contents |
+|---|---|---|---|
+| `files/data_iz/script/eve/eveNNNNNNNN.eve` | `eve.pkb/pkh` + `evet.pkb/pkh` | `eve%08d.ssd_` | 3618 story/event scripts, their messages inline |
+| `files/data_iz/script/mch/mchNNNNNNNN.mch` | `mch.pkb/pkh` + `mcht.pkb/pkh` | `mch%08d.ssd_` | 83 match scripts (in-match cutscenes, dialogue) |
+| `files/data_iz/script/act/actNNNNNNNN.act` | `act.pkb/pkh` | `act%06d.ssd_` | hissatsu and match action cutscenes |
+| `files/data_iz/script/help/helpNNNNNNNN.help` | `help.pkb/pkh` | `help%06d.ssd_` | 4 help scripts |
+| `files/data_iz/script/mr/<map>_mdjd.mr`, `<map>_mbld.mr` | `mr.pkb/pkh` | `<map>.mdjd`, `<map>.mbld` | 714 map scripts (2 per map; hashed-name archive) |
+
+Each directory has a `pack.json` (archive format, compression, one `{"code"|"name", "file"}` line per script).
+`tools/editor/actscript/build.py compile` builds an archive; meson runs it with a depfile, so editing a script
+rebuilds only its archive (eve takes about 30 s, mostly LZ compression).
+`mrobj.pkb/pkh` (map object layouts, named `<map>.mbld`, not SSD) is still a binary.
+
+Map scripts (`mr`) are not run by the script thread: the map loader reads them as lists of `op_40xx` records
+(`<map>.mdjd`: models `*.imd`, nodes, lights; `<map>.mbld`: exits such as `op_4027 ..., "mr01i29", ...`, NPC and
+object placement). Their opcode numbers overlap the event opcodes but mean something else, so they stay `op_XXXX`.
+`SCRIPTINFOMAP.TXT` names each map (`mr07b03.mbld, 雷門中学　正門前`).
+
+## Script codes
+
+The engine loads a script by type and code (`CSceneScriptFileContext::openScript`): it looks the code up in the
+archive's `.pkh`, and for events and matches also in the text archive (`evet.pkh`, `mcht.pkh`) under the same code.
+`call_external TYPE, CODE, FUNCTION` runs a function of another script: type 1 event, 2 match, 3 act, 4 help.
+
+| Code range | What it is (from the data) |
+|---|---|
+| `31CC0000` | chapter scripts, `CC` = chapter 01..11, `3112` prologue, `3120`; `INAZUMA.INI` `RPG_SCRIPT_NO=31010000` is what New Game runs; `EVENTINFO.TXT` lists them |
+| `32CCnnnn` | story events of chapter `CC` (`3250`/`3251`: extra scenarios) |
+| `3300nnnn` | 422 shared events |
+| `3502nnnn` | NPC set-up per map (`35020000 + map number`; the chapter script's function 0x2002 runs its 0x2000) |
+| `3504nnnn` | map set-up per map (`35040000 + map number`; the chapter script's function 0x2000, "MapSetting") |
+| `35xx`, `36xx`, `37xx` | per-map talk/trigger scripts, sub-events, 3700 = 837 shared talk scripts |
+| `3401nnnn` | match scripts (`mch`); `34010000` is the default |
+| `39xx`, `90xx` | debug (`DEBUG_SCRIPT_LIST.txt` lists debug-menu entries) |
+
+Unclear yet: what selects the `35xx`..`37xx` scripts for a map (map trigger tables, probably the `mr` map scripts
+and `files/data_iz/script/*.dat`), and the meaning of the digits inside each range.
+
+## Script text
+
+The syntax is the act script syntax (`tools/editor/actscript/text.py`): one statement per line, `{ }` blocks,
+nested calls for expressions, `&` for "don't wait". Function headers and `call_external` show the function number
+in hex in event, match, help and map scripts:
+
+```
+function 4, 0x2003, 5, 6, 7 {      ; index 4, function number 0x2003, call arguments land in L5..L7
+    load_sprite L7, "ie0103"
+    op_2000 L3, L4                 ; op_1xxx/op_2xxx call the function with that number in this file
+    call_external 1, F2, 0x2000    ; event script F2, function 0x2000
+}
+```
+
+Opcode names come from `tools/editor/actscript/opcodes.py`; unnamed ones are written `op_XXXX`, and `op_XXXX`
+always keeps working after a name is added, so renaming opcodes changes only the text, never the binary. After
+adding or changing names run `build.py reformat files/data_iz/script/<dir>/pack.json` for each script directory
+to rewrite the sources (it checks the bytes stay the same; comments are not kept). To rename an opcode that
+already has a name, put the old name in `opcodes.ALIASES` first. Event
+opcode meanings are being worked out on the interpreter side (`docs/fork/events/opcodes-*.md` when merged).
+
+### Messages
+
+Dialogue does not live in the script: the script passes a string `"@OFFSET,SIZE"` that points into the script's
+message bank (the `evet`/`mcht` entry with the same code). The text form writes the message inline:
+
+```
+op_301d @"おまえらが\n{日本代表|にっぽんだいひょう}{候補|こうほ}だな！", "", ""
+```
+
+- The text is the game's own string: `\n` is a line break (the two bytes `\` `n`), `\f` and `%s` are kept as
+  they are (`%s` is filled in by the opcode, e.g. a player name).
+- `{base|ruby}` is furigana. In the bank it is a `%NF` marker (N = characters of `base`) plus one extra entry
+  holding the ruby, which the compiler writes for you.
+- `@["main text", "ruby", ...]` is the raw form, used for the 43 messages whose ruby entries don't match their
+  `%NF` markers; it writes the entries exactly as listed.
+- The compiler lays out the bank in the order the messages appear in the instruction stream and fills in the
+  offsets, so messages can be added, removed, reordered or lengthened freely. One bank entry holds at most 251
+  bytes of Shift-JIS (about 125 full-width characters).
+- `op_301d` is the dialogue box opcode (41522 uses): the message, then one value per `%s` (e.g. `op_4099(L45)`),
+  then one empty string `""` per ruby. Keep those `""` in step when you add or remove `{base|ruby}`. The
+  speaker and portrait seem to come from the `op_301a` before it (unconfirmed).
+- `.text @"..."` adds a message to the bank without referencing it (only `mch34010005`); `.text @[]` keeps an
+  empty bank (`eve35010100`).
+
+### Layout suffixes (byte-exact only)
+
+The original compiler did not always size string entries the same way. These suffixes reproduce its output; leave
+them alone, and don't add them to new code:
+
+- `"J12.SAD"[8]`: the string entry has 8 bytes (instead of the usual length + 2 rounded up to 4);
+  `""[8, "7d"]` also gives the bytes left after the NUL, in hex.
+- `@"..."[tight]`, `[pad]`: entry size of the `@OFFSET,SIZE` reference string ((L + 7) or (L + 9), rounded down
+  to 4, instead of (L + 8)); `[zero]`: the bytes after its NUL are zero instead of the leftover message bytes.
+
+## Recipes
+
+Build and check: `ninja -C build files/data_iz/script/eve.pkb` (or `mch.pkb`), then `make` (or `make mod` for a
+modded ROM, which skips the ROM/filesystem checksums).
+
+### Change an event's text or flow
+
+1. Find the event: chapter flow starts in `eve/eve31CC0000.eve`; grep the text you saw in game
+   (`grep -l "サッカーバトル" files/data_iz/script/eve/*.eve`) or the map name (`mr02b09`).
+2. Edit the message in place, or edit statements. Keep `{base|ruby}` for kanji readings.
+3. Build. The compiler reports syntax errors with file and line.
+
+### Add a new event
+
+1. Pick an unused code in the right range and create `eve/eveNNNNNNNN.eve`.
+2. Add `{"code": NNNNNNNN, "file": "eveNNNNNNNN.eve"}` to `eve/pack.json` (codes sorted; the pack tool sorts the
+   `.pkh` anyway). A bank entry is created automatically when the script has messages.
+3. Start it from an existing script with `call_external 1, NNNNNNNN, 0x2000` (function number of your
+   `function N, 0x2000 { ... }`), or set it up the way existing events are triggered.
+4. Open: how map triggers and story flags pick events (the chapter scripts' own functions such as 0x201B set
+   the story flag; the map scripts and `files/data_iz/script/*.dat` likely hold triggers), and whether a save
+   stores codes that must stay valid.
+
+The New Game mods that patched `eve.pkb` (skip prologue, start at match 1; `tools/mods/skip_prologue.py`, now on
+the `custom-moves` branch) become plain edits of `eve/eve31010000.eve`: the start block after
+`set &G7, 35080000` calls `op_201b 10010` (story flag) and `op_4019 "mr88b41"` (change map); change those to
+`11100` / `"mr02b09"` and delete the notice-card blocks to get the same result.
+
+### Add a new match
+
+1. Write `mch/mchNNNNNNNN.mch` (copy a similar match, e.g. `mch34010001.mch`) and add it to `mch/pack.json`.
+2. The match table is `files/data_iz/logic/games.json` (`games.dat`): its records are 48 bytes and hold the match
+   script code as a u32 at offset 0x14 (record 0 = `34010000`, record 1 = `34010001`, ...). The JSON schema
+   currently describes 60-byte records, so the code shows up at shifting `params` offsets; fixing that schema is
+   needed before adding a record cleanly.
+3. Open: which event opcode starts a match (with the `games.dat` record index), and how teams, field and rules in
+   the record are used; see `docs/fork/game-data.md`.
+
+## Tools
+
+- `build.py unpack PKB PKH OUT --pack build/tools/ie3tools/pack [--prefix eve --ext .eve] [--text-pkb evet.pkb
+  --text-pkh evet.pkh] [--name-suffix .mdjd,.mbld]` converts an archive to text and refuses unless the text
+  compiles back to identical bytes.
+- `tools/editor/actscript/message.py`: bank layout and `{base|ruby}` markup; `ssd.py`: the binary format
+  (`StrEntry` keeps a string entry byte for byte).

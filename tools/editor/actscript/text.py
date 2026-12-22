@@ -1,15 +1,19 @@
-"""Act script text form: one statement per line, inline expressions, `{ }` blocks, `&` for wait=0.
+"""SSD script text form: one statement per line, inline expressions, `{ }` blocks, `&` for wait=0.
 
 The tree between text and the flat instruction list is plain JSON, which the editor's structured view edits:
   statement {"op": int, "wait": 0|1, "args": [arg, ...]}      block {"block": [node, ...]}
-  arg {"int": n} {"fixed": x} {"str": s} {"var": "L3"} {"ptr": "G1"} {"expr": statement} {"raw": [type, n]}
+  bank-only message {"text": [main, ruby...]}
+  arg {"int": n} {"fixed": x} {"str": s, "size"?: n} {"var": "L3"} {"ptr": "G1"} {"expr": statement} {"raw": [type, n]}
+      {"msg": [main, ruby...], "fit"?: 7|9, "zero"?: true}
+"size" is the byte length of a string entry the original compiler did not lay out canonically; "fit" and "zero"
+reproduce its layout of message reference strings (see message.py).
 """
 
 import json
 import re
 
-from . import opcodes
-from .ssd import FX_ONE, T_EXPR, T_FIXED, T_INT, T_PTR, T_STRING, T_VAR, VAR_FILE, VAR_GLOBAL, Inst
+from . import message, opcodes
+from .ssd import ENCODING, FX_ONE, T_EXPR, T_FIXED, T_INT, T_PTR, T_STRING, T_VAR, VAR_FILE, VAR_GLOBAL, Inst, StrEntry, entry_bytes
 
 BLOCK_OPEN = 0x6001
 BLOCK_CLOSE = 0x6002
@@ -35,19 +39,67 @@ def var_value(name: str) -> int:
 
 # flat instructions <-> tree
 
-def tree_from_insts(insts: list[Inst]) -> list:
+def plain_string_node(value) -> dict:
+    if not isinstance(value, StrEntry):
+        return {"str": value}
+    raw = value.raw
+    text = raw.partition(b"\0")[0]
+    node = {"str": text.decode(ENCODING), "size": len(raw)}
+    tail = raw[len(text) + 1 :].rstrip(b"\0")
+    if tail:
+        node["tail"] = tail.hex()
+    return node
+
+
+def string_nodes(insts: list[Inst], bank: bytes | None) -> tuple[dict, list]:
+    """Argument nodes for every string, keyed by (instruction, argument), and the bank's unreferenced messages."""
+    nodes, pos = {}, 0
+    for index, inst in enumerate(insts):
+        for n, (arg_type, value) in enumerate(inst.args):
+            if arg_type != T_STRING:
+                continue
+            node = None
+            raw = entry_bytes(value)
+            ref = raw.partition(b"\0")[0]
+            match = message.REF.fullmatch(ref) if bank is not None else None
+            if match and int(match.group(1)) == pos and pos + int(match.group(2)) <= len(bank):
+                entries = message.split_entries(bank, pos, pos + int(match.group(2)))
+                for fit, zero in message.ref_layouts() if entries else ():
+                    if message.ref_raw(ref, entries[0], fit, zero) == raw:
+                        node = {"msg": entries}
+                        if fit != message.FIT_DEFAULT:
+                            node["fit"] = fit
+                        if zero:
+                            node["zero"] = True
+                        pos += int(match.group(2))
+                        break
+            nodes[index, n] = node or plain_string_node(value)
+    trailing = [{"text": []}] if bank == b"" else []
+    if bank is not None and pos < len(bank):
+        entries = message.split_entries(bank, pos, len(bank))
+        if entries is None:
+            raise ValueError(f"message bank bytes from {pos} are not referenced in order")
+        trailing = [{"text": entries} for entries in message.group_messages(entries)]
+    return nodes, trailing
+
+
+def tree_from_insts(insts: list[Inst], bank: bytes | None = None) -> list:
     position = 0
+    strings, trailing = string_nodes(insts, bank)
 
     def statement() -> dict:
         nonlocal position
         inst = insts[position]
         position += 1
         args = []
-        for arg_type, value in inst.args:
+        index = position - 1
+        for n, (arg_type, value) in enumerate(inst.args):
             if arg_type == T_EXPR and value == position + 1:
                 args.append({"expr": statement()})
-            elif arg_type in (T_INT, T_FIXED, T_STRING):
-                args.append({{T_INT: "int", T_FIXED: "fixed", T_STRING: "str"}[arg_type]: value / FX_ONE if arg_type == T_FIXED else value})
+            elif arg_type == T_STRING:
+                args.append(strings[index, n])
+            elif arg_type in (T_INT, T_FIXED):
+                args.append({{T_INT: "int", T_FIXED: "fixed"}[arg_type]: value / FX_ONE if arg_type == T_FIXED else value})
             elif arg_type in (T_VAR, T_PTR) and var_name(value):
                 args.append({"var" if arg_type == T_VAR else "ptr": var_name(value)})
             else:
@@ -87,27 +139,49 @@ def tree_from_insts(insts: list[Inst]) -> list:
     tree = nodes(0)
     if position != len(insts):
         raise ValueError(f"unbalanced block close at instruction {position + 1}")
-    return tree
+    return tree + trailing
+
+
+def string_arg(arg: dict):
+    text = str(arg["str"])
+    if "size" not in arg:
+        return text
+    data, size = text.encode(ENCODING), int(arg["size"])
+    if "tail" in arg:
+        data += b"\0" + bytes.fromhex(arg["tail"])
+    if len(data) > size:
+        raise ValueError(f"string {text!r} does not fit in its {size}-byte entry")
+    return StrEntry(data + bytes(size - len(data)))
 
 
 def insts_from_tree(tree: list) -> list[Inst]:
+    insts, bank = insts_and_bank(tree)
+    if bank is not None:
+        raise ValueError("message literals need a message bank (event and match scripts only)")
+    return insts
+
+
+def insts_and_bank(tree: list) -> tuple[list[Inst], bytes | None]:
     insts: list[Inst] = []
+    texts: list[tuple[int, list[str]]] = []
 
     def statement(node: dict):
         index = len(insts)
         inst = Inst(node["op"], node.get("wait", 1), [])
         insts.append(inst)
         for arg in node["args"]:
-            (kind, value), = arg.items()
-            if kind == "expr":
+            kind, value = next(iter(arg.items()))
+            if kind == "msg":
+                inst.args.append((T_STRING, message.MessageRef(list(value), arg.get("fit", message.FIT_DEFAULT), bool(arg.get("zero")))))
+            elif kind == "str":
+                inst.args.append((T_STRING, string_arg(arg)))
+            elif kind == "expr":
                 inst.args.append((T_EXPR, len(insts) + 1))
                 statement(value)
             elif kind == "int":
                 inst.args.append((T_INT, int(value)))
             elif kind == "fixed":
                 inst.args.append((T_FIXED, round(float(value) * FX_ONE)))
-            elif kind == "str":
-                inst.args.append((T_STRING, str(value)))
             elif kind in ("var", "ptr"):
                 inst.args.append((T_VAR if kind == "var" else T_PTR, var_value(value)))
             elif kind == "raw":
@@ -118,7 +192,9 @@ def insts_from_tree(tree: list) -> list[Inst]:
 
     def nodes(items: list, depth: int):
         for node in items:
-            if "block" in node:
+            if "text" in node:
+                texts.append((len(insts), list(node["text"])))
+            elif "block" in node:
                 open_index = len(insts)
                 insts.append(Inst(BLOCK_OPEN, 1, []))
                 nodes(node["block"], depth + 1)
@@ -129,7 +205,7 @@ def insts_from_tree(tree: list) -> list[Inst]:
                 statement(node)
 
     nodes(tree, 0)
-    return insts
+    return insts, message.link(insts, texts)
 
 
 # tree -> text
@@ -140,13 +216,19 @@ def format_fixed(value: float) -> str:
 
 
 def format_arg(arg: dict) -> str:
-    (kind, value), = arg.items()
+    kind, value = next(iter(arg.items()))
     if kind == "int":
         return str(value)
     if kind == "fixed":
         return format_fixed(value)
     if kind == "str":
-        return json.dumps(value, ensure_ascii=False)
+        if "size" not in arg:
+            return json.dumps(value, ensure_ascii=False)
+        tail = f', "{arg["tail"]}"' if "tail" in arg else ""
+        return f"{json.dumps(value, ensure_ascii=False)}[{arg['size']}{tail}]"
+    if kind == "msg":
+        flags = ([message.FIT_FLAGS[arg["fit"]]] if "fit" in arg else []) + ([message.ZERO_FLAG] if arg.get("zero") else [])
+        return message.format_message(value) + (f"[{','.join(flags)}]" if flags else "")
     if kind == "var":
         return value
     if kind == "ptr":
@@ -160,10 +242,18 @@ def format_call(node: dict) -> str:
     return f"{opcodes.mnemonic(node['op'])}{'' if node['wait'] else '&'}({', '.join(map(format_arg, node['args']))})"
 
 
-def format_statement(node: dict) -> str:
+# Argument index of the function number in function headers and call_external, written in hex by event scripts.
+FUNCTION_NUMBER_ARGS = {0x3001: 1, 0x3003: 2}
+
+
+def format_statement(node: dict, hex_functions: bool = False) -> str:
     text = opcodes.mnemonic(node["op"])
     if node["args"]:
-        text += " " + ", ".join(map(format_arg, node["args"]))
+        args = list(map(format_arg, node["args"]))
+        index = FUNCTION_NUMBER_ARGS.get(node["op"])
+        if hex_functions and index is not None and index < len(args) and node["args"][index].get("int", -1) >= 0:
+            args[index] = f"0x{node['args'][index]['int']:04X}"
+        text += " " + ", ".join(args)
     if node["wait"] == 0:
         text += " &"
     elif node["wait"] != 1:
@@ -171,12 +261,14 @@ def format_statement(node: dict) -> str:
     return text
 
 
-def format_tree(tree: list, header: str = "") -> str:
+def format_tree(tree: list, header: str = "", hex_functions: bool = False) -> str:
     lines = [f"; {line}" for line in header.splitlines()]
 
     def emit(items: list, depth: int):
         for node in items:
-            if "block" in node:
+            if "text" in node:
+                lines.append(INDENT * depth + ".text " + message.format_message(node["text"]))
+            elif "block" in node:
                 if lines and not lines[-1].endswith(("{", "}")) and not lines[-1].lstrip().startswith(";") and lines[-1].startswith(INDENT * depth) and len(lines[-1]) > len(INDENT * depth) and lines[-1][len(INDENT * depth)] != " ":
                     lines[-1] += " {"
                 else:
@@ -184,7 +276,7 @@ def format_tree(tree: list, header: str = "") -> str:
                 emit(node["block"], depth + 1)
                 lines.append(INDENT * depth + "}")
             else:
-                lines.append(INDENT * depth + format_statement(node))
+                lines.append(INDENT * depth + format_statement(node, hex_functions))
 
     emit(tree, 0)
     return "\n".join(lines) + "\n"
@@ -196,11 +288,14 @@ TOKEN = re.compile(r"""
     (?P<ws>[ \t]+)
   | (?P<comment>;.*)
   | (?P<str>"(?:[^"\\]|\\.)*")
+  | (?P<msg>@"(?:[^"\\]|\\.)*")
+  | (?P<msglist>@\[)
+  | (?P<directive>\.[a-z_]+)
   | (?P<fixed>-?\d+\.\d*(?:[eE][-+]?\d+)?|-?\d+[eE][-+]?\d+)
   | (?P<int>-?(?:0[xX][0-9a-fA-F]+|\d+))
   | (?P<var>[LGF]\d+\b)
   | (?P<name>[a-z_][a-z0-9_]*)
-  | (?P<punct>[(),{}&])
+  | (?P<punct>[(),{}&\[\]])
 """, re.VERBOSE)
 
 
@@ -235,8 +330,49 @@ class LineParser:
         self.pos += 1
         return token
 
-    def error(self, message):
-        return ScriptSyntaxError(self.number, message)
+    def error(self, text):
+        return ScriptSyntaxError(self.number, text)
+
+    def sjis(self, value: str, text: str) -> str:
+        try:
+            value.encode(ENCODING)
+        except UnicodeEncodeError:
+            raise self.error(f"{text} has characters outside Shift-JIS")
+        return value
+
+    def message_entries(self, kind, text) -> list[str]:
+        if kind == "msg":
+            try:
+                return [self.sjis(entry, text) for entry in message.from_markup(text[2:-1])]
+            except ValueError as error:
+                raise self.error(str(error))
+        entries = []
+        while self.peek() != ("punct", "]"):
+            if entries:
+                self.take("punct", ",")
+            entries.append(self.sjis(json.loads(self.take("str")[1]), text))
+        self.take("punct", "]")
+        return entries
+
+    def message(self, kind, text) -> dict:
+        node = {"msg": self.message_entries(kind, text)}
+        if not node["msg"]:
+            raise self.error("a message needs a main text")
+        if self.peek() == ("punct", "["):
+            self.take()
+            while True:
+                flag = self.take("name")[1]
+                if flag in message.FLAG_FITS:
+                    node["fit"] = message.FLAG_FITS[flag]
+                elif flag == message.ZERO_FLAG:
+                    node["zero"] = True
+                else:
+                    raise self.error(f"unknown message flag {flag}")
+                if self.peek() != ("punct", ","):
+                    break
+                self.take()
+            self.take("punct", "]")
+        return node
 
     def op_of(self, name):
         op = opcodes.opcode_of(name)
@@ -289,12 +425,22 @@ class LineParser:
                 raise self.error(f"{text} is out of fx32 range")
             return {"fixed": value}
         if kind == "str":
-            value = json.loads(text)
-            try:
-                value.encode("cp932")
-            except UnicodeEncodeError:
-                raise self.error(f"{text} has characters outside Shift-JIS")
-            return {"str": value}
+            node = {"str": self.sjis(json.loads(text), text)}
+            if self.peek() == ("punct", "["):
+                self.take()
+                node["size"] = int(self.take("int")[1], 0)
+                if self.peek() == ("punct", ","):
+                    self.take()
+                    tail = json.loads(self.take("str")[1])
+                    try:
+                        bytes.fromhex(tail)
+                    except ValueError:
+                        raise self.error(f"string tail {tail!r} is not hex")
+                    node["tail"] = tail
+                self.take("punct", "]")
+            return node
+        if kind in ("msg", "msglist"):
+            return self.message(kind, text)
         if kind == "var":
             if int(text[1:]) > 0xFFFF:
                 raise self.error(f"variable index {text} is too large")
@@ -335,7 +481,16 @@ def parse_text(source: str) -> list:
                 tokens = tokens[1:]
                 continue
             parser = LineParser(tokens, number)
-            stack[-1].append(parser.statement())
+            if tokens[0] == ("directive", ".text"):
+                parser.take()
+                kind, text = parser.take()
+                if kind not in ("msg", "msglist"):
+                    raise ScriptSyntaxError(number, ".text needs a message literal")
+                stack[-1].append({"text": parser.message_entries(kind, text)})
+            elif tokens[0][0] == "directive":
+                raise ScriptSyntaxError(number, f"unknown directive {tokens[0][1]}")
+            else:
+                stack[-1].append(parser.statement())
             tokens = tokens[parser.pos:]
             if tokens and tokens[0] not in (("punct", "{"), ("punct", "}")):
                 raise ScriptSyntaxError(number, f"unexpected {tokens[0][1]} after the statement")
