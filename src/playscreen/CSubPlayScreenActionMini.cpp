@@ -734,7 +734,7 @@ void CSubPlayScreenActionMini::drawTimer(int x, int y, BOOL useMenu)
     }
 
     u16 *scr = (u16 *)((u8 *)pac + pac->screenOffset);
-    int remaining = (int)(gGameData.halfTimeLimits[0] - gGameData.matchFlags);
+    int remaining = (int)(gGameData.halfTimeLimits[0] - gGameData.matchClockFrames);
     if (remaining < 0) {
         remaining = 0;
     }

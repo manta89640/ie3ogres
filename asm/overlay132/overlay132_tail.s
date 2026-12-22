@@ -415,8 +415,8 @@
 .public _ZN9CUtilGame17updatePkTurnStateEv
 .public _ZN9CUtilGame18getTeamOnPitchSideEi
 .public _ZN9CUtilGame18isAwayClearAllowedEv
-.public _ZN9CUtilGame20allocNextEventRecordEi
-.public _ZN9CUtilGame20getActiveEventRecordEv
+.public _ZN9CUtilGame19allocNextGoalRecordEi
+.public _ZN9CUtilGame17getMostRecentGoalEv
 .public _ZN9CUtilGame20getUnitDefensePosPtrEi
 .public _ZN9CUtilGame20getUnitOffensePosPtrEi
 .public _ZN9CUtilGame21getUnitTeamBasePosPtrEP4Unit

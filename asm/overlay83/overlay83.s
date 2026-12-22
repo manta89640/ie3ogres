@@ -1225,7 +1225,7 @@ _0211AFF4:
 	ldr r0, [r4]
 	mov r1, r9
 	mov r2, r7
-	bl _ZN9CUtilGame16getEventRecordAtEii
+	bl _ZN9CUtilGame15getGoalRecordAtEii
 	cmp r0, #0
 	ldrneb r0, [r0, #8]
 	cmpne r0, #0xd

@@ -272,7 +272,7 @@ public:
     BOOL scriptStartShootBattlePk(SScriptEvent *event, s32 *result);
     BOOL scriptSetBinderSchoolOpen(SScriptEvent *event, s32 *result);
     BOOL scriptApplyDungeonGame(SScriptEvent *event, s32 *result);
-    BOOL scriptStartShootBattleEvent(SScriptEvent *event, s32 *result);
+    BOOL scriptRecordGoal(SScriptEvent *event, s32 *result);
     BOOL scriptCountShootBattleResult(SScriptEvent *event, s32 *result);
     BOOL scriptSetUnitLockFlag2(SScriptEvent *event, s32 *result);
     BOOL scriptSetUnitLockFlag40(SScriptEvent *event, s32 *result);

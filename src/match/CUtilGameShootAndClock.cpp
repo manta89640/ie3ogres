@@ -2,6 +2,7 @@
 #include "CTeamTacticsTable.hpp"
 #include "CUtilGame.hpp"
 #include "random.hpp"
+#include "GameData.hpp"
 #include "C3DFieldSprite.hpp"
 #include "CConfig.hpp"
 #include "CLogicThink.hpp"
@@ -17,7 +18,6 @@ extern BOOL IsMatchCameraInverted(void);
 extern void SetTeamTacticsModeRaw(void *table, int teamIdx, int mode);
 
 
-extern u8 gGameData[];
 extern u8 gWirelessUtil[];
 extern u8 gTeamTacticsModeArray[];
 extern u8 gFieldEnvGoalZ[];
@@ -149,7 +149,6 @@ void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
 void _ZN9CUtilGame19onMatchClockStartedEv(void);
-void _ZN9CUtilGame20allocNextEventRecordEi(void);
 void _ZN9CUtilGame20resetPassTargetStateEv(void);
 void _ZN9CUtilGame19hasClinchedShootoutEi(void);
 void _ZN9CUtilGame25getFieldCoordinatePercentEli(void);
@@ -1892,89 +1891,45 @@ void CUtilGame::startScriptedPk(int side, BOOL resume)
     scriptedPkActive = TRUE;
 }
 
-#ifdef NONMATCHING
-void CUtilGame::startScriptedShootBattle(int unitNo, int mode, int value)
+#pragma push
+#pragma opt_propagation off
+void CUtilGame::recordScriptedGoal(int unitNo, int period, int minutes)
 {
-
+    Unit *scorer = FindActiveUnitByNo(unitNo, FALSE);
+    if (!scorer) {
+        return;
+    }
+    int teamIdx = scorer->getTeamIdx();
+    GoalRecord *goal = allocNextGoalRecord(teamIdx);
+    goal->scorerIdx = scorer->companionIdx;
+    goal->teamIdx = teamIdx;
+    goal->pitchSide = getTeamPitchSide(teamIdx);
+    if (period == 0) {
+        goal->phase = gGameData.matchPhase;
+        goal->goalTimeFrames = gGameData.matchClockFrames;
+        goal->phase = (goal->phase / 3) * 3 + 1;
+    } else {
+        switch (period) {
+        case 1:
+            goal->phase = 1;
+            break;
+        case 2:
+            goal->phase = 4;
+            break;
+        case 3:
+            goal->phase = 7;
+            break;
+        case 4:
+            goal->phase = 10;
+            break;
+        }
+        int seconds = minutes * 60;
+        goal->goalTimeFrames = seconds * 30;
+    }
+    goal->score[0] = GetTeamCurrentGoalScore(0);
+    goal->score[1] = GetTeamCurrentGoalScore(1);
 }
-#else
-asm void CUtilGame::startScriptedShootBattle(int unitNo, int mode, int value)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    mov r7, r0
-    mov r0, r1
-    mov r1, #0
-    mov r6, r2
-    mov r5, r3
-    bl _Z18FindActiveUnitByNoii
-    movs r9, r0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    bl _ZN4Unit10getTeamIdxEv
-    mov r8, r0
-    mov r0, r7
-    mov r1, r8
-    bl _ZN9CUtilGame20allocNextEventRecordEi
-    mov r4, r0
-    ldrsh r2, [r9, #0x94]
-    mov r0, r7
-    mov r1, r8
-    strh r2, [r4, #4]
-    strb r8, [r4, #6]
-    bl _ZN9CUtilGame16getTeamPitchSideEi
-    strb r0, [r4, #7]
-    cmp r6, #0
-    bne f43_L0
-    ldr r2, =gGameData
-    ldr r1, =0x55555556
-    ldrb r5, [r2, #0x8f]
-    smull r0, r3, r1, r5
-    strb r5, [r4, #8]
-    add r3, r3, r5, lsr #31
-    ldr r1, [r2]
-    add r0, r3, r3, lsl #1
-    str r1, [r4]
-    add r0, r0, #1
-    strb r0, [r4, #8]
-    b f43_L8
-f43_L0:
-    cmp r6, #4
-    addls pc, pc, r6, lsl #2
-    b f43_L7
-f43_L1:
-    b f43_L7
-    b f43_L2
-    b f43_L3
-    b f43_L4
-    b f43_L5
-f43_L2:
-    mov r0, #1
-    b f43_L6
-f43_L3:
-    mov r0, #4
-    b f43_L6
-f43_L4:
-    mov r0, #7
-    b f43_L6
-f43_L5:
-    mov r0, #0xa
-f43_L6:
-    strb r0, [r4, #8]
-f43_L7:
-    mov r0, #0x3c
-    mul r1, r5, r0
-    mov r0, #0x1e
-    mul r0, r1, r0
-    str r0, [r4]
-f43_L8:
-    mov r0, #0
-    bl _Z23GetTeamCurrentGoalScorei
-    strb r0, [r4, #9]
-    mov r0, #1
-    bl _Z23GetTeamCurrentGoalScorei
-    strb r0, [r4, #0xa]
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-}
-#endif
+#pragma pop
 
 void CUtilGame::countShootBattleResult(int teamIdx)
 {

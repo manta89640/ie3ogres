@@ -95,13 +95,13 @@ CUtilGame::CUtilGame()
 {
     this->feverMaxFrames = gConfig.getParam("HEATUP_REMAIN_MAX") * 30;
     this->feverStageFrames = this->feverMaxFrames / 7;
-    this->matchEventBuf = NULL;
+    this->goalRecords = NULL;
     this->ballPhysics = NULL;
     this->thinkManager = NULL;
     this->matchFlag374 = 0;
     this->matchFlag375 = 0;
     this->matchTimer398 = 0;
-    this->matchEventBuf = gAllocator.allocate(0x400);
+    this->goalRecords = static_cast<GoalRecord *>(gAllocator.allocate(0x400));
     this->replayEventPackets = gAllocator.allocate(0x384);
     this->replayBallPackets = gAllocator.allocate(0xF78);
     this->replayUnitPackets = gAllocator.allocate(0xF780);
@@ -121,7 +121,7 @@ CUtilGame::~CUtilGame()
 
 void CUtilGame::release(void)
 {
-    gAllocator.deallocate(this->matchEventBuf);
+    gAllocator.deallocate(this->goalRecords);
     gAllocator.deallocate(this->replayEventPackets);
     gAllocator.deallocate(this->replayBallPackets);
     gAllocator.deallocate(this->replayUnitPackets);

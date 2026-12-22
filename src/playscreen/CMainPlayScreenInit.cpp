@@ -103,7 +103,7 @@ void CMainPlayScreenInit::init(void)
     gPlayGoalTimers[2] = (s32)0x80000000;
     gPlayGoalTimers[3] = (s32)0x80000000;
 
-    gGameData.matchFlags = 0;
+    gGameData.matchClockFrames = 0;
     gGameData.matchTime = 0;
     gGameData.matchSubPhase = 0;
     gGameData.matchPhase = 0;

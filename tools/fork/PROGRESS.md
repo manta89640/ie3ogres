@@ -158,3 +158,5 @@
 | 2026-12-22 | overlay47/taisen_route_layout.s | Matched the 720-byte route graph initialization including recruitment, special match flags and both directions of start links. 3/3 checksums. | decompile TaisenRouteLinks.cpp |
 | 2026-12-22 | overlay47/taisen_route_pages.s and navigation | Matched seven page, marker, scroll and touch target methods. Scroll buttons keep a documented fallback. 3/3 checksums. | decompile TaisenRoutePageChange.cpp |
 | 2026-12-22 | CUtilGameShootAndClock.cpp | Matched percentage adjustments to TP and stamina and the scripted penalty kick start. Distinguished the scripted flag from the regular PK flag. Verified 3/3 checksums. | decompile CUtilGameShootAndClock.cpp |
+| 2026-12-22 | CUtilGameShootAndClock.cpp | Matched recordScriptedGoal, including the period normalization and the score snapshot. Named the goal history fields and script handler. Verified 3/3 checksums. | decompile CUtilGameShootAndClock.cpp |
+| 2026-12-22 | CUtilGameMatchAccessors.cpp | Matched getGoalHistoryCount using the phase byte to exclude shootouts and advancing the circular index in the lookup. Verified 3/3 checksums. | decompile CUtilGameShootAndClock.cpp |

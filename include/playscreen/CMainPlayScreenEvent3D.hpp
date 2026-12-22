@@ -5,14 +5,14 @@
 // clang-format on
 
 struct SWirelessMatchPayload {
-    u32 matchFlags;
+    u32 matchClockFrames;
     u32 matchTime;
     u8 syncState[0x1C];
-    u32 eventFlags;
-    s16 eventParam;
-    u8 eventType;
+    u32 goalTimeFrames;
+    s16 scorerIdx;
+    u8 scoringTeamIdx;
     u8 eventPad;
-    s16 eventCount;
+    s16 goalRecordHead;
 
     void initHeader(int syncType);
     void setMatchPhase(u8 phase);

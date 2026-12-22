@@ -224,7 +224,7 @@ void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
 void _ZN9CUtilGame19lerpFieldPosPercentEP8FieldPosS1_S1_i(void);
 void _ZN9CUtilGame19releaseBallFromUnitEP4Uniti(void);
-void _ZN9CUtilGame20allocNextEventRecordEi(void);
+void _ZN9CUtilGame19allocNextGoalRecordEi(void);
 void _ZN9CUtilGame20calcUnitMaxMoveSpeedEP4Uniti(void);
 void _ZN9CUtilGame20countActiveTeamUnitsEi(void);
 void _ZN9CUtilGame20getTeamShootLineFarYEi(void);
@@ -8104,7 +8104,7 @@ L__ZN9CUtilGame19onFeverGaugeChangedEii__0214FC20:
     mov r1, r8
     strne r0, [r6, #4]
     mov r0, r9
-    bl _ZN9CUtilGame20allocNextEventRecordEi
+    bl _ZN9CUtilGame19allocNextGoalRecordEi
     ldr r10, =gGameData
     mov r1, r8
     str r0, [r10, #0xbc]

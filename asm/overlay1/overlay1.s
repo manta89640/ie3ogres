@@ -10166,7 +10166,7 @@ _020C57D8:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	str r3, [r7, #0x30]
 	ldr r0, [r6]
-	bl _ZN9CUtilGame20getActiveEventRecordEv
+	bl _ZN9CUtilGame17getMostRecentGoalEv
 	cmp r0, #0
 	bne _020C5824
 	mov r7, #0x10
@@ -12714,13 +12714,13 @@ _020C7C28:
 	bne _020C7DB8
 	ldrb r1, [r7, #6]
 	ldr r0, [r4]
-	bl _ZN9CUtilGame19getEventRecordCountEh
+	bl _ZN9CUtilGame17getGoalRecordHeadEh
 	ldrsb r1, [r7, #0xc]
 	cmp r1, r0
 	beq _020C7C90
 	ldrb r1, [r7, #6]
 	ldr r0, [r4]
-	bl _ZN9CUtilGame20allocNextEventRecordEi
+	bl _ZN9CUtilGame19allocNextGoalRecordEi
 	movs r1, r0
 	beq _020C7C94
 	ldrb r0, [r7, #0xb]
@@ -21892,7 +21892,7 @@ FUN_ov1_020cf59c: ; 0x020CF59C
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _020CF638 ; 0x02099EF0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame20getActiveEventRecordEv
+	bl _ZN9CUtilGame17getMostRecentGoalEv
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
@@ -29515,7 +29515,7 @@ FUN_ov1_020d61f4: ; 0x020D61F4
 	stmfd sp!, {r3, lr}
 	ldr r0, _020D6238 ; 0x02099EF0
 	ldr r0, [r0]
-	bl _ZN9CUtilGame20getActiveEventRecordEv
+	bl _ZN9CUtilGame17getMostRecentGoalEv
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	ldrsh r0, [r0, #4]
@@ -35707,7 +35707,7 @@ _020DB674:
 	ldr r0, _020DB964 ; 0x02099EF0
 	mov r1, r11
 	ldr r0, [r0]
-	bl _ZN9CUtilGame16getEventRecordAtEii
+	bl _ZN9CUtilGame15getGoalRecordAtEii
 	movs r8, r0
 	beq _020DB934
 	ldrsh r0, [r8, #4]

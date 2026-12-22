@@ -126,7 +126,7 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x40C1 | `scriptAdjustTpPercent` |
 | 0x40C2 | `scriptSetSpCmdActive` |
 | 0x40C3 | `scriptStartShootBattlePk` |
-| 0x40C8 | `scriptStartShootBattleEvent` |
+| 0x40C8 | `scriptRecordGoal` |
 | 0x40C9 | `scriptSetBinderSchoolOpen` |
 | 0x40CB | `scriptSetUnitLockFlag40` |
 | 0x40CC | `scriptSetUnitLockFlag80` |

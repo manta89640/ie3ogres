@@ -350,7 +350,7 @@
 .public _ZN11CLogicThink17getTeamMatchStatsEi
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN9BallState13loadSyncStateEP14SBallSyncState
-.public _ZN9CUtilGame20getActiveEventRecordEv
+.public _ZN9CUtilGame17getMostRecentGoalEv
 .public _ZN9CUtilGame24getAntiShootRecordBeforeEi
 .public _ZN9CUtilGame17getSetPieceStateAEv
 .public _ZN9CUtilGame17getSetPieceStateCEv
@@ -381,8 +381,8 @@
 .public _ZN9CUtilGame18setShootChainBonusEs
 .public _ZN9CUtilGame17allocTacticsStateEv
 .public _Z18FindActiveUnitByNoii
-.public _ZN9CUtilGame19getEventRecordCountEh
-.public _ZN9CUtilGame20allocNextEventRecordEi
+.public _ZN9CUtilGame17getGoalRecordHeadEh
+.public _ZN9CUtilGame19allocNextGoalRecordEi
 .public _ZN9CUtilGame17updateShootResultEPK15AntiShootRecord
 .public _ZN11ShootRecord17isSpecialShoot502Ev
 .public _ZN9CUtilGame27recordPkKickResultFromShootEP11ShootRecord
@@ -614,7 +614,7 @@
 .public _ZN12CFontManager12setSubColorsEii
 .public gFont12T
 .public _Z16ClearCanvasTilesP7SCanvas
-.public _ZN9CUtilGame16getEventRecordAtEii
+.public _ZN9CUtilGame15getGoalRecordAtEii
 .public FUN_020467c0
 .public _ZN9CUtilGame20initMultiPlayerTeamsEv
 .public _Z18GetTeamPlayerCounti

@@ -65,7 +65,7 @@
 .public _ZN9CUtilGame19getGoalHistoryCountEi
 .public _ZN10CAllocator8allocateEmii
 .public _ZN9CUtilGame18getGoalHistoryHeadEi
-.public _ZN9CUtilGame16getEventRecordAtEii
+.public _ZN9CUtilGame15getGoalRecordAtEii
 .public gAllocator
 .public _Z21RenderPlayGoalHistoryP7SCanvasiPKii
 .public DC_FlushRange

@@ -958,14 +958,14 @@ BOOL CSceneScriptThread::scriptApplyDungeonGame(SScriptEvent *event, s32 *result
     return TRUE;
 }
 
-BOOL CSceneScriptThread::scriptStartShootBattleEvent(SScriptEvent *event, s32 *result)
+BOOL CSceneScriptThread::scriptRecordGoal(SScriptEvent *event, s32 *result)
 {
     UScriptVariable argv[32];
     MI_CpuFill8(argv, 0, sizeof(argv));
     event->next = this->evaluateArguments(event, argv);
     event->complete = 1;
     event->state++;
-    gUtilGame->startScriptedShootBattle(argv[0].i, argv[1].i, argv[2].i);
+    gUtilGame->recordScriptedGoal(argv[0].i, argv[1].i, argv[2].i);
     if (result != NULL) {
         *result = TRUE;
     }
@@ -1706,9 +1706,9 @@ BOOL CSceneScriptThread::scriptPlayMatchResultJingle(SScriptEvent *event, s32 *r
     event->next = this->evaluateArguments(event, argv);
     event->state++;
     event->complete = 1;
-    MatchEventSyncRecord *rec = gUtilGame->getActiveEventRecord();
+    GoalRecord *rec = gUtilGame->getMostRecentGoal();
     if (rec != NULL) {
-        if (rec->eventType == GetUserTeamIdx()) {
+        if (rec->teamIdx == GetUserTeamIdx()) {
             gAudioPlayer.openStream(0, sMatchWinJingle, 0);
         } else if (gLogicThink.isLossRetryEnabled()) {
             gAudioPlayer.openStream(0, sMatchLossRetryJingle, 0);

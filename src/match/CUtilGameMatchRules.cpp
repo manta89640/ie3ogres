@@ -343,12 +343,12 @@ BOOL CUtilGame::checkCpuSubCondition(Unit *unit, Unit *outUnit, BOOL isIncoming)
         case 0:
         case 3: {
             u32 limit = gGameData.halfTimeLimits[gameData->getMatchPeriod() - 1];
-            return (limit >> 1) <= gameData->matchFlags;
+            return (limit >> 1) <= gameData->matchClockFrames;
         }
         case 1:
         case 4: {
             u32 third = gGameData.halfTimeLimits[gameData->getMatchPeriod() - 1] / 3;
-            return (third * 2) <= gameData->matchFlags;
+            return (third * 2) <= gameData->matchClockFrames;
         }
         case 2:
             if (baseHalf < curPeriod) {

@@ -97,7 +97,7 @@ void _ZN9CUtilGame19getUnitHomePositionEP4UnitP8FieldPosi(void);
 void _ZN9CUtilGame19hasTeamTpForTacticsEii(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
-void _ZN9CUtilGame20getActiveEventRecordEv(void);
+void _ZN9CUtilGame17getMostRecentGoalEv(void);
 void _ZN9CUtilGame20getUnitFieldPosByIdxEii(void);
 void _ZN9CUtilGame20getUnitPositionGroupEP4Unit(void);
 void _ZN9CUtilGame20isTeamTacticsFlagSetEii(void);
@@ -3737,9 +3737,9 @@ BOOL CSceneScriptThread::scriptCondUnitStaminaCheck(SScriptEvent *event, s32 *re
     event->next = this->evaluateArguments(event, argv);
     event->state++;
     event->complete = 1;
-    MatchEventSyncRecord *rec = gUtilGame->getActiveEventRecord();
+    GoalRecord *rec = gUtilGame->getMostRecentGoal();
     if (rec != NULL) {
-        Unit *u = GetUnit(rec->eventParam);
+        Unit *u = GetUnit(rec->scorerIdx);
         if (u != NULL) {
             unitId = u->getRawUnitId();
         }
@@ -3758,9 +3758,9 @@ BOOL CSceneScriptThread::scriptCondTeamControlCheck(SScriptEvent *event, s32 *re
     event->next = this->evaluateArguments(event, argv);
     event->state++;
     event->complete = 1;
-    MatchEventSyncRecord *rec = gUtilGame->getActiveEventRecord();
+    GoalRecord *rec = gUtilGame->getMostRecentGoal();
     if (rec != NULL) {
-        if (IsUserTeam(rec->eventType)) {
+        if (IsUserTeam(rec->teamIdx)) {
             side = 1;
         } else {
             side = 2;

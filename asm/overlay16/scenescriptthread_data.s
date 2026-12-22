@@ -44,7 +44,7 @@
 .public _ZN18CSceneScriptThread24scriptStartShootBattlePkEP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptSetBinderSchoolOpenEP12SScriptEventPl
 .public _ZN18CSceneScriptThread22scriptApplyDungeonGameEP12SScriptEventPl
-.public _ZN18CSceneScriptThread27scriptStartShootBattleEventEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptRecordGoalEP12SScriptEventPl
 .public _ZN18CSceneScriptThread28scriptCountShootBattleResultEP12SScriptEventPl
 .public _ZN18CSceneScriptThread22scriptSetUnitLockFlag2EP12SScriptEventPl
 .public _ZN18CSceneScriptThread23scriptSetUnitLockFlag40EP12SScriptEventPl
@@ -559,7 +559,7 @@
 .public _ZN15CDungeonManager16getCurrentGameIdEv
 .public _ZN11CLogicThink15applyGameRecordEi
 .public gDungeonManager
-.public _ZN9CUtilGame24startScriptedShootBattleEiii
+.public _ZN9CUtilGame18recordScriptedGoalEiii
 .public _ZN9CUtilGame22countShootBattleResultEi
 .public _ZN4Unit15removeLockFlagsEt
 .public _ZN4Unit12addLockFlagsEt
@@ -589,7 +589,7 @@
 .public _ZN9CUtilGame20getUnitFieldPosByIdxEii
 .public _ZN10CUtilLogic14setLogicActiveEh
 .public _ZN11CPlayLoader12unloadScriptEii
-.public _ZN9CUtilGame20getActiveEventRecordEv
+.public _ZN9CUtilGame17getMostRecentGoalEv
 .public _ZN11CLogicThink18isLossRetryEnabledEv
 .public _ZN11C3DGameChar14areModelsReadyEv
 .public g3DGameChar
@@ -1833,7 +1833,7 @@ gGameCommandHandlers:
 	.word 0
 	.word 0
 	.word 0
-	.word _ZN18CSceneScriptThread27scriptStartShootBattleEventEP12SScriptEventPl
+	.word _ZN18CSceneScriptThread16scriptRecordGoalEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptSetBinderSchoolOpenEP12SScriptEventPl
 	.word 0

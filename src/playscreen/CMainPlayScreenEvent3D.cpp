@@ -26,7 +26,7 @@ void CMainPlayScreenEvent3D::startWirelessSync(void)
 void CMainPlayScreenEvent3D::applyReceivedSyncData(void)
 {
     SWirelessMatchPacket *packet = GetWirelessRecvPacket(0, 0);
-    gGameData.matchFlags = packet->payload.matchFlags;
+    gGameData.matchClockFrames = packet->payload.matchClockFrames;
     gGameData.matchTime = packet->payload.matchTime;
     gGameData.matchPhase = packet->payload.getMatchPhase();
     packet->payload.applySyncUnits();
@@ -34,25 +34,25 @@ void CMainPlayScreenEvent3D::applyReceivedSyncData(void)
     if (packet->payload.getSyncType() != 13) {
         return;
     }
-    if (packet->payload.eventCount < 0) {
+    if (packet->payload.goalRecordHead < 0) {
         return;
     }
-    if (packet->payload.eventFlags == 0) {
+    if (packet->payload.goalTimeFrames == 0) {
         return;
     }
 
-    MatchEventSyncRecord *event = gUtilGame->getActiveEventRecord();
-    if (event == NULL) {
+    GoalRecord *goal = gUtilGame->getMostRecentGoal();
+    if (goal == NULL) {
         return;
     }
-    if (event->eventType != packet->payload.eventType) {
+    if (goal->teamIdx != packet->payload.scoringTeamIdx) {
         return;
     }
-    int eventCount = gUtilGame->getEventRecordCount(event->eventType);
-    if (eventCount == packet->payload.eventCount &&
-        event->eventParam == packet->payload.eventParam) {
-        if (event->eventFlags != packet->payload.eventFlags) {
-            event->eventFlags = packet->payload.eventFlags;
+    int goalRecordHead = gUtilGame->getGoalRecordHead(goal->teamIdx);
+    if (goalRecordHead == packet->payload.goalRecordHead &&
+        goal->scorerIdx == packet->payload.scorerIdx) {
+        if (goal->goalTimeFrames != packet->payload.goalTimeFrames) {
+            goal->goalTimeFrames = packet->payload.goalTimeFrames;
             gUtilGame->markEventSynced(TRUE);
         }
     }
@@ -71,21 +71,21 @@ void CMainPlayScreenEvent3D::buildSendSyncData(void)
 {
     SWirelessMatchPayload *payload = &gWirelessSendPacket.payload;
     payload->initHeader(13);
-    payload->matchFlags = gGameData.matchFlags;
+    payload->matchClockFrames = gGameData.matchClockFrames;
     payload->matchTime = gGameData.matchTime;
     payload->setMatchPhase(gGameData.matchPhase);
     payload->writeSyncUnits();
 
-    MatchEventSyncRecord *rec = gUtilGame->getActiveEventRecord();
+    GoalRecord *rec = gUtilGame->getMostRecentGoal();
     if (rec == NULL) {
-        payload->eventCount = -1;
-        payload->eventFlags = 0;
+        payload->goalRecordHead = -1;
+        payload->goalTimeFrames = 0;
         return;
     }
-    payload->eventCount = gUtilGame->getEventRecordCount(rec->eventType);
-    payload->eventFlags = rec->eventFlags;
-    payload->eventParam = rec->eventParam;
-    payload->eventType = rec->eventType;
+    payload->goalRecordHead = gUtilGame->getGoalRecordHead(rec->teamIdx);
+    payload->goalTimeFrames = rec->goalTimeFrames;
+    payload->scorerIdx = rec->scorerIdx;
+    payload->scoringTeamIdx = rec->teamIdx;
 }
 
 #pragma push

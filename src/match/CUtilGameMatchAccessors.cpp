@@ -44,7 +44,6 @@ void _ZN9CUtilGame14calcApproxDistEll(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame15stepEventReplayEv(void);
-void _ZN9CUtilGame16getEventRecordAtEii(void);
 void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16isCutsceneActiveEv(void);
@@ -54,12 +53,12 @@ void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17getMatchCalcParamEi(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame18onGoalScoreUpdatedEi(void);
-void _ZN9CUtilGame18setEventRecordHeadEii(void);
+void _ZN9CUtilGame17setGoalRecordHeadEii(void);
 void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19onFeverGaugeChangedEii(void);
-void _ZN9CUtilGame20getLatestEventRecordEi(void);
+void _ZN9CUtilGame17getLatestTeamGoalEi(void);
 void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _ZN9CUtilGame21getCurrentShootRecordEv(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
@@ -73,9 +72,9 @@ void _ZN9CUtilGame24isTeamFeverTimerPositiveEi(void);
 void _ZN9CUtilGame27triggerGoalCelebrationEventEP4Uniti(void);
 }
 
-int CUtilGame::getEventRecordCount(u8 teamIdx)
+int CUtilGame::getGoalRecordHead(u8 teamIdx)
 {
-    return this->eventRecordHead[teamIdx];
+    return this->goalRecordHead[teamIdx];
 }
 
 int CUtilGame::getGoalHistoryHead(int teamIdx)
@@ -83,15 +82,15 @@ int CUtilGame::getGoalHistoryHead(int teamIdx)
     return this->goalHistoryHead[teamIdx];
 }
 
-#ifdef NONMATCHING
 int CUtilGame::getGoalHistoryCount(int teamIdx)
 {
     int head = this->goalHistoryHead[teamIdx];
     if (head < 0) {
         return 0;
     }
-    int idx = this->eventRecordTail[teamIdx];
-    int count = (head + 32 - idx + 1) % 32;
+    int idx = this->goalRecordTail[teamIdx];
+    head += 32;
+    int count = (head - idx + 1) % 32;
     if (count == 0) {
         count = 32;
     }
@@ -100,111 +99,65 @@ int CUtilGame::getGoalHistoryCount(int teamIdx)
         if (idx >= 32) {
             idx = 0;
         }
-        MatchEventSyncRecord *rec = (MatchEventSyncRecord *)this->getEventRecordAt(teamIdx, idx);
-        idx++;
-        if (rec != NULL && rec->eventType != 13 && rec->eventType != 12) {
+        GoalRecord *rec = this->getGoalRecordAt(teamIdx, idx++);
+        if (rec != NULL && rec->phase != 13 && rec->phase != 12) {
             result++;
         }
     }
     return result;
 }
-#else
-asm int CUtilGame::getGoalHistoryCount(int teamIdx)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    mov r10, r0
-    mov r9, r1
-    add r1, r10, r9, lsl #2
-    ldr r0, [r1, #0x1dc]
-    cmp r0, #0
-    movlt r0, #0
-    ldmltfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    ldr r8, [r1, #0x1cc]
-    add r0, r0, #0x20
-    sub r0, r0, r8
-    add r0, r0, #1
-    mov r1, r0, lsr #0x1f
-    rsb r0, r1, r0, lsl #27
-    adds r5, r1, r0, ror #27
-    moveq r5, #0x20
-    mov r6, #0
-    mov r7, r6
-    cmp r5, #0
-    ble gghc_L1
-    mov r4, r6
-gghc_L0:
-    cmp r8, #0x20
-    movge r8, r4
-    mov r0, r10
-    mov r1, r9
-    mov r2, r8
-    bl _ZN9CUtilGame16getEventRecordAtEii
-    cmp r0, #0
-    ldrneb r0, [r0, #8]
-    add r7, r7, #1
-    add r8, r8, #1
-    cmpne r0, #0xd
-    cmpne r0, #0xc
-    addne r6, r6, #1
-    cmp r7, r5
-    blt gghc_L0
-gghc_L1:
-    mov r0, r6
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-}
-#endif
 
-BOOL CUtilGame::setEventRecordHead(int teamIdx, int headIdx)
+BOOL CUtilGame::setGoalRecordHead(int teamIdx, int headIdx)
 {
     if ((u32)headIdx >= 64) {
         return FALSE;
     }
-    this->eventRecordHead[teamIdx] = headIdx;
-    if (headIdx == 0 && this->eventRecordTail[teamIdx] == -1) {
-        this->eventRecordTail[teamIdx] = 0;
-    } else if (headIdx == this->eventRecordTail[teamIdx]) {
-        this->eventRecordTail[teamIdx] = (headIdx + 1) % 32;
+    this->goalRecordHead[teamIdx] = headIdx;
+    if (headIdx == 0 && this->goalRecordTail[teamIdx] == -1) {
+        this->goalRecordTail[teamIdx] = 0;
+    } else if (headIdx == this->goalRecordTail[teamIdx]) {
+        this->goalRecordTail[teamIdx] = (headIdx + 1) % 32;
     }
     return TRUE;
 }
 
-void *CUtilGame::allocNextEventRecord(int teamIdx)
+GoalRecord *CUtilGame::allocNextGoalRecord(int teamIdx)
 {
-    this->setEventRecordHead(teamIdx, (this->eventRecordHead[teamIdx] + 1) % 32);
-    return this->getEventRecordAt(teamIdx, this->eventRecordHead[teamIdx]);
+    this->setGoalRecordHead(teamIdx, (this->goalRecordHead[teamIdx] + 1) % 32);
+    return this->getGoalRecordAt(teamIdx, this->goalRecordHead[teamIdx]);
 }
 
-MatchEventSyncRecord *CUtilGame::getActiveEventRecord(void)
+GoalRecord *CUtilGame::getMostRecentGoal(void)
 {
-    MatchEventSyncRecord *a = (MatchEventSyncRecord *)this->getLatestEventRecord(0);
-    MatchEventSyncRecord *b = (MatchEventSyncRecord *)this->getLatestEventRecord(1);
-    if (a == NULL && b == NULL) {
+    GoalRecord *team0Goal = this->getLatestTeamGoal(0);
+    GoalRecord *team1Goal = this->getLatestTeamGoal(1);
+    if (team0Goal == NULL && team1Goal == NULL) {
         return NULL;
     }
-    if (a != NULL && b == NULL) {
-        return a;
+    if (team0Goal != NULL && team1Goal == NULL) {
+        return team0Goal;
     }
-    if (a == NULL && b != NULL) {
-        return b;
+    if (team0Goal == NULL && team1Goal != NULL) {
+        return team1Goal;
     }
-    if (a->eventPhase > b->eventPhase) {
-        return a;
+    if (team0Goal->phase > team1Goal->phase) {
+        return team0Goal;
     }
-    if (a->eventPhase < b->eventPhase) {
-        return b;
+    if (team0Goal->phase < team1Goal->phase) {
+        return team1Goal;
     }
-    if (a->eventFlags > b->eventFlags) {
-        return a;
+    if (team0Goal->goalTimeFrames > team1Goal->goalTimeFrames) {
+        return team0Goal;
     }
-    return b;
+    return team1Goal;
 }
 
-void *CUtilGame::getLatestEventRecord(int teamIdx)
+GoalRecord *CUtilGame::getLatestTeamGoal(int teamIdx)
 {
-    return getEventRecordAt(teamIdx, this->eventRecordHead[teamIdx]);
+    return getGoalRecordAt(teamIdx, this->goalRecordHead[teamIdx]);
 }
 
-void *CUtilGame::getEventRecordAt(int teamIdx, int idx)
+GoalRecord *CUtilGame::getGoalRecordAt(int teamIdx, int idx)
 {
     if ((u32)idx >= 0x20) {
         return NULL;
@@ -212,7 +165,7 @@ void *CUtilGame::getEventRecordAt(int teamIdx, int idx)
     if (teamIdx == 1) {
         idx += 0x20;
     }
-    return (u8 *)this->matchEventBuf + (idx << 4);
+    return &this->goalRecords[idx];
 }
 
 u8 CUtilGame::getTeamScore(int teamIdx)
@@ -232,8 +185,8 @@ void CUtilGame::updatePkTurnState(void)
     MI_CpuCopy8(&this->pkState, &this->prevPkState, sizeof(SPkState));
     this->teamPkScores[0] = (u8)this->pkState.score[0];
     this->teamPkScores[1] = (u8)this->pkState.score[1];
-    this->goalHistoryHead[0] = this->eventRecordHead[0];
-    this->goalHistoryHead[1] = this->eventRecordHead[1];
+    this->goalHistoryHead[0] = this->goalRecordHead[0];
+    this->goalHistoryHead[1] = this->goalRecordHead[1];
 }
 
 void CUtilGame::markEventSynced(BOOL dirty)

@@ -36,7 +36,7 @@ public:
         return matchTime >= halfTimeLimits[period - 1];
     }
 
-    u32 matchFlags;
+    u32 matchClockFrames;
     u32 matchTime;
     u32 halfTimeLimits[4];
     u8 sessionScriptValue;

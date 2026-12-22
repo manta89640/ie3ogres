@@ -188,12 +188,15 @@ struct AntiShootRecord {
     u8 keeperDuel;
 };
 
-struct MatchEventSyncRecord {
-    u32 eventFlags;
-    s16 eventParam;
-    u8 eventType;
-    u8 eventReserved;
-    u8 eventPhase;
+struct GoalRecord {
+    u32 goalTimeFrames;
+    s16 scorerIdx;
+    u8 teamIdx;
+    u8 pitchSide;
+    u8 phase;
+    u8 score[2];
+    u8 syncPending;
+    u8 syncData[4];
 };
 
 struct SPkState {
@@ -321,10 +324,10 @@ public:
     void copyUnitPresenceToReplay(void *dst, Unit *unit);
     void recordReplayFrame(int playState, BOOL forceRecord);
     void snapshotEventPacket(u8 *dst, u8 playState);
-    BOOL setEventRecordHead(int teamIdx, int headIdx);
-    void *allocNextEventRecord(int teamIdx);
-    void *getLatestEventRecord(int teamIdx);
-    void *getEventRecordAt(int teamIdx, int idx);
+    BOOL setGoalRecordHead(int teamIdx, int headIdx);
+    GoalRecord *allocNextGoalRecord(int teamIdx);
+    GoalRecord *getLatestTeamGoal(int teamIdx);
+    GoalRecord *getGoalRecordAt(int teamIdx, int idx);
     u8 getTeamPkScore(int teamIdx);
     void clearShootMissAndRestoreState(void);
     void setShootMissReasonAndPause(int reason, int subState);
@@ -445,7 +448,7 @@ public:
     int adjustUnitTpPercent(int unitNo, int percent, int useMaximum);
     int adjustUnitStaminaPercent(int unitNo, int percent, int useMaximum);
     void startScriptedPk(int side, BOOL resume);
-    void startScriptedShootBattle(int unitNo, int mode, int value);
+    void recordScriptedGoal(int unitNo, int period, int minutes);
     void countShootBattleResult(int teamIdx);
     fx32 getTeamShootLineNearY(int teamIdx);
     fx32 getTeamShootLineFarY(int teamIdx);
@@ -564,8 +567,8 @@ public:
     void setEventCameraMode(BOOL enabled);
     void setEventUiMode(BOOL enabled);
     BOOL isEventPlaying(void);
-    int getEventRecordCount(u8 eventType);
-    MatchEventSyncRecord *getActiveEventRecord(void);
+    int getGoalRecordHead(u8 teamIdx);
+    GoalRecord *getMostRecentGoal(void);
     void markEventSynced(BOOL synced);
     void initMatchState(void);
     void initFieldEntities(void);
@@ -884,9 +887,9 @@ private:
     int shootMissReason;
     int shootMissSubState;
     u8 midDataB3b1[0x04];
-    void *matchEventBuf;
-    int eventRecordTail[2];
-    int eventRecordHead[2];
+    GoalRecord *goalRecords;
+    int goalRecordTail[2];
+    int goalRecordHead[2];
     int goalHistoryHead[2];
     int matchTimerParam;
     int replayFrameCount;

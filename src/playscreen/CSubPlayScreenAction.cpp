@@ -1193,7 +1193,7 @@ void CSubPlayScreenAction::updateTeamFooter(int gaugeX, int historyX, int teamId
 #pragma opt_common_subs off
 void CSubPlayScreenAction::updateHud(void)
 {
-    int sec = gGameData.matchFlags / 30;
+    int sec = gGameData.matchClockFrames / 30;
     if (this->cachedValues[0] != sec) {
         this->cachedValues[0] = sec;
         if (sec > 5999) {
