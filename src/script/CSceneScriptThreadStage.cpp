@@ -20,7 +20,6 @@
 
 #ifndef NONMATCHING
 extern "C" {
-void _Z10IsUserTeami(void);
 void _Z16DirectionToAngleh(void);
 void _ZN10C3DGameMap14findNodeByNameEPKc(void);
 void _ZN10C3DSprFile11tryFinalizeEi(void);
@@ -31,19 +30,12 @@ void _ZN11CLogicThink11getItemDataEi(void);
 void _ZN12C3DPlaneCtrl14getSheetHeaderEi(void);
 void _ZN12C3DPlaneCtrl15getSheetTexDataEi(void);
 void _ZN12C3DPlaneCtrl16getSheetPlttDataEi(void);
-void _ZN13STacticsState10getTeamIdxEv(void);
-void _ZN15CSceneDirection12getBallFlagsEi(void);
 void _ZN15CSceneDirection13loadMapObjectEiPKciiii(void);
-void _ZN15CSceneDirection13setEffectModeEiiiibb(void);
-void _ZN15CSceneDirection14loadBallMotionEiii(void);
 void _ZN15CSceneDirection14rotateStageMapEillli(void);
 void _ZN15CSceneDirection14startMapObjectEi(void);
 void _ZN15CSceneDirection15getMapObjectKeyEi(void);
-void _ZN15CSceneDirection15loadMagicCameraEi(void);
 void _ZN15CSceneDirection17getMapObjectFlagsEi(void);
 void _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii(void);
-void _ZN15CSceneDirection19isMagicCameraLoadedEv(void);
-void _ZN15CSceneDirection20finishBallMotionLoadEii(void);
 void _ZN15CSceneDirection25finishMapObjectMotionLoadEii(void);
 void _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc(void);
 void _ZN16C3DGameMapObject14getObjectModelEi(void);
@@ -53,8 +45,6 @@ void _ZN6CModel9getResTexEv(void);
 void _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm(void);
 void _ZN7CFileIO11tryFinalizeEPv(void);
 void _ZN7CFileIO12readDeferredEPKcPPvP10CAllocatorlmih(void);
-void _ZN9CUtilGame17isMatchHudVisibleEv(void);
-void _ZN9CUtilGame21getActiveTacticsStateEv(void);
 }
 extern char ScriptMapObjectModelPrefix[];
 extern char ScriptItemIconPkhPath[];
@@ -158,24 +148,28 @@ BOOL CSceneScriptThread::scriptSetBallPos(SScriptEvent *event, s32 *result)
     return event->complete != 0;
 }
 
-#ifdef NONMATCHING
 BOOL CSceneScriptThread::scriptLoadBallMotion(SScriptEvent *event, s32 *result)
 {
     UScriptVariable argv[32];
     MI_CpuFill8(argv, 0, sizeof(argv));
     switch (event->state) {
-    case 0:
+    case 0: {
         event->next = this->evaluateArguments(event, argv);
         if (this->skip && !this->runWhileSkipping) {
             break;
         }
-        int slot = argv[0].i;
-        event->variable[1].i = slot;
-        int model = argv[1].i;
-        event->variable[2].i = model;
-        this->direction->loadBallMotion(slot, this->resolveActCode(argv[2].i), model);
+        int ballSlot = argv[0].i;
+        event->variable[1].i = ballSlot;
+        int modelId = argv[1].i;
+        event->variable[2].i = modelId;
+        if (argv[2].i != 0) {
+            this->direction->loadBallMotion(ballSlot, argv[2].i, modelId);
+        } else {
+            this->direction->loadBallMotion(ballSlot, this->actCode, modelId);
+        }
         event->state++;
         break;
+    }
     case 1:
         if (this->direction->getBallFlags(event->variable[1].i) & 0x10) {
             break;
@@ -190,81 +184,6 @@ BOOL CSceneScriptThread::scriptLoadBallMotion(SScriptEvent *event, s32 *result)
     }
     return event->complete != 0;
 }
-#else
-asm BOOL CSceneScriptThread::scriptLoadBallMotion(SScriptEvent *event, s32 *result)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r6, sp, #0
-    mov r7, r0
-    mov r5, r1
-    mov r4, r2
-    mov r0, r6
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    ldrsb r0, [r5, #0xb]
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_02105170
-    cmp r0, #1
-    beq L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_021051D0
-    b L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_02105208
-L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_02105170:
-    mov r0, r7
-    mov r1, r5
-    mov r2, r6
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r5, #4]
-    ldr r0, [r7, #0x150]
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_0210519C
-    ldr r0, [r7, #0x15c]
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_02105208
-L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_0210519C:
-    ldr r1, [sp]
-    str r1, [r5, #0x10]
-    ldr r3, [sp, #4]
-    str r3, [r5, #0x14]
-    ldr r2, [sp, #8]
-    ldr r0, [r7]
-    cmp r2, #0
-    beq L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_021051C0
-    b L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_021051C4
-L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_021051C0:
-    ldr r2, [r7, #0x13c]
-L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_021051C4:
-    bl _ZN15CSceneDirection14loadBallMotionEiii
-    ldrsb r0, [r5, #0xb]
-    b L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_02105200
-L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_021051D0:
-    ldr r0, [r7]
-    ldr r1, [r5, #0x10]
-    bl _ZN15CSceneDirection12getBallFlagsEi
-    tst r0, #0x10
-    bne L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_02105208
-    ldr r0, [r7]
-    ldr r1, [r5, #0x10]
-    ldr r2, [r5, #0x14]
-    bl _ZN15CSceneDirection20finishBallMotionLoadEii
-    ldrsb r0, [r5, #0xb]
-    mov r1, #1
-    strb r1, [r5, #0xa]
-L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_02105200:
-    add r0, r0, #1
-    strb r0, [r5, #0xb]
-L__ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl_02105208:
-    cmp r4, #0
-    ldrnesb r0, [r5, #0xa]
-    strne r0, [r4]
-    ldrsb r0, [r5, #0xa]
-    cmp r0, #0
-    movne r0, #1
-    moveq r0, #0
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
 
 BOOL CSceneScriptThread::scriptPlayBallClip(SScriptEvent *event, s32 *result)
 {
@@ -523,7 +442,6 @@ BOOL CSceneScriptThread::scriptWaitEffectClip(SScriptEvent *event, s32 *result)
     return event->complete != 0;
 }
 
-#ifdef NONMATCHING
 BOOL CSceneScriptThread::scriptSetEffectMode(SScriptEvent *event, s32 *result)
 {
     UScriptVariable argv[32];
@@ -531,15 +449,12 @@ BOOL CSceneScriptThread::scriptSetEffectMode(SScriptEvent *event, s32 *result)
     switch (event->state) {
     case 0: {
         event->next = this->evaluateArguments(event, argv);
-        BOOL ownRotation = FALSE;
-        if (argv[4].i == 1) {
-            ownRotation = TRUE;
-        }
-        BOOL flip = FALSE;
+        bool ownRotation = argv[4].i == 1 ? TRUE : FALSE;
+        bool flip = FALSE;
         if (gUtilGame != NULL && gUtilGame->isMatchHudVisible()) {
             STacticsState *tactics = gUtilGame->getActiveTacticsState();
-            if (tactics != NULL && !IsUserTeam(tactics->getTeamIdx()) && argv[5].i == 1) {
-                flip = TRUE;
+            if (tactics != NULL && !IsUserTeam(tactics->getTeamIdx())) {
+                flip = argv[5].i == 1 ? TRUE : FALSE;
             }
         }
         this->direction->setEffectMode(argv[0].i, argv[1].i, argv[2].i, argv[3].i, ownRotation, flip);
@@ -555,89 +470,6 @@ BOOL CSceneScriptThread::scriptSetEffectMode(SScriptEvent *event, s32 *result)
     }
     return event->complete != 0;
 }
-#else
-asm BOOL CSceneScriptThread::scriptSetEffectMode(SScriptEvent *event, s32 *result)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, lr}
-    sub sp, sp, #0x8c
-    add r6, sp, #0xc
-    mov r9, r0
-    mov r7, r2
-    mov r5, #0
-    mov r8, r1
-    mov r0, r6
-    mov r1, r5
-    mov r2, #0x80
-    mov r4, #1
-    bl MI_CpuFill8
-    ldrsb r0, [r8, #0xb]
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105AD4
-    cmp r0, #1
-    beq L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105B80
-    b L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105B90
-L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105AD4:
-    mov r0, r9
-    mov r1, r8
-    mov r2, r6
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r8, #4]
-    ldr r0, [sp, #0x1c]
-    ldr r10, =gUtilGame
-    cmp r0, #1
-    moveq r5, r4
-    cmp r5, #0
-    movne r5, #1
-    ldr r0, [r10]
-    moveq r5, #0
-    mov r6, #0
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105B58
-    bl _ZN9CUtilGame17isMatchHudVisibleEv
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105B58
-    ldr r0, [r10]
-    bl _ZN9CUtilGame21getActiveTacticsStateEv
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105B58
-    bl _ZN13STacticsState10getTeamIdxEv
-    bl _Z10IsUserTeami
-    cmp r0, #0
-    bne L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105B58
-    ldr r0, [sp, #0x20]
-    cmp r0, #1
-    moveq r6, #1
-    cmp r6, #0
-    movne r6, #1
-    moveq r6, #0
-L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105B58:
-    ldr r0, [sp, #0x18]
-    stmia sp, {r0, r5, r6}
-    ldr r0, [r9]
-    ldr r1, [sp, #0xc]
-    ldr r2, [sp, #0x10]
-    ldr r3, [sp, #0x14]
-    bl _ZN15CSceneDirection13setEffectModeEiiiibb
-    ldrsb r0, [r8, #0xb]
-    add r0, r0, #1
-    strb r0, [r8, #0xb]
-L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105B80:
-    ldrsb r0, [r8, #0xb]
-    strb r4, [r8, #0xa]
-    add r0, r0, #1
-    strb r0, [r8, #0xb]
-L__ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl_02105B90:
-    cmp r7, #0
-    ldrnesb r0, [r8, #0xa]
-    strne r0, [r7]
-    ldrsb r0, [r8, #0xa]
-    cmp r0, #0
-    movne r0, #1
-    moveq r0, #0
-    add sp, sp, #0x8c
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
-}
-#endif
 
 BOOL CSceneScriptThread::scriptLoadSprite3D(SScriptEvent *event, s32 *result)
 {
@@ -1806,7 +1638,6 @@ BOOL CSceneScriptThread::scriptRestoreCamera(SScriptEvent *event, s32 *result)
     return event->complete != 0;
 }
 
-#ifdef NONMATCHING
 BOOL CSceneScriptThread::scriptLoadMagicCamera(SScriptEvent *event, s32 *result)
 {
     UScriptVariable argv[32];
@@ -1817,7 +1648,11 @@ BOOL CSceneScriptThread::scriptLoadMagicCamera(SScriptEvent *event, s32 *result)
         if (this->skip) {
             break;
         }
-        this->direction->loadMagicCamera(this->resolveActCode(argv[0].i) * 100);
+        if (argv[0].i != 0) {
+            this->direction->loadMagicCamera(argv[0].i * 100);
+        } else {
+            this->direction->loadMagicCamera(this->actCode * 100);
+        }
         event->state++;
         break;
     case 1:
@@ -1832,70 +1667,6 @@ BOOL CSceneScriptThread::scriptLoadMagicCamera(SScriptEvent *event, s32 *result)
     }
     return event->complete != 0;
 }
-#else
-asm BOOL CSceneScriptThread::scriptLoadMagicCamera(SScriptEvent *event, s32 *result)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    sub sp, sp, #0x80
-    add r7, sp, #0
-    mov r6, r0
-    mov r5, r1
-    mov r4, r2
-    mov r0, r7
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    ldrsb r0, [r5, #0xb]
-    cmp r0, #0
-    beq L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_0210769C
-    cmp r0, #1
-    beq L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076F0
-    b L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_02107710
-L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_0210769C:
-    mov r0, r6
-    mov r1, r5
-    mov r2, r7
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r5, #4]
-    ldr r0, [r6, #0x150]
-    cmp r0, #0
-    bne L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_02107710
-    ldr r2, [sp]
-    mov r0, #0x64
-    cmp r2, #0
-    beq L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076D0
-    b L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076D4
-L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076D0:
-    ldr r2, [r6, #0x13c]
-L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076D4:
-    mul r1, r2, r0
-    ldr r0, [r6]
-    bl _ZN15CSceneDirection15loadMagicCameraEi
-    ldrsb r0, [r5, #0xb]
-    add r0, r0, #1
-    strb r0, [r5, #0xb]
-    b L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_02107710
-L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_021076F0:
-    ldr r0, [r6]
-    bl _ZN15CSceneDirection19isMagicCameraLoadedEv
-    cmp r0, #0
-    ldrnesb r0, [r5, #0xb]
-    movne r1, #1
-    strneb r1, [r5, #0xa]
-    addne r0, r0, #1
-    strneb r0, [r5, #0xb]
-L__ZN18CSceneScriptThread21scriptLoadMagicCameraEP12SScriptEventPl_02107710:
-    cmp r4, #0
-    ldrnesb r0, [r5, #0xa]
-    strne r0, [r4]
-    ldrsb r0, [r5, #0xa]
-    cmp r0, #0
-    movne r0, #1
-    moveq r0, #0
-    add sp, sp, #0x80
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
 
 BOOL CSceneScriptThread::scriptPlayMagicCameraClip(SScriptEvent *event, s32 *result)
 {

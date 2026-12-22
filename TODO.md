@@ -82,9 +82,8 @@ there are many ways to contribute to this project:
 
 - `src/match/CUtilGameScriptEvents.cpp` (`overlay132`): 79 of 79 match script event condition/command handlers under `NONMATCHING`. Completes 100% of `overlay132_tail.s` `.text`.
 
-- `src/script/CSceneScriptThreadStage.cpp` (overlay 16), six assembly fallbacks tested with `-DNONMATCHING`.
-  `scriptLoadBallMotion` and `scriptLoadMagicCamera` fold the act-code branch to a conditional load with either an inline if or switch (8 bytes short).
-  `scriptSetEffectMode` is four bytes short with the state switch. `scriptLoadMapObject` saves an extra register and runs four bytes long.
+- `src/script/CSceneScriptThreadStage.cpp` (overlay 16), three assembly fallbacks tested with `-DNONMATCHING`.
+  `scriptLoadMapObject` saves an extra register and runs four bytes long.
   `scriptLoadItemMapObject` has the right length but different stack offsets and saved registers with local path buffers.
   `scriptSetStageDir` matches the length with FX_IDX_TO_DEG but schedules the multiply before the stack stores.
 
@@ -102,7 +101,6 @@ there are many ways to contribute to this project:
   `layout` runs 40 bytes long with the shared frame and button positioning code.
 - `CSceneScriptThread` flow ops `scriptBlockEnd`, `scriptGuard`, `scriptElse`, `scriptWhile`, `scriptFor`, `scriptSwitch`, `scriptBreak`, `scriptContinue`, `scriptTimeline`, `scriptAtFrame`, plus `scriptCallExternal`, `scriptPlayMovie` (`src/script/CSceneScriptThreadCommands.cpp`): register allocation / loop shape (guard rotates r4/r5/r6, the loops come out one instruction short); `scriptDebugPrint` matches in C but its string literal must stay in the overlay16 data asm.
 - `CSceneScriptThread::scriptShowMessage` in CSceneScriptMessageText.cpp has the correct 440-byte size. Changing declaration order and decimal parsing loops still assigns the bank cursor to a different register and changes 36 instructions.
-- `CSceneScriptThread::scriptLoadPlayerMotion` in CSceneScriptThreadActors.cpp folds the optional act code into a conditional load, 272 bytes instead of 280. The inline resolver and disabling conditional assignments both produced the shorter form.
 - `CSceneScriptWorldCommands.cpp` retains two assembly fallbacks. For `scriptEventExists`, indexing the location table with common subexpressions disabled still changes register allocation and loop setup. For `scriptUnlockMovie`, the inline 64-bit flag update matches in size but changing the success variable and store order still leaves a different register allocation.
 - `CSceneScriptThread::scriptStageGoal` in CSceneScriptMatchDisplay.cpp compiles to 892 bytes against 868. Using a VecFx32 initialized from the penalty spot leaves an extra stack word. The original passes two coordinates and schedules the four team and wireless branches differently.
 - `CMainAdventureScreenTaisenRoute::restoreNodeSelection` matches 16 of 17 instructions. The chained assignment stores the truncated value for the second byte. Separate assignments and changes to propagation, common subexpressions and optimization level increased register differences.

@@ -835,3 +835,10 @@ for the best distance and both player pointers.
 In `applyShootStunToUnits`, keep the teammate test and the goalkeeper test
 in separate branches. With loop rotation disabled, MWCC merges the two
 calls that clear the timer while retaining the original branch order.
+
+### Optional script act codes
+
+For player and ball motion and the magic camera, call the loader once in
+each branch. MWCC merges the calls but retains the jump over the default
+act code load. An inline resolver or ternary produces a conditional load
+and shortens each function by eight bytes.

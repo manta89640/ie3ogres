@@ -436,14 +436,6 @@ public:
     BOOL scriptGetRestPointValue(SScriptEvent *event, s32 *result);
     u16 readU16(u16 **cursor);
 
-    int resolveActCode(int code)
-    {
-        if (code != 0) {
-            return code;
-        }
-        return this->actCode;
-    }
-
     BOOL scriptReleaseBall(SScriptEvent *event, s32 *result);
     BOOL scriptSetBallShadow(SScriptEvent *event, s32 *result);
     BOOL scriptSetBallShadowOffset(SScriptEvent *event, s32 *result);

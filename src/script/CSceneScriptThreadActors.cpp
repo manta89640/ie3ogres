@@ -164,27 +164,30 @@ BOOL CSceneScriptThread::scriptRotatePlayer(SScriptEvent *event, s32 *result)
     return event->complete != 0;
 }
 
-#ifdef NONMATCHING
 BOOL CSceneScriptThread::scriptLoadPlayerMotion(SScriptEvent *event, s32 *result)
 {
     UScriptVariable argv[32];
     MI_CpuFill8(argv, 0, sizeof(argv));
     switch (event->state) {
-    case 0:
+    case 0: {
         event->next = this->evaluateArguments(event, argv);
         if (this->skip && !this->runWhileSkipping) {
             break;
         }
-        int unit = argv[0].i;
-        event->variable[0].i = unit;
-        int sub = argv[1].i;
-        event->variable[1].i = sub;
-        int model = argv[2].i;
-        event->variable[2].i = model;
-        this->direction->loadPlayerMotion(event->variable[0].i, event->variable[1].i,
-                                          this->resolveActCode(argv[3].i), model);
+        int unitId = argv[0].i;
+        event->variable[0].i = unitId;
+        int subId = argv[1].i;
+        event->variable[1].i = subId;
+        int modelId = argv[2].i;
+        event->variable[2].i = modelId;
+        if (argv[3].i != 0) {
+            this->direction->loadPlayerMotion(event->variable[0].i, event->variable[1].i, argv[3].i, modelId);
+        } else {
+            this->direction->loadPlayerMotion(event->variable[0].i, event->variable[1].i, this->actCode, modelId);
+        }
         event->state++;
         break;
+    }
     case 1:
         if (this->direction->getPlayerFlags(event->variable[0].i, event->variable[1].i) & 0x10) {
             break;
@@ -199,92 +202,6 @@ BOOL CSceneScriptThread::scriptLoadPlayerMotion(SScriptEvent *event, s32 *result
     }
     return event->complete != 0;
 }
-#else
-extern "C" void _ZN15CSceneDirection14getPlayerFlagsEii(void);
-extern "C" void _ZN15CSceneDirection16loadPlayerMotionEiiii(void);
-extern "C" void _ZN15CSceneDirection22finishPlayerMotionLoadEiii(void);
-extern "C" void _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable(void);
-asm BOOL CSceneScriptThread::scriptLoadPlayerMotion(SScriptEvent *event, s32 *result)
-{
-    stmfd sp!, {r4, r5, r6, r7, lr}
-    sub sp, sp, #0x84
-    add r7, sp, #4
-    mov r6, r0
-    mov r5, r1
-    mov r4, r2
-    mov r0, r7
-    mov r1, #0
-    mov r2, #0x80
-    bl MI_CpuFill8
-    ldrsb r0, [r5, #0xb]
-    cmp r0, #0
-    beq beginLoad
-    cmp r0, #1
-    beq pollMotion
-    b returnStatus
-beginLoad:
-    mov r0, r6
-    mov r1, r5
-    mov r2, r7
-    bl _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
-    str r0, [r5, #4]
-    ldr r0, [r6, #0x150]
-    cmp r0, #0
-    beq selectMotion
-    ldr r0, [r6, #0x15c]
-    cmp r0, #0
-    beq returnStatus
-selectMotion:
-    ldr r0, [sp, #4]
-    str r0, [r5, #0xc]
-    ldr r0, [sp, #8]
-    str r0, [r5, #0x10]
-    ldr r0, [sp, #0xc]
-    str r0, [r5, #0x14]
-    ldr r3, [sp, #0x10]
-    str r0, [sp]
-    cmp r3, #0
-    ldr r0, [r6]
-    ldr r1, [r5, #0xc]
-    ldr r2, [r5, #0x10]
-    beq defaultAct
-    b requestMotion
-defaultAct:
-    ldr r3, [r6, #0x13c]
-requestMotion:
-    bl _ZN15CSceneDirection16loadPlayerMotionEiiii
-    ldrsb r0, [r5, #0xb]
-    b advanceState
-pollMotion:
-    ldr r0, [r6]
-    ldr r1, [r5, #0xc]
-    ldr r2, [r5, #0x10]
-    bl _ZN15CSceneDirection14getPlayerFlagsEii
-    tst r0, #0x10
-    bne returnStatus
-    ldr r0, [r6]
-    ldr r1, [r5, #0xc]
-    ldr r2, [r5, #0x10]
-    ldr r3, [r5, #0x14]
-    bl _ZN15CSceneDirection22finishPlayerMotionLoadEiii
-    ldrsb r0, [r5, #0xb]
-    mov r1, #1
-    strb r1, [r5, #0xa]
-advanceState:
-    add r0, r0, #1
-    strb r0, [r5, #0xb]
-returnStatus:
-    cmp r4, #0
-    ldrnesb r0, [r5, #0xa]
-    strne r0, [r4]
-    ldrsb r0, [r5, #0xa]
-    cmp r0, #0
-    movne r0, #1
-    moveq r0, #0
-    add sp, sp, #0x84
-    ldmfd sp!, {r4, r5, r6, r7, pc}
-}
-#endif
 
 BOOL CSceneScriptThread::scriptPlayPlayerClip(SScriptEvent *event, s32 *result)
 {
