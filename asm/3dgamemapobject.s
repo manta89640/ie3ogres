@@ -1756,8 +1756,8 @@ FUN_0205f9c0: ; 0x0205F9C0
 	ldmfd sp!, {r3, r4, pc}
 	arm_func_end FUN_0205f9c0
 
-	arm_func_start FUN_0205fa18
-FUN_0205fa18: ; 0x0205FA18
+	arm_func_start _ZN16C3DGameMapObject14getObjectModelEi
+_ZN16C3DGameMapObject14getObjectModelEi: ; 0x0205FA18
 	stmfd sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, #0
@@ -1770,7 +1770,7 @@ FUN_0205fa18: ; 0x0205FA18
 	mov r0, r4
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
-	arm_func_end FUN_0205fa18
+	arm_func_end _ZN16C3DGameMapObject14getObjectModelEi
 
 	arm_func_start FUN_0205fa48
 FUN_0205fa48: ; 0x0205FA48

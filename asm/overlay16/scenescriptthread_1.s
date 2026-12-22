@@ -1,4 +1,4 @@
-.public FUN_ov16_021068e8
+.public _ZN18CSceneScriptThread23scriptLoadItemMapObjectEP12SScriptEventPl
 .public FUN_ov16_02108a14
 .public FUN_ov16_0210be48
 .public FUN_ov16_0210becc
@@ -172,58 +172,58 @@
 .public FUN_0203620c
 .public FUN_02036248
 .public FUN_02036590
-.public FUN_02036920
+.public _ZN15CSceneDirection12getBallFlagsEi
 .public FUN_0203664c
-.public FUN_02036604
-.public FUN_020366a0
-.public FUN_020366d8
-.public FUN_02036714
-.public FUN_0203681c
-.public FUN_02036890
-.public FUN_020368c8
-.public FUN_02037154
-.public FUN_02036b3c
-.public FUN_02036bd0
-.public FUN_02036b8c
+.public _ZN15CSceneDirection11releaseBallEi
+.public _ZN15CSceneDirection13setBallShadowEii
+.public _ZN15CSceneDirection19setBallShadowOffsetEiii
+.public _ZN15CSceneDirection10setBallPosEillli
+.public _ZN15CSceneDirection14loadBallMotionEiii
+.public _ZN15CSceneDirection20finishBallMotionLoadEii
+.public _ZN15CSceneDirection12playBallClipEiPKci
+.public _ZN15CSceneDirection14getEffectFlagsEi
+.public _ZN15CSceneDirection10loadEffectEii
+.public _ZN15CSceneDirection11startEffectEi
+.public _ZN15CSceneDirection13releaseEffectEi
 .public _ZN9CUtilGame17isMatchHudVisibleEv
 .public _ZN9CUtilGame21getActiveTacticsStateEv
 .public _ZN13STacticsState10getTeamIdxEv
 .public _Z10IsUserTeami
-.public _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
+.public _ZN13STacticsState18getActiveTacticsIdEv
 .public _ZN11CLogicThink17getTacticsCmdInfoEm
-.public FUN_02036c14
-.public FUN_02036d18
-.public FUN_02036f50
-.public FUN_02036f98
-.public FUN_02037008
-.public FUN_02037728
-.public FUN_02037440
-.public FUN_020375ec
-.public FUN_02037514
-.public FUN_02037744
-.public FUN_02037818
+.public _ZN15CSceneDirection12setEffectPosEillli
+.public _ZN15CSceneDirection12setEffectRotEillli
+.public _ZN15CSceneDirection14setEffectScaleEillli
+.public _ZN15CSceneDirection14playEffectClipEiPKci
+.public _ZN15CSceneDirection13setEffectModeEiiiibb
+.public _ZN15CSceneDirection16getSprite3DFlagsEi
+.public _ZN15CSceneDirection12loadSprite3DEiPKci
+.public _ZN15CSceneDirection13startSprite3DEi
+.public _ZN15CSceneDirection15releaseSprite3DEi
+.public _ZN15CSceneDirection14setSprite3DPosEillli
+.public _ZN15CSceneDirection12moveSprite3DEillii
 .public _fflt
 .public _fadd
 .public _fsub
 .public _ffix
-.public FUN_0203793c
-.public FUN_0205e1e8
+.public _ZN15CSceneDirection14rotateSprite3DEitii
+.public _ZN10C3DGameMap14findNodeByNameEPKc
 .public STD_CompareString
-.public FUN_02037c98
-.public FUN_02037dd8
-.public FUN_020385c0
-.public FUN_02037fb0
+.public _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
+.public _ZN15CSceneDirection13loadMapObjectEiPKciiii
+.public _ZN15CSceneDirection17getMapObjectFlagsEi
+.public _ZN15CSceneDirection14startMapObjectEi
 .public g3DGameMap
-.public FUN_02037ef0
-.public FUN_020388c0
-.public FUN_02037fe8
-.public FUN_02038020
-.public FUN_02038058
-.public FUN_020381a0
-.public FUN_020383c4
-.public FUN_02038430
-.public FUN_0203851c
-.public FUN_02038554
+.public _ZN15CSceneDirection16releaseMapObjectEi
+.public _ZN15CSceneDirection17setMapObjectLayerEii
+.public _ZN15CSceneDirection18setMapObjectShadowEii
+.public _ZN15CSceneDirection24setMapObjectShadowOffsetEiii
+.public _ZN15CSceneDirection15setMapObjectPosEillli
+.public _ZN15CSceneDirection15setMapObjectRotEillli
+.public _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc
+.public _ZN15CSceneDirection19loadMapObjectMotionEiPKcii
+.public _ZN15CSceneDirection25finishMapObjectMotionLoadEii
+.public _ZN15CSceneDirection17playMapObjectClipEiPKci
 .public _ZN7CFileIO12readDeferredEPKcPPvP10CAllocatorlmih
 .public _ZN7CFileIO11tryFinalizeEPv
 .public _ZN11CLogicThink11getItemDataEt
@@ -231,13 +231,13 @@
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN10C3DSprFile11tryFinalizeEi
-.public FUN_020385dc
-.public FUN_0205fa18
+.public _ZN15CSceneDirection15getMapObjectKeyEi
+.public _ZN16C3DGameMapObject14getObjectModelEi
 .public _ZN6CModel9getResTexEv
 .public NNS_G3dGetResDataByName
-.public _ZN12C3DPlaneCtrl18FUN_ov16__02111414Ei
-.public _ZN12C3DPlaneCtrl18FUN_ov16__021113ccEi
-.public _ZN12C3DPlaneCtrl18FUN_ov16__021113f0Ei
+.public _ZN12C3DPlaneCtrl14getSheetHeaderEi
+.public _ZN12C3DPlaneCtrl15getSheetTexDataEi
+.public _ZN12C3DPlaneCtrl16getSheetPlttDataEi
 .public MI_CpuCopy8
 .public DC_FlushRange
 .public _ZN10C3DSprFile7releaseEi
@@ -1909,7 +1909,7 @@ _020FF15C:
 	add r2, sp, #0x10
 	mov r0, lr
 	mov r1, r12
-	bl FUN_ov16_021068e8
+	bl _ZN18CSceneScriptThread23scriptLoadItemMapObjectEP12SScriptEventPl
 	cmp r4, #0
 	ldrne r1, [sp, #0x10]
 	add sp, sp, #0x9c
@@ -8372,7 +8372,7 @@ _02104DD8:
 _02104DE8:
 	ldr r0, [r7]
 	ldr r1, [r5, #0x10]
-	bl FUN_02036920
+	bl _ZN15CSceneDirection12getBallFlagsEi
 	tst r0, #0x10
 	bne _02104E30
 	ldr r0, [r7]
@@ -8382,7 +8382,7 @@ _02104DE8:
 _02104E0C:
 	ldr r0, [r7]
 	ldr r1, [r5, #0x10]
-	bl FUN_02036920
+	bl _ZN15CSceneDirection12getBallFlagsEi
 	tst r0, #2
 	ldrnesb r0, [r5, #0xb]
 	movne r1, #1

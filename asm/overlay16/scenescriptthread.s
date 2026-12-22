@@ -59,36 +59,36 @@
 .public FUN_ov16_02104b64
 .public FUN_ov16_02104c64
 .public FUN_ov16_02104d50
-.public FUN_ov16_02104e54
-.public FUN_ov16_02104efc
-.public FUN_ov16_02104fa8
-.public FUN_ov16_02105058
-.public FUN_ov16_02105130
-.public FUN_ov16_0210522c
-.public FUN_ov16_02105310
-.public FUN_ov16_021053ec
-.public FUN_ov16_02105514
-.public FUN_ov16_021055bc
-.public FUN_ov16_02105710
-.public FUN_ov16_021057e4
-.public FUN_ov16_021058cc
-.public FUN_ov16_021059b0
-.public FUN_ov16_02105a8c
-.public FUN_ov16_02105bb8
-.public FUN_ov16_02105cac
-.public FUN_ov16_02105d54
-.public FUN_ov16_02105e18
-.public FUN_ov16_02105f10
-.public FUN_ov16_0210604c
-.public FUN_ov16_021061c4
-.public FUN_ov16_02106264
-.public FUN_ov16_02106310
-.public FUN_ov16_021063bc
-.public FUN_ov16_0210646c
-.public FUN_ov16_02106540
-.public FUN_ov16_02106614
-.public FUN_ov16_02106728
-.public FUN_ov16_0210680c
+.public _ZN18CSceneScriptThread17scriptReleaseBallEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptSetBallShadowEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptSetBallShadowOffsetEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptSetBallPosEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptPlayBallClipEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptWaitBallClipEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptLoadEffectEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptReleaseEffectEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptSetEffectPosEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptSetEffectRotEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptSetEffectScaleEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptPlayEffectClipEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptWaitEffectClipEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptReleaseSprite3DEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptSetSprite3DPosEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptMoveSprite3DEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptRotateSprite3DEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptReleaseMapObjectEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptSetMapObjectLayerEP12SScriptEventPl
+.public _ZN18CSceneScriptThread24scriptSetMapObjectShadowEP12SScriptEventPl
+.public _ZN18CSceneScriptThread30scriptSetMapObjectShadowOffsetEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptSetMapObjectPosEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptSetMapObjectRotEP12SScriptEventPl
+.public _ZN18CSceneScriptThread25scriptLoadMapObjectMotionEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptPlayMapObjectClipEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptWaitMapObjectClipEP12SScriptEventPl
 .public FUN_ov16_02106cd0
 .public FUN_ov16_02106d8c
 .public FUN_ov16_02106e74
@@ -278,58 +278,58 @@
 .public FUN_0203620c
 .public FUN_02036248
 .public FUN_02036590
-.public FUN_02036920
+.public _ZN15CSceneDirection12getBallFlagsEi
 .public FUN_0203664c
-.public FUN_02036604
-.public FUN_020366a0
-.public FUN_020366d8
-.public FUN_02036714
-.public FUN_0203681c
-.public FUN_02036890
-.public FUN_020368c8
-.public FUN_02037154
-.public FUN_02036b3c
-.public FUN_02036bd0
-.public FUN_02036b8c
+.public _ZN15CSceneDirection11releaseBallEi
+.public _ZN15CSceneDirection13setBallShadowEii
+.public _ZN15CSceneDirection19setBallShadowOffsetEiii
+.public _ZN15CSceneDirection10setBallPosEillli
+.public _ZN15CSceneDirection14loadBallMotionEiii
+.public _ZN15CSceneDirection20finishBallMotionLoadEii
+.public _ZN15CSceneDirection12playBallClipEiPKci
+.public _ZN15CSceneDirection14getEffectFlagsEi
+.public _ZN15CSceneDirection10loadEffectEii
+.public _ZN15CSceneDirection11startEffectEi
+.public _ZN15CSceneDirection13releaseEffectEi
 .public _ZN9CUtilGame17isMatchHudVisibleEv
 .public _ZN9CUtilGame21getActiveTacticsStateEv
 .public _ZN13STacticsState10getTeamIdxEv
 .public _Z10IsUserTeami
-.public _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
+.public _ZN13STacticsState18getActiveTacticsIdEv
 .public _ZN11CLogicThink17getTacticsCmdInfoEm
-.public FUN_02036c14
-.public FUN_02036d18
-.public FUN_02036f50
-.public FUN_02036f98
-.public FUN_02037008
-.public FUN_02037728
-.public FUN_02037440
-.public FUN_020375ec
-.public FUN_02037514
-.public FUN_02037744
-.public FUN_02037818
+.public _ZN15CSceneDirection12setEffectPosEillli
+.public _ZN15CSceneDirection12setEffectRotEillli
+.public _ZN15CSceneDirection14setEffectScaleEillli
+.public _ZN15CSceneDirection14playEffectClipEiPKci
+.public _ZN15CSceneDirection13setEffectModeEiiiibb
+.public _ZN15CSceneDirection16getSprite3DFlagsEi
+.public _ZN15CSceneDirection12loadSprite3DEiPKci
+.public _ZN15CSceneDirection13startSprite3DEi
+.public _ZN15CSceneDirection15releaseSprite3DEi
+.public _ZN15CSceneDirection14setSprite3DPosEillli
+.public _ZN15CSceneDirection12moveSprite3DEillii
 .public _fflt
 .public _fadd
 .public _fsub
 .public _ffix
-.public FUN_0203793c
-.public FUN_0205e1e8
+.public _ZN15CSceneDirection14rotateSprite3DEitii
+.public _ZN10C3DGameMap14findNodeByNameEPKc
 .public STD_CompareString
-.public FUN_02037c98
-.public FUN_02037dd8
-.public FUN_020385c0
-.public FUN_02037fb0
+.public _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
+.public _ZN15CSceneDirection13loadMapObjectEiPKciiii
+.public _ZN15CSceneDirection17getMapObjectFlagsEi
+.public _ZN15CSceneDirection14startMapObjectEi
 .public g3DGameMap
-.public FUN_02037ef0
-.public FUN_020388c0
-.public FUN_02037fe8
-.public FUN_02038020
-.public FUN_02038058
-.public FUN_020381a0
-.public FUN_020383c4
-.public FUN_02038430
-.public FUN_0203851c
-.public FUN_02038554
+.public _ZN15CSceneDirection16releaseMapObjectEi
+.public _ZN15CSceneDirection17setMapObjectLayerEii
+.public _ZN15CSceneDirection18setMapObjectShadowEii
+.public _ZN15CSceneDirection24setMapObjectShadowOffsetEiii
+.public _ZN15CSceneDirection15setMapObjectPosEillli
+.public _ZN15CSceneDirection15setMapObjectRotEillli
+.public _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc
+.public _ZN15CSceneDirection19loadMapObjectMotionEiPKcii
+.public _ZN15CSceneDirection25finishMapObjectMotionLoadEii
+.public _ZN15CSceneDirection17playMapObjectClipEiPKci
 .public _ZN7CFileIO12readDeferredEPKcPPvP10CAllocatorlmih
 .public _ZN7CFileIO11tryFinalizeEPv
 .public _ZN11CLogicThink11getItemDataEt
@@ -337,13 +337,13 @@
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN10C3DSprFile11tryFinalizeEi
-.public FUN_020385dc
-.public FUN_0205fa18
+.public _ZN15CSceneDirection15getMapObjectKeyEi
+.public _ZN16C3DGameMapObject14getObjectModelEi
 .public _ZN6CModel9getResTexEv
 .public NNS_G3dGetResDataByName
-.public _ZN12C3DPlaneCtrl18FUN_ov16__02111414Ei
-.public _ZN12C3DPlaneCtrl18FUN_ov16__021113ccEi
-.public _ZN12C3DPlaneCtrl18FUN_ov16__021113f0Ei
+.public _ZN12C3DPlaneCtrl14getSheetHeaderEi
+.public _ZN12C3DPlaneCtrl15getSheetTexDataEi
+.public _ZN12C3DPlaneCtrl16getSheetPlttDataEi
 .public MI_CpuCopy8
 .public DC_FlushRange
 .public _ZN10C3DSprFile7releaseEi
@@ -5071,13 +5071,13 @@ FUN_ov16_0210d6cc: ; 0x0210D6CC
 	.global ov16_0211798C
 ov16_0211798C: ; shift-jis string
 	.byte 0x82, 0x4F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.global ov16_02117994
-ov16_02117994:
+	.global ItemIconPlttResName
+ItemIconPlttResName:
 	.asciz "ico_i00_pl"
 	.balign 4, 0
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.global ov16_021179A8
-ov16_021179A8:
+	.global ItemIconTexResName
+ItemIconTexResName:
 	.asciz "mo0099"
 	.balign 4, 0
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -5292,61 +5292,61 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov16_02104d50
 	.word 0
-	.word FUN_ov16_02104e54
+	.word _ZN18CSceneScriptThread17scriptReleaseBallEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02105058
+	.word _ZN18CSceneScriptThread16scriptSetBallPosEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02105058
+	.word _ZN18CSceneScriptThread16scriptSetBallPosEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02105130
+	.word _ZN18CSceneScriptThread20scriptLoadBallMotionEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210522c
-	.word 0
-	.word 0
-	.word 0
-	.word FUN_ov16_02105310
-	.word 0
-	.word FUN_ov16_021053ec
-	.word 0
-	.word FUN_ov16_02105514
-	.word 0
-	.word FUN_ov16_021055bc
-	.word 0
-	.word FUN_ov16_021055bc
-	.word 0
-	.word FUN_ov16_02105710
-	.word 0
-	.word FUN_ov16_02105710
-	.word 0
-	.word FUN_ov16_021057e4
-	.word 0
-	.word FUN_ov16_021058cc
+	.word _ZN18CSceneScriptThread18scriptPlayBallClipEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov16_021059b0
+	.word _ZN18CSceneScriptThread18scriptWaitBallClipEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02105a8c
+	.word _ZN18CSceneScriptThread16scriptLoadEffectEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210604c
+	.word _ZN18CSceneScriptThread19scriptReleaseEffectEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021061c4
+	.word _ZN18CSceneScriptThread18scriptSetEffectPosEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210646c
+	.word _ZN18CSceneScriptThread18scriptSetEffectPosEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210646c
+	.word _ZN18CSceneScriptThread18scriptSetEffectRotEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02106540
+	.word _ZN18CSceneScriptThread18scriptSetEffectRotEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02106540
+	.word _ZN18CSceneScriptThread20scriptSetEffectScaleEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02106614
-	.word 0
-	.word FUN_ov16_02106728
+	.word _ZN18CSceneScriptThread20scriptPlayEffectClipEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov16_0210680c
+	.word _ZN18CSceneScriptThread20scriptWaitEffectClipEP12SScriptEventPl
+	.word 0
+	.word _ZN18CSceneScriptThread19scriptSetEffectModeEP12SScriptEventPl
+	.word 0
+	.word _ZN18CSceneScriptThread19scriptLoadMapObjectEP12SScriptEventPl
+	.word 0
+	.word _ZN18CSceneScriptThread22scriptReleaseMapObjectEP12SScriptEventPl
+	.word 0
+	.word _ZN18CSceneScriptThread21scriptSetMapObjectPosEP12SScriptEventPl
+	.word 0
+	.word _ZN18CSceneScriptThread21scriptSetMapObjectPosEP12SScriptEventPl
+	.word 0
+	.word _ZN18CSceneScriptThread21scriptSetMapObjectRotEP12SScriptEventPl
+	.word 0
+	.word _ZN18CSceneScriptThread21scriptSetMapObjectRotEP12SScriptEventPl
+	.word 0
+	.word _ZN18CSceneScriptThread25scriptLoadMapObjectMotionEP12SScriptEventPl
+	.word 0
+	.word _ZN18CSceneScriptThread23scriptPlayMapObjectClipEP12SScriptEventPl
+	.word 0
+	.word 0
+	.word 0
+	.word _ZN18CSceneScriptThread23scriptWaitMapObjectClipEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_02106cd0
 	.word 0
@@ -5462,13 +5462,13 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov16_02101520
 	.word 0
-	.word FUN_ov16_02106310
+	.word _ZN18CSceneScriptThread24scriptSetMapObjectShadowEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021063bc
+	.word _ZN18CSceneScriptThread30scriptSetMapObjectShadowOffsetEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02104efc
+	.word _ZN18CSceneScriptThread19scriptSetBallShadowEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02104fa8
+	.word _ZN18CSceneScriptThread25scriptSetBallShadowOffsetEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_02104704
 	.word 0
@@ -5486,7 +5486,7 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov16_021041a0
 	.word 0
-	.word FUN_ov16_02106264
+	.word _ZN18CSceneScriptThread23scriptSetMapObjectLayerEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_021451fc
 	.word 0
@@ -5599,19 +5599,19 @@ ov16_02118A3C:
 	.word 0
 	.word _Z22ScriptCmdCameraTargetBP18CSceneScriptThreadP12SScriptEvent
 	.word 0
-	.word FUN_ov16_02105bb8
+	.word _ZN18CSceneScriptThread18scriptLoadSprite3DEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02105cac
+	.word _ZN18CSceneScriptThread21scriptReleaseSprite3DEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02105d54
+	.word _ZN18CSceneScriptThread20scriptSetSprite3DPosEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02105e18
+	.word _ZN18CSceneScriptThread18scriptMoveSprite3DEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02105e18
+	.word _ZN18CSceneScriptThread18scriptMoveSprite3DEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02105f10
+	.word _ZN18CSceneScriptThread20scriptRotateSprite3DEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02105f10
+	.word _ZN18CSceneScriptThread20scriptRotateSprite3DEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02147944
 	.word 0
@@ -6278,28 +6278,28 @@ ov16_02119C94:
 ov16_02119C9C:
 	.asciz "SR_%03d"
 	.balign 4, 0
-	.global ov16_02119CA4
-ov16_02119CA4:
+	.global ScriptMapObjectModelPrefix
+ScriptMapObjectModelPrefix:
 	.asciz "mo"
 	.balign 4, 0
-	.global ov16_02119CA8
-ov16_02119CA8:
+	.global ScriptItemIconPkhPath
+ScriptItemIconPkhPath:
 	.asciz "/data_iz/pic3d/io.pkh"
 	.balign 4, 0
-	.global ov16_02119CC0
-ov16_02119CC0:
+	.global ScriptItemIconNameFormat
+ScriptItemIconNameFormat:
 	.asciz "io%04d.pac_"
 	.balign 4, 0
-	.global ov16_02119CCC
-ov16_02119CCC:
+	.global ScriptItemIconPkbPath
+ScriptItemIconPkbPath:
 	.asciz "/data_iz/pic3d/io.pkb"
 	.balign 4, 0
-	.global ov16_02119CE4
-ov16_02119CE4:
+	.global ScriptItemMapObjectPrefix
+ScriptItemMapObjectPrefix:
 	.asciz "mo"
 	.balign 4, 0
-	.global ov16_02119CE8
-ov16_02119CE8:
+	.global ScriptItemMapObjectMotion
+ScriptItemMapObjectMotion:
 	.asciz "mo0099"
 	.balign 4, 0
 	.global ov16_02119CF0

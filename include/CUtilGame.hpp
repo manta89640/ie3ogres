@@ -76,6 +76,7 @@ struct STacticsState {
 
     int getTeamIdx(void);
     BOOL isPhaseActive(int phase);
+    int getActiveTacticsId(void);
     void setDurationA(int dur);
     void setDurationB(int dur);
 };

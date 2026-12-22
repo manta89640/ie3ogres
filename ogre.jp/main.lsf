@@ -366,6 +366,7 @@ Overlay overlay16
 	Object main.nef.p/asm_overlay16_CQuitMenuManager.s.o
 	Object main.nef.p/src_script_CSceneScriptThread.cpp.o
 	Object main.nef.p/asm_overlay16_scenescriptthread_1.s.o
+	Object main.nef.p/src_script_CSceneScriptThreadStage.cpp.o
 	Object main.nef.p/asm_overlay16_scenescriptthread_2.s.o
 	Object main.nef.p/asm_overlay16_scenescriptthread.s.o
 	Object main.nef.p/asm_overlay16_CSprAnimeCtrl.s.o

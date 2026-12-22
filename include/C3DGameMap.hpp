@@ -41,6 +41,7 @@ public:
     void update(u32 delta);
     VecFx32 FUN_0205e084(int param1);
     VecFx32 FUN_0205e0f4(int param1);
+    int findNodeByName(const char *name);
 
     C3DGameMap_10 *unk10;
     ModelMap *modelMap;

@@ -31319,7 +31319,7 @@ FUN_ov1_020d7b14: ; 0x020D7B14
 	mov r4, r0
 	ldr r0, [r5]
 	bl _ZN9CUtilGame21getActiveTacticsStateEv
-	bl _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
+	bl _ZN13STacticsState18getActiveTacticsIdEv
 	mov r1, r0
 	ldr r0, _020D7C20 ; =gLogicThink
 	bl _ZN11CLogicThink17getTacticsCmdInfoEm
@@ -44873,13 +44873,13 @@ FUN_ov1_020e36a8: ; 0x020E36A8
 	ldr r1, [sp, #0x20]
 	ldr r0, [r0]
 	ldr r1, [r1, #0x70]
-	bl _ZN12C3DPlaneCtrl18FUN_ov16__021113ccEi
+	bl _ZN12C3DPlaneCtrl15getSheetTexDataEi
 	mov r4, r0
 	ldr r0, _020E393C ; =g3DPlaneCtrl
 	ldr r1, [sp, #0x20]
 	ldr r0, [r0]
 	ldr r1, [r1, #0x70]
-	bl _ZN12C3DPlaneCtrl18FUN_ov16__021113f0Ei
+	bl _ZN12C3DPlaneCtrl16getSheetPlttDataEi
 	str r0, [sp, #0x2c]
 	ldr r0, _020E393C ; =g3DPlaneCtrl
 	mov r1, r10

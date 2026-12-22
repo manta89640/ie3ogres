@@ -162,7 +162,7 @@ void CSceneScriptThread::start(CSceneDirection *direction, SScriptInstruction *f
     this->skip = FALSE;
     this->unk154 = 0;
     this->skipLocked = FALSE;
-    this->unk15C = FALSE;
+    this->runWhileSkipping = FALSE;
     this->running = TRUE;
     this->returnValue = 0;
     

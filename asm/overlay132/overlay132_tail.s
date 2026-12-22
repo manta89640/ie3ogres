@@ -259,7 +259,7 @@
 	.public _ZN9CUtilGame18setTeamTacticsSlotEia
 	.public _ZN9CUtilGame19canTeamStartTacticsEii
 	.public _ZN9CUtilGame19finishActiveTacticsEv
-	.public _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
+	.public _ZN13STacticsState18getActiveTacticsIdEv
 	.public _ZN9CUtilGame19hasTeamTpForTacticsEii
 	.public _ZN9CUtilGame19setBallTrailVisibleEi
 	.public _ZN9CUtilGame20isTeamTacticsFlagSetEii

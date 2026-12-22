@@ -1808,8 +1808,8 @@ _0205E1E0:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_0205e164
 
-	arm_func_start FUN_0205e1e8
-FUN_0205e1e8: ; 0x0205E1E8
+	arm_func_start _ZN10C3DGameMap14findNodeByNameEPKc
+_ZN10C3DGameMap14findNodeByNameEPKc: ; 0x0205E1E8
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r1
 	mov r1, #1
@@ -1840,7 +1840,7 @@ _0205E23C:
 _0205E24C:
 	mvn r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_0205e1e8
+	arm_func_end _ZN10C3DGameMap14findNodeByNameEPKc
 
 	arm_func_start FUN_0205e254
 FUN_0205e254: ; 0x0205E254

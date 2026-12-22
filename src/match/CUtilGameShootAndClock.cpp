@@ -151,7 +151,7 @@ void _ZN9CUtilGame19setMatchClockFrozenEh(void);
 void _ZN9CUtilGame18setShootChainBonusEs(void);
 void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
 void _ZN9CUtilGame19getMatchActionTimerEv(void);
-void _ZN9CUtilGame19getTacticsStatBonusEP4Uniti(void);
+void _ZN13STacticsState18getActiveTacticsIdEv(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
@@ -525,7 +525,7 @@ asm void CUtilGame::resetSetPieceAutoKick(void)
     bl _ZN11CLogicThink11getTeamInfoEi
     mov r4, r0
     mov r0, r5
-    bl _ZN9CUtilGame19getTacticsStatBonusEP4Uniti
+    bl _ZN13STacticsState18getActiveTacticsIdEv
     mov r5, r0
     mov r0, r6
     mov r1, r5
