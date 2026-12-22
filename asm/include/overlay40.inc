@@ -27,7 +27,7 @@
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN14CSprButtonCtrl12getFocusedIdEv
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public gSprAnimCtrl
 .public gSprButtonCtrl
 .public _ZN14CSprButtonCtrl6isBusyEv

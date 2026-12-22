@@ -84,6 +84,7 @@ public:
     void setPriorityLimit(int priority);
     int handleTouch(TPData *tp, BOOL mode);
     int getFocusedId();
+    void getTouchPosition(s16 *position);
     u16 handleKeys(u16 pressed);
     BOOL isBusy(void);
 

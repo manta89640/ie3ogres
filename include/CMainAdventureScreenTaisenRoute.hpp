@@ -69,6 +69,9 @@ private:
     void setCursorMode(int mode);
 
     void updateDetailsPanel();
+    void handleButtonFocus(int id);
+    void handleButtonPress(int id);
+    void handleMapTouch(int id);
     void rebuildMenu(int mode);
     void updateMenuColors();
     BOOL updatePageTextures();
@@ -151,8 +154,8 @@ private:
     u8 directionHeld;
     u8 directionChanged;
     u8 repeatReady;
-    int lastDirection;
-    int focusedButton;
+    int lastTouchEvent;
+    int pressedNode;
     int focusedNode;
     u8 cursorFrame;
     int lastMarker;

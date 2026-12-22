@@ -18,7 +18,7 @@
 .public _ZN5Movie9GetStatusEv
 .public gDeltaTime
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
-.public FUN_ov0_020cd104
+.public _ZN17C2DAdventureLogic22setSkipRouteExitResultEi
 .public _ZN17C2DAdventureLogic14setRouteCursorEi
 .public FUN_020460f0
 .public FUN_02045938

@@ -708,7 +708,7 @@ FUN_ov65_0211a880: ; 0x0211A880
 	add r1, sp, #4
 	mov r8, r2
 	str r7, [sp, #8]
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	mov r6, #1
 	str r6, [sp]
 	ldrsh r1, [sp, #4]

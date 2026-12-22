@@ -63,7 +63,7 @@
 .public _ZN18CBgMenuRadioButton12deactivateGxEi
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN14CSprButtonCtrl12getFocusedIdEv
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public FUN_ov16_0210ecb8
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
 .public FUN_ov1_020db97c

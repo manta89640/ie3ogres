@@ -1177,8 +1177,8 @@ _ZN14CSprButtonCtrl12getFocusedIdEv: ; 0x0210F484
 	bx lr
 	arm_func_end _ZN14CSprButtonCtrl12getFocusedIdEv
 
-	arm_func_start FUN_ov16_0210f48c
-FUN_ov16_0210f48c: ; 0x0210F48C
+	arm_func_start _ZN14CSprButtonCtrl16getTouchPositionEPs
+_ZN14CSprButtonCtrl16getTouchPositionEPs: ; 0x0210F48C
 	cmp r1, #0
 	addne r0, r0, #0xf00
 	ldrnesh r2, [r0, #0x28]
@@ -1186,7 +1186,7 @@ FUN_ov16_0210f48c: ; 0x0210F48C
 	ldrnesh r0, [r0, #0x2a]
 	strneh r0, [r1, #2]
 	bx lr
-	arm_func_end FUN_ov16_0210f48c
+	arm_func_end _ZN14CSprButtonCtrl16getTouchPositionEPs
 
 	arm_func_start FUN_ov16_0210f4a8
 FUN_ov16_0210f4a8: ; 0x0210F4A8

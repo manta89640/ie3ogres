@@ -108,7 +108,7 @@
 .public unk_02099EA4
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN14CSprButtonCtrl12getFocusedIdEv
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN10CUtilLogic21getHeadhuntCandidatesEP15SScoutCandidate
 .public FUN_ov131_0213bf70

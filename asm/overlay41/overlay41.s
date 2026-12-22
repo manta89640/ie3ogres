@@ -1630,7 +1630,7 @@ FUN_ov41_0211b518: ; 0x0211B518
 	add r1, sp, #4
 	str r5, [sp, #8]
 	mov r6, r2
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	str r5, [sp]
 	ldrsh r1, [sp, #4]
 	ldrsh r2, [sp, #6]
@@ -7249,7 +7249,7 @@ FUN_ov41_02120380: ; 0x02120380
 	mov r4, r0
 	ldr r0, [r1]
 	add r1, sp, #0
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	ldrsh r1, [sp, #2]
 	add r0, r4, #0x1000
 	str r1, [r0, #0x90]
@@ -7271,7 +7271,7 @@ FUN_ov41_021203b4: ; 0x021203B4
 	mov r8, #0xf0
 	mov r5, #0x40
 	mov r10, #0x60
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	ldrsh r0, [sp, #4]
 	cmp r0, #0xf0
 	addlt sp, sp, #8

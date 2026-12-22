@@ -1331,7 +1331,7 @@ FUN_ov58_0211b0c4: ; 0x0211B0C4
 	beq _0211B1A4
 	ldr r0, [r5]
 	add r1, sp, #4
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	str r6, [sp]
 	ldrsh r1, [sp, #4]
 	ldrsh r2, [sp, #6]

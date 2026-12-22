@@ -181,7 +181,7 @@
 .public gRouteTeamState
 .public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public _ZN14CSprButtonCtrl10findButtonEt
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public _s32_div_f
 .public _ZN10C3DSprFile15loadFromArchiveEiiPKciiPv
 .public _ZN12C3DPlaneCtrl9setTexAllEih

@@ -5402,7 +5402,7 @@ _0211EA28:
 	ldr r0, _0211EAF8 ; =gSprButtonCtrl
 	add r1, sp, #0
 	ldr r0, [r0]
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	ldr r0, [r4, #0x9ac]
 	mvn r1, #0
 	cmp r0, r1

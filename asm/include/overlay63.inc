@@ -134,7 +134,7 @@
 .public _ZN10C3DSprFile8freeVramEi
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public FUN_ov16_0210e694
 .public _ZN14CSprButtonCtrl16setPriorityLimitEi
 .public _ZN12CSprAnimCtrl6isBusyEv

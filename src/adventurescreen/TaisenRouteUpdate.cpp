@@ -50,7 +50,7 @@ CMainAdventureScreenTaisenRoute::CMainAdventureScreenTaisenRoute(CScreenManager 
         pageResident[i] = FALSE;
     pageLoading = FALSE;
     loadedPage = -1;
-    focusedButton = -1;
+    pressedNode = -1;
     cursorFrame = 0;
     lastMarker = -1;
     scrollSoundPlaying = FALSE;

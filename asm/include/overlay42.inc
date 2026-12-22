@@ -42,7 +42,7 @@
 .public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 .public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public FUN_ov16_0210ecb8
 .public _ZN12CSprAnimCtrl6updateEm
 .public _ffltu

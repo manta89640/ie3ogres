@@ -639,7 +639,7 @@ _0211A6D4:
 _0211A6FC:
 	ldr r0, [r6]
 	add r1, sp, #4
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	ldr r0, [r6]
 	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	str r7, [sp]
