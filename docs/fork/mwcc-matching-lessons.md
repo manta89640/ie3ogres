@@ -637,3 +637,13 @@ The graphics API also illustrates why caller disassembly matters. An 8-bit
 graphic index and an int both compiled to identical code in C3DPlaneCtrl,
 but only the int reproduced the unmasked digit register and full-width
 button graphic loads in the results screen.
+
+### Keeping adjacent read-only tables together
+
+In `CSubAdventureScreenTaisenRoute::unpackPictures`, the first filename comes
+from the picture table 36 bytes after the route text layout. MWCC split the
+two constants into separate sections when the last in-file reference to the
+layout disappeared. `#pragma define_section route_constants ".rodata" ".rodata"`
+and `#pragma section route_constants begin` / `end` group the two constants,
+restoring the load at offset 0x24. Keep the writable filename strings outside
+that block so that they stay in `.data`.

@@ -206,6 +206,10 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - When a final boolean test emits the two conditional moves in reverse order, try
   `#pragma opt_rebuildconditionals off` around the function (see CMainPlayScreenEvent3D).
 
+- If a read-only table lookup must use a preceding constant as its base, put both in a named
+  `#pragma define_section` with `".rodata" ".rodata"` and bracket them with `#pragma section`
+  begin/end. Keep writable arrays outside. See `CSubAdventureScreenTaisenRoute::unpackPictures`.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

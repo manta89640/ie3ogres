@@ -141,3 +141,4 @@
 | 2026-12-22 | CUnitMan.cpp | Matched clearAllUnits with the full slot index passed to removeCompanion and getUnit. Verified 3/3 checksums. | decompile CUnitMan.cpp |
 | 2026-12-22 | CSceneScriptGameEvents.cpp | Matched scriptAssignVariable by setting the completion flag before reading the destination, with propagation disabled. Verified 3/3 checksums. | decompile CSceneScriptGameEvents.cpp |
 | 2026-12-22 | CUtilGameShootAndClock.cpp | Matched getFieldCoordinateAtPercent and countTeamUnitsAheadOfY. Reconstructed getFieldCoordinatePercent, whose division setup still differs. Verified 3/3 checksums. | decompile CUtilGameShootAndClock.cpp |
+| 2026-12-22 | CSubAdventureScreenTaisenRoute.cpp | Matched unpackPictures by grouping the route layout and picture table in one read-only section. Verified 3/3 checksums. | decompile CSubAdventureScreenTaisenRoute.cpp |
