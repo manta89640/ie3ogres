@@ -1008,7 +1008,7 @@ s8 CUtilGame::getBallZoneIdx(void)
 void CUtilGame::setPkPhase(int phase)
 {
     if (phase == 0) {
-        ((u8 *)&gLogicThink)[0x87F] = 0;
+        gLogicThink.pkResetPendingFlag = 0;
     }
     if (phase == 1 && isPenaltyShootoutPhase()) {
         phase = 8;
@@ -1084,68 +1084,35 @@ FieldPos *CUtilGame::getGoalkeeperFieldPos(int teamIdx)
     return (FieldPos *)getUnitFieldPosByIdx(gk->companionIdx, 0);
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_rebuildlogicals off
 BOOL CUtilGame::isAwayClearAllowed(void)
 {
-    if (this->getBallZoneIdx() != 0 || *((u8 *)&gLogicThink + 0x87F) != 0) {
+    if (this->getBallZoneIdx() != 0 || gLogicThink.pkResetPendingFlag != 0) {
         return TRUE;
     }
-    u8 flags = *((u8 *)&gLogicThink + 0x882);
+    u8 restrictions = gLogicThink.clearRestrictionFlags;
     Unit *holder = GetUnit(gBall.ownerUnitIdx);
     BOOL allowed = TRUE;
-    if (flags & 1) {
-        BOOL isGk = FALSE;
+    if (restrictions & 1) {
+        BOOL keeperHasBall = FALSE;
         if (holder != NULL && this->isEffectiveGoalkeeper(holder)) {
-            isGk = TRUE;
+            keeperHasBall = TRUE;
         }
-        if (!isGk) {
+        if (!keeperHasBall) {
             allowed = FALSE;
         }
     }
     return allowed;
 }
-#else
-asm BOOL CUtilGame::isAwayClearAllowed(void)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r6, r0
-    bl _ZN9CUtilGame14getBallZoneIdxEv
-    cmp r0, #0
-    ldreq r1, =gLogicThink
-    ldreqb r0, [r1, #0x87f]
-    cmpeq r0, #0
-    movne r0, #1
-    ldmnefd sp!, {r4, r5, r6, pc}
-    ldr r0, =gBall
-    ldrb r4, [r1, #0x882]
-    ldr r0, [r0, #0x48]
-    bl _Z7GetUniti
-    mov r1, r0
-    tst r4, #1
-    mov r4, #1
-    beq iaca_L1
-    cmp r1, #0
-    mov r5, #0
-    beq iaca_L0
-    mov r0, r6
-    bl _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit
-    cmp r0, #0
-    movne r5, r4
-iaca_L0:
-    cmp r5, #0
-    moveq r4, #0
-iaca_L1:
-    mov r0, r4
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-#endif
+#pragma pop
 
 BOOL CUtilGame::isUnitEligibleForClear(Unit *unit)
 {
-    if (this->getBallZoneIdx() != 0 || *((u8 *)&gLogicThink + 0x87F) != 0) {
+    if (this->getBallZoneIdx() != 0 || gLogicThink.pkResetPendingFlag != 0) {
         return TRUE;
     }
-    return (*((u8 *)&gLogicThink + 0x882) & 2) == 0;
+    return (gLogicThink.clearRestrictionFlags & 2) == 0;
 }
 
 #pragma optimization_level 2

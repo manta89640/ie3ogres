@@ -350,7 +350,8 @@ public:
     u8 pkResetPendingFlag;
     u8 logicStateHeadPad;
     u8 teamFreezeFlags;
-    u8 logicStateMidA[2];
+    u8 clearRestrictionFlags;
+    u8 suppressTrapResultFlag;
     u8 consumeTpFlag;
     u8 ignoreMinPlayersFlag;
     u8 logicStateMidB;

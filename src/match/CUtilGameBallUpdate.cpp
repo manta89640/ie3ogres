@@ -56,7 +56,7 @@ void CUtilGame::onUnitReceiveBall(Unit *unit)
     }
     if (trapResult == 9) {
         trapResult = evaluateBallTrapResult(unit, 0);
-        if (gLogicThink.logicStateMidA[1] != 0 && trapResult == 2) {
+        if (gLogicThink.suppressTrapResultFlag != 0 && trapResult == 2) {
             trapResult = 0;
         }
     }

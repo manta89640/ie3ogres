@@ -74,7 +74,7 @@ there are many ways to contribute to this project:
 
 - `CUtilGame::calcEncountSupportBonus`, `CUtilGame::calcUnitCommandBasePower`, `CUtilGame::applyShootChainEffect`, `CUtilGame::calcCommandPowerFinal`, `CUtilGame::calcUnitKickStat`, `CUtilGame::calcUnitMaxMoveSpeed`, `CUtilGame::calcUnitSprintSpeedBonus`, `CUtilGame::calcUnitTurnStepAngle`, `CUtilGame::startEventReplay`, `CUtilGame::updateFieldUnits`, `CUtilGame::recordReplayFrame` (`src/match/CUtilGamePowerAndEvents.cpp`, `overlay132`): 11 of 40 functions under `NONMATCHING` (29/40 matched 100% in pure C++).
 
-- `src/match/CUtilGameMatchAccessors.cpp` (`overlay132`): 11 of 80 functions under `NONMATCHING` (69/80 matched 100% in pure C++).
+- `src/match/CUtilGameMatchAccessors.cpp` (`overlay132`): 10 of 80 functions under `NONMATCHING` (70/80 matched 100% in pure C++).
 
 - `src/match/CUtilGameShootAndClock.cpp` (`overlay132`): 26 of 80 functions under `NONMATCHING` (54/80 matched 100% in pure C++).
   `getFieldCoordinatePercent` computes the same span and offset, but MWCC delays the subtraction for the divisor even with propagation disabled.
