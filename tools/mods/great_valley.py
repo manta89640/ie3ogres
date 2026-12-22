@@ -41,26 +41,26 @@ ROSTER_SLOTS = tuple(range(1, 17))
 MID_HIGH, HIGH, TOP = 410, 435, 455
 START_PERCENT = {MID_HIGH: 30, HIGH: 34, TOP: 38}
 STATS = ('shoot', 'dribble', 'defense', 'pass', 'speed', 'guts', 'luck')
-# Position, element, tier, GP, TP, Kick, Body, Guard, Control, Speed, Guts, Stamina at Lv99.
+# Position, element, tier, GP, (TP at Lv1, TP at Lv99), Kick, Body, Guard, Control, Speed, Guts, Stamina at Lv99.
 PROFILES = (
-    ('GK', '火', HIGH, 133, 147, 60, 53, 82, 56, 52, 76, 56),
-    ('DF', '林', MID_HIGH, 124, 128, 44, 60, 72, 58, 68, 58, 50),
-    ('DF', '山', HIGH, 135, 142, 65, 55, 81, 51, 50, 72, 61),
-    ('DF', '風', MID_HIGH, 126, 125, 43, 64, 70, 57, 71, 55, 50),
-    ('MF', '風', HIGH, 131, 145, 67, 75, 45, 68, 78, 51, 51),
-    ('MF', '林', MID_HIGH, 128, 127, 56, 70, 43, 64, 76, 52, 49),
-    ('MF', '山', HIGH, 135, 146, 62, 68, 67, 73, 56, 55, 54),
-    ('MF', '風', HIGH, 133, 143, 73, 72, 45, 70, 71, 56, 48),
-    ('FW', '林', HIGH, 134, 141, 77, 62, 60, 55, 65, 63, 53),
-    ('FW', '火', HIGH, 130, 150, 83, 60, 57, 60, 55, 68, 52),
-    ('FW', '山', HIGH, 132, 148, 81, 65, 43, 67, 61, 68, 50),
-    ('DF', '林', TOP, 145, 165, 70, 67, 85, 64, 56, 63, 50),
-    ('FW', '風', TOP, 144, 157, 82, 74, 57, 63, 78, 55, 46),
-    ('FW', '山', TOP, 140, 164, 87, 64, 44, 71, 67, 69, 53),
-    ('DF', '林', TOP, 148, 155, 62, 53, 84, 53, 76, 74, 53),
-    ('FW', '火', TOP, 141, 168, 91, 66, 40, 65, 63, 75, 55),
-    ('FW', '林', TOP, 150, 156, 87, 72, 42, 71, 74, 60, 49),
-    ('GK', '林', TOP, 148, 160, 48, 58, 90, 58, 55, 85, 61),
+    ('GK', '火', HIGH, 133, (79, 121), 60, 53, 82, 56, 52, 76, 56),
+    ('DF', '林', MID_HIGH, 124, (69, 105), 44, 60, 72, 58, 68, 58, 50),
+    ('DF', '山', HIGH, 135, (76, 116), 65, 55, 81, 51, 50, 72, 61),
+    ('DF', '風', MID_HIGH, 126, (68, 102), 43, 64, 70, 57, 71, 55, 50),
+    ('MF', '風', HIGH, 131, (78, 119), 67, 75, 45, 68, 78, 51, 51),
+    ('MF', '林', MID_HIGH, 128, (68, 104), 56, 70, 43, 64, 76, 52, 49),
+    ('MF', '山', HIGH, 135, (79, 120), 62, 68, 67, 73, 56, 55, 54),
+    ('MF', '風', HIGH, 133, (77, 117), 73, 72, 45, 70, 71, 56, 48),
+    ('FW', '林', HIGH, 134, (76, 116), 77, 62, 60, 55, 65, 63, 53),
+    ('FW', '火', HIGH, 130, (81, 123), 83, 60, 57, 60, 55, 68, 52),
+    ('FW', '山', HIGH, 132, (80, 121), 81, 65, 43, 67, 61, 68, 50),
+    ('DF', '林', TOP, 145, (89, 135), 70, 67, 85, 64, 56, 63, 50),
+    ('FW', '風', TOP, 144, (85, 129), 82, 74, 57, 63, 78, 55, 46),
+    ('FW', '山', TOP, 140, (88, 134), 87, 64, 44, 71, 67, 69, 53),
+    ('DF', '林', TOP, 148, (84, 127), 62, 53, 84, 53, 76, 74, 53),
+    ('FW', '火', TOP, 141, (91, 138), 91, 66, 40, 65, 63, 75, 55),
+    ('FW', '林', TOP, 150, (85, 128), 87, 72, 42, 71, 74, 60, 49),
+    ('GK', '林', TOP, 148, (86, 131), 48, 58, 90, 58, 55, 85, 61),
 )
 
 
@@ -236,8 +236,10 @@ def squad(game):
         player['position'] = ('GK', 'DF', 'MF', 'FW').index(position) + 1
         player['element'] = '風林火山'.index(element) + 1
         player['statTotalCap'] = tier + 20
-        for key, value in zip(('gp', 'tp', *STATS), (gp, tp, *stats), strict=True):
-            percent = {'gp': 50, 'tp': 60}.get(key, START_PERCENT[tier])
+        player['tpLv1'], player['tpLv99'] = tp
+        player['tpCurve'] = 1
+        for key, value in zip(('gp', *STATS), (gp, *stats), strict=True):
+            percent = 50 if key == 'gp' else START_PERCENT[tier]
             player[key+'Lv1'] = (value * percent + 50) // 100
             player[key+'Lv99'] = value
             player[key+'Curve'] = 1

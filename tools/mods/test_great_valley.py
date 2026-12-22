@@ -26,7 +26,9 @@ def check_players(game):
         total = 455 if n >= 12 else 410 if n in (2, 4, 6) else 435
         assert sum(player[s+'Lv99'] for s in STATS) == total
         assert player['statTotalCap'] == total + 20
-        for key, maximum in zip(('gp', 'tp', *STATS), profile[3:], strict=True):
+        gp, tp, *stats = profile[3:]
+        assert (player['tpLv1'], player['tpLv99']) == tp and player['tpCurve'] == 1, unit
+        for key, maximum in zip(('gp', 'tp', *STATS), (gp, tp[1], *stats), strict=True):
             assert 0 < player[key+'Lv1'] < player[key+'Lv99'] == maximum
             curve = curves[player[key+'Curve']]['curve']
             assert curve[0] == 0 and curve[98] == 100
