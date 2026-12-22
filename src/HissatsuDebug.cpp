@@ -380,10 +380,10 @@ static u16 stepValidStadium(u16 cur, int delta)
 {
     int val = (int)cur + delta;
     while (val < 3) {
-        val += 148;
+        val += 149;
     }
-    while (val > 150) {
-        val -= 148;
+    while (val > 151) {
+        val -= 149;
     }
     return (u16)val;
 }

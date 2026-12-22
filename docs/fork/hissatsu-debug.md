@@ -52,7 +52,7 @@ On the **Title Screen** or **Main Menu** (`GAME_MODE_TITLE`), press:
 - **`PRESET`**: Quick player & uniform presets (`RAIMON`, `IJ TRIO`, `BODY M/L/S`, `FUBUKI/KAZ`, `OGRE`, `ZEUS/APH`).
 - **`L1 CAST` / `L2 P1` / `L3 P2` / `DF/GK`**: Any valid `unitNo` (`1..4095`), showing body type `(M)`/`(L)`/`(S)`. `L1` is always the move caster (shooter, dribbler, blocker, or goalkeeper).
 - **`WEAR H` / `WEAR A`**: Home and away team uniform `wearNo`.
-- **`STADIUM`**: Any `fieldinf.dat` field ID (`3..150`), showing the loaded 3D stage model name (e.g. `mv03g01`).
+- **`STADIUM`**: Any `fieldinf.dat` field ID (`3..151`), showing the loaded 3D stage model name (e.g. `mv03g01`). Field 151 (`mv99g11`) is St Mary’s, also used in both England fixtures on the Shroud route.
 
 ## Agent / Automated Testing Workflow
 
