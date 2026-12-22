@@ -670,6 +670,43 @@ def load_passing_leg(joints, body_nodes, plant, backswing):
             joint["r"][f] = kit.blend_rotation(stance[name]["r"][f], joint["r"][backswing], swing)
 
 
+def land_passer(joints, body_nodes, contact):
+    rig = raion_mod.body_rig(body_nodes)
+    scale, hip = rig["scale"], rig["hip"]
+    landing = _init_joints(body_nodes)
+    touch = contact + 19
+    _apply_keys(landing, [
+        (T_PASS + .3, {"waist": [14, 39, 8], "chest": [19, -47, -8], **_arms((17, 31, 68), (22, -36, 42))}),
+        (touch / KF, {"waist": [17, 18, -6], "chest": [9, -26, 6], **_arms((46, 22, 59), (36, -34, 27))}),
+        ((touch + 3) / KF, {"waist": [25, 14, -4], "chest": [12, -20, 5], **_arms((56, 9, 52), (48, -39, 23))}),
+        (T_CUT1, {"waist": [8, 11, 0], "chest": [3, -9, 0], **_arms((70, 4, 25), (67, -12, 29))}),
+    ])
+    end_x, _, end_z = joints["waist"]["t"][k(T_CUT1)]
+    center = [end_x, rig["waist_y"], end_z + 11]
+    weight = kit.pose_track([
+        (contact + 9, [0, 8, -12]), (touch - 3, [-.5, 3.5, -4]),
+        (touch, [-.9, -1.5, -1.7]), (touch + 3, [-.6, -3.1, -.4]),
+        (k(T_CUT1), [0, -1.3, 0]),
+    ], FRAMES)
+    for f in range(contact + 9, k(T_CUT1) + 1):
+        blend = smooth(span(f, contact + 8, touch))
+        x, y, z = weight[f]
+        landing["waist"]["t"][f] = add3(center, [x * scale, y * scale, z * scale])
+        for side, sign, down in (("R", -1, touch), ("L", 1, touch + 3)):
+            lift = 1 - smooth(span(f, down - 6, down))
+            foot = [center[0] + sign * (hip + scale), rig["ankle_h"] + 3 * scale * lift,
+                    center[2] - sign * scale * (2.3 + 3 * lift)]
+            raion_mod.solve_leg_ik(landing, side, f, foot, [sign * .2, .2, 1],
+                                   foot_frame_root=author.axis(0, sign * 30 * lift))
+        waist = joints["waist"]["t"]
+        waist[f] = lerp3(waist[f], landing["waist"]["t"][f], blend)
+        for name, pose in landing.items():
+            if name not in ("root", "head"):
+                rotations = joints[name]["r"]
+                rotations[f] = kit.blend_rotation(rotations[f], pose["r"][f], blend)
+        joints["head"]["r"][f] = raion_mod.safe_look_at(joints, f, ball_path(f / KF), weight=blend)
+
+
 def build_passer_track(body_nodes, body_type):
     directory = f"model/char/pcm/pcm1015900{body_type}.pac"
     records = animation.read_ctb(f"{directory}/01.ctb")["records"]
@@ -710,13 +747,7 @@ def build_passer_track(body_nodes, body_type):
             waist[0] = lerp(joints["waist"]["t"][contact][0], waist[0], .29)
         drift = sub3(plant, kit.world_point(joints, support, f))
         waist[:] = add3(waist, scale3(drift, lock))
-        recover = smooth(span(f, contact + 9, contact + 24))
-        waist[1] = lerp(waist[1], joints["waist"]["t"][contact][1], recover)
-        waist[2] += 11 * ease_out(span(f, contact + 10, contact + 24), 1.5)
-        if recover:
-            for name in ("leg1L", "leg2L", "leg3L", "leg1R", "leg2R", "leg3R", "waist", "chest"):
-                poses = joints[name]["r"]
-                poses[f] = kit.blend_rotation(poses[f], poses[contact], recover)
+    land_passer(joints, body_nodes, contact)
     return [joints[n["name"]] for n in body_nodes]
 
 
@@ -1250,21 +1281,25 @@ def build_vfx_pac(ref_joints):
                 a = 31.0 * (1.0 - ease_in(u, 1.5))
                 tracks["takeoff_enso"].show(f, [0.0, 0.4, CASTER_Z0], kit.yaw(t * 240.0), lerp(0.5, 2.4, ease_out(u, 2.0)), a)
 
-        # Overlap the shin coil to cover interpolation between effect keys.
-        if T_LEAP + 0.05 <= t <= T_CUT4 + .07:
+        if T_LEAP + 0.05 <= t < T_HITSTOP:
             ankle = kit.world_point(ref_joints, BOOT_CHAIN, pf)
-            env = smooth(span(t, T_LEAP + 0.05, T_LEAP + 0.28)) * (1.0 - smooth(span(t, T_CUT4 - 0.15, T_CUT4 + .07)))
+            env = smooth(span(t, T_LEAP + 0.05, T_LEAP + 0.28)) * (1 - smooth(span(t, T_IMPACT, T_HITSTOP)))
             tr_len = lerp(35.0, 134.0, smooth(span(t, T_LEAP, T_CUT3 + 0.60)))
             tail_pt = [ankle[0], max(2.0, ankle[1] - tr_len), ankle[2] - 4.0]
+            gather = smooth(span(t, T_CUT4 - .18, T_COIL))
+            sweep = smooth(span(t, T_AIR_KICK, T_IMPACT))
+            trail = lerp3([0, -32, -16], [5, -12, -17], sweep)
+            tail_pt = lerp3(tail_pt, add3(ankle, trail), gather)
+            width = 1 - .52 * gather - .21 * sweep
             knee = kit.world_point(ref_joints, chain_r_knee, pf)
-            tip = lerp3(ankle, knee, .70)
+            tip = lerp3(ankle, knee, .70 - .48 * gather)
             seg_vec = sub3(tip, tail_pt)
             actual_len = math.sqrt(kit.dot(seg_vec, seg_vec))
             if actual_len > 6.0:
                 rot = kit.aim(seg_vec, up=(0.0, 0.0, 1.0))
                 for i, (nm, w_sc, spin) in enumerate((("climb_tr0", 1.32, 0.0), ("climb_tr1", 1.0, 150.0))):
                     r_i = author.mul3(author.euler([0.0, 0.0, spin + t * 220.0]), rot)
-                    tracks[nm].show(f, tail_pt, r_i, [w_sc, w_sc, actual_len / 100.0], (31.0 - 3 * i) * env)
+                    tracks[nm].show(f, tail_pt, r_i, [w_sc * width, w_sc * width, actual_len / 100.0], (31.0 - 3 * i) * env)
 
         if T_WHIP <= t < T_HITSTOP:
             u = span(t, T_WHIP, T_HITSTOP)
