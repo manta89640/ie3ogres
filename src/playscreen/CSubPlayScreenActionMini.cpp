@@ -2,6 +2,7 @@
 #include "playscreen/CSubPlayScreenActionMini.hpp"
 #include "playscreen/CMainPlayScreenBase.hpp"
 #include "CBgMenuManager.hpp"
+#include "CFileIO.hpp"
 #include "CFontManager.hpp"
 #include "CLogicThink.hpp"
 #include "CUtilGame.hpp"
@@ -1646,6 +1647,9 @@ void CSubPlayScreenActionMini::init(void)
 void CSubPlayScreenActionMini::update(BOOL param)
 {
     (void)param;
+    if (this->screenState >= 3 && this->screenManager->getCurSceneMain() == SCENE_PLAY_FORMATION) {
+        gFileIO.prepareMatchGraphics();
+    }
 
     switch (this->screenState) {
     case 1:

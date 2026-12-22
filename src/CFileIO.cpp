@@ -246,6 +246,62 @@ size_t CFileIO::readDirect(const char *path, void **dest, CAllocator *allocator,
     return size;
 }
 
+struct MatchGraphic {
+    const char *path;
+    FSFileID id;
+    size_t length;
+    size_t outputSize;
+    MICompressionHeader header;
+};
+
+static MatchGraphic sMatchGraphics[] = {
+    {"/data_iz/pic2d/MPSAct.SPF_"},
+    {"/data_iz/pic2d/cmd/mbd_c000b.pac"},
+    {"/data_iz/pic2d/cmd/mbd_c000s.pac"},
+    {"/data_iz/pic2d/cmd/mbd_c000p.pac"},
+    {"/data_iz/pic2d/team/gmdn_s.pkh"},
+    {"/data_iz/pic2d/cmd/mbd_c.pkh"},
+    {"/data_iz/pic2d/cmd/tcd_c.pkh"},
+    {"/data_iz/pic2d/SPSEnc.SPF_"},
+    {"/data_iz/face2d/fac.pkh"},
+    {"/data_iz/face2d/fab.pkh"},
+    {"/data_iz/face2d/ppu.pkh"}
+};
+
+static int sPreparedGraphics;
+
+void CFileIO::prepareMatchGraphics()
+{
+    if (sPreparedGraphics >= (int)(sizeof(sMatchGraphics) / sizeof(sMatchGraphics[0]))) return;
+    if (this->isBusy()) return;
+    MatchGraphic &graphic = sMatchGraphics[sPreparedGraphics];
+    FSFile file;
+    FS_InitFile(&file);
+    if (FS_ConvertPathToFileID(&graphic.id, graphic.path) && FS_OpenFileFast(&file, graphic.id)) {
+        graphic.length = FS_GetLength(&file);
+        graphic.outputSize = graphic.length;
+        if (graphic.path[STD_GetStringLength(graphic.path) - 1] == '_') {
+            FileRequest request;
+            STD_CopyString(request.path, graphic.path);
+            if (this->getDestSize(&request, &file, &graphic.outputSize)) {
+                graphic.header = request.compHeader;
+            } else {
+                graphic.length = 0;
+            }
+        }
+        FS_CloseFile(&file);
+    }
+    ++sPreparedGraphics;
+}
+
+static const MatchGraphic *findMatchGraphic(const char *path)
+{
+    for (int i = 0; i < sPreparedGraphics; ++i) {
+        if (sMatchGraphics[i].length && !strcmp(sMatchGraphics[i].path, path)) return &sMatchGraphics[i];
+    }
+    return NULL;
+}
+
 size_t CFileIO::readDeferred(const char *path, void **dest, CAllocator *allocator, s32 offset, size_t size, BOOL compressed, u8 strategy)
 {
     FSFile file;
@@ -270,38 +326,48 @@ size_t CFileIO::readDeferred(const char *path, void **dest, CAllocator *allocato
 
     request->state = STATE_PREPARING;
 
-    FS_InitFile(&file);
-    BOOL ret = FS_ConvertPathToFileID(&request->file_id, path);
-    if (ret) {
-        ret = FS_OpenFileFast(&file, request->file_id);
-    }
-    if (!ret) {
-        OS_LockMutex(&this->mutex);
-        MI_CpuClear8(request, sizeof(*request));
-        OS_UnlockMutex(&this->mutex);
-        return 0;
-    }
-
-    FS_SeekFile(&file, offset, FS_SEEK_SET);
-
-    int file_length = FS_GetLength(&file);
-    int max_size = size;
-    if (size == 0) {
-        max_size = file_length;
-        size = file_length;
-    }
-    if (offset + max_size > file_length) {
-        max_size = file_length - offset;
-        size = max_size;
-    }
-
+    const MatchGraphic *graphic = !offset && !size && !compressed ? findMatchGraphic(path) : NULL;
+    int max_size;
     MI_CpuClear8(&request->compHeader, sizeof(request->compHeader));
+    if (graphic) {
+        request->file_id = graphic->id;
+        request->compHeader = graphic->header;
+        max_size = graphic->length;
+        size = graphic->outputSize;
+    } else {
+        FS_InitFile(&file);
+        BOOL ret = FS_ConvertPathToFileID(&request->file_id, path);
+        if (ret) {
+            ret = FS_OpenFileFast(&file, request->file_id);
+        }
+        if (!ret) {
+            OS_LockMutex(&this->mutex);
+            MI_CpuClear8(request, sizeof(*request));
+            OS_UnlockMutex(&this->mutex);
+            return 0;
+        }
 
-    if (request->path[STD_GetStringLength(request->path) - 1] == '_') {
-        compressed = TRUE;
-    }
-    if (compressed) {
-        this->getDestSize(request, &file, &size);
+        FS_SeekFile(&file, offset, FS_SEEK_SET);
+
+        int file_length = FS_GetLength(&file);
+        max_size = size;
+        if (size == 0) {
+            max_size = file_length;
+            size = file_length;
+        }
+        if (offset + max_size > file_length) {
+            max_size = file_length - offset;
+            size = max_size;
+        }
+
+        if (request->path[STD_GetStringLength(request->path) - 1] == '_') {
+            compressed = TRUE;
+        }
+        if (compressed) {
+            this->getDestSize(request, &file, &size);
+        }
+        while (!FS_CloseFile(&file)) {
+        }
     }
 
     request->state = STATE_PENDING;
@@ -317,8 +383,6 @@ size_t CFileIO::readDeferred(const char *path, void **dest, CAllocator *allocato
 
         data = request->allocator->allocate(size, 1, strategy);
         if (!data) {
-            while (!FS_CloseFile(&file)) {
-            }
             OS_LockMutex(&this->mutex);
             MI_CpuClear8(request, sizeof(*request));
             OS_UnlockMutex(&this->mutex);
@@ -330,9 +394,6 @@ size_t CFileIO::readDeferred(const char *path, void **dest, CAllocator *allocato
     request->size = max_size;
     request->offset = offset;
     *dest = data;
-
-    while (!FS_CloseFile(&file)) {
-    }
 
     OS_LockMutex(&this->mutex);
 
@@ -348,7 +409,7 @@ size_t CFileIO::readDeferred(const char *path, void **dest, CAllocator *allocato
     OS_UnlockMutex(&this->mutex);
 
     this->wakeUp();
-    OS_Sleep(1);
+    if (!graphic) OS_Sleep(1);
 
     return size;
 }

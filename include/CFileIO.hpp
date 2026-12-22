@@ -47,6 +47,7 @@ public:
     void deallocate(void *ptr);
     size_t getFileLength(const char *path);
     size_t readDirect(const char *path, void **dest, CAllocator *allocator, s32 offset, size_t size, BOOL compressed, u8 strategy);
+    void prepareMatchGraphics();
     size_t readDeferred(const char *path, void **dest, CAllocator *allocator, s32 offset, size_t size, BOOL compressed, u8 strategy);
     size_t readRaw(FSFileID *fileID, void **dest, BOOL compressed, s32 offset, size_t size);
     BOOL convertPathToFileID(FSFileID *fileID, const char *path);
