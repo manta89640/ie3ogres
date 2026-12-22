@@ -12,7 +12,7 @@ CSceneScriptThread::CSceneScriptThread()
 {
     this->manager = NULL;
     this->running = FALSE;
-    this->unk290 = 0;
+    this->setupActive = FALSE;
 }
 
 void CSceneScriptThread::init(CSceneScriptManager *manager)

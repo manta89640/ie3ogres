@@ -366,6 +366,10 @@ public:
     BOOL scriptApplyMatchRecord(SScriptEvent *event, s32 *result);
     BOOL scriptLoadSlot(SScriptEvent *event, s32 *result);
     BOOL scriptReadChoice(SScriptEvent *event, s32 *result);
+    BOOL scriptSetSetupActive(SScriptEvent *event, s32 *result, BOOL active);
+    BOOL scriptCreateNameplate(SScriptEvent *event, s32 *result);
+    BOOL scriptShowNameplate(SScriptEvent *event, s32 *result);
+    BOOL scriptDestroyNameplate(SScriptEvent *event, s32 *result);
 
     CSceneDirection *direction;
     CSceneScriptManager *manager;
@@ -396,7 +400,7 @@ public:
     u8 unk18C[0x68]; // st_unit_base?
     st_unit_base unitbase;
     SMovieInfo movieInfo;
-    u32 unk290;
+    BOOL setupActive;
     CUnitMan unitMan;
 };
 

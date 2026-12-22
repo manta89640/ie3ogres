@@ -46,6 +46,8 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x3091 | `scriptUnloadScriptSlot9` |
 | 0x3092 | `scriptHoldMessage` |
 | 0x309A | `scriptUnloadSeBank` |
+| 0x30F0 | `scriptSetSetupActive` enables setup |
+| 0x30F1 | `scriptSetSetupActive` disables setup |
 | 0x30F2 | `scriptPlayMatchResultJingle` |
 | 0x30F3 | `scriptWaitCharModelsReady` |
 | 0x30F4 | `scriptIsUserTeamFullyRecovered` |
@@ -55,6 +57,9 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x30F8 | `scriptSetMatchField` |
 | 0x30F9 | `scriptAddGuestUnit` |
 | 0x30FA | `scriptRemoveGuestUnit` |
+| 0x30FB | `scriptCreateNameplate` |
+| 0x30FC | `scriptShowNameplate` |
+| 0x30FD | `scriptDestroyNameplate` |
 | 0x4003 | `scriptGetUnitTeamSide` |
 | 0x4004 | `scriptGetMotionSequenceFrames` |
 | 0x4016 | `scriptQueueGameMode` in `CSceneScriptGameMode.cpp` |

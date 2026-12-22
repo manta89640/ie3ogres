@@ -118,3 +118,4 @@
 | 2026-12-22 | CLogicThinkGameRecord.cpp | Matched readGameRecord and applyGameRecord, confirmed itemLevel in 48-byte SGameRecord, and round-tripped an added match and event through the authoring test. Stock checks 3/3. | decompile CLogicThinkGameRecord.cpp |
 | 2026-12-22 | CSceneScriptThreadActors.cpp | Nine matching player and ball commands, one motion loader fallback. Named player slot, model and shadow controls, recompiled 131 action scripts, stock checks 3/3. | decompile CSceneScriptThreadActors.cpp |
 | 2026-12-22 | CSceneScriptSlotCommands.cpp | Matched slot loading and choice readback. Named three commands and two dispatch tables. Added lookup tool and recompiled 1117 events and 83 matches. Stock checks 3/3. | decompile CSceneScriptSlotCommands.cpp |
+| 2026-12-22 | CSceneScriptNameplate.cpp | All four setup and nameplate functions match. Named the setupActive field and plane controls. Stock checks 3/3. | decompile CSceneScriptNameplate.cpp |

@@ -75,6 +75,9 @@ public:
     u32 getPlayerFlags(int unit, int sub);
     void loadBallModel(int slot, int model);
     void finishBallModelLoad(int slot);
+    void createNameplate(int style, int unit, int command);
+    void showNameplate(BOOL visible);
+    void destroyNameplate(void);
     void releaseBall(int slot);
     void setBallShadow(int slot, BOOL enable);
     void setBallShadowOffset(int slot, int x, int z);

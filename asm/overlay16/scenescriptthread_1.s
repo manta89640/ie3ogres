@@ -32,7 +32,7 @@
 .public _ZN18CSceneScriptThread9scriptForEP12SScriptEventPl
 .public _ZN18CSceneScriptThreadC1Ev
 .public _ZN18CSceneScriptThread23scriptLoadItemMapObjectEP12SScriptEventPl
-.public FUN_ov16_02108a14
+.public _ZN18CSceneScriptThread20scriptSetSetupActiveEP12SScriptEventPli
 .public _ZN18CSceneScriptThread20scriptAssignVariableEP12SScriptEventPl
 .public _ZN18CSceneScriptThread18scriptCompareEqualEP12SScriptEventPl
 .public _ZN18CSceneScriptThread21scriptCompareNotEqualEP12SScriptEventPl
@@ -336,9 +336,9 @@
 .public FUN_02039b70
 .public FUN_02039fa4
 .public FUN_02039fcc
-.public FUN_0203a5e4
-.public FUN_0203aa4c
-.public FUN_0203aaf4
+.public _ZN15CSceneDirection15createNameplateEiii
+.public _ZN15CSceneDirection13showNameplateEi
+.public _ZN15CSceneDirection16destroyNameplateEv
 .public _ZN11CPlayLoader14setPendingModeE8GameMode
 .public _ZN19CSceneScriptManager17requestUnloadSlotEi
 .public _ZN19CSceneScriptManager11requestLoadEilli
@@ -1704,7 +1704,7 @@ _ZN18CSceneScriptThread10event_3xxxEP12SScriptEventPl: ; 0x020FF0C8
 	b _020FF150
 _020FF10C:
 	add r2, sp, #0x10
-	bl FUN_ov16_02108a14
+	bl _ZN18CSceneScriptThread20scriptSetSetupActiveEP12SScriptEventPli
 	cmp r4, #0
 	ldrne r1, [sp, #0x10]
 	add sp, sp, #0x9c
@@ -1714,7 +1714,7 @@ _020FF10C:
 _020FF12C:
 	add r2, sp, #0x10
 	mov r3, #0
-	bl FUN_ov16_02108a14
+	bl _ZN18CSceneScriptThread20scriptSetSetupActiveEP12SScriptEventPli
 	cmp r4, #0
 	ldrne r1, [sp, #0x10]
 	add sp, sp, #0x9c

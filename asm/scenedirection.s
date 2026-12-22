@@ -3546,8 +3546,8 @@ _0203A5DC: .word gUtilGame
 _0203A5E0: .word g3DPlaneCtrl
 	arm_func_end FUN_0203a51c
 
-	arm_func_start FUN_0203a5e4
-FUN_0203a5e4: ; 0x0203A5E4
+	arm_func_start _ZN15CSceneDirection15createNameplateEiii
+_ZN15CSceneDirection15createNameplateEiii: ; 0x0203A5E4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x58
 	mov r5, r0
@@ -3841,10 +3841,10 @@ _0203AA3C: .word gGameData
 _0203AA40: .word g3DPlaneCtrl
 _0203AA44: .word unk_0208FEF4
 _0203AA48: .word gSceneArchives
-	arm_func_end FUN_0203a5e4
+	arm_func_end _ZN15CSceneDirection15createNameplateEiii
 
-	arm_func_start FUN_0203aa4c
-FUN_0203aa4c: ; 0x0203AA4C
+	arm_func_start _ZN15CSceneDirection13showNameplateEi
+_ZN15CSceneDirection13showNameplateEi: ; 0x0203AA4C
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -3888,10 +3888,10 @@ _0203AAB4:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _0203AAF0: .word g3DPlaneCtrl
-	arm_func_end FUN_0203aa4c
+	arm_func_end _ZN15CSceneDirection13showNameplateEi
 
-	arm_func_start FUN_0203aaf4
-FUN_0203aaf4: ; 0x0203AAF4
+	arm_func_start _ZN15CSceneDirection16destroyNameplateEv
+_ZN15CSceneDirection16destroyNameplateEv: ; 0x0203AAF4
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -3927,7 +3927,7 @@ FUN_0203aaf4: ; 0x0203AAF4
 	bl MI_CpuFill8
 	ldmfd sp!, {r3, r4, r5, pc}
 _0203AB7C: .word g3DPlaneCtrl
-	arm_func_end FUN_0203aaf4
+	arm_func_end _ZN15CSceneDirection16destroyNameplateEv
 
 	arm_func_start FUN_0203ab80
 FUN_0203ab80: ; 0x0203AB80

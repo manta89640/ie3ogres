@@ -179,9 +179,9 @@
 .public FUN_ov16_021087ec
 .public FUN_ov16_02108888
 .public FUN_ov16_02108948
-.public FUN_ov16_02108a6c
-.public FUN_ov16_02108b24
-.public FUN_ov16_02108bd8
+.public _ZN18CSceneScriptThread21scriptCreateNameplateEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptShowNameplateEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptDestroyNameplateEP12SScriptEventPl
 .public _ZN18CSceneScriptThread19scriptQueueGameModeEP12SScriptEventPl
 .public _ZN18CSceneScriptThread14scriptLoadSlotEP12SScriptEventPl
 .public _ZN18CSceneScriptThread16scriptReadChoiceEP12SScriptEventPl
@@ -468,9 +468,9 @@
 .public FUN_02039b70
 .public FUN_02039fa4
 .public FUN_02039fcc
-.public FUN_0203a5e4
-.public FUN_0203aa4c
-.public FUN_0203aaf4
+.public _ZN15CSceneDirection15createNameplateEiii
+.public _ZN15CSceneDirection13showNameplateEi
+.public _ZN15CSceneDirection16destroyNameplateEv
 .public _ZN11CPlayLoader14setPendingModeE8GameMode
 .public _ZN19CSceneScriptManager17requestUnloadSlotEi
 .public _ZN19CSceneScriptManager11requestLoadEilli
@@ -1387,11 +1387,11 @@ gSceneCommandHandlers:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.word FUN_ov16_02108a6c
+	.word _ZN18CSceneScriptThread21scriptCreateNameplateEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02108b24
+	.word _ZN18CSceneScriptThread19scriptShowNameplateEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02108bd8
+	.word _ZN18CSceneScriptThread22scriptDestroyNameplateEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02147494
 	.word 0
