@@ -102,13 +102,23 @@ def spray(m, birds):
     for i in range(10):
         sparkle = Track(f"spray{i}", m.FRAMES, 30)
         parts.append((sparkle, star, billboard_quad(1, 1)))
-        for f in range(m.STOMP, m.FRAMES):
+        side = (-1)**i
+        # The whistle holds the last frame of the stomp effect.
+        for start, end in ((m.STOMP, m.CUTS[0][2]-1), (m.LAUNCH, m.LAUNCH+10)):
+            origin = m.runner(start)
+            first = start+i%3
+            for f in range(first+1, end):
+                u = span(f, first, end)
+                arc = 4*u*(1-u)
+                travel = ease_out(u, 2)
+                pos = add3(origin, [side*(2+(6+i)*travel), 1.5+(2.5+i%3)*arc,
+                                    2+(5+2*(i%4))*travel])
+                sparkle.show(f, pos, billboard(pos, m.camera(f)[0], i*46+side*65*u),
+                             (1.6+.35*(i%4))*arc, 30*arc*(1-u*u))
+        for f in range(m.FLOP, m.FRAMES):
             age = (f+i*7)%13
             u = age/13
-            side = (-1)**i
-            if f < m.FLOP:
-                pos = [side*(2+3*i)*ease_out(span(f, 16, 29)), 1+6*sin(pi*u), m.START_Z+(f-m.STOMP)*.7+i%4]
-            elif m.SLIP-1 <= f <= m.SLIP+6:
+            if m.SLIP-1 <= f <= m.SLIP+6:
                 pos = add3(m.opponent(f), [side*(3+8*u), 1+7*sin(pi*u), -3+i%4])
             else:
                 anchor = m.runner(f-age)

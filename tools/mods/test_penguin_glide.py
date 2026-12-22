@@ -5,6 +5,7 @@ from math import dist
 
 import penguin_glide as move
 from actscript.store import Store
+from effects import nsbma
 from gamedata import GameData
 from hissatsu_kit import apply3, blend_rotation, lerp3, world_point
 from kaen_ippitsu_art import _extract_raw_wave
@@ -60,6 +61,23 @@ def test_freeze():
     assert move.runner(move.STOMP)[2] < z+near*panels[0]["s"][move.STOMP][2] < move.runner(move.FLOP)[2]
     far = panels[2]["t"][-1][2]+8*panels[2]["s"][-1][2]
     assert move.runner(move.FRAMES-1)[2]+12 < z+far*panels[0]["s"][-1][2]
+
+
+def test_opening_glints():
+    folder = f"effect3d/eff/eff{move.ACT}03.pac/"
+    tracks = api.motion_json(folder+"03.nsbca")["anims"][0]["joints"][1:]
+    materials = nsbma.decode(api.read(folder+"04.nsbma"))["anims"][0]["materials"]
+    glints = [(track, mat["alpha"]["data"]) for track, mat in zip(tracks, materials)
+              if mat["name"].startswith("spray")]
+    assert glints
+    hold = move.CUTS[0][2]
+    for track, alpha in glints:
+        for f in range(hold-1, move.LAUNCH+1):
+            assert alpha[f] == 0 and track["s"][f] == [0, 0, 0]
+        for start, end in ((move.STOMP, hold), (move.LAUNCH, move.FLOP)):
+            visible = [f for f in range(start, end) if alpha[f]]
+            assert len(visible) >= 2
+            assert all(track["t"][a][2] < track["t"][b][2] for a, b in zip(visible, visible[1:]))
 
 
 def test_exit():
@@ -227,6 +245,7 @@ if __name__ == "__main__":
     test_timing()
     test_whistle_audio()
     test_freeze()
+    test_opening_glints()
     test_exit()
     test_glide()
     test_formation()
