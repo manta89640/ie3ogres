@@ -72,7 +72,7 @@ there are many ways to contribute to this project:
 
 - `CUtilGame::getUnitKickAccuracy`, `CUtilGame::resetBallAndUnitsForSetPiece`, `CUtilGame::setBallHolderForSetPiece`, `CUtilGame::setupSetPieceBallPos`, `CUtilGame::assignPassInterceptors`, `CUtilGame::onSetPieceBallActivated`, `CUtilGame::checkUnitCollision`, `CUtilGame::getUnitMoveTargetPos`, `CUtilGame::setUnitActionState` (`src/match/CUtilGameCore.cpp`, `overlay132`): 9 of 25 functions under `NONMATCHING` (16/25 matched 100% in pure C++).
 
-- `CUtilGame::calcEncountSupportBonus`, `CUtilGame::calcUnitCommandBasePower`, `CUtilGame::applyShootChainEffect`, `CUtilGame::calcCommandPowerFinal`, `CUtilGame::calcUnitKickStat`, `CUtilGame::calcUnitMaxMoveSpeed`, `CUtilGame::calcUnitSprintSpeedBonus`, `CUtilGame::calcUnitTurnStepAngle`, `CUtilGame::isReplayPacketSkipped`, `CUtilGame::findNextReplayFrameIdx`, `CUtilGame::startEventReplay`, `CUtilGame::updateFieldUnits`, `CUtilGame::recordReplayFrame` (`src/match/CUtilGamePowerAndEvents.cpp`, `overlay132`): 13 of 40 functions under `NONMATCHING` (27/40 matched 100% in pure C++).
+- `CUtilGame::calcEncountSupportBonus`, `CUtilGame::calcUnitCommandBasePower`, `CUtilGame::applyShootChainEffect`, `CUtilGame::calcCommandPowerFinal`, `CUtilGame::calcUnitKickStat`, `CUtilGame::calcUnitMaxMoveSpeed`, `CUtilGame::calcUnitSprintSpeedBonus`, `CUtilGame::calcUnitTurnStepAngle`, `CUtilGame::startEventReplay`, `CUtilGame::updateFieldUnits`, `CUtilGame::recordReplayFrame` (`src/match/CUtilGamePowerAndEvents.cpp`, `overlay132`): 11 of 40 functions under `NONMATCHING` (29/40 matched 100% in pure C++).
 
 - `src/match/CUtilGameMatchAccessors.cpp` (`overlay132`): 11 of 80 functions under `NONMATCHING` (69/80 matched 100% in pure C++).
 

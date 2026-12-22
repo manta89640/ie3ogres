@@ -16,8 +16,6 @@ extern u8 gExecReplayConfigKey[];
 
 extern "C" {
 void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
-void _ZN9CUtilGame21isReplayEventPlayableEi(void);
-void _ZN9CUtilGame24getReplayPacketPlayStateEPKh(void);
 void _Z10IsSameTeamii(void);
 void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16AreUnitsSameTeamP4UnitS0_(void);
@@ -1708,135 +1706,50 @@ BOOL CUtilGame::isReplayEventPlayable(int eventMode)
     return eventMode != 0x14;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_rebuildlogicals off
 BOOL CUtilGame::isReplayPacketSkipped(const u8 *packet)
 {
     if (gGameData.isWirelessMatch != 0 && gWirelessUtil.isHost == 0) {
         return FALSE;
     }
-    u8 state = isEventPlaying() ? getReplayPacketPlayState(packet) : packet[0];
-    return ((packet[4] & 3) != 0) || (state == 6 && isReplayEventPlayable(packet[1]));
+    enum { PlayState, EventMode, FrameFlags = 4 };
+    u8 state = isEventPlaying() ? getReplayPacketPlayState(packet) : packet[PlayState];
+    return ((packet[FrameFlags] & 3) != 0) || (state == 6 && isReplayEventPlayable(packet[EventMode]));
 }
-#else
-asm BOOL CUtilGame::isReplayPacketSkipped(const u8 *packet)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, lr}
-    ldr r2, =gGameData
-    mov r5, r0
-    ldrb r0, [r2, #0x1a]
-    mov r4, r1
-    cmp r0, #0
-    beq irps2_L0
-    ldr r0, =gWirelessUtil
-    ldrb r0, [r0, #0x64]
-    cmp r0, #0
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-irps2_L0:
-    mov r0, r5
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    ldreqb r0, [r4]
-    beq irps2_L1
-    mov r0, r5
-    mov r1, r4
-    bl _ZN9CUtilGame24getReplayPacketPlayStateEPKh
-irps2_L1:
-    ldrb r1, [r4, #4]
-    mov r6, #1
-    tst r1, #3
-    bne irps2_L3
-    cmp r0, #6
-    mov r7, #0
-    bne irps2_L2
-    ldrb r1, [r4, #1]
-    mov r0, r5
-    bl _ZN9CUtilGame21isReplayEventPlayableEi
-    cmp r0, #0
-    movne r7, r6
-irps2_L2:
-    cmp r7, #0
-    moveq r6, #0
-irps2_L3:
-    mov r0, r6
-    ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-}
-#endif
+#pragma pop
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_rotateloops off
+#pragma opt_rebuildconditionals off
 int CUtilGame::findNextReplayFrameIdx(int startOffset, BOOL skipEvents)
 {
     if (gGameData.isWirelessMatch != 0 && gWirelessUtil.isHost == 0) {
-        return skipEvents ? 1 : 0;
+        if (!skipEvents) {
+            return 0;
+        }
+        return 1;
     }
     if (!skipEvents) {
         return startOffset;
     }
-    u8 *pkt = getActiveEventPacket(startOffset);
-    if (pkt == NULL) {
+    u8 *packet = getActiveEventPacket(startOffset);
+    if (packet == NULL) {
         return startOffset;
     }
-    while (isReplayPacketSkipped(pkt)) {
+    while (isReplayPacketSkipped(packet)) {
         if (startOffset + 1 >= 90) {
             return startOffset;
         }
         startOffset++;
-        pkt = getActiveEventPacket(startOffset);
-        if (pkt == NULL) {
+        packet = getActiveEventPacket(startOffset);
+        if (packet == NULL) {
             return startOffset - 1;
         }
     }
     return startOffset;
 }
-#else
-asm int CUtilGame::findNextReplayFrameIdx(int startOffset, BOOL skipEvents)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    ldr r3, =gGameData
-    mov r5, r0
-    ldrb r0, [r3, #0x1a]
-    mov r4, r1
-    cmp r0, #0
-    beq fnrf_L0
-    ldr r0, =gWirelessUtil
-    ldrb r0, [r0, #0x64]
-    cmp r0, #0
-    bne fnrf_L0
-    cmp r2, #0
-    moveq r0, #0
-    movne r0, #1
-    ldmfd sp!, {r3, r4, r5, pc}
-fnrf_L0:
-    cmp r2, #0
-    moveq r0, r4
-    ldmeqfd sp!, {r3, r4, r5, pc}
-    mov r0, r5
-    mov r1, r4
-    bl _ZN9CUtilGame20getActiveEventPacketEi
-    movs r1, r0
-    bne fnrf_L2
-    mov r0, r4
-    ldmfd sp!, {r3, r4, r5, pc}
-fnrf_L1:
-    add r1, r4, #1
-    cmp r1, #0x5a
-    movge r0, r4
-    ldmgefd sp!, {r3, r4, r5, pc}
-    mov r0, r5
-    mov r4, r1
-    bl _ZN9CUtilGame20getActiveEventPacketEi
-    movs r1, r0
-    subeq r0, r4, #1
-    ldmeqfd sp!, {r3, r4, r5, pc}
-fnrf_L2:
-    mov r0, r5
-    bl _ZN9CUtilGame21isReplayPacketSkippedEPKh
-    cmp r0, #0
-    bne fnrf_L1
-    mov r0, r4
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
+#pragma pop
 
 u8 *CUtilGame::getReplayBallPacket(int frameOffset, BOOL skipEvents)
 {
