@@ -128,9 +128,9 @@
 .public _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
 .public FUN_020463b8
 .public gRpgWorld
-.public FUN_020312d8
-.public FUN_02031a08
-.public FUN_02031554
+.public _ZN15CSceneDirection10loadSpriteEiPKcii
+.public _ZN15CSceneDirection14getSpriteFlagsEi
+.public _ZN15CSceneDirection10freeSpriteEi
 .public FUN_02031ae0
 .public FUN_020552cc
 .public _ZN19CSceneScriptManager18getCurFunctionSlotEv

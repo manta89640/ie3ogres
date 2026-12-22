@@ -1086,15 +1086,15 @@ FUN_020460c0: ; 0x020460C0
 	bx lr
 	arm_func_end FUN_020460c0
 
-	arm_func_start FUN_020460d8
-FUN_020460d8: ; 0x020460D8
+	arm_func_start _ZN9CRpgWorld12pollMapReadyEi
+_ZN9CRpgWorld12pollMapReadyEi: ; 0x020460D8
 	add r2, r0, #0x5000
 	ldr r0, [r2, #0xba0]
 	cmp r1, #0
 	moveq r1, #0
 	streq r1, [r2, #0xba0]
 	bx lr
-	arm_func_end FUN_020460d8
+	arm_func_end _ZN9CRpgWorld12pollMapReadyEi
 
 	arm_func_start FUN_020460f0
 FUN_020460f0: ; 0x020460F0

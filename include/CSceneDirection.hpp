@@ -3,7 +3,7 @@
 #include <nitro.h>
 #include <nitro/spi/ARM9/tp.h>
 
-class CScreenManager;
+#include "CScreenManager.hpp"
 
 class CSceneDirection
 {
@@ -107,6 +107,31 @@ public:
     void moveStageMap(int idx, BOOL relative, fx32 x, fx32 y, fx32 z, int unused, fx32 speed);
     void rotateStageMap(int idx, fx32 x, fx32 y, fx32 z, int frames);
 
+    void requestScreen(int screen, int param);
+    BOOL isScreenRequestDone(void);
+    void requestPlayScene(void);
+    void switchScene(int which);
+    BOOL isSceneSwitchDone(void);
+    void fadeIn(int mode, int frames);
+    void fadeOut(int mode, int frames);
+    BOOL isFading(void);
+    void loadSprite(int slot, const char *file, int cell, int vram);
+    void freeSprite(int slot);
+    void setSpriteAnchor(int slot, int x, int y);
+    void moveSprite(int slot, int x, int y, int frames, int mode);
+    void moveSpriteToUnit(int slot, int unit, int sub, int x, int y, int z, int frames);
+    void setSpriteScale(int slot, int scaleX, int scaleY);
+    void fadeSpriteAlpha(int slot, fx32 from, fx32 to, int frames);
+    void setSpriteDepth(int slot, int depth);
+    void showSprite(int slot, BOOL visible);
+    void setSpriteFullscreen(int slot);
+    u32 getSpriteFlags(int slot);
+
+    CScreenManager *screenManager;
+    SceneType savedScenes[3];
+    u8 sceneState[0x424C];
+    u16 heldKeys;
+
 private:
-    u8 storage[0x4284];
+    u8 inputState[0x26];
 };

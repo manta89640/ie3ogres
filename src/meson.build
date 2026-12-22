@@ -43,6 +43,7 @@ ie3ogre_cpp += files(
     'CMotion.cpp',
     'CNsbResourceMan.cpp',
     'script/CSceneScriptThread.cpp',
+    'script/CSceneScriptThreadCommands.cpp',
     'script/CSceneScriptThreadStage.cpp',
     'script/CSceneScriptGameMode.cpp',
     'script/CSceneScriptMatchSetup.cpp',

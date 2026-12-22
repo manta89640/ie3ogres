@@ -58,32 +58,32 @@
 .public _ZN18CSceneScriptThread23scriptSetUnitLockFlag20EP12SScriptEventPl
 .public _ZN18CSceneScriptThread23scriptRefreshFieldUnitsEP12SScriptEventPl
 .public _ZN18CSceneScriptThread20scriptSetTeamCaptainEP12SScriptEventPl
-.public FUN_ov16_020ffbd4
-.public FUN_ov16_020ffd94
-.public FUN_ov16_020fff34
-.public FUN_ov16_02101088
-.public FUN_ov16_021011a4
-.public FUN_ov16_021012b8
-.public FUN_ov16_02101390
-.public FUN_ov16_0210146c
-.public FUN_ov16_02101520
-.public FUN_ov16_021015f0
-.public FUN_ov16_021016a0
-.public FUN_ov16_0210175c
-.public FUN_ov16_021017fc
-.public FUN_ov16_021018b8
-.public FUN_ov16_02101988
-.public FUN_ov16_02101a34
-.public FUN_ov16_02101b70
-.public FUN_ov16_02101c44
-.public FUN_ov16_02101cc4
-.public FUN_ov16_02101dbc
-.public FUN_ov16_02101e84
-.public FUN_ov16_02101f8c
-.public FUN_ov16_02102014
-.public FUN_ov16_0210210c
-.public FUN_ov16_02102190
-.public FUN_ov16_02102250
+.public _ZN18CSceneScriptThread18scriptCallExternalEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptStartFunctionSlotEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptNoOperationEP12SScriptEventPl
+.public _ZN18CSceneScriptThread10scriptWaitEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptDebugPrintEP12SScriptEventPl
+.public _ZN18CSceneScriptThread12scriptFadeInEP12SScriptEventPl
+.public _ZN18CSceneScriptThread13scriptFadeOutEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptWaitBrightnessEP12SScriptEventPl
+.public _ZN18CSceneScriptThread19scriptRequestScreenEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptWaitScreenRequestEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptWaitMapTransitionEP12SScriptEventPl
+.public _ZN18CSceneScriptThread23scriptReturnToPlaySceneEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptSwitchSceneBlackEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptInitFieldSpritesEP12SScriptEventPl
+.public _ZN18CSceneScriptThread26scriptFinalizeFieldSpritesEP12SScriptEventPl
+.public _ZN18CSceneScriptThread15scriptPlayMovieEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptLoadSpriteEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptFreeSpriteEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptMoveSpriteEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptSetSpriteAnchorEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptMoveSpriteToUnitEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptSetSpriteScaleEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptFadeSpriteAlphaEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptSetSpriteDepthEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptShowSpriteEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptSpriteFullscreenEP12SScriptEventPl
 .public FUN_ov16_02102310
 .public FUN_ov16_021026b0
 .public FUN_ov16_02102b50
@@ -229,21 +229,21 @@
 .public _ZN18CSceneScriptThread13registerLabelEP12SScriptEvent
 .public _ZN18CSceneScriptThread13executeEventsEP12SScriptEventS1_
 .public sprintf
-.public FUN_02031084
-.public FUN_020312cc
-.public FUN_020311b8
+.public _ZN15CSceneDirection6fadeInEii
+.public _ZN15CSceneDirection8isFadingEv
+.public _ZN15CSceneDirection7fadeOutEii
 .public _ZN8Graphics25IsAnyScreenBrightAdjustedEv
 .public _ZN8Graphics20IsMainBrightAdjustedEv
 .public _ZN8Graphics19IsSubBrightAdjustedEv
-.public FUN_02030790
-.public FUN_02030f54
+.public _ZN15CSceneDirection13requestScreenEii
+.public _ZN15CSceneDirection19isScreenRequestDoneEv
 .public gSceneParams
-.public FUN_020460d8
+.public _ZN9CRpgWorld12pollMapReadyEi
 .public gRpgWorld
-.public FUN_02030fa0
+.public _ZN15CSceneDirection16requestPlaySceneEv
 .public _ZN8Graphics13FadeMainBlackEl
-.public FUN_02030fe0
-.public FUN_02031048
+.public _ZN15CSceneDirection11switchSceneEi
+.public _ZN15CSceneDirection17isSceneSwitchDoneEv
 .public _ZN14C3DFieldSprite8finalizeEi
 .public _ZN14C3DFieldSprite9initFieldEii
 .public _ZN14C3DFieldSprite8isLoadedEv
@@ -251,17 +251,17 @@
 .public _ZN5Movie5StartEP10SMovieInfoPKc
 .public _ZN5Movie9GetStatusEv
 .public _ZN5Movie9FreeStackEP10SMovieInfo
-.public FUN_020312d8
-.public FUN_02031a08
-.public FUN_02031554
-.public FUN_02031640
-.public FUN_020315f0
-.public FUN_02031718
-.public FUN_020317f0
-.public FUN_02031844
-.public FUN_020318e8
-.public FUN_02031930
-.public FUN_0203194c
+.public _ZN15CSceneDirection10loadSpriteEiPKcii
+.public _ZN15CSceneDirection14getSpriteFlagsEi
+.public _ZN15CSceneDirection10freeSpriteEi
+.public _ZN15CSceneDirection10moveSpriteEiiiii
+.public _ZN15CSceneDirection15setSpriteAnchorEiii
+.public _ZN15CSceneDirection16moveSpriteToUnitEiiiiiii
+.public _ZN15CSceneDirection14setSpriteScaleEiii
+.public _ZN15CSceneDirection15fadeSpriteAlphaEilli
+.public _ZN15CSceneDirection14setSpriteDepthEii
+.public _ZN15CSceneDirection10showSpriteEii
+.public _ZN15CSceneDirection19setSpriteFullscreenEi
 .public FUN_02031e68
 .public FUN_02032040
 .public FUN_020326e0
@@ -1020,35 +1020,35 @@ ov16_02118A28:
 ov16_02118A3C:
 	.word 0
 	.word 0
-	.word FUN_ov16_02101088
+	.word _ZN18CSceneScriptThread10scriptWaitEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_020ffbd4
+	.word _ZN18CSceneScriptThread18scriptCallExternalEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021012b8
+	.word _ZN18CSceneScriptThread12scriptFadeInEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02101390
+	.word _ZN18CSceneScriptThread13scriptFadeOutEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021017fc
+	.word _ZN18CSceneScriptThread22scriptSwitchSceneBlackEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov16_02101b70
+	.word _ZN18CSceneScriptThread16scriptLoadSpriteEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02101c44
+	.word _ZN18CSceneScriptThread16scriptFreeSpriteEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02101cc4
+	.word _ZN18CSceneScriptThread16scriptMoveSpriteEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02101cc4
+	.word _ZN18CSceneScriptThread16scriptMoveSpriteEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02101f8c
+	.word _ZN18CSceneScriptThread20scriptSetSpriteScaleEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210210c
+	.word _ZN18CSceneScriptThread20scriptSetSpriteDepthEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02102190
+	.word _ZN18CSceneScriptThread16scriptShowSpriteEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02102250
+	.word _ZN18CSceneScriptThread22scriptSpriteFullscreenEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02101a34
+	.word _ZN18CSceneScriptThread15scriptPlayMovieEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_02103c6c
 	.word 0
@@ -1228,7 +1228,7 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov131_02144e90
 	.word 0
-	.word FUN_ov16_02102014
+	.word _ZN18CSceneScriptThread21scriptFadeSpriteAlphaEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_021035a0
 	.word 0
@@ -1240,7 +1240,7 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov131_02144d14
 	.word 0
-	.word FUN_ov16_021011a4
+	.word _ZN18CSceneScriptThread16scriptDebugPrintEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread15scriptMoveStageEP12SScriptEventPl
 	.word 0
@@ -1262,13 +1262,13 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov131_02144df4
 	.word 0
-	.word FUN_ov16_021018b8
+	.word _ZN18CSceneScriptThread22scriptInitFieldSpritesEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02101988
+	.word _ZN18CSceneScriptThread26scriptFinalizeFieldSpritesEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210175c
+	.word _ZN18CSceneScriptThread23scriptReturnToPlaySceneEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02101520
+	.word _ZN18CSceneScriptThread19scriptRequestScreenEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread24scriptSetMapObjectShadowEP12SScriptEventPl
 	.word 0
@@ -1282,13 +1282,13 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov16_021047b8
 	.word 0
-	.word FUN_ov16_021016a0
+	.word _ZN18CSceneScriptThread23scriptWaitMapTransitionEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021015f0
+	.word _ZN18CSceneScriptThread23scriptWaitScreenRequestEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02101dbc
+	.word _ZN18CSceneScriptThread21scriptSetSpriteAnchorEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02101e84
+	.word _ZN18CSceneScriptThread22scriptMoveSpriteToUnitEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_0210402c
 	.word 0
@@ -1314,11 +1314,11 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov131_02144074
 	.word 0
-	.word FUN_ov16_020ffd94
+	.word _ZN18CSceneScriptThread23scriptStartFunctionSlotEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02144838
 	.word 0
-	.word FUN_ov16_020fff34
+	.word _ZN18CSceneScriptThread17scriptNoOperationEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptSetMapObjectScaleEP12SScriptEventPl
 	.word 0
@@ -1326,7 +1326,7 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov16_02103bd4
 	.word 0
-	.word FUN_ov16_0210146c
+	.word _ZN18CSceneScriptThread20scriptWaitBrightnessEP12SScriptEventPl
 	.word 0
 	.word FUN_ov131_02145554
 	.word 0
@@ -2037,8 +2037,8 @@ ov16_021192C4:
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptSetUnitLockFlag2EP12SScriptEventPl
 	.word 0
-	.global ov16_02119C2C
-ov16_02119C2C:
+	.global gScriptPrintFormat
+gScriptPrintFormat:
 	.asciz "SCRIPT PRINT[ %s ]\n"
 	.balign 4, 0
 	.global ov16_02119C40

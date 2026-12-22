@@ -10754,11 +10754,11 @@ _021440C0:
 	ldr r0, [r7]
 	ldr r1, [r6, #0x14]
 	ldr r2, [sp, #0xc]
-	bl FUN_020312d8
+	bl _ZN15CSceneDirection10loadSpriteEiPKcii
 _02144124:
 	ldr r0, [r7]
 	ldr r1, [r6, #0x14]
-	bl FUN_02031a08
+	bl _ZN15CSceneDirection14getSpriteFlagsEi
 	tst r0, #2
 	beq _02144178
 	ldrsb r0, [r6, #0xb]
@@ -10772,7 +10772,7 @@ _02144144:
 	beq _02144178
 	ldr r0, [r7]
 	ldr r1, [r6, #0x14]
-	bl FUN_02031554
+	bl _ZN15CSceneDirection10freeSpriteEi
 	ldrsb r1, [r6, #0xb]
 	mov r0, #1
 	strb r0, [r6, #0xa]

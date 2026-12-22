@@ -156,8 +156,8 @@ void CSceneScriptThread::start(CSceneDirection *direction, SScriptInstruction *f
 
     this->direction = direction;
     this->curEvent = this->events;
-    this->unk180 = 0;
-    this->elapsedTime = 0;
+    this->timelineDepth = 0;
+    this->timelineClocks[0] = 0;
     this->fastForward = FALSE;
     this->skip = FALSE;
     this->unk154 = 0;
@@ -205,9 +205,9 @@ BOOL CSceneScriptThread::update(void)
         return FALSE;
     }
 
-    u32 t = this->elapsedTime + gDeltaTime;
+    u32 t = this->timelineClocks[0] + gDeltaTime;
     this->deltaTime = gDeltaTime;
-    this->elapsedTime = t;
+    this->timelineClocks[0] = t;
 
     SScriptEvent *ev = this->executeEvents(this->curEvent, &this->events[this->eventCount - 1]);
     this->curEvent = ev;

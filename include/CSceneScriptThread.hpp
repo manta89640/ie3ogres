@@ -18,6 +18,7 @@ typedef union {
     char *c;
     s32 *p;
     struct SScriptEvent *event;
+    void (*native)(struct SScriptEvent *event);
 } UScriptVariable;
 
 typedef struct SScriptEvent {
@@ -79,6 +80,50 @@ public:
     BOOL event_default(SScriptEvent *event, s32 *result);
     BOOL event_1xxx_2xxx(SScriptEvent *event, s32 *result);
 
+    BOOL requireUtilGame(SScriptEvent *event);
+    BOOL requireUtilLogic(SScriptEvent *event);
+    BOOL scriptBlockBegin(SScriptEvent *event, s32 *result);
+    BOOL scriptBlockEnd(SScriptEvent *event, s32 *result);
+    BOOL scriptIf(SScriptEvent *event, s32 *result);
+    BOOL scriptWhile(SScriptEvent *event, s32 *result);
+    BOOL scriptFor(SScriptEvent *event, s32 *result);
+    BOOL scriptSwitch(SScriptEvent *event, s32 *result);
+    BOOL scriptElse(SScriptEvent *event, s32 *result);
+    BOOL scriptCase(SScriptEvent *event, s32 *result);
+    BOOL scriptBreak(SScriptEvent *event, s32 *result);
+    BOOL scriptContinue(SScriptEvent *event, s32 *result);
+    BOOL scriptReturn(SScriptEvent *event, s32 *result);
+    BOOL scriptDefault(SScriptEvent *event, s32 *result);
+    BOOL scriptGuard(SScriptEvent *event, s32 *result);
+    BOOL scriptTimeline(SScriptEvent *event, s32 *result);
+    BOOL scriptAtFrame(SScriptEvent *event, s32 *result);
+    BOOL scriptNative(SScriptEvent *event, s32 *result);
+    BOOL scriptCallExternal(SScriptEvent *event, s32 *result);
+    BOOL scriptStartFunctionSlot(SScriptEvent *event, s32 *result);
+    BOOL scriptNoOperation(SScriptEvent *event, s32 *result);
+    BOOL scriptWait(SScriptEvent *event, s32 *result);
+    BOOL scriptDebugPrint(SScriptEvent *event, s32 *result);
+    BOOL scriptFadeIn(SScriptEvent *event, s32 *result);
+    BOOL scriptFadeOut(SScriptEvent *event, s32 *result);
+    BOOL scriptWaitBrightness(SScriptEvent *event, s32 *result);
+    BOOL scriptRequestScreen(SScriptEvent *event, s32 *result);
+    BOOL scriptWaitScreenRequest(SScriptEvent *event, s32 *result);
+    BOOL scriptWaitMapTransition(SScriptEvent *event, s32 *result);
+    BOOL scriptReturnToPlayScene(SScriptEvent *event, s32 *result);
+    BOOL scriptSwitchSceneBlack(SScriptEvent *event, s32 *result);
+    BOOL scriptInitFieldSprites(SScriptEvent *event, s32 *result);
+    BOOL scriptFinalizeFieldSprites(SScriptEvent *event, s32 *result);
+    BOOL scriptPlayMovie(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadSprite(SScriptEvent *event, s32 *result);
+    BOOL scriptFreeSprite(SScriptEvent *event, s32 *result);
+    BOOL scriptMoveSprite(SScriptEvent *event, s32 *result);
+    BOOL scriptSetSpriteAnchor(SScriptEvent *event, s32 *result);
+    BOOL scriptMoveSpriteToUnit(SScriptEvent *event, s32 *result);
+    BOOL scriptSetSpriteScale(SScriptEvent *event, s32 *result);
+    BOOL scriptFadeSpriteAlpha(SScriptEvent *event, s32 *result);
+    BOOL scriptSetSpriteDepth(SScriptEvent *event, s32 *result);
+    BOOL scriptShowSprite(SScriptEvent *event, s32 *result);
+    BOOL scriptSpriteFullscreen(SScriptEvent *event, s32 *result);
     BOOL scriptGetTacticsUserSide(SScriptEvent *event, s32 *result);
     BOOL scriptIsDefenseTactics(SScriptEvent *event, s32 *result);
     BOOL scriptStartTacticsEvent(SScriptEvent *event, s32 *result);
@@ -304,14 +349,12 @@ public:
     BOOL runWhileSkipping;
     int argc;
     s32 returnValue;
-    u32 elapsedTime;
-    u32 unk16C;
-    u8 unk170[0x8];
+    s32 timelineClocks[4];
     u32 deltaTime;
     int labelCount;
-    u32 unk180;
-    SScriptEvent *blockEnd;
-    s32 loopCount;
+    int timelineDepth;
+    s32 activeAtFrameId;
+    s32 atFrameCount;
     u8 unk18C[0x68]; // st_unit_base?
     st_unit_base unitbase;
     SMovieInfo movieInfo;

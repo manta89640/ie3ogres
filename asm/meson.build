@@ -40,6 +40,7 @@ ie3ogre_asm += files(
     'overlay16/ov16_020efa04.s',
     'overlay16/ov16_020f3f00.s',
     'overlay16/scenescriptthread_1.s',
+    'overlay16/scenescriptthread_1b.s',
     'overlay16/scenescriptthread_2.s',
     'overlay16/scriptWorldCommands.s',
     'overlay16/scenescriptthread_data.s',
