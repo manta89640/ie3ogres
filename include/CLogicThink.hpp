@@ -149,6 +149,9 @@ public:
     int getSlotPartnerCount(Unit *unit, int slot);
     BOOL resolveCommandPartners(Unit *unit, int cmdId, u16 partners[2]);
     BOOL resolveSlotPartners(Unit *unit, int slot, u16 partners[2], BOOL onField);
+    BOOL resolveStandardPartners(Unit *unit, int slot, u16 partners[2], BOOL onField);
+    int checkCommandPartner(Unit *user, int command, Unit *candidate, BOOL onField, int role);
+    int checkStandardPartner(Unit *user, int command, Unit *candidate, BOOL onField, int role);
     STacticsCmdInfo *getTacticsCmdInfo(u32 tacticsId);
     void setMatchRuleFlag(int val);
     void clearFieldEffectList(int arg1, int arg2);

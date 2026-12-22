@@ -1,3 +1,5 @@
+.public _ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti
+.public _ZN11CLogicThink19checkCommandPartnerEP4UnitiS1_ii
 .public _ZN4Unit12getRawUnitIdEv
 .public _Z16AreUnitsSameTeamP4UnitS0_
 .public _ZN4Unit8getSpCmdEi

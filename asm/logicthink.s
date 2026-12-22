@@ -703,8 +703,8 @@ _0204A360:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 	arm_func_end _ZN11CLogicThink22resolveCommandPartnersEP4UnitiPt
 
-	arm_func_start _ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti
-_ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti: ; 0x0204A394
+	arm_func_start _ZN11CLogicThink23resolveStandardPartnersEP4UnitiPti
+_ZN11CLogicThink23resolveStandardPartnersEP4UnitiPti: ; 0x0204A394
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x74
 	mov r9, r3
@@ -915,7 +915,7 @@ _0204A66C:
 	mov r1, r10
 	mov r3, r8
 	str r4, [sp, #4]
-	bl FUN_0204a798
+	bl _ZN11CLogicThink19checkCommandPartnerEP4UnitiS1_ii
 	cmp r0, #0
 	bne _0204A71C
 	mov r0, r8
@@ -934,7 +934,7 @@ _0204A6C0:
 	mov r1, r10
 	mov r3, r8
 	str r4, [sp, #4]
-	bl FUN_0204a798
+	bl _ZN11CLogicThink19checkCommandPartnerEP4UnitiS1_ii
 	cmp r0, #0
 	bne _0204A71C
 	mov r0, r8
@@ -961,7 +961,7 @@ _0204A734:
 _0204A740: .word gUtilGame
 _0204A744: .word 0x00060001
 _0204A748: .word 0x00000FFF
-	arm_func_end _ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti
+	arm_func_end _ZN11CLogicThink23resolveStandardPartnersEP4UnitiPti
 
 	arm_func_start FUN_0204a74c
 FUN_0204a74c: ; 0x0204A74C
@@ -981,13 +981,13 @@ FUN_0204a74c: ; 0x0204A74C
 	mov r1, r5
 	mov r3, r4
 	str r12, [sp, #4]
-	bl FUN_0204a798
+	bl _ZN11CLogicThink19checkCommandPartnerEP4UnitiS1_ii
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_0204a74c
 
-	arm_func_start FUN_0204a798
-FUN_0204a798: ; 0x0204A798
+	arm_func_start _ZN11CLogicThink20checkStandardPartnerEP4UnitiS1_ii
+_ZN11CLogicThink20checkStandardPartnerEP4UnitiS1_ii: ; 0x0204A798
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	mov r9, r0
 	cmp r1, #0
@@ -1091,7 +1091,7 @@ _0204A908:
 	cmp r7, #0
 	movne r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-	arm_func_end FUN_0204a798
+	arm_func_end _ZN11CLogicThink20checkStandardPartnerEP4UnitiS1_ii
 
 	arm_func_start FUN_0204a918
 FUN_0204a918: ; 0x0204A918
@@ -1127,7 +1127,7 @@ FUN_0204a918: ; 0x0204A918
 	str r9, [sp]
 	mov r12, #1
 	str r12, [sp, #4]
-	bl FUN_0204a798
+	bl _ZN11CLogicThink19checkCommandPartnerEP4UnitiS1_ii
 	cmp r0, #0
 	addne sp, sp, #8
 	movne r0, r9
@@ -1149,7 +1149,7 @@ _0204A9B8:
 	str r4, [sp]
 	mov r8, #2
 	str r8, [sp, #4]
-	bl FUN_0204a798
+	bl _ZN11CLogicThink19checkCommandPartnerEP4UnitiS1_ii
 	cmp r0, #0
 	addne sp, sp, #8
 	movne r0, r4

@@ -1838,7 +1838,7 @@ def add_hissatsu():
     entry = dict(template)
     entry.update({
         "id": SLOT, "name": NAME, "description": DESCRIPTION, "category": 5, "element": 1, "tpCost": 50,
-        "power": 72, "conditionIdx": 0, "partnerCount": 1, "partner1Param": 14, "partner1Value": RAION_SLOT,
+        "power": 72, "conditionIdx": 0, "partnerCount": 1, "partner1Param": 23, "partner1Value": 1,
         "partner2Param": 0, "partner2Value": 0, "flags": 0, "growthType": 101,
         "actCode": ACT, "actCodeAlt": 0,
     })

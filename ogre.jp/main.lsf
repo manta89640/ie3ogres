@@ -144,6 +144,7 @@ Static main
 
 	Object main.nef.p/asm_init_arm9_init_020877a0.s.o
 	Object main.nef.p/src_HissatsuDebug.cpp.o
+	Object main.nef.p/src_match_RaiouInferno.cpp.o
 }
 
 Autoload ITCM

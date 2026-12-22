@@ -806,6 +806,10 @@ static void setupMatchStateForAct(s32 actCode)
             teachMoveWithPartners(uCaster, (u16)resolvedCmd, c.partner1No, c.partner2No, c.grade, 5);
         }
     }
+    if (resolvedCmd == 487) {
+        teachMoveWithPartners(uP1, 483, 0, 0, 0, 4);
+        teachMoveWithPartners(uP2, 486, 0, 0, 0, 4);
+    }
     if (uDef != NULL) {
         if (defIsGk) {
             uDef->addStatusFlags(0x80);

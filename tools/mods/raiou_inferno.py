@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate らいおうインフェルノ (雷王インフェルノ): TP 67 Fire 3P Ultimate Shoot requiring 2x らいおん users.
+"""Generate らいおうインフェルノ (雷王インフェルノ): TP 67 Fire 3P Ultimate Shoot with a lion pair and a かえんいっぴつ finisher.
 
 A driven pass sends the lions around the helpers and in behind the ball.
 The lions flank a midair scissor volley and discharge into the departing shot.
@@ -50,6 +50,7 @@ ACT = 109780
 NAME = "らいおうインフェルノ"
 DESCRIPTION = "[火/ひ]\u3000ＴＰ６７\u3000３[人/にん]\nシュート[技/わざ]"
 RAION_SLOT = 468
+KAEN_IPPITSU_SLOT = 483
 SOUND_BANK = art.SOUND_BANK
 
 DEFAULT_CASTER = 10      # ごうえんじ
@@ -774,20 +775,20 @@ def player_tracks(body_nodes, reference, body_type):
             delta = sub3(kit.world_point(reference, BOOT_CHAIN, f), kit.world_point(caster, BOOT_CHAIN, f))
         root = caster["root"]["t"]
         root[f] = add3(root[f], scale3(delta, weight))
-    return t_s0, build_passer_track(body_nodes, body_type), build_signal_track(body_nodes)
+    return build_passer_track(body_nodes, body_type), t_s0, build_signal_track(body_nodes)
 
 
 def player_nsbca(tracks, suffix):
     frames, clips = [], []
     for nn, start, end in CUTS:
-        visible = nn in ("02", "03", "04", "05") if suffix == "s0" else nn == "00"
+        visible = nn in ("02", "03", "04", "05") if suffix == "b0" else nn == "00"
         stride = 1 if nn in ("00", "02", "04") else 2
         first = len(frames)
         if visible:
             frames.extend(range(start, end, stride))
             frames.append(end)
         else:
-            rest = start if suffix == "s0" else k(T_CUT1)
+            rest = start if suffix == "b0" else k(T_CUT1)
             frames.extend([rest, rest])
         clips.append((f"{nn}_at_{suffix}", first, len(frames) - 1, SPEED / stride))
     joints = [{key: [joint[key][f] for f in frames] for key in ("t", "r")} for joint in tracks]
@@ -1533,12 +1534,12 @@ def act_script():
             body.extend(f'            play_effect_clip {n}, "{nn}_ef", 2 &' for n in (1, 2))
         body.append(f'            play_effect_clip 3, "{nn}_ef", 2 &')
         if nn == "02":
-            body.extend(f"            set_player_pos L{n}, 0, 0.0, -700.0, 0.0 &" for n in (2, 3))
+            body.extend(f"            set_player_pos L{n}, 0, 0.0, -700.0, 0.0 &" for n in (1, 3))
         if nn == "04":
-            body.append("            op_3083 L1, 0, 0 &")
+            body.append("            op_3083 L2, 0, 0 &")
             body.append("            op_3081 0, 0 &")
         elif nn == "05":
-            body.append("            op_3083 L1, 0, 0 &")
+            body.append("            op_3083 L2, 0, 0 &")
             body.append("            op_3081 0, 1 &")
         body.append(f'            op_3048 "{nn}_cm" &')
 
@@ -1672,10 +1673,10 @@ def add_hissatsu():
         "power": 120,
         "conditionIdx": 0,
         "partnerCount": 2,     # 3P move
-        "partner1Param": 14,   # Partner 1 must know hissatsu 468 (らいおん)
-        "partner1Value": RAION_SLOT,
-        "partner2Param": 14,   # Partner 2 must know hissatsu 468 (らいおん)
-        "partner2Value": RAION_SLOT,
+        "partner1Param": 14,
+        "partner1Value": KAEN_IPPITSU_SLOT,
+        "partner2Param": 0,  # The lion pair is checked together by CLogicThink.
+        "partner2Value": 0,
         "flags": 0,
         "growthType": 2,
         "actCode": ACT,
@@ -1683,7 +1684,6 @@ def add_hissatsu():
     })
     commands[SLOT] = entry
     written = game.save(doc)
-    # Teach らいおうインフェルノ to Gouenji (10) & らいおん to Hiroto (3004) so 2x らいおん users exist!
     teach.teach_move(str(DEFAULT_CASTER), SLOT, slot_idx=1, level=1, min_tp=120)
     teach.teach_move(str(DEFAULT_PARTNER2), RAION_SLOT, slot_idx=0, level=1, min_tp=90)
     return written
