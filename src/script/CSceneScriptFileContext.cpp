@@ -10,6 +10,8 @@
 #include "CFileIO.hpp"              // for CFileIO, gFileIO
 #include "CSceneScriptData.hpp"     // for SScriptInstruction, CSceneScriptData
 #include "CAllocator.hpp"            // for gAllocator, CAllocator
+#include "CUnitMan.hpp"
+#include "CUtilGame.hpp"
 #include "archive.hpp"              // for PackHeaderGetOffsetAndSize
 #include "cnvdat.h"                 // for SScriptFileRecordData
 
@@ -154,6 +156,17 @@ int CSceneScriptFileContext::loadScript(int idx, s32 type, s32 code, void *mainP
 {
     if (this->data) {
         return FALSE;
+    }
+
+    enum { PenguinGlide = 109680, PenguinGlideLarge = 109681 };
+    if (type == SCRIPT_TYPE_ACTION && code == PenguinGlide && gUtilGame && !data) {
+        EncountRecord *record = gUtilGame->getCurrentEncountRecord();
+        if (record && record->attackerIds[0] >= 0) {
+            Unit *dribbler = GetUnit(record->attackerIds[0]);
+            if (dribbler && dribbler->base.bodyType == BODYTYPE_LARGE) {
+                code = PenguinGlideLarge;
+            }
+        }
     }
 
     this->type = type;

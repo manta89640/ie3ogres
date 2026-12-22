@@ -1,0 +1,108 @@
+"""Check the exported Penguin Glide command and choreography."""
+
+from math import dist
+
+import penguin_glide as move
+from actscript.store import Store
+from gamedata import GameData
+from hissatsu_kit import apply3, blend_rotation, lerp3, world_point
+from nitro import api
+
+
+def test_command():
+    cmd = GameData().load_commands()[move.SLOT]
+    assert cmd["name"] == "ペンギングライド"
+    assert (cmd["category"], cmd["element"], cmd["tpCost"], cmd["power"]) == (5, 1, 24, 18)
+    assert not cmd["conditionIdx"] and not cmd["partnerCount"]
+    assert Store().load(cmd["actCode"])["text"] == move.script()
+    assert Store().load(move.ACT+1)["text"] == move.script(move.ACT+1)
+
+
+def test_freeze():
+    stock = "effect3d/eff/eff10019001.pac/"
+    ice = f"effect3d/eff/eff{move.ACT}01.pac/"
+    assert api.read(stock+"01.nsbmd") == api.read(ice+"01.nsbmd")
+    source = api.motion_json(stock+"03.nsbca")["anims"][0]["joints"]
+    panels = api.motion_json(ice+"03.nsbca")["anims"][0]["joints"]
+    for i in range(4):
+        assert panels[i]["s"][move.FLOP] == source[i]["s"][30]
+    z = panels[0]["t"][move.STOMP][2]
+    near = panels[1]["t"][move.STOMP][2]-4*panels[1]["s"][move.STOMP][2]
+    assert move.runner(move.STOMP)[2] < z+near*panels[0]["s"][move.STOMP][2] < move.runner(move.FLOP)[2]
+
+
+def check_floor(rig, joints):
+    for offset in (0, move.FRAMES):
+        for _, start, end in move.CUTS:
+            frame = start
+            while frame < end:
+                i = offset+int(frame)
+                u = frame-int(frame)
+                pose = [dict(t=[lerp3(j["t"][i], j["t"][i+1], u)],
+                             r=[blend_rotation(j["r"][i], j["r"][i+1], u)]) for j in joints]
+                assert move.lowest_point(rig, pose, 0) > move.ice_lift(frame)
+                frame += move.SPEED
+
+
+def test_glide():
+    for size in range(3):
+        act = move.ACT+1 if size == 1 else move.ACT
+        ball = api.motion_json(f"model/pac/bal_pac/bal{act}01.pac/02.nsbca")["anims"][0]["joints"][2]["t"]
+        assert max(p[1] for p in ball[move.FLICK:move.CATCH]) > 24
+        assert max(p[1] for p in ball[move.POP:move.TOUCH]) > 26
+        assert ball[move.TOUCH][1] < 2.2
+        motion = api.motion_json(f"model/char/pcm/pcm{move.ACT}0{size}.pac/02.nsbca")["anims"][0]
+        assert motion["frames"] == 2*move.FRAMES
+        waist = motion["joints"][2]
+        defender = waist["t"][move.FRAMES:]
+        assert defender[move.SLIP][1] < move.ICE_HEIGHT+4.5 < defender[move.SLIP-6][1]
+        rig = move.contact_vertices(size)
+        check_floor(rig, motion["joints"])
+        for f in range(motion["frames"]):
+            assert move.lowest_point(rig, motion["joints"], f) > move.ice_lift(f % move.FRAMES)
+        for joint in motion["joints"]:
+            for f in range(1, motion["frames"]):
+                if f != move.FRAMES:
+                    # The trace of the relative rotation is 1 + 2 cos(angle).
+                    assert sum(a*b for a, b in zip(joint["r"][f-1], joint["r"][f])) > 2
+        assert waist["t"][move.PASS-4][2] < defender[move.PASS][2] < waist["t"][move.PASS+5][2]
+        for f in range(move.FLICK, move.TOUCH):
+            head = world_point(motion["joints"], (10, 3, 2), f, [0, 2, 0])
+            assert dist(ball[f], head) > 5
+        for f in range(move.CATCH, move.POP):
+            assert waist["r"][f][5] > .95
+            offset = 6.4 if size == 1 else 4.1
+            assert abs(ball[f][1]-waist["t"][f][1]-offset) < .6
+            assert abs(ball[f][2]-waist["t"][f][2]) < 1.6
+
+
+def test_formation():
+    folder = f"effect3d/eff/eff{move.ACT}02.pac"
+    assert api.read(folder+"/01.nsbmd") == api.read("effect3d/eff/eff10039010.pac/01.nsbmd")
+    joints = api.motion_json(folder+"/03.nsbca")["anims"][0]["joints"]
+    birds = joints[1:-1]
+    assert len(birds) == 4
+    assert all(scale == [0, 0, 0] for scale in joints[-1]["s"])
+    mesh = api.model_json(folder+"/01.nsbmd")["meshes"][0]["positions"]
+    vertices = set(zip(mesh[::3], mesh[1::3], mesh[2::3]))
+    first = move.CUTS[2][1]
+    for bird in birds:
+        for f, (pos, rot, scale) in enumerate(zip(bird["t"], bird["r"], bird["s"]), first):
+            assert pos[1]+scale[0]*min(apply3(v, rot)[1] for v in vertices) >= move.ice_lift(f)
+    for f in range(78, 134):
+        assert all(bird["s"][f-first][0] > .85 for bird in birds)
+        points = [bird["t"][f-first] for bird in birds]
+        x, _, z = move.runner(f)
+        for left, right in (points[:2], points[2:]):
+            assert left[0] < x < right[0]
+            assert abs(left[0]+right[0]-2*x) < .01
+            assert left[2] == right[2] < z
+        assert points[2][0] < points[0][0] and points[2][2] < points[0][2]
+        assert min(dist(p, move.opponent(f)) for p in points) > 9
+
+
+if __name__ == "__main__":
+    test_command()
+    test_freeze()
+    test_glide()
+    test_formation()
