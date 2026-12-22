@@ -494,7 +494,7 @@ def main_defender_track(body_nodes):
 
 
 def partner_defender_track(body_nodes, side):
-    """Stomp, balance on the tower and fold the arms again after impact."""
+    """Hold the arms crossed from the stomp until bracing for impact."""
     frames = TOTAL_FRAMES
     rig = body_rig(body_nodes)
     joints = make_empty_joints(body_nodes, frames)
@@ -518,6 +518,7 @@ def partner_defender_track(body_nodes, side):
         "waist": [22, side * 8, side * 5], "chest": [14, -side * 6, side * 3], "head": [6, 0, 0],
         **arms((44, -22, 28), (44, -22, 28)),
     }
+
     def stance(pitch, turn, lean, gaze, outer=None, inner=None):
         if outer is None:
             reach = arms((75, 45, 95, 75), (80, 40, 90, 75))
@@ -532,10 +533,10 @@ def partner_defender_track(body_nodes, side):
 
     crossed = stance(-11, 2, 0, -14)
     ride = stance(9, 14, 4, 1)
-    open_arms = stance(-4, 20, 5, 6, (26, 18, 54, 18), (43, 32, 62, 28))
-    balance = stance(5, 8, -8, 12, (1, -16, 34, -20), (34, 20, 50, -25))
-    land = stance(27, 18, 9, 14, (46, -25, 28), (52, 26, 65, -32))
-    guard = stance(8, 28, 3, 15, (58, -11, 36), (55, 20, 60, -24))
+    climb = stance(-4, 20, 5, 6)
+    balance = stance(5, 8, -8, 12)
+    land = stance(27, 18, 9, 14)
+    guard = stance(8, 28, 3, 15)
     brace = stance(21, 16, -5, 19, (32, 6, 37), (38, 32, 79, -26))
     recover = stance(12, 24, 6, 16, (50, -12, 35), (55, 14, 45))
     draw = stance(2, 10, -3, 10, (22, 18, 54, 12), (42, 34, 68, 35))
@@ -556,7 +557,7 @@ def partner_defender_track(body_nodes, side):
         (k(T_STOMP_HIT + 0.50), crossed),
         (k(T_CUT_RISE_START), crossed),
         (k(T_RISE_START + 0.14), ride),
-        (k(T_RISE_START + 0.48 + delay), open_arms),
+        (k(T_RISE_START + 0.48 + delay), climb),
         (k(T_RISE_PEAK - 0.13 + delay * 0.5), balance),
         (k(landing_time), land),
         (k(T_CUT5_START) - 1, guard),

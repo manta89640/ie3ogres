@@ -27,6 +27,19 @@ def test_garrison_motion():
                 assert 0 <= start < end < anim["frames"]
                 assert abs((end - start) / speed - (last - first) / SPEED) < 1
 
+        for partner in ("df_s1", "df_s2"):
+            _, folded, _ = ranges[f"03_{partner}"]
+            start, end, _ = ranges[f"04_{partner}"]
+            for side in ("L", "R"):
+                shoulder = "arm1" + side
+                elbow = "arm2" + side
+                wrist = kit.world_point(joints, ["arm3" + side, elbow, shoulder], folded)
+                bend = kit.world_point(joints, [elbow, shoulder], folded)
+                assert abs(wrist[0]) < abs(bend[0]) and abs(wrist[1] - bend[1]) < 0.1
+                for bone in (shoulder, elbow):
+                    rotations = joints[bone]["r"]
+                    assert all(r == rotations[folded] for r in rotations[start:end + 1])
+
         for cut in ("04", "06", "06_1"):
             for actor, x in enumerate((0, -art.TOWER_X, art.TOWER_X)):
                 start, end, _ = ranges[f"{cut[:2]}_df_s{actor}{cut[2:]}"]
