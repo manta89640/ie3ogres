@@ -1,6 +1,7 @@
 """Check the exported keeper and goal effects against the animated net."""
 
-from math import atan2, dist, hypot, tau
+import struct
+from math import acos, atan2, degrees, dist, hypot, tau
 
 import hissatsu_goals as goals
 import hissatsu_keeper_impacts as keeper
@@ -33,7 +34,8 @@ def test_impact_timing():
             ticks = [tick for tick, _ in cues[goal]] + [end*2-10]
             assert ticks[0] == 0 and all(0 < b-a <= 25 for a, b in zip(ticks, ticks[1:]))
             sounds = {name for _, name in cues[goal]}
-            assert signatures[goal] in sounds and sounds <= set(goal.sounds)
+            _, available = goals.impact_audio(goal, keeper=cues is keeper.CUES)
+            assert signatures[goal] in sounds and sounds <= set(available)
             schedules.add(tuple(ticks))
         assert len(schedules) == len(goals.GOALS)
 
@@ -44,9 +46,10 @@ def test_impact_sounds():
         source = store.source(code)
         cues = goals.NET_CUES if code >= 120000 else keeper.CUES
         for goal in goals.GOALS:
+            bank, sounds = goals.impact_audio(goal, keeper=code < 120000)
             setup = source.split(f"case 2, {goal.command}\n", 1)[1].split("break 2", 1)[0]
             assert f"op_304a {goal.code if code >= 120000 else goal.code+10}\n" in setup
-            assert f'load_se_bank 2, "{goal.bank}"' in setup
+            assert f'load_se_bank 2, "{bank}"' in setup
             assert f"set &L4, {goal.command}" in setup
             timeline = source.split(f"case 3, {goal.command}\n", 1)[1].split("break 3", 1)[0]
             end = goals.END if code >= 120000 else goal.keeper_end
@@ -54,7 +57,46 @@ def test_impact_sounds():
             assert "fade_out 1" in fade
             for tick, name in cues[goal]:
                 block = timeline.split(f"at_frame {tick} {{", 1)[1].split("}", 1)[0]
-                assert f"play_se 2, {goal.sounds.index(name)+1} &" in block, (code, goal.command, name)
+                assert f"play_se 2, {sounds.index(name)+1} &" in block, (code, goal.command, name)
+
+
+def test_bloom_goal_audio():
+    bank, sounds = goals.impact_audio(goals.BLOOM)
+    assert bank != goals.BLOOM.bank
+    assert goals.impact_audio(goals.BLOOM, keeper=True) == (goals.BLOOM.bank, goals.BLOOM.sounds)
+    cues = dict(goals.NET_CUES[goals.BLOOM])
+    assert set(cues.values()) == set(sounds)
+    assert cues[2*goals.BLOOM_CONTACT] == "snap"
+    assert [cues[2*f] for f in goals.RELEASES] == ["rupture", "surge", "bloom"]
+    directory = kit.DATA / "sound"
+    index = {key: (offset, size, flags) for key, offset, size, flags in
+             struct.iter_unpack("<4I", (directory / "sound.pkh").read_bytes())}
+    with (directory / "sound.pkb").open("rb") as archive:
+        for slot, (name, layers) in enumerate(goals.BLOOM_NET_MIXES):
+            _, expected, _ = goals.bloom._mix_layers(archive, index, layers)
+            _, sample, _ = goals.bloom._extract_sample(archive, index, bank, slot)
+            assert sample == expected, name
+
+
+def test_bloom_goal_impact():
+    ball = kit.api.motion_json(f"model/pac/bal_pac/bal{goals.BLOOM.code}01.pac/02.nsbca")
+    waist, scale = ball["anims"][0]["joints"][-2:]
+    net = goals.Net(goals.BLOOM.variant)
+    contact = goals.BLOOM_CONTACT
+    gaps = [net.depth(f, x, y)-z for f, (x, y, z) in enumerate(waist["t"])]
+    assert gaps[contact-1] > 5 and gaps[contact] < 4
+    assert scale["s"][goals.NET][2] > 1.4
+    assert max(scale["s"][f][2] for f in (contact, goals.HIT)) < .7
+
+    def spin(f):
+        before, after = waist["r"][f-1:f+1]
+        trace = sum(a*b for a, b in zip(before, after, strict=True))
+        return degrees(acos(max(-1, min(1, (trace-1)/2))))
+
+    assert spin(goals.NET) > 85 > spin(contact) > spin(goals.HIT) > spin(goals.END)
+    assert spin(goals.END) < 12
+    for beat in goals.RELEASES:
+        assert spin(beat+2) > spin(beat+7)+10
 
 
 def test_zeal_head():
@@ -438,6 +480,11 @@ def test_net_clearance():
             assert tracks[name]["t"][start:] == path_keys[start:], (goal.command, name)
             assert min(min(s) for s in tracks[name]["s"][start:]) > 0, (goal.command, name)
         alpha = {layer["name"]: layer["alpha"]["data"] for layer in layers}
+        if goal == goals.BLOOM:
+            assert next(f for f, a in enumerate(alpha["release"]) if a) == goals.BLOOM_CONTACT
+            for f, a in enumerate(alpha["release"]):
+                if a:
+                    assert tracks["release"]["t"][f] == path_keys[f]
         for beat in goals.RELEASES:
             assert alpha["release"][beat+1] and alpha["shock0"][beat+4] and alpha["shock1"][beat+6]
         for material, joint, mesh in zip(layers, joints[1:], meshes, strict=True):
@@ -459,6 +506,8 @@ def test_net_clearance():
 if __name__ == "__main__":
     test_impact_timing()
     test_impact_sounds()
+    test_bloom_goal_audio()
+    test_bloom_goal_impact()
     test_zeal_head()
     test_inferno_flight()
     test_bloom_flight()

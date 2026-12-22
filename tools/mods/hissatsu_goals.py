@@ -24,6 +24,7 @@ from nitro import author
 from nitro.author import ctb, euler, mul3, nsbca
 
 NET = 11
+BLOOM_CONTACT = NET+2
 NET_SPEED = 1229/4096
 HIT = NET + 5
 RELEASES = (HIT, HIT+18, HIT+43)
@@ -65,6 +66,31 @@ INFERNO = Goal(487, 120012, 4, inferno.SOUND_BANK, tuple(inferno.SOUND_INDEX))
 BLOOM = Goal(bloom.SLOT, 120013, 3, bloom.SOUND_BANK, tuple(bloom.SOUND_INDEX), keeper_end=79)
 GOALS = (ZEAL, TEMPEST, INFERNO, BLOOM)
 
+BLOOM_NET_BANK = "3D_9911"
+BLOOM_NET_MIXES = [
+    ("flight", [("3D_3290", 0, 0, .74, .91, 380, "trim"), ("3D_4450", 3, 0, .84, 1.2, 360, "up")]),
+    ("spin", [("3D_3450", 3, 0, .62, 1.23, 245, "up"), ("3D_4220", 5, 74, .32, 1.34, 152, "up"),
+              ("3D_3290", 0, 5, .38, 1.46, 116, "trim"), ("3D_3290", 0, 98, .43, 1.68, 121, "trim")]),
+    ("snap", [("3D_4050", 1, 0, .76, 1.08, 182, "trim"), ("3D_2680", 11, 7, .68, .81, 130, "trim"),
+              ("3D_019", 51, 34, .86, 1.1, 210, "trim")]),
+    ("rupture", [("3D_2680", 5, 0, .66, .84, 390, "trim"), ("3D_0790", 1, 14, .43, 1.06, 410, "trim"),
+                 ("3D_1490", 10, 74, .95, .62, 370, "trim")]),
+    ("unfurl", [("3D_0630", 5, 0, .39, 1.24, 515, "trim"), ("3D_091", 188, 35, .54, 1.18, 310, "up")]),
+    ("surge", [("3D_0460", 5, 0, .87, .98, 245, "trim"), ("3D_2680", 5, 8, .56, 1.11, 300, "trim")]),
+    ("wind", [("3D_3450", 3, 0, .56, .95, 390, "trim"), ("3D_4450", 3, 40, .42, .84, 415, "up"),
+              ("3D_3290", 0, 0, .55, 1.32, 180, "trim"), ("3D_3290", 0, 180, .38, .98, 212, "trim")]),
+    ("strain", [("3D_067", 81, 0, .58, 1.18, 405, "up"), ("3D_3520", 4, 128, .28, .94, 245, "up")]),
+    ("bloom", [("3D_2680", 5, 0, .64, .78, 350, "trim"), ("3D_0630", 5, 22, .47, .91, 395, "trim"),
+               ("3D_3290", 0, 85, .46, .72, 320, "trim"), ("3D_019", 51, 86, .85, 1.16, 290, "trim")]),
+]
+
+
+def impact_audio(goal, keeper=False):
+    if goal == BLOOM and not keeper:
+        return BLOOM_NET_BANK, tuple(name for name, _ in BLOOM_NET_MIXES)
+    return goal.bank, goal.sounds
+
+
 NET_CUES = {
     ZEAL: [(0,"pass"), (10,"heart"), (NET*2-1,"kick"), (HIT*2,"break"),
            (42,"roar"), (57,"heart"), (67,"cross"), (81,"fold"),
@@ -76,9 +102,9 @@ NET_CUES = {
               (HIT*2,"elec_shock"), (48,"fire_ignite"), (64,"thunder_crack"),
               (73,"elec_surge"), (92,"lion_roar"), (111,"thunder_crack"),
               (118,"elec_shock"), (129,"fire_ignite")],
-    BLOOM: [(0,"release"), (12,"spin"), (NET*2,"kick2"), (HIT*2,"rupture"),
-            (45,"groan"), (RELEASES[1]*2,"surge"), (82,"lift"), (99,"curse"),
-            (RELEASES[2]*2,"rupture"), (131,"spin")],
+    BLOOM: [(0,"flight"), (11,"spin"), (BLOOM_CONTACT*2,"snap"), (HIT*2,"rupture"),
+            (46,"unfurl"), (RELEASES[1]*2,"surge"), (81,"wind"), (97,"strain"),
+            (RELEASES[2]*2,"bloom")],
 }
 
 
@@ -94,8 +120,9 @@ def impact_timelines(cues, keeper=False):
             clip = "goal00" if goal == INFERNO else "pressure"
             events[NET*2] = [f'op_3043 16, "{clip}"']
             events[HIT*2+8] = ["stop_bgm 0, 0, 1500"]
+        _, sounds = impact_audio(goal, keeper)
         for tick, name in sequence:
-            cue = goal.sounds.index(name)+1
+            cue = sounds.index(name)+1
             events.setdefault(tick, []).append(f"play_se 2, {cue}")
         lines.extend([f"            case 3, {goal.command}", "            timeline 0 {"])
         for tick, actions in sorted(events.items()):
@@ -221,7 +248,7 @@ def camera(goal, positions, f):
     elif goal == TEMPEST:
         start, swing, pull, finish = [-19, 9, 20], [-38, -12, -12], [-31, -9, 3], [-22, -6, 8]
     elif goal == BLOOM:
-        start, swing, pull, finish = [24, 11, 18], [38, -6, -9], [61, -3, 3], [62, 2, 3]
+        return bloom_camera(f, b)
     else:
         start, swing, pull, finish = [63, -12, 27], [48, 9, 15], [32, 11, 7], [22, 5, 9]
     offset = lerp3(lerp3(start, swing, u), lerp3(pull, finish, w), v)
@@ -230,16 +257,32 @@ def camera(goal, positions, f):
     recoil = .22*pulse(f, NET+1, 2, 5) + .19*kick - .055*surge(f+3)
     eye = add3(anchor, scale3(offset, 1+recoil))
     look = add3(anchor, [0, 0, -2 + 8*u - 9*v + w])
-    if goal == BLOOM:
-        look[2] -= 18*smooth(span(f, NET, HIT+6))
     shock = add3(kit.shake(f, NET, 3, 2.1), kit.shake(f, HIT, 2.1, 3.3, 12))
     for beat in RELEASES[1:]:
         shock = add3(shock, kit.shake(f, beat, .96, 2))
     return eye, add3(look, shock)
 
 
+def bloom_camera(f, ball):
+    approach = smooth(span(f, 0, BLOOM_CONTACT))
+    pull = smooth(span(f, HIT, HIT+11))
+    close = pulse(f, RELEASES[2]-2, 14, 13)
+    offset = lerp3([24, 11, 18], [26, -2, -4], approach)
+    offset = lerp3(offset, [63, -4, 3], pull)
+    offset = lerp3(offset, [37, 4, 9], close)
+    recoil = .25*pulse(f, BLOOM_CONTACT+1, 1, 3)+.22*surge(f-1)-.09*surge(f+3)
+    eye = add3(ball, scale3(offset, 1+recoil))
+    look = add3(ball, [0, 0, -2+3*approach-(20-12*close)*pull])
+    shock = add3(kit.shake(f, BLOOM_CONTACT, 2, 1.9), kit.shake(f, HIT, 2.8, 2.4, 10))
+    for beat in RELEASES[1:]:
+        shock = add3(shock, kit.shake(f, beat, 1.4, 2))
+    return eye, add3(look, shock)
+
+
 def roll(goal, f):
-    lean = {ZEAL: -12, TEMPEST: 31, INFERNO: -24, BLOOM: 17}[goal]
+    if goal == BLOOM:
+        return 15*cos(pi*span(f, 0, HIT))*(1-.75*smooth(span(f, HIT, END))) - 7*pulse(f, BLOOM_CONTACT, 3, 4)+6*surge(f-1)
+    lean = {ZEAL: -12, TEMPEST: 31, INFERNO: -24}[goal]
     return lean*cos(pi*span(f, 0, HIT))*(1-smooth(span(f, NET, END))) + 5*pulse(f, HIT, 2, 8)
 
 
@@ -255,6 +298,16 @@ def motion(goal, positions):
     spins, squash = [], []
     angle = 0
     for f in FRAMES:
+        if goal == BLOOM:
+            drive = 1-smooth(span(f, NET-1, HIT))
+            torque = surge(f-2)
+            angle += 9+72*drive+19*(1-smooth(span(f, HIT, END)))+34*torque
+            tilt = 18*drive+13*surge(f)-9*sin(.31*f)
+            spins.append(euler([angle, tilt, 27*drive-15+12*torque]))
+            crush = .39*pulse(f, BLOOM_CONTACT, 1, 2)+.43*surge(f)
+            stretch = .55*pulse(f, NET, 6, 2)+.17*pulse(f, HIT-1, 1, 1)
+            squash.append([1+.39*crush-.13*stretch, 1+.45*crush-.12*stretch, 1-crush+stretch])
+            continue
         angle += 58 + 27*(1-smooth(span(f, NET, HIT))) - 34*ease_out(span(f, HIT, END), 1.7)
         spins.append(euler([angle, angle*.43 if goal == TEMPEST else angle*.11, 0]))
         crush = .68*pulse(f, HIT, 2, 5) + .32*surge(f)
@@ -431,6 +484,22 @@ def shock_front(goal):
     return [a+b[::-1] for a,b in zip(rows, rows[1:])]
 
 
+def bloom_impact():
+    rays = []
+    for i in range(25):
+        angle = tau*i/25
+        length = (1, .56, .76, .59, .48)[i%5]
+        rows = []
+        for radius, width in ((.1, .035), (.48, .08), (1, .006)):
+            a = angle+.42*radius
+            r = radius*length
+            rows.append([((r*cos(a)-side*width*sin(a), r*sin(a)+side*width*cos(a), -1.42*r),
+                          ((side+1)*.5, radius), (1, 1, 1))
+                         for side in (-1, 1)])
+        rays.extend(a+b[::-1] for a,b in zip(rows, rows[1:]))
+    return rays
+
+
 def discharge(fx, spray):
     palette = {ZEAL: zeal.RED, TEMPEST: storm.ICE, INFERNO: storm.RED, BLOOM: nightshade.DUAL}[fx.goal]
     tilt = {ZEAL: 0, TEMPEST: -13, INFERNO: 9, BLOOM: 0}[fx.goal]
@@ -452,7 +521,8 @@ def discharge(fx, spray):
     colors = spray[1:] if fx.goal == INFERNO else spray[:2]
     if fx.goal == ZEAL:
         colors.reverse()
-    flash = fx.part("release", storm.texture("spark", zeal.flare, palette, 64, 64), storm.starburst(fx.goal.command))
+    rays = bloom_impact() if fx.goal == BLOOM else storm.starburst(fx.goal.command)
+    flash = fx.part("release", storm.texture("spark", zeal.flare, palette, 64, 64), rays)
     fronts = [fx.part(f"shock{i}", tex, shock_front(fx.goal)) for i, tex in enumerate(colors)]
     for f in range(NET, END+1):
         b = fx.positions[f]
@@ -468,7 +538,12 @@ def discharge(fx, spray):
             arc.show(f, b, euler([tilt+3*sin(2*f+i), 0, 0]), [1, 1+.08*sin(f+i), 1],
                      (26+4*sin(1.8*f+i))*opening)
         age = release_age(f)
-        if 0 <= age <= 7:
+        if fx.goal == BLOOM:
+            age = f-BLOOM_CONTACT if f < HIT else age
+            if 0 <= age < 7:
+                radius = 7+10*ease_out(age/7, 2)
+                flash.show(f, b, euler([0, 0, 22*age]), radius, 30*(1-age/7))
+        elif 0 <= age <= 7:
             eye, _ = camera(fx.goal, fx.positions, f)
             u = ease_out(age/7, 2)
             center = sub3(b, [0, 0, 3+9*u])
@@ -536,6 +611,11 @@ def pressure(fx, wave, spray):
             spin = (f-HIT)*(19 if fx.goal == TEMPEST else (4-7*i))
             tr.show(f, pos, euler([0,0,spin]), [spread, min(spread, 14 if fx.goal.net == 3 else 5.4),
                     spread*(.35+.89*load)], 30*pulse(f, HIT+i, 4, 13))
+        if fx.goal == BLOOM and BLOOM_CONTACT <= f < HIT+4:
+            u = span(f, BLOOM_CONTACT, HIT+4)
+            pos = sub3(b, [0, 0, 2+13*u])
+            ring.show(f, pos, euler([0, 43, 18*f]), 4+19*ease_out(u, 2), 30*(1-u)**.72)
+            continue
         z = min(b[2]+2.4, fx.net.depth(f,b[0],b[1])-1)
         load_pulse = pulse(f, RELEASES[1], 7, 13) + pulse(f, RELEASES[2], 8, 14)
         ring.show(f, [b[0], b[1], z], euler([-27, 0, 0]), radius+2*load_pulse,
@@ -600,7 +680,10 @@ class Finish:
 
     def write(self):
         for track, _, polygons in self.parts:
-            self.net.contain(track, polygons, self.positions)
+            if self.goal == BLOOM and track.name == "release":
+                self.net.fit_attached(track, [v for poly in polygons for v, _, _ in poly], self.positions)
+            else:
+                self.net.contain(track, polygons, self.positions)
         textures = {tex["name"]: tex for _, tex, _ in self.parts}
         save(self.goal, 1, "goal", list(textures.values()), self.parts, self.scroll)
 
@@ -1011,8 +1094,9 @@ def nightshade_shot(fx):
 def special_goals():
     cases = []
     for g in GOALS:
+        bank, _ = impact_audio(g)
         cases.extend([f"        case 2, {g.command}", "        fade_out 1", f"        op_304a {g.code}",
-                      f'        load_se_bank 2, "{g.bank}"', f"        set &L3, {g.net}"])
+                      f'        load_se_bank 2, "{bank}"', f"        set &L3, {g.net}"])
         cases.append(f"        set &L4, {g.command}")
         cases.append("        break 2")
     return """    set &L3, 0
@@ -1044,6 +1128,7 @@ def special_goals():
 
 
 def main():
+    bloom.install_composite_cue_bank(BLOOM_NET_BANK, BLOOM_NET_MIXES)
     for variant in (ZEAL.variant, TEMPEST.variant):
         extend_net(variant)
     for goal, animate in zip(GOALS, (red_shift, vortex, wildfire, nightshade_shot), strict=True):
