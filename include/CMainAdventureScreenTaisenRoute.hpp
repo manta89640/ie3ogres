@@ -77,6 +77,11 @@ private:
     void loadPageSprite(int index);
     void releasePageSprite(int index);
     void restoreNodeSelection(unsigned index);
+    void createPageBuffer(int pageIndex);
+    void positionMarkers(int pageIndex, int buffer);
+    void createNodeButtons(int pageIndex);
+    void createScrollButtons();
+    BOOL changePage(int next, BOOL checkLink);
     void destroyPageBuffer(int buffer);
     void restoreMapColors();
     void positionCursor();
@@ -120,7 +125,14 @@ private:
     u8 cursorVisible;
     TaisenRouteDisplay display;
     TaisenRouteNode nodes[33];
-    u8 routeGraphics[0x52c];
+    struct MapLink {
+        s16 start;
+        s16 end;
+        s16 offsetX, offsetY;
+        u8 marked;
+        u8 unlocked;
+    } links[132];
+    int linkDisplayState;
     u8 pageNodeCounts[9];
     u8 pageState[0x27];
     u8 pageResident[16];
@@ -132,7 +144,8 @@ private:
     u8 cursorFrame;
     u8 focusState[7];
     int exitAction;
-    u8 transitionState[6];
+    unsigned pageFrames;
+    u8 transitionState[2];
     u8 loadAsync;
     TaisenRoutePageCursor cursors[10];
     char routePath[64];

@@ -10,7 +10,7 @@
 .public TaisenRouteHandleButtonFocus
 .public TaisenRouteHandleButtonPress
 .public TaisenRouteHandleMapTouch
-.public TaisenRouteChangePage
+.public _ZN31CMainAdventureScreenTaisenRoute10changePageEii
 .public _Z17BuildPracticePathPcPKcii
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN12CSprAnimCtrl6isBusyEv
@@ -205,7 +205,7 @@ _0211E3D0:
 	sub r1, r1, #1
 _0211E3E4:
 	mov r2, #0
-	bl TaisenRouteChangePage
+	bl _ZN31CMainAdventureScreenTaisenRoute10changePageEii
 _0211E3EC:
 	ldrb r0, [r9, #0x418]
 	cmp r0, #0
