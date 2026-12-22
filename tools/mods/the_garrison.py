@@ -390,28 +390,53 @@ def add_wind_hair(joints, body_nodes, frames, intensity_fn):
             joints[jname]["r"][f] = author.mul3(author.euler([ang, 0.0, 0.0]), node_r)
 
 
+def defender_finish(guard, brace, recover, draw, lock, settle, delay=0):
+    keys = []
+    for base, hit, wide, tempo in (
+        (0, T_BLOCK_KNOCK, T_CUT6_START, 1.0),
+        (SB_BASE, T_SB_HIT, T_SB_CUT6, 0.65),
+    ):
+        if base:
+            keys.append((base, guard))
+        keys.extend([
+            (base + k(hit - 0.12), guard),
+            (base + k(hit + 0.06 + delay * 0.3), brace),
+            (base + k(wide + delay), recover),
+            (base + k(wide + delay + 0.38 * tempo), draw),
+            (base + k(wide + delay + 0.68 * tempo), lock),
+            (base + k(wide + delay + 1.45 * tempo), settle),
+            ((TOTAL_FRAMES if base else BLOCK_FRAMES) - 1, settle),
+        ])
+    return keys
+
+
 def main_defender_track(body_nodes):
     """Pull the arch out of the ground, then brace for the block."""
     frames = TOTAL_FRAMES
     rig = body_rig(body_nodes)
     joints = make_empty_joints(body_nodes, frames)
 
-    def pose(waist, chest, head, reach):
+    def pose(waist, chest, gaze, reach):
         return {
-            "waist": [waist, 0, 0], "chest": [chest, 0, 0], "head": [head, 0, 0],
+            "waist": [waist, 0, 0], "chest": [chest, 0, 0], "head": [gaze - waist - chest, 0, 0],
             **arms(reach, reach),
         }
 
     ready = pose(2, -2, -2, (60, 4, 20))
-    poised = pose(-2, -5, -4, (52, -6, 18))
-    crouch = pose(14, 18, -18, (72, 14, 68, -50, -110))
-    pull = pose(3, 3, -11, (48, 30, 82, -55, -100))
-    press = pose(-3, -3, -9, (8, 28, 78, -66, -100))
-    raised = pose(-4, -8, -6, (-54, 12, 14, -84, -90))
-    catch_weight = pose(1, -5, 0, (-38, 16, 34, -78, -90))
-    guard = pose(3, 1, 10, (54, -12, 50, -26))
-    brace = pose(8, 7, 1, (48, 5, 64, -34))
-    hold = pose(2, -2, 12, (59, -10, 37, -16))
+    poised = pose(-2, -5, 4, (52, -6, 18))
+    crouch = pose(14, 18, 6, (72, 14, 68, -50, -110))
+    pull = pose(3, 3, 6, (48, 30, 82, -55, -100))
+    press = pose(-3, -3, 6, (8, 28, 78, -66, -100))
+    raised = pose(-4, -8, 8, (-54, 12, 14, -84, -90))
+    stretch = pose(-2, -5, 10, (-68, 9, 10, -82, -86))
+    sweep = pose(3, 4, 11, (-12, 10, 26, -58, -54))
+    catch_weight = pose(14, 13, 12, (46, -14, 52, -32))
+    guard = pose(5, 3, 12, (55, -8, 42, -26))
+    brace = pose(10, 9, 12, (42, 12, 58, -28))
+    recover = pose(7, 6, 12, (41, 4, 32))
+    draw = pose(3, 1, 12, (17, -12, 56, -28))
+    lock = pose(6, 5, 12, (65, -15, 25, -20))
+    settle = pose(2, -2, 12, (56, -8, 32))
 
     crouch_frame = k(T_STOMP_HIT + 0.42)
     lift_frame = k(T_RISE_START - 0.16)
@@ -427,19 +452,11 @@ def main_defender_track(body_nodes):
         (pull_frame, pull),
         (press_frame, press),
         (k(T_RISE_START + 0.55), raised),
-        (k(T_RISE_PEAK), raised),
-        (k(T_RISE_PEAK + 0.10), catch_weight),
-        (k(T_RISE_SETTLE), catch_weight),
+        (k(T_RISE_PEAK - 0.08), stretch),
+        (k(T_RISE_PEAK + 0.10), sweep),
+        (k(T_RISE_SETTLE + 0.06), catch_weight),
         (k(T_CUT5_START) - 1, guard),
-        (k(T_BLOCK_KNOCK - 0.12), guard),
-        (k(T_BLOCK_KNOCK + 0.04), brace),
-        (k(T_BLOCK_KNOCK + 0.48), hold),
-        (BLOCK_FRAMES - 1, hold),
-        (SB_BASE, guard),
-        (SB_BASE + k(T_SB_HIT - 0.12), guard),
-        (SB_BASE + k(T_SB_HIT + 0.04), brace),
-        (SB_BASE + k(T_SB_HIT + 0.48), hold),
-        (frames - 1, hold),
+        *defender_finish(guard, brace, recover, draw, lock, settle),
     ]
     euler = {name: kit.pose_track([(f, p[name]) for f, p in keys], frames) for name in ready}
     for f in range(frames):
@@ -455,15 +472,13 @@ def main_defender_track(body_nodes):
     for f in range(frames):
         joints["root"]["t"][f] = defender_position(f, 0.0, art.ARCH_Y_CREST)
         joints["root"]["r"][f] = IDENTITY
-        if f < SB_BASE:
-            t = f / KF
-            impact = t - T_BLOCK_KNOCK
-        else:
-            impact = (f - SB_BASE) / KF - T_SB_HIT
-        dip = -2.8 * squat[f] - 1.3 * pulse(f / KF, T_RISE_PEAK + 0.05, 0.06, 0.20)
-        dip -= 1.2 * pulse(impact, 0.04, 0.12, 0.32)
+        t = f / KF if f < SB_BASE else (f - SB_BASE) / KF
+        impact = t - (T_BLOCK_KNOCK if f < SB_BASE else T_SB_HIT)
+        landing = pulse(f / KF, T_RISE_SETTLE + 0.06, 0.24, 0.45)
+        dip = -2.8 * squat[f] - 2.6 * landing - 1.9 * pulse(impact, 0.06, 0.14, 0.48)
         joints["waist"]["t"][f] = [
-            0.0, joints["waist"]["t"][f][1] + (dip - 0.5) * rig["scale"], -1.5 * squat[f] * rig["scale"],
+            0.0, joints["waist"]["t"][f][1] + (dip - 0.5) * rig["scale"],
+            -(1.5 * squat[f] + 1.2 * landing) * rig["scale"],
         ]
         kit.place_foot(joints, "L", f, [stance_x, 1.45, 0.4])
         kit.place_foot(joints, "R", f, [-stance_x, 1.45, -0.4])
@@ -479,8 +494,7 @@ def main_defender_track(body_nodes):
 
 
 def partner_defender_track(body_nodes, side):
-    """Flanking Partner (side = -1 screen-left tower x=-46, +1 screen-right tower x=+46):
-    angled focus portrait, stomps outer foot hard, crosses arms horizontally across chest, rides straight up atop tower."""
+    """Stomp, balance on the tower and fold the arms again after impact."""
     frames = TOTAL_FRAMES
     rig = body_rig(body_nodes)
     joints = make_empty_joints(body_nodes, frames)
@@ -504,17 +518,31 @@ def partner_defender_track(body_nodes, side):
         "waist": [22, side * 8, side * 5], "chest": [14, -side * 6, side * 3], "head": [6, 0, 0],
         **arms((44, -22, 28), (44, -22, 28)),
     }
-    # FK-verified horizontal crossed arms across chest (right forearm cleanly tucked just below left forearm)
-    ARMS_CROSSED = {
-        "waist": [-4, -side * 6, 0], "chest": [-7, side * 4, 0], "head": [-3, 0, 0],
-        "arm1L": [75, -45, -75], "arm2L": [0, -95, 0],
-        "arm1R": [75, 40, 80],   "arm2R": [0, 90, 0],
-    }
-    ARMS_CROSSED_HIGH = {
-        "waist": [-6, -side * 8, 0], "chest": [-10, side * 5, 0], "head": [6, 0, 0],
-        "arm1L": [75, -45, -75], "arm2L": [0, -95, 0],
-        "arm1R": [75, 40, 80],   "arm2R": [0, 90, 0],
-    }
+    def stance(pitch, turn, lean, gaze, outer=None, inner=None):
+        if outer is None:
+            reach = arms((75, 45, 95, 75), (80, 40, 90, 75))
+        else:
+            reach = arms(inner, outer) if side < 0 else arms(outer, inner)
+        return {
+            "waist": [pitch * 0.45, -side * turn * 0.4, side * lean],
+            "chest": [pitch * 0.55, -side * turn * 0.6, 0],
+            "head": [gaze - pitch, side * (turn - 14), -side * lean * 0.7],
+            **reach,
+        }
+
+    crossed = stance(-11, 2, 0, -14)
+    ride = stance(9, 14, 4, 1)
+    open_arms = stance(-4, 20, 5, 6, (26, 18, 54, 18), (43, 32, 62, 28))
+    balance = stance(5, 8, -8, 12, (1, -16, 34, -20), (34, 20, 50, -25))
+    land = stance(27, 18, 9, 14, (46, -25, 28), (52, 26, 65, -32))
+    guard = stance(8, 28, 3, 15, (58, -11, 36), (55, 20, 60, -24))
+    brace = stance(21, 16, -5, 19, (32, 6, 37), (38, 32, 79, -26))
+    recover = stance(12, 24, 6, 16, (50, -12, 35), (55, 14, 45))
+    draw = stance(2, 10, -3, 10, (22, 18, 54, 12), (42, 34, 68, 35))
+    lock = stance(8, 20, 2, 18)
+    settle = stance(-2, 13, 0, 10)
+    delay = 0.08 if side < 0 else 0.23
+    landing_time = T_RISE_SETTLE + delay * 0.5
 
     keys = [
         (0, PORTRAIT),
@@ -525,14 +553,14 @@ def partner_defender_track(body_nodes, side):
         (k(T_STOMP_HIT - 0.04), STOMP_UP),
         (k(T_STOMP_HIT), STOMP_SLAM),
         (k(T_STOMP_HIT + 0.16), STOMP_SLAM),
-        (k(T_STOMP_HIT + 0.50), ARMS_CROSSED),
-        (k(T_CUT_RISE_START), ARMS_CROSSED),
-        (k(T_RISE_SETTLE), ARMS_CROSSED),
-        (k(T_CUT5_START), ARMS_CROSSED_HIGH),
-        (BLOCK_FRAMES - 1, ARMS_CROSSED_HIGH),
-        (SB_BASE, ARMS_CROSSED),
-        (SB_BASE + k(T_SB_HIT), ARMS_CROSSED_HIGH),
-        (frames - 1, ARMS_CROSSED),
+        (k(T_STOMP_HIT + 0.50), crossed),
+        (k(T_CUT_RISE_START), crossed),
+        (k(T_RISE_START + 0.14), ride),
+        (k(T_RISE_START + 0.48 + delay), open_arms),
+        (k(T_RISE_PEAK - 0.13 + delay * 0.5), balance),
+        (k(landing_time), land),
+        (k(T_CUT5_START) - 1, guard),
+        *defender_finish(guard, brace, recover, draw, lock, settle, delay),
     ]
     euler = {name: kit.pose_track([(f, p[name]) for f, p in keys], frames) for name in READY}
     apply_eulers(joints, body_nodes, euler)
@@ -549,10 +577,11 @@ def partner_defender_track(body_nodes, side):
             dip += 0.8 * pulse(t, T_STOMP_PEAK, 0.20, 0.16)
             dip -= 3.2 * pulse(t, T_STOMP_HIT + 0.04, 0.06, 0.28)
             dip -= 1.3 * pulse(t, T_RISE_START + 0.14, 0.08, 0.18)
-            dip -= 1.4 * pulse(t, T_RISE_PEAK + 0.05, 0.06, 0.20)
+            dip -= 2.3 * pulse(t, landing_time, 0.24, 0.44)
+            impact = t - T_BLOCK_KNOCK
         else:
-            t_sb = (f - SB_BASE) / KF
-            dip -= 1.2 * pulse(t_sb, T_SB_HIT + 0.04, 0.05, 0.20)
+            impact = (f - SB_BASE) / KF - T_SB_HIT
+        dip -= 1.6 * pulse(impact, 0.06 + delay * 0.3, 0.14, 0.42)
         joints["waist"]["t"][f] = [0.0, joints["waist"]["t"][f][1] + dip * rig["scale"], 0.0]
 
         stomp_sign = -1 if stomp_leg == "R" else 1
@@ -681,15 +710,38 @@ def enemy_attacker_track(body_nodes):
     return joints
 
 
-def concat_tracks(tracks):
-    out = []
-    for i in range(len(tracks[0])):
-        t, r = [], []
-        for tr in tracks:
-            t.extend(tr[i]["t"])
-            r.extend(tr[i]["r"])
-        out.append({"t": t, "r": r})
-    return out
+def player_motion(body_nodes):
+    """Keep the stomp and fall at 30 Hz and sample slower shots at lower rates."""
+    actors = [
+        ("df_s0", main_defender_track(body_nodes), "02"),
+        ("df_s1", partner_defender_track(body_nodes, -1), "00"),
+        ("df_s2", partner_defender_track(body_nodes, 1), "01"),
+        ("at_s0", enemy_attacker_track(body_nodes), None),
+    ]
+    clips = []
+    samples = []
+    for role, track, portrait in actors:
+        attacker = role == "at_s0"
+        for cut, start, end in (SHARED_CUTS + BLOCK_CUTS if attacker else ALL_CUTS):
+            span_frames = end - start
+            if attacker:
+                # One interval per second keeps fixed-point playback speeds accurate on long holds.
+                steps = span_frames if cut == "05" else math.ceil(span_frames / KF)
+            elif cut in ("00", "01", "02"):
+                steps = round(span_frames / 2) if portrait == cut else 1
+            elif cut == "03":
+                steps = span_frames
+            else:
+                steps = round(span_frames / (3 if cut.startswith("06") else 2))
+            first = len(samples)
+            samples.extend((track, start + round(i * span_frames / steps)) for i in range(steps + 1))
+            clips.append((f"{cut[:2]}_{role}{cut[2:]}", first, first + steps, SPEED * steps / span_frames))
+
+    joints = [
+        {channel: [track[node["name"]][channel][frame] for track, frame in samples] for channel in ("t", "r")}
+        for node in body_nodes
+    ]
+    return author.build_ctb(clips), author.build_nsbca("pcm", len(samples), joints)
 
 
 def build_motion_pacs():
@@ -734,34 +786,11 @@ def build_motion_pacs():
     # 3. Player motion pacs for ALL 3 body types (00=M, 01=L, 02=S)!
     pcm_entries = []
     for body_type, body_nodes in enumerate(body_rigs):
-        names = [n["name"] for n in body_nodes]
-        t_main = main_defender_track(body_nodes)
-        t_left = partner_defender_track(body_nodes, -1)
-        t_right = partner_defender_track(body_nodes, 1)
-        t_enemy = enemy_attacker_track(body_nodes)
-
-        def to_list(jdict):
-            return [jdict[nm] for nm in names]
-
-        combined = concat_tracks([to_list(t_main), to_list(t_left), to_list(t_right), to_list(t_enemy)])
-        total_p = len(combined[0]["t"])
-
-        clips = []
-        for tag, offset, cut_list in (
-            ("df_s0", 0, ALL_CUTS),
-            ("df_s1", TOTAL_FRAMES, ALL_CUTS),
-            ("df_s2", TOTAL_FRAMES * 2, ALL_CUTS),
-            ("at_s0", TOTAL_FRAMES * 3, SHARED_CUTS + BLOCK_CUTS),
-        ):
-            for nn, s, e in cut_list:
-                cname = f"{nn[:2]}_{tag}{nn[2:]}"
-                clips.append((cname, offset + s, offset + e))
-
-        pcm_nsbca = author.build_nsbca("pcm", total_p, combined)
+        pcm_ctb, pcm_nsbca = player_motion(body_nodes)
         fname = f"pcm{ACT}{body_type:02d}.pac"
         kit.write_pac(
             DATA / "model" / "char" / "pcm" / fname,
-            [("00.bin", b""), ("01.ctb", kit.clip_table(clips, SPEED)), ("02.nsbca", pcm_nsbca),
+            [("00.bin", b""), ("01.ctb", pcm_ctb), ("02.nsbca", pcm_nsbca),
              ("03.bin", b""), ("04.bin", b""), ("05.bin", b"")],
         )
         pcm_entries.append({"code": ACT * 100 + body_type, "file": fname})
@@ -779,7 +808,9 @@ class Part:
         self.poly_id, self.max_alpha, self.material = poly_id, max_alpha, material
         self.t = [[0.0, 0.0, 0.0]] * TOTAL_FRAMES
         self.r = [IDENTITY] * TOTAL_FRAMES
-        self.s = [[0.0, 0.0, 0.0]] * TOTAL_FRAMES
+        # Flat particles need no scale track on the axis perpendicular to their surface.
+        hidden = [float(all(v[0][axis] == 0 for poly in polygons for v in poly)) for axis in range(3)]
+        self.s = [hidden] * TOTAL_FRAMES
         self.alpha = [0] * TOTAL_FRAMES
 
     def show(self, f, t, r, s, alpha):
