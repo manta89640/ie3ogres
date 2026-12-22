@@ -74,6 +74,6 @@ public:
     void buildSendSyncData(void);
 
 private:
-    u32 reservedState;
+    BOOL rosterIndexed;
     u32 savedVisiblePlane;
 };

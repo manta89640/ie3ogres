@@ -67,7 +67,13 @@ def play_opening_match(core, shoot=True):
 
     # Title, New Game and the opening match, up to the shooter on the ball.
     core.run(180); touch(124, 106); core.run(811); taps(1, START); core.run(130); touch(100, 100); core.run(240)
-    touch(120, 94); core.run(100); touch(120, 100); core.run(65); touch(120, 100); core.run(40); touch(32, 64)
+    touch(120, 94); core.run(100)
+    if isinstance(core, OpeningMatchReplay):
+        # Title loading can consume an extra RNG tick. Restore the recorded states before team selection.
+        for addr, state in zip(core.random_states, (0xAB3900AB8B324951, 0x6934F780936E982F)):
+            offset = addr - 0x02000000
+            core.mv[offset:offset + 8] = state.to_bytes(8, "little")
+    touch(120, 100); core.run(65); touch(120, 100); core.run(40); touch(32, 64)
     touch(73, 173); core.run(315); taps(80)
     touch(203, 176); core.run(100); touch(127, 55); touch(228, 180); core.run(70); touch(63, 176); core.run(23)
     # Sample the drag on the same half of the two-refresh match update after loading.

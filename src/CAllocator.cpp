@@ -25,7 +25,8 @@ CAllocator::~CAllocator()
 
 void CAllocator::initArenas(OSArenaId id, void *arenaLo, void *arenaHi)
 {
-    static const u32 arenaSizes[5] = {0x150, 0x3D9, 0x2E0, 0x08, 0x100};
+    // Leave 128 KiB for scripts. The remaining space joins the main arena for large effect packs.
+    static const u32 arenaSizes[5] = {0x150, 0x3D9, 0x2E0, 0x08, 0x80};
 
     this->arenaId = id;
     this->heap = OS_CreateHeap(this->arenaId, arenaLo, arenaHi);

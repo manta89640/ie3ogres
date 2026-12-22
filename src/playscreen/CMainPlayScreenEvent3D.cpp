@@ -10,6 +10,8 @@
 #include "C3DPlaneCtrl.hpp"
 #include "C3DSpriteCtrl.hpp"
 #include "CCameraCtrl.hpp"
+#include "CAllocator.hpp"
+#include "CUnitMan.hpp"
 #include "CUtilGame.hpp"
 #include "CWirelessUtil.hpp"
 #include "GameData.hpp"
@@ -250,11 +252,51 @@ void CMainPlayScreenEvent3D::init(void)
     cam->setRotation(rot, 2, 0, FX32_ONE);
     cam->setDistance(FX32_CONST(60.0), 2, 0, FX32_ONE);
 
+    this->rosterIndexed = FALSE;
     g3DGameChar->openFiles();
     g3DGameMapObject->openFile(0, true);
     g3DGameMapObject->openFile(2, true);
     g3DGameMapObject->openFile(3, true);
     g3DGameMapObject->openFile(5, true);
+}
+
+static void indexRosterModels(SFileData &file)
+{
+    using namespace Archive;
+    PackHeader *header = static_cast<PackHeader *>(file.data);
+    if (!file.available || !header || !PackHeaderCheck(header) || header->type != PACK_TYPE_COS) return;
+
+    int slots = gActiveUnitMan->getUnitCount();
+    size_t size = sizeof(PackHeader) + slots * sizeof(PackEntry_COS);
+    if (!slots || size >= file.size) return;
+    int previousArena = gAllocator.setNextArena(0);
+    PackHeader *roster = static_cast<PackHeader *>(gAllocator.allocate(size));
+    gAllocator.setNextArena(previousArena);
+    if (!roster) return;
+
+    *roster = *header;
+    roster->fileSize = size;
+    roster->entryCount = 0;
+    PackEntry_COS *entries = reinterpret_cast<PackEntry_COS *>(roster + 1);
+    for (int slot = 0; slot < slots; ++slot) {
+        Unit *unit = gActiveUnitMan->getUnit(slot);
+        if (!unit) continue;
+        u32 code = unit->base.faceNo * 100;
+        int pos = 0;
+        while (pos < roster->entryCount && entries[pos].code < code) ++pos;
+        if (pos < roster->entryCount && entries[pos].code == code) continue;
+        s32 offset;
+        size_t length;
+        if (!PackHeaderGetOffsetAndSize(header, code, &offset, &length)) continue;
+        for (int i = roster->entryCount; i > pos; --i) entries[i] = entries[i - 1];
+        entries[pos].code = code;
+        entries[pos].offset = offset;
+        entries[pos].size = length;
+        ++roster->entryCount;
+    }
+    gAllocator.deallocate(header);
+    file.data = roster;
+    file.size = size;
 }
 
 void CMainPlayScreenEvent3D::update(BOOL param1)
@@ -270,8 +312,15 @@ void CMainPlayScreenEvent3D::update(BOOL param1)
 #ifdef ENABLE_HISSATSU_DEBUG
     if (HissatsuDebug::isActive()) {
         HissatsuDebug::onEvent3DUpdate(this->screenManager);
+        this->rosterIndexed = TRUE;
     }
 #endif
+
+    if (!this->rosterIndexed && gActiveUnitMan) {
+        // The first four archives hold hair and face models at both detail levels.
+        for (int i = 0; i < 4; ++i) indexRosterModels(g3DGameChar->modelData[i]);
+        this->rosterIndexed = TRUE;
+    }
 
     gPlayLoader.stepLoad(1);
     if (!gPlayLoader.isFadeActive()) {

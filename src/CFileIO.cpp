@@ -181,6 +181,10 @@ size_t CFileIO::readDirect(const char *path, void **dest, CAllocator *allocator,
         } else {
             this->defaultAllocator->setNextArena(prevArena);
         }
+        if (!fileBuffer) {
+            while (!FS_CloseFile(&file)) { }
+            return 0;
+        }
     }
 
     pRequest->allocator = NULL;
@@ -193,6 +197,7 @@ size_t CFileIO::readDirect(const char *path, void **dest, CAllocator *allocator,
         }
         finalBuffer = pRequest->allocator->allocate(size, 1, strategy);
         if (!finalBuffer) {
+            if (fileBuffer) this->deallocate(fileBuffer);
             while (!FS_CloseFile(&file)) { }
             
             return 0;
@@ -254,6 +259,8 @@ struct MatchGraphic {
     MICompressionHeader header;
 };
 
+static const char sCommandUiPath[] = "/data_iz/pic2d/SPSEnc.SPF_";
+
 static MatchGraphic sMatchGraphics[] = {
     {"/data_iz/pic2d/MPSAct.SPF_"},
     {"/data_iz/pic2d/cmd/mbd_c000b.pac"},
@@ -262,7 +269,7 @@ static MatchGraphic sMatchGraphics[] = {
     {"/data_iz/pic2d/team/gmdn_s.pkh"},
     {"/data_iz/pic2d/cmd/mbd_c.pkh"},
     {"/data_iz/pic2d/cmd/tcd_c.pkh"},
-    {"/data_iz/pic2d/SPSEnc.SPF_"},
+    {sCommandUiPath},
     {"/data_iz/face2d/fac.pkh"},
     {"/data_iz/face2d/fab.pkh"},
     {"/data_iz/face2d/ppu.pkh"}
@@ -381,6 +388,10 @@ size_t CFileIO::readDeferred(const char *path, void **dest, CAllocator *allocato
             request->allocator = this->defaultAllocator;
         }
 
+        // The command UI survives field teardown. Keep it out of the middle of the cutscene heap.
+        if (!strcmp(path, sCommandUiPath)) {
+            strategy = CAllocator::STRATEGY_0;
+        }
         data = request->allocator->allocate(size, 1, strategy);
         if (!data) {
             OS_LockMutex(&this->mutex);
@@ -629,10 +640,11 @@ void CFileIO::processRequests(void *arg)
             if (expected_state == STATE_ERROR) {
                 if (MI_GetCompressionType(&request->compHeader) && pthis->buffers[pthis->bufIdx] != NULL) {
                     pthis->deallocate(pthis->buffers[pthis->bufIdx]);
-                    pthis->buffers[pthis->bufIdx] = NULL;
                 }
+                pthis->buffers[pthis->bufIdx] = NULL;
                 if (request->allocator != NULL) {
                     request->allocator->deallocate(request->data);
+                    request->allocator = NULL;
                 }
                 request->state = expected_state;
             }
@@ -651,8 +663,8 @@ void CFileIO::processRequests(void *arg)
         } else if (request->state == STATE_CLOSED || request->state == STATE_CANCELLED) {
             if (MI_GetCompressionType(&request->compHeader) && pthis->buffers[pthis->bufIdx]) {
                 pthis->deallocate(pthis->buffers[pthis->bufIdx]);
-                pthis->buffers[pthis->bufIdx] = NULL;
             }
+            pthis->buffers[pthis->bufIdx] = NULL;
             if (request->state == STATE_CANCELLED && request->allocator) {
                 request->allocator->deallocate(request->data);
             }
