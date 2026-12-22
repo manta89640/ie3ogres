@@ -202,8 +202,12 @@ def glyph(kind, char):
     mask = source.crop((left, 0, right+1, source.height)).point([255 if c == ink else 0 for c in range(256)], 'L')
     if kind == 'pkup_t':
         mask.paste(0, (0, 0, mask.width, 3))
-    if kind == 'po_t' and char == 'ィ':
-        mask.paste(0, (0, 0, 3, 13))
+    if kind == 'po_t':
+        # テ and ィ overlap by three columns on the donor sheet.
+        if char == 'テ':
+            mask.paste(0, (12, 13, 15, mask.height))
+        elif char == 'ィ':
+            mask.paste(0, (0, 0, 3, 13))
     if kind == 'pkup_t' and char == 'テ':
         mask.paste(0, (5, 10, 6, 14))
     if char == 'ヴァ' and kind == 'pkup_t':

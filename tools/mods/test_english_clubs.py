@@ -103,6 +103,14 @@ def test_liverpool_dakuten():
             assert strokes == [False, *line, False, *line, False], (kind, row)
 
 
+def test_city_formation_title():
+    title = source_label('po_t', FIRST_TEAM+5)
+    assert title.tobytes() == club_label('po_t', 5, 'マンシティ').tobytes()
+    assert title.crop((93, 10, 96, 13)).getextrema() == (15, 15)
+    assert title.crop((93, 19, 98, 27)).getbbox() is None
+    assert title.crop((101, 22, 104, 25)).getextrema() == (15, 15)
+
+
 def test_art():
     palettes = portrait_palettes()
     assert (BUILT / 'face2d/ppu.pkb').read_bytes() == (DATA / 'face2d/ppu.pkb').read_bytes()
@@ -147,5 +155,6 @@ if __name__ == '__main__':
     test_route()
     test_scouts()
     test_liverpool_dakuten()
+    test_city_formation_title()
     test_art()
     print('English club route, 96 scouts, music, rewards, badges and kits OK')
