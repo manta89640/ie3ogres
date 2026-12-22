@@ -61,7 +61,7 @@ int C3DGameBase::openFile(int idx, bool defer)
     return 1;
 }
 
-int C3DGameBase::detachFile(int idx)
+int C3DGameBase::isFileLoadPending(int idx)
 {
     if (idx >= this->fileCount) {
         return -1;

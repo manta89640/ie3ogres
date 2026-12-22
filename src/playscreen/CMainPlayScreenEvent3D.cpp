@@ -21,106 +21,43 @@ void CMainPlayScreenEvent3D::startWirelessSync(void)
     gWirelessUtil.setSyncMode(0x0c);
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_common_subs off
 void CMainPlayScreenEvent3D::applyReceivedSyncData(void)
 {
-    SWirelessMatchPacket *pkt = GetWirelessRecvPacket(0, 0);
-    gGameData.matchFlags = pkt->payload.matchFlags;
-    gGameData.matchTime = pkt->payload.matchTime;
-    gGameData.matchPhase = pkt->payload.getMatchPhase();
-    pkt->payload.applySyncUnits();
+    SWirelessMatchPacket *packet = GetWirelessRecvPacket(0, 0);
+    gGameData.matchFlags = packet->payload.matchFlags;
+    gGameData.matchTime = packet->payload.matchTime;
+    gGameData.matchPhase = packet->payload.getMatchPhase();
+    packet->payload.applySyncUnits();
 
-    if (pkt->payload.getSyncType() != 13) {
+    if (packet->payload.getSyncType() != 13) {
         return;
     }
-    if (pkt->payload.eventCount < 0) {
+    if (packet->payload.eventCount < 0) {
         return;
     }
-    if (pkt->payload.eventFlags == 0) {
+    if (packet->payload.eventFlags == 0) {
         return;
     }
 
-    MatchEventSyncRecord *rec = gUtilGame->getActiveEventRecord();
-    if (rec == NULL) {
+    MatchEventSyncRecord *event = gUtilGame->getActiveEventRecord();
+    if (event == NULL) {
         return;
     }
-    if (rec->eventType != pkt->payload.eventType) {
+    if (event->eventType != packet->payload.eventType) {
         return;
     }
-    if (gUtilGame->getEventRecordCount(rec->eventType) == pkt->payload.eventCount &&
-        rec->eventParam == pkt->payload.eventParam) {
-        if (rec->eventFlags != pkt->payload.eventFlags) {
-            rec->eventFlags = pkt->payload.eventFlags;
+    int eventCount = gUtilGame->getEventRecordCount(event->eventType);
+    if (eventCount == packet->payload.eventCount &&
+        event->eventParam == packet->payload.eventParam) {
+        if (event->eventFlags != packet->payload.eventFlags) {
+            event->eventFlags = packet->payload.eventFlags;
             gUtilGame->markEventSynced(TRUE);
         }
     }
 }
-#else // NONMATCHING
-// clang-format off
-extern "C" void _Z21GetWirelessRecvPacketii(void);
-extern "C" void _ZN21SWirelessMatchPayload13getMatchPhaseEv(void);
-extern "C" void _ZN21SWirelessMatchPayload14applySyncUnitsEv(void);
-extern "C" void _ZN21SWirelessMatchPayload11getSyncTypeEv(void);
-extern "C" void _ZN9CUtilGame20getActiveEventRecordEv(void);
-extern "C" void _ZN9CUtilGame19getEventRecordCountEh(void);
-extern "C" void _ZN9CUtilGame15markEventSyncedEi(void);
-
-asm void CMainPlayScreenEvent3D::applyReceivedSyncData(void)
-{
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r0, #0
-    mov r1, r0
-    bl _Z21GetWirelessRecvPacketii
-    mov r5, r0
-    ldr r1, [r5, #4]
-    ldr r4, =gGameData
-    add r0, r5, #4
-    str r1, [r4]
-    ldr r1, [r5, #8]
-    str r1, [r4, #4]
-    bl _ZN21SWirelessMatchPayload13getMatchPhaseEv
-    strb r0, [r4, #0x8f]
-    add r0, r5, #4
-    bl _ZN21SWirelessMatchPayload14applySyncUnitsEv
-    add r0, r5, #4
-    bl _ZN21SWirelessMatchPayload11getSyncTypeEv
-    cmp r0, #0xd
-    ldmnefd sp!, {r4, r5, r6, pc}
-    ldrsh r0, [r5, #0x30]
-    cmp r0, #0
-    ldmltfd sp!, {r4, r5, r6, pc}
-    ldr r0, [r5, #0x28]
-    cmp r0, #0
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    ldr r6, =gUtilGame
-    ldr r0, [r6]
-    bl _ZN9CUtilGame20getActiveEventRecordEv
-    movs r4, r0
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    ldrb r1, [r4, #6]
-    ldrb r0, [r5, #0x2e]
-    cmp r1, r0
-    ldmnefd sp!, {r4, r5, r6, pc}
-    ldr r0, [r6]
-    bl _ZN9CUtilGame19getEventRecordCountEh
-    ldrsh r1, [r5, #0x30]
-    cmp r0, r1
-    ldreqsh r1, [r4, #4]
-    ldreqsh r0, [r5, #0x2c]
-    cmpeq r1, r0
-    ldmnefd sp!, {r4, r5, r6, pc}
-    ldr r1, [r4]
-    ldr r0, [r5, #0x28]
-    cmp r1, r0
-    ldmeqfd sp!, {r4, r5, r6, pc}
-    str r0, [r4]
-    ldr r0, [r6]
-    mov r1, #1
-    bl _ZN9CUtilGame15markEventSyncedEi
-    ldmfd sp!, {r4, r5, r6, pc}
-}
-// clang-format on
-#endif // NONMATCHING
+#pragma pop
 
 BOOL CMainPlayScreenEvent3D::receiveWirelessData(void)
 {
@@ -151,80 +88,39 @@ void CMainPlayScreenEvent3D::buildSendSyncData(void)
     payload->eventType = rec->eventType;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_propagation off
 BOOL CMainPlayScreenEvent3D::writeWirelessData(void)
 {
+    int sceneId = SCENE_PLAY_EVENT_3D;
+    SWirelessMatchPacket *packet = &gWirelessSendPacket;
     u8 isHost = gWirelessUtil.isHost;
-    gWirelessSendPacket.sceneId = SCENE_PLAY_EVENT_3D;
+    packet->sceneId = sceneId;
     if (isHost != 0) {
         this->buildSendSyncData();
     }
     return TRUE;
 }
-#else // NONMATCHING
-// clang-format off
-extern "C" void _ZN22CMainPlayScreenEvent3D17buildSendSyncDataEv(void);
-
-asm BOOL CMainPlayScreenEvent3D::writeWirelessData(void)
-{
-    stmfd sp!, {r3, lr}
-    ldr r1, =gWirelessUtil
-    ldr r2, =gWirelessSendPacket
-    ldrb r1, [r1, #0x64]
-    mov r3, #0x36
-    strb r3, [r2, #2]
-    cmp r1, #0
-    beq _done
-    bl _ZN22CMainPlayScreenEvent3D17buildSendSyncDataEv
-_done:
-    mov r0, #1
-    ldmfd sp!, {r3, pc}
-}
-// clang-format on
-#endif // NONMATCHING
+#pragma pop
 
 BOOL CMainPlayScreenEvent3D::canSendWirelessData(void)
 {
     return TRUE;
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_rebuildconditionals off
 BOOL CMainPlayScreenEvent3D::isWirelessSyncActive(void)
 {
     if (g3DGameChar->isLoading() == TRUE) {
         return FALSE;
     }
-    if (g3DGameMapObject->detachFile(-1) == TRUE) {
+    if (g3DGameMapObject->isFileLoadPending(-1) == TRUE) {
         return FALSE;
-    } else {
-        return TRUE;
     }
+    return TRUE;
 }
-#else // NONMATCHING
-// clang-format off
-extern "C" void _ZN11C3DGameChar9isLoadingEv(void);
-extern "C" void _ZN11C3DGameBase10detachFileEi(void);
-
-asm BOOL CMainPlayScreenEvent3D::isWirelessSyncActive(void)
-{
-    stmfd sp!, {r3, lr}
-    ldr r0, =g3DGameChar
-    ldr r0, [r0]
-    bl _ZN11C3DGameChar9isLoadingEv
-    cmp r0, #1
-    moveq r0, #0
-    ldmeqfd sp!, {r3, pc}
-    ldr r0, =g3DGameMapObject
-    mvn r1, #0
-    ldr r0, [r0]
-    bl _ZN11C3DGameBase10detachFileEi
-    cmp r0, #1
-    moveq r0, #0
-    movne r0, #1
-    ldmfd sp!, {r3, pc}
-}
-// clang-format on
-#endif // NONMATCHING
+#pragma pop
 
 void CMainPlayScreenEvent3D::init(void)
 {
@@ -261,7 +157,7 @@ void CMainPlayScreenEvent3D::update(BOOL param1)
     if (g3DGameChar->isLoading() == TRUE) {
         return;
     }
-    if (g3DGameMapObject->detachFile(-1) == TRUE) {
+    if (g3DGameMapObject->isFileLoadPending(-1) == TRUE) {
         return;
     }
 
@@ -289,7 +185,8 @@ void CMainPlayScreenEvent3D::update(BOOL param1)
     }
 }
 
-#ifdef NONMATCHING
+#pragma push
+#pragma opt_propagation off
 void CMainPlayScreenEvent3D::close(void)
 {
     g3DDevice->setClearColor(0, 0, 0);
@@ -302,54 +199,4 @@ void CMainPlayScreenEvent3D::close(void)
     g3DGameMapObject->closeFile(3);
     g3DGameMapObject->closeFile(5);
 }
-#else // NONMATCHING
-// clang-format off
-extern "C" void _ZN9C3DDevice13setClearColorEthi(void);
-extern "C" void _ZN13C3DSpriteCtrl7releaseEv(void);
-extern "C" void _ZN12C3DPlaneCtrl7releaseEv(void);
-extern "C" void _ZN11C3DGameChar10closeFilesEv(void);
-extern "C" void _ZN11C3DGameBase9closeFileEi(void);
-
-asm void CMainPlayScreenEvent3D::close(void)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    ldr r1, =g3DDevice
-    mov r4, #0
-    mov r5, r0
-    ldr r0, [r1]
-    mov r1, r4
-    mov r2, r4
-    mov r3, r4
-    bl _ZN9C3DDevice13setClearColorEthi
-    mov r1, #0x4000000
-    ldr r0, [r1]
-    ldr r2, [r5, #0xc]
-    bic r0, r0, #0x1f00
-    orr r2, r0, r2, lsl #8
-    ldr r0, =g3DSpriteCtrl
-    str r2, [r1]
-    ldr r0, [r0]
-    bl _ZN13C3DSpriteCtrl7releaseEv
-    ldr r0, =g3DPlaneCtrl
-    ldr r0, [r0]
-    bl _ZN12C3DPlaneCtrl7releaseEv
-    ldr r0, =g3DGameChar
-    ldr r0, [r0]
-    bl _ZN11C3DGameChar10closeFilesEv
-    ldr r5, =g3DGameMapObject
-    mov r1, r4
-    ldr r0, [r5]
-    bl _ZN11C3DGameBase9closeFileEi
-    ldr r0, [r5]
-    mov r1, #2
-    bl _ZN11C3DGameBase9closeFileEi
-    ldr r0, [r5]
-    mov r1, #3
-    bl _ZN11C3DGameBase9closeFileEi
-    ldr r0, [r5]
-    mov r1, #5
-    bl _ZN11C3DGameBase9closeFileEi
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-// clang-format on
-#endif // NONMATCHING
+#pragma pop

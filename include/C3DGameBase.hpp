@@ -19,7 +19,7 @@ public:
     void initFiles(int count);
     void closeFiles(void);
     int openFile(int idx, bool defer);
-    int detachFile(int idx);
+    int isFileLoadPending(int idx);
     void closeFile(int idx);
 
     int fileCount;

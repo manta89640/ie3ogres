@@ -1467,13 +1467,13 @@ FUN_ov0_020bdeb8: ; 0x020BDEB8
 	ldr r0, _020BDF9C ; =g3DGameMapObject
 	mvn r1, #0
 	ldr r0, [r0]
-	bl _ZN11C3DGameBase10detachFileEi
+	bl _ZN11C3DGameBase17isFileLoadPendingEi
 	cmp r0, #1
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _020BDFA0 ; =g3DGameMap
 	mov r1, #5
 	ldr r0, [r0]
-	bl _ZN11C3DGameBase10detachFileEi
+	bl _ZN11C3DGameBase17isFileLoadPendingEi
 	cmp r0, #1
 	ldmgefd sp!, {r3, r4, r5, pc}
 	ldr r4, _020BDFA4 ; =0x020AF81C
@@ -1758,12 +1758,12 @@ _020BE218:
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, [r5]
 	mov r1, #3
-	bl _ZN11C3DGameBase10detachFileEi
+	bl _ZN11C3DGameBase17isFileLoadPendingEi
 	cmp r0, #1
 	ldmgefd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, [r5]
 	mov r1, r8
-	bl _ZN11C3DGameBase10detachFileEi
+	bl _ZN11C3DGameBase17isFileLoadPendingEi
 	cmp r0, #1
 	ldmgefd sp!, {r4, r5, r6, r7, r8, pc}
 	mov r5, #0x83

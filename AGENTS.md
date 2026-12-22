@@ -191,6 +191,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - For a screen split across objects, the first declared non-inline override selects the vtable and destructor TU.
   In overlay 104, declaring updateLate before init keeps the inherited slots intact and the destructors last.
 
+- When a final boolean test emits the two conditional moves in reverse order, try
+  `#pragma opt_rebuildconditionals off` around the function (see CMainPlayScreenEvent3D).
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip
