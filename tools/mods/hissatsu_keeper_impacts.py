@@ -84,13 +84,13 @@ def camera(goal, f, ball):
     start, close, pull = {
         ZEAL: ([-32, -6, 22], [-28, 1, 5], [-56, -7, 23]),
         TEMPEST: ([36, 6, 17], [31, -6, 15], [58, -5, 18]),
-        BLOOM: ([-69, 7, 8], [-71, -3, -17], [-76, 8, -12]),
+        BLOOM: ([-69, 7, 8], [-77, -3, -15], [-105, 12, -68]),
         INFERNO: ([-43, -6, -9], [-39, 10, -16], [-60, 7, 15]),
     }[goal]
     offset = FIELD_OFFSET[goal]
     hold = [ball[0], ball[1], min(-421+offset,ball[2])-4]
     if goal == BLOOM:
-        hold[2] += 20
+        hold[2] += 23+24*exit_shot
         hold[1] += 2
     anchor = lerp3([0, 11, -429+offset], hold, wind)
     if f > BREAK and goal != BLOOM:
@@ -206,7 +206,7 @@ class KeeperImpact:
                 spread = 1-.5*resist+.08*beat+.035*force
                 inferno.show(f, b, eye, flight, 1-.57*resist, spread, .77-.3*resist+.08*beat)
             elif self.goal == BLOOM:
-                flowers.show(f, b, eye, flight, 1-.31*resist, beat, CONTACT)
+                flowers.show(f, b, eye, flight, 1-.31*resist, beat)
             else:
                 behind = kit.sub3(b, scale3(flight, length))
                 beam.show(f, lerp3(b,behind,.5), kit.ribbon(behind,b,eye), [8+4*beat, length*.5, 1], 28)

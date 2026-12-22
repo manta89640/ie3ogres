@@ -349,12 +349,14 @@ class Net:
             track.s[f] = [scale[0]*limit, scale[1]*limit, scale[2]]
 
     def contain(self, track, polygons, path):
+        if track.name.startswith(("root", "tip", "flower")):
+            return
         samples = {tuple(v) for poly in polygons for v, _, _ in poly}
         for poly in polygons:
             for p, q in zip(poly, poly[1:]+poly[:1]):
                 samples.add(tuple(lerp3(p[0], q[0], .5)))
         if track.name in ("redSun", "heat", "star", "shot_head", "shot_trail", "bolt0", "bolt1", "embers",
-                          "contact", "arc0", "arc1", "inner", "outer", "core", "flare", "plume", "root0", "root1", "root2"):
+                          "contact", "arc0", "arc1", "inner", "outer", "core", "flare", "plume"):
             self.fit_attached(track, samples, path)
             return
         fit = [1.0]*len(FRAMES)
@@ -539,7 +541,7 @@ def pressure(fx, wave, spray):
         ring.show(f, [b[0], b[1], z], euler([-27, 0, 0]), radius+2*load_pulse,
                   30*pulse(f, HIT-1, 6, 8)+21*load_pulse)
 
-    count = 13 if fx.goal == BLOOM else 16
+    count = 10 if fx.goal == BLOOM else 16
     for i in range(count):
         track = fx.part(f"rebound{i}", spray[i % len(spray)])
         angle = tau*i/count
@@ -783,28 +785,110 @@ def wildfire(fx):
         flight.show(f, b, eye, axis, run*(1-.39*squeeze), run*(1-.36*squeeze), .52-.32*squeeze)
 
 
-def crown_tip(side):
-    return [9, side*10, -25] if side else [9, 0, -38]
+def bark_surface(surfaces, sign, height, z):
+    # Interpolate the reveal distance on the camera-facing bark at the bud's height and depth.
+    hits = []
+    for root, mesh in surfaces:
+        for face in mesh:
+            for i in range(1, len(face)-1):
+                (p, uv, _), (q, st, _), (r, xy, _) = face[0], face[i], face[i+1]
+                u, v = sub3(q, p), sub3(r, p)
+                det = u[1]*v[2]-u[2]*v[1]
+                if abs(det) < .0001:
+                    continue
+                a = ((height-p[1])*v[2]-(z-p[2])*v[1])/det
+                b = ((z-p[2])*u[1]-(height-p[1])*u[2])/det
+                if min(a, b, 1-a-b) >= 0:
+                    x = p[0]+a*u[0]+b*v[0]
+                    distance = bloom.MASK_SPAN*((1-a-b)*uv[1]+a*st[1]+b*xy[1])
+                    hits.append((x, root, distance))
+    return max(hits, key=lambda hit: sign*hit[0])
 
 
-def crown_root(side):
-    def center(s):
-        t = s/32
-        x, y, z = crown_tip(side)
-        curl = sin(pi*t)
-        if side:
-            return [x*t**5-2*curl, y*smooth(t)-side*1.5*sin(tau*t), z*ease_out(t, 2.3)]
-        return [x*t**5-5*curl, 2*sin(tau*t), z*ease_out(t, 1.8)]
+class BloomTrail:
+    def __init__(self, fx, path, keeper):
+        self.path = path
+        self.keeper = keeper
+        self.sign = -1 if keeper else 1
+        self.distance = []
+        self.stations = []
+        # Recoil at the gloves or net must leave the grown trail in place.
+        for point in path:
+            depth = self.sign*(point[2]-path[0][2])
+            if not self.stations or depth > self.stations[-1][0]:
+                self.stations.append((depth, point))
+            self.distance.append(self.stations[-1][0])
 
-    def thickness(s):
-        radius = .69*bloom.SPINE_R if side else bloom.SPINE_R
-        return (.5+radius*smooth(span(s, 0, 15)))*(1+.1*sin(s*.43))*(1-.86*smooth(span(s, 20, 32)))
+        bark, tip, petals = nightshade.build(["db_bark", "db_tip", "db_petal"])
+        self.tips = []
+        self.flowers = []
+        self.surfaces = []
+        for i, lag in enumerate((bloom.TIP_GAP+1.8*bloom.SPINE_R, 26, 32)):
+            root = self.trunk(i, lag)
+            mesh = bloom.tube_polygons(root, 0, root.length, 12 if keeper else 8, 0)
+            wood = fx.part(root.name, bark, mesh)
+            wood.max_alpha = 31
+            for f in range(len(path)):
+                wood.show(f, [0, 0, 0])
+            fx.scroll[root.name] = (True, [bloom.mask_offset(root.front(f), 0) for f in range(len(path))])
+            cone = fx.part(f"tip{i}", tip, bloom.cone_polygons(outer=i != 0))
+            cone.max_alpha = 31
+            self.tips.append((cone, root))
+            self.surfaces.append((root, mesh))
 
-    root = bloom.Root("coil", center, thickness, None, 32, 6, 4+2*side)
-    mesh = bloom.tube_polygons(root, 0, root.length, 3, 0)
-    for face in mesh[-root.sides:]:
-        mesh.append([face[2], face[3], (center(root.length), (.5, 0), (1, 1, 1))])
-    return [[(pos, (u, 0), color) for pos, (u, v), color in face] for face in mesh]
+        buds = ([(126, 15, 15), (104, 24, 8), (151, 11, 13), (182, 18, 16), (218, 12, 17),
+                 (256, 24, 13), (291, 14, 19), (328, 18, 15), (367, 12, 17), (403, 23, 16)] if keeper
+                else [(99, 17, 15), (108, 24, 7), (104, 9, 7)])
+        for i, (s, height, size) in enumerate(buds):
+            point, start = self.attachment(s, height)
+            flower = fx.part(f"flower{i}", petals, bloom.flower_polygons())
+            flower.max_alpha = 31
+            self.flowers.append((flower, point, start, size))
+
+    def trunk(self, i, lag):
+        return bloom.Root(f"root{i}", lambda s: self.center(i, s), lambda s: self.radius(i, s),
+                          lambda f: max(0, self.distance[f]-lag), self.distance[-1]-lag, 5 if i else 6, 2*i+2)
+
+    def sample(self, s):
+        for (a, p), (b, q) in zip(self.stations, self.stations[1:]):
+            if s <= b:
+                return lerp3(p, q, span(s, a, b))
+        return self.stations[-1][1][:]
+
+    def center(self, i, s):
+        point = self.sample(s)
+        point[1] = max(point[1], 15)
+        if i:
+            angle = tau*s/163 + (pi if i == 2 else 0)
+            point[0] += 14*sin(angle)
+            point[1] = max(10, min(22, point[1]+2+8*cos(angle)))
+        return point
+
+    def radius(self, i, s):
+        radius = (bloom.SPINE_R, 10.6, 9.8)[i]
+        return radius*(.84+.08*sin(s*.24+i)+.06*cos(s*.37))*ease_out(s/24)
+
+    def attachment(self, s, height):
+        z = self.path[0][2]+self.sign*s
+        x, root, distance = bark_surface(self.surfaces, self.sign, height, z)
+        start = next(f for f in range(len(self.path)) if root.front(f) >= distance)
+        return [x, height, z], start
+
+    def show(self, f, b, eye, beat):
+        for i, (cone, root) in enumerate(self.tips):
+            front = root.front(f)
+            if front <= 0:
+                continue
+            base = root.centre(front)
+            target = sub3(b, scale3(unit(sub3(b, base)), (bloom.TIP_GAP, 8, 12)[i]))
+            radius = root.radius(front)*(1 if self.keeper else .85)
+            cone.show(f, base, kit.aim(sub3(target, base)), [radius, radius, dist(base, target)])
+        for i, (flower, point, start, size) in enumerate(self.flowers):
+            age = (f-start)/bloom.KF
+            opening = bloom.bloom_scale(age*(2 if self.keeper and i >= 3 else 1), 0, size*(1+.04*sin(age*7)+.03*beat))
+            if opening:
+                petals, twist = opening
+                flower.show(f, point, billboard(point, eye, twist+i*37+5*sin(age*4)), petals)
 
 
 def witch_fire_head():
@@ -833,15 +917,9 @@ def compressed_fire():
 class BloomFlight:
     def __init__(self, fx, keeper=False):
         self.keeper = keeper
-        flame, glow, aura, bark, petals, self.ring, self.spark = nightshade.build([
-            "db_flame", "db_glow", "db_aura", "db_bark", "db_petal", "db_ring", "db_spark"])
-        self.crown = []
-        for i, side in enumerate((0, 1, -1)):
-            root = fx.part(f"root{i}", bark, crown_root(side))
-            flower = fx.part(f"flower{i}", petals, bloom.flower_polygons())
-            root.max_alpha = flower.max_alpha = 31
-            self.crown.append((side, root, flower))
-
+        self.trail = BloomTrail(fx, fx.path if keeper else fx.positions, keeper)
+        flame, glow, aura, self.ring, self.spark = nightshade.build([
+            "db_flame", "db_glow", "db_aura", "db_ring", "db_spark"])
         self.inner = fx.part("inner", flame, bloom.flame_cone_polygons(tint=(.42, 1, .34)))
         self.outer = fx.part("outer", flame, bloom.flame_cone_polygons(tint=(.94, .42, 1), seed=1.9))
         fx.scroll["inner"] = (True, -2.6/bloom.KF)
@@ -851,7 +929,7 @@ class BloomFlight:
         if not keeper:
             self.plume = fx.part("plume", aura, compressed_fire())
 
-    def show(self, f, b, eye, axis, run, beat, contact):
+    def show(self, f, b, eye, axis, run, beat):
         t = bloom.A_END+f/bloom.KF
         throb = .5+.5*sin(t*24)
         facing = kit.aim(axis)
@@ -865,34 +943,14 @@ class BloomFlight:
         self.flare.show(f, b, billboard(b, eye, t*180), [radius, radius, 1-.97*press], 28)
         if not self.keeper:
             self.plume.show(f, b, kit.IDENTITY, [1, .8+.13*throb, 1.04+.12*beat+.04*sin(f)], 26*press)
-        for i, (side, root, flower) in enumerate(self.crown):
-            start = contact-4+6*i
-            grow = ease_out(span(f, start, start+11), 2)
-            if not grow:
-                continue
-            sway = .96+.04*sin(.36*f+i)+.07*beat
-            if not self.keeper:
-                rot = kit.IDENTITY
-                depth = 1.13 if side == 1 else .99
-                scale = [grow, grow*((.73 if side else .93)+.04*sin(.24*f+i)), grow*(depth+.04*cos(.17*f+i))]
-            else:
-                rot = facing
-                depth = .76 if side else .86
-                scale = [grow, grow*sway, grow*(depth+.04*cos(.17*f+i))]
-            root.show(f, b, rot, scale)
-            tip = add3(b, kit.apply3([v*s for v,s in zip(crown_tip(side), scale)], rot))
-            size = 6 if side else bloom.CROWN[0][3]*(.87 if self.keeper else .74)
-            opening = bloom.bloom_scale((f-start-8)/bloom.KF, 0, size*grow*sway)
-            if opening:
-                petals, twist = opening
-                flower.show(f, tip, billboard(tip, eye, twist+9*sin(.23*f)+side*25), petals)
+        self.trail.show(f, b, eye, beat)
 
 
 def nightshade_shot(fx):
     flight = BloomFlight(fx)
     pressure(fx, flight.ring, [flight.spark, storm.texture("violet", storm.brush, nightshade.PURPLE)])
     for f, b, eye, axis, run, _ in fx.frames():
-        flight.show(f, b, eye, axis, run, surge(f), NET)
+        flight.show(f, b, eye, axis, run, surge(f))
 
 
 def special_goals():

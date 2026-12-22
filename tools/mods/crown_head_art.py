@@ -111,11 +111,13 @@ def save(move, slot, name, textures, parts, scroll=None):
                            polyId=16*slot+i, alpha=tr.max_alpha, quadStrips=True, depthUpdate=tr.max_alpha == 31))
         if scroll and tr.name in scroll:
             repeat_s, step = scroll[tr.name]
-            meshes[-1]["repeat"] = (repeat_s, True)
+            keyed = isinstance(step, list)
+            meshes[-1]["repeat"] = (repeat_s, not keyed)
+            offsets = [round((step[f] if keyed else step*f)*4096) for f in keys]
             scrolling.append(dict(name=tr.name,
                 scaleS=dict(last=frames, flags=48, const=4096), scaleT=dict(last=frames, flags=48, const=4096),
                 rotation=dict(last=frames, flags=32, const=0x10000000), transS=dict(last=frames, flags=48, const=0),
-                transT=dict(last=frames, flags=0, data=[round(step*f*4096) for f in keys])))
+                transT=dict(last=frames, flags=0, data=offsets)))
         joints.append({k: [getattr(tr, k)[f] for f in keys] for k in "trs"})
         mats.append(dict(name=tr.name, diffuse=white, ambient=white, specular=black, emission=black,
                          alpha=dict(info=frames, data=[tr.a[f] for f in keys])))

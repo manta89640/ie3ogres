@@ -147,24 +147,46 @@ def test_bloom_flight():
             assert layers["plume"]["t"] == positions and min(opacity["plume"][contact:]) >= 25
         else:
             assert min(scale[0] for scale in layers["flare"]["s"][keeper.BREAK:]) >= 32
-        for i, side in enumerate((0, 1, -1)):
-            root, bud = layers[f"root{i}"], layers[f"flower{i}"]
-            points = list(zip(*[iter(geometry[f"root{i}"]["positions"])]*3))
-            assert tuple(goals.crown_tip(side)) in points
-            middle = [y for x,y,z in points if -23 < z < -16]
-            assert max(middle)-min(middle) > goals.bloom.SPINE_R*(1.25 if side else 1.6)
-            sprout = next(f for f, scale in enumerate(root["s"]) if scale[0])
+        offsets = nsbta.decode((kit.DATA/path/"05.nsbta").read_bytes())["anims"][0]["materials"]
+        masks = {m["name"]: m["transT"]["data"] for m in offsets}
+        sign = 1 if code == goals.BLOOM.code else -1
+        surfaces = []
+        for i, lag in enumerate((goals.bloom.TIP_GAP+1.8*goals.bloom.SPINE_R, 26, 32)):
+            name = f"root{i}"
+            root, tip = layers[name], layers[f"tip{i}"]
+            assert all(root[k] == [root[k][0]]*len(positions) for k in "trs")
+            points = list(zip(*[iter(geometry[name]["positions"])]*3))
+            uvs = zip(*[iter(geometry[name]["uvs"])]*2)
+            vertices = zip(points, uvs, geometry[name]["bind"], strict=True)
+            surfaces.append((name, list(zip(*[vertices]*3, strict=True))))
+            middle = [y for x,y,z in points if abs(sign*(z-positions[0][2])-84) < 8]
+            assert max(middle)-min(middle) > goals.bloom.SPINE_R*(1.25 if i else 1.6)
+            distance = 0
+            for f, point in enumerate(positions):
+                distance = max(distance, sign*(point[2]-positions[0][2]))
+                front = max(0, distance-lag)
+                assert abs(masks[name][f]/4096-goals.bloom.mask_offset(front, 0)) < .001
+                if front:
+                    assert abs(sign*(tip["t"][f][2]-positions[0][2])-front) < .01
+                    axis = kit.apply3([0, 0, tip["s"][f][2]], tip["r"][f])
+                    end_point = kit.add3(tip["t"][f], axis)
+                    assert abs(dist(end_point, point)-(goals.bloom.TIP_GAP, 8, 12)[i]) < .01
+        openings = []
+        for name, bud in layers.items():
+            if not name.startswith("flower"):
+                continue
             opening = next(f for f, scale in enumerate(bud["s"]) if scale[0])
-            assert sprout < opening and bud["s"][opening][0] < bud["s"][opening][2]
-            assert contact < opening < end-10
-            assert all(scale[0] > (4 if side else 14) for scale in bud["s"][opening+9:])
-            assert root["t"][sprout:] == positions[sprout:]
-            for f, size in enumerate(bud["s"]):
-                if not size[0]:
-                    continue
-                offset = [v*s for v,s in zip(goals.crown_tip(side), root["s"][f])]
-                tip = kit.add3(root["t"][f], kit.apply3(offset, root["r"][f]))
-                assert dist(tip, bud["t"][f]) < .02, (code, i, f)
+            openings.append(opening)
+            x, y, z = bud["t"][opening]
+            bark, trunk, distance = goals.bark_surface(surfaces, sign, y, z)
+            assert abs(x-bark) < .02
+            arrival = next(f for f, t in enumerate(masks[trunk]) if t/4096+distance/goals.bloom.MASK_SPAN <= .5)
+            assert opening == arrival+1 and bud["s"][opening][0] < bud["s"][opening][2]
+            assert all(p == [x, y, z] for p in bud["t"][opening:])
+            assert bud["s"][-1][0] > (14 if name == "flower0" else 4)
+        assert len(openings) >= 3
+        if code == goals.BLOOM.code+10:
+            assert min(openings) <= contact and max(openings) > keeper.BREAK+20
 
 
 def test_trails():
@@ -172,7 +194,15 @@ def test_trails():
         for code in (goal.code, goal.code+10):
             path = effect_path(code)
             textures = kit.api.texture_sources([path+"/01.nsbmd"])
-            tips = [name for name in textures if name.endswith("_tip")]
+            if goal == goals.BLOOM:
+                for name in ("db_tip", "db_bark"):
+                    width, height, rgba = kit.api.nsbtx.decode(textures[name][1], name)
+                    alpha = rgba[3::4]
+                    if name == "db_tip":
+                        assert min(alpha) == 255
+                    else:
+                        assert min(alpha[:width]) == 255 and not any(alpha[-width:])
+            tips = [name for name in textures if name.endswith("_tip") and name != "db_tip"]
             assert tips or goal == goals.INFERNO or (goal == goals.BLOOM and code != goal.code), code
             for name in tips:
                 width, height, rgba = kit.api.nsbtx.decode(textures[name][1], name)
