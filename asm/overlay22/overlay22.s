@@ -2250,7 +2250,7 @@ _0211BE2C:
 	bl FUN_020726e4
 	mov r0, r9
 	mov r1, r7
-	bl FUN_020729dc
+	bl _ZN11CLogicThink16setNextItemLevelEi
 	ldrb r0, [r8, #0x52b]
 	cmp r0, #0
 	beq _0211BE68
@@ -3147,7 +3147,7 @@ _0211CB24:
 	ldrh r1, [r8, r0]
 	mov r0, r10
 	mov r2, r7
-	bl FUN_0207273c
+	bl _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 	mov r0, r6, lsl #3
 	ldrh r2, [r8, r0]
 	add r1, r5, r4, lsl #1
@@ -3370,7 +3370,7 @@ _0211CE54:
 	mov r1, r8, lsl #3
 	ldrh r1, [r4, r1]
 	add r9, r6, #1
-	bl FUN_0207273c
+	bl _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 	mov r0, r8, lsl #3
 	ldrh r2, [r4, r0]
 	add r0, r7, r9, lsl #1
@@ -6577,7 +6577,7 @@ _0211FC48:
 	ldrh r1, [r6, r2]
 	mov r0, r9
 	mov r2, r5
-	bl FUN_0207273c
+	bl _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 	ldrsb r0, [sp, #3]
 _0211FC7C:
 	add r8, r8, #1

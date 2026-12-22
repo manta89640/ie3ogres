@@ -44,7 +44,7 @@
 .public MIi_CpuCopyFast
 .public unk_0209050C
 .public unk_02090528
-.public FUN_020748c8
+.public DecodeUnitDataRecord
 .public _ZN11AudioPlayer5sleepEm
 .public _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData
 .public unk_0208C444
@@ -179,7 +179,7 @@
 .public _ZN4Unit12isLockFlag80Ev
 .public unk_020A0EF8
 .public FUN_02073a1c
-.public FUN_02071c20
+.public AddMatchUnitFromSave
 .public _ZN8CUnitMan7getUnitEi
 .public unk_020A06BC
 .public _Z23UnitSaveRemoveLockFlagsP12st_unit_savet

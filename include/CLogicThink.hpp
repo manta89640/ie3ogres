@@ -129,6 +129,26 @@ struct SUnitStatData {
     u8 tail[0x0C];
 };
 
+struct SGameRecord {
+    u16 teamId;
+    u8 enemyLevelType;
+    s8 enemyLevel;
+    u16 fieldId;
+    u16 kitOverrides[2];
+    u8 ruleId;
+    u8 reserved;
+    u16 itemLevel;
+    u8 params[6];
+    u32 scriptCode;
+    u16 extraParams[11];
+    u16 matchId;
+};
+
+struct SMatchTeamSetup {
+    u16 kitId;
+    u8 teamData[0x4A];
+};
+
 class CLogicThink
 {
 public:
@@ -187,7 +207,9 @@ public:
     Unit *spawnUnit(u16 unitNo, int slotIdx, int teamIdx, int level, u8 joinFlag);
     void setUnitSpCmdActiveByNo(int unitNo, int cmdId, BOOL active);
     void setTeamCaptainByNo(int teamIdx, u16 unitNo);
-    BOOL readGameRecord(int gameIdx, void *out);
+    void setEnemyLevel(int type, int level);
+    int setNextItemLevel(int level);
+    BOOL readGameRecord(int gameIdx, SGameRecord *out);
     BOOL applyGameRecord(int gameIdx);
     void addUnitLockFlag1ByNo(u16 unitNo);
     void removeUnitLockFlag1ByNo(u16 unitNo);
@@ -268,10 +290,13 @@ public:
     void equipUnitItemByNo(u16 unitNo, u16 itemId, int slot, BOOL flag);
     /* 0x02074854 */ u16 calcCRC16(void *data, u32 size);
 
-    /* 0x02074784 */ static void SetRightHand(st_save_user *saveUser, u8 rightHand);
-    /* 0x0207478c */ static void SetRpgTitleIdx(st_save_user *saveUser, s8 idx);
+    static void SetRightHand(st_save_user *saveUser, u8 rightHand);
+    static void SetRpgTitleIdx(st_save_user *saveUser, s8 idx);
 
-    u8 headerDataA[0x2EC];
+    u8 matchHeader[0x4C];
+    SMatchTeamSetup matchTeams[2];
+    u8 matchSettings[0x1D8];
+    SGameRecord currentGame;
     BattleRuleInfo battleRuleInfo;
     u8 headerDataB[0x484];
     SThinkActionData *actionTable;

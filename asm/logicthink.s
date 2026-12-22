@@ -2890,7 +2890,7 @@ _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData: ; 0x0204C078
 	ldr r1, [sp, #0x10]
 	mov r0, r7
 	mov r2, r4
-	bl FUN_020748c8
+	bl DecodeUnitDataRecord
 	mov r1, r5
 	mov r2, r4
 	bl MI_CpuCopy8
@@ -2948,7 +2948,7 @@ _0204C168:
 	ldr r1, [sp, #0x10]
 	mov r0, r7
 	mov r2, r6
-	bl FUN_020748c8
+	bl DecodeUnitDataRecord
 	mov r1, r5
 	mov r2, r6
 	bl MI_CpuCopy8
@@ -8810,7 +8810,7 @@ _02050ED8:
 	mov r2, r8
 	mov r3, r6
 	str r6, [sp]
-	bl FUN_02071c20
+	bl AddMatchUnitFromSave
 	ldr r0, [r4]
 	mov r1, r8
 	bl _ZN8CUnitMan7getUnitEi

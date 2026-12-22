@@ -172,6 +172,18 @@ rule, in that order. Zero preserves the applied setting. A nonzero script code a
 requests a type 2 script in slot 1. Mode 2 enters play. Mode 3 returns to adventure, and a
 second nonzero argument to `queue_game_mode` queues a type 1 event in slot 2.
 
+[CLogicThinkGameRecord.cpp](../../src/match/CLogicThinkGameRecord.cpp) reads the row into
+[`SGameRecord`](../../include/CLogicThink.hpp), caches it and applies its settings.
+`enemyLevel` is signed. Each nonzero `kitOverrides` entry replaces the corresponding team's kit.
+The value at byte 12 is `itemLevel`, stored at offset 0x32 in `st_save_user`. The loader reports
+a failed read to its caller, but `apply_match_record` completes the script instruction either way.
+Check that the row exists before testing a new event.
+
+After building the pack tool, run `python3 tools/fork/test_event_authoring.py` for a worked example
+in a temporary directory. It changes an event line, redirects the event to an appended row, and
+adds a match opening with ruby text. It reads back both scripts and their text banks from small
+archives. Test IDs in this example exercise serialization only. The test does not run the game.
+
 Use [the trigger table](events/loading-evtext.md) to choose a match function and
 [the opcode list](game-event-opcodes.md) to find its C++ handler. Test both winning and losing
 and try skipping the event. A stock checksum pass verifies the original bytes only.

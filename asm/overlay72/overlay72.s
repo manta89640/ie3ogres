@@ -9526,7 +9526,7 @@ _021224CC:
 	mov r1, r7, lsl #3
 	ldrh r1, [r5, r1]
 	add r8, r6, #1
-	bl FUN_0207273c
+	bl _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 	mov r0, r7, lsl #3
 	ldrh r0, [r5, r0]
 	add r2, r4, r8, lsl #1

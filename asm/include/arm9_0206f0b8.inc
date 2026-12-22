@@ -1,4 +1,4 @@
-.public unk_020912F8
+.public gLogicThinkVirtualMethods
 .public _ZdlPv
 .public _ZN7CConfig8getParamEPKc
 .public _ZN10CAllocator8allocateEm
@@ -40,7 +40,7 @@
 .public unk_02091388
 .public _ZN11AudioPlayer5sleepEm
 .public gAudioPlayer
-.public unk_020913A4
+.public gGameRulesPath
 .public unk_020913C0
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN10CAllocator10deallocateEPv
@@ -154,7 +154,7 @@
 .public unk_02091664
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN11CLogicThink12getUnitParamEP4Unitii
-.public unk_02091684
+.public gMatchRecordsPath
 .public _ZN11CPlayLoader10loadScriptEilli
 .public unk_020A0A40
 .public FUN_ov16_020efa04

@@ -54,7 +54,7 @@
 .public FUN_02045458
 .public unk_0209A008
 .public gLogicThink
-.public FUN_0206f150
+.public DestroyLogicThink
 .public unk_0209A020
 .public unk_0209A320
 .public _ZN13CThinkManagerD1Ev

@@ -132,7 +132,7 @@
 .public strlen
 .public sprintf
 .public _ZN11CLogicThink15getWirelessSeedEv
-.public FUN_0207273c
+.public _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 .public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public MI_CpuCopy
 .public FX_Sqrt

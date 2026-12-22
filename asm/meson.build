@@ -157,6 +157,7 @@ ie3ogre_asm += files(
     'arm9_0205244c.s',
     'arm9_0205318c.s',
     'arm9_0206f0b8.s',
+    'matchRecordSettings.s',
     'arm9_bss_02099e8c.s',
     'arm9_data_0208f680.s',
     'arm9_rodata_0208bfb0.s',

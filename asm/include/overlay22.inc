@@ -103,7 +103,7 @@
 .public _ZN11CPlayLoader10clearQueueEv
 .public _ZN11CLogicThink15applyGameRecordEi
 .public FUN_020726e4
-.public FUN_020729dc
+.public _ZN11CLogicThink16setNextItemLevelEi
 .public _ZN11CLogicThink23resetWirelessMatchStateEi
 .public _ZN11CPlayLoader17setGlobalVariableEil
 .public _ZN11CPlayLoader14beginRawScriptEimPPv
@@ -131,7 +131,7 @@
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN6Random5RandBEm
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_0207273c
+.public _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 .public unk_0209A134
 .public _s32_div_f
 .public _ZN11AudioPlayer10playEffectEi

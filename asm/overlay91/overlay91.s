@@ -1850,7 +1850,7 @@ FUN_ov91_0211b7d0: ; 0x0211B7D0
 	ldrh r1, [r0, #0x78]
 	ldr r0, _0211B87C ; =gLogicThink
 	add r2, sp, #0
-	bl FUN_0207273c
+	bl _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 	cmp r0, #0
 	addeq sp, sp, #0x30
 	moveq r0, #1

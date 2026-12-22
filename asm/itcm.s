@@ -2799,13 +2799,13 @@ _01FFAD00:
 	mov r0, r8
 	mov r1, r7
 	mov r2, r7
-	bl FUN_020726d0
+	bl _ZN11CLogicThink13setEnemyLevelEii
 	mov r6, #1
 	ldr r0, _01FFAE14 ; =0x020A0B00
 	mov r1, r6
-	bl FUN_02074580
+	bl SetSavedNextRuleIndex
 	mov r0, r4
-	bl FUN_02073d8c
+	bl EnableDefaultBattleRuleFlag
 	mov r0, r8
 	bl FUN_0206f19c
 	ldr r0, _01FFAE18 ; =0x0209BE4C

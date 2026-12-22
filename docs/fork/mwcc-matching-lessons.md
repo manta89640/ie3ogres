@@ -600,3 +600,10 @@ Declare them in that order before the switch and assign the first two in case 0.
 Declaring both inside the case instead changed 11 instructions without changing the size.
 In `scriptSetBgm`, passing the channel just stored in the event to `setPendingBgm`
 avoids a second stack load of the original argument.
+
+### Caller-provided record buffers
+
+For `CLogicThink::readGameRecord`, taking the address of the output parameter for `readDirect`
+spilled r0–r3. Using a typed `SGameRecord *out` and a local `void *dest = out` matched the
+single stack slot. The allocator address used to load `fileIO` remains live in r3 as the third
+explicit argument to `readDirect`.

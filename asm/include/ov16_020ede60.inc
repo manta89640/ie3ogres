@@ -9,7 +9,7 @@
 .public FUN_02074538
 .public FUN_020744f0
 .public _ZN4Unit11getSaveDataEv
-.public FUN_020748c8
+.public DecodeUnitDataRecord
 .public FUN_0204e79c
 .public FUN_02050ce0
 .public _Z7GetUniti

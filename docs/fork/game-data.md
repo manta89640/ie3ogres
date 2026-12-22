@@ -33,7 +33,7 @@ Each player is one row in four parallel tables: `unitno.json`, `unitbase.json`, 
   - `element`: 1 wind 風, 2 wood 林, 3 fire 火, 4 earth 山.
   - `descriptionIdx` is the `.STR` slot.
   - `roleFlags` (0x5E) and `positionFlags` (0x63) keep the converter's names. Their meaning is unknown: 0x5E is only set on 11 special players, and 0x63 holds 170..229 on recruitable players.
-- **`unitstat`** (0x48 bytes) is stored encrypted. `tools/ie3tools/ieutil.py` `decrypt_dat(record, 0x48)` is the same as `FUN_020748c8`. Decrypted layout:
+- **`unitstat`** (0x48 bytes) is stored encrypted. `tools/ie3tools/ieutil.py` `decrypt_dat(record, 0x48)` is the same as `DecodeUnitDataRecord`. Decrypted layout:
 
 | off | fields |
 |---|---|

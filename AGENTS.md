@@ -191,6 +191,10 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - In `scriptStopSe`, declaring the event cursor and packed sound ID before the zeroed counter
   assigns r6, r7 and r8 in order. Moving only the declarations into case 0 swapped those registers.
 
+- For a read into a caller's supplied buffer, use a typed parameter and copy it to a local
+  `void *dest`. Taking the parameter's address directly spills all four argument registers
+  in `CLogicThink::readGameRecord`.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

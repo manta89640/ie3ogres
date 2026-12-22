@@ -1019,7 +1019,7 @@ _Z14IsPosInGoalNetlll: ; 0x02040840
 _0204086C:
 	mov r0, r4
 	mov r1, r5
-	bl FUN_02073194
+	bl CheckTeamKeeperRule
 	cmp r0, #0
 	beq _020408BC
 	mov r0, r5

@@ -308,7 +308,7 @@
 .public FUN_02045ae8
 .public memset
 .public FUN_02045ed0
-.public FUN_0207273c
+.public _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 .public _ZN11CLogicThink12loadTeamDataEtP9STeamData
 .public _ZN8CUnitMan7hasUnitEti
 .public gActiveUnitMan

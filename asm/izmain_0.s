@@ -16,10 +16,10 @@ FUN_02029740: ; 0x02029740
 	mov r5, #1
 	mov r0, r6
 	mov r1, r5
-	bl FUN_02074784
+	bl _ZN11CLogicThink12SetRightHandEP12st_save_userh
 	mov r0, r6
 	sub r1, r5, #2
-	bl FUN_0207478c
+	bl _ZN11CLogicThink14SetRpgTitleIdxEP12st_save_usera
 	ldr r0, _020299DC ; =0x020A1140
 	mov r1, #0x7f
 	strh r1, [r0, #0x94]

@@ -43436,7 +43436,7 @@ FUN_ov1_020e22c0: ; 0x020E22C0
 	mov r5, r0
 	mov r0, r9
 	mov r1, r8
-	bl FUN_02073194
+	bl CheckTeamKeeperRule
 	str r0, [sp]
 	ldr r4, _020E2480 ; =g3DPlaneCtrl
 	mov r7, #2
@@ -43447,7 +43447,7 @@ FUN_ov1_020e22c0: ; 0x020E22C0
 	bl _ZN12C3DPlaneCtrl7setFlagEiitb
 	mov r0, r9
 	mov r1, r8
-	bl FUN_02073194
+	bl CheckTeamKeeperRule
 	str r0, [sp]
 	ldr r0, [r4]
 	ldr r1, [r5, #0xe4]
@@ -43457,7 +43457,7 @@ FUN_ov1_020e22c0: ; 0x020E22C0
 	mov r6, #0
 	mov r0, r9
 	mov r1, r6
-	bl FUN_02073194
+	bl CheckTeamKeeperRule
 	str r0, [sp]
 	ldr r0, [r4]
 	ldr r1, [r5, #0xe4]
@@ -43466,7 +43466,7 @@ FUN_ov1_020e22c0: ; 0x020E22C0
 	bl _ZN12C3DPlaneCtrl7setFlagEiitb
 	mov r0, r9
 	mov r1, r6
-	bl FUN_02073194
+	bl CheckTeamKeeperRule
 	str r0, [sp]
 	ldr r0, [r4]
 	ldr r1, [r5, #0xe4]

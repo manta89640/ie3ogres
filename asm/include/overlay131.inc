@@ -215,7 +215,7 @@
 .public _Z17UnitSaveSetItemIdP12st_unit_saveit
 .public _ZN8CUnitMan7getUnitEi
 .public gUnitMan
-.public FUN_0207478c
+.public _ZN11CLogicThink14SetRpgTitleIdxEP12st_save_usera
 .public FUN_0204de70
 .public FUN_02045900
 .public FUN_ov0_020ccda4

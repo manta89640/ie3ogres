@@ -7626,7 +7626,7 @@ _020C342C:
 	add r0, r8, r9, lsl #2
 	ldrh r1, [r0, #4]
 	mov r0, r7
-	bl FUN_0207273c
+	bl _ZN11CLogicThink14readGameRecordEiP11SGameRecord
 	add r9, r9, #1
 	cmp r9, #8
 	blt _020C342C

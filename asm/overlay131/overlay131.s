@@ -14780,7 +14780,7 @@ FUN_ov131_021478c8: ; 0x021478C8
 	ldr r0, _02147940 ; =0x020A0B00
 	mov r1, r1, lsl #0x18
 	mov r1, r1, asr #0x18
-	bl FUN_0207478c
+	bl _ZN11CLogicThink14SetRpgTitleIdxEP12st_save_usera
 	cmp r5, #0
 	strne r4, [r5]
 	mov r0, #1

@@ -753,7 +753,7 @@
 .public FUN_ov16_021170b0
 .public _ZN9CUtilGame18getMatchEventParamEv
 .public _Z19IsWirelessMatchModev
-.public FUN_02073194
+.public CheckTeamKeeperRule
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN9CUtilGame25checkBallPassInterceptionEP4Unit
 .public _ZN12C3DPlaneCtrl12setRotAnchorEiihh
