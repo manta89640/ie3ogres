@@ -92,6 +92,8 @@ ie3ogre_cpp += files(
     'adventurescreen/TaisenRouteActions.cpp',
     'adventurescreen/TaisenRouteScroll.cpp',
     'adventurescreen/TaisenRouteLaunch.cpp',
+    'adventurescreen/TaisenRouteUpdate.cpp',
+    'adventurescreen/TaisenRouteDestructors.cpp',
     'adventurescreen/TaisenRuleResources.cpp',
     'adventurescreen/TaisenRuleSprites.cpp',
     'adventurescreen/TaisenRuleMenu.cpp',

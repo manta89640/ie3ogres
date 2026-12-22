@@ -4735,7 +4735,7 @@ _020C0C40:
 	bne _020C0C7C
 	ldr r0, _020C0CB4 ; =gAudioPlayer
 	mov r1, #0
-	bl _ZN11AudioPlayer12FUN_0202d578Ei
+	bl _ZN11AudioPlayer17requestStreamStopEi
 _020C0C7C:
 	mov r0, #6
 	bl _ZN8Graphics16FadeScreensBlackEl

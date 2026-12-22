@@ -116,7 +116,7 @@ public:
     void stopAllBgm(s32 fadeTime);
     void FUN_0202c4a0(s32 param1);
     void resumeSavedBgm(int channel, s32 fade);
-    void FUN_0202c530(s32 param1);
+    void resumeSavedTracks(s32 fadeTime);
     BOOL isCurrentTrackPlaying(int channel);
     BOOL isPrevBgmCurrent(int channel);
     void FUN_0202c5e8(void);
@@ -144,7 +144,7 @@ public:
     void fadeOutBgm(int param1, s32 param2);
     void updateBgmChannels(void);
     BOOL openStream(int param1, const char *filename, s8 param3);
-    void FUN_0202d578(int param1);
+    void requestStreamStop(int channel);
     void playStream(int param1, const char *filename);
     BOOL FUN_0202d5d4(int param1, int param2);
     BOOL isStreamPlaying(int stream);
@@ -153,7 +153,7 @@ public:
     void FUN_0202d798(const char *name, s32 param2);
     void FUN_0202d7ec(void);
     /* 0x0202db98 */ void sleep(u32 msec);
-    u32 FUN_0202dbd0(int param1);
+    u32 getStreamStatus(int channel);
 
     CAllocator *allocator;
     DSESsdStreamInitDataRec streamInit;

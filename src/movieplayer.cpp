@@ -284,7 +284,7 @@ void MoviePlayer::closeMovie(u8 unloadOverlay)
     }
 
     if ((this->flags & 0x08) != 0) {
-        gAudioPlayer.FUN_0202d578(0);
+        gAudioPlayer.requestStreamStop(0);
     }
 
     OS_CancelAlarm(&this->alarm);

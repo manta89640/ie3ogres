@@ -11,8 +11,8 @@
 .public g3DPlaneCtrl
 
 	.text
-	arm_func_start TaisenRouteUpdatePageTextures
-TaisenRouteUpdatePageTextures: ; 0x0211B650
+	arm_func_start _ZN31CMainAdventureScreenTaisenRoute18updatePageTexturesEv
+_ZN31CMainAdventureScreenTaisenRoute18updatePageTexturesEv: ; 0x0211B650
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x10
 	mov lr, #0
@@ -200,4 +200,4 @@ _0211B8DC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211B8F0: .word 0x55555556
 _0211B8F4: .word g3DPlaneCtrl
-	arm_func_end TaisenRouteUpdatePageTextures
+	arm_func_end _ZN31CMainAdventureScreenTaisenRoute18updatePageTexturesEv

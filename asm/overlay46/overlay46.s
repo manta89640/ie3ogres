@@ -6723,12 +6723,12 @@ _0211FCC8:
 	mov r5, #0
 	mov r0, r6
 	mov r1, r5
-	bl _ZN11AudioPlayer12FUN_0202dbd0Ei
+	bl _ZN11AudioPlayer15getStreamStatusEi
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	mov r0, r6
 	mov r1, r5
-	bl _ZN11AudioPlayer12FUN_0202d578Ei
+	bl _ZN11AudioPlayer17requestStreamStopEi
 	mov r0, r6
 	mov r1, r5
 	bl _ZN11AudioPlayer21isCurrentTrackPlayingEi
@@ -6736,7 +6736,7 @@ _0211FCC8:
 	bne _0211FD28
 	mov r0, r6
 	mov r1, #0x64
-	bl _ZN11AudioPlayer12FUN_0202c530El
+	bl _ZN11AudioPlayer17resumeSavedTracksEl
 	strb r5, [r4, #0xa1c]
 _0211FD28:
 	ldrb r0, [r4, #0x9bc]

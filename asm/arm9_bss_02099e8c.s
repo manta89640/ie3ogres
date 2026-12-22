@@ -27,8 +27,8 @@ unk_02099E93:
 	.global unk_02099E94
 unk_02099E94:
 	.space 0x01
-	.global gRouteRulesActive
-gRouteRulesActive:
+	.global gRouteReturnNode
+gRouteReturnNode:
 	.space 0x01
 	.global unk_02099E96
 unk_02099E96:

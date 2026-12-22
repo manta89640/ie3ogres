@@ -86,7 +86,7 @@ ie3ogre_asm += files(
     'overlay47/taisen_route_navigation.s',
     'overlay47/taisen_route_input.s',
     'overlay47/taisen_route_screen.s',
-    'overlay47/taisen_route_destructors.s',
+    'overlay47/taisen_route_names.s',
     'overlay48/overlay48.s',
     'overlay48/taisen_result_group.s',
     'overlay48/taisen_result_press.s',

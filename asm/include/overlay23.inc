@@ -60,8 +60,8 @@
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN8Graphics12FadeInScreenE12EngineSelectl
-.public _ZN11AudioPlayer12FUN_0202dbd0Ei
-.public _ZN11AudioPlayer12FUN_0202d578Ei
+.public _ZN11AudioPlayer15getStreamStatusEi
+.public _ZN11AudioPlayer17requestStreamStopEi
 .public _ZN8Graphics15FadeScreenBlackE12EngineSelectl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN9CRpgWorld18setPendingJoinUnitEii

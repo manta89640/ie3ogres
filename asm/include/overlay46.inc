@@ -112,10 +112,10 @@
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN11AudioPlayer15areSeBanksReadyEv
 .public FUN_ov16_020f5868
-.public _ZN11AudioPlayer12FUN_0202dbd0Ei
-.public _ZN11AudioPlayer12FUN_0202d578Ei
+.public _ZN11AudioPlayer15getStreamStatusEi
+.public _ZN11AudioPlayer17requestStreamStopEi
 .public _ZN11AudioPlayer21isCurrentTrackPlayingEi
-.public _ZN11AudioPlayer12FUN_0202c530El
+.public _ZN11AudioPlayer17resumeSavedTracksEl
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN12CSprAnimCtrl6updateEm
 .public gDeltaTime

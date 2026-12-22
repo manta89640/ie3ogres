@@ -28,7 +28,7 @@
 .public gSprAnimCtrl
 .public gSprButtonCtrl
 .public gTaisenRouteIndex
-.public gTaisenRouteMainVTable
+.public _ZTV31CMainAdventureScreenTaisenRoute
 .public gTaisenRouteGameFolder
 .public gTaisenRouteBackgroundNameFormat
 
@@ -109,7 +109,7 @@ _0211E258:
 	str r2, [r1, #0x36c]
 	strb r3, [r4, #0x41c]
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211E298: .word gTaisenRouteMainVTable
+_0211E298: .word _ZTV31CMainAdventureScreenTaisenRoute+8
 _0211E29C: .word gTaisenRouteIndex
 _0211E2A0: .word gTaisenRouteGameFolder
 _0211E2A4: .word gTaisenRouteBackgroundNameFormat

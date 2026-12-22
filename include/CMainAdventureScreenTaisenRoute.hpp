@@ -19,7 +19,7 @@ class CMainAdventureScreenTaisenRoute : public CommonMainScreen
 {
 public:
     CMainAdventureScreenTaisenRoute(CScreenManager *manager);
-    virtual ~CMainAdventureScreenTaisenRoute() {}
+    virtual ~CMainAdventureScreenTaisenRoute();
     virtual void updateKeys(u16 pressed, u16 held);
     virtual void updateTP(TPData *tp);
     virtual void init();
@@ -69,6 +69,9 @@ private:
     void setCursorMode(int mode);
 
     void updateDetailsPanel();
+    void rebuildMenu(int mode);
+    void updateMenuColors();
+    BOOL updatePageTextures();
     void loadRouteLayout();
     void resolveNodeAccess();
     void loadArchives();
@@ -110,7 +113,7 @@ private:
     int linkPlanes[4];
     int cursorPlane;
     TaisenRoutePlaneGroup groups[3];
-    int savedPlanes;
+    u32 savedPlanes;
     int scrollX, scrollY;
     int startX, startY;
     int targetX, targetY;
@@ -120,7 +123,8 @@ private:
     int page;
     int previousPage;
     u8 scrolling;
-    u8 cursorState[3];
+    u8 cursorMoving;
+    s16 cursorOffset;
     u8 scrollSoundPlaying;
     u8 cursorVisible;
     TaisenRouteDisplay display;
@@ -135,17 +139,27 @@ private:
     int linkDisplayState;
     u8 pageNodeCounts[9];
     u8 pageState[0x27];
-    u8 pageResident[16];
+    u8 pageResident[9];
+    u8 pageLoading;
+    int loadedPage;
     struct ChoicePosition {
         s16 x, y;
     } choices[2];
-    u8 menuState[0x14];
+    int repeatFrames;
+    s16 heldDirection;
+    u8 repeatPending;
+    u8 directionHeld;
+    u8 directionChanged;
+    u8 repeatReady;
+    int lastDirection;
+    int focusedButton;
     int focusedNode;
     u8 cursorFrame;
-    u8 focusState[7];
+    int lastMarker;
     int exitAction;
     unsigned pageFrames;
-    u8 transitionState[2];
+    u8 rewardPlaying;
+    u8 rewardFinished;
     u8 loadAsync;
     TaisenRoutePageCursor cursors[10];
     char routePath[64];

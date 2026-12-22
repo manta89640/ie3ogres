@@ -11,7 +11,7 @@
 // clang-format on
 
 extern u8 gRouteTeamEditRequested;
-extern u8 gRouteRulesActive;
+extern u8 gRouteReturnNode;
 
 #pragma opt_rotateloops off
 #pragma opt_propagation off
@@ -153,7 +153,7 @@ void CMainAdventureScreenTaisenRule::updateLate()
 #pragma opt_propagation off
 void CMainAdventureScreenTaisenRule::close()
 {
-    gRouteRulesActive = FALSE;
+    gRouteReturnNode = FALSE;
     GX_SetVisiblePlane(savedPlanes);
     gSprButtonCtrl->clear();
     gSprAnimCtrl->clear();

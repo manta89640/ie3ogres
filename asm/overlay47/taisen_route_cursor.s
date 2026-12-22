@@ -22,8 +22,8 @@ _0211AF24:
 	bx lr
 	arm_func_end TaisenRouteGetMenuGroup
 
-	arm_func_start TaisenRouteUpdateMenuColors
-TaisenRouteUpdateMenuColors: ; 0x0211AF2C
+	arm_func_start _ZN31CMainAdventureScreenTaisenRoute16updateMenuColorsEv
+_ZN31CMainAdventureScreenTaisenRoute16updateMenuColorsEv: ; 0x0211AF2C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r10, r0
 	ldr r1, [r10, #0x64]
@@ -117,4 +117,4 @@ _0211B05C:
 _0211B068: .word 0x00007FFF
 _0211B06C: .word g3DPlaneCtrl
 _0211B070: .word 0x00004210
-	arm_func_end TaisenRouteUpdateMenuColors
+	arm_func_end _ZN31CMainAdventureScreenTaisenRoute16updateMenuColorsEv

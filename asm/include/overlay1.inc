@@ -272,7 +272,7 @@
 .public _ZN9CUtilGame23addAntiShootCmdUseCountEv
 .public _ZN9CUtilGame20updateMatchStateStepEv
 .public _ZN9CUtilGame21hasActiveShootOrEventEii
-.public _ZN11AudioPlayer12FUN_0202d578Ei
+.public _ZN11AudioPlayer17requestStreamStopEi
 .public _ZN9CUtilGame14resetMatchSlotEv
 .public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public _ZN9CUtilGame17updatePkTurnStateEv
