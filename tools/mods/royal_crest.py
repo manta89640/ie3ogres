@@ -945,21 +945,29 @@ def loft_glow(t):
     return (0.38 + 0.62 * wide) * (1 - smooth(span(t, T_SWING, T_STRIKE)))
 
 
-def lift_effect(eyes, sparks):
+def ball_swirls(eyes, sparks):
     sweep = Part("sweep", "royal_sweep", square(), 14)
     eddy = Part("eddy", "royal_sweep", square(), 24)
-    for f in range(k(T_LIFT_KICK) + 1, k(T_BALL_APEX) + 1):
+    for f in range(k(T_LIFT_KICK) + 1, FRAMES):
         t = f / KF
         eye, ball = eyes[f], ball_path(t)
-        right, up, _ = camera_frame(eye, ball)
-        phase = span(t, T_LIFT_KICK, T_BALL_APEX)
+        phase = (t - T_LIFT_KICK) / T_BALL_UP
         bloom = ease_out(phase / 0.24)
-        fade = 1 - smooth(span(phase, 0.65, 1.0))
-        size = (12 + 9 * loft_glow(t)) * bloom
-        turn = 230 * ease_out(phase, 2) + 180 * phase
-        sweep.billboard(f, ball, eye, size, 29 * fade, turn)
-        eddy.billboard(f, ball, eye, size * (0.66 + 0.48 * phase), 23 * fade, 174 + turn * 0.78)
+        form = smooth(span(t, T_STRIKE, T_STRIKE + 8 / KF))
+        launch = smooth(span(t, T_RELEASE - 3 / KF, T_RELEASE + 0.12))
+        size = (12 + 9 * loft_glow(t) + 18 * form + 6 * launch) * bloom
+        turn = 230 * ease_out(phase, 2) + 180 * phase + 170 * form + 150 * launch
+        if t >= T_STRIKE:
+            eye = add3(ball, travel(t))
+        elif t >= CUT_MAP["04"][0]:
+            eye = camera_at("04", t)[0]
+        sweep.billboard(f, ball, eye, size, 29 - 6 * form, turn)
+        inner = 0.66 + 0.48 * min(phase, 1.0) - 0.30 * form
+        eddy.billboard(f, ball, eye, size * inner, 23 - 7 * form, 174 + turn * 0.78)
 
+        if t >= T_BALL_APEX:
+            continue
+        right, up, _ = camera_frame(eye, ball)
         for i, spark in enumerate(sparks):
             age = span(phase, 0.055 * i, 0.48 + 0.085 * i)
             if 0 < age < 1:
@@ -973,8 +981,6 @@ def lift_effect(eyes, sparks):
 
 def strike_effect(eyes):
     core = Part("core", "royal_glow", square(1.0, GOLD_TINT), 10)
-    rays_a = Part("rays_a", "royal_rays", square(1.0, GOLD_TINT), 11)
-    rays_b = Part("rays_b", "royal_rays", square(1.0, WHITE_GOLD), 12)
     flash = Part("flash", "royal_glow", square(1.0, WHITE_GOLD), 13)
     ring_spec = [
         (T_STRIKE, 58, 0.28),
@@ -998,10 +1004,6 @@ def strike_effect(eyes):
             fade = 1.0 - span(t, T_RELEASE + 0.05, T_RELEASE + 0.34)
             size = (8.0 + 5.5 * sky + 8.5 * surge + 14.0 * burst) * imbue
             core.billboard(f, b, eye, size, (25 + 4 * max(sky, surge, burst)) * imbue * fade)
-            ray_sz = (12.5 + 12.0 * sky + 16.0 * surge + 26.0 * burst) * imbue
-            radiance = imbue * fade * lerp(0.23, 1.0, smooth(span(t, T_BALL_APEX - 0.24, T_BALL_APEX)))
-            rays_a.billboard(f, b, eye, ray_sz, (24 + 5 * max(sky, surge, burst)) * radiance, 76 * (t - T_LIFT_KICK))
-            rays_b.billboard(f, b, eye, ray_sz * 0.74, (22 + 6 * max(sky, surge, burst)) * radiance, 28 - 115 * (t - T_LIFT_KICK))
 
         f_pop = max(pulse(t, T_STRIKE + 0.02, 0.02, 0.07), pulse(t, T_RELEASE + 0.02, 0.02, 0.08))
         if f_pop > 0.02:
@@ -1051,8 +1053,8 @@ def strike_effect(eyes):
                 twinkle = 0.75 + 0.25 * math.sin(t * 46 + i)
                 part.billboard(f, add3(b, off), eye, (2.0 + 2.4 * (1.0 - age)) * twinkle, 29 * math.sin(math.pi * age), 260 * t)
 
-    swirls = lift_effect(eyes, sparks)
-    return [core, rays_a, rays_b, flash] + swirls + rings + sparks + dusts + motes
+    swirls = ball_swirls(eyes, sparks)
+    return [core, flash] + swirls + rings + sparks + dusts + motes
 
 
 def crest_frame(t):
