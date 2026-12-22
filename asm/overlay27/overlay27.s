@@ -42,7 +42,7 @@ FUN_ov27_02119f48: ; 0x02119F48
 	ldr r3, [sp, #0x24]
 	mov r1, r6
 	mov r2, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r1, [sp, #0x20]
 	ldr r0, [r4]
 	mov r1, r1, lsl #0x10
@@ -156,10 +156,10 @@ FUN_ov27_0211a08c: ; 0x0211A08C
 	blx r1
 	ldr r0, _0211A19C ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e980
+	bl _ZN14CSprButtonCtrl5resetEv
 	ldr r0, _0211A1A0 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0a0
+	bl _ZN12CSprAnimCtrl5resetEv
 	ldr r0, _0211A1A4 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7acquireEv
@@ -219,14 +219,14 @@ FUN_ov27_0211a1b4: ; 0x0211A1B4
 	ldr r0, [r4]
 	ldr r1, [r1]
 	mov r6, #0
-	bl FUN_ov16_0210e10c
+	bl _ZN12CSprAnimCtrl6updateEm
 	mov r0, r7
 	bl FUN_ov27_0211a68c
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, [r4]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	addne sp, sp, #0x10
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
@@ -477,10 +477,10 @@ _0211A564:
 	blt _0211A530
 	ldr r0, _0211A594 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	ldr r0, _0211A598 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0d8
+	bl _ZN12CSprAnimCtrl5clearEv
 	ldr r0, _0211A59C ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv
@@ -508,7 +508,7 @@ FUN_ov27_0211a5a4: ; 0x0211A5A4
 _0211A5C4:
 	ldr r0, _0211A5EC ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, pc}
 	tst r4, #1
@@ -526,17 +526,17 @@ FUN_ov27_0211a5f0: ; 0x0211A5F0
 	mov r6, r0
 	ldr r0, [r2]
 	mov r5, r1
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r4, _0211A64C ; =gSprButtonCtrl
 	mov r1, r5
 	ldr r0, [r4]
 	mov r2, #1
-	bl FUN_ov16_0210f20c
+	bl _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 	mov r5, r0
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	cmp r5, #2
 	cmpeq r0, #1
 	ldmnefd sp!, {r4, r5, r6, pc}

@@ -2,21 +2,30 @@
 	.include "/macros/function.inc"
 	.include "/include/arm9_0206f0b8.inc"
 
-.public _ZN11CLogicThink18setNextEnemyTeamNoEi
-.public _ZN11CLogicThink14setNextFieldNoEi
-.public UsesRandomMatchWeights
-.public _ZN11CLogicThink18getMatchRuleConfigEv
-.public CheckTeamKeeperRule
-.public _ZN11CLogicThink12isMiniBattleEv
-.public EnableDefaultBattleRuleFlag
-.public RefreshSaveChecksums
-.public SetSavedNextRuleIndex
-.public SetTeamEnemyLevel
-.public _ZN11CLogicThink12SetRightHandEP12st_save_userh
-.public _ZN11CLogicThink14SetRpgTitleIdxEP12st_save_usera
-.public SetUserIdWord
-.public DecodeUnitDataRecord
-
+	.public _ZN14BattleRuleInfo17enableSpecialRuleEv
+	.public _ZN14BattleRuleInfo12isMiniBattleEv
+	.public _ZN11CLogicThink16finishSaveChecksEv
+	.public _ZN11CLogicThink22setUnitSaveCrcDisabledEh
+	.public _ZN11CLogicThink22updateAllSaveChecksumsEv
+	.public _ZN11CLogicThink22verifyAllSaveChecksumsEv
+	.public _ZN11CLogicThink14SetNextRuleIdxEP12st_save_userh
+	.public _ZN11CLogicThink17SetNextEnemyLevelEP12st_save_userha
+	.public _ZN11CLogicThink12SetRightHandEP12st_save_userh
+	.public _ZN11CLogicThink14SetRpgTitleIdxEP12st_save_usera
+	.public _ZN11CLogicThink13SetUserIdWordEP12st_save_userim
+	.public _ZN11CLogicThink18SetNextEnemyTeamNoEP12st_save_usert
+	.public _ZN11CLogicThink14SetNextFieldNoEP12st_save_usert
+	.public _ZN11CLogicThink12SetItemLevelEP12st_save_usert
+	.public _ZN11CLogicThink23copyLogicRecordToBufferEPvm
+	.public _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData
+	.public _ZN11CLogicThink17updateUnitSaveCrcEP12st_unit_save
+	.public _ZN14BattleRuleInfo20isTeamKeeperRequiredEi
+	.public _ZN11CLogicThink18setNextEnemyTeamNoEi
+	.public _ZN11CLogicThink14setNextFieldNoEi
+	.public UsesRandomMatchWeights
+	.public _ZN11CLogicThink18getMatchRuleConfigEv
+	.public CheckTeamKeeperRule
+	.public _ZN11CLogicThink12isMiniBattleEv
 	.text
 	arm_func_start FUN_0206f0b8
 FUN_0206f0b8: ; 0x0206F0B8
@@ -57,11 +66,11 @@ FUN_0206f0b8: ; 0x0206F0B8
 	strb r2, [r0, #0x890]
 	str r2, [r0, #0x89c]
 	bx lr
-_0206F14C: .word gLogicThinkVirtualMethods
+_0206F14C: .word gLogicThinkVTable
 	arm_func_end FUN_0206f0b8
 
-	arm_func_start DestroyLogicThink
-DestroyLogicThink: ; 0x0206F150
+	arm_func_start _ZN11CLogicThinkD1Ev
+_ZN11CLogicThinkD1Ev: ; 0x0206F150
 	stmfd sp!, {r4, lr}
 	ldr r1, _0206F16C ; =0x020912F8
 	mov r4, r0
@@ -69,11 +78,11 @@ DestroyLogicThink: ; 0x0206F150
 	bl FUN_0206f198
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-_0206F16C: .word gLogicThinkVirtualMethods
-	arm_func_end DestroyLogicThink
+_0206F16C: .word gLogicThinkVTable
+	arm_func_end _ZN11CLogicThinkD1Ev
 
-	arm_func_start DeleteLogicThink
-DeleteLogicThink: ; 0x0206F170
+	arm_func_start _ZN11CLogicThinkD0Ev
+_ZN11CLogicThinkD0Ev: ; 0x0206F170
 	stmfd sp!, {r4, lr}
 	ldr r1, _0206F194 ; =0x020912F8
 	mov r4, r0
@@ -83,8 +92,8 @@ DeleteLogicThink: ; 0x0206F170
 	bl _ZdlPv
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-_0206F194: .word gLogicThinkVirtualMethods
-	arm_func_end DeleteLogicThink
+_0206F194: .word gLogicThinkVTable
+	arm_func_end _ZN11CLogicThinkD0Ev
 
 	arm_func_start FUN_0206f198
 FUN_0206f198: ; 0x0206F198
@@ -291,7 +300,7 @@ _0206F438:
 	bl _ZN11CLogicThink14setNextFieldNoEi
 	ldr r0, _0206F58C ; =0x020A0B00
 	mov r1, r4
-	bl SetSavedNextRuleIndex
+	bl _ZN11CLogicThink14SetNextRuleIdxEP12st_save_userh
 	mov r0, r6
 	mov r1, r5
 	mov r2, r5
@@ -353,12 +362,12 @@ _0206F520:
 	add r0, r6, #0x2ec
 	strb r5, [r6, #0x885]
 	strb r5, [r6, #0x886]
-	bl EnableDefaultBattleRuleFlag
+	bl _ZN14BattleRuleInfo17enableSpecialRuleEv
 	add r0, r6, #0x274
 	add r0, r0, #0x400
 	bl FUN_0205072c
 	mov r0, r6
-	bl RefreshSaveChecksums
+	bl _ZN11CLogicThink22updateAllSaveChecksumsEv
 	strb r4, [r6, #0x88f]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0206F57C: .word gConfig
@@ -414,7 +423,7 @@ FUN_0206f5a8: ; 0x0206F5A8
 	mov r2, #0x20
 	bl MI_CpuFill8
 	add r0, r8, #0x2ec
-	bl EnableDefaultBattleRuleFlag
+	bl _ZN14BattleRuleInfo17enableSpecialRuleEv
 	add r0, r8, #0x274
 	add r0, r0, #0x400
 	bl FUN_0205072c
@@ -426,7 +435,7 @@ FUN_0206f5a8: ; 0x0206F5A8
 	mov r1, #0x42
 	ldr r8, _0206F6B0 ; =0x020A1640
 	strh r1, [r8, #0xe]
-	bl RefreshSaveChecksums
+	bl _ZN11CLogicThink22updateAllSaveChecksumsEv
 	strb r5, [r4, #0xac]
 	strh r6, [r8, #0x16]
 	strh r6, [r8, #0x18]
@@ -442,7 +451,7 @@ _0206F6A0: .word unk_020A1140
 _0206F6A4: .word gGameData
 _0206F6A8: .word unk_020A17BC
 _0206F6AC: .word gPlayLoader
-_0206F6B0: .word unk_020A1640
+_0206F6B0: .word gRouteTeamState
 	arm_func_end FUN_0206f5a8
 
 	arm_func_start FUN_0206f6b4
@@ -485,13 +494,13 @@ FUN_0206f6b4: ; 0x0206F6B4
 	ldr r2, [sp, #0xc]
 	mov r0, r4
 	orr r2, r3, r2, lsl #16
-	bl SetUserIdWord
+	bl _ZN11CLogicThink13SetUserIdWordEP12st_save_userim
 	ldr r3, [sp, #0x10]
 	ldr r2, [sp, #0x14]
 	mov r0, r4
 	mov r1, #1
 	orr r2, r3, r2, lsl #16
-	bl SetUserIdWord
+	bl _ZN11CLogicThink13SetUserIdWordEP12st_save_userim
 	add sp, sp, #0x18
 	ldmfd sp!, {r4, pc}
 _0206F770: .word gGameData
@@ -2504,7 +2513,7 @@ _02071360:
 	add sp, sp, #0x1b8
 	add sp, sp, #0x400
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02071394: .word unk_020A1640
+_02071394: .word gRouteTeamState
 _02071398: .word gGameData
 _0207139C: .word 0x00000808
 _020713A0: .word unk_020A06BC
@@ -2602,7 +2611,7 @@ _020714D8:
 	mov r0, r8
 	mla r1, r7, r5, r1
 	mov r2, r5
-	bl DecodeUnitDataRecord
+	bl _ZN11CLogicThink23copyLogicRecordToBufferEPvm
 	ldrsb r0, [r0]
 	cmp r0, #0
 	ldreq r1, [r8, #0x7fc]
@@ -3114,7 +3123,7 @@ _02071BC0:
 	mov r0, #0
 	add sp, sp, #0x30
 	ldmfd sp!, {r4, pc}
-_02071BCC: .word unk_0208C50C
+_02071BCC: .word gShootChainPath
 _02071BD0: .word gAllocator
 _02071BD4: .word 0xAAAAAAAB
 	arm_func_end FUN_02071b24
@@ -4006,10 +4015,10 @@ _ZN11CLogicThink16setMatchRuleFlagEi: ; 0x020726C8
 	arm_func_start _ZN11CLogicThink13setEnemyLevelEii
 _ZN11CLogicThink13setEnemyLevelEii: ; 0x020726D0
 	ldr r0, _020726DC ; =0x020A0B00
-	ldr r12, _020726E0 ; =SetTeamEnemyLevel
+	ldr r12, _020726E0 ; =_ZN11CLogicThink17SetNextEnemyLevelEP12st_save_userha
 	bx r12
 _020726DC: .word gTeamTacticsTable
-_020726E0: .word SetTeamEnemyLevel
+_020726E0: .word _ZN11CLogicThink17SetNextEnemyLevelEP12st_save_userha
 	arm_func_end _ZN11CLogicThink13setEnemyLevelEii
 
 	arm_func_start FUN_020726e4

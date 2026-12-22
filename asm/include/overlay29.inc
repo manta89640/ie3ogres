@@ -4,7 +4,7 @@
 .public _ZN12C3DPlaneCtrl6createEib
 .public g3DPlaneCtrl
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl7destroyEi
@@ -19,8 +19,8 @@
 .public _Z21SetupMainGraphicsModei
 .public _ZN11AudioPlayer12unloadSeBankEi
 .public _ZN11AudioPlayer12FUN_0202cdd4EiPKc
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public MI_CpuFill8
 .public _ZN7CConfig8getParamEPKc
@@ -46,13 +46,13 @@
 .public FUN_ov16_020f52c4
 .public _ZN11CLogicThink19freeScoutSearchDataEv
 .public FUN_ov16_020eef64
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public FUN_ov16_020f1e14
 .public gUnitMan
-.public FUN_ov16_0210e10c
-.public FUN_ov16_0210e15c
+.public _ZN12CSprAnimCtrl6updateEm
+.public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN8CUnitMan15removeCompanionEs
 .public _ZN8CUnitMan7addUnitEsiti
 .public _ZN14CScreenManager8popSceneE12EngineSelect
@@ -67,7 +67,7 @@
 .public FUN_ov16_0210fc74
 .public sprintf
 .public _ZN12C3DPlaneCtrl8setAlphaEiih
-.public FUN_ov16_0210e674
+.public _ZN7SButton9setBoundsEiiii
 .public rand
 .public _ZN12C3DPlaneCtrl7setPlttEiih
 .public _ZN12C3DPlaneCtrl10setPlttIdxEiih
@@ -106,8 +106,8 @@
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public _ZN11CLogicThink7addItemEii
 .public _ZN14CSprButtonCtrl11pressButtonEt
-.public FUN_ov16_0210f484
-.public FUN_ov16_0210f20c
+.public _ZN14CSprButtonCtrl12getFocusedIdEv
+.public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN9CRpgWorld18setPendingJoinUnitEii
 .public unk_020AF740
 .public FX_Atan2Idx

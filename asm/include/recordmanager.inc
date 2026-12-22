@@ -38,7 +38,7 @@
 .public MIi_CpuClearFast
 .public MI_CpuCopy8
 .public FUN_ov131_021423a8
-.public unk_020A1640
+.public gRouteTeamState
 .public unk_02090FD0
 .public unk_02090DB4
 .public unk_020A17F0
@@ -74,7 +74,7 @@
 .public unk_020A1140
 .public unk_020A1278
 .public unk_020A1240
-.public gPracticeRecords
+.public gTaisenRouteProgress
 .public unk_020A1540
 .public unk_020A1612
 .public unk_020A1664
@@ -85,7 +85,7 @@
 .public gLogicThink
 .public g2DAdventureLogic
 .public g3DGameMapObject
-.public unk_020A1740
+.public gRouteMatchState
 .public unk_020A17C1
 .public OS_IsThreadTerminated
 .public FUN_0204576c
@@ -98,7 +98,7 @@
 .public _ZN11AudioPlayer12setBgmVolumeEt
 .public _ZN11AudioPlayer15setEffectVolumeEt
 .public unk_02091000
-.public gCurrentPracticeIdx
+.public gTaisenRouteIndex
 .public _ZN10CAllocator8allocateEmii
 .public _ZN10CAllocator10deallocateEPv
 .public STD_GetStringLength

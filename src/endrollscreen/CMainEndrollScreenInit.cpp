@@ -74,7 +74,7 @@ void CMainEndrollScreenInit::loadFiles(void)
 
 void CMainEndrollScreenInit::freeFile(int idx)
 {
-    if ((this->creditsImages[idx].data) && (this->creditsImages[idx].unk_9)) {
+    if ((this->creditsImages[idx].data) && (this->creditsImages[idx].fileBacked)) {
         gAllocator.deallocate(this->creditsImages[idx].data);
         this->creditsImages[idx].data = NULL;
     }

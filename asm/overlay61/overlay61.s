@@ -551,7 +551,7 @@ FUN_ov61_0211a5e0: ; 0x0211A5E0
 	mov r4, r0
 	ldr r0, _0211A680 ; =0x020A0B00
 	mov r1, #0
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	ldr r1, [r4, #0x200]
 	ldr r0, _0211A684 ; =gRecordManager
 	bl FUN_02062888
@@ -1306,11 +1306,11 @@ _0211B00C:
 	mov r1, r4
 	ldr r0, [r6]
 	mov r2, #0
-	bl FUN_ov16_0210f20c
+	bl _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 	cmp r0, #2
 	bne _0211B050
 	ldr r0, [r6]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	cmp r0, #1
 	bne _0211B050
 	mov r4, #1
@@ -3700,7 +3700,7 @@ FUN_ov61_0211d1b8: ; 0x0211D1B8
 	bl MI_CpuFill8
 	ldr r0, _0211D470 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e980
+	bl _ZN14CSprButtonCtrl5resetEv
 	mov r0, r5
 	mov r1, r4
 	mov r2, r5
@@ -3948,7 +3948,7 @@ _0211D5F4:
 	bl FUN_02061b44
 	ldr r0, _0211D6B0 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	ldr r0, _0211D6B4 ; =gBgMenuManager
 	mov r1, r4
 	bl _ZN14CBgMenuManager8finalizeE12EngineSelect
@@ -4643,7 +4643,7 @@ FUN_ov61_0211dee4: ; 0x0211DEE4
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _0211DF40 ; =0x020A0B00
 	and r1, r4, #0xff
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x50]
 	ldr r0, [r0, #8]
@@ -5092,7 +5092,7 @@ _0211E470:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211E484: .word gAudioPlayer
 _0211E488: .word 0x00008385
-_0211E48C: .word unk_020A1640
+_0211E48C: .word gRouteTeamState
 _0211E490: .word gRecordManager
 	arm_func_end FUN_ov61_0211e36c
 
@@ -5289,7 +5289,7 @@ FUN_ov61_0211e6d4: ; 0x0211E6D4
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _0211E730 ; =0x020A0B00
 	and r1, r4, #0xff
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x50]
 	ldr r0, [r0, #8]

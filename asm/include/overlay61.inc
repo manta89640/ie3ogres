@@ -19,7 +19,7 @@
 .public gAudioPlayer
 .public FUN_020620f8
 .public FUN_02062924
-.public FUN_0207477c
+.public _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 .public FUN_02062888
 .public gTeamTacticsTable
 .public _Z19ResetSystemWithFadeii
@@ -31,8 +31,8 @@
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public _ZN18CBgMenuRadioButton10activateGxEi
 .public _ZN18CBgMenuRadioButton12deactivateGxEi
-.public FUN_ov16_0210f20c
-.public FUN_ov16_0210f484
+.public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
+.public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public gSprButtonCtrl
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
@@ -74,7 +74,7 @@
 .public _ZN6Thread6CreateEPFvPvES0_S0_
 .public FUN_ov16_020f5248
 .public _ZN10CAllocator8allocateEmii
-.public FUN_ov16_0210e980
+.public _ZN14CSprButtonCtrl5resetEv
 .public GX_SetGraphicsMode
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _ZN18CBgMenuRadioButton4initEi
@@ -85,7 +85,7 @@
 .public _ZN6Thread7DestroyEi
 .public _ZN10CAllocator10deallocateEPv
 .public FUN_02061b44
-.public FUN_ov16_0210e9d8
+.public _ZN14CSprButtonCtrl5clearEv
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZN18CBgMenuRadioButton8finalizeEv
 .public _Z12FreeCanvasesP7SCanvasi
@@ -109,7 +109,7 @@
 .public _ZN11AudioPlayer15isPlayingEffectEi
 .public _ZN11AudioPlayer10stopEffectEim
 .public FUN_02061bec
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN8Graphics16FadeScreensBlackEl
 .public FUN_020455a0
 .public _Z11SetNextMode8GameMode

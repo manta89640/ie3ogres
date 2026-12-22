@@ -1,7 +1,7 @@
 .public _ZN12C3DPlaneCtrl6createEib
 .public g3DPlaneCtrl
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl7destroyEi
@@ -14,8 +14,8 @@
 .public GX_ResetBankForTex
 .public GX_ResetBankForTexPltt
 .public _Z21SetupMainGraphicsModei
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public gSprButtonCtrl
 .public gSprAnimCtrl
@@ -37,12 +37,12 @@
 .public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 .public _Z21ResetMainGraphicsModev
 .public GX_SetGraphicsMode
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public _ZN10FileSystem8AllocateEii
-.public FUN_ov16_0210e10c
-.public FUN_ov16_0210e15c
+.public _ZN12CSprAnimCtrl6updateEm
+.public _ZN12CSprAnimCtrl6isBusyEv
 .public FUN_ov16_0210eb78
 .public _ZN11AudioPlayer13playBgmByNameEiPcl
 .public _ZN11AudioPlayer7stopBgmEil
@@ -65,8 +65,8 @@
 .public _ZN11MoviePlayer11requestStopEv
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gMoviePlayer
-.public FUN_ov16_0210f20c
-.public FUN_ov16_0210f484
+.public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
+.public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen8isPausedEv

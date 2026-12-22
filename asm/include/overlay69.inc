@@ -1,6 +1,6 @@
 .public _ZN11CLogicThink23syncTeamRosterPositionsEi
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public MI_CpuFill8
 .public _ZN12C3DPlaneCtrl7acquireEv
@@ -21,11 +21,11 @@
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public FUN_ov16_020f55b4
 .public FUN_ov16_020f5868
-.public FUN_ov16_0210e15c
+.public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_ov16_0210e10c
+.public _ZN12CSprAnimCtrl6updateEm
 .public _ffltu
 .public _fadd
 .public _fsub
@@ -54,7 +54,7 @@
 .public _ZN4Unit11getSaveDataEv
 .public _Z19GetUnitPositionTypeP4Unit
 .public FUN_ov16_020f5738
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl6setPosEiss
 .public FUN_ov16_0210fa20
 .public FUN_ov16_0210fb10
@@ -73,8 +73,8 @@
 .public gSceneParams
 .public FUN_ov16_0210e29c
 .public _ZN12C3DPlaneCtrl7setFlagEitb
-.public FUN_ov16_0210f20c
-.public FUN_ov16_0210f484
+.public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
+.public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public _ZN14CSprButtonCtrl10findButtonEt
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
@@ -90,8 +90,8 @@
 .public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public FUN_ov16_0210ebd4
 .public _ZN14CSprButtonCtrl13refreshButtonEP7SButton
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _ZN7Archive5CloseEP9SFileDatai
 .public _ZN7Archive10DeallocateEP9SFileData

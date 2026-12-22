@@ -4288,7 +4288,7 @@ _0214C3EC:
 	ldr r1, [r4, #0x35c]
 	sub r3, r8, r2
 	add r2, r9, #2
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	cmp r8, #0
 	bne _0214C430
 	ldr r0, [r6]

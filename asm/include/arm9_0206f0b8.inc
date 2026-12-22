@@ -1,4 +1,4 @@
-.public gLogicThinkVirtualMethods
+.public gLogicThinkVTable
 .public _ZdlPv
 .public _ZN7CConfig8getParamEPKc
 .public _ZN10CAllocator8allocateEm
@@ -28,7 +28,7 @@
 .public unk_020A1140
 .public unk_020A17BC
 .public gPlayLoader
-.public unk_020A1640
+.public gRouteTeamState
 .public srand
 .public rand
 .public OS_GetMacAddress
@@ -133,7 +133,7 @@
 .public unk_020915D4
 .public unk_020915F0
 .public unk_0209160C
-.public unk_0208C50C
+.public gShootChainPath
 .public _ZN8CUnitMan7addUnitEsiti
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _ZN11CLogicThink13getTeamRosterEi

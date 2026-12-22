@@ -19,7 +19,7 @@
 .public gDeltaTime
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public FUN_ov0_020cd104
-.public FUN_ov0_020cd0ec
+.public _ZN17C2DAdventureLogic14setRouteCursorEi
 .public FUN_020460f0
 .public FUN_02045938
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
@@ -76,7 +76,7 @@
 .public _ZN10C3DSprFile10loadToVramEihi
 .public _ZN10C3DSprFile12isUploadDoneEi
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm
 .public _ZN12C3DPlaneCtrl11getTexWidthEi

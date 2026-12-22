@@ -90,7 +90,7 @@
 .public gAllocator
 .public gLogicThink
 .public gTeamTacticsTable
-.public FUN_02074764
+.public _ZN11CLogicThink11SetPlayTimeEP12st_save_userm
 .public _ZN8Graphics16ResetScreenFadesEv
 .public _ZN9C3DDevice5resetEv
 .public _ZN6Thread9WakeUpAllEv

@@ -1,6 +1,6 @@
 # Game event opcodes
 
-Most handlers are in `src/script/CSceneScriptGameEvents.cpp`. `0x3xxx`/`0x4xxx` handlers come from the `event_3xxx`/`event_4xxx`
+Find a handler with `python3 tools/fork/script_lookup.py 30F5 4046`. The route handlers live in `TaisenRouteScript.cpp`, and the roster handlers live in `CSceneScriptRosterEvents.cpp`. `0x3xxx`/`0x4xxx` handlers come from the `event_3xxx`/`event_4xxx`
 tables (`0x3001 + index`, `0x4001 + index`) or their fallbacks `event_3xxx_extra`/`event_4xxx_extra`; `0x70xx` are expression
 operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instruction.
 
@@ -52,9 +52,9 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 | 0x30F2 | `scriptPlayMatchResultJingle` |
 | 0x30F3 | `scriptWaitCharModelsReady` |
 | 0x30F4 | `scriptIsUserTeamFullyRecovered` |
-| 0x30F5 | `scriptSetCurrentPractice` |
-| 0x30F6 | `scriptUnlockPracticeRecord` |
-| 0x30F7 | `scriptCountPracticeRecordCleared` |
+| 0x30F5 | `scriptSelectTaisenRoute` |
+| 0x30F6 | `scriptOpenTaisenRoute` |
+| 0x30F7 | `scriptCountTaisenRouteSRanks` |
 | 0x30F8 | `scriptSetMatchField` |
 | 0x30F9 | `scriptAddGuestUnit` |
 | 0x30FA | `scriptRemoveGuestUnit` |

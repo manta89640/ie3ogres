@@ -362,7 +362,7 @@
 .public _ZN7CFileIO13getFileLengthEPKc
 .public gRecordManager
 .public FUN_02072338
-.public gPracticeRecords
+.public gTaisenRouteProgress
 .public FUN_0204c560
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
 .public FUN_0204c420
@@ -467,8 +467,8 @@
 .public _ZN4Unit8getMaxStEv
 .public _ZN11CLogicThink15updateTeamMaxTpEi
 .public _ZN11CLogicThink12getTeamMaxTpEi
-.public gCurrentPracticeIdx
-.public unk_020A1302
+.public gTaisenRouteIndex
+.public gTaisenRouteOpened
 .public _ZN11CLogicThink13loadFieldInfoEt
 .public _ZN11CLogicThink9spawnUnitEtiiih
 .public _ZN4Unit11getSaveDataEv

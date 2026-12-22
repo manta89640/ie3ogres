@@ -38,7 +38,7 @@
 .public FUN_0207371c
 .public gLogicThink
 .public unk_020A0700
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN14CBgMenuManager11updateRadioEv
 .public _ZN14CBgMenuManager9deleteAllE12EngineSelectt
 .public _ZN18CBgMenuRadioButton5resetEv
@@ -71,7 +71,7 @@
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
 .public gGameData
 .public _ZN14CScreenManager13fadeMainBlackEv
-.public FUN_ov131_021421f4
+.public _ZN10CUtilLogic13loadSavedTeamEh
 .public gUtilLogic
 .public _ZN12C3DPlaneCtrl7destroyEi
 .public _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii

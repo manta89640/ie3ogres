@@ -27,8 +27,8 @@ void CPhonePassword::closeFile(void)
     this->file.data = NULL;
     this->file.size = 0;
     this->file.available = 0;
-    this->file.unk_9 = 0;
-    this->file.unk_a = 0;
+    this->file.fileBacked = 0;
+    this->file.ownsData = 0;
 }
 
 #define countof(x) (sizeof(x) / sizeof(*x))

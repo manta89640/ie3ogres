@@ -228,7 +228,7 @@ FUN_ov83_0211a198: ; 0x0211A198
 	mov r1, r0, lsr #0x10
 	ldr r0, _0211A57C ; =0x020A0B00
 	movlo r1, r2
-	bl FUN_02074758
+	bl _ZN11CLogicThink19SetRouteBattleCountEP12st_save_usert
 _0211A1E4:
 	ldr r0, _0211A580 ; 0x02099EF0
 	ldr r0, [r0]
@@ -251,7 +251,7 @@ _0211A1E4:
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211A230:
 	ldr r0, _0211A588 ; =gLogicThink
-	bl FUN_020737fc
+	bl _ZN11CLogicThink13getRouteMatchEv
 	movs r5, r0
 	addeq sp, sp, #0xb8
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -463,7 +463,7 @@ _0211A500:
 _0211A54C:
 	ldr r0, _0211A588 ; =gLogicThink
 	mov r1, #0
-	bl FUN_020737f0
+	bl _ZN11CLogicThink13setRouteMatchEt
 	add r0, sp, #0x2c
 	bl _ZN7Archive10DeallocateEP9SFileData
 	add r0, sp, #8
@@ -478,9 +478,9 @@ _0211A580: .word gUtilGame
 _0211A584: .word gWirelessUtil
 _0211A588: .word gLogicThink
 _0211A58C: .word ov83_0211D804
-_0211A590: .word gCurrentPracticeIdx
+_0211A590: .word gTaisenRouteIndex
 _0211A594: .word ov83_0211D80C
-_0211A598: .word gPracticeRecords
+_0211A598: .word gTaisenRouteProgress
 _0211A59C: .word 0x0000FFE3
 _0211A5A0: .word 0x0000FFE0
 	arm_func_end FUN_ov83_0211a198
@@ -814,7 +814,7 @@ _0211A9F8:
 	add sp, sp, #0x28
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211AA3C: .word gUtilGame
-_0211AA40: .word unk_020A1640
+_0211AA40: .word gRouteTeamState
 _0211AA44: .word gGameData
 _0211AA48: .word 0x00000808
 _0211AA4C: .word gPlayLoader

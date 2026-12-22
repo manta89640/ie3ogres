@@ -162,8 +162,8 @@
 .public gPkDebugEnable
 .public _ZN9CUtilGame24recordUnitMatchStatEventEP4Uniti
 .public _ZN11CLogicThink13setEnemyLevelEii
-.public SetSavedNextRuleIndex
-.public EnableDefaultBattleRuleFlag
+.public _ZN11CLogicThink14SetNextRuleIdxEP12st_save_userh
+.public _ZN14BattleRuleInfo17enableSpecialRuleEv
 .public FUN_0206f19c
 .public FUN_02071934
 .public FUN_020732d0

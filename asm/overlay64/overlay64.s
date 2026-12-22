@@ -14,10 +14,10 @@ FUN_ov64_02119f00: ; 0x02119F00
 	ldr r0, _02119FD0 ; =gSprAnimCtrl
 	str r1, [r4, #8]
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0a0
+	bl _ZN12CSprAnimCtrl5resetEv
 	ldr r0, _02119FD4 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e980
+	bl _ZN14CSprButtonCtrl5resetEv
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
@@ -76,10 +76,10 @@ FUN_ov64_02119fdc: ; 0x02119FDC
 	ldr r0, [r0]
 	ldr r4, _0211A1A4 ; =g3DPlaneCtrl
 	mov r8, #0
-	bl FUN_ov16_0210e0d8
+	bl _ZN12CSprAnimCtrl5clearEv
 	ldr r0, _0211A1A8 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	ldr r5, _0211A1AC ; =gAllocator
 	ldr r1, [r10, #0x60]
 	mov r0, r5
@@ -270,7 +270,7 @@ _0211A278:
 	ldr r4, _0211A2D8 ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r4]
-	bl FUN_ov16_0210e10c
+	bl _ZN12CSprAnimCtrl6updateEm
 	ldr r0, [r4]
 	cmp r0, #0
 	mov r0, r0, lsl #0xc
@@ -918,7 +918,7 @@ _0211AB14:
 	mov r1, r6
 	add r2, r7, #1
 	mov r3, r11
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r8, lsl #0x10
 	mov r0, r0, asr #0x10
 	str r0, [sp]
@@ -980,7 +980,7 @@ _0211AC14:
 	mov r3, r5
 	mov r1, r6
 	add r2, r7, #2
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r8, lsl #0x10
 	mov r0, r0, asr #0x10
 	str r0, [sp]
@@ -1585,7 +1585,7 @@ FUN_ov64_0211b4f0: ; 0x0211B4F0
 	ldr r2, [r4]
 	ldr r3, [sp, #0x18]
 	mov r1, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [sp, #0x20]
 	ldr r3, [sp, #0x1c]
 	mov r0, r0, lsl #0x10

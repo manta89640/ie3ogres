@@ -134,7 +134,7 @@ FUN_02086768: ; 0x02086768
 	mov r0, r4
 	bl FUN_0206f0b8
 	mov r0, r4
-	ldr r1, _02086AA4 ; =DestroyLogicThink
+	ldr r1, _02086AA4 ; =_ZN11CLogicThinkD1Ev
 	ldr r2, _02086AA8 ; =0x0209A020
 	bl __register_global_object
 	ldr r4, _02086AAC ; =0x0209A320
@@ -212,7 +212,7 @@ _02086A94: .word gRpgWorld
 _02086A98: .word FUN_02045458
 _02086A9C: .word unk_0209A008
 _02086AA0: .word gLogicThink
-_02086AA4: .word DestroyLogicThink
+_02086AA4: .word _ZN11CLogicThinkD1Ev
 _02086AA8: .word unk_0209A020
 _02086AAC: .word unk_0209A320
 _02086AB0: .word _ZN13CThinkManagerD1Ev

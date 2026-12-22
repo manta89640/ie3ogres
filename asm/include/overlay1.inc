@@ -528,8 +528,8 @@
 .public _ZN9CUtilGame12cleanupMatchEv
 .public FUN_0204ba78
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public unk_020A1640
-.public FUN_0207477c
+.public gRouteTeamState
+.public _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 .public FUN_ov61_0211a340
 .public gTeamTacticsTable
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType
@@ -546,7 +546,7 @@
 .public FUN_0204b2f4
 .public _ZN9CUtilGame26applyTeamMatchStatCountersEP4Uniti
 .public FUN_020626f4
-.public gPracticeRecords
+.public gTaisenRouteProgress
 .public unk_02099EE0
 .public unk_020A1608
 .public unk_020A160C
@@ -729,7 +729,7 @@
 .public FUN_ov16_0211733c
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN4Unit14getWirelessAidEv
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public _ZN12C3DPlaneCtrl13getDimensionsEiiPiS0_
 .public _ZN12C3DPlaneCtrl6setPosEiss

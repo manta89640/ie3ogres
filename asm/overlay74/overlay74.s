@@ -1104,7 +1104,7 @@ _0211AE2C: .word ov74_0211C199
 _0211AE30: .word gBgMenuRadioButton
 _0211AE34: .word gLogicThink
 _0211AE38: .word unk_020A0700
-_0211AE3C: .word unk_020A1640
+_0211AE3C: .word gRouteTeamState
 _0211AE40: .word 0x36B06E71
 _0211AE44: .word 0x91A2B3C5
 _0211AE48: .word 0x88888889
@@ -1886,7 +1886,7 @@ _0211B8EC:
 	ldr r0, _0211B978 ; =0x02099F44
 	strb r1, [r2, #0x22]
 	ldr r0, [r0]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	mov r0, r4
 	bl FUN_ov74_0211b4dc
 	b _0211B968
@@ -1921,7 +1921,7 @@ _0211B968:
 	mov r0, #0
 	str r0, [r4, #0x28]
 	ldmfd sp!, {r4, pc}
-_0211B974: .word unk_020A1640
+_0211B974: .word gRouteTeamState
 _0211B978: .word gUtilLogic
 	arm_func_end FUN_ov74_0211b800
 
@@ -2312,7 +2312,7 @@ _0211BF2C: .word ov74_0211C0A6
 _0211BF30: .word gBgMenuRadioButton
 _0211BF34: .word gLogicThink
 _0211BF38: .word unk_020A0700
-_0211BF3C: .word unk_020A1640
+_0211BF3C: .word gRouteTeamState
 _0211BF40: .word 0x36B06E71
 _0211BF44: .word 0x91A2B3C5
 _0211BF48: .word 0x88888889

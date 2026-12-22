@@ -15,7 +15,12 @@ public:
     BOOL detachActor(int actorId, BOOL checkLeader);
     BOOL removeActor(int actorId);
 
-    u8 unk4[0x191c];
+    void setRouteCursor(int node);
+    int getRouteCursor();
+
+    u8 adventureState[0x1914];
+    int routeCursor;
+    u8 resumeState[4];
 };
 
 extern C2DAdventureLogic *g2DAdventureLogic;

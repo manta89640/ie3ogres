@@ -15,10 +15,10 @@ FUN_ov90_02119f00: ; 0x02119F00
 	str r1, [r4, #0xc]
 	ldr r0, [r0]
 	mov r6, #0
-	bl FUN_ov16_0210e980
+	bl _ZN14CSprButtonCtrl5resetEv
 	ldr r0, _0211A01C ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0a0
+	bl _ZN12CSprAnimCtrl5resetEv
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
@@ -97,10 +97,10 @@ FUN_ov90_0211a030: ; 0x0211A030
 	ldr r0, _0211A0F0 ; =gSprButtonCtrl
 	str r2, [r1]
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	ldr r0, _0211A0F4 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0d8
+	bl _ZN12CSprAnimCtrl5clearEv
 	mov r0, r4
 	bl FUN_ov90_0211bd1c
 	mov r0, r4
@@ -190,7 +190,7 @@ _0211A174:
 	ldr r5, _0211A240 ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r5]
-	bl FUN_ov16_0210e10c
+	bl _ZN12CSprAnimCtrl6updateEm
 	ldr r0, [r5]
 	cmp r0, #0
 	mov r0, r0, lsl #0xc
@@ -820,7 +820,7 @@ FUN_ov90_0211aa14: ; 0x0211AA14
 	ldr r1, _0211AAB8 ; =gSprAnimCtrl
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, pc}
 	mov r0, r4
@@ -872,7 +872,7 @@ FUN_ov90_0211aabc: ; 0x0211AABC
 	ldr r1, _0211AAEC ; =gSprAnimCtrl
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, pc}
 	mov r0, #6
@@ -1157,7 +1157,7 @@ FUN_ov90_0211ae04: ; 0x0211AE04
 	ldr r2, [r4]
 	ldr r3, [sp, #0x18]
 	mov r1, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [sp, #0x20]
 	ldr r3, [sp, #0x1c]
 	mov r0, r0, lsl #0x10
@@ -1834,7 +1834,7 @@ _0211B76C:
 	ldr r2, [sp, #0x2c]
 	mov r1, r6
 	mov r3, #0
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r7, lsl #0x10
 	mov r0, r0, asr #0x10
 	str r0, [sp]
@@ -2766,7 +2766,7 @@ _0211C534:
 	ldr r2, [r5, r9, lsl #2]
 	ldr r3, [r3, r6, lsl #3]
 _0211C54C:
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	b _0211C73C
 _0211C554:
 	cmp r7, #6
@@ -2966,7 +2966,7 @@ FUN_ov90_0211c7d4: ; 0x0211C7D4
 	ldr r0, [r2]
 	mov r5, r1
 	mov r4, #0
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r6, #0x10]
@@ -3520,7 +3520,7 @@ FUN_ov90_0211cf30: ; 0x0211CF30
 	mov r1, r8
 	mov r2, r11
 	mov r3, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [sp, #0x34]
 	ldr r3, [sp, #0x30]
 	mov r0, r0, lsl #0x10
@@ -3633,7 +3633,7 @@ FUN_ov90_0211d0f0: ; 0x0211D0F0
 	ldr r1, [r1, #0xa8]
 	mov r2, r8
 	mov r3, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r1, r5
 	mov r2, r8
 	mov r3, r5
@@ -3701,7 +3701,7 @@ FUN_ov90_0211d218: ; 0x0211D218
 	ldr r0, [r2]
 	mov r5, r1
 	mov r4, #0
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r6, #0x10]
@@ -3728,7 +3728,7 @@ _0211D278:
 	ldr r0, [r4]
 	mov r1, r5
 	mov r2, r7
-	bl FUN_ov16_0210f20c
+	bl _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 	cmp r0, #5
 	addls pc, pc, r0, lsl #2
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -3741,28 +3741,28 @@ _0211D2A4: ; jump table
 	b _0211D2D4 ; case 5
 _0211D2BC:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_ov90_0211d344
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211D2D4:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_ov90_0211d3f8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211D2EC:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_ov90_0211d3fc
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211D304:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r6
 	mov r2, #0
@@ -3770,7 +3770,7 @@ _0211D304:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211D320:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r6
 	mov r2, r7

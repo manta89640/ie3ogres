@@ -137,7 +137,7 @@ void CSubAdventureScreenConfig::setupPlane(int slot)
 #else // NONMATCHING
 // clang-format off
 extern "C" void _ZN12C3DPlaneCtrl6setTexEiih(void);
-extern "C" void _ZN12C3DPlaneCtrl13setGraphicIdxEiihb(void);
+extern "C" void _ZN12C3DPlaneCtrl13setGraphicIdxEiiib(void);
 extern "C" void _ZN12C3DPlaneCtrl6setPosEiiss(void);
 extern "C" void _ZN12C3DPlaneCtrl8setDepthEiij(void);
 extern "C" void _ZN12C3DPlaneCtrl7setFlagEiitb(void);
@@ -162,7 +162,7 @@ asm void CSubAdventureScreenConfig::setupPlane(int slot)
     ldr r1, [r7, #0xcc]
     mov r2, r6
     mov r3, r5
-    bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+    bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
     str r5, [sp]
     ldr r0, [r4]
     ldr r1, [r7, #0xcc]

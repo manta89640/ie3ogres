@@ -4,7 +4,7 @@
 .public _ZN7Archive10DeallocateEP9SFileData
 .public sprintf
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN11CLogicThink11getItemDataEi
 .public _ZN7Archive16RequestNewReadExEPKcP9SFileDatalmi
 .public gLogicThink

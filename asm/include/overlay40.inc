@@ -24,9 +24,9 @@
 .public FUN_0206f9ec
 .public gLogicThink
 .public gGameData
-.public FUN_ov16_0210e15c
-.public FUN_ov16_0210f20c
-.public FUN_ov16_0210f484
+.public _ZN12CSprAnimCtrl6isBusyEv
+.public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
+.public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public FUN_ov16_0210f48c
 .public gSprAnimCtrl
 .public gSprButtonCtrl
@@ -59,7 +59,7 @@
 .public _ZN12C3DPlaneCtrl10setFlagAllEitb
 .public _ZN12C3DPlaneCtrl9setTexAllEih
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public FUN_ov16_0210fc74
 .public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
@@ -85,8 +85,8 @@
 .public _Znwm
 .public _ZN10CSprDialogC1Ev
 .public MI_CpuFill8
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public _ZN14CBgMenuManager4initE12EngineSelect
 .public _Z12CreateCanvasP7SCanvasii
@@ -94,7 +94,7 @@
 .public FUN_020467ac
 .public FUN_02046e28
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
-.public FUN_ov16_0210e10c
+.public _ZN12CSprAnimCtrl6updateEm
 .public _ffltu
 .public _fadd
 .public _fsub
@@ -103,8 +103,8 @@
 .public gDeltaTime
 .public g3DSpriteCtrl
 .public _ZN14CBgMenuManager4drawE12EngineSelect
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public _ZN11CLogicThink20getCurrentBattleInfoEv
 .public FUN_02073eb8
 .public FUN_02073ec8

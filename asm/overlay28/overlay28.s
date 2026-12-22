@@ -42,7 +42,7 @@ FUN_ov28_02119f48: ; 0x02119F48
 	ldr r3, [sp, #0x24]
 	mov r1, r6
 	mov r2, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r1, [sp, #0x20]
 	ldr r0, [r4]
 	mov r1, r1, lsl #0x10
@@ -183,10 +183,10 @@ FUN_ov28_0211a08c: ; 0x0211A08C
 	blx r1
 	ldr r0, _0211A228 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e980
+	bl _ZN14CSprButtonCtrl5resetEv
 	ldr r0, _0211A22C ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0a0
+	bl _ZN12CSprAnimCtrl5resetEv
 	ldr r0, _0211A230 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7acquireEv
@@ -258,7 +258,7 @@ FUN_ov28_0211a240: ; 0x0211A240
 	ldr r7, _0211ADB4 ; =gSprButtonCtrl
 	mov r4, #1
 	mov r5, r9
-	bl FUN_ov16_0210e10c
+	bl _ZN12CSprAnimCtrl6updateEm
 	mov r0, r6
 	bl FUN_ov28_0211b4ec
 	cmp r0, #0
@@ -267,7 +267,7 @@ FUN_ov28_0211a240: ; 0x0211A240
 	ldr r0, [r8]
 	mov r11, #5
 	mov r8, #2
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	addne sp, sp, #0x10
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -1080,10 +1080,10 @@ _0211AE68:
 	blt _0211AE34
 	ldr r0, _0211AEA4 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	ldr r0, _0211AEA8 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0d8
+	bl _ZN12CSprAnimCtrl5clearEv
 	ldr r0, _0211AEAC ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv
@@ -1132,7 +1132,7 @@ _0211AF00:
 _0211AF18:
 	ldr r0, _0211AFBC ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	tst r4, #1
@@ -1188,17 +1188,17 @@ FUN_ov28_0211afc4: ; 0x0211AFC4
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r0, _0211B0E8 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	ldr r4, _0211B0EC ; =gSprButtonCtrl
 	mov r1, r6
 	ldr r0, [r4]
 	mov r2, #1
-	bl FUN_ov16_0210f20c
+	bl _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 	mov r6, r0
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	cmp r6, #2
 	ldr r4, [r5, #0x60]
 	bne _0211B060
@@ -1644,7 +1644,7 @@ _0211B5E8:
 	mov r5, #0
 	ldr r0, _0211B6A0 ; =0x020A0B00
 	mov r1, r5
-	bl FUN_02074764
+	bl _ZN11CLogicThink11SetPlayTimeEP12st_save_userm
 	ldr r4, _0211B6AC ; =gRecordManager
 	mov r0, r4
 	bl FUN_020630e0
@@ -1683,7 +1683,7 @@ _0211B5E8:
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211B694: .word gGameData
-_0211B698: .word unk_020A1640
+_0211B698: .word gRouteTeamState
 _0211B69C: .word gSceneParams
 _0211B6A0: .word gTeamTacticsTable
 _0211B6A4: .word ov28_0211B864

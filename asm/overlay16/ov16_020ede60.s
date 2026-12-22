@@ -182,7 +182,7 @@ _ZN11CLogicThink11getItemDataEi: ; 0x020EE034
 	ldr r1, [r0, #0x7d8]
 	mov r2, #0x2c
 	mla r1, r3, r2, r1
-	bl DecodeUnitDataRecord
+	bl _ZN11CLogicThink23copyLogicRecordToBufferEPvm
 	ldmfd sp!, {r3, pc}
 	arm_func_end _ZN11CLogicThink11getItemDataEi
 

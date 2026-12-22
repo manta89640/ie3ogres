@@ -97,7 +97,7 @@ void CSubEndrollScreenInit::readImage(int idx)
 
 void CSubEndrollScreenInit::freeImage(int idx)
 {
-    if ((this->creditImages[idx].data != 0) && (this->creditImages[idx].unk_9 != 0)) {
+    if ((this->creditImages[idx].data != 0) && (this->creditImages[idx].fileBacked != 0)) {
         gAllocator.deallocate(this->creditImages[idx].data);
         this->creditImages[idx].data = NULL;
     }

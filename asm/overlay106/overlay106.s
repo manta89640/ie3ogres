@@ -146,7 +146,7 @@ FUN_ov106_02124e84: ; 0x02124E84
 	ldr r1, [r7, #0xcc]
 	mov r2, r6
 	mov r3, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r5, [sp]
 	ldr r0, [r4]
 	ldr r1, [r7, #0xcc]

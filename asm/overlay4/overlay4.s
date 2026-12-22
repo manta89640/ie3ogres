@@ -1947,7 +1947,7 @@ _020BE474:
 	ldr r0, _020BE6DC ; =0x020A0B00
 	mov r1, r1, lsl #0x1d
 	mov r1, r1, lsr #0x1d
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	str r6, [r7, #0x90]
 	b _020BE5E0
 _020BE538:
@@ -1970,7 +1970,7 @@ _020BE538:
 	ldr r0, _020BE6DC ; =0x020A0B00
 	mov r1, r1, lsl #0x1a
 	mov r1, r1, lsr #0x1d
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	b _020BE5E0
 _020BE58C:
 	ldrb r0, [r4, #0x81]
@@ -3669,7 +3669,7 @@ FUN_ov4_020bfbc0: ; 0x020BFBC0
 	strb r3, [r0, #0x31]
 	bx lr
 _020BFC3C: .word gGameData
-_020BFC40: .word unk_020A1640
+_020BFC40: .word gRouteTeamState
 _020BFC44: .word gSceneParams
 	arm_func_end FUN_ov4_020bfbc0
 
@@ -7220,7 +7220,7 @@ _020C2C34:
 _020C2C3C: .word gWirelessUtil
 _020C2C40: .word unk_0209A108
 _020C2C44: .word gGameData
-_020C2C48: .word unk_020A1740
+_020C2C48: .word gRouteMatchState
 _020C2C4C: .word gLogicThink
 	arm_func_end FUN_ov4_020c22a4
 
@@ -7386,7 +7386,7 @@ _020C2E94: .word gWirelessUtil
 _020C2E98: .word unk_020A18A0
 _020C2E9C: .word unk_0209A505
 _020C2EA0: .word unk_0209A50D
-_020C2EA4: .word unk_020A1740
+_020C2EA4: .word gRouteMatchState
 _020C2EA8: .word unk_0209A4F0
 	arm_func_end FUN_ov4_020c2c50
 
@@ -8012,7 +8012,7 @@ _020C36F0:
 	ldr r0, [r4]
 	and r1, r7, #0xff
 _020C3728:
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	b _020C3868
 _020C3730:
 	cmp r0, #1
@@ -8043,7 +8043,7 @@ _020C3760:
 	strb r7, [r4, #0x22]
 	ldr r0, [r8]
 	and r1, r7, #0xff
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	cmp r0, #0
 	bne _020C3868
@@ -8066,7 +8066,7 @@ _020C37D4:
 	strb r6, [r4, #0x22]
 	ldr r0, [r8]
 	and r1, r6, #0xff
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	cmp r0, #0
 	bne _020C3868
@@ -8086,7 +8086,7 @@ _020C381C:
 	mov r1, #2
 	strb r1, [r4, #0x22]
 	ldr r0, [r8]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	cmp r0, #0
 	bne _020C3868
@@ -8718,7 +8718,7 @@ _020C4120: .word gWirelessUtil
 _020C4124: .word gBgMenuManager
 _020C4128: .word gUtilLogic
 _020C412C: .word gAudioPlayer
-_020C4130: .word unk_020A1640
+_020C4130: .word gRouteTeamState
 _020C4134: .word gBgMenuRadioButton
 _020C4138:
 	ldr r0, [r4, #0x5c]
@@ -10061,7 +10061,7 @@ _020C537C:
 	str r0, [r9, #0x10]
 	strb r6, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 _020C53B0:
 	mov r7, #6
 	b _020C55A8
@@ -10078,7 +10078,7 @@ _020C53B8:
 	str r0, [r9, #0x10]
 	strb r8, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 _020C53EC:
 	mov r7, #7
 	b _020C55A8
@@ -10095,7 +10095,7 @@ _020C53F4:
 	str r0, [r9, #0x10]
 	strb r1, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 _020C5428:
 	mov r7, #8
 	b _020C55A8
@@ -10111,7 +10111,7 @@ _020C5430:
 	str r0, [r9, #0x10]
 	strb r6, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	ldr r1, [r9, #0x40]
 	str r1, [r9, #0x4c]
@@ -10146,7 +10146,7 @@ _020C54AC:
 	str r0, [r9, #0x10]
 	strb r8, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	ldr r1, [r9, #0x40]
 	str r1, [r9, #0x4c]
@@ -10181,7 +10181,7 @@ _020C5528:
 	str r0, [r9, #0x10]
 	strb r1, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	ldr r1, [r9, #0x40]
 	str r1, [r9, #0x4c]
@@ -10230,7 +10230,7 @@ _020C55BC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C55F8: .word gWirelessUtil
 _020C55FC: .word gUtilLogic
-_020C5600: .word unk_020A1640
+_020C5600: .word gRouteTeamState
 _020C5604: .word gAudioPlayer
 _020C5608: .word gBgMenuRadioButton
 _020C560C: .word gBgMenuManager
@@ -10510,7 +10510,7 @@ _020C5960:
 	mov r1, r8
 	mov r2, r7
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [r5]
 	mov r1, r8
 	mov r2, r7
@@ -16397,10 +16397,10 @@ _020CAE00:
 	orr r2, r2, #1
 	strh r2, [r0, #6]
 	ldr r0, [r1]
-	bl FUN_ov16_0210e980
+	bl _ZN14CSprButtonCtrl5resetEv
 	ldr r0, _020CB144 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0a0
+	bl _ZN12CSprAnimCtrl5resetEv
 	ldr r0, _020CB148 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7acquireEv
@@ -16637,10 +16637,10 @@ _020CB224:
 	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, _020CB3D8 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	ldr r0, _020CB3DC ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0d8
+	bl _ZN12CSprAnimCtrl5clearEv
 	add r0, r4, #0x540
 	mov r1, #0x29
 	bl _ZN7Archive5CloseEP9SFileDatai
@@ -16800,10 +16800,10 @@ FUN_ov4_020cb438: ; 0x020CB438
 	bl _Z12FreeCanvasesP7SCanvasi
 	ldr r0, _020CB52C ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	ldr r0, _020CB530 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0d8
+	bl _ZN12CSprAnimCtrl5clearEv
 	add r0, r4, #0x540
 	mov r1, #0x29
 	bl _ZN7Archive5CloseEP9SFileDatai
@@ -17123,7 +17123,7 @@ FUN_ov4_020cb8e8: ; 0x020CB8E8
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r0, _020CB944 ; =0x020A0B00
 	and r1, r4, #0xff
-	bl FUN_0207477c
+	bl _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x50]
 	ldr r0, [r0, #8]
@@ -17502,7 +17502,7 @@ _020CBE4C: .word unk_020A0B6C
 _020CBE50: .word unk_020A0B40
 _020CBE54: .word unk_020A0BB4
 _020CBE58: .word gLogicThink
-_020CBE5C: .word unk_020A1640
+_020CBE5C: .word gRouteTeamState
 _020CBE60: .word unk_020A0700
 _020CBE64: .word unk_020A1656
 _020CBE68: .word unk_020A165C
@@ -18485,7 +18485,7 @@ _020CCB8C:
 	ldr r0, [r4]
 	mov r1, r7
 	mov r2, r8
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r3, #0xe
 	mla r3, r9, r3, r5
 	ldrh r3, [r3, #8]
@@ -19023,13 +19023,13 @@ FUN_ov4_020cd33c: ; 0x020CD33C
 	ldr r1, [r5, #0x128]
 	mov r3, r4
 	mov r2, #2
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r4, [sp]
 	mov r2, #3
 	ldr r0, [r6]
 	ldr r1, [r5, #0x128]
 	mov r3, r2
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [r5, #0x994]
 	orr r1, r4, #1
 	tst r0, #0x100
@@ -19707,7 +19707,7 @@ _020CDD60:
 	ldr r5, _020CE374 ; =0209A110h
 	ldr r0, [r0, #0x0] ; =_02099ed4
 	ldr r1, [r5, #0x0] ; =_0209a110
-	bl FUN_ov16_0210e10c
+	bl _ZN12CSprAnimCtrl6updateEm
 	ldr r0, [r5, #0x0] ; =_0209a110
 	cmp r0, #0x0
 	mov r0, r0, lsl #0xc
@@ -19803,7 +19803,7 @@ _020CDEDC:
 	ldr r0, [r6, #0x0] ; =_02099f38
 	ldr r1, [r4, #0x12c]
 	mov r2, #0x2
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, #0x1
 	strb r0, [r4, #0x64d]
 	b _020CDF40
@@ -19823,7 +19823,7 @@ _020CDF24:
 	ldr r1, [r4, #0x12c]
 	mov r3, r7
 	mov r2, #0x3
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	strb r7, [r4, #0x64d]
 _020CDF40:
 	ldrh r0, [r4, #0x8]
@@ -19952,7 +19952,7 @@ _020CE108:
 	ldr r0, [r8, #0x0]; =_02099f38
 	ldr r1, [r4, #0x134]
 	mov r2, #0xa
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, #0x1
 	strb r0, [r4, #0x64d]
 	b _020CE16C
@@ -19972,7 +19972,7 @@ _020CE150:
 	ldr r1, [r4, #0x134]
 	mov r3, r7
 	mov r2, #0xb
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	strb r7, [r4, #0x64d]
 _020CE16C:
 	ldrh r0, [r4, #0x8]
@@ -21891,10 +21891,10 @@ _020CFD28: .word unk_020A1140
 _020CFD2C: .word unk_020A11DC
 _020CFD30: .word unk_020A1278
 _020CFD34: .word unk_020A1240
-_020CFD38: .word gPracticeRecords
+_020CFD38: .word gTaisenRouteProgress
 _020CFD3C: .word unk_020A1540
 _020CFD40: .word unk_020A1612
-_020CFD44: .word unk_020A1640
+_020CFD44: .word gRouteTeamState
 _020CFD48: .word unk_020A1664
 _020CFD4C: .word unk_020A17A8
 _020CFD50: .word gLogicThink
@@ -22736,10 +22736,10 @@ _020D09B0: .word unk_020A1140
 _020D09B4: .word unk_020A11DC
 _020D09B8: .word unk_020A1278
 _020D09BC: .word unk_020A1240
-_020D09C0: .word gPracticeRecords
+_020D09C0: .word gTaisenRouteProgress
 _020D09C4: .word unk_020A1540
 _020D09C8: .word unk_020A1612
-_020D09CC: .word unk_020A1640
+_020D09CC: .word gRouteTeamState
 _020D09D0: .word unk_020A1664
 _020D09D4: .word unk_020A17A8
 _020D09D8: .word gLogicThink
@@ -24024,10 +24024,10 @@ _020D1CBC: .word unk_020A1140
 _020D1CC0: .word unk_020A11DC
 _020D1CC4: .word unk_020A1278
 _020D1CC8: .word unk_020A1240
-_020D1CCC: .word gPracticeRecords
+_020D1CCC: .word gTaisenRouteProgress
 _020D1CD0: .word unk_020A1540
 _020D1CD4: .word unk_020A1612
-_020D1CD8: .word unk_020A1640
+_020D1CD8: .word gRouteTeamState
 _020D1CDC: .word unk_020A1664
 _020D1CE0: .word unk_020A17A8
 _020D1CE4: .word gLogicThink
@@ -24728,7 +24728,7 @@ _020D25D8:
 	ldr r1, [r7, #0x12c]
 	mov r2, #2
 	mov r3, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add r8, sp, #0x14
 	add r2, r7, #0x284
 	ldr r1, _020D2F0C ; =0x020DB824
@@ -25048,7 +25048,7 @@ _020D29C4:
 	ldr r1, [r7, #0x134]
 	mov r2, r10
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r7
 	strb r5, [r7, #0x64d]
 	bl FUN_ov4_020d39a4
@@ -25921,7 +25921,7 @@ _020D36FC:
 	ldr r1, [r5, #0x128]
 	mov r2, #2
 _020D3710:
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [r5, #0x648]
 	sub r0, r0, #1
 	str r0, [r5, #0x648]
@@ -25975,13 +25975,13 @@ FUN_ov4_020d3770: ; 0x020D3770
 	ldr r0, [r5]
 	mov r2, r8
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r6, [sp]
 	ldr r0, [r5]
 	ldr r1, [r4, #0x12c]
 	mov r2, r7
 	mov r3, r8
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020D37F4:
@@ -26188,7 +26188,7 @@ _020D39D0:
 	ldr r0, [r0]
 	mov r2, r11
 	mov r3, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D3AE8:
 	cmp r5, #0
 	mov r11, #0
@@ -26204,7 +26204,7 @@ _020D3AE8:
 	ldr r0, [r0]
 	mov r2, #0x11
 	mov r3, r9
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D3B24:
 	cmp r5, #0
 	cmpeq r9, #0
@@ -26221,7 +26221,7 @@ _020D3B24:
 	ldr r0, [r0]
 	mov r2, #0x10
 	mov r3, r8
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D3B64:
 	cmp r5, #0
 	cmpeq r9, #0
@@ -26239,7 +26239,7 @@ _020D3B64:
 	ldr r0, [r0]
 	mov r2, #0xf
 	mov r3, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D3BA8:
 	cmp r5, #0
 	cmpeq r9, #0
@@ -26261,7 +26261,7 @@ _020D3BA8:
 	ldr r0, [r0]
 	mov r2, r7
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D3BFC:
 	mov r6, #0xd
 	mov r0, r4
@@ -26274,7 +26274,7 @@ _020D3BFC:
 	ldr r1, [r4, #0x134]
 	mov r2, r6
 	mov r3, r10
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r5, [r4, #0x670]
 	mov r6, #0x13
 	b _020D3C4C
@@ -26354,7 +26354,7 @@ _020D3C4C:
 	ldr r0, [r0]
 	mov r2, r11
 	mov r3, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D3D64:
 	cmp r5, #0
 	mov r11, #0
@@ -26370,7 +26370,7 @@ _020D3D64:
 	ldr r0, [r0]
 	mov r2, #0x17
 	mov r3, r9
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D3DA0:
 	cmp r5, #0
 	cmpeq r9, #0
@@ -26387,7 +26387,7 @@ _020D3DA0:
 	ldr r0, [r0]
 	mov r2, #0x16
 	mov r3, r8
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D3DE0:
 	cmp r5, #0
 	cmpeq r9, #0
@@ -26405,7 +26405,7 @@ _020D3DE0:
 	ldr r0, [r0]
 	mov r2, #0x15
 	mov r3, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D3E24:
 	cmp r5, #0
 	cmpeq r9, #0
@@ -26427,7 +26427,7 @@ _020D3E24:
 	ldr r0, [r0]
 	mov r2, r7
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D3E78:
 	mov r6, #0x13
 	mov r0, r4
@@ -26440,7 +26440,7 @@ _020D3E78:
 	ldr r1, [r4, #0x134]
 	mov r2, r6
 	mov r3, r10
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add r0, r4, #0x600
 	ldrsb r0, [r0, #0x4c]
 	cmp r0, #3
@@ -26533,13 +26533,13 @@ _020D3FA8:
 	ldr r1, [r4, #0x134]
 	mov r2, r8
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r6, [sp]
 	ldr r0, [r5]
 	ldr r1, [r4, #0x134]
 	mov r2, r7
 	mov r3, #2
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020D4018:
 	cmp r0, #1
@@ -26661,7 +26661,7 @@ _020D40C4:
 	ldr r0, [r0]
 	mov r2, r11
 	mov r3, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D41DC:
 	cmp r4, #0
 	mov r11, #0
@@ -26677,7 +26677,7 @@ _020D41DC:
 	ldr r0, [r0]
 	mov r2, #0x11
 	mov r3, r9
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D4218:
 	cmp r4, #0
 	cmpeq r9, #0
@@ -26694,7 +26694,7 @@ _020D4218:
 	ldr r0, [r0]
 	mov r2, #0x10
 	mov r3, r8
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D4258:
 	cmp r4, #0
 	cmpeq r9, #0
@@ -26712,7 +26712,7 @@ _020D4258:
 	ldr r0, [r0]
 	mov r2, #0xf
 	mov r3, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D429C:
 	cmp r4, #0
 	cmpeq r9, #0
@@ -26733,7 +26733,7 @@ _020D429C:
 	ldr r1, [r10, #0x134]
 	mov r2, r7
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D42EC:
 	mov r6, #0xd
 	mov r0, r10
@@ -26746,7 +26746,7 @@ _020D42EC:
 	ldr r1, [r10, #0x134]
 	mov r2, r6
 	mov r3, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r1, [r10, #0x96c]
 	ldr r0, [r10, #0x970]
 	ldr r2, [r10, #0x670]
@@ -26830,7 +26830,7 @@ _020D434C:
 	ldr r0, [r0]
 	mov r2, r11
 	mov r3, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D4464:
 	cmp r4, #0
 	mov r11, #0
@@ -26846,7 +26846,7 @@ _020D4464:
 	ldr r0, [r0]
 	mov r2, #0x17
 	mov r3, r9
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D44A0:
 	cmp r4, #0
 	cmpeq r9, #0
@@ -26863,7 +26863,7 @@ _020D44A0:
 	ldr r0, [r0]
 	mov r2, #0x16
 	mov r3, r8
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D44E0:
 	cmp r4, #0
 	cmpeq r9, #0
@@ -26881,7 +26881,7 @@ _020D44E0:
 	ldr r0, [r0]
 	mov r2, #0x15
 	mov r3, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D4524:
 	cmp r4, #0
 	cmpeq r9, #0
@@ -26901,7 +26901,7 @@ _020D4524:
 	ldr r1, [r10, #0x134]
 	mov r2, r7
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D4570:
 	mov r6, #0x13
 	mov r0, r10
@@ -26913,7 +26913,7 @@ _020D4570:
 	ldr r1, [r10, #0x134]
 	mov r2, r6
 	mov r3, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, _020D4678 ; =gDeltaTime
 	ldr r1, [r10, #0x654]
 	ldr r0, [r0]
@@ -26936,7 +26936,7 @@ _020D45DC:
 	ldr r0, [r11]
 	ldr r1, [r10, #0x13c]
 	mov r2, #4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, _020D4678 ; =gDeltaTime
 	ldr r1, [r10, #0x65c]
 	ldr r0, [r0]
@@ -26959,7 +26959,7 @@ _020D4634:
 	ldr r0, [r11]
 	ldr r1, [r10, #0x14c]
 	mov r2, #2
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020D4650: .word 0x51EB851F
 _020D4654: .word 0x68DB8BAD
@@ -27847,13 +27847,13 @@ _020D5290:
 	ldr r1, [r4, #0x128]
 	mov r2, r6
 	mov r3, #1
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r7, [sp]
 	ldr r0, [r5]
 	ldr r1, [r4, #0x128]
 	mov r3, r6
 	mov r2, #3
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	b _020D5318
 _020D52E0:
 	mov r6, #0
@@ -27863,13 +27863,13 @@ _020D52E0:
 	ldr r0, [r5]
 	mov r3, r6
 	mov r2, #2
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r6, [sp]
 	mov r2, #3
 	ldr r0, [r5]
 	ldr r1, [r4, #0x128]
 	mov r3, r2
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 _020D5318:
 	ldr r0, [r4, #0x2c]
 	cmp r0, #0
@@ -28169,7 +28169,7 @@ FUN_ov4_020d568c: ; 0x020D568C
 	ldr r0, [r0]
 	mov r3, r5
 	mov r2, #0xa
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add sp, sp, #0x100
 	strb r6, [r4, #0x64d]
 	ldmfd sp!, {r4, r5, r6, pc}
@@ -28674,7 +28674,7 @@ _020D5DCC:
 	ldr r3, [r3, #0x194]
 	ldr r0, [r5]
 	and r3, r3, #0xff
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	b _020D5E10
 _020D5DF8:
 	str r7, [sp]
@@ -28725,7 +28725,7 @@ _020D5E84:
 	ldr r3, [r3, #0x190]
 	ldr r0, [r5]
 	and r3, r3, #0xff
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	b _020D5F7C
 _020D5EB0:
 	cmp r9, #5
@@ -28757,7 +28757,7 @@ _020D5EC8:
 	ldr r0, [r5]
 	and r3, r3, #0xff
 	sub r3, r3, #1
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mla r2, r9, r4, r10
 	add r0, r2, #0x100
 	ldrsh r1, [r0, #0xa6]
@@ -28922,7 +28922,7 @@ _020D612C:
 	ldr r0, [r5]
 	ldr r1, [r4, #0x14c]
 	mov r2, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [r5]
 	ldr r1, [r4, #0x14c]
 	ldr r3, _020D6234 ; =0x00000212
@@ -28956,7 +28956,7 @@ _020D61B0:
 	ldr r0, [r5]
 	ldr r1, [r4, #0x14c]
 	mov r2, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [r5]
 	ldr r1, [r4, #0x14c]
 	ldr r3, _020D6234 ; =0x00000212

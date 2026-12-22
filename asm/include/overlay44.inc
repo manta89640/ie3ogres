@@ -1,6 +1,6 @@
 .public _ZN11CLogicThink23syncTeamRosterPositionsEi
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
 .public FUN_ov16_020efa04
 .public MI_CpuFill8
 .public gLogicThink
@@ -10,8 +10,8 @@
 .public gSceneParams
 .public FUN_020552dc
 .public FUN_0205430c
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public FUN_ov131_0213acfc
 .public FUN_020542c8
 .public _ZN11CLogicThink17rebuildPartyUnitsEv
@@ -21,7 +21,7 @@
 .public _ZN4Unit12setUniformNoEhi
 .public g2DAdventureLogic
 .public gUtilLogic
-.public FUN_ov16_0210e15c
+.public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _ZN11AudioPlayer10playEffectEi
@@ -32,7 +32,7 @@
 .public _s32_div_f
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public FUN_ov16_0210fc74
@@ -40,11 +40,11 @@
 .public _ZN14CSprButtonCtrl10findButtonEt
 .public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 .public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
-.public FUN_ov16_0210f20c
-.public FUN_ov16_0210f484
+.public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
+.public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public FUN_ov16_0210f48c
 .public FUN_ov16_0210ecb8
-.public FUN_ov16_0210e10c
+.public _ZN12CSprAnimCtrl6updateEm
 .public _ffltu
 .public _fadd
 .public _fsub
@@ -119,7 +119,7 @@
 .public FUN_ov0_020be3f8
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_ov16_0210e674
+.public _ZN7SButton9setBoundsEiiii
 .public _ZN14CSprButtonCtrl12removeButtonEt
 .public _ZN14CSprButtonCtrl11removeGroupEt
 .public _ZN14CSprButtonCtrl13addRectButtonEttiisst

@@ -1,7 +1,7 @@
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
 .public gTeamTacticsTable
-.public FUN_02074748
+.public _ZN11CLogicThink16SetMinnaSortTypeEP12st_save_userh
 .public gGameData
 .public _ZN11CLogicThink11getItemDataEi
 .public FUN_ov16_020edeb4
@@ -11,7 +11,7 @@
 .public gLogicThink
 .public unk_020A0700
 .public FUN_ov16_020edec4
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public gAllocator
 .public FUN_ov16_020ee16c
@@ -88,7 +88,7 @@
 .public _ZN4Unit8getLevelEv
 .public FUN_0204e01c
 .public unk_020A1540
-.public FUN_02074750
+.public _ZN11CLogicThink17SetPartyMemberMaxEP12st_save_userh
 .public _ZN4Unit8isActiveEv
 .public FUN_0204c420
 .public unk_020A0B40
@@ -222,8 +222,8 @@
 .public FUN_ov0_020ccdbc
 .public FUN_ov0_020cd11c
 .public FUN_02055798
-.public FUN_020737f0
-.public unk_020A1740
+.public _ZN11CLogicThink13setRouteMatchEt
+.public gRouteMatchState
 .public gSceneParams
 .public unk_0209A460
 .public _ZN8CUnitMan4initEt
@@ -330,7 +330,7 @@
 .public _ZN12C3DPlaneCtrl7setFlagEitb
 .public _ZN12C3DPlaneCtrl6setPosEiss
 .public _ZN12C3DPlaneCtrl6setPosEiiss
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public g3DPlaneCtrl

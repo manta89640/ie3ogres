@@ -36,7 +36,7 @@ FUN_ov19_02119f2c: ; 0x02119F2C
 	mov r7, r1
 	mov r5, r2
 	mov r4, #0
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r6, #0x30]
@@ -168,11 +168,11 @@ FUN_ov19_0211a104: ; 0x0211A104
 	mov r2, r4
 	mov r6, r1
 	ldr r8, _0211A41C ; =0x0211C820
-	bl FUN_ov16_0210f20c
+	bl _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 	ldr r1, _0211A420 ; =gSprAnimCtrl
 	mov r5, r0
 	ldr r0, [r1]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #1
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -187,11 +187,11 @@ FUN_ov19_0211a104: ; 0x0211A104
 	str r0, [r7, #0x1b8]
 	bne _0211A1C8
 	ldr r0, [r9]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	cmp r0, #5
 	blt _0211A18C
 	ldr r0, [r9]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	str r0, [r8]
 _0211A18C:
 	ldr r0, [r8]
@@ -214,7 +214,7 @@ _0211A1C8:
 	cmp r5, #1
 	bne _0211A218
 	ldr r0, [r9]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r7
 	str r1, [r8, #4]
@@ -225,7 +225,7 @@ _0211A1C8:
 	cmp r0, #4
 	bgt _0211A208
 	ldr r0, [r9]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	str r0, [r8]
 _0211A208:
 	ldr r1, [r8, #4]
@@ -236,7 +236,7 @@ _0211A218:
 	cmp r5, #5
 	bne _0211A258
 	ldr r0, [r9]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r7
 	str r1, [r8, #4]
@@ -254,7 +254,7 @@ _0211A258:
 	cmp r5, #3
 	bne _0211A2C0
 	ldr r0, [r9]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	str r4, [sp, #4]
 	str r4, [sp]
 	mov r4, r0
@@ -282,7 +282,7 @@ _0211A2C0:
 	cmp r5, #4
 	bne _0211A330
 	ldr r0, [r9]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	str r0, [r8, #4]
 	mov r0, r7
 	bl FUN_ov19_0211c3d8
@@ -387,7 +387,7 @@ FUN_ov19_0211a424: ; 0x0211A424
 	ldr r0, _0211A4BC ; =gSprButtonCtrl
 	str r5, [r6, #0x19c]
 	ldr r0, [r0]
-	bl FUN_ov16_0210e980
+	bl _ZN14CSprButtonCtrl5resetEv
 	ldr r3, _0211A4C0 ; =0x020A0640
 	mov r0, r6
 	ldrb r1, [r3, #0xb92]
@@ -613,7 +613,7 @@ FUN_ov19_0211a754: ; 0x0211A754
 	mov r7, r0
 	ldr r0, [r1]
 	mov r1, #0xc8
-	bl FUN_ov16_0210ee78
+	bl _ZN14CSprButtonCtrl16setPriorityLimitEi
 	mov r6, #1
 	mov r5, #0
 	str r6, [sp]
@@ -845,7 +845,7 @@ _0211AADC:
 	blt _0211AAD8
 	ldr r0, _0211AB00 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	mov r0, r4
 	mov r1, #0
 	bl FUN_ov19_0211a52c

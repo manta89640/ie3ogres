@@ -41,7 +41,7 @@
 .public _ZN12C3DPlaneCtrl9setPosAllEiss
 .public _ZN12C3DPlaneCtrl9clearFlagEit
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
@@ -89,12 +89,12 @@
 .public _ZN14CSprButtonCtrl10findButtonEt
 .public FUN_ov16_0210f48c
 .public FUN_ov16_0210e6f4
-.public FUN_ov16_0210e15c
+.public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv
-.public FUN_ov16_0210f20c
-.public FUN_ov16_0210f484
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
+.public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
+.public _ZN14CSprButtonCtrl12getFocusedIdEv
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public _ZN8C2DGChar5resetEv
 .public FUN_020568c4
@@ -103,7 +103,7 @@
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_ov16_0210e10c
+.public _ZN12CSprAnimCtrl6updateEm
 .public _ffltu
 .public _fadd
 .public _fsub
@@ -111,8 +111,8 @@
 .public FUN_ov16_02116654
 .public FUN_0205722c
 .public gDeltaTime
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public FUN_020568a4
 .public FUN_02057c60
 .public _ZN12C3DPlaneCtrl7releaseEv

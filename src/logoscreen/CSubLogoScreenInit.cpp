@@ -33,7 +33,7 @@ void CSubLogoScreenInit::openArchives(void)
 
 void CSubLogoScreenInit::closeArchive(int idx)
 {
-    if ((this->data[idx].data != NULL) && (this->data[idx].unk_9)) {
+    if ((this->data[idx].data != NULL) && (this->data[idx].fileBacked)) {
         gAllocator.deallocate(this->data[idx].data);
         this->data[idx].data = NULL;
     }

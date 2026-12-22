@@ -14,10 +14,10 @@ FUN_ov59_02119f00: ; 0x02119F00
 	ldr r0, _0211A020 ; =gSprButtonCtrl
 	str r1, [r4, #8]
 	ldr r0, [r0]
-	bl FUN_ov16_0210e980
+	bl _ZN14CSprButtonCtrl5resetEv
 	ldr r0, _0211A024 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0a0
+	bl _ZN12CSprAnimCtrl5resetEv
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
@@ -95,10 +95,10 @@ FUN_ov59_0211a02c: ; 0x0211A02C
 	ldr r0, _0211A0C4 ; =gSprButtonCtrl
 	str r2, [r1]
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	ldr r0, _0211A0C8 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0d8
+	bl _ZN12CSprAnimCtrl5clearEv
 	mov r0, r4
 	bl FUN_ov59_0211ce54
 	mov r0, r4
@@ -183,7 +183,7 @@ _0211A15C:
 	ldr r5, _0211A22C ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r5]
-	bl FUN_ov16_0210e10c
+	bl _ZN12CSprAnimCtrl6updateEm
 	ldr r0, [r5]
 	cmp r0, #0
 	mov r0, r0, lsl #0xc
@@ -863,7 +863,7 @@ FUN_ov59_0211aa98: ; 0x0211AA98
 	ldr r1, _0211AD2C ; =gSprAnimCtrl
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmnefd sp!, {r3, r4, r5, r6, pc}
@@ -1042,7 +1042,7 @@ FUN_ov59_0211ad30: ; 0x0211AD30
 	ldr r1, _0211AD60 ; =gSprAnimCtrl
 	mov r4, r0
 	ldr r0, [r1]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, pc}
 	mov r0, #6
@@ -1425,7 +1425,7 @@ FUN_ov59_0211b1b8: ; 0x0211B1B8
 	ldr r2, [r4]
 	ldr r3, [sp, #0x18]
 	mov r1, r5
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [sp, #0x20]
 	ldr r3, [sp, #0x1c]
 	mov r0, r0, lsl #0x10
@@ -2134,7 +2134,7 @@ _0211BB68:
 	ldr r2, [sp, #0x24]
 	mov r1, r5
 	mov r3, #0
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, r6, lsl #0x10
 	mov r0, r0, asr #0x10
 	str r0, [sp]
@@ -2657,7 +2657,7 @@ _0211C340:
 	ldr r0, [r0]
 	mov r1, r7
 	mov r3, r6
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [sp, #0x20]
 	mov r1, r7
 	mov r0, r0, lsl #0x10
@@ -3728,7 +3728,7 @@ _0211D2D8:
 	ldr r1, [r5, r9, lsl #2]
 	ldr r2, [r6, r9, lsl #2]
 	ldr r3, [r11, r7, lsl #3]
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add sp, sp, #0x40
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211D2FC:
@@ -3754,7 +3754,7 @@ _0211D334:
 	ldr r1, [r5, r9, lsl #2]
 	ldr r2, [r6, r9, lsl #2]
 	ldr r3, [r3, #4]
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add sp, sp, #0x40
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211D35C:
@@ -3777,7 +3777,7 @@ _0211D38C:
 	ldr r1, [r5, r9, lsl #2]
 	ldr r2, [r6, r9, lsl #2]
 	ldr r3, [r11, r7, lsl #3]
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	add sp, sp, #0x40
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211D3B0:
@@ -4271,7 +4271,7 @@ FUN_ov59_0211da48: ; 0x0211DA48
 	ldr r0, [r2]
 	mov r5, r1
 	mov r4, #0
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r6, #0xc]
@@ -4906,7 +4906,7 @@ FUN_ov59_0211e2a4: ; 0x0211E2A4
 	mov r1, r8
 	mov r2, #1
 	mov r3, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldr r0, [sp, #0x34]
 	ldr r3, [sp, #0x30]
 	mov r0, r0, lsl #0x10
@@ -5017,7 +5017,7 @@ FUN_ov59_0211e45c: ; 0x0211E45C
 	ldr r1, [r1, #0xc10]
 	mov r2, r8
 	mov r3, r7
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r1, r5
 	mov r2, r8
 	mov r3, r5
@@ -5051,7 +5051,7 @@ FUN_ov59_0211e514: ; 0x0211E514
 	ldr r0, [r2]
 	mov r5, r1
 	mov r4, #0
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r6, #0xc]
@@ -5079,7 +5079,7 @@ _0211E578:
 	ldr r0, [r4]
 	mov r1, r5
 	mov r2, r7
-	bl FUN_ov16_0210f20c
+	bl _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 	cmp r0, #5
 	addls pc, pc, r0, lsl #2
 	b _0211E63C
@@ -5092,28 +5092,28 @@ _0211E5A4: ; jump table
 	b _0211E5D4 ; case 5
 _0211E5BC:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_ov59_0211e690
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211E5D4:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_ov59_0211e838
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211E5EC:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r6
 	bl FUN_ov59_0211e868
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211E604:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r6
 	mov r2, #0
@@ -5121,7 +5121,7 @@ _0211E604:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211E620:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r6
 	mov r2, r7

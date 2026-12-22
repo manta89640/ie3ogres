@@ -125,6 +125,12 @@ Upstream commit `b0e1d815` (CMotion.cpp) is a good example.
    (names and comment length). All must pass before committing.
 
 ## mwcc facts learned so far
+- Check the destructor order before converting a screen. In TaisenResult an empty virtual
+  destructor defined after close emits D1 then D0. Defining it inline reversed the order.
+  Both use a compiler-generated vtable and deleting destructor.
+- A two-int literal array declared inside a loop can produce two stack copies and an
+  8-byte .rodata initializer. In TaisenRouteLogic.cpp, a separate external array lost
+  the first copy and shifted the register allocation.
 See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - Functions are emitted in **source order**, one section per function.
 - Vtables use a key-function rule: a vtable is emitted (GLOBAL) in the TU that defines
@@ -194,6 +200,8 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - For a read into a caller's supplied buffer, use a typed parameter and copy it to a local
   `void *dest`. Taking the parameter's address directly spills all four argument registers
   in `CLogicThink::readGameRecord`.
+- For a screen split across objects, the first declared non-inline override selects the vtable and destructor TU.
+  In overlay 104, declaring updateLate before init keeps the inherited slots intact and the destructors last.
 
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small

@@ -534,7 +534,7 @@ FUN_ov37_0211a5a4: ; 0x0211A5A4
 	mov r3, #0
 	str r3, [sp]
 	ldr r0, [r4]
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211A620: .word g3DPlaneCtrl
 	arm_func_end FUN_ov37_0211a5a4
@@ -975,7 +975,7 @@ _0211ABC8:
 	mov r1, r6
 	add r2, r2, #1
 	mov r3, #0
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	mov r0, #1
 	str r0, [sp]
 	add r2, r7, r9
@@ -1012,7 +1012,7 @@ _0211ACA4:
 	mov r1, r6
 	add r2, r2, #1
 	mov r3, r4
-	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+	bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 	str r11, [sp]
 	add r2, r8, r7
 	ldr r0, [r5]
@@ -1491,7 +1491,7 @@ FUN_ov37_0211b2c4: ; 0x0211B2C4
 _0211B2F8:
 	ldr r0, _0211B4B4 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	ldreq r0, [r7, #8]
 	cmpeq r0, #9
@@ -1613,7 +1613,7 @@ _0211B4B0: .word gMoviePlayer
 _0211B4B4: .word gSprAnimCtrl
 _0211B4B8: .word gSprButtonCtrl
 _0211B4BC: .word gGameData
-_0211B4C0: .word unk_020A1640
+_0211B4C0: .word gRouteTeamState
 	arm_func_end FUN_ov37_0211b2c4
 
 	arm_func_start FUN_ov37_0211b4c4
@@ -1624,7 +1624,7 @@ FUN_ov37_0211b4c4: ; 0x0211B4C4
 	ldr r0, [r2]
 	mov r6, r1
 	mov r5, #0
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	ldreq r0, [r7, #8]
 	cmpeq r0, #9
@@ -1633,7 +1633,7 @@ FUN_ov37_0211b4c4: ; 0x0211B4C4
 	mov r1, r6
 	ldr r0, [r4]
 	mov r2, r5
-	bl FUN_ov16_0210f20c
+	bl _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 	cmp r0, #1
 	beq _0211B518
 	cmp r0, #2
@@ -1641,14 +1641,14 @@ FUN_ov37_0211b4c4: ; 0x0211B4C4
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211B518:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r7
 	bl FUN_ov37_0211af7c
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211B530:
 	ldr r0, [r4]
-	bl FUN_ov16_0210f484
+	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0
 	mov r0, r7
 	bl FUN_ov37_0211aff8
@@ -1664,10 +1664,10 @@ FUN_ov37_0211b550: ; 0x0211B550
 	mov r6, r0
 	ldr r0, [r1]
 	mov r4, #0
-	bl FUN_ov16_0210e980
+	bl _ZN14CSprButtonCtrl5resetEv
 	ldr r0, _0211B77C ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0a0
+	bl _ZN12CSprAnimCtrl5resetEv
 	mov r0, r6
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
@@ -1810,7 +1810,7 @@ _0211B778: .word gSprButtonCtrl
 _0211B77C: .word gSprAnimCtrl
 _0211B780: .word unk_0209A1A8
 _0211B784: .word gBgMenuManager
-_0211B788: .word unk_020A1640
+_0211B788: .word gRouteTeamState
 _0211B78C: .word gRecordManager
 	arm_func_end FUN_ov37_0211b550
 
@@ -1881,7 +1881,7 @@ _0211B858:
 _0211B870:
 	ldr r0, _0211BAB4 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	bne _0211BA04
 	mov r0, r4
@@ -1949,7 +1949,7 @@ _0211B954:
 _0211B960:
 	ldr r0, _0211BAB4 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e15c
+	bl _ZN12CSprAnimCtrl6isBusyEv
 	cmp r0, #0
 	bne _0211BA04
 	mov r0, r4
@@ -1996,7 +1996,7 @@ _0211BA04:
 	ldr r5, _0211BAC0 ; =gDeltaTime
 	ldr r0, [r0]
 	ldr r1, [r5]
-	bl FUN_ov16_0210e10c
+	bl _ZN12CSprAnimCtrl6updateEm
 	ldr r0, [r5]
 	cmp r0, #0
 	mov r0, r0, lsl #0xc
@@ -2061,10 +2061,10 @@ FUN_ov37_0211bae0: ; 0x0211BAE0
 	bl FUN_ov37_0211a2cc
 	ldr r0, _0211BB10 ; =gSprButtonCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
+	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)
 	ldr r0, _0211BB14 ; =gSprAnimCtrl
 	ldr r0, [r0]
-	bl FUN_ov16_0210e0d8
+	bl _ZN12CSprAnimCtrl5clearEv
 	ldr r0, _0211BB18 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv

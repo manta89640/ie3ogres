@@ -162,6 +162,9 @@ public:
     BOOL scriptSpriteFullscreen(SScriptEvent *event, s32 *result);
     BOOL scriptGetTacticsUserSide(SScriptEvent *event, s32 *result);
     BOOL scriptIsDefenseTactics(SScriptEvent *event, s32 *result);
+    BOOL scriptSelectTaisenRoute(SScriptEvent *event, s32 *result);
+    BOOL scriptOpenTaisenRoute(SScriptEvent *event, s32 *result);
+    BOOL scriptCountTaisenRouteSRanks(SScriptEvent *event, s32 *result);
     BOOL scriptStartTacticsEvent(SScriptEvent *event, s32 *result);
     BOOL scriptEndTacticsEvent(SScriptEvent *event, s32 *result);
     BOOL scriptWaitMatchDialog(SScriptEvent *event, s32 *result);
@@ -293,9 +296,6 @@ public:
     BOOL scriptPlayMatchResultJingle(SScriptEvent *event, s32 *result);
     BOOL scriptWaitCharModelsReady(SScriptEvent *event, s32 *result);
     BOOL scriptIsUserTeamFullyRecovered(SScriptEvent *event, s32 *result);
-    BOOL scriptSetCurrentPractice(SScriptEvent *event, s32 *result);
-    BOOL scriptUnlockPracticeRecord(SScriptEvent *event, s32 *result);
-    BOOL scriptCountPracticeRecordCleared(SScriptEvent *event, s32 *result);
     BOOL scriptSetMatchField(SScriptEvent *event, s32 *result);
     BOOL scriptAddGuestUnit(SScriptEvent *event, s32 *result);
     BOOL scriptRemoveGuestUnit(SScriptEvent *event, s32 *result);

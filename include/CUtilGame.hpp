@@ -1076,6 +1076,7 @@ public:
     u16 getScoutSearchCount(void);
     int getScoutCandidates(SScoutCandidate *out);
     int getHeadhuntCandidates(SScoutCandidate *out);
+    void loadSavedTeam(u8 slot);
     ~CUtilLogic() {}
 
 private:

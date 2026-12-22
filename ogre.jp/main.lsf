@@ -138,6 +138,10 @@ Static main
 	Object main.nef.p/asm_arm9_0206f0b8.s.o
 	Object main.nef.p/src_match_CLogicThinkGameRecord.cpp.o
 	Object main.nef.p/asm_matchRecordSettings.s.o
+	Object main.nef.p/src_TaisenRouteLogic.cpp.o
+	Object main.nef.p/asm_logic_match_settings.s.o
+	Object main.nef.p/src_TaisenRouteSave.cpp.o
+	Object main.nef.p/asm_logic_user_settings.s.o
 
 	# DSE library
 	Object main.nef.p/lib_DSE_asm_libDSE.s.o
@@ -382,6 +386,8 @@ Overlay overlay16
 	Object main.nef.p/src_script_CSceneScriptSlotCommands.cpp.o
 	Object main.nef.p/asm_overlay16_scriptWorldCommands.s.o
 	Object main.nef.p/src_script_CSceneScriptGameEvents.cpp.o
+	Object main.nef.p/src_script_TaisenRouteScript.cpp.o
+	Object main.nef.p/src_script_CSceneScriptRosterEvents.cpp.o
 	Object main.nef.p/asm_overlay16_scenescriptthread_data.s.o
 	Object main.nef.p/asm_overlay16_CSprAnimeCtrl.s.o
 	Object main.nef.p/asm_overlay16_CSprButtonCtrl.s.o
@@ -629,16 +635,33 @@ Overlay overlay47
 {
 	After overlay16
 	Object main.nef.p/asm_overlay47_overlay47.s.o
+	Object main.nef.p/src_adventurescreen_CMainAdventureScreenTaisenRoute.cpp.o
+	Object main.nef.p/asm_overlay47_taisen_route_destructors.s.o
 }
 Overlay overlay48
 {
 	After overlay16
+	Object main.nef.p/src_adventurescreen_TaisenResultFiles.cpp.o
+	Object main.nef.p/asm_overlay48_taisen_result_load.s.o
+	Object main.nef.p/src_adventurescreen_TaisenResultSprites.cpp.o
+	Object main.nef.p/asm_overlay48_taisen_result_group.s.o
+	Object main.nef.p/src_adventurescreen_TaisenResultLayout.cpp.o
 	Object main.nef.p/asm_overlay48_overlay48.s.o
+	Object main.nef.p/src_adventurescreen_TaisenResultDrawing.cpp.o
+	Object main.nef.p/src_adventurescreen_TaisenResultPage.cpp.o
+	Object main.nef.p/asm_overlay48_taisen_result_press.s.o
+	Object main.nef.p/src_adventurescreen_CMainAdventureScreenTaisenResult.cpp.o
+	Object main.nef.p/asm_overlay48_taisen_result_paths.s.o
 }
 Overlay overlay49
 {
 	After overlay16
+	Object main.nef.p/src_adventurescreen_TaisenRuleResources.cpp.o
+	Object main.nef.p/asm_overlay49_taisen_rule_sprites.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleSprites.cpp.o
 	Object main.nef.p/asm_overlay49_overlay49.s.o
+	Object main.nef.p/src_adventurescreen_CMainAdventureScreenTaisenRule.cpp.o
+	Object main.nef.p/asm_overlay49_taisen_rule_destructors.s.o
 }
 Overlay overlay50
 {
@@ -917,7 +940,11 @@ Overlay overlay103
 Overlay overlay104
 {
 	After overlay57
-	Object main.nef.p/asm_overlay104_overlay104.s.o
+	Object main.nef.p/asm_overlay104_taisen_route_init.s.o
+	Object main.nef.p/src_adventurescreen_CSubAdventureScreenTaisenRoute.cpp.o
+	Object main.nef.p/asm_overlay104_taisen_route_update.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRoutePresentation.cpp.o
+	Object main.nef.p/asm_overlay104_taisen_route_strings.s.o
 }
 Overlay overlay105
 {

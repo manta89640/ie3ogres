@@ -152,7 +152,7 @@ public:
     void setRotation(pskey_t set, int part, u16 rot);
     void setFlag(pskey_t set, int part, u16 mask, bool enable);
     void clearFlag(pskey_t set, int part, u16 mask);
-    void setGraphicIdx(pskey_t set, int part, u8 idx, bool async);
+    void setGraphicIdx(pskey_t set, int part, int idx, bool async);
     void setRotAnchor(pskey_t set, int part, u8 pctX, u8 pctY);
     void setPosAnchor(pskey_t set, int part, u8 pctX, u8 pctY);
 
@@ -187,7 +187,7 @@ private:
     void setTex(S3DPlanePart *p, sfkey_char_t sheet);
     void setPltt(S3DPlanePart *p, sfkey_char_t sheet);
     void setTexWH(S3DPlanePart *p, s16 width, s16 height);
-    void setGraphicIdx(S3DPlanePart *p, u8 idx, bool async);
+    void setGraphicIdx(S3DPlanePart *p, int idx, bool async);
 
     inline S3DPlaneSet *getSet(pskey_t set)
     {

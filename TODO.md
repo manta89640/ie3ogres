@@ -13,6 +13,14 @@ there are many ways to contribute to this project:
 - 
 
 #### Non matchings
+- `CMainAdventureScreenTaisenResult::loadSprites` schedules offset and size loads later, as in the rules screen. Inline forwarding, local copies, propagation settings and optimization level 2 did not reproduce the order. See `asm/overlay48/taisen_result_load.s`.
+- `CMainAdventureScreenTaisenResult::getPageGroup` only sets the return value for page zero, the sole page selected here. The C++ returns -1 for unsupported pages. See `asm/overlay48/taisen_result_group.s`.
+- `CMainAdventureScreenTaisenResult::buildResults` copies the progress record with different registers even after moving the counters and changing loop optimization. The original scans 16 save slots although only nine route files are loaded. The C++ limits the scan to the nine loaded routes. See `asm/overlay48/overlay48.s`.
+- `CMainAdventureScreenTaisenResult::pressButton` keeps the button ID in r4 across lookup. The C++ needs no saved register even with propagation disabled or optimization level 2. See `asm/overlay48/taisen_result_press.s`.
+- `CMainAdventureScreenTaisenRule::checkLineup` assigns the team and member count to different registers. Tried reordering declarations, changing the counter type and nesting the saved-team tests. The C++ defaults invalid choices to the current team. The original remains in `asm/overlay49/overlay49.s`.
+- `CMainAdventureScreenTaisenRule::loadSprites` schedules the archive offset and size loads later, even with local copies and propagation disabled. The fallback is in `asm/overlay49/taisen_rule_sprites.s`.
+- `CSubAdventureScreenTaisenRoute::unpackPictures` matches the loop but loads the first entry from the picture table directly. Grouping static constants reproduces the layout-relative load only when the layout stays in the same object section.
+- `CSubAdventureScreenTaisenRoute::update` differs in title and condition search loop scheduling and register allocation. Tried loop rotation, invariant motion, propagation, common subexpressions and optimization level 2. The fallback is in `asm/overlay104/taisen_route_update.s`.
 - anything inside the [wip](./wip/) folder
 - [CNsbResourceMan::getFromContainer](https://decomp.me/scratch/YsJPG)
 - `CThinkManager::isThinkDisabled` (`src/CThinkManager.cpp`): `#pragma opt_common_subs off` matches size (`0x150`) and `ldrb r3` reloads, but register allocation puts `timeUp` in `r6` (`mov r6, #1; cmp r5, r0; movlo r6, #0`) instead of `r4` (`cmp r4, r0; movhs r4, #1; movlo r4, #0`) and doesn't hoist `mov r6, #0` to prologue. Tried inline helpers, `bool`, `opt_lifetimes`/`opt_propagation`/`optimization_level 2`.
@@ -91,7 +99,7 @@ there are many ways to contribute to this project:
   `scriptLoadItemMapObject` has the right length but different stack offsets and saved registers with local path buffers.
   `scriptSetStageDir` matches the length with FX_IDX_TO_DEG but schedules the multiply before the stack stores.
 
-- `src/script/CSceneScriptGameEvents.cpp` (`overlay16`): 5 of 86 functions under `NONMATCHING` (81/86 matched in pure C++).
+- `CSceneScriptGameEvents.cpp` and `CSceneScriptRosterEvents.cpp` in `src/script` still have five assembly fallbacks.
   `scriptSetUnitRosterPosition`: register allocation of the four saved field positions differs (`fp` vs stack slot) and 8 bytes shorter;
   `scriptGetEventUnitTeamNo`: ground flag load is scheduled before the unit save in the original (`r9` kept, `r3/r9` pushed);
   `scriptAssignVariable`: `r0/r1` swap between the destination pointer and the `complete` constant;

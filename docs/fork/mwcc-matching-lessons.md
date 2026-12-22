@@ -607,3 +607,32 @@ For `CLogicThink::readGameRecord`, taking the address of the output parameter fo
 spilled r0–r3. Using a typed `SGameRecord *out` and a local `void *dest = out` matched the
 single stack slot. The allocator address used to load `fileIO` remains live in r3 as the third
 explicit argument to `readDirect`.
+
+### Splitting a screen around an assembly update
+
+Overlay 104 places its deleting and complete destructors after the final panel predicates. Declaring
+`updateLate` first among the non-inline overrides makes its translation unit own the vtable and
+destructors. The inherited slots retain their base-class order. This lets the linker place an
+assembly update between the C++ initialization and closing methods without a manual vtable.
+
+## Local arrays in the route condition loop
+
+In `CLogicThink::meetsRouteCondition`, `int limits[] = { 35, 50 }` inside the
+player loop emits the original eight bytes in .rodata. MWCC hoists the reads
+and one pair of stores outside the loop, then stores the two limits again
+after the level query for the indexed lookup. Initializing the local array
+from two elements of an external array produced only one stack copy and
+changed the loop counter register. The literal initializer matches all 476 bytes.
+
+## Taisen Result virtual destructor order
+
+Overlay 48 needs D1 before D0. An empty out-of-line virtual destructor at
+the end of the screen source produces D1, D0, then an unused D2 that the
+linker drops. Defining it inline inside or outside the class emitted D0
+before D1. Moving the constructor to another object did not change that
+order. The vtable and both destructor bodies came from MWCC in both builds.
+
+The graphics API also illustrates why caller disassembly matters. An 8-bit
+graphic index and an int both compiled to identical code in C3DPlaneCtrl,
+but only the int reproduced the unmasked digit register and full-width
+button graphic loads in the results screen.

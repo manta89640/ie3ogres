@@ -44,7 +44,7 @@
 .public MI_CpuFill8
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public _ZN12C3DPlaneCtrl6setPosEiiss
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl6setTexEiih
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl11setDepthAllEij
@@ -53,7 +53,7 @@
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public FUN_ov16_0210fc74
-.public FUN_ov16_0210e674
+.public _ZN7SButton9setBoundsEiiii
 .public FUN_ov16_020f52f4
 .public _ZN11CLogicThink12setUnitLevelEP4Unitii
 .public _ZN4Unit12getCurrentTpEv
@@ -75,7 +75,7 @@
 .public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public FUN_ov16_0210fb1c
 .public _ZN14CSprButtonCtrl11pressButtonEt
-.public FUN_ov16_0210ee78
+.public _ZN14CSprButtonCtrl16setPriorityLimitEi
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _ZN10C3DSprFile14allocTexBufferEiPPvPm
 .public _ZN10C3DSprFile9uploadTexEiPvmhii
@@ -96,7 +96,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN8CUnitManC1Ev
-.public FUN_ov16_0210e15c
+.public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public _ZN8CUnitMan7hasUnitEti
 .public FUN_ov16_020f53b0
@@ -106,8 +106,8 @@
 .public gUnitMan
 .public gUtilLogic
 .public unk_02099EA4
-.public FUN_ov16_0210f20c
-.public FUN_ov16_0210f484
+.public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
+.public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public FUN_ov16_0210f48c
 .public _ZN11CLogicThink11getTeamInfoEi
 .public _ZN10CUtilLogic21getHeadhuntCandidatesEP15SScoutCandidate
@@ -118,8 +118,8 @@
 .public FUN_ov16_020eea8c
 .public gGameData
 .public _ZN11CLogicThink18removeUnitFromTeamEii
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_ov16_020efa04
@@ -133,12 +133,12 @@
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_ov16_0210e10c
+.public _ZN12CSprAnimCtrl6updateEm
 .public gDeltaTime
 .public _ZN8CUnitMan8finalizeEv
 .public _ZN8Graphics12ClearBGXMainEi10CharFormat
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _ZN8CUnitManD1Ev
 .public _ZdlPv

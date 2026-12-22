@@ -43,15 +43,15 @@ FUN_ov16_0210e658: ; 0x0210E658
 	bx lr
 	arm_func_end FUN_ov16_0210e658
 
-	arm_func_start FUN_ov16_0210e674
-FUN_ov16_0210e674: ; 0x0210E674
+	arm_func_start _ZN7SButton9setBoundsEiiii
+_ZN7SButton9setBoundsEiiii: ; 0x0210E674
 	ldr r12, [sp]
 	strh r1, [r0]
 	strh r2, [r0, #2]
 	strh r3, [r0, #4]
 	strh r12, [r0, #6]
 	bx lr
-	arm_func_end FUN_ov16_0210e674
+	arm_func_end _ZN7SButton9setBoundsEiiii
 
 	arm_func_start FUN_ov16_0210e68c
 FUN_ov16_0210e68c: ; 0x0210E68C
@@ -319,8 +319,8 @@ _0210E974:
 	ldmfd sp!, {r3, r4, pc}
 	arm_func_end FUN_ov16_0210e8b4
 
-	arm_func_start FUN_ov16_0210e980
-FUN_ov16_0210e980: ; 0x0210E980
+	arm_func_start _ZN14CSprButtonCtrl5resetEv
+_ZN14CSprButtonCtrl5resetEv: ; 0x0210E980
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
@@ -343,14 +343,14 @@ FUN_ov16_0210e980: ; 0x0210E980
 	str r4, [r5, #0xf34]
 	strh r4, [r0, #0x38]
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov16_0210e980
+	arm_func_end _ZN14CSprButtonCtrl5resetEv
 
-	arm_func_start FUN_ov16_0210e9d8
-FUN_ov16_0210e9d8: ; 0x0210E9D8
-	ldr r12, _0210E9E0 ; =FUN_ov16_0210e980
+	arm_func_start _ZN14CSprButtonCtrl5clearEv
+_ZN14CSprButtonCtrl5clearEv: ; 0x0210E9D8
+	ldr r12, _0210E9E0 ; =_ZN14CSprButtonCtrl5resetEv
 	bx r12
-_0210E9E0: .word FUN_ov16_0210e980
-	arm_func_end FUN_ov16_0210e9d8
+_0210E9E0: .word _ZN14CSprButtonCtrl5resetEv
+	arm_func_end _ZN14CSprButtonCtrl5clearEv
 
 	arm_func_start FUN_ov16_0210e9e4
 FUN_ov16_0210e9e4: ; 0x0210E9E4
@@ -713,11 +713,11 @@ _0210EE70:
 	bx lr
 	arm_func_end FUN_ov16_0210ee48
 
-	arm_func_start FUN_ov16_0210ee78
-FUN_ov16_0210ee78: ; 0x0210EE78
+	arm_func_start _ZN14CSprButtonCtrl16setPriorityLimitEi
+_ZN14CSprButtonCtrl16setPriorityLimitEi: ; 0x0210EE78
 	str r1, [r0, #0xf24]
 	bx lr
-	arm_func_end FUN_ov16_0210ee78
+	arm_func_end _ZN14CSprButtonCtrl16setPriorityLimitEi
 
 	arm_func_start _ZN14CSprButtonCtrl13refreshButtonEP7SButton
 _ZN14CSprButtonCtrl13refreshButtonEP7SButton: ; 0x0210EE80
@@ -984,8 +984,8 @@ FUN_ov16_0210f128: ; 0x0210F128
 _0210F208: .word g3DPlaneCtrl
 	arm_func_end FUN_ov16_0210f128
 
-	arm_func_start FUN_ov16_0210f20c
-FUN_ov16_0210f20c: ; 0x0210F20C
+	arm_func_start _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
+_ZN14CSprButtonCtrl11handleTouchEP6TPDatai: ; 0x0210F20C
 	stmfd sp!, {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r6, r0
@@ -1124,7 +1124,7 @@ _0210F3F4:
 	mov r0, #0
 	add sp, sp, #8
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_ov16_0210f20c
+	arm_func_end _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 
 	arm_func_start _ZN14CSprButtonCtrl10handleKeysEt
 _ZN14CSprButtonCtrl10handleKeysEt: ; 0x0210F400
@@ -1171,11 +1171,11 @@ FUN_ov16_0210f47c: ; 0x0210F47C
 	bx lr
 	arm_func_end FUN_ov16_0210f47c
 
-	arm_func_start FUN_ov16_0210f484
-FUN_ov16_0210f484: ; 0x0210F484
+	arm_func_start _ZN14CSprButtonCtrl12getFocusedIdEv
+_ZN14CSprButtonCtrl12getFocusedIdEv: ; 0x0210F484
 	ldr r0, [r0, #0xf34]
 	bx lr
-	arm_func_end FUN_ov16_0210f484
+	arm_func_end _ZN14CSprButtonCtrl12getFocusedIdEv
 
 	arm_func_start FUN_ov16_0210f48c
 FUN_ov16_0210f48c: ; 0x0210F48C
@@ -1706,7 +1706,7 @@ _ZN14CSprButtonCtrl13addRectButtonEttiisst: ; 0x0210FBA4
 	ldr r3, [sp, #0x14]
 	mov r1, r5
 	str r12, [sp]
-	bl FUN_ov16_0210e674
+	bl _ZN7SButton9setBoundsEiiii
 	ldr r1, [sp, #0x1c]
 	mov r0, r4
 	bl FUN_ov16_0210e694
@@ -1743,7 +1743,7 @@ _ZN14CSprButtonCtrl14addPlaneButtonEttii: ; 0x0210FBE8
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
 	ldr r3, [sp, #0xc]
-	bl FUN_ov16_0210e674
+	bl _ZN7SButton9setBoundsEiiii
 	ldr r1, [sp, #0x28]
 	mov r0, r4
 	bl FUN_ov16_0210e694
@@ -1783,7 +1783,7 @@ FUN_ov16_0210fc74: ; 0x0210FC74
 	ldr r1, [sp, #0x18]
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #0x10]
-	bl FUN_ov16_0210e674
+	bl _ZN7SButton9setBoundsEiiii
 	ldr r1, [sp, #0x2c]
 	mov r0, r4
 	bl FUN_ov16_0210e694

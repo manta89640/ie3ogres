@@ -14,7 +14,7 @@
 .public sprintf
 .public FUN_ov16_020f5450
 .public unk_02099E98
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN10C3DSprFile7releaseEi
 .public g3DPlaneCtrl
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
@@ -75,7 +75,7 @@
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN14CSprButtonCtrl12removeButtonEt
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
-.public FUN_ov16_0210ee78
+.public _ZN14CSprButtonCtrl16setPriorityLimitEi
 .public _ZN10CSprDialog4openEiPcih
 .public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public _ZN10CSprDialog12updateChoiceEii
@@ -109,9 +109,9 @@
 .public _ZN14CSprButtonCtrl14addPlaneButtonEttii
 .public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii
 .public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl8setDepthEiij
-.public FUN_ov16_0210e674
+.public _ZN7SButton9setBoundsEiiii
 .public FUN_02072560
 .public _Z18GetOpponentTeamIdxv
 .public _ZN11CLogicThink15updateTeamMaxTpEi
@@ -145,7 +145,7 @@
 .public _ZN4Unit10getTeamIdxEv
 .public _ZN4Unit10isHomeSideEv
 .public _s32_div_f
-.public FUN_ov16_0210e10c
+.public _ZN12CSprAnimCtrl6updateEm
 .public _fflt
 .public _fadd
 .public _fsub
@@ -169,7 +169,7 @@
 .public _ZN11CLogicThink18setTeamFormationIdEitibb
 .public unk_020A1656
 .public FUN_02073260
-.public FUN_ov16_0210e15c
+.public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public _Z14GetCurrentModev
 .public FUN_ov131_021422e4
@@ -180,11 +180,11 @@
 .public gKeysRepeated
 .public gUtilLogic
 .public FUN_ov16_020f53b0
-.public FUN_ov16_0210f20c
-.public FUN_ov16_0210f484
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
-.public FUN_ov131_021421f4
+.public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
+.public _ZN14CSprButtonCtrl12getFocusedIdEv
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
+.public _ZN10CUtilLogic13loadSavedTeamEh
 .public _Z7GetUniti
 .public FUN_0204fca0
 .public _ZN4Unit12setUniformNoEhi
@@ -222,8 +222,8 @@
 .public FUN_0205722c
 .public gDeltaTime
 .public _ZN14CBgMenuManager4drawE12EngineSelect
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public FUN_020568a4
 .public FUN_02057c60
 .public _ZN12C3DPlaneCtrl7releaseEv

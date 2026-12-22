@@ -8,6 +8,11 @@ public:
     /* ov16 0x0210e014 */ CSprAnimCtrl();
     /* ov16 0x0210e058 */ virtual ~CSprAnimCtrl();
 
+    void reset();
+    void clear();
+    void update(u32 deltaTime);
+    BOOL isBusy();
+
     bool FUN_ov16_0210e300(
         int param1,
         int param2,

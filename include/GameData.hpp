@@ -123,13 +123,3 @@ public:
 };
 
 extern CGameData gGameData;
-
-typedef struct {
-    u16 cells[33];
-    u8 unlocked;
-    u8 reserved;
-    u32 extra[4];
-} SPracticeRecord;
-
-extern u8 gCurrentPracticeIdx;
-extern SPracticeRecord gPracticeRecords[16];

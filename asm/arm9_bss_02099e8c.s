@@ -6,8 +6,8 @@ unk_02099E8C:
 	.global unk_02099E8D
 unk_02099E8D:
 	.space 0x01
-	.global gCurrentPracticeIdx
-gCurrentPracticeIdx:
+	.global gTaisenRouteIndex
+gTaisenRouteIndex:
 	.space 0x01
 	.global unk_02099E8F
 unk_02099E8F:
@@ -759,11 +759,11 @@ unk_020A129F:
 	.global unk_020A12B4
 unk_020A12B4:
 	.space 0x0C
-	.global gPracticeRecords
-gPracticeRecords:
+	.global gTaisenRouteProgress
+gTaisenRouteProgress:
 	.space 0x42
-	.global unk_020A1302
-unk_020A1302:
+	.global gTaisenRouteOpened
+gTaisenRouteOpened:
 	.space 0x23E
 	.global unk_020A1540
 unk_020A1540:
@@ -777,8 +777,8 @@ unk_020A160C:
 	.global unk_020A1612
 unk_020A1612:
 	.space 0x2E
-	.global unk_020A1640
-unk_020A1640:
+	.global gRouteTeamState
+gRouteTeamState:
 	.space 0x16
 	.global unk_020A1656
 unk_020A1656:
@@ -789,8 +789,8 @@ unk_020A165C:
 	.global unk_020A1664
 unk_020A1664:
 	.space 0xDC
-	.global unk_020A1740
-unk_020A1740:
+	.global gRouteMatchState
+gRouteMatchState:
 	.space 0x68
 	.global unk_020A17A8
 unk_020A17A8:

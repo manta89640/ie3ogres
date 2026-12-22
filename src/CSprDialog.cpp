@@ -365,7 +365,7 @@ extern "C" void _ZN10CSprDialog10renderTextEPcii(void);
 extern "C" void _ZN10CSprDialog18applyButtonGraphicEP19SButtonGraphicParamP7SButtoni(void);
 extern "C" void _ZN12C3DPlaneCtrl10setFlagAllEitb(void);
 extern "C" void _ZN12C3DPlaneCtrl11setDepthAllEij(void);
-extern "C" void _ZN12C3DPlaneCtrl13setGraphicIdxEiihb(void);
+extern "C" void _ZN12C3DPlaneCtrl13setGraphicIdxEiiib(void);
 extern "C" void _ZN12C3DPlaneCtrl15setDepthStepAllEiii(void);
 extern "C" void _ZN12C3DPlaneCtrl16setGraphicIdxAllEihb(void);
 extern "C" void _ZN12C3DPlaneCtrl6createEib(void);
@@ -453,7 +453,7 @@ _0211011C:
     ldr r0, [r4]
     mov r1, r5
     mov r2, #1
-    bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+    bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
     mov r0, #1
     str r0, [sp]
     mov r2, r0
@@ -480,7 +480,7 @@ _0211011C:
     mov r3, r11
     mov r1, r5
     mov r2, #3
-    bl _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+    bl _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
     mov r3, #0x10
     str r3, [sp]
     ldr r0, [r4]

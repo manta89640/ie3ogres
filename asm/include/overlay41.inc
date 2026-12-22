@@ -1,6 +1,6 @@
 .public gGameData
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
 .public _Znwm
 .public _ZN10CSprDialogC1Ev
 .public MI_CpuFill8
@@ -8,7 +8,7 @@
 .public _Z16IsWirelessBattlev
 .public _ZN11CLogicThink15applyGameRecordEi
 .public _ZN11CPlayLoader15loadEventScriptEl
-.public FUN_020737f0
+.public _ZN11CLogicThink13setRouteMatchEt
 .public _ZN11CLogicThink12getMatchSeedEv
 .public _ZN11CPlayLoader10loadScriptEilli
 .public _ZN13CWirelessUtil11getLocalAidEv
@@ -22,12 +22,12 @@
 .public gBgMenuRadioButton
 .public gLogicThink
 .public gPlayLoader
-.public unk_020A1740
+.public gRouteMatchState
 .public gWirelessUtil
 .public unk_020A0670
 .public gBgMenuManager
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public _Z12FreeCanvasesP7SCanvasi
 .public _ZN14CBgMenuManager8finalizeE12EngineSelect
 .public _ZN18CBgMenuRadioButton8finalizeEv
@@ -38,7 +38,7 @@
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public _ZN14CBgMenuManager13releaseButtonEi
 .public gAudioPlayer
-.public FUN_ov16_0210e15c
+.public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _ZN10CSprDialog13confirmChoiceEv
@@ -50,7 +50,7 @@
 .public MI_CpuCopy8
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
@@ -61,8 +61,8 @@
 .public _ZN14CBgMenuManager6getHitE12EngineSelectii
 .public _ZN18CBgMenuRadioButton10activateGxEi
 .public _ZN18CBgMenuRadioButton12deactivateGxEi
-.public FUN_ov16_0210f20c
-.public FUN_ov16_0210f484
+.public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
+.public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public FUN_ov16_0210f48c
 .public FUN_ov16_0210ecb8
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
@@ -74,7 +74,7 @@
 .public FUN_020467c0
 .public FUN_020467ac
 .public FUN_02046e28
-.public FUN_ov16_0210e10c
+.public _ZN12CSprAnimCtrl6updateEm
 .public _ffltu
 .public _fadd
 .public _fsub
@@ -177,7 +177,7 @@
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
 .public _ZN18CBgMenuRadioButton6createEhhhi
 .public _ZN10CSprDialog5closeEv
-.public FUN_ov16_0210ee78
+.public _ZN14CSprButtonCtrl16setPriorityLimitEi
 .public _ZN10CSprDialog7releaseEv
 .public _ZN10CSprDialog14setPartGraphicEii
 .public _ZN10CSprDialog8setDepthEt
@@ -200,13 +200,13 @@
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public _ZN14CSprButtonCtrl11removeGroupEt
-.public FUN_02073808
+.public _ZN11CLogicThink19meetsRouteConditionEhPP4Uniti
 .public FUN_ov16_0210fd0c
 .public FUN_ov16_0210e3f0
 .public FUN_ov16_0210e5f0
 .public _ZN12C3DPlaneCtrl9setTexAllEih
 .public _ZN14CSprButtonCtrl14addPlaneButtonEttii
-.public FUN_ov16_0210e674
+.public _ZN7SButton9setBoundsEiiii
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
 .public FUN_ov16_0210e4f0
 .public sprintf

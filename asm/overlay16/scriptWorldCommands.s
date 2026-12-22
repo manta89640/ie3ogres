@@ -33,7 +33,7 @@
 .public _ZN7CFileIO13getFileLengthEPKc
 .public gRecordManager
 .public FUN_02072338
-.public gPracticeRecords
+.public gTaisenRouteProgress
 .public FUN_0204c560
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
 .public FUN_0204c420
@@ -883,7 +883,7 @@ _021099F4:
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-_02109A10: .word gPracticeRecords
+_02109A10: .word gTaisenRouteProgress
 _02109A14: .word 0x0000FFFD
 	arm_func_end FUN_ov16_02109930
 

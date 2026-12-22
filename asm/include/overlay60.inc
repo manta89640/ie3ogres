@@ -4,8 +4,8 @@
 .public _ZN8CUnitMan17detachThinkStatesEv
 .public FUN_ov16_020efa04
 .public _ZN8CUnitMan4initEt
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
 .public MI_CpuFill8
 .public gGameData
 .public gActiveUnitMan
@@ -14,8 +14,8 @@
 .public gSprAnimCtrl
 .public _ZN8CUnitMan8finalizeEv
 .public _ZN11CPlayLoader20getGlobalVariablePtrEi
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public FUN_02045dec
 .public _ZN14CScreenManager16getNextSceneMainEv
 .public _Z20SetupSubGraphicsModei
@@ -24,7 +24,7 @@
 .public gPlayLoader
 .public gRpgWorld
 .public gLogicThink
-.public FUN_ov16_0210e10c
+.public _ZN12CSprAnimCtrl6updateEm
 .public _ffltu
 .public _fadd
 .public _fsub
@@ -76,7 +76,7 @@
 .public _ZN10C3DSprFile10loadToVramEihi
 .public FUN_020571ac
 .public FUN_020576a0
-.public FUN_ov16_0210e15c
+.public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
@@ -97,7 +97,7 @@
 .public _ZN10C3DSprFile7releaseEi
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl6setPosEiiss
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
@@ -118,7 +118,7 @@
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl9setTexAllEih
 .public _ZN14CSprButtonCtrl14addPlaneButtonEttii
-.public FUN_ov16_0210e674
+.public _ZN7SButton9setBoundsEiiii
 .public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public _ZN14CSprButtonCtrl11removeGroupEt
 .public _ZN11CLogicThink11getTeamInfoEi
@@ -179,9 +179,9 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
-.public FUN_ov0_020cd0f8
-.public gCurrentPracticeIdx
-.public gPracticeRecords
+.public _ZN17C2DAdventureLogic14getRouteCursorEv
+.public gTaisenRouteIndex
+.public gTaisenRouteProgress
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _s32_div_f
@@ -190,8 +190,8 @@
 .public _ZN14CSprButtonCtrl10setGraphicEP19SButtonGraphicParamiii
 .public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN14CSprButtonCtrl10findButtonEt
-.public FUN_ov16_0210f20c
-.public FUN_ov16_0210f484
+.public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
+.public _ZN14CSprButtonCtrl12getFocusedIdEv
 .public _ZN8CUnitManD1Ev
 .public _ZdlPv
 .public FX_Sqrt

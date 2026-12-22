@@ -158,7 +158,7 @@
 .public _Z21ResetMainGraphicsModev
 .public _Z21SetupMainGraphicsModei
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
-.public FUN_0207477c
+.public _ZN11CLogicThink14SetSaveSlotIdxEP12st_save_userh
 .public _ZN8Graphics15WhiteOutScreensEv
 .public _ZN8Graphics15BlackOutScreensEv
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
@@ -220,7 +220,7 @@
 .public _ZN5Movie9FreeStackEP10SMovieInfo
 .public _ZN5Movie6UpdateEv
 .public GX_ResetBankForBG
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_0206f5a8
 .public _ZN14CScreenManager13fadeMainBlackEv
@@ -276,7 +276,7 @@
 .public FUN_02046e48
 .public FUN_0204684c
 .public unk_0209A108
-.public unk_020A1740
+.public gRouteMatchState
 .public FUN_0203e1e8
 .public unk_020A18A0
 .public unk_0209A505
@@ -288,7 +288,7 @@
 .public FUN_02046fac
 .public FUN_0204700c
 .public FUN_020467e0
-.public FUN_ov131_021421f4
+.public _ZN10CUtilLogic13loadSavedTeamEh
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public _ZN14CBgMenuManager13releaseButtonEi
 .public gUtilLogic
@@ -304,7 +304,7 @@
 .public _ZN12C3DPlaneCtrl6createEib
 .public _ZN12C3DPlaneCtrl6setPosEiss
 .public _ZN12C3DPlaneCtrl6setTexEiih
-.public _ZN12C3DPlaneCtrl13setGraphicIdxEiihb
+.public _ZN12C3DPlaneCtrl13setGraphicIdxEiiib
 .public _ZN12C3DPlaneCtrl8setDepthEiij
 .public _ZN12C3DPlaneCtrl7setFlagEiitb
 .public _ZN12C3DPlaneCtrl6setPosEiiss
@@ -340,8 +340,8 @@
 .public STD_CopyLString
 .public FUN_020460c0
 .public _ZN10C3DVramMan5resetEv
-.public FUN_ov16_0210e980
-.public FUN_ov16_0210e0a0
+.public _ZN14CSprButtonCtrl5resetEv
+.public _ZN12CSprAnimCtrl5resetEv
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public _ZN18CBgMenuRadioButton4initEi
 .public _Z16IsWirelessBattlev
@@ -349,8 +349,8 @@
 .public gRpgWorld
 .public g3DVramMan
 .public gSprAnimCtrl
-.public FUN_ov16_0210e9d8
-.public FUN_ov16_0210e0d8
+.public _ZN14CSprButtonCtrl5clearEv
+.public _ZN12CSprAnimCtrl5clearEv
 .public _ZN18CBgMenuRadioButton8finalizeEv
 .public _ZN8Graphics12ClearBGXMainEi10CharFormat
 .public _ZN12C3DPlaneCtrl7releaseEv
@@ -430,7 +430,7 @@
 .public FUN_02055388
 .public _ZN11CPlayLoader20getGlobalVariablePtrEi
 .public _ZN14CScreenManager12fadeSubBlackEv
-.public FUN_ov16_0210e10c
+.public _ZN12CSprAnimCtrl6updateEm
 .public _ffltu
 .public _fadd
 .public _fsub
@@ -473,7 +473,7 @@
 .public unk_020A1140
 .public unk_020A1278
 .public unk_020A1240
-.public gPracticeRecords
+.public gTaisenRouteProgress
 .public unk_020A1612
 .public unk_020A1664
 .public unk_020A17A8
