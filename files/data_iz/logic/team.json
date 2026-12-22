@@ -178926,7 +178926,7 @@
       "name": "グレイトヴァリー",
       "nameTerminator": 0,
       "teamNo": 668,
-      "fmtNormal": 15,
+      "fmtNormal": 50,
       "fmtMini": 104,
       "wearNo": 561,
       "wearNoNext": 0,
@@ -178992,7 +178992,7 @@
         },
         {
           "unitNo": 358,
-          "rosterSlot": 8,
+          "rosterSlot": 6,
           "uniformNo": 6,
           "levelOffset": 0,
           "aiCmdMode": 0,
@@ -179000,7 +179000,7 @@
         },
         {
           "unitNo": 3749,
-          "rosterSlot": 6,
+          "rosterSlot": 7,
           "uniformNo": 7,
           "levelOffset": 0,
           "aiCmdMode": 0,
@@ -179008,7 +179008,7 @@
         },
         {
           "unitNo": 3802,
-          "rosterSlot": 7,
+          "rosterSlot": 8,
           "uniformNo": 8,
           "levelOffset": 0,
           "aiCmdMode": 0,

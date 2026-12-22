@@ -8,6 +8,7 @@ from pathlib import Path
 
 from skip_prologue import ROOT
 from gamedata import GameData, ieutil, table
+from great_v import FORMATION, install as install_formation
 
 DATA = ROOT / 'files/data_iz'
 TEAM = 668
@@ -36,9 +37,7 @@ LEARN = (
     (187, 1, 83, 1, 474, 30, 51, 47),
 )
 MANUALS = {857: 473, 858: 486, 859: 487}
-# Formation 15 puts its wide midfielders in slots 5 and 8.
-FORMATION = 15
-ROSTER_SLOTS = (1, 2, 3, 4, 5, 8, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16)
+ROSTER_SLOTS = tuple(range(1, 17))
 MID_HIGH, HIGH, TOP = 410, 435, 455
 START_PERCENT = {MID_HIGH: 30, HIGH: 34, TOP: 38}
 STATS = ('shoot', 'dribble', 'defense', 'pass', 'speed', 'guts', 'luck')
@@ -226,6 +225,7 @@ def install_kit(game, assets):
 
 
 def squad(game):
+    install_formation(game)
     players = game.load_players()
     by_id = {p['unitNo']: p for p in players}
     for n, (unit, moves, profile) in enumerate(zip(UNITS, LEARN, PROFILES, strict=True), 1):

@@ -5,6 +5,7 @@ import zlib
 from great_valley import (DATA, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SPRITE_SET, STATS, TEAM, UNITS, WEAR,
                           GameData, ieutil, sprite_palette, table)
 from great_valley_story import EVENTS, KINGDOM, PARTICIPANTS, call, encode, expr, functions, new_game, story, ssd, text
+from great_v import DOT_PRISON, FORMATION, ITEM, NAME, RECORD, SLOT, formation_record
 from record_great_valley import jobs
 from test_save import stat_at
 from actscript.build import load_compression
@@ -37,7 +38,7 @@ def check_players(game):
     team, = (t for t in game.load_teams() if t['code'] == TEAM)
     assert team['name'] == 'グレイトヴァリー' and team['wearNo'] == WEAR
     assert tuple(m['unitNo'] for m in team['members'][:18]) == UNITS
-    assert team['fmtNormal'] == 15
+    assert team['fmtNormal'] == 50
     assert tuple(m['rosterSlot'] for m in team['members'][:16]) == ROSTER_SLOTS
     assert [m['uniformNo'] for m in team['members'][:18]] == list(range(1, 19))
     return players
@@ -54,6 +55,37 @@ def check_items(game):
     assert bonus['dropItems'] == list(MANUALS) and bonus['dropRates'] == [100]*3
     games = (ROOT/'build/files/data_iz/logic/games.dat').read_bytes()
     assert struct.unpack_from('<H10xH', games, 24*48) == (55, 14)
+
+
+def check_formation():
+    logic = ROOT/'build/files/data_iz/logic'
+    item = (logic/'item.dat').read_bytes()[ITEM*44:(ITEM+1)*44]
+    item = ieutil.decrypt_dat(item, 44)
+    assert item[:29].rstrip(b'\0').decode('cp932') == NAME
+    assert struct.unpack_from('<B8xH', item, 29) == (14, FORMATION)
+    header = (logic/'fmt.pkh').read_bytes()
+    data = (logic/'fmt.pkb').read_bytes()
+    count, = struct.unpack_from('<H', header, 22)
+    keys = struct.unpack_from(f'<{count}I', header, 48)
+    assert list(keys) == sorted(set(keys)) and len(data) == count*RECORD
+    assert struct.unpack_from('<H', header, 16) == (len(header),)
+    source, start = (keys.index(key)*RECORD for key in (DOT_PRISON, FORMATION))
+    formation = data[start:start+RECORD]
+    assert formation == formation_record(data[source:source+RECORD])
+
+    def check_shape(points):
+        x, y = zip(*points)
+        assert x[4] == x[8] < x[1] < x[0] == x[2] == x[6] == x[7] == x[9] < x[3] < x[5] == x[10]
+        assert y[0] > y[1] == y[2] == y[3] > y[4] == y[5] > y[6] > y[7] > y[8] == y[9] == y[10]
+
+    for phase in (0, 1, 2, 3, 10, 11, 12, 13):
+        check_shape([struct.unpack_from('<ii', formation, 72+i*SLOT+phase*8) for i in range(11)])
+    menu = (logic/'fmtsm.dat').read_bytes()[FORMATION*96:(FORMATION+1)*96]
+    check_shape(list(struct.iter_unpack('BB', menu[:22])))
+    assert set(menu[32:]) == set(range(1, 17))
+    intro = (logic/'pintro.dat').read_bytes()[FORMATION*96:(FORMATION+1)*96]
+    assert list(intro[:84:7]) == list(range(1, 12)) + [0]
+    check_shape([(intro[i+1], intro[i+2] + (24 if i < 42 else 0)) for i in range(0, 77, 7)])
 
 
 def check_scripts(players):
@@ -74,7 +106,8 @@ def check_scripts(players):
     recruits = [i.args[0][1] for i in opening if i.op == 0x403E]
     assert recruits[:27] == list(lineup) + [u for u in story.MATCH_LINEUP if u not in lineup]
     assert ssd.Inst(0x40F3, 1, [(1, TEAM), (1, 1)]) in opening
-    assert [i.args for i in opening if i.op == 0x412E] == [[(1, 15)]]
+    assert [i.args for i in opening if i.op == 0x412E] == [[(1, 50)]]
+    assert opening.count(ssd.Inst(0x404B, 1, [(1, 517)])) == 1
     for item in (959, 979, 502):
         assert ssd.Inst(0x404B, 1, [(1, item)]) in ssd.parse(events[KINGDOM], False)
     grants = 0
@@ -174,7 +207,7 @@ def check_build(game):
     count, = struct.unpack_from('<H', header, 22)
     start = struct.unpack_from(f'<{count}I', header, 48).index(TEAM) * 352
     teams = (built/'logic/team.pkb').read_bytes()
-    assert struct.unpack_from('<HH', teams, start+32) == (TEAM, 15)
+    assert struct.unpack_from('<HH', teams, start+32) == (TEAM, 50)
     for i, unit in enumerate(UNITS):
         member = struct.unpack_from('<HBB', teams, start+64+i*8)
         assert member == (unit, ROSTER_SLOTS[i] if i < 16 else 0, i+1)
@@ -203,6 +236,7 @@ if __name__ == '__main__':
     game = GameData()
     check_scripts(check_players(game))
     check_items(game)
+    check_formation()
     check_sprites(game)
     check_build(game)
     assert len(list(jobs())) == 37

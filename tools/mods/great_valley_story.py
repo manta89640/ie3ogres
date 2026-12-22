@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 
 import skip_prologue as story
+from great_v import ITEM as GREAT_V_ITEM
 from great_valley import FORMATION, TEAM, WEAR, UNITS, MANUALS, ROSTER_SLOTS, GameData, table
 from actscript import ssd, text
 
@@ -68,7 +69,7 @@ def new_game(tree):
     old[1] = call(0x40F3,TEAM,1)
     bench = (1,3,30,10,2381)
     lineup = UNITS[:11]+bench
-    setup = old[:2] + [call(SET_STARTING_FORMATION, FORMATION)]
+    setup = old[:2] + [call(0x404B, GREAT_V_ITEM), call(SET_STARTING_FORMATION, FORMATION)]
     for u,n in zip(lineup,ROSTER_SLOTS,strict=True):
         setup.extend((call(0x403E,u,1,n),call(0x4073,u,n)))
     for part in tree:
