@@ -216,7 +216,9 @@ def camera(f):
         return add3(ball(f), [-49+28*u, -6+9*u, 8+25*u]), add3(ball(f), [0, 0, -10+5*u])
     if f <= END:
         u = span(f, RUSH, END)
-        return add3(ball(f), [-9*(1-u), -4*(1-u), 81-74*u**1.8]), ball(f)
+        eye = lerp3([-34, 6, 21], [-14, 2, -9], u)
+        aim = lerp3([0, -1.5, 7], [0, 1, -4.5], u)
+        return add3(ball(f), eye), add3(ball(f), aim)
     u = span(f, INTERCEPT, FRAMES)
     return add3(ball(f), [-25-9*u, 3, -118+118*ease_out(u, 1.6)]), add3(ball(f), [0, 0, 10*u])
 
