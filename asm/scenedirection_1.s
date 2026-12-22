@@ -777,7 +777,7 @@ _02030974:
 	mov r1, r6
 _0203097C:
 	ldr r0, [r0]
-	bl FUN_ov0_020cd104
+	bl _ZN17C2DAdventureLogic22setSkipRouteExitResultEi
 	ldr r0, _02030F48 ; =g2DAdventureLogic
 	mov r1, r7
 	ldr r0, [r0]

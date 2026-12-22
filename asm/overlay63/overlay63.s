@@ -9112,7 +9112,7 @@ FUN_ov63_02122124: ; 0x02122124
 	mov r5, r0
 	ldr r0, [r4]
 	add r1, sp, #4
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	cmp r8, #0
 	cmpne r5, #0
 	addeq sp, sp, #8

@@ -25,6 +25,8 @@ public:
 
     void setRouteCursor(int node);
     int getRouteCursor();
+    BOOL skipRouteExitResult();
+    void setSkipRouteExitResult(BOOL skip);
 
     u8 adventureState[0x1914];
     int routeCursor;

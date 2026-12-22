@@ -4421,7 +4421,7 @@ _0211DD4C:
 _0211DD68:
 	ldr r0, [r5]
 	add r1, sp, #0
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	ldr r0, [r5]
 	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	mov r1, r0

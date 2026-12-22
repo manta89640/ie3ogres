@@ -84,7 +84,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public FUN_ov16_020f543c
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public FUN_ov16_020f53e8
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv

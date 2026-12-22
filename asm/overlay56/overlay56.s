@@ -7436,7 +7436,7 @@ FUN_ov56_02120774: ; 0x02120774
 	add r1, sp, #4
 	mov r7, r2
 	str r6, [sp, #8]
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	mov r5, #1
 	str r5, [sp]
 	ldrsh r1, [sp, #4]

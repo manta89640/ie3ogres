@@ -158,3 +158,4 @@
 | 2026-12-22 | overlay47/taisen_route_layout.s | Matched the 720-byte route graph initialization including recruitment, special match flags and both directions of start links. 3/3 checksums. | decompile TaisenRouteLinks.cpp |
 | 2026-12-22 | overlay47/taisen_route_pages.s and navigation | Matched seven page, marker, scroll and touch target methods. Scroll buttons keep a documented fallback. 3/3 checksums. | decompile TaisenRoutePageChange.cpp |
 | 2026-12-22 | overlay47/taisen_route_screen.s | Matched update, late update, close, destructors and compiler-generated vtable. Documented constructor and init fallbacks. Named the saved return node and audio operations. 3/3 checksums. | decompile TaisenRouteUpdate.cpp |
+| 2026-12-22 | overlay47/taisen_route_navigation.s and taisen_route_input.s | Matched five route keypad and touch handlers, including diagonal input timing, page navigation and prompt selection. 3/3 checksums. | decompile TaisenRouteInput.cpp |

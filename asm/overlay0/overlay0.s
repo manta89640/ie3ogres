@@ -3417,7 +3417,7 @@ FUN_ov0_020bf918: ; 0x020BF918
 	ldr r0, [r6]
 	ldr r6, [r2, r3, lsl #2]
 	add r1, sp, #4
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	cmp r5, #0
 	cmpne r6, #0
 	addeq sp, sp, #8
@@ -18826,19 +18826,19 @@ _ZN17C2DAdventureLogic14getRouteCursorEv: ; 0x020CD0F8
 	bx lr
 	arm_func_end _ZN17C2DAdventureLogic14getRouteCursorEv
 
-	arm_func_start FUN_ov0_020cd104
-FUN_ov0_020cd104: ; 0x020CD104
+	arm_func_start _ZN17C2DAdventureLogic22setSkipRouteExitResultEi
+_ZN17C2DAdventureLogic22setSkipRouteExitResultEi: ; 0x020CD104
 	add r0, r0, #0x1000
 	strb r1, [r0, #0x91c]
 	bx lr
-	arm_func_end FUN_ov0_020cd104
+	arm_func_end _ZN17C2DAdventureLogic22setSkipRouteExitResultEi
 
-	arm_func_start FUN_ov0_020cd110
-FUN_ov0_020cd110: ; 0x020CD110
+	arm_func_start _ZN17C2DAdventureLogic19skipRouteExitResultEv
+_ZN17C2DAdventureLogic19skipRouteExitResultEv: ; 0x020CD110
 	add r0, r0, #0x1000
 	ldrb r0, [r0, #0x91c]
 	bx lr
-	arm_func_end FUN_ov0_020cd110
+	arm_func_end _ZN17C2DAdventureLogic19skipRouteExitResultEv
 
 	arm_func_start FUN_ov0_020cd11c
 FUN_ov0_020cd11c: ; 0x020CD11C

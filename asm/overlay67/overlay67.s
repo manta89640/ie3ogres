@@ -3602,7 +3602,7 @@ FUN_ov67_0211d0c0: ; 0x0211D0C0
 	mov r5, r0
 	ldr r0, [r9]
 	add r1, sp, #4
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	cmp r10, #0
 	cmpne r5, #0
 	addeq sp, sp, #8
@@ -8431,7 +8431,7 @@ FUN_ov67_021213c8: ; 0x021213C8
 	mov r4, r0
 	ldr r0, [r8]
 	add r1, sp, #4
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	cmp r10, #0
 	cmpne r4, #0
 	addeq sp, sp, #8

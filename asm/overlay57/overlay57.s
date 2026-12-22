@@ -6295,7 +6295,7 @@ _0211F630:
 	add r1, sp, #0xc
 	mov r8, #0
 	mov r6, #5
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	str r4, [sp]
 	ldrsh r1, [sp, #0xc]
 	ldrsh r2, [sp, #0xe]
@@ -7529,7 +7529,7 @@ _0212075C:
 _02120788:
 	ldr r0, [r6]
 	add r1, sp, #4
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	ldr r0, [r6]
 	bl _ZN14CSprButtonCtrl12getFocusedIdEv
 	str r7, [sp]

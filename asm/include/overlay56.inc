@@ -133,7 +133,7 @@
 .public _ZN7SButton9setBoundsEiiii
 .public _ZN14CSprButtonCtrl11handleTouchEP6TPDatai
 .public _ZN14CSprButtonCtrl12getFocusedIdEv
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public FUN_ov16_0210ecb8
 .public FUN_ov16_0210e4f0
 .public FUN_ov16_0210e5f0

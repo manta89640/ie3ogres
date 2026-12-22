@@ -50,7 +50,7 @@
 .public FUN_02046178
 .public FUN_020461b4
 .public _ZN8Graphics16FadeScreensBlackEl
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public _ZN14CSprButtonCtrl11removeGroupEt
 .public FUN_02046304

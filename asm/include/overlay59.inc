@@ -105,7 +105,7 @@
 .public FUN_ov16_020eef40
 .public FUN_ov16_020ee58c
 .public FUN_ov16_0210fd0c
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public gKeysRepeated
 .public _s32_div_f

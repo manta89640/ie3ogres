@@ -88,7 +88,7 @@
 .public _ZN10CSprDialog13setTextHeightEi
 .public _Z18FindActiveUnitByNoii
 .public _ZN11AudioPlayer10playEffectEi
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public gAudioPlayer
 .public FUN_ov16_0210ec34
 .public FUN_ov131_0213ae70

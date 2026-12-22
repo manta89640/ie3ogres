@@ -2751,7 +2751,7 @@ FUN_ov21_0211c50c: ; 0x0211C50C
 	ldr r0, _0211C670 ; =gSprButtonCtrl
 	add r1, sp, #4
 	ldr r0, [r0]
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	ldrsh r0, [r4, #0xa4]
 	ldrsh r1, [sp, #6]
 	strh r0, [sp, #4]

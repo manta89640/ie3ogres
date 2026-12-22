@@ -90,7 +90,7 @@
 .public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN9CRpgWorld15setScriptResultEii
 .public gRpgWorld
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public OS_GetTick
 .public _ll_udiv
 .public FX_Div

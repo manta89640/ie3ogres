@@ -106,7 +106,7 @@
 .public _ZN14CSprButtonCtrl10findButtonEt
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public _ZN12CSprAnimCtrl6isBusyEv
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public _ZN10CSprDialog9getChoiceEv

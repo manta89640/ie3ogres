@@ -1568,7 +1568,7 @@ FUN_ov84_0211b3e4: ; 0x0211B3E4
 	mov r5, r0
 	ldr r0, [r4]
 	add r1, sp, #0xc
-	bl FUN_ov16_0210f48c
+	bl _ZN14CSprButtonCtrl16getTouchPositionEPs
 	cmp r5, #0
 	addeq sp, sp, #0x10
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}

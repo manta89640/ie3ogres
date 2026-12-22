@@ -163,7 +163,7 @@
 .public FUN_ov16_0210f47c
 .public FUN_ov16_020f543c
 .public FUN_ov16_020f53e8
-.public FUN_ov16_0210f48c
+.public _ZN14CSprButtonCtrl16getTouchPositionEPs
 .public FUN_ov16_0210ecb8
 .public _ZN14CSprButtonCtrl11pressButtonEt
 .public _ZN11CLogicThink18setTeamFormationIdEitibb
