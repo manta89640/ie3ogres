@@ -1247,7 +1247,7 @@ BOOL Unit::isStunned(void)
     return ret;
 }
 
-BOOL Unit::isFieldFlag4000(void)
+BOOL Unit::isExemptFromTpCost(void)
 {
     return (fieldPresence->flags & 0x4000) != 0;
 }

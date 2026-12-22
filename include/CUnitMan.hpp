@@ -209,7 +209,7 @@ typedef struct Unit {
     BOOL isStatusFlag200(void);
     BOOL isStatusFlag400(void);
     BOOL isStunned(void);
-    BOOL isFieldFlag4000(void);
+    BOOL isExemptFromTpCost(void);
     BOOL isFieldFlag20(void);
     void setGamesPlayed(int games);
     void incrementGamesPlayed(void);

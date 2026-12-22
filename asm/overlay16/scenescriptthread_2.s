@@ -275,7 +275,7 @@
 .public FUN_020390e8
 .public FUN_02039b70
 .public FUN_02039fa4
-.public FUN_02039fcc
+.public _ZN15CSceneDirection17applyCommandCostsEi
 .public _ZN11CPlayLoader14setPendingModeE8GameMode
 .public _ZN19CSceneScriptManager17requestUnloadSlotEi
 .public _ZN19CSceneScriptManager11requestLoadEilli
@@ -365,7 +365,7 @@
 .public _ZN11CLogicThink15applyGameRecordEi
 .public gDungeonManager
 .public _ZN9CUtilGame24startScriptedShootBattleEiii
-.public _ZN9CUtilGame21clearShootBattleStateEi
+.public _ZN9CUtilGame22countShootBattleResultEi
 .public _ZN4Unit15removeLockFlagsEt
 .public _ZN4Unit12addLockFlagsEt
 .public _ZN11CLogicThink24removeUnitLockFlag40ByNoEt
@@ -1498,7 +1498,7 @@ _021089B8:
 	bgt _021089F0
 	ldr r0, [r6]
 	ldr r1, [r5, #0xc]
-	bl FUN_02039fcc
+	bl _ZN15CSceneDirection17applyCommandCostsEi
 	ldrsb r0, [r5, #0xb]
 	mov r1, #1
 	strb r1, [r5, #0xa]

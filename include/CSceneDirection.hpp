@@ -16,6 +16,7 @@ public:
     BOOL updateTP(TPData *tp);
     void init(void);
     void reloadSprites(void);
+    void applyCommandCosts(int commandType);
     void releaseResources(void);
     void saveRecord(void *record);
     void loadRecord(void *record);

@@ -64,9 +64,11 @@ struct SItemData {
 
 struct STeamMatchStats {
     u8 statsHead[4];
-    u16 dribbleWins;
-    u16 blockWins;
-    u8 statsTail[8];
+    u16 attackCommandCount;
+    u16 defenseCommandCount;
+    u8 teamCounters[3];
+    u8 shootBattleCount;
+    u8 statsTail[4];
 };
 
 struct SCommandInfo {

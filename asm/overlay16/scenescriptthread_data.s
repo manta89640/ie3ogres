@@ -467,7 +467,7 @@
 .public FUN_020390e8
 .public FUN_02039b70
 .public FUN_02039fa4
-.public FUN_02039fcc
+.public _ZN15CSceneDirection17applyCommandCostsEi
 .public _ZN15CSceneDirection15createNameplateEiii
 .public _ZN15CSceneDirection13showNameplateEi
 .public _ZN15CSceneDirection16destroyNameplateEv
@@ -560,7 +560,7 @@
 .public _ZN11CLogicThink15applyGameRecordEi
 .public gDungeonManager
 .public _ZN9CUtilGame24startScriptedShootBattleEiii
-.public _ZN9CUtilGame21clearShootBattleStateEi
+.public _ZN9CUtilGame22countShootBattleResultEi
 .public _ZN4Unit15removeLockFlagsEt
 .public _ZN4Unit12addLockFlagsEt
 .public _ZN11CLogicThink24removeUnitLockFlag40ByNoEt

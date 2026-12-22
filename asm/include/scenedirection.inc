@@ -300,10 +300,10 @@
 .public _ZN4Unit8getMaxTpEv
 .public unk_0208C374
 .public unk_0208FEA4
-.public _ZN9CUtilGame23isSetPieceAutoKickReadyEv
-.public _ZN9CUtilGame23updateSetPieceAutoKickDEv
-.public _ZN9CUtilGame23updateSetPieceAutoKickCEv
-.public _ZN9CUtilGame21resetSetPieceAutoKickEv
+.public _ZN9CUtilGame26applyCurrentEncounterCostsEv
+.public _ZN9CUtilGame22applyKeeperCommandCostEv
+.public _ZN9CUtilGame23applyShooterCommandCostEv
+.public _ZN9CUtilGame22applyActiveTacticsCostEv
 .public _ZN7CConfig8getParamEPKc
 .public gConfig
 .public unk_0208FEB4

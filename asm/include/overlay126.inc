@@ -193,7 +193,7 @@
 .public _ZN4Unit10isHomeSideEv
 .public gPkDebugEnable
 .public gPkDebugInput
-.public _ZN4Unit15isFieldFlag4000Ev
+.public _ZN4Unit18isExemptFromTpCostEv
 .public _ZN4Unit12setCurrentTpEs
 .public _Z21IsUnitOnHomeSideByIdxi
 .public _ZN11AudioPlayer10playEffectEi

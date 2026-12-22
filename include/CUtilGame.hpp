@@ -412,10 +412,10 @@ public:
     BOOL isMiniMatchActive(void);
     void updateSetPieceAutoKickA(void);
     void updateSetPieceAutoKickB(void);
-    BOOL isSetPieceAutoKickReady(void);
-    void updateSetPieceAutoKickC(void);
-    void updateSetPieceAutoKickD(void);
-    void resetSetPieceAutoKick(void);
+    void applyCurrentEncounterCosts(void);
+    void applyShooterCommandCost(void);
+    void applyKeeperCommandCost(void);
+    void applyActiveTacticsCost(void);
     void updateMatchClockStep(void);
     void updateMatchHalfEndCheck(void);
     void checkMatchEventTriggersA(void);
@@ -446,7 +446,7 @@ public:
     int adjustUnitStaminaPercent(int unitNo, int percent, int useMaximum);
     void startScriptedPk(int side, BOOL resume);
     void startScriptedShootBattle(int unitNo, int mode, int value);
-    void clearShootBattleState(int teamIdx);
+    void countShootBattleResult(int teamIdx);
     fx32 getTeamShootLineNearY(int teamIdx);
     fx32 getTeamShootLineFarY(int teamIdx);
     void setShootChainBonus(s16 val);

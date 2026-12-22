@@ -984,7 +984,7 @@ BOOL CSceneScriptThread::scriptCountShootBattleResult(SScriptEvent *event, s32 *
     } else {
         argv[0].i = GetUserTeamIdx() ^ 1;
     }
-    gUtilGame->clearShootBattleState(argv[0].i);
+    gUtilGame->countShootBattleResult(argv[0].i);
     if (result != NULL) {
         *result = TRUE;
     }
