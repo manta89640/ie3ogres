@@ -265,79 +265,25 @@ fbcd_L3:
 }
 #endif
 
-#ifdef NONMATCHING
 BOOL CUtilGame::isBallChaseAction(const SThinkActionData *actionData)
 {
-    BOOL ret = FALSE;
-    switch (*(const u16 *)actionData) {
-    case 3:
-    case 8:
-    case 11:
-    case 14:
-        ret = TRUE;
-        break;
-    }
-    return ret != FALSE;
+    u16 action = actionData->actionId;
+    BOOL chase = action == 3 || action == 8 || action == 11 || action == 14;
+    return chase != FALSE;
 }
-#else
-asm BOOL CUtilGame::isBallChaseAction(const SThinkActionData *actionData)
-{
-    ldrh r0, [r1]
-    mov r3, #0
-    add r0, r0, #0xfd
-    add r0, r0, #0xff00
-    mov r0, r0, lsl #0x10
-    mov r2, r0, lsr #0x10
-    cmp r2, #0xb
-    bhi ibca_L0
-    mov r1, #1
-    add r0, r1, #0x920
-    tst r0, r1, lsl r2
-    movne r3, r1
-ibca_L0:
-    mov r0, #1
-    cmp r3, #0
-    moveq r0, #0
-    bx lr
-}
-#endif
 
-#ifdef NONMATCHING
+
+#pragma push
+#pragma opt_propagation off
 void CUtilGame::lerpFieldPosPercent(FieldPos *out, FieldPos *from, FieldPos *to, int percent)
 {
-    fx32 fromX = from->x;
-    fx32 fromZ = from->z;
-    fx32 dx = (percent * (to->x - fromX)) / 100;
-    fx32 dz = (percent * (to->z - fromZ)) / 100;
-    out->x = fromX + dx;
-    out->z = fromZ + dz;
+    fx32 x = from->x + percent * (to->x - from->x) / 100;
+    fx32 z = from->z + percent * (to->z - from->z) / 100;
+    out->x = x;
+    out->z = z;
 }
-#else
-asm void CUtilGame::lerpFieldPosPercent(FieldPos *out, FieldPos *from, FieldPos *to, int percent)
-{
-    stmfd sp!, {r3, r4, r5, lr}
-    ldr r12, [r3]
-    ldr r5, [sp, #0x10]
-    ldmia r2, {r0, r4}
-    ldr r2, [r3, #4]
-    sub r3, r12, r0
-    mul r3, r5, r3
-    sub r2, r2, r4
-    mul lr, r5, r2
-    ldr r12, =0x51EB851F
-    mov r2, r3, lsr #0x1f
-    smull r3, r5, r12, r3
-    add r5, r2, r5, asr #5
-    add r3, r0, r5
-    smull r0, r2, r12, lr
-    mov r0, lr, lsr #0x1f
-    add r2, r0, r2, asr #5
-    add r0, r4, r2
-    str r3, [r1]
-    str r0, [r1, #4]
-    ldmfd sp!, {r3, r4, r5, pc}
-}
-#endif
+#pragma pop
+
 
 #ifdef NONMATCHING
 void CUtilGame::offsetPosByAngle(FieldPos *origin, u16 angle, fx32 dist, FieldPos *out)
