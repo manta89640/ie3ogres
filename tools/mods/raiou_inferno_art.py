@@ -188,23 +188,36 @@ SHOT_PALETTE = [
 
 def shot_head_texture():
     colours, opacity = [], []
-    for y in range(64):
-        for x in range(64):
-            dx, dy = (x - 31.5) / 32, (y - 31.5) / 32
-            r, a = math.hypot(dx, dy), math.atan2(dy, dx)
-            flame = .76 + .06 * math.sin(9 * a + 5 * r) + .035 * math.sin(17 * a)
+    for y in range(128):
+        a = math.tau * y / 128
+        rim = .79 + .057 * math.sin(6 * a) + .037 * math.cos(11 * a) + .014 * math.sin(23 * a)
+        for x in range(32):
+            r = .36 + .044 * (x % 16)
+            flame = .76 + .07 * math.sin(4 * a + 6 * r) + .04 * math.sin(9 * a)
             colour = round(8 * clamp01((flame - r) * 3))
             alpha = clamp01((flame + .15 - r) * 7)
-            rim = .79 + .055 * math.sin(13 * a) + .033 * math.cos(21 * a)
-            arc = abs(r - rim)
-            tip = math.hypot(abs(dx) - .42, dy + .68)
-            distance = min(arc / .098, tip / .21)
+            distance = abs(r - rim) / (.102 + .023 * math.sin(3 * a))
             if distance < 1:
-                colour = 8 if distance < .35 else (9 if dx > 0 else 12) + round(2 * (1 - distance))
+                colour = 8 if distance < .35 else (9 if x >= 16 else 12) + round(2 * (1 - distance))
                 alpha = 1
             colours.append(colour)
             opacity.append(round(7 * alpha))
-    return em.texture("ri_head", 64, 64, colours, opacity, SHOT_PALETTE, em.FORMAT_A3I5)
+    return em.texture("ri_head", 32, 128, colours, opacity, SHOT_PALETTE, em.FORMAT_A3I5)
+
+
+def shot_head():
+    white = (1, 1, 1)
+    core = [((x, y, 0), (.5 / 32, 0), white) for x, y in ((-6, -6), (6, -6), (6, 6), (-6, 6))]
+    quads = [core]
+    for half in range(2):
+        rows = []
+        for i in range(17):
+            angle = math.pi * (.5 + half + i / 16)
+            rows.append([((r * math.cos(angle), r * math.sin(angle), 0),
+                          ((16 * half + u) / 32, i / 16), white)
+                         for r, u in ((5.76, .5), (16.32, 15.5))])
+        quads.extend(curved_surface(rows))
+    return quads
 
 
 def brush_texture():

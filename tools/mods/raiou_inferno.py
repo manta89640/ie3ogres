@@ -771,10 +771,10 @@ def build_signal_track(body_nodes):
         (15, [16, -17, 5], [6, -14, 3], (41, 24, 56)),
         (point - 5, [7, -16, 1], [-5, -15, -3], (33, 19, 45)),
         (point - 3, [9, -9, 0], [-5, -14, -4], (33, 16, 45)),
-        (point - 1, [16, 9, -3], [2, 4, -5], (40, -24, 31)),
-        (point, [19, 14, -3], [6, 13, -4], (42, -46, 21)),
-        (point + 2, [20, 14, -3], [6, 14, -3], (42, -49, 20)),
-        (contact + 9, [19, 13, -3], [6, 13, -3], (43, -47, 21)),
+        (point - 1, [16, 9, -3], [2, 4, -5], (51, -19, 46)),
+        (point, [19, 14, -3], [6, 13, -4], (62, -32, 47)),
+        (point + 2, [20, 14, -3], [6, 14, -3], (67, -36, 44)),
+        (contact + 9, [19, 13, -3], [6, 13, -3], (66, -34, 45)),
         (contact + 16, [10, 1, 0], [3, 0, 0], (57, -7, 32)),
         (k(T_CUT1), [7, -2, 0], [1, -2, 0], (63, 1, 24)),
     ]
@@ -783,9 +783,9 @@ def build_signal_track(body_nodes):
     gesture = kit.pose_track([
         (0, [-1.7, -4.6, 3.5]), (11, [-1.9, -4.2, 3.6]), (15, [-2.4, -1, 4.2]),
         (point - 5, [-2.2, 3.9, 2.15]), (point - 3, [-2.25, 4, 2.1]),
-        (point - 2, [-3.2, 4.45, 2.5]), (point - 1, [-5.1, 4.15, 3.1]),
-        (point, [-6.25, 3.65, 3.2]), (point + 2, [-6.3, 2.98, 3.54]),
-        (contact + 9, [-6.31, 2.87, 3.6]), (contact + 13, [-4.4, -2.5, 4.5]),
+        (point - 2, [-1.9, 3.6, 4.1]), (point - 1, [-.75, 2.15, 6.98]),
+        (point, [-.15, .85, 7.8]), (point + 2, [-.15, .24, 7.8]),
+        (contact + 9, [-.15, .16, 7.8]), (contact + 13, [-1.4, -2.5, 5.8]),
         (contact + 18, [-2, -5.7, 3.1]), (k(T_CUT1), [-1.9, -5.9, 2.8]),
     ], FRAMES)
     weight = kit.pose_track([
@@ -803,7 +803,8 @@ def build_signal_track(body_nodes):
         raion_mod.solve_leg_ik(joints, "R", f, right, [-.16, .28, .94], foot_frame_root=IDENTITY)
         shoulder = kit.world_point(joints, ["arm1R", "chest", "waist", "root"], f)
         arm_ik(joints, "R", f, add3(shoulder, scale3(gesture[f], reach / 7.8)), [-.72, -1, -.55])
-        gaze = lerp3([-12, 13, PARTNER_Z + 16], [2, 16, PARTNER_Z + 24], smooth(span(f, 12, point - 5)))
+        gaze = lerp3([-12, 13, PARTNER_Z + 16], [PARTNER_X - .5, 16, PARTNER_Z + 24],
+                     smooth(span(f, 12, point - 5)))
         joints["head"]["r"][f] = raion_mod.safe_look_at(joints, f, gaze, weight=.94)
 
     _animate_secondary(joints, body_nodes, lambda t: 54.0 * pulse(t, T_LION_DASH + 0.35, 0.18, 0.55))
@@ -848,10 +849,10 @@ def camera_at(cut_nn, t):
         pull = smooth(span(t, T_PASS + .035, T_PASS + .42))
         advance = span(t, T_PASS + .32, T_CUT1)
         signal = smooth(span(t, 0, T_POINT))
-        eye = [lerp(-13 - 3 * signal, 6, pull) + 1.6 * advance, 12 - 2 * signal + 5 * pull - 8 * advance,
-               PARTNER_Z + lerp(66 - 2 * signal, 153, pull) + 37 * advance]
+        eye = [lerp(-29 - 10 * signal, 6, pull) + 1.6 * advance, 12 - 2 * signal + 5 * pull - 8 * advance,
+               PARTNER_Z + lerp(60 - 9 * signal, 153, pull) + 37 * advance]
         height = lerp(12.5, 6.7, pull) - 3.8 * pulse(t, T_PASS + .08, .22, .2)
-        target = [lerp(-3 * signal, 7, pull), height, PARTNER_Z + 2 + 73 * advance]
+        target = [lerp(-2 - signal, 7, pull), height, PARTNER_Z + 2 + 73 * advance]
         return add3(eye, shake(t * KF, T_PASS * KF, .85, decay=5, length=7)), target
     if cut_nn == "01":
         u = span(t, T_CUT1, T_CUT2)
@@ -1157,22 +1158,25 @@ def shot_flight(tracks, f, t, eye, bp):
     axis = unit(sub3(GOAL, launch))
     distance = math.dist(bp, launch)
     charge = shot_charge(t)
-    length = min(distance, 157 + 110 * charge)
+    growth = smooth(span(distance, 0, 72))
+    ignition = smooth(span(distance, 0, 46))
+    length = min(distance, 157 + 110 * charge) * (.48 + .52 * growth)
     size = .17 + .48 * ease_out(span(distance, 0, 100), 2) + .57 * charge
     frame = kit.aim(axis, up=sub3(eye, bp))
     opening = smooth(span(distance, 0, 92))
     flare = smooth(span(t, T_CUT6 - .06, T_END))
-    width = size * (.5 + .5 * opening + .36 * flare)
+    width = size * (.5 + .5 * opening + .36 * flare) * (.36 + .64 * growth)
     for name in ("shot_trail", "embers", "bolt0", "bolt1"):
-        tracks[name].show(f, bp, frame, [width, width, length / 100], 31)
+        glow = growth if name == "embers" else ignition
+        tracks[name].show(f, bp, frame, [width, width, length / 100], 1 + 30 * glow)
     for i in range(2):
         age = ((t - T_BURST) * 1.25 + .5 * i) % 1
         wave = size * (21 + 38 * ease_out(age, 2))
         origin = add3(bp, scale3(axis, size * 10 - length * .52 * age ** 2))
-        tracks[f"bow{i}"].show(f, origin, frame, wave, 21 * math.sin(math.pi * age) ** .75)
+        tracks[f"bow{i}"].show(f, origin, frame, wave, 21 * growth * math.sin(math.pi * age) ** .75, keep_scale=True)
 
-    diameter = 9 + (43 - 7 * flare) * size
-    tracks["shot_head"].show(f, bp, kit.billboard(bp, eye, up=axis), diameter / 32, 31)
+    diameter = lerp(6, 9 + (43 - 7 * flare) * size, ignition)
+    tracks["shot_head"].show(f, bp, kit.billboard(bp, eye, up=axis), diameter / 32, 12 + 19 * ignition)
 
 
 def build_vfx_pac(ref_joints):
@@ -1205,7 +1209,7 @@ def build_vfx_pac(ref_joints):
         *[_p(f"bolt{i}", tex, art.shot_bolt(side), 21 + i, repeat=(False, True))
           for i, (tex, side) in enumerate((("ri_edge_a", -1), ("ri_edge_b", 1)))],
         _p("embers", "ri_embers", art.flame_edges(), 24, repeat=(False, True)),
-        _p("shot_head", "ri_head", raion_mod.square(32), 18),
+        _p("shot_head", "ri_head", art.shot_head(), 18, repeat=(False, True)),
         _p("cinders", "ki_ember", art.cinders(), 25),
         _p("pass_wake", "ri_wake", ball_wakes(), 26),
         _p("ball_orb",  "ri_plasma",   raion_mod.square(15.0), 23),
@@ -1215,7 +1219,7 @@ def build_vfx_pac(ref_joints):
         part["depthUpdate"] = part["name"] == "shot_trail"
     scrolls = {
         "climb_tr0": -10.5, "climb_tr1": -12.0, "kick_arc": -11.0,
-        "shot_trail": -3.6, "embers": -1.15, "bolt0": -1.63, "bolt1": -1.94,
+        "shot_trail": -3.6, "shot_head": -1.16, "embers": -1.15, "bolt0": -1.63, "bolt1": -1.94,
     }
     flight_cuts = ("05", "06")
     samples, ranges = cut_samples(VFX_CUTS, flight_cuts)
@@ -1365,7 +1369,7 @@ def build_vfx_pac(ref_joints):
             bloom = span(t, T_IMPACT, T_IMPACT + 1 / VFX_KF)
             tracks["imp_rays"].show(f, flash, kit.billboard(flash, eye, spin=22 * u), (.92 - .46 * u) * bloom, 31)
             tracks["ball_orb"].show(f, flash, kit.billboard(flash, eye), .85 * bloom, 29)
-        if t > T_HITSTOP:
+        if t >= T_HITSTOP:
             shot_flight(tracks, f, t, eye, bp)
 
     return _write_eff_pac(3, "ri_vfx", specs, art.make_vfx_textures(), tracks,
