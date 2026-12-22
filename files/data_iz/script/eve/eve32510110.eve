@@ -828,16 +828,16 @@ function 53, 0x1023 {
             set &F5, 0
         }
     }
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 3010, 1, 117
     op_3058 1722, 1
     op_305a 3010, 1, -0.25, 0.139892578125, -7.25
@@ -849,7 +849,7 @@ function 53, 0x1023 {
     op_305c 1643, 1, 90.0
     set_bgm 0, "E204", 500
     play_bgm 0, 0
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     op_3062 3, 0.5, 0.139892578125, -8.5, 0, 0.0
     op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
     set &F5, 1
@@ -1248,16 +1248,16 @@ function 53, 0x1023 {
 }
 function 54, 0x1017
 guard eq(G8, 3) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1833, 1, 518
     op_3058 1586, 1, 325

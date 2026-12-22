@@ -124,12 +124,12 @@ FUN_020542a8: ; 0x020542A8
 	bx lr
 	arm_func_end FUN_020542a8
 
-	arm_func_start FUN_020542b0
-FUN_020542b0: ; 0x020542B0
+	arm_func_start _ZN8CActor2D9getUnitNoEv
+_ZN8CActor2D9getUnitNoEv: ; 0x020542B0
 	ldr r0, [r0, #0x5c]
 	mov r0, r0, asr #8
 	bx lr
-	arm_func_end FUN_020542b0
+	arm_func_end _ZN8CActor2D9getUnitNoEv
 
 	arm_func_start FUN_020542bc
 FUN_020542bc: ; 0x020542BC

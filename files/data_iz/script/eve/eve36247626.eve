@@ -816,7 +816,7 @@ function 48, 0x202F, 41, 42, 43, 44, 45 {
     if ne(party_status(L41), 0) {
         op_3058 L41, L42, 479
     }
-    if or(and(eq(L42, 0), not(op_4044(L41))), ne(L42, 0)) {
+    if or(and(eq(L42, 0), not(has_companion(L41))), ne(L42, 0)) {
         op_3059 L41, L42
     }
 }
@@ -886,7 +886,7 @@ guard eq(and(G59, 6144), 6144), eq(G10, 1) {
 }
 function 52, 0x1013
 guard ne(0, G8), ne(G9, 1) {
-    op_2019 op_4045(0), 0
+    op_2019 party_actor_unit(0), 0
     op_2029 65535, current_map_name()
     fade_in 0
     open_unit_message 1, 2476, 0, 2
@@ -915,7 +915,7 @@ guard eq(G8, 20), eq(G9, 1) {
 function 55, 0x1013
 guard eq(30, G8), eq(G9, 1) {
     op_2029 65535, current_map_name()
-    op_2019 op_4045(0), 0
+    op_2019 party_actor_unit(0), 0
     fade_in 0
     open_unit_message 1, 2476, 0, 2
     show_message @"いい{勝負|しょうぶ}だった。\nサッカーはやはり　いいな。", ""

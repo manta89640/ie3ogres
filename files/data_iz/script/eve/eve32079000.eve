@@ -746,7 +746,7 @@ function 52, 0x1023 {
     open_unit_message 1, 1, 8, 2
     show_message @"フユッペは　{面会|めんかい}できないんだよな…。\n{心配|しんぱい}だけど　{今|いま}は{久遠|くどう}{監督|かんとく}に{任|まか}せよう。", "", "", "", "", "", ""
     close_message
-    op_3069 op_4045(0), 0
-    op_305d op_4045(0), 0, 180.0, 10, 1
+    op_3069 party_actor_unit(0), 0
+    op_305d party_actor_unit(0), 0, 180.0, 10, 1
     op_2016
 }

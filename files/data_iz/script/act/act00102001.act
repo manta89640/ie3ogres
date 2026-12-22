@@ -26,8 +26,8 @@ function 1, 4097 {
     load_sprite 0, "mbv_c120"
     set_sprite_pos 0, 256, 162
     show_sprite 0, 1
-    op_3078 L1
-    op_3079
+    load_tp_gauge L1
+    show_tp_gauge
     setup_end &
     set &L2, sub(camera_sequence_frames("03_cm_1"), 10)
     fade_in 1 &
@@ -53,7 +53,7 @@ function 1, 4097 {
             op_3048 "01_cm" &
         }
         at_frame 10 {
-            op_3077 1 &
+            advance_set_piece_kick 1 &
         }
     }
     timeline 0 {

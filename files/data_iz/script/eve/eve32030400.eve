@@ -749,22 +749,22 @@ function 52, 0x1023 {
             op_3067 271, 1, 0.25, 20, 0.10009765625
         }
         at_frame 0 {
-            op_306f op_4045(0), 0, 271, 1
+            op_306f party_actor_unit(0), 0, 271, 1
         }
         at_frame 15 {
-            op_306f op_4045(1), 0, 271, 1
+            op_306f party_actor_unit(1), 0, 271, 1
         }
         at_frame 25 {
-            op_306f op_4045(2), 0, 271, 1
+            op_306f party_actor_unit(2), 0, 271, 1
         }
         at_frame 35 {
-            op_306f op_4045(3), 0, 1, 1
+            op_306f party_actor_unit(3), 0, 1, 1
         }
         at_frame 0 {
             open_unit_message 1, 271, 0, 2, 459
             show_message @"おう　{待|ま}ちくたびれたぜ！\nここのカツ{丼|どん}\nうまいんだよなあ。", "", ""
             close_message
-            op_2005 op_4045(0), 0, 0, 1
+            op_2005 party_actor_unit(0), 0, 0, 1
         }
     }
     open_unit_message 1, 1, 10, 2
@@ -786,16 +786,16 @@ function 52, 0x1023 {
     }
     fade_out 2, 25 &
     fade_out 1, 25
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 10, 1
@@ -1076,24 +1076,24 @@ function 52, 0x1023 {
     op_3059 271, 1
     op_3059 3002, 1
     op_3059 261, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 6.0, 0.139892578125, -3.0
-    op_305c op_4045(0), 0, 180.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 7.0, 0.139892578125, -2.0
-    op_305c op_4045(1), 0, 180.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 7.0, 0.139892578125, -3.0
-    op_305c op_4045(2), 0, 180.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 7.0, 0.139892578125, -4.0
-    op_305c op_4045(3), 0, 180.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 6.0, 0.139892578125, -3.0
+    op_305c party_actor_unit(0), 0, 180.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 7.0, 0.139892578125, -2.0
+    op_305c party_actor_unit(1), 0, 180.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 7.0, 0.139892578125, -3.0
+    op_305c party_actor_unit(2), 0, 180.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 7.0, 0.139892578125, -4.0
+    op_305c party_actor_unit(3), 0, 180.0
     op_3058 271, 1, 459
     op_305a 271, 1, 13.0, 0.139892578125, -3.5
     op_305c 271, 1, 180.0
     op_201a 30500
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 1
     stop_bgm 0, 0, 500
     op_201c 35080024, 1, "２人は何を…？空き地まで追いかけよう！"

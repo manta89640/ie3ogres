@@ -39,8 +39,8 @@ public:
     u32 matchFlags;
     u32 matchTime;
     u32 halfTimeLimits[4];
-    u8 unk18;
-    u8 unk19;
+    u8 sessionScriptValue;
+    u8 sessionMode;
     u8 isWirelessMatch;
     u8 isMultiPlayer;
     u8 unk1C;

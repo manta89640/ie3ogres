@@ -8,7 +8,7 @@
 .public gSprAnimCtrl
 .public gUnitMan
 .public gSceneParams
-.public FUN_020552dc
+.public _ZN17C2DAdventureLogic13getPartyActorEi
 .public FUN_0205430c
 .public _ZN14CSprButtonCtrl5clearEv
 .public _ZN12CSprAnimCtrl5clearEv

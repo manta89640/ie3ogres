@@ -756,21 +756,21 @@ function 54, 0x1023
 guard eq(G8, 0) {
     op_2013
     op_2000 33, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_303c 21, "mo", 1457, current_map_name()
     op_303e 21, 0.0, 9.0, -20.0
     op_3040 21, 0.0, 0.0, 0.0
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     op_40bc 1
     op_3062 3, 16.050048828125, 4.409912109375, 30.0400390625, 0, 0.0
     op_3063 2, -356.0, 45.0, 0.0, 0, 0.0
@@ -792,18 +792,18 @@ guard eq(G8, 0) {
 }
 function 55, 0x1017
 guard eq(G8, 10) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     op_40bc 1
     op_3062 3, 9.02001953125, 5.159912109375, 17.3701171875, 0, 0.0
     op_3063 2, -19.0, 45.0, 0.0, 0, 0.0
@@ -826,16 +826,16 @@ guard eq(G8, 10) {
 function 56, 0x1017
 guard eq(G8, 20) {
     op_2000 2, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 2338, 1
@@ -972,27 +972,27 @@ guard eq(G8, 20) {
     op_3059 11, 1
     op_3059 3, 1
     op_3059 14, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 4.0, 0.159912109375, 1.5
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 5.0, 0.159912109375, 2.5
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 4.0, 0.159912109375, 2.5
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 3.0, 0.159912109375, 2.5
-    op_305c op_4045(3), 0, 270.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 4.0, 0.159912109375, 3.5
-    op_305c op_4045(4), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 4.0, 0.159912109375, 1.5
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 5.0, 0.159912109375, 2.5
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 4.0, 0.159912109375, 2.5
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 3.0, 0.159912109375, 2.5
+    op_305c party_actor_unit(3), 0, 270.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 4.0, 0.159912109375, 3.5
+    op_305c party_actor_unit(4), 0, 270.0
     op_201a 70600
     op_2002
     op_2000 16, current_map_name()
     op_201d 317
     op_201d 318
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 0
     stop_bgm 0, 0, 500
     op_201c 35080048, 1, "アキはどこ？アメリカ街でさがそう！"

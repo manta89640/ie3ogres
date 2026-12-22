@@ -1096,7 +1096,7 @@ guard 1 {
         op_3070 "SearchWindowResult=%d", F6
         clear_text_input_flags 64
         close_message
-        op_2018 op_4045(0), 0
+        op_2018 party_actor_unit(0), 0
         fade_in 0
         if eq(F6, 155) {
             open_unit_message 1, 0, 0, 2

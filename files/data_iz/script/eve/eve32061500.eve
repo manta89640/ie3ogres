@@ -786,16 +786,16 @@ guard eq(G8, 10) {
     close_message
     fade_out 1, 15
     op_202a 1, 0
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2000 65535, current_map_name()
     op_2012
     op_3058 1, 1
@@ -998,16 +998,16 @@ guard eq(G8, 10) {
 }
 function 56, 0x1017
 guard eq(G8, 20) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2000 2, current_map_name()
     op_3058 1, 1
     op_3058 30, 1
@@ -1345,7 +1345,7 @@ guard eq(G8, 20) {
     op_3059 10, 1
     op_3059 11, 1
     op_3059 3170, 1
-    if or(and(ne(party_status(30), 0), not(op_4044(30))), and(ne(party_status(31), 0), not(op_4044(31))), and(ne(party_status(3005), 0), not(op_4044(3005)))) {
+    if or(and(ne(party_status(30), 0), not(has_companion(30))), and(ne(party_status(31), 0), not(has_companion(31))), and(ne(party_status(3005), 0), not(has_companion(3005)))) {
         op_3070 "■メンバー強制コマンド 2009/7/14版"
         while 1 {
             fade_out 1
@@ -1359,23 +1359,23 @@ guard eq(G8, 20) {
             op_202a 1, 0
             op_4058 0
             op_307e 26
-            if and(op_4044(30), and(op_4044(31), op_4044(3005))) {
+            if and(has_companion(30), and(has_companion(31), has_companion(3005))) {
                 break 4
             }
         }
     }
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -13.800048828125, 0.169921875, 0.0
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -14.800048828125, 0.169921875, -1.0
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -13.800048828125, 0.169921875, -1.0
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -12.800048828125, 0.169921875, -1.0
-    op_305c op_4045(3), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -13.800048828125, 0.169921875, 0.0
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -14.800048828125, 0.169921875, -1.0
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -13.800048828125, 0.169921875, -1.0
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -12.800048828125, 0.169921875, -1.0
+    op_305c party_actor_unit(3), 0, 90.0
     op_3058 3170, 0, 304
     op_305a 3170, 0, -13.800048828125, 0.169921875, -2.0
     op_305c 3170, 0, 90.0
@@ -1397,7 +1397,7 @@ guard eq(G8, 20) {
     op_201a 61600
     op_2000 1, current_map_name()
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 0
     op_201c 35080013, 1, "決戦だ！イタリア街グラウンドへ向かえ！"
     op_2024 19

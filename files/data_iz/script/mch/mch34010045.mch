@@ -97,7 +97,7 @@ function 12, 0x1019 {
         call_external 3, L10, 0x1001
     }
     else 1 {
-        op_3053
+        update_goal_scoreboard
         play_result_jingle &
     }
 }

@@ -787,7 +787,7 @@ guard lt(party_count(3), 11) {
     }
 }
 function 52, 0x1023
-guard or(not(op_4044(3001)), lt(G5, 80000)) {
+guard or(not(has_companion(3001)), lt(G5, 80000)) {
     op_2010
     open_unit_message 1, 1813, 0, 2
     show_message @"お{店|みせ}は　お{母|かあ}さんに{任|まか}せて\n{虎丸|とらまる}は　サッカーをガンバるんだよ。", "", "", "", ""
@@ -797,7 +797,7 @@ guard or(not(op_4044(3001)), lt(G5, 80000)) {
     op_2013
 }
 function 53, 0x1023
-guard and(op_4044(3001), le(80000, G5)) {
+guard and(has_companion(3001), le(80000, G5)) {
     op_2010
     if or(ne(and(G59, 256), 256), ne(and(G59, 512), 512)) {
         open_unit_message 1, 1813, 0, 2

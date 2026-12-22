@@ -861,16 +861,16 @@ guard eq(G5, 60600) {
     wait 10
     op_3010 "a3m83a"
     unlock_movie 38
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 1, 1
     op_3058 3170, 1, 304
     op_3058 2470, 1, 119
@@ -1187,25 +1187,25 @@ guard eq(G5, 60600) {
     op_3059 1759, 1
     op_3059 1695, 1
     op_3059 3369, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -4.75, 0.080078125, 0.18994140625
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -5.75, 0.080078125, -0.81005859375
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -4.75, 0.080078125, -0.81005859375
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -3.75, 0.080078125, -0.81005859375
-    op_305c op_4045(3), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -4.75, 0.080078125, 0.18994140625
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -5.75, 0.080078125, -0.81005859375
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -4.75, 0.080078125, -0.81005859375
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -3.75, 0.080078125, -0.81005859375
+    op_305c party_actor_unit(3), 0, 90.0
     op_3058 3170, 0, 304
     op_305a 3170, 0, -4.75, 0.080078125, -1.81005859375
     op_305c 3170, 0, 90.0
     op_3058 1759, 1
     op_305a 1759, 1, -6.85009765625, 0.080078125, -1.60009765625
     op_305c 1759, 1, 0.0
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     op_201b 60700
     op_2002
     set_bgm 0, "M307"

@@ -750,16 +750,16 @@ function 52, 0x1023 {
     fade_out 1, 20
     op_3059 1759, 1
     op_3059 1654, 1
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 30, 1
@@ -1221,21 +1221,21 @@ function 52, 0x1023 {
 function 53, 0x1017
 guard eq(G8, 10) {
     op_2000 65503, current_map_name()
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -8.0, 0.139892578125, 1.0
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, -9.0, 0.139892578125, 0.0
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, -8.0, 0.139892578125, 0.0
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, -7.0, 0.139892578125, 0.0
-    op_305c op_4045(3), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -8.0, 0.139892578125, 1.0
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, -9.0, 0.139892578125, 0.0
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, -8.0, 0.139892578125, 0.0
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, -7.0, 0.139892578125, 0.0
+    op_305c party_actor_unit(3), 0, 90.0
     op_201a 60900
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 0
     op_201c 35080033, 1, "ひとまず　日本街の宿舎へ帰ろう"
     play_bgm 0, 0

@@ -97,7 +97,7 @@ function 12, 0x1019 {
         call_external 3, L10, 0x1001
     }
     else 1 {
-        op_3053
+        update_goal_scoreboard
         play_result_jingle &
     }
 }
@@ -564,9 +564,9 @@ guard eq(F3, 30) {
     op_40e4 2
     op_404e 2, add(op_4006(2), 1)
     op_40c8 add(3190, 32768)
-    op_3051
-    op_3053
-    op_3054
+    load_goal_scoreboard
+    update_goal_scoreboard
+    release_goal_scoreboard
     op_40fa 50, 100, 0, 2
     op_4105 op_401b(1), 50, 99, 2
     op_40e6 op_401b(1), 1

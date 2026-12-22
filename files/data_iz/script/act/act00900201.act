@@ -410,6 +410,6 @@ function 1, 4097 {
     free_ball 0
     free_effect 0
     free_effect 1
-    op_304d L1, L4
+    separate_encounter_units L1, L4
     op_304c
 }

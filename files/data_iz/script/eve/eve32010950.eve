@@ -773,16 +773,16 @@ function 53, 0x1017
 guard eq(G8, 10) {
     op_2000 65502, current_map_name()
     op_2012
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 6, 1, 403
     op_3058 7, 1, 403
     op_3058 8, 1, 403
@@ -1072,24 +1072,24 @@ guard eq(G8, 10) {
     op_3059 8, 1
     op_3059 4, 1
     op_3059 12, 1
-    op_3058 op_4045(0), 0, 479
-    op_305a op_4045(0), 0, 3.0, 0.239990234375, 13.5
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0, 479
-    op_305a op_4045(1), 0, 4.0, 0.239990234375, 14.5
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0, 479
-    op_305a op_4045(2), 0, 3.0, 0.239990234375, 14.5
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0, 479
-    op_305a op_4045(3), 0, 2.0, 0.239990234375, 14.5
-    op_305c op_4045(3), 0, 270.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 3.0, 0.239990234375, 15.5
-    op_305c op_4045(4), 0, 270.0
+    op_3058 party_actor_unit(0), 0, 479
+    op_305a party_actor_unit(0), 0, 3.0, 0.239990234375, 13.5
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0, 479
+    op_305a party_actor_unit(1), 0, 4.0, 0.239990234375, 14.5
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0, 479
+    op_305a party_actor_unit(2), 0, 3.0, 0.239990234375, 14.5
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0, 479
+    op_305a party_actor_unit(3), 0, 2.0, 0.239990234375, 14.5
+    op_305c party_actor_unit(3), 0, 270.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 3.0, 0.239990234375, 15.5
+    op_305c party_actor_unit(4), 0, 270.0
     op_201b 11000
     op_2002
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     fade_in 1
     op_201d 35080005, 1, "鬼道は１人で雷雷軒に…？心配だな…"
     resume_bgm 0, 0, 500

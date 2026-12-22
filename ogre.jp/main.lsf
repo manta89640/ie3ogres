@@ -380,7 +380,7 @@ Overlay overlay16
 	Object main.nef.p/src_script_CSceneScriptThreadSound.cpp.o
 	Object main.nef.p/src_script_CSceneScriptThreadActors.cpp.o
 	Object main.nef.p/src_script_CSceneScriptThreadStage.cpp.o
-	Object main.nef.p/asm_overlay16_scenescriptthread_2.s.o
+	Object main.nef.p/src_script_CSceneScriptMatchDisplay.cpp.o
 	Object main.nef.p/src_script_CSceneScriptNameplate.cpp.o
 	Object main.nef.p/src_script_CSceneScriptGameMode.cpp.o
 	Object main.nef.p/src_script_CSceneScriptSlotCommands.cpp.o
@@ -1135,7 +1135,7 @@ Overlay overlay131
 	Object main.nef.p/src_script_CSceneScriptItemName.cpp.o
 	Object main.nef.p/asm_overlay131_scriptAdventureProgress.s.o
 	Object main.nef.p/src_script_CSceneScriptUnitName.cpp.o
-	Object main.nef.p/asm_overlay131_scriptRosterQueries.s.o
+	Object main.nef.p/src_script_CSceneScriptRosterQueries.cpp.o
 	Object main.nef.p/src_script_CSceneScriptMatchSetup.cpp.o
 	Object main.nef.p/asm_overlay131_scriptAdventureCommands.s.o
 }

@@ -893,22 +893,22 @@ function 59, 0x203A, 49, 50, 51, 52, 53 {
     if ne(party_status(L49), 0) {
         op_3058 L49, L50, 479
     }
-    if or(and(eq(L50, 0), not(op_4044(L49))), ne(L50, 0)) {
+    if or(and(eq(L50, 0), not(has_companion(L49))), ne(L50, 0)) {
         op_3059 L49, L50
     }
 }
 function 60, 0x1023
 guard not(and(G57, 1)), eq(G8, 20) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2034 2, current_map_name()
     op_200f
     op_3058 3170, 1, 509
@@ -2107,16 +2107,16 @@ guard not(and(G57, 1)), eq(G8, 20) {
 }
 function 61, 0x1013
 guard eq(G8, 30), eq(G9, 1) {
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2034 2, current_map_name()
     op_200f
     op_3058 3170, 1, 509
@@ -2173,16 +2173,16 @@ guard eq(G8, 30), eq(G9, 1) {
     op_3059 1806, 1
     op_3010 "a3m36a"
     unlock_movie 48
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 30, 1, 481
     op_3058 3170, 1, 509
     op_3058 1806, 1
@@ -2690,16 +2690,16 @@ function 62, 0x1017
 guard eq(G8, 35) {
     op_2034 65503, current_map_name()
     op_200f
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 1802, 1
     op_3058 3203, 1, 302
     op_305a 1802, 1, 2.780029296875, 0.080078125, -0.840087890625
@@ -2831,16 +2831,16 @@ guard eq(G8, 40) {
     op_202b 1, 0
     op_2034 65503, current_map_name()
     op_200f
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 1, 1
     op_3058 30, 1
     op_3058 15, 1
@@ -3315,18 +3315,18 @@ guard eq(G8, 40) {
     op_3059 1092, 1
     op_3059 11, 1
     op_3059 2338, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 1.0, 0.139892578125, 7.0
-    op_305c op_4045(0), 0, 90.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 0.0, 0.139892578125, 6.0
-    op_305c op_4045(1), 0, 90.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 1.0, 0.139892578125, 6.0
-    op_305c op_4045(2), 0, 90.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 2.0, 0.139892578125, 6.0
-    op_305c op_4045(3), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 1.0, 0.139892578125, 7.0
+    op_305c party_actor_unit(0), 0, 90.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 0.0, 0.139892578125, 6.0
+    op_305c party_actor_unit(1), 0, 90.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 1.0, 0.139892578125, 6.0
+    op_305c party_actor_unit(2), 0, 90.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 2.0, 0.139892578125, 6.0
+    op_305c party_actor_unit(3), 0, 90.0
     op_3058 3145, 0, 310
     op_305a 3145, 0, 1.0, 0.139892578125, 5.0
     op_305c 3145, 0, 90.0
@@ -3338,7 +3338,7 @@ guard eq(G8, 40) {
     set &G23, 34
     op_2018 81200
     op_2036
-    op_2019 op_4045(0), 0
+    op_2019 party_actor_unit(0), 0
     op_2028 233
     fade_in 0
     op_201a 35080087, 1, "最後のノートだ！ライオコット空港へ！！"

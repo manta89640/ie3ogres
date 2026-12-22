@@ -742,9 +742,9 @@ function 51, 0x2032, 44 {
 }
 function 52, 0x1023 {
     op_2013
-    op_306f 1118, 1, op_4045(0), 0 &
-    op_306f 1103, 1, op_4045(0), 0 &
-    op_306f 1105, 1, op_4045(0), 0 &
+    op_306f 1118, 1, party_actor_unit(0), 0 &
+    op_306f 1103, 1, party_actor_unit(0), 0 &
+    op_306f 1105, 1, party_actor_unit(0), 0 &
     open_unit_message 1, 1118, 0, 2
     show_message @"おっ　もう{準備|じゅんび}はできたのか？", "" &
     show_yes_no_choice

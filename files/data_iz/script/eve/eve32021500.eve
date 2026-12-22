@@ -744,18 +744,18 @@ function 51, 0x2032, 44 {
 }
 function 52, 0x1023 {
     op_2013
-    op_2006 op_4045(0), 0, 0, 1, 45
+    op_2006 party_actor_unit(0), 0, 0, 1, 45
     fade_out 1
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 1118, 1
@@ -970,9 +970,9 @@ function 52, 0x1023 {
     op_3059 1118, 1
     op_3059 1118, 2
     op_3059 1118, 3
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -3.8798828125, 0.39990234375, 7.3701171875
-    op_305c op_4045(0), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -3.8798828125, 0.39990234375, 7.3701171875
+    op_305c party_actor_unit(0), 0, 270.0
     op_3058 1118, 1
     op_305a 1118, 1, -2.2900390625, 0.10009765625, 8.3701171875
     op_305c 1118, 1, 225.0
@@ -985,7 +985,7 @@ function 52, 0x1023 {
     op_201a 21600
     op_2002
     op_2000 65535, current_map_name()
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 1
     stop_bgm 0, 0, 500
     op_201c 35080000, 1, "これがねっけつ特訓！さあレッツトライ！"

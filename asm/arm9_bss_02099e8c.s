@@ -495,23 +495,23 @@ gFieldEnvData:
 	.global gCutsceneMapNodeName
 gCutsceneMapNodeName:
 	.space 0x10
-	.global unk_0209A740
-unk_0209A740:
+	.global gGoalModelVariant2
+gGoalModelVariant2:
 	.space 0x10
-	.global unk_0209A750
-unk_0209A750:
+	.global gGoalModelVariant3
+gGoalModelVariant3:
 	.space 0x10
-	.global unk_0209A760
-unk_0209A760:
+	.global gGoalModelVariant4
+gGoalModelVariant4:
 	.space 0x10
-	.global unk_0209A770
-unk_0209A770:
+	.global gGoalMotionVariant2
+gGoalMotionVariant2:
 	.space 0x10
-	.global unk_0209A780
-unk_0209A780:
+	.global gGoalMotionVariant3
+gGoalMotionVariant3:
 	.space 0x10
-	.global unk_0209A790
-unk_0209A790:
+	.global gGoalMotionVariant4
+gGoalMotionVariant4:
 	.space 0x10
 	.global unk_0209A7A0
 unk_0209A7A0:

@@ -872,7 +872,7 @@ function 56, 0x2037, 45, 46, 47, 48, 49 {
     if ne(party_status(L45), 0) {
         op_3058 L45, L46, 479
     }
-    if or(and(eq(L46, 0), not(op_4044(L45))), ne(L46, 0)) {
+    if or(and(eq(L46, 0), not(has_companion(L45))), ne(L46, 0)) {
         op_3059 L45, L46
     }
 }
@@ -1049,7 +1049,7 @@ guard eq(G10, 1) {
         }
     }
     if and(eq(G11, 0), not(and(le(61750, G5), lt(G5, 70000)))) {
-        if and(ne(op_4045(0), 1), ne(party_status(1), 0)) {
+        if and(ne(party_actor_unit(0), 1), ne(party_status(1), 0)) {
             op_3070 "■メンバー強制コマンド 2009/7/14版"
             op_40cf 1, 0
             while 1 {
@@ -1064,7 +1064,7 @@ guard eq(G10, 1) {
                 op_202b 1, 0
                 op_4058 0
                 op_307e 26
-                if eq(op_4045(0), 1) {
+                if eq(party_actor_unit(0), 1) {
                     op_40cf 1, 1
                     op_40f4 1
                     break 5

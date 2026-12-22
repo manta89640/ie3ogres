@@ -750,16 +750,16 @@ function 52, 0x1023 {
         fade_out 1, 15
         op_3010 "a3m05b"
         unlock_movie 5
-        op_3059 op_4045(0), 0
-        op_3059 op_4045(1), 0
-        op_3059 op_4045(2), 0
-        op_3059 op_4045(3), 0
-        op_3059 op_4045(4), 0
-        op_3068 op_4045(0), 0, 0
-        op_3068 op_4045(1), 0, 0
-        op_3068 op_4045(2), 0, 0
-        op_3068 op_4045(3), 0, 0
-        op_3068 op_4045(4), 0, 0
+        op_3059 party_actor_unit(0), 0
+        op_3059 party_actor_unit(1), 0
+        op_3059 party_actor_unit(2), 0
+        op_3059 party_actor_unit(3), 0
+        op_3059 party_actor_unit(4), 0
+        op_3068 party_actor_unit(0), 0, 0
+        op_3068 party_actor_unit(1), 0, 0
+        op_3068 party_actor_unit(2), 0, 0
+        op_3068 party_actor_unit(3), 0, 0
+        op_3068 party_actor_unit(4), 0, 0
         op_3058 1, 1, 403
         op_3058 3005, 1, 245
         op_3058 1097, 1, 403
@@ -837,13 +837,13 @@ function 52, 0x1023 {
         op_3059 1, 1
         op_3059 1097, 1
         op_3059 2, 1
-        op_3068 op_4045(0), 0, 1
-        op_3068 op_4045(1), 0, 1
-        op_3068 op_4045(2), 0, 1
-        op_3068 op_4045(3), 0, 1
-        op_3068 op_4045(4), 0, 1
+        op_3068 party_actor_unit(0), 0, 1
+        op_3068 party_actor_unit(1), 0, 1
+        op_3068 party_actor_unit(2), 0, 1
+        op_3068 party_actor_unit(3), 0, 1
+        op_3068 party_actor_unit(4), 0, 1
         op_30ff 3005, 1, 0
-        op_201b op_4045(0), 0
+        op_201b party_actor_unit(0), 0
         fade_in 1
         set &G55, or(G55, 2)
         if eq(and(G55, 127), 127) {

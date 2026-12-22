@@ -758,16 +758,16 @@ function 54, 0x1023 {
     fade_out 1, 15
     op_3059 3149, 1
     op_3059 3150, 1
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 10, 1
@@ -1275,21 +1275,21 @@ function 54, 0x1023 {
     op_3059 14, 1
     op_3059 3149, 1
     op_3059 3150, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 15.0, 0.239990234375, 12.5
-    op_305c op_4045(0), 0, 270.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 16.0, 0.239990234375, 13.5
-    op_305c op_4045(1), 0, 270.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 15.0, 0.239990234375, 13.5
-    op_305c op_4045(2), 0, 270.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 14.0, 0.239990234375, 13.5
-    op_305c op_4045(3), 0, 270.0
-    op_3058 op_4045(4), 0
-    op_305a op_4045(4), 0, 15.0, 0.239990234375, 14.5
-    op_305c op_4045(4), 0, 270.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 15.0, 0.239990234375, 12.5
+    op_305c party_actor_unit(0), 0, 270.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 16.0, 0.239990234375, 13.5
+    op_305c party_actor_unit(1), 0, 270.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 15.0, 0.239990234375, 13.5
+    op_305c party_actor_unit(2), 0, 270.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 14.0, 0.239990234375, 13.5
+    op_305c party_actor_unit(3), 0, 270.0
+    op_3058 party_actor_unit(4), 0
+    op_305a party_actor_unit(4), 0, 15.0, 0.239990234375, 14.5
+    op_305c party_actor_unit(4), 0, 270.0
     op_3058 15, 1
     op_305a 15, 1, 15.0, 0.239990234375, 6.5
     op_305c 15, 1, 315.0
@@ -1297,7 +1297,7 @@ function 54, 0x1023 {
     op_3098 1, 1.0
     op_201a 70900
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     fade_in 1
     op_201c 35080051, 1, "様子が変…？アキに声をかけてみよう"
     resume_bgm 0, 0, 500

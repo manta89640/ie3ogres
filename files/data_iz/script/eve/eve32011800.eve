@@ -849,18 +849,18 @@ function 55, 0x2036, 45 {
     free_sprite 0
 }
 function 56, 0x2037, 46, 47, 48, 49 {
-    set &L50, op_4045(0)
-    set &L51, op_4045(1)
-    set &L52, op_4045(2)
-    set &L53, op_4045(3)
+    set &L50, party_actor_unit(0)
+    set &L51, party_actor_unit(1)
+    set &L52, party_actor_unit(2)
+    set &L53, party_actor_unit(3)
     op_40cf L50, 0
     op_4023 L50, 0
     op_4023 L51, 0
     op_4023 L52, 0
     op_4023 L53, 0
-    op_4023 op_4045(4), 0
+    op_4023 party_actor_unit(4), 0
     op_3070 "■tmp1=%d,tmp2=%d,tmp3=%d,tmp4=%d", L50, L51, L52, L53
-    op_3070 "■pt1=%d,pt2=%d,pt3=%d,pt4=%d,ptG=%d", op_4045(0), op_4045(1), op_4045(2), op_4045(3), op_4045(4)
+    op_3070 "■pt1=%d,pt2=%d,pt3=%d,pt4=%d,ptG=%d", party_actor_unit(0), party_actor_unit(1), party_actor_unit(2), party_actor_unit(3), party_actor_unit(4)
     op_3059 L50, 0
     op_3059 L51, 0
     op_3059 L52, 0
@@ -1113,16 +1113,16 @@ function 60, 0x1017
 guard eq(G8, 10) {
     op_2000 2, current_map_name()
     op_2012
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 1, 1
     op_3058 10, 1
     op_3058 30, 1
@@ -1187,16 +1187,16 @@ guard eq(G8, 10) {
     fade_out 1, 20
     op_3010 "a3m12a"
     unlock_movie 20
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_3058 1811, 1
     op_305a 1, 1, 0.300048828125, 0.070068359375, 3.449951171875
     op_305a 10, 1, -0.949951171875, 0.070068359375, 3.10009765625

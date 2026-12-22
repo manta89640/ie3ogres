@@ -498,7 +498,7 @@ function 29, 0x1023 {
     open_unit_message 1, 3170, 0, 2, 304
     show_message @"イナズマ{町|ちょう}への{行|い}き{方|かた}が\nまだ　わからないな。", "", "", ""
     close_message
-    op_3069 op_4045(0), 0
-    op_305d op_4045(0), 0, 180.0, 0, 1
+    op_3069 party_actor_unit(0), 0
+    op_305d party_actor_unit(0), 0, 180.0, 0, 1
     op_200b
 }

@@ -896,7 +896,7 @@ asm int CUtilGame::getUnitFieldPosYPct(u16 unitNo)
 }
 #endif
 
-void CUtilGame::separateEncounterUnits(u16 unitNoA, u16 unitNoB)
+void CUtilGame::separateEncounterUnits(int unitNoA, int unitNoB)
 {
     Unit *unitA = FindActiveUnitByNo(unitNoA, FALSE);
     Unit *unitB = FindActiveUnitByNo(unitNoB, FALSE);

@@ -795,7 +795,7 @@ function 45, 0x202C, 37, 38, 39, 40, 41 {
     if ne(party_status(L37), 0) {
         op_3058 L37, L38, 479
     }
-    if or(and(eq(L38, 0), not(op_4044(L37))), ne(L38, 0)) {
+    if or(and(eq(L38, 0), not(has_companion(L37))), ne(L38, 0)) {
         op_3059 L37, L38
     }
 }
@@ -807,7 +807,7 @@ function 46, 0x1023 {
     show_message @"ボクの{弟|おとうと}　{一斗|かずと}がパーティにいれば\n{力|ちから}をお{貸|か}ししてあげなくもないですよ？\nどうです？", "", "", "", "" &
     show_yes_no_choice
     if first_choice_selected() {
-        if op_4044(3003) {
+        if has_companion(3003) {
             open_unit_message 1, 12, 0, 2
             show_message @"ふふんっ！\nしかたないですねぇ。"
             open_unit_message 1, 12, 0, 2

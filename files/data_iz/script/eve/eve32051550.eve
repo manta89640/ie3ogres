@@ -1939,18 +1939,18 @@ function 53, 0x1023 {
     op_3059 3170, 5
     op_3098 21, 1.0
     op_303d 21
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, 25.0, 0.239990234375, -2.5
-    op_305c op_4045(0), 0, 0.0
-    op_3058 op_4045(1), 0
-    op_305a op_4045(1), 0, 24.0, 0.239990234375, -3.5
-    op_305c op_4045(1), 0, 0.0
-    op_3058 op_4045(2), 0
-    op_305a op_4045(2), 0, 24.0, 0.239990234375, -2.5
-    op_305c op_4045(2), 0, 0.0
-    op_3058 op_4045(3), 0
-    op_305a op_4045(3), 0, 24.0, 0.239990234375, -1.5
-    op_305c op_4045(3), 0, 0.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, 25.0, 0.239990234375, -2.5
+    op_305c party_actor_unit(0), 0, 0.0
+    op_3058 party_actor_unit(1), 0
+    op_305a party_actor_unit(1), 0, 24.0, 0.239990234375, -3.5
+    op_305c party_actor_unit(1), 0, 0.0
+    op_3058 party_actor_unit(2), 0
+    op_305a party_actor_unit(2), 0, 24.0, 0.239990234375, -2.5
+    op_305c party_actor_unit(2), 0, 0.0
+    op_3058 party_actor_unit(3), 0
+    op_305a party_actor_unit(3), 0, 24.0, 0.239990234375, -1.5
+    op_305c party_actor_unit(3), 0, 0.0
     op_3058 15, 0, 382
     op_305a 15, 0, 23.0, 0.239990234375, -2.5
     op_305c 15, 0, 0.0
@@ -1959,7 +1959,7 @@ function 53, 0x1023 {
     op_201b 51600
     op_2002
     op_2000 16, current_map_name()
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     fade_in 0
     stop_bgm 0, 0, 500
     op_201d 35080037, 1, "遅刻だ…！パーティ会場へ急げっ！！"

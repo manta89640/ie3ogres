@@ -1313,7 +1313,7 @@ guard eq(G8, 0) {
 }
 function 70, 0x1013
 guard eq(G8, 10) {
-    op_2024 op_4045(0), 0
+    op_2024 party_actor_unit(0), 0
     op_2034 65535, current_map_name()
     fade_in 0
     load_se_bank 1, "2D_447"

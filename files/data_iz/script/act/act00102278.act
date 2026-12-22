@@ -33,8 +33,8 @@ function 1, 4097 {
     load_sprite 1, "mbv_c004"
     set_sprite_pos 1, 256, 157
     show_sprite 1, 1
-    op_3078 L1
-    op_3079
+    load_tp_gauge L1
+    show_tp_gauge
     nameplate_create 0, L1, L3
     nameplate_show 1
     setup_end &
@@ -88,7 +88,7 @@ function 1, 4097 {
             op_3048 "03_cm_1" &
         }
         at_frame 80 {
-            op_3077 1 &
+            advance_set_piece_kick 1 &
         }
         at_frame 100 {
             move_sprite 0, -104, 135, 20

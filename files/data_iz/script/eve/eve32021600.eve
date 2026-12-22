@@ -757,16 +757,16 @@ guard eq(G8, 0) {
     op_3059 1118, 2
     op_3059 1118, 3
     op_2000 65535, current_map_name()
-    op_3059 op_4045(0), 0
-    op_3059 op_4045(1), 0
-    op_3059 op_4045(2), 0
-    op_3059 op_4045(3), 0
-    op_3059 op_4045(4), 0
-    op_3068 op_4045(0), 0, 0
-    op_3068 op_4045(1), 0, 0
-    op_3068 op_4045(2), 0, 0
-    op_3068 op_4045(3), 0, 0
-    op_3068 op_4045(4), 0, 0
+    op_3059 party_actor_unit(0), 0
+    op_3059 party_actor_unit(1), 0
+    op_3059 party_actor_unit(2), 0
+    op_3059 party_actor_unit(3), 0
+    op_3059 party_actor_unit(4), 0
+    op_3068 party_actor_unit(0), 0, 0
+    op_3068 party_actor_unit(1), 0, 0
+    op_3068 party_actor_unit(2), 0, 0
+    op_3068 party_actor_unit(3), 0, 0
+    op_3068 party_actor_unit(4), 0, 0
     op_2012
     op_3058 1, 1
     op_3058 1118, 1
@@ -1460,9 +1460,9 @@ guard eq(G8, 0) {
     op_3059 2, 1
     op_3059 3005, 1
     op_3059 1811, 1
-    op_3058 op_4045(0), 0
-    op_305a op_4045(0), 0, -2.0, 0.080078125, 8.0
-    op_305c op_4045(0), 0, 90.0
+    op_3058 party_actor_unit(0), 0
+    op_305a party_actor_unit(0), 0, -2.0, 0.080078125, 8.0
+    op_305c party_actor_unit(0), 0, 90.0
     op_3058 15, 1
     op_305a 15, 1, 2.0, 0.080078125, 0.0
     op_305c 15, 1, 0.0
@@ -1481,7 +1481,7 @@ guard eq(G8, 0) {
     op_201a 21700
     op_2000 65503, current_map_name()
     op_2002
-    op_201b op_4045(0), 0
+    op_201b party_actor_unit(0), 0
     op_2033 1024
     fade_in 1
     op_201c 35080000, 1, "世界一に！！さあ特訓だ！！"

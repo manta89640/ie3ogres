@@ -145,7 +145,7 @@ FUN_ov44_0211a0fc: ; 0x0211A0FC
 	mov r7, #0
 	ldr r0, [r1]
 	mov r1, r7
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	mov r6, r0
 	bl FUN_0205430c
 	add r5, sp, #0
@@ -8494,7 +8494,7 @@ FUN_ov44_021215dc: ; 0x021215DC
 	ldr r0, [r0]
 	mov r10, r1
 	mov r1, r5
-	bl FUN_020552dc
+	bl _ZN17C2DAdventureLogic13getPartyActorEi
 	mov r4, r0
 	mov r0, r10
 	mov r1, r5

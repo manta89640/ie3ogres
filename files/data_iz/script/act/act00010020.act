@@ -87,9 +87,9 @@ function 1, 4097 {
     set_player_pos L1, 0, 0.0, 0.0, 0.0
     set_player_pos L4, 0, 0.0, 0.0, 0.0
     set_ball_pos 0, 0.0, 0.0, 0.0
-    op_304e &
+    show_encounter_power &
     fade_in 1 &
-    op_304f 60 &
+    advance_encounter_power 60 &
     op_3071 0.0, 0.0, 20.0, 0.10009765625 &
     switch L7 {
         case 2, 0

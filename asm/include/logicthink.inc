@@ -85,9 +85,9 @@
 .public g2DAdventureLogic
 .public g2DGChar
 .public _ZN17C2DAdventureLogic13findUnitActorEii
-.public FUN_020552dc
+.public _ZN17C2DAdventureLogic13getPartyActorEi
 .public FUN_0205430c
-.public FUN_02055310
+.public _ZN17C2DAdventureLogic18getExtraPartyActorEv
 .public _ZN17C2DAdventureLogic11detachActorEii
 .public _ZN17C2DAdventureLogic11removeActorEi
 .public _ZN8C2DGChar12findUnitCharEii

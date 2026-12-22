@@ -783,6 +783,6 @@ function 53, 0x1025 {
             op_4090 current_map_name(), -1, 0.0, 0.0, 0.0, 0.0
         }
     }
-    op_201c op_4045(0), 0
+    op_201c party_actor_unit(0), 0
     op_2015
 }

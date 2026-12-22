@@ -795,7 +795,7 @@ function 45, 0x202C, 37, 38, 39, 40, 41 {
     if ne(party_status(L37), 0) {
         op_3058 L37, L38, 479
     }
-    if or(and(eq(L38, 0), not(op_4044(L37))), ne(L38, 0)) {
+    if or(and(eq(L38, 0), not(has_companion(L37))), ne(L38, 0)) {
         op_3059 L37, L38
     }
 }

@@ -64,7 +64,7 @@ function 7, 0x2006, 8, 9, 10, 11, 12 {
     if ne(party_status(L8), 0) {
         op_3058 L8, L9, 479
     }
-    if or(and(eq(L9, 0), not(op_4044(L8))), ne(L9, 0)) {
+    if or(and(eq(L9, 0), not(has_companion(L8))), ne(L9, 0)) {
         op_3059 L8, L9
     }
 }
@@ -83,7 +83,7 @@ function 8, 0x2007, 8, 11, 12 {
     if ne(party_status(op_410a()), 0) {
         op_3058 L8, 0, 479
     }
-    if not(op_4044(L8)) {
+    if not(has_companion(L8)) {
         op_3059 L8, 0
     }
 }
@@ -95,7 +95,7 @@ function 10, 0x2009 {
     op_3070 "■スカウトイベント終了"
     set &G14, 1
     if ne(party_status(G15), 0) {
-        if eq(op_4031(G15), 1) {
+        if eq(unit_school(G15), 1) {
             op_4092 1, G15
         }
         else 2 {
@@ -213,7 +213,7 @@ guard not(and(G58, 1)) {
 }
 function 23, 0x1028
 guard eq(op_401d(), 1), eq(G14, 3) {
-    op_200b op_4045(0)
+    op_200b party_actor_unit(0)
     open_unit_message 1, 0, 0, 2
     show_message @"はいはい　もしもし！\nあっ　イナズマジャパンですね！"
     show_message @"%s　さんは\nヤマネコ{島|とう}の　どこかにいる\nと{言|い}ってましたよ！", unit_nickname(G15), "", ""
@@ -230,7 +230,7 @@ function 25, 0x1014
 guard eq(op_4015(), G15), eq(op_405f(), 5), not(and(G58, 4)) {
     op_200e
     if first_choice_selected() {
-        if or(eq(unit_gender(op_4045(0)), 2), eq(unit_gender(op_4045(1)), 2), eq(unit_gender(op_4045(2)), 2), eq(unit_gender(op_4045(3)), 2), eq(unit_gender(op_4045(4)), 2)) {
+        if or(eq(unit_gender(party_actor_unit(0)), 2), eq(unit_gender(party_actor_unit(1)), 2), eq(unit_gender(party_actor_unit(2)), 2), eq(unit_gender(party_actor_unit(3)), 2), eq(unit_gender(party_actor_unit(4)), 2)) {
             op_2010
             op_200d
             op_4058 4
@@ -248,7 +248,7 @@ function 26, 0x1014
 guard eq(op_4015(), G15), eq(op_405f(), 5), and(G58, 4) {
     op_2012
     if first_choice_selected() {
-        if or(eq(unit_gender(op_4045(0)), 2), eq(unit_gender(op_4045(1)), 2), eq(unit_gender(op_4045(2)), 2), eq(unit_gender(op_4045(3)), 2), eq(unit_gender(op_4045(4)), 2)) {
+        if or(eq(unit_gender(party_actor_unit(0)), 2), eq(unit_gender(party_actor_unit(1)), 2), eq(unit_gender(party_actor_unit(2)), 2), eq(unit_gender(party_actor_unit(3)), 2), eq(unit_gender(party_actor_unit(4)), 2)) {
             op_2010
             op_200d
             op_4058 4
