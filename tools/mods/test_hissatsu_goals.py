@@ -79,11 +79,25 @@ def test_bloom_goal_audio():
     with (directory / "sound.pkb").open("rb") as archive:
         for slot, (name, layers) in enumerate(goals.BLOOM_NET_MIXES):
             _, expected, _ = goals.bloom._mix_layers(archive, index, layers)
-            _, sample, _ = goals.bloom._extract_sample(archive, index, bank, slot)
+            entry, sample, _ = goals.bloom._extract_sample(archive, index, bank, slot)
             assert sample == expected, name
             if name == "snap":
-                tail = len(kit.dse_decode_adpcm(sample)) / 22050
-                assert tail < (goals.RELEASES[1]-goals.BLOOM_CONTACT) / 30
+                rate = struct.unpack_from("<I", entry, 0x20)[0]
+                check_net_strain(kit.dse_decode_adpcm(sample), rate)
+
+
+def check_net_strain(samples, rate):
+    def rms(frame):
+        start = round((frame-goals.BLOOM_CONTACT)*rate/30)
+        window = samples[start:start+round(2*rate/30)]
+        return (sum(x*x for x in window)/len(window))**.5
+
+    impact = rms(goals.BLOOM_CONTACT)
+    for beat in goals.RELEASES[1:]:
+        assert rms(beat-6)*1.3 < rms(beat) < impact*.4
+    for f in range(goals.RELEASES[1]-6, goals.RELEASES[-1]+2, 2):
+        assert impact*.06 < rms(f) < impact*.4
+    assert rms(goals.END-7) < impact*.02
 
 
 def test_bloom_goal_impact():

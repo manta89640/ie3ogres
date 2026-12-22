@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from math import cos, dist, pi, sin, tau
+from random import Random
 
 import death_bloom as bloom
 import death_bloom_art as nightshade
@@ -66,6 +67,33 @@ INFERNO = Goal(487, 120012, 4, inferno.SOUND_BANK, tuple(inferno.SOUND_INDEX))
 BLOOM = Goal(bloom.SLOT, 120013, 3, bloom.SOUND_BANK, tuple(bloom.SOUND_INDEX), keeper_end=79)
 GOALS = (ZEAL, TEMPEST, INFERNO, BLOOM)
 
+
+def bloom_net_strain(rate):
+    noise = Random(BLOOM.command)
+    spin = tone = twang = rumble = rasp = strand = drift = 0
+    fade = END-5
+    samples = []
+    for i in range(round(rate*(fade-BLOOM_CONTACT)/30)):
+        f = BLOOM_CONTACT+30*i/rate
+        load = max(pulse(f, beat+1, 7, 10) for beat in RELEASES)
+        drive = 1-smooth(span(f, HIT, END))
+        gain = smooth(span(f, BLOOM_CONTACT, HIT+2))*(1-smooth(span(f, RELEASES[-1]+2, fade)))
+        spin += tau*(3.2+4.7*drive+3.4*load)/rate
+        hiss = noise.uniform(-1, 1)
+        drift += .002*(hiss-drift)
+        rumble += .035*(hiss-rumble)
+        resonance = tau*(330+165*drive+90*load+42*sin(spin))/rate
+        rasp += resonance*(hiss-strand-.21*rasp)
+        strand += resonance*rasp
+        tone += tau*(83+34*drive+30*load+300*drift)/rate
+        twang += tau*(480+85*load+50*drive+980*drift+32*sin(spin))/rate
+        rub = (1+.36*sin(spin)+.14*sin(2*spin))*(rumble+.2*rasp)
+        creak = sin(tone)+.38*sin(2*tone+.8*sin(spin))+.19*sin(3*tone)
+        tension = 12300*rub+1650*creak+680*load*sin(twang)+420*hiss*(1+.58*sin(spin))
+        samples.append(gain*(.5+.22*drive+.48*load)*tension)
+    return samples
+
+
 BLOOM_NET_BANK = "3D_9911"
 BLOOM_NET_MIXES = [
     ("flight", [("3D_3290", 0, 0, .53, .91, 380, "trim"), ("3D_4450", 3, 0, .56, 1.2, 360, "up")]),
@@ -73,7 +101,7 @@ BLOOM_NET_MIXES = [
               ("3D_3290", 0, 98, .29, 1.68, 121, "trim")]),
     ("snap", [("3D_4050", 1, 0, .32, 1.08, 160, "trim"), ("3D_019", 51, 20, .68, 1.1, 210, "trim"),
               ("3D_1490", 10, 48, .64, .76, 460, "trim"), ("3D_2680", 5, 0, .27, .85, 410, "trim"),
-              ("3D_3290", 0, 69, .14, .73, 490, "trim")]),
+              ("3D_3290", 0, 69, .14, .73, 490, "trim"), bloom_net_strain]),
 ]
 
 
