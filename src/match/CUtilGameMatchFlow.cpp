@@ -13,7 +13,6 @@ extern FieldRect gGoalAreaAway;
 
 extern "C" {
 extern u8 gBallTargetPos[];
-void _ZN11ShootRecord16isFirstShootStepEv(void);
 void _ZN9CUtilGame19resetHomeEventQueueEv(void);
 void _ZN9CUtilGame17getHomeEventQueueEv(void);
 void _ZN9CUtilGame19resetAwayEventQueueEv(void);
@@ -6878,43 +6877,21 @@ L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__
 }
 #endif
 
-#ifdef NONMATCHING
-int CUtilGame::getShootBlockActionType(Unit *unit, ShootRecord *rec)
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+int CUtilGame::getShootBlockActionType(Unit *blocker, ShootRecord *shot)
 {
-    fx32 *pos = *(fx32 **)((u8 *)unit + 0x84);
-    fx32 ballDist = MATH_ABS(gBall.pos.y - gBall.prevPos.y);
-    fx32 unitDist = MATH_ABS(pos[1] - gBall.pos.y);
-    if (ballDist < unitDist)
-    {
+    const BallState *ball = &gBall;
+    fx32 ballTravelY = MATH_ABS(ball->pos.y - ball->prevPos.y);
+    fx32 blockerDistanceY = MATH_ABS(blocker->fieldPresence->pos.y - ball->pos.y);
+    if (ballTravelY < blockerDistanceY) {
         return 9;
     }
-    return rec->isFirstShootStep() == 1 ? 8 : 0;
+    return shot->isFirstShootStep() == TRUE ? 8 : 0;
 }
-#else
-asm int CUtilGame::getShootBlockActionType(Unit *unit, ShootRecord *rec)
-{
-    stmfd sp!, {r3, lr}
-    ldr r12, =gBall
-    ldr r1, [r1, #0x84]
-    ldr r3, [r12, #4]
-    ldr r0, [r12, #0x10]
-    ldr r1, [r1, #4]
-    subs r3, r3, r0
-    ldr r0, [r12, #4]
-    rsbmi r3, r3, #0
-    subs r0, r1, r0
-    rsbmi r0, r0, #0
-    cmp r3, r0
-    movlt r0, #9
-    ldmltfd sp!, {r3, pc}
-    mov r0, r2
-    bl _ZN11ShootRecord16isFirstShootStepEv
-    cmp r0, #1
-    moveq r0, #8
-    movne r0, #0
-    ldmfd sp!, {r3, pc}
-}
-#endif
+#pragma pop
+
 
 #ifdef NONMATCHING
 extern "C" void _ZN9CUtilGame20findAntiShootBlockerEP4Unit(void) {}

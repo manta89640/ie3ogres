@@ -108,3 +108,4 @@
 | 2026-12-22 | arm9_0206f0b8.s | Matched all ten route logic and user save functions including the condition checker, match accessors and battle counter. 3/3 checksums. | decompile TaisenRouteLogic.cpp |
 | 2026-12-22 | overlay48/overlay48.s | Matched 28 of 32 results screen functions including input, transitions, drawing, compiler-generated virtual destructors and vtable. Four fallbacks documented in TODO.md. 3/3 checksums. | decompile CMainAdventureScreenTaisenResult.cpp |
 | 2026-12-22 | CMainPlayScreenBeginGame.cpp | Matched setupTeamControl with level 2 and common subexpression elimination and propagation disabled. All functions match. Verified 3/3 checksums. | decompile CMainPlayScreenBeginGame.cpp |
+| 2026-12-22 | CUtilGameMatchFlow.cpp | Matched getShootBlockActionType using the ball’s vertical displacement and the blocker’s field position. The other 52 assembly fallbacks remain. Verified 3/3 checksums. | decompile CUtilGameMatchFlow.cpp |

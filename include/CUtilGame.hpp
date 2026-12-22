@@ -357,7 +357,7 @@ public:
     u8 getEventReplayFlag(void);
     BOOL startShootCutsceneState(void);
     BOOL syncUnitPrevPos(Unit *unit);
-    int getShootBlockActionType(Unit *unit, ShootRecord *rec);
+    int getShootBlockActionType(Unit *blocker, ShootRecord *shot);
     BOOL canUseCommandInMatch(int cmdType);
     BOOL isBallUncatchableInPlay(void);
     void onShootChainTrigger(Unit *unit);
