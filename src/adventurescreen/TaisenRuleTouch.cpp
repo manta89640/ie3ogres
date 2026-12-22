@@ -8,14 +8,6 @@
 #include "CRpgWorld.hpp"
 // clang-format on
 
-struct RouteBattleStats
-{
-    u8 settings[0xf4];
-    u16 battleCount;
-};
-
-extern RouteBattleStats gRouteBattleStats;
-
 #pragma opt_propagation off
 void CMainAdventureScreenTaisenRule::updateTP(TPData *tp)
 {

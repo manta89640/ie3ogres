@@ -870,6 +870,7 @@ Overlay overlay82
 Overlay overlay83
 {
 	After overlay16
+	Object main.nef.p/src_playscreen_CMainPlayScreenPeriodNormal.cpp.o
 	Object main.nef.p/asm_overlay83_overlay83.s.o
 }
 Overlay overlay84

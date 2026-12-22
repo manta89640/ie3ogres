@@ -208,8 +208,8 @@ _0211A174:
 _0211A194: .word gGameData
 	arm_func_end FUN_ov83_0211a14c
 
-	arm_func_start FUN_ov83_0211a198
-FUN_ov83_0211a198: ; 0x0211A198
+	arm_func_start _ZN27CMainPlayScreenPeriodNormal23recordTaisenRouteResultEv
+_ZN27CMainPlayScreenPeriodNormal23recordTaisenRouteResultEv: ; 0x0211A198
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0xb8
 	ldr r0, _0211A570 ; =0x020A0640
@@ -477,13 +477,13 @@ _0211A57C: .word gTeamTacticsTable
 _0211A580: .word gUtilGame
 _0211A584: .word gWirelessUtil
 _0211A588: .word gLogicThink
-_0211A58C: .word ov83_0211D804
+_0211A58C: .word gRouteScoreDataName
 _0211A590: .word gTaisenRouteIndex
-_0211A594: .word ov83_0211D80C
+_0211A594: .word gRouteNodeDataName
 _0211A598: .word gTaisenRouteProgress
 _0211A59C: .word 0x0000FFE3
 _0211A5A0: .word 0x0000FFE0
-	arm_func_end FUN_ov83_0211a198
+	arm_func_end _ZN27CMainPlayScreenPeriodNormal23recordTaisenRouteResultEv
 
 	arm_func_start FUN_ov83_0211a5a4
 FUN_ov83_0211a5a4: ; 0x0211A5A4
@@ -3704,7 +3704,7 @@ _0211D318:
 	bl FUN_ov83_0211acc4
 _0211D324:
 	mov r0, r6
-	bl FUN_ov83_0211a198
+	bl _ZN27CMainPlayScreenPeriodNormal23recordTaisenRouteResultEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211D330: .word gBgMenuManager
 _0211D334: .word gBgMenuRadioButton
@@ -4019,8 +4019,8 @@ ov83_0211D760:
 ov83_0211D770:
 	.byte 0x72, 0x73, 0x74, 0x5F, 0x64, 0x6E, 0x5F, 0x62, 0x67, 0x30, 0x31, 0x2E, 0x70, 0x61, 0x63, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.global ov83_0211D788
-ov83_0211D788:
+	.global gMainPlayPeriodNormalVTable
+gMainPlayPeriodNormalVTable:
 	.word FUN_ov83_0211d5bc
 	.word FUN_ov83_0211d5a0
 	.word FUN_ov83_0211b2bc
@@ -4052,11 +4052,11 @@ ov83_0211D788:
 	.word _ZN19CMainPlayScreenBase18updatePlayHudCycleEv
 	.word _ZN19CMainPlayScreenBase11setPlayBgIdEh
 	.word _ZN19CMainPlayScreenBase13setPlayModeIdEh
-	.global ov83_0211D804
-ov83_0211D804:
+	.global gRouteScoreDataName
+gRouteScoreDataName:
 	.byte 0x44, 0x61, 0x74, 0x61, 0x00, 0x00, 0x00, 0x00
-	.global ov83_0211D80C
-ov83_0211D80C:
+	.global gRouteNodeDataName
+gRouteNodeDataName:
 	.byte 0x47, 0x61, 0x6D, 0x65
 	.byte 0x00, 0x00, 0x00, 0x00
 	.global ov83_0211D814
