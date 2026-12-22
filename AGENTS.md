@@ -188,6 +188,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - The tree is shared with other sessions: don't `git rm` (it stages into the shared index,
   and another session's commit can pick it up). Use plain `rm` and stage by name at commit.
 
+- In `scriptStopSe`, declaring the event cursor and packed sound ID before the zeroed counter
+  assigns r6, r7 and r8 in order. Moving only the declarations into case 0 swapped those registers.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

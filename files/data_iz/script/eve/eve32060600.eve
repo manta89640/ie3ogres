@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -892,7 +892,7 @@ guard eq(G5, 60600) {
     op_3068 1759, 1, 0
     op_305a 1652, 12, -6.610107421875, 0.080078125, -3.409912109375
     op_305a 1662, 26, -6.77001953125, 0.080078125, 0.60009765625
-    op_3011 0, "E305"
+    set_bgm 0, "E305"
     op_201c 1, 1
     op_3062 3, -5.919921875, -1.169921875, -2.780029296875, 0, 0.0
     op_3063 2, -33.0, 45.0, 0.0, 0, 0.0
@@ -901,7 +901,7 @@ guard eq(G5, 60600) {
             fade_in 0, 20
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 20 {
             op_2004 2470, 1, 0
@@ -925,25 +925,25 @@ guard eq(G5, 60600) {
         }
         at_frame 80 {
             op_305f 1, 1, 50001, 1 &
-            op_3017 0, "V0620a01.SAD", 0, 1 &
+            play_stream 0, "V0620a01.SAD", 0, 1 &
             open_unit_message 1, 1, 0, 2, 0, -1
             show_message @"あのー　もしかしてキミが\n{情報屋|じょうほうや}さん？", ""
-            op_3017 0, "V0620a02.SAD", 0, 1 &
+            play_stream 0, "V0620a02.SAD", 0, 1 &
             open_unit_message 1, 1, 9, 1, 0, -1
             show_message @"ライオコット{島|とう}のことなら\nなんでも{知|し}っているんだろ？\n{頼|たの}む！　{力|ちから}を{貸|か}してくれ！", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             op_305f 1, 1, 50000, 1 &
             set &F5, 0
-            op_3017 0, "V0620a03.SAD", 0, 1 &
+            play_stream 0, "V0620a03.SAD", 0, 1 &
             open_unit_message 1, 2470, 0, 1, 119, -1
             show_message @"えっ？"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             wait 30
-            op_3017 0, "V0620a04.SAD", 0, 1 &
+            play_stream 0, "V0620a04.SAD", 0, 1 &
             open_unit_message 1, 2470, 0, 2, 119, -1
             show_message @"そうだった…　オレはこの{時代|じだい}の\n{人間|にんげん}として　ここにいるんだ。\nだからバレるはず{無|な}いよな。", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             wait 20
             op_2007 2470, 1, 0, 1, 45
@@ -959,10 +959,10 @@ guard eq(G5, 60600) {
             op_305f 2470, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0620a05.SAD", 0, 1 &
+            play_stream 0, "V0620a05.SAD", 0, 1 &
             open_unit_message 1, 2470, 0, 2, 119, -1
             show_message @"{大丈夫|だいじょうぶ}だよ！", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -974,10 +974,10 @@ guard eq(G5, 60600) {
             op_305f 1, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0620a06.SAD", 0, 1 &
+            play_stream 0, "V0620a06.SAD", 0, 1 &
             open_unit_message 1, 1, 2, 1, 0, -1
             show_message @"え？　{大丈夫|だいじょうぶ}って…　{何|なに}が？", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             op_3067 2470, 1, 0.25, 20, 0.10009765625 &
             op_305d 2470, 1, 720.0, 20, 1
@@ -1120,14 +1120,14 @@ guard eq(G5, 60600) {
     fade_out 1, 20
     op_3062 3, 2.169921875, 0.080078125, 3.389892578125, 0, 0.0
     wait 30
-    op_3011 0, "M305"
+    set_bgm 0, "M305"
     load_se_bank 1, "2D_428"
     timeline 0 {
         at_frame 0 {
             fade_in 1, 15
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             op_3062 3, 5.169921875, 0.080078125, 6.389892578125, 1, 160.0
@@ -1208,10 +1208,10 @@ guard eq(G5, 60600) {
     op_201c op_4045(0), 0
     op_201b 60700
     op_2002
-    op_3011 0, "M307"
+    set_bgm 0, "M307"
     fade_in 1
     op_201d 35080043, 1, "話を聞きたきゃ　合言葉を言ってみな…"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }
 function 57, 0x1023

@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -798,8 +798,8 @@ guard eq(G8, 0) {
     op_306f 13, 1, 1103, 1
     op_306f 1103, 1, 13, 1
     op_303d 11
-    op_3011 0, "SR_107"
-    op_3012 0, 0
+    set_bgm 0, "SR_107"
+    play_bgm 0, 0
     op_201c 13, 1
     op_3062 3, 3.5, 0.159912109375, 4.0, 0, 0.0
     op_3063 2, -33.0, 315.0, 0.0, 0, 0.0
@@ -851,7 +851,7 @@ guard eq(G8, 0) {
     stop_bgm 0, 0, 1500 &
     wait 45
     op_305d 13, 1, -90.0, 16, 1
-    op_3011 0, "E201", 500
+    set_bgm 0, "E201", 500
     wait 35
     timeline 0 {
         at_frame 0 {
@@ -932,7 +932,7 @@ guard eq(G8, 0) {
             op_306f 1103, 1, 1, 1
         }
         at_frame 90 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 75 {
             open_unit_message 1, 13, 5, 2, 408
@@ -1031,10 +1031,10 @@ guard eq(G8, 0) {
             open_unit_message 1, 30, 2, 1
             show_message @"フッ　まったくだ。"
             op_3067 1, 1, 0.199951171875, 20, 0.10009765625 &
-            op_3017 0, "V0110a01.SAD", 0, 1 &
+            play_stream 0, "V0110a01.SAD", 0, 1 &
             open_unit_message 1, 1, 2, 1, 0, -1
             show_message @"{夏未|なつみ}！", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1048,13 +1048,13 @@ guard eq(G8, 0) {
     }
     wait 30
     op_3067 1, 1, 0.25, 20, 0.10009765625 &
-    op_3017 0, "V0110a02.SAD", 0, 1 &
+    play_stream 0, "V0110a02.SAD", 0, 1 &
     open_unit_message 1, 1, 2, 2, 0, -1
     show_message @"あくしゅだ！\nお{互|たが}い　がんばろうって{誓|ちか}い。", "", ""
-    op_3017 0, "V0110a03.SAD", 0, 1 &
+    play_stream 0, "V0110a03.SAD", 0, 1 &
     open_unit_message 1, 13, 2, 1, 408, -1
     show_message @"{円堂|えんどう}くん…。", ""
-    op_3018 0, 0, 0
+    stop_stream 0, 0, 0
     close_message
     wait 60
     op_305d 13, 1, -90.0, 16, 1
@@ -1072,10 +1072,10 @@ guard eq(G8, 0) {
             op_305d 1, 1, 90.0, 14, 1
         }
         at_frame 0 {
-            op_3017 0, "V0110a04.SAD", 0, 1 &
+            play_stream 0, "V0110a04.SAD", 0, 1 &
             open_unit_message 1, 13, 0, 2, 408, -1
             show_message @"はげましはけっこうよ。あなたの{方|ほう}こそ\n{世界|せかい}{大会|たいかい}まで{行|い}って　ぶざまな{負|ま}け{方|かた}は\nしないでちょうだいよ。", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1096,10 +1096,10 @@ guard eq(G8, 0) {
     wait 45
     op_305d 13, 1, 180.0, 22, 1
     wait 20
-    op_3017 0, "V0110a05.SAD", 0, 1 &
+    play_stream 0, "V0110a05.SAD", 0, 1 &
     open_unit_message 1, 13, 0, 2, 408, -1
     show_message @"それじゃあね。"
-    op_3018 0, 0, 0
+    stop_stream 0, 0, 0
     close_message
     op_305d 13, 1, -180.0, 25, 1
     wait 20
@@ -1132,10 +1132,10 @@ guard eq(G8, 0) {
             op_3067 1, 1, 0.25, 25, 0.10009765625
         }
         at_frame 120 {
-            op_3017 0, "V0110a06.SAD", 0, 1 &
+            play_stream 0, "V0110a06.SAD", 0, 1 &
             open_unit_message 1, 1, 2, 2, 0, -1
             show_message @"またなー！　{夏未|なつみ}！", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             wait 30
             op_3063 1, -20.0, 315.0, 0.0, 1, 220.0 &
@@ -1246,6 +1246,6 @@ guard eq(G8, 30) {
     fade_in 0
     stop_bgm 0, 0, 500
     op_201d 35080011, 1, "ついに代表選考試合だ！！グラウンドへ！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -777,7 +777,7 @@ function 52, 0x1023 {
         op_201b 1, 1
         op_3062 3, -7.0, 0.070068359375, 5.5, 0, 0.0
         op_3063 2, -38.0, 45.0, 0.0, 0, 0.0
-        op_3075 0, 0, 500 &
+        resume_bgm 0, 0, 500 &
         fade_in 2, 15 &
         fade_in 1, 15
         timeline 0 {
@@ -787,24 +787,24 @@ function 52, 0x1023 {
                 op_305f 1, 1, 50000, 1
             }
             at_frame 0 {
-                op_3017 0, "V0107a01.SAD", 0, 1 &
+                play_stream 0, "V0107a01.SAD", 0, 1 &
                 open_unit_message 1, 1, 2, 2, 403, -1
                 show_message @"なあ　キミも\n{響木|ひびき}{監督|かんとく}に{呼|よ}ばれたんだろ？", "", "", ""
-                op_3018 0, 0, 0
+                stop_stream 0, 0, 0
                 close_message
                 wait 20
                 op_305c 3002, 1, 45.0
                 wait 30
-                op_3017 0, "V0107a02.SAD", 0, 1 &
+                play_stream 0, "V0107a02.SAD", 0, 1 &
                 open_unit_message 1, 3002, 0, 2, 360, -1
                 open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
                 show_message @"…だったら？"
                 op_3066 11, 1, 0.0, 0.0, -0.64990234375, 0.02099609375, 1 &
-                op_3017 0, "V0107a03.SAD", 0, 1 &
+                play_stream 0, "V0107a03.SAD", 0, 1 &
                 open_unit_message 1, 11, 0, 1, 403, -1
                 show_message @"まともに　あいさつもできねーのか？"
                 op_305d 3002, 1, 135.0, 20, 1 &
-                op_3017 0, "V0107a04.SAD", 0, 1 &
+                play_stream 0, "V0107a04.SAD", 0, 1 &
                 open_unit_message 1, 3002, 0, 1, 360, -1
                 open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
                 show_message @"どうしようと　オレの{勝手|かって}だろ。", ""
@@ -821,10 +821,10 @@ function 52, 0x1023 {
                 op_305d 3002, 1, -90.0, 12, 1
             }
             at_frame 0 {
-                op_3017 0, "V0107a05.SAD", 0, 1 &
+                play_stream 0, "V0107a05.SAD", 0, 1 &
                 open_unit_message 1, 11, 0, 1, 403, -1
                 show_message @"なんだとお？"
-                op_3018 0, 0, 0
+                stop_stream 0, 0, 0
                 close_message
                 op_2004 7, 1, 0
             }
@@ -836,10 +836,10 @@ function 52, 0x1023 {
                 op_3067 7, 1, 0.179931640625, 15, 0.10009765625
             }
             at_frame 0 {
-                op_3017 0, "V0107a06.SAD", 0, 1 &
+                play_stream 0, "V0107a06.SAD", 0, 1 &
                 open_unit_message 1, 7, 0, 2, 403, -1
                 show_message @"そ　{染岡|そめおか}さん！\nケンカはダメですよ！　ねっ？", ""
-                op_3018 0, 0, 0
+                stop_stream 0, 0, 0
             }
         }
         timeline 0 {
@@ -855,10 +855,10 @@ function 52, 0x1023 {
                 op_305d 7, 1, 45.0, 17, 1
             }
             at_frame 0 {
-                op_3017 0, "V0107a07.SAD", 0, 1 &
+                play_stream 0, "V0107a07.SAD", 0, 1 &
                 open_unit_message 1, 1, 2, 1, 403, -1
                 show_message @"…オレ　「{円堂|えんどう}　{守|まもる}」！\nキミの{名前|なまえ}は？", "", "", ""
-                op_3018 0, 0, 0
+                stop_stream 0, 0, 0
                 close_message
             }
         }
@@ -873,7 +873,7 @@ function 52, 0x1023 {
                 op_305d 3002, 1, -90.0, 15, 1
             }
             at_frame 90 {
-                op_3017 0, "V0107a08.SAD", 0, 1 &
+                play_stream 0, "V0107a08.SAD", 0, 1 &
                 open_unit_message 1, 3002, 0, 2, 360, -1
                 show_message @"……「{飛鷹|とびたか}　{征矢|せいや}」。", "", ""
             }
@@ -886,20 +886,20 @@ function 52, 0x1023 {
                 op_3067 1, 1, 0.219970703125, 20, 0.10009765625
             }
             at_frame 0 {
-                op_3017 0, "V0107a09.SAD", 0, 1 &
+                play_stream 0, "V0107a09.SAD", 0, 1 &
                 open_unit_message 1, 1, 2, 1, 403, -1
                 show_message @"よろしくな　{飛鷹|とびたか}！", ""
-                op_3018 0, 0, 0
+                stop_stream 0, 0, 0
                 close_message
             }
         }
         wait 20
         op_305d 3002, 1, -90.0, 15, 1
         op_2007 3002, 1, 0, 1, 35
-        op_3017 0, "V0107a10.SAD", 0, 1 &
+        play_stream 0, "V0107a10.SAD", 0, 1 &
         open_unit_message 1, 3002, 0, 2, 360, -1
         show_message @"…ああ　よろしく。"
-        op_3018 0, 0, 0
+        stop_stream 0, 0, 0
         close_message
         fade_out 1, 15
         op_3059 1, 1
@@ -936,7 +936,7 @@ function 52, 0x1023 {
             close_message
             stop_bgm 0, 0, 500
             op_201c 35080007, 1, "響木監督はまだか？アキに聞いてみよう！"
-            op_3075 0, 0, 500
+            resume_bgm 0, 0, 500
         }
     }
     else 1

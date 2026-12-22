@@ -139,8 +139,8 @@
 .public g2DAdventureLogic
 .public FUN_02055d2c
 .public FUN_02055bb0
-.public _ZN11AudioPlayer12FUN_0202ceb0EiPKc
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer10loadSeBankEiPKc
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN15CSceneDirection17playMapObjectClipEiPKci
 .public _ZN15CSceneDirection17setMapObjectLayerEii

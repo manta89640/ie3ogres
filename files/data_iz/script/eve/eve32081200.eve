@@ -462,7 +462,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -769,7 +769,7 @@ function 52, 0x2033, 44 {
     free_sprite 0
 }
 function 53, 0x2034 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -1058,7 +1058,7 @@ guard eq(G8, 0) {
             close_message
         }
     }
-    op_3011 0, "E304"
+    set_bgm 0, "E304"
     wait 20
     op_2007 3170, 1, 0, 1, 40
     op_305d 3170, 1, 90.0, 20, 1
@@ -1082,7 +1082,7 @@ guard eq(G8, 0) {
             call_2003 1092, 1, 4
         }
     }
-    op_3012 0, 0
+    play_bgm 0, 0
     timeline 0 {
         at_frame 0 {
             op_305f 30, 1, 50002, 1
@@ -1255,8 +1255,8 @@ guard eq(G8, 10) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_3011 0, "E207", 500
-    op_3012 0, 0
+    set_bgm 0, "E207", 500
+    play_bgm 0, 0
     op_3058 1, 1
     op_3058 31, 1
     op_3058 1092, 1, 310
@@ -1426,7 +1426,7 @@ guard eq(G8, 10) {
             op_305d 1118, 1, -180.0, 27, 1
         }
     }
-    op_3011 0, "E302"
+    set_bgm 0, "E302"
     wait 30
     timeline 0 {
         at_frame 0 {
@@ -1452,7 +1452,7 @@ guard eq(G8, 10) {
             op_305f 3122, 1, 50000, 1
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             open_unit_message 1, 3122, 0, 1, 501
@@ -1620,6 +1620,6 @@ guard eq(G8, 10) {
     fade_in 1
     op_201d 35080033, 1, "誰が待っている？宿舎でノートを見よう！"
     op_2025 26
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

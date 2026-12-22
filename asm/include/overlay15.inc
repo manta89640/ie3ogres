@@ -43,9 +43,9 @@
 .public _ZN14CScreenManager8setSceneE12EngineSelect9SceneType
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
-.public _ZN11AudioPlayer12FUN_0202b7b4Ev
+.public _ZN11AudioPlayer9isBgmIdleEv
 .public OS_Sleep
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public unk_0209A3E0
 .public gAudioPlayer
 .public _ZN7Overlay4LoadEm

@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -766,7 +766,7 @@ function 52, 0x2033, 45, 46 {
             op_202a 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -852,10 +852,10 @@ guard eq(G8, 10) {
             op_305d 3010, 0, 90.0, 15, 1
         }
         at_frame 190 {
-            op_3017 0, "V0101a01.SAD", 0, 1 &
+            play_stream 0, "V0101a01.SAD", 0, 1 &
             open_unit_message 1, 1722, 0, 2, 0, -1
             show_message @"ねえ　ロココ。\nほんとうに　こんなとこにいるの？\nそのサッカーがうまいおじさんって。"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -871,7 +871,7 @@ guard eq(G8, 10) {
             op_305d 1722, 0, 45.0, 10, 1
         }
         at_frame 65 {
-            op_3017 0, "V0101a02.SAD", 0, 1 &
+            play_stream 0, "V0101a02.SAD", 0, 1 &
             open_unit_message 1, 3010, 5, 2, 117, -1
             show_message @"うん　そのはずなんだけど…。\nこのみちを　ずーっといったさきに\nひとりですんでいるんだって。"
         }
@@ -887,10 +887,10 @@ guard eq(G8, 10) {
             op_305f 3010, 0, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0101a03.SAD", 0, 1 &
+            play_stream 0, "V0101a03.SAD", 0, 1 &
             open_unit_message 1, 3010, 0, 1, 117, -1
             show_message @"ボク　そのおじさんに\nサッカーをおしえてもらうんだ！\nさあ　いこうよ！"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -920,7 +920,7 @@ guard eq(G8, 10) {
         at_frame 30 {
             stop_bgm 0, 0, 500
             op_201c 35080003, 1, "サッカーのうまいおじさんは　このさきだ！"
-            op_3075 0, 0, 500
+            resume_bgm 0, 0, 500
         }
     }
     timeline 0 {

@@ -76,7 +76,7 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN11AudioPlayer14stopAllEffectsEm
 .public _ZN9CUtilGame17isTeamFeverActiveEi
-.public _ZN11AudioPlayer12FUN_0202c314Eill
+.public _ZN11AudioPlayer11playPrevBgmEill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public gGameData
 .public gTeamTacticsTable

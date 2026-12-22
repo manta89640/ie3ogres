@@ -20,7 +20,7 @@ function 3, 0x2002 {
     call_external 1, F2, 0x2000
 }
 function 4, 0x2003, 5 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -38,7 +38,7 @@ function 5, 0x2004, 6 {
     close_message
 }
 function 6, 0x2005, 7 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -132,7 +132,7 @@ function 12, 0x200B, 16 {
     wait 50
 }
 function 13, 0x200C, 17 {
-    op_3017 0, "J12.SAD"[8] &
+    play_stream 0, "J12.SAD"[8] &
     set_text_input_flags or(64, 32)
     set_text_speed -1
     open_message_window 4, 2, 0, 0, 0, 0
@@ -263,7 +263,7 @@ guard eq(G10, 6) {
         op_2012
         stop_bgm 0, 0, 500
         op_2005 G15
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         op_2006 G15, 5, G16, 0, 0
         call_2009
     }

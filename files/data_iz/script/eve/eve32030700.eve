@@ -435,7 +435,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -962,7 +962,7 @@ function 52, 0x1023 {
         fade_in 0
         stop_bgm 0, 0, 500
         op_201c 35080010, 1, "特訓だ！グラウンドで走りまくろう！！"
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
     }
     else 1 {
         open_unit_message 1, 1810, 2, 2

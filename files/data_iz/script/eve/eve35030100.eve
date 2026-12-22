@@ -372,7 +372,7 @@ function 32, 0x201F, 24, 25, 26 {
         op_402f 0
     }
     if eq(L25, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -606,7 +606,7 @@ function 44, 0x202B {
     call_external 1, F3, 0x2000
 }
 function 45, 0x202C, 40 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -624,7 +624,7 @@ function 46, 0x202D, 41 {
     close_message
 }
 function 47, 0x202E, 42 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1

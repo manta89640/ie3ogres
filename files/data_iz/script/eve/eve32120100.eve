@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -872,7 +872,7 @@ function 56, 0x2037, 46, 47 {
             op_202e 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -965,7 +965,7 @@ guard eq(G8, 0) {
             op_3062 3, -7.39990234375, 5.889892578125, 20.169921875, 1, 700.0
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             op_305f 1692, 1, 50002, 1
@@ -1520,7 +1520,7 @@ guard eq(G8, 0) {
         }
         at_frame 0 {
             op_201d 35080000, 1, "入団テストだ！がんばるぞー！"
-            op_3075 0, 0, 500
+            resume_bgm 0, 0, 500
         }
     }
     op_201b 120200

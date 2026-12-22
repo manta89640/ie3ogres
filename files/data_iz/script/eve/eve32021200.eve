@@ -435,7 +435,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -1417,6 +1417,6 @@ function 52, 0x1023 {
     op_201c 35080012, 1, "準備ができたら　冬花に話しかけよう"
     op_2024 4
     op_2025 4
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

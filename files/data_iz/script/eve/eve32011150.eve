@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -872,7 +872,7 @@ function 56, 0x2037, 46, 47 {
             op_202e 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -963,7 +963,7 @@ guard eq(G8, 15) {
     op_303c 21, "mo", 1656, op_4027()
     op_303e 21, -3.5, 4.14990234375, -4.5
     op_3098 21, 1.39990234375
-    op_3011 0, "M305"
+    set_bgm 0, "M305"
     op_201c 3369, 1
     op_3062 3, -0.080078125, -0.39990234375, -1.050048828125, 0, 0.0
     op_3063 2, -34.0, 45.0, 0.0, 0, 0.0
@@ -972,7 +972,7 @@ guard eq(G8, 15) {
             fade_in 1, 20
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 60 {
             op_305f 1882, 1, 50002, 1
@@ -980,10 +980,10 @@ guard eq(G8, 15) {
             op_305f 1882, 1, 50000, 1
         }
         at_frame 60 {
-            op_3017 0, "V0121a01.SAD", 0, 1 &
+            play_stream 0, "V0121a01.SAD", 0, 1 &
             open_unit_message 1, 1882, 0, 2, 0, -1
             show_message @"{見|み}ろ。\nおまえが{倒|たお}すべき{相手|あいて}だ。", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1041,10 +1041,10 @@ guard eq(G8, 15) {
             op_306a 1, 0.0, 0.800048828125, 60
         }
         at_frame 280 {
-            op_3017 0, "V0121a02.SAD", 0, 1 &
+            play_stream 0, "V0121a02.SAD", 0, 1 &
             open_unit_message 1, 1, 2, 2, 403, -1
             show_message @"「みんな！　サッカーやろうぜ！」"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             wait 30
             op_305d 1882, 1, 90.0, 16, 1
@@ -1058,10 +1058,10 @@ guard eq(G8, 15) {
             op_305f 1882, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0121a03.SAD", 0, 1 &
+            play_stream 0, "V0121a03.SAD", 0, 1 &
             open_unit_message 1, 1882, 0, 2, 0, -1
             show_message @"これは　{数十|すうじゅう}{年前|ねんまえ}の{悪魔|あくま}の{呪文|じゅもん}だ。\nすべてはこの{少年|しょうねん}\n「{円堂|えんどう}　{守|まもる}」から{始|はじ}まった。", "", "", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1129,10 +1129,10 @@ guard eq(G8, 15) {
             op_305d 1606, 1, 90.0, 14, 1
         }
         at_frame 0 {
-            op_3017 0, "V0121a04.SAD", 0, 1 &
+            play_stream 0, "V0121a04.SAD", 0, 1 &
             open_unit_message 1, 1882, 0, 2, 0, -1
             show_message @"{同志|どうし}しょくん！\n{今|いま}　{世界|せかい}にはサッカーという\n{恐|おそ}るべき{危険|きけん}{思想|しそう}が{広|ひろ}がりつつある！", "", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1143,10 +1143,10 @@ guard eq(G8, 15) {
             op_305f 1882, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0121a05.SAD", 0, 1 &
+            play_stream 0, "V0121a05.SAD", 0, 1 &
             open_unit_message 1, 1882, 0, 1, 0, -1
             show_message @"わが{国|くに}の{未来|みらい}をになう{子|こ}どもたちは\nサッカーに{魂|たましい}をうばわれ\n{弱体化|じゃくたいか}するばかりだ！", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1158,10 +1158,10 @@ guard eq(G8, 15) {
             op_3067 1882, 1, 0.169921875, 13, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V0121a06.SAD", 0, 1 &
+            play_stream 0, "V0121a06.SAD", 0, 1 &
             open_unit_message 1, 1882, 0, 1, 0, -1
             show_message @"こんな{軟弱|なんじゃく}なことばかりやっていては\n{子|こ}どもたちは{本当|ほんとう}の{戦|たたか}いというものを\n{知|し}らずに{育|そだ}ってしまう！", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1207,10 +1207,10 @@ guard eq(G8, 15) {
             op_305f 1885, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0121a07.SAD", 0, 1 &
+            play_stream 0, "V0121a07.SAD", 0, 1 &
             open_unit_message 1, 1885, 0, 2, 0, -1
             show_message @"ヒビキ{提督|ていとく}。\n{準備|じゅんび}　すべて{完了|かんりょう}です。", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1222,10 +1222,10 @@ guard eq(G8, 15) {
             op_305f 1882, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0121a08.SAD", 0, 1 &
+            play_stream 0, "V0121a08.SAD", 0, 1 &
             open_unit_message 1, 1882, 0, 1, 0, -1
             show_message @"よろしい。"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1284,10 +1284,10 @@ guard eq(G8, 15) {
             op_305d 1606, 1, 90.0, 14, 1
         }
         at_frame 0 {
-            op_3017 0, "V0121a09.SAD", 0, 1 &
+            play_stream 0, "V0121a09.SAD", 0, 1 &
             open_unit_message 1, 1882, 0, 2, 0, -1
             show_message @"ではオーガよ　{始|はじ}めるぞ。\n{数十|すうじゅう}{年前|ねんまえ}の{世界|せかい}に{戻|もど}り\nその{手|て}で{歴史|れきし}を{変|か}えるのだ！", "", "", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1297,10 +1297,10 @@ guard eq(G8, 15) {
             op_305f 1882, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0121a10.SAD", 0, 1 &
+            play_stream 0, "V0121a10.SAD", 0, 1 &
             open_unit_message 1, 1882, 0, 1, 0, -1
             show_message @"サッカーなき{世界|せかい}のために…\n「オペレーション・サンダーブレイク」\nの{発動|はつどう}だ！！", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }

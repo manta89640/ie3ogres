@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -881,7 +881,7 @@ function 56, 0x1023 {
     op_305c 12, 1, 270.0
     op_305c 15, 1, 270.0
     op_305c 1810, 1, 270.0
-    op_3011 0, "E305"
+    set_bgm 0, "E305"
     op_201c 2310, 1
     op_3062 3, -0.719970703125, 0.139892578125, 1.330078125, 0, 0.0
     op_3063 2, -34.0, 315.0, 0.0, 0, 0.0
@@ -890,7 +890,7 @@ function 56, 0x1023 {
             fade_in 1, 15
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             op_305d 2310, 1, 45.0, 8, 1
@@ -927,10 +927,10 @@ function 56, 0x1023 {
             op_305d 2450, 1, -90.0, 14, 1
         }
         at_frame 90 {
-            op_3017 0, "V0202a01.SAD", 0, 1 &
+            play_stream 0, "V0202a01.SAD", 0, 1 &
             open_unit_message 1, 2310, 0, 2, 233, -1
             show_message @"おっかしいなあ。\n{雷門|らいもん}{中|ちゅう}は　このあたりだと{思|おも}ったのに。\n{迷|まよ}っちゃったみたいだ。", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -941,10 +941,10 @@ function 56, 0x1023 {
             op_3067 2450, 1, 0.169921875, 13, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V0202a02.SAD", 0, 1 &
+            play_stream 0, "V0202a02.SAD", 0, 1 &
             open_unit_message 1, 2450, 0, 1, 261, -1
             show_message @"もーっ　{今|いま}ごろダーリンと\nランデブーしとるはずやったのに～。\nどないしてくれるん！", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -986,10 +986,10 @@ function 56, 0x1023 {
             op_3067 1, 1, 0.169921875, 13, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V0202a03.SAD", 0, 1 &
+            play_stream 0, "V0202a03.SAD", 0, 1 &
             open_unit_message 1, 1, 2, 2, 0, -1
             show_message @"{塔子|とうこ}！？　それにリカじゃないか！", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1011,10 +1011,10 @@ function 56, 0x1023 {
             op_3067 2310, 1, 0.169921875, 13, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V0202a04.SAD", 0, 1 &
+            play_stream 0, "V0202a04.SAD", 0, 1 &
             open_unit_message 1, 2310, 2, 2, 233, -1
             show_message @"{円堂|えんどう}！？\n{円堂|えんどう}ーーーっ！", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1039,10 +1039,10 @@ function 56, 0x1023 {
             call_2009 2310, 1, 0, 1, 15, 3
         }
         at_frame 63 {
-            op_3017 0, "V0202a05.SAD", 0, 1 &
+            play_stream 0, "V0202a05.SAD", 0, 1 &
             open_unit_message 1, 2310, 2, 2, 233, -1
             show_message @"やっと{会|あ}えた！\nＦＦＩの{応援|おうえん}に{来|き}たよ　{円堂|えんどう}！", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1082,10 +1082,10 @@ function 56, 0x1023 {
             call_2009 2450, 1, 0, 1, 15, 3
         }
         at_frame 0 {
-            op_3017 0, "V0202a06.SAD", 0, 1 &
+            play_stream 0, "V0202a06.SAD", 0, 1 &
             open_unit_message 1, 2450, 2, 2, 261, -1
             show_message @"ダーリン　お{待|ま}たせえ。\nウチが{応援|おうえん}に{来|き}たったでえ～♪", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1105,10 +1105,10 @@ function 56, 0x1023 {
             op_305d 2450, 1, -45.0, 6, 1 &
         }
         at_frame 50 {
-            op_3017 0, "V0202a07.SAD", 0, 1 &
+            play_stream 0, "V0202a07.SAD", 0, 1 &
             open_unit_message 1, 2450, 0, 2, 261, -1
             show_message @"…って　あれ\nダーリンは　どこどこ？\nどこにおるん？"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1121,10 +1121,10 @@ function 56, 0x1023 {
             op_305d 2450, 1, -45.0, 6, 1 &
         }
         at_frame 0 {
-            op_3017 0, "V0202a08.SAD", 0, 1 &
+            play_stream 0, "V0202a08.SAD", 0, 1 &
             open_unit_message 1, 12, 0, 1, 0, -1
             show_message @"ああ　{一之瀬|いちのせ}くんならですね…。", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1151,10 +1151,10 @@ function 56, 0x1023 {
             op_3067 2450, 1, 0.14990234375, 12, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V0202a09.SAD", 0, 1 &
+            play_stream 0, "V0202a09.SAD", 0, 1 &
             open_unit_message 1, 2450, 0, 2, 261, -1
             show_message @"えぇぇ！　ダーリンがアメリカに？\nウチに{黙|だま}って{行|い}くやなんて\nどういうことやねん！", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1191,10 +1191,10 @@ function 56, 0x1023 {
             }
         }
         at_frame 100 {
-            op_3017 0, "V0202a10.SAD", 0, 1 &
+            play_stream 0, "V0202a10.SAD", 0, 1 &
             open_unit_message 1, 12, 0, 2, 0, -1
             show_message @"そ　そんな　ボクに{言|い}われても！\nぐ　{苦|くる}しい…　はなして…。", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             wait 60
             op_305d 1810, 1, 45.0, 8, 1
@@ -1386,6 +1386,6 @@ function 56, 0x1023 {
     op_2000 1, op_4027()
     fade_in 1
     op_201d 35080094, 1, "練習試合だ！塔子に声をかけよう！"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

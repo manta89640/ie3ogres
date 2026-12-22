@@ -3043,12 +3043,12 @@ _0211C9AC:
 	mov r0, r5
 	mov r2, r7
 	mov r3, r7
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	mov r0, r5
 	mov r1, r6
 	mov r2, r7
 	mov r3, r7
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	b _0211CA68
 _0211CA08:
 	ldr r6, _0211CAA0 ; 0x02099EF0
@@ -3074,7 +3074,7 @@ _0211CA08:
 	mov r1, r7
 	mov r2, r8
 	mov r3, r8
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 _0211CA68:
 	mov r0, r4
 	mov r1, #8

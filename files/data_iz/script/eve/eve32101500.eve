@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -796,7 +796,7 @@ function 53, 0x2034, 45, 46 {
             op_202b 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -866,8 +866,8 @@ function 54, 0x1023 {
     op_305c 1840, 1, 0.0
     op_305c 1836, 1, 0.0
     op_305c 1837, 1, 0.0
-    op_3011 0, "SR_106", 1000
-    op_3012 0, 0
+    set_bgm 0, "SR_106", 1000
+    play_bgm 0, 0
     op_201c 1, 1
     op_3062 3, -3.0, 0.239990234375, 19.5, 0, 0.0
     op_3063 2, -38.0, 45.0, 0.0, 0, 0.0
@@ -903,10 +903,10 @@ function 54, 0x1023 {
             op_2007 1, 1, 0, 1, 30
         }
     }
-    op_3017 0, "V1003a01.SAD", 0, 1 &
+    play_stream 0, "V1003a01.SAD", 0, 1 &
     open_unit_message 1, 1, 0, 2, 0, -1
     show_message @"じいちゃん…。"
-    op_3018 0, 0, 0
+    stop_stream 0, 0, 0
     close_message
     stop_bgm 0, 0, 1500
     fade_out 0, 25
@@ -1006,6 +1006,6 @@ function 54, 0x1023 {
     op_201c op_4045(0), 0
     fade_in 0
     op_201d 35080054, 1, "オレたちは世界一になる！！さあ！決戦だ！"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

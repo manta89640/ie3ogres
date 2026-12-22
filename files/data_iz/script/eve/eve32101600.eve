@@ -445,7 +445,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -807,8 +807,8 @@ guard eq(G8, 10) {
     op_3068 op_4045(4), 0, 0
     op_2031 2, op_4027()
     op_200f
-    op_3011 0, "M301"
-    op_3012 0, 0
+    set_bgm 0, "M301"
+    play_bgm 0, 0
     load_se_bank 1, "2D_423"
     op_2019 op_4045(0), 0
     op_3062 3, 0.0, 11.0, 27.5, 0, 0.0

@@ -441,7 +441,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -843,8 +843,8 @@ guard eq(G8, 10), eq(G9, 1) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_3011 0, "E309"
-    op_3012 0, 0
+    set_bgm 0, "E309"
+    play_bgm 0, 0
     op_200f
     op_3058 1, 1
     op_3058 30, 1
@@ -1318,7 +1318,7 @@ guard eq(G8, 10), eq(G9, 1) {
     fade_in 1
     stop_bgm 0, 0, 500
     op_201a 35080067, 1, "急げ！！ガルシルド邸から脱出だ！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2013
 }
 function 56, 0x1013

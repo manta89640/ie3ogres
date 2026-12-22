@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -743,7 +743,7 @@ function 51, 0x2032, 44 {
     free_sprite 0
 }
 function 52, 0x2033 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -899,7 +899,7 @@ function 54, 0x1023 {
             open_message_window 2, 2, 0, 0, 0, 0
             show_message @"アメリカエリアに\n{行|い}けるようになりました！", "" &
             op_2034
-            op_3075 0, 0, 500
+            resume_bgm 0, 0, 500
         }
     }
     op_305d 1, 1, 180.0, 22, 1
@@ -1028,6 +1028,6 @@ function 54, 0x1023 {
     op_201b op_4045(0), 0
     fade_in 1
     op_201c 35080013, 1, "アキはどこ？アメリカ街へ行ってみよう！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

@@ -40,9 +40,9 @@
 .public unk_0208F870
 .public _ZN11AudioPlayer7initDSEEP10CAllocator
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
-.public _ZN11AudioPlayer12FUN_0202b7b4Ev
+.public _ZN11AudioPlayer9isBgmIdleEv
 .public OS_Sleep
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public gAudioPlayer
 .public gAllocator
 .public gWirelessUtil

@@ -255,7 +255,7 @@ function 20, 0x2012 {
     if or(lt(op_4006(2), op_4006(1)), and(eq(op_4085(), 5), op_406c())) {
         stop_bgm 0, 0, 100 &
         stop_bgm 1, 0, 100
-        op_3017 0, "J04.SAD" &
+        play_stream 0, "J04.SAD" &
         fade_in 1 &
         op_200b 0, "gmdn_v00", 0, 32, 16, 300
     }
@@ -263,7 +263,7 @@ function 20, 0x2012 {
     if and(eq(op_4006(2), op_4006(1)), ne(op_4085(), 5)) {
         stop_bgm 0, 0, 100 &
         stop_bgm 1, 0, 100
-        op_3017 0, "J05.SAD" &
+        play_stream 0, "J05.SAD" &
         fade_in 1 &
         op_200b 0, "gmdn_v02", 0, 32, 16, 300
     }
@@ -271,14 +271,14 @@ function 20, 0x2012 {
     if or(lt(op_4006(1), op_4006(2)), and(eq(op_4085(), 5), not(op_406c()))) {
         stop_bgm 0, 0, 100 &
         stop_bgm 1, 0, 100
-        op_3017 0, "J05.SAD" &
+        play_stream 0, "J05.SAD" &
         fade_in 1 &
         op_200b 0, "gmdn_v01", 0, 32, 16, 300
     }
     else 1 {
         stop_bgm 0, 0, 100 &
         stop_bgm 1, 0, 100
-        op_3017 0, "J05.SAD" &
+        play_stream 0, "J05.SAD" &
         fade_in 1 &
         op_3070 "■■■試合結果が不正です■■■"
     }
@@ -304,7 +304,7 @@ function 21, 0x2013 {
     set &G12, 0
     set &G21, 0
     set &G26, 0
-    op_3018 0, 0, 500
+    stop_stream 0, 0, 500
     queue_game_mode 3
 }
 function 22, 0x2014 {
@@ -312,38 +312,38 @@ function 22, 0x2014 {
     override_match_settings op_40e2(op_4027()), 0, 0
 }
 function 23, 0x2015 {
-    op_308a 0
+    play_previous_bgm 0
     op_307b
     fade_in 1
 }
 function 24, 0x2016 {
-    op_3018 0, 0, 500
+    stop_stream 0, 0, 500
     op_2013
 }
 function 25, 0x2017 {
     if eq(op_406c(), 1) {
-        op_3011 0, "J15", 500
+        set_bgm 0, "J15", 500
         timeline 0 {
             at_frame 10 {
                 op_200a 1, "mbdn_u02", 0, 0, 80, 200, 0
                 set &G9, 1
             }
             at_frame 0 {
-                op_3012 0, 0
+                play_bgm 0, 0
                 wait 100
             }
         }
-        op_3017 0, "J17_LOOP.SAD"
+        play_stream 0, "J17_LOOP.SAD"
     }
     else 1 {
-        op_3011 0, "J16", 500
+        set_bgm 0, "J16", 500
         timeline 0 {
             at_frame 0 {
                 op_200a 1, "mbdn_u02", 0, 0, 80, 200, 2
                 set &G9, 3
             }
             at_frame 0 {
-                op_3012 0, 0
+                play_bgm 0, 0
                 wait 100
             }
         }
@@ -675,8 +675,8 @@ function 50, 0x1003 {
     call_2009 1, 0
     op_2010 "tt00"
     op_2011 "tt56"
-    op_3011 0, "E308"
-    op_3012 0, 0 &
+    set_bgm 0, "E308"
+    play_bgm 0, 0 &
     op_3006 1
     call_external 3, 143100, 0x1001
     op_3006 0
@@ -699,7 +699,7 @@ guard eq(F3, 0) {
     close_message
     fade_out 1
     call_2009 1, 0
-    op_3075 0, 0, 500 &
+    resume_bgm 0, 0, 500 &
     stop_bgm 0, 0, 500 &
     op_3006 2
     op_3010 "a3m35a", 1
@@ -707,7 +707,7 @@ guard eq(F3, 0) {
     op_4060 add(3170, 32768)
     op_40fd 0
     op_3006 0
-    op_3075 0, 0, 500 &
+    resume_bgm 0, 0, 500 &
     load_se_bank 1, "2D_000"
     open_unit_message 2, 1806, 0, 2
     show_message @"このフィディオのプレーは\nまさしく　わたしの{父|ちち}が\n{日本|にっぽん}{代表|だいひょう}だった{頃|ころ}のもの…。", "", "", "", ""
@@ -728,47 +728,47 @@ guard eq(F3, 0) {
     show_message @"…{自分|じぶん}でも　おろかだと{思|おも}う。\nだが　やはりあの{人|ひと}はオレに\nサッカーの{楽|たの}しさを{教|おし}えてくれた{人|ひと}。", "", "", "", "", "", ""
     open_unit_message 1, 30, 0, 2
     show_message @"やはり　オレにとって{総帥|そうすい}は\n{総帥|そうすい}なんだ…。", "", ""
-    op_3017 0, "V0802a01.SAD", 0, 1 &
+    play_stream 0, "V0802a01.SAD", 0, 1 &
     open_unit_message 1, 0, 0, 2 &
     open_unit_message 2, add(3170, 32768), 1, 2, 0, -1
     show_message @"ミスターＫ　{思|おも}い{出|だ}してください！\nサッカーへの{愛|あい}を！", "", "", ""
-    op_3017 0, "V0802a02.SAD", 0, 1 &
+    play_stream 0, "V0802a02.SAD", 0, 1 &
     open_unit_message 2, 0, 0, 2 &
     open_unit_message 1, 30, 0, 2, 0, -1
     show_message @"{影山|かげやま}…\nあなたはサッカーを…！", ""
-    op_3017 0, "V0802a03.SAD", 0, 1 &
+    play_stream 0, "V0802a03.SAD", 0, 1 &
     open_unit_message 1, 0, 0, 2 &
     open_unit_message 2, 1806, 7, 2, 0, -1
     show_message @"…もう　やめろ！\nどういうつもりだ！"
-    op_3017 0, "V0802a04.SAD", 0, 1 &
+    play_stream 0, "V0802a04.SAD", 0, 1 &
     open_unit_message 2, 1806, 7, 1, 0, -1
     show_message @"わたしは{言|い}ったはずだ…。\nどんなことをしても{勝|か}てと！\nわたしは…　{勝|か}ちたいのだ！", "", "", ""
-    op_3017 0, "V0802a05.SAD", 0, 1 &
+    play_stream 0, "V0802a05.SAD", 0, 1 &
     open_unit_message 2, 0, 0, 2 &
     open_unit_message 1, 261, 0, 2, 0, -1
     show_message @"…{泣|な}いているのか？\nあの{影山|かげやま}が。", "", ""
-    op_3017 0, "V0802a06.SAD", 0, 1 &
+    play_stream 0, "V0802a06.SAD", 0, 1 &
     open_unit_message 1, 0, 0, 2 &
     open_unit_message 2, 1806, 7, 2, 0, -1
     show_message @"フィディオ！\nわたしの{父|ちち}のプレーはもういい。\nおまえは　おまえのプレーをしろ。", ""
-    op_3017 0, "V0802a07.SAD", 0, 1 &
+    play_stream 0, "V0802a07.SAD", 0, 1 &
     open_unit_message 2, add(3170, 32768), 1, 1, 0, -1
     show_message @"えっ！　ミスターＫ…。"
-    op_3017 0, "V0802a08.SAD", 0, 1 &
+    play_stream 0, "V0802a08.SAD", 0, 1 &
     open_unit_message 2, 1806, 0, 1, 0, -1
     show_message @"…わたしも　{久|ひさ}しぶりに「サッカー」を\nやってみたくなったのだ。\n{今|いま}から　{勝|か}つための{指示|しじ}を{出|だ}す。", "", "", "", "", ""
-    op_3017 0, "V0802a09.SAD", 0, 1 &
+    play_stream 0, "V0802a09.SAD", 0, 1 &
     open_unit_message 2, add(3170, 32768), 0, 1, 0, -1
     show_message @"はい！"
-    op_3017 0, "V0802a10.SAD", 0, 1 &
+    play_stream 0, "V0802a10.SAD", 0, 1 &
     open_unit_message 2, 0, 0, 2 &
     open_unit_message 1, 30, 2, 2, 0, -1
     show_message @"それが　{本当|ほんとう}のあなたなのですね。\n{影山|かげやま}{総帥|そうすい}。", "", "", ""
-    op_3017 0, "V0802a11.SAD", 0, 1 &
+    play_stream 0, "V0802a11.SAD", 0, 1 &
     open_unit_message 1, 0, 0, 2 &
     open_unit_message 2, 1806, 0, 2, 0, -1
     show_message @"ふふ…　それでも\nわたしは{勝|か}つぞ　{鬼道|きどう}…。\nただし　{今度|こんど}は{本当|ほんとう}のプレーでな。", "", "", "", ""
-    op_3018 0, 0, 0
+    stop_stream 0, 0, 0
     close_message
     op_40e7 0
     set &F3, 20

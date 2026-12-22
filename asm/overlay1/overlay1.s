@@ -970,7 +970,7 @@ _020BD8C0:
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7b4Ev
+	bl _ZN11AudioPlayer9isBgmIdleEv
 	cmp r0, #0
 	bne _020BD8F8
 	mov r4, #0x14
@@ -978,12 +978,12 @@ _020BD8E0:
 	mov r0, r4
 	bl OS_Sleep
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7b4Ev
+	bl _ZN11AudioPlayer9isBgmIdleEv
 	cmp r0, #0
 	beq _020BD8E0
 _020BD8F8:
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, pc}
 	mov r4, #0x14
@@ -991,7 +991,7 @@ _020BD90C:
 	mov r0, r4
 	bl OS_Sleep
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	beq _020BD90C
 	ldmfd sp!, {r4, r5, r6, pc}
@@ -3993,7 +3993,7 @@ _020C0248:
 	ldr r0, _020C0584 ; =gAudioPlayer
 	mov r1, #0
 	mov r2, #0x3e8
-	bl _ZN11AudioPlayer12FUN_0202c44cEil
+	bl _ZN11AudioPlayer7stopBgmEil
 	b _020C02D8
 _020C025C:
 	mov r0, r8
@@ -4016,7 +4016,7 @@ _020C025C:
 	ldr r0, _020C0584 ; =gAudioPlayer
 	mov r1, r6
 	mov r2, #0x3e8
-	bl _ZN11AudioPlayer12FUN_0202c44cEil
+	bl _ZN11AudioPlayer7stopBgmEil
 _020C02B0:
 	b _020C02D8
 _020C02B4:
@@ -4436,13 +4436,13 @@ _020C0804:
 	mov r1, r4
 	mov r2, r7
 	mov r3, r8
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	mov r0, r9
 	mov r1, r5
 	mov r2, r7
 	mov r3, r8
 _020C087C:
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	b _020C08CC
 _020C0884:
 	ldr r7, _020C0A88 ; =gAudioPlayer
@@ -4814,12 +4814,12 @@ FUN_ov1_020c0d18: ; 0x020C0D18
 	mov r1, r5
 	mov r2, r8
 	mov r3, r7
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	mov r0, r4
 	mov r1, r9
 	mov r2, r8
 	mov r3, r7
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	b _020C0DE4
 _020C0DAC:
 	ldr r5, _020C0E44 ; =gAudioPlayer
@@ -4835,7 +4835,7 @@ _020C0DAC:
 	mov r2, r4
 	mov r3, r7
 	mov r1, #1
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 _020C0DE4:
 	ldr r0, _020C0E50 ; =0x020A0640
 	ldrb r0, [r0, #0x1a]

@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -796,7 +796,7 @@ function 53, 0x2034, 45, 46 {
             op_202b 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -880,7 +880,7 @@ guard eq(G8, 0) {
     close_message
     stop_bgm 0, 0, 2000 &
     op_2007 1833, 1, 0, 1, 35
-    op_3011 0, "M206", 500
+    set_bgm 0, "M206", 500
     wait 30
     op_305d 1833, 1, -180.0, 25, 1
     wait 30
@@ -892,7 +892,7 @@ guard eq(G8, 0) {
             op_305d 1, 1, 45.0, 5, 1
         }
         at_frame 75 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 45 {
             open_unit_message 1, 1833, 1, 2, 518
@@ -1103,7 +1103,7 @@ guard eq(G8, 10) {
             close_message
         }
     }
-    op_3011 0, "M307", 500
+    set_bgm 0, "M307", 500
     wait 35
     op_305d 1812, 1, 180.0, 25, 1
     wait 20
@@ -1114,7 +1114,7 @@ guard eq(G8, 10) {
             op_305f 1812, 1, 50000, 1
         }
         at_frame 30 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             open_unit_message 1, 1812, 1, 2
@@ -1457,8 +1457,8 @@ guard eq(G8, 30) {
     op_3058 1, 1
     op_305a 1, 1, 13.699951171875, 0.239990234375, 7.300048828125
     op_305c 1, 1, 270.0
-    op_3011 0, "M206", 500
-    op_3012 0, 0
+    set_bgm 0, "M206", 500
+    play_bgm 0, 0
     load_se_bank 1, "2D_420"
     op_201c 1, 1
     op_40bc 1
@@ -1857,6 +1857,6 @@ guard eq(G8, 30) {
     op_2028 233
     fade_in 0
     op_201d 35080076, 1, "誰のところへ行こうか…"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

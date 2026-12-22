@@ -163,8 +163,8 @@
 .public _ZN8Graphics15BlackOutScreensEv
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
 .public OS_Sleep
-.public _ZN11AudioPlayer12FUN_0202b7b4Ev
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer9isBgmIdleEv
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public gGameData
 .public gTeamTacticsTable
 .public gAudioPlayer

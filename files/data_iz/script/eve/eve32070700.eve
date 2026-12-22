@@ -462,7 +462,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -769,7 +769,7 @@ function 52, 0x2033, 44 {
     free_sprite 0
 }
 function 53, 0x2034 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -1262,7 +1262,7 @@ function 55, 0x1023 {
             close_message
         }
     }
-    op_3011 0, "E207"
+    set_bgm 0, "E207"
     wait 30
     timeline 0 {
         at_frame 0 {
@@ -1289,7 +1289,7 @@ function 55, 0x1023 {
             op_305f 1, 1, 50000, 1
         }
         at_frame 35 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             open_unit_message 1, 15, 5, 1
@@ -1392,6 +1392,6 @@ function 55, 0x1023 {
     fade_in 0
     op_201d 35080050, 1, "練習再開！日本街のグラウンドへ戻ろう！"
     op_2025 22
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

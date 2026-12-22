@@ -445,7 +445,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -751,7 +751,7 @@ function 41, 0x2028, 33 {
     set &G56, and(G56, 65503)
 }
 function 42, 0x2029 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -1232,7 +1232,7 @@ guard ne(and(G54, 1), 1) {
     open_message_window 2, 2, 0, 0, 0, 0
     show_message @"{北海道|ほっかいどう}へ　{行|い}けるようになりました！", "", "" &
     op_202a
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_4054 1, 3, 3
     op_4054 64, 64, G6
     op_4054 65, 65, G6

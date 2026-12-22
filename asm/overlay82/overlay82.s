@@ -1698,7 +1698,7 @@ FUN_ov82_0211b69c: ; 0x0211B69C
 	mov r6, r0
 	mov r0, r5
 	mov r1, r4
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	ldr r2, _0211B6E4 ; =0x021201E8
 	mov r0, r5
 	mov r1, r4
@@ -2830,7 +2830,7 @@ _0211C698:
 	ldr r5, _0211C7EC ; =gAudioPlayer
 	mov r1, #1
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	mov r2, #0
 	mov r0, r5
 	mov r3, r2

@@ -435,7 +435,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -765,7 +765,7 @@ function 52, 0x2033, 45, 46 {
             op_202a 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -776,7 +776,7 @@ function 52, 0x2033, 45, 46 {
     }
 }
 function 53, 0x2034 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -1074,7 +1074,7 @@ guard eq(G8, 5) {
     op_4097
     fade_in 1
     op_201c 35080002, 1, "鬼道チームを偵察だ！！河川敷へ行こう！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_201a 11400
     op_2016
 }

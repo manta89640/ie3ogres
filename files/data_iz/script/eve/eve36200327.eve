@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -851,7 +851,7 @@ function 55, 0x2036, 45 {
 function 56, 0x2037, 46, 47, 8 {
     set_text_speed 4
     if L8 {
-        op_3017 0, "J12.SAD"[8] &
+        play_stream 0, "J12.SAD"[8] &
         set_text_speed -1
     }
     set_text_input_flags or(64, 32)
@@ -903,7 +903,7 @@ guard and(le(2, G11), ne(and(G57, 512), 512)) {
     close_message
     stop_bgm 0, 0, 500
     op_2037 56, 0, 1
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     set &G57, or(G57, 512)
     op_3059 2003, 27
     op_2016

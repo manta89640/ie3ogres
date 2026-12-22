@@ -445,7 +445,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -851,7 +851,7 @@ function 55, 0x2036 {
 function 56, 0x2037, 46, 47, 4 {
     set_text_speed 4
     if L4 {
-        op_3017 0, "J12.SAD"[8] &
+        play_stream 0, "J12.SAD"[8] &
         set_text_speed -1
     }
     set_text_input_flags or(64, 32)
@@ -946,7 +946,7 @@ guard eq(G8, 10), eq(G9, 1) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_3011 0, "E303", 500
+    set_bgm 0, "E303", 500
     op_3058 1, 1, 482
     op_3058 30, 1, 481
     op_3058 10, 1, 481
@@ -1015,7 +1015,7 @@ guard eq(G8, 10), eq(G9, 1) {
             op_305d 3410, 1, -90.0, 15, 1
         }
         at_frame 80 {
-            op_3012 0, 0 &
+            play_bgm 0, 0 &
         }
         at_frame 45 {
             open_unit_message 1, 3410, 0, 2, 471
@@ -1495,7 +1495,7 @@ guard eq(G8, 10), eq(G9, 1) {
         close_message
         op_2018 110600
     }
-    op_3012 0, 0 &
+    play_bgm 0, 0 &
     op_2013
 }
 function 61, 0x1013

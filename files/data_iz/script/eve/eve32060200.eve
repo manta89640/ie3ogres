@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -1090,8 +1090,8 @@ function 56, 0x1023 {
     op_3080 21, 0.139892578125
     op_307f 21, 1
     wait 60
-    op_3011 0, "P32"
-    op_3012 0, 0
+    set_bgm 0, "P32"
+    play_bgm 0, 0
     load_se_bank 1, "2D_414"
     op_201c 1, 1
     op_3062 3, 16.5, -1.5, 1.0, 0, 0.0
@@ -1653,7 +1653,7 @@ function 56, 0x1023 {
             op_305d 1, 1, 45.0, 5, 1
         }
     }
-    op_3012 0, 0
+    play_bgm 0, 0
     timeline 0 {
         at_frame 0 {
             op_3062 3, 25.0, -1.5, 5.0, 1, 50.0
@@ -1796,6 +1796,6 @@ function 56, 0x1023 {
     fade_in 0
     stop_bgm 0, 0, 500
     op_201d 35080033, 1, "練習が一段落したら　宿舎へ行こう！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

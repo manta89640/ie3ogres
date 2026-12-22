@@ -1,7 +1,7 @@
 function 1, 0x2000 {
     if eq(and(G61, 1), 1) {
         op_3070 "■MAPINIT_BGMENTRY" &
-        op_3011 0, "E302", 300, 1
+        set_bgm 0, "E302", 300, 1
         if lt(G61, 2) {
             return 0
         }
@@ -42,7 +42,7 @@ function 1, 0x2000 {
     }
     if eq(and(G61, 32), 32) {
         op_3070 "■MAPINIT_BGMPLAY" &
-        op_3012 0, 0, 0, 1
+        play_bgm 0, 0, 0, 1
         if lt(G61, 64) {
             return 0
         }

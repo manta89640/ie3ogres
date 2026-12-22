@@ -462,7 +462,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -769,7 +769,7 @@ function 52, 0x2033, 44 {
     free_sprite 0
 }
 function 53, 0x2034 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -1197,7 +1197,7 @@ guard eq(G8, 10) {
             close_message
         }
     }
-    op_3011 0, "E302", 2000
+    set_bgm 0, "E302", 2000
     timeline 0 {
         at_frame 0 {
             op_3066 10, 1, 0.0, 0.0, -0.75, 0.02099609375, 1
@@ -1209,7 +1209,7 @@ guard eq(G8, 10) {
             op_305d 5, 1, -90.0, 15, 1
         }
         at_frame 45 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 45 {
             open_unit_message 1, 10, 2, 2
@@ -1411,6 +1411,6 @@ guard eq(G8, 10) {
     op_2035
     stop_bgm 0, 0, 500
     op_201d 35080057, 1, "決戦！ウミヘビスタジアム！港へ向かおう！"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -916,7 +916,7 @@ guard eq(G8, 10) {
             close_message
         }
     }
-    op_3011 0, "E204"
+    set_bgm 0, "E204"
     op_2004 3002, 1, 0
     timeline 0 {
         at_frame 5 {
@@ -976,7 +976,7 @@ guard eq(G8, 10) {
             op_306f 10, 1, 3002, 1
         }
         at_frame 120 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 120 {
             open_unit_message 1, 3002, 0, 2
@@ -1342,7 +1342,7 @@ guard eq(G8, 20) {
             close_message
         }
     }
-    op_3011 0, "E304"
+    set_bgm 0, "E304"
     wait 60
     timeline 0 {
         at_frame 30 {
@@ -1370,7 +1370,7 @@ guard eq(G8, 20) {
             op_2004 2404, 1, 3
         }
     }
-    op_3012 0, 0
+    play_bgm 0, 0
     wait 30
     op_305d 3002, 1, -90.0, 25, 1
     wait 20
@@ -1513,7 +1513,7 @@ guard eq(G8, 20) {
             op_306f 2860, 1, 1803, 1
             op_306f 2854, 1, 1803, 1
             op_306f 2855, 1, 1803, 1
-            op_3011 0, "E201"
+            set_bgm 0, "E201"
             op_201b 1, 1
             op_3062 3, -0.5, 0.159912109375, 28.5, 0, 0.0
             op_3063 2, -36.0, -45.0, 0.0, 0, 0.0
@@ -1689,7 +1689,7 @@ guard eq(G8, 20) {
             op_305f 1804, 1, 50000, 1
         }
         at_frame 30 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             open_unit_message 1, 1804, 0, 1
@@ -1705,7 +1705,7 @@ guard eq(G8, 20) {
             op_305f 1804, 1, 50000, 1
         }
         at_frame 30 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             open_unit_message 1, 1804, 0, 2
@@ -2102,18 +2102,18 @@ guard eq(G8, 40) {
             op_3067 1804, 1, 0.25, 25, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V0403a01.SAD", 0, 1 &
+            play_stream 0, "V0403a01.SAD", 0, 1 &
             open_unit_message 1, 1804, 0, 2, 0, -1
             show_message @"はばたいてください　{飛鷹|とびたか}さん…。\n{世界|せかい}に！", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             wait 45
         }
     }
-    op_3017 0, "V0403a02.SAD", 0, 1 &
+    play_stream 0, "V0403a02.SAD", 0, 1 &
     open_unit_message 1, 3002, 0, 2, 0, -1
     show_message @"スズメ…。"
-    op_3018 0, 0, 0
+    stop_stream 0, 0, 0
     close_message
     wait 60
     op_305d 3002, 1, -90.0, 18, 1
@@ -2126,10 +2126,10 @@ guard eq(G8, 40) {
             op_305f 3002, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0403a03.SAD", 0, 1 &
+            play_stream 0, "V0403a03.SAD", 0, 1 &
             open_unit_message 1, 3002, 0, 2, 0, -1
             show_message @"…{行|い}きましょうキャプテン。", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             op_305f 1, 1, 50002, 1
             wait 60
@@ -2205,10 +2205,10 @@ guard eq(G8, 40) {
         }
     }
     op_3067 1803, 1, 0.179931640625, 18, 0.10009765625 &
-    op_3017 0, "V0403a06.SAD", 0, 1 &
+    play_stream 0, "V0403a06.SAD", 0, 1 &
     open_unit_message 1, 1803, 0, 2, 0, -1
     show_message @"チッ！"
-    op_3018 0, 0, 0
+    stop_stream 0, 0, 0
     close_message
     timeline 0 {
         at_frame 50 {
@@ -2238,13 +2238,13 @@ guard eq(G8, 40) {
             wait 75
             op_3066 3002, 1, 0.0, 0.0, -1.199951171875, 0.02099609375, 1
             wait 40
-            op_3017 0, "V0403a04.SAD", 0, 1 &
+            play_stream 0, "V0403a04.SAD", 0, 1 &
             open_unit_message 1, 3002, 0, 2, 0, -1
             show_message @"ありがとよ…　スズメ。"
-            op_3017 0, "V0403a05.SAD", 0, 1 &
+            play_stream 0, "V0403a05.SAD", 0, 1 &
             open_unit_message 1, 1804, 0, 1, 0, -1
             show_message @"{飛鷹|とびたか}さんは\n{永遠|えいえん}にオレのヒーローっす！", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -2364,8 +2364,8 @@ guard eq(G8, 40) {
     op_3059 3833, 1
     op_201a 41500
     wait 40
-    op_3011 0, "M301", 300
-    op_3012 0, 0
+    set_bgm 0, "M301", 300
+    play_bgm 0, 0
     op_2027 1
     op_2015
     op_307e 15, 1

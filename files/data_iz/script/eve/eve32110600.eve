@@ -445,7 +445,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -775,7 +775,7 @@ function 52, 0x2033 {
 function 53, 0x2034, 45, 46, 4 {
     set_text_speed 4
     if L4 {
-        op_3017 0, "J12.SAD"[8] &
+        play_stream 0, "J12.SAD"[8] &
         set_text_speed -1
     }
     set_text_input_flags or(64, 32)
@@ -827,7 +827,7 @@ guard not(and(G51, 32768)), eq(G10, 1), eq(G8, 0) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_3011 0, "E307", 1000
+    set_bgm 0, "E307", 1000
     op_200f
     op_3058 1, 1
     op_3058 13, 1
@@ -903,7 +903,7 @@ guard not(and(G51, 32768)), eq(G10, 1), eq(G8, 0) {
             op_305d 1880, 1, -180.0, 25, 1
         }
         at_frame 30 {
-            op_3012 0, 0 &
+            play_bgm 0, 0 &
         }
         at_frame 0 {
             open_unit_message 1, 1879, 0, 2, 557
@@ -1084,8 +1084,8 @@ guard not(and(G51, 32768)), eq(G10, 1), eq(G8, 0) {
 function 56, 0x1023
 guard and(G51, 32768), eq(G10, 1) {
     op_2010
-    op_3011 0, "E307", 500
-    op_3012 0, 0 &
+    set_bgm 0, "E307", 500
+    play_bgm 0, 0 &
     if eq(op_4015(), 1880) {
         open_unit_message 1, 1880, 12, 2, 557
         show_message @"ははっ！　まだわれらに\n{刃向|はむ}かうというのか。", "" &
@@ -1138,8 +1138,8 @@ guard eq(G8, 10), eq(G9, 1) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_3011 0, "E303", 1000
-    op_3012 0, 0 &
+    set_bgm 0, "E303", 1000
+    play_bgm 0, 0 &
     op_3058 1, 1, 482
     op_3058 13, 1
     op_3058 15, 1
@@ -1812,7 +1812,7 @@ guard eq(G8, 10), eq(G9, 1) {
     op_4097
     set &G55, or(G55, 1024)
     fade_in 1
-    op_3012 0, 0 &
+    play_bgm 0, 0 &
     op_2013
 }
 function 58, 0x1013

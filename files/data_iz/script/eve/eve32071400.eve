@@ -415,7 +415,7 @@ function 26, 0x2019, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -994,7 +994,7 @@ guard eq(G8, 10), eq(G9, 1) {
     fade_in 1
     stop_bgm 0, 0, 500
     op_2019 35080069, 1, "もう一度病室に戻って　冬花の話を聞こう"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2013
 }
 function 55, 0x1013

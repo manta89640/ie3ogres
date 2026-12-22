@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -849,7 +849,7 @@ function 55, 0x2036, 45 {
     free_sprite 0
 }
 function 56, 0x2037 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -932,8 +932,8 @@ function 58, 0x1023 {
     op_307f 21, 1
     op_303d 11
     load_se_bank 1, "2D_414"
-    op_3011 0, "E205", 500
-    op_3012 0, 0
+    set_bgm 0, "E205", 500
+    play_bgm 0, 0
     wait 15
     op_201c 1, 1
     op_3062 3, 13.5, -1.5, 16.699951171875, 0, 0.0
@@ -1796,7 +1796,7 @@ function 58, 0x1023 {
             set &F5, 0
         }
     }
-    op_3011 0, "E207", 500
+    set_bgm 0, "E207", 500
     set &F5, 1
     timeline 0 {
         at_frame 0 {
@@ -1831,7 +1831,7 @@ function 58, 0x1023 {
             op_3066 12, 1, 0.0, 0.0, 0.300048828125, 0.0625, 1
         }
         at_frame 120 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 65 {
             open_unit_message 1, 15, 5, 2
@@ -2290,7 +2290,7 @@ function 58, 0x1023 {
     op_201c op_4045(0), 0
     fade_in 1
     op_201d 35080069, 1, "冬花のお見舞いに　ライオコット病院へ！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2028 21
     op_2016
 }

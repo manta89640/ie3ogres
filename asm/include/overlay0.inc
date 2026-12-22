@@ -135,14 +135,14 @@
 .public _ZN13C3DSpriteCtrl7releaseEv
 .public _ZN12C3DPlaneCtrl7releaseEv
 .public _ZN11C3DGameChar10closeFilesEv
-.public _ZN11AudioPlayer12FUN_0202cf00Ei
+.public _ZN11AudioPlayer12unloadSeBankEi
 .public FUN_02052928
 .public _Z13LoadUtilLogicv
 .public gAudioPlayer
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
-.public _ZN11AudioPlayer12FUN_0202b7b4Ev
+.public _ZN11AudioPlayer9isBgmIdleEv
 .public OS_Sleep
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public FUN_020455ac
 .public _ZN11CPlayLoader9startLoadEiiiP14CScreenManager
 .public gRpgWorld
@@ -344,7 +344,7 @@
 .public FUN_ov131_02149ac0
 .public _ZN8Graphics10FadeInMainEl
 .public _ZN8Graphics9FadeInSubEl
-.public _ZN11AudioPlayer12FUN_0202c364Eill
+.public _ZN11AudioPlayer14playPendingBgmEill
 .public _ZN8Graphics20IsMainBrightAdjustedEv
 .public _ZN8Graphics12IsMainFadingEv
 .public _Z11SetNextMode8GameMode

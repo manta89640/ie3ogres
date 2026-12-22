@@ -286,7 +286,7 @@ FUN_02029b40: ; 0x02029B40
 	mov r1, #2
 	bl _ZN11AudioPlayer12FUN_0202b838Eiii
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7b4Ev
+	bl _ZN11AudioPlayer9isBgmIdleEv
 	cmp r0, #0
 	bne _02029B94
 	mov r4, #0x14
@@ -294,13 +294,13 @@ _02029B7C:
 	mov r0, r4
 	bl OS_Sleep
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7b4Ev
+	bl _ZN11AudioPlayer9isBgmIdleEv
 	cmp r0, #0
 	beq _02029B7C
 _02029B94:
 	ldr r5, _02029BC8 ; =gAudioPlayer
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, r4, r5, pc}
 	mov r4, #0x14
@@ -308,7 +308,7 @@ _02029BAC:
 	mov r0, r4
 	bl OS_Sleep
 	mov r0, r5
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	beq _02029BAC
 	ldmfd sp!, {r3, r4, r5, pc}

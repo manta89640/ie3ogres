@@ -258,7 +258,7 @@ FUN_ov29_0211a228: ; 0x0211A228
 	mov r4, #2
 	mov r0, r5
 	mov r1, r4
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	ldr r2, _0211A624 ; =0x021236D0
 	mov r0, r5
 	mov r1, r4
@@ -627,7 +627,7 @@ _0211A71C:
 	bl _ZN12C3DPlaneCtrl7releaseEv
 	ldr r0, _0211A80C ; =gAudioPlayer
 	mov r1, #2
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	mov r0, #6
 	bl _Z21SetupMainGraphicsModei
 	bl FUN_ov16_020f1e14

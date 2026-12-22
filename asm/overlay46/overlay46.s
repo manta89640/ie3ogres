@@ -26,7 +26,7 @@ FUN_ov46_02119f00: ; 0x02119F00
 	mov r4, #1
 	mov r0, r5
 	mov r1, r4
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	mov r0, r5
 	mov r1, r4
 	ldr r2, _02119F84 ; =0x02121528
@@ -6601,7 +6601,7 @@ _0211FB08:
 	cmp r0, #0
 	beq _0211FDD8
 	ldr r0, _0211FE00 ; =gAudioPlayer
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	beq _0211FDD8
 	mov r0, r4
@@ -6731,7 +6731,7 @@ _0211FCC8:
 	bl _ZN11AudioPlayer12FUN_0202d578Ei
 	mov r0, r6
 	mov r1, r5
-	bl _ZN11AudioPlayer12FUN_0202c560Ei
+	bl _ZN11AudioPlayer21isCurrentTrackPlayingEi
 	cmp r0, #0
 	bne _0211FD28
 	mov r0, r6
@@ -6826,7 +6826,7 @@ FUN_ov46_0211fe34: ; 0x0211FE34
 	ldr r0, _0211FEB4 ; =gAudioPlayer
 	mov r1, #1
 	strb r3, [r2, #0xc5e]
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	mov r1, #0x4000000
 	ldr r0, [r1]
 	ldr r2, [r4, #0x3b8]

@@ -435,7 +435,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -765,7 +765,7 @@ function 52, 0x2033, 45, 46 {
             op_202a 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -889,14 +889,14 @@ guard eq(G8, 10) {
             op_305f 3170, 1, 50000, 1
         }
         at_frame 180 {
-            op_3017 0, "V0102a01.SAD", 0, 1 &
+            play_stream 0, "V0102a01.SAD", 0, 1 &
             open_unit_message 1, 3165, 0, 2, 409, -1
             show_message @"フィディオ　おつかれ！\n{今日|きょう}のシュート　サイコーだったぜ。\n{明日|あした}もよろしくな！", "", ""
             op_3067 3170, 1, 0.199951171875, 20, 0.10009765625 &
-            op_3017 0, "V0102a02.SAD", 0, 1 &
+            play_stream 0, "V0102a02.SAD", 0, 1 &
             open_unit_message 1, 3170, 0, 1, 304, -1
             show_message @"ああ！　おつかれさま！\nそれじゃあ。"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1218,10 +1218,10 @@ guard eq(G8, 20) {
             op_305d 3170, 1, -90.0, 15, 1
         }
         at_frame 350 {
-            op_3017 0, "V0102a03.SAD", 0, 1 &
+            play_stream 0, "V0102a03.SAD", 0, 1 &
             open_unit_message 1, 1651, 0, 2, 0, -1
             show_message @"おっ　フィディオ！\nあいかわらず\nみごとなボールさばきだねえ。"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1314,10 +1314,10 @@ guard eq(G8, 20) {
             op_3062 3, 6.800048828125, 0.159912109375, -11.0, 1, 100.0
         }
         at_frame 200 {
-            op_3017 0, "V0102a04.SAD", 0, 1 &
+            play_stream 0, "V0102a04.SAD", 0, 1 &
             open_unit_message 1, 1671, 0, 2, 0, -1
             show_message @"フィディオー！ すてきよー！"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             set &F5, 0
         }
@@ -1333,10 +1333,10 @@ guard eq(G8, 20) {
             op_3067 3170, 1, 0.199951171875, 15, 0.10009765625
         }
         at_frame 35 {
-            op_3017 0, "V0102a05.SAD", 0, 1 &
+            play_stream 0, "V0102a05.SAD", 0, 1 &
             open_unit_message 1, 3170, 0, 2, 304, -1
             show_message @"ありがとう！\n{今度|こんど}の{試合|しあい}　{観|み}に{来|き}てくれよ。", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1361,10 +1361,10 @@ guard eq(G8, 20) {
         at_frame 50 {
             op_305d 3170, 1, -90.0, 15, 1
             op_2004 3170, 1, 0
-            op_3017 0, "V0102a06.SAD", 0, 1 &
+            play_stream 0, "V0102a06.SAD", 0, 1 &
             open_unit_message 1, 3170, 1, 2, 304, -1
             show_message @"うん？"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             op_3058 1829, 1
             op_305a 1829, 1, -11.699951171875, 1.179931640625, -11.949951171875
@@ -1404,10 +1404,10 @@ guard eq(G8, 20) {
             op_3067 3170, 0, 0.199951171875, 20, 0.10009765625
         }
         at_frame 90 {
-            op_3017 0, "V0102a07.SAD", 0, 1 &
+            play_stream 0, "V0102a07.SAD", 0, 1 &
             open_unit_message 1, 3170, 5, 2, 304, -1
             show_message @"あの{子|こ}　じっと{河|かわ}を{見|み}つめて…。\nもしかして{飛|と}びこむつもりじゃ！？\n{大変|たいへん}だぞ！", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1419,7 +1419,7 @@ guard eq(G8, 20) {
         }
         at_frame 0 {
             op_201c 35080060, 1, "大変だ！！女の子を助けよう！"
-            op_3075 0, 0, 500
+            resume_bgm 0, 0, 500
         }
     }
     op_2016

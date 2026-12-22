@@ -45,7 +45,7 @@
 .public FUN_ov16_0210e15c
 .public FUN_ov16_0210eb78
 .public _ZN11AudioPlayer13playBgmByNameEiPcl
-.public _ZN11AudioPlayer12FUN_0202c44cEil
+.public _ZN11AudioPlayer7stopBgmEil
 .public gDeltaTime
 .public gAudioPlayer
 .public _ZN10C3DSprFile8isInVramEi

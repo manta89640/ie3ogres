@@ -89,12 +89,12 @@ FUN_0204545c: ; 0x0204545C
 	mov r0, r7
 	ldr r2, _02045548 ; =0x02090138
 	mov r3, r5
-	bl _ZN11AudioPlayer12FUN_0202bfb8EiPcl
+	bl _ZN11AudioPlayer13setPendingBgmEiPcl
 	mov r0, r7
 	mov r1, r4
 	ldr r2, _0204554C ; =0x0209013C
 	mov r3, r5
-	bl _ZN11AudioPlayer12FUN_0202bfb8EiPcl
+	bl _ZN11AudioPlayer13setPendingBgmEiPcl
 	add r0, r6, #0x5000
 	strb r5, [r0, #0xbd8]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}

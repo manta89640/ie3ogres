@@ -96,19 +96,19 @@
 .public _ZN18CSceneScriptThread21scriptShowYesNoChoiceEP12SScriptEventPl
 .public _ZN18CSceneScriptThread23scriptShowPictureChoiceEP12SScriptEventPl
 .public _ZN18CSceneScriptThread17scriptHoldMessageEP12SScriptEventPl
-.public FUN_ov16_021038b4
-.public FUN_ov16_0210396c
-.public FUN_ov16_02103a94
-.public FUN_ov16_02103bd4
-.public FUN_ov16_02103c6c
-.public FUN_ov16_02103d68
-.public FUN_ov16_02103e68
-.public FUN_ov16_02103f50
-.public FUN_ov16_0210402c
-.public FUN_ov16_021041a0
-.public FUN_ov16_02104278
-.public FUN_ov16_0210437c
-.public FUN_ov16_02104458
+.public _ZN18CSceneScriptThread16scriptLoadSeBankEP12SScriptEventPl
+.public _ZN18CSceneScriptThread12scriptPlaySeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread12scriptStopSeEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptUnloadSeBankEP12SScriptEventPl
+.public _ZN18CSceneScriptThread12scriptSetBgmEP12SScriptEventPl
+.public _ZN18CSceneScriptThread13scriptPlayBgmEP12SScriptEventPl
+.public _ZN18CSceneScriptThread15scriptResumeBgmEP12SScriptEventPl
+.public _ZN18CSceneScriptThread13scriptStopBgmEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptPlayMatchBgmEP12SScriptEventPl
+.public _ZN18CSceneScriptThread17scriptPlayPrevBgmEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptPlayStreamEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptStopStreamEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptWaitStreamEP12SScriptEventPl
 .public FUN_ov16_02104548
 .public FUN_ov16_02104654
 .public FUN_ov16_02104704
@@ -304,27 +304,27 @@
 .public _ZN15CSceneDirection15showYesNoChoiceEv
 .public _ZN15CSceneDirection17showPictureChoiceEii
 .public _ZN15CSceneDirection11holdMessageEv
-.public _ZN11AudioPlayer12FUN_0202ceb0EiPKc
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer10loadSeBankEiPKc
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public gAudioPlayer
 .public _ZN11AudioPlayer10playEffectEi
 .public _ZN18CSceneScriptThread21findPreviousEventByIDEP12SScriptEventt
 .public _ZN11AudioPlayer10stopEffectEim
-.public _ZN11AudioPlayer12FUN_0202cf00Ei
-.public _ZN11AudioPlayer12FUN_0202bfb8EiPcl
+.public _ZN11AudioPlayer12unloadSeBankEi
+.public _ZN11AudioPlayer13setPendingBgmEiPcl
 .public _ZN11AudioPlayer5sleepEm
-.public _ZN11AudioPlayer12FUN_0202d060Ei
-.public _ZN11AudioPlayer12FUN_0202c364Eill
-.public _ZN11AudioPlayer12FUN_0202c4acEil
-.public _ZN11AudioPlayer12FUN_0202c44cEil
-.public _ZN11AudioPlayer12FUN_0202c5a4Ei
+.public _ZN11AudioPlayer12isBgmPlayingEi
+.public _ZN11AudioPlayer14playPendingBgmEill
+.public _ZN11AudioPlayer14resumeSavedBgmEil
+.public _ZN11AudioPlayer7stopBgmEil
+.public _ZN11AudioPlayer16isPrevBgmCurrentEi
 .public _ZN11AudioPlayer16requestBgmByNameEiPcl
-.public _ZN11AudioPlayer12FUN_0202b7b4Ev
-.public _ZN11AudioPlayer12FUN_0202c314Eill
+.public _ZN11AudioPlayer9isBgmIdleEv
+.public _ZN11AudioPlayer11playPrevBgmEill
 .public _ZN11AudioPlayer10openStreamEiPKca
 .public _ZN11AudioPlayer10playStreamEiPKc
 .public _ZN11AudioPlayer10stopStreamEil
-.public _ZN11AudioPlayer12FUN_0202d6c4Ei
+.public _ZN11AudioPlayer15isStreamPlayingEi
 .public FUN_02035c98
 .public FUN_020362b0
 .public FUN_02035db0
@@ -1050,21 +1050,21 @@ ov16_02118A3C:
 	.word 0
 	.word _ZN18CSceneScriptThread15scriptPlayMovieEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02103c6c
+	.word _ZN18CSceneScriptThread12scriptSetBgmEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02103d68
+	.word _ZN18CSceneScriptThread13scriptPlayBgmEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02103f50
+	.word _ZN18CSceneScriptThread13scriptStopBgmEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021038b4
+	.word _ZN18CSceneScriptThread16scriptLoadSeBankEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210396c
+	.word _ZN18CSceneScriptThread12scriptPlaySeEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02103a94
+	.word _ZN18CSceneScriptThread12scriptStopSeEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02104278
+	.word _ZN18CSceneScriptThread16scriptPlayStreamEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210437c
+	.word _ZN18CSceneScriptThread16scriptStopStreamEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread29scriptOpenMessageWithSpeakersEP12SScriptEventPl
 	.word 0
@@ -1186,7 +1186,7 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov16_0210866c
 	.word 0
-	.word FUN_ov16_02104458
+	.word _ZN18CSceneScriptThread16scriptWaitStreamEP12SScriptEventPl
 	.word 0
 	.word FUN_ov16_02107e98
 	.word 0
@@ -1250,7 +1250,7 @@ ov16_02118A3C:
 	.word 0
 	.word _ZN18CSceneScriptThread17scriptSetStageDirEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02103e68
+	.word _ZN18CSceneScriptThread15scriptResumeBgmEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread27scriptResetFieldUnitsToIdleEP12SScriptEventPl
 	.word 0
@@ -1290,9 +1290,9 @@ ov16_02118A3C:
 	.word 0
 	.word _ZN18CSceneScriptThread22scriptMoveSpriteToUnitEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210402c
+	.word _ZN18CSceneScriptThread18scriptPlayMatchBgmEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021041a0
+	.word _ZN18CSceneScriptThread17scriptPlayPrevBgmEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptSetMapObjectLayerEP12SScriptEventPl
 	.word 0
@@ -1324,7 +1324,7 @@ ov16_02118A3C:
 	.word 0
 	.word FUN_ov131_02143fb8
 	.word 0
-	.word FUN_ov16_02103bd4
+	.word _ZN18CSceneScriptThread18scriptUnloadSeBankEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread20scriptWaitBrightnessEP12SScriptEventPl
 	.word 0
@@ -2078,12 +2078,12 @@ emptySpeakerFallback:
 messageIntegerFormat:
 	.asciz "%d"
 	.balign 4, 0
-	.global ov16_02119C94
-ov16_02119C94:
+	.global gMatchBgmPattern
+gMatchBgmPattern:
 	.asciz "P%02d"
 	.balign 4, 0
-	.global ov16_02119C9C
-ov16_02119C9C:
+	.global gMatchStreamPattern
+gMatchStreamPattern:
 	.asciz "SR_%03d"
 	.balign 4, 0
 	.global ScriptMapObjectModelPrefix

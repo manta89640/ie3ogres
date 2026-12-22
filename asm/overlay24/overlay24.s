@@ -2017,7 +2017,7 @@ _0211BC58:
 	mov r1, r11
 	mov r2, r11
 	str r3, [r5, #0xdc]
-	bl _ZN11AudioPlayer12FUN_0202c44cEil
+	bl _ZN11AudioPlayer7stopBgmEil
 	mov r0, #0x16
 	add sp, sp, #8
 	str r11, [r5, #0xe0]
@@ -2056,7 +2056,7 @@ _0211BCE8:
 	mov r1, r4
 	mov r2, r4
 	str r3, [r5, #0xdc]
-	bl _ZN11AudioPlayer12FUN_0202c44cEil
+	bl _ZN11AudioPlayer7stopBgmEil
 	mov r0, #0xf
 	add sp, sp, #8
 	strb r0, [r5, #0x74]

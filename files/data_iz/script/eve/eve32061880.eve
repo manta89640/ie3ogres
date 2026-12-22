@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -926,7 +926,7 @@ guard eq(G8, 110) {
             fade_in 0, 20
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 30 {
             play_se 1, 124 &
@@ -1179,7 +1179,7 @@ guard eq(G8, 120) {
     op_305c 1604, 1, 135.0
     op_305c 1606, 1, 45.0
     op_305c 1608, 1, 135.0
-    op_3011 0, "M305"
+    set_bgm 0, "M305"
     fade_out 1
     op_202d 1, "edn_bg00", 0
     fade_in 1, 15
@@ -1204,7 +1204,7 @@ guard eq(G8, 120) {
             op_3063 2, -27.0, 0.0, 0.0, 1, 250.0
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 300 {
             op_305f 1882, 1, 50002, 1

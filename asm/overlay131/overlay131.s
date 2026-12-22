@@ -12089,7 +12089,7 @@ _021453A4:
 	ldr r0, _02145538 ; =gAudioPlayer
 	ldr r2, _0214553C ; =0x0214CA3C
 	mov r1, #1
-	bl _ZN11AudioPlayer12FUN_0202ceb0EiPKc
+	bl _ZN11AudioPlayer10loadSeBankEiPKc
 _021453C0:
 	ldrsb r0, [r5, #0xb]
 	add r0, r0, #1
@@ -12098,7 +12098,7 @@ _021453C0:
 _021453D0:
 	ldr r7, _02145538 ; =gAudioPlayer
 	mov r0, r7
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	beq _02145514
 	ldr r1, _02145540 ; =0x000040A2

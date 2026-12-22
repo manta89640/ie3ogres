@@ -445,7 +445,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -851,7 +851,7 @@ function 55, 0x2036 {
 function 56, 0x2037, 46, 47, 4 {
     set_text_speed 4
     if L4 {
-        op_3017 0, "J12.SAD"[8] &
+        play_stream 0, "J12.SAD"[8] &
         set_text_speed -1
     }
     set_text_input_flags or(64, 32)
@@ -890,8 +890,8 @@ guard lt(op_4040(3), 11) {
 function 58, 0x1023
 guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
     op_2010
-    op_3011 0, "E210", 500
-    op_3012 0, 0
+    set_bgm 0, "E210", 500
+    play_bgm 0, 0
     open_unit_message 1, 3007, 0, 2, 521
     show_message @"さあ　{戦|たたか}いの{準備|じゅんび}はできたか？", "", "" &
     show_yes_no_choice
@@ -915,8 +915,8 @@ guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
 function 59, 0x1023
 guard and(G57, 1), eq(G10, 1) {
     op_2010
-    op_3011 0, "E210", 500
-    op_3012 0, 0
+    set_bgm 0, "E210", 500
+    play_bgm 0, 0
     open_unit_message 1, 3007, 0, 2, 521
     show_message @"フッ　もう{一度|いちど}\nわれら　ネオジャパンに\n{挑戦|ちょうせん}するというのか？", "", "" &
     show_yes_no_choice
@@ -993,8 +993,8 @@ guard eq(G8, 10), eq(G9, 1) {
     op_305c 2131, 1, 90.0
     op_305c 1301, 1, 90.0
     op_305c 1811, 1, 270.0
-    op_3011 0, "E303"
-    op_3012 0, 0
+    set_bgm 0, "E303"
+    play_bgm 0, 0
     op_2019 1, 1
     op_3062 3, -3.5, 0.070068359375, 8.5, 0, 0.0
     op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
@@ -1057,7 +1057,7 @@ guard eq(G8, 10), eq(G9, 1) {
             close_message
             wait 30
             stop_bgm 0, 0, 500
-            op_3017 0, "J12.SAD" &
+            play_stream 0, "J12.SAD" &
             set_text_speed -1
             set_text_input_flags or(64, 32)
             open_message_window 4, 2, 0, 0, 0, 0
@@ -1066,7 +1066,7 @@ guard eq(G8, 10), eq(G9, 1) {
             clear_text_input_flags 32
             close_message
             op_404b 89
-            op_3075 0, 0, 500
+            resume_bgm 0, 0, 500
             wait 30
         }
     }
@@ -1897,8 +1897,8 @@ guard eq(G8, 10), ne(G9, 1) {
     op_3058 3007, 1, 521
     op_305a 3007, 1, 0.0, 0.070068359375, 3.5
     op_305c 3007, 1, 90.0
-    op_3011 0, "E210"
-    op_3012 0, 0
+    set_bgm 0, "E210"
+    play_bgm 0, 0
     op_2036
     op_2019 op_4045(0), 0
     fade_in 1, 15

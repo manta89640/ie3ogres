@@ -17,7 +17,7 @@
 .public _ZdlPv
 .public FUN_ov16_020f1d64
 .public _Z21SetupMainGraphicsModei
-.public _ZN11AudioPlayer12FUN_0202cf00Ei
+.public _ZN11AudioPlayer12unloadSeBankEi
 .public _ZN11AudioPlayer12FUN_0202cdd4EiPKc
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0

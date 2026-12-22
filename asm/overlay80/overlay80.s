@@ -1746,12 +1746,12 @@ _0211B6A4:
 	mov r1, r4
 	mov r2, r6
 	mov r3, r4
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	mov r0, r7
 	mov r1, r8
 	mov r2, r6
 	mov r3, r4
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	b _0211B738
 _0211B704:
 	ldr r7, _0211B770 ; =gAudioPlayer
@@ -1766,7 +1766,7 @@ _0211B704:
 	mov r2, r6
 	mov r3, r4
 	mov r1, #1
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 _0211B738:
 	ldr r4, [r5, #4]
 	mov r1, #0
@@ -6657,12 +6657,12 @@ _0211FB58:
 	mov r1, r4
 	mov r2, r7
 	mov r3, r4
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	mov r0, r8
 	mov r1, r5
 	mov r2, r7
 	mov r3, r4
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 	b _0211FBEC
 _0211FBB8:
 	ldr r7, _0211FC2C ; =gAudioPlayer
@@ -6677,7 +6677,7 @@ _0211FBB8:
 	mov r2, r5
 	mov r3, r4
 	mov r1, #1
-	bl _ZN11AudioPlayer12FUN_0202c314Eill
+	bl _ZN11AudioPlayer11playPrevBgmEill
 _0211FBEC:
 	ldr r4, [r6, #4]
 	mov r1, #0

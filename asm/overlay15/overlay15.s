@@ -1592,7 +1592,7 @@ FUN_ov15_020e0764: ; 0x020E0764
 	mov r3, r4
 	bl _ZN11AudioPlayer12FUN_0202b838Eiii
 	mov r0, r6
-	bl _ZN11AudioPlayer12FUN_0202b7b4Ev
+	bl _ZN11AudioPlayer9isBgmIdleEv
 	cmp r0, #0
 	bne _020E0848
 	mov r4, #0x14
@@ -1600,13 +1600,13 @@ _020E0830:
 	mov r0, r4
 	bl OS_Sleep
 	mov r0, r6
-	bl _ZN11AudioPlayer12FUN_0202b7b4Ev
+	bl _ZN11AudioPlayer9isBgmIdleEv
 	cmp r0, #0
 	beq _020E0830
 _020E0848:
 	ldr r6, _020E08A4 ; =gAudioPlayer
 	mov r0, r6
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	bne _020E0878
 	mov r4, #0x14
@@ -1614,7 +1614,7 @@ _020E0860:
 	mov r0, r4
 	bl OS_Sleep
 	mov r0, r6
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	beq _020E0860
 _020E0878:

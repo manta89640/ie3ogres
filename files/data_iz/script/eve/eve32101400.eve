@@ -462,7 +462,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -792,7 +792,7 @@ function 53, 0x2034, 45, 46 {
             op_202b 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -866,7 +866,7 @@ function 54, 0x1023 {
     op_305c 15, 1, 135.0
     op_305c 1810, 1, 135.0
     op_305c 13, 1, 45.0
-    op_3011 0, "E302", 1500
+    set_bgm 0, "E302", 1500
     op_201c 1, 1
     op_3062 3, -12.300048828125, 0.139892578125, -7.199951171875, 0, 0.0
     op_3063 2, -36.0, 315.0, 0.0, 0, 0.0
@@ -886,7 +886,7 @@ function 54, 0x1023 {
             op_305f 1811, 1, 50000, 1
         }
         at_frame 35 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 160 {
             open_unit_message 1, 1811, 0, 2
@@ -1123,7 +1123,7 @@ function 54, 0x1023 {
             close_message
         }
     }
-    op_3011 0, "M301", 500
+    set_bgm 0, "M301", 500
     timeline 0 {
         at_frame 0 {
             op_3066 10, 1, -12.0, 0.139892578125, -11.300048828125, 0.02099609375
@@ -1214,7 +1214,7 @@ function 54, 0x1023 {
             op_305f 3001, 1, 50000, 1
         }
         at_frame 15 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             open_unit_message 1, 0, 0, 2

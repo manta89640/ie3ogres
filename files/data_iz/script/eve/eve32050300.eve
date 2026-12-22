@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -773,7 +773,7 @@ function 52, 0x2033, 44 {
     free_sprite 0
 }
 function 53, 0x2034 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -798,8 +798,8 @@ function 55, 0x1023 {
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
     op_2012
-    op_3011 0, "E305", 1000
-    op_3012 0, 0
+    set_bgm 0, "E305", 1000
+    play_bgm 0, 0
     op_3058 1, 1
     op_3058 3, 1
     op_3058 11, 1
@@ -835,10 +835,10 @@ function 55, 0x1023 {
             op_3067 3, 1, 0.25, 25, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V0501a01.SAD", 0, 1 &
+            play_stream 0, "V0501a01.SAD", 0, 1 &
             open_unit_message 1, 3, 4, 2, 0, -1
             show_message @"{見|み}つけた！\nオレのサイフ　{返|かえ}すッス！！", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             op_3067 1758, 1, 0.199951171875, 15, 0.10009765625 &
             op_305d 1758, 1, 180.0, 15, 1 &
@@ -878,10 +878,10 @@ function 55, 0x1023 {
             op_3067 11, 1, 0.199951171875, 20, 0.10009765625
         }
         at_frame 70 {
-            op_3017 0, "V0501a02.SAD", 0, 1 &
+            play_stream 0, "V0501a02.SAD", 0, 1 &
             open_unit_message 1, 1, 10, 2, 0, -1
             show_message @"あっ！　{待|ま}てーっ！", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -916,15 +916,15 @@ function 55, 0x1023 {
             op_3067 11, 1, 0.199951171875, 20, 0.10009765625
         }
         at_frame 140 {
-            op_3017 0, "V0501a03.SAD", 0, 1 &
+            play_stream 0, "V0501a03.SAD", 0, 1 &
             open_unit_message 1, 1758, 0, 2, 0, -1
             show_message @"おい！　そこのおまえ！\nどけーっ！！"
             op_305d 1, 1, 720.0, 25, 1 &
             op_3067 1, 1, 0.25, 25, 0.10009765625 &
-            op_3017 0, "V0501a04.SAD", 0, 1 &
+            play_stream 0, "V0501a04.SAD", 0, 1 &
             open_unit_message 1, 1, 10, 1, 0, -1
             show_message @"{危|あぶ}ない！", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1091,14 +1091,14 @@ function 55, 0x1023 {
             op_305d 11, 1, -45.0, 5, 1
         }
         at_frame 200 {
-            op_3017 0, "V0501a05.SAD", 0, 1 &
+            play_stream 0, "V0501a05.SAD", 0, 1 &
             open_unit_message 1, 1758, 0, 2, 0, -1
             show_message @"うわああーーーっ！"
             op_3066 11, 1, 0.800048828125, 0.0, -0.800048828125, 0.0625, 1 &
-            op_3017 0, "V0501a06.SAD", 0, 1 &
+            play_stream 0, "V0501a06.SAD", 0, 1 &
             open_unit_message 1, 1, 10, 2, 0, -1
             show_message @"な　なんだ！　{今|いま}のシュートは…。", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1187,7 +1187,7 @@ function 55, 0x1023 {
             op_306f 12, 1, 3170, 1
         }
         at_frame 120 {
-            op_3017 0, "V0501a07.SAD", 0, 1 &
+            play_stream 0, "V0501a07.SAD", 0, 1 &
             if eq(op_40d2(), 0) {
                 open_unit_message 1, 3170, 0, 2, 304, -1
                 show_message @"はい。\nこれ　キミのなんだろう？"
@@ -1198,7 +1198,7 @@ function 55, 0x1023 {
                 open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
                 show_message @"はい。\nこれ　キミのなんだろう？"
             }
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1219,10 +1219,10 @@ function 55, 0x1023 {
             op_305f 3, 1, 50000, 1
         }
         at_frame 60 {
-            op_3017 0, "V0501a08.SAD", 0, 1 &
+            play_stream 0, "V0501a08.SAD", 0, 1 &
             open_unit_message 1, 3, 2, 2, 0, -1
             show_message @"あ　ありがとうッス…。"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1235,7 +1235,7 @@ function 55, 0x1023 {
             op_305f 3170, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0501a09.SAD", 0, 1 &
+            play_stream 0, "V0501a09.SAD", 0, 1 &
             if eq(op_40d2(), 0) {
                 open_unit_message 1, 3170, 0, 2, 304, -1
                 show_message @"この{辺|あた}りは　ドロボウが{多|おお}いんだ。\n{気|き}をつけた{方|ほう}がいい。\nそれじゃあ。", "", "", "", ""
@@ -1246,7 +1246,7 @@ function 55, 0x1023 {
                 open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
                 show_message @"この{辺|あた}りは　ドロボウが{多|おお}いんだ。\n{気|き}をつけた{方|ほう}がいい。\nそれじゃあ。", "", "", "", ""
             }
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1331,10 +1331,10 @@ function 55, 0x1023 {
             }
         }
         at_frame 150 {
-            op_3017 0, "V0501a10.SAD", 0, 1 &
+            play_stream 0, "V0501a10.SAD", 0, 1 &
             open_unit_message 1, 2381, 0, 2, 0, -1
             show_message @"{誰|だれ}だったんでしょう。\n{今|いま}の{人|ひと}…。", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             wait 15
             op_2007 1, 1, 0, 1, 40
@@ -1560,19 +1560,19 @@ function 55, 0x1023 {
     op_3058 op_4045(3), 0
     op_305a op_4045(3), 0, -1.0, 1.159912109375, -22.0
     op_305c op_4045(3), 0, 270.0
-    op_309a 1
+    unload_se_bank 1
     op_4054 1, 211, 211
     op_201e 232
     op_201b 50350
     op_2002
     op_201c op_4045(0), 0
-    op_3011 0, "M307"
+    set_bgm 0, "M307"
     fade_in 1
     op_2034
     open_message_window 2, 2, 0, 0, 0, 0
     show_message @"ジャパンエリアに\n{行|い}けるようになりました！", "" &
     op_2035
     op_201d 35080033, 1, "日本街にある　宿舎へ行こう！"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -872,7 +872,7 @@ function 56, 0x2037, 46, 47 {
             op_202e 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -883,7 +883,7 @@ function 56, 0x2037, 46, 47 {
     }
 }
 function 57, 0x2038, 48 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -901,7 +901,7 @@ function 58, 0x2039, 49 {
     close_message
 }
 function 59, 0x203A, 50 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -1368,7 +1368,7 @@ guard eq(G8, 0) {
     }
     stop_bgm 0, 0, 2000
     op_2007 1811, 1, 0, 1, 35
-    op_3011 0, "E304"
+    set_bgm 0, "E304"
     wait 15
     op_305d 1811, 1, -90.0, 15, 1 &
     timeline 0 {
@@ -1396,7 +1396,7 @@ guard eq(G8, 0) {
         at_frame 0 {
             open_unit_message 1, 1811, 0, 2
             show_message @"{栗松|くりまつ}だ。", ""
-            op_3012 0, 0
+            play_bgm 0, 0
             op_3067 5, 1, 0.14990234375, 15, 0.10009765625 &
             open_unit_message 1, 5, 5, 1
             show_message @"えっ…！"
@@ -2036,6 +2036,6 @@ guard eq(G8, 10) {
     fade_in 0
     op_201d 35080034, 1, "練習だ！日本街グラウンドへ行こう！"
     op_2027 21
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

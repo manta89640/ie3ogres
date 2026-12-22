@@ -50,7 +50,7 @@ _02119F50:
 	mov r5, #2
 	mov r0, r8
 	mov r1, r5
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	ldr r2, _0211A378 ; =0x02122BB0
 	mov r0, r8
 	mov r1, r5
@@ -343,7 +343,7 @@ FUN_ov22_0211a3d0: ; 0x0211A3D0
 	bl FUN_ov16_0210e0d8
 	ldr r0, _0211A470 ; =gAudioPlayer
 	mov r1, #2
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	mov r0, r4
 	bl FUN_ov22_02120e44
 	mov r0, r4
@@ -8265,7 +8265,7 @@ _02121454:
 	ldr r0, _02121498 ; =gAudioPlayer
 	ldr r2, _021214A8 ; =0x000005DC
 	mov r1, r5
-	bl _ZN11AudioPlayer12FUN_0202c44cEil
+	bl _ZN11AudioPlayer7stopBgmEil
 	mov r0, r6
 	mov r1, r5
 	mov r2, r5

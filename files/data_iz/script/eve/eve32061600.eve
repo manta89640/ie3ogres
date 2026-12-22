@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -766,7 +766,7 @@ function 52, 0x2033, 45, 46 {
             op_202a 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -851,8 +851,8 @@ guard eq(G8, 10) {
     op_303d 11
     op_303d 12
     op_303d 2
-    op_3011 0, "P32"
-    op_3012 0, 0
+    set_bgm 0, "P32"
+    play_bgm 0, 0
     load_se_bank 1, "2D_414"
     op_201b 10, 1
     op_3062 3, 29.5, -1.5, 14.5, 0, 0.0
@@ -1104,7 +1104,7 @@ guard eq(G8, 10) {
             close_message
         }
     }
-    op_3011 0, "E204"
+    set_bgm 0, "E204"
     timeline 0 {
         at_frame 0 {
             op_305f 1118, 1, 50002, 1
@@ -1120,7 +1120,7 @@ guard eq(G8, 10) {
             op_305d 1118, 1, 720.0, 25, 1
         }
         at_frame 260 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 200 {
             op_3067 2381, 1, 0.219970703125, 18, 0.10009765625
@@ -1308,6 +1308,6 @@ guard eq(G8, 20) {
     }
     stop_bgm 0, 0, 500
     op_201c 35080047, 1, "影山と決戦！チームＫは目の前だ！！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -743,7 +743,7 @@ function 51, 0x2032, 44 {
     free_sprite 0
 }
 function 52, 0x2033 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -917,10 +917,10 @@ guard eq(G8, 10) {
             op_305d 261, 1, 90.0, 14, 1
         }
     }
-    op_3011 0, "E204"
+    set_bgm 0, "E204"
     timeline 0 {
         at_frame 50 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             op_305f 12, 1, 50001, 1
@@ -1108,7 +1108,7 @@ guard eq(G8, 20) {
     }
     stop_bgm 0, 0, 2200
     op_2007 2381, 1, 0, 1, 35
-    op_3011 0, "M206", 500
+    set_bgm 0, "M206", 500
     wait 15
     timeline 0 {
         at_frame 0 {
@@ -1122,7 +1122,7 @@ guard eq(G8, 20) {
             show_message @"{立向居|たちむかい}…\nオレだってそうさ！", ""
             close_message
             op_2005 2381, 1, 0, 1
-            op_3012 0, 0
+            play_bgm 0, 0
         }
     }
     op_3067 1, 1, 0.199951171875, 20, 0.10009765625 &
@@ -1402,6 +1402,6 @@ guard eq(G8, 20) {
     op_201c 35080013, 1, "決戦だ！イタリア街グラウンドへ向かえ！"
     op_2024 19
     op_2025 19
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

@@ -176,6 +176,17 @@ Use [the trigger table](events/loading-evtext.md) to choose a match function and
 [the opcode list](game-event-opcodes.md) to find its C++ handler. Test both winning and losing
 and try skipping the event. A stock checksum pass verifies the original bytes only.
 
+## Event music
+
+In `eve35046130.eve`, `set_bgm 0, "M217", 300, 1` selects the pending track on channel 0.
+The final argument 1 allows the script to proceed immediately to `play_bgm 0, 0, 0, 1`.
+The second argument to `play_bgm` is a delay in ticks. In `play_match_bgm`, nonzero IDs select
+`P%02d` on channel 0 and `SR_%03d` on channel 1. See `CSceneScriptThreadSound.cpp` for the
+previous-track check and playback states.
+
+Use `stop_se` only with a corresponding earlier `play_se`. The original handler checks the sound ID
+before accessing the previous event and assumes a matching event exists.
+
 ## Tools
 
 - `build.py unpack PKB PKH OUT --pack build/tools/ie3tools/pack [--prefix eve --ext .eve] [--text-pkb evet.pkb

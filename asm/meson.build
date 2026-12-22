@@ -42,7 +42,7 @@ ie3ogre_asm += files(
     'overlay16/scenescriptthread_1.s',
     'overlay16/scriptSpeakers.s',
     'overlay16/scriptMessageFormat.s',
-    'overlay16/scriptSoundAndActors.s',
+    'overlay16/scriptActors.s',
     'overlay16/scenescriptthread_2.s',
     'overlay16/scriptWorldCommands.s',
     'overlay16/scenescriptthread_data.s',

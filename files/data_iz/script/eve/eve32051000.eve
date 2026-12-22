@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -865,10 +865,10 @@ function 52, 0x1023 {
             op_305f 14, 1, 50000, 1
         }
         at_frame 40 {
-            op_3011 0, "E305"
+            set_bgm 0, "E305"
         }
         at_frame 100 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 55 {
             op_305d 1, 1, -90.0, 15, 1
@@ -1044,6 +1044,6 @@ function 52, 0x1023 {
     stop_bgm 0, 0, 500
     op_201c 35080000, 1, "究極の選択…！？誰を選ぶの？？"
     op_2024 14
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

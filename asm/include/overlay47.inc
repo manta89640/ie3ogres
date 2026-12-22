@@ -1,5 +1,5 @@
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
-.public _ZN11AudioPlayer12FUN_0202cf00Ei
+.public _ZN11AudioPlayer12unloadSeBankEi
 .public _ZN11AudioPlayer12FUN_0202cdd4EiPKc
 .public gAudioPlayer
 .public MIi_CpuClearFast
@@ -83,11 +83,11 @@
 .public FUN_ov16_0210e0a0
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public _ZN7Archive11TryFinalizeEP9SFileDatai
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public _ZN11AudioPlayer12FUN_0202c530El
 .public _ZN11AudioPlayer12FUN_0202dbd0Ei
 .public _ZN11AudioPlayer12FUN_0202d578Ei
-.public _ZN11AudioPlayer12FUN_0202c560Ei
+.public _ZN11AudioPlayer21isCurrentTrackPlayingEi
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN14CScreenManager9pushSceneE12EngineSelect9SceneType

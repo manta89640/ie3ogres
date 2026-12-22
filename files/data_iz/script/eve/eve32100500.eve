@@ -415,7 +415,7 @@ function 26, 0x2019, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -1190,7 +1190,7 @@ guard eq(G8, 10), eq(G9, 1) {
     op_2032
     op_2018 op_4045(0), 0
     fade_in 1
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2013
 }
 function 55, 0x1013

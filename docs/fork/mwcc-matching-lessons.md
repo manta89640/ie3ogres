@@ -592,3 +592,11 @@ Whatever the outcome, record the rule here and in `AGENTS.md`'s "mwcc facts" aft
 - For a split virtual destructor, a strong D1 in earlier assembly and `__declspec(weak)` on the inline
   destructor let MWLD retain the original D1 and select the compiler's D0. A weak assembly D1 left
   an extra 44 bytes in CPlayLoader. The default inline binding conflicted with a strong assembly D1.
+
+### Script sound commands
+
+In `scriptStopSe`, the cursor, packed sound ID and count live in r6, r7 and r8.
+Declare them in that order before the switch and assign the first two in case 0.
+Declaring both inside the case instead changed 11 instructions without changing the size.
+In `scriptSetBgm`, passing the channel just stored in the event to `setPendingBgm`
+avoids a second stack load of the original argument.

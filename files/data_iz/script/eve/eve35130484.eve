@@ -415,7 +415,7 @@ function 26, 0x2019, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -724,7 +724,7 @@ function 48, 0x202F, 40 {
 function 49, 0x2030, 41, 42, 4 {
     set_text_speed 4
     if L4 {
-        op_3017 0, "J12.SAD"[8] &
+        play_stream 0, "J12.SAD"[8] &
         set_text_speed -1
     }
     set_text_input_flags or(64, 32)
@@ -778,7 +778,7 @@ guard 1 {
         close_message
         stop_bgm 0, 0, 500
         op_2030 259, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         set &G60, or(G60, 1)
     }
     else 1
@@ -790,7 +790,7 @@ guard 1 {
         close_message
         stop_bgm 0, 0, 500
         op_2030 260, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         set &G60, or(G60, 2)
     }
     else 1
@@ -802,7 +802,7 @@ guard 1 {
         close_message
         stop_bgm 0, 0, 500
         op_2030 921, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         set &G60, or(G60, 4)
     }
     else 1
@@ -814,7 +814,7 @@ guard 1 {
         close_message
         stop_bgm 0, 0, 500
         op_2030 917, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         set &G60, or(G60, 8)
     }
     else 1
@@ -826,7 +826,7 @@ guard 1 {
         close_message
         stop_bgm 0, 0, 500
         op_2030 922, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         set &G60, or(G60, 16)
     }
     else 1
@@ -838,7 +838,7 @@ guard 1 {
         close_message
         stop_bgm 0, 0, 500
         op_2030 918, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         set &G60, or(G60, 32)
     }
     else 1
@@ -850,7 +850,7 @@ guard 1 {
         close_message
         stop_bgm 0, 0, 500
         op_2030 919, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         set &G60, or(G60, 64)
     }
     else 1
@@ -862,7 +862,7 @@ guard 1 {
         close_message
         stop_bgm 0, 0, 500
         op_2030 920, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         set &G60, or(G60, 128)
     }
     else 1
@@ -874,7 +874,7 @@ guard 1 {
         close_message
         stop_bgm 0, 0, 500
         op_2030 925, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         set &G60, or(G60, 256)
     }
     else 1
@@ -886,7 +886,7 @@ guard 1 {
         close_message
         stop_bgm 0, 0, 500
         op_2030 911, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         set &G60, or(G60, 512)
     }
     else 1
@@ -898,7 +898,7 @@ guard 1 {
         close_message
         stop_bgm 0, 0, 500
         op_2030 926, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         set &G60, or(G60, 1024)
     }
     else 1

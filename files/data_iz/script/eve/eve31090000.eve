@@ -522,7 +522,7 @@ function 38, 0x2025, 26, 27, 28 {
         op_402f 0
     }
     if eq(L27, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -1415,7 +1415,7 @@ guard streq(op_4027(), "mr27b03"), eq(G5, 90300) {
 }
 function 83, 0x1017
 guard streq(op_4027(), "mr32b07"), eq(G5, 90100) {
-    op_3017 0, "V9901A08.SAD", 0, 1 &
+    play_stream 0, "V9901A08.SAD", 0, 1 &
     op_2001 1, "y00a", 0
     wait 110
     fade_out 1, 5
@@ -1757,8 +1757,8 @@ guard and(G56, 16) {
 function 124, 0x1017
 guard and(and(le(91300, G5), lt(G5, 91700)), streq(op_4027(), "mr33i01")) {
     op_203a 65502, op_4027()
-    op_3011 0, "SR_106", 300
-    op_3012 0, 0
+    set_bgm 0, "SR_106", 300
+    play_bgm 0, 0
 }
 function 125, 0x1021
 guard streq(op_4027(), "globalmap") {
@@ -1879,8 +1879,8 @@ guard not(streq(op_4027(), "mr99i03")), le(21850, G5) {
             }
         }
         set &G13, op_401d()
-        op_3011 0, "M301", 300
-        op_3012 0, 0
+        set_bgm 0, "M301", 300
+        play_bgm 0, 0
         op_307e 15, op_401d()
         break 2
         case 2, 1

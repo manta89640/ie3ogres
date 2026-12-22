@@ -93,7 +93,7 @@
 .public _Z17AllocCanvasScreenii
 .public _Z12CreateCanvasP7SCanvasii
 .public _ZN9CUtilGame17isTeamFeverActiveEi
-.public _ZN11AudioPlayer12FUN_0202c314Eill
+.public _ZN11AudioPlayer11playPrevBgmEill
 .public _ZN9CUtilGame24isTeamFeverTimerPositiveEi
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public gPlayActiveCutinId

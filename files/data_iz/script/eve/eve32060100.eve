@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -766,7 +766,7 @@ function 52, 0x2033, 45, 46 {
             op_202a 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -792,8 +792,8 @@ guard eq(G8, 0) {
     op_3068 op_4045(4), 0, 0
     op_2000 2, op_4027()
     op_2012
-    op_3011 0, "E305"
-    op_3012 0, 0
+    set_bgm 0, "E305"
+    play_bgm 0, 0
     op_3058 1, 1
     op_3058 2, 1
     op_3058 3001, 1
@@ -1152,7 +1152,7 @@ guard eq(G8, 0) {
             close_message
         }
     }
-    op_3011 0, "E204", 500
+    set_bgm 0, "E204", 500
     timeline 0 {
         at_frame 0 {
             op_305f 1806, 1, 50002, 1
@@ -1167,7 +1167,7 @@ guard eq(G8, 0) {
     }
     op_305d 3005, 1, -90.0, 15, 1
     op_2004 3005, 1, 0
-    op_3012 0, 0
+    play_bgm 0, 0
     open_unit_message 1, 3005, 1, 2
     show_message @"…！"
     close_message
@@ -1703,6 +1703,6 @@ guard eq(G8, 0) {
     fade_in 0
     stop_bgm 0, 0, 500
     op_201c 35080041, 1, "さあ特訓だ！日本街のグラウンドに戻ろう！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

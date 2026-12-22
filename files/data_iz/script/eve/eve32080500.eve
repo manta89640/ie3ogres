@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -743,7 +743,7 @@ function 51, 0x2032, 44 {
     free_sprite 0
 }
 function 52, 0x2033 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -1007,8 +1007,8 @@ function 54, 0x1023 {
     op_303c 22, "mo", 1451, op_4027()
     op_303e 22, 4.0, 0.239990234375, -12.5
     op_3040 22, 0.0, 45.0, 0.0
-    op_3011 0, "E308", 500
-    op_3012 0, 0
+    set_bgm 0, "E308", 500
+    play_bgm 0, 0
     op_201b 1, 1
     op_3062 3, 0.800048828125, 0.239990234375, -11.5, 0, 0.0
     op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
@@ -1076,10 +1076,10 @@ function 54, 0x1023 {
             op_305f 1802, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0801a01.SAD", 0, 1 &
+            play_stream 0, "V0801a01.SAD", 0, 1 &
             open_unit_message 1, 1802, 0, 2, 0, -1
             show_message @"しょくん\n{今日|きょう}はよくぞ{集|あつ}まってくれた。", "", ""
-            op_3017 0, "V0801a02.SAD", 0, 1 &
+            play_stream 0, "V0801a02.SAD", 0, 1 &
             open_unit_message 1, 1802, 0, 1, 0, -1
             show_message @"もともと　このＦＦＩ{世界|せかい}{大会|たいかい}は\nわたしの{愛|あい}するサッカーを{通|つう}じて\n{世界|せかい}{平和|へいわ}をめざし{開|ひら}いたもの。", "", "", "", "", "", "", ""
         }
@@ -1091,13 +1091,13 @@ function 54, 0x1023 {
             op_305f 1802, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0801a03.SAD", 0, 1 &
+            play_stream 0, "V0801a03.SAD", 0, 1 &
             open_unit_message 1, 1802, 0, 1, 0, -1
             show_message @"このように　{世界|せかい}{中|じゅう}の{人々|ひとびと}が{心|こころ}を１つに\n{熱中|ねっちゅう}している{姿|すがた}を{見|み}られるサッカーは\n{本当|ほんとう}にすばらしいスポーツだ。", "", "", "", "", "", "", "", ""
-            op_3017 0, "V0801a04.SAD", 0, 1 &
+            play_stream 0, "V0801a04.SAD", 0, 1 &
             open_unit_message 1, 1802, 0, 1, 0, -1
             show_message @"{決勝|けっしょう}トーナメントでも　これまで{以上|いじょう}の\n{白熱|はくねつ}した{試合|しあい}を{期待|きたい}してほしい。", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1110,10 +1110,10 @@ function 54, 0x1023 {
             op_305f 1651, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0801a05.SAD", 0, 1 &
+            play_stream 0, "V0801a05.SAD", 0, 1 &
             open_unit_message 1, 0, 0, 2, 0, -1
             show_message @"わー！"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1128,10 +1128,10 @@ function 54, 0x1023 {
             op_305d 3190, 1, -90.0, 14, 1
         }
         at_frame 60 {
-            op_3017 0, "V0801a06.SAD", 0, 1 &
+            play_stream 0, "V0801a06.SAD", 0, 1 &
             open_unit_message 1, 1651, 0, 2, 0, -1
             show_message @"マック・ロニージョ！\nキャプテンである　あなたからも\n{何|なに}かひと{言|こと}　お{願|ねが}いします。", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1141,10 +1141,10 @@ function 54, 0x1023 {
             op_305f 1651, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0801a07.SAD", 0, 1 &
+            play_stream 0, "V0801a07.SAD", 0, 1 &
             open_unit_message 1, 1651, 0, 1, 0, -1
             show_message @"あなたはブラジル{史上|しじょう}{最高|さいこう}の{選手|せんしゅ}\n「キング・オブ・ファンタジスタ」\nと{呼|よ}ばれていますが　それについては？", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1156,14 +1156,14 @@ function 54, 0x1023 {
             op_305f 3190, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0801a08.SAD", 0, 1 &
+            play_stream 0, "V0801a08.SAD", 0, 1 &
             open_unit_message 1, 3190, 0, 2, 513, -1
             show_message @"{最高|さいこう}なのは　チームのみんなさ。\nオレたちチームは\n{家族|かぞく}みたいなもんなんだ。", "", ""
             op_305d 3190, 1, 90.0, 15, 1 &
-            op_3017 0, "V0801a09.SAD", 0, 1 &
+            play_stream 0, "V0801a09.SAD", 0, 1 &
             open_unit_message 1, 3190, 0, 1, 513, -1
             show_message @"そして　ここまで{来|こ}られたのは\n{応援|おうえん}してくれるサポーターの\nおかげでもある。", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1173,17 +1173,17 @@ function 54, 0x1023 {
             op_305f 3190, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0801a10.SAD", 0, 1 &
+            play_stream 0, "V0801a10.SAD", 0, 1 &
             open_unit_message 1, 3190, 0, 1, 513, -1
             show_message @"「ザ・キングダム」の\n{名|な}に{恥|は}じないプレーをして　{必|かなら}ず\nブラジルに{勝利|しょうり}をもたらしてみせる。", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             wait 30
             play_se 1, 1
-            op_3017 0, "V0801a11.SAD", 0, 1 &
+            play_stream 0, "V0801a11.SAD", 0, 1 &
             open_unit_message 1, 0, 0, 2, 0, -1
             show_message @"わー！"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1527,11 +1527,11 @@ function 54, 0x1023 {
     op_305c 1754, 1, 180.0
     op_30ff 1753, 1, 1
     op_201a 80600
-    op_3011 0, "SR_106"
+    set_bgm 0, "SR_106"
     op_2002
     op_201b op_4045(0), 0
     fade_in 1
     op_201c 35080054, 1, "周りがさわがしいぞ…どうかしたのかな？"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

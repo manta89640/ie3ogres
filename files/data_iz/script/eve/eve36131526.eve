@@ -445,7 +445,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -772,7 +772,7 @@ function 44, 0x202B {
     call_external 1, F4, 0x2000
 }
 function 45, 0x202C {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -1234,7 +1234,7 @@ guard ne(and(G54, 512), 512) {
     open_message_window 2, 2, 0, 0, 0, 0
     show_message @"{愛媛|えひめ}へ　{行|い}けるようになりました！", "", "" &
     op_202d
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_4054 1, 5, 5
     op_4054 106, 106, G6
     op_4054 107, 107, G6

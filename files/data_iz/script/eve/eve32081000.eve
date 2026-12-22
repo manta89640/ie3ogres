@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -743,7 +743,7 @@ function 51, 0x2032, 44 {
     free_sprite 0
 }
 function 52, 0x2033 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -768,7 +768,7 @@ guard eq(G8, 0) {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_3011 0, "M301", 1000
+    set_bgm 0, "M301", 1000
     load_se_bank 1, "2D_423"
     op_201b op_4045(0), 0
     op_40bc 1
@@ -785,7 +785,7 @@ guard eq(G8, 0) {
             play_se 1, 1
         }
         at_frame 180 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 300 {
             fade_out 0, 30
@@ -996,8 +996,8 @@ guard eq(G8, 0) {
             stop_bgm 0, 0, 1500 &
         }
         at_frame 260 {
-            op_3011 0, "SR_106", 500
-            op_3012 0, 0
+            set_bgm 0, "SR_106", 500
+            play_bgm 0, 0
         }
         at_frame 240 {
             open_unit_message 1, 1, 0, 2
@@ -1216,10 +1216,10 @@ guard eq(G8, 10) {
             stop_bgm 0, 0, 3000 &
         }
         at_frame 220 {
-            op_3011 0, "E303", 500
+            set_bgm 0, "E303", 500
         }
         at_frame 260 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 250 {
             open_unit_message 1, 1824, 0, 2
@@ -1441,13 +1441,13 @@ guard eq(G8, 20) {
     op_305c 1806, 1, 135.0
     op_201a 81100
     op_2000 65502, op_4027()
-    op_3011 0, "SR_106"
+    set_bgm 0, "SR_106"
     op_201d 443
     op_2002
     op_201b op_4045(0), 0
     fade_in 0
     op_201c 35080055, 1, "イタリア戦！準備をしたら春奈に伝えよう！"
     op_2024 25
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

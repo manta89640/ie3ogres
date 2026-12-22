@@ -462,7 +462,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -769,7 +769,7 @@ function 52, 0x2033, 44 {
     free_sprite 0
 }
 function 53, 0x2034, 45 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -787,7 +787,7 @@ function 54, 0x2035, 46 {
     close_message
 }
 function 55, 0x2036, 47 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -856,8 +856,8 @@ function 58, 0x1023 {
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
     op_2012
-    op_3011 0, "E207", 1000
-    op_3012 0, 0
+    set_bgm 0, "E207", 1000
+    play_bgm 0, 0
     op_3058 1, 1
     op_3058 30, 1
     op_3058 31, 1
@@ -1068,7 +1068,7 @@ function 58, 0x1023 {
             wait 60
         }
     }
-    op_3011 0, "E302", 1000
+    set_bgm 0, "E302", 1000
     op_2007 1, 1, 0, 1, 35
     op_305d 1, 1, 360.0, 22, 1 &
     op_3067 1, 1, 0.239990234375, 22, 0.10009765625 &
@@ -1082,7 +1082,7 @@ function 58, 0x1023 {
             op_3067 1, 1, 0.199951171875, 20, 0.10009765625
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             open_unit_message 1, 1, 2, 2
@@ -1400,6 +1400,6 @@ function 58, 0x1023 {
     op_201c op_4045(0), 0
     fade_in 1
     op_201d 35080033, 1, "フィディオたちといっしょに宿舎へ帰ろう！"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

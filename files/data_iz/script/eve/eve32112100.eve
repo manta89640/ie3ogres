@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -849,7 +849,7 @@ function 55, 0x2036, 45 {
     free_sprite 0
 }
 function 56, 0x2037 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -897,7 +897,7 @@ guard eq(G8, 0) {
     op_305c 14, 1, 270.0
     op_305c 12, 1, 270.0
     op_305c 1883, 1, 0.0
-    op_3011 0, "E305"
+    set_bgm 0, "E305"
     op_201c 1, 1
     op_3062 3, 0.860107421875, 0.669921875, 8.5, 0, 0.0
     op_3063 2, -31.0, 45.0, 0.0, 0, 0.0
@@ -906,7 +906,7 @@ guard eq(G8, 0) {
             fade_in 1, 20
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 40 {
             op_305d 1883, 1, -90.0, 16, 1
@@ -1068,7 +1068,7 @@ guard eq(G8, 0) {
         at_frame 0 {
             op_2025 1883, 1
             wait 30
-            op_3011 0, "M305"
+            set_bgm 0, "M305"
         }
     }
     timeline 0 {
@@ -1093,7 +1093,7 @@ guard eq(G8, 0) {
             move_sprite 0, 0, 3, 4, 1
         }
         at_frame 0 {
-            op_3012 0, 0, 500
+            play_bgm 0, 0, 500
         }
         at_frame 0 {
             open_portrait_message 1, 1883, 0, 2, 2 &
@@ -1336,7 +1336,7 @@ guard eq(G8, 0) {
             op_3067 1, 1, 0.159912109375, 13, 0.10009765625
         }
         at_frame 215 {
-            op_3017 0, "J12.SAD" &
+            play_stream 0, "J12.SAD" &
             set_text_speed -1
             set_text_input_flags or(64, 32)
             open_message_window 4, 2, 0, 0, 0, 0
@@ -1390,6 +1390,6 @@ guard eq(G8, 0) {
     op_201c op_4045(0), 0
     fade_in 1
     op_201d 35080000, 1, "カギをさがしに　カノンの家へ！"
-    op_3012 0, 0, 500
+    play_bgm 0, 0, 500
     op_2016
 }

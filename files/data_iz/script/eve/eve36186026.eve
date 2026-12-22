@@ -445,7 +445,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -851,7 +851,7 @@ function 55, 0x2036 {
 function 56, 0x2037, 46, 47, 4 {
     set_text_speed 4
     if L4 {
-        op_3017 0, "J12.SAD"[8] &
+        play_stream 0, "J12.SAD"[8] &
         set_text_speed -1
     }
     set_text_input_flags or(64, 32)
@@ -947,7 +947,7 @@ guard eq(G8, 10), eq(G9, 1) {
         close_message
         stop_bgm 0, 0, 500
         op_2037 51, 0, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         open_unit_message 1, 1860, 0, 2
         show_message @"このアイテムの{説明|せつめい}なんだけど…。\nまあ　{使|つか}ってのお{楽|たの}しみだね！", "", "", ""
         open_unit_message 1, 1860, 0, 2

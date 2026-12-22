@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -743,7 +743,7 @@ function 51, 0x2032, 44 {
     free_sprite 0
 }
 function 52, 0x2033, 45 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -761,7 +761,7 @@ function 53, 0x2034, 46 {
     close_message
 }
 function 54, 0x2035, 47 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -811,7 +811,7 @@ function 56, 0x2037, 48, 51, 52 {
     }
 }
 function 57, 0x2038 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -919,7 +919,7 @@ guard eq(G8, 10) {
     op_3062 3, 21.570068359375, 0.2099609375, -10.0400390625, 0, 0.0
     op_3063 2, -36.0, 330.0, 0.0, 0, 0.0
     fade_in 0, 15
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed 4
     open_message_window 2, 2, 0, 0, 0, 0
@@ -928,7 +928,7 @@ guard eq(G8, 10) {
     wait -1, 20467
     clear_text_input_flags 32
     close_message
-    op_3012 0, 0
+    play_bgm 0, 0
     wait 30
     timeline 0 {
         at_frame 0 {
@@ -938,10 +938,10 @@ guard eq(G8, 10) {
             op_305f 3606, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0105a01.SAD", 0, 1 &
+            play_stream 0, "V0105a01.SAD", 0, 1 &
             open_unit_message 1, 3606, 0, 2, 402, -1
             show_message @"チッ！\nこいつら　ナメやがって…！"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -961,11 +961,11 @@ guard eq(G8, 10) {
         at_frame 0 {
             op_3066 3002, 1, 27.25, 0.2099609375, -11.75, 0.02099609375
             op_305c 3002, 1, 180.0
-            op_3017 0, "V0105a02.SAD", 0, 1 &
+            play_stream 0, "V0105a02.SAD", 0, 1 &
             open_unit_message 1, 3002, 0, 2, 360, -1
             open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             show_message @"…。"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1010,10 +1010,10 @@ guard eq(G8, 10) {
             op_305d 3818, 1, -90.0, 11, 1 &
         }
         at_frame 110 {
-            op_3017 0, "V0105a03.SAD", 0, 1 &
+            play_stream 0, "V0105a03.SAD", 0, 1 &
             open_unit_message 1, 3818, 0, 2, 401, -1
             show_message @"うっ！\nな　なあ　これ{以上|いじょう}さわぐと\nマズいって…。", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
             op_305d 3606, 1, -90.0, 11, 1 &
             op_305d 3747, 1, -90.0, 11, 1
@@ -1040,10 +1040,10 @@ guard eq(G8, 10) {
             op_305f 3747, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0105a04.SAD", 0, 1 &
+            play_stream 0, "V0105a04.SAD", 0, 1 &
             open_unit_message 1, 3606, 0, 2, 402, -1
             show_message @"…チッ　{運|うん}がいいヤツらだ。", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1247,7 +1247,7 @@ guard eq(G8, 10) {
         at_frame 0 {
             stop_bgm 0, 0, 500
             op_2033 3001
-            op_3075 0, 0, 500 &
+            resume_bgm 0, 0, 500 &
         }
     }
     timeline 0 {
@@ -1408,6 +1408,6 @@ guard eq(G8, 10) {
     op_3063 2, -38.0, 337.0, 0.0, 0, 0.0
     fade_in 1
     op_201c 35080006, 1, "響木監督が呼んでる！グラウンドへ急ごう！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

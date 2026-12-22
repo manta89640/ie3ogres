@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -872,7 +872,7 @@ function 56, 0x2037, 46, 47 {
             op_202e 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -1134,8 +1134,8 @@ guard eq(G8, 0) {
             op_305c 1, 1, 270.0
             op_305c 1113, 1, 90.0
             op_305c 1112, 1, 180.0
-            op_3011 0, "M205"
-            op_3012 0, 0
+            set_bgm 0, "M205"
+            play_bgm 0, 0
             op_201c 1, 1
             op_40bc 1
             op_3062 3, 1.0, 6.0, -0.5, 0, 0.0
@@ -1351,6 +1351,6 @@ guard eq(G8, 10) {
     }
     stop_bgm 0, 0, 500
     op_201d 35080012, 1, "腹ペコだ……合宿所の食堂へ行こう！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

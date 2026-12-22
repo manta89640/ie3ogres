@@ -445,7 +445,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -851,8 +851,8 @@ function 55, 0x2036 {
 function 56, 0x1023
 guard not(and(G57, 1)), eq(G10, 1), eq(G8, 0) {
     op_2010
-    op_3011 0, "E307", 500
-    op_3012 0, 0
+    set_bgm 0, "E307", 500
+    play_bgm 0, 0
     open_unit_message 1, 1806, 0, 2
     show_message @"ククク…\nさあ　{試合|しあい}を{始|はじ}めよう。\nわたしの「チームＫ」とな！", "", "" &
     show_yes_no_choice
@@ -1155,7 +1155,7 @@ guard eq(G8, 5) {
     op_305d 3005, 1, -225.0, 26, 1
     wait 40
     op_305d 3005, 1, 45.0, 7, 1
-    op_3011 0, "E304"
+    set_bgm 0, "E304"
     wait 30
     timeline 0 {
         at_frame 20 {
@@ -1221,7 +1221,7 @@ guard eq(G8, 5) {
             play_se 1, 1
         }
     }
-    op_3012 0, 0
+    play_bgm 0, 0
     op_3066 30, 1, -0.60009765625, 0.0, 0.0, 0.0400390625, 1 &
     open_unit_message 1, 30, 0, 2, 509
     show_message @"…なっ！？　{何|なに}をする！", ""
@@ -1834,8 +1834,8 @@ guard eq(G8, 5) {
 function 58, 0x1023
 guard and(G57, 1), eq(G10, 1) {
     op_2010
-    op_3011 0, "E307", 500
-    op_3012 0, 0
+    set_bgm 0, "E307", 500
+    play_bgm 0, 0
     open_unit_message 1, 1806, 0, 2
     show_message @"ククク…\nさあ　{試合|しあい}を{始|はじ}めよう。\nわたしの「チームＫ」とな！", "", "" &
     show_yes_no_choice

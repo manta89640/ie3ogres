@@ -3,7 +3,7 @@ function 1, 0x2000 {
     op_4054 43, 43, G6
     op_4054 44, 44, G6
     stop_bgm 0, 0, 500
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
     open_message_window 2, 2, 0, 0, 0, 0
@@ -12,6 +12,6 @@ function 1, 0x2000 {
     wait -1, 20467
     clear_text_input_flags 32
     close_message
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_40a5 33, 1
 }

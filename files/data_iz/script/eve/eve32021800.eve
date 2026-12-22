@@ -462,7 +462,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -769,7 +769,7 @@ function 52, 0x2033, 44 {
     free_sprite 0
 }
 function 53, 0x2034 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -868,8 +868,8 @@ guard eq(G8, 10) {
     op_201d 35080021, 0, "一回戦！フロンティアスタジアムへ出発だ！"
     op_201e 191
     op_201b 21850
-    op_3011 0, "M301", 300
-    op_3012 0, 0
+    set_bgm 0, "M301", 300
+    play_bgm 0, 0
     op_4054 20, 20, G6
     op_2028 1
     op_2015

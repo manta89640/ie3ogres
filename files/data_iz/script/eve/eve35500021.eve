@@ -11,7 +11,7 @@ function 1, 0x2000 {
         open_message_window 2, 2, 0, 0, 0, 0
         show_message @"おや…？\nどこかの{対戦|たいせん}ルートに\n{変化|へんか}があったみたいだ！", "", ""
         close_message
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         op_40a5 51, 1
         set &G62, or(G62, 256)
     }

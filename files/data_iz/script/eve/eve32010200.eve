@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -745,7 +745,7 @@ function 51, 0x2032, 44 {
 function 52, 0x2033, 45, 46, 8 {
     set_text_speed 4
     if L8 {
-        op_3017 0, "J12.SAD"[8] &
+        play_stream 0, "J12.SAD"[8] &
         set_text_speed -1
     }
     set_text_input_flags or(64, 32)
@@ -888,7 +888,7 @@ function 54, 0x1023 {
         at_frame 50 {
             stop_bgm 0, 0, 500
             op_2033 602, 0, 1
-            op_3075 0, 0, 500
+            resume_bgm 0, 0, 500
             wait 30
             set_text_speed 4
             open_message_window 2, 2, 0, 0, 0, 0
@@ -957,10 +957,10 @@ function 54, 0x1023 {
         }
     }
     stop_bgm 0, 0, 2000
-    op_3017 0, "V0104a01.SAD", 0, 1 &
+    play_stream 0, "V0104a01.SAD", 0, 1 &
     open_unit_message 1, 0, 0, 2, 0, -1
     show_message @"このガキ！　ナメてんのか！"
-    op_3018 0, 0, 0
+    stop_stream 0, 0, 0
     close_message
     timeline 0 {
         at_frame 15 {
@@ -1036,11 +1036,11 @@ function 54, 0x1023 {
             op_3067 3001, 1, 0.25, 20, 0.10009765625
         }
         at_frame 60 {
-            op_3017 0, "V0104a02.SAD", 0, 1 &
+            play_stream 0, "V0104a02.SAD", 0, 1 &
             open_unit_message 1, 3001, 5, 2, 389, -1
             open_message_with_speakers "？？？？", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             show_message @"だから　あやまってるじゃないですか。\nオレ　{急|いそ}いでいるんです。\nどいてください！", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1055,10 +1055,10 @@ function 54, 0x1023 {
             op_306f 3001, 1, 3747, 1
         }
         at_frame 0 {
-            op_3017 0, "V0104a03.SAD", 0, 1 &
+            play_stream 0, "V0104a03.SAD", 0, 1 &
             open_unit_message 1, 3747, 0, 1, 401, -1
             show_message @"ふん　ぶつかっといて\nそれですむと{思|おも}ってんのか？\nああん？", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1151,10 +1151,10 @@ function 54, 0x1023 {
             op_306f 3, 0, 11, 0
         }
         at_frame 45 {
-            op_3017 0, "V0104a04.SAD", 0, 1 &
+            play_stream 0, "V0104a04.SAD", 0, 1 &
             open_unit_message 1, 11, 0, 2, 403, -1
             show_message @"チッ　{数人|すうにん}がかりだなんて\nひきょうなヤツらだ。\n{放|ほう}っちゃおけねえよな　{円堂|えんどう}？", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1176,7 +1176,7 @@ function 54, 0x1023 {
         at_frame 0 {
             stop_bgm 0, 0, 500
             op_201c 35080004, 1, "大変だ！！少年を助けよう！"
-            op_3075 0, 0, 500
+            resume_bgm 0, 0, 500
         }
     }
     op_2016

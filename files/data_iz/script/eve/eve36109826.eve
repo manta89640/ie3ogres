@@ -445,7 +445,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -751,7 +751,7 @@ function 41, 0x2028, 33 {
     set &G56, and(G56, 65503)
 }
 function 42, 0x2029, 34 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -769,7 +769,7 @@ function 43, 0x202A, 35 {
     close_message
 }
 function 44, 0x202B, 36 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -812,7 +812,7 @@ function 46, 0x1023 {
         close_message
         stop_bgm 0, 0, 500
         op_202b 1098
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         op_202c 1098, 26, 40, 0, 0
     }
     else 1 {

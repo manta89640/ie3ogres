@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -863,7 +863,7 @@ guard eq(G8, 0) {
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
     op_2012
-    op_3011 0, "E303", 1000
+    set_bgm 0, "E303", 1000
     op_3058 1, 1
     op_3058 1810, 1
     op_305a 1, 1, -8.5, 0.159912109375, 3.5
@@ -882,17 +882,17 @@ guard eq(G8, 0) {
             op_305f 1810, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0703a01.SAD", 0, 1 &
+            play_stream 0, "V0703a01.SAD", 0, 1 &
             open_unit_message 1, 1810, 2, 2, 0, -1
             show_message @"マモルくん　わたしね…。\nマモルくんと{初|はじ}めて{会|あ}った{時|とき}のこと\n{思|おも}い{出|だ}したの。", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
     wait 20
     op_305d 1810, 1, 90.0, 16, 1
     wait 15
-    op_3017 0, "V0703a02.SAD", 0, 1 &
+    play_stream 0, "V0703a02.SAD", 0, 1 &
     open_unit_message 1, 1810, 5, 2, 0, -1
     show_message @"わたし　{稲妻町|いなずまちょう}に\n{転校|てんこう}をしてきたばっかりで\nいじめっ{子|こ}たちに{泣|な}かされちゃって…。", "", "", "", ""
     timeline 0 {
@@ -902,10 +902,10 @@ guard eq(G8, 0) {
             op_305f 1810, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0703a03.SAD", 0, 1 &
+            play_stream 0, "V0703a03.SAD", 0, 1 &
             open_unit_message 1, 1810, 2, 1, 0, -1
             show_message @"こわくって…　{悲|かな}しくって…。\nそんな{時|とき}　{助|たす}けてくれたのが\nマモルくんだった。", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -931,45 +931,45 @@ guard eq(G8, 0) {
     op_306a 0, 1.0, 1.0, 1
     fade_in 33, 25
     wait 30
-    op_3012 0, 0
+    play_bgm 0, 0
     wait 60
-    op_3017 0, "V0703a04.SAD", 0, 1 &
+    play_stream 0, "V0703a04.SAD", 0, 1 &
     open_unit_message 1, 1828, 7, 2, 0, -1
     show_message @"ひっく　うう…　ううう…。"
-    op_3017 0, "V0703a05.SAD", 0, 1 &
+    play_stream 0, "V0703a05.SAD", 0, 1 &
     open_unit_message 1, 1, 14, 1, 400, -1
     show_message @"もう　なくなって！\nあのいじめっこたちは\nおっぱらってやったからさ。"
-    op_3017 0, "V0703a06.SAD", 0, 1 &
+    play_stream 0, "V0703a06.SAD", 0, 1 &
     open_unit_message 1, 1828, 7, 1, 0, -1
     show_message @"でも　でも\nあなたが　ケガを…。"
-    op_3017 0, "V0703a07.SAD", 0, 1 &
+    play_stream 0, "V0703a07.SAD", 0, 1 &
     open_unit_message 1, 1, 14, 1, 400, -1
     show_message @"へーきさ！　これくらい。\nキミ　てんこうせいだろ。\nなまえは？"
-    op_3017 0, "V0703a08.SAD", 0, 1 &
+    play_stream 0, "V0703a08.SAD", 0, 1 &
     open_unit_message 1, 1828, 7, 1, 0, -1
     show_message @"え？　ふ　{冬花|ふゆか}…。\n{小野|おの}　{冬花|ふゆか}。", "", "", ""
-    op_3017 0, "V0703a09.SAD", 0, 1 &
+    play_stream 0, "V0703a09.SAD", 0, 1 &
     open_unit_message 1, 1, 14, 1, 400, -1
     show_message @"じゃあ　フユッペだな。\nオレ　{円堂|えんどう}　{守|まもる}。", "", ""
-    op_3017 0, "V0703a10.SAD", 0, 1 &
+    play_stream 0, "V0703a10.SAD", 0, 1 &
     open_unit_message 1, 1, 14, 1, 400, -1
     show_message @"サッカーのマモルくんって\nよばれてるんだ！"
-    op_3017 0, "V0703a11.SAD", 0, 1 &
+    play_stream 0, "V0703a11.SAD", 0, 1 &
     open_unit_message 1, 1, 14, 1, 400, -1
     show_message @"{稲妻町|いなずまちょう}にきたばっかで\nなんにも　わかんないんだろ？", ""
-    op_3017 0, "V0703a12.SAD", 0, 1 &
+    play_stream 0, "V0703a12.SAD", 0, 1 &
     open_unit_message 1, 1, 14, 1, 400, -1
     show_message @"オレの　いちばんすきなばしょに\nつれていってやるよ！　すっげー\nでっかい　てっとうがあるんだ！"
-    op_3017 0, "V0703a13.SAD", 0, 1 &
+    play_stream 0, "V0703a13.SAD", 0, 1 &
     open_unit_message 1, 1828, 7, 1, 0, -1
     show_message @"で　でも…。"
-    op_3017 0, "V0703a14.SAD", 0, 1 &
+    play_stream 0, "V0703a14.SAD", 0, 1 &
     open_unit_message 1, 1, 14, 1, 400, -1
     show_message @"あっ！　ひざを\nすりむいちゃったのか。\nそれじゃ　ほら。"
-    op_3017 0, "V0703a15.SAD", 0, 1 &
+    play_stream 0, "V0703a15.SAD", 0, 1 &
     open_unit_message 1, 1, 14, 1, 400, -1
     show_message @"オレが　おぶってってやるよ。\nさあ　いこうぜ！"
-    op_3018 0, 0, 0
+    stop_stream 0, 0, 0
     close_message
     load_se_bank 1, "2D_409"
     play_se 1, 1 &
@@ -998,14 +998,14 @@ guard eq(G8, 0) {
             op_305f 1810, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0703a16.SAD", 0, 1 &
+            play_stream 0, "V0703a16.SAD", 0, 1 &
             open_unit_message 1, 1810, 2, 2, 0, -1
             show_message @"あの{時|とき}の　{背中|せなか}のあたたかさ…。\nずっと{忘|わす}れていなかった。", "", "", ""
             op_305d 1810, 1, -90.0, 16, 1 &
-            op_3017 0, "V0703a17.SAD", 0, 1 &
+            play_stream 0, "V0703a17.SAD", 0, 1 &
             open_unit_message 1, 1810, 2, 1, 0, -1
             show_message @"マモルくんとは\nずっと　いっしょにいたのに…。\nなんだか　なつかしい{気|き}がする。", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1015,16 +1015,16 @@ guard eq(G8, 0) {
             op_305f 1, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0703a17b.SAD", 0, 1 &
+            play_stream 0, "V0703a17b.SAD", 0, 1 &
             open_unit_message 1, 1, 2, 1, 0, -1
             show_message @"{思|おも}い{出|だ}したんだな　フユッペ。", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
     wait 40
     op_3066 1810, 1, -9.5, 0.159912109375, 3.5, 0.02099609375
-    op_3017 0, "V0703a18.SAD", 0, 1 &
+    play_stream 0, "V0703a18.SAD", 0, 1 &
     open_unit_message 1, 1810, 2, 2, 0, -1
     show_message @"ただいま…。\nサッカーのマモルくん。"
     timeline 0 {
@@ -1035,10 +1035,10 @@ guard eq(G8, 0) {
             op_3067 1, 1, 0.199951171875, 20, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V0703a19.SAD", 0, 1 &
+            play_stream 0, "V0703a19.SAD", 0, 1 &
             open_unit_message 1, 1, 2, 1, 0, -1
             show_message @"おかえり　フユッペ…！"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1195,7 +1195,7 @@ guard eq(G8, 5) {
     op_305c 3144, 1, 315.0
     op_305c 3148, 1, 270.0
     op_305c 3141, 1, 270.0
-    op_3011 0, "E303"
+    set_bgm 0, "E303"
     op_201c 3147, 1
     op_3062 3, -3.219970703125, 0.080078125, 1.60009765625, 0, 0.0
     op_3063 2, -31.0, -45.0, 0.0, 0, 0.0
@@ -1204,7 +1204,7 @@ guard eq(G8, 5) {
             fade_in 0, 20
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             op_3062 3, -0.219970703125, 0.080078125, 4.60009765625, 1, 160.0

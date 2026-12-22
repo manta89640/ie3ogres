@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -849,7 +849,7 @@ function 55, 0x2036, 45 {
     free_sprite 0
 }
 function 56, 0x2037 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -862,8 +862,8 @@ function 57, 0x2038 {
 function 58, 0x1023 {
     op_2013
     fade_out 1, 15
-    op_3011 0, "E207", 1000
-    op_3012 0, 0
+    set_bgm 0, "E207", 1000
+    play_bgm 0, 0
     op_3059 op_4045(0), 0
     op_3059 op_4045(1), 0
     op_3059 op_4045(2), 0

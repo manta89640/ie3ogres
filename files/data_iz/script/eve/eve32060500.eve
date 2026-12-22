@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -872,7 +872,7 @@ function 56, 0x2037, 46, 47 {
             op_202e 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -883,7 +883,7 @@ function 56, 0x2037, 46, 47 {
     }
 }
 function 57, 0x2038, 48 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -901,7 +901,7 @@ function 58, 0x2039, 49 {
     close_message
 }
 function 59, 0x203A, 50 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -1020,7 +1020,7 @@ guard eq(G8, 0) {
             call_2003 3166, 1, 2
         }
     }
-    op_3011 0, "E204"
+    set_bgm 0, "E204"
     timeline 0 {
         at_frame 0 {
             op_3066 3161, 1, -12.050048828125, 0.239990234375, 5.10009765625, 0.0625 &
@@ -1047,7 +1047,7 @@ guard eq(G8, 0) {
             op_306f 3166, 1, 3161, 1
         }
         at_frame 20 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 15 {
             open_unit_message 1, 3161, 1, 2, 510
@@ -1463,8 +1463,8 @@ guard eq(G8, 10) {
     op_306f 3169, 1, 1806, 1
     op_306f 3171, 1, 1806, 1
     op_305c 1806, 1, 90.0
-    op_3011 0, "E307"
-    op_3012 0, 0
+    set_bgm 0, "E307"
+    play_bgm 0, 0
     op_201c 1, 1
     op_3062 3, 9.5, 0.239990234375, -18.0, 0, 0.0
     op_3063 2, -36.0, 45.0, 0.0, 0, 0.0
@@ -2142,7 +2142,7 @@ guard eq(G8, 30) {
     op_305c 1604, 1, 90.0
     op_305c 1606, 1, 45.0
     op_305c 1608, 1, 135.0
-    op_3011 0, "M305"
+    set_bgm 0, "M305"
     fade_out 1
     op_202d 1, "edn_bg00", 0
     fade_in 1, 15
@@ -2167,7 +2167,7 @@ guard eq(G8, 30) {
             op_3063 2, -27.0, 0.0, 0.0, 1, 250.0
         }
         at_frame 0 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 300 {
             op_305f 1881, 1, 50002, 1
@@ -2322,7 +2322,7 @@ guard eq(G8, 40) {
     op_201c op_4045(0), 0
     fade_in 0
     op_201d 35080043, 1, "情報屋をさがして　話を聞こう！"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2028 17
     op_2016
 }

@@ -427,7 +427,7 @@ function 28, 0x201B, 20, 21, 22 {
         op_402f 0
     }
     if eq(L21, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -741,7 +741,7 @@ function 50, 0x2031, 42, 43 {
             op_2028 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5

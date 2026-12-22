@@ -3,7 +3,7 @@
 .public _Z21SetupMainGraphicsModei
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
-.public _ZN11AudioPlayer12FUN_0202cf00Ei
+.public _ZN11AudioPlayer12unloadSeBankEi
 .public _ZN11AudioPlayer12FUN_0202cdd4EiPKc
 .public MI_CpuFill8
 .public MI_CpuCopy8
@@ -150,7 +150,7 @@
 .public _ZN8Graphics19DrawTextTexWithRubyEPciiiiiiiN12CFontManager9AlignmentE
 .public _ZN14CSprButtonCtrl13addRectButtonEttiisst
 .public _ZN14CSprButtonCtrl11pressButtonEt
-.public _ZN11AudioPlayer12FUN_0202c44cEil
+.public _ZN11AudioPlayer7stopBgmEil
 .public unk_02099E93
 .public FUN_ov16_0210fc74
 .public _ZN14CSprButtonCtrl15setGraphicValidEP19SButtonGraphicParamiii

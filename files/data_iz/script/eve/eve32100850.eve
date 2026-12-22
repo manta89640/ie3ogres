@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -766,7 +766,7 @@ function 52, 0x2033, 45, 46 {
             op_202a 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -791,8 +791,8 @@ guard eq(G8, 15) {
     op_3068 op_4045(4), 0, 0
     op_2000 2, op_4027()
     op_2012
-    op_3011 0, "E306", 500
-    op_3012 0, 0
+    set_bgm 0, "E306", 500
+    play_bgm 0, 0
     op_3058 1802, 1
     op_3058 3203, 1, 529
     op_3058 3201, 1, 530
@@ -1841,13 +1841,13 @@ guard eq(G8, 15) {
             op_305f 1802, 1, 50000, 1
         }
         at_frame 220 {
-            op_3017 0, "V1001a01.SAD", 0, 1 &
+            play_stream 0, "V1001a01.SAD", 0, 1 &
             open_unit_message 1, 1802, 0, 2, 0, -1
             show_message @"ククク…　{何|なに}がサッカーだ。", ""
-            op_3017 0, "V1001a02.SAD", 0, 1 &
+            play_stream 0, "V1001a02.SAD", 0, 1 &
             open_unit_message 1, 1802, 0, 1, 0, -1
             show_message @"こんなお{遊|あそ}びに\n{世界|せかい}が{浮|う}かれているあいだに\n{世界|せかい}は　{刻一刻|こくいっこく}と{病|や}んでいるのだ。", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1857,10 +1857,10 @@ guard eq(G8, 15) {
             op_305f 1802, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V1001a03.SAD", 0, 1 &
+            play_stream 0, "V1001a03.SAD", 0, 1 &
             open_unit_message 1, 1802, 0, 1, 0, -1
             show_message @"{世界|せかい}の{残|のこ}された{資源|しげん}を\n{有効|ゆうこう}に{使|つか}うためには\nわたしによる{支配|しはい}が{必要|ひつよう}{不可欠|ふかけつ}なのだ。", "", "", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1915,10 +1915,10 @@ guard eq(G8, 15) {
             op_305d 1754, 1, 90.0, 15, 1
         }
         at_frame 0 {
-            op_3017 0, "V1001a04.SAD", 0, 1 &
+            play_stream 0, "V1001a04.SAD", 0, 1 &
             open_unit_message 1, 1802, 0, 2, 0, -1
             show_message @"なぜ　わからんのだ。\n{世界|せかい}を{救|すく}うのは　このわたしなのだぞ！", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }

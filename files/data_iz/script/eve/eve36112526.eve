@@ -445,7 +445,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -772,7 +772,7 @@ function 44, 0x202B {
     call_external 1, F4, 0x2000
 }
 function 45, 0x202C {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -1242,14 +1242,14 @@ guard ne(and(G54, 2), 2) {
     op_40c9 1, 6
     op_4087 1, 18
     set_text_speed -1
-    op_3017 0, "J12.SAD" &
+    play_stream 0, "J12.SAD" &
     open_message_window 5, 2, 0, 0, 0, 0
     show_message @"【じょうほう】の【へんせい】が\n{使|つか}えるようになった！", ""
     open_unit_message 1, 0, 0, 1
     show_message @"これで　いつでもどこでも\n「へんせい」ができるぞ！"
     close_message
     wait 45
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
 }
 function 62, 0x1023
 guard eq(G10, 1) {

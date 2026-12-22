@@ -258,7 +258,7 @@ function 21, 0x2013 {
     if or(lt(op_4006(2), op_4006(1)), and(eq(op_4085(), 5), op_406c())) {
         stop_bgm 0, 0, 100 &
         stop_bgm 1, 0, 100
-        op_3017 0, "J04.SAD" &
+        play_stream 0, "J04.SAD" &
         fade_in 1 &
         op_200b 0, "gmdn_v00", 0, 32, 16, 300
     }
@@ -266,7 +266,7 @@ function 21, 0x2013 {
     if and(eq(op_4006(2), op_4006(1)), ne(op_4085(), 5)) {
         stop_bgm 0, 0, 100 &
         stop_bgm 1, 0, 100
-        op_3017 0, "J05.SAD" &
+        play_stream 0, "J05.SAD" &
         fade_in 1 &
         op_200b 0, "gmdn_v02", 0, 32, 16, 300
     }
@@ -274,14 +274,14 @@ function 21, 0x2013 {
     if or(lt(op_4006(1), op_4006(2)), and(eq(op_4085(), 5), not(op_406c()))) {
         stop_bgm 0, 0, 100 &
         stop_bgm 1, 0, 100
-        op_3017 0, "J05.SAD" &
+        play_stream 0, "J05.SAD" &
         fade_in 1 &
         op_200b 0, "gmdn_v01", 0, 32, 16, 300
     }
     else 1 {
         stop_bgm 0, 0, 100 &
         stop_bgm 1, 0, 100
-        op_3017 0, "J05.SAD" &
+        play_stream 0, "J05.SAD" &
         fade_in 1 &
         op_3070 "■■■試合結果が不正です■■■"
     }
@@ -307,7 +307,7 @@ function 22, 0x2014 {
     set &G12, 0
     set &G21, 0
     set &G26, 0
-    op_3018 0, 0, 500
+    stop_stream 0, 0, 500
     queue_game_mode 3
 }
 function 23, 0x2015 {
@@ -315,38 +315,38 @@ function 23, 0x2015 {
     override_match_settings op_40e2(op_4027()), 0, 0
 }
 function 24, 0x2016 {
-    op_308a 0
+    play_previous_bgm 0
     op_307b
     fade_in 1
 }
 function 25, 0x2017 {
-    op_3018 0, 0, 500
+    stop_stream 0, 0, 500
     op_2014
 }
 function 26, 0x2018 {
     if eq(op_406c(), 1) {
-        op_3011 0, "J15", 500
+        set_bgm 0, "J15", 500
         timeline 0 {
             at_frame 10 {
                 op_200a 1, "mbdn_u02", 0, 0, 80, 200, 0
                 set &G9, 1
             }
             at_frame 0 {
-                op_3012 0, 0
+                play_bgm 0, 0
                 wait 100
             }
         }
-        op_3017 0, "J17_LOOP.SAD"
+        play_stream 0, "J17_LOOP.SAD"
     }
     else 1 {
-        op_3011 0, "J16", 500
+        set_bgm 0, "J16", 500
         timeline 0 {
             at_frame 0 {
                 op_200a 1, "mbdn_u02", 0, 0, 80, 200, 2
                 set &G9, 3
             }
             at_frame 0 {
-                op_3012 0, 0
+                play_bgm 0, 0
                 wait 100
             }
         }

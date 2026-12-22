@@ -462,7 +462,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -792,7 +792,7 @@ function 53, 0x2034, 45, 46 {
             op_202b 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -819,8 +819,8 @@ guard eq(G8, 0) {
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
     op_2012
-    op_3011 0, "SR_104", 500
-    op_3012 0, 0
+    set_bgm 0, "SR_104", 500
+    play_bgm 0, 0
     op_3058 1812, 1
     op_305a 1812, 1, 0.0, 0.159912109375, 2.60009765625
     op_305c 1812, 1, 270.0
@@ -868,10 +868,10 @@ guard eq(G8, 0) {
             op_305f 1, 1, 50000, 1
         }
         at_frame 150 {
-            op_3017 0, "V1002a01.SAD", 0, 1 &
+            play_stream 0, "V1002a01.SAD", 0, 1 &
             open_unit_message 1, 1, 7, 2, 0, -1
             show_message @"じいちゃん…。\nオレ　じいちゃんに\nずっと{会|あ}いたかったんだ…。", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -887,10 +887,10 @@ guard eq(G8, 0) {
             op_3067 1, 1, 0.10009765625, 10, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V1002a02.SAD", 0, 1 &
+            play_stream 0, "V1002a02.SAD", 0, 1 &
             open_unit_message 1, 1, 13, 2, 0, -1
             show_message @"ずっとずっと　じいちゃんは\nオレの{目標|もくひょう}だった。\n{会|あ}えてうれしい…　うっ　うっ。", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -905,10 +905,10 @@ guard eq(G8, 0) {
         }
         at_frame 0 {
             fade_out 1, 20
-            op_3011 0, "M206", 1000
+            set_bgm 0, "M206", 1000
             op_202a 1, "c3t1002", 0
             wait 30
-            op_3012 0, 0
+            play_bgm 0, 0
             wait 90
             set_text_speed -1
             open_message_window -1, 0, 0, 0, 0, 0
@@ -934,10 +934,10 @@ guard eq(G8, 0) {
             op_305f 1812, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V1002a03.SAD", 0, 1 &
+            play_stream 0, "V1002a03.SAD", 0, 1 &
             open_unit_message 1, 1812, 1, 2, 0, -1
             show_message @"{守|まもる}…　{大|おお}きくなったな。\n…すまなかった。", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -952,10 +952,10 @@ guard eq(G8, 0) {
             op_305d 1, 1, 45.0, 5, 1
         }
         at_frame 40 {
-            op_3017 0, "V1002a04.SAD", 0, 1 &
+            play_stream 0, "V1002a04.SAD", 0, 1 &
             open_unit_message 1, 1812, 1, 2, 0, -1
             show_message @"{海外|かいがい}に{逃亡|とうぼう}し　コトアール{共和国|きょうわこく}で\nくらしているあいだ\n{日本|にっぽん}に{帰|かえ}ることも{考|かんが}えた。", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -966,10 +966,10 @@ guard eq(G8, 0) {
             op_305f 1812, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V1002a05.SAD", 0, 1 &
+            play_stream 0, "V1002a05.SAD", 0, 1 &
             open_unit_message 1, 1812, 1, 1, 0, -1
             show_message @"だが　ワシにはまだ\nやるべきことがあったんだ。\nガルシルドのことや{色々|いろいろ}な。", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -982,13 +982,13 @@ guard eq(G8, 0) {
             op_305d 1, 1, -45.0, 5, 1
         }
         at_frame 45 {
-            op_3017 0, "V1002a06.SAD", 0, 1 &
+            play_stream 0, "V1002a06.SAD", 0, 1 &
             open_unit_message 1, 1812, 1, 2, 0, -1
             show_message @"それに　おまえの{母|かあ}さんに\n{危険|きけん}が{迫|せま}るかと{思|おも}うと\n{戻|もど}れなかったんだ。", "", "", "", "", ""
-            op_3017 0, "V1002a07.SAD", 0, 1 &
+            play_stream 0, "V1002a07.SAD", 0, 1 &
             open_unit_message 1, 1, 8, 1, 0, -1
             show_message @"じいちゃん…。"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1001,10 +1001,10 @@ guard eq(G8, 0) {
             op_305f 1812, 1, 50000, 1
         }
         at_frame 25 {
-            op_3017 0, "V1002a08.SAD", 0, 1 &
+            play_stream 0, "V1002a08.SAD", 0, 1 &
             open_unit_message 1, 1812, 0, 2, 0, -1
             show_message @"そうしたら　コトアールでの{生活|せいかつ}が\nどんどん{楽|たの}しくなってな。", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1023,10 +1023,10 @@ guard eq(G8, 0) {
             op_3067 1812, 1, 0.10009765625, 10, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V1002a09.SAD", 0, 1 &
+            play_stream 0, "V1002a09.SAD", 0, 1 &
             open_unit_message 1, 1812, 0, 1, 0, -1
             show_message @"あと１{年|ねん}　もう１{年|ねん}と{思|おも}っていたら\nあっという{間|ま}に４０{年|ねん}だ。\nすまんな　フッハハハ！", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1042,14 +1042,14 @@ guard eq(G8, 0) {
             op_305d 1, 1, 90.0, 10, 1
         }
         at_frame 0 {
-            op_3017 0, "V1002a10.SAD", 0, 1 &
+            play_stream 0, "V1002a10.SAD", 0, 1 &
             open_unit_message 1, 1, 13, 2, 0, -1
             show_message @"なっ！\nじいちゃん　なんだよそれー！\nうっ　うう…。"
             op_3066 1812, 1, 0.0, 0.0, 0.800048828125, 0.034912109375, 1 &
-            op_3017 0, "V1002a11.SAD", 0, 1 &
+            play_stream 0, "V1002a11.SAD", 0, 1 &
             open_unit_message 1, 1812, 1, 1, 0, -1
             show_message @"{泣|な}くな　{守|まもる}！\nもうすんだことだ。\n{人|ひと}は{未来|みらい}へと{目|め}を{向|む}けねばならん。", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1063,10 +1063,10 @@ guard eq(G8, 0) {
             op_305d 1, 1, -90.0, 14, 1
         }
         at_frame 0 {
-            op_3017 0, "V1002a12.SAD", 0, 1 &
+            play_stream 0, "V1002a12.SAD", 0, 1 &
             open_unit_message 1, 1812, 1, 1, 0, -1
             show_message @"{今|いま}は　{決勝戦|けっしょうせん}のことを{考|かんが}えるのだ。\nワシとおまえの{真剣|しんけん}{勝負|しょうぶ}だ。\n{世界一|せかいいち}をかけてのな。", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1080,18 +1080,18 @@ guard eq(G8, 0) {
             op_305d 1812, 1, -180.0, 22, 1
         }
         at_frame 45 {
-            op_3017 0, "V1002a13.SAD", 0, 1 &
+            play_stream 0, "V1002a13.SAD", 0, 1 &
             open_unit_message 1, 1812, 1, 2, 0, -1
             show_message @"コトアール{代表|だいひょう}はワシのすべてを\nそそぎこんだ{最強|さいきょう}の{選手|せんしゅ}たちだ。\n{今|いま}のおまえたちでは{足元|あしもと}にも{及|およ}ぶまい。", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
     wait 45
-    op_3017 0, "V1002a14.SAD", 0, 1 &
+    play_stream 0, "V1002a14.SAD", 0, 1 &
     open_unit_message 1, 261, 0, 2, 0, -1
     show_message @"{大介|だいすけ}さん…。", ""
-    op_3018 0, 0, 0
+    stop_stream 0, 0, 0
     close_message
     op_2005 1812, 1, 0, 1
     op_3058 13, 1, 408
@@ -1118,10 +1118,10 @@ guard eq(G8, 0) {
             op_3062 3, -0.300048828125, 0.159912109375, 2.699951171875, 1, 90.0
         }
         at_frame 140 {
-            op_3017 0, "V1002a15.SAD", 0, 1 &
+            play_stream 0, "V1002a15.SAD", 0, 1 &
             open_unit_message 1, 261, 0, 2, 0, -1
             show_message @"{円堂|えんどう}たちは{強|つよ}くなりましたよ。\nコトアールの{選手|せんしゅ}にも\n{決|けっ}して{負|ま}けません。", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1138,10 +1138,10 @@ guard eq(G8, 0) {
             op_305d 13, 1, 45.0, 5, 1
         }
         at_frame 75 {
-            op_3017 0, "V1002a16.SAD", 0, 1 &
+            play_stream 0, "V1002a16.SAD", 0, 1 &
             open_unit_message 1, 1812, 0, 2, 0, -1
             show_message @"フハハ！　{笑|わら}わせるな　{響木|ひびき}よ。\n{試合中|しあいちゅう}　コトアールの{選手|せんしゅ}は\n２０キロの{重|おも}りをつけているのだ！", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1152,10 +1152,10 @@ guard eq(G8, 0) {
             op_3067 1812, 1, 0.199951171875, 20, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V1002a17.SAD", 0, 1 &
+            play_stream 0, "V1002a17.SAD", 0, 1 &
             open_unit_message 1, 1812, 0, 1, 0, -1
             show_message @"さらに　{今|いま}までの{試合|しあい}は\nすべての{技|わざ}を{封印|ふういん}してきた！", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1182,10 +1182,10 @@ guard eq(G8, 0) {
             op_305f 261, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V1002a18.SAD", 0, 1 &
+            play_stream 0, "V1002a18.SAD", 0, 1 &
             open_unit_message 1, 261, 0, 2, 0, -1
             show_message @"な　なんと！\nその{状態|じょうたい}であのプレーを！？", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1200,10 +1200,10 @@ guard eq(G8, 0) {
             op_305d 261, 1, -45.0, 5, 1
         }
         at_frame 45 {
-            op_3017 0, "V1002a19.SAD", 0, 1 &
+            play_stream 0, "V1002a19.SAD", 0, 1 &
             open_unit_message 1, 1812, 1, 2, 0, -1
             show_message @"サッカーは{勝利者|しょうりしゃ}を{決|き}めるスポーツだ。\n{相手|あいて}が{誰|だれ}であろうと\n{勝利|しょうり}を{信|しん}じて{戦|たたか}う。", "", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
         }
     }
     timeline 0 {
@@ -1214,10 +1214,10 @@ guard eq(G8, 0) {
             op_305f 1812, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V1002a20.SAD", 0, 1 &
+            play_stream 0, "V1002a20.SAD", 0, 1 &
             open_unit_message 1, 1812, 1, 1, 0, -1
             show_message @"それが　{戦士|せんし}としての\n{礼儀|れいぎ}であり{誇|ほこ}りだ。\n{明日|あした}の{勝負|しょうぶ}　{楽|たの}しみにしている。", "", "", "", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1547,6 +1547,6 @@ guard eq(G8, 20) {
     fade_in 0
     stop_bgm 0, 0, 500
     op_201d 35080000, 1, "強力な技？コトアールの人に聞いてみよう！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

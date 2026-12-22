@@ -435,7 +435,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -742,7 +742,7 @@ function 51, 0x2032, 44 {
     free_sprite 0
 }
 function 52, 0x2033 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -785,7 +785,7 @@ guard eq(G8, 40) {
     op_305c 3004, 1, 270.0
     op_305c 3001, 1, 270.0
     op_305c 11, 1, 270.0
-    op_3011 0, "M301"
+    set_bgm 0, "M301"
     load_se_bank 1, "2D_423"
     play_se 1, 1
     op_201b 1, 1
@@ -803,7 +803,7 @@ guard eq(G8, 40) {
             op_3066 11, 1, -6.89990234375, 0.239990234375, -6.0, 0.02099609375
         }
         at_frame 180 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 140 {
             open_unit_message 1, 11, 0, 2
@@ -1660,7 +1660,7 @@ guard eq(G8, 50) {
         }
     }
     op_40bc 0
-    op_309a 1
+    unload_se_bank 1
     op_3058 3170, 1
     op_3058 3171, 1
     op_3058 3166, 1
@@ -1723,8 +1723,8 @@ guard eq(G8, 60) {
     op_306f 31, 1, 1, 1
     op_306f 3005, 1, 1, 1
     op_306f 12, 1, 1, 1
-    op_3011 0, "E306"
-    op_3012 0, 0
+    set_bgm 0, "E306"
+    play_bgm 0, 0
     op_201b 1, 1
     op_3062 3, -3.0, 0.239990234375, 6.5, 0, 0.0
     op_3063 2, -34.0, 45.0, 0.0, 0, 0.0
@@ -1945,6 +1945,6 @@ guard eq(G8, 60) {
     op_201b op_4045(0), 0
     fade_in 1
     op_201c 35080053, 1, "鬼瓦刑事は何を…？追いかけてみよう…！"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

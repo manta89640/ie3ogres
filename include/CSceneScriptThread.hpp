@@ -82,6 +82,19 @@ public:
 
     BOOL requireUtilGame(SScriptEvent *event);
     BOOL requireUtilLogic(SScriptEvent *event);
+    BOOL scriptLoadSeBank(SScriptEvent *event, s32 *result);
+    BOOL scriptPlaySe(SScriptEvent *event, s32 *result);
+    BOOL scriptStopSe(SScriptEvent *event, s32 *result);
+    BOOL scriptUnloadSeBank(SScriptEvent *event, s32 *result);
+    BOOL scriptSetBgm(SScriptEvent *event, s32 *result);
+    BOOL scriptPlayBgm(SScriptEvent *event, s32 *result);
+    BOOL scriptResumeBgm(SScriptEvent *event, s32 *result);
+    BOOL scriptStopBgm(SScriptEvent *event, s32 *result);
+    BOOL scriptPlayMatchBgm(SScriptEvent *event, s32 *result);
+    BOOL scriptPlayPrevBgm(SScriptEvent *event, s32 *result);
+    BOOL scriptPlayStream(SScriptEvent *event, s32 *result);
+    BOOL scriptStopStream(SScriptEvent *event, s32 *result);
+    BOOL scriptWaitStream(SScriptEvent *event, s32 *result);
     BOOL scriptOpenMessageWithSpeakers(SScriptEvent *event, s32 *result);
     BOOL scriptOpenUnitMessage(SScriptEvent *event, s32 *result);
     BOOL scriptOpenPortraitMessage(SScriptEvent *event, s32 *result);

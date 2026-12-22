@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -849,7 +849,7 @@ function 55, 0x2036, 45 {
     free_sprite 0
 }
 function 56, 0x2037 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -1073,8 +1073,8 @@ guard eq(G8, 0) {
             wait 20
             op_305d 10, 1, 90.0, 18, 1
             wait 15
-            op_3011 0, "E207"
-            op_3012 0, 0
+            set_bgm 0, "E207"
+            play_bgm 0, 0
             open_unit_message 1, 10, 5, 2
             show_message @"…{悪|わる}いが　{少|すこ}し{黙|だま}ってくれ。\nおまえには{関係|かんけい}ないことだ。", "", "", "", ""
             close_message
@@ -1891,11 +1891,11 @@ guard eq(G8, 40) {
             close_message
         }
     }
-    op_3011 0, "E201"
+    set_bgm 0, "E201"
     wait 45
     open_unit_message 1, 1815, 0, 2
     show_message @"…。"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_3066 1, 1, 0.75, 0.0, 0.0, 0.034912109375, 1 &
     open_unit_message 1, 1, 10, 1
     show_message @"お{願|ねが}いです！　{豪炎寺|ごうえんじ}から\nサッカーを{取|と}り{上|あ}げないでください！\nあいつはサッカーが{好|す}きなんです！", "", "", "", "", ""
@@ -2128,6 +2128,6 @@ guard eq(G8, 50) {
     op_201d 35080030, 1, "監督が呼んでる！雷門の体育館前へ行こう！"
     op_2027 10
     op_2028 10
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

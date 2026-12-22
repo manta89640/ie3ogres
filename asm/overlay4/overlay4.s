@@ -2040,7 +2040,7 @@ _020BE670:
 	bl OS_Sleep
 _020BE678:
 	mov r0, r6
-	bl _ZN11AudioPlayer12FUN_0202b7b4Ev
+	bl _ZN11AudioPlayer9isBgmIdleEv
 	cmp r0, #0
 	beq _020BE670
 	mov r5, #0x14
@@ -2051,7 +2051,7 @@ _020BE694:
 	bl OS_Sleep
 _020BE69C:
 	mov r0, r4
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	beq _020BE694
 	mov r0, r7

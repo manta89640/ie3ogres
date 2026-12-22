@@ -462,7 +462,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -769,7 +769,7 @@ function 52, 0x2033, 44 {
     free_sprite 0
 }
 function 53, 0x2034 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -931,7 +931,7 @@ function 55, 0x1023 {
     op_3067 1, 1, 0.219970703125, 22, 0.10009765625 &
     op_305d 1, 1, 360.0, 22, 1
     op_3066 1, 1, -22.0, 0.159912109375, 8.0, 0.0625
-    op_3011 0, "E309"
+    set_bgm 0, "E309"
     wait 30
     load_se_bank 1, "2D_414"
     wait 15
@@ -994,7 +994,7 @@ function 55, 0x1023 {
             op_3062 3, -23.5, 0.159912109375, -1.5, 1, 60.0
         }
     }
-    op_3012 0, 0
+    play_bgm 0, 0
     timeline 0 {
         at_frame 0 {
             op_305f 3201, 1, 50002, 1
@@ -1103,6 +1103,6 @@ function 55, 0x1023 {
     op_201c op_4045(0), 0
     fade_in 1
     op_201d 35080059, 1, "午後からの練習だ！急いで戻らなきゃ！"
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

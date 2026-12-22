@@ -158,7 +158,7 @@ BOOL MoviePlayer::FUN_0202e78c(void)
             gAudioPlayer.playStream(0, NULL);
             this->flags |= 0x408;
         }
-        if (!gAudioPlayer.FUN_0202d6c4(0)) {
+        if (!gAudioPlayer.isStreamPlaying(0)) {
             if ((this->flags & 0x400) != 0) {
                 unk_020B5B80.unk5 = 0;
                 return TRUE;

@@ -462,7 +462,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -879,7 +879,7 @@ function 53, 0x1023 {
     close_message
     stop_bgm 0, 0, 500
     op_201d 35080017, 1, "久遠のデータはどこ？早くさがさなきゃ！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     if op_4124() {
         op_201b 20547
     }

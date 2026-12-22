@@ -445,7 +445,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -867,8 +867,8 @@ guard eq(G8, 55) {
     op_3068 op_4045(4), 0, 0
     op_2034 2, "mr21i03"
     op_200f
-    op_3011 0, "SR_106"
-    op_3012 0, 0
+    set_bgm 0, "SR_106"
+    play_bgm 0, 0
     op_3058 1, 1, 482
     op_3058 10, 1, 481
     op_3058 30, 1, 481
@@ -1240,19 +1240,19 @@ guard eq(G8, 55) {
             op_305b 261, 1, 0.0, 0.0, -0.64990234375, 65, 1
         }
         at_frame 75 {
-            op_3017 0, "V1004a01.SAD", 0, 1 &
+            play_stream 0, "V1004a01.SAD", 0, 1 &
             open_unit_message 1, 1811, 0, 1, 0, -1
             show_message @"よく{聞|き}け　{円|えん}{堂|どう}…。\nこれが{最後|さいご}の{指示|しじ}だ。", "", "", "", "", ""
-            op_3017 0, "V1004a02.SAD", 0, 1 &
+            play_stream 0, "V1004a02.SAD", 0, 1 &
             open_unit_message 1, 1, 0, 1, 482, -1
             show_message @"…。"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
     stop_bgm 0, 0, 1500
     op_2004 1811, 1, 0, 1, 35
-    op_3011 0, "M301"
+    set_bgm 0, "M301"
     wait 30
     timeline 0 {
         at_frame 0 {
@@ -1262,10 +1262,10 @@ guard eq(G8, 55) {
             op_3067 1811, 1, 0.199951171875, 20, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V1004a03.SAD", 0, 1 &
+            play_stream 0, "V1004a03.SAD", 0, 1 &
             open_unit_message 1, 1811, 0, 1, 0, -1
             show_message @"おまえたちの{思|おも}ったようにやれ！", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1313,7 +1313,7 @@ guard eq(G8, 55) {
             op_3067 2338, 1, 0.199951171875, 20, 0.10009765625
         }
     }
-    op_3017 0, "V1004a04.SAD", 0, 1 &
+    play_stream 0, "V1004a04.SAD", 0, 1 &
     open_unit_message 1, 1, 10, 2, 482, -1
     show_message @"えっ…！？"
     timeline 0 {
@@ -1325,14 +1325,14 @@ guard eq(G8, 55) {
             op_3067 1811, 1, 0.199951171875, 20, 0.10009765625
         }
         at_frame 15 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
-            op_3017 0, "V1004a04b.SAD", 0, 1 &
+            play_stream 0, "V1004a04b.SAD", 0, 1 &
             open_unit_message 1, 1811, 0, 1, 482, -1
             show_message @"そして　{思|おも}いっきり{楽|たの}しんで{来|こ}い。\n{本当|ほんとう}のサッカーをな！", "", "", "", ""
             op_3067 1, 1, 0.199951171875, 20, 0.10009765625 &
-            op_3017 0, "V1004a04c.SAD", 0, 1 &
+            play_stream 0, "V1004a04c.SAD", 0, 1 &
             open_unit_message 1, 1, 2, 1, 482, -1
             show_message @"{監督|かんとく}！", ""
             op_3067 1, 1, 0.199951171875, 20, 0.10009765625 &
@@ -1342,7 +1342,7 @@ guard eq(G8, 55) {
             op_3067 3, 1, 0.199951171875, 20, 0.10009765625 &
             op_3067 11, 1, 0.199951171875, 20, 0.10009765625 &
             op_3067 2338, 1, 0.199951171875, 20, 0.10009765625 &
-            op_3017 0, "V1004a05.SAD", 0, 1 &
+            play_stream 0, "V1004a05.SAD", 0, 1 &
             open_unit_message 1, 0, 0, 1, 0, -1
             show_message @"はい！"
         }
@@ -1357,7 +1357,7 @@ guard eq(G8, 55) {
             op_3067 1, 1, 0.14990234375, 15, 0.10009765625
         }
         at_frame 0 {
-            op_3017 0, "V1004a06.SAD", 0, 1 &
+            play_stream 0, "V1004a06.SAD", 0, 1 &
             open_unit_message 1, 1, 2, 1, 482, -1
             show_message @"さあみんな　やろうぜ！\nオレたちのサッカーを！！"
             op_3067 1, 1, 0.25, 25, 0.10009765625 &
@@ -1367,10 +1367,10 @@ guard eq(G8, 55) {
             op_3067 3, 1, 0.25, 25, 0.10009765625 &
             op_3067 11, 1, 0.25, 25, 0.10009765625 &
             op_3067 2338, 1, 0.25, 25, 0.10009765625 &
-            op_3017 0, "V1004a07.SAD", 0, 1 &
+            play_stream 0, "V1004a07.SAD", 0, 1 &
             open_unit_message 1, 0, 0, 1, 0, -1
             show_message @"おおーっ！"
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1531,18 +1531,18 @@ guard eq(G8, 60), eq(G9, 1) {
     op_306a 1, 1.0, 0.0, 30
     free_sprite 1
     wait 30
-    op_3017 0, "V1005a01.SAD", 0, 1 &
+    play_stream 0, "V1005a01.SAD", 0, 1 &
     op_202d 1, "pdn_w21", 2, 32, 50, 300
     wait 30
-    op_3017 0, "V1005a02.SAD", 0, 1 &
+    play_stream 0, "V1005a02.SAD", 0, 1 &
     op_202d 1, "pdn_w22", 2, 32, 50, 420
     wait 30
-    op_3017 0, "V1005a03.SAD", 0, 1 &
+    play_stream 0, "V1005a03.SAD", 0, 1 &
     op_202d 1, "pdn_w23", 2, 32, 50, 510
     wait 30
-    op_3017 0, "V1005a04.SAD", 0, 1 &
+    play_stream 0, "V1005a04.SAD", 0, 1 &
     op_202d 1, "pdn_w24", 2, 32, 50, 390
-    op_3018 0, 0, 0
+    stop_stream 0, 0, 0
     wait 60
     fade_out 1, 90
     wait 60

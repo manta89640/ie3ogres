@@ -436,7 +436,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -757,8 +757,8 @@ function 52, 0x1023 {
     op_3068 op_4045(2), 0, 0
     op_3068 op_4045(3), 0, 0
     op_3068 op_4045(4), 0, 0
-    op_3011 0, "SR_104", 500
-    op_3012 0, 0
+    set_bgm 0, "SR_104", 500
+    play_bgm 0, 0
     op_2012
     op_3058 1, 1
     op_3058 13, 1, 408
@@ -840,7 +840,7 @@ function 52, 0x1023 {
     stop_bgm 0, 0, 2000
     wait 10
     op_2007 13, 1, 0, 1, 40
-    op_3011 0, "E201", 500
+    set_bgm 0, "E201", 500
     wait 30
     timeline 0 {
         at_frame 0 {
@@ -858,7 +858,7 @@ function 52, 0x1023 {
     }
     timeline 0 {
         at_frame 30 {
-            op_3012 0, 0
+            play_bgm 0, 0
         }
         at_frame 0 {
             open_unit_message 1, 1, 10, 2
@@ -1148,6 +1148,6 @@ function 52, 0x1023 {
     op_201c 35080079, 1, "フィディオたちが気になる…港へ行こう"
     op_2024 18
     op_2025 18
-    op_3012 0, 0
+    play_bgm 0, 0
     op_2016
 }

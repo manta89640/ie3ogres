@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -1033,8 +1033,8 @@ guard eq(G8, 30) {
     op_305a 1092, 1, 2.60009765625, 0.159912109375, 2.5
     op_305c 1091, 1, 0.0
     op_305c 1092, 1, 90.0
-    op_3011 0, "SR_107", 500
-    op_3012 0, 0
+    set_bgm 0, "SR_107", 500
+    play_bgm 0, 0
     op_201c 1091, 1
     op_3062 3, -1.5, 0.159912109375, 4.0, 0, 0.0
     op_3063 2, -36.0, 315.0, 0.0, 0, 0.0
@@ -1145,10 +1145,10 @@ guard eq(G8, 30) {
             op_305f 1091, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0114a01.SAD", 0, 1 &
+            play_stream 0, "V0114a01.SAD", 0, 1 &
             open_unit_message 1, 1091, 0, 2, 306, -1
             show_message @"{円堂|えんどう}…。\nキミとの{再会|さいかい}　{楽|たの}しみにしているよ。", "", "", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }
@@ -1163,10 +1163,10 @@ guard eq(G8, 30) {
             op_305f 1091, 1, 50000, 1
         }
         at_frame 0 {
-            op_3017 0, "V0114a02.SAD", 0, 1 &
+            play_stream 0, "V0114a02.SAD", 0, 1 &
             open_unit_message 1, 1091, 2, 2, 306, -1
             show_message @"{今度|こんど}は　ライバルとしてね。", ""
-            op_3018 0, 0, 0
+            stop_stream 0, 0, 0
             close_message
         }
     }

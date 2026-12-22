@@ -2,10 +2,10 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public _ZN8Graphics16FadeScreensBlackEl
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
-.public _ZN11AudioPlayer12FUN_0202c44cEil
+.public _ZN11AudioPlayer7stopBgmEil
 .public OS_Sleep
-.public _ZN11AudioPlayer12FUN_0202b7b4Ev
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer9isBgmIdleEv
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public _ZN9C3DDevice13setClearColorEthi
 .public gAudioPlayer
 .public g3DDevice

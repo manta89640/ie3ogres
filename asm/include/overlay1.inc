@@ -172,9 +172,9 @@
 .public _ZN8CUnitMan17detachThinkStatesEv
 .public _ZN8CUnitMan8finalizeEv
 .public _ZN11CLogicThink18getMatchRuleConfigEv
-.public _ZN11AudioPlayer12FUN_0202b7b4Ev
+.public _ZN11AudioPlayer9isBgmIdleEv
 .public OS_Sleep
-.public _ZN11AudioPlayer12FUN_0202b7f0Ev
+.public _ZN11AudioPlayer15areSeBanksReadyEv
 .public _ZN7Overlay4LoadEm
 .public FUN_ov57_0211f8f8
 .public FUN_ov63_021223fc
@@ -250,7 +250,7 @@
 .public _ZN9CUtilGame18setTeamFeverActiveEih
 .public _ZN9CUtilGame14startTeamFeverEi
 .public _ZN9CUtilGame22startWirelessTeamFeverEii
-.public _ZN11AudioPlayer12FUN_0202c44cEil
+.public _ZN11AudioPlayer7stopBgmEil
 .public _ZN9CUtilGame12endTeamFeverEi
 .public _ZN9CUtilGame17isTeamFeverActiveEi
 .public _ZN9CUtilGame21isMatchStoppedOrEventEv
@@ -261,7 +261,7 @@
 .public _ZN11CPlayLoader11startQueuedEP14CScreenManager
 .public _ZN9CUtilGame18getEventReplayFlagEv
 .public _ZN9CUtilGame17setMatchPlayStateEh
-.public _ZN11AudioPlayer12FUN_0202c314Eill
+.public _ZN11AudioPlayer11playPrevBgmEill
 .public _ZN11AudioPlayer12FUN_0202c184Eiill
 .public _ZN9CUtilGame16isCutsceneActiveEv
 .public _ZN4Unit16addSpCmdUseCountEthPh

@@ -441,7 +441,7 @@ function 27, 0x201A, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -750,7 +750,7 @@ function 49, 0x2030, 40 {
 function 50, 0x2031, 41, 42, 4 {
     set_text_speed 4
     if L4 {
-        op_3017 0, "J12.SAD"[8] &
+        play_stream 0, "J12.SAD"[8] &
         set_text_speed -1
     }
     set_text_input_flags or(64, 32)
@@ -826,7 +826,7 @@ guard and(op_4044(3001), le(80000, G5)) {
         close_message
         stop_bgm 0, 0, 500
         op_2031 248, 1, 1
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         open_unit_message 1, 1813, 0, 2
         show_message @"なつかしいでしょう？\nあんたが　{小|ち}っちゃい{時|とき}に\nいつも{遊|あそ}んでいた{車|くるま}のおもちゃよ。", "", "", "", ""
         open_unit_message 1, 1813, 0, 1

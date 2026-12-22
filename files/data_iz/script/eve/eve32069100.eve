@@ -311,7 +311,7 @@ function 23, 0x2016, 17, 18, 19 {
         op_402f 0
     }
     if eq(L18, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20

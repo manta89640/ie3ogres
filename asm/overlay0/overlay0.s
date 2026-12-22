@@ -1575,7 +1575,7 @@ FUN_ov0_020bdfb8: ; 0x020BDFB8
 	bl _ZN11C3DGameBase9closeFileEi
 	mov r1, r5
 	ldr r0, _020BE0AC ; =gAudioPlayer
-	bl _ZN11AudioPlayer12FUN_0202cf00Ei
+	bl _ZN11AudioPlayer12unloadSeBankEi
 	ldr r0, _020BE0B0 ; =g3DMagicCamera
 	ldr r0, [r0]
 	bl FUN_02052928
@@ -1653,7 +1653,7 @@ FUN_ov0_020be0dc: ; 0x020BE0DC
 	b _020BE154
 _020BE138:
 	mov r0, r6
-	bl _ZN11AudioPlayer12FUN_0202b7b4Ev
+	bl _ZN11AudioPlayer9isBgmIdleEv
 	cmp r0, #0
 	bne _020BE15C
 	mov r0, r5
@@ -1669,7 +1669,7 @@ _020BE15C:
 	b _020BE188
 _020BE16C:
 	mov r0, r6
-	bl _ZN11AudioPlayer12FUN_0202b7f0Ev
+	bl _ZN11AudioPlayer15areSeBanksReadyEv
 	cmp r0, #0
 	bne _020BE190
 	mov r0, r5
@@ -8449,12 +8449,12 @@ _020C3F58:
 	mov r0, r4
 	mov r2, r8
 	mov r3, r8
-	bl _ZN11AudioPlayer12FUN_0202c364Eill
+	bl _ZN11AudioPlayer14playPendingBgmEill
 	mov r0, r4
 	mov r1, r5
 	mov r2, r8
 	mov r3, r8
-	bl _ZN11AudioPlayer12FUN_0202c364Eill
+	bl _ZN11AudioPlayer14playPendingBgmEill
 	b _020C4304
 _020C3FFC:
 	mov r0, r9

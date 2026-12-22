@@ -414,7 +414,7 @@ function 26, 0x2019, 18, 19, 20 {
         op_402f 0
     }
     if eq(L19, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -644,7 +644,7 @@ function 37, 0x2024, 32 {
     set &G56, and(G56, 65503)
 }
 function 38, 0x2025, 33 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -662,7 +662,7 @@ function 39, 0x2026, 34 {
     close_message
 }
 function 40, 0x2027, 35 {
-    op_3017 0, "J10.SAD"[8] &
+    play_stream 0, "J10.SAD"[8] &
     set_text_input_flags or(64, 32)
     open_portrait_message 0, 0, 0, -1, 0
     set_text_speed -1
@@ -756,7 +756,7 @@ function 46, 0x202D, 26 {
     wait 50
 }
 function 47, 0x202E, 44 {
-    op_3017 0, "J12.SAD"[8] &
+    play_stream 0, "J12.SAD"[8] &
     set_text_input_flags or(64, 32)
     set_text_speed -1
     open_message_window 4, 2, 0, 0, 0, 0
@@ -1015,7 +1015,7 @@ guard eq(G5, 30700) {
     fade_in 0
     stop_bgm 0, 0, 500
     op_2019 35080010, 1, "特訓だ！　グラウンドへ戻ろう！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2017 30800
 }
 function 53, 0x2034 {
@@ -1068,7 +1068,7 @@ guard eq(op_4015(), G15), eq(op_405f(), 5) {
         op_2035
         stop_bgm 0, 0, 500
         op_2027 G15
-        op_3075 0, 0, 500
+        resume_bgm 0, 0, 500
         op_2028 G15, 5, G16, 0, 0
         if ne(op_4041(G15), 0) {
             if eq(G5, 30700) {

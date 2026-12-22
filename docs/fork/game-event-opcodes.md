@@ -6,21 +6,34 @@ operators of `event_7xxx`. Arguments are the evaluated `argv[]` of the instructi
 
 | opcode | handler |
 |---|---|
+| 0x3011 | `scriptSetBgm` |
+| 0x3012 | `scriptPlayBgm` |
+| 0x3013 | `scriptStopBgm` |
+| 0x3014 | `scriptLoadSeBank` |
+| 0x3015 | `scriptPlaySe` |
+| 0x3016 | `scriptStopSe` |
+| 0x3017 | `scriptPlayStream` |
+| 0x3018 | `scriptStopStream` |
 | 0x3019 | `scriptOpenMessageWithSpeakers` |
 | 0x301A | `scriptOpenUnitMessage` |
 | 0x301B | `scriptOpenPortraitMessage` |
 | 0x301C | `scriptOpenMessageWindow` |
 | 0x301D | `scriptShowMessage` |
 | 0x301E | `scriptCloseMessage` |
+| 0x3055 | `scriptWaitStream` |
 | 0x3057 | `scriptShowYesNoChoice` |
 | 0x306B | `scriptSetTextSpeed` |
 | 0x306C | `scriptSetTextInputFlags` |
 | 0x306D | `scriptClearTextInputFlags` |
+| 0x3075 | `scriptResumeBgm` |
+| 0x3089 | `scriptPlayMatchBgm` |
+| 0x308A | `scriptPlayPrevBgm` |
 | 0x308E | `scriptShowPictureChoice` |
 | 0x308F | `scriptActivateUtilLogic` |
 | 0x3090 | `scriptUnloadScriptSlot10` |
 | 0x3091 | `scriptUnloadScriptSlot9` |
 | 0x3092 | `scriptHoldMessage` |
+| 0x309A | `scriptUnloadSeBank` |
 | 0x30F2 | `scriptPlayMatchResultJingle` |
 | 0x30F3 | `scriptWaitCharModelsReady` |
 | 0x30F4 | `scriptIsUserTeamFullyRecovered` |

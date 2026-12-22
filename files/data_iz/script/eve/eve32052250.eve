@@ -466,7 +466,7 @@ function 30, 0x201D, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -773,7 +773,7 @@ function 52, 0x2033, 44 {
     free_sprite 0
 }
 function 53, 0x2034 {
-    op_3017 0, "J13.SAD" &
+    play_stream 0, "J13.SAD" &
     set_text_input_flags or(64, 32)
     set_text_speed -1
 }
@@ -847,8 +847,8 @@ guard eq(G8, 10) {
     }
     op_303d 21
     wait 45
-    op_3011 0, "E305", 1000
-    op_3012 0, 0
+    set_bgm 0, "E305", 1000
+    play_bgm 0, 0
     op_3058 1, 1
     op_3058 2352, 1
     op_3058 2404, 1
@@ -1194,6 +1194,6 @@ guard eq(G8, 20) {
     fade_in 0
     stop_bgm 0, 0, 500
     op_201d 35080052, 1, "決戦だ！ウミヘビスタジアムへ！"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

@@ -435,7 +435,7 @@ function 29, 0x201C, 22, 23, 24 {
         op_402f 0
     }
     if eq(L23, 1) {
-        op_3017 0, "J14.SAD"
+        play_stream 0, "J14.SAD"
         wait 20
         op_402f 0
         wait 20
@@ -765,7 +765,7 @@ function 52, 0x2033, 45, 46 {
             op_202a 1, 0
         }
         at_frame 0 {
-            op_3017 1, "J01.SAD" &
+            play_stream 1, "J01.SAD" &
         }
         at_frame 0 {
             op_3094 450, 0, "pdn_b03", 2, 50, 5
@@ -778,7 +778,7 @@ function 52, 0x2033, 45, 46 {
 function 53, 0x2034, 47, 48, 8 {
     set_text_speed 4
     if L8 {
-        op_3017 0, "J12.SAD"[8] &
+        play_stream 0, "J12.SAD"[8] &
         set_text_speed -1
     }
     set_text_input_flags or(64, 32)
@@ -864,7 +864,7 @@ function 55, 0x1023 {
         at_frame 0 {
             stop_bgm 0, 0, 500
             set_text_speed -1
-            op_3017 0, "J12.SAD" &
+            play_stream 0, "J12.SAD" &
             set_text_input_flags or(64, 32)
             open_message_window 4, 2, 0, 0, 0, 0
             show_message @"ビッグバン　と\nジェットストリーム　の\n{秘伝書|ひでんしょ}を{手|て}に{入|い}れた！", "", "", "" &
@@ -873,7 +873,7 @@ function 55, 0x1023 {
             close_message
             op_404b 222
             op_404b 234
-            op_3075 0, 0, 500
+            resume_bgm 0, 0, 500
         }
     }
     op_305d 3004, 1, -90.0, 15, 1
@@ -1137,6 +1137,6 @@ function 55, 0x1023 {
     fade_in 0
     stop_bgm 0, 0, 500
     op_201c 35080077, 1, "エンドウ・マモル　コトアール街で待ってる"
-    op_3075 0, 0, 500
+    resume_bgm 0, 0, 500
     op_2016
 }

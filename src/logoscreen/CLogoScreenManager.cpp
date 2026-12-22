@@ -28,10 +28,10 @@ void CLogoScreenManager::init(void)
     Graphics::WhiteOutScreens();
 
     gAudioPlayer.FUN_0202b838(4, 0, 0);
-    while (!gAudioPlayer.FUN_0202b7b4()) {
+    while (!gAudioPlayer.isBgmIdle()) {
         OS_Sleep(20);
     }
-    while (!gAudioPlayer.FUN_0202b7f0()) {
+    while (!gAudioPlayer.areSeBanksReady()) {
         OS_Sleep(20);
     }
 
