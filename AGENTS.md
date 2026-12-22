@@ -294,6 +294,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - For match snapshots, iterate goal records with a pointer and count. Disable loop rotation
   and common subexpressions to retain the three player-record address calculations.
 
+- When applying a field position, cache the destination and then load z before x. With common
+  subexpressions and propagation off, MWCC uses a single two-register store.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

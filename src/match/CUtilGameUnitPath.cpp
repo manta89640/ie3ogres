@@ -15,7 +15,6 @@ void _Z18CalcStepAngleDeltaP8FieldPosS0_t(void);
 void _Z18ClampAngleDiffStepPttt(void);
 void _Z16IsUnitBallHolderP4Unit(void);
 void _ZN11CLogicThink16getUnitMatchDataEP4Unit(void);
-void _ZN9CUtilGame19restartFieldPlayersEv(void);
 void _ZN9CUtilGame21canOutrunBallToTargetEP4UnitP8FieldPos(void);
 void _ZN9CUtilGame19shouldUnitChaseBallEi(void);
 void _ZN9CUtilGame21calcRemainingPathCostEP4UnitPK9SVec2Fx32(void);
@@ -39,7 +38,6 @@ void _ZN9CUtilGame22thinkActionSetPieceRunEP4Unit(void);
 void _ZN9CUtilGame22thinkActionTacticsMoveEP4Unit(void);
 void _Z16AngleToDirectiont(void);
 void _Z16AreUnitsSameTeamP4UnitS0_(void);
-void _Z16GetUnitPitchSideP4Unit(void);
 void _Z16UnitHasWaypointsPK4Unit(void);
 void _Z17IsFieldPosInvalidPKv(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
@@ -51,11 +49,7 @@ void _ZN11CLogicThink23getUnitFormationPosTypeEP4Unit(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN15SUnitThinkState4initEi(void);
 void _ZN4Unit10getTeamIdxEv(void);
-void _ZN4Unit12isFieldFlag1Ev(void);
-void _ZN4Unit12isFieldFlag2Ev(void);
 void _ZN4Unit12isFieldFlag4Ev(void);
-void _ZN4Unit12isFieldFlag8Ev(void);
-void _ZN4Unit12setDirectionEhi(void);
 void _ZN4Unit13addFieldFlagsEt(void);
 void _ZN4Unit13isFieldFlag10Ev(void);
 void _ZN4Unit13isFieldFlag20Ev(void);
@@ -66,11 +60,9 @@ void _ZN4Unit14setThinkActionEi(void);
 void _ZN4Unit16removeFieldFlagsEt(void);
 void _ZN4Unit9isStunnedEv(void);
 void _ZN9CUtilGame10isSameUnitEP4UnitS1_(void);
-void _ZN9CUtilGame14setBallZoneIdxEi(void);
 void _ZN9CUtilGame12getDirToBallEll(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
 void _ZN9CUtilGame15isAttackingUnitEP4Unit(void);
-void _ZN9CUtilGame15launchShootBallElliiiii(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16hasBallTargetPosEP9BallState(void);
 void _ZN9CUtilGame22isPenaltyShootoutPhaseEv(void);
@@ -83,29 +75,24 @@ void _ZN9CUtilGame17calcUnitAccelStepEl(void);
 void _ZN9CUtilGame17isBallChaseActionEPK16SThinkActionData(void);
 void _ZN9CUtilGame17stepUnitAlongPathEP4UnitP8FieldPosPiS4_(void);
 void _ZN9CUtilGame18calcExactCoordDistEllll(void);
-void _ZN9CUtilGame18faceUnitTowardBallEP4Unit(void);
 void _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
-void _ZN9CUtilGame19stepUnitTowardCoordEP4UnitP8FieldPosPillll(void);
+void _ZN9CUtilGame18stepTowardPositionEP4UnitP8FieldPosPiS4_llll(void);
 void _ZN9CUtilGame20calcUnitMaxMoveSpeedEP4Uniti(void);
 void _ZN9CUtilGame20resetUnitThinkActionEP4Uniti(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame21updatePkIdleUnitThinkEP4Unit(void);
-void _ZN9CUtilGame21updateUnitStrideSpeedEP4Unit(void);
 void _ZN9CUtilGame22getUnitThinkActionDataEP4Unit(void);
 void _ZN9CUtilGame22isBallBounceableGroundEi(void);
 void _ZN9CUtilGame18isPeriodTransitionEv(void);
 void _ZN9CUtilGame22updateThrowInUnitThinkEP4Unit(void);
 void _ZN9CUtilGame23isUnitExemptFromEncountEP4Unit(void);
-void _ZN9CUtilGame23updateUnitThinkMovementEP4Unit(void);
 void _ZN9CUtilGame24assignUnitLooseBallChaseEP4Unit(void);
 void _ZN9CUtilGame24calcAcceleratedUnitSpeedEP4Unit(void);
 void _ZN9CUtilGame24isPkKeeperGuaranteedSaveEi(void);
 void _ZN9CUtilGame18updateRestartThinkEP4Unit(void);
-void _ZN9CUtilGame24updateUnitSetPieceMotionEP4Unit(void);
 void _ZN9CUtilGame25isBallGroundTypeCatchableEh(void);
-void _ZN9CUtilGame25updateUnitWaypointArrivalEP4Unit(void);
-void _ZN9CUtilGame26faceUnitTowardOpponentGoalEP4Unit(void);
+void _ZN9CUtilGame14decelerateUnitEP4UnitP8FieldPosPiS4_(void);
 void _ZN9CUtilGame26updateKickoffIdleUnitThinkEP4Unit(void);
 }
 
@@ -331,155 +318,59 @@ BOOL CUtilGame::assignBallInterceptThink(Unit *unit, BallState *ball)
     return found;
 }
 
-#ifdef NONMATCHING
-void CUtilGame::updateUnitSetPieceMotion(Unit *unit)
+#pragma push
+#pragma opt_propagation off
+void CUtilGame::finishUnitActionMotion(Unit *unit)
 {
-    (void)unit;
+    if (!unit->isFieldFlag8()) {
+        return;
+    }
+    const SThinkActionData *action = getUnitThinkActionData(unit);
+    SUnitThinkState *state = unit->thinkState;
+    gLogicThink.getUnitMatchData(unit);
+    int launchFlags = 0;
+    unit->addFieldFlags(1);
+    if (unit->isFieldFlag2()) {
+        if (unit->isActionLocked()) {
+            return;
+        }
+        if (!IsUnitBallHolder(unit)) {
+            faceUnitTowardBall(unit);
+        } else {
+            faceUnitTowardOpponentGoal(unit);
+        }
+        int direction = unit->fieldPresence->direction;
+        int motion = unit->fieldPresence->motionNo;
+        g3DFieldSprite->setUnitMotion(unit, motion, direction, false);
+        return;
+    }
+    if (!(action->flags & 8)) {
+        unit->thinkState->motionComplete = TRUE;
+        unit->addFieldFlags(2);
+        int direction = unit->fieldPresence->direction;
+        int motion = unit->fieldPresence->motionNo;
+        g3DFieldSprite->setUnitMotion(unit, motion, direction, false);
+        return;
+    }
+    if (action->motionType != 4 && action->motionType != 5) {
+        return;
+    }
+    if (IsUnitBallHolder(unit) && state->aim.x != FX32_MIN && state->aim.z != FX32_MIN) {
+        if ((action->flags & 2) && getBallZoneIdx() != 0) {
+            launchFlags = 0x20;
+        }
+        launchShootBall(state->aim.x, state->aim.z, 0, getBallZoneIdx(), 1, 1, launchFlags);
+        InvalidateFieldPos(&state->aim);
+        if ((action->flags & 2) && getBallZoneIdx() != 0) {
+            setBallZoneIdx(0);
+            restartFieldPlayers();
+        }
+    }
+    if (unit->isFieldFlag1() && unit->fieldPresence->motionNo == 0) {
+        unit->addFieldFlags(2);
+    }
 }
-#else
-asm void CUtilGame::updateUnitSetPieceMotion(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    sub sp, sp, #0x10
-    mov r8, r1
-    mov r9, r0
-    mov r0, r8
-    bl _ZN4Unit12isFieldFlag8Ev
-    cmp r0, #0
-    addeq sp, sp, #0x10
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    mov r0, r9
-    mov r1, r8
-    bl _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
-    mov r5, r0
-    ldr r0, =gLogicThink
-    mov r1, r8
-    ldr r6, [r8, #0x88]
-    bl _ZN11CLogicThink16getUnitMatchDataEP4Unit
-    mov r4, #1
-    mov r0, r8
-    mov r1, r4
-    mov r7, #0
-    bl _ZN4Unit13addFieldFlagsEt
-    mov r0, r8
-    bl _ZN4Unit12isFieldFlag2Ev
-    cmp r0, #0
-    beq uusm_L2
-    mov r0, r8
-    bl _ZN4Unit14isActionLockedEv
-    cmp r0, #0
-    addne sp, sp, #0x10
-    ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    mov r0, r8
-    bl _Z16IsUnitBallHolderP4Unit
-    cmp r0, #0
-    mov r0, r9
-    mov r1, r8
-    bne uusm_L0
-    bl _ZN9CUtilGame18faceUnitTowardBallEP4Unit
-    b uusm_L1
-uusm_L0:
-    bl _ZN9CUtilGame26faceUnitTowardOpponentGoalEP4Unit
-uusm_L1:
-    ldr r0, [r8, #0x84]
-    mov r4, #0
-    ldrb r3, [r0, #0x1a]
-    ldrb r2, [r0, #0x1d]
-    ldr r0, =g3DFieldSprite
-    mov r1, r8
-    str r4, [sp]
-    ldr r0, [r0]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
-    add sp, sp, #0x10
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-uusm_L2:
-    ldrh r0, [r5, #0x12]
-    tst r0, #8
-    bne uusm_L3
-    ldr r1, [r8, #0x88]
-    mov r0, r8
-    strb r4, [r1, #0x2f]
-    mov r1, #2
-    bl _ZN4Unit13addFieldFlagsEt
-    ldr r1, [r8, #0x84]
-    ldr r0, =g3DFieldSprite
-    ldrb r3, [r1, #0x1a]
-    ldrb r2, [r1, #0x1d]
-    mov r1, r8
-    str r7, [sp]
-    ldr r0, [r0]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
-    add sp, sp, #0x10
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-uusm_L3:
-    ldrb r0, [r5, #0xd]
-    cmp r0, #4
-    beq uusm_L4
-    cmp r0, #5
-    addne sp, sp, #0x10
-    ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-uusm_L4:
-    mov r0, r8
-    bl _Z16IsUnitBallHolderP4Unit
-    cmp r0, #0
-    ldrne r0, [r6, #8]
-    cmpne r0, #0x80000000
-    ldrne r0, [r6, #0xc]
-    cmpne r0, #0x80000000
-    beq uusm_L6
-    ldrh r0, [r5, #0x12]
-    tst r0, #2
-    beq uusm_L5
-    mov r0, r9
-    bl _ZN9CUtilGame14getBallZoneIdxEv
-    cmp r0, #0
-    movne r7, #0x20
-uusm_L5:
-    mov r0, r9
-    bl _ZN9CUtilGame14getBallZoneIdxEv
-    str r0, [sp]
-    mov r0, #1
-    str r0, [sp, #4]
-    str r0, [sp, #8]
-    str r7, [sp, #0xc]
-    mov r4, #0
-    ldr r1, [r6, #8]
-    ldr r2, [r6, #0xc]
-    mov r0, r9
-    mov r3, r4
-    bl _ZN9CUtilGame15launchShootBallElliiiii
-    add r0, r6, #8
-    bl _Z18InvalidateFieldPosPv
-    ldrh r0, [r5, #0x12]
-    tst r0, #2
-    beq uusm_L6
-    mov r0, r9
-    bl _ZN9CUtilGame14getBallZoneIdxEv
-    cmp r0, #0
-    beq uusm_L6
-    mov r0, r9
-    mov r1, r4
-    bl _ZN9CUtilGame14setBallZoneIdxEi
-    mov r0, r9
-    bl _ZN9CUtilGame19restartFieldPlayersEv
-uusm_L6:
-    mov r0, r8
-    bl _ZN4Unit12isFieldFlag1Ev
-    cmp r0, #0
-    addeq sp, sp, #0x10
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    ldr r0, [r8, #0x84]
-    ldrb r0, [r0, #0x1d]
-    cmp r0, #0
-    addne sp, sp, #0x10
-    ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-    mov r0, r8
-    mov r1, #2
-    bl _ZN4Unit13addFieldFlagsEt
-    add sp, sp, #0x10
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-}
-#endif
+#pragma pop
 
 u16 CUtilGame::getAngleToBall(fx32 x, fx32 y)
 {
@@ -510,121 +401,37 @@ void CUtilGame::faceUnitTowardOpponentGoal(Unit *unit)
     unit->fieldPresence->direction = AngleToDirection(angle);
 }
 
-#ifdef NONMATCHING
-BOOL CUtilGame::stepUnitTowardCoord(Unit *unit, FieldPos *outPos, int *outDir, fx32 fromX, fx32 fromY, fx32 toX, fx32 toY)
+BOOL CUtilGame::stepTowardPosition(Unit *unit, FieldPos *outPos, int *outDir, int *outWaypointIdx, fx32 fromX, fx32 fromZ, fx32 toX, fx32 toZ)
 {
-    (void)unit; (void)outPos; (void)outDir; (void)fromX; (void)fromY; (void)toX; (void)toY;
+    u16 angle = FX_Atan2Idx(toZ - fromZ, toX - fromX);
+    const SThinkActionData *action = getUnitThinkActionData(unit);
+    if (outPos != NULL) {
+        *outPos = unit->fieldPresence->fieldPos;
+    }
+    fx32 speed = updateUnitStrideSpeed(unit);
+    fx32 dx = FX_Mul(speed, FX_CosIdx(angle));
+    fx32 dz = FX_Mul(speed, FX_SinIdx(angle));
+    if (outDir != NULL && !(action->flags & 0x80)) {
+        *outDir = AngleToDirection(angle);
+    }
+    if (speed >= calcExactCoordDist(fromX, fromZ, toX, toZ)) {
+        outPos->x = toX;
+        outPos->z = toZ;
+        if (outDir != NULL && !(action->flags & 0x80)) {
+            if (GetUnitPitchSide(unit) == 0) {
+                unit->fieldPresence->angle = 0xC000;
+                *outDir = AngleToDirection(0xC000);
+            } else {
+                unit->fieldPresence->angle = 0x4000;
+                *outDir = AngleToDirection(0x4000);
+            }
+        }
+        return (action->flags & 0x10) == 0;
+    }
+    outPos->x = fromX + dx;
+    outPos->z = fromZ + dz;
     return FALSE;
 }
-#else
-asm BOOL CUtilGame::stepUnitTowardCoord(Unit *unit, FieldPos *outPos, int *outDir, fx32 fromX, fx32 fromY, fx32 toX, fx32 toY)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #8
-    ldr r7, [sp, #0x40]
-    ldr r6, [sp, #0x38]
-    mov r11, r0
-    ldr r5, [sp, #0x3c]
-    ldr r4, [sp, #0x34]
-    mov r10, r1
-    sub r0, r7, r6
-    sub r1, r5, r4
-    mov r9, r2
-    mov r8, r3
-    bl FX_Atan2Idx
-    str r0, [sp, #4]
-    mov r0, r11
-    mov r1, r10
-    bl _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
-    cmp r9, #0
-    ldrne r1, [r10, #0x84]
-    mov r4, r0
-    ldrne r0, [r1]
-    strne r0, [r9]
-    ldrne r0, [r1, #4]
-    mov r1, r10
-    strne r0, [r9, #4]
-    mov r0, r11
-    bl _ZN9CUtilGame21updateUnitStrideSpeedEP4Unit
-    ldr r1, [sp, #4]
-    ldr r3, =FX_SinCosTable_
-    mov r1, r1, asr #4
-    mov r5, r1, lsl #1
-    add r1, r5, #1
-    mov r2, r1, lsl #1
-    mov r1, r5, lsl #1
-    mov r5, r0
-    ldrsh r2, [r3, r2]
-    ldrsh r0, [r3, r1]
-    smull r1, r2, r5, r2
-    adds r3, r1, #0x800
-    smull r1, r0, r5, r0
-    adc r2, r2, #0
-    adds r1, r1, #0x800
-    mov r6, r3, lsr #0xc
-    adc r0, r0, #0
-    mov r7, r1, lsr #0xc
-    cmp r8, #0
-    orr r6, r6, r2, lsl #20
-    orr r7, r7, r0, lsl #20
-    beq sutc_L0
-    ldrh r0, [r4, #0x12]
-    tst r0, #0x80
-    bne sutc_L0
-    ldr r0, [sp, #4]
-    bl _Z16AngleToDirectiont
-    str r0, [r8]
-sutc_L0:
-    ldr r12, [sp, #0x40]
-    ldr r1, [sp, #0x34]
-    ldr r2, [sp, #0x38]
-    ldr r3, [sp, #0x3c]
-    mov r0, r11
-    str r12, [sp]
-    bl _ZN9CUtilGame18calcExactCoordDistEllll
-    cmp r5, r0
-    blt sutc_L4
-    ldr r1, [sp, #0x3c]
-    ldr r0, [sp, #0x40]
-    str r1, [r9]
-    str r0, [r9, #4]
-    cmp r8, #0
-    beq sutc_L3
-    ldrh r0, [r4, #0x12]
-    tst r0, #0x80
-    bne sutc_L3
-    mov r0, r10
-    bl _Z16GetUnitPitchSideP4Unit
-    cmp r0, #0
-    ldr r1, [r10, #0x84]
-    bne sutc_L1
-    mov r0, #0xc000
-    b sutc_L2
-sutc_L1:
-    mov r0, #0x4000
-sutc_L2:
-    strh r0, [r1, #0x18]
-    bl _Z16AngleToDirectiont
-    str r0, [r8]
-sutc_L3:
-    ldrh r0, [r4, #0x12]
-    add sp, sp, #8
-    tst r0, #0x10
-    moveq r0, #1
-    movne r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-sutc_L4:
-    ldr r1, [sp, #0x34]
-    ldr r0, [sp, #0x38]
-    add r1, r1, r6
-    add r0, r0, r7
-    str r1, [r9]
-    str r0, [r9, #4]
-    mov r0, #0
-    add sp, sp, #8
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
 
 #ifdef NONMATCHING
 void CUtilGame::stepUnitAlongPath(Unit *unit, FieldPos *outPos, int *outDir, int *outFlag)
@@ -920,139 +727,50 @@ suap_L16:
 }
 #endif
 
-#ifdef NONMATCHING
-void CUtilGame::updateUnitWaypointArrival(Unit *unit)
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+BOOL CUtilGame::decelerateUnit(Unit *unit, FieldPos *outPos, int *outDir, int *outWaypointIdx)
 {
-    (void)unit;
+    fx32 maxSpeed = calcUnitMaxMoveSpeed(unit, FALSE);
+    fx32 deceleration = FX_Mul(maxSpeed, FX32_CONST(0.03));
+    const SThinkActionData *action = getUnitThinkActionData(unit);
+    SUnitFieldPresence *presence = unit->fieldPresence;
+    SUnitThinkState *state = unit->thinkState;
+    u16 angle = presence->angle;
+    setUnitMoveSpeed(unit, state->moveSpeed - deceleration);
+    if (unit->thinkState->moveSpeed <= 0) {
+        unit->thinkState->moveSpeed = 0;
+        unit->thinkState->accelSpeed = 0;
+        *outPos = unit->fieldPresence->fieldPos;
+        *outWaypointIdx = unit->thinkState->waypointCount;
+        return TRUE;
+    }
+    unit->thinkState->accelSpeed = -deceleration;
+    fx32 speed = unit->thinkState->moveSpeed;
+    fx32 dx = FX_Mul(speed, FX_CosIdx(angle));
+    fx32 dz = FX_Mul(speed, FX_SinIdx(angle));
+    if (outDir != NULL && !(action->flags & 0x80)) {
+        *outDir = AngleToDirection(angle);
+    }
+    outPos->x = dx + unit->getFieldX();
+    outPos->z = dz + unit->getFieldZ();
+    unit->addFieldFlags(4);
+    if (speed < FX_Mul(maxSpeed, FX32_CONST(0.3))) {
+        g3DFieldSprite->setUnitMotion(unit, 0, *outDir, false);
+    }
+    return FALSE;
 }
-#else
-asm void CUtilGame::updateUnitWaypointArrival(Unit *unit)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #8
-    mov r7, #0
-    mov r5, r2
-    mov r2, r7
-    mov r8, r0
-    mov r6, r1
-    mov r4, r3
-    bl _ZN9CUtilGame20calcUnitMaxMoveSpeedEP4Uniti
-    mov r11, r0
-    mov r0, #0x7b
-    umull r3, r2, r11, r0
-    mov r1, r11, asr #0x1f
-    mla r2, r1, r0, r2
-    adds r3, r3, #0x800
-    adc r1, r2, #0
-    mov r9, r3, lsr #0xc
-    orr r9, r9, r1, lsl #20
-    mov r0, r8
-    mov r1, r6
-    mov r10, #0x800
-    bl _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
-    str r0, [sp, #4]
-    ldr r2, [r6, #0x84]
-    mov r0, r8
-    ldr r1, [r6, #0x88]
-    ldrh r8, [r2, #0x18]
-    ldr r2, [r1, #0x10]
-    mov r1, r6
-    sub r2, r2, r9
-    bl _ZN9CUtilGame16setUnitMoveSpeedEP4Unitl
-    ldr r2, [r6, #0x88]
-    ldr r0, [r2, #0x10]
-    cmp r0, #0
-    bgt uuwa_L0
-    str r7, [r2, #0x10]
-    ldr r0, [r6, #0x88]
-    ldr r1, [sp, #0x30]
-    str r7, [r0, #0x18]
-    ldr r3, [r6, #0x84]
-    add sp, sp, #8
-    ldr r2, [r3]
-    mov r0, #1
-    str r2, [r5]
-    ldr r2, [r3, #4]
-    str r2, [r5, #4]
-    ldr r2, [r6, #0x88]
-    ldrb r2, [r2, #0x85]
-    str r2, [r1]
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-uuwa_L0:
-    mov r0, r8, asr #4
-    mov r1, r0, lsl #1
-    rsb r0, r9, #0
-    str r0, [r2, #0x18]
-    add r2, r1, #1
-    ldr r0, [r6, #0x88]
-    ldr r3, =FX_SinCosTable_
-    mov r2, r2, lsl #1
-    mov r1, r1, lsl #1
-    ldrsh r2, [r3, r2]
-    ldr r9, [r0, #0x10]
-    ldrsh r0, [r3, r1]
-    smull r1, r12, r9, r2
-    adds r1, r1, r10
-    smull r3, r2, r9, r0
-    adc r0, r12, r7
-    adds r3, r3, r10
-    mov r10, r1, lsr #0xc
-    adc r1, r2, r7
-    mov r7, r3, lsr #0xc
-    cmp r4, #0
-    orr r10, r10, r0, lsl #20
-    orr r7, r7, r1, lsl #20
-    beq uuwa_L1
-    ldr r0, [sp, #4]
-    ldrh r0, [r0, #0x12]
-    tst r0, #0x80
-    bne uuwa_L1
-    mov r0, r8
-    bl _Z16AngleToDirectiont
-    str r0, [r4]
-uuwa_L1:
-    ldr r1, [r6, #0x84]
-    mov r0, r6
-    ldr r2, [r1]
-    mov r1, #4
-    add r2, r10, r2
-    str r2, [r5]
-    ldr r2, [r6, #0x84]
-    ldr r2, [r2, #4]
-    add r2, r7, r2
-    str r2, [r5, #4]
-    bl _ZN4Unit13addFieldFlagsEt
-    ldr r0, =0x000004CD
-    mov r1, r11, asr #0x1f
-    umull r3, r2, r11, r0
-    adds r3, r3, #0x800
-    mla r2, r1, r0, r2
-    adc r0, r2, #0
-    mov r1, r3, lsr #0xc
-    orr r1, r1, r0, lsl #20
-    cmp r9, r1
-    mov r2, #0
-    bge uuwa_L2
-    ldr r0, =g3DFieldSprite
-    str r2, [sp]
-    ldr r0, [r0]
-    ldr r3, [r4]
-    mov r1, r6
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
-uuwa_L2:
-    mov r0, #0
-    add sp, sp, #8
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-}
-#endif
+#pragma pop
 
 #ifdef NONMATCHING
-void CUtilGame::updateUnitThinkMovement(Unit *unit)
+BOOL CUtilGame::stepUnitMovement(Unit *unit, FieldPos *outPos, int *outDir, int *outWaypointIdx)
 {
-    (void)unit;
+    (void)unit; (void)outPos; (void)outDir; (void)outWaypointIdx;
+    return FALSE;
 }
 #else
-asm void CUtilGame::updateUnitThinkMovement(Unit *unit)
+asm BOOL CUtilGame::stepUnitMovement(Unit *unit, FieldPos *outPos, int *outDir, int *outWaypointIdx)
 {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #0x44
@@ -1111,7 +829,7 @@ asm void CUtilGame::updateUnitThinkMovement(Unit *unit)
     mov r1, r9
     mov r2, r8
     str r7, [sp]
-    bl _ZN9CUtilGame25updateUnitWaypointArrivalEP4Unit
+    bl _ZN9CUtilGame14decelerateUnitEP4UnitP8FieldPosPiS4_
     add sp, sp, #0x44
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 uutm_L0:
@@ -1144,7 +862,7 @@ uutm_L1:
     mov r1, r9
     mov r2, r8
     str r7, [sp]
-    bl _ZN9CUtilGame25updateUnitWaypointArrivalEP4Unit
+    bl _ZN9CUtilGame14decelerateUnitEP4UnitP8FieldPosPiS4_
     add sp, sp, #0x44
     mov r0, #0
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -1408,7 +1126,7 @@ uutm_L18:
     mov r1, r9
     mov r2, r8
     str r4, [sp, #0x10]
-    bl _ZN9CUtilGame19stepUnitTowardCoordEP4UnitP8FieldPosPillll
+    bl _ZN9CUtilGame18stepTowardPositionEP4UnitP8FieldPosPiS4_llll
     add sp, sp, #0x44
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 uutm_L19:
@@ -1741,156 +1459,70 @@ uutm_L34:
 }
 #endif
 
-#ifdef NONMATCHING
-void CUtilGame::updateUnitBallPossessionThink(Unit *unit)
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+void CUtilGame::updateUnitMovementMotion(Unit *unit)
 {
-    (void)unit;
+    if (unit->isFieldFlag8()) {
+        return;
+    }
+    FieldPos position;
+    int direction;
+    int waypoint;
+    InvalidateFieldPos(&position);
+    const SThinkActionData *action = getUnitThinkActionData(unit);
+    isBallChaseAction(action);
+    BOOL arrived = stepUnitMovement(unit, &position, &direction, &waypoint) != 0;
+    SUnitFieldPresence *presence = unit->fieldPresence;
+    fx32 z = position.z;
+    fx32 x = position.x;
+    presence->pos.x = x;
+    presence->pos.y = z;
+    if (action->flags & 0x80) {
+        direction = unit->fieldPresence->direction;
+    } else {
+        unit->setDirection(direction & 7, FALSE);
+    }
+    unit->thinkState->waypointIdx = waypoint;
+    if (arrived) {
+        unit->addFieldFlags(8);
+        if (action->actionId == 10) {
+            unit->clearWaypoints();
+        }
+    }
+    if (arrived && !(action->flags & 0x10)) {
+        if (action->flags & 8) {
+            finishUnitActionMotion(unit);
+        } else {
+            g3DFieldSprite->setUnitMotion(unit, action->idleMotion, direction, false);
+        }
+        return;
+    }
+    u8 motion = unit->fieldPresence->motionNo;
+    if (motion == 2 || motion == 3 || motion == 8) {
+        int currentMotion = unit->fieldPresence->motionNo;
+        g3DFieldSprite->setUnitMotion(unit, currentMotion, direction, false);
+        return;
+    }
+    if (!unit->isFieldFlag4()) {
+        g3DFieldSprite->setUnitMotion(unit, action->idleMotion, direction, false);
+        return;
+    }
+    if (action->moveMotion == 9) {
+        if (GetUnitPitchSide(unit) == 0) {
+            direction = 0;
+        } else {
+            direction = 4;
+        }
+    }
+    if (!arrived) {
+        g3DFieldSprite->setUnitMotion(unit, action->moveMotion, direction, false);
+    } else {
+        g3DFieldSprite->setUnitMotion(unit, action->idleMotion, direction, false);
+    }
 }
-#else
-asm void CUtilGame::updateUnitBallPossessionThink(Unit *unit)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
-    sub sp, sp, #0x14
-    mov r7, r1
-    mov r8, r0
-    mov r0, r7
-    ldr r9, =g3DFieldSprite
-    mov r4, #0
-    bl _ZN4Unit12isFieldFlag8Ev
-    cmp r0, #0
-    addne sp, sp, #0x14
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, pc}
-    add r6, sp, #0xc
-    mov r0, r6
-    bl _Z18InvalidateFieldPosPv
-    mov r0, r8
-    mov r1, r7
-    bl _ZN9CUtilGame22getUnitThinkActionDataEP4Unit
-    mov r5, r0
-    mov r0, r8
-    mov r1, r5
-    bl _ZN9CUtilGame17isBallChaseActionEPK16SThinkActionData
-    add r1, sp, #4
-    str r1, [sp]
-    mov r2, r6
-    mov r0, r8
-    mov r1, r7
-    add r3, sp, #8
-    bl _ZN9CUtilGame23updateUnitThinkMovementEP4Unit
-    cmp r0, #0
-    mov r6, #1
-    ldr r2, [r7, #0x84]
-    ldr r1, [sp, #0x10]
-    ldr r0, [sp, #0xc]
-    moveq r6, r4
-    stmia r2, {r0, r1}
-    ldrh r0, [r5, #0x12]
-    tst r0, #0x80
-    ldrne r0, [r7, #0x84]
-    ldrneb r0, [r0, #0x1a]
-    strne r0, [sp, #8]
-    bne uubp_L0
-    ldr r1, [sp, #8]
-    mov r0, r7
-    and r1, r1, #7
-    mov r2, #0
-    bl _ZN4Unit12setDirectionEhi
-uubp_L0:
-    ldr r1, [sp, #4]
-    ldr r0, [r7, #0x88]
-    cmp r6, #0
-    strb r1, [r0, #0x84]
-    beq uubp_L1
-    mov r0, r7
-    mov r1, #8
-    bl _ZN4Unit13addFieldFlagsEt
-    ldrsh r0, [r5]
-    cmp r0, #0xa
-    bne uubp_L1
-    mov r0, r7
-    bl _ZN4Unit14clearWaypointsEv
-uubp_L1:
-    cmp r6, #0
-    beq uubp_L3
-    ldrh r0, [r5, #0x12]
-    tst r0, #0x10
-    bne uubp_L3
-    tst r0, #8
-    beq uubp_L2
-    mov r0, r8
-    mov r1, r7
-    bl _ZN9CUtilGame24updateUnitSetPieceMotionEP4Unit
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-uubp_L2:
-    str r4, [sp]
-    ldrb r2, [r5, #0xa]
-    ldr r0, [r9]
-    ldr r3, [sp, #8]
-    mov r1, r7
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-uubp_L3:
-    ldr r0, [r7, #0x84]
-    ldrb r0, [r0, #0x1d]
-    cmp r0, #2
-    cmpne r0, #3
-    cmpne r0, #8
-    bne uubp_L4
-    ldr r0, [r7, #0x84]
-    mov r1, r7
-    ldrb r2, [r0, #0x1d]
-    str r4, [sp]
-    ldr r0, [r9]
-    ldr r3, [sp, #8]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-uubp_L4:
-    mov r0, r7
-    bl _ZN4Unit12isFieldFlag4Ev
-    cmp r0, #0
-    bne uubp_L5
-    str r4, [sp]
-    ldrb r2, [r5, #0xa]
-    ldr r0, [r9]
-    ldr r3, [sp, #8]
-    mov r1, r7
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-uubp_L5:
-    ldrb r0, [r5, #0xb]
-    cmp r0, #9
-    bne uubp_L6
-    mov r0, r7
-    bl _Z16GetUnitPitchSideP4Unit
-    cmp r0, #0
-    streq r4, [sp, #8]
-    movne r0, #4
-    strne r0, [sp, #8]
-uubp_L6:
-    cmp r6, #0
-    str r4, [sp]
-    bne uubp_L7
-    ldrb r2, [r5, #0xb]
-    ldr r0, [r9]
-    ldr r3, [sp, #8]
-    mov r1, r7
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-uubp_L7:
-    ldrb r2, [r5, #0xa]
-    ldr r0, [r9]
-    ldr r3, [sp, #8]
-    mov r1, r7
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-}
-#endif
+#pragma pop
 
 void CUtilGame::assignUnitLooseBallChase(Unit *unit)
 {

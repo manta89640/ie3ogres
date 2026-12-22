@@ -64,7 +64,7 @@ there are many ways to contribute to this project:
 
 - `CUtilGame::findNearestUnitsToPos`, `CUtilGame::getTeamOffsideLineY`, `CUtilGame::clampStepTowardTarget`, `CUtilGame::comparePassCandidateScore`, `CUtilGame::findThroughPassTargetPos`, `CUtilGame::evalPassTargetScore`, `CUtilGame::findBestPassTarget` (`src/match/CUtilGameOffsideTarget.cpp`, `overlay132`): 7 of 19 functions under `NONMATCHING` (12/19 matched 100% in pure C++: `applyShootStunToUnits`, `getUnitDistanceRankToPos`, `getUnitOffsideLineY`, `resetAllUnitTargets`, `triggerActionFlagUnits`, `isSetPieceBallZone`, `getTeamOffsideLineYCached`, `getGoalNetDepthY`, `getGoalLineY`, `clampPosInsetFromField`, `getForwardPosFromBall`, `getRandomForwardPosFromBall`).
 
-- `CUtilGame::calcBallInterceptPoint`, `CUtilGame::updateUnitSetPieceMotion`, `CUtilGame::stepUnitTowardCoord`, `CUtilGame::stepUnitAlongPath`, `CUtilGame::updateUnitWaypointArrival`, `CUtilGame::updateUnitThinkMovement`, `CUtilGame::updateUnitBallPossessionThink`, `CUtilGame::setUnitThinkTarget`, `CUtilGame::updateGoalkeeperThink` (`src/match/CUtilGameUnitPath.cpp`, `overlay132`): 9 of 22 functions under `NONMATCHING` (13/22 matched in C++).
+- `CUtilGame::calcBallInterceptPoint`, `CUtilGame::stepUnitAlongPath`, `CUtilGame::stepUnitMovement`, `CUtilGame::setUnitThinkTarget`, `CUtilGame::updateGoalkeeperThink` (`src/match/CUtilGameUnitPath.cpp`, `overlay132`): 5 of 22 functions under `NONMATCHING` (17/22 matched in C++).
 
 - `CUtilGame::getUnitKickAccuracy` (`src/match/CUtilGameCore.cpp`, `overlay132`): 1 of 25 functions under `NONMATCHING` (24/25 matched 100% in pure C++).
 

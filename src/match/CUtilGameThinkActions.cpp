@@ -227,7 +227,7 @@ void _ZN9CUtilGame24rollUnitPassTargetChanceEP4Unit(void);
 void _ZN9CUtilGame24setUnitDribbleHoldActionEP4Uniti(void);
 void _ZN9CUtilGame24triggerCpuAutoShootCheckEv(void);
 void _ZN9CUtilGame18projectWithinRangeEP8FieldPosS1_S1_l(void);
-void _ZN9CUtilGame24updateUnitSetPieceMotionEP4Unit(void);
+void _ZN9CUtilGame22finishUnitActionMotionEP4Unit(void);
 void _ZN9CUtilGame25activateCommandEventTimerEiii(void);
 void _ZN9CUtilGame25applyTacticsMoveModifierAEP4UnitP8FieldPos(void);
 void _ZN9CUtilGame25applyTacticsMoveModifierBEP4UnitP8FieldPos(void);
@@ -245,7 +245,7 @@ void _ZN9CUtilGame26updateKickoffIdleUnitThinkEP4Unit(void);
 void _ZN9CUtilGame27calcUnitFormationMoveTargetEP4UnitP8FieldPosS2_i(void);
 void _ZN9CUtilGame27getRandomForwardPosFromBallEP4UnitlP8FieldPos(void);
 void _ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit(void);
-void _ZN9CUtilGame29updateUnitBallPossessionThinkEP4Unit(void);
+void _ZN9CUtilGame24updateUnitMovementMotionEP4Unit(void);
 void _fadd(void);
 void _ffix(void);
 void _fflt(void);
@@ -1826,10 +1826,10 @@ L__ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit__02151908:
     mov r0, r7
     mov r1, r6
     beq L__ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit__02151928
-    bl _ZN9CUtilGame24updateUnitSetPieceMotionEP4Unit
+    bl _ZN9CUtilGame22finishUnitActionMotionEP4Unit
     b L__ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit__0215192C
 L__ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit__02151928:
-    bl _ZN9CUtilGame29updateUnitBallPossessionThinkEP4Unit
+    bl _ZN9CUtilGame24updateUnitMovementMotionEP4Unit
 L__ZN9CUtilGame27updateUnitDistanceRankEntryEP4Unit__0215192C:
     mov r0, r6
     bl _ZN4Unit12isFieldFlag2Ev

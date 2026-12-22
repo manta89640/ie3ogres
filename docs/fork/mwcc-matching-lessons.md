@@ -848,3 +848,9 @@ and shortens each function by eight bytes.
 Advance the goal pointer alongside the loop counter. Disabling loop rotation
 and common subexpressions preserves the three separate multiplies for the
 six-byte away-player records. Cache the saved roster before the restore loop.
+
+### Field position stores
+
+In `updateUnitMovementMotion`, cache the field presence and load z before x
+from the output position. Disabling common subexpressions and propagation
+produces the original `stmia` for the pair.

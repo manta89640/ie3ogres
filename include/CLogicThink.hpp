@@ -101,7 +101,11 @@ struct SThinkActionData {
     s16 actionId;
     u8 actionHeader[6];
     u8 actionDuration;
-    u8 actionParams[5];
+    u8 motionParam;
+    u8 idleMotion;
+    u8 moveMotion;
+    u8 motionMode;
+    u8 motionType;
     u8 walkSpeedScale;
     u8 sprintSpeedScale;
     u8 actionMid[0x02];

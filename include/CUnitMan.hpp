@@ -106,7 +106,7 @@ typedef struct SUnitFieldPresence {
 
 typedef struct SUnitThinkState {
     SVec2Fx32 targetPos;
-    u8 motionHeader[0x08];
+    FieldPos aim;
     fx32 moveSpeed;
     fx32 displaySpeed;
     fx32 accelSpeed;
@@ -123,7 +123,9 @@ typedef struct SUnitThinkState {
     u16 actionParamB;
     u8 thinkSlot;
     u8 stridePhase;
-    u8 extraFlags[4];
+    s8 targetSlot;
+    u8 motionComplete;
+    u8 motionFlags[2];
     u16 forcedCmdId;
     SVec2Fx32 waypoints[10];
     u8 waypointIdx;

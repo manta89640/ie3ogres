@@ -210,3 +210,4 @@
 | 2026-12-22 | CSceneScriptThreadStage.cpp | Matched map object loading. Read the node name once to handle both script sentinel values and the name lookup. | decompile CSceneScriptThreadStage.cpp |
 | 2026-12-22 | CUtilGameUnitPath.cpp | Matched the restart dispatcher, throw-in and free-kick decisions, ball interception and loose-ball chase. Typed the receiver and run targets and the action repeat count. | decompile CUtilGameUnitPath.cpp |
 | 2026-12-22 | CUtilGameShootAndClock.cpp | Matched match snapshot save and restore, the 64-entry goal log, away roster recovery and the masked player ID lookup. | decompile CUtilGameShootAndClock.cpp |
+| 2026-12-22 | CUtilGameUnitPath.cpp | Matched the direct movement step, deceleration, movement animation and action completion. Identified the aim point, target slot, motion types and waypoint output. | decompile CUtilGameUnitPath.cpp |
