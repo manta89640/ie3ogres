@@ -67,7 +67,7 @@ def stadium():
             rafter(lambda y, r: point(x, y, r))
             if j % 2 and abs(x) > 7:
                 entrance(x+2.6)
-            light_bay = j % 2 == 0 if side % 2 else abs(x) > 21
+            light_bay = j % 2 == 0 if side % 2 else abs(x) > 30
             if j and light_bay:
                 face('rib', x-1, x+1, (52, 15), (58, 14))
                 face('lamps', x-4, x+4, (56, 14), (60, 15), repeat=2)
@@ -86,18 +86,18 @@ def stadium():
                 for y in (7, 10, 13, 16):
                     setback = 18 + (y-4)*23/14
                     face('fence', -length, length, (y, setback), (y+1, setback), repeat=18, top=.66, bottom=.58)
-            face('screen', -20, 20, (39, 13), (58, 14))
-            face('housing', -20, 20, (39, 13), (39, 17), repeat=4, top=.47, bottom=.78)
-            face('housing', -20, 20, (58, 14), (58, 18), repeat=4)
-            face('housing', -20, 20, (39, 17), (58, 18), repeat=4, top=.62, bottom=.54)
-            for x in (-20, 20):
-                panel('housing', point(x, 39, 13), point(x, 39, 17), point(x, 58, 18), point(x, 58, 14))
+            face('screen', -25.5, 25.5, (41, 13), (58, 14))
+            face('housing', -25.5, 25.5, (41, 13), (41, 17), repeat=5, top=.47, bottom=.78)
+            face('housing', -25.5, 25.5, (58, 14), (58, 18), repeat=5)
+            face('housing', -25.5, 25.5, (41, 17), (58, 18), repeat=5, top=.62, bottom=.54)
+            for x in (-25.5, 25.5):
+                panel('housing', point(x, 41, 13), point(x, 41, 17), point(x, 58, 18), point(x, 58, 14))
             for x in (-68, 68):
                 face('canopy', x-.12, x+.12, (0, 0), (4, 0))
                 tip = x + (2 if x > 0 else -2)
                 panel('flag', point(x, 2.7, 0), point(tip, 2.7, .6), point(tip, 4, .6), point(x, 4, 0))
             for x in (-17, 17):
-                panel('rib', point(x, 40, 17), point(x, 49, 29), point(x, 53, 29), point(x, 45, 17))
+                panel('rib', point(x, 42, 17), point(x, 49, 29), point(x, 53, 29), point(x, 45, 17))
                 face('rib', x-1, x+1, (43, 18), (59, 18))
         elif side == 1:
             for l, r in ((-length, -36), (36, length)):

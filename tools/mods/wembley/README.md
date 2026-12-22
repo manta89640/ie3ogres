@@ -6,6 +6,8 @@ The [StadiumDB panoramas](https://stadiumdb.com/stadiums/eng/wembley_national_st
 
 Edit the stand profiles in `tools/mods/wembley.py` and the 16-colour indexed PNGs in this directory. All three tiers use the opaque `terrace` crowd. The upright front rows use `supporters`, with transparent index zero around heads, scarves and England flags. The `bench` sheet shows seated groups. The overhead model changes the dugouts while retaining the stock pitch texture, markings and palette.
 
+The two `screen` faces use a perspective-corrected crop of [The FA’s photograph of Wembley at dusk](https://www.thefa.com/news/2020/mar/13/fa-premier-league-efl-statement-football-suspended-130320). The 128 × 64 texture maps to a 54:19 housing. The white background is dimmed to reduce glare in play.
+
 From the project root, rebuild and verify with
 
 ```sh

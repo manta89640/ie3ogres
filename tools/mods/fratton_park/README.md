@@ -8,6 +8,8 @@ The [South Stand plans, pages 35–36](https://portsmouth.moderngov.co.uk/docume
 
 Edit the 16-colour indexed PNGs at their current size. The opaque `terrace` sheet covers the sloped stands. The upright `supporters` panels use transparent index zero around the front rows and flags. The `bench` sheet shows substitutes and staff. Each half of `honours` occupies one panel beside the Fratton End sign, with Jimmy Dickinson on the left and the crest on the right. The overhead pitch uses `dugouts`. The shared builder in `tools/mods/stadium.py` keeps the original pitch markings, lamps, sky and goal nodes.
 
+The Milton End `screen` uses a perspective-corrected crop of [Derby County’s photograph of the board at Fratton Park](https://www.dcfc.co.uk/news/2026/02/fixture-news-portsmouth-away-clash-selected-for-live-broadcast). It keeps the badge and blue LED background inside the central 17:8 area of the display.
+
 From the project root, rebuild and verify with
 
 ```sh

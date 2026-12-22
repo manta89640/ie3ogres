@@ -70,12 +70,12 @@ def stadium():
             face('lamps', x-4, x+4, (height-2, 8), (height+2, 13), repeat=2)
 
         if end:
-            face('screen', -27, 27, (54, 62), (79, 63))
-            face('soffit', -27, 27, (79, 63), (79, 97), repeat=4, top=.45)
+            face('screen', -27, 27, (56, 62), (75, 63))
+            face('soffit', -27, 27, (75, 63), (75, 91), repeat=4, top=.45)
             for sign in (-1, 1):
                 x = 27*sign
-                panel('wall', point(x, 54, 62), point(x, 54, 95), point(x, 79, 97),
-                      point(x, 79, 63), bottom=.41, top=.76)
+                panel('wall', point(x, 56, 62), point(x, 56, 65), point(x, 75, 91),
+                      point(x, 75, 63), bottom=.41, top=.76)
                 x = sign*68
                 face('steel', x-.14, x+.14, (0, 0), (4, 0))
                 panel('flag', point(x, 2.5, 0), point(x+2*sign, 2.5, .7),
