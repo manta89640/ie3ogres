@@ -1917,11 +1917,6 @@ def _mix_layers(archive, entries, layers, out_rate=22050):
     base_entry, _, base_splits = _extract_sample(archive, entries, layers[0][0], layers[0][1])
     decoded, length = [], 0
     for layer in layers:
-        if callable(layer):
-            pcm = layer(out_rate)
-            length = max(length, len(pcm))
-            decoded.append((0, 1, pcm))
-            continue
         bank, sid, off_ms, gain = layer[:4]
         pitch = layer[4] if len(layer) > 4 else 1.0
         max_ms = layer[5] if len(layer) > 5 else None
@@ -1946,6 +1941,8 @@ def _mix_layers(archive, entries, layers, out_rate=22050):
         if mode == "up" and pcm:
             pcm = [x * (0.16 + 1.04 * (i / max(1, len(pcm) - 1)) ** 1.25) for i, x in enumerate(pcm)]
         off = int(out_rate * off_ms / 1000)
+        if callable(mode):
+            pcm = [x * mode((off + i) / out_rate) for i, x in enumerate(pcm)]
         length = max(length, off + len(pcm))
         decoded.append((off, gain, pcm))
     mixed = [0.0] * length

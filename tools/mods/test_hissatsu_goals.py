@@ -83,21 +83,23 @@ def test_bloom_goal_audio():
             assert sample == expected, name
             if name == "snap":
                 rate = struct.unpack_from("<I", entry, 0x20)[0]
-                check_net_strain(kit.dse_decode_adpcm(sample), rate)
+                check_net_energy(kit.dse_decode_adpcm(sample), rate)
 
 
-def check_net_strain(samples, rate):
-    def rms(frame):
+def check_net_energy(samples, rate):
+    def rms(frame, width=2):
         start = round((frame-goals.BLOOM_CONTACT)*rate/30)
-        window = samples[start:start+round(2*rate/30)]
+        window = samples[start:start+round(width*rate/30)]
         return (sum(x*x for x in window)/len(window))**.5
 
     impact = rms(goals.BLOOM_CONTACT)
     for beat in goals.RELEASES[1:]:
-        assert rms(beat-6)*1.3 < rms(beat) < impact*.4
-    for f in range(goals.RELEASES[1]-6, goals.RELEASES[-1]+2, 2):
-        assert impact*.06 < rms(f) < impact*.4
-    assert rms(goals.END-7) < impact*.02
+        assert rms(beat-1, 4) > 1.12*rms(beat-8, 4)
+    for f in range(goals.RELEASES[1]-8, goals.RELEASES[-1]+3):
+        level = rms(f)
+        assert impact*.2 < level < impact*.65, f
+        assert level < 1.75*rms(f-2), f
+    assert rms(goals.END-7) < impact*.025
 
 
 def test_bloom_goal_impact():
