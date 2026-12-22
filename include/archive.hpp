@@ -10,8 +10,8 @@ typedef struct {
     void *data;
     size_t size;
     u8 available;
-    u8 unk_9;
-    u8 unk_a;
+    u8 fileBacked;
+    u8 ownsData;
     u8 pad_b;
 } SFileData;
 

@@ -135,7 +135,7 @@ FUN_ov131_0213ae58: ; 0x0213AE58
 	strb r1, [r3, #0x1ad]
 	strb r2, [r3, #0x1ac]
 	bx lr
-_0213AE6C: .word unk_020A1640
+_0213AE6C: .word gRouteTeamState
 	arm_func_end FUN_ov131_0213ae58
 
 	arm_func_start FUN_ov131_0213ae70
@@ -217,7 +217,7 @@ _0213AF68:
 	add sp, sp, #0x54
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0213AF88: .word gAllocator
-_0213AF8C: .word unk_020A1640
+_0213AF8C: .word gRouteTeamState
 _0213AF90: .word ov131_0214C864
 _0213AF94: .word gLogicThink
 	arm_func_end FUN_ov131_0213ae70
@@ -8452,7 +8452,7 @@ _021421C8: .word gGameData
 _021421CC: .word 0x000003E7
 _021421D0: .word 0x91A2B3C5
 _021421D4: .word 0x88888889
-_021421D8: .word unk_020A1640
+_021421D8: .word gRouteTeamState
 _021421DC: .word unk_020A0B40
 _021421E0: .word gLogicThink
 _021421E4: .word gSpecialRuleCtxB
@@ -8461,8 +8461,8 @@ _021421EC: .word gSpecialRuleCtxA
 _021421F0: .word unk_020A108A
 	arm_func_end FUN_ov131_02141e78
 
-	arm_func_start FUN_ov131_021421f4
-FUN_ov131_021421f4: ; 0x021421F4
+	arm_func_start _ZN10CUtilLogic13loadSavedTeamEh
+_ZN10CUtilLogic13loadSavedTeamEh: ; 0x021421F4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r7, r1
 	add r1, r7, #3
@@ -8527,7 +8527,7 @@ _021422C0:
 _021422D8: .word gLogicThink
 _021422DC: .word unk_020A1656
 _021422E0: .word unk_020A165C
-	arm_func_end FUN_ov131_021421f4
+	arm_func_end _ZN10CUtilLogic13loadSavedTeamEh
 
 	arm_func_start FUN_ov131_021422e4
 FUN_ov131_021422e4: ; 0x021422E4
@@ -9398,7 +9398,7 @@ _02142ECC:
 	str r1, [r0, #0x2b8]
 	add sp, sp, #0xc8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02142EE8: .word unk_020A1640
+_02142EE8: .word gRouteTeamState
 _02142EEC: .word 0x00000888
 _02142EF0: .word gAllocator
 _02142EF4: .word unk_020A0700
@@ -10534,7 +10534,7 @@ FUN_ov131_02143ec4: ; 0x02143EC4
 	ldrhs r0, _02143F04 ; =0x000003E7
 	strhsh r0, [r1, #4]
 	bx lr
-_02143F00: .word unk_020A1640
+_02143F00: .word gRouteTeamState
 _02143F04: .word 0x000003E7
 	arm_func_end FUN_ov131_02143ec4
 
@@ -14913,7 +14913,7 @@ FUN_ov131_02147b58: ; 0x02147B58
 	ldr r0, _02147BE8 ; =gLogicThink
 	mov r1, r1, lsl #0x10
 	mov r1, r1, lsr #0x10
-	bl FUN_020737f0
+	bl _ZN11CLogicThink13setRouteMatchEt
 	ldr r2, [sp, #4]
 	ldr r1, _02147BEC ; =0x020A1740
 	ldr r0, _02147BF0 ; =0x020A1640
@@ -14926,8 +14926,8 @@ FUN_ov131_02147b58: ; 0x02147B58
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02147BE8: .word gLogicThink
-_02147BEC: .word unk_020A1740
-_02147BF0: .word unk_020A1640
+_02147BEC: .word gRouteMatchState
+_02147BF0: .word gRouteTeamState
 	arm_func_end FUN_ov131_02147b58
 
 	arm_func_start FUN_ov131_02147bf4
@@ -15095,7 +15095,7 @@ _02147E24:
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02147E3C: .word unk_020A1640
+_02147E3C: .word gRouteTeamState
 	arm_func_end FUN_ov131_02147db8
 
 	arm_func_start FUN_ov131_02147e40
@@ -15128,7 +15128,7 @@ FUN_ov131_02147e40: ; 0x02147E40
 	mov r0, #1
 	add sp, sp, #0x80
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02147EB0: .word unk_020A1640
+_02147EB0: .word gRouteTeamState
 	arm_func_end FUN_ov131_02147e40
 
 	arm_func_start FUN_ov131_02147eb4

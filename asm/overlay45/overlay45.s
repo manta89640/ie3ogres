@@ -1844,7 +1844,7 @@ _0211B828: .word gKeysRepeated
 _0211B82C: .word gSprAnimCtrl
 _0211B830: .word gSprButtonCtrl
 _0211B834: .word gAudioPlayer
-_0211B838: .word unk_020A1640
+_0211B838: .word gRouteTeamState
 _0211B83C: .word gSceneParams
 _0211B840: .word gRpgWorld
 _0211B844: .word 0x00000162
@@ -2020,7 +2020,7 @@ _0211BAB4: .word gSceneParams
 _0211BAB8: .word g3DPlaneCtrl
 _0211BABC: .word gRpgWorld
 _0211BAC0: .word 0x0000015E
-_0211BAC4: .word unk_020A1640
+_0211BAC4: .word gRouteTeamState
 	arm_func_end FUN_ov45_0211b918
 
 	arm_func_start FUN_ov45_0211bac8

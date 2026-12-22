@@ -1981,7 +1981,7 @@ _02061AF8:
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02061B20: .word 0x00005258
-_02061B24: .word unk_020A1640
+_02061B24: .word gRouteTeamState
 _02061B28: .word unk_020B5C60
 _02061B2C: .word unk_02090FD0
 _02061B30: .word 0x00007F80
@@ -2799,7 +2799,7 @@ _020626B8: .word unk_020A1240
 _020626BC: .word gTaisenRouteProgress
 _020626C0: .word unk_020A1540
 _020626C4: .word unk_020A1612
-_020626C8: .word unk_020A1640
+_020626C8: .word gRouteTeamState
 _020626CC: .word unk_020A1664
 _020626D0: .word unk_020A17A8
 _020626D4: .word gRpgWorld
@@ -2808,7 +2808,7 @@ _020626DC: .word gAudioPlayer
 _020626E0: .word gLogicThink
 _020626E4: .word g2DAdventureLogic
 _020626E8: .word g3DGameMapObject
-_020626EC: .word unk_020A1740
+_020626EC: .word gRouteMatchState
 _020626F0: .word unk_020A17C1
 	arm_func_end FUN_020620f8
 
@@ -2856,7 +2856,7 @@ FUN_020626f4: ; 0x020626F4
 	bl FUN_0206208c
 	ldmfd sp!, {r3, r4, r5, pc}
 _02062798: .word 0x0000FFC0
-_0206279C: .word unk_020A1640
+_0206279C: .word gRouteTeamState
 _020627A0: .word gGameData
 	arm_func_end FUN_020626f4
 
@@ -3401,10 +3401,10 @@ _02062F50: .word unk_020A1240
 _02062F54: .word gTaisenRouteProgress
 _02062F58: .word unk_020A1540
 _02062F5C: .word unk_020A1612
-_02062F60: .word unk_020A1640
+_02062F60: .word gRouteTeamState
 _02062F64: .word unk_020A1664
 _02062F68: .word unk_020A17A8
-_02062F6C: .word unk_020A1740
+_02062F6C: .word gRouteMatchState
 _02062F70: .word unk_020A17C1
 _02062F74: .word gRpgWorld
 _02062F78: .word gPlayLoader

@@ -124,7 +124,7 @@ _0211A084:
 	mov r0, r8
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211A09C: .word unk_020A1640
+_0211A09C: .word gRouteTeamState
 _0211A0A0: .word 0x00000808
 _0211A0A4: .word gLogicThink
 	arm_func_end FUN_ov72_02119f50
@@ -145,7 +145,7 @@ FUN_ov72_0211a0a8: ; 0x0211A0A8
 	moveq r0, #0
 	bx lr
 _0211A0DC: .word 0x00000808
-_0211A0E0: .word unk_020A1640
+_0211A0E0: .word gRouteTeamState
 	arm_func_end FUN_ov72_0211a0a8
 
 	arm_func_start FUN_ov72_0211a0e4
@@ -362,7 +362,7 @@ FUN_ov72_0211a2d4: ; 0x0211A2D4
 	ldr r0, _0211A3E0 ; =0x0209A0E0
 	strb r8, [r0]
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0211A3CC: .word unk_020A1640
+_0211A3CC: .word gRouteTeamState
 _0211A3D0: .word 0x00000808
 _0211A3D4: .word gLogicThink
 _0211A3D8: .word gGameData
@@ -1199,7 +1199,7 @@ _0211AF1C: .word gBgMenuManager
 _0211AF20: .word gAudioPlayer
 _0211AF24: .word gBgMenuRadioButton
 _0211AF28: .word unk_0209A134
-_0211AF2C: .word unk_020A1640
+_0211AF2C: .word gRouteTeamState
 _0211AF30: .word 0x00000808
 	arm_func_end FUN_ov72_0211a844
 
@@ -4688,7 +4688,7 @@ _0211E0A8: .word gBgMenuManager
 _0211E0AC: .word ov72_02122B04
 _0211E0B0: .word gBgMenuRadioButton
 _0211E0B4: .word 0x04000050
-_0211E0B8: .word unk_020A1640
+_0211E0B8: .word gRouteTeamState
 	arm_func_end FUN_ov72_0211de38
 
 	arm_func_start FUN_ov72_0211e0bc
@@ -6245,7 +6245,7 @@ _0211F77C:
 	str r4, [r6, #0xc44]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211F784: .word gPlayLoader
-_0211F788: .word unk_020A1640
+_0211F788: .word gRouteTeamState
 _0211F78C: .word gBgMenuRadioButton
 _0211F790: .word g3DPlaneCtrl
 _0211F794: .word 0x0400000E
@@ -6491,7 +6491,7 @@ _0211FA80:
 _0211FADC: .word unk_0209A0E0
 _0211FAE0: .word unk_0209A134
 _0211FAE4: .word unk_02099E93
-_0211FAE8: .word unk_020A1640
+_0211FAE8: .word gRouteTeamState
 _0211FAEC: .word unk_0209A0FC
 _0211FAF0: .word unk_0209A104
 _0211FAF4: .word unk_0209A0D8
@@ -7957,7 +7957,7 @@ _02120F70:
 	ldr r0, _02121828 ; =0x02099F44
 	ldrb r1, [r6, #0x22]
 	ldr r0, [r0]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	mov r0, r9
 	bl FUN_ov72_02122310
 	bics r0, r0, #4
@@ -8605,7 +8605,7 @@ _0212180C:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _02121818: .word unk_0209A104
-_0212181C: .word unk_020A1640
+_0212181C: .word gRouteTeamState
 _02121820: .word unk_0209A134
 _02121824: .word unk_0209A0FC
 _02121828: .word gUtilLogic
@@ -9042,7 +9042,7 @@ _02121E18:
 	cmp r7, #0xa
 	blt _02121DE8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02121E24: .word unk_020A1640
+_02121E24: .word gRouteTeamState
 	arm_func_end FUN_ov72_02121d54
 
 	arm_func_start FUN_ov72_02121e28
@@ -9181,7 +9181,7 @@ _02121FF0:
 	mov r2, #0x70
 	bl MI_CpuCopy8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02122020: .word unk_020A1640
+_02122020: .word gRouteTeamState
 _02122024: .word unk_0209A134
 _02122028: .word 0x00000808
 _0212202C: .word unk_0209A104
@@ -9405,7 +9405,7 @@ FUN_ov72_02122310: ; 0x02122310
 	mov r6, r0
 	mov r0, r5
 	mov r1, #2
-	bl FUN_0204c50c
+	bl _ZN11CLogicThink19countActiveStartersEi
 	cmp r0, #0xb
 	mov r0, r6
 	orrlt r4, r4, #2
@@ -9436,7 +9436,7 @@ _02122398:
 	mov r0, r4
 	ldmfd sp!, {r4, r5, r6, pc}
 _021223A0: .word gLogicThink
-_021223A4: .word unk_020A1640
+_021223A4: .word gRouteTeamState
 	arm_func_end FUN_ov72_02122310
 
 	arm_func_start FUN_ov72_021223a8

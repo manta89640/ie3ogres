@@ -1,6 +1,6 @@
 .public FUN_0204fca0
 .public _ZN11CLogicThink21getSpecialMatchRuleIdEv
-.public unk_020A1640
+.public gRouteTeamState
 .public gLogicThink
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gSceneParams
@@ -110,7 +110,7 @@
 .public FUN_ov131_02142844
 .public FUN_02046698
 .public _ZN18CBgMenuRadioButton14getSelectedIdxEi
-.public FUN_ov131_021421f4
+.public _ZN10CUtilLogic13loadSavedTeamEh
 .public _ZN14CScreenManager8popSceneE12EngineSelect
 .public gUtilLogic
 .public unk_02099E91
@@ -128,7 +128,7 @@
 .public _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
 .public OS_Sleep
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_0204c50c
+.public _ZN11CLogicThink19countActiveStartersEi
 .public strlen
 .public sprintf
 .public _ZN11CLogicThink15getWirelessSeedEv

@@ -14,7 +14,7 @@
 .public sprintf
 .public FUN_ov16_020f5450
 .public unk_02099E98
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN10C3DSprFile7releaseEi
 .public g3DPlaneCtrl
 .public _ZN7Archive11ReadFromSFPEPcP9SFileDataS0_
@@ -184,7 +184,7 @@
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
-.public FUN_ov131_021421f4
+.public _ZN10CUtilLogic13loadSavedTeamEh
 .public _Z7GetUniti
 .public FUN_0204fca0
 .public _ZN4Unit12setUniformNoEhi

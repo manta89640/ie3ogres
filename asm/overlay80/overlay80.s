@@ -8351,7 +8351,7 @@ _021213D0: .word unk_02099EA0
 _021213D4: .word gLogicThink
 _021213D8: .word gUtilGame
 _021213DC: .word 0x51EB851F
-_021213E0: .word unk_020A1640
+_021213E0: .word gRouteTeamState
 _021213E4: .word 0x00000808
 _021213E8: .word ov80_02122534
 _021213EC: .word unk_02099EE0
@@ -9248,7 +9248,7 @@ _02122054: .word gLogicThink
 _02122058: .word g3DPlaneCtrl
 _0212205C: .word gAllocator
 _02122060: .word unk_02099E99
-_02122064: .word unk_020A1640
+_02122064: .word gRouteTeamState
 _02122068: .word 0x0000270F
 	arm_func_end FUN_ov80_02121e04
 

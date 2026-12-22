@@ -6,7 +6,7 @@
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public _ZN7Archive10DeallocateEP9SFileData
 .public gTaisenRouteProgress
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public sprintf

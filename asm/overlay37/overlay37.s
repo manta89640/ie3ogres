@@ -1613,7 +1613,7 @@ _0211B4B0: .word gMoviePlayer
 _0211B4B4: .word gSprAnimCtrl
 _0211B4B8: .word gSprButtonCtrl
 _0211B4BC: .word gGameData
-_0211B4C0: .word unk_020A1640
+_0211B4C0: .word gRouteTeamState
 	arm_func_end FUN_ov37_0211b2c4
 
 	arm_func_start FUN_ov37_0211b4c4
@@ -1810,7 +1810,7 @@ _0211B778: .word gSprButtonCtrl
 _0211B77C: .word gSprAnimCtrl
 _0211B780: .word unk_0209A1A8
 _0211B784: .word gBgMenuManager
-_0211B788: .word unk_020A1640
+_0211B788: .word gRouteTeamState
 _0211B78C: .word gRecordManager
 	arm_func_end FUN_ov37_0211b550
 

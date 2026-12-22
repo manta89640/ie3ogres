@@ -109,7 +109,7 @@
 .public _ZN11AudioPlayer15isPlayingEffectEi
 .public _ZN11AudioPlayer10stopEffectEim
 .public FUN_02061bec
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN8Graphics16FadeScreensBlackEl
 .public FUN_020455a0
 .public _Z11SetNextMode8GameMode

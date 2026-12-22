@@ -23,10 +23,10 @@ BOOL ReadNewUncompress(const char *path, SFileData *file)
 
 BOOL ReadUncompress(const char *path, SFileData *file)
 {
-    file->unk_a = (file->data == NULL);
+    file->ownsData = (file->data == NULL);
 
     file->available = FALSE;
-    file->unk_9 = TRUE;
+    file->fileBacked = TRUE;
 
     size_t result = 0;
     if (gAllocator.fileIO) {
@@ -44,10 +44,10 @@ BOOL ReadUncompress(const char *path, SFileData *file)
 
 BOOL ReadUncompressEx(const char *path, SFileData *file, s32 offset, size_t size, BOOL compressed)
 {
-    file->unk_a = (file->data == NULL);
+    file->ownsData = (file->data == NULL);
 
     file->available = FALSE;
-    file->unk_9 = TRUE;
+    file->fileBacked = TRUE;
 
     size_t result = 0;
     if (gAllocator.fileIO) {
@@ -72,10 +72,10 @@ BOOL RequestNewRead(const char *path, SFileData *file)
 
 BOOL RequestRead(const char *path, SFileData *file)
 {
-    file->unk_a = (file->data == NULL);
+    file->ownsData = (file->data == NULL);
 
     file->available = FALSE;
-    file->unk_9 = TRUE;
+    file->fileBacked = TRUE;
 
     size_t result = 0;
     if (gAllocator.fileIO) {
@@ -106,10 +106,10 @@ BOOL ReadNewUncompressEx(const char *path, SFileData *file, s32 offset, size_t s
 
 BOOL RequestReadEx(const char *path, SFileData *file, s32 offset, size_t size, BOOL compressed)
 {
-    file->unk_a = (file->data == NULL);
+    file->ownsData = (file->data == NULL);
 
     file->available = FALSE;
-    file->unk_9 = TRUE;
+    file->fileBacked = TRUE;
 
     size_t result = 0;
     if (gAllocator.fileIO) {
@@ -126,9 +126,9 @@ BOOL RequestReadEx(const char *path, SFileData *file, s32 offset, size_t size, B
 
 BOOL ReadFromSFP(char *path, SFileData *file, char *data)
 {
-    file->unk_a = FALSE;
+    file->ownsData = FALSE;
     file->available = FALSE;
-    file->unk_9 = FALSE;
+    file->fileBacked = FALSE;
 
     file->size = gFileIO.readFromSFP(path, &file->data, data);
 
@@ -144,7 +144,7 @@ BOOL TryFinalize(SFileData *file, int count)
     for (int i = count; i > 0; i--) {
         SFileData *cur = file;
 
-        if ((cur->data) && (cur->unk_9) && (!cur->available)) {
+        if ((cur->data) && (cur->fileBacked) && (!cur->available)) {
             int result;
             if (gAllocator.fileIO) {
                 result = gAllocator.fileIO->tryFinalize(cur->data);
@@ -170,7 +170,7 @@ void Close(SFileData *file, int count)
     for (int i = count; i > 0; i--) {
         SFileData *cur = file;
 
-        if ((cur->data) && (cur->unk_9) && (!cur->available)) {
+        if ((cur->data) && (cur->fileBacked) && (!cur->available)) {
             if (gAllocator.fileIO) {
                 gAllocator.fileIO->close(cur->data, TRUE);
             }
@@ -184,7 +184,7 @@ void Close(SFileData *file, int count)
 
 void Deallocate(SFileData *file)
 {
-    if ((file->data) && (file->unk_9) && (file->unk_a)) {
+    if ((file->data) && (file->fileBacked) && (file->ownsData)) {
         gAllocator.deallocate(file->data);
         file->data = NULL;
     }

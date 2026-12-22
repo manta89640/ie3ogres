@@ -11,7 +11,7 @@
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public _ZN8CUnitMan7hasUnitEti
 .public gUnitMan
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN10CAllocator10deallocateEPv
 .public gAllocator

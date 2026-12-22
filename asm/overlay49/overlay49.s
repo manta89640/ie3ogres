@@ -3,260 +3,6 @@
 	.include "/include/overlay49.inc"
 
 	.text
-	arm_func_start FUN_ov49_02119f00
-FUN_ov49_02119f00: ; 0x02119F00
-	str r1, [r0, #0x210]
-	mov r0, #0
-	bx lr
-	arm_func_end FUN_ov49_02119f00
-
-	arm_func_start FUN_ov49_02119f0c
-FUN_ov49_02119f0c: ; 0x02119F0C
-	stmfd sp!, {r4, lr}
-	mov r4, r0
-	ldr r0, _02119F30 ; =0x0211C9AC
-	add r1, r4, #0x10
-	bl _ZN7Archive17ReadNewUncompressEPKcP9SFileData
-	add r0, r4, #0xba0
-	add r1, r4, #0x1c
-	bl _ZN7Archive17ReadNewUncompressEPKcP9SFileData
-	ldmfd sp!, {r4, pc}
-_02119F30: .word ov49_0211C9AC
-	arm_func_end FUN_ov49_02119f0c
-
-	arm_func_start FUN_ov49_02119f34
-FUN_ov49_02119f34: ; 0x02119F34
-	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-	sub sp, sp, #0xcc
-	ldr r5, _0211A014 ; =0x0211C908
-	add r4, sp, #0x9c
-	mov r10, r0
-	mov r8, r4
-	ldmia r5!, {r0, r1, r2, r3}
-	stmia r4!, {r0, r1, r2, r3}
-	ldmia r5!, {r0, r1, r2, r3}
-	stmia r4!, {r0, r1, r2, r3}
-	ldmia r5, {r0, r1, r2, r3}
-	stmia r4, {r0, r1, r2, r3}
-	ldr r1, _0211A018 ; =0x0211C9D0
-	add r0, sp, #0x1c
-	bl sprintf
-	mov r9, #0
-	mov r6, r9
-	mov r5, #1
-	add r7, sp, #0x5c
-	ldr r11, _0211A01C ; =0x0211C9F4
-	ldr r4, _0211A020 ; =g3DPlaneCtrl
-	b _02119FF0
-_02119F8C:
-	ldr r2, [r8, r9, lsl #2]
-	mov r0, r7
-	mov r1, r11
-	bl sprintf
-	ldr r1, [r10, #0x10]
-	mov r0, r7
-	add r2, sp, #0x18
-	add r3, sp, #0x14
-	bl _ZN7Archive19SFPGetOffsetAndSizeEPcS0_PlPm
-	cmp r0, #0
-	beq _02119FEC
-	ldr r3, [sp, #0x14]
-	ldr r2, [sp, #0x18]
-	ldr r0, [r4]
-	mov r1, #5
-	str r6, [sp]
-	stmib sp, {r5, r6}
-	str r2, [sp, #0xc]
-	str r3, [sp, #0x10]
-	add r2, sp, #0x1c
-	mov r3, r6
-	bl _ZN10C3DSprFile12loadFromPathEiPKcibbPvmm
-	add r1, r10, r9, lsl #2
-	str r0, [r1, #0x28]
-_02119FEC:
-	add r9, r9, #1
-_02119FF0:
-	cmp r9, #0xc
-	blt _02119F8C
-	mov r0, r10
-	bl FUN_ov49_0211c5c0
-	mov r0, r10
-	mov r1, #1
-	bl FUN_ov49_0211a024
-	add sp, sp, #0xcc
-	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211A014: .word ov49_0211C908
-_0211A018: .word ov49_0211C9D0
-_0211A01C: .word ov49_0211C9F4
-_0211A020: .word g3DPlaneCtrl
-	arm_func_end FUN_ov49_02119f34
-
-	arm_func_start FUN_ov49_0211a024
-FUN_ov49_0211a024: ; 0x0211A024
-	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-	movs r4, r1
-	bmi _0211A038
-	cmp r4, #2
-	blt _0211A08C
-_0211A038:
-	mov r4, #0
-	add r9, r0, #0x10
-	mov r7, #1
-	mov r6, r4
-	mov r5, #0xc
-_0211A04C:
-	mul r8, r4, r5
-	add r10, r9, r8
-	mov r0, r10
-	mov r1, r7
-	bl _ZN7Archive5CloseEP9SFileDatai
-	mov r0, r10
-	bl _ZN7Archive10DeallocateEP9SFileData
-	str r6, [r9, r8]
-	str r6, [r10, #4]
-	strb r6, [r10, #8]
-	strb r6, [r10, #9]
-	add r4, r4, #1
-	strb r6, [r10, #0xa]
-	cmp r4, #2
-	blt _0211A04C
-	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_0211A08C:
-	mov r1, #0xc
-	mul r5, r4, r1
-	add r4, r0, #0x10
-	add r6, r4, r5
-	mov r0, r6
-	mov r1, #1
-	bl _ZN7Archive5CloseEP9SFileDatai
-	mov r0, r6
-	bl _ZN7Archive10DeallocateEP9SFileData
-	mov r0, #0
-	str r0, [r4, r5]
-	str r0, [r6, #4]
-	strb r0, [r6, #8]
-	strb r0, [r6, #9]
-	strb r0, [r6, #0xa]
-	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-	arm_func_end FUN_ov49_0211a024
-
-	arm_func_start FUN_ov49_0211a0cc
-FUN_ov49_0211a0cc: ; 0x0211A0CC
-	stmfd sp!, {r4, lr}
-	mov r4, r0
-	ldr r1, [r4, #0x94]
-	cmp r1, #0
-	ldmlefd sp!, {r4, pc}
-	ldr r0, _0211A0F8 ; =g3DPlaneCtrl
-	ldr r0, [r0]
-	bl _ZN10C3DSprFile7releaseEi
-	mov r0, #0
-	str r0, [r4, #0x94]
-	ldmfd sp!, {r4, pc}
-_0211A0F8: .word g3DPlaneCtrl
-	arm_func_end FUN_ov49_0211a0cc
-
-	arm_func_start FUN_ov49_0211a0fc
-FUN_ov49_0211a0fc: ; 0x0211A0FC
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	mvn r1, #0
-	mov r5, r0
-	bl FUN_ov49_0211a024
-	mov r4, #0
-	add r7, r5, #0x9c
-	mov r6, #0xa8
-	b _0211A12C
-_0211A11C:
-	mla r1, r4, r6, r7
-	mov r0, r5
-	bl FUN_ov49_0211a414
-	add r4, r4, #1
-_0211A12C:
-	cmp r4, #2
-	blt _0211A11C
-	mov r4, #0
-	mov r7, r4
-	ldr r6, _0211A17C ; =g3DPlaneCtrl
-	b _0211A168
-_0211A144:
-	add r0, r5, r4, lsl #2
-	ldr r1, [r0, #0x28]
-	cmp r1, #0
-	beq _0211A164
-	ldr r0, [r6]
-	bl _ZN10C3DSprFile7releaseEi
-	add r0, r5, r4, lsl #2
-	str r7, [r0, #0x28]
-_0211A164:
-	add r4, r4, #1
-_0211A168:
-	cmp r4, #0xc
-	blt _0211A144
-	mov r0, r5
-	bl FUN_ov49_0211a0cc
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211A17C: .word g3DPlaneCtrl
-	arm_func_end FUN_ov49_0211a0fc
-
-	arm_func_start FUN_ov49_0211a180
-FUN_ov49_0211a180: ; 0x0211A180
-	stmfd sp!, {r4, r5, r6, lr}
-	mov r6, r0
-	mov r5, #0
-	ldr r4, _0211A1CC ; =g3DPlaneCtrl
-	b _0211A1BC
-_0211A194:
-	add r0, r6, r5, lsl #2
-	ldr r1, [r0, #0x28]
-	cmp r1, #0
-	beq _0211A1B8
-	ldr r0, [r4]
-	bl _ZN10C3DSprFile11tryFinalizeEi
-	cmp r0, #0
-	movne r0, #0
-	ldmnefd sp!, {r4, r5, r6, pc}
-_0211A1B8:
-	add r5, r5, #1
-_0211A1BC:
-	cmp r5, #0xc
-	blo _0211A194
-	mov r0, #1
-	ldmfd sp!, {r4, r5, r6, pc}
-_0211A1CC: .word g3DPlaneCtrl
-	arm_func_end FUN_ov49_0211a180
-
-	arm_func_start FUN_ov49_0211a1d0
-FUN_ov49_0211a1d0: ; 0x0211A1D0
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	mov r6, #0
-	mov r7, r0
-	mov r5, r6
-	ldr r4, _0211A230 ; =g3DPlaneCtrl
-	b _0211A224
-_0211A1E8:
-	add r0, r7, r6, lsl #2
-	ldr r1, [r0, #0x28]
-	cmp r1, #0
-	beq _0211A220
-	ldr r0, [r4]
-	bl _ZN10C3DSprFile8isInVramEi
-	cmp r0, #0
-	bne _0211A220
-	add r0, r7, r6, lsl #2
-	ldr r1, [r0, #0x28]
-	ldr r0, [r4]
-	mov r2, r5
-	mov r3, r5
-	bl _ZN10C3DSprFile10loadToVramEihi
-_0211A220:
-	add r6, r6, #1
-_0211A224:
-	cmp r6, #0xc
-	blo _0211A1E8
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211A230: .word g3DPlaneCtrl
-	arm_func_end FUN_ov49_0211a1d0
-
 	arm_func_start FUN_ov49_0211a234
 FUN_ov49_0211a234: ; 0x0211A234
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
@@ -306,7 +52,7 @@ FUN_ov49_0211a234: ; 0x0211A234
 	mov r0, r9
 	str r6, [r9, #0x204]
 	str r7, [r9, #0x20c]
-	bl FUN_ov49_0211a0cc
+	bl _ZN30CMainAdventureScreenTaisenRule17releaseTeamSpriteEv
 	cmp r8, #4
 	addls pc, pc, r8, lsl #2
 	b _0211A408
@@ -319,7 +65,7 @@ _0211A300: ; jump table
 _0211A314:
 	mov r0, r9
 	add r1, r9, #0x144
-	bl FUN_ov49_0211a414
+	bl _ZN30CMainAdventureScreenTaisenRule12destroyGroupEP19RouteRulePlaneGroup
 	mov r0, r9
 	add r1, r9, #0x9c
 	bl FUN_ov49_0211a58c
@@ -388,8 +134,8 @@ _0211A408:
 _0211A410: .word gSprButtonCtrl
 	arm_func_end FUN_ov49_0211a234
 
-	arm_func_start FUN_ov49_0211a414
-FUN_ov49_0211a414: ; 0x0211A414
+	arm_func_start _ZN30CMainAdventureScreenTaisenRule12destroyGroupEP19RouteRulePlaneGroup
+_ZN30CMainAdventureScreenTaisenRule12destroyGroupEP19RouteRulePlaneGroup: ; 0x0211A414
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r1
 	mov r5, #0
@@ -413,7 +159,7 @@ _0211A444:
 	bl MI_CpuFill8
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A460: .word g3DPlaneCtrl
-	arm_func_end FUN_ov49_0211a414
+	arm_func_end _ZN30CMainAdventureScreenTaisenRule12destroyGroupEP19RouteRulePlaneGroup
 
 	arm_func_start FUN_ov49_0211a464
 FUN_ov49_0211a464: ; 0x0211A464
@@ -517,7 +263,7 @@ FUN_ov49_0211a58c: ; 0x0211A58C
 	mov r10, r0
 	str r11, [sp, #0x24]
 	mov r9, r1
-	bl FUN_ov49_0211a414
+	bl _ZN30CMainAdventureScreenTaisenRule12destroyGroupEP19RouteRulePlaneGroup
 	ldr r5, [r10, #0xc]
 	mov r4, #0x3e8
 	mov r0, r10
@@ -847,7 +593,7 @@ FUN_ov49_0211aa78: ; 0x0211AA78
 	mov r9, r1
 	mov r8, r2
 	mov r11, r3
-	bl FUN_ov49_0211a414
+	bl _ZN30CMainAdventureScreenTaisenRule12destroyGroupEP19RouteRulePlaneGroup
 	ldr r0, [r10, #0xc]
 	mov r7, #1
 	str r0, [r9, #0x1c]
@@ -1047,7 +793,7 @@ FUN_ov49_0211ad88: ; 0x0211AD88
 	mov r9, r1
 	mov r8, r2
 	mov r7, r3
-	bl FUN_ov49_0211a414
+	bl _ZN30CMainAdventureScreenTaisenRule12destroyGroupEP19RouteRulePlaneGroup
 	ldr r0, [r10, #0xc]
 	mov r4, #0x1e
 	mov r6, #1
@@ -1177,7 +923,7 @@ FUN_ov49_0211af80: ; 0x0211AF80
 	mov r9, r1
 	mov r8, r2
 	mov r7, r3
-	bl FUN_ov49_0211a414
+	bl _ZN30CMainAdventureScreenTaisenRule12destroyGroupEP19RouteRulePlaneGroup
 	ldr r0, [r10, #0xc]
 	mov r4, #0x1e
 	mov r11, #1
@@ -1513,7 +1259,7 @@ FUN_ov49_0211b41c: ; 0x0211B41C
 	ldr r1, [r4, #0x200]
 	mov r0, r4
 	sub r1, r1, #1
-	bl FUN_ov49_0211c6b0
+	bl _ZN30CMainAdventureScreenTaisenRule15selectSavedTeamEi
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211B490: .word gLogicThink
 _0211B494: .word 0x00000FFF
@@ -1763,8 +1509,8 @@ _0211B7D0: .word gSprButtonCtrl
 _0211B7D4: .word gAudioPlayer
 	arm_func_end FUN_ov49_0211b66c
 
-	arm_func_start FUN_ov49_0211b7d8
-FUN_ov49_0211b7d8: ; 0x0211B7D8
+	arm_func_start _ZN30CMainAdventureScreenTaisenRuleC1EP14CScreenManager
+_ZN30CMainAdventureScreenTaisenRuleC1EP14CScreenManager: ; 0x0211B7D8
 	stmfd sp!, {r4, lr}
 	ldr r2, _0211B828 ; =0x0211C940
 	mov r4, r0
@@ -1786,13 +1532,13 @@ _0211B7F4:
 	bl _Z17BuildPracticePathPcPKcii
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-_0211B828: .word ov49_0211C940
+_0211B828: .word gTaisenRuleVTable
 _0211B82C: .word gTaisenRouteIndex
-_0211B830: .word ov49_0211C9FC
-	arm_func_end FUN_ov49_0211b7d8
+_0211B830: .word gRouteGameTableName
+	arm_func_end _ZN30CMainAdventureScreenTaisenRuleC1EP14CScreenManager
 
-	arm_func_start FUN_ov49_0211b834
-FUN_ov49_0211b834: ; 0x0211B834
+	arm_func_start _ZN30CMainAdventureScreenTaisenRule10updateKeysEtt
+_ZN30CMainAdventureScreenTaisenRule10updateKeysEtt: ; 0x0211B834
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	ldr r2, _0211BCD8 ; =gSprAnimCtrl
 	mov r9, r0
@@ -1836,7 +1582,7 @@ _0211B8BC:
 	mov r1, r6
 	bl FUN_ov16_0210efac
 	mov r0, r9
-	bl FUN_ov49_0211c3e4
+	bl _ZN30CMainAdventureScreenTaisenRule11checkLineupEv
 	movs r8, r0
 	bne _0211B914
 	ldr r0, _0211BCE0 ; =gAudioPlayer
@@ -1949,7 +1695,7 @@ _0211BA2C:
 	bne _0211BA94
 	ldr r0, _0211BCEC ; =g2DAdventureLogic
 	ldr r0, [r0]
-	bl FUN_ov0_020cd0f8 ; may be ov15 ; ov0(Mica)
+	bl _ZN17C2DAdventureLogic14getRouteCursorEv ; may be ov15 ; ov0(Mica)
 	mov r1, #0x4a
 	mla r1, r0, r1, r9
 	ldrb r1, [r1, #0x25d]
@@ -2041,7 +1787,7 @@ _0211BBAC:
 	cmp r0, #3
 	beq _0211BC38
 	mov r0, r9
-	bl FUN_ov49_0211c3e4
+	bl _ZN30CMainAdventureScreenTaisenRule11checkLineupEv
 	movs r8, r0
 	bne _0211BBEC
 	ldr r0, _0211BCE0 ; =gAudioPlayer
@@ -2121,11 +1867,11 @@ _0211BCE0: .word gAudioPlayer
 _0211BCE4: .word gRpgWorld
 _0211BCE8: .word 0x66666667
 _0211BCEC: .word g2DAdventureLogic
-_0211BCF0: .word unk_020A1740
-	arm_func_end FUN_ov49_0211b834
+_0211BCF0: .word gRouteMatchState
+	arm_func_end _ZN30CMainAdventureScreenTaisenRule10updateKeysEtt
 
-	arm_func_start FUN_ov49_0211bcf4
-FUN_ov49_0211bcf4: ; 0x0211BCF4
+	arm_func_start _ZN30CMainAdventureScreenTaisenRule8updateTPEP6TPData
+_ZN30CMainAdventureScreenTaisenRule8updateTPEP6TPData: ; 0x0211BCF4
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r2, _0211BD78 ; =gSprAnimCtrl
 	mov r7, r0
@@ -2163,7 +1909,7 @@ _0211BD60:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211BD78: .word gSprAnimCtrl
 _0211BD7C: .word gSprButtonCtrl
-	arm_func_end FUN_ov49_0211bcf4
+	arm_func_end _ZN30CMainAdventureScreenTaisenRule8updateTPEP6TPData
 
 	arm_func_start FUN_ov49_0211bd80
 FUN_ov49_0211bd80: ; 0x0211BD80
@@ -2319,8 +2065,8 @@ _0211BF78:
 _0211BF8C: .word g3DPlaneCtrl
 	arm_func_end FUN_ov49_0211be90
 
-	arm_func_start FUN_ov49_0211bf90
-FUN_ov49_0211bf90: ; 0x0211BF90
+	arm_func_start _ZN30CMainAdventureScreenTaisenRule4initEv
+_ZN30CMainAdventureScreenTaisenRule4initEv: ; 0x0211BF90
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r1, #0x4000000
 	ldr r1, [r1]
@@ -2369,10 +2115,10 @@ _0211C040: .word gSprButtonCtrl
 _0211C044: .word gSprAnimCtrl
 _0211C048: .word g3DPlaneCtrl
 _0211C04C: .word unk_02099E8F
-	arm_func_end FUN_ov49_0211bf90
+	arm_func_end _ZN30CMainAdventureScreenTaisenRule4initEv
 
-	arm_func_start FUN_ov49_0211c050
-FUN_ov49_0211c050: ; 0x0211C050
+	arm_func_start _ZN30CMainAdventureScreenTaisenRule6updateEi
+_ZN30CMainAdventureScreenTaisenRule6updateEi: ; 0x0211C050
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
 	ldr r1, [r4, #8]
@@ -2396,7 +2142,7 @@ _0211C08C:
 	cmp r0, #0
 	beq _0211C290
 	mov r0, r4
-	bl FUN_ov49_02119f0c
+	bl _ZN30CMainAdventureScreenTaisenRule9loadFilesEv
 	mov r0, #1
 	str r0, [r4, #8]
 _0211C0B0:
@@ -2407,15 +2153,15 @@ _0211C0B0:
 	cmp r0, #0
 	beq _0211C290
 	mov r0, r4
-	bl FUN_ov49_02119f34
+	bl _ZN30CMainAdventureScreenTaisenRule11loadSpritesEv
 	str r5, [r4, #8]
 _0211C0D4:
 	mov r0, r4
-	bl FUN_ov49_0211a180
+	bl _ZN30CMainAdventureScreenTaisenRule12spritesReadyEv
 	cmp r0, #0
 	beq _0211C290
 	mov r0, r4
-	bl FUN_ov49_0211a1d0
+	bl _ZN30CMainAdventureScreenTaisenRule13uploadSpritesEv
 	mov r0, #3
 	str r0, [r4, #8]
 _0211C0F4:
@@ -2499,7 +2245,7 @@ _0211C1F8:
 	mov r1, #1
 	bl _ZN14CScreenManager8popSceneE12EngineSelect
 	mov r0, r4
-	bl FUN_ov49_0211c688
+	bl _ZN30CMainAdventureScreenTaisenRule15clearRouteMatchEv
 	b _0211C290
 _0211C220:
 	mov r5, #1
@@ -2542,21 +2288,21 @@ _0211C290:
 	cmp r0, #0x8e
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
-	bl FUN_ov49_0211c5e0
+	bl _ZN30CMainAdventureScreenTaisenRule13sendSelectionEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211C2C0: .word gSprAnimCtrl
 _0211C2C4: .word gGameData
 _0211C2C8: .word gSceneParams
 _0211C2CC: .word gDeltaTime
-	arm_func_end FUN_ov49_0211c050
+	arm_func_end _ZN30CMainAdventureScreenTaisenRule6updateEi
 
-	arm_func_start FUN_ov49_0211c2d0
-FUN_ov49_0211c2d0: ; 0x0211C2D0
+	arm_func_start _ZN30CMainAdventureScreenTaisenRule10updateLateEv
+_ZN30CMainAdventureScreenTaisenRule10updateLateEv: ; 0x0211C2D0
 	bx lr
-	arm_func_end FUN_ov49_0211c2d0
+	arm_func_end _ZN30CMainAdventureScreenTaisenRule10updateLateEv
 
-	arm_func_start FUN_ov49_0211c2d4
-FUN_ov49_0211c2d4: ; 0x0211C2D4
+	arm_func_start _ZN30CMainAdventureScreenTaisenRule5closeEv
+_ZN30CMainAdventureScreenTaisenRule5closeEv: ; 0x0211C2D4
 	stmfd sp!, {r4, r5, r6, lr}
 	ldr r1, _0211C3C4 ; =0x02099E95
 	mov r4, #0
@@ -2575,7 +2321,7 @@ FUN_ov49_0211c2d4: ; 0x0211C2D4
 	ldr r0, [r0]
 	bl FUN_ov16_0210e0d8
 	mov r0, r5
-	bl FUN_ov49_0211a0fc
+	bl _ZN30CMainAdventureScreenTaisenRule16releaseResourcesEv
 	ldr r0, _0211C3D0 ; =g3DPlaneCtrl
 	ldr r0, [r0]
 	bl _ZN12C3DPlaneCtrl7releaseEv
@@ -2624,12 +2370,12 @@ _0211C3CC: .word gSprAnimCtrl
 _0211C3D0: .word g3DPlaneCtrl
 _0211C3D4: .word unk_02099E8F
 _0211C3D8: .word gLogicThink
-_0211C3DC: .word unk_020A1640
+_0211C3DC: .word gRouteTeamState
 _0211C3E0: .word gUtilLogic
-	arm_func_end FUN_ov49_0211c2d4
+	arm_func_end _ZN30CMainAdventureScreenTaisenRule5closeEv
 
-	arm_func_start FUN_ov49_0211c3e4
-FUN_ov49_0211c3e4: ; 0x0211C3E4
+	arm_func_start _ZN30CMainAdventureScreenTaisenRule11checkLineupEv
+_ZN30CMainAdventureScreenTaisenRule11checkLineupEv: ; 0x0211C3E4
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #0x40
 	mov r6, r0
@@ -2661,7 +2407,7 @@ _0211C448:
 	mov r0, r6
 	mov r1, #1
 _0211C450:
-	bl FUN_ov49_0211c6b0
+	bl _ZN30CMainAdventureScreenTaisenRule15selectSavedTeamEi
 	mov r5, #2
 	b _0211C4C0
 _0211C45C:
@@ -2671,7 +2417,7 @@ _0211C464:
 	mov r5, #2
 	mov r0, r6
 	mov r1, r5
-	bl FUN_ov49_0211c6b0
+	bl _ZN30CMainAdventureScreenTaisenRule15selectSavedTeamEi
 	b _0211C4C0
 _0211C478:
 	cmp r0, #4
@@ -2733,7 +2479,7 @@ _0211C528:
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r0, _0211C5BC ; =gLogicThink
 	mov r1, r5
-	bl FUN_0204c50c
+	bl _ZN11CLogicThink19countActiveStartersEi
 	cmp r0, #0xb
 	addlt sp, sp, #0x40
 	movlt r0, #4
@@ -2756,114 +2502,14 @@ _0211C580:
 	add r2, sp, #0
 	mov r3, r4
 	and r1, r1, #0xff
-	bl FUN_02073808
+	bl _ZN11CLogicThink19meetsRouteConditionEhPP4Uniti
 	cmp r0, #0
 	movne r0, #0
 	moveq r0, #1
 	add sp, sp, #0x40
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211C5BC: .word gLogicThink
-	arm_func_end FUN_ov49_0211c3e4
-
-	arm_func_start FUN_ov49_0211c5c0
-FUN_ov49_0211c5c0: ; 0x0211C5C0
-	add r1, r0, #0x16
-	ldr r0, [r0, #0x1c]
-	ldr r2, _0211C5D8 ; =0x0000098A
-	ldr r12, _0211C5DC ; =MI_CpuCopy8
-	add r1, r1, #0x200
-	bx r12
-_0211C5D8: .word 0x0000098A
-_0211C5DC: .word MI_CpuCopy8
-	arm_func_end FUN_ov49_0211c5c0
-
-	arm_func_start FUN_ov49_0211c5e0
-FUN_ov49_0211c5e0: ; 0x0211C5E0
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	ldr r1, _0211C684 ; =g2DAdventureLogic
-	mov r7, r0
-	ldr r0, [r1]
-	bl FUN_ov0_020cd0f8 ; may be ov15 ; ov0(Mica)
-	mov r6, r0
-	mov r4, #0x4a
-	mul lr, r6, r4
-	add r2, r7, lr
-	ldrb r1, [r2, #0x216]
-	add r0, r7, #0x22
-	add r3, r0, #0x200
-	strb r1, [r7, #0xbe1]
-	add r1, r7, #0x3e4
-	mov r5, #0x16
-	ldrb r12, [r2, #0x218]
-	add r0, r7, #0xb00
-	mov r2, r5
-	strh r12, [r0, #0xe2]
-	add r0, r3, lr
-	add r1, r1, #0x800
-	bl MI_CpuCopy8
-	add r0, r7, #0x23c
-	add r1, r7, #0xfa
-	mla r0, r6, r4, r0
-	mov r2, r5
-	add r1, r1, #0xb00
-	bl MI_CpuCopy8
-	mov r5, #0
-	mla r0, r6, r4, r7
-	strb r5, [r7, #0xc13]
-	ldrb r2, [r0, #0x25d]
-	add r1, r7, #0xc00
-	ldr r0, [r7, #4]
-	strh r2, [r1, #0x10]
-	ldr r2, [r0]
-	add r1, r7, #0xbe0
-	ldr r2, [r2, #0x3c]
-	blx r2
-	strb r5, [r7, #0xbe0]
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211C684: .word g2DAdventureLogic
-	arm_func_end FUN_ov49_0211c5e0
-
-	arm_func_start FUN_ov49_0211c688
-FUN_ov49_0211c688: ; 0x0211C688
-	ldr r2, _0211C6A4 ; =0x020A1740
-	mov r1, #0
-	strh r1, [r2, #0x7c]
-	ldr r0, _0211C6A8 ; =gLogicThink
-	ldr r12, _0211C6AC ; =FUN_020737f0
-	strh r1, [r2, #0x7e]
-	bx r12
-_0211C6A4: .word unk_020A1740
-_0211C6A8: .word gLogicThink
-_0211C6AC: .word FUN_020737f0
-	arm_func_end FUN_ov49_0211c688
-
-	arm_func_start FUN_ov49_0211c6b0
-FUN_ov49_0211c6b0: ; 0x0211C6B0
-	ldr r2, _0211C6CC ; =0x020A1640
-	ldr r0, _0211C6D0 ; =0x02099F44
-	strb r1, [r2, #0x22]
-	ldr r0, [r0]
-	ldr r12, _0211C6D4 ; = FUN_ov131_021421f4
-	and r1, r1, #0xff
-	bx r12
-_0211C6CC: .word unk_020A1640
-_0211C6D0: .word gUtilLogic
-_0211C6D4: .word FUN_ov131_021421f4
-	arm_func_end FUN_ov49_0211c6b0
-
-	arm_func_start FUN_ov49_0211c6d8
-FUN_ov49_0211c6d8: ; 0x0211C6D8
-	bx lr
-	arm_func_end FUN_ov49_0211c6d8
-
-	arm_func_start FUN_ov49_0211c6dc
-FUN_ov49_0211c6dc: ; 0x0211C6DC
-	stmfd sp!, {r4, lr}
-	mov r4, r0
-	bl _ZdlPv
-	mov r0, r4
-	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov49_0211c6dc
+	arm_func_end _ZN30CMainAdventureScreenTaisenRule11checkLineupEv
 
 	.rodata
 	.global ov49_0211C6F0
@@ -2962,8 +2608,8 @@ ov49_0211C8F0:
 ov49_0211C8FC:
 	.byte 0x70, 0x72, 0x72, 0x64
 	.byte 0x5F, 0x62, 0x67, 0x30, 0x32, 0x00, 0x00, 0x00
-	.global ov49_0211C908
-ov49_0211C908:
+	.global gRuleSpriteNames
+gRuleSpriteNames:
 	.word ov49_0211C8FC
 	.word ov49_0211C8F0
 	.word ov49_0211C8CC
@@ -2977,17 +2623,17 @@ ov49_0211C908:
 	.word ov49_0211C878
 	.word ov49_0211C890
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.global ov49_0211C940
-ov49_0211C940:
-	.word FUN_ov49_0211c6d8
-	.word FUN_ov49_0211c6dc
-	.word FUN_ov49_0211b834
-	.word FUN_ov49_0211bcf4
-	.word FUN_ov49_0211bf90
+	.global gTaisenRuleVTable
+gTaisenRuleVTable:
+	.word _ZN30CMainAdventureScreenTaisenRuleD1Ev
+	.word _ZN30CMainAdventureScreenTaisenRuleD0Ev
+	.word _ZN30CMainAdventureScreenTaisenRule10updateKeysEtt
+	.word _ZN30CMainAdventureScreenTaisenRule8updateTPEP6TPData
+	.word _ZN30CMainAdventureScreenTaisenRule4initEv
 	.word _ZN12CommonScreen8isPausedEv
-	.word FUN_ov49_0211c050
-	.word FUN_ov49_0211c2d0
-	.word FUN_ov49_0211c2d4
+	.word _ZN30CMainAdventureScreenTaisenRule6updateEi
+	.word _ZN30CMainAdventureScreenTaisenRule10updateLateEv
+	.word _ZN30CMainAdventureScreenTaisenRule5closeEv
 	.word _ZN12CommonScreen17startWirelessSyncEv
 	.word _ZN12CommonScreen15endWirelessSyncEv
 	.word _ZN12CommonScreen20isWirelessSyncActiveEv
@@ -3004,23 +2650,23 @@ ov49_0211C940:
 	.word _ZN16CommonMainScreen8isFadingEv
 	.word _ZN16CommonMainScreen16isBrightAdjustedEv
 	.word _ZN12CommonScreen8transferEPv
-	.word FUN_ov49_02119f00
+	.word _ZN30CMainAdventureScreenTaisenRule6signalEi
 	.word _ZN12CommonScreen5stateEv
-	.global ov49_0211C9AC
-ov49_0211C9AC:
+	.global gRuleArchiveIndex
+gRuleArchiveIndex:
 	.byte 0x2F, 0x64, 0x61, 0x74
 	.byte 0x61, 0x5F, 0x69, 0x7A, 0x2F, 0x70, 0x69, 0x63, 0x33, 0x64, 0x2F, 0x70, 0x72, 0x61, 0x63, 0x74
 	.byte 0x69, 0x63, 0x65, 0x5F, 0x72, 0x75, 0x6C, 0x65, 0x2E, 0x53, 0x50, 0x4C, 0x00, 0x00, 0x00, 0x00
-	.global ov49_0211C9D0
-ov49_0211C9D0:
+	.global gRuleArchiveData
+gRuleArchiveData:
 	.byte 0x2F, 0x64, 0x61, 0x74, 0x61, 0x5F, 0x69, 0x7A, 0x2F, 0x70, 0x69, 0x63, 0x33, 0x64, 0x2F, 0x70
 	.byte 0x72, 0x61, 0x63, 0x74, 0x69, 0x63, 0x65, 0x5F, 0x72, 0x75, 0x6C, 0x65, 0x2E, 0x53, 0x50, 0x44
 	.byte 0x00, 0x00, 0x00, 0x00
-	.global ov49_0211C9F4
-ov49_0211C9F4:
+	.global gRuleSpriteFormat
+gRuleSpriteFormat:
 	.byte 0x25, 0x73, 0x2E, 0x70, 0x61, 0x63, 0x5F, 0x00
-	.global ov49_0211C9FC
-ov49_0211C9FC:
+	.global gRouteGameTableName
+gRouteGameTableName:
 	.byte 0x47, 0x61, 0x6D, 0x65
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

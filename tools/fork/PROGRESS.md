@@ -104,3 +104,4 @@
 | 2026-12-22 | overlay104/overlay104.s | Taisen Route lower screen, text layers, match totals, resource loading and display setup. Two assembly fallbacks for unpackPictures and update. 3/3 checksums. | decompile CSubAdventureScreenTaisenRoute.cpp |
 | 2026-12-22 | overlay47/overlay47.s | Matched all seven node validation, route traversal, reward recruitment and page cursor methods. ROM, filesystem and SBIN passed. | decompile CMainAdventureScreenTaisenRoute.cpp |
 | 2026-12-22 | overlay16/scenescriptthread.s | Matched all three Taisen Route script handlers for route selection, unlock and S-rank counting. 3/3 checksums. | decompile TaisenRouteScript.cpp |
+| 2026-12-22 | overlay49/overlay49.s | Matched 11 rules screen methods for resource management, match selection and team setup. Assembly fallbacks for loadSprites and checkLineup. 3/3 checksums. | decompile CMainAdventureScreenTaisenRule.cpp |

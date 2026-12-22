@@ -427,7 +427,7 @@ _0206F6A0: .word unk_020A1140
 _0206F6A4: .word gGameData
 _0206F6A8: .word unk_020A17BC
 _0206F6AC: .word gPlayLoader
-_0206F6B0: .word unk_020A1640
+_0206F6B0: .word gRouteTeamState
 	arm_func_end FUN_0206f5a8
 
 	arm_func_start FUN_0206f6b4
@@ -2489,7 +2489,7 @@ _02071360:
 	add sp, sp, #0x1b8
 	add sp, sp, #0x400
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_02071394: .word unk_020A1640
+_02071394: .word gRouteTeamState
 _02071398: .word gGameData
 _0207139C: .word 0x00000808
 _020713A0: .word unk_020A06BC
@@ -4507,7 +4507,7 @@ _02072CC4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _02072D1C: .word gActiveUnitMan
 _02072D20: .word gUnitMan
-_02072D24: .word unk_020A1640
+_02072D24: .word gRouteTeamState
 	arm_func_end FUN_02072b54
 
 	arm_func_start FUN_02072d28
@@ -4815,7 +4815,7 @@ _02073170: .word gAllocator
 _02073174: .word unk_020916BC
 _02073178: .word 0x00001C20
 _0207317C: .word gLogicThink
-_02073180: .word unk_020A1640
+_02073180: .word gRouteTeamState
 	arm_func_end FUN_02072dcc
 
 	arm_func_start _ZN11CLogicThink18getMatchRuleConfigEv
@@ -5338,12 +5338,12 @@ FUN_020737d8: ; 0x020737D8
 _020737EC: .word 0x00000FFF
 	arm_func_end FUN_020737d8
 
-	arm_func_start FUN_020737f0
-FUN_020737f0: ; 0x020737F0
+	arm_func_start _ZN11CLogicThink13setRouteMatchEt
+_ZN11CLogicThink13setRouteMatchEt: ; 0x020737F0
 	add r0, r0, #0x700
 	strh r1, [r0, #0xc4]
 	bx lr
-	arm_func_end FUN_020737f0
+	arm_func_end _ZN11CLogicThink13setRouteMatchEt
 
 	arm_func_start FUN_020737fc
 FUN_020737fc: ; 0x020737FC
@@ -5352,8 +5352,8 @@ FUN_020737fc: ; 0x020737FC
 	bx lr
 	arm_func_end FUN_020737fc
 
-	arm_func_start FUN_02073808
-FUN_02073808: ; 0x02073808
+	arm_func_start _ZN11CLogicThink19meetsRouteConditionEhPP4Uniti
+_ZN11CLogicThink19meetsRouteConditionEhPP4Uniti: ; 0x02073808
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x10
 	movs r5, r1
@@ -5484,7 +5484,7 @@ _020739D0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020739DC: .word unk_0208C504
 _020739E0: .word gLogicThink
-	arm_func_end FUN_02073808
+	arm_func_end _ZN11CLogicThink19meetsRouteConditionEhPP4Uniti
 
 	arm_func_start FUN_020739e4
 FUN_020739e4: ; 0x020739E4
@@ -6030,7 +6030,7 @@ FUN_02073fd0: ; 0x02073FD0
 	strb r1, [r0, #0x179]
 	ldmfd sp!, {r4, pc}
 _02074014: .word unk_020A17A8
-_02074018: .word unk_020A1640
+_02074018: .word gRouteTeamState
 	arm_func_end FUN_02073fd0
 
 	arm_func_start FUN_0207401c
@@ -6058,7 +6058,7 @@ FUN_02074044: ; 0x02074044
 	orr r1, r2, r1
 	strb r1, [r0, #0x179]
 	bx lr
-_02074058: .word unk_020A1640
+_02074058: .word gRouteTeamState
 	arm_func_end FUN_02074044
 
 	arm_func_start FUN_0207405c
@@ -6069,7 +6069,7 @@ FUN_0207405c: ; 0x0207405C
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-_02074074: .word unk_020A1640
+_02074074: .word gRouteTeamState
 	arm_func_end FUN_0207405c
 
 	arm_func_start FUN_02074078
@@ -6077,7 +6077,7 @@ FUN_02074078: ; 0x02074078
 	ldr r0, _02074084 ; =0x020A1640
 	strb r1, [r0, #0x178]
 	bx lr
-_02074084: .word unk_020A1640
+_02074084: .word gRouteTeamState
 	arm_func_end FUN_02074078
 
 	arm_func_start _ZN11CLogicThink21isUnitSaveCrcDisabledEv
@@ -6088,7 +6088,7 @@ _ZN11CLogicThink21isUnitSaveCrcDisabledEv: ; 0x02074088
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-_020740A0: .word unk_020A1640
+_020740A0: .word gRouteTeamState
 	arm_func_end _ZN11CLogicThink21isUnitSaveCrcDisabledEv
 
 	arm_func_start _ZN11CLogicThink17updateUnitSaveCrcEP12st_unit_save

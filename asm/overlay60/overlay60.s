@@ -4956,7 +4956,7 @@ _0211E4C4:
 	mov r0, #0x54
 	mla r4, r2, r0, r3
 	ldr r0, [r1]
-	bl FUN_ov0_020cd0f8 ; may be ov15 ; ov0(Mica)
+	bl _ZN17C2DAdventureLogic14getRouteCursorEv ; may be ov15 ; ov0(Mica)
 	ldr r1, _0211E5C8 ; =0x0000EFFF
 	mov r0, r0, lsl #1
 	ldrh r5, [r4, r0]

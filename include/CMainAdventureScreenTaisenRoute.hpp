@@ -2,34 +2,12 @@
 
 // clang-format off
 #include "CommonScreen.hpp"
+#include "TaisenRoute.hpp"
 #include "archive.hpp"
 #include "cnvdat.h"
 // clang-format on
 
 class CScreenManager;
-
-struct TaisenRouteNode
-{
-    enum { Start, Match, Recruit, SpecialMatch };
-    u8 kind;
-    u8 page;
-    u8 resultIndex;
-    u8 marker;
-    s16 x;
-    s16 y;
-    s16 condition;
-    s16 opponentOrUnit;
-    char name[22];
-    s16 rule;
-    s16 secondUnit;
-    char secondName[22];
-    s16 matchNo;
-    s16 links[4];
-    u8 icon;
-    u8 clearedIcon;
-    u8 rank;
-    u8 level;
-};
 
 struct TaisenRoutePageCursor
 {

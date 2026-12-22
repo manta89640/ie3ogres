@@ -73,7 +73,7 @@
 .public FUN_ov21_0211c674
 .public FUN_ov20_0211d634
 .public _ZN31CMainAdventureScreenTaisenRouteC1EP14CScreenManager
-.public FUN_ov49_0211b7d8
+.public _ZN30CMainAdventureScreenTaisenRuleC1EP14CScreenManager
 .public FUN_ov48_0211ace4
 .public FUN_ov67_0211d248
 .public FUN_ov71_0211aa5c
@@ -178,7 +178,7 @@
 .public _Z18FindActiveUnitByNoti
 .public strcat
 .public gKeysRepeated
-.public unk_020A1640
+.public gRouteTeamState
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210e7d0
 .public FUN_ov16_0210f48c

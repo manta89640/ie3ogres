@@ -5092,7 +5092,7 @@ _0211E470:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211E484: .word gAudioPlayer
 _0211E488: .word 0x00008385
-_0211E48C: .word unk_020A1640
+_0211E48C: .word gRouteTeamState
 _0211E490: .word gRecordManager
 	arm_func_end FUN_ov61_0211e36c
 

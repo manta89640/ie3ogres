@@ -94,8 +94,8 @@ void C3DGameBase::closeFile(int idx)
             file->data = NULL;
             file->size = 0;
             file->available = false;
-            file->unk_9 = 0;
-            file->unk_a = 0;
+            file->fileBacked = 0;
+            file->ownsData = 0;
         }
     } else {
         SFileData *file = &this->files[idx];
@@ -104,8 +104,8 @@ void C3DGameBase::closeFile(int idx)
         file->data = NULL;
         file->size = 0;
         file->available = false;
-        file->unk_9 = 0;
-        file->unk_a = 0;
+        file->fileBacked = 0;
+        file->ownsData = 0;
     }
 }
 

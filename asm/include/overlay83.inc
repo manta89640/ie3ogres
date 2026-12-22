@@ -18,7 +18,7 @@
 .public _ZN7Archive10DeallocateEP9SFileData
 .public _Z14IsPlayPeriodPkv
 .public _ZN9CUtilGame10getPkStateEP8SPkState
-.public FUN_020737f0
+.public _ZN11CLogicThink13setRouteMatchEt
 .public unk_020A0B40
 .public gTeamTacticsTable
 .public gUtilGame
@@ -37,7 +37,7 @@
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public _ZN9CUtilGame28updateSpecialMatchConditionBEv
 .public _ZN9CUtilGame28updateSpecialMatchConditionAEv
-.public unk_020A1640
+.public gRouteTeamState
 .public unk_02099E91
 .public unk_02099E8C
 .public _ZN14CScreenManager15getCurSceneMainEv

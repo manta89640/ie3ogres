@@ -184,7 +184,7 @@
 .public FUN_0204e000
 .public _ZN12C3DPlaneCtrl11setTexScaleEiiss
 .public FUN_0204b540
-.public unk_020A1640
+.public gRouteTeamState
 .public unk_02099EE0
 .public FUN_0204fca0
 .public FUN_0204fd68

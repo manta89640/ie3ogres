@@ -463,7 +463,7 @@ _0211A500:
 _0211A54C:
 	ldr r0, _0211A588 ; =gLogicThink
 	mov r1, #0
-	bl FUN_020737f0
+	bl _ZN11CLogicThink13setRouteMatchEt
 	add r0, sp, #0x2c
 	bl _ZN7Archive10DeallocateEP9SFileData
 	add r0, sp, #8
@@ -814,7 +814,7 @@ _0211A9F8:
 	add sp, sp, #0x28
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211AA3C: .word gUtilGame
-_0211AA40: .word unk_020A1640
+_0211AA40: .word gRouteTeamState
 _0211AA44: .word gGameData
 _0211AA48: .word 0x00000808
 _0211AA4C: .word gPlayLoader

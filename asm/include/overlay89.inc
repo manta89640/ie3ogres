@@ -43,7 +43,7 @@
 .public gRpgWorld
 .public STD_CopyString
 .public ov1_020E948C
-.public unk_020A1640
+.public gRouteTeamState
 .public FUN_02057c2c
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN7Archive14RequestNewReadEPKcP9SFileData

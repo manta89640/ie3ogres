@@ -1,0 +1,38 @@
+#pragma once
+
+#include <nitro.h>
+
+struct TaisenRouteNode
+{
+    enum { Start, Match, Recruit, SpecialMatch };
+    u8 kind;
+    u8 page;
+    u8 resultIndex;
+    u8 marker;
+    s16 x;
+    s16 y;
+    s16 condition;
+    s16 opponentOrUnit;
+    char name[22];
+    s16 rule;
+    s16 secondUnit;
+    char secondName[22];
+    s16 matchNo;
+    s16 links[4];
+    u8 icon;
+    u8 clearConditionId;
+    u8 rank;
+    u8 level;
+};
+
+struct TaisenRouteDisplay
+{
+    u8 forceRefresh;
+    u8 panel;
+    s16 matchNo;
+    char teamName[22];
+    char secondTeamName[22];
+    s16 conditionId;
+    u8 showSecondTeam;
+    u8 showOpenCondition;
+};

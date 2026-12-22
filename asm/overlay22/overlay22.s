@@ -293,7 +293,7 @@ _0211A2C4:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211A350: .word unk_0209A0E0
 _0211A354: .word unk_0209A0FC
-_0211A358: .word unk_020A1640
+_0211A358: .word gRouteTeamState
 _0211A35C: .word unk_02099E91
 _0211A360: .word unk_02099E90
 _0211A364: .word unk_02099EA0
@@ -541,7 +541,7 @@ _0211A698:
 	ldr r2, [r2, #0x3c]
 	blx r2
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-_0211A6B0: .word unk_020A1640
+_0211A6B0: .word gRouteTeamState
 _0211A6B4: .word 0x0000270F
 	arm_func_end FUN_ov22_0211a574
 
@@ -2096,7 +2096,7 @@ _0211BC0C:
 _0211BC30: .word gSprAnimCtrl
 _0211BC34: .word g3DPlaneCtrl
 _0211BC38: .word unk_02099E8C
-_0211BC3C: .word unk_020A1640
+_0211BC3C: .word gRouteTeamState
 _0211BC40: .word 0x0000270F
 _0211BC44: .word unk_02099E92
 	arm_func_end FUN_ov22_0211b324

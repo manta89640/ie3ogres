@@ -10,7 +10,7 @@
 .public gSprAnimCtrl
 .public gUtilLogic
 .public unk_0209A134
-.public unk_020A1640
+.public gRouteTeamState
 .public gGameData
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8

@@ -3221,8 +3221,8 @@ _0204C4E4:
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end _ZN11CLogicThink20countTeamRosterUnitsEi
 
-	arm_func_start FUN_0204c50c
-FUN_0204c50c: ; 0x0204C50C
+	arm_func_start _ZN11CLogicThink19countActiveStartersEi
+_ZN11CLogicThink19countActiveStartersEi: ; 0x0204C50C
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	add r0, r0, #0xc
 	mov r6, #0
@@ -3246,7 +3246,7 @@ _0204C54C:
 	blt _0204C528
 	mov r0, r6
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end FUN_0204c50c
+	arm_func_end _ZN11CLogicThink19countActiveStartersEi
 
 	arm_func_start FUN_0204c560
 FUN_0204c560: ; 0x0204C560

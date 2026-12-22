@@ -19,7 +19,7 @@
 .public _ZN15SPackedBytePair11getHighByteEv
 .public _ZN7Archive26PackHeaderGetOffsetAndSizeEPvmPlPm
 .public unk_020A0B6C
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public gGameData

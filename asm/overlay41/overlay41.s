@@ -159,7 +159,7 @@ _0211A100:
 	bl FUN_020727a8
 	ldrh r1, [r7, #0x7e]
 	mov r0, r8
-	bl FUN_020737f0
+	bl _ZN11CLogicThink13setRouteMatchEt
 	mov r0, r8
 	bl _ZN11CLogicThink12getMatchSeedEv
 	ldr r2, _0211A3E0 ; =0x020A0640
@@ -352,7 +352,7 @@ _0211A3E4: .word gBgMenuRadioButton
 _0211A3E8: .word gLogicThink
 _0211A3EC: .word gPlayLoader
 _0211A3F0: .word 0x055D4A82
-_0211A3F4: .word unk_020A1740
+_0211A3F4: .word gRouteMatchState
 _0211A3F8: .word gWirelessUtil
 _0211A3FC: .word ov41_02121F20
 _0211A400: .word ov41_02121F64
@@ -6526,10 +6526,10 @@ FUN_ov41_0211f958: ; 0x0211F958
 	add r2, sp, #0
 	mov r3, #1
 	and r1, r1, #0xff
-	bl FUN_02073808
+	bl _ZN11CLogicThink19meetsRouteConditionEhPP4Uniti
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
-_0211F9C4: .word unk_020A1740
+_0211F9C4: .word gRouteMatchState
 _0211F9C8: .word gLogicThink
 	arm_func_end FUN_ov41_0211f958
 

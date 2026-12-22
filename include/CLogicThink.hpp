@@ -211,6 +211,9 @@ public:
     int getSpecialMatchRuleId(void);
     BOOL isMiniBattle(void);
     int countTeamRosterUnits(int teamIdx);
+    int countActiveStarters(int teamIdx);
+    BOOL meetsRouteCondition(u8 condition, Unit **members, int count);
+    void setRouteMatch(u16 matchNo);
     int countInjuredTeamUnits(int teamIdx);
     u16 getTeamRosterUnitNo(int teamIdx, int posIdx);
     BOOL isWirelessBattleHost(void);

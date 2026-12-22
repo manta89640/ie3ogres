@@ -28,7 +28,7 @@
 .public unk_020A1140
 .public unk_020A17BC
 .public gPlayLoader
-.public unk_020A1640
+.public gRouteTeamState
 .public srand
 .public rand
 .public OS_GetMacAddress

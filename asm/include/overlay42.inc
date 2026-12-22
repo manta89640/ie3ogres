@@ -8,12 +8,12 @@
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public MI_CpuFill8
-.public FUN_ov131_021421f4
+.public _ZN10CUtilLogic13loadSavedTeamEh
 .public gLogicThink
 .public gSprButtonCtrl
 .public gSprAnimCtrl
 .public gUtilLogic
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN14CScreenManager18getLoadedSceneMainEv
 .public FUN_020552dc
 .public FUN_0205430c

@@ -38,7 +38,7 @@
 .public MIi_CpuClearFast
 .public MI_CpuCopy8
 .public FUN_ov131_021423a8
-.public unk_020A1640
+.public gRouteTeamState
 .public unk_02090FD0
 .public unk_02090DB4
 .public unk_020A17F0
@@ -85,7 +85,7 @@
 .public gLogicThink
 .public g2DAdventureLogic
 .public g3DGameMapObject
-.public unk_020A1740
+.public gRouteMatchState
 .public unk_020A17C1
 .public OS_IsThreadTerminated
 .public FUN_0204576c

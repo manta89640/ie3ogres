@@ -80,6 +80,8 @@ ie3ogre_asm += files(
     'overlay47/taisen_route_destructors.s',
     'overlay48/overlay48.s',
     'overlay49/overlay49.s',
+    'overlay49/taisen_rule_sprites.s',
+    'overlay49/taisen_rule_destructors.s',
     'overlay50/overlay50.s',
     'overlay51/overlay51.s',
     'overlay52/overlay52.s',

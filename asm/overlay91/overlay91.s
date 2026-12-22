@@ -387,7 +387,7 @@ _0211A3F8:
 _0211A440: .word gTaisenRouteProgress
 _0211A444: .word ov91_0211CA0C
 _0211A448: .word 0x0000FFFF
-_0211A44C: .word unk_020A1640
+_0211A44C: .word gRouteTeamState
 _0211A450: .word 0x66666667
 	arm_func_end FUN_ov91_02119fa4
 
@@ -2791,7 +2791,7 @@ _0211C570: .word gSprAnimCtrl
 _0211C574: .word g3DPlaneCtrl
 _0211C578: .word gLogicThink
 _0211C57C: .word gBgMenuManager
-_0211C580: .word unk_020A1640
+_0211C580: .word gRouteTeamState
 	arm_func_end FUN_ov91_0211c418
 
 	arm_func_start FUN_ov91_0211c584

@@ -13,6 +13,8 @@ there are many ways to contribute to this project:
 - 
 
 #### Non matchings
+- `CMainAdventureScreenTaisenRule::checkLineup` assigns the team and member count to different registers. Tried reordering declarations, changing the counter type and nesting the saved-team tests. The C++ defaults invalid choices to the current team. The original remains in `asm/overlay49/overlay49.s`.
+- `CMainAdventureScreenTaisenRule::loadSprites` schedules the archive offset and size loads later, even with local copies and propagation disabled. The fallback is in `asm/overlay49/taisen_rule_sprites.s`.
 - `CSubAdventureScreenTaisenRoute::unpackPictures` matches the loop but loads the first entry from the picture table directly. Grouping static constants reproduces the layout-relative load only when the layout stays in the same object section.
 - `CSubAdventureScreenTaisenRoute::update` differs in title and condition search loop scheduling and register allocation. Tried loop rotation, invariant motion, propagation, common subexpressions and optimization level 2. The fallback is in `asm/overlay104/taisen_route_update.s`.
 - anything inside the [wip](./wip/) folder

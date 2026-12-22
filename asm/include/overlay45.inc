@@ -69,7 +69,7 @@
 .public FUN_ov16_020f53b0
 .public gKeysRepeated
 .public gSprAnimCtrl
-.public unk_020A1640
+.public gRouteTeamState
 .public gSceneParams
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484

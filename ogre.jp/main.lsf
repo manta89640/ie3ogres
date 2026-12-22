@@ -627,7 +627,12 @@ Overlay overlay48
 Overlay overlay49
 {
 	After overlay16
+	Object main.nef.p/src_adventurescreen_TaisenRuleResources.cpp.o
+	Object main.nef.p/asm_overlay49_taisen_rule_sprites.s.o
+	Object main.nef.p/src_adventurescreen_TaisenRuleSprites.cpp.o
 	Object main.nef.p/asm_overlay49_overlay49.s.o
+	Object main.nef.p/src_adventurescreen_CMainAdventureScreenTaisenRule.cpp.o
+	Object main.nef.p/asm_overlay49_taisen_rule_destructors.s.o
 }
 Overlay overlay50
 {

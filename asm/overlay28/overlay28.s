@@ -1683,7 +1683,7 @@ _0211B5E8:
 	bl _Z11SetNextMode8GameMode
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211B694: .word gGameData
-_0211B698: .word unk_020A1640
+_0211B698: .word gRouteTeamState
 _0211B69C: .word gSceneParams
 _0211B6A0: .word gTeamTacticsTable
 _0211B6A4: .word ov28_0211B864

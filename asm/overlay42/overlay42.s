@@ -142,7 +142,7 @@ _02119FAC:
 	beq _0211A110
 	ldr r1, _0211A12C ; =0x020A1640
 	ldrb r1, [r1, #0x22]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 _0211A110:
 	mov r0, r5
 	bl FUN_ov42_0211b238
@@ -151,7 +151,7 @@ _0211A11C: .word gLogicThink
 _0211A120: .word gSprButtonCtrl
 _0211A124: .word gSprAnimCtrl
 _0211A128: .word gUtilLogic
-_0211A12C: .word unk_020A1640
+_0211A12C: .word gRouteTeamState
 	arm_func_end FUN_ov42_02119f00
 
 	arm_func_start FUN_ov42_0211a130
@@ -236,7 +236,7 @@ _0211A258: .word g2DAdventureLogic
 _0211A25C: .word gSprButtonCtrl
 _0211A260: .word gSprAnimCtrl
 _0211A264: .word gUtilLogic
-_0211A268: .word unk_020A1640
+_0211A268: .word gRouteTeamState
 	arm_func_end FUN_ov42_0211a130
 
 	arm_func_start FUN_ov42_0211a26c
@@ -3019,7 +3019,7 @@ FUN_ov42_0211c7c4: ; 0x0211C7C4
 	add sp, sp, #0x18
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211C86C: .word g3DPlaneCtrl
-_0211C870: .word unk_020A1640
+_0211C870: .word gRouteTeamState
 	arm_func_end FUN_ov42_0211c7c4
 
 	arm_func_start FUN_ov42_0211c874

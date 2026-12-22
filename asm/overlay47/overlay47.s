@@ -316,7 +316,7 @@ _0211A340:
 	bl FUN_ov47_0211a40c
 	ldr r0, _0211A3C0 ; =g2DAdventureLogic
 	ldr r0, [r0]
-	bl FUN_ov0_020cd0f8 ; may be ov15 ; ov0(Mica)
+	bl _ZN17C2DAdventureLogic14getRouteCursorEv ; may be ov15 ; ov0(Mica)
 	ands r1, r0, #0xff
 	beq _0211A36C
 	mov r0, r10
@@ -5471,7 +5471,7 @@ FUN_ov47_0211eb54: ; 0x0211EB54
 	add r0, r1, #0x400
 	ldrh r1, [r0, #0x8e]
 	ldr r0, _0211EBC8 ; =gLogicThink
-	bl FUN_020737f0
+	bl _ZN11CLogicThink13setRouteMatchEt
 	ldrb r1, [r4, #0x40f]
 	ldr r3, _0211EBCC ; =0x020A1740
 	ldr r2, _0211EBD0 ; =0x02099E8E
@@ -5486,9 +5486,9 @@ FUN_ov47_0211eb54: ; 0x0211EB54
 	strb r0, [r1, #0x180]
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211EBC8: .word gLogicThink
-_0211EBCC: .word unk_020A1740
+_0211EBCC: .word gRouteMatchState
 _0211EBD0: .word gTaisenRouteIndex
-_0211EBD4: .word unk_020A1640
+_0211EBD4: .word gRouteTeamState
 	arm_func_end FUN_ov47_0211eb54
 
 	arm_func_start _ZN31CMainAdventureScreenTaisenRoute4initEv
@@ -5581,13 +5581,13 @@ _ZN31CMainAdventureScreenTaisenRoute4initEv: ; 0x0211EBD8
 	strh r4, [r5, #0x7c]
 	ldr r0, _0211ED54 ; =gLogicThink
 	strh r4, [r5, #0x7e]
-	bl FUN_020737f0
+	bl _ZN11CLogicThink13setRouteMatchEt
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211ED40: .word gSprButtonCtrl
 _0211ED44: .word gSprAnimCtrl
 _0211ED48: .word g3DPlaneCtrl
 _0211ED4C: .word 0x0000FFE3
-_0211ED50: .word unk_020A1740
+_0211ED50: .word gRouteMatchState
 _0211ED54: .word gLogicThink
 	arm_func_end _ZN31CMainAdventureScreenTaisenRoute4initEv
 

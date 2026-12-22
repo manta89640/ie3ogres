@@ -13,6 +13,7 @@ public:
     /* 0x02054f60 */ void reset(void);
 
     void setRouteCursor(int node);
+    int getRouteCursor();
 
     u8 adventureState[0x1914];
     int routeCursor;

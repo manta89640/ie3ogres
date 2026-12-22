@@ -1,4 +1,4 @@
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN14CBgMenuManager6hideIDE12EngineSelecti
 .public gBgMenuManager
 .public _ZN14CBgMenuManager13isFlashActiveE12EngineSelect
@@ -71,7 +71,7 @@
 .public _ZN8CUnitMan4initEt
 .public FUN_02050dac
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_0204c50c
+.public _ZN11CLogicThink19countActiveStartersEi
 .public strlen
 .public gLogicThink
 .public _ZN12C3DPlaneCtrl7destroyEi
@@ -91,7 +91,7 @@
 .public _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
 .public _ZN14CBgMenuManager9addStaticE12EngineSelectiiiiaahhhPv
 .public gUtilLogic
-.public FUN_ov131_021421f4
+.public _ZN10CUtilLogic13loadSavedTeamEh
 .public _ZdlPv
 .public FX_Sqrt
 .public _ZN12CommonScreen8isPausedEv

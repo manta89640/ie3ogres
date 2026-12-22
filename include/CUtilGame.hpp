@@ -1063,6 +1063,7 @@ class CUtilLogic
 {
 public:
     CUtilLogic();
+    void loadSavedTeam(u8 slot);
     ~CUtilLogic() {}
 
 private:

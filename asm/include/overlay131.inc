@@ -11,7 +11,7 @@
 .public gLogicThink
 .public unk_020A0700
 .public FUN_ov16_020edec4
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public gAllocator
 .public FUN_ov16_020ee16c
@@ -222,8 +222,8 @@
 .public FUN_ov0_020ccdbc
 .public FUN_ov0_020cd11c
 .public FUN_02055798
-.public FUN_020737f0
-.public unk_020A1740
+.public _ZN11CLogicThink13setRouteMatchEt
+.public gRouteMatchState
 .public gSceneParams
 .public unk_0209A460
 .public _ZN8CUnitMan4initEt

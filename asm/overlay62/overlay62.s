@@ -101,7 +101,7 @@ _0211A008:
 	bl FUN_ov62_0211a0dc
 	add sp, sp, #0x114
 	ldmfd sp!, {r4, r5, pc}
-_0211A060: .word unk_020A1640
+_0211A060: .word gRouteTeamState
 _0211A064: .word ov62_02120F9C
 _0211A068: .word ov62_02120FB0
 _0211A06C: .word ov62_02120FC4

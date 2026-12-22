@@ -512,7 +512,7 @@ _020BD220:
 	cmp r0, #0
 	beq _020BD238
 	mov r1, r5
-	bl FUN_ov49_0211b7d8 ; may be ov65 ov67 ; ov49(Mica)
+	bl _ZN30CMainAdventureScreenTaisenRuleC1EP14CScreenManager ; may be ov65 ov67 ; ov49(Mica)
 _020BD238:
 	str r0, [r4, #4]
 	ldmfd sp!, {r4, r5, r6, pc}
@@ -3204,7 +3204,7 @@ _020BF678: .word ov0_020D610C
 _020BF67C: .word gKeysRepeated
 _020BF680: .word ov0_020D61A0
 _020BF684: .word gAudioPlayer
-_020BF688: .word unk_020A1640
+_020BF688: .word gRouteTeamState
 _020BF68C: .word ov0_020D62CE
 _020BF690: .word ov0_020D62CC
 _020BF694: .word ov0_020D5AB4
@@ -6252,7 +6252,7 @@ _020C2110: .word gSprButtonCtrl
 _020C2114: .word gSceneParams
 _020C2118: .word gAudioPlayer
 _020C211C: .word unk_02099E94
-_020C2120: .word unk_020A1640
+_020C2120: .word gRouteTeamState
 _020C2124: .word gPlayLoader
 _020C2128: .word gRpgWorld
 	arm_func_end FUN_ov0_020c1850
@@ -18819,12 +18819,12 @@ _ZN17C2DAdventureLogic14setRouteCursorEi: ; 0x020CD0EC
 	bx lr
 	arm_func_end _ZN17C2DAdventureLogic14setRouteCursorEi
 
-	arm_func_start FUN_ov0_020cd0f8
-FUN_ov0_020cd0f8: ; 0x020CD0F8
+	arm_func_start _ZN17C2DAdventureLogic14getRouteCursorEv
+_ZN17C2DAdventureLogic14getRouteCursorEv: ; 0x020CD0F8
 	add r0, r0, #0x1000
 	ldr r0, [r0, #0x918]
 	bx lr
-	arm_func_end FUN_ov0_020cd0f8
+	arm_func_end _ZN17C2DAdventureLogic14getRouteCursorEv
 
 	arm_func_start FUN_ov0_020cd104
 FUN_ov0_020cd104: ; 0x020CD104

@@ -620,7 +620,7 @@ _0211A718: .word gWirelessUtil
 _0211A71C: .word gTaisenRouteProgress
 _0211A720: .word ov88_0211D1E4
 _0211A724: .word 0x0000FFFF
-_0211A728: .word unk_020A1640
+_0211A728: .word gRouteTeamState
 _0211A72C: .word 0x66666667
 	arm_func_end FUN_ov88_0211a250
 
@@ -3239,7 +3239,7 @@ _0211CB88: .word gGameData
 _0211CB8C: .word gWirelessUtil
 _0211CB90: .word gLogicThink
 _0211CB94: .word gBgMenuManager
-_0211CB98: .word unk_020A1640
+_0211CB98: .word gRouteTeamState
 _0211CB9C: .word ov88_0211D334
 	arm_func_end FUN_ov88_0211c9b4
 

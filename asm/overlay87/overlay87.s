@@ -684,7 +684,7 @@ _0211A7C4:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211A80C: .word unk_020A0B6C
 _0211A810: .word 0x0000FFFF
-_0211A814: .word unk_020A1640
+_0211A814: .word gRouteTeamState
 _0211A818: .word 0x2AAAAAAB
 	arm_func_end FUN_ov87_0211a37c
 
@@ -3203,7 +3203,7 @@ _0211CAE4: .word gGameData
 _0211CAE8: .word gWirelessUtil
 _0211CAEC: .word gLogicThink
 _0211CAF0: .word gBgMenuManager
-_0211CAF4: .word unk_020A1640
+_0211CAF4: .word gRouteTeamState
 _0211CAF8: .word ov87_0211D284
 	arm_func_end FUN_ov87_0211c904
 

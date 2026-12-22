@@ -54,7 +54,7 @@
 .public gKeysRepeated
 .public gMoviePlayer
 .public gGameData
-.public unk_020A1640
+.public gRouteTeamState
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public FUN_ov16_0210e980

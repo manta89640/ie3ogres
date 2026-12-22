@@ -14,7 +14,7 @@
 .public sprintf
 .public _ZN7Archive19SFPGetOffsetAndSizeEPcS0_PlPm
 .public _ZN10C3DSprFile7releaseEi
-.public FUN_ov0_020cd0f8
+.public _ZN17C2DAdventureLogic14getRouteCursorEv
 .public MI_CpuCopy8
 .public g2DAdventureLogic
 .public unk_02099E95
@@ -76,9 +76,9 @@
 .public FUN_ov16_0210f20c
 .public FUN_ov16_0210f484
 .public _ZN14CScreenManager13fadeMainBlackEv
-.public FUN_020737f0
-.public unk_020A1740
-.public unk_020A1640
+.public _ZN11CLogicThink13setRouteMatchEt
+.public gRouteMatchState
+.public gRouteTeamState
 .public FUN_ov16_0210e980
 .public FUN_ov16_0210e0a0
 .public _ZN12C3DPlaneCtrl7acquireEv

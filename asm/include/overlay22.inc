@@ -9,7 +9,7 @@
 .public MI_CpuCopy8
 .public unk_0209A0E0
 .public unk_0209A0FC
-.public unk_020A1640
+.public gRouteTeamState
 .public unk_02099E91
 .public unk_02099E90
 .public unk_02099EA0

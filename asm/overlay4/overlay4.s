@@ -3669,7 +3669,7 @@ FUN_ov4_020bfbc0: ; 0x020BFBC0
 	strb r3, [r0, #0x31]
 	bx lr
 _020BFC3C: .word gGameData
-_020BFC40: .word unk_020A1640
+_020BFC40: .word gRouteTeamState
 _020BFC44: .word gSceneParams
 	arm_func_end FUN_ov4_020bfbc0
 
@@ -7220,7 +7220,7 @@ _020C2C34:
 _020C2C3C: .word gWirelessUtil
 _020C2C40: .word unk_0209A108
 _020C2C44: .word gGameData
-_020C2C48: .word unk_020A1740
+_020C2C48: .word gRouteMatchState
 _020C2C4C: .word gLogicThink
 	arm_func_end FUN_ov4_020c22a4
 
@@ -7386,7 +7386,7 @@ _020C2E94: .word gWirelessUtil
 _020C2E98: .word unk_020A18A0
 _020C2E9C: .word unk_0209A505
 _020C2EA0: .word unk_0209A50D
-_020C2EA4: .word unk_020A1740
+_020C2EA4: .word gRouteMatchState
 _020C2EA8: .word unk_0209A4F0
 	arm_func_end FUN_ov4_020c2c50
 
@@ -8012,7 +8012,7 @@ _020C36F0:
 	ldr r0, [r4]
 	and r1, r7, #0xff
 _020C3728:
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	b _020C3868
 _020C3730:
 	cmp r0, #1
@@ -8043,7 +8043,7 @@ _020C3760:
 	strb r7, [r4, #0x22]
 	ldr r0, [r8]
 	and r1, r7, #0xff
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	cmp r0, #0
 	bne _020C3868
@@ -8066,7 +8066,7 @@ _020C37D4:
 	strb r6, [r4, #0x22]
 	ldr r0, [r8]
 	and r1, r6, #0xff
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	cmp r0, #0
 	bne _020C3868
@@ -8086,7 +8086,7 @@ _020C381C:
 	mov r1, #2
 	strb r1, [r4, #0x22]
 	ldr r0, [r8]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	cmp r0, #0
 	bne _020C3868
@@ -8718,7 +8718,7 @@ _020C4120: .word gWirelessUtil
 _020C4124: .word gBgMenuManager
 _020C4128: .word gUtilLogic
 _020C412C: .word gAudioPlayer
-_020C4130: .word unk_020A1640
+_020C4130: .word gRouteTeamState
 _020C4134: .word gBgMenuRadioButton
 _020C4138:
 	ldr r0, [r4, #0x5c]
@@ -10061,7 +10061,7 @@ _020C537C:
 	str r0, [r9, #0x10]
 	strb r6, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 _020C53B0:
 	mov r7, #6
 	b _020C55A8
@@ -10078,7 +10078,7 @@ _020C53B8:
 	str r0, [r9, #0x10]
 	strb r8, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 _020C53EC:
 	mov r7, #7
 	b _020C55A8
@@ -10095,7 +10095,7 @@ _020C53F4:
 	str r0, [r9, #0x10]
 	strb r1, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 _020C5428:
 	mov r7, #8
 	b _020C55A8
@@ -10111,7 +10111,7 @@ _020C5430:
 	str r0, [r9, #0x10]
 	strb r6, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	ldr r1, [r9, #0x40]
 	str r1, [r9, #0x4c]
@@ -10146,7 +10146,7 @@ _020C54AC:
 	str r0, [r9, #0x10]
 	strb r8, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	ldr r1, [r9, #0x40]
 	str r1, [r9, #0x4c]
@@ -10181,7 +10181,7 @@ _020C5528:
 	str r0, [r9, #0x10]
 	strb r1, [r5, #0x22]
 	ldr r0, [r4]
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldrb r0, [r9, #0x71]
 	ldr r1, [r9, #0x40]
 	str r1, [r9, #0x4c]
@@ -10230,7 +10230,7 @@ _020C55BC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _020C55F8: .word gWirelessUtil
 _020C55FC: .word gUtilLogic
-_020C5600: .word unk_020A1640
+_020C5600: .word gRouteTeamState
 _020C5604: .word gAudioPlayer
 _020C5608: .word gBgMenuRadioButton
 _020C560C: .word gBgMenuManager
@@ -17502,7 +17502,7 @@ _020CBE4C: .word unk_020A0B6C
 _020CBE50: .word unk_020A0B40
 _020CBE54: .word unk_020A0BB4
 _020CBE58: .word gLogicThink
-_020CBE5C: .word unk_020A1640
+_020CBE5C: .word gRouteTeamState
 _020CBE60: .word unk_020A0700
 _020CBE64: .word unk_020A1656
 _020CBE68: .word unk_020A165C
@@ -21894,7 +21894,7 @@ _020CFD34: .word unk_020A1240
 _020CFD38: .word gTaisenRouteProgress
 _020CFD3C: .word unk_020A1540
 _020CFD40: .word unk_020A1612
-_020CFD44: .word unk_020A1640
+_020CFD44: .word gRouteTeamState
 _020CFD48: .word unk_020A1664
 _020CFD4C: .word unk_020A17A8
 _020CFD50: .word gLogicThink
@@ -22739,7 +22739,7 @@ _020D09BC: .word unk_020A1240
 _020D09C0: .word gTaisenRouteProgress
 _020D09C4: .word unk_020A1540
 _020D09C8: .word unk_020A1612
-_020D09CC: .word unk_020A1640
+_020D09CC: .word gRouteTeamState
 _020D09D0: .word unk_020A1664
 _020D09D4: .word unk_020A17A8
 _020D09D8: .word gLogicThink
@@ -24027,7 +24027,7 @@ _020D1CC8: .word unk_020A1240
 _020D1CCC: .word gTaisenRouteProgress
 _020D1CD0: .word unk_020A1540
 _020D1CD4: .word unk_020A1612
-_020D1CD8: .word unk_020A1640
+_020D1CD8: .word gRouteTeamState
 _020D1CDC: .word unk_020A1664
 _020D1CE0: .word unk_020A17A8
 _020D1CE4: .word gLogicThink

@@ -66,7 +66,7 @@
 .public FUN_02044734
 .public FUN_0204545c
 .public _Z11SetNextMode8GameMode
-.public unk_020A1640
+.public gRouteTeamState
 .public gTeamTacticsTable
 .public unk_0209A460
 .public g2DAdventureLogic

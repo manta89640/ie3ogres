@@ -2,6 +2,7 @@
 
 // clang-format off
 #include "CommonScreen.hpp"
+#include "TaisenRoute.hpp"
 #include "archive.hpp"
 #include "cnvdat.h"
 #include "CFontManager.hpp"
@@ -10,18 +11,6 @@
 class CScreenManager;
 struct RouteTitle;
 struct RouteCondition;
-
-struct TaisenRouteDisplay
-{
-    u8 forceRefresh;
-    u8 panel;
-    s16 matchNo;
-    char teamName[22];
-    char secondTeamName[22];
-    s16 conditionId;
-    u8 showSecondTeam;
-    u8 showOpenCondition;
-};
 
 struct RouteTextLayer
 {

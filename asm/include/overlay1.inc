@@ -528,7 +528,7 @@
 .public _ZN9CUtilGame12cleanupMatchEv
 .public FUN_0204ba78
 .public _ZN12C3DPlaneCtrl7releaseEv
-.public unk_020A1640
+.public gRouteTeamState
 .public FUN_0207477c
 .public FUN_ov61_0211a340
 .public gTeamTacticsTable

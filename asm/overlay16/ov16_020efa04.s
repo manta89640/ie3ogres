@@ -988,7 +988,7 @@ _Z16IsLocalLinkMatchv: ; 0x020F068C
 	ldr r0, _020F0698 ; =0x020A1640
 	ldrb r0, [r0, #0x245]
 	bx lr
-_020F0698: .word unk_020A1640
+_020F0698: .word gRouteTeamState
 	arm_func_end _Z16IsLocalLinkMatchv
 
 	arm_func_start FUN_ov16_020f069c

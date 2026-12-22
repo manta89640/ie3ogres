@@ -178,7 +178,7 @@ _02124F50:
 	bne _02124F3C
 	add sp, sp, #0x70
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_02124F64: .word unk_020A1640
+_02124F64: .word gRouteTeamState
 _02124F68: .word ov110_02127038
 _02124F6C: .word ov110_02126E0C
 	arm_func_end FUN_ov110_02124eac

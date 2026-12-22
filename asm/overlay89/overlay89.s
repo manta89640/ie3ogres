@@ -609,7 +609,7 @@ _0211A748:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211A754: .word ov1_020E948C
 _0211A758: .word gUnitMan
-_0211A75C: .word unk_020A1640
+_0211A75C: .word gRouteTeamState
 	arm_func_end FUN_ov89_0211a4d8
 
 	arm_func_start FUN_ov89_0211a760

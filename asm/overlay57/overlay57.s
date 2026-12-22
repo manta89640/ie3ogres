@@ -258,7 +258,7 @@ _0211A234:
 _0211A260: .word gSceneParams
 _0211A264: .word ov57_02124138
 _0211A268: .word unk_02099E98
-_0211A26C: .word unk_020A1640
+_0211A26C: .word gRouteTeamState
 _0211A270: .word ov57_02124158
 _0211A274: .word ov57_02124178
 _0211A278: .word ov57_02124198
@@ -449,7 +449,7 @@ _0211A4E4:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211A4EC: .word gSceneParams
 _0211A4F0: .word unk_02099E98
-_0211A4F4: .word unk_020A1640
+_0211A4F4: .word gRouteTeamState
 	arm_func_end FUN_ov57_0211a404
 
 	arm_func_start FUN_ov57_0211a4f8
@@ -539,7 +539,7 @@ _0211A610:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _0211A618: .word gSceneParams
 _0211A61C: .word unk_02099E98
-_0211A620: .word unk_020A1640
+_0211A620: .word gRouteTeamState
 	arm_func_end FUN_ov57_0211a4f8
 
 	arm_func_start FUN_ov57_0211a624
@@ -3451,7 +3451,7 @@ _0211CDAC:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211CE04: .word gSceneParams
 _0211CE08: .word gLogicThink
-_0211CE0C: .word unk_020A1640
+_0211CE0C: .word gRouteTeamState
 _0211CE10: .word g3DPlaneCtrl
 _0211CE14: .word 0x66666667
 	arm_func_end FUN_ov57_0211cc38
@@ -6442,7 +6442,7 @@ _0211F860:
 	ldmfd sp!, {r4, pc}
 _0211F868: .word gSceneParams
 _0211F86C: .word gLogicThink
-_0211F870: .word unk_020A1640
+_0211F870: .word gRouteTeamState
 _0211F874: .word unk_020A1656
 	arm_func_end FUN_ov57_0211f7e8
 
@@ -7153,7 +7153,7 @@ _02120234: .word gSprButtonCtrl
 _02120238: .word gAudioPlayer
 _0212023C: .word unk_02099E98
 _02120240: .word gUtilLogic
-_02120244: .word unk_020A1640
+_02120244: .word gRouteTeamState
 	arm_func_end FUN_ov57_0211f914
 
 	arm_func_start FUN_ov57_02120248
@@ -7623,7 +7623,7 @@ _021208CC:
 	ldrb r1, [r1, #0x22]
 	cmp r1, #2
 	bhi _021209F4
-	bl FUN_ov131_021421f4
+	bl _ZN10CUtilLogic13loadSavedTeamEh
 	ldr r6, _02120E64 ; =gLogicThink
 	mov r9, #0
 	mov r0, r6
@@ -7992,7 +7992,7 @@ _02120E50: .word gSceneParams
 _02120E54: .word gSprAnimCtrl
 _02120E58: .word unk_02099E98
 _02120E5C: .word gUtilLogic
-_02120E60: .word unk_020A1640
+_02120E60: .word gRouteTeamState
 _02120E64: .word gLogicThink
 _02120E68: .word ov57_02124BEC
 _02120E6C: .word g3DPlaneCtrl
@@ -8749,7 +8749,7 @@ _021218FC:
 _02121934: .word gSceneParams
 _02121938: .word unk_02099E98
 _0212193C: .word gUtilLogic
-_02121940: .word unk_020A1640
+_02121940: .word gRouteTeamState
 _02121944: .word g3DPlaneCtrl
 _02121948: .word gSprButtonCtrl
 _0212194C: .word gSprAnimCtrl

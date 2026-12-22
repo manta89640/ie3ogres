@@ -1,7 +1,7 @@
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public sprintf
 .public FUN_ov16_020f5450
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN10C3DSprFile8isInVramEi
 .public _ZN10C3DSprFile10loadToVramEihi
 .public g3DPlaneCtrl

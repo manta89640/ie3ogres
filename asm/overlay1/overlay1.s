@@ -32243,7 +32243,7 @@ _020D8780: .word gUtilGame
 _020D8784: .word unk_02099E98
 _020D8788: .word gLogicThink
 _020D878C: .word gUnitMan
-_020D8790: .word unk_020A1640
+_020D8790: .word gRouteTeamState
 _020D8794: .word gAudioPlayer
 _020D8798: .word g3DPlaneCtrl
 	arm_func_end FUN_ov1_020d85c0

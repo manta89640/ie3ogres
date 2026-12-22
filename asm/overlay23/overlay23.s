@@ -210,7 +210,7 @@ _0211A180:
 	ldmfd sp!, {r3, pc}
 _0211A194: .word 0x00000D26
 _0211A198: .word gUnitMan
-_0211A19C: .word unk_020A1640
+_0211A19C: .word gRouteTeamState
 	arm_func_end FUN_ov23_0211a140
 
 	arm_func_start FUN_ov23_0211a1a0
@@ -3002,7 +3002,7 @@ _0211C8A8:
 	bl _ZN11AudioPlayer10playEffectEi
 	ldmfd sp!, {r3, r4, r5, pc}
 _0211C8D4: .word gLogicThink
-_0211C8D8: .word unk_020A1640
+_0211C8D8: .word gRouteTeamState
 _0211C8DC: .word gAudioPlayer
 	arm_func_end FUN_ov23_0211c850
 

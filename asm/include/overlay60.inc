@@ -179,7 +179,7 @@
 .public _ZN11AudioPlayer10playEffectEi
 .public gAudioPlayer
 .public _ZN12C3DPlaneCtrl9clearFlagEiit
-.public FUN_ov0_020cd0f8
+.public _ZN17C2DAdventureLogic14getRouteCursorEv
 .public gTaisenRouteIndex
 .public gTaisenRouteProgress
 .public _ZN14CSprButtonCtrl6isBusyEv

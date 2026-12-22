@@ -22,7 +22,7 @@ _02119F34:
 	mov r0, #0
 	bx lr
 _02119F3C: .word 0x00000808
-_02119F40: .word unk_020A1640
+_02119F40: .word gRouteTeamState
 	arm_func_end FUN_ov73_02119f00
 
 	arm_func_start FUN_ov73_02119f44
@@ -2248,7 +2248,7 @@ _0211BEA8: .word g3DPlaneCtrl
 _0211BEAC: .word 0x0400000E
 _0211BEB0: .word unk_020A1540
 _0211BEB4: .word gGameData
-_0211BEB8: .word unk_020A1640
+_0211BEB8: .word gRouteTeamState
 _0211BEBC: .word gUnitMan
 	arm_func_end FUN_ov73_0211bbec
 
@@ -2845,7 +2845,7 @@ _0211C6E4:
 	mov r0, r7
 	mov r1, r9
 	strb r3, [r2, #0x22]
-	bl FUN_0204c50c
+	bl _ZN11CLogicThink19countActiveStartersEi
 	cmp r0, #0xb
 	bge _0211C73C
 	mov r1, #2
@@ -2866,7 +2866,7 @@ _0211C744:
 	bl FUN_ov73_0211d418
 	ldr r0, _0211C900 ; =gLogicThink
 	mov r1, r6
-	bl FUN_0204c50c
+	bl _ZN11CLogicThink19countActiveStartersEi
 	cmp r0, #0xb
 	bge _0211C788
 	mov r0, r4
@@ -2886,7 +2886,7 @@ _0211C78C:
 	bl FUN_ov73_0211d418
 	ldr r0, _0211C900 ; =gLogicThink
 	mov r1, r6
-	bl FUN_0204c50c
+	bl _ZN11CLogicThink19countActiveStartersEi
 	cmp r0, #0xb
 	bge _0211C7D0
 	mov r0, r4
@@ -2906,7 +2906,7 @@ _0211C7D4:
 	bl FUN_ov73_0211d418
 	ldr r0, _0211C900 ; =gLogicThink
 	mov r1, r6
-	bl FUN_0204c50c
+	bl _ZN11CLogicThink19countActiveStartersEi
 	cmp r0, #0xb
 	bge _0211C818
 	mov r0, r4
@@ -2980,7 +2980,7 @@ _0211C8F8:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211C900: .word gLogicThink
 _0211C904: .word 0x00000808
-_0211C908: .word unk_020A1640
+_0211C908: .word gRouteTeamState
 _0211C90C: .word gAudioPlayer
 _0211C910: .word 0x04000050
 	arm_func_end FUN_ov73_0211c3f8
@@ -3120,7 +3120,7 @@ _0211CAC0:
 	mov r0, r8
 	add sp, sp, #0x20
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211CACC: .word unk_020A1640
+_0211CACC: .word gRouteTeamState
 _0211CAD0: .word 0x00000808
 _0211CAD4: .word gLogicThink
 	arm_func_end FUN_ov73_0211c99c
@@ -3184,7 +3184,7 @@ _0211CB9C:
 	cmp r7, #0xa
 	blt _0211CB6C
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0211CBA8: .word unk_020A1640
+_0211CBA8: .word gRouteTeamState
 	arm_func_end FUN_ov73_0211cad8
 
 	arm_func_start FUN_ov73_0211cbac
@@ -3494,7 +3494,7 @@ _0211D000:
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211D010: .word g3DPlaneCtrl
-_0211D014: .word unk_020A1640
+_0211D014: .word gRouteTeamState
 _0211D018: .word 0x00000808
 	arm_func_end FUN_ov73_0211ce58
 
@@ -3788,12 +3788,12 @@ FUN_ov73_0211d418: ; 0x0211D418
 	ldr r0, _0211D438 ; =0x02099F44
 	strb r1, [r2, #0x22]
 	ldr r0, [r0]
-	ldr r12, _0211D43C ; = FUN_ov131_021421f4
+	ldr r12, _0211D43C ; = _ZN10CUtilLogic13loadSavedTeamEh
 	and r1, r1, #0xff
 	bx r12
-_0211D434: .word unk_020A1640
+_0211D434: .word gRouteTeamState
 _0211D438: .word gUtilLogic
-_0211D43C: .word FUN_ov131_021421f4
+_0211D43C: .word _ZN10CUtilLogic13loadSavedTeamEh
 	arm_func_end FUN_ov73_0211d418
 
 	arm_func_start FUN_ov73_0211d440

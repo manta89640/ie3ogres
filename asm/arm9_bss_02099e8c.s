@@ -777,8 +777,8 @@ unk_020A160C:
 	.global unk_020A1612
 unk_020A1612:
 	.space 0x2E
-	.global unk_020A1640
-unk_020A1640:
+	.global gRouteTeamState
+gRouteTeamState:
 	.space 0x16
 	.global unk_020A1656
 unk_020A1656:
@@ -789,8 +789,8 @@ unk_020A165C:
 	.global unk_020A1664
 unk_020A1664:
 	.space 0xDC
-	.global unk_020A1740
-unk_020A1740:
+	.global gRouteMatchState
+gRouteMatchState:
 	.space 0x68
 	.global unk_020A17A8
 unk_020A17A8:

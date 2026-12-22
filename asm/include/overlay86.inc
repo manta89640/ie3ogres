@@ -17,7 +17,7 @@
 .public _ZN11CLogicThink11getTeamInfoEi
 .public FUN_020727a8
 .public _Z11SetNextMode8GameMode
-.public unk_020A1640
+.public gRouteTeamState
 .public unk_02099E98
 .public gGameData
 .public gLogicThink

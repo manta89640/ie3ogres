@@ -220,7 +220,7 @@
 .public _ZN5Movie9FreeStackEP10SMovieInfo
 .public _ZN5Movie6UpdateEv
 .public GX_ResetBankForBG
-.public unk_020A1640
+.public gRouteTeamState
 .public _ZN11AudioPlayer10playEffectEi
 .public FUN_0206f5a8
 .public _ZN14CScreenManager13fadeMainBlackEv
@@ -276,7 +276,7 @@
 .public FUN_02046e48
 .public FUN_0204684c
 .public unk_0209A108
-.public unk_020A1740
+.public gRouteMatchState
 .public FUN_0203e1e8
 .public unk_020A18A0
 .public unk_0209A505
@@ -288,7 +288,7 @@
 .public FUN_02046fac
 .public FUN_0204700c
 .public FUN_020467e0
-.public FUN_ov131_021421f4
+.public _ZN10CUtilLogic13loadSavedTeamEh
 .public _ZN18CBgMenuRadioButton13releaseButtonEib
 .public _ZN14CBgMenuManager13releaseButtonEi
 .public gUtilLogic

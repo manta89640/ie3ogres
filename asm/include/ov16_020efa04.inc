@@ -41,7 +41,7 @@
 .public gWirelessUtil
 .public gAudioPlayer
 .public unk_0209D7C0
-.public unk_020A1640
+.public gRouteTeamState
 .public unk_0209A118
 .public gSceneParams
 .public _ZN4Unit10isAwaySideEv

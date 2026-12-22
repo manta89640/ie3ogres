@@ -234,7 +234,7 @@ _0211A214:
 	mov r1, #0
 	bl _ZN14CScreenManager8popSceneE12EngineSelect
 	ldmfd sp!, {r3, r4, r5, pc}
-_0211A23C: .word unk_020A1640
+_0211A23C: .word gRouteTeamState
 _0211A240: .word unk_02099E98
 _0211A244: .word gGameData
 _0211A248: .word 0x00000808
@@ -567,7 +567,7 @@ _0211A680:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211A6C4: .word unk_020A0B6C
 _0211A6C8: .word 0x0000FFFF
-_0211A6CC: .word unk_020A1640
+_0211A6CC: .word gRouteTeamState
 _0211A6D0: .word 0x2AAAAAAB
 	arm_func_end FUN_ov86_0211a254
 
@@ -3066,7 +3066,7 @@ _0211C948: .word gSprAnimCtrl
 _0211C94C: .word g3DPlaneCtrl
 _0211C950: .word gLogicThink
 _0211C954: .word gBgMenuManager
-_0211C958: .word unk_020A1640
+_0211C958: .word gRouteTeamState
 	arm_func_end FUN_ov86_0211c7a0
 
 	arm_func_start FUN_ov86_0211c95c

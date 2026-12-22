@@ -8,7 +8,7 @@
 .public _Z16IsWirelessBattlev
 .public FUN_020727a8
 .public FUN_02044734
-.public FUN_020737f0
+.public _ZN11CLogicThink13setRouteMatchEt
 .public _ZN11CLogicThink12getMatchSeedEv
 .public FUN_02044690
 .public _ZN13CWirelessUtil11getLocalAidEv
@@ -22,7 +22,7 @@
 .public gBgMenuRadioButton
 .public gLogicThink
 .public gPlayLoader
-.public unk_020A1740
+.public gRouteMatchState
 .public gWirelessUtil
 .public unk_020A0670
 .public gBgMenuManager
@@ -200,7 +200,7 @@
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public FUN_ov16_0210fba4
 .public FUN_ov16_0210eb3c
-.public FUN_02073808
+.public _ZN11CLogicThink19meetsRouteConditionEhPP4Uniti
 .public FUN_ov16_0210fd0c
 .public FUN_ov16_0210e3f0
 .public FUN_ov16_0210e5f0
