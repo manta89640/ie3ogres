@@ -778,3 +778,10 @@ In `setUnitStun`, the duration compares unsigned against the state lock and
 signed against the freeze timer. A `u16` duration and a signed freeze timer
 give both conditions. A local think-state pointer for the final speed reset
 with propagation disabled keeps the load in r1 and zero in r0.
+
+### Sorting unit slots
+
+In `sortUnitsByBallDistance`, read the first slot and its distance, then the
+second slot and its distance. Separate counters scoped to each loop keep the
+distance array in r3 under optimization level 2 with propagation disabled.
+Reusing the counter from the initialization loop changes register allocation.

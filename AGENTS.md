@@ -263,6 +263,9 @@ See also `docs/fork/mwcc-matching-lessons.md` for deeper MWCC matching notes.
 - In setUnitStun, a local think-state pointer for the final display speed reset with
   propagation disabled preserves the register order of the load and zero store.
 
+- In sortUnitsByBallDistance, read each slot and its distance together. Declare each loop
+  counter in its own for statement under optimization level 2 with propagation disabled.
+
 ## Picking work
 Run `tools/fork/candidates.sh` to rank remaining asm TUs by size. Prefer small
 `.text`-only TUs whose function names/classes are already known in `include/`. Skip

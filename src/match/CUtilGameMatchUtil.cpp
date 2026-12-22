@@ -8,59 +8,6 @@
 #include "GameData.hpp"
 // clang-format on
 
-#ifndef NONMATCHING
-extern "C" {
-void _Z14GetUserTeamIdxv(void);
-void _Z16GetUnitPitchSideP4Unit(void);
-void _Z16UnitHasWaypointsPK4Unit(void);
-void _Z17FlipFieldPositionPv(void);
-void _Z17IsFieldPosInvalidPKv(void);
-void _Z18FindActiveUnitByNoii(void);
-void _Z19GetTeamByWirelessIdi(void);
-void _Z7GetUniti(void);
-void _ZN11CLogicThink14getCommandInfoEi(void);
-void _ZN11CLogicThink14sortUnitIdListEPtiii(void);
-void _ZN13EncountRecord14getAttackerIdxEv(void);
-void _ZN13EncountRecord14getDefenderIdxEv(void);
-void _ZN4Unit10getTeamIdxEv(void);
-void _ZN4Unit12getCurrentStEv(void);
-void _ZN4Unit12getRawUnitIdEv(void);
-void _ZN4Unit12setCurrentStEs(void);
-void _ZN4Unit12setDirectionEhi(void);
-void _ZN4Unit14getPositionIdxEi(void);
-void _ZN4Unit8isActiveEv(void);
-void _ZN4Unit9getUnitIdEv(void);
-void _ZN4Unit9isOnFieldEv(void);
-void _ZN9CUtilGame14getBallZoneIdxEv(void);
-void _ZN9CUtilGame14isEventPlayingEv(void);
-void _ZN9CUtilGame15isAttackingUnitEP4Unit(void);
-void _ZN9CUtilGame15setUnitFieldPosEP4Unitll(void);
-void _ZN9CUtilGame16assignBallToUnitEiiiii(void);
-void _ZN9CUtilGame16stopUnitMovementEP4Unit(void);
-void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
-void _ZN9CUtilGame17getMatchCalcParamEi(void);
-void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
-void _ZN9CUtilGame17stepUnitAlongPathEP4UnitP8FieldPosPiS4_(void);
-void _ZN9CUtilGame17swapUnitPositionsEP18SUnitFieldPresenceS1_(void);
-void _ZN9CUtilGame18checkUnitCollisionEP4UnitS1_Pl(void);
-void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
-void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
-void _ZN9CUtilGame20calcFormationZonePosEiiP14SFormationSlotiiP8FieldPos(void);
-void _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit(void);
-void _ZN9CUtilGame20getUnitFormationSlotEP4Unit(void);
-void _ZN9CUtilGame21getTeamDefenseFormPosEiP14SFormationSlot(void);
-void _ZN9CUtilGame21getTeamOffenseFormPosEiP14SFormationSlot(void);
-void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
-void _ZN9CUtilGame23getCurrentEncountRecordEv(void);
-void _ZN9CUtilGame23getUnitFormationSlotIdxEP4Unit(void);
-void _fadd(void);
-void _ffix(void);
-void _fflt(void);
-void _fsub(void);
-void _s32_div_f(void);
-}
-#endif
-
 void CUtilGame::clearAllTargetPositions(void)
 {
     clearTeamTargetPositions(0);
@@ -387,89 +334,35 @@ int CUtilGame::findThinkUnitSlot(Unit *unit)
     return -1;
 }
 
-#ifdef NONMATCHING
+#pragma push
 #pragma optimization_level 2
+#pragma opt_propagation off
 void CUtilGame::sortUnitsByBallDistance(u8 *outSlots)
 {
-    int i;
-    int j;
-    fx32 dists[22];
-    for (i = 0; i < 22; i++) {
+    fx32 distances[22];
+    for (int i = 0; i < 22; i++) {
         Unit *unit = getThinkUnitBySlot(i);
         if (unit != NULL) {
-            dists[i] = calcFieldDistance(unit->fieldPresence, &gBall.pos);
+            distances[i] = calcFieldDistance(unit->fieldPresence, &gBall.pos);
         } else {
-            dists[i] = FX32_CONST(10000.0);
+            distances[i] = FX32_CONST(10000.0);
         }
         outSlots[i] = (u8)i;
     }
-    for (i = 0; i < 21; i++) {
-        for (j = i + 1; j < 22; j++) {
-            if (dists[outSlots[i]] > dists[outSlots[j]]) {
-                u8 tmp = outSlots[i];
-                outSlots[i] = outSlots[j];
-                outSlots[j] = tmp;
+    for (int i = 0; i < 21; i++) {
+        for (int j = i + 1; j < 22; j++) {
+            u8 first = outSlots[i];
+            fx32 firstDistance = distances[first];
+            u8 second = outSlots[j];
+            fx32 secondDistance = distances[second];
+            if (firstDistance > secondDistance) {
+                outSlots[i] = second;
+                outSlots[j] = first;
             }
         }
     }
 }
-#pragma optimization_level 4
-#else
-asm void CUtilGame::sortUnitsByBallDistance(u8 *outSlots)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
-    sub sp, sp, #0x58
-    mov r9, r0
-    mov r4, r1
-    mov r8, #0
-    ldr r5, =0x02710000
-    add r6, sp, #0
-    ldr r7, =gBall
-    b L_932C
-    L_92F8:
-    mov r0, r9
-    mov r1, r8
-    bl _ZN9CUtilGame18getThinkUnitBySlotEi
-    cmp r0, #0
-    streq r5, [r6, r8, lsl #2]
-    beq L_9324
-    ldr r1, [r0, #0x84]
-    mov r0, r9
-    mov r2, r7
-    bl _ZN9CUtilGame17calcFieldDistanceEPvS0_
-    str r0, [r6, r8, lsl #2]
-    L_9324:
-    strb r8, [r4, r8]
-    add r8, r8, #1
-    L_932C:
-    cmp r8, #0x16
-    blt L_92F8
-    mov r5, #0
-    add r3, sp, #0
-    b L_9374
-    L_9340:
-    add r6, r5, #1
-    b L_9368
-    L_9348:
-    ldrb r12, [r4, r5]
-    ldrb r1, [r4, r6]
-    ldr r2, [r3, r12, lsl #2]
-    ldr r0, [r3, r1, lsl #2]
-    cmp r2, r0
-    strgtb r1, [r4, r5]
-    strgtb r12, [r4, r6]
-    add r6, r6, #1
-    L_9368:
-    cmp r6, #0x16
-    blt L_9348
-    add r5, r5, #1
-    L_9374:
-    cmp r5, #0x15
-    blt L_9340
-    add sp, sp, #0x58
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-}
-#endif
+#pragma pop
 
 Unit *CUtilGame::getThinkTeamUnit(int teamIdx, int memberIdx)
 {
