@@ -95,10 +95,9 @@ there are many ways to contribute to this project:
   `scriptLoadItemMapObject` has the right length but different stack offsets and saved registers with local path buffers.
   `scriptSetStageDir` matches the length with FX_IDX_TO_DEG but schedules the multiply before the stack stores.
 
-- `CSceneScriptGameEvents.cpp` and `CSceneScriptRosterEvents.cpp` in `src/script` still have five assembly fallbacks.
+- `CSceneScriptGameEvents.cpp` and `CSceneScriptRosterEvents.cpp` in `src/script` still have four assembly fallbacks.
   `scriptSetUnitRosterPosition`: register allocation of the four saved field positions differs (`fp` vs stack slot) and 8 bytes shorter;
   `scriptGetEventUnitTeamNo`: ground flag load is scheduled before the unit save in the original (`r9` kept, `r3/r9` pushed);
-  `scriptAssignVariable`: `r0/r1` swap between the destination pointer and the `complete` constant;
   `scriptGetJinmyakuLevel`, `scriptGetRestPointValue`: the file path literal is loaded before the `gAllocator.fileIO` test and loop registers swap
   (likely an inline file-read helper); `getWirelessSeed` is called with `r1 = 0` though other callers pass nothing.
 - `CPlayLoader::update` & `startLoad` (`src/CPlayLoader.cpp`): `update` loops need `#pragma opt_rotateloops off` (entered with `b` to the test); then `this` sits in `r8` (ours `r4`), the 0x1021-0x1023 event compare stays a `cmpne` chain (ours folds to a range check), `delta` is loaded after `abs()` (ours before) and `arePKHsLoaded` gets `r1 = 0`. `startLoad` reloads `gGameData.matchPhase` in every `getMatchPeriod` test and enters both slot loops with `b` to the test. 41 of 43 functions match.

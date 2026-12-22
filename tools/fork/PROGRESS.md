@@ -139,3 +139,4 @@
 | 2026-12-22 | CUtilGameShootAndClock.cpp | Matched hasClinchedShootout and hasMetGoalLeadCondition, including the per-team goal target accessor signature. Verified 3/3 checksums. | decompile CUtilGameShootAndClock.cpp |
 | 2026-12-22 | CUtilGameUnitPath.cpp | Matched direct free-kick unit decisions at optimization level 2 and typed the destination and aim positions in setUnitThinkTarget. Verified 3/3 checksums. | decompile CUtilGameUnitPath.cpp |
 | 2026-12-22 | CUnitMan.cpp | Matched clearAllUnits with the full slot index passed to removeCompanion and getUnit. Verified 3/3 checksums. | decompile CUnitMan.cpp |
+| 2026-12-22 | CSceneScriptGameEvents.cpp | Matched scriptAssignVariable by setting the completion flag before reading the destination, with propagation disabled. Verified 3/3 checksums. | decompile CSceneScriptGameEvents.cpp |
