@@ -1,0 +1,286 @@
+"""Build the three keeper struggles that precede the matching net impacts."""
+
+from dataclasses import replace
+from math import cos, sin, pi
+
+import hissatsu_kit as kit
+import raion
+import tempest_break_art as storm
+import zeal_beyond_art as zeal
+from actscript.store import Store
+from crown_head_art import save
+from hissatsu_goals import GOALS, ZEAL, TEMPEST, INFERNO, inferno_textures, tapered_tail, trail_texture
+from hissatsu_kit import (DATA, add3, billboard, ease_out, lerp, lerp3, pulse, scale3,
+                          shake, smooth, span)
+from kaen_ippitsu import Track
+from kaen_ippitsu_art import billboard_quad
+from nitro import author
+from nitro.author import euler, mul3
+
+CONTACT, BREAK, END = 16, 67, 82
+FRAMES = range(END+1)
+CUTS = [("00", 0, END)]
+CUES = {ZEAL: (22, 19, 5, 14, 21), TEMPEST: (10, 12, 13, 7, 14), INFERNO: (9, 7, 3, 4, 8)}
+
+
+def source_frame(goal, f):
+    # Follow the chain keeper's gloves through contact, then vary the timing of the slide.
+    beats = {ZEAL: (15, 21, 33), TEMPEST: (19, 28, 38), INFERNO: (21, 24, 40)}[goal]
+    times = [(0, 2), (CONTACT, 13), (27, beats[0]), (41, beats[1]), (54, beats[2]), (BREAK, 46), (END, 55)]
+    for (a,x), (b,y) in zip(times, times[1:]):
+        if a <= f <= b:
+            return lerp(x, y, span(f, a, b))
+
+
+def resample(path, clock):
+    def channel(values, blend=lerp3):
+        if not values:
+            return None
+        return [blend(values[int(t)], values[min(int(t)+1,55)], t-int(t)) for t in clock]
+    joints = kit.api.motion_json(path)["anims"][0]["joints"]
+    return [dict(t=channel(j["t"]), r=channel(j["r"],kit.blend_rotation), s=channel(j["s"])) for j in joints]
+
+
+def displacement(goal, f):
+    push = smooth(span(f, CONTACT+2, BREAK))
+    launch = ease_out(span(f, BREAK, END), 2)
+    if goal == ZEAL:
+        return [0, 0, -3*pulse(f, 44, 6, 9)]
+    if goal == TEMPEST:
+        return [5*sin(2*pi*push)*push, 6*push, 0]
+    return [-4*push, 1.6*pulse(f, 26, 7, 9)+3*launch, -3*pulse(f, 48, 4, 7)]
+
+
+def spin(goal, f):
+    t = ease_out(span(f, BREAK-1, END), 2)
+    if goal == TEMPEST:
+        return euler([0, -50*t, 205*t])
+    if goal == INFERNO:
+        return euler([-65*t, 0, -49*t])
+    return euler([32*t, 0, 0])
+
+
+def camera(goal, f, ball):
+    wind = smooth(span(f, CONTACT-3, CONTACT))
+    struggle = smooth(span(f, CONTACT, BREAK))
+    exit_shot = ease_out(span(f, BREAK, END), 2)
+    start, close, pull = {
+        ZEAL: ([-32, -6, 22], [-28, 1, 5], [-56, -7, 23]),
+        TEMPEST: ([36, 6, 17], [31, -6, 15], [58, -5, 18]),
+        INFERNO: ([-32, -6, 23], [-32, 10, 3], [-56, 7, 15]),
+    }[goal]
+    hold = [ball[0], ball[1], min(-421,ball[2])-4]
+    anchor = lerp3([0, 11, -429], hold, wind)
+    if f > BREAK:
+        anchor = lerp3(add3([0,12,-489], displacement(goal,BREAK)), [0,19,-539], exit_shot)
+    angle = lerp3(lerp3(start,close,struggle),pull,exit_shot)
+    if goal == TEMPEST:
+        angle[2] -= 20*sin(pi*struggle)
+    shock = add3(shake(f, CONTACT, 2, 3), shake(f, BREAK, 3.5, 4))
+    return add3(anchor,angle), add3(anchor,shock)
+
+
+class KeeperImpact:
+    CUTS = CUTS
+    EFFECTS = {1: [0]}
+
+    def __init__(self, goal):
+        self.goal = goal
+        self.pack = replace(goal, code=goal.code+10).pack
+        self.parts = []
+        self.clock = [source_frame(goal, f) for f in FRAMES]
+        self.ball = resample("model/pac/bal_pac/bal10000201.pac/02.nsbca", self.clock)
+        self.path = self.ball[2]["t"]
+        for f in FRAMES:
+            self.path[f] = add3(self.path[f], displacement(goal,f))
+            if f > BREAK:
+                u = span(f, BREAK, END)
+                x = 8 if goal==TEMPEST else -8
+                height = {ZEAL: 14, TEMPEST: 24, INFERNO: 6}[goal]
+                self.path[f] = lerp3(self.path[BREAK], [x, height, -564], u)
+
+    @staticmethod
+    def clips(suffix, cuts=CUTS):
+        return kit.clip_table([(n+suffix,a,b) for n,a,b in cuts], .5)
+
+    def motion(self):
+        def pack(folder, prefix, slot, suffix, joints):
+            data = author.build_nsbca(prefix, len(FRAMES), joints)
+            self.pack(folder, prefix, slot, [("00.bin", b""), ("01.ctb", self.clips(suffix)),
+                                            ("02.nsbca", data), ("03.bin", b""), ("04.bin", b""), ("05.bin", b"")])
+        for size in range(3):
+            joints = resample(f"model/char/pcm/pcm1000020{size}.pac/02.nsbca", self.clock)
+            waist = joints[2]
+            for f in FRAMES:
+                waist["t"][f] = add3(waist["t"][f], displacement(self.goal,f))
+                if f > BREAK:
+                    u = span(f, BREAK, END)
+                    side = -1 if self.goal==TEMPEST else 1
+                    arc = {ZEAL: 11, TEMPEST: 14, INFERNO: 16}[self.goal]
+                    offset = [side*11*ease_out(u), arc*sin(pi*u), -49*ease_out(u,2.6)]
+                    waist["t"][f] = add3(waist["t"][BREAK], offset)
+                waist["r"][f] = mul3(waist["r"][f], spin(self.goal, f))
+            pack("model/char/pcm", "pcm", size, "_df_s0", joints)
+        pack("model/pac/bal_pac", "bal", 1, "_bl", self.ball)
+        rig = "model/pac/cmr/cmr10002000.pac/00.nsbmd"
+        lean = {ZEAL: -9, TEMPEST: 28, INFERNO: -18}[self.goal]
+        data = kit.camera_nsbca(kit.node_list(rig), CUTS, lambda f: camera(self.goal,f,self.path[f]),
+                                lambda f: lean*cos(pi*f/BREAK), orient_eye=True)
+        self.pack("model/pac/cmr", "cmr", 0, [("00.nsbmd",(DATA/rig).read_bytes()),
+                                             ("01.nsbca",data), ("02.ctb",self.clips("_cm"))])
+
+    def part(self, name, texture, mesh=None):
+        track = Track(name, len(FRAMES), 30)
+        self.parts.append((track, texture, mesh or billboard_quad(1,1)))
+        return track
+
+    def effects(self):
+        if self.goal == ZEAL:
+            core, trail, ring, sparks = [zeal.texture(name) for name in ("blaze", "jet", "pulse", "point")]
+            bands = [zeal.texture("current"), zeal.texture("flow")]
+        elif self.goal == TEMPEST:
+            core = storm.texture("core", storm.corona, storm.ICE, 64,64)
+            trail = storm.texture("wind", storm.brush, storm.ICE)
+            ring = storm.texture("wave", storm.wind_ring, storm.ICE, 64,64)
+            sparks = storm.texture("sun", storm.brush, storm.GOLD)
+            bands = [trail, sparks, trail]
+        else:
+            paint = inferno_textures()
+            core,trail,ring,sparks = [paint[t] for t in ("ri_plasma","ki_ip_red","elec_ring","ki_ember")]
+            bands = [paint["ki_rib_or"], paint["ki_rib_sc"]]
+            arcs = self.part("arc", paint["elec_bolt_a"], raion.bolt_cage_mesh(9,6,6,12,4))
+            roar = self.part("roar", paint["elec_bolt_b"], raion.burst_star_mesh(10,4,22,5))
+        glow = self.part("glow", core)
+        beam = self.part("beam", trail_texture(trail), tapered_tail())
+        curls = [self.part(f"curl{i}", trail_texture(tex), storm.swirl(1.45 if self.goal==TEMPEST else .69,.42,4))
+                 for i,tex in enumerate(bands)]
+        press = self.part("hands", ring)
+        blast = self.part("burst", sparks, storm.starburst(self.goal.command))
+        waves = [self.part(f"pulse{i}", ring) for i in range(3)]
+        spray = self.part("spray", sparks, zeal.spray(self.goal.command, 34, True))
+        for f,b in enumerate(self.path):
+            eye, _ = camera(self.goal,f,b)
+            flight = kit.unit(lerp3([0,0,-1], kit.unit(kit.sub3(self.path[-1], self.path[BREAK])),
+                                     smooth(span(f, BREAK-1, BREAK+3))))
+            direction = kit.aim(flight)
+            clash = pulse(f, CONTACT, 2, 9)
+            resist = smooth(span(f, CONTACT-2, CONTACT+3))*(1-smooth(span(f, BREAK-2, BREAK+2)))
+            rupture = pulse(f, BREAK, 3, 9)
+            beat = max(clash, rupture)
+            force = sin(.52*f)**2
+            length = 62-31*resist+4*force-13*smooth(span(f, BREAK, BREAK+8))
+            behind = kit.sub3(b, scale3(flight, length))
+            beam.show(f, lerp3(b,behind,.5), kit.ribbon(behind,b,eye), [8+4*beat, length*.5, 1], 28)
+            glow.show(f,b,billboard(b,eye, f*13), 5+force+5*beat, 30)
+            for i,tr in enumerate(curls):
+                radius = (11 if self.goal==TEMPEST else 6)+4*beat+force
+                tr.show(f,b,mul3(euler([0,0,19*f+360*i/len(curls)]),direction),[radius,radius,length*.22],29)
+            palm = add3(self.path[min(f, BREAK)], [0,0,-2.6])
+            press.show(f,palm,euler([0,0,f*11]), 6+1.4*force+4*beat, 29*resist)
+            for start,tr in zip((CONTACT,40,BREAK), waves):
+                u = span(f, start, start+13)
+                tr.show(f,palm,euler([10,15,f*5]),4+19*ease_out(u,2),30*sin(pi*u)**.6)
+            center = self.path[CONTACT if f < 40 else BREAK]
+            blast.show(f,center,billboard(center,eye,2*f),6+22*beat,30*beat)
+            u = span(f,BREAK-1,END)
+            spray.show(f,center,billboard(center,eye), 4+30*ease_out(u), 30*sin(pi*u)**.45)
+            if self.goal == INFERNO:
+                arcs.show(f,b,euler([0,0,29*f]),.85+.45*force,30)
+                roar.show(f,b,euler([0,0,-17*f]),.48+.36*beat,19+11*force)
+        textures = {t["name"]:t for _,t,_ in self.parts}
+        save(self,1,"struggle",list(textures.values()),self.parts)
+
+
+def special_impacts(basic_save=False):
+    selector = "op_400b()"
+    setup = ""
+    if basic_save:
+        selector = "L18"
+        setup = """    set &L18, 0
+    if eq(op_400d(), 0) {
+        set &L18, op_400b()
+    }
+"""
+    cases = []
+    for goal in GOALS:
+        cases.extend([f"        case 2, {goal.command}", "        fade_out 1", f"        op_304a {goal.code+10}",
+                      f'        load_se_bank 2, "{goal.bank}"'])
+        cases.extend(f"        set &L{i}, {cue}" for i,cue in enumerate(CUES[goal], 4))
+        cases.append("        break 2")
+    return setup + f"""    set &L4, 0
+    switch {selector} {{
+""" + "\n".join(cases) + f"""
+    }}
+    if ne(L4, 0) {{
+        if eq(op_4003(op_4009()), 1) {{
+            set &L1, op_401b(2)
+        }}
+        else 2 {{
+            set &L1, op_401b(1)
+        }}
+        op_3047
+        if eq(op_4003(L1), 2) {{
+            op_3074 5
+        }}
+        create_player L1, 0, 1
+        load_player_motion L1, 0
+        set_player_pos L1, 0, 0.0, 0.0, 0.0
+        wait_chars_loaded &
+        load_ball 0, 1
+        load_ball_motion 0
+        set_ball_pos 0, 0.0, 0.0, 0.0
+        load_effect 1, 1
+        set_effect_pos 1, 0.0, 0.0, 0.0
+        fade_in 1 &
+        timeline 0 {{
+            at_frame 0 {{
+                play_player_clip L1, 0, "00_df_s0" &
+                play_ball_clip 0, "00_bl" &
+                play_effect_clip 1, "00_ef", 2 &
+                op_3048 "00_cm" &
+                play_se 2, L4 &
+            }}
+            at_frame {CONTACT*2-2} {{
+                play_se 2, L5 &
+            }}
+            at_frame {CONTACT*2+9} {{
+                play_se 2, L6 &
+            }}
+            at_frame 78 {{
+                play_se 2, L7 &
+            }}
+            at_frame {BREAK*2-3} {{
+                play_se 2, L8 &
+            }}
+            at_frame {END*2-12} {{
+                fade_out 1
+            }}
+        }}
+        free_player L1, 0
+        free_ball 0
+        free_effect 1
+        op_304c
+        return 0
+    }}
+"""
+
+
+def main():
+    for goal in GOALS:
+        scene = KeeperImpact(goal)
+        scene.motion()
+        scene.effects()
+    store = Store()
+    header, body = store.source(100001).split("\n", 1)
+    if body.startswith("    set &L4, 0\n"):
+        body = body.split("        return 0\n    }\n", 1)[1]
+    store.save(100001, header+"\n"+special_impacts()+body)
+    for code in (21000, 21010):
+        source = store.source(code)
+        start = source.find("    set &L18, 0\n")
+        end = source.index("    fade_out 1\n    if ne(L16, 1)")
+        store.save(code, source[:end if start < 0 else start]+special_impacts(True)+source[end:])
+
+
+if __name__ == "__main__":
+    main()

@@ -292,9 +292,14 @@ static s32 resolveActCode(void)
     return base > 0 ? base + (c.variant - 1) : 0;
 }
 
+static BOOL isKeeperImpact(s32 actCode)
+{
+    return (actCode >= 100001 && actCode <= 100008) || actCode == 800009;
+}
+
 static int findCmdForActCode(s32 actCode)
 {
-    if (actCode <= 0) {
+    if (actCode <= 0 || isKeeperImpact(actCode)) {
         return gHissatsuDebugConfig.cmdId;
     }
     s32 actBase = (actCode / 10) * 10;
@@ -774,7 +779,7 @@ static void setupMatchStateForAct(s32 actCode)
     }
     Unit *uDef = gActiveUnitMan->addUnit(11, defTeam, c.defenderNo, 99);
 
-    BOOL casterIsGk = (cat == 8);
+    BOOL casterIsGk = (cat == 4 || cat == 8);
     BOOL defIsGk = (cat != 5 && cat != 6);
 
     Unit *units[4] = {uCaster, uP1, uP2, uDef};
@@ -865,9 +870,8 @@ static void setupMatchStateForAct(s32 actCode)
     if (pkt != NULL) {
         pkt[0x25] = 4;
         pkt[0x26] = 4;
-        // op_401b(0) picks pitchSide = (*(fx32*)(pkt+4) > fieldOrigin[1]) ? 0 : 1,
-        // then calls getTeamOnPitchSide(pitchSide) -> findTeamGoalkeeper(team).
-        int wantSide = (gUtilGame->getTeamOnPitchSide(0) == atkTeam) ? 0 : 1;
+        int keeperTeam = isKeeperImpact(actCode) ? defTeam : atkTeam;
+        int wantSide = (gUtilGame->getTeamOnPitchSide(0) == keeperTeam) ? 0 : 1;
         fx32 midZ = gFieldEnvData.fieldOrigin[1];
         *(fx32 *)(pkt + 4) = (wantSide == 0) ? (midZ + FX32_CONST(10.0)) : (midZ - FX32_CONST(10.0));
     }
@@ -876,10 +880,10 @@ static void setupMatchStateForAct(s32 actCode)
     ShootRecord *shootRec = gUtilGame->allocShootRecord();
     if (shootRec != NULL) {
         MI_CpuFill8(shootRec, 0, sizeof(ShootRecord));
-        if (cat == 8) {
+        if (casterIsGk) {
             shootRec->shooterIdx = defIdx;
             shootRec->keeperIdx = casterIdx;
-            shootRec->shooterCmd = 140;
+            shootRec->shooterCmd = cmdCategory(c.cmdId) == 7 ? c.cmdId : 140;
             shootRec->keeperCmd = (s16)resolvedCmd;
         } else {
             shootRec->shooterIdx = casterIdx;
