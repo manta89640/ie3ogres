@@ -62,8 +62,8 @@ function 1, 4097 {
             play_player_clip L3, 0, "01_df_s1" &
             play_ball_clip 0, "00_bl" &
             play_effect_clip 1, "01_ef", 2 &
-            op_3083 L2, 0, 0 &
-            op_3083 L3, 0, 0 &
+            set_player_shadow L2, 0, 0 &
+            set_player_shadow L3, 0, 0 &
             op_3048 "01_cm" &
         }
     }

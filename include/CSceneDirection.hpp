@@ -5,6 +5,8 @@
 
 #include "CScreenManager.hpp"
 
+struct SScenePlayerSlot;
+
 class CSceneDirection
 {
 public:
@@ -59,6 +61,20 @@ public:
     BOOL cameraEffectF(int arg1);
     void triggerEffect(int arg1, int arg2);
 
+    SScenePlayerSlot *findPlayerSlot(int unit, int sub);
+    BOOL createPlayerModel(int unit, int sub, int quality);
+    void releasePlayerModel(int unit, int sub);
+    void finishPlayerModelLoad(int unit, int sub);
+    void setPlayerShadow(int unit, int sub, BOOL enable);
+    void setPlayerShadowOffset(int unit, int sub, int x, int z);
+    void setPlayerPos(int unit, int sub, int mode, fx32 x, fx32 y, fx32 z, int frames, int flags);
+    void setPlayerRotationY(int unit, int sub, fx32 angle, int frames);
+    void loadPlayerMotion(int unit, int sub, int code, int model);
+    void finishPlayerMotionLoad(int unit, int sub, int model);
+    void playPlayerClip(int unit, int sub, const char *clip, int mode);
+    u32 getPlayerFlags(int unit, int sub);
+    void loadBallModel(int slot, int model);
+    void finishBallModelLoad(int slot);
     void releaseBall(int slot);
     void setBallShadow(int slot, BOOL enable);
     void setBallShadowOffset(int slot, int x, int z);

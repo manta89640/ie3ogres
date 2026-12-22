@@ -82,6 +82,16 @@ public:
 
     BOOL requireUtilGame(SScriptEvent *event);
     BOOL requireUtilLogic(SScriptEvent *event);
+    BOOL scriptCreatePlayer(SScriptEvent *event, s32 *result);
+    BOOL scriptFreePlayer(SScriptEvent *event, s32 *result);
+    BOOL scriptSetPlayerShadow(SScriptEvent *event, s32 *result);
+    BOOL scriptSetPlayerShadowOffset(SScriptEvent *event, s32 *result);
+    BOOL scriptMovePlayer(SScriptEvent *event, s32 *result);
+    BOOL scriptRotatePlayer(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadPlayerMotion(SScriptEvent *event, s32 *result);
+    BOOL scriptPlayPlayerClip(SScriptEvent *event, s32 *result);
+    BOOL scriptWaitPlayerClip(SScriptEvent *event, s32 *result);
+    BOOL scriptLoadBall(SScriptEvent *event, s32 *result);
     BOOL scriptLoadSeBank(SScriptEvent *event, s32 *result);
     BOOL scriptPlaySe(SScriptEvent *event, s32 *result);
     BOOL scriptStopSe(SScriptEvent *event, s32 *result);

@@ -45,8 +45,8 @@ function 1, 4097 {
             play_ball_clip 0, "00_bl" &
             play_effect_clip 1, "00_ef", 2 &
             op_3048 "00_cm" &
-            op_3083 L2, 0, 0
-            op_3083 L1, 0, 0
+            set_player_shadow L2, 0, 0
+            set_player_shadow L1, 0, 0
         }
         at_frame 10 {
             move_sprite 0, 128, 162, 20
@@ -68,7 +68,7 @@ function 1, 4097 {
             play_ball_clip 0, "02_bl" &
             play_effect_clip 1, "02_ef", 2 &
             op_3048 "02_cm" &
-            op_3083 L2, 0, 1
+            set_player_shadow L2, 0, 1
         }
         at_frame 20 {
             op_3077 1 &

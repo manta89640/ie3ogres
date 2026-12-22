@@ -109,6 +109,9 @@ op(0x3025, "load_player_motion", "player", "unit:unit, sub:int, unused:int?, act
 op(0x3026, "play_player_clip", "player", "unit:unit, sub:int, clip:clip_player, end:int?", "Plays a motion clip by name; end 0 holds/chains, 1 loops. Waits for the clip end unless looping.")
 op(0x30F3, "wait_chars_loaded", "player", "", "Completes once every active character model is loaded.")
 
+op(0x3028, "wait_player_clip", "player", "unit:unit, sub:int", "Forces a wait using the same completion flags as play_player_clip.")
+op(0x3083, "set_player_shadow", "player", "unit:unit, sub:int, enable:int", "Toggles the player model shadow.")
+op(0x3084, "set_player_shadow_offset", "player", "unit:unit, sub:int, x:int, z:int", "Adjusts the player model shadow offset.")
 op(0x3029, "load_ball", "ball", "slot:slot, model:int?", "Loads ball model ball%04d into a ball slot.")
 op(0x302A, "free_ball", "ball", "slot:slot", "Releases a ball slot.")
 op(0x302B, "set_ball_pos", "ball", "slot:slot, x:fixed, y:fixed, z:fixed", "Puts the ball at a world position.")

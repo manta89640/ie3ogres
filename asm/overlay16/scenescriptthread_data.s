@@ -109,16 +109,16 @@
 .public _ZN18CSceneScriptThread16scriptPlayStreamEP12SScriptEventPl
 .public _ZN18CSceneScriptThread16scriptStopStreamEP12SScriptEventPl
 .public _ZN18CSceneScriptThread16scriptWaitStreamEP12SScriptEventPl
-.public FUN_ov16_02104548
-.public FUN_ov16_02104654
-.public FUN_ov16_02104704
-.public FUN_ov16_021047b8
-.public FUN_ov16_0210487c
-.public FUN_ov16_02104974
-.public FUN_ov16_02104a4c
-.public FUN_ov16_02104b64
-.public FUN_ov16_02104c64
-.public FUN_ov16_02104d50
+.public _ZN18CSceneScriptThread18scriptCreatePlayerEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptFreePlayerEP12SScriptEventPl
+.public _ZN18CSceneScriptThread21scriptSetPlayerShadowEP12SScriptEventPl
+.public _ZN18CSceneScriptThread27scriptSetPlayerShadowOffsetEP12SScriptEventPl
+.public _ZN18CSceneScriptThread16scriptMovePlayerEP12SScriptEventPl
+.public _ZN18CSceneScriptThread18scriptRotatePlayerEP12SScriptEventPl
+.public _ZN18CSceneScriptThread22scriptLoadPlayerMotionEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptPlayPlayerClipEP12SScriptEventPl
+.public _ZN18CSceneScriptThread20scriptWaitPlayerClipEP12SScriptEventPl
+.public _ZN18CSceneScriptThread14scriptLoadBallEP12SScriptEventPl
 .public _ZN18CSceneScriptThread17scriptReleaseBallEP12SScriptEventPl
 .public _ZN18CSceneScriptThread19scriptSetBallShadowEP12SScriptEventPl
 .public _ZN18CSceneScriptThread25scriptSetBallShadowOffsetEP12SScriptEventPl
@@ -325,20 +325,20 @@
 .public _ZN11AudioPlayer10playStreamEiPKc
 .public _ZN11AudioPlayer10stopStreamEil
 .public _ZN11AudioPlayer15isStreamPlayingEi
-.public FUN_02035c98
-.public FUN_020362b0
-.public FUN_02035db0
-.public FUN_02035d64
-.public FUN_02035dec
-.public FUN_02035e30
-.public FUN_02035e74
-.public FUN_02035fe4
-.public FUN_020361b8
-.public FUN_0203620c
-.public FUN_02036248
-.public FUN_02036590
+.public _ZN15CSceneDirection17createPlayerModelEiii
+.public _ZN15CSceneDirection14getPlayerFlagsEii
+.public _ZN15CSceneDirection21finishPlayerModelLoadEii
+.public _ZN15CSceneDirection18releasePlayerModelEii
+.public _ZN15CSceneDirection15setPlayerShadowEiii
+.public _ZN15CSceneDirection21setPlayerShadowOffsetEiiii
+.public _ZN15CSceneDirection12setPlayerPosEiiilllii
+.public _ZN15CSceneDirection18setPlayerRotationYEiili
+.public _ZN15CSceneDirection16loadPlayerMotionEiiii
+.public _ZN15CSceneDirection22finishPlayerMotionLoadEiii
+.public _ZN15CSceneDirection14playPlayerClipEiiPKci
+.public _ZN15CSceneDirection13loadBallModelEii
 .public _ZN15CSceneDirection12getBallFlagsEi
-.public FUN_0203664c
+.public _ZN15CSceneDirection19finishBallModelLoadEi
 .public _ZN15CSceneDirection11releaseBallEi
 .public _ZN15CSceneDirection13setBallShadowEii
 .public _ZN15CSceneDirection19setBallShadowOffsetEiii
@@ -1078,27 +1078,27 @@ ov16_02118A3C:
 	.word 0
 	.word _ZN18CSceneScriptThread18scriptCloseMessageEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02104548
+	.word _ZN18CSceneScriptThread18scriptCreatePlayerEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02104654
+	.word _ZN18CSceneScriptThread16scriptFreePlayerEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210487c
+	.word _ZN18CSceneScriptThread16scriptMovePlayerEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_0210487c
+	.word _ZN18CSceneScriptThread16scriptMovePlayerEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02104974
+	.word _ZN18CSceneScriptThread18scriptRotatePlayerEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02104974
+	.word _ZN18CSceneScriptThread18scriptRotatePlayerEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02104a4c
+	.word _ZN18CSceneScriptThread22scriptLoadPlayerMotionEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02104b64
+	.word _ZN18CSceneScriptThread20scriptPlayPlayerClipEP12SScriptEventPl
 	.word 0
 	.word 0
 	.word 0
-	.word FUN_ov16_02104c64
+	.word _ZN18CSceneScriptThread20scriptWaitPlayerClipEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02104d50
+	.word _ZN18CSceneScriptThread14scriptLoadBallEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread17scriptReleaseBallEP12SScriptEventPl
 	.word 0
@@ -1278,9 +1278,9 @@ ov16_02118A3C:
 	.word 0
 	.word _ZN18CSceneScriptThread25scriptSetBallShadowOffsetEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_02104704
+	.word _ZN18CSceneScriptThread21scriptSetPlayerShadowEP12SScriptEventPl
 	.word 0
-	.word FUN_ov16_021047b8
+	.word _ZN18CSceneScriptThread27scriptSetPlayerShadowOffsetEP12SScriptEventPl
 	.word 0
 	.word _ZN18CSceneScriptThread23scriptWaitMapTransitionEP12SScriptEventPl
 	.word 0

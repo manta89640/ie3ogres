@@ -42,7 +42,7 @@ function 1, 4097 {
             play_ball_clip 0, "00_bl" &
             play_effect_clip 1, "00_ef", 2 &
             play_effect_clip 2, "00_ef", 2 &
-            op_3083 L1, 0, 0 &
+            set_player_shadow L1, 0, 0 &
             op_3081 0, 0 &
             op_3071 0.0, -1.0, 0.0, 0.0 &
             op_3048 "00_cm" &

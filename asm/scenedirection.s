@@ -1,7 +1,7 @@
 
 	.include "/macros/function.inc"
 	.include "/include/scenedirection.inc"
-.public FUN_02035c50
+.public _ZN15CSceneDirection14findPlayerSlotEii
 
     .text
 
@@ -1638,7 +1638,7 @@ _ZN15CSceneDirection18moveCameraTargetToEllliii: ; 0x02038B30
 	mov r4, r0
 	mov r2, r3
 	beq _02038B5C
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection14findPlayerSlotEii
 	add r1, r4, #0x4000
 	str r0, [r1, #0x250]
 	mov r12, #2

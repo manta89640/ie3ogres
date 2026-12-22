@@ -110,7 +110,7 @@ function 1, 4097 {
                 play_ball_clip 0, "02_bl_1" &
                 play_effect_clip 1, "02_ef_1", 2 &
                 op_3071 0.0, 0.0, 0.0, 0.0 &
-                op_3083 L1, 0, 0 &
+                set_player_shadow L1, 0, 0 &
                 op_3048 "02_cm_1" &
             }
             at_frame 5 {

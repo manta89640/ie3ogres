@@ -66,8 +66,8 @@ function 1, 4097 {
                 play_effect_clip 2, "00_ef", 2 &
                 play_effect_clip 3, "00_ef", 2 &
                 op_3048 "00_cm" &
-                op_3083 L2, 0, 0 &
-                op_3083 L3, 0, 0 &
+                set_player_shadow L2, 0, 0 &
+                set_player_shadow L3, 0, 0 &
                 op_3081 0, 0 &
             }
             at_frame 20 {
@@ -96,7 +96,7 @@ function 1, 4097 {
                 play_effect_clip 2, "02_ef", 2 &
                 play_effect_clip 3, "02_ef", 2 &
                 op_3048 "02_cm" &
-                op_3083 L1, 0, 0 &
+                set_player_shadow L1, 0, 0 &
                 op_3071 0.0, 2000.0, 0.0, 0.0 &
             }
             at_frame 30 {
@@ -149,8 +149,8 @@ function 1, 4097 {
                 play_effect_clip 2, "00_ef", 2 &
                 play_effect_clip 3, "00_ef", 2 &
                 op_3048 "00_cm" &
-                op_3083 L2, 0, 0 &
-                op_3083 L3, 0, 0 &
+                set_player_shadow L2, 0, 0 &
+                set_player_shadow L3, 0, 0 &
                 op_3081 0, 0 &
             }
             at_frame 20 {
@@ -179,7 +179,7 @@ function 1, 4097 {
                 play_effect_clip 2, "02_ef", 2 &
                 play_effect_clip 3, "02_ef", 2 &
                 op_3048 "02_cm" &
-                op_3083 L1, 0, 0 &
+                set_player_shadow L1, 0, 0 &
                 op_3071 0.0, 2000.0, 0.0, 0.0 &
             }
             at_frame 30 {
@@ -197,7 +197,7 @@ function 1, 4097 {
                 play_effect_clip 3, "03_ef_1", 2 &
                 op_3048 "03_cm_1" &
                 op_3071 0.0, 0.0, 0.0, 0.0 &
-                op_3083 L1, 0, 1 &
+                set_player_shadow L1, 0, 1 &
             }
         }
         timeline 0 {
@@ -212,10 +212,10 @@ function 1, 4097 {
                 op_3048 "04_cm_1" &
             }
             at_frame 20 {
-                op_3083 L2, 0, 1 &
+                set_player_shadow L2, 0, 1 &
             }
             at_frame 20 {
-                op_3083 L3, 0, 1 &
+                set_player_shadow L3, 0, 1 &
             }
             at_frame 30 {
                 move_sprite 0, -104, 162, 20

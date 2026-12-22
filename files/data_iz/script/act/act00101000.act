@@ -99,8 +99,8 @@ function 1, 4097 {
             play_player_clip L1, 2, "04_at_b1" &
             play_player_clip L2, 0, "04_df_s0" &
             play_ball_clip 0, "04_bl" &
-            op_3083 L1, 1, 0 &
-            op_3083 L1, 2, 0 &
+            set_player_shadow L1, 1, 0 &
+            set_player_shadow L1, 2, 0 &
             op_3048 "04_cm" &
         }
         at_frame 20 {

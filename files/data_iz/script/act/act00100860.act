@@ -84,8 +84,8 @@ function 1, 4097 {
             play_effect_clip 2, "02_ef", 2 &
             play_effect_clip 3, "02_ef", 2 &
             op_3071 0.0, 2000.0, 0.0, 0.0 &
-            op_3083 L2, 0, 0 &
-            op_3083 L3, 0, 0 &
+            set_player_shadow L2, 0, 0 &
+            set_player_shadow L3, 0, 0 &
             op_3048 "02_cm" &
         }
     }
@@ -162,8 +162,8 @@ function 1, 4097 {
             play_effect_clip 2, "08_ef", 2 &
             play_effect_clip 3, "08_ef", 2 &
             op_3048 "08_cm" &
-            op_3083 L2, 0, 1 &
-            op_3083 L3, 0, 1 &
+            set_player_shadow L2, 0, 1 &
+            set_player_shadow L3, 0, 1 &
             op_3071 0.0, 0.0, 0.0, 0.0 &
         }
         at_frame 20 {

@@ -25,7 +25,7 @@ function 1, 4097 {
             play_effect_clip 2, "00_ef", 2 &
             op_3048 "00_cm" &
             op_3071 0.0, 0.0, -1.0, 0.0 &
-            op_3083 op_4071(), 0, 0 &
+            set_player_shadow op_4071(), 0, 0 &
         }
     }
     timeline 0 {

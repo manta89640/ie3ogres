@@ -49,7 +49,7 @@ function 1, 4097 {
                 play_ball_clip 0, "00_bl" &
                 play_effect_clip 1, "00_ef", 2 &
                 op_3048 "00_cm" &
-                op_3083 L1, 0, 0 &
+                set_player_shadow L1, 0, 0 &
             }
             at_frame 20 {
                 move_sprite 0, 128, 162, 20
@@ -80,7 +80,7 @@ function 1, 4097 {
                 play_ball_clip 0, "03_bl" &
                 play_effect_clip 1, "03_ef", 2 &
                 op_3048 "03_cm" &
-                op_3083 L1, 0, 1 &
+                set_player_shadow L1, 0, 1 &
             }
             at_frame 40 {
                 move_sprite 0, -104, 162, 20
@@ -100,7 +100,7 @@ function 1, 4097 {
                 play_ball_clip 0, "00_bl" &
                 play_effect_clip 1, "00_ef", 2 &
                 op_3048 "00_cm" &
-                op_3083 L1, 0, 0 &
+                set_player_shadow L1, 0, 0 &
             }
             at_frame 20 {
                 move_sprite 0, 128, 162, 20
@@ -131,7 +131,7 @@ function 1, 4097 {
                 play_ball_clip 0, "03_bl_1" &
                 play_effect_clip 1, "03_ef_1", 2 &
                 op_3048 "03_cm_1" &
-                op_3083 L1, 0, 1 &
+                set_player_shadow L1, 0, 1 &
             }
             at_frame 20 {
                 move_sprite 0, -104, 162, 20
