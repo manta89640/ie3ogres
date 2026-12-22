@@ -4,7 +4,7 @@
 .public _ZN31CMainAdventureScreenTaisenRoute17createNodeButtonsEi
 .public _ZN31CMainAdventureScreenTaisenRoute16createPageBufferEi
 .public _ZN31CMainAdventureScreenTaisenRoute19createScrollButtonsEv
-.public TaisenRouteUpdatePageTextures
+.public _ZN31CMainAdventureScreenTaisenRoute18updatePageTexturesEv
 .public VEC_Mag
 .public _ZN12C3DPlaneCtrl11setRotationEiit
 .public _ZN12C3DPlaneCtrl11setTexScaleEiiss
@@ -257,7 +257,7 @@ _0211C108:
 	mov r6, #1
 	add r10, sp, #0x20
 	ldr r4, _0211CA28 ; =g3DPlaneCtrl
-	bl TaisenRouteUpdatePageTextures
+	bl _ZN31CMainAdventureScreenTaisenRoute18updatePageTexturesEv
 	mov r7, r11
 	b _0211C184
 _0211C130:

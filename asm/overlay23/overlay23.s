@@ -2120,13 +2120,13 @@ _0211BCE0:
 	ldr r6, _0211BE7C ; =gAudioPlayer
 	mov r1, r4
 	mov r0, r6
-	bl _ZN11AudioPlayer12FUN_0202dbd0Ei
+	bl _ZN11AudioPlayer15getStreamStatusEi
 	cmp r0, #0
 	addne sp, sp, #0x10
 	ldmnefd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
 	mov r1, r4
-	bl _ZN11AudioPlayer12FUN_0202d578Ei
+	bl _ZN11AudioPlayer17requestStreamStopEi
 	add sp, sp, #0x10
 	strb r4, [r5, #0xf8]
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}

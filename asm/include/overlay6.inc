@@ -37,7 +37,7 @@
 .public _Z11SetNextMode8GameMode
 .public _ZN11AudioPlayer12FUN_0202d724EPKc
 .public _ZN11AudioPlayer12FUN_0202d798EPKcl
-.public _ZN11AudioPlayer12FUN_0202d578Ei
+.public _ZN11AudioPlayer17requestStreamStopEi
 .public _ZN11AudioPlayer10playStreamEiPKc
 .public _ZN8Graphics14IsScreenFadingE12EngineSelect
 .public _ZN8Graphics12FadeInScreenE12EngineSelectl

@@ -121,13 +121,13 @@ void CMainEndrollScreenInit::returnToTitle(void)
     case 0:
         if (gAudioPlayer.FUN_0202d724("end00f.SAD")) {
             gAudioPlayer.FUN_0202d798("end00f.SAD", 500);
-            gAudioPlayer.FUN_0202d578(0);
+            gAudioPlayer.requestStreamStop(0);
         }
         break;
     case 1:
         if (gAudioPlayer.FUN_0202d724("end00b.SAD")) {
             gAudioPlayer.FUN_0202d798("end00b.SAD", 500);
-            gAudioPlayer.FUN_0202d578(0);
+            gAudioPlayer.requestStreamStop(0);
         }
         break;
     }

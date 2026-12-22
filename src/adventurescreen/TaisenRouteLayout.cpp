@@ -8,7 +8,7 @@
 extern const char gTaisenRouteSpritePath[];
 extern const char gTaisenRouteSpriteNameFormat[];
 extern const char *gTaisenRouteSpriteNames[];
-extern u8 gRouteRulesActive;
+extern u8 gRouteReturnNode;
 
 #pragma opt_rotateloops off
 #pragma opt_propagation off
@@ -28,7 +28,7 @@ void CMainAdventureScreenTaisenRoute::loadRouteLayout()
     if (cursor)
         restoreNodeSelection(cursor);
     else
-        restoreNodeSelection(gRouteRulesActive);
+        restoreNodeSelection(gRouteReturnNode);
     releaseFiles(1);
     MI_CpuCopy8(files[3].data, cursors, sizeof(cursors));
     releaseFiles(3);

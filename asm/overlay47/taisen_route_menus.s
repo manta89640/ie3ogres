@@ -9,8 +9,8 @@
 .public gSprButtonCtrl
 
 	.text
-	arm_func_start TaisenRouteRebuildMenu
-TaisenRouteRebuildMenu: ; 0x0211ACF8
+	arm_func_start _ZN31CMainAdventureScreenTaisenRoute11rebuildMenuEi
+_ZN31CMainAdventureScreenTaisenRoute11rebuildMenuEi: ; 0x0211ACF8
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x14
 	ldr r5, _0211AEA8 ; =gSprButtonCtrl
@@ -127,4 +127,4 @@ _0211AEA0:
 	add sp, sp, #0x14
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 _0211AEA8: .word gSprButtonCtrl
-	arm_func_end TaisenRouteRebuildMenu
+	arm_func_end _ZN31CMainAdventureScreenTaisenRoute11rebuildMenuEi

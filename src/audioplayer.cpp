@@ -74,7 +74,7 @@ AudioPlayer::~AudioPlayer()
         this->unloadSeBank(i);
     }
     this->stopStream(0, 0);
-    this->FUN_0202d578(0);
+    this->requestStreamStop(0);
 }
 
 void AudioPlayer::initDSE(CAllocator *allocator)
@@ -669,10 +669,10 @@ void AudioPlayer::resumeSavedBgm(int channel, s32 fade)
     this->resetBgmSlot(&this->bgmSaved[channel]);
 }
 
-void AudioPlayer::FUN_0202c530(s32 param1)
+void AudioPlayer::resumeSavedTracks(s32 fadeTime)
 {
     for (int i = 0; i < 2; i++) {
-        this->resumeSavedBgm(i, param1);
+        this->resumeSavedBgm(i, fadeTime);
     }
 }
 
@@ -1239,7 +1239,7 @@ BOOL AudioPlayer::openStream(int param1, const char *filename, s8 param3)
     }
 
     if (STD_CompareString(this->streamParam[param1].name, filename) != 0) {
-        this->FUN_0202d578(param1);
+        this->requestStreamStop(param1);
     }
 
     STD_CopyString(this->streamParam[param1].name, filename);
@@ -1250,9 +1250,9 @@ BOOL AudioPlayer::openStream(int param1, const char *filename, s8 param3)
     return TRUE;
 }
 
-void AudioPlayer::FUN_0202d578(int param1)
+void AudioPlayer::requestStreamStop(int channel)
 {
-    this->streamParam[param1].requestFlags |= 0xC;
+    this->streamParam[channel].requestFlags |= 0xC;
 }
 
 void AudioPlayer::playStream(int param1, const char *filename)
@@ -1434,7 +1434,7 @@ void AudioPlayer::FUN_0202d7ec(void)
 
         if (this->streamParam[i].playbackFlags & 0x2) {
             if (DSE_SsdIsPlayStream(id) == 0) {
-                this->FUN_0202d578(i);
+                this->requestStreamStop(i);
             }
         }
     }
@@ -1449,16 +1449,16 @@ void AudioPlayer::sleep(u32 msec)
     }
 }
 
-u32 AudioPlayer::FUN_0202dbd0(int param1)
+u32 AudioPlayer::getStreamStatus(int channel)
 {
-    u32 v0 = (this->streamParam[param1].playbackFlags | (this->streamParam[param1].requestFlags << 0x10));
+    u32 status = (this->streamParam[channel].playbackFlags | (this->streamParam[channel].requestFlags << 0x10));
 
-    if (this->streamParam[param1].requestFlags & 0xC) {
-        v0 = 0;
+    if (this->streamParam[channel].requestFlags & 0xC) {
+        status = 0;
     }
-    if (this->streamParam[param1].playbackFlags & 0xC) {
-        v0 = 0;
+    if (this->streamParam[channel].playbackFlags & 0xC) {
+        status = 0;
     }
 
-    return v0;
+    return status;
 }

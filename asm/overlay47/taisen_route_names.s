@@ -1,0 +1,133 @@
+.public gRoutePage1BackgroundName
+.public gRoutePage2BackgroundName
+.public gRoutePage3BackgroundName
+.public gRoutePage4BackgroundName
+.public gRoutePage5BackgroundName
+.public gRoutePage6BackgroundName
+.public gRoutePage7BackgroundName
+.public gRoutePage8BackgroundName
+.public gRoutePage9BackgroundName
+.public gRouteSpriteName_jsd_b00
+.public gRouteSpriteName_jsd_b01
+.public gRouteSpriteName_jsd_b02
+.public gRouteSpriteName_jsd_b03
+.public gRouteSpriteName_jsd_b04
+.public gRouteSpriteName_jsd_b05
+.public gRouteSpriteName_jsd_b07
+.public gRouteSpriteName_jsd_b08
+.public gRouteSpriteName_jsd_b10
+.public gRouteSpriteName_jsd_b11
+.public gRouteSpriteName_jsd_b12
+.public gRouteSpriteName_jsd_b13
+.public gRouteSpriteName_jsd_b14
+.public gRouteSpriteName_jsd_b15
+.public gRouteSpriteName_jsd_b16
+.public gRouteSpriteName_jsd_b17
+.public gRouteSpriteName_jsd_b18
+.public gRouteSpriteName_jsd_b19
+.public gRouteSpriteName_jsd_b20_1
+.public gRouteSpriteName_jsd_b20_2
+.public gRouteSpriteName_jsd_b20_3
+.public gRouteSpriteName_jsd_b20_4
+.public gRouteSpriteName_jsd_b20_5
+.public gRouteSpriteName_jsd_b21
+.public gRouteSpriteName_jsd_b30
+.public gRouteSpriteName_jsd_b33
+.public gRouteSpriteName_jsd_b34
+.public gRouteSpriteName_jsd_w00
+.public gRouteSpriteName_jsd_w03
+
+	.data
+	.global gTaisenRouteSpriteNames
+gTaisenRouteSpriteNames:
+	.word gRoutePage1BackgroundName
+	.word gRoutePage2BackgroundName
+	.word gRoutePage3BackgroundName
+	.word gRoutePage4BackgroundName
+	.word gRoutePage5BackgroundName
+	.word gRoutePage6BackgroundName
+	.word gRoutePage7BackgroundName
+	.word gRoutePage8BackgroundName
+	.word gRoutePage9BackgroundName
+	.word gRouteSpriteName_jsd_b00
+	.word gRouteSpriteName_jsd_b01
+	.word gRouteSpriteName_jsd_b02
+	.word gRouteSpriteName_jsd_b03
+	.word gRouteSpriteName_jsd_b04
+	.word gRouteSpriteName_jsd_b05
+	.word gRouteSpriteName_jsd_b07
+	.word gRouteSpriteName_jsd_b08
+	.word gRouteSpriteName_jsd_b10
+	.word gRouteSpriteName_jsd_b11
+	.word gRouteSpriteName_jsd_b12
+	.word gRouteSpriteName_jsd_b13
+	.word gRouteSpriteName_jsd_b14
+	.word gRouteSpriteName_jsd_b15
+	.word gRouteSpriteName_jsd_b16
+	.word gRouteSpriteName_jsd_b17
+	.word gRouteSpriteName_jsd_b18
+	.word gRouteSpriteName_jsd_b19
+	.word gRouteSpriteName_jsd_b20_1
+	.word gRouteSpriteName_jsd_b20_2
+	.word gRouteSpriteName_jsd_b20_3
+	.word gRouteSpriteName_jsd_b20_4
+	.word gRouteSpriteName_jsd_b20_5
+	.word gRouteSpriteName_jsd_b21
+	.word gRouteSpriteName_jsd_b30
+	.word gRouteSpriteName_jsd_b33
+	.word gRouteSpriteName_jsd_b34
+	.word gRouteSpriteName_jsd_w00
+	.word gRouteSpriteName_jsd_w03
+	.global gTaisenRouteSpriteArchive
+gTaisenRouteSpriteArchive:
+	.byte 0x2F, 0x64, 0x61, 0x74, 0x61, 0x5F, 0x69, 0x7A
+	.byte 0x2F, 0x70, 0x69, 0x63, 0x33, 0x64, 0x2F, 0x70, 0x72, 0x61, 0x63, 0x74, 0x69, 0x63, 0x65, 0x2E
+	.byte 0x53, 0x50, 0x4C, 0x00
+	.global gTaisenRouteTeamEmblemHeader
+gTaisenRouteTeamEmblemHeader:
+	.byte 0x2F, 0x64, 0x61, 0x74, 0x61, 0x5F, 0x69, 0x7A, 0x2F, 0x70, 0x69, 0x63
+	.byte 0x32, 0x64, 0x2F, 0x74, 0x65, 0x61, 0x6D, 0x2F, 0x6D, 0x67, 0x75, 0x5F, 0x74, 0x75, 0x2E, 0x70
+	.byte 0x6B, 0x68, 0x00, 0x00
+	.global gTaisenRouteCursorPath
+gTaisenRouteCursorPath:
+	.byte 0x2F, 0x64, 0x61, 0x74, 0x61, 0x5F, 0x69, 0x7A, 0x2F, 0x6C, 0x6F, 0x67
+	.byte 0x69, 0x63, 0x2F, 0x50, 0x72, 0x61, 0x63, 0x74, 0x69, 0x63, 0x65, 0x47, 0x61, 0x6D, 0x65, 0x43
+	.byte 0x75, 0x72, 0x73, 0x6F, 0x72, 0x2E, 0x64, 0x61, 0x74, 0x00, 0x00, 0x00
+	.global gTaisenRouteSoundBank
+gTaisenRouteSoundBank:
+	.byte 0x32, 0x44, 0x5F, 0x30
+	.byte 0x31, 0x33, 0x00, 0x00
+	.global gTaisenRouteTeamEmblemArchive
+gTaisenRouteTeamEmblemArchive:
+	.byte 0x2F, 0x64, 0x61, 0x74, 0x61, 0x5F, 0x69, 0x7A, 0x2F, 0x70, 0x69, 0x63
+	.byte 0x32, 0x64, 0x2F, 0x74, 0x65, 0x61, 0x6D, 0x2F, 0x6D, 0x67, 0x75, 0x5F, 0x74, 0x75, 0x2E, 0x70
+	.byte 0x6B, 0x62, 0x00, 0x00
+	.global gTaisenRoutePageSpritePath
+gTaisenRoutePageSpritePath:
+	.byte 0x2F, 0x64, 0x61, 0x74, 0x61, 0x5F, 0x69, 0x7A, 0x2F, 0x70, 0x69, 0x63
+	.byte 0x33, 0x64, 0x2F, 0x70, 0x72, 0x61, 0x63, 0x74, 0x69, 0x63, 0x65, 0x2E, 0x53, 0x50, 0x44, 0x00
+	.global gTaisenRouteSpritePath
+gTaisenRouteSpritePath:
+	.byte 0x2F, 0x64, 0x61, 0x74, 0x61, 0x5F, 0x69, 0x7A, 0x2F, 0x70, 0x69, 0x63, 0x33, 0x64, 0x2F, 0x70
+	.byte 0x72, 0x61, 0x63, 0x74, 0x69, 0x63, 0x65, 0x2E, 0x53, 0x50, 0x44, 0x00
+	.global gTaisenRouteSpriteNameFormat
+gTaisenRouteSpriteNameFormat:
+	.byte 0x25, 0x73, 0x2E, 0x70
+	.byte 0x61, 0x63, 0x5F, 0x00
+	.global gTaisenRouteHiddenTeamName
+gTaisenRouteHiddenTeamName:
+	.byte 0x81, 0x48, 0x81, 0x48, 0x81, 0x48, 0x81, 0x48, 0x81, 0x48, 0x00, 0x00
+	.global gTaisenRouteHiddenOpponentName
+gTaisenRouteHiddenOpponentName:
+	.byte 0x81, 0x48, 0x81, 0x48, 0x81, 0x48, 0x81, 0x48, 0x81, 0x48, 0x00, 0x00
+	.global gTaisenRouteRecruitSound
+gTaisenRouteRecruitSound:
+	.byte 0x4A, 0x31, 0x30, 0x2E
+	.byte 0x53, 0x41, 0x44, 0x00
+	.global gTaisenRouteGameFolder
+gTaisenRouteGameFolder:
+	.byte 0x47, 0x61, 0x6D, 0x65, 0x00, 0x00, 0x00, 0x00
+	.global gTaisenRouteBackgroundNameFormat
+gTaisenRouteBackgroundNameFormat:
+	.byte 0x6A, 0x73, 0x64, 0x5F
+	.byte 0x62, 0x67, 0x25, 0x73, 0x2E, 0x70, 0x61, 0x63, 0x5F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
