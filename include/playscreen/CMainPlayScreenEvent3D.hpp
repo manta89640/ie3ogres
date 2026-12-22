@@ -42,7 +42,7 @@ struct SFieldEnvData {
     u8 envAreasMid[0x20];
     fx32 awayGoalArea[4];
     fx32 homeGoalArea[4];
-    u8 envAreasTail[0x10];
+    fx32 wallBounds[4];
     fx32 goalCenterPos[2][2];
 
     BOOL hasAnyPitchWall(void);

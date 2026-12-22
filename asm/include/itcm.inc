@@ -138,7 +138,7 @@
 .public _ZN9CUtilGame22clearAllUnitFieldFlagsEv
 .public _ZN9CUtilGame22invalidateOffsideLinesEv
 .public _ZN9CUtilGame27refreshTeamFormationMetricsEv
-.public _ZN9CUtilGame20updateTeamFeverGaugeEi
+.public _ZN9CUtilGame18initFieldAreaRectsEv
 .public _ZN9CUtilGame21rebuildThinkUnitTableEv
 .public _ZN11CLogicThink17initTeamFormationEiii
 .public FUN_0204c5d0

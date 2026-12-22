@@ -2593,7 +2593,7 @@ _01FFA9C0:
 	mov r0, r4
 	bl _ZN9CUtilGame27refreshTeamFormationMetricsEv
 	mov r0, r4
-	bl _ZN9CUtilGame20updateTeamFeverGaugeEi
+	bl _ZN9CUtilGame18initFieldAreaRectsEv
 	mov r0, r4
 	bl _ZN9CUtilGame21rebuildThinkUnitTableEv
 	add r0, r4, #0x2e4

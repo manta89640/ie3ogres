@@ -27,34 +27,27 @@ void _Z18IsAngleWithinRangettt(void);
 void _Z20IsPointInsideGoalBoxll(void);
 void _Z23GetTeamCurrentGoalScorei(void);
 void _Z7GetUniti(void);
-void _ZN13SFieldEnvData12hasPitchWallEi(void);
 void _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit10isHomeSideEv(void);
 void _ZN4Unit12getRawUnitIdEv(void);
 void _ZN4Unit13setFieldStateEht(void);
 void _ZN4Unit19getFieldActionParamEv(void);
-void _ZN4Unit9isOnFieldEv(void);
 void _ZN6Random5RandBEm(void);
 void _ZN9CUtilGame14calcApproxDistEll(void);
 void _ZN9CUtilGame14getBallZoneIdxEv(void);
-void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN9CUtilGame16getFieldAreaRectEi(void);
 void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16isUnitStaminaLowEP4Unit(void);
-void _ZN9CUtilGame16updateFieldUnitsEii(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17getMatchCalcParamEi(void);
 void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame17setGoalRecordHeadEii(void);
 void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
-void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
-void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame17getLatestTeamGoalEi(void);
 void _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame22turnAngleWithSpeedCostEiiPl(void);
-void _ZN9CUtilGame22updateMatchFeverTimersEv(void);
 void _ZN9CUtilGame27triggerGoalCelebrationEventEP4Uniti(void);
 }
 
@@ -1031,18 +1024,18 @@ const FieldRect *CUtilGame::getFieldAreaRect(int areaIdx)
 {
     switch (areaIdx) {
     case 3:
-        return (const FieldRect *)((u8 *)this + 0x0C);
+        return &pitchBounds;
     case 4:
-        return (const FieldRect *)((u8 *)this + 0x1C);
+        return &insetPitchBounds;
     case 6:
-        return (const FieldRect *)((u8 *)this + 0x5C);
+        return &extendedPlayBounds;
     case 5:
     case 7:
-        return (const FieldRect *)((u8 *)this + 0x4C);
+        return &innerPitchBounds;
     case 8:
-        return (const FieldRect *)((u8 *)this + 0x2C);
+        return &outerPitchBounds;
     case 9:
-        return (const FieldRect *)((u8 *)this + 0x3C);
+        return &expandedPitchBounds;
     case 10:
         return (const FieldRect *)&gFieldBounds;
     default:
@@ -1064,154 +1057,55 @@ fx32 *CUtilGame::getFieldAreaBounds(int areaType, int sideIdx)
 }
 #pragma optimization_level reset
 
-#ifdef NONMATCHING
-void CUtilGame::updateMatchFeverTimers(void)
+void CUtilGame::buildFieldAreaRect(FieldRect *bounds, fx32 inset, fx32 wallMargin, bool allowGoalMouth)
 {
+    bounds->minX = gFieldEnvData.fieldBounds[0];
+    bounds->minZ = gFieldEnvData.fieldBounds[1];
+    bounds->maxX = gFieldEnvData.fieldBounds[2];
+    bounds->maxZ = gFieldEnvData.fieldBounds[3];
+    bounds->minX += inset;
+    bounds->maxX -= inset;
+    if (inset < 0 || !allowGoalMouth || !isTeamKeeperEnabled(1)) {
+        bounds->minZ += inset;
+    }
+    if (inset < 0 || !allowGoalMouth || !isTeamKeeperEnabled(0)) {
+        bounds->maxZ -= inset;
+    }
+    if (gFieldEnvData.hasPitchWall(1)) {
+        fx32 limit = gFieldEnvData.wallBounds[1] + wallMargin;
+        if (limit > bounds->minZ) {
+            bounds->minZ = limit;
+        }
+    }
+    if (gFieldEnvData.hasPitchWall(3)) {
+        fx32 limit = gFieldEnvData.wallBounds[3] - wallMargin;
+        if (limit < bounds->maxZ) {
+            bounds->maxZ = limit;
+        }
+    }
+    if (gFieldEnvData.hasPitchWall(0)) {
+        fx32 limit = gFieldEnvData.wallBounds[0] + wallMargin;
+        if (limit > bounds->minX) {
+            bounds->minX = limit;
+        }
+    }
+    if (gFieldEnvData.hasPitchWall(2)) {
+        fx32 limit = gFieldEnvData.wallBounds[2] - wallMargin;
+        if (limit < bounds->maxX) {
+            bounds->maxX = limit;
+        }
+    }
+}
 
-}
-#else
-asm void CUtilGame::updateMatchFeverTimers(void)
+void CUtilGame::initFieldAreaRects(void)
 {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    ldr r4, =gFieldEnvData
-    movs r6, r2
-    ldr r2, [r4, #0xdc]
-    mov r7, r1
-    str r2, [r7]
-    ldr r1, [r4, #0xe0]
-    add r2, r2, r6
-    str r1, [r7, #4]
-    ldr r1, [r4, #0xe4]
-    mov r8, r0
-    str r1, [r7, #8]
-    ldr r12, [r4, #0xe8]
-    sub r1, r1, r6
-    mov r5, r3
-    str r12, [r7, #0xc]
-    str r2, [r7]
-    str r1, [r7, #8]
-    bmi umft_L0
-    ldrb r1, [sp, #0x18]
-    cmp r1, #0
-    beq umft_L0
-    mov r1, #1
-    bl _ZN9CUtilGame19isTeamKeeperEnabledEi
-    cmp r0, #0
-    bne umft_L1
-umft_L0:
-    ldr r0, [r7, #4]
-    add r0, r0, r6
-    str r0, [r7, #4]
-umft_L1:
-    cmp r6, #0
-    blt umft_L2
-    ldrb r0, [sp, #0x18]
-    cmp r0, #0
-    beq umft_L2
-    mov r0, r8
-    mov r1, #0
-    bl _ZN9CUtilGame19isTeamKeeperEnabledEi
-    cmp r0, #0
-    bne umft_L3
-umft_L2:
-    ldr r0, [r7, #0xc]
-    sub r0, r0, r6
-    str r0, [r7, #0xc]
-umft_L3:
-    mov r0, r4
-    mov r1, #1
-    bl _ZN13SFieldEnvData12hasPitchWallEi
-    cmp r0, #0
-    ldrne r1, [r4, #0x150]
-    ldrne r0, [r7, #4]
-    addne r1, r1, r5
-    cmpne r1, r0
-    strgt r1, [r7, #4]
-    mov r0, r4
-    mov r1, #3
-    bl _ZN13SFieldEnvData12hasPitchWallEi
-    cmp r0, #0
-    ldrne r1, [r4, #0x158]
-    ldrne r0, [r7, #0xc]
-    subne r1, r1, r5
-    cmpne r1, r0
-    strlt r1, [r7, #0xc]
-    mov r0, r4
-    mov r1, #0
-    bl _ZN13SFieldEnvData12hasPitchWallEi
-    cmp r0, #0
-    ldrne r1, [r4, #0x14c]
-    ldrne r0, [r7]
-    addne r1, r1, r5
-    cmpne r1, r0
-    strgt r1, [r7]
-    mov r0, r4
-    mov r1, #2
-    bl _ZN13SFieldEnvData12hasPitchWallEi
-    cmp r0, #0
-    ldrne r1, [r4, #0x154]
-    ldrne r0, [r7, #8]
-    subne r1, r1, r5
-    cmpne r1, r0
-    strlt r1, [r7, #8]
-    ldmfd sp!, {r4, r5, r6, r7, r8, pc}
+    buildFieldAreaRect(&pitchBounds, 0, FX32_CONST(6), true);
+    buildFieldAreaRect(&insetPitchBounds, FX32_CONST(6), FX32_CONST(6), true);
+    buildFieldAreaRect(&extendedPlayBounds, -FX32_CONST(20), FX32_CONST(6), true);
+    buildFieldAreaRect(&innerPitchBounds, 1, FX32_CONST(6), true);
+    buildFieldAreaRect(&outerPitchBounds, -FX32_CONST(30), 1, true);
+    buildFieldAreaRect(&expandedPitchBounds, -FX32_CONST(20), FX32_CONST(6), false);
 }
-#endif
-
-#ifdef NONMATCHING
-void CUtilGame::updateTeamFeverGauge(int teamIdx)
-{
-    (void)teamIdx;
-}
-#else
-asm void CUtilGame::updateTeamFeverGauge(int teamIdx)
-{
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #4
-    mov r8, r0
-    mov r6, #0
-    mov r5, #0x6000
-    mov r7, #1
-    mov r2, r6
-    mov r3, r5
-    add r1, r8, #0xc
-    str r7, [sp]
-    bl _ZN9CUtilGame22updateMatchFeverTimersEv
-    mov r0, r8
-    mov r2, r5
-    mov r3, r5
-    add r1, r8, #0x1c
-    str r7, [sp]
-    bl _ZN9CUtilGame22updateMatchFeverTimersEv
-    sub r4, r5, #0x1a000
-    mov r0, r8
-    str r7, [sp]
-    add r1, r8, #0x5c
-    mov r2, r4
-    mov r3, r5
-    bl _ZN9CUtilGame22updateMatchFeverTimersEv
-    str r7, [sp]
-    mov r0, r8
-    add r1, r8, #0x4c
-    mov r2, r7
-    mov r3, r5
-    bl _ZN9CUtilGame22updateMatchFeverTimersEv
-    str r7, [sp]
-    mov r3, r7
-    mov r0, r8
-    add r1, r8, #0x2c
-    sub r2, r5, #0x24000
-    bl _ZN9CUtilGame22updateMatchFeverTimersEv
-    str r6, [sp]
-    mov r2, r4
-    mov r3, r5
-    mov r0, r8
-    add r1, r8, #0x3c
-    bl _ZN9CUtilGame22updateMatchFeverTimersEv
-    add sp, sp, #4
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-}
-#endif
 
 #pragma push
 #pragma opt_rebuildconditionals off
@@ -1428,74 +1322,25 @@ void CUtilGame::setUnitAngleAndDir(Unit *unit, u16 angle)
     unit->fieldPresence->direction = AngleToDirection(angle);
 }
 
-#ifdef NONMATCHING
+#pragma push
 #pragma optimization_level 2
+#pragma opt_propagation off
 void CUtilGame::resetAllFieldUnitsToIdle(void)
 {
     if (this->isEventPlaying()) {
         return;
     }
-    for (int i = 0; i < 32; i++) {
-        Unit *u = GetUnit(i);
-        if (u != NULL && u->isOnField()) {
-            this->setUnitThinkTarget(u, 0, -1, NULL, NULL, 0);
-            g3DFieldSprite->setUnitMotion(u, 0, u->fieldPresence->direction, FALSE);
+    for (int slot = 0; slot < 32; slot++) {
+        Unit *unit = GetUnit(slot);
+        if (unit != NULL && unit->isOnField()) {
+            this->setUnitThinkTarget(unit, 0, -1, NULL, NULL, 0);
+            int direction = unit->fieldPresence->direction;
+            g3DFieldSprite->setUnitMotion(unit, 0, direction, FALSE);
         }
     }
-    this->updateFieldUnits(1, 0);
+    this->updateFieldUnits(TRUE, FALSE);
 }
-#pragma optimization_level reset
-#else
-asm void CUtilGame::resetAllFieldUnitsToIdle(void)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
-    sub sp, sp, #0xc
-    mov r9, r0
-    bl _ZN9CUtilGame14isEventPlayingEv
-    cmp r0, #0
-    addne sp, sp, #0xc
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, pc}
-    mov r8, #0
-    mov r6, r8
-    mvn r5, #0
-    ldr r4, =g3DFieldSprite
-    b rafu_L2
-rafu_L0:
-    mov r0, r8
-    bl _Z7GetUniti
-    movs r7, r0
-    beq rafu_L1
-    bl _ZN4Unit9isOnFieldEv
-    cmp r0, #0
-    beq rafu_L1
-    str r6, [sp]
-    str r6, [sp, #4]
-    mov r0, r9
-    mov r1, r7
-    mov r2, r6
-    mov r3, r5
-    str r6, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i
-    ldr r0, [r7, #0x84]
-    mov r1, r7
-    ldrb r3, [r0, #0x1a]
-    mov r2, r6
-    str r6, [sp]
-    ldr r0, [r4]
-    bl _ZN14C3DFieldSprite13setUnitMotionEP4Unitiib
-rafu_L1:
-    add r8, r8, #1
-rafu_L2:
-    cmp r8, #0x20
-    blt rafu_L0
-    mov r0, r9
-    mov r1, #1
-    mov r2, #0
-    bl _ZN9CUtilGame16updateFieldUnitsEii
-    add sp, sp, #0xc
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
-}
-#endif
+#pragma pop
 
 void CUtilGame::resetUnitAndReleaseBall(Unit *unit)
 {

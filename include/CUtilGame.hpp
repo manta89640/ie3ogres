@@ -383,8 +383,8 @@ public:
     int getTeamTacticsContext(int teamIdx);
     void setTeamTacticsSlot(int teamIdx, s8 slot);
     s8 getTeamTacticsSlot(int teamIdx);
-    void updateMatchFeverTimers(void);
-    void updateTeamFeverGauge(int teamIdx);
+    void buildFieldAreaRect(FieldRect *bounds, fx32 inset, fx32 wallMargin, bool allowGoalMouth);
+    void initFieldAreaRects(void);
     BOOL shouldStartTeamFever(int teamIdx);
     BOOL shouldStartWirelessFever(int teamIdx, int aid);
     BOOL isTeamFeverTimerPositive(int teamIdx);
@@ -857,7 +857,12 @@ public:
 private:
     int feverMaxFrames;
     int feverStageFrames;
-    u8 headerDataA[0x60];
+    FieldRect pitchBounds;
+    FieldRect insetPitchBounds;
+    FieldRect outerPitchBounds;
+    FieldRect expandedPitchBounds;
+    FieldRect innerPitchBounds;
+    FieldRect extendedPlayBounds;
     fx32 shootTargetPos[2];
     fx32 setPieceSpotPos[2];
     fx32 unitBasePos[5][2];
