@@ -331,7 +331,15 @@ def center_root_yaw(t):
     return 0.0
 
 
-def center_track(body_nodes):
+def boot_toe(body_type):
+    boots = kit.api.model_json(f"model/char/pbs/pbs00{body_type:02}01.nsbmd")
+    ankle = next(i for i, node in enumerate(boots["nodes"]) if node["name"] == "leg3R")
+    vertices = (mesh["positions"][3 * i:3 * i + 3] for mesh in boots["meshes"]
+                for i, binding in enumerate(mesh["bind"]) if boots["bindings"][binding].get("node") == ankle)
+    return max(vertices, key=lambda v: v[2])
+
+
+def center_track(body_nodes, body_type):
     rig = body_rig(body_nodes)
     s, leg = rig["scale"], rig["leg"]
 
@@ -358,7 +366,11 @@ def center_track(body_nodes):
         return add3(joints["root"]["t"][f], kit.apply3(off, joints["root"]["r"][f]))
 
     z_lift = BALL_GROUND[2] - 0.62 * leg
-    lift_plant_L = [3.4 * s, 1.45, z_lift + 0.6 * s]
+    toe = boot_toe(body_type)
+    # The level boot meets the lower rear quadrant of the radius-two ball.
+    kick_pt = sub3(sub3(BALL_GROUND, [0.0, 1.2, 1.6]), toe)
+    contact = k(T_LIFT_KICK) / KF
+    lift_plant_L = [max(3.0, 3.4 * s), 1.45, z_lift + 0.6 * s]
     lift_plant_R_end = [0.2 * s, 1.45, z_lift - 0.6 * s]
     crouch_L = [3.2 * s, 1.45, -4.6 * s]
     crouch_R = [-0.4 * s, 1.45, -5.8 * s]
@@ -368,6 +380,7 @@ def center_track(body_nodes):
         root_t, root_r = joints["root"]["t"][f], joints["root"]["r"][f]
         hip_L = hip_world("L", f)
         hip_R = hip_world("R", f)
+        follow_pt = [0.2 * s, hip_R[1] + 0.10 * leg, hip_R[2] + 0.93 * leg]
 
         def local(pt):
             return kit.apply3(sub3(pt, root_t), kit.transpose(root_r))
@@ -407,6 +420,7 @@ def center_track(body_nodes):
                      air_foot_euler=l_air_euler, air_weight=l_air)
 
         r_air = 0.0
+        foot_frame = kit.IDENTITY
         r_air_euler = [12.0, -8.0, 0.0]
         r_pole = [-0.14, 0.20, 1.0]
         if t < T_LIFT_STEP:
@@ -421,26 +435,24 @@ def center_track(body_nodes):
             r_air = smooth(span(t, T_LIFT_STEP, T_LIFT_STEP + 0.14))
             r_air_euler = [lerp(8.0, 28.0, u), lerp(0.0, -6.0, u), 0.0]
             r_pole = [-0.10, lerp(0.18, -0.42, u), 0.90]
-        elif t <= T_LIFT_KICK:
-            u = ease_in(span(t, T_LIFT_BACK, T_LIFT_KICK), 2.15)
+        elif t <= contact:
+            u = ease_in(span(t, T_LIFT_BACK, contact), 1.65)
             back_pt = [hip_R[0] - 0.35 * s, hip_R[1] - 0.36 * leg, hip_R[2] - 0.74 * leg]
-            kick_pt = [0.0, 1.85, BALL_GROUND[2] - 1.30]
             p_R = lerp3(back_pt, kick_pt, u)
-            p_R[1] -= 0.7 * s * math.sin(math.pi * u)
-            r_air = 1.0
-            r_air_euler = [lerp(28.0, -16.0, u), lerp(-6.0, -10.0, u), 0.0]
+            r_air = 1.0 - smooth(span(u, 0.1, 0.6))
+            r_air_euler = [lerp(28.0, -14.0, u), -6.0, 0.0]
+            foot_frame = author.axis(0, 42 * (1 - u))
             r_pole = [-0.14, lerp(-0.42, 0.30, smooth(u)), 0.90]
         elif t <= T_LIFT_FOLLOW:
-            u = ease_out(span(t, T_LIFT_KICK, T_LIFT_FOLLOW), 1.55)
-            kick_pt = [0.0, 1.85, BALL_GROUND[2] - 1.30]
-            follow_pt = [0.2 * s, hip_R[1] + 0.36 * leg, hip_R[2] + 0.72 * leg]
-            p_R = lerp3(kick_pt, follow_pt, u)
-            r_air = 1.0
-            r_air_euler = [lerp(-16.0, 20.0, u), -8.0, 0.0]
-            r_pole = [-0.14, 0.65, 0.76]
+            u = span(t, contact, T_LIFT_FOLLOW)
+            p_R = lerp3(kick_pt, follow_pt, smooth(u ** 1.18))
+            p_R[2] = lerp(kick_pt[2], follow_pt[2], smooth(u))
+            foot_frame = author.axis(0, -3 * math.sin(math.pi * u))
+            r_air = smooth(span(u, 0.35, 0.92))
+            r_air_euler = [10.0, -8.0, 0.0]
+            r_pole = [-0.14, 0.30 + 0.7 * u, 0.90 - 0.8 * u]
         elif t <= T_LIFT_RECOVER:
             u = smooth(span(t, T_LIFT_FOLLOW, T_LIFT_RECOVER))
-            follow_pt = [0.2 * s, hip_R[1] + 0.36 * leg, hip_R[2] + 0.72 * leg]
             p_R = lerp3(follow_pt, lift_plant_R_end, u)
             r_air = 1.0 - smooth(span(t, T_LIFT_RECOVER - 0.08, T_LIFT_RECOVER))
             r_air_euler = [10.0, -8.0, 0.0]
@@ -489,8 +501,14 @@ def center_track(body_nodes):
         else:
             p_R = [root_t[0] - 1.8 * s, 1.45, root_t[2] - 0.9 * s]
 
-        solve_leg_ik(joints, "R", f, local(p_R), r_pole, foot_frame_root=kit.IDENTITY,
+        solve_leg_ik(joints, "R", f, local(p_R), r_pole, foot_frame_root=foot_frame,
                      air_foot_euler=r_air_euler, air_weight=r_air)
+
+    for f in range(k(T_LIFT_BACK), k(T_LIFT_FOLLOW) + 1):
+        tip = kit.world_point(joints, ["leg3R", "leg2R", "leg1R", "waist", "root"], f, toe)
+        gap = math.dist(tip, ball_path(f / KF)) - 2.0
+        if gap < -0.01 or (f == k(T_LIFT_KICK) and gap > 0.01):
+            raise ValueError(f"Lift contact error for body {body_type} on frame {f}: gap {gap:.3f}")
 
     for f in range(FRAMES):
         t = f / KF
@@ -726,8 +744,8 @@ def flank_track(body_nodes, mirrored):
     return [joints[n["name"]] for n in body_nodes]
 
 
-def player_nsbca(body_nodes):
-    t0 = center_track(body_nodes)
+def player_nsbca(body_nodes, body_type):
+    t0 = center_track(body_nodes, body_type)
     t1 = flank_track(body_nodes, False)
     t2 = flank_track(body_nodes, True)
     return author.build_nsbca("pcm", 3 * FRAMES,
@@ -744,14 +762,15 @@ def camera_at(cut_nn, t):
 
     if cut_nn == "00":
         j = kit.shake(t * KF, T_LIFT_KICK * KF, 1.5, decay=2.6, length=8)
-        eye = [lerp(-34.0, -30.0, smooth(u)) + j[0], lerp(7.5, 12.2, smooth(u)) + j[1], lerp(14.0, 18.0, smooth(u)) + j[2]]
-        look = [lerp(0.2, -0.5, smooth(u)), lerp(7.5, 16.5, ease_out(u, 1.4)), lerp(-0.5, 2.2, smooth(u))]
+        eye = [lerp(-44.0, -37.0, smooth(u)) + j[0], lerp(7.5, 12.2, smooth(u)) + j[1], lerp(14.0, 18.0, smooth(u)) + j[2]]
+        tilt = smooth(span(t, T_LIFT_BACK, c_end))
+        look = [lerp(0.2, -0.5, smooth(u)), lerp(8.6, 17.5, tilt), lerp(-2.7, 2.2, tilt)]
         return eye, look
 
     if cut_nn == "01":
         reveal = ease_out(u, 2.2)
-        eye = [lerp(-12, 7, u), lerp(9, 4, u), lerp(48, 91, reveal)]
-        look = [0, lerp(11, 17, reveal), -4]
+        eye = [lerp(-12, 7, u), lerp(9, 4, u), lerp(64, 91, reveal)]
+        look = [0, lerp(13, 21, reveal) - 4 * smooth(span(t, T_BALL_APEX, c_end)), -4]
         return eye, look
 
     if cut_nn in ("02", "03"):
@@ -926,18 +945,43 @@ def loft_glow(t):
     return (0.38 + 0.62 * wide) * (1 - smooth(span(t, T_SWING, T_STRIKE)))
 
 
+def lift_effect(eyes, sparks):
+    sweep = Part("sweep", "royal_sweep", square(), 14)
+    eddy = Part("eddy", "royal_sweep", square(), 24)
+    for f in range(k(T_LIFT_KICK) + 1, k(T_BALL_APEX) + 1):
+        t = f / KF
+        eye, ball = eyes[f], ball_path(t)
+        right, up, _ = camera_frame(eye, ball)
+        phase = span(t, T_LIFT_KICK, T_BALL_APEX)
+        bloom = ease_out(phase / 0.24)
+        fade = 1 - smooth(span(phase, 0.65, 1.0))
+        size = (12 + 9 * loft_glow(t)) * bloom
+        turn = 230 * ease_out(phase, 2) + 180 * phase
+        sweep.billboard(f, ball, eye, size, 29 * fade, turn)
+        eddy.billboard(f, ball, eye, size * (0.66 + 0.48 * phase), 23 * fade, 174 + turn * 0.78)
+
+        for i, spark in enumerate(sparks):
+            age = span(phase, 0.055 * i, 0.48 + 0.085 * i)
+            if 0 < age < 1:
+                angle = i * 2.4 + age * 1.7
+                radius = (5 + i) * ease_out(age, 2)
+                drift = add3(kit.scale3(right, radius * math.cos(angle)),
+                             kit.scale3(up, radius * math.sin(angle) - 8 * age))
+                spark.billboard(f, add3(ball, drift), eye, 6 - 3 * age, 29 * math.sin(math.pi * age), 90 * age)
+    return [sweep, eddy]
+
+
 def strike_effect(eyes):
     core = Part("core", "royal_glow", square(1.0, GOLD_TINT), 10)
     rays_a = Part("rays_a", "royal_rays", square(1.0, GOLD_TINT), 11)
     rays_b = Part("rays_b", "royal_rays", square(1.0, WHITE_GOLD), 12)
     flash = Part("flash", "royal_glow", square(1.0, WHITE_GOLD), 13)
     ring_spec = [
-        (T_LIFT_KICK, 22, 0.26),
         (T_STRIKE, 58, 0.28),
         (T_STRIKE + 0.26, 48, 0.24),
         (T_RELEASE, 88, 0.32),
     ]
-    rings = [Part(f"ring{i}", "royal_ring", square(1.0, WHITE_GOLD), 14 + i) for i in range(len(ring_spec))]
+    rings = [Part(f"ring{i}", "royal_ring", square(1.0, WHITE_GOLD), 14 + i) for i in range(1, len(ring_spec) + 1)]
     sparks = [Part(f"spark{i}", "royal_spark", square(1.0, WHITE_GOLD if i % 2 == 0 else GOLD_TINT), 18 + i % 2) for i in range(6)]
     dusts = [Part(f"dust{i}", "royal_dust", square(), 20 + i % 2) for i in range(7)]
     motes = [Part(f"mote{i}", "royal_spark", square(1.0, WHITE_GOLD), 22 + i % 2) for i in range(6)]
@@ -955,8 +999,9 @@ def strike_effect(eyes):
             size = (8.0 + 5.5 * sky + 8.5 * surge + 14.0 * burst) * imbue
             core.billboard(f, b, eye, size, (25 + 4 * max(sky, surge, burst)) * imbue * fade)
             ray_sz = (12.5 + 12.0 * sky + 16.0 * surge + 26.0 * burst) * imbue
-            rays_a.billboard(f, b, eye, ray_sz, (24 + 5 * max(sky, surge, burst)) * imbue * fade, 76 * (t - T_LIFT_KICK))
-            rays_b.billboard(f, b, eye, ray_sz * 0.74, (22 + 6 * max(sky, surge, burst)) * imbue * fade, 28 - 115 * (t - T_LIFT_KICK))
+            radiance = imbue * fade * lerp(0.23, 1.0, smooth(span(t, T_BALL_APEX - 0.24, T_BALL_APEX)))
+            rays_a.billboard(f, b, eye, ray_sz, (24 + 5 * max(sky, surge, burst)) * radiance, 76 * (t - T_LIFT_KICK))
+            rays_b.billboard(f, b, eye, ray_sz * 0.74, (22 + 6 * max(sky, surge, burst)) * radiance, 28 - 115 * (t - T_LIFT_KICK))
 
         f_pop = max(pulse(t, T_STRIKE + 0.02, 0.02, 0.07), pulse(t, T_RELEASE + 0.02, 0.02, 0.08))
         if f_pop > 0.02:
@@ -965,13 +1010,9 @@ def strike_effect(eyes):
         for part, (start, reach, length) in zip(rings, ring_spec):
             if start <= t <= start + length:
                 u = span(t, start, start + length)
-                if start == T_LIFT_KICK:
-                    part.show(f, add3(b, [0.0, 0.4, 0.8]), author.euler([72, 0, 0]),
-                              [lerp(4.0, reach, ease_out(u, 2.0))] * 2 + [1.0], 29 * (1.0 - u) ** 1.15)
-                else:
-                    pos = add3(b, [0.0, 0.0, 3.6])
-                    part.show(f, pos, kit.aim(travel(t)),
-                              [lerp(6.0, reach, ease_out(u, 2.0))] * 2 + [1.0], 29 * (1.0 - u) ** 1.1)
+                pos = add3(b, [0.0, 0.0, 3.6])
+                part.show(f, pos, kit.aim(travel(t)),
+                          [lerp(6.0, reach, ease_out(u, 2.0))] * 2 + [1.0], 29 * (1.0 - u) ** 1.1)
 
         dust_spots = [
             (T_LIFT_PLANT, 3.4, -1.9),
@@ -991,8 +1032,7 @@ def strike_effect(eyes):
 
         right, up, _ = camera_frame(eye, b)
         for i, part in enumerate(sparks):
-            for start, origin, reach_s in ((T_LIFT_KICK, ball_path(T_LIFT_KICK), 16.0),
-                                           (T_STRIKE, ball_path(T_STRIKE), 34.0),
+            for start, origin, reach_s in ((T_STRIKE, ball_path(T_STRIKE), 34.0),
                                            (T_RELEASE, ball_path(T_RELEASE), 44.0)):
                 if start <= t <= start + 0.30:
                     u = span(t, start, start + 0.30)
@@ -1011,7 +1051,8 @@ def strike_effect(eyes):
                 twinkle = 0.75 + 0.25 * math.sin(t * 46 + i)
                 part.billboard(f, add3(b, off), eye, (2.0 + 2.4 * (1.0 - age)) * twinkle, 29 * math.sin(math.pi * age), 260 * t)
 
-    return [core, rays_a, rays_b, flash] + rings + sparks + dusts + motes
+    swirls = lift_effect(eyes, sparks)
+    return [core, rays_a, rays_b, flash] + swirls + rings + sparks + dusts + motes
 
 
 def crest_frame(t):
@@ -1309,7 +1350,7 @@ def build_motion_pacs():
     for body_type in range(3):
         nodes = kit.node_list(f"model/char/pbb/pbb00{body_type:02}00.nsbmd")
         pcm_dir = DATA / "model" / "char" / "pcm" / f"pcm{ACT * 100 + body_type:08d}.pac"
-        kit.write_pac(pcm_dir, [("00.bin", b""), ("01.ctb", player_clips()), ("02.nsbca", player_nsbca(nodes)),
+        kit.write_pac(pcm_dir, [("00.bin", b""), ("01.ctb", player_clips()), ("02.nsbca", player_nsbca(nodes, body_type)),
                                 ("03.bin", b""), ("04.bin", b""), ("05.bin", b"")])
         entries.append({"code": ACT * 100 + body_type, "file": pcm_dir.name})
     kit.add_pack_entries(DATA / "model" / "char" / "pcm" / "pack.json", entries)

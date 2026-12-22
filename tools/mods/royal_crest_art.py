@@ -92,6 +92,37 @@ def ring(u, v):
     return clamp01(0.32 + 0.68 * outer + 0.22 * inner), alpha
 
 
+def gilded_sweep(u, v):
+    radius = math.hypot(u, v)
+    angle = (math.atan2(v, u) + 2.35) % math.tau
+    t = angle / math.tau
+    arc = 0.37 + 0.42 * t + 0.042 * math.sin(3 * angle) + 0.018 * math.sin(6 * angle)
+    offset = radius - arc
+    taper = math.sin(math.pi * t) ** 0.75
+    width = (0.094 + 0.035 * math.sin(angle * 2 - 0.8)) * taper
+    grain = math.sin(offset * 132 + angle * 2) + 0.5 * math.sin(offset * 237 - angle * 4)
+    stroke = clamp01((width - abs(offset)) * 22 + 0.49 * grain)
+    highlight = clamp01(1 - abs(offset - 0.032) * 26) * taper
+    wash = clamp01(1 - abs(offset) / 0.32) ** 2 * taper
+    alpha = (0.88 * stroke + 0.46 * wash) * clamp01(taper * 4)
+    heat = 0.18 + 0.36 * stroke + 0.50 * highlight + 0.11 * grain
+
+    # Stray bristles and gold leaf break up the edge of the wash.
+    for start, end, distance in ((0.03, 0.54, 0.16), (0.27, 0.91, -0.15), (0.60, 0.96, 0.098)):
+        if start < t < end:
+            w = math.sin(math.pi * (t - start) / (end - start))
+            line = abs(offset - distance * w ** 0.45)
+            glint = clamp01(1 - line / (0.033 * w)) * (0.86 + 0.14 * grain)
+            if glint > alpha:
+                alpha, heat = glint, 0.94
+    for x, y, size in ((0.57, -0.34, 0.044), (0.72, -0.12, 0.027), (0.69, -0.23, 0.018),
+                       (0.26, 0.81, 0.036), (-0.17, 0.78, 0.024), (-0.79, 0.37, 0.043),
+                       (-0.83, 0.26, 0.018), (-0.59, -0.64, 0.033), (-0.44, -0.71, 0.019)):
+        if math.hypot(u - x, v - y) < size:
+            return 0.96, 1.0
+    return clamp01(heat), clamp01(alpha)
+
+
 def spark(u, v):
     ax, ay = abs(u), abs(v)
     h_arm = clamp01(1.0 - ay / (0.14 * (1.0 - 0.76 * ax) + 0.016)) * clamp01(1.0 - ax) ** 1.05
@@ -321,6 +352,7 @@ TEXTURES = {
     "royal_glow": ((32, 32), glow, GOLD, 2),
     "royal_rays": ((64, 64), rays, GOLD, 2),
     "royal_ring": ((64, 64), ring, GOLD, 2),
+    "royal_sweep": ((64, 64), gilded_sweep, GOLD, 3),
     "royal_spark": ((16, 16), spark, GOLD, 3),
     "royal_dust": ((32, 32), dust, EARTH, 2),
     "royal_shield": ((64, 64), royal_shield, GOLD, 4),
