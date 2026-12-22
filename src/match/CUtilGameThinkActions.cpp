@@ -136,9 +136,9 @@ void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
 void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiPK8FieldPosS4_i(void);
 void _ZN9CUtilGame19applyShootCurveSpinEP9BallStatel(void);
 void _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim(void);
-void _ZN9CUtilGame19getTeamOffsideLineYEilii(void);
+void _ZN9CUtilGame19getTeamOffsideLineYEilih(void);
 void _ZN9CUtilGame19getUnitHomePositionEP4UnitP8FieldPosi(void);
-void _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii(void);
+void _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih(void);
 void _ZN9CUtilGame19hasElementAdvantageEii(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
@@ -2556,7 +2556,7 @@ extern "C" asm void _ZN9CUtilGame24evalUnitDribbleDirectionEP4UnitP8FieldPos(voi
     mov r1, r4
     mov r2, r6
     mov r3, r6
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r10, r0
     ldr r1, [r4, #0x84]
     ldr r2, [r8, #0x84]
@@ -3690,7 +3690,7 @@ extern "C" asm void _ZN9CUtilGame22thinkActionPassOrShootEP4Unit(void)
     str r6, [sp, #0x18]
     mov r3, r6
     str r6, [sp]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r8, r0
     mov r0, r4
     bl _ZN4Unit10getTeamIdxEv
@@ -4022,7 +4022,7 @@ extern "C" asm void _ZN9CUtilGame21thinkActionChaseLooseEP4Unit(void)
     mov r2, r7
     mov r3, r7
     str r7, [sp]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r9, r0
     mov r0, r4
     ldr r11, =0x0005000F
@@ -4346,7 +4346,7 @@ extern "C" asm void _ZN9CUtilGame21thinkActionSupportRunEP4Unit(void)
     mov r2, r4
     mov r3, r4
     str r4, [sp]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r6, r0
     mov r0, r7
     ldr r11, =0x0005000F
@@ -4619,7 +4619,7 @@ extern "C" asm void _ZN9CUtilGame21thinkActionMarkTargetEP4Unit(void)
     mov r2, r7
     mov r3, r7
     str r7, [sp]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r9, r0
     mov r0, r4
     bl _Z16IsUnitBallHolderP4Unit
@@ -4928,7 +4928,7 @@ extern "C" asm void _ZN9CUtilGame22thinkActionPressHolderEP4Unit(void)
     mov r2, r7
     mov r3, r7
     str r7, [sp]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r9, r0
     mov r0, r4
     bl _Z16IsUnitBallHolderP4Unit
@@ -5241,7 +5241,7 @@ extern "C" asm void _ZN9CUtilGame21thinkActionCoverSpaceEP4Unit(void)
     mov r2, r7
     mov r3, r7
     str r7, [sp]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r9, r0
     mov r0, r4
     bl _Z16IsUnitBallHolderP4Unit
@@ -5404,7 +5404,7 @@ L__ZN9CUtilGame21thinkActionCoverSpaceEP4Unit__02154B8C:
     mov r2, r7
     mov r3, r7
     str r7, [sp]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     ldr r1, [sp, #0x1c]
     mov r2, r0
     cmp r1, #0x40000
@@ -5557,7 +5557,7 @@ extern "C" asm void _ZN9CUtilGame22thinkActionHoldLinePosEP4Unit(void)
     mov r2, r5
     mov r3, r5
     str r5, [sp]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r7, r0
     mov r0, r9
     bl _Z16IsUnitBallHolderP4Unit
@@ -8809,7 +8809,7 @@ extern "C" asm void _ZN9CUtilGame24thinkActionFormationMoveEP4Unit(void)
     sub r2, r4, #0xc000
     mov r3, #1
     str r4, [sp]
-    bl _ZN9CUtilGame19getTeamOffsideLineYEilii
+    bl _ZN9CUtilGame19getTeamOffsideLineYEilih
     str r0, [sp, #0x18]
 L__ZN9CUtilGame24thinkActionFormationMoveEP4Unit__02157CAC:
     mov r0, r10

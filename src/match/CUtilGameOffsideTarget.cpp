@@ -17,7 +17,7 @@ void _ZN9CUtilGame16getGoalNetDepthYEil(void);
 void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
 void _ZN9CUtilGame18getTeamOnPitchSideEi(void);
 void _ZN9CUtilGame18isSetPieceBallZoneEi(void);
-void _ZN9CUtilGame19getTeamOffsideLineYEilii(void);
+void _ZN9CUtilGame19getTeamOffsideLineYEilih(void);
 void _ZN9CUtilGame20isPassCandidateValidEP4UnitS1_P8FieldPosmPi(void);
 void _ZN9CUtilGame22canPassLineReachTargetEP4Unitlllm(void);
 void _ZN9CUtilGame20calcDistBetweenUnitsEP4UnitS1_(void);
@@ -56,7 +56,7 @@ void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN9CUtilGame18isAwayClearAllowedEv(void);
 void _ZN9CUtilGame18isPosInPenaltyAreaEiP8FieldPos(void);
 void _ZN9CUtilGame19evalPassTargetScoreEP4UnitmS1_P8FieldPosll(void);
-void _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii(void);
+void _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih(void);
 void _ZN9CUtilGame19hasAnyUsableCommandEP4UnitS1_ii(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
@@ -315,13 +315,13 @@ fx32 CUtilGame::getTeamOffsideLineYCached(int sideIdx, fx32 offset, BOOL forceRe
 }
 
 #ifdef NONMATCHING
-fx32 CUtilGame::getTeamOffsideLineY(int sideIdx, fx32 offset, BOOL recalc, BOOL includeBall)
+fx32 CUtilGame::getTeamOffsideLineY(int sideIdx, fx32 offset, BOOL recalc, u8 ignoreSetPieceExemption)
 {
     int teamIdx = getTeamOnPitchSide(sideIdx);
     if (!recalc && this->cachedOffsideLineY[sideIdx] != (fx32)0x80000000) {
         return this->cachedOffsideLineY[sideIdx] + getSignedForwardOffset(sideIdx, offset);
     }
-    if ((u8)includeBall == 0 && isSetPieceBallZone(getBallZoneIdx())) {
+    if (!ignoreSetPieceExemption && isSetPieceBallZone(getBallZoneIdx())) {
         this->cachedOffsideLineY[sideIdx] = getGoalNetDepthY(sideIdx, 0);
         return this->cachedOffsideLineY[sideIdx] + getSignedForwardOffset(sideIdx, offset);
     }
@@ -371,7 +371,7 @@ fx32 CUtilGame::getTeamOffsideLineY(int sideIdx, fx32 offset, BOOL recalc, BOOL 
     return this->cachedOffsideLineY[sideIdx] + getSignedForwardOffset(sideIdx, offset);
 }
 #else
-asm fx32 CUtilGame::getTeamOffsideLineY(int sideIdx, fx32 offset, BOOL recalc, BOOL includeBall)
+asm fx32 CUtilGame::getTeamOffsideLineY(int sideIdx, fx32 offset, BOOL recalc, u8 ignoreSetPieceExemption)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
     mov r4, r3
@@ -510,32 +510,10 @@ gtol_L15:
 }
 #endif
 
-#ifdef NONMATCHING
-fx32 CUtilGame::getUnitOffsideLineY(Unit *unit, fx32 offset, BOOL recalc, BOOL includeBall)
+fx32 CUtilGame::getUnitOffsideLineY(Unit *unit, fx32 offset, BOOL recalc, u8 ignoreSetPieceExemption)
 {
-    return getTeamOffsideLineY(GetOpponentPitchSide(unit), -offset, recalc, (u8)includeBall);
+    return getTeamOffsideLineY(GetOpponentPitchSide(unit), -offset, recalc, ignoreSetPieceExemption);
 }
-#else
-asm fx32 CUtilGame::getUnitOffsideLineY(Unit *unit, fx32 offset, BOOL recalc, BOOL includeBall)
-{
-    stmfd sp!, {r3, r4, r5, r6, lr}
-    sub sp, sp, #4
-    mov r6, r0
-    mov r0, r1
-    mov r5, r2
-    mov r4, r3
-    bl _Z20GetOpponentPitchSideP4Unit
-    ldrb r12, [sp, #0x18]
-    mov r1, r0
-    mov r0, r6
-    mov r3, r4
-    rsb r2, r5, #0
-    str r12, [sp]
-    bl _ZN9CUtilGame19getTeamOffsideLineYEilii
-    add sp, sp, #4
-    ldmfd sp!, {r3, r4, r5, r6, pc}
-}
-#endif
 
 fx32 CUtilGame::getGoalNetDepthY(int sideIdx, fx32 offset)
 {
@@ -936,7 +914,7 @@ asm BOOL CUtilGame::findThroughPassTargetPos(Unit *unit, FieldPos *outPos, u32 f
     mov r7, r0
     str r4, [sp]
     str r5, [sp, #0x60]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     ldr r2, [r6, #0x84]
     str r0, [sp, #0x24]
     ldr r1, [r2]

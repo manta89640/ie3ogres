@@ -60,7 +60,7 @@ void _fflt(void);
 void _fadd(void);
 void _fsub(void);
 void _ffix(void);
-void _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii(void);
+void _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih(void);
 void _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl(void);
 }
 #endif
@@ -1223,7 +1223,7 @@ L_3A9C:
     mov r0, r10
     mov r1, r4
     mov r3, #1
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r5, r0
     mov r0, r10
     mov r1, r4

@@ -208,7 +208,7 @@
 .public _ZN9CUtilGame18triggerShootBattleEP4UnitS1_
 .public _ZN9CUtilGame26getTeamFormationPowerBonusEi
 .public _ZN9CUtilGame23findNearestUnitMatchingEllmiiii
-.public _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+.public _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
 .public _Z20GetOpponentPitchSideP4Unit
 .public _ZN9CUtilGame19isTeamKeeperEnabledEi
 .public _ZN9CUtilGame22isUnitEligibleForClearEP4Unit

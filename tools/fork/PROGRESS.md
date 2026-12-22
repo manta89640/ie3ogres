@@ -177,3 +177,4 @@
 | 2026-12-22 | CSubMenuScreenWazaBinder.cpp | Matched unpackFiles by separating the fallback screen templates from the archive entry array in .rodata. | decompile CSubMenuScreenWazaBinder.cpp |
 | 2026-12-22 | CUtilGameBallArc.cpp | Matched the action ID bitmask with a disjunction and the field position interpolation with two coordinate locals. The angle offsets still differ in register allocation. Verified 3/3 checksums. | decompile CUtilGameBallArc.cpp |
 | 2026-12-22 | CSubPlayScreenWc.cpp | Matched all five remaining functions. Moved the archive table and aligned names to C++, cached canvas readiness and separated the screen base from the frame index. | decompile CSubPlayScreenWc.cpp |
+| 2026-12-22 | CUtilGameOffsideTarget.cpp | Matched getUnitOffsideLineY. Both offside functions read a byte flag that bypasses the set piece exemption. | decompile CUtilGameOffsideTarget.cpp |

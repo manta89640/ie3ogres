@@ -221,7 +221,7 @@
 .public DC_FlushRange
 .public _ZN9CUtilGame21isZoneThrowInOrCornerEi
 .public _ZN9CUtilGame26clampPosOutsidePenaltyAreaEiP18SUnitFieldPresenceP8FieldPos
-.public _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+.public _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
 .public _ZN9CUtilGame16isPosAheadOfUnitEP4Unitl
 .public _ZN9CUtilGame22isPenaltyShootoutPhaseEv
 .public _ZN9CUtilGame17updatePkTurnStateEv
@@ -245,7 +245,7 @@
 .public _ZN9CUtilGame22invalidateOffsideLinesEv
 .public _ZN9CUtilGame27refreshTeamFormationMetricsEv
 .public gFormationSlots
-.public _ZN9CUtilGame19getTeamOffsideLineYEilii
+.public _ZN9CUtilGame19getTeamOffsideLineYEilih
 .public _ZN4Unit14isFieldFlag400Ev
 .public _ZN9CUtilGame19calcApproxCoordDistEllll
 .public _Z19IsTeamCpuControlledi

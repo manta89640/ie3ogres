@@ -3330,7 +3330,7 @@ _ZN9CUtilGame20isPassCandidateValidEP4UnitS1_P8FieldPosmPi: ; 0x01FFB43C
 	mov r10, r0
 	str r4, [sp]
 	ldr r6, [sp, #0x28]
-	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+	bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
 	ldrsh r2, [r9, #0x94]
 	ldrsh r1, [r8, #0x94]
 	mov r5, r0

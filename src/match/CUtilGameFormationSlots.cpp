@@ -20,7 +20,7 @@ void _Z14GetUserTeamIdxv(void);
 void _ZN9CUtilGame22isValidSetPieceUnitPosEP4UnitlliPlS2_(void);
 void _Z23GetOpponentTeamIdxByIdxi(void);
 void _ZN9CUtilGame16getTeamPitchSideEi(void);
-void _ZN9CUtilGame19getTeamOffsideLineYEilii(void);
+void _ZN9CUtilGame19getTeamOffsideLineYEilih(void);
 void _ZN9CUtilGame20getPossessionTeamIdxEv(void);
 void _ZN9CUtilGame21isZoneThrowInOrCornerEi(void);
 void _ZN9CUtilGame24isZoneFreeKickOrGoalKickEi(void);
@@ -474,7 +474,7 @@ asm void CUtilGame::adjustTeamSetPiecePositions(int zoneIdx, int teamIdx)
     mov r0, r7
     sub r2, r4, #0x5000
     str r3, [sp, #0x10]
-    bl _ZN9CUtilGame19getTeamOffsideLineYEilii
+    bl _ZN9CUtilGame19getTeamOffsideLineYEilih
     mov r5, r0
     mov r0, r7
     bl _ZN9CUtilGame20getPossessionTeamIdxEv

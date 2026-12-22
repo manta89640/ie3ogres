@@ -763,7 +763,7 @@ public:
     fx32 getSignedForwardOffset(int sideIdx, fx32 offset);
     Unit *findNearestUnitMatching(fx32 x, fx32 y, u32 filterFlags, int skipUnitIdx, int teamIdx, int arg6, int arg7);
     BOOL clampPosOutsidePenaltyArea(int sideIdx, SUnitFieldPresence *fp, FieldPos *outPos);
-    fx32 getUnitOffsideLineY(Unit *unit, fx32 offset, BOOL recalc, BOOL includeBall);
+    fx32 getUnitOffsideLineY(Unit *unit, fx32 offset, BOOL recalc, u8 ignoreSetPieceExemption);
     void resetPassTargetState(void);
     void resetMatchActionTimer(void);
     void resetSetPieceTimerState(void);
@@ -790,7 +790,7 @@ public:
     void adjustTeamSetPiecePositions(int zoneIdx, int teamIdx);
     BOOL resolveAllUnitOverlaps(int zoneIdx);
     void invalidateOffsideLines(void);
-    fx32 getTeamOffsideLineY(int sideIdx, fx32 offset, BOOL recalc, BOOL includeBall);
+    fx32 getTeamOffsideLineY(int sideIdx, fx32 offset, BOOL recalc, u8 ignoreSetPieceExemption);
     void refreshTeamFormationMetrics(void);
     fx32 calcApproxCoordDist(fx32 x1, fx32 y1, fx32 x2, fx32 y2);
     void syncKickoffTargetPositions(int zoneIdx);

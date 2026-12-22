@@ -216,9 +216,9 @@ void _ZN9CUtilGame18updateBallSpinRateEv(void);
 void _ZN9CUtilGame19calcApproxCoordDistEllll(void);
 void _ZN9CUtilGame19clearAllUnitTargetsEv(void);
 void _ZN9CUtilGame19findFreeTeammatePosEP4UnitP8FieldPosPim(void);
-void _ZN9CUtilGame19getTeamOffsideLineYEilii(void);
+void _ZN9CUtilGame19getTeamOffsideLineYEilih(void);
 void _ZN9CUtilGame19getUnitHomePositionEP4UnitP8FieldPosi(void);
-void _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii(void);
+void _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19isYCoordAheadOnSideElli(void);
@@ -2871,7 +2871,7 @@ L__ZN9CUtilGame25calcAttackFormationTargetEP4UnitP8FieldPosS2_Ph__0214B17C:
     mov r3, r11
     sub r2, r11, #0x20000
     str r11, [sp]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r5, r0
     mov r0, r10
     bl _ZN9CUtilGame15isTacticsActiveEv
@@ -4782,7 +4782,7 @@ L__ZN9CUtilGame21calcActionDestinationEP4UnitPK16SThinkActionDataP8FieldPos__021
     str r3, [r6, #4]
     mov r3, r2
     str r2, [sp]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     b L__ZN9CUtilGame21calcActionDestinationEP4UnitPK16SThinkActionDataP8FieldPos__0214D050
 L__ZN9CUtilGame21calcActionDestinationEP4UnitPK16SThinkActionDataP8FieldPos__0214CD24:
     ldr r0, [r8, #0x88]
@@ -5019,7 +5019,7 @@ L__ZN9CUtilGame21calcActionDestinationEP4UnitPK16SThinkActionDataP8FieldPos__021
     mov r0, r9
     mov r2, #0xc000
     str r3, [sp]
-    bl _ZN9CUtilGame19getTeamOffsideLineYEilii
+    bl _ZN9CUtilGame19getTeamOffsideLineYEilih
     mov r4, r0
     mov r0, r8
     bl _Z16GetUnitPitchSideP4Unit
@@ -7827,7 +7827,7 @@ extern "C" asm void _ZN9CUtilGame25updateShootChainExecutionEv(void)
     strb r4, [r10, #0x346]
     sub r2, r4, #0x5000
     str r4, [sp]
-    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlii
+    bl _ZN9CUtilGame19getUnitOffsideLineYEP4Unitlih
     mov r6, r0
     mov r0, r10
     bl _ZN9CUtilGame19clearAllUnitTargetsEv
@@ -8262,7 +8262,7 @@ extern "C" asm void _ZN9CUtilGame22notifyTeamGoalConcededEP4Unit(void)
     sub r2, r7, #0xc000
     mov r3, #1
     str r7, [sp]
-    bl _ZN9CUtilGame19getTeamOffsideLineYEilii
+    bl _ZN9CUtilGame19getTeamOffsideLineYEilih
     mov r6, r0
     cmp r9, #0
     ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
