@@ -62,9 +62,6 @@ function 1, 4097 {
             op_3048 "01_cm" &
             play_se 2, 5 &
         }
-        at_frame 4 {
-            move_sprite 0, 128, 162, 16 &
-        }
         at_frame 23 {
             play_se 2, 5 &
         }
@@ -96,6 +93,7 @@ function 1, 4097 {
             play_effect_clip 2, "03_ef", 2 &
             set_effect_pos 3, 0.0, -400.0, 0.0 &
             op_3048 "03_cm" &
+            move_sprite 0, 128, 162, 20 &
             play_se 2, 5 &
         }
     }

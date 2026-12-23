@@ -18,6 +18,30 @@ def test_command():
     assert move.Store().load(move.ACT)["text"] == move.script()
 
 
+def test_nameplates():
+    def check(pattern, ink, pieces):
+        def read(command):
+            return move.kit.read_png(move.DATA/pattern.format(command))
+
+        width, height, rows, palette = read(move.SLOT)
+        stock_width, stock_height, _, stock_palette = read(147)
+        assert (width, height, palette) == (stock_width, stock_height, stock_palette)
+        expected = {}
+        for command, left, right, start in pieces:
+            glyph = move.kit.cut_glyph(move.DATA/pattern.format(command), ink, left, right)
+            expected.update({(start+x, y): value for (x, y), value in glyph.items()})
+        assert expected == {(x, y): v for y, row in enumerate(rows) for x, v in enumerate(row) if v in ink}
+        return rows
+
+    banners = move.DATA/"pic3d/script/mbv_c"
+    assert (banners/f"mbv_c{move.SLOT}.json").read_bytes() == (banners/"mbv_c147.json").read_bytes()
+    check("pic3d/script/mbv_c/mbv_c{}.png", move.kit.BANNER_INK,
+          [(266, 11, 25, 10), (147, 52, 72, 27), (140, 32, 49, 50), (378, 111, 152, 70)])
+    menu = check("pic2d/cmd/mbd_c/mbd_c{:08d}.png", move.kit.PLATE_INK,
+                 [(231, 19, 26, 9), (147, 32, 43, 18), (140, 18, 26, 30), (378, 55, 73, 39)])
+    assert all(menu[y][x] in move.kit.PLATE_INK for x in (26, 28) for y in (2, 3, 4))
+
+
 def test_clips():
     def check(path, suffix, active):
         records = ctb.to_json(ctb.parse(api.read(path)))["records"][1:-1]
@@ -102,8 +126,9 @@ def test_phrases():
 
 if __name__ == "__main__":
     test_command()
+    test_nameplates()
     test_clips()
     test_original_motion()
     test_contact()
     test_phrases()
-    print("Resonance command, eight clip tables, three player rigs and four phrases passed")
+    print("Resonance command, both nameplates, eight clip tables, three player rigs and four phrases passed")

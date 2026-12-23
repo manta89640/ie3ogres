@@ -1,6 +1,7 @@
 """レゾナンス. Pass the HOME – Resonance intro as an optional audio file to recut the four phrases."""
 
 from array import array
+import json
 from math import cos, pi, sin
 import struct
 import subprocess
@@ -283,14 +284,37 @@ def lettering():
     plates = DATA/"pic2d/cmd/mbd_c"
     banner = banners/f"mbv_c{SLOT}.png"
     plate = plates/f"mbd_c{SLOT:08d}.png"
-    parts = [(231, (28, 43), (19, 26)), (147, (50, 73), (31, 42)), (140, (31, 50), (18, 27)),
-             (147, (94, 115), (51, 61)), (147, (30, 50), (20, 31))]
-    letters = [kit.cut_glyph(banners/f"mbv_c{i}.png", kit.BANNER_INK, *x) for i, x, _ in parts]
-    menu = [kit.cut_glyph(plates/f"mbd_c{i:08d}.png", kit.PLATE_INK, *y) for i, _, y in parts]
-    kit.banner_png(banner, banners/"mbv_c189.png", letters, [3]*4)
-    banner.with_suffix(".json").write_bytes((banners/"mbv_c189.json").read_bytes())
-    kit.add_pack_entries(banners/"pack.json", [{"name": f"mbv_c{SLOT}.pac_", "file": banner.name}])
-    kit.plate_png(plate, plates/"mbd_c00000189.png", menu, [2]*4)
+    def compose(out, source, ink, pieces, start, gaps):
+        width, height, _, palette = kit.read_png(source(147))
+        pixels = [0]*(width*height)
+        for (command, left, right), gap in zip(pieces, gaps, strict=True):
+            path = source(command)
+            _, _, rows, _ = kit.read_png(path)
+            glyph = kit.cut_glyph(path, ink, left, right)
+            # Preserve the stock edge pixels without importing neighbouring letters.
+            for x, y in glyph:
+                for dx, dy in kit.SQUARE5:
+                    index = (y+dy)*width + start+x+dx
+                    if not pixels[index] and rows[y+dy][left+x+dx]:
+                        pixels[index] = kit.BANNER_OUTLINE if out == banner else kit.PLATE_OUTLINE
+            for (x, y), value in glyph.items():
+                if out == plate:
+                    for dx, dy in ((1, 0), (0, 1), (1, 1)):
+                        if rows[y+dy][left+x+dx] == kit.PLATE_SHADOW:
+                            pixels[(y+dy)*width+start+x+dx] = kit.PLATE_SHADOW
+                pixels[y*width+start+x] = value
+            start += max(x for x, y in glyph)+1+gap
+        kit.write_png(out, width, height, pixels, palette)
+
+    # レ, ゾ, ナ and the intact ンス ending from フレイムダンス.
+    compose(banner, lambda i: banners/f"mbv_c{i}.png", kit.BANNER_INK,
+            [(266, 11, 25), (147, 52, 72), (140, 32, 49), (378, 111, 152)], 10, [3, 3, 3, 0])
+    banner.with_suffix(".json").write_bytes((banners/"mbv_c147.json").read_bytes())
+    manifest = banners/"pack.json"
+    if not any(e["file"] == banner.name for e in json.loads(manifest.read_text())["entries"]):
+        kit.add_pack_entries(manifest, [{"name": f"mbv_c{SLOT}.pac_", "file": banner.name}])
+    compose(plate, lambda i: plates/f"mbd_c{i:08d}.png", kit.PLATE_INK,
+            [(231, 19, 26), (147, 32, 43), (140, 18, 26), (378, 55, 73)], 9, [2, 1, 1, 0])
     path = plates/"meson.build"
     text = path.read_text()
     if plate.name not in text:
@@ -352,7 +376,7 @@ def script():
     add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 360, 162", "show_sprite 0, 1",
         "op_3087 0, 50, 0", "op_3078 L1", "op_3079", "nameplate_create 0, L1, L4", "nameplate_show 1",
         "setup_end &", 'set &L3, sub(op_4005("07_cm"), 8)', "fade_in 1 &")
-    events = {36: ["move_sprite 0, 128, 162, 16 &"], HIT: ["op_3077 3 &"],
+    events = {LISTEN: ["move_sprite 0, 128, 162, 20 &"], HIT: ["op_3077 3 &"],
               EXIT: ["set_player_pos L1, 0, 0.0, -400.0, 0.0 &"], CHASE: ["move_sprite 0, -104, 162, 16 &"]}
     cues = [(f, name) for f, name, _ in PHRASES]
     names = [name for _, name in cues] + [s[0] for s in IMPACTS]
