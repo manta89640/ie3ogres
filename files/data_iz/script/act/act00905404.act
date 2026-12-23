@@ -1,8 +1,8 @@
 function 1, 4097 {
     set &L1, 3802
     set &L5, 487
-    set &L2, 3948
-    set &L3, 485
+    set &L2, 460
+    set &L3, 3948
     fade_out 1
     op_304a 109780
     op_3047
