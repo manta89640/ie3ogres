@@ -10,8 +10,11 @@ from great_valley import FORMATION, TEAM, WEAR, UNITS, MANUALS, ROSTER_SLOTS, Ga
 from actscript import ssd, text
 
 EVENTS = {6:32022000, 7:32031200, 9:32041600, 10:32052400, 11:32061700, 12:32061800, 15:32100800}
-PARTICIPANTS = {6:(2404,3001), 7:(3001,10), 9:(2338,2,3005,3002,3001,1,3,3006,10),
+PARTICIPANTS = {6:(2404,3001), 7:(3001,10), 9:(2338,2,3005,3002,3001,1,3,3006,10,30),
                 10:(1,30,3005), 11:(30,), 12:(2381,10,3004,3001), 15:(1,)}
+# The two selection teams share match script 3. The final uses the keeper and a forward.
+FIELD_ROLES = {3: {1:1, 3002:3, 2338:10, 2381:1, 3005:8, 30:9, 10:11}, 17: {1:1, 10:11}}
+SKIPPABLE_MOVIES = {7:(23,), 9:(26,27), 12:(40,)}
 TEAM_SELECTION = 32011000
 KINGDOM = 32091650
 SET_STARTING_FORMATION = 0x412E
@@ -81,6 +84,48 @@ def set_starting_lineup(tree):
     scene[start:end] = setup
 
 
+def use_field_players(tree, match):
+    roles = FIELD_ROLES[match]
+    player_ops = {0x3101, 0x310D, 0x310E, 0x400E, 0x405B, 0x4060, 0x40AD, 0x40E6, 0x40F7, 0x4103, 0x4104}
+
+    def substitute(node, locals_by_unit):
+        if 'block' in node:
+            for child in node['block']:
+                substitute(child, locals_by_unit)
+            return
+        for arg in node['args']:
+            if 'expr' in arg:
+                substitute(arg['expr'], locals_by_unit)
+        if node['op'] in player_ops:
+            index = 0
+        elif node['op'] == 0x7001 and node['args'][0] == {'ptr':'G22'}:
+            index = 1
+        else:
+            return
+        unit = node['args'][index].get('int')
+        if unit in roles:
+            local = locals_by_unit.setdefault(unit, f'L{len(locals_by_unit)}')
+            node['args'][index] = {'var':local}
+
+    for _, fn, b in functions(tree):
+        if not 0x1003 <= fn <= 0x10FF:
+            continue
+        locals_by_unit = {}
+        body = tree[b]
+        original = text.insts_from_tree([body])
+        substitute(body, locals_by_unit)
+        if not locals_by_unit:
+            continue
+        assert not any(t in (ssd.T_VAR, ssd.T_PTR) and v < len(locals_by_unit)
+                       for inst in original for t, v in inst.args)
+        setup = []
+        for unit, local in locals_by_unit.items():
+            setup.extend([call(0x7001, {'ptr':local}, unit),
+                          call(0x6008, expr(0x7004, expr(0x4041, unit), 1)),
+                          {'block':[call(0x7001, {'ptr':local}, expr(0x406A, 1, roles[unit]))]}])
+        body['block'][:0] = setup
+
+
 def gate_scenes(tree, match):
     participants = PARTICIPANTS[match]
     active = [expr(0x7003,expr(0x4041,unit),1) for unit in participants]
@@ -112,8 +157,7 @@ def add_rewards(tree, rewards):
         if fn==4115 and b==i+2 and expr(0x7003,{'var':'G9'},1) in tree[i+1]['args']:
             wins.append(tree[b]['block'])
     win, = wins
-    if win[:len(rewards)]!=rewards:
-        win[:0] = rewards
+    win[:0] = [reward for reward in rewards if reward not in win]
 
 
 def encode(tree):
@@ -130,7 +174,7 @@ def update_scripts(source):
         records = dict(story.read_archive(source/(name+'.pkb'),source/(name+'.pkh')))
         changed = 0
         for key,data in records.items():
-            if name=='mch' and key-34010000 not in PARTICIPANTS:
+            if name=='mch' and key-34010000 not in PARTICIPANTS and key-34010000 not in FIELD_ROLES:
                 continue
             if name=='eve' and not (key in rewards or key in (TEAM_SELECTION,32011800,32011850)
                     or '強制コマンド'.encode('cp932') in data or DEFAULT in data):
@@ -145,10 +189,13 @@ def update_scripts(source):
                 tree = text.tree_from_insts(ins)
                 assert text.insts_from_tree(tree)==ins
                 free_lineup(tree,key)
-                if name=='mch':
+                if name=='mch' and key-34010000 in FIELD_ROLES:
+                    use_field_players(tree, key-34010000)
+                elif name=='mch':
                     match = key-34010000
                     grants = [call(0x4059,i.args[0][1],i.args[1][1]) for i in ins if i.op==0x4059]
-                    rewards[EVENTS[match]]=grants
+                    movies = [call(0x40B8, movie) for movie in SKIPPABLE_MOVIES.get(match, ())]
+                    rewards[EVENTS[match]]=grants + movies
                     gate_scenes(tree,match)
                 elif key==TEAM_SELECTION:
                     set_starting_lineup(tree)
@@ -176,6 +223,8 @@ def game_data(rewards):
         if key==KINGDOM:
             continue
         for grant in grants:
+            if grant['op'] != 0x4059:
+                continue
             unit,cmd = [a['int'] for a in grant['args']]
             p = by_no[unit]
             if cmd not in [p[f'learn{i}Command'] for i in range(4)]:

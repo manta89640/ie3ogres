@@ -5,7 +5,7 @@ import zlib
 from great_valley import (DATA, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SPRITE_SET, STATS, TEAM, UNITS, WEAR,
                           GameData, ieutil, sprite_palette, table)
 from great_valley_story import (EVENTS, KINGDOM, PARTICIPANTS, TEAM_SELECTION, call, encode, expr, free_lineup,
-                                functions, set_starting_lineup, story, ssd, text)
+                                functions, set_starting_lineup, story, ssd, text, use_field_players)
 from great_v import DOT_PRISON, FORMATION, ITEM, NAME, RECORD, SLOT, formation_record
 from record_great_valley import jobs
 from test_save import stat_at
@@ -91,11 +91,42 @@ def check_formation():
     check_shape([(intro[i+1], intro[i+2] + (24 if i < 42 else 0)) for i in range(0, 77, 7)])
 
 
+def check_field_players(matches):
+    for match, roles in ((3, {1:1, 3002:3, 2338:10, 2381:1, 3005:8, 30:9, 10:11}), (17, {1:1, 10:11})):
+        data = matches[34010000 + match]
+        tree = text.tree_from_insts(ssd.parse(data, False))
+        seen = set()
+        for _, fn, b in functions(tree):
+            if not 0x1003 <= fn <= 0x10FF:
+                continue
+            body = tree[b]['block']
+            locals_by_unit = {}
+            for j in range(0, len(body), 3):
+                node = body[j]
+                if node.get('op') != 0x7001 or node['args'][0] != {'ptr':f'L{j//3}'}:
+                    break
+                local, unit = node['args'][0]['ptr'], node['args'][1]['int']
+                assert body[j+1] == call(0x6008, expr(0x7004, expr(0x4041, unit), 1))
+                assert body[j+2] == {'block':[call(0x7001, {'ptr':local}, expr(0x406A, 1, roles[unit]))]}
+                locals_by_unit[unit] = {'var':local}
+                seen.add(unit)
+            if match == 17 and fn == 0x1026:
+                forward = locals_by_unit[10]
+                assert call(0x310D, forward, 270, 2) in body
+                assert call(0x4060, forward) in body
+                assert call(0x7001, {'ptr':'G22'}, forward) in body
+                assert call(0x40B8, 54) in body
+        assert seen == roles.keys()
+        use_field_players(tree, match)
+        assert encode(tree) == data
+
+
 def check_scripts(players):
     def archive(name):
         return dict(story.read_archive(DATA/'script'/(name+'.pkb'), DATA/'script'/(name+'.pkh')))
 
     events, matches = archive('eve'), archive('mch')
+    check_field_players(matches)
     for scripts in (events, matches):
         assert not any('強制コマンド'.encode('cp932') in data for data in scripts.values())
     chapter = text.tree_from_insts(ssd.parse(events[story.CHAPTER_1], False))
@@ -128,6 +159,7 @@ def check_scripts(players):
         assert not any(i.op == 0x40CD and i.args[-1][1] == 1 for i in scene)
         assert not any(i.op in (0x403E, 0x403F) for i in scene)
         tree = text.tree_from_insts(scene)
+        assert match != 9 or 30 in PARTICIPANTS[match]
         for i, fn, body in functions(tree):
             if fn == 4099:
                 assert i + 2 == body
@@ -136,6 +168,8 @@ def check_scripts(players):
         tree = text.tree_from_insts(ssd.parse(events[code], False))
         win, = (tree[body]['block'] for i, fn, body in functions(tree) if fn == 4115 and body == i+2
                 and expr(0x7003, {'var':'G9'}, 1) in tree[i+1]['args'])
+        for movie in {7:(23,), 9:(26,27), 12:(40,)}.get(match, ()):
+            assert win.count(call(0x40B8, movie)) == 1
         for instruction in scene:
             if instruction.op == 0x4059:
                 unit, command = (arg[1] for arg in instruction.args)
