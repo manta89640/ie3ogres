@@ -29,6 +29,9 @@ upstream's included, is ours to rename, restructure and rewrite. Goal: keep the 
   the mod build and relevant tests, then commit and push to `origin/custom-moves`.
 - On all other branches, never commit unless `make` reports `Ok: 3 / Fail: 0` (SBIN, ROM
   and filesystem checksums).
+- **All new visual assets must match IE3’s painterly look.** Reuse original IE3 assets
+  where possible. Match the palette, brush texture, shading and edges of comparable
+  in-game art, and check the result at native DS resolution.
 - One TU (or one tightly coupled group of TUs) per commit. Message: `decompile <Name>.cpp`.
 - If a TU can't be fully matched, don't commit a non-matching build. Put the attempt in
   `wip/<Name>/` with a `NOTES.md` (what matches, what doesn't, hypotheses), revert the
