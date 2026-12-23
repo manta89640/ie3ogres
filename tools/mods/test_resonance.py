@@ -58,15 +58,22 @@ def test_contact():
         def point(chain, f, local=(0, 0, 0)):
             return world_point(player, chain, f, local)
 
-        for boot in boots.values():
-            assert min(point(boot, f, move.SOLE)[1] for f in range(move.JUMP+1)) > -.01
-        for f, side in zip((*move.TOUCHES, move.PLANT), "RLRLR", strict=True):
+        for f in range(move.JUMP+1):
+            floor = min(point(boot, f, move.SOLE)[1] for boot in boots.values())
+            assert abs(floor) < .01, (size, f, floor)
+        hip = [point(("waist", "root"), f)[1] for f in range(move.JUMP, move.HIT+1)]
+        peak = hip.index(max(hip))
+        assert move.HIT-move.JUMP <= 48
+        assert all(a < b for a,b in zip(hip[:peak], hip[1:peak+1]))
+        assert all(a > b for a,b in zip(hip[peak:], hip[peak+1:]))
+        assert hip[peak]-hip[-1] > 5
+        for f, side in zip((*move.TOUCHES, move.PLANT, 74, move.LISTEN), "RLRLRLR", strict=True):
             assert dist(point(boots[side], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
-        for f in range(move.PLANT, 71):
+        for f in range(move.LISTEN, 119):
             assert dist(point(boots["R"], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
         flick = point(boots["R"], move.FLICK, move.INSTEP)
         assert dist(flick, move.sub3(ball[move.FLICK], [0, 2, 0])) < .015
-        assert 2.5 < dist(point(hand, 135), point(move.HEAD, 135)) < 7
+        assert 2.5 < dist(point(hand, 103), point(move.HEAD, 103)) < 7
         leg_length = sum(-player[bone]["t"][0][1] for bone in ("leg2L", "leg3L"))
         assert point(boots["L"], 175)[1] > point(boots["R"], 175)[1]+1.5*leg_length
         for f in range(move.HIT, move.RELEASE+1):

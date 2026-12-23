@@ -80,6 +80,10 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, -400.0, 0.0 &
             op_3048 "02_cm" &
             play_se 2, 2 &
+            play_se 2, 5 &
+        }
+        at_frame 33 {
+            play_se 2, 5 &
         }
     }
     timeline 0 {
@@ -92,7 +96,7 @@ function 1, 4097 {
             play_effect_clip 2, "03_ef", 2 &
             set_effect_pos 3, 0.0, -400.0, 0.0 &
             op_3048 "03_cm" &
-            play_se 2, 6 &
+            play_se 2, 5 &
         }
     }
     timeline 0 {
@@ -107,6 +111,12 @@ function 1, 4097 {
             op_3048 "04_cm" &
             play_se 2, 3 &
         }
+        at_frame 23 {
+            play_se 2, 5 &
+        }
+        at_frame 33 {
+            play_se 2, 6 &
+        }
     }
     timeline 0 {
         at_frame 0 {
@@ -120,18 +130,20 @@ function 1, 4097 {
             play_effect_clip 3, "05_ef", 2 &
             op_3048 "05_cm" &
         }
-        at_frame 65 {
+        at_frame 55 {
             op_3077 3 &
             play_se 2, 4 &
             play_se 2, 7 &
         }
-        at_frame 71 {
+        at_frame 59 {
             play_se 2, 8 &
+        }
+        at_frame 80 {
+            set_player_pos L1, 0, 0.0, -400.0, 0.0 &
         }
     }
     timeline 0 {
         at_frame 0 {
-            set_player_pos L1, 0, 0.0, -400.0, 0.0 &
             play_ball_clip 0, "06_bl" &
             set_effect_pos 1, 0.0, 0.0, 0.0 &
             play_effect_clip 1, "06_ef", 2 &

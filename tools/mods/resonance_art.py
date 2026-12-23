@@ -136,10 +136,10 @@ def charge(move):
         glow.show(f, b, billboard(b, eye), 4+4*gain+2*beat, 9+14*gain+6*beat)
         for i, tr in enumerate(echoes):
             prev = move.ball(max(0, f-2*(i+1)))
-            tr.show(f, prev, billboard(prev, eye), 3.6-.34*i, (22-3*i)*(1-move.ramp(f, 154, 164)))
+            tr.show(f, prev, billboard(prev, eye), 3.6-.34*i, (22-3*i)*(1-move.ramp(f, 170, 180)))
         if move.PLANT <= f <= move.HIT:
             for i, tr in enumerate(orbits):
-                size = 5+2*i+2*beat+9*pulse(f, 115, 25, 44)
+                size = 5+2*i+2*beat+9*pulse(f, 150, 15, 23)
                 angle = author.euler([48*sin(.12*f+i*pi), f*5+90*i, 24])
                 tr.show(f, b, angle, size, 29*move.ramp(f, move.PLANT, move.PLANT+7))
     fx.save(texture, move.clip_table)
