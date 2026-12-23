@@ -44,6 +44,9 @@ function 1, 4097 {
         at_frame 0 {
             play_se 2, 1 &
         }
+        at_frame 30 {
+            play_se 2, 5 &
+        }
         at_frame 34 {
             move_sprite 0, 128, 166, 16 &
         }
@@ -78,9 +81,6 @@ function 1, 4097 {
             play_effect_clip 2, "02_ef", 2 &
             op_3048 "02_cm" &
         }
-        at_frame 40 {
-            play_se 2, 4 &
-        }
     }
     timeline 0 {
         at_frame 0 {
@@ -95,7 +95,7 @@ function 1, 4097 {
             op_3048 "03_cm" &
         }
         at_frame 38 {
-            play_se 2, 5 &
+            play_se 2, 4 &
         }
     }
     timeline 0 {
@@ -112,9 +112,6 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, 0.0, 0.0 &
             play_effect_clip 3, "04_ef", 2 &
             op_3048 "04_cm" &
-        }
-        at_frame 34 {
-            play_se 2, 6 &
         }
     }
     timeline 0 {

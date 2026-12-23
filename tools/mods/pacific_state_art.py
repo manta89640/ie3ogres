@@ -373,7 +373,7 @@ def stage(move):
     spray = [part(f"spray{i}", foam, whitewater()) for i in range(3)]
     spindrift = stock(10403001, "eff104030_05")
     splash = part("takeoff", spindrift, takeoff_spray())
-    for f in range(32, move.FRAMES):
+    for f in range(move.SEA_IN, move.FRAMES):
         eye, target = move.camera(f)
         axes = billboard(target, eye)
         right, up, back = axes[:3], axes[3:6], axes[6:]
@@ -393,10 +393,10 @@ def stage(move):
             pos, _ = move.deck(f)
             splash.show(f, pos, author.axis(1, -24), [10+14*age, 4+17*age, 9+11*age],
                         30*pulse(f, move.LIFT, 7, 7))
-        if 48 <= f < move.SKIP:
+        if move.BREAKER_IN <= f < move.SKIP:
             base, tilt = breaker_frame(move, min(f, move.CUTS[3][2]))
             roll_wave(move, f, base, tilt, ribs, spray)
-            strength = move.ramp(f, 48, 53)*(1-move.ramp(f, 110, move.SKIP))
+            strength = move.ramp(f, move.BREAKER_IN, 53)*(1-move.ramp(f, 110, move.SKIP))
             peak, height = crest_position(move, f)
             shoulder = add3(base, kit.apply3([peak-37, -2, -14], tilt))
             slope.show(f, shoulder, tilt, [94, height*1.12+6, 62], 31*strength)

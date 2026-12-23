@@ -395,11 +395,13 @@ def test_bank():
     entries = {key: (pos, size, flags) for key, pos, size, flags in
                struct.iter_unpack("<4I", (folder/"sound.pkh").read_bytes())}
     assert move.CUES[0] == (0, "music")
+    peaks, ends = {}, {}
     with (folder/"sound.pkb").open("rb") as archive:
         offset, size, _ = entries[zlib.crc32(f"{move.BANK.lower()}.sew".encode())]
         archive.seek(offset)
         bank = archive.read(size)
-        sed = struct.unpack_from("<I", bank)[0]
+        sed, _, _, wave_size = struct.unpack_from("<4I", bank)
+        assert wave_size <= 138000
         first = struct.unpack_from("<H", bank, sed+66)[0]
         note = sed+first+64+16
         assert bank[note] >> 6 == 2
@@ -407,10 +409,31 @@ def test_bank():
         for i, (start, name) in enumerate(move.CUES):
             header, raw, duration = _extract_raw_wave(archive, entries, move.BANK, i)
             assert struct.unpack_from("<I", header, 32)[0] == 22050
-            assert max(move.kit.dse_decode_adpcm(raw)) > 12000
+            pcm = move.kit.dse_decode_adpcm(raw)
+            assert max(pcm) > 12000
             if name == "music":
                 assert abs(duration-(move.FRAMES-1-start)/30) < .01
-    assert move.script().count("play_se 2, 1 &") == 1
+            if name == "surf":
+                samples = {k: v[:2] for k, v in entries.items()}
+                mix = move.surf_mix(archive, samples, 22050)
+                gain = 30200/max(map(abs, mix))
+                assert raw == move.kit.dse_encode_adpcm([round(v*gain) for v in mix])
+                for layer, offset, audio in move.surf_layers(archive, samples):
+                    windows = range(0, len(audio)-219, 220)
+                    peak = max(windows, key=lambda j: sum(v*v for v in audio[j:j+220]))
+                    peaks[layer] = offset+30*peak/22050
+                    ends[layer] = offset+30*len(audio)/22050
+            assert move.script().count(f"play_se 2, {i+1} &") == 1
+    assert {cue[1] for cue in move.WATER.values()} == set(range(8))
+    frame = move.surf_frame
+    assert abs(peaks["swell"]-frame(move.SEA_IN)) < 2
+    assert frame(move.BREAKER_IN) < peaks["break"] < frame(move.LIFT) < ends["wash"]
+    assert abs(peaks["spray"]-(frame(move.LIFT)+2)) < 1
+    assert frame(move.LIFT) < peaks["curl"] < frame(move.HIT)
+    assert frame(move.HIT) <= peaks["burst"] <= frame(move.RELEASE)
+    assert abs(peaks["launch"]-frame(move.RELEASE+2)) < 1
+    assert abs(peaks["tube"]-frame(move.SKIP+2)) < 1
+    assert ends["tube"] >= frame(move.FRAMES-3)
     assert move.script().count("play_se 2,") == len(move.CUES)
 
 

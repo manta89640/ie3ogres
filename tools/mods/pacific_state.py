@@ -5,7 +5,7 @@ import struct
 import subprocess
 import sys
 from array import array
-from math import asin, atan2, degrees, hypot, pi, sin, sqrt, tau
+from math import asin, atan2, degrees, hypot, pi, sin, sqrt, tanh, tau
 
 import hissatsu_kit as kit
 import pacific_state_art as art
@@ -310,10 +310,45 @@ def lettering():
         path.write_text(text.replace(previous, previous+f"\n    '{plate.name}',"))
 
 
-CUES = [(0, "music"), (FLICK, "flick"), (POP, "tap"), (LIFT, "swell"),
-        (HIT+1, "strike"), (SKIP, "spray")]
+SEA_IN = CUTS[1][1]
+BREAKER_IN = 48
+SURF_IN = SEA_IN-16
+WATER = {
+    # Animation frame, Tsunami Boost wave index, speed, seconds and gain.
+    "swell": (SURF_IN, 0, 1.00, .88, .89),
+    "wash": (POP-5, 2, 1.02, 1.80, .48),
+    "break": (BREAKER_IN, 1, 1.10, .87, .64),
+    "spray": (LIFT-6, 3, 1.00, .62, .89),
+    "curl": (LIFT+2, 4, 1.56, .81, .73),
+    "burst": (HIT, 5, 1.12, .62, .46),
+    "launch": (RELEASE+2, 6, .94, .59, .51),
+    "tube": (SKIP-5, 7, .86, 1.18, .82),
+}
+CUES = [(0, "music"), (FLICK, "flick"), (POP, "tap"), (HIT+1, "strike"), (SURF_IN, "surf")]
 PHRASE_START = 19.28
 PHRASE_SECONDS = (FRAMES-1)/30
+
+
+def surf_frame(frame):
+    # The cutscene advances by one extra animation key at each cut after the sea appears.
+    return frame-SURF_IN-sum(start <= frame for _, start, _ in CUTS[2:])
+
+
+def surf_layers(archive, entries):
+    for name, (frame, sample, speed, duration, gain) in WATER.items():
+        pcm = ie3_wave(archive, entries, "0450", sample, speed, duration)
+        scale = gain/max(map(abs, pcm))
+        yield name, surf_frame(frame), [v*scale for v in pcm]
+
+
+def surf_mix(archive, entries, rate):
+    # Playing each layer separately steals the music voice during the curl.
+    mix = [0.0]*round(surf_frame(FRAMES)*rate/30)
+    for _, start, layer in surf_layers(archive, entries):
+        offset = round(start*rate/30)
+        for i, value in enumerate(layer[:len(mix)-offset], offset):
+            mix[i] += value
+    return [tanh(1.35*v)*min(1, (len(mix)-1-i)/(.12*rate)) for i, v in enumerate(mix)]
 
 
 def sound(source):
@@ -326,8 +361,8 @@ def sound(source):
         raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", source, "-ac", "1", "-ar", str(rate),
                                        "-f", "s16le", "-"])
         recording = array("h", raw)
-    effects = {"flick": ("2330", 5, 1.18, .22, 84), "swell": ("0450", 0, .89, .71, 70),
-               "strike": ("4050", 1, 1.04, .38, 89), "spray": ("0450", 1, 1.16, .69, 74),
+    effects = {"flick": ("2330", 5, 1.18, .22, 84),
+               "strike": ("4050", 1, 1.04, .38, 89),
                "tap": ("2680", 5, 1.35, .17, 84)}
     cues = []
     with (folder/"sound.pkb").open("rb") as archive:
@@ -346,6 +381,9 @@ def sound(source):
                 tail = round(rate*.25)
                 pcm = [v*min(1, i/100, (length-1-i)/tail) for i, v in enumerate(recording[start:start+length])]
                 velocity = 113
+            elif name == "surf":
+                pcm = surf_mix(archive, entries, rate)
+                velocity = 91
             else:
                 bank, sample, speed, duration, velocity = effects[name]
                 pcm = ie3_wave(archive, entries, bank, sample, speed, duration)
@@ -371,7 +409,7 @@ def script():
         "setup_end &", 'set &L3, sub(op_4005("05_cm"), 7)', "fade_in 1 &")
     events = {17: ["move_sprite 0, 128, 166, 16 &"]}
     # Compensate for the cut boundaries measured in the 60 Hz recording.
-    offsets = {"tap": 1, "swell": -1, "spray": 2}
+    offsets = {"tap": 1, "surf": -1}
     for index, (f, name) in enumerate(CUES, 1):
         events.setdefault(f+offsets.get(name, 0), []).append(f"play_se 2, {index} &")
     for n, start, end in CUTS:
