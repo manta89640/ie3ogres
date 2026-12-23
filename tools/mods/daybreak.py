@@ -38,8 +38,8 @@ def light_texture(name):
                 strength = 13*exp(-3.5*radius) + 3*exp(-17*radius)
             else:
                 spread = (x+drift)**2
-                shine = .38*exp(-3*spread) + rng.random()*exp(-20*spread)
-                strength = min(30, 39*shine*glint*(1-y)**.56)
+                shine = .55*exp(-5*spread) + rng.random()*.45*exp(-14*spread)
+                strength = 6*shine*glint*sin(pi*y)**2
             opacity.append(round(strength))
     return effectmodel.texture(name, 32, 32, [0]*1024, opacity, [(255, 255, 255)])
 
@@ -213,9 +213,9 @@ def stadium():
         light('halo', -81, -5, (27, 65), (80, 65), cyan)
         light('halo', 20, 92, (-14, 54), (139, 54), orchid)
         light('halo', 19, 89, (-9, 37), (35, 37), (1, .19, .36))
-        for x, width, length, color in ((-48, 31, 91, pink), (-32, 23, 78, cyan), (15, 18, 87, pink),
-                                         (38, 26, 103, orchid), (51, 20, 71, pink)):
-            light('reflection', x-width, x+width, (.18, 17-length), (.18, 17), color)
+        for x, width, length, color in ((-52, 12, 14, pink), (-29, 10, 10, cyan), (20, 9, 12, pink),
+                                         (40, 11, 15, orchid), (58, 7, 9, pink)):
+            light('reflection', x-width, x+width, (.125, 17-length), (.125, 17), color)
     # Draw the soft lights after the solid buildings.
     for name in ('halo', 'reflection'):
         surfaces[name] = surfaces.pop(name)

@@ -21,7 +21,17 @@ def test_daybreak():
     for panel in mesh['beacon']:
         assert {v for _, (_, v), _ in panel} == {0, 6}
     assert len(mesh['reflection']) == 20
-    assert all(0 < p[1] < .25 for panel in mesh['reflection'] for p, _, _ in panel)
+    for panel in mesh['reflection']:
+        assert all(0 < p[1] < .25 for p, _, _ in panel)
+        assert any(all(limit < sign*p[axis] <= limit+17 for p, _, _ in panel)
+                   for axis, limit in ((0, 68), (2, 105)) for sign in (-1, 1))
+    tex = textures['reflection']
+    data = packed('mv_nsbtx', 358014)
+    block = nsbtx.read_tex0(data, nsbtx.find_tex0(data))
+    start = block['texData'] + tex['offset']
+    opacity = [v >> 3 for v in data[start:start+tex['width']*tex['height']]]
+    assert 0 < max(opacity) <= 8
+    assert not any(opacity[:tex['width']] + opacity[-tex['width']:])
     assert len(mesh['birth']) == 4 and len(mesh['dawn']) == 8
     for name in sheets - {'sky'}:
         for panel in mesh[name]:
