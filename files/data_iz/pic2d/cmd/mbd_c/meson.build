@@ -432,6 +432,7 @@ mbd_c_png_files = files(
     'mbd_c00000496.png',
     'mbd_c00000499.png',
     'mbd_c00000500.png',
+    'mbd_c00000503.png',
 )
 
 mbd_c_pac_files = []

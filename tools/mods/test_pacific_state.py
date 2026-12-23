@@ -1,0 +1,79 @@
+"""Check the packed Pacific State clips, the three volleys and the four-beat samples."""
+
+import struct
+from math import dist
+
+import pacific_state as move
+from hissatsu_kit import api, billboard, dot, node_list, sub3, world_point
+from kaen_ippitsu_art import _extract_raw_wave
+from nitro.author import ctb
+
+
+def test_install():
+    cmd = move.GameData().load_commands()[move.SLOT]
+    assert (cmd["name"], cmd["actCode"], cmd["actCodeAlt"]) == (move.NAME, move.ACT, 0)
+    assert (cmd["category"], cmd["element"], cmd["flags"], cmd["partnerCount"]) == (7, 1, 1, 0)
+    assert (cmd["tpCost"], cmd["power"]) == (48, 88)
+    assert move.Store().load(move.ACT)["text"] == move.script()
+
+    def check(path, suffix, active=range(4)):
+        records = ctb.to_json(ctb.parse(api.read(path)))["records"][1:-1]
+        clips = [(name, (end-start)/4096, speed/4096) for name, start, end, speed in (r["args"] for r in records)]
+        assert [(name, length) for name, length, _ in clips] == [
+            (n+suffix, b-a) for n, a, b in move.CUTS if int(n) in active]
+        for _, length, speed in clips:
+            assert abs(length/speed-2*(length+1)) < .04
+
+    check(f"model/pac/cmr/cmr{move.ACT}00.pac/02.ctb", "_cm")
+    check(f"model/pac/bal_pac/bal{move.ACT}01.pac/01.ctb", "_bl")
+    for size in range(3):
+        check(f"model/char/pcm/pcm{move.ACT}0{size}.pac/01.ctb", "_at_s0")
+    for slot, active in move.EFFECTS.items():
+        check(f"effect3d/eff/eff{move.ACT}0{slot}.pac/02.ctb", "_ef", active)
+
+
+def test_volley():
+    def joints(model, path):
+        tracks = api.motion_json(path)["anims"][0]["joints"]
+        return {node["name"]: track for node, track in zip(node_list(model), tracks, strict=True)}
+
+    ball = joints("model/obj/ball_nsbmd/ball00000001.nsbmd",
+                  f"model/pac/bal_pac/bal{move.ACT}01.pac/02.nsbca")["waist"]["t"]
+    for size in range(3):
+        player = joints(f"model/char/pbb/pbb00{size:02}00.nsbmd", f"model/char/pcm/pcm{move.ACT}0{size}.pac/02.nsbca")
+        for f in (move.FLICK, *range(move.HIT, move.RELEASE+1)):
+            foot = world_point(player, move.BOOT, f, move.INSTEP)
+            assert 1.96 < dist(foot, ball[f]) < 2.18
+        for f in range(move.FLICK, move.HIT):
+            head = world_point(player, ["head", "chest", "waist", "root"], f, [0, 2, 1])
+            assert dist(head, ball[f]) > 8
+    for f, pos in enumerate(ball):
+        eye, target = move.camera(f)
+        axes = billboard(target, eye)
+        ray = sub3(pos, eye)
+        depth = -dot(ray, axes[6:])
+        assert abs(dot(ray, axes[:3])) < .36*depth and abs(dot(ray, axes[3:6])) < .28*depth, f
+        if f > move.RELEASE:
+            assert pos[2] > ball[f-1][2]
+
+
+def test_bank():
+    folder = move.DATA/"sound"
+    entries = {key: (pos, size, flags) for key, pos, size, flags in
+               struct.iter_unpack("<4I", (folder/"sound.pkh").read_bytes())}
+    samples = set()
+    with (folder/"sound.pkb").open("rb") as archive:
+        for i, (start, name) in enumerate(move.CUES):
+            header, raw, duration = _extract_raw_wave(archive, entries, move.BANK, i)
+            assert struct.unpack_from("<I", header, 32)[0] == 22050
+            assert max(move.kit.dse_decode_adpcm(raw)) > 12000
+            if name in ("call", "break", "flight"):
+                assert start == 58*len(samples) and abs(duration-58/30) < .01
+                samples.add(raw)
+    assert len(samples) == 3
+
+
+if __name__ == "__main__":
+    test_install()
+    test_volley()
+    test_bank()
