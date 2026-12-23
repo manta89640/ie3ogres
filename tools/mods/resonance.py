@@ -19,12 +19,11 @@ from nitro import author
 SLOT, ACT, BANK = 500, 109670, "3D_9670"
 PLANT, WINDUP, DRAW, SCOOP, FLICK, PUSH_OFF, TURN = 58, 90, 122, 126, 133, 138, 159
 CROSS, PULLBACK, BRACE = 106, 118, 143
-HIT, RELEASE, EXIT, CHASE, END = 186, 188, 198, 208, 250
+HIT, RELEASE, CHASE, EXIT, END = 186, 188, 196, 198, 222
 CUTS = [("00", 0, 33), ("01", 34, PLANT-1), ("02", PLANT, WINDUP-1),
-        ("03", WINDUP, DRAW-1), ("04", DRAW, TURN-1), ("05", TURN, CHASE-1),
-        ("06", CHASE, 226), ("07", 227, END)]
+        ("03", WINDUP, DRAW-1), ("04", DRAW, TURN-1), ("05", TURN, END)]
 FRAMES = END+1
-EFFECTS = {1: range(2, 8), 2: range(6), 3: range(5, 8)}
+EFFECTS = {1: range(2, 6), 2: range(6), 3: range(5, 6)}
 ROLLS = [(2, -2.6, 4.1), (18, 1.8, 5.2), (34, -3, 4.45), (45, 2.1, 5.7),
          (PLANT, -3.4, 4.35), (74, 3.55, 5.1), (WINDUP, -3.25, 5.85)]
 BEATS = tuple(t for t, _, _ in ROLLS) + tuple(range(CROSS, END, 16))
@@ -76,7 +75,7 @@ def ball(f):
         return [x, height, kit.lerp(5.4, CONTACT[2], u)+5*sin(pi*u)]
     t = min(f, RELEASE)-HIT
     flight = max(0, f-CHASE)
-    distance = 7.6*t + .4*t*(t-1) + 9.2*max(0, f-RELEASE) + .103*flight**2
+    distance = 7.6*t + .4*t*(t-1) + 9.2*max(0, f-RELEASE) + .17*flight**2
     return add3(CONTACT, scale3(DRIVE, distance))
 
 
@@ -263,19 +262,18 @@ def camera(f):
         u = span(f, DRAW, TURN)
         turn = ramp(f, FLICK, TURN)
         return [19-42*u, 7+46*turn, 51-24*turn], [3, 9.5+2*turn, 1]
-    if f < CHASE:
+    if f < HIT:
         wind = ramp(f, TURN, HIT)
-        go = span(f, RELEASE, CHASE)
-        pan = 12*span(f, HIT, RELEASE) + 8.45*max(0, f-RELEASE)
-        eye = [-18+42*wind+35*kit.ease_out(go), 21-15*wind+9*go, 68-15*wind+pan-31*go]
-        target = [12-10*kit.ease_out(span(f, TURN, HIT))-6*go, 14-4*wind+5*go+2*pulse(f, 173, 13, 13), 3+pan]
-        return add3(eye, kit.shake(f, HIT, 1.25)), target
-    if f < 227:
-        u = span(f, CHASE, 227)
-        return add3(b, [64-21*u, -9+14*u, 19-28*u]), add3(b, [0, 0, 13-24*u])
-    u = span(f, 227, END)
-    pass_by = span(f, 235, END)
-    return add3(b, [48-23*u, 8-9*u, 42-39*u]), add3(b, [0, 0, 19-24*u-24*pass_by**3])
+        eye = [-18+42*wind, 21-15*wind, 68-10*wind]
+        target = [12-10*kit.ease_out(span(f, TURN, HIT))-4.3*ramp(f, 174, HIT),
+                  14-4*wind+pulse(f, 173, 12, 12), 3]
+    else:
+        u = span(f, HIT, END)
+        swing = kit.ease_out(u)
+        rush = span(f, END-9, END)
+        eye = add3(b, [28.6+31*swing-38*u**2, -6+10*sin(pi*u)+5*u, 52.5-46*swing])
+        target = add3(b, [2.3, -2+2*swing, -2.5-8*u-14*rush**3])
+    return add3(eye, kit.shake(f, HIT, 1.25)), target
 
 
 def pack(folder, prefix, slot, files):
@@ -299,11 +297,7 @@ def motion():
         return clip_table([(n+suffix, a, b) for n,a,b in CUTS])
 
     def roll(f):
-        if f >= 227:
-            return -11*(1-ramp(f, 227, END))
-        if f >= CHASE:
-            return 9*span(f, CHASE, 226)
-        return 6*pulse(f, 151, 13, 13)-5*pulse(f, HIT, 32, 20)
+        return 6*pulse(f, 151, 13, 13)-5*pulse(f, HIT, 32, 14)+10*pulse(f, CHASE+8, 12, 18)
 
     rig = "model/pac/cmr/cmr10002000.pac/00.nsbmd"
     camera_data = kit.camera_nsbca(kit.node_list(rig), CUTS, camera, roll, orient_eye=True)
@@ -394,12 +388,12 @@ def sound(source):
         raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", source, "-t", "8.5",
                                        "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"])
         samples = array("h", raw)
-        for (frame, name, start), end in zip(PHRASES, (PLANT, TURN, HIT, END)):
+        for (frame, name, start), end in zip(PHRASES, [t for t, _, _ in PHRASES[1:]]+[END]):
             count = round(rate*(end-frame)/30)
             offset = round(start*rate)
             clip = samples[offset:offset+count]
             if len(clip) != count:
-                raise ValueError("Need the first 8.4 seconds of HOME – Resonance")
+                raise ValueError("HOME – Resonance intro is too short")
             fade = .35 if end == END else .016
             pcm = [round(.84*s*ramp(i, 0, 100)*ramp(count-1-i, 0, rate*fade)) for i,s in enumerate(clip)]
             cues.append((name, kit.dse_encode_adpcm(pcm), rate, 114))
@@ -428,18 +422,17 @@ def script():
         add(f"load_effect {slot}, {slot}", f"set_effect_pos {slot}, 0.0, -400.0, 0.0")
     add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 360, 162", "show_sprite 0, 1",
         "op_3087 0, 50, 0", "op_3078 L1", "op_3079", "nameplate_create 0, L1, L4", "nameplate_show 1",
-        "setup_end &", 'set &L3, sub(op_4005("07_cm"), 8)', "fade_in 1 &")
+        "setup_end &", f'set &L3, sub(op_4005("{CUTS[-1][0]}_cm"), 8)', "fade_in 1 &")
     events = {WINDUP: ["move_sprite 0, 128, 162, 20 &"], HIT: ["op_3077 3 &"],
               EXIT: ["set_player_pos L1, 0, 0.0, -400.0, 0.0 &"], CHASE: ["move_sprite 0, -104, 162, 16 &"]}
     cues = [(f, name) for f, name, _ in PHRASES]
     names = [name for _, name in cues] + [s[0] for s in IMPACTS]
     for f, name in cues + [(t, "tap") for t, _, _ in ROLLS] + [
-            (FLICK, "tap"), (PUSH_OFF, "rise"), (HIT, "kick"), (RELEASE, "wind"), (219, "wind"), (235, "pass")]:
+            (FLICK, "tap"), (PUSH_OFF, "rise"), (HIT, "kick"), (RELEASE, "wind"), (END-15, "pass")]:
         events.setdefault(f, []).append(f"play_se 2, {names.index(name)+1} &")
     for n, first, last in CUTS:
         add("timeline 0 {", "    at_frame 0 {")
-        if first < CHASE:
-            add(f'        play_player_clip L1, 0, "{n}_at_s0" &')
+        add(f'        play_player_clip L1, 0, "{n}_at_s0" &')
         add(f'        play_ball_clip 0, "{n}_bl" &')
         if first == PLANT:
             add("        op_3071 0.0, 2000.0, 0.0, 0.0 &", "        op_3081 0, 0 &", "        op_3083 L1, 0, 0 &")

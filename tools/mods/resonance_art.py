@@ -128,6 +128,10 @@ def charge(move):
     contact = fx.part("contact", "light", ground_quad(1, 1, 0, (.08, .05, .12)))
     glow = fx.part("charge", "light")
     glint = fx.part("key", "spark")
+    core = fx.part("core", "light")
+    shell = [fx.part(f"crescent{i}", "crescent") for i in range(2)]
+    sparks = [fx.part(f"mote{i}", "spark") for i in range(4)]
+    touches = [t for t, _, _ in move.ROLLS] + [move.CROSS, move.FLICK]
     rig = move.player(0)
     for f in fx.keys:
         eye, _ = move.camera(f)
@@ -140,9 +144,29 @@ def charge(move):
                 x, _, z = move.ball(t)
                 floor[i].show(f, [x, .28+i*.06, z], kit.IDENTITY, 2+22*u, 29*(1-u))
         rot = billboard(b, eye)
-        fade = 1-move.ramp(f, move.HIT-6, move.HIT)
-        glow.show(f, b, rot, 3.4+2*beat, (8+12*beat)*fade)
-        if f < move.PLANT or f >= move.HIT:
+        right, up, back = rot[:3], rot[3:6], rot[6:]
+        if f >= move.HIT:
+            continue
+        fade = 1-move.ramp(f, move.HIT-4, move.HIT)
+        charge = sum(move.ramp(f, t, t+4) for t in touches)/len(touches)
+        strength = charge*fade
+        glow.show(f, sub3(b, back), rot, 3.6+3.8*charge+1.6*beat, (7+18*charge+5*beat)*fade)
+        core.show(f, add3(b, scale3(back, 2)), rot, 2.3+1.5*charge, (15+7*beat)*strength)
+        spin = 1.6*f+.037*f*f
+        for i, arc in enumerate(shell):
+            angle = spin+180*i
+            radius = (2.55+1.45*charge+.6*beat)*(1-.42*(1-fade))
+            arc.show(f, sub3(b, scale3(back, .45)), billboard(b, eye, angle), radius, 30*strength)
+        for i, fleck in enumerate(sparks):
+            u = ((f-move.BEATS[0]+4*i)%16)/16
+            angle = .014*spin+i*pi/2+u*1.5
+            distance = 2+(1-u)*(3+4*charge)
+            offset = add3(scale3(right, cos(angle)), scale3(up, sin(angle)))
+            pos = add3(b, scale3(offset, distance))
+            fleck.show(f, pos, rot, .68+1.25*charge, 30*sin(pi*u)*strength)
+        star = add3(add3(b, scale3(right, -1.25)), scale3(up, 1.25))
+        glint.show(f, add3(star, scale3(back, 1.5)), rot, .65+charge+2.3*beat, (18+12*beat)*fade)
+        if f < move.PLANT:
             continue
         hip = kit.world_point(rig, ("waist", "root"), f)
         shadow.show(f, [hip[0], -.1, hip[2]], kit.IDENTITY, [9, 1, 6], 29*fade)
@@ -154,10 +178,6 @@ def charge(move):
                 wave.show(f, [palm[0], .28+i*.06, palm[2]], kit.IDENTITY, 2+22*u, 29*(1-u)*fade)
         if f <= move.FLICK:
             contact.show(f, [b[0], 0, b[2]], kit.IDENTITY, [3.4, 1, 3], 29*(1-move.ramp(f, move.SCOOP, move.FLICK)))
-        right, up, back = rot[:3], rot[3:6], rot[6:]
-        gain = move.ramp(f, move.PLANT, move.PLANT+4)*fade
-        star = add3(add3(b, scale3(right, -1.25)), scale3(up, 1.25))
-        glint.show(f, add3(star, scale3(back, 1.5)), rot, .9+2*beat, 29*gain)
     fx.save(texture, move.clip_table)
 
 

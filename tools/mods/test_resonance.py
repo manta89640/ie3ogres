@@ -90,6 +90,21 @@ def test_stage():
         assert not any(groove[move.HIT-move.PLANT:])
 
 
+def test_charge():
+    path = f"effect3d/eff/eff{move.ACT}02.pac/04.nsbma"
+    materials = nsbma.decode(api.read(path))["anims"][0]["materials"]
+    alpha = {m["name"]: m["alpha"]["data"] for m in materials}
+    taps = [t for t, _, _ in move.ROLLS] + [move.CROSS, move.FLICK]
+    for name in ("crescent0", "crescent1"):
+        shell = alpha[name]
+        assert shell[0] == 0
+        assert all(shell[t+4] > shell[t] for t in taps)
+        assert all(a <= b for a, b in zip(shell[:move.FLICK+4], shell[1:]))
+        assert shell[move.BRACE] == 30
+    for name in ("core", "crescent0", "crescent1", "charge", "key"):
+        assert not any(alpha[name][move.HIT:])
+
+
 def test_trail():
     folder = f"effect3d/eff/eff{move.ACT}03.pac"
     model = api.read(f"{folder}/01.nsbmd")
@@ -209,7 +224,8 @@ def test_contact():
             positions = camera[node]["t"]
             assert dist(positions[f-1], positions[f]) < 2
     screen_x = []
-    for f in range(move.HIT, move.CHASE):
+    assert move.CUTS[-1][1] < move.HIT < move.CUTS[-1][2] == move.END
+    for f in range(move.HIT, move.END+1):
         offset = move.sub3(ball[f], eye["t"][f])
         basis = eye["r"][f]
         depth = -move.kit.dot(offset, basis[6:])
@@ -239,6 +255,7 @@ if __name__ == "__main__":
     test_nameplates()
     test_effect_art()
     test_stage()
+    test_charge()
     test_trail()
     test_clips()
     test_original_motion()

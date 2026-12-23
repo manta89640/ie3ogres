@@ -31,7 +31,7 @@ function 1, 4097 {
     nameplate_create 0, L1, L4
     nameplate_show 1
     setup_end &
-    set &L3, sub(op_4005("07_cm"), 8)
+    set &L3, sub(op_4005("05_cm"), 8)
     fade_in 1 &
     timeline 0 {
         at_frame 0 {
@@ -139,36 +139,13 @@ function 1, 4097 {
         at_frame 59 {
             play_se 2, 8 &
         }
-        at_frame 80 {
-            set_player_pos L1, 0, 0.0, -400.0, 0.0 &
-        }
-    }
-    timeline 0 {
-        at_frame 0 {
-            play_ball_clip 0, "06_bl" &
-            set_effect_pos 1, 0.0, 0.0, 0.0 &
-            play_effect_clip 1, "06_ef", 2 &
-            set_effect_pos 2, 0.0, -400.0, 0.0 &
-            set_effect_pos 3, 0.0, 0.0, 0.0 &
-            play_effect_clip 3, "06_ef", 2 &
-            op_3048 "06_cm" &
+        at_frame 75 {
             move_sprite 0, -104, 162, 16 &
         }
-        at_frame 23 {
-            play_se 2, 8 &
+        at_frame 79 {
+            set_player_pos L1, 0, 0.0, -400.0, 0.0 &
         }
-    }
-    timeline 0 {
-        at_frame 0 {
-            play_ball_clip 0, "07_bl" &
-            set_effect_pos 1, 0.0, 0.0, 0.0 &
-            play_effect_clip 1, "07_ef", 2 &
-            set_effect_pos 2, 0.0, -400.0, 0.0 &
-            set_effect_pos 3, 0.0, 0.0, 0.0 &
-            play_effect_clip 3, "07_ef", 2 &
-            op_3048 "07_cm" &
-        }
-        at_frame 17 {
+        at_frame 98 {
             play_se 2, 9 &
         }
         at_frame L3 {
