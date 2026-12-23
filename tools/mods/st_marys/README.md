@@ -1,6 +1,6 @@
 # St Mary’s
 
-Field 151 uses `mf99g11` for the overhead match and `mv99g11` for 3D scenes. Eastleigh (706), Fulham (708) and Liverpool (709) play here on the English club route. In Hissatsu Debug, step left three times from stadium 3 to reach 151.
+Field 151 uses `mf99g11` for the overhead match and `mv99g11` for 3D scenes. Eastleigh (706), Fulham (708) and Liverpool (709) play here on the English club route. In Hissatsu Debug, step left four times from stadium 3 to reach 151.
 
 Edit the stand profiles in `tools/mods/st_marys.py` and the 16-colour indexed PNGs here. The opaque `terrace` sheet covers the seating bowl, including the Northam and Chapel ends. The matchday crowd hides the seat lettering. The upright `supporters` panels stand behind the front rail and leave a gap for the Itchen dugouts. Index zero is transparent around the flags, scarves and heads. The `bench` sheet shows substitutes and staff.
 

@@ -1,0 +1,49 @@
+"""Check the rooftop resources and their DS geometry and palette limits."""
+import struct
+
+from daybreak import DAYBREAK, stadium
+from stadium import OBJECTS, model, nsbmd, nsbtx
+from test_st_marys import BUILT, check_stadium, packed
+
+
+def test_daybreak():
+    mesh = stadium()
+    sheets = {'birth', 'dawn', 'dream', 'radio', 'windows', 'sky', 'strip', 'girder', 'rail',
+              'love', 'club', 'city', 'beacon', 'tower', 'rain'}
+    textures = check_stadium(DAYBREAK, mesh, 358014, sheets, night=True)
+    assert (textures['sky']['width'], textures['sky']['height']) == (256, 128)
+    assert {name for name, t in textures.items() if t['format'] == 1} == {'birth', 'dawn'}
+    assert textures['rain']['transparent0'] and textures['beacon']['transparent0']
+    assert {name for name, t in textures.items() if t['format'] == 6} == {'halo', 'reflection'}
+    assert len(mesh['beacon']) == 4
+    for panel in mesh['beacon']:
+        assert {v for _, (_, v), _ in panel} == {0, 6}
+    assert len(mesh['reflection']) == 20
+    assert all(0 < p[1] < .25 for panel in mesh['reflection'] for p, _, _ in panel)
+    assert len(mesh['birth']) == 4 and len(mesh['dawn']) == 8
+    for name in sheets - {'sky'}:
+        for panel in mesh[name]:
+            assert all(abs(x) > 68 or abs(z) > 105 for (x, y, z), uv, color in panel)
+    stock = (OBJECTS / 'mf_nsbmd/mf04g11.nsbmd').read_bytes()
+    overhead = packed('mf_nsbmd', 358014)
+
+    def layout(data):
+        field = nsbmd.parse(data)['models'][0]
+        return [(pos, uv) for shape in field['shapes']
+                for tri in nsbmd.run_display_list(shape['dl'], field['posScale'], None)
+                for pos, uv, *_ in tri]
+
+    assert layout(stock) == layout(overhead)
+    original = model.decode(stock)['tex0']
+    match = model.decode(overhead)['tex0']
+    assert match['palData'][:32] != original['palData'][:32]
+    for offset in (0, 32):
+        r, g, b, _ = nsbtx.bgr555(struct.unpack_from('<H', match['palData'], offset+8)[0])
+        assert b > max(r, g)
+    games = (BUILT / 'logic/games.dat').read_bytes()
+    assert all(field != DAYBREAK.field for field, in struct.iter_unpack('<4xH42x', games))
+
+
+if __name__ == '__main__':
+    test_daybreak()
+    print('Daybreak field, touchlines, geometry, textures and palettes passed')

@@ -79,6 +79,9 @@ class Stadium:
     def stage(self):
         return 'mv' + self.model_id
 
+    def light_overhead(self, field, grass):
+        return grass
+
     def overhead(self):
         # Preserve the match camera's projection and the exact playable touchlines.
         doc = model.decode((OBJECTS / 'mf_nsbmd/mf04g11.nsbmd').read_bytes())
@@ -86,6 +89,7 @@ class Stadium:
         field['name'] = field['nodes'][0]['name'] = self.match
         block = doc['tex0']
         texels, palette = bytearray(block['texData']), bytearray(block['palData'])
+        palette[:32] = self.light_overhead(field, palette[:32])
         seats = block['textures'][1]
         tex = texture(self.art, 'dugouts')
         start = (seats['param'] & 0xffff) * 8
@@ -100,19 +104,25 @@ class Stadium:
                 entry['name'] = entry['name'].replace('mf04g11', self.match)
         return model.build(doc)
 
-    def stage_files(self, surfaces):
-        surfaces = defaultdict(list, surfaces)
-        bowl = list(surfaces)
+    def stage_textures(self, surfaces):
         textures = fixtures(surfaces)
         textures['pitch'] = stock_texture('pitch', 'mv04g11', 2)
         textures['apron'] = stock_texture('apron', 'mv04g11', 1)
         textures['lamps'] = stock_texture('lamps', 'mv08g11', 5)
+        return textures
+
+    def stage_files(self, surfaces):
+        surfaces = defaultdict(list, surfaces)
+        bowl = list(surfaces)
+        textures = self.stage_textures(surfaces)
         parts = []
-        for name, polygons in surfaces.items():
+        for i, (name, polygons) in enumerate(surfaces.items()):
             if name not in textures:
                 textures[name] = texture(self.art, name)
+            # Overlapping translucent surfaces need separate polygon IDs on DS.
+            translucent = textures[name]['format'] in (effectmodel.FORMAT_A3I5, effectmodel.FORMAT_A5I3)
             parts.append(dict(name=name, texture=name, polygons=polygons, repeat=(True, True),
-                              polyId=63, compactVertices=True))
+                              polyId=63-i if translucent else 63, compactVertices=True))
         doc = model.decode(effectmodel.build(self.stage, parts, list(textures.values())))
         scene = doc['models'][0]
         scene['nodes'] = [dict(name=n, record=effectmodel.IDENTITY_NODE) for n in (self.stage, 'goal', 'tenkyu')]

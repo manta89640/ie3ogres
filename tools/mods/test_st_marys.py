@@ -23,7 +23,9 @@ def geometry_counts(stage):
 
 
 def check_crowd(ground, surfaces, textures):
-    assert not textures['terrace']['transparent0'] and not textures['bench']['transparent0']
+    for name in ('terrace', 'bench'):
+        if name in surfaces:
+            assert not textures[name]['transparent0']
     assert textures['supporters']['transparent0']
     with Image.open(ground.art / 'supporters.png') as fans:
         assert fans.histogram()[0] > 0
@@ -42,7 +44,7 @@ def check_crowd(ground, surfaces, textures):
     assert len(stands) == 4
 
 
-def check_stadium(ground, surfaces, code, sheets):
+def check_stadium(ground, surfaces, code, sheets, *, night=False):
     fields = (BUILT / 'logic/fieldinf.dat').read_bytes()
     assert fields[ground.field*384:(ground.field+1)*384] == ground.field_record(fields)
     match = packed('mf_nsbmd', code)
@@ -51,7 +53,9 @@ def check_stadium(ground, surfaces, code, sheets):
     overhead = model.decode(match)['tex0']
     grass_size = (original['textures'][1]['param'] & 0xffff) * 8
     assert overhead['texData'][:grass_size] == original['texData'][:grass_size]
-    assert overhead['palData'][:32] == original['palData'][:32]
+    if not night:
+        assert overhead['palData'][:32] == original['palData'][:32]
+        assert {'terrace', 'bench'} <= surfaces.keys()
     assert nsbmd.parse(match)['models'][0]['name'] == ground.match
     stage, textures = packed('mv_nsbmd', code), packed('mv_nsbtx', code)
     assert (stage, textures) == ground.stage_files(surfaces)

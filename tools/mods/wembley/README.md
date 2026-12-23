@@ -1,6 +1,6 @@
 # Wembley Stadium
 
-Field 153 hosts both England matches (703 and 704) on the Shroud route, plus Arsenal (710) and Manchester City (711) on the English club route. In Hissatsu Debug, step left once from stadium 3. The match uses `mf99g13` and the cutscenes use `mv99g13`.
+Field 153 hosts both England matches (703 and 704) on the Shroud route, plus Arsenal (710) and Manchester City (711) on the English club route. In Hissatsu Debug, step left twice from stadium 3. The match uses `mf99g13` and the cutscenes use `mv99g13`.
 
 The [StadiumDB panoramas](https://stadiumdb.com/stadiums/eng/wembley_national_stadium) informed the three seating tiers, narrow hospitality level, continuous lower crowd and inset end screens. The [ground guide](https://footballgroundguide.com/leagues/england/wembley-stadium-london.html) places the tunnel and Royal Box on the north touchline. The [Wembley arch](https://wembleystadium.com/about/stadium-facts-and-features) rises about 133 m above the ground. The model uses two field units per metre and simplifies the lattice into two intersecting faces and a fan of roof stays. The arch is visible from upward camera angles.
 

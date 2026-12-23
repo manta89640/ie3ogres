@@ -93,7 +93,7 @@ def main():
     p.add_argument("--defender", type=int, default=1, help="DF/GK unitNo (default 1 = Endou)")
     p.add_argument("--home-wear", type=int, default=481, help="home team uniform wearNo")
     p.add_argument("--away-wear", type=int, default=5, help="away team uniform wearNo")
-    p.add_argument("--stadium", type=int, default=3, help="stadium fieldId (3..153)")
+    p.add_argument("--stadium", type=int, default=3, help="stadium fieldId (3..154)")
     p.add_argument("--max-frames", type=int, default=900, help="maximum frames to record before stopping")
     p.add_argument("--tail-frames", type=int, default=120, help="frames to record after the cutscene ends")
     p.add_argument("--both-screens", action="store_true", help="record both top (debug info) and bottom (3D) screens")

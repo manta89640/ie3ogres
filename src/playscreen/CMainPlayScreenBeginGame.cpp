@@ -124,7 +124,12 @@ void CMainPlayScreenBeginGame::setState(int newState)
 
 void CMainPlayScreenBeginGame::loadResources(void)
 {
+    const u16 daybreakField = 154;
+    const u16 shortcut = PAD_BUTTON_L | PAD_BUTTON_R;
     gGameData.fieldId = gLogicThink.getMatchFieldId();
+    if (!gGameData.isMultiPlayer && !gGameData.isWirelessMatch && (PAD_Read() & shortcut) == shortcut) {
+        gGameData.fieldId = daybreakField;
+    }
     gLogicThink.loadFieldResource(gGameData.fieldId, &this->files[0]);
     gLogicThink.loadFieldTexture(&this->files[2]);
 }
