@@ -18,4 +18,27 @@ Tested on 2026-12-23 on `custom-moves`. The playable build is `build/ie3ogre.jp.
 - Booted the normal prologue to free movement. In a separate melonDS fixture, staged matches 3, 4, 6, 7, 9, 10, 11, 12, 15 and 17 with the Great Valley eleven. All reached live play. Rechecked 9 and 17 after the binder change.
 - Ran the player, formation, recruitment, route, kit, stadium, movement, skill and shot checks. The match replay covered six block transitions and 468 staged move scripts. Two stock effect references (10259010 and 10415010) were already absent and are allowed by the existing test. No related progression failure was observed.
 - Round-tripped a synthetic save with Great Valley, high move IDs and both route banks. Both copies validated. Run `.venv/bin/python tools/mods/test_mod_save.py --replay` for the save and recruitment checks. This uses the local melonDS wrapper and the pre-prologue-restoration event archive from `a658a47eb` in a temporary ROM.
-- These were targeted tests. A continuous campaign, all match outcomes, physical hardware and an in-game save and reload at every chapter remain unverified.
+
+## Chapter transitions and save recovery
+
+On 2026-12-23, the normal prologue and ten staged chapter endings reached playable maps in melonDS. The last transition included the credits and the first postgame objective. The game saved through the field menu at each checkpoint.
+
+| Destination | Story flag | Map |
+| --- | ---: | --- |
+| Chapter 1 | 10040 | mr88b41 |
+| Chapter 2 | 20150 | mr19i03 |
+| Chapter 3 | 30200 | mr07b03 |
+| Chapter 4 | 40200 | mr07b03 |
+| Chapter 5 | 50200 | mr21b01 |
+| Chapter 6 | 60200 | mr21b03 |
+| Chapter 7 | 70200 | mr21b01 |
+| Chapter 8 | 80200 | mr21b01 |
+| Chapter 9 | 90200 | mr32i01 |
+| Chapter 10 | 100200 | mr21i04 |
+| Postgame | 110200 | mr22b02 |
+
+For each reload, the test transfers just the 64 KiB cartridge save into a cold boot of the playable ROM, selects Continue and overwrites the slot. Both copies then validate. The save counter and play time advance, and the story variables, objective, map, player records and team data survive the round trip. A further reload and overwrite with both copies already populated passed in chapters 1, 2, 7, 10 and the postgame.
+
+Run `.venv/bin/python tools/mods/test_story_chapters.py` after `make`. To test selected destinations, append their numbers, for example `2 7 11`. The test needs the same local melonDS wrapper and Git history as the recruitment replay. It uses a temporary ROM with the Great Valley opening setup from `a658a47eb` and the current ending and destination scripts. Loading the starting map matters. Skipping it entirely in an early fixture closed the sound archive during map teardown, leaving the next scene waiting for audio.
+
+Each ending starts independently with a prepared squad and event counter. These checks do not cover a continuous campaign, every intervening objective, all match outcomes, saves from older builds or physical hardware.

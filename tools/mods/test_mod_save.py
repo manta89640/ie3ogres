@@ -38,6 +38,16 @@ def check_save():
 
 def opening_fixture(rom):
     """Restore the opening-match shortcut in a temporary copy for the recorded inputs."""
+    install_events(rom, opening_events())
+
+
+def opening_events():
+    return {ext: subprocess.check_output(
+        ['git', 'show', f'a658a47eb:{(DATA / "script" / ("eve." + ext)).relative_to(ROOT)}'], cwd=ROOT)
+        for ext in ('pkb', 'pkh')}
+
+
+def install_events(rom, events):
     shutil.copyfile(ROOT / 'build/ie3ogre.jp.nds', rom)
     with rom.open('r+b') as file, mmap.mmap(file.fileno(), 0) as image:
         fat, size = struct.unpack_from('<II', image, 0x48)
@@ -49,7 +59,7 @@ def opening_fixture(rom):
             offset = image.find(current)
             assert offset > 0
             entry = spans.index((offset, offset + len(current)))
-            fixture = subprocess.check_output(['git', 'show', f'a658a47eb:{path.relative_to(ROOT)}'], cwd=ROOT)
+            fixture = events[ext]
             start = (end + 511) & ~511
             end = start + len(fixture)
             assert end <= len(image)
