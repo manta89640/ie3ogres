@@ -158,9 +158,10 @@ def test_match():
         assert not any(n.get('op') in (0x3051, 0x3053, 0x3054) for n in nodes)
         reaction = nodes.index(call(0x3003, 3, moves[-1], 4097))
         assert nodes.index(call(0x404E, side, expr(0x7009, expr(0x4006, side), 1))) < reaction
-        assert nodes[reaction-1] == call(0x409F, 300)
-        assert nodes[reaction+1:reaction+3] == [call(0x3018, 0, 0, 500), call(0x409F, 1000)]
-        assert not any(n.get('op') == 0x3013 for n in nodes)
+        assert nodes[reaction-1] == call(0x3013, 0, 0, 500)
+        assert nodes[reaction+1] == call(0x3018, 0, 0, 500)
+        assert nodes[reaction+2] == dict(call(0x3075, 0, 0, 500), wait=0)
+        assert not any(n.get('op') == 0x409F for n in nodes)
     packed = ROOT/'build/files/data_iz/script'
     acts = dict(story.read_archive(*(packed / ('act.'+ext) for ext in ('pkb','pkh'))))
     for event in (arc.BLOOM, arc.BLOOM_KEEPER, arc.BLOOM_NET, arc.CONCEDE,

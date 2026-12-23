@@ -77,6 +77,7 @@ op(0x3013, "stop_bgm", "sound", "channel:int, delay:frames, fade:int", "Stops BG
 op(0x3014, "load_se_bank", "sound", "bank:int, name:str", "Loads NAME.SEW as sound-effect bank (2 -> the hissatsu bank); waits until it is ready.")
 op(0x3015, "play_se", "sound", "bank:int, index:int, delay:frames?, interval:frames?, count:int?", "Plays sound effect index of bank (0 common, 2 the hissatsu .SEW) after delay, count times every interval ticks.")
 op(0x3018, "stop_stream", "sound", "slot:int, delay:frames, fade:int", "Stops the SAD stream after a delay, fading over the specified milliseconds.")
+op(0x3075, "resume_bgm", "sound", "channel:int, delay:frames, fade:int", "Resumes the saved BGM channel after a delay, fading in over the specified milliseconds.")
 op(0x30F2, "play_result_jingle", "sound", "", "Plays J06/J18/J19.SAD on stream 0 according to the scoring side.")
 
 op(0x301F, "create_player", "player", "unit:unit, sub:int, quality:int", "Creates a player model slot for a unit (quality 1 = ps* high-detail models).")

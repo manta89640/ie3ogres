@@ -237,10 +237,10 @@ call_external 3, {BLOOM_NET}, 4097
 op_40e4 2
 op_404e 2, add(op_4006(2), 1)
 op_40c8 {SALEM}, 1, 5
-op_409f 300
+stop_bgm 0, 0, 500
 call_external 3, {CONCEDE}, 4097
 stop_stream 0, 0, 500
-op_409f 1000
+resume_bgm 0, 0, 500 &
 op_40fa 50, 100, 0, 2
 op_3006 0
 op_40e7 0
@@ -416,10 +416,10 @@ call_external 3, {INFERNO_NET}, 4097
 op_40e4 1
 op_404e 1, add(op_4006(1), 1)
 op_40c8 {TRICK}
-op_409f 300
+stop_bgm 0, 0, 500
 call_external 3, {CELEBRATE}, 4097
 stop_stream 0, 0, 500
-op_409f 1000
+resume_bgm 0, 0, 500 &
 op_40fa 50, 0, 0, 2
 op_3006 0
 op_40e7 0

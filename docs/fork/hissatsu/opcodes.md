@@ -107,7 +107,8 @@ Complete reference for the SSD bytecode opcodes used by hissatsu, tactics, and m
 | `3014` | `load_se_bank` | `bank:int, name:str` | Loads `<name>.SEW` from `sound.pkb` into bank (`2` = hissatsu bank). |
 | `3015` | `play_se` | `bank:int, index:int, delay:frames?, interval:frames?, count:int?` | Plays SE `index` from `bank` (`0` = common, `2` = hissatsu bank), optionally repeated `count` times every `interval` ticks. |
 | `3018` | `stop_stream` | `slot:int, delay:frames, fade:int` | Stops the SAD stream after the delay, with a fade in milliseconds. |
-| `30F2` | `play_result_jingle` | *(none)* | Plays J06, J18 or J19 on stream 0. End it with `stop_stream 0, 0, 500` when the reaction goes straight to dialogue. |
+| `3075` | `resume_bgm` | `channel:int, delay:frames, fade:int` | Resumes the channel saved by `stop_bgm` with a fade in milliseconds. |
+| `30F2` | `play_result_jingle` | *(none)* | Plays J06, J18 or J19 on stream 0. Use `stop_bgm` and `resume_bgm` around the reaction. The shared gain (`409F`) also affects the jingle. End it with `stop_stream 0, 0, 500` before dialogue. |
 
 ## 9. Hissatsu Tactics Field Ops (`0x309D`, `0x310x`)
 
