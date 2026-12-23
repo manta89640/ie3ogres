@@ -1,4 +1,4 @@
-"""Check the packed Pacific State clips, the scoop, pop and diving heel strike and the four-beat samples."""
+"""Check the packed Pacific State clips, the scoop, pop and diving heel strike and the music edits."""
 
 import struct
 from unittest.mock import patch
@@ -16,6 +16,7 @@ def test_install():
     assert (cmd["category"], cmd["element"], cmd["flags"], cmd["partnerCount"]) == (7, 1, 1, 0)
     assert (cmd["tpCost"], cmd["power"]) == (48, 88)
     assert move.Store().load(move.ACT)["text"] == move.script()
+    assert move.script().count("move_sprite 0,") == 2
 
     def check(path, suffix, active=range(len(move.CUTS))):
         records = ctb.to_json(ctb.parse(api.read(path)))["records"][1:-1]
@@ -37,8 +38,18 @@ def test_volley():
         tracks = api.motion_json(path)["anims"][0]["joints"]
         return {node["name"]: track for node, track in zip(node_list(model), tracks, strict=True)}
 
+    def check_framing(f, point):
+        eye, target = move.camera(f)
+        axes = billboard(target, eye, move.roll(f))
+        ray = sub3(point, eye)
+        depth = -dot(ray, axes[6:])
+        assert abs(dot(ray, axes[:3])) < .36*depth and abs(dot(ray, axes[3:6])) < .28*depth, f
+
     ball = joints("model/obj/ball_nsbmd/ball00000001.nsbmd",
                   f"model/pac/bal_pac/bal{move.ACT}01.pac/02.nsbca")["waist"]["t"]
+    assert move.POP-move.FLICK <= 16 and move.HIT-move.LIFT <= 20
+    assert move.RELEASE-move.HIT == 1
+    assert ball[move.RELEASE+1][2] - ball[move.HIT][2] > 8
     for size in range(3):
         player = joints(f"model/char/pbb/pbb00{size:02}00.nsbmd", f"model/char/pcm/pcm{move.ACT}0{size}.pac/02.nsbca")
         left = ["leg3L", "leg2L", "leg1L", "waist", "root"]
@@ -55,6 +66,12 @@ def test_volley():
         for f in (move.FLICK, move.POP):
             stance = move.BOOT if f == move.FLICK else left
             assert abs(world_point(player, stance, f, [0, -1.55, 1])[1]) < .02
+        height = [world_point(player, ["waist", "root"], f)[1] for f in range(move.LIFT, move.HIT+1)]
+        assert height[1]-height[0] > 2.5
+        assert all(a-2*b+c < -.16 for a, b, c in zip(height, height[1:], height[2:]))
+        for f in range(move.LIFT+1, move.CUTS[4][1]):
+            for chain in (left, move.BOOT, ["waist", "root"]):
+                check_framing(f, world_point(player, chain, f))
         hips = world_point(player, ["waist", "root"], move.HIT)
         head = world_point(player, ["head", "chest", "waist", "root"], move.HIT)
         leg_length = sum(-player[bone]["t"][move.HIT][1] for bone in ("leg2R", "leg3R"))
@@ -67,11 +84,7 @@ def test_volley():
                 assert heel[2] < ball[f][2]
     assert ball[move.SKIP][1] == 2 and ball[move.SKIP-1][1] > 2 and ball[move.SKIP+1][1] > 2
     for f, pos in enumerate(ball):
-        eye, target = move.camera(f)
-        axes = billboard(target, eye)
-        ray = sub3(pos, eye)
-        depth = -dot(ray, axes[6:])
-        assert abs(dot(ray, axes[:3])) < .36*depth and abs(dot(ray, axes[3:6])) < .28*depth, f
+        check_framing(f, pos)
         if f > move.RELEASE:
             assert pos[2] > ball[f-1][2]
 
@@ -87,7 +100,8 @@ def test_bank():
             assert struct.unpack_from("<I", header, 32)[0] == 22050
             assert max(move.kit.dse_decode_adpcm(raw)) > 12000
             if name in ("call", "break", "flight"):
-                assert start == 58*len(samples) and abs(duration-58/30) < .01
+                end = {"call": move.POP, "break": move.HIT, "flight": move.FRAMES-1}[name]
+                assert abs(duration-(end-start)/30) < .01
                 samples.add(raw)
     assert len(samples) == 3
     assert move.script().count("play_se 2,") == len(move.CUES)

@@ -180,23 +180,23 @@ def stage(move):
             track.show(f, add3(eye, scale3(ray, depth)), axes, [w*depth, h*depth, 1])
 
         place(backdrop, 240, -.06, 0, .74, .62)
-        shift = .025*move.beat(f)-.45*move.ramp(f, 66, 89)
-        if f < 88:
+        shift = .025*move.beat(f)-.45*move.ramp(f, 51, 70)
+        if f < 69:
             place(column, 180, -.55+shift, 0, .43, .73)
-        size = .1*(1+.08*move.beat(f))*(1-move.ramp(f, 62, 76))
+        size = .1*(1+.08*move.beat(f))*(1-move.ramp(f, 49, 63))
         if size > 0:
             place(mark, 128, -.202, .135, size, size)
         pos = move.ball(f)
-        if f < 88 or f >= 130:
-            sheet.show(f, [0, -.3, 0 if f < 130 else 260], sc=53)
-        if 59 <= f < 124:
-            sweep = move.ramp(f, 61, 94)
+        if f < 69 or f >= 98:
+            sheet.show(f, [0, -.3, 0 if f < 98 else 260], sc=53)
+        if 45 <= f < 95:
+            sweep = move.ramp(f, 47, 74)
             height = 2+27*sweep+4*move.beat(f)*sweep
             depth = 48+18*sweep
             base = add3(target, scale3(back, -depth))
-            base[1] = -10+10*move.ramp(f, 86, 105)
-            base = add3(base, scale3(right, -13+17*move.ramp(f, 88, 120)))
-            tilt = billboard(base, eye, -14*move.ramp(f, 89, 108))
+            base[1] = -10+10*move.ramp(f, 68, 80)
+            base = add3(base, scale3(right, -13+17*move.ramp(f, 69, 91)))
+            tilt = billboard(base, eye, -14*move.ramp(f, 70, 81))
             lip.show(f, base, tilt, [height*1.38, height, 31])
             spray.show(f, base, tilt, [height*1.38, height, 17-6*move.beat(f)])
     save(move, 1, "sleeve", [sky, water, stamp, sea, foam], parts,
@@ -211,11 +211,11 @@ def vinyl(move):
     wax = paint("wax", 64, 64, INK, record)
     deck = Track("deck", move.FRAMES)
     parts.append((deck, wax, billboard_quad(2, 2)))
-    for f in range(32, 98):
+    for f in range(32, 77):
         base, tilt = move.deck(f)
-        spin = 5*f+9*max(0, f-61)
+        spin = 5*f+9*max(0, f-47)
         deck.show(f, base, author.mul3(author.euler([0, 0, spin]), author.mul3(author.axis(0, 90), tilt)),
-                  14*(1-move.ramp(f, 84, 98)))
+                  14*(1-move.ramp(f, 69, 77)))
     for i in range(3):
         ring = Track(f"press{i}", move.FRAMES, 30)
         parts.append((ring, disc if i != 1 else gold, billboard_quad(2, 2)))
@@ -226,16 +226,16 @@ def vinyl(move):
                 u = ((f-1-7*i)%22)/22
                 ring.show(f, [pos[0], .26+.12*i, pos[2]], author.euler([90, -6*f, 0]),
                           2.6+10*u, 30*(1-u*u))
-            elif f < 88:
+            elif f < 69:
                 base, tilt = move.deck(f)
                 radius = 10+3*i+1.6*move.beat(f)
                 normal = author.mul3(author.euler([90, 6*f, 0]), tilt)
                 ring.show(f, add3(base, [0, .2+i*.7, 0]), normal, radius, 28)
-            elif f < 108:
-                u = span(f, 87+3*i, 108)
+            elif f < 81:
+                u = span(f, 68+2*i, 81)
                 pos = [1, 10+37*u, 14]
                 ring.show(f, pos, author.euler([75, f*9, i*12-12]), 3+14*sin(pi*u), 28*(1-u))
-            elif f < 130:
+            elif f < 98:
                 age = span(f, move.HIT+i, move.HIT+9+i*2)
                 pos = add3(pos, [0, 0, -2-i])
                 ring.show(f, pos, billboard(pos, eye, 7*f+i*13), 3+i+age*21, 30*(1-age))
@@ -253,10 +253,10 @@ def vinyl(move):
     for i in range(2):
         wake = Track(f"echo{i}", move.FRAMES, 24)
         parts.append((wake, disc, billboard_quad(2, 2)))
-        for f in range(move.FLICK+3, 102):
+        for f in range(move.FLICK+3, 78):
             pos = move.ball(max(move.FLICK, f-2-3*i))
             eye = move.camera(f)[0]
-            wake.show(f, pos, billboard(pos, eye, 9*f), 2.5-.42*i, (23-9*i)*(1-move.ramp(f, 87, 102)))
+            wake.show(f, pos, billboard(pos, eye, 9*f), 2.5-.42*i, (23-9*i)*(1-move.ramp(f, 68, 78)))
     save(move, 2, "vinyl", [disc, gold, wax], parts)
 
 
@@ -292,10 +292,10 @@ def barrel(move):
     crest = Track("crest", move.FRAMES)
     parts = [(crest, water, curl())]
     scroll = {"crest": (False, .055)}
-    for f in range(152, move.FRAMES):
+    for f in range(123, move.FRAMES):
         pos = move.ball(f)
-        height = 13+9*move.ramp(f, 151, 166)+2*move.beat(f)
-        crest.show(f, add3(pos, [0, 0, -100]), author.euler([0, 0, 180+(f-151)*4]), [height, height, 98])
+        height = 13+9*move.ramp(f, 122, 137)+2*move.beat(f)
+        crest.show(f, add3(pos, [0, 0, -100]), author.euler([0, 0, 180+(f-122)*4]), [height, height, 98])
     for i in range(2):
         trail = Track(f"wake{i}", move.FRAMES)
         parts.append((trail, water, spiral(pi*i)))
@@ -332,9 +332,9 @@ def barrel(move):
     for i in range(8):
         drop = Track(f"drop{i}", move.FRAMES, 30)
         parts.append((drop, spray, billboard_quad(2, 2)))
-        for f in range(89, move.FRAMES):
+        for f in range(69, move.FRAMES):
             if f < move.HIT:
-                u = span(f, 89+i, 107+i)
+                u = span(f, 69+i, 80+i)
                 pos = [16*cos(i*2.4+u), 15+33*u, 15+11*sin(i*2.4+u)]
                 drop.show(f, pos, billboard(pos, move.camera(f)[0], i*13), [.34, 2.8, 1], 30*sin(pi*u))
                 continue
@@ -343,7 +343,7 @@ def barrel(move):
                 pos = add3(move.ball(move.SKIP), [(i-4)*u*7, (12+i%3*3)*4*u*(1-u), u*54])
                 drop.show(f, pos, billboard(pos, move.camera(f)[0], (i-4)*15), [.7, 2.6, 1], 30*(1-u*u))
                 continue
-            u = (f-move.HIT+3*i*move.ramp(f, 119, 130))%16/16
+            u = (f-move.HIT+3*i*move.ramp(f, 88, 98))%16/16
             a = 2.4*i+u*.84
             r = 2+u*(8+i%4*3)
             pos = add3(move.ball(f), [r*cos(a), r*sin(a), -u*12])
