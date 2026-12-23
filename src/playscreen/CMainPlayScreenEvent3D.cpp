@@ -253,6 +253,7 @@ void CMainPlayScreenEvent3D::init(void)
     cam->setDistance(FX32_CONST(60.0), 2, 0, FX32_ONE);
 
     this->rosterIndexed = FALSE;
+    this->clockFifths = 0;
     g3DGameChar->openFiles();
     g3DGameMapObject->openFile(0, true);
     g3DGameMapObject->openFile(2, true);
@@ -299,6 +300,18 @@ static void indexRosterModels(SFileData &file)
     file.size = size;
 }
 
+BOOL CPlayLoader::isHissatsuPlaying() const
+{
+    for (int i = 0; i < sizeof(scripts.threads) / sizeof(scripts.threads[0]); ++i) {
+        const CSceneScriptThread *thread = scripts.threads[i];
+        if (!thread || !thread->running || !thread->fileContext || thread->fileContext->type != SCRIPT_TYPE_ACTION) continue;
+        int code = thread->cutsceneAssetCode;
+        if (code == 100001 || code == 100002) continue;
+        if ((code >= 100000 && code < 110000) || (code >= 120010 && code < 120030)) return TRUE;
+    }
+    return FALSE;
+}
+
 void CMainPlayScreenEvent3D::update(BOOL param1)
 {
     (void)param1;
@@ -338,13 +351,15 @@ void CMainPlayScreenEvent3D::update(BOOL param1)
     if (gUtilGame->isEventPlaying()) {
         return;
     }
-    if (gPlayLoader.getEventId() == 0x1011) {
-        gUtilGame->setEventCameraMode(TRUE);
-        gUtilGame->setEventUiMode(TRUE);
-    } else {
-        gUtilGame->setEventCameraMode(FALSE);
-        gUtilGame->setEventUiMode(TRUE);
+    u32 previousTime = gGameData.matchTime;
+    gUtilGame->setEventCameraMode(gPlayLoader.getEventId() == 0x1011);
+    if (gGameData.matchTime > previousTime && gPlayLoader.isHissatsuPlaying()) {
+        u32 fifths = this->clockFifths + (gGameData.matchTime - previousTime);
+        gGameData.matchFlags -= fifths / 5;
+        gGameData.matchTime -= fifths / 5;
+        this->clockFifths = fifths % 5;
     }
+    gUtilGame->setEventUiMode(TRUE);
 }
 
 #ifdef NONMATCHING

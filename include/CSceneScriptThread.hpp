@@ -149,7 +149,7 @@ public:
     SScriptEvent *labels[8];
     SScriptEvent *events;
     int eventCount;
-    s32 unk13C;
+    s32 cutsceneAssetCode;
     int fileIdx;
     int functionNo;
     BOOL running;

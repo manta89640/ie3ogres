@@ -74,6 +74,7 @@ public:
     void buildSendSyncData(void);
 
 private:
-    BOOL rosterIndexed;
+    u8 rosterIndexed;
+    u8 clockFifths;
     u32 savedVisiblePlane;
 };

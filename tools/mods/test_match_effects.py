@@ -3,8 +3,11 @@
 import argparse
 import json
 import struct
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from ingame_capture import ROOT, OpeningMatchReplay, play_opening_match
+from test_mod_save import opening_fixture
 
 # Command, base act, number of local effect packs used by the normal block.
 BLOCKS = ((480, 109860, 2), (479, 109870, 3), (482, 109840, 3),
@@ -62,7 +65,13 @@ def check_block(core, command, act, count):
     effects = core.u32(core.address("g3DGameEffect"))
     allocator = core.address("gAllocator")
     expected = {act*100 + i for i in range(1, count + 1)}
-    core.run(200)
+    core.run(80)
+    clock = core.address("gGameData")
+    step = core.u16(core.address("gMatchFrameTimer") + 0xC0)
+    start = [core.u32(clock + offset) for offset in (0, 4)]
+    core.run(120)
+    elapsed = [core.u32(clock + offset) - value for offset, value in zip((0, 4), start)]
+    assert elapsed == [60 * step * 4 // 5] * 2, (command, "hissatsu clock", elapsed)
     ready = ready_effects(core, effects)
     assert expected <= ready, (command, "missing effects", expected - ready)
     free, largest = main_heap(core, allocator)
@@ -208,16 +217,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scan", choices=["custom", "all"], help="Also stage move scripts in the live encounter")
     args = parser.parse_args()
-    core = OpeningMatchReplay()
+    with TemporaryDirectory() as directory:
+        rom = Path(directory) / 'opening.nds'
+        opening_fixture(rom)
+        run_matches(OpeningMatchReplay(rom), args.scan)
+
+
+def run_matches(core, scan):
     play_opening_match(core, shoot=False)
     tap(core, 135, 30, 332)
     defending = core.save()
     for case in BLOCKS:
         core.load(defending)
         check_block(core, *case)
-    if args.scan:
+    if scan:
         core.load(defending)
-        check_moves(core, args.scan == "all")
+        check_moves(core, scan == "all")
 
 
 if __name__ == "__main__":

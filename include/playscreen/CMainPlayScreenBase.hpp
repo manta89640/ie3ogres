@@ -4,6 +4,7 @@
 #include <nitro.h>
 #include "CommonScreen.hpp"
 #include "CScreenManager.hpp"
+#include "CSceneScriptManager.hpp"
 #include "archive.hpp"
 // clang-format on
 
@@ -51,6 +52,10 @@ public:
     int queueScriptFunctions(int slot, int functionNo);
     BOOL startQueuedScripts(CScreenManager *manager);
     void setNextScenes(SceneType mainScene, SceneType subScene);
+    BOOL isHissatsuPlaying() const;
+
+    u8 loadState[0x90];
+    CSceneScriptManager scripts;
 };
 
 class CMainPlayScreenBase : public CommonMainScreen
