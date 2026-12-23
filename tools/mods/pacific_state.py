@@ -201,11 +201,12 @@ def camera(f):
         eye = [-49+18*u, 37+4*u, 14+37*u+follow]
         target = lerp3([0, 39, 21], pos, .32+.68*ramp(f, RELEASE, 92))
         return eye, add3(target, kit.shake(f, HIT, 2.2))
-    if f < 123:
-        u = span(f, 98, 122)
-        return add3(pos, [-37+17*u, 11-10*u, 12+19*u]), add3(pos, [0, -1, -4])
+    approach = span(f, 98, 122)
+    skim = [-37+17*approach, 11-10*approach, 12+19*approach]
     u = span(f, 123, FRAMES-1)
-    return add3(pos, [-13*(1-u)**2, 3*sin(tau*u), 26-14*u**3]), add3(pos, [0, 0, -1])
+    chase = [-13*(1-u)**2, 3*sin(tau*u), 26-14*u**3]
+    turn = ramp(f, SKIP+1, SKIP+11)
+    return add3(pos, lerp3(skim, chase, turn)), add3(pos, [0, turn-1, 3*turn-4])
 
 
 def roll(f):

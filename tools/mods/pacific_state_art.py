@@ -41,19 +41,33 @@ def painted_texture(name):
     return effectmodel.texture(name, width, height, indexed.tobytes(), alpha, palette, effectmodel.FORMAT_A3I5)
 
 
+WAKE_LENGTH = 11
+
+
 def curl():
-    quads = []
-
     def vertex(i, j):
-        u, v = i/22, j/5
-        angle = -.45+u*4.92
-        r = 1.14-.39*u+.09*sin(4*angle+v*3)
-        return ((-r*cos(angle), r*sin(angle), v-.045*u+.02*sin(3*angle)), (v*4, .8*sin(pi*u)), WHITE)
+        u, v = i/20, j/WAKE_LENGTH
+        angle = -.64-4.8*u
+        radius = 1.13-.38*u+.08*sin(4*angle+v*3)
+        point = (radius*cos(angle), radius*sin(angle), -.5*u+.18*sin(3*angle))
+        return (point, (-4*v, .8*sin(pi*u)), WHITE, f"curl{j}")
 
-    for j in range(5):
-        for i in range(22):
-            quads.append([vertex(i, j), vertex(i, j+1), vertex(i+1, j+1), vertex(i+1, j)])
-    return quads
+    return [[vertex(i, j), vertex(i+1, j), vertex(i+1, j+1), vertex(i, j+1)]
+            for j in range(WAKE_LENGTH) for i in range(20)]
+
+
+def roll_wake(move, crest, sections):
+    for f in range(move.SKIP, move.FRAMES):
+        crest.show(f, move.ball(f), alpha=31*move.ramp(f, move.SKIP, move.SKIP+11))
+        for lag, section in enumerate(sections):
+            tick = max(move.SKIP, f-lag)
+            x, y, z = move.ball(tick)
+            rise = move.ramp(tick, move.SKIP, move.SKIP+7)
+            open_water = move.ramp(f-.5*lag, move.SKIP+3, move.SKIP+21)
+            radius = 2+8*rise+11*open_water
+            twist = 6*(f-move.SKIP)+4*lag
+            section.show(f, [x, y*rise, z-2], author.axis(2, twist),
+                         [radius, .15+radius*rise, 8*rise])
 
 
 def spiral(phase):
@@ -343,10 +357,8 @@ def barrel(move):
     crest = Track("crest", move.FRAMES, scroll_u=.055)
     parts = [(crest, water, curl())]
     scroll = {"crest": (True, [0]*move.FRAMES)}
-    for f in range(123, move.FRAMES):
-        pos = move.ball(f)
-        height = 13+9*move.ramp(f, 122, 137)+2*move.beat(f)
-        crest.show(f, add3(pos, [0, 0, -100]), author.euler([0, 0, 180+(f-122)*4]), [height, height, 98])
+    sections = [Track(f"curl{i}", move.FRAMES) for i in range(WAKE_LENGTH+1)]
+    roll_wake(move, crest, sections)
     for i in range(2):
         trail = Track(f"wake{i}", move.FRAMES)
         parts.append((trail, ribbon, spiral(pi*i)))
@@ -402,7 +414,12 @@ def barrel(move):
             pos = add3(move.ball(f), [r*cos(a), r*sin(a), -u*12])
             eye = move.camera(f)[0]
             drop.show(f, pos, billboard(pos, eye, a*180/pi), [1.8+u, .45, 1], 30*(1-u*u))
-    save(move, 3, "tube", [water, veil, ribbon, splash, spray, star], parts, scroll)
+    # The shared wake joints need unit model scale. Keep the long trails in local coordinates.
+    for track, _, polygons in parts[1:]:
+        for polygon in polygons:
+            polygon[:] = [(scale3(pos, 1/16), uv, rgb) for pos, uv, rgb in polygon]
+        track.s = [scale3(scale, 16) for scale in track.s]
+    save(move, 3, "tube", [water, veil, ribbon, splash, spray, star], parts, scroll, bones=sections)
 
 
 def build(move):

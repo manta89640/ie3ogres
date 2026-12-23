@@ -90,20 +90,29 @@ def test_sleeve_art():
             assert min(alpha) == 7
 
 
-def test_breaker():
-    folder = f"effect3d/eff/eff{move.ACT}01.pac"
+def water_rig(folder):
     model = nsbmd.parse(api.read(folder+"/01.nsbmd"))["models"][0]
     tracks = api.motion_json(folder+"/03.nsbca")["anims"][0]["joints"]
     bones = {node["name"]: track for node, track in zip(model["nodes"], tracks, strict=True)}
     _, slots, draws = nsbmd.run_sbc(model)
-    sections = [f"rib{i}" for i in range(move.art.SECTIONS+1)]
-    for surface in ("lip", "edge", "churn", "sea"):
+
+    def joints_for(surface):
         draw = next(d for d in draws if model["shapes"][d["shape"]]["name"] == surface)
         shape = model["shapes"][draw["shape"]]
         triangles = nsbmd.run_display_list(shape["dl"], model["posScale"], draw["slot"])
         used = {v[-1] for tri in triangles for v in tri}
+        return [model["nodes"][slots[i]["node"]]["name"] for i in sorted(used)]
+
+    return bones, joints_for
+
+
+def test_breaker():
+    folder = f"effect3d/eff/eff{move.ACT}01.pac"
+    bones, joints_for = water_rig(folder)
+    sections = [f"rib{i}" for i in range(move.art.SECTIONS+1)]
+    for surface in ("lip", "edge", "churn", "sea"):
         expected = [f"swell{i}" for i in range(len(move.art.SWELL_X))] if surface == "sea" else sections
-        assert [model["nodes"][slots[i]["node"]]["name"] for i in sorted(used)] == expected
+        assert joints_for(surface) == expected
 
     def heights(f):
         return [bones[name]["t"][f-move.CUTS[1][1]][1] for name in sections]
@@ -129,6 +138,32 @@ def test_breaker():
         axes = billboard(target, eye, move.roll(f))
         ray = sub3(move.deck(f)[0], eye)
         assert dot(ray, axes[3:6]) > .24*dot(ray, axes[6:])
+
+
+def test_whirl():
+    folder = f"effect3d/eff/eff{move.ACT}03.pac"
+    start = move.CUTS[min(move.EFFECTS[3])][1]
+    materials = nsbma.decode(api.read(folder+"/04.nsbma"))["anims"][0]["materials"]
+    alpha = next(t for t in materials if t["name"] == "crest")["alpha"]["data"]
+    cut = move.CUTS[-1][1]-start
+    assert not any(alpha[:move.SKIP-start+1])
+    assert 0 < alpha[cut-1] < alpha[cut] < alpha[cut+1] < 31
+    assert alpha[-1] == 31 and all(0 <= b-a <= 5 for a, b in zip(alpha, alpha[1:]))
+
+    bones, joints_for = water_rig(folder)
+    sections = [f"curl{i}" for i in range(move.art.WAKE_LENGTH+1)]
+    assert joints_for("crest") == sections
+    for lag, name in enumerate(sections):
+        for f in range(move.SKIP, move.FRAMES):
+            x, y, z = bones[name]["t"][f-start]
+            bx, _, bz = move.ball(max(move.SKIP, f-lag))
+            assert abs(x-bx) < .005 and abs(z-(bz-2)) < .005
+            if f <= move.SKIP+lag:
+                assert abs(y) < .005
+
+    for f in range(move.SKIP, move.SKIP+12):
+        for current, following in zip(move.camera(f), move.camera(f+1)):
+            assert dist(sub3(following, move.ball(f+1)), sub3(current, move.ball(f))) < 2.5
 
 
 def test_impact_timing():
@@ -272,6 +307,7 @@ if __name__ == "__main__":
     test_effect_textures()
     test_sleeve_art()
     test_breaker()
+    test_whirl()
     test_impact_timing()
     test_volley()
     test_bank()
