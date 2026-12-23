@@ -26,6 +26,34 @@ def dialogue(script, messages):
         yield body.rstrip(b'\0').decode('cp932')
 
 
+def check_lodge_speakers(nodes):
+    def actions(sequence):
+        for node in sequence:
+            if 'block' in node:
+                yield from actions(node['block'])
+            else:
+                yield node
+
+    cast, depth = set(), {}
+    for node in actions(nodes):
+        op, args = node.get('op'), node.get('args', [])
+        if op == 0x301A:
+            speaker = args[1]['int']
+            assert speaker in cast and speaker in depth
+            assert depth[speaker] < 10, f'{speaker} speaks before walking into the group'
+        elif op in (0x3058, 0x3059, 0x305A, 0x3066) and args[1] == {'int':1}:
+            unit = args[0]['int']
+            if op == 0x3058:
+                cast.add(unit)
+            elif op in (0x305A, 0x3066):
+                assert unit in cast
+                depth[unit] = args[4]['fixed']
+            else:
+                cast.remove(unit)
+                del depth[unit]
+    assert not cast and not depth
+
+
 def test_exhibition():
     games = (ROOT / 'build/files/data_iz/logic/games.dat').read_bytes()
     assert struct.unpack_from('<HBBHH4xH6xI', games, arc.EXHIBITION*48) == (
@@ -37,7 +65,7 @@ def test_exhibition():
     bodies = {tree[i]['args'][0]['int']: tree[b]['block'] for i, _, b in functions(tree)}
     assert bodies[60][-1] == call(0x2023, 23)
     assert call(0x2017, 35) in bodies[61] and call(0x2017, 40) in bodies[62]
-    lobby, outcome = bodies[63], bodies[64]
+    lobby, victory = bodies[63], bodies[64]
     assert max(bodies) == 64 and lobby.count(arc.MARKER) == 1
     challenge = lobby[lobby.index(arc.MARKER):]
     assert [n for n in challenge if n.get('op') == 0x2023] == [call(0x2023, arc.EXHIBITION)]
@@ -45,10 +73,9 @@ def test_exhibition():
     assert challenge[-len(arc.kickoff()):] == arc.kickoff()
     assert arc.RESUME not in challenge and call(0x2018, 81200) not in challenge
     assert tree[-3] == call(0x3001, 64, 4115)
-    assert tree[-2] == call(0x6012, expr(0x7003, {'var':'G8'}, arc.AFTER_MATCH))
-    assert outcome[0] == call(0x6008, expr(0x7003, {'var':'G30'}, 1))
-    assert outcome[2] == call(0x600C, 1)
-    victory, retry = outcome[1]['block'], outcome[3]['block']
+    assert tree[-2] == call(0x6012, expr(0x7003, {'var':'G8'}, arc.AFTER_MATCH), expr(0x7003, {'var':'G9'}, 1))
+    check_lodge_speakers(challenge)
+    check_lodge_speakers(victory[:victory.index(arc.RESUME)])
     positions = {node['args'][0]['int']: node['args'][2:] for node in victory[:victory.index(arc.RESUME)]
                  if node.get('op') == 0x305A}
     leo, mirror = positions[arc.LEO], positions[arc.MIRROR]
@@ -59,18 +86,15 @@ def test_exhibition():
     assert fade < victory.index(call(0x3059, arc.MIRROR, 1)) < victory.index(arc.RESUME)
     assert victory.count(arc.RESUME) == 1 and victory[-1] == call(0x2013)
     assert victory.count(call(0x2018, 81200)) == 1
-    assert arc.RESUME not in retry and call(0x2018, 81200) not in retry
-    for path in (retry, victory):
-        assert path[path.index(call(0x6008, expr(0x7004, {'var':'G27'}, 0)))+1]['block'] == [
-            call(0x4073, {'var':'G27'}, 16)]
-    assert retry[-len(arc.kickoff()):] == arc.kickoff()
-    assert call(0x7001, {'ptr':'G30'}, 0) in arc.kickoff()
+    assert victory[victory.index(call(0x6008, expr(0x7004, {'var':'G27'}, 0)))+1]['block'] == [
+        call(0x4073, {'var':'G27'}, 16)]
+    assert call(0x7001, {'ptr':'G9'}, 0) in arc.kickoff()
     assert call(0x4073, arc.BIANCA, 7) in challenge
     assert call(0x4073, arc.TRICK, 10) in challenge
     assert not any(i.op == 0x403E and i.args[0] == (1, arc.MIRROR) for i in ssd.parse(script, False))
     lines = list(dialogue(script, messages))
     assert not any('ナイツオブクィーン' in line or 'ユニコーン' in line for line in lines)
-    print(f'{len(lines)} windows after Orpheus, direct Shroud challenge, retry and airport return checked')
+    print(f'{len(lines)} windows after Orpheus, lodge cast and victory-only airport return checked')
 
 
 def test_match():
@@ -79,11 +103,12 @@ def test_match():
     assert arc.match_script(scripts[34010000]) == (script, messages[arc.MATCH_SCRIPT])
     tree = arc.script_tree(script)
     bodies = {tree[i]['args'][0]['int']:tree[b]['block'] for i, _, b in functions(tree)}
-    for index in (39, 44):
-        body = bodies[index]
-        score = body.index(call(0x6008, expr(0x7005, expr(0x4006, 2), expr(0x4006, 1))))
-        assert body[score+1]['block'] == [call(0x7001, {'ptr':'G30'}, 1)]
-        assert body[score+3]['block'] == [call(0x7001, {'ptr':'G30'}, 3)]
+    assert bodies[44][-2:] == [call(0x7001, {'ptr':'G9'}, 1), call(0x200C)]
+    assert bodies[22][-2] == call(0x6008, expr(0x7006, expr(0x4006, 1), expr(0x4006, 2)))
+    game_over = bodies[22][-1]['block']
+    assert game_over[0] == call(0x7001, {'ptr':'G9'}, 3)
+    assert game_over[-3:] == [call(0x2000, 1, {'str':'go_01'}, 180), call(0x307C), call(0x4016, 1)]
+    assert call(0x200C) not in game_over
     assert not any(i.op in (0x40C9, 0x407F, 0x40BE) for i in ssd.parse(script, False))
     assert bodies[43][-1] == call(0x4067, 5)
     halftime = bodies[38]
@@ -133,7 +158,9 @@ def test_match():
         assert not any(n.get('op') in (0x3051, 0x3053, 0x3054) for n in nodes)
         reaction = nodes.index(call(0x3003, 3, moves[-1], 4097))
         assert nodes.index(call(0x404E, side, expr(0x7009, expr(0x4006, side), 1))) < reaction
-        assert nodes[reaction-1] == call(0x409F, 300) and nodes[reaction+1] == call(0x409F, 1000)
+        assert nodes[reaction-1] == call(0x409F, 300)
+        assert nodes[reaction+1:reaction+3] == [call(0x3018, 0, 0, 500), call(0x409F, 1000)]
+        assert not any(n.get('op') == 0x3013 for n in nodes)
     packed = ROOT/'build/files/data_iz/script'
     acts = dict(story.read_archive(*(packed / ('act.'+ext) for ext in ('pkb','pkh'))))
     for event in (arc.BLOOM, arc.BLOOM_KEEPER, arc.BLOOM_NET, arc.CONCEDE,

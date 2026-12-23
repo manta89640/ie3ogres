@@ -76,7 +76,8 @@ op(0x300F, "sprite_fullscreen", "sprite", "slot:slot", "Makes a sprite a 256x192
 op(0x3013, "stop_bgm", "sound", "channel:int, delay:frames, fade:int", "Stops BGM channel 0/1 after delay ticks with a fade (1000 or 1500 in the data).")
 op(0x3014, "load_se_bank", "sound", "bank:int, name:str", "Loads NAME.SEW as sound-effect bank (2 -> the hissatsu bank); waits until it is ready.")
 op(0x3015, "play_se", "sound", "bank:int, index:int, delay:frames?, interval:frames?, count:int?", "Plays sound effect index of bank (0 common, 2 the hissatsu .SEW) after delay, count times every interval ticks.")
-op(0x30F2, "play_result_jingle", "sound", "", "Plays J06/J18/J19.SAD depending on the match result.")
+op(0x3018, "stop_stream", "sound", "slot:int, delay:frames, fade:int", "Stops the SAD stream after a delay, fading over the specified milliseconds.")
+op(0x30F2, "play_result_jingle", "sound", "", "Plays J06/J18/J19.SAD on stream 0 according to the scoring side.")
 
 op(0x301F, "create_player", "player", "unit:unit, sub:int, quality:int", "Creates a player model slot for a unit (quality 1 = ps* high-detail models).")
 op(0x3020, "free_player", "player", "unit:unit, sub:int", "Releases a player model slot.")
