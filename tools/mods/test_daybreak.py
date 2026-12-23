@@ -1,7 +1,7 @@
 """Check the rooftop resources and their DS geometry and palette limits."""
 import struct
 
-from daybreak import DAYBREAK, stadium
+from daybreak import DAYBREAK, skyline, stadium
 from stadium import OBJECTS, model, nsbmd, nsbtx
 from test_st_marys import BUILT, check_stadium, packed
 
@@ -9,11 +9,13 @@ from test_st_marys import BUILT, check_stadium, packed
 def test_daybreak():
     mesh = stadium()
     sheets = {'birth', 'dawn', 'dream', 'radio', 'windows', 'sky', 'strip', 'girder', 'rail',
-              'love', 'club', 'city', 'beacon', 'tower', 'rain'}
+              'love', 'club', 'city', 'beacon', 'tower'}
     textures = check_stadium(DAYBREAK, mesh, 358014, sheets, night=True)
     assert (textures['sky']['width'], textures['sky']['height']) == (256, 128)
+    cap = [face for face in skyline() if len(face) == 3]
+    assert len({uv for face in cap for _, uv, _ in face}) == 1
     assert {name for name, t in textures.items() if t['format'] == 1} == {'birth', 'dawn'}
-    assert textures['rain']['transparent0'] and textures['beacon']['transparent0']
+    assert 'rain' not in textures and textures['beacon']['transparent0']
     assert {name for name, t in textures.items() if t['format'] == 6} == {'halo', 'reflection'}
     assert len(mesh['beacon']) == 4
     for panel in mesh['beacon']:

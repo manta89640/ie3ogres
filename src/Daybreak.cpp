@@ -6,21 +6,74 @@
 
 namespace Daybreak {
 
-enum Layer { Rain, Reflections, VerticalSign, HorizontalSign };
+enum Layer { Reflections, VerticalSign, HorizontalSign };
 
 static u32 texCoord(int s, int t)
 {
     return (u16)s | ((u32)t << 16);
 }
 
-// The stadium builder emits quads in bottom-left, bottom-right, top-right, top-left order.
-static u32 rainCoord(u32 frame, unsigned corner)
+struct RainBand {
+    int count;
+    int speed;
+    int length;
+    int opacity;
+    int width;
+};
+
+static void drawBand(const RainBand &band, unsigned depth, u32 frame, int alpha)
 {
-    int drift = (frame * 3) & (128 * 16 - 1);
-    int fall = (frame * 23) & (32 * 16 - 1);
-    int s = (corner == 1 || corner == 2) ? 2 * 128 * 16 : 0;
-    int t = corner < 2 ? 5 * 32 * 16 : 0;
-    return texCoord(s - drift, t - fall);
+    int opacity = (band.opacity * alpha + 15) / 31;
+    if (!opacity) return;
+    NNS_G3dGePolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE,
+                         56 + depth, opacity, GX_POLYGON_ATTR_MISC_NONE);
+    NNS_G3dGeBegin(GX_BEGIN_TRIANGLES);
+    for (int i = 0; i < band.count; ++i) {
+        // Each drop gets a new entry point after it clears the bottom edge.
+        u32 seed = (i + depth * 71 + 1) * 2654435769u;
+        u32 travel = frame * (band.speed + (seed >> 30)) + (seed >> 8);
+        int y = (int)(travel & 255) - 24;
+        if (y < 0 || y > 215) continue;
+        u32 pass = (travel >> 8) * 1664525u + seed;
+        pass ^= pass >> 16;
+        pass *= 2246822519u;
+        int slope = 5 + ((pass >> 8) & 3);
+        int x = (int)((pass >> 16) * 368 >> 16) - 104 + ((y * slope) >> 4);
+        if (x < 0 || x > 268) continue;
+        int length = band.length + ((pass >> 12) & 3);
+        int headX = (x - 128) * 32;
+        int headY = (96 - y) * 128 / 3;
+        int tailX = headX - length * slope * 2;
+        int tailY = headY + length * 128 / 3;
+        NNS_G3dGeColor(GX_RGB(12, 11, 19));
+        NNS_G3dGeVtx(tailX, tailY, -FX16_ONE / 2);
+        NNS_G3dGeColor(GX_RGB(25, 26, 31));
+        NNS_G3dGeVtxXY(headX - band.width, headY);
+        NNS_G3dGeVtxXY(headX + band.width, headY);
+    }
+    NNS_G3dGeEnd();
+}
+
+void drawRain(u32 frame, int alpha)
+{
+    static const RainBand bands[] = {
+        {36, 9, 4, 6, 18},
+        {24, 14, 8, 9, 21},
+        {12, 20, 13, 12, 24}
+    };
+    NNS_G3dGeMtxMode(GX_MTXMODE_PROJECTION);
+    NNS_G3dGePushMtx();
+    NNS_G3dGeIdentity();
+    NNS_G3dGeMtxMode(GX_MTXMODE_POSITION_VECTOR);
+    NNS_G3dGePushMtx();
+    NNS_G3dGeIdentity();
+    NNS_G3dGeTexImageParam(GX_TEXFMT_NONE, GX_TEXGEN_NONE, GX_TEXSIZE_S8, GX_TEXSIZE_T8,
+                           GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE, GX_TEXPLTTCOLOR0_USE, 0);
+    for (unsigned i = 0; i < 3; ++i) drawBand(bands[i], i, frame, alpha);
+    NNS_G3dGePopMtx(1);
+    NNS_G3dGeMtxMode(GX_MTXMODE_PROJECTION);
+    NNS_G3dGePopMtx(1);
+    NNS_G3dGeMtxMode(GX_MTXMODE_POSITION_VECTOR);
 }
 
 static u32 rippleCoord(u32 frame, unsigned quad, unsigned corner)
@@ -68,7 +121,6 @@ static void animateShape(NNSG3dResShpData *shape, Layer layer, u32 frame)
                 ++p;
                 break;
             case G3OP_TEXCOORD:
-                if (layer == Rain) *p = rainCoord(frame, vertex & 3);
                 if (layer == Reflections) *p = rippleCoord(frame, vertex / 4, vertex & 3);
                 ++vertex;
                 ++p;
@@ -90,18 +142,19 @@ static void animateShape(NNSG3dResShpData *shape, Layer layer, u32 frame)
     DC_FlushRange(words, shape->sizeDL);
 }
 
-void animate(NNSG3dResMdl *model, u32 frame)
+bool animate(NNSG3dResMdl *model, u32 frame)
 {
-    if (!model) return;
+    if (!model) return false;
     const NNSG3dResName *root = NNS_G3dGetNodeNameByIdx(&model->nodeInfo, 0);
-    if (!root || memcmp(root->name, "mv99g14", sizeof("mv99g14")) != 0) return;
+    if (!root || memcmp(root->name, "mv99g14", sizeof("mv99g14")) != 0) return false;
 
-    static const NNSG3dResName names[] = {{"rain"}, {"reflection"}, {"birth"}, {"dawn"}};
+    static const NNSG3dResName names[] = {{"reflection"}, {"birth"}, {"dawn"}};
     NNSG3dResShp *shapes = NNS_G3dGetShp(model);
-    for (int i = Rain; i <= HorizontalSign; ++i) {
+    for (int i = Reflections; i <= HorizontalSign; ++i) {
         int index = NNS_G3dGetShpIdxByName(shapes, &names[i]);
         if (index >= 0) animateShape(NNS_G3dGetShpDataByIdx(shapes, index), (Layer)i, frame);
     }
+    return true;
 }
 
 }

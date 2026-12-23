@@ -52,8 +52,9 @@ bool CModel::drawMap(int slot, fx32 mapScale, bool hasLocalMatrix)
         visible = testVisibility() != 0;
     }
     if (!visible) return false;
-    Daybreak::animate(renderObj->resMdl, gRenderStats.frames);
+    bool daybreak = Daybreak::animate(renderObj->resMdl, gRenderStats.frames);
     drawGeometry();
     drawShadow();
+    if (daybreak) Daybreak::drawRain(gRenderStats.frames, materialAlpha);
     return true;
 }

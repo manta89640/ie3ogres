@@ -55,7 +55,10 @@ def skyline():
         bottom = [edge(j, -12, .997, (1, .84, .95)) for j in (i, i+1)]
         rim = [edge(j, 211, .004, (1, 1, 1)) for j in (i, i+1)]
         walls.append(bottom + rim[::-1])
-        walls.append(rim + [((0, 425, 0), (i/4 + .38, .004), (.37, .32, .62))])
+        # Sample one dark texel so the panorama's top row doesn't stretch into rays.
+        night = (.5/256, .5/128)
+        cap = [(point, night, tint) for point, _, tint in rim]
+        walls.append(cap + [((0, 425, 0), night, (.37, .32, .62))])
     return walls
 
 
@@ -224,8 +227,7 @@ def stadium():
         for x, width, length, color in ((-48, 31, 91, pink), (-32, 23, 78, cyan), (15, 18, 87, pink),
                                          (38, 26, 103, orchid), (51, 20, 71, pink)):
             light('reflection', x-width, x+width, (.18, 17-length), (.18, 17), color)
-        band('rain', (10, 35), (156, 35), repeat=2, rows=5, bottom=.85)
-    # Draw the soft lights after the solid buildings and the rain.
+    # Draw the soft lights after the solid buildings.
     for name in ('halo', 'reflection'):
         surfaces[name] = surfaces.pop(name)
     return surfaces

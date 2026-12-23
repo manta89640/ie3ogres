@@ -52,13 +52,12 @@ def test_motion():
     stats = re.search(r'^\s*([0-9A-Fa-f]{8})\s+\w+\s+\.bss\s+gRenderStats\b', symbols, re.M)
     assert stats
     clock = int(stats[1], 16)
-    ticks = []
-    layers = ('rain', 'reflection', 'birth', 'dawn')
+    counters = core.bytes(clock+4, 12)
+    layers = ('reflection', 'birth', 'dawn')
     samples = {name: [] for name in layers}
     for _ in range(380):
         if read_status(core, config)[1] != 2:
             break
-        ticks.append(core.u32(clock))
         for name in layers:
             samples[name].append(bytes(core.mv[spans[name]]))
         core.run(1)
@@ -71,7 +70,7 @@ def test_motion():
     for name, frames in samples.items():
         original = vertices(shapes[name])
         unique = Counter(frames)
-        if name in ('rain', 'reflection'):
+        if name == 'reflection':
             assert len(unique) > 50, name
         else:
             assert len(unique) > 1 and unique[shapes[name]] > len(frames)*.9, name
@@ -85,11 +84,7 @@ def test_motion():
                 assert [v[2] for v in current] == [v[2] for v in original]
         print(name, len(unique), 'states')
 
-    rain = [vertices(data)[0][1][1] for data in samples['rain']]
-    # A refresh can land just before or after finishFrame increments the render clock.
-    for previous, phase, tick in zip(rain, rain[1:], ticks[1:]):
-        if phase != previous:
-            assert (160-phase) % 32 in {t*23/16 % 32 for t in (tick-1, tick)}, (tick, phase)
+    assert core.bytes(clock+4, 12) == counters, '3D render errors during Grand Fire'
     reflected = [v[1] for v in vertices(samples['reflection'][0])]
     assert len(set(reflected[::6])) >= 5
 

@@ -3,5 +3,6 @@
 #include <nnsys.h>
 
 namespace Daybreak {
-void animate(NNSG3dResMdl *model, u32 frame);
+void drawRain(u32 frame, int alpha);
+bool animate(NNSG3dResMdl *model, u32 frame);
 }
