@@ -227,15 +227,16 @@ def camera(f):
     if f < CHASE:
         wind = ramp(f, TURN, HIT)
         go = span(f, RELEASE, CHASE)
-        pan = 9.2*max(0, f-RELEASE) - 8*kit.ease_out(go)
+        pan = 9.2*max(0, f-RELEASE) + 4*kit.ease_out(go)
         eye = [55-4*wind+26*sin(pi*go)+8*pulse(f, 170, 11, 16), 48-14*wind, 36-37*wind+pan+31*go]
         target = [0, 43-7*wind-2*go+4*pulse(f, 171, 12, 15), 2+pan]
         return add3(eye, kit.shake(f, HIT, 1.25)), target
     if f < 227:
         u = span(f, CHASE, 227)
-        return add3(b, [39+13*u, 11-14*u, 22-19*u]), add3(b, [0, 0, -8-9*u])
+        return add3(b, [64-21*u, -9+14*u, 19-28*u]), add3(b, [0, 0, -4-3*u])
     u = span(f, 227, END)
-    return add3(b, [16*(1-u)**2, -2*(1-u), 66-61*u**2]), add3(b, [0, 0, -4*(1-u)])
+    pass_by = span(f, 238, END)
+    return add3(b, [48-23*u, 8-9*u, 42-39*u]), add3(b, [0, 0, 7-11*u-20*pass_by**2])
 
 
 def pack(folder, prefix, slot, files):
@@ -259,6 +260,10 @@ def motion():
         return clip_table([(n+suffix, a, b) for n,a,b in CUTS])
 
     def roll(f):
+        if f >= 227:
+            return -11*(1-ramp(f, 227, END))
+        if f >= CHASE:
+            return 9*span(f, CHASE, 226)
         return 6*pulse(f, 151, 13, 13)-5*pulse(f, HIT, 32, 20)
 
     rig = "model/pac/cmr/cmr10002000.pac/00.nsbmd"
@@ -397,6 +402,8 @@ def script():
         if first < CHASE:
             add(f'        play_player_clip L1, 0, "{n}_at_s0" &')
         add(f'        play_ball_clip 0, "{n}_bl" &')
+        if first == PLANT:
+            add("        op_3071 0.0, 2000.0, 0.0, 0.0 &", "        op_3081 0, 0 &", "        op_3083 L1, 0, 0 &")
         for slot, active in EFFECTS.items():
             if int(n) in active:
                 add(f"        set_effect_pos {slot}, 0.0, 0.0, 0.0 &", f'        play_effect_clip {slot}, "{n}_ef", 2 &')

@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 import resonance as move
 import resonance_art as art
+from effects import nsbma
 from hissatsu_kit import api, node_list, world_point
 from kaen_ippitsu_art import _extract_raw_wave
 from nitro import nsbtx
@@ -18,6 +19,8 @@ def test_command():
     assert (cmd["category"], cmd["element"], cmd["tpCost"], cmd["power"]) == (7, 1, 56, 98)
     assert not cmd["partnerCount"] and not cmd["conditionIdx"]
     assert move.Store().load(move.ACT)["text"] == move.script()
+    stage = move.script().split('play_ball_clip 0, "02_bl"')[1].split('op_3048 "02_cm"')[0]
+    assert "op_3071 0.0, 2000.0, 0.0, 0.0" in stage
 
 
 def test_nameplates():
@@ -58,6 +61,18 @@ def test_effect_art():
             assert model.startswith(expected["palette"], palette), name
             installed.add(name)
     assert installed == set(art.STOCK) | {"horizon", "profile"}
+
+
+def test_trail():
+    folder = f"effect3d/eff/eff{move.ACT}03.pac"
+    model = api.read(f"{folder}/01.nsbmd")
+    assert "profile" in nsbtx.read_tex0(model, nsbtx.find_tex0(model))["textures"]
+    anim = nsbma.decode(api.read(f"{folder}/04.nsbma"))["anims"][0]
+    alpha = {m["name"]: m["alpha"]["data"] for m in anim["materials"]}
+    for i, frame in enumerate(range(move.TURN, move.END+1)):
+        assert (alpha["odyssey"][i] > 0) == (frame > move.HIT)
+        for band in range(8):
+            assert (alpha[f"band{band}"][i] > 0) == (alpha["odyssey"][i] > 0)
 
 
 def test_clips():
@@ -157,6 +172,7 @@ if __name__ == "__main__":
     test_command()
     test_nameplates()
     test_effect_art()
+    test_trail()
     test_clips()
     test_original_motion()
     test_contact()
