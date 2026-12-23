@@ -126,7 +126,7 @@
 .public FUN_ov16_0210e694
 .public FUN_020554b0
 .public _ZN4Unit8getSpCmdEi
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public FUN_0204d2a4
 .public FUN_02055938
 .public FUN_02055274

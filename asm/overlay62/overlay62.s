@@ -2311,9 +2311,7 @@ _0211BFD8:
 	bne _0211C03C
 _0211C020:
 	bl FUN_ov16_020eef40
-	mov r1, r0
-	mov r0, r4
-	bl FUN_ov62_02120a48
+	bl _Z13IsCommandSeeni
 	mov r6, #1
 	cmp r0, #0
 	movne r6, #0
@@ -4644,7 +4642,7 @@ _0211E080:
 	bl FUN_ov16_020eef40
 	mov r1, r0
 	mov r0, r4
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 _0211E0CC:
 	add r5, r5, #1
 	cmp r5, #0x400
@@ -4791,7 +4789,7 @@ _0211E224:
 	bl FUN_ov16_020eef40
 	mov r1, r0
 	mov r0, r11
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 _0211E2F8:
 	add r6, r6, #1
 _0211E2FC:
@@ -7544,28 +7542,6 @@ FUN_ov62_02120a1c: ; 0x02120A1C
 	ldmfd sp!, {r4, pc}
 _02120A44: .word gAllocator
 	arm_func_end FUN_ov62_02120a1c
-
-	arm_func_start FUN_ov62_02120a48
-FUN_ov62_02120a48: ; 0x02120A48
-	cmp r1, #0x1e0
-	movgt r0, #0
-	bxgt lr
-	cmp r1, #0
-	movlt r0, #0
-	bxlt lr
-	mov r2, r1, lsr #0x1f
-	rsb r0, r2, r1, lsl #29
-	ldr r3, _02120A8C ; =0x020A1612
-	add r2, r2, r0, ror #29
-	mov r0, #1
-	mov r2, r0, lsl r2
-	ldrb r1, [r3, r1, asr #3]
-	and r2, r2, #0xff
-	tst r2, r1
-	moveq r0, #0
-	bx lr
-_02120A8C: .word unk_020A1612
-	arm_func_end FUN_ov62_02120a48
 
 	arm_func_start FUN_ov62_02120a90
 FUN_ov62_02120a90: ; 0x02120A90

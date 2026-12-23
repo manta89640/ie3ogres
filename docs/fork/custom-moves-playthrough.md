@@ -1,0 +1,21 @@
+# Great Valley playthrough audit
+
+Tested on 2026-12-23 on `custom-moves`. The playable build is `build/ie3ogre.jp.nds`. Its SHA-1 was `a1e044c6590bf5f50b8eacaa3007c834c0c56aee`. The release starts with Kanon on Future Street. Great Valley joins at the chapter 1 team selection.
+
+## Findings and fixes
+
+| Area | What went wrong | What changed |
+| --- | --- | --- |
+| Little Gigant final | The opening sequence tried to turn and move Gouenji while he was benched. The lower screen stayed black for over 5,000 frames despite input. | The scene keeps each named starter when available. Otherwise it uses the on-field keeper or forward. The movie, opposition goal and return to play ran in melonDS. |
+| Selection matches | Both sides share a script with camera, movement and ball commands for players who can be absent. | Those commands can use the corresponding formation positions. Both choices reached open play. |
+| Chapter 4 | Match 9 moved Kidou without checking he was on the pitch. | The same starter check now covers Kidou in the scripted sequence. |
+| Movie gallery | Winning with a custom lineup could skip the only unlocks for movies 23, 26, 27 and 40. | The victory events also grant these unlocks, alongside the existing move rewards. |
+| Save data | The binder holds 480 bits, indexed 0–479. Recruiting a player with Fire Hashira (480) changed the adjacent versus ground from 66 to 67. | Both menu readers and the writer use the saved array size. The same recruitment kept ground 66. Move slots still store IDs through 499. IDs 480 and above have no individual seen flag in this save format. |
+
+## Verification and limits
+
+- Built the mod and checked the shipped event, text, match and action archives against the ROM. Checked block pairs and expression references in 3,624 events, 83 match scripts and 666 actions.
+- Booted the normal prologue to free movement. In a separate melonDS fixture, staged matches 3, 4, 6, 7, 9, 10, 11, 12, 15 and 17 with the Great Valley eleven. All reached live play. Rechecked 9 and 17 after the binder change.
+- Ran the player, formation, recruitment, route, kit, stadium, movement, skill and shot checks. The match replay covered six block transitions and 468 staged move scripts. Two stock effect references (10259010 and 10415010) were already absent and are allowed by the existing test. No related progression failure was observed.
+- Round-tripped a synthetic save with Great Valley, high move IDs and both route banks. Both copies validated. Run `.venv/bin/python tools/mods/test_mod_save.py --replay` for the save and recruitment checks. This uses the local melonDS wrapper and the pre-prologue-restoration event archive from `a658a47eb` in a temporary ROM.
+- These were targeted tests. A continuous campaign, all match outcomes, physical hardware and an in-game save and reload at every chapter remain unverified.

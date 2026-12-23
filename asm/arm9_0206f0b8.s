@@ -6907,26 +6907,6 @@ _02074A24: .word unk_020B9DD4
 _02074A28: .word unk_020B9DD8
 	arm_func_end FUN_020748c8
 
-	arm_func_start FUN_02074a2c
-FUN_02074a2c: ; 0x02074A2C
-	cmp r1, #0x1e0
-	bxgt lr
-	cmp r1, #0
-	bxlt lr
-	mov r2, r1, lsr #0x1f
-	rsb r0, r2, r1, lsl #29
-	ldr r3, _02074A68 ; =0x020A1612
-	add r2, r2, r0, ror #29
-	mov r0, #1
-	mov r0, r0, lsl r2
-	ldrb r2, [r3, r1, asr #3]
-	and r0, r0, #0xff
-	orr r0, r2, r0
-	strb r0, [r3, r1, asr #3]
-	bx lr
-_02074A68: .word unk_020A1612
-	arm_func_end FUN_02074a2c
-
 	.rodata
 	.global unk_0208C504
 unk_0208C504:

@@ -21356,7 +21356,7 @@ _020CF548:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r11
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r5, r5, #1
 _020CF564:
 	cmp r5, #6
@@ -21893,7 +21893,7 @@ _020CFD30: .word unk_020A1278
 _020CFD34: .word unk_020A1240
 _020CFD38: .word unk_020A12C0
 _020CFD3C: .word unk_020A1540
-_020CFD40: .word unk_020A1612
+_020CFD40: .word gCommandBinder
 _020CFD44: .word unk_020A1640
 _020CFD48: .word unk_020A1664
 _020CFD4C: .word unk_020A17A8
@@ -22206,7 +22206,7 @@ _020D01C8:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	ldr r0, _020D09D8 ; =gLogicThink
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r7, r7, #1
 _020D01E4:
 	cmp r7, #6
@@ -22648,7 +22648,7 @@ _020D086C:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r7, r7, #1
 _020D0888:
 	cmp r7, #6
@@ -22738,7 +22738,7 @@ _020D09B8: .word unk_020A1278
 _020D09BC: .word unk_020A1240
 _020D09C0: .word unk_020A12C0
 _020D09C4: .word unk_020A1540
-_020D09C8: .word unk_020A1612
+_020D09C8: .word gCommandBinder
 _020D09CC: .word unk_020A1640
 _020D09D0: .word unk_020A1664
 _020D09D4: .word unk_020A17A8
@@ -23678,7 +23678,7 @@ _020D17AC:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r5
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r7, r7, #1
 _020D17C8:
 	cmp r7, #6
@@ -24026,7 +24026,7 @@ _020D1CC4: .word unk_020A1278
 _020D1CC8: .word unk_020A1240
 _020D1CCC: .word unk_020A12C0
 _020D1CD0: .word unk_020A1540
-_020D1CD4: .word unk_020A1612
+_020D1CD4: .word gCommandBinder
 _020D1CD8: .word unk_020A1640
 _020D1CDC: .word unk_020A1664
 _020D1CE0: .word unk_020A17A8

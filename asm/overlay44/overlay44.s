@@ -4992,7 +4992,7 @@ _0211E454:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r5
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r4, r4, #1
 _0211E470:
 	cmp r4, #6

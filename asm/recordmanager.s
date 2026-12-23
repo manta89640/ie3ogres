@@ -2798,7 +2798,7 @@ _020626B4: .word unk_020A1278
 _020626B8: .word unk_020A1240
 _020626BC: .word unk_020A12C0
 _020626C0: .word unk_020A1540
-_020626C4: .word unk_020A1612
+_020626C4: .word gCommandBinder
 _020626C8: .word unk_020A1640
 _020626CC: .word unk_020A1664
 _020626D0: .word unk_020A17A8
@@ -3400,7 +3400,7 @@ _02062F4C: .word unk_020A1278
 _02062F50: .word unk_020A1240
 _02062F54: .word unk_020A12C0
 _02062F58: .word unk_020A1540
-_02062F5C: .word unk_020A1612
+_02062F5C: .word gCommandBinder
 _02062F60: .word unk_020A1640
 _02062F64: .word unk_020A1664
 _02062F68: .word unk_020A17A8

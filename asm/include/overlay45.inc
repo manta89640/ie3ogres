@@ -146,7 +146,7 @@
 .public FUN_0204fca0
 .public FUN_0204fd68
 .public _ZN4Unit8getSpCmdEi
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public unk_0209A3E0
 .public FUN_02071fac
 .public _ZN10CAllocator8allocateEmii

@@ -1,0 +1,80 @@
+"""Round-trip Great Valley and both custom routes through the game's save schema."""
+import argparse
+import mmap
+import shutil
+import struct
+import subprocess
+import tempfile
+from pathlib import Path
+
+import iesave
+from great_valley import DATA, FORMATION, ROOT, TEAM, UNITS, WEAR
+
+
+def check_save():
+    lineup = UNITS[:11] + (1, 3, 30, 10, 2381)
+    fields = iesave.chapter1_candidate(lineup=lineup)
+    team = 'data.TeamData.team_info.'
+    game = 'data.saveGameData.'
+    expected = {
+        team+'tir.teamNo': TEAM, team+'tir.wearNo_': WEAR, team+'tir.fmtNormal': FORMATION,
+        team+'fmtWc': FORMATION, team+'tir.unitno_captain': lineup[0],
+        game+'cmd_binder[59]': 128, game+'vs_ground': 66,
+        game+'matchResultData[0].result_ary[23].battleData': 1 << 5,
+        game+'matchResultData[0].gameOK[0]': 0xff << 21,
+        game+'matchResultData[1].result_ary[26].battleData': 3 << 2,
+        game+'matchResultData[1].result_ary[27].battleData': 2 << 13,
+        game+'matchResultData[1].gameOK[1]': 1 << 27,
+    }
+    for slot, unit in enumerate(lineup):
+        expected[f'data.TeamData.team_member[0].unitno_[{slot}]'] = unit
+    for slot, command in enumerate((479, 480, 481, 499)):
+        expected[f'data.UnitData.unit_save[0].spCmd_[{slot}]'] = command
+    saved = iesave.parse(iesave.build(fields | expected))
+    assert saved['_problems'] == {0: [], 1: []}
+    for key, value in expected.items():
+        assert saved[key] == value, (key, saved[key], value)
+
+
+def opening_fixture(rom):
+    """Restore the opening-match shortcut in a temporary copy for the recorded inputs."""
+    shutil.copyfile(ROOT / 'build/ie3ogre.jp.nds', rom)
+    with rom.open('r+b') as file, mmap.mmap(file.fileno(), 0) as image:
+        fat, size = struct.unpack_from('<II', image, 0x48)
+        spans = list(struct.iter_unpack('<II', image[fat:fat+size]))
+        end = max(stop for _, stop in spans)
+        for ext in ('pkb', 'pkh'):
+            path = DATA / 'script' / f'eve.{ext}'
+            current = path.read_bytes()
+            offset = image.find(current)
+            assert offset > 0
+            entry = spans.index((offset, offset + len(current)))
+            fixture = subprocess.check_output(['git', 'show', f'a658a47eb:{path.relative_to(ROOT)}'], cwd=ROOT)
+            start = (end + 511) & ~511
+            end = start + len(fixture)
+            assert end <= len(image)
+            image[start:end] = fixture
+            struct.pack_into('<II', image, fat + entry * 8, start, end)
+
+
+def check_recruitment(rom):
+    from ingame_capture import OpeningMatchReplay, play_opening_match
+
+    core = OpeningMatchReplay(rom)
+    play_opening_match(core, shoot=False)
+    binder = core.address('gCommandBinder')
+    assert core.u8(binder + 59) & 128, 'Move 479 missing from binder'
+    assert core.u16(binder + 60) == 66, 'Move 480 changed vs_ground during recruitment'
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--replay', action='store_true', help='Also stage Great Valley recruitment in melonDS')
+    args = parser.parse_args()
+    check_save()
+    if args.replay:
+        with tempfile.TemporaryDirectory() as temp:
+            rom = Path(temp) / 'recruitment.nds'
+            opening_fixture(rom)
+            check_recruitment(rom)
+    print('Mod save checks passed')

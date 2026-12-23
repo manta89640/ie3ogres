@@ -299,7 +299,7 @@
 .public gActiveUnitMan
 .public _ZN11CLogicThink11recruitUnitEitihib
 .public _ZN4Unit8getSpCmdEi
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public FUN_02055938
 .public FUN_02055274
 .public FUN_02056a88
@@ -14099,7 +14099,7 @@ _02109D50:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r6
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r4, r4, #1
 	cmp r4, #6
 	blt _02109D50
@@ -14162,7 +14162,7 @@ _02109E34:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r9, r9, #1
 _02109E50:
 	cmp r9, #6
@@ -14843,7 +14843,7 @@ FUN_ov16_0210a748: ; 0x0210A748
 	bne _0210A7F0
 	ldr r1, [sp, #4]
 	mov r0, r6
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	b _0210A7F0
 _0210A7EC:
 	mov r4, r6

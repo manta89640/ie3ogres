@@ -43,7 +43,7 @@
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit9getUnitIdEv
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public _ZN4Unit12getRawUnitIdEv
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN11CLogicThink14getCommandInfoEi
@@ -75,7 +75,7 @@
 .public _ZN10C3DSprFile9uploadTexEiPvmhii
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public gFont12Manager
-.public unk_020A1612
+.public _Z13IsCommandSeeni
 .public FUN_ov16_020f5868
 .public _ZN14CSprButtonCtrl6isBusyEv
 .public FUN_ov16_0210e15c

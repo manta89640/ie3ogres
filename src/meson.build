@@ -20,6 +20,7 @@ ie3ogre_cpp += files(
     'script/CSceneScriptManager.cpp',
     'script/CSceneScriptFileContext.cpp',
     'CLogicThinkScout.cpp',
+    'CLogicThinkCommandBinder.cpp',
     'CThinkManagerMini.cpp',
     'CThinkManager.cpp',
     'C3DDevice.cpp',

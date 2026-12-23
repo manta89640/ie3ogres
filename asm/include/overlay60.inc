@@ -142,7 +142,7 @@
 .public FUN_ov16_02117514
 .public FUN_ov16_02117598
 .public _ZN4Unit8getSpCmdEi
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public FUN_0204fd68
 .public FUN_0205019c
 .public _ZN4Unit12getUniformNoEi

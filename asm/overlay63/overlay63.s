@@ -6352,7 +6352,7 @@ _0211FAF0:
 _0211FB00:
 	ldr r0, _0211FB1C ; =gLogicThink
 	mov r1, r5
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	mov r0, #1
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0211FB14:

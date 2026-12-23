@@ -148,6 +148,7 @@ public:
     int getMatchType(void);
     u16 getMatchFieldId(void);
     SCommandInfo *getCommandInfo(int cmdId);
+    void markCommandSeen(int cmdId);
     int getSlotPartnerCount(Unit *unit, int slot);
     BOOL resolveCommandPartners(Unit *unit, int cmdId, u16 partners[2]);
     BOOL resolveSlotPartners(Unit *unit, int slot, u16 partners[2], BOOL onField);

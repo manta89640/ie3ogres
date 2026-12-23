@@ -76,7 +76,7 @@
 .public unk_020A1240
 .public unk_020A12C0
 .public unk_020A1540
-.public unk_020A1612
+.public gCommandBinder
 .public unk_020A1664
 .public unk_020A17A8
 .public gRpgWorld

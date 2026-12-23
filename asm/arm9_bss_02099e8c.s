@@ -774,8 +774,8 @@ unk_020A1608:
 	.global unk_020A160C
 unk_020A160C:
 	.space 0x06
-	.global unk_020A1612
-unk_020A1612:
+	.global gCommandBinder
+gCommandBinder:
 	.space 0x2E
 	.global unk_020A1640
 unk_020A1640:

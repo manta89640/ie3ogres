@@ -105,7 +105,7 @@
 .public gFont12Manager
 .public FUN_02049ea4
 .public FUN_ov16_020ee16c
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public FUN_0204aa60
 .public _ZN11CLogicThink19getSlotPartnerCountEP4Uniti
 .public _ZN11CLogicThink19resolveSlotPartnersEP4UnitiPti

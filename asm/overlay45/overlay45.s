@@ -6768,7 +6768,7 @@ _0211FC00:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r5, r5, #1
 	cmp r5, #6
 	blt _0211FC00

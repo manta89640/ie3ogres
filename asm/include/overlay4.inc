@@ -446,7 +446,7 @@
 .public FUN_02055d68
 .public FUN_0204c680
 .public _ZN4Unit8getSpCmdEi
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public FUN_020553c0
 .public FUN_0205545c
 .public FUN_02055938
@@ -474,7 +474,7 @@
 .public unk_020A1278
 .public unk_020A1240
 .public unk_020A12C0
-.public unk_020A1612
+.public gCommandBinder
 .public unk_020A1664
 .public unk_020A17A8
 .public gActiveUnitMan

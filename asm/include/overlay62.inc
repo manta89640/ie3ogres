@@ -95,7 +95,7 @@
 .public FUN_ov16_020edec4
 .public FUN_ov131_0213b0b0
 .public FUN_ov16_020ee58c
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public _Z14GetUserTeamIdxv
 .public _ZN11CLogicThink11getTeamInfoEi
 .public MIi_CpuClear16
@@ -158,7 +158,7 @@
 .public FUN_ov16_020eebb0
 .public _ZN11CLogicThink17equipUnitItemByNoEttii
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
-.public unk_020A1612
+.public _Z13IsCommandSeeni
 .public _ZdlPv
 .public _ZNSs7replaceEmmRKSsmm
 .public strlen

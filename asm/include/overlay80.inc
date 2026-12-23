@@ -142,7 +142,7 @@
 .public _ZN4Unit14getPositionIdxEi
 .public _u32_div_f
 .public _ZN4Unit8getSpCmdEi
-.public FUN_02074a2c
+.public _ZN11CLogicThink15markCommandSeenEi
 .public printf
 .public abort
 .public memmove

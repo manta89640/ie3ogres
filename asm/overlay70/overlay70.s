@@ -1228,7 +1228,7 @@ _0211B094:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r4
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r9, r9, #1
 	cmp r9, #6
 	blt _0211B094
@@ -1351,7 +1351,7 @@ _0211B244:
 	beq _0211B268
 	ldr r0, _0211B4A0 ; =gLogicThink
 	mov r1, r9
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 _0211B268:
 	ldrh r3, [r10, #0xee]
 	mov r0, r6
@@ -1374,19 +1374,18 @@ _0211B268:
 	strb r12, [r3, #0xccd]
 	bl FUN_0204b0c4
 	ldrh r3, [r10, #0xee]
-	mov r1, r9
 	mla r2, r3, r4, r10
 	strb r0, [r2, #0xcce]
 	ldrb r2, [r6, #0xa]
 	ldrh r3, [r10, #0xee]
-	mov r0, r10
+	mov r0, r9
 	and r2, r2, #0x7f
 	mul r6, r3, r4
 	ldrb r3, [r5, r6]
 	bic r3, r3, #0x7f
 	orr r2, r3, r2
 	strb r2, [r5, r6]
-	bl FUN_ov70_0211d990
+	bl _Z13IsCommandSeeni
 	ldrh r1, [r10, #0xee]
 	mov r0, r0, lsl #0x1f
 	mul r2, r1, r4
@@ -4119,28 +4118,6 @@ FUN_ov70_0211d7dc: ; 0x0211D7DC
 _0211D988: .word g3DPlaneCtrl
 _0211D98C: .word gFont12Manager
 	arm_func_end FUN_ov70_0211d7dc
-
-	arm_func_start FUN_ov70_0211d990
-FUN_ov70_0211d990: ; 0x0211D990
-	cmp r1, #0x1e0
-	movgt r0, #0
-	bxgt lr
-	cmp r1, #0
-	movlt r0, #0
-	bxlt lr
-	mov r2, r1, lsr #0x1f
-	rsb r0, r2, r1, lsl #29
-	ldr r3, _0211D9D4 ; =0x020A1612
-	add r2, r2, r0, ror #29
-	mov r0, #1
-	mov r2, r0, lsl r2
-	ldrb r1, [r3, r1, asr #3]
-	and r2, r2, #0xff
-	tst r2, r1
-	moveq r0, #0
-	bx lr
-_0211D9D4: .word unk_020A1612
-	arm_func_end FUN_ov70_0211d990
 
 	arm_func_start FUN_ov70_0211d9d8
 FUN_ov70_0211d9d8: ; 0x0211D9D8

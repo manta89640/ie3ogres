@@ -123,3 +123,4 @@ public:
 };
 
 extern CGameData gGameData;
+BOOL IsCommandSeen(int cmdId);

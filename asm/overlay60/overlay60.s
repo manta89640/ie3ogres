@@ -3320,7 +3320,7 @@ _0211CD68:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	mov r0, r5
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r6, r6, #1
 _0211CD84:
 	cmp r6, #6
@@ -3559,7 +3559,7 @@ _0211D0E8:
 	bl _ZN4Unit8getSpCmdEi
 	mov r1, r0
 	ldr r0, _0211D128 ; =gLogicThink
-	bl FUN_02074a2c
+	bl _ZN11CLogicThink15markCommandSeenEi
 	add r6, r6, #1
 _0211D104:
 	cmp r6, #6
