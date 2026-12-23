@@ -20,7 +20,7 @@ def test_install():
     assert (cmd["tpCost"], cmd["power"]) == (48, 88)
     assert move.Store().load(move.ACT)["text"] == move.script()
     assert move.script().count("move_sprite 0,") == 2
-    assert move.script().index('"05_at_s0"') < move.script().index("move_sprite 0, -104") < move.script().index('"06_at_s0"')
+    assert move.script().index('"04_at_s0"') < move.script().index("move_sprite 0, -104") < move.script().index('"05_at_s0"')
 
     def check(path, suffix, active=range(len(move.CUTS))):
         records = ctb.to_json(ctb.parse(api.read(path)))["records"][1:-1]
@@ -62,9 +62,11 @@ def test_effect_textures():
     sources = {
         1: [(10403001, "eff104030_01"), (10045002, "nami_awa"), (10420001, "eff104200_07"),
             (10403001, "eff104030_05"), (10045002, "nami_giza")],
-        2: [(10418001, "pala_impact_05"), (10222001, "ryusei_circle")],
+        2: [(10418001, "pala_impact_05"), (10222001, "ryusei_circle"),
+            (10006001, "grenade_s_04"), (10011001, "snake_s_05")],
         3: [(10403001, "eff104030_03"), (10146001, "w_veil_02"), (10248001, "eff102480_02"),
-            (10319001, "tsunami_w_05"), (10319001, "tsunami_w_06"), (10080001, "megane_impact")],
+            (10319001, "tsunami_w_05"), (10319001, "tsunami_w_06"), (10080001, "megane_impact"),
+            (10403001, "eff104030_01"), (10045002, "nami_awa")],
     }
     for slot, textures in sources.items():
         path = f"effect3d/eff/eff{move.ACT}0{slot}.pac/01.nsbmd"
@@ -120,17 +122,30 @@ def test_breaker():
     assert max(heights(52)) < 8
     assert heights(65)[-1] > 45
     assert heights(78)[-1] < heights(78)[move.art.SECTIONS//2]-25
+    assert heights(move.RELEASE)[-1] < 12
+    assert max(heights(move.CUTS[3][2])) < max(heights(move.HIT))*.6
 
     materials = nsbma.decode(api.read(folder+"/04.nsbma"))["anims"][0]
     sea = next(t for t in materials["materials"] if t["name"] == "sea")
     frames = move.FRAMES-move.CUTS[1][1]
     assert sea["alpha"]["data"] == [31]*frames
+    for name in ("edge", "lip"):
+        alpha = next(t for t in materials["materials"] if t["name"] == name)["alpha"]["data"]
+        assert all(alpha[f-move.CUTS[1][1]] == 31 for f in range(move.LIFT, move.CUTS[4][1]+6))
+        assert not any(alpha[move.SKIP-move.CUTS[1][1]:])
+    chase = move.CUTS[4][1]-move.CUTS[1][1]
+    assert all(dist(bones[name]["t"][chase-1], bones[name]["t"][chase]) < 6 for name in sections)
     for i, x in enumerate(move.art.SWELL_X):
         row = bones[f"swell{i}"]
         assert all(min(scale) > 0 for scale in row["s"])
         levels = [point[1] for point in row["t"]]
         if abs(x) <= 18:
-            assert all(abs(h+.3) < .001 for h in levels)
+            skip = move.SKIP-move.CUTS[1][1]
+            assert all(abs(h+.3) < .001 for h in levels[:skip-5])
+            if x == 0:
+                assert levels[skip] < -1
+            else:
+                assert levels[skip+3] > 1
         else:
             assert max(levels)-min(levels) > 1
     for f in range(move.CUTS[2][1], move.LIFT+1):
@@ -153,6 +168,16 @@ def test_whirl():
     bones, joints_for = water_rig(folder)
     sections = [f"curl{i}" for i in range(move.art.WAKE_LENGTH+1)]
     assert joints_for("crest") == sections
+    ridges = [f"ridge{i}" for i in range(move.art.WAKE_LENGTH+1)]
+    assert joints_for("bank") == joints_for("foam") == ridges
+    for lag, name in enumerate(ridges):
+        row = bones[name]
+        for f in range(move.SKIP+lag, move.FRAMES):
+            x, _, z = row["t"][f-start]
+            bx, _, bz = move.ball(f-lag)
+            assert dist((x, z), (bx, bz)) < .005
+        if lag == 3:
+            assert row["s"][move.SKIP+lag-start][1] > 4
     for lag, name in enumerate(sections):
         for f in range(move.SKIP, move.FRAMES):
             x, y, z = bones[name]["t"][f-start]
@@ -167,13 +192,23 @@ def test_whirl():
 
 
 def test_impact_timing():
+    assert move.CUTS[3][1] == move.LIFT+1 and move.CUTS[3][2] > move.RELEASE
+    for f in range(move.LIFT-2, move.HIT-1):
+        eye, target = move.camera(f)
+        next_eye, next_target = move.camera(f+1)
+        assert dist(eye, next_eye) < 8.5 and dist(target, next_target) < 3
+    path = f"effect3d/eff/eff{move.ACT}02.pac/04.nsbma"
+    materials = nsbma.decode(api.read(path))["anims"][0]["materials"]
+    opacity = {m["name"]: m["alpha"]["data"] for m in materials}
+    assert max(opacity["gather"][:move.HIT]) > 20 and not any(opacity["gather"][move.HIT:])
+    assert not any(opacity["release"][:move.HIT+2]) and opacity["release"][move.RELEASE] == 30
     for slot, name, delay in [(2, "press0", 0), (2, "press1", 1), (2, "press2", 2), (3, "shock", 0)]:
         path = f"effect3d/eff/eff{move.ACT}0{slot}.pac/04.nsbma"
         materials = nsbma.decode(api.read(path))["anims"][0]["materials"]
         alpha = next(t for t in materials if t["name"] == name)["alpha"]["data"]
         first = move.CUTS[min(move.EFFECTS[slot])][1]
         strike = move.HIT+delay-first
-        assert not any(alpha[move.CUTS[4][1]-first:strike])
+        assert not any(alpha[move.HIT-6-first:strike])
         assert alpha[strike] > 0
         if name == "shock":
             assert not any(alpha[strike+5:])
@@ -212,7 +247,7 @@ def test_volley():
     assert all(b[1]-a[1] < -.38 and b[2] < a[2] for a, b in zip(velocity, velocity[1:]))
     assert velocity[-1][1] < -2.6 and ball[move.POP+1][1]-ball[move.POP][1] > 3.5
     assert 3 <= move.RELEASE-move.HIT <= 5
-    assert move.CUTS[4][2]-move.RELEASE >= 8
+    assert move.CUTS[3][2]-move.RELEASE >= 8
     assert ball[move.RELEASE][2]-ball[move.HIT][2] > 2
     assert ball[move.RELEASE+1][2]-ball[move.RELEASE][2] > 9
     assert track["s"][move.HIT-1] == track["s"][move.RELEASE+1] == [1, 1, 1]
@@ -264,7 +299,7 @@ def test_volley():
         height = [world_point(player, ["waist", "root"], f)[1] for f in range(move.LIFT, move.HIT+1)]
         assert height[1]-height[0] > 2.5
         assert all(a-2*b+c < -.16 for a, b, c in zip(height, height[1:], height[2:]))
-        for f in range(move.LIFT+1, move.CUTS[4][1]):
+        for f in range(move.LIFT+1, move.HIT):
             for chain in (left, move.BOOT, ["waist", "root"]):
                 check_framing(f, world_point(player, chain, f))
         hips = world_point(player, ["waist", "root"], move.HIT)
@@ -280,7 +315,7 @@ def test_volley():
             assert all(c-b > b-a > 0 for a, b, c in zip(travel, travel[1:], travel[2:]))
             swing = [world_point(player, chain, f, move.HEEL)[2] for f in range(move.RELEASE, move.RELEASE+5)]
             assert all(b > a for a, b in zip(swing, swing[1:])) and swing[-1]-swing[0] > 5
-        for f in range(move.HIT, move.CUTS[5][1]):
+        for f in range(move.HIT, move.CUTS[4][1]):
             for chain in (left, move.BOOT, ["waist", "root"], ["head", "chest", "waist", "root"]):
                 check_framing(f, world_point(player, chain, f))
             head = world_point(player, ["head", "chest", "waist", "root"], f, [0, 2, 1])
@@ -293,7 +328,7 @@ def test_volley():
                 assert heel[2] < ball[f][2]
     assert ball[move.SKIP][1] == 2 and ball[move.SKIP-1][1] > 2 and ball[move.SKIP+1][1] > 2
     for f, pos in enumerate(ball):
-        if move.RELEASE+1 < f < move.CUTS[5][1]:
+        if move.RELEASE+1 < f < move.CUTS[4][1]:
             assert projected(f, pos)[0] > .45
         else:
             check_framing(f, pos)

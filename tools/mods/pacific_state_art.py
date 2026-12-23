@@ -70,6 +70,30 @@ def roll_wake(move, crest, sections):
                          [radius, .15+radius*rise, 8*rise])
 
 
+def bow_waves(move, sections):
+    for f in range(move.SKIP-4, move.FRAMES):
+        for lag, section in enumerate(sections):
+            tick = max(move.SKIP-4, f-lag)
+            x, y, z = move.ball(tick)
+            width = 2+1.9*lag+.5*sin(.63*tick+lag)
+            force = 1-move.ramp(y, 2, 13)
+            rise = (.6+3.6*force)*pulse(lag, 3, 3, WAKE_LENGTH-3)
+            section.show(f, [x, -.6, z], sc=[width, .1+rise, 1])
+
+    def vertex(i, side, x, y):
+        crest = y*(1+.23*sin(1.4*i+side)) if y > 0 else y
+        offset = x*(1+.13*sin(i*2.5+side*3*x))
+        return ((side*offset, crest, .9*sin(i*4+side)), (x, i/3), WHITE, f"ridge{i}")
+
+    def strips(profile):
+        return [[vertex(i, side, *a), vertex(i, side, *b), vertex(i+1, side, *b), vertex(i+1, side, *a)]
+                for side in (-1, 1) for i in range(WAKE_LENGTH) for a, b in zip(profile, profile[1:])]
+
+    water = strips([(.18, -1), (.63, .52), (.85, 1), (1.13, .55), (1.7, -1)])
+    foam = strips([(.44, .42), (.85, 1.1), (1.4, .35)])
+    return water, foam
+
+
 def spiral(phase):
     quads = []
 
@@ -135,15 +159,23 @@ def whitewater():
 
 def wave_profile(move, f, u):
     swell = move.ramp(f, 48, 68)
-    pitch = move.ramp(f, 59, 81)
-    spill = move.ramp(f, 78, 95)
-    angle = -pi/2+(1.54+1.2*swell+2.12*pitch+.99*spill)*u
-    radius = 1.08-(.52*pitch+.25*spill)*u**3+.028*sin(15*u-.58*f)
-    x = -cos(angle)*radius+.33*pitch*u**3
+    pitch = move.ramp(f, 60, 81)
+    spill = move.ramp(f, 77, move.RELEASE)
+    crash = move.ramp(f, move.HIT+7*(1-u), move.CUTS[3][2]+5*(1-u))
+    surge = pulse(f, 69+17*u, 9, 9)
+    angle = -pi/2+(1.54+1.18*swell+2.14*pitch+.64*spill)*u
+    radius = 1.08-(.49*pitch+.14*spill)*u**3+.1*surge+.04*sin(15*u-.58*f)
+    x = -cos(angle)*radius+(.35*pitch-.28*spill)*u**3
+    x += crash*(.85*u-.39*u**3)
     y = 1.04+sin(angle)*radius
-    height = 5+24*swell+3*pitch
+    height = (5+22*swell+5*pitch+4*surge)*(1-.69*crash)*(1-.84*move.ramp(f, 100, 111))
     width = 1-(.36+.25*pitch)*u**5
-    return [x*(26+15*swell), height*y, 0], 180-angle*180/pi, [height*width, height, 33]
+    lip = move.ramp(u, .58, 1)
+    curl = 8*lip*sin(.32*f-6*u)+13*spill*lip
+    fold = move.ramp(f, 85, 98)
+    x = x*(1-.38*fold)+.57*fold*u**4
+    plunge = lip*move.ramp(f, 81, 94)
+    return [x*(26+15*swell), height*y-13*plunge, curl], 180-angle*180/pi-34*crash, [height*width, height, 33]
 
 
 def roll_wave(move, f, base, tilt, ribs, spray):
@@ -155,13 +187,14 @@ def roll_wave(move, f, base, tilt, ribs, spray):
     for i, plume in enumerate(spray):
         age = ((f-50-4*i)%12)/12
         if f > 50+4*i and age > 0:
-            crest = ribs[-1]
+            crest = ribs[-1-round((2+i)*move.ramp(f, 85, 99))]
             side = .5+.64*sin(2*i+f*.32)
             offset = [side*crest.s[f][0], -13*age, 10+5*i]
             position = add3(crest.t[f], kit.apply3(offset, crest.r[f]))
-            position[1] += 15*age*(1-age)-6*age**2
+            position[1] += 15*age*(1-age)-6*age**2+18*pulse(f, 95+i*2, 5, 8)
+            foam = 1+move.ramp(f, move.HIT, move.RELEASE+5)
             plume.show(f, position, billboard(position, move.camera(f)[0], 46*i-80*age),
-                       [6+9*age, 5+11*age, 4], 29*sin(pi*age)*(1-move.ramp(f, 89, 94)))
+                       [6+9*age*foam, 5+11*age*foam, 4], 29*sin(pi*age))
 
 
 def takeoff_spray():
@@ -203,7 +236,21 @@ def animate_ocean(move, f, swells):
         strength = (1.2+1.8*surge)*smooth((abs(x)-18)/16)
         horizon = 21*surge*smooth((abs(x)-40)/120)
         level = -.3+horizon+strength*wave
+        if abs(x) <= 18:
+            pressure = pulse(f, move.SKIP+abs(x)/6, 5, 19)
+            level += pressure*(-1.35 if x == 0 else 1.65)
         swells[i].show(f, [x, level, 160], sc=[1, 1.15+.42*cos(phase)+surge, 64])
+
+
+def breaker_frame(move, f):
+    eye, target = move.camera(f)
+    axes = billboard(target, eye)
+    depth = 48+18*move.ramp(f, 47, 74)
+    travel = -19+19*move.ramp(f, 57, 83)+6*move.ramp(f, 86, 100)
+    base = add3(target, scale3(axes[6:], -depth))
+    base[1] = -4+4*move.ramp(f, 68, 80)
+    base = add3(base, scale3(axes[:3], travel))
+    return base, billboard(base, eye, -14*move.ramp(f, 70, 81)+14*move.ramp(f, 85, 98))
 
 
 def stage(move):
@@ -255,21 +302,25 @@ def stage(move):
             pos, _ = move.deck(f)
             splash.show(f, pos, author.axis(1, -24), [10+14*age, 4+17*age, 9+11*age],
                         30*pulse(f, move.LIFT, 7, 7))
-        if 48 <= f < 95:
-            depth = 48+18*move.ramp(f, 47, 74)
-            base = add3(target, scale3(back, -depth))
-            base[1] = -4+4*move.ramp(f, 68, 80)
-            base = add3(base, scale3(right, -16+19*move.ramp(f, 60, 86)))
-            tilt = billboard(base, eye, -14*move.ramp(f, 70, 81))
+        if 48 <= f < move.SKIP:
+            base, tilt = breaker_frame(move, min(f, move.CUTS[3][2]))
             roll_wave(move, f, base, tilt, ribs, spray)
-            strength = move.ramp(f, 48, 53)*(1-move.ramp(f, 91, 95))
+            strength = move.ramp(f, 48, 53)*(1-move.ramp(f, 110, move.SKIP))
             for surface in (lip, edge, outer):
                 opacity = 15+5*sin(.7*f) if surface is outer else 31
                 surface.show(f, base, tilt, alpha=opacity*strength)
-    roll = [.37*move.ramp(f, 48, 95)-.185 for f in range(move.FRAMES)]
+    roll = [.37*move.ramp(f, 48, 100)-.185 for f in range(move.FRAMES)]
     save(move, 1, "sleeve", [sky, water, cover, sea, foam, froth, churn, spindrift], parts,
          {"sea": (True, -.025), "lip": (False, roll), "edge": (True, [0]*move.FRAMES),
           "churn": (True, [0]*move.FRAMES)}, bones=ribs+swells)
+
+
+def impact_rays(count, inner, spread):
+    def ray(i, side, edge):
+        angle = tau*i/count+side*spread*(.65+.35*edge)
+        radius = (1+.19*sin(17*i)) if edge else inner
+        return ((radius*cos(angle), radius*sin(angle), 0), ((side+1)*.49, .98*(1-edge)), WHITE)
+    return [[ray(i, -1, 0), ray(i, 1, 0), ray(i, 1, 1), ray(i, -1, 1)] for i in range(count)]
 
 
 def vinyl(move):
@@ -303,7 +354,7 @@ def vinyl(move):
                 u = span(f, 68+2*i, 81)
                 pos = [1, 10+37*u, 14]
                 ring.show(f, pos, author.euler([75, f*9, i*12-12]), 3+14*sin(pi*u), 28*(1-u))
-            elif f < move.CUTS[5][1]:
+            elif f < move.CUTS[4][1]:
                 if f < move.HIT+i:
                     continue
                 age = span(f, move.HIT+i, move.RELEASE+5+i*2)
@@ -327,7 +378,22 @@ def vinyl(move):
             pos = move.ball(max(move.FLICK, f-2-3*i))
             eye = move.camera(f)[0]
             wake.show(f, pos, billboard(pos, eye, 9*f), 2.5-.42*i, (23-9*i)*(1-move.ramp(f, 68, 78)))
-    save(move, 2, "vinyl", [disc, gold, wax], parts)
+    charge = stock(10006001, "grenade_s_04")
+    flash = stock(10011001, "snake_s_05")
+    gather = Track("gather", move.FRAMES, 30)
+    burst = Track("release", move.FRAMES, 30)
+    parts.append((gather, charge, impact_rays(9, .26, .06)))
+    parts.append((burst, flash, impact_rays(6, .13, .51)))
+    for f in range(move.HIT-7, move.HIT):
+        u = span(f, move.HIT-7, move.HIT)
+        pos = move.ball(f)
+        gather.show(f, pos, billboard(pos, move.camera(f)[0], 43*u), 16-11*u, 29*sin(pi*u))
+    for f in range(move.HIT+2, move.RELEASE+6):
+        pos = add3(move.ball(min(f, move.RELEASE)), [0, 0, -1.8])
+        age = span(f, move.HIT+2, move.RELEASE+5)
+        burst.show(f, pos, billboard(pos, move.camera(f)[0], 24+age*12), 4+22*age,
+                   31*pulse(f, move.RELEASE, 3, 5))
+    save(move, 2, "vinyl", [disc, gold, wax, charge, flash], parts)
 
 
 def jet():
@@ -359,6 +425,15 @@ def barrel(move):
     scroll = {"crest": (True, [0]*move.FRAMES)}
     sections = [Track(f"curl{i}", move.FRAMES) for i in range(WAKE_LENGTH+1)]
     roll_wake(move, crest, sections)
+    ridges = [Track(f"ridge{i}", move.FRAMES) for i in range(WAKE_LENGTH+1)]
+    sea = stock(10403001, "eff104030_01")
+    froth = stock(10045002, "nami_awa")
+    for name, texture, mesh in zip(("bank", "foam"), (sea, froth), bow_waves(move, ridges)):
+        surface = Track(name, move.FRAMES)
+        parts.append((surface, texture, mesh))
+        scroll[name] = (True, -.035)
+        for f in range(move.SKIP-4, move.FRAMES):
+            surface.show(f, move.ball(f), alpha=31*move.ramp(f, move.SKIP-4, move.SKIP+1))
     for i in range(2):
         trail = Track(f"wake{i}", move.FRAMES)
         parts.append((trail, ribbon, spiral(pi*i)))
@@ -392,7 +467,7 @@ def barrel(move):
         power = pulse(f, move.HIT, 0, 5)
         pos = add3(move.ball(f), [0, 0, -2])
         eye = move.camera(f)[0]
-        shock.show(f, pos, billboard(pos, eye, 70), [power*10, power*16, 1], 30*power)
+        shock.show(f, pos, billboard(pos, eye, 70), [power*6, power*9, 1], 30*power)
     spray = stock(10319001, "tsunami_w_06")
     for i in range(8):
         drop = Track(f"drop{i}", move.FRAMES, 30)
@@ -415,11 +490,12 @@ def barrel(move):
             eye = move.camera(f)[0]
             drop.show(f, pos, billboard(pos, eye, a*180/pi), [1.8+u, .45, 1], 30*(1-u*u))
     # The shared wake joints need unit model scale. Keep the long trails in local coordinates.
-    for track, _, polygons in parts[1:]:
+    for track, _, polygons in parts[3:]:
         for polygon in polygons:
             polygon[:] = [(scale3(pos, 1/16), uv, rgb) for pos, uv, rgb in polygon]
         track.s = [scale3(scale, 16) for scale in track.s]
-    save(move, 3, "tube", [water, veil, ribbon, splash, spray, star], parts, scroll, bones=sections)
+    save(move, 3, "tube", [water, veil, ribbon, splash, spray, star, sea, froth], parts, scroll,
+         bones=sections+ridges)
 
 
 def build(move):

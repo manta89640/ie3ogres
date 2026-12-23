@@ -31,7 +31,7 @@ function 1, 4097 {
     nameplate_create 0, L1, L4
     nameplate_show 1
     setup_end &
-    set &L3, sub(op_4005("06_cm"), 7)
+    set &L3, sub(op_4005("05_cm"), 7)
     fade_in 1 &
     timeline 0 {
         at_frame 0 {
@@ -98,11 +98,18 @@ function 1, 4097 {
             play_effect_clip 3, "03_ef", 2 &
             op_3048 "03_cm" &
         }
+        at_frame 38 {
+            play_se 2, 5 &
+            play_se 2, 6 &
+        }
     }
     timeline 0 {
         at_frame 0 {
             play_player_clip L1, 0, "04_at_s0" &
             play_ball_clip 0, "04_bl" &
+            op_3077 3 &
+            set_player_pos L1, 0, 0.0, -500.0, 0.0 &
+            move_sprite 0, -104, 166, 16 &
             set_effect_pos 1, 0.0, 0.0, 0.0 &
             play_effect_clip 1, "04_ef", 2 &
             set_effect_pos 2, 0.0, 0.0, 0.0 &
@@ -111,18 +118,14 @@ function 1, 4097 {
             play_effect_clip 3, "04_ef", 2 &
             op_3048 "04_cm" &
         }
-        at_frame 14 {
-            play_se 2, 5 &
-            play_se 2, 6 &
+        at_frame 34 {
+            play_se 2, 7 &
         }
     }
     timeline 0 {
         at_frame 0 {
             play_player_clip L1, 0, "05_at_s0" &
             play_ball_clip 0, "05_bl" &
-            op_3077 3 &
-            set_player_pos L1, 0, 0.0, -500.0, 0.0 &
-            move_sprite 0, -104, 166, 16 &
             set_effect_pos 1, 0.0, 0.0, 0.0 &
             play_effect_clip 1, "05_ef", 2 &
             set_effect_pos 2, 0.0, 0.0, 0.0 &
@@ -130,22 +133,6 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, 0.0, 0.0 &
             play_effect_clip 3, "05_ef", 2 &
             op_3048 "05_cm" &
-        }
-        at_frame 34 {
-            play_se 2, 7 &
-        }
-    }
-    timeline 0 {
-        at_frame 0 {
-            play_player_clip L1, 0, "06_at_s0" &
-            play_ball_clip 0, "06_bl" &
-            set_effect_pos 1, 0.0, 0.0, 0.0 &
-            play_effect_clip 1, "06_ef", 2 &
-            set_effect_pos 2, 0.0, 0.0, 0.0 &
-            play_effect_clip 2, "06_ef", 2 &
-            set_effect_pos 3, 0.0, 0.0, 0.0 &
-            play_effect_clip 3, "06_ef", 2 &
-            op_3048 "06_cm" &
         }
         at_frame L3 {
             fade_out 1

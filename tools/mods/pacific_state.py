@@ -20,10 +20,10 @@ from twin_raion_art import install_bank
 
 SLOT, ACT, BANK = 503, 109660, "3D_9660"
 NAME = "パシフィックステイト"
-CUTS = [("00", 0, 31), ("01", 32, 46), ("02", 47, 68), ("03", 69, 80),
-        ("04", 81, 100), ("05", 101, 122), ("06", 123, 145)]
+CUTS = [("00", 0, 31), ("01", 32, 46), ("02", 47, 68),
+        ("03", 69, 100), ("04", 101, 122), ("05", 123, 145)]
 FRAMES = CUTS[-1][2]+1
-EFFECTS = {1: range(1, 7), 2: range(7), 3: range(3, 7)}
+EFFECTS = {1: range(1, 6), 2: range(6), 3: range(3, 6)}
 TRAP, FLICK, POP, LIFT, HIT, RELEASE, SKIP = 25, 29, 44, 68, 87, 91, 116
 CONTACT = [2, 48, 23]
 BOOT = ["leg3R", "leg2R", "leg1R", "waist", "root"]
@@ -162,7 +162,7 @@ def player(size):
     target = add3(CONTACT, [-1.06, -.3, -1.72])
     strike = sub3(target, kit.world_point(joints, BOOT[:-1], HIT, HEEL))
     end = add3(strike, hip)
-    for f in range(LIFT+1, CUTS[4][2]+1):
+    for f in range(LIFT+1, CUTS[3][2]+1):
         t = f-LIFT
         u = t/(HIT-LIFT)
         center = lerp3(origin, end, u)
@@ -177,9 +177,9 @@ def player(size):
     for joint in joints.values():
         for channel in ("t", "r"):
             track = joint[channel]
-            for f in range(CUTS[4][2], HIT, -1):
+            for f in range(CUTS[3][2], HIT, -1):
                 track[f] = track[max(HIT, f-(RELEASE-HIT))]
-            track[CUTS[5][1]:] = [track[CUTS[4][2]]]*(FRAMES-CUTS[5][1])
+            track[CUTS[4][1]:] = [track[CUTS[3][2]]]*(FRAMES-CUTS[4][1])
     for f in range(HIT+1, FRAMES):
         root["t"][f] = add3(root["t"][f], drive(f))
     return joints
@@ -196,26 +196,29 @@ def camera(f):
         u = span(f, 32, 46)
         eye = [-21-19*u, 8+5*sin(pi*u), 42-15*u-14*ramp(f, 40, POP)]
         return eye, lerp3([-7, 14-2*ramp(f, 39, POP), 0], pos, .43)
-    if f < 69:
-        base, _ = deck(f)
-        eye = add3(base, [-43-4*span(f, 47, 68), 10+12*ramp(f, 49, 68), 32+57*ramp(f, 47, 61)])
-        focus = lerp3(add3(base, [-13, 5, 0]), pos, .42)
-        return lerp3(focus, eye, 1.19), focus
-    if f < 81:
-        u = span(f, 69, 80)
-        eye = [-87+34*u, 28+10*u, 68-32*u]
-        return eye, lerp3([0, 14+24*u, 14], pos, .42)
-    if f < CUTS[5][1]:
+    if f < 85:
+        t = (f-69)/11
+        orbit = [-87+34*t, 28+10*t, 68-32*t]
+        aim = lerp3([0, 14+24*t, 14], pos, .42)
+        if f < 74:
+            base, _ = deck(f)
+            eye = add3(base, [-43-4*span(f, 47, 68), 10+12*ramp(f, 49, 68), 32+57*ramp(f, 47, 61)])
+            focus = lerp3(add3(base, [-13, 5, 0]), pos, .42)
+            turn = ramp(f, 62, 74)
+            return lerp3(lerp3(focus, eye, 1.19), orbit, turn), lerp3(focus, aim, turn)
+        close = ramp(f, 76, 85)
+        return lerp3(orbit, [-39, 41, 37], close), lerp3(aim, lerp3([0, 39, 21], pos, .32), close)
+    if f < CUTS[4][1]:
         u = ramp(f, 81, HIT)
         push = ramp(f, HIT-1, RELEASE)
-        follow = ramp(f, RELEASE-2, CUTS[4][2])
-        eye = [-49+13*u-10*follow, 37+5*u-7*follow, 14+26*u-8*push+12*follow]
+        follow = ramp(f, RELEASE-2, CUTS[3][2])
+        eye = [-49+13*u-10*follow, 37+5*u-7*follow, 35+5*u-8*push+12*follow]
         target = lerp3([0, 39, 21], ball(min(f, RELEASE)), .32+.15*push)
         focus = lerp3(target, [1, 30, 29], follow)
         focus[1] -= 2.5*ramp(f, HIT-1, HIT+2)*(1-ramp(f, RELEASE+3, RELEASE+7))
         recoil = add3(kit.shake(f, HIT, 1.8), kit.shake(f, RELEASE+1, 1.4))
         return eye, add3(focus, recoil)
-    approach = span(f, CUTS[5][1], 122)
+    approach = span(f, CUTS[4][1], 122)
     skim = [-37+17*approach, 11-10*approach, 12+19*approach]
     u = span(f, 123, FRAMES-1)
     chase = [-13*(1-u)**2, 3*sin(tau*u), 26-14*u**3]
@@ -363,7 +366,7 @@ def script():
         add(f"load_effect {slot}, {slot}", f"set_effect_pos {slot}, 0.0, -600.0, 0.0")
     add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 360, 166", "show_sprite 0, 1",
         "op_3087 0, 50, 0", "op_3078 L1", "op_3079", "nameplate_create 0, L1, L4", "nameplate_show 1",
-        "setup_end &", 'set &L3, sub(op_4005("06_cm"), 7)', "fade_in 1 &")
+        "setup_end &", 'set &L3, sub(op_4005("05_cm"), 7)', "fade_in 1 &")
     events = {17: ["move_sprite 0, 128, 166, 16 &"]}
     # Compensate for the cut boundaries measured in the 60 Hz recording.
     offsets = {"break": 1, "tap": 1, "swell": -1, "flight": 1, "spray": 2}
@@ -374,7 +377,7 @@ def script():
             f'        play_ball_clip 0, "{n}_bl" &')
         if n == "01":
             add("        op_3071 0.0, 2000.0, 0.0, 0.0 &", "        op_3081 0, 0 &", "        op_3083 L1, 0, 0 &")
-        if n == "05":
+        if n == "04":
             add("        op_3077 3 &", "        set_player_pos L1, 0, 0.0, -500.0, 0.0 &",
                 "        move_sprite 0, -104, 166, 16 &")
         for slot, active in EFFECTS.items():
@@ -384,7 +387,7 @@ def script():
         for f, commands in sorted(events.items()):
             if start <= f <= end:
                 add(f"    at_frame {2*(f-start)} {{", *("        "+cmd for cmd in commands), "    }")
-        if n == "06":
+        if n == "05":
             add("    at_frame L3 {", "        fade_out 1", "    }")
         add("}")
     add("free_player L1, 0", "free_ball 0", *(f"free_effect {s}" for s in EFFECTS),
