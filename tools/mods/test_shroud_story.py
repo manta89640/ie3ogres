@@ -1,4 +1,4 @@
-"""Verify both training routes, the Daybreak match and the Chapter 8 handoff."""
+"""Verify the Daybreak challenge, goal scenes and victory-only Chapter 8 handoff."""
 import struct
 import zlib
 
@@ -28,10 +28,8 @@ def dialogue(script, messages):
 
 def test_exhibition():
     games = (ROOT / 'build/files/data_iz/logic/games.dat').read_bytes()
-    for game, opponent, level, field, script in [
-            (arc.EXHIBITION, TEAM, SHROUD_LEVEL, DAYBREAK, arc.MATCH_SCRIPT),
-            (arc.ENGLAND, 50, 32, 102, arc.PRACTICE_SCRIPT), (arc.USA, 53, 32, 105, arc.PRACTICE_SCRIPT)]:
-        assert struct.unpack_from('<HBBHH4xH6xI', games, game*48) == (opponent, 1, level, field, WEAR, 0, script)
+    assert struct.unpack_from('<HBBHH4xH6xI', games, arc.EXHIBITION*48) == (
+        TEAM, 1, SHROUD_LEVEL, DAYBREAK, WEAR, 0, arc.MATCH_SCRIPT)
     assert struct.unpack_from('<H', games, 23*48)[0] == 54
     script, messages = (archive(bank)[arc.ORPHEUS] for bank in ('eve', 'evet'))
     assert arc.patch_event(script, messages) == (script, messages)
@@ -39,44 +37,54 @@ def test_exhibition():
     bodies = {tree[i]['args'][0]['int']: tree[b]['block'] for i, _, b in functions(tree)}
     assert bodies[60][-1] == call(0x2023, 23)
     assert call(0x2017, 35) in bodies[61] and call(0x2017, 40) in bodies[62]
-    for i, fn, body in functions(tree):
-        index = tree[i]['args'][0]['int']
-        if index >= 64:
-            handler, step = [(4119, arc.TRAINING), (4115, arc.REVIEW_ENGLAND), (4115, arc.REVIEW_USA),
-                             (4119, arc.ARRIVAL), (4115, arc.AFTER_MATCH)][index-64]
-            assert fn == handler and tree[body-1] == call(0x6012, expr(0x7003, {'var':'G8'}, step))
-    lobby, practice, challenge, result = (bodies[n] for n in (63,64,67,68))
-    assert lobby.count(arc.MARKER) == 1
-    assert lobby[-4] == practice[-4] == call(0x6008, expr(0x4020))
-    assert lobby[-3]['block'][-2:] == arc.change_map(arc.TRAINING, 'mr22b02')
-    for answer, step, game in [(-3, arc.REVIEW_ENGLAND, arc.ENGLAND), (-1, arc.REVIEW_USA, arc.USA)]:
-        assert practice[answer]['block'][-4:] == arc.kickoff(step, game)
-    for path in (bodies[65], bodies[66]):
-        assert path[-2:] == arc.change_map(arc.ARRIVAL, 'mr22i03')
-    assert challenge[-4:] == arc.kickoff(arc.AFTER_MATCH, arc.EXHIBITION)
+    lobby, outcome = bodies[63], bodies[64]
+    assert max(bodies) == 64 and lobby.count(arc.MARKER) == 1
+    challenge = lobby[lobby.index(arc.MARKER):]
+    assert [n for n in challenge if n.get('op') == 0x2023] == [call(0x2023, arc.EXHIBITION)]
+    assert [n['args'][1]['str'] for n in challenge if n.get('op') == 0x3011] == ['E307', 'E210', 'E306']
+    assert challenge[-len(arc.kickoff()):] == arc.kickoff()
+    assert arc.RESUME not in challenge and call(0x2018, 81200) not in challenge
+    assert tree[-3] == call(0x3001, 64, 4115)
+    assert tree[-2] == call(0x6012, expr(0x7003, {'var':'G8'}, arc.AFTER_MATCH))
+    assert outcome[0] == call(0x6008, expr(0x7003, {'var':'G30'}, 1))
+    assert outcome[2] == call(0x600C, 1)
+    victory, retry = outcome[1]['block'], outcome[3]['block']
+    positions = {node['args'][0]['int']: node['args'][2:] for node in victory[:victory.index(arc.RESUME)]
+                 if node.get('op') == 0x305A}
+    leo, mirror = positions[arc.LEO], positions[arc.MIRROR]
+    assert leo[:2] == mirror[:2] and mirror[0]['fixed'] >= 0
+    assert 1 < mirror[2]['fixed'] - leo[2]['fixed'] < 1.5
+    assert victory.count(call(0x3059, arc.MIRROR, 1)) == 1
+    fade = victory.index(call(0x3005, 0, 20))
+    assert fade < victory.index(call(0x3059, arc.MIRROR, 1)) < victory.index(arc.RESUME)
+    assert victory.count(arc.RESUME) == 1 and victory[-1] == call(0x2013)
+    assert victory.count(call(0x2018, 81200)) == 1
+    assert arc.RESUME not in retry and call(0x2018, 81200) not in retry
+    for path in (retry, victory):
+        assert path[path.index(call(0x6008, expr(0x7004, {'var':'G27'}, 0)))+1]['block'] == [
+            call(0x4073, {'var':'G27'}, 16)]
+    assert retry[-len(arc.kickoff()):] == arc.kickoff()
+    assert call(0x7001, {'ptr':'G30'}, 0) in arc.kickoff()
     assert call(0x4073, arc.BIANCA, 7) in challenge
     assert call(0x4073, arc.TRICK, 10) in challenge
     assert not any(i.op == 0x403E and i.args[0] == (1, arc.MIRROR) for i in ssd.parse(script, False))
-    decline = lobby[-1]['block']
-    assert decline[decline.index(arc.RESUME):] == result[result.index(arc.RESUME):]
-    assert result.count(call(0x2018, 81200)) == 1 and result[-1] == call(0x2013)
     lines = list(dialogue(script, messages))
-    assert lines.count(arc.QUESTION) == 1
-    print(f'{len(lines)} windows after Orpheus, both training routes and airport return checked')
+    assert not any('ナイツオブクィーン' in line or 'ユニコーン' in line for line in lines)
+    print(f'{len(lines)} windows after Orpheus, direct Shroud challenge, retry and airport return checked')
 
 
 def test_match():
     scripts, messages = archive('mch'), archive('mcht')
-    practice = arc.friendly(scripts[34010000])
-    assert scripts[arc.PRACTICE_SCRIPT] == arc.encode(practice)
     script = scripts[arc.MATCH_SCRIPT]
     assert arc.match_script(scripts[34010000]) == (script, messages[arc.MATCH_SCRIPT])
     tree = arc.script_tree(script)
     bodies = {tree[i]['args'][0]['int']:tree[b]['block'] for i, _, b in functions(tree)}
-    finish, = [practice[b]['block'] for _, fn, b in functions(practice) if fn == 4100]
-    assert bodies[44][-len(finish):] == finish
-    for script_id in (arc.MATCH_SCRIPT, arc.PRACTICE_SCRIPT):
-        assert not any(i.op in (0x40C9, 0x407F, 0x40BE) for i in ssd.parse(scripts[script_id], False))
+    for index in (39, 44):
+        body = bodies[index]
+        score = body.index(call(0x6008, expr(0x7005, expr(0x4006, 2), expr(0x4006, 1))))
+        assert body[score+1]['block'] == [call(0x7001, {'ptr':'G30'}, 1)]
+        assert body[score+3]['block'] == [call(0x7001, {'ptr':'G30'}, 3)]
+    assert not any(i.op in (0x40C9, 0x407F, 0x40BE) for i in ssd.parse(script, False))
     assert bodies[43][-1] == call(0x4067, 5)
     halftime = bodies[38]
     recruit = call(0x403E, arc.MIRROR, 34, 16, 0, 1, 1)
@@ -116,16 +124,30 @@ def test_match():
     assert bodies[38][-1] == call(0x4067, 0)
     assert call(0x40C8, arc.SALEM, 1, 5) in bodies[45]
     assert call(0x40C8, arc.TRICK) in bodies[47]
-    for index, side, moves in [(45, 2, [arc.BLOOM, arc.BLOOM_KEEPER, arc.BLOOM_NET]),
-                               (47, 1, [arc.BLOOM, arc.WALL, arc.TWIN, arc.INFERNO, arc.INFERNO_KEEPER, arc.INFERNO_NET])]:
+    for index, side, moves in [(45, 2, [arc.BLOOM, arc.BLOOM_KEEPER, arc.BLOOM_NET, arc.CONCEDE]),
+                               (47, 1, [arc.BLOOM, arc.WALL, arc.TWIN, arc.INFERNO, arc.INFERNO_KEEPER, arc.INFERNO_NET, arc.CELEBRATE])]:
         nodes = bodies[index]
         assert [n['args'][1]['int'] for n in nodes if n.get('op') == 0x3003] == moves
         assert [n['args'][0]['int'] for n in nodes if n.get('op') == 0x404E] == [side]
+        assert sum(n.get('op') == 0x40C8 for n in nodes) == 1
+        assert not any(n.get('op') in (0x3051, 0x3053, 0x3054) for n in nodes)
+        reaction = nodes.index(call(0x3003, 3, moves[-1], 4097))
+        assert nodes.index(call(0x404E, side, expr(0x7009, expr(0x4006, side), 1))) < reaction
+        assert nodes[reaction-1] == call(0x409F, 300) and nodes[reaction+1] == call(0x409F, 1000)
     packed = ROOT/'build/files/data_iz/script'
     acts = dict(story.read_archive(*(packed / ('act.'+ext) for ext in ('pkb','pkh'))))
-    for event in (arc.BLOOM, arc.BLOOM_KEEPER, arc.BLOOM_NET, arc.INFERNO, arc.INFERNO_KEEPER, arc.INFERNO_NET):
+    for event in (arc.BLOOM, arc.BLOOM_KEEPER, arc.BLOOM_NET, arc.CONCEDE,
+                  arc.INFERNO, arc.INFERNO_KEEPER, arc.INFERNO_NET, arc.CELEBRATE):
         assert not any(i.op == 0x3013 for i in ssd.parse(acts[event], False)), (event, 'unexpected BGM stop')
-    for event, locals_ in [(arc.BLOOM, {1:arc.SALEM,4:475}), (arc.WALL,{1:YOROI,5:473}),
+    for event in (arc.CONCEDE, arc.CELEBRATE):
+        ops = [inst.op for inst in ssd.parse(acts[event], False)]
+        assert ops.count(0x3051) == ops.count(0x3052) == ops.count(0x3054) == 1
+        assert ops.count(0x3053) == ops.count(0x30F2) == 3
+        assert b'goalImg' in acts[event]
+        assert not any(op in ops for op in (0x404E, 0x40C8, 0x4008))
+    assert call(0x7001, {'ptr':'L1'}, expr(0x401B, 1)) in arc.script_tree(acts[arc.CONCEDE])[1]['block']
+    for event, locals_ in [(arc.CONCEDE, {2:arc.SALEM}), (arc.CELEBRATE, {1:arc.TRICK, 2:arc.LEO, 3:arc.MIRROR}),
+                           (arc.BLOOM, {1:arc.SALEM,4:475}), (arc.WALL,{1:YOROI,5:473}),
                            (arc.SLIDE,{1:arc.BIANCA,2:32768+arc.SANADA,4:122}),
                            (arc.TWIN,{1:arc.LEO,2:arc.MIRROR,3:arc.SALEM,4:486}),
                            (arc.INFERNO,{1:arc.LEO,2:arc.TRICK,3:arc.MIRROR,5:487})]:

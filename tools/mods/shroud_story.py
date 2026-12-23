@@ -1,4 +1,4 @@
-"""Build the optional Daybreak exhibition after Orpheus in Chapter 8."""
+"""Build the Daybreak match after Orpheus in Chapter 8."""
 import struct
 import tempfile
 from pathlib import Path
@@ -10,22 +10,17 @@ from shroud_academy import CAPTAIN, DAYBREAK, KEEPER, SHROUD_LEVEL, TEAM, WEAR a
 
 ORPHEUS = 32081150
 MIRROR = mirror_leo.MIRROR
-PRACTICE_SCRIPT = 34010713
 MATCH_SCRIPT = 34010712
-TRAINING, REVIEW_ENGLAND, REVIEW_USA, ARRIVAL = 42, 43, 44, 45
-EXHIBITION, ENGLAND, USA = 712, 713, 714
+EXHIBITION = 712
 AFTER_MATCH = 50
-TRAINING_QUESTION = 'ロングシュート対策を選ぶ？|いいえ　でパス対策だ！'
-EDGAR, MARK = 3090, 3149
 BIANCA, LEO = UNITS[6], mirror_leo.LEO
 SANADA = 431
-QUESTION = 'シュラウドの挑戦を受ける？'
 KARYU, TRICK = UNITS[0], UNITS[9]
 CAST = {YOROI: WEAR, LEO: WEAR, CAPTAIN: SHROUD_KIT, KEEPER: SHROUD_KIT}
 
 
 VALLEY = {unit: WEAR for unit in (YOROI, KARYU, TRICK, BIANCA, LEO, MIRROR)}
-KITS = {**CAST, **VALLEY, EDGAR: 497, MARK: 505, SANADA: SHROUD_KIT}
+KITS = {**CAST, **VALLEY, SANADA: SHROUD_KIT}
 
 
 def fixture():
@@ -35,14 +30,12 @@ def fixture():
     data = bytearray()
     for row in doc['entries']:
         table.encode_record(schema, row, data)
-    for match, team, level, field in ((EXHIBITION, TEAM, SHROUD_LEVEL, DAYBREAK),
-                                     (ENGLAND, 50, 32, 102), (USA, 53, 32, 105)):
-        start = 48*match
-        assert struct.unpack_from('<H', data, start)[0] in (0, team)
-        data[start:start+46] = data[702*48:702*48+46]
-        struct.pack_into('<HBBHH', data, start, team, 1, level, field, WEAR)
-        struct.pack_into('<H', data, start+12, 0)
-        struct.pack_into('<I', data, start+20, MATCH_SCRIPT if match == EXHIBITION else PRACTICE_SCRIPT)
+    start = 48*EXHIBITION
+    assert struct.unpack_from('<H', data, start)[0] in (0, TEAM)
+    data[start:start+46] = data[702*48:702*48+46]
+    struct.pack_into('<HBBHH', data, start, TEAM, 1, SHROUD_LEVEL, DAYBREAK, WEAR)
+    struct.pack_into('<H', data, start+12, 0)
+    struct.pack_into('<I', data, start+20, MATCH_SCRIPT)
     size = table.record_size(schema)
     game.save_simple('games.json', [table.decode_record(schema, data, i) for i in range(0, len(data), size)])
 
@@ -56,16 +49,18 @@ def camera(x, z, angle, duration=0):
             call(0x3063, 2, fixed(-32), fixed(angle), fixed(0), 0, fixed(0))]
 
 
-def assemble(arrival):
-    cast = [(LEO, 0, 6.25, 90), (YOROI, 1.35, 5.7, 90),
-            (CAPTAIN, .1, 11 if arrival else 8.3, 270), (KEEPER, 1.55, 12 if arrival else 8.95, 270)]
-    stage = [call(0x3058, unit, 1, CAST[unit]) for unit in CAST]
-    for unit, x, z, angle in cast:
-        stage += [call(0x305A, unit, 1, fixed(x), fixed(.14), fixed(z)), call(0x305C, unit, 1, fixed(angle))]
-    stage += [call(0x2019, LEO, 1), *camera(.6, 6 if arrival else 7.4, 315),
-              call(0x3011, 0, {'str': 'E201' if arrival else 'E303'}, 500), call(0x3012, 0, 0),
-              call(0x3004, 0, 20)]
-    return stage
+def lodge_scene(positions, music, focus):
+    nodes = [call(0x3058, unit, 1, KITS[unit]) for unit in positions]
+    for unit, (x, z, angle) in positions.items():
+        nodes += [call(0x305A, unit, 1, fixed(x), fixed(.14), fixed(z)), call(0x305C, unit, 1, fixed(angle))]
+    return [*nodes, call(0x2019, LEO, 1), *camera(*focus),
+            call(0x3011, 0, {'str':music}, 500), call(0x3012, 0, 0), call(0x3004, 0, 20)]
+
+
+def assemble(arrival, music):
+    return lodge_scene({LEO:(0, 6.25, 90), YOROI:(1.35, 5.7, 90),
+                        CAPTAIN:(.1, 11 if arrival else 8.3, 270), KEEPER:(1.55, 12 if arrival else 8.95, 270)},
+                       music, (.6, 6 if arrival else 7.4, 315))
 
 
 def exit_scene(cast=CAST):
@@ -114,6 +109,7 @@ def squad():
 BLOOM, WALL, TWIN, INFERNO = 905401, 905402, 905403, 905404
 SLIDE, BLOOM_KEEPER, BLOOM_NET = 905405, 905406, 905407
 INFERNO_KEEPER, INFERNO_NET = 905408, 905409
+CONCEDE, CELEBRATE = 905410, 905411
 TACKLE_DELAY = 19
 SALEM = 32768 + CAPTAIN
 
@@ -132,7 +128,7 @@ def scripted_finish(source, command, keeper_side=None):
     switch = impact.index(call(0x600B, {'var':'L4'}))
     timeline = shot_case(impact[switch+1]['block'], 3)
     if keeper_side is None:
-        # The scripted goal goes straight to dialogue without the normal BGM restart.
+        # Story events resume dialogue without the regular kickoff music restart.
         frames = timeline[1]['block']
         for i in range(len(frames)-2, -1, -2):
             cues = frames[i+1]['block']
@@ -143,6 +139,18 @@ def scripted_finish(source, command, keeper_side=None):
     assert setup[-1] == call(0x7001, {'ptr':'L4'}, command)
     assert impact[-1] == call(0x6010, 0)
     tree[1]['block'] = setup[:-1] + impact[:-1]
+    return text.format_tree(tree)
+
+
+def goal_reaction(source, players):
+    tree = text.parse_text(source)
+    body = tree[1]['block']
+    variant = next(i for i, node in enumerate(body) if node.get('op') == 0x600B) - 1
+    assert body[variant]['op'] == 0x7001
+    body[1:variant] = [call(0x7001, {'ptr':f'L{slot}'}, player) for slot, player in enumerate(players, 1)]
+    switch = max(i for i, node in enumerate(body) if node.get('op') == 0x600B)
+    cases = body[switch+1]['block']
+    cases[:] = [cue for cue in cases if cue.get('op') != 0x3013]
     return text.format_tree(tree)
 
 
@@ -175,6 +183,9 @@ def actions():
     for command, side, struggle, goal in ((475, 1, BLOOM_KEEPER, BLOOM_NET), (487, 2, INFERNO_KEEPER, INFERNO_NET)):
         scripts[struggle] = scripted_finish(keeper, command, side)
         scripts[goal] = scripted_finish(net, command)
+    scripts[CONCEDE] = goal_reaction((folder/'act00110010.act').read_text(),
+                                     (expr(0x401B, 1), SALEM, expr(0x406A, 2, 10), expr(0x406A, 2, 11)))
+    scripts[CELEBRATE] = goal_reaction((folder/'act00110000.act').read_text(), (TRICK, LEO, MIRROR))
     for event, script in scripts.items():
         name = f'act{event:08}.act'
         (folder/name).write_text(script)
@@ -188,7 +199,7 @@ def script_tree(data):
     return text.tree_from_insts(ssd.parse(data, False))
 
 
-def friendly(script):
+def match_script(script):
     tree = script_tree(script)
     finish, = [tree[b]['block'] for _, fn, b in functions(tree) if fn == 4100]
     assert finish == [call(0x200C)]
@@ -203,11 +214,6 @@ else 1 {
     for _, fn, b in functions(tree):
         if fn in (4100, 4102):
             tree[b]['block'][:0] = score
-    return tree
-
-
-def match_script(script):
-    tree = friendly(script)
     bodies = {fn: tree[b]['block'] for _, fn, b in functions(tree)}
     bodies[4099] += [call(0x40CD, BIANCA, 1), call(0x40CD, YOROI, 1), call(0x40CD, LEO, 1), call(0x40CD, TRICK, 1),
                      *text.parse_text('set &F3, 1\nop_4067 5')]
@@ -233,9 +239,9 @@ call_external 3, {BLOOM_NET}, 4097
 op_40e4 2
 op_404e 2, add(op_4006(2), 1)
 op_40c8 {SALEM}, 1, 5
-op_3051
-op_3053
-op_3054
+op_409f 300
+call_external 3, {CONCEDE}, 4097
+op_409f 1000
 op_40fa 50, 100, 0, 2
 op_3006 0
 op_40e7 0
@@ -411,9 +417,9 @@ call_external 3, {INFERNO_NET}, 4097
 op_40e4 1
 op_404e 1, add(op_4006(1), 1)
 op_40c8 {TRICK}
-op_3051
-op_3053
-op_3054
+op_409f 300
+call_external 3, {CELEBRATE}, 4097
+op_409f 1000
 op_40fa 50, 0, 0, 2
 op_3006 0
 op_40e7 0
@@ -457,7 +463,7 @@ def install():
     base = records['mch'][34010000]
     match, commentary = match_script(base)
     updates = {'eve':{TEAM_SELECTION:encode(selection), ORPHEUS:event}, 'evet':{ORPHEUS:messages},
-               'mch':{MATCH_SCRIPT:match, PRACTICE_SCRIPT:encode(friendly(base))}, 'mcht':{MATCH_SCRIPT:commentary}}
+               'mch':{MATCH_SCRIPT:match}, 'mcht':{MATCH_SCRIPT:commentary}}
     with tempfile.TemporaryDirectory() as directory:
         for name, pair in paths.items():
             if all(records[name].get(k) == v for k, v in updates[name].items()):
@@ -473,23 +479,12 @@ def install():
     actions()
 
 
-def change_map(step, room):
-    return [call(0x2017, step), call(0x4090, {'str':room}, -1, *[fixed(0)]*4)]
+def kickoff():
+    return [call(0x4058, 4), call(0x2017, AFTER_MATCH), call(0x7001, {'ptr':'G30'}, 0),
+            call(0x7001, {'ptr':'G9'}, 0), call(0x2023, EXHIBITION)]
 
 
-def kickoff(step, match):
-    return [call(0x4058, 4), call(0x2017, step), call(0x7001, {'ptr':'G9'}, 0), call(0x2023, match)]
-
-
-def branch(condition, yes, no):
-    return [call(0x6008, condition), {'block':yes}, call(0x600C, 1), {'block':no}]
-
-
-def choose(dialogue, question, yes, no):
-    return dialogue.say(YOROI, question, True) + branch(expr(0x4020), [call(0x301E), *yes], [call(0x301E), *no])
-
-
-def invitation(dialogue, continuation):
+def invitation(dialogue):
     say = dialogue.scene
     arrival = text.parse_text(f"""
 timeline 0 {{
@@ -504,17 +499,21 @@ timeline 0 {{
     }}
 }}
 """)
-    intro = [*assemble(True),
-        *say((LEO, '…いち　にの…　あれっ？'),
-             (YOROI, 'レオ！　みんな　もう寝たぞ。|いつまで窓にへばりついてんだ？'),
-             (LEO, 'よろい！　ちょっと手ぇ貸して！'),
-             (YOROI, 'またハイタッチか？　さっきは|オレだけ空振りして　みんなに|笑われたんだぞ。'),
-             (LEO, '今度はちゃんとやるって！|窓のほう　見てろよ。せーのっ！')),
+    intro = [*assemble(True, 'E307'),
+        *say((LEO, 'よろい。窓のとこまで　来てくれ。'),
+             (YOROI, '小さい声でな。明日は朝いちで|空港だぞ。みんな　もう寝て…'),
+             (LEO, 'オレの右手　つかんでてくれ。|いいか？　絶対に　はなすなよ。'),
+             (YOROI, 'おう。…で　どうするんだ？'),
+             (LEO, 'あいつの右手を　よく見てろ。')),
         call(0x3067, LEO, 1, fixed(.2), 12, fixed(.1)),
-        *say((YOROI, '…おい。窓の中のオレだけ|また　空振りしたぞ。'),
-             (LEO, 'だろ！？　あいつ　さっきから|オレが何やっても　知らん顔でさ。'),
-             (YOROI, 'しっ！　指で何か書いてるぞ。'),
+        *say((YOROI, '…おい。今　窓に映ったおまえが|こっちに手を振ったぞ。'),
+             (LEO, 'うん。さっき　手を合わせたらさ。|あいつの手だけ　冷たかった。'),
+             (YOROI, '窓ガラスだろ？'),
+             (LEO, '窓は　開けてたんだ。'),
+             (YOROI, '…レオ。あいつ　指で何か書いてる。'),
              (LEO, 'た…　す…　け…')),
+        call(0x3013, 0, 0, 250), call(0x3002, 10),
+        call(0x3011, 0, {'str':'E210'}, 0), call(0x3012, 0, 0),
         *arrival,
         *say((CAPTAIN, 'そこまでだ。窓から離れろ。'),
              (LEO, 'あっ！　消えちまった！'),
@@ -543,186 +542,87 @@ timeline 0 {{
              (LEO, '……そりゃ　欲しいよ。'),
              (YOROI, 'レオ……。'),
              (LEO, 'だからさ！　あいつと練習したい。|コツを教えてもらうんだ！'),
-             (CAPTAIN, 'ならば　夜明けスタジアムへ来い。|屋上のピッチは　雨で鏡になる。'),
-             (CAPTAIN, '前半５分。俺が　おまえたちの|ゴールに　花を咲かせてやる。'),
-             (YOROI, '時間まで　予告するのか！'),
-             (CAPTAIN, 'その時間だけ　１１人で守っても|かまわんぞ。どうだ？'),
-             (LEO, 'よろい。オレ　あの字の続きが|どうしても気になるんだ。'))]
-    accept = [*say((YOROI, 'よし！　この勝負　受けて立つ！'),
-                   (YOROI, 'ただし　あいつがどっちで戦うかは|あいつ自身に　決めさせろ。'),
-                   (CAPTAIN, 'いいだろう。夜明けまで　待つ。'),
-                   (KEEPER, '……窓の下を見てみな。|あいつ　続きを書いてたぜ。')),
-              *camera(0, 6.1, 315, 24),
-              *say((LEO, '「たすけて」……じゃない。|「たすけに　いく」！？'),
-                   (YOROI, '助けに来るのは　向こうかよ！'),
-                   (LEO, 'あははっ！　会いたくなってきた！'),
-                   (YOROI, '…寝てる場合じゃないな。|レオ　おまえはみんなを起こせ！|オレは便せんとペンだ！'),
-                   (LEO, 'こんなときに　手紙かよ！？')),
-              *exit_scene(), *change_map(TRAINING, 'mr22b02')]
-    decline = [*say((YOROI, 'すまん。今は　みんなを休ませる。|朝には空港へ　出発なんだ。'),
-                    (LEO, 'じゃあ　あいつに伝えてくれ。|オレは　いつでも練習に付き合う！'),
-                    (KEEPER, 'ふっ。今のは　聞こえたらしいぜ。'),
-                    (LEO, 'あっ！　窓の向こうで|あいつが　手を上げてる！'),
-                    (CAPTAIN, 'なら　今日は引き上げる。|…窓を閉めとけ。雨になるぞ。')),
-               *exit_scene(), *continuation]
-    return intro + choose(dialogue, QUESTION, accept, decline)
+             (CAPTAIN, '今夜の雨で　あいつが通れるのは|あと一か所。夜明けスタジアムだ。'),
+             (KEEPER, '屋上のピッチに水がたまる。|そこへ　仲間を迎えに行くんだ。'),
+             (LEO, '迎えにって…　あいつ　おまえらから|逃げてきたんだろ！？'),
+             (CAPTAIN, 'だったら　おまえが迎えに来い。|試合に勝てば　手は出さん。'),
+             (YOROI, 'あいつがどっちのチームに入るかも|あいつに決めさせる。いいな？'),
+             (CAPTAIN, 'いいだろう。ひとつ　教えておく。'),
+             (CAPTAIN, '前半５分。俺が　おまえたちの|ゴールに　花を咲かせる。'),
+             (YOROI, '…ずいぶんと　ご親切だな。'),
+             (CAPTAIN, '１１人で守ってみろ。|ひとりも　欠けていないうちに。')),
+        *camera(.4, 7.1, 45, 22),
+        *say((LEO, 'バルテミ！　あいつと　よく|サッカーしてたのか？'),
+             (KEEPER, 'ああ。居残りのシュート練習でな。|いつも　おれの左をねらってた。'),
+             (KEEPER, '一回だけ　右にけったことがある。|おれの左手が　はれてた日だ。'),
+             (CAPTAIN, 'だから　あいつは甘いんだ。'),
+             (LEO, '……いいやつじゃんか。'),
+             (CAPTAIN, '何だと？'),
+             (LEO, 'いいやつだって　言ったんだ！'),
+             (KEEPER, '……レオ。窓の下のほう　見てみな。|あいつ　続きを書いてたぜ。')),
+        *exit_scene()]
+    return intro + huddle(dialogue) + prepare_roster() + kickoff()
+
+
+def huddle(dialogue):
+    cast = {LEO:(0, 6.25, 90), YOROI:(1.35, 5.7, 90), BIANCA:(.1, 10, 270), TRICK:(1.55, 10.9, 270)}
+    say = dialogue.scene
+    return [*lodge_scene(cast, 'E306', (0, 6.1, 315)),
+        *say((LEO, '「たすけて」……じゃない。|「たすけに　いく」！？'),
+             (YOROI, '助けに来るのは　向こうかよ！'),
+             (LEO, '…よろい。あいつが来たとき|オレ　どうすりゃいい？'),
+             (LEO, 'さっき　ほんのちょっとだけさ。|あいつの左足　ほしいと思った。'),
+             (LEO, '手ぇつないだら　オレたちも|ひとりに　なっちまうのかな。')),
+        *camera(.45, 6.2, 135, 20),
+        *say((YOROI, 'レオ。オレの手　はなしてみろ。'),
+             (LEO, 'あっ！　ご　ごめん！|ずっと　にぎってたのか！？'),
+             (YOROI, '違うよ。今のは　オレが|おまえの手を　にぎってたんだ。'),
+             (YOROI, 'あいつの手を取るときは|こっちの手　オレがにぎっててやる。'),
+             (LEO, '…そっか。じゃあ　大丈夫だな！'),
+             (TRICK, 'おーい！　いつまで手ぇつないでんだ！')),
+        *text.parse_text(f'''
+timeline 0 {{
+    at_frame 0 {{
+        op_3066 {BIANCA}, 1, 0.10009765625, 0.139892578125, 8.300048828125, 0.0625
+    }}
+    at_frame 8 {{
+        op_3066 {TRICK}, 1, 1.550048828125, 0.139892578125, 8.949951171875, 0.0625
+    }}
+}}
+'''),
+        *camera(.75, 7.4, 315, 18),
+        *say((BIANCA, '窓をたたいたの　あんたたち？|部屋じゅうの窓が鳴ったのよ。'),
+             (TRICK, 'トン　トンってな。こいつ　寝ぼけて|「うしろ！」って叫ぶんだぜ。'),
+             (BIANCA, 'あんたこそ　ベッドから飛び出して|カベに頭　ぶつけたじゃない！'),
+             (LEO, 'うしろって？'),
+             (BIANCA, '私とトリックの合図。足で１回|トンってやったら　足もとにパス。'),
+             (BIANCA, '２回なら　相手のうしろ。|ボールが出る前に　走るのよ。'),
+             (LEO, 'へえっ！　オレもやってみていいか？')),
+        call(0x3067, LEO, 1, fixed(.15), 10, fixed(.1)), call(0x3002, 3),
+        call(0x3067, LEO, 1, fixed(.15), 10, fixed(.1)),
+        *say((TRICK, 'おっ　今度はちゃんと返ってきたな！'),
+             (BIANCA, '…待って。私は　返してないわよ。'),
+             (YOROI, '窓だ！'),
+             (LEO, 'あっ！　あいつ　トリックのうしろに|回りこんだ！　やるなあ！'),
+             (TRICK, 'うわっ！　じゃあ　そこに映ってる|オレは　どこ行っちまったんだ！？'),
+             (BIANCA, 'ちゃんといるわよ。あんたのほうが|しゃがんじゃったんでしょ。')),
+        *camera(.25, 6.85, 45, 22),
+        *say((LEO, 'あいつは左へ　オレは右へ…。|よろい！　ふたりで抜けるぞ！'),
+             (YOROI, 'くるっと回って　白と黒が入れ替わる。|道場のマークと同じだ。陰と陽だな。'),
+             (BIANCA, 'ねえ。あのビルの屋上…|今　明かりがついたわ。'),
+             (LEO, 'キャプテン。ベンチに一つだけ|席をあけておいてくれないか？'),
+             (YOROI, 'おう！　ユニフォームも持ってけ。'),
+             (LEO, 'あいつのサイズ　わかるのか？'),
+             (YOROI, '……おまえと同じだろ！'),
+             (LEO, 'あっ　そっか！'),
+             (YOROI, 'グレイトヴァリー！|夜明けスタジアムへ　出発だ！！')),
+        *exit_scene(cast)]
 
 
 def stage(room):
     return [call(0x2034, room, expr(0x4027)), call(0x200F),
             *[call(0x3059, expr(0x4045, i), 0) for i in range(5)],
             *[call(0x3068, expr(0x4045, i), 0, 0) for i in range(5)]]
-
-
-def pitch_camera(x, z, angle=-45, frames=0):
-    return [call(0x3062, 3, fixed(x), fixed(-.76), fixed(z), int(bool(frames)), fixed(frames)),
-            call(0x3063, 2, fixed(-31), fixed(angle), fixed(0), 0, fixed(0))]
-
-
-def pitch(cast, song):
-    positions = [(20.73,12.77,0), (19.57,11.95,0), (19.09,13.3,0), (20.07,14.11,0),
-                 (22.76,12.81,180), (22.5,11.4,180), (23.3,13.95,180)]
-    nodes = stage(65502)
-    for unit, (x,z,angle) in zip(cast, positions):
-        nodes.extend([call(0x3058, unit, 1, KITS[unit]), call(0x305A, unit, 1, fixed(x), fixed(.24), fixed(z)),
-                      call(0x305C, unit, 1, fixed(angle))])
-    return nodes + [call(0x2019, LEO, 1), *pitch_camera(20.83, 11.99),
-                    call(0x3011, 0, {'str': song}, 500), call(0x3012, 0, 0), call(0x3004, 0, 20)]
-
-
-def training(dialogue):
-    say = dialogue.scene
-    cast = [LEO, YOROI, BIANCA, TRICK, EDGAR, MARK]
-    intro = [*pitch(cast, 'E305'),
-        *say((TRICK, 'レオ！　足もと！　足もと！'),
-             (LEO, 'それっ！'),
-             (BIANCA, '…はい　私のとこに来ました。'),
-             (TRICK, 'そこにいたのは３秒前だぞーっ！'),
-             (LEO, 'だったら　もっと早く…　それっ！')),
-        call(0x3066, LEO, 1, fixed(21.6), fixed(.24), fixed(13.25), fixed(.08)),
-        *say((TRICK, 'うわっ！　顔だよ　顔！|オレの足　そんなに長くねえよ！'),
-             (LEO, 'ちぇっ。左でけれりゃ|いちいち持ちかえずにすむのに…。'),
-             (BIANCA, 'レオ　私の足　見て。|トンなら　足もと。'),
-             (BIANCA, 'トン　トンなら　相手のうしろ。|私がける前に　走り出してね。'),
-             (LEO, 'そっか！　トリック　もう１本！')),
-        *pitch_camera(22, 12.5, 135, 26),
-        *say((EDGAR, 'では　今度は私がマークにつこう。'),
-             (MARK, 'おいおい　マークならここにいるぜ。'),
-             (LEO, 'エドガー！　マークまで！|なんで　ここに！？'),
-             (MARK, 'そっちのキャプテンが　手紙を|くれたのさ。読んでみようか？'),
-             (YOROI, 'い　いや！　それはいい！'),
-             (EDGAR, '「うちのレオが　世界一の|ドリブルを完成させます。」'),
-             (MARK, '「相手になってくれる人　急募。|お礼は　食堂のプリンです。」'),
-             (TRICK, 'おいっ！　まさか　オレの分も？'),
-             (YOROI, '……あとで　買ってやるよ。')),
-        call(0x3067, TRICK, 1, fixed(.18), 12, fixed(.1)),
-        *pitch_camera(20.9, 12.5, -45, 20),
-        *say((LEO, '…よろい。世界一って　おまえなあ。'),
-             (YOROI, '「左足は世界一ヘタです」じゃ|来てくれないだろ。'),
-             (LEO, 'なんだとおっ！？'),
-             (EDGAR, '残念だが　朝食までに戻らないと|監督にしぼられるのは　私でね。'),
-             (EDGAR, 'ロングシュートの相手なら|ナイツオブクィーンが引き受けよう。'),
-             (MARK, 'さっきの合図　ためしてみるかい？|ユニコーンのパスも見せてやるよ！'),
-             (YOROI, '悪いが　あと１試合しかできない。|レオ　どっちとやる？'))]
-    england = say((LEO, 'あの予告のシュートを止めたい。|エドガー　頼む！'),
-                  (YOROI, 'オレが正面をふさぐ！　レオは|後ろから　指示をくれ！'),
-                  (EDGAR, 'よかろう！　私の剣を|受け止めてみせたまえ！'))
-    usa = say((LEO, 'トリック！　今度こそ　おまえに|最高のパスを出してやる！'),
-              (TRICK, 'プリンの分まで　走ってやるぜ！'),
-              (MARK, 'よし！　オレたちのパスに|どこまで　ついて来られるかな？'))
-    return intro + choose(dialogue, TRAINING_QUESTION,
-                          england + exit_scene(cast) + kickoff(REVIEW_ENGLAND, ENGLAND),
-                          usa + exit_scene(cast) + kickoff(REVIEW_USA, USA))
-
-
-def result(dialogue, win, other):
-    return branch(expr(0x7003, {'var':'G30'}, 1), dialogue.scene(*win), dialogue.scene(*other)) + [call(0x7001, {'ptr':'G30'}, 0)]
-
-
-def review(dialogue, opponent):
-    say = dialogue.scene
-    cast = [LEO, YOROI, BIANCA, TRICK, opponent, KARYU]
-    if opponent == EDGAR:
-        lesson = [
-            *result(dialogue, [(EDGAR, '降参だ。…ところで　レオ。|君は守備のときもよくしゃべるね。'),
-                               (LEO, 'えっ　そっちまで聞こえてたのか？')],
-                              [(LEO, 'くそっ！　もう一回だ！'),
-                               (EDGAR, 'その前に　最後の守備を|思い出してくれ。')]),
-            *say((EDGAR, 'レオ。最後に君は　よろいの|背中に向かって　何と叫んだ？'),
-                 (LEO, '「右！」って……。'),
-                 (YOROI, 'オレには「左！」と聞こえたぞ。'),
-                 (KARYU, '左って叫んだのは　ぼくだよ。|ゴールの左が　あいてたんだ！'),
-                 (TRICK, 'キャプテンは　そのまま|真ん中に突っ立ってたよな。'),
-                 (YOROI, '突っ立ってたんじゃねえ！|ふたりとも　頼りにしたんだよ。'),
-                 (EDGAR, '君があと半歩でも動いたら|その足もとを抜くつもりだった。'),
-                 (YOROI, 'おっかねえなあ…　こっちは|右と左で　迷ってたんだぞ。'),
-                 (LEO, '…よろい。じゃあ　次はオレが|動くほうを教えるよ！'),
-                 (EDGAR, 'さて。約束のプリンを|いただいてから　失礼しよう。'))]
-    else:
-        lesson = [
-            *result(dialogue, [(MARK, '負けたよ。あのパスが来るまで|トリックに　ぴったりついてたのに。'),
-                               (TRICK, 'へへっ　あれは追いつけないぜ。|オレだって追いつかなかったもん。')],
-                              [(MARK, 'おしいな！　あとちょっとで|トリックの足に届いたのに。'),
-                               (TRICK, 'あと　くつ１個分だったのに！')]),
-            *say((MARK, 'あのパス　誰に出したんだい？'),
-                 (LEO, 'オレにだよ。トリックの横を|通して　自分で拾うつもりだった。'),
-                 (TRICK, 'なにっ！？　だったら先に言え！|オレ　全力で追いかけたんだぞ！'),
-                 (BIANCA, 'それで　マークも全力で|あなたを追ったわけね。'),
-                 (MARK, 'おかげで　レオの前が|ガラ空きに　なったんだ。'),
-                 (LEO, 'へへっ。あそこで　もう一人の|オレが走ってたら……。'),
-                 (YOROI, 'どっちに渡るか　出したやつにも|わからないパスに　なるな！'),
-                 (MARK, 'そいつは　見てみたいね！|プリンを食べながらさ！'))]
-    return [*pitch(cast, 'E303'), *lesson,
-            *pitch_camera(20, 13, -45, 20),
-            *say((TRICK, 'プリンなら　ここに……あっ！？|スプーンが一本　足りないぞ！'),
-                 (LEO, '……水たまりだ。見てくれ！'),
-                 (BIANCA, 'スプーンの先で　誰かが|地面に　絵を描いてるわ。'),
-                 (YOROI, '白と黒の勾玉が　くるっと…|じいちゃんの道場にある　陰と陽だ！'),
-                 (LEO, 'あっ　こっちへ転がしてきたぞ！|よーし　それっ！')),
-            call(0x3067, LEO, 1, fixed(.22), 13, fixed(.1)),
-            *say((TRICK, 'おまえなあ！　泥がはねて|プリンに……あれっ？'),
-                 (LEO, '向こうの足も　動いた！|オレと　反対の方へ！'),
-                 (BIANCA, 'あっちのレオが　右へ行くと|こっちのレオは左へ…。'),
-                 (TRICK, 'おいおい　ボール１個で|どうやって　ふたりで抜くんだよ！'),
-                 (LEO, '…もう１回！　もう１回やろうぜ！'),
-                 (KARYU, 'レオ…　きみの手　水の中に|入っちゃってるよ！'),
-                 (LEO, 'うわっ！　…びっくりしたあ。'),
-                 (LEO, 'オレさ　あいつの左足　ちょっと|ほしいなって思ったんだ。'),
-                 (LEO, '…あいつも　オレの右足が|ほしくなったら　どうしよう。')),
-            *pitch_camera(21, 12.5, 135, 25),
-            *say((YOROI, 'その時は　オレが止める。'),
-                 (LEO, '止められるのかよ？'),
-                 (YOROI, 'おまえのらいおんを　毎日何本|受けてると　思ってんだ。'),
-                 (YOROI, '右も左も　まとめて止めてやる。|その間に　ふたりで話せ！'),
-                 (LEO, '……ははっ！　頼むぜ　キャプテン！'),
-                 (TRICK, 'おーい！　雨が降ってきたぞ！'),
-                 (BIANCA, 'あのビルの上……明かりがついた！'),
-                 (LEO, '行こう！　夜明けスタジアムへ！')),
-            *exit_scene(cast), *change_map(ARRIVAL, 'mr22i03')]
-
-
-def challenge(dialogue):
-    return [*stage(65503), *assemble(False),
-        *dialogue.scene((KEEPER, '上へ行くエレベーターは　こっちだ。'),
-                        (LEO, 'バルテミ。鏡のあいつと|よく　試合してたのか？'),
-                        (KEEPER, 'ああ。練習のあとも　居残ってさ。|いつもおれの左を　狙ってきた。'),
-                        (KEEPER, '一度だけ　右に蹴った。|おれの左手が　腫れてた日だ。'),
-                        (CAPTAIN, 'だから　あいつは甘いんだ。'),
-                        (LEO, '……いいやつじゃんか。'),
-                        (CAPTAIN, '今　何と言った？'),
-                        (LEO, 'いいやつだって　言ったんだ！'),
-                        (YOROI, 'なあ　サーレム。うちのレオだって|バルテミの右をねらうと思うぞ。'),
-                        (CAPTAIN, 'ほう。そろってベンチに置く気か？'),
-                        (YOROI, 'ふたりとも使うさ。陰と陽だ。|片っぽ欠けたら　転がらないからな。'),
-                        (CAPTAIN, '…いいだろう。５分だ。忘れるな。')),
-        *camera(.4, 7.1, 45, 25),
-        *dialogue.scene((LEO, 'キャプテン。ベンチに一つだけ|席を　あけておいてくれないか？'),
-                        (YOROI, 'もう　ユニフォームも用意した。'),
-                        (LEO, 'あいつのサイズ　わかるのか？'),
-                        (YOROI, '……おまえと同じだろ！'),
-                        (LEO, 'あっ　そっか！'),
-                        (YOROI, 'グレイトヴァリー！　行くぞ！！')),
-        *exit_scene(), *prepare_roster(), *kickoff(AFTER_MATCH, EXHIBITION)]
 
 
 def prepare_roster():
@@ -756,8 +656,16 @@ op_40f4 {YOROI}
 """)
 
 
+def restore_reserve():
+    return text.parse_text("""
+if ne(G27, 0) {
+    op_4073 G27, 16
+}
+""")
+
+
 def restore_roster():
-    return text.parse_text(f"""
+    return restore_reserve() + text.parse_text(f"""
 if ne(G38, 0) {{
     op_4073 G38, 10
 }}
@@ -769,9 +677,6 @@ if ne(G28, 0) {{
 }}
 if ne(G29, 0) {{
     op_4073 G29, 8
-}}
-if ne(G27, 0) {{
-    op_4073 G27, 16
 }}
 if eq(G32, 0) {{
     op_403f {YOROI}
@@ -799,23 +704,18 @@ set &G33, 0
 
 def aftermath(dialogue):
     say = dialogue.scene
-    return [*restore_roster(), *stage(65503), *assemble(False),
-        call(0x3058, MIRROR, 1, WEAR), call(0x305A, MIRROR, 1, fixed(-1.3), fixed(.14), fixed(6.75)),
-        call(0x305C, MIRROR, 1, fixed(45)),
-        *result(dialogue,
-                [(LEO, 'よろい！　さっきの　見てたか！？'),
-                 (YOROI, '見てたも何も　おまえ　耳もとで|勝った勝ったって　何べんも…！'),
-                 (CAPTAIN, '俺たちが…　負けたのか。|あのふたりに…。'),
-                 (MIRROR, '３人だよ。トリックを忘れんなよ。')],
-                [(LEO, 'ああーっ！　もう５分あったらなあ！'),
-                 (MIRROR, '…あと５分ありゃ　もう１回|トリックに合わせられたのに。'),
-                 (CAPTAIN, 'ひとりになれば　あんな手間も|かからずにすんだんだぞ。'),
-                 (LEO, 'おまえなあ。あれ　合わせんのが|いちばんおもしろいんだぞ！')]),
+    cast = {LEO:(.4, 6.25, 90), YOROI:(1.85, 5.72, 90), CAPTAIN:(.55, 9.25, 270),
+            KEEPER:(1.84, 8.94, 270), MIRROR:(.4, 7.45, 90)}
+    return [*restore_roster(), *stage(65503), *lodge_scene(cast, 'E303', (.7, 7.6, 315)),
+        *say((LEO, 'よろい！　さっきの　見てたか！？'),
+             (YOROI, '見てたも何も　おまえ　耳もとで|勝った勝ったって　何べんも…！'),
+             (CAPTAIN, '俺たちが…　負けたのか。|あのふたりに…。'),
+             (MIRROR, '３人だよ。トリックを忘れんなよ。')),
         *say((LEO, 'ビアンカの足は！？'),
              (YOROI, '医者に診てもらった。しばらくは|安静だってさ。さなだも一緒だ。'),
              (MIRROR, 'あいつ　ずっと頭を下げてたな。'),
              (YOROI, 'ビアンカから伝言だ。|「次のパスは　私が出す」だと！')),
-        *camera(-.15, 7.35, 45, 28),
+        *camera(.8, 7.6, 45, 28),
         *say((YOROI, 'サーレム。おまえ　最後に|誰の名前を　呼んだんだ？'),
              (CAPTAIN, '…俺は　呼んでない。'),
              (KEEPER, 'おれも聞いたぜ。|「サーレム　うしろだ！」って。'),
@@ -834,7 +734,7 @@ def aftermath(dialogue):
              (CAPTAIN, 'レオ。次はトリックにも|ひとり　マークをつける。'),
              (LEO, 'えっ　１１人じゃ　足りないぞ？'),
              (CAPTAIN, '…今から　あいつと相談するさ。')),
-        *camera(-.7, 6.5, 315, 25),
+        *camera(.6, 6.85, 315, 25),
         *say((MIRROR, '……雨が　やんできた。|水たまりが消える前に　帰るよ。'),
              (LEO, '待てよ。まだ左足のコツを|教えてもらってないぞ！'),
              (MIRROR, 'おれも　おまえに聞きたい。|どうして　あそこで待てたんだ？'),
@@ -842,7 +742,7 @@ def aftermath(dialogue):
              (MIRROR, 'えっ！？　おまえもだぞ！'),
              (LEO, 'うそだろ！？　オレも左か？'),
              (MIRROR, '右だよ！　鏡で見てみろ！')),
-        call(0x305D, LEO, 1, fixed(165), 12, 1),
+        call(0x305D, MIRROR, 1, fixed(270), 12, 1),
         *say((LEO, 'じゃあ　また明日な！　せーのっ！')),
         *text.parse_text(f"""
 timeline 0 {{
@@ -854,15 +754,15 @@ timeline 0 {{
     }}
 }}
 """),
-        call(0x3059, MIRROR, 1), call(0x3002, 24),
+        call(0x3002, 24),
         *say((YOROI, '……やっと　ハイタッチ出来たな。'),
-             (LEO, 'うん。……あれっ？　手に何か……。'),
-             (YOROI, 'スプーン！？'),
-             (LEO, 'しまった！　あいつの分のプリン|買ってやるの　忘れてた！'),
-             (YOROI, 'またオレのおごりかよ！'),
-             (LEO, '今度はオレが買うよ！　ほらっ|空港の売店に　急ごうぜ！'),
+             (LEO, 'あれ？　よろい。オレの手は？'),
+             (YOROI, 'おまえが自分から手を出したからな。|…もう　いいかと思ってよ。'),
+             (LEO, '見てくれ！　あいつ　手のひらに|指で書いてったんだ！'),
+             (YOROI, '「あ　し　た」…か。'),
+             (LEO, 'よーし！　明日は空港で勝負だ！'),
              (YOROI, 'おーい！　最後のノートも|忘れるなよーっ！')),
-        *exit_scene()]
+        *exit_scene(cast)]
 
 
 MARKER = call(0x3070, {'str': 'Daybreak'})
@@ -877,21 +777,27 @@ def patch_event(script, messages):
         start = lobby.index(MARKER)
         first = next(n for n in lobby[start:] if n.get('op') == 0x301D)
         messages = messages[:int(first['args'][0]['str'].split(',')[0][1:])]
-        final = blocks[68]
+        final = blocks[max(blocks)]
+        if RESUME not in final:
+            final = final[1]['block']
         lobby[start:] = final[final.index(RESUME):]
         tree = tree[:next(i for i, _, _ in functions(tree) if tree[i]['args'][0]['int'] == 64)]
     restore = lobby.index(RESUME)
     assert lobby[restore-1] == call(0x3059, 2338, 1) and lobby[-1] == call(0x2013)
     continuation = lobby[restore:]
     dialogue = Dialogue(messages)
-    lobby[restore:] = [MARKER, *invitation(dialogue, continuation)]
-    for index, (fn, step, nodes) in enumerate([
-            (4119, TRAINING, training(dialogue)),
-            (4115, REVIEW_ENGLAND, review(dialogue, EDGAR)),
-            (4115, REVIEW_USA, review(dialogue, MARK)),
-            (4119, ARRIVAL, challenge(dialogue)),
-            (4115, AFTER_MATCH, aftermath(dialogue)+continuation)], 64):
-        tree.extend([call(0x3001, index, fn), call(0x6012, expr(0x7003, {'var':'G8'}, step)), {'block':nodes}])
+    lobby[restore:] = [MARKER, *invitation(dialogue)]
+    victory = [call(0x7001, {'ptr':'G30'}, 0), *aftermath(dialogue), *continuation]
+    retry = [*restore_reserve(), *stage(65503), *assemble(False, 'E210'),
+             *dialogue.scene((CAPTAIN, '約束を忘れたのか？|俺たちに勝つまで　あいつは渡さん。'),
+                             (LEO, 'まだだ！　もう１試合だ　サーレム！'),
+                             (BIANCA, 'レオ！　水たまりを見て！|向こうの時計　逆に動いてる！'),
+                             (LEO, 'キックオフの前まで戻ってるぞ！|ビアンカも走ってる！'),
+                             (YOROI, 'よし！　今度こそ勝つぞ！！')),
+             *exit_scene(), *kickoff()]
+    tree.extend([call(0x3001, 64, 4115), call(0x6012, expr(0x7003, {'var':'G8'}, AFTER_MATCH)),
+                 {'block':[call(0x6008, expr(0x7003, {'var':'G30'}, 1)), {'block':victory},
+                           call(0x600C, 1), {'block':retry}]}])
     return encode(tree), bytes(dialogue.data)
 
 
