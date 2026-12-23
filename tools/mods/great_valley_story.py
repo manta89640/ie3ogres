@@ -6,7 +6,7 @@ from pathlib import Path
 
 import story_archive as story
 from great_v import ITEM as GREAT_V_ITEM
-from great_valley import FORMATION, TEAM, WEAR, UNITS, MANUALS, ROSTER_SLOTS, GameData, table
+from great_valley import FORMATION, TEAM, WEAR, UNITS, YOROI, MANUALS, ROSTER_SLOTS, GameData, table
 from actscript import ssd, text
 
 EVENTS = {6:32022000, 7:32031200, 9:32041600, 10:32052400, 11:32061700, 12:32061800, 15:32100800}
@@ -77,8 +77,10 @@ def set_starting_lineup(tree):
         setup.append(call(0x403E, unit, 1, slot))
     for unit, slot in zip(UNITS[:11] + (1, 3, 30, 10, 2381), ROSTER_SLOTS, strict=True):
         setup.append(call(0x4073, unit, slot))
-    setup.append(call(0x40F4, UNITS[0]))
+    setup.append(call(0x40F4, YOROI))
     start = scene.index(setup[0]) if setup[0] in scene else end
+    if scene[start:end] == setup[:-1] + [call(0x40F4, UNITS[0])]:
+        scene[end-1] = setup[-1]
     if start != end and scene[start:end] not in (setup, [n for n in setup if n['op'] != 0x4073]):
         raise ValueError("Unexpected team selection commands")
     scene[start:end] = setup

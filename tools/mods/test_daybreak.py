@@ -44,7 +44,8 @@ def test_daybreak():
         assert b > max(r, g)
     games = (BUILT / 'logic/games.dat').read_bytes()
     fixtures = list(struct.iter_unpack('<H2xH42x', games))
-    assert [i for i, (_, field) in enumerate(fixtures) if field == DAYBREAK.field] == [702, 705]
+    assert [i for i, (_, field) in enumerate(fixtures) if field == DAYBREAK.field] == [702, 705, 712]
+    assert fixtures[712] == (669, DAYBREAK.field)
     route = (BUILT / 'logic/PracticeGame10F.dat').read_bytes()
     for slot, match, team in ((23, 702, 669), (28, 705, 672)):
         assert struct.unpack_from('<H48xH', route, slot*74+10) == (team, match)

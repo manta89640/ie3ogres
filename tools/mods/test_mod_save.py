@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 import iesave
-from great_valley import DATA, FORMATION, ROOT, TEAM, UNITS, WEAR
+from great_valley import DATA, FORMATION, ROOT, TEAM, UNITS, WEAR, YOROI
 
 
 def check_save():
@@ -18,7 +18,7 @@ def check_save():
     game = 'data.saveGameData.'
     expected = {
         team+'tir.teamNo': TEAM, team+'tir.wearNo_': WEAR, team+'tir.fmtNormal': FORMATION,
-        team+'fmtWc': FORMATION, team+'tir.unitno_captain': lineup[0],
+        team+'fmtWc': FORMATION, team+'tir.unitno_captain': YOROI,
         game+'cmd_binder[59]': 128, game+'vs_ground': 66,
         game+'matchResultData[0].result_ary[23].battleData': 1 << 5,
         game+'matchResultData[0].gameOK[0]': 0xff << 21,

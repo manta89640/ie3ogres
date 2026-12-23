@@ -2546,6 +2546,7 @@ fac_png_files = files(
     'fac00392300.png',
     'fac00392400.png',
     'fac00392500.png',
+    'fac00394800.png',
 )
 
 fac_pac_files = []

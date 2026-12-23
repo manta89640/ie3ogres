@@ -2,7 +2,7 @@
 import struct
 import zlib
 
-from great_valley import (DATA, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SPRITE_SET, STATS, TEAM, UNITS, WEAR,
+from great_valley import (DATA, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SPRITE_SET, STATS, TEAM, UNITS, WEAR, YOROI,
                           GameData, ieutil, sprite_palette, table)
 from great_valley_story import (EVENTS, KINGDOM, PARTICIPANTS, TEAM_SELECTION, call, encode, expr, free_lineup,
                                 functions, set_starting_lineup, story, ssd, text, use_field_players)
@@ -40,6 +40,7 @@ def check_players(game):
         assert max(medium) < min(high) and max(high) < min(top)
     team, = (t for t in game.load_teams() if t['code'] == TEAM)
     assert team['name'] == 'グレイトヴァリー' and team['wearNo'] == WEAR
+    assert team["captainUnitNo"] == YOROI
     assert tuple(m['unitNo'] for m in team['members'][:18]) == UNITS
     assert team['fmtNormal'] == 50
     assert tuple(m['rosterSlot'] for m in team['members'][:16]) == ROSTER_SLOTS
@@ -143,7 +144,7 @@ def check_scripts(players):
     lineup = UNITS[:11] + (1, 3, 30, 10, 2381)
     slots = [(i.args[0][1], i.args[1][1]) for i in selection if i.op == 0x4073]
     assert slots == list(zip(lineup, ROSTER_SLOTS, strict=True))
-    assert ssd.Inst(0x40F4, 1, [(1, UNITS[0])]) in selection
+    assert ssd.Inst(0x40F4, 1, [(1, YOROI)]) in selection
     assert ssd.Inst(0x40F3, 1, [(1, TEAM), (1, 1)]) in selection
     recruits = [i.args[0][1] for code in (32010100, 32010200, TEAM_SELECTION)
                 for i in ssd.parse(events[code], False) if i.op == 0x403E]

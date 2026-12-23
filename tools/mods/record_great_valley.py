@@ -22,8 +22,8 @@ def jobs():
     moves = game.load_commands()
     names = {p['unitNo']:p['nickname'] for p in game.load_players()}
     owners = {cmd:n for n,row in enumerate(LEARN,1) for cmd in row[::2] if cmd>=466}
-    ids = {c['id'] for c in moves if 109000<=c['actCode']<110000}
-    assert ids == set(owners) | set(MANUALS.values())
+    ids = set(owners) | set(MANUALS.values())
+    assert all(109000 <= moves[cmd]['actCode'] < 110000 for cmd in ids)
     for variant in [0,1]:
         for cmd in sorted(ids,key=lambda x:(COMBINATIONS[x][0] if x in COMBINATIONS else owners[x],x)):
             move = moves[cmd]

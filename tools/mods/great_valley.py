@@ -16,6 +16,7 @@ WEAR = 561
 SPRITE_SET = 2
 UNITS = (3754, 3784, 485, 2570, 504, 358, 3749, 3802, 3713, 460, 3844,
          3898, 3769, 3798, 3741, 3909, 686, 954)
+YOROI = UNITS[2]
 LEARN = (
     (82, 1, 469, 14, 234, 27, 493, 43),
     (122, 1, 211, 10, 495, 25, 137, 41),
@@ -252,7 +253,7 @@ def squad(game):
     teams = game.load_teams()
     base = copy.deepcopy(teams[1])
     base.update(code=TEAM, teamNo=TEAM, name='グレイトヴァリー', wearNo=WEAR,
-                teamNameNoNext=0, captainUnitNo=UNITS[0], fmtNormal=FORMATION)
+                teamNameNoNext=0, captainUnitNo=YOROI, fmtNormal=FORMATION)
     for number, member in enumerate(base['members'], 1):
         member.update(unitNo=UNITS[number-1] if number<=18 else 0,
                       rosterSlot=ROSTER_SLOTS[number-1] if number<=16 else 0, uniformNo=number if number<=18 else 0,
