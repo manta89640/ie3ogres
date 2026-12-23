@@ -320,6 +320,12 @@ def test_volley():
                 check_framing(f, world_point(player, chain, f))
             head = world_point(player, ["head", "chest", "waist", "root"], f, [0, 2, 1])
             assert projected(f, head)[1] > -.20, (size, f)
+        separation = []
+        for f in range(move.RELEASE+4, move.CUTS[4][1]):
+            ankles = [projected(f, world_point(player, chain, f)) for chain in (left, move.BOOT)]
+            separation.append(dist(*ankles))
+        assert separation[0] > .03 and separation[-1] > .08
+        assert all(b > a for a, b in zip(separation, separation[1:]))
         for f in range(move.HIT, move.RELEASE+1):
             for side, chain in ((1, left), (-1, move.BOOT)):
                 heel = world_point(player, chain, f, move.HEEL)
