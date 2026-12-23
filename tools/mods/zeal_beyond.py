@@ -494,6 +494,9 @@ def script():
                 f"        op_3083 L1, {i}, {int(i == 0 and cut < 3)} &")
         add(f'        play_player_clip L1, {form}, "{n}_at_s0" &', f'        play_ball_clip 0, "{n}_bl" &',
             f"        op_3081 0, {int(cut < 3)} &", f"        set_effect_mode 0, {4 if cut in (3,6,7) else 0} &")
+        if cut in (4, 6):
+            height = 2000 if cut == 4 else 0
+            add(f"        op_3071 0.0, {height}.0, 0.0, 0.0 &")
         for slot, active in EFFECTS.items():
             if cut in active:
                 add(f"        set_effect_pos {slot}, 0.0, 0.0, 0.0 &", f'        play_effect_clip {slot}, "{n}_ef", 2 &')
