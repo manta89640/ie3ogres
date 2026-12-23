@@ -5,8 +5,10 @@ import struct
 from unittest.mock import patch
 
 import resonance as move
+import resonance_art as art
 from hissatsu_kit import api, node_list, world_point
 from kaen_ippitsu_art import _extract_raw_wave
+from nitro import nsbtx
 from nitro.author import build_nsbca, ctb
 
 
@@ -40,6 +42,22 @@ def test_nameplates():
     menu = check("pic2d/cmd/mbd_c/mbd_c{:08d}.png", move.kit.PLATE_INK,
                  [(231, 19, 26, 9), (147, 32, 43, 18), (140, 18, 26, 30), (378, 55, 73, 39)])
     assert all(menu[y][x] in move.kit.PLATE_INK for x in (26, 28) for y in (2, 3, 4))
+
+
+def test_effect_art():
+    installed = set()
+    for slot in move.EFFECTS:
+        model = api.read(f"effect3d/eff/eff{move.ACT}0{slot}.pac/01.nsbmd")
+        bank = nsbtx.read_tex0(model, nsbtx.find_tex0(model))
+        for name, texture in bank["textures"].items():
+            expected = art.texture(name)
+            assert all(texture[key] == expected[key] for key in ("width", "height", "format"))
+            start = bank["texData"] + texture["offset"]
+            palette = bank["palData"] + bank["palettes"][name]
+            assert model.startswith(expected["texels"], start), name
+            assert model.startswith(expected["palette"], palette), name
+            installed.add(name)
+    assert installed == set(art.STOCK) | {"horizon", "profile"}
 
 
 def test_clips():
@@ -138,8 +156,9 @@ def test_phrases():
 if __name__ == "__main__":
     test_command()
     test_nameplates()
+    test_effect_art()
     test_clips()
     test_original_motion()
     test_contact()
     test_phrases()
-    print("Resonance command, both nameplates, eight clip tables, three player rigs and four phrases passed")
+    print("Resonance command, nameplates, effect art, eight clip tables, three player rigs and four phrases passed")
