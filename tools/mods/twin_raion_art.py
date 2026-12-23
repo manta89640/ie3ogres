@@ -258,7 +258,8 @@ def twin_raion_sfx(sound_dir: Path):
     return out
 
 
-def install_bank(sound_dir: Path, bank: str, cues, template_bank="3D_4420", *, tune_to_rate=False):
+def install_bank(sound_dir: Path, bank: str, cues, template_bank="3D_4420", *, tune_to_rate=False,
+                 long_notes=False):
     """Writes the move's DSE bank: one note per cue, each sample at its own rate, doubled hard left and right."""
     pkb, pkh = sound_dir / "sound.pkb", sound_dir / "sound.pkh"
     entries = {key: (offset, size, flags) for key, offset, size, flags in struct.iter_unpack("<4I", pkh.read_bytes())}
@@ -308,7 +309,8 @@ def install_bank(sound_dir: Path, bank: str, cues, template_bank="3D_4420", *, t
                 s[24], s[25], s[26] = 127, pan, 0
                 new_splits.append(s)
             seconds = (1 + (len(adpcm) - 4) * 2) / rate
-            notes.append((midi_key, vel, min(250, max(12, round(seconds * 96) + 8))))
+            ticks = max(12, round(seconds * 96) + 8)
+            notes.append((midi_key, vel, ticks if long_notes else min(250, ticks)))
 
         pcmd_len = len(pcmd_buf)
         pcmd_padded = bytes(pcmd_buf) + bytes(-len(pcmd_buf) % 16)
@@ -350,7 +352,14 @@ def install_bank(sound_dir: Path, bank: str, cues, template_bank="3D_4420", *, t
         for index, (note, velocity, ticks) in enumerate(notes, 1):
             struct.pack_into("<H", cues_buf, 64 + 2 * index, len(cues_buf))
             header = bytearray(tpl_sed[track:track + 64])
-            payload = prefix + bytes([note // 12, velocity, 0x60 + note % 12, ticks, 0x92, ticks]) + b"\x98" * 4
+            width = 1 if ticks < 256 else 2
+            payload = prefix + bytes([note // 12, velocity, (width << 6) + 0x20 + note % 12])
+            payload += ticks.to_bytes(width, "big")
+            while ticks:
+                wait = min(ticks, 255)
+                payload += bytes([0x92, wait])
+                ticks -= wait
+            payload += b"\x98" * 4
             payload += b"\x98" * (-len(payload) % 4)
             struct.pack_into("<I", header, 60, len(payload))
             cues_buf += header + payload + tpl_sed[-16:]

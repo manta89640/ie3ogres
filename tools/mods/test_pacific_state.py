@@ -1,6 +1,7 @@
 """Check the packed Pacific State clips, the scoop, pop and diving heel strike and the music edits."""
 
 import struct
+import zlib
 from unittest.mock import patch
 from math import dist
 
@@ -64,13 +65,13 @@ def test_nameplates():
 
 def test_effect_textures():
     sources = {
-        1: [(10403001, "eff104030_01"), (10045002, "nami_awa"), (10420001, "eff104200_07"),
+        1: [(10045002, "nami_awa"), (10420001, "eff104200_07"),
             (10403001, "eff104030_05"), (10045002, "nami_giza"), (10045002, "nami_awa_b")],
         2: [(10418001, "pala_impact_05"), (10222001, "ryusei_circle"),
             (10006001, "grenade_s_04"), (10011001, "snake_s_05")],
         3: [(10403001, "eff104030_03"), (10146001, "w_veil_02"), (10248001, "eff102480_02"),
             (10319001, "tsunami_w_05"), (10319001, "tsunami_w_06"), (10080001, "megane_impact"),
-            (10403001, "eff104030_01"), (10045002, "nami_awa")],
+            (10045002, "nami_awa")],
     }
     for slot, textures in sources.items():
         path = f"effect3d/eff/eff{move.ACT}0{slot}.pac/01.nsbmd"
@@ -82,7 +83,12 @@ def test_effect_textures():
         bank = nsbtx.read_tex0(raw, nsbtx.find_tex0(raw))
         return nsbtx.decode(bank, "nami_sea", palette)
 
-    assert sea_pixels(move.ACT*100+1, "nami_sea") == sea_pixels(10045002, "nami_sea_pl")
+    for slot, surfaces in [(1, ("sea", "slope", "current")), (3, ("bank",))]:
+        code = move.ACT*100+slot
+        assert sea_pixels(code, "nami_sea") == sea_pixels(10045001, "nami_sea_pl")
+        model = nsbmd.parse(api.read(f"effect3d/eff/eff{code}.pac/01.nsbmd"))["models"][0]
+        textures = {m["name"]: m["texture"] for m in model["materials"]}
+        assert all(textures[name] == "nami_sea" for name in surfaces)
 
 
 def test_sleeve_art():
@@ -154,6 +160,7 @@ def test_breaker():
     climb = flow["current"]["transT"]["data"]
     foam = flow["streaks"]["transS"]["data"]
     slope = flow["slope"]["transT"]["data"]
+    assert flow["sea"]["transS"]["data"] == flow["slope"]["transS"]["data"]
     for i in range(move.LIFT-move.CUTS[1][1], move.RELEASE-move.CUTS[1][1]):
         assert foam[i+1]-foam[i] > climb[i+1]-climb[i] > 0
         assert slope[i+1] < slope[i]
@@ -170,7 +177,7 @@ def test_breaker():
         row = bones[f"swell{i}"]
         assert all(min(scale) > 0 for scale in row["s"])
         levels = [point[1] for point in row["t"]]
-        if abs(x) <= 18:
+        if abs(x) <= 10:
             skip = move.SKIP-move.CUTS[1][1]
             assert all(abs(h+.3) < .001 for h in levels[:skip-5])
             if x == 0:
@@ -179,6 +186,16 @@ def test_breaker():
                 assert levels[skip+3] > 1
         else:
             assert max(levels)-min(levels) > 1
+    center_name = f"swell{move.art.SWELL_X.index(0)}"
+    center = bones[center_name]
+    column = {v[0][2]*64+160: v[0] for quad in move.art.ocean_mesh() for v in quad if v[-1] == center_name}
+    for z in (0, 36, 275, 393):
+        lift = [move.kit.apply3([x*y for x, y in zip(column[z], scale)], rot)[1]
+                for scale, rot in zip(center["s"], center["r"])]
+        if z in (0, 275):
+            assert max(map(abs, lift)) < .01
+        else:
+            assert max(lift)-min(lift) > 3
     for f in range(move.CUTS[2][1], move.LIFT+1):
         eye, target = move.camera(f)
         axes = billboard(target, eye, move.roll(f))
@@ -377,17 +394,23 @@ def test_bank():
     folder = move.DATA/"sound"
     entries = {key: (pos, size, flags) for key, pos, size, flags in
                struct.iter_unpack("<4I", (folder/"sound.pkh").read_bytes())}
-    samples = set()
+    assert move.CUES[0] == (0, "music")
     with (folder/"sound.pkb").open("rb") as archive:
+        offset, size, _ = entries[zlib.crc32(f"{move.BANK.lower()}.sew".encode())]
+        archive.seek(offset)
+        bank = archive.read(size)
+        sed = struct.unpack_from("<I", bank)[0]
+        first = struct.unpack_from("<H", bank, sed+66)[0]
+        note = sed+first+64+16
+        assert bank[note] >> 6 == 2
+        assert struct.unpack_from(">H", bank, note+1)[0] >= move.PHRASE_SECONDS*96
         for i, (start, name) in enumerate(move.CUES):
             header, raw, duration = _extract_raw_wave(archive, entries, move.BANK, i)
             assert struct.unpack_from("<I", header, 32)[0] == 22050
             assert max(move.kit.dse_decode_adpcm(raw)) > 12000
-            if name in ("call", "break", "flight"):
-                end = {"call": move.POP, "break": move.HIT, "flight": move.FRAMES-1}[name]
-                assert abs(duration-(end-start)/30) < .01
-                samples.add(raw)
-    assert len(samples) == 3
+            if name == "music":
+                assert abs(duration-(move.FRAMES-1-start)/30) < .01
+    assert move.script().count("play_se 2, 1 &") == 1
     assert move.script().count("play_se 2,") == len(move.CUES)
 
 

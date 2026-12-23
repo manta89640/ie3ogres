@@ -130,14 +130,16 @@ def breaker(current=False):
 def backslope():
     def vertex(i, j):
         u, v = i/7, j/6
-        face = (1-smooth(abs(u)))**2.1*(1-v*v)
-        ridge = .055*sin(11*u+6*v)*sin(pi*u)
-        point = (-u+.08*sin(v*4), face+ridge-.09, -v)
-        shade = .64+.34*face
-        return point, (3*v+.6*u, 1.7*u+.25*v), (.54*shade, shade, .76)
+        front = max(0, -v)
+        run = u+.36*front
+        face = (1-smooth(abs(run)))**2*(1-v*v)
+        ridge = .05*sin(11*u+6*v)*sin(pi*u)
+        skirt = .26*front*(1-front)*(1+cos(5*run))
+        point = (-u+.08*sin(v*4), face*(1-front)**3+ridge+skirt-.09, -v)
+        return point, (2.9*u+.6*v, 2.1*v-1.6*face), WHITE
 
     return [[vertex(i, j), vertex(i+1, j), vertex(i+1, j+1), vertex(i, j+1)]
-            for i in range(-7, 7) for j in range(6)]
+            for i in range(-7, 7) for j in range(-6, 7)]
 
 
 def streaming_foam():
@@ -275,20 +277,26 @@ def takeoff_spray():
     return quads
 
 
-SWELL_X = (-245, -84, -46, -28, -18, 0, 18, 29, 44, 65, 96, 145, 245)
-SWELL_Z = (-240, -135, -83, -56, -36, -24, -14, 0, 14, 24, 36, 52, 75, 108, 143,
+SWELL_X = (-245, -87, -52, -33, -20, -10, 0, 10, 20, 33, 52, 87, 245)
+SWELL_Z = (-240, -135, -83, -56, -36, -24, -14, -7, 0, 8, 15, 24, 36, 52, 75, 108, 143,
            171, 199, 222, 241, 256, 267, 275, 283, 295, 310, 327, 345, 366, 393,
            418, 442, 464, 488, 507, 526, 545, 565, 605)
+
+
+def tsunami_water():
+    return stock_texture("nami_sea", "effect3d/eff/eff10045001.pac/01.nsbmd", "nami_sea", "nami_sea_pl")
 
 
 def ocean_mesh():
     def vertex(i, j):
         x, z = SWELL_X[i], SWELL_Z[j]
-        ripple = .72*sin(.136*z+.07*x)+.43*cos(.23*z-.087*x)
-        shelter = smooth((abs(z)-14)/20)*smooth((abs(z-275)-8)/18) if abs(x) <= 18 else 1
-        height = ripple*shelter
-        shade = .86+.11*height
-        return ((0, height, (z-160)/64), (x/43, z/48), (shade, shade+.04, 1), f"swell{i}")
+        shelter = smooth((hypot(x, z)-13)/23)*smooth((hypot(x, z-275)-7)/20)
+        phase = .104*z+.073*x+.45*sin(.19*x-.053*z)
+        chop = .32*sin(.19*z-.14*x)
+        radius = shelter*(.85+.18*cos(.15*x+.08*z))
+        orbit = (cos(phase)+chop, sin(phase)+.26*cos(.18*z+.12*x))
+        point = (radius*orbit[0], radius*orbit[1], (z-160)/64)
+        return point, (x/31+.17*sin(phase), z/34+.16*cos(phase)), WHITE, f"swell{i}"
 
     return [[vertex(i, j), vertex(i+1, j), vertex(i+1, j+1), vertex(i, j+1)]
             for i in range(len(SWELL_X)-1) for j in range(len(SWELL_Z)-1)]
@@ -297,15 +305,17 @@ def ocean_mesh():
 def animate_ocean(move, f, swells):
     surge = move.ramp(f, 49, 68)*(1-move.ramp(f, 88, 105))
     for i, x in enumerate(SWELL_X):
-        phase = .13*x+.29*f
-        wave = sin(phase)+.42*sin(1.83*phase+.05*f)
-        strength = (1.2+1.8*surge)*smooth((abs(x)-18)/16)
-        horizon = 21*surge*smooth((abs(x)-40)/120)
-        level = -.3+horizon+strength*wave
-        if abs(x) <= 18:
-            pressure = pulse(f, move.SKIP+abs(x)/6, 5, 19)
-            level += pressure*(-1.35 if x == 0 else 1.65)
-        swells[i].show(f, [x, level, 160], sc=[1, 1.15+.42*cos(phase)+surge, 64])
+        offshore = smooth((abs(x)-10)/46)
+        tide = .087*x-.21*f
+        foreground = smooth((-x-8)/23)*(1-move.ramp(f, 61, 73))
+        horizon = 16*surge*smooth((abs(x)-39)/119)
+        swell = offshore*(2.1+2.6*surge)*(1+sin(tide))
+        level = -.3+horizon+swell*(1-.84*foreground)
+        pressure = pulse(f, move.SKIP+abs(x)/5, 4, 15)
+        level += pressure*(-1.35 if x == 0 else 2.7*smooth((33-abs(x))/13))
+        radius = (1.8+1.5*offshore+(1.6+1.1*offshore)*surge)*(1-.62*foreground)
+        rotation = author.axis(2, degrees(-.24*f+.22*sin(tide)))
+        swells[i].show(f, [x, level, 160], rotation, [radius, radius, 64])
 
 
 def breaker_frame(move, f):
@@ -330,7 +340,7 @@ def stage(move):
     sky = painted_texture("yellow")
     water = painted_texture("breaker")
     cover = painted_texture("cover")
-    sea = stock(10403001, "eff104030_01")
+    sea = tsunami_water()
     parts = []
 
     def part(name, tex, mesh=None):
@@ -343,13 +353,13 @@ def stage(move):
                                     for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]])
     sheet = part("sea", sea, ocean_mesh())
     swells = [Track(f"swell{i}", move.FRAMES) for i in range(len(SWELL_X))]
-    tide = stock_texture("nami_sea", "effect3d/eff/eff10045002.pac/01.nsbmd", "nami_sea", "nami_sea_pl")
+    sheet.scroll_u = -.027
     flecks = stock(10045002, "nami_awa_b")
-    slope = part("slope", tide, backslope())
+    slope = part("slope", sea, backslope())
     lip = part("lip", water, breaker())
-    current = part("current", tide, breaker(current=True))
+    current = part("current", sea, breaker(current=True))
     streaks = part("streaks", flecks, streaming_foam())
-    slope.scroll_u = -.032
+    slope.scroll_u = sheet.scroll_u
     current.scroll_u = -.028
     streaks.scroll_u = .167
     foam = stock(10045002, "nami_awa")
@@ -390,16 +400,16 @@ def stage(move):
             peak, height = crest_position(move, f)
             shoulder = add3(base, kit.apply3([peak-37, -2, -14], tilt))
             slope.show(f, shoulder, tilt, [94, height*1.12+6, 62], 31*strength)
-            current.show(f, base, tilt, alpha=11*strength)
+            current.show(f, base, tilt, alpha=17*strength)
             streaks.show(f, base, tilt, alpha=19*strength)
             for surface in (lip, edge, outer):
                 opacity = 15+5*sin(.7*f) if surface is outer else 31
                 surface.show(f, base, tilt, alpha=opacity*strength)
     roll = [.37*move.ramp(f, 48, 100)-.185 for f in range(move.FRAMES)]
-    scroll = {"sea": (True, -.025), "lip": (False, roll), "edge": (True, [0]*move.FRAMES),
+    scroll = {"sea": (True, .071), "lip": (False, roll), "edge": (True, [0]*move.FRAMES),
               "slope": (True, -.071), "current": (True, .102), "streaks": (True, [0]*move.FRAMES),
               "churn": (True, [0]*move.FRAMES)}
-    save_effect(move, 1, "sleeve", [sky, water, cover, sea, foam, froth, churn, spindrift, tide, flecks],
+    save_effect(move, 1, "sleeve", [sky, water, cover, sea, foam, froth, churn, spindrift, flecks],
                 parts, scroll, bones=ribs+swells)
 
 
@@ -514,7 +524,7 @@ def barrel(move):
     sections = [Track(f"curl{i}", move.FRAMES) for i in range(WAKE_LENGTH+1)]
     roll_wake(move, crest, sections)
     ridges = [Track(f"ridge{i}", move.FRAMES) for i in range(WAKE_LENGTH+1)]
-    sea = stock(10403001, "eff104030_01")
+    sea = tsunami_water()
     froth = stock(10045002, "nami_awa")
     for name, texture, mesh in zip(("bank", "foam"), (sea, froth), bow_waves(move, ridges)):
         surface = Track(name, move.FRAMES)

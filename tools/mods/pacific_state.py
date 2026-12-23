@@ -1,4 +1,4 @@
-"""Build パシフィックステイト. Pass the Pacific State 12" preview as --audio to recut the samples."""
+"""Build パシフィックステイト. Pass the Pacific State 12" preview as --audio to refresh the music."""
 
 import argparse
 import struct
@@ -310,9 +310,10 @@ def lettering():
         path.write_text(text.replace(previous, previous+f"\n    '{plate.name}',"))
 
 
-CUES = [(0, "call"), (FLICK, "flick"), (POP, "break"), (LIFT, "swell"), (HIT+1, "strike"),
-        (HIT, "flight"), (SKIP, "spray"), (16, "scratch"), (POP, "tap")]
-SLICES = {"call": 3.799, "break": 9.59, "flight": 22.14}
+CUES = [(0, "music"), (FLICK, "flick"), (POP, "tap"), (LIFT, "swell"),
+        (HIT+1, "strike"), (SKIP, "spray")]
+PHRASE_START = 19.28
+PHRASE_SECONDS = (FRAMES-1)/30
 
 
 def sound(source):
@@ -331,29 +332,26 @@ def sound(source):
     cues = []
     with (folder/"sound.pkb").open("rb") as archive:
         for i, (_, name) in enumerate(CUES):
-            if name in SLICES:
+            if name == "music":
                 if not source:
-                    _, data, _ = _extract_raw_wave(archive, index, BANK, i)
+                    _, data, duration = _extract_raw_wave(archive, index, BANK, i)
+                    if abs(duration-PHRASE_SECONDS) > .01:
+                        raise ValueError("Pass the Pacific State preview as --audio to replace the old cuts")
                     cues.append((name, data, rate, 113))
                     continue
-                start = round(SLICES[name]*rate)
-                length = round(rate*{"call": POP, "break": HIT-POP, "flight": FRAMES-1-HIT}[name]/30)
+                start = round(PHRASE_START*rate)
+                length = round(rate*PHRASE_SECONDS)
                 if start+length > len(recording):
                     raise ValueError("Expected the 30 second preview of track 1577869095")
-                tail = round(rate*(.25 if name == "flight" else .04))
+                tail = round(rate*.25)
                 pcm = [v*min(1, i/100, (length-1-i)/tail) for i, v in enumerate(recording[start:start+length])]
                 velocity = 113
-            elif name == "scratch":
-                phrase = kit.dse_decode_adpcm(cues[0][1])
-                length = round(.21*rate)
-                pcm = [phrase[round(length*(1-j/length)**2)]*sin(pi*j/length) for j in range(length)]
-                velocity = 95
             else:
                 bank, sample, speed, duration, velocity = effects[name]
                 pcm = ie3_wave(archive, entries, bank, sample, speed, duration)
             gain = 30200/max(map(abs, pcm))
             cues.append((name, kit.dse_encode_adpcm([round(v*gain) for v in pcm]), rate, velocity))
-    install_bank(folder, BANK, cues, tune_to_rate=True)
+    install_bank(folder, BANK, cues, tune_to_rate=True, long_notes=True)
 
 
 def script():
@@ -373,7 +371,7 @@ def script():
         "setup_end &", 'set &L3, sub(op_4005("05_cm"), 7)', "fade_in 1 &")
     events = {17: ["move_sprite 0, 128, 166, 16 &"]}
     # Compensate for the cut boundaries measured in the 60 Hz recording.
-    offsets = {"break": 1, "tap": 1, "swell": -1, "flight": 1, "spray": 2}
+    offsets = {"tap": 1, "swell": -1, "spray": 2}
     for index, (f, name) in enumerate(CUES, 1):
         events.setdefault(f+offsets.get(name, 0), []).append(f"play_se 2, {index} &")
     for n, start, end in CUTS:
