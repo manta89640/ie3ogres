@@ -8,6 +8,7 @@ import pacific_state as move
 from hissatsu_kit import PLATE_INK, api, billboard, dot, node_list, read_png, sub3, world_point
 from kaen_ippitsu_art import _extract_raw_wave
 from miniature_heaven_art import stock_texture
+from nitro import nsbmd
 from nitro.author import ctb
 
 
@@ -57,7 +58,8 @@ def test_nameplates():
 
 def test_effect_textures():
     sources = {
-        1: [(10403001, "eff104030_01"), (10045002, "nami_awa")],
+        1: [(10403001, "eff104030_01"), (10045002, "nami_awa"), (10420001, "eff104200_07"),
+            (10403001, "eff104030_05"), (10045002, "nami_giza")],
         2: [(10418001, "pala_impact_05"), (10222001, "ryusei_circle")],
         3: [(10403001, "eff104030_03"), (10146001, "w_veil_02"), (10248001, "eff102480_02"),
             (10319001, "tsunami_w_05"), (10319001, "tsunami_w_06"), (10080001, "megane_impact")],
@@ -84,6 +86,28 @@ def test_sleeve_art():
             assert any(0 < a < 7 for a in alpha)
         else:
             assert min(alpha) == 7
+
+
+def test_breaker():
+    folder = f"effect3d/eff/eff{move.ACT}01.pac"
+    model = nsbmd.parse(api.read(folder+"/01.nsbmd"))["models"][0]
+    tracks = api.motion_json(folder+"/03.nsbca")["anims"][0]["joints"]
+    bones = {node["name"]: track for node, track in zip(model["nodes"], tracks, strict=True)}
+    _, slots, draws = nsbmd.run_sbc(model)
+    sections = [f"rib{i}" for i in range(move.art.SECTIONS+1)]
+    for surface in ("lip", "edge", "churn"):
+        draw = next(d for d in draws if model["shapes"][d["shape"]]["name"] == surface)
+        shape = model["shapes"][draw["shape"]]
+        triangles = nsbmd.run_display_list(shape["dl"], model["posScale"], draw["slot"])
+        used = {v[-1] for tri in triangles for v in tri}
+        assert [model["nodes"][slots[i]["node"]]["name"] for i in sorted(used)] == sections
+
+    def heights(f):
+        return [bones[name]["t"][f-move.CUTS[1][1]][1] for name in sections]
+
+    assert max(heights(52)) < 8
+    assert heights(65)[-1] > 45
+    assert heights(78)[-1] < heights(78)[move.art.SECTIONS//2]-25
 
 
 def test_volley():
@@ -145,6 +169,16 @@ def test_volley():
         for f in (move.FLICK, move.POP):
             stance = move.BOOT if f == move.FLICK else left
             assert abs(world_point(player, stance, f, [0, -1.55, 1])[1]) < .02
+        launch = [world_point(player, ["waist", "root"], f) for f in range(move.LIFT-3, move.LIFT+2)]
+        speeds = [sub3(b, a) for a, b in zip(launch, launch[1:])]
+        assert all(v[0] > 0 for v in speeds)
+        assert speeds[0][1] < speeds[1][1] < speeds[2][1] and abs(speeds[2][1]-speeds[3][1]) < .4
+        for f in range(62, move.LIFT+1):
+            base, rotation = move.deck(f)
+            for stance, x, z in ((left, 3, 1.4), (move.BOOT, -3, 1.2)):
+                sole = world_point(player, stance, f, [0, -1.55, 1])
+                expected = move.kit.add3(base, move.kit.apply3([x, 0, z], rotation))
+                assert dist(sole, expected) < .025
         height = [world_point(player, ["waist", "root"], f)[1] for f in range(move.LIFT, move.HIT+1)]
         assert height[1]-height[0] > 2.5
         assert all(a-2*b+c < -.16 for a, b, c in zip(height, height[1:], height[2:]))
@@ -191,5 +225,6 @@ if __name__ == "__main__":
     test_nameplates()
     test_effect_textures()
     test_sleeve_art()
+    test_breaker()
     test_volley()
     test_bank()

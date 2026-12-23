@@ -1,7 +1,4 @@
-"""New effect models: each part is one textured mesh on its own joint under a root, as the game's effects are.
-
-Parts are animated by an NSBCA (one joint per part, after the root) and faded by an NSBMA (one material per part).
-"""
+"""Textured effect meshes with optional joints shared between vertices."""
 
 import math
 import struct
@@ -69,15 +66,18 @@ def primitives(polygons, strips):
         yield 3, strip
 
 
-def display_list(polygons, pos_scale, tex_size, strips=False, compact=False):
-    """polygons: [[(pos, uv, rgb)] x 3 or 4]; uv in 0..1 of the texture, rgb in 0..1."""
+def display_list(polygons, pos_scale, tex_size, strips=False, compact=False, slots=None):
+    """Vertices are (pos, uv, rgb) or (pos, uv, rgb, joint name)."""
     commands = []
     for mode, group in primitives(polygons, strips):
         commands.append((0x40, [mode]))
         colour = None
         previous = None
         for polygon in group:
-            for pos, uv, rgb in polygon:
+            for vertex in polygon:
+                pos, uv, rgb = vertex[:3]
+                if len(vertex) == 4:
+                    commands.append((0x14, [slots[vertex[3]]]))
                 packed = sum(max(0, min(31, round(c * 31))) << (5 * k) for k, c in enumerate(rgb))
                 if packed != colour:
                     commands.append((0x20, [packed]))
@@ -117,39 +117,47 @@ def material_record(part, texture_size):
                        flags, w, h, FX, FX)
 
 
-def render_commands(count):
+def render_commands(count, slots=()):
     sbc = bytes([0x26, 0, 0, 0, 0])
+    for slot in range(1, len(slots)+1):
+        sbc += bytes([0x66, count+slot, 0, 0, slot, 0])
     for i in range(count):
         node = i + 1
-        sbc += bytes([0x06, node, 0, 0]) if i == 0 else bytes([0x46, node, 0, 0, 0])
+        sbc += bytes([0x06, node, 0, 0]) if i == 0 and not slots else bytes([0x46, node, 0, 0, 0])
         sbc += bytes([0x02, node, 1, 0x0B, 0x04, i, 0x05, i, 0x2B])
     return sbc + b"\x01"
 
 
-def build(name, parts, textures):
+def build(name, parts, textures, *, joint_names=()):
     """parts: [{name, texture, polygons, alpha, cull, polyId, repeat}]; textures: from texture()."""
     by_name = {t["name"]: t for t in textures}
-    extent = max(abs(c) for p in parts for poly in p["polygons"] for pos, _, _ in poly for c in pos)
+    slots = {joint: i for i, joint in enumerate(joint_names, 1)}
+    if len(slots) > 30 or len(slots) != len(joint_names):
+        raise ValueError("Effect joints require unique matrix slots 1 through 30")
+    extent = max(abs(c) for p in parts for poly in p["polygons"] for vertex in poly for c in vertex[0])
     pos_scale = 1 << max(0, math.ceil(math.log2(max(extent, 1e-6) / 7.9)))
+    if slots and pos_scale != 1:
+        raise ValueError("Stored joint matrices require unit position scale")
     shapes, materials, counts = [], [], [0, 0, 0]
     lows, highs = [1e9] * 3, [-1e9] * 3
     for part in parts:
         tex = by_name[part["texture"]]
         size = (tex["width"], tex["height"])
         strips = part.get("quadStrips", False)
-        dl = display_list(part["polygons"], pos_scale, size, strips, part.get("compactVertices", False))
+        dl = display_list(part["polygons"], pos_scale, size, strips, part.get("compactVertices", False), slots)
         shapes.append({"name": part["name"], "flags": 0x6, "dl": dl})
         materials.append({"name": part["name"], "record": material_record(part, size)})
         counts[0] += sum(len(row) for _, group in primitives(part["polygons"], strips) for row in group)
         for poly in part["polygons"]:
             counts[1 if len(poly) == 3 else 2] += 1
-            for pos, _, _ in poly:
+            for vertex in poly:
+                pos = vertex[0]
                 lows = [min(a, b) for a, b in zip(lows, pos)]
                 highs = [max(a, b) for a, b in zip(highs, pos)]
     box_extent = max(max(abs(v) for v in lows + highs), max(h - l for l, h in zip(lows, highs)))
     box_scale = 1 << max(0, math.ceil(math.log2(max(box_extent, 1e-6) / 7.9)))
     box = [fx16(v / box_scale) for v in lows] + [fx16((h - l) / box_scale) for l, h in zip(lows, highs)]
-    info = struct.pack("<8B", 0, 2, 3, len(parts) + 1, len(parts), len(parts), 1, 0)
+    info = struct.pack("<8B", 0, 2, 3, len(parts) + 1 + len(slots), len(parts), len(parts), 1 + len(slots), 0)
     info += struct.pack("<ii4H6Hii", pos_scale * FX, FX // pos_scale, counts[0], counts[1] + counts[2], counts[1],
                         counts[2], *box, box_scale * FX, FX // box_scale)
     pairs = {}
@@ -158,7 +166,8 @@ def build(name, parts, textures):
     texture_pairs = [{"name": n, "materials": pairs[n], "bound": 0} for n in sorted(pairs)]
     palette_pairs = [{"name": n, "materials": pairs[n], "bound": 0} for n in sorted(pairs)]
     nodes = [{"name": "out", "record": IDENTITY_NODE}] + [{"name": p["name"], "record": IDENTITY_NODE} for p in parts]
-    mdl = {"name": name, "info": info, "nodes": nodes, "sbc": render_commands(len(parts)), "materials": materials,
+    nodes.extend({"name": joint, "record": IDENTITY_NODE} for joint in slots)
+    mdl = {"name": name, "info": info, "nodes": nodes, "sbc": render_commands(len(parts), slots), "materials": materials,
            "texturePairs": texture_pairs, "palettePairs": palette_pairs, "shapes": shapes, "envelopes": None}
 
     tex_data, pal_data, tex_entries, pal_entries = b"", b"", [], []

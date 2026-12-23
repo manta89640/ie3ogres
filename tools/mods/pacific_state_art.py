@@ -70,41 +70,95 @@ def spiral(phase):
     return quads
 
 
-def wave_column():
-    def vertex(i, edge):
-        v = i/24
-        crest = .08*sin(17*v)+.04*cos(38*v)+.03*sin(68*v)
-        return ((-1+(2+crest)*edge, 1-2*v, 0), (edge, .16+.68*v), WHITE)
-    return [[vertex(i, 0), vertex(i, 1), vertex(i+1, 1), vertex(i+1, 0)] for i in range(24)]
+SECTIONS = 16
 
 
 def breaker():
     def vertex(i, j):
-        u, v = i/28, j/6
-        lip = smooth((u-.64)*3)
-        angle = -1.62+4.87*u+.28*lip*sin(17*v)
-        r = 1.08-.64*u**3+.04*sin(14*v+3*angle)+(.94-.72*lip)*v
-        x = -cos(angle)*r-.36*v+.28*lip
-        y = 1+sin(angle)*r+.12*lip*cos(13*v)
-        return ((x, y, v-.5), (.96-.92*v+.035*lip, .84-.68*u), WHITE)
+        u, v = i/SECTIONS, j/7
+        edge = smooth((u-.73)*4)
+        depth = v-.5
+        shoulder = v+.036*sin(13*v+19*u)+.035*edge*sin(20*v)
+        stagger = edge*(.05*sin(14*v+4*u)-.14*sin(pi*v))+.13*v
+        return ((shoulder, stagger, depth), (.97-.94*v+.35*edge*v, .81-.62*u), WHITE, f"rib{i}")
     return [[vertex(i, j), vertex(i, j+1), vertex(i+1, j+1), vertex(i+1, j)]
-            for j in range(6) for i in range(28)]
+            for j in range(7) for i in range(SECTIONS)]
+
+
+def crest_foam():
+    def vertex(i, edge):
+        width = .14+.07*sin(11*i)+.18*(i/SECTIONS)**3
+        return (((1-2*edge)*width, 0, -.27), (i/4, .86*edge), WHITE, f"rib{i}")
+
+    def cap(j, edge):
+        v = j/10
+        lead = .16*sin(pi*v)+.06*sin(15*v)-.13*v
+        return ((1.24*v-.12, .68*edge-.26-lead, v-.34), (2*v, .72*edge), WHITE, f"rib{SECTIONS}")
+
+    rim = [[vertex(i, 0), vertex(i, 1), vertex(i+1, 1), vertex(i+1, 0)] for i in range(SECTIONS)]
+    return rim+[[cap(j, 0), cap(j, 1), cap(j+1, 1), cap(j+1, 0)] for j in range(10)]
+
+
+def backwash():
+    def vertex(i, edge):
+        width = .14+.06*sin(5*i)+.12*(i/SECTIONS)**3
+        outward = .95+(1-2*edge)*width
+        return ((outward, .12, .56), (i/3, edge), WHITE, f"rib{i}")
+
+    return [[vertex(i, 0), vertex(i, 1), vertex(i+1, 1), vertex(i+1, 0)] for i in range(SECTIONS)]
 
 
 def whitewater():
     quads = []
-    for i in range(28):
-        u = (i+.5)/28
-        a = -1.62+4.87*u
-        r = 1.04-.64*u**3
-        x = -cos(a)*r+.28*smooth((u-.64)*3)
-        y = 1+sin(a)*r
-        for k in range(2):
-            w = .045+.034*sin(i*15+k)**2
-            h = w*(1.6 if k else 1)
-            cx, cy = x+.08*cos(i*17+k*3), y+.09*sin(i*12+k*4)
-            quads.append([((cx+dx*w, cy+dy*h, -.35), ((dx+1)/2, (dy+1)/2), WHITE)
-                          for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    for i in range(12):
+        x, y = .56*cos(7*i), .46*sin(9*i)
+        w = .16+.23*sin(13*i)**2
+        h = w*(1.2+.8*cos(17*i)**2)
+        quads.append([((x+dx*w, y+dy*h, .12*sin(i)), ((dx+1)/2, (dy+1)/2), WHITE)
+                      for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    return quads
+
+
+def wave_profile(move, f, u):
+    swell = move.ramp(f, 48, 68)
+    pitch = move.ramp(f, 59, 81)
+    spill = move.ramp(f, 78, 95)
+    angle = -pi/2+(1.54+1.2*swell+2.12*pitch+.99*spill)*u
+    radius = 1.08-(.52*pitch+.25*spill)*u**3+.028*sin(15*u-.58*f)
+    x = -cos(angle)*radius+.33*pitch*u**3
+    y = 1.04+sin(angle)*radius
+    height = 5+24*swell+3*pitch
+    width = 1-(.36+.25*pitch)*u**5
+    return [x*(26+15*swell), height*y, 0], 180-angle*180/pi, [height*width, height, 33]
+
+
+def roll_wave(move, f, base, tilt, ribs, spray):
+    for i, rib in enumerate(ribs):
+        point, heading, scale = wave_profile(move, f, i/SECTIONS)
+        position = add3(base, kit.apply3(point, tilt))
+        rotation = author.mul3(author.axis(2, heading), tilt)
+        rib.show(f, position, rotation, scale)
+    for i, plume in enumerate(spray):
+        age = ((f-50-4*i)%12)/12
+        if f > 50+4*i and age > 0:
+            crest = ribs[-1]
+            side = .5+.64*sin(2*i+f*.32)
+            offset = [side*crest.s[f][0], -13*age, 10+5*i]
+            position = add3(crest.t[f], kit.apply3(offset, crest.r[f]))
+            position[1] += 15*age*(1-age)-6*age**2
+            plume.show(f, position, billboard(position, move.camera(f)[0], 46*i-80*age),
+                       [6+9*age, 5+11*age, 4], 29*sin(pi*age)*(1-move.ramp(f, 89, 94)))
+
+
+def takeoff_spray():
+    quads = []
+    for i in range(11):
+        angle = i*pi/10
+        h = .75+.35*sin(9*i)
+        lo = (.28*cos(angle), .02, -.28*sin(angle))
+        hi = (1.2*cos(angle), h, -1.2*sin(angle))
+        quads.append([((x+dx*.44, y, z), ((dx+1)/2, v), WHITE)
+                      for (x, y, z), dx, v in ((lo, -1, 1), (lo, 1, 1), (hi, 1, 0), (hi, -1, 0))])
     return quads
 
 
@@ -121,13 +175,21 @@ def stage(move):
         return track
 
     backdrop = part("sky", sky)
-    column = part("wave", water, wave_column())
     sleeve = part("sleeve", cover, [[((x, y, 0), (.5+.625*x, .5-1.25*y), WHITE)
                                     for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]])
     sheet = part("sea", sea, ground_quad(-5, 5, -5, 5, u1=11, v1=9))
     lip = part("lip", water, breaker())
     foam = stock(10045002, "nami_awa")
-    spray = part("froth", foam, whitewater())
+    froth = stock(10420001, "eff104200_07")
+    churn = stock(10045002, "nami_giza")
+    outer = part("churn", churn, backwash())
+    outer.scroll_u = -.109
+    edge = part("edge", froth, crest_foam())
+    edge.scroll_u = -.074
+    ribs = [Track(f"rib{i}", move.FRAMES) for i in range(SECTIONS+1)]
+    spray = [part(f"spray{i}", foam, whitewater()) for i in range(3)]
+    spindrift = stock(10403001, "eff104030_05")
+    splash = part("takeoff", spindrift, takeoff_spray())
     for f in range(32, move.FRAMES):
         eye, target = move.camera(f)
         axes = billboard(target, eye)
@@ -141,26 +203,28 @@ def stage(move):
         if f < 56:
             place(sleeve, 206, -.028, .067+.035*move.ramp(f, 37, 42), .565, .565)
             sleeve.a[f] = round(31*(1-move.ramp(f, 51, 56)))
-        if 51 <= f < 69:
-            shift = .025*move.beat(f)-.45*move.ramp(f, 51, 70)
-            place(column, 180, -.49+shift, 0, .35, .51)
-            column.a[f] = round(31*move.ramp(f, 51, 56))
         if f < 69 or f >= 98:
             sheet.show(f, [0, -.3, 0 if f < 98 else 260], sc=53)
-        if 45 <= f < 95:
-            sweep = move.ramp(f, 47, 74)
-            height = 2+27*sweep+4*move.beat(f)*sweep
-            depth = 48+18*sweep
+        if 61 <= f < 75:
+            age = span(f, 61, 75)
+            pos, _ = move.deck(f)
+            splash.show(f, pos, author.axis(1, -24), [10+14*age, 4+17*age, 9+11*age],
+                        30*pulse(f, move.LIFT, 7, 7))
+        if 48 <= f < 95:
+            depth = 48+18*move.ramp(f, 47, 74)
             base = add3(target, scale3(back, -depth))
-            base[1] = -10+10*move.ramp(f, 68, 80)
-            base = add3(base, scale3(right, -13+17*move.ramp(f, 69, 91)))
+            base[1] = -4+4*move.ramp(f, 68, 80)
+            base = add3(base, scale3(right, -16+19*move.ramp(f, 60, 86)))
             tilt = billboard(base, eye, -14*move.ramp(f, 70, 81))
-            lip.show(f, base, tilt, [height*1.38, height, 31])
-            spray.show(f, base, tilt, [height*1.38, height, 17-6*move.beat(f)])
-    rise = [.30*move.ramp(f, 32, 69)-.15 for f in range(move.FRAMES)]
-    roll = [.30*move.ramp(f, 45, 95)-.15 for f in range(move.FRAMES)]
-    save(move, 1, "sleeve", [sky, water, cover, sea, foam], parts,
-         {"wave": (False, rise), "sea": (True, -.025), "lip": (False, roll)})
+            roll_wave(move, f, base, tilt, ribs, spray)
+            strength = move.ramp(f, 48, 53)*(1-move.ramp(f, 91, 95))
+            for surface in (lip, edge, outer):
+                opacity = 15+5*sin(.7*f) if surface is outer else 31
+                surface.show(f, base, tilt, alpha=opacity*strength)
+    roll = [.37*move.ramp(f, 48, 95)-.185 for f in range(move.FRAMES)]
+    save(move, 1, "sleeve", [sky, water, cover, sea, foam, froth, churn, spindrift], parts,
+         {"sea": (True, -.025), "lip": (False, roll), "edge": (True, [0]*move.FRAMES),
+          "churn": (True, [0]*move.FRAMES)}, bones=ribs)
 
 
 def vinyl(move):

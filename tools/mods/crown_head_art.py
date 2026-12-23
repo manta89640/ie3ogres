@@ -95,7 +95,7 @@ def stock(code, name):
     return stock_texture(name, f"effect3d/eff/eff{code}.pac/01.nsbmd", name, name)
 
 
-def save(move, slot, name, textures, parts, scroll=None):
+def save(move, slot, name, textures, parts, scroll=None, *, bones=()):
     keys, clips = [], []
     for n, a, b in move.CUTS:
         if int(n) in move.EFFECTS[slot]:
@@ -124,13 +124,17 @@ def save(move, slot, name, textures, parts, scroll=None):
         joints.append({k: [getattr(tr, k)[f] for f in keys] for k in "trs"})
         mats.append(dict(name=tr.name, diffuse=white, ambient=white, specular=black, emission=black,
                          alpha=dict(info=frames, data=[tr.a[f] for f in keys])))
+    for bone in bones:
+        bone.finalize()
+        joints.append({k: [getattr(bone, k)[f] for f in keys] for k in "trs"})
     material = dict(name=name, frames=frames, flag=1, materials=mats)
     uv = ("05.bin", b"")
     if scrolling:
         pattern = dict(name=name, frames=frames, flag=1, mode=3, materials=scrolling)
         uv = ("05.nsbta", nsbta.encode(dict(format="nsbta", version=1, anims=[pattern])))
     move.pack("effect3d/eff", "eff", slot, [
-        ("00.efct", b"EFCT_20070702"+bytes(19)), ("01.nsbmd", effectmodel.build(name, meshes, textures)),
+        ("00.efct", b"EFCT_20070702"+bytes(19)),
+        ("01.nsbmd", effectmodel.build(name, meshes, textures, joint_names=[bone.name for bone in bones])),
         ("02.ctb", move.clips("_ef", clips)), ("03.nsbca", author.build_nsbca(name, frames, joints)),
         ("04.nsbma", nsbma.encode(dict(format="nsbma", version=1, anims=[material]))),
         uv, ("06.bin", b"")])
