@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 
 import hissatsu_kit as kit
-from abbey_road_art import billboard_quad, ground_quad
+from abbey_road_art import billboard_quad
 from crown_head_art import burst_mesh, save, stock
 from hissatsu_kit import add3, billboard, pulse, scale3, smooth, span, sub3
 from kaen_ippitsu import Track
@@ -162,6 +162,36 @@ def takeoff_spray():
     return quads
 
 
+SWELL_X = (-245, -84, -46, -28, -18, 0, 18, 29, 44, 65, 96, 145, 245)
+SWELL_Z = (-240, -135, -83, -56, -36, -24, -14, 0, 14, 24, 36, 52, 75, 108, 143,
+           171, 199, 222, 241, 256, 267, 275, 283, 295, 310, 327, 345, 366, 393,
+           418, 442, 464, 488, 507, 526, 545, 565, 605)
+
+
+def ocean_mesh():
+    def vertex(i, j):
+        x, z = SWELL_X[i], SWELL_Z[j]
+        ripple = .72*sin(.136*z+.07*x)+.43*cos(.23*z-.087*x)
+        shelter = smooth((abs(z)-14)/20)*smooth((abs(z-275)-8)/18) if abs(x) <= 18 else 1
+        height = ripple*shelter
+        shade = .86+.11*height
+        return ((0, height, (z-160)/64), (x/43, z/48), (shade, shade+.04, 1), f"swell{i}")
+
+    return [[vertex(i, j), vertex(i+1, j), vertex(i+1, j+1), vertex(i, j+1)]
+            for i in range(len(SWELL_X)-1) for j in range(len(SWELL_Z)-1)]
+
+
+def animate_ocean(move, f, swells):
+    surge = move.ramp(f, 49, 68)*(1-move.ramp(f, 88, 105))
+    for i, x in enumerate(SWELL_X):
+        phase = .13*x+.29*f
+        wave = sin(phase)+.42*sin(1.83*phase+.05*f)
+        strength = (1.2+1.8*surge)*smooth((abs(x)-18)/16)
+        horizon = 21*surge*smooth((abs(x)-40)/120)
+        level = -.3+horizon+strength*wave
+        swells[i].show(f, [x, level, 160], sc=[1, 1.15+.42*cos(phase)+surge, 64])
+
+
 def stage(move):
     sky = painted_texture("yellow")
     water = painted_texture("breaker")
@@ -177,7 +207,8 @@ def stage(move):
     backdrop = part("sky", sky)
     sleeve = part("sleeve", cover, [[((x, y, 0), (.5+.625*x, .5-1.25*y), WHITE)
                                     for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]])
-    sheet = part("sea", sea, ground_quad(-5, 5, -5, 5, u1=11, v1=9))
+    sheet = part("sea", sea, ocean_mesh())
+    swells = [Track(f"swell{i}", move.FRAMES) for i in range(len(SWELL_X))]
     lip = part("lip", water, breaker())
     foam = stock(10045002, "nami_awa")
     froth = stock(10420001, "eff104200_07")
@@ -203,8 +234,8 @@ def stage(move):
         if f < 56:
             place(sleeve, 206, -.028, .067+.035*move.ramp(f, 37, 42), .565, .565)
             sleeve.a[f] = round(31*(1-move.ramp(f, 51, 56)))
-        if f < 69 or f >= 98:
-            sheet.show(f, [0, -.3, 0 if f < 98 else 260], sc=53)
+        sheet.show(f, [0, 0, 0])
+        animate_ocean(move, f, swells)
         if 61 <= f < 75:
             age = span(f, 61, 75)
             pos, _ = move.deck(f)
@@ -224,7 +255,7 @@ def stage(move):
     roll = [.37*move.ramp(f, 48, 95)-.185 for f in range(move.FRAMES)]
     save(move, 1, "sleeve", [sky, water, cover, sea, foam, froth, churn, spindrift], parts,
          {"sea": (True, -.025), "lip": (False, roll), "edge": (True, [0]*move.FRAMES),
-          "churn": (True, [0]*move.FRAMES)}, bones=ribs)
+          "churn": (True, [0]*move.FRAMES)}, bones=ribs+swells)
 
 
 def vinyl(move):

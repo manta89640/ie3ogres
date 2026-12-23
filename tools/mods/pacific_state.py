@@ -182,7 +182,8 @@ def camera(f):
     if f < 69:
         base, _ = deck(f)
         eye = add3(base, [-43-4*span(f, 47, 68), 10+12*ramp(f, 49, 68), 32+57*ramp(f, 47, 61)])
-        return eye, lerp3(add3(base, [-13, 9, 0]), pos, .49)
+        focus = lerp3(add3(base, [-13, 5, 0]), pos, .42)
+        return lerp3(focus, eye, 1.19), focus
     if f < 81:
         u = span(f, 69, 80)
         eye = [-87+34*u, 28+10*u, 68-32*u]
@@ -332,10 +333,10 @@ def script():
         "wait_chars_loaded &", "load_ball 0, 1", "load_ball_motion 0", "set_ball_pos 0, 0.0, 0.0, 0.0")
     for slot in EFFECTS:
         add(f"load_effect {slot}, {slot}", f"set_effect_pos {slot}, 0.0, -600.0, 0.0")
-    add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 360, 162", "show_sprite 0, 1",
+    add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 360, 166", "show_sprite 0, 1",
         "op_3087 0, 50, 0", "op_3078 L1", "op_3079", "nameplate_create 0, L1, L4", "nameplate_show 1",
         "setup_end &", 'set &L3, sub(op_4005("06_cm"), 7)', "fade_in 1 &")
-    events = {17: ["move_sprite 0, 128, 162, 16 &"], POP: ["move_sprite 0, -104, 162, 12 &"]}
+    events = {17: ["move_sprite 0, 128, 166, 16 &"]}
     # Compensate for the cut boundaries measured in the 60 Hz recording.
     offsets = {"break": 1, "tap": 1, "swell": -1, "flight": 1, "spray": 2}
     for index, (f, name) in enumerate(CUES, 1):
@@ -346,7 +347,8 @@ def script():
         if n == "01":
             add("        op_3071 0.0, 2000.0, 0.0, 0.0 &", "        op_3081 0, 0 &", "        op_3083 L1, 0, 0 &")
         if n == "05":
-            add("        op_3077 3 &", "        set_player_pos L1, 0, 0.0, -500.0, 0.0 &")
+            add("        op_3077 3 &", "        set_player_pos L1, 0, 0.0, -500.0, 0.0 &",
+                "        move_sprite 0, -104, 166, 16 &")
         for slot, active in EFFECTS.items():
             if int(n) in active:
                 add(f"        set_effect_pos {slot}, 0.0, 0.0, 0.0 &", f'        play_effect_clip {slot}, "{n}_ef", 2 &')

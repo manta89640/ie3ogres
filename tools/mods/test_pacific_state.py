@@ -5,6 +5,7 @@ from unittest.mock import patch
 from math import dist
 
 import pacific_state as move
+from effects import nsbma
 from hissatsu_kit import PLATE_INK, api, billboard, dot, node_list, read_png, sub3, world_point
 from kaen_ippitsu_art import _extract_raw_wave
 from miniature_heaven_art import stock_texture
@@ -19,6 +20,7 @@ def test_install():
     assert (cmd["tpCost"], cmd["power"]) == (48, 88)
     assert move.Store().load(move.ACT)["text"] == move.script()
     assert move.script().count("move_sprite 0,") == 2
+    assert move.script().index('"05_at_s0"') < move.script().index("move_sprite 0, -104") < move.script().index('"06_at_s0"')
 
     def check(path, suffix, active=range(len(move.CUTS))):
         records = ctb.to_json(ctb.parse(api.read(path)))["records"][1:-1]
@@ -95,12 +97,13 @@ def test_breaker():
     bones = {node["name"]: track for node, track in zip(model["nodes"], tracks, strict=True)}
     _, slots, draws = nsbmd.run_sbc(model)
     sections = [f"rib{i}" for i in range(move.art.SECTIONS+1)]
-    for surface in ("lip", "edge", "churn"):
+    for surface in ("lip", "edge", "churn", "sea"):
         draw = next(d for d in draws if model["shapes"][d["shape"]]["name"] == surface)
         shape = model["shapes"][draw["shape"]]
         triangles = nsbmd.run_display_list(shape["dl"], model["posScale"], draw["slot"])
         used = {v[-1] for tri in triangles for v in tri}
-        assert [model["nodes"][slots[i]["node"]]["name"] for i in sorted(used)] == sections
+        expected = [f"swell{i}" for i in range(len(move.art.SWELL_X))] if surface == "sea" else sections
+        assert [model["nodes"][slots[i]["node"]]["name"] for i in sorted(used)] == expected
 
     def heights(f):
         return [bones[name]["t"][f-move.CUTS[1][1]][1] for name in sections]
@@ -108,6 +111,24 @@ def test_breaker():
     assert max(heights(52)) < 8
     assert heights(65)[-1] > 45
     assert heights(78)[-1] < heights(78)[move.art.SECTIONS//2]-25
+
+    materials = nsbma.decode(api.read(folder+"/04.nsbma"))["anims"][0]
+    sea = next(t for t in materials["materials"] if t["name"] == "sea")
+    frames = move.FRAMES-move.CUTS[1][1]
+    assert sea["alpha"]["data"] == [31]*frames
+    for i, x in enumerate(move.art.SWELL_X):
+        row = bones[f"swell{i}"]
+        assert all(min(scale) > 0 for scale in row["s"])
+        levels = [point[1] for point in row["t"]]
+        if abs(x) <= 18:
+            assert all(abs(h+.3) < .001 for h in levels)
+        else:
+            assert max(levels)-min(levels) > 1
+    for f in range(move.CUTS[2][1], move.LIFT+1):
+        eye, target = move.camera(f)
+        axes = billboard(target, eye, move.roll(f))
+        ray = sub3(move.deck(f)[0], eye)
+        assert dot(ray, axes[3:6]) > .24*dot(ray, axes[6:])
 
 
 def test_volley():
