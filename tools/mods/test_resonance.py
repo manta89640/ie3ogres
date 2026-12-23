@@ -74,6 +74,8 @@ def test_contact():
     motion = tracks("model/obj/ball_nsbmd/ball00000001.nsbmd",
                     f"model/pac/bal_pac/bal{move.ACT}01.pac/02.nsbca")
     ball = motion["waist"]["t"]
+    assert all(abs(ball[f][1]-2) < .001 for f in range(move.SCOOP+1))
+    assert all(ball[f][1] < ball[f+1][1] for f in range(move.SCOOP, move.JUMP))
     boots = {s: [f"leg{i}{s}" for i in (3, 2, 1)] + ["waist", "root"] for s in "RL"}
     hand = ["arm3R", "arm2R", "arm1R", "chest", "waist", "root"]
     for size in range(3):
@@ -95,6 +97,10 @@ def test_contact():
             assert dist(point(boots[side], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
         for f in range(move.LISTEN, 119):
             assert dist(point(boots["R"], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
+        for f in range(move.SCOOP, move.FLICK+1):
+            assert abs(dist(point(boots["R"], f, move.INSTEP), ball[f])-2) < .015
+        follow = [point(boots["R"], f, move.INSTEP)[1] for f in range(move.FLICK, move.JUMP+1)]
+        assert all(a < b for a, b in zip(follow, follow[1:]))
         flick = point(boots["R"], move.FLICK, move.INSTEP)
         assert dist(flick, move.sub3(ball[move.FLICK], [0, 2, 0])) < .015
         assert 2.5 < dist(point(hand, 103), point(move.HEAD, 103)) < 7

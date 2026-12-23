@@ -2,7 +2,7 @@
 
 from array import array
 import json
-from math import cos, pi, sin
+from math import asin, cos, pi, sin
 import struct
 import subprocess
 import sys
@@ -17,7 +17,7 @@ from kaen_ippitsu_art import _extract_raw_wave
 from nitro import author
 
 SLOT, ACT, BANK = 500, 109670, "3D_9670"
-PLANT, LISTEN, DRAW, FLICK, JUMP, TURN = 58, 90, 122, 133, 138, 159
+PLANT, LISTEN, DRAW, SCOOP, FLICK, JUMP, TURN = 58, 90, 122, 126, 133, 138, 159
 HIT, RELEASE, EXIT, CHASE, END = 186, 188, 198, 208, 250
 CUTS = [("00", 0, 33), ("01", 34, PLANT-1), ("02", PLANT, LISTEN-1),
         ("03", LISTEN, DRAW-1), ("04", DRAW, TURN-1), ("05", TURN, CHASE-1),
@@ -50,14 +50,20 @@ def lift(f):
     return t*(1.8-.029*t)
 
 
+def scoop_contact(f):
+    angle = kit.lerp(asin((2+SOLE[1]-INSTEP[1])/2), pi/2, ramp(f, SCOOP, FLICK))
+    return [0, 2*sin(angle), 2*cos(angle)]
+
+
 def ball(f):
     for (a, x), (b, end) in zip(ROLLS, ROLLS[1:]):
         if f < b:
             return [kit.lerp(x, end, ramp(f, a+1, b-1)), 2, 4.8]
     if f < FLICK:
         draw = ramp(f, 107, 118)
-        pop = span(f, 121, FLICK)
-        return [-2.35, 2+3.45*pop+6*pop*(1-pop), 4.8-.75*draw+1.35*pop]
+        scoop = span(f, SCOOP, FLICK)
+        height = INSTEP[1]-SOLE[1]+scoop_contact(f)[1]+1.17*scoop**6
+        return [-2.35, height, 4.8-.75*draw+1.35*scoop**2]
     if f < HIT:
         t = f-FLICK
         u = span(f, FLICK, HIT)
@@ -100,9 +106,12 @@ def footwork(joints, f, side):
         ankle[1] += 2.6*sin(pi*weight)
         ankle[0] += sign*(3.6 if t == LISTEN else 1.4)*sin(pi*weight)
     if side == "R" and f >= 123:
-        scoop = ramp(f, 123, FLICK)
-        ankle = lerp3(anchor, sub3(add3(ball(FLICK), [0, -2, 0]), INSTEP), scoop)
-        ankle[1] += .32*sin(pi*scoop)
+        contact = min(f, FLICK)
+        toe = sub3(ball(contact), scoop_contact(contact))
+        follow = max(0, f-FLICK)
+        toe[1] += .82*min(2, follow)
+        toe[2] += .65*follow
+        ankle = lerp3(anchor, sub3(toe, INSTEP), ramp(f, 123, SCOOP))
     fade = FLICK if side == "R" else JUMP
     kit.place_foot(joints, side, f, ankle, 1-ramp(f, fade, fade+6))
 
@@ -149,7 +158,7 @@ def player(size):
          (133, [0, -83, 26]), (146, [0, -21, 7]), (158, [0, -39, 14]),
          (173, [0, -27, 11]), (187, [0, -10, 8]), (207, [0, -76, 10]))
 
-    pose("leg1R", (FLICK, [-58, 8, -4]), (144, [-104, 4, -8]), (150, [-62, 4, -19]),
+    pose("leg1R", (FLICK, [-84, 8, -4]), (144, [-104, 4, -8]), (150, [-62, 4, -19]),
          (157, [17, -7, -8]), (165, [-24, 1, -9]), (173, [21, 8, -14]),
          (179, [-16, 3, -8]), (183, [-68, 0, -3]), (HIT, [-106, 0, 0]),
          (RELEASE, [-114, 0, 0]), (196, [-123, 5, -8]), (207, [-64, 16, -13]))
@@ -213,7 +222,9 @@ def camera(f):
         return [-14+23*u, 14+4*u, 30-2*u], [0, 16.6+.6*u, 0]
     if f < TURN:
         u = span(f, DRAW, TURN)
-        return [24-50*u, lift(f)*.65+3, 46+22*u], [0, lift(f)+11+4*u, 0]
+        follow = kit.lerp(lift(f-2), lift(f), ramp(f, JUMP+6, TURN))
+        widen = ramp(f, FLICK-3, JUMP+3)
+        return [24-50*u, follow*.65+3, 50+17*u+10*widen], [0, follow+9+4*u+2*widen, 0]
     if f < CHASE:
         wind = ramp(f, TURN, HIT)
         go = span(f, RELEASE, CHASE)
