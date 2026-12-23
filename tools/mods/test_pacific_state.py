@@ -90,6 +90,11 @@ def test_volley():
         dx, _, dz = sub3(ball[f+1], ball[f])
         assert dist((dx, dz), (-offset[0], -offset[2])) < .04
     assert move.POP-move.FLICK <= 16 and move.HIT-move.LIFT <= 20
+    flight = ball[move.FLICK:move.POP+1]
+    velocity = [sub3(b, a) for a, b in zip(flight, flight[1:])]
+    assert all(dx < 0 for dx, _, _ in velocity)
+    assert all(b[1]-a[1] < -.38 and b[2] < a[2] for a, b in zip(velocity, velocity[1:]))
+    assert velocity[-1][1] < -2.6 and ball[move.POP+1][1]-ball[move.POP][1] > 3.5
     assert move.RELEASE-move.HIT == 1
     assert ball[move.RELEASE+1][2] - ball[move.HIT][2] > 8
     for size in range(3):
@@ -111,8 +116,11 @@ def test_volley():
             assert 2.02 < dist(foot, ball[f]) < 2.06
         for f in (move.FLICK+1, move.FLICK+2):
             assert dist(world_point(player, left, f, move.INSTEP), ball[f]) > 2.1
-        foot = world_point(player, move.BOOT, move.POP, move.INSTEP)
-        assert 1.96 < dist(foot, ball[move.POP]) < 2.18
+        before, foot, after = [world_point(player, move.BOOT, f, move.INSTEP)
+                               for f in range(move.POP-1, move.POP+2)]
+        assert before[1] < foot[1] < after[1] and after[1]-foot[1] > 2
+        assert 2.02 < dist(foot, ball[move.POP]) < 2.06
+        assert dist(after, ball[move.POP+1]) > 3
         for f in range(move.FLICK, move.HIT):
             head = world_point(player, ["head", "chest", "waist", "root"], f, [0, 2, 1])
             assert dist(head, ball[f]) > 8
