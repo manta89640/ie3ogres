@@ -192,6 +192,16 @@ def test_contact():
     launch = [ball[f+1][2]-ball[f][2] for f in range(move.HIT, move.RELEASE+1)]
     assert launch[0] > 4 and all(a < b for a, b in zip(launch, launch[1:]))
     assert all(b[2] > a[2] for a,b in zip(ball[move.RELEASE:], ball[move.RELEASE+1:]))
+    camera = tracks("model/pac/cmr/cmr10002000.pac/00.nsbmd", f"model/pac/cmr/cmr{move.ACT}00.pac/01.nsbca")
+    eye = camera["eye"]
+    screen_x = []
+    for f in range(move.HIT, move.CHASE):
+        offset = move.sub3(ball[f], eye["t"][f])
+        basis = eye["r"][f]
+        depth = -move.kit.dot(offset, basis[6:])
+        assert depth > 0
+        screen_x.append(move.kit.dot(offset, basis[:3])/depth)
+    assert all(b < a for a, b in zip(screen_x, screen_x[1:]))
     speed = [ball[f][2]-ball[f-1][2] for f in range(move.CHASE, move.END+1)]
     assert all(b > a for a, b in zip(speed, speed[1:]))
     assert speed[-1] > 1.8*speed[0]

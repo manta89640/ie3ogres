@@ -235,7 +235,7 @@ def camera(f):
     if f < CHASE:
         wind = ramp(f, TURN, HIT)
         go = span(f, RELEASE, CHASE)
-        pan = 9.2*max(0, f-RELEASE) + 10*kit.ease_out(go)
+        pan = 12*span(f, HIT, RELEASE) + 8.45*max(0, f-RELEASE)
         eye = [-18+42*wind+35*kit.ease_out(go), 21-15*wind+9*go, 68-15*wind+pan-31*go]
         target = [12-10*kit.ease_out(span(f, TURN, HIT))-6*go, 14-4*wind+5*go+2*pulse(f, 173, 13, 13), 3+pan]
         return add3(eye, kit.shake(f, HIT, 1.25)), target
