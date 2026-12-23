@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mod recipe for セブンシードバーン (Seven Seed Burn): Fire (火) TP 55 solo Catch hissatsu.
+"""Mod recipe for セブンシードバーン (Seven Seed Burn): Fire (火) TP 30 solo Catch hissatsu.
 
 Deliberate 6-cut choreography (~9.45 s Catch / ~8.45 s Fail; 30 fps motion/camera, 15 fps effects):
   Shared cuts (00..03, 0.00-6.25 s):
@@ -41,7 +41,7 @@ from nitro import author  # noqa: E402
 SLOT = 469
 ACT = 109950
 NAME = "セブンシードバーン"
-DESCRIPTION = "[火/ひ]\u3000ＴＰ５５\u3000[１人/ひとり]\nキャッチ[技/わざ]"
+DESCRIPTION = "[火/ひ]\u3000ＴＰ３０\u3000[１人/ひとり]\nキャッチ[技/わざ]"
 ENDOU = 1
 REPLACED = 410  # イジゲン・ザ・ハンド (Lv 100 event-only slot on Endou; keeps せいぎのてっけん)
 
@@ -1676,8 +1676,8 @@ def add_hissatsu():
     template = commands[423]  # バーンアウト (1-player Fire catch)
     entry = dict(template)
     entry.update({
-        "id": SLOT, "name": NAME, "description": DESCRIPTION, "category": 8, "element": 3, "tpCost": 55,
-        "power": 92, "conditionIdx": 0, "partnerCount": 0, "partner1Param": 0, "partner1Value": 0,
+        "id": SLOT, "name": NAME, "description": DESCRIPTION, "category": 8, "element": 3, "tpCost": 30,
+        "power": 30, "conditionIdx": 0, "partnerCount": 0, "partner1Param": 0, "partner1Value": 0,
         "partner2Param": 0, "partner2Value": 0, "catchType": 0, "flags": 0, "growthType": 201,
         "actCode": ACT, "actCodeAlt": 0,
     })

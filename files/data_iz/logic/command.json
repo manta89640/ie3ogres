@@ -14636,8 +14636,8 @@
         0,
         0
       ],
-      "tpCost": 55,
-      "power": 92,
+      "tpCost": 30,
+      "power": 30,
       "conditionIdx": 0,
       "element": 3,
       "basicParam": 0,
