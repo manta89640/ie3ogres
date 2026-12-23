@@ -5,7 +5,7 @@ import struct
 import subprocess
 import sys
 from array import array
-from math import cos, pi, sin
+from math import asin, degrees, pi, sin, tau
 
 import hissatsu_kit as kit
 import pacific_state_art as art
@@ -13,19 +13,24 @@ from abbey_road_art import ie3_wave
 from actscript.store import Store
 from gamedata import GameData
 from hissatsu_kit import DATA, add3, lerp3, pulse, smooth, span, sub3
+from kaen_ippitsu_art import _extract_raw_wave
 from nitro import author
 from nitro.author import euler
 from twin_raion_art import install_bank
 
 SLOT, ACT, BANK = 503, 109660, "3D_9660"
 NAME = "パシフィックステイト"
-CUTS = [("00", 0, 43), ("01", 44, 101), ("02", 102, 130), ("03", 131, 174)]
+CUTS = [("00", 0, 31), ("01", 32, 60), ("02", 61, 87), ("03", 88, 107),
+        ("04", 108, 129), ("05", 130, 151), ("06", 152, 174)]
 FRAMES = CUTS[-1][2]+1
-EFFECTS = {1: (1, 2, 3), 2: range(4), 3: (2, 3)}
-FLICK, LIFT, HIT, RELEASE = 29, 72, 116, 119
-CONTACT = [-1.8, 39, 15]
+EFFECTS = {1: range(1, 7), 2: range(7), 3: range(3, 7)}
+FLICK, POP, LIFT, HIT, RELEASE, SKIP = 29, 58, 83, 116, 119, 145
+CONTACT = [2, 48, 23]
 BOOT = ["leg3R", "leg2R", "leg1R", "waist", "root"]
+HEEL = [0, -.95, -.7]
 INSTEP = [0, -.25, 2.45]
+SCOOP = [2.7, 4.5, 5.7]
+JUGGLE = [-2.7, 6.4, 6.3]
 
 
 def ramp(f, start, end):
@@ -38,105 +43,155 @@ def beat(f):
 
 def ball(f):
     if f <= FLICK:
-        return [-2.6+2.6*ramp(f, 6, 14)-3*ramp(f, 14, 21)+1.2*ramp(f, 21, 29),
-                2+2*ramp(f, 25, 29), 6.3-3.2*ramp(f, 12, 22)+4.1*ramp(f, 24, 29)]
-    if f < HIT:
-        u = span(f, FLICK, HIT)
-        height = 99*u*(1-u)-14*pulse(f, 68, 37, 41)
-        return add3(lerp3(ball(FLICK), CONTACT, u), [0, height, 2*sin(pi*u)])
-    d = max(0, f-RELEASE)
-    drop = span(d, 0, 25)
-    return add3(CONTACT, [0, -34*drop**1.6 + 6*sin(pi*span(d, 25, 55)), 8*d])
+        return [-3+6.6*ramp(f, 5, 16)-.9*ramp(f, 17, 26), 2+2.5*ramp(f, 24, 29),
+                4.4+1.5*ramp(f, 5, 16)-2.8*ramp(f, 17, 23)+2.6*ramp(f, 24, 29)]
+    if f <= POP:
+        u = span(f, FLICK, POP)
+        return add3(lerp3(SCOOP, JUGGLE, u), [6*sin(2*pi*u), 51*u*(1-u), 11*sin(pi*u)+4*pulse(f, 54, 8, 4)])
+    if f <= HIT:
+        u = span(f, POP, HIT)
+        return add3(lerp3(JUGGLE, CONTACT, u), [-9*sin(2*pi*u), 106*u*(1-u), 2*sin(pi*u)])
+    t = max(0, f-RELEASE)
+    down = span(f, RELEASE, SKIP)
+    up = span(f, SKIP, FRAMES-1)
+    return add3(CONTACT, [19*sin(.113*t)*sin(pi*t/55), -46*down**1.55+46*up*(1-.72*up), 7.8*t])
+
+
+def deck(f):
+    u = span(f, 62, LIFT)
+    bank = 15*sin(2*pi*u)
+    return [-5*sin(pi*u), 7*u*u, 10*u*u], euler([-19*u*u, -65*u, bank])
 
 
 def player(size):
     nodes = kit.node_list(f"model/char/pbb/pbb00{size:02}00.nsbmd")
     joints = {n["name"]: dict(t=[n["t"]]*FRAMES, r=[n["r"]]*FRAMES) for n in nodes}
 
-    def pose(name, *keys):
-        angles = kit.pose_track([(f, list(v)) for f, *v in keys], FRAMES)
-        joints[name]["r"] = [euler(v) for v in angles]
+    def keys(*poses):
+        return kit.pose_track([(f, list(v)) for f, *v in poses], FRAMES)
 
-    pose("waist", (0, 9, -16, -5), (14, 19, 13, -8), (22, 13, -18, 3), (32, -15, 12, -7),
-         (51, 3, -15, 5), (66, 26, -31, 9), (75, -6, -8, 2), (93, -18, 25, -9),
-         (108, -25, -27, 19), (HIT, -18, 8, 11), (RELEASE, -18, 8, 11), (130, 14, 38, -18))
-    pose("chest", (0, 9, 21, 5), (21, 8, -15, -8), (34, -8, -28, 8), (64, 11, 34, -12),
-         (88, -15, 38, 11), (108, -12, 32, 13), (119, 18, -28, 6), (130, 25, -37, -2))
-    pose("head", (0, 12, -7, 0), (24, 20, 17, 4), (41, -31, 13, -6), (67, -54, 0, 0),
-         (81, -27, 45, 0), (100, 8, 51, 2), (117, 10, 17, -14), (130, -19, -44, -4))
-    pose("arm1L", (0, 0, -11, -53), (14, 0, 24, -31), (27, 0, -18, -16),
-         (39, 0, -34, 4), (66, 0, 44, -26), (78, 0, -27, 31),
-         (91, 0, -52, -28), (107, 0, -34, 8), (118, 0, 24, -16),
-         (130, 0, 53, -32))
-    pose("arm2L", (0, 0, -29, 0), (31, 0, -14, 0), (66, 0, -48, 0),
-         (91, 0, -93, 0), (107, 0, -20, 0), (127, 0, -47, 0))
+    def pose(name, *poses):
+        joints[name]["r"] = [euler(v) for v in keys(*poses)]
 
-    pose("arm1R", (0, 0, 14, 52), (14, 0, 28, 40), (26, 0, -13, 18), (41, 0, 6, -17),
-         (57, 0, 14, -24), (66, 0, -42, 22), (76, 0, 27, -27), (91, 0, 44, 38),
-         (107, 0, -34, -8), (118, 0, 24, 16), (130, 0, 53, 32))
-    pose("arm2R", (0, 0, 31, 0), (30, 0, 16, 0), (44, 0, 1, -128), (58, 0, 4, -132),
-         (68, 0, 57, 0), (91, 0, 94, 0), (107, 0, 23, 0), (127, 0, 47, 0))
-    pose("leg1R", (60, 0, 0, 0), (76, -77, 0, -9), (89, -105, 0, -20), (103, 34, 0, -22),
-         (109, 51, 0, -8), (114, -51, 0, -9), (116, -103, 0, -7), (119, -103, 0, -7),
-         (124, -139, 0, -14), (130, -61, 0, -27))
-    pose("leg2R", (60, 0, 0, 0), (81, 88, 0, 0), (109, 114, 0, 0), (114, 76, 0, 0),
-         (116, 9, 0, 0), (119, 9, 0, 0), (125, 23, 0, 0), (130, 75, 0, 0))
-    pose("leg3R", (60, 0, 0, 0), (82, 35, 0, 0), (111, 44, 0, 0), (116, 68, 0, 0), (126, 51, 0, 0))
-    pose("leg1L", (71, 0, 0, 0), (88, -53, 0, 23), (106, -95, 0, 21), (117, 31, 0, 11), (130, 18, 0, 10))
-    pose("leg2L", (71, 0, 0, 0), (91, 104, 0, 0), (110, 72, 0, 0), (119, 56, 0, 0), (130, 81, 0, 0))
-    pose("leg3L", (71, 0, 0, 0), (83, 38, 0, 0))
+    pose("waist", (0, 19, -16, -5), (9, 13, 21, 9), (16, 26, 32, 3), (24, 30, 4, -8),
+         (33, -12, -24, 8), (44, 10, -14, 3), (53, 8, -30, 7), (61, -19, 22, -15),
+         (68, 9, 23, 4), (77, 33, -22, 12), (84, 6, -18, 8), (94, 29, 16, -23),
+         (102, 63, 18, -12), (110, 87, -5, 3), (HIT, 139, 0, 0),
+         (122, 197, 13, 9), (129, 269, 19, 18))
+    pose("chest", (0, 14, 33, 5), (14, 5, -30, 6), (24, 11, -14, -9), (32, -8, 38, 8),
+         (44, 4, 17, -4), (55, 9, 27, 2), (61, -11, -28, 5), (73, 9, 27, -8), (81, 22, 48, 11),
+         (93, -14, -15, -14), (103, -23, -18, -9), (112, -20, 9, -7), (118, -9, -15, 4), (129, 30, -9, 14))
+    pose("head", (0, -5, -17, 0), (18, -6, 20, 6), (29, 22, -7, 3), (40, -4, 20, -10),
+         (50, 8, -33, 11), (58, 28, -19, 8), (66, -13, -37, -9), (78, -58, 14, -11),
+         (88, -33, 13, -4), (103, -39, -11, 6), (113, -38, -14, 5), (121, 19, -10, 4), (129, 22, -8, -8))
+    pose("arm1R", (0, 0, -42, 27), (15, 0, 48, 35), (26, 0, 17, 59), (36, 0, -34, 19),
+         (44, 0, -22, 28), (51, 0, 28, 4), (58, 0, -51, 13), (69, 0, 25, 29), (78, 0, -49, 38),
+         (87, 0, 51, -24), (99, 0, 18, -63), (111, 0, -27, -17), (119, 0, -33, 32), (129, 0, 15, 43))
+    pose("arm2R", (0, 0, 39, 0), (23, 0, 68, 0), (31, 0, 27, -38), (39, 0, 4, -122),
+         (46, 0, 1, -125), (57, 0, 17, -6), (71, 0, 43, 6), (79, 0, 77, 0), (91, 0, 33, -8),
+         (108, 0, 66, -8), (119, 0, 23, 0), (129, 0, 75, 0))
+    pose("arm1L", (0, 0, -31, -29), (15, 0, 17, -4), (27, 0, 46, -19), (37, 0, -35, 28),
+         (45, 0, -52, 4), (53, 0, -8, -34), (60, 0, -42, 23), (70, 0, 28, -4), (77, 0, -49, -38),
+         (86, 0, 24, -13), (97, 0, -41, 44), (108, 0, 23, 29), (119, 0, 38, -25), (129, 0, -31, -35))
+    pose("arm2L", (0, 0, -57, 0), (17, 0, -17, 0), (26, 0, -37, 8), (41, 0, -12, 7),
+         (54, 0, -46, 31), (66, 0, -17, -8), (80, 0, -71, 7), (91, 0, -40, 0),
+         (106, 0, -18, 8), (119, 0, -59, 12), (129, 0, -90, 10))
+    pose("arm3L", (0, 0, 0, 0), (40, 25, 0, 16), (54, -13, 0, -18), (78, 32, 13, -10), (104, -30, -12, 21), (128, 0, 0, 0))
+    pose("arm3R", (0, 0, 0, 0), (39, -13, 35, -22), (60, -23, -12, 18), (83, 34, 15, 27), (122, 0, 0, 0))
+    for side, sign in (("L", 1), ("R", -1)):
+        pose("leg1"+side, (80, -27, 0, 5*sign), (91, -28-52*sign, 0, 19*sign),
+             (99, 4-36*sign, 0, 22*sign), (107, 12-16*sign, 0, 14*sign),
+             (112, 15, 0, 4*sign), (HIT, 19, 0, 0), (122, 24, 0, 13*sign), (129, -54, 0, 22*sign))
+        pose("leg2"+side, (80, 41, 0, 0), (92, 63+36*sign, 0, 0), (102, 45+19*sign, 0, 0),
+             (110, 22, 0, 0), (HIT, 71, 0, 0), (121, 93, 0, 0), (129, 88, 0, 0))
+        pose("leg3"+side, (80, 0, 0, 0), (94, 41, 0, 0), (109, 27, 0, 0),
+             (HIT, 18, 0, 0), (123, 48, 0, 0), (129, 17, 0, 0))
+        thigh = joints["leg1"+side]
+        # Close the heels symmetrically around the ball on all three rigs.
+        leg = ["leg3"+side, "leg2"+side, "leg1"+side]
+        reach = thigh["t"][HIT][1]-kit.world_point(joints, leg, HIT, HEEL)[1]
+        squeeze = degrees(asin((sign*1.06-thigh["t"][HIT][0])/reach))
+        for f in range(111, 122):
+            thigh["r"][f] = author.mul3(thigh["r"][f], author.axis(2, squeeze*pulse(f, HIT, 5, 6)))
+    weight = keys((0, 1, -2, .5), (10, 1.3, -1.7, 1), (17, -1.2, -2.4, 1.3), (24, -1, -3, .8),
+                  (31, -.4, -1.4, 1), (44, .4, -.9, .3), (53, 1.1, -2.9, .7), (61, 1, -1.5, 1.1),
+                  (70, -.1, -2, 0), (78, 0, -3.1, .2), (83, 0, -.7, 0))
+    feet = {
+        "R": keys((0, -3, 5.45, 3.2), (6, -3, 5.45, 3.2), (11, .4, 5.5, 4.1),
+                  (14, -.8, 6.1, 2.6), (18, -2.1, 1.55, .2), (48, -2.1, 1.55, .2),
+                  (54, -3, 1.55, -1.9), (58, -2.7, 4.75, 2.97), (62, -3.6, 7.5, 5.8),
+                  (68, -3, 1.55, .2), (82, -3, 1.55, .2)),
+        "L": keys((0, 2.4, 1.55, .5), (11, 2.4, 1.55, .5), (15, 3.9, 6.4, 4.3),
+                  (17, 3.6, 5.45, 4.7), (21, 2.8, 5.45, 2.1), (23, 2.8, 4.55, -1.74), (25, 2.7, 1.55, -1.15),
+                  (29, 2.7, 2.85, 2.37), (33, 3.5, 7.9, 5.5), (39, 2.3, 1.55, .6),
+                  (70, 2.3, 1.55, .6), (76, 3, 1.55, .4), (82, 3, 1.55, .4))}
     root = joints["root"]
-    for f in range(FRAMES):
-        flight = span(f, LIFT, 152)
-        root["t"][f] = [0, 25*4*flight*(1-flight)-1-2.5*pulse(f, 66, 10, 6)-pulse(f, 23, 8, 7),
-                        5*ramp(f, 70, 119)+7*ramp(f, 119, 140)]
-        root["r"][f] = kit.yaw(360*ramp(f, 71, 114)+76*ramp(f, RELEASE, 137))
-        if f < 78:
-            for side in "LR":
-                ankle = [2.4, 1.55, .3]
-                if side == "R":
-                    sole = add3(ball(f), [0, 3.5, -1.2])
-                    scoop = add3(ball(f), [0, -1.6, -4.85+1.35*ramp(f, 26, 29)])
-                    scoop[1] = max(1.55, scoop[1])
-                    ankle = lerp3(sole, scoop, ramp(f, 21, 26))
-                    ankle[1] -= 1.5*ramp(f, 29, 35)
-                    ankle = lerp3(ankle, [-2.4, 1.55, -1.8], ramp(f, 30, 43))
-                kit.place_foot(joints, side, f, sub3(ankle, root["t"][f]), 1-ramp(f, 70, 78))
-    offset = sub3(add3(CONTACT, [0, -.65, -1.9]), kit.world_point(joints, BOOT, HIT, INSTEP))
-    for f in range(96, 138):
-        root["t"][f] = add3(root["t"][f], kit.scale3(offset, ramp(f, 96, HIT)*(1-ramp(f, RELEASE, 137))))
-        if HIT < f <= RELEASE:
-            for field in ("t", "r"):
-                for joint in joints.values():
-                    joint[field][f] = joint[field][HIT]
+    hip = joints["waist"]["t"][0]
+    for f in range(LIFT+1):
+        base, rot = deck(f)
+        root["t"][f] = add3(base, kit.apply3(weight[f], rot))
+        root["r"][f] = rot
+        for side in "LR":
+            kit.place_foot(joints, side, f, sub3(feet[side][f], weight[f]))
+    origin = kit.world_point(joints, ["waist", "root"], LIFT)
+    for f in range(LIFT+1, FRAMES):
+        t = f-LIFT
+        drift = 1-ramp(t, 0, 19)
+        center = [-3*sin(t*pi/32)+origin[0]*drift,
+                  18+1.58*t-.024*t*t+(origin[1]-18)*drift, 10+.38*t+(origin[2]-10)*drift]
+        root["r"][f] = euler([-19*(1-ramp(f, 83, 97)), -65+65*ramp(f, 83, 108), 0])
+        root["t"][f] = sub3(center, kit.apply3(hip, root["r"][f]))
+        for side in "LR":
+            for bone in ("leg1", "leg2", "leg3"):
+                rotation = joints[bone+side]["r"]
+                rotation[f] = kit.blend_rotation(rotation[LIFT], rotation[f], ramp(t, 0, 5))
+    target = add3(CONTACT, [-1.06, -.3, -1.72])
+    offset = sub3(target, kit.world_point(joints, BOOT, HIT, HEEL))
+    for f in range(94, 130):
+        root["t"][f] = add3(root["t"][f], kit.scale3(offset, ramp(f, 94, HIT)))
+    for joint in joints.values():
+        for channel in ("t", "r"):
+            track = joint[channel]
+            for f in range(129, HIT, -1):
+                track[f] = track[max(HIT, f-(RELEASE-HIT))]
     return joints
 
 
 def camera(f):
-    if f < 44:
-        pull = ramp(f, 21, 43)
-        eye = [-18+25*pull, 7+6*pull, 19+25*pull]
-        target = lerp3([-1, 4, 4], [0, 15, 4], pull)
-        return eye, add3(target, kit.shake(f, FLICK, .75))
-    if f < 102:
-        rise = ramp(f, 65, 97)
-        angle = .42-1.02*span(f, 44, 102)
-        distance = 63+10*pulse(f, 64, 20, 27)
-        return ([distance*sin(angle), 12+20*rise, distance*cos(angle)],
-                [-8, 17+18*rise+3*pulse(f, 66, 21, 20), 4])
-    if f < 131:
-        strike = ramp(f, 102, HIT)
-        recoil = ramp(f, RELEASE, 129)
-        follow = max(0, f-RELEASE)*8
-        eye = [-46+11*strike-11*recoil, 31+4*strike, 21-9*strike+24*recoil+follow]
-        target = add3([0, 38, 4+4*strike+follow], kit.shake(f, HIT, 2.2))
-        return eye, target
-    u = span(f, 131, 174)
-    return add3(ball(f), [-29*(1-u)**2, 7*(1-u), 13+18*sin(pi*u)-7*u**5]), add3(ball(f), [0, 1, -3])
+    pos = ball(f)
+    if f < 32:
+        u = ramp(f, 2, 30)
+        eye = [-13+24*u, 5+7*u, 22-4*u]
+        focus = lerp3([0, 4, 4], pos, .58)
+        return eye, add3(focus, kit.shake(f, 17, .55))
+    if f < 61:
+        u = span(f, 32, 60)
+        eye = [-17-25*u, 8+7*sin(pi*u), 43-17*u-19*ramp(f, 49, 58)]
+        return eye, lerp3([-7, 14, 0], pos, .43)
+    if f < 88:
+        base, _ = deck(f)
+        eye = add3(base, [-43-4*span(f, 61, 87), 10+12*ramp(f, 64, 87), 32+44*ramp(f, 61, 79)])
+        return eye, lerp3(add3(base, [-13, 9, 0]), pos, .46)
+    if f < 108:
+        u = span(f, 88, 107)
+        eye = [-44-9*u, 18+20*u, 49-13*u]
+        return eye, lerp3([0, 24+17*u, 14], pos, .46)
+    if f < 130:
+        u = ramp(f, 108, HIT)
+        follow = max(0, f-RELEASE)*7.8
+        eye = [-49+14*u, 37+7*u, 14+32*u+follow]
+        target = lerp3([0, 39, 21], pos, .32+.68*ramp(f, RELEASE, 124))
+        return eye, add3(target, kit.shake(f, HIT, 1.8))
+    if f < 152:
+        u = span(f, 130, 151)
+        return add3(pos, [-37+17*u, 11-10*u, 12+19*u]), add3(pos, [0, -1, -4])
+    u = span(f, 152, FRAMES-1)
+    return add3(pos, [-13*(1-u)**2, 3*sin(tau*u), 26-14*u**3]), add3(pos, [0, 0, -1])
 
 
 def roll(f):
-    return 6*pulse(f, 28, 12, 13)-9*pulse(f, 92, 21, 10)+7*pulse(f, 116, 12, 9)+16*pulse(f, 150, 19, 24)
+    return (5*pulse(f, 17, 13, 10)-7*pulse(f, 58, 11, 8)+12*pulse(f, 80, 17, 12)
+            -19*pulse(f, 102, 14, 9)+8*pulse(f, HIT, 8, 7)-13*pulse(f, 143, 13, 11)+11*pulse(f, 163, 9, 10))
 
 
 def pack(folder, prefix, slot, files):
@@ -147,8 +202,7 @@ def pack(folder, prefix, slot, files):
 
 
 def clips(suffix, cuts=CUTS):
-    # The timeline advances at the last key, two ticks before the next beat.
-    return author.build_ctb([(n+suffix, a, b, .5*(b-a)/(b-a+1)) for n, a, b in cuts])
+    return kit.clip_table([(n+suffix, a, b) for n, a, b in cuts], .5)
 
 
 def motion():
@@ -169,9 +223,11 @@ def motion():
     joints["waist"]["s"] = []
     for f in range(FRAMES):
         squash = pulse(f, HIT, 1, 5)
+        bounce = .13*max(pulse(f, tick, 1, 3) for tick in (17, FLICK, POP, SKIP))
         joints["waist"]["t"][f] = ball(f)
-        joints["waist"]["r"][f] = euler([12*ball(f)[2]-28*max(0, min(HIT, f)-FLICK), 0, 0])
-        joints["waist"]["s"].append([1+.2*squash, 1+.2*squash, 1-.28*squash])
+        joints["waist"]["r"][f] = euler([29*ball(f)[2]-24*max(0, min(POP, f)-FLICK), 9*f,
+                                         -28*ball(f)[0]+22*max(0, f-POP)])
+        joints["waist"]["s"].append([1+.2*squash+bounce, 1+.2*squash-bounce, 1-.28*squash])
     animate("model/pac/bal_pac", "bal", 1, "_bl", joints)
 
 
@@ -195,31 +251,44 @@ def lettering():
         path.write_text(text.replace(previous, previous+f"\n    '{plate.name}',"))
 
 
-CUES = [(0, "call"), (28, "flick"), (58, "break"), (71, "swell"), (HIT+1, "strike"),
-        (HIT, "flight"), (144, "spray")]
+CUES = [(0, "call"), (FLICK, "flick"), (POP, "break"), (LIFT, "swell"), (HIT+1, "strike"),
+        (HIT, "flight"), (SKIP, "spray"), (16, "scratch"), (POP, "tap")]
+SLICES = {"call": 3.799, "break": 9.59, "flight": 22.14}
 
 
 def sound(source):
     rate = 22050
-    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", source, "-ac", "1", "-ar", str(rate),
-                                   "-f", "s16le", "-"])
-    recording = array("h", raw)
     folder = DATA/"sound"
-    entries = {key: (pos, size) for key, pos, size, _ in struct.iter_unpack("<4I", (folder/"sound.pkh").read_bytes())}
-    slices = {"call": 3.799, "break": 9.59, "flight": 22.14}
-    effects = {"flick": ("2330", 5, 1.1, .23, 89), "swell": ("1360", 13, 1.12, .85, 72),
-               "strike": ("4050", 1, .93, .51, 108), "spray": ("064", 291, 1.3, .84, 76)}
+    index = {key: (pos, size, flags) for key, pos, size, flags in
+             struct.iter_unpack("<4I", (folder/"sound.pkh").read_bytes())}
+    entries = {key: entry[:2] for key, entry in index.items()}
+    if source:
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", source, "-ac", "1", "-ar", str(rate),
+                                       "-f", "s16le", "-"])
+        recording = array("h", raw)
+    effects = {"flick": ("2330", 5, 1.18, .22, 84), "swell": ("0450", 0, .89, .71, 70),
+               "strike": ("4050", 1, 1.04, .38, 89), "spray": ("0450", 1, 1.16, .69, 74),
+               "tap": ("2680", 5, 1.35, .17, 84)}
     cues = []
     with (folder/"sound.pkb").open("rb") as archive:
-        for _, name in CUES:
-            if name in slices:
-                start = round(slices[name]*rate)
+        for i, (_, name) in enumerate(CUES):
+            if name in SLICES:
+                if not source:
+                    _, data, _ = _extract_raw_wave(archive, index, BANK, i)
+                    cues.append((name, data, rate, 113))
+                    continue
+                start = round(SLICES[name]*rate)
                 length = round(1.94*rate)
                 if start+length > len(recording):
                     raise ValueError("Expected the 30 second preview of track 1577869095")
                 tail = round(rate*(.25 if name == "flight" else .04))
-                pcm = [v*min(1, i/100, (length-1-i)/tail) for i,v in enumerate(recording[start:start+length])]
+                pcm = [v*min(1, i/100, (length-1-i)/tail) for i, v in enumerate(recording[start:start+length])]
                 velocity = 113
+            elif name == "scratch":
+                phrase = kit.dse_decode_adpcm(cues[0][1])
+                length = round(.21*rate)
+                pcm = [phrase[round(length*(1-j/length)**2)]*sin(pi*j/length) for j in range(length)]
+                velocity = 95
             else:
                 bank, sample, speed, duration, velocity = effects[name]
                 pcm = ie3_wave(archive, entries, bank, sample, speed, duration)
@@ -242,17 +311,18 @@ def script():
         add(f"load_effect {slot}, {slot}", f"set_effect_pos {slot}, 0.0, -600.0, 0.0")
     add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 360, 162", "show_sprite 0, 1",
         "op_3087 0, 50, 0", "op_3078 L1", "op_3079", "nameplate_create 0, L1, L4", "nameplate_show 1",
-        "setup_end &", 'set &L3, sub(op_4005("03_cm"), 7)', "fade_in 1 &")
-    events = {6: "move_sprite 0, 128, 162, 19 &", 85: "move_sprite 0, -110, 162, 15 &"}
-    # After the first cue DSE leads the rendered frame by two ticks.
-    for index, (f, _) in enumerate(CUES, 1):
-        events[f+1 if f else 0] = f"play_se 2, {index} &"
+        "setup_end &", 'set &L3, sub(op_4005("06_cm"), 7)', "fade_in 1 &")
+    events = {27: "move_sprite 0, 128, 162, 19 &", 49: "move_sprite 0, -110, 162, 13 &"}
+    # Compensate for the cut boundaries measured in the 60 Hz recording.
+    offsets = {"break": -3, "tap": 1, "swell": -1, "spray": 2}
+    for index, (f, name) in enumerate(CUES, 1):
+        events[f+offsets.get(name, 0)] = f"play_se 2, {index} &"
     for n, start, end in CUTS:
         add("timeline 0 {", "    at_frame 0 {", f'        play_player_clip L1, 0, "{n}_at_s0" &',
             f'        play_ball_clip 0, "{n}_bl" &')
         if n == "01":
             add("        op_3071 0.0, 2000.0, 0.0, 0.0 &", "        op_3081 0, 0 &", "        op_3083 L1, 0, 0 &")
-        if n == "03":
+        if n == "05":
             add("        op_3077 3 &", "        set_player_pos L1, 0, 0.0, -500.0, 0.0 &")
         for slot, active in EFFECTS.items():
             if int(n) in active:
@@ -261,7 +331,7 @@ def script():
         for f, event in sorted(events.items()):
             if start <= f <= end:
                 add(f"    at_frame {2*(f-start)} {{", "        "+event, "    }")
-        if n == "03":
+        if n == "06":
             add("    at_frame L3 {", "        fade_out 1", "    }")
         add("}")
     add("free_player L1, 0", "free_ball 0", *(f"free_effect {s}" for s in EFFECTS),
@@ -277,8 +347,7 @@ def main():
     commands = game.load_commands()
     if commands[SLOT]["actCode"] != ACT and any(commands[SLOT][k] for k in ("category", "name", "actCode")):
         raise ValueError(f"Command {SLOT} occupied")
-    if args.audio:
-        sound(args.audio)
+    sound(args.audio)
     motion()
     art.build(sys.modules[__name__])
     lettering()
