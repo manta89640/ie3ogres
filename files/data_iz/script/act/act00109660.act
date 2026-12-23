@@ -131,7 +131,7 @@ function 1, 4097 {
             play_effect_clip 3, "05_ef", 2 &
             op_3048 "05_cm" &
         }
-        at_frame 40 {
+        at_frame 34 {
             play_se 2, 7 &
         }
     }

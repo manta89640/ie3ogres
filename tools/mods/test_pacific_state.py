@@ -184,12 +184,17 @@ def test_volley():
         tracks = api.motion_json(path)["anims"][0]["joints"]
         return {node["name"]: track for node, track in zip(node_list(model), tracks, strict=True)}
 
-    def check_framing(f, point):
+    def projected(f, point):
         eye, target = move.camera(f)
         axes = billboard(target, eye, move.roll(f))
         ray = sub3(point, eye)
         depth = -dot(ray, axes[6:])
-        assert abs(dot(ray, axes[:3])) < .36*depth and abs(dot(ray, axes[3:6])) < .28*depth, f
+        assert depth > 0
+        return dot(ray, axes[:3])/depth, dot(ray, axes[3:6])/depth
+
+    def check_framing(f, point):
+        x, y = projected(f, point)
+        assert abs(x) < .36 and abs(y) < .28, f
 
     track = joints("model/obj/ball_nsbmd/ball00000001.nsbmd",
                    f"model/pac/bal_pac/bal{move.ACT}01.pac/02.nsbca")["waist"]
@@ -206,10 +211,13 @@ def test_volley():
     assert all(dx < 0 for dx, _, _ in velocity)
     assert all(b[1]-a[1] < -.38 and b[2] < a[2] for a, b in zip(velocity, velocity[1:]))
     assert velocity[-1][1] < -2.6 and ball[move.POP+1][1]-ball[move.POP][1] > 3.5
-    assert move.RELEASE-move.HIT == 1
-    assert ball[move.RELEASE+1][2] - ball[move.HIT][2] > 8
+    assert 3 <= move.RELEASE-move.HIT <= 5
+    assert move.CUTS[4][2]-move.RELEASE >= 8
+    assert ball[move.RELEASE][2]-ball[move.HIT][2] > 2
+    assert ball[move.RELEASE+1][2]-ball[move.RELEASE][2] > 9
     assert track["s"][move.HIT-1] == track["s"][move.RELEASE+1] == [1, 1, 1]
-    for f in (move.HIT, move.RELEASE):
+    assert track["s"][move.HIT][2] < .75 < track["s"][move.RELEASE][2]
+    for f in range(move.HIT, move.RELEASE+1):
         width, height, depth = track["s"][f]
         assert depth < 1 and abs(width*height*depth-1) < .001
         assert track["r"][f][8] > .999
@@ -270,6 +278,13 @@ def test_volley():
         for chain in (left, move.BOOT):
             travel = [world_point(player, chain, f, move.HEEL)[2] for f in range(move.HIT-3, move.HIT+1)]
             assert all(c-b > b-a > 0 for a, b, c in zip(travel, travel[1:], travel[2:]))
+            swing = [world_point(player, chain, f, move.HEEL)[2] for f in range(move.RELEASE, move.RELEASE+5)]
+            assert all(b > a for a, b in zip(swing, swing[1:])) and swing[-1]-swing[0] > 5
+        for f in range(move.HIT, move.CUTS[5][1]):
+            for chain in (left, move.BOOT, ["waist", "root"], ["head", "chest", "waist", "root"]):
+                check_framing(f, world_point(player, chain, f))
+            head = world_point(player, ["head", "chest", "waist", "root"], f, [0, 2, 1])
+            assert projected(f, head)[1] > -.20, (size, f)
         for f in range(move.HIT, move.RELEASE+1):
             for side, chain in ((1, left), (-1, move.BOOT)):
                 heel = world_point(player, chain, f, move.HEEL)
@@ -278,7 +293,10 @@ def test_volley():
                 assert heel[2] < ball[f][2]
     assert ball[move.SKIP][1] == 2 and ball[move.SKIP-1][1] > 2 and ball[move.SKIP+1][1] > 2
     for f, pos in enumerate(ball):
-        check_framing(f, pos)
+        if move.RELEASE+1 < f < move.CUTS[5][1]:
+            assert projected(f, pos)[0] > .45
+        else:
+            check_framing(f, pos)
         if f > move.RELEASE:
             assert pos[2] > ball[f-1][2]
 

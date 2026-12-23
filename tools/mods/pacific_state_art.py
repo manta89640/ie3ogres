@@ -303,11 +303,11 @@ def vinyl(move):
                 u = span(f, 68+2*i, 81)
                 pos = [1, 10+37*u, 14]
                 ring.show(f, pos, author.euler([75, f*9, i*12-12]), 3+14*sin(pi*u), 28*(1-u))
-            elif f < 98:
+            elif f < move.CUTS[5][1]:
                 if f < move.HIT+i:
                     continue
-                age = span(f, move.HIT+i, move.HIT+9+i*2)
-                pos = add3(move.CONTACT, [0, 0, -2-i])
+                age = span(f, move.HIT+i, move.RELEASE+5+i*2)
+                pos = add3(move.ball(min(f, move.RELEASE)), [0, 0, -2-i])
                 ring.show(f, pos, billboard(pos, eye, 7*f+i*13), 3+i+age*21, 30*(1-age))
             else:
                 u = span(f, move.SKIP+2*i, move.SKIP+15+3*i)
@@ -390,9 +390,9 @@ def barrel(move):
     parts.append((shock, star, burst_mesh()))
     for f in range(move.HIT, move.HIT+5):
         power = pulse(f, move.HIT, 0, 5)
-        pos = add3(move.CONTACT, [0, 0, -2])
+        pos = add3(move.ball(f), [0, 0, -2])
         eye = move.camera(f)[0]
-        shock.show(f, pos, billboard(pos, eye, 70), [power*9, power*14, 1], 27*power)
+        shock.show(f, pos, billboard(pos, eye, 70), [power*10, power*16, 1], 30*power)
     spray = stock(10319001, "tsunami_w_06")
     for i in range(8):
         drop = Track(f"drop{i}", move.FRAMES, 30)

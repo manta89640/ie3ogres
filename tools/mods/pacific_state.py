@@ -21,10 +21,10 @@ from twin_raion_art import install_bank
 SLOT, ACT, BANK = 503, 109660, "3D_9660"
 NAME = "パシフィックステイト"
 CUTS = [("00", 0, 31), ("01", 32, 46), ("02", 47, 68), ("03", 69, 80),
-        ("04", 81, 97), ("05", 98, 122), ("06", 123, 145)]
+        ("04", 81, 100), ("05", 101, 122), ("06", 123, 145)]
 FRAMES = CUTS[-1][2]+1
 EFFECTS = {1: range(1, 7), 2: range(7), 3: range(3, 7)}
-TRAP, FLICK, POP, LIFT, HIT, RELEASE, SKIP = 25, 29, 44, 68, 87, 88, 116
+TRAP, FLICK, POP, LIFT, HIT, RELEASE, SKIP = 25, 29, 44, 68, 87, 91, 116
 CONTACT = [2, 48, 23]
 BOOT = ["leg3R", "leg2R", "leg1R", "waist", "root"]
 HEEL = [0, -.95, -.7]
@@ -41,6 +41,11 @@ def beat(f):
     return max(pulse(f, round(i*14.5), 2, 10) for i in range(13))
 
 
+def drive(f):
+    u = span(f, HIT, RELEASE)
+    return [0, -.8*u, 2.6*u]
+
+
 def ball(f):
     if f < TRAP:
         return [-3+6.6*ramp(f, 5, 16)-.9*ramp(f, 17, TRAP), 2,
@@ -54,10 +59,13 @@ def ball(f):
     if f <= HIT:
         u = span(f, POP, HIT)
         return add3(lerp3(JUGGLE, CONTACT, u), [-4*sin(pi*u), 120*u*(1-u), 3*sin(pi*u)])
-    t = max(0, f-RELEASE)
+    if f <= RELEASE:
+        return add3(CONTACT, drive(f))
     down = span(f, RELEASE, SKIP)
     up = span(f, SKIP, FRAMES-1)
-    return add3(CONTACT, [10*sin(.12*t)*sin(pi*t/58), -46*down**1.25+32*up*(1-.82*up), 9*t])
+    t = 28*down+max(0, f-SKIP)
+    origin = add3(CONTACT, lerp3(drive(RELEASE), [0, 0, 0], down))
+    return add3(origin, [10*sin(.12*t)*sin(pi*t/58), -46*down**1.25+32*up*(1-.82*up), 9*t])
 
 
 def deck(f):
@@ -104,9 +112,9 @@ def player(size):
     for side, sign in (("L", 1), ("R", -1)):
         pose("leg1"+side, (66, -27, 0, 5*sign), (72, -28-52*sign, 0, 19*sign),
              (76, 4-36*sign, 0, 22*sign), (81, 12-16*sign, 0, 14*sign),
-             (84, 15, 0, 4*sign), (HIT, 19, 0, 0), (91, 24, 0, 13*sign), (97, -54, 0, 22*sign))
+             (84, 15, 0, 4*sign), (HIT, 19, 0, 0), (91, 12, 0, 7*sign), (97, -31-14*sign, 0, 19*sign))
         pose("leg2"+side, (66, 41, 0, 0), (73, 63+36*sign, 0, 0), (78, 45+19*sign, 0, 0),
-             (83, 22, 0, 0), (86, 44, 0, 0), (HIT, 71, 0, 0), (90, 93, 0, 0), (97, 88, 0, 0))
+             (83, 22, 0, 0), (86, 44, 0, 0), (HIT, 71, 0, 0), (92, 46, 0, 0), (97, 48+24*sign, 0, 0))
         pose("leg3"+side, (66, 0, 0, 0), (74, 41, 0, 0), (82, 27, 0, 0),
              (HIT, 18, 0, 0), (92, 48, 0, 0), (97, 17, 0, 0))
         thigh = joints["leg1"+side]
@@ -172,6 +180,8 @@ def player(size):
             for f in range(CUTS[4][2], HIT, -1):
                 track[f] = track[max(HIT, f-(RELEASE-HIT))]
             track[CUTS[5][1]:] = [track[CUTS[4][2]]]*(FRAMES-CUTS[5][1])
+    for f in range(HIT+1, FRAMES):
+        root["t"][f] = add3(root["t"][f], drive(f))
     return joints
 
 
@@ -195,13 +205,17 @@ def camera(f):
         u = span(f, 69, 80)
         eye = [-87+34*u, 28+10*u, 68-32*u]
         return eye, lerp3([0, 14+24*u, 14], pos, .42)
-    if f < 98:
+    if f < CUTS[5][1]:
         u = ramp(f, 81, HIT)
-        follow = pos[2]-CONTACT[2] if f > RELEASE else 0
-        eye = [-49+18*u, 37+4*u, 14+37*u+follow]
-        target = lerp3([0, 39, 21], pos, .32+.68*ramp(f, RELEASE, 92))
-        return eye, add3(target, kit.shake(f, HIT, 2.2))
-    approach = span(f, 98, 122)
+        push = ramp(f, HIT-1, RELEASE)
+        follow = ramp(f, RELEASE-2, CUTS[4][2])
+        eye = [-49+13*u-10*follow, 37+5*u-7*follow, 14+26*u-8*push+12*follow]
+        target = lerp3([0, 39, 21], ball(min(f, RELEASE)), .32+.15*push)
+        focus = lerp3(target, [1, 30, 29], follow)
+        focus[1] -= 2.5*ramp(f, HIT-1, HIT+2)*(1-ramp(f, RELEASE+3, RELEASE+7))
+        recoil = add3(kit.shake(f, HIT, 1.8), kit.shake(f, RELEASE+1, 1.4))
+        return eye, add3(focus, recoil)
+    approach = span(f, CUTS[5][1], 122)
     skim = [-37+17*approach, 11-10*approach, 12+19*approach]
     u = span(f, 123, FRAMES-1)
     chase = [-13*(1-u)**2, 3*sin(tau*u), 26-14*u**3]
@@ -242,7 +256,7 @@ def motion():
     joints = {n["name"]: dict(t=[n["t"]]*FRAMES, r=[n["r"]]*FRAMES) for n in nodes}
     joints["waist"]["s"] = []
     for f in range(FRAMES):
-        squash = pulse(f, HIT, 0, 2)
+        squash = (1-.54*ramp(f, HIT+1, RELEASE)) if HIT <= f <= RELEASE else 0
         bounce = .13*max(pulse(f, tick, 1, 3) for tick in (17, FLICK, POP, SKIP))
         joints["waist"]["t"][f] = ball(f)
         if f >= TRAP:
@@ -253,7 +267,7 @@ def motion():
             contact_spin = -28*CONTACT[0]+22*(HIT-POP)
             rotation = joints["waist"]["r"][f]
             joints["waist"]["r"][f] = kit.blend_rotation(rotation, author.axis(2, contact_spin), ramp(f, HIT-4, HIT))
-        depth = 1-.19*squash
+        depth = 1-.29*squash
         radius = 1/sqrt(depth)
         joints["waist"]["s"].append([radius+bounce, radius-bounce, depth])
     rotations = joints["waist"]["r"]
