@@ -225,6 +225,7 @@ def test_contact():
             assert dist(positions[f-1], positions[f]) < 2
     screen_x = []
     assert move.CUTS[-1][1] < move.HIT < move.CUTS[-1][2] == move.END
+    assert (move.END - move.HIT)/30 == 1.7
     for f in range(move.HIT, move.END+1):
         offset = move.sub3(ball[f], eye["t"][f])
         basis = eye["r"][f]

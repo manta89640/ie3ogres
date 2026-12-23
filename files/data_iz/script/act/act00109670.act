@@ -145,7 +145,7 @@ function 1, 4097 {
         at_frame 79 {
             set_player_pos L1, 0, 0.0, -400.0, 0.0 &
         }
-        at_frame 98 {
+        at_frame 128 {
             play_se 2, 9 &
         }
         at_frame L3 {
