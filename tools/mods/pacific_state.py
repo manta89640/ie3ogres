@@ -237,14 +237,18 @@ def lettering():
     plates = DATA/"pic2d/cmd/mbd_c"
     banner = banners/f"mbv_c{SLOT}.png"
     plate = plates/f"mbd_c{SLOT:08d}.png"
-    pieces = [(157, 3, 23, 8, 18), (163, 71, 91, 37, 46), (344, 61, 96, 33, 47),
-              (214, 70, 119, 31, 50), (379, 19, 55, 17, 32), (156, 69, 101, 39, 51)]
-    letters = [kit.cut_glyph(banners/f"mbv_c{i}.png", kit.BANNER_INK, a, b) for i, a, b, _, _ in pieces]
-    menu = [kit.cut_glyph(plates/f"mbd_c{i:08d}.png", kit.PLATE_INK, a, b) for i, _, _, a, b in pieces]
-    kit.banner_png(banner, banners/"mbv_c207.png", letters, [1, 1, 1, 3, 1], cell=192)
-    banner.with_suffix(".json").write_text((banners/"mbv_c207.json").read_text().replace('"w": 160', '"w": 192'))
+    title_parts = [(172, 38, 57), (293, 99, 114), (172, 4, 18), (293, 83, 96), (383, 112, 125),
+                   (383, 126, 140), (385, 83, 114), (379, 74, 88), (250, 98, 109)]
+    plate_parts = [(157, 9, 18), (280, 53, 59), (389, 9, 15), (293, 46, 51), (383, 55, 61),
+                   (383, 62, 68), (385, 45, 51), (418, 54, 60), (156, 39, 51)]
+    letters = [kit.cut_glyph(banners/f"mbv_c{i}.png", kit.BANNER_INK, a, b) for i, a, b in title_parts]
+    menu = [kit.cut_glyph(plates/f"mbd_c{i:08d}.png", kit.PLATE_INK, a, b) for i, a, b in plate_parts]
+    kit.banner_png(banner, banners/"mbv_c157.png", letters, [1, 1, 1, 1, 2, 2, 1, 1])
+    banner.with_suffix(".json").write_bytes((banners/"mbv_c157.json").read_bytes())
     kit.add_pack_entries(banners/"pack.json", [dict(name=f"mbv_c{SLOT}.pac_", file=banner.name)])
-    kit.plate_png(plate, plates/"mbd_c00000207.png", menu, [1, 1, 1, 2, 1])
+    patriot = plates/"mbd_c00000157.png"
+    long_shot = kit.cut_glyph(patriot, {4}, 0, 112)
+    kit.plate_png(plate, patriot, menu, [1]*8, start=8, mark=long_shot)
     path = plates/"meson.build"
     text = path.read_text()
     if plate.name not in text:
@@ -313,7 +317,7 @@ def script():
     add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 360, 162", "show_sprite 0, 1",
         "op_3087 0, 50, 0", "op_3078 L1", "op_3079", "nameplate_create 0, L1, L4", "nameplate_show 1",
         "setup_end &", 'set &L3, sub(op_4005("06_cm"), 7)', "fade_in 1 &")
-    events = {27: ["move_sprite 0, 128, 162, 12 &"], POP: ["move_sprite 0, -110, 162, 10 &"]}
+    events = {17: ["move_sprite 0, 128, 162, 16 &"], POP: ["move_sprite 0, -104, 162, 12 &"]}
     # Compensate for the cut boundaries measured in the 60 Hz recording.
     offsets = {"break": 1, "tap": 1, "swell": -1, "flight": 1, "spray": 2}
     for index, (f, name) in enumerate(CUES, 1):

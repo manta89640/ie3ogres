@@ -47,8 +47,8 @@ function 1, 4097 {
         at_frame 32 {
             play_se 2, 8 &
         }
-        at_frame 54 {
-            move_sprite 0, 128, 162, 12 &
+        at_frame 34 {
+            move_sprite 0, 128, 162, 16 &
         }
         at_frame 58 {
             play_se 2, 2 &
@@ -68,7 +68,7 @@ function 1, 4097 {
             op_3048 "01_cm" &
         }
         at_frame 24 {
-            move_sprite 0, -110, 162, 10 &
+            move_sprite 0, -104, 162, 12 &
         }
         at_frame 26 {
             play_se 2, 3 &

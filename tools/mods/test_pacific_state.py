@@ -5,7 +5,7 @@ from unittest.mock import patch
 from math import dist
 
 import pacific_state as move
-from hissatsu_kit import api, billboard, dot, node_list, sub3, world_point
+from hissatsu_kit import PLATE_INK, api, billboard, dot, node_list, read_png, sub3, world_point
 from kaen_ippitsu_art import _extract_raw_wave
 from nitro.author import ctb
 
@@ -31,6 +31,27 @@ def test_install():
         check(f"model/char/pcm/pcm{move.ACT}0{size}.pac/01.ctb", "_at_s0")
     for slot, active in move.EFFECTS.items():
         check(f"effect3d/eff/eff{move.ACT}0{slot}.pac/02.ctb", "_ef", active)
+
+
+def test_nameplates():
+    banners = move.DATA/"pic3d/script/mbv_c"
+    banner = banners/f"mbv_c{move.SLOT}.png"
+    assert banner.with_suffix(".json").read_bytes() == (banners/"mbv_c157.json").read_bytes()
+    _, _, title, palette = read_png(banner)
+    assert palette == read_png(banners/"mbv_c157.png")[3]
+    columns = [x for x, col in enumerate(zip(*title)) if any(col)]
+    assert columns == list(range(columns[0], 160-columns[0]))
+
+    plates = move.DATA/"pic2d/cmd/mbd_c"
+    width, height, plate, palette = read_png(plates/f"mbd_c{move.SLOT:08d}.png")
+    _, _, patriot, reference_palette = read_png(plates/"mbd_c00000157.png")
+    assert (width, height, palette) == (112, 16, reference_palette)
+    assert all(not any(row[88:]) and not PLATE_INK.intersection(row[:8]) for row in plate)
+
+    def long_shot(rows):
+        return {(x, y) for y, row in enumerate(rows) for x, color in enumerate(row) if color == 4}
+
+    assert long_shot(plate) == long_shot(patriot) != set()
 
 
 def test_volley():
@@ -109,5 +130,6 @@ def test_bank():
 
 if __name__ == "__main__":
     test_install()
+    test_nameplates()
     test_volley()
     test_bank()
