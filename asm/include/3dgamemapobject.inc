@@ -63,7 +63,7 @@
 .public FUN_ov16_020f9d80
 .public FUN_ov16_020fa340
 .public g3DDevice
-.public FUN_ov16_020fa300
+.public _ZN6CModel13drawMapObjectEv
 .public NNS_G3dGeBufferOP_N
 .public NNS_G3dGlbFlushP
 .public STD_TSPrintf

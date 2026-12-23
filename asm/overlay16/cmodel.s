@@ -1139,8 +1139,8 @@ FUN_ov16_020fa2bc: ; 0x020FA2BC
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov16_020fa2bc
 
-	arm_func_start FUN_ov16_020fa300
-FUN_ov16_020fa300: ; 0x020FA300
+	arm_func_start _ZN6CModel10drawObjectEv
+_ZN6CModel10drawObjectEv: ; 0x020FA300
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	bl FUN_ov16_020f959c
@@ -1157,7 +1157,7 @@ FUN_ov16_020fa300: ; 0x020FA300
 	mov r1, r4
 	bl FUN_ov16_020fa248
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov16_020fa300
+	arm_func_end _ZN6CModel10drawObjectEv
 
 	arm_func_start FUN_ov16_020fa340
 FUN_ov16_020fa340: ; 0x020FA340

@@ -54,13 +54,19 @@ static void drawBand(const RainBand &band, unsigned depth, u32 frame, int alpha)
     NNS_G3dGeEnd();
 }
 
-void drawRain(u32 frame, int alpha)
+void drawRain(u32 frame, int alpha, bool match)
 {
-    static const RainBand bands[] = {
-        {36, 9, 4, 6, 18},
-        {24, 14, 8, 9, 21},
-        {12, 20, 13, 12, 24}
+    static const RainBand cutscene[] = {
+        {64, 9, 5, 7, 18},
+        {50, 14, 9, 10, 21},
+        {28, 20, 14, 13, 24}
     };
+    static const RainBand overhead[] = {
+        {44, 7, 3, 7, 18},
+        {34, 11, 5, 9, 20},
+        {18, 15, 8, 11, 22}
+    };
+    const RainBand *bands = match ? overhead : cutscene;
     NNS_G3dGeMtxMode(GX_MTXMODE_PROJECTION);
     NNS_G3dGePushMtx();
     NNS_G3dGeIdentity();
@@ -140,6 +146,13 @@ static void animateShape(NNSG3dResShpData *shape, Layer layer, u32 frame)
         }
     }
     DC_FlushRange(words, shape->sizeDL);
+}
+
+bool isOverhead(NNSG3dResMdl *model)
+{
+    if (!model) return false;
+    const NNSG3dResName *root = NNS_G3dGetNodeNameByIdx(&model->nodeInfo, 0);
+    return root && memcmp(root->name, "mf99g14", sizeof("mf99g14")) == 0;
 }
 
 bool animate(NNSG3dResMdl *model, u32 frame)

@@ -58,7 +58,7 @@
 .public VEC_Subtract
 .public gCameraCtrl
 .public FUN_ov16_020fa340
-.public FUN_ov16_020fa300
+.public _ZN6CModel10drawObjectEv
 .public FUN_ov16_020fb02c
 .public FUN_ov16_020faf5c
 .public g3DDevice

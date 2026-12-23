@@ -1064,7 +1064,7 @@ _0205F0BC:
 	bne _0205F0E0
 _0205F0D0:
 	ldr r0, [r6, #0x14]
-	bl FUN_ov16_020fa300
+	bl _ZN6CModel13drawMapObjectEv
 	cmp r0, #0
 	addne r5, r5, #1
 _0205F0E0:

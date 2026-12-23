@@ -56,7 +56,7 @@
 .public FUN_ov16_020fb02c
 .public FUN_ov16_020fb048
 .public g3DDevice
-.public FUN_ov16_020fa300
+.public _ZN6CModel10drawObjectEv
 .public NNS_G3dGeBufferOP_N
 .public NNS_G3dGlbFlushP
 .public _ZN11C3DGameBase10detachFileEi

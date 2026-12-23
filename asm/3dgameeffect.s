@@ -894,7 +894,7 @@ _0205C0A4:
 	bne _0205C0FC
 _0205C0EC:
 	ldr r0, [r6, #0x30]
-	bl FUN_ov16_020fa300
+	bl _ZN6CModel10drawObjectEv
 	cmp r0, #0
 	addne r4, r4, #1
 _0205C0FC:
@@ -965,7 +965,7 @@ _0205C1C4:
 	beq _0205C1EC
 _0205C1DC:
 	ldr r0, [r6, #0x30]
-	bl FUN_ov16_020fa300
+	bl _ZN6CModel10drawObjectEv
 	cmp r0, #0
 	addne r4, r4, #1
 _0205C1EC:

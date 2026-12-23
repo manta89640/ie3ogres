@@ -25,6 +25,13 @@ struct MapVisibility {
 
 static MapVisibility sMapVisibility[8];
 
+bool CModel::drawMapObject()
+{
+    if (!drawObject()) return false;
+    if (Daybreak::isOverhead(renderObj->resMdl)) Daybreak::drawRain(gRenderStats.frames, materialAlpha, true);
+    return true;
+}
+
 bool CModel::drawMap(int slot, fx32 mapScale, bool hasLocalMatrix)
 {
     if (!renderObj) return false;
@@ -55,6 +62,6 @@ bool CModel::drawMap(int slot, fx32 mapScale, bool hasLocalMatrix)
     bool daybreak = Daybreak::animate(renderObj->resMdl, gRenderStats.frames);
     drawGeometry();
     drawShadow();
-    if (daybreak) Daybreak::drawRain(gRenderStats.frames, materialAlpha);
+    if (daybreak) Daybreak::drawRain(gRenderStats.frames, materialAlpha, false);
     return true;
 }

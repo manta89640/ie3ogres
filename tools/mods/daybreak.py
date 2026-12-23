@@ -199,17 +199,6 @@ def stadium():
         face('dawn', -23, 3, (12, 43), (18, 43))
         face('dream', -11, -6, (24, 118), (45, 118), bottom=.65, top=.88)
         marquee('radio', 54, 9, 18, 38, 27)
-        for x in (-span-34, span+34):
-            face('girder', x-1, x+1, (0, 51), (116, 51), rows=8)
-        for start, finish, sag in ((103, 88, 11), (98, 92, 10), (72, 119, 4),
-                                    (54, 33, 5), (52, 32, 5), (31, 16, 3)):
-            def wire(t, lift):
-                y = start + (finish-start)*t - 4*sag*t*(1-t)
-                return point((span+34)*(2*t-1), y+lift, 48)
-            spans = 3 if sag > 4 else 2
-            for i in range(spans):
-                a, b = i/spans, (i+1)/spans
-                panel('girder', wire(a, 0), wire(b, 0), wire(b, .54), wire(a, .54), bottom=.45, top=.56)
         pink = (1, .27, .77)
         orchid = (.77, .51, 1)
         cyan = (.29, .94, 1)

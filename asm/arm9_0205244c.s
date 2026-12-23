@@ -861,7 +861,7 @@ _ZN14C3DMagicCamera6updateEm: ; 0x02052F9C
 	mvn r2, #0
 	bl FUN_ov16_020fa340
 	add r0, r4, #0x70
-	bl FUN_ov16_020fa300
+	bl _ZN6CModel10drawObjectEv
 	add r0, r4, #0x22c
 	bl FUN_ov16_020fb02c
 	cmp r0, #0
