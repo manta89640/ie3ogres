@@ -5,7 +5,7 @@ import struct
 import subprocess
 import sys
 from array import array
-from math import asin, degrees, pi, sin, tau
+from math import asin, atan2, degrees, hypot, pi, sin, sqrt, tau
 
 import hissatsu_kit as kit
 import pacific_state_art as art
@@ -24,7 +24,7 @@ CUTS = [("00", 0, 31), ("01", 32, 46), ("02", 47, 68), ("03", 69, 80),
         ("04", 81, 97), ("05", 98, 122), ("06", 123, 145)]
 FRAMES = CUTS[-1][2]+1
 EFFECTS = {1: range(1, 7), 2: range(7), 3: range(3, 7)}
-FLICK, POP, LIFT, HIT, RELEASE, SKIP = 29, 44, 68, 87, 88, 116
+TRAP, FLICK, POP, LIFT, HIT, RELEASE, SKIP = 25, 29, 44, 68, 87, 88, 116
 CONTACT = [2, 48, 23]
 BOOT = ["leg3R", "leg2R", "leg1R", "waist", "root"]
 HEEL = [0, -.95, -.7]
@@ -42,9 +42,12 @@ def beat(f):
 
 
 def ball(f):
+    if f < TRAP:
+        return [-3+6.6*ramp(f, 5, 16)-.9*ramp(f, 17, TRAP), 2,
+                4.4+1.5*ramp(f, 5, 16)-2.8*ramp(f, 17, 23)]
     if f <= FLICK:
-        return [-3+6.6*ramp(f, 5, 16)-.9*ramp(f, 17, 26), 2+2.5*ramp(f, 24, 29),
-                4.4+1.5*ramp(f, 5, 16)-2.8*ramp(f, 17, 23)+2.6*ramp(f, 24, 29)]
+        u = span(f, TRAP, FLICK)
+        return [SCOOP[0], 2+2.5*u**3, 3.1+2.6*u*u]
     if f <= POP:
         u = span(f, FLICK, POP)
         return add3(lerp3(SCOOP, JUGGLE, u), [2.5*sin(2*pi*u), 36*u*(1-u), 10*sin(pi*u)+2*pulse(f, 42, 5, 2)])
@@ -116,14 +119,19 @@ def player(size):
     weight = keys((0, 1, -2, .5), (9, 1.3, -1.7, 1), (14, -.4, -2.9, .6), (17, -1.2, -2.4, 1.3), (24, -1, -3, .8),
                   (30, -.4, -1.4, 1), (36, .4, -.9, .3), (41, 1.1, -2.9, .7), (47, 1, -1.5, 1.1),
                   (55, -.1, -2, 0), (65, 0, -3.9, .2), (68, 0, -.8, 0))
+    scoop = []
+    for f in range(TRAP, FLICK+1):
+        rise = .7+1.2*span(f, TRAP, FLICK)**3
+        contact = sub3(ball(f), [0, rise, sqrt(2.04**2-rise**2)])
+        scoop.append((f, *sub3(contact, INSTEP)))
     feet = {
         "R": keys((0, -3, 5.45, 3.2), (5, -3, 5.45, 3.2), (10, -.15, 5.45, 3.84),
                   (12, -1.1, 4.9, 1.9), (14, -2.1, 1.55, .2), (38, -2.1, 1.55, .2),
                   (42, -3, 1.55, -1.9), (44, -2.7, 4.75, 2.97), (48, -3.6, 7.5, 5.8),
                   (53, -3, 1.55, .2), (67, -3, 1.55, .2)),
         "L": keys((0, 2.4, 1.55, .5), (14, 2.4, 1.55, .5), (16, 3.7, 5.8, 3.8),
-                  (17, 3.6, 5.45, 4.7), (21, 2.8, 5.45, 2.1), (23, 2.8, 4.55, -1.74), (25, 2.7, 1.55, -1.15),
-                  (29, 2.7, 2.85, 2.37), (31, 3.5, 7.9, 5.5), (34, 2.3, 1.55, .6),
+                  (17, 3.6, 5.45, 4.7), (21, 2.8, 5.45, 2.1), (23, 2.8, 4.55, -1.74),
+                  *scoop, (30, 3.1, 5.3, 4.15), (31, 3.5, 7.35, 5.25), (34, 2.3, 1.55, .6),
                   (55, 2.3, 1.55, .6), (62, 3, 1.55, .4), (67, 3, 1.55, .4))}
     root = joints["root"]
     hip = joints["waist"]["t"][0]
@@ -226,9 +234,16 @@ def motion():
         squash = pulse(f, HIT, 1, 5)
         bounce = .13*max(pulse(f, tick, 1, 3) for tick in (17, FLICK, POP, SKIP))
         joints["waist"]["t"][f] = ball(f)
-        joints["waist"]["r"][f] = euler([29*ball(f)[2]-24*max(0, min(POP, f)-FLICK), 9*f,
-                                         -28*ball(f)[0]+22*max(0, f-POP)])
+        if f >= TRAP:
+            joints["waist"]["r"][f] = euler([29*ball(f)[2]-24*max(0, min(POP, f)-FLICK), 9*f,
+                                             -28*ball(f)[0]+22*max(0, f-POP)])
         joints["waist"]["s"].append([1+.2*squash+bounce, 1+.2*squash-bounce, 1-.28*squash])
+    rotations = joints["waist"]["r"]
+    for f in reversed(range(TRAP)):
+        dx, _, dz = sub3(ball(f+1), ball(f))
+        heading = degrees(atan2(dx, dz))
+        roll_back = author.mul3(author.axis(1, -heading), author.axis(0, -degrees(hypot(dx, dz)/2)))
+        rotations[f] = author.mul3(rotations[f+1], author.mul3(roll_back, author.axis(1, heading)))
     animate("model/pac/bal_pac", "bal", 1, "_bl", joints)
 
 

@@ -80,8 +80,15 @@ def test_volley():
         depth = -dot(ray, axes[6:])
         assert abs(dot(ray, axes[:3])) < .36*depth and abs(dot(ray, axes[3:6])) < .28*depth, f
 
-    ball = joints("model/obj/ball_nsbmd/ball00000001.nsbmd",
-                  f"model/pac/bal_pac/bal{move.ACT}01.pac/02.nsbca")["waist"]["t"]
+    track = joints("model/obj/ball_nsbmd/ball00000001.nsbmd",
+                   f"model/pac/bal_pac/bal{move.ACT}01.pac/02.nsbca")["waist"]
+    ball = track["t"]
+    assert all(pos[1] == 2 for pos in ball[:move.TRAP+1])
+    for f in range(move.TRAP):
+        bottom = move.kit.apply3([0, -2, 0], move.kit.transpose(track["r"][f]))
+        offset = move.kit.apply3(bottom, track["r"][f+1])
+        dx, _, dz = sub3(ball[f+1], ball[f])
+        assert dist((dx, dz), (-offset[0], -offset[2])) < .04
     assert move.POP-move.FLICK <= 16 and move.HIT-move.LIFT <= 20
     assert move.RELEASE-move.HIT == 1
     assert ball[move.RELEASE+1][2] - ball[move.HIT][2] > 8
@@ -99,9 +106,13 @@ def test_volley():
             if f:
                 previous = world_point(player, stance, f-1, [0, -1.55, 1])
                 assert dist(plant, previous) < .02
-        for f in (move.FLICK, move.POP):
-            foot = world_point(player, left if f == move.FLICK else move.BOOT, f, move.INSTEP)
-            assert 1.96 < dist(foot, ball[f]) < 2.18
+        for f in range(move.TRAP, move.FLICK+1):
+            foot = world_point(player, left, f, move.INSTEP)
+            assert 2.02 < dist(foot, ball[f]) < 2.06
+        for f in (move.FLICK+1, move.FLICK+2):
+            assert dist(world_point(player, left, f, move.INSTEP), ball[f]) > 2.1
+        foot = world_point(player, move.BOOT, move.POP, move.INSTEP)
+        assert 1.96 < dist(foot, ball[move.POP]) < 2.18
         for f in range(move.FLICK, move.HIT):
             head = world_point(player, ["head", "chest", "waist", "root"], f, [0, 2, 1])
             assert dist(head, ball[f]) > 8
