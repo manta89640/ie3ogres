@@ -63,16 +63,44 @@ def test_effect_art():
     assert installed == set(art.STOCK) | {"horizon", "profile"}
 
 
+def test_stage():
+    folder = f"effect3d/eff/eff{move.ACT}01.pac"
+    model = api.read(f"{folder}/01.nsbmd")
+    bank = nsbtx.read_tex0(model, nsbtx.find_tex0(model))
+    assert "profile" in bank["textures"]
+    width, height, pixels = nsbtx.decode(bank, "horizon", "horizon")
+    for strip in art.dusk():
+        def row(left, right, u):
+            v = move.kit.lerp(strip[left][1][1], strip[right][1][1], u)
+            return min(height-1, int(height*v))
+
+        for x in range(width):
+            for y in range(row(3, 2, x/width), row(0, 1, x/width)+1):
+                offset = 4*(y*width+x)
+                red, green, blue = pixels[offset:offset+3]
+                assert green <= max(red, blue), (x, y)
+    anim = nsbma.decode(api.read(f"{folder}/04.nsbma"))["anims"][0]
+    alpha = {m["name"]: m["alpha"]["data"] for m in anim["materials"]}
+    assert all(alpha["dusk"])
+    assert "sky" not in alpha
+    assert not any(alpha["face"][move.HIT-move.PLANT:])
+    for band in range(8):
+        groove = alpha[f"groove{band}"]
+        assert all(groove[move.BRACE-move.PLANT:move.HIT-move.PLANT])
+        assert not any(groove[move.HIT-move.PLANT:])
+
+
 def test_trail():
     folder = f"effect3d/eff/eff{move.ACT}03.pac"
     model = api.read(f"{folder}/01.nsbmd")
-    assert "profile" in nsbtx.read_tex0(model, nsbtx.find_tex0(model))["textures"]
+    assert "profile" not in nsbtx.read_tex0(model, nsbtx.find_tex0(model))["textures"]
     anim = nsbma.decode(api.read(f"{folder}/04.nsbma"))["anims"][0]
     alpha = {m["name"]: m["alpha"]["data"] for m in anim["materials"]}
     for i, frame in enumerate(range(move.TURN, move.END+1)):
-        assert (alpha["odyssey"][i] > 0) == (frame > move.HIT)
+        for part in ("bow", "nose", "point", "fin0", "fin1"):
+            assert (alpha[part][i] > 0) == (frame > move.HIT)
         for band in range(8):
-            assert (alpha[f"band{band}"][i] > 0) == (alpha["odyssey"][i] > 0)
+            assert (alpha[f"band{band}"][i] > 0) == (alpha["nose"][i] > 0)
 
 
 def test_clips():
@@ -108,7 +136,7 @@ def test_contact():
                     f"model/pac/bal_pac/bal{move.ACT}01.pac/02.nsbca")
     ball = motion["waist"]["t"]
     assert all(abs(ball[f][1]-2) < .001 for f in range(move.SCOOP+1))
-    assert all(ball[f][1] < ball[f+1][1] for f in range(move.SCOOP, move.JUMP))
+    assert all(ball[f][1] < ball[f+1][1] for f in range(move.SCOOP, move.PUSH_OFF))
     boots = {s: [f"leg{i}{s}" for i in (3, 2, 1)] + ["waist", "root"] for s in "RL"}
     hand = ["arm3R", "arm2R", "arm1R", "chest", "waist", "root"]
     for size in range(3):
@@ -117,38 +145,39 @@ def test_contact():
         def point(chain, f, local=(0, 0, 0)):
             return world_point(player, chain, f, local)
 
-        for f in range(move.JUMP+1):
+        for f in range(move.PUSH_OFF+1):
             floor = min(point(boot, f, move.SOLE)[1] for boot in boots.values())
             assert abs(floor) < .01, (size, f, floor)
-        hip = [point(("waist", "root"), f)[1] for f in range(move.JUMP, move.EXIT)]
-        peak = hip.index(max(hip))
-        assert move.HIT-move.JUMP <= 48
-        assert all(a < b for a,b in zip(hip[:peak], hip[1:peak+1]))
-        assert all(a > b for a,b in zip(hip[peak:], hip[peak+1:]))
-        assert hip[peak]-hip[move.HIT-move.JUMP] > 5
+        palm = point(move.LEFT_HAND, move.BRACE)
+        assert abs(palm[1]-move.WRIST_HEIGHT) < .01
+        for f in range(move.PUSH_OFF+1, move.EXIT):
+            assert all(point(boot, f, move.SOLE)[1] > 0 for boot in boots.values())
+            if f >= move.BRACE:
+                assert dist(point(move.LEFT_HAND, f), palm) < .015
+                assert point(move.HEAD, f)[1] > 6
+        for axis in (0, 2):
+            sweep = [point(("waist", "root"), f)[axis]-palm[axis] for f in range(move.BRACE, move.HIT+1)]
+            assert min(sweep) < -3 and max(sweep) > 3
         for f, side in zip((*move.TOUCHES, move.PLANT, 74, move.LISTEN), "RLRLRLR", strict=True):
             assert dist(point(boots[side], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
         for f in range(move.LISTEN, 119):
             assert dist(point(boots["R"], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
         for f in range(move.SCOOP, move.FLICK+1):
             assert abs(dist(point(boots["R"], f, move.INSTEP), ball[f])-2) < .015
-        follow = [point(boots["R"], f, move.INSTEP)[1] for f in range(move.FLICK, move.JUMP+1)]
+        follow = [point(boots["R"], f, move.INSTEP)[1] for f in range(move.FLICK, move.PUSH_OFF+1)]
         assert all(a < b for a, b in zip(follow, follow[1:]))
         flick = point(boots["R"], move.FLICK, move.INSTEP)
         assert dist(flick, move.sub3(ball[move.FLICK], [0, 2, 0])) < .015
         assert 2.5 < dist(point(hand, 103), point(move.HEAD, 103)) < 7
-        leg_length = sum(-player[bone]["t"][0][1] for bone in ("leg2L", "leg3L"))
-        assert point(boots["L"], 175)[1] > point(boots["R"], 175)[1]+1.5*leg_length
         for f in range(move.HIT-1, move.RELEASE+1):
             strike = point(boots["R"], f, move.INSTEP)
             radius = 2*motion["add"]["s"][f][2]
             if f == move.HIT:
                 assert dist(strike, move.sub3(ball[f], [0, 0, radius])) < .015
+                assert point(("waist", "root"), f)[0]-strike[0] > 5
             else:
                 assert ball[f][2]-radius-strike[2] > 1
-            assert strike[1] > point(move.HEAD, f)[1]+7
-            assert strike[1] > point(boots["L"], f)[1]+1.5*leg_length
-        for f in range(move.JUMP, move.CHASE):
+        for f in range(move.PUSH_OFF, move.CHASE):
             assert dist(point(move.HEAD, f), ball[f]) > 8
     launch = [ball[f+1][2]-ball[f][2] for f in range(move.HIT, move.RELEASE+1)]
     assert launch[0] > 4 and all(a < b for a, b in zip(launch, launch[1:]))
@@ -172,6 +201,7 @@ if __name__ == "__main__":
     test_command()
     test_nameplates()
     test_effect_art()
+    test_stage()
     test_trail()
     test_clips()
     test_original_motion()

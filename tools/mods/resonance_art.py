@@ -1,6 +1,6 @@
 """Painted Odyssey sky and profile with IE3's light, impact and trail textures."""
 
-from math import cos, hypot, sin
+from math import cos, hypot, pi, sin
 from pathlib import Path
 import struct
 
@@ -8,7 +8,7 @@ from PIL import Image
 
 import hissatsu_kit as kit
 from hissatsu_kit import add3, billboard, pulse, scale3, span, sub3
-from kaen_ippitsu_art import billboard_quad, ground_quad
+from kaen_ippitsu_art import ground_quad
 from miniature_heaven_art import stock_texture
 from nitro import effectmodel
 from zeal_beyond_art import Effect
@@ -19,8 +19,11 @@ STOCK = {
     "pulse": (10418001, "pala_impact_05", "pala_impact_05"),
     "light": (10041001, "koro_03", "koro_03"),
     "spark": (10223001, "ice_kira", "ice_kira_pl"),
-    "beam": (10069001, "100690_03", "100690_03"),
     "bar": (10440002, "s_ray_02", "s_ray_02"),
+    "ivory": (10316001, "w103160_01", "w103160_01"),
+    "flare": (10084001, "eff100840_09", "eff100840_09"),
+    "crescent": (10357001, "f_apper_15", "f_apper_15_pl"),
+    "embers": (10432002, "eff104320_06", "eff104320_06"),
     "burst": (10320001, "bakuretu_07", "bakuretu_07"),
 }
 
@@ -41,24 +44,47 @@ def texture(name):
         return effectmodel.texture(name, *source.size, indexed.tobytes(), alpha, palette, effectmodel.FORMAT_A3I5)
 
 
-def floor_ring(texture_name):
+def ring(texture_name, upright=False):
     color = (.53, 1, .94) if texture_name == "pulse" else (1, .88, .6)
     quads = []
     for sx in (-1, 1):
         for sy in (-1, 1):
             quad = []
             for x, y in ((0, 0), (1, 0), (1, 1), (0, 1)):
-                pos = (sx*x, 0, sy*y)
+                pos = (sx*x, sy*y, 0) if upright else (sx*x, 0, sy*y)
                 quad.append((pos, (1-x, 1-y), color))
             quads.append(quad)
     return quads
 
 
+def groove(index):
+    tint = (1, .59, .13) if index%2 else (1, .89, .48)
+
+    def edge(step, side):
+        u = step/12
+        angle = 1.88*u
+        radius = .64+.31*u+side*(.025+.047*u)
+        pos = (radius*cos(angle), .26*u*u, -radius*sin(angle))
+        return pos, (.5, .98-.94*u), tint
+
+    return [[edge(k, -1), edge(k, 1), edge(k+1, 1), edge(k+1, -1)] for k in range(12)]
+
+
+def dusk():
+    # Sample the painted sky above the fan and the grille below it.
+    def row(y, left, right):
+        return [((-1, y, 0), (0, left), (1, 1, 1)), ((1, y, 0), (1, right), (1, 1, 1))]
+
+    return [row(-.34, .299, .14)+row(1, 0, 0)[::-1],
+            row(-1, 1, 1)+row(-.34, .61, .81)[::-1]]
+
+
 def stage(move):
     fx = Effect(move, 1, "odyssey")
-    sky = fx.part("sky", "horizon", opaque=True)
-    faces = [fx.part(f"face{i}", "profile") for i in range(3)]
-    scan = fx.part("scan", "beam")
+    sunset = fx.part("dusk", "horizon", dusk(), opaque=True)
+    face = fx.part("face", "profile")
+    glow = fx.part("sunset", "light")
+    arcs = [fx.part(f"groove{i}", "bar", groove(i)) for i in range(8)]
     for f in fx.keys:
         eye, target = move.camera(f)
         rot = billboard(target, eye)
@@ -66,28 +92,43 @@ def stage(move):
         depth = max(62, 28+hypot(*sub3(eye, target)))
         pos = sub3(eye, scale3(back, depth))
         beat = move.beat(f)
-        sky.show(f, pos, rot, [depth*.59, depth*.407, 1], 31)
-        for i, face in enumerate(faces):
-            if f > move.HIT:
-                continue
-            offset = .272 + .032*i + .012*sin(.05*f) + .019*i*beat
-            centre = add3(add3(pos, scale3(right, depth*offset)), scale3(back, 1+i*.4))
-            size = depth*(.34+.016*beat)
-            face.show(f, centre, rot, [size*.5, size, 1], (30, 9*beat, 5*beat)[i]*(1-move.ramp(f, move.HIT-5, move.HIT)))
-        row = .31*((f-move.PLANT)%32/16-1)
-        center = add3(add3(pos, scale3(up, row*depth)), scale3(back, 3))
-        scan.show(f, center, billboard(target, eye, 90), [.007*depth, .65*depth, 1], 5+7*beat)
+        spin = move.ramp(f, move.FLICK, move.HIT)
+        sweep = sin(spin*pi)
+        angle = 6*sin(.094*(f-move.PLANT))-18*sweep
+        drift = .08*sin(.081*f)-.11*move.ramp(f, move.HIT, move.END)
+        centre = add3(pos, scale3(right, depth*drift))
+        zoom = depth*(.5+.14*sweep+.025*beat)
+        sunset.show(f, centre, billboard(target, eye, angle), [1.65*zoom, 1.12*zoom, 1], 31)
+        spread = move.ramp(f, move.DRAW, move.BRACE)
+        if f >= move.HIT:
+            continue
+        offset = .25+.057*sin(.072*f)+.12*sweep
+        centre = add3(add3(pos, scale3(right, depth*offset)), scale3(back, 2))
+        size = depth*(.35+.025*beat+.055*sin(.046*f))
+        fade = 1-move.ramp(f, 176, move.HIT)
+        halo = add3(add3(centre, scale3(right, -.11*depth)), scale3(up, .1*depth))
+        glow.show(f, sub3(halo, back), rot, size*(.85+.28*beat), (17+9*beat)*fade)
+        face.show(f, centre, rot, [size*.5, size, 1], (30-12*spread)*fade)
+        pivot = kit.lerp3([0, .2, 1], [9, .2, 1.7], spread)
+        for i, arc in enumerate(arcs):
+            gain = move.ramp(f, move.DRAW+i, move.DRAW+i+10)
+            pull = move.ramp(f, 168+i, move.HIT)
+            radius = (6+1.6*i+spread*7+2*move.beat(f-2*i))*(1-.9*pull)
+            rise = spread*(1+1.2*(i%4))
+            centre = kit.lerp3(add3(pivot, [0, rise, 0]), move.ball(f), pull)
+            turn = 45*i+(f-move.PLANT)*(3+.33*i)+450*spin+140*pull
+            arc.show(f, centre, kit.yaw(turn), [radius, radius*(.3+spread), radius], gain*(16+10*spread))
     fx.save(texture, move.clip_table)
 
 
 def charge(move):
     fx = Effect(move, 2, "oscillator")
-    floor = [fx.part(f"wave{i}", tex, floor_ring(tex)) for i, tex in enumerate(("echo", "pulse"))]
+    floor = [fx.part(f"wave{i}", tex, ring(tex)) for i, tex in enumerate(("echo", "pulse"))]
     shadow = fx.part("stance", "light", ground_quad(1, 1, 0, (.15, .1, .2)))
     contact = fx.part("contact", "light", ground_quad(1, 1, 0, (.08, .05, .12)))
     glow = fx.part("charge", "light")
     glint = fx.part("key", "spark")
-    bars = [fx.part(f"meter{i}", "bar", billboard_quad(1, 1, (.83, 1, .32))) for i in range(10)]
+    rig = move.player(0)
     for f in fx.keys:
         eye, _ = move.camera(f)
         b = move.ball(f)
@@ -103,38 +144,67 @@ def charge(move):
         glow.show(f, b, rot, 3.4+2*beat, (8+12*beat)*fade)
         if f < move.PLANT or f >= move.HIT:
             continue
-        if f < move.JUMP+8:
-            ground = 1-move.ramp(f, move.JUMP, move.JUMP+8)
-            shadow.show(f, [0, -.1, .8], kit.IDENTITY, [9, 1, 6], 29*ground)
+        hip = kit.world_point(rig, ("waist", "root"), f)
+        shadow.show(f, [hip[0], -.1, hip[2]], kit.IDENTITY, [9, 1, 6], 29*fade)
+        if f >= move.BRACE:
+            palm = kit.world_point(rig, move.LEFT_HAND, f)
+            contact.show(f, [palm[0], 0, palm[2]], kit.IDENTITY, [4, 1, 4], 29*fade)
+            for i, wave in enumerate(floor):
+                u = ((f-move.BRACE+8*i)%16)/16
+                wave.show(f, [palm[0], .28+i*.06, palm[2]], kit.IDENTITY, 2+22*u, 29*(1-u)*fade)
         if f <= move.FLICK:
             contact.show(f, [b[0], 0, b[2]], kit.IDENTITY, [3.4, 1, 3], 29*(1-move.ramp(f, move.SCOOP, move.FLICK)))
         right, up, back = rot[:3], rot[3:6], rot[6:]
         gain = move.ramp(f, move.PLANT, move.PLANT+4)*fade
         star = add3(add3(b, scale3(right, -1.25)), scale3(up, 1.25))
         glint.show(f, add3(star, scale3(back, 1.5)), rot, .9+2*beat, 29*gain)
-        for i, bar in enumerate(bars):
-            side = 1 if i >= 5 else -1
-            column = i%5
-            height = .32 + (1-.13*column)*(2*move.beat(f-column)+.8*sin(f*.38+column)**2)
-            pos = add3(b, scale3(right, side*(2.7+.93*column)))
-            bar.show(f, pos, rot, [.32, height, 1], 29*gain)
     fx.save(texture, move.clip_table)
 
 
 def staff_line(index):
-    tint = (1, .74, .23) if index in (0, 7) else (.74, 1, .25)
     lane = index-3.5
-    return [[((x, lane*(.12+.26*x)+side*(.033+.04*x), 0), (.5, .98-.94*x), tint)
-             for x, side in ((0, -1), (1, -1), (1, 1), (0, 1))]]
+    edge = abs(lane)/3.5
+    tint = (1, .73, .16) if edge == 1 else (.69+.15*edge, 1, .22)
+
+    def vertex(step, side):
+        x = step/32
+        crest = sin(4*pi*x-.65)
+        spacing = .17+.38*x+.09*crest
+        width = (.057+.045*x)*(1+.24*cos(8*pi*x+lane))
+        y = lane*spacing+.26*sin(3*pi*x)+side*width
+        brightness = .84+.16*sin(6*pi*x+edge)
+        return (x, y, 0), (.5, .96-.89*x), scale3(tint, brightness)
+
+    return [[vertex(k, -1), vertex(k, 1), vertex(k+1, 1), vertex(k+1, -1)] for k in range(32)]
+
+
+def prow():
+    outline = [(-1.43, 0, -1.43, 0), (-.94, .48, -.89, .17), (-.56, .72, -.53, .39),
+               (-.15, .86, -.15, .48), (.30, .9, .3, .53), (.69, .89, .69, .65),
+               (1.04, .94, 1.04, .83), (1.52, 1.19, 1.52, 1.19)]
+    strips = []
+    for side in (-1, 1):
+        edges = []
+        for i, (x, y, inner_x, inner_y) in enumerate(outline):
+            v = .07+.82*i/(len(outline)-1)
+            edges.append([((x, side*y, 0), (.24, v), (1, .71, .25)),
+                          ((inner_x, side*inner_y, 0), (.54, v), (1, 1, .86))])
+        strips.extend(a+b[::-1] for a, b in zip(edges, edges[1:]))
+    return strips
 
 
 def flight(move):
     fx = Effect(move, 3, "signal")
     trails = [fx.part(f"band{i}", "bar", staff_line(i)) for i in range(8)]
-    head = fx.part("odyssey", "profile")
+    fins = [fx.part(f"fin{i}", "flare") for i in range(2)]
+    bow = fx.part("bow", "crescent")
+    nose = fx.part("nose", "ivory", prow())
+    point = fx.part("point", "spark")
     spark = fx.part("shine", "spark")
     flash = fx.part("light", "light")
     burst = fx.part("impact", "burst")
+    waves = [fx.part(f"pulse{i}", "echo", ring("echo", upright=True)) for i in range(2)]
+    motes = [fx.part(f"dust{i}", "embers") for i in range(3)]
     for f in fx.keys:
         if f < move.HIT:
             continue
@@ -149,13 +219,37 @@ def flight(move):
             burst.show(f, move.CONTACT, billboard(move.CONTACT, eye), 6+17*kit.ease_out(age), 30*(1-age))
         if f == move.HIT:
             continue
-        size = (10+1.6*beat+3*move.ramp(f, move.HIT, move.CHASE))*kit.ease_out(span(f, move.HIT, move.HIT+5))
-        centre = sub3(sub3(b, scale3(back, 3)), scale3(up, .12*size))
-        head.show(f, centre, rot, [.66*size, size, 1], 30)
-        origin = sub3(add3(centre, scale3(right, .24*size)), scale3(back, 1))
-        length = min(115, b[2]-move.CONTACT[2])
+        size = 4.6+.75*beat+.95*move.ramp(f, move.HIT, move.CHASE)
+        origin = sub3(b, scale3(back, 2.4))
+        length = min(73, b[2]-move.CONTACT[2])
         for i, trail in enumerate(trails):
-            trail.show(f, origin, rot, [length*(.87+.13*cos(i*1.8)), size, 1], 25+5*move.beat(f-i))
+            ripple = sin(.29*f+.11*i)
+            scale = [length*(.89+.11*ripple), size*(1.13+.09*ripple), 1]
+            trail.show(f, origin, rot, scale, 25+5*move.beat(f-i))
+        for i, fin in enumerate(fins):
+            side = 2*i-1
+            pos = add3(add3(origin, scale3(right, .57*size)), scale3(up, side*.5*size))
+            angle = -90+side*(22+6*sin(.48*f))
+            fin.show(f, pos, billboard(target, eye, angle), [.63*size, 1.4*size, 1], 26)
+        bow.show(f, origin, billboard(target, eye, -90), [1.18*size, 1.13*size, 1], 30)
+        lead = sub3(b, scale3(back, 1.2))
+        width = size*(1+.12*beat)
+        nose.show(f, lead, rot, [width, size, 1], 30)
+        tip = sub3(lead, scale3(right, 1.38*width))
+        point.show(f, tip, rot, [size*(.9+.35*beat), .48*size, 1], 28)
+        age = f-move.HIT
+        for i, wave in enumerate(waves):
+            u = (age+8*i)%16/16
+            if age < i*8:
+                continue
+            pos = add3(b, scale3(right, size*(.6+6*u)))
+            radius = size*(1.1+1.22*u)
+            wave.show(f, pos, rot, [radius*.27, radius, 1], 28*(1-u))
+        for i, dust in enumerate(motes):
+            u = (age+5*i)%13/13
+            pos = add3(origin, scale3(right, length*u*.7))
+            pos = add3(pos, scale3(up, size*(1.12+u)*cos(.51*f+2*i)))
+            dust.show(f, pos, rot, [size*1.8, size*.74, 1], 27*(1-u))
         flash.show(f, add3(b, scale3(back, 2.1)), rot, 3.6+2*beat+9*blast, 13+15*blast)
         spark.show(f, add3(b, scale3(back, 2.3)), rot, [4+4*beat, 2, 1], 24)
     fx.save(texture, move.clip_table)
