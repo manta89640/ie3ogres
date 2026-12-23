@@ -10,6 +10,7 @@ from abbey_road_art import billboard_quad
 from crown_head_art import burst_mesh, save, stock
 from hissatsu_kit import add3, billboard, pulse, scale3, smooth, span, sub3
 from kaen_ippitsu import Track
+from miniature_heaven_art import stock_texture
 from nitro import author, effectmodel
 
 WHITE = (1, 1, 1)
@@ -111,16 +112,44 @@ def spiral(phase):
 SECTIONS = 16
 
 
-def breaker():
+def breaker(current=False):
     def vertex(i, j):
         u, v = i/SECTIONS, j/7
         edge = smooth((u-.73)*4)
         depth = v-.5
         shoulder = v+.036*sin(13*v+19*u)+.035*edge*sin(20*v)
         stagger = edge*(.05*sin(14*v+4*u)-.14*sin(pi*v))+.13*v
+        if current:
+            uv = (2.2*v+.31*sin(5*u), 2.6*u+.24*v)
+            return ((shoulder, stagger, depth+.09), uv, WHITE, f"rib{i}")
         return ((shoulder, stagger, depth), (.97-.94*v+.35*edge*v, .81-.62*u), WHITE, f"rib{i}")
     return [[vertex(i, j), vertex(i, j+1), vertex(i+1, j+1), vertex(i+1, j)]
             for j in range(7) for i in range(SECTIONS)]
+
+
+def backslope():
+    def vertex(i, j):
+        u, v = i/7, j/6
+        face = (1-smooth(abs(u)))**2.1*(1-v*v)
+        ridge = .055*sin(11*u+6*v)*sin(pi*u)
+        point = (-u+.08*sin(v*4), face+ridge-.09, -v)
+        shade = .64+.34*face
+        return point, (3*v+.6*u, 1.7*u+.25*v), (.54*shade, shade, .76)
+
+    return [[vertex(i, j), vertex(i+1, j), vertex(i+1, j+1), vertex(i, j+1)]
+            for i in range(-7, 7) for j in range(6)]
+
+
+def streaming_foam():
+    def vertex(i, strip, side):
+        u = i/SECTIONS
+        offset = .17+.33*strip+.09*sin(11*u+4*strip)
+        width = .07+.05*sin(23*u+strip)+.23*u**4
+        v = offset+side*width
+        return ((v, .12*v, v-.29), (3.1*u+.23*strip, side*.49+.5), WHITE, f"rib{i}")
+
+    return [[vertex(i, j, -1), vertex(i+1, j, -1), vertex(i+1, j, 1), vertex(i, j, 1)]
+            for j in range(3) for i in range(SECTIONS)]
 
 
 def crest_foam():
@@ -157,14 +186,23 @@ def whitewater():
     return quads
 
 
+def crest_position(move, f):
+    swell = move.ramp(f, 49, 69)
+    pitch = move.ramp(f, 61, 81)
+    close = move.ramp(f, 84, 103)
+    wash = move.ramp(f, 97, 113)
+    height = (3+53*swell+6*pulse(f, 77, 9, 12))*(1-.76*close)*(1-.75*wash)
+    peak = -43+37*pitch+26*close
+    return peak, height
+
+
 def wave_profile(move, f, u):
     swell = move.ramp(f, 49, 69)
     steep = move.ramp(f, 55, 73)
     pitch = move.ramp(f, 61, 81)
     close = move.ramp(f, 84, 103)
     wash = move.ramp(f, 97, 113)
-    height = (3+53*swell+6*pulse(f, 77, 9, 12))*(1-.76*close)*(1-.75*wash)
-    peak = -43+37*pitch+26*close
+    peak, height = crest_position(move, f)
     foot = 9-13*steep+17*wash
     crown = .84-.28*pitch-.12*close
     run = span(f, 67, 84)
@@ -188,6 +226,7 @@ def wave_profile(move, f, u):
     edge = move.ramp(u, crown-.16, 1)
     surge = pulse(f, 65+17*u, 6, 8)
     thickness = (6+24*swell+3*surge)*(1-.7*edge)*(1-.55*close)
+    thickness *= 1+.82*(1-smooth((u-.15)/.52))*steep
     thickness *= 1-.46*move.ramp(u, .89, 1)*(1-move.ramp(f, 77, 84))
     depth = 10*edge*run+3*sin(11*u-.45*f)*steep
     return [x, y, depth], heading, thickness
@@ -218,7 +257,7 @@ def roll_wave(move, f, base, tilt, ribs, spray):
             point[1] += 48*age*(1-age)-12*age*age
             point[2] += 5+5*i+13*age
         position = add3(base, kit.apply3(point, tilt))
-        size = (9+16*age)*(1.7 if breaking else .9)
+        size = (9+16*age)*(1.7 if breaking else 1.3)
         opacity = 29*sin(pi*age)*(1-move.ramp(f, 102, 113))
         plume.show(f, position, billboard(position, move.camera(f)[0], 46*i-80*age),
                    [size, size*(1.2-.6*age), 4], opacity)
@@ -297,7 +336,15 @@ def stage(move):
                                     for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]])
     sheet = part("sea", sea, ocean_mesh())
     swells = [Track(f"swell{i}", move.FRAMES) for i in range(len(SWELL_X))]
+    tide = stock_texture("nami_sea", "effect3d/eff/eff10045002.pac/01.nsbmd", "nami_sea", "nami_sea_pl")
+    flecks = stock(10045002, "nami_awa_b")
+    slope = part("slope", tide, backslope())
     lip = part("lip", water, breaker())
+    current = part("current", tide, breaker(current=True))
+    streaks = part("streaks", flecks, streaming_foam())
+    slope.scroll_u = -.032
+    current.scroll_u = -.028
+    streaks.scroll_u = .167
     foam = stock(10045002, "nami_awa")
     froth = stock(10420001, "eff104200_07")
     churn = stock(10045002, "nami_giza")
@@ -333,12 +380,18 @@ def stage(move):
             base, tilt = breaker_frame(move, min(f, move.CUTS[3][2]))
             roll_wave(move, f, base, tilt, ribs, spray)
             strength = move.ramp(f, 48, 53)*(1-move.ramp(f, 110, move.SKIP))
+            peak, height = crest_position(move, f)
+            shoulder = add3(base, kit.apply3([peak-37, -2, -14], tilt))
+            slope.show(f, shoulder, tilt, [94, height*1.12+6, 62], 31*strength)
+            current.show(f, base, tilt, alpha=11*strength)
+            streaks.show(f, base, tilt, alpha=19*strength)
             for surface in (lip, edge, outer):
                 opacity = 15+5*sin(.7*f) if surface is outer else 31
                 surface.show(f, base, tilt, alpha=opacity*strength)
     roll = [.37*move.ramp(f, 48, 100)-.185 for f in range(move.FRAMES)]
-    save(move, 1, "sleeve", [sky, water, cover, sea, foam, froth, churn, spindrift], parts,
+    save(move, 1, "sleeve", [sky, water, cover, sea, foam, froth, churn, spindrift, tide, flecks], parts,
          {"sea": (True, -.025), "lip": (False, roll), "edge": (True, [0]*move.FRAMES),
+          "slope": (True, -.071), "current": (True, .102), "streaks": (True, [0]*move.FRAMES),
           "churn": (True, [0]*move.FRAMES)}, bones=ribs+swells)
 
 

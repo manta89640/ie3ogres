@@ -5,11 +5,11 @@ from unittest.mock import patch
 from math import dist
 
 import pacific_state as move
-from effects import nsbma
+from effects import nsbma, nsbta
 from hissatsu_kit import PLATE_INK, api, billboard, dot, node_list, read_png, sub3, world_point
 from kaen_ippitsu_art import _extract_raw_wave
 from miniature_heaven_art import stock_texture
-from nitro import nsbmd
+from nitro import nsbmd, nsbtx
 from nitro.author import ctb
 
 
@@ -61,7 +61,7 @@ def test_nameplates():
 def test_effect_textures():
     sources = {
         1: [(10403001, "eff104030_01"), (10045002, "nami_awa"), (10420001, "eff104200_07"),
-            (10403001, "eff104030_05"), (10045002, "nami_giza")],
+            (10403001, "eff104030_05"), (10045002, "nami_giza"), (10045002, "nami_awa_b")],
         2: [(10418001, "pala_impact_05"), (10222001, "ryusei_circle"),
             (10006001, "grenade_s_04"), (10011001, "snake_s_05")],
         3: [(10403001, "eff104030_03"), (10146001, "w_veil_02"), (10248001, "eff102480_02"),
@@ -72,6 +72,13 @@ def test_effect_textures():
         path = f"effect3d/eff/eff{move.ACT}0{slot}.pac/01.nsbmd"
         for code, name in textures:
             assert stock_texture(name, path, name, name) == move.art.stock(code, name)
+
+    def sea_pixels(code, palette):
+        raw = api.read(f"effect3d/eff/eff{code}.pac/01.nsbmd")
+        bank = nsbtx.read_tex0(raw, nsbtx.find_tex0(raw))
+        return nsbtx.decode(bank, "nami_sea", palette)
+
+    assert sea_pixels(move.ACT*100+1, "nami_sea") == sea_pixels(10045002, "nami_sea_pl")
 
 
 def test_sleeve_art():
@@ -112,7 +119,7 @@ def test_breaker():
     folder = f"effect3d/eff/eff{move.ACT}01.pac"
     bones, joints_for = water_rig(folder)
     sections = [f"rib{i}" for i in range(move.art.SECTIONS+1)]
-    for surface in ("lip", "edge", "churn", "sea"):
+    for surface in ("lip", "edge", "churn", "sea", "current", "streaks"):
         expected = [f"swell{i}" for i in range(len(move.art.SWELL_X))] if surface == "sea" else sections
         assert joints_for(surface) == expected
 
@@ -138,6 +145,14 @@ def test_breaker():
     assert max(heights(move.CUTS[3][2])) < max(heights(move.HIT))*.6
 
     materials = nsbma.decode(api.read(folder+"/04.nsbma"))["anims"][0]
+    scrolling = nsbta.decode(api.read(folder+"/05.nsbta"))["anims"][0]["materials"]
+    flow = {m["name"]: m for m in scrolling}
+    climb = flow["current"]["transT"]["data"]
+    foam = flow["streaks"]["transS"]["data"]
+    slope = flow["slope"]["transT"]["data"]
+    for i in range(move.LIFT-move.CUTS[1][1], move.RELEASE-move.CUTS[1][1]):
+        assert foam[i+1]-foam[i] > climb[i+1]-climb[i] > 0
+        assert slope[i+1] < slope[i]
     sea = next(t for t in materials["materials"] if t["name"] == "sea")
     frames = move.FRAMES-move.CUTS[1][1]
     assert sea["alpha"]["data"] == [31]*frames
