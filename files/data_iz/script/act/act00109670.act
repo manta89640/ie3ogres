@@ -125,7 +125,7 @@ function 1, 4097 {
             play_se 2, 4 &
             play_se 2, 7 &
         }
-        at_frame 79 {
+        at_frame 71 {
             play_se 2, 8 &
         }
     }

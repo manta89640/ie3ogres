@@ -2,11 +2,12 @@
 
 from math import dist
 import struct
+from unittest.mock import patch
 
 import resonance as move
 from hissatsu_kit import api, node_list, world_point
 from kaen_ippitsu_art import _extract_raw_wave
-from nitro.author import ctb
+from nitro.author import build_nsbca, ctb
 
 
 def test_command():
@@ -33,21 +34,49 @@ def test_clips():
         check(f"effect3d/eff/eff{move.ACT}0{slot}.pac/02.ctb", "_ef", active)
 
 
+def test_original_motion():
+    with patch.object(api, "motion_json", side_effect=AssertionError("Unexpected source animation")):
+        for size in range(3):
+            joints = move.player(size)
+            data = build_nsbca("pcm", move.FRAMES, list(joints.values()))
+            assert data == api.read(f"model/char/pcm/pcm{move.ACT}0{size}.pac/02.nsbca")
+
+
 def test_contact():
     def tracks(model, motion):
         keys = api.motion_json(motion)["anims"][0]["joints"]
         return {node["name"]: track for node, track in zip(node_list(model), keys)}
 
-    ball = tracks("model/obj/ball_nsbmd/ball00000001.nsbmd",
-                  f"model/pac/bal_pac/bal{move.ACT}01.pac/02.nsbca")["waist"]["t"]
-    leg = ["leg3R", "leg2R", "leg1R", "waist", "root"]
+    motion = tracks("model/obj/ball_nsbmd/ball00000001.nsbmd",
+                    f"model/pac/bal_pac/bal{move.ACT}01.pac/02.nsbca")
+    ball = motion["waist"]["t"]
+    boots = {s: [f"leg{i}{s}" for i in (3, 2, 1)] + ["waist", "root"] for s in "RL"}
+    hand = ["arm3R", "arm2R", "arm1R", "chest", "waist", "root"]
     for size in range(3):
         player = tracks(f"model/char/pbb/pbb00{size:02}00.nsbmd", f"model/char/pcm/pcm{move.ACT}0{size}.pac/02.nsbca")
+
+        def point(chain, f, local=(0, 0, 0)):
+            return world_point(player, chain, f, local)
+
+        for boot in boots.values():
+            assert min(point(boot, f, move.SOLE)[1] for f in range(move.JUMP+1)) > -.01
+        for f, side in zip((*move.TOUCHES, move.PLANT), "RLRLR", strict=True):
+            assert dist(point(boots[side], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
+        for f in range(move.PLANT, 71):
+            assert dist(point(boots["R"], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
+        flick = point(boots["R"], move.FLICK, move.INSTEP)
+        assert dist(flick, move.sub3(ball[move.FLICK], [0, 2, 0])) < .015
+        assert 2.5 < dist(point(hand, 135), point(move.HEAD, 135)) < 7
+        leg_length = sum(-player[bone]["t"][0][1] for bone in ("leg2L", "leg3L"))
+        assert point(boots["L"], 175)[1] > point(boots["R"], 175)[1]+1.5*leg_length
         for f in range(move.HIT, move.RELEASE+1):
-            sole = world_point(player, leg, f, move.volley.SOLE)
-            assert dist(sole, move.sub3(ball[f], [0, 0, 2])) < .015
-        for f in range(move.JUMP, move.HIT):
-            assert dist(world_point(player, move.volley.HEAD, f), ball[f]) > 8
+            strike = point(boots["R"], f, move.INSTEP)
+            radius = 2*motion["add"]["s"][f][2]
+            assert dist(strike, move.sub3(ball[f], [0, 0, radius])) < .015
+            assert strike[1] > point(move.HEAD, f)[1]+7
+            assert strike[1] > point(boots["L"], f)[1]+1.5*leg_length
+        for f in range(move.JUMP, move.CHASE):
+            assert dist(point(move.HEAD, f), ball[f]) > 8
     assert all(b[2] > a[2] for a,b in zip(ball[move.RELEASE:], ball[move.RELEASE+1:]))
 
 
@@ -67,6 +96,7 @@ def test_phrases():
 if __name__ == "__main__":
     test_command()
     test_clips()
+    test_original_motion()
     test_contact()
     test_phrases()
     print("Resonance command, eight clip tables, three player rigs and four phrases passed")

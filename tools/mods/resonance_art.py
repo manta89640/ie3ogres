@@ -168,15 +168,15 @@ def flight(move):
             t = f-move.HIT-i*5
             if t >= 0:
                 u = (t%15)/15
-                pos = sub3(b, [0, 0, 42*u*move.ramp(f, move.RELEASE, move.RELEASE+10)])
-                ring.show(f, pos, kit.IDENTITY, 4+23*u, 30*(1-u))
+                pos = sub3(b, scale3(move.DRIVE, 42*u*move.ramp(f, move.RELEASE, move.RELEASE+10)))
+                ring.show(f, pos, kit.aim(move.DRIVE), 4+23*u, 30*(1-u))
         if f > move.RELEASE:
             length = min(142, b[2]-move.ball(move.RELEASE)[2])
             for i, tr in enumerate(trails):
                 a = tau*i/7 + .068*f
                 offset = [cos(a), sin(a), 0]
                 start = add3(b, scale3(offset, 1.7))
-                finish = add3(sub3(b, [0, 0, length]), scale3(offset, 2+length*.09))
+                finish = add3(sub3(b, scale3(move.DRIVE, length)), scale3(offset, 2+length*.09))
                 tr.show(f, lerp3(start, finish, .5), kit.ribbon(finish, start, eye),
                         [1.6+move.beat(f), hypot(*sub3(start, finish))*.5, 1], 29)
     fx.save(texture, move.clip_table)
