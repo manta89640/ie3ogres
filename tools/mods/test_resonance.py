@@ -87,12 +87,12 @@ def test_contact():
         for f in range(move.JUMP+1):
             floor = min(point(boot, f, move.SOLE)[1] for boot in boots.values())
             assert abs(floor) < .01, (size, f, floor)
-        hip = [point(("waist", "root"), f)[1] for f in range(move.JUMP, move.HIT+1)]
+        hip = [point(("waist", "root"), f)[1] for f in range(move.JUMP, move.EXIT)]
         peak = hip.index(max(hip))
         assert move.HIT-move.JUMP <= 48
         assert all(a < b for a,b in zip(hip[:peak], hip[1:peak+1]))
         assert all(a > b for a,b in zip(hip[peak:], hip[peak+1:]))
-        assert hip[peak]-hip[-1] > 5
+        assert hip[peak]-hip[move.HIT-move.JUMP] > 5
         for f, side in zip((*move.TOUCHES, move.PLANT, 74, move.LISTEN), "RLRLRLR", strict=True):
             assert dist(point(boots[side], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
         for f in range(move.LISTEN, 119):
@@ -106,14 +106,19 @@ def test_contact():
         assert 2.5 < dist(point(hand, 103), point(move.HEAD, 103)) < 7
         leg_length = sum(-player[bone]["t"][0][1] for bone in ("leg2L", "leg3L"))
         assert point(boots["L"], 175)[1] > point(boots["R"], 175)[1]+1.5*leg_length
-        for f in range(move.HIT, move.RELEASE+1):
+        for f in range(move.HIT-1, move.RELEASE+1):
             strike = point(boots["R"], f, move.INSTEP)
             radius = 2*motion["add"]["s"][f][2]
-            assert dist(strike, move.sub3(ball[f], [0, 0, radius])) < .015
+            if f == move.HIT:
+                assert dist(strike, move.sub3(ball[f], [0, 0, radius])) < .015
+            else:
+                assert ball[f][2]-radius-strike[2] > 1
             assert strike[1] > point(move.HEAD, f)[1]+7
             assert strike[1] > point(boots["L"], f)[1]+1.5*leg_length
         for f in range(move.JUMP, move.CHASE):
             assert dist(point(move.HEAD, f), ball[f]) > 8
+    launch = [ball[f+1][2]-ball[f][2] for f in range(move.HIT, move.RELEASE+1)]
+    assert launch[0] > 4 and all(a < b for a, b in zip(launch, launch[1:]))
     assert all(b[2] > a[2] for a,b in zip(ball[move.RELEASE:], ball[move.RELEASE+1:]))
 
 

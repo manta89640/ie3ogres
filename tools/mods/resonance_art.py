@@ -155,7 +155,7 @@ def flight(move):
     for f in fx.keys:
         eye, _ = move.camera(f)
         b = move.ball(f)
-        blast = pulse(f, move.HIT, 3, 11)
+        blast = pulse(f, move.HIT+1, 1, 5)
         power = move.ramp(f, 164, move.HIT)
         front = add3(b, scale3(kit.unit(sub3(eye,b)), 2.2))
         face = billboard(front, eye)
@@ -170,8 +170,8 @@ def flight(move):
                 u = (t%15)/15
                 pos = sub3(b, scale3(move.DRIVE, 42*u*move.ramp(f, move.RELEASE, move.RELEASE+10)))
                 ring.show(f, pos, kit.aim(move.DRIVE), 4+23*u, 30*(1-u))
-        if f > move.RELEASE:
-            length = min(142, b[2]-move.ball(move.RELEASE)[2])
+        if f > move.HIT:
+            length = min(142, b[2]-move.CONTACT[2])
             for i, tr in enumerate(trails):
                 a = tau*i/7 + .068*f
                 offset = [cos(a), sin(a), 0]

@@ -74,12 +74,14 @@ def ball(f):
         x = kit.lerp(-2.35, CONTACT[0], u)-radius*sin(orbit)
         return [x, height, kit.lerp(radius*cos(orbit), CONTACT[2], drive)]
     t = min(f, RELEASE)-HIT
-    distance = 1.1*t + 9.2*max(0, min(f, CHASE)-RELEASE) + 6.5*max(0, f-CHASE)
+    distance = 4.6*t + 1.3*t*(t-1) + 9.2*max(0, min(f, CHASE)-RELEASE) + 6.5*max(0, f-CHASE)
     return add3(CONTACT, scale3(DRIVE, distance))
 
 
-def compression(f):
-    return .49*pulse(f, HIT, 1, 6)
+def ball_scale(f):
+    crush = pulse(f, HIT, 1, 2)
+    stretch = pulse(f, RELEASE+1, 3, 10)
+    return [1+.32*crush, 1+.32*crush, 1-.49*crush+1.7*stretch]
 
 
 def footwork(joints, f, side):
@@ -192,12 +194,9 @@ def player(size):
             for side in ("R", "L"):
                 footwork(joints, f, side)
         joints["root"]["t"][f] = [0, lift(f), 0]
-    offsets = {}
-    for f in range(HIT, RELEASE+1):
-        surface = sub3(ball(f), [0, 0, 2*(1-compression(f))])
-        offsets[f] = sub3(surface, kit.world_point(joints, RIGHT_BOOT, f, INSTEP))
+    surface = sub3(ball(HIT), [0, 0, 2*ball_scale(HIT)[2]])
+    adjust = sub3(surface, kit.world_point(joints, RIGHT_BOOT, HIT, INSTEP))
     for f in range(TURN, EXIT):
-        adjust = offsets[max(HIT, min(RELEASE, f))]
         root = joints["root"]["t"]
         root[f] = add3(root[f], scale3(adjust, ramp(f, TURN, HIT)))
         root[f][2] += 7*ramp(f, RELEASE, CHASE)
@@ -228,7 +227,7 @@ def camera(f):
     if f < CHASE:
         wind = ramp(f, TURN, HIT)
         go = span(f, RELEASE, CHASE)
-        pan = 9.2*max(0, f-RELEASE) - 14*kit.ease_out(go)
+        pan = 9.2*max(0, f-RELEASE) - 8*kit.ease_out(go)
         eye = [55-4*wind+26*sin(pi*go)+8*pulse(f, 170, 11, 16), 48-14*wind, 36-37*wind+pan+31*go]
         target = [0, 43-7*wind-2*go+4*pulse(f, 171, 12, 15), 2+pan]
         return add3(eye, kit.shake(f, HIT, 1.25)), target
@@ -284,8 +283,7 @@ def motion():
         turn = [dz*90/pi, 0, -dx*90/pi] if f < FLICK else [-18 if f < RELEASE else 53, 6, 0]
         spin = author.mul3(spin, author.euler(turn))
         joints["waist"]["r"][f] = spin
-        crush = pulse(f, HIT, 1, 6)
-        squash.append([1+.32*crush, 1+.32*crush, 1-compression(f)+1.7*pulse(f, RELEASE+3, 3, 13)])
+        squash.append(ball_scale(f))
     joints["add"]["s"] = squash
     animate("model/pac/bal_pac", "bal", 1, "_bl", joints)
 
