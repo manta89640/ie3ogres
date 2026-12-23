@@ -68,6 +68,24 @@ def test_effect_textures():
             assert stock_texture(name, path, name, name) == move.art.stock(code, name)
 
 
+def test_sleeve_art():
+    for name, slot, width, height in [("yellow", 1, 128, 128), ("breaker", 1, 128, 128),
+                                      ("cover", 1, 256, 128), ("wax", 2, 64, 64)]:
+        path = f"effect3d/eff/eff{move.ACT}0{slot}.pac/01.nsbmd"
+        packed = stock_texture(name, path, name, name)
+        packed.pop("transparent0")
+        assert packed == move.art.painted_texture(name)
+        assert (packed["width"], packed["height"]) == (width, height)
+        assert packed["format"] == move.art.effectmodel.FORMAT_A3I5
+        alpha = [v >> 5 for v in packed["texels"]]
+        if name == "wax":
+            assert all(alpha[i] == 0 for i in (0, width-1, -width, -1))
+            assert alpha[(height//2)*width + width//2] == 7
+            assert any(0 < a < 7 for a in alpha)
+        else:
+            assert min(alpha) == 7
+
+
 def test_volley():
     def joints(model, path):
         tracks = api.motion_json(path)["anims"][0]["joints"]
@@ -172,5 +190,6 @@ if __name__ == "__main__":
     test_install()
     test_nameplates()
     test_effect_textures()
+    test_sleeve_art()
     test_volley()
     test_bank()

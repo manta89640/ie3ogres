@@ -1,70 +1,44 @@
 """The Pacific sleeve breaks into a rolling surf barrel and spinning vinyl grooves."""
 
-from math import atan2, cos, exp, hypot, pi, sin, tau
+from math import cos, pi, sin, tau
+from pathlib import Path
+
+from PIL import Image
 
 import hissatsu_kit as kit
 from abbey_road_art import billboard_quad, ground_quad
 from crown_head_art import burst_mesh, save, stock
-from hissatsu_kit import add3, billboard, clamp01, pulse, scale3, smooth, span, sub3
+from hissatsu_kit import add3, billboard, pulse, scale3, smooth, span, sub3
 from kaen_ippitsu import Track
 from nitro import author, effectmodel
 
-INK = [(13, 21, 41), (24, 43, 67), (27, 68, 91), (25, 103, 133), (42, 158, 175),
-       (118, 208, 212), (195, 241, 230), (255, 255, 239)]
-LEMON = (255, 232, 83)
 WHITE = (1, 1, 1)
+ARTWORK = Path(__file__).with_name("artwork")
+TILES = {"yellow": (0, 0, 128), "breaker": (1, 0, 128), "wax": (1, 1, 64)}
 
 
-def paint(name, w, h, palette, pixel):
-    indices, alpha = zip(*(pixel((x+.5)/w, (y+.5)/h) for y in range(h) for x in range(w)))
-    return effectmodel.texture(name, w, h, indices, alpha, palette)
-
-
-def surf(u, v):
-    a = tau*v
-    twist = u+.04*sin(3*a+11*u)+.014*cos(6*a-22*u)+.021*sin(5*a+7*u)
-    grain = sin(93*twist)+.6*cos(143*twist+4*a)+.36*sin(228*twist-a)
-    lip = twist+.035*grain
-    foam = sin(14*a-44*u)*cos(18*a+79*u)
-    tone = 1.4+2.9*u+.85*grain+.7*cos(tau*twist*4)+2.2*exp(-abs(lip-.86)*25)
-    if lip > .84+.09*foam:
-        tone = 7 if foam > -.32 else 5
-    return max(0, min(7, round(tone))), round(31*smooth(18*(.995-lip)))
-
-
-TYPE = {"S": (15, 16, 16, 14, 1, 1, 30), "T": (31, 4, 4, 4, 4, 4, 4),
-        "A": (14, 17, 17, 31, 17, 17, 17), "E": (31, 16, 16, 30, 16, 16, 31)}
-
-
-def label(u, v):
-    x, y = int(u*64), int(v*64)
-    if x in (1, 62) or y in (1, 62):
-        return 2, 31
-    for i, cx in enumerate((13, 32, 51)):
-        dx = x-cx
-        if i == 1:
-            d = hypot(dx, max(0, abs(y-37)-9))
-        else:
-            d = hypot(dx, abs(y-37)-8)
-        if 4 <= d < 9:
-            return 7, 31
-    if 6 <= y < 20 and 8 <= x < 57:
-        char, col = divmod(x-8, 10)
-        row = TYPE["STATE"[char]][(y-6)//2]
-        if col < 8 and row & (16 >> (col*5//8)):
-            return 7, 31
-    if 56 <= y <= 57 and 7 <= x <= 56:
-        return 7, 31
-    return 0, 31
-
-
-def record(u, v):
-    x, y = 2*u-1, 2*v-1
-    r = hypot(x, y)
-    if r < .31:
-        return 7 if r > .27 else 5, 31
-    sheen = 3*abs(sin(atan2(y, x)+.7))**12
-    return (6 if r > .94 else int(sheen+1.1+.75*cos(r*121))), round(31*smooth((1-r)*32))
+def painted_texture(name):
+    if name == "cover":
+        with Image.open(ARTWORK / "pacific_sleeve.png") as sleeve:
+            tile = sleeve.convert("RGB")
+        width, height = 256, 128
+    else:
+        column, row, size = TILES[name]
+        with Image.open(ARTWORK / "pacific_state.png") as atlas:
+            side = atlas.width // 2
+            x, y = column*side, row*side
+            tile = atlas.crop((x+2, y+2, x+side-2, y+side-2)).convert("RGB")
+        width = height = size
+    if name == "wax":
+        mask = Image.new("L", tile.size)
+        mask.putdata([0 if r > 145 and g < 90 and b > 145 else 255 for r, g, b in tile.getdata()])
+        tile.putalpha(mask)
+    tile = tile.convert("RGBA").resize((width, height), Image.Resampling.LANCZOS)
+    alpha = [(a*7+127)//255 for a in tile.getchannel("A").tobytes()]
+    indexed = tile.convert("RGB").quantize(colors=32, method=Image.Quantize.MEDIANCUT)
+    colors = indexed.getpalette()
+    palette = [colors[i:i+3] for i in range(0, len(colors), 3)]
+    return effectmodel.texture(name, width, height, indexed.tobytes(), alpha, palette, effectmodel.FORMAT_A3I5)
 
 
 def curl():
@@ -96,12 +70,12 @@ def spiral(phase):
     return quads
 
 
-def daylight(u, v):
-    sun = hypot((u-.59)*1.12, v-.49)
-    if sun < .142:
-        return (3 if sun < .13 else 2), 31
-    dot = hypot((u*32)%1-.5, (v*32)%1-.5)
-    return int(dot < .31*clamp01(3*sun-.45)), 31
+def wave_column():
+    def vertex(i, edge):
+        v = i/24
+        crest = .08*sin(17*v)+.04*cos(38*v)+.03*sin(68*v)
+        return ((-1+(2+crest)*edge, 1-2*v, 0), (edge, .16+.68*v), WHITE)
+    return [[vertex(i, 0), vertex(i, 1), vertex(i+1, 1), vertex(i+1, 0)] for i in range(24)]
 
 
 def breaker():
@@ -112,7 +86,7 @@ def breaker():
         r = 1.08-.64*u**3+.04*sin(14*v+3*angle)+(.94-.72*lip)*v
         x = -cos(angle)*r-.36*v+.28*lip
         y = 1+sin(angle)*r+.12*lip*cos(13*v)
-        return ((x, y, v-.5), (.06+.68*u+.22*(1-v), v*2), WHITE)
+        return ((x, y, v-.5), (.96-.92*v+.035*lip, .84-.68*u), WHITE)
     return [[vertex(i, j), vertex(i, j+1), vertex(i+1, j+1), vertex(i+1, j)]
             for j in range(6) for i in range(28)]
 
@@ -135,10 +109,10 @@ def whitewater():
 
 
 def stage(move):
-    sky = paint("yellow", 128, 128, [LEMON, (255, 194, 32), (255, 247, 159), (255, 238, 115)], daylight)
-    water = paint("breaker", 128, 128, INK, surf)
+    sky = painted_texture("yellow")
+    water = painted_texture("breaker")
+    cover = painted_texture("cover")
     sea = stock(10403001, "eff104030_01")
-    stamp = paint("stamp", 64, 64, INK, label)
     parts = []
 
     def part(name, tex, mesh=None):
@@ -147,8 +121,9 @@ def stage(move):
         return track
 
     backdrop = part("sky", sky)
-    column = part("wave", water)
-    mark = part("mark", stamp)
+    column = part("wave", water, wave_column())
+    sleeve = part("sleeve", cover, [[((x, y, 0), (.5+.625*x, .5-1.25*y), WHITE)
+                                    for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]])
     sheet = part("sea", sea, ground_quad(-5, 5, -5, 5, u1=11, v1=9))
     lip = part("lip", water, breaker())
     foam = stock(10045002, "nami_awa")
@@ -162,14 +137,14 @@ def stage(move):
             ray = add3(add3(scale3(right, x), scale3(up, y)), scale3(back, -1))
             track.show(f, add3(eye, scale3(ray, depth)), axes, [w*depth, h*depth, 1])
 
-        place(backdrop, 240, -.06, 0, .74, .62)
-        shift = .025*move.beat(f)-.45*move.ramp(f, 51, 70)
-        if f < 69:
-            place(column, 180, -.55+shift, 0, .43, .73)
-        size = .1*(1+.08*move.beat(f))*(1-move.ramp(f, 49, 63))
-        if size > 0:
-            place(mark, 128, -.202, .135, size, size)
-        pos = move.ball(f)
+        place(backdrop, 240, -.026, -.05, .56, .56)
+        if f < 56:
+            place(sleeve, 206, -.028, .067+.035*move.ramp(f, 37, 42), .565, .565)
+            sleeve.a[f] = round(31*(1-move.ramp(f, 51, 56)))
+        if 51 <= f < 69:
+            shift = .025*move.beat(f)-.45*move.ramp(f, 51, 70)
+            place(column, 180, -.49+shift, 0, .35, .51)
+            column.a[f] = round(31*move.ramp(f, 51, 56))
         if f < 69 or f >= 98:
             sheet.show(f, [0, -.3, 0 if f < 98 else 260], sc=53)
         if 45 <= f < 95:
@@ -182,15 +157,17 @@ def stage(move):
             tilt = billboard(base, eye, -14*move.ramp(f, 70, 81))
             lip.show(f, base, tilt, [height*1.38, height, 31])
             spray.show(f, base, tilt, [height*1.38, height, 17-6*move.beat(f)])
-    save(move, 1, "sleeve", [sky, water, stamp, sea, foam], parts,
-         {"wave": (False, .009), "sea": (True, -.025), "lip": (False, .028)})
+    rise = [.30*move.ramp(f, 32, 69)-.15 for f in range(move.FRAMES)]
+    roll = [.30*move.ramp(f, 45, 95)-.15 for f in range(move.FRAMES)]
+    save(move, 1, "sleeve", [sky, water, cover, sea, foam], parts,
+         {"wave": (False, rise), "sea": (True, -.025), "lip": (False, roll)})
 
 
 def vinyl(move):
     disc = stock(10418001, "pala_impact_05")
     gold = stock(10222001, "ryusei_circle")
     parts = []
-    wax = paint("wax", 64, 64, INK, record)
+    wax = painted_texture("wax")
     deck = Track("deck", move.FRAMES)
     parts.append((deck, wax, billboard_quad(2, 2)))
     for f in range(32, 77):
