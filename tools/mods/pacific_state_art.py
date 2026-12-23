@@ -290,8 +290,10 @@ def vinyl(move):
                 pos = [1, 10+37*u, 14]
                 ring.show(f, pos, author.euler([75, f*9, i*12-12]), 3+14*sin(pi*u), 28*(1-u))
             elif f < 98:
+                if f < move.HIT+i:
+                    continue
                 age = span(f, move.HIT+i, move.HIT+9+i*2)
-                pos = add3(pos, [0, 0, -2-i])
+                pos = add3(move.CONTACT, [0, 0, -2-i])
                 ring.show(f, pos, billboard(pos, eye, 7*f+i*13), 3+i+age*21, 30*(1-age))
             else:
                 u = span(f, move.SKIP+2*i, move.SKIP+15+3*i)
@@ -303,7 +305,7 @@ def vinyl(move):
     for f in range(move.FLICK, move.FRAMES):
         pos = move.ball(f)
         eye, _ = move.camera(f)
-        halo.show(f, pos, billboard(pos, eye, -9*f), 3+.5*move.beat(f)+pulse(f, move.HIT, 4, 7)*4)
+        halo.show(f, pos, billboard(pos, eye, -9*f), 3+.5*move.beat(f)+pulse(f, move.HIT, 0, 5)*4)
     for i in range(2):
         wake = Track(f"echo{i}", move.FRAMES, 24)
         parts.append((wake, disc, burst_mesh()))
@@ -374,8 +376,8 @@ def barrel(move):
     shock = Track("shock", move.FRAMES, 30)
     star = stock(10080001, "megane_impact")
     parts.append((shock, star, burst_mesh()))
-    for f in range(move.HIT-2, move.HIT+9):
-        power = pulse(f, move.HIT, 3, 9)
+    for f in range(move.HIT, move.HIT+5):
+        power = pulse(f, move.HIT, 0, 5)
         pos = add3(move.CONTACT, [0, 0, -2])
         eye = move.camera(f)[0]
         shock.show(f, pos, billboard(pos, eye, 70), [power*9, power*14, 1], 27*power)

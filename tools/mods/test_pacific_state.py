@@ -131,6 +131,19 @@ def test_breaker():
         assert dot(ray, axes[3:6]) > .24*dot(ray, axes[6:])
 
 
+def test_impact_timing():
+    for slot, name, delay in [(2, "press0", 0), (2, "press1", 1), (2, "press2", 2), (3, "shock", 0)]:
+        path = f"effect3d/eff/eff{move.ACT}0{slot}.pac/04.nsbma"
+        materials = nsbma.decode(api.read(path))["anims"][0]["materials"]
+        alpha = next(t for t in materials if t["name"] == name)["alpha"]["data"]
+        first = move.CUTS[min(move.EFFECTS[slot])][1]
+        strike = move.HIT+delay-first
+        assert not any(alpha[move.CUTS[4][1]-first:strike])
+        assert alpha[strike] > 0
+        if name == "shock":
+            assert not any(alpha[strike+5:])
+
+
 def test_volley():
     def joints(model, path):
         tracks = api.motion_json(path)["anims"][0]["joints"]
@@ -160,6 +173,11 @@ def test_volley():
     assert velocity[-1][1] < -2.6 and ball[move.POP+1][1]-ball[move.POP][1] > 3.5
     assert move.RELEASE-move.HIT == 1
     assert ball[move.RELEASE+1][2] - ball[move.HIT][2] > 8
+    assert track["s"][move.HIT-1] == track["s"][move.RELEASE+1] == [1, 1, 1]
+    for f in (move.HIT, move.RELEASE):
+        width, height, depth = track["s"][f]
+        assert depth < 1 and abs(width*height*depth-1) < .001
+        assert track["r"][f][8] > .999
     for size in range(3):
         player = joints(f"model/char/pbb/pbb00{size:02}00.nsbmd", f"model/char/pcm/pcm{move.ACT}0{size}.pac/02.nsbca")
         left = ["leg3L", "leg2L", "leg1L", "waist", "root"]
@@ -210,6 +228,13 @@ def test_volley():
         head = world_point(player, ["head", "chest", "waist", "root"], move.HIT)
         leg_length = sum(-player[bone]["t"][move.HIT][1] for bone in ("leg2R", "leg3R"))
         assert head[1] < hips[1] < ball[move.HIT][1]-.85*leg_length
+        for f in range(move.HIT-3, move.RELEASE+2):
+            toes = sub3(world_point(player, left, f, move.INSTEP), world_point(player, move.BOOT, f, move.INSTEP))
+            heels = sub3(world_point(player, left, f, move.HEEL), world_point(player, move.BOOT, f, move.HEEL))
+            assert toes[0] > heels[0] > 2
+        for chain in (left, move.BOOT):
+            travel = [world_point(player, chain, f, move.HEEL)[2] for f in range(move.HIT-3, move.HIT+1)]
+            assert all(c-b > b-a > 0 for a, b, c in zip(travel, travel[1:], travel[2:]))
         for f in range(move.HIT, move.RELEASE+1):
             for side, chain in ((1, left), (-1, move.BOOT)):
                 heel = world_point(player, chain, f, move.HEEL)
@@ -247,5 +272,6 @@ if __name__ == "__main__":
     test_effect_textures()
     test_sleeve_art()
     test_breaker()
+    test_impact_timing()
     test_volley()
     test_bank()

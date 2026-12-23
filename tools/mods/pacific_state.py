@@ -106,16 +106,23 @@ def player(size):
              (76, 4-36*sign, 0, 22*sign), (81, 12-16*sign, 0, 14*sign),
              (84, 15, 0, 4*sign), (HIT, 19, 0, 0), (91, 24, 0, 13*sign), (97, -54, 0, 22*sign))
         pose("leg2"+side, (66, 41, 0, 0), (73, 63+36*sign, 0, 0), (78, 45+19*sign, 0, 0),
-             (83, 22, 0, 0), (HIT, 71, 0, 0), (90, 93, 0, 0), (97, 88, 0, 0))
+             (83, 22, 0, 0), (86, 44, 0, 0), (HIT, 71, 0, 0), (90, 93, 0, 0), (97, 88, 0, 0))
         pose("leg3"+side, (66, 0, 0, 0), (74, 41, 0, 0), (82, 27, 0, 0),
              (HIT, 18, 0, 0), (92, 48, 0, 0), (97, 17, 0, 0))
         thigh = joints["leg1"+side]
-        # Close the heels symmetrically around the ball on all three rigs.
         leg = ["leg3"+side, "leg2"+side, "leg1"+side]
-        reach = thigh["t"][HIT][1]-kit.world_point(joints, leg, HIT, HEEL)[1]
-        squeeze = degrees(asin((sign*1.06-thigh["t"][HIT][0])/reach))
-        for f in range(HIT-4, HIT+5):
-            thigh["r"][f] = author.mul3(thigh["r"][f], author.axis(2, squeeze*pulse(f, HIT, 4, 4)))
+        ankle = joints["leg3"+side]["r"]
+        for f in range(HIT-2, HIT+4):
+            close = pulse(f, HIT, 3, 4)
+            toe = author.mul3(author.axis(1, 11*sign*close), ankle[f])
+            hip = thigh["t"][f]
+            x, y, _ = sub3(kit.world_point(joints, leg, f), hip)
+            offset = sign*1.06-hip[0]-kit.apply3(HEEL, toe)[0]
+            turn = degrees(asin(offset/hypot(x, y))-atan2(x, -y))*close
+            knee = joints["leg2"+side]["r"][f]
+            shin = author.mul3(knee, thigh["r"][f])
+            thigh["r"][f] = author.mul3(thigh["r"][f], author.axis(2, turn))
+            ankle[f] = author.mul3(author.mul3(toe, shin), kit.transpose(author.mul3(knee, thigh["r"][f])))
     weight = keys((0, 1, -2, .5), (9, 1.3, -1.7, 1), (14, -.4, -2.9, .6), (17, -1.2, -2.4, 1.3), (24, -1, -3, .8),
                   (30, -.4, -1.4, 1), (36, .4, -.9, .3), (42, 1.1, -3.5, 1.4), (47, 1, -1.5, 1.1),
                   (55, -.1, -2, 0), (61, 0, -2.5, .1), (65, 0, -4.6, .2),
@@ -191,7 +198,7 @@ def camera(f):
     if f < 98:
         u = ramp(f, 81, HIT)
         follow = pos[2]-CONTACT[2] if f > RELEASE else 0
-        eye = [-49+14*u, 37+7*u, 14+32*u+follow]
+        eye = [-49+18*u, 37+4*u, 14+37*u+follow]
         target = lerp3([0, 39, 21], pos, .32+.68*ramp(f, RELEASE, 92))
         return eye, add3(target, kit.shake(f, HIT, 2.2))
     if f < 123:
@@ -234,14 +241,20 @@ def motion():
     joints = {n["name"]: dict(t=[n["t"]]*FRAMES, r=[n["r"]]*FRAMES) for n in nodes}
     joints["waist"]["s"] = []
     for f in range(FRAMES):
-        squash = pulse(f, HIT, 1, 5)
+        squash = pulse(f, HIT, 0, 2)
         bounce = .13*max(pulse(f, tick, 1, 3) for tick in (17, FLICK, POP, SKIP))
         joints["waist"]["t"][f] = ball(f)
         if f >= TRAP:
             spin = lerp3(SCOOP, JUGGLE, span(f, FLICK, POP)) if FLICK < f < POP else ball(f)
             joints["waist"]["r"][f] = euler([29*spin[2]-24*max(0, min(POP, f)-FLICK), 9*f,
                                              -28*spin[0]+22*max(0, f-POP)])
-        joints["waist"]["s"].append([1+.2*squash+bounce, 1+.2*squash-bounce, 1-.28*squash])
+        if HIT-3 <= f <= RELEASE:
+            contact_spin = -28*CONTACT[0]+22*(HIT-POP)
+            rotation = joints["waist"]["r"][f]
+            joints["waist"]["r"][f] = kit.blend_rotation(rotation, author.axis(2, contact_spin), ramp(f, HIT-4, HIT))
+        depth = 1-.19*squash
+        radius = 1/sqrt(depth)
+        joints["waist"]["s"].append([radius+bounce, radius-bounce, depth])
     rotations = joints["waist"]["r"]
     for f in reversed(range(TRAP)):
         dx, _, dz = sub3(ball(f+1), ball(f))
