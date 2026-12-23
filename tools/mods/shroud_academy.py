@@ -15,6 +15,7 @@ ENGLAND, ENGLAND_AWAY, SHROUD_AWAY = 670, 671, 672
 ENGLAND_WEAR = 573
 ENGLAND_BONUS = 510
 WEMBLEY = 153
+DAYBREAK = 154
 SOUTHAMPTON_KIT, ENGLAND_KIT = 969, 970
 ENGLAND_NAMES = {
     3690: 'マイケル　シャコー', 2776: 'ローズ　スネルグローブ', 3668: 'スティーブ　ネベッツ',
@@ -133,6 +134,7 @@ def route(game, teams):
             struct.pack_into('<H', raw, start+4, WEMBLEY)
             struct.pack_into('<H', raw, start+12, ENGLAND_BONUS)
         if team in (TEAM, SHROUD_AWAY):
+            struct.pack_into('<H', raw, start+4, DAYBREAK)
             struct.pack_into('<H', raw, start+12, REMATCH_BONUS if team == SHROUD_AWAY else BONUS)
             ogre_bgm, = struct.unpack_from('<H', raw, OGRE_MATCH*48+18)
             struct.pack_into('<H', raw, start+18, ogre_bgm)

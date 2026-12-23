@@ -43,9 +43,14 @@ def test_daybreak():
         r, g, b, _ = nsbtx.bgr555(struct.unpack_from('<H', match['palData'], offset+8)[0])
         assert b > max(r, g)
     games = (BUILT / 'logic/games.dat').read_bytes()
-    assert all(field != DAYBREAK.field for field, in struct.iter_unpack('<4xH42x', games))
+    fixtures = list(struct.iter_unpack('<H2xH42x', games))
+    assert [i for i, (_, field) in enumerate(fixtures) if field == DAYBREAK.field] == [702, 705]
+    route = (BUILT / 'logic/PracticeGame10F.dat').read_bytes()
+    for slot, match, team in ((23, 702, 669), (28, 705, 672)):
+        assert struct.unpack_from('<H48xH', route, slot*74+10) == (team, match)
+        assert fixtures[match] == (team, DAYBREAK.field)
 
 
 if __name__ == '__main__':
     test_daybreak()
-    print('Daybreak field, touchlines, geometry, textures and palettes passed')
+    print('Daybreak field, Shroud fixtures, touchlines, geometry, textures and palettes passed')

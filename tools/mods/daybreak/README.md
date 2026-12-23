@@ -1,6 +1,8 @@
 # Daybreak Stadium · 夜明けスタジアム
 
-Hold **L + R** through the transition into a single-player match. Release the buttons when the pitch appears. The shortcut applies to that load only. Scheduled grounds, saves and multiplayer stay unchanged.
+Daybreak is Shroud Academy’s home stadium. Both the level 34 match (702) and the level 99 rematch (705) on the Shroud route use it automatically.
+
+To play another single-player match here, hold **L + R** through the transition and release the buttons when the pitch appears. The shortcut applies to that load only. Scheduled grounds, saves and multiplayer stay unchanged.
 
 To preview a move here, open Hissatsu Debug with **L + R + Select** at the title screen. Step left once from stadium 3 to reach field **154**. The overhead model is `mf99g14` and the 3D model is `mv99g14`.
 
