@@ -66,7 +66,7 @@ def ball(f):
         t = f-FLICK
         u = span(f, FLICK, HIT)
         height = kit.lerp(5.45, CONTACT[1], u) + .021*t*(HIT-f)
-        x = kit.lerp(-2.35, CONTACT[0], u)-7*sin(pi*u)
+        x = kit.lerp(-2.35, CONTACT[0], u)-8*sin(pi*u)
         return [x, height, kit.lerp(5.4, CONTACT[2], u)+5*sin(pi*u)]
     t = min(f, RELEASE)-HIT
     distance = 7.6*t + .4*t*(t-1) + 9.2*max(0, min(f, CHASE)-RELEASE) + 6.5*max(0, f-CHASE)
@@ -170,9 +170,9 @@ def player(size):
         foot = add3(foot, joints[joint]["t"][0])
     dx, dy, _ = sub3(foot, shoulder)
     bank = -180-degrees(asin((CONTACT[1]-reach)/hypot(dx, dy))+atan2(dy, dx))
-    spin = kit.pose_track([(135, [-18, 0, 0]), (BRACE, [-77, 0, 0]), (150, [-111, 35, 0]),
-                           (159, [-103, 152, 0]), (167, [-119, 231, 0]), (175, [-99, 255, 0]),
-                           (180, [-108, 276, 0]), (HIT, [bank, 360, 0]), (192, [-99, 441, 0]),
+    spin = kit.pose_track([(135, [-18, 0, 0]), (BRACE, [-77, 0, 0]), (150, [-111, 47, 0]),
+                           (159, [-103, 130, 0]), (167, [-111, 194, 0]), (175, [-99, 250, 0]),
+                           (180, [-108, 286, 0]), (HIT, [bank, 360, 0]), (192, [-99, 441, 0]),
                            (EXIT, [-77, 479, 0])], FRAMES)
     for f in range(FRAMES):
         swing = sum((1 if x < 0 else -1)*pulse(f,t,7,8) for t,x in ROLLS)
@@ -235,7 +235,7 @@ def camera(f):
         go = span(f, RELEASE, CHASE)
         pan = 9.2*max(0, f-RELEASE) + 10*kit.ease_out(go)
         eye = [-18+42*wind+35*kit.ease_out(go), 21-15*wind+9*go, 68-15*wind+pan-31*go]
-        target = [3-wind-6*go, 15-5*wind+5*go+pulse(f, 173, 12, 12), 3+pan]
+        target = [12-10*kit.ease_out(span(f, TURN, HIT))-6*go, 14-4*wind+5*go+2*pulse(f, 173, 13, 13), 3+pan]
         return add3(eye, kit.shake(f, HIT, 1.25)), target
     if f < 227:
         u = span(f, CHASE, 227)

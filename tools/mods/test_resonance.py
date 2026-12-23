@@ -155,8 +155,11 @@ def test_contact():
             if f >= move.BRACE:
                 assert dist(point(move.LEFT_HAND, f), palm) < .015
                 assert point(move.HEAD, f)[1] > 6
+        hips = [point(("waist", "root"), f) for f in range(move.BRACE, move.HIT+1)]
+        rotation = hips[move.TURN-move.BRACE:]
+        assert all(dist(a, b) > .3 for a, b in zip(rotation, rotation[1:]))
         for axis in (0, 2):
-            sweep = [point(("waist", "root"), f)[axis]-palm[axis] for f in range(move.BRACE, move.HIT+1)]
+            sweep = [hip[axis]-palm[axis] for hip in hips]
             assert min(sweep) < -3 and max(sweep) > 3
         for f, side in zip((*move.TOUCHES, move.PLANT, 74, move.LISTEN), "RLRLRLR", strict=True):
             assert dist(point(boots[side], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
