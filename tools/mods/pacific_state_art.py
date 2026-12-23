@@ -4,7 +4,7 @@ from math import atan2, cos, exp, hypot, pi, sin, tau
 
 import hissatsu_kit as kit
 from abbey_road_art import billboard_quad, ground_quad
-from crown_head_art import save
+from crown_head_art import burst_mesh, save, stock
 from hissatsu_kit import add3, billboard, clamp01, pulse, scale3, smooth, span, sub3
 from kaen_ippitsu import Track
 from nitro import author, effectmodel
@@ -58,17 +58,6 @@ def label(u, v):
     return 0, 31
 
 
-def groove(u, v):
-    x, y = u*2-1, v*2-1
-    d, angle = hypot(x, y), atan2(y, x)
-    ridge = abs(d-.79-.05*cos(8*angle))
-    if ridge < .035 or abs(d-.96) < .018:
-        return 7, 31
-    if .54 < d < .92 and int(angle*24)%3 == 0:
-        return 6, 25
-    return 3, round(24*exp(-ridge*13))
-
-
 def record(u, v):
     x, y = 2*u-1, 2*v-1
     r = hypot(x, y)
@@ -85,7 +74,7 @@ def curl():
         u, v = i/22, j/5
         angle = -.45+u*4.92
         r = 1.14-.39*u+.09*sin(4*angle+v*3)
-        return ((-r*cos(angle), r*sin(angle), v-.045*u+.02*sin(3*angle)), (.99-.83*sin(pi*u), v*3), WHITE)
+        return ((-r*cos(angle), r*sin(angle), v-.045*u+.02*sin(3*angle)), (v*4, .8*sin(pi*u)), WHITE)
 
     for j in range(5):
         for i in range(22):
@@ -100,7 +89,7 @@ def spiral(phase):
         u = i/32
         angle = phase+tau*1.78*u
         radius = 1.7+u*6+edge*(1.1+3.3*u)
-        return ((radius*cos(angle), radius*sin(angle), -u*76), (edge, 2*u), WHITE)
+        return ((radius*cos(angle), radius*sin(angle), -u*76), (2*u, edge), WHITE)
 
     for i in range(32):
         quads.append([vertex(i, 0), vertex(i, 1), vertex(i+1, 1), vertex(i+1, 0)])
@@ -113,12 +102,6 @@ def daylight(u, v):
         return (3 if sun < .13 else 2), 31
     dot = hypot((u*32)%1-.5, (v*32)%1-.5)
     return int(dot < .31*clamp01(3*sun-.45)), 31
-
-
-def glints(u, v):
-    a, b = tau*u, tau*v
-    h = cos(5*b+sin(3*a+b))+.48*sin(9*b-2*a)+.35*cos(3*a+15*b)
-    return (7 if h > 1.68 else round(2.9+1.14*h)), 31
 
 
 def breaker():
@@ -143,7 +126,7 @@ def whitewater():
         x = -cos(a)*r+.28*smooth((u-.64)*3)
         y = 1+sin(a)*r
         for k in range(2):
-            w = .019+.025*sin(i*15+k)**2
+            w = .045+.034*sin(i*15+k)**2
             h = w*(1.6 if k else 1)
             cx, cy = x+.08*cos(i*17+k*3), y+.09*sin(i*12+k*4)
             quads.append([((cx+dx*w, cy+dy*h, -.35), ((dx+1)/2, (dy+1)/2), WHITE)
@@ -154,7 +137,7 @@ def whitewater():
 def stage(move):
     sky = paint("yellow", 128, 128, [LEMON, (255, 194, 32), (255, 247, 159), (255, 238, 115)], daylight)
     water = paint("breaker", 128, 128, INK, surf)
-    sea = paint("tide", 64, 64, INK, glints)
+    sea = stock(10403001, "eff104030_01")
     stamp = paint("stamp", 64, 64, INK, label)
     parts = []
 
@@ -168,7 +151,7 @@ def stage(move):
     mark = part("mark", stamp)
     sheet = part("sea", sea, ground_quad(-5, 5, -5, 5, u1=11, v1=9))
     lip = part("lip", water, breaker())
-    foam = paint("froth", 16, 16, INK, lambda u,v: (7, round(31*clamp01(4-8*hypot(u-.5, v-.5)))))
+    foam = stock(10045002, "nami_awa")
     spray = part("froth", foam, whitewater())
     for f in range(32, move.FRAMES):
         eye, target = move.camera(f)
@@ -204,9 +187,8 @@ def stage(move):
 
 
 def vinyl(move):
-    disc = paint("groove", 64, 64, INK, groove)
-    gold = paint("gold", 64, 64, [INK[0], INK[1], INK[2], (253, 158, 12),
-                                (255, 185, 23), LEMON, LEMON, INK[-1]], groove)
+    disc = stock(10418001, "pala_impact_05")
+    gold = stock(10222001, "ryusei_circle")
     parts = []
     wax = paint("wax", 64, 64, INK, record)
     deck = Track("deck", move.FRAMES)
@@ -218,7 +200,7 @@ def vinyl(move):
                   14*(1-move.ramp(f, 69, 77)))
     for i in range(3):
         ring = Track(f"press{i}", move.FRAMES, 30)
-        parts.append((ring, disc if i != 1 else gold, billboard_quad(2, 2)))
+        parts.append((ring, disc if i != 1 else gold, burst_mesh()))
         for f in range(move.FRAMES):
             pos = move.ball(f)
             eye, _ = move.camera(f)
@@ -245,14 +227,14 @@ def vinyl(move):
                 ring.show(f, [origin[0], .4+i*.15, origin[2]], author.euler([90, f*5, 0]),
                           1+34*u, 30*sin(pi*u))
     halo = Track("label", move.FRAMES, 30)
-    parts.append((halo, gold, billboard_quad(2, 2)))
+    parts.append((halo, gold, burst_mesh()))
     for f in range(move.FLICK, move.FRAMES):
         pos = move.ball(f)
         eye, _ = move.camera(f)
         halo.show(f, pos, billboard(pos, eye, -9*f), 3+.5*move.beat(f)+pulse(f, move.HIT, 4, 7)*4)
     for i in range(2):
         wake = Track(f"echo{i}", move.FRAMES, 24)
-        parts.append((wake, disc, billboard_quad(2, 2)))
+        parts.append((wake, disc, burst_mesh()))
         for f in range(move.FLICK+3, 78):
             pos = move.ball(max(move.FLICK, f-2-3*i))
             eye = move.camera(f)[0]
@@ -260,19 +242,11 @@ def vinyl(move):
     save(move, 2, "vinyl", [disc, gold, wax], parts)
 
 
-def flash(u, v):
-    x, y = 2*u-1, 2*v-1
-    a = atan2(y, x)
-    length = .31+.65*abs(cos(6*a))**16+.14*sin(3*a)
-    glow = 1-hypot(x, y)/length
-    return int(glow > .22), round(31*smooth(5*glow))
-
-
 def jet():
     def vertex(i, j):
         u, a = j/6, i*tau/10
         r = (1.85+3.2*sin(u*pi))*(1-.8*u**2)
-        return ((r*cos(a), r*sin(a), -48*u), (1-u, i/5), WHITE)
+        return ((r*cos(a), r*sin(a), -48*u), (i/5, .99*(1-u)), WHITE)
     return [[vertex(i, j), vertex(i+1, j), vertex(i+1, j+1), vertex(i, j+1)]
             for j in range(6) for i in range(10)]
 
@@ -282,53 +256,58 @@ def fan(side):
         u, v = i/15, j/4
         spray = .14*sin(27*u)*v**4
         rise = (v+spray)*sin(pi*u)**.7
-        return ((side*(1+12*u+5*rise), 10*rise, -25*u-3*v), (.07+.91*v, 2*u), WHITE)
+        return ((side*(1+12*u+5*rise), 10*rise, -25*u-3*v), (2*u, .99-.86*v), WHITE)
     return [[vertex(i, j), vertex(i+1, j), vertex(i+1, j+1), vertex(i, j+1)]
             for j in range(4) for i in range(15)]
 
 
 def barrel(move):
-    water = paint("surf", 64, 64, INK, surf)
-    crest = Track("crest", move.FRAMES)
+    water = stock(10403001, "eff104030_03")
+    veil = stock(10146001, "w_veil_02")
+    ribbon = stock(10248001, "eff102480_02")
+    splash = stock(10319001, "tsunami_w_05")
+    crest = Track("crest", move.FRAMES, scroll_u=.055)
     parts = [(crest, water, curl())]
-    scroll = {"crest": (False, .055)}
+    scroll = {"crest": (True, [0]*move.FRAMES)}
     for f in range(123, move.FRAMES):
         pos = move.ball(f)
         height = 13+9*move.ramp(f, 122, 137)+2*move.beat(f)
         crest.show(f, add3(pos, [0, 0, -100]), author.euler([0, 0, 180+(f-122)*4]), [height, height, 98])
     for i in range(2):
         trail = Track(f"wake{i}", move.FRAMES)
-        parts.append((trail, water, spiral(pi*i)))
-        scroll[trail.name] = (False, .0625)
+        parts.append((trail, ribbon, spiral(pi*i)))
+        trail.scroll_u = .0625
+        scroll[trail.name] = (True, [0]*move.FRAMES)
         for f in range(move.RELEASE+1, move.FRAMES):
             pos = move.ball(f)
             direction = sub3(pos, move.ball(max(move.RELEASE, f-6)))
             axis = author.mul3(author.axis(2, f*15), kit.aim(direction))
             trail.show(f, pos, axis, [1, 1, min(1, (f-move.RELEASE)/10)])
-    plume = Track("plume", move.FRAMES, 29)
-    parts.append((plume, water, jet()))
-    scroll[plume.name] = (False, .09)
+    plume = Track("plume", move.FRAMES, 29, scroll_u=.09)
+    parts.append((plume, veil, jet()))
+    scroll[plume.name] = (True, [0]*move.FRAMES)
     for f in range(move.RELEASE+1, move.FRAMES):
         pos = move.ball(f)
         tail = move.ball(max(move.RELEASE, f-6))
         plume.show(f, pos, kit.aim(sub3(pos, tail)), [1, 1, min(1, (f-move.RELEASE)/6)])
     for side, name in ((-1, "left"), (1, "right")):
         wing = Track(name, move.FRAMES, 30)
-        parts.append((wing, water, fan(side)))
-        scroll[name] = (False, -.11)
+        parts.append((wing, splash, fan(side)))
+        wing.scroll_u = -.11
+        scroll[name] = (True, [0]*move.FRAMES)
         for f in range(move.SKIP-2, move.SKIP+14):
             height = pulse(f, move.SKIP+3, 5, 11)
             x, _, z = move.ball(f)
             wing.show(f, [x, 0, z+4], sc=[1, height, 1], alpha=30*height**.4)
     shock = Track("shock", move.FRAMES, 30)
-    star = paint("flash", 64, 64, [LEMON, INK[7]], flash)
-    parts.append((shock, star, billboard_quad(2, 2)))
+    star = stock(10080001, "megane_impact")
+    parts.append((shock, star, burst_mesh()))
     for f in range(move.HIT-2, move.HIT+9):
         power = pulse(f, move.HIT, 3, 9)
         pos = add3(move.CONTACT, [0, 0, -2])
         eye = move.camera(f)[0]
         shock.show(f, pos, billboard(pos, eye, 70), [power*9, power*14, 1], 27*power)
-    spray = paint("foam", 16, 16, INK, lambda u,v: (7, round(31*clamp01(5-10*hypot(u-.5, v-.5)))))
+    spray = stock(10319001, "tsunami_w_06")
     for i in range(8):
         drop = Track(f"drop{i}", move.FRAMES, 30)
         parts.append((drop, spray, billboard_quad(2, 2)))
@@ -349,7 +328,7 @@ def barrel(move):
             pos = add3(move.ball(f), [r*cos(a), r*sin(a), -u*12])
             eye = move.camera(f)[0]
             drop.show(f, pos, billboard(pos, eye, a*180/pi), [1.8+u, .45, 1], 30*(1-u*u))
-    save(move, 3, "tube", [water, spray, star], parts, scroll)
+    save(move, 3, "tube", [water, veil, ribbon, splash, spray, star], parts, scroll)
 
 
 def build(move):

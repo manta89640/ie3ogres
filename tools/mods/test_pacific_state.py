@@ -7,6 +7,7 @@ from math import dist
 import pacific_state as move
 from hissatsu_kit import PLATE_INK, api, billboard, dot, node_list, read_png, sub3, world_point
 from kaen_ippitsu_art import _extract_raw_wave
+from miniature_heaven_art import stock_texture
 from nitro.author import ctb
 
 
@@ -54,6 +55,19 @@ def test_nameplates():
     assert long_shot(plate) == long_shot(patriot) != set()
 
 
+def test_effect_textures():
+    sources = {
+        1: [(10403001, "eff104030_01"), (10045002, "nami_awa")],
+        2: [(10418001, "pala_impact_05"), (10222001, "ryusei_circle")],
+        3: [(10403001, "eff104030_03"), (10146001, "w_veil_02"), (10248001, "eff102480_02"),
+            (10319001, "tsunami_w_05"), (10319001, "tsunami_w_06"), (10080001, "megane_impact")],
+    }
+    for slot, textures in sources.items():
+        path = f"effect3d/eff/eff{move.ACT}0{slot}.pac/01.nsbmd"
+        for code, name in textures:
+            assert stock_texture(name, path, name, name) == move.art.stock(code, name)
+
+
 def test_volley():
     def joints(model, path):
         tracks = api.motion_json(path)["anims"][0]["joints"]
@@ -78,6 +92,13 @@ def test_volley():
             authored = move.player(size)
         assert move.author.build_nsbca("pcm", move.FRAMES, list(authored.values())) == api.read(
             f"model/char/pcm/pcm{move.ACT}0{size}.pac/02.nsbca")
+        for f in range(move.FLICK+1):
+            stance = left if f <= 14 else move.BOOT
+            plant = world_point(player, stance, f, [0, -1.55, 1])
+            assert abs(plant[1]) < .02
+            if f:
+                previous = world_point(player, stance, f-1, [0, -1.55, 1])
+                assert dist(plant, previous) < .02
         for f in (move.FLICK, move.POP):
             foot = world_point(player, left if f == move.FLICK else move.BOOT, f, move.INSTEP)
             assert 1.96 < dist(foot, ball[f]) < 2.18
@@ -131,5 +152,6 @@ def test_bank():
 if __name__ == "__main__":
     test_install()
     test_nameplates()
+    test_effect_textures()
     test_volley()
     test_bank()
