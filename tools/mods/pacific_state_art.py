@@ -1,6 +1,6 @@
 """The Pacific sleeve breaks into a rolling surf barrel and spinning vinyl grooves."""
 
-from math import cos, pi, sin, tau
+from math import atan2, cos, degrees, hypot, pi, sin, tau
 from pathlib import Path
 
 from PIL import Image
@@ -158,43 +158,70 @@ def whitewater():
 
 
 def wave_profile(move, f, u):
-    swell = move.ramp(f, 48, 68)
-    pitch = move.ramp(f, 60, 81)
-    spill = move.ramp(f, 77, move.RELEASE)
-    crash = move.ramp(f, move.HIT+7*(1-u), move.CUTS[3][2]+5*(1-u))
-    surge = pulse(f, 69+17*u, 9, 9)
-    angle = -pi/2+(1.54+1.18*swell+2.14*pitch+.64*spill)*u
-    radius = 1.08-(.49*pitch+.14*spill)*u**3+.1*surge+.04*sin(15*u-.58*f)
-    x = -cos(angle)*radius+(.35*pitch-.28*spill)*u**3
-    x += crash*(.85*u-.39*u**3)
-    y = 1.04+sin(angle)*radius
-    height = (5+22*swell+5*pitch+4*surge)*(1-.69*crash)*(1-.84*move.ramp(f, 100, 111))
-    width = 1-(.36+.25*pitch)*u**5
-    lip = move.ramp(u, .58, 1)
-    curl = 8*lip*sin(.32*f-6*u)+13*spill*lip
-    fold = move.ramp(f, 85, 98)
-    x = x*(1-.38*fold)+.57*fold*u**4
-    plunge = lip*move.ramp(f, 81, 94)
-    return [x*(26+15*swell), height*y-13*plunge, curl], 180-angle*180/pi-34*crash, [height*width, height, 33]
+    swell = move.ramp(f, 49, 69)
+    steep = move.ramp(f, 55, 73)
+    pitch = move.ramp(f, 61, 81)
+    close = move.ramp(f, 84, 103)
+    wash = move.ramp(f, 97, 113)
+    height = (3+53*swell+6*pulse(f, 77, 9, 12))*(1-.76*close)*(1-.75*wash)
+    peak = -43+37*pitch+26*close
+    foot = 9-13*steep+17*wash
+    crown = .84-.28*pitch-.12*close
+    run = span(f, 67, 84)
+    fall = 65*run**2
+    lip = peak+10+10*steep+17*run-16*close
+    if u < crown:
+        t = u/crown
+        trough = -21-21*steep+32*close
+        points = [(foot, -5), (trough, 0), (peak-13-30*steep+17*close, height), (peak, height)]
+    else:
+        t = (u-crown)/(1-crown)
+        plunge = max(-9, height-fall)
+        points = [(peak, height), (peak+(lip-peak)*.52, height),
+                  (lip-4+7*run, height*.8+plunge*.2), (lip, plunge)]
+    v = 1-t
+    weights = [v**3, 3*v*v*t, 3*v*t*t, t**3]
+    tangent = [-v*v, v*v-2*t*v, 2*t*v-t*t, t*t]
+    x, y = [sum(w*d for w, d in zip(weights, axis)) for axis in zip(*points)]
+    dx, dy = [sum(w*d for w, d in zip(tangent, axis)) for axis in zip(*points)]
+    heading = 90+degrees(atan2(dy, dx))
+    edge = move.ramp(u, crown-.16, 1)
+    surge = pulse(f, 65+17*u, 6, 8)
+    thickness = (6+24*swell+3*surge)*(1-.7*edge)*(1-.55*close)
+    thickness *= 1-.46*move.ramp(u, .89, 1)*(1-move.ramp(f, 77, 84))
+    depth = 10*edge*run+3*sin(11*u-.45*f)*steep
+    return [x, y, depth], heading, thickness
 
 
 def roll_wave(move, f, base, tilt, ribs, spray):
     for i, rib in enumerate(ribs):
-        point, heading, scale = wave_profile(move, f, i/SECTIONS)
+        u = i/SECTIONS
+        point, heading, width = wave_profile(move, f, u)
         position = add3(base, kit.apply3(point, tilt))
-        rotation = author.mul3(author.axis(2, heading), tilt)
-        rib.show(f, position, rotation, scale)
+        peel = 19*move.ramp(u, .47, 1)*pulse(f, 80, 14, 11)
+        lean = author.axis(0, degrees(atan2(peel, 33)))
+        rotation = author.mul3(lean, author.mul3(author.axis(2, heading), tilt))
+        rib.show(f, position, rotation, [width, width, hypot(33, peel)])
     for i, plume in enumerate(spray):
-        age = ((f-50-4*i)%12)/12
-        if f > 50+4*i and age > 0:
-            crest = ribs[-1-round((2+i)*move.ramp(f, 85, 99))]
-            side = .5+.64*sin(2*i+f*.32)
-            offset = [side*crest.s[f][0], -13*age, 10+5*i]
-            position = add3(crest.t[f], kit.apply3(offset, crest.r[f]))
-            position[1] += 15*age*(1-age)-6*age**2+18*pulse(f, 95+i*2, 5, 8)
-            foam = 1+move.ramp(f, move.HIT, move.RELEASE+5)
-            plume.show(f, position, billboard(position, move.camera(f)[0], 46*i-80*age),
-                       [6+9*age*foam, 5+11*age*foam, 4], 29*sin(pi*age))
+        birth = f-(f-54-4*i)%12
+        if birth < 54+4*i or f == birth:
+            continue
+        age = (f-birth)/12
+        breaking = birth >= 82
+        point, _, _ = wave_profile(move, birth, 1)
+        if breaking:
+            point[0] += (4-12*i)*age
+            point[1] = 3+(54+13*i)*age*(1-age)
+            point[2] += 16*age
+        else:
+            point[0] += (16+4*i)*age
+            point[1] += 48*age*(1-age)-12*age*age
+            point[2] += 5+5*i+13*age
+        position = add3(base, kit.apply3(point, tilt))
+        size = (9+16*age)*(1.7 if breaking else .9)
+        opacity = 29*sin(pi*age)*(1-move.ramp(f, 102, 113))
+        plume.show(f, position, billboard(position, move.camera(f)[0], 46*i-80*age),
+                   [size, size*(1.2-.6*age), 4], opacity)
 
 
 def takeoff_spray():
@@ -250,7 +277,7 @@ def breaker_frame(move, f):
     base = add3(target, scale3(axes[6:], -depth))
     base[1] = -4+4*move.ramp(f, 68, 80)
     base = add3(base, scale3(axes[:3], travel))
-    return base, billboard(base, eye, -14*move.ramp(f, 70, 81)+14*move.ramp(f, 85, 98))
+    return base, billboard(base, eye, -6*pulse(f, 79, 10, 16))
 
 
 def stage(move):

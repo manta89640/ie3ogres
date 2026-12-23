@@ -122,7 +122,19 @@ def test_breaker():
     assert max(heights(52)) < 8
     assert heights(65)[-1] > 45
     assert heights(78)[-1] < heights(78)[move.art.SECTIONS//2]-25
-    assert heights(move.RELEASE)[-1] < 12
+    descent = [heights(f)[-1]-heights(f+1)[-1] for f in range(73, 83)]
+    assert all(b > a > 0 for a, b in zip(descent, descent[1:]))
+    assert max(heights(84)) > 50
+    assert all(heights(f)[-1] < 0 for f in range(84, move.CUTS[4][1]))
+    tip = bones[sections[-1]]
+    leading = 78-move.CUTS[1][1]
+    vertices = [v[0] for quad in move.art.breaker() for v in quad if v[-1] == sections[-1]]
+    across = sub3(max(vertices, key=lambda v: v[2]), min(vertices, key=lambda v: v[2]))
+    width = [x*s for x, s in zip(across, tip["s"][leading])]
+    assert move.kit.apply3(width, tip["r"][leading])[1] < -6
+    for i in range(3):
+        spray = bones[f"spray{i}"]["t"]
+        assert max(p[1] for p in spray[84-move.CUTS[1][1]:move.CUTS[4][1]-move.CUTS[1][1]]) > 14
     assert max(heights(move.CUTS[3][2])) < max(heights(move.HIT))*.6
 
     materials = nsbma.decode(api.read(folder+"/04.nsbma"))["anims"][0]
