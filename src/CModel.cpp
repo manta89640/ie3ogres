@@ -1,5 +1,6 @@
 // clang-format off
 #include "CModel.hpp"
+#include "Daybreak.hpp"
 
 #include <string.h>
 
@@ -51,6 +52,7 @@ bool CModel::drawMap(int slot, fx32 mapScale, bool hasLocalMatrix)
         visible = testVisibility() != 0;
     }
     if (!visible) return false;
+    Daybreak::animate(renderObj->resMdl, gRenderStats.frames);
     drawGeometry();
     drawShadow();
     return true;

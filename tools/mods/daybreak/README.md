@@ -6,7 +6,9 @@ To preview a move here, open Hissatsu Debug with **L + R + Select** at the title
 
 ## Art and model
 
-The reference is the [cover of 2814’s Birth of a New Day](https://en.wikipedia.org/wiki/Birth_of_a_New_Day). The goal view frames a street between the projecting title boards, with a six-light beacon on the stepped tower. The cables, roof parapet, buildings and sign boxes have separate depths. The far city is an original generated panorama indexed to 16 colours. The rain flecks are a static cutout layer. The title panels use A3I5 texels for translucent scanlines and offset cyan and magenta lettering. A5I3 gradients soften the light around the signs and place broken reflections across the pitch. The reflections are fixed to the ground. The engine can hide the skyline and goals independently during special moves.
+The reference is the [cover of 2814’s Birth of a New Day](https://en.wikipedia.org/wiki/Birth_of_a_New_Day). The goal view frames a street between the projecting title boards, with a six-light beacon on the stepped tower. The cables, roof parapet, buildings and sign boxes have separate depths. The far city is an original generated panorama indexed to 16 colours. The title panels use A3I5 texels for translucent scanlines and offset cyan and magenta lettering. A5I3 gradients soften the light around the signs and place broken reflections across the pitch. The engine can hide the skyline and goals independently during special moves.
+
+During 3D scenes, `src/Daybreak.cpp` scrolls the rain diagonally and ripples the reflections with separate wave phases for each patch. The vertical and horizontal signs dip briefly on different cycles. The animation uses the render frame counter and only runs on the `mv99g14` model. The overhead view keeps its static night palette.
 
 The pitch markings, posts, nets and floodlights come from the game. The front row and overhead benches use the Wembley pixel layouts with night palettes. Both the turf palette and the vertex lighting change for the overhead camera.
 
@@ -17,3 +19,5 @@ Edit the indexed PNGs here and the mesh in `tools/mods/daybreak.py`. Keep index 
 make
 .venv/bin/python tools/mods/test_daybreak.py
 ```
+
+To check the animated layers in headless melonDS, run `.venv/bin/python tools/mods/test_daybreak_motion.py` with the same ndscore setup as Hissatsu Debug. The replay checks the display lists during Grand Fire.

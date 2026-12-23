@@ -42,6 +42,7 @@ ie3ogre_cpp += files(
     'CBgAnimeManager.cpp',
     'CBgMenuRadioButton.cpp',
     'CModel.cpp',
+    'Daybreak.cpp',
     'CMotion.cpp',
     'CNsbResourceMan.cpp',
     'ZealBeyond.cpp',

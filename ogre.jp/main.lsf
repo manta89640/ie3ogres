@@ -363,6 +363,7 @@ Overlay overlay16
 	Object main.nef.p/asm_overlay16_CDungeonManager.s.o
 	Object main.nef.p/asm_overlay16_CModel.s.o
 	Object main.nef.p/src_CModel.cpp.o
+	Object main.nef.p/src_Daybreak.cpp.o
 	Object main.nef.p/asm_overlay16_CModelCfg.s.o
 	Object main.nef.p/asm_overlay16_CompositeModel.s.o
 	Object main.nef.p/src_CMotion.cpp.o
