@@ -113,24 +113,25 @@ def squad():
 
 BLOOM, WALL, TWIN, INFERNO = 905401, 905402, 905403, 905404
 SLIDE, BLOOM_KEEPER, BLOOM_NET = 905405, 905406, 905407
+INFERNO_KEEPER, INFERNO_NET = 905408, 905409
 TACKLE_DELAY = 19
 SALEM = 32768 + CAPTAIN
 
 
-def bloom_finish(source, keeper):
-    def bloom_case(nodes, depth):
-        start = nodes.index(call(0x600D, depth, 475)) + 1
+def scripted_finish(source, command, keeper_side=None):
+    def shot_case(nodes, depth):
+        start = nodes.index(call(0x600D, depth, command)) + 1
         return nodes[start:nodes.index(call(0x600E, depth), start)]
 
     tree = text.parse_text(source)
     body = tree[1]['block']
-    setup = bloom_case(body[2]['block'], 2)
+    setup = shot_case(body[2]['block'], 2)
     impact = body[4]['block']
-    if keeper:
-        impact[:impact.index(call(0x3047))] = [call(0x7001, {'ptr':'L1'}, expr(0x401B, 1))]
+    if keeper_side is not None:
+        impact[:impact.index(call(0x3047))] = [call(0x7001, {'ptr':'L1'}, expr(0x401B, keeper_side))]
     switch = impact.index(call(0x600B, {'var':'L4'}))
-    timeline = bloom_case(impact[switch+1]['block'], 3)
-    if not keeper:
+    timeline = shot_case(impact[switch+1]['block'], 3)
+    if keeper_side is None:
         # The scripted goal goes straight to dialogue without the normal BGM restart.
         frames = timeline[1]['block']
         for i in range(len(frames)-2, -1, -2):
@@ -139,7 +140,7 @@ def bloom_finish(source, keeper):
             if not cues:
                 del frames[i:i+2]
     impact[switch:switch+2] = timeline
-    assert setup[-1] == call(0x7001, {'ptr':'L4'}, 475)
+    assert setup[-1] == call(0x7001, {'ptr':'L4'}, command)
     assert impact[-1] == call(0x6010, 0)
     tree[1]['block'] = setup[:-1] + impact[:-1]
     return text.format_tree(tree)
@@ -169,8 +170,11 @@ def actions():
             script = script[:script.index('    if eq(op_4013()')] + f'    play_se 0, {sound} &\n' + script[script.index('    free_player L1'):]
             script = script[:script.index('    switch op_401a()')] + '    op_304c\n}\n'
         scripts[event] = script
-    for event, source in ((BLOOM_KEEPER, 100001), (BLOOM_NET, 120000)):
-        scripts[event] = bloom_finish((folder/f'act{source:08}.act').read_text(), event == BLOOM_KEEPER)
+    keeper = (folder/'act00100001.act').read_text()
+    net = (folder/'act00120000.act').read_text()
+    for command, side, struggle, goal in ((475, 1, BLOOM_KEEPER, BLOOM_NET), (487, 2, INFERNO_KEEPER, INFERNO_NET)):
+        scripts[struggle] = scripted_finish(keeper, command, side)
+        scripts[goal] = scripted_finish(net, command)
     for event, script in scripts.items():
         name = f'act{event:08}.act'
         (folder/name).write_text(script)
@@ -402,9 +406,8 @@ fade_out 1
 op_40e7 0
 op_3006 1
 call_external 3, {INFERNO}, 4097
-set &G22, op_401b(2)
-call_external 3, 905103, 4097
-call_external 3, 905101, 4097
+call_external 3, {INFERNO_KEEPER}, 4097
+call_external 3, {INFERNO_NET}, 4097
 op_40e4 1
 op_404e 1, add(op_4006(1), 1)
 op_40c8 {TRICK}

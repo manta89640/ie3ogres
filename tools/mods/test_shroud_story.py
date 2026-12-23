@@ -117,13 +117,13 @@ def test_match():
     assert call(0x40C8, arc.SALEM, 1, 5) in bodies[45]
     assert call(0x40C8, arc.TRICK) in bodies[47]
     for index, side, moves in [(45, 2, [arc.BLOOM, arc.BLOOM_KEEPER, arc.BLOOM_NET]),
-                               (47, 1, [arc.BLOOM, arc.WALL, arc.TWIN, arc.INFERNO, 905103, 905101])]:
+                               (47, 1, [arc.BLOOM, arc.WALL, arc.TWIN, arc.INFERNO, arc.INFERNO_KEEPER, arc.INFERNO_NET])]:
         nodes = bodies[index]
         assert [n['args'][1]['int'] for n in nodes if n.get('op') == 0x3003] == moves
         assert [n['args'][0]['int'] for n in nodes if n.get('op') == 0x404E] == [side]
     packed = ROOT/'build/files/data_iz/script'
     acts = dict(story.read_archive(*(packed / ('act.'+ext) for ext in ('pkb','pkh'))))
-    for event in (arc.BLOOM, arc.BLOOM_KEEPER, arc.BLOOM_NET, arc.INFERNO, 905103, 905101):
+    for event in (arc.BLOOM, arc.BLOOM_KEEPER, arc.BLOOM_NET, arc.INFERNO, arc.INFERNO_KEEPER, arc.INFERNO_NET):
         assert not any(i.op == 0x3013 for i in ssd.parse(acts[event], False)), (event, 'unexpected BGM stop')
     for event, locals_ in [(arc.BLOOM, {1:arc.SALEM,4:475}), (arc.WALL,{1:YOROI,5:473}),
                            (arc.SLIDE,{1:arc.BIANCA,2:32768+arc.SANADA,4:122}),
@@ -132,15 +132,17 @@ def test_match():
         body = arc.script_tree(acts[event])[1]['block']
         for slot, value in locals_.items():
             assert call(0x7001, {'ptr':f'L{slot}'}, value) in body
-    for event, code, bank in [(arc.BLOOM_KEEPER, 120023, '3D_9910'), (arc.BLOOM_NET, 120013, '3D_9911')]:
+    for event, code, bank, side, net_clip in [
+            (arc.BLOOM_KEEPER, 120023, '3D_9910', 1, None), (arc.BLOOM_NET, 120013, '3D_9911', None, 'pressure'),
+            (arc.INFERNO_KEEPER, 120022, '3D_9780', 2, None), (arc.INFERNO_NET, 120012, '3D_9780', None, 'goal00')]:
         body = arc.script_tree(acts[event])[1]['block']
         assert call(0x304A, code) in body
         cut = arc.text.format_tree(body)
         assert bank in cut and 'op_400b()' not in cut and 'play_effect_clip 1, "00_ef"' in cut
-        if event == arc.BLOOM_KEEPER:
-            assert 'op_401b(1)' in cut and 'play_player_clip L1, 0, "00_df_s0"' in cut
+        if side is not None:
+            assert f'op_401b({side})' in cut and 'play_player_clip L1, 0, "00_df_s0"' in cut
         else:
-            assert 'op_3043 16, "pressure"' in cut
+            assert f'op_3043 16, "{net_clip}"' in cut
     players = {p['unitNo']:p for p in arc.GameData().load_players()}
     assert players[arc.LEO]['faceNo'] != players[arc.MIRROR]['faceNo'] == arc.MIRROR
     assert MANUALS[857] == 473 and all(players[YOROI][f'learn{i}Command'] != 473 for i in range(4))
