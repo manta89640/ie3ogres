@@ -161,9 +161,9 @@ def test_contact():
         for axis in (0, 2):
             sweep = [hip[axis]-palm[axis] for hip in hips]
             assert min(sweep) < -3 and max(sweep) > 3
-        for f, side in zip((*move.TOUCHES, move.PLANT, 74, move.LISTEN), "RLRLRLR", strict=True):
+        for f, side in zip((*move.TOUCHES, move.PLANT, 74, move.WINDUP), "RLRLRLR", strict=True):
             assert dist(point(boots[side], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
-        for f in range(move.LISTEN, 119):
+        for f in range(move.WINDUP, 119):
             assert dist(point(boots["R"], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
         for f in range(move.SCOOP, move.FLICK+1):
             assert abs(dist(point(boots["R"], f, move.INSTEP), ball[f])-2) < .015
@@ -171,7 +171,14 @@ def test_contact():
         assert all(a < b for a, b in zip(follow, follow[1:]))
         flick = point(boots["R"], move.FLICK, move.INSTEP)
         assert dist(flick, move.sub3(ball[move.FLICK], [0, 2, 0])) < .015
-        assert 2.5 < dist(point(hand, 103), point(move.HEAD, 103)) < 7
+        for f in range(move.WINDUP, move.DRAW):
+            head = point(move.HEAD, f)
+            for arm in (hand, move.LEFT_HAND):
+                wrist = point(arm, f)
+                assert wrist[1] < head[1] and dist(wrist, head) > 4
+        reach = point(hand, 107)
+        assert reach[2] > point(move.HEAD, 107)[2]+3
+        assert reach[0] > max(point(hand, 96)[0], point(hand, 119)[0])+4
         for f in range(move.HIT-1, move.RELEASE+1):
             strike = point(boots["R"], f, move.INSTEP)
             radius = 2*motion["add"]["s"][f][2]
@@ -185,6 +192,9 @@ def test_contact():
     launch = [ball[f+1][2]-ball[f][2] for f in range(move.HIT, move.RELEASE+1)]
     assert launch[0] > 4 and all(a < b for a, b in zip(launch, launch[1:]))
     assert all(b[2] > a[2] for a,b in zip(ball[move.RELEASE:], ball[move.RELEASE+1:]))
+    speed = [ball[f][2]-ball[f-1][2] for f in range(move.CHASE, move.END+1)]
+    assert all(b > a for a, b in zip(speed, speed[1:]))
+    assert speed[-1] > 1.8*speed[0]
 
 
 def test_phrases():

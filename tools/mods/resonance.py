@@ -17,11 +17,11 @@ from kaen_ippitsu_art import _extract_raw_wave
 from nitro import author
 
 SLOT, ACT, BANK = 500, 109670, "3D_9670"
-PLANT, LISTEN, DRAW, SCOOP, FLICK, PUSH_OFF, TURN = 58, 90, 122, 126, 133, 138, 159
+PLANT, WINDUP, DRAW, SCOOP, FLICK, PUSH_OFF, TURN = 58, 90, 122, 126, 133, 138, 159
 BRACE = 143
 HIT, RELEASE, EXIT, CHASE, END = 186, 188, 198, 208, 250
-CUTS = [("00", 0, 33), ("01", 34, PLANT-1), ("02", PLANT, LISTEN-1),
-        ("03", LISTEN, DRAW-1), ("04", DRAW, TURN-1), ("05", TURN, CHASE-1),
+CUTS = [("00", 0, 33), ("01", 34, PLANT-1), ("02", PLANT, WINDUP-1),
+        ("03", WINDUP, DRAW-1), ("04", DRAW, TURN-1), ("05", TURN, CHASE-1),
         ("06", CHASE, 226), ("07", 227, END)]
 FRAMES = END+1
 EFFECTS = {1: range(2, 8), 2: range(6), 3: range(5, 8)}
@@ -45,7 +45,7 @@ LEFT_HAND = ("arm3L", "arm2L", "arm1L", "chest", "waist", "root")
 WRIST_HEIGHT = 1.05
 CONTACT = [-4.6, 12, 5.5]
 DRIVE = [0, .046, 1]
-ROLLS = [(t, 2.35 if i%2 else -2.35) for i, t in enumerate((*TOUCHES, PLANT, 74, LISTEN))]
+ROLLS = [(t, 2.35 if i%2 else -2.35) for i, t in enumerate((*TOUCHES, PLANT, 74, WINDUP))]
 
 
 def scoop_contact(f):
@@ -69,7 +69,8 @@ def ball(f):
         x = kit.lerp(-2.35, CONTACT[0], u)-8*sin(pi*u)
         return [x, height, kit.lerp(5.4, CONTACT[2], u)+5*sin(pi*u)]
     t = min(f, RELEASE)-HIT
-    distance = 7.6*t + .4*t*(t-1) + 9.2*max(0, min(f, CHASE)-RELEASE) + 6.5*max(0, f-CHASE)
+    flight = max(0, f-CHASE)
+    distance = 7.6*t + .4*t*(t-1) + 9.2*max(0, f-RELEASE) + .103*flight**2
     return add3(CONTACT, scale3(DRIVE, distance))
 
 
@@ -89,7 +90,7 @@ def footwork(joints, f, side):
             continue
         start = max(t-6, (ROLLS[index-1][0]+t)//2) if index else t-6
         on = ramp(f, start, t)
-        if t < LISTEN:
+        if t < WINDUP:
             finish = min(t+9, (t+ROLLS[index+1][0])//2)
             off = ramp(f, min(t+3, finish-4), finish)
         else:
@@ -97,11 +98,11 @@ def footwork(joints, f, side):
         weight = on*(1-off)
         if not weight:
             continue
-        top = ball(min(t+3, max(t, f))) if t < LISTEN else ball(min(118, max(t, f)))
+        top = ball(min(t+3, max(t, f))) if t < WINDUP else ball(min(118, max(t, f)))
         target = sub3(add3(top, [0, 2, 0]), SOLE)
         ankle = lerp3(anchor, target, weight)
         ankle[1] += 2.6*sin(pi*weight)
-        ankle[0] += sign*(3.6 if t == LISTEN else 1.4)*sin(pi*weight)
+        ankle[0] += sign*(3.6 if t == WINDUP else 1.4)*sin(pi*weight)
     if side == "R" and f >= 123:
         contact = min(f, FLICK)
         toe = sub3(ball(contact), scoop_contact(contact))
@@ -122,28 +123,29 @@ def player(size):
     def pose(name, *keys):
         joints[name]["r"] = [author.euler(v) for v in kit.pose_track(keys, FRAMES)]
 
-    pose("waist", (0, [5, 0, 0]), (86, [4, 0, 0]), (100, [-4, -10, -6]),
-         (111, [3, -16, -3]), (122, [6, 14, -4]), (130, [20, 8, -9]), (136, [0, 0, -24]))
+    pose("waist", (0, [5, 0, 0]), (86, [4, 0, 0]), (99, [8, -14, -4]),
+         (108, [10, 12, 4]), (122, [6, 14, -4]), (130, [20, 8, -9]), (136, [0, 0, -24]))
     pose("chest", (0, [10, 0, 0]), (56, [6, 0, 0]), (70, [-7, 18, -7]), (84, [11, -18, 5]),
-         (97, [1, 4, 1]), (109, [5, 18, 7]), (119, [-8, 16, -3]),
+         (96, [4, -12, -4]), (106, [7, 22, 3]), (118, [-6, -8, -7]),
          (130, [21, -28, 4]), (137, [8, -5, -12]), (BRACE, [0, 0, 0]))
     pose("head", (0, [18, 6, 0]), (56, [15, 0, 0]), (70, [14, -20, 5]), (86, [18, 11, -5]),
-         (98, [3, -4, 8]), (107, [5, 3, 14]), (115, [-14, 16, -2]), (129, [15, 4, -5]),
+         (97, [8, 19, 3]), (106, [3, -24, -4]), (117, [14, -9, 6]), (129, [15, 4, -5]),
          (BRACE, [25, 9, 24]), (155, [24, -14, 12]), (170, [15, 35, 24]),
          (180, [20, 11, 28]), (HIT, [27, 0, 19]), (197, [31, -16, 12]))
     pose("arm1R", (0, [4, 14, 54]), (59, [8, 36, 48]), (74, [0, 61, 26]),
-         (90, [6, 35, 38]), (99, [0, 17, -8]), (108, [0, 14, -9]), (120, [0, -43, -47]),
+         (90, [6, 35, 38]), (96, [0, 6, 59]), (105, [0, 66, 31]), (110, [0, 58, 32]),
+         (119, [0, -13, 14]),
          (131, [-5, -55, 32]), (143, [0, 11, 4]), (154, [0, 62, -32]), (168, [0, 72, 23]),
          (178, [0, -18, -32]), (HIT, [0, -42, -13]), (198, [0, 60, 38]))
     pose("arm2R", (0, [0, 45, -8]), (61, [0, 63, -14]), (76, [0, 76, -18]),
-         (88, [0, 79, -23]), (99, [0, -12, -121]), (108, [0, -14, -119]),
-         (120, [0, 17, -26]), (131, [0, 14, 0]), (146, [0, 18, -5]), (163, [0, 94, -17]),
+         (88, [0, 79, -23]), (96, [0, 60, -7]), (105, [0, 71, -19]),
+         (110, [0, 64, -11]), (119, [0, 26, -6]), (131, [0, 14, 0]), (146, [0, 18, -5]), (163, [0, 94, -17]),
          (176, [0, 27, -8]), (HIT, [0, 12, 0]), (198, [0, 47, -6]))
     pose("arm1L", (0, [0, -15, -57]), (57, [4, 33, -46]), (69, [0, 52, -12]),
-         (83, [0, -48, -23]), (93, [0, -39, 7]), (106, [6, 14, -39]),
-         (117, [0, -47, -17]), (130, [0, -26, -19]), (137, [0, 5, -32]), (BRACE, [0, 0, -13]))
+         (83, [0, -48, -23]), (95, [0, -54, -28]), (106, [6, 25, -35]),
+         (119, [0, -48, -30]), (130, [0, -26, -19]), (137, [0, 5, -32]), (BRACE, [0, 0, -13]))
     pose("arm2L", (0, [0, -47, 8]), (68, [0, -18, 5]), (82, [0, -83, 26]),
-         (98, [0, -12, 8]), (111, [0, -59, 12]), (124, [0, -19, 6]),
+         (96, [0, -36, 9]), (106, [0, -19, 8]), (119, [0, -51, 14]),
          (133, [0, -46, 4]), (BRACE, [0, 0, 0]))
     pose("leg1R", (FLICK, [-84, 8, -4]), (142, [-105, 3, -18]), (149, [-32, -5, -46]),
          (157, [14, 0, -19]), (167, [-82, 4, -15]), (175, [-62, 11, -48]),
@@ -176,7 +178,7 @@ def player(size):
                            (EXIT, [-77, 479, 0])], FRAMES)
     for f in range(FRAMES):
         swing = sum((1 if x < 0 else -1)*pulse(f,t,7,8) for t,x in ROLLS)
-        sway = swing*(1-ramp(f, 81, LISTEN))
+        sway = swing*(1-ramp(f, 81, WINDUP))
         shift = .82*sway + 1.05*pulse(f, 123, 34, 16)
         drop = .92 + .58*(1-abs(swing)) + 1.85*pulse(f, 130, 9, 8)
         pivot = [shift, height-drop, .7]
@@ -220,12 +222,12 @@ def camera(f):
     if f < PLANT:
         u = span(f, 34, PLANT)
         return [22-8*u, 6+6*u, 43+3*u], [0, 10.7+1.2*u, 2]
-    if f < LISTEN:
-        u = ramp(f, PLANT, LISTEN)
+    if f < WINDUP:
+        u = ramp(f, PLANT, WINDUP)
         return [-24+37*u, 30+10*u, 48-17*u], [0, 12, 2]
     if f < DRAW:
-        u = ramp(f, LISTEN, DRAW)
-        return [23-35*u, 18-3*u, 29-2*u], [0, 16.5, 1]
+        u = ramp(f, WINDUP, DRAW)
+        return [23-35*u, 20-3*u, 36-2*u], [0, 14.2, 1]
     if f < TURN:
         u = span(f, DRAW, TURN)
         turn = ramp(f, FLICK, TURN)
@@ -239,10 +241,10 @@ def camera(f):
         return add3(eye, kit.shake(f, HIT, 1.25)), target
     if f < 227:
         u = span(f, CHASE, 227)
-        return add3(b, [64-21*u, -9+14*u, 19-28*u]), add3(b, [0, 0, -4-3*u])
+        return add3(b, [64-21*u, -9+14*u, 19-28*u]), add3(b, [0, 0, 13-24*u])
     u = span(f, 227, END)
-    pass_by = span(f, 238, END)
-    return add3(b, [48-23*u, 8-9*u, 42-39*u]), add3(b, [0, 0, 7-11*u-20*pass_by**2])
+    pass_by = span(f, 235, END)
+    return add3(b, [48-23*u, 8-9*u, 42-39*u]), add3(b, [0, 0, 19-24*u-24*pass_by**3])
 
 
 def pack(folder, prefix, slot, files):
@@ -291,7 +293,7 @@ def motion():
     for f in range(FRAMES):
         joints["waist"]["t"][f] = ball(f)
         dx, _, dz = sub3(ball(f), ball(max(0, f-1)))
-        turn = [dz*90/pi, 0, -dx*90/pi] if f < FLICK else [-18 if f < RELEASE else 53, 6, 0]
+        turn = [dz*90/pi, 0, -dx*90/pi] if f < FLICK else [-18 if f < RELEASE else 53+27*span(f, CHASE, END), 6, 0]
         spin = author.mul3(spin, author.euler(turn))
         joints["waist"]["r"][f] = spin
         squash.append(ball_scale(f))
@@ -396,7 +398,7 @@ def script():
     add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 360, 162", "show_sprite 0, 1",
         "op_3087 0, 50, 0", "op_3078 L1", "op_3079", "nameplate_create 0, L1, L4", "nameplate_show 1",
         "setup_end &", 'set &L3, sub(op_4005("07_cm"), 8)', "fade_in 1 &")
-    events = {LISTEN: ["move_sprite 0, 128, 162, 20 &"], HIT: ["op_3077 3 &"],
+    events = {WINDUP: ["move_sprite 0, 128, 162, 20 &"], HIT: ["op_3077 3 &"],
               EXIT: ["set_player_pos L1, 0, 0.0, -400.0, 0.0 &"], CHASE: ["move_sprite 0, -104, 162, 16 &"]}
     cues = [(f, name) for f, name, _ in PHRASES]
     names = [name for _, name in cues] + [s[0] for s in IMPACTS]
