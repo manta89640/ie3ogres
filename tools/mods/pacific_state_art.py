@@ -319,6 +319,13 @@ def breaker_frame(move, f):
     return base, billboard(base, eye, -6*pulse(f, 79, 10, 16))
 
 
+def save_effect(move, slot, name, textures, parts, scroll=None, *, bones=()):
+    # Keep depth writes on solid meshes but avoid DS edge marking at the viewport boundary.
+    for track, _, _ in parts:
+        track.a = [min(alpha, 30) for alpha in track.a]
+    save(move, slot, name, textures, parts, scroll, bones=bones)
+
+
 def stage(move):
     sky = painted_texture("yellow")
     water = painted_texture("breaker")
@@ -389,10 +396,11 @@ def stage(move):
                 opacity = 15+5*sin(.7*f) if surface is outer else 31
                 surface.show(f, base, tilt, alpha=opacity*strength)
     roll = [.37*move.ramp(f, 48, 100)-.185 for f in range(move.FRAMES)]
-    save(move, 1, "sleeve", [sky, water, cover, sea, foam, froth, churn, spindrift, tide, flecks], parts,
-         {"sea": (True, -.025), "lip": (False, roll), "edge": (True, [0]*move.FRAMES),
-          "slope": (True, -.071), "current": (True, .102), "streaks": (True, [0]*move.FRAMES),
-          "churn": (True, [0]*move.FRAMES)}, bones=ribs+swells)
+    scroll = {"sea": (True, -.025), "lip": (False, roll), "edge": (True, [0]*move.FRAMES),
+              "slope": (True, -.071), "current": (True, .102), "streaks": (True, [0]*move.FRAMES),
+              "churn": (True, [0]*move.FRAMES)}
+    save_effect(move, 1, "sleeve", [sky, water, cover, sea, foam, froth, churn, spindrift, tide, flecks],
+                parts, scroll, bones=ribs+swells)
 
 
 def impact_rays(count, inner, spread):
@@ -473,7 +481,7 @@ def vinyl(move):
         age = span(f, move.HIT+2, move.RELEASE+5)
         burst.show(f, pos, billboard(pos, move.camera(f)[0], 24+age*12), 4+22*age,
                    31*pulse(f, move.RELEASE, 3, 5))
-    save(move, 2, "vinyl", [disc, gold, wax, charge, flash], parts)
+    save_effect(move, 2, "vinyl", [disc, gold, wax, charge, flash], parts)
 
 
 def jet():
@@ -574,8 +582,8 @@ def barrel(move):
         for polygon in polygons:
             polygon[:] = [(scale3(pos, 1/16), uv, rgb) for pos, uv, rgb in polygon]
         track.s = [scale3(scale, 16) for scale in track.s]
-    save(move, 3, "tube", [water, veil, ribbon, splash, spray, star, sea, froth], parts, scroll,
-         bones=sections+ridges)
+    save_effect(move, 3, "tube", [water, veil, ribbon, splash, spray, star, sea, froth], parts, scroll,
+                bones=sections+ridges)
 
 
 def build(move):

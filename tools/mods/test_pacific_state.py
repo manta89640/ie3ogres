@@ -34,7 +34,11 @@ def test_install():
     for size in range(3):
         check(f"model/char/pcm/pcm{move.ACT}0{size}.pac/01.ctb", "_at_s0")
     for slot, active in move.EFFECTS.items():
-        check(f"effect3d/eff/eff{move.ACT}0{slot}.pac/02.ctb", "_ef", active)
+        folder = f"effect3d/eff/eff{move.ACT}0{slot}.pac"
+        check(folder+"/02.ctb", "_ef", active)
+        materials = nsbma.decode(api.read(folder+"/04.nsbma"))["anims"][0]["materials"]
+        for material in materials:
+            assert max(material["alpha"]["data"]) <= 30, (slot, material["name"])
 
 
 def test_nameplates():
@@ -155,10 +159,10 @@ def test_breaker():
         assert slope[i+1] < slope[i]
     sea = next(t for t in materials["materials"] if t["name"] == "sea")
     frames = move.FRAMES-move.CUTS[1][1]
-    assert sea["alpha"]["data"] == [31]*frames
+    assert sea["alpha"]["data"] == [30]*frames
     for name in ("edge", "lip"):
         alpha = next(t for t in materials["materials"] if t["name"] == name)["alpha"]["data"]
-        assert all(alpha[f-move.CUTS[1][1]] == 31 for f in range(move.LIFT, move.CUTS[4][1]+6))
+        assert all(alpha[f-move.CUTS[1][1]] == 30 for f in range(move.LIFT, move.CUTS[4][1]+6))
         assert not any(alpha[move.SKIP-move.CUTS[1][1]:])
     chase = move.CUTS[4][1]-move.CUTS[1][1]
     assert all(dist(bones[name]["t"][chase-1], bones[name]["t"][chase]) < 6 for name in sections)
@@ -190,7 +194,7 @@ def test_whirl():
     cut = move.CUTS[-1][1]-start
     assert not any(alpha[:move.SKIP-start+1])
     assert 0 < alpha[cut-1] < alpha[cut] < alpha[cut+1] < 31
-    assert alpha[-1] == 31 and all(0 <= b-a <= 5 for a, b in zip(alpha, alpha[1:]))
+    assert alpha[-1] == 30 and all(0 <= b-a <= 5 for a, b in zip(alpha, alpha[1:]))
 
     bones, joints_for = water_rig(folder)
     sections = [f"curl{i}" for i in range(move.art.WAKE_LENGTH+1)]
