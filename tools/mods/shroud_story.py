@@ -129,7 +129,16 @@ def bloom_finish(source, keeper):
     if keeper:
         impact[:impact.index(call(0x3047))] = [call(0x7001, {'ptr':'L1'}, expr(0x401B, 1))]
     switch = impact.index(call(0x600B, {'var':'L4'}))
-    impact[switch:switch+2] = bloom_case(impact[switch+1]['block'], 3)
+    timeline = bloom_case(impact[switch+1]['block'], 3)
+    if not keeper:
+        # The scripted goal goes straight to dialogue without the normal BGM restart.
+        frames = timeline[1]['block']
+        for i in range(len(frames)-2, -1, -2):
+            cues = frames[i+1]['block']
+            cues[:] = [cue for cue in cues if cue.get('op') != 0x3013]
+            if not cues:
+                del frames[i:i+2]
+    impact[switch:switch+2] = timeline
     assert setup[-1] == call(0x7001, {'ptr':'L4'}, 475)
     assert impact[-1] == call(0x6010, 0)
     tree[1]['block'] = setup[:-1] + impact[:-1]

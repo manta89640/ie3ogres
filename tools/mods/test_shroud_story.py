@@ -123,6 +123,8 @@ def test_match():
         assert [n['args'][0]['int'] for n in nodes if n.get('op') == 0x404E] == [side]
     packed = ROOT/'build/files/data_iz/script'
     acts = dict(story.read_archive(*(packed / ('act.'+ext) for ext in ('pkb','pkh'))))
+    for event in (arc.BLOOM, arc.BLOOM_KEEPER, arc.BLOOM_NET, arc.INFERNO, 905103, 905101):
+        assert not any(i.op == 0x3013 for i in ssd.parse(acts[event], False)), (event, 'unexpected BGM stop')
     for event, locals_ in [(arc.BLOOM, {1:arc.SALEM,4:475}), (arc.WALL,{1:YOROI,5:473}),
                            (arc.SLIDE,{1:arc.BIANCA,2:32768+arc.SANADA,4:122}),
                            (arc.TWIN,{1:arc.LEO,2:arc.MIRROR,3:arc.SALEM,4:486}),
