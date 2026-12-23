@@ -81,6 +81,10 @@ report stays honest.
   matching tree.
 
 ## Editable assets
+All new visual assets must match IE3's painterly look. Reuse original IE3 assets where possible.
+Compare new artwork with a similar in-game asset at native DS resolution, checking brushwork,
+shading, palette and edge detail.
+
 Binary assets in `files/` are committed uncompressed and unpacked, and meson rebuilds the original
 bytes (details and how to add an asset: `docs/fork/assets.md`).
 - 2D graphics: PNGs built by `tools/ie3tools/image` (+ `compression`, `archive.py`); tables: JSON.
