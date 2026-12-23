@@ -18,15 +18,16 @@ from nitro import author
 
 SLOT, ACT, BANK = 500, 109670, "3D_9670"
 PLANT, WINDUP, DRAW, SCOOP, FLICK, PUSH_OFF, TURN = 58, 90, 122, 126, 133, 138, 159
-BRACE = 143
+CROSS, PULLBACK, BRACE = 106, 118, 143
 HIT, RELEASE, EXIT, CHASE, END = 186, 188, 198, 208, 250
 CUTS = [("00", 0, 33), ("01", 34, PLANT-1), ("02", PLANT, WINDUP-1),
         ("03", WINDUP, DRAW-1), ("04", DRAW, TURN-1), ("05", TURN, CHASE-1),
         ("06", CHASE, 226), ("07", 227, END)]
 FRAMES = END+1
 EFFECTS = {1: range(2, 8), 2: range(6), 3: range(5, 8)}
-TOUCHES = (2, 18, 34, 45)
-BEATS = TOUCHES + tuple(range(PLANT, END, 16))
+ROLLS = [(2, -2.6, 4.1), (18, 1.8, 5.2), (34, -3, 4.45), (45, 2.1, 5.7),
+         (PLANT, -3.4, 4.35), (74, 3.55, 5.1), (WINDUP, -3.25, 5.85)]
+BEATS = tuple(t for t, _, _ in ROLLS) + tuple(range(CROSS, END, 16))
 
 
 def ramp(f, a, b):
@@ -45,7 +46,6 @@ LEFT_HAND = ("arm3L", "arm2L", "arm1L", "chest", "waist", "root")
 WRIST_HEIGHT = 1.05
 CONTACT = [-4.6, 12, 5.5]
 DRIVE = [0, .046, 1]
-ROLLS = [(t, 2.35 if i%2 else -2.35) for i, t in enumerate((*TOUCHES, PLANT, 74, WINDUP))]
 
 
 def scoop_contact(f):
@@ -54,14 +54,20 @@ def scoop_contact(f):
 
 
 def ball(f):
-    for (a, x), (b, end) in zip(ROLLS, ROLLS[1:]):
+    for (a, x, z), (b, end_x, end_z) in zip(ROLLS, ROLLS[1:]):
         if f < b:
-            return [kit.lerp(x, end, ramp(f, a+1, b-1)), 2, 4.8]
+            u = span(f, a, b)
+            roll = .5*(u+smooth(u))
+            return [kit.lerp(x, end_x, roll), 2, kit.lerp(z, end_z, roll)]
+    if f < PULLBACK:
+        _, x, z = ROLLS[-1]
+        across = ramp(f, WINDUP, CROSS)
+        back = ramp(f, CROSS, PULLBACK)
+        return [kit.lerp(x, .45, across)-2.8*back, 2, z-.9*across-.9*kit.ease_out(back, 2)]
     if f < FLICK:
-        draw = ramp(f, 107, 118)
         scoop = span(f, SCOOP, FLICK)
         height = INSTEP[1]-SOLE[1]+scoop_contact(f)[1]+1.17*scoop**6
-        return [-2.35, height, 4.8-.75*draw+1.35*scoop**2]
+        return [-2.35, height, 4.05+1.35*scoop**2]
     if f < HIT:
         t = f-FLICK
         u = span(f, FLICK, HIT)
@@ -80,36 +86,55 @@ def ball_scale(f):
     return [1+.32*crush, 1+.32*crush, 1-.49*crush+1.7*stretch]
 
 
+def trap_ankle(f):
+    return sub3(add3(ball(f), [0, 2, 0]), SOLE)
+
+
 def footwork(joints, f, side):
     sign = 1 if side == "L" else -1
     hip = abs(joints["leg1"+side]["t"][f][0])
     anchor = [sign*(hip+.68), 1.78, -.45]
     ankle = anchor
-    for index, (t, x) in enumerate(ROLLS):
+    for index, (t, x, z) in enumerate(ROLLS):
         if sign*x < 0:
             continue
-        start = max(t-6, (ROLLS[index-1][0]+t)//2) if index else t-6
-        on = ramp(f, start, t)
+        start = max(t-7, (ROLLS[index-1][0]+t)//2) if index else t-6
+        if f <= start:
+            break
+        if t == WINDUP and f >= PULLBACK:
+            break
         if t < WINDUP:
-            finish = min(t+9, (t+ROLLS[index+1][0])//2)
-            off = ramp(f, min(t+3, finish-4), finish)
+            finish = (t+ROLLS[index+1][0])//2
+            landing = [sign*(hip+.6+.18*(index%3)), 1.78, .45*(z-4.8)-.45]
+            if f >= finish:
+                anchor = ankle = landing
+                continue
+            release = min(t+4, finish-3)
         else:
-            off = ramp(f, 118, 123)
-        weight = on*(1-off)
-        if not weight:
-            continue
-        top = ball(min(t+3, max(t, f))) if t < WINDUP else ball(min(118, max(t, f)))
-        target = sub3(add3(top, [0, 2, 0]), SOLE)
-        ankle = lerp3(anchor, target, weight)
-        ankle[1] += 2.6*sin(pi*weight)
-        ankle[0] += sign*(3.6 if t == WINDUP else 1.4)*sin(pi*weight)
-    if side == "R" and f >= 123:
+            release = PULLBACK
+        if f < t:
+            weight = ramp(f, start, t)
+            ankle = lerp3(anchor, trap_ankle(t), weight)
+            ankle[0] += sign*(1.1+.27*index)*sin(pi*weight)
+            ankle[1] += 2.4*sin(pi*weight)
+        elif f <= release:
+            ankle = trap_ankle(f)
+        else:
+            weight = ramp(f, release, finish)
+            ankle = lerp3(trap_ankle(release), landing, weight)
+            ankle[1] += 1.55*sin(pi*weight)
+        break
+    if side == "R" and f >= PULLBACK:
         contact = min(f, FLICK)
         toe = sub3(ball(contact), scoop_contact(contact))
         follow = max(0, f-FLICK)
         toe[1] += .82*min(2, follow)
         toe[2] += .65*follow
-        ankle = lerp3(anchor, sub3(toe, INSTEP), ramp(f, 123, SCOOP))
+        u = ramp(f, PULLBACK, SCOOP)
+        ankle = lerp3(trap_ankle(PULLBACK), sub3(toe, INSTEP), u)
+        ankle[0] -= 3.25*sin(pi*u)
+        ankle[1] += 1.02*sin(pi*u)
+        ankle[2] -= .3*sin(pi*u)
     fade = FLICK if side == "R" else PUSH_OFF
     kit.place_foot(joints, side, f, ankle, 1-ramp(f, fade, fade+6))
 
@@ -176,12 +201,15 @@ def player(size):
                            (159, [-103, 130, 0]), (167, [-111, 194, 0]), (175, [-99, 250, 0]),
                            (180, [-108, 286, 0]), (HIT, [bank, 360, 0]), (192, [-99, 441, 0]),
                            (EXIT, [-77, 479, 0])], FRAMES)
+    transfers = [(t+1, [1 if x < 0 else -1, 0, 0]) for t, x, _ in ROLLS]
+    balance = kit.pose_track(transfers, FRAMES)
     for f in range(FRAMES):
-        swing = sum((1 if x < 0 else -1)*pulse(f,t,7,8) for t,x in ROLLS)
+        swing = balance[f][0]*(1-ramp(f, WINDUP+1, WINDUP+10))
         sway = swing*(1-ramp(f, 81, WINDUP))
-        shift = .82*sway + 1.05*pulse(f, 123, 34, 16)
-        drop = .92 + .58*(1-abs(swing)) + 1.85*pulse(f, 130, 9, 8)
-        pivot = [shift, height-drop, .7]
+        load = ramp(f, 82, WINDUP)*(1-ramp(f, 123, PUSH_OFF))
+        shift = 1.15*sway + load*(1.22-.76*pulse(f, CROSS, 12, 12))
+        drop = 1.03+.55*(1-abs(swing))+.82*pulse(f, CROSS, 9, 10)+1.77*pulse(f, 130, 9, 8)
+        pivot = [shift, height-drop, .7+.54*load+.26*abs(sway)]
         waist["t"][f] = pivot
         for name, angles in (("waist", [0, -12*sway, -5*sway]), ("chest", [0, 26*sway, 8*sway]),
                              ("arm1R", [0, -34*sway, 13*sway]), ("arm1L", [0, -34*sway, 13*sway]),
@@ -224,10 +252,13 @@ def camera(f):
         return [22-8*u, 6+6*u, 43+3*u], [0, 10.7+1.2*u, 2]
     if f < WINDUP:
         u = ramp(f, PLANT, WINDUP)
-        return [-24+37*u, 30+10*u, 48-17*u], [0, 12, 2]
+        return [-24+37*u, 30+10*u, 48-13*u], [0, 12, 2]
     if f < DRAW:
         u = ramp(f, WINDUP, DRAW)
-        return [23-35*u, 20-3*u, 36-2*u], [0, 14.2, 1]
+        arc = sin(pi*span(f, WINDUP, DRAW))
+        eye = [13+6*u+10*arc, 40-33*u, 35+16*u+4*arc]
+        target = [3*ramp(f, CROSS, DRAW), 12-2.5*u-.9*arc, 2-u]
+        return eye, target
     if f < TURN:
         u = span(f, DRAW, TURN)
         turn = ramp(f, FLICK, TURN)
@@ -402,7 +433,7 @@ def script():
               EXIT: ["set_player_pos L1, 0, 0.0, -400.0, 0.0 &"], CHASE: ["move_sprite 0, -104, 162, 16 &"]}
     cues = [(f, name) for f, name, _ in PHRASES]
     names = [name for _, name in cues] + [s[0] for s in IMPACTS]
-    for f, name in cues + [(t, "tap") for t, _ in ROLLS] + [
+    for f, name in cues + [(t, "tap") for t, _, _ in ROLLS] + [
             (FLICK, "tap"), (PUSH_OFF, "rise"), (HIT, "kick"), (RELEASE, "wind"), (219, "wind"), (235, "pass")]:
         events.setdefault(f, []).append(f"play_se 2, {names.index(name)+1} &")
     for n, first, last in CUTS:

@@ -133,8 +133,8 @@ def charge(move):
         eye, _ = move.camera(f)
         b = move.ball(f)
         beat = move.beat(f)
-        if move.TOUCHES[0] <= f < move.PLANT:
-            previous = [t for t in move.BEATS if t <= f]
+        if move.BEATS[0] <= f < move.BRACE:
+            previous = [t for t in move.BEATS if t <= min(f, move.DRAW)]
             for i, t in enumerate(reversed(previous[-2:])):
                 u = span(f, t, t+18)
                 x, _, z = move.ball(t)

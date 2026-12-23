@@ -137,6 +137,9 @@ def test_contact():
     ball = motion["waist"]["t"]
     assert all(abs(ball[f][1]-2) < .001 for f in range(move.SCOOP+1))
     assert all(ball[f][1] < ball[f+1][1] for f in range(move.SCOOP, move.PUSH_OFF))
+    assert ball[move.WINDUP][0] < 0 < ball[move.CROSS][0]
+    assert ball[move.CROSS][0] > ball[move.PULLBACK][0]+2
+    assert ball[move.WINDUP][2] > ball[move.PULLBACK][2]+1
     boots = {s: [f"leg{i}{s}" for i in (3, 2, 1)] + ["waist", "root"] for s in "RL"}
     hand = ["arm3R", "arm2R", "arm1R", "chest", "waist", "root"]
     for size in range(3):
@@ -161,9 +164,16 @@ def test_contact():
         for axis in (0, 2):
             sweep = [hip[axis]-palm[axis] for hip in hips]
             assert min(sweep) < -3 and max(sweep) > 3
-        for f, side in zip((*move.TOUCHES, move.PLANT, 74, move.WINDUP), "RLRLRLR", strict=True):
-            assert dist(point(boots[side], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
-        for f in range(move.WINDUP, 119):
+        for (t, _, _), side in zip(move.ROLLS, "RLRLRLR", strict=True):
+            for f in range(t, t+3):
+                assert dist(point(boots[side], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
+        support = point(boots["L"], move.WINDUP, move.SOLE)
+        for f in range(move.WINDUP, move.PUSH_OFF+1):
+            assert dist(point(boots["L"], f, move.SOLE), support) < .015
+        for f in range(move.PULLBACK, move.SCOOP+1):
+            for contact in (move.SOLE, move.INSTEP):
+                assert dist(point(boots["R"], f, contact), ball[f]) >= 1.985
+        for f in range(move.WINDUP, move.PULLBACK+1):
             assert dist(point(boots["R"], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
         for f in range(move.SCOOP, move.FLICK+1):
             assert abs(dist(point(boots["R"], f, move.INSTEP), ball[f])-2) < .015
@@ -194,6 +204,10 @@ def test_contact():
     assert all(b[2] > a[2] for a,b in zip(ball[move.RELEASE:], ball[move.RELEASE+1:]))
     camera = tracks("model/pac/cmr/cmr10002000.pac/00.nsbmd", f"model/pac/cmr/cmr{move.ACT}00.pac/01.nsbca")
     eye = camera["eye"]
+    for f in (move.WINDUP, move.DRAW):
+        for node in ("eye", "lookat"):
+            positions = camera[node]["t"]
+            assert dist(positions[f-1], positions[f]) < 2
     screen_x = []
     for f in range(move.HIT, move.CHASE):
         offset = move.sub3(ball[f], eye["t"][f])
