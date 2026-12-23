@@ -115,16 +115,17 @@ class Effect:
         self.start = self.cuts[0][1]
         self.keys = range(self.start*samples, self.cuts[-1][2]*samples+1)
 
-    def part(self, name, tex, mesh=None, scroll=0):
+    def part(self, name, tex, mesh=None, scroll=0, *, opaque=False):
         index = len(self.parts)
+        alpha = 31 if opaque else 30
         self.parts.append(dict(name=name, texture=tex, polygons=mesh or billboard_quad(1, 1),
-                               quadStrips=True, polyId=(12, 24, 38, 51)[self.slot-1]+index, alpha=30,
+                               quadStrips=True, polyId=(12, 24, 38, 51)[self.slot-1]+index, alpha=alpha,
                                repeat=(False, bool(scroll))))
-        track = Track(name, self.move.FRAMES*self.samples, max_alpha=30, scroll_v=scroll)
+        track = Track(name, self.move.FRAMES*self.samples, max_alpha=alpha, scroll_v=scroll)
         self.tracks.append(track)
         return track
 
-    def save(self):
+    def save(self, make_texture=texture, clip_table=kit.clip_table):
         frames = len(self.keys)
         joints = [dict(t=None, r=None, s=[[32]*3]*frames)]
         colors, scrolling = [], []
@@ -144,7 +145,7 @@ class Effect:
                                       transS=dict(last=frames, flags=48, const=0),
                                       transT=dict(last=frames, flags=0, data=[
                                           round(tr.scroll_v*f*4096/self.samples) for f in self.keys])))
-        textures = [texture(t) for t in sorted({p["texture"] for p in self.parts})]
+        textures = [make_texture(t) for t in sorted({p["texture"] for p in self.parts})]
         mesh = effectmodel.build(self.name, self.parts, textures)
         anim = nsbca.parse(author.build_nsbca(self.name, frames, joints))
         for node in anim["anims"][0]["nodes"]:
@@ -163,7 +164,7 @@ class Effect:
             uv = ("05.nsbta", nsbta.encode(dict(format="nsbta", version=1, anims=[motion])))
         clips = [(n, (a-self.start)*self.samples, (b-self.start)*self.samples) for n,a,b in self.cuts]
         self.move.pack("effect3d/eff", "eff", self.slot, [
-            ("00.efct", EFCT_HEADER), ("01.nsbmd", mesh), ("02.ctb", kit.clip_table(clips,.5*self.samples)),
+            ("00.efct", EFCT_HEADER), ("01.nsbmd", mesh), ("02.ctb", clip_table(clips, .5*self.samples)),
             ("03.nsbca", nsbca.build(anim)), ("04.nsbma", mat), uv, ("06.bin", b"")])
 
 

@@ -15591,16 +15591,16 @@
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 56,
+      "power": 98,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 1,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15610,7 +15610,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 101,
       "reserved15": [
         0,
         0,
@@ -15618,7 +15618,7 @@
       ],
       "nameStrIdx": 1506,
       "descStrIdx": 1507,
-      "actCode": 0,
+      "actCode": 109670,
       "actCodeAlt": 0
     },
     {
@@ -15647,8 +15647,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1508,
-      "descStrIdx": 1509,
+      "nameStrIdx": 1509,
+      "descStrIdx": 1510,
       "actCode": 20000,
       "actCodeAlt": 0
     },
@@ -15678,8 +15678,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1510,
-      "descStrIdx": 1511,
+      "nameStrIdx": 1511,
+      "descStrIdx": 1512,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15709,8 +15709,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1512,
-      "descStrIdx": 1513,
+      "nameStrIdx": 1513,
+      "descStrIdx": 1514,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15740,8 +15740,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1514,
-      "descStrIdx": 1515,
+      "nameStrIdx": 1515,
+      "descStrIdx": 1516,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15771,8 +15771,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1516,
-      "descStrIdx": 1517,
+      "nameStrIdx": 1517,
+      "descStrIdx": 1518,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15802,8 +15802,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1518,
-      "descStrIdx": 1519,
+      "nameStrIdx": 1519,
+      "descStrIdx": 1520,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15833,8 +15833,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1520,
-      "descStrIdx": 1521,
+      "nameStrIdx": 1521,
+      "descStrIdx": 1522,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15864,8 +15864,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1522,
-      "descStrIdx": 1523,
+      "nameStrIdx": 1523,
+      "descStrIdx": 1524,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15895,8 +15895,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1524,
-      "descStrIdx": 1525,
+      "nameStrIdx": 1525,
+      "descStrIdx": 1526,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15926,8 +15926,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1526,
-      "descStrIdx": 1527,
+      "nameStrIdx": 1527,
+      "descStrIdx": 1528,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15957,8 +15957,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1528,
-      "descStrIdx": 1529,
+      "nameStrIdx": 1529,
+      "descStrIdx": 1530,
       "actCode": 0,
       "actCodeAlt": 0
     }
