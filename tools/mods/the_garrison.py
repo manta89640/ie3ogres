@@ -86,6 +86,7 @@ BLOCK_CUTS = [
 BLOCK_FRAMES = BLOCK_CUTS[-1][2] + 1
 
 SB_BASE = BLOCK_FRAMES + (BLOCK_FRAMES % 2)  # even-aligned for step=2 VFX with zero frame rounding lag!
+SB_HIT_FRAME = SB_BASE + k(T_SB_HIT)
 SB_CUTS = [
     ("05_1", SB_BASE, SB_BASE + k(T_SB_CUT6) - 1),
     ("06_1", SB_BASE + k(T_SB_CUT6), SB_BASE + k(T_SB_END)),
@@ -871,6 +872,16 @@ def write_effect_pac(slot_num, model_name, parts, tex_names, step=1):
     return {"code": ACT * 100 + slot_num, "file": fname}
 
 
+def launch_chips(parts, velocities):
+    origin = shot_contact(SB_HIT_FRAME)
+    for chip, (vx, vy, vz, size) in zip(parts, velocities, strict=True):
+        for f in range(SB_HIT_FRAME, SB_CUTS[0][2] + 1):
+            t = (f - SB_HIT_FRAME + 1) / KF
+            position = add3(origin, [vx * t, vy * t - 95 * t * t, 2 + vz * t])
+            rotation = author.euler([vy * 6 * t, vx * 5 * t, vz * 9 * t])
+            chip.show(f, position, rotation, [size, size * 0.65, size * 0.82], 31)
+
+
 def build_effect_pacs():
     eyes = [camera_at(f)[0] for f in range(TOTAL_FRAMES)]
     entries = []
@@ -1003,46 +1014,32 @@ def build_effect_pacs():
                 bx0, bz0, vx, vy, vz, bsc, _, wsp = boulder_specs[idx]
                 pos_r, rot_r = boulder_state(9.0, bx0, bz0, vx, vy, vz, bsc, wsp)
                 boulders[idx].show(f, pos_r, rot_r, bsc, 31)
-            # 4 high-speed stone chips blasting off the ball contact point all the way OFF-SCREEN before recycling inside the swirl core!
-            t_sb = (f - SB_BASE) / KF
-            if t_sb >= T_SB_HIT:
-                hit_x, hit_y, hit_z = shot_contact(f)
-                chip_dirs = [(-175.0, 62.0), (175.0, 58.0), (-155.0, 95.0), (160.0, 92.0)]
-                for ci, idx in enumerate((1, 2, 3, 5)):
-                    rock = boulders[idx]
-                    cycle = 1.08 + 0.08 * (ci % 2)
-                    phase = ((t_sb - T_SB_HIT) + ci * 0.27) % cycle
-                    cvx, cvy = chip_dirs[ci]
-                    px = hit_x + cvx * phase
-                    py = hit_y + cvy * phase - 42.0 * phase * phase
-                    pz = hit_z + 18.0 * phase
-                    # Smooth emerge from 0 inside bright central swirl, stay full size until completely offscreen (|x| > 165)!
-                    emerge = smooth(span(phase, 0.0, 0.07))
-                    sc = 0.36 * emerge
-                    rot = author.euler([(phase * 520.0 + ci * 70) % 360.0, (phase * 340.0) % 360.0, 0.0])
-                    if sc > 0.02:
-                        rock.show(f, [px, py, pz], rot, sc, 31)
+
+    launch_chips([boulders[i] for i in (1, 2, 3, 5)], [
+        (-123, 67, 43, 0.57), (98, 105, 54, 0.46), (-76, -36, 53, 0.36), (142, -20, 31, 0.61),
+    ])
 
     entries.append(write_effect_pac(
         2, "garrison_earth", [crack_l, crack_r, crack_c] + slabs + boulders,
         ["earth_crack", "turf_slab", "stone_chunk"], step=3,
     ))
 
-    # ---- Effect 3: Dust Plumes, Seismic Shockwaves & Shoot-Block Ball-Grind Energy ----
+    # ---- Effect 3: Dust, shockwaves and masonry ----
     gquad = art.build_ground_quad(1.0)
     bquad = art.build_billboard_quad(1.0)
-    squad = art.build_spark_quad()
 
     ring_l = Part("stomp_ring_l", "quake_ring", gquad, 27, max_alpha=28, cull="none")
     ring_r = Part("stomp_ring_r", "quake_ring", gquad, 28, max_alpha=28, cull="none")
     ring_e0 = Part("quake_ring_0", "quake_ring", gquad, 29, max_alpha=28, cull="none")
     ring_e1 = Part("quake_ring_1", "quake_ring", gquad, 30, max_alpha=28, cull="none")
     dusts = [Part(f"dust_{i}", "dust_puff", bquad, 24 + (i % 4), max_alpha=26, cull="none") for i in range(6)]
-    swirl_0 = Part("sb_swirl_0", "grind_swirl", bquad, 29, max_alpha=28, cull="none")
-    swirl_1 = Part("sb_swirl_1", "grind_swirl", bquad, 30, max_alpha=28, cull="none")
-    sb_ring_0 = Part("sb_ring_0", "quake_ring", bquad, 27, max_alpha=28, cull="none")
-    sb_ring_1 = Part("sb_ring_1", "quake_ring", bquad, 28, max_alpha=28, cull="none")
-    sparks = [Part(f"spark_{i}", "stone_spark", squad, 31, max_alpha=29, cull="none") for i in range(4)]
+    fracture = Part("sb_fracture", "earth_crack", bquad, 28, max_alpha=30, cull="none")
+    plumes = [Part(f"sb_dust_{i}", "dust_puff", bquad, 29 + i, max_alpha=30, cull="none") for i in range(3)]
+    chips = [Part(f"sb_chip_{i}", "stone_chunk", boulder_mesh, 20 + i, max_alpha=31, cull="front")
+             for i in range(4)]
+    launch_chips(chips, [
+        (-47, 121, 26, 0.37), (147, 48, 36, 0.32), (-157, 4, 38, 0.44), (60, -57, 45, 0.40),
+    ])
     air_cone_o = Part("air_cone_o", "air_cone", art.build_air_cone_mesh(52.0, 1.6, 6.0, 0.8), 26, max_alpha=26, cull="none", repeat=(True, False))
     air_cone_i = Part("air_cone_i", "air_cone", art.build_air_cone_mesh(36.0, 1.2, 3.8, 0.5), 27, max_alpha=28, cull="none", repeat=(True, False))
     air_rings = [Part(f"air_ring_{i}", "air_ring", bquad, 28 + i, max_alpha=26, cull="none") for i in range(3)]
@@ -1120,7 +1117,6 @@ def build_effect_pacs():
                     al = 14.0 * (1.0 - 0.65 * u)
                     dp.billboard(f, [px, py, pz], eye, 30.0 + 10.0 * u, al, i * 47.0 + u * 35.0)
         else:
-            # Shoot Block: swirling concentric impact rings, pulsing shockwaves, stone sparks & dust!
             t_sb = (f - SB_BASE) / KF
             # Ambient lingering base dust around fortress
             for i in range(4):
@@ -1129,7 +1125,7 @@ def build_effect_pacs():
                     f, [dx * 1.05, 10.0 + 5.0 * math.sin(t_sb * 0.8 + i), dz + 8.0],
                     eye, 28.0, 12.0, i * 41.0 + t_sb * 14.0,
                 )
-            if t_sb < T_SB_HIT:
+            if f < SB_HIT_FRAME:
                 u = ease_in(span(t_sb, 0.0, T_SB_HIT), 1.45)
                 bz = lerp(285.0, art.CASTLE_Z_FRONT + BALL_RADIUS, u)
                 by = lerp(46.0, SHOT_HEIGHT, u) + 5.0 * math.sin(u * math.pi)
@@ -1143,64 +1139,27 @@ def build_effect_pacs():
                     sc = lerp(3.5, 9.8, ease_out(ph, 1.5))
                     al = 25.0 * smooth(span(ph, 0.0, 0.14)) * (1.0 - ph) ** 1.3
                     ar.show(f, [bc[0], bc[1], rz], author.euler([0.0, 0.0, (ph * 90.0 + i * 50.0) % 360.0]), [sc, sc, 1.0], al)
-            if t_sb >= T_SB_HIT:
-                dt = t_sb - T_SB_HIT
-                hit_x, hit_y, hit_z = shot_contact(f)
-                pop = smooth(span(dt, 0.0, 0.10))
-                # Tight concentric spinning vortex rings centered on the ball — cleanly in front of wall (z>=+1.8)
-                # and strictly inside the open curtain wall between towers (|x|<31.5) & above gate lintel (y>44.5)!
-                s0 = (10.5 + 1.4 * math.sin(dt * 18.0)) * pop
-                s1 = (15.5 + 1.8 * math.cos(dt * 14.0)) * pop
-                swirl_0.show(
-                    f, [hit_x, hit_y, hit_z + 1.8],
-                    author.euler([0.0, 0.0, (dt * 340.0) % 360.0]),
-                    [s0, s0, 1.0], 28.0 * pop,
-                )
-                swirl_1.show(
-                    f, [hit_x, hit_y, hit_z + 2.4],
-                    author.euler([0.0, 0.0, (-dt * 260.0) % 360.0]),
-                    [s1, s1, 1.0], 23.0 * pop,
-                )
-                # Repeating impact shockwave rings pulsing outward across the open stone wall face (never clipping towers/gate!)
-                for idx, sring in enumerate((sb_ring_0, sb_ring_1)):
-                    age = dt - idx * 0.27
-                    if age >= 0.0:
-                        ph = (age % 0.54) / 0.54
-                        sc = lerp(6.0, 17.0, ease_out(ph, 1.8))
-                        al = 25.0 * smooth(span(ph, 0.0, 0.10)) * (1.0 - ph) ** 1.4
-                        sring.show(
-                            f, [hit_x, hit_y, hit_z + 2.8 + idx * 0.4],
-                            author.euler([0.0, 0.0, (ph * 60.0 * (1 if idx == 0 else -1)) % 360.0]),
-                            [sc, sc, 1.0], al,
-                        )
-                # Stone dust bursting outward from the ball contact point (forward along +Z, clear of wall)
-                for i in range(4, 6):
-                    cyc = 0.68
-                    ph = ((dt + (i - 4) * 0.34) % cyc) / cyc
-                    ang = (i - 4) * math.pi + 0.35 + dt * 1.4
-                    rad = lerp(5.0, 16.0, ease_out(ph, 1.6))
-                    px = hit_x + math.cos(ang) * rad
-                    py = hit_y + math.sin(ang) * rad
-                    pz = hit_z + 3.4 + 10.0 * ph
-                    al = 20.0 * smooth(span(ph, 0.0, 0.14)) * (1.0 - ph) ** 1.35
-                    dusts[i].billboard(f, [px, py, pz], eye, lerp(6.0, 14.0, ph), al, ph * 90.0 + i * 50.0)
-                # 4 crackling radial stone-friction sparks shooting off the contact point!
-                for i, sp in enumerate(sparks):
-                    cyc = 0.32 + 0.05 * (i % 2)
-                    ph = ((dt + i * 0.08) % cyc) / cyc
-                    ang = i * (2.0 * math.pi / 4.0) + math.floor((dt + i * 0.08) / cyc) * 1.1
-                    r0 = lerp(4.0, 14.0, ease_out(ph, 1.6))
-                    r1 = r0 + lerp(11.0, 5.0, ph)
-                    p0 = [hit_x + math.cos(ang) * r0, hit_y + math.sin(ang) * r0, hit_z + 3.6]
-                    p1 = [hit_x + math.cos(ang) * r1, hit_y + math.sin(ang) * r1, hit_z + 6.2]
-                    al = 29.0 * (1.0 - ph) ** 1.2
-                    sp.show(f, p0, kit.ribbon(p0, p1, eye), [2.4, max(1.0, r1 - r0), 1.0], al)
+            else:
+                age = (f - SB_HIT_FRAME) / KF
+                hit = shot_contact(f)
+                if f == SB_HIT_FRAME:
+                    # Keep the trail on the ball as its last visible sample interpolates out.
+                    for trail in (air_cone_o, air_cone_i, *air_rings):
+                        trail.t[f] = add3(hit, [0, 0, BALL_RADIUS])
+                radius = lerp(10, 18, ease_out(span(age, 0, 0.15)))
+                fracture.show(f, add3(hit, [0, 0, 0.4]), IDENTITY, [radius, radius, 1], 30)
+                for i, (dx, dy) in enumerate(((-22, 8), (18, 11), (6, -15))):
+                    phase = span(age, 0, 0.50 + 0.05 * i)
+                    drift = ease_out(phase, 2.2)
+                    pos = add3(hit, [dx * drift, dy * drift - 5 * phase**2, 1.5 + 9 * phase])
+                    plumes[i].billboard(f, pos, eye, lerp(10, 23, drift),
+                                        30 * (1 - smooth(phase)), i * 113 + 50 * phase)
 
     entries.append(write_effect_pac(
         3, "garrison_vfx",
-        [ring_l, ring_r, ring_e0, ring_e1] + dusts + [swirl_0, swirl_1, sb_ring_0, sb_ring_1]
-        + sparks + [air_cone_o, air_cone_i] + air_rings,
-        ["quake_ring", "dust_puff", "grind_swirl", "stone_spark", "air_cone", "air_ring"], step=2,
+        [ring_l, ring_r, ring_e0, ring_e1] + dusts + [fracture] + plumes + chips
+        + [air_cone_o, air_cone_i] + air_rings,
+        ["quake_ring", "dust_puff", "earth_crack", "stone_chunk", "air_cone", "air_ring"], step=2,
     ))
     kit.add_pack_entries(DATA / "effect3d" / "eff" / "pack.json", entries)
 

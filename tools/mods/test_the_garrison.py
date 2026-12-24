@@ -1,7 +1,8 @@
 """Check The Garrison's packed player motions, timing and three-defender staging."""
 
 from the_garrison import (
-    ACT, ALL_CUTS, BLOCK_CUTS, DATA, SHARED_CUTS, SPEED, art, author, kit, player_motion,
+    ACT, ALL_CUTS, BLOCK_CUTS, DATA, SB_CUTS, SB_HIT_FRAME, SHARED_CUTS, SPEED,
+    art, author, kit, nsbma, player_motion, shot_contact,
 )
 
 
@@ -57,5 +58,30 @@ def test_garrison_motion():
                         assert abs(hand[0]) > abs(joints["arm1" + side]["t"][frame][0])
 
 
+def test_shoot_block_impact():
+    pack = DATA / f"effect3d/eff/eff{ACT}03.pac"
+    materials = nsbma.decode((pack / "04.nsbma").read_bytes())["anims"][0]["materials"]
+    tracks = author.motion.decode((pack / "03.nsbca").read_bytes())["anims"][0]["joints"][1:]
+    joints = {m["name"]: joint for m, joint in zip(materials, tracks, strict=True)}
+    alpha = {m["name"]: m["alpha"]["data"] for m in materials}
+    first = SB_HIT_FRAME // 2
+    wide = SB_CUTS[1][1] // 2
+    for name in ("sb_fracture", "sb_dust_0", "sb_dust_1", "sb_dust_2"):
+        assert not any(alpha[name][:first]) and alpha[name][first]
+        x, y, z = shot_contact(SB_HIT_FRAME)
+        px, py, pz = joints[name]["t"][first]
+        assert abs(px - x) < 0.001 and abs(py - y) < 0.001 and pz > z
+    assert all(alpha["sb_fracture"][first:])
+    for i in range(3):
+        assert not any(alpha[f"sb_dust_{i}"][wide:])
+    for i in range(4):
+        name = f"sb_chip_{i}"
+        assert not any(alpha[name][:first]) and alpha[name][first] == 31
+        assert not any(alpha[name][wide:])
+        start, end = joints[name]["t"][first:first+2]
+        assert abs(end[0]) > abs(start[0]) and end[2] > start[2]
+
+
 if __name__ == "__main__":
     test_garrison_motion()
+    test_shoot_block_impact()
