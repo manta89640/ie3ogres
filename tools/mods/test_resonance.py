@@ -16,7 +16,7 @@ from nitro.author import build_nsbca, ctb
 def test_command():
     cmd = move.GameData().load_commands()[move.SLOT]
     assert (cmd["name"], cmd["actCode"]) == ("レゾナンス", move.ACT)
-    assert (cmd["category"], cmd["element"], cmd["tpCost"], cmd["power"]) == (7, 1, 56, 98)
+    assert (cmd["category"], cmd["element"], cmd["tpCost"], cmd["power"]) == (7, 2, 46, 73)
     assert not cmd["partnerCount"] and not cmd["conditionIdx"]
     assert move.Store().load(move.ACT)["text"] == move.script()
     stage = move.script().split('play_ball_clip 0, "02_bl"')[1].split('op_3048 "02_cm"')[0]

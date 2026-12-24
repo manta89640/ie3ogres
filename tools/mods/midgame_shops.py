@@ -1,4 +1,4 @@
-"""Stock the GB and Argentina Hihoudou shops with wind shot manuals."""
+"""Stock the GB and Argentina Hihoudou shops with shot manuals."""
 import struct
 
 from great_valley import GameData, ieutil, table
@@ -6,8 +6,8 @@ from great_valley import GameData, ieutil, table
 SHOP = struct.Struct('<32H')
 # Shop, item, command, price, last shot in stock, inventory sort predecessor.
 MANUALS = (
-    (10, 862, 503, 4200, 700, 248),
-    (13, 863, 500, 10000, 180, 736),
+    (10, 862, 503, 2600, 700, 248),
+    (13, 863, 500, 3600, 180, 736),
 )
 
 
@@ -16,6 +16,7 @@ def install(game):
     items = game.doc('item.json')
     schema = table.parse_schema(items['schema'])
     descriptions = game.doc('item.str.json')
+    prices = game.doc('command_price.json')
     stock_path = game.logic / 'shop.dat'
     order_path = game.logic / 'itemsortlist.dat'
     stock = bytearray(stock_path.read_bytes())
@@ -23,18 +24,20 @@ def install(game):
 
     for shop, item, command, price, last_shot, predecessor in MANUALS:
         move = commands[command]
-        assert move['category'] == 7 and move['element'] == 1 and not move['partnerCount']
+        assert move['category'] == 7 and move['element'] in (1, 2) and not move['partnerCount']
         raw = bytearray()
         table.encode_record(schema, items['entries'][item], raw)
         record = bytearray(ieutil.decrypt_dat(raw, 44))
         assert struct.unpack_from('<BH', record, 29) in ((0, 0), (15, command))
         struct.pack_into('<29sBHHH6x', record, 0, move['name'].encode('cp932'), 15, command, price, 0xa3d)
         items['entries'][item] = table.decode_record(schema, ieutil.encrypt_dat(bytes(record), 44), 0)
+        prices['entries'][item] = dict(itemType=15, buyPrice=command, sellPrice=price)
         desc = descriptions['entries'][item]
         assert desc['slot'] == int.from_bytes(record[42:], 'little')
         cost = str(move['tpCost']).translate(str.maketrans('0123456789', '０１２３４５６７８９'))
         shot = 'ロングシュート' if move['flags'] & 1 else 'シュート'
-        desc['text'] = f"風　ＴＰ{cost}\n１人{shot}"
+        element = {1: '風', 2: '林'}[move['element']]
+        desc['text'] = f"{element}　ＴＰ{cost}\n１人{shot}"
         assert len(desc['text'].encode('cp932')) < descriptions['align']
 
         row = list(SHOP.unpack_from(stock, shop * SHOP.size))
@@ -48,6 +51,7 @@ def install(game):
 
     game.write('item.json', items)
     game.write('item.str.json', descriptions)
+    game.write('command_price.json', prices)
     stock_path.write_bytes(stock)
     order_path.write_bytes(struct.pack(f'<{len(order)}H', *order))
 

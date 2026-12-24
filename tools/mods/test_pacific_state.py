@@ -18,7 +18,7 @@ def test_install():
     cmd = move.GameData().load_commands()[move.SLOT]
     assert (cmd["name"], cmd["actCode"], cmd["actCodeAlt"]) == (move.NAME, move.ACT, 0)
     assert (cmd["category"], cmd["element"], cmd["flags"], cmd["partnerCount"]) == (7, 1, 1, 0)
-    assert (cmd["tpCost"], cmd["power"]) == (48, 88)
+    assert (cmd["tpCost"], cmd["power"]) == (40, 60)
     assert move.Store().load(move.ACT)["text"] == move.script()
     assert move.script().count("move_sprite 0,") == 2
     assert move.script().index('"04_at_s0"') < move.script().index("move_sprite 0, -104") < move.script().index('"05_at_s0"')

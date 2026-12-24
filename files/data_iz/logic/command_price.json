@@ -4325,14 +4325,14 @@
       "sellPrice": 0
     },
     {
-      "itemType": 0,
-      "buyPrice": 0,
-      "sellPrice": 0
+      "itemType": 15,
+      "buyPrice": 503,
+      "sellPrice": 2600
     },
     {
-      "itemType": 0,
-      "buyPrice": 0,
-      "sellPrice": 0
+      "itemType": 15,
+      "buyPrice": 500,
+      "sellPrice": 3600
     },
     {
       "itemType": 0,

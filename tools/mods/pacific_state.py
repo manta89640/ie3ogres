@@ -449,8 +449,8 @@ def main():
     lettering()
     store = Store()
     (store.save if ACT in store.codes() else store.create)(ACT, script())
-    commands[SLOT] = dict(commands[475], id=SLOT, name=NAME, actCode=ACT, element=1, tpCost=48, power=88,
-                          description="[風/かぜ]　ＴＰ４８　[１人/ひとり]　ロング\nシュート[技/わざ]")
+    commands[SLOT] = dict(commands[475], id=SLOT, name=NAME, actCode=ACT, element=1, tpCost=40, power=60,
+                          description="[風/かぜ]　ＴＰ４０　[１人/ひとり]　ロング\nシュート[技/わざ]")
     game.save_commands(commands)
 
 
