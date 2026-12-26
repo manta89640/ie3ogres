@@ -10,7 +10,7 @@ Tested on 2026-12-23 on `custom-moves`. The playable build is `build/ie3ogre.jp.
 | Selection matches | Both sides share a script with camera, movement and ball commands for players who can be absent. | Those commands can use the corresponding formation positions. Both choices reached open play. |
 | Chapter 4 | Match 9 moved Kidou without checking he was on the pitch. | The same starter check now covers Kidou in the scripted sequence. |
 | Movie gallery | Winning with a custom lineup could skip the only unlocks for movies 23, 26, 27 and 40. | The victory events also grant these unlocks, alongside the existing move rewards. |
-| Save data | The binder holds 480 bits, indexed 0–479. Recruiting a player with Fire Hashira (480) changed the adjacent versus ground from 66 to 67. | Both menu readers and the writer use the saved array size. The same recruitment kept ground 66. Move slots still store IDs through 499. IDs 480 and above have no individual seen flag in this save format. |
+| Save data | The binder holds 480 bits, indexed 0–479. Recruiting a player with Fire Pillar (480) changed the adjacent versus ground from 66 to 67. | Both menu readers and the writer use the saved array size. The same recruitment kept ground 66. Move slots still store IDs through 499. IDs 480 and above have no individual seen flag in this save format. |
 
 ## Verification and limits
 

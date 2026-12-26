@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate かえんいっぴつ, a solo Fire shot and Shoot Chain with ファイアはしら brush flames."""
+"""Generate かえんいっぴつ, a solo Fire shot and Shoot Chain with ファイアピラー brush flames."""
 
 import argparse
 import math

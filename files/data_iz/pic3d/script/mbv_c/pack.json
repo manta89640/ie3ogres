@@ -1679,10 +1679,6 @@
             "file": "mbv_c478.png"
         },
         {
-            "name": "mbv_c480.pac_",
-            "file": "mbv_c480.png"
-        },
-        {
             "name": "mbv_c479.pac_",
             "file": "mbv_c479.png"
         },
@@ -1769,6 +1765,10 @@
         {
             "name": "mbv_c503.pac_",
             "file": "mbv_c503.png"
+        },
+        {
+            "name": "mbv_c480.pac_",
+            "file": "mbv_c480.png"
         }
     ]
 }

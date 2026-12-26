@@ -1,4 +1,4 @@
-"""3D meshes, calligraphic ink-brush fire textures, palettes, and custom SFX for ファイアはしら (Fire Hashira).
+"""3D meshes, calligraphic ink-brush fire textures, palettes, and custom SFX for ファイアピラー (Fire Pillar).
 
 Visual signature: "Sumi-e / Calligraphic Ink-Brush Fire"
   - Vivid luminous orange interior with crisp outer scarlet edges and hot golden-white brush spines.

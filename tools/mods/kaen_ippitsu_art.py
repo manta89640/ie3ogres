@@ -169,7 +169,7 @@ def _merge_strokes(acc_h, acc_a, h, a):
 def make_textures():
     """Bake all signature Kaen Ippitsu textures into DS A5I3 format."""
 
-    # 1. tex_brush_ribbon (32x64, seamless V): Fire-Hashira sweeping ink-flame stroke (leg coil, vortex, kick arc)
+    # 1. tex_brush_ribbon (32x64, seamless V): Fire Pillar sweeping ink-flame stroke (leg coil, vortex, kick arc)
     def brush_ribbon_shader(u, v):
         acc_h = acc_a = 0.0
         along = ((v + 1.0) * 0.5) % 1.0

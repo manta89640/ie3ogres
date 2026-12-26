@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mod recipe for ファイアはしら (Fire Hashira): Fire (火) TP 29 Power 30 solo Block + Shoot Block.
+"""Mod recipe for ファイアピラー (Fire Pillar): Fire (火) TP 29 Power 30 solo Block + Shoot Block.
 
 Signature visual motif: "Sumi-e / Calligraphic Ink-Brush Fire" (orange core + outer scarlet edges,
 bold sweeping brush-stroke flames, enso rings, dry-brush kasure bristles, and flying splatter embers).
@@ -47,7 +47,7 @@ from nitro import api, author, model  # noqa: E402
 SLOT = 480
 ACT = 109860
 BLOCK_ACT = ACT + 9
-NAME = "ファイアはしら"
+NAME = "ファイアピラー"
 DESCRIPTION = "[火/ひ]\u3000ＴＰ２９\u3000[１人/ひとり]\u3000ＳＢ\nディフェンス[技/わざ]"
 DEFAULT_PLAYER = 3      # かべやま (Raimon / Inazuma Japan DF)
 DEFAULT_SLOT = 2
@@ -493,7 +493,7 @@ def build_defender_joints(body_nodes, body_type=0):
             drop = lerp(lerp(0.25, 0.22, u_rise), 0.16, u_prep) - 0.015 * math.sin(t * 14.0) * gust
             ik_r = fr_stomp
         else:
-            # Shoot Block Cut 02_1: Seamless from POSE_STOMP_FOLLOW -> Hashira Guard -> heavy impact brace!
+            # Shoot Block Cut 02_1: Seamless from POSE_STOMP_FOLLOW -> Pillar Guard -> heavy impact brace!
             u_grd = ease_out(span(t, T_CUT2, T_PILLAR_FULL), 2.0)
             base_sb = _interp_pose(POSE_STOMP_FOLLOW, POSE_SB_GUARD, u_grd)
             brace = ease_out(span(t, T_SB_HIT - 0.02, T_SB_HIT + 0.12), 2.5) * (
@@ -551,7 +551,7 @@ def defender_right_sole_world(joints, f):
 # ---------------------------------------------------------------- L1: Opponent (100% REAL Level-5 Volcano Cut Knockback!)
 
 def _opp_volcano_frame_and_offset(t):
-    """Map Fire Hashira timeline t -> (volcano_pcm_frame, world_x_offset, world_y_add, world_z_offset).
+    """Map Fire Pillar timeline t -> (volcano_pcm_frame, world_x_offset, world_y_add, world_z_offset).
     100% continuous across Cut 00 -> Cut 01 -> Cut 02 -> Cut 03 (ZERO character teleports!).
     """
     z_off_approach = (PILLAR_Z_NORMAL + 2.0) - 184.91821  # lands opponent at z=40.0 on f=82
@@ -1532,12 +1532,11 @@ BANNERS = DATA / "pic3d" / "script" / "mbv_c"
 PLATES = DATA / "pic2d" / "cmd" / "mbd_c"
 LETTERS = [
     ("ファイア", 143, (4, 70),   (9, 40)),
-    ("は",       414, (10, 28),  (9, 19)),
-    ("し",       178, (95, 113), (41, 50)),
-    ("ら",       178, (66, 85),  (31, 41)),
+    ("ピ",       133, (24, 44),  (17, 27)),
+    ("ラー",     122, (30, 69),  (18, 37)),
 ]
-BANNER_GAPS = [3, 2, 2]
-PLATE_GAPS = [1, 1, 1]
+BANNER_GAPS = [3, 2]
+PLATE_GAPS = [1, 1]
 
 
 def build_name_images():

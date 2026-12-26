@@ -82,7 +82,7 @@ def check_block(core, command, act, count):
         fire = sum(r > 200 and 50 < g < 200 and b < 90
                    for b, g, r in zip(frame[::4], frame[1::4], frame[2::4]))
         assert fire > 2000, f"Fire pillar missing ({fire} flame pixels)"
-        print(f"Fire Hashira pillar visible with {fire} flame pixels")
+        print(f"Fire Pillar pillar visible with {fire} flame pixels")
     for _ in range(80):
         core.run(10)
         if not ready_effects(core, effects) & expected:
