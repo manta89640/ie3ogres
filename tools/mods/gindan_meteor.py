@@ -141,15 +141,6 @@ def earth_position(f):
     return add3(eye, scale3(offset, VIEW_DEPTH))
 
 
-def spin_arm(sign, upper, forearm):
-    upper = unit([sign * upper[0], *upper[1:]])
-    forearm = unit([sign * forearm[0], *forearm[1:]])
-    bend = kit.dot(upper, forearm)
-    x = scale3(upper, sign)
-    z = unit(sub3(forearm, scale3(upper, bend)))
-    return kit.basis(x, kit.cross(z, x), z), author.axis(1, -sign * math.degrees(math.acos(bend)))
-
-
 def player(nodes):
     j = {n["name"]: {"t": [n["t"]] * FRAMES, "r": [n["r"]] * FRAMES} for n in nodes}
     waist = j["waist"]["t"][0][1]
@@ -157,43 +148,47 @@ def player(nodes):
     torso = keys(
         (FIRST, 29, -5, 0), (17, 44, -5, 0), (HOP, 1, -5, 0), (26, 6, 0, 0),
         (30, 15, -4, 0), (34, 46, -13, 0), (39, 56, -22, 0), (43, -5, 8, 0),
-        (47, -5, 10, 0), (56, -2, 1, 0), (76, -2, 1, 0), (87, 3, -3, 0), (123, 5, -4, 0),
-        (139, 16, -22, 4), (154, -8, -41, -5),
-        (171, -35, -60, -17), (180, -34, -47, -7), (183, -19, -43, 9),
-        (186, 4, 18, 35), (191, 17, 35, 43), (197, 63, 126, 38), (207, 31, 210, 10))
+        (47, 4, 10, 0), (53, 48, 2, 0), (76, 54, 2, 0), (80, 44, 0, 0), (86, -20, -3, 0), (96, 2, -3, 0),
+        (112, 4, -4, 0), (OPEN, 22, -10, 0), (139, 24, -28, 4), (154, 2, -46, -6),
+        (168, -16, -62, -15), (179, -26, -68, -18), (182, -12, -46, 4),
+        (HIT, 34, 12, 26), (191, 52, 34, 34), (197, 84, 118, 34), (207, 31, 210, 10))
+    # Pelvis against ribs: arched like a bow behind the ball, then snapped shut through it.
+    bow = keys((150, 0), (168, 13), (179, 24), (182, 14), (HIT, -13), (191, -16), (203, 0))
     gaze = keys((FIRST, 28, 0, 0), (17, 23, 0, 0), (HOP, 3, 0, 0), (28, 30, 0, 0),
-                (38, 14, 0, 0), (48, -20, 0, 0), (75, -13, 0, 0), (91, 4, 5, 0),
+                (38, 14, 0, 0), (48, -14, 0, 0), (54, 22, 0, 0), (77, 24, 0, 0), (86, -12, 0, 0), (93, 4, 5, 0),
                 (117, 11, 7, 0), (135, 30, -7, 0), (154, 20, -10, 0), (168, 9, -12, 0),
-                (179, 0, -14, 4), (191, 23, -6, 12), (203, 18, 123, 13))
+                (179, 6, -14, 4), (191, 34, -6, 12), (203, 18, 123, 13))
     arms = keys(
         (FIRST, 51, -24, 21, 51, -24, 21),
         (17, 55, -42, 22, 55, -42, 22), (HOP, 29, 40, 32, 29, 40, 32),
         (25, 8, 32, 28, 8, 32, 28), (30, 26, 11, 20, 26, 11, 20),
         (37, 41, -42, 19, 41, -42, 19), (43, 31, 43, 42, 31, 43, 42),
-        (88, 29, -11, 19, 29, -11, 19), (123, 35, -12, 22, 35, -12, 22),
-        (138, 11, 13, 33, 21, -37, 26), (154, -16, 39, 39, 28, -52, 36),
-        (175, -30, 56, 21, 35, -49, 33), (182, -26, 41, 21, 18, -52, 34),
-        (186, 14, -22, 31, -33, 24, 46), (192, 29, -53, 17, -38, 42, 33),
+        (88, -14, -22, 14, -14, -22, 14), (100, 26, -11, 19, 26, -11, 19), (112, 33, -12, 22, 33, -12, 22),
+        (OPEN, 44, 34, 48, 44, 34, 48), (138, 11, 30, 40, 21, -30, 30), (154, -10, 52, 34, 14, -54, 36),
+        (168, -20, 66, 22, 26, -56, 28), (179, -26, 74, 14, 25, -58, 24), (182, -16, 40, 24, 12, -50, 34),
+        (HIT, 24, -44, 34, -14, 58, 40), (192, 34, -64, 22, -6, 72, 30),
         (200, -1, -38, 21, 14, 59, 46), (211, 32, 12, 31, 50, -2, 31))
     drive = keys((36, .18, -.34, -.92, .1, -.69, -.64),
                  (40, .19, -.91, -.28, 0, -.86, .39),
                  (43, .17, -.64, .74, -.34, .38, .86),
                  (46, .1, -.48, .83, -.78, .56, .12),
-                 (51, .08, -.86, .5, -.77, .58, .22),
-                 (77, .08, -.86, .5, -.77, .58, .22),
-                 (84, .84, -.42, .31, .68, -.21, .55))
+                 (52, .22, -.62, .75, -.84, .10, .53),
+                 (78, .16, -.66, .74, -.88, .06, .47),
+                 (84, .93, .28, -.24, .86, .46, .10))
     stance = keys((FIRST, 0, -.24, -1), (17, 0, -.4, -1.2),
                   (HOP, 0, -.06, -.45), (CLAMP, 0, -.06, 0), (33, 0, -.44, -.9),
                   (39, 0, -.57, -1.3), (41, 0, -.40, -.9), (LEAP, 0, -.03, 0),
-                  (57, 0, -.03, 1), (83, 0, -.08, 0), (105, 0, -.09, 0), (OPEN, 0, -.13, -.4))
-    flight = keys((OPEN, 0, 307, 4), (140, 0, 311, 3), (156, 1, 314.8, 6),
-                  (164, 1, 315.2, 8), (175, 0, 314, 12), (185, 0, 311, 17),
+                  (47, 0, -.10, .2), (53, 0, -.58, -1.1), (77, 0, -.64, -1.2), (80, 0, -.56, -1),
+                  (86, 0, -.02, 0), (105, 0, -.09, 0), (OPEN, 0, -.40, -1.0))
+    flight = keys((OPEN, 0, 307, 4), (140, 0, 311, 3), (156, 1, 315, 4),
+                  (168, 1, 315.4, 4), (180, 0, 315.8, 5), (185, 0, 311, 17),
                   (193, 0, 308, 21), (209, 0, 288, 38))
-    flight = [orbit_position(*p) for p in flight]
+    tall = 1.35 * max(0, j["head"]["t"][0][1] - 6.91)
+    flight = [orbit_position(x, y - tall, z) for x, y, z in flight]
     swing = keys((OPEN, -20, 37, 32, -20, 37, 32), (140, 7, 53, 43, -39, 94, 41),
-                 (155, 35, 83, 58, -65, 114, 49),
-                 (173, 55, 84, 60, -86, 121, 41), (179, 57, 82, 63, -88, 119, 43), (182, 34, 107, 67, -72, 119, 41),
-                 (185, -68, 25, 65, 16, 94, 56), (191, -80, 21, 68, 29, 76, 61),
+                 (155, 28, 78, 58, -52, 104, 49),
+                 (168, 52, 94, 60, -84, 116, 41), (179, 68, 108, 63, -102, 126, 43), (182, 38, 118, 67, -74, 112, 41),
+                 (185, -68, 25, 65, 38, 82, 56), (191, -80, 21, 68, 52, 58, 61),
                  (196, -157, 12, 57, 11, 68, 52), (207, -48, 69, 35, -18, 25, 31))
     for f, (lean, yaw, tilt) in enumerate(torso):
         root = author.euler(TWIST[f])
@@ -203,8 +198,8 @@ def player(nodes):
         j["root"]["r"][f] = root
         j["root"]["t"][f] = lerp3(CARRY[f], flight[f], air)
         j["waist"]["t"][f] = lerp3(position, [0, 0, 0], air)
-        j["waist"]["r"][f] = author.euler([lean * .52, yaw * .60, tilt * .56])
-        j["chest"]["r"][f] = author.euler([lean * .48, yaw * .40, tilt * .44])
+        j["waist"]["r"][f] = author.euler([lean * .52 + bow[f][0], yaw * .60, tilt * .56])
+        j["chest"]["r"][f] = author.euler([lean * .48 - bow[f][0], yaw * .40, tilt * .44])
         j["head"]["r"][f] = author.euler([gaze[f][0] - lean, gaze[f][1] - yaw, gaze[f][2] - tilt * .7])
         if 81 <= f < OPEN + 7:
             neck = kit.world_point(j, ["head", "chest", "waist", "root"], f)
@@ -223,7 +218,7 @@ def player(nodes):
                 weight = smooth(span(f, 32, 36)) * (1 - smooth(span(f, 84, 88)))
                 stagger = smooth(span(f, 42, 48)) * (1 - smooth(span(f, 77, 84)))
                 forearm = add3(drive[f][3:], [.11 * stagger, sign * .29 * stagger, 0])
-                pair = spin_arm(sign, drive[f][:3], forearm)
+                pair = kit.aim_arm(sign, drive[f][:3], forearm)
                 for index, turn in enumerate(pair, 1):
                     limb = j[f"arm{index}{side}"]["r"]
                     limb[f] = blend_rotation(limb[f], turn, weight)
@@ -234,8 +229,9 @@ def player(nodes):
                     hop_height(f) * 1.23 - toe[1], -toe[2]]
             kit.place_foot(j, side, f, foot, foot_frame=author.axis(0, pitch))
             if air:
+                quiver = 2.4 * smooth(span(f, 166, 178)) * (f < 181) * math.sin(f * 2.7)
                 thigh, knee, toe = swing[f][3:] if sign > 0 else swing[f][:3]
-                facing = author.euler([thigh, max(0, yaw - 34), sign * (12 + 9 * pulse(f, 141, 12, 17))])
+                facing = author.euler([thigh + quiver, max(0, yaw - 34), sign * (12 + 9 * pulse(f, 141, 12, 17))])
                 rots = [author.mul3(facing, transpose(j["waist"]["r"][f])), author.axis(0, knee), author.axis(0, toe)]
                 for i, rot in enumerate(rots, 1):
                     limb = j[f"leg{i}{side}"]["r"]
@@ -250,7 +246,7 @@ def player(nodes):
         target = sub3(strike(key), boot)
         base = j["root"]["t"][f] if HIT <= f <= RELEASE else flight[key]
         offset = sub3(target, base)
-        weight = smooth(span(f, 172, HIT)) * (1 - smooth(span(f, 193, 203)))
+        weight = smooth(span(f, 179, HIT)) * (1 - smooth(span(f, 193, 203)))
         j["root"]["t"][f] = add3(j["root"]["t"][f], scale3(offset, weight))
     return j
 

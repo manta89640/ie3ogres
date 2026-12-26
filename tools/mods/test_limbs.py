@@ -4,10 +4,13 @@
 from math import atan2, degrees, dist
 
 import abbey_road
+import dark_legacy as dark
+import gindan_meteor as gindan
 import goose_cannon
 import koutei_penguin_r as koutei
 import seven_seed_burn as seven
 import twin_raion as twin
+import ultima_hand as ultima
 import zeal_beyond as zeal
 from hissatsu_kit import DATA, node_list, world_point
 from nitro import author, motion
@@ -107,6 +110,50 @@ def test_seven_seed_breathing():
                 assert max(dist(head[i], p) for p in head[i:i + 25]) > 0.12, (size, clip, i)
 
 
+def hand(joints, side, f, root=True):
+    chain = [f"arm{i}{side}" for i in (3, 2, 1)] + ["chest"] + (["waist", "root"] if root else [])
+    return world_point(joints, chain, f)
+
+
+def test_dark_legacy_tear():
+    for size in range(3):
+        joints, _ = load(dark.ACT, size)
+        gap = [dist(hand(joints, "L", dark.k(t)), hand(joints, "R", dark.k(t))) for t in (dark.T_CUT1, dark.T_TORN)]
+        assert gap[1] > 2 * gap[0], (size, gap)
+        toes = [ankle(joints, "R", dark.k(t))[1] for t in (dark.T_CUT2, dark.T_IMPACT - 0.75)]
+        assert toes[1] < toes[0] + 1, (size, toes)
+
+
+def test_ultima_keeper_drives_hand():
+    for size in range(3):
+        joints, _ = load(ultima.ACT, size)
+        times = (ultima.T_DRAW_BACK, ultima.T_IMPACT + 0.04, ultima.T_CURL_CLOSED + 0.04)
+        loaded, slammed, crushed = (hand(joints, "R", ultima.k(t))[2] for t in times)
+        assert min(slammed - loaded, slammed - crushed) > 3.5, (size, loaded, slammed, crushed)
+
+
+def test_gindan_coil_and_strike():
+    for size in range(3):
+        joints, _ = load(gindan.ACT, size)
+        hips = [joints["waist"]["t"][f - gindan.FIRST][1] for f in (gindan.FIRST, 60, gindan.CREST)]
+        assert hips[1] < 0.75 * min(hips[0], hips[2]), (size, hips)
+        f = gindan.HIT - gindan.FIRST
+        chest = author.mul3(joints["chest"]["r"][f], joints["waist"]["r"][f])
+        assert degrees(atan2(chest[5], chest[4])) > 25, size
+
+
+def test_zeal_strain_and_kick():
+    for size in range(3):
+        joints, _ = load(zeal.ACT, size)
+        lean = []
+        for f in (zeal.AWAKEN - 2, zeal.AWAKEN + 4):
+            chest = author.mul3(joints["chest"]["r"][f], joints["waist"]["r"][f])
+            lean.append(degrees(atan2(chest[5], chest[4])))
+        assert lean[0] - lean[1] > 35, (size, lean)
+        drive = dist(ankle(joints, "R", zeal.HIT - 2), ankle(joints, "R", zeal.HIT))
+        assert drive > 9, (size, drive)
+
+
 if __name__ == "__main__":
     test_goose_knees()
     test_abbey_road_hips()
@@ -116,4 +163,8 @@ if __name__ == "__main__":
     test_zeal_backswing()
     test_koutei_rise()
     test_seven_seed_breathing()
+    test_dark_legacy_tear()
+    test_ultima_keeper_drives_hand()
+    test_gindan_coil_and_strike()
+    test_zeal_strain_and_kick()
     print("limb tests passed")

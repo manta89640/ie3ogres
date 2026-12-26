@@ -40,14 +40,16 @@ T_STOMP = 0.74          # Thunderous stomp slams turf -> post-impact compression
 T_CUT1 = 1.60           # Cut 01: Slow heavy recovery into wide stance; 5 spiralling void swirls fan open
 T_SWIRL0 = 1.68         # First swirl opens (5 swirls cascade distinctly at 0.135 s spacing with 5 synced sounds!)
 SWIRL_STEP = 0.135
+T_TORN = 2.26            # Last swirl rips open -> arms thrown wide
 T_TURN = 2.84           # Crisp 180° turnaround (back now facing the goal +Z!)
 T_CUT2 = 3.22           # Cut 02: Deep compression crouch -> left-knee drive + right-leg turf push-off!
-T_COMPRESS = 3.36       # Deepest crouch compression (hips, knees & ankles loaded)
-T_LEAP = 3.44           # Left knee drives skyward while right foot pushes firmly against turf -> 5 orbs launch inward!
-T_TOEOFF = 3.56         # Right toes leave turf LAST (seamless IK -> FK blend, zero boot teleport!)
+T_DRAW = 3.44            # Five orbs launch inward while he is still loaded in the crouch
+T_COMPRESS = 3.50       # Deepest crouch compression (hips, knees & ankles loaded)
+T_LEAP = 3.64           # Left knee drives skyward while right foot pushes firmly against turf
+T_TOEOFF = 3.74         # Right toes leave turf LAST (seamless IK -> FK blend, zero boot teleport!)
 T_CUT3 = 4.00           # Cut 03: Tight close-up — orbs slam into final merge as thigh accelerates & knee snaps!
-T_COCK = 4.10           # Coiled tight: right heel folded to glutes, left leg elevated
-T_ACCEL = 4.20          # Thigh drives upward FIRST while lower leg lags behind (true proximal-to-distal whip!)
+T_COCK = 4.14           # Coiled tight: right heel folded to glutes, left leg elevated
+T_ACCEL = 4.23          # Thigh drives upward FIRST while lower leg lags behind (true proximal-to-distal whip!)
 T_IMPACT = 4.32
 T_CONTACT = k(T_IMPACT) / KF  # Pose keys snap to whole frames, while the script runs at 60 Hz.
 T_ABSORB = T_CONTACT + 1 / KF
@@ -145,9 +147,12 @@ UPPER_KEYS = [
     # Post-impact follow-through: shoulders & torso continue compressing downward briefly AFTER boot contact!
     (T_STOMP + 0.12, {"waist": [26, 16, -6], "chest": [16, -16, -2], **arms((50, -46, 44), (48, 52, 48))}),
     (T_STOMP + 0.42, {"waist": [16, 6, -2], "chest": [8, -6, 0], **arms((48, -26, 30), (48, 22, 30))}),
-    # Cut 01: Slow recovery into wide summoning stance -> sharp 180° turnaround (back to goal +Z!)
-    (T_CUT1, {"waist": [6, 0, 0], "chest": [-6, 0, 0], **arms((46, -18, 22), (46, -18, 22))}),
-    (T_TURN, {"waist": [8, 0, 0], "chest": [-8, 0, 0], **arms((42, -22, 20), (42, -22, 20))}),
+    # Cut 01: Hunch over crossed fists, wrench the swirls open, then a sharp 180° turnaround
+    (T_CUT1, {"waist": [28, -18, 0], "chest": [24, -12, 0], **arms((46, -18, 22), (46, -18, 22))}),
+    (T_CUT1 + 0.32, {"waist": [22, -10, 0], "chest": [16, -8, 0], **arms((46, -18, 22), (46, -18, 22))}),
+    (T_TORN, {"waist": [-8, 8, 0], "chest": [-20, 5, 0], **arms((46, -18, 22), (46, -18, 22))}),
+    (T_TORN + 0.30, {"waist": [-3, 4, 0], "chest": [-15, 2, 0], **arms((46, -18, 22), (46, -18, 22))}),
+    (T_TURN, {"waist": [10, 0, 0], "chest": [-4, 0, 0], **arms((42, -22, 20), (42, -22, 20))}),
     (T_CUT2, {"waist": [24, 10, 0], "chest": [14, -8, 0], **arms((54, 28, 52), (54, 22, 48))}),
     # Cut 02: Deep compression crouch -> both arms swing explosively UPWARD to drive backward rotation into horizontal flip!
     (T_COMPRESS, {"waist": [42, 0, 0], "chest": [26, 0, 0], **arms((64, -38, 66), (64, -38, 66))}),
@@ -195,16 +200,16 @@ BIKE_LEG_KEYS = [
     }),
     # Coil (T_CUT3 -> T_COCK): keep left leg elevated while folding right heel tight toward the glutes!
     (T_CUT3, {
-        "leg1L": [-64, 0, 14], "leg2L": [44, 0, 0], "leg3L": [46, 0, 0],
+        "leg1L": [-86, 0, 14], "leg2L": [52, 0, 0], "leg3L": [46, 0, 0],
         "leg1R": [ 26, 0, -14], "leg2R": [118, 0, 0], "leg3R": [60, 0, 0],
     }),
     (T_COCK, {
-        "leg1L": [-48, 0, 14], "leg2L": [38, 0, 0], "leg3L": [44, 0, 0],
-        "leg1R": [ 30, 0, -14], "leg2R": [126, 0, 0], "leg3R": [64, 0, 0],
+        "leg1L": [-82, 0, 14], "leg2L": [46, 0, 0], "leg3L": [44, 0, 0],
+        "leg1R": [ 34, 0, -14], "leg2R": [132, 0, 0], "leg3R": [64, 0, 0],
     }),
     # Acceleration (T_ACCEL): drive RIGHT THIGH upward FIRST while lower leg LAGS tightly bent behind!
     (T_ACCEL, {
-        "leg1L": [ 12, 0, 14], "leg2L": [30, 0, 0], "leg3L": [38, 0, 0],
+        "leg1L": [-20, 0, 14], "leg2L": [30, 0, 0], "leg3L": [38, 0, 0],
         "leg1R": [-46, -12, -12], "leg2R": [112, 0, 0], "leg3R": [66, 0, 0],
     }),
     # Extend the shin toward goal with the toes trailing clear of the ball.
@@ -241,6 +246,18 @@ BIKE_LEG_KEYS = [
         "leg1L": [-50, 0, 16], "leg2L": [82, 0, 0], "leg3L": [12, 0, 0],
         "leg1R": [-42, 0, -16], "leg2R": [72, 0, 0], "leg3R": [14, 0, 0],
     }),
+]
+
+
+# Chest-space upper arm and forearm directions while he wrenches the swirls open.
+TEAR_KEYS = [
+    (T_STOMP + 0.42, (0.45, -0.80, 0.30, -0.35, -0.35, 0.85)),
+    (T_CUT1, (0.30, -0.45, 0.84, -0.86, 0.22, 0.45)),
+    (T_CUT1 + 0.32, (0.62, -0.25, 0.74, -0.52, 0.55, 0.66)),
+    (T_TORN - 0.10, (0.92, 0.02, 0.38, 0.22, 0.72, 0.66)),
+    (T_TORN, (0.90, 0.40, -0.16, 0.78, 0.60, 0.16)),
+    (T_TURN, (0.92, 0.24, -0.10, 0.62, 0.72, 0.30)),
+    (T_CUT2, (0.92, -0.20, -0.10, 0.60, 0.50, 0.50)),
 ]
 
 
@@ -291,6 +308,15 @@ def player_track(body_nodes):
     for name, values in euler.items():
         node_r = next(n["r"] for n in body_nodes if n["name"] == name)
         joints[name]["r"] = [author.mul3(author.euler(v), node_r) for v in values]
+    tear = kit.pose_track([(k(t), list(pose)) for t, pose in TEAR_KEYS], FRAMES)
+    for f in range(k(T_STOMP + 0.42), k(T_CUT2)):
+        t = f / KF
+        weight = smooth(span(t, T_STOMP + 0.42, T_CUT1 - 0.04)) * (1 - smooth(span(t, T_TURN - 0.06, T_TURN + 0.20)))
+        strain = span(t, T_CUT1, T_TORN) * (1 - smooth(span(t, T_TORN + 0.24, T_TURN)))
+        for sign in (1, -1):
+            shiver = 0.07 * strain * math.sin(t * 96 + sign)
+            pose = add3(tear[f][:3], [0, shiver, 0]) + add3(tear[f][3:], [0, 0, shiver])
+            kit.pose_arm(joints, sign, f, pose, weight)
     # Pre-populate clean anatomical FK bicycle kick & back-landing leg rotations from T_LEAP through T_END!
     for name, values in bike_euler.items():
         node_r = next(n["r"] for n in body_nodes if n["name"] == name)
@@ -338,7 +364,9 @@ def player_track(body_nodes):
             stomp_dip = -5.0 * scale * pulse(t, T_STOMP + 0.10, 0.12, 0.48)
             stance_dip = -1.2 * scale * smooth(span(t, T_CUT1 - 0.10, T_CUT1 + 0.16))
             turn_dip = -1.6 * scale * smooth(span(t, T_TURN - 0.10, T_TURN + 0.20))
-            waist_dy = lift_rise + stomp_dip + stance_dip + turn_dip
+            gather = smooth(span(t, T_STOMP + 0.56, T_CUT1)) * (1 - ease_in(span(t, T_CUT1 + 0.16, T_TORN), 1.8))
+            heave = 0.9 * scale * pulse(t, T_TORN + 0.04, 0.14, 0.40)
+            waist_dy = lift_rise + stomp_dip + stance_dip + turn_dip - 2.8 * scale * gather + heave
         elif t < T_COMPRESS:
             u = smooth(span(t, T_CUT2, T_COMPRESS))
             root_t = [0.0, 0.0, lerp(0.0, 1.2, u)]
@@ -474,7 +502,7 @@ def player_track(body_nodes):
             u = smooth(span(t, T_STOMP, T_CUT1))
             gaze, weight = [0.0, lerp(14.0, 26.0, u), 32.0], 0.50
         elif t < T_TURN - 0.04:
-            gaze, weight = [0.0, 22.0, 36.0], 0.55
+            gaze, weight = [0.0, lerp(4.0, 24.0, ease_in(span(t, T_CUT1, T_TORN), 2)), 36.0], 0.7
         elif t < T_CUT2 + 0.08:
             # The eyes find the goal line first, then the shoulders catch up.
             glance = 26.0 * pulse(t, T_TURN + 0.10, 0.12, 0.20)
@@ -843,21 +871,21 @@ def void_swirls_effect(eyes):
                 part.billboard(f, pos, eye, (1.8 + 1.8 * (1.0 - age)), 26 * math.sin(math.pi * age), 240.0 * t + i * 45)
 
         # Cuts 01-03: The FIVE spiralling black-cored bluish-purple void swirls!
-        # They stay in the arch until T_LEAP, then accelerate rapidly so they COMPLETE merging right at T_IMPACT!
+        # They stay in the arch until T_DRAW, then accelerate rapidly so they COMPLETE merging right at T_IMPACT!
         if T_SWIRL0 <= t <= T_IMPACT + 0.02:
             for i in range(5):
                 born = T_SWIRL0 + i * SWIRL_STEP
                 if t < born:
                     continue
                 pop = ease_out(span(t, born, born + 0.16), 2.5)
-                if t < T_LEAP:
+                if t < T_DRAW:
                     pos = swirl_arch_pos(i)
                     pos[1] += 0.9 * math.sin(t * 4.5 + i * 1.1)
                     sz = 13.8 * pop * (1.0 + 0.06 * math.sin(t * 8.0 + i))
                     alpha = 29 * pop
                 else:
-                    # Accelerate inward from T_LEAP -> T_IMPACT so the merge finishes at the EXACT moment of kick impact!
-                    u_raw = span(t, T_LEAP, T_IMPACT)
+                    # Accelerate inward from T_DRAW -> T_IMPACT so the merge finishes at the EXACT moment of kick impact!
+                    u_raw = span(t, T_DRAW, T_IMPACT)
                     u_sw = ease_in(u_raw, 1.35)
                     pos = swirl_sweep_pos(i, u_sw)
                     prev = swirl_sweep_pos(i, max(0.0, u_sw - 0.14))
@@ -1346,7 +1374,7 @@ SOUND_INDEX = {name: i + 1 for i, (name, _) in enumerate(SOUND_MIXES)}
 CUES = [
     ("00", T_STOMP - 0.04, "stomp_hit"),
     ("01", T_SWIRL0 - 0.03, "swirls_5x"),
-    ("02", T_LEAP - 0.03, "orb_merge"),
+    ("02", T_DRAW - 0.03, "orb_merge"),
     ("03", T_IMPACT - 0.04, "kick_pressure"),
     ("04", T_CUT4, "beam_release"),
 ]

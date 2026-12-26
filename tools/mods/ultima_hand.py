@@ -121,6 +121,7 @@ T_EMIT = 1.48           # Right arm rockets UP & FORWARD unballing fist -> emera
 T_HAND_OPEN = 1.92      # Giant glowing hand explodes to heroic scale with all 5 fingers snapped wide open
 
 T_SHOT_RUSH = 2.66      # Brief 0.44 s front-left light-stream showcase -> speedlines SNAP ON & cut to side-3/4 clash!
+T_DRAW_BACK = 2.86      # Palm loaded behind the shoulder as the ball rushes in
 T_IMPACT = 3.05         # Ball SMASHES squarely onto the front surface of the glowing palm!
 T_SPLIT = 3.55          # Branch point (0.50 s explosive initial impact recoil before outcome cut)
 
@@ -206,6 +207,13 @@ def _aim_right_arm(chest_world_r, aim_dir_world):
 
 # ---------------------------------------------------------------- keeper skeleton animation (22 joints + exact arm aim + grounded foot IK)
 
+# Chest-space upper arm and forearm directions; +X points out from the body.
+PALM_LOADED = (0.72, -0.10, -0.68, 0.10, 0.42, 0.90)
+BRACE = (0.10, -0.22, 0.97, -0.72, 0.12, 0.68)
+FIST_CRUSH = (0.62, -0.76, -0.18, 0.05, 0.45, 0.90)
+FIST_LOW = (0.60, -0.70, -0.40, -0.10, 0.10, 0.99)
+
+
 def _keeper_pose_main(t):
     """Snappy, grounded, centered Omega-energy keeper choreography."""
     p_coil = ease_out(span(t, T_COIL_START, T_COIL_PEAK), 2.1)
@@ -222,11 +230,19 @@ def _keeper_pose_main(t):
     p_settle = smooth(span(t, T_DISSIPATE_START + 0.04, T_SUCC_HOLD + 0.02))
     p_catch_snap = pulse(t, T_CATCH_SNAP, 0.05, 0.16)
 
+    # He drives the giant hand: load, slam into the ball, grind, then crush it with his own fist.
+    load = smooth(span(t, T_CUT2 + 0.10, T_DRAW_BACK)) * (1.0 - ease_in(span(t, T_DRAW_BACK, T_IMPACT), 1.7))
+    slam = ease_out(span(t, T_DRAW_BACK + 0.06, T_IMPACT + 0.04), 1.5) * (1.0 - p_settle)
+    grind = slam * (1.0 - smooth(span(t, T_CURL_START - 0.10, T_CURL_CLOSED)))
+    buckle = smooth(span(t, T_IMPACT + 0.10, T_CURL_START - 0.24)) * (1.0 - smooth(span(t, T_CURL_START - 0.24, T_CURL_START - 0.04)))
+    crush = ease_in(span(t, T_CURL_START - 0.02, T_CURL_CLOSED), 1.6) * (1.0 - smooth(span(t, T_DISSIPATE_START, T_SUCC_HOLD - 0.04)))
+    clench = crush * math.sin(t * 88.0) * (1.0 - smooth(span(t, T_DEAD_STOP + 0.10, T_DISSIPATE_START)))
+
     breath = math.sin(t * 2.8)
     vib = (math.sin(t * 94.0) + 0.42 * math.cos(t * 132.0)) * p_strain
 
     root_x = 0.0
-    root_z = GK_Z + 7.5 * p_lunge - 3.5 * p_skid + 2.0 * p_settle
+    root_z = GK_Z + 7.5 * p_lunge - 3.5 * p_skid - 3.0 * buckle - 1.5 * load + 2.5 * crush + 2.0 * p_settle
 
     wy = (
         lerp(10.5, 8.7, p_coil)
@@ -234,6 +250,7 @@ def _keeper_pose_main(t):
         + 0.4 * p_lunge
         - 0.65 * p_imp_shock
         - 0.35 * p_strain
+        - 0.5 * load - 0.8 * grind - 0.7 * buckle - 1.7 * crush
         + 0.55 * p_settle
         - 0.25 * p_catch_snap
         + 0.04 * breath * (1.0 - p_strain)
@@ -243,14 +260,19 @@ def _keeper_pose_main(t):
     waist_x = (
         lerp(12.0, 20.0, p_coil) + 10.0 * p_ant - 6.0 * p_lunge + 4.0 * p_emit_snap
         - 12.0 * p_imp_shock - 4.0 * p_strain + 8.0 * p_settle + 3.0 * p_catch_snap
+        - 8.0 * load + 14.0 * grind - 9.0 * buckle + 18.0 * crush + 2.6 * clench
     )
     waist_y = -32.0 * p_coil * (1.0 - p_lunge) - 8.0 * p_ant + 20.0 * p_lunge * (1.0 - p_settle) + 14.0 * p_settle
+    waist_y += -46.0 * load + 8.0 * grind - 34.0 * crush
     waist_z = -4.0 * p_coil * (1.0 - p_lunge) + 3.0 * p_lunge * (1.0 - p_settle) + 2.0 * p_settle
 
     chest_x = lerp(8.0, 12.0, p_coil) + 6.0 * p_ant - 4.0 * p_lunge - 8.0 * p_imp_shock + 4.0 * p_settle
     chest_y = -18.0 * p_coil * (1.0 - p_lunge) + 12.0 * p_lunge * (1.0 - p_settle) + 8.0 * p_settle
+    chest_x += -8.0 * load + 8.0 * grind + 6.0 * buckle + 14.0 * crush
+    chest_y += -24.0 * load + 6.0 * grind - 18.0 * crush
 
     head_x = lerp(-12.0, -18.0, p_coil) - 6.0 * p_lunge + 6.0 * p_imp_shock - 10.0 * p_settle + 4.0 * p_catch_snap
+    head_x += 12.0 * load - 14.0 * grind + 10.0 * buckle - 16.0 * crush
     head_y = -0.68 * (waist_y + chest_y)
 
     a1R_ready = [14.0, 26.0, 34.0]
@@ -272,7 +294,7 @@ def _keeper_pose_main(t):
     a2R = add3(a2R, [0.0, 14.0 * p_ant, 0.0])
     a2R_target = [
         0.0,
-        lerp(6.0, 16.0, p_settle) + 28.0 * p_curl_grip + 14.0 * p_stop_clench + 22.0 * p_imp_shock + 10.0 * p_strain + 2.6 * vib - 6.0 * p_catch_snap,
+        lerp(6.0, 16.0, p_settle) + 28.0 * p_curl_grip + 14.0 * p_stop_clench + 22.0 * p_imp_shock + 10.0 * p_strain + 22.0 * buckle + 2.6 * vib - 6.0 * p_catch_snap,
         0.0,
     ]
     a2R = lerp3(a2R, a2R_target, p_lunge)
@@ -315,7 +337,7 @@ def _keeper_pose_main(t):
     flutter = math.sin(t * 38.0) * (2.5 + 0.42 * blast_wind) * (1.0 - 0.75 * p_settle)
 
     fl_x = lerp(4.0, 3.1, p_lunge) + 0.2 * p_settle
-    fl_y = 1.45 + 2.4 * p_step_lift
+    fl_y = 1.45 + 2.4 * p_step_lift + 1.6 * pulse(t, T_DRAW_BACK + 0.06, 0.12, 0.11)
     fl_z = lerp(0.8, 4.1, p_lunge) - 0.4 * p_settle
 
     fr_x = lerp(-4.0, -3.1, p_lunge) - 0.2 * p_settle
@@ -333,6 +355,7 @@ def _keeper_pose_main(t):
         "arm1L": a1L, "arm2L": a2L, "arm3L": a3L,
         "arm1R_euler": a1R_euler, "arm1R_aim_dir": aim_dir, "arm1R_aim_w": arm_aim_w,
         "arm2R": a2R, "arm3R": a3R,
+        "arm_goals": [(-1, PALM_LOADED, load), (1, BRACE, grind), (-1, FIST_CRUSH, crush), (1, FIST_LOW, crush)],
         "hair": [blast_wind * 0.85 + flutter * 0.35, 0.0, flutter * 0.45],
         "mant": [blast_wind + flutter, 0.0, 0.0],
         "footL": [fl_x, fl_y, fl_z],
@@ -429,6 +452,9 @@ def build_keeper_joints(body_nodes):
             joints["arm1R"]["r"][f] = r_euler
         joints["arm2R"]["r"][f] = author.euler(p["arm2R"])
         joints["arm3R"]["r"][f] = author.euler(p["arm3R"])
+        for sign, directions, weight in p.get("arm_goals", ()):
+            if weight > 0.0:
+                kit.pose_arm(joints, sign, f, directions, weight)
 
         for jn in ("hailL", "hairR", "hair_buck"):
             if jn in joints:
@@ -507,7 +533,8 @@ def hand_state_at(f):
         palm_hero = [
             HAND_PALM_HERO[0],
             HAND_PALM_HERO[1] + 0.7 * math.sin(t * 5.0) * (1.0 - u_curl) - 1.0 * u_push + 0.6 * u_curl,
-            HAND_PALM_HERO[2] - 6.0 * u_push + 2.6 * u_curl,
+            HAND_PALM_HERO[2] - 6.0 * u_push + 2.6 * u_curl
+            - 5.0 * smooth(span(t, T_CUT2 + 0.10, T_DRAW_BACK)) + 8.0 * ease_in(span(t, T_DRAW_BACK, T_IMPACT), 1.7),
         ]
         palm_center = lerp3(fist_p, palm_hero, u_emit)
         if u_diss > 0.0:
@@ -723,6 +750,11 @@ def build_emerald_hand_pac():
 
 # ---------------------------------------------------------------- decisive, one-directional Level-5 anime camera cuts!
 
+# Off to the side, so the keeper stays in frame behind the hand through the clash and the crush.
+CLASH_EYE = [-60.0, 17.0, -424.0]
+CLASH_LOOK = [-1.0, 19.0, GK_Z + 30.0]
+
+
 def camera_at_frame(f):
     if not is_fail_frame(f):
         t = f / KF
@@ -772,9 +804,8 @@ def camera_at_frame(f):
                 look = lerp3([-1.5, 23.0, GK_Z + 36.0], [-1.5, 23.5, GK_Z + 38.0], u)
                 return eye, look
             u_imp = ease_out(span(t, T_SHOT_RUSH, T_IMPACT + 0.12), 1.7)
-            eye = lerp3([-62.0, 21.5, -402.0], [-56.0, 21.0, -412.0], u_imp)
-            _, _, _, _, palm_front, _, _, _, _, _ = hand_state_at(f)
-            look = add3(palm_front, [0.0, 0.0, 2.0])
+            eye = lerp3([-66.0, 19.5, -414.0], CLASH_EYE, u_imp)
+            look = lerp3([-1.5, 19.5, GK_Z + 34.0], CLASH_LOOK, u_imp)
             eye = add3(eye, shake(f, k(T_IMPACT), 6.5, decay=3.4, length=14))
             look = add3(look, shake(f, k(T_IMPACT), 2.8, decay=3.0, length=12))
             if t >= T_IMPACT + 0.10:
@@ -789,13 +820,13 @@ def camera_at_frame(f):
             u_hold = smooth(span(t, T_CURL_CLOSED, T_DISSIPATE_START))
             u_diss = smooth(span(t, T_DISSIPATE_START, T_SUCC_HOLD))
 
-            eye1 = lerp3([-54.0, 21.5, -408.0], [-42.0, 22.5, -400.0], u_clash)
-            eye2 = lerp3(eye1, [-27.0, 22.8, -393.0], u_curl)
-            eye3 = lerp3(eye2, [-23.0, 22.5, -401.0], u_hold)
-            eye = lerp3(eye3, [20.0, 16.5, -448.0], u_diss)
+            eye1 = lerp3(CLASH_EYE, [-56.0, 15.0, -427.0], u_clash)
+            eye2 = lerp3(eye1, [-56.0, 15.0, -422.0], u_curl)
+            eye3 = lerp3(eye2, [-53.0, 15.0, -425.0], u_hold)
+            eye = lerp3(eye3, [-25.0, 16.0, -444.0], u_diss)
 
-            bpos = ball_pos_at(f)
-            look = lerp3(bpos, [-0.5, 15.5, GK_Z + 10.0], u_diss * 0.72)
+            look = lerp3(CLASH_LOOK, [-1.0, 18.0, GK_Z + 31.0], u_curl)
+            look = lerp3(look, [-0.5, 15.5, GK_Z + 10.0], u_diss)
 
             if t < T_DEAD_STOP:
                 amp = 1.15 * (1.0 - 0.3 * u_curl)
@@ -816,9 +847,9 @@ def camera_at_frame(f):
     dt = fail_dt(f)
     u_strain = smooth(span(dt, 0.0, FAIL_SHATTER_DT))
     u_after = ease_out(span(dt, FAIL_SHATTER_DT, FAIL_DUR), 1.85)
-    eye = lerp3([-54.0, 21.5, -406.0], [-44.0, 20.5, -398.0], u_strain)
+    eye = lerp3(CLASH_EYE, [-54.0, 15.0, -426.0], u_strain)
     eye = lerp3(eye, [16.0, 24.0, -346.0], u_after)
-    look = lerp3([HAND_PALM_HERO[0], HAND_PALM_HERO[1], HAND_PALM_HERO[2]], [14.0, 18.0, GK_Z + 12.0], u_after)
+    look = lerp3(CLASH_LOOK, [14.0, 18.0, GK_Z + 12.0], u_after)
     eye = add3(eye, shake(f, F_FAIL_0 + k(FAIL_CRACK_DT), 3.6, decay=2.5, length=9))
     eye = add3(eye, shake(f, F_FAIL_0 + k(FAIL_SHATTER_DT), 8.5, decay=4.2, length=18))
     look = add3(look, shake(f, F_FAIL_0 + k(FAIL_SHATTER_DT), 3.8, decay=3.6, length=15))
