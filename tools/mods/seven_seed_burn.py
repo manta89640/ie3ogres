@@ -170,11 +170,8 @@ def _keeper_pose_main(t):
     breath = math.sin(t * 3.0)
     vib = (math.sin(t * 88.0) + 0.4 * math.cos(t * 124.0)) * p_strain
 
-    # Keep the still poses alive: breathing, a start at each seed, and the caught ball's weight.
+    # Keep the still poses alive: a bowed, breathing prayer and the caught ball's weight.
     praying = smooth(span(t, T_PRAY_CLASP - 0.10, T_PRAY_CLASP + 0.20)) * (1.0 - smooth(span(t, T_OPEN_START - 0.30, T_OPEN_START - 0.10)))
-    starts = [pulse(t, spawn + 0.07, 0.07, 0.26) for spawn in SEED_SPAWN_T]
-    start = praying * max(starts)
-    glance = praying * sum(p * rest[0] / 15.6 for p, rest in zip(starts, SEED_REST_POS))
     sway = praying * math.sin((t - T_PRAY_CLASP) * 4.2)
     roaring = p_open * (1.0 - smooth(span(t, T_CONV_START, T_CONV_START + 0.20)))
     heave = roaring * math.sin((t - T_IGNITE) * 10.5)
@@ -200,7 +197,7 @@ def _keeper_pose_main(t):
         + 0.45 * p_stop
         + 2.25 * p_end
         + 0.02 * breath * p_open
-        - 0.12 * (praying + sway) - 0.30 * start
+        - 0.12 * (praying + sway)
         + 0.16 * heave
         - 0.80 * weight + 0.24 * pant
     )
@@ -226,7 +223,7 @@ def _keeper_pose_main(t):
         - 5.0 * p_strain
         + 4.0 * p_stop
         - 4.0 * p_end
-        + 1.6 * sway - 1.5 * start
+        + 1.6 * sway
         + 7.0 * weight + 2.4 * pant
     )
     chest_x = (
@@ -239,7 +236,7 @@ def _keeper_pose_main(t):
         - 4.0 * p_strain
         + 4.0 * p_stop
         - 4.0 * p_end
-        - 3.4 * sway - 6.0 * start
+        - 3.4 * sway
         - 3.0 * heave
         + 6.0 * weight - 7.5 * pant
     )
@@ -253,7 +250,7 @@ def _keeper_pose_main(t):
         + 6.0 * p_strain
         - 4.0 * p_stop
         + 2.0 * p_end
-        + 1.6 * sway - 9.0 * start
+        + 1.8 * sway
         + 2.4 * heave
         + 5.0 * weight + 4.0 * pant
     )
@@ -341,8 +338,8 @@ def _keeper_pose_main(t):
         "root_z": GK_Z + root_z_skid,
         "waist_t": [0.0, wy, wz],
         "waist_r": [waist_x + 2.4 * vib, waist_y, 2.2 * vib],
-        "chest_r": [chest_x + 2.8 * vib, -waist_y * 0.65 + 4.0 * glance, -1.8 * vib],
-        "head_r": [head_x + 2.0 * vib, -waist_y * 0.35 + 13.0 * glance, 0.0],
+        "chest_r": [chest_x + 2.8 * vib, -waist_y * 0.65, -1.8 * vib],
+        "head_r": [head_x + 2.0 * vib, -waist_y * 0.35, 0.0],
         "arm1L": a1L, "arm2L": a2L, "arm3L": a3L,
         "arm1R": a1R, "arm2R": a2R, "arm3R": a3R,
         "hair": [blast_wind * 0.8 + flutter * 0.35, 0.0, flutter * 0.45],
