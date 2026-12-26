@@ -1,6 +1,6 @@
 """Validate the installed Resonance clips, kick alignment and HOME phrase timing."""
 
-from math import dist
+from math import atan2, degrees, dist
 import struct
 from unittest.mock import patch
 
@@ -179,6 +179,16 @@ def test_contact():
         for axis in (0, 2):
             sweep = [hip[axis]-palm[axis] for hip in hips]
             assert min(sweep) < -3 and max(sweep) > 3
+        for chain, local in ((boots["R"], move.INSTEP), (boots["L"], move.INSTEP), (hand, (0, 0, 0))):
+            angles = []
+            for f in range(move.TURN, move.EXIT+1):
+                x, _, z = move.sub3(point(chain, f, local), palm)
+                angles.append(degrees(atan2(z, -x)))
+            steps = [(b-a+180)%360-180 for a, b in zip(angles, angles[1:])]
+            assert min(steps) > 0, (size, chain[0], min(steps))
+            assert all(abs(a-b) < 5 for a, b in zip(steps, steps[1:])), (size, chain[0])
+        approach = [dist(point(boots["R"], f, move.INSTEP), ball[f]) for f in range(move.HIT-15, move.HIT+1)]
+        assert all(a > b for a, b in zip(approach, approach[1:])), size
         for (t, _, _), side in zip(move.ROLLS, "RLRLRLR", strict=True):
             for f in range(t, t+3):
                 assert dist(point(boots[side], f, move.SOLE), move.add3(ball[f], [0, 2, 0])) < .015
