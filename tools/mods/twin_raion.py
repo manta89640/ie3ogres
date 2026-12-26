@@ -60,6 +60,8 @@ T_REFORM = 7.22
 T_DISSIPATE = 7.80
 T_DISS_END = 8.18
 
+T_PUSH = (7.94, 8.05)
+FALL_GRAVITY = 300.0
 T_BALL_BOUNCE = 8.80
 T_LAND_L1 = 8.85
 T_LAND_L2 = 8.95
@@ -465,17 +467,29 @@ def ball_track():
 
 def _rider_keys(idx):
     t_land = T_LAND_L1 if idx == 0 else T_LAND_L2
+    push = T_PUSH[idx]
     sgn = 1.0 if idx == 0 else -1.0
     arms = base_raion.arms
+
+    def reach(high, low):
+        """Throw one arm overhead and trail the other."""
+        sides = (("L", -1, high), ("R", 1, low)) if idx == 0 else (("L", -1, low), ("R", 1, high))
+        return {f"arm{part}{side}": [0, sign * forward, sign * down] if part == 1 else [0, sign * elbow, 0]
+                for side, sign, (down, forward, elbow) in sides for part in (1, 2)}
+
     return [
         (0.00,          {"waist": [40, 0, 0],     "chest": [16, 0, 0],   **arms((30, 60, 58), (30, 60, 58))}),
         (2.00,          {"waist": [38, 0, 0],     "chest": [14, 0, 0],   **arms((28, 58, 54), (28, 58, 54))}),
         (T_COIL,        {"waist": [42, 0, 0],     "chest": [16, 0, 0],   **arms((28, 60, 60), (28, 60, 60))}),
         (T_TRANSFORM,   {"waist": [50, -4*sgn, 0],"chest": [20, 4*sgn, 0],**arms((26, 64, 72), (26, 64, 72))}),
         (T_REFORM,      {"waist": [30, 0, 0],     "chest": [12, 0, 0],   **arms((30, 56, 48), (30, 56, 48))}),
-        (T_DISSIPATE,   {"waist": [32, 0, 0],     "chest": [12, 0, 0],   **arms((34, 48, 44), (34, 48, 44))}),
-        (T_DISS_END,    {"waist": [26, 0, 0],     "chest": [10, 0, 0],   **arms((36, 32, 42), (36, 32, 42))}),
-        (t_land - 0.06, {"waist": [18, -4*sgn, 0],"chest": [8, 4*sgn, 0],**arms((42, 22, 48), (40, -14, 52))}),
+        (push - 0.22,   {"waist": [32, 0, 0],     "chest": [12, 0, 0],   **arms((34, 48, 44), (34, 48, 44))}),
+        (push - 0.03,   {"waist": [48, 0, 0],     "chest": [22, 0, 0],   **arms((46, -32, 40), (46, -32, 40))}),
+        (push + 0.11,   {"waist": [-4, 5*sgn, 0], "chest": [-10, 0, 0],  **reach((-42, 30, 28), (-20, 34, 34))}),
+        (push + 0.33,   {"waist": [36, 10*sgn, 5*sgn], "chest": [27, -6*sgn, 0], **arms((44, 50, 78), (40, 44, 70))}),
+        (push + 0.46,   {"waist": [30, 12*sgn, 5*sgn], "chest": [20, -8*sgn, 0], **arms((38, 40, 70), (34, 34, 64))}),
+        (push + 0.68,   {"waist": [4, -10*sgn, -5*sgn], "chest": [-6, 8*sgn, 0], **reach((-46, 16, 36), (30, -28, 48))}),
+        (t_land - 0.06, {"waist": [14, -4*sgn, 0],"chest": [6, 4*sgn, 0],**reach((-24, 22, 40), (24, -18, 44))}),
         (t_land,        {"waist": [26, -8*sgn, 2*sgn],"chest": [12, 6*sgn, 0],**arms((40, 30, 56), (38, -20, 58))}),
         (t_land + 0.16, {"waist": [36, -12*sgn, 3*sgn],"chest": [18, 8*sgn, 2*sgn],**arms((44, -22, 62), (34, 44, 44))}),
         (t_land + 0.48, {"waist": [14, 10*sgn, 0],"chest": [4, -6*sgn, 0],**arms((52, 16, 42), (50, -10, 40))}),
@@ -505,9 +519,13 @@ def rider_root_pos(idx, t, rig):
     lk_rel = lion_skeleton(idx, T_DISSIPATE)
     rel_p = [lk_rel["saddle"][0], lk_rel["saddle"][1] - rig["hip_y"] + 1.5 * s, lk_rel["saddle"][2]]
     if t < t_land:
+        push = T_PUSH[idx]
+        rel_p[1] -= 22.0 * (min(t, push) - T_DISSIPATE)
+        air, flight = max(0.0, t - push), t_land - push
+        rise = 0.5 * FALL_GRAVITY * flight - rel_p[1] / flight
         u = span(t, T_DISSIPATE, t_land)
-        y = lerp(rel_p[1], 0.0, u * u) + 5.8 * u * (1.0 - u)
-        return [lerp(rel_p[0], land_pt[0], smooth(u)), max(0.0, y), lerp(rel_p[2], land_pt[2], ease_out(u, 1.25))]
+        return [lerp(rel_p[0], land_pt[0], u), rel_p[1] + rise * air - 0.5 * FALL_GRAVITY * air * air,
+                lerp(rel_p[2], land_pt[2], u)]
 
     skid = 4.6 * ease_out(span(t, t_land, t_land + 0.34), 2.3)
     return [land_pt[0], 0.0, land_pt[2] + skid]
@@ -529,6 +547,21 @@ def rider_track(idx, body_nodes):
         for f, eul in enumerate(kit.pose_track(keys, FRAMES)):
             joints[nm]["r"][f] = author.euler(eul)
 
+    push = T_PUSH[idx]
+    lead = "L" if idx == 0 else "R"
+    air_feet, air_toes = {}, {}
+    for side, sign, z_off, t_touch in (("L", 1.0, -2.2, t_land + 0.06), ("R", -1.0, 2.6, t_land)):
+        tuck = (3.7, 2.6) if side == lead else (4.6, 0.4)
+        air_feet[side] = kit.pose_track([(k(t), [sign * x, rig["hip_y"] - y * s, z * s]) for t, x, y, z in (
+            (push, 5.5 * max(0.85, s), 4.4, -2.0),
+            (push + 0.12, hip_x + 0.8 * s, 8.3, -3.0),
+            (push + 0.33, hip_x + 0.9 * s, *tuck),
+            (push + 0.50, hip_x + 1.0 * s, tuck[0] + 0.3, tuck[1]),
+            (push + 0.72, hip_x + 1.4 * s, 7.6 if side == lead else 5.6, 0.6 * z_off))]
+            + [(k(t_touch), [sign * (hip_x + 1.5 * s), ankle_h, z_off * s])], FRAMES)
+        air_toes[side] = kit.pose_track([(k(t), [pitch, 0.0, 0.0]) for t, pitch in (
+            (push, 20.0), (push + 0.12, 52.0), (push + 0.36, 24.0), (t_touch, 2.0))], FRAMES)
+
     for f in range(FRAMES):
         t = f / KF
         joints["root"]["t"][f] = rider_root_pos(idx, t, rig)
@@ -537,7 +570,7 @@ def rider_track(idx, body_nodes):
             yaw_deg = lerp(0.0, -14.0 * sgn, smooth(span(t, t_land + 0.08, t_land + 0.48)))
         joints["root"]["r"][f] = kit.yaw(yaw_deg)
 
-        dy = -0.9 - 4.2 * pulse(t, t_land + 0.16, 0.14, 0.38)
+        dy = -0.9 - 5.4 * pulse(t, t_land + 0.12, 0.12, 0.40) - 2.0 * pulse(t, push, 0.18, 0.08)
         if t >= t_land + 0.42:
             dy = lerp(dy, -1.4, smooth(span(t, t_land + 0.42, t_land + 0.65)))
         joints["waist"]["t"][f][1] = rig["waist_y"] + dy * s
@@ -558,7 +591,7 @@ def rider_track(idx, body_nodes):
         def to_local(wp):
             return kit.apply3(sub3(wp, rp), rr_inv)
 
-        if t < T_DISS_END + 0.04:
+        if t < push:
             w_out = 5.5 * max(0.85, s)
             y_loc = rig["hip_y"] - 4.4 * s
             z_b = -2.0 * s
@@ -570,13 +603,11 @@ def rider_track(idx, body_nodes):
                 base_raion.solve_leg_ik(joints, side, f, [sign * w_out, y_loc, z_b], [sign * 0.62, 0.28, 0.72],
                                         air_foot_euler=[20.0, -sign * 10.0, 0.0], air_weight=1.0)
         elif t < t_land + 0.06:
-            for side, sign, z_off, t_touch in (("L", 1.0, -2.2, t_land + 0.06), ("R", -1.0, 2.6, t_land)):
-                u = smooth(span(t, T_DISS_END + 0.04, t_touch))
-                ride_loc = [sign * 5.5 * max(0.85, s), rig["hip_y"] - 4.4 * s, -2.0 * s]
-                land_loc = [sign * (hip_x + 1.5 * s), ankle_h, z_off * s]
+            for side, sign, t_touch in (("L", 1.0, t_land + 0.06), ("R", -1.0, t_land)):
+                u = smooth(span(t, push, push + 0.30))
                 pole = [sign * lerp(0.62, 0.18, u), lerp(0.28, 0.34, u), lerp(0.72, 0.92, u)]
-                base_raion.solve_leg_ik(joints, side, f, lerp3(ride_loc, land_loc, u), pole,
-                                        air_foot_euler=[lerp(20.0, 4.0, u), 0.0, 0.0], air_weight=1.0 - u)
+                base_raion.solve_leg_ik(joints, side, f, air_feet[side][f], pole, air_foot_euler=air_toes[side][f],
+                                        air_weight=1.0 - smooth(span(t, t_touch - 0.14, t_touch)))
         else:
             for side, sign, z_off in (("L", 1.0, -2.2), ("R", -1.0, 2.6)):
                 wf = [rp[0] + sign * (hip_x + 1.5 * s), ankle_h, rp[2] + z_off * s]
@@ -907,7 +938,9 @@ def camera_at(cut_nn, t):
     mid = [0.0, 0.0, 0.0]
     for offset, weight in ((-.10, .25), (0, .5), (.10, .25)):
         sample = max(T_REFORM + .05, t + offset)
-        pair = lerp3(rider_root_pos(0, sample, rig), rider_root_pos(1, sample, rig), .5)
+        riders = [rider_root_pos(i, sample, rig) for i in (0, 1)]
+        pair = lerp3(*riders, .5)
+        pair[1] += .3 * abs(riders[0][1] - riders[1][1])
         mid = add3(mid, scale3(pair, weight))
 
     arc = smooth(span(t, a, T_DISS_END))
@@ -917,7 +950,8 @@ def camera_at(cut_nn, t):
     look = [0, mid[1] + 8 + 3 * descend - settle, look_z - 11 * settle]
     eye = [lerp(-18, -27, arc) + 20 * descend + 5 * settle,
            mid[1] + lerp(-16, 16, smooth(span(t, T_REFORM, T_DISS_END))) + 4 * descend,
-           lerp(mid[2] + 95 - 14 * arc, LAND_Z + 73, descend) - 11 * settle]
+           lerp(mid[2] + 95 - 14 * arc, LAND_Z + 73, descend) - 11 * settle
+           + 15 * pulse(t, T_LAND_L1 - .06, .55, .50)]
     for beat, amplitude, length in ((T_REFORM, 2.2, 9), (T_DISSIPATE, 3.8, 12),
                                     (T_LAND_L1, 1.1, 9), (T_LAND_L2, .9, 8)):
         eye = add3(eye, kit.shake(t * KF, beat * KF, amplitude, decay=2.8, length=length))

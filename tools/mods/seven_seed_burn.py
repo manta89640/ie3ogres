@@ -170,6 +170,18 @@ def _keeper_pose_main(t):
     breath = math.sin(t * 3.0)
     vib = (math.sin(t * 88.0) + 0.4 * math.cos(t * 124.0)) * p_strain
 
+    # Keep the still poses alive: breathing, a start at each seed, and the caught ball's weight.
+    praying = smooth(span(t, T_PRAY_CLASP - 0.10, T_PRAY_CLASP + 0.20)) * (1.0 - smooth(span(t, T_OPEN_START - 0.30, T_OPEN_START - 0.10)))
+    starts = [pulse(t, spawn + 0.07, 0.07, 0.26) for spawn in SEED_SPAWN_T]
+    start = praying * max(starts)
+    glance = praying * sum(p * rest[0] / 15.6 for p, rest in zip(starts, SEED_REST_POS))
+    sway = praying * math.sin((t - T_PRAY_CLASP) * 4.2)
+    roaring = p_open * (1.0 - smooth(span(t, T_CONV_START, T_CONV_START + 0.20)))
+    heave = roaring * math.sin((t - T_IGNITE) * 10.5)
+    holding = smooth(span(t, T_ERUPT_END + 0.12, T_ERUPT_END + 0.36))
+    pant = holding * math.sin((t - T_ERUPT_END) * 7.4) * lerp(1.0, 0.62, span(t, T_ERUPT_END, T_END))
+    weight = pulse(t, T_ERUPT_END + 0.26, 0.18, 0.34)
+
     # 12-unit backward cleat skid on impact, holding strong as the ball stops dead in Endou's hands!
     root_z_skid = -12.0 * p_skid + 2.0 * p_stop + 2.0 * p_end
 
@@ -188,6 +200,9 @@ def _keeper_pose_main(t):
         + 0.45 * p_stop
         + 2.25 * p_end
         + 0.02 * breath * p_open
+        - 0.12 * (praying + sway) - 0.30 * start
+        + 0.16 * heave
+        - 0.80 * weight + 0.24 * pant
     )
     wz = (
         0.0
@@ -211,6 +226,8 @@ def _keeper_pose_main(t):
         - 5.0 * p_strain
         + 4.0 * p_stop
         - 4.0 * p_end
+        + 1.6 * sway - 1.5 * start
+        + 7.0 * weight + 2.4 * pant
     )
     chest_x = (
         lerp(14.0, 8.0, p_pray)
@@ -222,6 +239,9 @@ def _keeper_pose_main(t):
         - 4.0 * p_strain
         + 4.0 * p_stop
         - 4.0 * p_end
+        - 3.4 * sway - 6.0 * start
+        - 3.0 * heave
+        + 6.0 * weight - 7.5 * pant
     )
     head_x = (
         lerp(-18.0, 26.0, p_pray)
@@ -233,6 +253,9 @@ def _keeper_pose_main(t):
         + 6.0 * p_strain
         - 4.0 * p_stop
         + 2.0 * p_end
+        + 1.6 * sway - 9.0 * start
+        + 2.4 * heave
+        + 5.0 * weight + 4.0 * pant
     )
     waist_y = (12.0 * p_conv + 4.0 * p_stop) * (1.0 - p_end)
 
@@ -293,6 +316,8 @@ def _keeper_pose_main(t):
     a2L = lerp3(a2L, a2_hold, p_end)
     a3L = lerp3(a3L, a3_hold, p_end)
 
+    a1L = add3(a1L, [0.0, 3.0 * heave, 3.5 * heave - 9.0 * weight - 3.6 * pant])
+
     a1R = [a1L[0], -a1L[1], -a1L[2]]
     a2R = [a2L[0], -a2L[1], -a2L[2]]
     a3R = [a3L[0], -a3L[1], -a3L[2]]
@@ -316,8 +341,8 @@ def _keeper_pose_main(t):
         "root_z": GK_Z + root_z_skid,
         "waist_t": [0.0, wy, wz],
         "waist_r": [waist_x + 2.4 * vib, waist_y, 2.2 * vib],
-        "chest_r": [chest_x + 2.8 * vib, -waist_y * 0.65, -1.8 * vib],
-        "head_r": [head_x + 2.0 * vib, -waist_y * 0.35, 0.0],
+        "chest_r": [chest_x + 2.8 * vib, -waist_y * 0.65 + 4.0 * glance, -1.8 * vib],
+        "head_r": [head_x + 2.0 * vib, -waist_y * 0.35 + 13.0 * glance, 0.0],
         "arm1L": a1L, "arm2L": a2L, "arm3L": a3L,
         "arm1R": a1R, "arm2R": a2R, "arm3R": a3R,
         "hair": [blast_wind * 0.8 + flutter * 0.35, 0.0, flutter * 0.45],

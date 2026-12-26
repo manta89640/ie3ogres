@@ -139,7 +139,7 @@ def kp2_vanilla_frame(t):
 
 def screw_frame_at(t):
     if t < T_WHIP_START:
-        return lerp(55.5, 61.5, ease_out(span(t, T_CUT3, T_WHIP_START), 1.45))
+        return lerp(43.0, 61.5, span(t, T_CUT3, T_WHIP_START))
     if t < T_IMPACT:
         return lerp(61.5, 65.8, ease_in(span(t, T_WHIP_START, T_IMPACT), 3.0))
     if t < T_HITSTOP:
