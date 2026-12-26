@@ -18,7 +18,7 @@ import zeal_beyond_art as art
 NAME = "ゼアルビヨンド"
 SLOT, ACT, BANK = 492, 109730, "3D_9730"
 CROSS, ASCEND, AWAKEN = 91, 101, 119
-TUCK, EXTEND, HIT, RELEASE = 173, 178, 181, 194
+TUCK, EXTEND, HIT, RELEASE = 173, 176, 181, 194
 TRACK, RUSH, END = RELEASE+19, RELEASE+36, RELEASE+59
 CUTS = [("00", 0, 43), ("01", 44, 65), ("02", 66, 100), ("03", 101, 134),
         ("04", 135, 159), ("05", 160, TRACK-1), ("06", TRACK, RUSH-1), ("07", RUSH, END)]
@@ -168,18 +168,19 @@ def player(size):
         joints[name]["r"] = [euler(v) for v in kit.pose_track(keys, FRAMES)]
 
     pose("waist", (70, [0, 0, 0]), (81, [-6, -17, 5]), (96, [21, 7, -4]), (106, [-10, -3, 2]),
-         (124, [0, 0, 0]), (155, [1, 0, 0]), (163, [15, -36, -7]), (169, [-14, -50, -16]), (173, [-34, -49, -22]),
-         (EXTEND, [-42, -50, -20]), (HIT, [-17, 9, -10]), (185, [-12, 18, -7]),
+         (124, [0, 0, 0]), (155, [1, 0, 0]), (163, [15, -36, -7]), (169, [-14, -50, -16]), (173, [-36, -45, -22]),
+         (177, [-40, -31, -16]), (HIT, [-17, 9, -10]), (185, [-12, 18, -7]),
          (RELEASE, [-8, 24, -5]), (RELEASE+6, [18, 53, 9]), (RELEASE+15, [36, 99, 30]))
     pose("chest", (68, [3, 0, 0]), (80, [-12, -10, 4]), (91, [4, 11, 1]), (97, [14, 1, 2]),
          (106, [-10, -4, -3]), (126, [0, 0, 0]), (147, [1, 0, 0]), (154, [8, -15, -7]), (163, [-16, 30, 5]),
-         (171, [26, 36, 6]), (EXTEND, [32, 34, 12]), (HIT, [-12, -28, -14]),
+         (171, [26, 36, 6]), (176, [25, 22, 11]), (HIT, [-12, -28, -14]),
          (184, [-17, -39, -15]), (190, [-6, -33, -9]), (RELEASE, [0, -30, -7]),
          (RELEASE+10, [26, -42, 11]))
     pose("leg1R", (98, [1, 0, -6]), (113, [5, -4, -9]), (139, [-8, -4, -6]), (156, [-53, 2, -15]),
          (164, [-87, -6, -12]))
     pose("leg2R", (98, [5, 0, 0]), (116, [21, 0, 0]), (139, [8, 0, 0]), (160, [62, 0, 0]), (164, [88, 0, 0]),
-         (171, [108, 0, 0]), (EXTEND, [114, 0, 0]), (179, [110, 0, 0]), (180, [88, 0, 0]), (HIT, [0, 0, 0]), (RELEASE, [0, 0, 0]),
+         (171, [108, 0, 0]), (176, [111, 0, 0]), (178, [105, 0, 0]),
+         (179, [95, 0, 0]), (180, [75, 0, 0]), (HIT, [0, 0, 0]), (RELEASE, [0, 0, 0]),
          (RELEASE+6, [16, 0, 0]), (RELEASE+14, [63, 0, 0]))
     pose("leg3R", (97, [0, 0, 0]), (122, [46, 0, 0]), (160, [46, 0, 0]), (165, [38, 0, 0]),
          (171, [-26, 0, 0]), (176, [-38, 0, 0]), (179, [-40, 0, 0]), (180, [-37, 0, 0]),
@@ -191,7 +192,7 @@ def player(size):
         (HIT, [-90, 0, 0]), (RELEASE, [-90, 0, 0]), (RELEASE+5, [-115, 4, 7]),
         (RELEASE+14, [-74, 54, 17])], FRAMES)
     pose("leg1L", (98, [3, 0, 6]), (117, [-13, 0, 7]), (145, [3, 0, 6]), (165, [14, 2, 20]),
-         (172, [0, 1, 15]), (EXTEND, [-14, 5, 17]), (HIT, [30, 6, 20]),
+         (172, [32, 1, 15]), (177, [49, 7, 17]), (HIT, [14, 6, 20]),
          (185, [36, 4, 16]), (RELEASE, [21, -6, 10]), (RELEASE+10, [57, -8, 7]))
     pose("leg2L", (98, [8, 0, 0]), (116, [34, 0, 0]), (144, [6, 0, 0]), (173, [64, 0, 0]),
          (HIT, [60, 0, 0]), (186, [52, 0, 0]), (RELEASE, [68, 0, 0]), (RELEASE+10, [85, 0, 0]))
@@ -212,32 +213,17 @@ def player(size):
          (176, [0, 59, -20]), (HIT, [0, 62, -12]), (184, [0, 34, -7]),
          (RELEASE, [0, 86, -36]), (RELEASE+4, [0, 87, -19]), (RELEASE+9, [0, 53, 0]))
     for f in range(FRAMES):
-        strain = ramp(f, 101, AWAKEN-1) * (1-ramp(f, AWAKEN-1, AWAKEN+3))
-        burst = pulse(f, AWAKEN+3, 4, 16)
-        seethe = ramp(f, AWAKEN+8, 140) * (1-ramp(f, 148, 160))
-        shiver = (2.6*strain + 1.1*seethe) * sin(f*2.6)
         walking = 1 - ramp(f, 68, 81)
         phase = pi * (f - FIRST_TOUCH - 3) / STEP
-        bob = (.95 + .55 * cos(2 * phase)) * walking
-        crouch = 1.35 * pulse(f, 96, 7, 6)
+        bob = (.56 + .32 * cos(2 * phase)) * walking
+        crouch = pulse(f, 96, 7, 6)
         if walking:
             for name in ("waist", "chest", "arm1L", "arm2L", "arm1R", "arm2R"):
                 track = joints[name]["r"]
                 track[f] = blend_rotation(track[f], walking_pose(walk, name, f), walking)
-            for side, sign in (("R", -1), ("L", 1)):
-                swing = 14 * sign * cos(phase)
-                for name, tense in (("arm1", [0, sign*(8 + swing), -sign*52]), ("arm2", [0, -sign*62, 0])):
-                    track = joints[name + side]["r"]
-                    track[f] = blend_rotation(track[f], euler(tense), .72*walking)
-        chest = joints["chest"]
-        waist["r"][f] = mul3(euler([8*walking + 15*strain - 9*burst + 4*seethe, 0, shiver*.6]), waist["r"][f])
-        chest["r"][f] = mul3(euler([7*walking + 20*strain - 20*burst + 5*seethe, shiver, 0]), chest["r"][f])
         w = waist["r"][f]
-        for side in "LR":
-            for name, bend in (("leg1", -46), ("leg2", 68)):
-                track = joints[name + side]["r"]
-                track[f] = mul3(euler([bend*strain, 0, 0]), track[f])
-        pitch = 9 + 6*walking - 13*ramp(f, 47, 54) + 22*strain - 24*burst + 5*seethe + 25*crouch - 12*pulse(f, 105, 5, 13) + 17*pulse(f, 137, 16, 12)
+        chest = joints["chest"]
+        pitch = 9 - 13*ramp(f, 47, 54) + 25*crouch - 12*pulse(f, 105, 5, 13) + 17*pulse(f, 137, 16, 12)
         gaze = euler([pitch + 12*ramp(f, 171, 182)+7*pulse(f, 187, 4, 7), -4*walking, 8*pulse(f, 175, 17, 9)])
         head = mul3(gaze, transpose(mul3(chest["r"][f], w)))
         joints["head"]["r"][f] = blend_rotation(head, euler([-7, 5, -5]), ramp(f, RELEASE-3, RELEASE+12))
@@ -272,7 +258,7 @@ def player(size):
     offsets = {}
     for f in range(TUCK, RELEASE+1):
         extension = span(f, EXTEND, HIT)
-        target = sub3(ball(max(f, HIT)), [0, 0, 2+13.5*(1-extension**2.2)])
+        target = sub3(ball(max(f, HIT)), [0, 0, 2+9.6*(1-extension**2.6)])
         offsets[f] = sub3(target, kit.world_point(joints, leg, f, SOLE))
     for f in range(159, FRAMES):
         adjust = offsets[max(TUCK, min(f, RELEASE))]

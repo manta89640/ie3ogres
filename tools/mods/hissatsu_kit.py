@@ -236,24 +236,6 @@ def aim(direction, up=(0.0, 1.0, 0.0)):
     return basis(x, cross(z, x), z)
 
 
-def aim_arm(sign, upper, forearm):
-    """Upper-arm and elbow rotations that point an arm along chest-space directions; +X is outward."""
-    upper = unit([sign * upper[0], *upper[1:]])
-    forearm = unit([sign * forearm[0], *forearm[1:]])
-    bend = dot(upper, forearm)
-    x = scale3(upper, sign)
-    z = unit(sub3(forearm, scale3(upper, bend)))
-    return basis(x, cross(z, x), z), author.axis(1, -sign * math.degrees(math.acos(bend)))
-
-
-def pose_arm(joints, sign, f, directions, weight):
-    """Blend an arm toward (upper, forearm) directions given as six numbers."""
-    side = "L" if sign > 0 else "R"
-    for name, turn in zip(("arm1", "arm2"), aim_arm(sign, directions[:3], directions[3:])):
-        track = joints[name + side]["r"]
-        track[f] = blend_rotation(track[f], turn, weight)
-
-
 # ---------------------------------------------------------------- files
 
 def write_pac(directory: Path, slots):
