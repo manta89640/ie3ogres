@@ -911,15 +911,13 @@ def leg_ik(joints, side, f, ankle, knee_dir, foot_rot):
     knee = add3(scale3(axis, run), scale3(out, math.sqrt(max(0.0, upper * upper - run * run))))
     shin_vec = sub3(scale3(axis, reach), knee)
 
+    x = unit(kit.cross(out, axis))
+
     def frame(bone):
         y = scale3(unit(bone), -1.0)
-        z = unit(sub3(out, scale3(y, kit.dot(out, y))))
-        return kit.basis(kit.cross(y, z), y, z)
+        return kit.basis(x, y, kit.cross(x, y))
 
-    thigh_w = frame(knee)
-    x = apply3([1.0, 0.0, 0.0], thigh_w)
-    y = scale3(unit(shin_vec), -1.0)
-    shin_w = kit.basis(x, y, kit.cross(x, y))
+    thigh_w, shin_w = frame(knee), frame(shin_vec)
     thigh["r"][f] = author.mul3(thigh_w, transpose(waist))
     shin["r"][f] = author.mul3(shin_w, transpose(thigh_w))
     foot["r"][f] = author.mul3(foot_rot, transpose(shin_w))

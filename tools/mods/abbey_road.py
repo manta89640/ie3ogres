@@ -213,7 +213,7 @@ def braking_step(slot, f, x, z, length, step):
     distances = [b[1] - a[1] for a, b in zip(roots, roots[1:])]
     reach = 0.52 * length
     plants = [min(0.5 * distance, reach) for distance in distances]
-    plants[-1] = distances[-1] - step / 2
+    plants[-1] = min(distances[-1] - step / 2, 0.68 * length)
     plants.append(step / 2)
     i = next(i for i, end in enumerate(BRAKE_CONTACTS[1:]) if f < end)
     x0, z0 = roots[i]
@@ -221,13 +221,14 @@ def braking_step(slot, f, x, z, length, step):
     stance = min(distances[i], plants[i] + reach)
     roll = span(travel, 0, stance)
     release = smooth(span(travel, stance, distances[i])) if stance < distances[i] else 0
+    lift = math.sin(math.pi * release) if i == len(distances) - 1 else release
     back = max(-reach, plants[i - 1] - distances[i - 1]) if i else -reach
     progress = travel / distances[i]
     return i + progress, {
         "carry": 1 - smooth(span(progress, 0, 0.55)) if i == 0 else 0,
         "lateral": (lerp(x0, roots[i + 1][0], 0.40) - x) * (1 - release),
         "support": plants[i] - min(stance, travel),
-        "release": release * length * 0.22,
+        "release": lift * length * 0.22,
         "roll": roll,
         "back": back,
         "forward": plants[i + 1],

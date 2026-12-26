@@ -274,6 +274,16 @@ def player_track(body_nodes):
     bike_leg_names = list(BIKE_LEG_KEYS[0][1].keys())
     bike_euler = {name: kit.pose_track([(k(t), p[name]) for t, p in BIKE_LEG_KEYS], FRAMES) for name in bike_leg_names}
 
+    # Wind up against the turn, then let the chest lead the hips and the arms trail behind.
+    for f in range(FRAMES):
+        t = f / KF
+        wind = pulse(t, T_TURN - 0.02, 0.20, 0.12)
+        lead = pulse(t, T_TURN + 0.15, 0.13, 0.20)
+        euler["chest"][f] = add3(euler["chest"][f], [7 * lead, 30 * lead - 15 * wind, -5 * lead])
+        euler["waist"][f] = add3(euler["waist"][f], [6 * lead, 9 * lead - 6 * wind, 6 * lead])
+        for side in "LR":
+            euler["arm1" + side][f] = add3(euler["arm1" + side][f], [0, 16 * wind - 34 * lead, 0])
+
     joints = {}
     for node in body_nodes:
         name = node["name"]
@@ -321,16 +331,18 @@ def player_track(body_nodes):
         if t < T_CUT2:
             # Shift pelvis clearly over left plant foot (+X) during high-knee stomp windup, then slam back down!
             shift_x = 2.8 * scale * pulse(t, T_LIFT + 0.06, 0.34, 0.24)
-            root_t = [shift_x, 0.0, 0.0]
+            turning = span(t, T_TURN, T_CUT2)
+            root_t = [shift_x - 1.4 * scale * math.sin(math.pi * turning), 0.0, 0.0]
             lift_rise = 1.2 * scale * pulse(t, T_LIFT + 0.06, 0.26, 0.14)
             # Heavy downward drive that continues compressing briefly AFTER T_STOMP contact!
             stomp_dip = -5.0 * scale * pulse(t, T_STOMP + 0.10, 0.12, 0.48)
             stance_dip = -1.2 * scale * smooth(span(t, T_CUT1 - 0.10, T_CUT1 + 0.16))
-            waist_dy = lift_rise + stomp_dip + stance_dip
+            turn_dip = -1.6 * scale * smooth(span(t, T_TURN - 0.10, T_TURN + 0.20))
+            waist_dy = lift_rise + stomp_dip + stance_dip + turn_dip
         elif t < T_COMPRESS:
             u = smooth(span(t, T_CUT2, T_COMPRESS))
             root_t = [0.0, 0.0, lerp(0.0, 1.2, u)]
-            waist_dy = lerp(-1.2 * scale, -4.8 * scale, u)
+            waist_dy = lerp(-2.8 * scale, -4.8 * scale, u)
         elif t < T_TOEOFF:
             # Explosive vertical drive OFF the right foot! Right foot stays planted until T_TOEOFF!
             u = span(t, T_COMPRESS, T_TOEOFF)
@@ -417,10 +429,16 @@ def player_track(body_nodes):
                 kit.place_foot(joints, "L", f, l_wide)
                 kit.place_foot(joints, "R", f, r_wide)
             elif t < T_CUT2:
-                u_t = span(t, T_TURN, T_CUT2)
-                step_lift = 1.6 * scale * math.sin(math.pi * u_t)
-                kit.place_foot(joints, "L", f, [hip_x + 2.2 * scale, floor_y + step_lift * 0.4, -0.4])
-                kit.place_foot(joints, "R", f, [-hip_x - 2.2 * scale, floor_y + step_lift, 0.5])
+                # Step around one boot at a time: the left opens the turn and the right closes it.
+                for side, start, stance, end in (
+                    ("L", 0.0, l_wide, [hip_x + 2.2 * scale, floor_y, -0.4]),
+                    ("R", 0.25, r_wide, [-hip_x - 2.2 * scale, floor_y, 0.5]),
+                ):
+                    u_t = span(turning, start, start + 0.75)
+                    step = kit.yaw(180.0 * smooth(u_t))
+                    spot = kit.apply3(lerp3(stance, end, smooth(u_t)), step)
+                    spot[1] += 1.7 * scale * math.sin(math.pi * u_t)
+                    kit.place_foot(joints, side, f, local(spot), foot_frame=author.mul3(step, kit.transpose(root_r)))
             elif t < T_COMPRESS:
                 u_c = smooth(span(t, T_CUT2, T_COMPRESS))
                 kit.place_foot(joints, "L", f, [hip_x + lerp(2.2, 1.7, u_c) * scale, floor_y, lerp(-0.4, -0.6, u_c)])
@@ -458,7 +476,9 @@ def player_track(body_nodes):
         elif t < T_TURN - 0.04:
             gaze, weight = [0.0, 22.0, 36.0], 0.55
         elif t < T_CUT2 + 0.08:
-            # Let head turn cleanly WITH the shoulders during the 180° pivot (zero owl-neck!)
+            # The eyes find the goal line first, then the shoulders catch up.
+            glance = 26.0 * pulse(t, T_TURN + 0.10, 0.12, 0.20)
+            joints["head"]["r"][f] = author.mul3(author.euler([0.0, glance, 0.0]), joints["head"]["r"][f])
             continue
         elif t < T_CUT4:
             # Horizontal-athletic bicycle kick: tuck chin cleanly toward chest (+24°) keeping eyes locked on the ball!

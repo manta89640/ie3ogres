@@ -304,10 +304,10 @@ def ball_track():
                 scl.append([1.0, 1.0, 1.0])
             else:
                 u = span(t, T_BLOCK_KNOCK, T_BLOCK_LAND + 0.55)
-                z = lerp(38.0, 62.0, ease_out(u, 2.2))
-                x = lerp(1.0, -6.5, ease_out(u, 1.8))
+                z = lerp(38.0, 58.0, ease_out(u, 1.6))
+                x = lerp(1.0, 24.0, ease_out(u, 1.6))
                 if u < 0.48:
-                    by = BALL_RADIUS + 9.5 * math.sin((u / 0.48) * math.pi)
+                    by = BALL_RADIUS + 13.0 * math.sin((u / 0.48) * math.pi)
                 elif u < 0.78:
                     by = BALL_RADIUS + 3.6 * math.sin(((u - 0.48) / 0.30) * math.pi)
                 else:

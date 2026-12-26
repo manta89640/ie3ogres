@@ -1143,6 +1143,8 @@ def build_eff3_pac():
         alphas[name][ef] = max(0, min(29, round(a)))
 
     shatter_center = [HAND_PALM_HERO[0], HAND_PALM_HERO[1] - 1.0, HAND_PALM_HERO[2] - 13.5]
+    # The burst starts on the 15 fps key before the 30 fps hand disappears.
+    burst = int(FAIL_SHATTER_DT * EF_KF) / EF_KF
 
     for ef in range(EF_FAIL_0, EF_FRAMES):
         mf = ef_to_main_frame(ef)
@@ -1158,15 +1160,15 @@ def build_eff3_pac():
                 sc_c = lerp(0.35, 1.45, ease_out(u, 2.0)) * (1.0 if dt < FAIL_SHATTER_DT else 1.35)
                 set_part(f"crk{i}", ef, cpos, author.euler([0.0, 0.0, ang_z]), sc_c, 29)
 
-        if FAIL_SHATTER_DT <= dt <= FAIL_SHATTER_DT + 0.62:
-            u = span(dt, FAIL_SHATTER_DT, FAIL_SHATTER_DT + 0.62)
+        if burst <= dt <= FAIL_SHATTER_DT + 0.62:
+            u = span(dt, burst, FAIL_SHATTER_DT + 0.62)
             set_part("sh_core", ef, shatter_center, kit.billboard(shatter_center, eye, spin=u * 210.0),
                      lerp(0.60, 3.4, ease_out(u, 2.4)), 29 * (1.0 - ease_in(u, 1.45)))
             set_part("sh_ring", ef, shatter_center, author.euler([0.0, 0.0, u * 140.0]),
                      lerp(0.45, 3.8, ease_out(u, 2.0)), 29 * (1.0 - ease_in(u, 1.25)))
 
-        if dt >= FAIL_SHATTER_DT:
-            tau = dt - FAIL_SHATTER_DT
+        if dt >= burst:
+            tau = dt - burst
             drag_t = (1.0 - math.exp(-tau * 1.45)) / 1.45
             fade = 1.0 - ease_in(span(tau, 0.72, FAIL_DUR - FAIL_SHATTER_DT), 1.4)
             for nm, (ox, oy, oz), (vx, vy, vz), (sx, sy, sz), ph in shard_specs:

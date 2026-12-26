@@ -123,6 +123,27 @@ def foot_frame(joints, side, frame):
     return ankle, rotation
 
 
+def tumble(f, name, struck, r):
+    # The legs are swept first; the hips, trunk and arms follow a beat behind.
+    if name.startswith("leg"):
+        delay, length = 0, 3
+    elif name in ("waist", "chest"):
+        delay, length = 1, 5
+    else:
+        delay, length = 2, 6
+    r = blend_rotation(struck, r, smooth(span(f+1, LAUNCH+delay, LAUNCH+delay+length)))
+    if name[:4] not in ("arm1", "leg1", "leg2", "ches", "head"):
+        return r
+    age = f-LAUNCH
+    swing = sin(age*.34 + (pi if name.endswith("R") else 0) - (.9 if name.startswith("arm") else 0))
+    swing *= smooth(span(age, 3, 9))*(1-.45*span(age, 12, FRAMES-1-LAUNCH))
+    bend = {"arm1": (0, 20, 16), "leg1": (22, 0, 0), "leg2": (0, 0, 0), "ches": (9, 5, 0), "head": (-10, 0, 0)}[name[:4]]
+    r = mul3(euler([a*swing for a in bend]), r)
+    if name.startswith("leg2"):
+        r = mul3(euler([14*(1+swing)*smooth(span(age, 3, 9)), 0, 0]), r)
+    return r
+
+
 def players(size, shared_boots=None):
     nodes = kit.node_list(f"model/char/pbb/pbb00{size:02d}00.nsbmd")
     source = killer_slide(size)
@@ -142,6 +163,9 @@ def players(size, shared_boots=None):
                     src = source[other]
                     t = sample(src["t"], at, nodes[other]["t"])
                     r = sample(src["r"], at, nodes[other]["r"], True)
+                    if not side and f >= LAUNCH:
+                        struck = sample(src["r"], phase(LAUNCH-1, side), nodes[other]["r"], True)
+                        r = tumble(f, node["name"], struck, r)
                     if mirror:
                         t = [-t[0], *t[1:]]
                         r = [-x if j in (1, 2, 3, 6) else x for j, x in enumerate(r)]
@@ -149,7 +173,7 @@ def players(size, shared_boots=None):
                         height = t[1]
                         if not side and f >= LAUNCH:
                             height = lerp(11, 4, smooth(span(f, LAUNCH, FRAMES-1)))
-                            r = mul3(r, euler([-360*span(f, LAUNCH, FRAMES-1), 0, 0]))
+                            r = mul3(r, euler([-360*ease_out(span(f, LAUNCH, FRAMES-1), 1.25), 0, 0]))
                         t = add3(pos, apply3([0 if at>=77 else t[0], height, 0], turn))
                         r = mul3(r, turn)
                     if node["name"] == "chest" and side == HERO:

@@ -421,6 +421,21 @@ def build_keeper_joints(body_nodes):
             for jn in ("leg1L", "leg2L", "leg3L", "leg1R", "leg2R", "leg3R"):
                 joints[jn]["r"][f] = author.euler(p[jn])
 
+    # Peel the keeper out of the planted stance, arms first and boots last, without sinking into the turf.
+    first = F_FAIL_0 + k(FAIL_BREAK_DT)
+    planted = {name: {c: track[c][first - 1] for c in "tr"} for name, track in joints.items()}
+    soles = [(["leg3" + s, "leg2" + s, "leg1" + s, "waist", "root"], point)
+             for s in "LR" for point in ((0.0, -1.78, 1.75), (0.0, -1.78, -0.8))]
+    turf = min(kit.world_point(joints, chain, first - 1, point)[1] for chain, point in soles)
+    for f in range(first, first + 9):
+        for name, track in joints.items():
+            delay, length = (1, 8) if name.startswith("leg") else (0, 4) if name.startswith("arm") else (0, 6)
+            u = smooth(span(f + 1 - first, delay, delay + length))
+            track["r"][f] = kit.blend_rotation(planted[name]["r"], track["r"][f], u)
+            track["t"][f] = lerp3(planted[name]["t"], track["t"][f], u)
+        sunk = turf - min(kit.world_point(joints, chain, f, point)[1] for chain, point in soles)
+        joints["waist"]["t"][f][1] += max(0.0, sunk)
+
     return joints
 
 
