@@ -28,10 +28,42 @@ EXTRA_IJ_CH1_3 = frozenset({5, 12, 1097, 2352, 2404, 2472, 3004})
 HIDE_DEFAULT = frozenset({12, 1097})
 
 VISUAL_ACTOR_OPS = frozenset({
-    0x2004, 0x3059, 0x305A, 0x305B, 0x305C, 0x305D, 0x305F,
-    0x3066, 0x3067, 0x3068, 0x306A, 0x306E, 0x306F, 0x30FF,
+    0x3059, 0x305A, 0x305B, 0x305C, 0x305D, 0x305F,
+    0x3066, 0x3067, 0x3068, 0x306E, 0x306F, 0x30FF,
 })
-ACTOR_INSTANCES = frozenset(range(16))
+ACTOR_INSTANCES = frozenset(range(1, 16))
+
+
+def find_actor_helpers(tree):
+    """Find per-file 0x20xx helper subroutines whose first two params are (actor, inst)."""
+    helpers = set()
+    for i, fn, b in functions(tree):
+        if not (0x2000 <= fn <= 0x20FF):
+            continue
+        params = [a.get('int') for a in tree[i]['args'][2:]]
+        if len(params) < 2 or params[0] is None or params[1] is None:
+            continue
+        pair = [{'var': f'L{params[0]}'}, {'var': f'L{params[1]}'}]
+
+        def uses_pair(nodes):
+            for n in nodes:
+                if 'block' in n:
+                    if uses_pair(n['block']):
+                        return True
+                    continue
+                op = n.get('op')
+                args = n.get('args', [])
+                if (op in VISUAL_ACTOR_OPS or op == 0x3058) and args[:2] == pair:
+                    return True
+                if op == 0x3065 and args[2:4] == pair:
+                    return True
+                if op == 0x3088 and args[1:3] == pair:
+                    return True
+            return False
+
+        if uses_pair(tree[b]['block']):
+            helpers.add(fn)
+    return frozenset(helpers)
 
 
 def encode_message(line):
@@ -81,6 +113,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
             if GV_HT_MARKER in tree[b]['block']:
                 del tree[i:b + 1]
 
+    actor_ops = VISUAL_ACTOR_OPS | find_actor_helpers(tree)
     out_msgs = bytearray()
     state = {'stopped': False, 'widx': 0, 'last_portrait': None, 'portrait_used': False}
 
@@ -116,7 +149,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                     del nodes[i]
                     continue
 
-                if hide_set and op in (0x3058, 0x2019, *VISUAL_ACTOR_OPS) and len(args) >= 2:
+                if hide_set and (op == 0x3058 or op in actor_ops) and len(args) >= 2:
                     inst_id = args[1].get('int')
                     uid = args[0].get('int')
                     if inst_id in ACTOR_INSTANCES and uid in hide_set:
@@ -133,12 +166,9 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                         new_u = unit_map[uid]
                         args[0] = {'int': new_u}
                         kit = UNIT_KITS.get(new_u)
-                        if kit is not None:
-                            if len(args) >= 3:
-                                args[2] = {'int': kit}
-                            elif args[1].get('int') != 0:
-                                args.append({'int': kit})
-                elif (op in VISUAL_ACTOR_OPS or op == 0x2019) and len(args) >= 2:
+                        if kit is not None and len(args) >= 3:
+                            args[2] = {'int': kit}
+                elif op in actor_ops and len(args) >= 2:
                     if args[1].get('int') in ACTOR_INSTANCES:
                         uid = args[0].get('int')
                         if uid in unit_map:
@@ -147,6 +177,14 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                         tuid = args[2].get('int')
                         if tuid in unit_map:
                             args[2] = {'int': unit_map[tuid]}
+                elif op == 0x3065 and len(args) >= 4 and args[3].get('int') in ACTOR_INSTANCES:
+                    uid = args[2].get('int')
+                    if uid in unit_map:
+                        args[2] = {'int': unit_map[uid]}
+                elif op == 0x3088 and len(args) >= 3 and args[2].get('int') in ACTOR_INSTANCES:
+                    uid = args[1].get('int')
+                    if uid in unit_map:
+                        args[1] = {'int': unit_map[uid]}
                 elif op == 0x301A and len(args) >= 4:
                     uid = args[1].get('int')
                     if uid in unit_map:

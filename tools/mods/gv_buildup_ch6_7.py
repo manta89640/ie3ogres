@@ -384,12 +384,6 @@ def ch6_7_buildup_eve_specs():
             },
         ),
 
-        # Ch 6: Walking to Team K's pitch (0-window field-party spawn).
-        32061550: dict(
-            unit_map=_cast((1, 30, 3005), {31: NANRIKU}),
-            hide_units=HIDE_DEFAULT,
-        ),
-
         # Ch 6: Meanwhile in Japan Area, Great Valley learns Argentina match was moved to today!
         32061600: dict(
             unit_map=_cast(

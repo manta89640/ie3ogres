@@ -9,7 +9,7 @@ from great_valley_story import call, encode, expr, functions, ssd, story, text
 from gv_script import (
     ACTOR_INSTANCES, BIANCA, CANONICAL_FULL, DREAM, GV_UNITS, HIDE_DEFAULT,
     KARYU, LEO, MEIJI, NANRIKU, NARITA, ROBOTEX, SANZOU, SHITOU, SUMA, TAJIN,
-    TRICK, VISUAL_ACTOR_OPS, YOSHIMINE, YUGE, encode_message,
+    TRICK, VISUAL_ACTOR_OPS, YOSHIMINE, YUGE, encode_message, find_actor_helpers,
 )
 from shroud_story import goal_reaction
 
@@ -120,6 +120,8 @@ def rewrite_zodiac_event(script, messages, *, unit_map=None, lines=None, speaker
         out_msgs.extend(record)
         return f'@{new_off},{len(record)}'
 
+    actor_ops = VISUAL_ACTOR_OPS | find_actor_helpers(tree)
+
     def walk(nodes):
         i = 0
         while i < len(nodes):
@@ -140,7 +142,7 @@ def rewrite_zodiac_event(script, messages, *, unit_map=None, lines=None, speaker
                     if isinstance(val, str) and val in str_replace:
                         arg['str'] = str_replace[val]
 
-            if hide_set and op in (0x3058, 0x2019, *VISUAL_ACTOR_OPS) and len(args) >= 2:
+            if hide_set and (op == 0x3058 or op in actor_ops) and len(args) >= 2:
                 if args[1].get('int') in ACTOR_INSTANCES and args[0].get('int') in hide_set:
                     del nodes[i]
                     continue
@@ -155,12 +157,9 @@ def rewrite_zodiac_event(script, messages, *, unit_map=None, lines=None, speaker
                 if uid in unit_map:
                     args[0] = {'int': target}
                 kit = UNIT_KITS.get(target)
-                if kit is not None:
-                    if len(args) >= 3:
-                        args[2] = {'int': kit}
-                    elif args[1].get('int') != 0:
-                        args.append({'int': kit})
-            elif (op in VISUAL_ACTOR_OPS or op == 0x2019) and len(args) >= 2:
+                if kit is not None and len(args) >= 3:
+                    args[2] = {'int': kit}
+            elif op in actor_ops and len(args) >= 2:
                 if args[1].get('int') in ACTOR_INSTANCES:
                     uid = args[0].get('int')
                     if uid in unit_map:

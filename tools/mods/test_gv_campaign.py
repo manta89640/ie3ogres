@@ -41,7 +41,7 @@ def test_campaign():
     eve, evet = archive('eve'), archive('evet')
     mch, mcht = archive('mch'), archive('mcht')
     eve_specs, mch_specs = campaign.all_specs()
-    assert len(eve_specs) == 223 and len(mch_specs) == 17
+    assert len(eve_specs) == 222 and len(mch_specs) == 17
     assert not (set(eve_specs) & set(zodiacs_subplot.eve_specs()))
 
     total_rewritten_lines = 0
@@ -73,15 +73,15 @@ def test_campaign():
                     if kit is not None:
                         assert inst.args[2] == (1, 0), (code, u, inst)
                         assert len(inst.args) >= 5 and inst.args[4] == (1, kit), (code, u, inst)
-                if inst.op in (0x3058, 0x3059) and len(inst.args) >= 2 and inst.args[0][0] == 1:
+                if inst.op in (0x3058, 0x3059) and len(inst.args) >= 2 and inst.args[0][0] == 1 and inst.args[1][1] >= 1:
                     u = inst.args[0][1]
                     assert u not in VANILLA_IJ_IDS, (code, 'leftover IJ actor', u, inst)
                     if ch1_3_active:
                         assert u not in GV_RECRUITS, (code, 'Ch4 recruit in Ch1-3 active scene', u, inst)
-                    if inst.op == 0x3058 and inst.args[1] == (1, 1):
+                    if inst.op == 0x3058 and len(inst.args) >= 3:
                         kit = UNIT_KITS.get(u)
                         if kit is not None:
-                            assert len(inst.args) >= 3 and inst.args[2] == (1, kit), (code, u, inst)
+                            assert inst.args[2] == (1, kit), (code, u, inst)
 
             # Check every window (rewritten AND untouched) has zero vanilla character/team leaks.
             wins = _extract_windows(s, m, stop_at=stop_inst)

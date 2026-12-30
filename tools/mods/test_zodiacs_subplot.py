@@ -84,11 +84,11 @@ def test_zodiacs_events():
                 if kit is not None:
                     assert inst.args[2] == (1, 0), (code, u, inst)
                     assert len(inst.args) >= 5 and inst.args[4] == (1, kit), (code, u, inst)
-            if inst.op == 0x3058 and len(inst.args) >= 2 and inst.args[1] == (1, 1) and inst.args[0][0] == 1:
+            if inst.op == 0x3058 and len(inst.args) >= 3 and inst.args[1][1] >= 1 and inst.args[0][0] == 1:
                 u = inst.args[0][1]
                 kit = mod.UNIT_KITS.get(u)
                 if kit is not None:
-                    assert len(inst.args) >= 3 and inst.args[2] == (1, kit), (code, u, inst)
+                    assert inst.args[2] == (1, kit), (code, u, inst)
 
         wins = _extract_windows(s, m)
         for idx, line in enumerate(wins):
