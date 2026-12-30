@@ -4,7 +4,7 @@ function 1, 4097 {
     fade_out 1
     op_304a 109630
     op_3047
-    load_se_bank 2, "3D_9730"
+    load_se_bank 2, "3D_9630"
     if eq(op_4003(L1), 2) {
         op_3074 5
     }
@@ -49,26 +49,20 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, -500.0, 0.0 &
             op_3048 "00_cm" &
         }
-        at_frame 2 {
-            play_se 2, 6 &
-        }
-        at_frame 18 {
-            play_se 2, 4 &
-        }
-        at_frame 30 {
+        at_frame 16 {
             play_se 2, 1 &
         }
         at_frame 32 {
-            play_se 2, 19 &
+            play_se 2, 2 &
         }
-        at_frame 32 {
-            play_se 2, 5 &
-        }
-        at_frame 42 {
-            play_se 2, 11 &
+        at_frame 38 {
+            play_se 2, 3 &
         }
         at_frame 46 {
             move_sprite 0, 128, 162, 16 &
+        }
+        at_frame 48 {
+            play_se 2, 4 &
         }
     }
     timeline 0 {
@@ -82,17 +76,17 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, -500.0, 0.0 &
             op_3048 "01_cm" &
         }
-        at_frame 1 {
-            play_se 2, 8 &
+        at_frame 10 {
+            play_se 2, 5 &
         }
         at_frame 18 {
-            play_se 2, 12 &
+            play_se 2, 6 &
         }
-        at_frame 38 {
-            play_se 2, 10 &
+        at_frame 40 {
+            play_se 2, 5 &
         }
-        at_frame 52 {
-            play_se 2, 14 &
+        at_frame 50 {
+            play_se 2, 4 &
         }
     }
     timeline 0 {
@@ -106,14 +100,11 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, -500.0, 0.0 &
             op_3048 "02_cm" &
         }
-        at_frame 1 {
-            play_se 2, 17 &
+        at_frame 8 {
+            play_se 2, 1 &
         }
-        at_frame 10 {
-            play_se 2, 4 &
-        }
-        at_frame 20 {
-            play_se 2, 13 &
+        at_frame 18 {
+            play_se 2, 7 &
         }
     }
     timeline 0 {
@@ -128,11 +119,8 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, -500.0, 0.0 &
             op_3048 "03_cm" &
         }
-        at_frame 1 {
-            play_se 2, 11 &
-        }
-        at_frame 28 {
-            play_se 2, 18 &
+        at_frame 24 {
+            play_se 2, 8 &
         }
     }
     timeline 0 {
@@ -152,13 +140,13 @@ function 1, 4097 {
             op_3077 2 &
         }
         at_frame 1 {
-            play_se 2, 19 &
+            play_se 2, 9 &
         }
         at_frame 2 {
-            play_se 2, 21 &
-        }
-        at_frame 10 {
             play_se 2, 10 &
+        }
+        at_frame 12 {
+            play_se 2, 12 &
         }
     }
     timeline 0 {
@@ -174,13 +162,16 @@ function 1, 4097 {
             op_3048 "05_cm" &
         }
         at_frame 1 {
-            play_se 2, 24 &
+            play_se 2, 11 &
         }
         at_frame 6 {
-            play_se 2, 22 &
+            play_se 2, 13 &
         }
         at_frame 10 {
             move_sprite 0, -104, 162, 14 &
+        }
+        at_frame 20 {
+            play_se 2, 12 &
         }
     }
     timeline 0 {
@@ -194,8 +185,11 @@ function 1, 4097 {
             play_effect_clip 3, "06_ef", 2 &
             op_3048 "06_cm" &
         }
-        at_frame 14 {
-            play_se 2, 23 &
+        at_frame 22 {
+            play_se 2, 12 &
+        }
+        at_frame 44 {
+            play_se 2, 12 &
         }
     }
     timeline 0 {
@@ -209,8 +203,8 @@ function 1, 4097 {
             play_effect_clip 3, "07_ef", 2 &
             op_3048 "07_cm" &
         }
-        at_frame 6 {
-            play_se 2, 8 &
+        at_frame 16 {
+            play_se 2, 14 &
         }
         at_frame L5 {
             fade_out 1

@@ -9,7 +9,6 @@ from field_moves import (
     Move,
     blend_transition,
     body,
-    control,
     ground_kick,
     pose,
     run,
@@ -17,7 +16,17 @@ from field_moves import (
 )
 from field_sfx import CLOCK, CLOCK_BANK
 from field_shots import GOLD, Effect, texture, zeal
-from hissatsu_kit import add3, billboard, lerp3, pulse, shake, span, sub3
+from hissatsu_kit import (
+    add3,
+    apply3,
+    billboard,
+    lerp3,
+    pulse,
+    scale3,
+    shake_dual,
+    span,
+    sub3,
+)
 from nitro import author, effectmodel
 from nitro.author import euler, motion, mul3
 from zeal_beyond import ramp
@@ -130,17 +139,34 @@ class StopDelay(Move):
 
     def runner(self, f):
         if f < 55:
-            return [0, 0, 1.7 * min(f - 18, 0)]
+            brake = span(f, 12, 20)
+            return [0, 0, 2.22 * min(f - 16, -4) + 8.88 * brake * (2 - brake)]
         if f < 114:
             u = span(f, 55, 109)
-            return [-7.7 * sin(pi * u) ** 2, 0, 70 * u]
-        u = span(f, 170, 211)
-        return [-9 * sin(pi * u) ** 2, 0, 70 + max(f - 170, 0) * 1.65]
+            z = 106 * u - 2.7 * sin(tau * u) - 0.67 * sin(3 * tau * u)
+            return [-13 * sin(pi * u) ** 2, 0, z]
+        u = span(f, 173, 209)
+        sprint = max(0, f - 173)
+        z = 106 + 2.43 * sprint - 5 * (1 - (1 - span(f, 173, 179)) ** 2)
+        return [-13 * sin(pi * u) ** 2, 0, z]
+
+    def bearing(self, f):
+        if 55 < f < 109 or 173 < f < 209:
+            dx, _, dz = sub3(self.runner(f + 2), self.runner(f - 2))
+            return atan2(dx, dz) * 360 / tau
+        return 0
+
+    def dribble(self, f, phase):
+        u = (phase + 2) % 20 / 20
+        lift = sin(pi * u)
+        offset = [-1.39, 2 + 0.68 * lift, 9.15 + 3.8 * lift]
+        heading = self.bearing(f)
+        return add3(self.runner(f), apply3(offset, kit.yaw(heading)))
 
     def enemy(self, f, actor):
         if actor == 1:
-            return [2, 0, 25 + 1.25 * max(0, 38 - f) - 1.5 * max(0, f - 97)]
-        return [0, 0, 110 + 1.24 * max(0, 134 - f) + 1.6 * pulse(f, 160, 8, 14)]
+            return [2, 0, 31 + 1.85 * max(0, 38 - f) - 1.5 * max(0, f - 97)]
+        return [0, 0, 146 + 1.74 * max(0, 134 - f) + 1.6 * pulse(f, 160, 8, 14)]
 
     def player(self, size, actor):
         j = body(size, self.FRAMES)
@@ -172,42 +198,81 @@ class StopDelay(Move):
                         kit.place_foot(j, side, f, [sign * 3.5, 1.8, sign * 1.7], plant, kit.yaw(sign * 14))
                 continue
             x, _, z = self.runner(f)
-            phase = f + 13 if f < 55 else f - 51 if f < 170 else f - 165
+            phase = f + 13 if f < 55 else f - 51 if f < 170 else (f - 173) * 1.15 + 5
             run(j, size, f, phase, x, z)
             if 11 <= f < 62:
                 stop = ramp(f, 11, 19) * (1 - ramp(f, 52, 62))
-                pose(j, size, f, 101190, 1 + 14 * span(f, 16, 44), [0, height - 0.8, 0], stop)
+                charge = pulse(f, 26, 9, 6)
+                lift = pulse(f, 35, 6, 12)
+                settle = ramp(f, 43, 53)
+                key = 1 + 4 * span(f, 16, 27) + 7 * ramp(f, 27, 35) + 3 * span(f, 35, 50)
+                center = [0.52 * lift, height - 0.8 - 0.83 * charge + 0.43 * lift, -0.6 * charge]
+                pose(j, size, f, 101190, key, center, stop)
+                for name, angles in (
+                    ("chest", [8 * charge - 4 * lift, 10 * charge - 7 * lift, 3 * lift]),
+                    ("head", [-11 * lift, -8 * charge + 16 * settle, -8 * charge]),
+                    ("arm1L", [4 * lift, -9 * settle, -8 * charge - 14 * settle]),
+                    ("arm3L", [8 * charge, 43 * charge - 28 * lift, -27 * pulse(f, 34, 3, 6)]),
+                ):
+                    joint = j[name]["r"]
+                    joint[f] = mul3(joint[f], euler(scale3(angles, stop)))
                 j["root"]["t"][f] = [x, 0, z]
                 for side, sign in (("L", 1), ("R", -1)):
                     kit.place_foot(j, side, f, [sign * 2.5, 1.8, sign * 1.5], stop, kit.yaw(sign * 11))
             if 101 <= f < 178:
                 weight = ramp(f, 101, 112) * (1 - ramp(f, 167, 178))
                 ground_kick(j, size, f, 112, self.hit, self.release, weight, pass_ball=True)
+                if 127 <= f < 132:
+                    for name, joint in j.items():
+                        if name.startswith("arm") or name in ("waist", "chest", "head"):
+                            joint["r"][f] = kit.blend_rotation(joint["r"][126], joint["r"][f], span(f, 129, 132))
+                whip = pulse(f, 130, 15, 2)
+                follow = pulse(f, 139, 6, 14)
+                j["chest"]["r"][f] = mul3(j["chest"]["r"][f], euler([10 * whip, 21 * whip - 26 * follow, -9 * whip]))
+                if 117 <= f < 132:
+                    kit.place_foot(j, "R", f, [-5.5, 6.5, -8], whip, euler([54, 0, 0]))
+                if 136 < f < 155:
+                    ankle = kit.world_point(j, ["leg3R", "leg2R", "leg1R", "waist"], f)
+                    lift = pulse(f, 141, 5, 14)
+                    knee_height = height * 0.64
+                    target = lerp3(ankle, [-1.7, knee_height, 8.2], lift)
+                    angle = -28 * kit.ease_out(span(f, 136, 148)) - 12 * lift
+                    kit.place_foot(j, "R", f, target, 1, euler([angle, 5, 0]))
                 j["root"]["t"][f] = [x, 0, z]
+            bearing = self.bearing(f)
+            j["root"]["r"][f] = kit.yaw(bearing)
+            j["chest"]["r"][f] = mul3(j["chest"]["r"][f], euler([0, 0, -bearing * 0.28]))
+            j["head"]["r"][f] = mul3(j["head"]["r"][f], kit.yaw(-bearing * 0.58))
         if not actor:
             swing_arm(j, 11, 19)
             swing_arm(j, 52, 62)
-            blend_transition(j, "leg", 125, 132)
+            blend_transition(j, "leg", 129, 132)
         return j
 
+    def flight(self, f):
+        return 0.92 * span(f, self.release, 145) + 0.08 * ramp(f, 145, 155)
+
     def ball(self, f):
-        x, _, z = self.runner(f)
         if f < 55:
-            return lerp3(control(f + 13, x, z), [-1.8, 2, 8.5], ramp(f, 10, 20))
+            return lerp3(self.dribble(f, f + 13), [-1.8, 2, 8.5], ramp(f, 10, 20))
         if f < 114:
-            return lerp3(control(f - 51, x, z), [-1.8, 2, 78.5], ramp(f, 102, 112))
+            return lerp3(
+                lerp3([-1.8, 2, 8.5], self.dribble(f, f - 51), ramp(f, 55, 61)),
+                [-1.8, 2, 114.5],
+                ramp(f, 102, 112),
+            )
         if f <= self.vanish:
-            progress = kit.ease_out(span(f, self.release, self.vanish), 2.2)
-            return lerp3([-1.8, 2, 78.5], [0, 14, 104], progress)
+            progress = self.flight(f)
+            return lerp3([-1.8, 2, 114.5], [0, 14, 140], progress)
         if f < self.return_ball - 1:
             return [0, -320, 0]
-        return control(f - 165, x, z)
+        return self.dribble(f, (f - 173) * 1.15 + 5)
 
     def ball_rotation(self, f):
         if f <= self.release:
             return super().ball_rotation(f)
         if f <= self.vanish:
-            return euler([390 * kit.ease_out(span(f, self.release, self.vanish), 2.2), 0, 0])
+            return euler([390 * self.flight(f), 0, 0])
         if f < self.return_ball - 1:
             return kit.IDENTITY
         return euler([90 * (self.ball(f)[2] - self.ball(self.return_ball)[2]) / pi, 0, 0])
@@ -227,30 +292,40 @@ class StopDelay(Move):
             return [-32 + f * 0.7, 6, 45 + z], [0, 11, z + 8]
         if f < 55:
             u = span(f, 21, 55)
-            return add3([-27 + 7 * u, 14 + 4 * u, 24 - 2 * u], shake(f, 38, 1.5)), [0, 16, 1]
+            pan = ramp(f, 24, 37)
+            eye = [-25 + 5 * u, 14 - 4 * pan + 9 * u, 29 - 5 * pan + 5 * ramp(f, 39, 55)]
+            focus = [1.4, 15.4 + 3.2 * pan, 1 + 2 * pan]
+            quake, aim = shake_dual(f, 35, 1.28, decay=2.5)
+            return add3(eye, quake), add3(focus, aim)
         if f < 93:
             u = span(f, 55, 93)
-            return [-54, 13 + 9 * u, 44 - 28 * u], [0, 11, 14 + 23 * u]
+            crane = pulse(f, 76, 21, 22)
+            return [-63 + 4 * u, 17 + 23 * crane, 56 - 27 * u], [-1 - 4 * crane, 11, 16 + 45 * u]
         if f < 114:
             return [32, 7, z + 39], [x, 11, z + 8]
         if f < 142:
-            return add3([27, 15, 35 + 13 * span(f, 114, 142)], shake(f, 132, 1)), [0, 10, 85 + 13 * span(f, 132, 142)]
+            u = span(f, 114, 142)
+            quake, aim = shake_dual(f, 132, 1.5)
+            eye = [20 + 13 * u, 11 + 10 * u, 67 - 3 * u]
+            focus = [0, 11, 118 + 8 * ramp(f, 132, 142)]
+            return add3(eye, quake), add3(focus, aim)
         if f < 177:
             u = span(f, 142, 177)
-            return add3([-21 + 12 * u, 14 + 3 * u, 77 + 7 * u], shake(f, 158, 1.6)), [
-                0,
-                14,
-                104 + 5 * ramp(f, 158, 176),
-            ]
+            quake, aim = shake_dual(f, 158, 1.6)
+            eye = [-21 + 12 * u, 14 + 3 * u, 110 + 7 * u]
+            return add3(eye, quake), add3([0, 14, 140 + 5 * ramp(f, 158, 176)], aim)
         if f < 210:
             u = span(f, 177, 210)
-            return [-57 + 8 * u, 17, 133 - 39 * u], [-3, 10, 97 + 22 * u]
+            return [-67 + 8 * u, 16 + 14 * pulse(f, 194, 18, 16), 167 - 37 * u], [-4, 10, 130 + 36 * u]
         u = span(f, 210, 243)
         return [-17 - 18 * u, 4 + 10 * u, z + 30 + 15 * u], [x, 4 + 7 * u, z + 8]
 
     def roll(self, f):
         return (
-            -8 * pulse(f, 38, 11, 16) + 7 * pulse(f, 56, 3, 22) - 11 * pulse(f, 137, 21, 4) + 8 * pulse(f, 158, 5, 12)
+            -12 * pulse(f, 35, 11, 18)
+            + 7 * pulse(f, 56, 3, 22)
+            - 11 * pulse(f, 137, 21, 4)
+            + 8 * pulse(f, 158, 5, 12)
         )
 
     def art(self):
@@ -263,14 +338,19 @@ class StopDelay(Move):
             ]
         )
         tracks = motion.decode((original / "03.nsbca").read_bytes())["anims"][0]["joints"]
+        tracks[7]["r"] = [kit.IDENTITY] * 93
         for f in range(1, 65):
-            for index in (6, 7):
-                tracks[index]["t"][f][2] = 20
-                tracks[index]["s"][f] = kit.scale3(tracks[index]["s"][f], 3.2 if index == 6 else 1.85)
-            tracks[7]["t"][f] = [36, 14, 20] if f >= 21 else [19, 15, -21]
+            tracks[6]["t"][f][2] = 20
+            tracks[6]["s"][f] = scale3(tracks[6]["s"][f], 3.2)
+            tracks[7]["s"][f] = scale3(tracks[7]["s"][f], 1.85 * ramp(f, 21, 24))
+            frame = round(55 + (f - 21) * 37 / 18)
+            eye, target = self.camera(max(55, min(92, frame)))
+            axis = kit.unit(sub3(target, eye))
+            tracks[7]["t"][f] = add3(target, scale3(axis, 36))
+            tracks[7]["r"][f] = billboard(target, eye)
             tracks[9]["s"][f] = [0, 0, 0]
             for index in (10, 11):
-                tracks[index]["t"][f] = [2, 11, 25]
+                tracks[index]["s"][f] = [0, 0, 0]
         files = {p.name: p.read_bytes() for p in original.iterdir() if p.is_file()}
         files["02.ctb"] = table
         files["03.nsbca"] = author.build_nsbca("freeze", 93, tracks)
@@ -282,33 +362,49 @@ class StopDelay(Move):
         hands = [fx.part(f"hand{i}", "wash", needle()) for i in range(2)]
         light = fx.part("flash", "gold_blaze")
         gold = fx.part("shade", "gold_glow")
-        motes = fx.part("dust", "gold_point", zeal.spray(5, 42))
+        caster = self.player(0, 0)
+        ripple = [fx.part(f"wave{i}", "gold_pulse") for i in range(2)]
         for f in fx.keys:
             eye, target = self.camera(f)
-            p = [2, 13, 25]
+            hand = kit.world_point(caster, ["arm3L", "arm2L", "arm1L", "chest", "waist", "root"], f, [1.25, 0, 0])
+            p = [2, 13, 31]
             rot = billboard(p, eye)
-            a = ramp(f, 55, 58) * (1 - ramp(f, 89, 98))
-            dark = ramp(f, 33, 44) * (1 - ramp(f, 91, 102))
+            a = ramp(f, 55, 58) * (1 - ramp(f, 84, 93))
+            dark = ramp(f, 30, 36) * (1 - ramp(f, 91, 102))
             axis = kit.unit(kit.sub3(target, eye))
             background = add3(eye, kit.scale3(axis, 12))
-            shade.show(f, background, billboard(target, eye), 30, 15 * dark)
-            center = sub3(p, kit.scale3(rot[6:9], 6))
-            r = 13 * kit.ease_out(span(f, 55, 61))
+            shade.show(f, background, billboard(target, eye), 30, (19 - 4 * ramp(f, 55, 61)) * dark)
+            for i, wave in enumerate(ripple):
+                start = 35 + 13 * i
+                u = span(f, start, start + 26)
+                radius = 3 + 57 * u
+                wave.show(f, [0, 0.8 + 0.2 * i, 2], euler([-90, 0, 0]), radius, 31 * min(1, 8 * u) * (1 - u * u))
+            if f < 55:
+                a = ramp(f, 21, 27) * (1 - ramp(f, 47, 54))
+                rot = billboard(hand, eye)
+                center = add3(add3(hand, scale3(rot[6:9], 2.6)), scale3(rot[:3], 2.3))
+                r = (2.1 + 1.35 * ramp(f, 27, 36) + 0.7 * pulse(f, 35, 2, 5)) * a
+                sweep = 20 + 340 * ramp(f, 21, 35) + 20 * pulse(f, 36, 1, 3)
+            else:
+                center = sub3(p, kit.scale3(rot[6:9], 6))
+                r = 13 * kit.ease_out(span(f, 55, 61)) * (1 - ramp(f, 84, 93))
+                sweep = 292 * span(f, 55, 61) + 95 * ramp(f, 84, 93)
             face.show(f, center, rot, r, 26 * a)
             halo.show(f, center, rot, 1.13 * r, 28 * a)
-            gold.show(f, sub3(center, rot[6:9]), rot, r * 1.7, 22 * a)
-            sweep = 292 * span(f, 55, 61) + 95 * ramp(f, 88, 97)
+            if f >= 55:
+                gold.show(f, sub3(center, rot[6:9]), rot, r * 1.7, 22 * a)
             for i, tr in enumerate(hands):
                 turn = mul3(euler([0, 0, -sweep if i else 37 - sweep / 12]), rot)
                 tr.show(f, add3(center, kit.scale3(rot[6:9], 0.35 + 0.2 * i)), turn, r * (1 if i else 0.72), 31 * a)
-            light.show(f, target, billboard(target, eye), 24, 29 * max(pulse(f, 38, 2, 7), pulse(f, 96, 3, 5)))
-            motes.show(f, center, rot, 32, 25 * a)
+            light.show(
+                f, add3(center, scale3(rot[6:9], 1.1)), rot, 8, 23 * max(pulse(f, 35, 2, 5), pulse(f, 96, 3, 5))
+            )
         fx.save(watch_texture)
         fx = Effect(self, 2, "delay")
         orb = fx.part("blink", "gold_blaze")
         rim = fx.part("clock", "dial")
         ring = fx.part("ring", "gold_pulse")
-        sparks = fx.part("spark", "gold_point", zeal.spray(15, 24, True))
+        sparks = fx.part("spark", "gold_point", zeal.spray(15, 16, True))
         hands = [fx.part(f"skip{i}", "wash", needle()) for i in range(2)]
         for f in fx.keys:
             eye, _ = self.camera(f)
@@ -317,17 +413,30 @@ class StopDelay(Move):
             p = self.ball(t)
             a = pulse(f, t, 5, 14)
             rot = billboard(p, eye)
+            if f >= 210:
+                p = self.ball(max(f, self.return_ball))
+                rot = billboard(p, eye)
             if 142 <= f < 177 or f >= 210:
                 phase = span(f, t - 11, t + 14)
-                r = (6.7 if f < 177 else 3.9) * ramp(f, t - 11, t - 3) * (1 - ramp(f, t + 6, t + 16))
+                fade = ramp(f, t - (10 if f < 177 else 6), t - 2) * (1 - ramp(f, t + 4, t + 12))
+                r = (5.6 if f < 177 else 3.5) * fade
                 center = sub3(p, kit.scale3(rot[6:9], 1.5))
                 if f >= 210:
-                    center[1] = 4.2
-                rim.show(f, center, rot, r, 29)
+                    center[1] = max(3.7, p[1])
+                rim.show(f, center, rot, r, 29 * fade)
                 for i, tr in enumerate(hands):
                     turn = mul3(euler([0, 0, (-330 * phase if i else 68 - 44 * phase)]), rot)
-                    tr.show(f, add3(center, kit.scale3(rot[6:9], 0.35 + 0.2 * i)), turn, r * (1 if i else 0.72), 30)
-            orb.show(f, p, rot, 13 * a, 30 * pulse(f, t, 2, 6))
-            ring.show(f, p, rot, 16 * u, 30 * a)
-            sparks.show(f, p, rot, 19 * u, 30 * a)
+                    tr.show(
+                        f,
+                        add3(center, kit.scale3(rot[6:9], 0.35 + 0.2 * i)),
+                        turn,
+                        r * (1 if i else 0.72),
+                        30 * fade,
+                    )
+            orb.show(f, p, rot, 10 * a, 29 * pulse(f, t, 2, 6))
+            stage = t == self.vanish
+            tilt = rot if stage else euler([-90, 0, 0])
+            origin = p if stage else [p[0], 0.62, p[2]]
+            ring.show(f, origin, tilt, 14 * u, 24 * a)
+            sparks.show(f, p, rot, 10 * u, 25 * pulse(f, t, 2, 8))
         fx.save(watch_texture)

@@ -9,7 +9,7 @@ from math import dist
 import hissatsu_kit as kit
 import ultima_hand as keeper
 from field_moves import DATA, MOVES, GameData, rig
-from field_sfx import CLOCK, CLOCK_BANK, METAL, METAL_BANK
+from field_sfx import BRAIN, BRAIN_BANK, CLOCK, CLOCK_BANK, METAL, METAL_BANK
 from field_shots import BrainForce, Trident, ZealRocket, ZealShadow
 from full_metal_punch import dive, knuckles, mount
 from great_valley import MANUAL_ICONS, ieutil
@@ -71,6 +71,8 @@ def check_motion(player, frames, offset=0):
     for name, joint in player.items():
         if name.startswith(("leg", "arm")):
             angles = joint["r"][offset:end]
+            if name.startswith("leg2"):
+                assert min(key[5] for key in angles) >= -0.001, (name, offset, "reversed knee")
             assert max(dist(a, b) for a, b in pairwise(angles)) < 2.0, (name, offset)
     for f in range(offset, end):
         gap, knees, ankles = leg_gaps(player, f)
@@ -108,6 +110,9 @@ def test_shots():
             point = [0, 0, TOE_LENGTH[size]] if ground else [0, -1, 2]
             if isinstance(m, Trident):
                 point = m.contact_points[size]
+                for f in range(63, 75):
+                    for sole in (point, [0, -1.7, 2]):
+                        assert kit.world_point(player, chain, f, sole)[1] >= -0.01, (m.slot, size, f, sole)
             toe = kit.world_point(player, chain, m.hit, point)
             if isinstance(m, Trident):
                 root = player["root"]["t"][m.hit]
@@ -115,7 +120,8 @@ def test_shots():
             radius = 4.5 if isinstance(m, Trident) else 2
             assert abs(dist(toe, ball[m.hit]) - radius) < 0.5, (m.slot, size, toe, ball[m.hit])
             swing = [kit.world_point(player, chain, f, point) for f in range(m.hit - 6, m.hit + 1)]
-            assert max(dist(a, b) for a, b in pairwise(swing)) > 2.1, (m.slot, size)
+            assert max(dist(a, b) for a, b in pairwise(swing)) > 4, (m.slot, size)
+            assert dist(swing[-5], swing[-1]) > 8, (m.slot, size, swing)
             follow = [kit.world_point(player, chain, f, point) for f in (m.release, m.release + 6)]
             assert dist(*follow) > 1, (m.slot, size, follow)
             if isinstance(m, BrainForce):
@@ -124,7 +130,15 @@ def test_shots():
                 neck = kit.world_point(player, ["head", "chest", "waist", "root"], m.header)
                 assert abs(dist(neck, ball[m.header]) - 6.15) < 0.1
                 assert shape[m.header][1] < 0.75
+            if isinstance(m, ZealShadow):
+                hip = kit.world_point(player, ["waist", "root"], m.hit)
+                neck = kit.world_point(player, ["head", "chest", "waist", "root"], m.hit)
+                assert kit.unit(kit.sub3(neck, hip))[1] < -0.25
             if isinstance(m, ZealRocket):
+                heel = kit.world_point(player, chain, m.heel, [0, -0.5, -0.7])
+                assert abs(dist(heel, ball[m.heel]) - 2) < 0.25
+                assert ball[m.heel + 4][1] > ball[m.heel][1] + 3
+                assert ball[m.heel + 4][2] < ball[m.heel][2] - 1
                 assert max(y for x, y, z in player["waist"]["t"][: m.hide]) < 17
                 assert max(y for x, y, z in ball) > 150 and ball[-1][1] < 25 and ball[-1][1] < ball[-2][1]
             if isinstance(m, StopDelay):
@@ -202,6 +216,7 @@ def test_script_assets():
     rocket = (scripts / "act00109640.act").read_text()
     stop = (scripts / "act00109620.act").read_text()
     check_bank(stop, CLOCK_BANK, CLOCK)
+    check_bank((scripts / "act00109630.act").read_text(), BRAIN_BANK, BRAIN)
     punch = (scripts / "act00109650.act").read_text()
     check_bank(punch, METAL_BANK, METAL)
     assert "op_304a 109920" not in punch
