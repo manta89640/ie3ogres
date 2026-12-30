@@ -57,9 +57,9 @@ def sequence(saved):
     if saved:
         add(take(4.54, 6.03), 186, 1.57)
         add(audio.lowpass(take(4.86, 5.09, 0.48), RATE, 830), 203, 1.3)
-        add(take(6.867, 7.27, 0.86), 240, 2.6)
-        add(take(6.867, 7.4, 0.65), 253, 1.85)
-        add(take(9.06, 9.87, 0.79), 317, 0.73)
+        add(take(6.867, 7.27, 0.86), 225, 2.6)
+        add(take(6.867, 7.4, 0.65), 230, 1.85)
+        add(take(9.06, 9.87, 0.79), 295, 0.73)
     else:
         add(take(9.04, 9.84, 0.66), 191, 3.0, release=0.57)
     room = audio.reverb(mix, RATE, 0.53, 0.19, tail=0)

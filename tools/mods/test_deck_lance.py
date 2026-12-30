@@ -31,6 +31,11 @@ def test_command():
     keeper = next(p for p in game["players"] if p["unitNo"] == 3321)
     assert (keeper["learn1Command"], keeper["learn3Level"], keeper["learn3Command"]) == (441, 55, lance.SLOT)
     script = Store().load(lance.ACT)["text"]
+    exits = [cut for cut in script.split("timeline 0") if "move_sprite 0, -104" in cut]
+    assert len(exits) == 2
+    for cut, clip in zip(exits, ("04_cm", "06_cm")):
+        assert f'op_3048 "{clip}"' in cut
+        assert "at_frame 3 {\n                move_sprite 0, -104, 162, 12" in cut
     for slot, cuts in lance.DeckLance.EFFECTS.items():
         names = set(clips(effect(slot) / "02.ctb"))
         assert names == {f"{cut:02}_ef" for cut in cuts}
@@ -57,6 +62,25 @@ def test_assembly():
             assert dist(grip, lance.fist(pose, f)) < 0.05
 
 
+def test_stances():
+    blade = joints(effect(4) / "03.nsbca")[1]
+    start = lance.DeckLance.CUTS[1][1]
+    pose = keeper_pose(0)
+    for hold in (range(95, 105), range(174, 190)):
+        tips = []
+        for f in hold:
+            grip = scale3(blade["t"][f - start], 32)
+            tip = add3(grip, scale3(blade["r"][f - start][3:6], 22))
+            tips.append(tip)
+            head = world_point(pose, ["head", "chest", "waist", "root"], f, [0, 2.5, 0])
+            assert dist(head, grip) > 6
+            if f < lance.HIT:
+                assert tip[1] > head[1] + 8 and tip[2] < grip[2] - 10
+            else:
+                assert tip[0] < grip[0] - 20 and 2 < tip[1] < 7
+        assert max(dist(tips[0], tip) for tip in tips) < (2.5 if hold.start < lance.HIT else 1)
+
+
 def test_strike():
     ball = joints(ball_folder(lance.ACT) / "02.nsbca")
     blade = joints(effect(4) / "03.nsbca")[1]
@@ -70,7 +94,17 @@ def test_strike():
         center = scale3(half["t"][lance.HIT - start], 32)
         assert side * dot(sub3(center, hit), lance.NORMAL) > 0.55
         assert dist(center, add3(hit, scale3(lance.NORMAL, side * 0.7))) < 0.02
-        assert abs(half["t"][150 - start][1] * 32 - 3.05) < 0.02
+        shell, _ = lance.hemisphere(side)
+        surface = {tuple(p) for poly in shell for p, _, _ in poly}
+        heights = []
+        for key in range(lance.HIT - start, lance.MISS - start):
+            bottom = min(apply3(p, half["r"][key])[1] for p in surface)
+            heights.append(32 * half["t"][key][1] + 1.55 * bottom)
+        landing = 10 if side < 0 else 13
+        assert min(heights[:landing]) > 0.5 and abs(heights[landing]) < 0.02
+        assert min(heights) > -0.02 and max(heights[landing:]) < 0.75
+        assert max(map(abs, heights[landing + 5:])) < 0.02
+        assert apply3(lance.NORMAL, half["r"][150 - start])[1] > 0.999
         assert half["s"][lance.MISS - start][0] == 0
 
 
@@ -162,6 +196,7 @@ def test_sound():
 if __name__ == "__main__":
     test_command()
     test_assembly()
+    test_stances()
     test_strike()
     test_clearance()
     test_trail()

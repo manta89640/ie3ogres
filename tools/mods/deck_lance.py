@@ -1,7 +1,7 @@
 """Build デッキランス, a keeper's single draw cut through an incoming shot."""
 
 from functools import cache
-from math import atan2, cos, exp, sin, tau
+from math import atan2, cos, degrees, exp, sin, tau
 from pathlib import Path
 
 from PIL import Image
@@ -58,25 +58,30 @@ class DeckLance(Move):
             (0, [-0.12, -1, 0.35, 36]), (14, [0.43, 0.43, 1, 102]),
             (25, [-0.35, 0.02, 1, 41]), (40, [-1, -0.24, 0.6, 17]),
             (66, [-0.26, -0.69, 0.8, 67]), (74, [-1, 0.04, 0.6, 10]),
-            (85, [-1, 0.07, 0.5, 16]), (99, [-0.9, 0.85, 0.14, 48]),
-            (105, [-0.88, 1, 0.31, 52]), (110, [0.12, 0.1, 1, 8]),
+            (84, [-1, 0.09, 0.57, 18]), (95, [-1, 0.91, 0.43, 74]),
+            (104, [-1, 0.94, 0.28, 76]), (106, [-0.91, 0.88, 0.64, 53]),
+            (110, [0.12, 0.1, 1, 8]),
             (115, [1, -0.55, 0.48, 21]), (128, [1, -0.71, 0.51, 33]),
-            (155, [0.77, -0.55, 0.71, 46]), (169, [-0.28, 0.02, 1, 88]),
-            (181, [-0.67, 0.24, 0.86, 57]), (195, [-0.7, 0.18, 0.86, 64]),
+            (146, [0.81, -0.63, 0.84, 40]), (154, [0.51, -0.25, 1, 70]),
+            (161, [-0.63, 0.31, 1, 57]), (169, [-1, -0.53, 0.31, 15]),
+            (173, [-1, -0.46, 0.24, 12]), (195, [-1, -0.49, 0.22, 14]),
         ], MISS)
         self.torso = kit.pose_track([
             (0, [11.2, 9, -14, 3]), (15, [10.4, 12, 10, 2]), (37, [11.5, -6, -20, 0]),
             (65, [11, 4, -6, -4]), (74, [10, 8, -26, 7]), (85, [10.6, 3, -17, 5]),
-            (104, [9.8, -6, -52, 10]), (110, [10, 7, 21, -4]), (116, [8.9, 22, 63, -11]),
-            (135, [9.2, 15, 52, -8]), (155, [10.2, 7, 35, -4]),
-            (170, [10.9, 4, 6, 0]), (181, [10.8, -5, -48, 7]), (195, [10.6, -2, -45, 6]),
+            (95, [8.3, 8, -39, -15]), (104, [8.0, 10, -43, -18]),
+            (110, [10, 7, 21, -4]), (116, [8.9, 22, 63, -11]),
+            (132, [9, 18, 58, -10]), (145, [9.3, 13, 48, -7]),
+            (155, [10.6, 4, 18, -5]), (161, [10.1, -5, -16, -7]),
+            (168, [8.4, 9, -58, 8]), (174, [9.3, 3, -51, 6]), (195, [9.5, 1, -50, 6]),
         ], MISS)
         self.blade = kit.pose_track([
             (0, [-0.53, 1, 0.12]), (74, [-0.53, 1, 0.12]), (86, [-0.75, 1, 0.3]),
-            (101, [-1, 0.68, -0.44]), (105, [-1, 0.6, -0.32]),
+            (95, [-1, 0.81, -0.85]), (104, [-1, 0.74, -0.97]), (106, [-1, 0.65, -0.29]),
             (110, [0, 0, 1]), (116, [1, -0.32, 0.12]), (130, [1, -0.28, -0.13]),
-            (155, [1, -0.25, 0.08]), (165, [0.79, 1, 0.31]), (173, [-0.32, 1, 0.15]),
-            (181, [-1, 0.26, -0.11]), (195, [-1, 0.22, -0.15]),
+            (146, [1, -0.27, 0.04]), (155, [1, 0.14, 0.36]), (162, [-0.19, 1, 0.34]),
+            (167, [-1, 0.27, 0.13]), (170, [-1, -0.31, -0.12]),
+            (174, [-1, -0.23, -0.16]), (195, [-1, -0.26, -0.17]),
         ], MISS)
         self.keeper = self.player(0, 0)
         self.contact = self.edge(HIT, 13)
@@ -92,21 +97,25 @@ class DeckLance(Move):
             recoil = ramp(f, MISS + 2, MISS + 16)
             lean -= 37 * recoil
             j["root"]["t"][f] = add3(ORIGIN, [0, 0, -11 * recoil])
-            j["waist"]["t"][f] = scale3([yaw * 0.017, h, 0], scale)
+            brace = ramp(t, 85, 95) - ramp(t, 104, 110)
+            finish = ramp(t, 154, 169)
+            j["waist"]["t"][f] = scale3([yaw * 0.017 - brace + 2.4 * finish, h, finish - brace], scale)
             j["waist"]["r"][f] = kit.yaw(yaw * 0.42)
             j["chest"]["r"][f] = euler([lean, yaw * 0.58, tilt])
             watch = kit.pulse(t, 64, 24, 21)
-            j["head"]["r"][f] = euler([-lean * 0.7 + 9 * (ramp(t, 118, 142) - ramp(t, 160, 177)),
+            chin = 10 * (ramp(t, 116, 133) - ramp(t, 168, 179)) - 5 * finish
+            j["head"]["r"][f] = euler([-lean * 0.7 + chin,
                                         -yaw * 0.89 - 24 * watch, -tilt * 0.68])
             x, y, z, bend = self.right[t]
             aim_arm(j, f, "R", [x, y + recoil, z], bend)
-            brace = ramp(t, 90, 104) - ramp(t, 105, 115)
-            settle = ramp(t, 144, 177)
-            aim_arm(j, f, "L", [1, -0.52 + brace + 0.47 * kit.pulse(t, 38, 24, 30) - settle,
-                                0.14 + brace * 1.3 - ramp(t, 107, 117) + 1.85 * settle], 28 + 43 * brace + 62 * settle)
+            reach = [1, -0.52 + 0.47 * kit.pulse(t, 38, 24, 30), 0.14 - ramp(t, 107, 117)]
+            reach = lerp3(reach, [0.85, 0.33, 1], brace)
+            reach = lerp3(reach, [-0.54, -0.02, 1], finish)
+            aim_arm(j, f, "L", reach, 28 - 10 * brace + 66 * finish)
             for side, sign in (("R", -1), ("L", 1)):
-                kit.place_foot(j, side, f, scale3([3.95 * sign, 1.8, 2.45 * sign], scale),
-                               foot_frame=kit.yaw(26 * sign))
+                step = ramp(t, 85, 95) if side == "L" else ramp(t, 156, 168)
+                ankle = [(3.95 + 1.85 * step) * sign, 1.8 + 4 * step * (1 - step), (2.45 + step) * sign]
+                kit.place_foot(j, side, f, scale3(ankle, scale), foot_frame=kit.yaw((26 + 13 * step) * sign))
             if size:
                 grip = fist(self.keeper, f)
                 shift = sub3(grip, fist(j, f))
@@ -117,7 +126,7 @@ class DeckLance(Move):
         t = time(f)
         grip = fist(self.keeper, max(GRAB, f))
         axis = unit(self.blade[t])
-        turn = ramp(t, 98, 105) - ramp(t, 114, 122)
+        turn = ramp(t, 102, 106) - ramp(t, 114, 122)
         face = lerp3([0, 0, 1], scale3(NORMAL, -1), turn)
         across = unit(cross(axis, face))
         return grip, kit.basis(across, axis, cross(across, axis))
@@ -167,17 +176,18 @@ class DeckLance(Move):
             target = [-8 - 2 * u, 16 + 3 * u, 4]
         elif f < HIT:
             u = ramp(f, 90, 109)
-            eye = [64 - 29 * u, 9 + 13 * u, 68 - 6 * u]
-            target = lerp3([-7, 18, 0], [2, 20, 22], u)
+            eye = [-13 + 48 * u, 7 + 15 * u, 64 - 2 * u]
+            target = lerp3([-3, 16, 0], [2, 20, 22], u)
             target[1] += 3.6 * kit.pulse(f, 104, 10, 5)
         elif f < 152:
-            u = ramp(f, 114, 148)
-            target = add3(sub3(self.contact, ORIGIN), [0, -12 * u, 2 * u])
-            eye = add3(target, [15 - 22 * u, 6, 25 + 22 * u])
+            u = ramp(f, 111, 127)
+            target = add3(sub3(self.contact, ORIGIN), [0, -8 * u, 2 * u])
+            settle = ramp(f, 126, 151)
+            eye = add3(target, [15 - 23 * u - 10 * settle, 6 - 9 * settle, 25 + 22 * u - 6 * settle])
         elif f < MISS:
             u = ramp(f, 152, 194)
-            eye = [29 - 43 * u, 3 + 4 * u, 74 - 17 * u]
-            target = [6 - 13 * u, 13, 0]
+            eye = [14 - 27 * u, 8 - 6 * u, 72 - 17 * u]
+            target = [6 - 15 * u - 3 * kit.pulse(f, 168, 9, 10), 13 - 2 * u, 0]
         else:
             u = ramp(f, MISS, MISS + 17)
             eye = [72 - 5 * u, 24, 8 - 8 * u]
@@ -431,21 +441,33 @@ def impact(move):
     fx = Effect(move, 5, "cleave")
     for side, label in ((-1, "lower"), (1, "upper")):
         shell, cap = hemisphere(side)
+        surface = {tuple(p) for poly in shell for p, _, _ in poly}
+        landing = 10 if side < 0 else 13
         panel = fx.part(label, "leather", shell, opaque=True)
         lining = fx.part(label + "Cut", "wash", cap, opaque=True)
+        flat = degrees(atan2(NORMAL[0], NORMAL[1]))
+        tilt = [-side * 12, side * 3, -side * 11]
+
+        def ground(rot):
+            return -1.55 * min(apply3(v, rot)[1] for v in surface)
+
+        height = move.contact[1] + side * 0.7 * NORMAL[1] - ground(euler(tilt))
         for f in range(HIT, MISS):
             dt = f - HIT
-            roll = ramp(dt, 0, 29)
-            lift = 3.4 * side * ramp(dt, 0, 10)
-            drop = 0.027 * dt**2
-            landing = 25 if side > 0 else 18
-            bounce = 1.2 * kit.pulse(dt, landing + 5, 5, 6)
-            p = add3(move.contact, [side * (0.27 * min(dt, 22) + roll), lift - drop, 4 * roll])
-            p = add3(p, scale3(NORMAL, side * 0.7 * (1 - ramp(dt, 0, 9))))
-            p[1] = max(3.05 + bounce, p[1])
-            angle = ramp(dt, 0, 12)
-            rot = euler([-side * (14 * angle + 5 * roll), side * 3 * roll,
-                         -side * 36 * roll + 8 * bounce])
+            roll = ramp(dt, 0, landing + 8)
+            hop = span(dt, landing, landing + 5)
+            bounce = 2.8 * hop * (1 - hop)
+            p = add3(move.contact, scale3(NORMAL, side * 0.7))
+            p[0] += side * (0.43 * min(dt, landing) + 1.65 * ramp(dt, landing, landing + 9))
+            p[2] += 4 * roll
+            if dt < landing:
+                u = dt / landing
+                rot = euler(scale3(tilt, u))
+                p[1] += 0.31 * side * dt * (1 - u) - height * u**2
+            else:
+                rock = 5 * kit.pulse(dt, landing + 8, 2, 3)
+                rot = euler(lerp3(tilt, [0, 0, flat + rock], ramp(dt, landing, landing + 6)))
+                p[1] = ground(rot) + bounce
             for track in (panel, lining):
                 track.show(f, p, rot, 1.55)
     blade_trail(move, fx)

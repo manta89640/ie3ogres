@@ -90,9 +90,6 @@ function 1, 4097 {
                 play_effect_clip 5, "03_ef", 2 &
                 op_3048 "03_cm" &
             }
-            at_frame 3 {
-                move_sprite 0, -104, 162, 14
-            }
             at_frame 36 {
                 op_3077 2 &
             }
@@ -112,6 +109,9 @@ function 1, 4097 {
             at_frame 0 {
                 set_effect_mode 0, 4 &
                 play_effect_clip 0, "00", 1 &
+            }
+            at_frame 3 {
+                move_sprite 0, -104, 162, 12
             }
             at_frame 14 {
                 set_effect_mode 0, 0 &
@@ -177,9 +177,6 @@ function 1, 4097 {
                 play_effect_clip 5, "03_ef", 2 &
                 op_3048 "03_cm" &
             }
-            at_frame 3 {
-                move_sprite 0, -104, 162, 14
-            }
             at_frame 36 {
                 op_3077 2 &
             }
@@ -199,6 +196,9 @@ function 1, 4097 {
             at_frame 0 {
                 set_effect_mode 0, 4 &
                 play_effect_clip 0, "00", 1 &
+            }
+            at_frame 3 {
+                move_sprite 0, -104, 162, 12
             }
             at_frame L3 {
                 fade_out 1
