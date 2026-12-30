@@ -1,9 +1,9 @@
-"""Joint-driven steel links, ochre anchor rings and the burst between the palms."""
+"""Joint-driven steel links, ochre anchors and the gold chain around the clap."""
 
 from math import cos, dist, sin, tau
 
 import hissatsu_kit as kit
-from chainmail import CINCH, CLAP, END, FALL, LEFT, RIGHT, attacker, defender
+from chainmail import CINCH, CLAP, END, FALL, LEFT, RIGHT, Chainmail, attacker, defender
 from field_shots import shadow_texture, texture
 from hissatsu_kit import add3, billboard, lerp3, pulse, world_point
 from nitro.author import euler, mul3
@@ -163,22 +163,31 @@ def restraints(move):
 
 
 def timing(clips, speed):
-    return kit.clip_table(clips, speed * 2)
+    return kit.clip_table(clips, speed * 2 / Chainmail.frame_ticks)
+
+
+def clap_chain():
+    mesh = []
+    count = 14
+    gold = ((1, 0.59, 0.08), (1, 1, 0.76), (1, 0.85, 0.26), (1, 0.96, 0.58)) * 2
+    for i in range(count):
+        angle = tau * i / count
+        turn = mul3(kit.yaw(-49 if i % 2 else 17), euler([0, 0, i * 360 / count]))
+        link(mesh, [4.8 * cos(angle), 4.8 * sin(angle), 0], turn, 0.92, 1.39, 0.43, gold)
+    return mesh
 
 
 def touches(move):
     effect = Effect(move, 1, "clap")
-    spark = effect.part("strike", "gold_blaze")
-    flare = effect.part("echo", "gold_pulse")
+    echo = effect.part("chain", "wash", clap_chain())
     hero = attacker(0)
-    for f in effect.keys:
+    hands = world_point(hero, ["arm3L", "arm2L", "arm1L", "chest", "waist", "root"], CLAP)
+    for f in range(CLAP, CLAP + 10):
         eye = move.camera(f)[0]
-        if CLAP <= f < CLAP + 8:
-            hands = world_point(hero, ["arm3L", "arm2L", "arm1L", "chest", "waist", "root"], f)
-            pos = lerp3([0, hands[1], hands[2]], eye, 0.09)
-            u = kit.span(f, CLAP, CLAP + 7)
-            spark.show(f, pos, billboard(pos, eye, f * 7), 5 * (1 - u * 0.56), 24 * (1 - u) ** 2)
-            flare.show(f, pos, billboard(pos, eye, 36 * u), 2 + 10 * kit.ease_out(u), 28 * (1 - u))
+        pos = lerp3([0, hands[1] + 0.65, hands[2]], eye, 0.09)
+        u = kit.span(f, CLAP + 1, CLAP + 9)
+        strength = ramp(f, CLAP, CLAP + 2) * (1 - ramp(f, CLAP + 4, CLAP + 9))
+        echo.show(f, pos, billboard(pos, eye, 12 * u), 0.48 + 0.33 * kit.ease_out(u), 23 * strength)
     effect.save(texture, timing)
 
 

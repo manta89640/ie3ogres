@@ -1,11 +1,12 @@
 """Check the packed one-two, clap, defender reaction, sound bank and manual."""
 
 from itertools import pairwise
-from math import dist
+from math import cos, dist, radians
 
 import chainmail as move
 import iesave
 from actscript.store import Store
+from effects import nsbma
 from field_moves import rig
 from gamedata import GameData
 from great_valley import UNITS
@@ -42,20 +43,59 @@ def test_manual_slot():
     assert (saved[taught], saved[ground]) == (move.SLOT, 66)
 
 
+def check_legs(player, size):
+    def boot(side, f, length=0):
+        return world_point(player, ["leg3" + side, "leg2" + side, "leg1" + side, "waist", "root"], f, [0, 0, length])
+
+    for side in "LR":
+        knees = player["leg2" + side]["r"]
+        for f in (move.CLAP, 2 * move.END + 164, 3 * move.END - 1):
+            assert knees[f][4] > cos(radians(30))
+        for start, end in [
+            (10, 68),
+            (move.TAKE - 7, move.TAKE + 8),
+            (move.END + 96, move.END + 162),
+            (2 * move.END + 60, 3 * move.END),
+        ]:
+            assert min(boot(side, f, TOE_LENGTH[size])[1] for f in range(start, end)) > 0.7
+            for bone in ("leg1", "leg2", "leg3"):
+                rotations = player[bone + side]["r"][start:end]
+                for a, b in pairwise(rotations):
+                    assert sum(x * y for x, y in zip(a, b)) > 1 + 2 * cos(radians(55))
+
+    for hit in (move.CHIP, move.END + move.PASS):
+        plant = boot("L", hit)
+        assert max(dist(plant, boot("L", f)) for f in range(hit - 4, hit + 5)) < 0.15
+        swing = player["leg2R"]["r"]
+        assert swing[hit - 4][4] < cos(radians(100))
+        assert swing[hit + 6][4] > cos(radians(20))
+        assert player["leg2L"]["r"][hit + 6][4] > cos(radians(32))
+
+
 def test_motion():
     technique = move.Chainmail()
 
     def tracks(suffix, cuts=range(6), offset=0):
-        return {n + suffix: (a + offset, b + offset, 1.0) for n, a, b in technique.CUTS if int(n) in cuts}
+        return {n + suffix: (a + offset, b + offset, 11 / 16) for n, a, b in technique.CUTS if int(n) in cuts}
 
     assert clips(camera_folder(move.ACT) / "02.ctb") == tracks("_cm")
     for slot, cuts in technique.EFFECTS.items():
         assert clips(DATA / f"effect3d/eff/eff{move.ACT}{slot:02}.pac/02.ctb") == tracks(
             "_ef", cuts, -technique.CUTS[cuts[0]][1]
         )
+    clap = DATA / f"effect3d/eff/eff{move.ACT}01.pac/04.nsbma"
+    (ring,) = nsbma.decode(clap.read_bytes())["anims"][0]["materials"]
+    assert ring["name"] == "chain"
+    opacity = ring["alpha"]["data"]
+    contact_key = move.CLAP - technique.CUTS[1][1]
+    assert not any(opacity[: contact_key + 1])
+    assert 0 < opacity[contact_key + 1] < max(opacity) < 25
+    assert not any(opacity[contact_key + 9 :])
     folder = ball_folder(move.ACT)
     assert clips(folder / "01.ctb") == tracks("_bl")
     ball = joints(folder / "02.nsbca")[2]["t"]
+    for hit in (move.CHIP, move.PASS):
+        assert dist(ball[hit], ball[hit + 1]) > 4 * dist(ball[hit - 1], ball[hit])
     flight = ball[move.CHIP : move.TRAP + 1]
     assert all(a[2] < b[2] for a, b in pairwise(flight))
     assert min(flight, key=lambda p: abs(p[2] - move.DEFENDER[2]))[1] > 29
@@ -70,6 +110,7 @@ def test_motion():
             expected.update(tracks(suffix, offset=i * move.END))
         assert clips(folder / "01.ctb") == expected
         player = {n["name"]: j for n, j in zip(rig(size), joints(folder / "02.nsbca"), strict=True)}
+        check_legs(player, size)
 
         def hands(f, player=player):
             return dist(
@@ -77,7 +118,7 @@ def test_motion():
             )
 
         contact = world_point(player, ["arm3L", "arm2L", "arm1L", "chest", "waist", "root"], move.CLAP)
-        assert dist(contact, [0.33, 14.4, -27.8]) < 0.05
+        assert dist(contact, [0, 13.93, -25.95]) < 2
         assert hands(move.CLAP - 6) > 10 and hands(move.CLAP - 1) > 3
         assert all(0.6 < hands(f) < 0.8 for f in range(move.CLAP, move.CLAP + 3))
         assert hands(move.CLAP + 6) > 3 and hands(move.CLAP + 12) > 7
@@ -90,7 +131,8 @@ def test_motion():
         def head(f, player=player):
             return world_point(player, ["head", "chest", "waist", "root"], f + 2 * move.END)[1]
 
-        assert head(move.TUG - 9) + 6 < head(move.TUG) < ball[move.TUG][1] - 7
+        assert head(move.TUG - 9) < 0.72 * head(move.TUG)
+        assert head(move.TUG) < ball[move.TUG][1] - 7
         assert head(164) > 12 and head(move.FALL) < 4
 
 

@@ -426,7 +426,7 @@ class Move:
             add(f'        op_3048 "{n}_cm" &', "    }")
             for f, cmd in sorted(events):
                 if first <= f <= last:
-                    tick = self.frame_ticks * (f - first)
+                    tick = round(self.frame_ticks * (f - first))
                     add(
                         f"    at_frame {tick if cmd.startswith('op_3077') else max(1, tick)} {{",
                         "        " + cmd,
