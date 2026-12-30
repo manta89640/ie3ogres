@@ -1,14 +1,17 @@
 """Great Valley campaign rewrite: Chapter 10 (Team Garshield & Little Gigant Final)."""
 from gv_script import (
-    BIANCA, KARYU, LEO, NANRIKU, NARITA, SANZOU, SHITOU, TAJIN, TRICK, YOROI, YUGE,
+    CANONICAL_FULL, HIDE_DEFAULT, KARYU, LEO, NARITA, SHITOU, YOROI,
 )
+
+HIDE_CH10 = HIDE_DEFAULT | {11, 31}
 
 
 def ch10_eve_specs():
     return {
-        # Ch 10: Team Garshield!
+        # Ch 10: Team Garshield.
         32100800: dict(
-            unit_map={1: YOROI, 3: KARYU, 10: TRICK, 30: BIANCA, 2338: LEO},
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
             lines={
                 0: 'よろいくん、チーム・ガルシルドと|戦う準備はできたのかしら？',
                 2: 'ガルシルド、試合の前にひとつ|聞かせろ。',
@@ -16,7 +19,7 @@ def ch10_eve_specs():
                 5: '今まで俺たちとぶつかってきた|やつらは、どれだけ歪んでいても…',
                 6: '最後はみんなサッカーへの|本気の想いを思い出したんだ！',
                 7: '答えろガルシルド！|おまえはサッカーが好きなのか！',
-                8: 'よろいさん…。',
+                8: 'よろい…。',
                 12: '…サッカーをバカにするなっ！！',
                 13: '仲間もライバルも、みんな泥だらけで|自分の全部をぶつけてきたんだ！',
                 14: 'その想いを、努力を…|てめえなんかに踏みにじらせて|たまるか！！',
@@ -30,12 +33,10 @@ def ch10_eve_specs():
             },
         ),
 
-        # Ch 10: FFI Final pre-match (Little Gigant vs Great Valley!).
+        # Ch 10: FFI Final pre-match (Little Gigant vs Great Valley).
         32101600: dict(
-            unit_map={
-                1: YOROI, 2: LEO, 3: YUGE, 10: TRICK, 11: TAJIN,
-                30: BIANCA, 2338: KARYU, 3001: NANRIKU, 3002: SHITOU, 3004: NARITA,
-            },
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_CH10,
             lines={
                 0: 'よろい、準備はできたか？',
                 3: 'ＦＦＩ世界大会、ついに決勝戦！|グレイトヴァリーＶＳ|リトルギガント、世紀の一戦です！',
@@ -44,12 +45,10 @@ def ch10_eve_specs():
             },
         ),
 
-        # Ch 10: FFI Final halftime talk (Great Valley's final rally!).
+        # Ch 10: FFI Final halftime talk (Great Valley's final rally).
         32101650: dict(
-            unit_map={
-                1: YOROI, 2: LEO, 3: YUGE, 10: TRICK, 11: TAJIN,
-                30: BIANCA, 2338: KARYU, 3001: NANRIKU, 3002: NARITA, 3005: SHITOU,
-            },
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_CH10,
             lines={
                 1: 'くっ、なんだあの凄まじい圧は…！|何か弱点はないのかよ！',
                 2: '俺は見つけたぜ。|リトルギガントの弱点をな。',
@@ -85,8 +84,23 @@ def ch10_eve_specs():
 
 def ch10_mch_specs():
     return {
-        # Ch 10: Team Garshield — Great Valley halftime huddle!
+        # Ch 10: Team Garshield — full Great Valley match dialogue + halftime huddle.
         34010015: dict(
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
+            lines={
+                0: 'グレイトヴァリーと共に|世界一になることを|夢見ているようです！',
+                6: 'これが大介さんのサッカーか…。|すげえ、俺の中にある力を|全部引き出してくれる感じだ！',
+                7: '一見、強引な指揮に見えて|隅々まで計算されているわ。|まるで芸術のようね…。',
+                12: '体全体で受け止める…。|分かった！|大介さん、俺やってみるぜ！',
+                17: 'フッ、これぞ鉄壁の極みにして|究極の守りよ。',
+                18: 'おまえさん自身の壁が|ついに完成したな。',
+                19: 'すげえ…体じゅうに力が|みなぎってくるぜ！！',
+                20: 'よろいが究極の守備技を|使えるようになった！',
+                21: '大介さんのアドバイスで|よろいくんの力が最大限に|引き出された。さすが大介さんね…。',
+                25: 'ダメだ、ダメだ！|こんなところで|諦めるわけにはいかねえっ！！',
+                27: 'そうだよな！　よーっし！|次こそ絶対に勝つぞー！！',
+            },
             halftime_gv=[
                 (SHITOU, '強化プログラムだか何だか知らないが|魂のない動きは実に不愉快だな。'),
                 (NARITA, '相手のスピードは異常だが、|進路は全部マニュアル通りだ！|先にコースに入れば止められるぞ！'),
@@ -96,9 +110,10 @@ def ch10_mch_specs():
             ],
         ),
 
-        # Ch 10: Little Gigant Final (first half) — live Great Valley clash with Rococo!
+        # Ch 10: Little Gigant Final (first half) — live Great Valley clash with Rococo.
         34010017: dict(
-            unit_map={1: YOROI, 10: TRICK, 30: BIANCA},
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
             lines={
                 0: 'グレイトヴァリーと共に|世界一になることを|夢見ているようです！',
                 4: 'コトアールのサッカーは速くて正確で|大胆で…とにかく桁違いの|迫力だったんだ！',
@@ -116,16 +131,17 @@ def ch10_mch_specs():
             },
         ),
 
-        # Ch 10: Little Gigant Final (second half) — Rococo goes FW!
+        # Ch 10: Little Gigant Final (second half) — Rococo goes FW.
         34010025: dict(
-            unit_map={1: YOROI, 10: TRICK},
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
             lines={
                 0: 'グレイトヴァリーと共に|世界一になることを|夢見ているようです！',
                 3: 'グレイトヴァリーは前半よりも|さらに心が一つになってるみたいだ！',
                 4: 'ああいうチームはどんどん化けるから|手強いんだよね、師匠！',
                 8: 'なっ、なんだと！？|ロココがフォワードに上がったぞ！',
                 13: 'ダメだ、最後の決勝で|諦めるなんて絶対にイヤだ！',
-                14: 'おうよろい！　これに勝てば|俺たちグレイトヴァリーが世界一だ！|３点ぶち込んでやるぜ！',
+                14: 'おうよろい！　これに勝てば|俺たちグレイトヴァリーが世界一だ！|最後まで叩き込んでやるぜ！',
                 15: 'よーし、次こそ絶対に世界一だ！！',
             },
         ),

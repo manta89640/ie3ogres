@@ -1,17 +1,17 @@
 """Great Valley campaign rewrite: Chapters 8-9 (Ogre, Orpheus, The Kingdom)."""
 from great_valley_story import call
-from gv_script import (
-    BIANCA, KARYU, LEO, NANRIKU, NARITA, SANZOU, SHITOU, TAJIN, TRICK, YOROI, YUGE,
-)
+from gv_script import CANONICAL_FULL, HIDE_DEFAULT, TAJIN
 
 DAYBREAK_MARKER = call(0x3070, {'str': 'Daybreak'})
+HIDE_CH8_9 = HIDE_DEFAULT | {11, 31}
 
 
 def ch8_9_eve_specs():
     return {
-        # Ch 8: Ogre invasion vs Great Valley!
+        # Ch 8: Ogre invasion vs Great Valley.
         32080380: dict(
-            unit_map={1: YOROI, 2: LEO, 10: TRICK, 30: BIANCA, 2338: KARYU, 3004: SHITOU},
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
             lines={
                 3: '鎧 護人。|戦闘を開始するか？',
                 5: 'やったー！　グレイトヴァリーの|勝利だ！！',
@@ -28,21 +28,18 @@ def ch8_9_eve_specs():
 
         # Ch 8: Orpheus pre-match.
         32081100: dict(
-            unit_map={
-                1: YOROI, 10: TRICK, 30: BIANCA, 31: SHITOU,
-                2338: LEO, 3004: KARYU, 3005: NANRIKU,
-            },
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_CH8_9,
             lines={
                 0: 'よろいキャプテン、試合の準備は|できましたか？',
             },
         ),
 
-        # Ch 8: Orpheus halftime/post-match + seamless Great Valley lead-in to Daybreak!
+        # Ch 8: Orpheus halftime/post-match + Great Valley lead-in to Daybreak.
         32081150: dict(
-            unit_map={
-                1: YOROI, 30: BIANCA, 11: TRICK, 2338: LEO, 5: SANZOU,
-                10: KARYU, 31: YUGE, 3001: NANRIKU, 3004: NARITA, 3005: SHITOU,
-            },
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_CH8_9,
+            speakers={82: TAJIN},
             stop_at_marker=DAYBREAK_MARKER,
             lines={
                 22: 'えっ、最後の試合だって！？',
@@ -52,16 +49,16 @@ def ch8_9_eve_specs():
                 43: 'じゃあ行こうか。|グレイトヴァリーに勝つために！',
                 46: '……影山。',
                 51: 'ありがとう…フィディオ、|そしてビアンカ。',
-                53: '…安っぽい悪役のままじゃなくて|よかったわ、影山。',
-                75: 'みんな、日本にいるさんぞうから|手紙が届いたわよ！',
+                53: '…最後には本物の顔を見せてくれて|よかったわ、影山。',
+                75: 'みんな、一時帰国中のよしみねから|手紙が届いたわよ！',
                 76: 'おお、どれどれ？|なんて書いてあるんだ！',
-                77: '「みなの衆、息災かな？|決勝トーナメント進出、|まことにおめでとう！」',
-                78: '「拙僧も日本へ戻ってから|経典の研究とドリブル修行に|毎日励んでおるぞ。」',
-                79: '「グレイトヴァリーの活躍で|谷のグラウンドにも子どもらが|大勢集まってきてな！」',
-                80: '「よろい殿、みんな！|ここまで来たからには|必ず世界の頂を極めるのだぞ！」',
-                81: '「拙僧も必ずさらに強くなって|戻ってみせる。|法師 三蔵。」',
-                82: 'へっ、さんぞうのやつめ…|負けらんねえな！',
-                83: 'さんぞうくん元気そうだね！|みんなの地元も盛り上がってるって|よかったね、よろいくん！',
+                77: '「みんな元気にしてるか？|決勝トーナメント進出、|本当におめでとう！」',
+                78: '「こっちは日本に戻ってから|地元のグラウンドで毎日特訓と|浮世絵の写生に励んでるぜ。」',
+                79: '「グレイトヴァリーの活躍で|谷のグラウンドにも子どもたちが|大勢集まってきてな！」',
+                80: '「よろい、みんな！|ここまで来たからには|必ず世界の頂点をつかめよ！」',
+                81: '「俺ももっと腕を磨いて|すぐ合流するからな！|善峯 育次郎。」',
+                82: 'へっ、よしみねのやつめ…|負けらんねえな！',
+                83: 'よしみねくん元気そうだね！|みんなの地元も盛り上がってるって|よかったね、よろいくん！',
                 84: 'おう！　あいつのためにも|絶対に世界一つかんで帰るぞ！',
                 85: 'よろいくん、みんな。|お客さんが来ましたよ。',
                 86: 'よっ、おまえら！|決勝トーナメント進出おめでとう！',
@@ -76,30 +73,25 @@ def ch8_9_eve_specs():
 
         # Ch 9: The Kingdom (Brazil) pre-match.
         32091600: dict(
-            unit_map={
-                1: YOROI, 10: TRICK, 30: BIANCA, 3001: NANRIKU,
-                3002: YUGE, 3004: LEO, 3005: SHITOU,
-            },
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
             lines={
                 0: 'よろいくん、試合の準備はできた？',
                 2: '行くぞグレイトヴァリー！|世界の頂点へ行くのは俺たちだ！',
             },
         ),
 
-        # Ch 9: The Kingdom (Brazil) halftime exposure & victory!
+        # Ch 9: The Kingdom (Brazil) halftime exposure & victory.
         32091650: dict(
-            unit_map={
-                1: YOROI, 10: TRICK, 11: TAJIN, 30: BIANCA, 31: SHITOU,
-                2338: LEO, 2381: KARYU, 3001: NANRIKU, 3002: YUGE,
-                3004: NARITA, 3005: SANZOU,
-            },
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_CH8_9,
             lines={
                 4: '財前総理！？　鬼瓦さんまで！',
                 7: 'よろい、さっきおまえらが|持ってきた証拠にとんでもないことが|書かれていたんだ。',
                 8: 'とんでもないことって！？',
                 12: 'そうなのかロニージョ！？|ガルシルドの屋敷で見たやつか！',
                 15: 'ロニージョ…！|ガルシルド、てめえってやつは！',
-                16: 'てめえの汚え細工なんかなくても|ロニージョは３点取り合える|本物のストライカーだろうが！',
+                16: 'てめえの汚え細工なんかなくても|ロニージョは真っ向から競える|本物のストライカーだろうが！',
                 35: 'よかったなロニージョ！|これで正々堂々ぶつかり合えるぞ！',
                 36: 'もうおまえを縛る鎖はねえ。|本気で打ち合うぞ、ロニージョ！',
                 42: 'やったああっ、勝ったぞ！！|準決勝突破だ！|次はいよいよ世界決勝だーーっ！！',
@@ -111,9 +103,9 @@ def ch8_9_eve_specs():
                 50: 'ロニージョ、おまえはやっぱ|本物のキングだぜ！',
                 59: 'みんな！　次はいよいよ決勝戦だ！|勝てば俺たちが世界一だー！！',
                 60: '世界一か…！　ぼくたちの炎が|ついに世界の頂上まで来たんだな！',
-                61: '決勝の相手はコトアール代表だな。|ガルシルドも片づいたし、|高度全開でぶつかれるぜ！',
+                61: '決勝の相手はコトアール代表だね。|ガルシルドも片づいたし、|思う存分データを集められるよ。',
                 62: 'そういえばよろい。|あのロココって子、妙に私たちの|動きをよく知っていたわね。',
-                63: 'たしかに、なんだか俺たちと|似た匂いがしたよな。',
+                63: 'そうそう、よろいと同じ匂いがする|気がしたよ。どこか似た動きだね。',
                 64: 'さあな…だが相当な強敵だ。|気を引き締めていくぞ。',
                 66: '久遠監督、どうかしましたか？',
                 68: 'ええっ、鬼瓦さんが！？',
@@ -126,23 +118,25 @@ def ch8_9_eve_specs():
 
 def ch8_9_mch_specs():
     return {
-        # Ch 8: Ogre mid-match!
+        # Ch 8: Ogre mid-match.
         34010027: dict(
-            unit_map={1: YOROI, 3004: LEO, 2404: TRICK},
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
             lines={
-                1: 'はあ、はあ…！|こいつら、桁違いの圧だな…！',
+                1: 'はあ、はあ…！|想定を超えた圧力だよ…！',
                 2: '鎧 護人。|サッカーを捨てろ。',
                 3: '見ろ、おまえの無謀な情熱が|グレイトヴァリーを傷つけている。',
                 4: '……ぐっ！',
                 6: 'サッカーを捨てろ、鎧 護人！',
                 7: '聞いちゃダメだ！|卑怯だぞバダップ！',
-                8: 'オーガの連中、ごちゃごちゃ|抜かしやがって！|よろい、３点取って黙らせようぜ！',
+                8: 'オーガの連中、ごちゃごちゃ|抜かしやがって！|よろい、一気に決着をつけようぜ！',
             },
         ),
 
-        # Ch 8: Orpheus (first half) — Bianca & Yoroi vs Fidio & Kageyama!
+        # Ch 8: Orpheus (first half) — Bianca & Yoroi vs Fidio & Kageyama.
         34010014: dict(
-            unit_map={1: YOROI, 30: BIANCA},
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
             lines={
                 0: 'グレイトヴァリーと共に|世界一になることを|夢見ているようです！',
                 7: 'なんだフィディオたちの動きは？|いつもとまるでリズムが違うぞ！',
@@ -159,9 +153,10 @@ def ch8_9_mch_specs():
             },
         ),
 
-        # Ch 8: Orpheus (second half — Hide Nakata enters!).
+        # Ch 8: Orpheus (second half — Hide Nakata enters).
         34010023: dict(
-            unit_map={1: YOROI, 30: BIANCA},
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
             lines={
                 0: 'グレイトヴァリーと共に|世界一になることを|夢見ているようです！',
                 3: 'あれがヒデナカタのプレーか…！|すげえ圧だ、ゾクゾクするぜ！',
@@ -175,7 +170,8 @@ def ch8_9_mch_specs():
 
         # Ch 9: The Kingdom (first half).
         34010016: dict(
-            unit_map={1: YOROI},
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
             lines={
                 0: 'グレイトヴァリーと共に|世界一になることを|夢見ているようです！',
                 3: 'つ、強い…！　なんだこの勢いは！',
@@ -187,7 +183,8 @@ def ch8_9_mch_specs():
 
         # Ch 9: The Kingdom (second half).
         34010024: dict(
-            unit_map={1: YOROI, 10: TRICK},
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
             lines={
                 2: 'これが縛りの解けたロニージョか。|フッ、面白くなってきたぜ！',
                 3: 'うおお、燃えてきたあっ！|俺たちも全力でぶつかるぞ！',

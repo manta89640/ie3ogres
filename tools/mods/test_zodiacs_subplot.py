@@ -91,10 +91,12 @@ def test_zodiacs_events():
                     assert len(inst.args) >= 3 and inst.args[2] == (1, kit), (code, u, inst)
 
         wins = _extract_windows(s, m)
+        for idx, line in enumerate(wins):
+            for forbidden in ('ネオジャパン', '砂木沼', 'デザーム', '瞳子', 'イナズマジャパン', '円堂',
+                              'とびたか', 'ごうえんじ', '豪炎寺', '鬼道', '吹雪', '虎丸'):
+                assert forbidden not in line, (code, idx, forbidden, line)
         for idx, expected in kwargs.get('lines', {}).items():
             assert wins[idx] == expected.replace('|', r'\n'), (code, idx, wins[idx])
-            for forbidden in ('ネオジャパン', '砂木沼', 'デザーム', '瞳子', 'イナズマジャパン', '円堂'):
-                assert forbidden not in wins[idx], (code, idx, forbidden, wins[idx])
             total_lines += 1
 
     # Verify 32040500 victory block grants Raiga (477) to Leo and keeps Great Valley name.

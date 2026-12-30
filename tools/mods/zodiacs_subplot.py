@@ -7,9 +7,9 @@ from pathlib import Path
 from great_valley import GameData, UNITS, WEAR, YOROI, ieutil, table
 from great_valley_story import call, encode, expr, functions, ssd, story, text
 from gv_script import (
-    BIANCA, DREAM, GV_UNITS, KARYU, LEO, MEIJI, NANRIKU, NARITA, ROBOTEX,
-    SANZOU, SHITOU, SUMA, TAJIN, TRICK, VISUAL_ACTOR_OPS, YOSHIMINE, YUGE,
-    encode_message,
+    ACTOR_INSTANCES, BIANCA, CANONICAL_FULL, DREAM, GV_UNITS, HIDE_DEFAULT,
+    KARYU, LEO, MEIJI, NANRIKU, NARITA, ROBOTEX, SANZOU, SHITOU, SUMA, TAJIN,
+    TRICK, VISUAL_ACTOR_OPS, YOSHIMINE, YUGE, encode_message,
 )
 from shroud_story import goal_reaction
 
@@ -91,12 +91,14 @@ def _apply_portrait_kit(node, unit):
 
 
 def rewrite_zodiac_event(script, messages, *, unit_map=None, lines=None, speakers=None,
-                         str_replace=None, grant_raiga=False):
+                         str_replace=None, hide_units=None, grant_raiga=False):
     """Rewrite actors, kits, portraits, strings, and dialogue idempotently."""
     unit_map = unit_map or {}
     lines = lines or {}
     speakers = speakers or {}
     str_replace = str_replace or {}
+    hide_set = frozenset(hide_units or ())
+    assert not (set(unit_map) & hide_set), f'Overlap between unit_map and hide_units: {set(unit_map) & hide_set}'
     assert len(set(unit_map.values())) == len(unit_map), f'Non-injective unit_map: {unit_map}'
 
     tree = text.tree_from_insts(ssd.parse(script, False))
@@ -138,7 +140,16 @@ def rewrite_zodiac_event(script, messages, *, unit_map=None, lines=None, speaker
                     if isinstance(val, str) and val in str_replace:
                         arg['str'] = str_replace[val]
 
-            if op == 0x3058 and len(args) >= 2 and args[1] == {'int': 1}:
+            if hide_set and op in (0x3058, 0x2019, *VISUAL_ACTOR_OPS) and len(args) >= 2:
+                if args[1].get('int') in ACTOR_INSTANCES and args[0].get('int') in hide_set:
+                    del nodes[i]
+                    continue
+                if op in (0x306E, 0x306F) and len(args) >= 4:
+                    if args[3].get('int') in ACTOR_INSTANCES and args[2].get('int') in hide_set:
+                        del nodes[i]
+                        continue
+
+            if op == 0x3058 and len(args) >= 2 and args[1].get('int') in ACTOR_INSTANCES:
                 uid = args[0].get('int')
                 target = unit_map.get(uid, uid)
                 if uid in unit_map:
@@ -147,12 +158,17 @@ def rewrite_zodiac_event(script, messages, *, unit_map=None, lines=None, speaker
                 if kit is not None:
                     if len(args) >= 3:
                         args[2] = {'int': kit}
-                    else:
+                    elif args[1].get('int') != 0:
                         args.append({'int': kit})
-            elif (op in VISUAL_ACTOR_OPS or op == 0x2019) and len(args) >= 2 and args[1] == {'int': 1}:
-                uid = args[0].get('int')
-                if uid in unit_map:
-                    args[0] = {'int': unit_map[uid]}
+            elif (op in VISUAL_ACTOR_OPS or op == 0x2019) and len(args) >= 2:
+                if args[1].get('int') in ACTOR_INSTANCES:
+                    uid = args[0].get('int')
+                    if uid in unit_map:
+                        args[0] = {'int': unit_map[uid]}
+                if op in (0x306E, 0x306F) and len(args) >= 4 and args[3].get('int') in ACTOR_INSTANCES:
+                    tuid = args[2].get('int')
+                    if tuid in unit_map:
+                        args[2] = {'int': unit_map[tuid]}
             elif op == 0x301A and len(args) >= 4:
                 uid = args[1].get('int')
                 if uid in unit_map or uid in UNIT_KITS:
@@ -177,6 +193,17 @@ def rewrite_zodiac_event(script, messages, *, unit_map=None, lines=None, speaker
             i += 1
 
     walk(tree)
+
+    if hide_set:
+        def check_no_hidden_portraits(nodes):
+            for node in nodes:
+                if 'block' in node:
+                    check_no_hidden_portraits(node['block'])
+                    continue
+                if node.get('op') == 0x301A and len(node.get('args', [])) >= 2:
+                    uid = node['args'][1].get('int')
+                    assert uid not in hide_set, f'Hidden unit {uid} still used in op_301A portrait; reassign via speakers'
+        check_no_hidden_portraits(tree)
 
     if grant_raiga:
         grant = call(0x4059, LEO, RAIGA_CMD)
@@ -222,11 +249,12 @@ def eve_specs():
         # Act 1: The eleven stars of Zodiacs descend on Raimon's pitch and challenge Leo & Great Valley.
         32040100: dict(
             unit_map={
-                1: YOROI, 30: BIANCA, 3004: LEO, 3002: YUGE,
-                5: TRICK, 3: KARYU, 3006: SHITOU,
+                1: YOROI, 3: TAJIN, 5: YOSHIMINE, 30: BIANCA, 3002: YUGE,
+                3004: LEO, 3006: SANZOU,
                 3007: GEMINI, 1301: VIRGO, 21: SCOPIUS,
                 2149: TAURUS, 49: AQUA, 189: ARIES, 2131: CANCER,
             },
+            hide_units=HIDE_DEFAULT,
             speakers={19: SCOPIUS},
             lines={
                 0: 'フフ…驚いたね。|まさか、こんな顔ぶれが|日本の代表に挑んでくるとは。',
@@ -263,7 +291,7 @@ def eve_specs():
                 31: '……。',
                 32: 'ゆげ？　どこへ行くんだ。|特訓しないのか？',
                 33: 'おい、ゆげ！',
-                34: 'よろーい！　何ぼさっとしてんだ！|さっさと特訓始めようぜ！',
+                34: 'よろいさん！　何してるんですか！|さっさと特訓を始めましょうよ！',
                 35: 'あ…ああ！　今行く！',
                 36: 'ゆげは少しのあいだ|ひとりで特訓するようだ。',
             },
@@ -272,10 +300,11 @@ def eve_specs():
         # Act 2: Pre-match training — Leo wrestles with his past; Shitou & Bianca sharpen his resolve.
         32040200: dict(
             unit_map={
-                1: YOROI, 30: BIANCA, 10: TRICK, 2381: KARYU,
-                3001: NANRIKU, 3005: SHITOU, 3006: LEO,
-                3004: TAJIN, 2404: NARITA, 3: SANZOU, 5: YOSHIMINE,
+                1: YOROI, 3: TAJIN, 5: YOSHIMINE, 10: TRICK, 30: BIANCA,
+                2381: KARYU, 2404: DREAM, 3001: NANRIKU, 3004: ROBOTEX,
+                3005: SHITOU, 3006: LEO,
             },
+            hide_units=HIDE_DEFAULT,
             lines={
                 0: 'よろいくん、そろそろ特訓を始める？',
                 1: 'ゾディアックスとの試合、|絶対に負けられないよね！|頑張って、よろいくん！',
@@ -310,11 +339,12 @@ def eve_specs():
         # Act 3: Yuge's breakthrough & morning face-off before the Zodiacs showdown.
         32040400: dict(
             unit_map={
-                1: YOROI, 30: BIANCA, 10: TRICK, 3002: YUGE,
-                3004: LEO, 3006: SHITOU,
+                1: YOROI, 10: TRICK, 30: BIANCA, 3002: YUGE,
+                3004: LEO, 3006: SANZOU,
                 3007: GEMINI, 21: SCOPIUS, 29: AQUA, 49: ARIES,
                 131: SAGITTARI, 2131: CANCER, 2149: TAURUS,
             },
+            hide_units=HIDE_DEFAULT,
             speakers={38: LEO},
             str_replace={'決戦だ！！砂木沼に声をかけよう！': '決戦だ！！ジェミニに声をかけよう！'},
             lines={
@@ -347,6 +377,7 @@ def eve_specs():
                 26: 'これが…誰かと合わせる|合奏の気持ちよさか…。',
                 27: 'よろい護人…か。',
                 28: 'ククク…いい気なもんだな、|ゆげセンパイよぉ…。',
+                29: 'ゆげ を再びチームに|戻すことができます。|チームに戻しますか？',
                 32: '次の日…。',
                 33: 'ついに、ゾディアックスとの試合が|始まりますね…。',
                 34: 'レオくんの昔のチーム…|しかも負けたら代表の座を奪われる。|絶対に勝たないと！',
@@ -363,12 +394,11 @@ def eve_specs():
         # Act 4: Showdown trigger, Match 8 launch, Leo's Raiga grant, and Zodiacs' dignified farewell.
         32040500: dict(
             unit_map={
-                1: YOROI, 30: BIANCA, 2338: LEO, 2472: TRICK,
-                3001: NANRIKU, 10: SHITOU, 2404: TAJIN, 3: KARYU,
-                3004: NARITA, 3006: SANZOU,
-                3007: GEMINI, 1301: VIRGO, 21: SCOPIUS,
-                2149: TAURUS, 29: AQUA, 131: SAGITTARI, 2131: CANCER,
+                **CANONICAL_FULL,
+                1301: VIRGO, 21: SCOPIUS, 2149: TAURUS,
+                29: AQUA, 131: SAGITTARI, 2131: CANCER,
             },
+            hide_units=HIDE_DEFAULT,
             speakers={15: LEO, 16: SCOPIUS, 18: LEO, 21: LEO},
             str_replace={'日本代表の座をとりもどせ！再挑戦だ！！': 'ゾディアックスに雪辱しろ！再挑戦だ！！'},
             grant_raiga=True,
@@ -397,12 +427,12 @@ def eve_specs():
                 24: '……。',
                 25: 'ジェミニたちから託された星図、|２人で協力して放つシュート技の|設計図が２つ記されているわ。',
                 26: '２人の連携シュートですか！？|スポットライト２倍ですね！|俺にもやらせてくださいよ！',
-                27: '落ち着きなさい、なんりく。|まずはレオの「らいが」を軸に|トリックと組ませるのが筋よ。',
-                28: 'レオの突破力と雷牙の勢いに、|トリックの嗅覚が噛み合えば|アジア決勝でも大きな武器になるわ。',
-                29: 'よっしゃ任せとけビアンカ！|レオ、俺の３点目のアシストも|頼んだぜっ！',
+                27: '落ち着きなさい、なんりく。|まずはレオの「らいが」を軸に|すまと組ませるのが筋よ。',
+                28: 'レオの突破力と雷牙の勢いに、|すまの剛脚が噛み合えば|アジア決勝でも大きな武器になるわ。',
+                29: 'よっしゃ任せとけビアンカ！|レオ、南極ばりの嵐を|二人で巻き起こしてやろうぜ！',
                 30: 'おう！　オレの「らいが」で|ゴールごとブチ抜いてやるよ！',
-                31: 'おっ、連携技かあ！|おいかりゅう、俺たちでも|香ばしい一発を煮込んでみるか！',
-                32: 'ええっ！？　ぼくはキーパーだぞ|タジン！　でも…面白そうだな！',
+                31: 'おっ、連携技かあ！|おいタジン、俺たちでも|ドデカい一発をぶち上げてみるか！',
+                32: 'ええっ！？　俺とドリームで！？|でも…うまそうな組み合わせだな！',
                 33: 'ふふ、いいセンスね。|残りの星図はあんたたちに|任せてみるのも悪くないわ。',
                 34: 'そうだよろい！|チーム強化に役立つとっておきの|情報を手に入れたんだって！',
                 35: 'なんと「エクストラ対戦ルート」は|火来校長のボード以外にも|まだまだ種類があるらしいよ！',
@@ -417,33 +447,30 @@ def eve_specs():
 
         # Act 5: Post-Zodiacs training & Coach Kudou's warning leading into Fire Dragon.
         32040600: dict(
-            unit_map={
-                1: YOROI, 30: BIANCA, 2338: LEO, 2472: TRICK,
-                2404: TAJIN, 3: KARYU, 3001: NANRIKU, 3002: YUGE,
-                3004: NARITA, 3005: SHITOU, 3006: SANZOU,
-                5: YOSHIMINE, 2352: MEIJI, 2381: DREAM,
-            },
+            unit_map=CANONICAL_FULL,
+            hide_units=HIDE_DEFAULT,
+            speakers={18: BIANCA, 19: BIANCA},
             lines={
                 0: 'よろいくん、準備はできた？',
                 1: 'アジア決勝に向けた特訓を始めよう！|みんな頑張ってね。',
                 2: '準備ができたら声をかけてね！',
                 3: 'うおおおおおっ！！',
                 4: 'くそっ、またタイミングがずれた！|「らいが」の勢いに合わせるのって|難しいな…！',
-                5: 'なーに、始まったばっかりだレオ！|俺も３点分の感覚を仕上げるぜ！|もう一本行くぞ！',
+                5: 'なーに、始まったばっかりだレオ！|ガンガン行くぜ、もう一本だ！',
                 6: 'うぉりゃあああっ！',
-                7: 'うわっ、タジンその回転は|目が回るってばーっ！！',
-                8: 'かりゅう！　ボサッとしてんな！|気合いで蹴り返してみろ！',
+                7: 'うわっ、ドリームその回転は|目が回るってばーっ！！',
+                8: 'タジン！　ボサッとしてんな！|気合いで蹴り返してみろ！',
                 9: 'そんなこと言ったって…|目が回るよぉ…！',
                 10: 'もう一丁だ！　うぉりゃあっ！',
-                11: 'あれ？　しとうさんは今日は|どこかへ行かれたんですか？',
-                12: 'しとうなら家の用事があるって|一足先に帰ったぞ。',
+                11: 'あれ？　トリックさんは今日は|どこかへ行かれたんですか？',
+                12: 'トリックなら家の用事があるって|一足先に帰ったぞ。',
                 13: 'なんだそうなんですか。|せっかく新しい連携を思いついて|相談したかったのに。',
                 14: 'おっ、いいことってなんだ？',
                 15: 'ふふ、それはまだ秘密です！|さあよろいさん、お願いします！',
                 16: '次のアジア決勝に勝てば世界だもの、|みんな気合いが入ってるわね。',
                 17: 'そういえば次の対戦相手は|「韓国」に決まったんですよね？',
-                18: 'ええ、韓国代表|「ファイアードラゴン」です。',
-                19: '優勝候補と言われる強豪で、|二回戦ではサウジアラビアを|４対０で破ったそうですよ。',
+                18: 'ええ、韓国代表|「ファイアードラゴン」よ。',
+                19: '優勝候補と名高い強豪で、|二回戦ではサウジアラビアを|４対０で破ったそうよ。',
                 20: 'サウジアラビアにそんな大差で…。|韓国はどれだけ強いんでしょう。',
                 21: '…大丈夫よ。|グレイトヴァリーのみんななら。',
                 22: '……。',
@@ -457,7 +484,7 @@ def eve_specs():
                 30: '監督…！？',
                 31: '全員集合！|今日の練習はここまでだ！',
                 32: 'ふーっ、やっと晩メシだ。|腹ペコで倒れそうだよ…。',
-                33: 'おう食え食え、かりゅう！|食わねえと明日からの特訓が|もたねえぞ！',
+                33: 'おう食え食え、タジン！|食わねえと明日からの特訓が|もたねえぞ！',
                 34: '…急に食欲なくなってきたよ。',
                 35: '世界へ行けない…。|俺の守りじゃまだ足りないのか？|監督が言いたかったのは…。',
                 36: 'レオが「らいが」をつかんだみたいに|俺にも今の壁を超える新しい守備が|必要だってことなのか…。',
@@ -470,7 +497,7 @@ def eve_specs():
                 43: '……。|おまえが考える問題ではない。',
                 44: '…よろいくん。',
                 45: '稲妻町エリアの鉄塔に|行けるようになりました！',
-                46: 'しとうが少しのあいだ|チームから離れることになった。',
+                46: 'トリックが少しのあいだ|チームから離れることになった。',
             },
         ),
     }

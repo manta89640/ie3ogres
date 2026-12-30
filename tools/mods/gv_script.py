@@ -8,13 +8,30 @@ from great_valley_story import call, encode, expr, functions, ssd, story, text
 
 KARYU, SHITOU, _YOROI, YUGE, NANRIKU, NARITA, BIANCA, LEO, TAJIN, TRICK, SANZOU = UNITS[:11]
 MEIJI, ROBOTEX, DREAM, YOSHIMINE, SUMA = UNITS[11:16]
+GEMINI = 3895
+ZODIAC_WEAR = 185
 GV_UNITS = frozenset(UNITS)
+GV_STARTERS = frozenset(UNITS[:11])
+GV_RECRUITS = frozenset(UNITS[11:16])
+UNIT_KITS = {**{u: WEAR for u in UNITS}, GEMINI: ZODIAC_WEAR}
 GV_HT_MARKER = call(0x3070, {'str': 'GV_HT'})
+
+CANONICAL_STARTERS = {
+    1: YOROI, 2: NARITA, 3: TAJIN, 10: TRICK, 30: BIANCA,
+    2338: LEO, 2381: KARYU, 3001: NANRIKU, 3002: YUGE, 3005: SHITOU, 3006: SANZOU,
+}
+CANONICAL_RECRUITS = {
+    5: YOSHIMINE, 2352: MEIJI, 2404: DREAM, 2472: SUMA, 3004: ROBOTEX,
+}
+CANONICAL_FULL = {**CANONICAL_STARTERS, **CANONICAL_RECRUITS, 3007: GEMINI}
+EXTRA_IJ_CH1_3 = frozenset({5, 12, 1097, 2352, 2404, 2472, 3004})
+HIDE_DEFAULT = frozenset({12, 1097})
 
 VISUAL_ACTOR_OPS = frozenset({
     0x2004, 0x3059, 0x305A, 0x305B, 0x305C, 0x305D, 0x305F,
-    0x3066, 0x3067, 0x3068, 0x30FF,
+    0x3066, 0x3067, 0x3068, 0x306A, 0x306E, 0x306F, 0x30FF,
 })
+ACTOR_INSTANCES = frozenset(range(16))
 
 
 def encode_message(line):
@@ -28,14 +45,15 @@ def encode_message(line):
 def _set_portrait(node, unit):
     args = node['args']
     args[1] = {'int': unit}
-    if unit in GV_UNITS:
+    kit = UNIT_KITS.get(unit)
+    if kit is not None:
         args[2] = {'int': 0}
         if len(args) >= 5:
-            args[4] = {'int': WEAR}
+            args[4] = {'int': kit}
         else:
             while len(args) < 4:
                 args.append({'int': 1})
-            args.append({'int': WEAR})
+            args.append({'int': kit})
 
 
 def _is_voice_clip(node):
@@ -46,11 +64,13 @@ def _is_voice_clip(node):
 
 
 def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None,
-                   mute_voices=True, stop_at_marker=None, halftime_gv=None):
+                   hide_units=None, mute_voices=True, stop_at_marker=None, halftime_gv=None):
     """Rewrite actors, portraits, voice clips and dialogue windows idempotently."""
     unit_map = unit_map or {}
     lines = lines or {}
     speakers = speakers or {}
+    hide_set = frozenset(hide_units or ())
+    assert not (set(unit_map) & hide_set), f'Overlap between unit_map and hide_units: {set(unit_map) & hide_set}'
     assert len(set(unit_map.values())) == len(unit_map), f'Non-injective unit_map: {unit_map}'
 
     tree = text.tree_from_insts(ssd.parse(script, False))
@@ -96,20 +116,37 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                     del nodes[i]
                     continue
 
-                if op == 0x3058 and len(args) >= 2 and args[1] == {'int': 1}:
+                if hide_set and op in (0x3058, 0x2019, *VISUAL_ACTOR_OPS) and len(args) >= 2:
+                    inst_id = args[1].get('int')
+                    uid = args[0].get('int')
+                    if inst_id in ACTOR_INSTANCES and uid in hide_set:
+                        del nodes[i]
+                        continue
+                    if op in (0x306E, 0x306F) and len(args) >= 4:
+                        if args[3].get('int') in ACTOR_INSTANCES and args[2].get('int') in hide_set:
+                            del nodes[i]
+                            continue
+
+                if op == 0x3058 and len(args) >= 2 and args[1].get('int') in ACTOR_INSTANCES:
                     uid = args[0].get('int')
                     if uid in unit_map:
                         new_u = unit_map[uid]
                         args[0] = {'int': new_u}
-                        if new_u in GV_UNITS:
+                        kit = UNIT_KITS.get(new_u)
+                        if kit is not None:
                             if len(args) >= 3:
-                                args[2] = {'int': WEAR}
-                            else:
-                                args.append({'int': WEAR})
-                elif (op in VISUAL_ACTOR_OPS or op == 0x2019) and len(args) >= 2 and args[1] == {'int': 1}:
-                    uid = args[0].get('int')
-                    if uid in unit_map:
-                        args[0] = {'int': unit_map[uid]}
+                                args[2] = {'int': kit}
+                            elif args[1].get('int') != 0:
+                                args.append({'int': kit})
+                elif (op in VISUAL_ACTOR_OPS or op == 0x2019) and len(args) >= 2:
+                    if args[1].get('int') in ACTOR_INSTANCES:
+                        uid = args[0].get('int')
+                        if uid in unit_map:
+                            args[0] = {'int': unit_map[uid]}
+                    if op in (0x306E, 0x306F) and len(args) >= 4 and args[3].get('int') in ACTOR_INSTANCES:
+                        tuid = args[2].get('int')
+                        if tuid in unit_map:
+                            args[2] = {'int': unit_map[tuid]}
                 elif op == 0x301A and len(args) >= 4:
                     uid = args[1].get('int')
                     if uid in unit_map:
@@ -121,12 +158,13 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                             if inner in unit_map:
                                 new_u = unit_map[inner]
                                 ex['args'][0] = {'int': new_u}
-                                if new_u in GV_UNITS:
+                                kit = UNIT_KITS.get(new_u)
+                                if kit is not None:
                                     args[2] = {'int': 0}
                                     if len(args) >= 5:
-                                        args[4] = {'int': WEAR}
+                                        args[4] = {'int': kit}
                                     else:
-                                        args.append({'int': WEAR})
+                                        args.append({'int': kit})
                     state['last_portrait'] = node
                     state['portrait_used'] = False
                 elif op == 0x301C:
@@ -147,6 +185,26 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
             i += 1
 
     walk_nodes(tree)
+
+    if hide_set:
+        def check_no_hidden_portraits(nodes, stopped=False):
+            for node in nodes:
+                if 'block' in node:
+                    stopped = check_no_hidden_portraits(node['block'], stopped)
+                    continue
+                if stop_at_marker is not None and node == stop_at_marker:
+                    stopped = True
+                if stopped:
+                    continue
+                if node.get('op') == 0x301A and len(node.get('args', [])) >= 2:
+                    uid = node['args'][1].get('int')
+                    assert uid not in hide_set, f'Hidden unit {uid} still used in op_301A portrait; reassign via speakers'
+                    ex = node['args'][1].get('expr')
+                    if isinstance(ex, dict) and ex.get('op') == 0x7009 and len(ex.get('args', [])) == 2:
+                        inner = ex['args'][0].get('int')
+                        assert inner not in hide_set, f'Hidden unit {inner} still used in op_301A expr; reassign via speakers'
+            return stopped
+        check_no_hidden_portraits(tree)
 
     if halftime_gv:
         next_id = max(tree[i]['args'][0]['int'] for i, _, _ in functions(tree)) + 1
@@ -172,14 +230,15 @@ def apply_updates(eve_specs=None, mch_specs=None):
 
     for bank, tbank, specs in (('eve', 'evet', eve_specs), ('mch', 'mcht', mch_specs)):
         for code, kwargs in specs.items():
-            new_s, new_m = rewrite_script(records[bank][code], records[tbank][code], **kwargs)
+            old_m = records[tbank].get(code, b'')
+            new_s, new_m = rewrite_script(records[bank][code], old_m, **kwargs)
             # Verify immediate idempotency on the rewritten pair.
             again_s, again_m = rewrite_script(new_s, new_m, **kwargs)
             assert (again_s, again_m) == (new_s, new_m), f'{bank} {code} rewrite is not idempotent'
             if records[bank][code] != new_s:
                 records[bank][code] = new_s
                 changed.add(bank)
-            if records[tbank][code] != new_m:
+            if (code in records[tbank] or new_m) and old_m != new_m:
                 records[tbank][code] = new_m
                 changed.add(tbank)
 
