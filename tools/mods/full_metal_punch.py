@@ -142,12 +142,12 @@ PUNCH = kit.pose_track(
         (62, [-38, 37, -57, 65]),
         (76, [-49, 43, -68, 77]),
         (86, [-54, 41, -77, 84]),
-        (94, [-49, 43, -71, 80]),
-        (99, [-41, 44, -59, 73]),
-        (101, [-25, 39, -47, 64]),
-        (104, [6, 12, -26, 0]),
-        (107, [-3, 14, -25, 3]),
-        (110, [9, 13, -23, 0]),
+        (94, [-46, 35, -74, 80]),
+        (99, [-32, 29, -61, 68]),
+        (101, [-21, 23, -48, 52]),
+        (104, [2, 4, -26, 0]),
+        (107, [1, 5, -31, 3]),
+        (110, [8, 8, -30, 0]),
         (120, [-8, 9, -23, 6]),
         (126, [-4, 18, -23, 10]),
         (136, [-14, 23, -29, 23]),
@@ -155,6 +155,12 @@ PUNCH = kit.pose_track(
     ],
     keeper.FRAMES,
 )
+
+
+def punch_angles(f, t):
+    upper, elevation, bearing, roll = PUNCH[t]
+    strain = pulse(f, 211, 6, 5) + 1.3 * pulse(f, 219, 3, 6)
+    return upper - 24 * strain, elevation + 7 * strain, bearing - 4 * strain, roll + 13 * strain
 
 
 def guard_arm(j, f, t):
@@ -168,10 +174,19 @@ def guard_arm(j, f, t):
     load = pulse(t, 88, 8, 10) + pulse(f, 120, 5, 9)
     chest = euler([5 + 10 * wind + 42 * drive + 15 * load, -42 - 9 * wind + 42 * turn, -3 - 17 * wind - 14 * drive])
     head = euler([5 - 9 * drive, -33 - 7 * wind + 8 * turn, -4 - 12 * drive])
-    upper, elevation, bearing, _ = PUNCH[t]
+    airborne = ramp(t, 90, 97) * (1 - ramp(t, 110, 118))
+    transfer = ramp(t, 97, 105)
+    if airborne:
+        lean = mul3(euler([61 + 17 * transfer, 0, 0]), kit.yaw(-57 + 22 * transfer))
+        chest = kit.blend_rotation(chest, mul3(kit.yaw(-17 + 30 * transfer), lean), airborne)
+        head = kit.blend_rotation(head, euler([19, -37 + 12 * transfer, -18]), airborne)
+    upper, elevation, bearing, _ = punch_angles(f, t)
     arm = mul3(euler([0, 0, -upper]), kit.yaw(90 + bearing - 32 * wind))
     forearm = mul3(euler([0, 0, -elevation]), kit.yaw(90 + bearing))
-    lead = mul3(euler([0, 0, -42 + 13 * wind - 24 * drive]), kit.yaw(-99 - 8 * wind + 39 * drive))
+    swing = ramp(t, 90, 103) * (1 - ramp(t, 110, 124))
+    lead = mul3(
+        euler([0, 0, -42 + 13 * wind - 24 * drive + 57 * swing]), kit.yaw(-99 - 8 * wind + 39 * drive + 102 * swing)
+    )
     for name, target in (
         ("chest", mul3(chest, kit.transpose(waist))),
         ("head", mul3(head, kit.transpose(chest))),
@@ -179,7 +194,7 @@ def guard_arm(j, f, t):
         ("arm2R", mul3(forearm, kit.transpose(arm))),
         ("arm3R", kit.IDENTITY),
         ("arm1L", mul3(lead, kit.transpose(chest))),
-        ("arm2L", euler([0, 0, 90 - 30 * wind + 20 * drive])),
+        ("arm2L", euler([0, 0, 90 - 30 * wind + 20 * drive - 74 * airborne])),
     ):
         keys = j[name]["r"]
         keys[f] = kit.blend_rotation(keys[f], target, weight)
@@ -243,17 +258,17 @@ def push_off(j, size):
             (87, [6.0]),
             (89, [6.6]),
             (91, [9.3]),
-            (94, [14.2]),
-            (98, [17.6]),
-            (101, [18.4]),
-            (104, [18.1]),
-            (106, [16.8]),
+            (94, [12.0]),
+            (98, [13.15]),
+            (101, [13.0]),
+            (104, [12.2]),
+            (106, [11.4]),
         ],
         107,
     )
     for f in range(71, 106):
         weight = ramp(f, 70, 78) * (1 - ramp(f, 103, 106))
-        target = height[f][0] - (0, 2.65, 1.05 * (1 - ramp(f, 93, 100)))[size]
+        target = height[f][0] - (0, 2.65 - 1.7 * ramp(f, 97, 104), 1.05 * (1 - ramp(f, 93, 100)))[size]
         root["t"][f][1] = kit.lerp(root["t"][f][1], target - waist["t"][f][1], weight)
     for side, plant, lift in (("R", 85, 88), ("L", 90, 91)):
         hip = kit.world_point(j, ["leg1" + side, "waist", "root"], plant)
@@ -278,6 +293,26 @@ def push_off(j, size):
     blend_transition(j, "leg", 91, 98)
 
 
+def settle(j, f):
+    bounce = pulse(f, 241, 5, 8)
+    roll = ramp(f, 234, 245) - 0.37 * ramp(f, 245, 260)
+    for name, angles in (
+        ("waist", [0, 7 * roll, 9 * roll]),
+        ("chest", [5 * bounce, 13 * roll, 0]),
+        ("head", [-15 * pulse(f, 250, 10, 14), 16 * ramp(f, 244, 265), 0]),
+        ("leg1L", [33 * ramp(f, 237, 248) - 9 * pulse(f, 251, 3, 7), 0, 0]),
+        ("leg1R", [74 * ramp(f, 240, 254) - 12 * pulse(f, 257, 3, 8), 0, 0]),
+    ):
+        keys = j[name]["r"]
+        keys[f] = mul3(keys[f], euler(angles))
+
+    chest = mul3(j["chest"]["r"][f], j["waist"]["r"][f])
+    for side, angle in (("L", 22 * ramp(f, 234, 237)), ("R", 65 * ramp(f, 239, 252) - 12 * pulse(f, 255, 3, 9))):
+        arm = j["arm1" + side]["r"]
+        lowered = mul3(mul3(arm[f], chest), euler([0, 0, angle]))
+        arm[f] = mul3(lowered, kit.transpose(chest))
+
+
 def dive(size):
     j = body(size, keeper.FRAMES)
     path = kit.pose_track(
@@ -292,22 +327,25 @@ def dive(size):
             (87, [21.5, 0, -499.5, -26]),
             (89, [20, 0, -498, -31]),
             (91, [16, 0, -495, -38]),
-            (95, [1, 7, -484, -44]),
-            (100, [-18, 10, -472, -42]),
-            (104, [-33, 9, -462, -31]),
-            (106, [-36, 8, -460, -27]),
-            (109, [-38, 6.8, -458, -23]),
-            (114, [-41, 3, -456, -18]),
-            (119, [-42, 0, -454, -15]),
+            (95, [3, 4, -485, -44]),
+            (100, [-14, 5, -474, -42]),
+            (104, [-29, 3, -464, -35]),
+            (106, [-34, 2.4, -461, -31]),
+            (109, [-39, 1.7, -457, -27]),
+            (114, [-42, 0.9, -455, -19]),
+            (119, [-42.8, 0, -454, -15]),
             (133, [-43, 0, -454, -19]),
             (151, [-43, 0, -455, -27]),
             (201, [-43, 0, -455, -27]),
-            (202, [-36, 8, -460, -27]),
-            (210, [-39, 3, -471, -21]),
-            (217, [-42, 0, -485, -22]),
-            (235, [-48, 0, -516, -33]),
-            (249, [-53, 0, -526, -45]),
-            (265, [-54, 0, -526, -48]),
+            (202, [-34, 2.4, -461, -31]),
+            (206, [-38, 1.4, -462, -25]),
+            (211, [-40, 0, -469, -21]),
+            (216, [-42, 0, -476, -26]),
+            (220, [-43, 0, -481, -17]),
+            (226, [-46, 0, -502, -24]),
+            (237, [-51, 0, -520, -37]),
+            (246, [-53, 0, -525, -47]),
+            (265, [-54, 0, -526, -51]),
         ],
         keeper.FRAMES,
     )
@@ -318,7 +356,7 @@ def dive(size):
         def sample(key, weight, f=f, yaw=yaw):
             hips = stock(103530, size)["waist"]["t"]
             lo = int(key)
-            h = kit.lerp(hips[lo][1], hips[lo + 1][1], key - lo)
+            h = kit.lerp(hips[lo][1], hips[min(lo + 1, len(hips) - 1)][1], key - lo)
             pose(j, size, f, 103530, key, [0, h, 0], weight, yaw)
 
         sample(2 + 6 * span(t, 0, 12) + 6 * ramp(t, 12, 26), 1)
@@ -334,15 +372,17 @@ def dive(size):
                 j["chest"]["r"][f], euler([-2, -15 + 23 * ramp(t, 25, 45), 0]), guard
             )
         punch_pose(j, size, f, t, yaw)
-        flight = ramp(t, 91, 98) * (1 - ramp(t, 106, 119))
+        flight = ramp(t, 91, 97) * (1 - ramp(t, 109, 118))
         if flight:
             lower = {name: joint for name, joint in j.items() if name.startswith("leg")}
             pose(lower, size, f, 103530, 24 + 8 * span(t, 87, 111), [0, 0, 0], flight)
-            j["waist"]["r"][f] = mul3(
-                j["waist"]["r"][f], euler([(42 + 15 * pulse(t, 98, 7, 7)) * flight, 0, -13 * flight])
-            )
+            roll = ramp(t, 96, 106)
+            hips = mul3(kit.yaw(-20 + 24 * roll), euler([67 + 15 * roll, 0, 0]))
+            waist = j["waist"]["r"]
+            waist[f] = kit.blend_rotation(waist[f], hips, flight)
         if f >= 211:
-            sample(97 + 14 * span(f, 212, 247), ramp(f, 211, 222))
+            key = 97 + 2 * span(f, 212, 220) + 4 * span(f, 220, 226) + 8.6 * span(f, 226, 237)
+            sample(key - 0.85 * pulse(f, 241, 4, 5), ramp(f, 211, 222))
         grounding = 1 - ramp(t, 87, 94) + ramp(t, 111, 119)
         if grounding and f <= 202:
             level = min(
@@ -352,8 +392,16 @@ def dive(size):
             j["waist"]["t"][f][1] += (1.8 - level) * grounding
         if f < 202:
             j["waist"]["t"][f][1] -= compression * 0.8
+        elif 207 <= f <= 220:
+            sole = min(
+                kit.world_point(j, ["leg3" + side, "leg2" + side, "leg1" + side, "waist"], f, [0, -1, 2])[1]
+                for side in "LR"
+            )
+            j["waist"]["t"][f][1] += max(0, 0.2 - sole - y)
         j["root"]["t"][f] = [x, y, z]
         guard_arm(j, f, t)
+        if f >= 234:
+            settle(j, f)
         if 152 <= f < keeper.F_FAIL_0:
             watch = ramp(f, 152, 179)
             j["head"]["r"][f] = mul3(j["head"]["r"][f], euler([-9 * watch, 8 * watch, 0]))
@@ -372,27 +420,30 @@ def dive(size):
     return j
 
 
-def gauntlet_rotation(t):
-    _, elevation, bearing, roll = PUNCH[t]
+def gauntlet_rotation(f, t):
+    _, elevation, bearing, roll = punch_angles(f, t)
     return mul3(kit.yaw(roll), euler([90 - elevation, bearing, 0]))
 
 
 def mount(f):
     t = f if f < 202 else f - 96
     extend = ramp(t, 29, 40) * (1 - ramp(t, 155, 177))
-    reach = 4 + 1.2 * ramp(t, 99, 104) - pulse(t, 107, 3, 3) - 1.2 * ramp(t, 121, 146)
-    return add3(keeper.right_fist_at(f), scale3(gauntlet_rotation(t)[3:6], reach * extend))
+    reach = 4 + 1.2 * ramp(t, 99, 104) - 0.38 * pulse(t, 107, 3, 3) - 1.2 * ramp(t, 121, 146)
+    return add3(keeper.right_fist_at(f), scale3(gauntlet_rotation(f, t)[3:6], reach * extend))
 
 
 def machine():
     joints = motion.decode((SOURCE / "03.nsbca").read_bytes())["anims"][0]["joints"]
+    scales = joints[1]["s"].copy()
     for f in range(keeper.FRAMES):
         joints[1]["t"][f] = mount(f)
         scale_key = round(kit.lerp(33, 58, span(f, 30, 44))) if 30 <= f < 58 else f
         t = f if f < 202 else f - 96
         drive = ramp(t, 98, 104) * (1 - ramp(t, 115, 139))
-        joints[1]["s"][f] = scale3(joints[1]["s"][scale_key], 0.36 + 0.35 * drive)
-        joints[1]["r"][f] = gauntlet_rotation(t)
+        if 202 <= f < 220:
+            scale_key = t
+        joints[1]["s"][f] = scale3(scales[scale_key], 0.36 + 0.35 * drive)
+        joints[1]["r"][f] = gauntlet_rotation(f, t)
         for i, spread in enumerate((-31, -1.3, -0.15, 1, 2)):
             base = 2 * i + 2
             tighten = ramp(t, 43 + 2 * i, 49 + 2 * i)
@@ -616,19 +667,21 @@ class FullMetalPunch(Move):
                     focus = add3(pivot, [-10 + 16 * drive, 0, 7 - 11 * drive])
                     focus[1] = kit.lerp(9, pivot[1], track)
                     eye = add3(focus, [65 - 5 * track - 6 * strike, 9 - 16 * track, 37 - 4 * track + 9 * strike])
-                    target = kit.lerp3(focus, knuckles(hand, f), 0.13 + 0.31 * track + 0.39 * strike)
+                    target = kit.lerp3(focus, knuckles(hand, f), 0.13 + 0.19 * track + 0.23 * strike)
                     aim = add3(target, [0, 0, 5 * track * (1 - strike)])
                 elif i == 4:
                     v = ramp(f, 109, 120)
                     u = ramp(f, 120, 162)
-                    eye = add3(pivot, [42 + 52 * v - 63 * u, -12 + 22 * v - 9 * u, 53 + 14 * v - 17 * u])
-                    target = kit.lerp3(pivot, knuckles(hand, f), 0.94 - 0.58 * v)
+                    eye = add3(pivot, [55 + 39 * v - 63 * u, -5 + 15 * v - 9 * u, 48 + 19 * v - 17 * u])
+                    target = kit.lerp3(pivot, knuckles(hand, f), 0.62 - 0.26 * v)
                     aim = add3(target, [0, 3 * v - 5 * u, 18 * pulse(f, 114, 5, 12)])
                     aim = kit.lerp3(aim, add3(pivot, [2, -3, 0]), ramp(f, 140, 168))
                 elif i == 6:
-                    eye = add3(pivot, [88, 2, 71])
-                    aim = kit.lerp3(pivot, knuckles(hand, f), 0.67)
-                    aim = kit.lerp3(aim, self.ball[f], ramp(f, 218, 252) * 0.78)
+                    fall = ramp(f, 218, 237)
+                    skid = ramp(f, 236, 263)
+                    eye = add3(pivot, [76 - 20 * skid, 3 - 8 * fall, 56 - 22 * fall + 8 * skid])
+                    aim = kit.lerp3(pivot, knuckles(hand, f), 0.56 * (1 - ramp(f, 217, 228)))
+                    aim = add3(aim, [0, -8 * fall, -7 * pulse(f, 231, 11, 15)])
                 else:
                     u = span(f, 168, 200)
                     eye = add3(pivot, [-27 + 16 * u, -10 + 4 * u, 36 - 4 * u])
@@ -641,6 +694,7 @@ class FullMetalPunch(Move):
                     (104, 3.4),
                     (109, 4.4),
                     (220, 3.4),
+                    (237, 2.3),
                 ):
                     shake, target = kit.shake_dual(f, beat, power, decay=4, length=10)
                     eye, aim = add3(eye, shake), add3(aim, target)
@@ -709,13 +763,17 @@ class FullMetalPunch(Move):
                 )
 
             for i, puff in enumerate(dust):
-                start = (90 if f < 118 else 118) + i * (1 if f < 118 else 5)
+                if f >= 202:
+                    start = (210 if f < 235 else 235) + i * 2
+                else:
+                    start = (90 if f < 118 else 118) + i * (1 if f < 118 else 5)
                 if not start <= f < start + 21:
                     continue
                 u = span(f, start, start + 21)
                 sign = 1 if i % 2 else -1
                 floor = self.keeper["root"]["t"][91 if f < 118 else start]
-                center = add3(floor, [sign * (3 + 8 * u), 1 + 3 * u, -5 - 5 * u])
+                trail = 5 if f >= 202 else -5
+                center = add3(floor, [sign * (3 + 8 * u), 1 + 3 * u, trail * (1 + u)])
                 puff.show(
                     f,
                     center,
@@ -724,8 +782,8 @@ class FullMetalPunch(Move):
                         self.eyes.get(f, add3(center, [85, 9, 80])),
                         sign * 53 * u,
                     ),
-                    5 + 7 * u,
-                    23 * pulse(f, start + 4, 4, 17),
+                    (3 if f >= 202 else 5) + 7 * u,
+                    (15 if f >= 202 else 23) * pulse(f, start + 4, 4, 17),
                 )
             base = joints[1]
             pos, rot, size = (base[c][f] for c in "trs")

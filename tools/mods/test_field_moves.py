@@ -283,7 +283,7 @@ def test_gauntlet():
             hip = player["waist"]["t"][f]
             assert kit.unit(kit.sub3(neck, hip))[1] > 0.85, (size, f, neck, hip)
         hips = [kit.world_point(player, ["waist", "root"], f)[1] for f in range(105)]
-        assert hips[78] - hips[87] > 3 and hips[94] - hips[87] > 7
+        assert hips[78] - hips[87] > 3 and 5 < hips[94] - hips[87] < 6.5
         for side, last in (("R", 86), ("L", 89)):
             planted = [foot(player, side, f) for f in range(84, last + 1)]
             assert max(dist(p, planted[0]) for p in planted) < 0.1, (size, side)
@@ -292,9 +292,25 @@ def test_gauntlet():
         assert min(foot(player, side, 95)[1] for side in "RL") > 2
         assert max(speed[25:86]) < 1
         assert 4 < max(speed[87:104]) < 5.5
-        assert min(p[1] for p in position[98:107]) > 6
-        assert dist(position[106], position[202]) < 0.01
-        assert dist(position[104], position[109]) > 5
+        assert max(hips[96:]) - hips[91] < 5
+        for f in range(104, 110):
+            hip = kit.world_point(player, ["waist", "root"], f)
+            neck = kit.world_point(player, ["head", "chest", "waist", "root"], f)
+            shoulder = kit.world_point(player, ["arm1R", "chest", "waist", "root"], f)
+            assert 0 < kit.unit(kit.sub3(neck, hip))[1] < 0.25
+            assert abs(foot(player, "R", f)[1] - hip[1]) < 1.5
+            assert abs(shoulder[1] - hip[1]) < 1 and shoulder[0] < hip[0] and shoulder[2] > hip[2]
+        assert dist(position[104], position[109]) > 10
+        for joint in (player["root"], player["waist"], player["chest"], cuff):
+            for channel in ("t", "r"):
+                assert dist(joint[channel][106], joint[channel][202]) < 0.01
+        assert dist(cuff["s"][106], cuff["s"][202]) < 0.01
+        for f in range(218, keeper.FRAMES - 4):
+            movement = sum(
+                dist(player[name]["r"][f], player[name]["r"][f + 4])
+                for name in ("head", "chest", "arm1R", "leg1L", "leg1R")
+            )
+            assert movement > 0.1, (size, f, "frozen recoil")
         assert max(speed[120:]) < 2
         assert max(speed[137:]) < 1
         assert max(z for x, y, z in position) < -450
