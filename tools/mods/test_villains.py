@@ -41,7 +41,7 @@ def test_team():
     for unit, move in ((3909, 492), (3898, 478), (3769, 489), (3741, 491), (3798, 490)):
         assert unit in starters and move in learned(unit)
     for original, move in ((181, 448), (190, 476), (2142, 465), (2147, 450),
-                           (2150, 504), (2151, 449), (2425, 105)):
+                           (2150, 504), (2151, 449), (2425, 105), (2141, 507)):
         clone, = [unit for unit in starters + bench if move in learned(unit)]
         source, target = players[original], players[clone]
         assert move not in learned(original)
@@ -50,7 +50,11 @@ def test_team():
         assert all(target[k] == v for k, v in source.items()
                    if k not in ('unitNo', 'defaultWearNo') and not k.startswith('learn'))
         assert len(set(learned(original)) & set(learned(clone))) == 3
-        if original == 2425:
+        if original == 2141:
+            assert clone == bench[0] and target['position'] == 1
+            assert learned(clone) == [507, 420, 65, 62]
+            assert learned(original) == [421, 420, 65, 62]
+        elif original == 2425:
             assert clone in bench and 478 not in learned(clone) and 478 in learned(5)
         else:
             assert clone in starters

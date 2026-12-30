@@ -1,10 +1,10 @@
-"""Stock the GB and Argentina Hihoudou shops with shot manuals."""
+"""Stock move manuals in the shop and inventory tables."""
 import struct
 
-from great_valley import GameData, ieutil, table
+from great_valley import MANUAL_ICONS, GameData, ieutil, table
 
 SHOP = struct.Struct('<32H')
-# Shop, item, command, price, last shot in stock, inventory sort predecessor.
+# Shop, item, command, price, shop predecessor, inventory sort predecessor.
 MANUALS = (
     (10, 862, 503, 2600, 700, 248),
     (13, 863, 500, 3600, 180, 736),
@@ -22,29 +22,33 @@ def install(game, manuals=MANUALS):
     stock = bytearray(stock_path.read_bytes())
     order = [i for i, in struct.iter_unpack('<H', order_path.read_bytes())]
 
-    for shop, item, command, price, last_shot, predecessor in manuals:
+    for shop, item, command, price, shop_predecessor, predecessor in manuals:
         move = commands[command]
-        assert move['category'] == 7 and move['element'] in (1, 2) and not move['partnerCount']
+        assert move['category'] in (7, 8) and move['element'] in (1, 2) and not move['partnerCount']
         raw = bytearray()
         table.encode_record(schema, items['entries'][item], raw)
         record = bytearray(ieutil.decrypt_dat(raw, 44))
         assert struct.unpack_from('<BH', record, 29) in ((0, 0), (15, command))
-        struct.pack_into('<29sBHHH6x', record, 0, move['name'].encode('cp932'), 15, command, price, 0xa3d)
+        struct.pack_into('<29sBHHH6x', record, 0, move['name'].encode('cp932'), 15, command, price,
+                         MANUAL_ICONS[move['category']])
         items['entries'][item] = table.decode_record(schema, ieutil.encrypt_dat(bytes(record), 44), 0)
         prices['entries'][item] = dict(itemType=15, buyPrice=command, sellPrice=price)
         desc = descriptions['entries'][item]
         assert desc['slot'] == int.from_bytes(record[42:], 'little')
         cost = str(move['tpCost']).translate(str.maketrans('0123456789', '０１２３４５６７８９'))
-        shot = 'ロングシュート' if move['flags'] & 1 else 'シュート'
+        if move['category'] == 8:
+            action = {0: 'キャッチ', 1: 'パンチング', 2: 'パンチング２'}[move['catchType']]
+        else:
+            action = 'ロングシュート' if move['flags'] & 1 else 'シュート'
         element = {1: '風', 2: '林'}[move['element']]
-        desc['text'] = f"{element}　ＴＰ{cost}\n１人{shot}"
+        desc['text'] = f"{element}　ＴＰ{cost}\n１人{action}"
         assert len(desc['text'].encode('cp932')) < descriptions['align']
 
         row = list(SHOP.unpack_from(stock, shop * SHOP.size))
         if item not in row:
             assert row[-2:] == [0, 0]
             row.pop()
-            row.insert(row.index(last_shot) + 1, item)
+            row.insert(row.index(shop_predecessor) + 1, item)
             SHOP.pack_into(stock, shop * SHOP.size, *row)
         if item not in order:
             order.insert(order.index(predecessor) + 1, item)

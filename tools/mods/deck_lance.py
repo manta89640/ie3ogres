@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 import hissatsu_kit as kit
+import midgame_shops
 from field_moves import GLYPHS, Move, body, lettering
 from gamedata import GameData
 from hissatsu_kit import DATA, add3, apply3, cross, lerp3, scale3, span, sub3, unit
@@ -17,6 +18,7 @@ from zeal_beyond import ramp
 from zeal_beyond_art import Effect, texture
 
 SLOT, ACT = 507, 109590
+COTARL_SHOP, MANUAL, BEAST_FANG = 25, 875, 838
 NAME = "デッキランス"
 GRAB, HIT, MISS = 74, 110, 196
 ORIGIN = [0, 0, -488]
@@ -536,6 +538,10 @@ def impact(move):
     fx.save(paint)
 
 
+def install_manual(game):
+    midgame_shops.install(game, [(COTARL_SHOP, MANUAL, SLOT, 10000, BEAST_FANG, BEAST_FANG)])
+
+
 def install():
     game = GameData()
     commands = game.load_commands()
@@ -551,6 +557,7 @@ def install():
     keeper["learn3Command"] = SLOT
     game.save_commands(commands)
     game.save_players(players)
+    install_manual(game)
     original = GLYPHS.copy()
     try:
         GLYPHS.update({"ッ": (175, 46, 65, 26, 34), "キ": (122, 0, 30, 0, 18),
