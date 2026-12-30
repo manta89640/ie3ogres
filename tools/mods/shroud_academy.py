@@ -2,7 +2,7 @@
 import copy
 import struct
 
-from great_valley import DATA, ROOT, GameData, items, table
+from great_valley import DATA, ROOT, WEAR as VALLEY_WEAR, GameData, items, table
 from great_valley_recruits import SHROUD, SHROUD_LEVEL, install_recruits
 
 LOGIC = DATA / 'logic'
@@ -26,6 +26,8 @@ ENGLAND_NAMES = {
     2900: 'ウィル　キルモン',
 }
 ENGLAND_SCOUTS = tuple(ENGLAND_NAMES)
+GHOST_TEAM, GHOST_MATCH, GHOST_BONUS = 680, 715, 499
+GHOST_MANUALS = {864: 496, 865: 467, 866: 495}
 MATCHES = {
     21: (700, 69, 38, 26),
     22: (701, 80, 51, 30),
@@ -33,12 +35,14 @@ MATCHES = {
     23: (702, 69, TEAM, SHROUD_LEVEL),
     27: (704, 79, ENGLAND_AWAY, 99),
     28: (705, 69, SHROUD_AWAY, 99),
+    29: (GHOST_MATCH, 69, GHOST_TEAM, 99),
 }
 # Retain the original save slots for Shroud's recruitment flag and both rewards.
 PATH = ((0, 30, 28), (21, 81, 28), (22, 135, 28), (26, 187, 28), (23, 187, 79),
-        (24, 135, 79), (27, 81, 79), (28, 81, 128), (25, 135, 128))
+        (24, 135, 79), (27, 81, 79), (28, 81, 128), (29, 135, 128), (25, 187, 128))
 BONUS = 511
 REMATCH_BONUS = 503
+EPSILON_MATCH = 64
 OGRE_MATCH = 90
 DROPS = (859, 858, 857)
 CLEAR_MANUALS = {860: 474, 861: 475}
@@ -83,10 +87,10 @@ def squad(game):
 
 
 def rewards(game):
-    items(game, CLEAR_MANUALS, {ENGLAND_KIT: ('イングランド', ENGLAND_WEAR)})
+    items(game, CLEAR_MANUALS | GHOST_MANUALS, {ENGLAND_KIT: ('イングランド', ENGLAND_WEAR)})
     path = LOGIC / 'itemsortlist.dat'
     order = [i for i, in struct.iter_unpack('<H', path.read_bytes())]
-    for item in (*DROPS, *CLEAR_MANUALS):
+    for item in (*DROPS, *CLEAR_MANUALS, *reversed(GHOST_MANUALS)):
         if item not in order:
             order.insert(order.index(856) + 1, item)
     if ENGLAND_KIT not in order:
@@ -96,7 +100,9 @@ def rewards(game):
     assert bonuses[BONUS]['dropItems'] in ([0, 0, 0], list(DROPS))
     bonuses[BONUS] = dict(bonuses[12], dropItems=list(DROPS), dropRates=[25]*3, extraDropRates=[0]*3)
     assert bonuses[REMATCH_BONUS]['dropItems'] in ([0, 0, 0], list(DROPS))
-    bonuses[REMATCH_BONUS] = dict(bonuses[BONUS], dropRates=[100]*3)
+    bonuses[REMATCH_BONUS] = dict(bonuses[BONUS], dropRates=[50]*3)
+    assert bonuses[GHOST_BONUS]['dropItems'] in ([0, 0, 0], list(GHOST_MANUALS))
+    bonuses[GHOST_BONUS] = dict(bonuses[69], dropItems=list(GHOST_MANUALS), dropRates=[50]*3, extraDropRates=[0]*3)
     drops = [SOUTHAMPTON_KIT, 995, ENGLAND_KIT]
     assert bonuses[ENGLAND_BONUS]['dropItems'] in ([0, 0, 0], drops)
     bonuses[ENGLAND_BONUS] = dict(bonuses[79], dropItems=drops, dropRates=[25, 20, 25])
@@ -113,6 +119,7 @@ def route(game, teams):
     assert all(i in (702, 705) or struct.unpack_from('<H', raw, i*48+12)[0] != BONUS for i in range(len(raw)//48))
     assert all(i == 705 or struct.unpack_from('<H', raw, i*48+12)[0] != REMATCH_BONUS for i in range(len(raw)//48))
     assert all(i in (703, 704) or struct.unpack_from('<H', raw, i*48+12)[0] != ENGLAND_BONUS for i in range(len(raw)//48))
+    assert all(i == GHOST_MATCH or struct.unpack_from('<H', raw, i*48+12)[0] != GHOST_BONUS for i in range(len(raw)//48))
     original = (LOGIC / 'PracticeGame0F.dat').read_bytes()
     nodes = list(NODE.iter_unpack(original))
     assert all(row[0] == 65535 for row in nodes[21:])
@@ -124,12 +131,18 @@ def route(game, teams):
         labels = labels[:330] + struct.pack('<B32s', 10, 'シュラウド対戦ルート'.encode('cp932')) + labels[330:]
         titles.write_bytes(labels)
     results = LOGIC / 'PracticeDataF.dat'
-    data = bytearray(results.read_bytes())
+    result = struct.Struct('<9H')
+    data = list(result.iter_unpack(results.read_bytes()))
     for node, (match, template, team, level) in MATCHES.items():
         start = match * 48
         assert struct.unpack_from('<H', raw, start)[0] in (0, team)
         raw[start:start+46] = raw[template*48:template*48+46]
         struct.pack_into('<HBB', raw, start, team, 1, level)
+        if team == GHOST_TEAM:
+            struct.pack_into('<H', raw, start+6, VALLEY_WEAR)
+            struct.pack_into('<H', raw, start+12, GHOST_BONUS)
+            epsilon_bgm, = struct.unpack_from('<H', raw, EPSILON_MATCH*48+18)
+            struct.pack_into('<H', raw, start+18, epsilon_bgm)
         if team in (ENGLAND, ENGLAND_AWAY):
             struct.pack_into('<H', raw, start+4, WEMBLEY)
             struct.pack_into('<H', raw, start+12, ENGLAND_BONUS)
@@ -155,10 +168,16 @@ def route(game, teams):
             prizes = (item, name, 0, empty) if slot == 24 else (0, empty, item, name)
             label = struct.unpack('<H26s22s', struct.pack('<H24sH22s', *prizes))
         board[slot] = (kind, slot, x, y, 0, *label, match, previous, following, -1, -1, 0, 0)
-        offset = (176 + slot) * 18
-        assert struct.unpack_from('<H', data, offset)[0] in (65535, match)
-        struct.pack_into('<HH', data, offset, match, slot)
-    results.write_bytes(data)
+        if match == GHOST_MATCH:
+            # Keep English Clubs' result rows in place when extending the route.
+            offset = next((i for i, row in enumerate(data) if row[0] == match), len(data))
+            if offset == len(data):
+                data.append(data[176 + previous])
+        else:
+            offset = 176 + slot
+            assert data[offset][0] in (65535, match)
+        data[offset] = (match, slot, *data[offset][2:])
+    results.write_bytes(b''.join(result.pack(*row) for row in data))
     (LOGIC / 'PracticeGame10F.dat').write_bytes(b''.join(NODE.pack(*row) for row in board))
     size = table.record_size(schema)
     game.save_simple('games.json', [table.decode_record(schema, raw, i) for i in range(0, len(raw), size)])

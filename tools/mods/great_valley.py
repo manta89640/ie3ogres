@@ -38,6 +38,7 @@ LEARN = (
     (187, 1, 83, 1, 474, 30, 51, 47),
 )
 MANUALS = {857: 473, 858: 486, 859: 487}
+MANUAL_ICONS = {7: 0xa3d, 8: 0xa3e, 5: 0xa3f, 6: 0xa40}
 ROSTER_SLOTS = tuple(range(1, 17))
 MID_HIGH, HIGH, TOP = 410, 435, 455
 START_PERCENT = {MID_HIGH: 30, HIGH: 34, TOP: 38}
@@ -285,7 +286,7 @@ def items(game, manuals=None, kits=None):
         record[29:42] = bytes(13)
         if cmd:
             info = commands[cmd]
-            struct.pack_into('<BHHH',record,29,15,cmd,10000,0xa3a+info['category'])
+            struct.pack_into('<BHHH', record, 29, 15, cmd, 10000, MANUAL_ICONS[info['category']])
             desc = f"{'　風林火山'[info['element']]}　ＴＰ{info['tpCost']}　{info['partnerCount']+1}人の秘伝書"
         else:
             record[29] = 21

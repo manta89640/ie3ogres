@@ -5,7 +5,7 @@ import zlib
 from great_valley import DATA, ROOT, GameData, ieutil, sprite_palette, table
 from great_valley_recruits import (PRINCIPAL, RAIMON_STUDENT, ROUTE_QUESTION, SCOUT_EVENT, SHROUD,
                                    SHROUD_ENCOUNTERS, SHROUD_NAMES, STUDENT_QUESTION, gate_route, route_choice)
-from shroud_academy import BONUS, CAPTAIN, KEEPER, MATCHES, NAME, NODE, REMATCH_BONUS, ROSTER, TEAM, WEAR
+from shroud_academy import BONUS, CAPTAIN, GHOST_BONUS, KEEPER, MATCHES, NAME, NODE, REMATCH_BONUS, ROSTER, TEAM, WEAR
 from shroud_academy import ENGLAND, ENGLAND_AWAY, ENGLAND_SCOUTS, ENGLAND_WEAR, SHROUD_AWAY, england_names
 from england_kit import TILES
 from shroud_kit import GREAT_VALLEY_TILES, NAME_TILES, OUTLINES, source_label
@@ -33,8 +33,8 @@ def test_route():
     results = list(struct.iter_unpack('<9H', packed('logic/PracticeDataF.dat').read_bytes()))
     games = (BUILT / 'logic/games.dat').read_bytes()
     teams = {row['code']: row for row in GameData().load_teams()}
-    order = (0, 21, 22, 26, 23, 24, 27, 28, 25)
-    assert [route[i][8] for i in order[1:]] == [700, 701, 703, 702, 0, 704, 705, 0]
+    order = (0, 21, 22, 26, 23, 24, 27, 28, 29, 25)
+    assert [route[i][8] for i in order[1:]] == [700, 701, 703, 702, 0, 704, 705, 715, 0]
     assert len({route[i][2:4] for i in order}) == len(order)
     for a, b in zip(order, order[1:]):
         assert route[b][9] == a and (a == 0 or route[a][10] == b)
@@ -67,23 +67,35 @@ def test_rewards():
     assert games[702*48+3] == games[23*48+3] == 34
     for match in (21, 27, 90, 431, 702, 705):
         assert struct.unpack_from('<H', games, match*48+18) == (40,)
+    for match in (64, 65, 715):
+        assert struct.unpack_from('<H', games, match*48+18) == (18,)
     bonuses = game.doc('clbonus.json')
     schema = table.parse_schema(bonuses['schema'])
     packed_bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
-    for match, bonus, rate in ((702, BONUS, 25), (705, REMATCH_BONUS, 100)):
+    for match, bonus, drops, rate in (
+        (702, BONUS, [859, 858, 857], 25),
+        (705, REMATCH_BONUS, [859, 858, 857], 50),
+        (715, GHOST_BONUS, [864, 865, 866], 50),
+    ):
         assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == bonus] == [match]
         row = table.decode_record(schema, packed_bonuses, bonus * table.record_size(schema))
-        assert row['dropItems'] == [859, 858, 857] and row['dropRates'] == [rate]*3
+        assert row['dropItems'] == drops and row['dropRates'] == [rate]*3
         assert row['extraDropRates'] == [0]*3
     items = (BUILT / 'logic/item.dat').read_bytes()
     order = list(struct.iter_unpack('<H', packed('logic/itemsortlist.dat').read_bytes()))
-    for item, move in ((859, 487), (858, 486), (857, 473), (860, 474), (861, 475)):
+    descriptions = (BUILT / 'logic/item.STR').read_bytes()
+    for entry in game.doc('item.str.json')['entries']:
+        start = entry['slot'] * 32
+        assert descriptions[start:].split(b'\0', 1)[0] == entry['text'].encode('cp932')
+    for item, move, icon in ((859, 487, 0xa3d), (858, 486, 0xa3f), (857, 473, 0xa40),
+                             (860, 474, 0xa3e), (861, 475, 0xa3d), (864, 496, 0xa3d),
+                             (865, 467, 0xa3d), (866, 495, 0xa40)):
         record = ieutil.decrypt_dat(items[item*44:(item+1)*44], 44)
-        assert struct.unpack_from('<BH', record, 29) == (15, move)
+        assert struct.unpack_from('<BH2xH', record, 29) == (15, move, icon)
         assert record[:29].rstrip(b'\0').decode('cp932') == game.load_commands()[move]['name']
         assert order.count((item,)) == 1
     route = packed('logic/PracticeGame10F.dat').read_bytes()
-    for slot, prizes, links in ((24, (860, 0), (23, 27)), (25, (0, 861), (28, -1))):
+    for slot, prizes, links in ((24, (860, 0), (23, 27)), (25, (0, 861), (29, -1))):
         entry = NODE.unpack_from(route, slot * NODE.size)
         assert entry[:2] == (2, slot) and entry[9:11] == links
         assert struct.unpack_from('<H24xH', route, slot * NODE.size + 10) == prizes

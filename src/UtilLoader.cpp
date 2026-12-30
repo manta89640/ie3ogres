@@ -39,8 +39,14 @@ void BuildPracticePath(char *outPath, const char *name, int index, BOOL withVers
         int title = GetPracticeTitleIndex();
         if (title == 10 || title == 11) {
             st_save_match_result &route = gGameData.saveGameData.matchResultData[index];
-            route.gameOK[0] |= (title == 10 ? 0xffu : 0x3fu) << 21;
-            if (title == 11) {
+            route.gameOK[0] |= (title == 10 ? 0x1ffu : 0x3fu) << 21;
+            if (title == 10) {
+                // Older saves linked the Shroud rematch directly to the chest.
+                const int shroudRematchSlot = 28, ghostValleySlot = 29;
+                if ((route.result_ary[shroudRematchSlot].battleData >> 5) & 0xff) {
+                    route.gameOK[1] |= 1u << ghostValleySlot;
+                }
+            } else {
                 // Only City's rank matters for this chest. The stock check walks the entire path.
                 const int citySlot = 26, prizeSlot = 27;
                 u16 &prize = route.result_ary[prizeSlot].battleData;

@@ -821,7 +821,7 @@ def patch_star_scroll_item(game):
     name = 'ゾディアックスの星図'
     record[:29] = name.encode('cp932').ljust(29, b'\0')
     doc['entries'][STAR_SCROLL_ITEM] = table.decode_record(schema, ieutil.encrypt_dat(bytes(record), 44), 0)
-    desc = 'ゾディアックス[戦/せん]のあとに\u3000ジェミニから\nもらった[合体/がったい][技/わざ]の[星図/せいず]。'
+    desc = 'ゾディアックス[戦/せん]のあとに\u3000ジェミニから\nもらった　[合体/がったい][技/わざ]の[星図/せいず]。'
     descriptions['entries'][STAR_SCROLL_ITEM]['text'] = desc
     game.write('item.json', doc)
     game.write('item.str.json', descriptions)

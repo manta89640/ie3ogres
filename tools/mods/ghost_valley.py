@@ -1,4 +1,4 @@
-"""Build Ghost Valley's standalone Lv. 99 match and DS palette variants."""
+"""Build Ghost Valley's Lv. 99 Shroud route match and DS palette variants."""
 import copy
 import struct
 import tempfile
@@ -7,15 +7,14 @@ from pathlib import Path
 
 from PIL import Image
 
-from great_valley import DATA, STATS, TEAM as VALLEY, UNITS, WEAR, GameData, register_png, table
+from great_valley import DATA, STATS, TEAM as VALLEY, UNITS, WEAR, GameData, register_png
 from mirror_leo import register, write
 from nitro import nsbtx
 from english_kits import LABELS, TILES, lettering
+from shroud_academy import GHOST_MATCH as MATCH, GHOST_TEAM as TEAM, rewards, route
 from shroud_kit import nameplate, source_label
 
-TEAM = 680
 NAME = 'ゴーストヴァリー'
-MATCH = 715
 AWAY = WEAR + 2
 SKIN = 7
 CLONES = {unit: 3949 + i for i, unit in enumerate(UNITS)}
@@ -81,22 +80,7 @@ def squad(game):
             member['unitNo'] = CLONES[member['unitNo']]
     teams[TEAM] = ghost
     game.save_teams(list(teams.values()))
-
-
-def fixture(game):
-    doc = game.doc('games.json')
-    schema = table.parse_schema(doc['schema'])
-    raw = bytearray()
-    for row in doc['entries']:
-        table.encode_record(schema, row, raw)
-    start = MATCH * 48
-    assert struct.unpack_from('<H', raw, start)[0] in (0, TEAM)
-    # Keep the destination string index and use the standard exhibition rules.
-    raw[start:start+46] = raw[69*48:69*48+46]
-    struct.pack_into('<HBB', raw, start, TEAM, 1, 99)
-    struct.pack_into('<H', raw, start+6, WEAR)
-    size = table.record_size(schema)
-    game.save_simple('games.json', [table.decode_record(schema, raw, i) for i in range(0, len(raw), size)])
+    return teams
 
 
 def ramp(slots, colors):
@@ -336,8 +320,8 @@ def graphics(temp):
 
 if __name__ == '__main__':
     game = GameData()
-    squad(game)
-    fixture(game)
+    rewards(game)
+    route(game, squad(game))
     with tempfile.TemporaryDirectory() as folder:
         portraits(Path(folder), game.doc('palskin2d.json')['entries'][SKIN]['colors'])
         graphics(Path(folder))
