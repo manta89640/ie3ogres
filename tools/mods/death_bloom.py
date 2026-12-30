@@ -9,6 +9,7 @@ import math
 import os
 import struct
 import zlib
+from typing import NamedTuple
 
 import death_bloom_art as art
 import hissatsu_kit as kit
@@ -1404,14 +1405,47 @@ def world_effect(eyes, targets):
 
 # ---------------------------------------------------------------- effect 2: the ball's witch fire
 
+class Flame(NamedTuple):
+    name: str
+    tint: tuple
+    seed: float
+    scroll: tuple
+    spin: float
+    radius: float
+    length: float
+    alpha: int
+    lead: float
+
+    def mesh(self):
+        return flame_cone_polygons(tint=self.tint, seed=self.seed)
+
+
+FIRE_LAYERS = (
+    Flame("inner", (.42, 1, .34), 0, (.9, -2.6), 210, 11.5, 28, 18, 1.2),
+    Flame("outer", (.94, .42, 1), 1.9, (-.7, -1.9), -155, 17.5, 39, 12, 1.6),
+)
+
+
+MOTE_PERIOD = .5
+MOTE_COUNT = 4
+
+
+def mote_age(t, i):
+    return ((t-T_RELEASE)/MOTE_PERIOD+i/MOTE_COUNT) % 1
+
+
+def mote_pose(i, age, origin, side, up):
+    a = i * 2.4
+    drift = add3(scale3(side, math.cos(a) * 9.0 * age), scale3(up, math.sin(a) * 7.0 * age))
+    return add3(origin, drift), 3.2 * (1 - 0.5 * age), 31 * (1 - age) ** 0.8
+
+
 def ball_effect(eyes, targets):
     core = Part("core", "db_glow", square(1.0, (0.65, 1.0, 0.55)))
     flare = Part("flare", "db_aura", square(1.0, (1.0, 0.92, 1.0)))
-    inner = Part("inner", "db_flame", flame_cone_polygons(tint=(0.42, 1.0, 0.34), seed=0.0), repeat=(True, True),
-                 scroll=(0.9, -2.6))
-    outer = Part("outer", "db_flame", flame_cone_polygons(tint=(0.94, 0.42, 1.0), seed=1.9), repeat=(True, True),
-                 scroll=(-0.7, -1.9))
-    motes = [Part(f"mote{i}", "db_spark", square()) for i in range(4)]
+    flames = [Part(layer.name, "db_flame", layer.mesh(), repeat=(True, True), scroll=layer.scroll)
+              for layer in FIRE_LAYERS]
+    motes = [Part(f"mote{i}", "db_spark", square()) for i in range(MOTE_COUNT)]
     crown = Part("crown", "db_crown", crown_polygons(), repeat=(True, False))
     star = Part("star", "db_spark", square())
     ring1 = Part("ring1", "db_ring", square())
@@ -1440,21 +1474,19 @@ def ball_effect(eyes, targets):
             flare.billboard(f, sub3(b, scale3(tangent, 0.8)), eye, 31.0 + 5.0 * throb + 22 * burst, 24, t * 180)
             grow = ease_out(span(t, T_RELEASE, T_RELEASE + 0.2), 2)
             rotation = kit.aim(tangent)
-            inner.show(f, add3(b, scale3(tangent, 1.2)), author.mul3(author.euler([0, 0, t * 210]), rotation),
-                       [11.5 * grow, 11.5 * grow, 28.0 * grow], 18)
-            outer.show(f, add3(b, scale3(tangent, 1.6)), author.mul3(author.euler([0, 0, -t * 155]), rotation),
-                       [17.5 * grow, 17.5 * grow, 39.0 * grow], 12)
+            for flame, layer in zip(flames, FIRE_LAYERS):
+                rot = author.mul3(author.euler([0, 0, t * layer.spin]), rotation)
+                flame.show(f, add3(b, scale3(tangent, layer.lead)), rot,
+                           [layer.radius * grow, layer.radius * grow, layer.length * grow], layer.alpha)
             for i, mote in enumerate(motes):
-                cycle = 0.5
-                age = ((t - T_RELEASE) / cycle + i / len(motes)) % 1.0
-                born = t - age * cycle
+                age = mote_age(t, i)
+                born = t - age * MOTE_PERIOD
                 if born < T_RELEASE + 0.05:
                     continue
                 origin = ball_path(born)
                 _, side, up = path_frame(shot_dist(born))
-                a = i * 2.4
-                drift = add3(scale3(side, math.cos(a) * 9.0 * age), scale3(up, math.sin(a) * 7.0 * age))
-                mote.billboard(f, add3(origin, drift), eye, 3.2 * (1 - 0.5 * age), 31 * (1 - age) ** 0.8, 300 * t)
+                pos, size, alpha = mote_pose(i, age, origin, side, up)
+                mote.billboard(f, pos, eye, size, alpha, 300 * t)
 
         if T_LIFT0 + 0.3 <= t < T_JUMP + 0.12:
             grow = ease_out(span(t, T_LIFT0 + 0.3, T_LIFT1), 2) * (1 - ease_in(span(t, T_JUMP - 0.05, T_JUMP + 0.12), 2))
@@ -1508,7 +1540,7 @@ def ball_effect(eyes, targets):
                            author.mul3(author.euler([0, 0, -140 * uc]), rot0),
                            [lerp(12.0, 26.0, ease_out(uc, 1.8)), lerp(12.0, 26.0, ease_out(uc, 1.8)),
                             lerp(16.0, 38.0, ease_out(uc, 1.8))], 30 * (1 - uc) ** 1.2)
-    return [core, flare, inner, outer] + motes + [crown, star, ring1, shell, cracks] + streaks + shards + [ring2]
+    return [core, flare] + flames + motes + [crown, star, ring1, shell, cracks] + streaks + shards + [ring2]
 
 
 # ---------------------------------------------------------------- effect 3: roots

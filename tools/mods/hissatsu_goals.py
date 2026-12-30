@@ -16,7 +16,6 @@ import zeal_beyond
 import zeal_beyond_art as zeal
 from actscript.store import Store
 from crown_head_art import save
-from effects import nsbta
 from hissatsu_kit import (DATA, add3, billboard, ease_out, lerp3, pulse, scale3,
                           smooth, span, sub3, unit)
 from kaen_ippitsu import Track
@@ -39,6 +38,7 @@ class Goal:
     net: int
     bank: str
     sounds: tuple
+    shot_frames: int
     keeper_end: int = 65
 
     @property
@@ -60,10 +60,10 @@ class Goal:
         return kit.clip_table([(name + suffix, a, b) for name, a, b in cuts], .5)
 
 
-ZEAL = Goal(492, 120010, 3, zeal_beyond.BANK, tuple(sound[0] for sound in zeal_beyond.SOUNDS))
-TEMPEST = Goal(496, 120011, 2, tempest_break.BANK, tuple(sound[0] for sound in tempest_break.SOUNDS))
-INFERNO = Goal(487, 120012, 4, inferno.SOUND_BANK, tuple(inferno.SOUND_INDEX))
-BLOOM = Goal(bloom.SLOT, 120013, 3, bloom.SOUND_BANK, tuple(bloom.SOUND_INDEX), keeper_end=79)
+ZEAL = Goal(492, 120010, 3, zeal_beyond.BANK, tuple(sound[0] for sound in zeal_beyond.SOUNDS), zeal_beyond.FRAMES)
+TEMPEST = Goal(496, 120011, 2, tempest_break.BANK, tuple(sound[0] for sound in tempest_break.SOUNDS), tempest_break.FRAMES)
+INFERNO = Goal(487, 120012, 4, inferno.SOUND_BANK, tuple(inferno.SOUND_INDEX), raiou.FRAMES)
+BLOOM = Goal(bloom.SLOT, 120013, 3, bloom.SOUND_BANK, tuple(bloom.SOUND_INDEX), bloom.k(bloom.A_END), keeper_end=79)
 GOALS = (ZEAL, TEMPEST, INFERNO, BLOOM)
 
 
@@ -207,13 +207,15 @@ def ball_path(goal):
             i = int(index)
             contact = lerp3(recoil[i], recoil[min(i+1, 20)], index-i)
             if goal == INFERNO:
-                contact[2] -= smooth(span(f, NET, HIT))*(.88+.18*surge(f-2))
+                contact[2] -= smooth(span(f, NET, HIT))*(3.2+.18*surge(f-2))
             else:
                 key = net_frame(f)
                 i = int(key)
                 offset = lerp3(tension(goal.variant, i), tension(goal.variant, i+1), key-i)
                 contact = add3(contact, offset)
-                if goal == BLOOM:
+                if goal == TEMPEST:
+                    contact[2] -= 2.2*smooth(span(f, NET, HIT))
+                elif goal == BLOOM:
                     contact[2] -= 1.15*smooth(span(f, NET, HIT-1))
                 elif goal == ZEAL:
                     contact[2] -= .9*smooth(span(f, NET, HIT-1))
@@ -412,7 +414,7 @@ class Net:
         for poly in polygons:
             for p, q in zip(poly, poly[1:]+poly[:1]):
                 samples.add(tuple(lerp3(p[0], q[0], .5)))
-        if track.name in ("redSun", "heat", "star", "shot_head", "shot_trail", "bolt0", "bolt1", "embers",
+        if track.name in ("sun", "heat", "halo", "star", "shot_head", "shot_trail", "bolt0", "bolt1", "embers",
                           "contact", "arc0", "arc1", "inner", "outer", "core", "flare", "plume"):
             self.fit_attached(track, samples, path)
             return
@@ -664,6 +666,7 @@ class Finish:
     def __init__(self, goal, positions):
         self.goal = goal
         self.net = Net(goal.variant)
+        self.flight_start = goal.shot_frames+goal.keeper_end+1
         self.parts = []
         self.scroll = {}
         self.positions = positions
@@ -689,7 +692,7 @@ class Finish:
             else:
                 self.net.contain(track, polygons, self.positions)
         textures = {tex["name"]: tex for _, tex, _ in self.parts}
-        save(self.goal, 1, "goal", list(textures.values()), self.parts, self.scroll)
+        save(self.goal, 1, "goal", list(textures.values()), self.parts, self.scroll, scroll_start=self.flight_start)
 
 
 def trail_texture(texture):
@@ -704,25 +707,6 @@ def trail_texture(texture):
     return dict(texture, name=texture["name"]+"_tip", texels=bytes(pixels))
 
 
-def tapered_tail():
-    def row(y, width):
-        return [((side*width,y,0),((side+1)*.5,(1-y)*.5),(1,1,1)) for side in (-1,1)]
-    rows = [row(-1,.025), row(-.82,.56), row(-.46,.91), row(.25,1), row(.8,.38), row(1,.07)]
-    return [a+b[::-1] for a,b in zip(rows,rows[1:])]
-
-
-def spiral(turns, width):
-    rows = []
-    for i in range(33):
-        t = i/32
-        a = tau*turns*t
-        r = 1.2+7.4*sin(t*pi*.73)
-        half = width*sin(t*pi)**.66
-        rows.append([((r*cos(a), r*sin(a), -36*t+side*half),
-                      ((side+1)*.5, 2*t), (1,1,1)) for side in (-1,1)])
-    return [a+b[::-1] for a,b in zip(rows,rows[1:])]
-
-
 def zeal_cap():
     rows = []
     for ring in range(6):
@@ -735,68 +719,61 @@ def zeal_cap():
     return [[a[i], b[i], b[i+1], a[i+1]] for a,b in zip(rows,rows[1:]) for i in range(16)]
 
 
-class ZealHead:
+class ZealFlight:
     def __init__(self, fx):
-        cap = zeal_cap()
-        self.heat = fx.part("heat", zeal.texture("glow"), cap)
-        self.sun = fx.part("redSun", zeal.texture("blaze"), cap)
-        self.glint = fx.part("star", zeal.texture("glow"), cap)
+        def part(name, texture, mesh=None, scroll=0):
+            if name in ("heat", "sun", "star"):
+                mesh = zeal_cap()
+            if scroll:
+                fx.scroll[name] = (False, scroll)
+            return fx.part(name, zeal.texture(texture), mesh)
+        self.shot = zeal.Flight(part)
+        self.start = fx.flight_start
 
-    def show(self, f, b, eye, press, burst, stretch=1):
-        face = billboard(b, eye)
-        width = 2.48+4.8*(1-press)
-        size = width*(1+(.18-.14*press)*cos(f*.72)+.06*burst)
-        self.heat.show(f, b, face, [width, width, 2.36*stretch], 19+6*burst)
-        self.sun.show(f, b, billboard(b, eye, 13*f), [size, size, 2.49*stretch], 28)
-        self.glint.show(f, b, face, [width*1.6, .61+.4*burst, 2.63*stretch], 20+7*burst)
+    def show(self, f, b, eye, axis, run, press, burst, stretch=1):
+        width = 1-.63*press
+        shot = self.shot
+        shot.show(zeal_beyond, f, self.start+f, b, eye, axis, 68*run, burst, width, run, lift=0)
+        # Wrap the three flat sprites over the ball so the net cannot separate them.
+        for tr, depth in zip((shot.heat, shot.corona, shot.glint), (2.36, 2.49, 2.63)):
+            tr.s[f][2] = depth*stretch
+        shot.jet.t[f] = sub3(b,scale3(axis,shot.jet.s[f][1]))
+        shot.explosion.show(f,b,billboard(b,eye,-9*f),width*(6+13*burst),28*burst)
+        shot.rays.show(f,b,billboard(b,eye,3*f),width*(10+22*burst),30*burst)
 
 
-def red_shift(fx):
-    tail = fx.part("comet", trail_texture(zeal.texture("jet")), tapered_tail())
-    head = ZealHead(fx)
-    coils = [fx.part(f"coil{i}", zeal.texture("current"), spiral(1.23, 2.8)) for i in range(2)]
-    for coil in coils:
-        fx.scroll[coil.name] = (False, .16)
-    pressure(fx, zeal.texture("pulse"), [zeal.texture("current"), zeal.texture("point")])
+class TempestFlight:
+    def __init__(self, fx):
+        self.shot = storm.Flight(fx.part)
+        self.ice, self.gold, self.ring = self.shot.ice, self.shot.gold, self.shot.ring
+        self.start = fx.flight_start
+        self.scale = tempest_break.ball_scale(tempest_break.FRAMES-1)[0]
+
+    def show(self, f, b, eye, axis, run, press, burst, stretch=1):
+        frame = self.start+f
+        last = tempest_break.FRAMES-1
+        speed = tempest_break.release_spin(last)-tempest_break.release_spin(last-1)
+        spin = tempest_break.release_spin(last)+(frame-last)*speed
+        width = (1-.46*press+.1*burst)/self.scale
+        shot = self.shot
+        shot.show(tempest_break,f,frame,b,eye,axis,spin,width,run)
+        shot.light.show(f,b,billboard(b,eye,up=axis),storm.HALO_RADIUS*stretch,30)
+        # The plume's leading edge stops at the gloves or mesh.
+        plume = shot.plume
+        plume.t[f] = sub3(b,scale3(plume.r[f][3:6],plume.s[f][1]))
+        shot.pulse.show(f,b,kit.aim(axis),4+14*burst,30*burst)
+
+
+def finish_flight(fx):
+    if fx.goal == ZEAL:
+        flight = ZealFlight(fx)
+        pressure(fx, zeal.texture("pulse"), [zeal.texture("current"), zeal.texture("point")])
+    else:
+        flight = TempestFlight(fx)
+        pressure(fx, flight.ring, [flight.ice, flight.gold, flight.ice])
     for f, b, eye, axis, run, _ in fx.frames():
-        back = sub3(b, scale3(axis, 68))
-        tail.show(f, lerp3(b, back, .5*run), kit.ribbon(back, b, eye), [4+6*run, 34*run, 1], 30*run)
-        for i, tr in enumerate(coils):
-            rot = mul3(euler([0, 0, 24*f+180*i]), kit.aim(axis))
-            radius = .92*run+.19+.1*sin(.88*f+i)
-            tr.show(f, b, rot, [radius, radius, .7+.34*run], 30)
         press = smooth(span(f, NET-2, NET+2))
-        head.show(f, b, eye, press, surge(f))
-
-
-def vortex(fx):
-    ice = storm.texture("ice", storm.brush, storm.ICE)
-    gold = storm.texture("gold", storm.brush, storm.GOLD)
-    cloud = storm.texture("cloud", storm.wall_cloud, storm.STORM, 64, 64)
-    halo = fx.part("halo", storm.texture("rim", storm.corona, storm.ICE, 64, 64))
-    clouds = [fx.part(f"sky{i}", cloud) for i in range(2)]
-    bands = [fx.part(f"band{i}", tex, spiral(1.78, 2.45 if i!=1 else 1.65))
-             for i, tex in enumerate((ice, gold, ice))]
-    for band in bands:
-        fx.scroll[band.name] = (False, .086)
-    jets = fx.part("gust", ice, storm.jetstream(1))
-    bolts = fx.part("fork", ice, storm.lightning(2))
-    pressure(fx, storm.texture("wave", storm.wind_ring, storm.ICE, 64, 64), [ice, gold, ice])
-    for f, b, eye, axis, run, _ in fx.frames():
-        t = span(f, HIT, END)
-        twist = f*21-235*t*t
-        face = billboard(b, eye, twist)
-        halo.show(f, b, face, 2+2*run, 30)
-        for i, tr in enumerate(clouds):
-            pos = sub3(b, scale3(axis, (4+i*11)*run))
-            tr.show(f, pos, billboard(pos, eye, twist*.34+90*i), (10+7*i)*run, 27*run)
-        rot = mul3(euler([0, 0, twist]), kit.aim(axis))
-        jets.show(f, b, rot, [.8*run, .8*run, run], 29*run)
-        for i, tr in enumerate(bands):
-            radius = .4+.65*run
-            tr.show(f, b, mul3(euler([0, 0, twist+120*i]), kit.aim(axis)),
-                    [radius, radius, .8+.27*run], 30)
-        bolts.show(f, b, rot, [.7*run, .7*run, .85*run], (18+12*cos(f*2))*run)
+        flight.show(f, b, eye, axis, run, press, surge(f))
 
 
 def inferno_textures():
@@ -823,6 +800,7 @@ def inferno_rim():
 
 class InfernoFlight:
     def __init__(self, fx, paint):
+        self.start = fx.flight_start
         kick = f"effect3d/eff/eff{raiou.ACT}03.pac"
         nodes = kit.api.model_json(kick+"/01.nsbmd")["nodes"]
         motion = kit.api.motion_json(kick+"/03.nsbca")["anims"][0]["joints"]
@@ -839,25 +817,20 @@ class InfernoFlight:
                       for i, (tex, side) in enumerate((("ri_edge_a", -1), ("ri_edge_b", 1)))]
         self.embers = fx.part("embers", paint["ri_embers"], inferno_plume(inferno.flame_edges()))
         self.head = fx.part("shot_head", paint["ri_head"], inferno_rim())
-        scroll = nsbta.decode((DATA/kick/"05.nsbta").read_bytes())["anims"][0]
-        for mat in scroll["materials"]:
-            name = mat["name"]
-            if name in sizes and any(track.name == name for track, _, _ in fx.parts):
-                keys = mat["transT"]["data"]
-                fx.scroll[name] = (name == "shot_trail", (keys[-1]-keys[-21])/(20*4096))
+        for name, speed in raiou.FLIGHT_SCROLL.items():
+            fx.scroll[name] = (name == "shot_trail", speed/raiou.KF)
 
     def show(self, f, b, eye, axis, run, spread, flare):
         length = 100*self.length*run
         width = self.width*spread
-        t = (round((raiou.T_END-raiou.T_BURST)*30)+f)/30
+        t = (self.start+f)/raiou.KF
         frame = kit.aim(axis, up=sub3(eye, b))
         for part in (self.trail, self.embers, *self.bolts):
             part.show(f, b, frame, [width, width, length/100], 31)
         size = width/1.36
         for i, wave in enumerate(self.waves):
-            age = (t*1.25+.5*i) % 1
-            origin = add3(b, scale3(axis, size*10-length*.52*age**2))
-            wave.show(f, origin, frame, size*(21+38*ease_out(age,2)), 21*sin(pi*age)**.75)
+            origin, radius, alpha = raiou.bow_wave_pose(i, t, b, axis, size, length)
+            wave.show(f, origin, frame, radius, alpha)
         radius = self.diameter*flare/32
         lift = .43+.51*smooth(span(flare, .2, .6))
         self.head.show(f, b, billboard(b, eye, up=axis), [radius, radius, lift], 31)
@@ -869,7 +842,7 @@ def wildfire(fx):
     pressure(fx, paint["elec_ring"], [paint["ki_ember"], paint["ri_arc_b"], paint["ri_arc_a"]])
     for f, b, eye, axis, run, _ in fx.frames():
         squeeze = smooth(span(f, NET-5, HIT))
-        flight.show(f, b, eye, axis, run*(1-.39*squeeze), run*(1-.36*squeeze), .52-.32*squeeze)
+        flight.show(f, b, eye, axis, run*(1-.39*squeeze), run*(1-.36*squeeze), 1-.59*squeeze)
 
 
 def bark_surface(surfaces, sign, height, z):
@@ -1016,7 +989,7 @@ def witch_fire_head():
         ring = []
         for i in range(21):
             x, y = r*cos(tau*i/20), r*sin(tau*i/20)
-            ring.append(((x, y, lift), (.5+x, .5-y), (1, 1, 1)))
+            ring.append(((x, y, lift), (.5+x, .5-y), (1, .92, 1)))
         rings.append(ring)
     return [[a[i], a[i+1], b[i+1], b[i]] for a,b in zip(rings, rings[1:]) for i in range(20)]
 
@@ -1039,52 +1012,61 @@ class BloomFlight:
         self.trail = BloomTrail(fx, fx.path if keeper else fx.positions, keeper)
         flame, glow, aura, self.ring, self.spark = nightshade.build([
             "db_flame", "db_glow", "db_aura", "db_ring", "db_spark"])
-        self.inner = fx.part("inner", flame, bloom.flame_cone_polygons(tint=(.42, 1, .34)))
-        self.outer = fx.part("outer", flame, bloom.flame_cone_polygons(tint=(.94, .42, 1), seed=1.9))
-        self.inner.scroll_u = .9/bloom.KF
-        self.outer.scroll_u = -.7/bloom.KF
-        fx.scroll["inner"] = (True, -2.6/bloom.KF)
-        fx.scroll["outer"] = (True, -1.9/bloom.KF)
+        self.start = fx.flight_start
+        self.flames = []
+        for layer in bloom.FIRE_LAYERS:
+            across, along = layer.scroll
+            tr = fx.part(layer.name, flame, layer.mesh())
+            tr.scroll_u = across/bloom.KF
+            fx.scroll[layer.name] = (True, along/bloom.KF)
+            self.flames.append((tr, layer))
         self.core = fx.part("core", glow, bloom.square(1, (.65, 1, .55)))
         self.flare = fx.part("flare", aura, witch_fire_head())
         if not keeper:
             self.plume = fx.part("plume", aura, compressed_fire())
-        self.motes = [fx.part(f"mote{i}", self.spark, bloom.square()) for i in range(4)]
+        self.motes = [fx.part(f"mote{i}", self.spark, bloom.square()) for i in range(bloom.MOTE_COUNT)]
 
-    def sparks(self, f, b, eye, facing, beat):
-        side, up, axis = facing[:3], facing[3:6], facing[6:]
+    def sparks(self, f, t, eye, facing):
+        side, up = facing[:3], facing[3:6]
+        period = bloom.MOTE_PERIOD*bloom.KF
+        path = self.trail.path
+        b = path[f]
         for i, mote in enumerate(self.motes):
-            cycle, tick = divmod(f+4*i, 16)
-            born = f-tick
-            if born < 0:
+            age = bloom.mote_age(t, i)
+            born = f-age*period
+            # Leave two clear keys between the old spark and its next emission.
+            if born < 0 or age >= 1-2/period:
                 continue
-            age = tick/15
-            angle = 2.4*(4*cycle-i)+age*1.3
-            drift = add3(scale3(side, cos(angle)), scale3(up, sin(angle)))
-            origin = self.trail.path[born]
-            pos = lerp3(b, origin, .10)
-            pos = sub3(pos, scale3(axis, 1+7*age))
-            pos = add3(pos, scale3(drift, 4+13*age))
-            size = (8+beat*2)*(1-.56*age)
-            mote.show(f, pos, billboard(pos, eye, 10*f), size, 30*sin(pi*age)**.65)
+            j = int(born)
+            origin = lerp3(path[j], path[min(j+1,f)], born-j)
+            # Keep the emission in the close shot as the ball accelerates away.
+            origin = lerp3(b, origin, min(1, 16*age/max(.01, dist(origin,b))))
+            pos, size, alpha = bloom.mote_pose(i, age, origin, side, up)
+            offset = sub3(pos, b)
+            if dist(pos, b) < 3.3:
+                pos = add3(b, scale3(unit(offset), 3.3))
+            if not self.keeper and f >= NET:
+                pos[2] = min(pos[2], b[2]-3.3)
+            mote.show(f, pos, billboard(pos, eye, 300*t), [size,size,1], alpha)
 
     def show(self, f, b, eye, axis, run, beat, clearance=0):
-        t = bloom.A_END+f/bloom.KF
+        t = (self.start+f)/bloom.KF
         throb = .5+.5*sin(t*24)
         facing = kit.aim(axis)
         travel = self.trail.distance
         advance = smooth(span(travel[f]-travel[max(f-2, 0)], 2, 20))
         width = run*(.92+.17*beat+.12*throb)
-        for tr, speed, radius, length, alpha in ((self.inner, 210, 11.5, 28, 18), (self.outer, -155, 17.5, 39, 12)):
-            rot = mul3(euler([0,0,t*speed]), facing)
-            tr.show(f, b, rot, [radius*width, radius*width, length*run*(.88+.24*advance)], alpha)
-        self.core.show(f, b, billboard(b, eye), 14.5+2.5*throb+4*beat, 25)
+        for tr, layer in self.flames:
+            rot = mul3(euler([0,0,t*layer.spin]), facing)
+            radius = layer.radius*width
+            tr.show(f, b, rot, [radius, radius, layer.length*run*(.88+.24*advance)], layer.alpha)
+        self.core.show(f, b, billboard(b, eye), 14.5+2.5*throb+4*beat, 27)
         press = 0 if self.keeper else smooth(span(f, NET-4, NET))
         radius = (32+5*throb+5*beat)*(1-.67*press)
         self.flare.show(f, b, billboard(b, eye, t*180), [radius, radius, 1-.97*press], 24+5*beat)
         if not self.keeper:
             self.plume.show(f, b, kit.IDENTITY, [1, .8+.13*throb, 1.04+.12*beat+.04*sin(f)], 26*press)
-        self.sparks(f, b, eye, facing, beat)
+        self.sparks(f, t, eye, facing)
         self.trail.show(f, b, eye, beat, clearance)
 
 
@@ -1135,11 +1117,16 @@ def main():
     bloom.install_composite_cue_bank(BLOOM_NET_BANK, BLOOM_NET_MIXES)
     for variant in (ZEAL.variant, TEMPEST.variant):
         extend_net(variant)
-    for goal, animate in zip(GOALS, (red_shift, vortex, wildfire, nightshade_shot), strict=True):
+    for goal in GOALS:
         positions = ball_path(goal)
         motion(goal, positions)
         fx = Finish(goal, positions)
-        animate(fx)
+        if goal == BLOOM:
+            nightshade_shot(fx)
+        elif goal == INFERNO:
+            wildfire(fx)
+        else:
+            finish_flight(fx)
         fx.write()
     store = Store()
     for code in (120000, 120001, 120002):

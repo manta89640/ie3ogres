@@ -410,51 +410,59 @@ def awakening(move):
     fx.save()
 
 
+class Flight:
+    def __init__(self, part):
+        self.cone = part("shell", "current", beam_cone(), -.17)
+        self.jet = part("tail", "jet")
+        self.jets = [part(f"jet{i}", "current", sweep(4+i, 53, 1.7, .85, i*pi), .16) for i in range(2)]
+        self.explosion = part("crash", "blaze")
+        self.rays = part("shatter", "point", spray(87, 38, True))
+        self.rings = [part(f"wave{i}", "pulse") for i in range(2)]
+        self.heat = part("heat", "glow")
+        self.corona = part("sun", "blaze")
+        self.glint = part("star", "glow")
+        self.wind = part("wind", "shock", sweep(6, 17, 3.8, 1.13, 0), .17)
+
+    def show(self, move, key, f, b, eye, flight, length, blast, width=1, run=1, lift=2.8):
+        launch = ease_out(span(f, move.RELEASE, move.RELEASE+9))
+        power = move.ramp(f, 164, 181)
+        frame = kit.aim(flight)
+        for start,tr in zip((move.HIT,move.RELEASE),self.rings):
+            if f >= start:
+                u = ((f-start)%14)/14
+                pos = sub3(b, scale3(flight, (1+u*31)*launch*run))
+                rot = author.mul3(author.euler([0, 22*(1-u), 8*f]),frame)
+                tr.show(key, pos, rot, width*(3+21*ease_out(u)), 29*(1-u))
+        if f >= move.RELEASE:
+            back = sub3(b,scale3(flight, max(.1,length)))
+            rot = kit.ribbon(back,b,eye)
+            self.jet.show(key, sub3(b,scale3(flight,.45*length)),rot,[16*width,.55*length,1],30)
+            self.cone.show(key, b, frame, [width,width,launch*run], 23*launch)
+            for i,tr in enumerate(self.jets):
+                pos = sub3(b,scale3(flight,26*launch*run))
+                spin = author.mul3(author.euler([-90,f*19+i*10,0]),frame)
+                tr.show(key,pos,spin,[width,launch*run,width],29*launch)
+        face = kit.billboard(b, eye)
+        ahead = add3(b,scale3(face[6:9],lift))
+        self.heat.show(key, ahead, face, width*(6+5*power+5*blast), (19+9*blast)*power)
+        self.corona.show(key, ahead, kit.billboard(ahead,eye,13*f), width*(7+1.5*cos(f*.72)+4*blast), 26*power)
+        self.glint.show(key, ahead, face, [width*(14+5*blast),.61,1], power*(18+9*blast))
+        spin = author.mul3(author.euler([-90,18*f,0]),frame)
+        self.wind.show(key,b,spin,width*(.64+.3*power),20*power)
+
+
 def shot(move):
     fx = Effect(move, 3, "beyond")
-    cone = fx.part("shell", "current", beam_cone(), -.17)
-    jet = fx.part("tail", "jet")
-    jets = [fx.part(f"jet{i}", "current", sweep(4+i, 53, 1.7, .85, i*pi), .16) for i in range(2)]
-    explosion = fx.part("crash", "blaze")
-    rays = fx.part("shatter", "point", spray(87, 38, True))
-    rings = [fx.part(f"wave{i}", "pulse") for i in range(2)]
-    heat = fx.part("heat", "glow")
-    corona = fx.part("sun", "blaze")
-    glint = fx.part("star", "glow")
-    wind = fx.part("wind", "shock", sweep(6, 17, 3.8, 1.13, 0), .17)
-    flight = [0, 0, 1]
+    shot = Flight(fx.part)
     for f in fx.keys:
         eye, _ = move.camera(f)
         b = move.ball(f)
-        face = kit.billboard(b, eye)
         center = move.ball(max(move.HIT, min(f, move.RELEASE)))
-        launch = ease_out(span(f, move.RELEASE, move.RELEASE+9))
-        hit = pulse(f, move.HIT, 1, 5)
-        burn = pulse(f, move.RELEASE, 2, 11)
-        power = move.ramp(f, 164, 181)
-        blast = max(hit, burn)
-        explosion.show(f, center, kit.billboard(center,eye,-f*9), 6 + 21*blast, 28*blast)
-        rays.show(f, center, kit.billboard(center,eye,f*3), 10+39*ease_out(span(f, move.HIT-1, move.RELEASE+8)), 30*blast)
-        for i,tr in enumerate(rings):
-            t = f - (move.RELEASE if i else move.HIT)
-            if t >= 0:
-                u = (t % 14)/14
-                pos = sub3(b, scale3(flight, (1+u*31)*launch))
-                tr.show(f, pos, author.euler([0, 22*(1-u), 8*f]), 3+21*ease_out(u), 29*(1-u))
-        if f >= move.RELEASE:
-            length = (f-move.RELEASE)*move.FLIGHT_SPEED
-            back = sub3(b,scale3(flight, max(.1,length)))
-            rot = kit.ribbon(back,b,eye)
-            jet.show(f, sub3(b,scale3(flight,.45*length)),rot,[16,.55*length,1],30)
-            cone.show(f, b, kit.aim(flight), [1,1,launch], 23*launch)
-            for i,tr in enumerate(jets):
-                pos = sub3(b,scale3(flight,26*launch))
-                tr.show(f,pos,author.euler([-90,f*19+i*10,0]),[1,launch,1],29*launch)
-        ahead = add3(b,scale3(face[6:9],2.8))
-        heat.show(f, ahead, face, 6+5*power+5*blast, (19+9*blast)*power)
-        corona.show(f, ahead, kit.billboard(ahead,eye,13*f), 7+1.5*cos(f*.72)+4*blast, 26*power)
-        glint.show(f, ahead, face, [14+5*blast,.61,1], power*(18+9*blast))
-        wind.show(f,b,author.euler([-90,18*f,0]), .64+.3*power, 20*power)
+        blast = max(pulse(f, move.HIT, 1, 5), pulse(f, move.RELEASE, 2, 11))
+        shot.explosion.show(f, center, kit.billboard(center,eye,-f*9), 6 + 21*blast, 28*blast)
+        shot.rays.show(f, center, kit.billboard(center,eye,f*3),
+                       10+39*ease_out(span(f, move.HIT-1, move.RELEASE+8)), 30*blast)
+        shot.show(move, f, f, b, eye, [0,0,1], (f-move.RELEASE)*move.FLIGHT_SPEED, blast)
     fx.save()
 
 

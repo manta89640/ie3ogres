@@ -9,7 +9,7 @@ import zeal_beyond_art as zeal
 from actscript.store import Store
 from crown_head_art import save
 from hissatsu_goals import (GOALS, ZEAL, TEMPEST, INFERNO, BLOOM, BloomFlight, InfernoFlight,
-                            ZealHead, impact_timelines, inferno_textures, tapered_tail, trail_texture)
+                            TempestFlight, ZealFlight, impact_timelines, inferno_textures)
 from hissatsu_kit import (DATA, add3, billboard, ease_out, lerp, lerp3, pulse, scale3,
                           shake, smooth, span)
 from kaen_ippitsu import Track
@@ -108,6 +108,7 @@ class KeeperImpact:
 
     def __init__(self, goal):
         self.goal = goal
+        self.flight_start = goal.shot_frames
         self.frames = range(goal.keeper_end+1)
         self.CUTS = [("00", 0, goal.keeper_end)]
         self.pack = replace(goal, code=goal.code+10).pack
@@ -171,15 +172,11 @@ class KeeperImpact:
 
     def effects(self):
         if self.goal == ZEAL:
-            head = ZealHead(self)
-            trail, ring, sparks = [zeal.texture(name) for name in ("jet", "pulse", "point")]
-            bands = [zeal.texture("current"), zeal.texture("flow")]
+            shot = ZealFlight(self)
+            ring, sparks = zeal.texture("pulse"), zeal.texture("point")
         elif self.goal == TEMPEST:
-            glow = self.part("glow", storm.texture("core", storm.corona, storm.ICE, 64,64))
-            trail = storm.texture("wind", storm.brush, storm.ICE)
-            ring = storm.texture("wave", storm.wind_ring, storm.ICE, 64,64)
-            sparks = storm.texture("sun", storm.brush, storm.GOLD)
-            bands = [trail, sparks, trail]
+            shot = TempestFlight(self)
+            sparks, ring = shot.gold, shot.ring
         elif self.goal == BLOOM:
             flowers = BloomFlight(self, keeper=True)
             ring, sparks = flowers.ring, flowers.spark
@@ -187,42 +184,28 @@ class KeeperImpact:
             paint = inferno_textures()
             ring, sparks = paint["elec_ring"], paint["ki_ember"]
             inferno = InfernoFlight(self, paint)
-        if self.goal in (ZEAL, TEMPEST):
-            beam = self.part("beam", trail_texture(trail), tapered_tail())
-            curls = [self.part(f"curl{i}", trail_texture(tex), storm.swirl(1.45 if self.goal==TEMPEST else .69,.42,4))
-                     for i,tex in enumerate(bands)]
         press = self.part("hands", ring)
         blast = self.part("burst", sparks, storm.starburst(self.goal.command))
-        waves = [self.part(f"pulse{i}", ring) for i in range(3)]
+        waves = [self.part(f"pressure{i}", ring) for i in range(3)]
         spray = self.part("spray", sparks, zeal.spray(self.goal.command, 34, True))
         for f,b in enumerate(self.path):
             eye, _ = camera(self.goal,f,b)
             flight = kit.unit(lerp3([0,0,-1], kit.unit(kit.sub3(self.path[-1], self.path[BREAK])),
                                      smooth(span(f, BREAK-1, BREAK+3))))
-            direction = kit.aim(flight)
             clash = pulse(f, CONTACT, 2, 9)
             resist = smooth(span(f, CONTACT-2, CONTACT+3))*(1-smooth(span(f, BREAK-2, BREAK+2)))
             rupture = pulse(f, BREAK, 3, 9)
             beat = max(clash, rupture)
             force = sin(.52*f)**2
-            length = 62-31*resist+4*force-13*smooth(span(f, BREAK, BREAK+8))
             if self.goal == INFERNO:
                 spread = 1-.5*resist+.08*beat+.035*force
-                inferno.show(f, b, eye, flight, 1-.57*resist, spread, .77-.3*resist+.08*beat)
+                inferno.show(f, b, eye, flight, 1-.57*resist, spread, 1-.53*resist+.08*beat)
             elif self.goal == BLOOM:
                 gap = 4*smooth(span(f, CONTACT-3, CONTACT))*(1-smooth(span(f, BREAK, BREAK+4)))
                 flowers.show(f, b, eye, flight, 1-.31*resist, beat, gap)
             else:
-                behind = kit.sub3(b, scale3(flight, length))
-                beam.show(f, lerp3(b,behind,.5), kit.ribbon(behind,b,eye), [8+4*beat, length*.5, 1], 28)
-                if self.goal == ZEAL:
-                    stretch = max(1, *self.ball[-1]["s"][f][:2])+.55*resist
-                    head.show(f, b, eye, .53*resist, beat, stretch)
-                else:
-                    glow.show(f,b,billboard(b,eye, f*13), 5+force+5*beat, 30)
-                for i,tr in enumerate(curls):
-                    radius = (11 if self.goal==TEMPEST else 6)+4*beat+force
-                    tr.show(f,b,mul3(euler([0,0,19*f+360*i/len(curls)]),direction),[radius,radius,length*.22],29)
+                stretch = max(1, *self.ball[-1]["s"][f][:2])+.55*resist
+                shot.show(f,b,eye,flight,1-.52*resist,.53*resist,beat,stretch)
             palm = add3(self.path[min(f, BREAK)], [0,0,-2.6])
             press.show(f,palm,euler([0,0,f*11]), 6+1.4*force+4*beat, 29*resist)
             for start,tr in zip((CONTACT,31,BREAK), waves):
@@ -233,7 +216,7 @@ class KeeperImpact:
             u = span(f,BREAK-1,END)
             spray.show(f,center,billboard(center,eye), 4+30*ease_out(u), 30*sin(pi*u)**.45)
         textures = {t["name"]:t for _,t,_ in self.parts}
-        save(self,1,"struggle",list(textures.values()), self.parts, self.scroll)
+        save(self,1,"struggle",list(textures.values()), self.parts, self.scroll, scroll_start=self.flight_start)
 
 
 def special_impacts(basic_save=False):

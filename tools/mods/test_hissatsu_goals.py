@@ -134,7 +134,7 @@ def test_zeal_head():
         joints = kit.api.motion_json(path+"/03.nsbca")["anims"][0]["joints"]
         meshes = kit.api.model_json(path+"/01.nsbmd")["meshes"]
         layers = {m["name"]: (m,j,mesh) for m,j,mesh in zip(materials(path), joints[1:], meshes, strict=True)}
-        for name in ("heat", "redSun", "star"):
+        for name in ("heat", "sun", "star"):
             mat, track, mesh = layers[name]
             assert track["t"] == positions and min(mat["alpha"]["data"]) >= 18
             front = max(mesh["positions"][2::3])
@@ -149,27 +149,58 @@ def test_zeal_head():
                 assert lift > radius, (code, name, f)
 
 
-def test_inferno_flight():
-    def parts(path):
-        model = kit.api.model_json(path+"/01.nsbmd")
-        meshes = {m["name"]: mesh for m, mesh in zip(materials(path), model["meshes"], strict=True)}
-        scroll = nsbta.decode((kit.DATA / path / "05.nsbta").read_bytes())["anims"][0]
-        rates = {m["name"]: m["transT"]["data"][-1]-m["transT"]["data"][-21] for m in scroll["materials"]}
-        textures = kit.api.texture_sources([path+"/01.nsbmd"])
-        art = {}
-        for material in model["materials"]:
-            tex = material["texture"]
-            if tex:
-                name = tex["name"]
-                art[material["name"]] = kit.api.nsbtx.decode(textures[name][1], name, tex["palette"])
-        return meshes, rates, art
+def flight_parts(path):
+    model = kit.api.model_json(path+"/01.nsbmd")
+    meshes = {m["name"]: mesh for m, mesh in zip(materials(path), model["meshes"], strict=True)}
+    uv = kit.DATA / path / "05.nsbta"
+    scroll = nsbta.decode(uv.read_bytes())["anims"][0]["materials"] if uv.exists() else []
+    offsets = {m["name"]: m["transT"]["data"] for m in scroll}
+    textures = kit.api.texture_sources([path+"/01.nsbmd"])
+    art = {}
+    for material in model["materials"]:
+        tex = material["texture"]
+        if tex:
+            name = tex["name"]
+            art[material["name"]] = kit.api.nsbtx.decode(textures[name][1], name, tex["palette"])
+    return meshes, offsets, art
 
+
+def test_flight_layers():
+    for goal, move, slot in [(goals.ZEAL, goals.zeal_beyond, 3), (goals.TEMPEST, goals.tempest_break, 3),
+                             (goals.BLOOM, goals.bloom, 2)]:
+        kick, scroll, art = flight_parts(f"effect3d/eff/eff{move.ACT}0{slot}.pac")
+        names = list(kick) if goal != goals.BLOOM else ["core", "flare", "inner", "outer", *[f"mote{i}" for i in range(4)]]
+        for code in (goal.code+10, goal.code):
+            path = effect_path(code)
+            meshes, offsets, textures = flight_parts(path)
+            alpha = {m["name"]: m["alpha"]["data"] for m in materials(path)}
+            for name in names:
+                assert textures[name] == art[name] and max(alpha[name]), (code, name)
+                if goal == goals.BLOOM or name in ("heat", "sun", "star"):
+                    continue
+                assert meshes[name]["uvs"] == kick[name]["uvs"], (code, name)
+                scale = 32 if goal == goals.ZEAL else 1
+                for v, k in zip(meshes[name]["positions"], kick[name]["positions"], strict=True):
+                    assert abs(v-scale*k) < .01, (code, name)
+                if name in scroll:
+                    check_scroll(scroll[name], offsets[name], goal, code, name)
+
+
+def check_scroll(kick, keys, goal, code, name):
+    rate = kick[-1]/(goal.shot_frames-1)
+    assert abs(keys[-1]-keys[-21]-(kick[-1]-kick[-21])) <= 1, (code, name)
+    start = 1 if code != goal.code else goal.keeper_end+2
+    for f, key in enumerate(keys):
+        assert abs(key-kick[-1]-(start+f)*rate) < 1.5, (code, name, f)
+
+
+def test_inferno_flight():
     def vertices(mesh):
         return zip(*[iter(mesh["positions"])]*3, strict=True)
 
-    kick, speeds, art = parts(f"effect3d/eff/eff{goals.raiou.ACT}03.pac")
+    kick, scroll, art = flight_parts(f"effect3d/eff/eff{goals.raiou.ACT}03.pac")
     for code in (goals.INFERNO.code, goals.INFERNO.code+10):
-        meshes, rates, images = parts(effect_path(code))
+        meshes, offsets, images = flight_parts(effect_path(code))
         joints = kit.api.motion_json(effect_path(code)+"/03.nsbca")["anims"][0]["joints"]
         tracks = dict(zip(meshes, joints[1:], strict=True))
         head = tracks["shot_head"]
@@ -187,8 +218,8 @@ def test_inferno_flight():
                     assert abs(z-c) < .01 and abs(x) <= abs(a)+.01 and abs(y) <= abs(b)+.01
                 else:
                     assert max(abs(x-a), abs(y-b), abs(z-c)) < .01, name
-            if name in speeds:
-                assert abs(rates[name]-speeds[name]) <= 1, name
+            if name in scroll:
+                check_scroll(scroll[name], offsets[name], goals.INFERNO, code, name)
 
 
 def bark_center(faces, distance):
@@ -207,7 +238,10 @@ def check_bloom_fire(layers, opacity, offsets, positions, contact):
     for name, across, along in (("inner", .9, -2.6), ("outer", -.7, -1.9)):
         for channel, rate in (("transS", across), ("transT", along)):
             keys = scroll[name][channel]["data"]
-            assert all(abs(key-4096*f*rate/goals.bloom.KF) <= .5 for f, key in enumerate(keys))
+            start = goals.bloom.k(goals.bloom.A_END)
+            if contact == goals.NET:
+                start += goals.BLOOM.keeper_end+1
+            assert all(abs(key-4096*(start+f)*rate/goals.bloom.KF) <= .5 for f, key in enumerate(keys))
         lengths = [scale[2] for scale in layers[name]["s"]]
         assert 0 < min(lengths) < max(lengths) < 45
         assert lengths[contact-2] > 1.4*lengths[contact+6]
@@ -218,6 +252,7 @@ def check_bloom_fire(layers, opacity, offsets, positions, contact):
         alpha = opacity[name]
         starts = [f for f in range(1, len(alpha)) if alpha[f] and not alpha[f-1]]
         assert len(starts) >= 4
+        assert all(b-a == 15 for a,b in zip(starts,starts[1:]))
         for f in starts:
             radius = 15 if contact == goals.NET and f >= contact else 6
             assert dist(layers[name]["t"][f], positions[f]) < radius
@@ -345,15 +380,16 @@ def test_trails():
                     else:
                         assert min(alpha[:width]) == 255 and not any(alpha[-width:])
             tips = [name for name in textures if name.endswith("_tip") and name != "db_tip"]
-            assert tips or goal == goals.INFERNO or (goal == goals.BLOOM and code != goal.code), code
+            if code == goal.code:
+                assert len(tips) == 2, code
             for name in tips:
                 width, height, rgba = kit.api.nsbtx.decode(textures[name][1], name)
                 alpha = rgba[3::4]
                 assert max(alpha) and not any(alpha[(height-2)*width:]), (code, name)
             opacity = {m["name"]: m["alpha"]["data"] for m in materials(path)}
+            trail = {goals.ZEAL: "tail", goals.TEMPEST: "funnel0", goals.INFERNO: "shot_trail",
+                     goals.BLOOM: "inner"}[goal]
             if code == goal.code:
-                trail = {goals.ZEAL: "comet", goals.TEMPEST: "band0", goals.INFERNO: "shot_trail",
-                         goals.BLOOM: "inner"}[goal]
                 assert len(opacity[trail]) == goals.END+1 and min(opacity[trail]) >= (18 if goal == goals.BLOOM else 19), code
                 for name in ("fold0", "rebound0"):
                     alpha = opacity[name]
@@ -367,8 +403,7 @@ def test_trails():
                 for scale in joints[index+1]["s"][goals.HIT:]:
                     assert max(d*s for d, s in zip(extent, scale)) > 20, code
             else:
-                beam = {goals.INFERNO: "shot_trail", goals.BLOOM: "inner"}.get(goal, "beam")
-                assert all(opacity[beam][keeper.CONTACT:goal.keeper_end+1]), code
+                assert all(opacity[trail][keeper.CONTACT:goal.keeper_end+1]), code
 
 
 def visible_poses(joint, alpha):
@@ -466,7 +501,7 @@ def test_keeper_clearance():
 
 
 def test_sustained_motion():
-    for goal, layers in [(goals.ZEAL, ("coil0", "coil1")), (goals.TEMPEST, ("band0", "band1", "band2")),
+    for goal, layers in [(goals.ZEAL, ("shell", "jet0", "jet1", "wind")), (goals.TEMPEST, ()),
                          (goals.BLOOM, ("inner", "outer"))]:
         fx = kit.DATA / effect_path(goal.code)
         scroll = nsbta.decode((fx / "05.nsbta").read_bytes())["anims"][0]
@@ -475,6 +510,14 @@ def test_sustained_motion():
             values = keys[name]
             assert len(values) == goals.END+1
             assert all((a-b) % 4096 for a,b in zip(values, values[1:])), (goal.command, name)
+        if goal == goals.TEMPEST:
+            for code in (goal.code, goal.code+10):
+                path = effect_path(code)
+                joints = kit.api.motion_json(path+"/03.nsbca")["anims"][0]["joints"]
+                tracks = {m["name"]: j for m,j in zip(materials(path), joints[1:], strict=True)}
+                for name in ("funnel0", "funnel1", "funnel2"):
+                    turns = tracks[name]["r"]
+                    assert all(a != b for a,b in zip(turns, turns[1:])), (code, name)
         stretch = goals.Net(goal.variant).stretch
         for f in range(goals.HIT, len(stretch)-11):
             window = stretch[f:f+12]
@@ -499,8 +542,12 @@ def test_net_clearance():
         attached = ["contact"]
         if goal == goals.INFERNO:
             attached += ["shot_head", "arc0", "arc1"]
+            assert min(s[0]*16 for s in tracks["shot_head"]["s"][goals.HIT:]) > 3
+        elif goal == goals.TEMPEST:
+            attached.append("halo")
+            assert min(s[0] for s in tracks["halo"]["s"][goals.HIT:]) > 2
         for name in attached:
-            start = 0 if name == "shot_head" else goals.NET
+            start = 0 if name in ("shot_head", "halo") else goals.NET
             assert tracks[name]["t"][start:] == path_keys[start:], (goal.command, name)
             assert min(min(s) for s in tracks[name]["s"][start:]) > 0, (goal.command, name)
         alpha = {layer["name"]: layer["alpha"]["data"] for layer in layers}
@@ -533,6 +580,7 @@ if __name__ == "__main__":
     test_bloom_goal_audio()
     test_bloom_goal_impact()
     test_zeal_head()
+    test_flight_layers()
     test_inferno_flight()
     test_bloom_flight()
     test_trails()

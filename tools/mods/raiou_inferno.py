@@ -1178,6 +1178,18 @@ def discharge_lion(tracks, f, t, side, tag, eye, bp):
     tracks[f"fork_{tag}"].show(f, origin, cage, [power, power, length / 32], 31)
 
 
+FLIGHT_SCROLL = {
+    "shot_trail": -3.6, "shot_head": -1.16, "embers": -1.15, "bolt0": -1.63, "bolt1": -1.94,
+}
+
+
+def bow_wave_pose(i, t, bp, axis, size, length, growth=1):
+    age = ((t - T_BURST) * 1.25 + .5 * i) % 1
+    wave = size * (21 + 38 * ease_out(age, 2))
+    origin = add3(bp, scale3(axis, size * 10 - length * .52 * age ** 2))
+    return origin, wave, 21 * growth * math.sin(math.pi * age) ** .75
+
+
 def shot_flight(tracks, f, t, eye, bp):
     launch = volley_carry()[-1]
     axis = unit(sub3(GOAL, launch))
@@ -1196,10 +1208,8 @@ def shot_flight(tracks, f, t, eye, bp):
         glow = growth if name == "embers" else ignition
         tracks[name].show(f, bp, frame, [width, width, length / 100], 1 + 30 * glow)
     for i in range(2):
-        age = ((t - T_BURST) * 1.25 + .5 * i) % 1
-        wave = size * (21 + 38 * ease_out(age, 2))
-        origin = add3(bp, scale3(axis, size * 10 - length * .52 * age ** 2))
-        tracks[f"bow{i}"].show(f, origin, frame, wave, 21 * growth * math.sin(math.pi * age) ** .75, keep_scale=True)
+        origin, wave, alpha = bow_wave_pose(i, t, bp, axis, size, length, growth)
+        tracks[f"bow{i}"].show(f, origin, frame, wave, alpha, keep_scale=True)
 
     diameter = lerp(6, 9 + (43 - 7 * flare) * size, ignition)
     tracks["shot_head"].show(f, bp, kit.billboard(bp, eye, up=axis), diameter / 32, 12 + 19 * ignition)
@@ -1245,7 +1255,7 @@ def build_vfx_pac(ref_joints):
         part["depthUpdate"] = part["name"] == "shot_trail"
     scrolls = {
         "climb_tr0": -10.5, "climb_tr1": -12.0, "kick_arc": -11.0,
-        "shot_trail": -3.6, "shot_head": -1.16, "embers": -1.15, "bolt0": -1.63, "bolt1": -1.94,
+        **FLIGHT_SCROLL,
     }
     flight_cuts = ("05", "06")
     samples, ranges = cut_samples(VFX_CUTS, flight_cuts)

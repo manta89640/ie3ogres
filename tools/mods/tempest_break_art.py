@@ -196,16 +196,19 @@ def corona(x,y):
     return .28+.57*rim+.15*streak, clamp01(rim+.73*haze+.3*streak*haze)
 
 
+HALO_RADIUS = 3.5
+
+
 def trail_head(track,m,f,alpha):
     pos = m.ball(f)
     eye,_ = m.camera(f)
     axis = kit.unit(sub3(eye,pos))
     width,vertical,length = m.ball_scale(f)
     if m.HIT <= f <= m.RELEASE+1:
-        track.show(f,pos,m.ball_rotation(f),[3.5*width,3.5*vertical,1],alpha)
+        track.show(f,pos,m.ball_rotation(f),[HALO_RADIUS*width,HALO_RADIUS*vertical,1],alpha)
         return
     height = (width**2*axis[2]**2+length**2*(1-axis[2]**2))**.5
-    track.show(f,pos,billboard(pos,eye,up=(0,0,1)),[3.5*width,3.5*height,1],alpha)
+    track.show(f,pos,billboard(pos,eye,up=(0,0,1)),[HALO_RADIUS*width,HALO_RADIUS*height,1],alpha)
 
 
 def winding_strip(rows):
@@ -473,88 +476,89 @@ def lightning(seed):
     return mesh
 
 
-def flight(m):
-    ice = texture("wind",brush,ICE)
-    gold = texture("sun",brush,GOLD)
-    shock = texture("wave",ring,ICE,64,64)
-    core = texture("core",corona,ICE,64,64)
-    cloud = texture("thunder",wall_cloud,STORM,64,64)
-    bolt = texture("fork",lambda x,y:(1-.39*abs(x),clamp01(1.9-1.92*abs(x))),ICE,16,8)
-    parts = []
-    for i in range(3):
-        head = Track(f"cloud{i}",m.FRAMES,30)
-        parts.append((head,cloud,billboard_quad(1,1)))
-        for f in range(m.RELEASE-1,m.FRAMES):
-            b = m.ball(f)
-            eye,_ = m.camera(f)
-            d = kit.unit(sub3(b,m.ball(f-1)))
-            u = m.ramp(f,m.RELEASE-1,m.RELEASE+6)
-            center = sub3(b,scale3(d,(1.8+i*9)*u))
-            head.show(f,center,billboard(center,eye,(.2-.05*i)*m.release_spin(f)+i*100),u*(14+8*i+1.3*cos(.39*f)),29*u)
-    for i in range(3):
-        stream = Track(f"funnel{i}",m.FRAMES,30)
-        parts.append((stream, (ice,gold,ice)[i],swirl(1.68,.54 if i!=1 else .29,4)))
-        for f in range(m.RELEASE,m.FRAMES):
-            pos = m.ball(f)
-            u = m.ramp(f,m.RELEASE,m.RELEASE+6)
-            spin = author.euler([0,0,m.release_spin(f)/3+120*i])
-            direction = kit.aim(sub3(pos,m.ball(f-1)))
-            stream.show(f,pos,author.mul3(spin,direction),[17*u,17*u,15*u],30*u)
-    for i,tex in enumerate((cloud,)):
-        plume = Track(f"jet{i}",m.FRAMES,30)
-        parts.append((plume,tex,billboard_quad(1,1)))
-        for f in range(m.RELEASE+1,m.FRAMES):
-            pos = m.ball(f)
-            eye,_ = m.camera(f)
-            u = m.ramp(f,m.RELEASE,m.RELEASE+7)
-            axis = kit.unit(sub3(pos,m.ball(f-1)))
-            a = tau*m.release_spin(f)/1080+tau*i/3
-            tail = add3(sub3(pos,scale3(axis,56*u)),[6*u*cos(a),6*u*sin(a),0])
-            plume.show(f,add3(scale3(pos,.55),scale3(tail,.45)),kit.ribbon(tail,pos,eye),[19*u,48*u,1],30*u)
-    light = Track("halo",m.FRAMES,30)
-    flash = Track("flare",m.FRAMES,30)
-    parts.extend([(light,core,billboard_quad(1,1)), (flash,gold,starburst(496))])
-    for f in range(m.HIT,m.FRAMES):
+class Flight:
+    def __init__(self, part):
+        ice = texture("wind",brush,ICE)
+        gold = texture("sun",brush,GOLD)
+        shock = texture("wave",ring,ICE,64,64)
+        core = texture("core",corona,ICE,64,64)
+        cloud = texture("thunder",wall_cloud,STORM,64,64)
+        bolt = texture("fork",lambda x,y:(1-.39*abs(x),clamp01(1.9-1.92*abs(x))),ICE,16,8)
+        self.ice, self.gold, self.ring = ice, gold, shock
+        self.textures = [ice,gold,shock,core,cloud,bolt]
+        self.clouds = [part(f"cloud{i}",cloud) for i in range(3)]
+        self.funnels = [part(f"funnel{i}",tex,swirl(1.68,.54 if i!=1 else .29,4))
+                        for i,tex in enumerate((ice,gold,ice))]
+        self.plume = part("jet0",cloud)
+        self.light = part("halo",core)
+        self.flash = part("flare",gold,starburst(496))
+        self.pulse = part("pulse0",shock)
+        self.sparks = [part(f"wake{i}",tex,splinters(620+i,23,.33,.98,.15))
+                       for i,tex in enumerate((gold,ice))]
+        self.blades = [part(f"jetstream{i}",tex,jetstream(i)) for i,tex in enumerate((ice,gold))]
+        self.forks = [part(f"forks{i}",bolt,lightning(i)) for i in range(2)]
+
+    def show(self, m, key, f, pos, eye, velocity, spin, width=1, length=1):
         d = f-m.RELEASE
+        direction = kit.aim(velocity)
+        axis = kit.unit(velocity)
+        face = billboard(pos,eye,m.press_twist(f)+spin/8)
+        self.flash.show(key,pos,face,width*(6+48*pulse(d,1,4,8)),12+18*pulse(d,1,5,8))
+        if d >= -3:
+            for i,sparks in enumerate(self.sparks):
+                u = ((d+3+i*4)%13)/13
+                onset = m.ramp(d,-3,4)
+                center = sub3(pos,scale3(axis,u*34*length))
+                sparks.show(key,center,billboard(center,eye,spin/6+120*i),width*onset*(7+u*31),30*sin(pi*u)**.45)
+        if d >= -2:
+            for i,blade in enumerate(self.blades):
+                rotation = author.mul3(author.euler([0,0,spin/3+180*i]),direction)
+                u = m.ramp(d,-2,5)
+                blade.show(key,pos,rotation,[width*u,width*u,length*u],29)
+        if d >= -1:
+            u = m.ramp(d,-1,6)
+            for i,head in enumerate(self.clouds):
+                center = sub3(pos,scale3(axis,(1.8+i*9)*u*length))
+                radius = width*u*(14+8*i+1.3*cos(.39*f))
+                head.show(key,center,billboard(center,eye,(.2-.05*i)*spin+i*100),radius,29*u)
+        if d >= 0:
+            u = m.ramp(d,0,6)
+            for i,stream in enumerate(self.funnels):
+                twist = author.euler([0,0,spin/3+120*i])
+                stream.show(key,pos,author.mul3(twist,direction),[17*u*width,17*u*width,15*u*length],30*u)
+            for i,forks in enumerate(self.forks):
+                twist = author.euler([0,0,spin/8+109*i])
+                strength = (.55+.45*cos(1.2*f+pi*i))*m.ramp(d,0,4)
+                size = .83+.22*strength
+                forks.show(key,pos,author.mul3(twist,direction),[size*width,size*width,size*length],31*strength)
+        if d > 0:
+            u = m.ramp(d,0,7)
+            a = tau*spin/1080
+            offset = [6*u*width*cos(a),6*u*width*sin(a),0]
+            tail = add3(sub3(pos,scale3(axis,56*u*length)),offset)
+            center = add3(scale3(pos,.55),scale3(tail,.45))
+            self.plume.show(key,center,kit.ribbon(tail,pos,eye),[19*u*width,48*u*length,1],30*u)
+
+
+def flight(m):
+    parts = []
+
+    def part(name, texture, mesh=None):
+        track = Track(name,m.FRAMES,30)
+        parts.append((track,texture,mesh or billboard_quad(1,1)))
+        return track
+
+    shot = Flight(part)
+    for f in range(m.HIT,m.FRAMES):
         pos = m.ball(f)
         eye,_ = m.camera(f)
-        axis = billboard(pos,eye,m.press_twist(f)+m.release_spin(f)/8)
-        trail_head(light,m,f,30)
-        flash.show(f,pos,axis,6+48*pulse(d,1,4,8),12+18*pulse(d,1,5,8))
-    for i,start in enumerate((m.RELEASE-1,)):
-        wave = Track(f"pulse{i}",m.FRAMES,30)
-        parts.append((wave,shock,billboard_quad(1,1)))
-        for f in range(start,start+16):
-            u = span(f,start,start+15)
-            wave.show(f,m.ball(start),author.euler([9,0,0]),4+34*u,30*(1-u*u))
-    for i,tex in enumerate((gold,ice)):
-        sparks = Track(f"wake{i}",m.FRAMES,30)
-        parts.append((sparks,tex,splinters(620+i,23,.33,.98,.15)))
-        for f in range(m.RELEASE-3,m.FRAMES):
-            eye,_ = m.camera(f)
-            pos = m.ball(f)
-            u = ((f-m.RELEASE+3+i*4)%13)/13
-            onset = m.ramp(f,m.RELEASE-3,m.RELEASE+4)
-            center = sub3(pos,scale3(kit.unit(sub3(pos,m.ball(f-1))),u*34))
-            sparks.show(f,center,billboard(center,eye,m.release_spin(f)/6+120*i),onset*(7+u*31),30*sin(pi*u)**.45)
-    for i,tex in enumerate((ice,gold)):
-        blade = Track(f"jetstream{i}",m.FRAMES,30)
-        parts.append((blade,tex,jetstream(i)))
-        for f in range(m.RELEASE-2,m.FRAMES):
-            b = m.ball(f)
-            rotation = author.mul3(author.euler([0,0,m.release_spin(f)/3+180*i]),kit.aim(sub3(b,m.ball(f-1))))
-            u = m.ramp(f,m.RELEASE-2,m.RELEASE+5)
-            blade.show(f,b,rotation,[u,u,u],29)
-    for i in range(2):
-        forks = Track(f"forks{i}",m.FRAMES,30)
-        parts.append((forks,bolt,lightning(i)))
-        for f in range(m.RELEASE,m.FRAMES):
-            b = m.ball(f)
-            direction = kit.aim(sub3(b,m.ball(f-1)))
-            spin = author.euler([0,0,m.release_spin(f)/8+109*i])
-            strength = (.55+.45*cos(1.2*f+pi*i))*m.ramp(f,m.RELEASE,m.RELEASE+4)
-            forks.show(f,b,author.mul3(spin,direction),.83+.22*strength,31*strength)
-    save(m,3,"break",[ice,gold,shock,core,cloud,bolt],parts)
+        trail_head(shot.light,m,f,30)
+        shot.show(m,f,f,pos,eye,sub3(pos,m.ball(f-1)),m.release_spin(f))
+    start = m.RELEASE-1
+    for f in range(start,start+16):
+        u = span(f,start,start+15)
+        shot.pulse.show(f,m.ball(start),author.euler([9,0,0]),4+34*u,30*(1-u*u))
+    save(m,3,"break",shot.textures,parts)
 
 
 def build(move):
