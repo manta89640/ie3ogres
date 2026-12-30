@@ -5,11 +5,12 @@ import tempfile
 from pathlib import Path
 
 from great_valley import DATA, GameData, items, table
-from great_valley_recruits import PRINCIPAL, RAIMON_STUDENT
+from great_valley_recruits import PRINCIPAL, route_prompt
 from great_valley_story import call, encode, expr
 from shroud_academy import LOGIC, NODE
 from story_archive import pack, read_archive, ssd, text
 
+CLUB_STUDENT = 36154006
 TITLE = 'イングランドクラブ対戦ルート'
 QUESTION = 'イングランドのクラブに挑戦する？'
 SOUTHAMPTON_HOME, SOUTHAMPTON_AWAY = 565, 567
@@ -123,23 +124,10 @@ def gate():
         paths = [DATA / 'script' / (name + ext) for ext in ('.pkb', '.pkh')]
         archives[name] = dict(read_archive(*paths))
     events, messages = archives.values()
-    dialogue = messages[RAIMON_STUDENT]
-    if QUESTION.encode('cp932') in dialogue:
+    if QUESTION.encode('cp932') in messages[CLUB_STUDENT]:
         return
-    student = text.tree_from_insts(ssd.parse(events[RAIMON_STUDENT], False))
-    talk = student[1]['block']
-    body = QUESTION.encode('cp932') + b'\0'
-    body += bytes(-len(body) % 4)
-    size = len(body) + 4
-    messages[RAIMON_STUDENT] += struct.pack('>I', size) + body
-    prompt = call(0x301D, {'str': f'@{len(dialogue)},{size}'})
-    prompt['wait'] = 0
-    accept = [call(0x301E), call(0x7001, {'ptr': 'G63'}, FIRST_TEAM), call(0x3003, 1, PRINCIPAL, 4131)]
-    decline = talk[-1]['block']
-    assert decline[0] == call(0x301E)
-    talk[-1] = {'block': [decline[0], talk[0], prompt, call(0x3057), call(0x6008, expr(0x4020)),
-                          {'block': accept}, call(0x600C, 1), {'block': decline}]}
-    events[RAIMON_STUDENT] = encode(student)
+    events[CLUB_STUDENT], messages[CLUB_STUDENT] = route_prompt(
+        events[CLUB_STUDENT], messages[CLUB_STUDENT], QUESTION, FIRST_TEAM)
     principal = text.tree_from_insts(ssd.parse(events[PRINCIPAL], False))
     shroud = call(0x6008, expr(0x7003, {'var': 'G63'}, 669))
     event, = (n['block'] for n in principal if n.get('block', [])[:1] == [shroud])

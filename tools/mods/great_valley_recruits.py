@@ -77,9 +77,6 @@ def route_choice(script, messages):
 def gate_route(script, messages, principal):
     if STUDENT_QUESTION.encode('cp932') in messages:
         return script, messages, principal
-    tree = text.tree_from_insts(ssd.parse(script, False))
-    original = tree[1]['block']
-    speaker = original[1]['block'][0]
     board = text.tree_from_insts(ssd.parse(principal, False))
     event, = (n for n in board if any(i.get('op') == 0x30F5 for i in n.get('block', [])))
     talk = event['block']
@@ -92,15 +89,23 @@ def gate_route(script, messages, principal):
               {'block': [call(0x7001, {'ptr': 'G63'}, 0), call(0x3004, 0), call(0x201E)]}]
     event['block'] = [call(0x6008, expr(0x7003, {'var': 'G63'}, 669)),
                       {'block': direct}, call(0x600C, 1), {'block': talk}]
-    body = STUDENT_QUESTION.encode('cp932') + b'\0'
+    script, messages = route_prompt(script, messages, STUDENT_QUESTION, 669)
+    return script, messages, encode(board)
+
+
+def route_prompt(script, messages, question, team):
+    tree = text.tree_from_insts(ssd.parse(script, False))
+    original = tree[1]['block']
+    speaker = original[1]['block'][0]
+    body = question.encode('cp932') + b'\0'
     body += bytes(-len(body) % 4)
     size = len(body) + 4
     prompt = call(0x301D, {'str': f'@{len(messages)},{size}'})
     prompt['wait'] = 0
-    accept = [call(0x301E), call(0x7001, {'ptr': 'G63'}, 669), call(0x3003, 1, PRINCIPAL, 4131)]
+    accept = [call(0x301E), call(0x7001, {'ptr': 'G63'}, team), call(0x3003, 1, PRINCIPAL, 4131)]
     tree[1]['block'] = [speaker, prompt, call(0x3057), call(0x6008, expr(0x4020)),
                         {'block': accept}, call(0x600C, 1), {'block': [call(0x301E), *original]}]
-    return encode(tree), messages + struct.pack('>I', size) + body, encode(board)
+    return encode(tree), messages + struct.pack('>I', size) + body
 
 
 def install_recruits():

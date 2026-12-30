@@ -2,14 +2,15 @@
 import re
 import struct
 
-from english_clubs import CLUBS, FIRST_TEAM, FIRST_WEAR, NODE, PRINCIPAL, QUESTION, RAIMON_STUDENT, TITLE
+from english_clubs import CLUBS, CLUB_STUDENT, FIRST_TEAM, FIRST_WEAR, NODE, QUESTION, TITLE
 from english_kits import LABELS, PORTRAITS, club_label, glyph, indexed, source_label
 from great_valley import DATA, ROOT, GameData, colors, ieutil, table
-from great_valley_recruits import SCOUT_EVENT
+from great_valley_recruits import PRINCIPAL, RAIMON_STUDENT, SCOUT_EVENT, STUDENT_QUESTION
 from story_archive import read_archive, ssd
 from test_great_valley_recruits import archive, packed
 from test_great_valley_uniforms import indices, portrait_palettes, texture
 from test_shroud_academy import BUILT, check_kit
+from zodiacs_subplot import AQUA, CANCER, CAPRICORN, GEMINI, LIBRA, ZODIAC_STORY_TEAM
 
 
 def test_route():
@@ -62,13 +63,24 @@ def test_route():
 def test_scouts():
     game = GameData()
     events = archive('eve')
-    assert QUESTION.encode('cp932') in archive('evet')[RAIMON_STUDENT]
+    messages = archive('evet')
+    gate = ssd.parse(events[35020740], False)
+    for student, question, other, team in ((CLUB_STUDENT, QUESTION, STUDENT_QUESTION, FIRST_TEAM),
+                                           (RAIMON_STUDENT, STUDENT_QUESTION, QUESTION, 669)):
+        actor, instance = divmod(student - 36000000, 100)
+        assert any(op.op == 0x3058 and op.args[:2] == [(1, actor), (1, instance)] for op in gate)
+        assert question.encode('cp932') in messages[student] and other.encode('cp932') not in messages[student]
+        talk = ssd.parse(events[student], False)
+        assert sum(op.op == 0x3057 for op in talk) == 1
+        assert [op.args[1] for op in talk if op.op == 0x7001 and op.args[0] == (6, 65599)] == [(1, team)]
+        assert any(op.op == 0x3003 and op.args == [(1, 1), (1, PRINCIPAL), (1, 4131)] for op in talk)
     assert any(op.op == 0x30F5 and op.args == [(1, 1)] for op in ssd.parse(events[PRINCIPAL], False))
     index = packed('logic/usearch.dat').read_bytes()
     tiers = {struct.unpack_from('<H', index, p+36)[0]: index[p+38] for p in range(0, len(index), 44)}
     players = {p['unitNo']: p for p in game.load_players()}
     teams = {t['code']: t for t in game.load_teams()}
-    excluded = {m['unitNo'] for code, t in teams.items() if code < 100 or 338 <= code < 352 or 668 <= code <= 672
+    excluded = {m['unitNo'] for code, t in teams.items()
+                if code != ZODIAC_STORY_TEAM and (code < 100 or 338 <= code < 352 or 668 <= code <= 672)
                 for m in t['members']}
     header = (BUILT / 'logic/team.pkh').read_bytes()
     keys = struct.unpack_from(f"<{struct.unpack_from('<H', header, 22)[0]}I", header, 48)
@@ -86,6 +98,8 @@ def test_scouts():
             assert unit not in excluded and unit not in seen
             assert tiers[unit] in (201, 251) and SCOUT_EVENT+unit in events
             seen.add(unit)
+    zodiacs = {m['unitNo'] for m in teams[ZODIAC_STORY_TEAM]['members']}
+    assert seen & zodiacs == {AQUA, CANCER, CAPRICORN, GEMINI, LIBRA}
     assert len(seen) == len({players[u]['faceNo'] for u in seen}) == 96
 
 
