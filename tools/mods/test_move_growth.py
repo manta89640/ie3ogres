@@ -1,0 +1,56 @@
+"""Check custom move progression in the built command and grade tables."""
+import struct
+from itertools import pairwise
+
+from great_valley import ROOT, GameData
+
+
+def test_move_growth():
+    game = GameData()
+    commands = game.load_commands()
+    logic = ROOT / "build/files/data_iz/logic"
+    packed = (logic / "command.dat").read_bytes()
+    assert packed[6::0x24] == bytes(move["power"] for move in commands)
+    assert packed[0x14::0x24] == bytes(move["growthType"] for move in commands)
+
+    curves = {}
+    for kind, grades in struct.iter_unpack("<B40s", (logic / "lvup_command.dat").read_bytes()):
+        assert kind not in curves
+        steps = [(0, 0)]
+        for uses, bonus in struct.iter_unpack("BB", grades):
+            if uses == 255:
+                break
+            steps.append((uses, bonus))
+        assert len(steps) == (5 if kind < 100 else 3), kind
+        assert all(a < b and x < y < 255 for (a, x), (b, y) in pairwise(steps)), kind
+        curves[kind] = steps
+
+    custom = {move["id"]: move for move in commands if move["actCode"] >= 109000}
+    for slot, move in custom.items():
+        kind = move["growthType"]
+        assert kind in curves, (slot, move["name"], kind)
+        assert 0 < move["power"] <= 127, slot
+    for slot in (82, 83):
+        assert commands[slot]["category"] == 9 and commands[slot]["growthType"] == 0
+
+    for player in game.load_players():
+        for i in range(4):
+            slot = player[f"learn{i}Command"]
+            if slot in custom:
+                grade = player[f"learn{i}Grade"]
+                assert grade <= len(curves[custom[slot]["growthType"]]), (player["unitNo"], slot, grade)
+
+    for slot, base, uses, maximum in ((449, 95, 80, 109), (476, 108, 90, 124), (492, 110, 100, 128)):
+        move = custom[slot]
+        steps = curves[move["growthType"]]
+        assert len(steps) == 5 and move["power"] == base, slot
+        assert steps[-1] == (uses, maximum - base), slot
+
+    assert custom[499]["growthType"] == commands[102]["growthType"]  # Shippuu Dash
+    assert custom[503]["growthType"] == commands[263]["growthType"]  # Tsunami Boost
+    assert custom[467]["growthType"] == commands[208]["growthType"]  # The Galaxy
+    assert custom[491]["growthType"] == commands[121]["growthType"]  # Demon Cut
+
+
+if __name__ == "__main__":
+    test_move_growth()

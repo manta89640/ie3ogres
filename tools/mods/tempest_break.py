@@ -747,7 +747,7 @@ def main():
         raise ValueError(f"Command {SLOT} occupied")
     base = commands[RAIOU_INFERNO]
     assert (base["tpCost"], base["power"]) == (67,120)
-    commands[SLOT] = dict(base, id=SLOT, name=NAME, actCode=ACT, element=1, partner1Param=14, partner2Param=14,
+    commands[SLOT] = dict(base, id=SLOT, name=NAME, actCode=ACT, growthType=2, element=1, partner1Param=14, partner2Param=14,
                           partner1Value=DARK_LEGACY, partner2Value=CROWN_HEAD,
                           description="[風/かぜ]　ＴＰ６７　３[人/にん]\nシュート[技/わざ]")
     lettering()

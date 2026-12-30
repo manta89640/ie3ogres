@@ -14587,7 +14587,7 @@
       "partner2Value": 1,
       "catchType": 0,
       "flags": 0,
-      "growthType": 201,
+      "growthType": 203,
       "reserved15": [
         0,
         0,
@@ -14866,7 +14866,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 201,
+      "growthType": 1,
       "reserved15": [
         0,
         0,
@@ -15331,7 +15331,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 202,
+      "growthType": 203,
       "reserved15": [
         0,
         0,
@@ -15350,7 +15350,7 @@
         0
       ],
       "tpCost": 59,
-      "power": 104,
+      "power": 110,
       "conditionIdx": 0,
       "element": 3,
       "basicParam": 0,
@@ -15362,7 +15362,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 201,
+      "growthType": 3,
       "reserved15": [
         0,
         0,
@@ -15579,7 +15579,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 101,
+      "growthType": 102,
       "reserved15": [
         0,
         0,
@@ -15703,7 +15703,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 1,
-      "growthType": 2,
+      "growthType": 202,
       "reserved15": [
         0,
         0,

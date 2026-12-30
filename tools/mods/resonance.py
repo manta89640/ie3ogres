@@ -479,7 +479,7 @@ def main():
     sound(sys.argv[1] if len(sys.argv)>1 else None)
     store = Store()
     (store.save if ACT in store.codes() else store.create)(ACT, script())
-    commands[SLOT] = dict(commands[203], id=SLOT, name="レゾナンス", actCode=ACT, element=2, tpCost=46, power=73,
+    commands[SLOT] = dict(commands[203], id=SLOT, name="レゾナンス", actCode=ACT, growthType=101, element=2, tpCost=46, power=73,
                           description="[林/はやし]　ＴＰ４６　[１人/ひとり]\nシュート[技/わざ]")
     game.save_commands(commands)
 

@@ -549,7 +549,7 @@ def install():
     current = commands[SLOT]
     if current["actCode"] != ACT and any(current[k] for k in ("name", "category", "actCode")):
         raise ValueError(f"Occupied command {SLOT}")
-    commands[SLOT] = dict(commands[441], id=SLOT, name=NAME, element=2, power=90, tpCost=50, catchType=0,
+    commands[SLOT] = dict(commands[441], id=SLOT, name=NAME, element=2, power=90, tpCost=50, catchType=0, growthType=103,
                           description="[林/はやし]　ＴＰ５０　[１人/ひとり]　キャッチ\nキーパー[技/わざ]", actCode=ACT)
     keeper = next(p for p in players if p["unitNo"] == 3321)
     if keeper["learn3Command"] not in (353, SLOT):

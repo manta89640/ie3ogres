@@ -1579,7 +1579,7 @@ def add_hissatsu():
         "partner2Param": 23,   # Any teammate (max TP >= 1)
         "partner2Value": 1,
         "flags": 2,            # Shoot Block (block move)
-        "growthType": 203,     # 真 growth (like The Mountain)
+        "growthType": 203,
         "actCode": ACT,
         "actCodeAlt": BLOCK_ACT,
     })

@@ -1748,7 +1748,7 @@ def add_hissatsu():
     entry.update({
         "id": SLOT, "name": NAME, "description": DESCRIPTION, "category": 7, "element": 4, "tpCost": 64,
         "power": 103, "conditionIdx": 0, "partnerCount": 2, "partner1Param": 23, "partner1Value": 1,
-        "partner2Param": 23, "partner2Value": 1, "flags": 0, "growthType": 201,
+        "partner2Param": 23, "partner2Value": 1, "flags": 0, "growthType": 203,
         "actCode": ACT, "actCodeAlt": 0,
     })
     commands[SLOT] = entry

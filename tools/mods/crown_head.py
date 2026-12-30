@@ -460,7 +460,7 @@ def main():
     commands = game.load_commands()
     if commands[SLOT]["actCode"] != ACT and any(commands[SLOT][k] for k in ("category", "name", "actCode")):
         raise ValueError(f"Command {SLOT} occupied")
-    commands[SLOT] = dict(commands[304], id=SLOT, name=NAME, actCode=ACT, actCodeAlt=ACT+9,
+    commands[SLOT] = dict(commands[304], id=SLOT, name=NAME, actCode=ACT, growthType=2, actCodeAlt=ACT+9,
                           tpCost=29, power=36, description="[山/やま]　ＴＰ２９　[１人/ひとり]　ＳＢ\nシュート[技/わざ]")
     game.save_commands(commands)
     lettering()

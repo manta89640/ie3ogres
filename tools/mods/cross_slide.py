@@ -432,7 +432,7 @@ def main():
     store = Store()
     (store.save if ACT in store.codes() else store.create)(ACT, script())
     # Encounter resolution reads byte 1 as the base foul rate.
-    commands[SLOT] = dict(commands[138], id=SLOT, name=NAME, actCode=ACT, tpCost=36, power=42,
+    commands[SLOT] = dict(commands[138], id=SLOT, name=NAME, actCode=ACT, growthType=202, tpCost=36, power=42,
                           stCost=commands[122]["stCost"],
                           description="[林/はやし]　ＴＰ３６　[２人/ふたり]\nディフェンス[技/わざ]")
     game.save_commands(commands)

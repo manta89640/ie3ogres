@@ -14,14 +14,14 @@ from hissatsu_kit import DATA, lerp3, pulse, span
 from nitro import author
 from nitro.author import euler
 
-# Name, animation, base command, element, TP, power, shop.
+# Name, animation, base command, element, TP, power, growth type, shop.
 MOVES = {
-    448: ("フルメタルパンチ", 109650, 474, 4, 54, 98, 10),
-    449: ("ゼアルロケット", 109640, 503, 3, 55, 95, 10),
-    450: ("ブレイン・フォース", 109630, 492, 1, 58, 102, 13),
-    465: ("ストップとデレイ", 109620, 499, 1, 42, 78, 10),
-    476: ("ゼアルシャドウ", 109610, 492, 2, 61, 108, 13),
-    504: ("ザ・トライデント", 109600, 492, 1, 59, 104, 13),
+    448: ("フルメタルパンチ", 109650, 474, 4, 54, 98, 1, 10),
+    449: ("ゼアルロケット", 109640, 503, 3, 55, 95, 2, 10),
+    450: ("ブレイン・フォース", 109630, 492, 1, 58, 102, 201, 13),
+    465: ("ストップとデレイ", 109620, 499, 1, 42, 78, 101, 10),
+    476: ("ゼアルシャドウ", 109610, 492, 2, 61, 108, 1, 13),
+    504: ("ザ・トライデント", 109600, 492, 1, 59, 104, 201, 13),
 }
 GLYPHS = {
     "フ": (143, 0, 20, 0, 17),
@@ -94,7 +94,7 @@ def install():
     stock = bytearray(shops.read_bytes())
     order = [x for (x,) in struct.iter_unpack("<H", sort.read_bytes())]
     manuals = {}
-    for item, (slot, (name, act, base, element, cost, power, shop)) in enumerate(MOVES.items(), 867):
+    for item, (slot, (name, act, base, element, cost, power, growth, shop)) in enumerate(MOVES.items(), 867):
         old = commands[slot]
         if old["actCode"] != act and any(old[k] for k in ("name", "category", "actCode")):
             raise ValueError(f"Occupied command {slot}")
@@ -114,6 +114,7 @@ def install():
             catchType=1 if slot == 448 else commands[base]["catchType"],
             tpCost=cost,
             power=power,
+            growthType=growth,
             description=desc,
         )
         if slot == 450:

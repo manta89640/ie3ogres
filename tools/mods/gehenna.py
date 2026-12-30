@@ -473,7 +473,7 @@ def install():
     commands = game.load_commands()
     if commands[SLOT]["actCode"] != ACT and any(commands[SLOT][k] for k in ("category", "name", "actCode")):
         raise ValueError(f"Command {SLOT} is occupied")
-    commands[SLOT] = dict(commands[426], id=SLOT, name=NAME, actCode=ACT)
+    commands[SLOT] = dict(commands[426], id=SLOT, name=NAME, actCode=ACT, growthType=3)
     game.save_commands(commands)
     lettering()
     store = Store()

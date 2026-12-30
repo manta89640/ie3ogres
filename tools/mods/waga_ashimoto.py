@@ -1554,7 +1554,7 @@ def add_hissatsu(player_spec=DEFAULT_PLAYER, slot_idx=DEFAULT_SLOT):
     target = commands[SLOT]
     if target["actCode"] != ACT and (target["name"] or target["category"] or target["actCode"]):
         raise ValueError(f"command {SLOT} is already occupied")
-    template = commands[126]  # くものいと (vanilla TP 33 Power 36 solo Block, 改/真 growth)
+    template = commands[126]  # くものいと (vanilla TP 33 Power 36 solo Block)
     entry = dict(template)
     entry.update({
         "id": SLOT,
@@ -1571,7 +1571,7 @@ def add_hissatsu(player_spec=DEFAULT_PLAYER, slot_idx=DEFAULT_SLOT):
         "partner2Param": 0,
         "partner2Value": 0,
         "flags": 0,
-        "growthType": 201,     # 改/真 growth
+        "growthType": 201,
         "actCode": ACT,
         "actCodeAlt": 0,
     })

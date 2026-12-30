@@ -547,7 +547,7 @@ def main():
     lettering()
     sound_bank()
     (store.save if ACT in store.codes() else store.create)(ACT, script())
-    commands[SLOT] = dict(commands[276], id=SLOT, name=NAME, actCode=ACT,
+    commands[SLOT] = dict(commands[276], id=SLOT, name=NAME, actCode=ACT, growthType=1,
                           element=2, description="[林/はやし]　ＴＰ５２　[１人/ひとり]\nシュート[技/わざ]")
     game.save_commands(commands)
 

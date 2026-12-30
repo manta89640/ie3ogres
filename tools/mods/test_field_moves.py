@@ -40,7 +40,7 @@ def test_manuals():
     prices = (logic / "command_price.dat").read_bytes()
     items = (logic / "item.dat").read_bytes()
     descriptions = (logic / "item.STR").read_bytes()
-    for item, (slot, (name, act, base, element, cost, power, shop)) in enumerate(MOVES.items(), 867):
+    for item, (slot, (name, act, base, element, cost, power, growth, shop)) in enumerate(MOVES.items(), 867):
         command = commands[slot]
         assert (command["name"], command["actCode"], command["element"], command["tpCost"], command["power"]) == (
             name,
@@ -49,6 +49,7 @@ def test_manuals():
             cost,
             power,
         )
+        assert command["growthType"] == growth
         assert command["category"] == commands[base]["category"]
         tp = str(cost).translate(str.maketrans("0123456789", "０１２３４５６７８９"))
         assert command["description"].startswith(("[風/かぜ]", "[林/はやし]", "[火/ひ]", "[山/やま]")[element - 1] + "　ＴＰ" + tp)

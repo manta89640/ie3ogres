@@ -538,6 +538,7 @@ def install():
         name=NAME,
         element=2,
         actCode=ACT,
+        growthType=202,
         actCodeAlt=ACT + 9,
         description=base["description"].replace("[風/かぜ]", "[林/はやし]"),
     )

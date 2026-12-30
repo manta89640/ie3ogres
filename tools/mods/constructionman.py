@@ -1031,7 +1031,7 @@ def main():
         raise ValueError(f"CMD {SLOT} is occupied")
     # アステロイドベルト sets TP, growth and power. The encounter foul roll reads stCost.
     commands[SLOT] = dict(
-        commands[379], id=SLOT, name=NAME, actCode=ACT, actCodeAlt=ACT + 9, stCost=commands[122]["stCost"]
+        commands[379], id=SLOT, name=NAME, actCode=ACT, growthType=101, actCodeAlt=ACT + 9, stCost=commands[122]["stCost"]
     )
     game.save_commands(commands)
     lettering()

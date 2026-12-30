@@ -1803,7 +1803,7 @@ def add_hissatsu(player_arg=None):
         "partner2Param": 0,
         "partner2Value": 0,
         "flags": 2,           # Shoot Block (block move)
-        "growthType": 202,    # 真 growth
+        "growthType": 202,
         "actCode": ACT,
         "actCodeAlt": BLOCK_ACT,
     })
