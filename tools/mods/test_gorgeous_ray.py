@@ -8,7 +8,7 @@ from math import dist
 import gorgeous_ray as ray
 import hissatsu_kit as kit
 from actscript.store import Store
-from field_moves import foot, rig
+from field_moves import foot, rig, stock
 from gamedata import GameData
 from great_valley import ieutil
 from hissatsu_kit import DATA, ROOT, read_png
@@ -29,7 +29,7 @@ def test_command():
         assert text.count("free_sprite 1") == chain
         assert text.count("op_3077 ") == 1
         assert text.index("op_3071 0.0, 2000.0") < text.index('op_3048 "00_cm"')
-        assert text.index('op_3048 "04_cm"') < text.index("op_3071 0.0, 0.0")
+        assert text.index('op_3048 "05_cm"') < text.index("op_3071 0.0, 0.0")
         assert text.count("set_ball_pos 0, 0.0, -500.0, 0.0") == 1
         check_bank(text, move.bank, move.sounds)
         for cut, (_, start, end) in zip(text.split("timeline 0 {")[1:], move.CUTS, strict=True):
@@ -62,7 +62,7 @@ def test_manual():
 def test_motion():
     move = ray.GorgeousRay()
 
-    def check(path, suffix, cuts=range(5)):
+    def check(path, suffix, cuts=range(6)):
         expected = [(n + suffix, end - start, 0.25) for n, start, end in move.CUTS if int(n) in cuts]
         assert [(n, b - a, speed) for n, (a, b, speed) in clips(path).items()] == expected
 
@@ -72,17 +72,24 @@ def test_motion():
         check(DATA / f"effect3d/eff/eff{ray.ACT}{slot:02}.pac/02.ctb", "_ef", cuts)
     ball = joints(ball_folder(ray.ACT) / "02.nsbca")
     pos, spin, scale = ball[2]["t"], ball[2]["r"], ball[3]["s"]
-    assert len(ray.TAPS) == 10 and ray.ABSORB < ray.TAPS[0] < ray.TAPS[-1] < ray.HIT
+    assert ray.ABSORB < ray.TAPS[0] < ray.TAPS[-1] < ray.HIT
+    assert [ray.flurry_key(f) for f in ray.TAPS] == list(range(22, 57, 2))
+    assert all(pos[f] == pos[0] for f in range(ray.TAPS[0]))
+    assert all(pos[a][1] < pos[b][1] for a, b in itertools.pairwise(ray.TAPS))
     for size in range(3):
         folder = DATA / f"model/char/pcm/pcm{ray.ACT}0{size}.pac"
         check(folder / "01.ctb", "_at_s0")
         player = {n["name"]: j for n, j in zip(rig(size), joints(folder / "02.nsbca"), strict=True)}
-        for f in range(ray.ABSORB):
+        for f in range(ray.TAPS[0]):
             assert min(dist(foot(player, side, f), pos[f]) for side in "LR") > 3
+        source = stock(ray.HYAKURETSU, size)
+        for f in range(ray.TAPS[0], ray.TAPS[-1] + 1):
+            for joint in ("waist", "leg1L", "leg1R", "leg2L", "leg2R"):
+                assert dist(player[joint]["r"][f], source[joint]["r"][ray.flurry_key(f)]) < 0.001
         for i, f in enumerate(ray.TAPS):
             side = "LR"[i % 2]
             assert dist(foot(player, side, f), pos[f]) < 2.1
-            assert dist(foot(player, "RL"[i % 2], f), pos[f]) > 4.5
+            assert dist(foot(player, "RL"[i % 2], f), pos[f]) > 3.3
         for f in range(ray.HIT, ray.RELEASE + 1):
             assert dist(foot(player, "L", f), pos[f]) < 2.1
             assert pos[f] == pos[ray.HIT] and spin[f] == spin[ray.HIT]
@@ -97,25 +104,24 @@ def test_eclipse():
     sky = joints(DATA / f"effect3d/eff/eff{ray.ACT}01.pac/03.nsbca")
     earth, ring = sky[-2:]
     radius = []
-    for f in range(13, ray.ABSORB):
+    for f in range(ray.ABSORB):
         line = kit.unit(kit.sub3(ball[f], eye[f]))
         for part in (earth, ring):
             delta = kit.sub3(kit.scale3(part["t"][f], 32), eye[f])
             assert dist(kit.unit(delta), line) < 0.001
-            if part is ring and f >= 16:
+            if part is ring and f >= 2:
                 radius.append(part["s"][f][0] / kit.dot(delta, line))
     assert all(a > b for a, b in itertools.pairwise(radius))
     assert all(s[0] == 0 for s in ring["s"][ray.ABSORB :])
-    assert all(s[0] == 24 for s in earth["s"][13:30])
+    assert all(s[0] == 24 for s in earth["s"][: ray.TAPS[0]])
     assert all(s[0] >= 14 for s in earth["s"][ray.ABSORB :])
     core, glow = joints(DATA / f"effect3d/eff/eff{ray.ACT}04.pac/03.nsbca")[1:]
-    start = move.CUTS[1][1]
     for part in (core, glow):
-        assert all(s[0] == 0 for s in part["s"][: ray.ABSORB - start])
+        assert all(s[0] == 0 for s in part["s"][: ray.ABSORB])
     for f in range(ray.ABSORB, move.FRAMES):
         for part in (core, glow):
-            assert dist(kit.scale3(part["t"][f - start], 32), ball[f]) < 0.01
-            assert min(part["s"][f - start]) > 0
+            assert dist(kit.scale3(part["t"][f], 32), ball[f]) < 0.01
+            assert min(part["s"][f]) > 0
     for f in range(ray.RELEASE, move.FRAMES - 1):
         velocity = kit.sub3(ball[f + 1], ball[f])
         assert kit.dot(velocity, kit.sub3(eye[f], ball[f])) < 0
