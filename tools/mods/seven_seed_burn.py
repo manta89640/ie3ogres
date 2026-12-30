@@ -40,17 +40,15 @@ def ke(seconds):
 GK_Z = -500.0
 BALL_Y_OFFSET = 0.0  # ball00000001.nsbmd waist node has parent=None, so world Y maps 1:1!
 
-# Tight, punchy vanilla-paced anime timeline milestones (seconds)
-T_CUT1 = 0.8
-T_CUT2 = 2.28
-T_CUT3 = 3.26
+T_CUT1 = 1.65
+T_CUT2 = 3.75
+T_CUT3 = 5.20
 
-T_PRAY_START = 0.04
-T_PRAY_CLASP = 0.7
+T_PRAY_START = 0.52
+T_PRAY_CLASP = 1.22
 
-# Asymmetric 4-then-3 seed spawn timestamps
-# Order: 0=top-center, 1=upper-left, 2=mid-left, 3=lower-left  |  4=upper-right, 5=mid-right, 6=lower-right
-SEED_SPAWN_T = [.84, 1.02, 1.20, 1.38, 1.66, 1.84, 2.02]
+# Top and left first, then the three on the right.
+SEED_SPAWN_T = [1.78, 2.02, 2.24, 2.44, 2.84, 3.06, 3.26]
 # In DS camera space looking from +Z toward -Z, viewer's LEFT is -X and viewer's RIGHT is +X.
 SEED_REST_POS = [
     [0.0,   27.4, GK_Z + 2.5],   # 0: top-center (above head, near crossbar)
@@ -64,13 +62,13 @@ SEED_REST_POS = [
 # 4 Red + 3 Purple alternating across the 7 seeds (crimson fire + royal purple shadow flames!)
 SEED_COLOR = ["r", "p", "r", "p", "p", "r", "p"]
 
-T_OPEN_START = T_CUT2
-T_IGNITE = 2.56
+T_OPEN_START = 3.86
+T_IGNITE = 4.08
 T_CONV_START = T_CUT3
-T_IMPACT = 4.22
-T_SPLIT = 4.62
-T_ERUPT_END = 5.88
-T_END = 6.94
+T_IMPACT = T_CONV_START + 0.96
+T_SPLIT = T_IMPACT + 0.40
+T_ERUPT_END = T_SPLIT + 1.26
+T_END = T_ERUPT_END + 1.06
 
 FAIL_DUR = 1.84
 FAIL_BREAK_DT = .60
@@ -122,27 +120,16 @@ def ef_to_main_frame(ef):
 # ---------------------------------------------------------------- keeper skeleton animation (22 joints + foot IK + exact palm tracking)
 
 def _keeper_pose_main(t):
-    """Bombastic Inazuma Eleven anime keeper choreography with 100% grounded foot IK:
-    steady planted prayer -> deep coiled squat + grounded sky-roar arms-wide ignition
-    -> brutal 12-unit cleat skid & chest-height catch stop -> proud grounded smoking hold!"""
-    # 1) Natural athletic GK ready crouch -> immediate smooth rise into solemn prayer clasp!
-    p_pray_ant = pulse(t, T_PRAY_START + 0.14, 0.14, 0.16)
-    p_pray = ease_out(span(t, T_PRAY_START, T_PRAY_CLASP), 1.9)
-    p_step_in = smooth(span(t, T_PRAY_START, T_PRAY_CLASP))
-    p_stand_up = smooth(span(t, T_PRAY_START + 0.04, T_PRAY_CLASP))
+    """Hold the prayer through the summon, then open into the catch stance."""
+    p_pray_ant = pulse(t, T_PRAY_START + 0.22, 0.22, 0.20)
+    p_pray = ease_out(span(t, T_PRAY_START + 0.16, T_PRAY_CLASP - 0.14), 2.1)
+    p_step_in = smooth(span(t, T_PRAY_START + 0.02, T_PRAY_CLASP - 0.16))
+    p_stand_up = smooth(span(t, T_PRAY_START + 0.12, T_PRAY_CLASP - 0.06))
 
-    # 1b) Active 7-seed ritual power-up rhythm (Cut 01: 0.70..1.56 s) — escalating torso & clasped-hand surges!
-    p_ritual = smooth(span(t, T_CUT1 - 0.06, T_CUT1 + 0.08)) * (1.0 - smooth(span(t, T_OPEN_START - 0.10, T_OPEN_START + 0.04)))
-    rit_l = smooth(span(t, SEED_SPAWN_T[0], SEED_SPAWN_T[3] + 0.06)) * p_ritual
-    rit_r = smooth(span(t, SEED_SPAWN_T[4], T_OPEN_START)) * p_ritual
-    rit_beat = math.sin((t - T_CUT1) * 14.5) * p_ritual
+    p_coil = pulse(t, T_OPEN_START + 0.06, 0.24, 0.16)
+    p_open = ease_out(span(t, T_IGNITE - 0.12, T_IGNITE + 0.12), 2.3)
+    p_open_burst = pulse(t, T_IGNITE + 0.08, 0.08, 0.26)
 
-    # 2) Deep coiled crouch BEFORE arms-wide ignition, then EXPLOSIVE grounded sky-roar snap!
-    p_coil = pulse(t, T_OPEN_START + 0.04, 0.18, 0.14)
-    p_open = ease_out(span(t, T_IGNITE - 0.10, T_IGNITE + 0.12), 2.2)
-    p_open_burst = pulse(t, T_IGNITE + 0.08, 0.08, 0.24)
-
-    # 3) Fierce counter-lunge catching the converging rocket ball (starts immediately at Cut 03!)
     p_conv = ease_in(span(t, T_CONV_START, T_IMPACT), 1.8)
 
     # 4) Chest-height high-resistance catch:
@@ -153,11 +140,13 @@ def _keeper_pose_main(t):
     p_end = ease_out(span(t, T_ERUPT_END - 0.04, T_ERUPT_END + 0.22), 1.9)
     p_hero_fin = smooth(span(t, T_ERUPT_END + 0.10, T_END))
 
-    breath = math.sin(t * 4.0)
+    breath = math.sin(t * 3.0)
     vib = (math.sin(t * 72.0) + 0.4 * math.cos(t * 102.0)) * p_strain
 
-    roaring = p_open * (1.0 - smooth(span(t, T_CONV_START, T_CONV_START + 0.16)))
-    heave = roaring * math.sin((t - T_IGNITE) * 11.0)
+    praying = smooth(span(t, T_PRAY_CLASP - 0.10, T_PRAY_CLASP + 0.20)) * (1.0 - smooth(span(t, T_OPEN_START - 0.30, T_OPEN_START - 0.10)))
+    sway = praying * math.sin((t - T_PRAY_CLASP) * 4.2)
+    roaring = p_open * (1.0 - smooth(span(t, T_CONV_START, T_CONV_START + 0.20)))
+    heave = roaring * math.sin((t - T_IGNITE) * 10.5)
     holding = smooth(span(t, T_ERUPT_END + 0.08, T_ERUPT_END + 0.24))
     pant = holding * math.sin((t - T_ERUPT_END) * 9.5)
     weight = pulse(t, T_ERUPT_END + 0.20, 0.14, 0.26)
@@ -165,23 +154,22 @@ def _keeper_pose_main(t):
     root_z_skid = -12.0 * p_skid + 2.0 * p_stop + 2.4 * p_end + 0.8 * p_hero_fin
 
     wy = (
-        lerp(9.10, 11.45, p_stand_up)
-        - 0.75 * rit_l - 1.05 * rit_r + 0.25 * rit_beat
-        - 3.10 * p_coil
-        - 2.45 * p_open
-        - 1.05 * p_conv
+        lerp(9.10, 12.14, p_stand_up)
+        - 4.40 * p_coil
+        - 3.04 * p_open
+        - 1.15 * p_conv
         - 0.45 * p_hit_shock
         - 0.25 * p_strain
         + 0.45 * p_stop
         + 2.10 * p_end
         + 0.45 * p_hero_fin
-        + 0.04 * breath * p_open
-        + 0.22 * heave
+        + 0.02 * breath * p_open
+        - 0.12 * (praying + sway)
+        + 0.16 * heave
         - 0.75 * weight + 0.28 * pant
     )
     wz = (
         0.0
-        - 0.4 * rit_r
         - 0.8 * p_coil
         + 0.6 * p_open
         + 0.8 * p_conv
@@ -194,8 +182,7 @@ def _keeper_pose_main(t):
 
     waist_x = (
         lerp(18.0, 4.0, p_stand_up)
-        + 8.0 * rit_l + 10.0 * rit_r + 4.5 * rit_beat
-        + 22.0 * p_coil
+        + 26.0 * p_coil
         - 24.0 * p_open
         - 10.0 * p_open_burst
         + 22.0 * p_conv
@@ -204,12 +191,12 @@ def _keeper_pose_main(t):
         + 4.0 * p_stop
         - 4.0 * p_end
         - 7.0 * p_hero_fin
+        + 1.6 * sway
         + 7.0 * weight + 3.0 * pant
     )
     chest_x = (
         lerp(14.0, 8.0, p_pray)
-        + 9.0 * rit_l + 11.0 * rit_r - 5.5 * rit_beat
-        + 18.0 * p_coil
+        + 20.0 * p_coil
         - 26.0 * p_open
         - 10.0 * p_open_burst
         + 16.0 * p_conv
@@ -218,12 +205,11 @@ def _keeper_pose_main(t):
         + 4.0 * p_stop
         - 4.0 * p_end
         - 8.0 * p_hero_fin
-        - 3.5 * heave
+        - 3.4 * sway - 3.0 * heave
         + 6.0 * weight - 7.5 * pant
     )
     head_x = (
         lerp(-18.0, 26.0, p_pray)
-        - 12.0 * rit_l - 16.0 * rit_r + 5.0 * rit_beat
         + 18.0 * p_coil
         - 52.0 * p_open
         - 14.0 * p_open_burst
@@ -233,10 +219,10 @@ def _keeper_pose_main(t):
         - 4.0 * p_stop
         + 2.0 * p_end
         - 8.0 * p_hero_fin
-        + 2.8 * heave
+        + 1.8 * sway + 2.4 * heave
         + 5.0 * weight + 4.5 * pant
     )
-    waist_y = (16.0 * rit_l - 22.0 * rit_r) + (12.0 * p_conv + 4.0 * p_stop) * (1.0 - p_end) + 10.0 * p_hero_fin
+    waist_y = (12.0 * p_conv + 4.0 * p_stop) * (1.0 - p_end) + 10.0 * p_hero_fin
 
     a1_ready = [14.0, -28.0, -32.0]
     a2_ready = [6.0, -82.0, 0.0]
@@ -265,10 +251,6 @@ def _keeper_pose_main(t):
     a1L = add3(a1L, [0.0, 32.0 * p_pray_ant, 18.0 * p_pray_ant])
     a2L = add3(a2L, [0.0, 40.0 * p_pray_ant, 0.0])
 
-    # Escalating prayer-pulse arm motion during 7-seed ritual!
-    a1L = add3(a1L, [-14.0 * rit_l + 8.0 * rit_r + 6.0 * rit_beat, 12.0 * rit_l - 16.0 * rit_r, 14.0 * rit_l + 10.0 * rit_beat])
-    a2L = add3(a2L, [0.0, 18.0 * rit_l - 14.0 * rit_r + 12.0 * rit_beat, 0.0])
-
     a1L = add3(a1L, [10.0 * p_coil, -12.0 * p_coil, -8.0 * p_coil])
     a1L = lerp3(a1L, a1_wide, p_open)
     a2L = lerp3(a2L, a2_wide, p_open)
@@ -291,7 +273,7 @@ def _keeper_pose_main(t):
     a2L = lerp3(a2L, a2_hold, p_end)
     a3L = lerp3(a3L, a3_hold, p_end)
 
-    a1L = add3(a1L, [-16.0 * p_hero_fin, 8.0 * p_hero_fin + 3.5 * heave, 18.0 * p_hero_fin + 4.0 * heave - 9.0 * weight - 4.0 * pant])
+    a1L = add3(a1L, [-16.0 * p_hero_fin, 8.0 * p_hero_fin + 3.0 * heave, 18.0 * p_hero_fin + 3.5 * heave - 9.0 * weight - 4.0 * pant])
     a2L = add3(a2L, [0.0, -26.0 * p_hero_fin, 0.0])
 
     a1R = [a1L[0], -a1L[1], -a1L[2]]
@@ -299,14 +281,17 @@ def _keeper_pose_main(t):
     a3R = [a3L[0], -a3L[1], -a3L[2]]
 
     blast_wind = (
-        pulse(t, T_IGNITE + 0.14, 0.08, 0.45) * 38.0
+        pulse(t, T_IGNITE + 0.18, 0.08, 0.65) * 44.0
         + pulse(t, T_IMPACT + 0.35, 0.10, 0.95) * 50.0
     )
-    flutter = math.sin(t * 14.0) * (1.8 + 0.14 * blast_wind)
+    if t < T_CONV_START:
+        flutter = math.sin(t * 36.0) * (3.5 + 0.45 * blast_wind)
+    else:
+        flutter = math.sin(t * 14.0) * (1.8 + 0.14 * blast_wind)
 
-    p_wide_step = ease_out(span(t, T_OPEN_START - 0.12, T_IGNITE + 0.06), 1.8)
-    stance_x = lerp(5.2, 2.2, p_step_in) + 1.2 * rit_r + 2.5 * p_wide_step + 0.4 * p_conv - 1.4 * p_end
-    foot_yaw = lerp(22.0, 4.0, p_step_in) + 8.0 * rit_r + 14.0 * p_wide_step + 4.0 * p_conv - 8.0 * p_end
+    p_wide_step = ease_out(span(t, T_OPEN_START - 0.10, T_IGNITE + 0.06), 1.8)
+    stance_x = lerp(5.2, 1.9, p_step_in) + 3.7 * p_wide_step - 0.5 * p_conv - 1.4 * p_end
+    foot_yaw = lerp(22.0, 4.0, p_step_in) + 20.0 * p_wide_step - 2.0 * p_conv - 8.0 * p_end
     footL = [stance_x, 1.45, lerp(0.6, 0.25, p_step_in) + 0.35 * p_wide_step + 0.9 * p_conv - 1.0 * p_end]
     footR = [-stance_x, 1.45, lerp(-0.5, 0.25, p_step_in) - 0.55 * p_wide_step - 0.9 * p_conv + 1.0 * p_end]
 
@@ -487,7 +472,7 @@ def ball_world_at_frame(f):
         bz = lerp(GK_Z + 240.0, GK_Z + 175.0, u)
         return [bx, by, bz], 2200.0, 1.26
     if f < k(T_CONV_START):
-        # Cuts 01-02: Continuous monotonic approach during rapid 7-seed ritual & ignition (never frozen, never backward!)
+        # Cuts 01-02: Continuous monotonic approach during the seven-seed ritual & ignition (never frozen, never backward!)
         u = span(t, T_CUT1, T_CONV_START)
         bx = lerp(-4.0, 0.0, u)
         by = lerp(hit_hand[1] + 2.5, hit_hand[1] + 1.5, u)
@@ -590,24 +575,27 @@ def camera_at_frame(f):
 
     t = f / KF
     if f < k(T_CUT1):
-        u = smooth(span(t, 0.0, T_CUT1))
-        eye = [lerp(-34.0, -10.0, u), lerp(15.5, 13.2, u), lerp(GK_Z + 72.0, GK_Z + 42.0, u)]
-        look = [lerp(-5.0, 0.0, u), lerp(14.0, 14.8, u), lerp(GK_Z + 6.0, GK_Z + 1.0, u)]
+        u = smooth(span(t, 0.0, 1.55))
+        eye = [lerp(-26.0, 0.0, u), lerp(15.5, 13.4, u), lerp(GK_Z + 72.0, GK_Z + 43.0, u)]
+        look = [lerp(-6.0, 0.0, u), lerp(14.2, 14.6, u), lerp(GK_Z + 8.0, GK_Z + 1.0, u)]
         return eye, look
 
     if f < k(T_CUT2):
-        u = smooth(span(t, T_CUT1, T_CUT2))
-        eye = [lerp(36.0, -24.0, u), lerp(13.2, 17.2, u), lerp(GK_Z + 48.0, GK_Z + 62.0, u)]
-        look = [lerp(2.0, -1.5, u), lerp(15.8, 16.8, u), GK_Z + 1.5]
+        u = span(t, T_CUT1, T_CUT2)
+        pan_x = lerp(-5.5, 3.5, smooth(span(t, 2.45, 3.25)))
+        pan_x = lerp(pan_x, 0.0, smooth(span(t, 3.25, T_CUT2)))
+        eye = [pan_x, lerp(14.6, 16.0, u), lerp(GK_Z + 49.0, GK_Z + 63.0, smooth(u))]
+        look = [pan_x * 0.25, 16.5, GK_Z + 1.0]
         return eye, look
 
     if f < k(T_CUT3):
-        u = smooth(span(t, T_CUT2, T_CUT3))
-        punch = pulse(t, T_IGNITE + 0.06, 0.06, 0.24) * 6.0
-        eye = [lerp(22.0, 38.0, u), lerp(11.4, 15.8, u), lerp(GK_Z + 52.0, GK_Z + 66.0, u) - punch]
-        look = [0.0, lerp(15.5, 16.5, u), GK_Z + 1.0]
-        ed, ld = shake_dual(f, k(T_IGNITE), 6.8, 4.5, decay=2.8, length=10)
-        return add3(eye, ed), add3(look, ld)
+        u = span(t, T_CUT2, T_CUT3)
+        punch = pulse(t, T_IGNITE + 0.08, 0.06, 0.30) * 5.0
+        j = kit.shake(t * KF, T_IGNITE * KF, 1.6, decay=3.5, length=12)
+        eye = [lerp(-4.0, 4.0, u) + j[0], 14.4 - 1.0 * smooth(span(t, T_IGNITE, T_CUT3)) + j[1],
+               lerp(GK_Z + 61.0, GK_Z + 66.0, u) - punch + j[2]]
+        look = [0.0, 16.2, GK_Z + 1.0]
+        return eye, look
 
     if f < k(T_SPLIT):
         u = ease_in(span(t, T_CUT3, T_SPLIT), 1.3)
@@ -641,11 +629,11 @@ def camera_roll_at_frame(f):
         return lerp(20.0, 6.0, smooth(span(dt, FAIL_BREAK_DT, FAIL_DUR)))
     t = f / KF
     if f < k(T_CUT1):
-        return lerp(-10.0, 4.0, smooth(span(t, 0.0, T_CUT1)))
+        return lerp(-3.5, 0.0, smooth(span(t, 0.0, 1.2)))
     if f < k(T_CUT2):
-        return lerp(14.0, -10.0, smooth(span(t, T_CUT1, T_CUT2)))
+        return 0.0
     if f < k(T_CUT3):
-        return lerp(-16.0, 12.0, smooth(span(t, T_CUT2, T_CUT3)))
+        return 3.2 * pulse(t, T_IGNITE + 0.10, 0.08, 0.45)
     if f < k(T_SPLIT):
         return lerp(18.0, -14.0, smooth(span(t, T_CUT3, T_SPLIT)))
     if f < k(T_ERUPT_END):
@@ -1183,7 +1171,7 @@ def build_motion_pacs():
     # Sanity print of palm separation & grounded IK reach across every grounded frame!
     chain_l = ("arm3L", "arm2L", "arm1L", "chest", "waist", "root")
     chain_r = ("arm3R", "arm2R", "arm1R", "chest", "waist", "root")
-    for lbl, fcheck in (("pray", k(1.0)), ("catch", k(T_SPLIT + 0.4)), ("hold", k(T_ERUPT_END + 0.3))):
+    for lbl, fcheck in (("pray", k(T_CUT1)), ("catch", k(T_SPLIT + 0.4)), ("hold", k(T_ERUPT_END + 0.3))):
         pl = kit.world_point(m_joints, chain_l, fcheck, (1.1, 0.0, 0.0))
         pr = kit.world_point(m_joints, chain_r, fcheck, (-1.1, 0.0, 0.0))
         gap = math.sqrt(kit.dot(sub3(pl, pr), sub3(pl, pr)))
@@ -1496,7 +1484,7 @@ def act_script():
         for nn, start, _ in MAIN_CUTS[:4]:
             extra = ""
             if nn == "00":
-                extra = "            at_frame 10 {\n                move_sprite 0, 128, 162, 14\n            }\n"
+                extra = "            at_frame 22 {\n                move_sprite 0, 128, 162, 20\n            }\n"
             elif nn == "01":
                 # Drain TP gauge right as the first obsidian seed appears!
                 tick_tp = max(0, round((SEED_SPAWN_T[0] * KF - start) / SPEED))

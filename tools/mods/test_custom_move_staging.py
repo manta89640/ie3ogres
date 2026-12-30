@@ -15,6 +15,7 @@ import pacific_state
 import raiou_inferno
 import resonance
 import royal_crest
+import seven_seed_burn
 import the_crest
 import the_garrison
 import ultima_hand
@@ -243,6 +244,33 @@ def test_keeper_cameras():
                 assert dist(path[end], path[start]) < 10, (act, following, node)
 
 
+def test_wall_approach():
+    def approach(folder, name):
+        start = clips(folder / "01.ctb")[name][0]
+        length = castle_wall.k(castle_wall.T_OPP_KNOCK - castle_wall.T_CUT3)
+        positions = joints(folder / "02.nsbca")[2]["t"][start:start + length + 1]
+        assert all(0 < a[2] - b[2] < 6 for a, b in zip(positions, positions[1:])), folder
+        return positions
+
+    ball = approach(ball_folder(castle_wall.ACT, 0), "03_bl")
+    for body in range(3):
+        runner = approach(DATA / f"model/char/pcm/pcm{castle_wall.ACT}{body:02}.pac", "03_at_s0")
+        assert all(3 < player[2] - point[2] < 15 for player, point in zip(runner, ball)), body
+        assert abs(runner[-1][2] - 25) < 2, body
+
+
+def test_seed_activation():
+    move = seven_seed_burn
+    camera = clips(camera_folder(move.ACT) / "02.ctb")
+    assert sum(camera[f"0{i}_cm"][1] - camera[f"0{i}_cm"][0] for i in range(3)) == 156
+    for frame, count in ((78, 4), (105, 7)):
+        assert sum(move.seed_world_at(i, frame)[2] > .99 for i in range(7)) == count
+        assert move.camera_roll_at_frame(frame) == 0
+    for frame in range(move.k(move.T_CUT1), move.k(move.T_CUT2)):
+        pose = move._keeper_pose_main(frame / move.KF)
+        assert pose["waist_r"][1] == 0 and pose["arm2L"][1] == -126
+
+
 def test_block_poses():
     def stationary(track, names, start, end):
         for name in names:
@@ -282,5 +310,7 @@ if __name__ == "__main__":
     test_lightning_motion()
     test_ultima_catch_rings()
     test_keeper_cameras()
+    test_wall_approach()
+    test_seed_activation()
     test_block_poses()
     print("Custom move staging checks passed")

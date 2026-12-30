@@ -213,10 +213,9 @@ DRIB_FPS = 15.0       # 1:1 authentic vanilla playback rate (speed=0.25 * 60fps 
 DRIB_OFF_X = -7.7
 DRIB_OFF_Z = -102.0   # Cut 00: z 248 -> 144, Cut 01: 144 -> 62
 
-# Cut 03 continuous approach into the rising wall: pcm102580 f=200.4..207.0 (0.44s = T_CUT3..T_OPP_KNOCK)
-# Shifted so at f=207.0 (t=T_OPP_KNOCK), opponent arrives at EXACT z = 25.0 right in front of the rising wall!
-CUT3_DRIB_F0 = 200.4
-CUT3_DRIB_F_KNOCK = CUT3_DRIB_F0 + (T_OPP_KNOCK - T_CUT3) * DRIB_FPS  # = 207.0
+# Frame 209 starts a different take. Leave one frame for the knockback blend.
+CUT3_DRIB_F_KNOCK = DRIB_PCM_F0 + DRIB_LEN - 1
+CUT3_DRIB_F0 = CUT3_DRIB_F_KNOCK - (T_OPP_KNOCK - T_CUT3) * DRIB_FPS
 
 
 def _cut3_drib_z_off():
@@ -790,13 +789,7 @@ def defender_track(body_nodes, body_type=0):
 
 
 def opponent_track(body_nodes, body_type=0):
-    """Opponent Attacker (Normal Block only, all 3 body types M/L/S — ZERO TELEPORTS!):
-      - Cuts 00 & 01: Verbatim Level-5 multi-cycle dribbling from pcm102580 (181..208).
-      - Cut 02: Off-camera while user stomps.
-      - Cut 03 (unified shot!): Opponent VISIBLY dribbles straight into the tearing trench / rising castle wall
-                (pcm102580 200.4..207.0), then smoothly crossfades at T_OPP_KNOCK=3.44s into verbatim Level-5
-                pcm102680 (118..140) shockwave knockback, airborne flip, turf crash, bounce, and flat sprawl!
-    """
+    """Blend the final dribble stride into the knockback at the wall."""
     drib = _load_pcm(DRIB_ACT, body_type)["joints"]
     mtn = _load_pcm(102680, body_type)["joints"]
     frames = BLOCK_FRAMES
@@ -831,7 +824,6 @@ def opponent_track(body_nodes, body_type=0):
             # Cut 02: Off-camera while user stomps
             joints["root"]["t"][f] = [0.0, -150.0, 120.0]
         elif t <= T_XF0:
-            # Cut 03 opening (3.00..3.39s): Opponent visibly dribbles straight up to the rising wall!
             vf = min(DRIB_PCM_F0 + DRIB_LEN, CUT3_DRIB_F0 + (t - T_CUT3) * DRIB_FPS)
             for j_idx, node in enumerate(body_nodes):
                 nm = node["name"]
