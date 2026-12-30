@@ -25,7 +25,7 @@ CUTS = [
     ("04", 127, 154), ("05", 155, 180), ("06", 181, 201),
     ("07", 202, 228), ("08", 229, 262),
 ]
-SPEED = (.5, .5, .75, 1.0, .75, .75, .5, .75, .75)
+SPEED = (.375, .375, .5625, .8125, .625, .5, .5, .625, .625)
 FRAMES = CUTS[-1][2] + 1
 SKY = CUTS[-1][1]
 DIVE = unit([0, -0.57, 1])
@@ -82,10 +82,10 @@ def impact(f):
     return add3(strike(f), scale3(DIVE, 1.95 * (1 - compression(f))))
 
 
-DESCENT = keys((RELEASE - 1, *sub3(impact(RELEASE), scale3(DIVE, 14))),
-               (RELEASE, *impact(RELEASE)), (202, -2, 240, 28), (218, -2, 185, 185),
-               (232, -2, 128, 325), (244, -2, 72, 462), (256, -2, 14, 608),
-               (266, -2, -32, 718))
+DESCENT = keys((RELEASE - 1, *sub3(impact(RELEASE), scale3(DIVE, 10))),
+               (RELEASE, *impact(RELEASE)), (202, -2, 251, 2), (218, -2, 221, 104),
+               (232, -2, 190, 177), (244, -2, 146, 218), (256, -2, 88, 258),
+               (266, -2, 33, 294))
 
 
 def ball(f):

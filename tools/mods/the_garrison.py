@@ -46,23 +46,23 @@ def k(seconds):
 
 # ---------------------------------------------------------------- master timeline
 
-# Shared opening: 3 energized angled portraits (0.33s each) -> Wide Stomp -> Single Fortress Rise
-T_PORTRAIT_L_END = 10 / KF
-T_PORTRAIT_R_END = 20 / KF
-T_PORTRAIT_C_END = 31 / KF
-T_STOMP_PEAK = 41 / KF
-T_STOMP_HIT = 46 / KF
-T_CUT_RISE_START = 59 / KF
-T_RISE_START = 61 / KF
-T_RISE_PEAK = 83 / KF
-T_RISE_SETTLE = 89 / KF
+# Shared opening: 3 energized angled portraits -> Wide Stomp -> Single Fortress Rise
+T_PORTRAIT_L_END = 17 / KF
+T_PORTRAIT_R_END = 33 / KF
+T_PORTRAIT_C_END = 51 / KF
+T_STOMP_PEAK = 62 / KF
+T_STOMP_HIT = 67 / KF
+T_CUT_RISE_START = 80 / KF
+T_RISE_START = 82 / KF
+T_RISE_PEAK = 111 / KF
+T_RISE_SETTLE = 117 / KF
 
-# Normal Block: Cut 05 attacker crashes into ALREADY-RISEN fortress (no double ascent!) + Cut 06 crisp 0.80s hero sweep
-T_CUT5_START = 93 / KF
-T_BLOCK_KNOCK = 105 / KF
-T_BLOCK_LAND = 120 / KF
-T_CUT6_START = 131 / KF
-T_BLOCK_END = 155 / KF
+# Normal Block: Cut 05 attacker crashes into ALREADY-RISEN fortress (no double ascent!) + Cut 06 crisp hero sweep
+T_CUT5_START = 125 / KF
+T_BLOCK_KNOCK = 137 / KF
+T_BLOCK_LAND = 154 / KF
+T_CUT6_START = 165 / KF
+T_BLOCK_END = 195 / KF
 
 # Shoot Block branch local seconds (starts after BLOCK_FRAMES)
 T_SB_HIT = 20 / KF
@@ -78,7 +78,7 @@ SHARED_CUTS = [
 ]
 BLOCK_CUTS = [
     ("05", k(T_CUT5_START), k(T_CUT6_START) - 1),         # Enemy crashes into the already-risen fortress!
-    ("06", k(T_CUT6_START), k(T_BLOCK_END)),              # Crisp 0.80 s sweeping monumental hero hold!
+    ("06", k(T_CUT6_START), k(T_BLOCK_END)),              # Hero sweep
 ]
 BLOCK_FRAMES = BLOCK_CUTS[-1][2] + 1
 
@@ -532,11 +532,11 @@ def partner_defender_track(body_nodes, side):
         }
 
     crossed = stance(-11, 2, 0, -14)
-    ride = stance(12, 16, 6, 2, (58, 28, 72, 42), (62, 34, 80, 48))
-    climb = stance(-6, 22, 6, 6, (44, 18, 56, 24), (50, 26, 66, 30))
-    balance = stance(6, 10, -9, 12, (66, 40, 88, 62), (70, 38, 86, 60))
-    land = stance(28, 18, 9, 14, (54, 16, 58, 18), (58, 28, 72, 36))
-    guard = stance(8, 28, 3, 15, (68, 42, 92, 68), (74, 38, 88, 68))
+    ride = stance(12, 16, 6, 2)
+    climb = stance(-6, 22, 6, 6)
+    balance = stance(6, 10, -9, 12)
+    land = stance(28, 18, 9, 14)
+    guard = stance(8, 28, 3, 15)
     brace = stance(22, 16, -5, 19, (32, 6, 37), (38, 32, 79, -26))
     recover = stance(12, 24, 6, 16, (50, -12, 35), (55, 14, 45))
     draw = stance(2, 10, -3, 10, (22, 18, 54, 12), (42, 34, 68, 35))
@@ -732,7 +732,6 @@ def enemy_attacker_track(body_nodes):
 
 
 def player_motion(body_nodes):
-    """Sample all cuts smoothly at full or half rate so no actor is a frozen 1-kf statue."""
     actors = [
         ("df_s0", main_defender_track(body_nodes), "02"),
         ("df_s1", partner_defender_track(body_nodes, -1), "00"),
@@ -745,10 +744,14 @@ def player_motion(body_nodes):
         attacker = role == "at_s0"
         for cut, start, end in (SHARED_CUTS + BLOCK_CUTS if attacker else ALL_CUTS):
             span_frames = end - start
-            if cut in ("00", "01", "02", "03", "05"):
+            if cut in ("00", "01", "02") and cut != portrait:
+                steps = 1
+            elif cut == portrait or (cut == "05" and attacker):
                 steps = span_frames
+            elif (cut in ("03", "04") and attacker) or (cut == "05" and not attacker):
+                steps = 3
             else:
-                steps = max(6, round(span_frames / 2))
+                steps = round(span_frames / 2)
             first = len(samples)
             samples.extend((track, start + round(i * span_frames / steps)) for i in range(steps + 1))
             clips.append((f"{cut[:2]}_{role}{cut[2:]}", first, first + steps, SPEED * steps / span_frames))

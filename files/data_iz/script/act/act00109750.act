@@ -45,7 +45,7 @@ function 1, 4097 {
             op_3048 "00_cm" &
             op_3081 0, 0 &
         }
-        at_frame 12 {
+        at_frame 16 {
             set_effect_mode 0, 4 &
             play_se 2, 1 &
         }
@@ -60,19 +60,19 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, -700.0, 0.0 &
             op_3048 "01_cm" &
         }
-        at_frame 12 {
+        at_frame 16 {
             move_sprite 0, 128, 166, 15 &
         }
-        at_frame 14 {
+        at_frame 18 {
             play_se 2, 2 &
         }
-        at_frame 20 {
+        at_frame 27 {
             play_se 2, 3 &
         }
-        at_frame 38 {
+        at_frame 51 {
             op_3083 L1, 0, 0 &
         }
-        at_frame 40 {
+        at_frame 53 {
             play_se 2, 4 &
             play_se 2, 5 &
         }
@@ -88,10 +88,10 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, -700.0, 0.0 &
             op_3048 "02_cm" &
         }
-        at_frame 28 {
+        at_frame 37 {
             play_se 2, 6 &
         }
-        at_frame 36 {
+        at_frame 48 {
             set_effect_mode 0, 0 &
         }
     }
@@ -119,7 +119,7 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, -700.0, 0.0 &
             op_3048 "04_cm" &
         }
-        at_frame 12 {
+        at_frame 14 {
             play_se 2, 8 &
         }
     }
@@ -173,7 +173,7 @@ function 1, 4097 {
             play_effect_clip 3, "07_ef", 2 &
             op_3048 "07_cm" &
         }
-        at_frame 25 {
+        at_frame 30 {
             play_se 2, 13 &
         }
     }
@@ -188,7 +188,7 @@ function 1, 4097 {
             play_effect_clip 3, "08_ef", 2 &
             op_3048 "08_cm" &
         }
-        at_frame 19 {
+        at_frame 22 {
             move_sprite 0, -120, 166, 12 &
         }
         at_frame L2 {

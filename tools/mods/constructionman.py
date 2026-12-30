@@ -42,6 +42,7 @@ C5_S, C5_E = 116, 158
 C6_S, C6_E = 159, 204
 C7_S, C7_E = 205, 225
 
+CUT_RATES = {"01": .8, "02": .8, "03": .61, "04": .74}
 CUTS = [
     ("00", C0_S, C0_E),
     ("01", C1_S, C1_E),
@@ -355,7 +356,7 @@ def motion():
     cam = kit.camera_nsbca(kit.node_list(rig), CUTS, camera, roll)
 
     def clips(label):
-        return kit.clip_table([(nn + label, s, e) for nn, s, e in CUTS], 0.5)
+        return kit.clip_table([(nn + label, s, e) for nn, s, e in CUTS], 0.5, CUT_RATES)
 
     write_pack(
         "model/pac/cmr",
@@ -401,7 +402,7 @@ def motion():
                     for channel in dest:
                         dest[channel].extend(src[channel][k] if channel in src else [1, 1, 1] for k in keys)
                 ranges.append((f"{nn}_{role}_s0", start, start + len(keys) - 1))
-        animation("model/char/pcm", "pcm", body, kit.clip_table(ranges, 0.5), tracks)
+        animation("model/char/pcm", "pcm", body, kit.clip_table(ranges, 0.5, CUT_RATES), tracks)
     return ball
 
 
@@ -493,7 +494,7 @@ class Effect:
             [
                 ("00.efct", wall.EFCT_HEADER),
                 ("01.nsbmd", mesh),
-                ("02.ctb", kit.clip_table(self.clips, 0.5)),
+                ("02.ctb", kit.clip_table(self.clips, 0.5, CUT_RATES)),
                 ("03.nsbca", nsbca.build(anim)),
                 ("04.nsbma", mat),
                 ("05.bin", b""),
@@ -966,11 +967,12 @@ def script(shot):
             else:
                 add(f"        set_effect_pos {slot}, 0.0, -300.0, 0.0 &")
         add(f'        op_3048 "0{cut}_cm" &', "    }")
-        events = [(2 * t, f"play_se 2, {sounds[name]} &") for t, name in CUES[cut]]
+        rate = CUT_RATES.get(CUTS[cut][0], 1)
+        events = [(round(2 * t / rate), f"play_se 2, {sounds[name]} &") for t, name in CUES[cut]]
         if cut == 1:
             events += [(5, "move_sprite 0, 128, 162, 14")]
         if cut == 2:
-            events += [(4, "op_3077 1 &")]
+            events += [(round(4 / rate), "op_3077 1 &")]
         if cut == 5 or (cut == 4 and shot):
             exit_tick = 2 * (STOMP + 6 - CUTS[5][1]) if cut == 5 else 30
             events += [(exit_tick, "move_sprite 0, -115, 162, 16")]

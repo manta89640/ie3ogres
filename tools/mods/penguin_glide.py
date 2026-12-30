@@ -17,7 +17,7 @@ from nitro.author import euler, mul3
 
 SLOT, ACT, BANK = 499, 109680, "3D_9680"
 CUTS = [("00", 0, 24), ("01", 25, 50), ("02", 51, 68), ("03", 69, 85),
-        ("04", 86, 118), ("05", 119, 134), ("06", 135, 158)]
+        ("04", 86, 118), ("05", 119, 134), ("06", 135, 173)]
 FRAMES = CUTS[-1][2]+1
 WHISTLE_FRAMES = 18
 WHISTLE_CUT = ("07", FRAMES, FRAMES+WHISTLE_FRAMES-1)
@@ -26,7 +26,7 @@ STOMP, FLICK, LAUNCH, FLOP, CATCH = 17, 30, 35, 54, 61
 SKID, SLIP, PASS = 94, 108, 125
 GLIDE_SPEED = 5.15
 START_Z = -350
-SPEED = {"00": .5625, "01": .5625, "02": .5625, "03": .5625, "04": .5625, "05": .625, "06": .625, "07": .5}
+SPEED = {"00": .4375, "01": .5, "02": .5, "03": .390625, "04": .4375, "05": .625, "06": .578125, "07": .3}
 ICE_HEIGHT = 1.5*.96435546875
 
 
@@ -118,10 +118,10 @@ def attacker(joints, height, size):
         joints["head"]["r"][f] = mul3(euler(gaze[f]), kit.transpose(mul3(torso, hips)))
         wind = (24.0 + 18.0 * glide) + (14.0 + 8.0 * glide) * sin(f * 0.85) + 9.0 * bank
         if "hair_buck" in joints:
-            joints["hair_buck"]["r"][f] = euler([0, 0, max(6.0, wind)])
+            joints["hair_buck"]["r"][f] = mul3(euler([0, 0, max(6.0, wind)]), joints["hair_buck"]["r"][f])
         for hname, hsign in (("hailL", 1), ("hairR", -1)):
             if hname in joints:
-                joints[hname]["r"][f] = euler([0, 0, hsign * (10.0 + 0.48 * wind)])
+                joints[hname]["r"][f] = mul3(euler([0, 0, hsign * (10.0 + 0.48 * wind)]), joints[hname]["r"][f])
         for side, sign in (("L", 1), ("R", -1)):
             beats = left if side == "L" else right
             sweep = stroke(f, beats)
@@ -344,18 +344,14 @@ def camera(f):
         target = add3(p, [0, 14-10*u, 4])
         e_d, l_d = _impact_jolt(f, STOMP, 2.4, 1.8)
         return add3(eye, e_d), add3(target, l_d)
-    if f < 51:
-        launch = smooth(span(f, FLICK, 41))
-        fall = smooth(span(f, 44, 50))
-        eye = add3(p, [-44-18*launch, 6+8*launch-3*fall+8*pulse(f, 45, 9, 11), 19-9*launch])
-        focus = add3(p, [0, 10+7*launch-5*fall, 4+7*launch-3*fall])
-        return eye, focus
     if f < 69:
-        u = smooth(span(f, 51, 68))
-        eye = add3(p, [38-20*u, 10-3*u, 28+14*u])
-        focus = add3(p, [0, 5-2*u, 4-4*u])
-        e_d, l_d = _impact_jolt(f, FLOP, 3.2, 2.2)
-        return add3(eye, e_d), add3(focus, l_d)
+        launch = smooth(span(f, FLICK, 41))
+        pan = smooth(span(f, FLOP, 68))
+        fall = smooth(span(f, 46, CATCH))
+        eye = add3(p, [-44-18*launch+39*pan, 6+8*launch-6*fall+8*pulse(f, 45, 9, 11), 19-9*launch+17*pan])
+        focus = add3(p, [0, 10+7*launch-12*fall, 4+7*launch-8*fall])
+        jolt, tilt = kit.shake_dual(f, FLOP, 1.4, 1.8)
+        return add3(eye, jolt), add3(focus, tilt)
     if f < 86:
         u = smooth(span(f, 69, 85))
         return add3(p, [-18-16*u, 17+34*u, 52-24*u]), add3(p, [0, 2, -4])
@@ -410,10 +406,8 @@ def motion():
         if f < FRAMES:
             if f < 25:
                 return lerp(-5.0, -9.5, span(f, 0, 24))
-            if f < 51:
-                return lerp(7.5, -12.5, smooth(span(f, 25, 50)))
             if f < 69:
-                return 4.5 + 11.5 * pulse(f, FLOP + 2, 5, 10)
+                return lerp(7.5, -9, smooth(span(f, 25, 68))) + 8*pulse(f, FLOP+2, 5, 10)
             if f < 86:
                 return lerp(-12.5, -6.5, span(f, 69, 85))
             if f < 119:
@@ -547,7 +541,7 @@ def script(ball_act=ACT):
             add("timeline 0 {", "    at_frame 0 {",
                 '        play_player_clip L1, 0, "07_at_s0" &', '        op_3048 "07_cm" &',
                 f"        play_se 2, {len(CUES)+1} &", "    }",
-                "    at_frame 16 {", f"        play_se 2, {len(CUES)+2} &", "    }", "}")
+                "    at_frame 26 {", f"        play_se 2, {len(CUES)+2} &", "    }", "}")
         add("timeline 0 {", "    at_frame 0 {",
             f'        play_player_clip L1, 0, "{n}_at_s0" &', f'        play_player_clip L2, 0, "{n}_df_s0" &',
             f'        play_ball_clip 0, "{n}_bl" &')

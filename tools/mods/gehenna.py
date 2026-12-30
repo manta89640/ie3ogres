@@ -19,7 +19,7 @@ WINDUP = 125
 HIT, SURGE, LAND, SPLIT, REVEAL = 151, 177, 197, 207, 212
 FAIL, BREAK, REBOUND, END = 232, 238, 249, 272
 FRAMES = END + 1
-CUTS = [("00", 20, 33), ("01", 34, 49), ("02", 75, 91), ("03", 123, 136),
+CUTS = [("00", 8, 33), ("01", 34, 66), ("02", 75, 110), ("03", 123, 136),
         ("04", 137, HIT-1), ("05", HIT, SURGE-1), ("06", SURGE, SPLIT-1),
         ("07", SPLIT, FAIL-1), ("08", FAIL, BREAK+6), ("09", BREAK+7, END)]
 EFFECTS = {1: (1, 2, 3, 4, 5), 2: range(1, 6), 3: (4, 5, 6, 7, 8, 9),
@@ -238,18 +238,18 @@ def ball_scale(f):
 
 def camera(f):
     if f < 34:
-        u = ease_out(span(f, 20, 33), 1.6)
+        u = ease_out(span(f, 8, 33), 1.6)
         return [-4-14*u, 15-4*u, 44-5*u], [-.7*u, 14.3-2.8*u, 1]
     if f < 75:
-        u = smooth(span(f, 34, 49))
-        eye = [-6+4*u, lerp(18, 60, u), lerp(48, 212, u)]
-        target = [-3, lerp(18, 56, u), 4]
+        u = .86*ease_out(span(f, 34, OPEN+1), 2) + .14*ramp(f, OPEN, 66)
+        eye = [-6+4*u, lerp(18, 60, u), lerp(48, 238, u)]
+        target = [-3, lerp(18, 69, u), 4]
         ed, ld = shake_dual(f, OPEN, 6.5, 4.5, 2.2, 8)
         return add3(eye, ed), add3(target, ld)
     if f < 123:
-        u = smooth(span(f, 75, 91))
-        eye = [lerp(82, 56, u), lerp(52, 64, u), lerp(146, 110, u)]
-        target = [-2, lerp(62, 66, u), 4]
+        u = smooth(span(f, 75, 110))
+        eye = [lerp(82, 56, u), lerp(52, 64, u), lerp(196, 158, u)]
+        target = [-2, lerp(68, 73, u), 4]
         ed, ld = shake_dual(f, GRIP, 6.8, 4.8, 2.2, 8)
         return add3(eye, ed), add3(target, ld)
     if f < 137:
@@ -299,11 +299,11 @@ def camera(f):
 
 def roll(f):
     if f < 34:
-        return lerp(-6.0, 0.0, span(f, 20, 33))
+        return lerp(-6.0, 0.0, span(f, 8, 33))
     if f < 75:
-        return lerp(2.0, 14.0, smooth(span(f, 34, 49)))
+        return lerp(2.0, 7.0, smooth(span(f, 34, 66)))
     if f < 123:
-        return lerp(-14.0, -6.0, smooth(span(f, 75, 91)))
+        return lerp(-14.0, -6.0, smooth(span(f, 75, 110)))
     if f < 137:
         return lerp(-16.0, -10.0, smooth(span(f, 123, 136)))
     if f < HIT:

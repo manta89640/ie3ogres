@@ -26,7 +26,7 @@ FRAMES = CUTS[-1][2] + 1
 TOUCHES = (13, 42, 78)
 GRAB, TWIST, BREAK = 103, 121, 131
 JUMP, HIT, RELEASE = 152, 168, 174
-SPEED = (0.625, 0.625, 0.625, 0.625, 0.75, 0.5, 0.8125, 0.875)
+SPEED = (.5625, .625, .625, .425, .75, .5, .8125, .625)
 
 
 def clip_table(clips):
@@ -52,7 +52,7 @@ def progress(f):
         return 0.168 * span(f, RELEASE, 182) ** 1.04
     if f <= 222:
         return lerp(0.168, 0.82, span(f, 182, 222))
-    return lerp(0.82, 1.32, span(f, 222, 239) ** 1.08)
+    return lerp(.82, 1.0, span(f, 222, 239) ** 1.08)
 
 
 def ball(f):

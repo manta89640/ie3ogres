@@ -47,19 +47,19 @@ function 1, 4097 {
         at_frame 0 {
             play_se 2, 1 &
         }
-        at_frame 16 {
-            play_se 2, 2 &
-        }
         at_frame 18 {
             move_sprite 0, 128, 162, 18
         }
-        at_frame 28 {
+        at_frame 20 {
+            play_se 2, 2 &
+        }
+        at_frame 32 {
             play_se 2, 3 &
         }
-        at_frame 61 {
+        at_frame 78 {
             play_se 2, 3 &
         }
-        at_frame 108 {
+        at_frame 138 {
             play_se 2, 1 &
         }
     }
@@ -74,7 +74,7 @@ function 1, 4097 {
         at_frame 14 {
             play_se 2, 4 &
         }
-        at_frame 58 {
+        at_frame 66 {
             play_se 2, 5 &
         }
     }

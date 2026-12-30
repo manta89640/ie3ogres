@@ -77,19 +77,19 @@ function 1, 4097 {
         at_frame 28 {
             play_se 2, 2 &
         }
-        at_frame 32 {
-            play_se 2, 3 &
-        }
         at_frame 37 {
             play_se 2, 3 &
         }
-        at_frame 42 {
+        at_frame 49 {
+            play_se 2, 3 &
+        }
+        at_frame 59 {
             play_se 2, 4 &
         }
-        at_frame 46 {
+        at_frame 62 {
             play_se 2, 5 &
         }
-        at_frame 50 {
+        at_frame 67 {
             play_se 2, 6 &
         }
     }

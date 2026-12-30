@@ -54,16 +54,16 @@ def k(seconds):
     return round(seconds * KF)
 
 
-F_CUT1, F_CUT2, F_CUT3, F_CUT4, F_CUT5, F_CUT6, F_END = 24, 44, 78, 110, 136, 162, 188
+F_CUT1, F_CUT2, F_CUT3, F_CUT4, F_CUT5, F_CUT6, F_END = 30, 50, 88, 122, 150, 183, 213
 T_CUT1, T_CUT2, T_CUT3, T_CUT4, T_CUT5, T_CUT6, T_END = (
     f / KF for f in (F_CUT1, F_CUT2, F_CUT3, F_CUT4, F_CUT5, F_CUT6, F_END)
 )
-T_KICK1 = 54 / KF
-T_WHIP_START = 101 / KF
-T_IMPACT = 112 / KF
-T_HITSTOP = 120 / KF
-T_SONIC = 148 / KF
-T_SECOND_RING = 154 / KF
+T_KICK1 = 60 / KF
+T_WHIP_START = 113 / KF
+T_IMPACT = 124 / KF
+T_HITSTOP = 132 / KF
+T_SONIC = 168 / KF
+T_SECOND_RING = 176 / KF
 KICK_POS = [-3.5, 2.1, 7.6]
 
 CUTS = [
@@ -149,9 +149,9 @@ def screw_frame_at(t):
     return lerp(74.2, 82.0, ease_out(span(t, T_HITSTOP, T_CUT5), 1.5))
 
 
-SHOT_P1 = [ 18.0, 142.0,  470.0]
-SHOT_P2 = [ -6.0,  52.0,  950.0]
-SHOT_P3 = [  0.0,  18.0, 1520.0]
+SHOT_P1 = [ 18.0, 162.0, 128.0]
+SHOT_P2 = [ -4.0,  42.0, 272.0]
+SHOT_P3 = [  0.0,  18.0, 462.0]
 
 
 def make_shot_curve(impact_pos):

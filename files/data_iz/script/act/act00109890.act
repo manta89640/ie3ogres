@@ -117,11 +117,11 @@ function 1, 4097 {
         at_frame 0 {
             play_se 2, 9 &
         }
-        at_frame 22 {
+        at_frame 46 {
             set_effect_mode 0, 4 &
             play_effect_clip 0, "00", 1 &
         }
-        at_frame 22 {
+        at_frame 46 {
             play_se 2, 10 &
         }
     }

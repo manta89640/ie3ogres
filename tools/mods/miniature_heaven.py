@@ -41,8 +41,8 @@ T_WHITE = T_SMASH + 9 / KF
 T_CUT3 = T_SMASH + 13 / KF
 LANDING = 60
 HEAVEN_ORIG_FRAMES = LANDING + 6
-HEAVEN_CUT3_KF = 24
-HEAVEN_CUT4_KF = 20
+HEAVEN_CUT3_KF = 35
+HEAVEN_CUT4_KF = 28
 HEAVEN_TOTAL_KF = HEAVEN_CUT3_KF + HEAVEN_CUT4_KF
 T_CUT4 = T_CUT3 + HEAVEN_CUT3_KF / KF
 T_CUT5 = T_CUT4 + HEAVEN_CUT4_KF / KF
@@ -700,7 +700,7 @@ def camera_at(f):
     if f <= F_CUT4_E:
         u = span(f, F_CUT4_S, F_CUT4_E)
         fall = smooth(span(f, F_HEAVEN_LAND - 5, F_HEAVEN_LAND + 2))
-        angle = math.radians(lerp(56.0, 24.0, smooth(u)))
+        angle = math.radians(lerp(38.0, 21.0, smooth(u)))
         dist = lerp(46.0, 32.0, smooth(u))
         focus = OPP_Z + 6.0 * fall
         eye = [math.sin(angle) * dist, lerp(19.0, 10.5, smooth(u)) + 3.0 * fall, focus - math.cos(angle) * dist]
@@ -724,9 +724,9 @@ def roll_degrees(f):
     if F_CUT2_S <= f <= F_CUT2_E:
         return -4.0 - 11.5 * pulse(t, T_SMASH + 0.08, 0.14, 0.34)
     if F_CUT3_S <= f <= F_CUT3_E:
-        return lerp(8.5, -7.5, smooth(span(f, F_CUT3_S, F_CUT3_E)))
+        return lerp(5.0, -4.5, smooth(span(f, F_CUT3_S, F_CUT3_E)))
     if F_CUT4_S <= f <= F_CUT4_E:
-        return lerp(-8.5, -15.5, smooth(span(f, F_CUT4_S, F_CUT4_E)))
+        return lerp(-5.0, -8.0, smooth(span(f, F_CUT4_S, F_CUT4_E)))
     return lerp(11.0, 4.5, smooth(span(t, T_CUT5, T_END)))
 
 
@@ -927,6 +927,7 @@ def build_effect2_anims(part_names):
             joints[name]["t"][f] = [0, 0, OPP_Z]
             joints[name]["s"][f] = [1, 1, 1]
             alphas[name][f] = 31
+        joints["sky"]["s"][f] = [1, 1.4, 1]
         alphas["shadow"][f] = 28
         joints["palace"]["t"][f] = [0, 72, OPP_Z + 260]
         joints["clouds"]["t"][f] = [20 - 14 * dt, -19, OPP_Z + 170]
@@ -1094,7 +1095,7 @@ SOUND_TIMELINE = [
     ("02", T_SMASH, "smash_kick"),
     ("02", T_SMASH + 2 / KF, "whiteout_blast"),
     ("03", T_CUT3 + 0.04, "heaven_chime"),
-    ("03", T_CUT3 + 0.62, "heaven_bell"),
+    ("03", T_CUT3 + 0.98, "heaven_bell"),
     ("04", T_CUT4 + (F_HEAVEN_LAND - F_CUT4_S) / KF, "plant_step"),
     ("05", T_CUT5 + 0.04, "reality_snap"),
 ]

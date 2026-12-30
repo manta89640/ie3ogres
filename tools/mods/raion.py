@@ -86,6 +86,7 @@ T_PLAYER_LAND = 5.00   # Staggered athletic touchdown right beside the ball!
 T_BALL_SETTLE = 5.18
 T_END = 5.36
 
+CUT_RATES = {"00": .82, "01": .64, "02": .78, "03": .9, "05": .62}
 CUT_TIMES = [
     ("00", 0.02, 0.88),  # Crisp athletic extended soccer loft-kick
     ("01", 0.88, 1.78),  # Sky lightning -> tight hero close-up on jaws clamping ball -> dive to crouch
@@ -2273,18 +2274,18 @@ def effect_files(code, parts, nframes=FRAMES, kf=KF):
 
 def clips(suffix, camera=False, cuts=CUTS, speed=SPEED):
     if not camera:
-        return kit.clip_table([(f"{nn}_{suffix}", start, end) for nn, start, end in cuts], speed)
+        return kit.clip_table([(f"{nn}_{suffix}", start, end) for nn, start, end in cuts], speed, CUT_RATES)
     ranges, at = [], 0
     for nn, start, end in cuts:
         ranges.append((f"{nn}_{suffix}", at, at + end - start))
         at += end - start + 1
-    return kit.clip_table(ranges, speed)
+    return kit.clip_table(ranges, speed, CUT_RATES)
 
 
 def player_clips():
     ranges = [(f"{nn}_at_s0", start, end) for nn, start, end in CUTS]
     ranges += [(f"{nn}_df_s0", start + FRAMES, end + FRAMES) for nn, start, end in CUTS]
-    return kit.clip_table(ranges, SPEED)
+    return kit.clip_table(ranges, SPEED, CUT_RATES)
 
 
 def camera_motion(rig_nodes):
@@ -2570,7 +2571,7 @@ def sound_cues(cut):
     for cut_nn, seconds, sound in CUES:
         if cut_nn != nn:
             continue
-        tick = max(0, round((seconds * KF - start) / SPEED))
+        tick = max(0, round((seconds * KF - start) / (SPEED * CUT_RATES.get(nn, 1))))
         lines.append(f"        at_frame {tick} {{\n            play_se 2, {SOUND_INDEX[sound]} &\n        }}\n")
     return "".join(lines)
 
@@ -2637,10 +2638,10 @@ def act_script():
                 "        }\n"
             )
         elif nn == "04":
-            tick_hit = max(0, round((T_COLLIDE * KF - CUTS[i][1]) / SPEED))
+            tick_hit = max(0, round((T_COLLIDE * KF - CUTS[i][1]) / (SPEED * CUT_RATES.get(nn, 1))))
             extra = f"        at_frame {tick_hit} {{\n            op_3077 1 &\n        }}\n"
         elif i == len(CUTS) - 1:
-            tick_off = max(0, round((T_DISS_END * KF - CUTS[i][1]) / SPEED))
+            tick_off = max(0, round((T_DISS_END * KF - CUTS[i][1]) / (SPEED * CUT_RATES.get(nn, 1))))
             extra = (
                 f"        at_frame {tick_off} {{\n"
                 "            set_effect_mode 0, 0 &\n"

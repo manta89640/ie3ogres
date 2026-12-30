@@ -51,21 +51,21 @@ def k(seconds):
     return round(seconds * KF)
 
 
-T_CUT1 = 15 / KF
-T_COCK_BACK = 0.62
-T_COCK_FWD = 0.84
-T_CUT2 = 34 / KF
-T_AIM_LOCK = 1.48
-T_FIRE = 54 / KF
-T_BUTT = 62 / KF
-T_CUT3 = 72 / KF
-T_IMPACT = 91 / KF
-T_CUT4 = 114 / KF
+T_CUT1 = 20 / KF
+T_COCK_BACK = 25 / KF
+T_COCK_FWD = 33 / KF
+T_CUT2 = 44 / KF
+T_AIM_LOCK = 54 / KF
+T_FIRE = 69 / KF
+T_BUTT = 77 / KF
+T_CUT3 = 87 / KF
+T_IMPACT = 109 / KF
+T_CUT4 = 134 / KF
 T_OPP_LAND = T_CUT4 + 0.22
-T_CUT5 = 135 / KF
-AFTER_LEN = 21 / KF
+T_CUT5 = 159 / KF
+AFTER_LEN = 39 / KF
 T_BLOCK_END = T_CUT5 + AFTER_LEN
-T_SB_END = 118 / KF
+T_SB_END = 136 / KF
 
 SHARED_CUTS = [
     ("00", 0, k(T_CUT1)),
@@ -344,9 +344,9 @@ def planted_paw(origin, target, pole, hind=False):
     return segment(origin, joint, knee), segment(joint, target, toes)
 
 
-GROOM_LONG = .18
-GROOM_SHORT = .46
-GROOM_FINAL = .64
+GROOM_LONG = .27
+GROOM_SHORT = .68
+GROOM_FINAL = .96
 
 
 def grooming_dip(age):
@@ -1478,7 +1478,7 @@ def build_effect_pacs():
 SHARED_CUES = [
     ("01", T_COCK_BACK, "cock_back"),
     ("01", T_COCK_FWD, "cock_fwd"),
-    ("02", T_CUT2 + .22, "aim_lock"),
+    ("02", T_AIM_LOCK, "aim_lock"),
     ("02", T_FIRE, "cannon_fire"),
     ("02", T_FIRE, "shell_fly"),
     ("02", T_BUTT, "butt_thud"),

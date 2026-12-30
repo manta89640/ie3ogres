@@ -1,6 +1,14 @@
 # Custom move review after the December 30 animation pass
 
-**Reviewed revision** `736a39107` against `96ad90b30` on `custom-moves`. This is a diagnosis and edit list. The game assets are unchanged.
+**Reviewed revision** `736a39107` against `96ad90b30` on `custom-moves`. The tables below describe those two revisions.
+
+## Follow-up after the repairs
+
+The 31 primary camera sequences now total 197.79 seconds. Their median is 6.43 seconds, with individual durations from 4.00 to 9.43 seconds. These measurements exclude loading and fades. Resonance uses the original 476 screen ticks for its four phrases. Pacific State finishes at Z 536 with a close camera inside the barrel. In Dark Legacy the ball collapses at contact and the beam carries the shot from there.
+
+The 41 checks listed below pass again. Run `.venv/bin/python tools/mods/test_custom_move_staging.py` for four additional checks on the packed field shots, wave chase, beam handoff and timing. The field check follows the last played clip, including alternate commands. Its height and distance limits catch runaway trajectories. Camera framing still needs a visual check.
+
+The melonDS review covered 31 main moves, eight command alternatives, Penguin Glide's second act and all three keeper failures. All 15 main shots were also recorded on the away side at stadium 23. These isolated recordings do not cover every live match transition.
 
 ## What went wrong
 

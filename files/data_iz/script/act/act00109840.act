@@ -97,10 +97,10 @@ function 1, 4097 {
         at_frame 0 {
             play_se 2, 3 &
         }
-        at_frame 24 {
+        at_frame 34 {
             play_se 2, 4 &
         }
-        at_frame 26 {
+        at_frame 36 {
             op_3077 1 &
         }
     }
@@ -120,22 +120,22 @@ function 1, 4097 {
         at_frame 2 {
             play_se 2, 5 &
         }
-        at_frame 8 {
+        at_frame 12 {
             play_se 2, 6 &
         }
-        at_frame 24 {
+        at_frame 34 {
             play_se 2, 8 &
         }
-        at_frame 26 {
+        at_frame 36 {
             op_3077 1 &
         }
-        at_frame 44 {
+        at_frame 56 {
             play_se 2, 7 &
         }
-        at_frame 64 {
+        at_frame 74 {
             play_se 2, 9 &
         }
-        at_frame 88 {
+        at_frame 98 {
             move_sprite 0, -104, 162, 18
         }
         at_frame L3 {

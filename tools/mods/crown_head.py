@@ -232,7 +232,7 @@ def camera(f):
     if f < CHASE:
         u = span(f, 93, CHASE)
         eye = [-50-95*u, 43-11*u, 56+75*u]
-        target = [0, 47-26*u-4*pulse(f, LAND, 9, 8), 38+88*ease_out(u, 1.35)]
+        target = lerp3([0, 47-26*u, 38], ball(f), .52 + .42*u)
         e1, l1 = _impact_jolt(f, 93, 4.5, 3.2, length=8)
         e2, l2 = _impact_jolt(f, LAND, 2.2, 1.5, length=6)
         return add3(eye, add3(e1, e2)), add3(target, add3(l1, l2))

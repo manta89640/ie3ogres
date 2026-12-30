@@ -46,7 +46,7 @@ function 1, 4097 {
             move_sprite 0, 128, 162, 14 &
             op_3081 0, 0 &
         }
-        at_frame 21 {
+        at_frame 23 {
             play_se 2, 1 &
         }
     }
@@ -91,19 +91,19 @@ function 1, 4097 {
             op_3048 "03_cm" &
             set_effect_mode 0, 0 &
         }
-        at_frame 8 {
+        at_frame 12 {
             play_se 2, 4 &
         }
-        at_frame 13 {
+        at_frame 19 {
             play_se 2, 5 &
         }
-        at_frame 21 {
+        at_frame 31 {
             play_se 2, 6 &
         }
-        at_frame 42 {
+        at_frame 61 {
             play_se 2, 7 &
         }
-        at_frame 58 {
+        at_frame 85 {
             set_effect_mode 0, 4 &
             play_se 2, 8 &
         }

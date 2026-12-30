@@ -53,13 +53,13 @@ function 1, 4097 {
             set_effect_pos 5, 0.0, -400.0, 0.0 &
             op_3048 "00_cm" &
         }
-        at_frame 0 {
+        at_frame 24 {
             play_se 2, 1 &
         }
-        at_frame 12 {
+        at_frame 36 {
             play_se 2, 6 &
         }
-        at_frame 26 {
+        at_frame 50 {
             play_se 2, 2 &
         }
     }

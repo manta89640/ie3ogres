@@ -90,7 +90,7 @@ T_FOOT_DROP = 75 / KF   # User lowers cleat squarely down onto ball
 T_STOP = 80 / KF        # DEAD STOP! Sole pins ball (compact rubber knock -> high bell note + banner)
 T_CUT3 = 97 / KF        # Cut 03: bold low-angle hero reveal & Morpho butterfly swarm
 T_ZOOM_DONE = 123 / KF  # Full-body heroic framing reached; subtle chin lift settles
-T_END = 145 / KF        # Tight, kinetic hero hold with sweeping camera & wind-blown hair
+T_END = 161 / KF
 
 CUT_TIMES = [
     ("00", T_CUT0, T_CUT1),

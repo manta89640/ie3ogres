@@ -1,29 +1,5 @@
 #!/usr/bin/env python3
-"""Mod recipe for セブンシードバーン (Seven Seed Burn): Fire (火) TP 30 solo Catch hissatsu.
-
-Deliberate 6-cut choreography (~9.45 s Catch / ~8.45 s Fail; 30 fps motion/camera, 15 fps effects):
-  Shared cuts (00..03, 0.00-6.25 s):
-    00 (Approach & Prayer, 1.65 s): Ball approaches from midfield; keeper plants stance in front of goal,
-                                    bows head, and slowly clasps hands together in solemn prayer.
-    01 (4-then-3 Dark Pods, 2.10 s): Memorable asymmetric reveal — first 4 dark obsidian diamond pods appear
-                                     one-by-one (top-center + 3 viewer's left), dramatic pause, then final 3
-                                     appear one-by-one on viewer's right, holding briefly on all 7 dark pods.
-    02 (Arms Wide & Ignite, 1.45 s): Keeper lifts head, unclasps hands and throws arms wide; TP gauge drains;
-                                     all 7 dark pods crack open and visibly IGNITE into dancing red & purple flames.
-    03 (Converge & Impact, 1.05 s): All 7 blazing flame-seeds sweep inward along curved red & purple fire ribbons
-                                    into the keeper's chest as the ball rockets in; keeper clamps both gloved hands
-                                    squarely onto the ball at chest height (T_IMPACT = 6.12 s).
-  Success branch (case 0: cuts 04, 05):
-    04 (Red & Purple Inferno, 1.60 s): Authentic billowing red & purple anime fire walls, swirling flame vortices,
-                                       and rolling fireballs erupt violently across the entire goal frame while the
-                                       keeper braces wide locking the ball firmly between both hands.
-    05 (Smoky Catch Hold, 1.60 s): Heroic close-medium shot of the keeper standing tall holding the ball squarely
-                                   between both gloved palms at chest height as charcoal-ash smoke curls upward.
-  Failure branch (case 1: cut 04_1, 2.20 s):
-    04_1 (Breakthrough): Same red & purple inferno and double-hand strain, then the ball rips straight through the
-                         flames into the back of the net while knocking the keeper violently sideways onto the turf
-                         with the classic IE3 keeper fail sound.
-"""
+"""Build Seven Seed Burn with a four-then-three summon and separate save and goal endings."""
 
 import argparse
 import math
@@ -65,16 +41,16 @@ GK_Z = -500.0
 BALL_Y_OFFSET = 0.0  # ball00000001.nsbmd waist node has parent=None, so world Y maps 1:1!
 
 # Tight, punchy vanilla-paced anime timeline milestones (seconds)
-T_CUT1 = 0.70
-T_CUT2 = 1.56
-T_CUT3 = 2.22
+T_CUT1 = 0.8
+T_CUT2 = 2.28
+T_CUT3 = 3.26
 
 T_PRAY_START = 0.04
-T_PRAY_CLASP = 0.62
+T_PRAY_CLASP = 0.7
 
-# Asymmetric 4-then-3 seed spawn timestamps compressed into a rhythmic 0.86 s ritual!
+# Asymmetric 4-then-3 seed spawn timestamps
 # Order: 0=top-center, 1=upper-left, 2=mid-left, 3=lower-left  |  4=upper-right, 5=mid-right, 6=lower-right
-SEED_SPAWN_T = [0.74, 0.84, 0.94, 1.04, 1.22, 1.32, 1.42]
+SEED_SPAWN_T = [.84, 1.02, 1.20, 1.38, 1.66, 1.84, 2.02]
 # In DS camera space looking from +Z toward -Z, viewer's LEFT is -X and viewer's RIGHT is +X.
 SEED_REST_POS = [
     [0.0,   27.4, GK_Z + 2.5],   # 0: top-center (above head, near crossbar)
@@ -88,17 +64,17 @@ SEED_REST_POS = [
 # 4 Red + 3 Purple alternating across the 7 seeds (crimson fire + royal purple shadow flames!)
 SEED_COLOR = ["r", "p", "r", "p", "p", "r", "p"]
 
-T_OPEN_START = 1.56
-T_IGNITE = 1.76         # Arms snap wide -> all 7 dark pods burst into dancing red & purple flames!
-T_CONV_START = 2.22     # Immediately at Cut 03 kf 0: all 7 blazing flame-seeds & rocket ball converge!
-T_IMPACT = 2.86         # Ball hits center + keeper clamps both gloved palms onto the ball (t ~ 2.86 s)!
-T_SPLIT = 3.12          # End of shared cuts; branches into 04 (catch) vs 04_1 (fail)
-T_ERUPT_END = 4.18      # Exact instant flames extinguish & ball emits smoke -> immediate portrait camera cut!
-T_END = 4.86            # End of success branch (0.68 s heroic active portrait hold & fade-out)
+T_OPEN_START = T_CUT2
+T_IGNITE = 2.56
+T_CONV_START = T_CUT3
+T_IMPACT = 4.22
+T_SPLIT = 4.62
+T_ERUPT_END = 5.88
+T_END = 6.94
 
-FAIL_DUR = 1.62         # Duration of failure branch 04_1 + 05_1
-FAIL_BREAK_DT = 0.42    # Clean timeline cut boundary (04_1 -> 05_1) right as ball breaks through flames!
-FAIL_NET_DT = 1.44      # Ball blasts past keeper toward goal right as cutscene fades out
+FAIL_DUR = 1.84
+FAIL_BREAK_DT = .60
+FAIL_NET_DT = 1.66
 
 MAIN_CUTS = [
     ("00", k(0.00), k(T_CUT1)),
@@ -494,12 +470,11 @@ def ball_world_at_frame(f):
             jitter = 0.42 * math.sin(dt * 92.0)
             push = smooth(span(dt, 0.0, FAIL_BREAK_DT)) * 2.8
             return [hand[0] + jitter, hand[1] + 0.25 * math.cos(dt * 78.0), hand[2] + 0.4 - push], 950.0, 0.84
-        # High-velocity 12+ u/4sf Goal breakthrough blast straight through the shattered flames!
         start_b = hand_target(F_FAIL_MID - 1)
         u = ease_in(span(dt, FAIL_BREAK_DT, FAIL_DUR), 1.05)
         bx = lerp(start_b[0], 14.0, u)
         by = lerp(start_b[1], 17.5, u)
-        bz = lerp(start_b[2] - 2.4, start_b[2] - 225.0, u)
+        bz = lerp(start_b[2] - 2.4, GK_Z - 64.0, u)
         return [bx, by, bz], 1950.0, 1.30
 
     t = f / KF
@@ -519,7 +494,6 @@ def ball_world_at_frame(f):
         bz = lerp(GK_Z + 175.0, GK_Z + 115.0, u)
         return [bx, by, bz], 2400.0, 1.28
     if f < k(T_IMPACT):
-        # Cut 03 climax: Rocket ball launches immediately at Cut 03 kf 0 and slams into gloves at T_IMPACT (~2.86 s)!
         u = ease_in(span(t, T_CONV_START, T_IMPACT), 1.30)
         return [0.0, lerp(hit_hand[1] + 1.5, hit_hand[1], u), lerp(GK_Z + 115.0, hit_hand[2] + 0.4, u)], 2600.0, 1.32
     if f < k(T_ERUPT_END):
@@ -608,27 +582,25 @@ def camera_at_frame(f):
             return add3(eye, ed), add3(look, ld)
         # Cut 05_1 (Goal breakthrough): CLEAN TIMELINE CUT (ZERO mid-clip teleport!) + massive dual shake!
         u = ease_out(span(dt, FAIL_BREAK_DT, FAIL_DUR), 1.4)
-        eye = [lerp(-36.0, -48.0, u), lerp(11.5, 17.0, u), lerp(GK_Z + 42.0, GK_Z + 12.0, u)]
-        look = [lerp(-4.0, -24.0, u), lerp(12.5, 15.0, u), lerp(GK_Z - 6.0, GK_Z - 28.0, u)]
-        ed, ld = shake_dual(f, F_FAIL_MID, 9.6, 6.4, decay=3.6, length=16)
+        eye = [lerp(-39.0, -47.0, u), lerp(11.5, 17.0, u), lerp(GK_Z + 30.0, GK_Z - 14.0, u)]
+        look = [lerp(-4.0, 5.0, u), lerp(12.5, 15.0, u), lerp(GK_Z - 6.0, GK_Z - 40.0, u)]
+        look = lerp3(look, ball_world_at_frame(f)[0], .65*u)
+        ed, ld = shake_dual(f, F_FAIL_MID, 5.2, 3.6, decay=3.6, length=10)
         return add3(eye, ed), add3(look, ld)
 
     t = f / KF
-    # Cut 00 (0.00-0.70 s): Crisp angled sweep into prayer clasp (100% moving camera!)
     if f < k(T_CUT1):
         u = smooth(span(t, 0.0, T_CUT1))
         eye = [lerp(-34.0, -10.0, u), lerp(15.5, 13.2, u), lerp(GK_Z + 72.0, GK_Z + 42.0, u)]
         look = [lerp(-5.0, 0.0, u), lerp(14.0, 14.8, u), lerp(GK_Z + 6.0, GK_Z + 1.0, u)]
         return eye, look
 
-    # Cut 01 (0.70-1.56 s): HARD CUT to sweeping front-right orbit framing all 7 asymmetric obsidian seeds!
     if f < k(T_CUT2):
         u = smooth(span(t, T_CUT1, T_CUT2))
         eye = [lerp(36.0, -24.0, u), lerp(13.2, 17.2, u), lerp(GK_Z + 48.0, GK_Z + 62.0, u)]
         look = [lerp(2.0, -1.5, u), lerp(15.8, 16.8, u), GK_Z + 1.5]
         return eye, look
 
-    # Cut 02 (1.56-2.22 s): HARD CUT to dynamic front-right sky-roar ignition burst with dual shake!
     if f < k(T_CUT3):
         u = smooth(span(t, T_CUT2, T_CUT3))
         punch = pulse(t, T_IGNITE + 0.06, 0.06, 0.24) * 6.0
@@ -637,7 +609,6 @@ def camera_at_frame(f):
         ed, ld = shake_dual(f, k(T_IGNITE), 6.8, 4.5, decay=2.8, length=10)
         return add3(eye, ed), add3(look, ld)
 
-    # Cut 03 (2.22-3.12 s): HARD CUT to kinetic low-left zoom-in as 7 burning seeds & ball SMASH into gloves!
     if f < k(T_SPLIT):
         u = ease_in(span(t, T_CUT3, T_SPLIT), 1.3)
         eye = [lerp(-44.0, -24.0, u), lerp(16.8, 11.8, u), lerp(GK_Z + 66.0, GK_Z + 38.0, u)]
@@ -645,7 +616,6 @@ def camera_at_frame(f):
         ed, ld = shake_dual(f, k(T_IMPACT), 9.0, 6.0, decay=3.0, length=10)
         return add3(eye, ed), add3(look, ld)
 
-    # Cut 04 (3.12-4.18 s, SUCCESS): HARD CUT to fierce low-right resistance skid tracking + heavy dual shake!
     if f < k(T_ERUPT_END):
         u = span(t, T_SPLIT, T_ERUPT_END)
         skid_z = -12.0 * ease_out(span(t, T_IMPACT, T_IMPACT + 0.44), 1.9) + 2.0 * smooth(span(t, T_IMPACT + 0.82, T_ERUPT_END - 0.04))
@@ -655,7 +625,6 @@ def camera_at_frame(f):
         ed2, ld2 = shake_dual(f, k(T_IMPACT + 0.72), 5.6, 3.8, decay=3.0, length=10)
         return add3(add3(eye, ed1), ed2), add3(add3(look, ld1), ld2)
 
-    # Cut 05 (4.18-4.86 s, SUCCESS END): HARD CUT (ZERO kf-1 teleport!) to crisp heroic 3/4 front-left portrait!
     u = smooth(span(t, T_ERUPT_END, T_END))
     skid_final = -8.0
     eye = [lerp(-24.0, -13.0, u), lerp(13.6, 15.4, u), GK_Z + skid_final + lerp(34.0, 26.5, u)]
@@ -930,7 +899,7 @@ def fire_eruption_effect(eyes):
             dt = fail_dt(mf)
             age = (T_SPLIT - T_IMPACT) + dt
             origin = hand_target(mf) if dt < FAIL_BREAK_DT else hand_target(F_FAIL_0 + k(FAIL_BREAK_DT) - 1)
-            shatter_fade = 1.0 - smooth(span(dt, FAIL_BREAK_DT + 0.06, FAIL_BREAK_DT + 0.65))
+            shatter_fade = 1.0 - smooth(span(dt, FAIL_BREAK_DT, FAIL_BREAK_DT + 0.26))
             if shatter_fade > 0.01:
                 grow = ease_out(span(age, 0.0, 0.26), 1.8)
                 blow = 1.0 + 0.55 * smooth(span(dt, FAIL_BREAK_DT, FAIL_BREAK_DT + 0.45))
@@ -952,8 +921,9 @@ def fire_eruption_effect(eyes):
                 vis_b = smooth(span(dt, FAIL_BREAK_DT, FAIL_BREAK_DT + 0.08)) * (1.0 - smooth(span(dt, FAIL_NET_DT, FAIL_NET_DT + 0.55)))
                 rot_r = author.mul3(author.euler([0, dt * 320, 0]), author.euler([90.0, 0.0, 0.0]))
                 rot_p = author.mul3(author.euler([0, -dt * 260, 0]), author.euler([90.0, 0.0, 0.0]))
-                brk_r.show(ef, bpos, rot_r, [1.0, 1.15, 1.0], 29 * vis_b)
-                brk_p.show(ef, bpos, rot_p, [1.1, 1.25, 1.1], 27 * vis_b)
+                wake = add3(bpos, [0, 0, 4])
+                brk_r.show(ef, wake, rot_r, [.55, .75, .55], 14 * vis_b)
+                brk_p.show(ef, wake, rot_p, [.6, .8, .6], 12 * vis_b)
             continue
 
         t = mf / KF

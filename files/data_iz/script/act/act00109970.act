@@ -123,7 +123,7 @@ function 1, 4097 {
             op_3083 L3, 0, 0 &
             op_3048 "03_cm" &
         }
-        at_frame 2 {
+        at_frame 4 {
             play_se 2, 11 &
         }
     }
@@ -155,13 +155,13 @@ function 1, 4097 {
         at_frame 18 {
             play_se 2, 6 &
         }
-        at_frame 30 {
+        at_frame 38 {
             play_se 2, 7 &
         }
-        at_frame 32 {
+        at_frame 40 {
             play_se 2, 8 &
         }
-        at_frame 52 {
+        at_frame 60 {
             play_se 2, 3 &
         }
     }

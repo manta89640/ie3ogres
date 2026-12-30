@@ -312,8 +312,10 @@ def node_list(rel):
     return api.model_json(rel)["nodes"]
 
 
-def clip_table(ranges, speed):
-    return author.build_ctb([(name, start, end, speed) for name, start, end in ranges])
+def clip_table(ranges, speed, rates=None):
+    rates = rates or {}
+    return author.build_ctb([(name, start, end, speed * rates.get(name[:2], 1))
+                             for name, start, end in ranges])
 
 
 def camera_clip_table(cuts, speed, suffix="cm"):

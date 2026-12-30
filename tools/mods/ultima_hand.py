@@ -1,45 +1,5 @@
 #!/usr/bin/env python3
-"""Mod recipe for アルティマハンド (Ultima Hand): Wood (林) TP 51 Power 90 solo Catch hissatsu.
-
-Tight, punchy Level-5 anime 5-cut choreography (~7.65 s Catch / ~5.95 s Fail;
-30 fps keeper/camera/ball/actively-glowing 3D hand with NSBTA scrolling & live NSBMA color pulse,
-15 fps cosmic emerald dimension, high-speed UV-scrolling light streams, wrist vortex & 3D shards):
-
-  Shared cuts (00..02, 0.00-4.20 s):
-    00 (Incoming Ball Whip & Fist Clench, 0.00-1.25 s):
-       Fast 0.65 s sweep straight down the pitch from the hurtling ball into a tight hero shot
-       of the centered keeper coiling and snapping their right fist shut with shimmering emerald light.
-    01 (Crisp Lunge Step, Arm Alignment & Glowing Hand Eruption, 1.25-2.55 s):
-       Hard cut to dynamic low 3/4 front-right angle; keeper takes ONE crisp centered forward lunge
-       step (+7.5 u) and fires their right arm UP & FORWARD unballing their fist — transforming the
-       sky into a solid cosmic emerald aurora dimension as the silky-smooth, actively glowing emerald
-       5-finger hand bursts from their palm and snaps wide open!
-    02 (Streaming Radiant Light & Thunderous Impact, 2.55-4.20 s):
-       Hard cut to dramatic front-left hero angle showcasing the actively pulsing emerald hand with
-       10 high-speed UV-scrolling streams of light & 10 god-rays pouring out of its fingertips, then
-       snaps to a crisp 3/4 side-clash angle as fullscreen speedlines kick in and the ball smashes
-       squarely onto the front surface of the glowing palm (T_IMPACT = 3.82 s, zero phasing!).
-
-  Success branch (case 0: cuts 03, 04):
-    03 (Sustained Clash -> 5-Finger Curl -> Emphatic DEAD-STOP Hold -> Dissolve, 4.20-6.25 s):
-       Hard cut to tight 3/4 clash angle: 0.38 s grinding collision -> 0.47 s powerful 5-finger curl
-       wrapping tightly around the ball -> 0.65 s emphatic DEAD-STOP hold on the glowing clenched fist
-       (blinding stop flash + crisp lock sound at 5.22 s, speedlines & spin freeze dead!) -> 0.55 s
-       graceful luminous dissipation into swirling emerald light arcs.
-    04 (Iconic "STOPPED!" Keeper Hero Shot, 6.25-7.65 s):
-       Hard cut to clean, naturally proportioned medium 3/4 hero shot of the keeper leaning forward
-       in front of the real goal holding the stopped soccer ball up at chest height in their
-       outstretched right hand with a crisp victory catch glint and triumphant chime.
-
-  Failure branch (case 1: cut 03_1, 0.00-1.75 s local):
-    03_1 (Crystal Fracture -> Supernova Shatter Into 24 Shining Shards & Knockback):
-       Ball grinds violently against the strained palm, bending the fingers back as razor crystal
-       fracture bolts split across the palm; at 0.42 s the hand shatters with a true crystal-glass
-       explosion into 24 tumbling 3D faceted shining shards as the ball rockets through and knocks
-       the keeper violently airborne!
-
-Run with --dry-run for animation packs only, or run without arguments and then `make mod`.
-"""
+"""Build Ultima Hand with a sustained catch, transfer to the keeper and alternate shatter."""
 
 import argparse
 import math
@@ -110,33 +70,32 @@ GK_Z = -500.0
 
 # ---------------------------------------------------------------- tight, punchy Level-5 master timeline (seconds)
 
-T_CUT1 = 0.76           # Cut 00 -> Cut 01 boundary
-T_CUT2 = 1.50           # Cut 01 -> Cut 02 boundary (snappy reveal of giant hand before fast ball rush!)
+T_CUT1 = 0.94
+T_CUT2 = 2.0
 
 T_COIL_START = 0.02     # Keeper coils immediately as camera whips from ball to keeper
-T_COIL_PEAK = 0.72      # Right fist snapped shut with emerald spiral flare
+T_COIL_PEAK = 0.86
 
-T_STEP_START = 0.78     # Crisp single forward lunge begins right after Cut 01 hard cut
-T_STEP_PLANT = 0.96     # Front cleat slams down into grounded forward lunge (+7.5 u)
-T_EMIT = 0.98           # Right arm rockets UP & FORWARD unballing fist -> emerald sky & glowing hand erupt!
-T_HAND_OPEN = 1.36      # Giant glowing hand explodes to heroic scale with all 5 fingers snapped wide open
+T_STEP_START = 0.96
+T_STEP_PLANT = 1.22
+T_EMIT = 1.24
+T_HAND_OPEN = 1.76
 
-T_SHOT_RUSH = 1.94      # Cut 02 -> Cut 03 clean timeline cut: speedlines SNAP ON & ball rockets into palm!
-T_IMPACT = 2.30         # Ball SMASHES squarely onto the front surface of the glowing palm!
-T_SPLIT = 2.74          # Branch point (0.44 s explosive initial impact recoil before outcome cut)
+T_SHOT_RUSH = 2.6
+T_IMPACT = 3.0
+T_SPLIT = 3.54
 
-# Success milestones (Cut 04: 2.74 -> 4.18 s; Cut 05: 4.18 -> 4.80 s)
-T_CURL_START = 3.32     # Fierce sustained ball-vs-palm clash before all 5 fingers SNAP shut!
-T_CURL_CLOSED = 3.50    # Lightning-fast 0.18 s bear-trap curl slams shut — THAT snap kills the shot dead!
-T_DEAD_STOP = 3.50      # INSTANT DEAD-STOP on finger closure: shockwave, clench SFX, speedlines & spin snap to ZERO!
-T_DISSIPATE_START = 3.74  # Crisp dead-stop hold on the glowing clenched fist before immediate active pull-in!
-T_DISSIPATE_END = 4.16  # Hand & emerald sky dissolve cleanly into swirling emerald arcs
-T_SUCC_HOLD = 4.18      # Cut 05 begins: clean, naturally-proportioned 3/4 hero shot of keeper + stopped ball!
-T_CATCH_SNAP = 4.26     # Crisp victory catch glint & triumphant chime!
-T_END = 4.80            # End of success branch (0.62 s active iconic "STOPPED!" finish)
+T_CURL_START = 4.2
+T_CURL_CLOSED = 4.56
+T_DEAD_STOP = T_CURL_CLOSED
+T_DISSIPATE_START = 4.84
+T_DISSIPATE_END = 5.54
+T_SUCC_HOLD = 5.6
+T_CATCH_SNAP = 5.74
+T_END = 6.66
 
 # Failure milestones (local seconds after T_SPLIT)
-FAIL_DUR = 1.86
+FAIL_DUR = 2.06
 FAIL_CRACK_DT = 0.30    # Razor crystal crack sound + blazing palm fracture lightning
 FAIL_SHATTER_DT = 0.60  # True crystal-glass explosion + 24 tumbling 3D shining shards!
 FAIL_NET_DT = 1.62      # Ball rockets straight through into the goal net
@@ -383,6 +342,7 @@ def _keeper_pose_fail(dt):
         base["chest_r"][0] -= 12.0 * s + jitter
         return base
 
+    dt = lerp(FAIL_SHATTER_DT, FAIL_DUR, span(dt, FAIL_SHATTER_DT + .12, FAIL_DUR))
     u = span(dt, FAIL_SHATTER_DT, FAIL_DUR)
     u_blast = ease_out(u, 1.35)
     u_whip = ease_out(span(dt, FAIL_SHATTER_DT, FAIL_SHATTER_DT + 0.16), 2.2)
@@ -763,7 +723,6 @@ def camera_at_frame(f):
     if not is_fail_frame(f):
         t = f / KF
         if f < k(T_CUT1):
-            # Cut 00 (0.76 s): Smooth whip from midfield ball down into tight fist-clench hero framing!
             u_whip = smooth(span(t, 0.0, 0.56))
             u_push = smooth(span(t, 0.56, T_CUT1))
             bpos = ball_pos_at(f)
@@ -778,7 +737,6 @@ def camera_at_frame(f):
             return add3(eye, ed), add3(look, ld)
 
         if f < k(T_CUT2):
-            # Cut 01 (0.74 s): HARD CUT to low 3/4 front-right angle -> snappy pull-back revealing lunge & glowing hand!
             u_coil = smooth(span(t, T_CUT1, T_EMIT))
             u_pull = ease_out(span(t, T_EMIT, T_CUT2), 1.9)
             eye = [
@@ -796,14 +754,12 @@ def camera_at_frame(f):
             return add3(add3(eye, ed1), ed2), add3(add3(look, ld1), ld2)
 
         if f < k(T_SHOT_RUSH):
-            # Cut 02 (0.44 s): HARD CUT to dramatic front-left hero showcase of glowing hand & pouring light streams!
             u = smooth(span(t, T_CUT2, T_SHOT_RUSH))
             eye = lerp3([44.0, 17.5, -366.0], [26.0, 20.5, -384.0], u)
             look = lerp3([-1.5, 23.0, GK_Z + 36.0], [-1.5, 23.5, GK_Z + 38.0], u)
             return eye, look
 
         if f < k(T_SPLIT):
-            # Cut 03 (0.80 s): CLEAN TIMELINE CUT to crisp 3/4 side-right clash angle as speedlines fire & ball SMASHES palm!
             u_imp = smooth(span(t, T_SHOT_RUSH, T_SPLIT))
             eye = lerp3([-68.0, 20.5, -398.0], [-52.0, 22.0, -418.0], u_imp)
             _, _, _, _, palm_front, _, _, _, _, _ = hand_state_at(f)
@@ -815,7 +771,6 @@ def camera_at_frame(f):
             return eye, look
 
         if f < k(T_SUCC_HOLD):
-            # Cut 04 (1.44 s — SUCCESS): HARD CUT to high-left clash angle -> bear-trap punch-in -> dead-stop jolt -> dissolve!
             u_clash = smooth(span(t, T_SPLIT, T_CURL_START))
             u_curl = ease_out(span(t, T_CURL_START, T_CURL_CLOSED), 2.1)
             u_hold = smooth(span(t, T_CURL_CLOSED, T_DISSIPATE_START))
@@ -836,7 +791,6 @@ def camera_at_frame(f):
             ed, ld = shake_dual(f, k(T_DEAD_STOP), 7.2, 4.6, decay=2.8, length=9)
             return add3(eye, ed), add3(look, ld)
 
-        # Cut 05 (0.62 s — SUCCESS): HARD CUT to clean medium 3/4 front-left hero shot of keeper holding stopped ball!
         u = smooth(span(t, T_SUCC_HOLD, T_END))
         eye = lerp3([28.0, 14.8, -444.0], [16.0, 16.2, -456.0], u)
         bpos = right_catch_ball_at(f)
@@ -849,10 +803,11 @@ def camera_at_frame(f):
     u_strain = smooth(span(dt, 0.0, FAIL_SHATTER_DT))
     u_after = ease_out(span(dt, FAIL_SHATTER_DT, FAIL_DUR), 1.7)
     eye = lerp3([50.0, 20.5, -402.0], [36.0, 19.5, -394.0], u_strain)
-    eye = lerp3(eye, [-28.0, 24.5, -346.0], u_after)
+    eye = lerp3(eye, [62.0, 24.5, -462.0], u_after)
     look = lerp3([HAND_PALM_HERO[0], HAND_PALM_HERO[1], HAND_PALM_HERO[2]], [14.0, 18.0, GK_Z + 12.0], u_after)
+    look = lerp3(look, ball_pos_at(f), .67*u_after)
     ed1, ld1 = shake_dual(f, F_FAIL_0 + k(FAIL_CRACK_DT), 4.6, 2.8, decay=2.4, length=8)
-    ed2, ld2 = shake_dual(f, F_FAIL_0 + k(FAIL_SHATTER_DT), 9.6, 5.8, decay=3.8, length=16)
+    ed2, ld2 = shake_dual(f, F_FAIL_0 + k(FAIL_SHATTER_DT), 5.6, 3.4, decay=3.8, length=10)
     return add3(add3(eye, ed1), ed2), add3(add3(look, ld1), ld2)
 
 
@@ -1191,8 +1146,8 @@ def build_eff3_pac():
                 sc_c = lerp(0.35, 1.45, ease_out(u, 2.0)) * (1.0 if dt < FAIL_SHATTER_DT else 1.35)
                 set_part(f"crk{i}", ef, cpos, author.euler([0.0, 0.0, ang_z]), sc_c, 29)
 
-        if burst <= dt <= FAIL_SHATTER_DT + 0.62:
-            u = span(dt, burst, FAIL_SHATTER_DT + 0.62)
+        if burst <= dt <= FAIL_SHATTER_DT + 0.28:
+            u = span(dt, burst, FAIL_SHATTER_DT + 0.28)
             set_part("sh_core", ef, shatter_center, kit.billboard(shatter_center, eye, spin=u * 210.0),
                      lerp(0.60, 3.4, ease_out(u, 2.4)), 29 * (1.0 - ease_in(u, 1.45)))
             set_part("sh_ring", ef, shatter_center, author.euler([0.0, 0.0, u * 140.0]),
@@ -1607,7 +1562,6 @@ def build_eff5_pac():
         bpos = ball_pos_at(mf)
         _, _, _, palm, _, _, _, _, _, _ = hand_state_at(mf)
 
-        # ---- PHASE 1: GIANT CLENCHED HAND DISSOLVING INTO DENSE REFINED ENERGY (5.38..6.05 s) ----
         if t < T_SUCC_HOLD:
             u = span(t, T_DISSIPATE_START - 0.10, T_SUCC_HOLD)
             env = math.sin(min(1.0, u * 3.8) * math.pi * 0.5) * (1.0 - 0.18 * ease_in(span(u, 0.72, 1.0), 1.3))
@@ -1656,7 +1610,6 @@ def build_eff5_pac():
                 set_part(nm, ef, [wx, wy, wz], author.euler([0.0, yaw, 0.0]),
                          [0.85, lerp(0.65, 1.35, u_w), 0.85], 23 * env * life_w)
 
-        # ---- PHASE 2: CUT 04 REFINED ENERGY AFTERGLOW & DISPERSION FROM KEEPER'S HAND (6.05..7.45 s) ----
         else:
             u4 = span(t, T_SUCC_HOLD, T_END - 0.04)
             # Crisp delayed outer mystic halo ring + subtle ground ripple radiating from Endou's stance!

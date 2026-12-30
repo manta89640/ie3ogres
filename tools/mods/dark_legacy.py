@@ -27,7 +27,7 @@ KABEYAMA = 3
 REPLACED = 117  # モグラフェイント (keeps ザ・ウォール Lv 1 on Kabeyama)
 
 KF = 30.0
-SPEED = 0.5  # Vanilla-grade 30 fps timebase; compact 5.60 s runtime keeps all 3 effect pacs well within DS RAM!
+SPEED = 0.5
 
 
 def k(seconds):
@@ -42,29 +42,29 @@ def snap(seconds):
 T_LIFT = snap(0.36)       # Pelvis shifts over left foot -> sky-high right knee stomp apex (facing goal +Z)
 T_STOMP = snap(0.56)      # Thunderous stomp slams turf -> post-impact compression + void shockwave blasts ball up
 T_CUT1 = snap(1.16)       # Cut 01: Active wide-stance surge; 5 spiralling void swirls fan open rapidly
-T_SWIRL0 = snap(1.22)     # First swirl opens (5 swirls cascade at 0.085 s spacing!)
-SWIRL_STEP = 0.085
-T_TURN = snap(1.76)       # Crisp 180° turnaround (back now facing the goal +Z!)
-T_CUT2 = snap(2.10)       # Cut 02: Deep compression crouch -> left-knee drive + right-leg turf push-off!
-T_COMPRESS = snap(2.24)   # Deepest crouch compression (hips, knees & ankles loaded)
-T_LEAP = snap(2.34)       # Left knee drives skyward while right foot pushes firmly against turf -> 5 orbs launch inward!
-T_TOEOFF = snap(2.46)     # Right toes leave turf LAST (seamless IK -> FK blend, zero boot teleport!)
-T_CUT3 = snap(2.90)       # Cut 03: Tight hero close-up — orbs slam into final merge as thigh whips & knee snaps!
-T_COCK = snap(3.04)       # Coiled tight: right heel folded to glutes, left leg elevated
-T_ACCEL = snap(3.18)      # Waist + chest fire first, thigh whips upward while lower leg lags (proximal-to-distal whip!)
-T_IMPACT = snap(3.30)     # Explosive 3-4 kf snap into ball contact!
+T_SWIRL0 = snap(1.22)     # First swirl opens
+SWIRL_STEP = 0.13
+T_TURN = snap(2.00)
+T_CUT2 = snap(2.60)
+T_COMPRESS = snap(2.74)
+T_LEAP = snap(2.84)
+T_TOEOFF = snap(2.96)
+T_CUT3 = snap(3.40)
+T_COCK = snap(3.54)
+T_ACCEL = snap(3.68)
+T_IMPACT = snap(3.80)
 T_CONTACT = T_IMPACT
-T_ABSORB = snap(3.56)     # End of 0.26 s live hit-stop -> explosive ball launch inside the void beam!
-T_ABSORBED = snap(3.64)
-T_BURST = snap(3.34)
-T_BURST_END = snap(3.48)
-T_PRESSURE = snap(3.56)   # Peak live-tension hit-stop release!
-T_FOLLOW = snap(3.74)     # Violent follow-through blasting boot THROUGH the detonating singularity
-T_CUT4 = snap(3.84)       # Cut 04: Beam + streaking dark-void ball erupt directly off his boot while airborne!
-T_HANG = snap(4.24)       # Violent midair recoil pushback right beside the erupting muzzle!
-T_CUT5 = snap(4.64)       # Cut 05: Dynamic chase framing of the surging dark beam & streaking ball + athletic landing!
-T_LAND = snap(5.10)       # Grounded staggered forearm -> back -> hip absorption + active recoil settle!
-T_END = snap(5.60)        # Crisp 5.60 s total runtime (dead-center of 5.0-6.2 s vanilla benchmark!)
+T_ABSORB = T_CONTACT + 2 / KF
+T_ABSORBED = T_CONTACT + 8 / KF
+T_BURST = snap(3.84)
+T_BURST_END = snap(3.98)
+T_PRESSURE = snap(4.06)
+T_FOLLOW = snap(4.24)
+T_CUT4 = snap(4.34)
+T_HANG = snap(4.74)
+T_CUT5 = snap(5.14)
+T_LAND = snap(5.60)
+T_END = snap(6.10)
 
 CUT_TIMES = [
     ("00", 0.00, T_CUT1),
@@ -105,17 +105,13 @@ def ball_path(t):
         tremble = 0.25 * math.sin(t * 78.0) * pulse(t, T_CONTACT - 0.08, 0.05, 0.08)
         y = lerp(IMPACT[1] + 2.5, IMPACT[1], smooth(span(t, T_CUT2, T_CUT3 + 0.12))) + hover + tremble
         return [x + tremble * 0.6, y, z]
-    if t < T_PRESSURE:
-        # Live hit-stop: ball trembles intensely under crushing boot compression before blasting off!
-        u_h = span(t, T_CONTACT, T_PRESSURE)
-        amp = lerp(0.28, 0.58, u_h)
-        push = 2.4 * (u_h ** 1.4)
-        return add3(add3(IMPACT, scale3(BEAM_DIR, push)),
-                    [amp * math.sin(t * 118.0), amp * 0.8 * math.cos(t * 134.0), 0.0])
-    # Explosive monotonic acceleration straight downfield along BEAM_DIR inside the void beam (42 -> 76 u/4sf)!
-    dt = t - T_PRESSURE
-    dist = 2.4 + 275.0 * dt + 105.0 * dt * dt
-    return add3(IMPACT, scale3(BEAM_DIR, dist))
+    return list(IMPACT)
+
+
+def beam_head(t):
+    age = max(0, t - T_CUT4)
+    distance = 18 + 104 * age + 4.5 * age * age
+    return add3(IMPACT, scale3(BEAM_DIR, distance))
 
 
 def ball_track():
@@ -130,30 +126,18 @@ def ball_track():
             rate = 580.0
         elif t < T_IMPACT:
             rate = lerp(580.0, 1200.0, span(t, T_CUT3, T_IMPACT))
-        elif t < T_PRESSURE:
-            rate = lerp(1200.0, 1950.0, span(t, T_IMPACT, T_PRESSURE))
         else:
-            rate = lerp(2100.0, 3200.0, span(t, T_PRESSURE, T_END))
+            rate = lerp(1200, 1950, span(t, T_IMPACT, T_ABSORBED))
         angle += rate / KF
-        spin.append(author.euler([angle % 360.0, (angle * 0.45) % 360.0, 0.0]))
+        spin.append(author.euler([angle % 360, angle * .45 % 360, 0]))
         if t < T_CUT3:
-            pop = pulse(t, T_STOMP + 0.03, 0.03, 0.12)
-            scale.append([1.0 - 0.18 * pop, 1.0 + 0.36 * pop, 1.0 - 0.18 * pop])
-        elif t < T_PRESSURE:
-            # Progressive heavy pancake squash during live hit-stop (up to ~2.7x aspect!)
-            u_sq = span(t, T_IMPACT - 0.02, T_PRESSURE)
-            env = smooth(span(u_sq, 0.0, 0.30)) * (0.85 + 0.15 * math.sin(u_sq * math.pi * 2.5))
-            along = lerp(1.0, 0.48, env)
-            perp = 1.0 / math.sqrt(max(0.25, along))
-            scale.append([perp, perp, along])
+            pop = pulse(t, T_STOMP + .04, .03, .15)
+            scale.append([1 - .18*pop, 1 + .36*pop, 1 - .18*pop])
         else:
-            # Crisp 90-degree squash-to-stretch flip into high-speed dark-void missile!
-            s_vec = kit.ball_impact_scale(t, T_IMPACT, squash=2.45, stretch=1.95,
-                                          hold=(T_PRESSURE - T_IMPACT), launch_dur=0.28, axis="z")
-            # Sustain strong aerodynamic missile elongation across Cuts 04-05!
-            sustain = smooth(span(t, T_PRESSURE + 0.12, T_CUT4 + 0.15))
-            flight_s = [0.78, 0.78, 1.72]
-            scale.append(lerp3(s_vec, flight_s, sustain))
+            depth = 1 - .48 * smooth(span(t, T_IMPACT - 1/KF, T_ABSORB))
+            radius = 1 / math.sqrt(depth)
+            remaining = 1 - smooth(span(t, T_ABSORB, T_ABSORBED))
+            scale.append(scale3([radius, radius, depth], remaining))
     return pos, spin, scale
 
 
@@ -611,23 +595,17 @@ def camera_at(t):
         return eye, add3([0.0, lerp(26.0, 29.5, push), 4.5], jl)
 
     if f < k(T_CUT5):
-        # Cut 04 (Panel 5A): Tight violent muzzle eruption framing Kabeyama recoiling as ball & beam tear away!
         u = span(t, T_CUT4, T_CUT5)
         je, jl = kit.shake_dual(f, k(T_CUT4), 4.4, 3.4, decay=2.8, length=12)
-        bp = ball_path(t)
-        eye = add3([lerp(-36.0, -28.0, smooth(u)), lerp(26.0, 32.0, smooth(u)), lerp(-30.0, -44.0, smooth(u))], je)
-        target = add3([0.0, lerp(28.0, 22.0, u), lerp(36.0, min(190.0, bp[2] * 0.72), smooth(u))], jl)
-        return eye, target
+        eye = add3(lerp3([-36, 26, -30], [-46, 32, -24], smooth(u)), je)
+        return eye, add3(lerp3(IMPACT, beam_head(t), .45 * smooth(u)), jl)
 
-    # Cut 05 (Panel 5B): Bold cross-angle chase tracking the streaking dark-void ball & roaring beam downfield!
     u = span(t, T_CUT5, T_END)
-    je1, jl1 = kit.shake_dual(f, k(T_CUT5), 2.8, 2.2, decay=2.4, length=9)
-    je2, jl2 = kit.shake_dual(f, k(T_LAND), 2.2, 1.8, decay=2.2, length=7)
-    je, jl = add3(je1, je2), add3(jl1, jl2)
-    bp = ball_path(t)
-    eye = add3([lerp(42.0, 24.0, smooth(u)), lerp(20.0, 30.0, u), lerp(16.0, 145.0, ease_in(u, 1.25))], je)
-    target = add3([0.0, lerp(22.0, 15.0, u), lerp(135.0, min(420.0, bp[2]), smooth(u))], jl)
-    return eye, target
+    je, jl = kit.shake_dual(f, k(T_CUT5), 2.8, 2.2, decay=2.4, length=9)
+    head = beam_head(t)
+    eye = add3(head, lerp3([68, -9, -64], [37, 8, 28], smooth(u)))
+    target = add3(head, [0, 0, -9*(1-u)])
+    return add3(eye, je), add3(target, jl)
 
 
 def camera_roll(t):
@@ -1128,9 +1106,9 @@ def void_beam_effect(eyes):
 
         # Beam erupts DIRECTLY out of IMPACT (right off his kicking boot!) and hurtles downfield toward the distant goal!
         beam_origin = IMPACT
-        head_dist = 18.0 + 104.0 * dt + 4.5 * dt * dt
+        head_pos = beam_head(t)
+        head_dist = math.dist(head_pos, beam_origin)
         tail_dist = max(0.0, head_dist - BEAM_MAX_LEN)
-        head_pos = add3(beam_origin, scale3(BEAM_DIR, head_dist))
 
         len_s = min(1.0, max(0.08, head_dist / BEAM_MAX_LEN))
         rad_s = lerp(0.74, 1.06, ease_out(span(dt, 0.0, 0.16), 1.8)) + 0.04 * math.sin(t * 32.0)

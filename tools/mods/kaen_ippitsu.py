@@ -53,22 +53,22 @@ def k(seconds):
     return round(seconds * KF)
 
 
-T_PIVOT_SET  = 9 / KF
-T_SPIN_PEAK  = 48 / KF
-T_PLANT_L    = 54 / KF
-T_CUT1       = 60 / KF
+T_PIVOT_SET = 11 / KF
+T_SPIN_PEAK = 62 / KF
+T_PLANT_L = 69 / KF
+T_CUT1 = 76 / KF
 
-T_LIFTOFF    = 68 / KF
-T_WHIP_START = 90 / KF
-T_CUT2       = 98 / KF
+T_LIFTOFF = 84 / KF
+T_WHIP_START = 110 / KF
+T_CUT2 = 118 / KF
 
-T_IMPACT     = 100 / KF
-T_HITSTOP    = 108 / KF
-T_BURST_END  = 115 / KF
-T_CUT3       = 120 / KF
+T_IMPACT = 120 / KF
+T_HITSTOP = 128 / KF
+T_BURST_END = 135 / KF
+T_CUT3 = 140 / KF
 
 ARC_SPEED    = 0.70
-T_END        = 156 / KF
+T_END = 176 / KF
 ARC_START    = 0.27
 ARC_ENTRY_RATE = 0.92
 
@@ -99,11 +99,11 @@ def ball_frame_info(f):
     return True, (f - SC_BASE) / KF
 
 
-SHOT_P1 = [68.0, 78.0, 185.0]
-SHOT_P2 = [38.0, 148.0, 500.0]
-GOAL_TARGET = [-22.0, 18.0, 890.0]
+SHOT_P1 = [60.0, 76.0, 118.0]
+SHOT_P2 = [34.0, 134.0, 300.0]
+GOAL_TARGET = [-18.0, 17.0, 522.0]
 # End the cut short of the keeper with the final tangent aimed through the goal.
-SHOT_P3 = lerp3(SHOT_P2, GOAL_TARGET, span(805.0, SHOT_P2[2], GOAL_TARGET[2]))
+SHOT_P3 = lerp3(SHOT_P2, GOAL_TARGET, span(452.0, SHOT_P2[2], GOAL_TARGET[2]))
 
 
 def make_shot_curve(impact_pos):
@@ -147,7 +147,7 @@ def shot_progress(t):
 
 def arc_camera_eye(progress):
     u = span(progress, ARC_START, 1.0)
-    eye = lerp3([-115.0, 90.0, 60.0], [-195.0, 78.0, 330.0], u)
+    eye = lerp3([-108, 88, 28], [-153, 72, 193], u)
     eye[1] -= 58.0 * u * (1.0 - u)
     return eye
 

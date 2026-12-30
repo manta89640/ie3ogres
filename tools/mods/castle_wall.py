@@ -80,22 +80,22 @@ def k(seconds):
 
 # Normal Block (4 cuts: 00 -> 01 -> 02 -> 03; Cut 03 unites wall rise + user turn + opponent knockback & fall in ONE shot!)
 T_CUT1 = 27 / KF        # 0.90s: End of opponent dribble cycles; begin zoom to perpendicular user
-T_CUT2 = 52 / KF        # 1.73s: End of perpendicular glance (<1.80s DRIB_LEN -> zero mid-stride freeze!)
-T_STOMP_PEAK = 61 / KF  # 2.03s: High knee-lift & anticipation coil apex
-T_STOMP_HIT = 65 / KF   # 2.17s: Explosive downward boot slam!
-T_CUT3 = 77 / KF        # 2.57s: Begin unified continuous hero shot: trench -> wall rise -> knockback -> fall!
-T_TRENCH_START = 78 / KF  # 2.60s: Straight fissure tears open from user's boot across lane
-T_WALL_RISE = 81 / KF   # 2.70s: Grey-brick castle wall begins heaving out of split earth
-T_OPP_KNOCK = 90 / KF   # 3.00s: Wall bursts up in opponent's face -> shockwave blasts opponent backward!
-T_WALL_PEAK = 100 / KF  # 3.33s: Wall hits slight overshoot peak
-T_WALL_SETTLE = 105 / KF  # 3.50s: Wall settles solid onto foundation
-T_OPP_LAND = 110 / KF   # 3.67s: Opponent crashes flat onto pitch turf with dust burst & thud
-T_BLOCK_END = 136 / KF  # 4.53s: Crisp vanilla-paced monumental hero hold & fade-out
+T_CUT2 = 54 / KF
+T_STOMP_PEAK = 67 / KF
+T_STOMP_HIT = 72 / KF
+T_CUT3 = 84 / KF
+T_TRENCH_START = 85 / KF
+T_WALL_RISE = 90 / KF
+T_OPP_KNOCK = 102 / KF
+T_WALL_PEAK = 113 / KF
+T_WALL_SETTLE = 118 / KF
+T_OPP_LAND = 122 / KF
+T_BLOCK_END = 148 / KF
 
 # Shoot Block unique cuts: 00_1 (incoming shot), 01_1 (zoom to user), 03_1 (clean wall rise), 04_1 (ball slams & spins!)
 T_SB0_DUR = 24 / KF     # 0.80s: 00_1 incoming shot duration
-T_SB1_DUR = 24 / KF     # 0.80s: 01_1 zoom to perpendicular user duration
-T_SB3_DUR = 32 / KF     # 1.07s: 03_1 clean wall rise + two-step turn duration
+T_SB1_DUR = 28 / KF
+T_SB3_DUR = 38 / KF
 T_SB4_HIT = 12 / KF     # 0.40s: 04_1 local time: ball slams squarely into center of wall
 T_SB4_PULL = 26 / KF    # 0.87s: 04_1 local time: camera pulls to heroic wide-front spin hold
 T_SB4_END = 52 / KF     # 1.73s: 04_1 local end (total SB ~ 5.23s!)

@@ -33,15 +33,15 @@ def k(seconds):
 
 
 T_START, T_FINAL_STRIDE, T_PLANT, T_COCKED, T_SWING, T_CONTACT = 0.24, 0.78, 0.94, 1.02, 1.10, 1.26
-PULSES = (T_CONTACT + 0.08, T_CONTACT + 0.16)
-T_RELEASE = T_CONTACT + 0.24
+PULSES = (T_CONTACT + .15, T_CONTACT + .36)
+T_RELEASE = T_CONTACT + .52
 T_SKID = T_RELEASE + 0.18
 T_LAND = T_RELEASE + 0.36
 CUTS = [
-    ("00", 8, 24),
-    ("01", 24, 60),
-    ("02", 60, 84),
-    ("03", 84, 110),
+    ("00", 0, 24),
+    ("01", 24, 66),
+    ("02", 66, 90),
+    ("03", 90, 120),
 ]
 CUT_TIMES = [(nn, a / KF, b / KF) for nn, a, b in CUTS]
 CUT_MAP = {nn: (a, b) for nn, a, b in CUT_TIMES}
@@ -67,7 +67,7 @@ def ball_path(t):
         return add3(HIT, [0.0, 0.0, drive(t)])
     a = t - T_RELEASE
     height = HIT[1] + 5.0 * ease_out(a / 2.20, 2.2)
-    return [0.0, height, drive(T_RELEASE) + 520.0 * a + 150.0 * a * a]
+    return [0.0, height, drive(T_RELEASE) + 170.0 * a + 17.0 * a * a]
 
 
 
@@ -421,10 +421,10 @@ def camera_at(cut_nn, f):
         look = [jl[0], b[1] + 0.8 + jl[1], b[2] - 8.0 + jl[2]]
         return eye, look
     b0 = ball_path(a)
-    chase_z = b0[2] + (b[2] - b0[2]) * 0.42
+    chase_z = b0[2] + (b[2] - b0[2]) * 0.82
     je, jl = kit.shake_dual(f, CUTS[3][1], 3.0, 2.0, decay=2.2, length=7)
     eye = [lerp(56.0, 20.0, u) + je[0], b[1] + lerp(16.0, 4.0, u) + je[1], chase_z - lerp(52.0, 22.0, u) + je[2]]
-    look = [jl[0], b[1] + 0.5 + jl[1], b[2] + 95.0 + jl[2]]
+    look = [jl[0], b[1] + 0.5 + jl[1], b[2] + 12.0 + jl[2]]
     return eye, look
 
 

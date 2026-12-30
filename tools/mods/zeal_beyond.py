@@ -20,12 +20,12 @@ SLOT, ACT, BANK = 492, 109730, "3D_9730"
 CROSS, ASCEND, AWAKEN = 91, 101, 119
 TUCK, EXTEND, HIT, RELEASE = 173, 176, 181, 188
 TRACK, RUSH, END = RELEASE+12, RELEASE+26, RELEASE+44
-CUTS = [("00", 26, 43), ("01", 44, 65), ("02", 72, 100), ("03", 101, 123),
-        ("04", 144, 159), ("05", 164, TRACK-1), ("06", TRACK, RUSH-1), ("07", RUSH, END)]
+CUTS = [("00", 5, 43), ("01", 44, 65), ("02", 66, 100), ("03", 101, 130),
+        ("04", 138, 159), ("05", 160, TRACK-1), ("06", TRACK, RUSH-1), ("07", RUSH, END)]
 FRAMES = END + 1
 IMPACT = [-1.8, 62, 12]
 SOLE = [0, -1.785, 1.15]
-FLIGHT_SPEED = 20.0
+FLIGHT_SPEED = 8.0
 EFFECTS = {1: range(6), 2: range(1, 6), 3: range(5, 8), 4: range(3, 6)}
 HEAD = ["head", "chest", "waist", "root"]
 
@@ -322,31 +322,29 @@ def ball(f):
         push = 2.0 * ramp(f, HIT, RELEASE)
         return add3(IMPACT, [0, 0, push])
     df = f - RELEASE
-    return add3(IMPACT, [0, 0, 2.0 + 16.5 * df + 0.16 * df * df])
+    return add3(IMPACT, [0, 0, 2.0 + FLIGHT_SPEED * df + .04 * df * df])
 
 
 def camera(f):
     z = stride(f)
     if f < 44:
-        u = span(f, 26, 44)
+        u = span(f, 5, 44)
         return [-22 + 16*u, 4 + 5*u, z+18+24*u], [0, 5.6+6.0*u, z+4.5-1.5*u]
     if f < 66:
         u = ease_out(span(f, 44, 66), 1.6)
         return [18-12*u, 16+4*u, z+22-6*u], [0, 19.0-.6*u, z+1]
     if f < 101:
-        u = span(f, 72, 101)
+        u = span(f, 66, 101)
         je, jl = kit.shake_dual(f, CROSS, 2.2, 1.6, decay=2.0, length=8)
         return add3([28 - 44*u, 14 - 11*u, 46 - 10*u], je), add3([0, 14 + 3*u, 0], jl)
     if f < 135:
-        # Cut 03 (101..123): continuous upward tracking orbit + awakening shake (zero camera freeze!)
-        u = span(f, 101, 123)
+        u = span(f, 101, 130)
         y = lift(f)
         je, jl = kit.shake_dual(f, AWAKEN, 3.0, 2.4, decay=2.2, length=8)
         eye = add3([-36 + 54*u, 10 + 36*u, 38 + 48*u], je)
         return eye, add3([0, 14 + y*.95, 0], jl)
     if f < 160:
-        # Cut 04 (144..159): bold real angle cut (high-right hero framing) into unfolding coil!
-        u = span(f, 144, 159)
+        u = span(f, 138, 159)
         eye = [32 - 14*u, lift(f) + 22 - 8*u, 22 + 18*u]
         return eye, [0, lift(f) + 18 - 3*u, 1]
     if f < TRACK:
@@ -365,30 +363,28 @@ def camera(f):
         # Cut 06 (200..214): bold right-side high-speed chase!
         u = span(f, TRACK, RUSH)
         je, jl = kit.shake_dual(f, TRACK, 2.8, 2.2, decay=2.2, length=8)
-        b0 = ball(TRACK)
-        eye = add3([52 - 18*u, 60 + 8*u, b0[2] + 35 + 160*u], je)
+        eye = add3([52 - 18*u, 60 + 8*u, b[2] + 35 - 44*u], je)
         target = add3([0, 62, b[2] + 10*u], jl)
         return eye, target
     # Cut 07 (215..232): bold cross-side comet finale!
     u = span(f, RUSH, END)
     je, jl = kit.shake_dual(f, RUSH, 2.4, 1.8, decay=2.2, length=7)
-    b0 = ball(RUSH)
-    eye = add3([-46 + 22*u, 54 + 12*u, b0[2] + 120 + 210*u], je)
-    target = add3([0, 62, b[2] + 18*u], jl)
+    eye = add3([-46 + 22*u, 54 + 12*u, b[2] + 68 - 42*u], je)
+    target = add3([0, 62, b[2] + 6*u], jl)
     return eye, target
 
 
 def roll(f):
     if f < 44:
-        return lerp(-4.0, 6.0, span(f, 26, 44))
+        return lerp(-4.0, 6.0, span(f, 5, 44))
     if f < 66:
         return lerp(8.0, -6.0, span(f, 44, 66))
     if f < 101:
-        return lerp(-10.0, 14.0, span(f, 72, 101))
+        return lerp(-10.0, 14.0, span(f, 66, 101))
     if f < 135:
-        return lerp(16.0, -18.0, span(f, 101, 123))
+        return lerp(16.0, -18.0, span(f, 101, 130))
     if f < 160:
-        return lerp(-14.0, 16.0, span(f, 144, 159))
+        return lerp(-14.0, 16.0, span(f, 138, 159))
     if f < TRACK:
         return lerp(-22.0, 18.0, smooth(span(f, 164, RELEASE)))
     if f < RUSH:

@@ -349,7 +349,7 @@ def colonnade():
 def heaven_scene():
     shafts, trim, shadows = colonnade()
     parts = [
-        _part("sky", curved_panel(410, -72, 72, -140, 275, 24), "sky", 1),
+        _part("sky", curved_panel(410, -96, 96, -140, 275, 32), "sky", 1),
         _part("palace", billboard_quad(66, 66), "palace", 2),
         _part("clouds", billboard_quad(159, 72), "clouds", 3),
         _part("terrace", terrace(), "stone", 4, (True, True)),

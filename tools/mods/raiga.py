@@ -60,7 +60,7 @@ def snap(seconds):
 BALL_START = [0.0, 2.2, 4.4]
 BALL_SUSPEND = [0.0, 56.0, 18.0]
 BALL_RELEASE_POS = [0.0, 56.6, 19.8]
-BALL_GOAL_END = [0.0, 15.0, 480.0]
+BALL_GOAL_END = [0, 15, 405]
 ROAR_MOUTH_POS = [11.5, 55.8, 17.2]
 
 T_STEP1 = snap(0.22)
@@ -83,13 +83,13 @@ T_WINDUP = snap(3.04)           # Mid-air ferocious wind-up
 T_SMASH = snap(3.24)            # Brutal full-power instep smash connects!
 
 T_ELECTRIFY = snap(3.38)        # Cut 03 opens: roaring lion erupts into pure electricity!
-T_LION_VANISH = snap(3.72)      # Lion dissolves 100% into lightning streams
-T_STREAM_END = snap(4.04)       # Final surge of electricity slams into the held ball
-T_CONTRACT = snap(4.06)         # Split-second implosion right before release!
+T_LION_VANISH = snap(4.14)
+T_STREAM_END = snap(4.92)
+T_CONTRACT = snap(4.94)
 
-T_RELEASE = snap(4.16)          # Cut 04 opens: white-hot flash + brutal gigavolt acceleration!
-T_PLAYER_LAND = snap(4.66)      # Crisp athletic landing close to camera!
-T_END = snap(5.54)              # Crisp 5.54 s runtime (within 5.0-6.2 s vanilla benchmark!)
+T_RELEASE = snap(5.04)
+T_PLAYER_LAND = snap(5.54)
+T_END = snap(6.42)
 
 CUT_TIMES = [
     ("00", 0.00, T_ROAR_INHALE),
@@ -454,13 +454,11 @@ def ball_path(t):
         vy = vib_amp * 0.75 * math.cos(t * 92.0)
         p = lerp3(BALL_SUSPEND, BALL_RELEASE_POS, ease_in(hu, 1.35))
         return [p[0] + vx, p[1] + vy, p[2]]
-    # Immediate, brutal monotonic gigavolt acceleration (34 -> 62 u/4sf — NEVER decelerates!)
-    dt = t - T_RELEASE
     fu = span(t, T_RELEASE, T_END)
     drop_u = ease_out(fu, 2.0)
     x = 0.0
     y = lerp(BALL_RELEASE_POS[1], BALL_GOAL_END[1], drop_u)
-    z = BALL_RELEASE_POS[2] + 460.0 * dt + 170.0 * dt * dt
+    z = lerp(BALL_RELEASE_POS[2], BALL_GOAL_END[2], .78*fu + .22*fu*fu)
     return [x, y, z]
 
 

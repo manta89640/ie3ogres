@@ -19,13 +19,13 @@ POSE_CUTS = [("00", 0, 31), ("01", 32, 47), ("02", 48, 79), ("03", 80, 110),
         ("04", 111, 133), ("05", 134, 163), ("06", 164, 191),
         ("07", 192, 217), ("08", 218, 242)]
 FRAMES = POSE_CUTS[-1][2]+1
-SPEED = (.75, .875, .75, .75, .75, .625, .625, .625, .625)
+SPEED = (.625, .875, .625, .625, .625, .5, .5, .625, .5)
 
 # Extra subdivisions at the plant, backswing, contact and recoil. Keep every original contact key.
-SUBDIVISIONS = [(7,16,2),(21,22,2),
-                (49,59,2),(65,68,2),
-                (82,92,2),(97,100,2),
-                (112,119,2),(170,173,2)]
+SUBDIVISIONS = [(7,16,2),(13,16,3),(21,22,2),
+                (49,59,2),(65,68,2),(76,79,2),
+                (82,92,2),(97,100,2),(108,110,2),
+                (112,119,2),(150,160,2),(170,173,2),(175,183,2),(188,191,2)]
 KEYS = []
 for frame in range(FRAMES):
     steps = max((n for a,b,n in SUBDIVISIONS if a <= frame < b),default=1)
@@ -97,7 +97,7 @@ def ball(f):
         tremor = .13*sin(2.6*(f-HIT))*sin(pi*u)
         return add3(EYE,[tremor+2.7*sin(2*pi*u),.2*u-tremor-2*sin(pi*u),pressure])
     u = f-RELEASE
-    return [0, max(6.0, 44.2-.56*u-.0018*u*u), 36+14.5*u+.07*u*u]
+    return [0, 44.2-.42*u-.0021*u*u, 36+6.5*u+.031*u*u]
 
 
 def pose(joints, name, *keys):

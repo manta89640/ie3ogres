@@ -523,11 +523,11 @@ def inferno():
         mouth.show(f, add3(foot, [0, 25*h, 0]), turn, scale, 30*burn)
         core = ramp(t, HIT+9, HIT+17)*fade
         if core:
-            flame.show(f, foot, turn, scale, 31*core)
+            flame.show(f, foot, turn, scale, 18*core)
         for i, band in enumerate(bands):
             band.show(f, foot, kit.yaw(spin+(i-1)*t*4), [width, h*(1+.14*sin(t*.61+i)), width], 30*burn)
         sparks.show(f, foot, turn, scale, 29*burn)
-        face(glow, f, add3(foot, [0, 19*h, -6]), 32*width, 44*h, 29*burn)
+        face(glow, f, add3(foot, [0, 19*h, -6]), 32*width, 44*h, 16*burn)
         if t >= LAND-1:
             size = 19+24*ease_out(span(t, LAND-1, LAND+8))+7*flare
             swirl.show(f, FLOOR, turn, [size, 1, size], 29*fade)
@@ -720,7 +720,7 @@ def impact(effect):
         pressure = ramp(f, HIT-1, HIT+2)*(1-ramp(f, LAND-2, LAND))
         if pressure:
             w = 7+sin(t*1.7)
-            face(strike, f, add3(p, [-2, 2, 0]), 1.5*w, 2.2, 30*pressure)
+            face(strike, f, add3(p, [-2, 2, 0]), 1.5*w, 2.2, 30*pressure*(1-.7*ramp(t, HIT+3, HIT+10)))
         if HIT <= f < HIT+8:
             contact = add3(p, [0, 2, 0])
             toward = kit.unit(sub3(camera(f)[0], contact))

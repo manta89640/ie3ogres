@@ -70,6 +70,7 @@ T_LAND_L2 = 5.10
 T_BALL_SETTLE = 5.22
 T_END = 5.40
 
+CUT_RATES = {"00": .62, "01": .72, "02": .78, "03": .9, "04": .86, "05": .64}
 CUT_TIMES = [
     ("00", 0.00, 0.90),        # Twin Charge
     ("01", 0.90, T_PANIC_START),  # Storm Gallop
@@ -894,7 +895,7 @@ def player_motion(body_nodes):
             for f in range(start, end + 1):
                 frames.append((actor, f, hidden_root))
             last = len(frames) - 1
-            clips.append((f"{nn}_{role}", first, last, SPEED))
+            clips.append((f"{nn}_{role}", first, last, SPEED * CUT_RATES.get(nn, 1)))
     joints = []
     for i, node in enumerate(body_nodes):
         rest_root = [0.0, -96.0, DEFENDER_Z]
@@ -1540,12 +1541,12 @@ EFFECTS = ((1, 1), (2, 2), (3, 3), (4, 4))
 
 def clips(suffix, camera=False, cuts=CUTS, speed=SPEED):
     if not camera:
-        return kit.clip_table([(f"{nn}_{suffix}", start, end) for nn, start, end in cuts], speed)
+        return kit.clip_table([(f"{nn}_{suffix}", start, end) for nn, start, end in cuts], speed, CUT_RATES)
     ranges, at = [], 0
     for nn, start, end in cuts:
         ranges.append((f"{nn}_{suffix}", at, at + end - start))
         at += end - start + 1
-    return kit.clip_table(ranges, speed)
+    return kit.clip_table(ranges, speed, CUT_RATES)
 
 
 def effect_files(code, parts, nframes=FRAMES, kf=KF):
@@ -1660,7 +1661,7 @@ def build_motion_pacs():
         else:
             ball_joints.append({"t": [node["t"]] * bal_frames, "r": [node["r"]] * bal_frames})
     bal_dir = DATA / "model" / "pac" / "bal_pac" / f"bal{ACT * 100 + 1:08d}.pac"
-    kit.write_pac(bal_dir, [("00.bin", b""), ("01.ctb", kit.clip_table(bal_clips, SPEED)),
+    kit.write_pac(bal_dir, [("00.bin", b""), ("01.ctb", kit.clip_table(bal_clips, SPEED, CUT_RATES)),
                             ("02.nsbca", author.build_nsbca("bal", bal_frames, ball_joints)),
                             ("03.bin", b""), ("04.bin", b""), ("05.bin", b"")])
     kit.add_pack_entries(DATA / "model" / "pac" / "bal_pac" / "pack.json", [{"code": ACT * 100 + 1, "file": bal_dir.name}])
@@ -1747,7 +1748,7 @@ def sound_cues(cut):
     for cut_nn, seconds, sound in CUES:
         if cut_nn != nn:
             continue
-        tick = max(0, round((seconds * KF - start) / SPEED))
+        tick = max(0, round((seconds * KF - start) / (SPEED * CUT_RATES.get(nn, 1))))
         lines.append(f"        at_frame {tick} {{\n            play_se 2, {SOUND_INDEX[sound]} &\n        }}\n")
     return "".join(lines)
 
@@ -1823,7 +1824,7 @@ def act_script():
                 "        }\n"
             )
         elif nn == "03":
-            tick_hit = max(0, round((T_HIT * KF - start) / SPEED))
+            tick_hit = max(0, round((T_HIT * KF - start) / (SPEED * CUT_RATES.get(nn, 1))))
             extra = (
                 f"        at_frame {tick_hit} {{\n"
                 "            op_3077 1 &\n"
@@ -1838,7 +1839,7 @@ def act_script():
                 "        }\n"
             )
         elif nn == last:
-            shadows = round(((T_BALL_BOUNCE - .30) * KF - start) / SPEED)
+            shadows = round(((T_BALL_BOUNCE - .30) * KF - start) / (SPEED * CUT_RATES.get(nn, 1)))
             extra = (
                 f"        at_frame {shadows} {{\n"
                 "            op_3083 L1, 0, 1 &\n"

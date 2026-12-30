@@ -133,7 +133,7 @@ function 1, 4097 {
         at_frame 2 {
             play_se 2, 9 &
         }
-        at_frame 37 {
+        at_frame 59 {
             play_se 2, 10 &
         }
     }
@@ -146,10 +146,10 @@ function 1, 4097 {
             play_effect_clip 2, "04_ef", 2 &
             op_3048 "04_cm" &
         }
-        at_frame 40 {
+        at_frame 55 {
             fade_out 33, 10 &
         }
-        at_frame 40 {
+        at_frame 55 {
             play_se 2, 3 &
         }
     }

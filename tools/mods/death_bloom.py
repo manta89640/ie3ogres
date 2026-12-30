@@ -73,11 +73,11 @@ def _burst(a, peak, rise, fall):
 
 def shot_speed(a):
     tau = max(0.0, a - T_RELEASE)
-    launch = 100.0 * math.exp(-tau / 0.16)
-    surge1 = 80.0 * _burst(a, T_SURGE1, 0.07, 0.16)
-    surge2 = 95.0 * _burst(a, T_SURGE2, 0.07, 0.16)
-    break_free = 300.0 * ease_in(span(a, T_LUNGE, A_END), 1.6)
-    return 370.0 + launch + surge1 + surge2 + break_free
+    launch = 135.0 * math.exp(-tau / 0.16)
+    surge1 = 54.0 * _burst(a, T_SURGE1, 0.07, 0.16)
+    surge2 = 58.0 * _burst(a, T_SURGE2, 0.07, 0.16)
+    break_free = 185.0 * ease_in(span(a, T_LUNGE, A_END), 1.6)
+    return 202.0 + launch + surge1 + surge2 + break_free
 
 
 def _distance_table(step=1 / 600):

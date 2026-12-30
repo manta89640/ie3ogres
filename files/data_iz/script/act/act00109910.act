@@ -130,13 +130,10 @@ function 1, 4097 {
         at_frame 8 {
             move_sprite 0, -104, 162, 16
         }
-        at_frame 8 {
-            play_se 2, 9 &
-        }
         at_frame 18 {
             play_se 2, 11 &
         }
-        at_frame 32 {
+        at_frame 22 {
             play_se 2, 9 &
         }
     }
@@ -154,6 +151,9 @@ function 1, 4097 {
         }
         at_frame 14 {
             play_se 2, 11 &
+        }
+        at_frame 28 {
+            play_se 2, 9 &
         }
     }
     timeline 0 {

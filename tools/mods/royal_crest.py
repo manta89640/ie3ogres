@@ -23,6 +23,7 @@ REPLACED = 195  # トライアングルＺ (keep ザ・クレスト in slot 466)
 
 KF = 30
 SPEED = 0.5
+CUT_RATES = {"02": 10/19, "03": .5}
 
 
 def k(seconds):
@@ -51,7 +52,7 @@ T_TAKEOFF = 47 / KF
 T_VOLLEY_PAN = 62 / KF
 T_AIR_COIL = 58 / KF
 T_STRIKE = 68 / KF
-PRESS_FRAMES = 9
+PRESS_FRAMES = 13
 T_RELEASE = T_STRIKE + PRESS_FRAMES / KF
 T_LAND = T_RELEASE + 11 / KF
 FLIGHT_START = k(T_RELEASE) + 15
@@ -70,7 +71,7 @@ CUTS = [
     ("02", 44, 54),
     ("03", 54, 62),
     ("04", 62, FLIGHT_START),
-    ("05", FLIGHT_START, FLIGHT_START + 26),
+    ("05", FLIGHT_START, FLIGHT_START + 39),
 ]
 CUT_TIMES = [(nn, a / KF, b / KF) for nn, a, b in CUTS]
 CUT_MAP = {nn: (a, b) for nn, a, b in CUT_TIMES}
@@ -101,7 +102,7 @@ def ball_path(t):
         return [trem * 0.4, HIT[1] + 0.2 * u + trem, HIT[2] + drive(t)]
     a = t - T_RELEASE
     y = HIT[1] + 0.2 + 2.5 * ease_out(a / 1.4, 1.8)
-    z = HIT[2] + drive(T_RELEASE) + 520.0 * a + 150.0 * a * a
+    z = HIT[2] + drive(T_RELEASE) + 195.0 * a + 28.0 * a * a
     return [0.0, y, z]
 
 
@@ -831,10 +832,10 @@ def camera_at(cut_nn, t):
         return add3(eye, je), add3(look, jl)
 
     b0 = ball_path(a)
-    chase_z = b0[2] + (b[2] - b0[2]) * 0.44
+    chase_z = b0[2] + (b[2] - b0[2]) * 0.81
     je, jl = kit.shake_dual(f, a * KF + 1, 5.2, 3.0, decay=2.2, length=7)
     eye = add3([lerp(-58, -18, ease_out(u, 1.5)), b[1] + lerp(18, -3, smooth(u)), chase_z - lerp(12, 46, u)], je)
-    look = add3([lerp(5, 0, u), b[1] + lerp(-2, 1, u), b[2] + lerp(-8, 65, u)], jl)
+    look = add3([lerp(5, 0, u), b[1] + lerp(-2, 1, u), b[2] + lerp(-8, 8, u)], jl)
     return eye, look
 
 
@@ -1329,14 +1330,14 @@ def clips(suffix, camera=False):
             start, end = at, at + end - start
             at = end + 1
         ranges.append((f"{nn}_{suffix}", start, end))
-    return kit.clip_table(ranges, SPEED)
+    return kit.clip_table(ranges, SPEED, CUT_RATES)
 
 
 def player_clips():
     ranges = []
     for slot, offset in enumerate((0, FRAMES, 2 * FRAMES)):
         ranges += [(f"{nn}_at_s{slot}", start + offset, end + offset) for nn, start, end in CUTS]
-    return kit.clip_table(ranges, SPEED)
+    return kit.clip_table(ranges, SPEED, CUT_RATES)
 
 
 def camera_motion(rig_nodes):
@@ -1605,7 +1606,7 @@ def sound_cues(cut):
         if cut_nn != nn:
             continue
         frame = seconds * KF
-        tick = max(0, round((frame - start) / SPEED))
+        tick = max(0, round((frame - start) / (SPEED * CUT_RATES.get(nn, 1))))
         lines.append(f"        at_frame {tick} {{\n            play_se 2, {SOUND_INDEX[sound]} &\n        }}\n")
     return "".join(lines)
 

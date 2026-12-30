@@ -65,32 +65,32 @@ def k(seconds):
 # ---------------------------------------------------------------- Authentic Vanilla IE3 Timeline (seconds, exact KF multiples)
 
 # Shared Cut 00: Grounded shift -> weighted inside-leg crane lift + sole ignition -> tight anticipation coil
-T_SHIFT_END = 3 / KF    # 0.10s: smooth weight transfer onto planted left leg
-T_IGNITE = 9 / KF       # 0.30s: blazing calligraphic sole flames ignite under raised boot
-T_LIFT_PEAK = 11 / KF   # 0.37s: weighted martial knee-raise & bent-elbow chin guard reach apex
-T_LIFT_LOCK = 14 / KF   # 0.47s: natural follow-through settle into balanced stance
-T_COIL = 19 / KF        # 0.63s: grounded anticipation coil loading downward stomp power
-T_CUT1 = 27 / KF        # 0.90s: crisp Cut 00 -> Cut 01 boundary
+T_SHIFT_END = 5 / KF
+T_IGNITE = 13 / KF
+T_LIFT_PEAK = 17 / KF
+T_LIFT_LOCK = 22 / KF
+T_COIL = 29 / KF
+T_CUT1 = 39 / KF
 
 # Cut 01 / 01_1: Explosive vertical bent-knee stomp slam -> blistering turf fire whip -> ground enso ignition
-T_STOMP = 32 / KF       # 1.07s: explosive weighty downward slam straight beneath knee
-T_STOMP_FREEZE = 35 / KF  # 1.17s: punchy 3-frame impact squash & hit-stop compression
-T_SURGE_END = 45 / KF   # 1.50s: blistering turf fire slash rips to eruption zone & ignites swirling ground enso
-T_CUT2 = 48 / KF        # 1.60s: Cut 01 -> Cut 02 boundary (0.70s cut)
+T_STOMP = 44 / KF
+T_STOMP_FREEZE = 47 / KF
+T_SURGE_END = 57 / KF
+T_CUT2 = 60 / KF
 
 # Cut 02 (Normal Block): Ground enso blazes -> Flame Pillar rockets skyward -> launches opponent aside
-T_ERUPT = 50 / KF       # 1.67s: immediate explosive eruption straight out of the whip-pan
-T_OPP_LAUNCH = 57 / KF  # 1.90s: opponent blasts skyward right as surging flame column slams past
-T_PILLAR_FULL = 63 / KF # 2.10s: accelerating eruption reaches roaring calligraphic column
-T_CUT3 = 91 / KF        # 3.03s: Cut 02 -> Cut 03 boundary (1.43s cut)
+T_ERUPT = 62 / KF
+T_OPP_LAUNCH = 69 / KF
+T_PILLAR_FULL = 75 / KF
+T_CUT3 = 103 / KF
 
 # Cut 03 (Normal Block): Opponent crashes flat on turf, smoke curls up, defender sprints forward with ball
-T_BALL_TAKE = 105 / KF  # 3.50s: runner's stride taps & dribbles ball cleanly forward (synced to RoadRoller 04_df_s0)
-T_BLOCK_END = 136 / KF  # 4.53s: crisp vanilla-paced finish (1.50s cut)
+T_BALL_TAKE = 117 / KF
+T_BLOCK_END = 148 / KF
 
 # Cut 02_1 (Shoot Block): Ground enso -> pillar rockets up -> enemy shot slams into pillar -> braced clash
-T_SB_HIT = 72 / KF      # 2.40s
-T_SB_END = 114 / KF     # 3.80s
+T_SB_HIT = 84 / KF
+T_SB_END = 126 / KF
 
 CUT3_Z_SHIFT = -141.5   # Aligns RoadRoller 04_df_s0 start (142.0) directly to defender's Cut 02 z (~0.5) — zero teleport!
 
@@ -117,7 +117,7 @@ BALL_RADIUS = 2.0
 PILLAR_Z_NORMAL = 38.0
 PILLAR_Z_SB = 34.0
 SB_IMPACT_Y = 18.0
-SB_IMPACT_Z = PILLAR_Z_SB + 5.2
+SB_IMPACT_Z = PILLAR_Z_SB + 14.0
 
 
 def frame_info(f):
@@ -782,7 +782,7 @@ def camera_at(f):
         look = lerp3([0.0, 11.0, PILLAR_Z_SB - 6.0], [0.0, 19.5, PILLAR_Z_SB - 5.0], u)
     else:
         u = ease_out(span(t, T_SB_HIT, T_SB_END), 1.6)
-        eye = lerp3([-74.0, 20.5, 28.0], [-68.0, 23.0, 38.0], u)
+        eye = lerp3([-82.0, 21.0, 26.0], [-71.0, 23.0, 53.0], u)
         look = lerp3([0.0, 19.5, PILLAR_Z_SB - 5.0], [0.0, 20.0, PILLAR_Z_SB - 4.0], u)
         rumble = 0.95 * (1.0 - 0.30 * u)
         eye = add3(eye, [rumble * math.sin(f * 7.3), rumble * math.cos(f * 5.7), 0.0])

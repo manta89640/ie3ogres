@@ -54,13 +54,13 @@ function 1, 4097 {
         at_frame 2 {
             play_se 2, 1 &
         }
-        at_frame 17 {
+        at_frame 25 {
             play_se 2, 2 &
         }
-        at_frame 18 {
+        at_frame 26 {
             op_3077 1 &
         }
-        at_frame 20 {
+        at_frame 28 {
             move_sprite 0, 128, 162, 16
         }
     }

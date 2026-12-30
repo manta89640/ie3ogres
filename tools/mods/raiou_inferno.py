@@ -69,29 +69,29 @@ def k(sec):
     return round(sec * KF)
 
 
-T_POINT = 18 / KF
-T_PASS = 11 / VFX_KF
+T_POINT = 22 / KF
+T_PASS = 26 / KF
 T_LION_DASH = T_PASS
-T_CUT1 = 20 / VFX_KF
-T_CUT2 = 30 / VFX_KF
-T_LAUNCH = 36 / VFX_KF
+T_CUT1 = 52 / KF
+T_CUT2 = 82 / KF
+T_LAUNCH = 96 / KF
 LEAP_FRAME = k(T_LAUNCH) + 20
 T_LEAP = LEAP_FRAME / KF
-T_LION_LEAP = (LEAP_FRAME + 8) / KF
-T_SKY_CHASE = (LEAP_FRAME + 16) / KF
-T_APEX = (LEAP_FRAME + 30) / KF
-T_ROAR = (LEAP_FRAME + 36) / KF
-T_LUNGE = (LEAP_FRAME + 42) / KF
-T_WHIP = (LEAP_FRAME + 50) / KF
+T_LION_LEAP = (LEAP_FRAME + 10) / KF
+T_SKY_CHASE = (LEAP_FRAME + 20) / KF
+T_APEX = (LEAP_FRAME + 40) / KF
+T_ROAR = (LEAP_FRAME + 48) / KF
+T_LUNGE = (LEAP_FRAME + 56) / KF
+T_WHIP = (LEAP_FRAME + 64) / KF
 T_COIL = T_WHIP - 6 / KF
 T_AIR_KICK = T_WHIP - 1 / VFX_KF
 T_DRIVE = T_WHIP + 3 / KF
-T_IMPACT = (LEAP_FRAME + 56) / KF
-T_HITSTOP = (LEAP_FRAME + 62) / KF
-T_BURST = (LEAP_FRAME + 64) / KF
-T_CUT5 = (LEAP_FRAME + 72) / KF
-T_CUT6 = (LEAP_FRAME + 92) / KF
-T_END = (LEAP_FRAME + 112) / KF
+T_IMPACT = (LEAP_FRAME + 70) / KF
+T_HITSTOP = (LEAP_FRAME + 76) / KF
+T_BURST = (LEAP_FRAME + 78) / KF
+T_CUT5 = (LEAP_FRAME + 88) / KF
+T_CUT6 = (LEAP_FRAME + 130) / KF
+T_END = (LEAP_FRAME + 162) / KF
 
 CUT_TIMES = [
     ("00", 0.00,        T_CUT1),
@@ -117,7 +117,7 @@ IMPACT_PT = [-2.5, APEX_Y + 12, APEX_Z + 11]
 PASS_FROM = [-PARTNER_X - 3.0, 2.2, PARTNER_Z + 5.1]
 RECEIVE = [-3.9, 5.2, CASTER_Z0 + 4.7]
 
-GOAL = [0, 18, 1280]
+GOAL = [0, 18, 458]
 SHOT_AXIS = unit(sub3(GOAL, IMPACT_PT))
 
 
@@ -215,7 +215,7 @@ def build_ball_track(samples):
         else:
             spin = author.axis(2, t * 1800 % 360)
             rot.append(author.mul3(spin, kit.aim(SHOT_AXIS)))
-            sc.append(scale3([0.84, 0.84, 1.88], lerp(1.05, 1.55, shot_charge(t))))
+            sc.append(scale3([1, 1, 1.35], lerp(1.05, 1.85, shot_charge(t))))
     return pos, rot, sc
 
 
