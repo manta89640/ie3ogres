@@ -18,9 +18,9 @@ CHIP, CLAP, TUG, TRAP = 24, 48, 78, 111
 OPEN_HANDS = CLAP + 7
 PASS, TAKE, FALL, END = 139, 151, 218, 249
 START = [-1.8, 2.16, -24.76]
-CUSHION = [-9, 2.35, 39]
-RELAY = [-6.9, 2.15, 45.9]
-RETURN = [10, 2.14, 43]
+CUSHION = [-9, 4.62, 39]
+RELAY = [-6.94, 2.15, 51]
+RETURN = [10, 2.14, 60]
 DEFENDER = [0, 0, 5]
 LEFT, RIGHT, CINCH = 175, 189, 204
 
@@ -84,8 +84,8 @@ def clear_turf(j, size, first, last):
                 j[foot]["r"][f] = mul3(kit.basis(axis, cross(forward, axis), forward), kit.transpose(shin))
 
 
-def kick(j, size, f, beat, weight, plant, strike, scoop):
-    t = f - beat
+def scoop(j, size, f, weight, plant):
+    t = f - CHIP
     load = ramp(t, -12, -4)
     drive = ramp(t, -6, 2)
     turn = ramp(t, -4, 4)
@@ -96,11 +96,11 @@ def kick(j, size, f, beat, weight, plant, strike, scoop):
     height += 0.4 * length * follow
     hip = [0.2 + 0.33 * load - 0.72 * turn, height, length * (-1.35 + 2.0 * drive + 0.7 * follow)]
     j["waist"]["t"][f] = lerp3(j["waist"]["t"][f], hip, weight)
-    twist = -26 * load + (39 if scoop else 46) * drive + 6 * follow
-    lean = 10 + 8 * load - (34 if scoop else 12) * drive + 9 * follow
+    twist = -26 * load + 39 * drive + 6 * follow
+    lean = 10 + 8 * load - 34 * drive + 9 * follow
     face(j, "waist", f, [lean, twist, 8 * load - 3 * follow], weight)
     face(j, "chest", f, [7 - 8 * turn + 12 * follow, 43 * load - 86 * turn, -4 + 10 * load - 19 * follow], weight)
-    face(j, "head", f, [12 - 34 * follow if scoop else 19 - 15 * drive, -12 * load + 14 * turn, -7], weight)
+    face(j, "head", f, [12 - 34 * follow, -12 * load + 14 * turn, -7], weight)
     arms = ramp(t, -3, 5)
     face(j, "arm1L", f, [0, -61 * load + 102 * arms, -34 + 29 * load - 14 * arms], weight)
     face(j, "arm1R", f, [0, -49 * load + 106 * arms, 56 - 36 * load + 14 * arms], weight)
@@ -109,14 +109,10 @@ def kick(j, size, f, beat, weight, plant, strike, scoop):
     lag = pulse(t, 4, 5, 8)
     for part in ("hair_buck", "hailL", "hairR", "mant1"):
         face(j, part, f, [14 * lag, -18 * lag, 5 * lag], weight)
-    kit.place_foot(j, "L", f, plant, weight, kit.yaw(12 if scoop else -13))
-    toe_yaw = 0 if scoop else -19
-    contact = sub3(strike, kit.apply3([0, 0, TOE_LENGTH[size]], kit.yaw(toe_yaw)))
+    kit.place_foot(j, "L", f, plant, weight, kit.yaw(12))
     if t == 0:
-        if scoop:
-            contact[2] += (0.3, 0.2, -0.05)[size]
-            contact[0] += 0.35 if size == 2 else 0
-        kit.place_foot(j, "R", f, contact, 1, euler([-3 if scoop else 0, toe_yaw, 0]))
+        contact = [-1.45 if size == 2 else -1.8, 1.9, 6.68 - TOE_LENGTH[size] + (0.3, 0.2, -0.05)[size]]
+        kit.place_foot(j, "R", f, contact, 1, euler([-3, 0, 0]))
         return
     if t < 0:
         whip = ramp(t, -6, 0)
@@ -124,22 +120,20 @@ def kick(j, size, f, beat, weight, plant, strike, scoop):
         thigh = 6 + 12 * load - 61 * whip
         knee = 94 + 20 * load - 68 * extend + 11 * pulse(t, -3, 3, 2)
         ankle = 18 * load - 45 * whip + 14 * extend
-        splay = -12 + 5 * whip if scoop else -21 + 14 * whip
-        foot_yaw = toe_yaw * whip
+        splay = -12 + 5 * whip
     else:
         rise = kit.ease_out(span(t, 0, 7), 1.68)
         relax = ramp(t, 6, 15)
-        thigh = -39 - (57 if scoop else 37) * rise + 29 * relax
+        thigh = -39 - 57 * rise + 29 * relax
         knee = 41 - 27 * rise + 33 * relax
-        ankle = -9 + (42 if scoop else 36) * rise - 25 * relax
-        splay = -8 + (6 if scoop else 14) * rise
-        foot_yaw = toe_yaw * (1 - rise)
+        ankle = -9 + 42 * rise - 25 * relax
+        splay = -8 + 6 * rise
     upper = euler([thigh, 0, splay])
     hip_turn = mul3(upper, kit.transpose(j["waist"]["r"][f]))
-    for joint, target in (("leg1R", hip_turn), ("leg2R", euler([knee, 0, 0])), ("leg3R", euler([ankle, foot_yaw, 0]))):
+    for joint, target in (("leg1R", hip_turn), ("leg2R", euler([knee, 0, 0])), ("leg3R", euler([ankle, 0, 0]))):
         channel = j[joint]["r"]
         if 0 < t < 3:
-            target = kit.blend_rotation(channel[beat], target, 0.61 if t == 1 else 0.94)
+            target = kit.blend_rotation(channel[CHIP], target, 0.61 if t == 1 else 0.94)
         channel[f] = kit.blend_rotation(channel[f], target, weight)
 
 
@@ -154,8 +148,8 @@ def attacker(size):
             weight = ramp(f, 10, 18)
             if not weight:
                 continue
-            plant = [2.05, 1.78, 1.55]
-            kick(j, size, f, CHIP, weight, plant, [-1.8, 1.9, 6.68], True)
+            plant = [2.05, 1.78, 0.55]
+            scoop(j, size, f, weight, plant)
             if f < 30:
                 continue
             settle = ramp(f, 30, 42)
@@ -186,14 +180,18 @@ def attacker(size):
             continue
         u = span(f, 67, TAKE)
         x = 2 + 10 * ramp(f, 67, 102)
-        z = -27.5 + 66.5 * (0.65 * u + 0.35 * u * u) + max(0, f - TAKE) * 1.18
+        z = -27.5 + (RETURN[2] + 23.5) * (0.76 * u + 0.24 * u * u) + max(0, f - TAKE) * 1.18
         run(j, size, f, 10 + (f - 67) * 72 / (TAKE - 67), x, z)
         j["root"]["r"][f] = kit.yaw(24 * pulse(f, 84, 18, 18))
-        receive = pulse(f, TAKE, 6, 7)
+        receive = ramp(f, TAKE - 6, TAKE - 2) - ramp(f, TAKE + 2, TAKE + 8)
         face(j, "head", f, [8, -38, 0], pulse(f, 144, 32, 19))
         face(j, "chest", f, [11, -24, 6], receive)
-        foot = [-1.25, 2.14, RETURN[2] - z - 2.5 + 1.65 * ramp(f, TAKE, TAKE + 4)]
-        kit.place_foot(j, "R", f, foot, receive, kit.yaw(-42))
+        foot = [
+            -0.57 - 0.62 * ramp(f, TAKE - 2, TAKE + 2),
+            2.15,
+            (-1.62, -1.88, -1.03)[size] + 3.6 * ramp(f, TAKE, TAKE + 4),
+        ]
+        kit.place_foot(j, "R", f, foot, receive, kit.yaw(-6))
     clear_turf(j, size, 8, 68)
     clear_turf(j, size, TAKE - 7, TAKE + 8)
     return j
@@ -210,42 +208,68 @@ def jog(j, size, f, phase, weight):
 
 def partner(size):
     j = body(size, END)
-    pivot = [-12.55, 0, 42.9]
-    plant = [2.05, 1.78, 1.7]
+    height = rig(size)[2]["t"][1]
     for f in range(END):
-        open_up = ramp(f, TRAP + 1, PASS - 6)
-        depart = ramp(f, PASS + 5, PASS + 21)
-        heading = 177 - 77 * open_up - 94 * depart
-        turn = kit.yaw(heading)
-        base = sub3(pivot, kit.apply3([plant[0], 0, plant[2]], turn))
-        base[2] += 0.72 * max(0, 105 - f)
-        base[0] += 4 * depart
-        base[2] += max(0, f - PASS - 9) * 1.06
-        run(j, size, f, f - 94 if f < PASS else f - PASS + 2, base[0], base[2], reverse=True)
-        j["root"]["r"][f] = turn
-        if f < 96 or depart == 1:
+        t = f - PASS
+        gather = ramp(f, 99, TRAP)
+        stride = ramp(f, TRAP + 3, PASS - 4)
+        z = 34 + 0.45 * (f - TRAP) + 0.7 * max(0, t - 5)
+        angle_in = 1 - ramp(f, TRAP, TRAP + 14)
+        wide = 1 - ramp(f, TRAP - 19, TRAP + 4)
+        approach = max(0, 99 - f)
+        x = -12 - 2.7 * angle_in - 12 * wide - 1.08 * approach
+        run(j, size, f, 9 + t, x, z + 0.55 * angle_in - 3.2 * wide + 0.46 * approach)
+        j["root"]["r"][f] = kit.yaw(26 * angle_in + 25 * wide + 39 * (1 - ramp(f, 91, 101)))
+        if f < 94 or t >= 15:
             continue
-        land = ramp(f, 96, 105)
-        cushion = pulse(f, TRAP + 2, 9, 13)
-        h = rig(size)[2]["t"][1]
-        j["waist"]["t"][f] = lerp3(j["waist"]["t"][f], [0.45, h - 0.82 - 1.12 * cushion, 0.64 * cushion], land)
-        face(j, "waist", f, [5 + 12 * cushion, 8 - 20 * open_up, 7], land)
-        face(j, "chest", f, [6 + 5 * cushion, -17 - 18 * open_up, 4], land)
-        face(j, "head", f, [-30 + 38 * ramp(f, 99, 112), -8 - 19 * open_up, -3], land)
+        weight = ramp(f, 94, 104) * (1 - ramp(t, 5, 15))
+        cushion = pulse(f, TRAP + 3, 7, 8)
+        load = pulse(t, -5, 8, 5)
+        drive = ramp(t, -5, 4)
+        balance = -0.54 + 1.17 * pulse(f, 123, 9, 9) + 0.55 * drive
+        sink = 0.52 + 1.12 * cushion + 0.8 * load + 0.48 * pulse(f, 126, 4, 5)
+        waist = j["waist"]["t"]
+        waist[f] = lerp3(waist[f], [balance, height - sink * (1, 0.9, 0.65)[size], 0], weight)
+        face(j, "waist", f, [5 + 8 * cushion + 7 * drive, -12 + 29 * load - 9 * drive, -4 + 8 * stride], weight)
+        face(j, "chest", f, [2 + 8 * gather, 14 * (1 - gather) - 23 * load + 28 * drive, -7 + 14 * drive], weight)
+        face(j, "head", f, [-32 + 43 * gather, 36 * (1 - gather) + 19 * pulse(f, 124, 6, 7) - 8 * drive, 0], weight)
+        counter = 34 * (1 - gather) + 37 * load - 36 * drive + 12 * cushion
         for side, sign in (("L", 1), ("R", -1)):
-            face(j, "arm1" + side, f, [0, sign * 14 - 23 * open_up, sign * (-31 + 17 * cushion)], land)
-            face(j, "arm2" + side, f, [0, -sign * 32, 0], land)
-        kit.place_foot(j, "L", f, plant, land, kit.yaw(-13))
-        tuck = ramp(f, TRAP - 2, TRAP + 9)
-        foot = [-1.48 - 0.89 * tuck, 1.82 + (1.24 if size != 2 else 0.72) * cushion, 1.7 + 1.6 * cushion - 3.55 * tuck]
-        kit.place_foot(j, "R", f, foot, land, euler([10 * cushion, -13 * open_up, 0]))
-        if f >= 120:
-            contact = kit.apply3(sub3(RELAY, base), kit.transpose(turn))
-            contact[1] = 1.9
-            contact[2] -= 1.97
-            kick(j, size, f, PASS, ramp(f, 120, 132), plant, contact, False)
-        if depart:
-            jog(j, size, f, f - PASS + 2, depart)
+            face(j, "arm1" + side, f, [0, counter + sign * 10, sign * (-43 + 16 * cushion + 20 * load)], weight)
+            face(j, "arm2" + side, f, [0, -sign * (34 + 12 * drive), sign * 8], weight)
+        step = ramp(f, 116, 130)
+        land = ramp(f, 99, 108)
+        push = sin(pi * land) + sin(pi * step)
+        support = [-17.1 + 3.16 * step, 1.78 + 2.9 * push, 35.85 + 11.15 * step]
+        local = kit.apply3(sub3(support, j["root"]["t"][f]), kit.transpose(j["root"]["r"][f]))
+        kit.place_foot(j, "R", f, local, weight * land, euler([19 * push, 7, 0]))
+        swing = ramp(t, -6, 0)
+        follow = ramp(t, 0, 7)
+        lift = pulse(t, -5, 7, 5)
+        touch = ramp(f, TRAP - 7, TRAP)
+        foot = [
+            1.7
+            + 1.4 * touch
+            + 0.45 * angle_in
+            - 1.18 * ramp(f, TRAP, TRAP + 6)
+            + (1.47, 1.5, 1.41)[size] * ramp(t, -3, 1)
+            + (2.1, 2.1, 1.32)[size] * follow,
+            1.78
+            + (1.72, 1.66, 1.68)[size] * pulse(f, TRAP - 1, 7, 6)
+            + (3.85, 3.3, 2.0)[size] * lift
+            + 0.64 * swing
+            + (1.1, 1.1, 0.9)[size] * follow,
+            31
+            + 5.5 * touch
+            + 1.25 * angle_in
+            + 1.85 * ramp(f, TRAP + 6, TRAP + 11)
+            + 9.15 * swing
+            + (7.4, 6.8, 5.6)[size] * follow
+            - z
+            + (1.15, 1.55, 2.65)[size] * pulse(t, -6, 8, 6),
+        ]
+        pitch = 37 * lift + 4 * swing - 14 * follow
+        kit.place_foot(j, "L", f, foot, weight, euler([pitch, -18 * (swing - follow), -6 * (swing - follow)]))
     clear_turf(j, size, 96, 162)
     return j
 
@@ -424,20 +448,20 @@ class Chainmail(Move):
 
     def ball(self, f):
         if f < CHIP:
-            return add3(START, [0, 0.27 * abs(sin(pi * f / 8)), -0.88 * max(0, 17 - f) - 0.32 * (CHIP - f)])
+            return add3(START, [0, 0.27 * abs(sin(pi * f / 8)), -0.68 * max(0, 17 - f) - 0.32 * (CHIP - f)])
         if f <= TRAP:
             u = span(f, CHIP, TRAP)
             u += 0.065 * sin(2 * pi * u) + 0.085 * kit.ease_out(span(f, CHIP, CHIP + 5), 2) * (1 - u) ** 3
             return add3(lerp3(START, CUSHION, u), [3 * sin(pi * u), 112 * u * (1 - u), 0])
         if f <= PASS:
             u = span(f, TRAP, PASS)
-            return add3(
-                lerp3(CUSHION, RELAY, kit.ease_out(u, 1.55)), [-1.1 * sin(pi * u), 1.08 * pulse(f, 116, 5, 7), 0]
-            )
+            pos = lerp3(CUSHION, RELAY, kit.ease_out(u, 1.24))
+            pos[1] = 2.15 + 2.47 * (1 - span(f, TRAP, TRAP + 6) ** 2) + 0.55 * pulse(f, 120, 3, 4)
+            return pos
         if f <= TAKE:
             return lerp3(RELAY, RETURN, self.return_progress(f))
         u = span(f, TAKE, TAKE + 10)
-        return [10 + 2 * u, 2.14 + 0.4 * sin(pi * u), 43 + (f - TAKE) * 1.18 + 7 * u]
+        return [10 + 2 * u, 2.14 + 0.4 * sin(pi * u), RETURN[2] + (f - TAKE) * 1.18 + 9.9 * kit.ease_out(u, 1.5)]
 
     @staticmethod
     def return_progress(f):
@@ -447,7 +471,8 @@ class Chainmail(Move):
     def ball_rotation(self, f):
         return euler(
             [
-                min(f, 17) * 25
+                68
+                + min(f, 17) * 21
                 + min(f, CHIP) * 9
                 - 29 * min(max(f - CHIP, 0), TRAP - CHIP)
                 + 182 * kit.ease_out(span(f, TRAP, PASS), 1.55)
@@ -472,25 +497,27 @@ class Chainmail(Move):
             u = span(f, 0, 34)
             target = lerp3([0, 10, -59], [0, 10, -29], min(1, f / 18))
             target = add3(target, [0, 5 * ramp(f, 24, 34), 6 * ramp(f, 24, 34)])
-            eye = add3(target, lerp3([25, 4, 43], [39, -5, 7], u))
+            eye = add3(target, lerp3([48, 7, 20], [40, -3, 4], u))
             eye = lerp3(eye, target, 0.065 * pulse(f, CHIP, 7, 5))
             a, b = kit.shake_dual(f, CHIP, 1.35, 0.62)
             return add3(eye, a), add3(target, b)
         if f < 60:
-            u = span(f, 35, 59)
-            return add3(lerp3([24, 18, -8], [12, 15, -8], u), kit.shake(f, CLAP, 1.7)), [0, 14, -30]
+            close = ramp(f, 36, CLAP + 1) - 0.38 * ramp(f, OPEN_HANDS, 60)
+            target = lerp3([0, 14, -30], [0, 13.25, -26.45], close)
+            eye = lerp3([24, 18, -8], [13.7, 15.5, -11.9], close)
+            return add3(eye, kit.shake(f, CLAP, 0.68)), target
         if f < 99:
             u = span(f, 60, 98)
-            eye = lerp3([-61, 21, -24], [-62, 16, -4], u)
-            target = lerp3([0, 13.5, 2], [0, 15, 17], u)
+            eye = lerp3([-61, 21, -24], [-62, 16, 10], u)
+            target = lerp3([0, 13.5, 2], [0, 15, 13], u)
             return add3(eye, kit.shake(f, TUG + 2, 1.4)), target
         if f < 132:
             u = span(f, 99, 131)
-            return lerp3([28, 12, 10], [30, 6, 30], u), [-9, 9 + 0.7 * u, 43]
+            return lerp3([7, 14, 90], [10, 10, 88], u), [-14 + 4 * u, 11 - 2 * u, 35 + 11 * u]
         if f < 164:
             u = span(f, 132, 163)
-            eye = lerp3([-17, 21, 101], [7, 15, 96], u)
-            target = [-4 + 8 * ramp(f, PASS - 1, TAKE + 3), 7, 37 - 7 * u]
+            eye = lerp3([7, 21, 103], [1, 17, 123], u)
+            target = [-4 + 8 * ramp(f, PASS - 1, TAKE + 3), 7, 44 + 13 * u]
             a, b = kit.shake_dual(f, PASS, 1.22, 0.65)
             return add3(eye, a), add3(target, b)
         u = span(f, 164, END)
@@ -508,7 +535,7 @@ class Chainmail(Move):
         return (
             9
             - 22 * ramp(f, 0, 34)
-            + 19 * ramp(f, 35, 58)
+            + 19 * ramp(f, 35, CLAP + 1)
             - 17 * ramp(f, 60, 94)
             + 20 * ramp(f, 99, 131)
             - 16 * ramp(f, 132, 164)
