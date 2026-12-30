@@ -29,8 +29,8 @@ def test_command():
     command = game["commands"][lance.SLOT]
     assert (command["name"], command["actCode"], command["tpCost"]) == ("デッキランス", lance.ACT, 50)
     assert (command["category"], command["catchType"], command["partnerCount"]) == (8, 0, 0)
-    assert (command["element"], command["power"]) == (1, 90)
-    assert "キャッチ" in command["description"]
+    assert (command["element"], command["power"]) == (2, 90)
+    assert command["description"].startswith("[林/はやし]　ＴＰ５０　[１人/ひとり]　キャッチ")
     keeper = next(p for p in game["players"] if p["unitNo"] == 3321)
     assert (keeper["learn1Command"], keeper["learn3Level"], keeper["learn3Command"]) == (441, 55, lance.SLOT)
     script = Store().load(lance.ACT)["text"]

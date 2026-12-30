@@ -15817,7 +15817,7 @@
       "tpCost": 50,
       "power": 90,
       "conditionIdx": 0,
-      "element": 1,
+      "element": 2,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15864,8 +15864,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1532,
-      "descStrIdx": 1533,
+      "nameStrIdx": 1533,
+      "descStrIdx": 1534,
       "actCode": 109580,
       "actCodeAlt": 109589
     },
@@ -15895,8 +15895,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1535,
-      "descStrIdx": 1536,
+      "nameStrIdx": 1536,
+      "descStrIdx": 1537,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15926,8 +15926,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1537,
-      "descStrIdx": 1538,
+      "nameStrIdx": 1538,
+      "descStrIdx": 1539,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15957,8 +15957,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1539,
-      "descStrIdx": 1540,
+      "nameStrIdx": 1540,
+      "descStrIdx": 1541,
       "actCode": 0,
       "actCodeAlt": 0
     }
