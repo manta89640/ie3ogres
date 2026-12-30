@@ -4,7 +4,7 @@ import zlib
 
 import shroud_story as arc
 from great_valley import DATA, ROOT, WEAR, MANUALS, YOROI
-from great_valley_story import call, expr, functions, ssd, story
+from great_valley_story import call, expr, functions, ssd, story, text
 from shroud_academy import DAYBREAK, SHROUD_LEVEL, TEAM
 from test_great_valley_recruits import archive
 from nitro import nsbtx
@@ -221,6 +221,8 @@ def test_match():
 
     packed = ROOT / 'build/files/data_iz/script'
     acts = dict(story.read_archive(*(packed / ('act.' + ext) for ext in ('pkb', 'pkh'))))
+    for event, source in arc.build_scripted_acts(story.SCRIPTS / 'act').items():
+        assert ssd.parse(acts[event], False) == text.insts_from_tree(text.parse_text(source)), event
     for event in (arc.BLOOM, arc.BLOOM_KEEPER, arc.BLOOM_NET, arc.CONCEDE,
                   arc.INFERNO, arc.INFERNO_KEEPER, arc.INFERNO_NET, arc.CELEBRATE):
         assert not any(i.op == 0x3013 for i in ssd.parse(acts[event], False)), (event, 'unexpected BGM stop')

@@ -231,9 +231,7 @@ def goal_reaction(source, players):
     return text.format_tree(tree)
 
 
-def actions():
-    folder = story.SCRIPTS / 'act'
-    manifest = folder / 'pack.json'
+def build_scripted_acts(folder):
     scripts = {}
     for event, source, args in [
             (BLOOM, 109910, {1: SALEM, 4: 475}),
@@ -263,7 +261,13 @@ def actions():
     scripts[CONCEDE] = goal_reaction((folder / 'act00110010.act').read_text(),
                                      (expr(0x401B, 1), SALEM, expr(0x406A, 2, 10), expr(0x406A, 2, 11)))
     scripts[CELEBRATE] = goal_reaction((folder / 'act00110000.act').read_text(), (TRICK, LEO, MIRROR))
-    for event, script in scripts.items():
+    return scripts
+
+
+def actions():
+    folder = story.SCRIPTS / 'act'
+    manifest = folder / 'pack.json'
+    for event, script in build_scripted_acts(folder).items():
         name = f'act{event:08}.act'
         (folder / name).write_text(script)
         entry = f'        {{"code": {event}, "file": "{name}"}}'
