@@ -94,9 +94,10 @@ class DeckLance(Move):
         for f in range(self.FRAMES):
             t = time(f)
             h, lean, yaw, tilt = self.torso[t]
-            recoil = ramp(f, MISS + 2, MISS + 16)
-            lean -= 37 * recoil
-            j["root"]["t"][f] = add3(ORIGIN, [0, 0, -11 * recoil])
+            follow = ramp(f, MISS, MISS + 11)
+            lean -= 16 * follow
+            yaw += 26 * follow
+            j["root"]["t"][f] = list(ORIGIN)
             brace = ramp(t, 85, 95) - ramp(t, 104, 110)
             finish = ramp(t, 154, 169)
             j["waist"]["t"][f] = scale3([yaw * 0.017 - brace + 2.4 * finish, h, finish - brace], scale)
@@ -104,10 +105,11 @@ class DeckLance(Move):
             j["chest"]["r"][f] = euler([lean, yaw * 0.58, tilt])
             watch = kit.pulse(t, 64, 24, 21)
             chin = 10 * (ramp(t, 116, 133) - ramp(t, 168, 179)) - 5 * finish
+            chin -= 24 * kit.pulse(f, MISS + 5, 5, 11)
             j["head"]["r"][f] = euler([-lean * 0.7 + chin,
-                                        -yaw * 0.89 - 24 * watch, -tilt * 0.68])
+                                        -yaw * 0.89 - 24 * watch + 106 * follow, -tilt * 0.68])
             x, y, z, bend = self.right[t]
-            aim_arm(j, f, "R", [x, y + recoil, z], bend)
+            aim_arm(j, f, "R", [x, y, z - 0.68 * follow], bend)
             reach = [1, -0.52 + 0.47 * kit.pulse(t, 38, 24, 30), 0.14 - ramp(t, 107, 117)]
             reach = lerp3(reach, [0.85, 0.33, 1], brace)
             reach = lerp3(reach, [-0.54, -0.02, 1], finish)
@@ -189,10 +191,8 @@ class DeckLance(Move):
             eye = [14 - 27 * u, 8 - 6 * u, 72 - 17 * u]
             target = [6 - 15 * u - 3 * kit.pulse(f, 168, 9, 10), 13 - 2 * u, 0]
         else:
-            u = ramp(f, MISS, MISS + 17)
-            eye = [72 - 5 * u, 24, 8 - 8 * u]
-            target = [1, 16, 6 - 10 * u]
-        shake, offset = kit.shake_dual(f, GRAB if f < HIT else HIT if f < MISS else MISS, 1.35)
+            return add3(ORIGIN, [72, 24, 6]), add3(ORIGIN, [1, 16, 3])
+        shake, offset = kit.shake_dual(f, GRAB if f < HIT else HIT, 1.35)
         return add3(ORIGIN, add3(eye, shake)), add3(ORIGIN, add3(target, offset))
 
     def roll(self, f):
@@ -201,6 +201,8 @@ class DeckLance(Move):
 
 @cache
 def paint(name):
+    if name == "aura":
+        return aura_texture()
     if name == "wake":
         return wake_texture()
     if name == "leather":
@@ -321,6 +323,48 @@ def saber_mesh():
     return mesh
 
 
+def aura_texture():
+    palette = [(112, 0, 27), (167, 1, 43), (209, 3, 46), (241, 6, 60),
+               (255, 24, 78), (255, 53, 104), (255, 119, 155), (255, 217, 225)]
+    colors, alpha = [], []
+    for row in range(64):
+        h = row / 63
+        taper = 1 - 0.85 * kit.smooth(5 * (h - 0.76))
+        fade = kit.smooth(9 * h) * kit.smooth(13 * (1 - h))
+        for column in range(32):
+            x = abs((column - 15.5) / 15.5)
+            d = abs(x - 0.31 * taper)
+            heat = exp(-5 * d) + 0.24 * exp(-30 * d) + 0.04 * sin(h * 41 + x * 8)
+            colors.append(round(7 * kit.clamp01(heat)))
+            alpha.append(round(31 * fade * kit.clamp01(heat * kit.smooth(1.7 * (1 - x)))))
+    return effectmodel.texture("aura", 32, 64, colors, alpha, palette)
+
+
+def illuminate(move, fx):
+    aura = fx.part("aura", "aura")
+    gleam = fx.part("glint", "pearl")
+    star = fx.part("star", "blaze")
+    for start, end in ((FORGE, HIT - 2), (156, MISS - 1)):
+        for f in range(start, end + 1):
+            eye = move.camera(f)[0]
+            base = move.edge(f, 1)
+            tip = move.edge(f, 22)
+            facing = kit.ribbon(base, tip, eye)
+            light = ramp(f, start, start + 7) * (1 - ramp(f, end - 8, end))
+            pulse = kit.pulse(f, READY, 8, 11) + kit.pulse(f, 98, 9, 9) + kit.pulse(f, 181, 11, 12)
+            aura.show(f, move.edge(f, 11.5), facing, [5.7, 12, 1], light * (15 + 14 * pulse))
+    for start, peak in ((74, 85), (170, 182)):
+        for f in range(start, peak + 8):
+            eye = move.camera(f)[0]
+            t = ramp(f, start, peak)
+            p = move.edge(f, 3.6 + 17 * t)
+            facing = kit.billboard(p, eye, 24 - 43 * t)
+            p = add3(p, scale3(facing[6:9], 1.3))
+            hot = kit.pulse(f, peak, 5, 8)
+            gleam.show(f, p, facing, [4.5 + 3.5 * hot, 1.2, 1], 30 * kit.pulse(f, peak - 3, 8, 8))
+            star.show(f, p, facing, 7.5 * hot, 30 * hot)
+
+
 def forge(move):
     fx = Effect(move, 4, "bloodSteel")
     blade = fx.part("lance", "saber", saber_mesh(), opaque=True)
@@ -341,9 +385,9 @@ def forge(move):
         size = [u, 0.84 + 0.16 * u, u]
         blade.show(f, grip, rot, size)
         spine.show(f, grip, rot, size)
-        if f < 88 or 174 < f < MISS:
+        if f < 88:
             p = move.edge(f, -2 + 24 * ramp(f, FORGE, 73) - 19 * ramp(f, 74, 79))
-            strength = kit.pulse(f, 70, 10, 6) + kit.pulse(f, GRAB + 3, 3, 9) + kit.pulse(f, 182, 6, 11)
+            strength = kit.pulse(f, 70, 10, 6) + kit.pulse(f, GRAB + 3, 3, 9)
             spark.show(f, p, kit.billboard(p, move.camera(f)[0], f * 7), 8 * strength, 30 * strength)
         if f < 86:
             p = move.edge(f, 10)
@@ -351,6 +395,7 @@ def forge(move):
             nimbus.show(f, p, kit.billboard(p, move.camera(f)[0]), 18, 21 * strength)
         if f < 76:
             line.show(f, move.edge(f, 10), rot, [3, 16, 1], 28 * kit.pulse(f, 66, 6, 10))
+    illuminate(move, fx)
     fx.save(paint)
 
 

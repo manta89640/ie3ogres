@@ -7,7 +7,8 @@ from math import dist
 import deck_lance as lance
 import deck_lance_sfx as sound
 from actscript.store import Store
-from field_moves import rig
+from effects import nsbma
+from field_moves import foot, rig
 from gamedata import GameData
 from twin_raion_art import _bank_entries
 from hissatsu_kit import DATA, add3, apply3, dot, scale3, sub3, transpose, world_point
@@ -79,6 +80,40 @@ def test_stances():
             else:
                 assert tip[0] < grip[0] - 20 and 2 < tip[1] < 7
         assert max(dist(tips[0], tip) for tip in tips) < (2.5 if hold.start < lance.HIT else 1)
+
+
+def test_miss_stance():
+    yamafuda = next(p for p in GameData().load_players() if p["unitNo"] == 3321)
+    keeper = keeper_pose(yamafuda["bodyType"])
+    for side in "LR":
+        plant = foot(keeper, side, lance.HIT - 1)
+        for f in range(lance.MISS, lance.DeckLance.FRAMES):
+            assert dist(foot(keeper, side, f), plant) < 0.02
+    head = keeper["head"]["r"]
+    assert dist(head[lance.MISS], head[lance.MISS + 10]) > 0.9
+    camera = joints(DATA / f"model/pac/cmr/cmr{lance.ACT}00.pac/01.nsbca")
+    for node in camera:
+        assert all(p == node["t"][lance.MISS] for p in node["t"][lance.MISS:])
+
+
+def test_shine():
+    start = lance.DeckLance.CUTS[1][1]
+    materials = nsbma.decode((effect(4) / "04.nsbma").read_bytes())["anims"][0]["materials"]
+    alpha = {m["name"]: m["alpha"]["data"] for m in materials}
+    tracks = joints(effect(4) / "03.nsbca")
+    blade, aura, gleam = tracks[1], tracks[-3], tracks[-2]
+    for f in range(start, lance.DeckLance.FRAMES):
+        key = f - start
+        if alpha["aura"][key]:
+            midpoint = add3(scale3(blade["t"][key], 32), scale3(blade["r"][key][3:6], 11.5))
+            assert dist(midpoint, scale3(aura["t"][key], 32)) < 0.03
+        if f < lance.FORGE or lance.HIT <= f < 152 or f >= lance.MISS:
+            assert not any(alpha[name][key] for name in ("aura", "glint", "star"))
+    for f in (85, 182):
+        key = f - start
+        assert alpha["star"][key] == 30
+        tip = add3(scale3(blade["t"][key], 32), scale3(blade["r"][key][3:6], 20.6))
+        assert dist(tip, scale3(gleam["t"][key], 32)) < 1.35
 
 
 def test_strike():
@@ -197,8 +232,10 @@ if __name__ == "__main__":
     test_command()
     test_assembly()
     test_stances()
+    test_miss_stance()
+    test_shine()
     test_strike()
     test_clearance()
     test_trail()
     test_sound()
-    print("Deck Lance command, assembly, grip, trail, slice, miss and sound OK")
+    print("Deck Lance command, assembly, grip, shine, stances, trail, slice, miss and sound OK")
