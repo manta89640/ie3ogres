@@ -549,15 +549,15 @@ def install():
     current = commands[SLOT]
     if current["actCode"] != ACT and any(current[k] for k in ("name", "category", "actCode")):
         raise ValueError(f"Occupied command {SLOT}")
-    commands[SLOT] = dict(commands[441], id=SLOT, name=NAME, element=1, power=80, tpCost=50,
-                          description="[風/かぜ]　ＴＰ５０　[１人/ひとり]　パンチング\nキーパー[技/わざ]", actCode=ACT)
+    commands[SLOT] = dict(commands[441], id=SLOT, name=NAME, element=1, power=90, tpCost=50, catchType=0,
+                          description="[風/かぜ]　ＴＰ５０　[１人/ひとり]　キャッチ\nキーパー[技/わざ]", actCode=ACT)
     keeper = next(p for p in players if p["unitNo"] == 3321)
     if keeper["learn3Command"] not in (353, SLOT):
         raise ValueError("Yamafuda's fourth move has changed")
     keeper["learn3Command"] = SLOT
     game.save_commands(commands)
     game.save_players(players)
-    install_manual(game)
+    install_manual(GameData())
     original = GLYPHS.copy()
     try:
         GLYPHS.update({"ッ": (175, 46, 65, 26, 34), "キ": (122, 0, 30, 0, 18),
