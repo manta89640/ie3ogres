@@ -3,11 +3,11 @@ function 1, 4097 {
     set &L4, op_400c()
     if ne(op_400d(), 0) {
         set &L2, 0
-        load_se_bank 2, "3D_9920"
+        load_se_bank 2, "3D_9650"
     }
     else 1 {
         set &L2, 1
-        load_se_bank 2, "3D_9920"
+        load_se_bank 2, "3D_9650"
     }
     fade_out 1
     op_304a 109650
@@ -29,10 +29,8 @@ function 1, 4097 {
     set_effect_pos 1, 0.0, 0.0, 0.0
     load_effect 2, 2
     set_effect_pos 2, 0.0, 0.0, 0.0
-    op_304a 109920
     load_effect 3, 3
-    set_effect_pos 3, -44.0, -6.0, -8.0
-    op_304a 109650
+    set_effect_pos 3, 0.0, 0.0, 0.0
     setup_begin &
     load_sprite 0, "mbv_c448"
     set_sprite_pos 0, 360, 162
@@ -53,14 +51,19 @@ function 1, 4097 {
                 play_ball_clip 0, "00_bl" &
                 play_effect_clip 1, "00_ef", 2 &
                 play_effect_clip 2, "00_ef", 2 &
-                play_effect_clip 3, "00_ef", 2 &
                 op_3048 "00_cm" &
+            }
+            at_frame 6 {
+                play_se 2, 1 &
+            }
+            at_frame 40 {
+                play_se 2, 2 &
+            }
+            at_frame 49 {
+                play_se 2, 3 &
             }
             at_frame 10 {
                 move_sprite 0, 128, 162, 16
-            }
-            at_frame 16 {
-                play_se 2, 1 &
             }
         }
         timeline 0 {
@@ -69,26 +72,31 @@ function 1, 4097 {
                 play_ball_clip 0, "01_bl" &
                 play_effect_clip 1, "01_ef", 2 &
                 play_effect_clip 2, "01_ef", 2 &
-                play_effect_clip 3, "01_ef", 2 &
                 op_3048 "01_cm" &
             }
-            at_frame 36 {
+            at_frame 4 {
+                play_se 2, 1 &
+            }
+            at_frame 14 {
+                play_se 2, 4 &
+            }
+            at_frame 33 {
                 play_se 2, 2 &
             }
-            at_frame 44 {
+            at_frame 41 {
                 play_se 2, 2 &
             }
-            at_frame 52 {
+            at_frame 45 {
+                play_se 2, 12 &
+            }
+            at_frame 49 {
+                play_se 2, 2 &
+            }
+            at_frame 57 {
                 play_se 2, 2 &
             }
             at_frame 18 {
                 op_3077 2 &
-            }
-            at_frame 16 {
-                play_se 2, 2 &
-            }
-            at_frame 18 {
-                play_se 2, 3 &
             }
         }
         timeline 0 {
@@ -97,17 +105,16 @@ function 1, 4097 {
                 play_ball_clip 0, "02_bl" &
                 play_effect_clip 1, "02_ef", 2 &
                 play_effect_clip 2, "02_ef", 2 &
-                play_effect_clip 3, "02_ef", 2 &
                 op_3048 "02_cm" &
             }
-            at_frame 1 {
+            at_frame 10 {
                 play_se 2, 2 &
             }
-            at_frame 9 {
+            at_frame 19 {
                 play_se 2, 2 &
             }
-            at_frame 2 {
-                play_se 2, 4 &
+            at_frame 27 {
+                play_se 2, 8 &
             }
         }
         timeline 0 {
@@ -116,15 +123,17 @@ function 1, 4097 {
                 play_ball_clip 0, "03_bl" &
                 play_effect_clip 1, "03_ef", 2 &
                 play_effect_clip 2, "03_ef", 2 &
-                play_effect_clip 3, "03_ef", 2 &
                 op_3048 "03_cm" &
+            }
+            at_frame 17 {
+                play_se 2, 5 &
+            }
+            at_frame 50 {
+                play_se 2, 6 &
             }
             at_frame 0 {
                 set_effect_mode 0, 4 &
                 play_effect_clip 0, "00", 1 &
-            }
-            at_frame 23 {
-                play_se 2, 5 &
             }
         }
         timeline 0 {
@@ -133,8 +142,19 @@ function 1, 4097 {
                 play_ball_clip 0, "04_bl" &
                 play_effect_clip 1, "04_ef", 2 &
                 play_effect_clip 2, "04_ef", 2 &
-                play_effect_clip 3, "04_ef", 2 &
                 op_3048 "04_cm" &
+            }
+            at_frame 4 {
+                play_se 2, 3 &
+            }
+            at_frame 31 {
+                play_se 2, 12 &
+            }
+            at_frame 80 {
+                play_se 2, 9 &
+            }
+            at_frame 109 {
+                play_se 2, 1 &
             }
             at_frame 0 {
                 set_effect_mode 0, 4 &
@@ -143,12 +163,6 @@ function 1, 4097 {
             at_frame 62 {
                 set_effect_mode 0, 0 &
             }
-            at_frame 2 {
-                play_se 2, 6 &
-            }
-            at_frame 60 {
-                play_se 2, 7 &
-            }
         }
         timeline 0 {
             at_frame 0 {
@@ -156,8 +170,10 @@ function 1, 4097 {
                 play_ball_clip 0, "05_bl" &
                 play_effect_clip 1, "05_ef", 2 &
                 play_effect_clip 2, "05_ef", 2 &
-                play_effect_clip 3, "05_ef", 2 &
                 op_3048 "05_cm" &
+            }
+            at_frame 12 {
+                play_se 2, 1 &
             }
             at_frame 0 {
                 set_effect_mode 0, 0 &
@@ -167,9 +183,6 @@ function 1, 4097 {
             }
             at_frame L3 {
                 fade_out 1
-            }
-            at_frame 7 {
-                play_se 2, 8 &
             }
         }
         break 2
@@ -182,14 +195,19 @@ function 1, 4097 {
                 play_ball_clip 0, "00_bl" &
                 play_effect_clip 1, "00_ef", 2 &
                 play_effect_clip 2, "00_ef", 2 &
-                play_effect_clip 3, "00_ef", 2 &
                 op_3048 "00_cm" &
+            }
+            at_frame 6 {
+                play_se 2, 1 &
+            }
+            at_frame 40 {
+                play_se 2, 2 &
+            }
+            at_frame 49 {
+                play_se 2, 3 &
             }
             at_frame 10 {
                 move_sprite 0, 128, 162, 16
-            }
-            at_frame 16 {
-                play_se 2, 1 &
             }
         }
         timeline 0 {
@@ -198,26 +216,31 @@ function 1, 4097 {
                 play_ball_clip 0, "01_bl" &
                 play_effect_clip 1, "01_ef", 2 &
                 play_effect_clip 2, "01_ef", 2 &
-                play_effect_clip 3, "01_ef", 2 &
                 op_3048 "01_cm" &
             }
-            at_frame 36 {
+            at_frame 4 {
+                play_se 2, 1 &
+            }
+            at_frame 14 {
+                play_se 2, 4 &
+            }
+            at_frame 33 {
                 play_se 2, 2 &
             }
-            at_frame 44 {
+            at_frame 41 {
                 play_se 2, 2 &
             }
-            at_frame 52 {
+            at_frame 45 {
+                play_se 2, 12 &
+            }
+            at_frame 49 {
+                play_se 2, 2 &
+            }
+            at_frame 57 {
                 play_se 2, 2 &
             }
             at_frame 18 {
                 op_3077 2 &
-            }
-            at_frame 16 {
-                play_se 2, 2 &
-            }
-            at_frame 18 {
-                play_se 2, 3 &
             }
         }
         timeline 0 {
@@ -226,17 +249,16 @@ function 1, 4097 {
                 play_ball_clip 0, "02_bl" &
                 play_effect_clip 1, "02_ef", 2 &
                 play_effect_clip 2, "02_ef", 2 &
-                play_effect_clip 3, "02_ef", 2 &
                 op_3048 "02_cm" &
             }
-            at_frame 1 {
+            at_frame 10 {
                 play_se 2, 2 &
             }
-            at_frame 9 {
+            at_frame 19 {
                 play_se 2, 2 &
             }
-            at_frame 2 {
-                play_se 2, 4 &
+            at_frame 27 {
+                play_se 2, 8 &
             }
         }
         timeline 0 {
@@ -245,15 +267,17 @@ function 1, 4097 {
                 play_ball_clip 0, "03_bl" &
                 play_effect_clip 1, "03_ef", 2 &
                 play_effect_clip 2, "03_ef", 2 &
-                play_effect_clip 3, "03_ef", 2 &
                 op_3048 "03_cm" &
+            }
+            at_frame 17 {
+                play_se 2, 5 &
+            }
+            at_frame 50 {
+                play_se 2, 6 &
             }
             at_frame 0 {
                 set_effect_mode 0, 4 &
                 play_effect_clip 0, "00", 1 &
-            }
-            at_frame 23 {
-                play_se 2, 5 &
             }
         }
         timeline 0 {
@@ -265,6 +289,21 @@ function 1, 4097 {
                 play_effect_clip 3, "04_ef_1", 2 &
                 op_3048 "04_cm_1" &
             }
+            at_frame 5 {
+                play_se 2, 7 &
+            }
+            at_frame 35 {
+                play_se 2, 11 &
+            }
+            at_frame 66 {
+                play_se 2, 12 &
+            }
+            at_frame 78 {
+                play_se 2, 10 &
+            }
+            at_frame 94 {
+                play_se 2, 10 &
+            }
             at_frame 0 {
                 set_effect_mode 0, 4 &
                 play_effect_clip 0, "00", 1 &
@@ -274,15 +313,6 @@ function 1, 4097 {
             }
             at_frame L3 {
                 fade_out 1
-            }
-            at_frame 17 {
-                play_se 2, 9 &
-            }
-            at_frame 35 {
-                play_se 2, 10 &
-            }
-            at_frame 58 {
-                play_se 2, 11 &
             }
         }
         break 2

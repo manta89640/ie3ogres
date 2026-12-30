@@ -75,7 +75,7 @@ audio tail. Stereo audio is centered to dual-mono so panned effects are audible 
 The viewer adds a second opponent for Heaven’s Time (210) and Stop & Delay (465).
 `--defender` selects the first opponent.
 
-Run `.venv/bin/python tools/mods/field_moves.py` to regenerate Full Metal Hand (448),
+Run `.venv/bin/python tools/mods/field_moves.py` to regenerate Full Metal Punch (448),
 Zeal Rocket (449), Brain Force (450), Stop & Delay (465), Zeal Shadow (476) and
 The Trident (504). After `make`, run `.venv/bin/python tools/mods/test_field_moves.py`
 to check the manuals, motion clips, ball contact and gauntlet alignment.

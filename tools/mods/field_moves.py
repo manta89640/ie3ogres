@@ -16,7 +16,7 @@ from nitro.author import euler
 
 # Name, animation, base command, element, TP, power, shop.
 MOVES = {
-    448: ("フルメタルハンド", 109650, 474, 4, 54, 98, 10),
+    448: ("フルメタルパンチ", 109650, 474, 4, 54, 98, 10),
     449: ("ゼアルロケット", 109640, 503, 3, 55, 95, 10),
     450: ("ブレイン・フォース", 109630, 492, 2, 58, 102, 13),
     465: ("ストップとデレイ", 109620, 499, 1, 42, 78, 10),
@@ -28,7 +28,7 @@ GLYPHS = {
     "ル": (120, 108, 130, 51, 65),
     "メ": (150, 0, 30, 0, 20),
     "タ": (150, 93, 114, 47, 56),
-    "ハンド": (162, 68, 130, 33, 61),
+    "パンチ": (181, 84, 143, 44, 76),
     "ゼアル": (492, 0, 71, 0, 39),
     "ロケット": (175, 0, 82, 0, 42),
     "ブレイ": (260, 0, 64, 0, 36),
@@ -72,9 +72,11 @@ def lettering(slot, name):
 
 
 def install():
+    import field_sfx
     from great_valley import items
     from midgame_shops import SHOP
 
+    field_sfx.install()
     game = GameData()
     commands = game.load_commands()
     prices = game.doc("command_price.json")
@@ -91,6 +93,8 @@ def install():
         attr = ("", "[風/かぜ]", "[林/はやし]", "[火/ひ]", "[山/やま]")[element]
         tp = str(cost).translate(str.maketrans("0123456789", "０１２３４５６７８９"))
         desc = attr + "　ＴＰ" + tp + desc.split("ＴＰ")[1][2:]
+        if slot == 448:
+            desc = desc.replace("キャッチ", "パンチング")
         commands[slot] = dict(
             commands[base],
             id=slot,
@@ -98,6 +102,7 @@ def install():
             actCode=act,
             actCodeAlt=0,
             element=element,
+            catchType=1 if slot == 448 else commands[base]["catchType"],
             tpCost=cost,
             power=power,
             description=desc,
@@ -262,9 +267,17 @@ class Move:
         ball["add"]["s"] = []
         for f in range(self.FRAMES):
             ball["waist"]["t"][f] = self.ball(f)
-            ball["waist"]["r"][f] = euler([f * (51 if f > self.release else 22), f * 3, 0])
+            ball["waist"]["r"][f] = self.ball_rotation(f)
             ball["add"]["s"].append(self.ball_scale(f))
         self.animate("model/pac/bal_pac", "bal", 1, self.clips("_bl"), list(ball.values()))
+
+    def ball_rotation(self, f):
+        if self.slot in (449, 465) and f < self.hit:
+            dx, _, dz = kit.sub3(self.ball(f), self.ball(self.hit))
+            return euler([dz * 90 / pi, 0, -dx * 90 / pi])
+        wind = min(f - self.hit, 0)
+        flight = max(f - self.release - 3, 0)
+        return euler([22 * wind + 51 * flight, 3 * (wind + flight), 0])
 
     def ball_scale(self, f):
         crush = pulse(f, self.hit, 1, 5)
@@ -434,9 +447,9 @@ def ground_kick(joints, size, f, wind, hit, release, weight=1, pass_ball=False):
 
 if __name__ == "__main__":
     from field_shots import BrainForce, Trident, ZealRocket, ZealShadow
-    from full_metal_hand import FullMetalHand
+    from full_metal_punch import FullMetalPunch
     from stop_delay import StopDelay
 
     install()
-    for move in (FullMetalHand, ZealRocket, BrainForce, StopDelay, ZealShadow, Trident):
+    for move in (FullMetalPunch, ZealRocket, BrainForce, StopDelay, ZealShadow, Trident):
         move().build()

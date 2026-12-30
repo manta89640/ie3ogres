@@ -10,7 +10,20 @@ import zeal_beyond as beyond
 import zeal_beyond_art as zeal
 from castle_wall_art import paint_a5i3
 from field_moves import Move, blend_transition, body, control, foot, pose, run, stock
-from hissatsu_kit import add3, apply3, billboard, ease_out, lerp3, pulse, scale3, shake, smooth, span, sub3, unit
+from hissatsu_kit import (
+    add3,
+    apply3,
+    billboard,
+    ease_out,
+    lerp3,
+    pulse,
+    scale3,
+    shake,
+    smooth,
+    span,
+    sub3,
+    unit,
+)
 from miniature_heaven_art import stock_texture
 from nitro import effectmodel
 from nitro.author import euler, mul3
@@ -114,6 +127,36 @@ def shadow_texture(name):
     return dict(base, palette=effectmodel.texture(name, 1, 1, [0], [0], palette)["palette"])
 
 
+def shadow_spine():
+    edges = []
+    for i in range(17):
+        u = i / 16
+        width = (1 - u) ** 0.68 * (1 + 0.13 * sin(18 * u))
+        edges.append([([side * width, 1 - 2 * u, 0], ((1 + side) / 2, u), WHITE) for side in (-1, 1)])
+    return [a + b[::-1] for a, b in pairwise(edges)]
+
+
+def shadow_vortex(phase, radius, width, turns):
+    edges = []
+    for i in range(35):
+        u = i / 34
+        angle = phase + tau * turns * u + 0.16 * sin(u * 22 + phase)
+        flare = sin(pi * u) ** 0.58
+        reach = (2.8 + radius * flare + 1.8 * u) * (1 + 0.17 * sin(3 * angle))
+        half = width * flare * (1 + 0.24 * cos(7 * angle))
+        edges.append(
+            [
+                (
+                    [(reach + half * side) * cos(angle), (reach + half * side) * sin(angle), -58 * u + half * side],
+                    ((1 + side) / 2, 2.8 * u),
+                    WHITE,
+                )
+                for side in (-1, 1)
+            ]
+        )
+    return [a + b[::-1] for a, b in pairwise(edges)]
+
+
 class Shot(Move):
     sounds = beyond.SOUNDS
     size = 1
@@ -133,16 +176,6 @@ class Shot(Move):
             joints["root"]["t"][f] = add3(joints["root"]["t"][f], scale3(self.correction, u))
         return joints
 
-    def finish_camera(self, f):
-        b = self.ball(f)
-        axis = self.direction(f)
-        if f < self.rush:
-            u = span(f, self.hide, self.rush)
-            return add3(b, [-57 - 22 * u, 6 - 11 * u, 18 - 30 * u]), sub3(b, scale3(axis, 11 + 5 * u))
-        u = span(f, self.rush, self.FRAMES - 1)
-        offset = add3(scale3(axis, 82 - 75 * u * u), [-23 * (1 - u), 5 * (1 - u), 0])
-        return add3(b, offset), sub3(b, scale3(axis, 8 * (1 - u)))
-
     def flight(self):
         fx = Effect(self, 3, "launch")
         col = self.color
@@ -152,13 +185,23 @@ class Shot(Move):
         shadow = self.slot == 476
         flash = fx.part("glint", "eclipse" if shadow else col + "blaze")
         rings = [fx.part(f"wake{i}", col + "pulse") for i in range(2)]
-        jet = [fx.part(f"jet{i}", "umbra" if shadow else col + "jet") for i in range(5)]
-        helix = fx.part(
-            "spiral",
-            "dark_current" if self.slot == 476 else col + "current",
-            zeal.sweep(5, 33, 3.8 if self.slot == 476 else 2, 1.35, 0),
-            -0.19,
-        )
+        if shadow:
+            core = fx.part("umbra", "umbra", shadow_spine())
+            strands = [
+                fx.part(f"vortex{i}", t, shadow_vortex(i * 2.4, r, w, n), speed)
+                for i, (t, r, w, n, speed) in enumerate(
+                    (
+                        ("current", 2.8, 3.5, 1.35, -0.14),
+                        ("dark_current", 4.2, 3.1, 1.48, -0.19),
+                        ("flow", 5.7, 1.8, -1.31, -0.18),
+                        ("flow", 4.9, 1.4, 1.32, -0.21),
+                    )
+                )
+            ]
+            shards = [fx.part(f"ash{i}", "point", zeal.spray(35 + i, 10)) for i in range(3)]
+        else:
+            jet = [fx.part(f"jet{i}", col + "jet") for i in range(5)]
+            helix = fx.part("spiral", col + "current", zeal.sweep(5, 33, 2, 1.35, 0), -0.19)
         for f in fx.keys:
             b = self.ball(f)
             eye, _ = self.camera(f)
@@ -168,7 +211,7 @@ class Shot(Move):
             launch = ease_out(span(f, self.release, self.release + 6))
             hot = max(hit, pop)
             center = self.ball(min(self.release, f))
-            flare.show(f, center, billboard(center, eye, 9 * f), 6 + 22 * hot, 30 * hot)
+            flare.show(f, center, billboard(center, eye, 9 * f), 6 + (15 if shadow else 22) * hot, 30 * hot)
             sparks.show(
                 f,
                 center,
@@ -184,7 +227,7 @@ class Shot(Move):
                     f,
                     add3(face, scale3(front[6:9], 0.2)),
                     billboard(b, eye, 6 * f),
-                    6.5 + 0.45 * sin(f * 0.51),
+                    6.1 + 0.21 * sin(f * 0.51),
                     31 * burn,
                 )
             else:
@@ -196,25 +239,35 @@ class Shot(Move):
             for i, ring in enumerate(rings):
                 u = ((f - self.release) / 14 + i * 0.5) % 1
                 ring.show(f, sub3(b, scale3(axis, 3 + 31 * u)), forward, 4 + 19 * ease_out(u), 28 * launch * (1 - u))
+            # Keep the wake clear of the foot during the follow-through.
+            age = f - self.release
+            tail = min(age * 0.57, 30)
+            if shadow:
+                reach = min(tail, 11)
+                rear = self.ball(f - reach)
+                length = hypot(*sub3(b, rear))
+                ribbon = kit.ribbon(rear, b, eye)
+                core.show(f, lerp3(b, rear, 0.5), ribbon, [8.2, length * 0.52, 1], 30)
+                for i, strand in enumerate(strands):
+                    spin = (16 + 2 * i) * age * (-1 if i == 2 else 1)
+                    rotation = mul3(euler([0, 0, spin]), forward)
+                    strand.show(f, b, rotation, [launch, launch, length * (1 - 0.08 * i) / 58], 30)
+                for i, shard in enumerate(shards):
+                    u = (age / 11 + i / 3) % 1
+                    pos = lerp3(b, rear, u)
+                    shard.show(f, pos, ribbon, [5 + 12 * u, 8 + 18 * u, 5], 28 * launch * sin(pi * u))
+                continue
             twist = mul3(euler([90, f * 17, 0]), forward)
-            helix.show(f, sub3(b, scale3(axis, 16 * launch)), twist, [1, launch, 1], 29 * launch)
+            grow = smooth(min(1, tail / 5))
+            helix.show(f, sub3(b, scale3(axis, 16 * grow)), twist, [1, grow, 1], 29 * grow)
             for i, part in enumerate(jet):
-                step = min(f - self.release, (6 if self.slot == 449 else 2.8) * (i + 1))
-                rear = self.ball(f - step)
-                tip = self.ball(max(self.release, f - step + (7 if self.slot == 449 else 3.5)))
-                if i == 0:
-                    tip = b
-                if i * (6 if self.slot == 449 else 2.8) >= f - self.release:
+                if 6 * i >= tail:
                     break
-                width = (7.4 - i * 1.24) if shadow else (11 - i * 1.45)
+                rear = self.ball(f - min(tail, 6 * (i + 1)))
+                tip = self.ball(f - max(0, 6 * i - 1))
                 length = hypot(*sub3(tip, rear))
-                part.show(
-                    f,
-                    lerp3(rear, tip, 0.5),
-                    kit.ribbon(rear, tip, eye),
-                    [width, length * (0.52 if shadow and i == 0 else 0.78), 1],
-                    30 - 3 * i,
-                )
+                size = [11 - i * 1.45, length * (0.53 if not i else 0.71), 1]
+                part.show(f, lerp3(rear, tip, 0.5), kit.ribbon(rear, tip, eye), size, 30 - 3 * i)
         fx.save(shadow_texture if shadow else texture)
 
 
@@ -224,21 +277,32 @@ class ZealShadow(Shot):
     RELEASE = release = 187
     TRACK = hide = 200
 
-    @staticmethod
-    def lift(f):
-        return 57 * ease_out(span(f, 101, 121), 1.65) - 6 * ramp(f, 121, 132) - 3 * ramp(f, 141, 151)
+    @classmethod
+    def motion_time(cls, f):
+        return f - (cls.release - cls.hit) * span(f, cls.hit, cls.release)
 
-    stride = staticmethod(beyond.stride)
+    @classmethod
+    def lift(cls, f):
+        f = cls.motion_time(f)
+        rise = 75 * ease_out(span(f, 101, 131), 2.12)
+        return rise - 0.0108 * max(0, min(200, f) - 131) ** 2 - 8 * ramp(f, 181, 194)
+
+    @classmethod
+    def stride(cls, f):
+        f = cls.motion_time(f)
+        t = max(0, min(200, f) - 101)
+        return beyond.stride(f) + t * (0.155 + 0.004 * t)
+
     ramp = staticmethod(ramp)
     banner = 48
     EFFECTS: ClassVar = {1: range(6), 2: range(2, 6), 3: range(5, 8)}
     speedlines = (3, 7)
 
     color = ""
-    source, side, key, rush = 100420, "L", 59, 218
+    source, side, key, rush = 100420, "L", 59, 224
 
     def __init__(self):
-        super().__init__(476, [0, 44, 66, 101, 135, 160, self.hide, self.rush, self.rush + 24])
+        super().__init__(476, [0, 44, 66, 101, 135, 160, self.hide, self.rush, self.rush + 18])
         self.cues = [(f, n) for f, n in beyond.CUES if f < 68] + [
             (69, "draw"),
             (76, "plant"),
@@ -264,7 +328,7 @@ class ZealShadow(Shot):
             (191, "flight"),
             (202, "pass"),
             (self.rush - 5, "rush"),
-            (self.rush + 10, "final"),
+            (self.rush + 5, "final"),
         ]
 
     def player(self, size, actor=0):
@@ -278,7 +342,9 @@ class ZealShadow(Shot):
             slam = ramp(f, 89, 96)
             load = pulse(f, 98, 6, 5)
             jump = ramp(f, 99, 106)
-            coil = ramp(f, 132, 158)
+            coil = ramp(f, 130, 156)
+            thrust = pulse(f, 112, 11, 22)
+            clench = pulse(f, 135, 20, 20)
             j["root"]["t"][f] = [0, self.lift(f), self.stride(f)]
             j["waist"]["t"][f] = [0, height - 0.8 - 0.65 * set_feet - 2.7 * load + 1.5 * jump, 0]
 
@@ -291,8 +357,8 @@ class ZealShadow(Shot):
             turn(
                 "waist",
                 [
-                    16 * load - 10 * jump + 9 * coil,
-                    -18 * raise_fist + 38 * slam - 41 * coil,
+                    16 * load - 10 * jump - 12 * thrust + 9 * coil,
+                    -18 * raise_fist + 38 * slam + 14 * thrust - 41 * coil,
                     4 * raise_fist - 8 * slam,
                 ],
                 ramp(f, 35, 65),
@@ -300,7 +366,7 @@ class ZealShadow(Shot):
             turn(
                 "chest",
                 [
-                    -8 * raise_fist + 28 * load + 12 * coil,
+                    -8 * raise_fist + 28 * load + 13 * clench + 12 * coil,
                     -12 * raise_fist + 28 * slam - 48 * coil,
                     9 * raise_fist - 14 * slam,
                 ],
@@ -309,7 +375,7 @@ class ZealShadow(Shot):
             turn(
                 "head",
                 [
-                    -6 + 13 * ramp(f, 54, 71) + 21 * jump - 22 * coil,
+                    -6 + 13 * ramp(f, 54, 71) + 21 * jump - 10 * clench - 22 * coil,
                     29 * raise_fist - 59 * slam + 41 * coil,
                     -5 * raise_fist + 10 * slam,
                 ],
@@ -320,8 +386,9 @@ class ZealShadow(Shot):
                 stance = [sign * (hip + 1.95), 1.79 + 3.1 * high, sign * 1.65]
                 pos, angle = beyond.walk_foot(f, hip, sign, beyond.TOE_LENGTH[size])
                 knee = 1 if sign > 0 else 0
-                turn("leg1" + side, [14 - 77 * knee + coil * (12 + 14 * knee), -12 * sign, sign * 17])
-                turn("leg2" + side, [28 + 47 * knee + 14 * coil, 0, 0])
+                swing = 14 - 77 * knee - 18 * clench + 15 * thrust * sign + coil * (12 + 14 * knee)
+                turn("leg1" + side, [swing, -12 * sign, sign * 17])
+                turn("leg2" + side, [28 + 47 * knee + 18 * clench + 14 * coil, 0, 0])
                 turn("leg3" + side, [32 - 18 * knee, 0, 0])
                 kit.place_foot(
                     j,
@@ -333,12 +400,16 @@ class ZealShadow(Shot):
                 )
             turn(
                 "arm1R",
-                [0, 56 * raise_fist - 17 * slam - 63 * jump, 70 - 94 * raise_fist + 78 * slam - 19 * coil],
+                [
+                    0,
+                    56 * raise_fist - 17 * slam - 63 * jump,
+                    70 - 94 * raise_fist + 78 * slam + 24 * thrust - 41 * clench - 19 * coil,
+                ],
                 ramp(f, 19, 51),
             )
             turn(
                 "arm2R",
-                [0, 18 + 26 * raise_fist - 37 * slam, -64 * raise_fist + 58 * slam - 46 * jump],
+                [0, 18 + 26 * raise_fist - 37 * slam, -64 * raise_fist + 58 * slam - 46 * jump - 25 * clench],
                 ramp(f, 19, 51),
             )
             turn(
@@ -346,15 +417,15 @@ class ZealShadow(Shot):
                 [
                     0,
                     28 * raise_fist - 47 * slam + 39 * coil,
-                    -74 + 16 * raise_fist + 44 * load + 38 * jump - 26 * coil,
+                    -74 + 16 * raise_fist + 44 * load + 38 * jump - 24 * thrust + 20 * clench - 26 * coil,
                 ],
                 ramp(f, 19, 50),
             )
             turn("arm2L", [0, -23 + 11 * slam - 25 * coil, 8 + 7 * raise_fist], ramp(f, 19, 50))
         for f in range(150, self.FRAMES):
             key = 40 + 10 * span(f, 150, 173) + 1.1 * span(f, 173, 178) + 6.9 * span(f, 178, 180) + span(f, 180, 181)
-            key += 0.14 * span(f, 181, 186) + 5.6 * span(f, 186, 199)
-            center = [0, 62 + 3 * pulse(f, 167, 15, 15) - 8 * ramp(f, 187, 200), 0]
+            key += 0.037 * span(f, self.hit, self.release) + 5.7 * span(f, self.release, 199)
+            center = [0, self.lift(f) + 14, self.stride(f)]
             self.strike(j, size, f, key, center, ramp(f, 150, 160))
         blend_transition(j, "arm", 175, 185)
         return self.align(j)
@@ -365,12 +436,12 @@ class ZealShadow(Shot):
                 return beyond.dribble(f)
             u = span(f, 96, 125)
             return [
-                -1.8 - 6 * pulse(f, 124, 22, 43),
-                2 + 68 * ease_out(u, 2.25) - 11 * ramp(f, 125, 154) + 3 * ramp(f, 154, 181),
-                6.5 + 5.5 * ramp(f, 95, 151),
+                -1.8 - 8 * pulse(f, 130, 28, 37),
+                2 + 82 * ease_out(u, 1.95) - 22 * span(f, 125, 181) ** 2,
+                self.stride(f) + 6.5 + 5.5 * ramp(f, 95, 151),
             ]
         t = max(0, f - self.release)
-        return [-1.8, 62 - 56 * ease_out(t / 54, 1.7), 12 + 8.6 * t]
+        return [-1.8, 62 - 56 * ease_out(t / 54, 1.7), self.stride(self.hit) + 12 + 7.9 * t]
 
     def camera(self, f):
         if f < 44:
@@ -382,35 +453,32 @@ class ZealShadow(Shot):
             return [-16 + 12 * u, 13 - 4 * u, self.stride(f) + 18], [-1, 18, self.stride(f) + 1]
         if f < 101:
             u = span(f, 66, 101)
-            return add3([-29 + 42 * u, 3 + 7 * u, 49 + 7 * u], shake(f, 95, 2.35)), [
-                0,
-                13 + 4 * pulse(f, 81, 15, 14),
-                0,
-            ]
+            target = [0, 13 + 4 * pulse(f, 81, 15, 14), 0]
+            return [-29 + 42 * u, 3 + 7 * u, 49 + 7 * u], add3(shake(f, 95, 2.35, 2.3), target)
+        z = self.stride(f)
         if f < 135:
             u = span(f, 101, 135)
-            return add3([36 - 55 * u, 5 + 0.42 * self.lift(f), 68 + 27 * u], shake(f, 102, 2.4)), [
-                0,
-                12 + self.lift(f),
-                1,
-            ]
+            return [43 - 50 * u, 65 - 24 * u, z + 56 - 16 * u], add3(
+                [0, 11 + self.lift(f) + 3 * pulse(f, 105, 4, 11), z + 1], shake(f, 102, 2.4, 2.2)
+            )
         if f < 160:
             u = span(f, 135, 160)
-            return [17 + 9 * u, self.lift(f) + 8 - 9 * u, 18 + 16 * u * u], [0, self.lift(f) + 19 - 5 * u, 1]
+            return [17 + 9 * u, self.lift(f) + 8 - 9 * u, z + 19 + 16 * u * u], [0, self.lift(f) + 19 - 5 * u, z + 1]
         if f < self.hide:
             u = span(f, 160, 181)
             v = ease_out(span(f, 187, 200))
-            eye = [-47 - 11 * u - 88 * v, 57 + 10 * u + 36 * v, 24 - 33 * u + 27 * v]
-            return add3(eye, shake(f, 181, 1.35)), lerp3([0, 63, 3], self.ball(f), 0.52 * v)
+            eye = [-47 - 11 * u - 88 * v, 72 - 10 * u + 28 * v, z + 24 - 33 * u + 27 * v]
+            target = lerp3([0, 77 - 17 * u, z + 3], self.ball(f), 0.57 * v)
+            return eye, add3(target, add3(shake(f, self.hit, 2.0, 2.3), shake(f, self.release, 2.1, 1.9)))
         b = self.ball(f)
         if f < self.rush:
-            u = span(f, 200, 218)
+            u = span(f, self.hide, self.rush)
             return add3(b, [-49 - 16 * u, 24 - 28 * u, -36 + 46 * u]), add3(b, [0, 0, -14])
-        u = span(f, 218, 242)
+        u = span(f, self.rush, self.FRAMES)
         return [19 - 21 * u, 3.5, 478 + 21 * u], add3(b, [0, 0, -4])
 
     def roll(self, f):
-        return beyond.roll(f) + 18 * pulse(f, 176, 16, 15) + 10 * pulse(f, 207, 7, 16)
+        return beyond.roll(f) - 15 * pulse(f, 112, 11, 22) + 18 * pulse(f, 176, 16, 15) + 10 * pulse(f, 207, 7, 16)
 
     def art(self):
         zeal.pressure(self, shadow_texture, sky=(0.19, 0.01, 0.038))
@@ -487,8 +555,8 @@ def fibre_texture(name):
 
     def stroke(x, y):
         edge = 1 - abs(x)
-        strand = exp(-abs(x + 0.38 - 0.055 * sin(y * 4)) * 20)
-        light = 0.23 + 0.4 * edge + 0.47 * strand + 0.12 * sin(14 * x + 0.3 * sin(6 * y))
+        strand = exp(-abs(x + 0.38 - 0.125 * sin(y * tau)) * 20)
+        light = 0.23 + 0.4 * edge + 0.47 * strand + 0.12 * sin(14 * x + 0.3 * sin(tau * y))
         return light, smooth(4 * edge) * (0.8 + 0.2 * cos(8 * x))
 
     shader = {
@@ -503,9 +571,9 @@ def sinew(phase, length):
     rows = []
     for i in range(19):
         u = i / 18
-        a = phase + 1.12 * u
-        width = (0.19 + 1.34 * sin(pi * u) ** 0.9) * (1 - u**2)
-        radius = 1.6 + 3.6 * sin(pi * u) ** 1.5 + 1.2 * u
+        a = phase + 1.87 * u + 0.17 * sin(3 * pi * u)
+        width = (0.45 + 2.1 * sin(pi * u) ** 0.9) * (1 - u**2)
+        radius = 1.4 + 3.5 * sin(pi * u) ** 1.5 + 1.2 * u
         rows.append(
             [
                 (
@@ -521,10 +589,11 @@ def sinew(phase, length):
 
 def contraction(move):
     fx = Effect(move, 3, "sinews")
-    bands = [fx.part(f"fibre{i}", "fibre", sinew(i * tau / 6, 39 + i % 3 * 10)) for i in range(6)]
+    bands = [fx.part(f"fibre{i}", "fibre", sinew(i * tau / 6, 39 + i % 3 * 10), -0.08 - i * 0.005) for i in range(6)]
     rim = fx.part("rim", "rim")
     halo = fx.part("halo", "halo")
     shock = fx.part("surge", "rim")
+    rings = [fx.part(f"flex{i}", "rim") for i in range(2)]
     for f in fx.keys:
         if f < move.hit:
             continue
@@ -532,93 +601,121 @@ def contraction(move):
         aim = kit.aim(move.direction(max(f, move.release)))
         eye, _ = move.camera(f)
         face = billboard(b, eye)
-        u = span(f, move.hit, move.hit + 9)
-        power = ramp(f, move.hit, move.hit + 2)
+        u = span(f, move.hit, move.hit + 12)
+        power = ramp(f, move.hit, move.hit + 6)
         halo.show(f, sub3(b, scale3(face[6:], 2.3)), face, 10 + 2 * sin(f * 0.73), 30 * power)
-        rim.show(f, add3(b, scale3(face[6:], 2.08)), face, 3.2, 30 * power)
+        rim.show(f, add3(b, scale3(face[6:], 2.08)), face, 3.2, 20 * power)
         shock.show(f, move.ball(move.hit), face, 3 + 20 * u, 31 * power * (1 - u))
-        reach = ease_out(span(f, move.release - 1, move.release + 10))
+        reach = ease_out(span(f, move.release - 1, move.release + 6))
         for i, tr in enumerate(bands):
-            squeeze = (0.88 + 0.16 * cos((f - move.release) * 0.57)) * reach
-            rot = mul3(euler([0, 0, 1.5 * f]), aim)
-            tr.show(f, b, rot, [squeeze, squeeze, reach * (0.95 + 0.09 * sin(f * 0.48 + i))], 29 * reach)
+            beat = (f - move.release) * 0.56 + i * 2.1
+            squeeze = (1.05 + 0.32 * cos(beat)) * reach
+            rot = mul3(euler([0, 0, 7 * f + 17 * sin(beat * 0.62)]), aim)
+            tr.show(f, b, rot, [squeeze, squeeze, reach * (0.94 - 0.19 * cos(beat))], 30 * reach)
+        for i, tr in enumerate(rings):
+            phase = ((f - move.release) / 12 + i * 0.5) % 1
+            pos = sub3(b, scale3(aim[6:], 4 + 32 * phase))
+            tr.show(f, pos, aim, 4 + 5 * sin(pi * phase), 22 * sin(pi * phase) * reach)
     fx.save(fibre_texture)
 
 
-class BrainForce(Shot):
+def pressure_camera(f, eye, focus, *beats):
+    for frame, strength in beats:
+        camera, target = kit.shake_dual(f, frame, strength, decay=3.5, length=10)
+        eye, focus = add3(eye, camera), add3(focus, target)
+    return eye, focus
+
+
+class PressureShot(Shot):
+    def ball_rotation(self, f):
+        wind = min(f - self.hit + 1, 0)
+        launch = max(f - self.release, 0)
+        return euler([22.5 * wind + 51 * max(0, launch - 6), 3 * wind + 3 * launch, 47 * min(launch, 6)])
+
+    def ball_scale(self, f):
+        push = ramp(f, self.hit - 1, self.hit + 1) * (1 - ramp(f, self.release - 1, self.release + 1))
+        push *= 0.72 + 0.28 * ramp(f, self.hit + 1, self.release - 1)
+        snap = pulse(f, self.release + 2, 2, 5)
+        return [1 + 0.54 * push - 0.16 * snap, 1 + 0.54 * push - 0.16 * snap, 1 - 0.57 * push + 1.04 * snap]
+
+
+class BrainForce(PressureShot):
     source, side = 104020, "L"
-    hit, release, hide, rush = 112, 116, 128, 149
-    color = ""
-    banner = 24
-    EFFECTS: ClassVar = {1: range(5), 2: (3, 4), 3: range(4, 7)}
-    speedlines = (4, 5, 6)
+    header, hit, release, hide, rush = 16, 96, 108, 119, 142
+    banner = 23
+    EFFECTS: ClassVar = {1: range(5), 2: (3, 4, 5), 3: range(4, 8)}
+    speedlines = (3, 5, 6, 7)
     cues: ClassVar = [
         (1, "stir"),
-        (12, "plant"),
-        (37, "kick"),
-        (62, "kick"),
-        (62, "cross"),
-        (11, "touch"),
-        (12, "heart"),
-        (24, "rise"),
-        (36, "touch_back"),
-        (37, "cross"),
-        (40, "surge"),
-        (51, "spread"),
-        (61, "touch"),
-        (62, "torrent"),
-        (75, "draw"),
-        (82, "plant"),
-        (86, "spring"),
-        (92, "rise"),
-        (106, "whip"),
-        (112, "kick"),
-        (113, "cross"),
-        (116, "break"),
-        (120, "flight"),
-        (133, "pass"),
-        (151, "final"),
+        (9, "plant"),
+        (15, "touch"),
+        (16, "kick"),
+        (16, "heart"),
+        (21, "rise"),
+        (29, "surge"),
+        (38, "spread"),
+        (48, "cross"),
+        (55, "torrent"),
+        (61, "draw"),
+        (66, "plant"),
+        (71, "spring"),
+        (75, "rise"),
+        (89, "whip"),
+        (96, "kick"),
+        (97, "break"),
+        (101, "cross"),
+        (108, "final"),
+        (111, "flight"),
+        (126, "pass"),
+        (145, "surge"),
     ]
 
     def __init__(self):
-        super().__init__(450, [0, 32, 60, 80, 100, 128, 149, 173])
+        super().__init__(450, [0, 29, 61, 75, 96, 108, 119, 142, 162])
 
     def ball(self, f):
-        for start, end, height in [(-13, 12, 11), (12, 37, 10), (37, 62, 13)]:
-            if f <= end:
-                u = span(f, start, end)
-                return [0, 24.3 + 4 * height * u * (1 - u), 2.3]
-        u = span(f, 62, 112)
+        if f < self.header:
+            v = (self.header - f) / self.header
+            return [-2 * v, 24.3 + 23 * v - 7 * v * v, 2.3 + 4 * v]
+        u = span(f, self.header, self.hit)
         drive = max(0, f - self.release)
         return [
-            1.8 * u - 14 * sin(pi * drive / 56),
-            24.3 + 7.7 * u + 58 * u * (1 - u) - 0.007 * drive**2,
-            2.3 + 10.7 * u + 8.7 * drive,
+            1.8 * u - 13 * sin(pi * drive / 54),
+            24.3 + 7.7 * u + 102 * u * (1 - u) - 0.006 * drive**2,
+            2.3 + 10.7 * u + 9.4 * drive,
         ]
 
+    def ball_rotation(self, f):
+        if f <= self.header + 2:
+            return euler([22.5 * min(0, f - self.header + 2), 0, 0])
+        if f < self.hit:
+            turns = span(f, self.header + 2, self.hit - 1)
+            return euler([1800 * turns, 360 * turns, 0])
+        return super().ball_rotation(f)
+
     def ball_scale(self, f):
-        if f > 70:
+        if f > self.header + 3:
             return super().ball_scale(f)
-        beat = max(pulse(f, t, 2, 3) for t in (12, 37, 62))
-        return [1 + 0.32 * beat, 1 - 0.43 * beat, 1 + 0.32 * beat]
+        beat = pulse(f, self.header, 2, 3)
+        return [1 + 0.34 * beat, 1 - 0.43 * beat, 1 + 0.34 * beat]
 
     def player(self, size, actor=0):
         j = body(size, self.FRAMES)
         height = j["waist"]["t"][0][1]
         for f in range(self.FRAMES):
-            t = min((12, 37, 62), key=lambda v: abs(f - v))
+            t = self.header
             beat = pulse(f, t, 4, 6)
-            load = pulse(f, t - 4, 7, 4)
+            load = pulse(f, t - 5, 9, 5)
             thrust = pulse(f, t + 2, 4, 8)
-            recover = pulse(f, t + 8, 5, 5)
-            sideway = sin((f - 12) * pi / 25)
+            recover = pulse(f, t + 8, 5, 6)
+            sideway = sin((f - t) * pi / 25)
             pose(
                 j,
                 size,
                 f,
                 101190,
                 24 + 3 * sin(f * 0.21),
-                [1.25 * sideway, height - 1.25 - (2 if size == 2 else 3.5) * load + 1.3 * beat - 1.8 * recover, 0],
+                [1.25 * sideway, height - 1.25 - (1.4 if size == 2 else 3.5) * load + 1.3 * beat - 1.8 * recover, 0],
             )
             j["waist"]["r"][f] = euler([9 * load - 6 * thrust, 14 * sideway, 5 * sideway])
             j["head"]["r"][f] = euler([-26 - 21 * load + 17 * thrust, -7 * sideway, 5 * sideway])
@@ -635,57 +732,67 @@ class BrainForce(Shot):
                 )
                 j["arm2" + side]["r"][f] = euler([0, -sign * (36 + 29 * load), sign * 24])
                 kit.place_foot(j, side, f, [sign * 2.9, 1.8, sign * 1.4], 1, kit.yaw(sign * 11))
-            if f >= 68:
-                key = 11 + 3 * span(f, 68, 82) + 3 * span(f, 82, 90) + 2 * span(f, 90, 104)
-                key += 2 * span(f, 104, 109) + 3 * span(f, 109, 112) + 0.5 * span(f, 112, 116) + 4 * span(f, 116, 124)
+            if f >= 44:
+                key = 11 + 3 * ramp(f, 44, 67) + 2 * span(f, 67, 73) + 3 * span(f, 73, 85) + 2 * span(f, 85, 91)
+                key += 3 * span(f, 91, 96) + 0.16 * span(f, 96, 108) + 4 * span(f, 108, 117)
                 y = (
                     height
-                    - 4 * pulse(f, 82, 10, 7)
-                    + (33 - height) * ease_out(span(f, 83, 111), 1.82)
-                    - 0.047 * min(20, max(f - 112, 0)) ** 2
+                    - 1
+                    - (2.7 if size == 2 else 4) * pulse(f, 67, 9, 6)
+                    + (34 - height) * ease_out(span(f, 70, 96), 1.7)
+                    - 0.061 * min(max(f - 108, 0), 14) ** 2
                 )
-                self.strike(j, size, f, key, [0, y, 0], ramp(f, 68, 79))
-        blend_transition(j, "arm", 106, 118)
+                self.strike(
+                    j, size, f, key, [0, y, -5 + 5 * ramp(f, 67, 96) + 4 * ramp(f, 108, 118)], ramp(f, 44, 59)
+                )
+                if f >= 96:
+                    twist = ramp(f, 96, 108)
+                    for bone, angle in (("chest", 17), ("arm1R", -28), ("arm1L", 25), ("head", -13)):
+                        j[bone]["r"][f] = mul3(j[bone]["r"][f], kit.yaw(twist * angle))
+        blend_transition(j, "arm", 89, 104)
         if size == 2:
-            blend_transition(j, "leg", 2, 82)
+            blend_transition(j, "leg", 2, 68)
         return self.align(j)
 
     def camera(self, f):
-        if f < 60:
-            t = 12 if f < 32 else 37
-            u = span(f, t - 8, t + 16)
-            close = pulse(f, t, 7, 12)
-            eye = (
-                [-32 + 19 * u, 22 - 8 * u, 38 - 9 * close]
-                if t == 12
-                else [33 - 17 * u, 28 - 7 * u, 26 + 16 * u - 7 * close]
-            )
-            return add3(eye, shake(f, t, 1.28)), [0, 21 + 0.33 * (self.ball(f)[1] - 24), 1]
-        if f < 80:
-            u = span(f, 60, 80)
-            return add3([-22 + 25 * u, 17 + 23 * u, 33 + 9 * u], shake(f, 62, 1.7)), add3(
-                self.ball(f), [0, -3 + 3 * u, 0]
-            )
-        if f < 100:
-            u = span(f, 80, 100)
-            return [-26 - 36 * u, 5 + 9 * u, 51 - u * 23], [0, 21 + 9 * u, 4]
-        if f < self.hide:
-            u = span(f, 100, 112)
-            v = ease_out(span(f, 116, self.hide))
-            return add3([-48 + 7 * u - 89 * v, 29 + 4 * u, 16 - 12 * u + 49 * v], shake(f, 112, 1.8)), [
-                0,
-                33,
-                6 + 49 * v,
-            ]
         b = self.ball(f)
-        if f < self.rush:
-            u = span(f, self.hide, self.rush)
-            return add3(b, [32 + 29 * u, 18 - 25 * u, 24 - 39 * u]), add3(b, [0, 0, -9 - 11 * u])
-        u = span(f, self.rush, self.FRAMES)
-        return add3(b, [42 * (1 - u), 10 - 9 * u, 51 - 44 * u]), add3(b, [0, 0, -12 * (1 - u)])
+        if f < 29:
+            u = span(f, 0, 29)
+            eye = [-34 + 26 * u, 26 - 17 * u, 41 - 12 * pulse(f, 16, 14, 9)]
+            return pressure_camera(f, eye, [0, 21 + 0.52 * (b[1] - 24), 1], (16, 1.9))
+        if f < 61:
+            u = span(f, 29, 61)
+            radius = 26 + 23 * ease_out(u)
+            return add3(b, [radius * sin(1.05 - 1.68 * u), -7 + 22 * u, radius * cos(1.05 - 1.68 * u)]), add3(
+                b, [0, 1.5 * u, 0]
+            )
+        if f < 75:
+            u = span(f, 61, 75)
+            return pressure_camera(
+                f,
+                [30 - 17 * u, 5, 32 + 11 * u],
+                [0, 14 - 4 * pulse(f, 67, 6, 5) + 8 * ramp(f, 69, 75), -3],
+                (70, 1.25),
+            )
+        if f < 96:
+            u = span(f, 75, 96)
+            return [-62 + 19 * u, 11 + 24 * u, 45 - 29 * u], [0, 27 + 8 * ease_out(u), 5]
+        if f < 108:
+            u = span(f, 96, 108)
+            return pressure_camera(f, [-27 + 10 * u, 36 - 8 * u, 7 + 11 * u], [1, 32, 11 + u], (96, 2.1))
+        if f < 119:
+            u = span(f, 108, 119)
+            return pressure_camera(
+                f, [-46 - 68 * u, 22 - 14 * u, 36 - 51 * u], [0, 31 - 3 * u, 5 + 49 * u], (108, 3.8)
+            )
+        if f < 142:
+            u = span(f, 119, 142)
+            return add3(b, [-48 - 31 * u, -10 + 32 * u, 23 - 41 * u]), add3(b, [0, 0, -12 - 10 * u])
+        u = span(f, 142, self.FRAMES)
+        return add3(b, [28 - 24 * u, 14 - 16 * u, 48 - 39 * u * u]), add3(b, [0, 0, -13 * (1 - u)])
 
     def roll(self, f):
-        return 5 * sin(f * 0.07) - 15 * pulse(f, 94, 14, 6) + 12 * pulse(f, 112, 12, 14)
+        return -9 * sin(f * 0.07) - 15 * pulse(f, 88, 14, 8) + 18 * pulse(f, 97, 2, 16)
 
     def art(self):
         fx = Effect(self, 1, "cognition")
@@ -700,44 +807,53 @@ class BrainForce(Shot):
             b = self.ball(f)
             eye, _ = self.camera(f)
             face = billboard(b, eye)
-            t = min((12, 37, 62), key=lambda v: abs(f - v))
+            t = self.header
             beat = pulse(f, t, 1, 6)
             h = span(f, t, t + 9)
-            charge = 0.65 * ramp(f, 10, 13) + 0.35 * ramp(f, 34, 39)
+            charge = ramp(f, 16, 35)
             center = add3(self.ball(t), [0, -1.45, 0])
             impact.show(f, add3(center, scale3(face[6:], 2.3)), face, 7 + 6 * h, 31 * beat)
             wave.show(f, center, face, [4 + 13 * h, 1 + 5 * h, 1], 31 * (1 - h) if f >= t else 0)
             u = span(f, self.hit, self.hit + 6)
             front = add3(b, scale3(face[6:9], 2.2))
-            size = 3.6 + 1.6 * charge + 0.35 * sin(f * 0.51)
+            size = 2.25 + 3.7 * charge + 0.52 * sin(f * 0.51)
             orb.show(
                 f,
                 front,
                 face,
                 [size * (1 + u + 0.4 * beat), size * (1 + u - 0.45 * beat), 1],
-                30 * ramp(f, 10, 14) * (1 - u) ** 4,
+                30 * ramp(f, 17, 31) * (1 - u) ** 4,
             )
             halo.show(f, sub3(b, scale3(face[6:9], 3)), face, size * 2.1, 25 * charge * (1 - u))
             spark.show(f, b, billboard(b, eye, f * 2), size * 2.8, 26 * charge * (1 - u))
             for i, tr in enumerate(echoes):
-                v = (f - 12 + 12 * i) % 25 / 25
+                v = (f - 16 + 8 * i) % 16 / 16
                 tr.show(f, front, face, 3 + 10 * v, 29 * charge * (1 - v) * (1 - u))
             for i, wing in enumerate(wings):
                 s = 1 if i < 3 else -1
                 layer = i % 3
-                spread = ramp(f, 34 + layer * 3, 50 + layer * 3) * (1 - u)
-                angle = 0.59 - 0.31 * layer + 0.32 * sin(f * 0.43) - 0.58 * beat + 0.38 * span(f, 99, 111)
-                reach = (12 - layer * 2) * spread
+                spread = ramp(f, 35 + layer * 3, 46 + layer * 3) * (1 - u)
+                angle = (
+                    0.59 - 0.31 * layer + 0.39 * sin(f * 0.35 - layer * 0.28) - 0.58 * beat + 0.38 * span(f, 75, 92)
+                )
+                reach = (12 - layer * 2) * spread * (1 - 0.52 * ramp(f, 77, 94))
                 pos = [s * (size * 0.61 + 0.55 * reach * cos(angle)), 0.55 * reach * sin(angle) - 0.35 * layer, 0]
                 rot = mul3(euler([0, 180 if s < 0 else 0, s * (angle * 180 / pi - 45)]), face)
                 wing.show(f, add3(b, apply3(pos, face)), rot, [reach * 0.61, reach * 0.61, 1], 31 * spread)
         fx.save(texture)
         fx = Effect(self, 2, "rupture")
         chips = [fx.part(f"glass{i}", "sea_bubble") for i in range(11)]
+        flash = fx.part("break", "sea_blaze")
+        sparks = fx.part("impact", "sea_point", zeal.spray(7, 25, True))
         for f in fx.keys:
             if f < self.hit:
                 continue
-            u = span(f, self.hit, self.hide)
+            u = span(f, self.hit, self.release + 2)
+            b = self.ball(self.hit)
+            eye, _ = self.camera(f)
+            face = billboard(b, eye, 14 * f)
+            flash.show(f, b, face, 7 + 13 * u, 30 * pulse(f, self.hit, 1, 6))
+            sparks.show(f, b, face, 7 + 23 * ease_out(u), 30 * (1 - u))
             for i, tr in enumerate(chips):
                 a = i * tau / 11
                 r = 3 + (15 + i % 4 * 5) * ease_out(u, 1.5)
@@ -808,138 +924,267 @@ def trident_mesh():
     return mesh
 
 
-class Trident(Shot):
-    source, side = 104170, "R"
+class Trident(PressureShot):
+    side = "R"
+    contact_points = ((0, -1.3, 3.26), (0, -1.42, 3.32), (0, -1.28, 2.42))
     size = 3.6
-    hit, release, hide, rush = 116, 120, 134, 163
+    hit, release, hide, rush = 95, 107, 117, 145
     banner = 15
-    EFFECTS: ClassVar = {1: range(5), 2: (3, 4, 5, 6), 3: (4, 5, 6)}
-    speedlines = (3, 5, 6)
+    EFFECTS: ClassVar = {1: range(6), 2: (4, 5, 6, 7), 3: (3, 4, 5, 6, 7)}
+    speedlines = (1, 4, 6, 7)
     bank = "3D_9740"
     cues: ClassVar = [
         (2, "ripple"),
-        (9, "undertow"),
-        (22, "open"),
-        (36, "breach"),
-        (47, "call"),
-        (61, "wash"),
-        (75, "glint"),
-        (81, "inhale"),
-        (97, "roar"),
-        (108, "surge"),
-        (116, "smash"),
-        (124, "breach"),
-        (132, "glint"),
-        (145, "surge"),
-        (161, "wash"),
-        (171, "smash"),
+        (7, "undertow"),
+        (18, "open"),
+        (22, "breach"),
+        (31, "call"),
+        (43, "wash"),
+        (54, "inhale"),
+        (63, "land"),
+        (63, "breach"),
+        (72, "roar"),
+        (85, "surge"),
+        (95, "smash"),
+        (100, "glint"),
+        (107, "clap"),
+        (108, "breach"),
+        (115, "glint"),
+        (126, "surge"),
+        (142, "wash"),
+        (151, "smash"),
     ]
 
     def __init__(self):
         from genjuu_storm import SOUNDS
 
         self.sounds = SOUNDS
-        super().__init__(504, [0, 31, 65, 85, 104, 134, 163, 188])
+        super().__init__(504, [0, 22, 48, 71, 96, 107, 117, 145, 164])
 
     def growth(self, f):
-        return 1 + (self.size - 1) * ramp(f, 23, 71)
+        return 1 + (self.size - 1) * ease_out(span(f, 21, 47), 1.55)
 
     def player(self, size, actor=0):
         j = body(size, self.FRAMES)
         j["root"]["s"] = [[self.growth(f)] * 3 for f in range(self.FRAMES)]
         height = j["waist"]["t"][0][1]
+        strike = (-86, -95, -113)[size]
+        leg = kit.pose_track(
+            [
+                (0, [0, 0, 0]),
+                (64, [-26, 108, 5]),
+                (71, [14, 118, 12]),
+                (82, [43, 94, 32]),
+                (88, [56, 101, 33]),
+                (91, [-26, 123, 28]),
+                (93, [-83 - size * 8, 91, 15]),
+                (95, [strike, 6, 39]),
+                (107, [strike, 6, 39]),
+                (112, [strike - 29, 10, 49]),
+                (118, [strike - 14, 39, 32]),
+                (130, [-11, 44, 5]),
+            ],
+            self.FRAMES,
+        )
+        waist = kit.pose_track(
+            [
+                (0, [6, 13, 0]),
+                (18, [17, -13, 1]),
+                (31, [-9, 5, 0]),
+                (47, [0, -8, -4]),
+                (63, [15, -14, -5]),
+                (84, [8, -27, 8]),
+                (93, [-6, 12, 7]),
+                (95, [-9, 18, 4]),
+                (107, [-9, 18, 4]),
+                (116, [15, 29, 0]),
+            ],
+            self.FRAMES,
+        )
+
+        def kick(f):
+            thigh, bend, ankle = leg[f]
+            j["waist"]["r"][f] = euler(waist[f])
+            j["leg1R"]["r"][f] = mul3(euler([thigh, 0, -4]), kit.transpose(j["waist"]["r"][f]))
+            j["leg2R"]["r"][f] = euler([bend, 0, 0])
+            j["leg3R"]["r"][f] = euler([ankle, 0, 0])
+
+        kick(self.hit)
+        target = scale3(sub3(self.ball(self.hit), [0, 0, 4.5]), 1 / self.size)
+        toe = kit.world_point(j, ["leg3R", "leg2R", "leg1R", "waist", "root"], self.hit, self.contact_points[size])
+        origin = add3(sub3(target, toe), j["waist"]["t"][self.hit])
         for f in range(self.FRAMES):
-            load = pulse(f, 28, 13, 11) + pulse(f, 92, 13, 15)
-            y = height - 1.3 - 2.25 * load + 0.85 * pulse(f, 51, 15, 14)
-            pose(j, size, f, 100450, 3 + 16 * span(f, 0, 81), [0, y, 0])
-            if f >= 71:
-                key = 31 + 5 * span(f, 71, 94) + 2 * span(f, 94, 106) + span(f, 106, 113)
-                key += span(f, 113, 116) ** 1.8 + 0.6 * span(f, 116, 120) + 6 * span(f, 120, 130)
-                drive = span(f, 102, 116)
-                self.strike(
-                    j,
-                    size,
-                    f,
-                    key,
-                    [0, y + (16 - y) * drive**1.65 - 0.021 * min(max(f - 120, 0), 15) ** 2, 0],
-                    ramp(f, 71, 84),
-                )
+            load = pulse(f, 19, 17, 10)
+            stretch = pulse(f, 34, 14, 19)
+            stamp = pulse(f, 65, 9, 15)
+            step = ramp(f, 47, 63)
+            lean = pulse(f, 55, 10, 8)
+            wind = pulse(f, 84, 19, 10)
+            turn = ramp(f, 86, 95)
+            follow = ramp(f, 107, 117)
+            push = ramp(f, 95, 107)
+            length = (height - 3.66) / 8.82
+            x = -1.6 * lean + step * origin[0]
+            y = height - 1.4 - length * (2.7 * load + 3.1 * stamp - 1.15 * stretch + 1.7 * wind)
+            z = step * origin[2] - length * (1.6 * load + 2.4 * wind + 1.4 * lean)
+            center = lerp3([x, y, z], origin, turn)
+            center = add3(
+                center,
+                [
+                    0,
+                    -1.6 * follow + 1.35 * pulse(f, 70, 4, 5) + (1.1 + 0.47 * size) * pulse(f, 92, 4, 3),
+                    1.7 * follow,
+                ],
+            )
+            pose(j, size, f, 100450, 2 + 4 * ramp(f, 0, 18) + 10 * ramp(f, 18, 37) + 3 * ramp(f, 37, 61), center)
+            pose(
+                j,
+                size,
+                f,
+                104170,
+                31 + 8 * ramp(f, 63, 88) + ramp(f, 88, 95) + 4 * push + 3 * follow,
+                center,
+                ramp(f, 51, 69),
+            )
+            j["waist"]["r"][f] = euler(waist[f])
+            j["chest"]["r"][f] = euler(
+                [
+                    13 * load - 13 * stretch + 13 * stamp + 22 * wind - 12 * turn + 11 * push + 25 * follow,
+                    -26 * load + 21 * stretch - 27 * wind + 9 * turn + 16 * push,
+                    4 * lean + 11 * wind + 9 * turn,
+                ]
+            )
+            j["head"]["r"][f] = euler(
+                [
+                    8 - 25 * stretch + 17 * lean - 18 * wind + 11 * turn - 16 * follow,
+                    12 * load + 34 * wind - 24 * turn - 12 * push,
+                    3 * load - 10 * wind,
+                ]
+            )
             for sign, side in ((1, "L"), (-1, "R")):
-                plant = 1 - ramp(f, 94 if sign < 0 else 102, 108 if sign < 0 else 113)
-                step = ramp(f, 60, 82) if sign > 0 else ramp(f, 39, 60)
-                x = sign * (3.2 + 1.1 * step)
-                z = sign * (1.4 + 2.1 * step)
-                lift = sin(step * pi) * 3.7
-                kit.place_foot(j, side, f, [x, 1.74 + lift, z], plant, kit.yaw(sign * 14))
-        for f in range(116, self.FRAMES):
-            finish = ramp(f, 117, 129)
-            thigh = j["leg1R"]["r"]
-            thigh[f] = mul3(thigh[f], euler([-33 * finish, 0, 0]))
-            j["root"]["t"][f] = [0, 0, 19 * finish]
-        blend_transition(j, "leg", 92, 112)
-        return self.align(j)
+                upper = euler(
+                    [
+                        0,
+                        sign * (-22 - 45 * load + 26 * stretch + 8 * lean),
+                        sign * (-48 - 12 * load + 92 * stretch + 59 * lean),
+                    ]
+                )
+                lower = euler([0, -sign * (45 + 34 * load - 27 * stretch), sign * (28 * load + 9 * stretch)])
+                for name, rotation in (("arm1" + side, upper), ("arm2" + side, lower)):
+                    j[name]["r"][f] = kit.blend_rotation(rotation, j[name]["r"][f], ramp(f, 52, 69))
+                footstep = step if sign == 1 else 0
+                ankle = [
+                    sign * (2.85 + footstep * 0.35),
+                    1.78 + 3.7 * length * sin(pi * footstep),
+                    sign * 1.25 + footstep * origin[2],
+                ]
+                kit.place_foot(j, side, f, ankle, 1, kit.yaw(sign * 16))
+            if f >= 64:
+                before = [j[name]["r"][f] for name in ("leg1R", "leg2R", "leg3R")]
+                kick(f)
+                for i, frame in enumerate(before, 1):
+                    keys = j[f"leg{i}R"]["r"]
+                    keys[f] = kit.blend_rotation(frame, keys[f], ramp(f, 67, 74))
+        blend_transition(j, "arm", 85, 107)
+        return j
 
     def ball(self, f):
-        if f > 132:
-            return [0, -250, 0]
-        return self.spear(f)
+        return [0, -250, 0] if f >= self.hide else self.spear(f)
 
     def spear(self, f):
-        u = span(f, 78, 116)
+        wave = ramp(f, 19, 53)
+        bounce = span(f, 63, self.hit)
         t = max(0, f - self.release)
         return [
-            -3,
-            3.2 + 9 * ramp(f, 4, 35) + 44 * u + 18 * sin(pi * u) - 31 * t / 68,
-            8 + 11 * ramp(f, 22, 71) + 25 * u + 6.6 * t,
+            -4,
+            2.2 + 1.8 * wave + 20 * bounce + 54 * bounce * (1 - bounce) + 0.08 * t,
+            9 + 20 * wave + 15 * bounce + 8.25 * t - 0.9 * pulse(f, 105, 10, 3),
         ]
 
     def ball_scale(self, f):
-        return scale3(super().ball_scale(f), (1 + 0.8 * ramp(f, 23, 75)) * (1 - ramp(f, 122, 131)))
+        return scale3(super().ball_scale(f), (1 + 1.25 * ramp(f, 21, 47)) * (1 - ramp(f, 111, 116)))
 
     def camera(self, f):
         b = self.spear(f)
-        if f < 31:
-            u = span(f, 0, 31)
-            return [28 - 49 * u, 4 + 6 * u, 43 + 20 * u], [0, 12, 4]
-        if f < 65:
-            u = span(f, 31, 65)
-            return [-35 - 38 * u, 5 + 9 * u, 81 + 49 * u], [0, 19 + 23 * u, 2]
-        if f < 85:
-            u = span(f, 65, 85)
-            return [36 - 71 * u, 51, 99 - 24 * u], [0, 68 - 3 * u, 0]
-        if f < 104:
-            u = span(f, 85, 104)
-            return [-93 - 62 * u, 29 + 37 * u, 125 - 71 * u], [0, 43, 19]
-        if f < 134:
-            u = span(f, 104, 134)
-            return add3([-176 - 55 * u, 31 + 29 * u, 93 - 53 * u], shake(f, 116, 4)), [0, 52, 24 + 45 * u]
-        if f < 163:
-            u = span(f, 134, 163)
-            return add3(b, [-115 + 34 * u, 14 - 23 * u, 16 + 18 * u]), add3(b, [0, 0, -13])
-        u = span(f, 163, 188)
-        return add3(b, [-81 + 68 * u, 8 - 13 * u, 94 - 71 * u * u]), add3(b, [0, 0, -9])
+        if f < 22:
+            u = span(f, 0, 22)
+            return [33 - 31 * u, 21 - 17 * u, 56 - 14 * u], [0, 11 - u, 1]
+        if f < 48:
+            u = span(f, 22, 48)
+            size = self.growth(f)
+            return pressure_camera(
+                f, [-42 - 41 * u, 4 + 7 * u, 72 + 63 * u], [0, size * (13 + 1.6 * sin(pi * u)), 0], (22, 2.7)
+            )
+        if f < 71:
+            u = span(f, 48, 71)
+            return pressure_camera(
+                f,
+                [76 - 22 * u, 15 + 18 * u, 83 - 15 * u],
+                [2, 25 - 9 * ramp(f, 54, 63) + 6 * ramp(f, 63, 71), 15],
+                (63, 4.3),
+            )
+        if f < 96:
+            u = span(f, 71, 96)
+            return pressure_camera(
+                f, [-147 + 18 * u, 39 - 19 * u, 64 - 66 * u], [0, 33, -4 + 24 * ramp(f, 86, 95)], (95, 6.7)
+            )
+        if f < 107:
+            u = span(f, 96, 107)
+            return pressure_camera(f, [-56 + 16 * u, 29 - 12 * u, 39 + 10 * u], [-6, 24, 37 + 3 * u], (95, 3.6))
+        if f < 117:
+            u = span(f, 107, 117)
+            return pressure_camera(f, [-129 - 65 * u, 22 + 31 * u, 69 - 45 * u], [0, 31, 32 + 44 * u], (107, 5.8))
+        if f < 145:
+            u = span(f, 117, 145)
+            return add3(b, [-92 - 17 * u, 32 - 44 * u, -42 + 61 * u]), add3(b, [0, 0, -15])
+        u = span(f, 145, 164)
+        return add3(b, [-69 + 48 * u, -5 + 16 * u, 102 - 76 * u * u]), add3(b, [0, 0, -10 + 13 * u])
 
     def roll(self, f):
-        return -9 * sin(f * 0.073) + 12 * pulse(f, 115, 11, 10)
+        return 6 * sin(f * 0.092) - 14 * pulse(f, 85, 16, 12) - 10 * pulse(f, 107, 7, 10)
 
     def art(self):
         fx = Effect(self, 1, "tempest")
         water = [fx.part(f"sea{i}", "nami_sea", breaker(), -0.055 - 0.02 * i) for i in range(3)]
         foam = [fx.part(f"spray{i}", "nami_awa", zeal.sweep(21, 27, 11, 1.05, i * pi), -0.11) for i in range(2)]
         crests = [fx.part(f"crest{i}", "nami_giza") for i in range(5)]
+        droplets = fx.part("splash", "nami_awa_b", zeal.spray(11, 36, True))
+        crown = fx.part("stamp", "nami_giza")
+        spout = fx.part("spout", "nami_giza")
+        froth = fx.part("whitecaps", "nami_awa_b", zeal.spray(17, 22, True))
+        ring = fx.part("wake", "sea_pulse")
         for f in fx.keys:
             eye, _ = self.camera(f)
             size = self.growth(f)
+            thrown = span(f, 63, 85)
+            ball = self.spear(f)
+            liquid = pulse(f, 69, 7, 16)
+            rise = add3(ball, [0, -2 - 9 * thrown, 0])
+            spout.show(f, rise, billboard(rise, eye), [9 + 19 * thrown, 7 + 13 * thrown, 1], 30 * liquid)
+            froth.show(f, rise, billboard(rise, eye, f * 2.5), 7 + 29 * thrown, 29 * liquid)
+            stomp = span(f, 63, 80)
+            pos = [4, 6, 16]
+            face = billboard(pos, eye)
+            droplets.show(f, pos, face, 7 + 62 * ease_out(stomp), 30 * pulse(f, 65, 2, 15))
+            crown.show(f, [6, 3 + 14 * stomp, 18], face, [8 + 24 * stomp, 5 + 19 * stomp, 1], 30 * pulse(f, 66, 3, 9))
+            ring.show(f, pos, euler([90, 0, 0]), 4 + 70 * ease_out(stomp), 29 * pulse(f, 65, 2, 13))
+            swell = pulse(f, 28, 12, 16) + pulse(f, 67, 5, 19)
             for i, tr in enumerate(water):
                 s = size * (0.77 + 0.34 * i + 0.08 * sin(0.2 * f + i))
-                tr.show(f, [0, 0, -6 * size], kit.yaw(16 * sin(0.19 * f + i)), [s, s * (1.35 - 0.28 * i), s], 29)
+                tr.show(
+                    f,
+                    [0, 0, -6 * size],
+                    kit.yaw(12 * sin(0.19 * f + i)),
+                    [s, s * (1.35 + 0.73 * swell - 0.28 * i) * (1 - 0.6 * ramp(f, 65, 82)), s],
+                    29,
+                )
             for i, tr in enumerate(foam):
                 tr.show(f, [0, 2 * size, -9 * size], kit.yaw(7 * f + 36 * i), [size, 0.44 * size, size], 22)
             for i, tr in enumerate(crests):
                 u = (f / 24 + i * 0.2) % 1
                 a = pi + pi * (i + 0.5) / 5 + 0.2 * sin(f * 0.14 + i)
-                p = scale3([19 * cos(a), 4 + 21 * sin(pi * u), 19 * sin(a)], size)
-                tr.show(f, p, billboard(p, eye, 17 * cos(a)), size * (5 + 5 * u), 24 * sin(pi * u))
+                p = scale3([19 * cos(a), 4 + (17 + 10 * swell) * sin(pi * u), 19 * sin(a)], size)
+                tr.show(f, p, billboard(p, eye, 17 * cos(a)), size * (6 + 7 * u), 24 * sin(pi * u))
         fx.save(texture)
         fx = Effect(self, 2, "poseidon")
         spear = fx.part("fork", "wash", trident_mesh(), opaque=True)
@@ -949,10 +1194,10 @@ class Trident(Shot):
                 continue
             b = self.spear(f)
             eye, _ = self.camera(f)
-            axis = unit([0, -31 / 68, 6.6])
+            axis = unit([0, 0.08, 8.25])
             rot = kit.basis(unit(kit.cross(axis, [-1, 0, 0])), axis, [-1, 0, 0])
             twist = mul3(euler([0, 15 * sin(0.21 * f), 0]), rot)
-            size = ease_out(span(f, 120, 139))
+            size = ease_out(span(f, self.release, self.release + 15))
             spear.show(f, b, twist, size, 31)
             for i, tr in enumerate(jewels):
                 p = add3(b, apply3(scale3([(i - 1) * 9, 14 if i == 1 else 9, 0], size), twist))
@@ -963,18 +1208,36 @@ class Trident(Shot):
         dust = fx.part("foam", "nami_awa_b", zeal.spray(3, 32, True))
         crash = fx.part("blast", "sea_blaze")
         core = fx.part("trail", "sea_jet")
+        shock = fx.part("impact", "gold_pulse")
+        shine = fx.part("gold", "gold_glow")
+        foam = fx.part("spray", "nami_awa_b", zeal.spray(6, 34, True))
+        glint = fx.part("glint", "gold_blaze")
+        rings = [fx.part(f"vortex{i}", "sea_pulse") for i in range(2)]
         for f in fx.keys:
             b = self.spear(f)
             eye, _ = self.camera(f)
-            power = pulse(f, self.hit, 4, 15)
+            power = pulse(f, self.hit, 1, 9)
+            crush = ramp(f, 96, 105)
+            press = span(f, 95, 107)
+            face = billboard(b, eye)
+            shine.show(f, add3(b, scale3(face[6:], 3)), face, 11 + 1.7 * sin(f * 0.78), 23 * crush)
+            shock.show(f, b, face, 5 + 27 * ease_out(press), 30 * power)
+            glint.show(f, b, billboard(b, eye, 15 * f), 8 + 9 * crush, 30 * pulse(f, 107, 9, 16))
             crash.show(f, b, billboard(b, eye, f * 6), 12 + 42 * power, 30 * power)
-            dust.show(f, b, billboard(b, eye, f * 2), 24 + 55 * ease_out(span(f, 115, 131)), 31 * power)
+            dust.show(
+                f, b, billboard(b, eye, f * 2), 24 + 55 * ease_out(span(f, self.hit, self.release + 3)), 31 * power
+            )
             if f <= self.release:
                 continue
-            axis = unit([0, -31 / 68, 6.6])
-            amount = ease_out(span(f, 120, 133))
+            axis = unit([0, 0.08, 8.25])
+            amount = ease_out(span(f, self.release, self.release + 11))
             p = sub3(b, scale3(axis, 41 * amount))
-            core.show(f, p, kit.ribbon(p, b, eye), [14, 43 * amount, 1], 30)
+            foam.show(f, p, billboard(p, eye, 3 * f), 45 + 4 * cos(f * 0.49), 28 * amount)
+            for i, tr in enumerate(rings):
+                phase = ((f - self.release) / 13 + 0.5 * i) % 1
+                center = sub3(b, scale3(axis, 8 + 52 * phase))
+                tr.show(f, center, kit.aim(axis), 9 + 15 * phase, 30 * amount * sin(pi * phase))
+            core.show(f, p, kit.ribbon(p, b, eye), [21, 48 * amount, 1], 30)
             for i, tr in enumerate(streams):
                 rotation = mul3(euler([90, 13 * f + i * 20, 0]), kit.aim(axis))
                 tr.show(f, p, rotation, [1, amount, 1], 29)
@@ -982,11 +1245,11 @@ class Trident(Shot):
 
 
 class ZealRocket(Shot):
-    hit, release, hide, rush = 92, 95, 109, 154
+    hit, release, hide, rush = 92, 97, 109, 154
     color = "sun_"
     banner = 17
-    speedlines = (3, 5)
-    EFFECTS: ClassVar = {1: range(4), 2: range(1, 4), 3: range(3, 6)}
+    speedlines = (2, 4)
+    EFFECTS: ClassVar = {1: range(3), 2: range(3), 3: range(2, 5)}
     cues: ClassVar = [
         (2, "stir"),
         (5, "touch"),
@@ -1011,7 +1274,7 @@ class ZealRocket(Shot):
         (89, "whip"),
         (92, "kick"),
         (94, "strain"),
-        (96, "break"),
+        (97, "break"),
         (99, "flight"),
         (108, "rush"),
         (127, "pass"),
@@ -1021,7 +1284,7 @@ class ZealRocket(Shot):
     ]
 
     def __init__(self):
-        super().__init__(449, [0, 33, 56, 79, 109, 154, 179])
+        super().__init__(449, [0, 56, 79, 109, 154, 179])
 
     @staticmethod
     def stride(f):
@@ -1041,9 +1304,10 @@ class ZealRocket(Shot):
                 (88, [64]),
                 (90, [64.76]),
                 (92, [66]),
-                (94, [68]),
-                (96, [71]),
-                (99, [72]),
+                (96, [66.15]),
+                (98, [68]),
+                (100, [71]),
+                (103, [72]),
                 (109, [73]),
                 (self.FRAMES, [73]),
             ],
@@ -1064,7 +1328,7 @@ class ZealRocket(Shot):
                 shift = sub3(anchor, toe)
                 shift[1] = 0
                 shift[2] -= (4 - (toe[1] - 2) ** 2) ** 0.5
-        blend_transition(j, "leg", 93, 101)
+        blend_transition(j, "leg", 97, 105)
         for f in range(29, self.FRAMES):
             j["root"]["t"][f] = add3(j["root"]["t"][f], scale3(shift, ramp(f, 29, 39)))
         return j
@@ -1072,35 +1336,36 @@ class ZealRocket(Shot):
     def ball(self, f):
         if f < 38:
             return lerp3(control(f + 10, 0, self.stride(f)), [-1.8, 2, 8.5], ramp(f, 31, 38))
-        u = max(0, f - self.release) / 84
+        u = max(0, f - self.release) / (self.FRAMES - self.release - 1)
         return [-1.8, 2 + 4 * 163 * u * (1 - u) + 14 * u, 8.5 + 490 * u]
 
     def camera(self, f):
         b = self.ball(f)
-        if f < 33:
-            u = span(f, 0, 33)
-            z = self.stride(f)
-            return [-31 + 28 * u, 6 + 9 * u, z + 28 + 20 * u], [0, 9 + 4 * u, z + 6]
         if f < 56:
-            u = span(f, 33, 56)
-            return [-23 + 17 * u, 9 + 4 * u, 41 - 7 * u], [0, 12 + 3 * u, 3]
+            u = span(f, 0, 56)
+            z = self.stride(f)
+            return [-54 + 41 * u, 8 + 6 * u, z + 40 + 15 * u], [0, 11 + 2 * u, z + 5 - 3 * u]
         if f < 79:
             u = span(f, 56, 79)
             return [-32 - 13 * u, 5 + 9 * u, -31 + 38 * u], [0, 11, -4 + 3 * u]
         if f < self.hide:
             u = span(f, 79, 92)
-            pull = ease_out(span(f, 95, 109))
+            pull = ease_out(span(f, self.release, self.hide))
+            jolt = add3(shake(f, self.hit, 1.5, 2), shake(f, self.release, 1.9, 2))
             return add3(
                 [-52 + 7 * u - 122 * pull, 5 + 4 * u + 34 * pull, 21 - 27 * u + 29 * pull], shake(f, 92, 1.7)
-            ), [0, 11 + 32 * pull, 5 + 41 * pull]
+            ), add3([0, 11 + 32 * pull, 5 + 41 * pull], jolt)
         if f < self.rush:
             u = span(f, self.hide, self.rush)
             return [-155 - 204 * sin(pi * u), 64 + 61 * u, b[2] + 74 - 148 * u], [0, b[1] - 18, b[2] - 38]
-        return self.finish_camera(f)
+        u = span(f, self.rush, self.FRAMES - 1)
+        chase = [98 - 54 * u, 89 - 39 * u, -86 + 53 * u]
+        return add3(b, chase), add3(b, [0, -11 + 15 * u, 17 - 23 * u])
 
     def roll(self, f):
         return (
-            -7 * pulse(f, 23, 23, 10)
+            15 * pulse(f, 166, 12, 13)
+            - 7 * pulse(f, 23, 23, 10)
             + 9 * pulse(f, 61, 5, 18)
             - 13 * pulse(f, 93, 14, 16)
             + 11 * pulse(f, 129, 20, 25)
@@ -1110,33 +1375,30 @@ class ZealRocket(Shot):
         j = self.player(0)
         fx = Effect(self, 1, "afterburn")
         fire = fx.part("flame", "sun_mantle", zeal.plume(0), -0.064)
-        streaks = [
-            fx.part(
-                f"jet{i}",
-                "gold_flow" if i % 2 else "sun_current",
-                zeal.sweep(7 + i, 26, 1.5 + i * 0.21, 1.12, i * pi / 2),
-                -0.14,
-            )
-            for i in range(4)
+        streamers = [
+            fx.part(f"wing{i}", t, zeal.plume(side), -0.12 - i * 0.024)
+            for i, (side, t) in enumerate(((-1, "sun_current"), (1, "gold_flow")))
         ]
         embers = fx.part("sparks", "gold_point", zeal.spray(25, 29))
         for f in fx.keys:
             eye, _ = self.camera(f)
             hip = kit.world_point(j, ["waist", "root"], f)
             boot = foot(j, "R", f)
-            gather = ramp(f, 47, 86)
+            gather = ramp(f, 47, 78)
             power = ramp(f, 2, 33) * (1 - ramp(f, 92, 100))
             p = lerp3(hip, boot, gather)
             face = billboard(p, eye)
             size = 1 - 0.62 * gather
             fire.show(f, sub3(p, scale3(face[6:], 6 * size)), face, size, 30 * power)
-            for i, tr in enumerate(streaks):
-                tr.show(f, p, euler([9 * sin(0.2 * f), f * 12, 6]), size, 30 * power)
+            for i, tr in enumerate(streamers):
+                angle = 7 * sin(0.25 * f + i) + 22 * (1 - gather)
+                tr.show(f, sub3(p, scale3(face[6:], 5 * size)), billboard(p, eye, angle), size, 29 * power)
             embers.show(f, p, billboard(p, eye, f * 3), 26 * size, 30 * power)
         fx.save(texture)
         fx = Effect(self, 2, "ignition")
         streams = [
-            fx.part(f"stream{i}", t, zeal.channel(i * pi), -0.13) for i, t in enumerate(("sun_current", "gold_flow"))
+            fx.part(f"stream{i}", t, zeal.sweep(5 + i, 14, 2.3, 0.83, i * pi), -0.13)
+            for i, t in enumerate(("sun_current", "gold_flow"))
         ]
         core = fx.part("heat", "sun_glow")
         sun = fx.part("flare", "gold_blaze")
@@ -1145,9 +1407,8 @@ class ZealRocket(Shot):
             boot = foot(j, "R", f)
             power = ramp(f, 45, 79) * (1 - ramp(f, 93, 98))
             for i, tr in enumerate(streams):
-                start = [0, 19, -2]
-                axis = sub3(boot, start)
-                tr.show(f, start, mul3(euler([0, 0, 7 * f]), kit.aim(axis)), [0.66, 0.66, hypot(*axis)], 29 * power)
+                radius = 1.2 - 0.54 * ramp(f, 69, 89)
+                tr.show(f, boot, euler([0, -18 * f, -24]), radius, 29 * power)
             core.show(f, boot, billboard(boot, eye), 9 + sin(f * 0.57), 30 * power)
             sun.show(f, boot, billboard(boot, eye, 12 * f), 6 + sin(f * 0.62), 29 * power)
         fx.save(texture)

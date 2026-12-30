@@ -103,11 +103,12 @@ def check_block(core, command, act, count):
     main_heap(core, allocator)
 
 
-def stage_move(core, command, category, act, game, commands, slots):
+def stage_move(core, command, record, act, game, commands, slots):
     """Reuse a live block selection to exercise other scripts with match resources resident."""
     def write(address, fmt, *values):
         struct.pack_into("<" + fmt, core.mv, address - 0x02000000, *values)
 
+    category = record["category"]
     for index in (480, command):
         write(commands + 36*index + 28, "I", act)
     tap(core, 42, 174, 10)
@@ -129,7 +130,8 @@ def stage_move(core, command, category, act, game, commands, slots):
         write(shot + 8, "HHBB", 140, command, opponent, caster)
     else:
         write(shot + 8, "HHBB", command if category == 7 else 140, 162, caster, opponent)
-    write(shot + 17, "B", 2 if category == 8 else 0)
+    save_result = 1 if record["catchType"] == 1 else 2
+    write(shot + 17, "B", save_result if category == 8 else 0)
     write(intercept + 32, "BxHBxHBB", caster, command, opponent, command, opponent, 4 << 4)
 
     player, first, second = (core.u32(slots + 4*i) for i in (0 if category == 8 else caster, 2, 3))
@@ -194,7 +196,7 @@ def check_moves(core, include_stock):
                 if missing - {10259010, 10415010}:
                     failures.append((command, act, "missing files", sorted(missing)))
             core.load(selection)
-            stage_move(core, command, record["category"], act, game, table, slots)
+            stage_move(core, command, record, act, game, table, slots)
             # Some scripts free a player on the first camera cut.
             ready = 0
             loaded = set()
