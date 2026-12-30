@@ -81,6 +81,16 @@ def test_art():
     for point in ((29, 10), (30, 27), (17, 42), (45, 42)):
         red, green, blue = nanriku.getpixel(point)
         assert red > 220 and red > blue > green, point
+    for point in ((47, 16), (48, 18), (49, 20)):
+        assert nanriku.getpixel(point) == nanriku.getpixel((30, 7))
+    meiji = Image.open(DATA/f'face2d/fac/fac{CLONES[3898]:06}00.png').convert('RGB')
+    for point in ((12, 48), (54, 49), (10, 55), (58, 56)):
+        red, green, blue = meiji.getpixel(point)
+        assert red > blue > green, point
+    assert len({meiji.getpixel((x, 52)) for x in range(28, 39)}) == 1
+    for point in ((17, 46), (48, 46), (33, 41)):
+        red, green, blue = meiji.getpixel(point)
+        assert red > green > blue, point
     for kind in ('pbf', 'psf', 'pbh', 'psh'):
         packed = archive('model/char/'+kind)
         for unit, clone in CLONES.items():
