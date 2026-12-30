@@ -4395,9 +4395,9 @@
       "sellPrice": 10000
     },
     {
-      "itemType": 0,
-      "buyPrice": 0,
-      "sellPrice": 0
+      "itemType": 15,
+      "buyPrice": 509,
+      "sellPrice": 3800
     },
     {
       "itemType": 0,

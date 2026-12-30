@@ -15870,16 +15870,16 @@
       "actCodeAlt": 109589
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 46,
+      "power": 76,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 4,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15889,7 +15889,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 0,
+      "growthType": 201,
       "reserved15": [
         0,
         0,
@@ -15897,6 +15897,37 @@
       ],
       "nameStrIdx": 1536,
       "descStrIdx": 1537,
+      "actCode": 109570,
+      "actCodeAlt": 0
+    },
+    {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1539,
+      "descStrIdx": 1540,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15926,39 +15957,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1538,
-      "descStrIdx": 1539,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1540,
-      "descStrIdx": 1541,
+      "nameStrIdx": 1541,
+      "descStrIdx": 1542,
       "actCode": 0,
       "actCodeAlt": 0
     }
