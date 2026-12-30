@@ -10,7 +10,16 @@ import hissatsu_kit as kit
 import ultima_hand as keeper
 from effects import nsbma
 from field_moves import DATA, MOVES, GameData, rig
-from field_sfx import BRAIN, BRAIN_BANK, CLOCK, CLOCK_BANK, METAL, METAL_BANK
+from field_sfx import (
+    BRAIN,
+    BRAIN_BANK,
+    CLOCK,
+    CLOCK_BANK,
+    METAL,
+    METAL_BANK,
+    TRIDENT,
+    TRIDENT_BANK,
+)
 from field_shots import BrainForce, Trident, ZealRocket, ZealShadow
 from full_metal_punch import dive, knuckles, mount
 from great_valley import MANUAL_ICONS, ieutil
@@ -37,7 +46,14 @@ def test_manuals():
         )
         assert command["category"] == commands[base]["category"]
         assert command["flags"] == int(slot == 449)
+        if slot == 450:
+            assert (command["partnerCount"], command["partner1Param"], command["partner1Value"]) == (1, 23, 1)
+            assert "[２人/ふたり]" in command["description"]
         if slot == 448:
+            plate = DATA / "pic2d/cmd/mbd_c/mbd_c00000448.png"
+            rows = kit.read_png(plate)[2]
+            columns = [x for glyph in kit.ink_components(rows, kit.PLATE_INK) for x, y in glyph]
+            assert min(columns) == 9 and max(columns) <= 77
             assert command["catchType"] == 1 and "パンチング" in command["description"]
         assert item in stock[shop][: stock[shop].index(0)] and order.count(item) == 1
         record = ieutil.decrypt_dat(items[item * 44 : item * 44 + 44], 44)
@@ -111,6 +127,9 @@ def test_shots():
             point = [0, 0, TOE_LENGTH[size]] if ground else [0, -1, 2]
             if isinstance(m, Trident):
                 point = m.contact_points[size]
+                scales = player["root"]["s"]
+                assert scales[22][0] < 1.15 and scales[45][0] > 3.59
+                assert max(dist(m.camera(f)[0], m.camera(22)[0]) for f in range(22, 48)) < 24
                 for f in range(63, 75):
                     for sole in (point, [0, -1.7, 2]):
                         assert kit.world_point(player, chain, f, sole)[1] >= -0.01, (m.slot, size, f, sole)
@@ -128,9 +147,11 @@ def test_shots():
             if isinstance(m, BrainForce):
                 headers = [f for f in range(1, m.hit) if ball[f - 1][1] > ball[f][1] < ball[f + 1][1]]
                 assert headers == [m.header]
-                neck = kit.world_point(player, ["head", "chest", "waist", "root"], m.header)
+                neck = kit.world_point(player, ["head", "chest", "waist", "root"], m.header + m.FRAMES)
                 assert abs(dist(neck, ball[m.header]) - 6.15) < 0.1
                 assert shape[m.header][1] < 0.75
+                assert dist(ball[m.header], ball[m.hit]) > 45
+                assert dist(player["root"]["t"][56], player["root"]["t"][56 + m.FRAMES]) > 35
             if isinstance(m, ZealShadow):
                 hip = kit.world_point(player, ["waist", "root"], m.hit)
                 neck = kit.world_point(player, ["head", "chest", "waist", "root"], m.hit)
@@ -177,6 +198,14 @@ def test_flight():
     assert path[-1][2] - path[shadow.slam][2] > 320
     assert all(b[2] > a[2] for a, b in pairwise(path[shadow.slam :]))
 
+    night = joints(effects / "eff10963001.pac/03.nsbca")[1]
+    pair = BrainForce()
+    for f in range(13, 106):
+        eye, aim = pair.camera(f)
+        offset = kit.sub3(kit.scale3(night["t"][f], 32), eye)
+        assert kit.dot(kit.unit(offset), kit.unit(kit.sub3(aim, eye))) > 0.999
+        assert 11.9 < dist(offset, [0, 0, 0]) < 12.1
+        assert min(night["s"][f][:2]) > 20
     folder = effects / "eff10960002.pac"
     spear = joints(folder / "03.nsbca")[1]
     start = clips(folder / "02.ctb")["05_ef"][0]
@@ -193,8 +222,16 @@ def test_gauntlet():
         check_motion(player, keeper.FRAMES - 202, 202)
         position = player["root"]["t"]
         speed = [dist(a, b) for a, b in pairwise(position[:201])]
-        assert 3.5 < max(speed[26:45]) < 5
-        assert max(speed[50:]) < 2
+        for f in range(20, 50):
+            neck = kit.world_point(player, ["head", "chest", "waist"], f)
+            hip = player["waist"]["t"][f]
+            assert kit.unit(kit.sub3(neck, hip))[1] > 0.85, (size, f, neck, hip)
+        assert max(speed[25:86]) < 1
+        assert 4 < max(speed[87:104]) < 5.5
+        assert min(p[1] for p in position[98:107]) > 6
+        assert dist(position[106], position[202]) < 0.01
+        assert dist(position[104], position[109]) > 5
+        assert max(speed[120:]) < 2
         assert max(speed[137:]) < 1
         assert max(z for x, y, z in position) < -450
         for f in range(40, 150):
@@ -205,7 +242,8 @@ def test_gauntlet():
     ball = joints(DATA / "model/pac/bal_pac/bal10965001.pac/02.nsbca")[2]["t"]
     for f in range(40, 149):
         assert dist(hand[1]["t"][f], mount(f)) < 0.001
-    assert hand[1]["t"][95][2] < hand[1]["t"][60][2] - 15
+    assert min(key[0] for key in hand[1]["s"][44:88]) > 0.8
+    assert hand[1]["t"][86][2] < hand[1]["t"][60][2] - 15
     assert knuckles(hand[1], 104)[2] > knuckles(hand[1], 99)[2] + 35
     for f in range(40, 150):
         for tip in (5, 7, 9, 11):
@@ -245,15 +283,50 @@ def check_bank(script, bank, sounds):
     assert cues and min(cues) > 0 and max(cues) < count
 
 
+def test_cut_timing():
+    for move in (ZealShadow(), StopDelay(), Trident(), BrainForce(), ZealRocket()):
+        script = (DATA / f"script/act/act00{move.act}.act").read_text()
+        timelines = script.split("timeline 0 {")[1:]
+        slides = 0
+        drains = []
+        expected_kind = 1 if isinstance(move, StopDelay) else 3
+        for timeline, (name, start, end) in zip(timelines, move.CUTS, strict=True):
+            for tick, kind in re.findall(r"at_frame (\d+) \{\s+op_3077 (\d+) &", timeline):
+                drains.append((2 * start + int(tick), int(kind)))
+            for frame, duration in re.findall(r"at_frame (\d+) \{\s+move_sprite 0, .*?, 162, (\d+) &", timeline):
+                assert int(frame) + int(duration) <= 2 * (end - start), (move.slot, name)
+                slides += 1
+        assert slides == 2
+        assert drains == [(2 * move.hit, expected_kind)], (move.slot, drains)
+    freeze = clips(DATA / "effect3d/eff/eff10962003.pac/02.ctb")
+    for name, start, end in StopDelay().CUTS[:4]:
+        first, last, speed = freeze[name + "_ef"]
+        assert 0 <= speed * (end - start) * 2 - (last - first) < 0.025
+
+
 def test_script_assets():
     scripts = DATA / "script/act"
     shadow = (scripts / "act00109610.act").read_text()
     rocket = (scripts / "act00109640.act").read_text()
     stop = (scripts / "act00109620.act").read_text()
     check_bank(stop, CLOCK_BANK, CLOCK)
-    check_bank((scripts / "act00109630.act").read_text(), BRAIN_BANK, BRAIN)
+    trident = (scripts / "act00109600.act").read_text()
+    check_bank(trident, TRIDENT_BANK, TRIDENT)
+    assert "3D_9740" not in trident
+    pair = (scripts / "act00109630.act").read_text()
+    check_bank(pair, BRAIN_BANK, BRAIN)
+    cues = re.findall(r"play_se 2, (\d+)", pair)
+    assert len(cues) == len(set(cues)) == len(BRAIN)
+    assert "set &L2, op_408b(L1, 450, 0)" in pair
+    assert pair.count("create_player ") == 2 and pair.count("free_player ") == 2
+    assert 'play_player_clip L2, 0, "00_at_s1"' in pair
     punch = (scripts / "act00109650.act").read_text()
     check_bank(punch, METAL_BANK, METAL)
+    contact = clips(DATA / "model/pac/bal_pac/bal10965001.pac/01.ctb")["03_bl"]
+    for branch in punch.split('op_3048 "03_cm" &')[1:]:
+        ticks = re.findall(r"at_frame (\d+) \{\s+op_3077 2 &", branch.split("timeline 0 {")[0])
+        assert len(ticks) == 1 and contact[0] + int(ticks[0]) * contact[2] == 104
+    assert punch.count("op_3077 ") == 2
     fail_index = next(i for i, cue in enumerate(METAL, 1) if cue[0] == "fail_break")
     success, failure = punch.split('op_3048 "04_cm_1"')
     fail_sound = f"play_se 2, {fail_index} &"
@@ -269,6 +342,7 @@ def test_script_assets():
 
 
 if __name__ == "__main__":
+    test_cut_timing()
     test_script_assets()
     test_manuals()
     test_shots()

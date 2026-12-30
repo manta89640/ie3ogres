@@ -1,6 +1,7 @@
 """Stop the first defender in mid-stride, then delay the ball past the second."""
 
-from math import atan2, cos, hypot, pi, sin, tau
+from itertools import pairwise
+from math import atan2, ceil, cos, hypot, pi, sin, tau
 from typing import ClassVar
 
 import hissatsu_kit as kit
@@ -71,6 +72,18 @@ def watch_texture(name):
     if name == "dial":
         return effectmodel.texture(name, 128, 128, *paint_a5i3((128, 128), antique_dial, samples=2), GOLD)
     return texture(name)
+
+
+def clock_wave():
+    def edge(i):
+        angle = tau * i / 48
+        return [
+            ([r * cos(angle), 0, r * sin(angle)], (0.5, 0.5), c)
+            for r, c in ((0.94, (0.68, 0.29, 0.05)), (0.979, (1, 0.95, 0.58)), (1, (1, 0.59, 0.1)))
+        ]
+
+    rings = [edge(i) for i in range(49)]
+    return [[a[k], a[k + 1], b[k + 1], b[k]] for a, b in pairwise(rings) for k in range(2)]
 
 
 def needle():
@@ -388,7 +401,8 @@ class StopDelay(Move):
             crane = pulse(f, 76, 21, 22)
             return [-63 + 4 * u, 17 + 23 * crane, 56 - 27 * u], [-1 - 4 * crane, 11, 16 + 45 * u]
         if f < 114:
-            return [32, 7, z + 39], [x, 11, z + 8]
+            u = span(f, 93, 114)
+            return [36 - 13 * u, 9 - 4 * u, z + 39 - 6 * u], [x, 11 - 2 * u, z + 8]
         if f < 142:
             u = span(f, 114, 142)
             quake, aim = shake_dual(f, 132, 1.5)
@@ -419,24 +433,22 @@ class StopDelay(Move):
         clips = [(1, 5), (6, 20), (21, 39), (40, 64)]
         table = author.build_ctb(
             [
-                (n + "_ef", start, end, (end - start) / (2 * (b - a)))
+                (n + "_ef", start, end, ceil((end - start) * 2048 / (b - a)) / 4096)
                 for (n, a, b), (start, end) in zip(self.CUTS[:4], clips, strict=True)
             ]
         )
         tracks = motion.decode((original / "03.nsbca").read_bytes())["anims"][0]["joints"]
         tracks[7]["r"] = [kit.IDENTITY] * 93
         for f in range(1, 65):
-            tracks[6]["t"][f][2] = 20
-            tracks[6]["s"][f] = scale3(tracks[6]["s"][f], 3.2)
+            for index in range(1, len(tracks)):
+                if index != 7 and tracks[index]["s"]:
+                    tracks[index]["s"][f] = [0, 0, 0]
             tracks[7]["s"][f] = scale3(tracks[7]["s"][f], 1.85 * ramp(f, 21, 24))
             frame = round(55 + (f - 21) * 37 / 18)
             eye, target = self.camera(max(55, min(92, frame)))
             axis = kit.unit(sub3(target, eye))
-            tracks[7]["t"][f] = add3(target, scale3(axis, 36))
+            tracks[7]["t"][f] = add3(eye, scale3(axis, 20))
             tracks[7]["r"][f] = billboard(target, eye)
-            tracks[9]["s"][f] = [0, 0, 0]
-            for index in (10, 11):
-                tracks[index]["s"][f] = [0, 0, 0]
         files = {p.name: p.read_bytes() for p in original.iterdir() if p.is_file()}
         files["02.ctb"] = table
         files["03.nsbca"] = author.build_nsbca("freeze", 93, tracks)
@@ -449,7 +461,7 @@ class StopDelay(Move):
         light = fx.part("flash", "gold_blaze")
         gold = fx.part("shade", "gold_glow")
         caster = self.player(0, 0)
-        ripple = [fx.part(f"wave{i}", "gold_pulse") for i in range(2)]
+        ripple = [fx.part(f"wave{i}", "wash", clock_wave()) for i in range(2)]
         for f in fx.keys:
             eye, target = self.camera(f)
             hand = kit.world_point(caster, ["arm3L", "arm2L", "arm1L", "chest", "waist", "root"], f, [1.25, 0, 0])
@@ -464,7 +476,7 @@ class StopDelay(Move):
                 start = 35 + 13 * i
                 u = span(f, start, start + 26)
                 radius = 3 + 57 * u
-                wave.show(f, [0, 0.8 + 0.2 * i, 2], euler([-90, 0, 0]), radius, 31 * min(1, 8 * u) * (1 - u * u))
+                wave.show(f, [0, 0.8 + 0.2 * i, 2], kit.IDENTITY, radius, 26 * min(1, 8 * u) * (1 - u * u))
             if f < 55:
                 a = ramp(f, 21, 27) * (1 - ramp(f, 47, 54))
                 rot = billboard(hand, eye)

@@ -48,6 +48,9 @@ GLYPHS = {
 }
 
 
+PUNCH_PLATE = ((172, 9, 26), (443, 17, 26), (167, 30, 36), (172, 17, 25), (170, 52, 77))
+
+
 def lettering(slot, name):
     banners = DATA / "pic3d/script/mbv_c"
     plates = DATA / "pic2d/cmd/mbd_c"
@@ -63,6 +66,11 @@ def lettering(slot, name):
     kit.banner_png(banner, banners / "mbv_c189.png", large, [1 if slot == 448 else 2] * len(large))
     banner.with_suffix(".json").write_bytes((banners / "mbv_c189.json").read_bytes())
     kit.add_pack_entries(banners / "pack.json", [{"name": f"mbv_c{slot}.pac_", "file": banner.name}])
+    if slot == 448:
+        small = [
+            kit.cut_glyph(plates / f"mbd_c{source:08d}.png", kit.PLATE_INK, left, right)
+            for source, left, right in PUNCH_PLATE
+        ]
     kit.plate_png(plate, plates / "mbd_c00000189.png", small, [1] * len(small))
     path = plates / "meson.build"
     text = path.read_text()
@@ -107,6 +115,13 @@ def install():
             power=power,
             description=desc,
         )
+        if slot == 450:
+            commands[slot].update(
+                partnerCount=1,
+                partner1Param=23,
+                partner1Value=1,
+                description=desc.replace("[１人/ひとり]", "[２人/ふたり]"),
+            )
         lettering(slot, name)
         manuals[item] = slot
         prices["entries"][item] = {"itemType": 15, "buyPrice": slot, "sellPrice": 10000}
@@ -289,7 +304,7 @@ class Move:
         def add(*commands):
             lines.extend("    " + c for c in commands)
 
-        dribble = len(self.cast) > 1
+        dribble = any(suffix.startswith("_df") for _, _, suffix in self.cast)
         if dribble:
             add(
                 "set &L1, op_4011(1, 0)",
@@ -304,6 +319,8 @@ class Move:
             )
         else:
             add("set &L1, op_4009()", "set &L4, op_400b()")
+            for index, (actor, _, _) in enumerate(self.cast[1:]):
+                add(f"set &{actor}, op_408b(L1, {self.slot}, {index})")
         add(
             "fade_out 1",
             f"op_304a {self.act}",
@@ -348,11 +365,20 @@ class Move:
         )
         sound = {s[0]: i for i, s in enumerate(self.sounds, 1)}
         events = [(f, f"play_se 2, {sound[c]} &") for f, c in self.cues] + list(self.events)
+
+        def slide_start(key, duration):
+            first, last = next((a, b) for _, a, b in self.CUTS if a <= key <= b)
+            if key + duration // 2 <= last:
+                return key
+            if first <= self.release <= key and self.release + duration // 2 > last:
+                return last + 1
+            return max(first, last - duration // 2 - 1)
+
         events.extend(
             [
-                (self.banner, "move_sprite 0, 128, 162, 16 &"),
-                (self.release + 5, "move_sprite 0, -104, 162, 14 &"),
-                (self.hit, "op_3077 2 &"),
+                (slide_start(self.banner, 16), "move_sprite 0, 128, 162, 16 &"),
+                (slide_start(self.release + 5, 14), "move_sprite 0, -104, 162, 14 &"),
+                (self.hit, f"op_3077 {1 if dribble else 3} &"),
             ]
         )
         for n, first, last in self.CUTS:
@@ -375,7 +401,12 @@ class Move:
             add(f'        op_3048 "{n}_cm" &', "    }")
             for f, cmd in sorted(events):
                 if first <= f <= last:
-                    add(f"    at_frame {max(1, 2 * (f - first))} {{", "        " + cmd, "    }")
+                    tick = 2 * (f - first)
+                    add(
+                        f"    at_frame {tick if cmd.startswith('op_3077') else max(1, tick)} {{",
+                        "        " + cmd,
+                        "    }",
+                    )
             if last == self.FRAMES - 1:
                 add("    at_frame L5 {", "        fade_out 1", "    }")
             add("}")

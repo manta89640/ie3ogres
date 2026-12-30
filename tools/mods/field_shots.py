@@ -5,12 +5,13 @@ from itertools import pairwise
 from math import cos, exp, hypot, pi, sin, tau
 from typing import ClassVar
 
+import gindan_meteor_art as meteor
 import hissatsu_kit as kit
 import zeal_beyond as beyond
 import zeal_beyond_art as zeal
 from castle_wall_art import build_boulder_mesh, paint_a5i3
 from field_moves import Move, blend_transition, body, control, foot, pose, run, stock
-from field_sfx import BRAIN, BRAIN_BANK
+from field_sfx import BRAIN, BRAIN_BANK, TRIDENT, TRIDENT_BANK
 from hissatsu_kit import (
     add3,
     apply3,
@@ -77,6 +78,8 @@ def bubble(x, y):
 
 @cache
 def texture(name):
+    if name == "starlight":
+        return meteor.backdrop(name)
     if name == "wing":
         return stock_texture(name, "effect3d/eff/eff10033010.pac/01.nsbmd", "wing", "wing_pl")
     if name.startswith("nami"):
@@ -88,6 +91,13 @@ def texture(name):
         return zeal.texture(name)
     hue, shape = name.split("_")
     palette = {"sun": FLAME, "dark": INK, "sea": ICE, "gold": GOLD}[hue]
+    if shape == "axon":
+
+        def axon(x, y):
+            r = hypot(x, y)
+            return 0.12 + 0.88 * exp(-3.1 * r * r), smooth((0.92 - r) * 6)
+
+        return effectmodel.texture(name, 32, 32, *paint_a5i3((32, 32), axon, samples=2), palette)
     if shape == "bubble":
         return effectmodel.texture(name, 64, 64, *paint_a5i3((64, 64), bubble), palette)
     base = zeal.texture(shape)
@@ -695,6 +705,100 @@ def fibre_texture(name):
     return effectmodel.texture(name, 64, 64, *paint_a5i3((64, 64), shader, samples=2, max_alpha=31), colors)
 
 
+def synapses():
+    mesh = []
+    for side in (-1, 1):
+        for branch in range(3):
+            points = nerve_path(side, branch)
+            for start, end in (
+                (0, 1),
+                (1, 2),
+                (2, 3),
+                (2, 4),
+                (4, 5),
+                (3, 5) if branch != 2 else (3, 6),
+                (1, 6),
+                (6, 7),
+            ):
+                a, b = points[start], points[end]
+                normal = kit.unit([b[1] - a[1], a[0] - b[0], 0])
+                mesh.append(
+                    [
+                        (add3(point, scale3(normal, w)), (u, v), WHITE)
+                        for point, v, w, u in (
+                            (a, 0.45, -0.036, 0),
+                            (a, 0.45, 0.036, 1),
+                            (b, 0.55, 0.033, 1),
+                            (b, 0.55, -0.033, 0),
+                        )
+                    ]
+                )
+            for index in (1, 2, 5, 6):
+                mesh.append(
+                    [
+                        (add3(points[index], [x * 0.068, y * 0.068, 0]), ((1 + x) / 2, (1 + y) / 2), WHITE)
+                        for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+                    ]
+                )
+    return mesh
+
+
+def nerve_path(side, branch):
+    points = (
+        (
+            (0.04, 0.38),
+            (0.09, 0.60),
+            (0.11, 0.84),
+            (0.27, 0.92),
+            (0.3, 0.73),
+            (0.49, 0.8),
+            (0.32, 0.53),
+            (0.42, 0.33),
+        ),
+        (
+            (0.42, 0.33),
+            (0.59, 0.37),
+            (0.72, 0.66),
+            (0.49, 0.8),
+            (0.87, 0.53),
+            (0.91, 0.32),
+            (0.74, 0.12),
+            (0.94, 0.08),
+        ),
+        (
+            (0.44, -0.12),
+            (0.59, -0.21),
+            (0.84, -0.34),
+            (0.69, -0.50),
+            (0.96, -0.14),
+            (0.94, 0.08),
+            (0.45, -0.48),
+            (0.23, -0.62),
+        ),
+    )[branch]
+    return [[side * x, y, 0] for x, y in points]
+
+
+def flexor(phase):
+    rings = []
+    for n in range(15):
+        u = n / 14
+        a = phase + 0.5 * (u - 0.5)
+        radius = 0.24 + 0.8 * sin(pi * u) ** 0.77
+        width = 0.067 + 0.26 * sin(pi * u) ** 1.5
+        rings.append(
+            [
+                (
+                    [radius * cos(a) - sign * width * sin(a), radius * sin(a) + sign * width * cos(a), 2 * u - 1],
+                    ((sign + 1) / 2, u),
+                    WHITE,
+                )
+                for sign in (-1, 1)
+            ]
+        )
+    return [a + b[::-1] for a, b in pairwise(rings)]
+
+
 def sinew(phase, length):
     rows = []
     for i in range(19):
@@ -723,6 +827,7 @@ def contraction(move):
     shock = fx.part("surge", "rim")
     rings = [fx.part(f"flex{i}", "rim") for i in range(2)]
     core = [fx.part(f"bundle{i}", "fibre", sinew(i * pi / 2, 41 + 4 * i), -0.14) for i in range(4)]
+    flexors = [fx.part(f"pull{i}", "fibre", flexor(i * tau / 6), -0.055) for i in range(6)]
     motes = fx.part("flecks", "rim", zeal.spray(38, 26, True))
     for f in fx.keys:
         if f < move.hit:
@@ -743,6 +848,22 @@ def contraction(move):
             rot = mul3(euler([0, 0, 7 * f + 17 * sin(beat * 0.62)]), aim)
             tr.show(f, b, rot, [squeeze, squeeze, reach * (0.94 - 0.19 * cos(beat))], 30 * reach)
         drive = f - move.release
+        for i, tr in enumerate(flexors):
+            tighten = ramp(f, move.hit + i % 3, move.hit + 5 + i % 3)
+            snap = ramp(f, move.release - 1, move.release + 4)
+            radius = 5.6 - 1.83 * tighten + 0.39 * sin(0.8 * drive + i * 2) - 1.31 * snap
+            length = 2.7 - 0.94 * tighten + 6.2 * snap
+            pos = sub3(b, scale3(aim[6:], length * 0.67 * snap))
+            rot = mul3(euler([0, 0, 24 * tighten + 6 * drive]), aim)
+            outward = apply3([cos(i * tau / 6), sin(i * tau / 6), 0], rot)
+            alpha = 30 - 19 * smooth(kit.dot(outward, face[6:]))
+            tr.show(
+                f,
+                pos,
+                rot,
+                [radius, radius, length],
+                alpha * ramp(f, move.hit, move.hit + 3) * (1 - ramp(drive, 1, 9)),
+            )
         for i, tr in enumerate(core):
             flex = 0.5 + 0.5 * cos(drive * 0.7 + i * pi * 0.5)
             rotation = mul3(euler([0, 0, -9 * drive]), aim)
@@ -784,39 +905,129 @@ class PressureShot(Shot):
         return [1 + 0.54 * push - 0.16 * snap, 1 + 0.54 * push - 0.16 * snap, 1 - 0.57 * push + 1.04 * snap]
 
 
+def stride_wave():
+    mesh = []
+    for i in range(25):
+        angle = (i / 24 - 0.5) * pi * 1.4
+        width = 0.15 * sin(i * pi / 24) ** 0.6
+        mesh.append(
+            [([r * sin(angle), 0, r * cos(angle)], (u, i / 24), WHITE) for r, u in ((1 - width, 0), (1 + width, 1))]
+        )
+    return [a + b[::-1] for a, b in pairwise(mesh)]
+
+
+def stride_texture(name):
+    if name == "twilight":
+        return effectmodel.texture(name, 8, 8, [0] * 64, [31] * 64, [(6, 14, 51)] * 8)
+    if name in ("fibre", "halo"):
+        return fibre_texture(name)
+    return texture(name)
+
+
+def tendon_strip(side):
+    rows = []
+    for i in range(13):
+        u = i / 12
+        swell = sin(pi * u) ** 0.83
+        center = side * (0.24 + 0.76 * swell)
+        width = 0.07 + 0.59 * swell
+        rows.append([([center + width * sign, 2 * u - 1, 0], ((1 + sign) / 2, u), WHITE) for sign in (-1, 1)])
+    return [a + b[::-1] for a, b in pairwise(rows)]
+
+
+def running_start(move, fx):
+    sky = fx.part("night", "twilight")
+    field = fx.part("stars", "starlight", meteor.stars())
+    marks = [fx.part(f"stride{i}", "fibre", stride_wave()) for i in range(4)]
+    dust = [fx.part(f"knot{i}", "fibre", zeal.spray(11 + i, 16, True)) for i in range(2)]
+    muscles = [fx.part(f"leg{i}", "fibre", tendon_strip((-1) ** i), scroll=-0.095 - 0.01 * i) for i in range(6)]
+    flare = fx.part("instep", "halo")
+    player = move.player(0)
+
+    def joint(f, n, side):
+        return kit.world_point(player, [f"leg{i}{side}" for i in range(n, 0, -1)] + ["waist", "root"], f)
+
+    for f in fx.keys:
+        eye, focus = move.camera(f)
+        face = billboard(focus, eye)
+        opacity = ramp(f, 12, 28) * (1 - ramp(f, 89, 106))
+        sky.show(f, sub3(eye, scale3(face[6:], 12)), face, [26, 22, 1], 15 * opacity)
+        field.show(f, sub3(eye, scale3(face[6:], 151)), billboard(focus, eye, 0.19 * f), [96, 78, 1], 26 * opacity)
+        if not 48 <= f < 108:
+            continue
+        for i, tr in enumerate(marks):
+            beat = (50, 56, 62, 66)[i]
+            if f >= beat:
+                start = joint(beat, 3, "LR"[i % 2])
+                pos = [start[0], 0.6, start[2] + 1]
+                u = span(f, beat, beat + 12)
+                scale = 2 + 10 * ease_out(u)
+                tr.show(f, pos, kit.yaw((1 if i % 2 else -1) * 17), [scale, 1, 1.28 * scale], 30 * (1 - u * u))
+                if i < 2 or f >= 62:
+                    dust[i % 2].show(
+                        f,
+                        add3(pos, [0, 2 * u, -4 * u]),
+                        billboard(pos, eye),
+                        [scale, scale * 0.66, scale],
+                        29 * (1 - u),
+                    )
+        for i, tr in enumerate(muscles):
+            side = "R" if i >= 4 else "L"
+            part = 1 + (i // 2) % 2
+            a = joint(f, part, side)
+            b = joint(f, part + 1, side)
+            frame = kit.ribbon(a, b, eye)
+            flex = pulse(f, 67, 7, 7) + pulse(f, 88, 11, 8)
+            width = 1.3 + 0.8 * flex + 0.2 * cos(0.9 * f + i)
+            pos = add3(lerp3(a, b, 0.5), scale3(frame[6:], 1.25))
+            weight = ramp(f, 51 + 3 * part, 65) * (1 - ramp(f, 90 + part * 2, 99 + part * 2))
+            if side == "R":
+                weight *= 1 - ramp(f, 71, 82)
+            tr.show(f, pos, frame, [width, 0.60 * hypot(*sub3(b, a)), 1], 22 * weight)
+        toe = foot(player, "L", f)
+        flare.show(f, toe, billboard(toe, eye), 3 + 3 * pulse(f, 95, 10, 6), 26 * pulse(f, 95, 12, 8))
+
+
 class BrainForce(PressureShot):
     source, side = 104020, "L"
+    cast = (("L1", 0, "_at_s0"), ("L2", 0, "_at_s1"))
+    setup = (-44, 0, -24)
     header, hit, release, hide, rush = 16, 96, 108, 119, 142
     banner = 23
-    EFFECTS: ClassVar = {1: range(5), 2: (3, 4, 5), 3: range(4, 8)}
-    speedlines = (3, 5, 6, 7)
+    EFFECTS: ClassVar = {1: range(7), 2: range(6), 3: range(5, 9)}
+    speedlines = (6, 7, 8)
     bank = BRAIN_BANK
     sounds = BRAIN
     cues: ClassVar = [
         (8, "set"),
+        (12, "focus"),
         (16, "head"),
         (19, "orb"),
         (24, "pulse"),
+        (29, "spark"),
         (34, "wings"),
         (38, "halo"),
-        (49, "wings"),
-        (54, "pulse"),
-        (65, "set"),
+        (44, "feather"),
+        (50, "step"),
+        (53, "scuff"),
+        (56, "tread"),
+        (62, "bound"),
+        (66, "plant"),
         (70, "lift"),
+        (79, "tension"),
         (87, "whip"),
+        (92, "snap"),
         (96, "crush"),
         (97, "fracture"),
         (96, "stretch"),
         (108, "release"),
         (111, "rush"),
-        (116, "strain"),
-        (130, "strain"),
-        (141, "strain"),
+        (117, "strain"),
         (150, "pass"),
     ]
 
     def __init__(self):
-        super().__init__(450, [0, 29, 61, 75, 96, 108, 119, 142, 162])
+        super().__init__(450, [0, 29, 49, 64, 75, 96, 108, 119, 142, 162])
 
     def drive(self, f):
         return 1.75 * ease_out(span(f, 96, 99)) + 4.5 * span(f, 99, 108) ** 2.5
@@ -824,14 +1035,17 @@ class BrainForce(PressureShot):
     def ball(self, f):
         if f < self.header:
             v = (self.header - f) / self.header
-            return [-2 * v, 24.3 + 23 * v - 7 * v * v, 2.3 + 4 * v]
+            return add3(self.setup, [-7 * v, 24.3 + 23 * v - 7 * v * v, 2.3 + 4 * v])
         u = span(f, self.header, self.hit)
         drive = max(0, f - self.release)
-        return [
-            1.8 * u - 13 * sin(pi * drive / 54),
-            24.3 + 7.7 * u + 102 * u * (1 - u) - 0.006 * drive**2,
-            2.3 + 10.7 * u + self.drive(f) + 8 * drive + 68 * ease_out(span(drive, 0, 12)),
-        ]
+        return add3(
+            scale3(self.setup, 1 - u),
+            [
+                1.8 * u - 13 * sin(pi * drive / 54),
+                24.3 + 7.7 * u + 102 * u * (1 - u) - 0.006 * drive**2,
+                2.3 + 10.7 * u + self.drive(f) + 8 * drive + 68 * ease_out(span(drive, 0, 12)),
+            ],
+        )
 
     def ball_rotation(self, f):
         if f <= self.header + 2:
@@ -852,6 +1066,10 @@ class BrainForce(PressureShot):
         j = body(size, self.FRAMES)
         height = j["waist"]["t"][0][1]
         for f in range(self.FRAMES):
+            if actor == 0 and f < 61:
+                run(j, size, f, 1.6 * f, 0, -6 - 1.47 * (61 - f))
+                j["head"]["r"][f] = mul3(j["head"]["r"][f], euler([-25, -18, 0]))
+                continue
             t = self.header
             beat = pulse(f, t, 4, 6)
             load = pulse(f, t - 5, 9, 5)
@@ -882,6 +1100,17 @@ class BrainForce(PressureShot):
                 )
                 j["arm2" + side]["r"][f] = euler([0, -sign * (36 + 29 * load), sign * 24])
                 kit.place_foot(j, side, f, [sign * 2.9, 1.8, sign * 1.4], 1, kit.yaw(sign * 11))
+            if actor:
+                follow = pulse(f, 25, 9, 16)
+                point = ramp(f, 30, 50) * (1 - ramp(f, 55, 74))
+                j["root"]["t"][f] = add3(self.setup, [1.3 * follow, 0, 0.8 * follow])
+                j["root"]["r"][f] = kit.yaw(37 + 18 * follow + 10 * point)
+                j["head"]["r"][f] = euler(
+                    [-26 - 21 * load + 17 * thrust - 31 * watch + 26 * ramp(f, 47, 96), -6 * sideway, 5 * sideway]
+                )
+                j["arm1L"]["r"][f] = mul3(j["arm1L"]["r"][f], euler([0, -62 * point, 73 * point]))
+                j["arm2L"]["r"][f] = mul3(j["arm2L"]["r"][f], euler([0, 31 * point, 0]))
+                continue
             if f >= 44:
                 key = 11 + 3 * ramp(f, 44, 67) + 2 * span(f, 67, 73) + 3 * span(f, 73, 85) + 2 * span(f, 85, 92)
                 key += 3 * span(f, 92, 96) ** 1.25 + 0.08 * span(f, 96, 108) + 4 * ease_out(span(f, 108, 115))
@@ -933,8 +1162,20 @@ class BrainForce(PressureShot):
                         j["chest"]["r"][f] = mul3(j["chest"]["r"][f], euler([27 * fold, 0, 9 * fold]))
                     for bone, angle in (("chest", 17), ("arm1R", -28), ("arm1L", 25), ("head", -13)):
                         j[bone]["r"][f] = mul3(j[bone]["r"][f], kit.yaw(twist * angle))
+        if actor:
+            return j
+        for f in range(55, 65):
+            j["waist"]["t"][f] = add3(j["waist"]["t"][f], j["root"]["t"][f])
+            j["root"]["t"][f] = [0, 0, 0]
+        for name in ("waist", "chest", "head"):
+            blend_transition(j, name, 56, 64)
+        slide = j["waist"]["t"]
+        for f in range(59, 64):
+            slide[f] = lerp3(slide[58], slide[64], span(f, 58, 64))
+        blend_transition(j, "arm", 55, 65)
+        blend_transition(j, "leg", 55, 65)
         blend_transition(j, "arm", 89, 104)
-        blend_transition(j, "leg", 2 if size == 2 else 67, 75)
+        blend_transition(j, "leg", 59 if size == 2 else 67, 75)
         for f in range(61, 71):
             heel = min(
                 kit.world_point(j, ["leg3" + side, "leg2" + side, "leg1" + side, "waist"], f, point)[1]
@@ -946,27 +1187,34 @@ class BrainForce(PressureShot):
 
     def camera(self, f):
         b = self.ball(f)
+        if f < 10:
+            u = span(f, 0, 10)
+            return [47 - 13 * u, 8 - 3 * u, 31 + 4 * u], [-23 - 5 * u, 17 + 3 * u, -41 + 8 * u]
         if f < 29:
             u = span(f, 0, 29)
-            eye = [-34 + 26 * u, 26 - 17 * u, 41 - 12 * pulse(f, 16, 14, 9)]
-            return pressure_camera(f, eye, [0, 21 + 0.52 * (b[1] - 24), 1], (16, 1.9))
-        if f < 61:
-            u = span(f, 29, 61)
-            radius = 26 + 23 * ease_out(u)
-            return add3(b, [radius * sin(1.05 - 1.68 * u), -7 + 22 * u, radius * cos(1.05 - 1.68 * u)]), add3(
-                b, [0, 1.5 * u, 0]
+            eye = add3(self.setup, [-17 + 39 * u, 23 - 17 * u, 42 - 13 * pulse(f, 16, 13, 10)])
+            return pressure_camera(
+                f, eye, add3(self.setup, [0.42 * (b[0] + 44), 19 + 0.62 * (b[1] - 24), 1]), (16, 1.9)
             )
+        if f < 49:
+            u = span(f, 29, 49)
+            radius = 31 + 23 * ease_out(u)
+            eye = add3(b, [radius * sin(0.8 - 1.27 * u), -8 + 17 * u, radius * cos(0.8 - 1.27 * u)])
+            return eye, add3(b, apply3([radius * (0.045 - 0.09 * u), 1.5 * u, 0], billboard(b, eye)))
+        if f < 64:
+            u = span(f, 49, 64)
+            return [-43 + 20 * u, 10 + 6 * u, 118 - 10 * u], [-24 + 8 * u, 24.5, -15 + 8 * u]
         if f < 75:
-            u = span(f, 61, 75)
+            u = span(f, 64, 75)
             return pressure_camera(
                 f,
-                [30 - 17 * u, 5, 32 + 11 * u],
-                [0, 14 - 4 * pulse(f, 67, 6, 5) + 8 * ramp(f, 69, 75), -3],
+                [-36 + 7 * u, 3, 36 + 3 * u],
+                [0, 14 - 4 * pulse(f, 67, 6, 5) + 12 * ramp(f, 69, 75), -3],
                 (70, 1.25),
             )
         if f < 96:
             u = span(f, 75, 96)
-            return [-65 + 18 * u, 13 + 12 * u, 44 - 10 * u], [0, 30 + 5 * ease_out(u), 6]
+            return [-65 + 18 * u, 13 + 12 * u, 44 - 10 * u], [-7 + 6 * u, 31 + 5 * ease_out(u), 4 + 2 * u]
         if f < 108:
             u = span(f, 96, 108)
             return pressure_camera(
@@ -991,7 +1239,7 @@ class BrainForce(PressureShot):
         return -9 * sin(f * 0.07) - 15 * pulse(f, 88, 14, 8) + 18 * pulse(f, 97, 2, 16)
 
     def art(self):
-        fx = Effect(self, 1, "cognition")
+        fx = Effect(self, 2, "cognition")
         impact = fx.part("contact", "sea_blaze")
         wave = fx.part("pressure", "sea_pulse")
         orb = fx.part("bubble", "sea_bubble")
@@ -999,6 +1247,8 @@ class BrainForce(PressureShot):
         wings = [fx.part(f"feather{i}", "wing") for i in range(6)]
         echoes = [fx.part(f"pulse{i}", "sea_pulse") for i in range(2)]
         sparks = [fx.part(f"spark{i}", "sea_point", zeal.spray(i + 19, 17, True)) for i in range(2)]
+        network = fx.part("network", "sea_axon", synapses())
+        impulses = [fx.part(f"neuron{i}", "sea_axon") for i in range(6)]
         gleam = fx.part("gleam", "sea_blaze")
         for f in fx.keys:
             b = self.ball(f)
@@ -1022,14 +1272,34 @@ class BrainForce(PressureShot):
                 [size * (1 + u + 0.4 * beat), size * (1 + u - 0.45 * beat), 1],
                 30 * ramp(f, 17, 31) * (1 - u) ** 4,
             )
-            halo.show(f, sub3(b, scale3(face[6:9], 3)), face, size * 2.1, 25 * charge * (1 - u))
+            halo.show(f, sub3(b, scale3(face[6:9], 3)), face, size * 2.1, 18 * charge * (1 - u))
             for i, tr in enumerate(sparks):
                 v = ((f - t) / 18 + i * 0.5) % 1
                 radius = size * (1.25 + 2.55 * (1 - v * v))
                 tr.show(
                     f, b, billboard(b, eye, (-1) ** i * f * 4), radius, 31 * charge * sin(pi * v) ** 0.55 * (1 - u)
                 )
-            flash = pulse(f, 36, 7, 8) + pulse(f, 52, 4, 9)
+            signal = ramp(f, 21, 30) * (1 - ramp(f, self.hit - 1, self.hit + 2))
+            plane = add3(front, scale3(face[6:], 0.19))
+            rotation = billboard(b, eye, 6 * sin(0.19 * f))
+            spread = size * (1.17 - 0.18 * ramp(f, 88, 96))
+            network.show(f, plane, rotation, spread, 25 * signal)
+            for i, tr in enumerate(impulses):
+                path = nerve_path((-1) ** i, i // 2)
+                cycle = (f - 20 - i // 2 * 3) / 16
+                route = (0, 1, 2, 3) if int(cycle) % 2 == 0 else (0, 1, 2, 4, 5)
+                t = (cycle % 1) * (len(route) - 1)
+                key = int(t)
+                local = lerp3(path[route[key]], path[route[key + 1]], t - key)
+                point = add3(plane, apply3(scale3(local, spread), rotation))
+                tr.show(
+                    f,
+                    add3(point, scale3(face[6:], 0.1)),
+                    face,
+                    size * (0.086 + 0.072 * sin(pi * t) ** 2),
+                    31 * signal * sin(pi * (cycle % 1)) ** 0.4,
+                )
+            flash = 0.58 * pulse(f, 36, 7, 8) + 0.55 * pulse(f, 52, 4, 9)
             gleam.show(
                 f, sub3(b, scale3(face[6:], 2.3)), billboard(b, eye, 7 * f), size * (1.2 + 0.88 * flash), 30 * flash
             )
@@ -1040,7 +1310,7 @@ class BrainForce(PressureShot):
                 v = (f - 16 + 8 * i) % 16 / 16
                 radius = 3 + 10 * v if i else 14 - 9 * ease_out(v)
                 rot = mul3(euler([(-1) ** i * (22 + 22 * cos(f * 0.13)), 0, 4 * f]), face)
-                tr.show(f, b, rot, radius, 29 * charge * sin(pi * v) ** 0.6 * (1 - u))
+                tr.show(f, b, rot, radius, 18 * charge * sin(pi * v) ** 0.6 * (1 - u))
             for i, wing in enumerate(wings):
                 s = 1 if i < 3 else -1
                 layer = i % 3
@@ -1052,8 +1322,20 @@ class BrainForce(PressureShot):
                 pos = [s * (size * 0.61 + 0.55 * reach * cos(angle)), 0.55 * reach * sin(angle) - 0.35 * layer, 0]
                 rot = mul3(euler([0, 180 if s < 0 else 0, s * (angle * 180 / pi - 45)]), face)
                 wing.show(f, add3(b, apply3(pos, face)), rot, [reach * 0.61, reach * 0.61, 1], 31 * spread)
+                if f >= 38 + layer * 4:
+                    v = ((f - 38 - layer * 4) % 17) / 17
+                    along = reach * ease_out(v)
+                    trace = [s * (size * 0.61 + along * cos(angle)), along * sin(angle) - 0.35 * layer, 2.35]
+                    impulses[2 * layer + (s < 0)].show(
+                        f,
+                        add3(b, apply3(trace, face)),
+                        face,
+                        0.31 + 0.40 * sin(pi * v),
+                        24 * spread * sin(pi * v) ** 0.55,
+                    )
         fx.save(texture)
-        fx = Effect(self, 2, "rupture")
+        fx = Effect(self, 1, "rupture")
+        running_start(self, fx)
         chips = [fx.part(f"glass{i}", "sea_bubble") for i in range(11)]
         flash = fx.part("break", "sea_blaze")
         sparks = fx.part("impact", "sea_point", zeal.spray(7, 25, True))
@@ -1071,7 +1353,7 @@ class BrainForce(PressureShot):
                 r = 3 + (15 + i % 4 * 5) * ease_out(u, 1.5)
                 p = add3(self.ball(self.hit), [sin(a * 3) * r * 0.4, r * cos(a) - 7 * u * u, r * sin(a)])
                 tr.show(f, p, euler([i * 37 + u * 320, 80 + i * 5, u * 244]), [0.6, 1.7, 1], 31 * (1 - u))
-        fx.save(texture)
+        fx.save(stride_texture)
         contraction(self)
 
 
@@ -1079,7 +1361,7 @@ def breaker(layer):
     rows = []
     for i in range(33):
         angle = tau * i / 32
-        crest = (8 + 4 * sin(3 * angle + layer) + 3 * cos(7 * angle + layer)) * (0.06 + 0.96 * max(0, -sin(angle)))
+        crest = 8 + 4 * sin(3 * angle + layer) + 3 * cos(7 * angle + layer)
         offset = 1.5 * sin(5 * angle + layer) + 1.2 * cos(3 * angle - layer)
         profile = [(14, 0.24, 0.92), (21, 0.25 + 0.38 * crest, 0.5), (24, crest, 0.1), (28, -1.7, 1)]
         if layer == 0:
@@ -1140,6 +1422,12 @@ def trident_mesh():
     return mesh
 
 
+@cache
+def gigant_wall_growth():
+    keys = kit.api.motion_json("model/char/pcm/pcm10316000.pac/02.nsbca")["anims"][0]["joints"][0]["s"]
+    return [(key[0] - keys[10][0]) / (keys[30][0] - keys[10][0]) for key in keys[10:31]]
+
+
 class Trident(PressureShot):
     side = "R"
     contact_points = ((0, -1.3, 3.26), (0, -1.42, 3.32), (0, -1.28, 2.42))
@@ -1148,37 +1436,32 @@ class Trident(PressureShot):
     banner = 15
     EFFECTS: ClassVar = {1: range(6), 2: (4, 5, 6, 7), 3: (3, 4, 5, 6, 7)}
     speedlines = (1, 4, 6, 7)
-    bank = "3D_9740"
+    bank = TRIDENT_BANK
+    sounds = TRIDENT
     cues: ClassVar = [
-        (2, "ripple"),
-        (7, "undertow"),
-        (18, "open"),
-        (22, "breach"),
-        (31, "call"),
-        (43, "wash"),
-        (54, "inhale"),
-        (63, "land"),
-        (63, "breach"),
-        (72, "roar"),
-        (85, "surge"),
-        (95, "smash"),
-        (100, "glint"),
-        (107, "clap"),
-        (108, "breach"),
-        (115, "glint"),
-        (126, "surge"),
-        (142, "wash"),
-        (151, "smash"),
+        (1, "tide"),
+        (20, "heave"),
+        (33, "tower"),
+        (51, "draw"),
+        (63, "stomp"),
+        (66, "spout"),
+        (87, "swing"),
+        (95, "strike"),
+        (100, "prongs"),
+        (107, "pierce"),
+        (112, "wake"),
+        (124, "pass"),
+        (147, "pass"),
     ]
 
     def __init__(self):
-        from genjuu_storm import SOUNDS
-
-        self.sounds = SOUNDS
         super().__init__(504, [0, 22, 48, 71, 96, 107, 117, 145, 164])
 
     def growth(self, f):
-        return 1 + (self.size - 1) * ease_out(span(f, 21, 47), 1.55)
+        keys = gigant_wall_growth()
+        t = span(f, 19, 45) * (len(keys) - 1)
+        index = min(int(t), len(keys) - 2)
+        return 1 + (self.size - 1) * kit.lerp(keys[index], keys[index + 1], t - index)
 
     def player(self, size, actor=0):
         j = body(size, self.FRAMES)
@@ -1345,14 +1628,14 @@ class Trident(PressureShot):
         return add3(
             [
                 -4,
-                2.2 + 1.8 * wave + 20 * bounce + 54 * bounce * (1 - bounce) + crest,
+                2.2 + 1.8 * ramp(f, 63, 78) + 20 * bounce + 54 * bounce * (1 - bounce) + crest,
                 9 + 20 * wave + 15 * bounce + surge - 0.9 * pulse(f, 105, 10, 3),
             ],
             self.scoop(f),
         )
 
     def ball_scale(self, f):
-        return scale3(super().ball_scale(f), (1 + 1.25 * ramp(f, 21, 47)) * (1 - ramp(f, 111, 116)))
+        return scale3(super().ball_scale(f), (1 + 1.25 * ramp(f, 63, 78)) * (1 - ramp(f, 111, 116)))
 
     def camera(self, f):
         b = self.spear(f)
@@ -1362,9 +1645,7 @@ class Trident(PressureShot):
         if f < 48:
             u = span(f, 22, 48)
             size = self.growth(f)
-            return pressure_camera(
-                f, [-42 - 41 * u, 4 + 7 * u, 72 + 63 * u], [0, size * (13 + 1.6 * sin(pi * u)), 0], (22, 2.7)
-            )
+            return pressure_camera(f, [-47 + 21 * u, 4, 144 - 3 * u], [0, size * 13.3, 0], (32, 0.8), (45, 1.6))
         if f < 71:
             u = span(f, 48, 71)
             return pressure_camera(
@@ -1419,7 +1700,6 @@ class Trident(PressureShot):
         ring = fx.part("wake", "sea_pulse")
         for f in fx.keys:
             eye, _ = self.camera(f)
-            size = self.growth(f)
             thrown = span(f, 63, 85)
             ball = self.spear(f)
             liquid = pulse(f, 69, 7, 16)
@@ -1432,31 +1712,35 @@ class Trident(PressureShot):
             droplets.show(f, pos, face, 7 + 62 * ease_out(stomp), 30 * pulse(f, 65, 2, 15))
             crown.show(f, [12, 1 + 7 * stomp, 14], face, [7 + 38 * stomp, 3 + 11 * stomp, 1], 26 * pulse(f, 66, 3, 8))
             ring.show(f, pos, euler([90, 0, 0]), 4 + 70 * ease_out(stomp), 29 * pulse(f, 65, 2, 13))
-            swell = pulse(f, 28, 12, 16) + pulse(f, 67, 5, 19)
-            clear = ramp(f, 63, 78)
+            pool = ease_out(span(f, 1, 26))
+            clear = ramp(f, 78, 98)
             for i, tr in enumerate(water):
-                s = size * (0.77 + 0.34 * i + 0.08 * sin(0.2 * f + i))
+                wake = span(f, 63 + i * 2, 87 + i * 4)
+                spread = ease_out(wake)
+                reach = (0.9 + 0.44 * i) * pool + 2.6 * spread
+                height = 0.22 + 0.1 * sin(f * 0.22 + i) + (1.26 - i * 0.19) * sin(pi * wake)
                 tr.show(
                     f,
-                    [0, 0, -4 * size],
-                    kit.yaw(10 * sin(0.17 * f + i)),
-                    [s, s * (1.19 + 0.73 * swell - 0.25 * i) * (1 - 0.66 * clear), s],
-                    27 - 9 * clear,
+                    [9 * spread, 0.3, 4 + 24 * spread],
+                    kit.yaw(1.6 * f + 58 * i),
+                    [reach, height * pool, reach],
+                    (28 - 3 * i) * pool * (1 - clear),
                 )
             for i, tr in enumerate(foam):
+                reach = (1.07 + 0.53 * i) * pool + 2.3 * ease_out(stomp)
                 tr.show(
                     f,
-                    [0, 1.25 * size, -7 * size],
-                    kit.yaw(7 * f + 36 * i),
-                    [size, 0.21 * size, size],
-                    22 - 13 * clear,
+                    [10 * stomp, 1.25 + 7 * sin(pi * stomp), 4 + 21 * stomp],
+                    kit.yaw(7 * f + 167 * i),
+                    [reach, 0.19 + 0.34 * sin(pi * stomp), reach],
+                    25 * pool * (1 - clear),
                 )
             for i, tr in enumerate(crests):
-                u = (f / 24 + i * 0.2) % 1
-                a = pi + pi * (i + 0.5) / 5 + 0.2 * sin(f * 0.14 + i)
-                height = 3 + (13 + 12 * swell) * 4 * u * (1 - u)
-                p = scale3([22 * cos(a), height, 22 * sin(a)], size)
-                tr.show(f, p, billboard(p, eye, 13 * cos(a)), size * (5 + 7 * u), (24 - 17 * clear) * sin(pi * u))
+                u = span(f, 63 + i, 80 + 2 * i)
+                a = pi * (i + 0.4) / 5
+                radius = 6 + (40 + 8 * (i % 2)) * ease_out(u)
+                p = add3(pos, [radius * cos(a), (11 + 6 * (i % 3)) * 4 * u * (1 - u), radius * sin(a)])
+                tr.show(f, p, billboard(p, eye, 32 * cos(a)), [7 + 18 * u, 6 + 12 * u, 1], 28 * sin(pi * u))
         fx.save(texture)
         fx = Effect(self, 2, "poseidon")
         spear = fx.part("fork", "wash", trident_mesh(), opaque=True)

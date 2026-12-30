@@ -115,15 +115,15 @@ def drive_at(t):
 
 
 def wind_at(t):
-    return ramp(t, 57, 98) * (1 - ramp(t, 99, 104))
+    return ramp(t, 51, 86) * (1 - ramp(t, 99, 104))
 
 
 def punch_pose(j, size, f, t, yaw):
     key = (
         9
-        + 6 * span(t, 58, 79)
-        + 7 * ramp(t, 79, 94)
-        + 5 * span(t, 94, 99)
+        + 6 * span(t, 52, 72)
+        + 7 * ramp(t, 72, 86)
+        + 5 * span(t, 86, 99)
         + 4 * span(t, 99, 104)
         + 5 * span(t, 104, 108)
         + 8 * span(t, 108, 111)
@@ -148,24 +148,23 @@ def dive(size):
             (0, [30, 0, -504, -17]),
             (12, [24, 0, -501, -29]),
             (24, [23, 0, -499, -43]),
-            (28, [21, 0, -497, -48]),
-            (32, [10, 3, -488, -59]),
-            (38, [-8, 6, -476, -64]),
-            (45, [-24, 2, -467, -51]),
-            (50, [-28, 0, -465.5, -46]),
-            (61, [-30, 0, -465, -47]),
-            (76, [-32, 0, -463, -31]),
-            (94, [-33, 0, -463.5, -5]),
-            (98, [-34.4, 0, -461.8, -8]),
-            (104, [-35.8, 0, -459.5, -18]),
-            (106, [-36, 0, -459.6, -18]),
-            (108, [-36, 0, -459.8, -18]),
-            (112, [-38, 0, -455.5, -14]),
-            (119, [-40, 0, -453.6, -15]),
-            (133, [-41, 0, -454, -19]),
-            (151, [-41, 0, -455, -27]),
-            (201, [-41, 0, -455, -27]),
-            (202, [-36, 0, -459.6, -18]),
+            (40, [21, 0, -498, -47]),
+            (56, [20, 0, -497, -39]),
+            (76, [21, 0, -499, -27]),
+            (85, [23, 0, -501, -19]),
+            (88, [20, 0, -499, -24]),
+            (92, [7, 5, -491, -36]),
+            (98, [-14, 10, -477, -42]),
+            (104, [-33, 9, -462, -31]),
+            (106, [-36, 8, -460, -27]),
+            (109, [-38, 6.8, -458, -23]),
+            (114, [-41, 3, -456, -18]),
+            (119, [-42, 0, -454, -15]),
+            (133, [-43, 0, -454, -19]),
+            (151, [-43, 0, -455, -27]),
+            (201, [-43, 0, -455, -27]),
+            (202, [-36, 8, -460, -27]),
+            (210, [-39, 3, -471, -21]),
             (217, [-42, 0, -485, -22]),
             (235, [-48, 0, -516, -33]),
             (249, [-53, 0, -526, -45]),
@@ -175,8 +174,7 @@ def dive(size):
     )
     for f, (x, y, z, yaw) in enumerate(path):
         t = f if f < 202 else f - 96
-        compression = pulse(t, 50, 7, 9)
-        drive = ramp(t, 21, 31)
+        compression = 0.82 * pulse(t, 85, 11, 4) + pulse(t, 119, 4, 9)
 
         def sample(key, weight, f=f, yaw=yaw):
             hips = stock(103530, size)["waist"]["t"]
@@ -184,14 +182,29 @@ def dive(size):
             h = kit.lerp(hips[lo][1], hips[lo + 1][1], key - lo)
             pose(j, size, f, 103530, key, [0, h, 0], weight, yaw)
 
-        sample(2 + 6 * span(t, 0, 16), 1)
-        sample(20 + 2 * span(t, 14, 25), ramp(t, 12, 21))
-        sample(24 + 8 * span(t, 28, 39), drive)
-        sample(48 + 2 * span(t, 42, 52) + 2 * span(t, 68, 94), ramp(t, 39, 51))
+        sample(2 + 6 * span(t, 0, 12) + 6 * ramp(t, 12, 26), 1)
+        brace = ramp(t, 23, 45)
+        if brace and t < 74:
+            key = 1 + 2 * ramp(t, 23, 40) + 4 * span(t, 40, 62)
+            hips = stock(103020, size)["waist"]["t"]
+            center = kit.lerp3(hips[int(key)], hips[int(key) + 1], key - int(key))
+            pose(j, size, f, 103020, key, center, brace, yaw)
+        guard = ramp(t, 12, 28) * (1 - ramp(t, 48, 67))
+        if guard:
+            j["chest"]["r"][f] = kit.blend_rotation(
+                j["chest"]["r"][f], euler([-2, -15 + 23 * ramp(t, 25, 45), 0]), guard
+            )
         punch_pose(j, size, f, t, yaw)
+        flight = ramp(t, 87, 96) * (1 - ramp(t, 106, 119))
+        if flight:
+            lower = {name: joint for name, joint in j.items() if name.startswith("leg")}
+            pose(lower, size, f, 103530, 24 + 8 * span(t, 87, 111), [0, 0, 0], flight)
+            j["waist"]["r"][f] = mul3(
+                j["waist"]["r"][f], euler([(36 + 19 * pulse(t, 95, 8, 8)) * flight, 0, -13 * flight])
+            )
         if f >= 211:
             sample(97 + 14 * span(f, 212, 247), ramp(f, 211, 222))
-        grounding = 1 - ramp(t, 24, 30) + ramp(t, 41, 50)
+        grounding = 1 - ramp(t, 87, 94) + ramp(t, 111, 119)
         if grounding and f <= 202:
             level = min(
                 kit.world_point(j, ["leg3" + side, "leg2" + side, "leg1" + side, "waist"], f)[1]
@@ -201,10 +214,10 @@ def dive(size):
         if f < 202:
             j["waist"]["t"][f][1] -= compression * 0.8
         j["root"]["t"][f] = [x, y, z]
-        reach = ramp(t, 26, 48) * (1 - ramp(t, 49, 74))
+        reach = ramp(t, 21, 38) * (1 - ramp(t, 43, 60))
         if reach:
             shoulder = mul3(j["chest"]["r"][f], mul3(j["waist"]["r"][f], kit.yaw(yaw)))
-            direction = [-0.86, 0.15 + 0.53 * pulse(t, 41, 14, 14), 0.86]
+            direction = [-0.86, 0.18 + 0.46 * pulse(t, 38, 15, 18), 0.86]
             rotation = keeper._aim_right_arm(shoulder, direction)
             for name, target in (
                 ("arm1R", rotation),
@@ -393,6 +406,8 @@ def punch_clips(suffix):
 
 
 class FullMetalPunch(Move):
+    hit, release = 104, 109
+
     def __init__(self):
         super().__init__(448, [0, 28, 60, 78, 106, 168, 202, 265])
         self.CUTS = [(f"{i:02}", a, b) for i, (_, a, b) in enumerate(keeper.ALL_CUTS)]
@@ -405,7 +420,7 @@ class FullMetalPunch(Move):
         ball = assets("model/pac/bal_pac/bal10992001.pac")
         tracks = motion.decode(ball["02.nsbca"])["anims"][0]["joints"]
         hand = joints[1]
-        hit, release = 104, 109
+        hit, release = self.hit, self.release
         shatter = keeper.F_FAIL_0 + keeper.k(keeper.FAIL_SHATTER_DT)
         self.ball = tracks[2]["t"]
         for f in range(78, keeper.FRAMES):
@@ -461,13 +476,13 @@ class FullMetalPunch(Move):
                     aim = kit.lerp3(pivot, add3(palm, [0, 13, 1]), 0.22 + 0.34 * u)
                 elif i == 2:
                     u = span(f, 60, 78)
-                    eye = add3(palm, [-44 + 27 * u, 14 - 15 * u, 51 + 21 * u])
-                    aim = kit.lerp3(palm, knuckles(hand, f), 0.56)
+                    eye = add3(palm, [-57 + 28 * u, -15 + 9 * u, 46 + 22 * u])
+                    aim = kit.lerp3(pivot, knuckles(hand, f), 0.54)
                 elif i == 3:
-                    u = ramp(f, 78, 100)
+                    u = ramp(f, 78, 101)
                     strike = ramp(f, 100, 104)
-                    eye = add3(pivot, [1 + 35 * u + 17 * strike, 5 - 13 * u, 71 - 4 * u - 17 * strike])
-                    target = kit.lerp3(pivot, knuckles(hand, f), 0.45 + 0.38 * strike)
+                    eye = add3(pivot, [67 + 21 * u - 27 * strike, 2 - 9 * u, 79 - 32 * u - 5 * strike])
+                    target = kit.lerp3(pivot, knuckles(hand, f), 0.31 + 0.52 * strike)
                     aim = add3(target, [0, 0, 9 * ramp(f, 90, 100) * (1 - strike)])
                 elif i == 4:
                     v = ramp(f, 109, 120)
@@ -485,12 +500,12 @@ class FullMetalPunch(Move):
                     eye = add3(pivot, [-27 + 16 * u, -10 + 4 * u, 36 - 4 * u])
                     aim = add3(pivot, [3, -2, 2])
                 for beat, power in (
-                    (29, 2.2),
-                    (50, 2.8),
+                    (32, 1.1),
+                    (88, 2.4),
+                    (119, 2.1),
                     (74, 1.6),
                     (104, 3.4),
                     (109, 4.4),
-                    (122, 2.1),
                     (220, 3.4),
                 ):
                     shake, target = kit.shake_dual(f, beat, power, decay=4, length=10)
@@ -557,12 +572,12 @@ class FullMetalPunch(Move):
                 )
 
             for i, puff in enumerate(dust):
-                start = (28 if f < 47 else 47 if f < 89 else 121) + i * (2 if f < 89 else 6)
+                start = (87 if f < 118 else 118) + i * (1 if f < 118 else 5)
                 if not start <= f < start + 21:
                     continue
                 u = span(f, start, start + 21)
                 sign = 1 if i % 2 else -1
-                floor = self.keeper["root"]["t"][start]
+                floor = self.keeper["root"]["t"][87 if f < 118 else start]
                 center = add3(floor, [sign * (3 + 8 * u), 1 + 3 * u, -5 - 5 * u])
                 puff.show(
                     f,
@@ -627,11 +642,11 @@ class FullMetalPunch(Move):
                         [0.42, length, 1],
                         alpha * 0.35,
                     )
-            if 97 < f < 124:
+            if 87 < f < 124:
                 for i, jet in enumerate(thrust):
                     phase = i * tau / 4 + (f - 99) * 0.145
                     tip = world([9 * cos(phase), 6, 8 * sin(phase)])
-                    burst = max(pulse(f, 104, 6, 5), pulse(f, 111, 3, 13))
+                    burst = max(0.63 * pulse(f, 96, 8, 8), pulse(f, 104, 6, 5), pulse(f, 111, 3, 13))
                     tail = add3(tip, [8 + 10 * cos(phase), -6 + 8 * sin(phase), -54 * burst])
                     jet.show(
                         f,
@@ -743,22 +758,24 @@ class FullMetalPunch(Move):
         )
         script = script.replace("3D_9920", METAL_BANK)
         script = re.sub(r" +at_frame \d+ \{\n +play_se 2, \d+ &\n +\}\n", "", script)
+        script, drains = re.subn(r" +at_frame [0-9]+ [{]\s+op_3077 2 &\s+[}]\n", "", script)
+        assert drains == 2
+        contact = round((self.hit - keeper.ALL_CUTS[3][1]) / keeper.SPEED)
         sounds = {name: i for i, (name, *_) in enumerate(METAL, 1)}
         for cut, beats in (
-            ("00_cm", [(6, "plant"), (40, "ratchet"), (49, "launch")]),
+            ("00_cm", [(6, "plant"), (40, "ratchet")]),
             (
                 "01_cm",
                 [
                     (4, "plant"),
                     (14, "steel"),
                     (20, "ratchet"),
-                    (28, "land"),
                     (35, "lock"),
                 ],
             ),
             ("02_cm", [(7, "ratchet"), (19, "lock")]),
-            ("03_cm", [(20, "incoming"), (40, "launch"), (50, "clash")]),
-            ("04_cm", [(4, "blast"), (26, "land"), (64, "retract"), (83, "plant")]),
+            ("03_cm", [(18, "launch"), (34, "incoming"), (50, "clash")]),
+            ("04_cm", [(4, "blast"), (21, "land"), (64, "retract"), (83, "plant")]),
             (
                 "04_cm_1",
                 [(5, "resist"), (35, "rupture"), (55, "fail_break"), (70, "land"), (78, "clatter"), (94, "clatter")],
@@ -770,5 +787,7 @@ class FullMetalPunch(Move):
                 f"\n            at_frame {frame} {{\n                play_se 2, {sounds[name]} &\n            }}"
                 for frame, name in beats
             )
+            if cut == "03_cm":
+                events += f"\n            at_frame {contact} {{\n                op_3077 2 &\n            }}"
             script = script.replace(marker, marker + events)
         save_script(self.act, script)

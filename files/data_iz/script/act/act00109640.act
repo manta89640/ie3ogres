@@ -147,7 +147,7 @@ function 1, 4097 {
             play_se 2, 18 &
         }
         at_frame 22 {
-            op_3077 2 &
+            op_3077 3 &
         }
         at_frame 22 {
             play_se 2, 19 &
@@ -158,11 +158,11 @@ function 1, 4097 {
         at_frame 30 {
             play_se 2, 21 &
         }
+        at_frame 32 {
+            move_sprite 0, -104, 162, 14 &
+        }
         at_frame 34 {
             play_se 2, 22 &
-        }
-        at_frame 40 {
-            move_sprite 0, -104, 162, 14 &
         }
         at_frame 48 {
             play_se 2, 15 &
