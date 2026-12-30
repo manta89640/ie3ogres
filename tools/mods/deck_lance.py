@@ -1,7 +1,7 @@
 """Build デッキランス, a keeper's single draw cut through an incoming shot."""
 
 from functools import cache
-from math import atan2, cos, sin, tau
+from math import atan2, cos, exp, sin, tau
 from pathlib import Path
 
 from PIL import Image
@@ -126,13 +126,25 @@ class DeckLance(Move):
         grip, rot = self.weapon(f)
         return add3(grip, scale3(rot[3:6], length))
 
+    def miss_ball(self, dt):
+        return add3(self.contact, [14 + 0.18 * dt, 13.4 - 0.13 * dt - 0.032 * dt**2, -3.8 * dt])
+
+    def animate(self, folder, prefix, slot, clips, joints):
+        if prefix == "bal":
+            _, start, end = self.CUTS[3]
+            clips.append(("03_bl_1", self.FRAMES, self.FRAMES + end - start))
+            for joint in joints:
+                for track in joint.values():
+                    track.extend(track[start:end + 1])
+            joints[2]["t"][self.FRAMES:] = [self.miss_ball(f - HIT) for f in range(start, end + 1)]
+        super().animate(folder, prefix, slot, clips, joints)
+
     def ball(self, f):
         if f < HIT:
             return add3(self.contact, [0, 0.18 * (HIT - f), (HIT - f) * 5.6])
         if f < MISS:
             return [0, -150, -488]
-        dt = f - MISS
-        return add3(self.contact, [dt * 0.36, 0.21 * dt - 0.009 * dt**2, -dt * 3.8])
+        return self.miss_ball(f - MISS)
 
     def ball_scale(self, f):
         return [0 if HIT <= f < MISS else 1.55 - 0.55 * ramp(f, MISS, MISS + 16)] * 3
@@ -155,20 +167,21 @@ class DeckLance(Move):
             target = [-8 - 2 * u, 16 + 3 * u, 4]
         elif f < HIT:
             u = ramp(f, 90, 109)
-            eye = [64 - 31 * u, 9 + 6 * u, 68 - 17 * u]
-            target = lerp3([-7, 18, 0], sub3(self.contact, ORIGIN), u)
+            eye = [64 - 29 * u, 9 + 13 * u, 68 - 6 * u]
+            target = lerp3([-7, 18, 0], [2, 20, 22], u)
+            target[1] += 3.6 * kit.pulse(f, 104, 10, 5)
         elif f < 152:
             u = ramp(f, 114, 148)
             target = add3(sub3(self.contact, ORIGIN), [0, -12 * u, 2 * u])
-            eye = add3(target, [9 - 16 * u, 6, 25 + 22 * u])
+            eye = add3(target, [15 - 22 * u, 6, 25 + 22 * u])
         elif f < MISS:
             u = ramp(f, 152, 194)
             eye = [29 - 43 * u, 3 + 4 * u, 74 - 17 * u]
             target = [6 - 13 * u, 13, 0]
         else:
             u = ramp(f, MISS, MISS + 17)
-            eye = [72 - 5 * u, 12, 24 - 8 * u]
-            target = [1, 14, 6 - 10 * u]
+            eye = [72 - 5 * u, 24, 8 - 8 * u]
+            target = [1, 16, 6 - 10 * u]
         shake, offset = kit.shake_dual(f, GRAB if f < HIT else HIT if f < MISS else MISS, 1.35)
         return add3(ORIGIN, add3(eye, shake)), add3(ORIGIN, add3(target, offset))
 
@@ -178,6 +191,8 @@ class DeckLance(Move):
 
 @cache
 def paint(name):
+    if name == "wake":
+        return wake_texture()
     if name == "leather":
         return stock_texture(name, BALL, "ball01_00", "ball01_00_pl")
     if name not in ("saber", "card"):
@@ -362,6 +377,56 @@ def hemisphere(side):
     return shell, cap
 
 
+TRAIL_STEPS = 9
+
+
+def wake_texture():
+    palette = [(44, 2, 18), (96, 3, 33), (148, 3, 40), (209, 7, 56),
+               (252, 22, 65), (255, 68, 107), (255, 159, 181), (255, 244, 240)]
+    colors, alpha = [], []
+    for row in range(32):
+        age = row / 31
+        for column in range(64):
+            u = column / 63
+            streak = sin(73 * u + age) + 0.7 * sin(121 * u - 2 * age)
+            line = exp(-52 * abs(u - 0.91 + 0.032 * age))
+            hot = exp(-9 * age) + 0.78 * line + 0.2 * streak
+            taper = kit.smooth(4 * u) * kit.smooth(17 * (1 - u))
+            colors.append(round(7 * kit.clamp01(0.52 - 0.35 * age + 0.64 * hot)))
+            alpha.append(round(31 * taper * (1 - age) ** 1.4 * kit.clamp01(0.62 + hot)))
+    return effectmodel.texture("wake", 64, 32, colors, alpha, palette)
+
+
+def blade_trail(move, fx):
+    bones = [fx.bone(f"edge{i}") for i in range(TRAIL_STEPS)]
+    mesh = []
+    previous = []
+    for i, bone in enumerate(bones):
+        age = i / (TRAIL_STEPS - 1)
+        row = [([0, length, 0], (u, age), WHITE, bone.name)
+               for u, length in [(0, 4.2 + age * 11), (0.91, 20.7), (1, 22)]]
+        for a, b, c, d in zip(previous, previous[1:], row, row[1:]):
+            mesh.extend(([a, b, c], [b, d, c]))
+        previous = row
+    trail = fx.part("slash", "wake", mesh)
+    for start in (HIT, MISS):
+        for f in range(HIT - 6 if start == HIT else MISS, start + 11):
+            t = time(f)
+            strength = ramp(t, HIT - 6, HIT - 2) * (1 - ramp(t, HIT + 4, HIT + 10))
+            trail.show(f, [0, 0, 0], alpha=30 * strength)
+            for i, bone in enumerate(bones):
+                sample = f - i / 2
+                if start == MISS and sample < MISS:
+                    sample -= MISS - HIT
+                key = int(sample)
+                pos, rot = move.weapon(key)
+                if sample != key:
+                    next_pos, next_rot = move.weapon(key + 1)
+                    pos = lerp3(pos, next_pos, 0.5)
+                    rot = kit.blend_rotation(rot, next_rot, 0.5)
+                bone.show(f, pos, rot)
+
+
 def impact(move):
     fx = Effect(move, 5, "cleave")
     for side, label in ((-1, "lower"), (1, "upper")):
@@ -376,28 +441,21 @@ def impact(move):
             landing = 25 if side > 0 else 18
             bounce = 1.2 * kit.pulse(dt, landing + 5, 5, 6)
             p = add3(move.contact, [side * (0.27 * min(dt, 22) + roll), lift - drop, 4 * roll])
+            p = add3(p, scale3(NORMAL, side * 0.7 * (1 - ramp(dt, 0, 9))))
             p[1] = max(3.05 + bounce, p[1])
             angle = ramp(dt, 0, 12)
             rot = euler([-side * (14 * angle + 5 * roll), side * 3 * roll,
                          -side * 36 * roll + 8 * bounce])
             for track in (panel, lining):
                 track.show(f, p, rot, 1.55)
-    slash = fx.part("cut", "point")
-    streak = fx.part("flash", "wash")
-    for f in range(HIT - 3, HIT + 9):
-        pos = add3(move.contact, [0, 0, 4])
-        rot = kit.basis(NORMAL, CUT, [0, 0, -1])
-        v = kit.pulse(f, HIT + 1, 4, 8)
-        slash.show(f, pos, rot, [2.4 * v, 32, 1], 30 * v)
-        streak.show(f, pos, rot, [0.34 * v, 26, 1], 30 * v)
+    blade_trail(move, fx)
     for i in range(9):
         spark = fx.part(f"ember{i}", "point")
-        for start, center in ((HIT, move.contact), (MISS, move.contact)):
-            for dt in range(14):
-                a = tau * i / 9
-                p = add3(center, [dt * 1.35 * cos(a), dt * sin(a) - 0.034 * dt**2, dt * 0.24])
-                pos = kit.billboard(p, move.camera(start + dt)[0], i * 40 - 90)
-                spark.show(start + dt, p, pos, [0.27, 2.1, 1], 30 * (1 - dt / 14))
+        a = tau * i / 9
+        for dt in range(14):
+            p = add3(move.contact, [dt * 1.35 * cos(a), dt * sin(a) - 0.034 * dt**2, dt * 0.24])
+            pos = kit.billboard(p, move.camera(HIT + dt)[0], i * 40 - 90)
+            spark.show(HIT + dt, p, pos, [0.27, 2.1, 1], 30 * (1 - dt / 14))
     fx.save(paint)
 
 
@@ -427,7 +485,10 @@ def install():
 
 
 if __name__ == "__main__":
+    import deck_lance_sfx
+
     install()
+    deck_lance_sfx.install()
     move = DeckLance()
     move.motion()
     swarm(move)

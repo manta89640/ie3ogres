@@ -111,6 +111,7 @@ class Effect:
         self.samples = samples
         self.parts = []
         self.tracks = []
+        self.bones = []
         self.cuts = [(n+"_ef", a, b) for n, a, b in move.CUTS if int(n) in move.EFFECTS[slot]]
         self.start = self.cuts[0][1]
         self.keys = range(self.start*samples, self.cuts[-1][2]*samples+1)
@@ -125,13 +126,19 @@ class Effect:
         self.tracks.append(track)
         return track
 
+    def bone(self, name):
+        track = Track(name, self.move.FRAMES * self.samples)
+        self.bones.append(track)
+        return track
+
     def save(self, make_texture=texture, clip_table=kit.clip_table):
         frames = len(self.keys)
         joints = [dict(t=None, r=None, s=[[32]*3]*frames)]
         colors, scrolling = [], []
         for part, tr in zip(self.parts, self.tracks):
             tr.finalize()
-            part["polygons"] = [[(scale3(p, 1/32), uv, rgb) for p, uv, rgb in poly] for poly in part["polygons"]]
+            part["polygons"] = [[(scale3(p, 1/32), *attributes) for p, *attributes in poly]
+                                for poly in part["polygons"]]
             joints.append(dict(t=[scale3(tr.t[f], 1/32) for f in self.keys],
                                r=[tr.r[f] for f in self.keys], s=[tr.s[f] for f in self.keys]))
             light = dict(info=0x2000 | frames, const=32767)
@@ -146,7 +153,11 @@ class Effect:
                                       transT=dict(last=frames, flags=0, data=[
                                           round(tr.scroll_v*f*4096/self.samples) for f in self.keys])))
         textures = [make_texture(t) for t in sorted({p["texture"] for p in self.parts})]
-        mesh = effectmodel.build(self.name, self.parts, textures)
+        for bone in self.bones:
+            bone.finalize()
+            joints.append(dict(t=[scale3(bone.t[f], 1/32) for f in self.keys],
+                               r=[bone.r[f] for f in self.keys], s=[bone.s[f] for f in self.keys]))
+        mesh = effectmodel.build(self.name, self.parts, textures, joint_names=[b.name for b in self.bones])
         anim = nsbca.parse(author.build_nsbca(self.name, frames, joints))
         for node in anim["anims"][0]["nodes"]:
             for channel in ("t", "s"):

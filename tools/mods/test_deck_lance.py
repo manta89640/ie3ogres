@@ -1,17 +1,26 @@
 """Check the saved keeper command, assembly, grip and both outcomes."""
 
+import struct
+import zlib
 from math import dist
 
 import deck_lance as lance
+import deck_lance_sfx as sound
 from actscript.store import Store
 from field_moves import rig
 from gamedata import GameData
-from hissatsu_kit import DATA, add3, scale3
-from test_custom_move_staging import clips, joints
+from twin_raion_art import _bank_entries
+from hissatsu_kit import DATA, add3, apply3, dot, scale3, sub3, transpose, world_point
+from test_custom_move_staging import ball_folder, clips, joints
 
 
 def effect(slot):
     return DATA / f"effect3d/eff/eff{lance.ACT}{slot:02}.pac"
+
+
+def keeper_pose(size):
+    path = DATA / f"model/char/pcm/pcm{lance.ACT}0{size}.pac/02.nsbca"
+    return {n["name"]: joint for n, joint in zip(rig(size), joints(path), strict=True)}
 
 
 def test_command():
@@ -42,15 +51,14 @@ def test_assembly():
         assert abs(dist(positions[0], positions[-1]) - 20.67) < 0.02
     assert all(card["s"][lance.READY][2] == 0 for card in cards)
     for size in range(3):
-        path = DATA / f"model/char/pcm/pcm{lance.ACT}0{size}.pac/02.nsbca"
-        pose = {n["name"]: joint for n, joint in zip(rig(size), joints(path), strict=True)}
+        pose = keeper_pose(size)
         for f in range(lance.GRAB, lance.MISS):
             grip = scale3(blade["t"][f - start], 32)
             assert dist(grip, lance.fist(pose, f)) < 0.05
 
 
 def test_strike():
-    ball = joints(DATA / f"model/pac/bal_pac/bal{lance.ACT}01.pac/02.nsbca")
+    ball = joints(ball_folder(lance.ACT) / "02.nsbca")
     blade = joints(effect(4) / "03.nsbca")[1]
     frame = lance.HIT - lance.DeckLance.CUTS[1][1]
     hit = add3(scale3(blade["t"][frame], 32), scale3(blade["r"][frame][3:6], 13))
@@ -58,17 +66,104 @@ def test_strike():
     assert all((s[0] == 0) == (lance.HIT <= f < lance.MISS) for f, s in enumerate(ball[3]["s"]))
     start = lance.DeckLance.CUTS[3][1]
     halves = joints(effect(5) / "03.nsbca")[1:5:2]
-    for half in halves:
-        assert dist(scale3(half["t"][lance.HIT - start], 32), hit) < 0.02
+    for side, half in zip((-1, 1), halves):
+        center = scale3(half["t"][lance.HIT - start], 32)
+        assert side * dot(sub3(center, hit), lance.NORMAL) > 0.55
+        assert dist(center, add3(hit, scale3(lance.NORMAL, side * 0.7))) < 0.02
         assert abs(half["t"][150 - start][1] * 32 - 3.05) < 0.02
         assert half["s"][lance.MISS - start][0] == 0
-    flight = ball[2]["t"][lance.MISS:]
+
+
+def check_blade_clearance(blade, f, center):
+    frame = f - lance.DeckLance.CUTS[1][1]
+    delta = sub3(center, scale3(blade["t"][frame], 32))
+    x, y, z = apply3(delta, transpose(blade["r"][frame]))
+    # Bound the cutting edge and the wider guard separately in blade space.
+    for width, bottom, top, depth in [(1.74, 3, 22, 0.55), (4.57, -2.6, 5.6, 1.04)]:
+        closest = [min(abs(x), width), min(max(y, bottom), top), min(abs(z), depth)]
+        assert dist([abs(x), y, abs(z)], closest) > 3.1
+
+
+def test_clearance():
+    folder = ball_folder(lance.ACT)
+    ball = joints(folder / "02.nsbca")[2]["t"]
+    blade = joints(effect(4) / "03.nsbca")[1]
+    cuts = clips(folder / "01.ctb")
+    script = Store().load(lance.ACT)["text"]
+    assert script.count('play_ball_clip 0, "03_bl_1"') == 1
+    assert 'sub(op_4005("06_cm"), 18)' in script
+    start, end, speed = cuts["03_bl_1"]
+    assert (end - start, speed) == (19, 0.5)
+    flight = ball[start:end + 1] + ball[lance.MISS:lance.DeckLance.FRAMES]
     assert -520 < flight[-1][2] < lance.ORIGIN[2]
     assert all(abs(a[2] - b[2] - 3.8) < 0.001 for a, b in zip(flight, flight[1:]))
+    poses = [keeper_pose(size) for size in range(3)]
+    approach = range(cuts["03_bl"][0], lance.HIT)
+    miss = [*approach, *range(lance.MISS, lance.DeckLance.FRAMES)]
+    samples = [(f, ball[f]) for f in approach]
+    samples.extend(zip(miss, flight, strict=True))
+    for half in joints(effect(5) / "03.nsbca")[1:5:2]:
+        for f in range(lance.HIT + 1, lance.MISS):
+            samples.append((f, scale3(half["t"][f - approach.start], 32)))
+    for f, center in samples:
+        check_blade_clearance(blade, f, center)
+        for pose in poses:
+            head = world_point(pose, ["head", "chest", "waist", "root"], f, [0, 2.5, 0])
+            assert dist(center, head) > 8
+            for side in "LR":
+                chain = [f"arm{i}{side}" for i in (3, 2, 1)] + ["chest", "waist", "root"]
+                for i in range(5):
+                    assert dist(center, world_point(pose, chain[i:], f, [0, 0, 0])) > 6
+
+
+def test_trail():
+    blade = joints(effect(4) / "03.nsbca")[1]
+    trail = joints(effect(5) / "03.nsbca")[-lance.TRAIL_STEPS:]
+    blade_start = lance.DeckLance.CUTS[1][1]
+    trail_start = lance.DeckLance.CUTS[3][1]
+    for f in [*range(lance.HIT - 5, lance.HIT + 10), *range(lance.MISS, lance.MISS + 10)]:
+        for age, edge in enumerate(trail[::2]):
+            key = f - age
+            if f >= lance.MISS and key < lance.MISS:
+                key = lance.HIT + key - lance.MISS
+            for channel in ("t", "r"):
+                assert dist(edge[channel][f - trail_start], blade[channel][key - blade_start]) < 0.001
+    cut = lance.HIT - trail_start
+    assert dist(trail[0]["r"][cut], trail[-1]["r"][cut]) > 1
+
+
+def test_sound():
+    script = Store().load(lance.ACT)["text"]
+    assert script.count(f'load_se_bank 2, "{sound.BANK}"') == 2
+    assert [line.strip() for line in script.splitlines() if "play_se" in line] == [
+        "play_se 2, 1 &", "play_se 2, 2 &"
+    ]
+    folder = DATA / "sound"
+    entries = _bank_entries(folder)
+    offset, length = entries[zlib.crc32(f"{sound.BANK.lower()}.sew".encode())]
+    with (folder / "sound.pkb").open("rb") as archive:
+        archive.seek(offset)
+        bank = archive.read(length)
+    start, size = struct.unpack_from("<II", bank, 8)
+    assert size <= 138000
+    waves = bank[start:start + size]
+    samples = waves.index(b"pcmd") + 16
+    expected = sound.cues()
+    data = b"".join(encoded for _, encoded, _, _ in expected)
+    assert waves[samples:samples + len(data)] == data
+    save, miss = [lance.kit.dse_decode_adpcm(data) for _, data, _, _ in expected]
+    assert save[:3 * sound.RATE] == miss[:3 * sound.RATE]
+    assert max(map(abs, save)) < 32000
+    peak = max(range(len(save)), key=lambda i: abs(save[i]))
+    assert abs(peak * sound.FPS / sound.RATE - 215) <= 2
+    assert max(map(abs, save[round(2.9 * sound.RATE):round(3.23 * sound.RATE)])) < 600
 
 
 if __name__ == "__main__":
     test_command()
     test_assembly()
     test_strike()
-    print("Deck Lance command, assembly, grip, slice and miss OK")
+    test_clearance()
+    test_trail()
+    test_sound()
+    print("Deck Lance command, assembly, grip, trail, slice, miss and sound OK")
