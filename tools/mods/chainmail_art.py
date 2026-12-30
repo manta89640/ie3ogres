@@ -10,6 +10,7 @@ from chainmail import (
     FALL,
     LEFT,
     OPEN_HANDS,
+    PLANT,
     RIGHT,
     Chainmail,
     attacker,
@@ -101,6 +102,8 @@ def shackle(effect, rig, side, anchor):
     socket = effect.part("pin" + side, "wash", ring(2.35), opaque=True)
     cuff = effect.part("cuff" + side, "wash", ring(2.15), opaque=True)
     for f in effect.keys:
+        if f < PLANT - (3 if side == "L" else 0):
+            continue
         ankle = mount(rig, f, side, "boot")
         eye = effect.move.camera(f)[0]
         center = lerp3(anchor, ankle, 1 / 8)

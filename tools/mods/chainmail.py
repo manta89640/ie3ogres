@@ -14,15 +14,16 @@ from zeal_beyond import TOE_LENGTH, ramp
 
 NAME = "チェインメイル"
 SLOT, ACT, MANUAL = 509, 109570, 876
-CHIP, CLAP, TUG, TRAP = 24, 48, 78, 111
+CHIP, CLAP, APPROACH = 24, 48, 60
+PLANT, TUG, TRAP = 67, 72, 93
 OPEN_HANDS = CLAP + 7
-PASS, TAKE, FALL, END = 139, 151, 218, 249
+PASS, TAKE, FALL, END = 121, 133, 200, 231
 START = [-1.8, 2.16, -24.76]
 CUSHION = [-9, 4.62, 39]
 RELAY = [-6.94, 2.15, 51]
 RETURN = [10, 2.14, 60]
 DEFENDER = [0, 0, 5]
-LEFT, RIGHT, CINCH = 175, 189, 204
+LEFT, RIGHT, CINCH = 157, 171, 186
 
 
 def face(joints, name, f, angles, weight=1):
@@ -74,7 +75,7 @@ def clear_turf(j, size, first, last):
             sole = mul3(j[foot]["r"][f], shin)
             toe = sole[6:9]
             floor = (0.84 - ankle[1]) / TOE_LENGTH[size]
-            if toe[1] < floor and abs(toe[2]) < 0.69 and (f < 17 or f > 145):
+            if toe[1] < floor and abs(toe[2]) < 0.69 and (f < 17 or f > TAKE - 6):
                 j["waist"]["t"][f][1] += (floor - toe[1]) * TOE_LENGTH[size]
                 continue
             if toe[1] < floor:
@@ -179,12 +180,13 @@ def attacker(size):
                 jog(j, size, f, f - 57, run_out)
             continue
         u = span(f, 67, TAKE)
-        x = 2 + 10 * ramp(f, 67, 102)
+        x = 2 + 10 * ramp(f, 67, 95)
         z = -27.5 + (RETURN[2] + 23.5) * (0.76 * u + 0.24 * u * u) + max(0, f - TAKE) * 1.18
-        run(j, size, f, 10 + (f - 67) * 72 / (TAKE - 67), x, z)
-        j["root"]["r"][f] = kit.yaw(24 * pulse(f, 84, 18, 18))
+        phase = 82 + (f - TAKE) * 6 / 7 if f >= TAKE else 10 + 72 * u
+        run(j, size, f, phase, x, z)
+        j["root"]["r"][f] = kit.yaw(24 * pulse(f, 81, 14, 14))
         receive = ramp(f, TAKE - 6, TAKE - 2) - ramp(f, TAKE + 2, TAKE + 8)
-        face(j, "head", f, [8, -38, 0], pulse(f, 144, 32, 19))
+        face(j, "head", f, [8, -38, 0], pulse(f, TAKE - 7, 32, 19))
         face(j, "chest", f, [11, -24, 6], receive)
         foot = [
             -0.57 - 0.62 * ramp(f, TAKE - 2, TAKE + 2),
@@ -211,34 +213,36 @@ def partner(size):
     height = rig(size)[2]["t"][1]
     for f in range(END):
         t = f - PASS
-        gather = ramp(f, 99, TRAP)
+        gather = ramp(f, TRAP - 12, TRAP)
         stride = ramp(f, TRAP + 3, PASS - 4)
         z = 34 + 0.45 * (f - TRAP) + 0.7 * max(0, t - 5)
         angle_in = 1 - ramp(f, TRAP, TRAP + 14)
         wide = 1 - ramp(f, TRAP - 19, TRAP + 4)
-        approach = max(0, 99 - f)
+        approach = max(0, TRAP - 12 - f)
         x = -12 - 2.7 * angle_in - 12 * wide - 1.08 * approach
         run(j, size, f, 9 + t, x, z + 0.55 * angle_in - 3.2 * wide + 0.46 * approach)
-        j["root"]["r"][f] = kit.yaw(26 * angle_in + 25 * wide + 39 * (1 - ramp(f, 91, 101)))
-        if f < 94 or t >= 15:
+        j["root"]["r"][f] = kit.yaw(26 * angle_in + 25 * wide + 39 * (1 - ramp(f, TRAP - 20, TRAP - 10)))
+        if f < TRAP - 17 or t >= 15:
             continue
-        weight = ramp(f, 94, 104) * (1 - ramp(t, 5, 15))
+        weight = ramp(f, TRAP - 17, TRAP - 7) * (1 - ramp(t, 5, 15))
         cushion = pulse(f, TRAP + 3, 7, 8)
         load = pulse(t, -5, 8, 5)
         drive = ramp(t, -5, 4)
-        balance = -0.54 + 1.17 * pulse(f, 123, 9, 9) + 0.55 * drive
-        sink = 0.52 + 1.12 * cushion + 0.8 * load + 0.48 * pulse(f, 126, 4, 5)
+        balance = -0.54 + 1.17 * pulse(f, TRAP + 12, 9, 9) + 0.55 * drive
+        sink = 0.52 + 1.12 * cushion + 0.8 * load + 0.48 * pulse(f, TRAP + 15, 4, 5)
         waist = j["waist"]["t"]
         waist[f] = lerp3(waist[f], [balance, height - sink * (1, 0.9, 0.65)[size], 0], weight)
         face(j, "waist", f, [5 + 8 * cushion + 7 * drive, -12 + 29 * load - 9 * drive, -4 + 8 * stride], weight)
         face(j, "chest", f, [2 + 8 * gather, 14 * (1 - gather) - 23 * load + 28 * drive, -7 + 14 * drive], weight)
-        face(j, "head", f, [-32 + 43 * gather, 36 * (1 - gather) + 19 * pulse(f, 124, 6, 7) - 8 * drive, 0], weight)
+        face(
+            j, "head", f, [-32 + 43 * gather, 36 * (1 - gather) + 19 * pulse(f, TRAP + 13, 6, 7) - 8 * drive, 0], weight
+        )
         counter = 34 * (1 - gather) + 37 * load - 36 * drive + 12 * cushion
         for side, sign in (("L", 1), ("R", -1)):
             face(j, "arm1" + side, f, [0, counter + sign * 10, sign * (-43 + 16 * cushion + 20 * load)], weight)
             face(j, "arm2" + side, f, [0, -sign * (34 + 12 * drive), sign * 8], weight)
-        step = ramp(f, 116, 130)
-        land = ramp(f, 99, 108)
+        step = ramp(f, TRAP + 5, PASS - 9)
+        land = ramp(f, TRAP - 12, TRAP - 3)
         push = sin(pi * land) + sin(pi * step)
         support = [-17.1 + 3.16 * step, 1.78 + 2.9 * push, 35.85 + 11.15 * step]
         local = kit.apply3(sub3(support, j["root"]["t"][f]), kit.transpose(j["root"]["r"][f]))
@@ -270,21 +274,24 @@ def partner(size):
         ]
         pitch = 37 * lift + 4 * swing - 14 * follow
         kit.place_foot(j, "L", f, foot, weight, euler([pitch, -18 * (swing - follow), -6 * (swing - follow)]))
-    clear_turf(j, size, 96, 162)
+    clear_turf(j, size, TRAP - 15, TAKE + 11)
     return j
 
 
 def defender(size):
     j = body(size, END)
     h = j["waist"]["t"][0][1]
+    stride = (1, 0.87, 0.64)[size]
     for f in range(END):
-        crouch = pulse(f, 69, 13, 8)
-        strain = pulse(f, TUG, 6, 12) + 0.4 * pulse(f, 94, 7, 8)
-        rebound = pulse(f, 86, 7, 9)
-        twist = ramp(f, 88, 118)
-        struggle = pulse(f, 136, 14, 11) - 0.76 * pulse(f, 151, 8, 10)
-        look = ramp(f, 51, 72) - ramp(f, 94, 123)
-        notice = ramp(f, 149, 163)
+        closing = 1 - span(f, APPROACH, PLANT)
+        distance = 10.5 * stride * closing**1.4
+        crouch = pulse(f, PLANT, 5, TUG - PLANT)
+        strain = pulse(f, TUG, 4, 8) + 0.4 * pulse(f, 84, 5, 6)
+        rebound = pulse(f, 78, 5, 7)
+        twist = ramp(f, 79, 100)
+        struggle = pulse(f, PASS - 3, 14, 11) - 0.76 * pulse(f, TAKE, 8, 10)
+        look = ramp(f, 45, APPROACH) - ramp(f, 81, 105)
+        notice = ramp(f, TAKE - 2, TAKE + 12)
         drop = ramp(f, RIGHT, RIGHT + 6)
         slam = span(f, CINCH + 3, FALL) ** 2
         bounce = pulse(f, FALL + 3, 3, 6) + 0.24 * pulse(f, FALL + 11, 3, 5)
@@ -295,12 +302,12 @@ def defender(size):
         right = pulse(f, RIGHT + 3, 3, 9)
         pull = left - right
         brace = pulse(f, CINCH, 8, 4)
-        j["root"]["t"][f] = DEFENDER
+        j["root"]["t"][f] = add3(DEFENDER, [0, 0, distance])
         j["root"]["r"][f] = kit.yaw(180)
         length = (1, 0.84, 0.58)[size]
         rest = (0.2, 0.2, 0.51)[size]
         load = 0.92 * abs(struggle) + 1.6 * wrench + 1.44 * resist
-        height = h - length * (rest + 4 * crouch - 0.09 * strain + 2.7 * rebound + load)
+        height = h - length * (rest + 0.95 * closing + 4.3 * crouch - 0.09 * strain + 2.7 * rebound + load)
         height = kit.lerp(height, h - length * 4.4, drop) + length * (
             -2.0 * left - 1.26 * right + 1.8 * heave + 0.5 * brace
         )
@@ -312,7 +319,11 @@ def defender(size):
             j,
             "waist",
             f,
-            [5 + 16 * crouch - 7 * strain + 16 * drop + 49 * slam - 17 * brace, 11 * twist * (1 - drop), -14 * pull],
+            [
+                5 + 11 * closing + 12 * crouch - 7 * strain + 16 * drop + 49 * slam - 17 * brace,
+                11 * twist * (1 - drop),
+                -14 * pull,
+            ],
         )
         face(
             j,
@@ -321,7 +332,7 @@ def defender(size):
             [
                 9
                 + 12 * struggle
-                + 22 * crouch
+                + 11 * crouch
                 - 27 * strain
                 + 9 * rebound
                 - 18 * twist
@@ -342,7 +353,7 @@ def defender(size):
             "head",
             f,
             [
-                -48 * look + 10 * crouch + 16 * notice - 34 * slam - 23 * resist - 31 * heave + 11 * brace,
+                -48 * look - 12 * crouch + 16 * notice - 34 * slam - 23 * resist - 31 * heave + 11 * brace,
                 22 * (twist - notice) + 22 * slam + 31 * glance - 17 * heave,
                 9 * pull - 12 * resist,
             ],
@@ -351,7 +362,16 @@ def defender(size):
             lock = LEFT if sign > 0 else RIGHT
             reach = ramp(f, lock - 5, lock + 1)
             recoil = pulse(f, lock + 2, 2, 8)
-            kit.place_foot(j, side, f, [sign * 2.5, 1.76, 0], 1, kit.yaw(sign * 11))
+            if side == "L":
+                swing = 1 - ramp(f, APPROACH - 2, PLANT - 3)
+                behind = 18 * stride * swing
+                lift = 5.5 * stride * swing
+            else:
+                swing = 1 - ramp(f, APPROACH + 1, PLANT)
+                behind = 10.5 * stride * swing
+                lift = 3.1 * stride * sin(pi * swing)
+            foot = [sign * (2.5 - 1.35 * swing), 1.76 + lift, distance - behind]
+            kit.place_foot(j, side, f, foot, 1, euler([8 * lift, sign * 11, 0]))
             fall = ramp(f, FALL - 11, FALL - 1)
             if fall:
                 upper = mul3(euler([74, sign * 4, sign * 6]), kit.transpose(j["waist"]["r"][f]))
@@ -364,11 +384,19 @@ def defender(size):
                 face(j, "leg3" + side, f, [pitch, sign * 5, 0], ramp(f, FALL - 12, FALL - 8))
             haul = pulse(f, lock + 9, 6, 7)
             guard = pulse(f, LEFT + 5, 9, 9) if side == "R" else pulse(f, RIGHT + 4, 6, 7)
-            fight = pulse(f, 145 + sign * 6, 11, 11) + pulse(f, 168 - sign * 2, 9, 7)
+            fight = pulse(f, 127 + sign * 6, 11, 11) + pulse(f, 150 - sign * 2, 9, 7)
             catch = ramp(f, CINCH + (3 if side == "L" else 6), FALL - 2)
-            elbow = 32 + 27 * strain - 22 * reach + 61 * haul + 53 * guard + 45 * fight + 38 * brace
+            elbow = 32 + 45 * closing + 27 * strain - 22 * reach + 61 * haul + 53 * guard + 45 * fight + 38 * brace
             lift = -57 + 67 * strain + 15 * crouch + 28 * reach - 27 * recoil + 49 * guard + 21 * fight
-            swing = 38 * crouch - 34 * strain - 20 * reach - 18 * guard + 25 * haul + sign * 23 * struggle
+            swing = (
+                sign * 52 * closing
+                + 38 * crouch
+                - 34 * strain
+                - 20 * reach
+                - 18 * guard
+                + 25 * haul
+                + sign * 23 * struggle
+            )
             face(
                 j,
                 "arm1" + side,
@@ -393,9 +421,16 @@ class Chainmail(Move):
     frame_ticks = 16 / 11
     slot, act = SLOT, ACT
     cast = (("L1", 0, "_at_s0"), ("L2", 0, "_at_s1"), ("L3", 0, "_df_s0"))
-    CUTS = (("00", 0, 34), ("01", 35, 59), ("02", 60, 98), ("03", 99, 131), ("04", 132, 163), ("05", 164, END - 1))
+    CUTS = (
+        ("00", 0, 34),
+        ("01", 35, 59),
+        ("02", APPROACH, 80),
+        ("03", 81, 113),
+        ("04", 114, 145),
+        ("05", 146, END - 1),
+    )
     FRAMES = END
-    hit, release, banner = CLAP, 191, 35
+    hit, release, banner = CLAP, RIGHT + 2, 35
     EFFECTS: ClassVar = {1: (1,), 2: (2, 3, 4, 5), 3: (5,), 4: (5,)}
     bank, sounds = sfx.BANK, sfx.SOUNDS
     cues = (
@@ -406,29 +441,29 @@ class Chainmail(Move):
         (38, "swing"),
         (CLAP, "clap"),
         (52, "spark"),
-        (62, "run"),
-        (68, "plant"),
-        (72, "loose"),
+        (APPROACH, "run"),
+        (PLANT - 3, "plant"),
+        (PLANT, "loose"),
         (TUG, "jerk"),
-        (86, "step"),
-        (94, "run"),
-        (102, "step"),
+        (76, "step"),
+        (80, "run"),
+        (85, "step"),
         (TRAP, "trap"),
-        (119, "run"),
-        (125, "loose"),
-        (130, "plant"),
+        (101, "run"),
+        (107, "loose"),
+        (112, "plant"),
         (PASS, "pass"),
-        (145, "run"),
-        (148, "step"),
+        (127, "run"),
+        (130, "step"),
         (TAKE, "trap"),
-        (159, "plant"),
-        (164, "drag"),
+        (141, "plant"),
+        (146, "drag"),
         (LEFT, "lock"),
-        (181, "drag"),
+        (163, "drag"),
         (RIGHT, "jerk"),
-        (195, "haul"),
+        (177, "haul"),
         (CINCH, "lock"),
-        (208, "drag"),
+        (190, "drag"),
         (FALL, "ground"),
         (FALL + 3, "rattle"),
     )
@@ -450,13 +485,14 @@ class Chainmail(Move):
         if f < CHIP:
             return add3(START, [0, 0.27 * abs(sin(pi * f / 8)), -0.68 * max(0, 17 - f) - 0.32 * (CHIP - f)])
         if f <= TRAP:
-            u = span(f, CHIP, TRAP)
-            u += 0.065 * sin(2 * pi * u) + 0.085 * kit.ease_out(span(f, CHIP, CHIP + 5), 2) * (1 - u) ** 3
-            return add3(lerp3(START, CUSHION, u), [3 * sin(pi * u), 112 * u * (1 - u), 0])
+            launch = 0.085 * kit.ease_out(span(f, CHIP, CHIP + 5), 2)
+            rise = 0.16 * kit.ease_out(span(f, CHIP, APPROACH), 2.5)
+            u = launch + rise + 0.755 * span(f, APPROACH, TRAP)
+            return add3(lerp3(START, CUSHION, u), [3 * sin(pi * u), 104 * u * (1 - u), 0])
         if f <= PASS:
             u = span(f, TRAP, PASS)
             pos = lerp3(CUSHION, RELAY, kit.ease_out(u, 1.24))
-            pos[1] = 2.15 + 2.47 * (1 - span(f, TRAP, TRAP + 6) ** 2) + 0.55 * pulse(f, 120, 3, 4)
+            pos[1] = 2.15 + 2.47 * (1 - span(f, TRAP, TRAP + 6) ** 2) + 0.55 * pulse(f, TRAP + 9, 3, 4)
             return pos
         if f <= TAKE:
             return lerp3(RELAY, RETURN, self.return_progress(f))
@@ -475,6 +511,7 @@ class Chainmail(Move):
                 + min(f, 17) * 21
                 + min(f, CHIP) * 9
                 - 29 * min(max(f - CHIP, 0), TRAP - CHIP)
+                - 162 * span(f, CHIP + 8, TRAP - 7)
                 + 182 * kit.ease_out(span(f, TRAP, PASS), 1.55)
                 + 34 * max(0, f - TAKE),
                 0,
@@ -506,24 +543,24 @@ class Chainmail(Move):
             target = lerp3([0, 14, -30], [0, 13.25, -26.45], close)
             eye = lerp3([24, 18, -8], [13.7, 15.5, -11.9], close)
             return add3(eye, kit.shake(f, CLAP, 0.68)), target
-        if f < 99:
-            u = span(f, 60, 98)
-            eye = lerp3([-61, 21, -24], [-62, 16, 10], u)
-            target = lerp3([0, 13.5, 2], [0, 15, 13], u)
-            return add3(eye, kit.shake(f, TUG + 2, 1.4)), target
-        if f < 132:
-            u = span(f, 99, 131)
+        if f < 81:
+            u = span(f, APPROACH, 80)
+            eye = lerp3([-65, 19, -11], [-61, 16, 8], u)
+            target = lerp3([0, 15.2, -2.5], [0, 14, 11], u * u)
+            return add3(eye, kit.shake(f, TUG, 1.4)), target
+        if f < 114:
+            u = span(f, 81, 113)
             return lerp3([7, 14, 90], [10, 10, 88], u), [-14 + 4 * u, 11 - 2 * u, 35 + 11 * u]
-        if f < 164:
-            u = span(f, 132, 163)
+        if f < 146:
+            u = span(f, 114, 145)
             eye = lerp3([7, 21, 103], [1, 17, 123], u)
             target = [-4 + 8 * ramp(f, PASS - 1, TAKE + 3), 7, 44 + 13 * u]
             a, b = kit.shake_dual(f, PASS, 1.22, 0.65)
             return add3(eye, a), add3(target, b)
-        u = span(f, 164, END)
+        u = span(f, 146, END)
         eye = lerp3([-28, 8, -39], [26, 22, -28], u)
-        target = [0, 11.6 - 2.6 * ramp(f, RIGHT, RIGHT + 6) - 5 * ramp(f, 210, FALL), 3 - 7 * ramp(f, 204, FALL)]
-        eye = lerp3(eye, target, -0.13 * (1 - ramp(f, 207, FALL)))
+        target = [0, 11.6 - 2.6 * ramp(f, RIGHT, RIGHT + 6) - 5 * ramp(f, 192, FALL), 3 - 7 * ramp(f, CINCH, FALL)]
+        eye = lerp3(eye, target, -0.13 * (1 - ramp(f, CINCH + 3, FALL)))
         eye = lerp3(eye, [6, 8, -29], 0.42 * pulse(f, CINCH, 10, 13))
         for beat, kick in ((LEFT, 1.8), (RIGHT, 2.2), (CINCH, 2.5), (FALL, 4.4)):
             recoil, jolt = kit.shake_dual(f, beat, kick, decay=3 if beat == FALL else 2)
@@ -536,13 +573,13 @@ class Chainmail(Move):
             9
             - 22 * ramp(f, 0, 34)
             + 19 * ramp(f, 35, CLAP + 1)
-            - 17 * ramp(f, 60, 94)
-            + 20 * ramp(f, 99, 131)
-            - 16 * ramp(f, 132, 164)
-            + 18 * ramp(f, 166, 205)
+            - 17 * ramp(f, APPROACH, 80)
+            + 20 * ramp(f, 81, 113)
+            - 16 * ramp(f, 114, 146)
+            + 18 * ramp(f, 148, 187)
             - 7 * pulse(f, LEFT + 3, 4, 10)
             + 8 * pulse(f, RIGHT + 3, 4, 10)
-            - 15 * ramp(f, 209, 230)
+            - 15 * ramp(f, 191, 212)
         )
 
     def art(self):

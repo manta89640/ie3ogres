@@ -51,17 +51,17 @@ def check_legs(player, size):
         return world_point(player, ["leg3" + side, "leg2" + side, "leg1" + side, "waist", "root"], f, [0, 0, length])
 
     for side in "LR":
-        start = 2 * move.END + 60
+        start = 2 * move.END + move.PLANT - (3 if side == "L" else 0)
         ankle = boot(side, start)
         assert max(dist(ankle, boot(side, f)) for f in range(start, 2 * move.END + move.CINCH)) < 0.05
         knees = player["leg2" + side]["r"]
-        for f in (move.CLAP, 2 * move.END + 164, 3 * move.END - 1):
+        for f in (move.CLAP, 2 * move.END + move.TAKE + 13, 3 * move.END - 1):
             assert knees[f][4] > cos(radians(30))
         for start, end in [
             (10, 68),
             (move.TAKE - 7, move.TAKE + 8),
-            (move.END + 96, move.END + 162),
-            (2 * move.END + 60, 3 * move.END),
+            (move.END + move.TRAP - 15, move.END + move.TAKE + 11),
+            (2 * move.END + move.APPROACH, 3 * move.END),
         ]:
             assert min(boot(side, f, TOE_LENGTH[size])[1] for f in range(start, end)) > 0.7
             for bone in ("leg1", "leg2", "leg3"):
@@ -174,9 +174,12 @@ def test_motion():
     assert 0 < opacity[contact_key + 1] < max(opacity) < 25
     assert opacity[contact_key + 7] == max(opacity) and opacity[-1] == 0
     shackles = joints(DATA / f"effect3d/eff/eff{move.ACT}02.pac/03.nsbca")
-    for tether in (shackles[1], shackles[4]):
-        lengths = [scale[1] for scale in tether["s"][:39]]
-        assert min(lengths) > 0.97 and max(lengths) - min(lengths) < 0.002
+    for tether, plant in ((shackles[1], move.PLANT - 3), (shackles[4], move.PLANT)):
+        start = plant - move.APPROACH
+        lengths = [scale[1] for scale in tether["s"][: move.TRAP - move.APPROACH]]
+        assert not any(lengths[:start])
+        taut = lengths[start:]
+        assert min(taut) > 0.97 and max(taut) - min(taut) < 0.002
     folder = ball_folder(move.ACT)
     assert clips(folder / "01.ctb") == tracks("_bl")
     ball_tracks = joints(folder / "02.nsbca")
@@ -186,7 +189,12 @@ def test_motion():
     flight = ball[move.CHIP : move.TRAP + 1]
     assert all(a[2] < b[2] for a, b in pairwise(flight))
     assert min(flight, key=lambda p: abs(p[2] - move.DEFENDER[2]))[1] > 29
-    assert max(p[1] for p in flight) < 31.5
+    apex = max(range(move.CHIP, move.TRAP), key=lambda f: ball[f][1])
+    assert abs(apex - move.TUG) <= 1 and ball[apex][1] < 31.5
+    assert (move.TRAP - apex) * technique.frame_ticks <= 33
+    descent = [a[1] - b[1] for a, b in pairwise(ball[apex : move.TRAP + 1])]
+    assert descent[0] > 0 and all(a < b for a, b in pairwise(descent))
+    assert all(b[2] - a[2] > 1.4 for a, b in pairwise(ball[move.APPROACH : move.TRAP + 1]))
     short_pass = ball[move.PASS : move.TAKE + 1]
     assert all(a[0] < b[0] and a[2] < b[2] and abs(a[1] - 2.15) < 0.1 for a, b in pairwise(short_pass))
     assert ball[-1][2] > 120
@@ -198,10 +206,11 @@ def test_motion():
         assert clips(folder / "01.ctb") == expected
         player = {n["name"]: j for n, j in zip(rig(size), joints(folder / "02.nsbca"), strict=True)}
         check_legs(player, size)
-        lead, partner = ((3844, 3802), (485, 65), (3898, 3769))[size]
+        lead, partner, defender = ((3844, 3802, 6), (485, 65, 3), (3898, 3769, 5))[size]
         check_clearance(player, size, ball_tracks, 0, lead, 0, move.CHIP + 6)
-        check_clearance(player, size, ball_tracks, 1, partner, 94, move.PASS + 6)
-        check_clearance(player, size, ball_tracks, 0, lead, move.PASS, 164)
+        check_clearance(player, size, ball_tracks, 1, partner, move.TRAP - 17, move.PASS + 6)
+        check_clearance(player, size, ball_tracks, 0, lead, move.PASS, move.TAKE + 13)
+        check_clearance(player, size, ball_tracks, 2, defender, move.APPROACH, move.TRAP)
 
         def hands(f, player=player):
             return dist(
@@ -226,9 +235,12 @@ def test_motion():
         def head(f, player=player):
             return world_point(player, ["head", "chest", "waist", "root"], f + 2 * move.END)[1]
 
-        assert head(move.TUG - 9) < 0.72 * head(move.TUG)
+        roots = player["root"]["t"][2 * move.END :]
+        assert roots[move.APPROACH][2] - roots[move.PLANT][2] > 6
+        assert ball[move.PLANT][2] < roots[move.PLANT][2] < ball[move.TUG][2]
+        assert head(move.PLANT) + 3 < head(move.TUG)
         assert head(move.TUG) < ball[move.TUG][1] - 7
-        assert head(164) > 12 and head(move.FALL) < 4
+        assert head(move.TAKE + 13) > 12 and head(move.FALL) < 4
         for side, lock in (("L", move.LEFT), ("R", move.RIGHT)):
             arm = ["arm3" + side, "arm2" + side, "arm1" + side, "chest", "waist", "root"]
             before, pulled, resisted = (world_point(player, arm, 2 * move.END + lock + dt)[1] for dt in (0, 3, 10))
