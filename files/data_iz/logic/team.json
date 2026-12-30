@@ -5904,24 +5904,24 @@
     },
     {
       "code": 18,
-      "name": "ネオジャパン",
+      "name": "ゾディアックス",
       "nameTerminator": 0,
       "teamNo": 18,
-      "fmtNormal": 30,
+      "fmtNormal": 28,
       "fmtMini": 104,
-      "wearNo": 521,
+      "wearNo": 185,
       "wearNoNext": 0,
       "teamNameNoNext": 0,
       "homeUniformFlg": 1,
       "emblemNo": 0,
-      "captainUnitNo": 3007,
+      "captainUnitNo": 3895,
       "defaultShoes": 981,
       "defaultShoesGK": 981,
       "defaultGlove": 1001,
-      "shootRateCorrect": 35,
+      "shootRateCorrect": 38,
       "passRateCorrect": 25,
-      "skillRateCorrect": 38,
-      "moveRateCorrect": 27,
+      "skillRateCorrect": 36,
+      "moveRateCorrect": 28,
       "reserved": [
         0,
         0,
@@ -5932,71 +5932,71 @@
       ],
       "members": [
         {
-          "unitNo": 21,
+          "unitNo": 3803,
           "rosterSlot": 1,
           "uniformNo": 1,
-          "levelOffset": 5,
+          "levelOffset": 6,
           "aiCmdMode": 0,
           "reserved": 0
         },
         {
-          "unitNo": 2144,
+          "unitNo": 3807,
           "rosterSlot": 2,
-          "uniformNo": 3,
+          "uniformNo": 2,
           "levelOffset": 3,
           "aiCmdMode": 0,
           "reserved": 0
         },
         {
-          "unitNo": 2364,
+          "unitNo": 3894,
           "rosterSlot": 3,
-          "uniformNo": 4,
-          "levelOffset": 0,
+          "uniformNo": 3,
+          "levelOffset": 4,
           "aiCmdMode": 0,
           "reserved": 0
         },
         {
-          "unitNo": 29,
+          "unitNo": 3891,
           "rosterSlot": 4,
-          "uniformNo": 5,
-          "levelOffset": 0,
+          "uniformNo": 12,
+          "levelOffset": 1,
           "aiCmdMode": 0,
           "reserved": 0
         },
         {
-          "unitNo": 24,
+          "unitNo": 3805,
           "rosterSlot": 5,
-          "uniformNo": 2,
-          "levelOffset": 0,
-          "aiCmdMode": 0,
-          "reserved": 0
-        },
-        {
-          "unitNo": 49,
-          "rosterSlot": 6,
-          "uniformNo": 8,
-          "levelOffset": 0,
-          "aiCmdMode": 16,
-          "reserved": 0
-        },
-        {
-          "unitNo": 91,
-          "rosterSlot": 7,
-          "uniformNo": 6,
-          "levelOffset": 0,
-          "aiCmdMode": 16,
-          "reserved": 0
-        },
-        {
-          "unitNo": 131,
-          "rosterSlot": 8,
-          "uniformNo": 7,
+          "uniformNo": 4,
           "levelOffset": 2,
           "aiCmdMode": 0,
           "reserved": 0
         },
         {
-          "unitNo": 2149,
+          "unitNo": 3806,
+          "rosterSlot": 6,
+          "uniformNo": 6,
+          "levelOffset": 2,
+          "aiCmdMode": 16,
+          "reserved": 0
+        },
+        {
+          "unitNo": 3890,
+          "rosterSlot": 7,
+          "uniformNo": 7,
+          "levelOffset": 3,
+          "aiCmdMode": 16,
+          "reserved": 0
+        },
+        {
+          "unitNo": 3892,
+          "rosterSlot": 8,
+          "uniformNo": 8,
+          "levelOffset": 2,
+          "aiCmdMode": 0,
+          "reserved": 0
+        },
+        {
+          "unitNo": 3804,
           "rosterSlot": 9,
           "uniformNo": 9,
           "levelOffset": 4,
@@ -6004,7 +6004,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 3007,
+          "unitNo": 3895,
           "rosterSlot": 10,
           "uniformNo": 10,
           "levelOffset": 5,
@@ -6012,51 +6012,51 @@
           "reserved": 0
         },
         {
-          "unitNo": 2131,
+          "unitNo": 3893,
           "rosterSlot": 11,
           "uniformNo": 11,
+          "levelOffset": 5,
+          "aiCmdMode": 0,
+          "reserved": 0
+        },
+        {
+          "unitNo": 0,
+          "rosterSlot": 0,
+          "uniformNo": 0,
           "levelOffset": 0,
           "aiCmdMode": 0,
           "reserved": 0
         },
         {
-          "unitNo": 2246,
-          "rosterSlot": 12,
-          "uniformNo": 12,
-          "levelOffset": 4,
-          "aiCmdMode": 24,
-          "reserved": 0
-        },
-        {
-          "unitNo": 171,
-          "rosterSlot": 13,
-          "uniformNo": 14,
-          "levelOffset": 3,
-          "aiCmdMode": 0,
-          "reserved": 0
-        },
-        {
-          "unitNo": 191,
-          "rosterSlot": 14,
-          "uniformNo": 13,
-          "levelOffset": 4,
-          "aiCmdMode": 0,
-          "reserved": 0
-        },
-        {
-          "unitNo": 144,
-          "rosterSlot": 15,
-          "uniformNo": 16,
+          "unitNo": 0,
+          "rosterSlot": 0,
+          "uniformNo": 0,
           "levelOffset": 0,
-          "aiCmdMode": 16,
+          "aiCmdMode": 0,
           "reserved": 0
         },
         {
-          "unitNo": 189,
-          "rosterSlot": 16,
-          "uniformNo": 15,
-          "levelOffset": 4,
-          "aiCmdMode": 27,
+          "unitNo": 0,
+          "rosterSlot": 0,
+          "uniformNo": 0,
+          "levelOffset": 0,
+          "aiCmdMode": 0,
+          "reserved": 0
+        },
+        {
+          "unitNo": 0,
+          "rosterSlot": 0,
+          "uniformNo": 0,
+          "levelOffset": 0,
+          "aiCmdMode": 0,
+          "reserved": 0
+        },
+        {
+          "unitNo": 0,
+          "rosterSlot": 0,
+          "uniformNo": 0,
+          "levelOffset": 0,
+          "aiCmdMode": 0,
           "reserved": 0
         },
         {
@@ -148857,16 +148857,8 @@
           "reserved": 0
         },
         {
-          "unitNo": 3802,
-          "rosterSlot": 11,
-          "uniformNo": 11,
-          "levelOffset": 10,
-          "aiCmdMode": 1,
-          "reserved": 0
-        },
-        {
           "unitNo": 3891,
-          "rosterSlot": 12,
+          "rosterSlot": 11,
           "uniformNo": 12,
           "levelOffset": 8,
           "aiCmdMode": 16,
@@ -148874,32 +148866,8 @@
         },
         {
           "unitNo": 0,
-          "rosterSlot": 13,
-          "uniformNo": 13,
-          "levelOffset": 0,
-          "aiCmdMode": 0,
-          "reserved": 0
-        },
-        {
-          "unitNo": 0,
-          "rosterSlot": 14,
-          "uniformNo": 14,
-          "levelOffset": 0,
-          "aiCmdMode": 0,
-          "reserved": 0
-        },
-        {
-          "unitNo": 0,
-          "rosterSlot": 15,
-          "uniformNo": 15,
-          "levelOffset": 0,
-          "aiCmdMode": 0,
-          "reserved": 0
-        },
-        {
-          "unitNo": 0,
-          "rosterSlot": 16,
-          "uniformNo": 16,
+          "rosterSlot": 0,
+          "uniformNo": 0,
           "levelOffset": 0,
           "aiCmdMode": 0,
           "reserved": 0
@@ -148907,7 +148875,7 @@
         {
           "unitNo": 0,
           "rosterSlot": 0,
-          "uniformNo": 17,
+          "uniformNo": 0,
           "levelOffset": 0,
           "aiCmdMode": 0,
           "reserved": 0
@@ -148915,7 +148883,7 @@
         {
           "unitNo": 0,
           "rosterSlot": 0,
-          "uniformNo": 18,
+          "uniformNo": 0,
           "levelOffset": 0,
           "aiCmdMode": 0,
           "reserved": 0
@@ -148923,7 +148891,7 @@
         {
           "unitNo": 0,
           "rosterSlot": 0,
-          "uniformNo": 19,
+          "uniformNo": 0,
           "levelOffset": 0,
           "aiCmdMode": 0,
           "reserved": 0
@@ -148931,7 +148899,39 @@
         {
           "unitNo": 0,
           "rosterSlot": 0,
-          "uniformNo": 20,
+          "uniformNo": 0,
+          "levelOffset": 0,
+          "aiCmdMode": 0,
+          "reserved": 0
+        },
+        {
+          "unitNo": 0,
+          "rosterSlot": 0,
+          "uniformNo": 0,
+          "levelOffset": 0,
+          "aiCmdMode": 0,
+          "reserved": 0
+        },
+        {
+          "unitNo": 0,
+          "rosterSlot": 0,
+          "uniformNo": 0,
+          "levelOffset": 0,
+          "aiCmdMode": 0,
+          "reserved": 0
+        },
+        {
+          "unitNo": 0,
+          "rosterSlot": 0,
+          "uniformNo": 0,
+          "levelOffset": 0,
+          "aiCmdMode": 0,
+          "reserved": 0
+        },
+        {
+          "unitNo": 0,
+          "rosterSlot": 0,
+          "uniformNo": 0,
           "levelOffset": 0,
           "aiCmdMode": 0,
           "reserved": 0

@@ -864,7 +864,7 @@ def patch_event(script, messages):
             lobby[start:] = final[final.index(RESUME):]
         tree = tree[:next(i for i, _, _ in functions(tree) if tree[i]['args'][0]['int'] == 64)]
     restore = lobby.index(RESUME)
-    assert lobby[restore - 1] == call(0x3059, 2338, 1) and lobby[-1] == call(0x2013)
+    assert lobby[restore - 1] in (call(0x3059, 2338, 1), call(0x3059, LEO, 1)) and lobby[-1] == call(0x2013)
     continuation = list(lobby[restore:])
     assert call(0x2018, AIRPORT_FLAG) in continuation and AIRPORT_OBJ in continuation
 
