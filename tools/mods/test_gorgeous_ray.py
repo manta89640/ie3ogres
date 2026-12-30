@@ -37,6 +37,8 @@ def test_command():
                 assert int(tick) + int(length) <= (end - start) * 4
             for tick in re.findall(r"at_frame (\d+) \{\s+op_3077 3 &", cut):
                 assert int(tick) == (ray.HIT - start) * 4
+            for tick in re.findall(r"at_frame (\d+) \{\s+set_ball_pos 0, 0\.0, -500\.0, 0\.0 &", cut):
+                assert int(tick) == (ray.ABSORB - start) * move.frame_ticks
     plate = read_png(DATA / f"pic2d/cmd/mbd_c/mbd_c{ray.SLOT:08}.png")[2]
     assert any(13 in row for row in plate)
     assert not any(any(row[88:]) for row in plate)
@@ -70,14 +72,17 @@ def test_motion():
         check(DATA / f"effect3d/eff/eff{ray.ACT}{slot:02}.pac/02.ctb", "_ef", cuts)
     ball = joints(ball_folder(ray.ACT) / "02.nsbca")
     pos, spin, scale = ball[2]["t"], ball[2]["r"], ball[3]["s"]
+    assert len(ray.TAPS) == 10 and ray.ABSORB < ray.TAPS[0] < ray.TAPS[-1] < ray.HIT
     for size in range(3):
         folder = DATA / f"model/char/pcm/pcm{ray.ACT}0{size}.pac"
         check(folder / "01.ctb", "_at_s0")
         player = {n["name"]: j for n, j in zip(rig(size), joints(folder / "02.nsbca"), strict=True)}
+        for f in range(ray.ABSORB):
+            assert min(dist(foot(player, side, f), pos[f]) for side in "LR") > 3
         for i, f in enumerate(ray.TAPS):
             side = "LR"[i % 2]
             assert dist(foot(player, side, f), pos[f]) < 2.1
-            assert dist(foot(player, "RL"[i % 2], f), pos[f]) > 3
+            assert dist(foot(player, "RL"[i % 2], f), pos[f]) > 4.5
         for f in range(ray.HIT, ray.RELEASE + 1):
             assert dist(foot(player, "L", f), pos[f]) < 2.1
             assert pos[f] == pos[ray.HIT] and spin[f] == spin[ray.HIT]
@@ -92,17 +97,21 @@ def test_eclipse():
     sky = joints(DATA / f"effect3d/eff/eff{ray.ACT}01.pac/03.nsbca")
     earth, ring = sky[-2:]
     radius = []
-    for f in range(42, ray.ABSORB):
+    for f in range(13, ray.ABSORB):
         line = kit.unit(kit.sub3(ball[f], eye[f]))
         for part in (earth, ring):
             delta = kit.sub3(kit.scale3(part["t"][f], 32), eye[f])
             assert dist(kit.unit(delta), line) < 0.001
-            if part is ring and f >= 45:
+            if part is ring and f >= 16:
                 radius.append(part["s"][f][0] / kit.dot(delta, line))
     assert all(a > b for a, b in itertools.pairwise(radius))
-    assert ring["s"][ray.ABSORB][0] == 0 and earth["s"][ray.ABSORB][0] == 0
+    assert all(s[0] == 0 for s in ring["s"][ray.ABSORB :])
+    assert all(s[0] == 24 for s in earth["s"][13:30])
+    assert all(s[0] >= 14 for s in earth["s"][ray.ABSORB :])
     core, glow = joints(DATA / f"effect3d/eff/eff{ray.ACT}04.pac/03.nsbca")[1:]
-    start = move.CUTS[2][1]
+    start = move.CUTS[1][1]
+    for part in (core, glow):
+        assert all(s[0] == 0 for s in part["s"][: ray.ABSORB - start])
     for f in range(ray.ABSORB, move.FRAMES):
         for part in (core, glow):
             assert dist(kit.scale3(part["t"][f - start], 32), ball[f]) < 0.01

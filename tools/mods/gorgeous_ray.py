@@ -17,8 +17,8 @@ from zeal_beyond_art import Effect, filament, flare, ring
 
 NAME = "ゴージャスレイ"
 SLOT, ACT, MANUAL = 508, 109580, 874
-TAPS = range(22, 41, 2)
-ABSORB, HIT, RELEASE = 55, 57, 64
+TAPS = (28, 32, 35, 38, 40, 42, 44, 46, 48, 50)
+ABSORB, HIT, RELEASE = 25, 57, 64
 ORIGIN = -180
 CONTACT = [1, 103, ORIGIN + 15]
 
@@ -28,15 +28,22 @@ def beat(f):
 
 
 def altitude(f):
-    return 84 + (f - 22) * 0.72 - 0.006 * (f - 22) ** 2
+    return 84 + (f - TAPS[0]) * 0.80 - 0.006 * (f - TAPS[0]) ** 2
+
+
+def rhythm(f):
+    for i, (a, b) in enumerate(pairwise(TAPS)):
+        if f <= b:
+            return i + span(f, a, b)
+    return len(TAPS) - 1
 
 
 class GorgeousRay(Move):
     slot, act = SLOT, ACT
     frame_ticks = 4
-    CUTS: ClassVar = [("00", 0, 18), ("01", 19, 41), ("02", 42, 61), ("03", 62, 75), ("04", 76, 91)]
+    CUTS: ClassVar = [("00", 0, 12), ("01", 13, 29), ("02", 30, 61), ("03", 62, 75), ("04", 76, 91)]
     FRAMES = 92
-    EFFECTS: ClassVar = {1: range(5), 2: (0, 1, 2, 3), 3: (3, 4), 4: (2, 3, 4)}
+    EFFECTS: ClassVar = {1: range(5), 2: (0, 1, 2, 3), 3: (3, 4), 4: (1, 2, 3, 4)}
     speedlines = (0, 4)
     hit, release, banner, hide = HIT, RELEASE, 54, 76
     sounds = SOUNDS
@@ -44,12 +51,14 @@ class GorgeousRay(Move):
         (1, "stir"),
         (6, "spring"),
         (11, "rise"),
-        (18, "spread"),
-        *((f, "touch" if f % 4 else "touch_back") for f in TAPS),
-        (24, "surge"),
-        (35, "rise"),
-        (43, "draw"),
-        (49, "heart"),
+        (14, "spread"),
+        (17, "draw"),
+        (23, "heart"),
+        (ABSORB, "fold"),
+        *((f, "touch" if i % 2 == 0 else "touch_back") for i, f in enumerate(TAPS)),
+        (32, "surge"),
+        (40, "rise"),
+        (50, "cross"),
         (54, "whip"),
         (57, "kick"),
         (59, "strain"),
@@ -73,32 +82,36 @@ class GorgeousRay(Move):
 
     def __init__(self):
         self.ascent = kit.pose_track(
-            [(0, [0, 2, 9]), (5, [0, 3, 9]), (9, [0, 43, 14]), (15, [0, 74, 16]), (22, [0.8, 78.5, 11])], 23
+            [
+                (0, [0, 2, 9]),
+                (5, [0, 3, 9]),
+                (9, [0, 43, 14]),
+                (15, [0, 74, 16]),
+                (21, [0, 80, 18]),
+                (25, [0, 79.6, 16]),
+                (28, [0.8, 78.5, 11]),
+            ],
+            TAPS[0] + 1,
         )
         self.coil = kit.pose_track(
-            [
-                (40, [0, altitude(40), 0]),
-                (44, [0, 99, 1]),
-                (53, [-1, 107, -5]),
-                (55, [-0.3, 107, -3]),
-                (57, [0, 106.3, 2.4]),
-            ],
-            58,
+            [(50, [0, altitude(50), 0]), (53, [-1, 106, -5]), (55, [-0.3, 107, -3]), (57, [0, 106.3, 2.4])],
+            HIT + 1,
         )
 
     def ball(self, f):
-        if f < 22:
+        if f < TAPS[0]:
             return add3(self.ascent[f], [0, 0, ORIGIN])
-        if f <= 40:
-            t = (f - 22) / 2
+        if f <= TAPS[-1]:
+            t = rhythm(f)
+            bounce = sin(pi * (t % 1)) ** 2
             return [
-                0.78 * cos(pi * t),
-                altitude(f) - 5.5 + t * 0.16 + 0.9 * sin(pi * t) ** 2,
-                ORIGIN + 11 + t * 0.16 + 1.45 * sin(pi * t) ** 2,
+                0.80 * cos(pi * t),
+                altitude(f) - 5.5 + 0.15 * t + 1.15 * bounce,
+                ORIGIN + 11 + 0.18 * t + (3.6 - 0.15 * t) * bounce,
             ]
         if f < HIT:
-            u = span(f, 40, HIT)
-            return add3(lerp3(self.ball(40), CONTACT, u), [0, 4.2 * sin(pi * u), 2.7 * sin(pi * u)])
+            u = span(f, TAPS[-1], HIT)
+            return add3(lerp3(self.ball(TAPS[-1]), CONTACT, u), [0, 3.2 * sin(pi * u), 4.0 * sin(pi * u)])
         if f <= RELEASE:
             return CONTACT
         t = (f - RELEASE) / 27
@@ -109,7 +122,7 @@ class GorgeousRay(Move):
         return euler([37 * min(0, f - HIT) + 86 * max(0, f - RELEASE - 1), 0, 0])
 
     def ball_scale(self, f):
-        crush = 0.18 * beat(f)
+        crush = 0.26 * beat(f)
         if HIT <= f <= RELEASE:
             crush = 0.23 + 0.3 * ramp(f, HIT, RELEASE)
         stretch = pulse(f, RELEASE + 1, 1, 9)
@@ -123,13 +136,31 @@ class GorgeousRay(Move):
                 key = f + 1
                 pose(j, size, f, 100020, key, lift[key])
                 pose(j, size, f, 100030, 1 + max(0, f - 8), [0, self.ball(f)[1] - 2, 0], ramp(f, 8, 12))
-            elif f < 41:
-                key = 5 + (f - 12) * 1.7 if f < 22 else f
-                h = altitude(f) if f >= 22 else self.ball(f)[1] + 5.5 * ramp(f, 13, 22)
-                pose(j, size, f, 100030, key, [0, h, 0])
+            elif f < TAPS[0]:
+                key = 5 + 17 * span(f, 12, TAPS[0])
+                h = self.ball(f)[1] + 5.5 * ramp(f, 13, 25)
+                pose(j, size, f, 100030, key, [0, h, -4 * pulse(f, 23, 10, 5)])
+            elif f <= TAPS[-1]:
+                phase = rhythm(f)
+                pose(j, size, f, 100030, 22 + 2 * phase, [0, altitude(f), 0])
+                torque = cos(pi * phase)
+                lean = sin(pi * phase)
+                for name, angles in [
+                    ("waist", [3 * lean, -7 * torque, -5 * torque]),
+                    ("chest", [-6 * lean, 18 * torque, 10 * torque]),
+                    ("head", [3 * lean, -10 * torque, -4 * torque]),
+                    ("arm1L", [0, -24 * torque, 14 * lean]),
+                    ("arm1R", [0, -24 * torque, 14 * lean]),
+                    ("hair_buck", [15 * beat(f - 1), 0, 9 * lean]),
+                ]:
+                    j[name]["r"][f] = mul3(j[name]["r"][f], euler(angles))
+                for side, sign in (("L", 1), ("R", -1)):
+                    pull = max(0, -sign * torque)
+                    thigh = j["leg1" + side]["r"]
+                    thigh[f] = mul3(thigh[f], euler([25 * pull, 0, 0]))
             elif f < HIT:
                 pose(j, size, f, 100030, 40, self.coil[f])
-                pose(j, size, f, 100030, 61 + 8 * span(f, 41, 54), self.coil[f], ramp(f, 40, 46))
+                pose(j, size, f, 100030, 62 + 7 * span(f, 50, 54), self.coil[f], ramp(f, 50, 53))
                 pose(j, size, f, 100030, 54, self.coil[f], ramp(f, 54, HIT))
             else:
                 recoil = span(f, RELEASE, 77)
@@ -148,36 +179,39 @@ class GorgeousRay(Move):
                     j["waist"]["t"][f], [0, 10 * recoil - 19 * recoil**2, drive - 17 * recoil]
                 )
             j["root"]["t"][f] = [0, 0, ORIGIN]
-        for t in (*TAPS, HIT):
-            side = "L" if t == HIT or t % 4 else "R"
-            delta = sub3(sub3(self.ball(t), [0, 0, 1.95]), foot(j, side, t))
-            for f in range(t - 1 if t != HIT else HIT - 5, t + 2 if t != HIT else self.FRAMES):
-                weight = pulse(f, t, 2, 2) if t != HIT else ramp(f, HIT - 6, HIT)
-                j["root"]["t"][f] = add3(j["root"]["t"][f], scale3(delta, weight))
+        corrections = [(TAPS[0] - 5, [0, 0, 0])]
+        for i, t in enumerate((*TAPS, HIT)):
+            toe = foot(j, "LR"[i % 2], t)
+            push = sub3(sub3(self.ball(t), [0, 0, 1.85]), toe)
+            corrections.append((t, push))
+        corrections.insert(-1, (53, [0, 0, 0]))
+        for f, offset in enumerate(kit.pose_track(corrections, self.FRAMES)):
+            j["root"]["t"][f] = add3(j["root"]["t"][f], offset)
         return j
 
     def camera(self, f):
         b = self.ball(f)
-        if f < 19:
+        if f < 13:
             u = span(f, 0, 18)
             target = [0, 11 + (b[1] - 2) * 0.89 - 12 * pulse(f, 8, 3, 4), ORIGIN + 5]
             offset = lerp3([-41, 5, 26], [-25, -9, 22], u)
             return add3(target, scale3(offset, 1 + 0.58 * pulse(f, 8, 4, 5))), target
-        if f < 42:
-            u = span(f, 19, 41)
-            target = [0, altitude(f) + 1.5, ORIGIN - 2]
-            eye = add3(target, lerp3([63, 11, 26], [50, -9, 35], u))
-            return eye, add3(target, [0, 0.55 * beat(f), 0])
-        if f < 62:
-            u = span(f, 42, ABSORB)
-            snap = ramp(f, ABSORB - 1, HIT + 1)
-            offset = lerp3([-49, 10, 29], [-42, 2, 14], u)
-            offset = lerp3(offset, [-20, -4, 7], snap)
+        if f < 30:
+            offset = lerp3([-54, 13, 27], [-40, -4, 10], span(f, 13, 29))
             face = billboard([0, 0, 0], offset)
             target = sub3(b, scale3(kit.apply3([0.13, -0.033, 0], face), dist(offset, [0, 0, 0])))
+            return add3(target, offset), target
+        if f < 62:
+            u = span(f, 30, 50)
+            offset = lerp3([26, -8, 25], [38, 9, -9], u)
+            target = [0, altitude(f) - 0.4 + 0.9 * u, ORIGIN + 6]
+            if f > 50:
+                snap = ramp(f, 53, HIT)
+                offset = lerp3(offset, [19, -3, 4], snap)
+                target = lerp3(target, add3(CONTACT, [0, 0, -3]), snap)
             eye = add3(target, offset)
             punch, tremor = kit.shake_dual(f, HIT, 3.5, 1.3, 4)
-            return add3(eye, punch), add3(target, tremor)
+            return add3(eye, punch), add3(target, add3(tremor, [0, 0.5 * beat(f), 0]))
         axis = unit(sub3(self.ball(max(f, RELEASE) + 1), self.ball(f - 1)))
         left = unit(kit.cross(axis, [0, 1, 0]))
         above = kit.cross(left, axis)
@@ -195,7 +229,7 @@ class GorgeousRay(Move):
         return eye, target
 
     def roll(self, f):
-        for (_, a, b), (start, end) in zip(self.CUTS, [(5, -21), (12, -7), (-9, 9), (20, -11), (-30, 8)]):
+        for (_, a, b), (start, end) in zip(self.CUTS, [(5, -18), (6, -4), (-21, 14), (20, -11), (-30, 8)]):
             if a <= f <= b:
                 return start + (end - start) * span(f, a, b)
 
@@ -327,26 +361,29 @@ def background(move):
             [108 + 82 * rush, 116 + 88 * rush, 1],
             28,
         )
-        if f >= ABSORB:
-            continue
-        if f < 19:
-            u = span(f, 0, 18)
-            offset = lerp3([0.25, 0.17, -1], [0.115, 0.07, -1], u)
-            radius = 0.11 + 0.18 * ramp(f, 6, 18)
-        elif f < 42:
-            offset = lerp3([0.115, 0.07, -1], [0.12, 0.025, -1], span(f, 19, 41))
-            radius = 0.29 + 0.022 * beat(f)
-        else:
+        if f < 13:
+            offset = lerp3([0.25, 0.17, -1], [0.13, -0.033, -1], span(f, 0, 12))
+            size = 9 + 14 * ramp(f, 5, 12)
+        elif f < 30:
             offset = [0.13, -0.033, -1]
-            radius = 0.30 + 0.027 * ramp(f, 42, 45)
-        close = ramp(f, 45, ABSORB)
-        size = 76 * radius * (1 - 0.8 * ramp(f, 48, ABSORB))
+            size = 24
+        elif f < 62:
+            offset = lerp3([-0.12, 0.115, -1], [-0.25, 0.13, -1], span(f, 30, 61))
+            size = 21
+        elif f < 76:
+            offset = lerp3([0.24, 0.12, -1], [0.31, 0.07, -1], span(f, 62, 75))
+            size = 17
+        else:
+            offset = lerp3([0.27, 0.13, -1], [-0.25, 0.18, -1], span(f, 76, 91))
+            size = 14
         globe = add3(eye, scale3(kit.apply3(offset, face), 171))
         earth.show(f, globe, mul3(euler([0, 0, 0.54 * (f - 19)]), face), [size, size, 1])
-        depth = kit.lerp(168, kit.dot(sub3(eye, move.ball(f)), face[6:]) - 2.6, close)
-        center = add3(eye, scale3(kit.apply3(offset, face), depth))
-        ring_size = depth * kit.lerp(radius, 0.035, close)
-        orbit.show(f, center, face, [ring_size, ring_size, 1], 30 * ramp(f, 4, 12))
+        if f < ABSORB:
+            close = ramp(f, 16, ABSORB)
+            depth = kit.lerp(168, kit.dot(sub3(eye, move.ball(f)), face[6:]) - 2.6, close)
+            center = add3(eye, scale3(kit.apply3(offset, face), depth))
+            ring_size = depth * kit.lerp(size / 76, 0.036, close)
+            orbit.show(f, center, face, [ring_size, ring_size, 1], 30 * ramp(f, 4, 12))
     sky.save(texture, move.effect_clips)
 
 
@@ -363,11 +400,13 @@ def charge(move):
         burst = max(pulse(f, 6, 4, 5), beat(f), pulse(f, HIT, 1, 5), pulse(f, RELEASE, 3, 5))
         flash.show(f, front, face, 3 + 6 * burst, 5 + 20 * burst)
         for i, t in enumerate((6, *TAPS, HIT, RELEASE)):
-            if 0 <= f - t < 6:
-                u = (f - t) / 6
-                r = (3 + 11 * kit.ease_out(u)) * (1.8 if t >= HIT else 1)
-                rings[i % 3].show(f, move.ball(t), face, [r, r, 1], 30 * (1 - u))
-        if f < 42:
+            life = 3 if t in TAPS else 6
+            if 0 <= f - t < life:
+                u = (f - t) / life
+                reach = 5 if t in TAPS else 20
+                r = 3 + reach * kit.ease_out(u)
+                rings[i % 3].show(f, move.ball(t), face, [r, r, 1], 24 * (1 - u))
+        if f < 13:
             for i, wisp in enumerate(wisps):
                 angle = tau * i / 6 + 0.18 * f
                 rad = (5 + 2 * sin(f * 0.45 + i)) * ramp(f, 0, 6)
