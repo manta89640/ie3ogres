@@ -155,6 +155,7 @@ def indexed(club, size, count=15):
 LABELS = ('po_t', 'po_n', 'gmdn_s', 'mgu_td', 'po_s', 'pkup_t')
 SOUTHAMPTON = 'サウサンプトン'
 GLYPHS = {
+    'ゴ': (630, (4,20), (3,15), (4,16), (14,24), (116,124), (36,44)),
     'サ': (650, (33,49), (24,35), (31,47), (38,48), (129,139), (19,26)),
     'ウ': (527, (5,19), (7,17), (5,18), (20,29), (105,112), (1,6)),
     'イ': (32, (5,19), (4,18), (5,19), (29,38), (105,114), (2,9)),
@@ -179,7 +180,7 @@ GLYPHS = {
     'テ': (636, (69,83), (54,65), (64,76), (63,71), (150,158), (28,33)),
     'ィ': (636, (81,92), (68,73), (77,84), (75,81), (160,166), (23,27)),
 }
-PICKUP = {'サ': 660, 'ホ': 61, 'ツ': 577, 'ラ': 488, 'セ': 636, 'ナ': 623, 'ィ': 50}
+PICKUP = {'ゴ': 643, 'サ': 660, 'ホ': 61, 'ツ': 577, 'ラ': 488, 'セ': 636, 'ナ': 623, 'ィ': 50}
 
 
 def glyph(kind, char):
@@ -210,6 +211,10 @@ def glyph(kind, char):
             mask.paste(0, (0, 0, 3, 13))
     if kind == 'pkup_t' and char == 'テ':
         mask.paste(0, (5, 10, 6, 14))
+    if char == 'ゴ':
+        # The second dakuten shares columns with the following small ッ.
+        right, top = ((15, 11), (12, 20), (11, 8), (9, 6), (7, 13), (6, 7))[index]
+        mask.paste(0, (right, top, mask.width, mask.height))
     if char == 'ヴァ' and kind == 'pkup_t':
         # The pickup donor joins the first mark to ウ. Use the separated pair from グ.
         marks = source.crop((5, 3, 8, 5)).point([255 if c == ink else 0 for c in range(256)], 'L')
