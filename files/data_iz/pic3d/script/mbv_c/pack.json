@@ -1769,6 +1769,30 @@
         {
             "name": "mbv_c480.pac_",
             "file": "mbv_c480.png"
+        },
+        {
+            "name": "mbv_c448.pac_",
+            "file": "mbv_c448.png"
+        },
+        {
+            "name": "mbv_c449.pac_",
+            "file": "mbv_c449.png"
+        },
+        {
+            "name": "mbv_c450.pac_",
+            "file": "mbv_c450.png"
+        },
+        {
+            "name": "mbv_c465.pac_",
+            "file": "mbv_c465.png"
+        },
+        {
+            "name": "mbv_c476.pac_",
+            "file": "mbv_c476.png"
+        },
+        {
+            "name": "mbv_c504.pac_",
+            "file": "mbv_c504.png"
         }
     ]
 }

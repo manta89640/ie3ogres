@@ -72,6 +72,14 @@ Agents adding or iterating on new hissatsus have two fast paths:
 records audio + video until the cutscene finishes (`statusCode == 0`), then captures a 2-second
 audio tail. Stereo audio is centered to dual-mono so panned effects are audible in both channels.
 
+The viewer adds a second opponent for Heaven’s Time (210) and Stop & Delay (465).
+`--defender` selects the first opponent.
+
+Run `.venv/bin/python tools/mods/field_moves.py` to regenerate Full Metal Hand (448),
+Zeal Rocket (449), Brain Force (450), Stop & Delay (465), Zeal Shadow (476) and
+The Trident (504). After `make`, run `.venv/bin/python tools/mods/test_field_moves.py`
+to check the manuals, motion clips, ball contact and gauntlet alignment.
+
 ### 2. Compile-Time Defaults
 
 Edit the `HISSATSU_DEBUG_DEFAULT_*` macros in `include/HissatsuDebugConfig.hpp` (including

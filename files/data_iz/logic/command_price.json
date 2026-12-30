@@ -4350,34 +4350,34 @@
       "sellPrice": 0
     },
     {
-      "itemType": 0,
-      "buyPrice": 0,
-      "sellPrice": 0
+      "itemType": 15,
+      "buyPrice": 448,
+      "sellPrice": 10000
     },
     {
-      "itemType": 0,
-      "buyPrice": 0,
-      "sellPrice": 0
+      "itemType": 15,
+      "buyPrice": 449,
+      "sellPrice": 10000
     },
     {
-      "itemType": 0,
-      "buyPrice": 0,
-      "sellPrice": 0
+      "itemType": 15,
+      "buyPrice": 450,
+      "sellPrice": 10000
     },
     {
-      "itemType": 0,
-      "buyPrice": 0,
-      "sellPrice": 0
+      "itemType": 15,
+      "buyPrice": 465,
+      "sellPrice": 10000
     },
     {
-      "itemType": 0,
-      "buyPrice": 0,
-      "sellPrice": 0
+      "itemType": 15,
+      "buyPrice": 476,
+      "sellPrice": 10000
     },
     {
-      "itemType": 0,
-      "buyPrice": 0,
-      "sellPrice": 0
+      "itemType": 15,
+      "buyPrice": 504,
+      "sellPrice": 10000
     },
     {
       "itemType": 0,

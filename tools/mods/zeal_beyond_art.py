@@ -241,9 +241,9 @@ def compression(move, f):
     return move.ramp(f, move.CROSS-10, move.CROSS+4)*(1-move.ramp(f, 97, move.ASCEND+5))
 
 
-def pressure(move):
+def pressure(move, make_texture=texture, sky=(.31, 0, .048)):
     fx = Effect(move, 1, "lifeblood", samples=2)
-    shadow = fx.part("redSky", "wash", billboard_quad(1, 1, (.31, 0, .048)))
+    shadow = fx.part("redSky", "wash", billboard_quad(1, 1, sky))
     earth = fx.part("spring", "glow", ground_quad(1, 1, 0))
     rings = [fx.part(f"beat{i}", "pulse", ground_quad(1, 1, 0)) for i in range(2)]
     veil = fx.part("life", "mantle", plume(0), -.019)
@@ -306,7 +306,7 @@ def pressure(move):
             spin = 5*sway + (i*2-1)*3*breathe - 8*thrust
             tr.show(tick, pos, kit.billboard(center,eye,spin),
                     [width, high, .62*growth], (18 if closeup else 29)*min(1, power*1.34))
-    fx.save()
+    fx.save(make_texture)
 
 
 def awakening(move):

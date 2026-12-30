@@ -782,16 +782,21 @@ static void setupMatchStateForAct(s32 actCode)
     }
     Unit *uDef = gActiveUnitMan->addUnit(11, defTeam, c.defenderNo, 99);
 
+    Unit *secondDefender = NULL;
+    if (resolvedCmd == 465 || resolvedCmd == 210) {
+        secondDefender = gActiveUnitMan->addUnit(12, defTeam, c.defenderNo == 5 ? 6 : 5, 99);
+    }
+
     BOOL casterIsGk = (cat == 4 || cat == 8);
     BOOL defIsGk = (cat != 5 && cat != 6);
 
-    Unit *units[4] = {uCaster, uP1, uP2, uDef};
-    for (int i = 0; i < 4; i++) {
+    Unit *units[5] = {uCaster, uP1, uP2, uDef, secondDefender};
+    for (int i = 0; i < 5; i++) {
         Unit *u = units[i];
         if (u == NULL) {
             continue;
         }
-        st_team_info *ti = (i == 3) ? ((defTeam == 0) ? team0 : team1) : ((atkTeam == 0) ? team0 : team1);
+        st_team_info *ti = (i >= 3) ? ((defTeam == 0) ? team0 : team1) : ((atkTeam == 0) ? team0 : team1);
         if (ti != NULL && u->getSaveData() != NULL) {
             UnitSaveSetItemId(u->getSaveData(), 0, ti->tir.defaultShoes);
             UnitSaveSetItemId(u->getSaveData(), 3, ti->tir.defaultGlove);
@@ -839,7 +844,7 @@ static void setupMatchStateForAct(s32 actCode)
     gUtilGame->initMatchState();
 
     // Re-assert on-field / GK flags after initMatchState() before rebuilding thinkManager roster.
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 5; i++) {
         Unit *u = units[i];
         if (u != NULL) {
             u->addStatusFlags(8);
