@@ -458,10 +458,14 @@ ATTACK = {"touch": 1, "touch_back": 1, "plant": 1, "heart": 2, "cross": 1,
           "rush": 3, "kick": 1, "draw": 3, "pass": 3}
 
 
-def sounds():
+def sound_mix():
     rates = {name: 22050 if name in ("kick", "break", "whip") else 16364 for name, *_ in SOUNDS}
     peaks = {"step": 20300, "rise": 21000, "strain": 22500, "flight": 23600}
-    wall_sfx.install_bank(BANK, SOUNDS, rates=rates, peaks=peaks, reverb=False)
+    return dict(rates=rates, peaks=peaks, reverb=False)
+
+
+def sounds():
+    wall_sfx.install_bank(BANK, SOUNDS, **sound_mix())
 
 
 def script():

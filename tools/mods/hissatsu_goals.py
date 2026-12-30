@@ -427,8 +427,9 @@ class Net:
             for p, q in zip(poly, poly[1:]+poly[:1]):
                 samples.add(tuple(lerp3(p[0], q[0], .5)))
         if track.name.startswith("vortex") or track.name in (
-                "umbra", "corona", "glint", "sun", "heat", "halo", "star", "shot_head", "shot_trail", "bolt0", "bolt1", "embers",
-                          "contact", "arc0", "arc1", "inner", "outer", "core", "flare", "plume"):
+                "umbra", "corona", "glint", "sun", "heat", "halo", "star",
+                "shot_head", "shot_trail", "bolt0", "bolt1", "embers",
+                "contact", "arc0", "arc1", "inner", "outer", "core", "flare", "plume"):
             self.fit_attached(track, samples, path)
             return
         fit = [1.0]*len(FRAMES)
@@ -704,7 +705,7 @@ class Finish:
 
     def write(self):
         for track, _, polygons in self.parts:
-            if self.goal == BLOOM and track.name == "release":
+            if (self.goal, track.name) in ((BLOOM, "release"), (TEMPEST, "jet0"), (ZEAL, "tail")):
                 self.net.fit_attached(track, [v for poly in polygons for v, _, _ in poly], self.positions)
             else:
                 self.net.contain(track, polygons, self.positions)
@@ -736,11 +737,34 @@ def zeal_cap():
     return [[a[i], b[i], b[i+1], a[i+1]] for a,b in zip(rows,rows[1:]) for i in range(16)]
 
 
+def impact_spine(mesh, start):
+    # Put the leading edge at the ball, past the transparent end of the shot texture.
+    if mesh is None:
+        rows = [[((side, 1-2*v, 0), ((side+1)/2, v), (1,1,1)) for side in (-1,1)] for v in (0, .16, 1)]
+        mesh = [a+b[::-1] for a,b in zip(rows, rows[1:])]
+
+    def vertex(p, uv, color):
+        x, y, _ = p
+        u, v = uv
+        neck = .42+.58*smooth(span(v, 0, .16))
+        return (x*neck, 0, y-1), (u, start+(1-start)*v), color
+    return [[vertex(*v) for v in face] for face in mesh]
+
+
+def anchor_spine(track, f, ball):
+    across, axis = track.r[f][:3], track.r[f][3:6]
+    track.t[f] = list(ball)
+    track.r[f] = kit.basis(across, kit.cross(axis, across), axis)
+    track.s[f] = [track.s[f][0], 1, track.s[f][1]]
+
+
 class ZealFlight:
     def __init__(self, fx):
         def part(name, texture, mesh=None, scroll=0):
             if name in ("heat", "sun", "star"):
                 mesh = zeal_cap()
+            elif name == "tail":
+                mesh = impact_spine(mesh, .06)
             if scroll:
                 fx.scroll[name] = (False, scroll)
             return fx.part(name, zeal.texture(texture), mesh)
@@ -754,14 +778,18 @@ class ZealFlight:
         # Wrap the three flat sprites over the ball so the net cannot separate them.
         for tr, depth in zip((shot.heat, shot.corona, shot.glint), (2.36, 2.49, 2.63)):
             tr.s[f][2] = depth*stretch
-        shot.jet.t[f] = sub3(b,scale3(axis,shot.jet.s[f][1]))
+        anchor_spine(shot.jet, f, b)
         shot.explosion.show(f,b,billboard(b,eye,-9*f),width*(6+13*burst),28*burst)
         shot.rays.show(f,b,billboard(b,eye,3*f),width*(10+22*burst),30*burst)
 
 
 class TempestFlight:
     def __init__(self, fx):
-        self.shot = storm.Flight(fx.part)
+        def part(name, texture, mesh=None):
+            if name == "jet0":
+                mesh = impact_spine(mesh, .25)
+            return fx.part(name, texture, mesh)
+        self.shot = storm.Flight(part)
         self.ice, self.gold, self.ring = self.shot.ice, self.shot.gold, self.shot.ring
         self.start = fx.flight_start
         self.scale = tempest_break.ball_scale(tempest_break.FRAMES-1)[0]
@@ -775,20 +803,8 @@ class TempestFlight:
         shot = self.shot
         shot.show(tempest_break,f,frame,b,eye,axis,spin,width,run)
         shot.light.show(f,b,billboard(b,eye,up=axis),storm.HALO_RADIUS*stretch,30)
-        # The plume's leading edge stops at the gloves or mesh.
-        plume = shot.plume
-        plume.t[f] = sub3(b,scale3(plume.r[f][3:6],plume.s[f][1]))
+        anchor_spine(shot.plume, f, b)
         shot.pulse.show(f,b,kit.aim(axis),4+14*burst,30*burst)
-
-
-def shadow_impact_spine(mesh):
-    # Anchor the strip at the ball and start inside the opaque ink, past the texture fade.
-    def vertex(p, uv, color):
-        x, y, _ = p
-        u, v = uv
-        neck = .42+.58*smooth(span(v, 0, .16))
-        return (x*neck, 0, y-1), (u, .1+.9*v), color
-    return [[vertex(*v) for v in face] for face in mesh]
 
 
 class ShadowFlight:
@@ -805,7 +821,7 @@ class ShadowFlight:
             if scroll:
                 fx.scroll[name] = (False, scroll)
             if name == "umbra":
-                mesh = shadow_impact_spine(mesh)
+                mesh = impact_spine(mesh, .1)
             return fx.part(name, field_shots.shadow_texture(texture), mesh)
 
         self.rings = [fx.part(f"wake{i}", self.ring) for i in range(2)]
@@ -857,11 +873,7 @@ class ShadowFlight:
             ring.show(f,pos,forward,width*(4+19*ease_out(u)),28*(1-u))
         rear = sub3(b,scale3(axis,76*run))
         self.trail.show(f,age,b,rear,eye,forward,width=width)
-        core = self.trail.core
-        across = core.r[f][:3]
-        core.t[f] = list(b)
-        core.r[f] = kit.basis(across, kit.cross(axis, across), axis)
-        core.s[f] = [core.s[f][0], 1, core.s[f][1]]
+        anchor_spine(self.trail.core, f, b)
         self.ground(f,b,eye)
 
 

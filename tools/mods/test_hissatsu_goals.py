@@ -6,6 +6,7 @@ from math import acos, atan2, degrees, dist, hypot, tau
 import hissatsu_goals as goals
 import hissatsu_keeper_impacts as keeper
 import hissatsu_kit as kit
+import wall_sfx
 from effects import nsbma, nsbta
 from penguin_glide import contact_vertices
 
@@ -65,6 +66,29 @@ def test_impact_sounds():
                 assert f"play_se 2, {sounds.index(name)+1} &" in block, (code, goal.command, name)
 
 
+def sound_index(directory):
+    return {key: (offset, size, flags) for key, offset, size, flags in
+            struct.iter_unpack("<4I", (directory / "sound.pkh").read_bytes())}
+
+
+def test_shadow_audio():
+    shot = goals.SHADOW_SHOT
+    assert f'load_se_bank 2, "{shot.bank}"' in goals.Store().source(shot.act)
+    for impacts, contact, release in ((keeper.CUES, keeper.CONTACT, keeper.BREAK),
+                                       (goals.NET_CUES, goals.NET, goals.HIT)):
+        cues = dict(impacts[goals.SHADOW])
+        assert cues[2*contact] == "kick" and cues[2*release] == "break"
+        assert goals.impact_audio(goals.SHADOW, keeper=impacts is keeper.CUES) == (
+            shot.bank, tuple(name for name, *_ in shot.sounds))
+    directory = kit.DATA / "sound"
+    index = sound_index(directory)
+    samples = wall_sfx.render_bank(directory, shot.sounds, **goals.zeal_beyond.sound_mix())
+    with (directory / "sound.pkb").open("rb") as archive:
+        for slot, (name, expected, rate, _) in enumerate(samples):
+            entry, sample, _ = goals.bloom._extract_sample(archive, index, shot.bank, slot)
+            assert sample == expected and struct.unpack_from("<I", entry, 0x20)[0] == rate, name
+
+
 def test_bloom_goal_audio():
     bank, sounds = goals.impact_audio(goals.BLOOM)
     assert bank != goals.BLOOM.bank
@@ -74,8 +98,7 @@ def test_bloom_goal_audio():
     assert cues[2*goals.BLOOM_CONTACT] == "snap"
     assert list(cues.values()) == ["flight", "spin", "snap"]
     directory = kit.DATA / "sound"
-    index = {key: (offset, size, flags) for key, offset, size, flags in
-             struct.iter_unpack("<4I", (directory / "sound.pkh").read_bytes())}
+    index = sound_index(directory)
     with (directory / "sound.pkb").open("rb") as archive:
         for slot, (name, layers) in enumerate(goals.BLOOM_NET_MIXES):
             _, expected, _ = goals.bloom._mix_layers(archive, index, layers)
@@ -176,6 +199,8 @@ def test_flight_layers():
             alpha = {m["name"]: m["alpha"]["data"] for m in materials(path)}
             for name in names:
                 assert textures[name] == art[name] and max(alpha[name]), (code, name)
+                if (goal, name) in ((goals.ZEAL, "tail"), (goals.TEMPEST, "jet0")):
+                    continue
                 if goal == goals.BLOOM or name in ("heat", "sun", "star"):
                     continue
                 assert meshes[name]["uvs"] == kick[name]["uvs"], (code, name)
@@ -192,6 +217,32 @@ def check_scroll(kick, keys, goal, code, name):
     start = 1 if code != goal.code else goal.keeper_end+2
     for f, key in enumerate(keys):
         assert abs(key-kick[-1]-(start+f)*rate) < 1.5, (code, name, f)
+
+
+def test_impact_spines():
+    for goal, name in ((goals.ZEAL, "tail"), (goals.TEMPEST, "jet0"), (goals.SHADOW, "umbra")):
+        for code in (goal.code, goal.code+10):
+            path = effect_path(code)
+            meshes, _, textures = flight_parts(path)
+            index = list(meshes).index(name)
+            track = kit.api.motion_json(path+"/03.nsbca")["anims"][0]["joints"][index+1]
+            ball = kit.api.motion_json(f"model/pac/bal_pac/bal{code}01.pac/02.nsbca")
+            positions = ball["anims"][0]["joints"][2]["t"]
+            alpha = materials(path)[index]["alpha"]["data"]
+            assert min(alpha) >= 25 and track["t"] == positions, (code, name)
+            mesh = meshes[name]
+            vertices = list(zip(*[iter(mesh["positions"])]*3, strict=True))
+            tip = [x for x,y,z in vertices if z == 0]
+            assert min(tip) < 0 < max(tip) and max(z for x,y,z in vertices) == 0
+            w,h,pixels = textures[name]
+            min_alpha = 230 if goal == goals.TEMPEST else 255
+            for (_,_,z), v in zip(vertices, mesh["uvs"][1::2], strict=True):
+                if z == 0:
+                    assert pixels[4*(int(v*h)*w+w//2)+3] >= min_alpha, (code, name)
+            for a,b,pos,rot,scale in visible_poses(track, alpha):
+                assert pos == kit.lerp3(positions[a], positions[b], .5)
+                assert min(max(tip), -min(tip))*scale[0] > .5, (code, name, a, b)
+                assert scale[2] > 0
 
 
 def test_shadow_flight():
@@ -212,19 +263,7 @@ def test_shadow_flight():
             if name in ("umbra", "corona", "glint") or name.startswith("vortex"):
                 assert tracks[name]["t"] == positions, (code, name)
                 assert min(alpha[name]) >= 25 and min(min(v) for v in tracks[name]["s"]) > 0
-            if name == "umbra":
-                mesh = meshes[name]
-                vertices = list(zip(*[iter(mesh["positions"])]*3, strict=True))
-                tip = [x for x,y,z in vertices if z == 0]
-                assert min(tip) < 0 < max(tip) and max(z for x,y,z in vertices) == 0
-                w,h,pixels = textures[name]
-                row = int(min(mesh["uvs"][1::2])*h)
-                assert pixels[4*(row*w+w//2)+3] == 255
-                for a,b,pos,rot,scale in visible_poses(tracks[name], alpha[name]):
-                    assert pos == kit.lerp3(positions[a], positions[b], .5)
-                    assert min(max(tip), -min(tip))*scale[0] > .5
-                continue
-            if name in ("corona", "glint"):
+            if name in ("umbra", "corona", "glint"):
                 continue
             assert meshes[name]["uvs"] == kick[name]["uvs"], (code, name)
             for v,k in zip(meshes[name]["positions"],kick[name]["positions"],strict=True):
@@ -616,11 +655,13 @@ def test_net_clearance():
 if __name__ == "__main__":
     test_impact_timing()
     test_impact_sounds()
+    test_shadow_audio()
     test_bloom_goal_audio()
     test_bloom_goal_impact()
     test_zeal_head()
     test_flight_layers()
     test_inferno_flight()
+    test_impact_spines()
     test_shadow_flight()
     test_bloom_flight()
     test_trails()
