@@ -91,6 +91,8 @@ T_CURL_CLOSED = 4.56
 T_DEAD_STOP = T_CURL_CLOSED
 T_DISSIPATE_START = 4.84
 T_DISSIPATE_END = 5.54
+T_CATCH_BLOOM = ke(T_DISSIPATE_END) / EF_KF
+T_BLOOM_FADE_IN = T_CATCH_BLOOM - 1 / EF_KF
 T_SUCC_HOLD = 5.6
 T_CATCH_SNAP = 5.74
 T_END = 6.66
@@ -1283,9 +1285,10 @@ def build_eff4_pac():
                     ang = t * (270.0 + i * 95.0) + i * 160.0
                     set_part(f"dis_sw{i}", ef, bpos, kit.billboard(bpos, eye, spin=ang), lerp(1.30, 0.36, u_in), 22 * u_sw)
 
-        if not fail and T_SUCC_HOLD - 0.04 <= t <= T_SUCC_HOLD + 0.80:
-            u1 = span(t, T_SUCC_HOLD - 0.02, T_SUCC_HOLD + 0.68)
-            u2 = span(t, T_SUCC_HOLD + 0.07, T_SUCC_HOLD + 0.78)
+        if not fail and T_CATCH_BLOOM <= t <= T_BLOOM_FADE_IN + 0.75:
+            age = t - T_BLOOM_FADE_IN
+            u1 = span(age, 0, .70)
+            u2 = span(age, .03, .74)
             ring_center = add3(lerp3(fist, bpos, 0.48), [0.0, 0.0, 0.4])
             if 0.0 < u1 < 1.0:
                 sc1 = lerp(0.24, 1.95, ease_out(u1, 2.1))
@@ -1349,7 +1352,7 @@ def build_eff4_pac():
                         set_part(nm, ef, [px, py, pz], kit.billboard([px, py, pz], eye, spin=t * 80.0 + ph * 40.0),
                                  lerp(0.56, 0.28, u_cyc) * (0.80 + 0.25 * twk), 23 * m_env * life * twk)
 
-                elif t < T_SUCC_HOLD:
+                elif t < T_CATCH_BLOOM:
                     # Cuts 01..03: mystical emerald stardust & sparkles floating around the giant hand & cosmic sky
                     u_dis = smooth(span(t, T_DISSIPATE_START, T_DISSIPATE_END))
                     m_env = smooth(span(t, T_CUT1, T_CUT1 + 0.30)) * (1.0 - 0.20 * u_dis)
@@ -1368,12 +1371,12 @@ def build_eff4_pac():
 
                 else:
                     # Cut 04: serene mystical motes blooming with the hand-recall ring & floating upward around Endou!
-                    u4 = span(t, T_SUCC_HOLD, T_END - 0.08)
+                    u4 = span(t, T_BLOOM_FADE_IN, T_END - 0.08)
                     m_env = math.sin(min(1.0, u4 * 5.0) * math.pi * 0.5) * (1.0 - ease_in(span(u4, 0.58, 1.0), 1.3))
                     for nm, ang0, r_mult, y_off, spd_ang, rise_spd, ph in myst_specs:
                         a_m = ang0 + t * spd_ang * 0.85
                         rad = 2.8 + 12.5 * r_mult + 5.2 * ease_out(u4, 1.5)
-                        rise_y = ((y_off * 18.0 + (t - T_SUCC_HOLD) * (rise_spd * 0.65)) % 18.0) - 6.0
+                        rise_y = ((y_off * 18.0 + (t - T_BLOOM_FADE_IN) * (rise_spd * 0.65)) % 18.0) - 6.0
                         px = bpos[0] + math.cos(a_m) * rad
                         py = max(2.0, bpos[1] + rise_y)
                         pz = bpos[2] + 3.0 + math.sin(a_m) * rad * 0.38
@@ -1523,12 +1526,12 @@ def build_eff5_pac():
         bpos = ball_pos_at(mf)
         _, _, _, palm, _, _, _, _, _, _ = hand_state_at(mf)
 
-        if t < T_SUCC_HOLD:
-            u = span(t, T_DISSIPATE_START - 0.10, T_SUCC_HOLD)
+        if t < T_CATCH_BLOOM:
+            u = span(t, T_DISSIPATE_START - 0.10, T_CATCH_BLOOM)
             env = math.sin(min(1.0, u * 3.8) * math.pi * 0.5) * (1.0 - 0.18 * ease_in(span(u, 0.72, 1.0), 1.3))
             # Soft release ring expanding from the dissolving giant fist + ground ripple beneath Endou
             if u > 0.05:
-                u_r = span(t, T_DISSIPATE_START - 0.04, T_SUCC_HOLD)
+                u_r = span(t, T_DISSIPATE_START - 0.04, T_BLOOM_FADE_IN)
                 set_part("rr00", ef, palm, kit.billboard(palm, eye, spin=u_r * 90.0),
                          lerp(0.55, 2.35, ease_out(u_r, 1.8)), 22 * math.sin(u_r * math.pi) ** 0.7)
                 set_part("rr01", ef, [0.0, 1.6, GK_Z + 18.0], author.euler([0.0, u_r * 110.0, 0.0]),
@@ -1572,10 +1575,9 @@ def build_eff5_pac():
                          [0.85, lerp(0.65, 1.35, u_w), 0.85], 23 * env * life_w)
 
         else:
-            u4 = span(t, T_SUCC_HOLD, T_END - 0.04)
-            # Crisp delayed outer mystic halo ring + subtle ground ripple radiating from Endou's stance!
-            if 0.08 <= u4 <= 0.76:
-                ur = span(u4, 0.08, 0.76)
+            u4 = span(t, T_BLOOM_FADE_IN, T_END - 0.04)
+            if u4 <= .62:
+                ur = span(u4, 0, .62)
                 rc = add3(lerp3(fist, bpos, 0.45), [0.0, 0.0, 0.2])
                 set_part("rr00", ef, rc, kit.billboard(rc, eye, spin=-ur * 95.0),
                          lerp(0.28, 1.75, ease_out(ur, 1.9)), 20 * math.sin(min(1.0, ur * 4.0) * math.pi * 0.5) * (1.0 - ease_in(ur, 1.35)))

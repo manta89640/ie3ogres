@@ -19,7 +19,7 @@ import the_crest
 import the_garrison
 import ultima_hand
 from actscript.store import Store
-from effects import nsbta
+from effects import nsbma, nsbta
 from gamedata import GameData
 from hissatsu_kit import DATA
 from nitro import model
@@ -206,6 +206,24 @@ def test_lightning_motion():
                 assert all(abs(v-clash) < 1 for v in scroll_rates(effect, clip, bolt))
 
 
+def test_ultima_catch_rings():
+    move = ultima_hand
+
+    def alpha_tracks(slot):
+        path = DATA / f"effect3d/eff/eff{move.ACT}{slot:02}.pac/04.nsbma"
+        materials = nsbma.decode(path.read_bytes())["anims"][0]["materials"]
+        return {m["name"]: m["alpha"]["data"] for m in materials}
+
+    hand = alpha_tracks(1)["godhand"]
+    start = move.ke(move.T_DISSIPATE_START)
+    arrival = next(i for i in range(start, move.EF_FAIL_0) if hand[move.ef_to_main_frame(i)] == 0)
+    rings = alpha_tracks(4)
+    for name in ("rec_rg1", "rec_rg2"):
+        assert next(i for i, alpha in enumerate(rings[name]) if alpha) == arrival, name
+        assert not any(rings[name][move.EF_FAIL_0:])
+    assert alpha_tracks(5)["rr00"][arrival] > 0
+
+
 def test_keeper_cameras():
     sequences = {
         gehenna.ACT: ("03_cm", "04_cm", "05_cm", "06_cm"),
@@ -262,6 +280,7 @@ if __name__ == "__main__":
     test_gehenna_ground()
     test_keeper_lightning()
     test_lightning_motion()
+    test_ultima_catch_rings()
     test_keeper_cameras()
     test_block_poses()
     print("Custom move staging checks passed")
