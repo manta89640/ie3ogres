@@ -2565,6 +2565,21 @@ fac_png_files = files(
     'fac00396400.png',
     'fac00396500.png',
     'fac00396600.png',
+    'fac00397400.png',
+    'fac00397500.png',
+    'fac00397600.png',
+    'fac00397700.png',
+    'fac00397800.png',
+    'fac00397900.png',
+    'fac00398000.png',
+    'fac00398100.png',
+    'fac00398200.png',
+    'fac00398300.png',
+    'fac00398400.png',
+    'fac00398500.png',
+    'fac00398600.png',
+    'fac00398700.png',
+    'fac00398800.png',
 )
 
 fac_pac_files = []

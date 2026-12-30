@@ -4,15 +4,12 @@ import struct
 import tempfile
 from pathlib import Path
 
-from PIL import Image
-
-from english_kits import LABELS, TILES, lettering, ramp, set_pixels, stock_pixels
 from great_v import FORMATION
-from great_valley import DATA, GameData, colors, items, register_png
+from great_valley import GameData, items
 from kanpeki_no_daishou import SKILL
-from nitro import nsbtx
 from shroud_academy import GENESIS_MATCH, VILLAINS_BONUS, VILLAINS_TEAM as TEAM, route
-from shroud_kit import install_uniforms, nameplate, register_texture, source_label
+from shroud_kit import install_uniforms
+from team_kit import team_graphics, team_uniform
 
 NAME = 'ヴィランズ'
 WEAR, KIT = 601, 61
@@ -82,24 +79,6 @@ def rewards(game):
     game.save_simple('clbonus.json', bonuses)
 
 
-def graphics(temp):
-    badge = source_label('mgu_tu', TEAM)
-    pickup = Image.new('P', (40, 40))
-    pickup.putpalette(badge.getpalette())
-    pickup.paste(badge, (4, 4))
-    images = {'pkup_e': pickup}
-    for kind in LABELS:
-        if kind == 'po_s':
-            image = nameplate(kind, (), badge, [0, 2, 3, 4, 4, 5, 6, 7, 8, 8, 2, 9, 10, 11, 12, 12])
-        else:
-            image = nameplate(kind, TILES['po_t'][-3:] if kind == 'po_t' else ())
-        lettering(image, NAME, kind)
-        images[kind] = image
-    for kind, image in images.items():
-        image.save(temp/'team.png', bits=4)
-        register_png(temp/'team.png', DATA/'pic2d/team'/kind, f'{kind}{TEAM:08}.png')
-
-
 SHIRT_BADGE = (
     '6860000665', '0875006860', '0587008750', '2278568623', '2e687875d2',
     '0eb6885be0', '0eca77aee0', '0eee65bee0', '00eedded00', '000dddd000',
@@ -113,50 +92,21 @@ KITS = (
 )
 
 
+def shirt_pattern(x, y, tone):
+    depth = y + x
+    if x <= 13 and 12 <= depth <= 16:
+        return (tone-6)*4//10
+    if x <= 14 and 17 <= depth <= 18:
+        return 4 + int(tone >= 12)
+    return tone
+
+
 def uniform(variant):
-    keeper = variant % 2 == 0
-    main, trim, accent, shorts, number = KITS[variant-1]
-    data = bytearray((DATA/f'model/char/ptb/ptb00510{1+keeper}.nsbtx').read_bytes())
-    model = nsbtx.read_tex0(data, nsbtx.find_tex0(data))
-    cloth = (.47, .57, .63, .69, .75, .81, .87, .93, 1, 1.09)
-    if keeper:
-        shirt = ramp(trim, (.4, .55, .68, .79, .91, 1)) + ramp(accent, (.66, 1)) + ramp(main, cloth[2:])
-        portrait = (0, 6, 9, 11, 13, 15, 1, 3, 5, 4, 2)
-    else:
-        shirt = ramp(trim, (.51, .7, .87, 1)) + ramp(accent, (.68, 1)) + ramp(main, cloth)
-        portrait = (6, 7, 8, 12, 15, 1, 2, 3, 4, 5, 0)
-        raw = (DATA/'model/char/ptb/ptb002401.nsbtx').read_bytes()
-        stock = nsbtx.read_tex0(raw, nsbtx.find_tex0(raw))
-        pixels = stock_pixels(stock, 'uni00')
-        for i, tone in enumerate(pixels):
-            x, y = i % 64, i // 64
-            if x >= 43:
-                if tone < 6:
-                    pixels[i] = tone-2
-                continue
-            # The first columns wrap from the centre of the chest to the side seam.
-            depth = y + x
-            if x <= 13 and 12 <= depth <= 16:
-                pixels[i] = (tone-6)*4//10
-            elif x <= 14 and 17 <= depth <= 18:
-                pixels[i] = 4 + int(tone >= 12)
-        set_pixels(data, model, 'uni00', pixels)
-    badge = bytearray(256)
-    for y, row in enumerate(SHIRT_BADGE, 5):
-        badge[y*16:y*16+10] = bytes(int(pixel, 16) for pixel in row)
-    set_pixels(data, model, 'sch00', badge)
-    palettes = {
-        'uni00': shirt, 'pants00': ramp(shorts, tuple(.32 + .05*i for i in range(16))),
-        'socks00': ramp(trim, (.62, .77, 1)) + ramp(main, (.51, .65, .79, .9, 1)),
-        'no00': ['000000'] + [number]*15,
-        'sch00': bytes(source_label('po_e', TEAM).getpalette()).hex(' ', 3).split(),
-        'uni01': ramp(main, cloth[::2]) + [main, '191431', 'fff7de'],
-    }
-    for key, palette in palettes.items():
-        start = model['palData'] + model['palettes'][key+'_pl']
-        data[start:start+len(palette)*2] = colors(' '.join(palette))
-    register_texture(100*KIT+variant, data)
-    return ' '.join(shirt[i] for i in portrait)
+    return team_uniform(variant, TEAM, KIT, KITS, SHIRT_BADGE, shirt_pattern)
+
+
+def graphics(temp):
+    team_graphics(temp, TEAM, NAME, [0, 2, 3, 4, 4, 5, 6, 7, 8, 8, 2, 9, 10, 11, 12, 12])
 
 
 if __name__ == '__main__':

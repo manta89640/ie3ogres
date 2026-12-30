@@ -39,10 +39,13 @@ void BuildPracticePath(char *outPath, const char *name, int index, BOOL withVers
         int title = GetPracticeTitleIndex();
         if (title == 10 || title == 11) {
             st_save_match_result &route = gGameData.saveGameData.matchResultData[index];
-            route.gameOK[0] |= (title == 10 ? 0x3ffu : 0x3fu) << 21;
+            route.gameOK[0] |= (title == 10 ? 0x7ffu : 0x3fu) << 21;
             if (title == 10) {
-                const int shroudRematchSlot = 28, villainsSlot = 30, ghostValleySlot = 29;
+                const int shroudRematchSlot = 28, kagamiSlot = 31, villainsSlot = 30, ghostValleySlot = 29;
                 if ((route.result_ary[shroudRematchSlot].battleData >> 5) & 0xff) {
+                    route.gameOK[1] |= 1u << kagamiSlot;
+                }
+                if ((route.result_ary[kagamiSlot].battleData >> 5) & 0xff) {
                     route.gameOK[1] |= 1u << villainsSlot;
                 }
                 if ((route.result_ary[villainsSlot].battleData >> 5) & 0xff) {

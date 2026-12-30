@@ -59,10 +59,10 @@ def test_team():
 
 def test_fixture():
     board = list(NODE.iter_unpack((LOGIC/'PracticeGame10F.dat').read_bytes()))
-    assert board[30][8:11] == (VILLAINS_MATCH, 28, 29)
-    assert board[28][10] == board[29][9] == 30
+    assert board[30][8:11] == (VILLAINS_MATCH, 31, 29)
+    assert board[31][10] == board[29][9] == 30
     results = list(struct.iter_unpack('<9H', (LOGIC/'PracticeDataF.dat').read_bytes()))
-    assert [r[:2] for r in results[212:]] == [(715, 29), (716, 30)]
+    assert [r[:2] for r in results[212:214]] == [(715, 29), (716, 30)]
     games = (LOGIC/'games.dat').read_bytes()
     assert struct.unpack_from('<HBBH6xH4xH', games, 716*48) == (681, 1, 99, 61, 498, 19)
     assert games[716*48+18:716*48+20] == games[66*48+18:66*48+20]

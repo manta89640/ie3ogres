@@ -11959,23 +11959,23 @@
       ]
     },
     {
-      "exp": 10,
-      "prestige": 10,
-      "bonusExp": 0,
+      "exp": 760,
+      "prestige": 80,
+      "bonusExp": 252,
       "dropItems": [
-        0,
+        935,
         0,
         0
       ],
       "dropRates": [
-        100,
-        100,
-        100
+        25,
+        0,
+        0
       ],
       "extraDropRates": [
-        100,
-        100,
-        100
+        0,
+        0,
+        0
       ],
       "reserved": [
         0,

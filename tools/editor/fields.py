@@ -102,7 +102,7 @@ def player_fields():
         num("skinType", "Skin palette", g_look, 0, 15, help="0 = default; 1..15 palskin rows"),
         num("faceNo2D", "Overworld head sprite", g_look, 0, 0xFFFF),
         num("facePal2D", "Overworld head palette", g_look, 0, 0xFFFF),
-        num("defaultWearNo", "Default kit (wearset row)", g_look, 0, 560),
+        num("defaultWearNo", "Default kit (wearset row)", g_look, 0, 608),
         enum("bodyType", "Body type", g_look, "bodyType", 0, 2),
         enum("gender", "Gender", g_attr, "gender", 0, 2),
         num("age", "Age", g_attr, 0, 99, help="99 = unknown"),

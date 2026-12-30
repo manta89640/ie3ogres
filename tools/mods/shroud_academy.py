@@ -29,6 +29,8 @@ ENGLAND_SCOUTS = tuple(ENGLAND_NAMES)
 GHOST_TEAM, GHOST_MATCH, GHOST_BONUS = 680, 715, 499
 GHOST_MANUALS = {864: 496, 865: 467, 866: 495}
 VILLAINS_TEAM, VILLAINS_MATCH, VILLAINS_BONUS = 681, 716, 498
+KAGAMI_TEAM, KAGAMI_MATCH, KAGAMI_BONUS = 682, 717, 497
+ZEUS_MATCH = 53
 GENESIS_MATCH = 66
 MATCHES = {
     21: (700, 69, 38, 26),
@@ -37,12 +39,13 @@ MATCHES = {
     23: (702, 69, TEAM, SHROUD_LEVEL),
     27: (704, 79, ENGLAND_AWAY, 99),
     28: (705, 69, SHROUD_AWAY, 99),
+    31: (KAGAMI_MATCH, ZEUS_MATCH, KAGAMI_TEAM, 99),
     30: (VILLAINS_MATCH, GENESIS_MATCH, VILLAINS_TEAM, 99),
     29: (GHOST_MATCH, 69, GHOST_TEAM, 99),
 }
 # Retain the original save slots for Shroud's recruitment flag and both rewards.
 PATH = ((0, 30, 28), (21, 81, 28), (22, 135, 28), (26, 187, 28), (23, 187, 79),
-        (24, 109, 79), (27, 30, 79), (28, 30, 128), (30, 81, 128), (29, 135, 128), (25, 187, 128))
+        (24, 98, 79), (27, 8, 79), (28, 8, 128), (31, 56, 128), (30, 104, 128), (29, 152, 128), (25, 200, 128))
 BONUS = 511
 REMATCH_BONUS = 503
 EPSILON_MATCH = 64
@@ -124,6 +127,7 @@ def route(game, teams):
     assert all(i in (703, 704) or struct.unpack_from('<H', raw, i*48+12)[0] != ENGLAND_BONUS for i in range(len(raw)//48))
     assert all(i == GHOST_MATCH or struct.unpack_from('<H', raw, i*48+12)[0] != GHOST_BONUS for i in range(len(raw)//48))
     assert all(i == VILLAINS_MATCH or struct.unpack_from('<H', raw, i*48+12)[0] != VILLAINS_BONUS for i in range(len(raw)//48))
+    assert all(i == KAGAMI_MATCH or struct.unpack_from('<H', raw, i*48+12)[0] != KAGAMI_BONUS for i in range(len(raw)//48))
     original = (LOGIC / 'PracticeGame0F.dat').read_bytes()
     nodes = list(NODE.iter_unpack(original))
     assert all(row[0] == 65535 for row in nodes[21:])
@@ -144,6 +148,8 @@ def route(game, teams):
         struct.pack_into('<HBB', raw, start, team, 1, level)
         if team == VILLAINS_TEAM:
             struct.pack_into('<H', raw, start+12, VILLAINS_BONUS)
+        if team == KAGAMI_TEAM:
+            struct.pack_into('<H', raw, start+12, KAGAMI_BONUS)
         if team == GHOST_TEAM:
             struct.pack_into('<H', raw, start+6, VALLEY_WEAR)
             struct.pack_into('<H', raw, start+12, GHOST_BONUS)
@@ -174,7 +180,7 @@ def route(game, teams):
             prizes = (item, name, 0, empty) if slot == 24 else (0, empty, item, name)
             label = struct.unpack('<H26s22s', struct.pack('<H24sH22s', *prizes))
         board[slot] = (kind, slot, x, y, 0, *label, match, previous, following, -1, -1, 0, 0)
-        if match in (GHOST_MATCH, VILLAINS_MATCH):
+        if match in (GHOST_MATCH, VILLAINS_MATCH, KAGAMI_MATCH):
             # Keep English Clubs' result rows in place when extending the route.
             offset = next((i for i, row in enumerate(data) if row[0] == match), len(data))
             if offset == len(data):
