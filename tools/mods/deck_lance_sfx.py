@@ -49,10 +49,10 @@ def sequence(saved):
     add(take(0, 2.54, 1.45, accelerate=0.31), 3, 0.91, attack=0.48)
     swirl = take(9.06, 9.8, 0.38, reverse=True)
     add(audio.lowpass(swirl, RATE, 900), 0, 0.76, attack=0.4, release=0.32)
-    add(take(0.26, 2.13, 1.12, source="shimmer"), 70, 3.1, attack=0.2, release=0.24)
     add(take(4.55, 4.871, 0.53), 91, 2.25, release=0.085)
-    add(take(4.966, 5.9, 0.82), 127, 1.02, attack=0.009)
     add(take(2.324, 2.47, 0.61), 137, 0.29)
+    add(take(1.05, 1.54, 1.5, source="shimmer"), 141, 2.45, attack=0.08, release=0.17)
+    add(take(4.966, 5.39, 1.19), 144, 1.02, attack=0.009, release=0.23)
     if saved:
         add(take(4.54, 6.03), 186, 1.57)
         add(audio.lowpass(take(4.86, 5.09, 0.48), RATE, 830), 203, 1.3)
@@ -63,7 +63,7 @@ def sequence(saved):
         add(take(1.79, 2.44, 1.48, source="shimmer"), 346, 4.2, attack=0.02, release=0.2)
         add(take(4.998, 5.65, 1.57), 349, 0.52, attack=0.012, release=0.21)
     else:
-        add(take(9.04, 9.84, 0.66), 191, 3.0, release=0.57)
+        add(take(9.04, 9.84, 0.61, accelerate=0.12), 190, 3.75, release=0.56)
     room = audio.reverb(mix, RATE, 0.53, 0.19, tail=0)
     return [round(30600 * tanh(1.72 * x)) for x in audio.fade_tail(room, RATE, 0.095)]
 

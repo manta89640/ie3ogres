@@ -83,6 +83,18 @@ class DeckLance(Move):
             (167, [-1, 0.27, 0.13]), (170, [-1, -0.31, -0.12]),
             (174, [-1, -0.23, -0.16]), (195, [-1, -0.26, -0.17]),
         ], MISS)
+        self.right.extend(kit.pose_track([
+            (0, self.right[HIT]), (2, [0.89, -0.36, 0.68, 8]), (5, [1, -0.36, -0.54, 12]),
+            (8, [0.62, -0.12, -1, 32]), (14, [0.78, -0.43, -0.75, 48]),
+        ], self.FRAMES - MISS))
+        self.torso.extend(kit.pose_track([
+            (0, self.torso[HIT]), (2, [9.1, 22, 64, -12]), (5, [7.4, 39, 103, -21]),
+            (8, [7.8, 33, 116, -16]), (14, [8.8, 13, 100, -9]),
+        ], self.FRAMES - MISS))
+        self.blade.extend(kit.pose_track([
+            (0, self.blade[HIT]), (2, [0.91, -0.32, 0.74]), (4, [1, -0.27, -0.24]),
+            (7, [0.19, 0.23, -1]), (9, [-0.12, 0.42, -1]), (14, [0.09, 0.16, -1]),
+        ], self.FRAMES - MISS))
         self.keeper = self.player(0, 0)
         self.contact = self.edge(HIT, 13)
 
@@ -93,26 +105,27 @@ class DeckLance(Move):
         scale = j["waist"]["t"][0][1] / 12.48
         for f in range(self.FRAMES):
             t = time(f)
-            h, lean, yaw, tilt = self.torso[t]
-            follow = ramp(f, MISS, MISS + 11)
-            lean -= 16 * follow
-            yaw += 26 * follow
+            h, lean, yaw, tilt = self.torso[f]
+            follow = ramp(f, MISS + 2, MISS + 11)
+            lunge = kit.pulse(f, MISS + 5, 5, 12)
             j["root"]["t"][f] = list(ORIGIN)
             brace = ramp(t, 85, 95) - ramp(t, 104, 110)
             finish = ramp(t, 154, 169)
-            j["waist"]["t"][f] = scale3([yaw * 0.017 - brace + 2.4 * finish, h, finish - brace], scale)
+            j["waist"]["t"][f] = scale3([yaw * 0.017 - brace + 2.4 * finish + 0.8 * lunge,
+                                         h, finish - brace + lunge], scale)
             j["waist"]["r"][f] = kit.yaw(yaw * 0.42)
             j["chest"]["r"][f] = euler([lean, yaw * 0.58, tilt])
             watch = kit.pulse(t, 64, 24, 21)
             chin = 10 * (ramp(t, 116, 133) - ramp(t, 168, 179)) - 5 * finish
-            chin -= 24 * kit.pulse(f, MISS + 5, 5, 11)
+            chin += 11 * lunge - 25 * follow
             j["head"]["r"][f] = euler([-lean * 0.7 + chin,
-                                        -yaw * 0.89 - 24 * watch + 106 * follow, -tilt * 0.68])
-            x, y, z, bend = self.right[t]
-            aim_arm(j, f, "R", [x, y, z - 0.68 * follow], bend)
+                                        -yaw * 0.89 - 24 * watch + 128 * follow + 28 * lunge, -tilt * 0.68])
+            x, y, z, bend = self.right[f]
+            aim_arm(j, f, "R", [x, y, z], bend)
             reach = [1, -0.52 + 0.47 * kit.pulse(t, 38, 24, 30), 0.14 - ramp(t, 107, 117)]
             reach = lerp3(reach, [0.85, 0.33, 1], brace)
             reach = lerp3(reach, [-0.54, -0.02, 1], finish)
+            reach = lerp3(reach, [-0.74, 0.45, -1], ramp(f, MISS, MISS + 5))
             aim_arm(j, f, "L", reach, 28 - 10 * brace + 66 * finish)
             for side, sign in (("R", -1), ("L", 1)):
                 step = ramp(t, 85, 95) if side == "L" else ramp(t, 156, 168)
@@ -127,7 +140,7 @@ class DeckLance(Move):
     def weapon(self, f):
         t = time(f)
         grip = fist(self.keeper, max(GRAB, f))
-        axis = unit(self.blade[t])
+        axis = unit(self.blade[f])
         turn = ramp(t, 102, 106) - ramp(t, 114, 122)
         face = lerp3([0, 0, 1], scale3(NORMAL, -1), turn)
         across = unit(cross(axis, face))
@@ -191,7 +204,7 @@ class DeckLance(Move):
             eye = [14 - 27 * u, 8 - 6 * u, 72 - 17 * u]
             target = [6 - 15 * u - 3 * kit.pulse(f, 168, 9, 10), 13 - 2 * u, 0]
         else:
-            return add3(ORIGIN, [72, 24, 6]), add3(ORIGIN, [1, 16, 3])
+            return add3(ORIGIN, [84, 18, 6]), add3(ORIGIN, [1, 14, 3])
         shake, offset = kit.shake_dual(f, GRAB if f < HIT else HIT, 1.35)
         return add3(ORIGIN, add3(eye, shake)), add3(ORIGIN, add3(target, offset))
 
@@ -344,16 +357,16 @@ def illuminate(move, fx):
     aura = fx.part("aura", "aura")
     gleam = fx.part("glint", "pearl")
     star = fx.part("star", "blaze")
-    for start, end in ((FORGE, HIT - 2), (156, MISS - 1)):
+    for start, end in ((GRAB, HIT - 2), (156, MISS - 1)):
         for f in range(start, end + 1):
             eye = move.camera(f)[0]
             base = move.edge(f, 1)
             tip = move.edge(f, 22)
             facing = kit.ribbon(base, tip, eye)
             light = ramp(f, start, start + 7) * (1 - ramp(f, end - 8, end))
-            pulse = kit.pulse(f, READY, 8, 11) + kit.pulse(f, 98, 9, 9) + kit.pulse(f, 181, 11, 12)
+            pulse = kit.pulse(f, GRAB + 7, 7, 11) + kit.pulse(f, 98, 9, 9) + kit.pulse(f, 181, 11, 12)
             aura.show(f, move.edge(f, 11.5), facing, [5.7, 12, 1], light * (15 + 14 * pulse))
-    for start, peak in ((74, 85), (170, 182)):
+    for start, peak in ((GRAB, 85), (170, 182)):
         for f in range(start, peak + 8):
             eye = move.camera(f)[0]
             t = ramp(f, start, peak)
@@ -385,16 +398,13 @@ def forge(move):
         size = [u, 0.84 + 0.16 * u, u]
         blade.show(f, grip, rot, size)
         spine.show(f, grip, rot, size)
-        if f < 88:
-            p = move.edge(f, -2 + 24 * ramp(f, FORGE, 73) - 19 * ramp(f, 74, 79))
-            strength = kit.pulse(f, 70, 10, 6) + kit.pulse(f, GRAB + 3, 3, 9)
+        if GRAB < f < GRAB + 12:
+            p = move.edge(f, 3)
+            strength = kit.pulse(f, GRAB + 3, 3, 9)
             spark.show(f, p, kit.billboard(p, move.camera(f)[0], f * 7), 8 * strength, 30 * strength)
-        if f < 86:
             p = move.edge(f, 10)
-            strength = kit.pulse(f, 68, 7, 18)
             nimbus.show(f, p, kit.billboard(p, move.camera(f)[0]), 18, 21 * strength)
-        if f < 76:
-            line.show(f, move.edge(f, 10), rot, [3, 16, 1], 28 * kit.pulse(f, 66, 6, 10))
+            line.show(f, p, rot, [3, 16, 1], 28 * strength)
     illuminate(move, fx)
     fx.save(paint)
 

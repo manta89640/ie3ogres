@@ -91,6 +91,17 @@ def test_miss_stance():
             assert dist(foot(keeper, side, f), plant) < 0.02
     head = keeper["head"]["r"]
     assert dist(head[lance.MISS], head[lance.MISS + 10]) > 0.9
+    head_chain = ["head", "chest", "waist", "root"]
+    assert world_point(keeper, head_chain, lance.MISS + 5)[1] < world_point(keeper, head_chain, lance.MISS)[1] - 4
+    blade = joints(effect(4) / "03.nsbca")[1]
+    start = lance.DeckLance.CUTS[1][1]
+    tips = []
+    for f in range(lance.MISS, lance.DeckLance.FRAMES):
+        key = f - start
+        tip = add3(scale3(blade["t"][key], 32), scale3(blade["r"][key][3:6], 22))
+        tips.append(sub3(tip, lance.ORIGIN))
+    assert min(tip[1] for tip in tips) > 2
+    assert tips[4][0] > 30 and tips[7][2] < -22
     camera = joints(DATA / f"model/pac/cmr/cmr{lance.ACT}00.pac/01.nsbca")
     for node in camera:
         assert all(p == node["t"][lance.MISS] for p in node["t"][lance.MISS:])
@@ -107,8 +118,9 @@ def test_shine():
         if alpha["aura"][key]:
             midpoint = add3(scale3(blade["t"][key], 32), scale3(blade["r"][key][3:6], 11.5))
             assert dist(midpoint, scale3(aura["t"][key], 32)) < 0.03
-        if f < lance.FORGE or lance.HIT <= f < 152 or f >= lance.MISS:
-            assert not any(alpha[name][key] for name in ("aura", "glint", "star"))
+        if f <= lance.GRAB or lance.HIT <= f < 152 or f >= lance.MISS:
+            assert not any(alpha[name][key] for name in ("aura", "glint", "star", "shine", "spark", "nimbus"))
+    assert alpha["spark"][lance.GRAB + 3 - start] == 30
     for f in (85, 182):
         key = f - start
         assert alpha["star"][key] == 30
