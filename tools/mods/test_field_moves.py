@@ -39,6 +39,7 @@ def test_manuals():
     commands = GameData().load_commands()
     prices = (logic / "command_price.dat").read_bytes()
     items = (logic / "item.dat").read_bytes()
+    descriptions = (logic / "item.STR").read_bytes()
     for item, (slot, (name, act, base, element, cost, power, shop)) in enumerate(MOVES.items(), 867):
         command = commands[slot]
         assert (command["name"], command["actCode"], command["element"], command["tpCost"], command["power"]) == (
@@ -49,6 +50,8 @@ def test_manuals():
             power,
         )
         assert command["category"] == commands[base]["category"]
+        tp = str(cost).translate(str.maketrans("0123456789", "０１２３４５６７８９"))
+        assert command["description"].startswith(("[風/かぜ]", "[林/はやし]", "[火/ひ]", "[山/やま]")[element - 1] + "　ＴＰ" + tp)
         assert command["flags"] == int(slot == 449)
         if slot == 450:
             assert (command["partnerCount"], command["partner1Param"], command["partner1Value"]) == (1, 23, 1)
@@ -63,6 +66,9 @@ def test_manuals():
         record = ieutil.decrypt_dat(items[item * 44 : item * 44 + 44], 44)
         assert record[:29].rstrip(b"\0").decode("cp932") == name
         assert struct.unpack_from("<BHHH", record, 29) == (15, slot, 10000, MANUAL_ICONS[command["category"]])
+        start = int.from_bytes(record[42:], "little") * 32
+        manual = descriptions[start : start + 32].split(b"\0", 1)[0].decode("cp932")
+        assert manual == f"{'　風林火山'[element]}　ＴＰ{cost}　{command['partnerCount'] + 1}人の秘伝書"
         assert struct.unpack_from("<IHH", prices, item * 8) == (15, slot, 10000)
 
 
