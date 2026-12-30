@@ -36,28 +36,50 @@ def test_team():
         row = numbers.index(unit)
         data = ieutil.decrypt_dat(stats[row*size:(row+1)*size], size)
         decoded = table.decode_record(schema, data, 0)
-        return [decoded[f'learn{i}Command'] for i in range(4) if decoded[f'learn{i}Level'] <= 99]
+        slots = [(decoded[f'learn{i}Command'], decoded[f'learn{i}Level'], decoded[f'learn{i}Grade'])
+                 for i in range(4)]
+        assert all(decoded[key] == value for key, value in players[unit].items() if key.startswith('learn'))
+        moves = [move for move, level, _ in slots if move and level <= 99]
+        if unit in starters + bench:
+            assert all(slot == (0, 0, 0) for slot in slots[len(moves):])
+        return moves
 
-    for unit, move in ((3909, 492), (3898, 478), (3769, 489), (3741, 491), (3798, 490)):
+    commands = game.load_commands()
+    for unit in starters + bench:
+        moves = learned(unit)
+        categories = [commands[move]['category'] for move in moves]
+        for move in moves:
+            if commands[move]['actCode'] >= 109000:
+                assert categories.count(commands[move]['category']) == 1
+    for unit, move in ((3898, 478), (3769, 489), (3741, 491)):
         assert unit in starters and move in learned(unit)
-    for original, move in ((181, 448), (190, 476), (2142, 465), (2147, 450),
-                           (2150, 504), (2151, 449), (2425, 105), (2141, 507)):
-        clone, = [unit for unit in starters + bench if move in learned(unit)]
+    for original, clone, expected in (
+        (181, 3967, [61, 448]),
+        (2142, 3968, [375, 189, 465, 185]),
+        (2150, 3969, [504, 352, 353]),
+        (2151, 3970, [449, 367, 347]),
+        (2147, 3971, [339, 450, 355, 375]),
+        (190, 3972, [70, 476, 481]),
+        (2425, 3973, [62, 196, 119, 105]),
+        (2141, 3989, [507, 65, 62]),
+        (3909, 3990, [70, 61, 492]),
+        (3798, 3991, [63, 490]),
+    ):
+        assert learned(clone) == expected
         source, target = players[original], players[clone]
-        assert move not in learned(original)
         assert {t for t, team in teams.items() if clone in [m['unitNo'] for m in team['members']]} == {TEAM}
         assert target['defaultWearNo'] == WEAR
         assert all(target[k] == v for k, v in source.items()
                    if k not in ('unitNo', 'defaultWearNo') and not k.startswith('learn'))
-        assert len(set(learned(original)) & set(learned(clone))) == 3
         if original == 2141:
             assert clone == bench[0] and target['position'] == 1
-            assert learned(clone) == [507, 420, 65, 62]
             assert learned(original) == [421, 420, 65, 62]
         elif original == 2425:
             assert clone in bench and 478 not in learned(clone) and 478 in learned(5)
         else:
             assert clone in starters
+    assert learned(3909) == [146, 70, 61, 492]
+    assert learned(3798) == [63, 151, 490, 306]
     assert 5 not in starters + bench
 
 

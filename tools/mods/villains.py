@@ -27,11 +27,27 @@ LOANS = (
     (CAPTAIN, 3972, 203, 476),
     (2425, 3973, 332, 105),
     (2141, 3989, 421, 507),
+    (3909, 3990, None, 492),
+    (3798, 3991, None, 490),
 )
+
+
+def restrict_moves(player, commands):
+    moves = [(player[f'learn{i}Command'], player[f'learn{i}Level'], player[f'learn{i}Grade'])
+             for i in range(4) if player[f'learn{i}Command']]
+    custom = {commands[move]['category']: move for move, _, _ in moves
+              if commands[move]['actCode'] >= 109000 and commands[move]['category'] in (5, 6, 7, 8)}
+    kept = [(move, level, grade) for move, level, grade in moves
+            if custom.get(commands[move]['category'], move) == move]
+    for i, (move, level, grade) in enumerate(kept + [(0, 0, 0)] * (4 - len(kept))):
+        player[f'learn{i}Command'] = move
+        player[f'learn{i}Level'] = level
+        player[f'learn{i}Grade'] = grade
 
 
 def squad(game):
     players = game.load_players()
+    commands = game.load_commands()
     by_id = {p['unitNo']: p for p in players if p['unitNo']}
     free = iter(p for p in players[1:] if not p['unitNo'])
     npc = {p['unitNo'] for p in game.doc('unitno_npc.json')['entries']}
@@ -41,11 +57,15 @@ def squad(game):
         assert clone not in npc
         target = by_id[clone] if clone in by_id else next(free)
         assert not target['unitNo'] or target['fullname'] == source['fullname']
-        slot, = (i for i in range(4) if source[f'learn{i}Command'] == previous)
         target.update(source, unitNo=clone, defaultWearNo=WEAR)
-        target[f'learn{slot}Command'] = move
-        target[f'learn{slot}Level'] = 1
-        target[f'learn{slot}Grade'] = 0
+        if previous is None:
+            assert move in [source[f'learn{i}Command'] for i in range(4)]
+        else:
+            slot, = (i for i in range(4) if source[f'learn{i}Command'] == previous)
+            target[f'learn{slot}Command'] = move
+            target[f'learn{slot}Level'] = 1
+            target[f'learn{slot}Grade'] = 0
+        restrict_moves(target, commands)
         copies[original] = clone
     game.save_players(players)
     teams = {team['code']: team for team in game.load_teams()}
