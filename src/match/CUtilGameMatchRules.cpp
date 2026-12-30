@@ -2,6 +2,7 @@
 #include <nitro.h>
 #include "CUtilGame.hpp"
 #include "CUnitMan.hpp"
+#include "EliteTactics.hpp"
 #include "CLogicThink.hpp"
 #include "GameData.hpp"
 #include "random.hpp"
@@ -231,6 +232,15 @@ fx32 CUtilGame::getMatchRuleTargetY(int teamIdx)
 }
 #pragma optimization_level reset
 
+static int benchValue(Unit *player)
+{
+    int stat = player->getDefense();
+    if (player->getPositionType() == 4) stat = player->getShoot();
+    if (player->getPositionType() == 3) stat = player->getPass();
+    return EliteTactics::substitutionValue(player->getCurrentTp(), player->getMaxTp(),
+                                         player->getCurrentSt(), player->getMaxSt(), stat);
+}
+
 #pragma opt_common_subs off
 BOOL CUtilGame::tryCpuAutoSubstitution(int teamIdx)
 {
@@ -239,6 +249,10 @@ BOOL CUtilGame::tryCpuAutoSubstitution(int teamIdx)
         return FALSE;
     }
 
+    BOOL elite = isEliteOpponent(teamIdx);
+    int bestGain = 0;
+    Unit *replace = NULL, *substitute = NULL;
+    int outSlot = 0, inSlot = 0;
     s16 i, j;
     for (i = 0; i < 11; i++) {
         Unit *outUnit = FindActiveUnitByNo(gLogicThink.getTeamRosterUnitNo(teamIdx, i + 1), 0);
@@ -260,6 +274,17 @@ BOOL CUtilGame::tryCpuAutoSubstitution(int teamIdx)
             if (!checkCpuSubCondition(inUnit, outUnit, TRUE)) {
                 continue;
             }
+            if (elite) {
+                int gain = benchValue(inUnit) - benchValue(outUnit);
+                if (gain > bestGain) {
+                    bestGain = gain;
+                    replace = outUnit;
+                    substitute = inUnit;
+                    outSlot = i + 1;
+                    inSlot = j + 12;
+                }
+                continue;
+            }
             addSubstitutionPair(outUnit, inUnit);
             outUnit->cpuSubRule = 1;
             inUnit->cpuSubRule = 1;
@@ -268,6 +293,12 @@ BOOL CUtilGame::tryCpuAutoSubstitution(int teamIdx)
         }
     }
 
+    if (replace) {
+        addSubstitutionPair(replace, substitute);
+        replace->cpuSubRule = substitute->cpuSubRule = 1;
+        gLogicThink.swapTeamRosterSlots(teamIdx, outSlot, inSlot);
+        return TRUE;
+    }
     return FALSE;
 }
 #pragma opt_common_subs reset

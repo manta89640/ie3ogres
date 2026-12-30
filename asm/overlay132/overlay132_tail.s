@@ -22,7 +22,7 @@
 .public _ZN9CUtilGame26faceUnitTowardOpponentGoalEP4Unit
 .public _ZN9CUtilGame29updateUnitBallPossessionThinkEP4Unit
 .public _ZN9CUtilGame24assignUnitLooseBallChaseEP4Unit
-.public _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+.public _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiP8FieldPosS3_i
 .public _ZN9CUtilGame22updateThrowInUnitThinkEP4Unit
 .public _ZN9CUtilGame26updateKickoffIdleUnitThinkEP4Unit
 .public _ZN9CUtilGame21applyShootStunToUnitsEP4Uniti
@@ -276,7 +276,7 @@
 	.public _ZN9CUtilGame23checkKeeperInterceptionEP4UnitP9BallState
 	.public _ZN9CUtilGame23clearTeamTacticsCmdListEiii
 	.public _ZN9CUtilGame23countTeamUnitsAvailableEi
-	.public _ZN9CUtilGame23evalUnitSupportPositionEP4UnitP8FieldPosS2_i
+	.public _ZN9CUtilGame19chooseCpuShotTargetEP4UnitP8FieldPosmi
 	.public _ZN9CUtilGame23findNearestActiveKeeperEi
 	.public _ZN9CUtilGame23getActiveTacticsElapsedEv
 	.public _ZN9CUtilGame23updateActiveTacticsStepEv

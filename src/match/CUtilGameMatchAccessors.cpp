@@ -58,7 +58,7 @@ void _ZN9CUtilGame18consumeUnitStaminaEiP4UnitPKv(void);
 void _ZN9CUtilGame18onGoalScoreUpdatedEi(void);
 void _ZN9CUtilGame18setEventRecordHeadEii(void);
 void _ZN9CUtilGame18setUnitActionStateEP4Unitiiii(void);
-void _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii(void);
+void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiP8FieldPosS3_i(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19onFeverGaugeChangedEii(void);
 void _ZN9CUtilGame20getLatestEventRecordEi(void);
@@ -1814,7 +1814,7 @@ rafu_L0:
     mov r2, r6
     mov r3, r5
     str r6, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiP8FieldPosS3_i
     ldr r0, [r7, #0x84]
     mov r1, r7
     ldrb r3, [r0, #0x1a]

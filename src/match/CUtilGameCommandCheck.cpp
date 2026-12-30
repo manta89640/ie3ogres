@@ -430,7 +430,7 @@ BOOL CUtilGame::canUnitUseCommand(Unit *unit, Unit *opponent, int cmdId, int mod
         }
     }
 
-    if (cmdInfo->bodyB[0] != 0 && !gLogicThink.canUnitUseChainCommand(unit, cmdInfo, 0)) {
+    if (cmdInfo->useCondition != 0 && !gLogicThink.canUnitUseChainCommand(unit, cmdInfo, 0)) {
         return FALSE;
     }
 

@@ -90,6 +90,11 @@ void CUtilGame::selectCpuEncountCommand(int teamIdx, int *outCmdId)
             }
         }
     }
+    int choice = chooseEliteCommand(unit, opponent, 0, isDefense, cmds, count);
+    if (choice) {
+        *outCmdId = choice;
+        return;
+    }
     if (count > 0 && roll < (u32)cpuRate) {
         *outCmdId = cmds[roll % (u32)count];
         return;

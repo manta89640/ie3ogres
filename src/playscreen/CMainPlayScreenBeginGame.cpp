@@ -195,8 +195,9 @@ static void equipEnglandSquad(u16 team)
 
 void CMainPlayScreenBeginGame::initOpponentTeam(void)
 {
-    int matchType = gLogicThink.getMatchType();
-    gLogicThink.loadTeamUnits(1, gGameData.matchSeed, matchType);
+    int level = gLogicThink.getOpponentLevel();
+    gUtilGame->beginCpuMatch(level);
+    gLogicThink.loadTeamUnits(1, gGameData.matchSeed, level);
     gLogicThink.initTeamFormation(1, 1, 1);
     if (!IsWirelessBattle()) {
         gLogicThink.initAwayTeamUnits();

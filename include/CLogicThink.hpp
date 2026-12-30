@@ -75,7 +75,8 @@ struct SCommandInfo {
     u8 tpCost;
     u8 bodyA[0x04];
     u8 skillBonus;
-    u8 bodyB[0x02];
+    u8 useCondition;
+    u8 element;
     u8 deflectRate;
     u8 partnerCount;
     u8 partnerConditions[7];
@@ -85,6 +86,11 @@ struct SCommandInfo {
     u8 tail[0x0F];
 
     int calcEffectiveTpCost(Unit *unit);
+};
+
+struct SUnitActionPlan {
+    u8 movement[0x1C];
+    u16 queuedAction;
 };
 
 struct SThinkActionData {
@@ -145,7 +151,7 @@ public:
     void loadFieldTexture(void *fileData);
     void initMatchResources(void);
     void releaseMatchResources(void);
-    int getMatchType(void);
+    int getOpponentLevel(void);
     u16 getMatchFieldId(void);
     SCommandInfo *getCommandInfo(int cmdId);
     void markCommandSeen(int cmdId);
@@ -164,6 +170,7 @@ public:
     int selectKeeperBaseCmd(Unit *unit, int randBit, int reserved);
     int selectBestUnitCmd(Unit *unit, int category, int arg3, int maxRange, int arg5);
     s8 getCommandActionOffset(int cmdId);
+    SUnitActionPlan *updateUnitStamina(Unit *unit);
     u8 getUnitFormationPosType(Unit *unit);
     u8 findUnusedUniformNo(int teamIdx, BOOL useCached);
     int sortUnitIdList(u16 *unitIds, int count, int sortMode, BOOL ascending);

@@ -1526,7 +1526,7 @@ _02070570:
 	strne r0, [sp, #0x18]
 	bne _0207060C
 	mov r0, r11
-	bl _ZN11CLogicThink12getMatchTypeEv
+	bl _ZN11CLogicThink16getOpponentLevelEv
 	str r0, [sp, #0x18]
 _0207060C:
 	mov r0, r11
@@ -4006,8 +4006,8 @@ FUN_020726e4: ; 0x020726E4
 _020726F4: .word FUN_020726d0
 	arm_func_end FUN_020726e4
 
-	arm_func_start _ZN11CLogicThink12getMatchTypeEv
-_ZN11CLogicThink12getMatchTypeEv: ; 0x020726F8
+	arm_func_start _ZN11CLogicThink16getOpponentLevelEv
+_ZN11CLogicThink16getOpponentLevelEv: ; 0x020726F8
 	stmfd sp!, {r4, lr}
 	ldr r1, _02072738 ; =0x020A0640
 	ldrb r2, [r1, #0x505]
@@ -4026,7 +4026,7 @@ _02072720:
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _02072738: .word gGameData
-	arm_func_end _ZN11CLogicThink12getMatchTypeEv
+	arm_func_end _ZN11CLogicThink16getOpponentLevelEv
 
 	arm_func_start FUN_0207273c
 FUN_0207273c: ; 0x0207273C

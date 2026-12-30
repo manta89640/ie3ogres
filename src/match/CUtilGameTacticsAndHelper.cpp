@@ -89,7 +89,7 @@ void _ZN9CUtilGame18isMiniBattleActiveEv(void);
 void _ZN9CUtilGame18setMatchTimerParamEi(void);
 void _ZN9CUtilGame18setUnitDribblePathEP4UnitP8FieldPosii(void);
 void _ZN9CUtilGame18setUnitFreezeTimerEP4Uniti(void);
-void _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii(void);
+void _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiP8FieldPosS3_i(void);
 void _ZN9CUtilGame18updateBallSpinRateEv(void);
 void _ZN9CUtilGame19canTeamStartTacticsEii(void);
 void _ZN9CUtilGame19getTacticsStatBonusEP4Uniti(void);
@@ -406,9 +406,9 @@ L__ZN9CUtilGame27calcUnitFormationMoveTargetEP4UnitP8FieldPosS2_i__0215831C:
 #endif
 
 #ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame23evalUnitSupportPositionEP4UnitP8FieldPosS2_i(void) {}
+extern "C" void _ZN9CUtilGame19chooseCpuShotTargetEP4UnitP8FieldPosmi(void) {}
 #else
-extern "C" asm void _ZN9CUtilGame23evalUnitSupportPositionEP4UnitP8FieldPosS2_i(void)
+extern "C" asm void _ZN9CUtilGame19chooseCpuShotTargetEP4UnitP8FieldPosmi(void)
 {
     stmfd sp!, {r4, r5, r6, r7, r8, lr}
     mov r6, r2
@@ -429,7 +429,7 @@ extern "C" asm void _ZN9CUtilGame23evalUnitSupportPositionEP4UnitP8FieldPosS2_i(
     mov r3, r6
     bl _ZN9CUtilGame18calcShootTargetPosEP4UnitmP8FieldPos
     cmp r0, #0
-    beq L__ZN9CUtilGame23evalUnitSupportPositionEP4UnitP8FieldPosS2_i__021583A4
+    beq L__ZN9CUtilGame19chooseCpuShotTargetEP4UnitP8FieldPosmi__021583A4
     mov r0, r8
     mov r1, r7
     mov r2, r6
@@ -438,7 +438,7 @@ extern "C" asm void _ZN9CUtilGame23evalUnitSupportPositionEP4UnitP8FieldPosS2_i(
     cmp r0, #0
     movne r0, #1
     ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
-L__ZN9CUtilGame23evalUnitSupportPositionEP4UnitP8FieldPosS2_i__021583A4:
+L__ZN9CUtilGame19chooseCpuShotTargetEP4UnitP8FieldPosmi__021583A4:
     mov r0, #0
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 }
@@ -887,7 +887,7 @@ L__ZN9CUtilGame25applyTacticsMoveModifierBEP4UnitP8FieldPos__0215896C:
     mov r12, #5
     sub r3, r2, #0x2c
     str r12, [sp, #8]
-    bl _ZN9CUtilGame18setUnitThinkTargetEP4Unitiiiii
+    bl _ZN9CUtilGame18setUnitThinkTargetEP4UnitiiP8FieldPosS3_i
     mov r0, r4
     add sp, sp, #0xc
     ldmfd sp!, {r4, r5, r6, r7, pc}

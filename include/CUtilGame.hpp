@@ -245,7 +245,7 @@ public:
     FieldPos *getGoalkeeperFieldPos(int teamIdx);
     BOOL isCoordInGoalArea(fx32 x, fx32 y, int sideIdx);
     BOOL isAwayClearAllowed(void);
-    void setUnitThinkTarget(Unit *unit, int action, int paramA, int paramB, int paramC, int paramD);
+    void setUnitThinkTarget(Unit *unit, int action, int paramA, FieldPos *destination, FieldPos *kickTarget, int paramD);
     void resetUnitThinkAction(Unit *unit, BOOL flag);
     void applyShootStunToUnits(Unit *shooter, int groundType);
     void triggerActionFlagUnits(u16 actionMask, u32 filterFlags, Unit *refUnit);
@@ -270,6 +270,14 @@ public:
     void updateUnitBallPossessionThink(Unit *unit);
     void assignUnitLooseBallChase(Unit *unit);
     void updateGoalkeeperThink(Unit *unit);
+    void updateDefaultUnitThink(Unit *unit);
+    BOOL chooseCpuShotTarget(Unit *unit, FieldPos *target, u32 flags, int roll);
+    void beginCpuMatch(int level);
+    BOOL isEliteOpponent(int teamIdx);
+    int chooseEliteCommand(Unit *unit, Unit *opponent, int mode, BOOL defense, const int *choices, int count);
+    BOOL chooseEliteShotCommand(int teamIdx, int *outCmd, BOOL keeperOnly);
+    void selectDefaultShootCommand(int teamIdx, int *outCmd);
+    void selectDefaultKeeperCommand(int teamIdx, int *outCmd);
     void updatePkIdleUnitThink(Unit *unit);
     void updateThrowInUnitThink(Unit *unit);
     void updateKickoffIdleUnitThink(Unit *unit);

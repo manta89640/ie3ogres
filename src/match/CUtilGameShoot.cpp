@@ -95,10 +95,17 @@ int CUtilGame::getShootSelectedCmd(int teamIdx)
     return shootSelectedCmd[teamIdx];
 }
 
+void CUtilGame::selectCpuShootCommand(int teamIdx, int *outCmd)
+{
+    if (!chooseEliteShotCommand(teamIdx, outCmd, FALSE)) {
+        selectDefaultShootCommand(teamIdx, outCmd);
+    }
+}
+
 #ifdef NONMATCHING
 #pragma optimization_level 2
 #pragma opt_common_subs off
-void CUtilGame::selectCpuShootCommand(int teamIdx, int *outCmd)
+void CUtilGame::selectDefaultShootCommand(int teamIdx, int *outCmd)
 {
     int cmds[4];
     Unit *gk;
@@ -178,7 +185,7 @@ void CUtilGame::selectCpuShootCommand(int teamIdx, int *outCmd)
 #pragma opt_common_subs reset
 #pragma optimization_level reset
 #else
-asm void CUtilGame::selectCpuShootCommand(int teamIdx, int *outCmd)
+asm void CUtilGame::selectDefaultShootCommand(int teamIdx, int *outCmd)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #0x20
@@ -615,7 +622,7 @@ void CUtilGame::selectCpuAntiShootDecision(Unit *blocker)
         int cmdCount = collectAvailableCommands(blocker, shooter, 2, TRUE, cmds, 4);
         int rate = calcCpuCommandRate(blocker, cmdCount);
         u32 roll = Random::RandB(100);
-        if (cmdCount > 0 && roll < (u32)rate) {
+        if (cmdCount > 0 && (roll < (u32)rate || isEliteOpponent(blocker->getTeamIdx()))) {
             cpuAntiShootDecision = 1;
             return;
         }
@@ -638,7 +645,12 @@ void CUtilGame::selectCpuAntiShootCommand(int teamIdx, int *outCmd)
     case 1: {
         int cmds[4];
         int cmdCount = collectAvailableCommands(blocker, shooter, 2, TRUE, cmds, 4);
-        *outCmd = cmds[Random::RandB(100) % (u32)cmdCount];
+        if (!cmdCount) {
+            *outCmd = 0;
+            break;
+        }
+        int choice = chooseEliteCommand(blocker, shooter, 2, TRUE, cmds, cmdCount);
+        *outCmd = choice ? choice : cmds[Random::RandB(100) % (u32)cmdCount];
         gUtilGame->stopAndFaceBall(blocker);
         break;
     }
@@ -1555,10 +1567,17 @@ asm int CUtilGame::resolveAntiShootCommands(u16 homeCmd, u16 awayCmd)
 }
 #endif
 
+void CUtilGame::selectCpuKeeperCommand(int teamIdx, int *outCmd)
+{
+    if (!chooseEliteShotCommand(teamIdx, outCmd, TRUE)) {
+        selectDefaultKeeperCommand(teamIdx, outCmd);
+    }
+}
+
 #ifdef NONMATCHING
 #pragma optimization_level 2
 #pragma opt_common_subs off
-void CUtilGame::selectCpuKeeperCommand(int teamIdx, int *outCmd)
+void CUtilGame::selectDefaultKeeperCommand(int teamIdx, int *outCmd)
 {
     int cmds[4];
     Unit *gk;
@@ -1597,7 +1616,7 @@ void CUtilGame::selectCpuKeeperCommand(int teamIdx, int *outCmd)
 #pragma opt_common_subs reset
 #pragma optimization_level reset
 #else
-asm void CUtilGame::selectCpuKeeperCommand(int teamIdx, int *outCmd)
+asm void CUtilGame::selectDefaultKeeperCommand(int teamIdx, int *outCmd)
 {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
     sub sp, sp, #0x1c
